@@ -10,58 +10,64 @@ public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Density
 public import TauCeti.Topology.Sets.KuratowskiLimit
 import TauCeti.MeasureTheory.Measure.Prokhorov
 import TauCeti.Topology.MetricSpace.Closeds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The limit of the defect measures along a sequence of large-parameter solutions
 
-Consider solutions of the Seiberg–Witten equations at parameters `r k → ∞`, written in a flat
-chart `E` of dimension four with an additive Haar measure `μ`. The normalized spinors are
-`χ k = α k u₀ + β k`, the zero sets are `Z k = (α k)⁻¹(0)`, and the defect measures are
-`μ_k = (r k / 4) |1 - |χ k|²| μ` (`TauCeti.SeibergWitten.defectMeasure`). Suppose that the zero
-sets converge to `Z₀` in the sense of Kuratowski, as they do along a subsequence of any sequence
-(`TauCeti.exists_strictMono_isKuratowskiLimit`). This file takes the limit of the defect measures
-along a further subsequence and proves that it has quadratic lower density at the points of `Z₀`
-(`TauCeti.SeibergWitten.`
-`exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`).
+Consider solutions of the Seiberg–Witten equations at parameters $`r k \to \infty`, written in a
+flat chart $`E` of dimension four with an additive Haar measure $`\mu`. The normalized spinors are
+$`\chi k = \alpha k u_0 + \beta k`, the zero sets are $`Z k = (\alpha k)^{-1}(0)`, and the defect
+measures are $`\mu_k = (r k / 4) \lvert 1 - |\chi k|^2 \rvert \mu`
+({name}`TauCeti.SeibergWitten.defectMeasure`). Suppose that the zero sets converge to $`Z_0` in the
+sense of Kuratowski, as they do along a subsequence of any sequence
+({name}`TauCeti.exists_strictMono_isKuratowskiLimit`). This file takes the limit of the defect
+measures along a further subsequence and proves that it has quadratic lower density at the points of
+$`Z_0` (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall)}`exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`).
 
 The inputs are those of Taubes's analysis of the zero set:
 
-* **Mass bounds.** The defect measures of every compact set are bounded independently of `k`.
-  Then a subsequence converges vaguely, against continuous compactly supported functions, to a
-  locally finite measure `ν` (`TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`).
+* *Mass bounds.* The defect measures of every compact set are bounded independently of $`k`. Then a
+  subsequence converges vaguely, against continuous compactly supported functions, to a locally
+  finite measure $`\nu` ({name}`TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`).
   Kuratowski convergence of the zero sets survives the passage to this subsequence
-  (`TauCeti.IsKuratowskiLimit.comp`), so `ν` and `Z₀` are limits along the same subsequence.
-* **Coarse bounds.** Near every point, the bounds `|α|² ≤ 1 + C / r`,
-  `|β|² ≤ (C / r) w₊ + C / r²` and `|∇_a α|² ≤ C r w₊ + C`, with `w₊ = max (1 - |α|²) 0`, hold
-  with a constant `C` depending on the point. At a zero of `α k` they give the defect energy
-  `E(c / √r) ≥ c₁ / r` of the ball of radius `c / √r`, for every small `c`
-  (`TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`), and hence for every larger
-  radius, since the balls grow.
-* **Monotonicity.** Near every point, at the zeros of `α k`, the defect energy `E(σ)` of the balls
-  satisfies Taubes's differential inequality
-  `E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ r^(-1/2)) E'(σ) + K σ⁴` at almost every
-  `σ ∈ (c₀ r^(-1/2), σ₀)`, with constants depending on the point.
+  ({name}`TauCeti.IsKuratowskiLimit.comp`), so $`\nu` and $`Z_0` are limits along the same
+  subsequence.
+* *Coarse bounds.* Near every point, the bounds $`|\alpha|^2 \le 1 + C / r`,
+  $`|\beta|^2 \le (C / r) w_+ + C / r^2` and $`|\nabla_a \alpha|^2 \le C r w_+ + C`, with
+  $`w_+ = \max(1 - |\alpha|^2, 0)`, hold with a constant $`C` depending on the point. At a zero of
+  $`\alpha k` they give the defect energy $`E(c / \sqrt{r}) \ge c_1 / r` of the ball of radius
+  $`c / \sqrt{r}`, for every small $`c`
+  ({name}`TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`), and hence for every
+  larger radius, since the balls grow.
+* *Monotonicity.* Near every point, at the zeros of $`\alpha k`, the defect energy $`E(\sigma)` of
+  the balls satisfies Taubes's differential inequality
+  $`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 r^{-1/2}) E'(\sigma) + K \sigma^4` at almost
+  every $`\sigma \in (c_0 r^{-1/2}, \sigma_0)`, with constants depending on the point.
 
-Integrating the differential inequality from the smallest scale gives `μ_k (B_ρ(y)) ≥ c ρ²` at the
-zeros `y` of `α k`, which passes to the limit at every point of `Z₀`, since each point of a
-Kuratowski limit is a limit of zeros (`TauCeti.IsKuratowskiLimit.eventually_exists_dist_lt`).
-So near every point `ν (B_ρ(y)) ≥ c ρ²` for `y ∈ Z₀` and `0 < ρ ≤ ρ₀`, with locally uniform
-constants, and `Z₀` has locally finite two-dimensional Hausdorff measure
-(`TauCeti.SeibergWitten.`
-`exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto_integral_compactlySupported`).
+Integrating the differential inequality from the smallest scale gives
+$`\mu_k (B_{\rho}(y)) \ge c \rho^2` at the zeros $`y` of $`\alpha k`, which passes to the limit at
+every point of $`Z_0`, since each point of a Kuratowski limit is a limit of zeros
+({name}`TauCeti.IsKuratowskiLimit.eventually_exists_dist_lt`). So near every point
+$`\nu (B_{\rho}(y)) \ge c \rho^2` for $`y \in Z_0` and $`0 < \rho \le \rho_0`, with locally uniform
+constants, and $`Z_0` has locally finite two-dimensional Hausdorff measure (TauCeti.SeibergWitten.
+{name (full := TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto_integral_compactlySupported)}`exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto_integral_compactlySupported`).
 The mass bounds and the differential inequality are hypotheses.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.`
-  `exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`: along a
-  subsequence the defect measures converge vaguely to a locally finite measure with locally
-  uniform quadratic lower density at the Kuratowski limit of the zero sets, which has locally
-  finite two-dimensional Hausdorff measure.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall)}`exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`:
+  along a subsequence the defect measures converge vaguely to a locally finite measure with locally
+  uniform quadratic lower density at the Kuratowski limit of the zero sets, which has locally finite
+  two-dimensional Hausdorff measure.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Lemma 5.2.
 -/
 
@@ -75,24 +81,28 @@ namespace TauCeti.SeibergWitten
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F]
 
-/-- **The limit of the defect measures along a sequence of large-parameter solutions.** Let `E` be
-a flat chart of dimension four with an additive Haar measure `μ`, and let `r k → ∞`. Suppose that
-the zero sets of `α k` converge to `Z₀` in the sense of Kuratowski, and that:
+/-- *The limit of the defect measures along a sequence of large-parameter solutions.* Let {lean}`E`
+be a flat chart of dimension four with an additive Haar measure {lean}`μ`, and let
+$`r k \to \infty`. Suppose that the zero sets of $`\alpha k` converge to {lean}`Z₀` in the sense of
+Kuratowski, and that:
 
-* the defect measures `μ_k = (r k / 4) |1 - |α k|² - |β k|²| μ` of every compact set are bounded
-  independently of `k`;
-* every point has a neighbourhood `U` and constants `C, C', C₁, K ≥ 0` and `c₀, σ₀ > 0` such
-  that eventually, on `U`, `α k` is differentiable and the coarse bounds `|α|² ≤ 1 + C / r`,
-  `|β|² ≤ (C / r) w₊ + C / r²` and `|∇_a α|² ≤ C r w₊ + C` hold, with `w₊ = max (1 - |α|²) 0`,
-  and, at every zero `y ∈ U` of `α k`, the defect energy `E(σ) = μ_k (closedBall y σ)`
-  satisfies Taubes's differential inequality
-  `E(σ) ≤ (σ / 2) (1 + C' σ) (1 + C₁ (r k)^(-1/2)) E'(σ) + K σ⁴` at almost every
-  `σ ∈ (c₀ (r k)^(-1/2), σ₀)`.
+* the defect measures $`\mu_k = (r k / 4) \lvert 1 - |\alpha k|^2 - |\beta k|^2 \rvert \mu` of every
+  compact set are bounded independently of $`k`;
+* every point has a neighbourhood $`U` and constants $`C, C', C_1, K \ge 0` and $`c_0, \sigma_0 > 0`
+  such that eventually, on $`U`, $`\alpha k` is differentiable and the coarse bounds
+  $`|\alpha|^2 \le 1 + C / r`, $`|\beta|^2 \le (C / r) w_+ + C / r^2` and
+  $`|\nabla_a \alpha|^2 \le C r w_+ + C` hold, with $`w_+ = \max(1 - |\alpha|^2, 0)`, and, at every
+  zero $`y \in U` of $`\alpha k`, the defect energy
+  $`E(\sigma) = \mu_k(\operatorname{closedBall}(y, \sigma))` satisfies Taubes's differential
+  inequality
+  $`E(\sigma) \le (\sigma / 2) (1 + C' \sigma) (1 + C_1 (r k)^{-1/2}) E'(\sigma) + K \sigma^4` at
+  almost every $`\sigma \in (c_0 (r k)^{-1/2}, \sigma_0)`.
 
-Then along a subsequence `φ` the defect measures converge vaguely to a locally finite measure `ν`;
-every point has a neighbourhood `V` and constants `c, ρ₀ > 0` with `ν (closedBall y ρ) ≥ c ρ ^ 2`
-for every `y ∈ Z₀ ∩ V` and every radius `0 < ρ ≤ ρ₀`; and `Z₀` has locally finite
-two-dimensional Hausdorff measure. -/
+Then along a subsequence $`\varphi` the defect measures converge vaguely to a locally finite measure
+$`\nu`; every point has a neighbourhood $`V` and constants $`c, \rho_0 > 0` with
+$`\nu(\operatorname{closedBall}(y, \rho)) \ge c(\rho)^2` for every $`y \in Z_0 \cap V` and every
+radius $`0 < \rho \le \rho_0`; and {lean}`Z₀` has locally finite two-dimensional Hausdorff measure.
+-/
 theorem exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall
     (hE : finrank ℝ E = 4) {μ : Measure E} [μ.IsAddHaarMeasure] {α : ℕ → E → ℂ}
     {b : ℕ → E → E [⋀^Fin 1]→L[ℝ] ℝ} {β : ℕ → E → F} {r : ℕ → ℝ} (hr : Tendsto r atTop atTop)

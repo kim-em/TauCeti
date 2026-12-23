@@ -9,70 +9,75 @@ public import TauCeti.Analysis.PDE.SeibergWitten.RadialGauge.Connection
 public import TauCeti.Analysis.PDE.SeibergWitten.Rescaling
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.ContDiff.TendstoAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness modulo gauge of blown-up large-parameter Seiberg–Witten fields
 
 On a symplectic four-manifold, Taubes's large-parameter Seiberg–Witten equations read, in a flat
-chart `V` with the connection on the line `E` written `a = i b` and the normalized spinor
-`χ = ∑ⱼ αⱼ wⱼ` in a constant frame `(wⱼ)` of the positive half-spinors,
+chart $`V` with the connection on the line $`E` written $`a = i b` and the normalized spinor
+$`\chi = \sum_j \alpha_j w_j` in a constant frame $`(w_j)` of the positive half-spinors,
 
-`D_b χ = 0`,  `F + ⋆F = (r / 4) ω - q(√r χ) - η`,  `F = i F_a = -db`.
+$`D_b \chi = 0`,  $`F + \star F = (r / 4) \omega - q(\sqrt{r} \chi) - \eta`,  $`F = i F_a = -db`.
 
-Blowing a solution up by `h = (2 r)^(-1/2)` about a point `x₀`, that is pulling it back along
-`z ↦ x₀ + h • z`, gives the fields `z ↦ h • b (x₀ + h • z)` and `z ↦ αⱼ (x₀ + h • z)`, which solve
-the flat limiting equations `D_b χ = 0`, `F + ⋆F = ω / 8 - q(χ) / 2 - h² η`
-(`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`). Taubes's estimates bound the blown-up fields
-uniformly in `r`, but only up to gauge: the connection form itself can be large in a bad gauge.
-This file proves the resulting compactness theorem. Given, on every ball about the origin, uniform
-bounds on finitely many derivatives of the blown-up curvatures and on finitely many iterated
+Blowing a solution up by $`h = (2 r)^{-1/2}` about a point $`x_0`, that is pulling it back along
+$`z \mapsto x_0 + h \cdot z`, gives the fields $`z \mapsto h \cdot b (x_0 + h \cdot z)` and
+$`z \mapsto \alpha_j (x_0 + h \cdot z)`, which solve the flat limiting equations $`D_b \chi = 0`,
+$`F + \star F = \omega / 8 - q(\chi) / 2 - h^2 \eta`
+({module}`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`). Taubes's estimates bound the blown-up
+fields uniformly in $`r`, but only up to gauge: the connection form itself can be large in a bad
+gauge. This file proves the resulting compactness theorem. Given, on every ball about the origin,
+uniform bounds on finitely many derivatives of the blown-up curvatures and on finitely many iterated
 covariant derivatives of the blown-up spinor coefficients, a subsequence of the blown-up fields
 converges, after the radial gauge transformation centred at the origin
-(`TauCeti.Analysis.PDE.SeibergWitten.RadialGauge.Connection`), the connections in `Cᵏ_loc` and the
-spinor coefficients in `Cˡ_loc` on the whole of `V`, and its limit solves the unforced flat
-limiting equations
-(`TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale`). This is
-how the solutions of the flat limiting equations, among them the pulled-back plane vortices,
-arise from sequences of Seiberg–Witten solutions with `r → ∞`.
+({module}`TauCeti.Analysis.PDE.SeibergWitten.RadialGauge.Connection`), the connections in
+$`C^k_{\mathrm{loc}}` and the spinor coefficients in $`C^l_{\mathrm{loc}}` on the whole of $`V`, and
+its limit solves the unforced flat limiting equations
+({forward}`TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale`).
+This is how the solutions of the flat limiting equations, among them the pulled-back plane vortices,
+arise from sequences of Seiberg–Witten solutions with $`r \to \infty`.
 
 When the blown-up fields are smooth and bounded in every order, one subsequence converges in every
 order, and the limit is smooth
-(`TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`).
+({forward}`TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`).
 This rests on the compactness modulo gauge in every order, a diagonal extraction from the
 compactness in each finite order
-(`exists_strictMono_contDiff_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul`, in the
-namespace `TauCeti.SeibergWitten`). Smoothness of the limit is what
-the classification of flat limits through their holomorphic gauge requires.
+({name (full := TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul)}`exists_strictMono_contDiff_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul`,
+in the namespace TauCeti.SeibergWitten). Smoothness of the limit is what the classification of flat
+limits through their holomorphic gauge requires.
 
 The identification of the limit rests on the gauge invariance of the flat limiting equations and
-their passage to limits of `1`-jets, proved in `TauCeti.Analysis.PDE.SeibergWitten.Rescaling`: a
-limit of gauge transforms of blown-up solutions, converging with first derivatives at a point,
-solves the unforced flat limiting equations there
-(`sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm`, in
-the namespace `TauCeti.SeibergWitten`).
+their passage to limits of $`1`-jets, proved in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`: a limit of gauge transforms of blown-up
+solutions, converging with first derivatives at a point, solves the unforced flat limiting equations
+there
+({name (full := TauCeti.SeibergWitten.sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm)}`sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm`,
+in the namespace TauCeti.SeibergWitten).
 
 The bounds on the blown-up fields are hypotheses here: for actual solutions they are the
 rescaled derivative estimates that come from the equations by elliptic regularity. The fields are
-assumed to be defined and regular on all of `V`, but the equations are only used, at each point of
+assumed to be defined and regular on all of $`V`, but the equations are only used, at each point of
 the blown-up picture, for all large indices. For solutions on balls whose blown-up radii tend to
 infinity, the version with fields regular only on those balls, and bounds asked only for all large
-indices, is `TauCeti.Analysis.PDE.SeibergWitten.Rescaling.BallCompactness`.
+indices, is {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Rescaling.BallCompactness`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale`: Taubes's
-  compactness modulo gauge for blown-up large-parameter solutions.
-* `TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`:
+* {forward}`TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale`:
+  Taubes's compactness modulo gauge for blown-up large-parameter solutions.
+* {forward}`TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`:
   the same in every order, with a smooth limit.
-* `tendsto_norm_and_apply_one_eq_zero_and_norm_apply_zero_le_one_of_tendstoLocallyUniformly`:
-  Taubes's coarse bounds put a limit of blown-up coefficients on the canonical line, with modulus
-  at most one.
+* {forward (full := TauCeti.SeibergWitten.tendsto_norm_and_apply_one_eq_zero_and_norm_apply_zero_le_one_of_tendstoLocallyUniformly)}`tendsto_norm_and_apply_one_eq_zero_and_norm_apply_zero_le_one_of_tendstoLocallyUniformly`:
+  Taubes's coarse bounds put a limit of blown-up coefficients on the canonical line, with modulus at
+  most one.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (Proposition 4.2).
-* K. K. Uhlenbeck, *Removable singularities in Yang–Mills fields*, Comm. Math. Phys. 83 (1982),
+* K. K. Uhlenbeck, _Removable singularities in Yang–Mills fields_, Comm. Math. Phys. 83 (1982),
   11–29 (the exponential gauge).
 -/
 
@@ -89,14 +94,14 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W} (hkl : 2 + 2 = finrank ℝ V)
   {ν κ : Type*} [Fintype ν] [Fintype κ]
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance instFiniteDimensionalRealRescalingCompactness : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
-/-- The step of `exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale` at one point: if
-the blown-up fields in radial gauge centred at the origin converge in `C¹` at `y` and the original
-fields solve the large-parameter equations at `x n + h n • y` for all large `n`, the limit solves
-the unforced flat limiting equations at `y`. -/
+/-- The step of {forward}`exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale` at one
+point: if the blown-up fields in radial gauge centred at the origin converge in $`C^1` at {lean}`y`
+and the original fields solve the large-parameter equations at $`x n + h n \cdot y` for all large
+$`n`, the limit solves the unforced flat limiting equations at {lean}`y`. -/
 private theorem flat_of_tendstoContDiffAt_radialGauge_rescale (e : ν → V)
     (w : κ → positiveHalfSpinors o ρ) (ω : ⋀[ℝ]^2 V) {h r : ℕ → ℝ} {x : ℕ → V}
     {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → κ → V → ℂ} {η : ℕ → ⋀[ℝ]^2 V}
@@ -154,11 +159,11 @@ private theorem flat_of_tendstoContDiffAt_radialGauge_rescale (e : ν → V)
     simpa only [Pi.mul_def] using hcomp
 
 /-- The identification of the limit in
-`exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale` and its smooth version: if, along a
-subsequence `φ`, the blown-up fields in radial gauge centred at the origin converge with their
-first derivatives locally uniformly on `V`, and the original fields solve the large-parameter
-equations along the blown-up points with vanishing blown-up forcing, then the limit solves the
-unforced flat limiting equations everywhere. -/
+{forward}`exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale` and its smooth version: if,
+along a subsequence {lean}`φ`, the blown-up fields in radial gauge centred at the origin converge
+with their first derivatives locally uniformly on {lean}`V`, and the original fields solve the
+large-parameter equations along the blown-up points with vanishing blown-up forcing, then the limit
+solves the unforced flat limiting equations everywhere. -/
 private theorem flat_of_tendstoLocallyUniformly_radialGauge_rescale (e : ν → V)
     (w : κ → positiveHalfSpinors o ρ) (ω : ⋀[ℝ]^2 V) {h r : ℕ → ℝ} {x : ℕ → V}
     {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → κ → V → ℂ} {η : ℕ → V → ⋀[ℝ]^2 V}
@@ -199,24 +204,28 @@ private theorem flat_of_tendstoLocallyUniformly_radialGauge_rescale (e : ν → 
     ((hη y).comp hφ.tendsto_atTop) (hφ.tendsto_atTop.eventually (hD y))
     (hφ.tendsto_atTop.eventually (hF y))
 
-/-- **Taubes's compactness modulo gauge for blown-up large-parameter solutions.** Let
-`(b n, ∑ⱼ αₙⱼ wⱼ)` be fields on `V`, the connection forms of class `C^(k+2)` and the spinor
-coefficients of class `C^(l+1)`, with `1 ≤ k` and `1 ≤ l ≤ k + 1`, and let `h n ^ 2 * r n = 1 / 2`.
-Blow them up by `h n` about `x n`: `Bₙ z = h n • b n (x n + h n • z)`,
-`Aₙⱼ z = αₙⱼ (x n + h n • z)`. Suppose that
+/-- *Taubes's compactness modulo gauge for blown-up large-parameter solutions.* Let
+$`(b(n), \sum_j \alpha_{nj} w_j)` be fields on {lean}`V`, the connection forms of class $`C^{k+2}`
+and the spinor coefficients of class $`C^{l+1}`, with $`1 \le k` and $`1 \le l \le k + 1`, and let
+$`h(n)^2 \cdot r(n) = 1 / 2`. Blow them up by $`h(n)` about $`x(n)`:
+$`B_n(z) = h(n) \cdot b(n)(x(n) + h(n) \cdot z)`, $`A_{nj}(z) = \alpha_{nj}(x(n) + h(n) \cdot z)`.
+Suppose that
 
-* at each point `y`, for all large `n`, the fields solve the large-parameter equations
-  `∑ₖ ∑ⱼ (∇_{b n} αₙⱼ)(eₖ) c(eₖ) wⱼ = 0`, `F + ⋆F = (r n / 4) ω - q(√(r n) ∑ⱼ αₙⱼ wⱼ) - η n` at
-  `x n + h n • y`, with blown-up forcing `h n ^ 2 • η n (x n + h n • y) → 0`;
-* on every ball about the origin, the derivatives of order at most `k + 1` of the blown-up
-  curvatures `dBₙ` and the iterated covariant derivatives `∇ʲ_{Bₙ} Aₙⱼ` of order at most `l + 1`
-  are bounded uniformly in `n` and `j`.
+* at each point $`y`, for all large $`n`, the fields solve the large-parameter equations
+  $`\sum_k \sum_j (\nabla_{b(n)} \alpha_{nj})(e_k)\, c(e_k)\, w_j = 0`,
+  $`F + \star F = (r(n) / 4)\, \omega - q(\sqrt{r(n)} \sum_j \alpha_{nj} w_j) - \eta(n)` at
+  $`x n + h n \cdot y`, with blown-up forcing $`h(n)^2 \cdot \eta(n)(x(n) + h(n) \cdot y) \to 0`;
+* on every ball about the origin, the derivatives of order at most $`k + 1` of the blown-up
+  curvatures $`dB_n` and the iterated covariant derivatives $`\nabla^j_{B_n} A_{nj}` of order at
+  most $`l + 1` are bounded uniformly in $`n` and $`j`.
 
 Then along a subsequence the blown-up fields in radial gauge centred at the origin converge on all
-of `V`: the radial connections `K (dBₙ)` with their derivatives of order at most `k`, and the
-transformed sections `(uₙ Aₙⱼ)ⱼ`, `uₙ = exp (i K Bₙ)`, with their derivatives of order at most `l`,
-locally uniformly. The limit `(b', α')` is of class `Cᵏ × Cˡ` and solves the unforced flat limiting
-equations `∑ₖ ∑ⱼ (∇_{b'} α'ⱼ)(eₖ) c(eₖ) wⱼ = 0`, `F + ⋆F = ω / 8 - q(∑ⱼ α'ⱼ wⱼ) / 2` everywhere. -/
+of {lean}`V`: the radial connections $`K(dB_n)` with their derivatives of order at most {lean}`k`,
+and the transformed sections $`(u_n A_{nj})_j`, $`u_n = \exp(i(K, B_n))`, with their derivatives of
+order at most {lean}`l`, locally uniformly. The limit $`(b', \alpha')` is of class $`C^k \times C^l`
+and solves the unforced flat limiting equations
+$`\sum_k \sum_j (\nabla_{b'} \alpha'_j)(e_k)\, c(e_k)\, w_j = 0`,
+$`F + \star F = \omega / 8 - q(\sum_j \alpha'_j w_j) / 2` everywhere. -/
 theorem exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale (e : ν → V)
     (w : κ → positiveHalfSpinors o ρ) (ω : ⋀[ℝ]^2 V) {h r : ℕ → ℝ} {x : ℕ → V}
     {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → κ → V → ℂ} {η : ℕ → V → ⋀[ℝ]^2 V} {k l : ℕ}
@@ -268,22 +277,25 @@ theorem exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale (e : ν �
       (hb'.of_le (by exact_mod_cast hk)) (hα'.of_le (by exact_mod_cast hl))
       (fun m hm ↦ hconv m (by omega)) (fun m hm ↦ hconvα m (by omega)) hD hF hη⟩
 
-/-- **Smooth compactness modulo gauge for blown-up large-parameter solutions.** Let
-`(b n, ∑ⱼ αₙⱼ wⱼ)` be smooth fields on `V` with `h n ^ 2 * r n = 1 / 2`, blown up by `h n` about
-`x n`: `Bₙ z = h n • b n (x n + h n • z)`, `Aₙⱼ z = αₙⱼ (x n + h n • z)`. Suppose that
+/-- *Smooth compactness modulo gauge for blown-up large-parameter solutions.* Let
+$`(b(n), \sum_j \alpha_{nj} w_j)` be smooth fields on {lean}`V` with $`h(n)^2 \cdot r(n) = 1 / 2`,
+blown up by $`h(n)` about $`x(n)`: $`B_n(z) = h(n) \cdot b(n)(x(n) + h(n) \cdot z)`,
+$`A_{nj}(z) = \alpha_{nj}(x(n) + h(n) \cdot z)`. Suppose that
 
-* at each point `y`, for all large `n`, the fields solve the large-parameter equations
-  `∑ₖ ∑ⱼ (∇_{b n} αₙⱼ)(eₖ) c(eₖ) wⱼ = 0`, `F + ⋆F = (r n / 4) ω - q(√(r n) ∑ⱼ αₙⱼ wⱼ) - η n` at
-  `x n + h n • y`, with blown-up forcing `h n ^ 2 • η n (x n + h n • y) → 0`;
-* for every order `m` and on every ball about the origin, the derivatives of order `m` of the
-  blown-up curvatures `dBₙ` and the iterated covariant derivatives `∇ᵐ_{Bₙ} Aₙⱼ` are bounded
-  uniformly in `n` and `j`.
+* at each point $`y`, for all large $`n`, the fields solve the large-parameter equations
+  $`\sum_k \sum_j (\nabla_{b(n)} \alpha_{nj})(e_k)\, c(e_k)\, w_j = 0`,
+  $`F + \star F = (r(n) / 4)\, \omega - q(\sqrt{r(n)} \sum_j \alpha_{nj} w_j) - \eta(n)` at
+  $`x n + h n \cdot y`, with blown-up forcing $`h(n)^2 \cdot \eta(n)(x(n) + h(n) \cdot y) \to 0`;
+* for every order $`m` and on every ball about the origin, the derivatives of order $`m` of the
+  blown-up curvatures $`dB_n` and the iterated covariant derivatives $`\nabla^m_{B_n} A_{nj}` are
+  bounded uniformly in $`n` and $`j`.
 
-Then along one subsequence the blown-up fields in radial gauge centred at the origin converge on
-all of `V` in every order: the radial connections `K (dBₙ)` and the transformed sections
-`(uₙ Aₙⱼ)ⱼ`, `uₙ = exp (i K Bₙ)`, with their derivatives of every order, locally uniformly. The
-limit `(b', α')` is smooth and solves the unforced flat limiting equations
-`∑ₖ ∑ⱼ (∇_{b'} α'ⱼ)(eₖ) c(eₖ) wⱼ = 0`, `F + ⋆F = ω / 8 - q(∑ⱼ α'ⱼ wⱼ) / 2` everywhere. -/
+Then along one subsequence the blown-up fields in radial gauge centred at the origin converge on all
+of {lean}`V` in every order: the radial connections $`K(dB_n)` and the transformed sections
+$`(u_n A_{nj})_j`, $`u_n = \exp(i(K, B_n))`, with their derivatives of every order, locally
+uniformly. The limit $`(b', \alpha')` is smooth and solves the unforced flat limiting equations
+$`\sum_k \sum_j (\nabla_{b'} \alpha'_j)(e_k)\, c(e_k)\, w_j = 0`,
+$`F + \star F = \omega / 8 - q(\sum_j \alpha'_j w_j) / 2` everywhere. -/
 theorem exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale (e : ν → V)
     (w : κ → positiveHalfSpinors o ρ) (ω : ⋀[ℝ]^2 V) {h r : ℕ → ℝ} {x : ℕ → V}
     {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → κ → V → ℂ} {η : ℕ → V → ⋀[ℝ]^2 V}
@@ -331,12 +343,13 @@ theorem exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale (
       (fun m _ ↦ hconvα m) hD hF hη⟩
 
 omit [Fact (finrank ℝ V = 4)] in
-/-- **Taubes's coarse bounds in a limit of blown-up coefficients.** Let unit gauges `u n` times
-the coefficients `(α (φ n), β (φ n))`, blown up by `h (φ n)` about `x (φ n)`, converge locally
-uniformly to `α'` along indices `φ n → ∞`. Then the moduli of the blown-up coefficients converge
-to those of `α'`. If moreover the coarse bounds `|α n|² ≤ 1 + K / r n` and `|β n|² ≤ K / r n`
-hold at the blown-up points for all large `n`, with `r n → ∞`, then the second component of `α'`
-vanishes and `|α' 0| ≤ 1`. -/
+/-- *Taubes's coarse bounds in a limit of blown-up coefficients.* Let unit gauges $`u(n)` times the
+coefficients $`(\alpha(\varphi(n)), \beta(\varphi(n)))`, blown up by $`h(\varphi(n))` about
+$`x(\varphi(n))`, converge locally uniformly to {lean}`α'` along indices $`\varphi n \to \infty`.
+Then the moduli of the blown-up coefficients converge to those of {lean}`α'`. If moreover the coarse
+bounds $`|\alpha(n)|^2 \le 1 + K / r(n)` and $`|\beta(n)|^2 \le K / r(n)` hold at the blown-up
+points for all large $`n`, with $`r n \to \infty`, then the second component of {lean}`α'` vanishes
+and $`|\alpha' 0| \le 1`. -/
 theorem tendsto_norm_and_apply_one_eq_zero_and_norm_apply_zero_le_one_of_tendstoLocallyUniformly
     {h r : ℕ → ℝ} {x : ℕ → V} {α β u : ℕ → V → ℂ} {φ : ℕ → ℕ} {α' : V → Fin 2 → ℂ} {K : ℝ}
     (hr : Tendsto r atTop atTop) (hφ : Tendsto φ atTop atTop) (hu : ∀ n z, ‖u n z‖ = 1)

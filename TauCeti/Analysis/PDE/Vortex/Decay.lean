@@ -11,66 +11,74 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.ExponentialDecay
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of the curvature of a plane vortex
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has connection
-`a = i (b₁ ds + b₂ dt)`, curvature `F_a = i (∂₁ b₂ - ∂₂ b₁) ds ∧ dt` and section
-`α = 2 (p + i q)`, so `|α|² = 4 (p² + q²)`. The curvature equation of a vortex reads
-`∂₁ b₂ - ∂₂ b₁ = -(1 - |α|²) / 8`, so the curvature is controlled by the modulus defect
-`1 - |α|²`.
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has
+connection $`a = i (b_1 \, ds + b_2 \, dt)`, curvature
+$`F_a = i (\partial_1 b_2 - \partial_2 b_1) \, ds \wedge dt` and section $`\alpha = 2 (p + i q)`, so
+$`|\alpha|^2 = 4 (p^2 + q^2)`. The curvature equation of a vortex reads
+$`\partial_1 b_2 - \partial_2 b_1 = -(1 - |\alpha|^2) / 8`, so the curvature is controlled by the
+modulus defect $`1 - |\alpha|^2`.
 
-For a vortex on the whole plane with `|α| → 1` at infinity, the modulus defect decays
-exponentially at every rate `c < 1 / 2`: there is `K` with `1 - |α(z)|² ≤ K exp (-c |z|)`. Here
-`1 / 2` is the mass of the vacuum, the square root of the constant `1 / 4` in
-`L₀* L₀ = -Δ + 1 / 4` (`TauCeti.Vortex.temperedVacuumAdjoint_temperedVacuumOperator`). The proof
-applies the exterior comparison principle `TauCeti.le_mul_exp_of_sq_mul_le_laplacian` to
-`u = -log |α|²`: off the zeros of `α` the scalar equation
-`Δ log |α|² = (|α|² - 1) / 4` (`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`) gives
-`Δ u = (1 - |α|²) / 4 ≥ (|α|² / 4) u`, and `|α|² / 4 ≥ c²` outside a large disc. Since
-`0 ≤ 1 - |α|² ≤ u`, the bound passes to the modulus defect, hence to the curvature, which is
-therefore integrable for every additive Haar measure on the plane. This is the curvature
-integrability needed to state the flux identity `(2π)⁻¹ ∫ i F_a = m`.
+For a vortex on the whole plane with $`|\alpha| \to 1` at infinity, the modulus defect decays
+exponentially at every rate $`c < 1 / 2`: there is $`K` with
+$`1 - |\alpha(z)|^2 \le K \exp(-c |z|)`. Here $`1 / 2` is the mass of the vacuum, the square root of
+the constant $`1 / 4` in $`L_0^* L_0 = -\Delta + 1 / 4`
+({name (scope := "TauCeti.Analysis.PDE.Vortex.VacuumOperator.Sobolev")}`TauCeti.Vortex.temperedVacuumAdjoint_temperedVacuumOperator`).
+The proof applies the exterior comparison principle
+{name}`TauCeti.le_mul_exp_of_sq_mul_le_laplacian` to $`u = -\log |\alpha|^2`: off the zeros of
+$`\alpha` the scalar equation $`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4`
+({name}`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`) gives
+$`\Delta u = (1 - |\alpha|^2) / 4 \ge (|\alpha|^2 / 4) u`, and $`|\alpha|^2 / 4 \ge c^2` outside a
+large disc. Since $`0 \le 1 - |\alpha|^2 \le u`, the bound passes to the modulus defect, hence to
+the curvature, which is therefore integrable for every additive Haar measure on the plane. This is
+the curvature integrability needed to state the flux identity $`(2\pi)^{-1} \int i F_a = m`.
 
 The same subsolution property gives a local estimate, uniform over all vortices. Where
-`|α|² ≥ 4 c²` on a disc of radius `R` about `z`, with `0 < c ≤ 1 / 2`, the defect `-log |α|²` is
-at most `log (1 / (4 c²))` and satisfies `c² u ≤ Δ u`, so the interior comparison principle
-`TauCeti.le_two_mul_mul_exp_of_mul_le_laplacian` bounds it at the centre: for every `0 ≤ k < c`,
+$`|\alpha|^2 \ge 4 c^2` on a disc of radius $`R` about $`z`, with $`0 < c \le 1 / 2`, the defect
+$`-\log |\alpha|^2` is at most $`\log (1 / (4 c^2))` and satisfies $`c^2 u \le \Delta u`, so the
+interior comparison principle {name}`TauCeti.le_two_mul_mul_exp_of_mul_le_laplacian` bounds it at
+the centre: for every $`0 \le k < c`,
 
-`1 - |α(z)|² ≤ -log |α(z)|² ≤ 2 log (1 / (4 c²)) exp (-k (R - 2 c / (c² - k²)))`.
+$`1 - |\alpha(z)|^2 \le -\log |\alpha(z)|^2 \le 2 \log (1 / (4 c^2)) \exp (-k (R - 2 c / (c^2 - k^2)))`.
 
-The constant depends only on `c` and `k`, not on the vortex, its degree or the position of its
-zeros. So, deep inside a region where `|α|` stays away from zero, for instance between widely
+The constant depends only on $`c` and $`k`, not on the vortex, its degree or the position of its
+zeros. So, deep inside a region where $`|\alpha|` stays away from zero, for instance between widely
 separated clusters of zeros, a vortex is exponentially close to the vacuum, and so is its
 curvature.
 
 ## Main results
 
-* `TauCeti.Vortex.one_sub_normSq_le_neg_log_mul_exp`: if `|α|² ≥ σ ≥ 4 c²` outside the disc of
-  radius `R`, then `1 - |α(z)|² ≤ -log σ · exp (-c (|z| - R))` there.
-* `TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`: `1 - |α|² ≤ K exp (-c |z|)` for every
-  `c < 1 / 2`.
-* `TauCeti.Vortex.exists_abs_curvature_le_mul_exp`: the same bound for the curvature coefficient
-  `∂₁ b₂ - ∂₂ b₁`.
-* `TauCeti.Vortex.isBigO_norm_pow_mul_one_sub_normSq`: the modulus defect beats every polynomial
-  weight.
-* `TauCeti.Vortex.integrable_one_sub_normSq_smul_of_isBigO`,
-  `TauCeti.Vortex.integrable_one_sub_normSq`, `TauCeti.Vortex.integrable_curvature`: the modulus
-  defect against a polynomially bounded continuous weight, the modulus defect itself and the
-  curvature are integrable.
-* `TauCeti.Vortex.neg_log_normSq_le_mul_exp_of_forall_le_normSq`,
-  `TauCeti.Vortex.one_sub_normSq_le_mul_exp_of_forall_le_normSq`,
-  `TauCeti.Vortex.abs_curvature_le_mul_exp_of_forall_le_normSq`: where `|α|² ≥ 4 c²` on a disc of
-  radius `R`, the logarithmic defect, the modulus defect and the curvature at its centre are at
-  most constant multiples of `exp (-k R)` for every `k < c`, with constants depending only on `c`
-  and `k`.
+* {forward}`TauCeti.Vortex.one_sub_normSq_le_neg_log_mul_exp`: if $`|\alpha|^2 \ge \sigma \ge 4 c^2`
+  outside the disc of radius $`R`, then
+  $`1 - |\alpha(z)|^2 \le -\log \sigma \cdot \exp (-c (|z| - R))` there.
+* {forward}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`: $`1 - |\alpha|^2 \le K \exp (-c |z|)`
+  for every $`c < 1 / 2`.
+* {forward}`TauCeti.Vortex.exists_abs_curvature_le_mul_exp`: the same bound for the curvature
+  coefficient $`\partial_1 b_2 - \partial_2 b_1`.
+* {forward}`TauCeti.Vortex.isBigO_norm_pow_mul_one_sub_normSq`: the modulus defect beats every
+  polynomial weight.
+* {forward}`TauCeti.Vortex.integrable_one_sub_normSq_smul_of_isBigO`,
+  {forward}`TauCeti.Vortex.integrable_one_sub_normSq`,
+  {forward}`TauCeti.Vortex.integrable_curvature`: the modulus defect against a polynomially bounded
+  continuous weight, the modulus defect itself and the curvature are integrable.
+* {forward}`TauCeti.Vortex.neg_log_normSq_le_mul_exp_of_forall_le_normSq`,
+  {forward}`TauCeti.Vortex.one_sub_normSq_le_mul_exp_of_forall_le_normSq`,
+  {forward}`TauCeti.Vortex.abs_curvature_le_mul_exp_of_forall_le_normSq`: where
+  $`|\alpha|^2 \ge 4 c^2` on a disc of radius $`R`, the logarithmic defect, the modulus defect and
+  the curvature at its centre are at most constant multiples of $`\exp(-k(R))` for every $`k < c`,
+  with constants depending only on $`c` and $`k`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -84,9 +92,9 @@ open Asymptotics Complex Filter Metric MeasureTheory Topology InnerProductSpace 
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- At a point where `4 c² ≤ |α|² ≤ 1` and `α ≠ 0`, the logarithmic modulus defect
-`u = -log |α|²` of a vortex satisfies `c² u ≤ Δ u`: the scalar equation gives
-`Δ u = (1 - |α|²) / 4`, and `|α|² u ≤ 1 - |α|²`. -/
+/-- At a point where $`4 c^2 \le |\alpha|^2 \le 1` and $`\alpha \ne 0`, the logarithmic modulus
+defect $`u = -\log |\alpha|^2` of a vortex satisfies $`c^2 u \le \Delta u`: the scalar equation
+gives $`\Delta u = (1 - |\alpha|^2) / 4`, and $`|\alpha|^2 u \le 1 - |\alpha|^2`. -/
 private theorem sq_mul_neg_log_normSq_le_laplacian
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0) {c : ℝ} {z : ℂ} (hc : 4 * c ^ 2 ≤ 4 * (x z 2 ^ 2 + x z 3 ^ 2))
@@ -111,13 +119,14 @@ private theorem sq_mul_neg_log_normSq_le_laplacian
   rw [hΔ]
   linarith
 
-/-- **Exponential decay from a lower bound on the modulus.** Let `x` be a vortex on the whole plane
-whose section satisfies `|α| → 1` at infinity, and suppose `|α|² ≥ σ` on `‖z‖ ≥ R`, where `R > 0`,
-`σ > 0` and `4 c² ≤ σ` for a rate `c ≥ 0`. Then on `‖z‖ ≥ R`,
+/-- *Exponential decay from a lower bound on the modulus.* Let {lean}`x` be a vortex on the whole
+plane whose section satisfies $`|\alpha| \to 1` at infinity, and suppose $`|\alpha|^2 \ge \sigma` on
+$`\|z\| \ge R`, where $`R > 0`, $`\sigma > 0` and $`4 c^2 \le \sigma` for a rate $`c \ge 0`. Then on
+$`\|z\| \ge R`,
 
-`1 - |α(z)|² ≤ -log σ · exp (-c (‖z‖ - R))`.
+$`1 - |\alpha(z)|^2 \le -\log \sigma \cdot \exp (-c (\|z\| - R))`.
 
-The constant depends only on `σ`, `R` and `c`, not on the vortex. -/
+The constant depends only on {lean}`σ`, {lean}`R` and {lean}`c`, not on the vortex. -/
 theorem one_sub_normSq_le_neg_log_mul_exp
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -147,7 +156,8 @@ theorem one_sub_normSq_le_neg_log_mul_exp
     _ ≤ -Real.log σ * Real.exp (-(c * (‖z‖ - R))) :=
       TauCeti.le_mul_exp_of_sq_mul_le_laplacian hR hc₀ hM hucont hucd hsub hbdry hulim hz
 
-/-- The case `0 ≤ c` of `exists_one_sub_normSq_le_mul_exp`, with a nonnegative constant. -/
+/-- The case $`0 \le c` of {forward}`exists_one_sub_normSq_le_mul_exp`, with a nonnegative constant.
+-/
 private theorem exists_one_sub_normSq_le_mul_exp_of_nonneg
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -175,9 +185,9 @@ private theorem exists_one_sub_normSq_le_mul_exp_of_nonneg
   exact ⟨max K 0, le_max_right _ _, fun z ↦ (hK z).trans
     (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_pos _).le)⟩
 
-/-- **Exponential decay of the modulus defect of a plane vortex.** A vortex on the whole plane
-whose section satisfies `|α| → 1` at infinity has `1 - |α(z)|² ≤ K exp (-c |z|)` for every rate
-`c < 1 / 2`, with a constant `K` depending on `c`. -/
+/-- *Exponential decay of the modulus defect of a plane vortex.* A vortex on the whole plane whose
+section satisfies $`|\alpha| \to 1` at infinity has $`1 - |\alpha(z)|^2 \le K \exp(-c |z|)` for
+every rate $`c < 1 / 2`, with a constant $`K` depending on {lean}`c`. -/
 theorem exists_one_sub_normSq_le_mul_exp
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -190,9 +200,9 @@ theorem exists_one_sub_normSq_le_mul_exp
   exact Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_right (le_max_left _ _)
     (norm_nonneg _)))
 
-/-- **Exponential decay of the curvature of a plane vortex.** A vortex on the whole plane whose
-section satisfies `|α| → 1` at infinity has curvature coefficient bounded by `K exp (-c |z|)` for
-every rate `c < 1 / 2`. -/
+/-- *Exponential decay of the curvature of a plane vortex.* A vortex on the whole plane whose
+section satisfies $`|\alpha| \to 1` at infinity has curvature coefficient bounded by
+$`K \exp (-c |z|)` for every rate $`c < 1 / 2`. -/
 theorem exists_abs_curvature_le_mul_exp
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -207,13 +217,14 @@ theorem exists_abs_curvature_le_mul_exp
   rw [curvature_eq_of_equation_eq_zero (hsol z), abs_neg, abs_of_nonneg (by linarith)]
   linarith [hK z]
 
-/-- **A vortex is exponentially close to the vacuum deep inside the region `|α| ≥ 2 c`.** Let `x`
-be a vortex on the whole plane whose section satisfies `|α| → 1` at infinity, and let `0 ≤ k < c`.
-If `|α|² ≥ 4 c²` on the closed disc of radius `R ≥ 0` about `z`, then at its centre
+/-- *A vortex is exponentially close to the vacuum deep inside the region $`|\alpha| \ge 2 c`.* Let
+{lean}`x` be a vortex on the whole plane whose section satisfies $`|\alpha| \to 1` at infinity, and
+let $`0 \le k < c`. If $`|\alpha|^2 \ge 4 c^2` on the closed disc of radius $`R \ge 0` about
+{lean}`z`, then at its centre
 
-`-log |α(z)|² ≤ 2 log (1 / (4 c²)) exp (-k (R - 2 c / (c² - k²)))`.
+$`-\log |\alpha(z)|^2 \le 2 \log (1 / (4 c^2)) \exp (-k (R - 2 c / (c^2 - k^2)))`.
 
-The constant depends only on `c` and `k`. -/
+The constant depends only on {lean}`c` and {lean}`k`. -/
 theorem neg_log_normSq_le_mul_exp_of_forall_le_normSq
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -242,11 +253,12 @@ theorem neg_log_normSq_le_mul_exp_of_forall_le_normSq
     (fun w hw ↦ neg_le_neg (Real.log_le_log hc4 (hball w (sphere_subset_closedBall hw))))
   simpa [Complex.finrank_real_complex] using hle
 
-/-- **The modulus defect of a vortex is exponentially small deep inside the region `|α| ≥ 2 c`.**
-Let `x` be a vortex on the whole plane whose section satisfies `|α| → 1` at infinity, and let
-`0 ≤ k < c`. If `|α|² ≥ 4 c²` on the closed disc of radius `R ≥ 0` about `z`, then
+/-- *The modulus defect of a vortex is exponentially small deep inside the region
+$`|\alpha| \ge 2 c`.* Let {lean}`x` be a vortex on the whole plane whose section satisfies
+$`|\alpha| \to 1` at infinity, and let $`0 \le k < c`. If $`|\alpha|^2 \ge 4 c^2` on the closed disc
+of radius $`R \ge 0` about {lean}`z`, then
 
-`1 - |α(z)|² ≤ 2 log (1 / (4 c²)) exp (-k (R - 2 c / (c² - k²)))`. -/
+$`1 - |\alpha(z)|^2 \le 2 \log (1 / (4 c^2)) \exp (-k (R - 2 c / (c^2 - k^2)))`. -/
 theorem one_sub_normSq_le_mul_exp_of_forall_le_normSq
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -262,11 +274,11 @@ theorem one_sub_normSq_le_mul_exp_of_forall_le_normSq
   linarith [Real.log_le_sub_one_of_pos hpos,
     neg_log_normSq_le_mul_exp_of_forall_le_normSq hp hq hsol hlim hk hkc hR hball]
 
-/-- **The curvature of a vortex is exponentially small deep inside the region `|α| ≥ 2 c`.** Let
-`x` be a vortex on the whole plane whose section satisfies `|α| → 1` at infinity, and let
-`0 ≤ k < c`. If `|α|² ≥ 4 c²` on the closed disc of radius `R ≥ 0` about `z`, then the curvature
-coefficient `∂₁ b₂ - ∂₂ b₁` at `z` is at most
-`log (1 / (4 c²)) exp (-k (R - 2 c / (c² - k²))) / 4` in absolute value. -/
+/-- *The curvature of a vortex is exponentially small deep inside the region $`|\alpha| \ge 2 c`.*
+Let {lean}`x` be a vortex on the whole plane whose section satisfies $`|\alpha| \to 1` at infinity,
+and let $`0 \le k < c`. If $`|\alpha|^2 \ge 4 c^2` on the closed disc of radius $`R \ge 0` about
+{lean}`z`, then the curvature coefficient $`\partial_1 b_2 - \partial_2 b_1` at {lean}`z` is at most
+$`\log (1 / (4 c^2)) \exp (-k (R - 2 c / (c^2 - k^2))) / 4` in absolute value. -/
 theorem abs_curvature_le_mul_exp_of_forall_le_normSq
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -280,8 +292,8 @@ theorem abs_curvature_le_mul_exp_of_forall_le_normSq
   rw [curvature_eq_of_equation_eq_zero (hsol z), abs_neg, abs_of_nonneg (by linarith)]
   linarith [one_sub_normSq_le_mul_exp_of_forall_le_normSq hp hq hsol hlim hk hkc hR hball]
 
-/-- The modulus defect `1 - |α|²` of a vortex beats every polynomial weight: `‖z‖ʲ (1 - |α|²)` is
-`O(exp (-‖z‖ / 8))` at infinity. -/
+/-- The modulus defect $`1 - |\alpha|^2` of a vortex beats every polynomial weight:
+$`\|z\|^j (1 - |\alpha|^2)` is $`O(\exp (-\|z\| / 8))` at infinity. -/
 theorem isBigO_norm_pow_mul_one_sub_normSq
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -302,9 +314,9 @@ theorem isBigO_norm_pow_mul_one_sub_normSq
 
 variable (μ : Measure ℂ) [μ.IsAddHaarMeasure]
 
-/-- **Integrability of polynomial moments of the modulus defect.** For a `C²` vortex on the whole
-plane whose section satisfies `|α| → 1` at infinity, the modulus defect `1 - |α|²` against a
-continuous weight `g` with `g = O(‖z‖ᵏ)` at infinity is integrable. -/
+/-- *Integrability of polynomial moments of the modulus defect.* For a $`C^2` vortex on the whole
+plane whose section satisfies $`|\alpha| \to 1` at infinity, the modulus defect $`1 - |\alpha|^2`
+against a continuous weight {lean}`g` with $`g = O(\|z\|^k)` at infinity is integrable. -/
 theorem integrable_one_sub_normSq_smul_of_isBigO {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -321,8 +333,8 @@ theorem integrable_one_sub_normSq_smul_of_isBigO {E : Type*} [NormedAddCommGroup
   exact memLp_one_iff_integrable.1
     (hc.memLp_of_isBigO_exp_neg_mul_norm (by norm_num) hdec 1 one_ne_zero)
 
-/-- The modulus defect `1 - |α|²` of a vortex on the whole plane with `|α| → 1` at infinity is
-integrable. -/
+/-- The modulus defect $`1 - |\alpha|^2` of a vortex on the whole plane with $`|\alpha| \to 1` at
+infinity is integrable. -/
 theorem integrable_one_sub_normSq
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -331,8 +343,8 @@ theorem integrable_one_sub_normSq
   simpa using integrable_one_sub_normSq_smul_of_isBigO μ hp hq hsol hlim continuous_const
     ((isBigO_refl (fun _ : ℂ ↦ (1 : ℝ)) _).congr_right fun z ↦ (pow_zero ‖z‖).symm)
 
-/-- The modulus defect `1 - |α|²` of a vortex on the whole plane with `|α| → 1` at infinity is
-square integrable. -/
+/-- The modulus defect $`1 - |\alpha|^2` of a vortex on the whole plane with $`|\alpha| \to 1` at
+infinity is square integrable. -/
 theorem memLp_one_sub_normSq
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -348,8 +360,9 @@ theorem memLp_one_sub_normSq
   rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), abs_of_nonneg (by linarith)]
   nlinarith [h₀, h₁]
 
-/-- **Integrability of the curvature of a plane vortex.** A vortex on the whole plane whose
-section satisfies `|α| → 1` at infinity has integrable curvature coefficient `∂₁ b₂ - ∂₂ b₁`. -/
+/-- *Integrability of the curvature of a plane vortex.* A vortex on the whole plane whose section
+satisfies $`|\alpha| \to 1` at infinity has integrable curvature coefficient
+$`\partial_1 b_2 - \partial_2 b_1`. -/
 theorem integrable_curvature
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)

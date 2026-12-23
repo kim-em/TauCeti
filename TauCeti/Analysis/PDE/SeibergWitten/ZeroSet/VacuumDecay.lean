@@ -11,87 +11,98 @@ public import TauCeti.Analysis.PDE.SeibergWitten.NormSqGradient
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of the vacuum defect where the spinor is not small
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β` and vacuum defect
-`w₊ = max (1 - |α|²) 0`. Away from the zeros of `α` the solution is exponentially close to the
-vacuum on the length scale `h = (2 r)^(-1/2)`. This file proves the decay mechanism behind that
-statement, in a flat chart: on a ball of radius `R` on which `|α|² ≥ θ`, the vacuum defect at the
-centre is
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta` and vacuum defect
+$`w_+ = \max(1 - |\alpha|^2, 0)`. Away from the zeros of $`\alpha` the solution is exponentially
+close to the vacuum on the length scale $`h = (2 r)^{-1/2}`. This file proves the decay mechanism
+behind that statement, in a flat chart: on a ball of radius $`R` on which $`|\alpha|^2 \ge \theta`,
+the vacuum defect at the centre is
 
-`1 - |α(z)|² ≤ 1216 C² / (θ³ r) + 2 log θ⁻¹ e^{2n/3} exp (-√(θ r) R / 4)`
+$`1 - |\alpha(z)|^2 \le 1216 C^2 / (\theta^3 r) + 2 \log \theta^{-1} e^{2n/3} \exp(-\sqrt{\theta r} R / 4)`
 
-(`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`), with `n` the dimension of the chart and
-`C` the constant of Taubes's coarse bounds.
+({forward}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`), with $`n` the dimension of the
+chart and $`C` the constant of Taubes's coarse bounds.
 
-The function that decays is `u = -log |α|²`, not `1 - |α|²`. The projected Weitzenböck equation
-`∇*∇α = (r / 4) (1 - |α|² - |β|²) α + 𝔞` gives
+The function that decays is $`u = -\log |\alpha|^2`, not $`1 - |\alpha|^2`. The projected
+Weitzenböck equation
+$`\nabla^*\nabla\alpha = (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha + \mathfrak{a}` gives
 
-`Δ |α|² / 2 = |∇_a α|² - (r / 4) (1 - |α|² - |β|²) |α|² - Re ⟪𝔞, α⟫`,
+$`\Delta |\alpha|^2 / 2 = |\nabla_a \alpha|^2 - (r / 4) (1 - |\alpha|^2 - |\beta|^2) |\alpha|^2 - \operatorname{Re} \langle \mathfrak{a}, \alpha \rangle`,
 
-whose gradient term `|∇_a α|²`, of size `r w₊`, has the wrong sign for a maximum principle. Taking
-the logarithm adds `|∇ |α|²|² / |α|⁴`, and for a complex-linear `∇_a α` the identity
-`|∇ |α|²|² = 2 |α|² |∇_a α|²` cancels it exactly: then `Δ log |α|²` sees only the curvature, as for
-the vortex equations. In general the defect is controlled by the `J`-antilinear part
-`∂bar_a α` (`TauCeti.SeibergWitten.covariantDBar`): for every `ε > 0`,
+whose gradient term $`|\nabla_a \alpha|^2`, of size $`r w_+`, has the wrong sign for a maximum
+principle. Taking the logarithm adds $`|\nabla |\alpha|^2|^2 / |\alpha|^4`, and for a complex-linear
+$`\nabla_a \alpha` the identity $`|\nabla |\alpha|^2|^2 = 2 |\alpha|^2 |\nabla_a \alpha|^2` cancels
+it exactly: then $`\Delta \log |\alpha|^2` sees only the curvature, as for the vortex equations. In
+general the defect is controlled by the $`J`-antilinear part $`\bar\partial_a \alpha`
+({name}`TauCeti.SeibergWitten.covariantDBar`): for every $`\varepsilon > 0`,
 
-`2 |α|² ((1 - ε) |∇_a α|² - (2 + 18 / ε) |∂bar_a α|²) ≤ |∇ |α|²|²`
+$`2 |\alpha|^2 ((1 - \varepsilon) |\nabla_a \alpha|^2 - (2 + 18 / \varepsilon) |\bar\partial_a \alpha|^2) \le |\nabla |\alpha|^2|^2`
 
 with Hilbert–Schmidt norms over an orthonormal basis
-(`TauCeti.SeibergWitten.two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq`, in
-`TauCeti.Analysis.PDE.SeibergWitten.NormSqGradient`). The Laplacian of the logarithm is
-`ContDiffAt.laplacian_log`.
+({name}`TauCeti.SeibergWitten.two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq`, in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.NormSqGradient`). The Laplacian of the logarithm is
+{name}`ContDiffAt.laplacian_log`.
 
-With `ε = θ / (8 C)`, the coarse bounds `|β|² ≤ (C / r) w₊ + C / r²`,
-`|∇_a α|² + r |∇β|² ≤ C r w₊ + C`, `|α|² ≤ 1 + C / r` and `|∂bar_a α|² ≤ C` absorb every error into
-a quarter of the potential `(r / 2) w₊`, and `1 - |α|² ≥ |α|² u ≥ θ u` turns the rest into the
-screened inequality `Δ u ≥ (θ r / 4) u - 304 C² / θ²` on the ball. The interior decay estimate for
-subsolutions of `-Δ + c²`
-(`TauCeti.le_div_sq_add_two_mul_mul_exp_of_mul_sub_le_laplacian`), with `c² = θ r / 4`, and
-`1 - |α|² ≤ u` conclude.
+With $`\varepsilon = \theta / (8 C)`, the coarse bounds $`|\beta|^2 \le (C / r) w_+ + C / r^2`,
+$`|\nabla_a \alpha|^2 + r |\nabla\beta|^2 \le C r w_+ + C`, $`|\alpha|^2 \le 1 + C / r` and
+$`|\bar\partial_a \alpha|^2 \le C` absorb every error into a quarter of the potential
+$`(r / 2) w_+`, and $`1 - |\alpha|^2 \ge |\alpha|^2 u \ge \theta u` turns the rest into the screened
+inequality $`\Delta u \ge (\theta r / 4) u - 304 C^2 / \theta^2` on the ball. The interior decay
+estimate for subsolutions of $`-\Delta + c^2`
+({name}`TauCeti.le_div_sq_add_two_mul_mul_exp_of_mul_sub_le_laplacian`), with $`c^2 = \theta r / 4`,
+and $`1 - |\alpha|^2 \le u` conclude.
 
 On a manifold the estimate is read in a chart, where the Laplace–Beltrami operator of the metric
-`g` is the operator in non-divergence form `L = ∑ᵢⱼ Aⁱʲ ∂ᵢ∂ⱼ + ∂_v` with `A = g⁻¹` and the drift
-`v = -gⁱʲ Γᵏᵢⱼ`, and `|∇ |α|²|²` is `∑ᵢⱼ Aⁱʲ ∂ᵢ|α|² ∂ⱼ|α|²`. The pointwise inequality is the same,
-since `L (log s) = L s / s - ∑ᵢⱼ Aⁱʲ ∂ᵢs ∂ⱼs / s²`
-(`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_log`), and the decay estimate for screened
+$`g` is the operator in non-divergence form
+$`L = \sum_{ij} A^{ij} \partial_i\partial_j + \partial_v` with $`A = g^{-1}` and the drift
+$`v = -g^{ij} \Gamma^k_{ij}`, and $`|\nabla |\alpha|^2|^2` is
+$`\sum_{ij} A^{ij} \partial_i|\alpha|^2 \, \partial_j|\alpha|^2`. The pointwise inequality is the
+same, since $`L(\log s) = L s / s - \sum_{ij} A^{ij} \partial_i s \, \partial_j s / s^2`
+({name}`TauCeti.PDE.sum_mul_fderiv_fderiv_add_fderiv_log`), and the decay estimate for screened
 subsolutions in non-divergence form
-(`TauCeti.PDE.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`)
-replaces the flat one. With `0 ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `‖v‖ ≤ B` on the ball, the vacuum defect at
-the centre is
+({name}`TauCeti.PDE.le_div_sq_add_exp_mul_mul_exp_of_mul_sub_le_sum_mul_fderiv_fderiv_add_fderiv`)
+replaces the flat one. With $`0 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`\|v\| \le B` on the
+ball, the vacuum defect at the centre is
 
-`1 - |α(x)|² ≤ 1216 C² / (θ³ r) + e^{n/8} log θ⁻¹ exp (-θ r R / (8 (√(θ r) √Λ + B)))`
+$`1 - |\alpha(x)|^2 \le 1216 C^2 / (\theta^3 r) + e^{n/8} \log \theta^{-1} \exp(-\theta r R / (8 (\sqrt{\theta r} \sqrt{\Lambda} + B)))`
 
-(`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`), whose rate is again a multiple
-of `R / h` for large `r`, the multiple depending on the metric only through `Λ` and `B`.
+({forward}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`), whose rate is again a
+multiple of $`R / h` for large $`r`, the multiple depending on the metric only through $`\Lambda`
+and $`B`.
 
 The analytic inputs are hypotheses, in the form in which Taubes's coarse bounds are stated
 elsewhere: the projected Weitzenböck equation is used in the direction opposite to
-`TauCeti.SeibergWitten.norm_sq_add_norm_sq_le_one_add_div`, the bound on `β` is the conclusion of
-`TauCeti.SeibergWitten.norm_sq_le_div_mul_max_add_div_sq`, and the lower bound `|α|² ≥ θ` on the
-ball is assumed. The estimates are the decay mechanism behind the off-zero bound taken as a
-hypothesis by `TauCeti.SeibergWitten.exists_forall_exists_dist_le_of_le`. Combined with a lower
-bound on `|α|` at distance at least a fixed multiple of `h` from the zeros of `α`, they give that
-bound for a family of solutions in a flat chart
-(`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`); the hypotheses
-still have to be derived in a chart from an actual solution on the manifold.
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.PointwiseBounds")}`TauCeti.SeibergWitten.norm_sq_add_norm_sq_le_one_add_div`,
+the bound on $`\beta` is the conclusion of
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.PointwiseBounds")}`TauCeti.SeibergWitten.norm_sq_le_div_mul_max_add_div_sq`,
+and the lower bound $`|\alpha|^2 \ge \theta` on the ball is assumed. The estimates are the decay
+mechanism behind the off-zero bound taken as a hypothesis by
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Localization")}`TauCeti.SeibergWitten.exists_forall_exists_dist_le_of_le`.
+Combined with a lower bound on $`|\alpha|` at distance at least a fixed multiple of $`h` from the
+zeros of $`\alpha`, they give that bound for a family of solutions in a flat chart
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.UniformLocalization")}`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`);
+the hypotheses still have to be derived in a chart from an actual solution on the manifold.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`: exponential decay of the vacuum defect
-  on balls of a flat chart where `|α|² ≥ θ`.
-* `TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`: the same in a chart of a curved
-  metric, for the Laplace–Beltrami operator in non-divergence form.
+* {forward}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`: exponential decay of the vacuum
+  defect on balls of a flat chart where $`|\alpha|^2 \ge \theta`.
+* {forward}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`: the same in a chart of a
+  curved metric, for the Laplace–Beltrami operator in non-divergence form.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
-  Chapter III (exponential decay of vortices through `log |α|²`).
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
+  Chapter III (exponential decay of vortices through $`\log |\alpha|^2`).
 -/
 
 public section
@@ -103,15 +114,16 @@ namespace TauCeti.SeibergWitten
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-! ### `-log |α|²` is a screened subsolution where `|α|` is bounded below -/
+/-! ### $`-\log |\alpha|^2` is a screened subsolution where $`|\alpha|` is bounded below -/
 
-/-- A real number with `t² ≤ 2 C`, `C ≥ 1`, satisfies `|t| ≤ 2 C`. -/
+/-- A real number with $`t^2 \le 2 C`, $`C \ge 1`, satisfies $`|t| \le 2 C`. -/
 private theorem abs_le_two_mul_of_sq_le {t C : ℝ} (hC : 1 ≤ C) (ht : t ^ 2 ≤ 2 * C) :
     |t| ≤ 2 * C :=
   abs_le.mpr (abs_le_of_sq_le_sq' (ht.trans (by nlinarith)) (by linarith))
 
-/-- Where `θ ≤ s ≤ 1 + C / r`, the potential term `(r / 2) (1 - s)`, after absorbing a quarter of
-the vacuum defect `w₊ = max (1 - s) 0`, dominates `(θ r / 4) (-log s)` up to `C / 2`. -/
+/-- Where $`\theta \le s \le 1 + C / r`, the potential term $`(r / 2) (1 - s)`, after absorbing a
+quarter of the vacuum defect $`w_+ = \max (1 - s) 0`, dominates $`(\theta r / 4) (-\log s)` up to
+$`C / 2`. -/
 private theorem mul_neg_log_sub_le {s r w θ C : ℝ} (hr0 : 0 < r) (hC : 0 ≤ C) (hθ : 0 < θ)
     (hθs : θ ≤ s) (hw : w = max (1 - s) 0) (hup : s ≤ 1 + C / r) :
     θ * r / 4 * -Real.log s - C / 2 ≤ r / 2 * (1 - s) - r * w / 4 := by
@@ -135,8 +147,9 @@ private theorem mul_neg_log_sub_le {s r w θ C : ℝ} (hr0 : 0 < r) (hC : 0 ≤ 
     rw [hw']
     nlinarith [mul_pos (mul_pos hθ hr0) hl]
 
-/-- The error from `∇_a α`: with `ε = θ / (8 C)` and `|∇_a α|² ≤ C r w₊ + C`,
-`2 ε |∇_a α|² ≤ s (r w₊ + 1) / 4` wherever `θ ≤ s`. -/
+/-- The error from $`\nabla_a \alpha`: with $`\varepsilon = \theta / (8 C)` and
+$`|\nabla_a \alpha|^2 \le C r w_+ + C`, $`2 \varepsilon |\nabla_a \alpha|^2 \le s (r w_+ + 1) / 4`
+wherever $`\theta \le s`. -/
 private theorem two_mul_mul_sq_le {da ε θ C r w s : ℝ} (hC0 : 0 < C) (hθ : 0 ≤ θ)
     (hε : ε = θ / (8 * C)) (hθs : θ ≤ s) (hr0 : 0 < r) (hw0 : 0 ≤ w)
     (hda : da ^ 2 ≤ C * r * w + C) :
@@ -146,15 +159,17 @@ private theorem two_mul_mul_sq_le {da ε θ C r w s : ℝ} (hC0 : 0 < C) (hθ : 
     _ = θ * ((r * w + 1) / 4) := by rw [hε]; field_simp; ring
     _ ≤ s * ((r * w + 1) / 4) := by gcongr
 
-/-- For `C ≥ 1` and `0 < θ ≤ 1`, `C ≤ C² / θᵏ`. -/
+/-- For $`C \ge 1` and $`0 < \theta \le 1`, $`C \le C^2 / \theta^k`. -/
 private theorem le_sq_div_pow {C θ : ℝ} (k : ℕ) (hC : 1 ≤ C) (hθ : 0 < θ) (hθ1 : θ ≤ 1) :
     C ≤ C ^ 2 / θ ^ k := by
   rw [le_div_iff₀ (pow_pos hθ k)]
   calc C * θ ^ k ≤ C * 1 := mul_le_mul_of_nonneg_left (pow_le_one₀ hθ.le hθ1) (by linarith)
     _ ≤ C ^ 2 := by nlinarith
 
-/-- The error from `∂bar_a α`: with `ε = θ / (8 C)`, `|∂bar_a α|² ≤ C`, `C ≥ 1` and `θ ≤ 1`,
-`2 (2 + 18 / ε) |∂bar_a α|² ≤ s · 292 C² / θ²` wherever `θ ≤ s`. -/
+/-- The error from $`\bar\partial_a \alpha`: with $`\varepsilon = \theta / (8 C)`,
+$`|\bar\partial_a \alpha|^2 \le C`, $`C \ge 1` and $`\theta \le 1`,
+$`2 (2 + 18 / \varepsilon) |\bar\partial_a \alpha|^2 \le s \cdot 292 C^2 / \theta^2` wherever
+$`\theta \le s`. -/
 private theorem two_mul_two_add_div_mul_sq_le {q ε θ C s : ℝ} (hC : 1 ≤ C) (hθ : 0 < θ)
     (hθ1 : θ ≤ 1) (hε : ε = θ / (8 * C)) (hθs : θ ≤ s) (hq : q ^ 2 ≤ C) :
     2 * (2 + 18 / ε) * q ^ 2 ≤ s * (292 * C ^ 2 / θ ^ 2) := by
@@ -173,8 +188,9 @@ private theorem two_mul_two_add_div_mul_sq_le {q ε θ C s : ℝ} (hC : 1 ≤ C)
     field_simp
   linarith
 
-/-- The error from the zeroth-order terms of the Weitzenböck equation: with `|∇β| ≤ 2 C`,
-`|β| ≤ 2 C` and `θ ≤ |α|`, `2 C α (|∇β| + α + |β|) ≤ |α|² (2 C + 8 C² / θ)`. -/
+/-- The error from the zeroth-order terms of the Weitzenböck equation: with
+$`|\nabla\beta| \le 2 C`, $`|\beta| \le 2 C` and $`\theta \le |\alpha|`,
+$`2 C \alpha (|\nabla\beta| + \alpha + |\beta|) \le |\alpha|^2 (2 C + 8 C^2 / \theta)`. -/
 private theorem two_mul_mul_add_add_le {a b db C θ : ℝ} (hC0 : 0 < C) (hθ : 0 < θ)
     (ha : θ ≤ |a|) (hdb : |db| ≤ 2 * C) (hb : |b| ≤ 2 * C) :
     2 * C * a * (db + a + b) ≤ a ^ 2 * (2 * C + 8 * C ^ 2 / θ) := by
@@ -193,8 +209,8 @@ private theorem two_mul_mul_add_add_le {a b db C θ : ℝ} (hC0 : 0 < C) (hθ : 
     _ ≤ 2 * C * (a ^ 2 * (4 * C / θ)) + 2 * C * a ^ 2 := by gcongr; exact h1.trans h2
     _ = a ^ 2 * (2 * C + 8 * C ^ 2 / θ) := by ring
 
-/-- The constants collected in the pointwise inequality: for `C ≥ 1` and `0 < θ ≤ 1`,
-`1 / 4 + C + 292 C² / θ² + 2 C + 8 C² / θ + C / 2 ≤ 304 C² / θ²`. -/
+/-- The constants collected in the pointwise inequality: for $`C \ge 1` and $`0 < \theta \le 1`,
+$`1 / 4 + C + 292 C^2 / \theta^2 + 2 C + 8 C^2 / \theta + C / 2 \le 304 C^2 / \theta^2`. -/
 private theorem const_le {C θ : ℝ} (hC : 1 ≤ C) (hθ : 0 < θ) (hθ1 : θ ≤ 1) :
     1 / 4 + C + 292 * C ^ 2 / θ ^ 2 + (2 * C + 8 * C ^ 2 / θ) + C / 2 ≤ 304 * C ^ 2 / θ ^ 2 := by
   have hθ2 : θ ^ 2 ≤ θ := by nlinarith
@@ -205,9 +221,11 @@ private theorem const_le {C θ : ℝ} (hC : 1 ≤ C) (hθ : 0 < θ) (hθ1 : θ �
     ring
   linarith
 
-/-- Dividing the gradient inequality by `|α|⁴` and the projected Weitzenböck equation by `|α|²`
-gives `Δ (-log |α|²) ≥ (r / 2) (1 - |α|² - |β|²) - N / |α|²`, where `N` collects the error terms of
-`∇_a α`, `∂bar_a α` and of the zeroth-order terms. -/
+/-- Dividing the gradient inequality by $`|\alpha|^4` and the projected Weitzenböck equation by
+$`|\alpha|^2` gives
+$`\Delta (-\log |\alpha|^2) \ge (r / 2) (1 - |\alpha|^2 - |\beta|^2) - N / |\alpha|^2`, where $`N`
+collects the error terms of $`\nabla_a \alpha`, $`\bar\partial_a \alpha` and of the zeroth-order
+terms. -/
 private theorem sub_sub_div_le_div_sub_div {a b da db q L G r C ε : ℝ} (hs : 0 < a ^ 2)
     (hW : -(C * a * (db + a + b)) ≤ -L / 2 + da ^ 2 + r / 4 * (a ^ 2 + b ^ 2 - 1) * a ^ 2)
     (hG : 2 * a ^ 2 * ((1 - ε) * da ^ 2 - (2 + 18 / ε) * q ^ 2) ≤ G) :
@@ -232,11 +250,14 @@ private theorem sub_sub_div_le_div_sub_div {a b da db q L G r C ε : ℝ} (hs : 
   rw [neg_div] at hLs
   linarith
 
-/-- The pointwise inequality behind the decay: at a point where `θ ≤ |α|²`, the projected
-Weitzenböck equation for `α`, the gradient inequality of
-`two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq` at `ε = θ / (8 C)` and Taubes's coarse bounds
-give `Δ (-log |α|²) ≥ (θ r / 4) (-log |α|²) - 304 C² / θ²`. Here `a`, `b`, `da`, `db`, `q` stand
-for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`, `|∂bar_a α|`, and `L`, `G` for `Δ |α|²` and `|∇ |α|²|²`. -/
+/-- The pointwise inequality behind the decay: at a point where $`\theta \le |\alpha|^2`, the
+projected Weitzenböck equation for $`\alpha`, the gradient inequality of
+{name}`two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq` at $`\varepsilon = \theta / (8 C)` and
+Taubes's coarse bounds give
+$`\Delta (-\log |\alpha|^2) \ge (\theta r / 4) (-\log |\alpha|^2) - 304 C^2 / \theta^2`. Here
+{lean}`a`, {lean}`b`, {lean}`da`, {lean}`db`, {lean}`q` stand for $`|\alpha|`, $`|\beta|`,
+$`|\nabla_a \alpha|`, $`|\nabla\beta|`, $`|\bar\partial_a \alpha|`, and {lean}`L`, {lean}`G` for
+$`\Delta |\alpha|^2` and $`|\nabla |\alpha|^2|^2`. -/
 private theorem mul_neg_log_sub_le_div_sub_div {a b da db q L G r C θ : ℝ} (hr : 1 ≤ r)
     (hC : 1 ≤ C) (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hθa : θ ≤ a ^ 2)
     (hW : -(C * a * (db + a + b)) ≤ -L / 2 + da ^ 2 + r / 4 * (a ^ 2 + b ^ 2 - 1) * a ^ 2)
@@ -281,26 +302,31 @@ private theorem mul_neg_log_sub_le_div_sub_div {a b da db q L G r C θ : ℝ} (h
   have hconst := const_le hC hθ hθ1
   linarith
 
-/-- **Exponential decay of the vacuum defect where `|α|` is bounded below.** Consider, on the
-closed ball of radius `R` about `z` in a finite-dimensional real inner product space,
-functions `a`, `b`, `da`, `db`, `q` standing for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`, `|∂bar_a α|` of
-a solution of Taubes's large-parameter Seiberg–Witten equations at parameter `r ≥ 1`, with `|α|²`
-of class `C²`.
-Assume, with a constant `C ≥ 1`,
+/-- *Exponential decay of the vacuum defect where $`|\alpha|` is bounded below.* Consider, on the
+closed ball of radius {lean}`R` about {lean}`z` in a finite-dimensional real inner product space,
+functions {lean}`a`, {lean}`b`, {lean}`da`, {lean}`db`, {lean}`q` standing for $`|\alpha|`,
+$`|\beta|`, $`|\nabla_a \alpha|`, $`|\nabla\beta|`, $`|\bar\partial_a \alpha|` of a solution of
+Taubes's large-parameter Seiberg–Witten equations at parameter $`r \ge 1`, with $`|\alpha|^2` of
+class $`C^2`. Assume, with a constant $`C \ge 1`,
 
-* the projected Weitzenböck equation for `α`, in the direction
-  `-Δ|α|² / 2 + |∇_a α|² + (r / 4) (|α|² + |β|² - 1) |α|² ≥ -C |α| (|∇β| + |α| + |β|)`;
-* the gradient inequality `2 |α|² ((1 - ε) |∇_a α|² - (2 + 18 / ε) |∂bar_a α|²) ≤ |∇ |α|²|²` at
-  `ε = θ / (8 C)`, which `two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq` supplies;
-* Taubes's coarse bounds `|β|² ≤ (C / r) w₊ + C / r²`, `|∇_a α|² + r |∇β|² ≤ C r w₊ + C`,
-  `|α|² ≤ 1 + C / r` and `|∂bar_a α|² ≤ C`, with `w₊ = max (1 - |α|²) 0`.
+* the projected Weitzenböck equation for $`\alpha`, in the direction
+  $`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 - 1) |\alpha|^2 \ge -C |\alpha| (|\nabla\beta| + |\alpha| + |\beta|)`;
+* the gradient inequality
+  $`2 |\alpha|^2 ((1 - \varepsilon) |\nabla_a \alpha|^2 - (2 + 18 / \varepsilon) |\bar\partial_a \alpha|^2) \le |\nabla |\alpha|^2|^2`
+  at $`\varepsilon = \theta / (8 C)`, which {name}`two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq`
+  supplies;
+* Taubes's coarse bounds $`|\beta|^2 \le (C / r) w_+ + C / r^2`,
+  $`|\nabla_a \alpha|^2 + r |\nabla\beta|^2 \le C r w_+ + C`, $`|\alpha|^2 \le 1 + C / r` and
+  $`|\bar\partial_a \alpha|^2 \le C`, with $`w_+ = \max(1 - |\alpha|^2, 0)`.
 
-If `|α|² ≥ θ` on the whole ball, `0 < θ ≤ 1`, then at its centre
+If $`|\alpha|^2 \ge \theta` on the whole ball, $`0 < \theta \le 1`, then at its centre
 
-`1 - |α(z)|² ≤ 1216 C² / (θ³ r) + 2 log θ⁻¹ e^{2n/3} exp (-√(θ r) R / 4)`,  `n = dim E`.
+$`1 - |\alpha(z)|^2 \le 1216 C^2 / (\theta^3 r) + 2 \log \theta^{-1} e^{2n/3} \exp(-\sqrt{\theta r} R / 4)`,
+$`n = \dim E`.
 
-So, with the length scale `h = (2 r)^(-1/2)`, the vacuum defect is `O(1 / r)` up to an error
-`exp (-c R / h)`, with `c = √θ / (4 √2)`, on balls of radius `R` where `|α|` stays bounded below.
+So, with the length scale $`h = (2 r)^{-1/2}`, the vacuum defect is $`O(1 / r)` up to an error
+$`\exp(-c(R) / h)`, with $`c = \sqrt{\theta} / (4 \sqrt{2})`, on balls of radius {lean}`R` where
+$`|\alpha|` stays bounded below.
 -/
 theorem one_sub_sq_le_div_add_mul_exp [Nontrivial E] {a b da db q : E → ℝ} {z : E} {r R C θ : ℝ}
     (hr : 1 ≤ r) (hR : 0 ≤ R) (hC : 1 ≤ C) (hθ : 0 < θ) (hθ1 : θ ≤ 1)
@@ -366,30 +392,36 @@ theorem one_sub_sq_le_div_add_mul_exp [Nontrivial E] {a b da db q : E → ℝ} {
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Exponential decay of the vacuum defect in a chart of a curved metric.** Consider, on the
-ball of radius `R > 0` about `x` in `ℝⁿ = EuclideanSpace ℝ ι`, the operator in non-divergence form
-`L = ∑ᵢⱼ Aⁱʲ ∂ᵢ∂ⱼ + ∂_v`, with `0 ≤ ξᵀ A(y) ξ ≤ Λ ‖ξ‖²` and `‖v(y)‖ ≤ B`. For the Laplace–Beltrami
-operator of a metric `g` written in a chart, `A = g⁻¹` and `v` is the drift `-gⁱʲ Γᵏᵢⱼ`, and
-`∑ᵢⱼ Aⁱʲ ∂ᵢs ∂ⱼs` is the squared `g`-norm of the gradient of `s`. Let functions `a`, `b`, `da`,
-`db`, `q` stand for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`, `|∂bar_a α|` of a solution of Taubes's
-large-parameter Seiberg–Witten equations at parameter `r ≥ 1`, with `|α|²` of class `C²` on the
-ball. Assume, with a constant `C ≥ 1`,
+/-- *Exponential decay of the vacuum defect in a chart of a curved metric.* Consider, on the ball of
+radius $`R > 0` about {lean}`x` in $`\mathbb{R}^n`, that is {lean}`EuclideanSpace ℝ ι`, the operator
+in non-divergence form $`L = \sum_{ij} A^{ij} \partial_i\partial_j + \partial_v`, with
+$`0 \le \xi^T A(y) \xi \le \Lambda \|\xi\|^2` and $`\|v(y)\| \le B`. For the Laplace–Beltrami
+operator of a metric $`g` written in a chart, $`A = g^{-1}` and {lean}`v` is the drift
+$`-g^{ij} \Gamma^k_{ij}`, and $`\sum_{ij} A^{ij} \partial_i s \, \partial_j s` is the squared
+$`g`-norm of the gradient of $`s`. Let functions {lean}`a`, {lean}`b`, {lean}`da`, {lean}`db`,
+{lean}`q` stand for $`|\alpha|`, $`|\beta|`, $`|\nabla_a \alpha|`, $`|\nabla\beta|`,
+$`|\bar\partial_a \alpha|` of a solution of Taubes's large-parameter Seiberg–Witten equations at
+parameter $`r \ge 1`, with $`|\alpha|^2` of class $`C^2` on the ball. Assume, with a constant
+$`C \ge 1`,
 
-* the projected Weitzenböck equation for `α`, in the direction
-  `-L|α|² / 2 + |∇_a α|² + (r / 4) (|α|² + |β|² - 1) |α|² ≥ -C |α| (|∇β| + |α| + |β|)`;
-* the gradient inequality `2 |α|² ((1 - ε) |∇_a α|² - (2 + 18 / ε) |∂bar_a α|²) ≤ |∇ |α|²|²_g` at
-  `ε = θ / (8 C)`, with norms taken in the metric `g`; for the flat metric it is
-  `two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq`;
-* Taubes's coarse bounds `|β|² ≤ (C / r) w₊ + C / r²`, `|∇_a α|² + r |∇β|² ≤ C r w₊ + C`,
-  `|α|² ≤ 1 + C / r` and `|∂bar_a α|² ≤ C`, with `w₊ = max (1 - |α|²) 0`.
+* the projected Weitzenböck equation for $`\alpha`, in the direction
+  $`-L|\alpha|^2 / 2 + |\nabla_a \alpha|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 - 1) |\alpha|^2 \ge -C |\alpha| (|\nabla\beta| + |\alpha| + |\beta|)`;
+* the gradient inequality
+  $`2 |\alpha|^2 ((1 - \varepsilon) |\nabla_a \alpha|^2 - (2 + 18 / \varepsilon) |\bar\partial_a \alpha|^2) \le |\nabla |\alpha|^2|^2_g`
+  at $`\varepsilon = \theta / (8 C)`, with norms taken in the metric $`g`; for the flat metric it is
+  {name}`two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq`;
+* Taubes's coarse bounds $`|\beta|^2 \le (C / r) w_+ + C / r^2`,
+  $`|\nabla_a \alpha|^2 + r |\nabla\beta|^2 \le C r w_+ + C`, $`|\alpha|^2 \le 1 + C / r` and
+  $`|\bar\partial_a \alpha|^2 \le C`, with $`w_+ = \max(1 - |\alpha|^2, 0)`.
 
-If `|α|² ≥ θ` on the ball, `0 < θ ≤ 1`, then at its centre
+If $`|\alpha|^2 \ge \theta` on the ball, $`0 < \theta \le 1`, then at its centre
 
-`1 - |α(x)|² ≤ 1216 C² / (θ³ r) + e^{n/8} log θ⁻¹ exp (-θ r R / (8 (√(θ r) √Λ + B)))`.
+$`1 - |\alpha(x)|^2 \le 1216 C^2 / (\theta^3 r) + e^{n/8} \log \theta^{-1} \exp(-\theta r R / (8 (\sqrt{\theta r} \sqrt{\Lambda} + B)))`.
 
-For large `r` the rate is `√(θ r) R / (8 √Λ)` up to a factor `1 + O(B / √(θ r Λ))`: as in the
-flat chart (`one_sub_sq_le_div_add_mul_exp`), the vacuum defect is `O(1 / r)` up to an error
-`exp (-c R / h)` with `h = (2 r)^(-1/2)`, and `c` depends on the metric only through `Λ` and `B`.
+For large {lean}`r` the rate is $`\sqrt{\theta r} R / (8 \sqrt{\Lambda})` up to a factor
+$`1 + O(B / \sqrt{\theta r \Lambda})`: as in the flat chart ({name}`one_sub_sq_le_div_add_mul_exp`),
+the vacuum defect is $`O(1 / r)` up to an error $`\exp(-c(R) / h)` with $`h = (2 r)^{-1/2}`, and
+$`c` depends on the metric only through {lean}`Λ` and {lean}`B`.
 -/
 theorem one_sub_sq_le_div_add_exp_mul_mul_exp {A : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {v : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {a b da db q : EuclideanSpace ℝ ι → ℝ}

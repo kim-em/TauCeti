@@ -20,139 +20,150 @@ import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DarbouxChart
 import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.SpinorDecay
 import TauCeti.Geometry.Symplectic.Complex.AntilinearPart
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero localization and decay for solutions of the large-parameter equations in a flat chart
 
 Taubes's zero localization
-(`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`) and his off-zero
-bound (`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`) are proved in
-a flat chart `V` for a family of fields `(b i, α i 0 u₀ + α i 1 u₁)` solving the large-parameter
-equations, but they also take as hypotheses three pointwise inequalities for the canonical-line
-coefficient `α = α i 0`, stated with auxiliary functions `da`, `db` and `q`: the projected
-Weitzenböck inequality for `|α|²`, the gradient inequality for `|α|²` against `∂bar_a α`, and a
-bound on `∂bar_a α`. This file derives all three from the equations when `u₀` is a unit spinor of
-the canonical line and `u₁` a unit spinor of the complementary line, with
-`da = (∑ₖ |∇_{eₖ} α|²)^(1/2)`, `db = (∑ₖ |∇_{eₖ} β|²)^(1/2)` for `β = α i 1`, and
-`q = (∑ₖ |∂bar_a α (eₖ)|²)^(1/2)`.
+({name}`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`) and his
+off-zero bound ({name}`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`)
+are proved in a flat chart $`V` for a family of fields $`(b i, \alpha i 0 u_0 + \alpha i 1 u_1)`
+solving the large-parameter equations, but they also take as hypotheses three pointwise inequalities
+for the canonical-line coefficient $`\alpha = \alpha i 0`, stated with auxiliary functions
+$`\operatorname{da}`, $`\operatorname{db}` and $`q`: the projected Weitzenböck inequality for
+$`|\alpha|^2`, the gradient inequality for $`|\alpha|^2` against $`\bar\partial_a \alpha`, and a
+bound on $`\bar\partial_a \alpha`. This file derives all three from the equations when $`u_0` is a
+unit spinor of the canonical line and $`u_1` a unit spinor of the complementary line, with
+$`\operatorname{da} = (\sum_k |\nabla_{e_k} \alpha|^2)^{1/2}`,
+$`\operatorname{db} = (\sum_k |\nabla_{e_k} \beta|^2)^{1/2}` for $`\beta = \alpha i 1`, and
+$`q = (\sum_k |\bar\partial_a \alpha(e_k)|^2)^{1/2}`.
 
-* **The Weitzenböck inequality.** The field `χ = α u₀ + β u₁` has the components `P_α χ = α u₀`
-  and `P_β χ = β u₁`, and the Dirac and curvature equations give Taubes's projected inequality
-  for `|P_α χ|²` (`TauCeti.SeibergWitten.abs_neg_laplacian_norm_sq_div_two_add_le_canonical`),
-  which in the coefficients reads
+* *The Weitzenböck inequality.* The field $`\chi = \alpha u_0 + \beta u_1` has the components
+  $`P_{\alpha} \chi = \alpha u_0` and $`P_{\beta} \chi = \beta u_1`, and the Dirac and curvature
+  equations give Taubes's projected inequality for $`|P_{\alpha} \chi|^2`
+  ({name}`TauCeti.SeibergWitten.abs_neg_laplacian_norm_sq_div_two_add_le_canonical`), which in the
+  coefficients reads
 
-  `|-Δ |α|² / 2 + ∑ₖ |∇_{eₖ} α|² + (r / 4) (|α|² + |β|² - 1) |α|²|`
-  `  ≤ (√2 / 2) |η| |α| (|α| + |β|)`
+  $`|-\Delta |\alpha|^2 / 2 + \sum_k |\nabla_{e_k} \alpha|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 - 1) |\alpha|^2|`
+  $`\le (\sqrt{2} / 2) |\eta| |\alpha| (|\alpha| + |\beta|)`
 
-  (`TauCeti.SeibergWitten.`
-  `abs_neg_laplacian_norm_sq_div_two_add_le_of_cliffordProjection_eq_zero`).
-* **The gradient inequality** needs no equation
-  (`TauCeti.SeibergWitten.two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq`).
-* **The bound on `∂bar_a α`.** Clifford multiplication on the canonical line sees only the
-  antilinear part of `∇_a α`, so the Dirac equation `D (α u₀) = -D (β u₁)` gives
-  `|∂bar_a α| ≤ (∑ₖ |∇_{eₖ} β|²)^(1/2)`
-  (`TauCeti.SeibergWitten.norm_mul_norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`).
-  The Hilbert–Schmidt norm of the antilinear covector is `√2` times its operator norm,
-  so `q² ≤ 2 ∑ₖ |∇_{eₖ} β|²`
-  (`TauCeti.SeibergWitten.sum_norm_covariantDBar_sq_le_of_sum_smul_ι_apply_eq_zero`), and Taubes's
-  coarse gradient bound `|∇_a α|² + r |∇β|² ≤ C r max (1 - |α|²) 0 + C` makes `q² ≤ 4 C` once
-  `r ≥ 1`.
+  (TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.abs_neg_laplacian_norm_sq_div_two_add_le_of_cliffordProjection_eq_zero)}`abs_neg_laplacian_norm_sq_div_two_add_le_of_cliffordProjection_eq_zero`).
+* *The gradient inequality* needs no equation
+  ({name}`TauCeti.SeibergWitten.two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq`).
+* *The bound on $`\bar\partial_a \alpha`.* Clifford multiplication on the canonical line sees only
+  the antilinear part of $`\nabla_a \alpha`, so the Dirac equation $`D(\alpha u_0) = -D(\beta u_1)`
+  gives $`|\bar\partial_a \alpha| \le (\sum_k |\nabla_{e_k} \beta|^2)^{1/2}`
+  ({name}`TauCeti.SeibergWitten.norm_mul_norm_le_sqrt_sum_norm_sq_of_sum_ι_apply_eq_zero`). The
+  Hilbert–Schmidt norm of the antilinear covector is $`\sqrt{2}` times its operator norm, so
+  $`q^2 \le 2 \sum_k |\nabla_{e_k} \beta|^2`
+  ({forward}`TauCeti.SeibergWitten.sum_norm_covariantDBar_sq_le_of_sum_smul_ι_apply_eq_zero`), and
+  Taubes's coarse gradient bound
+  $`|\nabla_a \alpha|^2 + r |\nabla\beta|^2 \le C r \max(1 - |\alpha|^2, 0) + C` makes
+  $`q^2 \le 4 C` once $`r \ge 1`.
 
 With these, Taubes's zero localization holds for every family of solutions of the large-parameter
 equations with bounded forcing, bounds in every order on the fields blown up about every centre,
-Taubes's coarse bounds and his quadratic bound on the defect energy of balls, with constants
-uniform over the family (`TauCeti.SeibergWitten.`
-`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero`), and so
-does his off-zero bound (`TauCeti.SeibergWitten.`
-`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_cliffordProjection_eq_zero`). The
-members of the family with `r i < 1` play no role, since the conclusions concern large `r i` only.
+Taubes's coarse bounds and his quadratic bound on the defect energy of balls, with constants uniform
+over the family (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero)}`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero`),
+and so does his off-zero bound (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_cliffordProjection_eq_zero)}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_cliffordProjection_eq_zero`).
+The members of the family with $`r(i) < 1` play no role, since the conclusions concern large $`r(i)`
+only.
 
-**The quadratic bound on the defect energy.** That bound is itself a consequence of the curvature
-equation. The curvature `F = -d b` of a solution is a closed two-form solving
-`F + ⋆F = (r / 4) ω - q(√r (α u₀ + β u₁)) - η`, and the flat chart is a Darboux chart whose
-unitary coframe is the identity, so Taubes's monotonicity inequality integrates to the quadratic
-bound (`TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_of_frame`). It needs
-Taubes's coarse bound `|F⁻| ≤ (r / (4 √2)) (1 + C / √r) max (1 - |α|²) 0 + C` on the anti-self-dual
-part of the curvature, and a bound `M` on the defect energy of the balls of radius `σ₀`, the local
-form of his `L¹` bound `r ∫ |1 - |χ|²| ≤ C`. With these, `E_(r i)(B_σ(x)) ≤ C' σ²` for
-`c₀ / √(r i) ≤ σ ≤ σ₀`, uniformly over the family
-(`TauCeti.SeibergWitten.exists_forall_defectMeasure_closedBall_le_of_cliffordProjection_eq_zero`),
-and the zero localization and the off-zero bound hold with the quadratic bound replaced by these
-two hypotheses
-(`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_defectMeasure_le`,
-`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`).
+*The quadratic bound on the defect energy.* That bound is itself a consequence of the curvature
+equation. The curvature $`F = -d b` of a solution is a closed two-form solving
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\alpha u_0 + \beta u_1)) - \eta`, and the flat chart is
+a Darboux chart whose unitary coframe is the identity, so Taubes's monotonicity inequality
+integrates to the quadratic bound
+({name}`TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_of_frame`). It needs Taubes's
+coarse bound $`|F^-| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) \max(1 - |\alpha|^2, 0) + C` on the
+anti-self-dual part of the curvature, and a bound $`M` on the defect energy of the balls of radius
+$`\sigma_0`, the local form of his $`L^1` bound $`r \int |1 - |\chi|^2| \le C`. With these,
+$`E_{r i}(B_{\sigma}(x)) \le C' \sigma^2` for $`c_0 / \sqrt{r i} \le \sigma \le \sigma_0`, uniformly
+over the family
+({forward}`TauCeti.SeibergWitten.exists_forall_defectMeasure_closedBall_le_of_cliffordProjection_eq_zero`),
+and the zero localization and the off-zero bound hold with the quadratic bound replaced by these two
+hypotheses
+({forward}`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_defectMeasure_le`,
+{forward}`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`).
 
-**Decay away from the zeros.** Substituting the off-zero bound
-`max (1 - |α|²) 0 ≤ D / r + D exp (-c R / h)` into Taubes's coarse bounds gives the remaining
-estimates of his Proposition 4.4 for the same families, with constants uniform over the family:
-at distance at least `R ≥ 2 h` from the zeros of `α`,
+*Decay away from the zeros.* Substituting the off-zero bound
+$`\max(1 - |\alpha|^2, 0) \le D / r + D \exp(-c R / h)` into Taubes's coarse bounds gives the
+remaining estimates of his Proposition 4.4 for the same families, with constants uniform over the
+family: at distance at least $`R \ge 2 h` from the zeros of $`\alpha`,
 
-* `|β|² ≤ D' / r² + (D' / r) exp (-c R / h)`
-  (`TauCeti.SeibergWitten.exists_forall_norm_sq_le_div_sq_add_div_mul_exp_of_defectMeasure_le`);
-* `∑ₖ |∇_{eₖ} α|² + r ∑ₖ |∇_{eₖ} β|² ≤ D' + D' r exp (-c R / h)`
-  (`TauCeti.SeibergWitten.`
-  `exists_forall_sum_norm_covariantDeriv_sq_add_mul_le_add_mul_mul_exp_of_defectMeasure_le`);
-* `|F| ≤ D' + D' r exp (-c R / h)` for the curvature `F = -d b`
-  (`TauCeti.SeibergWitten.exists_forall_norm_le_add_mul_mul_exp_of_defectMeasure_le`), since the
-  curvature equation and the coarse anti-self-dual bound bound `|F|` by the defect density
-  `(r / 4) |1 - |α|² - |β|²|` up to a constant
-  (`TauCeti.SeibergWitten.norm_le_of_add_hodgeStar_eq_of_norm_smul_sub_hodgeStar_le`).
+* $`|\beta|^2 \le D' / r^2 + (D' / r) \exp(-c R / h)`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_norm_sq_le_div_sq_add_div_mul_exp_of_defectMeasure_le`);
+* $`\sum_k |\nabla_{e_k} \alpha|^2 + r \sum_k |\nabla_{e_k} \beta|^2 \le D' + D' r \exp(-c R / h)`
+  (TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_sum_norm_covariantDeriv_sq_add_mul_le_add_mul_mul_exp_of_defectMeasure_le)}`exists_forall_sum_norm_covariantDeriv_sq_add_mul_le_add_mul_mul_exp_of_defectMeasure_le`);
+* $`|F| \le D' + D' r \exp (-c R / h)` for the curvature $`F = -d b`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_norm_le_add_mul_mul_exp_of_defectMeasure_le`),
+  since the curvature equation and the coarse anti-self-dual bound bound $`|F|` by the defect
+  density $`(r / 4) |1 - |\alpha|^2 - |\beta|^2|` up to a constant
+  ({name}`TauCeti.SeibergWitten.norm_le_of_add_hodgeStar_eq_of_norm_smul_sub_hodgeStar_le`).
 
-**Comparison with the canonical connection.** Away from its zeros, `α` defines the canonical
-connection, with connection form `b - τ`, where `τ = Im (α⁻¹ dα) + b` is the covariant phase form
-(`TauCeti.SeibergWitten.covariantPhaseForm`): it makes `α / |α|` parallel and is flat
-(`TauCeti.SeibergWitten.extDeriv_sub_covariantPhaseForm`). Since `|τ| ≤ |∇_a α| / |α|`
-(`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_norm_covariantDeriv_div`) and the zero
-localization at the threshold `1 / 2` gives `|α|² > 1 / 2` at distance at least `K h` from the
-zeros, the decay of the covariant derivatives and of the curvature compares the connection with
-the canonical one: at distance at least `R ≥ K' h` from the zeros,
+*Comparison with the canonical connection.* Away from its zeros, $`\alpha` defines the canonical
+connection, with connection form $`b - \tau`, where
+$`\tau = \operatorname{Im} (\alpha^{-1} d\alpha) + b` is the covariant phase form
+({name}`TauCeti.SeibergWitten.covariantPhaseForm`): it makes $`\alpha / |\alpha|` parallel and is
+flat ({name}`TauCeti.SeibergWitten.extDeriv_sub_covariantPhaseForm`). Since
+$`|\tau| \le |\nabla_a \alpha| / |\alpha|`
+({name}`TauCeti.SeibergWitten.norm_covariantPhaseForm_le_norm_covariantDeriv_div`) and the zero
+localization at the threshold $`1 / 2` gives $`|\alpha|^2 > 1 / 2` at distance at least $`K h` from
+the zeros, the decay of the covariant derivatives and of the curvature compares the connection with
+the canonical one: at distance at least $`R \ge K' h` from the zeros,
 
-* `|τ| ≤ D' + D' r exp (-c R / h)`
-  (`TauCeti.SeibergWitten.`
-  `exists_forall_norm_covariantPhaseForm_le_add_mul_mul_exp_of_defectMeasure_le`);
-* `|τ| + |F_b - F_(b - τ)| ≤ D' + D' r exp (-c R / h)`
-  (`TauCeti.SeibergWitten.`
-  `exists_forall_norm_covariantPhaseForm_add_norm_sub_le_add_mul_mul_exp_of_defectMeasure_le`).
+* $`|\tau| \le D' + D' r \exp (-c R / h)` (TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_norm_covariantPhaseForm_le_add_mul_mul_exp_of_defectMeasure_le)}`exists_forall_norm_covariantPhaseForm_le_add_mul_mul_exp_of_defectMeasure_le`);
+* $`|\tau| + |F_b - F_{b - \tau}| \le D' + D' r \exp (-c R / h)` (TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_norm_covariantPhaseForm_add_norm_sub_le_add_mul_mul_exp_of_defectMeasure_le)}`exists_forall_norm_covariantPhaseForm_add_norm_sub_le_add_mul_mul_exp_of_defectMeasure_le`).
 
-This is Taubes's comparison of the connection with the canonical connection of `α`, in a flat
-chart, with the floor of the coarse bounds in place of his floor `C / r`.
+This is Taubes's comparison of the connection with the canonical connection of $`\alpha`, in a flat
+chart, with the floor of the coarse bounds in place of his floor $`C / r`.
 
-With `h = (2 r)^(-1/2)` the rate `exp (-c R / h)` is `exp (-c √(2 r) R)`. The floors `D' / r²`
-and `D'` are those of the coarse bounds; sharper floors are not proved here. The estimates for
-functions standing for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`, with the equations as hypotheses, are in
-`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.SpinorDecay`.
+With $`h = (2 r)^{-1/2}` the rate $`\exp(-c(R) / h)` is $`\exp (-c \sqrt{2 r} R)`. The floors
+$`D' / r^2` and $`D'` are those of the coarse bounds; sharper floors are not proved here. The
+estimates for functions standing for $`|\alpha|`, $`|\beta|`, $`|\nabla_a \alpha|`,
+$`|\nabla\beta|`, with the equations as hypotheses, are in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.SpinorDecay`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.abs_neg_laplacian_norm_sq_div_two_add_le_of_cliffordProjection_eq_zero`:
+* {forward}`TauCeti.SeibergWitten.abs_neg_laplacian_norm_sq_div_two_add_le_of_cliffordProjection_eq_zero`:
   Taubes's projected Weitzenböck inequality for the canonical-line coefficient.
-* `TauCeti.SeibergWitten.sum_norm_covariantDBar_sq_le_of_sum_smul_ι_apply_eq_zero`: the bound
-  on `∂bar_a α` by the covariant derivative of the complementary coefficient.
-* `TauCeti.SeibergWitten.`
-  `exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero`:
-  Taubes's zero localization at every threshold `σ < 1`, uniformly over a family of solutions.
-* `TauCeti.SeibergWitten.`
-  `exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_cliffordProjection_eq_zero`:
+* {forward}`TauCeti.SeibergWitten.sum_norm_covariantDBar_sq_le_of_sum_smul_ι_apply_eq_zero`: the
+  bound on $`\bar\partial_a \alpha` by the covariant derivative of the complementary coefficient.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero)}`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero`:
+  Taubes's zero localization at every threshold $`\sigma < 1`, uniformly over a family of solutions.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_cliffordProjection_eq_zero)}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_cliffordProjection_eq_zero`:
   Taubes's off-zero bound, uniformly over a family of solutions.
-* `TauCeti.SeibergWitten.exists_forall_defectMeasure_closedBall_le_of_cliffordProjection_eq_zero`:
+* {forward}`TauCeti.SeibergWitten.exists_forall_defectMeasure_closedBall_le_of_cliffordProjection_eq_zero`:
   Taubes's quadratic bound on the defect energy of balls, uniformly over a family of solutions.
-* `TauCeti.SeibergWitten.`
-  `exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_defectMeasure_le`: the zero
-  localization from the coarse bounds and a local bound on the defect energy.
-* `TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`:
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_defectMeasure_le)}`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_defectMeasure_le`:
+  the zero localization from the coarse bounds and a local bound on the defect energy.
+* {forward}`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`:
   the off-zero bound from the coarse bounds and a local bound on the defect energy.
-* `TauCeti.SeibergWitten.exists_forall_norm_sq_le_div_sq_add_div_mul_exp_of_defectMeasure_le`,
-  `TauCeti.SeibergWitten.`
-  `exists_forall_sum_norm_covariantDeriv_sq_add_mul_le_add_mul_mul_exp_of_defectMeasure_le` and
-  `TauCeti.SeibergWitten.exists_forall_norm_le_add_mul_mul_exp_of_defectMeasure_le`: the decay of
-  `β`, of the covariant derivatives and of the curvature away from the zeros.
-* `TauCeti.SeibergWitten.`
-  `exists_forall_norm_covariantPhaseForm_add_norm_sub_le_add_mul_mul_exp_of_defectMeasure_le`:
-  the comparison of the connection with the canonical connection of `α` away from the zeros.
+* {forward}`TauCeti.SeibergWitten.exists_forall_norm_sq_le_div_sq_add_div_mul_exp_of_defectMeasure_le`,
+  TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_sum_norm_covariantDeriv_sq_add_mul_le_add_mul_mul_exp_of_defectMeasure_le)}`exists_forall_sum_norm_covariantDeriv_sq_add_mul_le_add_mul_mul_exp_of_defectMeasure_le`
+  and {forward}`TauCeti.SeibergWitten.exists_forall_norm_le_add_mul_mul_exp_of_defectMeasure_le`:
+  the decay of $`\beta`, of the covariant derivatives and of the curvature away from the zeros.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_norm_covariantPhaseForm_add_norm_sub_le_add_mul_mul_exp_of_defectMeasure_le)}`exists_forall_norm_covariantPhaseForm_add_norm_sub_le_add_mul_mul_exp_of_defectMeasure_le`:
+  the comparison of the connection with the canonical connection of $`\alpha` away from the zeros.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Sections 2–4 (Propositions 3.1–3.2 for the quadratic
   bound on the defect energy, Proposition 4.4 for the decay away from the zeros).
 -/
@@ -166,7 +177,7 @@ namespace TauCeti.SeibergWitten
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 4)]
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance instFiniteDimensionalSolutionLocalization : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
@@ -184,14 +195,16 @@ variable {e : OrthonormalBasis (Fin 4) ℝ V} {J : AlmostComplexStructure V}
 /-! ### The pointwise inequalities -/
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ hw' hw₁' in
-/-- **Taubes's projected Weitzenböck inequality for the canonical-line coefficient.** Let `e` be a
-positively oriented unitary frame of `V`, `J e₀ = e₁` and `J e₂ = e₃`, and let `u₀ = w 0` and
-`u₁ = w 1` be unit spinors of the canonical line and of its complement. If `(b, α 0 u₀ + α 1 u₁)`
-solves the Dirac equation near `x` and the large-parameter curvature equation with symplectic form
-`J.kahlerForm` and forcing `η` at `x`, at a parameter `r ≥ 0`, then at `x`
+/-- *Taubes's projected Weitzenböck inequality for the canonical-line coefficient.* Let {lean}`e` be
+a positively oriented unitary frame of {lean}`V`, $`J e_0 = e_1` and $`J e_2 = e_3`, and let
+$`u_0 = w 0` and $`u_1 = w 1` be unit spinors of the canonical line and of its complement. If
+$`(b, \alpha 0 u_0 + \alpha 1 u_1)` solves the Dirac equation near {lean}`x` and the large-parameter
+curvature equation with symplectic form
+{name (full := AlmostComplexStructure.kahlerForm)}`kahlerForm` of {lean}`J`
+and forcing {lean}`η` at {lean}`x`, at a parameter $`r \ge 0`, then at {lean}`x`
 
-`|-Δ |α 0|² / 2 + ∑ₖ |∇_{eₖ} α 0|² + (r / 4) (|α 0|² + |α 1|² - 1) |α 0|²|
-  ≤ (√2 / 2) |η| |α 0| (|α 0| + |α 1|)`. -/
+$`|-\Delta |\alpha(0)|^2 / 2 + \sum_k |\nabla_{e_k} \alpha(0)|^2 + (r / 4) (|\alpha(0)|^2 + |\alpha(1)|^2 - 1) |\alpha(0)|^2| \le (\sqrt{2} / 2) |\eta| |\alpha(0)| (|\alpha(0)| + |\alpha(1)|)`.
+-/
 theorem abs_neg_laplacian_norm_sq_div_two_add_le_of_cliffordProjection_eq_zero
     {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : Fin 2 → V → ℂ} {x : V} {r : ℝ} {η : ⋀[ℝ]^2 V}
     (hα : ∀ j, ContDiffAt ℝ 2 (α j) x) (hb : DifferentiableAt ℝ b x) (hr : 0 ≤ r)
@@ -247,11 +260,13 @@ variable (hJ : ∀ v w, inner ℝ (J v) (J w) = inner ℝ v w)
 
 include hQ hρ hw hw₁ hw₁' hJ
 
-/-- **The Dirac equation bounds `∂bar_a α` by the covariant derivative of the complementary
-coefficient.** Let `f` be an orthonormal basis of `V` and `J` an isometry. Let `u₀ = w 0`
-be a unit canonical spinor and `u₁ = w 1` a unit spinor. If `(b, α 0 u₀ + α 1 u₁)`
-solves the Dirac equation at `x`, written in the frame, then the `J`-antilinear part of
-`∇_a (α 0)` satisfies `∑ₖ |∂bar_a (α 0) (fₖ)|² ≤ 2 ∑ₖ |∇_{fₖ} (α 1)|²` at `x`. -/
+/-- *The Dirac equation bounds $`\bar\partial_a \alpha` by the covariant derivative of the
+complementary coefficient.* Let {lean}`f` be an orthonormal basis of {lean}`V` and {lean}`J` an
+isometry. Let $`u_0 = w 0` be a unit canonical spinor and $`u_1 = w 1` a unit spinor. If
+$`(b, \alpha 0 u_0 + \alpha 1 u_1)` solves the Dirac equation at {lean}`x`, written in the frame,
+then the {lean}`J`-antilinear part of $`\nabla_a (\alpha(0))` satisfies
+$`\sum_k |\bar\partial_a (\alpha(0))(f_k)|^2 \le 2 \sum_k |\nabla_{f_k} (\alpha(1))|^2` at
+{lean}`x`. -/
 theorem sum_norm_covariantDBar_sq_le_of_sum_smul_ι_apply_eq_zero
     {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : Fin 2 → V → ℂ} {x : V}
     (hD : ∑ k, ∑ j, covariantDeriv b (α j) x (f k) • ρ (ι Q (f k)) (w j : W) = 0) :
@@ -278,8 +293,9 @@ theorem sum_norm_covariantDBar_sq_le_of_sum_smul_ι_apply_eq_zero
   linarith
 
 /-- With Taubes's coarse gradient bound
-`∑ₖ |∇_{fₖ} (α 0)|² + r ∑ₖ |∇_{fₖ} (α 1)|² ≤ C r max (1 - |α 0|²) 0 + C` at a parameter
-`r ≥ 1`, the Dirac equation gives `∑ₖ |∂bar_a (α 0) (fₖ)|² ≤ 4 C`. -/
+$`\sum_k |\nabla_{f_k} (\alpha(0))|^2 + r \sum_k |\nabla_{f_k} (\alpha(1))|^2 \le C r \max(1 - |\alpha(0)|^2, 0) + C`
+at a parameter $`r \ge 1`, the Dirac equation gives
+$`\sum_k |\bar\partial_a (\alpha(0))(f_k)|^2 \le 4 C`. -/
 private theorem sum_norm_covariantDBar_sq_le_four_mul
     {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : Fin 2 → V → ℂ} {x : V} {r C : ℝ} (hr : 1 ≤ r)
     (hD : ∑ k, ∑ j, covariantDeriv b (α j) x (f k) • ρ (ι Q (f k)) (w j : W) = 0)
@@ -337,10 +353,13 @@ variable [MeasurableSpace V] {μ : Measure V} {I : Type*}
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ hw' hw₁' hr hb hα hD hF hβ hgrad hup hbound in
 /-- The hypotheses of the uniform localization theorems of
-`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.UniformLocalization`, for the members of a family of
-solutions at parameters `r i ≥ 1`, with the auxiliary functions
-`da = (∑ₖ |∇_{eₖ} α 0|²)^(1/2)`, `db = (∑ₖ |∇_{eₖ} α 1|²)^(1/2)` and
-`q = (∑ₖ |∂bar_a (α 0) (eₖ)|²)^(1/2)` and the constant `C' = max (max (4 C) (√2 K / 2)) 1`. -/
+{module}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.UniformLocalization`, for the members of a
+family of solutions at parameters $`r i \ge 1`, with the auxiliary functions
+$`\operatorname{da} = (\sum_k |\nabla_{e_k} \alpha(0)|^2)^{1/2}`,
+$`\operatorname{db} = (\sum_k |\nabla_{e_k} \alpha(1)|^2)^{1/2}` and
+$`q = (\sum_k |\bar\partial_a (\alpha(0))(e_k)|^2)^{1/2}` and the constant
+$`C' = \max (\max (4 C) (\sqrt{2} K / 2)) 1`.
+-/
 private theorem uniformLocalization_hypotheses
     (hηK : ∀ i y, ‖η i y‖ ≤ K) :
     let da : I → V → ℝ := fun i y ↦ √(∑ k, ‖covariantDeriv (b i) (α i 0) y (e k)‖ ^ 2)
@@ -411,26 +430,29 @@ private theorem uniformLocalization_hypotheses
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ hw' hw₁' hh hr hb hα hD hF hη hFb hcov hβ hgrad hup hσ₀
   hbound
 
-/-- **Taubes's zero localization for solutions, uniformly over a family.** Let `e` be a positively
-oriented unitary frame of `V`, `J e₀ = e₁` and `J e₂ = e₃`, and let `u₀ = w 0` and `u₁ = w 1` be
-unit spinors of the canonical line and of its complement. Let `(b i, ∑ⱼ αᵢⱼ wⱼ)`, `i ∈ I`, be smooth
-fields on `V` at parameters `r i`, with `h i > 0` and `h i ^ 2 * r i = 1 / 2`. Suppose that every
-member
+/-- *Taubes's zero localization for solutions, uniformly over a family.* Let {lean}`e` be a
+positively oriented unitary frame of {lean}`V`, $`J e_0 = e_1` and $`J e_2 = e_3`, and let
+$`u_0 = w 0` and $`u_1 = w 1` be unit spinors of the canonical line and of its complement. Let
+$`(b(i), \sum_j \alpha_{ij} w_j)`, $`i \in I`, be smooth fields on {lean}`V` at parameters $`r(i)`,
+with $`h(i) > 0` and $`h(i)^2 \cdot r(i) = 1 / 2`. Suppose that every member
 
 * solves the Dirac equation and the large-parameter curvature equation with symplectic form
-  `ω = J.kahlerForm` and forcing `η i` everywhere, the forcings being bounded by one constant;
-* has its fields blown up by `h i` about every centre bounded in every order on every ball, with
+  $`\omega` the form {name (full := AlmostComplexStructure.kahlerForm)}`kahlerForm` of {lean}`J`
+  and forcing $`\eta i` everywhere, the forcings being bounded by one constant;
+* has its fields blown up by $`h(i)` about every centre bounded in every order on every ball, with
   bounds depending only on the order and the radius;
-* satisfies Taubes's coarse bounds `|α i 1|² ≤ (C / r) max (1 - |α i 0|²) 0 + C / r²`,
-  `∑ₖ |∇_{eₖ} α i 0|² + r ∑ₖ |∇_{eₖ} α i 1|² ≤ C r max (1 - |α i 0|²) 0 + C` and
-  `|α i 0|² ≤ 1 + C / r`;
-* satisfies Taubes's quadratic bound `E_(r i)(B_σ(x)) ≤ C σ²` on the defect energy for
-  `c₀ / √(r i) ≤ σ ≤ σ₀`, about every centre `x`.
+* satisfies Taubes's coarse bounds
+  $`|\alpha(i, 1)|^2 \le (C / r) \max(1 - |\alpha(i, 0)|^2, 0) + C / r^2`,
+  $`\sum_k |\nabla_{e_k} \alpha(i, 0)|^2 + r \sum_k |\nabla_{e_k} \alpha(i, 1)|^2 \le C r \max(1 - |\alpha(i, 0)|^2, 0) + C`
+  and $`|\alpha(i, 0)|^2 \le 1 + C / r`;
+* satisfies Taubes's quadratic bound $`E_{r i}(B_{\sigma}(x)) \le C \sigma^2` on the defect energy
+  for $`c_0 / \sqrt{r i} \le \sigma \le \sigma_0`, about every centre $`x`.
 
-Then for every `σ < 1` there are `K > 0` and `r₀` such that, whenever `r i ≥ r₀`, every point `x`
-with `|α i 0 (x)|² ≤ σ` lies within distance `K h i` of a zero of `α i 0`. Unlike
-`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`, no Weitzenböck,
-gradient or `∂bar` inequality is assumed: they follow from the equations. -/
+Then for every $`\sigma < 1` there are $`K > 0` and $`r_0` such that, whenever $`r i \ge r_0`, every
+point $`x` with $`|\alpha(i, 0)(x)|^2 \le \sigma` lies within distance $`K h(i)` of a zero of
+$`\alpha i 0`. Unlike
+{name}`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`, no
+Weitzenböck, gradient or $`\bar\partial` inequality is assumed: they follow from the equations. -/
 theorem exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero
     [BorelSpace V] [μ.IsAddHaarMeasure] {σ : ℝ} (hσ : σ < 1) :
     ∃ K r₀, 0 < K ∧ ∀ i, r₀ ≤ r i → ∀ x, ‖α i 0 x‖ ^ 2 ≤ σ →
@@ -448,12 +470,13 @@ theorem exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjec
     (fun i ↦ hq i i.property) hC' hσ₀ (fun i ↦ hbound' i) hσ
   exact ⟨L, max r₀ 1, hL, fun i hi ↦ hloc ⟨i, le_of_max_le_right hi⟩ (le_of_max_le_left hi)⟩
 
-/-- **Taubes's off-zero bound for solutions, uniformly over a family.** Under the hypotheses of
-`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero`, there are
-constants `D ≥ 0`, `c > 0` and `r₀` such that for every member with `r i ≥ r₀`, every point `x`
-and every radius `R ≥ 2 h i` such that `α i 0` has no zero within distance less than `R` of `x`,
+/-- *Taubes's off-zero bound for solutions, uniformly over a family.* Under the hypotheses of
+{name}`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero`, there
+are constants $`D \ge 0`, $`c > 0` and $`r_0` such that for every member with $`r i \ge r_0`, every
+point $`x` and every radius $`R \ge 2 h i` such that $`\alpha i 0` has no zero within distance less
+than $`R` of $`x`,
 
-`max (1 - |α i 0 (x)|²) 0 ≤ D / r i + D exp (-c R / h i)`. -/
+$`\max(1 - |\alpha(i, 0)(x)|^2, 0) \le D / r(i) + D \exp(-c R / h(i))`. -/
 theorem exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_cliffordProjection_eq_zero
     [BorelSpace V] [μ.IsAddHaarMeasure] :
     ∃ D c r₀, 0 ≤ D ∧ 0 < c ∧ ∀ i, r₀ ≤ r i → ∀ x R, 2 * h i ≤ R →
@@ -508,9 +531,9 @@ variable [MeasurableSpace V] {μ : Measure V} {I : Type*}
   (hmass : ∃ M, ∀ i x,
     defectMeasure μ (r i) (α i 0) (α i 1) (closedBall x σ₀) ≤ ENNReal.ofReal M)
 
-/-- Taubes's coarse bounds `a ≤ 1 + C / r` and `b ≤ (C / r) max (1 - a) 0 + C / r²`, for
-`a = |α|² ≥ 0`, `b = |β|²` and `r ≥ 1`, imply the bounds `a + b ≤ 1 + K / r` and
-`b ≤ (K / r) max (1 - a) 0 + K / r²` with the nonnegative constant `K = 3 max C 0`. -/
+/-- Taubes's coarse bounds $`a \le 1 + C / r` and $`b \le (C / r) \max (1 - a) 0 + C / r^2`, for
+$`a = |\alpha|^2 \ge 0`, $`b = |\beta|^2` and $`r \ge 1`, imply the bounds $`a + b \le 1 + K / r`
+and $`b \le (K / r) \max (1 - a) 0 + K / r^2` with the nonnegative constant $`K = 3 \max(C, 0)`. -/
 private theorem add_le_one_add_three_mul_max_div_and_le {a b C r : ℝ} (hr : 1 ≤ r) (ha : 0 ≤ a)
     (hup : a ≤ 1 + C / r) (hb : b ≤ C / r * max (1 - a) 0 + C / r ^ 2) :
     a + b ≤ 1 + 3 * max C 0 / r ∧ b ≤ 3 * max C 0 / r * max (1 - a) 0 + 3 * max C 0 / r ^ 2 := by
@@ -520,8 +543,8 @@ private theorem add_le_one_add_three_mul_max_div_and_le {a b C r : ℝ} (hr : 1 
   have : 0 ≤ max C 0 := le_max_right _ _
   gcongr <;> linarith [le_max_left C 0]
 
-/-- Under the coarse bound `a + b ≤ 1 + K / r`, with `b ≥ 0`, `K ≥ 0` and `r > 0`, the defect
-density `(r / 4) |1 - a - b|` is at most `(r / 4) max (1 - a) 0 + K / 4`. -/
+/-- Under the coarse bound $`a + b \le 1 + K / r`, with $`b \ge 0`, $`K \ge 0` and $`r > 0`, the
+defect density {lean}`r / 4 * |1 - a - b|` is at most {lean}`r / 4 * max (1 - a) 0 + K / 4`. -/
 private theorem div_four_mul_abs_one_sub_sub_le {a b K r : ℝ} (hr : 0 < r) (hb : 0 ≤ b)
     (hK : 0 ≤ K) (hab : a + b ≤ 1 + K / r) :
     r / 4 * |1 - a - b| ≤ r / 4 * max (1 - a) 0 + K / 4 := by
@@ -532,22 +555,26 @@ private theorem div_four_mul_abs_one_sub_sub_le {a b K r : ℝ} (hr : 0 < r) (hb
     _ = r / 4 * max (1 - a) 0 + K / 4 := by field_simp
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ hw' hw₁' hF hη hβ hup hasd hσ₀ hmass in
-/-- **Taubes's quadratic bound on the defect energy for solutions, uniformly over a family.** Let
-`e` be a positively oriented unitary frame of `V`, `J e₀ = e₁` and `J e₂ = e₃`, and let `u₀ = w 0`
-and `u₁ = w 1` be unit spinors of the canonical line and of its complement. Let `(b i, ∑ⱼ αᵢⱼ wⱼ)`,
-`i ∈ I`, be fields on `V` at parameters `r i`, with `b i` of class `C²` and `α i j` continuous.
-Suppose that every member
+/-- *Taubes's quadratic bound on the defect energy for solutions, uniformly over a family.* Let
+{lean}`e` be a positively oriented unitary frame of {lean}`V`, $`J e_0 = e_1` and $`J e_2 = e_3`,
+and let $`u_0 = w 0` and $`u_1 = w 1` be unit spinors of the canonical line and of its complement.
+Let $`(b(i), \sum_j \alpha_{ij} w_j)`, $`i \in I`, be fields on {lean}`V` at parameters $`r(i)`,
+with $`b(i)` of class $`C^2` and $`\alpha i j` continuous. Suppose that every member
 
-* solves the large-parameter curvature equation with symplectic form `ω = J.kahlerForm` and
-  forcing `η i` everywhere, the forcings being bounded by one constant;
-* satisfies Taubes's coarse bounds `|α i 1|² ≤ (C / r) max (1 - |α i 0|²) 0 + C / r²`,
-  `|α i 0|² ≤ 1 + C / r` and, for the anti-self-dual part `F⁻` of the curvature `F = -d b i`,
-  `|F⁻| ≤ (r / (4 √2)) (1 + C / √r) max (1 - |α i 0|²) 0 + C`;
-* has defect energy at most `M` on every ball of radius `σ₀`, for one constant `M`.
+* solves the large-parameter curvature equation with symplectic form
+  $`\omega` the form {name (full := AlmostComplexStructure.kahlerForm)}`kahlerForm` of {lean}`J` and
+  forcing $`\eta i` everywhere, the forcings being bounded by one constant;
+* satisfies Taubes's coarse bounds
+  $`|\alpha(i, 1)|^2 \le (C / r) \max(1 - |\alpha(i, 0)|^2, 0) + C / r^2`,
+  $`|\alpha(i, 0)|^2 \le 1 + C / r` and, for the anti-self-dual part $`F^-` of the curvature
+  $`F = -d b(i)`,
+  $`|F^-| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) \max(1 - |\alpha(i, 0)|^2, 0) + C`;
+* has defect energy at most $`M` on every ball of radius {lean}`σ₀`, for one constant $`M`.
 
-Then for every `c₀ > 0` there is `C' > 0` such that every member with `r i ≥ 1` satisfies
-Taubes's quadratic bound `E_(r i)(B_σ(x)) ≤ C' σ²` for `c₀ / √(r i) ≤ σ ≤ σ₀`, about every centre
-`x`. The constant depends on neither the member nor the centre. -/
+Then for every $`c_0 > 0` there is $`C' > 0` such that every member with $`r i \ge 1` satisfies
+Taubes's quadratic bound $`E_{r i}(B_{\sigma}(x)) \le C' \sigma^2` for
+$`c_0 / \sqrt{r i} \le \sigma \le \sigma_0`, about every centre $`x`. The constant depends on
+neither the member nor the centre. -/
 theorem exists_forall_defectMeasure_closedBall_le_of_cliffordProjection_eq_zero
     [BorelSpace V] [μ.IsAddHaarMeasure] (hb : ∀ i, ContDiff ℝ 2 (b i))
     (hα : ∀ i j, Continuous (α i j)) {c₀ : ℝ} (hc₀ : 0 < c₀) :
@@ -595,9 +622,9 @@ theorem exists_forall_defectMeasure_closedBall_le_of_cliffordProjection_eq_zero
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ hw' hw₁' hr hb hα hF hη hβ hgrad hup hasd hσ₀ hmass in
 /-- Taubes's coarse bounds and the quadratic bound on the defect energy, for the members at
-parameters `r i ≥ 1` and with one enlarged constant `C'`: the hypotheses of
-`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero` at the
-scale `c₀ = 1`. -/
+parameters $`r i \ge 1` and with one enlarged constant $`C'`: the hypotheses of
+{name}`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero` at the
+scale $`c_0 = 1`. -/
 private theorem exists_coarse_bounds_and_defectMeasure_closedBall_le
     [BorelSpace V] [μ.IsAddHaarMeasure] :
     ∃ C', (∀ i y, ‖α i 1 y‖ ^ 2 ≤ C' / r i * max (1 - ‖α i 0 y‖ ^ 2) 0 + C' / r i ^ 2) ∧
@@ -628,14 +655,14 @@ private theorem exists_coarse_bounds_and_defectMeasure_closedBall_le
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ hw' hw₁' hh hr hb hα hD hF hη hFb hcov hβ hgrad hup hasd hσ₀
   hmass
 
-/-- **Taubes's zero localization for solutions, from the coarse bounds.** Under the hypotheses of
-`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero`, with its
-quadratic bound on the defect energy replaced by Taubes's coarse bound on the anti-self-dual part
-of the curvature and a bound `M` on the defect energy of the balls of radius `σ₀`: for every
-`σ < 1` there are `K > 0` and `r₀` such that, whenever `r i ≥ r₀`, every point `x` with
-`|α i 0 (x)|² ≤ σ` lies within distance `K h i` of a zero of `α i 0`. The quadratic bound on the
-defect energy follows from the curvature equation
-(`exists_forall_defectMeasure_closedBall_le_of_cliffordProjection_eq_zero`). -/
+/-- *Taubes's zero localization for solutions, from the coarse bounds.* Under the hypotheses of
+{name}`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_cliffordProjection_eq_zero`, with
+its quadratic bound on the defect energy replaced by Taubes's coarse bound on the anti-self-dual
+part of the curvature and a bound $`M` on the defect energy of the balls of radius {lean}`σ₀`: for
+every $`\sigma < 1` there are $`K > 0` and $`r_0` such that, whenever $`r i \ge r_0`, every point
+$`x` with $`|\alpha(i, 0)(x)|^2 \le \sigma` lies within distance $`K h(i)` of a zero of
+$`\alpha i 0`. The quadratic bound on the defect energy follows from the curvature equation
+({name}`exists_forall_defectMeasure_closedBall_le_of_cliffordProjection_eq_zero`). -/
 theorem exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_defectMeasure_le
     [BorelSpace V] [μ.IsAddHaarMeasure] {σ : ℝ} (hσ : σ < 1) :
     ∃ K r₀, 0 < K ∧ ∀ i, r₀ ≤ r i → ∀ x, ‖α i 0 x‖ ^ 2 ≤ σ →
@@ -653,12 +680,13 @@ theorem exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_defectMeasure_
       (fun i ↦ hup' i) hσ₀ (fun i ↦ hdef i i.property) hσ
   exact ⟨K, max r₀ 1, hK, fun i hi ↦ hloc ⟨i, le_of_max_le_right hi⟩ (le_of_max_le_left hi)⟩
 
-/-- **Taubes's off-zero bound for solutions, from the coarse bounds.** Under the hypotheses of
-`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_defectMeasure_le`, there are constants
-`D ≥ 0`, `c > 0` and `r₀` such that for every member with `r i ≥ r₀`, every point `x` and every
-radius `R ≥ 2 h i` such that `α i 0` has no zero within distance less than `R` of `x`,
+/-- *Taubes's off-zero bound for solutions, from the coarse bounds.* Under the hypotheses of
+{name}`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le_of_defectMeasure_le`, there are
+constants $`D \ge 0`, $`c > 0` and $`r_0` such that for every member with $`r i \ge r_0`, every
+point $`x` and every radius $`R \ge 2 h i` such that $`\alpha i 0` has no zero within distance less
+than $`R` of $`x`,
 
-`max (1 - |α i 0 (x)|²) 0 ≤ D / r i + D exp (-c R / h i)`. -/
+$`\max(1 - |\alpha(i, 0)(x)|^2, 0) \le D / r(i) + D \exp(-c R / h(i))`. -/
 theorem exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le
     [BorelSpace V] [μ.IsAddHaarMeasure] :
     ∃ D c r₀, 0 ≤ D ∧ 0 < c ∧ ∀ i, r₀ ≤ r i → ∀ x R, 2 * h i ≤ R →
@@ -680,13 +708,13 @@ theorem exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le
 
 /-! ### Decay away from the zeros -/
 
-/-- **Decay of `β` away from the zeros, for solutions.** Under the hypotheses of
-`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there are constants
-`D ≥ 0`, `c > 0` and `r₀` such that for every member with `r i ≥ r₀`, every point `x` and every
-radius `R ≥ 2 h i` such that `α i 0` has no zero within distance less than `R` of `x`, the
-coefficient `β = α i 1` of the complementary line satisfies
+/-- *Decay of $`\beta` away from the zeros, for solutions.* Under the hypotheses of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there are
+constants $`D \ge 0`, $`c > 0` and $`r_0` such that for every member with $`r i \ge r_0`, every
+point $`x` and every radius $`R \ge 2 h i` such that $`\alpha i 0` has no zero within distance less
+than $`R` of $`x`, the coefficient $`\beta = \alpha i 1` of the complementary line satisfies
 
-`|β(x)|² ≤ D / (r i)² + (D / r i) exp (-c R / h i)`. -/
+$`|\beta(x)|^2 \le D / r(i)^2 + (D / r(i)) \exp(-c R / h(i))`. -/
 theorem exists_forall_norm_sq_le_div_sq_add_div_mul_exp_of_defectMeasure_le
     [BorelSpace V] [μ.IsAddHaarMeasure] :
     ∃ D c r₀, 0 ≤ D ∧ 0 < c ∧ ∀ i, r₀ ≤ r i → ∀ x R, 2 * h i ≤ R →
@@ -713,13 +741,15 @@ theorem exists_forall_norm_sq_le_div_sq_add_div_mul_exp_of_defectMeasure_le
     exact div_le_div_of_nonneg_right (by nlinarith [mul_nonneg hC' hE.le]) hr₀.le
   linarith
 
-/-- **Decay of the covariant derivatives away from the zeros, for solutions.** Under the
-hypotheses of `exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there
-are constants `D ≥ 0`, `c > 0` and `r₀` such that for every member with `r i ≥ r₀`, every point
-`x` and every radius `R ≥ 2 h i` such that `α i 0` has no zero within distance less than `R` of
-`x`, the covariant derivatives of the coefficients `α = α i 0` and `β = α i 1` satisfy
+/-- *Decay of the covariant derivatives away from the zeros, for solutions.* Under the hypotheses of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there are
+constants $`D \ge 0`, $`c > 0` and $`r_0` such that for every member with $`r i \ge r_0`, every
+point $`x` and every radius $`R \ge 2 h i` such that $`\alpha i 0` has no zero within distance less
+than $`R` of $`x`, the covariant derivatives of the coefficients $`\alpha = \alpha i 0` and
+$`\beta = \alpha i 1` satisfy
 
-`∑ₖ |∇_{eₖ} α(x)|² + r i ∑ₖ |∇_{eₖ} β(x)|² ≤ D + D r i exp (-c R / h i)`. -/
+$`\sum_k |\nabla_{e_k} \alpha(x)|^2 + r(i) \sum_k |\nabla_{e_k} \beta(x)|^2 \le D + D r(i) \exp(-c R / h(i))`.
+-/
 theorem exists_forall_sum_norm_covariantDeriv_sq_add_mul_le_add_mul_mul_exp_of_defectMeasure_le
     [BorelSpace V] [μ.IsAddHaarMeasure] :
     ∃ D c r₀, 0 ≤ D ∧ 0 < c ∧ ∀ i, r₀ ≤ r i → ∀ x R, 2 * h i ≤ R →
@@ -746,18 +776,19 @@ theorem exists_forall_sum_norm_covariantDeriv_sq_add_mul_le_add_mul_mul_exp_of_d
   -- The exponential term `C' D E r` is at most `(C' D + C') r E`.
   nlinarith [mul_nonneg (mul_nonneg hC' hr₀.le) hE.le]
 
-/-- **Decay of the curvature away from the zeros, for solutions.** Under the hypotheses of
-`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there are constants
-`D ≥ 0`, `c > 0` and `r₀` such that for every member with `r i ≥ r₀`, every point `x` and every
-radius `R ≥ 2 h i` such that `α i 0` has no zero within distance less than `R` of `x`, the
-curvature `F = -d (b i)` satisfies
+/-- *Decay of the curvature away from the zeros, for solutions.* Under the hypotheses of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there are
+constants $`D \ge 0`, $`c > 0` and $`r_0` such that for every member with $`r i \ge r_0`, every
+point $`x` and every radius $`R \ge 2 h i` such that $`\alpha i 0` has no zero within distance less
+than $`R` of $`x`, the curvature $`F = -d (b(i))` satisfies
 
-`|F(x)| ≤ D + D r i exp (-c R / h i)`.
+$`|F(x)| \le D + D r i \exp (-c R / h i)`.
 
-The curvature is bounded by the defect density `δ = (r i / 4) |1 - |α i 0|² - |α i 1|²|` up to a
-constant (`norm_le_of_add_hodgeStar_eq_of_norm_smul_sub_hodgeStar_le`, from the curvature equation
-and Taubes's coarse anti-self-dual bound), and the coarse bounds give
-`δ ≤ (r i / 4) max (1 - |α i 0|²) 0 + const`. -/
+The curvature is bounded by the defect density
+$`\delta = (r(i) / 4) |1 - |\alpha(i, 0)|^2 - |\alpha(i, 1)|^2|` up to a constant
+({name}`norm_le_of_add_hodgeStar_eq_of_norm_smul_sub_hodgeStar_le`, from the curvature equation and
+Taubes's coarse anti-self-dual bound), and the coarse bounds give
+$`\delta \le (r(i) / 4) \max(1 - |\alpha(i, 0)|^2, 0) + \mathrm{const}`. -/
 theorem exists_forall_norm_le_add_mul_mul_exp_of_defectMeasure_le
     [BorelSpace V] [μ.IsAddHaarMeasure] :
     ∃ D c r₀, 0 ≤ D ∧ 0 < c ∧ ∀ i, r₀ ≤ r i → ∀ x R, 2 * h i ≤ R →
@@ -815,17 +846,18 @@ theorem exists_forall_norm_le_add_mul_mul_exp_of_defectMeasure_le
 
 /-! ### Comparison with the canonical connection -/
 
-/-- **Decay of the phase form away from the zeros, for solutions.** Under the hypotheses of
-`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there are constants
-`K`, `D ≥ 0`, `c > 0` and `r₀` such that for every member with `r i ≥ r₀`, every point `x` and
-every radius `R ≥ K h i` such that `α = α i 0` has no zero within distance less than `R` of `x`,
-the covariant phase form `τ = Im (α⁻¹ dα) + b i`, the difference of the connection form `b i` and
-the connection form `b i - τ` of the canonical connection of `α`, satisfies
+/-- *Decay of the phase form away from the zeros, for solutions.* Under the hypotheses of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there are
+constants $`K`, $`D \ge 0`, $`c > 0` and $`r_0` such that for every member with $`r i \ge r_0`,
+every point $`x` and every radius $`R \ge K h i` such that $`\alpha = \alpha i 0` has no zero within
+distance less than $`R` of $`x`, the covariant phase form
+$`\tau = \operatorname{Im} (\alpha^{-1} d\alpha) + b(i)`, the difference of the connection form
+$`b(i)` and the connection form $`b i - \tau` of the canonical connection of {lean}`α`, satisfies
 
-`|τ(x)| ≤ D + D r i exp (-c R / h i)`.
+$`|\tau(x)| \le D + D r i \exp (-c R / h i)`.
 
-Indeed `|τ| ≤ |∇_a α| / |α|`, the zero localization gives `|α(x)|² > 1 / 2` at such points, and
-the covariant derivative decays away from the zeros. -/
+Indeed $`|\tau| \le |\nabla_a \alpha| / |\alpha|`, the zero localization gives
+$`|\alpha(x)|^2 > 1 / 2` at such points, and the covariant derivative decays away from the zeros. -/
 theorem exists_forall_norm_covariantPhaseForm_le_add_mul_mul_exp_of_defectMeasure_le
     [BorelSpace V] [μ.IsAddHaarMeasure] :
     ∃ K D c r₀, 0 ≤ D ∧ 0 < c ∧ ∀ i, r₀ ≤ r i → ∀ x R, K * h i ≤ R →
@@ -882,20 +914,20 @@ theorem exists_forall_norm_covariantPhaseForm_le_add_mul_mul_exp_of_defectMeasur
     mul_nonneg (mul_nonneg hD₀ (sq_nonneg E)) (mul_nonneg (zero_le_one.trans hr1)
       (sub_nonneg.2 hr1))]
 
-/-- **Comparison with the canonical connection, for solutions.** Under the hypotheses of
-`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there are constants
-`K`, `D ≥ 0`, `c > 0` and `r₀` such that for every member with `r i ≥ r₀`, every point `x` and
-every radius `R ≥ K h i` such that `α = α i 0` has no zero within distance less than `R` of `x`,
-the connection form `b i` and the connection form `b i - τ` of the canonical connection of `α`,
-for which `α / |α|` is parallel, satisfy
+/-- *Comparison with the canonical connection, for solutions.* Under the hypotheses of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp_of_defectMeasure_le`, there are
+constants $`K`, $`D \ge 0`, $`c > 0` and $`r_0` such that for every member with $`r i \ge r_0`,
+every point $`x` and every radius $`R \ge K h i` such that $`\alpha = \alpha i 0` has no zero within
+distance less than $`R` of $`x`, the connection form $`b(i)` and the connection form $`b i - \tau`
+of the canonical connection of {lean}`α`, for which $`\alpha / |\alpha|` is parallel, satisfy
 
-`|τ(x)| + |F_(b i)(x) - F_(b i - τ)(x)| ≤ D + D r i exp (-c R / h i)`,
+$`|\tau(x)| + |F_{b(i)}(x) - F_{b(i) - \tau}(x)| \le D + D r(i) \exp(-c R / h(i))`,
 
-where `τ` is the covariant phase form and `F_b = -d b` is the curvature. The canonical connection
-is flat away from the zeros (`extDeriv_sub_covariantPhaseForm`), so the curvature term is the
-curvature of `b i`, which decays by
-`exists_forall_norm_le_add_mul_mul_exp_of_defectMeasure_le`; the phase form decays by
-`exists_forall_norm_covariantPhaseForm_le_add_mul_mul_exp_of_defectMeasure_le`. -/
+where $`\tau` is the covariant phase form and $`F_b = -d b` is the curvature. The canonical
+connection is flat away from the zeros ({name}`extDeriv_sub_covariantPhaseForm`), so the curvature
+term is the curvature of $`b(i)`, which decays by
+{name}`exists_forall_norm_le_add_mul_mul_exp_of_defectMeasure_le`; the phase form decays by
+{name}`exists_forall_norm_covariantPhaseForm_le_add_mul_mul_exp_of_defectMeasure_le`. -/
 theorem exists_forall_norm_covariantPhaseForm_add_norm_sub_le_add_mul_mul_exp_of_defectMeasure_le
     [BorelSpace V] [μ.IsAddHaarMeasure] :
     ∃ K D c r₀, 0 ≤ D ∧ 0 < c ∧ ∀ i, r₀ ≤ r i → ∀ x R, K * h i ≤ R →

@@ -10,53 +10,58 @@ public import TauCeti.Analysis.PDE.SeibergWitten.Rescaling.Compactness
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Defect.BlowUp
 import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blow-ups far from the zeros tend to the vacuum
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β v₀`, where `u₀` spans the canonical
-line and `v₀` its complement, and the natural length scale is `h = (2 r)^(-1/2)`. Taubes's zero
-localization needs a lower bound on `|α|` at points whose distance to the zero set of `α` is a
-large multiple of `h`. This file proves it in sequential form, in a flat chart `V`: if the
-blown-up sections `z ↦ α (x + h • z)` have no zeros on balls whose radius tends to infinity, then
-`|α (x)| → 1` (`TauCeti.SeibergWitten.tendsto_norm_of_eventually_ne_zero_rescale`).
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta v_0`, where $`u_0`
+spans the canonical line and $`v_0` its complement, and the natural length scale is
+$`h = (2 r)^{-1/2}`. Taubes's zero localization needs a lower bound on $`|\alpha|` at points whose
+distance to the zero set of $`\alpha` is a large multiple of $`h`. This file proves it in sequential
+form, in a flat chart $`V`: if the blown-up sections $`z \mapsto \alpha (x + h \cdot z)` have no
+zeros on balls whose radius tends to infinity, then $`|\alpha (x)| \to 1`
+({forward}`TauCeti.SeibergWitten.tendsto_norm_of_eventually_ne_zero_rescale`).
 
 The proof is by blowing up. Along a subsequence the blown-up fields converge modulo gauge, in all
 orders, to a smooth solution of the unforced flat limiting equations
-(`TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`).
-Taubes's coarse bounds `|α|² ≤ 1 + K / r` and `|β|² ≤ K / r` make the limit a pair `(b, α u₀)`
-with `|α| ≤ 1`, and his quadratic bound on the defect energy gives the limit a defect
-`1 - |α|²` of quadratic growth
-(`TauCeti.SeibergWitten.setIntegral_ball_one_sub_norm_sq_le_of_tendsto`).
-Since the approximants have no zeros on larger and larger balls, Hurwitz's theorem for flat pairs
-shows that the limit has no zeros at all
-(`TauCeti.SeibergWitten.forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le`), and
-a zero-free flat limit of quadratic defect growth is the vacuum, `|α| = 1`
-(`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero`). The
-radial gauge preserves norms, so `|α (x)|` tends to `1` along the subsequence, hence along the
-whole sequence.
+({name}`TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`).
+Taubes's coarse bounds $`|\alpha|^2 \le 1 + K / r` and $`|\beta|^2 \le K / r` make the limit a pair
+$`(b, \alpha u_0)` with $`|\alpha| \le 1`, and his quadratic bound on the defect energy gives the
+limit a defect $`1 - |\alpha|^2` of quadratic growth
+({name}`TauCeti.SeibergWitten.setIntegral_ball_one_sub_norm_sq_le_of_tendsto`). Since the
+approximants have no zeros on larger and larger balls, Hurwitz's theorem for flat pairs shows that
+the limit has no zeros at all
+({name}`TauCeti.SeibergWitten.forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le`),
+and a zero-free flat limit of quadratic defect growth is the vacuum, $`|\alpha| = 1`
+({name}`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero`).
+The radial gauge preserves norms, so $`|\alpha (x)|` tends to $`1` along the subsequence, hence
+along the whole sequence.
 
 This is the sequential form of the single-threshold lower bound that
-`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DecayLocalization` upgrades to localization at every
-threshold: arguing by contradiction along a sequence, for a class of solutions satisfying the
-hypotheses with uniform constants and every `θ < 1`, there are `ρ` and `r₀` such that `|α (x)|² ≥ θ`
-whenever `r ≥ r₀` and the ball of radius `ρ / √r` about `x` misses the zeros of `α`.
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DecayLocalization` upgrades to
+localization at every threshold: arguing by contradiction along a sequence, for a class of solutions
+satisfying the hypotheses with uniform constants and every $`\theta < 1`, there are $`\rho` and
+$`r_0` such that $`|\alpha (x)|^2 \ge \theta` whenever $`r \ge r_0` and the ball of radius
+$`\rho / \sqrt{r}` about $`x` misses the zeros of $`\alpha`.
 
 The analytic inputs are hypotheses: the equations at each point of the blown-up picture for all
 large indices, uniform bounds on all derivatives of the blown-up curvatures and covariant
 derivatives (from elliptic regularity), the coarse pointwise bounds, and the quadratic upper bound
 on the defect energy from monotonicity
-(`TauCeti.exists_forall_measure_closedBall_le_of_ae_le`).
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.UpperDensity")}`TauCeti.exists_forall_measure_closedBall_le_of_ae_le`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.tendsto_norm_of_eventually_ne_zero_rescale`: blow-ups whose zero-free
-  radius tends to infinity have `|α (x)| → 1`.
+* {forward}`TauCeti.SeibergWitten.tendsto_norm_of_eventually_ne_zero_rescale`: blow-ups whose
+  zero-free radius tends to infinity have $`|\alpha (x)| \to 1`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (Propositions 4.2 and 4.4).
 -/
 
@@ -83,10 +88,11 @@ variable {e : OrthonormalBasis (Fin 4) ℝ V} {J : AlmostComplexStructure V}
   (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀) (hu₀₁ : ‖u₀‖ = 1)
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- The step of `tendsto_norm_of_eventually_ne_zero_rescale` after the extraction of a limit:
-if, along indices `N n → ∞`, unit gauges `u n` times the blown-up components `(α, β)` converge
-locally uniformly to a smooth solution `α'` of the flat limiting equations in the frame
-`(u₀, v₀)`, the limit is the vacuum and `|α (x)| → 1` along `N`. -/
+/-- The step of {forward}`tendsto_norm_of_eventually_ne_zero_rescale` after the extraction of a
+limit: if, along indices $`N n \to \infty`, unit gauges $`u(n)` times the blown-up components
+$`(\alpha, \beta)` converge locally uniformly to a smooth solution {lean}`α'` of the flat limiting
+equations in the frame $`(u_0, v_0)`, the limit is the vacuum and $`|\alpha (x)| \to 1` along
+{lean}`N`. -/
 private theorem tendsto_norm_of_tendstoLocallyUniformly_mul [MeasurableSpace V] [BorelSpace V]
     {μ : MeasureTheory.Measure V} [μ.IsAddHaarMeasure] (v₀ : positiveHalfSpinors o ρ)
     {h r : ℕ → ℝ} {x : ℕ → V} {α β : ℕ → V → ℂ} {K C c₀ σ₀ : ℝ} (hh : ∀ n, 0 < h n)
@@ -142,26 +148,29 @@ private theorem tendsto_norm_of_tendstoLocallyUniformly_mul [MeasurableSpace V] 
   simpa [hvac 0] using hnorm 0 0
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- **Blow-ups far from the zeros tend to the vacuum.** Let `e` be a positively oriented unitary
-frame of `V = ℂ_base × ℂ_normal`, `J e₀ = e₁` and `J e₂ = e₃`, `u₀` a unit spinor of the canonical
-line and `v₀` a second spinor. Let `(b n, α n u₀ + β n v₀)` be smooth fields at parameters
-`r n → ∞`, with scales `h n > 0`, `h n ^ 2 * r n = 1 / 2`, blown up about points `x n`:
-`Bₙ z = h n • b n (x n + h n • z)`. Suppose that
+/-- *Blow-ups far from the zeros tend to the vacuum.* Let {lean}`e` be a positively oriented unitary
+frame of $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`, $`J e_0 = e_1` and
+$`J e_2 = e_3`, {lean}`u₀` a unit spinor of the canonical line and {lean}`v₀` a second spinor. Let
+$`(b n, \alpha n u_0 + \beta n v_0)` be smooth fields at parameters $`r n \to \infty`, with scales
+$`h(n) > 0`, $`h(n)^2 \cdot r(n) = 1 / 2`, blown up about points $`x(n)`:
+$`B_n(z) = h(n) \cdot b(n)(x(n) + h(n) \cdot z)`. Suppose that
 
-* at each point `y`, for all large `n`, the fields solve the large-parameter equations
-  `∑ₖ c(eₖ) ∇_{b n, eₖ} (α n u₀ + β n v₀) = 0`,
-  `F + ⋆F = (r n / 4) ω - q(√(r n) (α n u₀ + β n v₀)) - η n` at `x n + h n • y`, with blown-up
-  forcing `h n ^ 2 • η n (x n + h n • y) → 0`, and satisfy the coarse bounds
-  `|α n|² ≤ 1 + K / r n` and `|β n|² ≤ K / r n` there;
+* at each point $`y`, for all large $`n`, the fields solve the large-parameter equations
+  $`\sum_k c(e_k) \nabla_{b(n), e_k} (\alpha(n) u_0 + \beta(n) v_0) = 0`,
+  $`F + \star F = (r(n) / 4) \omega - q(\sqrt{r(n)} (\alpha(n) u_0 + \beta(n) v_0)) - \eta(n)` at
+  $`x n + h n \cdot y`, with blown-up forcing $`h(n)^2 \cdot \eta(n)(x(n) + h(n) \cdot y) \to 0`,
+  and satisfy the coarse bounds $`|\alpha(n)|^2 \le 1 + K / r(n)` and $`|\beta(n)|^2 \le K / r(n)`
+  there;
 * on every ball about the origin and for every order, the derivatives of the blown-up curvatures
-  `dBₙ` and the iterated covariant derivatives `∇ʲ_{Bₙ}` of the blown-up `α n` and `β n` are
-  bounded uniformly in `n`;
-* at each point `y`, for all large `n`, the defect energy satisfies Taubes's quadratic upper bound
-  `E_{r n}(B_σ(x n + h n • y)) ≤ C σ²` for `c₀ / √(r n) ≤ σ ≤ σ₀`, where `σ₀ > 0`;
-* the blown-up sections have no zeros on balls of radius tending to infinity: for every `R`,
-  eventually `α n (x n + h n • z) ≠ 0` for `|z| < R`.
+  $`dB_n` and the iterated covariant derivatives $`\nabla^j_{B_n}` of the blown-up $`\alpha n` and
+  $`\beta n` are bounded uniformly in $`n`;
+* at each point $`y`, for all large $`n`, the defect energy satisfies Taubes's quadratic upper bound
+  $`E_{r n}(B_{\sigma}(x n + h n \cdot y)) \le C \sigma^2` for
+  $`c_0 / \sqrt{r n} \le \sigma \le \sigma_0`, where $`\sigma_0 > 0`;
+* the blown-up sections have no zeros on balls of radius tending to infinity: for every $`R`,
+  eventually $`\alpha(n)(x(n) + h(n) \cdot z) \ne 0` for $`|z| < R`.
 
-Then `|α n (x n)| → 1`. -/
+Then $`|\alpha n (x n)| \to 1`. -/
 theorem tendsto_norm_of_eventually_ne_zero_rescale [MeasurableSpace V] [BorelSpace V]
     {μ : MeasureTheory.Measure V} [μ.IsAddHaarMeasure] (v₀ : positiveHalfSpinors o ρ)
     {h r : ℕ → ℝ} {x : ℕ → V} {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α β : ℕ → V → ℂ}

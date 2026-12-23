@@ -13,52 +13,62 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.Calculus.ContDiff.Adjoint
 import TauCeti.Analysis.InnerProductSpace.Trace.FDeriv
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate-free Stokes stress
 
-On a finite-dimensional real inner product space `F`, this file states the Stokes stress and its
+On a finite-dimensional real inner product space $`F`, this file states the Stokes stress and its
 divergence without coordinates, and shows that in every orthonormal basis they read as the
-coordinate stress `TauCeti.Stokes.stress` and row divergence `TauCeti.Stokes.stressDivergence` of
-the coordinate space `ι → ℝ`.
+coordinate stress {name}`TauCeti.Stokes.stress` and row divergence
+{name}`TauCeti.Stokes.stressDivergence` of the coordinate space $`\iota \to \mathbb{R}`.
 
-* `TauCeti.Stokes.newtonianStressOperator μ p A = μ (A + A†) - p I` is the Newtonian stress of a
-  velocity gradient `A : F →L[ℝ] F`, with `A†` the adjoint `ContinuousLinearMap.adjoint A`. It is
-  self-adjoint, and its matrix in an orthonormal basis is the matrix stress
-  `TauCeti.Stokes.newtonianStress` of the matrix of `A`
-  (`TauCeti.Stokes.toMatrix_newtonianStressOperator`). It is covariant under conjugation
-  `A ↦ O A O⁻¹` by a linear isometric equivalence `O`
-  (`LinearIsometryEquiv.newtonianStressOperator_conjStarAlgEquiv`). Its contraction with a
-  gradient `B` is `tr (σ(A,p) B) = 2μ tr (e(A) e(B)) - p tr B`, where the strain
-  `e(A) = (A + A†) / 2` is `selfAdjointPart ℝ A`
-  (`TauCeti.Stokes.trace_newtonianStressOperator_comp`).
-* `TauCeti.Stokes.stressOperator μ u p x` is the stress field `-p(x) I + μ (Du(x) + Du(x)†)` of a
-  velocity `u : F → F` and a pressure `p : F → ℝ`, where `Du(x) = fderiv ℝ u x`. The divergence
-  of `u` is the trace `LinearMap.trace ℝ F (fderiv ℝ u x)`.
-* The divergence of an operator field `σ : F → F →L[ℝ] F` is the trace
-  `TauCeti.traceL (fderiv ℝ σ x) = ∑ᵢ (∂_{bᵢ} σ)(x) bᵢ` of its derivative, the same sum for every
-  orthonormal basis `b`. For the stress field its component along a constant vector `a` is the
-  divergence of `σ(u,p) a`, `(Div σ) · a = div (σ a)`
-  (`TauCeti.Stokes.inner_traceL_fderiv_stressOperator`). Against a velocity field `v`, the
-  divergence of the work flux `σ(u,p) v` is `(Div σ(u,p)) · v + 2μ tr (e(u) e(v)) - p div v`
-  (`TauCeti.Stokes.trace_fderiv_stressOperator_apply`).
+* $`\operatorname{newtonianStressOperator}(\mu, p, A) = \mu (A + A^\dagger) - p I` is the Newtonian
+  stress of a velocity gradient $`A`, a continuous $`\mathbb{R}`-linear map from $`F` to $`F`, with
+  $`A^\dagger` the adjoint {name}`ContinuousLinearMap.adjoint` of $`A`. It is self-adjoint, and its
+  matrix in an orthonormal basis is the matrix stress {name}`TauCeti.Stokes.newtonianStress` of the
+  matrix of $`A` ({forward}`TauCeti.Stokes.toMatrix_newtonianStressOperator`). It is covariant under
+  conjugation $`A \mapsto O A O^{-1}` by a linear isometric equivalence $`O`
+  ({forward}`LinearIsometryEquiv.newtonianStressOperator_conjStarAlgEquiv`). Its contraction with a
+  gradient $`B` is $`tr (\sigma(A,p) B) = 2\mu tr (e(A) e(B)) - p tr B`, where the strain
+  $`e(A) = (A + A^\dagger) / 2` is $`\operatorname{selfAdjointPart}(\mathbb{R}, A)`
+  ({forward}`TauCeti.Stokes.trace_newtonianStressOperator_comp`).
+* $`\operatorname{stressOperator}(\mu, u, p, x)` is the stress field
+  $`-p(x) I + \mu (Du(x) + Du(x)^\dagger)` of a velocity $`u : F \to F` and a pressure
+  $`p : F \to \mathbb{R}`, where $`Du(x) =` {forward_lean}`fderiv ℝ u x`. The divergence of $`u` is
+  the trace $`\operatorname{trace}(\mathbb{R}, F, \operatorname{fderiv}(\mathbb{R}, u, x))`.
+* The divergence of an operator field $`\sigma`, a map from $`F` to continuous $`\mathbb{R}`-linear
+  maps from $`F` to $`F` is the trace {forward_lean}`TauCeti.traceL (fderiv ℝ σ x)`
+  $`= \sum_i (\partial_{b_i} \sigma)(x) b_i` of its derivative, the same sum for every orthonormal
+  basis $`b`. For the stress field its component along a constant vector $`a` is the divergence of
+  $`\sigma(u,p) a`,
+  $`(\operatorname{Div} \sigma) \cdot a = \operatorname{div}(\sigma(a))`
+  ({forward}`TauCeti.Stokes.inner_traceL_fderiv_stressOperator`). Against a velocity field $`v`, the
+  divergence of the work flux $`\sigma(u,p) v` is
+  $`(\operatorname{Div} \sigma(u,p)) \cdot v + 2\mu \operatorname{tr}(e(u) e(v)) - p \operatorname{div} v`
+  ({forward}`TauCeti.Stokes.trace_fderiv_stressOperator_apply`).
 
-For an orthonormal basis `b` of `F` indexed by `ι`, let `e = b.toBasis.equivFunL : F ≃L[ℝ] ι → ℝ`
-be the coordinate map, and read a velocity, pressure and force in coordinates as `e ∘ u ∘ e.symm`,
-`p ∘ e.symm` and `e ∘ f ∘ e.symm`. Then the velocity gradient of the coordinate velocity is the
-matrix of `Du` (`TauCeti.Stokes.velocityGradient_equivFunL_comp`, for any basis), the coordinate
-stress is the matrix of the stress operator (`TauCeti.Stokes.stress_equivFunL_comp`), and, at
-points `x` where `Du` and `p` are differentiable, the row divergence of the coordinate stress is
-the coordinate vector of `Div σ(u,p)` (`TauCeti.Stokes.stressDivergence_stress_equivFunL_comp`).
-Consequently, at such points, the pointwise Stokes equations `TauCeti.Stokes.IsStokesSolutionAt`
-of the coordinate fields are exactly the coordinate-free equations `Div σ(u,p) + f = 0` and
-`div u = 0`, in every orthonormal basis (`TauCeti.Stokes.isStokesSolutionAt_equivFunL_comp_iff`).
-Since the coordinate-free objects mention no basis, the coordinate formulation is independent of
-the orthonormal basis.
+For an orthonormal basis $`b` of $`F` indexed by $`\iota`, let $`e`, the continuous linear
+equivalence {name}`Module.Basis.equivFunL` of {name}`OrthonormalBasis.toBasis` of $`b`, from $`F` to
+$`\iota \to \mathbb{R}` be the coordinate map, and read a velocity, pressure and force in
+coordinates as $`e \circ u \circ e^{-1}`, $`p \circ e^{-1}` and $`e \circ f \circ e^{-1}`. Then the
+velocity gradient of the coordinate velocity is the matrix of $`Du`
+({forward}`TauCeti.Stokes.velocityGradient_equivFunL_comp`, for any basis), the coordinate stress is
+the matrix of the stress operator ({forward}`TauCeti.Stokes.stress_equivFunL_comp`), and, at points
+$`x` where $`Du` and $`p` are differentiable, the row divergence of the coordinate stress is the
+coordinate vector of $`\operatorname{Div} \sigma(u,p)`
+({forward}`TauCeti.Stokes.stressDivergence_stress_equivFunL_comp`). Consequently, at such points,
+the pointwise Stokes equations {name}`TauCeti.Stokes.IsStokesSolutionAt` of the coordinate fields
+are exactly the coordinate-free equations $`\operatorname{Div} \sigma(u,p) + f = 0` and
+$`\operatorname{div}(u) = 0`, in every orthonormal basis
+({forward}`TauCeti.Stokes.isStokesSolutionAt_equivFunL_comp_iff`). Since the coordinate-free objects
+mention no basis, the coordinate formulation is independent of the orthonormal basis.
 
 ## References
 
-* Sangtae Kim and Seppo J. Karrila, *Microhydrodynamics: Principles and Selected Applications*,
+* Sangtae Kim and Seppo J. Karrila, _Microhydrodynamics: Principles and Selected Applications_,
   Butterworth–Heinemann, 1991, §1.2.
 -/
 
@@ -77,15 +87,18 @@ section CompleteSpace
 
 variable [CompleteSpace F]
 
-/-- The Newtonian stress `σ(A,p) = μ (A + A†) - p I` of a velocity gradient `A : F →L[ℝ] F`, with
-viscosity `μ` and pressure `p`, where `A†` is the adjoint of `A`. -/
+/-- The Newtonian stress $`\sigma(A,p) = \mu (A + A^\dagger) - p I` of a velocity gradient
+{lean}`A : F →L[ℝ] F`, with viscosity {lean}`μ` and pressure {lean}`p`, where $`A^\dagger` is the
+adjoint of {lean}`A`. -/
 noncomputable def newtonianStressOperator (μ p : ℝ) (A : F →L[ℝ] F) : F →L[ℝ] F :=
   μ • (A + adjoint A) - p • ContinuousLinearMap.id ℝ F
 
 theorem newtonianStressOperator_def (μ p : ℝ) (A : F →L[ℝ] F) :
     newtonianStressOperator μ p A = μ • (A + adjoint A) - p • ContinuousLinearMap.id ℝ F := (rfl)
 
-/-- The traction of the Newtonian stress on a normal `ν`: `σ(A,p) ν = μ (A ν + A† ν) - p ν`. -/
+/-- The traction of the Newtonian stress on a normal {lean}`ν`:
+$`\sigma(A,p) \nu = \mu (A \nu + A^\dagger \nu) - p \nu`.
+-/
 @[simp]
 theorem newtonianStressOperator_apply (μ p : ℝ) (A : F →L[ℝ] F) (ν : F) :
     newtonianStressOperator μ p A ν = μ • (A ν + adjoint A ν) - p • ν := by
@@ -101,20 +114,20 @@ theorem isSelfAdjoint_newtonianStressOperator (μ p : ℝ) (A : F →L[ℝ] F) :
   rw [IsSelfAdjoint, star_eq_adjoint, adjoint_newtonianStressOperator]
 
 /-- The Newtonian stress operator is unchanged when the velocity gradient is replaced by its
-adjoint: `σ(A†,p) = σ(A,p)`. -/
+adjoint: $`\sigma(A^\dagger,p) = \sigma(A,p)`. -/
 @[simp]
 theorem newtonianStressOperator_adjoint (μ p : ℝ) (A : F →L[ℝ] F) :
     newtonianStressOperator μ p (adjoint A) = newtonianStressOperator μ p A := by
   simp [newtonianStressOperator_def, add_comm]
 
-/-- Linearity of the stress operator in the pair `(p, A)`: additivity. -/
+/-- Linearity of the stress operator in the pair $`(p, A)`: additivity. -/
 theorem newtonianStressOperator_add (μ p q : ℝ) (A B : F →L[ℝ] F) :
     newtonianStressOperator μ (p + q) (A + B) =
       newtonianStressOperator μ p A + newtonianStressOperator μ q B := by
   simp only [newtonianStressOperator_def, map_add, add_smul, smul_add]
   abel
 
-/-- Linearity of the stress operator in the pair `(p, A)`: homogeneity. -/
+/-- Linearity of the stress operator in the pair $`(p, A)`: homogeneity. -/
 theorem newtonianStressOperator_smul (μ c p : ℝ) (A : F →L[ℝ] F) :
     newtonianStressOperator μ (c * p) (c • A) = c • newtonianStressOperator μ p A := by
   simp only [newtonianStressOperator_def, map_smulₛₗ, conj_trivial, ← smul_add, smul_sub,
@@ -125,15 +138,15 @@ theorem newtonianStressOperator_zero (μ : ℝ) :
     newtonianStressOperator μ 0 (0 : F →L[ℝ] F) = 0 := by
   simp [newtonianStressOperator_def]
 
-/-- Shifting the pressure by a constant `c` shifts the stress operator by `-c I`. -/
+/-- Shifting the pressure by a constant {lean}`c` shifts the stress operator by $`-c I`. -/
 theorem newtonianStressOperator_add_pressure (μ p c : ℝ) (A : F →L[ℝ] F) :
     newtonianStressOperator μ (p + c) A =
       newtonianStressOperator μ p A - c • ContinuousLinearMap.id ℝ F := by
   rw [newtonianStressOperator_def, newtonianStressOperator_def, add_smul, sub_add_eq_sub_sub]
 
 /-- The Newtonian stress operator is covariant under a linear isometric change of frame
-`A ↦ O A O⁻¹`, written `LinearIsometryEquiv.conjStarAlgEquiv`. No orientation condition is imposed
-on `O`, so reflections are included. -/
+$`A \mapsto O A O^{-1}`, written {name}`LinearIsometryEquiv.conjStarAlgEquiv`. No orientation
+condition is imposed on {lean}`O`, so reflections are included. -/
 theorem _root_.LinearIsometryEquiv.newtonianStressOperator_conjStarAlgEquiv {G : Type*}
     [NormedAddCommGroup G] [InnerProductSpace ℝ G] [CompleteSpace G] (O : F ≃ₗᵢ[ℝ] G) (μ p : ℝ)
     (A : F →L[ℝ] F) :
@@ -149,7 +162,7 @@ section FiniteDimensional
 variable [FiniteDimensional ℝ F] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- In an orthonormal basis, the matrix of the Newtonian stress operator is the matrix Newtonian
-stress `σ(M,p) = μ (M + Mᵀ) - p I` of the matrix `M` of the velocity gradient. -/
+stress $`\sigma(M,p) = \mu (M + M^T) - p I` of the matrix $`M` of the velocity gradient. -/
 theorem toMatrix_newtonianStressOperator (b : OrthonormalBasis ι ℝ F) (μ p : ℝ)
     (A : F →L[ℝ] F) :
     LinearMap.toMatrix b.toBasis b.toBasis (newtonianStressOperator μ p A) =
@@ -161,7 +174,7 @@ theorem toMatrix_newtonianStressOperator (b : OrthonormalBasis ι ℝ F) (μ p :
   simp only [newtonianStressOperator_def, newtonianStress_def, toLinearMap_sub, toLinearMap_add,
     toLinearMap_smul, coe_id, map_sub, map_add, map_smul, hA, LinearMap.toMatrix_id]
 
-/-- The trace of the Newtonian stress operator: `tr σ(A,p) = 2μ tr A - p dim F`. -/
+/-- The trace of the Newtonian stress operator: $`tr \sigma(A,p) = 2\mu tr A - p \dim F`. -/
 theorem trace_newtonianStressOperator (μ p : ℝ) (A : F →L[ℝ] F) :
     LinearMap.trace ℝ F (newtonianStressOperator μ p A) =
       2 * μ * LinearMap.trace ℝ F A - p * Module.finrank ℝ F := by
@@ -169,9 +182,10 @@ theorem trace_newtonianStressOperator (μ p : ℝ) (A : F →L[ℝ] F) :
   rw [LinearMap.trace_eq_matrix_trace ℝ b.toBasis, LinearMap.trace_eq_matrix_trace ℝ b.toBasis,
     toMatrix_newtonianStressOperator, trace_newtonianStress, Fintype.card_fin]
 
-/-- The pairing identity `σ(A,p) : B = 2μ e(A) : e(B) - p tr B` for arbitrary operators `A` and
-`B`, where the strain `e(A) = (A + A†) / 2` is `selfAdjointPart ℝ A`. Since `σ(A,p)` and the
-strains are self-adjoint, the contraction `S : T = tr (S† T)` is the trace `tr (S T)` here. -/
+/-- The pairing identity $`\sigma(A,p) : B = 2\mu e(A) : e(B) - p tr B` for arbitrary operators
+{lean}`A` and {lean}`B`, where the strain $`e(A) = (A + A^\dagger) / 2` is
+{lean}`selfAdjointPart ℝ A`. Since $`\sigma(A,p)` and the strains are self-adjoint, the contraction
+$`S : T = \operatorname{tr}(S^\dagger T)` is the trace $`\operatorname{tr}(S(T))` here. -/
 theorem trace_newtonianStressOperator_comp (μ p : ℝ) (A B : F →L[ℝ] F) :
     LinearMap.trace ℝ F (newtonianStressOperator μ p A ∘L B) =
       2 * μ * LinearMap.trace ℝ F
@@ -202,8 +216,9 @@ section Field
 
 variable [CompleteSpace F]
 
-/-- The coordinate-free Newtonian stress field `σ(u,p)(x) = -p(x) I + μ (Du(x) + Du(x)†)` of a
-velocity `u` and a pressure `p` with constant viscosity `μ`, where `Du(x) = fderiv ℝ u x`. -/
+/-- The coordinate-free Newtonian stress field
+$`\sigma(u,p)(x) = -p(x) I + \mu (Du(x) + Du(x)^\dagger)` of a velocity {lean}`u` and a pressure
+{lean}`p` with constant viscosity {lean}`μ`, where $`Du(x) =` {forward_lean}`fderiv ℝ u x`. -/
 noncomputable def stressOperator (μ : ℝ) (u : F → F) (p : F → ℝ) (x : F) : F →L[ℝ] F :=
   newtonianStressOperator μ (p x) (fderiv ℝ u x)
 
@@ -219,7 +234,8 @@ theorem isSelfAdjoint_stressOperator (μ : ℝ) (u : F → F) (p : F → ℝ) (x
     IsSelfAdjoint (stressOperator μ u p x) :=
   isSelfAdjoint_newtonianStressOperator μ (p x) _
 
-/-- Velocities and pressures that agree near `x` have stress fields that agree near `x`. -/
+/-- Velocities and pressures that agree near {lean}`x` have stress fields that agree near {lean}`x`.
+-/
 theorem _root_.Filter.EventuallyEq.stressOperator {u v : F → F} {p q : F → ℝ} {x : F}
     (hu : u =ᶠ[𝓝 x] v) (hp : p =ᶠ[𝓝 x] q) (μ : ℝ) :
     stressOperator μ u p =ᶠ[𝓝 x] stressOperator μ v q := by
@@ -233,7 +249,7 @@ theorem differentiableAt_stressOperator (μ : ℝ) {u : F → F} {p : F → ℝ}
     DifferentiableAt ℝ (stressOperator μ u p) x :=
   ((hu.add hu.clm_adjoint).const_smul μ).sub (hp.smul_const (ContinuousLinearMap.id ℝ F))
 
-/-- The stress field is `C^k` where the velocity is `C^{k+1}` and the pressure is `C^k`. -/
+/-- The stress field is $`C^k` where the velocity is $`C^{k+1}` and the pressure is $`C^k`. -/
 theorem contDiffAt_stressOperator (μ : ℝ) {k : WithTop ℕ∞} {u : F → F} {p : F → ℝ} {x : F}
     (hu : ContDiffAt ℝ (k + 1) u x) (hp : ContDiffAt ℝ k p x) :
     ContDiffAt ℝ k (stressOperator μ u p) x := by
@@ -245,7 +261,7 @@ theorem stressOperator_zero (μ : ℝ) (x : F) :
     stressOperator μ (0 : F → F) (0 : F → ℝ) x = 0 := by
   simp [stressOperator_def]
 
-/-- Linearity of the stress field in the pair `(u, p)`: additivity, at a point where both
+/-- Linearity of the stress field in the pair $`(u, p)`: additivity, at a point where both
 velocities are differentiable. -/
 theorem stressOperator_add (μ : ℝ) {u₁ u₂ : F → F} (p₁ p₂ : F → ℝ) {x : F}
     (hu₁ : DifferentiableAt ℝ u₁ x) (hu₂ : DifferentiableAt ℝ u₂ x) :
@@ -254,7 +270,7 @@ theorem stressOperator_add (μ : ℝ) {u₁ u₂ : F → F} (p₁ p₂ : F → �
   rw [stressOperator_def, fderiv_add hu₁ hu₂, Pi.add_apply, newtonianStressOperator_add]
   rfl
 
-/-- Linearity of the stress field in the pair `(u, p)`: homogeneity. -/
+/-- Linearity of the stress field in the pair $`(u, p)`: homogeneity. -/
 theorem stressOperator_smul (μ c : ℝ) (u : F → F) (p : F → ℝ) (x : F) :
     stressOperator μ (c • u) (c • p) x = c • stressOperator μ u p x := by
   rw [stressOperator_def, fderiv_const_smul_field, Pi.smul_apply, Pi.smul_apply, smul_eq_mul,
@@ -266,8 +282,10 @@ section Divergence
 
 variable [FiniteDimensional ℝ F]
 
-/-- For the stress field, `(Div σ(u,p)) · a = div (σ(u,p) a)` for every constant vector `a`, where
-`Div σ = TauCeti.traceL (fderiv ℝ σ x)` is the divergence of the operator field `σ`. -/
+/-- For the stress field,
+$`(\operatorname{Div} \sigma(u,p)) \cdot a = \operatorname{div}(\sigma(u,p) a)` for every constant
+vector {lean}`a`, where $`\operatorname{Div} \sigma =` {forward_lean}`TauCeti.traceL (fderiv ℝ σ x)`
+is the divergence of the operator field $`\sigma`. -/
 theorem inner_traceL_fderiv_stressOperator (μ : ℝ) {u : F → F} {p : F → ℝ} {x : F}
     (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (hp : DifferentiableAt ℝ p x) (a : F) :
     ⟪traceL (fderiv ℝ (stressOperator μ u p) x), a⟫_ℝ =
@@ -275,10 +293,12 @@ theorem inner_traceL_fderiv_stressOperator (μ : ℝ) {u : F → F} {p : F → �
   (differentiableAt_stressOperator μ hu hp).inner_traceL_fderiv_of_isSelfAdjoint
     (Filter.Eventually.of_forall fun y => isSelfAdjoint_stressOperator μ u p y) a
 
-/-- **Pairing identity.** The divergence of the work flux `σ(u,p) v` of the stress of `(u,p)`
-against a velocity `v` is `(Div σ(u,p)) · v + 2μ e(u) : e(v) - p div v`, where
-`e(u) = (Du + Du†) / 2`. The velocity `u` is twice differentiable at `x`, the pressure `p` and
-the comparison velocity `v` are differentiable at `x`, and no equation is assumed. -/
+/-- *Pairing identity.* The divergence of the work flux $`\sigma(u,p) v` of the stress of $`(u,p)`
+against a velocity {lean}`v` is
+$`(\operatorname{Div} \sigma(u,p)) \cdot v + 2\mu\, e(u) : e(v) - p \operatorname{div} v`, where
+$`e(u) = (Du + Du^\dagger) / 2`. The velocity {lean}`u` is twice differentiable at {lean}`x`, the
+pressure {lean}`p` and the comparison velocity {lean}`v` are differentiable at {lean}`x`, and no
+equation is assumed. -/
 theorem trace_fderiv_stressOperator_apply (μ : ℝ) {u v : F → F} {p : F → ℝ} {x : F}
     (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (hp : DifferentiableAt ℝ p x)
     (hv : DifferentiableAt ℝ v x) :
@@ -303,8 +323,9 @@ section Basis
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- In any basis `b`, the velocity gradient of the coordinate velocity `e ∘ u ∘ e.symm`, for the
-coordinate map `e = b.equivFunL`, is the matrix of `Du`. -/
+/-- In any basis {lean}`b`, the velocity gradient of the coordinate velocity
+$`e \circ u \circ e^{-1}`, for the coordinate map $`e =` {lean}`b.equivFunL`, is the matrix of
+$`Du`. -/
 theorem velocityGradient_equivFunL_comp (b : Module.Basis ι ℝ E) (u : E → E) (y : ι → ℝ) :
     velocityGradient (b.equivFunL ∘ u ∘ b.equivFunL.symm) y =
       LinearMap.toMatrix b b (fderiv ℝ u (b.equivFunL.symm y)) := by
@@ -314,7 +335,7 @@ theorem velocityGradient_equivFunL_comp (b : Module.Basis ι ℝ E) (u : E → E
   simp [LinearMap.toMatrix_apply, Pi.single_apply]
 
 /-- In any basis, the divergence of the coordinate velocity is the coordinate-free divergence
-`tr Du`. -/
+$`\operatorname{tr} Du`. -/
 theorem trace_velocityGradient_equivFunL_comp (b : Module.Basis ι ℝ E) (u : E → E)
     (y : ι → ℝ) :
     (velocityGradient (b.equivFunL ∘ u ∘ b.equivFunL.symm) y).trace =
@@ -336,9 +357,9 @@ theorem stress_equivFunL_comp (b : OrthonormalBasis ι ℝ F) (μ : ℝ) (u : F 
   rw [stress_def, velocityGradient_equivFunL_comp, stressOperator_def,
     toMatrix_newtonianStressOperator, Function.comp_apply]
 
-/-- In an orthonormal basis, the row divergence of the matrix field of an operator field `σ`,
-read in coordinates, is the coordinate vector of the divergence `TauCeti.traceL (fderiv ℝ σ x)`
-of `σ`. -/
+/-- In an orthonormal basis, the row divergence of the matrix field of an operator field {lean}`σ`,
+read in coordinates, is the coordinate vector of the divergence
+{lean}`TauCeti.traceL (fderiv ℝ σ x)` of {lean}`σ`. -/
 theorem stressDivergence_toMatrix_equivFunL_comp (b : OrthonormalBasis ι ℝ F)
     {σ : F → F →L[ℝ] F} {x : F} (hσ : DifferentiableAt ℝ σ x) :
     stressDivergence
@@ -363,9 +384,9 @@ theorem stressDivergence_toMatrix_equivFunL_comp (b : OrthonormalBasis ι ℝ F)
   rw [hentry, hd.fderiv, e.symm_apply_apply]
   simp [L, e, Pi.single_apply]
 
-/-- In an orthonormal basis, at a point `x` where `Du` and `p` are differentiable, the row
-divergence of the coordinate stress is the coordinate vector of the divergence of the
-coordinate-free stress, `Div σ(u,p)`. -/
+/-- In an orthonormal basis, at a point {lean}`x` where $`Du` and {lean}`p` are differentiable, the
+row divergence of the coordinate stress is the coordinate vector of the divergence of the
+coordinate-free stress, $`\operatorname{Div} \sigma(u,p)`. -/
 theorem stressDivergence_stress_equivFunL_comp (b : OrthonormalBasis ι ℝ F) (μ : ℝ)
     {u : F → F} {p : F → ℝ} {x : F} (hu : DifferentiableAt ℝ (fderiv ℝ u) x)
     (hp : DifferentiableAt ℝ p x) :
@@ -379,10 +400,11 @@ theorem stressDivergence_stress_equivFunL_comp (b : OrthonormalBasis ι ℝ F) (
   funext y
   exact stress_equivFunL_comp b μ u p y
 
-/-- **Agreement of the coordinate and coordinate-free Stokes equations.** For a velocity `u` whose
-derivative `Du` is differentiable at `x` and a pressure `p` differentiable at `x`, in every
-orthonormal basis the coordinate velocity, pressure and force solve the pointwise Stokes equations
-at the coordinates of `x` exactly when `Div σ(u,p) + f = 0` and `div u = 0` hold at `x`. -/
+/-- *Agreement of the coordinate and coordinate-free Stokes equations.* For a velocity {lean}`u`
+whose derivative $`Du` is differentiable at {lean}`x` and a pressure {lean}`p` differentiable at
+{lean}`x`, in every orthonormal basis the coordinate velocity, pressure and force solve the
+pointwise Stokes equations at the coordinates of {lean}`x` exactly when
+$`\operatorname{Div} \sigma(u,p) + f = 0` and $`\operatorname{div}(u) = 0` hold at {lean}`x`. -/
 theorem isStokesSolutionAt_equivFunL_comp_iff (b : OrthonormalBasis ι ℝ F) {μ : ℝ}
     {u f : F → F} {p : F → ℝ} {x : F} (hu : DifferentiableAt ℝ (fderiv ℝ u) x)
     (hp : DifferentiableAt ℝ p x) :

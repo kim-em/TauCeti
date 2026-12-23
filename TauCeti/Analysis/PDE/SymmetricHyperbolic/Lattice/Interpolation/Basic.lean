@@ -11,33 +11,55 @@ public import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multilinear interpolation of lattice functions
 
-For a mesh `h` and a point `x` of `EuclideanSpace ℝ (Fin n)`, let `jᵢ = ⌊xᵢ/h⌋`
-(`interpIndex h x`) and `θᵢ = xᵢ/h − jᵢ ∈ [0, 1)` (`interpFrac h x`). The multilinear (`Q₁`)
-interpolant of a lattice function `v : (Fin n → ℤ) → E` is
+For a mesh $`h` and a point $`x` of {forward_lean}`EuclideanSpace ℝ (Fin n)`, let
+$`j_i = \lfloor x_i/h \rfloor`
+({forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`interpIndex h x`) and
+$`\theta_i = x_i/h - j_i \in [0, 1)`
+({forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`interpFrac h x`).
+The multilinear ($`Q_1`) interpolant of a lattice function {forward_lean}`(v : (Fin n → ℤ) → E)` is
 
-    interp h v x = Σ_{s ⊆ Fin n} (Π_{i ∈ s} θᵢ · Π_{i ∉ s} (1 − θᵢ)) • v(j + 1_s),
+$$`\operatorname{interp}(h, v, x) = \sum_{s \subseteq \mathrm{Fin}\,n} \Big(\prod_{i \in s} \theta_i \cdot \prod_{i \notin s} (1 - \theta_i)\Big) \cdot v(j + 1_s),`
 
-where `1_s` is the indicator of `s` (`interpWeight θ s` is the coefficient). The weights are
-nonnegative and sum to `1` (`sum_interpWeight`), so:
+where $`1_s` is the indicator of $`s`
+({forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`interpWeight θ s` is the
+coefficient). The weights are nonnegative and sum to $`1`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.sum_interpWeight)}`sum_interpWeight`),
+so:
 
-* `interp h v` interpolates `v` at the grid points `x_j = h j` (`interp_toLp_mul`);
-* at mesh `0` it is the constant `v 0` (`interp_zero_mesh`), and reflecting both the mesh and the
-  point does not change it (`interp_neg_mesh_neg`);
-* it is linear in `v` (`interpLinearMap`);
-* it is a convex combination of values of `v`, so `‖interp h v x‖ ≤ L` when `‖v j‖ ≤ L` for all
-  `j` (`norm_interp_le`);
-* it is equivariant under the lattice translations: `interp h (τ_d v) x = interp h v (x + h d)`
-  for every lattice direction `d` (`interp_translate`, and `interp_shift` for states), hence
-  `(interp h v (x + h d) − interp h v x)/h = interp h (D₊_d v) x` (`interp_fwdQuotFun`, and
-  `interp_fwdQuot` for states);
-* if `v` vanishes outside the box `|jᵢ| ≤ J`, then `interp h v` vanishes outside the box
-  `|xᵢ| ≤ h (J + 1)` (`interp_eq_zero_of_lt_abs`).
+* $`\operatorname{interp}(h, v)` interpolates $`v` at the grid points $`x_j = h j`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_toLp_mul)}`interp_toLp_mul`);
+* at mesh $`0` it is the constant $`v(0)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_zero_mesh)}`interp_zero_mesh`),
+  and reflecting both the mesh and the point does not change it
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_neg_mesh_neg)}`interp_neg_mesh_neg`);
+* it is linear in $`v`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interpLinearMap)}`interpLinearMap`);
+* it is a convex combination of values of $`v`, so $`\|\operatorname{interp}(h, v, x)\| \le L`
+  when $`\|v(j)\| \le L` for all $`j`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.norm_interp_le)}`norm_interp_le`);
+* it is equivariant under the lattice translations:
+  $`\operatorname{interp}(h, \tau_d v, x) = \operatorname{interp}(h, v, x + h d)`
+  for every lattice direction $`d`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_translate)}`interp_translate`,
+  and {forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_shift)}`interp_shift`
+  for states), hence
+  $`(\operatorname{interp}(h, v, x + h d) - \operatorname{interp}(h, v, x))/h = \operatorname{interp}(h, D_{+,d} v, x)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_fwdQuotFun)}`interp_fwdQuotFun`,
+  and {forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_fwdQuot)}`interp_fwdQuot`
+  for states);
+* if $`v` vanishes outside the box $`|j_i| \le J`, then $`\operatorname{interp}(h, v)` vanishes
+  outside the box $`|x_i| \le h (J + 1)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_eq_zero_of_lt_abs)}`interp_eq_zero_of_lt_abs`).
 
-A finitely supported `State n N` is interpolated through its coercion to a function.
+A finitely supported {forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`State n N` is
+interpolated through its coercion to a function.
 -/
 
 public section
@@ -48,9 +70,9 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-! ### Weights -/
+/-! ## Weights -/
 
-/-- The indicator multi-index `1_s` of a set of coordinates, as a lattice vector. -/
+/-- The indicator multi-index $`1_s` of a set of coordinates, as a lattice vector. -/
 def latticeIndicator (s : Finset (Fin n)) : Fin n → ℤ := fun i ↦ if i ∈ s then 1 else 0
 
 /-- The coordinates of the indicator multi-index. -/
@@ -77,8 +99,9 @@ theorem latticeIndicator_injective : Function.Injective (latticeIndicator (n := 
   funext i
   simp [latticeIndicator]
 
-/-- The multilinear interpolation weight `Π_{i ∈ s} θᵢ · Π_{i ∉ s} (1 − θᵢ)` of the vertex
-`j + 1_s` of a lattice cell. -/
+/-- The multilinear interpolation weight
+$`\Pi_{i \in s} \theta_i \cdot \Pi_{i \notin s} (1 - \theta_i)` of the vertex $`j + 1_s` of a
+lattice cell. -/
 noncomputable def interpWeight (θ : Fin n → ℝ) (s : Finset (Fin n)) : ℝ :=
   (∏ i ∈ s, θ i) * ∏ i ∈ sᶜ, (1 - θ i)
 
@@ -94,13 +117,13 @@ theorem sum_interpWeight (θ : Fin n → ℝ) : ∑ s, interpWeight θ s = 1 := 
   rw [h]
   exact Finset.sum_congr rfl fun s _ ↦ by rw [interpWeight, Finset.compl_eq_univ_sdiff]
 
-/-- The interpolation weights are nonnegative when every `θᵢ` lies in `[0, 1]`. -/
+/-- The interpolation weights are nonnegative when every $`\theta_i` lies in $`[0, 1]`. -/
 theorem interpWeight_nonneg {θ : Fin n → ℝ} (h0 : ∀ i, 0 ≤ θ i) (h1 : ∀ i, θ i ≤ 1)
     (s : Finset (Fin n)) : 0 ≤ interpWeight θ s :=
   mul_nonneg (Finset.prod_nonneg fun i _ ↦ h0 i)
     (Finset.prod_nonneg fun i _ ↦ sub_nonneg.2 (h1 i))
 
-/-- At the lower corner of a cell, `θ = 0`, only the vertex `j` itself has nonzero weight. -/
+/-- At the lower corner of a cell, $`\theta = 0`, only the vertex $`j` itself has nonzero weight. -/
 theorem interpWeight_zero (s : Finset (Fin n)) :
     interpWeight 0 s = if s = ∅ then 1 else 0 := by
   classical
@@ -112,11 +135,12 @@ theorem interpWeight_zero (s : Finset (Fin n)) :
 
 /-! ### Lattice cells -/
 
-/-- The lower corner `jᵢ = ⌊xᵢ/h⌋` of the lattice cell containing `x/h`. -/
+/-- The lower corner $`j_i = \lfloor x_i/h\rfloor` of the lattice cell containing $`x/h`. -/
 noncomputable def interpIndex (h : ℝ) (x : EuclideanSpace ℝ (Fin n)) : Fin n → ℤ :=
   fun i ↦ ⌊x i / h⌋
 
-/-- The position `θᵢ = xᵢ/h − ⌊xᵢ/h⌋ ∈ [0, 1)` of `x/h` in its lattice cell. -/
+/-- The position $`\theta_i = x_i/h - \lfloor x_i/h\rfloor \in [0, 1)` of $`x/h` in its lattice
+cell. -/
 noncomputable def interpFrac (h : ℝ) (x : EuclideanSpace ℝ (Fin n)) : Fin n → ℝ :=
   fun i ↦ Int.fract (x i / h)
 
@@ -130,7 +154,7 @@ noncomputable def interpFrac (h : ℝ) (x : EuclideanSpace ℝ (Fin n)) : Fin n 
     interpFrac h x i = Int.fract (x i / h) := by
   rw [interpFrac]
 
-/-- The lower corner of the cell plus the position in the cell is `xᵢ/h`. -/
+/-- The lower corner of the cell plus the position in the cell is $`x_i/h`. -/
 theorem interpIndex_add_interpFrac (h : ℝ) (x : EuclideanSpace ℝ (Fin n)) (i : Fin n) :
     (interpIndex h x i : ℝ) + interpFrac h x i = x i / h := by
   rw [interpIndex_apply, interpFrac_apply, Int.floor_add_fract]
@@ -150,13 +174,13 @@ theorem interpWeight_interpFrac_nonneg (h : ℝ) (x : EuclideanSpace ℝ (Fin n)
     (s : Finset (Fin n)) : 0 ≤ interpWeight (interpFrac h x) s :=
   interpWeight_nonneg (interpFrac_nonneg h x) (fun i ↦ (interpFrac_lt_one h x i).le) s
 
-/-- At the grid point `h j`, the lower corner of the cell is the lattice index `j`. -/
+/-- At the grid point $`h j`, the lower corner of the cell is the lattice index {lean}`j`. -/
 theorem interpIndex_toLp_mul {h : ℝ} (hh : h ≠ 0) (j : Fin n → ℤ) :
     interpIndex h (WithLp.toLp 2 fun i ↦ h * j i) = j := by
   funext i
   simp [mul_div_cancel_left₀ _ hh]
 
-/-- The grid point `h j` is the lower corner of its cell. -/
+/-- The grid point $`h j` is the lower corner of its cell. -/
 theorem interpFrac_toLp_mul (h : ℝ) (j : Fin n → ℤ) :
     interpFrac h (WithLp.toLp 2 fun i ↦ h * j i) = 0 := by
   funext i
@@ -164,14 +188,14 @@ theorem interpFrac_toLp_mul (h : ℝ) (j : Fin n → ℤ) :
   · simp
   · simp [mul_div_cancel_left₀ _ hh]
 
-/-- Translating `x` by the grid point `h d` moves its lattice cell by `d`. -/
+/-- Translating {lean}`x` by the grid point $`h d` moves its lattice cell by {lean}`d`. -/
 theorem interpIndex_add_toLp_mul {h : ℝ} (hh : h ≠ 0) (x : EuclideanSpace ℝ (Fin n))
     (d : Fin n → ℤ) :
     interpIndex h (x + WithLp.toLp 2 fun i ↦ h * d i) = interpIndex h x + d := by
   funext l
   simp [add_div, mul_div_cancel_left₀ _ hh]
 
-/-- Translating `x` by the grid point `h d` keeps its position in the lattice cell. -/
+/-- Translating {lean}`x` by the grid point $`h d` keeps its position in the lattice cell. -/
 theorem interpFrac_add_toLp_mul (h : ℝ) (x : EuclideanSpace ℝ (Fin n)) (d : Fin n → ℤ) :
     interpFrac h (x + WithLp.toLp 2 fun i ↦ h * d i) = interpFrac h x := by
   funext l
@@ -185,9 +209,9 @@ section Module
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- The multilinear (`Q₁`) interpolant of a lattice function `v` at mesh `h`:
-`interp h v x = Σ_{s ⊆ Fin n} (Π_{i ∈ s} θᵢ Π_{i ∉ s} (1 − θᵢ)) • v (j + 1_s)` with
-`j = interpIndex h x` and `θ = interpFrac h x`. -/
+/-- The multilinear ($`Q_1`) interpolant of a lattice function {lean}`v` at mesh {lean}`h`:
+$`\operatorname{interp}(h, v, x) = \sum_{s \subseteq \operatorname{Fin} n} \Big(\prod_{i \in s} \theta_i \prod_{i \notin s} (1 - \theta_i)\Big) \cdot v(j + 1_s)`
+with {forward_lean}`j = interpIndex h x` and {forward_lean}`θ = interpFrac h x`. -/
 noncomputable def interp (h : ℝ) (v : (Fin n → ℤ) → E) (x : EuclideanSpace ℝ (Fin n)) : E :=
   ∑ s, interpWeight (interpFrac h x) s • v (interpIndex h x + latticeIndicator s)
 
@@ -197,7 +221,7 @@ theorem interp_def (h : ℝ) (v : (Fin n → ℤ) → E) (x : EuclideanSpace ℝ
       ∑ s, interpWeight (interpFrac h x) s • v (interpIndex h x + latticeIndicator s) := by
   rw [interp]
 
-/-- In one dimension the interpolant is `(1 − θ) v(j) + θ v(j + 1)`. -/
+/-- In one dimension the interpolant is $`(1 - \theta) v(j) + \theta v(j + 1)`. -/
 theorem interp_fin_one (h : ℝ)
     (v : (Fin 1 → ℤ) → E) (x : EuclideanSpace ℝ (Fin 1)) :
     interp h v x = (1 - interpFrac h x 0) • v (interpIndex h x) +
@@ -209,7 +233,7 @@ theorem interp_fin_one (h : ℝ)
     simp [Subsingleton.elim i 0]
   simp [interp_def, huniv, interpWeight_def, hc, hone]
 
-/-- At a point in the lower corner of its cell, the interpolant is the value of `v` at that
+/-- At a point in the lower corner of its cell, the interpolant is the value of {lean}`v` at that
 corner. -/
 theorem interp_eq_of_interpFrac_eq_zero {h : ℝ} (v : (Fin n → ℤ) → E)
     {x : EuclideanSpace ℝ (Fin n)} (hx : interpFrac h x = 0) :
@@ -218,20 +242,20 @@ theorem interp_eq_of_interpFrac_eq_zero {h : ℝ} (v : (Fin n → ℤ) → E)
     (by simp)]
   simp [interpWeight_zero]
 
-/-- The interpolant takes the value `v j` at the grid point `h j`. -/
+/-- The interpolant takes the value {lean}`v j` at the grid point $`h j`. -/
 @[simp] theorem interp_toLp_mul {h : ℝ} (hh : h ≠ 0) (v : (Fin n → ℤ) → E) (j : Fin n → ℤ) :
     interp h v (WithLp.toLp 2 fun i ↦ h * j i) = v j := by
   rw [interp_eq_of_interpFrac_eq_zero v (interpFrac_toLp_mul h j), interpIndex_toLp_mul hh]
 
-/-- At mesh `0` every point lies in the cell of the origin with position `0`, so the
-interpolant is the constant `v 0`. -/
+/-- At mesh $`0` every point lies in the cell of the origin with position $`0`, so the
+interpolant is the constant {lean}`v 0`. -/
 @[simp] theorem interp_zero_mesh (v : (Fin n → ℤ) → E) (x : EuclideanSpace ℝ (Fin n)) :
     interp 0 v x = v 0 := by
   have hidx : interpIndex 0 x = 0 := funext fun i ↦ by simp
   rw [interp_eq_of_interpFrac_eq_zero v (funext fun i ↦ by simp), hidx]
 
 /-- Reflecting both the mesh and the point does not change the interpolant:
-`interp (−h) v (−x) = interp h v x`, since `(−xᵢ)/(−h) = xᵢ/h`. -/
+{lean}`interp (-h) v (-x) = interp h v x`, since $`(-x_i)/(-h) = x_i/h`. -/
 theorem interp_neg_mesh_neg (h : ℝ) (v : (Fin n → ℤ) → E) (x : EuclideanSpace ℝ (Fin n)) :
     interp (-h) v (-x) = interp h v x := by
   have hidx : interpIndex (-h) (-x) = interpIndex h x := funext fun i ↦ by simp [neg_div_neg_eq]
@@ -249,14 +273,15 @@ theorem interp_neg_mesh_neg (h : ℝ) (v : (Fin n → ℤ) → E) (x : Euclidean
   simp only [interp_def, Pi.smul_apply, Finset.smul_sum, smul_comm c]
 
 variable (E) in
-/-- Multilinear interpolation at mesh `h` as a linear map from lattice functions to functions. -/
+/-- Multilinear interpolation at mesh {lean}`h` as a linear map from lattice functions to functions.
+-/
 noncomputable def interpLinearMap (h : ℝ) :
     ((Fin n → ℤ) → E) →ₗ[ℝ] EuclideanSpace ℝ (Fin n) → E where
   toFun := interp h
   map_add' v w := funext (interp_add h v w)
   map_smul' c v := funext (interp_smul h c v)
 
-/-- Applying `interpLinearMap` is interpolating. -/
+/-- Applying {name}`interpLinearMap` is interpolating. -/
 @[simp] theorem interpLinearMap_apply (h : ℝ) (v : (Fin n → ℤ) → E) :
     interpLinearMap E h v = interp h v := by
   rw [interpLinearMap, LinearMap.coe_mk, AddHom.coe_mk]
@@ -286,7 +311,7 @@ noncomputable def interpLinearMap (h : ℝ) :
 /-! ### Translations and difference quotients -/
 
 /-- Interpolation is equivariant under the lattice translations:
-`interp h (τ_d v) x = interp h v (x + h d)`. -/
+$`\operatorname{interp}(h, \tau_d v, x) = \operatorname{interp}(h, v, x + h d)`. -/
 theorem interp_translate {h : ℝ} (hh : h ≠ 0) (d : Fin n → ℤ) (v : (Fin n → ℤ) → E)
     (x : EuclideanSpace ℝ (Fin n)) :
     interp h (translate d v) x = interp h v (x + WithLp.toLp 2 fun i ↦ h * d i) := by
@@ -296,8 +321,8 @@ theorem interp_translate {h : ℝ} (hh : h ≠ 0) (d : Fin n → ℤ) (v : (Fin 
 
 /-! ### Supports -/
 
-/-- If `v` vanishes outside the box `|jᵢ| ≤ J`, then its interpolant vanishes at every `x` with
-some `|xᵢ| > h (J + 1)`. -/
+/-- If {lean}`v` vanishes outside the box $`|j_i| \le J`, then its interpolant vanishes at every
+{lean}`x` with some $`|x_i| > h (J + 1)`. -/
 theorem interp_eq_zero_of_lt_abs {h : ℝ} (hh : 0 < h) {v : (Fin n → ℤ) → E} {J : ℤ}
     (hv : ∀ j ∈ Function.support v, ∀ i, |j i| ≤ J) {x : EuclideanSpace ℝ (Fin n)} {i : Fin n}
     (hx : h * (J + 1) < |x i|) : interp h v x = 0 := by
@@ -339,8 +364,9 @@ theorem norm_interp_le {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E
         exact mul_le_mul_of_nonneg_left (hv _) (h0 s)
     _ = L := by rw [← Finset.sum_mul, sum_interpWeight, one_mul]
 
-/-- The interpolant of a forward difference quotient is the difference quotient of the
-interpolant: `interp h (D₊_d w) x = (interp h w (x + h d) − interp h w x)/h`. -/
+/-- The interpolant of a forward difference quotient is the difference quotient of the interpolant:
+$`\operatorname{interp}(h, D_{+,d} w, x) = (\operatorname{interp}(h, w, x + h d) - \operatorname{interp}(h, w, x))/h`.
+-/
 theorem interp_fwdQuotFun (h : ℝ) (d : Fin n → ℤ) (w : (Fin n → ℤ) → Fin N → ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     interp h (fwdQuotFun h d w) x =
@@ -350,7 +376,7 @@ theorem interp_fwdQuotFun (h : ℝ) (d : Fin n → ℤ) (w : (Fin n → ℤ) →
   · rw [fwdQuotFun_eq_translate, interp_smul, interp_sub, interp_translate hh]
 
 /-- Interpolation of states is equivariant under the lattice shifts:
-`interp h (τ_d v) x = interp h v (x + h d)`. -/
+$`\operatorname{interp}(h, \tau_d v, x) = \operatorname{interp}(h, v, x + h d)`. -/
 theorem interp_shift {h : ℝ} (hh : h ≠ 0) (d : Fin n → ℤ) (v : State n N)
     (x : EuclideanSpace ℝ (Fin n)) :
     interp h (shift d v) x = interp h v (x + WithLp.toLp 2 fun i ↦ h * d i) := by

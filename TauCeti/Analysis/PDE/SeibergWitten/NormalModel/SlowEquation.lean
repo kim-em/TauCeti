@@ -8,73 +8,79 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Basic
 public import TauCeti.Analysis.PDE.Vortex.Divisor.Kernel.Connection
 import TauCeti.MeasureTheory.Function.Lp.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slow equation of the normal model along a moving divisor
 
 Near a pseudoholomorphic curve, Taubes's rescaled large-parameter Seiberg–Witten solutions are
-modelled on `ℂ_base × ℂ_normal` by plane vortices in the normal factor whose zero divisors move
-with the base point: for `σ : ℂ → ℂᵐ`, collisions of zeros included, the model is
-`X (w, z) = y_{σ w}(z)`, with `y_c` the normalized plane vortex of divisor coordinates `c`
-(`TauCeti.Vortex.normalizedVortex`). The linearized equations at this family act on a normal
-family `Ξ` and a paired family `Η` of plane fields over the base `w = s + i t`, and the paired row
-of the normal model is
+modelled on $`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` by plane vortices in
+the normal factor whose zero divisors move with the base point: for
+$`\sigma : \mathbb{C} \to \mathbb{C}^m`, collisions of zeros included, the model is
+$`X (w, z) = y_{\sigma w}(z)`, with $`y_c` the normalized plane vortex of divisor coordinates $`c`
+({name}`TauCeti.Vortex.normalizedVortex`). The linearized equations at this family act on a normal
+family $`\Xi` and a paired family {forward_lean}`Η` of plane fields over the base $`w = s + i t`,
+and the paired row of the normal model is
 
-`P (w, ·) = L_{y_{σ w}}* Η (w, ·) + pairedBaseCoupling (D_w Ξ (w, ·))`,
+$`P (w, \cdot) = L_{y_{\sigma w}}^* \mathrm{H} (w, \cdot) + \operatorname{pairedBaseCoupling}(D_w \Xi (w, \cdot))`,
 
-with `pairedBaseCoupling D = D 1 + J (D i)` (`TauCeti.SeibergWitten.pairedBaseCoupling`, in
-`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Basic`). At a vortex of degree `m ≥ 1`
-the gauge-fixed operator `L_{y_c}` has a kernel `K_c` of real dimension `2m`, with frame
-`F_c : ℂᵐ → L²` and kernel coordinates `κ_c`, its orthogonal left inverse
-(`TauCeti.Analysis.PDE.Vortex.Divisor.Kernel.Metric`). The *slow* variables of the model are the
-kernel coordinates `γ w = κ_{σ w} (u w)` of the classes `u w ∈ L²` of the normal slices
-`Ξ (w, ·)`, and the *slow equation* is the kernel component `κ_{σ w} [P (w, ·)]` of the paired
-row. This file computes it.
+with $`\operatorname{pairedBaseCoupling}(D) = D(1) + J(D(i))`
+({name}`TauCeti.SeibergWitten.pairedBaseCoupling`, in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Basic`). At a vortex of degree $`m \ge 1`
+the gauge-fixed operator $`L_{y_c}` has a kernel $`K_c` of real dimension $`2m`, with frame
+$`F_c : \mathbb{C}^m \to L^2` and kernel coordinates $`\kappa_c`, its orthogonal left inverse
+({module}`TauCeti.Analysis.PDE.Vortex.Divisor.Kernel.Metric`). The _slow_ variables of the model are
+the kernel coordinates $`\gamma w = \kappa_{\sigma w} (u w)` of the classes $`u w \in L^2` of the
+normal slices $`\Xi (w, \cdot)`, and the _slow equation_ is the kernel component
+$`\kappa_{\sigma w} [P (w, \cdot)]` of the paired row. This file computes it.
 
-**The slow equation.** For a compactly supported `C¹` family `Ξ`, a compactly supported `C¹`
-paired slice `η = Η (w, ·)` and `σ` differentiable at `w`, the slices `u` are differentiable in
-`L²` with derivative the class of `D_w Ξ (w, ·)`
-(`MeasureTheory.Lp.exists_hasFDerivAt_of_ae_eq_of_contDiff`), so the class of `P (w, ·)` is
-`[L_{y_{σ w}}* η] + ∂_s u + J ∂_t u`. The first term has no kernel component
-(`TauCeti.Vortex.`
-`orthogonalLeftInverse_normalizedVortexKernelFrame_eq_zero_of_ae_eq_gaugeFixedAdjoint`), and the
-kernel component of the other two along the moving divisor is computed in `TauCeti.Vortex.`
-`orthogonalLeftInverse_normalizedVortexKernelFrame_fderiv_add_compLpL_fderiv_eq_add_sub`.
+*The slow equation.* For a compactly supported $`C^1` family $`\Xi`, a compactly supported $`C^1`
+paired slice $`\eta = \mathrm{H} (w, \cdot)` and $`\sigma` differentiable at $`w`, the slices $`u`
+are differentiable in $`L^2` with derivative the class of $`D_w \Xi (w, \cdot)`
+({name}`MeasureTheory.Lp.exists_hasFDerivAt_of_ae_eq_of_contDiff`), so the class of $`P (w, \cdot)`
+is $`[L_{y_{\sigma w}}^* \eta] + \partial_s u + J \partial_t u`. The first term has no kernel
+component (TauCeti.Vortex.
+{name (full := TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_eq_zero_of_ae_eq_gaugeFixedAdjoint)}`orthogonalLeftInverse_normalizedVortexKernelFrame_eq_zero_of_ae_eq_gaugeFixedAdjoint`),
+and the kernel component of the other two along the moving divisor is computed in TauCeti.Vortex.
+{name (full := TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_fderiv_add_compLpL_fderiv_eq_add_sub)}`orthogonalLeftInverse_normalizedVortexKernelFrame_fderiv_add_compLpL_fderiv_eq_add_sub`.
 Hence
 
-`κ_{σ w} [P (w, ·)] = ∇_s γ + i ∇_t γ - (∂_{∂_s σ} κ + i ∂_{∂_t σ} κ)_{σ w} (u w - Π_{σ w} u w)`
+$`\kappa_{\sigma w} [P (w, \cdot)] = \nabla_s \gamma + i \nabla_t \gamma - (\partial_{\partial_s \sigma} \kappa + i \partial_{\partial_t \sigma} \kappa)_{\sigma w} (u w - \Pi_{\sigma w} u w)`
 
-(`TauCeti.SeibergWitten.orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_eq`), where
-`∇_d γ = ∂_d γ + A_{σ w}(∂_d σ) γ` is the covariant derivative of the `L²` connection of the
-kernel bundle (`TauCeti.Vortex.normalizedVortexKernelConnectionForm`) and `Π_c` the orthogonal
-projection onto `K_c`. The paired slice `η` does not enter. So the slow block of the moving
-normal model is twice the Cauchy–Riemann operator `∂bar^A` of the kernel bundle pulled back by
-`σ`, coupled to the fast part `u - Π_σ u` only through the derivative of the moving projection.
-Over a compact window of divisors that coupling is at most a constant times
-`(|∂_s σ| + |∂_t σ|) ‖u w - Π_{σ w} u w‖`
-(`TauCeti.SeibergWitten.`
-`exists_norm_orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_sub_le`).
-In Taubes's coordinates, rescaled by `h = (2r)^(-1/2)`, a divisor varying smoothly along the curve
-has `∂σ = O(h)`, and the fast part is controlled by the coercivity of the normal model modulo the
-moving kernel
-(`TauCeti.SeibergWitten.`
-`exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`).
+({forward}`TauCeti.SeibergWitten.orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_eq`),
+where $`\nabla_d \gamma = \partial_d \gamma + A_{\sigma w}(\partial_d \sigma) \gamma` is the
+covariant derivative of the $`L^2` connection of the kernel bundle
+({name}`TauCeti.Vortex.normalizedVortexKernelConnectionForm`) and $`\Pi_c` the orthogonal projection
+onto $`K_c`. The paired slice $`\eta` does not enter. So the slow block of the moving normal model
+is twice the Cauchy–Riemann operator $`\bar{\partial}^A` of the kernel bundle pulled back by
+$`\sigma`, coupled to the fast part $`u - \Pi_{\sigma} u` only through the derivative of the moving
+projection. Over a compact window of divisors that coupling is at most a constant times
+$`(|\partial_s \sigma| + |\partial_t \sigma|) \, \| u w - \Pi_{\sigma w} u w \|`
+(TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_norm_orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_sub_le)}`exists_norm_orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_sub_le`).
+In Taubes's coordinates, rescaled by $`h = (2r)^{-1/2}`, a divisor varying smoothly along the curve
+has $`\partial\sigma = O(h)`, and the fast part is controlled by the coercivity of the normal model
+modulo the moving kernel (TauCeti.SeibergWitten.
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.NormalModel.MovingKernel")}`TauCeti.SeibergWitten.exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`).
 
-For a frozen divisor the coupling vanishes and this is the slow family `2 ∂bar γ` of the frozen
-model (`TauCeti.SeibergWitten.integral_inner_gaugeFixedAdjoint_add_pairedBaseCoupling`).
+For a frozen divisor the coupling vanishes and this is the slow family
+$`2 \partial\operatorname{bar}(\gamma)` of the frozen model
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.NormalModel.SlowFamily")}`TauCeti.SeibergWitten.integral_inner_gaugeFixedAdjoint_add_pairedBaseCoupling`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_eq`: the
-  kernel coordinates of the paired row of the normal model along a moving divisor.
-* `TauCeti.SeibergWitten.`
-  `exists_norm_orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_sub_le`:
-  they differ from `∇_s γ + i ∇_t γ` by at most a window constant times
-  `(|∂_s σ| + |∂_t σ|) ‖u w - Π_{σ w} u w‖`.
+* {forward}`TauCeti.SeibergWitten.orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_eq`:
+  the kernel coordinates of the paired row of the normal model along a moving divisor.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_norm_orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_sub_le)}`exists_norm_orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_sub_le`:
+  they differ from $`\nabla_s \gamma + i \nabla_t \gamma` by at most a window constant times
+  $`(|\partial_s \sigma| + |\partial_t \sigma|) \, \| u w - \Pi_{\sigma w} u w \|`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -97,8 +103,9 @@ variable {m : ℕ} (hm : 0 < m) {σ : ℂ → Fin m → ℂ} {Ξ : ℂ × ℂ �
   {η : ℂ → EuclideanSpace ℝ (Fin 4)} {u : ℂ → L²ℝ⁴} {w : ℂ} {q : L²ℝ⁴}
 
 include hm in
-/-- The kernel coordinates of the class `q` of the paired row are those of `∂_s u + J ∂_t u`:
-the paired slice contributes `L_{y_{σ w}}* η`, which has no kernel component. -/
+/-- The kernel coordinates of the class {lean}`q` of the paired row are those of
+$`\partial_s u + J \partial_t u`: the paired slice contributes $`L_{y_{\sigma w}}^* \eta`, which has
+no kernel component. -/
 private theorem orthogonalLeftInverse_eq_of_ae_eq_gaugeFixedAdjoint_add_pairedBaseCoupling
     (hΞ : ContDiff ℝ 1 Ξ) (hΞc : HasCompactSupport Ξ) (hη : ContDiff ℝ 1 η)
     (hηc : HasCompactSupport η) (hu : ∀ w, u w =ᵐ[volume] fun z ↦ Ξ (w, z))
@@ -126,16 +133,19 @@ private theorem orthogonalLeftInverse_eq_of_ae_eq_gaugeFixedAdjoint_add_pairedBa
   rwa [map_sub, sub_eq_zero] at h0
 
 include hm in
-/-- **The slow equation of the normal model along a moving divisor.** Let `σ : ℂ → ℂᵐ` be a
-family of divisor coordinates, differentiable at `w`, `Ξ` a compactly supported `C¹` family of
-plane fields over the base `w = s + i t`, and `η` a compactly supported `C¹` plane field, the
-paired slice at `w`. Let `u w' ∈ L²` be the class of the normal
-slice `Ξ (w', ·)`, with slow coordinates `γ w' = κ_{σ w'} (u w')`, and `q` the class of the paired
-row `L_{y_{σ w}}* η + pairedBaseCoupling (D_w Ξ (w, ·))` of the normal model at the moving
-vortices. Then the kernel coordinates of `q` are
-`∇_s γ + i ∇_t γ`, for the covariant derivative `∇_d γ = ∂_d γ + A_{σ w}(∂_d σ) γ` of the `L²`
-connection of the kernel bundle, minus `(∂_{∂_s σ} κ + i ∂_{∂_t σ} κ)` applied to the fast part
-`u w - Π_{σ w} (u w)`. -/
+/-- *The slow equation of the normal model along a moving divisor.* Let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` be a family of divisor coordinates, differentiable at
+{lean}`w`, {lean}`Ξ` a compactly supported $`C^1` family of plane fields over the base
+$`w = s + i t`, and {lean}`η` a compactly supported $`C^1` plane field, the paired slice at
+{lean}`w`. Let $`u w' \in L^2` be the class of the normal slice $`\Xi (w', \cdot)`, with slow
+coordinates $`\gamma w' = \kappa_{\sigma w'} (u w')`, and {lean}`q` the class of the paired row
+$`L_{y_{\sigma w}}^* \eta + \operatorname{pairedBaseCoupling}(D_w \Xi (w, \cdot))` of the normal
+model at the moving vortices. Then the kernel coordinates of {lean}`q` are
+$`\nabla_s \gamma + i \nabla_t \gamma`, for the covariant derivative
+$`\nabla_d \gamma = \partial_d \gamma + A_{\sigma w}(\partial_d \sigma) \gamma` of the $`L^2`
+connection of the kernel bundle, minus
+$`(\partial_{\partial_s \sigma} \kappa + i \partial_{\partial_t \sigma} \kappa)` applied to the fast
+part $`u w - \Pi_{\sigma w} (u w)`. -/
 theorem orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_eq
     (hσ : DifferentiableAt ℝ σ w) (hΞ : ContDiff ℝ 1 Ξ) (hΞc : HasCompactSupport Ξ)
     (hη : ContDiff ℝ 1 η) (hηc : HasCompactSupport η)
@@ -168,11 +178,12 @@ theorem orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_eq
       hm hσ hud)
 
 include hm in
-/-- **The slow equation couples to the fast part at the order of the velocity of the divisor.**
-Over a compact window `S` of divisor coordinates there is `C ≥ 0` such that, in the setting of
-`TauCeti.SeibergWitten.orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_eq` with
-`σ w ∈ S`, the kernel coordinates of the class of the paired row differ from `∇_s γ + i ∇_t γ` by
-at most `C (|∂_s σ| + |∂_t σ|) ‖u w - Π_{σ w} (u w)‖`. -/
+/-- *The slow equation couples to the fast part at the order of the velocity of the divisor.* Over a
+compact window {lean}`S` of divisor coordinates there is $`C \ge 0` such that, in the setting of
+{name}`TauCeti.SeibergWitten.orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_eq` with
+$`\sigma w \in S`, the kernel coordinates of the class of the paired row differ from
+$`\nabla_s \gamma + i \nabla_t \gamma` by at most
+$`C (|\partial_s \sigma| + |\partial_t \sigma|) \, \| u w - \Pi_{\sigma w} (u w) \|`. -/
 theorem exists_norm_orthogonalLeftInverse_gaugeFixedAdjoint_add_pairedBaseCoupling_sub_le
     {S : Set (Fin m → ℂ)} (hS : IsCompact S) :
     ∃ C, 0 ≤ C ∧ ∀ (σ : ℂ → Fin m → ℂ) (Ξ : ℂ × ℂ → EuclideanSpace ℝ (Fin 4))

@@ -13,6 +13,8 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.Data.Set.Function
 
+set_option doc.verso true
+
 /-!
 # Quasilinear symmetric hyperbolic systems
 
@@ -24,8 +26,8 @@ semidefinite symbol. Domination is monotone under cone enlargement and closed in
 state space for fixed cone parameters. Cone domination bounds the propagation speeds of the system,
 which the domain of dependence and energy estimates of the local theory rely on.
 
-See Friedrichs, *Symmetric hyperbolic linear differential equations* (1954), and
-Majda, *Compressible Fluid Flow and Systems of Conservation Laws in Several Space Variables*,
+See Friedrichs, _Symmetric hyperbolic linear differential equations_ (1954), and
+Majda, _Compressible Fluid Flow and Systems of Conservation Laws in Several Space Variables_,
 Chapter 2, §2.1.
 -/
 
@@ -188,8 +190,8 @@ theorem continuousOn_symbol (ζ : (ℝ × EuclideanSpace ℝ (Fin n)) →L[ℝ] 
     (continuousOn_finsetSum Finset.univ fun i _ ↦
       (Q.continuousOn_spaceCoefficient i).const_smul (ζ (0, EuclideanSpace.single i 1)))
 
-/-- A positive-radius round cone centered on velocity `w` dominates at state `U` if its dual
-cone contains only covectors whose principal symbol is positive semidefinite. -/
+/-- A positive-radius round cone centered on velocity {lean}`w` dominates at state {lean}`U` if its
+dual cone contains only covectors whose principal symbol is positive semidefinite. -/
 def Dominates (U : EuclideanSpace ℝ (Fin N)) (c : ℝ) (w : EuclideanSpace ℝ (Fin n)) : Prop :=
   0 < c ∧ ∀ ζ : (ℝ × EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ,
     c * ‖ζ.comp (inr ℝ ℝ (EuclideanSpace ℝ (Fin n)))‖ ≤ ζ (1, w) → (Q.symbol U ζ).PosSemidef

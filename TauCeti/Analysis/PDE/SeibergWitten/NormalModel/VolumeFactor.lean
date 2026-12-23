@@ -9,61 +9,68 @@ public import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.PhysicalScale
 public import TauCeti.Analysis.PDE.SeibergWitten.RescaledNorm
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.PulledBackVortex
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The volume factors of moving families of plane vortices at the physical scale
 
 Near a pseudoholomorphic curve, Taubes's large-parameter Seiberg–Witten fields are modelled, in a
-flat chart `V = ℂ_base × ℂ_normal` with frame coordinates `w = baseCoord e` and
-`z = normalCoord e`, on families `Φ : ℂ × ℂ → ℝ⁴` of plane fields over the base, placed at the
-scale `h = (2r)^(-1/2)` in the normal directions only: the pair at scale `h`
-(`TauCeti.SeibergWitten.scaledFamilyConnection`, `TauCeti.SeibergWitten.scaledFamilySpinor`) has
-at `y` the connection `h⁻¹ (Φ₀ e² + Φ₁ e³)` and the spinor `α_Φ u₀`, evaluated at the vortex
-coordinates `(w(y), z(y) / h)`. This file computes the factors by which `L²` norms and integrals
-in the physical coordinate `y` and in the vortex coordinates `(w, z / h)` differ.
+flat chart $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` with frame
+coordinates $`w = \operatorname{baseCoord}(e)` and $`z = \operatorname{normalCoord}(e)`, on families
+$`\Phi : \mathbb{C} \times \mathbb{C} \to \mathbb{R}^4` of plane fields over the base, placed at the
+scale $`h = (2r)^{-1/2}` in the normal directions only: the pair at scale $`h`
+({name}`TauCeti.SeibergWitten.scaledFamilyConnection`,
+{name}`TauCeti.SeibergWitten.scaledFamilySpinor`) has at $`y` the connection
+$`h^{-1} (\Phi_0 e^2 + \Phi_1 e^3)` and the spinor $`\alpha_{\Phi} u_0`, evaluated at the vortex
+coordinates $`(w(y), z(y) / h)`. This file computes the factors by which $`L^2` norms and integrals
+in the physical coordinate $`y` and in the vortex coordinates $`(w, z / h)` differ.
 
-**The volume factor.** For `h ≠ 0`, the vortex coordinates carry the volume of `V` to `h²` times
-the volume of `ℂ × ℂ`, so `∫_V F(w(y), z(y) / h) dy = h² ∫ F`
-(`TauCeti.SeibergWitten.map_baseCoord_inv_smul_normalCoord_volume` and
-`TauCeti.SeibergWitten.integral_comp_baseCoord_inv_smul_normalCoord`, beside the frame coordinates'
-`TauCeti.SeibergWitten.measurePreserving_baseNormalCoordHomeomorph`). Only the two normal
-directions are dilated, so the factor is `h²`, not the `h⁴` of a dilation of all of `V`
-(`TauCeti.SeibergWitten.rescaledFieldNormSq_eq_rpow_mul`). For a field of the vortex coordinates
-the target norm of order zero is therefore
-`‖F(w, z / h)‖_(F_(r,0))² = h² ∫ |F|²`
-(`TauCeti.SeibergWitten.rescaledTargetNormSq_one_comp_baseCoord_inv_smul_normalCoord`).
+*The volume factor.* For $`h \ne 0`, the vortex coordinates carry the volume of $`V` to $`h^2` times
+the volume of $`\mathbb{C} \times \mathbb{C}`, so $`\int_V F(w(y), z(y) / h) \, dy = h^2 \int F`
+({name}`TauCeti.SeibergWitten.map_baseCoord_inv_smul_normalCoord_volume` and
+{name}`TauCeti.SeibergWitten.integral_comp_baseCoord_inv_smul_normalCoord`, beside the frame
+coordinates' {name}`TauCeti.SeibergWitten.measurePreserving_baseNormalCoordHomeomorph`). Only the
+two normal directions are dilated, so the factor is $`h^2`, not the $`h^4` of a dilation of all of
+$`V` ({name}`TauCeti.SeibergWitten.rescaledFieldNormSq_eq_rpow_mul`). For a field of the vortex
+coordinates the target norm of order zero is therefore
+$`\|F(w, z / h)\|_{F_{(r,0)}}^2 = h^2 \int |F|^2`
+({forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_one_comp_baseCoord_inv_smul_normalCoord`).
 
-**The pair at scale `h`.** The connection has pointwise norm `|h|⁻¹ √(Φ₀² + Φ₁²)`
-(`TauCeti.SeibergWitten.norm_scaledFamilyConnection`, beside its definition), the factor `h⁻¹` of a
-one-form under the normal dilation, and the spinor has norm `|α_Φ| |u₀|`
-(`TauCeti.SeibergWitten.norm_scaledFamilySpinor`). In the rescaled norm the weight `h²` on the
-connection cancels the factor `h⁻²` of its square, so both components see the same volume factor:
+*The pair at scale $`h`.* The connection has pointwise norm $`|h|^{-1} \sqrt{\Phi_0^2 + \Phi_1^2}`
+({name}`TauCeti.SeibergWitten.norm_scaledFamilyConnection`, beside its definition), the factor
+$`h^{-1}` of a one-form under the normal dilation, and the spinor has norm $`|\alpha_{\Phi}| |u_0|`
+({name}`TauCeti.SeibergWitten.norm_scaledFamilySpinor`). In the rescaled norm the weight $`h^2` on
+the connection cancels the factor $`h^{-2}` of its square, so both components see the same volume
+factor:
 
-`‖(b, ζ)‖_(E_(r,0))² = h² (∫ (Φ₀² + Φ₁²) + |u₀|² ∫ |α_Φ|² / 4)`
+$`\|(b, \zeta)\|_{E_{(r,0)}}^2 = h^2 \left(\int (\Phi_0^2 + \Phi_1^2) + |u_0|^2 \int |\alpha_{\Phi}|^2 / 4\right)`
 
-(`TauCeti.SeibergWitten.rescaledFieldNormSq_zero_scaledFamily`). For a unit spinor `u₀` this is
-`h²` times the integral over `ℂ × ℂ` of the coefficient metric `|b|² + |δα|² / 4` of the plane
-vortex equations, the metric for which their gauge-fixed operator is formed.
+({forward}`TauCeti.SeibergWitten.rescaledFieldNormSq_zero_scaledFamily`). For a unit spinor $`u_0`
+this is $`h^2` times the integral over $`\mathbb{C} \times \mathbb{C}` of the coefficient metric
+$`|b|^2 + |\delta\alpha|^2 / 4` of the plane vortex equations, the metric for which their
+gauge-fixed operator is formed.
 
-**Fields over a compact part of the base.** A field on `V` that vanishes unless `w(y)` lies in a
-compact set `T` and is at most `K exp (-κ |z(y)|)` over `T`, `κ > 0`, is square-integrable
-(`TauCeti.SeibergWitten.memLp_two_of_norm_le_mul_exp_normalCoord`): in the frame coordinates it is
-dominated by the indicator of `T` in the base times the integrable `exp (-κ |z|)` in the normal
-plane. This is how the decay of plane vortex profiles in the normal direction, over a compact part
-of the curve, gives finite `L²` norms.
+*Fields over a compact part of the base.* A field on $`V` that vanishes unless $`w(y)` lies in a
+compact set $`T` and is at most $`K \exp (-\kappa |z(y)|)` over $`T`, $`\kappa > 0`, is
+square-integrable ({forward}`TauCeti.SeibergWitten.memLp_two_of_norm_le_mul_exp_normalCoord`): in
+the frame coordinates it is dominated by the indicator of $`T` in the base times the integrable
+$`\exp (-\kappa |z|)` in the normal plane. This is how the decay of plane vortex profiles in the
+normal direction, over a compact part of the curve, gives finite $`L^2` norms.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.rescaledTargetNormSq_one_comp_baseCoord_inv_smul_normalCoord`: the target
-  norm of order zero of a field of the vortex coordinates.
-* `TauCeti.SeibergWitten.rescaledFieldNormSq_zero_scaledFamily`: the rescaled norm of order zero
-  of the pair at scale `h`.
-* `TauCeti.SeibergWitten.memLp_two_of_norm_le_mul_exp_normalCoord`: fields over a compact part of
-  the base decaying in the normal plane are in `L²`.
+* {forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_one_comp_baseCoord_inv_smul_normalCoord`: the
+  target norm of order zero of a field of the vortex coordinates.
+* {forward}`TauCeti.SeibergWitten.rescaledFieldNormSq_zero_scaledFamily`: the rescaled norm of order
+  zero of the pair at scale $`h`.
+* {forward}`TauCeti.SeibergWitten.memLp_two_of_norm_le_mul_exp_normalCoord`: fields over a compact
+  part of the base decaying in the normal plane are in $`L^2`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -88,10 +95,11 @@ section TargetNorm
 
 variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
 
-/-- **The target norm of order zero in the vortex coordinates.** For `h ≠ 0` and an almost
-everywhere strongly measurable field `F` on `ℂ × ℂ`, the field `y ↦ F(w(y), z(y) / h)` on `V` has
-`‖F(w, z / h)‖_(F_(r,0))² = h² ∫ |F|²`: its squared `L²` norm in the physical coordinate is `h²`,
-the area element of the dilated normal plane, times that in the vortex coordinates. -/
+/-- *The target norm of order zero in the vortex coordinates.* For $`h \ne 0` and an almost
+everywhere strongly measurable field {lean}`F` on $`\mathbb{C} \times \mathbb{C}`, the field
+$`y \mapsto F(w(y), z(y) / h)` on {lean}`V` has $`\|F(w, z / h)\|_{F_{(r,0)}}^2 = h^2 \int |F|^2`:
+its squared $`L^2` norm in the physical coordinate is $`h^2`, the area element of the dilated normal
+plane, times that in the vortex coordinates. -/
 theorem rescaledTargetNormSq_one_comp_baseCoord_inv_smul_normalCoord {T : Type*}
     [NormedAddCommGroup T] [NormedSpace ℝ T] (hh : h ≠ 0) {F : ℂ × ℂ → T}
     (hF : AEStronglyMeasurable F volume) :
@@ -103,12 +111,12 @@ theorem rescaledTargetNormSq_one_comp_baseCoord_inv_smul_normalCoord {T : Type*}
       h hT,
     integral_comp_baseCoord_inv_smul_normalCoord e hh (fun p ↦ ‖F p‖ ^ 2), smul_eq_mul]
 
-/-- **Fields over a compact part of the base that decay in the normal plane are
-square-integrable.** Let `f` be an almost everywhere strongly measurable field on `V` vanishing at
-the points whose base coordinate `w(y)` lies outside a compact set `T`, and bounded over `T` by
-`K exp (-κ |z(y)|)` in the normal coordinate `z`, for a rate `κ > 0`. Then `f` is in `L²`: in the
-frame coordinates it is dominated by the product of `K` times the indicator of `T` in the base and
-the integrable `exp (-κ |z|)` in the normal plane. -/
+/-- *Fields over a compact part of the base that decay in the normal plane are square-integrable.*
+Let {lean}`f` be an almost everywhere strongly measurable field on {lean}`V` vanishing at the points
+whose base coordinate $`w(y)` lies outside a compact set {lean}`T`, and bounded over {lean}`T` by
+$`K \exp (-\kappa |z(y)|)` in the normal coordinate $`z`, for a rate $`\kappa > 0`. Then {lean}`f`
+is in $`L^2`: in the frame coordinates it is dominated by the product of {lean}`K` times the
+indicator of {lean}`T` in the base and the integrable $`\exp (-\kappa |z|)` in the normal plane. -/
 theorem memLp_two_of_norm_le_mul_exp_normalCoord {F : Type*} [NormedAddCommGroup F] {f : V → F}
     (hf : AEStronglyMeasurable f volume) {T : Set ℂ} (hT : IsCompact T) {K κ : ℝ}
     (hκ : 0 < κ) (hfT : ∀ y, baseCoord e y ∉ T → f y = 0)
@@ -147,15 +155,16 @@ variable [Fact (finrank ℝ V = 4)] [MeasurableSpace V] [BorelSpace V]
 
 attribute [local instance] finiteDimensional_of_finrank_four
 
-/-- **The rescaled norm of order zero of a moving family at scale `h`.** For `h ≠ 0` and an almost
-everywhere strongly measurable family `Φ`, the pair at scale `h` has
+/-- *The rescaled norm of order zero of a moving family at scale {lean}`h`.* For $`h \ne 0` and an
+almost everywhere strongly measurable family {lean}`Φ`, the pair at scale {lean}`h` has
 
-`‖(b, ζ)‖_(E_(r,0))² = h² (∫ (Φ₀² + Φ₁²) + |u₀|² ∫ |α_Φ|² / 4)`,
+$`\|(b, \zeta)\|_{E_{(r,0)}}^2 = h^2 \left(\int (\Phi_0^2 + \Phi_1^2) + |u_0|^2 \int |\alpha_{\Phi}|^2 / 4\right)`,
 
-the integrals being over `ℂ × ℂ` and `α_Φ (w, z)` the section of the slice `Φ (w, ·)` at `z`. The
-weight `h²` of the connection in the rescaled norm cancels the factor `h⁻²` of its square, so for a
-unit spinor `u₀` this is `h²` times the integral of the coefficient metric `|b|² + |δα|² / 4` of
-the plane vortex equations over the vortex coordinates. -/
+the integrals being over $`\mathbb{C} \times \mathbb{C}` and $`\alpha_{\Phi} (w, z)` the section of
+the slice $`\Phi (w, \cdot)` at $`z`. The weight $`h^2` of the connection in the rescaled norm
+cancels the factor $`h^{-2}` of its square, so for a unit spinor {lean}`u₀` this is $`h^2` times the
+integral of the coefficient metric $`|b|^2 + |\delta\alpha|^2 / 4` of the plane vortex equations
+over the vortex coordinates. -/
 theorem rescaledFieldNormSq_zero_scaledFamily (hh : h ≠ 0) (u₀ : positiveHalfSpinors o ρ)
     (hΦ : AEStronglyMeasurable Φ volume) :
     rescaledFieldNormSq 0 h (scaledFamilyConnection e h Φ) (scaledFamilySpinor e u₀ h Φ) =

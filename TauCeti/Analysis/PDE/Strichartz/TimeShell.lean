@@ -12,74 +12,81 @@ import TauCeti.MeasureTheory.Integral.Kernel.Pairing
 import TauCeti.MeasureTheory.Integral.SchurTest
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Measure.Prod.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `TT*` pairings on dyadic time shells
+# The $`TT^*` pairings on dyadic time shells
 
-Let `U(t) : H → L²(X, μ)`, `t ∈ ℝ`, be bounded operators from a Hilbert space into an `L²` space,
-such as the Schrödinger propagator `exp(itΔ)`. The `TT*` argument of
-`TauCeti/Analysis/PDE/Strichartz/TTStar.lean` reduces Strichartz estimates to the bilinear form
+Let $`U(t) : H \to L^2(X, \mu)`, $`t \in \mathbb{R}`, be bounded operators from a Hilbert space into
+an $`L^2` space, such as the Schrödinger propagator $`\exp(it\Delta)`. The $`TT^*` argument of
+{module}`TauCeti.Analysis.PDE.Strichartz.TTStar` reduces Strichartz estimates to the bilinear form
 
-`T(F, G) = ∫∫ ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt`
+$`T(F, G) = \iint \langle U(s)^* F(s), U(t)^* G(t)\rangle \, ds \, dt`
 
-of time-dependent `F, G : ℝ → L²(X, μ)`, and bounds it by the Hardy–Littlewood–Sobolev inequality
-in time. At the endpoint `q = 2` of the admissible exponents that inequality fails, and Keel and
-Tao instead decompose `T` according to the size of `|s - t|`. This file supplies that
-decomposition and the bounds for its pieces at the three exponent pairs from which the endpoint
-argument starts.
+of time-dependent $`F, G : \mathbb{R} \to L^2(X, \mu)`, and bounds it by the
+Hardy–Littlewood–Sobolev inequality in time. At the endpoint $`q = 2` of the admissible exponents
+that inequality fails, and Keel and Tao instead decompose $`T` according to the size of $`|s - t|`.
+This file supplies that decomposition and the bounds for its pieces at the three exponent pairs from
+which the endpoint argument starts.
 
-The **dyadic time shell** `timeShell ρ` is the set of pairs `(s, t)` with `ρ ≤ |s - t| < 2ρ`. For
-`ρ = 2ʲ`, `j ∈ ℤ`, the shells are disjoint and cover the pairs of distinct times
-(`TauCeti.pairwise_disjoint_timeShell_zpow`, `TauCeti.iUnion_timeShell_zpow`); since the diagonal
-is a null set, the integral of an integrable function over a measurable region `W ⊆ ℝ × ℝ` is the
-sum of its integrals over the parts of `W` in the shells
-(`TauCeti.hasSum_setIntegral_timeShell_inter`). The restriction of `T` to a measurable subset `W`
-of a shell is bounded in three ways, all in mixed norms `L²_t L^a_x`:
+The *dyadic time shell* {forward_lean (ns := TauCeti)}`timeShell ρ` is the set of pairs $`(s, t)`
+with $`\rho \le |s - t| < 2\rho`. For $`\rho = 2^j`, $`j \in \mathbb{Z}`, the shells are disjoint
+and cover the pairs of distinct times ({forward}`TauCeti.pairwise_disjoint_timeShell_zpow`,
+{forward}`TauCeti.iUnion_timeShell_zpow`); since the diagonal is a null set, the integral of an
+integrable function over a measurable region $`W \subseteq \mathbb{R} \times \mathbb{R}` is the sum
+of its integrals over the parts of $`W` in the shells
+({forward}`TauCeti.hasSum_setIntegral_timeShell_inter`). The restriction of $`T` to a measurable
+subset $`W` of a shell is bounded in three ways, all in mixed norms $`L^2_t L^a_x`:
 
-* **At equal exponents** (`TauCeti.setLIntegral_timeShell_enorm_inner_adjoint_le`): if the time
-  pairings decay like `‖U(s) U(t)* g‖_r ≤ A |s - t| ^ (-γ) ‖g‖_{r'}`, `γ ≥ 0`, then the integral of
-  `|⟪U(s)* F(s), U(t)* G(t)⟫|` over the shell, hence over `W`, is at most
-  `4 A ρ ^ (1 - γ) ‖F‖_{L² L^{r'}} ‖G‖_{L² L^{r'}}`. On the shell the pairing decay is at least
-  `ρ ^ (-γ)`, and Schur's test for the kernel `1_{|s - t| < 2ρ}`, whose rows and columns have length
-  `4ρ`, does the time integral. With the dispersive estimate, `r = ∞` and `γ = σ`, this is the
-  bound at the pair `(∞, ∞)`.
-* **With an energy factor** (`TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell` and
-  `TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell'`): if `‖U(t)‖ ≤ M` and the dual
-  estimate `‖∫ U(t)* G(t) dt‖ ≤ K ‖G‖_{L^p L^r}` holds with a time exponent `p ≤ 2`, then the
-  restriction of `T` to `W` is at most `M K (2ρ) ^ (1/p) ‖F‖_{L² L²} ‖G‖_{L² L^r}`, and
-  symmetrically with the roles of `F` and `G` exchanged. For each `s` the integral over the section
-  `{t | (s, t) ∈ W}`, which has measure at most `2ρ`, is `⟪U(s)* F(s), ∫ U(t)* G(t) dt⟫` over that
+* *At equal exponents* ({forward}`TauCeti.setLIntegral_timeShell_enorm_inner_adjoint_le`): if the
+  time pairings decay like $`\|U(s) U(t)^* g\|_r \le A |s - t|^{-\gamma} \|g\|_{r'}`,
+  $`\gamma \ge 0`, then the integral of $`|\langle U(s)^* F(s), U(t)^* G(t)\rangle|` over the shell,
+  hence over $`W`, is at most $`4 A \rho^{1 - \gamma} \|F\|_{L^2 L^{r'}} \|G\|_{L^2 L^{r'}}`. On the
+  shell the pairing decay is at least $`\rho^{-\gamma}`, and Schur's test for the kernel
+  $`1_{|s - t| < 2\rho}`, whose rows and columns have length $`4\rho`, does the time integral. With
+  the dispersive estimate, $`r = \infty` and $`\gamma = \sigma`, this is the bound at the pair
+  $`(\infty, \infty)`.
+* *With an energy factor* ({forward}`TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell`
+  and {forward}`TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell'`): if
+  $`\|U(t)\| \le M` and the dual estimate $`\|\int U(t)^* G(t) \, dt\| \le K \|G\|_{L^p L^r}` holds
+  with a time exponent $`p \le 2`, then the restriction of $`T` to $`W` is at most
+  $`M K (2\rho)^{1/p} \|F\|_{L^2 L^2} \|G\|_{L^2 L^r}`, and symmetrically with the roles of $`F` and
+  $`G` exchanged. For each $`s` the integral over the section $`\{t \mid (s, t) \in W\}`, which has
+  measure at most $`2\rho`, is $`\langle U(s)^* F(s), \int U(t)^* G(t) \, dt\rangle` over that
   section; the energy bound controls the first factor, the dual estimate and Hölder's inequality in
-  time on the section the second. With the non-endpoint dual Strichartz estimate at a pair `(q, a)`,
-  `p = q'`, these are the bounds at the pairs `(2, a)` and `(a, 2)`.
+  time on the section the second. With the non-endpoint dual Strichartz estimate at a pair
+  $`(q, a)`, $`p = q'`, these are the bounds at the pairs $`(2, a)` and $`(a, 2)`.
 
-For a decay rate `σ > 1`, the endpoint `(r, r)`, `1/r = 1/2 - 1/(2σ)`, lies inside the triangle
-spanned by `(∞, ∞)`, `(2, a)` and `(a, 2)` in the plane of inverse exponents when `a` is close to
-the endpoint. The powers of `ρ` in the three bounds are the values at these three points of an
-affine function of the inverse exponents, which vanishes at the endpoint. Keel and Tao's argument
-combines the three bounds and sums them over the dyadic shells.
+For a decay rate $`\sigma > 1`, the endpoint $`(r, r)`, $`1/r = 1/2 - 1/(2\sigma)`, lies inside the
+triangle spanned by $`(\infty, \infty)`, $`(2, a)` and $`(a, 2)` in the plane of inverse exponents
+when $`a` is close to the endpoint. The powers of $`\rho` in the three bounds are the values at
+these three points of an affine function of the inverse exponents, which vanishes at the endpoint.
+Keel and Tao's argument combines the three bounds and sums them over the dyadic shells.
 
-The shells are symmetric in `s` and `t`, so for `W` the whole plane they decompose the whole form
-`T`; for `W` the half plane `s < t` they decompose the retarded form.
+The shells are symmetric in $`s` and $`t`, so for $`W` the whole plane they decompose the whole form
+$`T`; for $`W` the half plane $`s < t` they decompose the retarded form.
 
 ## Main declarations
 
-* `TauCeti.timeShell`: the dyadic time shell `ρ ≤ |s - t| < 2ρ`.
-* `TauCeti.hasSum_setIntegral_timeShell`, `TauCeti.hasSum_setIntegral_timeShell_inter`: the
-  decomposition of a double integral, over the plane or over a region, along the shells `ρ = 2ʲ`.
-* `TauCeti.enorm_setIntegral_le_tsum_timeShell_inter`: the integral over a region is at most the
-  sum of the absolute values of its shell pieces.
-* `TauCeti.setIntegral_inner_eq_conj`: exchanging the arguments of a pairing over a region
+* {forward}`TauCeti.timeShell`: the dyadic time shell $`\rho \le |s - t| < 2\rho`.
+* {forward}`TauCeti.hasSum_setIntegral_timeShell`,
+  {forward}`TauCeti.hasSum_setIntegral_timeShell_inter`: the decomposition of a double integral,
+  over the plane or over a region, along the shells $`\rho = 2^j`.
+* {forward}`TauCeti.enorm_setIntegral_le_tsum_timeShell_inter`: the integral over a region is at
+  most the sum of the absolute values of its shell pieces.
+* {forward}`TauCeti.setIntegral_inner_eq_conj`: exchanging the arguments of a pairing over a region
   conjugates it and reflects the region.
-* `TauCeti.setLIntegral_timeShell_enorm_inner_adjoint_le`: the bound at equal exponents.
-* `TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell`,
-  `TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell'`: the bounds with an energy
-  factor.
+* {forward}`TauCeti.setLIntegral_timeShell_enorm_inner_adjoint_le`: the bound at equal exponents.
+* {forward}`TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell`,
+  {forward}`TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell'`: the bounds with an
+  energy factor.
 
 ## References
 
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980.
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980.
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
 -/
 
@@ -90,38 +97,39 @@ open scoped ENNReal NNReal InnerProductSpace InnerProduct
 
 namespace TauCeti
 
-/-- The **dyadic time shell** `{(s, t) | ρ ≤ |s - t| < 2 ρ}` of pairs of times at distance
-comparable to `ρ`. For `ρ = 2ʲ`, `j ∈ ℤ`, these shells partition the pairs of distinct times. -/
+/-- The *dyadic time shell* $`\{(s, t) \mid \rho \le |s - t| < 2 \rho\}` of pairs of times at
+distance comparable to {lean}`ρ`. For $`\rho = 2^j`, $`j \in \mathbb{Z}`, these shells partition the
+pairs of distinct times. -/
 def timeShell (ρ : ℝ) : Set (ℝ × ℝ) := {p | ρ ≤ dist p.1 p.2 ∧ dist p.1 p.2 < 2 * ρ}
 
 @[simp]
 theorem mem_timeShell {ρ : ℝ} {p : ℝ × ℝ} :
     p ∈ timeShell ρ ↔ ρ ≤ dist p.1 p.2 ∧ dist p.1 p.2 < 2 * ρ := Iff.rfl
 
-/-- The section of the dyadic time shell at a first time `s` is the set of `t` with
-`ρ ≤ |s - t| < 2ρ`. -/
+/-- The section of the dyadic time shell at a first time {lean}`s` is the set of $`t` with
+$`\rho \le |s - t| < 2\rho`. -/
 theorem mk_preimage_timeShell_right (ρ s : ℝ) :
     Prod.mk s ⁻¹' timeShell ρ = ball s (2 * ρ) \ ball s ρ := by
   ext t
   simp [dist_comm t s, and_comm]
 
-/-- The section of the dyadic time shell at a second time `t` is the set of `s` with
-`ρ ≤ |s - t| < 2ρ`. -/
+/-- The section of the dyadic time shell at a second time {lean}`t` is the set of $`s` with
+$`\rho \le |s - t| < 2\rho`. -/
 theorem mk_preimage_timeShell_left (ρ t : ℝ) :
     (fun s ↦ (s, t)) ⁻¹' timeShell ρ = ball t (2 * ρ) \ ball t ρ := by
   ext s
   simp [and_comm]
 
-/-- On the line through `(s, t)` with first time `s`, the indicator of the dyadic time shell is
-the indicator of its section `ρ ≤ |s - t| < 2ρ`. -/
+/-- On the line through $`(s, t)` with first time {lean}`s`, the indicator of the dyadic time shell
+is the indicator of its section $`\rho \le |s - t| < 2\rho`. -/
 theorem indicator_timeShell_mk_right {M : Type*} [Zero M] (ρ s t : ℝ) (φ : ℝ × ℝ → M) :
     (timeShell ρ).indicator φ (s, t) =
       (ball s (2 * ρ) \ ball s ρ).indicator (fun t ↦ φ (s, t)) t := by
   rw [← mk_preimage_timeShell_right]
   exact (indicator_comp_right (Prod.mk s)).symm
 
-/-- On the line through `(s, t)` with second time `t`, the indicator of the dyadic time shell is
-the indicator of its section `ρ ≤ |s - t| < 2ρ`. -/
+/-- On the line through $`(s, t)` with second time {lean}`t`, the indicator of the dyadic time shell
+is the indicator of its section $`\rho \le |s - t| < 2\rho`. -/
 theorem indicator_timeShell_mk_left {M : Type*} [Zero M] (ρ s t : ℝ) (φ : ℝ × ℝ → M) :
     (timeShell ρ).indicator φ (s, t) =
       (ball t (2 * ρ) \ ball t ρ).indicator (fun s ↦ φ (s, t)) s := by
@@ -136,7 +144,7 @@ theorem measurableSet_timeShell (ρ : ℝ) : MeasurableSet (timeShell ρ) :=
   (measurableSet_le measurable_const measurable_dist).inter
     (measurableSet_lt measurable_dist measurable_const)
 
-/-- The dyadic time shell is symmetric in `s` and `t`. -/
+/-- The dyadic time shell is symmetric in $`s` and $`t`. -/
 theorem swap_mem_timeShell {ρ : ℝ} {p : ℝ × ℝ} : p.swap ∈ timeShell ρ ↔ p ∈ timeShell ρ := by
   simp [dist_comm p.1 p.2]
 
@@ -148,7 +156,7 @@ theorem timeShell_eq_empty_of_nonpos {ρ : ℝ} (hρ : ρ ≤ 0) : timeShell ρ 
   intro h
   linarith [dist_nonneg (x := p.1) (y := p.2)]
 
-/-- The dyadic time shells `ρ = 2ʲ`, `j ∈ ℤ`, are pairwise disjoint. -/
+/-- The dyadic time shells $`\rho = 2^j`, $`j \in \mathbb{Z}`, are pairwise disjoint. -/
 theorem pairwise_disjoint_timeShell_zpow :
     Pairwise (Function.onFun Disjoint fun j : ℤ ↦ timeShell ((2 : ℝ) ^ j)) := by
   refine (pairwise_disjoint_on _).2 fun i j hij ↦ ?_
@@ -158,7 +166,8 @@ theorem pairwise_disjoint_timeShell_zpow :
   rw [zpow_add_one₀ two_ne_zero] at h
   linarith
 
-/-- The dyadic time shells `ρ = 2ʲ`, `j ∈ ℤ`, cover exactly the pairs of distinct times. -/
+/-- The dyadic time shells $`\rho = 2^j`, $`j \in \mathbb{Z}`, cover exactly the pairs of distinct
+times. -/
 theorem iUnion_timeShell_zpow : ⋃ j : ℤ, timeShell ((2 : ℝ) ^ j) = {p | p.1 ≠ p.2} := by
   ext p
   simp only [mem_iUnion, mem_ofPred_eq]
@@ -174,9 +183,9 @@ theorem iUnion_timeShell_zpow : ⋃ j : ℤ, timeShell ((2 : ℝ) ^ j) = {p | p.
       push_cast at this
       linarith
 
-/-- **The dyadic decomposition of a double time integral.** For an integrable function `f` on
-`ℝ × ℝ`, the integrals of `f` over the dyadic time shells `2ʲ ≤ |s - t| < 2ʲ⁺¹`, `j ∈ ℤ`, sum to
-the integral of `f`. -/
+/-- *The dyadic decomposition of a double time integral.* For an integrable function {lean}`f` on
+$`\mathbb{R} \times \mathbb{R}`, the integrals of {lean}`f` over the dyadic time shells
+$`2^j \le |s - t| < 2^{j+1}`, $`j \in \mathbb{Z}`, sum to the integral of {lean}`f`. -/
 theorem hasSum_setIntegral_timeShell {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : ℝ × ℝ → E} (hf : Integrable f (volume.prod volume)) :
     HasSum (fun j : ℤ ↦ ∫ p in timeShell ((2 : ℝ) ^ j), f p ∂(volume.prod volume))
@@ -188,10 +197,10 @@ theorem hasSum_setIntegral_timeShell {E : Type*} [NormedAddCommGroup E] [NormedS
     Measure.ae_fst_ne_snd_prod volume volume
   rwa [iUnion_timeShell_zpow, Measure.restrict_eq_self_of_ae_mem hdiag] at h
 
-/-- **The dyadic decomposition of a double time integral over a region.** For a measurable set
-`W` of pairs of times and a function `f` integrable on `W`, the integrals of `f` over the parts of
-`W` in the dyadic time shells `2ʲ ≤ |s - t| < 2ʲ⁺¹`, `j ∈ ℤ`, sum to the integral of `f` over
-`W`. -/
+/-- *The dyadic decomposition of a double time integral over a region.* For a measurable set
+{lean}`W` of pairs of times and a function {lean}`f` integrable on {lean}`W`, the integrals of
+{lean}`f` over the parts of {lean}`W` in the dyadic time shells $`2^j \le |s - t| < 2^{j+1}`,
+$`j \in \mathbb{Z}`, sum to the integral of {lean}`f` over {lean}`W`. -/
 theorem hasSum_setIntegral_timeShell_inter {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {W : Set (ℝ × ℝ)} (hW : MeasurableSet W) {f : ℝ × ℝ → E}
     (hf : IntegrableOn f W (volume.prod volume)) :
@@ -201,8 +210,8 @@ theorem hasSum_setIntegral_timeShell_inter {E : Type*} [NormedAddCommGroup E] [N
   simp_rw [setIntegral_indicator hW, integral_indicator hW] at h
   exact h
 
-/-- The integral over a region `W` of pairs of times is at most the sum over the dyadic time
-shells of the absolute values of the integrals over the parts of `W` in the shells. -/
+/-- The integral over a region {lean}`W` of pairs of times is at most the sum over the dyadic time
+shells of the absolute values of the integrals over the parts of {lean}`W` in the shells. -/
 theorem enorm_setIntegral_le_tsum_timeShell_inter {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {W : Set (ℝ × ℝ)} (hW : MeasurableSet W) {f : ℝ × ℝ → E}
     (hf : IntegrableOn f W (volume.prod volume)) :
@@ -211,7 +220,7 @@ theorem enorm_setIntegral_le_tsum_timeShell_inter {E : Type*} [NormedAddCommGrou
   rw [← (hasSum_setIntegral_timeShell_inter hW hf).tsum_eq]
   exact eNorm_tsum_le_tsum_eNorm
 
-/-- The pairing of two time-dependent vectors over a region `W` of pairs of times is the
+/-- The pairing of two time-dependent vectors over a region {lean}`W` of pairs of times is the
 conjugate of the pairing with the arguments exchanged over the reflected region. -/
 theorem setIntegral_inner_eq_conj {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V]
     [InnerProductSpace 𝕜 V] (W : Set (ℝ × ℝ)) (f g : ℝ → V) :
@@ -226,8 +235,10 @@ variable {𝕜 X E H : Type*} [RCLike 𝕜] {mX : MeasurableSpace X} {μ : Measu
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- On the dyadic time shell, the pairing decay `‖U(s) U(t)* g‖_r ≤ A |s - t| ^ (-γ) ‖g‖_{r'}`
-bounds `|⟪U(s)* F(s), U(t)* G(t)⟫|` by `A ρ ^ (-γ) ‖F(s)‖_{r'} 1_{|s - t| < 2ρ} ‖G(t)‖_{r'}`. -/
+/-- On the dyadic time shell, the pairing decay
+$`\|U(s) U(t)^* g\|_r \le A |s - t|^{-\gamma} \|g\|_{r'}` bounds
+$`|\langle U(s)^* F(s), U(t)^* G(t)\rangle|` by
+$`A \rho^{-\gamma} \|F(s)\|_{r'} 1_{|s - t| < 2\rho} \|G(t)\|_{r'}`. -/
 private theorem indicator_timeShell_enorm_inner_adjoint_le {r r' : ℝ≥0∞} [r'.HolderConjugate r]
     {γ ρ : ℝ} (hγ : 0 ≤ γ) {U : ℝ → H →L[𝕜] Lp E 2 μ} {A : ℝ≥0∞}
     (hU : ∀ s t, s ≠ t → ∀ g : Lp E 2 μ,
@@ -252,16 +263,15 @@ private theorem indicator_timeShell_enorm_inner_adjoint_le {r r' : ℝ≥0∞} [
   · rw [indicator_of_notMem hz]
     exact bot_le
 
-/-- **The time pairings on a dyadic shell, at equal exponents.** Let `U(t) : H → L²(X, μ)` be
-bounded operators whose time pairings decay from `L^{r'}` to `L^r` like `|s - t| ^ (-γ)`,
-`‖U(s) U(t)* g‖_r ≤ A |s - t| ^ (-γ) ‖g‖_{r'}` for `s ≠ t`, with `γ ≥ 0`. Then on the dyadic time
-shell `ρ ≤ |s - t| < 2ρ`,
+/-- *The time pairings on a dyadic shell, at equal exponents.* Let $`U(t) : H \to L^2(X, \mu)` be
+bounded operators whose time pairings decay from $`L^{r'}` to $`L^r` like $`|s - t|^{-\gamma}`,
+$`\|U(s) U(t)^* g\|_r \le A |s - t|^{-\gamma} \|g\|_{r'}` for $`s \ne t`, with $`\gamma \ge 0`. Then
+on the dyadic time shell $`\rho \le |s - t| < 2\rho`,
 
-`∫∫_{ρ ≤ |s - t| < 2ρ} |⟪U(s)* F(s), U(t)* G(t)⟫| ds dt ≤
-  4 A ρ ^ (1 - γ) ‖F‖_{L² L^{r'}} ‖G‖_{L² L^{r'}}`.
+$`\iint_{\rho \le |s - t| < 2\rho} |\langle U(s)^* F(s), U(t)^* G(t)\rangle| \, ds \, dt \le 4 A \rho^{1 - \gamma} \|F\|_{L^2 L^{r'}} \|G\|_{L^2 L^{r'}}`.
 
-With the dispersive estimate, `r = ∞` and `γ = σ`, this is the bound of Keel and Tao at the
-exponent pair `(∞, ∞)`. -/
+With the dispersive estimate, $`r = \infty` and $`\gamma = \sigma`, this is the bound of Keel and
+Tao at the exponent pair $`(\infty, \infty)`. -/
 theorem setLIntegral_timeShell_enorm_inner_adjoint_le {r r' : ℝ≥0∞} [r'.HolderConjugate r]
     {γ : ℝ} (hγ : 0 ≤ γ) (ρ : ℝ) {U : ℝ → H →L[𝕜] Lp E 2 μ} {A : ℝ≥0∞}
     (hU : ∀ s t, s ≠ t → ∀ g : Lp E 2 μ,
@@ -305,29 +315,30 @@ theorem setLIntegral_timeShell_enorm_inner_adjoint_le {r r' : ℝ≥0∞} [r'.Ho
         rw [h4, hpow]
         ring
 
-/-- The `L²` norm of a function into `ℝ≥0∞` is the square root of the integral of its square. -/
+/-- The $`L^2` norm of a function into $`\mathbb{R}\ge0\infty` is the square root of the integral of
+its square. -/
 private theorem eLpNorm_two_eq {f : ℝ → ℝ≥0∞} (hf : AEMeasurable f) :
     eLpNorm f 2 = (∫⁻ x, f x ^ (2 : ℝ)) ^ (2⁻¹ : ℝ) := by
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top
     hf.aestronglyMeasurable]
   simp
 
-/-- The section at a first time `s` of a set `W` of pairs of times inside the dyadic time shell
-`ρ ≤ |s - t| < 2ρ` has measure at most `2ρ`. -/
+/-- The section at a first time {lean}`s` of a set {lean}`W` of pairs of times inside the dyadic
+time shell $`\rho \le |s - t| < 2\rho` has measure at most $`2\rho`. -/
 private theorem volume_mk_preimage_le {ρ : ℝ} {W : Set (ℝ × ℝ)} (hWρ : W ⊆ timeShell ρ)
     (s : ℝ) : volume (Prod.mk s ⁻¹' W) ≤ ENNReal.ofReal (2 * ρ) :=
   (measure_mono (preimage_mono hWρ)).trans_eq <| by
     rw [mk_preimage_timeShell_right, volume_ball_two_mul_sdiff_ball]
 
-/-- The section at a second time `t` of a set `W` of pairs of times inside the dyadic time shell
-`ρ ≤ |s - t| < 2ρ` has measure at most `2ρ`. -/
+/-- The section at a second time {lean}`t` of a set {lean}`W` of pairs of times inside the dyadic
+time shell $`\rho \le |s - t| < 2\rho` has measure at most $`2\rho`. -/
 private theorem volume_preimage_mk_le {ρ : ℝ} {W : Set (ℝ × ℝ)} (hWρ : W ⊆ timeShell ρ)
     (t : ℝ) : volume ((fun s ↦ (s, t)) ⁻¹' W) ≤ ENNReal.ofReal (2 * ρ) :=
   (measure_mono (preimage_mono hWρ)).trans_eq <| by
     rw [mk_preimage_timeShell_left, volume_ball_two_mul_sdiff_ball]
 
-/-- The square of the `L²` norm of `b` on the section of `W` at `s` is the integral of `b²` over
-that section. -/
+/-- The square of the $`L^2` norm of {lean}`b` on the section of {lean}`W` at {lean}`s` is the
+integral of $`b^2` over that section. -/
 private theorem eLpNorm_indicator_mk_preimage_eq {W : Set (ℝ × ℝ)} (hW : MeasurableSet W)
     {b : ℝ → ℝ≥0∞} (hb : AEMeasurable b) (s : ℝ) :
     eLpNorm ((Prod.mk s ⁻¹' W).indicator b) 2 =
@@ -343,15 +354,16 @@ private theorem aemeasurable_uncurry_indicator {W : Set (ℝ × ℝ)} (hW : Meas
       (volume.prod volume) :=
   (hb.comp_snd.pow_const _).indicator hW
 
-/-- The `L²` norms of `b` on the sections of `W` depend measurably on `s`. -/
+/-- The $`L^2` norms of {lean}`b` on the sections of {lean}`W` depend measurably on $`s`. -/
 private theorem aemeasurable_eLpNorm_indicator_mk_preimage {W : Set (ℝ × ℝ)}
     (hW : MeasurableSet W) {b : ℝ → ℝ≥0∞} (hb : AEMeasurable b) :
     AEMeasurable fun s ↦ eLpNorm ((Prod.mk s ⁻¹' W).indicator b) 2 := by
   simp_rw [eLpNorm_indicator_mk_preimage_eq hW hb]
   exact (aemeasurable_uncurry_indicator hW hb).lintegral_prod_right'.pow_const _
 
-/-- For `W` inside the dyadic time shell `ρ ≤ |s - t| < 2ρ`, the `L²` norm in `s` of the `L²` norms
-of `b` on the sections of `W` is at most `(2ρ) ^ (1/2) ‖b‖₂`. -/
+/-- For {lean}`W` inside the dyadic time shell $`\rho \le |s - t| < 2\rho`, the $`L^2` norm in $`s`
+of the $`L^2` norms of {lean}`b` on the sections of {lean}`W` is at most $`(2\rho)^{1/2} \|b\|_2`.
+-/
 private theorem eLpNorm_eLpNorm_indicator_mk_preimage_le {ρ : ℝ} {W : Set (ℝ × ℝ)}
     (hW : MeasurableSet W) (hWρ : W ⊆ timeShell ρ) {b : ℝ → ℝ≥0∞} (hb : AEMeasurable b) :
     eLpNorm (fun s ↦ eLpNorm ((Prod.mk s ⁻¹' W).indicator b) 2) 2 ≤
@@ -380,7 +392,7 @@ private theorem eLpNorm_eLpNorm_indicator_mk_preimage_le {ρ : ℝ} {W : Set (�
         rw [lintegral_mul_const' _ _ ENNReal.ofReal_ne_top,
           ENNReal.mul_rpow_of_nonneg _ _ (by norm_num), mul_comm]
 
-/-- Cutting a family `G` off to a set of times commutes with applying `U(t)*`. -/
+/-- Cutting a family {lean}`G` off to a set of times commutes with applying $`U(t)^*`. -/
 private theorem adjoint_indicator_eq {U : ℝ → H →L[𝕜] Lp E 2 μ} (G : ℝ → Lp E 2 μ) (S : Set ℝ) :
     (fun t ↦ ((U t)†) (S.indicator G t)) = S.indicator fun t ↦ ((U t)†) (G t) := by
   ext t
@@ -388,9 +400,9 @@ private theorem adjoint_indicator_eq {U : ℝ → H →L[𝕜] Lp E 2 μ} (G : �
 
 variable [NormedSpace ℝ H]
 
-/-- For each `s`, the integral over `t` of the time pairing restricted to a set `W` of pairs of
-times is the pairing of `U(s)* F(s)` with the integral of `U(t)* G(t)` over the section of `W` at
-`s`. -/
+/-- For each {lean}`s`, the integral over $`t` of the time pairing restricted to a set {lean}`W` of
+pairs of times is the pairing of $`U(s)^* F(s)` with the integral of $`U(t)^* G(t)` over the section
+of {lean}`W` at {lean}`s`. -/
 private theorem integral_indicator_inner_eq {W : Set (ℝ × ℝ)} (hW : MeasurableSet W)
     {U : ℝ → H →L[𝕜] Lp E 2 μ} (F G : ℝ → Lp E 2 μ)
     (hUG : Integrable fun t ↦ ((U t)†) (G t)) (s : ℝ) :
@@ -405,9 +417,9 @@ private theorem integral_indicator_inner_eq {W : Set (ℝ × ℝ)} (hW : Measura
   rw [adjoint_indicator_eq]
   exact hUG.indicator (measurable_prodMk_left hW)
 
-/-- The dual estimate `‖∫ U(t)* G(t) dt‖ ≤ K ‖G‖_{L^p L^r}`, `p ≤ 2`, applied on the section of a
-set `W` inside the dyadic time shell, which has measure at most `2ρ`, together with Hölder's
-inequality in time on the section. -/
+/-- The dual estimate $`\|\int U(t)^* G(t) \, dt\| \le K \|G\|_{L^p L^r}`, $`p \le 2`, applied on
+the section of a set {lean}`W` inside the dyadic time shell, which has measure at most $`2\rho`,
+together with Hölder's inequality in time on the section. -/
 private theorem enorm_integral_adjoint_indicator_mk_preimage_le {p r : ℝ≥0∞} (hp : p ≤ 2)
     {ρ : ℝ} {W : Set (ℝ × ℝ)} (hW : MeasurableSet W) (hWρ : W ⊆ timeShell ρ)
     {U : ℝ → H →L[𝕜] Lp E 2 μ} {K : ℝ≥0∞}
@@ -449,16 +461,16 @@ private theorem enorm_integral_adjoint_indicator_mk_preimage_le {p r : ℝ≥0�
   gcongr
   exact volume_mk_preimage_le hWρ s
 
-/-- **The time pairings on part of a dyadic shell, with an energy factor.** Let
-`U(t) : H → L²(X, μ)` be bounded operators, `‖U(t)‖ ≤ M`, satisfying a dual estimate with a time
-exponent `p ≤ 2`, `‖∫ U(t)* G(t) dt‖ ≤ K ‖G‖_{L^p L^r}`. Then for every measurable set `W` of
-pairs of times inside the dyadic time shell `ρ ≤ |s - t| < 2ρ`,
+/-- *The time pairings on part of a dyadic shell, with an energy factor.* Let
+$`U(t) : H \to L^2(X, \mu)` be bounded operators, $`\|U(t)\| \le M`, satisfying a dual estimate with
+a time exponent $`p \le 2`, $`\|\int U(t)^* G(t) \, dt\| \le K \|G\|_{L^p L^r}`. Then for every
+measurable set {lean}`W` of pairs of times inside the dyadic time shell $`\rho \le |s - t| < 2\rho`,
 
-`|∫∫_W ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt| ≤ M K (2ρ) ^ (1/p) ‖F‖_{L² L²} ‖G‖_{L² L^r}`.
+$`\left|\iint_W \langle U(s)^* F(s), U(t)^* G(t)\rangle \, ds \, dt\right| \le M K (2\rho)^{1/p} \|F\|_{L^2 L^2} \|G\|_{L^2 L^r}`.
 
-With the non-endpoint dual Strichartz estimate at a pair `(q, a)`, `p = q'`, this is the bound
-of Keel and Tao at the exponent pair `(2, a)`, on the whole shell (`W = timeShell ρ`) or on its
-retarded half `s < t`. -/
+With the non-endpoint dual Strichartz estimate at a pair $`(q, a)`, $`p = q'`, this is the bound of
+Keel and Tao at the exponent pair $`(2, a)`, on the whole shell ({lean}`W = timeShell ρ`) or on its
+retarded half $`s < t`. -/
 theorem enorm_setIntegral_inner_adjoint_le_of_subset_timeShell {p r : ℝ≥0∞} (hp : p ≤ 2)
     {ρ : ℝ} {W : Set (ℝ × ℝ)} (hW : MeasurableSet W) (hWρ : W ⊆ timeShell ρ)
     {U : ℝ → H →L[𝕜] Lp E 2 μ} {M K : ℝ≥0∞} (hM : ∀ t, ‖U t‖ₑ ≤ M)
@@ -519,16 +531,16 @@ theorem enorm_setIntegral_inner_adjoint_le_of_subset_timeShell {p r : ℝ≥0∞
         rw [← hpow]
         ring
 
-/-- **The time pairings on part of a dyadic shell, with an energy factor on the second
-argument.** This is `TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell` with the
-roles of `F` and `G` exchanged: if `‖U(t)‖ ≤ M` and `‖∫ U(s)* F(s) ds‖ ≤ K ‖F‖_{L^p L^r}` with
-`p ≤ 2`, then for every measurable set `W` of pairs of times inside the dyadic time shell
-`ρ ≤ |s - t| < 2ρ`,
+/-- *The time pairings on part of a dyadic shell, with an energy factor on the second argument.*
+This is {name}`TauCeti.enorm_setIntegral_inner_adjoint_le_of_subset_timeShell` with the roles of
+{lean}`F` and {lean}`G` exchanged: if $`\|U(t)\| \le M` and
+$`\|\int U(s)^* F(s) \, ds\| \le K \|F\|_{L^p L^r}` with $`p \le 2`, then for every measurable set
+{lean}`W` of pairs of times inside the dyadic time shell $`\rho \le |s - t| < 2\rho`,
 
-`|∫∫_W ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt| ≤ M K (2ρ) ^ (1/p) ‖F‖_{L² L^r} ‖G‖_{L² L²}`.
+$`\left|\iint_W \langle U(s)^* F(s), U(t)^* G(t)\rangle \, ds \, dt\right| \le M K (2\rho)^{1/p} \|F\|_{L^2 L^r} \|G\|_{L^2 L^2}`.
 
-For the non-endpoint dual Strichartz estimate at a pair `(q, a)`, `p = q'`, this is the bound of
-Keel and Tao at the exponent pair `(a, 2)`. -/
+For the non-endpoint dual Strichartz estimate at a pair $`(q, a)`, $`p = q'`, this is the bound of
+Keel and Tao at the exponent pair $`(a, 2)`. -/
 theorem enorm_setIntegral_inner_adjoint_le_of_subset_timeShell' {p r : ℝ≥0∞} (hp : p ≤ 2)
     {ρ : ℝ} {W : Set (ℝ × ℝ)} (hW : MeasurableSet W) (hWρ : W ⊆ timeShell ρ)
     {U : ℝ → H →L[𝕜] Lp E 2 μ} {M K : ℝ≥0∞} (hM : ∀ t, ‖U t‖ₑ ≤ M)

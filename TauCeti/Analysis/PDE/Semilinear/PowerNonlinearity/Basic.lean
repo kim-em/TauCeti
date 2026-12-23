@@ -7,13 +7,16 @@ module
 
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power nonlinearity
 
-The function `TauCeti.Semilinear.powerNonlinearity μ p`, given by `μ |z|^{p-1} z`, is shared by
-semilinear wave equations and nonlinear Schrödinger equations. This module defines it and
-records its norm, vanishing values, scalar-multiplication form and linear endpoint, without
+The function {forward_lean}`TauCeti.Semilinear.powerNonlinearity μ p`, given by $`\mu |z|^{p-1} z`,
+is shared by semilinear wave equations and nonlinear Schrödinger equations. This module defines it
+and records its norm, vanishing values, scalar-multiplication form and linear endpoint, without
 importing either equation's solution theory.
 -/
 
@@ -23,8 +26,8 @@ noncomputable section
 
 namespace TauCeti.Semilinear
 
-/-- The **power nonlinearity** `μ|z|^{p-1}z` of semilinear wave and nonlinear Schrödinger
-equations. For `μ > 0` it is defocusing and for `μ < 0` focusing. -/
+/-- The *power nonlinearity* $`\mu|z|^{p-1}z` of semilinear wave and nonlinear Schrödinger
+equations. For $`\mu > 0` it is defocusing and for $`\mu < 0` focusing. -/
 def powerNonlinearity (μ p : ℝ) (z : ℂ) : ℂ :=
   ((μ * ‖z‖ ^ (p - 1) : ℝ) : ℂ) * z
 
@@ -36,12 +39,12 @@ theorem powerNonlinearity_def (μ p : ℝ) (z : ℂ) :
 theorem powerNonlinearity_zero (μ p : ℝ) : powerNonlinearity μ p 0 = 0 := by
   simp [powerNonlinearity_def]
 
-/-- With vanishing coupling `μ = 0` the power nonlinearity vanishes. -/
+/-- With vanishing coupling $`\mu = 0` the power nonlinearity vanishes. -/
 @[simp]
 theorem powerNonlinearity_zero_left (p : ℝ) (z : ℂ) : powerNonlinearity 0 p z = 0 := by
   simp [powerNonlinearity_def]
 
-/-- `|μ|z|^{p-1}z| = |μ||z|^p`, for every power `p ≠ 0`. -/
+/-- $`|\mu|z|^{p-1}z| = |\mu||z|^p`, for every power $`p \ne 0`. -/
 theorem norm_powerNonlinearity (μ : ℝ) {p : ℝ} (hp : p ≠ 0) (z : ℂ) :
     ‖powerNonlinearity μ p z‖ = |μ| * ‖z‖ ^ p := by
   rcases eq_or_ne z 0 with rfl | hz

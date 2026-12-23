@@ -14,74 +14,82 @@ import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The radial gauge of an abelian Higgs pair
 
-Let `(a, α)` be an abelian Higgs pair on an open subset `s` of a real normed space `E`: an
-imaginary connection form `a = i b` on the trivial Hermitian line, with `b` a real one-form, and a
-section `α : E → ℂ`, with covariant derivative `∇_a α = dα + i b α`
-(`TauCeti.SeibergWitten.covariantDeriv`). A phase `θ : E → ℝ` acts by the gauge transformation
+Let $`(a, \alpha)` be an abelian Higgs pair on an open subset $`s` of a real normed space $`E`: an
+imaginary connection form $`a = i b` on the trivial Hermitian line, with $`b` a real one-form, and a
+section $`\alpha : E \to \mathbb{C}`, with covariant derivative
+$`\nabla_a \alpha = d\alpha + i b \alpha` ({name}`TauCeti.SeibergWitten.covariantDeriv`). A phase
+$`\theta : E \to \mathbb{R}` acts by the gauge transformation
 
-`(b, α) ↦ (b - dθ, exp (i θ) α)`,
+$`(b, \alpha) \mapsto (b - d\theta, \exp(i \theta) \alpha)`,
 
-which preserves the curvature `db` and multiplies the covariant derivative by `exp (i θ)`
-(`TauCeti.SeibergWitten.covariantDeriv_exp_mul`, in
-`TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent`), so that `|α|` and `|∇_a α|` are gauge
-invariant.
+which preserves the curvature $`db` and multiplies the covariant derivative by $`\exp(i(\theta))`
+({name}`TauCeti.SeibergWitten.covariantDeriv_exp_mul`, in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent`), so that $`|\alpha|` and
+$`|\nabla_a \alpha|` are gauge invariant.
 
-When `s` is star-convex with respect to `x₀`, the **radial gauge** centred at `x₀` is given by the
-phase
+When $`s` is star-convex with respect to $`x_0`, the *radial gauge* centred at $`x_0` is given by
+the phase
 
-`θ(x) = ∫₀¹ b(x₀ + t (x - x₀))(x - x₀) dt`
+$`\theta(x) = \int_0^1 b(x_0 + t (x - x_0))(x - x_0) \, dt`
 
-(`TauCeti.SeibergWitten.radialPhase`), the Poincaré homotopy `K b` of `b`
-(`TauCeti.poincareHomotopy`). By the homotopy formula `d (K b) + K (d b) = b`, the transformed
+({forward}`TauCeti.SeibergWitten.radialPhase`), the Poincaré homotopy $`K b` of $`b`
+({name}`TauCeti.poincareHomotopy`). By the homotopy formula $`d(K b) + K(d b) = b`, the transformed
 connection form is the Poincaré homotopy of the curvature,
 
-`b - dθ = K (db)`,  `(K (db))(x) = ∫₀¹ t (db)(x₀ + t (x - x₀))(x - x₀, ·) dt`
+$`b - d\theta = K(db)`,  $`(K(db))(x) = \int_0^1 t \, (db)(x_0 + t (x - x_0))(x - x_0, \cdot) \, dt`
 
-(`TauCeti.SeibergWitten.sub_ofSubsingleton_fderiv_radialPhase`). So in the radial gauge the
-connection is determined by the curvature alone: its curvature is still `db` when `b` is `C²`
-(`StarConvex.extDeriv_poincareHomotopy_extDeriv`), it vanishes on the radial vector `x - x₀`
-(`TauCeti.curryLeft_poincareHomotopy_sub_eq_zero`), it is bounded by `|db| |x - x₀| / 2`
-(`TauCeti.norm_poincareHomotopy_le`), and a bound on the derivative of the curvature makes it
-Lipschitz (`StarConvex.norm_poincareHomotopy_sub_le`).
+({forward}`TauCeti.SeibergWitten.sub_ofSubsingleton_fderiv_radialPhase`). So in the radial gauge the
+connection is determined by the curvature alone: its curvature is still $`db` when $`b` is $`C^2`
+({name}`StarConvex.extDeriv_poincareHomotopy_extDeriv`), it vanishes on the radial vector $`x - x_0`
+({name}`TauCeti.curryLeft_poincareHomotopy_sub_eq_zero`), it is bounded by $`|db| |x - x_0| / 2`
+({name}`TauCeti.norm_poincareHomotopy_le`), and a bound on the derivative of the curvature makes it
+Lipschitz ({name}`StarConvex.norm_poincareHomotopy_sub_le`).
 
-This is the gauge fixing behind local compactness for abelian gauge fields: bounds on the
-curvature and on `α`, `∇_a α` only control the pair up to gauge, and the radial gauge turns them
-into bounds on the fields themselves. On a finite-dimensional `E`, a sequence of pairs whose
+This is the gauge fixing behind local compactness for abelian gauge fields: bounds on the curvature
+and on $`\alpha`, $`\nabla_a \alpha` only control the pair up to gauge, and the radial gauge turns
+them into bounds on the fields themselves. On a finite-dimensional $`E`, a sequence of pairs whose
 curvatures and their first derivatives, sections and covariant derivatives are bounded on each
-compact subset of `s` has, after the radial gauge transformations, a subsequence converging
-locally uniformly on `s`
-(`TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformlyOn_radialGauge`).
-The limit is only continuous; higher regularity of limits of solutions of the Seiberg–Witten or
-vortex equations comes from the equations, not from the gauge.
+compact subset of $`s` has, after the radial gauge transformations, a subsequence converging locally
+uniformly on $`s`
+({forward}`TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformlyOn_radialGauge`). The
+limit is only continuous; higher regularity of limits of solutions of the Seiberg–Witten or vortex
+equations comes from the equations, not from the gauge.
 
-In Taubes's analysis of Seiberg–Witten solutions at large parameter `r`, the solutions are
-rescaled at the length scale `r^(-1/2)`, and his estimates bound the rescaled curvature, `α` and
-`∇_a α`. Given also a bound on the derivative of the rescaled curvature, the compactness above
-extracts continuous locally uniform limits in the radial gauge. Identifying these limits as
-solutions of the equations studied in `TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` requires
-further regularity, which comes from the equations.
+In Taubes's analysis of Seiberg–Witten solutions at large parameter $`r`, the solutions are rescaled
+at the length scale $`r^{-1/2}`, and his estimates bound the rescaled curvature, $`\alpha` and
+$`\nabla_a \alpha`. Given also a bound on the derivative of the rescaled curvature, the compactness
+above extracts continuous locally uniform limits in the radial gauge. Identifying these limits as
+solutions of the equations studied in
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` requires further regularity, which
+comes from the equations.
 
 ## Main definitions and results
 
-All in the namespace `TauCeti.SeibergWitten`:
+All in the namespace TauCeti.SeibergWitten:
 
-* `radialPhase x₀ b`: the phase of the radial gauge centred at `x₀`, with formula
-  `radialPhase_apply` and regularity `contDiffOn_radialPhase`.
-* `sub_ofSubsingleton_fderiv_radialPhase`: `b - dθ = K (db)` on `s`.
-* `covariantDeriv_poincareHomotopy_exp_mul`: the covariant derivative of the pair in the radial
-  gauge is `exp (i θ) ∇_a α`.
-* `exists_strictMono_tendstoLocallyUniformlyOn_radialGauge`: local compactness in the radial
-  gauge.
+* $`\operatorname{radialPhase}(x_0, b)`: the phase of the radial gauge centred at $`x_0`, with
+  formula {forward (full := TauCeti.SeibergWitten.radialPhase_apply)}`radialPhase_apply` and
+  regularity
+  {forward (full := TauCeti.SeibergWitten.contDiffOn_radialPhase)}`contDiffOn_radialPhase`.
+* {forward (full := TauCeti.SeibergWitten.sub_ofSubsingleton_fderiv_radialPhase)}`sub_ofSubsingleton_fderiv_radialPhase`:
+  $`b - d\theta = K(db)` on $`s`.
+* {forward (full := TauCeti.SeibergWitten.covariantDeriv_poincareHomotopy_exp_mul)}`covariantDeriv_poincareHomotopy_exp_mul`:
+  the covariant derivative of the pair in the radial gauge is $`\exp(i \theta) \nabla_a \alpha`.
+* {forward (full := TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformlyOn_radialGauge)}`exists_strictMono_tendstoLocallyUniformlyOn_radialGauge`:
+  local compactness in the radial gauge.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* K. K. Uhlenbeck, *Removable singularities in Yang–Mills fields*, Comm. Math. Phys. 83 (1982),
+* K. K. Uhlenbeck, _Removable singularities in Yang–Mills fields_, Comm. Math. Phys. 83 (1982),
   11–29 (the exponential gauge).
 -/
 
@@ -98,10 +106,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The radial gauge -/
 
-/-- The phase of the **radial gauge** centred at `x₀`: the Poincaré homotopy of the connection form
-`b`, `θ(x) = ∫₀¹ b(x₀ + t (x - x₀))(x - x₀) dt` (`radialPhase_apply`). The gauge transformation by
-`θ` replaces `b` by the Poincaré homotopy of its curvature
-(`sub_ofSubsingleton_fderiv_radialPhase`). -/
+/-- The phase of the *radial gauge* centred at {lean}`x₀`: the Poincaré homotopy of the connection
+form {lean}`b`, $`\theta(x) = \int_0^1 b(x_0 + t (x - x_0))(x - x_0) \, dt`
+({forward}`radialPhase_apply`). The gauge transformation by $`\theta` replaces {lean}`b` by the
+Poincaré homotopy of its curvature ({forward}`sub_ofSubsingleton_fderiv_radialPhase`). -/
 def radialPhase (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (x : E) : ℝ :=
   poincareHomotopy x₀ b x ![]
 
@@ -119,7 +127,7 @@ theorem radialPhase_self (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) : rad
   simp [radialPhase]
 
 /-- The radial phase integrates the connection form along the segment from the centre:
-`θ(x) = ∫₀¹ b(x₀ + t (x - x₀))(x - x₀) dt`. -/
+$`\theta(x) = \int_0^1 b(x_0 + t (x - x_0))(x - x_0) \, dt`. -/
 theorem radialPhase_apply (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (x : E) :
     radialPhase x₀ b x = ∫ t in (0 : ℝ)..1, b (lineMap x₀ x t) (fun _ ↦ x - x₀) := by
   -- Evaluating a zero-form at the empty tuple is a linear isometric equivalence, which commutes
@@ -137,15 +145,15 @@ theorem radialPhase_apply (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (x :
   fin_cases i
   simp
 
-/-- The radial phase of a `C^r` connection form on an open star-convex set is `C^r` there. -/
+/-- The radial phase of a $`C^r` connection form on an open star-convex set is $`C^r` there. -/
 theorem contDiffOn_radialPhase (hs : StarConvex ℝ x₀ s) (hso : IsOpen s) {r : ℕ∞}
     (hb : ContDiffOn ℝ r b s) : ContDiffOn ℝ r (radialPhase x₀ b) s :=
   (ContinuousAlternatingMap.apply ℝ E ℝ ![]).contDiff.comp_contDiffOn
     (hs.contDiffOn_poincareHomotopy hso hb)
 
-/-- **The radial gauge.** On an open set star-convex with respect to `x₀`, the gauge
-transformation of a `C¹` connection form `b` by its radial phase `θ` is the Poincaré homotopy of
-the curvature: `b - dθ = K (db)`. -/
+/-- *The radial gauge.* On an open set star-convex with respect to {lean}`x₀`, the gauge
+transformation of a $`C^1` connection form {lean}`b` by its radial phase $`\theta` is the Poincaré
+homotopy of the curvature: $`b - d\theta = K(db)`. -/
 theorem sub_ofSubsingleton_fderiv_radialPhase (hs : StarConvex ℝ x₀ s) (hso : IsOpen s)
     (hb : ContDiffOn ℝ 1 b s) (hx : x ∈ s) :
     b x - .ofSubsingleton ℝ E ℝ (0 : Fin 1) (fderiv ℝ (radialPhase x₀ b) x) =
@@ -155,7 +163,8 @@ theorem sub_ofSubsingleton_fderiv_radialPhase (hs : StarConvex ℝ x₀ s) (hso 
   rw [← h]
   abel
 
-/-- In the radial gauge the covariant derivative of the transformed pair is `exp (i θ) ∇_a α`. -/
+/-- In the radial gauge the covariant derivative of the transformed pair is
+$`\exp(i \theta) \nabla_a \alpha`. -/
 theorem covariantDeriv_poincareHomotopy_exp_mul (hs : StarConvex ℝ x₀ s) (hso : IsOpen s)
     (hb : ContDiffOn ℝ 1 b s) (hα : DifferentiableAt ℝ α x) (hx : x ∈ s) :
     covariantDeriv (poincareHomotopy x₀ (extDeriv b))
@@ -167,12 +176,13 @@ theorem covariantDeriv_poincareHomotopy_exp_mul (hs : StarConvex ℝ x₀ s) (hs
 
 /-! ### Compactness in the radial gauge -/
 
-/-- **Local compactness in the radial gauge.** Let `s` be an open subset of a finite-dimensional
-space, star-convex with respect to `x₀`, and let `(b n, α n)` be abelian Higgs pairs on `s`, with
-`C²` connection forms and differentiable sections. Suppose that the curvatures `d (b n)` and their
-derivatives, the sections `α n` and their covariant derivatives `∇_(b n) (α n)` are bounded on each
-compact subset of `s`, uniformly in `n`. Then, along a subsequence, the radial gauge
-transformations `(K (d (b n)), exp (i θₙ) α n)` of the pairs converge locally uniformly on `s`. -/
+/-- *Local compactness in the radial gauge.* Let {lean}`s` be an open subset of a finite-dimensional
+space, star-convex with respect to {lean}`x₀`, and let $`(b n, \alpha n)` be abelian Higgs pairs on
+{lean}`s`, with $`C^2` connection forms and differentiable sections. Suppose that the curvatures
+$`d(b n)` and their derivatives, the sections $`\alpha n` and their covariant derivatives
+$`\nabla_{b n}(\alpha n)` are bounded on each compact subset of {lean}`s`, uniformly in $`n`. Then,
+along a subsequence, the radial gauge transformations $`(K(d(b n)), \exp(i \theta_n) \alpha n)` of
+the pairs converge locally uniformly on {lean}`s`. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_radialGauge [FiniteDimensional ℝ E]
     (hs : StarConvex ℝ x₀ s) (hso : IsOpen s) {b : ℕ → E → E [⋀^Fin 1]→L[ℝ] ℝ}
     {α : ℕ → E → ℂ} (hb : ∀ n, ContDiffOn ℝ 2 (b n) s) (hα : ∀ n, DifferentiableOn ℝ (α n) s)

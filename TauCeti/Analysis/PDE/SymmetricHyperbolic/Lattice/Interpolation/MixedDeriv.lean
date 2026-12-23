@@ -9,6 +9,8 @@ public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Interpolation.Bas
 public import TauCeti.Analysis.Calculus.CoordinateDeriv
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Mixed derivatives of multilinear lattice interpolation
 
@@ -24,7 +26,7 @@ hat extensions through mixed finite differences.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, proof of Theorem 5.7.11.
 -/
 
@@ -38,7 +40,7 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 variable {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The polynomial extending the multilinear interpolant from the cell with lower
-corner `h * k`. Unlike the interpolant, it uses this fixed cell at every point. -/
+corner $`h \cdot k`. Unlike the interpolant, it uses this fixed cell at every point. -/
 private def interpCellPolynomial (h : ℝ) (v : (Fin n → ℤ) → E) (k : Fin n → ℤ)
     (x : EuclideanSpace ℝ (Fin n)) : E :=
   ∑ s : Finset (Fin n), interpWeight (fun i ↦ x i / h - k i) s •

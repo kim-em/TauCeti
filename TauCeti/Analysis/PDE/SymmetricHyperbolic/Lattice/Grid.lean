@@ -19,42 +19,69 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Difference quotients and summation by parts on the integer lattice
 
-The grid pairing sums over the support of the first argument. The second argument is
-an arbitrary lattice function. A translation of a finitely supported state is an
-additive equivalence, and reindexing this pairing gives the signed adjoint rules. Shifts
-compose additively and commute with the forward and backward difference quotients, and these
-quotients commute with each other in any two directions; the backward quotient is the forward
-one after the opposite shift, and the centered quotient is their average. For a multi-index
-`α : Fin n → ℕ`, `fwdQuotPow h α` is the iterated forward quotient `D₊^α = ∏ᵢ D₊ᵢ^{αᵢ}` in the
-coordinate directions, a linear endomorphism of states with `D₊^{α + β} = D₊^α D₊^β`
-(`fwdQuotPow_add`) that commutes with shifts and with forward, backward and centered quotients
-(`shift_fwdQuotPow`, `fwdQuot_fwdQuotPow`, `bwdQuot_fwdQuotPow`, `ctrQuot_fwdQuotPow`). The
-same iterated quotient `fwdQuotFunPow h α` acts on arbitrary lattice functions with values in a
-real vector space, such as lattice matrix fields, and agrees with `fwdQuotPow h α` on states
-(`coe_fwdQuotPow`). Both `fwdQuotPow` and `fwdQuotFunPow` are the monomial
-`TauCeti.multiIndexPow` in the commuting coordinate quotients (`fwdQuotPow_def`,
-`fwdQuotFunPow_def`).
+The grid pairing sums over the support of the first argument. The second argument is an arbitrary
+lattice function. A translation of a finitely supported state is an additive equivalence, and
+reindexing this pairing gives the signed adjoint rules. Shifts compose additively and commute with
+the forward and backward difference quotients, and these quotients commute with each other in any
+two directions; the backward quotient is the forward one after the opposite shift, and the centered
+quotient is their average. For a multi-index
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`(α : Fin n → ℕ)`,
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`fwdQuotPow h α` is the iterated
+forward quotient $`D_+^{\alpha} = \prod_i D_{+,i}^{\alpha_i}` in the coordinate directions, a linear
+endomorphism of states with $`D_+^{\alpha + \beta} = D_+^{\alpha} D_+^{\beta}`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotPow_add)}`fwdQuotPow_add`) that
+commutes with shifts and with forward, backward and centered quotients
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.shift_fwdQuotPow)}`shift_fwdQuotPow`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuot_fwdQuotPow)}`fwdQuot_fwdQuotPow`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.bwdQuot_fwdQuotPow)}`bwdQuot_fwdQuotPow`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.ctrQuot_fwdQuotPow)}`ctrQuot_fwdQuotPow`).
+The same iterated quotient
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`(fwdQuotFunPow h α : Module.End ℝ ((Fin n → ℤ) → ℝ))`
+acts on arbitrary lattice functions with values in a real vector space, such as lattice matrix
+fields, and agrees with
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`fwdQuotPow h α` on states
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.coe_fwdQuotPow)}`coe_fwdQuotPow`). Both
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotPow)}`fwdQuotPow` and
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotFunPow)}`fwdQuotFunPow` are the
+monomial {name}`TauCeti.multiIndexPow` in the commuting coordinate quotients
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotPow_def)}`fwdQuotPow_def`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotFunPow_def)}`fwdQuotFunPow_def`).
 
-If a state vanishes outside the box `|jᵢ| ≤ J`, its shift by `d` and its forward and backward
-difference quotients in direction `d` vanish outside the box `|jᵢ| ≤ J + |dᵢ|`. The shift by `d`
-is supported on the translate of the support by `-d` (`support_shift`), so the forward and
-backward quotients are supported on the support and its translate by `-d`, respectively `d`
-(`support_fwdQuot_subset`, `support_bwdQuot_subset`). The centered quotient is supported on
-the union of the two translates (`support_ctrQuot_subset`), so the same enlarged box bounds
-its support (`abs_le_of_mem_support_ctrQuot`). Iterating, `D₊^α v` vanishes outside the box
-`|jᵢ| ≤ J + |α|` (`abs_le_of_mem_support_fwdQuotPow`). The box `|jᵢ| ≤ J` is the finite set
-`latticeBox n J` of `(2J + 1)ⁿ` lattice indices (`mem_latticeBox`, `card_latticeBox`). A lattice
-matrix field `a` acts pointwise on states (`fieldMulVec a v`), and the matrix Leibniz rule
-`D₊(a v) = (τ a) (D₊ v) + (D₊ a) v` holds (`fwdQuot_fieldMulVec`), where
-`D₊ a = h⁻¹ • fwdDiff d a` and `τ a` is the translate of `a`.
+If a state vanishes outside the box $`|j_i| \le J`, its shift by $`d` and its forward and backward
+difference quotients in direction $`d` vanish outside the box $`|j_i| \le J + |d_i|`. The shift by
+$`d` is supported on the translate of the support by $`-d`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.support_shift)}`support_shift`), so the
+forward and backward quotients are supported on the support and its translate by $`-d`, respectively
+$`d`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.support_fwdQuot_subset)}`support_fwdQuot_subset`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.support_bwdQuot_subset)}`support_bwdQuot_subset`).
+The centered quotient is supported on the union of the two translates
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.support_ctrQuot_subset)}`support_ctrQuot_subset`),
+so the same enlarged box bounds its support
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.abs_le_of_mem_support_ctrQuot)}`abs_le_of_mem_support_ctrQuot`).
+Iterating, $`D_+^{\alpha} v` vanishes outside the box $`|j_i| \le J + |\alpha|`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.abs_le_of_mem_support_fwdQuotPow)}`abs_le_of_mem_support_fwdQuotPow`).
+The box $`|j_i| \le J` is the finite set
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`latticeBox n J` of $`(2J + 1)^n`
+lattice indices
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.mem_latticeBox)}`mem_latticeBox`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.card_latticeBox)}`card_latticeBox`). A
+lattice matrix field $`a` acts pointwise on states
+({forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`fieldMulVec a v`), and the matrix
+Leibniz rule $`D_+(a v) = (\tau a) (D_+ v) + (D_+ a) v` holds
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuot_fieldMulVec)}`fwdQuot_fieldMulVec`),
+where $`D_+(a) = h^{-1} \cdot \operatorname{fwdDiff}(d, a)` and $`\tau a` is the translate of $`a`.
 
 This develops the lattice pairing and summation by parts from Kim Morrison's
 [earlier formalization](https://git.taucetiproject.org/TauCetiProject/TauCeti/pulls/8009).
-See P. D. Lax, *Hyperbolic Partial Differential Equations*, 2006, §8 for the grid
+See P. D. Lax, _Hyperbolic Partial Differential Equations_, 2006, §8 for the grid
 difference scheme.
 -/
 
@@ -66,10 +93,10 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-- A finitely supported state on the integer lattice with `N` real components. -/
+/-- A finitely supported state on the integer lattice with {lean}`N` real components. -/
 abbrev State (n N : ℕ) := (Fin n → ℤ) →₀ (Fin N → ℝ)
 
-/-- Translation of a lattice function by `d` in its argument. -/
+/-- Translation of a lattice function by {lean}`d` in its argument. -/
 def translate {E : Type*} (d : Fin n → ℤ) (w : (Fin n → ℤ) → E) :
     (Fin n → ℤ) → E := fun j ↦ w (j + d)
 
@@ -77,7 +104,7 @@ def translate {E : Type*} (d : Fin n → ℤ) (w : (Fin n → ℤ) → E) :
 @[simp] theorem translate_apply {E : Type*} (d j : Fin n → ℤ) (w : (Fin n → ℤ) → E) :
     translate d w j = w (j + d) := (rfl)
 
-/-- The shift whose value at `j` is the original state at `j + d`. -/
+/-- The shift whose value at $`j` is the original state at $`j + d`. -/
 noncomputable def shift (d : Fin n → ℤ) : State n N ≃+ State n N :=
   Finsupp.domCongr (Equiv.subRight d)
 
@@ -241,7 +268,7 @@ theorem fwdQuot_comm (h : ℝ) (d d' : Fin n → ℤ) (v : State n N) :
   module
 
 /-- The backward difference quotient is the forward one after the opposite shift:
-`D₋ = D₊ τ⁻¹`. -/
+$`D_- = D_+ \tau^{-1}`. -/
 theorem bwdQuot_eq_fwdQuot_shift_neg (h : ℝ) (d : Fin n → ℤ) (v : State n N) :
     bwdQuot h d v = fwdQuot h d (shift (-d) v) := by
   ext j
@@ -267,24 +294,24 @@ theorem bwdQuot_comm (h : ℝ) (d d' : Fin n → ℤ) (v : State n N) :
   simp only [bwdQuot_apply, sub_right_comm j d d']
   module
 
-/-- Forward and backward difference quotients commute: `D₊ D₋ = D₋ D₊`. -/
+/-- Forward and backward difference quotients commute: $`D_+ D_- = D_- D_+`. -/
 theorem fwdQuot_bwdQuot_comm (h : ℝ) (d d' : Fin n → ℤ) (v : State n N) :
     fwdQuot h d (bwdQuot h d' v) = bwdQuot h d' (fwdQuot h d v) := by
   ext j : 1
   simp only [fwdQuot_apply, bwdQuot_apply, add_sub_right_comm j d d']
   module
 
-/-! ### Iterated forward difference quotients -/
+/-! ## Iterated forward difference quotients -/
 
-/-- The shift by `d` as a linear endomorphism of states. -/
+/-- The shift by {lean}`d` as a linear endomorphism of states. -/
 noncomputable def shiftₗ (d : Fin n → ℤ) : Module.End ℝ (State n N) :=
   (Finsupp.domLCongr (Equiv.subRight d)).toLinearMap
 
-/-- Applying `shiftₗ` is shifting. -/
+/-- Applying {name}`shiftₗ` is shifting. -/
 @[simp] theorem shiftₗ_apply (d : Fin n → ℤ) (v : State n N) : shiftₗ d v = shift d v := by
   rw [shiftₗ, LinearEquiv.coe_toLinearMap, Finsupp.domLCongr_apply, shift, Finsupp.domCongr_apply]
 
-/-- The forward difference quotient in direction `d` as a linear endomorphism of states. -/
+/-- The forward difference quotient in direction {lean}`d` as a linear endomorphism of states. -/
 noncomputable def fwdQuotₗ (h : ℝ) (d : Fin n → ℤ) : Module.End ℝ (State n N) where
   toFun := fwdQuot h d
   map_add' v w := by
@@ -296,7 +323,7 @@ noncomputable def fwdQuotₗ (h : ℝ) (d : Fin n → ℤ) : Module.End ℝ (Sta
     simp only [fwdQuot_apply, smul_apply, RingHom.id_apply]
     module
 
-/-- Applying `fwdQuotₗ` is taking the forward difference quotient. -/
+/-- Applying {name}`fwdQuotₗ` is taking the forward difference quotient. -/
 @[simp] theorem fwdQuotₗ_apply (h : ℝ) (d : Fin n → ℤ) (v : State n N) :
     fwdQuotₗ h d v = fwdQuot h d v := by
   rw [fwdQuotₗ, LinearMap.coe_mk, AddHom.coe_mk]
@@ -311,13 +338,14 @@ theorem commute_shiftₗ_fwdQuotₗ (h : ℝ) (d d' : Fin n → ℤ) :
     Commute (shiftₗ (N := N) d) (fwdQuotₗ h d') :=
   LinearMap.ext fun v ↦ by simp [mul_apply_eq_comp, shift_fwdQuot]
 
-/-- The iterated forward difference quotient `D₊^α = ∏ᵢ D₊ᵢ^{αᵢ}` for a multi-index `α`, where
-`D₊ᵢ = fwdQuot h (Pi.single i 1)` is the forward quotient in the `i`th coordinate direction, as a
-linear endomorphism of states. -/
+/-- The iterated forward difference quotient $`D_+^{\alpha} = \prod_i D_{+,i}^{\alpha_i}` for a
+multi-index {lean}`α`, where $`D_{+,i}` is the forward quotient in the $`i`th coordinate direction,
+given by {lean}`fun i : Fin n ↦ fwdQuot (N := N) h (Pi.single i 1)` at $`i`, as a linear
+endomorphism of states. -/
 noncomputable def fwdQuotPow (h : ℝ) (α : Fin n → ℕ) : Module.End ℝ (State n N) :=
   multiIndexPow (fun i ↦ fwdQuotₗ h (Pi.single i 1)) (fun _ _ ↦ commute_fwdQuotₗ h _ _) α
 
-/-- The iterated quotient is the monomial in the coordinate forward quotients `D₊ᵢ`. -/
+/-- The iterated quotient is the monomial in the coordinate forward quotients $`D_{+i}`. -/
 theorem fwdQuotPow_def (h : ℝ) (α : Fin n → ℕ) :
     fwdQuotPow (N := N) h α =
       multiIndexPow (fun i ↦ fwdQuotₗ h (Pi.single i 1)) (fun _ _ ↦ commute_fwdQuotₗ h _ _) α :=
@@ -331,12 +359,14 @@ theorem fwdQuotPow_def (h : ℝ) (α : Fin n → ℕ) :
 theorem fwdQuotPow_zero_apply (h : ℝ) (v : State n N) : fwdQuotPow h 0 v = v := by
   rw [fwdQuotPow_zero, one_apply_eq_self]
 
-/-- Iterated quotients compose by adding multi-indices: `D₊^{α + β} = D₊^α D₊^β`. -/
+/-- Iterated quotients compose by adding multi-indices:
+$`D_+^{\alpha + \beta} = D_+^{\alpha} D_+^{\beta}`. -/
 theorem fwdQuotPow_add (h : ℝ) (α β : Fin n → ℕ) :
     fwdQuotPow (N := N) h (α + β) = fwdQuotPow h α * fwdQuotPow h β := by
   rw [fwdQuotPow_def, fwdQuotPow_def, fwdQuotPow_def, multiIndexPow_add]
 
-/-- Pointwise form of `fwdQuotPow_add`: `D₊^{α + β} v = D₊^α (D₊^β v)`. -/
+/-- Pointwise form of {name}`fwdQuotPow_add`:
+$`D_+^{\alpha + \beta} v = D_+^{\alpha}(D_+^{\beta} v)`. -/
 theorem fwdQuotPow_add_apply (h : ℝ) (α β : Fin n → ℕ) (v : State n N) :
     fwdQuotPow h (α + β) v = fwdQuotPow h α (fwdQuotPow h β v) := by
   rw [fwdQuotPow_add, mul_apply_eq_comp]
@@ -346,17 +376,19 @@ theorem commute_fwdQuotPow (h : ℝ) (α β : Fin n → ℕ) :
     Commute (fwdQuotPow (N := N) h α) (fwdQuotPow h β) := by
   rw [Commute, SemiconjBy, ← fwdQuotPow_add, ← fwdQuotPow_add, add_comm]
 
-/-- The iterated quotient for the unit multi-index at `i` is the forward quotient `D₊ᵢ`. -/
+/-- The iterated quotient for the unit multi-index at {lean}`i` is the forward quotient $`D_{+i}`.
+-/
 @[simp] theorem fwdQuotPow_single (h : ℝ) (i : Fin n) :
     fwdQuotPow (N := N) h (Pi.single i 1) = fwdQuotₗ h (Pi.single i 1) := by
   rw [fwdQuotPow_def, multiIndexPow_single, pow_one]
 
-/-- Pointwise form of `fwdQuotPow_single`: `D₊^{eᵢ} v = D₊ᵢ v`. -/
+/-- Pointwise form of {name}`fwdQuotPow_single`: $`D_+^{e_i} v = D_{+i} v`. -/
 theorem fwdQuotPow_single_apply (h : ℝ) (i : Fin n) (v : State n N) :
     fwdQuotPow h (Pi.single i 1) v = fwdQuot h (Pi.single i 1) v := by
   rw [fwdQuotPow_single, fwdQuotₗ_apply]
 
-/-- Adding the unit multi-index at `i` applies one more forward quotient in direction `i`. -/
+/-- Adding the unit multi-index at {lean}`i` applies one more forward quotient in direction
+{lean}`i`. -/
 theorem fwdQuotPow_add_single (h : ℝ) (α : Fin n → ℕ) (i : Fin n) (v : State n N) :
     fwdQuotPow h (α + Pi.single i 1) v = fwdQuot h (Pi.single i 1) (fwdQuotPow h α v) := by
   rw [add_comm, fwdQuotPow_add_apply, fwdQuotPow_single_apply]
@@ -399,8 +431,8 @@ section FunPow
 
 variable {M : Type*} [AddCommGroup M] [Module ℝ M]
 
-/-- The forward difference quotient `fwdQuotFun h d` of lattice functions with values in a real
-vector space, as a linear endomorphism. -/
+/-- The forward difference quotient {lean}`(fwdQuotFun h d : ((Fin n → ℤ) → M) → (Fin n → ℤ) → M)`
+of lattice functions with values in a real vector space, as a linear endomorphism. -/
 noncomputable def fwdQuotFunₗ (h : ℝ) (d : Fin n → ℤ) : Module.End ℝ ((Fin n → ℤ) → M) where
   toFun := fwdQuotFun h d
   map_add' v w := by
@@ -412,7 +444,7 @@ noncomputable def fwdQuotFunₗ (h : ℝ) (d : Fin n → ℤ) : Module.End ℝ (
     simp only [fwdQuotFun_apply, Pi.smul_apply, RingHom.id_apply]
     module
 
-/-- Applying `fwdQuotFunₗ` is taking the forward difference quotient. -/
+/-- Applying {name}`fwdQuotFunₗ` is taking the forward difference quotient. -/
 @[simp] theorem fwdQuotFunₗ_apply (h : ℝ) (d : Fin n → ℤ) (w : (Fin n → ℤ) → M) :
     fwdQuotFunₗ h d w = fwdQuotFun h d w :=
   (rfl)
@@ -424,13 +456,14 @@ theorem commute_fwdQuotFunₗ (h : ℝ) (d d' : Fin n → ℤ) :
   simp only [mul_apply_eq_comp, fwdQuotFunₗ_apply, fwdQuotFun_apply, add_right_comm j d d']
   module
 
-/-- The iterated forward difference quotient `D₊^α = ∏ᵢ D₊ᵢ^{αᵢ}` of lattice functions with values
-in a real vector space, for a multi-index `α`, where `D₊ᵢ = fwdQuotFunₗ h (Pi.single i 1)`. -/
+/-- The iterated forward difference quotient $`D_+^{\alpha} = \prod_i D_{+,i}^{\alpha_i}` of lattice
+functions with values in a real vector space, for a multi-index {lean}`α`, where
+$`D_{+,i}` is {lean}`fun i : Fin n ↦ fwdQuotFunₗ (M := M) h (Pi.single i 1)` at $`i`. -/
 noncomputable def fwdQuotFunPow (h : ℝ) (α : Fin n → ℕ) : Module.End ℝ ((Fin n → ℤ) → M) :=
   multiIndexPow (fun i ↦ fwdQuotFunₗ h (Pi.single i 1)) (fun _ _ ↦ commute_fwdQuotFunₗ h _ _) α
 
 /-- The iterated quotient of lattice functions is the monomial in the coordinate forward quotients
-`D₊ᵢ`. -/
+$`D_{+i}`. -/
 theorem fwdQuotFunPow_def (h : ℝ) (α : Fin n → ℕ) :
     fwdQuotFunPow (M := M) h α =
       multiIndexPow (fun i ↦ fwdQuotFunₗ h (Pi.single i 1))
@@ -446,12 +479,14 @@ theorem fwdQuotFunPow_add (h : ℝ) (α β : Fin n → ℕ) :
     fwdQuotFunPow (M := M) h (α + β) = fwdQuotFunPow h α * fwdQuotFunPow h β := by
   rw [fwdQuotFunPow_def, fwdQuotFunPow_def, fwdQuotFunPow_def, multiIndexPow_add]
 
-/-- The iterated quotient for the unit multi-index at `i` is the forward quotient `D₊ᵢ`. -/
+/-- The iterated quotient for the unit multi-index at {lean}`i` is the forward quotient $`D_{+i}`.
+-/
 @[simp] theorem fwdQuotFunPow_single (h : ℝ) (i : Fin n) :
     fwdQuotFunPow (M := M) h (Pi.single i 1) = fwdQuotFunₗ h (Pi.single i 1) := by
   rw [fwdQuotFunPow_def, multiIndexPow_single, pow_one]
 
-/-- Adding the unit multi-index at `i` applies one more forward quotient in direction `i`. -/
+/-- Adding the unit multi-index at {lean}`i` applies one more forward quotient in direction
+{lean}`i`. -/
 theorem fwdQuotFunPow_add_single (h : ℝ) (α : Fin n → ℕ) (i : Fin n) (w : (Fin n → ℤ) → M) :
     fwdQuotFunPow h (α + Pi.single i 1) w = fwdQuotFun h (Pi.single i 1) (fwdQuotFunPow h α w) := by
   rw [add_comm, fwdQuotFunPow_add, mul_apply_eq_comp, fwdQuotFunPow_single, fwdQuotFunₗ_apply]
@@ -506,7 +541,8 @@ theorem coe_fwdQuotPow (h : ℝ) (α : Fin n → ℕ) (v : State n N) :
 
 /-! ### Supports -/
 
-/-- The support of the shift of `v` by `d` is the translate of the support of `v` by `-d`. -/
+/-- The support of the shift of {lean}`v` by {lean}`d` is the translate of the support of {lean}`v`
+by $`-d`. -/
 theorem support_shift (d : Fin n → ℤ) (v : State n N) :
     (shift d v).support = v.support.image (· - d) := by
   ext j
@@ -515,8 +551,8 @@ theorem support_shift (d : Fin n → ℤ) (v : State n N) :
   rintro ⟨k, hk, rfl⟩
   rwa [sub_add_cancel]
 
-/-- If `v` vanishes outside the box `|jᵢ| ≤ J`, its shift by `d` vanishes outside the box
-`|jᵢ| ≤ J + |dᵢ|`. -/
+/-- If {lean}`v` vanishes outside the box $`|j_i| \le J`, its shift by {lean}`d` vanishes outside
+the box $`|j_i| \le J + |d_i|`. -/
 theorem abs_le_of_mem_support_shift {J : ℤ} {v : State n N}
     (hv : ∀ j ∈ v.support, ∀ i, |j i| ≤ J) (d : Fin n → ℤ) :
     ∀ j ∈ (shift d v).support, ∀ i, |j i| ≤ J + |d i| := by
@@ -527,8 +563,8 @@ theorem abs_le_of_mem_support_shift {J : ℤ} {v : State n N}
   simp only [Pi.add_apply, add_sub_cancel_right] at this h2
   linarith
 
-/-- If `v` vanishes outside the box `|jᵢ| ≤ J`, its forward difference quotient in direction `d`
-vanishes outside the box `|jᵢ| ≤ J + |dᵢ|`. -/
+/-- If {lean}`v` vanishes outside the box $`|j_i| \le J`, its forward difference quotient in
+direction {lean}`d` vanishes outside the box $`|j_i| \le J + |d_i|`. -/
 theorem abs_le_of_mem_support_fwdQuot {J : ℤ} {v : State n N}
     (hv : ∀ j ∈ v.support, ∀ i, |j i| ≤ J) (h : ℝ) (d : Fin n → ℤ) :
     ∀ j ∈ (fwdQuot h d v).support, ∀ i, |j i| ≤ J + |d i| := by
@@ -539,8 +575,8 @@ theorem abs_le_of_mem_support_fwdQuot {J : ℤ} {v : State n N}
   · exact abs_le_of_mem_support_shift hv d j hj i
   · exact (hv j hj i).trans (le_add_of_nonneg_right (abs_nonneg _))
 
-/-- If `v` vanishes outside the box `|jᵢ| ≤ J`, then `D₊^α v` vanishes outside the box
-`|jᵢ| ≤ J + |α|`. -/
+/-- If {lean}`v` vanishes outside the box $`|j_i| \le J`, then $`D_+^{\alpha} v` vanishes outside
+the box $`|j_i| \le J + |\alpha|`. -/
 theorem abs_le_of_mem_support_fwdQuotPow {J : ℤ} {v : State n N}
     (hv : ∀ j ∈ v.support, ∀ i, |j i| ≤ J) (h : ℝ) (α : Fin n → ℕ) :
     ∀ j ∈ (fwdQuotPow h α v).support, ∀ i, |j i| ≤ J + ∑ l, (α l : ℤ) := by
@@ -561,15 +597,15 @@ theorem abs_le_of_mem_support_fwdQuotPow {J : ℤ} {v : State n N}
       simp
     omega
 
-/-- The forward difference quotient of `v` in direction `d` is supported on the support of `v`
-together with its translate by `-d`. -/
+/-- The forward difference quotient of {lean}`v` in direction {lean}`d` is supported on the support
+of {lean}`v` together with its translate by $`-d`. -/
 theorem support_fwdQuot_subset (h : ℝ) (d : Fin n → ℤ) (v : State n N) :
     (fwdQuot h d v).support ⊆ v.support.image (· - d) ∪ v.support := by
   rw [fwdQuot_eq_smul_sub, ← support_shift]
   exact Finsupp.support_smul.trans Finsupp.support_sub
 
-/-- If `v` vanishes outside the box `|jᵢ| ≤ J`, its backward difference quotient in direction
-`d` vanishes outside the box `|jᵢ| ≤ J + |dᵢ|`. -/
+/-- If {lean}`v` vanishes outside the box $`|j_i| \le J`, its backward difference quotient in
+direction {lean}`d` vanishes outside the box $`|j_i| \le J + |d_i|`. -/
 theorem abs_le_of_mem_support_bwdQuot {J : ℤ} {v : State n N}
     (hv : ∀ j ∈ v.support, ∀ i, |j i| ≤ J) (h : ℝ) (d : Fin n → ℤ) :
     ∀ j ∈ (bwdQuot h d v).support, ∀ i, |j i| ≤ J + |d i| := by
@@ -580,8 +616,8 @@ theorem abs_le_of_mem_support_bwdQuot {J : ℤ} {v : State n N}
   · exact (hv j hj i).trans (le_add_of_nonneg_right (abs_nonneg _))
   · simpa using abs_le_of_mem_support_shift hv (-d) j hj i
 
-/-- The backward difference quotient of `v` in direction `d` is supported on the support of `v`
-together with its translate by `d`. -/
+/-- The backward difference quotient of {lean}`v` in direction {lean}`d` is supported on the support
+of {lean}`v` together with its translate by {lean}`d`. -/
 theorem support_bwdQuot_subset (h : ℝ) (d : Fin n → ℤ) (v : State n N) :
     (bwdQuot h d v).support ⊆ v.support ∪ v.support.image (· + d) := by
   rw [bwdQuot_eq_smul_sub]
@@ -590,8 +626,8 @@ theorem support_bwdQuot_subset (h : ℝ) (d : Fin n → ℤ) (v : State n N) :
   simp_rw [sub_neg_eq_add]
   exact subset_rfl
 
-/-- The centered difference quotient of `v` in direction `d` is supported on the union of the
-translates of `v.support` by `-d` and `d`. -/
+/-- The centered difference quotient of {lean}`v` in direction {lean}`d` is supported on the union
+of the translates of {lean}`v.support` by $`-d` and {lean}`d`. -/
 theorem support_ctrQuot_subset (h : ℝ) (d : Fin n → ℤ) (v : State n N) :
     (ctrQuot h d v).support ⊆ v.support.image (· - d) ∪ v.support.image (· + d) := by
   have hsupport : (ctrQuot h d v).support ⊆ (shift d v).support ∪ (shift (-d) v).support := by
@@ -599,8 +635,8 @@ theorem support_ctrQuot_subset (h : ℝ) (d : Fin n → ℤ) (v : State n N) :
     exact Finsupp.support_smul.trans Finsupp.support_sub
   simpa only [support_shift, sub_neg_eq_add] using hsupport
 
-/-- If `v` vanishes outside the box `|jᵢ| ≤ J`, its centered difference quotient in direction
-`d` vanishes outside the box `|jᵢ| ≤ J + |dᵢ|`. -/
+/-- If {lean}`v` vanishes outside the box $`|j_i| \le J`, its centered difference quotient in
+direction {lean}`d` vanishes outside the box $`|j_i| \le J + |d_i|`. -/
 theorem abs_le_of_mem_support_ctrQuot {J : ℤ} {v : State n N}
     (hv : ∀ j ∈ v.support, ∀ i, |j i| ≤ J) (h : ℝ) (d : Fin n → ℤ) :
     ∀ j ∈ (ctrQuot h d v).support, ∀ i, |j i| ≤ J + |d i| := by
@@ -611,15 +647,15 @@ theorem abs_le_of_mem_support_ctrQuot {J : ℤ} {v : State n N}
   · exact abs_le_of_mem_support_shift hv d j hj i
   · simpa only [Pi.neg_apply, abs_neg] using abs_le_of_mem_support_shift hv (-d) j hj i
 
-/-- The lattice box `|jᵢ| ≤ J` in `ℤⁿ`. -/
+/-- The lattice box $`|j_i| \le J` in $`\mathbb{Z}^n`. -/
 def latticeBox (n : ℕ) (J : ℤ) : Finset (Fin n → ℤ) :=
   Fintype.piFinset fun _ ↦ Finset.Icc (-J) J
 
-/-- A lattice index lies in the box `|jᵢ| ≤ J` exactly when each of its coordinates does. -/
+/-- A lattice index lies in the box $`|j_i| \le J` exactly when each of its coordinates does. -/
 @[simp] theorem mem_latticeBox {J : ℤ} {j : Fin n → ℤ} : j ∈ latticeBox n J ↔ ∀ i, |j i| ≤ J := by
   simp [latticeBox, abs_le]
 
-/-- The lattice box `|jᵢ| ≤ J` has `(2J + 1)ⁿ` points (none when `J < 0`). -/
+/-- The lattice box $`|j_i| \le J` has $`(2J + 1)^n` points (none when $`J < 0`). -/
 theorem card_latticeBox (n : ℕ) (J : ℤ) : (latticeBox n J).card = (2 * J + 1).toNat ^ n := by
   simp only [latticeBox, Fintype.card_piFinset, Int.card_Icc, Finset.prod_const,
     Finset.card_univ, Fintype.card_fin]
@@ -628,8 +664,8 @@ theorem card_latticeBox (n : ℕ) (J : ℤ) : (latticeBox n J).card = (2 * J + 1
 
 /-! ### The matrix Leibniz rule -/
 
-/-- The pointwise action `(a v)(j) = a j *ᵥ v j` of a lattice matrix field on states, as a linear
-map. -/
+/-- The pointwise action $`(a v)(j) = a(j) \mathbin{*_v} v(j)` of a lattice matrix field on states,
+as a linear map. -/
 noncomputable def fieldMulVec (a : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) :
     State n N →ₗ[ℝ] State n N where
   toFun v := Finsupp.onFinset v.support (fun j ↦ a j *ᵥ v j) fun j hj ↦ by
@@ -660,8 +696,8 @@ theorem support_fieldMulVec_subset (a : (Fin n → ℤ) → Matrix (Fin N) (Fin 
   ext j : 1
   simp
 
-/-- **Matrix Leibniz rule**: `D₊(a v) = (τ a) (D₊ v) + (D₊ a) v`, with the first factor the
-translate of `a` and `D₊ a = h⁻¹ • fwdDiff d a`. -/
+/-- *Matrix Leibniz rule*: $`D_+(a v) = (\tau a) (D_+ v) + (D_+ a) v`, with the first factor the
+translate of {lean}`a` and $`D_+(a) = h^{-1} \cdot \operatorname{fwdDiff}(d, a)`. -/
 theorem fwdQuot_fieldMulVec (h : ℝ) (d : Fin n → ℤ)
     (a : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (v : State n N) :
     fwdQuot h d (fieldMulVec a v) =
@@ -671,9 +707,9 @@ theorem fwdQuot_fieldMulVec (h : ℝ) (d : Fin n → ℤ)
     fwdDiff, mulVec_smul, smul_mulVec, mulVec_sub, sub_mulVec]
   module
 
-/-- **Matrix Leibniz rule** at a lattice point:
-`D₊(a v)(j) = a(j + d) *ᵥ D₊ v (j) + (D₊ a)(j) *ᵥ v j`, with the first factor evaluated at the
-shifted point. -/
+/-- *Matrix Leibniz rule* at a lattice point:
+$`D_+(a v)(j) = a(j + d) \mathbin{*_v} D_+ v(j) + (D_+ a)(j) \mathbin{*_v} v(j)`, with the first
+factor evaluated at the shifted point. -/
 theorem fwdQuot_fieldMulVec_apply (h : ℝ) (d : Fin n → ℤ)
     (a : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (v : State n N) (j : Fin n → ℤ) :
     fwdQuot h d (fieldMulVec a v) j =

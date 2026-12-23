@@ -13,70 +13,82 @@ import TauCeti.Analysis.PDE.Vortex.Kernel.Coercivity
 import TauCeti.Analysis.PDE.Vortex.Kernel.Decay
 import TauCeti.Analysis.PDE.Vortex.ModulusBound
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel elements of a cluster in a split plane vortex
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has connection
-`a = i (b₁ ds + b₂ dt)` and section `α = 2 (p + i q)`. The product field `mulField x y`
-(`TauCeti.Analysis.PDE.Vortex.Product`) has connection `a_x + a_y` and section `α_x α_y`, and a
-plane vortex whose zero divisor splits as `D₁ + D₂`, with the two clusters far apart, is
-exponentially close to the product of vortices with divisors `D₁` and `D₂`
-(`TauCeti.Analysis.PDE.Vortex.Cluster.HigherDerivative`). This file carries the kernel of the
-gauge-fixed operator `L_x = d₀* ⊕ d₁` of one cluster into the kernel at such a nearby vortex.
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has
+connection $`a = i (b_1 \, ds + b_2 \, dt)` and section $`\alpha = 2 (p + i q)`. The product field
+{forward_lean (ns := TauCeti.Vortex)}`mulField x y` ({module}`TauCeti.Analysis.PDE.Vortex.Product`)
+has connection $`a_x + a_y` and section $`\alpha_x \alpha_y`, and a plane vortex whose zero divisor
+splits as $`D_1 + D_2`, with the two clusters far apart, is exponentially close to the product of
+vortices with divisors $`D_1` and $`D_2`
+({module -checked}`TauCeti.Analysis.PDE.Vortex.Cluster.HigherDerivative`). This file carries the
+kernel of the gauge-fixed operator $`L_x = d_0^* \oplus d_1` of one cluster into the kernel at such
+a nearby vortex.
 
-**The transported variation.** Changing the first factor of `mulField x y` by `k` changes it by
-`mulVariation k y`, which keeps the connection components of `k` and multiplies its section by
-`α_y` (`TauCeti.Vortex.mulField_add_sub_mulField`, `TauCeti.Vortex.sectionValue_mulVariation`).
-When the section of `y` satisfies the holomorphicity rows, the Leibniz rule gives
+*The transported variation.* Changing the first factor of
+{forward_lean (ns := TauCeti.Vortex)}`mulField x y` by $`k` changes it by
+{forward_lean (ns := TauCeti.Vortex)}`mulVariation k y`, which keeps the connection components of
+$`k` and multiplies its section by $`\alpha_y` ({forward}`TauCeti.Vortex.mulField_add_sub_mulField`,
+{forward}`TauCeti.Vortex.sectionValue_mulVariation`). When the section of $`y` satisfies the
+holomorphicity rows, the Leibniz rule gives
 
-`L_{mulField x y} (mulVariation k y) = mulVariation (L_x k) y + (|α_y|² - 1) Z_x(k)`,
+$`L_{\operatorname{mulField}(x, y)}(\operatorname{mulVariation}(k, y)) = \operatorname{mulVariation}(L_x k, y) + (|\alpha_y|^2 - 1) Z_x(k)`,
 
-where the complex row of `L_x k` is multiplied by `α_y` and `Z_x(k)` is a zeroth-order term
-bilinear in the sections of `x` and `k` (`TauCeti.Vortex.gaugeFixedOperator_mulField_mulVariation`).
-So a kernel element `k` of `L_x` is carried to a variation on which the operator of the product
-field is at most `(1 - |α_y|²) |k|` pointwise
-(`TauCeti.Vortex.eLpNorm_gaugeFixedOperator_mulField_mulVariation_le`), and the transport loses at
-most the `L²` norm of `(1 - |α_y|²) k` (`TauCeti.Vortex.eLpNorm_le_eLpNorm_mulVariation_add`).
+where the complex row of $`L_x k` is multiplied by $`\alpha_y` and $`Z_x(k)` is a zeroth-order term
+bilinear in the sections of $`x` and $`k`
+({forward}`TauCeti.Vortex.gaugeFixedOperator_mulField_mulVariation`). So a kernel element $`k` of
+$`L_x` is carried to a variation on which the operator of the product field is at most
+$`(1 - |\alpha_y|^2) |k|` pointwise
+({forward}`TauCeti.Vortex.eLpNorm_gaugeFixedOperator_mulField_mulVariation_le`), and the transport
+loses at most the $`L^2` norm of $`(1 - |\alpha_y|^2) k`
+({forward}`TauCeti.Vortex.eLpNorm_le_eLpNorm_mulVariation_add`).
 
-**Separated clusters.** If `x` and `y` are smooth framed vortices with zero divisors `D₁` and `D₂`,
-every zero of `D₁` at distance at least `δ` from every zero of `D₂`, then for every rate
-`0 ≤ c < 1 / 2`
+*Separated clusters.* If $`x` and $`y` are smooth framed vortices with zero divisors $`D_1` and
+$`D_2`, every zero of $`D_1` at distance at least $`\delta` from every zero of $`D_2`, then for
+every rate $`0 \le c < 1 / 2`
 
-`‖(1 - |α_y|²) k‖₂ ≤ K exp (-(c δ)) ‖k‖₂`
+$`\|(1 - |\alpha_y|^2) k\|_2 \le K \exp(-(c \delta)) \|k\|_2`
 
-for every kernel element `k` of `L_x`, with `K` depending only on the degrees and the rate
-(`TauCeti.Vortex.exists_eLpNorm_one_sub_normSq_smul_le`). Indeed `k` decays like `exp (-(c d₁))`
-in `L²` with the distance `d₁` to the zeros of `D₁`, uniformly over the moduli space
-(`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`), and
-`1 - |α_y|²` decays like `exp (-(c d₂))` with the distance `d₂` to the zeros of `D₂`
-(`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`), while `d₁ + d₂ ≥ δ`.
+for every kernel element $`k` of $`L_x`, with $`K` depending only on the degrees and the rate
+({forward}`TauCeti.Vortex.exists_eLpNorm_one_sub_normSq_smul_le`). Indeed $`k` decays like
+$`\exp (-(c d_1))` in $`L^2` with the distance $`d_1` to the zeros of $`D_1`, uniformly over the
+moduli space
+({name}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`), and
+$`1 - |\alpha_y|^2` decays like $`\exp (-(c d_2))` with the distance $`d_2` to the zeros of $`D_2`
+({name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`), while
+$`d_1 + d_2 \ge \delta`.
 
-**The kernel at a nearby vortex.** Let `X` be a smooth framed vortex within `ε` of `mulField x y`
-at every point, such as a vortex with divisor `D₁ + D₂` in a suitable gauge. Then `L_X` differs
-from the operator of the product field by a zeroth-order term of size `O(ε)`
-(`TauCeti.Vortex.eLpNorm_gaugeFixedOperator_le_add`), and `L_X` is coercive modulo its weak kernel
-with a constant depending only on the degree
-(`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of_memLp`,
-`TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`).
-Hence the transported variation lies within `(A exp (-(c δ)) + B ε) ‖k‖₂` of the weak kernel of
-`L_X`, with `A` and `B` depending only on the degrees and the rate
-(`TauCeti.Vortex.exists_norm_sub_starProjection_mulVariation_le`).
+*The kernel at a nearby vortex.* Let $`X` be a smooth framed vortex within $`\varepsilon` of
+{forward_lean (ns := TauCeti.Vortex)}`mulField x y` at every point, such as a vortex with divisor
+$`D_1 + D_2` in a suitable gauge. Then $`L_X` differs from the operator of the product field by a
+zeroth-order term of size $`O(\varepsilon)`
+({name}`TauCeti.Vortex.eLpNorm_gaugeFixedOperator_le_add`), and $`L_X` is coercive modulo its weak
+kernel with a constant depending only on the degree
+({name}`TauCeti.Vortex.mul_norm_sub_starProjection_sq_le_integral_norm_sq_gaugeFixedOperator_of_memLp`,
+{name}`TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`).
+Hence the transported variation lies within $`(A \exp(-(c \delta)) + B \varepsilon) \|k\|_2` of the
+weak kernel of $`L_X`, with $`A` and $`B` depending only on the degrees and the rate
+({forward}`TauCeti.Vortex.exists_norm_sub_starProjection_mulVariation_le`).
 
 ## Main results
 
-* `TauCeti.Vortex.gaugeFixedOperator_mulField_mulVariation`: the gauge-fixed operator of the
-  product field on a transported variation.
-* `TauCeti.Vortex.exists_eLpNorm_one_sub_normSq_smul_le`: the defect of one cluster is
+* {forward}`TauCeti.Vortex.gaugeFixedOperator_mulField_mulVariation`: the gauge-fixed operator of
+  the product field on a transported variation.
+* {forward}`TauCeti.Vortex.exists_eLpNorm_one_sub_normSq_smul_le`: the defect of one cluster is
   exponentially small on the kernel of the other.
-* `TauCeti.Vortex.exists_norm_sub_starProjection_mulVariation_le`: the kernel of a cluster lies
-  near the kernel of every vortex close to the product field.
+* {forward}`TauCeti.Vortex.exists_norm_sub_starProjection_mulVariation_le`: the kernel of a cluster
+  lies near the kernel of every vortex close to the product field.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -89,9 +101,10 @@ open scoped ENNReal NNReal Topology ContDiff
 
 namespace TauCeti.Vortex
 
-/-- The variation of the product field `mulField x y` along a variation `k` of its first factor:
-it keeps the connection components of `k` and multiplies its section by the section `α_y` of
-`y` (`TauCeti.Vortex.sectionValue_mulVariation`, `TauCeti.Vortex.mulField_add_sub_mulField`). -/
+/-- The variation of the product field {forward_lean}`mulField x y` along a variation {lean}`k` of
+its first factor: it keeps the connection components of {lean}`k` and multiplies its section by the
+section $`\alpha_y` of {lean}`y` ({forward}`TauCeti.Vortex.sectionValue_mulVariation`,
+{forward}`TauCeti.Vortex.mulField_add_sub_mulField`). -/
 def mulVariation (k y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : EuclideanSpace ℝ (Fin 4) :=
   !₂[k z 0, k z 1, 2 * (k z 2 * y z 2 - k z 3 * y z 3), 2 * (k z 2 * y z 3 + k z 3 * y z 2)]
 
@@ -115,7 +128,8 @@ theorem mulVariation_apply_two (k y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : �
 theorem mulVariation_apply_three (k y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     mulVariation k y z 3 = 2 * (k z 2 * y z 3 + k z 3 * y z 2) := (rfl)
 
-/-- The section of `mulVariation k y` is the product of the sections of `k` and `y`. -/
+/-- The section of {lean}`mulVariation k y` is the product of the sections of {lean}`k` and
+{lean}`y`. -/
 @[simp]
 theorem sectionValue_mulVariation (k y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     sectionValue (mulVariation k y) z = sectionValue k z * sectionValue y z := by
@@ -126,8 +140,8 @@ theorem sectionValue_mulVariation (k y : ℂ → EuclideanSpace ℝ (Fin 4)) (z 
       add_zero, zero_add, sub_zero, sub_self] <;>
     ring
 
-/-- `mulVariation k y` is the change of the product field `mulField · y` when its first factor
-changes by `k`. -/
+/-- {lean}`mulVariation k y` is the change of the product field {lean}`(mulField · y)` when its
+first factor changes by {lean}`k`. -/
 theorem mulField_add_sub_mulField (x k y : ℂ → EuclideanSpace ℝ (Fin 4)) :
     mulField (x + k) y - mulField x y = mulVariation k y := by
   funext z
@@ -141,11 +155,11 @@ theorem mulField_add_sub_mulField (x k y : ℂ → EuclideanSpace ℝ (Fin 4)) :
       zero_add, sub_zero, sub_self] <;>
     ring
 
-/-- **The product field carries kernel elements of its first factor to the kernel, up to the
-defect of the second.** If the section of `y` satisfies the holomorphicity rows at `z`, the
-gauge-fixed operator of the product field `mulField x y` acts on the variation `mulVariation k y`
-as `L_x` acts on `k`, with its complex row multiplied by `α_y`, plus a zeroth-order term carrying
-the factor `|α_y|² - 1`. -/
+/-- *The product field carries kernel elements of its first factor to the kernel, up to the defect
+of the second.* If the section of {lean}`y` satisfies the holomorphicity rows at {lean}`z`, the
+gauge-fixed operator of the product field {lean}`mulField x y` acts on the variation
+{lean}`mulVariation k y` as $`L_x` acts on {lean}`k`, with its complex row multiplied by
+$`\alpha_y`, plus a zeroth-order term carrying the factor $`|\alpha_y|^2 - 1`. -/
 theorem gaugeFixedOperator_mulField_mulVariation {z : ℂ}
     (hk₂ : DifferentiableAt ℝ (fun w ↦ k w 2) z) (hk₃ : DifferentiableAt ℝ (fun w ↦ k w 3) z)
     (hy₂ : DifferentiableAt ℝ (fun w ↦ y w 2) z) (hy₃ : DifferentiableAt ℝ (fun w ↦ y w 3) z)
@@ -184,7 +198,7 @@ theorem gaugeFixedOperator_mulField_mulVariation {z : ℂ}
   · simp [linearizedEquation_apply_two, sectionValue_apply, d₂, d₃]
     linear_combination (2 * k z 2) * e₂ + (2 * k z 3) * e₁
 
-/-- The variation `mulVariation k y` is as regular as `k` and `y`. -/
+/-- The variation {lean}`mulVariation k y` is as regular as {lean}`k` and {lean}`y`. -/
 theorem contDiff_mulVariation {n : WithTop ℕ∞} (hk : ContDiff ℝ n k) (hy : ContDiff ℝ n y) :
     ContDiff ℝ n (mulVariation k y) := by
   have hc {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : ContDiff ℝ n u) (i : Fin 4) :
@@ -197,7 +211,7 @@ theorem contDiff_mulVariation {n : WithTop ℕ∞} (hk : ContDiff ℝ n k) (hy :
   · exact contDiff_const.mul (((hc hk 2).mul (hc hy 2)).sub ((hc hk 3).mul (hc hy 3)))
   · exact contDiff_const.mul (((hc hk 2).mul (hc hy 3)).add ((hc hk 3).mul (hc hy 2)))
 
-/-- `mulVariation k y` is additive in the variation `k`. -/
+/-- {lean}`mulVariation k y` is additive in the variation {lean}`k`. -/
 theorem mulVariation_add_left (k k' y : ℂ → EuclideanSpace ℝ (Fin 4)) :
     mulVariation (k + k') y = mulVariation k y + mulVariation k' y := by
   funext z
@@ -208,7 +222,7 @@ theorem mulVariation_add_left (k k' y : ℂ → EuclideanSpace ℝ (Fin 4)) :
       mulVariation_apply_three] <;>
     ring
 
-/-- `mulVariation k y` is homogeneous in the variation `k`. -/
+/-- {lean}`mulVariation k y` is homogeneous in the variation {lean}`k`. -/
 theorem mulVariation_smul_left (t : ℝ) (k y : ℂ → EuclideanSpace ℝ (Fin 4)) :
     mulVariation (t • k) y = t • mulVariation k y := by
   funext z
@@ -232,15 +246,16 @@ private theorem sq_add_sq_le_norm_sq (v : EuclideanSpace ℝ (Fin 4)) :
   simp only [EuclideanSpace.norm_sq_eq, Real.norm_eq_abs, sq_abs, Fin.sum_univ_four]
   nlinarith [sq_nonneg (v 0), sq_nonneg (v 1)]
 
-/-- The variation `k` scaled by the defect `1 - |α_y|²` of `y` is continuous for continuous `k`
-and `y`. -/
+/-- The variation {lean}`k` scaled by the defect $`1 - |\alpha_y|^2` of {lean}`y` is continuous for
+continuous {lean}`k` and {lean}`y`. -/
 private theorem continuous_one_sub_normSq_smul (hy : Continuous y) (hk : Continuous k) :
     Continuous fun z ↦ (1 - 4 * (y z 2 ^ 2 + y z 3 ^ 2)) • k z := by
   have hyi (i : Fin 4) : Continuous fun w ↦ y w i := (EuclideanSpace.proj i).continuous.comp hy
   exact (continuous_const.sub (continuous_const.mul (((hyi 2).pow 2).add ((hyi 3).pow 2)))).smul hk
 
-/-- Multiplying the section by `α_y` scales its squared norm by `|α_y|²`: the squared norm of
-`mulVariation k y` falls short of that of `k` by `(1 - |α_y|²) |δα|² / 4`. -/
+/-- Multiplying the section by $`\alpha_y` scales its squared norm by $`|\alpha_y|^2`: the squared
+norm of {lean}`mulVariation k y` falls short of that of {lean}`k` by
+$`(1 - |\alpha_y|^2) |\delta\alpha|^2 / 4`. -/
 theorem norm_sq_mulVariation (k y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     ‖mulVariation k y z‖ ^ 2 =
       ‖k z‖ ^ 2 - (1 - 4 * (y z 2 ^ 2 + y z 3 ^ 2)) * (k z 2 ^ 2 + k z 3 ^ 2) := by
@@ -249,15 +264,16 @@ theorem norm_sq_mulVariation (k y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ
     mulVariation_apply_three]
   ring
 
-/-- Where `|α_y| ≤ 1`, the variation `mulVariation k y` is no longer than `k`. -/
+/-- Where $`|\alpha_y| \le 1`, the variation {lean}`mulVariation k y` is no longer than {lean}`k`.
+-/
 theorem norm_mulVariation_le {z : ℂ} (hy : 4 * (y z 2 ^ 2 + y z 3 ^ 2) ≤ 1) :
     ‖mulVariation k y z‖ ≤ ‖k z‖ := by
   refine (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 ?_
   rw [norm_sq_mulVariation]
   nlinarith [sq_nonneg (k z 2), sq_nonneg (k z 3)]
 
-/-- Where `|α_y| ≤ 1`, the variation `mulVariation k y` falls short of the length of `k` by at most
-`(1 - |α_y|²) |k|`. -/
+/-- Where $`|\alpha_y| \le 1`, the variation {lean}`mulVariation k y` falls short of the length of
+{lean}`k` by at most $`(1 - |\alpha_y|^2) |k|`. -/
 theorem norm_le_norm_mulVariation_add {z : ℂ} (hy : 4 * (y z 2 ^ 2 + y z 3 ^ 2) ≤ 1) :
     ‖k z‖ ≤ ‖mulVariation k y z‖ + (1 - 4 * (y z 2 ^ 2 + y z 3 ^ 2)) * ‖k z‖ := by
   set t := 1 - 4 * (y z 2 ^ 2 + y z 3 ^ 2)
@@ -272,8 +288,8 @@ theorem norm_le_norm_mulVariation_add {z : ℂ} (hy : 4 * (y z 2 ^ 2 + y z 3 ^ 2
       mul_nonneg ht0 (sq_nonneg ‖k z‖)]
   linarith
 
-/-- Where `|α_y| ≤ 1`, the transported variation `mulVariation k y` of a continuous `Lᵖ` field `k`
-is in `Lᵖ`. -/
+/-- Where $`|\alpha_y| \le 1`, the transported variation {lean}`mulVariation k y` of a continuous
+$`L^p` field {lean}`k` is in $`L^p`. -/
 theorem memLp_mulVariation {p : ℝ≥0∞} (hk : Continuous k) (hkp : MemLp k p volume)
     (hy : Continuous y) (hy₁ : ∀ z, 4 * (y z 2 ^ 2 + y z 3 ^ 2) ≤ 1) :
     MemLp (mulVariation k y) p volume :=
@@ -281,10 +297,11 @@ theorem memLp_mulVariation {p : ℝ≥0∞} (hk : Continuous k) (hkp : MemLp k p
     (contDiff_zero.2 hy)).continuous.aestronglyMeasurable
     (.of_forall fun _ ↦ norm_mulVariation_le (hy₁ _))
 
-/-- **The defect of a transported kernel element.** Let `k` be a solution of `L_x k = 0` at `z`,
-where `|α_x| ≤ 1` and the section of `y` satisfies the holomorphicity rows. Then the gauge-fixed
-operator of the product field `mulField x y` sends `mulVariation k y` to a vector of length at most
-`|1 - |α_y|²| |k| / 2` at `z`. -/
+/-- *The defect of a transported kernel element.* Let {lean}`k` be a solution of $`L_x k = 0` at
+{lean}`z`, where $`|\alpha_x| \le 1` and the section of {lean}`y` satisfies the holomorphicity rows.
+Then the gauge-fixed operator of the product field {lean}`mulField x y` sends
+{lean}`mulVariation k y` to a vector of length at most $`|1 - |\alpha_y|^2| \, |k| / 2` at
+{lean}`z`. -/
 theorem norm_gaugeFixedOperator_mulField_mulVariation_le {z : ℂ}
     (hk₂ : DifferentiableAt ℝ (fun w ↦ k w 2) z) (hk₃ : DifferentiableAt ℝ (fun w ↦ k w 3) z)
     (hy₂ : DifferentiableAt ℝ (fun w ↦ y w 2) z) (hy₃ : DifferentiableAt ℝ (fun w ↦ y w 3) z)
@@ -314,19 +331,20 @@ end MulVariation
 
 /-! ### Separated clusters -/
 
-/-- **The defect of one cluster is exponentially small on the kernel of the other.** For degrees
-`m₁`, `m₂` and a rate `0 ≤ c < 1 / 2` there is `K` with the following property. Let `x` and `y` be
-smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero divisors `D₁` and
-`D₂`, with every zero of `D₁` at distance at least `δ` from every zero of `D₂`. Every `C²`
-square-integrable solution `k` of `L_x k = 0` satisfies
+/-- *The defect of one cluster is exponentially small on the kernel of the other.* For degrees
+{lean}`m₁`, {lean}`m₂` and a rate $`0 \le c < 1 / 2` there is $`K` with the following property. Let
+$`x` and $`y` be smooth plane vortices with the degree-{lean}`m₁` and degree-{lean}`m₂` end framings
+and zero divisors $`D_1` and $`D_2`, with every zero of $`D_1` at distance at least $`\delta` from
+every zero of $`D_2`. Every $`C^2` square-integrable solution $`k` of $`L_x k = 0` satisfies
 
-`‖(1 - |α_y|²) k‖₂ ≤ K exp (-(c δ)) ‖k‖₂`.
+$`\|(1 - |\alpha_y|^2) k\|_2 \le K \exp(-(c \delta)) \|k\|_2`.
 
 The constant depends only on the degrees and the rate, not on the vortices or on the positions of
-their zeros: `k` decays exponentially away from the zeros of `D₁`, uniformly over the moduli
-space (`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`),
-and `1 - |α_y|²` away from those of `D₂`
-(`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`). -/
+their zeros: $`k` decays exponentially away from the zeros of $`D_1`, uniformly over the moduli
+space
+({name}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`), and
+$`1 - |\alpha_y|^2` away from those of $`D_2`
+({name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`). -/
 theorem exists_eLpNorm_one_sub_normSq_smul_le (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ),
@@ -383,15 +401,16 @@ theorem exists_eLpNorm_one_sub_normSq_smul_le (m₁ m₂ : ℕ) {c : ℝ} (hc₀
         rw [ENNReal.ofReal_mul (by positivity), ← mul_assoc, mul_right_comm _ _ (K₁ : ℝ≥0∞),
           ENNReal.ofReal, ENNReal.coe_mul]
 
-/-- **The transport of a variation is almost isometric.** Where `|α_y| ≤ 1`, the variation
-`mulVariation k y` of the product field is no longer than `k`
-(`TauCeti.Vortex.norm_mulVariation_le`), and it falls short of `k` in `Lᵖ` by at most the `Lᵖ`
-norm of `(1 - |α_y|²) k`:
+/-- *The transport of a variation is almost isometric.* Where $`|\alpha_y| \le 1`, the variation
+{lean}`mulVariation k y` of the product field is no longer than {lean}`k`
+({name}`TauCeti.Vortex.norm_mulVariation_le`), and it falls short of {lean}`k` in $`L^p` by at most
+the $`L^p` norm of $`(1 - |\alpha_y|^2) k`:
 
-`‖k‖ₚ ≤ ‖mulVariation k y‖ₚ + ‖(1 - |α_y|²) k‖ₚ`.
+$`\|k\|_p \le \|\operatorname{mulVariation}(k, y)\|_p + \|(1 - |\alpha_y|^2) k\|_p`.
 
-For a kernel element of a cluster `x` separated from the zeros of `y`, the last term is
-exponentially small in the separation (`TauCeti.Vortex.exists_eLpNorm_one_sub_normSq_smul_le`). -/
+For a kernel element of a cluster $`x` separated from the zeros of {lean}`y`, the last term is
+exponentially small in the separation
+({name}`TauCeti.Vortex.exists_eLpNorm_one_sub_normSq_smul_le`). -/
 theorem eLpNorm_le_eLpNorm_mulVariation_add {p : ℝ≥0∞} (hp : 1 ≤ p)
     {k y : ℂ → EuclideanSpace ℝ (Fin 4)} (hk : Continuous k) (hyc : Continuous y)
     (hy : ∀ z, 4 * (y z 2 ^ 2 + y z 3 ^ 2) ≤ 1) :
@@ -414,14 +433,14 @@ theorem eLpNorm_le_eLpNorm_mulVariation_add {p : ℝ≥0∞} (hp : 1 ≤ p)
       simp only [f, g, eLpNorm_norm _ hV.aestronglyMeasurable,
         eLpNorm_norm _ hg.aestronglyMeasurable]
 
-/-- **The product field almost annihilates a transported kernel element.** Let `k` be a `C¹`
-solution of `L_x k = 0` at a continuous field `x` with `|α_x| ≤ 1`, and let `y`
-be a `C¹` field whose section satisfies the holomorphicity rows. Then
+/-- *The product field almost annihilates a transported kernel element.* Let {lean}`k` be a $`C^1`
+solution of $`L_x k = 0` at a continuous field {lean}`x` with $`|\alpha_x| \le 1`, and let {lean}`y`
+be a $`C^1` field whose section satisfies the holomorphicity rows. Then
 
-`‖L_{mulField x y} (mulVariation k y)‖ₚ ≤ ‖(1 - |α_y|²) k‖ₚ`.
+$`\|L_{\operatorname{mulField}(x, y)}(\operatorname{mulVariation}(k, y))\|_p \le \|(1 - |\alpha_y|^2) k\|_p`.
 
 For separated clusters the right side is exponentially small in the separation
-(`TauCeti.Vortex.exists_eLpNorm_one_sub_normSq_smul_le`). -/
+({name}`TauCeti.Vortex.exists_eLpNorm_one_sub_normSq_smul_le`). -/
 theorem eLpNorm_gaugeFixedOperator_mulField_mulVariation_le {p : ℝ≥0∞}
     {x y k : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : Continuous x)
     (hx₁ : ∀ z, 4 * (x z 2 ^ 2 + x z 3 ^ 2) ≤ 1) (hy : ContDiff ℝ 1 y)
@@ -441,17 +460,18 @@ theorem eLpNorm_gaugeFixedOperator_mulField_mulVariation_le {p : ℝ≥0∞}
   rw [norm_smul, Real.norm_eq_abs]
   linarith [mul_nonneg (abs_nonneg (1 - 4 * (y z 2 ^ 2 + y z 3 ^ 2))) (norm_nonneg (k z))]
 
-/-- **The kernel of a cluster lies near the kernel of every vortex close to the product field.**
-For degrees `m₁`, `m₂`, `m` and a rate `0 ≤ c < 1 / 2` there are constants `A` and `B` with the
-following property. Let `x` and `y` be smooth plane vortices with the degree-`m₁` and degree-`m₂`
-end framings and zero divisors `D₁` and `D₂`, every zero of `D₁` at distance at least `δ` from
-every zero of `D₂`, and let `X` be a smooth plane vortex with the degree-`m` end framing within `ε`
-of the product field `mulField x y` at every point. For every `C²` square-integrable solution `k`
-of `L_x k = 0`, the `L²` class `u` of `mulVariation k y` lies within
+/-- *The kernel of a cluster lies near the kernel of every vortex close to the product field.* For
+degrees {lean}`m₁`, {lean}`m₂`, {lean}`m` and a rate $`0 \le c < 1 / 2` there are constants $`A` and
+$`B` with the following property. Let $`x` and $`y` be smooth plane vortices with the
+degree-{lean}`m₁` and degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, every zero
+of $`D_1` at distance at least $`\delta` from every zero of $`D_2`, and let $`X` be a smooth plane
+vortex with the degree-{lean}`m` end framing within $`\varepsilon` of the product field
+{forward_lean}`mulField x y` at every point. For every $`C^2` square-integrable solution $`k` of
+$`L_x k = 0`, the $`L^2` class $`u` of {forward_lean}`mulVariation k y` lies within
 
-`(A exp (-(c δ)) + B ε) ‖k‖₂`
+$`(A \exp(-(c \delta)) + B \varepsilon) \|k\|_2`
 
-of the weak kernel of `L_X`. The constants depend only on the degrees and the rate. -/
+of the weak kernel of $`L_X`. The constants depend only on the degrees and the rate. -/
 theorem exists_norm_sub_starProjection_mulVariation_le (m₁ m₂ m : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ A B : ℝ, ∀ (x y X : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ D : Multiset ℂ),

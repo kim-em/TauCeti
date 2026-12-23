@@ -10,39 +10,44 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TauCeti.MeasureTheory.Covering.PackingNumber
 import TauCeti.Analysis.Calculus.PowerGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering numbers from monotonicity estimates at large parameter
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-measure `μ` is the defect energy `r |1 - |χ|²| / 4` of a solution, whose total mass is bounded
-independently of `r`, and `A` is the zero set of the component `α` of its spinor. Taubes's
-monotonicity estimate bounds the defect energy of a ball of radius `ρ` centred at a zero below by
-`c ρ ²` for `c₀ r^(-1/2) ≤ ρ ≤ ρ₀`, with constants independent of `r`. By the maximal disjoint
-half-ball argument (`TauCeti.coveringNumber_le_of_mul_pow_le_measure_closedBall`), the zero set is
-then covered by `N(σ) ≤ C σ⁻²` balls of radius `σ` centred at zeros, as soon as `σ ≤ 2 ρ₀` and
-`r ≥ (2 c₀ / σ) ²`.
+measure $`\mu` is the defect energy $`r \, |1 - |\chi|^2| / 4` of a solution, whose total mass is
+bounded independently of $`r`, and $`A` is the zero set of the component $`\alpha` of its spinor.
+Taubes's monotonicity estimate bounds the defect energy of a ball of radius $`\rho` centred at a
+zero below by $`c \rho^2` for $`c_0 r^{-1/2} \le \rho \le \rho_0`, with constants independent of
+$`r`. By the maximal disjoint half-ball argument
+({name}`TauCeti.coveringNumber_le_of_mul_pow_le_measure_closedBall`), the zero set is then covered
+by $`N(\sigma) \le C \sigma^{-2}` balls of radius $`\sigma` centred at zeros, as soon as
+$`\sigma \le 2 \rho_0` and $`r \ge (2 c_0 / \sigma)^2`.
 
 The quadratic lower bound itself comes from integrating Taubes's differential inequality
-`E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ r^(-1/2)) E'(σ) + K σ⁴` for the radial function
-`E(σ) = μ (closedBall x σ)`, starting from a lower bound `E(c₀ r^(-1/2)) ≥ c₁ / r` at the
-smallest scale (`TauCeti.mul_sq_le_of_le_mul_deriv_add`). Composing the two gives the covering
-bound with constants that depend only on the constants of the differential inequality.
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 r^{-1/2}) E'(\sigma) + K \sigma^4` for the
+radial function $`E(\sigma) = \mu(\operatorname{closedBall}(x, \sigma))`, starting from a lower
+bound $`E(c_0 r^{-1/2}) \ge c_1 / r` at the smallest scale
+({name}`TauCeti.mul_sq_le_of_le_mul_deriv_add`). Composing the two gives the covering bound with
+constants that depend only on the constants of the differential inequality.
 
 ## Main results
 
-* `TauCeti.coveringNumber_le_of_mul_sq_le_measure_closedBall_of_sq_le`: the quadratic
-  large-parameter covering bound, valid for `r ≥ (2 c₀ / σ) ²`.
-* `TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`: the quadratic lower
-  bound, with constants independent of `r`, from Taubes's differential inequality and the
+* {forward}`TauCeti.coveringNumber_le_of_mul_sq_le_measure_closedBall_of_sq_le`: the quadratic
+  large-parameter covering bound, valid for $`r \ge (2 c_0 / \sigma)^2`.
+* {forward}`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`: the quadratic lower
+  bound, with constants independent of $`r`, from Taubes's differential inequality and the
   smallest-scale lower bound.
-* `TauCeti.exists_forall_coveringNumber_le_of_ae_le`: the covering bound with the quadratic lower
-  bound supplied by Taubes's differential inequality and the smallest-scale lower bound at each
-  point of `A`.
+* {forward}`TauCeti.exists_forall_coveringNumber_le_of_ae_le`: the covering bound with the quadratic
+  lower bound supplied by Taubes's differential inequality and the smallest-scale lower bound at
+  each point of $`A`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -57,11 +62,12 @@ namespace TauCeti
 
 variable [MeasurableSpace X] [OpensMeasurableSpace X] {μ : Measure X} {A : Set X}
 
-/-- **Covering bound in the large-parameter form.** Suppose that for some `r` the measure
-satisfies `μ (closedBall x ρ) ≥ c ρ ^ 2` for every `x ∈ A` and every radius
-`c₀ / √r ≤ ρ ≤ ρ₀`, with `c > 0`. Then for every `σ > 0` with `σ ≤ 2 ρ₀`, as soon as
-`r ≥ (2 c₀ / σ) ^ 2`, the set `A` is covered by at most `4 μ (cthickening (σ / 2) A) / (c σ ^ 2)`
-closed balls of radius `σ` centred in `A`. The bound does not depend on `r`. -/
+/-- *Covering bound in the large-parameter form.* Suppose that for some {lean}`r` the measure
+satisfies $`\mu(\operatorname{closedBall}(x, \rho)) \ge c(\rho)^2` for every $`x \in A` and every
+radius $`c_0 / \sqrt{r} \le \rho \le \rho_0`, with $`c > 0`. Then for every $`\sigma > 0` with
+$`\sigma \le 2 \rho_0`, as soon as $`r \ge (2 c_0 / \sigma)^2`, the set {lean}`A` is covered by at
+most $`4 \mu (\operatorname{cthickening}(\sigma / 2, A)) / (c(\sigma)^2)` closed balls of radius
+{lean}`σ` centred in {lean}`A`. The bound does not depend on {lean}`r`. -/
 theorem coveringNumber_le_of_mul_sq_le_measure_closedBall_of_sq_le {c c₀ ρ₀ r : ℝ} {σ : ℝ≥0}
     (hc : 0 < c)
     (hA : ∀ x ∈ A, ∀ ρ, c₀ / √r ≤ ρ → ρ ≤ ρ₀ → ENNReal.ofReal (c * ρ ^ 2) ≤ μ (closedBall x ρ))
@@ -81,14 +87,16 @@ theorem coveringNumber_le_of_mul_sq_le_measure_closedBall_of_sq_le {c c₀ ρ₀
   norm_num
 
 omit [OpensMeasurableSpace X] in
-/-- **Quadratic lower bound from the monotonicity inequality.** Fix `C, C₁, K ≥ 0` and
-`c₀, c₁, σ₀ > 0`. There are constants `c > 0` and `ρ₀ > 0` with the following property. Let
-`r ≥ 1`, let `μ` be a measure and `x` a point such that the ball `closedBall x σ₀` has finite
-measure, the function `E(σ) = μ (closedBall x σ)` satisfies Taubes's differential inequality
-`E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ r^(-1/2)) E'(σ) + K σ⁴` at almost every
-`σ ∈ (c₀ r^(-1/2), σ₀)`, and `E(c₀ r^(-1/2)) ≥ c₁ / r`. Then `μ (closedBall x ρ) ≥ c ρ ^ 2` for
-every radius `c₀ r^(-1/2) ≤ ρ ≤ ρ₀`. The constants `c` and `ρ₀` depend neither on `r` nor on `μ`
-and `x`. -/
+/-- *Quadratic lower bound from the monotonicity inequality.* Fix $`C, C_1, K \ge 0` and
+$`c_0, c_1, \sigma_0 > 0`. There are constants $`c > 0` and $`\rho_0 > 0` with the following
+property. Let $`r \ge 1`, let $`\mu` be a measure and $`x` a point such that the ball
+$`\operatorname{closedBall}(x, \sigma_0)` has finite measure, the function
+$`E(\sigma) = \mu(\operatorname{closedBall}(x, \sigma))` satisfies Taubes's differential inequality
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 r^{-1/2}) E'(\sigma) + K \sigma^4` at almost
+every $`\sigma \in (c_0 r^{-1/2}, \sigma_0)`, and $`E(c_0 r^{-1/2}) \ge c_1 / r`. Then
+$`\mu(\operatorname{closedBall}(x, \rho)) \ge c(\rho)^2` for every radius
+$`c_0 r^{-1/2} \le \rho \le \rho_0`. The constants $`c` and $`\rho_0` depend neither on $`r` nor on
+$`\mu` and $`x`. -/
 theorem exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le {C C₁ K c₀ c₁ σ₀ : ℝ}
     (hC : 0 ≤ C) (hC₁ : 0 ≤ C₁) (hK : 0 ≤ K) (hc₀ : 0 < c₀) (hc₁ : 0 < c₁) (hσ₀ : 0 < σ₀) :
     ∃ c > 0, ∃ ρ₀ > 0, ∀ r, 1 ≤ r → ∀ (μ : Measure X) (x : X), μ (closedBall x σ₀) ≠ ∞ →
@@ -132,15 +140,17 @@ theorem exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le {C C₁ K c�
     hc₀ (inv_pos.2 hs) (inv_le_one_of_one_le₀ (Real.one_le_sqrt.2 hr)) (div_eq_mul_inv _ _).le
     (hch ▸ hρ) hρ1 hmono hc₁.le hfm hf' hKρ
 
-/-- **Covering the zero set from the monotonicity inequality.** Fix `C, C₁, K ≥ 0` and
-`c₀, c₁, σ₀ > 0`. There are constants `c > 0` and `ρ₀ > 0` with the following property. Let
-`r ≥ 1`, let `μ` be a measure and `A` a set, and suppose that for every `x ∈ A` the ball
-`closedBall x σ₀` has finite measure, the function `E(σ) = μ (closedBall x σ)` satisfies Taubes's
-differential inequality `E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ r^(-1/2)) E'(σ) + K σ⁴` at almost every
-`σ ∈ (c₀ r^(-1/2), σ₀)`, and `E(c₀ r^(-1/2)) ≥ c₁ / r`. Then for every `σ > 0` with `σ ≤ 2 ρ₀`,
-as soon as `r ≥ (2 c₀ / σ) ^ 2`, the set `A` is covered by at most
-`4 μ (cthickening (σ / 2) A) / (c σ ^ 2)` closed balls of radius `σ` centred in `A`. The
-constants `c` and `ρ₀` depend neither on `r` nor on `μ` and `A`. -/
+/-- *Covering the zero set from the monotonicity inequality.* Fix $`C, C_1, K \ge 0` and
+$`c_0, c_1, \sigma_0 > 0`. There are constants $`c > 0` and $`\rho_0 > 0` with the following
+property. Let $`r \ge 1`, let $`\mu` be a measure and $`A` a set, and suppose that for every
+$`x \in A` the ball $`\operatorname{closedBall}(x, \sigma_0)` has finite measure, the function
+$`E(\sigma) = \mu(\operatorname{closedBall}(x, \sigma))` satisfies Taubes's differential inequality
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 r^{-1/2}) E'(\sigma) + K \sigma^4` at almost
+every $`\sigma \in (c_0 r^{-1/2}, \sigma_0)`, and $`E(c_0 r^{-1/2}) \ge c_1 / r`. Then for every
+$`\sigma > 0` with $`\sigma \le 2 \rho_0`, as soon as $`r \ge (2 c_0 / \sigma)^2`, the set $`A` is
+covered by at most $`4 \mu (\operatorname{cthickening}(\sigma / 2, A)) / (c(\sigma)^2)` closed balls
+of radius $`\sigma` centred in $`A`. The constants $`c` and $`\rho_0` depend neither on $`r` nor on
+$`\mu` and $`A`. -/
 theorem exists_forall_coveringNumber_le_of_ae_le {C C₁ K c₀ c₁ σ₀ : ℝ} (hC : 0 ≤ C)
     (hC₁ : 0 ≤ C₁) (hK : 0 ≤ K) (hc₀ : 0 < c₀) (hc₁ : 0 < c₁) (hσ₀ : 0 < σ₀) :
     ∃ c > 0, ∃ ρ₀ > 0, ∀ r, 1 ≤ r → ∀ (μ : Measure X) (A : Set X),

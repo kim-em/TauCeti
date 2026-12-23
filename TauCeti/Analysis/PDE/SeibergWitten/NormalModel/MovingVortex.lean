@@ -13,136 +13,160 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.GaugeLaplacian
 import TauCeti.Analysis.PDE.Vortex.Kernel.Coboundary
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flat limiting equations along a moving family of plane vortices
 
 Near a pseudoholomorphic curve, Taubes's rescaled large-parameter Seiberg–Witten solutions are
-modelled on `V = ℂ_base × ℂ_normal` by plane vortices in the normal factor whose zero divisors move
-with the base point. A family `Φ : ℂ × ℂ → ℝ⁴` of plane fields over the base, `Φ (w, ·)` being the
-plane field over the base point `w`, is pulled back to the pair on `V` with connection
-`Φ₀ e² + Φ₁ e³` and spinor `α_Φ u₀`, evaluated at the base and normal coordinates
-`(w(y), z(y))` (`familyNormalModelConnection e Φ 0`, `familyNormalModelSpinor e u₀ Φ 0`). This
-file computes the flat limiting equations
+modelled on $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` by plane vortices
+in the normal factor whose zero divisors move with the base point. A family
+$`\Phi : \mathbb{C} \times \mathbb{C} \to \mathbb{R}^4` of plane fields over the base,
+$`\Phi (w, \cdot)` being the plane field over the base point $`w`, is pulled back to the pair on
+$`V` with connection $`\Phi_0 e^2 + \Phi_1 e^3` and spinor $`\alpha_{\Phi} u_0`, evaluated at the
+base and normal coordinates $`(w(y), z(y))`
+($`\operatorname{familyNormalModelConnection}(e, \Phi, 0)`,
+$`\operatorname{familyNormalModelSpinor}(e, u_0, \Phi, 0)`). This file computes the flat limiting
+equations
 
-`D_b ψ = 0`,  `F + ⋆F + q(ψ) / 2 = ω / 8`,  `F = -db`
+$`D_b \psi = 0`,  $`F + {\star F} + q(\psi) / 2 = \omega / 8`,  $`F = -db`
 
-(`TauCeti.SeibergWitten.flatDirac`, `TauCeti.SeibergWitten.flatCurvature`) on such a pair exactly.
+({name}`TauCeti.SeibergWitten.flatDirac`, {name}`TauCeti.SeibergWitten.flatCurvature`) on such a
+pair exactly.
 
-**The defect of a moving family.** At a point `y` over the base point `w₀ = w(y)`, let
-`x = Φ (w₀, ·)` be the slice of the family there. Then `Φ` is the base-independent family `x`
-plus a family that vanishes over `w₀`. Since the flat equations are quadratic with no further terms
-(`TauCeti.SeibergWitten.flatDirac_add_eq_add_flatDeformationDirac_add`,
-`TauCeti.SeibergWitten.flatCurvature_add`) and the quadratic remainders vanish where the spinor
-variation does, the equations at `y` are those of the base-independent pullback of `x`, plus the
-normal model rows of the variation at `x`. Of these rows only the base coupling of the paired row
-survives (`TauCeti.SeibergWitten.flatDeformationDirac_familyNormalModel`), so with
+*The defect of a moving family.* At a point $`y` over the base point $`w_0 = w(y)`, let
+$`x = \Phi (w_0, \cdot)` be the slice of the family there. Then $`\Phi` is the base-independent
+family $`x` plus a family that vanishes over $`w_0`. Since the flat equations are quadratic with no
+further terms ({name}`TauCeti.SeibergWitten.flatDirac_add_eq_add_flatDeformationDirac_add`,
+{name}`TauCeti.SeibergWitten.flatCurvature_add`) and the quadratic remainders vanish where the
+spinor variation does, the equations at $`y` are those of the base-independent pullback of $`x`,
+plus the normal model rows of the variation at $`x`. Of these rows only the base coupling of the
+paired row survives ({name}`TauCeti.SeibergWitten.flatDeformationDirac_familyNormalModel`), so with
 
-`P = pairedBaseCoupling (D_w Φ) = ∂_s Φ + J ∂_t Φ`  at `(w₀, z(y))`, `w = s + i t`,
+$`P = \operatorname{pairedBaseCoupling}(D_w(\Phi)) = \partial_s \Phi + J \partial_t \Phi` at
+$`(w_0, z(y))`, $`w = s + i t`,
 
-where `J` is the complex structure of variations (`TauCeti.Vortex.variationComplexStructure`):
+where $`J` is the complex structure of variations
+({name}`TauCeti.Vortex.variationComplexStructure`):
 
-* the Dirac operator is that of the frozen slice plus `2 (P₂ + i P₃) c(e₀) u₀`
-  (`flatDirac_familyNormalModel_eq_add`);
-* the curvature side pairs with `e₀ ∧ e₁` as that of the frozen slice, and with `e₀ ∧ e₂` and
-  `e₀ ∧ e₃` as that of the frozen slice minus `P₀` and `P₁`
-  (`inner_flatCurvature_familyNormalModel_zero_one` and its companions).
+* the Dirac operator is that of the frozen slice plus $`2 (P_2 + i P_3) c(e_0) u_0`
+  ({forward (full := TauCeti.SeibergWitten.flatDirac_familyNormalModel_eq_add)}`flatDirac_familyNormalModel_eq_add`);
+* the curvature side pairs with $`e_0 \land e_1` as that of the frozen slice, and with
+  $`e_0 \land e_2` and $`e_0 \land e_3` as that of the frozen slice minus $`P_0` and $`P_1`
+  ({forward (full := TauCeti.SeibergWitten.inner_flatCurvature_familyNormalModel_zero_one)}`inner_flatCurvature_familyNormalModel_zero_one`
+  and its companions).
 
-The base-independent pullback of a plane field solves the flat equations at `y` exactly when the
-field solves the normalized plane vortex equations at `z(y)`
-(`flatDirac_eq_zero_and_flatCurvature_eq_iff_equation_eq_zero`, the case `r = 1 / 2` of
-`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff`). More
-precisely, with `E` the defects of the normalized plane vortex equations of the field at `z(y)`
-(`TauCeti.Vortex.equation`), the flat Dirac operator of the pullback is `2 (E₁ + i E₂) c(e₂) u₀`
-and its flat curvature side is `(1 / 8 + E₀) ω` (`flatDirac_normalModel_eq`,
-`flatCurvature_normalModel_eq`). So if
-the slice `x` is a vortex at `z(y)`, the moving family solves the flat equations at `y` exactly
-when `P` vanishes
-(`flatDirac_eq_zero_and_flatCurvature_eq_iff_pairedBaseCoupling_eq_zero`): the whole defect of a
-moving family of plane vortices lies in the paired rows.
+The base-independent pullback of a plane field solves the flat equations at $`y` exactly when the
+field solves the normalized plane vortex equations at $`z(y)`
+({forward (full := TauCeti.SeibergWitten.flatDirac_eq_zero_and_flatCurvature_eq_iff_equation_eq_zero)}`flatDirac_eq_zero_and_flatCurvature_eq_iff_equation_eq_zero`,
+the case $`r = 1 / 2` of
+{name}`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff`).
+More precisely, with $`E` the defects of the normalized plane vortex equations of the field at
+$`z(y)` ({name}`TauCeti.Vortex.equation`), the flat Dirac operator of the pullback is
+$`2 (E_1 + i E_2) c(e_2) u_0` and its flat curvature side is $`(1 / 8 + E_0) \omega`
+({forward (full := TauCeti.SeibergWitten.flatDirac_normalModel_eq)}`flatDirac_normalModel_eq`,
+{forward (full := TauCeti.SeibergWitten.flatCurvature_normalModel_eq)}`flatCurvature_normalModel_eq`).
+So if the slice $`x` is a vortex at $`z(y)`, the moving family solves the flat equations at $`y`
+exactly when $`P` vanishes
+({forward (full := TauCeti.SeibergWitten.flatDirac_eq_zero_and_flatCurvature_eq_iff_pairedBaseCoupling_eq_zero)}`flatDirac_eq_zero_and_flatCurvature_eq_iff_pairedBaseCoupling_eq_zero`):
+the whole defect of a moving family of plane vortices lies in the paired rows.
 
-**A paired connection.** The same holds with a paired family `Η` added to the variation, as long as
-the section `α_Η` of `Η` vanishes at `(w₀, z(y))`: then the spinor of the variation still vanishes
-at `y`, so the flat equations still have no quadratic remainder there, and the rows of the variation
-are `P = L_x* Η (w₀, ·) + pairedBaseCoupling (D_w Φ)` and `N = normalBaseCoupling (D_w Η)`. The
-Dirac operator gains `2 (N₂ + i N₃) c(e₂) u₀`
-(`flatDirac_familyNormalModel_eq_add_of_sectionValue_eq_zero`), and the curvature side pairs with
-`e₀ ∧ e₁` as that of the frozen slice plus `N₁`
-(`inner_flatCurvature_familyNormalModel_zero_one_of_sectionValue_eq_zero` and its companions). So
-if the slice `x` is a vortex at `z(y)`, the pullback solves the flat equations at `y` exactly when
-`P` and `N₁, N₂, N₃` vanish
-(`flatDirac_eq_zero_and_flatCurvature_eq_iff_of_sectionValue_eq_zero`).
+*A paired connection.* The same holds with a paired family {forward_lean}`Η` added to the variation,
+as long as the section $`\alpha_H` of {forward_lean}`Η` vanishes at $`(w_0, z(y))`: then the spinor
+of the variation still vanishes at $`y`, so the flat equations still have no quadratic remainder
+there, and the rows of the variation are
+$`P = L_x^* H(w_0, \cdot) + \operatorname{pairedBaseCoupling}(D_w(\Phi))` and
+$`N = \operatorname{normalBaseCoupling}(D_w(H))`. The Dirac operator gains
+$`2 (N_2 + i N_3) c(e_2) u_0`
+({forward (full := TauCeti.SeibergWitten.flatDirac_familyNormalModel_eq_add_of_sectionValue_eq_zero)}`flatDirac_familyNormalModel_eq_add_of_sectionValue_eq_zero`),
+and the curvature side pairs with $`e_0 \land e_1` as that of the frozen slice plus $`N_1`
+({forward (full := TauCeti.SeibergWitten.inner_flatCurvature_familyNormalModel_zero_one_of_sectionValue_eq_zero)}`inner_flatCurvature_familyNormalModel_zero_one_of_sectionValue_eq_zero`
+and its companions). So if the slice $`x` is a vortex at $`z(y)`, the pullback solves the flat
+equations at $`y` exactly when $`P` and $`N_1, N_2, N_3` vanish
+({forward (full := TauCeti.SeibergWitten.flatDirac_eq_zero_and_flatCurvature_eq_iff_of_sectionValue_eq_zero)}`flatDirac_eq_zero_and_flatCurvature_eq_iff_of_sectionValue_eq_zero`).
 
-**The normalized vortex family.** For `m ≥ 1` let `y_c` be the normalized plane vortex with
-divisor coordinates `c ∈ ℂᵐ` (`TauCeti.Vortex.normalizedVortex`), and let `σ : ℂ → ℂᵐ` describe
-a moving divisor. For the family `Φ (w, z) = y_{σ w} (z)` the velocity of the vortices
-(`TauCeti.Vortex.fderiv_normalizedVortex_eq_add_gaugeDirection_gaugeVelocity`) is the kernel field
-of its divisor coordinates `E⁻¹ v` (`TauCeti.Vortex.normalizedVortexKernelEquiv`) plus the
-infinitesimal gauge transformation `d₀ u_c(v)` of its gauge velocity `u_c(v)`
-(`TauCeti.Vortex.gaugeVelocity`), the smooth phase decaying at infinity in Coulomb gauge, which is
-real-linear in `v`; and `J E⁻¹ v = E⁻¹ (i v)`. Hence, with `c = σ w`,
+*The normalized vortex family.* For $`m \ge 1` let $`y_c` be the normalized plane vortex with
+divisor coordinates $`c \in \mathbb{C}^m` ({name}`TauCeti.Vortex.normalizedVortex`), and let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` describe a moving divisor. For the family
+$`\Phi (w, z) = y_{\sigma w} (z)` the velocity of the vortices
+({name}`TauCeti.Vortex.fderiv_normalizedVortex_eq_add_gaugeDirection_gaugeVelocity`) is the kernel
+field of its divisor coordinates $`E^{-1} v` ({name}`TauCeti.Vortex.normalizedVortexKernelEquiv`)
+plus the infinitesimal gauge transformation $`d_0 u_c(v)` of its gauge velocity $`u_c(v)`
+({name}`TauCeti.Vortex.gaugeVelocity`), the smooth phase decaying at infinity in Coulomb gauge,
+which is real-linear in $`v`; and $`J E^{-1} v = E^{-1}(i v)`. Hence, with $`c = \sigma w`,
 
-`P = E⁻¹ (∂_s σ + i ∂_t σ) + d₀ u_c(∂_s σ) + J d₀ u_c(∂_t σ)`
+$`P = E^{-1}(\partial_s \sigma + i \partial_t \sigma) + d_0 u_c(\partial_s \sigma) + J d_0 u_c(\partial_t \sigma)`
 
-(`pairedBaseCoupling_fderiv_normalizedVortex_eq`). So, apart from an infinitesimal gauge
-transformation and the rotation by `J` of another, both determined linearly by `∂_s σ` and
-`∂_t σ`, the defect of the moving normalized vortices is
-the kernel field with divisor coordinates `∂_s σ + i ∂_t σ = 2 ∂bar σ`, the term behind Taubes's
-leading slow equation `∂bar σ = 0` for the divisor of a vortex along a curve. The frozen version,
-for kernel-valued variations of one vortex, is
-`TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_gaugeFixedKernelEquivCoeff_symm`.
+({forward (full := TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_normalizedVortex_eq)}`pairedBaseCoupling_fderiv_normalizedVortex_eq`).
+So, apart from an infinitesimal gauge transformation and the rotation by $`J` of another, both
+determined linearly by $`\partial_s \sigma` and $`\partial_t \sigma`, the defect of the moving
+normalized vortices is the kernel field with divisor coordinates
+$`\partial_s \sigma + i \partial_t \sigma = 2 \partial\operatorname{bar}(\sigma)`, the term behind
+Taubes's leading slow equation $`\partial\operatorname{bar}(\sigma) = 0` for the divisor of a vortex
+along a curve. The frozen version, for kernel-valued variations of one vortex, is
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.NormalModel.SlowFamily")}`TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_gaugeFixedKernelEquivCoeff_symm`.
 
-**The kernel component.** Infinitesimal gauge transformations and their rotations by `J` are
-`L²`-orthogonal to the kernel of `L_{y_{σ w}}`. The projection theorem
-`TauCeti.Vortex.starProjection_weakGaugeFixedKernel_toLp_add_gaugeDirection_add`
-therefore gives the weak kernel projection of `P` as `E⁻¹ (2 ∂bar σ)`
-(`starProjection_weakGaugeFixedKernel_pairedBaseCoupling_fderiv_normalizedVortex`).
+*The kernel component.* Infinitesimal gauge transformations and their rotations by $`J` are
+$`L^2`-orthogonal to the kernel of $`L_{y_{\sigma w}}`. The projection theorem
+{name}`TauCeti.Vortex.starProjection_weakGaugeFixedKernel_toLp_add_gaugeDirection_add` therefore
+gives the weak kernel projection of $`P` as $`E^{-1}(2 \partial\operatorname{bar}(\sigma))`
+({forward (full := TauCeti.SeibergWitten.starProjection_weakGaugeFixedKernel_pairedBaseCoupling_fderiv_normalizedVortex)}`starProjection_weakGaugeFixedKernel_pairedBaseCoupling_fderiv_normalizedVortex`).
 This is also the projection onto the image of the classical kernel
-(`starProjection_pairedBaseCoupling_fderiv_normalizedVortex`), since the two subspaces coincide.
-Pairing `P` with any kernel field gives the same integral as pairing `E⁻¹ (2 ∂bar σ)`
-with that field (`integral_inner_pairedBaseCoupling_fderiv_normalizedVortex`). Thus `P`
-is orthogonal to the kernel exactly when `∂bar σ = 0`
-(`forall_integral_inner_pairedBaseCoupling_fderiv_normalizedVortex_eq_zero_iff`).
+({forward (full := TauCeti.SeibergWitten.starProjection_pairedBaseCoupling_fderiv_normalizedVortex)}`starProjection_pairedBaseCoupling_fderiv_normalizedVortex`),
+since the two subspaces coincide. Pairing $`P` with any kernel field gives the same integral as
+pairing $`E^{-1}(2 \partial\operatorname{bar}(\sigma))` with that field
+({forward (full := TauCeti.SeibergWitten.integral_inner_pairedBaseCoupling_fderiv_normalizedVortex)}`integral_inner_pairedBaseCoupling_fderiv_normalizedVortex`).
+Thus $`P` is orthogonal to the kernel exactly when $`\partial\operatorname{bar}(\sigma) = 0`
+({forward (full := TauCeti.SeibergWitten.forall_integral_inner_pairedBaseCoupling_fderiv_normalizedVortex_eq_zero_iff)}`forall_integral_inner_pairedBaseCoupling_fderiv_normalizedVortex_eq_zero_iff`).
 In divisor coordinates, read by the orthogonal left inverse of the kernel frame
-(`TauCeti.Vortex.normalizedVortexKernelFrame`), the defect is `∂_s σ + i ∂_t σ` itself
-(`orthogonalLeftInverse_normalizedVortexKernelFrame_pairedBaseCoupling_fderiv_normalizedVortex`).
+({name}`TauCeti.Vortex.normalizedVortexKernelFrame`), the defect is
+$`\partial_s \sigma + i \partial_t \sigma` itself
+({forward (full := TauCeti.SeibergWitten.orthogonalLeftInverse_normalizedVortexKernelFrame_pairedBaseCoupling_fderiv_normalizedVortex)}`orthogonalLeftInverse_normalizedVortexKernelFrame_pairedBaseCoupling_fderiv_normalizedVortex`).
 
-**The gauge-velocity correction.** The gauge part of the defect is removed by a paired connection
-along the base. On the connection components, `L_x*` acts as the formal adjoint `d₀` of the
-gauge-fixing row `d₀*`, so for the paired family
+*The gauge-velocity correction.* The gauge part of the defect is removed by a paired connection
+along the base. On the connection components, $`L_x^*` acts as the formal adjoint $`d_0` of the
+gauge-fixing row $`d_0^*`, so for the paired family
 
-`Η (w, z) = (-u_{σ w}(∂_s σ)(z), u_{σ w}(∂_t σ)(z), 0, 0)`,
+$`H(w, z) = (-u_{\sigma w}(\partial_s \sigma)(z), u_{\sigma w}(\partial_t \sigma)(z), 0, 0)`,
 
-the connection `-(u(∂_s σ) e⁰ + u(∂_t σ) e¹)` along the base with no section
-(`gaugeVelocityCorrection`), `L_x* Η (w, ·) = -(d₀ u(∂_s σ) + J d₀ u(∂_t σ))`
-(`gaugeFixedAdjoint_gaugeVelocityCorrection`). Since the gauge velocity is jointly smooth in the
-divisor, the direction and the point, the correction of a `C^(n+1)` divisor is `Cⁿ` in `(w, z)`
-(`contDiff_gaugeVelocityCorrection`). Hence the paired row of the variation with this
-paired family is exactly the kernel field `E⁻¹ (2 ∂bar σ)`
-(`gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling`): `Η` solves the leading fast
-equation `L_x* Η = -(1 - Π) P`, `Π` the `L²` projection onto the kernel of `L_x`. The same holds
-at `z` for a paired family agreeing with the correction near `z`
-(`gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCorrection`). Along the
-moving normalized vortices with a paired family `Η` whose slice over `w(y)` agrees with the
-correction near `z(y)`, the flat
-Dirac operator at `y` is `2 (K₂ + i K₃) c(e₀) u₀ + 2 (N₂ + i N₃) c(e₂) u₀` and the curvature side
-minus `ω / 8` pairs with `e₀ ∧ e₁`, `e₀ ∧ e₂`, `e₀ ∧ e₃` to `N₁`, `-K₀`, `-K₁`, where
-`K = E⁻¹ (2 ∂bar σ)` at `z(y)` and `N = normalBaseCoupling (D_w Η)`
-(`flatDirac_familyNormalModel_normalizedVortex_eq`,
-`inner_flatCurvature_familyNormalModel_normalizedVortex_sub_kahlerForm_zero_one` and its
-companions). So the corrected family solves the flat equations at `y` exactly when `K` and
-`N₁, N₂, N₃` vanish there
-(`flatDirac_eq_zero_and_flatCurvature_eq_iff_of_eventuallyEq_gaugeVelocityCorrection`). When
-`∂bar σ = 0` at `w(y)` only `N` remains
-(`flatDirac_eq_zero_and_flatCurvature_eq_iff_of_dbar_eq_zero`): it involves the base derivative of
-the correction, which is of second order in the derivatives of `σ`, while the gauge part of the
-uncorrected defect is of first order. The statements only ask that `Η` be differentiable at the
-point and agree with the correction over `w(y)` near `z(y)`, so they apply to versions of the
-correction cut off in the normal direction as well.
+the connection $`-(u(\partial_s \sigma) e^0 + u(\partial_t \sigma) e^1)` along the base with no
+section
+({forward (full := TauCeti.SeibergWitten.gaugeVelocityCorrection)}`gaugeVelocityCorrection`),
+$`L_x^* H(w, \cdot) = -(d_0 u(\partial_s \sigma) + J d_0 u(\partial_t \sigma))`
+({forward (full := TauCeti.SeibergWitten.gaugeFixedAdjoint_gaugeVelocityCorrection)}`gaugeFixedAdjoint_gaugeVelocityCorrection`).
+Since the gauge velocity is jointly smooth in the divisor, the direction and the point, the
+correction of a $`C^{n+1}` divisor is $`C^n` in $`(w, z)`
+({forward (full := TauCeti.SeibergWitten.contDiff_gaugeVelocityCorrection)}`contDiff_gaugeVelocityCorrection`).
+Hence the paired row of the variation with this paired family is exactly the kernel field
+$`E^{-1}(2 \partial\operatorname{bar}(\sigma))`
+({forward (full := TauCeti.SeibergWitten.gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling)}`gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling`):
+{forward_lean}`Η` solves the leading fast equation $`L_x^* H = -(1 - \Pi) P`, $`\Pi` the $`L^2`
+projection onto the kernel of $`L_x`. The same holds at $`z` for a paired family agreeing with the
+correction near $`z`
+({forward (full := TauCeti.SeibergWitten.gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCorrection)}`gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCorrection`).
+Along the moving normalized vortices with a paired family {forward_lean}`Η` whose slice over $`w(y)`
+agrees with the correction near $`z(y)`, the flat Dirac operator at $`y` is
+$`2 (K_2 + i K_3) c(e_0) u_0 + 2 (N_2 + i N_3) c(e_2) u_0` and the curvature side minus
+$`\omega / 8` pairs with $`e_0 \land e_1`, $`e_0 \land e_2`, $`e_0 \land e_3` to $`N_1`, $`-K_0`,
+$`-K_1`, where $`K = E^{-1}(2 \partial\operatorname{bar}(\sigma))` at $`z(y)` and
+$`N = \operatorname{normalBaseCoupling}(D_w(H))`
+({forward (full := TauCeti.SeibergWitten.flatDirac_familyNormalModel_normalizedVortex_eq)}`flatDirac_familyNormalModel_normalizedVortex_eq`,
+{forward (full := TauCeti.SeibergWitten.inner_flatCurvature_familyNormalModel_normalizedVortex_sub_kahlerForm_zero_one)}`inner_flatCurvature_familyNormalModel_normalizedVortex_sub_kahlerForm_zero_one`
+and its companions). So the corrected family solves the flat equations at $`y` exactly when $`K` and
+$`N_1, N_2, N_3` vanish there
+({forward (full := TauCeti.SeibergWitten.flatDirac_eq_zero_and_flatCurvature_eq_iff_of_eventuallyEq_gaugeVelocityCorrection)}`flatDirac_eq_zero_and_flatCurvature_eq_iff_of_eventuallyEq_gaugeVelocityCorrection`).
+When $`\partial\operatorname{bar}(\sigma) = 0` at $`w(y)` only $`N` remains
+({forward (full := TauCeti.SeibergWitten.flatDirac_eq_zero_and_flatCurvature_eq_iff_of_dbar_eq_zero)}`flatDirac_eq_zero_and_flatCurvature_eq_iff_of_dbar_eq_zero`):
+it involves the base derivative of the correction, which is of second order in the derivatives of
+$`\sigma`, while the gauge part of the uncorrected defect is of first order. The statements only ask
+that {forward_lean}`Η` be differentiable at the point and agree with the correction over $`w(y)`
+near $`z(y)`, so they apply to versions of the correction cut off in the normal direction as well.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -206,8 +230,8 @@ private theorem fderiv_sub_comp_snd (w₀ z₀ : ℂ) :
   simp only [Pi.sub_apply, Function.comp_apply]
   exact fderiv_sub_const _
 
-/-- Over the base point `w₀`, the normal row of the normal model at the slice `Φ (w₀, ·)`, on the
-family minus that slice, is the base coupling of the paired family. -/
+/-- Over the base point {lean}`w₀`, the normal row of the normal model at the slice
+$`\Phi (w_0, \cdot)`, on the family minus that slice, is the base coupling of the paired family. -/
 private theorem normalRow_sub_comp_snd (w₀ z₀ : ℂ) :
     Vortex.gaugeFixedOperator (fun z ↦ Φ (w₀, z))
         (fun z ↦ (Φ - (fun z ↦ Φ (w₀, z)) ∘ Prod.snd : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (w₀, z))
@@ -227,8 +251,8 @@ private theorem familyNormalModelSpinor_eq_add (u₀ : positiveHalfSpinors o ρ)
   rw [← familyNormalModelSpinor_comp_snd, ← familyNormalModelSpinor_add, Pi.zero_comp, zero_add,
     add_sub_cancel]
 
-/-- The spinor of the family minus its slice over the base point of `y`, with a paired family
-whose section vanishes at the coordinates of `y`, vanishes at `y`. -/
+/-- The spinor of the family minus its slice over the base point of {lean}`y`, with a paired family
+whose section vanishes at the coordinates of {lean}`y`, vanishes at {lean}`y`. -/
 private theorem familyNormalModelSpinor_sub_comp_snd_apply (u₀ : positiveHalfSpinors o ρ)
     (hα : Vortex.sectionValue (fun z ↦ Η (baseCoord e y, z)) (normalCoord e y) = 0) :
     familyNormalModelSpinor e u₀ (Φ - (fun z ↦ Φ (baseCoord e y, z)) ∘ Prod.snd) Η y = 0 := by
@@ -249,10 +273,11 @@ variable [FiniteDimensional ℂ W] (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2
 /-! ### The frozen slice -/
 
 include hQ h₀ h₂ hu₀ in
-/-- **The Dirac operator of a pulled-back plane field.** Let `x` be a plane field, differentiable
-at the normal coordinate `z(y)` of `y`. The flat Dirac operator of its base-independent pullback,
-with connection `x₀ e² + x₁ e³` and spinor `α_x u₀`, is `2 (E₁ + i E₂) c(e₂) u₀` at `y`, where
-`E₁`, `E₂` are the complex-equation defects of `x` at `z(y)`: twice `∂bar_a α` on `e₂`. -/
+/-- *The Dirac operator of a pulled-back plane field.* Let {lean}`x` be a plane field,
+differentiable at the normal coordinate $`z(y)` of {lean}`y`. The flat Dirac operator of its
+base-independent pullback, with connection $`x_0 e^2 + x_1 e^3` and spinor $`\alpha_x u_0`, is
+$`2 (E_1 + i E_2) c(e_2) u_0` at {lean}`y`, where $`E_1`, $`E_2` are the complex-equation defects of
+{lean}`x` at $`z(y)`: twice $`\partial\operatorname{bar}_a(\alpha)` on $`e_2`. -/
 theorem flatDirac_normalModel_eq {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : DifferentiableAt ℝ x (normalCoord e y)) :
     flatDirac ρ (normalModelConnection e x 0) (fun y' ↦ (normalModelSpinor e u₀ x 0 y' : W)) y =
@@ -281,11 +306,12 @@ theorem flatDirac_normalModel_eq {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     zero_smul, zero_add]
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The flat curvature side of a pulled-back plane field.** Let `x` be a plane field,
-differentiable at the normal coordinate `z(y)` of `y`. The curvature side `F + ⋆F + q(ψ) / 2` of
-the flat limiting equations on its base-independent pullback is `(1 / 8 + E₀) ω` at `y`, where `E₀`
-is the curvature defect of `x` at `z(y)`: the curvature `F = -(*iF_a) e₂ ∧ e₃` satisfies
-`F + ⋆F = -(*iF_a) ω`, and `q(α u₀) = (|α|² / 4) ω`. -/
+/-- *The flat curvature side of a pulled-back plane field.* Let {lean}`x` be a plane field,
+differentiable at the normal coordinate $`z(y)` of {lean}`y`. The curvature side
+$`F + {\star F} + q(\psi) / 2` of the flat limiting equations on its base-independent pullback is
+$`(1 / 8 + E_0) \omega` at {lean}`y`, where $`E_0` is the curvature defect of {lean}`x` at $`z(y)`:
+the curvature $`F = -({*i F_a}) e_2 \land e_3` satisfies $`F + {\star F} = -({*i F_a}) \omega`, and
+$`q(\alpha u_0) = (|\alpha|^2 / 4) \omega`. -/
 theorem flatCurvature_normalModel_eq (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (hu₀₁ : ‖u₀‖ = 1) {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : DifferentiableAt ℝ x (normalCoord e y)) :
@@ -305,13 +331,15 @@ theorem flatCurvature_normalModel_eq (hW : finrank ℂ (positiveHalfSpinors o ρ
   module
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The base-independent pullback of a plane field solves the flat equations exactly where it is
-a vortex.** Let `x` be a plane field, differentiable at the normal coordinate `z(y)` of `y`. Its
-base-independent pullback, with connection `x₀ e² + x₁ e³` and spinor `α_x u₀`, solves the flat
-limiting equations `D_b ψ = 0`, `F + ⋆F + q(ψ) / 2 = ω / 8` at `y` exactly when `x` solves the
-normalized plane vortex equations `∂bar_a α = 0`, `*iF_a = (1 - |α|²) / 8` at `z(y)`. This is
-`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff` at
-`r = 1 / 2`, in terms of `flatDirac` and `flatCurvature`. -/
+/-- *The base-independent pullback of a plane field solves the flat equations exactly where it is a
+vortex.* Let {lean}`x` be a plane field, differentiable at the normal coordinate $`z(y)` of
+{lean}`y`. Its base-independent pullback, with connection $`x_0 e^2 + x_1 e^3` and spinor
+$`\alpha_x u_0`, solves the flat limiting equations $`D_b \psi = 0`,
+$`F + {\star F} + q(\psi) / 2 = \omega / 8` at {lean}`y` exactly when {lean}`x` solves the
+normalized plane vortex equations $`\partial\operatorname{bar}_a(\alpha) = 0`,
+$`{*i F_a} = (1 - |\alpha|^2) / 8` at $`z(y)`. This is
+{name}`TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff` at
+$`r = 1 / 2`, in terms of {name}`flatDirac` and {name}`flatCurvature`. -/
 theorem flatDirac_eq_zero_and_flatCurvature_eq_iff_equation_eq_zero
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : DifferentiableAt ℝ x (normalCoord e y)) :
@@ -345,15 +373,15 @@ theorem flatDirac_eq_zero_and_flatCurvature_eq_iff_equation_eq_zero
 /-! ### The Dirac defect -/
 
 include hQ h₀ h₂ hu₀ in
-/-- **The Dirac operator along a moving family with a paired connection.** Let `Φ` be a family of
-plane fields over the base and `Η` a paired family, both differentiable at the coordinates
-`(w(y), z(y))` of `y`, the section `α_Η` of `Η` vanishing there, and let `x = Φ (w(y), ·)` be the
-slice of `Φ` over the base point of `y`. The flat Dirac operator of the pullback of `(Φ, Η)` at `y`
-is that of the base-independent pullback of `x`, plus
-`2 (P₂ + i P₃) c(e₀) u₀ + 2 (N₂ + i N₃) c(e₂) u₀`,
-where, at `(w(y), z(y))`, `P = L_x* Η (w(y), ·) + pairedBaseCoupling (D_w Φ)` is the paired row and
-`N = normalBaseCoupling (D_w Η)` the normal row of the variation. Since the spinor of the variation
-vanishes at `y`, the flat equations have no quadratic remainder there. -/
+/-- *The Dirac operator along a moving family with a paired connection.* Let {lean}`Φ` be a family
+of plane fields over the base and {lean}`Η` a paired family, both differentiable at the coordinates
+$`(w(y), z(y))` of {lean}`y`, the section $`\alpha_H` of {lean}`Η` vanishing there, and let
+$`x = \Phi (w(y), \cdot)` be the slice of {lean}`Φ` over the base point of {lean}`y`. The flat Dirac
+operator of the pullback of {lean}`(Φ, Η)` at {lean}`y` is that of the base-independent pullback of
+$`x`, plus $`2 (P_2 + i P_3) c(e_0) u_0 + 2 (N_2 + i N_3) c(e_2) u_0`, where, at $`(w(y), z(y))`,
+$`P = L_x^* H(w(y), \cdot) + \operatorname{pairedBaseCoupling}(D_w(\Phi))` is the paired row and
+$`N = \operatorname{normalBaseCoupling}(D_w(H))` the normal row of the variation. Since the spinor
+of the variation vanishes at {lean}`y`, the flat equations have no quadratic remainder there. -/
 theorem flatDirac_familyNormalModel_eq_add_of_sectionValue_eq_zero
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y))
@@ -387,12 +415,12 @@ theorem flatDirac_familyNormalModel_eq_add_of_sectionValue_eq_zero
   simp [flatDirac_eq_sum ρ e, covariantDeriv_apply, add_assoc]
 
 include hQ h₀ h₂ hu₀ in
-/-- **The Dirac operator along a moving family.** Let `Φ` be a family of plane fields over the
-base, differentiable at the coordinates `(w(y), z(y))` of `y`, and `x = Φ (w(y), ·)` its slice over
-the base point of `y`. The flat Dirac operator of the pullback of `Φ` at `y` is that of the
-base-independent pullback of `x`, plus `2 (P₂ + i P₃) c(e₀) u₀`, where
-`P = pairedBaseCoupling (D_w Φ) = ∂_s Φ + J ∂_t Φ` is the base coupling of the paired row at
-`(w(y), z(y))`. -/
+/-- *The Dirac operator along a moving family.* Let {lean}`Φ` be a family of plane fields over the
+base, differentiable at the coordinates $`(w(y), z(y))` of {lean}`y`, and $`x = \Phi (w(y), \cdot)`
+its slice over the base point of {lean}`y`. The flat Dirac operator of the pullback of {lean}`Φ` at
+{lean}`y` is that of the base-independent pullback of $`x`, plus $`2 (P_2 + i P_3) c(e_0) u_0`,
+where $`P = \operatorname{pairedBaseCoupling}(D_w(\Phi)) = \partial_s \Phi + J \partial_t \Phi` is
+the base coupling of the paired row at $`(w(y), z(y))`. -/
 theorem flatDirac_familyNormalModel_eq_add
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y)) :
     flatDirac ρ (familyNormalModelConnection e Φ 0)
@@ -408,9 +436,9 @@ theorem flatDirac_familyNormalModel_eq_add
 
 /-! ### The curvature defect -/
 
-/-- The flat curvature side on a family is that of the base-independent pullback of its slice
-over the base point of `y`, plus the curvature row of the family minus that slice, when the section
-of the paired family vanishes at the coordinates of `y`. -/
+/-- The flat curvature side on a family is that of the base-independent pullback of its slice over
+the base point of {lean}`y`, plus the curvature row of the family minus that slice, when the section
+of the paired family vanishes at the coordinates of {lean}`y`. -/
 private theorem flatCurvature_familyNormalModel_eq_add
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y))
@@ -434,12 +462,13 @@ private theorem flatCurvature_familyNormalModel_eq_add
 
 include hQ hkl he h₀ h₂ hρ hu₀
 
-/-- **The flat curvature along a moving family with a paired connection, along `e₀ ∧ e₁`.** For a
-family `Φ` of plane fields and a paired family `Η`, both differentiable at the coordinates of `y`,
-the section `α_Η` of `Η` vanishing there, the curvature side of the flat limiting equations on the
-pullback of `(Φ, Η)` pairs with `e₀ ∧ e₁` at `y` as that on the base-independent pullback of the
-slice `Φ (w(y), ·)`, plus the component `N₁ = ∂_s Η₁ + ∂_t Η₀` of the base coupling
-`N = normalBaseCoupling (D_w Η)`. -/
+/-- *The flat curvature along a moving family with a paired connection, along $`e_0 \land e_1`.* For
+a family {lean}`Φ` of plane fields and a paired family {lean}`Η`, both differentiable at the
+coordinates of {lean}`y`, the section $`\alpha_H` of {lean}`Η` vanishing there, the curvature side
+of the flat limiting equations on the pullback of {lean}`(Φ, Η)` pairs with $`e_0 \land e_1` at
+{lean}`y` as that on the base-independent pullback of the slice $`\Phi (w(y), \cdot)`, plus the
+component $`N_1 = \partial_s H_1 + \partial_t H_0` of the base coupling
+$`N = \operatorname{normalBaseCoupling}(D_w(H))`. -/
 theorem inner_flatCurvature_familyNormalModel_zero_one_of_sectionValue_eq_zero (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y))
@@ -454,12 +483,13 @@ theorem inner_flatCurvature_familyNormalModel_zero_one_of_sectionValue_eq_zero (
       (differentiableAt_sub_comp_snd hΦ) hΗ,
     normalRow_sub_comp_snd]
 
-/-- **The flat curvature along a moving family with a paired connection, along `e₀ ∧ e₂`.** For a
-family `Φ` of plane fields and a paired family `Η`, both differentiable at the coordinates of `y`,
-the section `α_Η` of `Η` vanishing there, the curvature side of the flat limiting equations on the
-pullback of `(Φ, Η)` pairs with `e₀ ∧ e₂` at `y` as that on the base-independent pullback of the
-slice `x = Φ (w(y), ·)`, minus the component `P₀` of the paired row
-`P = L_x* Η (w(y), ·) + pairedBaseCoupling (D_w Φ)`. -/
+/-- *The flat curvature along a moving family with a paired connection, along $`e_0 \land e_2`.* For
+a family {lean}`Φ` of plane fields and a paired family {lean}`Η`, both differentiable at the
+coordinates of {lean}`y`, the section $`\alpha_H` of {lean}`Η` vanishing there, the curvature side
+of the flat limiting equations on the pullback of {lean}`(Φ, Η)` pairs with $`e_0 \land e_2` at
+{lean}`y` as that on the base-independent pullback of the slice $`x = \Phi (w(y), \cdot)`, minus the
+component $`P_0` of the paired row
+$`P = L_x^* H(w(y), \cdot) + \operatorname{pairedBaseCoupling}(D_w(\Phi))`. -/
 theorem inner_flatCurvature_familyNormalModel_zero_two_of_sectionValue_eq_zero (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y))
@@ -476,12 +506,13 @@ theorem inner_flatCurvature_familyNormalModel_zero_two_of_sectionValue_eq_zero (
       (differentiableAt_sub_comp_snd hΦ) hΗ,
     fderiv_sub_comp_snd, sub_eq_add_neg]
 
-/-- **The flat curvature along a moving family with a paired connection, along `e₀ ∧ e₃`.** For a
-family `Φ` of plane fields and a paired family `Η`, both differentiable at the coordinates of `y`,
-the section `α_Η` of `Η` vanishing there, the curvature side of the flat limiting equations on the
-pullback of `(Φ, Η)` pairs with `e₀ ∧ e₃` at `y` as that on the base-independent pullback of the
-slice `x = Φ (w(y), ·)`, minus the component `P₁` of the paired row
-`P = L_x* Η (w(y), ·) + pairedBaseCoupling (D_w Φ)`. -/
+/-- *The flat curvature along a moving family with a paired connection, along $`e_0 \land e_3`.* For
+a family {lean}`Φ` of plane fields and a paired family {lean}`Η`, both differentiable at the
+coordinates of {lean}`y`, the section $`\alpha_H` of {lean}`Η` vanishing there, the curvature side
+of the flat limiting equations on the pullback of {lean}`(Φ, Η)` pairs with $`e_0 \land e_3` at
+{lean}`y` as that on the base-independent pullback of the slice $`x = \Phi (w(y), \cdot)`, minus the
+component $`P_1` of the paired row
+$`P = L_x^* H(w(y), \cdot) + \operatorname{pairedBaseCoupling}(D_w(\Phi))`. -/
 theorem inner_flatCurvature_familyNormalModel_zero_three_of_sectionValue_eq_zero (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y))
@@ -498,10 +529,10 @@ theorem inner_flatCurvature_familyNormalModel_zero_three_of_sectionValue_eq_zero
       (differentiableAt_sub_comp_snd hΦ) hΗ,
     fderiv_sub_comp_snd, sub_eq_add_neg]
 
-/-- **The flat curvature along a moving family, along `e₀ ∧ e₁`.** For a family `Φ` of plane fields
-differentiable at the coordinates of `y`, the curvature side of the flat limiting equations on
-its pullback pairs with `e₀ ∧ e₁` at `y` as that on the base-independent pullback of its slice
-`Φ (w(y), ·)`. -/
+/-- *The flat curvature along a moving family, along $`e_0 \land e_1`.* For a family {lean}`Φ` of
+plane fields differentiable at the coordinates of {lean}`y`, the curvature side of the flat limiting
+equations on its pullback pairs with $`e_0 \land e_1` at {lean}`y` as that on the base-independent
+pullback of its slice $`\Phi (w(y), \cdot)`. -/
 theorem inner_flatCurvature_familyNormalModel_zero_one (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y)) :
     ⟪flatCurvature o ρ hkl (familyNormalModelConnection e Φ 0)
@@ -512,11 +543,12 @@ theorem inner_flatCurvature_familyNormalModel_zero_one (hu₀₁ : ‖u₀‖ = 
     hu₀ hu₀₁ hΦ (differentiableAt_zero _) (Vortex.sectionValue_zero _)]
   simp
 
-/-- **The flat curvature along a moving family, along `e₀ ∧ e₂`.** For a family `Φ` of plane fields
-differentiable at the coordinates of `y`, the curvature side of the flat limiting equations on
-its pullback pairs with `e₀ ∧ e₂` at `y` as that on the base-independent pullback of its slice
-`Φ (w(y), ·)`, minus the component `P₀ = ∂_s Φ₀ - ∂_t Φ₁` of the base coupling
-`P = pairedBaseCoupling (D_w Φ)`. -/
+/-- *The flat curvature along a moving family, along $`e_0 \land e_2`.* For a family {lean}`Φ` of
+plane fields differentiable at the coordinates of {lean}`y`, the curvature side of the flat limiting
+equations on its pullback pairs with $`e_0 \land e_2` at {lean}`y` as that on the base-independent
+pullback of its slice $`\Phi (w(y), \cdot)`, minus the component
+$`P_0 = \partial_s \Phi_0 - \partial_t \Phi_1` of the base coupling
+$`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))`. -/
 theorem inner_flatCurvature_familyNormalModel_zero_two (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y)) :
     ⟪flatCurvature o ρ hkl (familyNormalModelConnection e Φ 0)
@@ -528,11 +560,12 @@ theorem inner_flatCurvature_familyNormalModel_zero_two (hu₀₁ : ‖u₀‖ = 
     hu₀ hu₀₁ hΦ (differentiableAt_zero _) (Vortex.sectionValue_zero _)]
   simp
 
-/-- **The flat curvature along a moving family, along `e₀ ∧ e₃`.** For a family `Φ` of plane fields
-differentiable at the coordinates of `y`, the curvature side of the flat limiting equations on
-its pullback pairs with `e₀ ∧ e₃` at `y` as that on the base-independent pullback of its slice
-`Φ (w(y), ·)`, minus the component `P₁ = ∂_s Φ₁ + ∂_t Φ₀` of the base coupling
-`P = pairedBaseCoupling (D_w Φ)`. -/
+/-- *The flat curvature along a moving family, along $`e_0 \land e_3`.* For a family {lean}`Φ` of
+plane fields differentiable at the coordinates of {lean}`y`, the curvature side of the flat limiting
+equations on its pullback pairs with $`e_0 \land e_3` at {lean}`y` as that on the base-independent
+pullback of its slice $`\Phi (w(y), \cdot)`, minus the component
+$`P_1 = \partial_s \Phi_1 + \partial_t \Phi_0` of the base coupling
+$`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))`. -/
 theorem inner_flatCurvature_familyNormalModel_zero_three (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y)) :
     ⟪flatCurvature o ρ hkl (familyNormalModelConnection e Φ 0)
@@ -546,14 +579,16 @@ theorem inner_flatCurvature_familyNormalModel_zero_three (hu₀₁ : ‖u₀‖ 
 
 /-! ### Vanishing of the moving defect -/
 
-/-- **A moving family of plane vortices with a paired connection solves the flat equations exactly
-where its rows vanish.** Let `Φ` be a family of plane fields over the base and `Η` a paired family,
-both differentiable at the coordinates `(w(y), z(y))` of `y`, the section `α_Η` of `Η` vanishing
-there, and let the slice `x = Φ (w(y), ·)` solve the plane vortex equations
-`∂bar_a α = 0`, `*iF_a = (1 - |α|²) / 8` at `z(y)`. Then the pullback of `(Φ, Η)` solves the flat
-limiting equations `D_b ψ = 0`, `F + ⋆F + q(ψ) / 2 = ω / 8` at `y` exactly when, at
-`(w(y), z(y))`, the paired row `P = L_x* Η (w(y), ·) + pairedBaseCoupling (D_w Φ)` vanishes and so
-do the last three components of the normal row `N = normalBaseCoupling (D_w Η)`. -/
+/-- *A moving family of plane vortices with a paired connection solves the flat equations exactly
+where its rows vanish.* Let {lean}`Φ` be a family of plane fields over the base and {lean}`Η` a
+paired family, both differentiable at the coordinates $`(w(y), z(y))` of {lean}`y`, the section
+$`\alpha_H` of {lean}`Η` vanishing there, and let the slice $`x = \Phi (w(y), \cdot)` solve the
+plane vortex equations $`\partial\operatorname{bar}_a(\alpha) = 0`,
+$`{*i F_a} = (1 - |\alpha|^2) / 8` at $`z(y)`. Then the pullback of {lean}`(Φ, Η)` solves the flat
+limiting equations $`D_b \psi = 0`, $`F + {\star F} + q(\psi) / 2 = \omega / 8` at {lean}`y` exactly
+when, at $`(w(y), z(y))`, the paired row
+$`P = L_x^* H(w(y), \cdot) + \operatorname{pairedBaseCoupling}(D_w(\Phi))` vanishes and so do the
+last three components of the normal row $`N = \operatorname{normalBaseCoupling}(D_w(H))`. -/
 theorem flatDirac_eq_zero_and_flatCurvature_eq_iff_of_sectionValue_eq_zero
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y))
@@ -606,12 +641,14 @@ theorem flatDirac_eq_zero_and_flatCurvature_eq_iff_of_sectionValue_eq_zero
     zero_add, hD, hC, hC, hF, hvec]
   tauto
 
-/-- **A moving family of plane vortices solves the flat equations exactly where its base
-coupling vanishes.** Let `Φ` be a family of plane fields over the base, differentiable at the
-coordinates `(w(y), z(y))` of `y`, whose slice `Φ (w(y), ·)` solves the plane vortex equations
-`∂bar_a α = 0`, `*iF_a = (1 - |α|²) / 8` at `z(y)`. Then the pullback of `Φ` solves the flat
-limiting equations `D_b ψ = 0`, `F + ⋆F + q(ψ) / 2 = ω / 8` at `y` exactly when the base coupling
-`pairedBaseCoupling (D_w Φ) = ∂_s Φ + J ∂_t Φ` vanishes at `(w(y), z(y))`. -/
+/-- *A moving family of plane vortices solves the flat equations exactly where its base coupling
+vanishes.* Let {lean}`Φ` be a family of plane fields over the base, differentiable at the
+coordinates $`(w(y), z(y))` of {lean}`y`, whose slice $`\Phi (w(y), \cdot)` solves the plane vortex
+equations $`\partial\operatorname{bar}_a(\alpha) = 0`, $`{*i F_a} = (1 - |\alpha|^2) / 8` at
+$`z(y)`. Then the pullback of {lean}`Φ` solves the flat limiting equations $`D_b \psi = 0`,
+$`F + {\star F} + q(\psi) / 2 = \omega / 8` at {lean}`y` exactly when the base coupling
+$`\operatorname{pairedBaseCoupling}(D_w(\Phi)) = \partial_s \Phi + J \partial_t \Phi` vanishes at
+$`(w(y), z(y))`. -/
 theorem flatDirac_eq_zero_and_flatCurvature_eq_iff_pairedBaseCoupling_eq_zero
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y))
@@ -635,18 +672,21 @@ section NormalizedVortex
 
 variable {m : ℕ}
 
-/-- **The base coupling of the moving normalized vortices.** For `m ≥ 1` let `σ : ℂ → ℂᵐ` be real
-differentiable at `w`, and consider the family `Φ (w', z) = y_{σ w'} (z)` of normalized plane
-vortices with divisor coordinates `σ w'` (`TauCeti.Vortex.normalizedVortex`). Let
-`E : ker L_{y_{σ w}} ≃ ℂᵐ` be the divisor coordinates of the kernel of the gauge-fixed operator at
-`y_{σ w}` (`TauCeti.Vortex.normalizedVortexKernelEquiv`), and `u_{σ w}` the gauge velocity at
-`y_{σ w}` (`TauCeti.Vortex.gaugeVelocity`). At every point `z` of the normal plane, the base
-coupling `pairedBaseCoupling (D_w Φ) = ∂_s Φ + J ∂_t Φ` is
+/-- *The base coupling of the moving normalized vortices.* For $`m \ge 1` let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` be real differentiable at {lean}`w`, and consider the family
+$`\Phi (w', z) = y_{\sigma w'} (z)` of normalized plane vortices with divisor coordinates
+$`\sigma w'` ({name}`TauCeti.Vortex.normalizedVortex`). Let
+$`E : \ker L_{y_{\sigma w}} \simeq \mathbb{C}^m` be the divisor coordinates of the kernel of the
+gauge-fixed operator at $`y_{\sigma w}` ({name}`TauCeti.Vortex.normalizedVortexKernelEquiv`), and
+$`u_{\sigma w}` the gauge velocity at $`y_{\sigma w}` ({name}`TauCeti.Vortex.gaugeVelocity`). At
+every point {lean}`z` of the normal plane, the base coupling
+$`\operatorname{pairedBaseCoupling}(D_w(\Phi)) = \partial_s \Phi + J \partial_t \Phi` is
 
-`E⁻¹ (∂_s σ + i ∂_t σ) (z) + d₀ u_{σ w}(∂_s σ) (z) + J (d₀ u_{σ w}(∂_t σ) (z))`,
+$`E^{-1}(\partial_s \sigma + i \partial_t \sigma)(z) + d_0 u_{\sigma w}(\partial_s \sigma)(z) + J(d_0 u_{\sigma w}(\partial_t \sigma)(z))`,
 
-the kernel field with divisor coordinates `2 ∂bar σ` plus an infinitesimal gauge transformation
-and the rotation by `J` of another, with phases real-linear in the derivative of `σ`. -/
+the kernel field with divisor coordinates $`2 \partial\operatorname{bar}(\sigma)` plus an
+infinitesimal gauge transformation and the rotation by $`J` of another, with phases real-linear in
+the derivative of {lean}`σ`. -/
 theorem pairedBaseCoupling_fderiv_normalizedVortex_eq (hm : 0 < m) {σ : ℂ → Fin m → ℂ} {w : ℂ}
     (hσ : DifferentiableAt ℝ σ w) (z : ℂ) :
     pairedBaseCoupling (fderiv ℝ (fun w' ↦ Vortex.normalizedVortex (σ w') z) w) =
@@ -678,8 +718,8 @@ open _root_.MeasureTheory
 
 variable {σ : ℂ → Fin m → ℂ} {w : ℂ}
 
-/-- The defect `∂_s Φ + J ∂_t Φ` of the moving normalized vortices `Φ (w', z) = y_{σ w'} (z)` at
-`w` is square integrable over the normal plane. -/
+/-- The defect $`\partial_s \Phi + J \partial_t \Phi` of the moving normalized vortices
+$`\Phi (w', z) = y_{\sigma w'} (z)` at {lean}`w` is square integrable over the normal plane. -/
 theorem memLp_pairedBaseCoupling_fderiv_normalizedVortex (hm : 0 < m)
     (hσ : DifferentiableAt ℝ σ w) :
     MemLp (fun z ↦ pairedBaseCoupling (fderiv ℝ (fun w' ↦ Vortex.normalizedVortex (σ w') z) w))
@@ -693,12 +733,14 @@ theorem memLp_pairedBaseCoupling_fderiv_normalizedVortex (hm : 0 < m)
     ((Vortex.contDiff_gaugeVelocity hm _ _).of_le (by simp))
   simpa [Measure.restrict_coe_opens_top] using Vortex.memLp_normalizedVortex hm (σ w)
 
-/-- **The projection of the defect of the moving normalized vortices onto the weak kernel.** For
-`m ≥ 1` and `σ : ℂ → ℂᵐ` real differentiable at `w`, the `L²`-orthogonal projection onto the weak
-`L²` kernel of the gauge-fixed operator at `y_{σ w}` sends the base coupling
-`P = ∂_s Φ + J ∂_t Φ` of the family `Φ (w', z) = y_{σ w'} (z)` to the class of the kernel field
-`E⁻¹ (∂_s σ + i ∂_t σ)`, where `E` is the divisor coordinates of the kernel
-(`TauCeti.Vortex.normalizedVortexKernelEquiv`). -/
+/-- *The projection of the defect of the moving normalized vortices onto the weak kernel.* For
+$`m \ge 1` and $`\sigma : \mathbb{C} \to \mathbb{C}^m` real differentiable at {lean}`w`, the
+$`L^2`-orthogonal projection onto the weak $`L^2` kernel of the gauge-fixed operator at
+$`y_{\sigma w}` sends the base coupling $`P = \partial_s \Phi + J \partial_t \Phi` of the family
+$`\Phi (w', z) = y_{\sigma w'} (z)` to the class of the kernel field
+$`E^{-1}(\partial_s \sigma + i \partial_t \sigma)`, where $`E` is the divisor coordinates of the
+kernel ({name}`TauCeti.Vortex.normalizedVortexKernelEquiv`).
+-/
 theorem starProjection_weakGaugeFixedKernel_pairedBaseCoupling_fderiv_normalizedVortex
     (hm : 0 < m) (hσ : DifferentiableAt ℝ σ w) :
     (Vortex.weakGaugeFixedKernel (Vortex.normalizedVortex (σ w))).starProjection
@@ -718,11 +760,13 @@ theorem starProjection_weakGaugeFixedKernel_pairedBaseCoupling_fderiv_normalized
   apply congrArg
   exact MemLp.toLp_congr _ _ (.of_forall (pairedBaseCoupling_fderiv_normalizedVortex_eq hm hσ))
 
-/-- **The kernel component of the defect of the moving normalized vortices vanishes exactly when
-`∂bar σ = 0`.** For `m ≥ 1` and `σ : ℂ → ℂᵐ` real differentiable at `w`, the `L²`-orthogonal
-projection of the base coupling `∂_s Φ + J ∂_t Φ` of `Φ (w', z) = y_{σ w'} (z)` onto the weak `L²`
-kernel of the gauge-fixed operator at `y_{σ w}` vanishes if and only if `∂_s σ + i ∂_t σ = 0` at
-`w`. -/
+/-- *The kernel component of the defect of the moving normalized vortices vanishes exactly when
+$`\partial\operatorname{bar}(\sigma) = 0`.* For $`m \ge 1` and
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` real differentiable at {lean}`w`, the $`L^2`-orthogonal
+projection of the base coupling $`\partial_s \Phi + J \partial_t \Phi` of
+$`\Phi (w', z) = y_{\sigma w'} (z)` onto the weak $`L^2` kernel of the gauge-fixed operator at
+$`y_{\sigma w}` vanishes if and only if $`\partial_s \sigma + i \partial_t \sigma = 0` at {lean}`w`.
+-/
 theorem starProjection_weakGaugeFixedKernel_pairedBaseCoupling_fderiv_normalizedVortex_eq_zero_iff
     (hm : 0 < m) (hσ : DifferentiableAt ℝ σ w) :
     (Vortex.weakGaugeFixedKernel (Vortex.normalizedVortex (σ w))).starProjection
@@ -731,12 +775,13 @@ theorem starProjection_weakGaugeFixedKernel_pairedBaseCoupling_fderiv_normalized
   rw [starProjection_weakGaugeFixedKernel_pairedBaseCoupling_fderiv_normalizedVortex hm hσ,
     map_eq_zero_iff _ (Vortex.gaugeFixedKernelToLp_injective _), LinearEquiv.map_eq_zero_iff]
 
-/-- **The `L²` projection of the defect of the moving normalized vortices onto the kernel.** For
-`m ≥ 1` let `σ : ℂ → ℂᵐ` be real differentiable at `w`, and let `P = ∂_s Φ + J ∂_t Φ` be the base
-coupling of the family `Φ (w', z) = y_{σ w'} (z)` of normalized plane vortices at `w`. The
-`L²`-orthogonal projection of `P` onto the kernel of `L_{y_{σ w}}` is the kernel field with divisor
-coordinates `∂_s σ + i ∂_t σ = 2 ∂bar σ`, the leading term of Taubes's slow equation for the
-divisor of a vortex along a curve. -/
+/-- *The $`L^2` projection of the defect of the moving normalized vortices onto the kernel.* For
+$`m \ge 1` let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be real differentiable at {lean}`w`, and let
+$`P = \partial_s \Phi + J \partial_t \Phi` be the base coupling of the family
+$`\Phi (w', z) = y_{\sigma w'} (z)` of normalized plane vortices at {lean}`w`. The $`L^2`-orthogonal
+projection of $`P` onto the kernel of $`L_{y_{\sigma w}}` is the kernel field with divisor
+coordinates $`\partial_s \sigma + i \partial_t \sigma = 2 \partial\operatorname{bar}(\sigma)`, the
+leading term of Taubes's slow equation for the divisor of a vortex along a curve. -/
 theorem starProjection_pairedBaseCoupling_fderiv_normalizedVortex (hm : 0 < m)
     (hσ : DifferentiableAt ℝ σ w) :
     letI := (Vortex.normalizedVortexKernelEquiv hm (σ w)).symm.finiteDimensional
@@ -748,13 +793,15 @@ theorem starProjection_pairedBaseCoupling_fderiv_normalizedVortex (hm : 0 < m)
     fun i n _ ↦ Vortex.exists_bound_iteratedFDeriv_normalizedVortex hm (σ w) i n]
   exact starProjection_weakGaugeFixedKernel_pairedBaseCoupling_fderiv_normalizedVortex hm hσ
 
-/-- **The kernel component of the defect of the moving normalized vortices is `2 ∂bar σ`.** For
-`m ≥ 1` let `σ : ℂ → ℂᵐ` be real differentiable at `w`, and let `P = ∂_s Φ + J ∂_t Φ` be the base
-coupling of the family `Φ (w', z) = y_{σ w'} (z)` of normalized plane vortices at `w`. Pairing `P`
-with any element `κ` of the kernel of `L_{y_{σ w}}` gives the same as pairing the kernel field
-`E⁻¹ (∂_s σ + i ∂_t σ)` with `κ`: the infinitesimal gauge transformations in
-`TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_normalizedVortex_eq`, and their rotations by
-`J`, are `L²`-orthogonal to the kernel. -/
+/-- *The kernel component of the defect of the moving normalized vortices is
+$`2 \partial\operatorname{bar}(\sigma)`.* For $`m \ge 1` let $`\sigma : \mathbb{C} \to \mathbb{C}^m`
+be real differentiable at {lean}`w`, and let $`P = \partial_s \Phi + J \partial_t \Phi` be the base
+coupling of the family $`\Phi (w', z) = y_{\sigma w'} (z)` of normalized plane vortices at
+{lean}`w`. Pairing $`P` with any element {lean}`κ` of the kernel of $`L_{y_{\sigma w}}` gives the
+same as pairing the kernel field $`E^{-1}(\partial_s \sigma + i \partial_t \sigma)` with {lean}`κ`:
+the infinitesimal gauge transformations in
+{name}`TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_normalizedVortex_eq`, and their rotations by
+$`J`, are $`L^2`-orthogonal to the kernel. -/
 theorem integral_inner_pairedBaseCoupling_fderiv_normalizedVortex (hm : 0 < m)
     (hσ : DifferentiableAt ℝ σ w) {κ : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hκ : κ ∈ Vortex.gaugeFixedKernel (Vortex.normalizedVortex (σ w))) :
@@ -773,12 +820,13 @@ theorem integral_inner_pairedBaseCoupling_fderiv_normalizedVortex (hm : 0 < m)
     L2.toLp_inner_of_ae_eq _ (Vortex.coeFn_gaugeFixedKernelToLp ⟨κ, hκ⟩)] at h
   exact h
 
-/-- **The defect of the moving normalized vortices is orthogonal to the kernel exactly where
-`∂bar σ = 0`.** For
-`m ≥ 1` let `σ : ℂ → ℂᵐ` be real differentiable at `w`. The defect `∂_s Φ + J ∂_t Φ` of the
-family `Φ (w', z) = y_{σ w'} (z)` of normalized plane vortices at `w` is `L²`-orthogonal to the
-kernel of `L_{y_{σ w}}` exactly when `σ` satisfies the Cauchy–Riemann equation
-`∂_s σ + i ∂_t σ = 0` at `w`. -/
+/-- *The defect of the moving normalized vortices is orthogonal to the kernel exactly where
+$`\partial\operatorname{bar}(\sigma) = 0`.* For $`m \ge 1` let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` be real differentiable at {lean}`w`. The defect
+$`\partial_s \Phi + J \partial_t \Phi` of the family $`\Phi (w', z) = y_{\sigma w'} (z)` of
+normalized plane vortices at {lean}`w` is $`L^2`-orthogonal to the kernel of $`L_{y_{\sigma w}}`
+exactly when {lean}`σ` satisfies the Cauchy–Riemann equation
+$`\partial_s \sigma + i \partial_t \sigma = 0` at {lean}`w`. -/
 theorem forall_integral_inner_pairedBaseCoupling_fderiv_normalizedVortex_eq_zero_iff
     (hm : 0 < m) (hσ : DifferentiableAt ℝ σ w) :
     (∀ κ ∈ Vortex.gaugeFixedKernel (Vortex.normalizedVortex (σ w)),
@@ -799,12 +847,14 @@ theorem forall_integral_inner_pairedBaseCoupling_fderiv_normalizedVortex_eq_zero
   · rw [integral_inner_pairedBaseCoupling_fderiv_normalizedVortex hm hσ hκ, h, map_zero]
     simp
 
-/-- **The divisor coordinates of the defect of the moving normalized vortices are
-`∂_s σ + i ∂_t σ`.** For `m ≥ 1` and `σ : ℂ → ℂᵐ` real differentiable at `w`, the orthogonal left
-inverse of the kernel frame at `y_{σ w}` (`TauCeti.Vortex.normalizedVortexKernelFrame`) sends the
-base coupling `P = ∂_s Φ + J ∂_t Φ` of the family `Φ (w', z) = y_{σ w'} (z)` to
-`∂_s σ + i ∂_t σ` at `w`: the slow component of the defect, read in divisor coordinates, is twice
-`∂bar σ`. -/
+/-- *The divisor coordinates of the defect of the moving normalized vortices are
+$`\partial_s \sigma + i \partial_t \sigma`.* For $`m \ge 1` and
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` real differentiable at {lean}`w`, the orthogonal left
+inverse of the kernel frame at $`y_{\sigma w}` ({name}`TauCeti.Vortex.normalizedVortexKernelFrame`)
+sends the base coupling $`P = \partial_s \Phi + J \partial_t \Phi` of the family
+$`\Phi (w', z) = y_{\sigma w'} (z)` to $`\partial_s \sigma + i \partial_t \sigma` at {lean}`w`: the
+slow component of the defect, read in divisor coordinates, is twice
+$`\partial\operatorname{bar}(\sigma)`. -/
 theorem orthogonalLeftInverse_normalizedVortexKernelFrame_pairedBaseCoupling_fderiv_normalizedVortex
     (hm : 0 < m) (hσ : DifferentiableAt ℝ σ w) :
     (Vortex.normalizedVortexKernelFrame hm (σ w)).orthogonalLeftInverse
@@ -825,14 +875,16 @@ section GaugeVelocityCorrection
 
 variable {m : ℕ}
 
-/-- **The gauge-velocity correction of the moving normalized vortices.** For `m ≥ 1` and a moving
-divisor `σ : ℂ → ℂᵐ`, the paired family `(w, z) ↦ (-u(∂_s σ)(z), u(∂_t σ)(z), 0, 0)`, where
-`u = u_{σ w}` is the gauge velocity at the normalized vortex `y_{σ w}`
-(`TauCeti.Vortex.gaugeVelocity`) and `w = s + i t`. In the normal model it is the connection
-`-(u(∂_s σ) e⁰ + u(∂_t σ) e¹)` along the base, with no section. Added to the paired family of the
-moving normalized vortices `Φ (w, z) = y_{σ w} (z)`, it cancels the gauge part of their defect,
-leaving the kernel field with divisor coordinates `2 ∂bar σ`
-(`gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling`). -/
+/-- *The gauge-velocity correction of the moving normalized vortices.* For $`m \ge 1` and a moving
+divisor $`\sigma : \mathbb{C} \to \mathbb{C}^m`, the paired family
+$`(w, z) \mapsto (-u(\partial_s \sigma)(z), u(\partial_t \sigma)(z), 0, 0)`, where
+$`u = u_{\sigma w}` is the gauge velocity at the normalized vortex $`y_{\sigma w}`
+({name}`TauCeti.Vortex.gaugeVelocity`) and $`w = s + i t`. In the normal model it is the connection
+$`-(u(\partial_s \sigma) e^0 + u(\partial_t \sigma) e^1)` along the base, with no section. Added to
+the paired family of the moving normalized vortices $`\Phi (w, z) = y_{\sigma w} (z)`, it cancels
+the gauge part of their defect, leaving the kernel field with divisor coordinates
+$`2 \partial\operatorname{bar}(\sigma)`
+({forward}`gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling`). -/
 def gaugeVelocityCorrection (hm : 0 < m) (σ : ℂ → Fin m → ℂ) (p : ℂ × ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   !₂[-Vortex.gaugeVelocity hm (σ p.1) (fderiv ℝ σ p.1 1) p.2,
@@ -858,15 +910,15 @@ theorem gaugeVelocityCorrection_apply_two (p : ℂ × ℂ) : gaugeVelocityCorrec
 theorem gaugeVelocityCorrection_apply_three (p : ℂ × ℂ) : gaugeVelocityCorrection hm σ p 3 = 0 :=
   (rfl)
 
-/-- The gauge-velocity correction carries no section: `α = 2 (Η₂ + i Η₃) = 0`. -/
+/-- The gauge-velocity correction carries no section: $`\alpha = 2 (H_2 + i H_3) = 0`. -/
 @[simp]
 theorem sectionValue_gaugeVelocityCorrection (w z : ℂ) :
     Vortex.sectionValue (fun z' ↦ gaugeVelocityCorrection hm σ (w, z')) z = 0 := by
   simp [Vortex.sectionValue_apply]
 
-/-- **The gauge-velocity correction of a dilated divisor.** The correction of the divisor
-`w ↦ σ (h w)` over `w` is `h` times that of `σ` over `h w`, since the gauge velocity is linear in
-the velocity of the divisor. -/
+/-- *The gauge-velocity correction of a dilated divisor.* The correction of the divisor
+$`w \mapsto \sigma(h w)` over {lean}`w` is {lean}`h` times that of {lean}`σ` over {lean}`h • w`,
+since the gauge velocity is linear in the velocity of the divisor. -/
 theorem gaugeVelocityCorrection_comp_smul (h : ℝ) (w z : ℂ) :
     gaugeVelocityCorrection hm (fun w' ↦ σ (h • w')) (w, z) =
       h • gaugeVelocityCorrection hm σ (h • w, z) := by
@@ -879,11 +931,12 @@ theorem gaugeVelocityCorrection_comp_smul (h : ℝ) (w z : ℂ) :
       gaugeVelocityCorrection_apply_three, PiLp.smul_apply, hd, map_smul, Pi.smul_apply,
       smul_eq_mul, mul_neg, mul_zero]
 
-/-- **`L_x*` of the gauge-velocity correction.** For every plane field `x`, `L_x*` applied to the
-slice over `w` of the gauge-velocity correction is minus `d₀ u(∂_s σ) + J d₀ u(∂_t σ)`, the
-infinitesimal gauge transformations at `x` of the gauge velocities `u = u_{σ w}` of `∂_s σ` and
-`∂_t σ`, the second rotated by the complex structure `J` of variations: on the connection slot
-adjoint to the gauge-fixing row `d₀*`, `L_x*` acts as `d₀`. -/
+/-- *$`L_x^*` of the gauge-velocity correction.* For every plane field {lean}`x`, $`L_x^*` applied
+to the slice over {lean}`w` of the gauge-velocity correction is minus
+$`d_0 u(\partial_s \sigma) + J d_0 u(\partial_t \sigma)`, the infinitesimal gauge transformations at
+{lean}`x` of the gauge velocities $`u = u_{\sigma w}` of $`\partial_s \sigma` and
+$`\partial_t \sigma`, the second rotated by the complex structure $`J` of variations: on the
+connection slot adjoint to the gauge-fixing row $`d_0^*`, $`L_x^*` acts as $`d_0`. -/
 theorem gaugeFixedAdjoint_gaugeVelocityCorrection (x : ℂ → EuclideanSpace ℝ (Fin 4)) (w z : ℂ) :
     Vortex.gaugeFixedAdjoint x (fun z' ↦ gaugeVelocityCorrection hm σ (w, z')) z =
       -(Vortex.gaugeDirection x (Vortex.gaugeVelocity hm (σ w) (fderiv ℝ σ w 1)) z +
@@ -894,10 +947,10 @@ theorem gaugeFixedAdjoint_gaugeVelocityCorrection (x : ℂ → EuclideanSpace �
 
 variable {σ}
 
-/-- **The gauge-velocity correction is one order less regular than the divisor.** For `m ≥ 1`
-and a `C^(n+1)` moving divisor `σ`, the gauge-velocity correction
-`(w, z) ↦ (-u_{σ w}(∂_s σ)(z), u_{σ w}(∂_t σ)(z), 0, 0)` is `Cⁿ` jointly in the base and normal
-coordinates `(w, z)`. -/
+/-- *The gauge-velocity correction is one order less regular than the divisor.* For $`m \ge 1` and a
+$`C^{n+1}` moving divisor {lean}`σ`, the gauge-velocity correction
+$`(w, z) \mapsto (-u_{\sigma w}(\partial_s \sigma)(z), u_{\sigma w}(\partial_t \sigma)(z), 0, 0)` is
+$`C^n` jointly in the base and normal coordinates $`(w, z)`. -/
 theorem contDiff_gaugeVelocityCorrection {n : ℕ∞} (hσ : ContDiff ℝ (n + 1) σ) :
     ContDiff ℝ n (gaugeVelocityCorrection hm σ) := by
   have hu := (Vortex.contDiff_gaugeVelocity_uncurry hm).of_le (m := n)
@@ -914,15 +967,17 @@ theorem contDiff_gaugeVelocityCorrection {n : ℕ∞} (hσ : ContDiff ℝ (n + 1
   · simpa using contDiff_const
   · simpa using contDiff_const
 
-/-- **The gauge-velocity correction cancels the gauge part of the defect of the moving
-vortices.** For `m ≥ 1` let `σ : ℂ → ℂᵐ` be real differentiable at `w`, and let
-`Φ (w', z) = y_{σ w'} (z)` be the moving normalized vortices. Over `w`, the paired row
-`L_x* Η (w, ·) + pairedBaseCoupling (D_w Φ)` of the normal model at `x = y_{σ w}`, on the variation
-with paired family the gauge-velocity correction `Η`, is the kernel field
-`E⁻¹ (∂_s σ + i ∂_t σ)` with divisor coordinates `2 ∂bar σ`
-(`TauCeti.Vortex.normalizedVortexKernelEquiv`): the correction solves the leading fast equation
-`L_x* Η (w, ·) = -(1 - Π) (∂_s Φ + J ∂_t Φ)`, `Π` the `L²` projection onto the kernel of `L_x`
-(`starProjection_pairedBaseCoupling_fderiv_normalizedVortex`). -/
+/-- *The gauge-velocity correction cancels the gauge part of the defect of the moving vortices.* For
+$`m \ge 1` let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be real differentiable at {lean}`w`, and let
+$`\Phi (w', z) = y_{\sigma w'} (z)` be the moving normalized vortices. Over {lean}`w`, the paired
+row $`L_x^* H(w, \cdot) + \operatorname{pairedBaseCoupling}(D_w(\Phi))` of the normal model at
+$`x = y_{\sigma w}`, on the variation with paired family the gauge-velocity correction
+{forward_lean}`Η`, is the kernel field $`E^{-1}(\partial_s \sigma + i \partial_t \sigma)` with
+divisor coordinates $`2 \partial\operatorname{bar}(\sigma)`
+({name}`TauCeti.Vortex.normalizedVortexKernelEquiv`): the correction solves the leading fast
+equation $`L_x^* H(w, \cdot) = -(1 - \Pi)(\partial_s \Phi + J \partial_t \Phi)`, $`\Pi` the $`L^2`
+projection onto the kernel of $`L_x`
+({name}`starProjection_pairedBaseCoupling_fderiv_normalizedVortex`). -/
 theorem gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling {w : ℂ}
     (hσ : DifferentiableAt ℝ σ w) (z : ℂ) :
     Vortex.gaugeFixedAdjoint (Vortex.normalizedVortex (σ w))
@@ -934,13 +989,15 @@ theorem gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling {w : �
     pairedBaseCoupling_fderiv_normalizedVortex_eq hm hσ]
   abel
 
-/-- **A paired family agreeing with the gauge-velocity correction near a point has paired row the
-kernel field there.** For `m ≥ 1` let `σ : ℂ → ℂᵐ` be real differentiable at `w`, let
-`Φ (w', z) = y_{σ w'} (z)` be the moving normalized vortices, and let `Η` be a paired family whose
-slice over `w` agrees near `z` with that of the gauge-velocity correction (for example a cut-off
-of the correction). Then at `z` the paired row `L_x* Η (w, ·) + pairedBaseCoupling (D_w Φ)` of the
-normal model at `x = y_{σ w}` is the kernel field `E⁻¹ (∂_s σ + i ∂_t σ)`, as for the correction
-itself (`gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling`). -/
+/-- *A paired family agreeing with the gauge-velocity correction near a point has paired row the
+kernel field there.* For $`m \ge 1` let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be real
+differentiable at {lean}`w`, let $`\Phi (w', z) = y_{\sigma w'} (z)` be the moving normalized
+vortices, and let {lean}`Η` be a paired family whose slice over {lean}`w` agrees near {lean}`z` with
+that of the gauge-velocity correction (for example a cut-off of the correction). Then at {lean}`z`
+the paired row $`L_x^* H(w, \cdot) + \operatorname{pairedBaseCoupling}(D_w(\Phi))` of the normal
+model at $`x = y_{\sigma w}` is the kernel field $`E^{-1}(\partial_s \sigma + i \partial_t \sigma)`,
+as for the correction itself
+({name}`gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling`). -/
 theorem gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCorrection
     {Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)} {w z : ℂ} (hσ : DifferentiableAt ℝ σ w)
     (hΗσ : (fun z' ↦ Η (w, z')) =ᶠ[𝓝 z] fun z' ↦ gaugeVelocityCorrection hm σ (w, z')) :
@@ -951,7 +1008,8 @@ theorem gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCo
   rw [Vortex.gaugeFixedAdjoint_congr_nhds _ hΗσ]
   exact gaugeFixedAdjoint_gaugeVelocityCorrection_add_pairedBaseCoupling hm hσ z
 
-/-- A paired family agreeing with the correction on a slice near `z` has zero section there. -/
+/-- A paired family agreeing with the correction on a slice near {lean}`z` has zero section there.
+-/
 private theorem sectionValue_slice_of_eventuallyEq_gaugeVelocityCorrection
     {Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)} {w z : ℂ}
     (hΗσ : (fun z' ↦ Η (w, z')) =ᶠ[𝓝 z] fun z' ↦ gaugeVelocityCorrection hm σ (w, z')) :
@@ -984,14 +1042,15 @@ variable [FiniteDimensional ℂ W] (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2
   (hm : 0 < m)
 
 include hQ h₀ h₂ hu₀ in
-/-- **The Dirac operator along the corrected moving vortices.** For `m ≥ 1` let `σ : ℂ → ℂᵐ` be
-real differentiable at the base point `w = w(y)` of `y`, let `Φ (w', z) = y_{σ w'} (z)` be the
-moving normalized vortices, and let `Η` be a paired family differentiable at `(w(y), z(y))` whose
-slice over `w` agrees near `z(y)` with that of the gauge-velocity correction
-(`gaugeVelocityCorrection`). The flat
-Dirac operator of the pullback of `(Φ, Η)` at `y` is
-`2 (K₂ + i K₃) c(e₀) u₀ + 2 (N₂ + i N₃) c(e₂) u₀`, where `K` is the kernel field
-`E⁻¹ (∂_s σ + i ∂_t σ)` at `z(y)` and `N = normalBaseCoupling (D_w Η)` at `(w(y), z(y))`. -/
+/-- *The Dirac operator along the corrected moving vortices.* For $`m \ge 1` let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` be real differentiable at the base point $`w = w(y)` of
+{lean}`y`, let $`\Phi (w', z) = y_{\sigma w'} (z)` be the moving normalized vortices, and let
+{lean}`Η` be a paired family differentiable at $`(w(y), z(y))` whose slice over $`w` agrees near
+$`z(y)` with that of the gauge-velocity correction ({name}`gaugeVelocityCorrection`). The flat Dirac
+operator of the pullback of {forward_lean}`(Φ, Η)` at {lean}`y` is
+$`2 (K_2 + i K_3) c(e_0) u_0 + 2 (N_2 + i N_3) c(e_2) u_0`, where $`K` is the kernel field
+$`E^{-1}(\partial_s \sigma + i \partial_t \sigma)` at $`z(y)` and
+$`N = \operatorname{normalBaseCoupling}(D_w(H))` at $`(w(y), z(y))`. -/
 theorem flatDirac_familyNormalModel_normalizedVortex_eq
     (hσ : DifferentiableAt ℝ σ (baseCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y))
@@ -1024,9 +1083,9 @@ include hQ hkl he h₀ h₂ hρ hu₀
 
 include hm in
 /-- The curvature side of the flat limiting equations on the base-independent pullback of a
-normalized vortex is `ω / 8`: the curvature half of
-`flatDirac_eq_zero_and_flatCurvature_eq_iff_equation_eq_zero`, since normalized vortices solve the
-vortex equations (`TauCeti.Vortex.equation_normalizedVortex`). -/
+normalized vortex is $`\omega / 8`: the curvature half of
+{name}`flatDirac_eq_zero_and_flatCurvature_eq_iff_equation_eq_zero`, since normalized vortices solve
+the vortex equations ({name}`TauCeti.Vortex.equation_normalizedVortex`). -/
 private theorem flatCurvature_normalModel_normalizedVortex
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) (c : Fin m → ℂ) :
     flatCurvature o ρ hkl (normalModelConnection e (Vortex.normalizedVortex c) 0)
@@ -1035,11 +1094,12 @@ private theorem flatCurvature_normalModel_normalizedVortex
     ((Vortex.contDiff_normalizedVortex _).differentiable (by simp) _)).2
       (Vortex.equation_normalizedVortex hm _ _)).2
 
-/-- **The flat curvature along the corrected moving vortices, along `e₀ ∧ e₁`.** For the moving
-normalized vortices `Φ (w', z) = y_{σ w'} (z)` with a paired family `Η`, differentiable at
-`(w(y), z(y))`, whose slice over `w = w(y)` agrees near `z(y)` with that of the gauge-velocity
-correction, the curvature side of the flat limiting equations on the pullback of `(Φ, Η)` minus
-`ω / 8` pairs with `e₀ ∧ e₁` at `y` to the component `N₁` of `N = normalBaseCoupling (D_w Η)`. -/
+/-- *The flat curvature along the corrected moving vortices, along $`e_0 \land e_1`.* For the moving
+normalized vortices $`\Phi (w', z) = y_{\sigma w'} (z)` with a paired family {lean}`Η`,
+differentiable at $`(w(y), z(y))`, whose slice over $`w = w(y)` agrees near $`z(y)` with that of the
+gauge-velocity correction, the curvature side of the flat limiting equations on the pullback of
+{forward_lean}`(Φ, Η)` minus $`\omega / 8` pairs with $`e_0 \land e_1` at {lean}`y` to the component
+$`N_1` of $`N = \operatorname{normalBaseCoupling}(D_w(H))`. -/
 theorem inner_flatCurvature_familyNormalModel_normalizedVortex_sub_kahlerForm_zero_one
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hσ : DifferentiableAt ℝ σ (baseCoord e y))
@@ -1059,12 +1119,13 @@ theorem inner_flatCurvature_familyNormalModel_normalizedVortex_sub_kahlerForm_ze
   rw [flatCurvature_normalModel_normalizedVortex hQ hkl he h₀ h₂ hρ hu₀ hm hW hu₀₁]
   abel
 
-/-- **The flat curvature along the corrected moving vortices, along `e₀ ∧ e₂`.** For the moving
-normalized vortices `Φ (w', z) = y_{σ w'} (z)` with a paired family `Η`, differentiable at
-`(w(y), z(y))`, whose slice over `w = w(y)` agrees near `z(y)` with that of the gauge-velocity
-correction, the curvature side of the flat limiting equations on the pullback of `(Φ, Η)` minus
-`ω / 8` pairs with `e₀ ∧ e₂` at `y` to minus the component `K₀` of the kernel field
-`K = E⁻¹ (∂_s σ + i ∂_t σ)` at `z(y)`. -/
+/-- *The flat curvature along the corrected moving vortices, along $`e_0 \land e_2`.* For the moving
+normalized vortices $`\Phi (w', z) = y_{\sigma w'} (z)` with a paired family {lean}`Η`,
+differentiable at $`(w(y), z(y))`, whose slice over $`w = w(y)` agrees near $`z(y)` with that of the
+gauge-velocity correction, the curvature side of the flat limiting equations on the pullback of
+{forward_lean}`(Φ, Η)` minus $`\omega / 8` pairs with $`e_0 \land e_2` at {lean}`y` to minus the
+component $`K_0` of the kernel field $`K = E^{-1}(\partial_s \sigma + i \partial_t \sigma)` at
+$`z(y)`. -/
 theorem inner_flatCurvature_familyNormalModel_normalizedVortex_sub_kahlerForm_zero_two
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hσ : DifferentiableAt ℝ σ (baseCoord e y))
@@ -1087,12 +1148,13 @@ theorem inner_flatCurvature_familyNormalModel_normalizedVortex_sub_kahlerForm_ze
     gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCorrection hm hσ hΗσ]
   abel
 
-/-- **The flat curvature along the corrected moving vortices, along `e₀ ∧ e₃`.** For the moving
-normalized vortices `Φ (w', z) = y_{σ w'} (z)` with a paired family `Η`, differentiable at
-`(w(y), z(y))`, whose slice over `w = w(y)` agrees near `z(y)` with that of the gauge-velocity
-correction, the curvature side of the flat limiting equations on the pullback of `(Φ, Η)` minus
-`ω / 8` pairs with `e₀ ∧ e₃` at `y` to minus the component `K₁` of the kernel field
-`K = E⁻¹ (∂_s σ + i ∂_t σ)` at `z(y)`. -/
+/-- *The flat curvature along the corrected moving vortices, along $`e_0 \land e_3`.* For the moving
+normalized vortices $`\Phi (w', z) = y_{\sigma w'} (z)` with a paired family {lean}`Η`,
+differentiable at $`(w(y), z(y))`, whose slice over $`w = w(y)` agrees near $`z(y)` with that of the
+gauge-velocity correction, the curvature side of the flat limiting equations on the pullback of
+{forward_lean}`(Φ, Η)` minus $`\omega / 8` pairs with $`e_0 \land e_3` at {lean}`y` to minus the
+component $`K_1` of the kernel field $`K = E^{-1}(\partial_s \sigma + i \partial_t \sigma)` at
+$`z(y)`. -/
 theorem inner_flatCurvature_familyNormalModel_normalizedVortex_sub_kahlerForm_zero_three
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hσ : DifferentiableAt ℝ σ (baseCoord e y))
@@ -1115,16 +1177,17 @@ theorem inner_flatCurvature_familyNormalModel_normalizedVortex_sub_kahlerForm_ze
     gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCorrection hm hσ hΗσ]
   abel
 
-/-- **The corrected moving vortices solve the flat equations exactly where the slow defect and the
-normal base coupling vanish.** For `m ≥ 1` let `σ : ℂ → ℂᵐ` be real differentiable at the base
-point `w = w(y)` of `y`, let `Φ (w', z) = y_{σ w'} (z)` be the moving normalized vortices, and let
-`Η` be a paired family differentiable at `(w(y), z(y))` whose slice over `w` agrees near `z(y)`
-with that of the gauge-velocity correction. The pullback of `(Φ, Η)` solves the flat limiting
-equations `D_b ψ = 0`, `F + ⋆F + q(ψ) / 2 = ω / 8` at `y` exactly when the kernel field
-`K = E⁻¹ (∂_s σ + i ∂_t σ)` vanishes at `z(y)` and the last three components of
-`N = normalBaseCoupling (D_w Η)` vanish at `(w(y), z(y))`. This is
-`flatDirac_eq_zero_and_flatCurvature_eq_iff_of_sectionValue_eq_zero`, with the paired row
-`K` (`gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCorrection`). -/
+/-- *The corrected moving vortices solve the flat equations exactly where the slow defect and the
+normal base coupling vanish.* For $`m \ge 1` let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be real
+differentiable at the base point $`w = w(y)` of {lean}`y`, let $`\Phi (w', z) = y_{\sigma w'} (z)`
+be the moving normalized vortices, and let {lean}`Η` be a paired family differentiable at
+$`(w(y), z(y))` whose slice over $`w` agrees near $`z(y)` with that of the gauge-velocity
+correction. The pullback of {forward_lean}`(Φ, Η)` solves the flat limiting equations
+$`D_b \psi = 0`, $`F + {\star F} + q(\psi) / 2 = \omega / 8` at {lean}`y` exactly when the kernel
+field $`K = E^{-1}(\partial_s \sigma + i \partial_t \sigma)` vanishes at $`z(y)` and the last three
+components of $`N = \operatorname{normalBaseCoupling}(D_w(H))` vanish at $`(w(y), z(y))`. This is
+{name}`flatDirac_eq_zero_and_flatCurvature_eq_iff_of_sectionValue_eq_zero`, with the paired row $`K`
+({name}`gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCorrection`). -/
 theorem flatDirac_eq_zero_and_flatCurvature_eq_iff_of_eventuallyEq_gaugeVelocityCorrection
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hσ : DifferentiableAt ℝ σ (baseCoord e y))
@@ -1151,17 +1214,17 @@ theorem flatDirac_eq_zero_and_flatCurvature_eq_iff_of_eventuallyEq_gaugeVelocity
   dsimp only
   rw [gaugeFixedAdjoint_add_pairedBaseCoupling_of_eventuallyEq_gaugeVelocityCorrection hm hσ hΗσ]
 
-/-- **Along a holomorphic divisor, the corrected moving vortices fail the flat equations only
-through the base derivative of the correction.** For `m ≥ 1` let `σ : ℂ → ℂᵐ` be real
-differentiable at the base point `w = w(y)` of `y` with `∂_s σ + i ∂_t σ = 0` there, let
-`Φ (w', z) = y_{σ w'} (z)` be the moving normalized vortices, and let `Η` be a paired family
-differentiable at `(w(y), z(y))` whose slice over `w` agrees near `z(y)` with that of the
-gauge-velocity correction. The pullback of `(Φ, Η)` solves the flat limiting equations at `y`
-exactly when the last three components of `N = normalBaseCoupling (D_w Η)` vanish at
-`(w(y), z(y))`. Without the correction,
-the defect of the moving vortices also contains the gauge part
-`d₀ u(∂_s σ) + J d₀ u(∂_t σ)`, which is first order in the derivative of `σ`
-(`pairedBaseCoupling_fderiv_normalizedVortex_eq`). -/
+/-- *Along a holomorphic divisor, the corrected moving vortices fail the flat equations only through
+the base derivative of the correction.* For $`m \ge 1` let $`\sigma : \mathbb{C} \to \mathbb{C}^m`
+be real differentiable at the base point $`w = w(y)` of {lean}`y` with
+$`\partial_s \sigma + i \partial_t \sigma = 0` there, let $`\Phi (w', z) = y_{\sigma w'} (z)` be the
+moving normalized vortices, and let {lean}`Η` be a paired family differentiable at $`(w(y), z(y))`
+whose slice over $`w` agrees near $`z(y)` with that of the gauge-velocity correction. The pullback
+of {forward_lean}`(Φ, Η)` solves the flat limiting equations at {lean}`y` exactly when the last
+three components of $`N = \operatorname{normalBaseCoupling}(D_w(H))` vanish at $`(w(y), z(y))`.
+Without the correction, the defect of the moving vortices also contains the gauge part
+$`d_0 u(\partial_s \sigma) + J d_0 u(\partial_t \sigma)`, which is first order in the derivative of
+{lean}`σ` ({name}`pairedBaseCoupling_fderiv_normalizedVortex_eq`). -/
 theorem flatDirac_eq_zero_and_flatCurvature_eq_iff_of_dbar_eq_zero
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hσ : DifferentiableAt ℝ σ (baseCoord e y))

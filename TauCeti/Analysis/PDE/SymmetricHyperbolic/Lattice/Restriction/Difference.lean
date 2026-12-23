@@ -10,21 +10,30 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Algebra.BigOperators.Pi
 import TauCeti.Analysis.Calculus.ContDiff.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Difference quotients of restrictions of smooth functions to the lattice
 
-For `f : EuclideanSpace ℝ (Fin n) → X` and a mesh `h`, the forward difference quotient of the
-restriction `f ∘ gridPoint h` in a lattice direction `d` is the restriction of the difference
-quotient `x ↦ h⁻¹ • (f (x + h d) − f x)` (`fwdQuotFun_comp_gridPoint`). By the mean value
-inequality for the derivatives of a difference
-(`ContDiff.norm_iteratedFDeriv_sub_comp_add_right_le`), the `k`th derivative of a difference
-quotient of `f` with step `h eᵢ` is bounded by `sup ‖D^{k+1} f‖`. Iterating over a multi-index
-`α` bounds lattice difference quotients of restrictions by sup norms of derivatives, as needed
-for consistency estimates of difference schemes (`norm_fwdQuotFunPow_comp_gridPoint_le`):
-if `f` is `C^{|α|}` and `‖iteratedFDeriv ℝ |α| f x‖ ≤ M` for all `x`, then
+For
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`fun (f : EuclideanSpace ℝ (Fin n) → X) => f`
+and a mesh $`h`, the forward difference quotient of the restriction
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`f ∘ gridPoint h` in a lattice
+direction $`d` is the restriction of the difference quotient
+$`x \mapsto h^{-1} \cdot (f(x + h d) - f(x))`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotFun_comp_gridPoint)}`fwdQuotFun_comp_gridPoint`).
+By the mean value inequality for the derivatives of a difference
+({name}`ContDiff.norm_iteratedFDeriv_sub_comp_add_right_le`), the $`k`th derivative of a difference
+quotient of $`f` with step $`h e_i` is bounded by $`\sup \|D^{k+1} f\|`. Iterating over a
+multi-index $`\alpha` bounds lattice difference quotients of restrictions by sup norms of
+derivatives, as needed for consistency estimates of difference schemes
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.norm_fwdQuotFunPow_comp_gridPoint_le)}`norm_fwdQuotFunPow_comp_gridPoint_le`):
+if $`f` is $`C^{|\alpha|}` and
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, |\alpha|, f, x)\| \le M` for all $`x`, then
 
-    ‖D₊^α (f ∘ gridPoint h) j‖ ≤ M      for every lattice point `j` and every mesh `h`.
+    ‖D₊^α (f ∘ gridPoint h) j‖ ≤ M      for every lattice point $`j` and every mesh $`h`.
 -/
 
 public section
@@ -34,16 +43,17 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 variable {n : ℕ} {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 /-- The forward difference quotient of a restriction to the lattice is the restriction of the
-difference quotient with step `h d`. -/
+difference quotient with step $`h d`. -/
 theorem fwdQuotFun_comp_gridPoint (h : ℝ) (d : Fin n → ℤ) (f : EuclideanSpace ℝ (Fin n) → X) :
     fwdQuotFun h d (f ∘ gridPoint h) =
       (fun x ↦ h⁻¹ • (f (x + gridPoint h d) - f x)) ∘ gridPoint h := by
   funext j
   simp
 
-/-- **Difference quotients of restrictions.** If `f` is `C^{|α|}` with
-`‖iteratedFDeriv ℝ |α| f x‖ ≤ M` for all `x`, then the iterated forward difference quotient
-`D₊^α` of its restriction to the lattice of mesh `h` is bounded by `M` at every lattice point. -/
+/-- *Difference quotients of restrictions.* If {lean}`f` is $`C^{|\alpha|}` with
+$`\|\operatorname{iteratedFDeriv}(\mathbb{R}, |\alpha|, f, x)\| \le M` for all $`x`, then the
+iterated forward difference quotient $`D_+^{\alpha}` of its restriction to the lattice of mesh
+{lean}`h` is bounded by {lean}`M` at every lattice point. -/
 theorem norm_fwdQuotFunPow_comp_gridPoint_le (h : ℝ) (α : Fin n → ℕ)
     {f : EuclideanSpace ℝ (Fin n) → X} (hf : ContDiff ℝ ((∑ i, α i : ℕ) : WithTop ℕ∞) f) {M : ℝ}
     (hM : ∀ x, ‖iteratedFDeriv ℝ (∑ i, α i) f x‖ ≤ M) (j : Fin n → ℤ) :

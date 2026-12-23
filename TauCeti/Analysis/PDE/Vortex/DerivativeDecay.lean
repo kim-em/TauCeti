@@ -15,95 +15,106 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.Analysis.SpecialFunctions.Exp.Shift
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential decay of the derivatives of a plane vortex
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has connection
-`a = i (b₁ ds + b₂ dt)` and section `α = 2 (p + i q)`, so `|α|² = 4 (p² + q²)`. For a vortex on the
-whole plane with `|α| → 1` at infinity, the modulus defect `1 - |α|²` and the curvature decay
-exponentially at every rate `c < 1 / 2` (`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`). This
-file proves the same decay for the first derivatives: the gradient of `|α|²`, the gauge-invariant
-covariant derivative `d_a α`, and hence the whole energy density, which decays at every rate
-`c < 1`.
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has
+connection $`a = i (b_1 \, ds + b_2 \, dt)` and section $`\alpha = 2 (p + i q)`, so
+$`|\alpha|^2 = 4 (p^2 + q^2)`. For a vortex on the whole plane with $`|\alpha| \to 1` at infinity,
+the modulus defect $`1 - |\alpha|^2` and the curvature decay exponentially at every rate
+$`c < 1 / 2` ({name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`). This file proves the same
+decay for the first derivatives: the gradient of $`|\alpha|^2`, the gauge-invariant covariant
+derivative $`d_a \alpha`, and hence the whole energy density, which decays at every rate $`c < 1`.
 
-The argument works with `ℓ = log |α|²` outside a large disc, where it solves the scalar equation
-`Δ ℓ = (|α|² - 1) / 4 = (exp ℓ - 1) / 4`
-(`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`). For a translation `h`, the
-difference `D = ℓ - ℓ (· + h)` therefore satisfies the linear equation `Δ D = V D`, where
-`V = (exp ℓ - exp ℓ (· + h)) / (4 (ℓ - ℓ (· + h)))` is a difference quotient of `exp / 4`. It is
-at least the smaller of the values of `|α|² / 4` at the two points, so `V ≥ c²` outside a large
-disc. Both `D` and `-D` are then subsolutions of `-Δ + V`, and the exterior comparison principle
-with a variable potential bounds `|D|` by its values on a circle times `exp (-c |z|)`
-(`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`). On that circle `|D| ≤ L |h|` by the
-mean value inequality, so dividing by `|h|` bounds the gradient of `ℓ`. Only `C²` regularity of
-the section is used: no third derivative and no commutation of `Δ` with a derivative is needed.
+The argument works with $`\ell = \log |\alpha|^2` outside a large disc, where it solves the scalar
+equation $`\Delta \ell = (|\alpha|^2 - 1) / 4 = (\exp \ell - 1) / 4`
+({name}`TauCeti.Vortex.laplacian_log_normSq_of_equation_eq_zero`). For a translation $`h`, the
+difference $`D = \mathcal{l} - \mathcal{l} (\cdot + h)` therefore satisfies the linear equation
+$`\Delta D = V D`, where
+$`V = (\exp \mathcal{l} - \exp \mathcal{l} (\cdot + h)) / (4 (\mathcal{l} - \mathcal{l} (\cdot + h)))`
+is a difference quotient of $`\exp / 4`. It is at least the smaller of the values of
+$`|\alpha|^2 / 4` at the two points, so $`V \ge c^2` outside a large disc. Both $`D` and $`-D` are
+then subsolutions of $`-\Delta + V`, and the exterior comparison principle with a variable potential
+bounds $`|D|` by its values on a circle times $`\exp (-c |z|)`
+({name}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`). On that circle $`|D| \le L |h|` by
+the mean value inequality, so dividing by $`|h|` bounds the gradient of $`\mathcal{l}`. Only $`C^2`
+regularity of the section is used: no third derivative and no commutation of $`\Delta` with a
+derivative is needed.
 
-The covariant derivative is controlled by the gradient of `|α|²`. Since `∂bar_a α = 0`, the
-covariant derivative is complex linear, `d_a α (v) = v · d_a α (1)`
-(`TauCeti.Vortex.covariantDerivative_eq_mul_of_equation_eq_zero`), and
-`(∂_s |α|²)² + (∂_t |α|²)² = 4 |α|² |d_a α (1)|²`
-(`TauCeti.Vortex.fderiv_normSq_apply_one_sq_add_apply_I_sq`). Where `|α|² ≥ 1 / 2` this bounds
-`|d_a α|` by the gradient of `|α|²`
-(`TauCeti.Vortex.norm_covariantDerivative_one_le_norm_fderiv_normSq`).
+The covariant derivative is controlled by the gradient of $`|\alpha|^2`. Since
+$`\bar\partial_a \alpha = 0`, the covariant derivative is complex linear,
+$`d_a \alpha (v) = v \cdot d_a \alpha (1)`
+({name}`TauCeti.Vortex.covariantDerivative_eq_mul_of_equation_eq_zero`), and
+$`(\partial_s |\alpha|^2)^2 + (\partial_t |\alpha|^2)^2 = 4 |\alpha|^2 |d_a \alpha (1)|^2`
+({name}`TauCeti.Vortex.fderiv_normSq_apply_one_sq_add_apply_I_sq`). Where $`|\alpha|^2 \ge 1 / 2`
+this bounds $`|d_a \alpha|` by the gradient of $`|\alpha|^2`
+({name}`TauCeti.Vortex.norm_covariantDerivative_one_le_norm_fderiv_normSq`).
 
-For a vortex with `C²` section the same holds at every order: every iterated derivative of
-`log |α|²` and of `|α|² - 1` is `O(exp (-c |z|))` for every `c < 1 / 2`
-(`TauCeti.Vortex.isBigO_iteratedFDeriv_log_normSq`,
-`TauCeti.Vortex.isBigO_iteratedFDeriv_normSq_sub_one`). These follow from the general estimate
-for decaying solutions of `Δ ℓ = κ (exp ℓ - 1)` with `c² < κ`
-(`TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one`), here with `κ = 1 / 4`; its
-hypotheses are the decay of `log |α|²`, which is controlled by the modulus defect, and
-smoothness of `log |α|²` near infinity. Wherever `α ≠ 0`, the
-`C²` function `log |α|²` solves the scalar equation, hence by Green's identity weakly, so it is
-smooth there by planar elliptic regularity
-(`TauCeti.Vortex.contDiffAt_log_normSq_of_equation_eq_zero`, via
-`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`). In particular the second
-derivative of `log |α|²` decays
-(`TauCeti.Vortex.exists_eventually_norm_fderiv_fderiv_log_normSq_le_mul_exp`).
+For a vortex with $`C^2` section the same holds at every order: every iterated derivative of
+$`\log |\alpha|^2` and of $`|\alpha|^2 - 1` is $`O(\exp (-c |z|))` for every $`c < 1 / 2`
+({forward}`TauCeti.Vortex.isBigO_iteratedFDeriv_log_normSq`,
+{forward}`TauCeti.Vortex.isBigO_iteratedFDeriv_normSq_sub_one`). These follow from the general
+estimate for decaying solutions of $`\Delta \ell = \kappa (\exp \ell - 1)` with $`c^2 < \kappa`
+({name}`TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one`), here with $`\kappa = 1 / 4`;
+its hypotheses are the decay of $`\log |\alpha|^2`, which is controlled by the modulus defect, and
+smoothness of $`\log |\alpha|^2` near infinity. Wherever $`\alpha \ne 0`, the $`C^2` function
+$`\log |\alpha|^2` solves the scalar equation, hence by Green's identity weakly, so it is smooth
+there by planar elliptic regularity
+({forward}`TauCeti.Vortex.contDiffAt_log_normSq_of_equation_eq_zero`, via
+{name}`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`). In particular the second
+derivative of $`\log |\alpha|^2` decays
+({forward}`TauCeti.Vortex.exists_eventually_norm_fderiv_fderiv_log_normSq_le_mul_exp`).
 
-The same comparison applies to two vortices `x` and `y` whose moduli exceed `2 c` outside a disc:
+The same comparison applies to two vortices $`x` and $`y` whose moduli exceed $`2 c` outside a disc:
 their logarithmic moduli solve the scalar equation there, so their difference is bounded by its
-largest value on the boundary circle times `exp (-c (|z| - R))`
-(`TauCeti.Vortex.abs_log_normSq_sub_log_normSq_le_mul_exp`). Since `|α| ≤ 1`, the exponential is
-`1`-Lipschitz on the values of `ℓ`, so `u = ℓ_x - ℓ_y` has `|Δ u| ≤ |u| / 4`, and the interior
-gradient estimate for Poisson's equation
-(`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) bounds `D u` by the
-same exponential (`TauCeti.Vortex.norm_fderiv_log_normSq_sub_log_normSq_le_mul_exp`).
+largest value on the boundary circle times $`\exp (-c (|z| - R))`
+({forward}`TauCeti.Vortex.abs_log_normSq_sub_log_normSq_le_mul_exp`). Since $`|\alpha| \le 1`, the
+exponential is $`1`-Lipschitz on the values of $`\mathcal{l}`, so
+$`u = \mathcal{l}_x - \mathcal{l}_y` has $`|\Delta u| \le |u| / 4`, and the interior gradient
+estimate for Poisson's equation
+({name}`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) bounds $`D u` by
+the same exponential ({forward}`TauCeti.Vortex.norm_fderiv_log_normSq_sub_log_normSq_le_mul_exp`).
 
 These are gauge-invariant estimates for classical solutions. The decay of the connection
-coefficients themselves depends on a choice of gauge, such as the winding-`m` end trivialization,
+coefficients themselves depends on a choice of gauge, such as the winding-$`m` end trivialization,
 and is not treated here.
 
 ## Main results
 
-* `TauCeti.Vortex.exists_eventually_norm_fderiv_log_normSq_le_mul_exp`: outside a compact set,
-  `|∇ log |α|²| ≤ K exp (-c |z|)` for every `c < 1 / 2`.
-* `TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_exp`: `|∇ |α|²| ≤ K exp (-c |z|)`.
-* `TauCeti.Vortex.exists_norm_covariantDerivative_le_mul_exp`:
-  `|d_a α (v)| ≤ K |v| exp (-c |z|)`, so `d_a α (v) → 0` at infinity
-  (`TauCeti.Vortex.tendsto_covariantDerivative_cocompact`).
-* `TauCeti.Vortex.exists_energyDensity_le_mul_exp`: the energy density is bounded by
-  `K exp (-c |z|)` for every `c < 1`.
-* `TauCeti.Vortex.contDiffAt_log_normSq_of_equation_eq_zero`: `log |α|²` is smooth wherever
-  `α ≠ 0`, for a vortex with `C²` section; `TauCeti.Vortex.contDiffAt_log_normSq_of_pos` is its
-  global case.
-* `TauCeti.Vortex.isBigO_iteratedFDeriv_log_normSq`,
-  `TauCeti.Vortex.isBigO_iteratedFDeriv_normSq_sub_one`: every iterated derivative of `log |α|²`
-  and of `|α|² - 1` is `O(exp (-c |z|))` for every `c < 1 / 2`.
-* `TauCeti.Vortex.abs_log_normSq_sub_log_normSq_le_mul_exp`,
-  `TauCeti.Vortex.norm_fderiv_log_normSq_sub_log_normSq_le_mul_exp`: two vortices with moduli
-  above `2 c` outside the disc of radius `R`, whose logarithmic moduli are within `M` of each other
-  on its boundary, have `|ℓ_x(z) - ℓ_y(z)| ≤ M exp (-c (|z| - R))` and
-  `‖D (ℓ_x - ℓ_y)(z)‖ ≤ 93 M exp (-c (|z| - (R + 3)))` for `|z| ≥ R + 3`.
-* `TauCeti.Vortex.exists_eventually_norm_fderiv_fderiv_log_normSq_le_mul_exp`: outside a compact
-  set, the second derivative of `log |α|²` is at most `K exp (-c |z|)`.
+* {forward}`TauCeti.Vortex.exists_eventually_norm_fderiv_log_normSq_le_mul_exp`: outside a compact
+  set, $`|\nabla \log |\alpha|^2| \le K \exp (-c |z|)` for every $`c < 1 / 2`.
+* {forward}`TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_exp`:
+  $`|\nabla |\alpha|^2| \le K \exp (-c |z|)`.
+* {forward}`TauCeti.Vortex.exists_norm_covariantDerivative_le_mul_exp`:
+  $`|d_a \alpha (v)| \le K |v| \exp (-c |z|)`, so $`d_a \alpha (v) \to 0` at infinity
+  ({forward}`TauCeti.Vortex.tendsto_covariantDerivative_cocompact`).
+* {forward}`TauCeti.Vortex.exists_energyDensity_le_mul_exp`: the energy density is bounded by
+  $`K \exp (-c |z|)` for every $`c < 1`.
+* {forward}`TauCeti.Vortex.contDiffAt_log_normSq_of_equation_eq_zero`: $`\log |\alpha|^2` is smooth
+  wherever $`\alpha \ne 0`, for a vortex with $`C^2` section;
+  {forward}`TauCeti.Vortex.contDiffAt_log_normSq_of_pos` is its global case.
+* {forward}`TauCeti.Vortex.isBigO_iteratedFDeriv_log_normSq`,
+  {forward}`TauCeti.Vortex.isBigO_iteratedFDeriv_normSq_sub_one`: every iterated derivative of
+  $`\log |\alpha|^2` and of $`|\alpha|^2 - 1` is $`O(\exp (-c |z|))` for every $`c < 1 / 2`.
+* {forward}`TauCeti.Vortex.abs_log_normSq_sub_log_normSq_le_mul_exp`,
+  {forward}`TauCeti.Vortex.norm_fderiv_log_normSq_sub_log_normSq_le_mul_exp`: two vortices with
+  moduli above $`2 c` outside the disc of radius $`R`, whose logarithmic moduli are within $`M` of
+  each other on its boundary, have
+  $`|\mathcal{l}_x(z) - \mathcal{l}_y(z)| \le M \exp (-c (|z| - R))` and
+  $`\|D (\mathcal{l}_x - \mathcal{l}_y)(z)\| \le 93 M \exp (-c (|z| - (R + 3)))` for
+  $`|z| \ge R + 3`.
+* {forward}`TauCeti.Vortex.exists_eventually_norm_fderiv_fderiv_log_normSq_le_mul_exp`: outside a
+  compact set, the second derivative of $`\log |\alpha|^2` is at most $`K \exp (-c |z|)`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -118,11 +129,12 @@ open scoped ContDiff
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **Exterior decay of the translation differences of `ℓ = log |α|²`.** Suppose that
-`|α|² > 0` and `|α|² ≥ 4 c²` on `R - 1 ≤ |w|`, and that `|ℓ (z + h) - ℓ z| ≤ L |h|` on the circle
-`|z| = R`. Then `|ℓ z - ℓ (z + h)| ≤ L |h| exp (-c (|z| - R))` for `|z| ≥ R`: `ℓ` and its
-translate `ℓ (· + h)` both solve the scalar equation there
-(`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`). -/
+/-- *Exterior decay of the translation differences of $`\ell = \log |\alpha|^2`.* Suppose that
+$`|\alpha|^2 > 0` and $`|\alpha|^2 \ge 4 c^2` on $`R - 1 \le |w|`, and that
+$`|\mathcal{l} (z + h) - \mathcal{l} z| \le L |h|` on the circle $`|z| = R`. Then
+$`|\mathcal{l} z - \mathcal{l} (z + h)| \le L |h| \exp (-c (|z| - R))` for $`|z| \ge R`:
+$`\mathcal{l}` and its translate $`\mathcal{l} (\cdot + h)` both solve the scalar equation there
+({name}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one`). -/
 private theorem abs_log_normSq_sub_log_normSq_add_le_mul_exp
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -163,7 +175,7 @@ private theorem abs_log_normSq_sub_log_normSq_add_le_mul_exp
     hℓlim (hℓlim.comp (Homeomorph.addRight h).isClosedEmbedding.tendsto_cocompact)
     (fun w hw ↦ (abs_sub_comm _ _).trans_le (hmv w h hw hh)) hz
 
-/-- The case `0 ≤ c` of `exists_eventually_norm_fderiv_log_normSq_le_mul_exp`, with a
+/-- The case $`0 \le c` of {forward}`exists_eventually_norm_fderiv_log_normSq_le_mul_exp`, with a
 nonnegative constant. -/
 private theorem exists_eventually_norm_fderiv_log_normSq_le_mul_exp_of_nonneg
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -227,9 +239,9 @@ private theorem exists_eventually_norm_fderiv_log_normSq_le_mul_exp_of_nonneg
   calc ‖fderiv ℝ ℓ z‖ ≤ L * Real.exp (-(c * (‖z‖ - R))) := hle
     _ = L * Real.exp (c * R) * Real.exp (-(c * ‖z‖)) := by rw [exp_neg_mul_sub, mul_assoc]
 
-/-- **Exponential decay of the gradient of `log |α|²`.** Outside a compact set, a vortex on the
-whole plane whose section satisfies `|α| → 1` at infinity has
-`|∇ log |α|²| ≤ K exp (-c |z|)`, for every rate `c < 1 / 2`. -/
+/-- *Exponential decay of the gradient of $`\log |\alpha|^2`.* Outside a compact set, a vortex on
+the whole plane whose section satisfies $`|\alpha| \to 1` at infinity has
+$`|\nabla \log |\alpha|^2| \le K \exp (-c |z|)`, for every rate $`c < 1 / 2`. -/
 theorem exists_eventually_norm_fderiv_log_normSq_le_mul_exp
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -244,8 +256,10 @@ theorem exists_eventually_norm_fderiv_log_normSq_le_mul_exp
   exact Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_right (le_max_left _ _)
     (norm_nonneg _)))
 
-/-- **Exponential decay of the gradient of `|α|²`.** A vortex on the whole plane whose section
-satisfies `|α| → 1` at infinity has `|∇ |α|²| ≤ K exp (-c |z|)` for every rate `c < 1 / 2`. -/
+/-- *Exponential decay of the gradient of $`|\alpha|^2`.* A vortex on the whole plane whose section
+satisfies $`|\alpha| \to 1` at infinity has $`|\nabla |\alpha|^2| \le K \exp (-c |z|)` for every
+rate $`c < 1 / 2`.
+-/
 theorem exists_norm_fderiv_normSq_le_mul_exp
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -261,9 +275,9 @@ theorem exists_norm_fderiv_normSq_le_mul_exp
   exact (norm_fderiv_le_norm_fderiv_log (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) z hpos.ne'
     (by simpa [abs_of_pos hpos] using normSq_le_one_of_tendsto hp hq hsol hlim z)).trans hz
 
-/-- **Exponential decay of the covariant derivative of a plane vortex.** A vortex on the whole
-plane whose section satisfies `|α| → 1` at infinity has `|d_a α (v)| ≤ K |v| exp (-c |z|)` for
-every rate `c < 1 / 2`. -/
+/-- *Exponential decay of the covariant derivative of a plane vortex.* A vortex on the whole plane
+whose section satisfies $`|\alpha| \to 1` at infinity has
+$`|d_a \alpha (v)| \le K |v| \exp (-c |z|)` for every rate $`c < 1 / 2`. -/
 theorem exists_norm_covariantDerivative_le_mul_exp
     (hb₁ : Continuous (fun w ↦ x w 0))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -287,10 +301,10 @@ theorem exists_norm_covariantDerivative_le_mul_exp
     (by simp [hsol z]) v, mul_comm K', mul_assoc]
   exact mul_le_mul_of_nonneg_left (hK' z) (norm_nonneg v)
 
-/-- **The covariant derivative of a plane vortex vanishes at infinity.** A vortex on the whole
-plane whose section satisfies `|α| → 1` at infinity has `d_a α (v) → 0` at infinity, for every
-tangent vector `v`. This is the hypothesis on `d_a α` in the Fredholm theory of the gauge-fixed
-operator. -/
+/-- *The covariant derivative of a plane vortex vanishes at infinity.* A vortex on the whole plane
+whose section satisfies $`|\alpha| \to 1` at infinity has $`d_a \alpha (v) \to 0` at infinity, for
+every tangent vector {lean}`v`. This is the hypothesis on $`d_a \alpha` in the Fredholm theory of
+the gauge-fixed operator. -/
 theorem tendsto_covariantDerivative_cocompact
     (hb₁ : Continuous (fun w ↦ x w 0))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -304,9 +318,10 @@ theorem tendsto_covariantDerivative_cocompact
       (tendsto_norm_cocompact_atTop.const_mul_atTop (by norm_num : (0 : ℝ) < 1 / 4)))
   exact squeeze_zero_norm (fun z ↦ hK z v) hexp
 
-/-- **Exponential decay of the energy density of a plane vortex.** A vortex on the whole plane
-whose section satisfies `|α| → 1` at infinity has energy density
-`|F_a|² + |d_a α|² + (1 - |α|²)²` bounded by `K exp (-c |z|)` for every rate `c < 1`. -/
+/-- *Exponential decay of the energy density of a plane vortex.* A vortex on the whole plane whose
+section satisfies $`|\alpha| \to 1` at infinity has energy density
+$`|F_a|^2 + |d_a \alpha|^2 + (1 - |\alpha|^2)^2` bounded by $`K \exp (-c |z|)` for every rate
+$`c < 1`. -/
 theorem exists_energyDensity_le_mul_exp
     (hb₁ : Continuous (fun w ↦ x w 0))
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
@@ -329,10 +344,11 @@ theorem exists_energyDensity_le_mul_exp
 
 /-! ### Derivatives of all orders -/
 
-/-- **Smoothness of `log |α|²` for a vortex with `C²` section.** Near a point where the section is
-`C²` and nonzero and `x` solves the vortex equations, `log |α|²` is smooth. It is a `C²` solution of
-`Δ ℓ = (exp ℓ - 1) / 4` there, hence a weak solution by Green's identity, so it is smooth by
-planar elliptic regularity (`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`). -/
+/-- *Smoothness of $`\log |\alpha|^2` for a vortex with $`C^2` section.* Near a point where the
+section is $`C^2` and nonzero and {lean}`x` solves the vortex equations, $`\log |\alpha|^2` is
+smooth. It is a $`C^2` solution of $`\Delta \mathcal{l} = (\exp \mathcal{l} - 1) / 4` there, hence a
+weak solution by Green's identity, so it is smooth by planar elliptic regularity
+({name}`TauCeti.contDiffOn_succ_of_forall_integral_laplacian_mul_eq_comp`). -/
 theorem contDiffAt_log_normSq_of_equation_eq_zero {z : ℂ}
     (hp : ContDiffAt ℝ 2 (fun w ↦ x w 2) z) (hq : ContDiffAt ℝ 2 (fun w ↦ x w 3) z)
     (hα : x z 2 ^ 2 + x z 3 ^ 2 ≠ 0) (hsol : ∀ᶠ w in 𝓝 z, equation x w = 0) :
@@ -371,9 +387,10 @@ theorem contDiffAt_log_normSq_of_equation_eq_zero {z : ℂ}
         · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hy (φ.tsupport_subset h)]
   exact hsmooth.contDiffAt (htopen.mem_nhds hzt)
 
-/-- **Smoothness of `log |α|²` where `|α|² > 0`.** For a solution of the vortex equations on the
-whole plane with `C²` section, `log |α|²` is smooth near every point where the squared modulus is
-positive: the global case of `TauCeti.Vortex.contDiffAt_log_normSq_of_equation_eq_zero`. -/
+/-- *Smoothness of $`\log |\alpha|^2` where $`|\alpha|^2 > 0`.* For a solution of the vortex
+equations on the whole plane with $`C^2` section, $`\log |\alpha|^2` is smooth near every point
+where the squared modulus is positive: the global case of
+{name}`TauCeti.Vortex.contDiffAt_log_normSq_of_equation_eq_zero`. -/
 theorem contDiffAt_log_normSq_of_pos (hp : ContDiff ℝ 2 (fun w ↦ x w 2))
     (hq : ContDiff ℝ 2 (fun w ↦ x w 3)) (hsol : ∀ z, equation x z = 0)
     {z : ℂ} (hz : 0 < 4 * (x z 2 ^ 2 + x z 3 ^ 2)) :
@@ -381,9 +398,9 @@ theorem contDiffAt_log_normSq_of_pos (hp : ContDiff ℝ 2 (fun w ↦ x w 2))
   contDiffAt_log_normSq_of_equation_eq_zero hp.contDiffAt hq.contDiffAt
     (right_ne_zero_of_mul hz.ne') (Eventually.of_forall hsol)
 
-/-- The hypotheses of `TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one` for
-`ℓ = log |α|²` and `κ = 1 / 4`, at some positive rate `c' ≥ c` with `c' < 1 / 2`, given a rate
-`c < 1 / 2`. -/
+/-- The hypotheses of {name}`TauCeti.isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one` for
+$`\ell = \log |\alpha|^2` and $`\kappa = 1 / 4`, at some positive rate $`c' \ge c` with
+$`c' < 1 / 2`, given a rate $`c < 1 / 2`. -/
 private theorem laplacian_log_normSq_hypotheses
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -425,9 +442,9 @@ private theorem laplacian_log_normSq_hypotheses
     rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
     exact (Real.abs_log_le_two_mul_one_sub hz.le (hs₁ z)).trans (by linarith [hK z])
 
-/-- **Exponential decay of all derivatives of `log |α|²`.** For a plane vortex with `C²` section
-whose section satisfies `|α| → 1` at infinity, every iterated derivative of `log |α|²` is
-`O(exp (-c |z|))` at infinity, for every rate `c < 1 / 2`. -/
+/-- *Exponential decay of all derivatives of $`\log |\alpha|^2`.* For a plane vortex with $`C^2`
+section whose section satisfies $`|\alpha| \to 1` at infinity, every iterated derivative of
+$`\log |\alpha|^2` is $`O(\exp (-c |z|))` at infinity, for every rate $`c < 1 / 2`. -/
 theorem isBigO_iteratedFDeriv_log_normSq
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -440,9 +457,10 @@ theorem isBigO_iteratedFDeriv_log_normSq
   exact (isBigO_iteratedFDeriv_of_laplacian_eq_exp_sub_one hc'pos hc'κ hsmooth heq hℓd
     n).trans (isBigO_exp_neg_mul_norm_of_le hcc' _)
 
-/-- **Exponential decay of the second derivative of `log |α|²`.** For a plane vortex with `C²`
-section whose section satisfies `|α| → 1` at infinity, the second derivative of `log |α|²` is at
-most `K exp (-c |z|)` outside a compact set, for every rate `c < 1 / 2`. -/
+/-- *Exponential decay of the second derivative of $`\log |\alpha|^2`.* For a plane vortex with
+$`C^2` section whose section satisfies $`|\alpha| \to 1` at infinity, the second derivative of
+$`\log |\alpha|^2` is at most $`K \exp (-c |z|)` outside a compact set, for every rate $`c < 1 / 2`.
+-/
 theorem exists_eventually_norm_fderiv_fderiv_log_normSq_le_mul_exp
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -456,10 +474,10 @@ theorem exists_eventually_norm_fderiv_fderiv_log_normSq_le_mul_exp
   rw [← norm_iteratedFDeriv_one, norm_iteratedFDeriv_fderiv]
   rwa [Real.norm_of_nonneg (Real.exp_pos _).le] at hz
 
-/-- **Exponential decay of all derivatives of `|α|² - 1`.** For a plane vortex with `C²` section
-whose section satisfies `|α| → 1` at infinity, every iterated derivative of `|α|² - 1` is
-`O(exp (-c |z|))` at infinity, for every rate `c < 1 / 2`. Equivalently, by the curvature equation,
-every derivative of the curvature decays at that rate. -/
+/-- *Exponential decay of all derivatives of $`|\alpha|^2 - 1`.* For a plane vortex with $`C^2`
+section whose section satisfies $`|\alpha| \to 1` at infinity, every iterated derivative of
+$`|\alpha|^2 - 1` is $`O(\exp (-c |z|))` at infinity, for every rate $`c < 1 / 2`. Equivalently, by
+the curvature equation, every derivative of the curvature decays at that rate. -/
 theorem isBigO_iteratedFDeriv_normSq_sub_one
     (hp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hsol : ∀ z, equation x z = 0)
@@ -488,9 +506,10 @@ section TwoVortices
 
 variable {y : ℂ → EuclideanSpace ℝ (Fin 4)} {R c M : ℝ}
 
-/-- Where `|α|² > 4 c²`, the logarithmic modulus `ℓ = log |α|²` of a vortex is smooth, solves the
-scalar equation `Δ ℓ = (exp ℓ - 1) / 4` and has `exp ℓ / 4 ≥ c²`: the hypotheses of
-`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one` with `κ = 1 / 4`. -/
+/-- Where $`|\alpha|^2 > 4 c^2`, the logarithmic modulus $`\ell = \log |\alpha|^2` of a vortex is
+smooth, solves the scalar equation $`\Delta \mathcal{l} = (\exp \mathcal{l} - 1) / 4` and has
+$`\exp \mathcal{l} / 4 \ge c^2`: the hypotheses of
+{name}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one` with $`\kappa = 1 / 4`. -/
 private theorem log_normSq_spec_of_lt (hp : ContDiff ℝ 2 (fun w ↦ x w 2))
     (hq : ContDiff ℝ 2 (fun w ↦ x w 3)) (hsol : ∀ z, equation x z = 0) {z : ℂ}
     (hz : 4 * c ^ 2 < 4 * (x z 2 ^ 2 + x z 3 ^ 2)) :
@@ -505,12 +524,13 @@ private theorem log_normSq_spec_of_lt (hp : ContDiff ℝ 2 (fun w ↦ x w 2))
   · rw [Real.exp_log hpos]
     linarith
 
-/-- **The logarithmic moduli of two vortices converge to each other outside a disc.** Let `x` and
-`y` be solutions of the vortex equations with `C²` sections and `|α|² → 1` at infinity, let
-`0 < R` and `0 ≤ c`, and suppose that both moduli satisfy `|α|² > 4 c²` outside the disc of
-radius `R` and that their logarithmic moduli `ℓ = log |α|²` differ by at most `M` on its boundary
-circle. Then `|ℓ_x(z) - ℓ_y(z)| ≤ M exp (-c (|z| - R))` outside the disc: the case of
-`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one` for vortices. -/
+/-- *The logarithmic moduli of two vortices converge to each other outside a disc.* Let {lean}`x`
+and {lean}`y` be solutions of the vortex equations with $`C^2` sections and $`|\alpha|^2 \to 1` at
+infinity, let $`0 < R` and $`0 \le c`, and suppose that both moduli satisfy $`|\alpha|^2 > 4 c^2`
+outside the disc of radius {lean}`R` and that their logarithmic moduli $`\ell = \log |\alpha|^2`
+differ by at most {lean}`M` on its boundary circle. Then
+$`|\mathcal{l}_x(z) - \mathcal{l}_y(z)| \le M \exp (-c (|z| - R))` outside the disc: the case of
+{name}`TauCeti.abs_sub_le_mul_exp_of_laplacian_eq_exp_sub_one` for vortices. -/
 theorem abs_log_normSq_sub_log_normSq_le_mul_exp
     (hxp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hxq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hyp : ContDiff ℝ 2 (fun w ↦ y w 2)) (hyq : ContDiff ℝ 2 (fun w ↦ y w 3))
@@ -532,13 +552,13 @@ theorem abs_log_normSq_sub_log_normSq_le_mul_exp
     (fun w hw ↦ (hx w hw).2.2) (fun w hw ↦ (hy w hw).2.2)
     (by simpa using hxl.log one_ne_zero) (by simpa using hyl.log one_ne_zero) hbd hz
 
-/-- **The gradients of two vortices converge to each other outside a disc.** Let `x` and `y` be
-solutions of the vortex equations with `C²` sections and `|α|² → 1` at infinity, let `0 < R` and
-`0 ≤ c`, and suppose that both moduli satisfy `|α|² > 4 c²` outside the disc of radius `R` and
-that their logarithmic moduli `ℓ = log |α|²` differ by at most `M` on its boundary circle. Then at
-distance at least `3` from the disc,
+/-- *The gradients of two vortices converge to each other outside a disc.* Let {lean}`x` and
+{lean}`y` be solutions of the vortex equations with $`C^2` sections and $`|\alpha|^2 \to 1` at
+infinity, let $`0 < R` and $`0 \le c`, and suppose that both moduli satisfy $`|\alpha|^2 > 4 c^2`
+outside the disc of radius {lean}`R` and that their logarithmic moduli $`\ell = \log |\alpha|^2`
+differ by at most {lean}`M` on its boundary circle. Then at distance at least $`3` from the disc,
 
-`‖D (ℓ_x - ℓ_y)(z)‖ ≤ 93 M exp (-c (|z| - (R + 3)))`. -/
+$`\|D (\mathcal{l}_x - \mathcal{l}_y)(z)\| \le 93 M \exp (-c (|z| - (R + 3)))`. -/
 theorem norm_fderiv_log_normSq_sub_log_normSq_le_mul_exp
     (hxp : ContDiff ℝ 2 (fun w ↦ x w 2)) (hxq : ContDiff ℝ 2 (fun w ↦ x w 3))
     (hyp : ContDiff ℝ 2 (fun w ↦ y w 2)) (hyq : ContDiff ℝ 2 (fun w ↦ y w 3))

@@ -10,32 +10,41 @@ public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Interpolation.Tim
 import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.Analysis.Normed.Group.Pi
 import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Restriction.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Friedrichs' scheme
 
-Let `h_l ∈ (0, 1]` be a sequence of meshes, `μ > 0` a mesh ratio and `k_l = μ h_l`, and let
-`u^m = friedrichsIter h_l k_l a_l b_l g_l u⁰_l m` be the iterates of Friedrichs' scheme for
-coefficients and data which satisfy, uniformly in `l`, the hypotheses of the uniform bounds
-(`higherGridNorm_friedrichsIter_le_of_le`) of order `r = n + 3`, and whose initial values and
-sources vanish outside the box `|jᵢ| ≤ J_l` with `h_l J_l ≤ R`. Let `U_l(t, x)` be the
-space-time interpolant (`timeInterp`) of the iterates, and `W_{l,i}` that of their forward
-difference quotients `D₊ᵢ u^m`.
+Let $`h_l \in (0, 1]` be a sequence of meshes, $`\mu > 0` a mesh ratio and $`k_l = \mu h_l`, and let
+$`u^m = \operatorname{friedrichsIter}(h_l, k_l, a_l, b_l, g_l, u^0_l, m)` be the iterates of
+Friedrichs' scheme for coefficients and data which satisfy, uniformly in $`l`, the hypotheses of the
+uniform bounds
+({name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.higherGridNorm_friedrichsIter_le_of_le)}`higherGridNorm_friedrichsIter_le_of_le`)
+of order $`r = n + 3`, and whose initial values and sources vanish outside the box $`|j_i| \le J_l`
+with $`h_l J_l \le R`. Let $`U_l(t, x)` be the space-time interpolant
+({name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp)}`timeInterp`) of the iterates,
+and $`W_{l,i}` that of their forward difference quotients $`D_{+i} u^m`.
 
-By the pointwise bounds of order `n + 3` (`dotProduct_self_fwdQuotPow_friedrichsIter_le_of_le`)
-and the pointwise time differences of order `n + 1`
-(`dotProduct_self_fwdQuotPow_friedrichsIter_succ_sub_le`), up to the time `T + 1 + μ` and in the
-sup norm (`norm_fwdQuotPow_friedrichsIter_le_and_succ_sub_le`), the functions `U_l` and
-`W_{l,i}` are bounded and Lipschitz in `(t, x)` on `[0, T + 1] × ℝⁿ` uniformly in `l`. By the
-numerical domain of dependence (`abs_le_of_mem_support_friedrichsIter`) they vanish outside the
-box `|xᵢ| ≤ R₁ = R + 3 + (T + 1)/μ`. Arzelà–Ascoli
-(`exists_strictMono_tendstoUniformlyOn_timeInterp`), applied once to the pairs
-`(u^m, (D₊ᵢ u^m)ᵢ)`, gives a subsequence along which `U_l` and all `W_{l,i}` converge
-uniformly on `[0, T + 1] × ℝⁿ` (`exists_strictMono_tendstoUniformlyOn_friedrichsIter`).
+By the pointwise bounds of order $`n + 3`
+({name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.dotProduct_self_fwdQuotPow_friedrichsIter_le_of_le)}`dotProduct_self_fwdQuotPow_friedrichsIter_le_of_le`)
+and the pointwise time differences of order $`n + 1`
+({name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.dotProduct_self_fwdQuotPow_friedrichsIter_succ_sub_le)}`dotProduct_self_fwdQuotPow_friedrichsIter_succ_sub_le`),
+up to the time $`T + 1 + \mu` and in the sup norm
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.norm_fwdQuotPow_friedrichsIter_le_and_succ_sub_le)}`norm_fwdQuotPow_friedrichsIter_le_and_succ_sub_le`),
+the functions $`U_l` and $`W_{l,i}` are bounded and Lipschitz in $`(t, x)` on
+$`[0, T + 1] \times \mathbb{R}^n` uniformly in $`l`. By the numerical domain of dependence
+({name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.abs_le_of_mem_support_friedrichsIter)}`abs_le_of_mem_support_friedrichsIter`)
+they vanish outside the box $`|x_i| \le R_1 = R + 3 + (T + 1)/\mu`. Arzelà–Ascoli
+({name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.exists_strictMono_tendstoUniformlyOn_timeInterp)}`exists_strictMono_tendstoUniformlyOn_timeInterp`),
+applied once to the pairs $`(u^m, (D_{+i} u^m)_i)`, gives a subsequence along which $`U_l` and all
+$`W_{l,i}` converge uniformly on $`[0, T + 1] \times \mathbb{R}^n`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.exists_strictMono_tendstoUniformlyOn_friedrichsIter)}`exists_strictMono_tendstoUniformlyOn_friedrichsIter`).
 
 ## References
 
-* F. John, *Partial Differential Equations*, 4th ed., Springer, 1982, Ch. 5 §3 (b).
+* F. John, _Partial Differential Equations_, 4th ed., Springer, 1982, Ch. 5 §3 (b).
 -/
 
 public section
@@ -46,8 +55,8 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-- Bounds on the difference quotients of order at most `3` of `v` bound the pair
-`(v, (D₊ᵢ v)ᵢ)` and, after multiplication by the mesh, its forward differences. -/
+/-- Bounds on the difference quotients of order at most $`3` of {lean}`v` bound the pair
+$`(v, (D_{+i} v)_i)` and, after multiplication by the mesh, its forward differences. -/
 private theorem norm_pair_le {h K : ℝ} (hh : 0 < h) {v : State n N}
     (hv : ∀ β : Fin n → ℕ, ∑ i, β i ≤ 3 → ∀ j, ‖fwdQuotPow h β v j‖ ≤ K) :
     (∀ j, ‖((v j, fun i ↦ fwdQuot h (Pi.single i 1) v j) :
@@ -70,8 +79,8 @@ private theorem norm_pair_le {h K : ℝ} (hh : 0 < h) {v : State n N}
   have := hv (Pi.single i 1 + Pi.single i' 1) (by simp [Finset.sum_add_distrib]) j
   rwa [fwdQuotPow_add_apply, fwdQuotPow_single_apply, fwdQuotPow_single_apply] at this
 
-/-- Bounds on the difference quotients of order at most `1` of the increment `w − v` bound the
-increment of the pair `(v, (D₊ᵢ v)ᵢ)`. -/
+/-- Bounds on the difference quotients of order at most $`1` of the increment $`w - v` bound the
+increment of the pair $`(v, (D_{+i} v)_i)`. -/
 private theorem norm_pair_sub_le {h M : ℝ} {v w : State n N}
     (hvw : ∀ β : Fin n → ℕ, ∑ i, β i ≤ 1 → ∀ j, ‖fwdQuotPow h β (w - v) j‖ ≤ M)
     (j : Fin n → ℤ) :
@@ -93,17 +102,18 @@ section Bounds
 variable {μ Λ U G T δ K M : ℝ} {a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
   {b : ℕ → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ} {g : ℕ → State n N} {u₀ : State n N}
 
-/-- **Sup-norm bounds for one mesh.** For a mesh `δ ∈ (0, 1]`, the time step `k = μ δ` and
-coefficients and data with the bounds of order `n + 3` of the uniform estimates, up to the time
-`T + 1 + μ`:
-* the difference quotients `D₊^β u^m` with `|β| ≤ 3` are bounded by `K` in the sup norm;
-* one step moves the iterates and their first difference quotients by at most `M k`.
+/-- *Sup-norm bounds for one mesh.* For a mesh $`\delta \in (0, 1]`, the time step $`k = \mu \delta`
+and coefficients and data with the bounds of order $`n + 3` of the uniform estimates, up to the time
+$`T + 1 + \mu`:
+* the difference quotients $`D_+^{\beta} u^m` with $`|\beta| \le 3` are bounded by {lean}`K` in the
+  sup norm;
+* one step moves the iterates and their first difference quotients by at most $`M k`.
 
-This is the sup-norm form of `dotProduct_self_fwdQuotPow_friedrichsIter_le_of_le` and
-`dotProduct_self_fwdQuotPow_friedrichsIter_succ_sub_le`, with the Lipschitz bound on the
-coefficients derived from `hA` (`dotProduct_sub_mulVec_le_of_fwdQuotFun`), `|Λ|` in place of
-`Λ`, and `0 ≤ G` derived from `hg`. The constants `K` and `M` depend on the mesh only through
-the hypotheses, which is what the compactness argument needs. -/
+This is the sup-norm form of {name}`dotProduct_self_fwdQuotPow_friedrichsIter_le_of_le` and
+{name}`dotProduct_self_fwdQuotPow_friedrichsIter_succ_sub_le`, with the Lipschitz bound on the
+coefficients derived from {lean}`hA` ({name}`dotProduct_sub_mulVec_le_of_fwdQuotFun`), $`|\Lambda|`
+in place of {lean}`Λ`, and $`0 \le G` derived from {lean}`hg`. The constants {lean}`K` and {lean}`M`
+depend on the mesh only through the hypotheses, which is what the compactness argument needs. -/
 theorem norm_fwdQuotPow_friedrichsIter_le_and_succ_sub_le (hn : n ≠ 0) (hμ : 0 < μ)
     (hδ : δ ∈ Ioc 0 1)
     (hsymm : ∀ m i j, (a m i j).IsSymm)
@@ -169,10 +179,10 @@ theorem norm_fwdQuotPow_friedrichsIter_le_and_succ_sub_le (hn : n ≠ 0) (hμ : 
 
 end Bounds
 
-/-- **Support of the iterates and their difference quotients**: if the initial value and the
-sources vanish outside the box `|jᵢ| ≤ J` with `δ J ≤ R`, then up to the time `T + 1 + k` every
-lattice cell meeting the support of `u^m` or of some `D₊ᵢ' u^m` lies in the box
-`|xᵢ| ≤ R + 3 + (T + 1)/μ`. -/
+/-- *Support of the iterates and their difference quotients*: if the initial value and the sources
+vanish outside the box $`|j_i| \le J` with $`\delta J \le R`, then up to the time $`T + 1 + k` every
+lattice cell meeting the support of $`u^m` or of some $`D_{+i}' u^m` lies in the box
+$`|x_i| \le R + 3 + (T + 1)/\mu`. -/
 private theorem mul_abs_add_one_le_of_friedrichsIter_ne_zero {μ R T δ : ℝ} (hμ : 0 < μ)
     (hδ : δ ∈ Ioc 0 1) {J : ℤ} (hJ : δ * J ≤ R)
     {a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
@@ -206,17 +216,17 @@ variable {μ Λ U G R T : ℝ} {h : ℕ → ℝ} {J : ℕ → ℤ}
   {b : ℕ → ℕ → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ} {g : ℕ → ℕ → State n N}
   {u₀ : ℕ → State n N}
 
-/-- **Compactness of Friedrichs' scheme.** Let `h_l ∈ (0, 1]` be meshes, `μ > 0` a mesh
-ratio satisfying the CFL condition, and let the coefficients `a_l`, `b_l`, the sources `g_l` and
-the initial values `u⁰_l` satisfy, uniformly in `l`, the hypotheses of the uniform bounds
-(`higherGridNorm_friedrichsIter_le_of_le`) of order `n + 3`. Let the initial values and the
-sources, but not the coefficients, vanish outside the box `|jᵢ| ≤ J_l` with `h_l J_l ≤ R`; the
-coefficients need not decay, so constant-coefficient transport is allowed. For the time step
-`k_l = μ h_l`, let `U_l` be the space-time interpolant (`timeInterp`) of the iterates `u^m`,
-`m ≤ ⌈(T + 1)/k_l⌉`, of Friedrichs' scheme, and `W_{l,i}` that of their difference quotients
-`D₊ᵢ u^m`. Then along a subsequence `U_l` and every `W_{l,i}` converge uniformly on
-`[0, T + 1] × ℝⁿ` to functions `u` and `wᵢ` which are continuous there and vanish outside the box
-`|xᵢ| ≤ R + 3 + (T + 1)/μ`. -/
+/-- *Compactness of Friedrichs' scheme.* Let $`h_l \in (0, 1]` be meshes, $`\mu > 0` a mesh ratio
+satisfying the CFL condition, and let the coefficients $`a_l`, $`b_l`, the sources $`g_l` and the
+initial values $`u^0_l` satisfy, uniformly in $`l`, the hypotheses of the uniform bounds
+({name}`higherGridNorm_friedrichsIter_le_of_le`) of order $`n + 3`. Let the initial values and the
+sources, but not the coefficients, vanish outside the box $`|j_i| \le J_l` with $`h_l J_l \le R`;
+the coefficients need not decay, so constant-coefficient transport is allowed. For the time step
+$`k_l = \mu h_l`, let $`U_l` be the space-time interpolant ({name}`timeInterp`) of the iterates
+$`u^m`, $`m \le \lceil(T + 1)/k_l\rceil`, of Friedrichs' scheme, and $`W_{l,i}` that of their
+difference quotients $`D_{+i} u^m`. Then along a subsequence $`U_l` and every $`W_{l,i}` converge
+uniformly on $`[0, T + 1] \times \mathbb{R}^n` to functions $`u` and $`w_i` which are continuous
+there and vanish outside the box $`|x_i| \le R + 3 + (T + 1)/\mu`. -/
 theorem exists_strictMono_tendstoUniformlyOn_friedrichsIter (hn : n ≠ 0) (hμ : 0 < μ)
     (hh : ∀ l, h l ∈ Ioc 0 1) (hsymm : ∀ l m i j, (a l m i j).IsSymm)
     (hcfl : ∀ l m i j (ξ : Fin N → ℝ), n * μ * |ξ ⬝ᵥ (a l m i j *ᵥ ξ)| ≤ ξ ⬝ᵥ ξ)

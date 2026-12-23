@@ -13,80 +13,87 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Basic
 import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds
 import TauCeti.Topology.Order.Squeeze
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Confined blow-ups of large-parameter solutions are pulled-back plane vortices
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β v₀`, where `u₀` spans the canonical
-line and `v₀` its complement, and the natural length scale is `h = (2 r)^(-1/2)`. Near a
-pseudoholomorphic curve, written in a flat chart `V = ℂ_base × ℂ_normal` whose base factor is
-tangent to the curve, the solutions blown up by `h` about points of the curve converge, modulo
-gauge, to the base-independent pullbacks of plane vortices. This file proves that statement in
-sequential form, under the hypotheses below
-(`TauCeti.SeibergWitten.exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`).
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta v_0`, where $`u_0`
+spans the canonical line and $`v_0` its complement, and the natural length scale is
+$`h = (2 r)^{-1/2}`. Near a pseudoholomorphic curve, written in a flat chart
+$`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` whose base factor is tangent
+to the curve, the solutions blown up by $`h` about points of the curve converge, modulo gauge, to
+the base-independent pullbacks of plane vortices. This file proves that statement in sequential
+form, under the hypotheses below
+({forward}`TauCeti.SeibergWitten.exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`).
 
-Let `(b n, α n u₀ + β n v₀)` be solutions at parameters `r n → ∞`, blown up about points `x n`,
-with the inputs of the compactness theorem (uniform bounds on all derivatives of the blown-up
-curvatures and covariant derivatives), Taubes's coarse bounds `|α|² ≤ 1 + K / r` and
-`|β|² ≤ K / r`, and his curvature bound `|F| ≤ C r`. Suppose moreover that
+Let $`(b n, \alpha n u_0 + \beta n v_0)` be solutions at parameters $`r n \to \infty`, blown up
+about points $`x n`, with the inputs of the compactness theorem (uniform bounds on all derivatives
+of the blown-up curvatures and covariant derivatives), Taubes's coarse bounds
+$`|\alpha|^2 \le 1 + K / r` and $`|\beta|^2 \le K / r`, and his curvature bound $`|F| \le C r`.
+Suppose moreover that
 
-* (*localization*) for every threshold `σ < 1` there is `L` such that, on each ball of radius
-  `R h n` about `x n` and for all large `n`, every point with `|α n|² ≤ σ` lies within distance
-  `L h n` of a zero of `α n`, the form of Taubes's zero localization proved in
-  `TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.UniformLocalization`;
-* (*confinement*) on each such ball, for all large `n`, the zeros of `α n` lie within normal
-  distance `K₀ h n` of `x n`, that is in the slab `|z(w - x n)| ≤ K₀ h n`, where `z` is the
+* (_localization_) for every threshold $`\sigma < 1` there is $`L` such that, on each ball of radius
+  $`R h n` about $`x n` and for all large $`n`, every point with $`|\alpha n|^2 \le \sigma` lies
+  within distance $`L h n` of a zero of $`\alpha n`, the form of Taubes's zero localization proved
+  in {module}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.UniformLocalization`;
+* (_confinement_) on each such ball, for all large $`n`, the zeros of $`\alpha n` lie within normal
+  distance $`K_0 h n` of $`x n`, that is in the slab $`|z(w - x n)| \le K_0 h n`, where $`z` is the
   normal coordinate.
 
-Then a subsequence of the blown-up fields, in radial gauge, converges in every order on all of
-`V` to the gauge transform, by a smooth unimodular function `g`, of the pullback
-`(b_ξ ∘ z, (α_ξ ∘ z) u₀)` of a smooth framed plane vortex `ξ` along the normal coordinate. In
-particular the limit's zero set is the product of the base with the zero divisor of `ξ`.
+Then a subsequence of the blown-up fields, in radial gauge, converges in every order on all of $`V`
+to the gauge transform, by a smooth unimodular function $`g`, of the pullback
+$`(b_{\xi} \circ z, (\alpha_{\xi} \circ z) u_0)` of a smooth framed plane vortex $`\xi` along the
+normal coordinate. In particular the limit's zero set is the product of the base with the zero
+divisor of $`\xi`.
 
 The proof extracts a smooth limit by compactness modulo gauge
-(`TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`).
-The bound on `β` makes the limit's second component vanish, so it solves the flat limiting
-equations on the canonical line. Localization and confinement together keep `|α|²` above every
-`σ < 1` at blown-up points whose normal coordinate exceeds `K₀ + L`: a zero within distance `L` of
-such a point would have normal coordinate above `K₀`. This gives the transverse vacuum condition
-`|α| → 1` of the limit, uniformly along the base. The same argument, at a single point
-(`TauCeti.SeibergWitten.lt_norm_sq_of_add_lt_norm_normalCoord_sub`), shows that when localization
-and confinement hold on balls of radii `δ n` about `x n`, the solutions are in the vacuum
-`|α n|² > σ` on the normal discs through `x n + h n • c`, blown up by `h n`, outside the radius
-`K₀ + L`, as far as any blown-up radius `R n` for which these discs, enlarged by the localization
-distance, fit in the balls (`TauCeti.SeibergWitten.eventually_forall_lt_norm_sq_add_smul_add`).
-The radii `δ n` may shrink, so the zeros need only be confined near `x n`. The radial gauge
-does not change the curvature, so the rescaled curvature bound `h² |F| ≤ C / 2` passes to the
-limit. Taubes's classification of confined flat limits
-(`TauCeti.SeibergWitten.exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm`) then
+({name}`TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`).
+The bound on $`\beta` makes the limit's second component vanish, so it solves the flat limiting
+equations on the canonical line. Localization and confinement together keep $`|\alpha|^2` above
+every $`\sigma < 1` at blown-up points whose normal coordinate exceeds $`K_0 + L`: a zero within
+distance $`L` of such a point would have normal coordinate above $`K_0`. This gives the transverse
+vacuum condition $`|\alpha| \to 1` of the limit, uniformly along the base. The same argument, at a
+single point ({forward}`TauCeti.SeibergWitten.lt_norm_sq_of_add_lt_norm_normalCoord_sub`), shows
+that when localization and confinement hold on balls of radii $`\delta n` about $`x n`, the
+solutions are in the vacuum $`|\alpha n|^2 > \sigma` on the normal discs through
+$`x n + h n \cdot c`, blown up by $`h n`, outside the radius $`K_0 + L`, as far as any blown-up
+radius $`R n` for which these discs, enlarged by the localization distance, fit in the balls
+({forward}`TauCeti.SeibergWitten.eventually_forall_lt_norm_sq_add_smul_add`). The radii $`\delta n`
+may shrink, so the zeros need only be confined near $`x n`. The radial gauge does not change the
+curvature, so the rescaled curvature bound $`h^2 |F| \le C / 2` passes to the limit. Taubes's
+classification of confined flat limits
+({name}`TauCeti.SeibergWitten.exists_vortex_norm_eq_one_and_eq_normalConnection_sub_phaseForm`) then
 identifies the limit.
 
 For a family of solutions satisfying the uniform hypotheses of Taubes's zero localization
-(`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`), the
+({name}`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`), the
 localization hypothesis is a consequence, and so are the vanishing of the blown-up forcing and the
-curvature bound `|F| ≤ C r`, which come from the bounds on the blown-up curvatures about every
-centre. Along any sequence of members with `r → ∞`, confinement of the zeros is then the only
-further hypothesis
-(`exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale_of_family`, in the
-namespace `TauCeti.SeibergWitten`).
+curvature bound $`|F| \le C r`, which come from the bounds on the blown-up curvatures about every
+centre. Along any sequence of members with $`r \to \infty`, confinement of the zeros is then the
+only further hypothesis
+({forward (full := TauCeti.SeibergWitten.exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale_of_family)}`exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale_of_family`,
+in the namespace TauCeti.SeibergWitten).
 
 As in the other files on the zero set, the analytic inputs are hypotheses here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`:
-  localized and confined blow-ups converge, modulo gauge and in every order, to gauge transforms
-  of pulled-back framed plane vortices.
-* `exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale_of_family`: the same for
-  members of a family under the uniform hypotheses of Taubes's zero localization, with
+* {forward}`TauCeti.SeibergWitten.exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`:
+  localized and confined blow-ups converge, modulo gauge and in every order, to gauge transforms of
+  pulled-back framed plane vortices.
+* {forward (full := TauCeti.SeibergWitten.exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale_of_family)}`exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale_of_family`:
+  the same for members of a family under the uniform hypotheses of Taubes's zero localization, with
   confinement of the zeros as the only additional hypothesis.
-* `TauCeti.SeibergWitten.eventually_forall_lt_norm_sq_add_smul_add`: localization and
+* {forward}`TauCeti.SeibergWitten.eventually_forall_lt_norm_sq_add_smul_add`: localization and
   confinement on balls containing the blown-up normal discs give the vacuum on those discs.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4.
 -/
 
@@ -102,10 +109,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 /-! ### The rescaled curvature and the transverse vacuum -/
 
-/-- **Localization and confinement keep a section away from zero transversally.** Let `y` be a
-point at which, if `|α y|² ≤ σ`, the section `α` has a zero within distance `a` of `y`, and
-suppose every such zero `w` lies within normal distance `b` of `x`: `|z(w - x)| ≤ b`, where `z` is
-the normal coordinate. If the normal coordinate of `y - x` exceeds `a + b`, then `σ < |α y|²`. -/
+/-- *Localization and confinement keep a section away from zero transversally.* Let {lean}`y` be a
+point at which, if $`|\alpha y|^2 \le \sigma`, the section {lean}`α` has a zero within distance
+{lean}`a` of {lean}`y`, and suppose every such zero $`w` lies within normal distance {lean}`b` of
+{lean}`x`: $`|z(w - x)| \le b`, where $`z` is the normal coordinate. If the normal coordinate of
+$`y - x` exceeds $`a + b`, then $`\sigma < |\alpha y|^2`. -/
 theorem lt_norm_sq_of_add_lt_norm_normalCoord_sub {α : V → ℂ} {x y : V} {σ a b : ℝ}
     (hloc : ‖α y‖ ^ 2 ≤ σ → ∃ w, α w = 0 ∧ dist y w ≤ a)
     (hconf : ∀ w, α w = 0 → dist y w ≤ a → ‖normalCoord e (w - x)‖ ≤ b)
@@ -122,10 +130,10 @@ theorem lt_norm_sq_of_add_lt_norm_normalCoord_sub {α : V → ℂ} {x y : V} {σ
             ((norm_normalCoord_le _).trans (by rw [← dist_eq_norm]; exact hdist))
   linarith
 
-/-- **Localization and confinement keep a section away from zero at a blown-up point.** The
-special case of `TauCeti.SeibergWitten.lt_norm_sq_of_add_lt_norm_normalCoord_sub` at the point
-`x + h • z` blown up by `h > 0` about `x`, with the radii `L h` and `K₀ h`: if the normal
-coordinate of `z` exceeds `K₀ + L`, then `σ < |α (x + h • z)|²`. -/
+/-- *Localization and confinement keep a section away from zero at a blown-up point.* The special
+case of {name}`TauCeti.SeibergWitten.lt_norm_sq_of_add_lt_norm_normalCoord_sub` at the point
+$`x + h \cdot z` blown up by $`h > 0` about {lean}`x`, with the radii $`L h` and $`K_0 h`: if the
+normal coordinate of {lean}`z` exceeds $`K_0 + L`, then $`\sigma < |\alpha(x + h \cdot z)|^2`. -/
 theorem lt_norm_sq_add_smul_of_add_lt_norm_normalCoord {α : V → ℂ} {x z : V} {σ L K₀ h : ℝ}
     (hh : 0 < h) (hloc : ‖α (x + h • z)‖ ^ 2 ≤ σ → ∃ w, α w = 0 ∧ dist (x + h • z) w ≤ L * h)
     (hconf : ∀ w, α w = 0 → dist (x + h • z) w ≤ L * h → ‖normalCoord e (w - x)‖ ≤ K₀ * h)
@@ -134,11 +142,12 @@ theorem lt_norm_sq_add_smul_of_add_lt_norm_normalCoord {α : V → ℂ} {x z : V
     have : L * h + K₀ * h < h * ‖normalCoord e z‖ := by linarith [mul_lt_mul_of_pos_left hz hh]
     simpa [norm_smul, abs_of_pos hh] using this
 
-/-- **Localization and confinement keep blown-up sections away from zero transversally.**
-Suppose that, on each ball of radius `R h n` about `x n` and for all large `n`, every point at
-which `|α n|² ≤ σ` lies within distance `L h n` of a zero of `α n`, and every zero of `α n` lies
-within normal distance `K₀ h n` of `x n`. Then at every blown-up point `z` whose normal coordinate
-exceeds `K₀ + L`, eventually `σ < |α n (x n + h n • z)|²`. -/
+/-- *Localization and confinement keep blown-up sections away from zero transversally.* Suppose
+that, on each ball of radius $`R h n` about $`x n` and for all large $`n`, every point at which
+$`|\alpha n|^2 \le \sigma` lies within distance $`L h n` of a zero of $`\alpha n`, and every zero of
+$`\alpha n` lies within normal distance $`K_0 h n` of $`x n`. Then at every blown-up point {lean}`z`
+whose normal coordinate exceeds $`K_0 + L`, eventually $`\sigma < |\alpha n (x n + h n \cdot z)|^2`.
+-/
 private theorem eventually_lt_norm_sq_of_add_lt_norm_normalCoord {h : ℕ → ℝ} {x : ℕ → V}
     {α : ℕ → V → ℂ} {σ L K₀ : ℝ} (hh : ∀ n, 0 < h n)
     (hloc : ∀ R, ∀ᶠ n in atTop, ∀ y ∈ ball (x n) (R * h n), ‖α n y‖ ^ 2 ≤ σ →
@@ -158,15 +167,16 @@ private theorem eventually_lt_norm_sq_of_add_lt_norm_normalCoord {h : ℕ → �
   calc dist w (x n) ≤ dist w (x n + h n • z) + dist (x n + h n • z) (x n) := dist_triangle _ _ _
     _ < (‖z‖ + L + 1) * h n := by rw [dist_comm, hdz]; nlinarith
 
-/-- **Localization and confinement give the vacuum on blown-up normal discs.** Let `x i` be
-centres, `h i > 0` scales, `R i` radii and `δ i` the radii of balls about `x i`. Let `w ↦ c + L w`
-be a normal disc: `z(c) = 0` and `z(L w) = w` for the normal coordinate `z`. Suppose that,
-eventually, the blown-up disc `w ↦ x i + h i • (c + L w)` of radius `R i`, enlarged by `|M| h i`,
-lies in the ball of radius `δ i` about `x i`, and that, on that ball, every point at which
-`|α i|² ≤ σ` lies within distance `M h i` of a zero of `α i`, and every zero of `α i` lies within
-normal distance `K₀ h i` of `x i`. Then, eventually, `σ < |α i (x i + h i • (c + L w))|²` at every
-`w` with `K₀ + M < |w| ≤ R i`: on the normal disc through `x i + h i • c`, blown up by `h i`, the
-section is in the vacuum outside the radius `K₀ + M`, as far as the radius `R i`. -/
+/-- *Localization and confinement give the vacuum on blown-up normal discs.* Let $`x i` be centres,
+$`h i > 0` scales, $`R i` radii and $`\delta i` the radii of balls about $`x i`. Let
+$`w \mapsto c + L w` be a normal disc: $`z(c) = 0` and $`z(L w) = w` for the normal coordinate $`z`.
+Suppose that, eventually, the blown-up disc $`w \mapsto x i + h i \cdot (c + L w)` of radius $`R i`,
+enlarged by $`|M| h i`, lies in the ball of radius $`\delta i` about $`x i`, and that, on that ball,
+every point at which $`|\alpha i|^2 \le \sigma` lies within distance $`M h i` of a zero of
+$`\alpha i`, and every zero of $`\alpha i` lies within normal distance $`K_0 h i` of $`x i`. Then,
+eventually, $`\sigma < |\alpha i (x i + h i \cdot (c + L w))|^2` at every $`w` with
+$`K_0 + M < |w| \le R i`: on the normal disc through $`x i + h i \cdot c`, blown up by $`h i`, the
+section is in the vacuum outside the radius $`K_0 + M`, as far as the radius $`R i`. -/
 theorem eventually_forall_lt_norm_sq_add_smul_add {ι : Type*} {l : Filter ι}
     {h R δ : ι → ℝ} {x : ι → V} {α : ι → V → ℂ} {σ M K₀ : ℝ} (hh : ∀ i, 0 < h i)
     {c : V} (hc : normalCoord e c = 0) {L : ℂ →L[ℝ] V} (hL : ∀ w, normalCoord e (L w) = w)
@@ -196,13 +206,14 @@ theorem eventually_forall_lt_norm_sq_add_smul_add {ι : Type*} {l : Filter ι}
         rw [dist_comm y w']; exact dist_triangle _ _ _
     _ < δ i := by nlinarith [le_abs_self M]
 
-/-- **The limit coefficients of localized and confined blow-ups.** Let unit gauges `u n` times the
-coefficients `(α (φ n), β (φ n))`, blown up by `h (φ n)` about `x (φ n)`, converge locally
-uniformly to `α'` along a sequence `φ n → ∞`. If, at the blown-up points, `|α n|² ≤ 1 + K / r n`
-and `|β n|² ≤ K / r n` for all large `n`, with `r n → ∞`, then the second component of `α'`
-vanishes. If moreover localization and confinement hold as in
-`eventually_lt_norm_sq_of_add_lt_norm_normalCoord`, the first component satisfies the
-transverse vacuum condition `|α' 0| → 1` as the normal coordinate tends to infinity. -/
+/-- *The limit coefficients of localized and confined blow-ups.* Let unit gauges $`u n` times the
+coefficients $`(\alpha(\varphi n), \beta(\varphi n))`, blown up by $`h(\varphi n)` about
+$`x(\varphi n)`, converge locally uniformly to {lean}`α'` along a sequence $`\varphi n \to \infty`.
+If, at the blown-up points, $`|\alpha n|^2 \le 1 + K / r n` and $`|\beta n|^2 \le K / r n` for all
+large $`n`, with $`r n \to \infty`, then the second component of {lean}`α'` vanishes. If moreover
+localization and confinement hold as in {name}`eventually_lt_norm_sq_of_add_lt_norm_normalCoord`,
+the first component satisfies the transverse vacuum condition $`|\alpha' 0| \to 1` as the normal
+coordinate tends to infinity. -/
 private theorem forall_apply_one_eq_zero_and_tendsto_norm_apply_zero {h r : ℕ → ℝ} {x : ℕ → V}
     {α β u : ℕ → V → ℂ} {φ : ℕ → ℕ} {α' : V → Fin 2 → ℂ} {K K₀ : ℝ} (hh : ∀ n, 0 < h n)
     (hr : Tendsto r atTop atTop) (hφ : Tendsto φ atTop atTop) (hu : ∀ n z, ‖u n z‖ = 1)
@@ -228,11 +239,11 @@ private theorem forall_apply_one_eq_zero_and_tendsto_norm_apply_zero {h r : ℕ 
     (hφ.eventually (eventually_lt_norm_sq_of_add_lt_norm_normalCoord hh hL hconf hy)).mono
       fun n hn ↦ by simpa using hn.le
 
-/-- **The rescaled curvature bound passes to radial-gauge limits.** If the curvatures of the
-connection forms `b n` satisfy Taubes's bound `|F| ≤ C r n` at the blown-up points for all large
-`n`, where `h n ^ 2 * r n = 1 / 2`, and the radial connections of the blown-up connection forms
-converge with their first derivatives locally uniformly to `b'`, then the normal curvature
-component of the limit is bounded: `|db'(e₂, e₃)| ≤ C / 2`. -/
+/-- *The rescaled curvature bound passes to radial-gauge limits.* If the curvatures of the
+connection forms $`b n` satisfy Taubes's bound $`|F| \le C r n` at the blown-up points for all large
+$`n`, where $`h(n)^2 \cdot r(n) = 1 / 2`, and the radial connections of the blown-up connection
+forms converge with their first derivatives locally uniformly to {lean}`b'`, then the normal
+curvature component of the limit is bounded: $`|db'(e_2, e_3)| \le C / 2`. -/
 private theorem abs_extDeriv_apply_le_of_tendstoLocallyUniformly_radialConnection
     {h r : ℕ → ℝ} {x : ℕ → V} {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {b' : V → V [⋀^Fin 1]→L[ℝ] ℝ}
     {C : ℝ} (hrh : ∀ n, h n ^ 2 * r n = 1 / 2) (hb : ∀ n, ContDiff ℝ 2 (b n))
@@ -267,14 +278,14 @@ private theorem abs_extDeriv_apply_le_of_tendstoLocallyUniformly_radialConnectio
         exact (extDeriv b' y).le_opNorm _
     _ ≤ C / 2 := by simpa [Fin.prod_univ_two] using hle
 
-/-- **Uniform bounds along a sequence of members of a family.** Let `(b i, α i, β i)`, `i ∈ I`, be
-fields at parameters `r i` with `h i > 0` and `h i ^ 2 * r i = 1 / 2`, with forcings `η i`
-bounded by one constant, curvatures blown up by `h i` about every centre bounded at the origin by
-`A`, and Taubes's coarse bounds `|α i|² ≤ 1 + C / r i` and
-`|β i|² ≤ (C / r i) max (1 - |α i|²) 0 + C / r i ^ 2`, `C ≥ 0`. Along members `ι n` with
-`r (ι n) → ∞` and centres `x n`, at every blown-up point `x n + h (ι n) • y`: the blown-up forcing
-tends to zero, `|α|² ≤ 1 + 2 C / r` and, for large `n`, `|β|² ≤ 2 C / r`, and the curvature
-satisfies `|F| ≤ 2 A r`. -/
+/-- *Uniform bounds along a sequence of members of a family.* Let $`(b i, \alpha i, \beta i)`,
+$`i \in I`, be fields at parameters $`r i` with $`h i > 0` and $`h(i)^2 \cdot r(i) = 1 / 2`, with
+forcings $`\eta i` bounded by one constant, curvatures blown up by $`h i` about every centre bounded
+at the origin by {lean}`A`, and Taubes's coarse bounds $`|\alpha i|^2 \le 1 + C / r i` and
+$`|\beta i|^2 \le (C / r i) \max(1 - |\alpha i|^2, 0) + C / (r i)^2`, $`C \ge 0`. Along members
+$`\iota n` with $`r(\iota n) \to \infty` and centres $`x n`, at every blown-up point
+$`x n + h(\iota n) \cdot y`: the blown-up forcing tends to zero, $`|\alpha|^2 \le 1 + 2 C / r` and,
+for large $`n`, $`|\beta|^2 \le 2 C / r`, and the curvature satisfies $`|F| \le 2 A r`. -/
 private theorem forall_tendsto_sq_smul_and_forall_eventually_norm_sq_le {I : Type*}
     {h r : I → ℝ} {b : I → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α β : I → V → ℂ} {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] {η : I → V → F} {A C : ℝ} (hh : ∀ i, 0 < h i)
@@ -326,32 +337,37 @@ variable {J : AlmostComplexStructure V} {Q : QuadraticForm ℝ V} {o : Orientati
   (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀) (hu₀₁ : ‖u₀‖ = 1)
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- **Confined blow-ups are pulled-back plane vortices up to gauge.** Let `e` be a positively
-oriented unitary frame of `V = ℂ_base × ℂ_normal`, `J e₀ = e₁` and `J e₂ = e₃`, `u₀` a unit
-spinor of the canonical line and `v₀` a second spinor. Let `(b n, α n u₀ + β n v₀)` be smooth
-fields at parameters `r n → ∞`, with scales `h n > 0`, `h n ^ 2 * r n = 1 / 2`, blown up about
-points `x n`: `Bₙ z = h n • b n (x n + h n • z)`. Suppose that
+/-- *Confined blow-ups are pulled-back plane vortices up to gauge.* Let {lean}`e` be a positively
+oriented unitary frame of $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`,
+$`J e_0 = e_1` and $`J e_2 = e_3`, {lean}`u₀` a unit spinor of the canonical line and {lean}`v₀` a
+second spinor. Let $`(b n, \alpha n u_0 + \beta n v_0)` be smooth fields at parameters
+$`r n \to \infty`, with scales $`h n > 0`, $`h(n)^2 \cdot r(n) = 1 / 2`, blown up about points
+$`x n`: $`B_n z = h n \cdot b n (x n + h n \cdot z)`. Suppose that
 
-* at each point `y`, for all large `n`, the fields solve the large-parameter equations
-  `∑ₖ c(eₖ) ∇_{b n, eₖ} (α n u₀ + β n v₀) = 0`,
-  `F + ⋆F = (r n / 4) ω - q(√(r n) (α n u₀ + β n v₀)) - η n` at `x n + h n • y`, with blown-up
-  forcing `h n ^ 2 • η n (x n + h n • y) → 0`, and satisfy the coarse bounds
-  `|α n|² ≤ 1 + K / r n`, `|β n|² ≤ K / r n` and the curvature bound `|F| ≤ C r n` there;
+* at each point $`y`, for all large $`n`, the fields solve the large-parameter equations
+  $`\sum_k c(e_k) \nabla_{b n, e_k} (\alpha n u_0 + \beta n v_0) = 0`,
+  $`F + \star F = (r n / 4) \omega - q(\sqrt{r n} (\alpha n u_0 + \beta n v_0)) - \eta n` at
+  $`x n + h n \cdot y`, with blown-up forcing $`(h n)^2 \cdot \eta n (x n + h n \cdot y) \to 0`, and
+  satisfy the coarse bounds $`|\alpha n|^2 \le 1 + K / r n`, $`|\beta n|^2 \le K / r n` and the
+  curvature bound $`|F| \le C r n` there;
 * on every ball about the origin and for every order, the derivatives of the blown-up curvatures
-  `dBₙ` and the iterated covariant derivatives `∇ʲ_{Bₙ}` of the blown-up `α n` and `β n` are
-  bounded uniformly in `n`;
-* for every `σ < 1` there is `L` such that, on each ball of radius `R h n` about `x n` and for all
-  large `n`, every point with `|α n|² ≤ σ` lies within distance `L h n` of a zero of `α n`;
-* on each ball of radius `R h n` about `x n`, for all large `n`, every zero `w` of `α n` has normal
-  coordinate `|z(w - x n)| ≤ K₀ h n`.
+  $`dB_n` and the iterated covariant derivatives $`\nabla^j_{B_n}` of the blown-up $`\alpha n` and
+  $`\beta n` are bounded uniformly in $`n`;
+* for every $`\sigma < 1` there is $`L` such that, on each ball of radius $`R h n` about $`x n` and
+  for all large $`n`, every point with $`|\alpha n|^2 \le \sigma` lies within distance $`L h n` of a
+  zero of $`\alpha n`;
+* on each ball of radius $`R h n` about $`x n`, for all large $`n`, every zero $`w` of $`\alpha n`
+  has normal coordinate $`|z(w - x n)| \le K_0 h n`.
 
-Then there are a subsequence `φ`, a multiset `s` and a smooth plane vortex `ξ` with the
-degree-`card s` end framing, whose section `α_ξ` vanishes exactly at the points of `s` with their
-multiplicities, and a smooth function `g` with `|g| = 1`, such that, in every order and locally
-uniformly on `V`, the blown-up fields in radial gauge centred at the origin converge to the gauge
-transform by `g` of the pullback of `ξ` along the normal coordinate `z`: the radial connections
-`K (dB_{φ n})` to `b_ξ ∘ z - Im (g⁻¹ dg)`, and the transformed coefficients
-`(u_{φ n} α (φ n), u_{φ n} β (φ n))` to `(g · (α_ξ ∘ z), 0)`. -/
+Then there are a subsequence $`\varphi`, a multiset $`s` and a smooth plane vortex $`\xi` with the
+degree-$`\operatorname{card} s` end framing, whose section $`\alpha_{\xi}` vanishes exactly at the
+points of $`s` with their multiplicities, and a smooth function $`g` with $`|g| = 1`, such that, in
+every order and locally uniformly on {lean}`V`, the blown-up fields in radial gauge centred at the
+origin converge to the gauge transform by $`g` of the pullback of $`\xi` along the normal coordinate
+$`z`: the radial connections $`K(dB_{\varphi n})` to
+$`b_{\xi} \circ z - \operatorname{Im}(g^{-1}(dg))`, and the transformed coefficients
+$`(u_{\varphi n} \alpha(\varphi n), u_{\varphi n} \beta(\varphi n))` to
+$`(g \cdot (\alpha_{\xi} \circ z), 0)`. -/
 theorem exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale
     (v₀ : positiveHalfSpinors o ρ) {h r : ℕ → ℝ} {x : ℕ → V}
     {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α β : ℕ → V → ℂ} {η : ℕ → V → ⋀[ℝ]^2 V} {K C K₀ : ℝ}
@@ -434,24 +450,26 @@ theorem exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale
     exact hconvα m
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hu₀ hu₀₁ in
-/-- **Confined blow-ups of a family of solutions are pulled-back plane vortices up to gauge.** Let
-`e`, `J`, `u₀` and `v₀` be as in
-`exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`, and let
-`(b i, α i u₀ + β i v₀)`, `i ∈ I`, be smooth fields on `V` at parameters `r i`, with `h i > 0` and
-`h i ^ 2 * r i = 1 / 2`, satisfying the uniform hypotheses of Taubes's zero localization
-(`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`): the large-parameter equations
-everywhere with bounded forcing, bounds in every order on the fields blown up about every centre,
-the projected Weitzenböck inequality and gradient inequality for `|α|²`, Taubes's coarse bounds, and
-his quadratic bound on the defect energy of balls, all with constants independent of `i`. Let
-`ι n` be members with `r (ι n) → ∞` and `x n` centres such that, on each ball of radius
-`R h (ι n)` about `x n` and for all large `n`, every zero `w` of `α (ι n)` has normal coordinate
-`|z(w - x n)| ≤ K₀ h (ι n)`.
+/-- *Confined blow-ups of a family of solutions are pulled-back plane vortices up to gauge.* Let
+{lean}`e`, {lean}`J`, {lean}`u₀` and {lean}`v₀` be as in
+{name}`exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale`, and let
+$`(b i, \alpha i u_0 + \beta i v_0)`, $`i \in I`, be smooth fields on {lean}`V` at parameters
+$`r i`, with $`h i > 0` and $`h(i)^2 \cdot r(i) = 1 / 2`, satisfying the uniform hypotheses of
+Taubes's zero localization ({name}`exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`): the
+large-parameter equations everywhere with bounded forcing, bounds in every order on the fields blown
+up about every centre, the projected Weitzenböck inequality and gradient inequality for
+$`|\alpha|^2`, Taubes's coarse bounds, and his quadratic bound on the defect energy of balls, all
+with constants independent of $`i`. Let $`\iota n` be members with $`r(\iota n) \to \infty` and
+$`x n` centres such that, on each ball of radius $`R h(\iota n)` about $`x n` and for all large
+$`n`, every zero $`w` of $`\alpha(\iota n)` has normal coordinate
+$`|z(w - x n)| \le K_0 h (\iota n)`.
 
-Then there are a subsequence `φ`, a multiset `s`, a smooth plane vortex `ξ` with the
-degree-`card s` end framing whose section vanishes exactly at the points of `s` with their
-multiplicities, and a smooth function `g` with `|g| = 1`, such that, in every order and locally
-uniformly on `V`, the fields of `ι (φ n)` blown up about `x (φ n)`, in radial gauge centred at the
-origin, converge to the gauge transform by `g` of the pullback of `ξ` along the normal coordinate.
+Then there are a subsequence $`\varphi`, a multiset $`s`, a smooth plane vortex $`\xi` with the
+degree-$`\operatorname{card} s` end framing whose section vanishes exactly at the points of $`s`
+with their multiplicities, and a smooth function $`g` with $`|g| = 1`, such that, in every order and
+locally uniformly on {lean}`V`, the fields of $`\iota(\varphi n)` blown up about $`x(\varphi n)`, in
+radial gauge centred at the origin, converge to the gauge transform by $`g` of the pullback of
+$`\xi` along the normal coordinate.
 -/
 theorem exists_strictMono_vortex_tendstoLocallyUniformly_radialGauge_rescale_of_family
     [MeasurableSpace V] [BorelSpace V] {μ : Measure V} [μ.IsAddHaarMeasure] {I : Type*}

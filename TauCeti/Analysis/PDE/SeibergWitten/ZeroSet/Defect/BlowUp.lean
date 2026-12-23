@@ -9,60 +9,67 @@ public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Defect.Energy
 import TauCeti.Analysis.PDE.SeibergWitten.Rescaling
 import TauCeti.MeasureTheory.Integral.Dilation
 import TauCeti.MeasureTheory.Measure.Lebesgue.EqHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic defect bound in blown-up coordinates
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β` and defect energy
-`E_r(B) = (r / 4) ∫_B |1 - |α|² - |β|²|` (`TauCeti.SeibergWitten.defectMeasure`). Its natural
-length scale is `h = (2 r)^(-1/2)`, and the blow-up of the solution about a point `x₀` of a flat
-chart is its pullback along `z ↦ x₀ + h • z`
-(`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`). This file shows that Taubes's quadratic upper
-bound on the defect energy turns into a quadratic bound on the defect of the blown-up fields, and
-that this bound passes to their limits.
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta` and defect energy
+$`E_r(B) = (r / 4) \int_B \lvert 1 - \lvert\alpha\rvert^2 - \lvert\beta\rvert^2 \rvert`
+({name}`TauCeti.SeibergWitten.defectMeasure`). Its natural length scale is $`h = (2 r)^{-1/2}`, and
+the blow-up of the solution about a point $`x_0` of a flat chart is its pullback along
+$`z \mapsto x_0 + h \cdot z` ({module}`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`). This file
+shows that Taubes's quadratic upper bound on the defect energy turns into a quadratic bound on the
+defect of the blown-up fields, and that this bound passes to their limits.
 
-**Change of variables.** Over the preimage of a set `s` under the blow-up, the blown-up defect
-density `|1 - |α|² - |β|²|` integrates to `8 h² |h|⁻ⁿ E_r(s)`, where `n` is the dimension of the
-chart (`TauCeti.SeibergWitten.setLIntegral_preimage_add_smul_eq_mul_defectMeasure`): the
-change of variables contributes `|h|⁻ⁿ`, and `4 / r = 8 h²`. In dimension four the factor is
-`8 / h²`, so a bound `E_r(B_σ) ≤ C σ²` on the balls about a point becomes the scale-free bound
-`∫_{B_R} |1 - |α|² - |β|²| ≤ 8 C R²` on the blown-up balls of radius `R`. This is why the
-quadratic growth of the defect energy, rather than the growth `σ⁴` of the volume, is the right
-normalization for the blow-up.
+*Change of variables.* Over the preimage of a set $`s` under the blow-up, the blown-up defect
+density $`\lvert 1 - \lvert\alpha\rvert^2 - \lvert\beta\rvert^2 \rvert` integrates to
+$`8 h^2 \lvert h\rvert^{-n} E_r(s)`, where $`n` is the dimension of the chart
+({forward}`TauCeti.SeibergWitten.setLIntegral_preimage_add_smul_eq_mul_defectMeasure`): the change
+of variables contributes $`\lvert h\rvert^{-n}`, and $`4 / r = 8 h^2`. In dimension four the factor
+is $`8 / h^2`, so a bound $`E_r(B_{\sigma}) \le C \sigma^2` on the balls about a point becomes the
+scale-free bound
+$`\int_{B_R} \lvert 1 - \lvert\alpha\rvert^2 - \lvert\beta\rvert^2 \rvert \le 8 C R^2` on the
+blown-up balls of radius $`R`. This is why the quadratic growth of the defect energy, rather than
+the growth $`\sigma^4` of the volume, is the right normalization for the blow-up.
 
-**The bound for one solution.** Taubes's monotonicity inequality gives `E_r(B_σ) ≤ C σ²` only
-for radii `c₀ / √r ≤ σ ≤ σ₀` (`TauCeti.exists_forall_measure_closedBall_le_of_ae_le`). Below the
-smallest scale `c₀ / √r = √2 c₀ h` the bound at that scale still applies, since the balls grow.
-So the blown-up defect satisfies
-`∫_{B_R(y)} |1 - |α|² - |β|²| ≤ 8 C (1 + 2 c₀²) R²` for every `R ≥ 1` with `h R ≤ σ₀`
-(`TauCeti.SeibergWitten.setLIntegral_ball_comp_add_smul_le`).
+*The bound for one solution.* Taubes's monotonicity inequality gives
+$`E_r(B_{\sigma}) \le C \sigma^2` only for radii $`c_0 / \sqrt{r} \le \sigma \le \sigma_0`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.UpperDensity")}`TauCeti.exists_forall_measure_closedBall_le_of_ae_le`).
+Below the smallest scale $`c_0 / \sqrt{r} = \sqrt{2} c_0 h` the bound at that scale still applies,
+since the balls grow. So the blown-up defect satisfies
+$`\int_{B_R(y)} \lvert 1 - \lvert\alpha\rvert^2 - \lvert\beta\rvert^2 \rvert \le 8 C (1 + 2 c_0^2) R^2`
+for every $`R \ge 1` with $`h R \le \sigma_0`
+({forward}`TauCeti.SeibergWitten.setLIntegral_ball_comp_add_smul_le`).
 
-**The bound for blown-up limits.** Along solutions with `r → ∞`, the scale `h` tends to zero, so
-the range `h R ≤ σ₀` eventually contains every radius. If the moduli of the blown-up sections
-converge pointwise to `|α|` and those of the blown-up `β` to zero, Fatou's lemma gives
-`∫_{B_R(y)} |1 - |α|²| ≤ 8 C (1 + 2 c₀²) R²` for every `R ≥ 1`
-(`TauCeti.SeibergWitten.setLIntegral_ball_abs_one_sub_norm_sq_le_of_tendsto`), and in
-particular `∫_{B_R(y)} (1 - |α|²) ≤ 8 C (1 + 2 c₀²) R²`
-(`TauCeti.SeibergWitten.setIntegral_ball_one_sub_norm_sq_le_of_tendsto`). Only the moduli enter,
-so no gauge needs to be fixed for this convergence. The last bound is the quadratic growth
+*The bound for blown-up limits.* Along solutions with $`r \to \infty`, the scale $`h` tends to zero,
+so the range $`h R \le \sigma_0` eventually contains every radius. If the moduli of the blown-up
+sections converge pointwise to $`|\alpha|` and those of the blown-up $`\beta` to zero, Fatou's lemma
+gives $`\int_{B_R(y)} \lvert 1 - \lvert\alpha\rvert^2 \rvert \le 8 C (1 + 2 c_0^2) R^2` for every
+$`R \ge 1` ({forward}`TauCeti.SeibergWitten.setLIntegral_ball_abs_one_sub_norm_sq_le_of_tendsto`),
+and in particular $`\int_{B_R(y)} (1 - \lvert\alpha\rvert^2) \le 8 C (1 + 2 c_0^2) R^2`
+({forward}`TauCeti.SeibergWitten.setIntegral_ball_one_sub_norm_sq_le_of_tendsto`). Only the moduli
+enter, so no gauge needs to be fixed for this convergence. The last bound is the quadratic growth
 hypothesis of the classification of zero-free flat limits
-(`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero`):
-in four dimensions it excludes the limit `α ≡ 0`, whose defect grows like `R⁴`.
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ConfinedLimit")}`TauCeti.SeibergWitten.norm_eq_one_and_eq_neg_phaseForm_of_sum_covariantDeriv_smul_eq_zero`):
+in four dimensions it excludes the limit $`\alpha \equiv 0`, whose defect grows like $`R^4`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.setLIntegral_preimage_add_smul_eq_mul_defectMeasure`: the blown-up
-  defect integrates to `8 h² |h|⁻ⁿ` times the defect energy.
-* `TauCeti.SeibergWitten.setLIntegral_ball_comp_add_smul_le`: the quadratic bound on the blown-up
-  defect of one solution.
-* `TauCeti.SeibergWitten.setLIntegral_ball_abs_one_sub_norm_sq_le_of_tendsto`,
-  `TauCeti.SeibergWitten.setIntegral_ball_one_sub_norm_sq_le_of_tendsto`: the quadratic bound on
-  the defect of a blown-up limit.
+* {forward}`TauCeti.SeibergWitten.setLIntegral_preimage_add_smul_eq_mul_defectMeasure`: the blown-up
+  defect integrates to $`8 h^2 \lvert h\rvert^{-n}` times the defect energy.
+* {forward}`TauCeti.SeibergWitten.setLIntegral_ball_comp_add_smul_le`: the quadratic bound on the
+  blown-up defect of one solution.
+* {forward}`TauCeti.SeibergWitten.setLIntegral_ball_abs_one_sub_norm_sq_le_of_tendsto`,
+  {forward}`TauCeti.SeibergWitten.setIntegral_ball_one_sub_norm_sq_le_of_tendsto`: the quadratic
+  bound on the defect of a blown-up limit.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Propositions 3.1 and 4.2.
 -/
 
@@ -77,11 +84,13 @@ variable {E F G H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [NormedAddCommGroup G]
   [NormedAddCommGroup H] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- **The defect energy in blown-up coordinates.** Pull a field back along the blow-up
-`z ↦ x₀ + h • z` at the scale `h ≠ 0` of the parameter `r`, `h² r = 1 / 2`. Over the preimage of
-a set `s`, the blown-up defect density `|1 - |φ|² - |β|²|` integrates to `8 h² |h|⁻ⁿ` times the
-defect energy `E_r(s) = (r / 4) ∫_s |1 - |φ|² - |β|²|`, where `n` is the dimension of `E`. In
-dimension four the factor is `8 / h²`. -/
+/-- *The defect energy in blown-up coordinates.* Pull a field back along the blow-up
+$`z \mapsto x_0 + h \cdot z` at the scale $`h \ne 0` of the parameter {lean}`r`, $`h^2 r = 1 / 2`.
+Over the preimage of a set {lean}`s`, the blown-up defect density
+$`\lvert 1 - \lvert\varphi\rvert^2 - \lvert\beta\rvert^2 \rvert` integrates to
+$`8 h^2 \lvert h\rvert^{-n}` times the defect energy
+$`E_r(s) = (r / 4) \int_s \lvert 1 - \lvert\varphi\rvert^2 - \lvert\beta\rvert^2 \rvert`, where $`n`
+is the dimension of {lean}`E`. In dimension four the factor is $`8 / h^2`. -/
 theorem setLIntegral_preimage_add_smul_eq_mul_defectMeasure {r h : ℝ} (hh : h ≠ 0)
     (hr : h ^ 2 * r = 1 / 2) (φ : E → G) (β : E → F) (x₀ : E) (s : Set E) :
     ∫⁻ z in (fun z ↦ x₀ + h • z) ⁻¹' s,
@@ -99,15 +108,15 @@ theorem setLIntegral_preimage_add_smul_eq_mul_defectMeasure {r h : ℝ} (hh : h 
   field_simp
   linarith
 
-/-- **The quadratic bound on the blown-up defect.** Let `E` have dimension four and let
-`h² r = 1 / 2`, `h > 0`. Suppose that the defect energy of the closed balls about
-`p = x₀ + h • y` satisfies Taubes's quadratic upper bound `E_r(B_σ(p)) ≤ C σ²` for every radius
-`c₀ / √r ≤ σ ≤ σ₀`. Then, for every `R ≥ 1` with `h R ≤ σ₀`, the defect of the fields blown up
-about `x₀` satisfies
+/-- *The quadratic bound on the blown-up defect.* Let {lean}`E` have dimension four and let
+$`h^2 r = 1 / 2`, $`h > 0`. Suppose that the defect energy of the closed balls about
+$`p = x_0 + h \cdot y` satisfies Taubes's quadratic upper bound $`E_r(B_{\sigma}(p)) \le C \sigma^2`
+for every radius $`c_0 / \sqrt{r} \le \sigma \le \sigma_0`. Then, for every $`R \ge 1` with
+$`h R \le \sigma_0`, the defect of the fields blown up about {lean}`x₀` satisfies
 
-`∫_{B_R(y)} |1 - |φ (x₀ + h • z)|² - |β (x₀ + h • z)|²| dz ≤ 8 C (1 + 2 c₀²) R²`,
+$`\int_{B_R(y)} \lvert 1 - \lvert\varphi(x_0 + h \cdot z)\rvert^2 - \lvert\beta(x_0 + h \cdot z)\rvert^2 \rvert \, dz \le 8 C (1 + 2 c_0^2) R^2`,
 
-with a constant independent of `r`. -/
+with a constant independent of {lean}`r`. -/
 theorem setLIntegral_ball_comp_add_smul_le (hE : finrank ℝ E = 4) {r h c₀ σ₀ C R : ℝ}
     (hh : 0 < h) (hr : h ^ 2 * r = 1 / 2) (hC : 0 ≤ C) {φ : E → G} {β : E → F} {x₀ y : E}
     (hbound : ∀ σ, c₀ / √r ≤ σ → σ ≤ σ₀ →
@@ -153,14 +162,15 @@ theorem setLIntegral_ball_comp_add_smul_le (hE : finrank ℝ E = 4) {r h c₀ σ
         nlinarith [mul_nonneg (mul_nonneg hC (sq_nonneg c₀))
           (sub_nonneg.2 (one_le_pow₀ (n := 2) hR))])
 
-/-- **The quadratic bound on the defect of a blown-up limit.** Let `E` have dimension four, and
-consider fields `φ i`, `β i` at parameters `r i → ∞` with scales `h i > 0`, `(h i)² (r i) = 1 / 2`,
-blown up about points `x i`. Suppose that, eventually, the defect energy of the closed balls about
-`x i + h i • y` satisfies Taubes's quadratic upper bound `E_{r i}(B_σ) ≤ C σ²` for every radius
-`c₀ / √(r i) ≤ σ ≤ σ₀`, and that on the ball `B_R(y)`, `R ≥ 1`, the moduli of the blown-up fields
-converge pointwise, `|φ i (x i + h i • z)| → |α z|` and `|β i (x i + h i • z)| → 0`. Then
+/-- *The quadratic bound on the defect of a blown-up limit.* Let {lean}`E` have dimension four, and
+consider fields $`\varphi i`, $`\beta i` at parameters $`r i \to \infty` with scales $`h i > 0`,
+$`(h i)^2 (r i) = 1 / 2`, blown up about points $`x i`. Suppose that, eventually, the defect energy
+of the closed balls about $`x i + h i \cdot y` satisfies Taubes's quadratic upper bound
+$`E_{r i}(B_{\sigma}) \le C \sigma^2` for every radius $`c_0 / \sqrt{r i} \le \sigma \le \sigma_0`,
+and that on the ball $`B_R(y)`, $`R \ge 1`, the moduli of the blown-up fields converge pointwise,
+$`|\varphi i (x i + h i \cdot z)| \to |\alpha z|` and $`|\beta i (x i + h i \cdot z)| \to 0`. Then
 
-`∫_{B_R(y)} |1 - |α|²| ≤ 8 C (1 + 2 c₀²) R²`. -/
+$`\int_{B_R(y)} \lvert 1 - \lvert\alpha\rvert^2 \rvert \le 8 C (1 + 2 c_0^2) R^2`. -/
 theorem setLIntegral_ball_abs_one_sub_norm_sq_le_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     [l.IsCountablyGenerated] (hE : finrank ℝ E = 4) {C c₀ σ₀ R : ℝ} (hC : 0 ≤ C)
     (hσ₀ : 0 < σ₀) (hR : 1 ≤ R) {r h : ι → ℝ} (hh : ∀ i, 0 < h i)
@@ -213,10 +223,10 @@ theorem setLIntegral_ball_abs_one_sub_norm_sq_le_of_tendsto {ι : Type*} {l : Fi
     _ ≤ liminf (fun i ↦ ∫⁻ z in ball y R, f i z ∂μ) l := lintegral_liminf_le' hmeas
     _ ≤ _ := liminf_le_of_frequently_le' hle.frequently
 
-/-- **The quadratic growth of the defect of a blown-up limit.** Under the hypotheses of
-`TauCeti.SeibergWitten.setLIntegral_ball_abs_one_sub_norm_sq_le_of_tendsto`, the defect of the
-limit satisfies `∫_{B_R(y)} (1 - |α|²) ≤ 8 C (1 + 2 c₀²) R²`. This is the quadratic growth
-hypothesis of the classification of zero-free flat limits. -/
+/-- *The quadratic growth of the defect of a blown-up limit.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.setLIntegral_ball_abs_one_sub_norm_sq_le_of_tendsto`, the defect of the
+limit satisfies $`\int_{B_R(y)} (1 - \lvert\alpha\rvert^2) \le 8 C (1 + 2 c_0^2) R^2`. This is the
+quadratic growth hypothesis of the classification of zero-free flat limits. -/
 theorem setIntegral_ball_one_sub_norm_sq_le_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     [l.IsCountablyGenerated] (hE : finrank ℝ E = 4) {C c₀ σ₀ R : ℝ} (hC : 0 ≤ C)
     (hσ₀ : 0 < σ₀) (hR : 1 ≤ R) {r h : ι → ℝ} (hh : ∀ i, 0 < h i)

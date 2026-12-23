@@ -12,48 +12,58 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The initial vortex graft at the scale of the large parameter
 
 In Taubes's construction of Seiberg–Witten solutions from pseudoholomorphic curves, the leading
 equations in a normal plane of the curve are the plane vortex equations with curvature coefficient
-`r / 4`, that is `TauCeti.Vortex.coupledEquation c` with coupling `c = 2 r`, the equation
-`*iF_a = c (1 - |α|²) / 8`. Writing `h = (2 r)^(-1/2)` for the length scale of the vortices,
-the coupling is `c = h⁻²`. The gluing measures the defect of an approximate solution in the norm
-`F_(r,s-1)` of `TauCeti.SeibergWitten.rescaledTargetNormSq s h`, after normalizing its rows as the
-Seiberg–Witten section does: the curvature row is multiplied by `λ⁻² = h²` and the rows of
-`∂bar_a α` by `λ⁻¹ = h`. This normalized defect is `TauCeti.Vortex.scaledCoupledEquation h x`, and
-for `h ≠ 0` the normalized defect of `dilateField h⁻¹ x` at `z` is the plane vortex defect of `x`
-at `w = h⁻¹ z` (`TauCeti.Vortex.scaledCoupledEquation_dilateField_inv`); both are in
-`TauCeti.Analysis.PDE.Vortex.Dilation.Basic`.
+$`r / 4`, that is {forward_lean}`TauCeti.Vortex.coupledEquation c` with coupling $`c = 2 r`, the
+equation $`{*}iF_a = c (1 - |\alpha|^2) / 8`. Writing $`h = (2 r)^{-1/2}` for the length scale of
+the vortices, the coupling is $`c = h^{-2}`. The gluing measures the defect of an approximate
+solution in the norm $`F_{r,s-1}` of {name}`TauCeti.SeibergWitten.rescaledTargetNormSq` at $`s` and
+$`h`, after normalizing its rows as the Seiberg–Witten section does: the curvature row is multiplied
+by $`\lambda^{-2} = h^2` and the rows of $`\bar\partial_a \alpha` by $`\lambda^{-1} = h`. This
+normalized defect is {forward_lean}`TauCeti.Vortex.scaledCoupledEquation h x`, and for $`h \ne 0`
+the normalized defect of {forward_lean (ns := TauCeti.Vortex)}`dilateField h⁻¹ x` at $`z` is the
+plane vortex defect of $`x` at $`w = h^{-1} z`
+({name}`TauCeti.Vortex.scaledCoupledEquation_dilateField_inv`); both are in
+{module}`TauCeti.Analysis.PDE.Vortex.Dilation.Basic`.
 
-A plane field `x` in the coordinate `w` in which vortices have unit size is moved to the coordinate
-`z = h w` by `dilateField h⁻¹ x`, the pullback by `z ↦ h⁻¹ z`, which multiplies the connection by
-`h⁻¹`. This file shows:
+A plane field $`x` in the coordinate $`w` in which vortices have unit size is moved to the
+coordinate $`z = h w` by {forward_lean (ns := TauCeti.Vortex)}`dilateField h⁻¹ x`, the pullback by
+$`z \mapsto h^{-1} z`, which multiplies the connection by $`h^{-1}`. This file shows:
 
-* **The norm of a moved defect.** For `h > 0` and `x` of class `Cˢ`, the squared `F_(r,s-1)` norm
-  of the normalized defect of `dilateField h⁻¹ x` is `h²` times the squared unit-scale norm
-  `∑_{j < s} ‖Dʲ equation x‖₂²` of the plane defect
-  (`TauCeti.Vortex.rescaledTargetNormSq_scaledCoupledEquation_dilateField_inv`). The factor `h²`
-  is the area element of the change of coordinates `w = h⁻¹ z`.
-* **The initial vortex graft at unit scale.** The graft `TauCeti.Vortex.vortexGraft` of the
-  normalized vortex `y_a` into the exterior vacuum with the dilated cutoff `w ↦ φ (w / R)` solves
-  the plane vortex equation off the annulus `φ.rIn R ≤ |w| ≤ φ.rOut R`, and every derivative of its
-  defect is `O(exp (-c' φ.rIn R))` there for every `c' < 1 / 2`. Integrating over the disc of
-  radius `φ.rOut R` and absorbing its area `π (φ.rOut R)²` into a slightly faster rate gives, for
-  every `c < 1 / 2`, `∑_{j < s} ‖Dʲ equation (graft)‖₂² ≤ K exp (-2 c φ.rIn R)`, uniformly over a
-  bounded window of divisor coefficients
-  (`TauCeti.Vortex.exists_rescaledTargetNormSq_one_equation_vortexGraft_le`).
-* **The initial vortex graft at the scale `h`.** Hence the normalized defect of the graft moved to
-  the scale `h` has squared `F_(r,s-1)` norm at most `K h² exp (-2 c φ.rIn R)`, with `K`
-  independent of `h`, `R` and the coefficients
-  (`TauCeti.Vortex.exists_rescaledTargetNormSq_scaledCoupledEquation_vortexGraft_le`). For a cutoff
-  of fixed radius `ρ` in the coordinate `z`, that is `R = ρ / h`, this is
-  `K h² exp (-2 c φ.rIn ρ / h)` for all small `h`
-  (`TauCeti.Vortex.exists_rescaledTargetNormSq_scaledCoupledEquation_vortexGraft_div_le`): in terms
-  of `r`, the squared residual of the flat normal-disc graft is
-  `O(r⁻¹ exp (-2 c φ.rIn ρ √(2 r)))`.
+* *The norm of a moved defect.* For $`h > 0` and $`x` of class $`C^s`, the squared $`F_{r,s-1}` norm
+  of the normalized defect of {forward_lean (ns := TauCeti.Vortex)}`dilateField h⁻¹ x` is $`h^2`
+  times the squared unit-scale norm $`\sum_{j < s} \|D^j \operatorname{equation}(x)\|_2^2` of the
+  plane defect
+  ({forward}`TauCeti.Vortex.rescaledTargetNormSq_scaledCoupledEquation_dilateField_inv`). The factor
+  $`h^2` is the area element of the change of coordinates $`w = h^{-1} z`.
+* *The initial vortex graft at unit scale.* The graft {name}`TauCeti.Vortex.vortexGraft` of the
+  normalized vortex $`y_a` into the exterior vacuum with the dilated cutoff
+  $`w \mapsto \varphi (w / R)` solves the plane vortex equation off the annulus
+  $`\operatorname{rIn}(\varphi) R \le |w| \le \operatorname{rOut}(\varphi) R`, and every derivative
+  of its defect is $`O(\exp(-c' \operatorname{rIn}(\varphi) R))` there for every $`c' < 1 / 2`.
+  Integrating over the disc of radius $`\operatorname{rOut}(\varphi) R` and absorbing its area
+  $`\pi (\operatorname{rOut}(\varphi) R)^2` into a slightly faster rate gives, for every
+  $`c < 1 / 2`,
+  $`\sum_{j < s} \|D^j \operatorname{equation}(\mathrm{graft})\|_2^2 \le K \exp(-2 c \operatorname{rIn}(\varphi) R)`,
+  uniformly over a bounded window of divisor coefficients
+  ({forward}`TauCeti.Vortex.exists_rescaledTargetNormSq_one_equation_vortexGraft_le`).
+* *The initial vortex graft at the scale $`h`.* Hence the normalized defect of the graft moved to
+  the scale $`h` has squared $`F_{r,s-1}` norm at most
+  $`K h^2 \exp(-2 c \operatorname{rIn}(\varphi) R)`, with $`K` independent of $`h`, $`R` and the
+  coefficients
+  ({forward}`TauCeti.Vortex.exists_rescaledTargetNormSq_scaledCoupledEquation_vortexGraft_le`). For
+  a cutoff of fixed radius $`\rho` in the coordinate $`z`, that is $`R = \rho / h`, this is
+  $`K h^2 \exp(-2 c \operatorname{rIn}(\varphi) \rho / h)` for all small $`h`
+  ({forward}`TauCeti.Vortex.exists_rescaledTargetNormSq_scaledCoupledEquation_vortexGraft_div_le`):
+  in terms of $`r`, the squared residual of the flat normal-disc graft is
+  $`O(r^{-1} \exp(-2 c \operatorname{rIn}(\varphi) \rho \sqrt{2 r}))`.
 
 These are statements about the flat plane model of one normal disc; the curvature of the normal
 tube, the background connection and the clutching with the exterior solution on a four-manifold
@@ -61,7 +71,7 @@ are not treated here.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -74,10 +84,10 @@ open scoped ContDiff
 
 namespace TauCeti.Vortex
 
-/-- **The norm of a defect moved to the scale `h`.** For `h > 0` and a field `x` of class `Cˢ`,
-the squared `F_(r,s-1)` norm at the scale `h` of the normalized defect of `dilateField h⁻¹ x` is
-`h²` times the squared unit-scale norm of the plane vortex defect of `x`:
-`‖·‖_(F_(r,s-1))² = h² ∑_{j < s} ‖Dʲ equation x‖₂²`. -/
+/-- *The norm of a defect moved to the scale {lean}`h`.* For $`h > 0` and a field {lean}`x` of class
+$`C^s`, the squared $`F_{r,s-1}` norm at the scale {lean}`h` of the normalized defect of
+{lean}`dilateField h⁻¹ x` is $`h^2` times the squared unit-scale norm of the plane vortex defect of
+{lean}`x`: $`\|\cdot\|_{F_{r,s-1}}^2 = h^2 \sum_{j < s} \|D^j \operatorname{equation}(x)\|_2^2`. -/
 theorem rescaledTargetNormSq_scaledCoupledEquation_dilateField_inv {s : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ s x) {h : ℝ} (hh : 0 < h) :
     rescaledTargetNormSq s h (scaledCoupledEquation h (dilateField h⁻¹ x)) =
@@ -95,9 +105,10 @@ theorem rescaledTargetNormSq_scaledCoupledEquation_dilateField_inv {s : ℕ}
 
 variable {m : ℕ}
 
-/-- The squared `L²` norm of a derivative of the defect of the graft with the dilated cutoff
-`w ↦ φ (w / R)`, bounded pointwise by `C`, is at most `C² π (φ.rOut R)²`: the defect vanishes off
-the disc of radius `φ.rOut R`. -/
+/-- The squared $`L^2` norm of a derivative of the defect of the graft with the dilated cutoff
+$`w \mapsto \varphi (w / R)`, bounded pointwise by {lean}`C`, is at most
+$`C^2 \pi (\operatorname{rOut}(\varphi) R)^2`: the defect vanishes off the disc of radius
+$`\operatorname{rOut}(\varphi) R`. -/
 private theorem lpNorm_iteratedFDeriv_equation_vortexGraft_sq_le (hm : 0 < m)
     (f : ContDiffBump (0 : ℝ)) (φ : ContDiffBump (0 : ℂ)) {R : ℝ} (hR : 0 < R)
     (hrOut : f.rOut < (φ.rIn * R) ^ 2) (a : Fin m → ℂ) (j : ℕ) {C : ℝ}
@@ -123,11 +134,14 @@ private theorem lpNorm_iteratedFDeriv_equation_vortexGraft_sq_le (hm : 0 < m)
           (.of_forall (Function.support_subset_iff'.1 hsupp)) hC₀ (.of_forall hC)) 2
     _ = _ := by rw [mul_pow, hμ, mul_comm]
 
-/-- **The defect of the initial vortex graft at unit scale.** Let `m ≥ 1`, `S` a bounded set of
-divisor coefficients, `φ` a bump function on `ℂ`, `s` an order and `c < 1 / 2` a rate. There is
-`K` such that for every `R > 0` with `f.rOut < (φ.rIn R)²` and every `a ∈ S`, the vortex defect of
-the graft of the normalized vortex `y_a` with the dilated cutoff `w ↦ φ (w / R)` satisfies
-`∑_{j < s} ‖Dʲ equation (graft)‖₂² ≤ K exp (-2 c φ.rIn R)`. -/
+/-- *The defect of the initial vortex graft at unit scale.* Let $`m \ge 1`, {lean}`S` a bounded set
+of divisor coefficients, {lean}`φ` a bump function on $`\mathbb{C}`, {lean}`s` an order and
+$`c < 1 / 2` a rate. There is $`K` such that for every $`R > 0` with
+$`\operatorname{rOut}(f) < (\operatorname{rIn}(\varphi) R)^2` and every $`a \in S`, the vortex
+defect of the graft of the normalized vortex $`y_a` with the dilated cutoff
+$`w \mapsto \varphi (w / R)` satisfies
+$`\sum_{j < s} \|D^j \operatorname{equation}(\mathrm{graft})\|_2^2 \le K \exp(-2 c \operatorname{rIn}(\varphi) R)`.
+-/
 theorem exists_rescaledTargetNormSq_one_equation_vortexGraft_le (hm : 0 < m)
     (f : ContDiffBump (0 : ℝ)) (φ : ContDiffBump (0 : ℂ)) {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) (s : ℕ) {c : ℝ} (hc : c < 1 / 2) :
@@ -164,12 +178,13 @@ theorem exists_rescaledTargetNormSq_one_equation_vortexGraft_le (hm : 0 < m)
           (2 / (2 * (c' - c) * φ.rIn) ^ 2) := by gcongr
     _ = _ := by ring
 
-/-- **The residual of the initial vortex graft at the scale `h`.** Let `m ≥ 1`, `S` a bounded set
-of divisor coefficients, `φ` a bump function on `ℂ`, `s` an order and `c < 1 / 2` a rate. There
-is `K` such that for every scale `h > 0`, every `R > 0` with `f.rOut < (φ.rIn R)²` and every
-`a ∈ S`, the graft of the normalized vortex `y_a` with the dilated cutoff `w ↦ φ (w / R)`, moved
-to the coordinate `z = h w`, has normalized defect at coupling `h⁻²` of `F_(r,s-1)` norm
-`‖·‖_(F_(r,s-1))² ≤ K h² exp (-2 c φ.rIn R)`. -/
+/-- *The residual of the initial vortex graft at the scale $`h`.* Let $`m \ge 1`, {lean}`S` a
+bounded set of divisor coefficients, {lean}`φ` a bump function on $`\mathbb{C}`, {lean}`s` an order
+and $`c < 1 / 2` a rate. There is $`K` such that for every scale $`h > 0`, every $`R > 0` with
+$`\operatorname{rOut}(f) < (\operatorname{rIn}(\varphi) R)^2` and every $`a \in S`, the graft of the
+normalized vortex $`y_a` with the dilated cutoff $`w \mapsto \varphi (w / R)`, moved to the
+coordinate $`z = h w`, has normalized defect at coupling $`h^{-2}` of $`F_{r,s-1}` norm
+$`\|\cdot\|_{F_{r,s-1}}^2 \le K h^2 \exp(-2 c \operatorname{rIn}(\varphi) R)`. -/
 theorem exists_rescaledTargetNormSq_scaledCoupledEquation_vortexGraft_le (hm : 0 < m)
     (f : ContDiffBump (0 : ℝ)) (φ : ContDiffBump (0 : ℂ)) {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) (s : ℕ) {c : ℝ} (hc : c < 1 / 2) :
@@ -188,12 +203,13 @@ theorem exists_rescaledTargetNormSq_scaledCoupledEquation_vortexGraft_le (hm : 0
         exact hK R hR hrOut a ha
     _ = _ := by ring
 
-/-- **The residual of the initial vortex graft cut off at a fixed radius.** Let `m ≥ 1`, `S` a
-bounded set of divisor coefficients, `φ` a bump function on `ℂ`, `ρ > 0` a radius, `s` an order
-and `c < 1 / 2` a rate. There are `K` and `h₀ > 0` such that for every scale `0 < h < h₀` and
-every `a ∈ S`, the graft of the normalized vortex `y_a` with the cutoff `w ↦ φ (h w / ρ)`, moved
-to the coordinate `z = h w`, where its cutoff is `z ↦ φ (z / ρ)`, has normalized defect at
-coupling `h⁻²` of `F_(r,s-1)` norm `‖·‖_(F_(r,s-1))² ≤ K h² exp (-2 c φ.rIn ρ / h)`. -/
+/-- *The residual of the initial vortex graft cut off at a fixed radius.* Let $`m \ge 1`, {lean}`S`
+a bounded set of divisor coefficients, {lean}`φ` a bump function on $`\mathbb{C}`, $`\rho > 0` a
+radius, {lean}`s` an order and $`c < 1 / 2` a rate. There are $`K` and $`h_0 > 0` such that for
+every scale $`0 < h < h_0` and every $`a \in S`, the graft of the normalized vortex $`y_a` with the
+cutoff $`w \mapsto \varphi(h w / \rho)`, moved to the coordinate $`z = h w`, where its cutoff is
+$`z \mapsto \varphi (z / \rho)`, has normalized defect at coupling $`h^{-2}` of $`F_{r,s-1}` norm
+$`\|\cdot\|_{F_{r,s-1}}^2 \le K h^2 \exp(-2 c \operatorname{rIn}(\varphi) \rho / h)`. -/
 theorem exists_rescaledTargetNormSq_scaledCoupledEquation_vortexGraft_div_le (hm : 0 < m)
     (f : ContDiffBump (0 : ℝ)) (φ : ContDiffBump (0 : ℂ)) {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) {ρ : ℝ} (hρ : 0 < ρ) (s : ℕ) {c : ℝ} (hc : c < 1 / 2) :

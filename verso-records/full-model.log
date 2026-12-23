@@ -3589,3 +3589,17 @@
 2026-12-23 21:10:59 pause: avail 31 GB, swap free 0 GB, load 314
 2026-12-23 21:11:10 pause: avail 28 GB, swap free 0 GB, load 305
 2026-12-23 21:11:11 pause: avail 28 GB, swap free 0 GB, load 305
+2026-12-23 21:15:18 pause: avail 46 GB, swap free 6 GB, load 278
+2026-12-23 21:15:23 pause: avail 45 GB, swap free 5 GB, load 275
+2026-12-23 21:15:35 pause: avail 46 GB, swap free 6 GB, load 271
+2026-12-23 21:15:35 pause: avail 46 GB, swap free 6 GB, load 271
+2026-12-23 21:15:52 pause: avail 44 GB, swap free 4 GB, load 267
+2026-12-23 21:15:59 pause: avail 44 GB, swap free 4 GB, load 275
+2026-12-23 21:16:10 pause: avail 43 GB, swap free 4 GB, load 278
+2026-12-23 21:16:11 pause: avail 44 GB, swap free 4 GB, load 278
+2026-12-23 21:20:51 chunk 26 done in 1020s: 23 files, chunk cost $3.36, escalated 1, errors 0; total 24201 files, $1603.32
+2026-12-23 21:20:52 chunk 27: 87 files from TauCeti/Analysis/PDE/SeibergWitten/NormalModel/Basic.lean to TauCeti/Analysis/PDE/Spectrum/Operator/Box.lean
+2026-12-23 21:32:20 chunk 27 done in 688s: 87 files, chunk cost $11.20, escalated 17, errors 0; total 24288 files, $1614.52
+2026-12-23 21:32:21 chunk 28: 89 files from TauCeti/Analysis/PDE/Spectrum/Mixed/MinMax.lean to TauCeti/Analysis/PDE/Vortex/Dilation/Sobolev.lean
+2026-12-23 21:41:27 chunk 28 done in 546s: 89 files, chunk cost $9.76, escalated 18, errors 0; total 24377 files, $1624.28
+2026-12-23 21:41:28 chunk 29: 55 files from TauCeti/Analysis/PDE/Vortex/Dilation/SpectralGap.lean to TauCeti/Analysis/PDE/Vortex/FramedGauge/Phase.lean

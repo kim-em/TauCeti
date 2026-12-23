@@ -6,29 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Friedrichs.UniformBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time differences of Friedrichs' scheme
 
-One step `Q v = P v + k (g − b v)` of Friedrichs' scheme changes `v` by a multiple of the time step
-`k`, up to the averaging term: by `friedrichsOp_eq`,
-`P w − w = (h²/2n) Σᵢ D₊ᵢD₋ᵢ w − k Σᵢ aᵢ D₀ᵢ w`, so the change costs one more difference than the
-transport term (`gridNorm_friedrichsOp_sub_le`):
+One step $`Q v = P v + k (g - b v)` of Friedrichs' scheme changes $`v` by a multiple of the time
+step $`k`, up to the averaging term: by
+{name}`TauCeti.SymmetricHyperbolic.LatticeGrid.friedrichsOp_eq`,
+$`P w - w = \frac{h^2}{2n} \sum_i D_{+i} D_{-i} w - k \sum_i a_i D_{0i} w`, so the change costs one
+more difference than the transport term
+({forward}`TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsOp_sub_le`):
 
-    ‖P w − w‖_h ≤ (h²/2n) Σᵢ ‖D₊ᵢD₊ᵢ w‖_h + k Λ Σᵢ ‖D₊ᵢ w‖_h,
+$$`\|P w - w\|_h \le \frac{h^2}{2n} \sum_i \|D_{+i} D_{+i} w\|_h + k \Lambda \sum_i \|D_{+i} w\|_h,`
 
-when `|aᵢ(j) ξ| ≤ Λ |ξ|`. Applied to the differentiated scheme `D₊^α (Q v) = P^{(α)} D₊^α v + k R_α`
-this gives, in the discrete norm of order `s` (`higherGridNorm_friedrichsStep_sub_le`),
+when $`|a_i(j) \xi| \le \Lambda |\xi|`. Applied to the differentiated scheme
+$`D_+^\alpha (Q v) = P^{(\alpha)} D_+^\alpha v + k R_\alpha` this gives, in the discrete norm of
+order $`s`
+({forward}`TauCeti.SymmetricHyperbolic.LatticeGrid.higherGridNorm_friedrichsStep_sub_le`),
 
-    E_s(Q v − v) ≤ (#{α : |α| ≤ s} (h²/2 + k n Λ) + k C) E_{s+2}(v) + k E_s(g),
+$$`E_s(Q v - v) \le \left(\#\{\alpha : |\alpha| \le s\} \left(\frac{h^2}{2} + k n \Lambda\right) + k C\right) E_{s+2}(v) + k E_s(g),`
 
-with `C = friedrichsOrderConst n s Λ`, and with the uniform bound of order `s + 2` it bounds
-`E_s(u^{m+1} − u^m)` on a time interval `m k ≤ T` (`higherGridNorm_friedrichsIter_succ_sub_le`).
-For the mesh ratio `k = μ h` with `0 < h ≤ 1`, `h² ≤ k/μ`, so the bound is `O(k)`.
+with {forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`C = friedrichsOrderConst n s Λ`,
+and with the uniform bound of order $`s + 2` it bounds $`E_s(u^{m+1} - u^m)` on a time interval
+$`m k \le T`
+({forward}`TauCeti.SymmetricHyperbolic.LatticeGrid.higherGridNorm_friedrichsIter_succ_sub_le`).
+For the mesh ratio $`k = \mu h` with $`0 < h \le 1`, $`h^2 \le k/\mu`, so the bound is $`O(k)`.
 With the discrete Sobolev inequality the same bound holds for the values of
-`D₊^β (u^{m+1} − u^m)` with `|β| + n ≤ s` (`dotProduct_self_fwdQuotPow_friedrichsIter_succ_sub_le`).
+$`D_+^\beta (u^{m+1} - u^m)` with $`|\beta| + n \le s`
+({forward}`TauCeti.SymmetricHyperbolic.LatticeGrid.dotProduct_self_fwdQuotPow_friedrichsIter_succ_sub_le`).
 
-Reference: F. John, *Partial Differential Equations*, 4th ed., Springer, 1982, Ch. 5 §3 (b).
+Reference: F. John, _Partial Differential Equations_, 4th ed., Springer, 1982, Ch. 5 §3 (b).
 -/
 
 public section
@@ -39,8 +49,9 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-- **The change of the Friedrichs operator.** For `h > 0`, `k ≥ 0` and coefficients with
-`|aᵢ(j) ξ| ≤ Λ |ξ|`, `‖P w − w‖_h ≤ (h²/2n) Σᵢ ‖D₊ᵢD₊ᵢ w‖_h + k Λ Σᵢ ‖D₊ᵢ w‖_h`. -/
+/-- *The change of the Friedrichs operator.* For $`h > 0`, $`k \ge 0` and coefficients with
+$`|a_i(j) \xi| \le \Lambda |\xi|`,
+$`\|P w - w\|_h \le (h^2/2n) \Sigma_i \|D_{+i}D_{+i} w\|_h + k \Lambda \Sigma_i \|D_{+i} w\|_h`. -/
 theorem gridNorm_friedrichsOp_sub_le {h k Λ : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (hn : n ≠ 0)
     (hΛ : 0 ≤ Λ) {a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     (ha : ∀ i j (ξ : Fin N → ℝ), (a i j *ᵥ ξ) ⬝ᵥ (a i j *ᵥ ξ) ≤ Λ ^ 2 * (ξ ⬝ᵥ ξ))
@@ -59,10 +70,10 @@ theorem gridNorm_friedrichsOp_sub_le {h k Λ : ℝ} (hh : 0 < h) (hk : 0 ≤ k) 
     refine Finset.sum_le_sum fun i _ ↦ (gridNorm_fieldMulVec_le hh.le hΛ (ha i) _).trans ?_
     exact mul_le_mul_of_nonneg_left (gridNorm_ctrQuot_le hh.le _ _) hΛ
 
-/-- **The time difference of one step for one difference quotient.** Under the coefficient
-bounds of `higherGridNorm_friedrichsStep_le` at order `s`, for `|α| ≤ s`,
-`‖D₊^α (Q v − v)‖_h ≤ (h²/2 + k n Λ) E_{s+2}(v) + k (Λ c_α E_{s+2}(v) + ‖D₊^α g‖_h)` with
-`c_α = (n + 1) Σ_{β < α} (α choose β) + 1`. -/
+/-- *The time difference of one step for one difference quotient.* Under the coefficient bounds of
+{name}`higherGridNorm_friedrichsStep_le` at order {lean}`s`, for $`|\alpha| \le s`,
+$`\|D_+^{\alpha} (Q v - v)\|_h \le (h^2/2 + k n \Lambda) E_{s+2}(v) + k (\Lambda c_{\alpha} E_{s+2}(v) + \|D_+^{\alpha} g\|_h)`
+with $`c_{\alpha} = (n + 1) \sum_{\beta < \alpha} \binom{\alpha}{\beta} + 1`. -/
 theorem gridNorm_fwdQuotPow_friedrichsStep_sub_le {h k Λ : ℝ} (hh : 0 < h) (hk : 0 ≤ k)
     (hn : n ≠ 0) (hΛ : 0 ≤ Λ) {s : ℕ} {a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     {b : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
@@ -120,11 +131,12 @@ theorem gridNorm_fwdQuotPow_friedrichsStep_sub_le {h k Λ : ℝ} (hh : 0 < h) (h
   exact add_le_add hPE (mul_le_mul_of_nonneg_left hRE hk)
 
 
-/-- **The time difference of one step, in the norm of order `s`.** Under the coefficient bounds of
-`higherGridNorm_friedrichsStep_le` at order `s` (difference quotients of order at most `s` of `aᵢ`
-and `b` bounded by `Λ ≥ 0`), one step `Q v` of Friedrichs' scheme satisfies
-`E_s(Q v − v) ≤ (#{α : |α| ≤ s} (h²/2 + k n Λ) + k C) E_{s+2}(v) + k E_s(g)` with
-`C = friedrichsOrderConst n s Λ`. -/
+/-- *The time difference of one step, in the norm of order {lean}`s`.* Under the coefficient bounds
+of {name}`higherGridNorm_friedrichsStep_le` at order {lean}`s` (difference quotients of order at
+most {lean}`s` of $`a_i` and {lean}`b` bounded by $`\Lambda \ge 0`), one step $`Q v` of Friedrichs'
+scheme satisfies
+$`E_s(Q v - v) \le (\#\{\alpha : |\alpha| \le s\} (h^2/2 + k n \Lambda) + k C) E_{s+2}(v) + k E_s(g)`
+with {forward_lean}`C = friedrichsOrderConst n s Λ`. -/
 theorem higherGridNorm_friedrichsStep_sub_le {h k Λ : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (hn : n ≠ 0)
     (hΛ : 0 ≤ Λ) {s : ℕ} {a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     {b : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
@@ -147,11 +159,12 @@ theorem higherGridNorm_friedrichsStep_sub_le {h k Λ : ℝ} (hh : 0 < h) (hk : 0
     mul_one]
   ring
 
-/-- **The time differences of Friedrichs' scheme.** Under the hypotheses of
-`higherGridNorm_friedrichsIter_le_of_le` at order `s + 2`, with `E_{s+2}(g l) ≤ G` for `l ≤ m` and
-`m k ≤ T`, the change of the iterates in one step satisfies
-`E_s(u^{m+1} − u^m) ≤ (#{α : |α| ≤ s} (h²/2 + k n Λ) + k C) e^{(nL/2 + C') T} (U + T G) + k G`
-with `C = friedrichsOrderConst n s Λ` and `C' = friedrichsOrderConst n (s + 2) Λ`. -/
+/-- *The time differences of Friedrichs' scheme.* Under the hypotheses of
+{name}`higherGridNorm_friedrichsIter_le_of_le` at order $`s + 2`, with $`E_{s+2}(g l) \le G` for
+$`l \le m` and $`m k \le T`, the change of the iterates in one step satisfies
+$`E_s(u^{m+1} - u^m) \le (\#\{\alpha : |\alpha| \le s\} (h^2/2 + k n \Lambda) + k C) e^{(nL/2 + C') T} (U + T G) + k G`
+with {forward_lean}`C = friedrichsOrderConst n s Λ` and
+{forward_lean}`C' = friedrichsOrderConst n (s + 2) Λ`. -/
 theorem higherGridNorm_friedrichsIter_succ_sub_le {h k L Λ U G T : ℝ} (hh : 0 < h)
     (hk : 0 ≤ k) (hn : n ≠ 0) {a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     (hsymm : ∀ m i j, (a m i j).IsSymm)
@@ -187,12 +200,12 @@ theorem higherGridNorm_friedrichsIter_succ_sub_le {h k L Λ U G T : ℝ} (hh : 0
   refine hstep.trans (add_le_add (mul_le_mul_of_nonneg_left hu hc)
     (mul_le_mul_of_nonneg_left hgm hk))
 
-/-- **The pointwise time differences.** Under the hypotheses of
-`higherGridNorm_friedrichsIter_succ_sub_le`, the discrete Sobolev inequality
-`dotProduct_self_fwdQuotPow_le_higherGridNorm_sq` bounds every value of a difference quotient
-`D₊^β (u^{m+1} − u^m)` with `|β| + n ≤ s` by the bound of that theorem. For `s = n + 1` this
-bounds `u^{m+1} − u^m` and `D₊ᵢu^{m+1} − D₊ᵢu^m` pointwise, by `O(k)` when `k = μ h` and
-`0 < h ≤ 1`. -/
+/-- *The pointwise time differences.* Under the hypotheses of
+{name}`higherGridNorm_friedrichsIter_succ_sub_le`, the discrete Sobolev inequality
+{name}`dotProduct_self_fwdQuotPow_le_higherGridNorm_sq` bounds every value of a difference quotient
+$`D_+^{\beta} (u^{m+1} - u^m)` with $`|\beta| + n \le s` by the bound of that theorem. For
+$`s = n + 1` this bounds $`u^{m+1} - u^m` and $`D_{+i}u^{m+1} - D_{+i}u^m` pointwise, by $`O(k)`
+when $`k = \mu h` and $`0 < h \le 1`. -/
 theorem dotProduct_self_fwdQuotPow_friedrichsIter_succ_sub_le {h k L Λ U G T : ℝ} (hh : 0 < h)
     (hk : 0 ≤ k) (hn : n ≠ 0) {a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     (hsymm : ∀ m i j, (a m i j).IsSymm)

@@ -7,71 +7,78 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.CompressedInverse
 public import TauCeti.Analysis.PDE.Vortex.Divisor.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frozen normal model over a window of divisors
 
 Near a pseudoholomorphic curve, Taubes's rescaled large-parameter Seiberg–Witten solutions are
-modelled on `ℂ_base × ℂ_normal` by a plane vortex in the normal factor, whose divisor moves along
-the curve. At a vortex `x` with `L∞` class `a` and a base frequency `ξ ∈ ℂ` the frozen normal
-model is the bounded operator (`TauCeti.SeibergWitten.sobolevFrequencyNormalModel`)
+modelled on $`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` by a plane vortex in
+the normal factor, whose divisor moves along the curve. At a vortex $`x` with $`L^\infty` class $`a`
+and a base frequency $`\xi \in \mathbb{C}` the frozen normal model is the bounded operator
+({name}`TauCeti.SeibergWitten.sobolevFrequencyNormalModel`)
 
-`T_ξ (u, v) = (L_x u - b_N(ξ) v, L_x* v + b_P(ξ) u) : H¹(ℂ)⁴ × H¹(ℂ)⁴ → L² ⊕₂ L²`,
+$`T_{\xi}(u, v) = (L_x(u) - b_N(\xi) v, L_x^*(v) + b_P(\xi) u) : H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4 \to L^2 \oplus_2 L^2`,
 
-where `L_x` is the gauge-fixed vortex operator. This file follows it, its complementary inverse
-at frequency zero and its inverse at nonzero frequencies along the vortices of a moving divisor.
-The vortices are those of families of monic polynomials (`TauCeti.Vortex.polynomialVortexLp`),
-such as the polynomials `P_c` with lower coefficients `c ∈ ℂᵐ`, the symmetric coordinates of the
-divisor space `Sym^m ℂ`, collisions of zeros included. At the vortex of a monic polynomial of
-positive degree the model is invertible at every nonzero frequency
-(`TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel_polynomialVortexLp`).
-
-At frequency zero the model has kernel `ker L_x × 0` and cokernel `0 × K`, where `K` is the space
-of values of the kernel of `L_x`, and the complementary inverse `G f = (Q f₁, R f₂)`
-(`TauCeti.SeibergWitten.sobolevNormalModelComplementaryInverse`) inverts it up to the two slow
-projections; see `TauCeti.Analysis.PDE.SeibergWitten.NormalModel.CompressedInverse`.
-
-**Smoothness along the divisor.** The model is a smooth function of the `L∞` class of the vortex
-and of the frequency (`TauCeti.SeibergWitten.contDiff_sobolevFrequencyNormalModel`). Along a family
-of monic polynomials of a fixed degree `m ≥ 1` with `C^n` coefficients, the complementary inverse
-is `C^n` in the parameter
-(`TauCeti.SeibergWitten.contDiff_sobolevNormalModelComplementaryInverse_polynomialVortexLp`), and
-the inverse of the model at nonzero frequencies is `C^n` jointly in the parameter and the
+where $`L_x` is the gauge-fixed vortex operator. This file follows it, its complementary inverse at
+frequency zero and its inverse at nonzero frequencies along the vortices of a moving divisor. The
+vortices are those of families of monic polynomials ({name}`TauCeti.Vortex.polynomialVortexLp`),
+such as the polynomials $`P_c` with lower coefficients $`c \in \mathbb{C}^m`, the symmetric
+coordinates of the divisor space $`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included.
+At the vortex of a monic polynomial of positive degree the model is invertible at every nonzero
 frequency
-(`TauCeti.SeibergWitten.contDiffOn_inverse_sobolevFrequencyNormalModel_polynomialVortexLp`). For
-`P = P_c` the parameter is the divisor coordinate `c`.
+({forward}`TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel_polynomialVortexLp`).
 
-**Uniform fast estimates over a window.** At a vortex, `‖u - π u‖_{H¹} ≤ ‖Q‖ ‖T_ξ (u, v)‖` and
-`‖v‖_{H¹} ≤ ‖R‖ ‖T_ξ (u, v)‖` for every frequency, where `π` is the projection of `H¹(ℂ)⁴` onto
-`ker L_x` along its `L²`-orthogonal complement
-(`TauCeti.SeibergWitten.norm_sub_orthogonalKerProjection_le_and_norm_le`). Along a family of monic
-polynomials with continuous coefficients, `Q` and `R` depend continuously on the parameter
-(`TauCeti.Vortex.continuous_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp`,
-`TauCeti.Vortex.continuous_orthogonalLeftInverse_sobolevGaugeFixedAdjoint_polynomialVortexLp`), so
-one constant serves every frequency and every parameter of a compact set: for `P = P_c`, every
+At frequency zero the model has kernel $`\ker L_x \times 0` and cokernel $`0 \times K`, where $`K`
+is the space of values of the kernel of $`L_x`, and the complementary inverse
+$`G f = (Q f_1, R f_2)` ({name}`TauCeti.SeibergWitten.sobolevNormalModelComplementaryInverse`)
+inverts it up to the two slow projections; see
+{module}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.CompressedInverse`.
+
+*Smoothness along the divisor.* The model is a smooth function of the $`L^\infty` class of the
+vortex and of the frequency ({name}`TauCeti.SeibergWitten.contDiff_sobolevFrequencyNormalModel`).
+Along a family of monic polynomials of a fixed degree $`m \ge 1` with $`C^n` coefficients, the
+complementary inverse is $`C^n` in the parameter
+({forward}`TauCeti.SeibergWitten.contDiff_sobolevNormalModelComplementaryInverse_polynomialVortexLp`),
+and the inverse of the model at nonzero frequencies is $`C^n` jointly in the parameter and the
+frequency
+({forward}`TauCeti.SeibergWitten.contDiffOn_inverse_sobolevFrequencyNormalModel_polynomialVortexLp`).
+For $`P = P_c` the parameter is the divisor coordinate $`c`.
+
+*Uniform fast estimates over a window.* At a vortex,
+$`\|u - \pi u\|_{H^1} \le \|Q\| \|T_{\xi} (u, v)\|` and $`\|v\|_{H^1} \le \|R\| \|T_{\xi} (u, v)\|`
+for every frequency, where $`\pi` is the projection of $`H^1(\mathbb{C})^4` onto $`\ker L_x` along
+its $`L^2`-orthogonal complement
+({name}`TauCeti.SeibergWitten.norm_sub_orthogonalKerProjection_le_and_norm_le`). Along a family of
+monic polynomials with continuous coefficients, $`Q` and $`R` depend continuously on the parameter
+({name}`TauCeti.Vortex.continuous_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp`,
+{name}`TauCeti.Vortex.continuous_orthogonalLeftInverse_sobolevGaugeFixedAdjoint_polynomialVortexLp`),
+so one constant serves every frequency and every parameter of a compact set: for $`P = P_c`, every
 divisor of a compact window, collisions included
-(`exists_forall_norm_sub_orthogonalKerProjection_le_and_norm_le_of_isCompact`).
+({forward (full := TauCeti.SeibergWitten.exists_forall_norm_sub_orthogonalKerProjection_le_and_norm_le_of_isCompact)}`exists_forall_norm_sub_orthogonalKerProjection_le_and_norm_le_of_isCompact`).
 So the fast part of the inverse of the model is bounded uniformly over the window and over all
 nonzero frequencies
-(`exists_forall_norm_inverse_sobolevFrequencyNormalModel_fst_sub_le_and_norm_snd_le_of_isCompact`),
-while its slow part is exactly `ξ⁻¹` on the slow block
-(`TauCeti.SeibergWitten.starProjection_fst_sobolevFrequencyNormalModelEquiv_symm`).
+({forward (full := TauCeti.SeibergWitten.exists_forall_norm_inverse_sobolevFrequencyNormalModel_fst_sub_le_and_norm_snd_le_of_isCompact)}`exists_forall_norm_inverse_sobolevFrequencyNormalModel_fst_sub_le_and_norm_snd_le_of_isCompact`),
+while its slow part is exactly $`\xi^{-1}` on the slow block
+({name}`TauCeti.SeibergWitten.starProjection_fst_sobolevFrequencyNormalModelEquiv_symm`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel_polynomialVortexLp`: the model
-  at the vortex of a monic polynomial of positive degree is invertible at nonzero frequencies.
-* `TauCeti.SeibergWitten.contDiff_sobolevNormalModelComplementaryInverse_polynomialVortexLp`,
-  `TauCeti.SeibergWitten.contDiffOn_inverse_sobolevFrequencyNormalModel_polynomialVortexLp`:
+* {forward}`TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel_polynomialVortexLp`: the
+  model at the vortex of a monic polynomial of positive degree is invertible at nonzero frequencies.
+* {forward}`TauCeti.SeibergWitten.contDiff_sobolevNormalModelComplementaryInverse_polynomialVortexLp`,
+  {forward}`TauCeti.SeibergWitten.contDiffOn_inverse_sobolevFrequencyNormalModel_polynomialVortexLp`:
   smoothness along the divisor.
-* `exists_forall_norm_sub_orthogonalKerProjection_le_and_norm_le_of_isCompact`,
-  `exists_forall_norm_inverse_sobolevFrequencyNormalModel_fst_sub_le_and_norm_snd_le_of_isCompact`:
+* {forward (full := TauCeti.SeibergWitten.exists_forall_norm_sub_orthogonalKerProjection_le_and_norm_le_of_isCompact)}`exists_forall_norm_sub_orthogonalKerProjection_le_and_norm_le_of_isCompact`,
+  {forward (full := TauCeti.SeibergWitten.exists_forall_norm_inverse_sobolevFrequencyNormalModel_fst_sub_le_and_norm_snd_le_of_isCompact)}`exists_forall_norm_inverse_sobolevFrequencyNormalModel_fst_sub_le_and_norm_snd_le_of_isCompact`:
   the fast estimates of the model and of its inverse, uniformly over a compact window of divisors
   and over all frequencies.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -96,7 +103,7 @@ section Polynomial
 
 variable {P : Polynomial ℂ}
 
-/-- **The model at a polynomial vortex is invertible.** At the vortex of a monic polynomial of
+/-- *The model at a polynomial vortex is invertible.* At the vortex of a monic polynomial of
 positive degree, the frozen normal model is invertible at every nonzero frequency. -/
 theorem isInvertible_sobolevFrequencyNormalModel_polynomialVortexLp (hP : P.Monic)
     (hm : 0 < P.natDegree) {ξ : ℂ} (hξ : ξ ≠ 0) :
@@ -108,9 +115,9 @@ theorem isInvertible_sobolevFrequencyNormalModel_polynomialVortexLp (hP : P.Moni
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {P : X → Polynomial ℂ} {m : ℕ}
   {n : ℕ∞}
 
-/-- **The frozen normal model along a moving divisor.** For a family of monic polynomials of a
-fixed degree `m` whose coefficients are `C^n` functions of a parameter, the frozen normal model at
-their vortices is a `C^n` function of the parameter and the frequency, in operator norm. -/
+/-- *The frozen normal model along a moving divisor.* For a family of monic polynomials of a fixed
+degree {lean}`m` whose coefficients are $`C^n` functions of a parameter, the frozen normal model at
+their vortices is a $`C^n` function of the parameter and the frequency, in operator norm. -/
 theorem contDiff_sobolevFrequencyNormalModel_polynomialVortexLp (hmonic : ∀ x, (P x).Monic)
     (hdeg : ∀ x, (P x).natDegree = m) (hcoeff : ∀ k, ContDiff ℝ n fun x ↦ (P x).coeff k) :
     ContDiff ℝ n fun p : X × ℂ ↦
@@ -123,11 +130,11 @@ variable (hm : 0 < m) (hmonic : ∀ x, (P x).Monic) (hdeg : ∀ x, (P x).natDegr
   (hcoeff : ∀ k, ContDiff ℝ n fun x ↦ (P x).coeff k)
 include hm hmonic hdeg hcoeff
 
-/-- **Smoothness of the complementary inverses along the vortex family.** For a family of monic
-polynomials of a fixed degree `m ≥ 1` whose coefficients are `C^n` functions of a parameter, the
-complementary inverse `G = (Q, R)` of the frozen normal model at frequency zero is a `C^n` function
-of the parameter, in operator norm. For `P = P_c` it is smooth in the symmetric coordinates
-`c ∈ ℂᵐ` of the divisor, collisions of zeros included. -/
+/-- *Smoothness of the complementary inverses along the vortex family.* For a family of monic
+polynomials of a fixed degree $`m \ge 1` whose coefficients are $`C^n` functions of a parameter, the
+complementary inverse $`G = (Q, R)` of the frozen normal model at frequency zero is a $`C^n`
+function of the parameter, in operator norm. For $`P = P_c` it is smooth in the symmetric
+coordinates $`c \in \mathbb{C}^m` of the divisor, collisions of zeros included. -/
 theorem contDiff_sobolevNormalModelComplementaryInverse_polynomialVortexLp :
     ContDiff ℝ n fun x ↦
       sobolevNormalModelComplementaryInverse (Vortex.polynomialVortexLp (P x)) := by
@@ -143,9 +150,9 @@ theorem contDiff_sobolevNormalModelComplementaryInverse_polynomialVortexLp :
   rw [sobolevNormalModelComplementaryInverse_apply]
   simp [Prod.map_def]
 
-/-- **Smoothness of the inverse of the frozen normal model along the vortex family.** For a family
-of monic polynomials of a fixed degree `m ≥ 1` whose coefficients are `C^n` functions of a
-parameter, the inverse of the frozen normal model at their vortices is a `C^n` function of the
+/-- *Smoothness of the inverse of the frozen normal model along the vortex family.* For a family
+of monic polynomials of a fixed degree $`m \ge 1` whose coefficients are $`C^n` functions of a
+parameter, the inverse of the frozen normal model at their vortices is a $`C^n` function of the
 parameter and of the frequency, on the nonzero frequencies, in operator norm. -/
 theorem contDiffOn_inverse_sobolevFrequencyNormalModel_polynomialVortexLp :
     ContDiffOn ℝ n (fun p : X × ℂ ↦
@@ -171,13 +178,14 @@ variable {Y : Type*} [TopologicalSpace Y] {P : Y → Polynomial ℂ} {m : ℕ} (
   (hcoeff : ∀ k, Continuous fun y ↦ (P y).coeff k) {K : Set Y} (hK : IsCompact K)
 include hm hmonic hdeg hcoeff hK
 
-/-- **The fast estimates of the frozen normal model, uniformly over a window of divisors.** For a
-family of monic polynomials `P y` of a fixed degree `m ≥ 1` whose coefficients depend continuously
-on `y`, and a compact set `K` of parameters, there is one constant `C` such that, at the vortex of
-`P y` for every `y ∈ K`, every frequency `ξ` and every pair `(u, v)`,
-`‖u - π u‖_{H¹} ≤ C ‖T_ξ (u, v)‖` and `‖v‖_{H¹} ≤ C ‖T_ξ (u, v)‖`, where `π` is the projection onto
-the kernel of `L_{P y}` along its `L²`-orthogonal complement. For `P = P_c` and a compact set of
-coefficient tuples `c ∈ ℂᵐ`, this is a compact window of divisors, collisions of zeros included. -/
+/-- *The fast estimates of the frozen normal model, uniformly over a window of divisors.* For a
+family of monic polynomials $`P(y)` of a fixed degree $`m \ge 1` whose coefficients depend
+continuously on $`y`, and a compact set {lean}`K` of parameters, there is one constant $`C` such
+that, at the vortex of $`P(y)` for every $`y \in K`, every frequency $`\xi` and every pair
+$`(u, v)`, $`\|u - \pi u\|_{H^1} \le C \|T_{\xi} (u, v)\|` and
+$`\|v\|_{H^1} \le C \|T_{\xi} (u, v)\|`, where $`\pi` is the projection onto the kernel of
+$`L_{P y}` along its $`L^2`-orthogonal complement. For $`P = P_c` and a compact set of coefficient
+tuples $`c \in \mathbb{C}^m`, this is a compact window of divisors, collisions of zeros included. -/
 theorem exists_forall_norm_sub_orthogonalKerProjection_le_and_norm_le_of_isCompact :
     ∃ C, ∀ y ∈ K, ∀ (ξ : ℂ) (w : H¹ × H¹),
       ‖w.1 - ContinuousLinearMap.orthogonalKerProjection Vortex.sobolevFieldValues
@@ -199,13 +207,14 @@ theorem exists_forall_norm_sub_orthogonalKerProjection_le_and_norm_le_of_isCompa
   exact ⟨h₁.trans (by gcongr; exact (hC₁ y hy).trans (le_max_left _ _)),
     h₂.trans (by gcongr; exact (hC₂ y hy).trans (le_max_right _ _))⟩
 
-/-- **The fast part of the inverse of the frozen normal model is bounded uniformly over a window
-of divisors and over all nonzero frequencies.** For a family of monic polynomials `P y` of a fixed
-degree `m ≥ 1` whose coefficients depend continuously on `y`, and a compact set `K` of
-parameters, there is one constant `C` such that, at the vortex of `P y` for every `y ∈ K`, every
-frequency `ξ ≠ 0` and every `f`, the pair `(u, v) = T_ξ⁻¹ f` satisfies `‖u - π u‖_{H¹} ≤ C ‖f‖`
-and `‖v‖_{H¹} ≤ C ‖f‖`. The slow part `π u` has values `b_P(ξ⁻¹) (Π f₂)`
-(`TauCeti.SeibergWitten.starProjection_fst_sobolevFrequencyNormalModelEquiv_symm`). -/
+/-- *The fast part of the inverse of the frozen normal model is bounded uniformly over a window of
+divisors and over all nonzero frequencies.* For a family of monic polynomials $`P(y)` of a fixed
+degree $`m \ge 1` whose coefficients depend continuously on $`y`, and a compact set {lean}`K` of
+parameters, there is one constant $`C` such that, at the vortex of $`P(y)` for every $`y \in K`,
+every frequency $`\xi \ne 0` and every $`f`, the pair $`(u, v) = T_{\xi}^{-1} f` satisfies
+$`\|u - \pi u\|_{H^1} \le C \|f\|` and $`\|v\|_{H^1} \le C \|f\|`. The slow part $`\pi u` has values
+$`b_P(\xi^{-1}) (\Pi f_2)`
+({name}`TauCeti.SeibergWitten.starProjection_fst_sobolevFrequencyNormalModelEquiv_symm`). -/
 theorem
     exists_forall_norm_inverse_sobolevFrequencyNormalModel_fst_sub_le_and_norm_snd_le_of_isCompact :
     ∃ C, ∀ y ∈ K, ∀ ξ : ℂ, ξ ≠ 0 → ∀ f : WithLp 2 (L² × L²),

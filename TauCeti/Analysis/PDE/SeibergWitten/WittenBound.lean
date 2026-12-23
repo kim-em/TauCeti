@@ -8,84 +8,94 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.VectorEquation
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.Lichnerowicz
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.MaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witten's bound on the spinor of a Seiberg–Witten solution
 
-Let `(A, ψ)` solve the Seiberg–Witten equations `D_A ψ = 0`, `F_A⁺ = q(ψ) + η` on a closed
-oriented Riemannian four-manifold. Witten's a priori bound is
+Let $`(A, \psi)` solve the Seiberg–Witten equations $`D_A \psi = 0`, $`F_A^+ = q(\psi) + \eta` on a
+closed oriented Riemannian four-manifold. Witten's a priori bound is
 
-`‖ψ‖²_∞ ≤ max 0 (sup (2 √2 |η| - Scal))`,
+$`\|\psi\|_\infty^2 \le \max(0, \sup(2 \sqrt{2} |\eta| - \operatorname{Scal}))`,
 
-the input to the compactness of the moduli space. For `η = 0` and nonnegative scalar curvature it
-forces `ψ = 0`, so every solution is reducible. This file proves these bounds for a section whose
-twisting curvature is given in Clifford frames by a two-form satisfying the curvature equation;
-they apply to Seiberg–Witten solutions once the twisting curvature of the `Spinᶜ` connection is
-identified with half the curvature of `A`, which is not done here.
+the input to the compactness of the moduli space. For $`\eta = 0` and nonnegative scalar curvature
+it forces $`\psi = 0`, so every solution is reducible. This file proves these bounds for a section
+whose twisting curvature is given in Clifford frames by a two-form satisfying the curvature
+equation; they apply to Seiberg–Witten solutions once the twisting curvature of the
+$`\operatorname{Spin}^c` connection is identified with half the curvature of $`A`, which is not done
+here.
 
-**The pointwise algebra.** On the positive half-spinors `W⁺` of a model Hermitian Clifford
-module only the self-dual part of a two-form acts
-(`TauCeti.SeibergWitten.cliffordRestriction_hodgeStar`), and `C(i q(ψ)) ψ = (‖ψ‖² / 2) ψ`
-(`TauCeti.SeibergWitten.cliffordRestriction_quadraticTwoForm_apply_self`). So for a two-form `G`
-with `G + ⋆G = q(ψ) + η`, as the curvature of the half-determinant connection under the curvature
-equation,
+*The pointwise algebra.* On the positive half-spinors $`W^+` of a model Hermitian Clifford module
+only the self-dual part of a two-form acts
+({name}`TauCeti.SeibergWitten.cliffordRestriction_hodgeStar`), and
+$`C(i q(\psi)) \psi = (\|\psi\|^2 / 2) \psi`
+({name}`TauCeti.SeibergWitten.cliffordRestriction_quadraticTwoForm_apply_self`). So for a two-form
+$`G` with $`G + \star G = q(\psi) + \eta`, as the curvature of the half-determinant connection under
+the curvature equation,
 
-`C(iG) ψ = (‖ψ‖² / 4) ψ + (1 / 2) C(iη) ψ`
+$`C(iG) \psi = (\|\psi\|^2 / 4) \psi + (1 / 2) C(i\eta) \psi`
 
-(`TauCeti.SeibergWitten.cliffordRestriction_apply_of_add_hodgeStar_eq_add`), the case `r = 1`,
-`ω = 0` of the large-parameter identity
-`TauCeti.SeibergWitten.cliffordRestriction_apply_of_add_hodgeStar_eq`. With
-`|Re ⟪ψ, C(iη) ψ⟫| ≤ √2 ‖η‖ ‖ψ‖²` this gives the lower bound
-`Re ⟪ψ, C(iG) ψ⟫ ≥ ‖ψ‖⁴ / 4 - (√2 / 2) ‖η‖ ‖ψ‖²`
-(`TauCeti.SeibergWitten.sub_le_re_inner_cliffordRestriction_apply_self_of_add_hodgeStar_eq`).
+({forward}`TauCeti.SeibergWitten.cliffordRestriction_apply_of_add_hodgeStar_eq_add`), the case
+$`r = 1`, $`\omega = 0` of the large-parameter identity
+{name}`TauCeti.SeibergWitten.cliffordRestriction_apply_of_add_hodgeStar_eq`. With
+$`|\operatorname{Re} \langle \psi, C(i\eta) \psi \rangle| \le \sqrt{2} \|\eta\| \|\psi\|^2` this
+gives the lower bound
+$`\operatorname{Re} \langle \psi, C(iG) \psi \rangle \ge \|\psi\|^4 / 4 - (\sqrt{2} / 2) \|\eta\| \|\psi\|^2`
+({forward}`TauCeti.SeibergWitten.sub_le_re_inner_cliffordRestriction_apply_self_of_add_hodgeStar_eq`).
 
-**The bound on a manifold.** Let `V` be a bundle of Clifford modules over a compact boundaryless
-Riemannian manifold, with a metric connection `∇` compatible with the Clifford multiplication `c`
-and the Levi-Civita connection. A smooth solution of `D σ = 0` satisfies the Lichnerowicz equation
-`∇*∇σ + (Scal / 4) σ + (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) K(eᵢ, eⱼ) σ = 0`
-(`CovariantDerivative.roughLaplacian_add_scalarCurvature_add_eq_zero_of_diracOperator_eq_zero`),
-with `K` the twisting curvature of `∇`. For the spinor bundle of a `Spinᶜ` structure and the spin
-connection of `A`, the twisting curvature is half the curvature of `A` acting through `i`
-(Lawson–Michelsohn, Appendix D); that identification is not made here. So suppose that
-`K(u, v) σ = F(u, v) J σ` for a real two-form `F` and a field `J` of complex structures, and
-read each point in a Clifford frame `(τ, κ)` of a model Clifford module, in which `σ` is a
-positive half-spinor `χ` and `F` is a two-vector `G` with `G + ⋆G = q(χ) + η`. In the frame the
-twisting term is `C(iG) χ`
-(`TauCeti.SeibergWitten.map_inv_two_smul_sum_sum_eq_cliffordRestriction_apply`), so its pairing
-with `σ` is at least `|σ|⁴ / 4 - (√2 / 2) |η| |σ|²`. At a maximum point of `|σ|` the rough
-Laplacian pairs nonnegatively with `σ`, and the maximum principle
-(`CovariantDerivative.IsMetricCompatible.norm_sq_le_max_of_inner_roughLaplacian_add_le`) gives
-`|σ|² ≤ max 0 B` whenever `2 √2 |η| - Scal ≤ B` everywhere
-(`TauCeti.SeibergWitten.norm_sq_le_max_of_diracOperator_eq_zero`). Consequently:
+*The bound on a manifold.* Let $`V` be a bundle of Clifford modules over a compact boundaryless
+Riemannian manifold, with a metric connection $`\nabla` compatible with the Clifford multiplication
+$`c` and the Levi-Civita connection. A smooth solution of $`D \sigma = 0` satisfies the Lichnerowicz
+equation
+$`\nabla^*\nabla\sigma + (\operatorname{Scal} / 4) \sigma + (1 / 2) \sum_i \sum_j c(e_i) c(e_j) K(e_i, e_j) \sigma = 0`
+({name}`CovariantDerivative.roughLaplacian_add_scalarCurvature_add_eq_zero_of_diracOperator_eq_zero`),
+with $`K` the twisting curvature of $`\nabla`. For the spinor bundle of a $`\operatorname{Spin}^c`
+structure and the spin connection of $`A`, the twisting curvature is half the curvature of $`A`
+acting through $`i` (Lawson–Michelsohn, Appendix D); that identification is not made here. So
+suppose that $`K(u, v) \sigma = F(u, v) J \sigma` for a real two-form $`F` and a field $`J` of
+complex structures, and read each point in a Clifford frame $`(\tau, \kappa)` of a model Clifford
+module, in which $`\sigma` is a positive half-spinor $`\chi` and $`F` is a two-vector $`G` with
+$`G + \star G = q(\chi) + \eta`. In the frame the twisting term is $`C(iG) \chi`
+({name}`TauCeti.SeibergWitten.map_inv_two_smul_sum_sum_eq_cliffordRestriction_apply`), so its
+pairing with $`\sigma` is at least $`|\sigma|^4 / 4 - (\sqrt{2} / 2) |\eta| |\sigma|^2`. At a
+maximum point of $`|\sigma|` the rough Laplacian pairs nonnegatively with $`\sigma`, and the maximum
+principle
+({name}`CovariantDerivative.IsMetricCompatible.norm_sq_le_max_of_inner_roughLaplacian_add_le`) gives
+$`|\sigma|^2 \le \max(0, B)` whenever $`2 \sqrt{2} |\eta| - \operatorname{Scal} \le B` everywhere
+({forward}`TauCeti.SeibergWitten.norm_sq_le_max_of_diracOperator_eq_zero`). Consequently:
 
-* if `2 √2 |η| ≤ Scal` everywhere, in particular for `η = 0` and `Scal ≥ 0`, then `σ = 0`
-  (`TauCeti.SeibergWitten.eq_zero_of_diracOperator_eq_zero_of_le_scalarCurvature`);
+* if $`2 \sqrt{2} |\eta| \le \operatorname{Scal}` everywhere, in particular for $`\eta = 0` and
+  $`\operatorname{Scal} \ge 0`, then $`\sigma = 0`
+  ({forward}`TauCeti.SeibergWitten.eq_zero_of_diracOperator_eq_zero_of_le_scalarCurvature`);
 * the self-dual curvature is bounded by the same constant:
-  `|G + ⋆G| ≤ max 0 B / (2 √2) + |η|`, since `|q(χ)| = |χ|² / (2 √2)`
-  (`TauCeti.SeibergWitten.norm_add_hodgeStar_le_of_diracOperator_eq_zero`).
+  $`|G + \star G| \le \max(0, B) / (2 \sqrt{2}) + |\eta|`, since
+  $`|q(\chi)| = |\chi|^2 / (2 \sqrt{2})`
+  ({forward}`TauCeti.SeibergWitten.norm_add_hodgeStar_le_of_diracOperator_eq_zero`).
 
 The Lichnerowicz formula is applied to smooth sections, so these are the bounds for smooth
 solutions; Sobolev solutions are not treated here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.cliffordRestriction_apply_of_add_hodgeStar_eq_add`: the curvature term
-  `C(iG) ψ = (‖ψ‖² / 4) ψ + (1 / 2) C(iη) ψ` under the curvature equation.
-* `TauCeti.SeibergWitten.sub_le_re_inner_cliffordRestriction_apply_self_of_add_hodgeStar_eq`:
-  its pairing with `ψ` is at least `‖ψ‖⁴ / 4 - (√2 / 2) ‖η‖ ‖ψ‖²`.
-* `TauCeti.SeibergWitten.norm_sq_le_max_of_diracOperator_eq_zero`: Witten's bound
-  `|σ|² ≤ max 0 B` for `2 √2 |η| - Scal ≤ B`.
-* `TauCeti.SeibergWitten.eq_zero_of_diracOperator_eq_zero_of_le_scalarCurvature`: vanishing when
-  `2 √2 |η| ≤ Scal`.
-* `TauCeti.SeibergWitten.norm_add_hodgeStar_le_of_diracOperator_eq_zero`: the bound on the
+* {forward}`TauCeti.SeibergWitten.cliffordRestriction_apply_of_add_hodgeStar_eq_add`: the curvature
+  term $`C(iG) \psi = (\|\psi\|^2 / 4) \psi + (1 / 2) C(i\eta) \psi` under the curvature equation.
+* {forward}`TauCeti.SeibergWitten.sub_le_re_inner_cliffordRestriction_apply_self_of_add_hodgeStar_eq`:
+  its pairing with $`\psi` is at least $`\|\psi\|^4 / 4 - (\sqrt{2} / 2) \|\eta\| \|\psi\|^2`.
+* {forward}`TauCeti.SeibergWitten.norm_sq_le_max_of_diracOperator_eq_zero`: Witten's bound
+  $`|\sigma|^2 \le \max(0, B)` for $`2 \sqrt{2} |\eta| - \operatorname{Scal} \le B`.
+* {forward}`TauCeti.SeibergWitten.eq_zero_of_diracOperator_eq_zero_of_le_scalarCurvature`: vanishing
+  when $`2 \sqrt{2} |\eta| \le \operatorname{Scal}`.
+* {forward}`TauCeti.SeibergWitten.norm_add_hodgeStar_le_of_diracOperator_eq_zero`: the bound on the
   self-dual curvature.
 
 ## References
 
-* E. Witten, *Monopoles and four-manifolds*, Math. Res. Lett. 1 (1994), 769–796, §3.
-* P. B. Kronheimer and T. S. Mrowka, *The genus of embedded surfaces in the projective plane*,
+* E. Witten, _Monopoles and four-manifolds_, Math. Res. Lett. 1 (1994), 769–796, §3.
+* P. B. Kronheimer and T. S. Mrowka, _The genus of embedded surfaces in the projective plane_,
   Math. Res. Lett. 1 (1994), 797–808.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Appendix D.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §5.2.
@@ -116,13 +126,13 @@ section Model
 
 include hQ hρ h₂
 
-/-- **The curvature term of the Weitzenböck formula under the curvature equation.** If the
-two-form `G`, which indexes half the curvature of the determinant connection, satisfies the
-Seiberg–Witten curvature equation `G + ⋆G = q(ψ) + η`, then
+/-- *The curvature term of the Weitzenböck formula under the curvature equation.* If the
+two-form {lean}`G`, which indexes half the curvature of the determinant connection, satisfies the
+Seiberg–Witten curvature equation $`G + \star G = q(\psi) + \eta`, then
 
-`C(iG) ψ = (‖ψ‖² / 4) ψ + (1 / 2) C(iη) ψ`.
+$`C(iG) \psi = (\|\psi\|^2 / 4) \psi + (1 / 2) C(i\eta) \psi`.
 
-Only the self-dual part `(G + ⋆G) / 2` of `G` acts on `W⁺`. -/
+Only the self-dual part $`(G + \star G) / 2` of {lean}`G` acts on $`W^+`. -/
 theorem cliffordRestriction_apply_of_add_hodgeStar_eq_add {G η : ⋀[ℝ]^2 U}
     (ψ : positiveHalfSpinors o ρ)
     (hG : G + o.hodgeStar hkl G = (quadraticTwoForm o ρ hkl ψ : ⋀[ℝ]^2 U) + η) :
@@ -135,9 +145,10 @@ theorem cliffordRestriction_apply_of_add_hodgeStar_eq_add {G η : ⋀[ℝ]^2 U}
     ← Complex.coe_smul]
   module
 
-/-- **The pairing of the curvature term with the spinor.** Under the curvature equation
-`G + ⋆G = q(ψ) + η`,
-`Re ⟪ψ, C(iG) ψ⟫ = ‖ψ‖⁴ / 4 + Re ⟪ψ, C(iη) ψ⟫ / 2`. -/
+/-- *The pairing of the curvature term with the spinor.* Under the curvature equation
+$`G + \star G = q(\psi) + \eta`,
+$`\operatorname{Re} \langle \psi, C(iG) \psi \rangle = \|\psi\|^4 / 4 + \operatorname{Re} \langle \psi, C(i\eta) \psi \rangle / 2`.
+-/
 theorem re_inner_cliffordRestriction_apply_self_of_add_hodgeStar_eq {G η : ⋀[ℝ]^2 U}
     (ψ : positiveHalfSpinors o ρ)
     (hG : G + o.hodgeStar hkl G = (quadraticTwoForm o ρ hkl ψ : ⋀[ℝ]^2 U) + η) :
@@ -150,9 +161,11 @@ theorem re_inner_cliffordRestriction_apply_self_of_add_hodgeStar_eq {G η : ⋀[
     smul_eq_mul]
   ring
 
-/-- **The curvature term is bounded below.** Under the curvature equation `G + ⋆G = q(ψ) + η`,
-`Re ⟪ψ, C(iG) ψ⟫ ≥ ‖ψ‖⁴ / 4 - (√2 / 2) ‖η‖ ‖ψ‖²`: the quartic term comes from `q(ψ)`, and the
-perturbation costs at most `(√2 / 2) ‖η‖ ‖ψ‖²`. -/
+/-- *The curvature term is bounded below.* Under the curvature equation
+$`G + \star G = q(\psi) + \eta`,
+$`\operatorname{Re} \langle \psi, C(iG) \psi \rangle \ge \|\psi\|^4 / 4 - (\sqrt{2} / 2) \|\eta\| \|\psi\|^2`:
+the quartic term comes from $`q(\psi)`, and the perturbation costs at most
+$`(\sqrt{2} / 2) \|\eta\| \|\psi\|^2`. -/
 theorem sub_le_re_inner_cliffordRestriction_apply_self_of_add_hodgeStar_eq {G η : ⋀[ℝ]^2 U}
     (ψ : positiveHalfSpinors o ρ)
     (hG : G + o.hodgeStar hkl G = (quadraticTwoForm o ρ hkl ψ : ⋀[ℝ]^2 U) + η) :
@@ -183,12 +196,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 omit [IsContMDiffRiemannianBundle I ∞ F V] in
 include hQ hρ h₂ in
-/-- **The twisting term in a Clifford frame.** Suppose that at `x` the twisting curvature of `∇`
-acts on `σ` through `J` by a real two-form `F`, `K(u, v) σ = F(u, v) J σ`, and read `x` in a
-Clifford frame `(τ, κ)` carrying `c` to the model Clifford multiplication and `J` to
-multiplication by `i`, in which `σ` is the positive half-spinor `χ` and `F` the two-vector `G`.
-If `G + ⋆G = q(χ) + η`, then for every orthonormal basis `eᵢ` of `T_x M` the twisting term of the
-Lichnerowicz formula pairs with `σ` to at least `|σ|⁴ / 4 - (√2 / 2) |η| |σ|²`. -/
+/-- *The twisting term in a Clifford frame.* Suppose that at {lean}`x` the twisting curvature of
+$`\nabla` acts on {lean}`σ` through {lean}`J` by a real two-form {lean}`F`,
+$`K(u, v) \sigma = F(u, v) J \sigma`, and read {lean}`x` in a Clifford frame $`(\tau, \kappa)`
+carrying {lean}`c` to the model Clifford multiplication and {lean}`J` to multiplication by $`i`, in
+which {lean}`σ` is the positive half-spinor {lean}`χ` and {lean}`F` the two-vector {lean}`G`. If
+$`G + \star G = q(\chi) + \eta`, then for every orthonormal basis $`e_i` of $`T_x M` the twisting
+term of the Lichnerowicz formula pairs with {lean}`σ` to at least
+$`|\sigma|^4 / 4 - (\sqrt{2} / 2) |\eta| |\sigma|^2`. -/
 theorem sub_le_inner_sum_sum_twistingCurvature_of_add_hodgeStar_eq {x : M}
     (Fx : TangentSpace I x [⋀^Fin 2]→L[ℝ] ℝ)
     (hK : ∀ u v, cov.twistingCurvature c x u v (σ x) = Fx ![u, v] • J x (σ x))
@@ -222,17 +237,19 @@ theorem sub_le_inner_sum_sum_twistingCurvature_of_add_hodgeStar_eq {x : M}
 variable [CompactSpace M] [I.Boundaryless]
 
 include hQ hρ h₂ in
-/-- **Witten's bound on the spinor.** On a compact boundaryless Riemannian manifold, let `∇` be a
-metric connection on a bundle of Clifford modules, compatible with the Clifford multiplication `c`
-and the Levi-Civita connection, with `c(v)² = -⟪v, v⟫`, and let the smooth section `σ` solve
-`D σ = 0`. Suppose that at every point `y` the twisting curvature of `∇` acts on `σ` through `J`
-by a real two-form `F y`, and that in a Clifford frame `(τ y, κ y)`, in which `σ` is the positive
-half-spinor `χ y` and `F y` the two-vector `G y`, the curvature equation
-`G y + ⋆G y = q(χ y) + η y` holds. If `2 √2 ‖η y‖ - Scal y ≤ B` everywhere, then
-`|σ|² ≤ max 0 B` everywhere. Once the twisting curvature of the spin connection of a `Spinᶜ`
-structure is identified with half the curvature of `A` acting through `i` (not done here), this is
-Witten's bound `|ψ|² ≤ max 0 (sup (2 √2 |η| - Scal))` for a solution of the Seiberg–Witten
-equations `D_A ψ = 0`, `F_A⁺ = q(ψ) + η`. -/
+/-- *Witten's bound on the spinor.* On a compact boundaryless Riemannian manifold, let $`\nabla` be
+a metric connection on a bundle of Clifford modules, compatible with the Clifford multiplication
+{lean}`c` and the Levi-Civita connection, with $`c(v)^2 = -\langle v, v \rangle`, and let the smooth
+section {lean}`σ` solve $`D \sigma = 0`. Suppose that at every point $`y` the twisting curvature of
+$`\nabla` acts on {lean}`σ` through {lean}`J` by a real two-form $`F(y)`, and that in a Clifford
+frame $`(\tau y, \kappa y)`, in which {lean}`σ` is the positive half-spinor $`\chi y` and $`F(y)`
+the two-vector $`G(y)`, the curvature equation $`G(y) + \star G(y) = q(\chi(y)) + \eta(y)` holds. If
+$`2 \sqrt{2} \|\eta(y)\| - \operatorname{Scal}(y) \le B` everywhere, then
+$`|\sigma|^2 \le \max(0, B)` everywhere. Once the twisting curvature of the spin connection of a
+$`\operatorname{Spin}^c` structure is identified with half the curvature of $`A` acting through $`i`
+(not done here), this is Witten's bound
+$`|\psi|^2 \le \max(0, \sup(2 \sqrt{2} |\eta| - \operatorname{Scal}))` for a solution of the
+Seiberg–Witten equations $`D_A \psi = 0`, $`F_A^+ = q(\psi) + \eta`. -/
 theorem norm_sq_le_max_of_diracOperator_eq_zero (hcov : cov.IsMetricCompatible)
     (hσ : CMDiff ∞ (T% σ))
     (hcd : ∀ x : M, ∀ {v : Π y : M, TangentSpace I y} {s : Π y : M, V y}, CMDiff ∞ (T% v) →
@@ -271,11 +288,12 @@ theorem norm_sq_le_max_of_diracOperator_eq_zero (hcov : cov.IsMetricCompatible)
     hcov.norm_sq_le_max_of_inner_roughLaplacian_add_le hσ (by norm_num) hle x
 
 include hQ hρ h₂ in
-/-- **Witten's vanishing theorem.** In the setting of
-`TauCeti.SeibergWitten.norm_sq_le_max_of_diracOperator_eq_zero`, if `2 √2 ‖η‖ ≤ Scal`
-everywhere, then `σ = 0`. Once the twisting curvature of a `Spinᶜ` connection is identified with
-half the curvature of `A` (not done here), this says that on a closed four-manifold of nonnegative
-scalar curvature every solution of the unperturbed Seiberg–Witten equations is reducible. -/
+/-- *Witten's vanishing theorem.* In the setting of
+{name}`TauCeti.SeibergWitten.norm_sq_le_max_of_diracOperator_eq_zero`, if
+$`2 \sqrt{2} \|\eta\| \le \operatorname{Scal}` everywhere, then $`\sigma = 0`. Once the twisting
+curvature of a $`\operatorname{Spin}^c` connection is identified with half the curvature of $`A`
+(not done here), this says that on a closed four-manifold of nonnegative scalar curvature every
+solution of the unperturbed Seiberg–Witten equations is reducible. -/
 theorem eq_zero_of_diracOperator_eq_zero_of_le_scalarCurvature (hcov : cov.IsMetricCompatible)
     (hσ : CMDiff ∞ (T% σ))
     (hcd : ∀ x : M, ∀ {v : Π y : M, TangentSpace I y} {s : Π y : M, V y}, CMDiff ∞ (T% v) →
@@ -301,12 +319,13 @@ theorem eq_zero_of_diracOperator_eq_zero_of_le_scalarCurvature (hcov : cov.IsMet
   exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h (sq_nonneg _)))
 
 include hQ hρ h₂ in
-/-- **The bound on the self-dual curvature.** In the setting of
-`TauCeti.SeibergWitten.norm_sq_le_max_of_diracOperator_eq_zero`, the self-dual part of the
-curvature is bounded by Witten's constant: `‖G y + ⋆G y‖ ≤ max 0 B / (2 √2) + ‖η y‖` at every
-point, since `‖q(χ)‖ = ‖χ‖² / (2 √2)`. Once the twisting curvature of a `Spinᶜ` connection is
-identified with half the curvature of `A` (not done here), this bounds `F_A⁺` pointwise in terms of
-the scalar curvature and the perturbation alone. -/
+/-- *The bound on the self-dual curvature.* In the setting of
+{name}`TauCeti.SeibergWitten.norm_sq_le_max_of_diracOperator_eq_zero`, the self-dual part of the
+curvature is bounded by Witten's constant:
+$`\|G(y) + \star G(y)\| \le \max(0, B) / (2 \sqrt{2}) + \|\eta(y)\|` at every point, since
+$`\|q(\chi)\| = \|\chi\|^2 / (2 \sqrt{2})`. Once the twisting curvature of a
+$`\operatorname{Spin}^c` connection is identified with half the curvature of $`A` (not done here),
+this bounds $`F_A^+` pointwise in terms of the scalar curvature and the perturbation alone. -/
 theorem norm_add_hodgeStar_le_of_diracOperator_eq_zero (hcov : cov.IsMetricCompatible)
     (hσ : CMDiff ∞ (T% σ))
     (hcd : ∀ x : M, ∀ {v : Π y : M, TangentSpace I y} {s : Π y : M, V y}, CMDiff ∞ (T% v) →

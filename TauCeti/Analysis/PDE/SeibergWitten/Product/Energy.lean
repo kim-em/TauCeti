@@ -6,48 +6,55 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.QuadraticTwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The curvature term of the product Dirac square at a Seiberg–Witten point
 
-On a product `X = S¹ × Y` with unit vector field `T = ∂ₛ` and product metric, the Dirac operator
-of a `Spinᶜ` connection with determinant connection `A` splits as `D = c(ds) ∇_T + B_A`, where
-`B_A` differentiates only along `Y`. Since `c(ds)` anticommutes with the Clifford multiplication
-by covectors of `Y`, the cross terms of `D²` reduce to a commutator of covariant derivatives, and
+On a product $`X = S^1 \times Y` with unit vector field $`T = \partial_s` and product metric, the
+Dirac operator of a $`\operatorname{Spin}^c` connection with determinant connection $`A` splits as
+$`D = c(ds) \nabla_T + B_A`, where $`B_A` differentiates only along $`Y`. Since $`c(ds)`
+anticommutes with the Clifford multiplication by covectors of $`Y`, the cross terms of $`D^2` reduce
+to a commutator of covariant derivatives, and
 
-`D² = -∇_T² + B_A² + (1 / 2) c₂(ds ∧ ι_T F_A)`.
+$`D^2 = -\nabla_T^2 + B_A^2 + (1 / 2) c_2(ds \land \iota_T F_A)`.
 
-For a solution of the unperturbed Seiberg–Witten equations `D ψ = 0`, `F_A⁺ = q(ψ)`, pairing
-`D² ψ` with `ψ` and integrating gives
-`0 = ‖∇_T ψ‖² + ‖B_A ψ‖² + ‖ι_T F_A‖² + 2π² ⟨c₁(L)², [X]⟩`. This file proves the pointwise
-algebra behind the last two terms: at a point where the curvature equation holds, the curvature
-term of `D²` pairs with `ψ` to `|ι_T F_A|² + (i F_A ∧ i F_A) / 2`.
+For a solution of the unperturbed Seiberg–Witten equations $`D \psi = 0`, $`F_A^+ = q(\psi)`,
+pairing $`D^2 \psi` with $`\psi` and integrating gives
+$`0 = \|\nabla_T \psi\|^2 + \|B_A \psi\|^2 + \|\iota_T F_A\|^2 + 2\pi^2 \langle c_1(L)^2, [X]\rangle`.
+This file proves the pointwise algebra behind the last two terms: at a point where the curvature
+equation holds, the curvature term of $`D^2` pairs with $`\psi` to
+$`|\iota_T F_A|^2 + (i F_A \land i F_A) / 2`.
 
-As elsewhere, the imaginary curvature `F_A = i F` is indexed by a real two-form `F`, and the
-curvature equation `F_A⁺ = q(ψ)` reads `F + ⋆F = 2 q(ψ)`. For a unit vector `s` (the covector
-`ds`, through the metric) put `a = s ⌟ F`, so that `ι_T F_A = i a`. Then
-`(1 / 2) c₂(ds ∧ ι_T F_A) = (1 / 2) C(i (s ∧ a)) = (i / 2) c(s) c(a)` on `W⁺`, and
+As elsewhere, the imaginary curvature $`F_A = i F` is indexed by a real two-form $`F`, and the
+curvature equation $`F_A^+ = q(\psi)` reads $`F + \star F = 2 q(\psi)`. For a unit vector $`s` (the
+covector $`ds`, through the metric) put $`a = s \lrcorner F`, so that $`\iota_T F_A = i a`. Then
+$`(1 / 2) c_2(ds \land \iota_T F_A) = (1 / 2) C(i (s \land a)) = (i / 2) c(s) c(a)` on $`W^+`, and
 
-`Re⟪ψ, (i / 2) c(s) c(a) ψ⟫ = ‖a‖² + vol (F ∧ F) / 2`.
+$`\operatorname{Re}\langle\!\langle \psi, (i / 2) c(s) c(a) \psi \rangle\!\rangle = \|a\|^2 + \operatorname{vol}(F \land F) / 2`.
 
-The proof pairs `s ∧ a` with `F + ⋆F` in two ways: through the adjunction
-`⟪q(ψ), ω⟫ = Re⟪ψ, C(iω) ψ⟫ / 4` (`TauCeti.SeibergWitten.inner_quadraticTwoForm_eq_re_inner`),
-and through the energy identity of a two-form split along a unit vector,
-`⟪s ∧ a, F + ⋆F⟫ = ‖a‖² + vol (F ∧ F) / 2`
-(`Orientation.inner_ιMulti_twoVectorContraction_add_hodgeStar`).
+The proof pairs $`s \land a` with $`F + \star F` in two ways: through the adjunction
+$`\langle\!\langle q(\psi), \omega \rangle\!\rangle = \operatorname{Re}\langle\!\langle \psi, C(i\omega) \psi \rangle\!\rangle / 4`
+({name}`TauCeti.SeibergWitten.inner_quadraticTwoForm_eq_re_inner`), and through the energy identity
+of a two-form split along a unit vector,
+$`\langle\!\langle s \land a, F + \star F \rangle\!\rangle = \|a\|^2 + \operatorname{vol}(F \land F) / 2`
+({name}`Orientation.inner_ιMulti_twoVectorContraction_add_hodgeStar`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.re_inner_cliffordRestriction_ιMulti_twoVectorContraction`: if
-  `F + ⋆F = 2 q(ψ)` and `‖s‖ = 1`, then
-  `Re⟪ψ, C(i (s ∧ s ⌟ F)) ψ⟫ = 2 ‖s ⌟ F‖² + vol (F ∧ F)`.
-* `TauCeti.SeibergWitten.re_inner_I_div_two_smul_ι_mul_ι_twoVectorContraction`: the same identity
-  for the operator `(i / 2) c(s) c(s ⌟ F)`, the curvature term of `D²`, in the form
-  `Re⟪ψ, (i / 2) c(s) c(s ⌟ F) ψ⟫ = ‖s ⌟ F‖² + vol (F ∧ F) / 2`.
+* {forward}`TauCeti.SeibergWitten.re_inner_cliffordRestriction_ιMulti_twoVectorContraction`: if
+  $`F + \star F = 2 q(\psi)` and $`\|s\| = 1`, then
+  $`\operatorname{Re}\langle\!\langle \psi, C(i (s \land s \lrcorner F)) \psi \rangle\!\rangle = 2 \|s \lrcorner F\|^2 + \operatorname{vol}(F \land F)`.
+* {forward}`TauCeti.SeibergWitten.re_inner_I_div_two_smul_ι_mul_ι_twoVectorContraction`: the same
+  identity for the operator $`(i / 2) c(s) c(s \lrcorner F)`, the curvature term of $`D^2`, in the
+  form
+  $`\operatorname{Re}\langle\!\langle \psi, (i / 2) c(s) c(s \lrcorner F) \psi \rangle\!\rangle = \|s \lrcorner F\|^2 + \operatorname{vol}(F \land F) / 2`.
 
 ## References
 
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §5.2.
@@ -68,15 +75,17 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   (ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W)
   (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2 = finrank ℝ V)
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance finiteDimensional_of_fact_finrank_eq_four : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
 include hQ
 
-/-- **The curvature term at a Seiberg–Witten point.** Let `s` be a unit vector and let the real
-two-form `F` satisfy the curvature equation `F + ⋆F = 2 q(ψ)`. Then the Clifford map of
-`s ∧ (s ⌟ F)` pairs with `ψ` to `Re⟪ψ, C(i (s ∧ s ⌟ F)) ψ⟫ = 2 ‖s ⌟ F‖² + vol (F ∧ F)`. -/
+/-- *The curvature term at a Seiberg–Witten point.* Let {lean}`s` be a unit vector and let the real
+two-form {lean}`F` satisfy the curvature equation $`F + \star F = 2 q(\psi)`. Then the Clifford map
+of $`s \land (s \lrcorner F)` pairs with {lean}`ψ` to
+$`\operatorname{Re}\langle\!\langle \psi, C(i (s \land s \lrcorner F)) \psi \rangle\!\rangle = 2 \|s \lrcorner F\|^2 + \operatorname{vol}(F \land F)`.
+-/
 theorem re_inner_cliffordRestriction_ιMulti_twoVectorContraction {s : V} (hs : ‖s‖ = 1)
     {F : ⋀[ℝ]^2 V} {ψ : positiveHalfSpinors o ρ}
     (hF : F + o.hodgeStar hkl F = (2 : ℝ) • (quadraticTwoForm o ρ hkl ψ : ⋀[ℝ]^2 V)) :
@@ -88,11 +97,13 @@ theorem re_inner_cliffordRestriction_ιMulti_twoVectorContraction {s : V} (hs : 
   rw [hF, real_inner_smul_right, real_inner_comm] at hE
   linarith
 
-/-- **The curvature term of the product Dirac square at a Seiberg–Witten point.** Let `s` be a
-unit vector and let the real two-form `F` satisfy the curvature equation `F + ⋆F = 2 q(ψ)`. Then
-the operator `(i / 2) c(s) c(s ⌟ F)`, the term `(1 / 2) c₂(ds ∧ ι_T F_A)` of the square of the
-product Dirac operator, pairs with `ψ` to
-`Re⟪ψ, (i / 2) c(s) c(s ⌟ F) ψ⟫ = ‖s ⌟ F‖² + vol (F ∧ F) / 2`. -/
+/-- *The curvature term of the product Dirac square at a Seiberg–Witten point.* Let {lean}`s` be a
+unit vector and let the real two-form {lean}`F` satisfy the curvature equation
+$`F + \star F = 2 q(\psi)`. Then the operator $`(i / 2) c(s) c(s \lrcorner F)`, the term
+$`(1 / 2) c_2(ds \land \iota_T F_A)` of the square of the product Dirac operator, pairs with
+{lean}`ψ` to
+$`\operatorname{Re}\langle\!\langle \psi, (i / 2) c(s) c(s \lrcorner F) \psi \rangle\!\rangle = \|s \lrcorner F\|^2 + \operatorname{vol}(F \land F) / 2`.
+-/
 theorem re_inner_I_div_two_smul_ι_mul_ι_twoVectorContraction {s : V} (hs : ‖s‖ = 1)
     {F : ⋀[ℝ]^2 V} {ψ : positiveHalfSpinors o ρ}
     (hF : F + o.hodgeStar hkl F = (2 : ℝ) • (quadraticTwoForm o ρ hkl ψ : ⋀[ℝ]^2 V)) :

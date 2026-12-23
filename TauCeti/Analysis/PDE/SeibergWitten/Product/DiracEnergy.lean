@@ -14,66 +14,77 @@ import TauCeti.Geometry.Manifold.DifferentialForm.DegreeOne
 import TauCeti.Geometry.Manifold.Riemannian.FormMetric
 import TauCeti.Geometry.Manifold.Riemannian.SelfDual.Contraction
 import TauCeti.Geometry.Manifold.Riemannian.VolumeForm.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integrated energy identity of the unperturbed Seiberg–Witten equations on a product
 
-Let `M` be an oriented Riemannian four-manifold without boundary with a parallel unit vector field
-`T`, completed to an orthonormal frame by smooth fields `e₁, e₂, e₃` commuting with `T`; on a
-product `S¹ × Y` with the product metric these are `T = ∂ₛ` and a frame of `Y`. Let `V` be a
-Clifford module bundle over `M` with a metric connection `∇` compatible with Clifford
-multiplication `c` and with the Levi-Civita connection, and let `J` be a parallel field of
-skew-adjoint endomorphisms commuting with `c`, such as multiplication by `i` on the spinor bundle
-of a `Spinᶜ` structure. For a smooth real one-form `θ`, the connection `∇' = ∇ + θ ⊗ J` has the
-Dirac operator `D'` and the transverse Dirac operator `B'_T`, with `D' = c(T) ∇'_T + B'_T`.
+Let $`M` be an oriented Riemannian four-manifold without boundary with a parallel unit vector field
+$`T`, completed to an orthonormal frame by smooth fields $`e_1, e_2, e_3` commuting with $`T`; on a
+product $`S^1 \times Y` with the product metric these are $`T = \partial_s` and a frame of $`Y`. Let
+$`V` be a Clifford module bundle over $`M` with a metric connection $`\nabla` compatible with
+Clifford multiplication $`c` and with the Levi-Civita connection, and let $`J` be a parallel field
+of skew-adjoint endomorphisms commuting with $`c`, such as multiplication by $`i` on the spinor
+bundle of a $`\operatorname{Spin}^c` structure. For a smooth real one-form $`\theta`, the connection
+$`\nabla' = \nabla + \theta \otimes J` has the Dirac operator $`D'` and the transverse Dirac
+operator $`B'_T`, with $`D' = c(T) \nabla'_T + B'_T`.
 
-On the spinor bundle of a `Spinᶜ` structure, if `∇` is the spin connection of a reference
-connection `A₀` on the determinant line, then `∇'` is the spin connection of `A = A₀ + 2 i θ`.
-Write `F_A = i F` with `F` a real two-form. When the curvature of `A₀` vanishes along `T`, as for a
-reference connection pulled back from `Y`, then `ι_T F = 2 ι_T dθ`. The curvature equation
-`F_A⁺ = q(σ)` reads `F⁺ = q(σ)` with `F⁺ = (F + ⋆F) / 2`. The quadratic map `q` is characterized
-by `⟨q(σ), ω⟩ = ⟪σ, c₂(ω) J σ⟫ / 4` (`TauCeti.SeibergWitten.inner_quadraticTwoForm_eq_re_inner`),
-and `c₂(ds ∧ v♭) = c(T) c(v)` for `v` orthogonal to `T`, where `ds = ⟪T, ·⟫`. The self-dual parts
-of the two-forms `ds ∧ v♭` with `v ⊥ T` are all the self-dual two-forms, so for the self-dual
-forms `F⁺` and `q(σ)` the curvature equation is equivalent to
+On the spinor bundle of a $`\operatorname{Spin}^c` structure, if $`\nabla` is the spin connection of
+a reference connection $`A_0` on the determinant line, then $`\nabla'` is the spin connection of
+$`A = A_0 + 2 i \theta`. Write $`F_A = i F` with $`F` a real two-form. When the curvature of $`A_0`
+vanishes along $`T`, as for a reference connection pulled back from $`Y`, then
+$`\iota_T F = 2 \iota_T d\theta`. The curvature equation $`F_A^+ = q(\sigma)` reads
+$`F^+ = q(\sigma)` with $`F^+ = (F + \star F) / 2`. The quadratic map $`q` is characterized by
+$`\langle q(\sigma), \omega\rangle = \langle\!\langle \sigma, c_2(\omega) J \sigma\rangle\!\rangle / 4`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.QuadraticTwoForm")}`TauCeti.SeibergWitten.inner_quadraticTwoForm_eq_re_inner`),
+and $`c_2(ds \land v^\flat) = c(T) c(v)` for $`v` orthogonal to $`T`, where
+$`ds = \langle\!\langle T, \cdot\rangle\!\rangle`. The self-dual parts of the two-forms
+$`ds \land v^\flat` with $`v \bot T` are all the self-dual two-forms, so for the self-dual forms
+$`F^+` and $`q(\sigma)` the curvature equation is equivalent to
 
-`⟪σ, c(T) c(v) J σ⟫ = 4 ⟨ds ∧ v♭, F⁺⟩` for every `v ⊥ T`,
+$`\langle\!\langle \sigma, c(T) c(v) J \sigma\rangle\!\rangle = 4 \langle ds \land v^\flat, F^+\rangle`
+for every $`v \bot T`,
 
 which is the form of the curvature equation used here.
 
 This file combines the energy identity of the twisted Dirac operator
-(`CovariantDerivative.IsMetricCompatible.`
-`integral_norm_diracOperator_addOneForm_smulRightOneForm_sq_eq`) with the integrated energy
-identity of a two-form split along `T`
-(`TauCeti.SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart`): by the curvature
-equation, the twisting term of the former is `2 ⟨ds ∧ ι_T F, F⁺⟩`. For every compactly supported
-smooth section `σ` satisfying the curvature equation with a compactly supported smooth two-form
-`F`,
+({name}`CovariantDerivative.IsMetricCompatible`
+{name (full := CovariantDerivative.IsMetricCompatible.integral_norm_diracOperator_addOneForm_smulRightOneForm_sq_eq)}`integral_norm_diracOperator_addOneForm_smulRightOneForm_sq_eq`)
+with the integrated energy identity of a two-form split along $`T`
+({name}`TauCeti.SmoothForm.two_mul_integralTopForm_inner_wedge_interior_selfDualPart`): by the
+curvature equation, the twisting term of the former is $`2 \langle ds \land \iota_T F, F^+\rangle`.
+For every compactly supported smooth section $`\sigma` satisfying the curvature equation with a
+compactly supported smooth two-form $`F`,
 
-`∫ ‖D' σ‖² = ∫ ‖∇'_T σ‖² + ∫ ‖B'_T σ‖² + ∫ |ι_T F|² + (∫_M F ∧ F) / 2`
+$`\int \|D' \sigma\|^2 = \int \|\nabla'_T \sigma\|^2 + \int \|B'_T \sigma\|^2 + \int |\iota_T F|^2 + \left(\int_M F \land F\right) / 2`
 
-(`TauCeti.SeibergWitten.integral_norm_diracOperator_sq_eq_add_integralTopForm_wedge`). For a
-solution of the unperturbed Seiberg–Witten equations `D' σ = 0` as well, and the left side
-vanishes. So if `∫_M F ∧ F ≥ 0`, then `ι_T F = 0` and `∫_M F ∧ F = 0`
-(`TauCeti.SeibergWitten.`
-`interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`, from
-`TauCeti.SmoothForm.`
-`interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_integralTopForm_nonpos`). When `F` is the
-curvature of a connection on the determinant line `L` over a closed manifold, `[F] = -2π c₁(L)`,
-so `(∫_M F ∧ F) / 2 = 2π² ⟨c₁(L)², [M]⟩`, and this is the identity
-`0 = ‖∇_T ψ‖² + ‖B_A ψ‖² + ‖ι_T F_A‖² + 2π² ⟨c₁(L)², [M]⟩` for unperturbed solutions on `S¹ × Y`.
+({forward}`TauCeti.SeibergWitten.integral_norm_diracOperator_sq_eq_add_integralTopForm_wedge`). For
+a solution of the unperturbed Seiberg–Witten equations $`D' \sigma = 0` as well, and the left side
+vanishes. So if $`\int_M F \land F \ge 0`, then $`\iota_T F = 0` and $`\int_M F \land F = 0`
+(TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero)}`interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`,
+from {name}`TauCeti.SmoothForm`
+{name (full := TauCeti.SmoothForm.interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_integralTopForm_nonpos)}`interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_integralTopForm_nonpos`).
+When $`F` is the curvature of a connection on the determinant line $`L` over a closed manifold,
+$`[F] = -2\pi c_1(L)`, so $`(\int_M F \land F) / 2 = 2\pi^2 \langle c_1(L)^2, [M]\rangle`, and this
+is the identity
+$`0 = \|\nabla_T \psi\|^2 + \|B_A \psi\|^2 + \|\iota_T F_A\|^2 + 2\pi^2 \langle c_1(L)^2, [M]\rangle`
+for unperturbed solutions on $`S^1 \times Y`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.integral_norm_diracOperator_sq_eq_add_integralTopForm_wedge`: the
+* {forward}`TauCeti.SeibergWitten.integral_norm_diracOperator_sq_eq_add_integralTopForm_wedge`: the
   integrated energy identity.
-* `TauCeti.SeibergWitten.`
-  `interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`: for a solution
-  of the Dirac equation with `∫_M F ∧ F ≥ 0`, `ι_T F = 0` and `∫_M F ∧ F = 0`.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero)}`interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`:
+  for a solution of the Dirac equation with $`\int_M F \land F \ge 0`, $`\iota_T F = 0` and
+  $`\int_M F \land F = 0`.
 
 ## References
 
-* S. Baldridge, *Seiberg–Witten invariants, orbifolds, and circle actions*, Trans. Amer. Math.
+* S. Baldridge, _Seiberg–Witten invariants, orbifolds, and circle actions_, Trans. Amer. Math.
   Soc. 355 (2003), 1669–1697, Theorem 15.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §5.2.
@@ -104,11 +115,14 @@ section Fibre
 
 variable (o : Manifold.Orientation I M (Fin (2 + 2)))
 
-/-- **The twisting term at a point of the curvature equation.** Let `T, e₁, …, eₖ` be an
-orthonormal frame at `x`, let `ι_T F = 2 ι_T dθ` along the frame, and let `σ` satisfy the
-curvature equation `⟪σ, c(T) c(v) J σ⟫ = 4 ⟨ds ∧ v♭, F⁺⟩` for `v ⊥ T`. Then the twisting term of
-the energy identity of `∇ + θ ⊗ J` at `x` is
-`⟪σ, c(T) c(∑ᵢ dθ(T, eᵢ) eᵢ) J σ⟫ = 2 ⟨ds ∧ ι_T F, F⁺⟩`, where `ds = ⟪T, ·⟫`. -/
+/-- *The twisting term at a point of the curvature equation.* Let $`T, e_1, \ldots, e_k` be an
+orthonormal frame at {lean}`x`, let $`\iota_T F = 2 \iota_T d\theta` along the frame, and let
+{lean}`σ` satisfy the curvature equation
+$`\langle\!\langle \sigma, c(T) c(v) J \sigma\rangle\!\rangle = 4 \langle ds \land v^\flat, F^+\rangle`
+for $`v \bot T`. Then the twisting term of the energy identity of $`\nabla + \theta \otimes J` at
+{lean}`x` is
+$`\langle\!\langle \sigma, c(T) c\left(\sum_i d\theta(T, e_i) e_i\right) J \sigma\rangle\!\rangle = 2 \langle ds \land \iota_T F, F^+\rangle`,
+where $`ds = \langle\!\langle T, \cdot\rangle\!\rangle`. -/
 private theorem inner_clifford_sum_mextDeriv_eq {ι : Type*} [Fintype ι] {x : M}
     {e : ι → Π y : M, TangentSpace I y} (b : OrthonormalBasis (Option ι) ℝ (TangentSpace I x))
     (hb : b none = T x) (hbe : ∀ i, b (some i) = e i x)
@@ -202,15 +216,16 @@ local instance diracEnergyIsContinuousRiemannianBundle :
   IsContMDiffRiemannianBundle.toIsContinuousRiemannianBundle
     (IB := I) (n := ∞) (F := E) (V := fun x : M ↦ TangentSpace I x)
 
-/-- `contMDiff_alternatingFormInner` needs `C^(∞ + 1)` charts. -/
+/-- {name}`IsSmoothForm.contMDiff_alternatingFormInner` needs $`C^{\infty + 1}` charts. -/
 local instance diracEnergyIsManifoldTopAddOne : IsManifold I (∞ + 1) M := by
   simpa using (inferInstance : IsManifold I ∞ M)
 
 omit [T2Space M] [I.Boundaryless] in
 include hTs hframe hF hθF hq in
-/-- **The integrated twisting term.** Under the curvature equation, the twisting term of the
-energy identity of `∇ + θ ⊗ J` integrates to `2 ∫_M ⟨ds ∧ ι_T F, F⁺⟩ vol`, where
-`ds = ⟪T, ·⟫`. -/
+/-- *The integrated twisting term.* Under the curvature equation, the twisting term of the energy
+identity of $`\nabla + \theta \otimes J` integrates to
+$`2 \int_M \langle ds \land \iota_T F, F^+\rangle \operatorname{vol}`, where
+$`ds = \langle\!\langle T, \cdot\rangle\!\rangle`. -/
 private theorem integral_inner_clifford_sum_mextDeriv_eq {ds : RoughForm I M ℝ 1}
     (hds : ∀ x, ds x =
       ContinuousAlternatingMap.ofSubsingleton ℝ (TangentSpace I x) ℝ 0 (innerSL ℝ (T x))) :
@@ -253,15 +268,17 @@ private theorem integral_inner_clifford_sum_mextDeriv_eq {ds : RoughForm I M ℝ
 include hc hskew hcomp hcov hcl hJs hJskew hJc hJpar hTs hTpar hT1 he hframe hbr hσ hσc hR hF hθF
   hq
 
-/-- **The integrated energy identity of the unperturbed Seiberg–Witten equations on a product.**
-Let `∇' = ∇ + θ ⊗ J` be a Dirac connection twisted by a smooth one-form `θ`, on an oriented
-Riemannian four-manifold with a parallel unit field `T` completed to an orthonormal frame
-`T, e₁, …, eₖ` of commuting smooth fields, with the curvature of `∇` vanishing along `T`. Let `F`
-be a compactly supported smooth two-form with `ι_T F = 2 ι_T dθ`, and let the compactly supported
-smooth section `σ` satisfy the curvature equation `F⁺ = q(σ)`, in the form
-`⟪σ, c(T) c(v) J σ⟫ = 4 ⟨ds ∧ v♭, F⁺⟩` for `v ⊥ T`, where `ds = ⟪T, ·⟫`. Then
+/-- *The integrated energy identity of the unperturbed Seiberg–Witten equations on a product.* Let
+$`\nabla' = \nabla + \theta \otimes J` be a Dirac connection twisted by a smooth one-form {lean}`θ`,
+on an oriented Riemannian four-manifold with a parallel unit field {lean}`T` completed to an
+orthonormal frame $`T, e_1, \ldots, e_k` of commuting smooth fields, with the curvature of $`\nabla`
+vanishing along {lean}`T`. Let {lean}`F` be a compactly supported smooth two-form with
+$`\iota_T F = 2 \iota_T d\theta`, and let the compactly supported smooth section {lean}`σ` satisfy
+the curvature equation $`F^+ = q(\sigma)`, in the form
+$`\langle\!\langle \sigma, c(T) c(v) J \sigma\rangle\!\rangle = 4 \langle ds \land v^\flat, F^+\rangle`
+for $`v \bot T`, where $`ds = \langle\!\langle T, \cdot\rangle\!\rangle`. Then
 
-`∫ ‖D' σ‖² = ∫ ‖∇'_T σ‖² + ∫ ‖B'_T σ‖² + ∫ |ι_T F|² + (∫_M F ∧ F) / 2`
+$`\int \|D' \sigma\|^2 = \int \|\nabla'_T \sigma\|^2 + \int \|B'_T \sigma\|^2 + \int |\iota_T F|^2 + \left(\int_M F \land F\right) / 2`
 
 for the Riemannian volume. -/
 theorem integral_norm_diracOperator_sq_eq_add_integralTopForm_wedge :
@@ -288,10 +305,10 @@ theorem integral_norm_diracOperator_sq_eq_add_integralTopForm_wedge :
     integralTopForm_smul_riemannianVolumeForm o hι hιc]
   ring
 
-/-- **Vanishing from the integrated energy identity.** Under the hypotheses of
-`TauCeti.SeibergWitten.integral_norm_diracOperator_sq_eq_add_integralTopForm_wedge`, if moreover
-`σ` solves the Dirac equation `D' σ = 0` and `∫_M F ∧ F ≥ 0`, then `ι_T F = 0` and
-`∫_M F ∧ F = 0`. -/
+/-- *Vanishing from the integrated energy identity.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.integral_norm_diracOperator_sq_eq_add_integralTopForm_wedge`, if
+moreover {lean}`σ` solves the Dirac equation $`D' \sigma = 0` and $`\int_M F \land F \ge 0`, then
+$`\iota_T F = 0` and $`\int_M F \land F = 0`. -/
 theorem interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero
     (hD : ∀ x, (cov.addOneForm (smulRightOneForm θ J)).diracOperator c σ x = 0)
     (hpos : 0 ≤ integralTopForm o (RoughForm.wedge F.val F.val)) :

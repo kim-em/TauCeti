@@ -8,55 +8,60 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.LinearEstimate
 public import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.PhysicalScale
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.WindowBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The physical section at moving vortex families
 
 Near a pseudoholomorphic curve, Taubes's approximate Seiberg–Witten solutions in a flat chart
-`V = ℂ_base × ℂ_normal` are moving families of plane vortices: for a family `Φ : ℂ × ℂ → ℝ⁴` of
-plane fields over the base, the pair at scale `h = (2r)^(-1/2)`
-(`TauCeti.SeibergWitten.scaledFamilyConnection`, `TauCeti.SeibergWitten.scaledFamilySpinor`) has
-at `y` the connection `h⁻¹ (Φ₀ e² + Φ₁ e³)` and the spinor `α_Φ u₀`, read at the vortex coordinates
-`(w(y), z(y) / h)`. The linear estimate and the mapping property of Taubes's physical section in
-the rescaled norms (`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_le`,
-`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_sub_le`) hold at every
-pair `(b, χ)` that varies on the scale `h`:
+$`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` are moving families of plane
+vortices: for a family $`\Phi : \mathbb{C} \times \mathbb{C} \to \mathbb{R}^4` of plane fields over
+the base, the pair at scale $`h = (2r)^{-1/2}`
+({name}`TauCeti.SeibergWitten.scaledFamilyConnection`,
+{name}`TauCeti.SeibergWitten.scaledFamilySpinor`) has at $`y` the connection
+$`h^{-1} (\Phi_0 e^2 + \Phi_1 e^3)` and the spinor $`\alpha_{\Phi} u_0`, read at the vortex
+coordinates $`(w(y), z(y) / h)`. The linear estimate and the mapping property of Taubes's physical
+section in the rescaled norms
+({name}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_le`,
+{name}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_sub_le`) hold at
+every pair $`(b, \chi)` that varies on the scale $`h`:
 
-`h^(i+1) ‖Dⁱ b‖ ≤ M`, `hⁱ ‖Dⁱ χ‖ ≤ M` for `i ≤ k`.
+$`h^{i+1} \|D^i b\| \le M`, $`h^i \|D^i \chi\| \le M` for $`i \le k`.
 
-The pair at scale `h ∈ (0, 1]` of a family with derivatives bounded by `B` through order `k`
-varies on the scale `h`, with `M` depending only on `B`, `u₀` and the frame
-(`TauCeti.SeibergWitten.exists_pow_mul_norm_iteratedFDeriv_scaledFamily_le`, next to the
+The pair at scale $`h \in (0, 1]` of a family with derivatives bounded by $`B` through order $`k`
+varies on the scale $`h`, with $`M` depending only on $`B`, $`u_0` and the frame
+({name}`TauCeti.SeibergWitten.exists_pow_mul_norm_iteratedFDeriv_scaledFamily_le`, next to the
 definitions of the pair). This file supplies these estimates at moving vortex families.
 
-**The physical section at a moving family.** Consequently the linear part of the physical section
-at the pair of `Φ` is bounded from `E_(r,k+1)` to `F_(r,k)`, and the section maps `E_(r,k+1)` into
-`F_(r,k)` with linear and quadratic bounds, with constants depending only on `k`, `B`, `u₀` and
-the frame
-(`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_scaledFamily_le`,
-`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_sub_le`).
-For the moving normalized vortices `(w, z) ↦ y_{σ w}(z)`, whose divisor coefficients `σ` stay in a
-bounded set and have bounded derivatives, the family has bounded derivatives
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_normalizedVortex_comp_le`), so the mapping property
-holds there uniformly in `h`
-(`TauCeti.SeibergWitten.`
-`exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_normalizedVortex_sub_le`).
+*The physical section at a moving family.* Consequently the linear part of the physical section at
+the pair of $`\Phi` is bounded from $`E_{r,k+1}` to $`F_{r,k}`, and the section maps $`E_{r,k+1}`
+into $`F_{r,k}` with linear and quadratic bounds, with constants depending only on $`k`, $`B`,
+$`u_0` and the frame
+({forward}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_scaledFamily_le`,
+{forward}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_sub_le`).
+For the moving normalized vortices $`(w, z) \mapsto y_{\sigma w}(z)`, whose divisor coefficients
+$`\sigma` stay in a bounded set and have bounded derivatives, the family has bounded derivatives
+({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_normalizedVortex_comp_le`), so the mapping
+property holds there uniformly in $`h` (
+{forward (full := TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_normalizedVortex_sub_le)}`exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_normalizedVortex_sub_le`).
 
 The statements are in a flat chart; the curvature of the normal tube, the background connection
 and the cutoffs, which enter the section on a four-manifold, are not treated here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_scaledFamily_le`: the
-  linear estimate of the physical section at a moving family.
-* `TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_sub_le`,
-  `TauCeti.SeibergWitten.`
-  `exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_normalizedVortex_sub_le`: the
-  mapping property of the physical section at a moving family and at moving normalized vortices.
+* {forward}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_scaledFamily_le`:
+  the linear estimate of the physical section at a moving family.
+* {forward}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_sub_le`,
+  
+  {forward (full := TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_normalizedVortex_sub_le)}`exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_normalizedVortex_sub_le`:
+  the mapping property of the physical section at a moving family and at moving normalized vortices.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -85,14 +90,16 @@ variable [FiniteDimensional ℂ W] [Fact (finrank ℝ V = 4)] [MeasurableSpace V
   (hkl : 2 + 2 = finrank ℝ V)
 
 variable (o ρ) in
-/-- **The linear estimate at a moving family.** Let `Φ` be a family of plane fields over the base
-with derivatives bounded by `B` through order `k`, and `(b, χ)` its pair at scale `h ∈ (0, 1]`.
-For increments `(b', ζ)` of class `Cᵏ⁺¹` with square-integrable derivatives through order `k + 1`,
-the linear part of Taubes's physical section at `(b, χ)` satisfies
+/-- *The linear estimate at a moving family.* Let $`\Phi` be a family of plane fields over the base
+with derivatives bounded by {lean}`B` through order {lean}`k`, and $`(b, \chi)` its pair at scale
+$`h \in (0, 1]`. For increments $`(b', \zeta)` of class $`C^{k+1}` with square-integrable
+derivatives through order $`k + 1`, the linear part of Taubes's physical section at $`(b, \chi)`
+satisfies
 
-`‖(d₀*(h² b', ζ), F'_χ(h² b', ζ), h D'_{(b, χ)}(b', ζ))‖_(F_(r,k)) ≤ C ‖(b', ζ)‖_(E_(r,k+1))`,
+$`\|(d_0^*(h^2 b', \zeta), F'_\chi(h^2 b', \zeta), h D'_{(b, \chi)}(b', \zeta))\|_{F_{r,k}} \le C \|(b', \zeta)\|_{E_{r,k+1}}`,
 
-with `C` depending on `k`, `B`, `u₀` and the frame, but not on `h`, `Φ` or the increments. -/
+with $`C` depending on {lean}`k`, {lean}`B`, {lean}`u₀` and the frame, but not on $`h`, $`\Phi` or
+the increments. -/
 theorem exists_sqrt_rescaledTargetNormSq_flatDeformation_scaledFamily_le
     (u₀ : positiveHalfSpinors o ρ) (k : ℕ) (B : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → h ≤ 1 → ∀ Φ : ℂ × ℂ → EuclideanSpace ℝ (Fin 4),
@@ -118,16 +125,17 @@ theorem exists_sqrt_rescaledTargetNormSq_flatDeformation_scaledFamily_le
     (contDiff_scaledFamilySpinor e hh.ne' u₀ hΦ) (hM h hh hh₁ Φ hΦ hB).1 (hM h hh hh₁ Φ hΦ hB).2⟩
 
 variable (o ρ) in
-/-- **The physical section at a moving family maps `E_(r,k+1)` into `F_(r,k)`.** Let `k ≥ 3`, let
-`Φ` be a family of plane fields over the base with derivatives bounded by `B` through order `k`,
-and `(b, χ)` its pair at scale `h ∈ (0, 1]`. For increments `(b', ζ)` of class `Cᵏ⁺¹` with
-square-integrable derivatives through order `k + 1`, Taubes's physical section `S` at `(b, χ)`
-satisfies
+/-- *The physical section at a moving family maps $`E_{r,k+1}` into $`F_{r,k}`.* Let $`k \ge 3`, let
+$`\Phi` be a family of plane fields over the base with derivatives bounded by {lean}`B` through
+order {lean}`k`, and $`(b, \chi)` its pair at scale $`h \in (0, 1]`. For increments $`(b', \zeta)`
+of class $`C^{k+1}` with square-integrable derivatives through order $`k + 1`, Taubes's physical
+section $`S` at $`(b, \chi)` satisfies
 
-`‖S(b', ζ) - S(0, 0)‖_(F_(r,k)) ≤ C ‖(b', ζ)‖_(E_(r,k+1)) + (C / h²) ‖(b', ζ)‖²_(E_(r,k+1))`,
+$`\|S(b', \zeta) - S(0, 0)\|_{F_{r,k}} \le C \|(b', \zeta)\|_{E_{r,k+1}} + (C / h^2) \|(b', \zeta)\|^2_{E_{r,k+1}}`,
 
-with `C` depending on `k`, `B`, `u₀` and the frame, but not on `h`, `Φ`, the forms `ω`, `η` or the
-increments, and the derivatives of `S(b', ζ) - S(0, 0)` through order `k` are square integrable. -/
+with $`C` depending on {lean}`k`, {lean}`B`, {lean}`u₀` and the frame, but not on $`h`, $`\Phi`, the
+forms $`\omega`, $`\eta` or the increments, and the derivatives of $`S(b', \zeta) - S(0, 0)` through
+order {lean}`k` are square integrable. -/
 theorem exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_sub_le
     (u₀ : positiveHalfSpinors o ρ) {k : ℕ} (hk : 2 < k) (B : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → h ≤ 1 → ∀ (ω η : ⋀[ℝ]^2 V)
@@ -156,19 +164,20 @@ theorem exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_sub_le
     (hM h hh hh₁ Φ hΦ hB).1 (hM h hh hh₁ Φ hΦ hB).2⟩
 
 variable (o ρ) in
-/-- **The physical section at moving normalized vortices maps `E_(r,k+1)` into `F_(r,k)`.** Let
-`m ≥ 1` and `k ≥ 3`, let `S` be a bounded set of divisor coefficients, and let `σ : ℂ → ℂᵐ` be a
-`Cᵏ` family of divisor coefficients over the base with values in `S` and derivatives of orders
-`1` through `k` bounded by `B`. Let `(b, χ)` be the pair at scale `h ∈ (0, 1]` of the moving
-normalized vortices `(w, z) ↦ y_{σ w}(z)`. For increments `(b', ζ)` of class `Cᵏ⁺¹` with
-square-integrable derivatives through order `k + 1`, Taubes's physical section `S` at `(b, χ)`
-satisfies
+/-- *The physical section at moving normalized vortices maps $`E_{r,k+1}` into $`F_{r,k}`.* Let
+$`m \ge 1` and $`k \ge 3`, let {lean}`S` be a bounded set of divisor coefficients, and let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` be a $`C^k` family of divisor coefficients over the base
+with values in {lean}`S` and derivatives of orders $`1` through {lean}`k` bounded by {lean}`B`. Let
+$`(b, \chi)` be the pair at scale $`h \in (0, 1]` of the moving normalized vortices
+$`(w, z) \mapsto y_{\sigma w}(z)`. For increments $`(b', \zeta)` of class $`C^{k+1}` with
+square-integrable derivatives through order $`k + 1`, Taubes's physical section {lean}`S` at
+$`(b, \chi)` satisfies
 
-`‖S(b', ζ) - S(0, 0)‖_(F_(r,k)) ≤ C ‖(b', ζ)‖_(E_(r,k+1)) + (C / h²) ‖(b', ζ)‖²_(E_(r,k+1))`,
+$`\|S(b', \zeta) - S(0, 0)\|_{F_{r,k}} \le C \|(b', \zeta)\|_{E_{r,k+1}} + (C / h^2) \|(b', \zeta)\|^2_{E_{r,k+1}}`,
 
-with `C` depending on `m`, `S`, `k`, `B`, `u₀` and the frame, but not on `h`, `σ`, the forms `ω`,
-`η` or the increments, and the derivatives of `S(b', ζ) - S(0, 0)` through order `k` are square
-integrable. -/
+with $`C` depending on {lean}`m`, {lean}`S`, {lean}`k`, {lean}`B`, {lean}`u₀` and the frame, but not
+on $`h`, $`\sigma`, the forms $`\omega`, $`\eta` or the increments, and the derivatives of
+$`S(b', \zeta) - S(0, 0)` through order {lean}`k` are square integrable. -/
 theorem exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_normalizedVortex_sub_le
     (u₀ : positiveHalfSpinors o ρ) {m : ℕ} (hm : 0 < m) {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) {k : ℕ} (hk : 2 < k) (B : ℝ) :

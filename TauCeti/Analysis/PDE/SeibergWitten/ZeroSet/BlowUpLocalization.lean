@@ -7,51 +7,56 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DecayLocalization
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.ModulusLowerBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero localization at every threshold in a flat chart
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β u₁`, where `u₀` spans the canonical
-line, and `Z` denotes the zero set of `α`. The length scale is `h = (2 r)^(-1/2)`. Taubes's zero
-localization says that for every threshold `σ < 1` there is a constant `K` such that, once `r` is
-large, every point with `|α|² ≤ σ` lies within distance `K h` of `Z`, with `K` and the threshold
-on `r` depending only on the constants in the analytic estimates, not on the solution. This file
-proves it in a flat chart `V`, from two results:
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta u_1`, where $`u_0`
+spans the canonical line, and $`Z` denotes the zero set of $`\alpha`. The length scale is
+$`h = (2 r)^{-1/2}`. Taubes's zero localization says that for every threshold $`\sigma < 1` there is
+a constant $`K` such that, once $`r` is large, every point with $`|\alpha|^2 \le \sigma` lies within
+distance $`K h` of $`Z`, with $`K` and the threshold on $`r` depending only on the constants in the
+analytic estimates, not on the solution. This file proves it in a flat chart $`V`, from two results:
 
-* **A uniform lower bound away from the zeros.** By Taubes's blow-up argument there are `θ > 0`
-  and `r₁` such that, for `r ≥ r₁`, `|α(y)|² ≥ θ` at every point `y` whose ball of radius `ϱ h`
-  misses `Z`, provided the blown-up solution about `y` satisfies uniform derivative bounds, decay
-  of the forcing and of `β`, and Taubes's quadratic defect bound
-  (`TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`).
-* **Decay of the vacuum defect.** On a ball missing `Z` on which `|α|² ≥ θ` away from `Z`, the
-  projected Weitzenböck equation, the gradient inequality and Taubes's coarse bounds make
-  `1 - |α|²` decay exponentially at the scale `h`, which upgrades the single threshold `θ` to
-  every threshold `σ < 1`
-  (`TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`).
+* *A uniform lower bound away from the zeros.* By Taubes's blow-up argument there are $`\theta > 0`
+  and $`r_1` such that, for $`r \ge r_1`, $`|\alpha(y)|^2 \ge \theta` at every point $`y` whose ball
+  of radius $`\varrho h` misses $`Z`, provided the blown-up solution about $`y` satisfies uniform
+  derivative bounds, decay of the forcing and of $`\beta`, and Taubes's quadratic defect bound
+  ({name}`TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`).
+* *Decay of the vacuum defect.* On a ball missing $`Z` on which $`|\alpha|^2 \ge \theta` away from
+  $`Z`, the projected Weitzenböck equation, the gradient inequality and Taubes's coarse bounds make
+  $`1 - |\alpha|^2` decay exponentially at the scale $`h`, which upgrades the single threshold
+  $`\theta` to every threshold $`\sigma < 1`
+  ({name}`TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`).
 
-The combination is `TauCeti.SeibergWitten.exists_forall_exists_dist_le_mul_of_norm_sq_le`: for
-every `σ < 1` there are `K > 0` and `r₀` such that, for `r ≥ r₀`, every point `x` with
-`|α(x)|² ≤ σ` lies within distance `K h` of a zero of `α`, provided the analytic hypotheses hold
-on the ball of radius `K h` about `x`. When `α` has no zeros, this says that no such point
-exists. The choice `σ = 1 / 2` covers the support of the cutoff current.
+The combination is {forward}`TauCeti.SeibergWitten.exists_forall_exists_dist_le_mul_of_norm_sq_le`:
+for every $`\sigma < 1` there are $`K > 0` and $`r_0` such that, for $`r \ge r_0`, every point $`x`
+with $`|\alpha(x)|^2 \le \sigma` lies within distance $`K h` of a zero of $`\alpha`, provided the
+analytic hypotheses hold on the ball of radius $`K h` about $`x`. When $`\alpha` has no zeros, this
+says that no such point exists. The choice $`\sigma = 1 / 2` covers the support of the cutoff
+current.
 
-The analytic inputs, namely the derivative bounds of the blown-up fields, the decay of the
-blown-up forcing and `β`, the quadratic defect bound, the projected Weitzenböck equation, the
-gradient inequality and the coarse bounds, are hypotheses, as in the other files on the zero set.
-The functions `β`, `da`, `dβ` and `q` stand for `|β u₁|`, `|∇_a α|`, `|∇β|` and `|∂bar_a α|`. The
-gradient inequality is assumed for every `t > 0`, the form in which
-`TauCeti.SeibergWitten.two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq` proves it.
+The analytic inputs, namely the derivative bounds of the blown-up fields, the decay of the blown-up
+forcing and $`\beta`, the quadratic defect bound, the projected Weitzenböck equation, the gradient
+inequality and the coarse bounds, are hypotheses, as in the other files on the zero set. The
+functions $`\beta`, $`\operatorname{da}`, $`d\beta` and $`q` stand for $`|\beta u_1|`,
+$`|\nabla_a \alpha|`, $`|\nabla\beta|` and $`|\bar\partial_a \alpha|`. The gradient inequality is
+assumed for every $`t > 0`, the form in which
+{name}`TauCeti.SeibergWitten.two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq` proves it.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_forall_exists_dist_le_mul_of_norm_sq_le`: localization of
-  `{|α|² ≤ σ}` within distance `K h` of the zeros of `α`, for every `σ < 1`, with `K` and the
-  threshold on `r` uniform in the solution.
+* {forward}`TauCeti.SeibergWitten.exists_forall_exists_dist_le_mul_of_norm_sq_le`: localization of
+  $`\{|\alpha|^2 \le \sigma\}` within distance $`K h` of the zeros of $`\alpha`, for every
+  $`\sigma < 1`, with $`K` and the threshold on $`r` uniform in the solution.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (Propositions 4.2 and 4.4).
 -/
 
@@ -64,11 +69,11 @@ namespace TauCeti.SeibergWitten
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 4)]
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance instFiniteDimensionalRealBlowUpLocalization : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
-/-- The dimension `Fact` makes the oriented four-space nontrivial. -/
+/-- The dimension {name}`Fact` makes the oriented four-space nontrivial. -/
 local instance instNontrivialBlowUpLocalization : Nontrivial V :=
   nontrivial_of_finrank_eq_succ (Fact.out : finrank ℝ V = 4)
 
@@ -83,23 +88,26 @@ variable {e : OrthonormalBasis (Fin 4) ℝ V} {J : AlmostComplexStructure V}
   (hw : cliffordProjection o ρ J.kahlerForm (w 0) = w 0) (hw₁ : ‖w 0‖ = 1)
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ in
-/-- **Zero localization at every threshold.** Let `e` be a positively oriented unitary frame of
-`V`, `J e₀ = e₁` and `J e₂ = e₃`, and let `w 0 = u₀` be a unit spinor of the canonical line and
-`w 1 = u₁` any spinor. Fix the bounds `A`, `B`, the rate `ε` and the defect constants `C'`, `c₀`,
-`σ₀`, `ϱ` of `exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`, a coarse constant `C ≥ 1`
-and a threshold `σ < 1`. There are `K > 0` and `r₀` with the following property. Let
-`(b, α 0 u₀ + α 1 u₁)` be a smooth solution of the large-parameter equations with forcing `η` at
-a parameter `r ≥ r₀`, `h > 0` with `h ^ 2 * r = 1 / 2`, and `x` a point such that on the ball of
-radius `K h` about `x`:
+/-- *Zero localization at every threshold.* Let {lean}`e` be a positively oriented unitary frame of
+{lean}`V`, $`J e_0 = e_1` and $`J e_2 = e_3`, and let $`w 0 = u_0` be a unit spinor of the canonical
+line and $`w 1 = u_1` any spinor. Fix the bounds {lean}`A`, {lean}`B`, the rate {lean}`ε` and the
+defect constants {lean}`C'`, {lean}`c₀`, {lean}`σ₀`, {lean}`ϱ` of
+{name}`exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`, a coarse constant $`C \ge 1` and a
+threshold $`\sigma < 1`. There are $`K > 0` and $`r_0` with the following property. Let
+$`(b, \alpha 0 u_0 + \alpha 1 u_1)` be a smooth solution of the large-parameter equations with
+forcing $`\eta` at a parameter $`r \ge r_0`, $`h > 0` with $`h^2 \cdot r = 1 / 2`, and $`x` a point
+such that on the ball of radius $`K h` about $`x`:
 
-* the solution blown up by `h` about each point of the ball satisfies the hypotheses of
-  `exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero` (derivative bounds, decay of the
-  forcing and of `α 1`, and the quadratic defect bound), apart from the absence of zeros;
-* the projected Weitzenböck equation for `|α 0|²`, the gradient inequality for every `t > 0` and
-  Taubes's coarse bounds hold, as in `exists_forall_exists_dist_le_div_sqrt_of_sq_le`, with
-  `β`, `da`, `dβ`, `q` standing for `|β u₁|`, `|∇_a α|`, `|∇β|`, `|∂bar_a α|`.
+* the solution blown up by $`h` about each point of the ball satisfies the hypotheses of
+  {name}`exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero` (derivative bounds, decay of the
+  forcing and of $`\alpha 1`, and the quadratic defect bound), apart from the absence of zeros;
+* the projected Weitzenböck equation for $`|\alpha 0|^2`, the gradient inequality for every $`t > 0`
+  and Taubes's coarse bounds hold, as in {name}`exists_forall_exists_dist_le_div_sqrt_of_sq_le`,
+  with $`\beta`, $`\operatorname{da}`, $`d\beta`, $`q` standing for $`|\beta u_1|`,
+  $`|\nabla_a \alpha|`, $`|\nabla\beta|`, $`|\bar\partial_a \alpha|`.
 
-If `|α 0 x|² ≤ σ`, then `x` lies within distance `K h` of a zero of `α 0`. -/
+If $`|\alpha 0 (x)|^2 \le \sigma`, then $`x` lies within distance $`K h` of a zero of $`\alpha 0`.
+-/
 theorem exists_forall_exists_dist_le_mul_of_norm_sq_le [MeasurableSpace V] [BorelSpace V]
     (μ : Measure V) [μ.IsAddHaarMeasure] (A B : ℕ → ℝ → ℝ) {ε : V → ℝ → ℝ}
     (hε : ∀ z, Tendsto (ε z) atTop (𝓝 0)) {C' c₀ σ₀ ϱ C σ : ℝ} (hσ₀ : 0 < σ₀) (hϱ : 0 < ϱ)

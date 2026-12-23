@@ -17,46 +17,57 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.ParametricIntegral.CompactSupport
 import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.Matrix.ContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy identity for linear symmetric hyperbolic systems
 
-For a linear system `A⁰ ∂ₜu + Σⱼ Aʲ ∂ⱼu + B u` with symmetric principal coefficients, the
-quadratic forms `⟪A⁰u, u⟫` and `⟪Aʲu, u⟫` satisfy the pointwise identity
+For a linear system $`A^0 \partial_t u + \sum_j A^j \partial_j u + B u` with symmetric principal
+coefficients, the quadratic forms $`\langle A^0 u, u \rangle` and $`\langle A^j u, u \rangle`
+satisfy the pointwise identity
 
     ∂ₜ⟪A⁰u, u⟫ + Σⱼ ∂ⱼ⟪Aʲu, u⟫ = ⟪K u, u⟫ + 2⟪L u, u⟫,
     K = ∂ₜA⁰ + Σⱼ ∂ⱼAʲ − B − Bᵀ,
 
-where `L u` is the differential expression `LinearSystem.apply` and `⟪v, w⟫ = v ⬝ᵥ w`.
+where $`L u` is the differential expression
+{name (full := TauCeti.SymmetricHyperbolic.LinearSystem.apply)}`LinearSystem.apply` and
+$`\langle v, w \rangle = v \cdot w` (the dot product {name}`dotProduct`).
 
-* `LinearSystem.energyMatrix S t x` is the matrix `K`;
-* `LinearSystem.energy_identity` is the identity at a point where `A⁰` is differentiable in
-  `t`, `Aʲ` is differentiable in `x`, the unknown is differentiable in `t` and in `x`, and
-  `A⁰`, `Aʲ` are symmetric;
-* `LinearSystem.IsClassicalSolution.energy_identity` is the identity with `L u = F` for a
-  classical solution, at a point of the open slab where `A⁰`, `Aʲ` are symmetric and
-  differentiable in `(t, x)`.
+* {forward_lean (ns := TauCeti.SymmetricHyperbolic.LinearSystem.IsClassicalSolution)}`LinearSystem.energyMatrix S t x`
+  is the matrix $`K`;
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.energy_identity)}`LinearSystem.energy_identity`
+  is the identity at a point where $`A^0` is differentiable in $`t`, $`A^j` is differentiable in
+  $`x`, the unknown is differentiable in $`t` and in $`x`, and $`A^0`, $`A^j` are symmetric;
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.IsClassicalSolution.energy_identity)}`LinearSystem.IsClassicalSolution.energy_identity`
+  is the identity with $`L u = F` for a classical solution, at a point of the open slab where
+  $`A^0`, $`A^j` are symmetric and differentiable in $`(t, x)`.
 
-Symmetry of `Aʲ` is used exactly in `∂ⱼ⟪Aʲu, u⟫ = ⟪(∂ⱼAʲ)u, u⟫ + 2⟪Aʲ∂ⱼu, u⟫`
-(`Matrix.IsSymm.fderiv_dotProduct_mulVec_self_apply`).
+Symmetry of $`A^j` is used exactly in
+$`\partial_j \langle A^j u, u \rangle = \langle (\partial_j A^j) u, u \rangle + 2 \langle A^j \partial_j u, u \rangle`
+({name}`Matrix.IsSymm.fderiv_dotProduct_mulVec_self_apply`).
 
 Integrating the identity over space, for a classical solution that vanishes outside a fixed ball,
-removes the divergence terms `∂ⱼ⟪Aʲu, u⟫`. This controls the energy `E(t) = ∫ ⟪A⁰u, u⟫(t)`, the
-quantity bounded by the `L²` energy estimate:
+removes the divergence terms $`\partial_j \langle A^j u, u \rangle`. This controls the energy
+$`E(t) = \int \langle A^0 u, u \rangle(t)`, the quantity bounded by the $`L^2` energy estimate:
 
-* `LinearSystem.continuousOn_integral_dotProduct_A0`: `E` is continuous on `[0, T]`;
-* `LinearSystem.IsClassicalSolution.hasDerivAt_integral_dotProduct_A0`: on `(0, T)`,
-  `E' = ∫ (⟪K u, u⟫ + 2⟪u, F⟫)`;
-* `LinearSystem.IsClassicalSolution.integral_dotProduct_A0_sub_eq`: the integrated energy
-  identity `E(t) − E(0) = ∫₀ᵗ ∫ (⟪K u, u⟫ + 2⟪u, F⟫) dx ds` for `t ∈ [0, T]`.
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.continuousOn_integral_dotProduct_A0)}`LinearSystem.continuousOn_integral_dotProduct_A0`:
+  $`E` is continuous on $`[0, T]`;
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.IsClassicalSolution.hasDerivAt_integral_dotProduct_A0)}`LinearSystem.IsClassicalSolution.hasDerivAt_integral_dotProduct_A0`:
+  on $`(0, T)`, $`E' = \int (\langle K u, u \rangle + 2 \langle u, F \rangle)`;
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.IsClassicalSolution.integral_dotProduct_A0_sub_eq)}`LinearSystem.IsClassicalSolution.integral_dotProduct_A0_sub_eq`:
+  the integrated energy identity
+  $`E(t) - E(0) = \int_0^t \int (\langle K u, u \rangle + 2 \langle u, F \rangle) \, dx \, ds` for
+  $`t \in [0, T]`.
 
-Only the time coefficient `A⁰` needs joint regularity; the `Aʲ` enter through their spatial
-derivatives at each fixed time, and `B` and `F` need no regularity, because on the open slab the
+Only the time coefficient $`A^0` needs joint regularity; the $`A^j` enter through their spatial
+derivatives at each fixed time, and $`B` and $`F` need no regularity, because on the open slab the
 integrand equals the time derivative of the energy density plus spatial divergences.
 
 ## References
 
-* F. John, *Partial Differential Equations* (1982), Ch. 5, (3.5a)–(3.5b), p. 164, and
+* F. John, _Partial Differential Equations_ (1982), Ch. 5, (3.5a)–(3.5b), p. 164, and
   (3.6)–(3.8), p. 164.
 -/
 
@@ -68,7 +79,7 @@ namespace TauCeti.SymmetricHyperbolic
 
 variable {n N : ℕ}
 
-/-- The matrix `K = ∂ₜA⁰ + Σⱼ ∂ⱼAʲ − B − Bᵀ` of the energy identity. -/
+/-- The matrix $`K = \partial_t A^0 + \sum_j \partial_j A^j - B - B^T` of the energy identity. -/
 noncomputable def LinearSystem.energyMatrix (S : LinearSystem n N) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin N) (Fin N) ℝ :=
   matDt S.A0 t x + ∑ j, matDx (S.A j) j t x - S.B t x - (S.B t x)ᵀ
@@ -79,11 +90,12 @@ theorem LinearSystem.energyMatrix_def (S : LinearSystem n N) (t : ℝ)
     S.energyMatrix t x = matDt S.A0 t x + ∑ j, matDx (S.A j) j t x - S.B t x - (S.B t x)ᵀ := by
   rw [LinearSystem.energyMatrix]
 
-/-- **The energy identity** at a point:
-`∂ₜ⟪A⁰u, u⟫ + Σⱼ ∂ⱼ⟪Aʲu, u⟫ = ⟪K u, u⟫ + 2⟪L u, u⟫`, where `L u = S.apply u` and
-`K = S.energyMatrix`. It needs, at the point, differentiability of `A⁰` in `t`, (Fréchet)
-differentiability of `Aʲ` in `x` (in all space directions), differentiability of `u` in `t` and
-(Fréchet) in `x`, and symmetry of `A⁰` and `Aʲ`. -/
+/-- *The energy identity* at a point:
+$`\partial_t \langle A^0 u, u \rangle + \sum_j \partial_j \langle A^j u, u \rangle = \langle K u, u \rangle + 2 \langle L u, u \rangle`,
+where $`L u` = {lean}`S.apply u` and $`K` = {lean}`S.energyMatrix`. It needs, at the point,
+differentiability of $`A^0` in {lean}`t`, (Fréchet) differentiability of $`A^j` in {lean}`x` (in all
+space directions), differentiability of {lean}`u` in {lean}`t` and (Fréchet) in {lean}`x`, and
+symmetry of $`A^0` and $`A^j`. -/
 theorem LinearSystem.energy_identity (S : LinearSystem n N)
     {u : ℝ → EuclideanSpace ℝ (Fin n) → (Fin N → ℝ)} {t : ℝ} {x : EuclideanSpace ℝ (Fin n)}
     (hA0 : ∀ a b, DifferentiableAt ℝ (fun s ↦ S.A0 s x a b) t)
@@ -115,10 +127,11 @@ theorem LinearSystem.energy_identity (S : LinearSystem n N)
     dotProduct_sum, hBt, mul_add, Finset.mul_sum]
   ring
 
-/-- **The energy identity for classical solutions.** For a classical solution `u` with source
-`F`, at a point `(t, x)` of the open slab `(0, T) × ℝⁿ` where the coefficients `A⁰` and `Aʲ` are
-symmetric and differentiable in `(t, x)`,
-`∂ₜ⟪A⁰u, u⟫ + Σⱼ ∂ⱼ⟪Aʲu, u⟫ = ⟪K u, u⟫ + 2⟪F, u⟫`. -/
+/-- *The energy identity for classical solutions.* For a classical solution {lean}`u` with source
+{lean}`F`, at a point $`(t, x)` of the open slab $`(0, T) \times \mathbb{R}^n` where the
+coefficients $`A^0` and $`A^j` are symmetric and differentiable in $`(t, x)`,
+$`\partial_t \langle A^0 u, u \rangle + \sum_j \partial_j \langle A^j u, u \rangle = \langle K u, u \rangle + 2 \langle F, u \rangle`.
+-/
 theorem LinearSystem.IsClassicalSolution.energy_identity {S : LinearSystem n N}
     {F u : ℝ → EuclideanSpace ℝ (Fin n) → (Fin N → ℝ)} {T t : ℝ} {x : EuclideanSpace ℝ (Fin n)}
     (hu : S.IsClassicalSolution F T u) (ht : t ∈ Ioo 0 T)
@@ -142,14 +155,15 @@ open MeasureTheory Metric
 
 variable {S : LinearSystem n N} {F u : ℝ → EuclideanSpace ℝ (Fin n) → (Fin N → ℝ)} {T R : ℝ}
 
-/-- The time derivative of `u` within the closed slab `[0, T] × ℝⁿ`. On the open slab it is the
-time derivative of `u`; for a classical solution it is continuous up to the boundary. -/
+/-- The time derivative of {lean}`u` within the closed slab $`[0, T] \times \mathbb{R}^n`. On the
+open slab it is the time derivative of {lean}`u`; for a classical solution it is continuous up to
+the boundary. -/
 private noncomputable def timeDeriv (u : ℝ → EuclideanSpace ℝ (Fin n) → (Fin N → ℝ)) (T t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : Fin N → ℝ :=
   fderivWithin ℝ (uncurry u) (Icc 0 T ×ˢ univ) (t, x) (1, 0)
 
-/-- The time derivative of the energy density `⟪A⁰u, u⟫`, written with `timeDeriv` so that it is
-continuous on the closed slab. -/
+/-- The time derivative of the energy density $`\langle A^0 u, u \rangle`, written with
+{name}`timeDeriv` so that it is continuous on the closed slab. -/
 private noncomputable def energyDensityDeriv (S : LinearSystem n N)
     (u : ℝ → EuclideanSpace ℝ (Fin n) → (Fin N → ℝ)) (T t : ℝ) (x : EuclideanSpace ℝ (Fin n)) :
     ℝ :=
@@ -211,9 +225,9 @@ private theorem integrable_energyDensityDeriv (hu : S.IsClassicalSolution F T u)
     (HasCompactSupport.intro (isCompact_closedBall 0 R) fun _ hx ↦
       energyDensityDeriv_eq_zero ht hR hx)
 
-/-- At a time of the open slab, the integral of `⟪K u, u⟫ + 2⟪u, F⟫` is the integral of the time
-derivative of the energy density: the spatial divergence terms of the energy identity integrate
-to zero. -/
+/-- At a time of the open slab, the integral of $`\langle K u, u \rangle + 2 \langle u, F \rangle`
+is the integral of the time derivative of the energy density: the spatial divergence terms of the
+energy identity integrate to zero. -/
 private theorem integral_energyMatrix_eq (hu : S.IsClassicalSolution F T u) {t : ℝ}
     (ht : t ∈ Ioo 0 T)
     (hA0 : ContDiff ℝ 1 fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (S.A0 p.1 p.2))
@@ -249,9 +263,9 @@ private theorem integral_energyMatrix_eq (hu : S.IsClassicalSolution F T u) {t :
     integral_finsetSum _ fun j _ ↦ hint j]
   simp [integral_fderiv_apply_eq_zero_of_hasCompactSupport (hq _) (hqs _)]
 
-/-- The energy `t ↦ ∫ ⟪A⁰u, u⟫(t)` is continuous on `[0, T]` when `u` is continuous on the closed
-slab `[0, T] × ℝⁿ` and vanishes outside the closed ball of radius `R` at every time of `[0, T]`,
-and `A⁰` is jointly continuous. -/
+/-- The energy $`t \mapsto \int \langle A^0 u, u \rangle(t)` is continuous on $`[0, T]` when
+{lean}`u` is continuous on the closed slab $`[0, T] \times \mathbb{R}^n` and vanishes outside the
+closed ball of radius {lean}`R` at every time of $`[0, T]`, and $`A^0` is jointly continuous. -/
 theorem LinearSystem.continuousOn_integral_dotProduct_A0 (S : LinearSystem n N)
     (hu : ContinuousOn (uncurry u) (Icc 0 T ×ˢ univ))
     (hA0 : Continuous fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (S.A0 p.1 p.2))
@@ -266,10 +280,11 @@ theorem LinearSystem.continuousOn_integral_dotProduct_A0 (S : LinearSystem n N)
       (hmv.comp_continuousOn (hA0.continuousOn.prodMk hu)))) fun t x ht hx ↦ ?_
   simp [hR t ht x (by simpa using hx)]
 
-/-- **Derivative of the energy.** For a classical solution `u` on `[0, T]` vanishing outside the
-closed ball of radius `R` at every time of `[0, T]`, with `A⁰` jointly `C¹`, the energy
-`E(s) = ∫ ⟪A⁰u, u⟫(s)` has derivative `∫ (⟪K u, u⟫ + 2⟪u, F⟫)` at every `t ∈ (0, T)` where `A⁰`
-and the `Aʲ` are symmetric and the `Aʲ` are `C¹` in space, `K` being `S.energyMatrix`. -/
+/-- *Derivative of the energy.* For a classical solution {lean}`u` on $`[0, T]` vanishing outside
+the closed ball of radius {lean}`R` at every time of $`[0, T]`, with $`A^0` jointly $`C^1`, the
+energy $`E(s) = \int \langle A^0 u, u \rangle(s)` has derivative
+$`\int (\langle K u, u \rangle + 2 \langle u, F \rangle)` at every $`t \in (0, T)` where $`A^0` and
+the $`A^j` are symmetric and the $`A^j` are $`C^1` in space, $`K` being {lean}`S.energyMatrix`. -/
 theorem LinearSystem.IsClassicalSolution.hasDerivAt_integral_dotProduct_A0
     (hu : S.IsClassicalSolution F T u) {t : ℝ} (ht : t ∈ Ioo 0 T)
     (hA0 : ContDiff ℝ 1 fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (S.A0 p.1 p.2))
@@ -290,11 +305,12 @@ theorem LinearSystem.IsClassicalSolution.hasDerivAt_integral_dotProduct_A0
     (fun s hs x ↦ hasDerivAt_energyDensity hu hs hA0 x)
     fun s hs x hx ↦ by simp [hR s (Ioo_subset_Icc_self hs) x (by simpa using hx)]
 
-/-- **The integrated energy identity.** For a classical solution `u` on `[0, T]` vanishing
-outside the closed ball of radius `R` at every time of `[0, T]`, with `A⁰` jointly `C¹`, and with
-`A⁰`, `Aʲ` symmetric and the `Aʲ` `C¹` in space at every time of `(0, T)`, for `t ∈ [0, T]`
-`∫ ⟪A⁰u, u⟫(t) − ∫ ⟪A⁰u, u⟫(0) = ∫₀ᵗ ∫ (⟪K u, u⟫ + 2⟪u, F⟫) dx ds`, `K` being
-`S.energyMatrix`. -/
+/-- *The integrated energy identity.* For a classical solution {lean}`u` on $`[0, T]` vanishing
+outside the closed ball of radius {lean}`R` at every time of $`[0, T]`, with $`A^0` jointly $`C^1`,
+and with $`A^0`, $`A^j` symmetric and the $`A^j` $`C^1` in space at every time of $`(0, T)`, for
+$`t \in [0, T]`
+$`\int \langle A^0 u, u \rangle(t) - \int \langle A^0 u, u \rangle(0) = \int_0^t \int (\langle K u, u \rangle + 2 \langle u, F \rangle) \, dx \, ds`,
+$`K` being {lean}`S.energyMatrix`. -/
 theorem LinearSystem.IsClassicalSolution.integral_dotProduct_A0_sub_eq
     (hu : S.IsClassicalSolution F T u)
     (hA0 : ContDiff ℝ 1 fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (S.A0 p.1 p.2))

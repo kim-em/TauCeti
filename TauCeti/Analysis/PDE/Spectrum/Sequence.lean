@@ -9,55 +9,59 @@ public import TauCeti.Analysis.InnerProductSpace.Schmidt
 public import TauCeti.Analysis.PDE.Spectrum.Basic
 public import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.PDE.DirichletProblem.Poincare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet eigenvalues as a sequence
 
-Let `Ω ⊆ ℝⁿ`, `n ≥ 1`, be a nonempty bounded open set and let `L` be a divergence-form operator
-whose energy form `a` is symmetric and coercive on `H¹₀(Ω)`, for instance `-Δ`. The Dirichlet
-eigenvalues of `L` then form a sequence
+Let $`\Omega \subseteq \mathbb{R}^n`, $`n \ge 1`, be a nonempty bounded open set and let $`L` be a
+divergence-form operator whose energy form $`a` is symmetric and coercive on $`H^1_0(\Omega)`, for
+instance $`-\Delta`. The Dirichlet eigenvalues of $`L` then form a sequence
 
-`0 < λ₀ ≤ λ₁ ≤ λ₂ ≤ ⋯ → ∞`,
+$`0 < \lambda_0 \le \lambda_1 \le \lambda_2 \le \cdots \to \infty`,
 
-repeated according to multiplicity, and there is an orthonormal basis `(eₖ)` of `L²(Ω)`, indexed
-by `ℕ`, in which `eₖ` is the value of a weak solution `uₖ ∈ H¹₀(Ω)` of `L uₖ = λₖ uₖ`
-(`TauCeti.PDE.exists_hilbertBasis_nat_isDirichletEigenvalue_monotone`). The sequence exhausts the
-Dirichlet spectrum: a real number is a Dirichlet eigenvalue exactly when it is some `λₖ`, and the
-first term `λ₀` is the first Dirichlet eigenvalue, the minimum of the Rayleigh quotient. For `-Δ`
-on a nonempty bounded open subset of `ℝ^{n+1}` this is
-`TauCeti.PDE.exists_hilbertBasis_nat_isDirichletEigenvalue_laplacian_monotone`, which also records
-that `λ₀` is the optimal constant in the Poincaré inequality `C ‖u‖²_{L²(Ω)} ≤ a(u, u)` on
-`H¹₀(Ω)`.
+repeated according to multiplicity, and there is an orthonormal basis $`(e_k)` of $`L^2(\Omega)`,
+indexed by $`\mathbb{N}`, in which $`e_k` is the value of a weak solution $`u_k \in H^1_0(\Omega)`
+of $`L u_k = \lambda_k u_k`
+({forward}`TauCeti.PDE.exists_hilbertBasis_nat_isDirichletEigenvalue_monotone`). The sequence
+exhausts the Dirichlet spectrum: a real number is a Dirichlet eigenvalue exactly when it is some
+$`\lambda_k`, and the first term $`\lambda_0` is the first Dirichlet eigenvalue, the minimum of the
+Rayleigh quotient. For $`-\Delta` on a nonempty bounded open subset of $`\mathbb{R}^{n+1}` this is
+{forward}`TauCeti.PDE.exists_hilbertBasis_nat_isDirichletEigenvalue_laplacian_monotone`, which also
+records that $`\lambda_0` is the optimal constant in the Poincaré inequality
+$`C \|u\|^2_{L^2(\Omega)} \le a(u, u)` on $`H^1_0(\Omega)`.
 
-The eigenvalues are indexed by `ℕ` with `λₖ → ∞` because
+The eigenvalues are indexed by $`\mathbb{N}` with $`\lambda_k \to \infty` because
 
-* `L²(Ω)` is infinite-dimensional, `Ω` being a nonempty open set in positive dimension
-  (`MeasureTheory.L2.not_finiteDimensional_restrict_of_isOpen`), so every orthonormal basis of
-  `L²(Ω)` is infinite;
-* the solution operator `S` of the Dirichlet problem is compact on a bounded domain and acts on
-  the eigenbasis by `S eₖ = λₖ⁻¹ eₖ`, so only finitely many basis vectors have `λₖ⁻¹` above any
-  positive threshold (`Orthonormal.finite_setOf_le_norm_apply`), that is, every sublevel set of
-  the eigenvalues is finite.
+* $`L^2(\Omega)` is infinite-dimensional, $`\Omega` being a nonempty open set in positive dimension
+  ({name}`MeasureTheory.L2.not_finiteDimensional_restrict_of_isOpen`), so every orthonormal basis of
+  $`L^2(\Omega)` is infinite;
+* the solution operator $`S` of the Dirichlet problem is compact on a bounded domain and acts on the
+  eigenbasis by $`S e_k = \lambda_k^{-1} e_k`, so only finitely many basis vectors have
+  $`\lambda_k^{-1}` above any positive threshold ({name}`Orthonormal.finite_setOf_le_norm_apply`),
+  that is, every sublevel set of the eigenvalues is finite.
 
 Any infinite family with finite sublevel sets can be listed in nondecreasing order
-(`exists_equiv_monotone_comp_of_finite_setOf_le`), and reindexing the eigenbasis along that
-enumeration gives the sequence. This is the abstract
-`IsCoercive.exists_hilbertBasis_nat_monotone`, applied to the energy form on `H¹₀(Ω)` and the
-value map `H¹₀(Ω) → L²(Ω)`. In dimension zero `L²(Ω)` is one-dimensional and the spectrum is a
-single eigenvalue, which is why positive dimension is assumed.
+({name (scope := "TauCeti.Order.Northcott.Enumeration")}`TauCeti.exists_equiv_monotone_comp_of_finite_setOf_le`),
+and reindexing the eigenbasis along that enumeration gives the sequence. This is the abstract
+{name}`IsCoercive.exists_hilbertBasis_nat_monotone`, applied to the energy form on $`H^1_0(\Omega)`
+and the value map $`H^1_0(\Omega) \to L^2(\Omega)`. In dimension zero $`L^2(\Omega)` is
+one-dimensional and the spectrum is a single eigenvalue, which is why positive dimension is assumed.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_hilbertBasis_nat_isDirichletEigenvalue_monotone`: the Dirichlet eigenvalues
-  of a symmetric coercive energy form on a nonempty bounded domain, as a nondecreasing sequence
-  tending to infinity with an orthonormal eigenbasis of `L²(Ω)`.
-* `TauCeti.PDE.exists_hilbertBasis_nat_isDirichletEigenvalue_laplacian_monotone`: the same for
-  `-Δ`, with `λ₀ > 0` the optimal Poincaré constant.
+* {forward}`TauCeti.PDE.exists_hilbertBasis_nat_isDirichletEigenvalue_monotone`: the Dirichlet
+  eigenvalues of a symmetric coercive energy form on a nonempty bounded domain, as a nondecreasing
+  sequence tending to infinity with an orthonormal eigenbasis of $`L^2(\Omega)`.
+* {forward}`TauCeti.PDE.exists_hilbertBasis_nat_isDirichletEigenvalue_laplacian_monotone`: the same
+  for $`-\Delta`, with $`\lambda_0 > 0` the optimal Poincaré constant.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 6.5.1, Theorem 1; D. Gilbarg and
-N. Trudinger, *Elliptic Partial Differential Equations of Second Order*, Section 8.12.
+L. C. Evans, _Partial Differential Equations_, Section 6.5.1, Theorem 1; D. Gilbarg and
+N. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Section 8.12.
 -/
 
 public section
@@ -79,17 +83,20 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
 
-/-- **The Dirichlet eigenvalues form a sequence `0 < λ₀ ≤ λ₁ ≤ ⋯ → ∞`.** Let `Ω ⊆ ℝⁿ`, `n ≥ 1`,
-be a nonempty bounded open set and let the energy form `a` of `L` be symmetric and coercive on
-`H¹₀(Ω)`. Then there are a nondecreasing sequence `λₖ` tending to infinity and an orthonormal
-basis `(eₖ)` of `L²(Ω)` such that `eₖ` is the value of some `uₖ ∈ H¹₀(Ω)` with
+/-- *The Dirichlet eigenvalues form a sequence
+$`0 < \lambda_0 \le \lambda_1 \le \cdots \to \infty`.* Let $`\Omega \subseteq \mathbb{R}^n`,
+$`n \ge 1`, be a nonempty bounded open set and let the energy form {lean}`a` of $`L` be symmetric
+and coercive on $`H^1_0(\Omega)`. Then there are a nondecreasing sequence $`\lambda_k` tending to
+infinity and an orthonormal basis $`(e_k)` of $`L^2(\Omega)` such that $`e_k` is the value of some
+$`u_k \in H^1_0(\Omega)` with
 
-`a(uₖ, v) = λₖ ∫_Ω uₖ v` for every `v ∈ H¹₀(Ω)`.
+$`a(u_k, v) = \lambda_k \int_\Omega u_k v` for every $`v \in H^1_0(\Omega)`.
 
-The sequence lists the Dirichlet spectrum with multiplicity: `κ` is a Dirichlet eigenvalue exactly
-when `κ = λₖ` for some `k`, and `λ₀` is the first Dirichlet eigenvalue, positive by
-`TauCeti.PDE.firstDirichletEigenvalue_pos`. In this basis the solution operator of the Dirichlet
-problem is diagonal, `S f = ∑ₖ λₖ⁻¹ ⟪eₖ, f⟫ eₖ`. -/
+The sequence lists the Dirichlet spectrum with multiplicity: $`\kappa` is a Dirichlet eigenvalue
+exactly when $`\kappa = \lambda_k` for some $`k`, and $`\lambda_0` is the first Dirichlet
+eigenvalue, positive by {name}`TauCeti.PDE.firstDirichletEigenvalue_pos`. In this basis the solution
+operator of the Dirichlet problem is diagonal,
+$`S f = \sum_k \lambda_k^{-1} \langle e_k, f \rangle e_k`. -/
 theorem exists_hilbertBasis_nat_isDirichletEigenvalue_monotone [Nonempty ι]
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -133,7 +140,7 @@ theorem exists_hilbertBasis_nat_isDirichletEigenvalue_monotone [Nonempty ι]
 
 end Domain
 
-/-! ### The Dirichlet spectrum of `-Δ` -/
+/-! ### The Dirichlet spectrum of $`-\Delta` -/
 
 section Laplacian
 
@@ -141,12 +148,14 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
 
-/-- **The Dirichlet eigenvalues of `-Δ`.** On a nonempty bounded open set `Ω ⊆ ℝ^{n+1}` the
-Dirichlet eigenvalues of `-Δ` form a sequence `0 < λ₀ ≤ λ₁ ≤ ⋯ → ∞`, repeated according to
-multiplicity, with an orthonormal basis `(eₖ)` of `L²(Ω)` such that `eₖ` is the value of a weak
-solution `uₖ ∈ H¹₀(Ω)` of `-Δuₖ = λₖ uₖ`. Every Dirichlet eigenvalue of `-Δ` is some `λₖ`, and `λ₀`
-is the optimal constant `C` in the Poincaré inequality `C ‖u‖²_{L²(Ω)} ≤ ∫_Ω ‖∇u‖²` on
-`H¹₀(Ω)`, the Dirichlet energy `∫_Ω ‖∇u‖²` being the energy form `a(u, u)` of `-Δ`. -/
+/-- *The Dirichlet eigenvalues of $`-\Delta`.* On a nonempty bounded open set
+$`\Omega \subseteq \mathbb{R}^{n+1}` the Dirichlet eigenvalues of $`-\Delta` form a sequence
+$`0 < \lambda_0 \le \lambda_1 \le \cdots \to \infty`, repeated according to multiplicity, with an
+orthonormal basis $`(e_k)` of $`L^2(\Omega)` such that $`e_k` is the value of a weak solution
+$`u_k \in H^1_0(\Omega)` of $`-\Delta u_k = \lambda_k u_k`. Every Dirichlet eigenvalue of $`-\Delta`
+is some $`\lambda_k`, and $`\lambda_0` is the optimal constant $`C` in the Poincaré inequality
+$`C \|u\|^2_{L^2(\Omega)} \le \int_\Omega \|\nabla u\|^2` on $`H^1_0(\Omega)`, the Dirichlet energy
+$`\int_\Omega \|\nabla u\|^2` being the energy form $`a(u, u)` of $`-\Delta`. -/
 theorem exists_hilbertBasis_nat_isDirichletEigenvalue_laplacian_monotone
     (hOmega : IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hOmega_nonempty : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).Nonempty) :

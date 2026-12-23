@@ -13,20 +13,28 @@ import Mathlib.Algebra.Order.Sub.Prod
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.BigOperators.Pi
 
+set_option doc.verso true
+
 /-!
 # The iterated matrix Leibniz rule on the integer lattice
 
-This file proves the iterate of the matrix Leibniz rule `fwdQuot_fieldMulVec_apply`: for a lattice
-matrix field `a`, a state `v` and a multi-index `α : Fin n → ℕ`, with `(a v)(j) = a j *ᵥ v j`,
+This file proves the iterate of the matrix Leibniz rule
+{name}`TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuot_fieldMulVec_apply`: for a lattice matrix
+field $`a`, a state $`v` and a multi-index $`\alpha : \operatorname{Fin} n \to \mathbb{N}`, with
+$`(a v)(j) = a(j) *_{v} v(j)`,
 
-    D₊^α (a v) (j) = Σ_{β ≤ α} (α choose β) (D₊^{α − β} a)(j + β) *ᵥ D₊^β v (j),
+$$`D_+^{\alpha}(a v)(j) = \sum_{\beta \le \alpha} \binom{\alpha}{\beta}
+  (D_+^{\alpha - \beta} a)(j + \beta) *_{v} D_+^{\beta} v(j),`
 
-where `(α choose β) = ∏ᵢ (αᵢ choose βᵢ)` is `TauCeti.multiIndexChoose`
-(`fwdQuotPow_fieldMulVec_apply`); `fwdQuotPow_fieldMulVec` is the same rule as an identity of
-states, with the top term `β = α` split off. The iterated quotient of the coefficient field is the
-plain-function quotient `fwdQuotFunPow`, evaluated at the shifted point `j + β`. The rule expresses
-higher difference quotients of a variable-coefficient lattice operator applied to a state, as needed
-for higher-order energy estimates of difference schemes.
+where $`\binom{\alpha}{\beta} = \prod_i \binom{\alpha_i}{\beta_i}` is
+{name}`TauCeti.multiIndexChoose`
+({forward}`TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotPow_fieldMulVec_apply`);
+{forward}`TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotPow_fieldMulVec` is the same rule as an
+identity of states, with the top term $`\beta = \alpha` split off. The iterated quotient of the
+coefficient field is the plain-function quotient
+{name}`TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotFunPow`, evaluated at the shifted point
+$`j + \beta`. The rule expresses higher difference quotients of a variable-coefficient lattice
+operator applied to a state, as needed for higher-order energy estimates of difference schemes.
 -/
 
 public section
@@ -37,9 +45,9 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-- **Iterated matrix Leibniz rule.** For a lattice matrix field `a` and a state `v`,
-`D₊^α (a v)(j) = Σ_{β ≤ α} (α choose β) (D₊^{α − β} a)(j + β) *ᵥ D₊^β v (j)`. The coefficient
-field is evaluated at the shifted point `j + β`. -/
+/-- *Iterated matrix Leibniz rule.* For a lattice matrix field {lean}`a` and a state {lean}`v`,
+$`D_+^{\alpha} (a v)(j) = \sum_{\beta \le \alpha} \binom{\alpha}{\beta} (D_+^{\alpha - \beta} a)(j + \beta) \mathbin{*_v} D_+^{\beta} v (j)`.
+The coefficient field is evaluated at the shifted point $`j + \beta`. -/
 theorem fwdQuotPow_fieldMulVec_apply (h : ℝ) (α : Fin n → ℕ)
     (a : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (v : State n N) (j : Fin n → ℤ) :
     fwdQuotPow h α (fieldMulVec a v) j =
@@ -70,8 +78,10 @@ theorem fwdQuotPow_fieldMulVec_apply (h : ℝ) (α : Fin n → ℕ)
     simp only [smul_mulVec, mulVec_smul, mulVec_sub, sub_mulVec, smul_sub, smul_comm h⁻¹]
     module
 
-/-- **Leibniz rule with the top term split off.** For a lattice matrix field `b` and a state `v`,
-`D₊^α (b v) = (τ_α b) (D₊^α v) + Σ_{β < α} (α choose β) (D₊^{α−β} b)(· + β) D₊^β v`. -/
+/-- *Leibniz rule with the top term split off.* For a lattice matrix field {lean}`b` and a state
+{lean}`v`,
+$`D_+^{\alpha} (b v) = (\tau_{\alpha} b) (D_+^{\alpha} v) + \sum_{\beta < \alpha} \binom{\alpha}{\beta} (D_+^{\alpha-\beta} b)(\cdot + \beta) D_+^{\beta} v`.
+-/
 theorem fwdQuotPow_fieldMulVec (h : ℝ) (α : Fin n → ℕ)
     (b : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (v : State n N) :
     fwdQuotPow h α (fieldMulVec b v) =

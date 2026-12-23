@@ -14,80 +14,86 @@ import TauCeti.Analysis.PDE.Vortex.Fredholm
 import TauCeti.Analysis.PDE.Vortex.Reduced.Continuity
 import TauCeti.Topology.Algebra.Polynomial.Basic
 import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel projections and right inverses along the family of plane vortices
 
-For a complex polynomial `P`, Taubes's plane vortex with zero divisor `P` is the field
-`TauCeti.Vortex.polynomialVortex P` reconstructed from the amplitude `u₀ + w`, where `u₀` is the
-background amplitude of `P` and `w` the smooth solution of the reduced equation, and from the
-section `P`. Its section is `exp (u₀ + w) P`, so it vanishes exactly at the roots of `P`, with
-multiplicity. For monic `P` of degree `m ≥ 1` it is a smooth vortex with the degree-`m` end
-framing (`TauCeti.Vortex.equation_polynomialVortex`,
-`TauCeti.Vortex.tendsto_sectionValue_polynomialVortex`). The monic polynomials of degree `m` are
-parametrized by their lower coefficients `c ∈ ℂᵐ` (`TauCeti.Polynomial.monicOfCoeff`), which are
-symmetric coordinates on the divisor space `Sym^m ℂ`, collisions of zeros included.
+For a complex polynomial $`P`, Taubes's plane vortex with zero divisor $`P` is the field
+{forward_lean}`TauCeti.Vortex.polynomialVortex P` reconstructed from the amplitude $`u_0 + w`, where
+$`u_0` is the background amplitude of $`P` and $`w` the smooth solution of the reduced equation, and
+from the section $`P`. Its section is $`\exp (u_0 + w) P`, so it vanishes exactly at the roots of
+$`P`, with multiplicity. For monic $`P` of degree $`m \ge 1` it is a smooth vortex with the
+degree-$`m` end framing ({forward}`TauCeti.Vortex.equation_polynomialVortex`,
+{forward}`TauCeti.Vortex.tendsto_sectionValue_polynomialVortex`). The monic polynomials of degree
+$`m` are parametrized by their lower coefficients $`c \in \mathbb{C}^m`
+({name}`TauCeti.Polynomial.monicOfCoeff`), which are symmetric coordinates on the divisor space
+$`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included.
 
-The field is bounded (`TauCeti.Vortex.exists_norm_polynomialVortex_le`): its section by
-`exp (sup w)`, and its connection, the derivative of the amplitude, because `Du₀` is bounded by
-the growth of `P'` against `P`, and `Dw` by the interior gradient estimate, since `w` and the
-right side of the reduced equation are bounded. So it has an `L∞` class
-`TauCeti.Vortex.polynomialVortexLp P`, the coefficient of the realization
-`L_P : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of its gauge-fixed operator
-(`TauCeti.Vortex.sobolevGaugeFixedOperator`). At a monic `P` of positive degree, `L_P` is onto
-with a finite-dimensional kernel.
+The field is bounded ({forward}`TauCeti.Vortex.exists_norm_polynomialVortex_le`): its section by
+$`\exp(\sup w)`, and its connection, the derivative of the amplitude, because $`D u_0` is bounded by
+the growth of $`P'` against $`P`, and $`D w` by the interior gradient estimate, since $`w` and the
+right side of the reduced equation are bounded. So it has an $`L^\infty` class
+{forward_lean}`TauCeti.Vortex.polynomialVortexLp P`, the coefficient of the realization
+$`L_P : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` of its gauge-fixed operator
+({name}`TauCeti.Vortex.sobolevGaugeFixedOperator`). At a monic $`P` of positive degree, $`L_P` is
+onto with a finite-dimensional kernel.
 
-Along a family of polynomials of a fixed positive degree whose coefficients depend continuously
-on a parameter, the reduced solutions and their derivatives move uniformly on the plane, and so
-do the vortices (`TauCeti.Vortex.tendstoUniformly_polynomialVortex`); hence their `L∞` classes
-move continuously (`TauCeti.Vortex.continuous_polynomialVortexLp`). Composed with the continuity
-of the orthogonal kernel projections and right inverses at Fredholm operators that are onto
-(`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalKerProjection`,
-`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalRightInverse`), this shows that the
-projection of `H¹(ℂ)⁴` onto the kernel of `L_P` along its `L²`-orthogonal complement, and the
-right inverse of `L_P` with values in that complement, depend continuously on the vortex, in
-operator norm:
+Along a family of polynomials of a fixed positive degree whose coefficients depend continuously on a
+parameter, the reduced solutions and their derivatives move uniformly on the plane, and so do the
+vortices ({forward}`TauCeti.Vortex.tendstoUniformly_polynomialVortex`); hence their $`L^\infty`
+classes move continuously ({forward}`TauCeti.Vortex.continuous_polynomialVortexLp`). Composed with
+the continuity of the orthogonal kernel projections and right inverses at Fredholm operators that
+are onto ({name}`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalKerProjection`,
+{name}`ContinuousLinearMap.IsFredholm.continuousAt_orthogonalRightInverse`), this shows that the
+projection of $`H^1(\mathbb{C})^4` onto the kernel of $`L_P` along its $`L^2`-orthogonal complement,
+and the right inverse of $`L_P` with values in that complement, depend continuously on the vortex,
+in operator norm:
 
-* `TauCeti.Vortex.continuous_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp`,
-* `TauCeti.Vortex.continuous_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp`.
+* {forward}`TauCeti.Vortex.continuous_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp`,
+* {forward}`TauCeti.Vortex.continuous_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp`.
 
 In particular both are bounded uniformly over every compact set of coefficients, including the
 coefficients of divisors with colliding zeros
-(`TauCeti.Vortex.exists_norm_orthogonalKerProjection_sobolevGaugeFixedOperator_le_of_isCompact`,
-`TauCeti.Vortex.exists_norm_orthogonalRightInverse_sobolevGaugeFixedOperator_le_of_isCompact`).
-No bound uniform over all of `Sym^m ℂ`, which is not compact, is asserted. Smooth dependence on
-the coefficients is proved in `TauCeti.Analysis.PDE.Vortex.Divisor.Smooth`.
+({forward}`TauCeti.Vortex.exists_norm_orthogonalKerProjection_sobolevGaugeFixedOperator_le_of_isCompact`,
+{forward}`TauCeti.Vortex.exists_norm_orthogonalRightInverse_sobolevGaugeFixedOperator_le_of_isCompact`).
+No bound uniform over all of $`\operatorname{Sym}^m \mathbb{C}`, which is not compact, is asserted.
+Smooth dependence on the coefficients is proved in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Divisor.Smooth`.
 
 ## Main definitions
 
-* `TauCeti.Vortex.polynomialVortex P`: the plane vortex with zero divisor `P`.
-* `TauCeti.Vortex.polynomialVortexLp P`: its `L∞` class.
+* {forward_lean}`TauCeti.Vortex.polynomialVortex P`: the plane vortex with zero divisor $`P`.
+* {forward_lean}`TauCeti.Vortex.polynomialVortexLp P`: its $`L^\infty` class.
 
 ## Main results
 
-* `TauCeti.Vortex.isZeroMultiplicity_sectionValue_polynomialVortex`: the zero divisor of the vortex
-  of a nonzero polynomial is its multiset of roots.
-* `TauCeti.Vortex.polynomialVortex_spec`: the vortex of a monic polynomial of positive degree is a
-  `C¹` vortex with `|α| → 1` and `∇₁ α → 0` at infinity.
-* `TauCeti.Vortex.exists_norm_polynomialVortex_le`: the vortex of a polynomial is bounded.
-* `TauCeti.Vortex.tendstoUniformly_polynomialVortex`,
-  `TauCeti.Vortex.continuous_polynomialVortexLp`: continuity of the vortex in the coefficients.
-* `TauCeti.Vortex.sobolevGaugeFixedOperator_polynomialVortexLp_surjective`,
-  `TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator_polynomialVortexLp`: at a monic
-  polynomial of positive degree the realization is onto with a finite-dimensional kernel.
-* `TauCeti.Vortex.continuous_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp`,
-  `TauCeti.Vortex.continuous_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp`:
+* {forward}`TauCeti.Vortex.isZeroMultiplicity_sectionValue_polynomialVortex`: the zero divisor of
+  the vortex of a nonzero polynomial is its multiset of roots.
+* {forward}`TauCeti.Vortex.polynomialVortex_spec`: the vortex of a monic polynomial of positive
+  degree is a $`C^1` vortex with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity.
+* {forward}`TauCeti.Vortex.exists_norm_polynomialVortex_le`: the vortex of a polynomial is bounded.
+* {forward}`TauCeti.Vortex.tendstoUniformly_polynomialVortex`,
+  {forward}`TauCeti.Vortex.continuous_polynomialVortexLp`: continuity of the vortex in the
+  coefficients.
+* {forward}`TauCeti.Vortex.sobolevGaugeFixedOperator_polynomialVortexLp_surjective`,
+  {forward}`TauCeti.Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator_polynomialVortexLp`: at a
+  monic polynomial of positive degree the realization is onto with a finite-dimensional kernel.
+* {forward}`TauCeti.Vortex.continuous_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp`,
+  {forward}`TauCeti.Vortex.continuous_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp`:
   continuity of the orthogonal kernel projections and right inverses along continuous families of
   monic polynomials of a fixed positive degree.
-* `TauCeti.Vortex.exists_norm_orthogonalKerProjection_sobolevGaugeFixedOperator_le_of_isCompact`,
-  `TauCeti.Vortex.exists_norm_orthogonalRightInverse_sobolevGaugeFixedOperator_le_of_isCompact`:
+* {forward}`TauCeti.Vortex.exists_norm_orthogonalKerProjection_sobolevGaugeFixedOperator_le_of_isCompact`,
+  {forward}`TauCeti.Vortex.exists_norm_orthogonalRightInverse_sobolevGaugeFixedOperator_le_of_isCompact`:
   their bounds over a compact set of coefficients.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -104,24 +110,25 @@ namespace TauCeti.Vortex
 
 /-! ### The vortex of a polynomial -/
 
-/-- **The plane vortex of a polynomial.** The field reconstructed from the amplitude `u₀ + w`,
-with `u₀` the background amplitude of `P` and `w = TauCeti.Vortex.reducedSolution P`, and from
-the section `P`. Its section `exp (u₀ + w) P` vanishes exactly at the roots of `P`, and for
-monic `P` of positive degree it is a framed vortex (`TauCeti.Vortex.equation_polynomialVortex`,
-`TauCeti.Vortex.tendsto_sectionValue_polynomialVortex`). -/
+/-- *The plane vortex of a polynomial.* The field reconstructed from the amplitude $`u_0 + w`, with
+$`u_0` the background amplitude of {lean}`P` and
+{forward_lean}`w = TauCeti.Vortex.reducedSolution P`, and from the section {lean}`P`. Its section
+$`\exp (u_0 + w) P` vanishes exactly at the roots of {lean}`P`, and for monic {lean}`P` of positive
+degree it is a framed vortex ({forward}`TauCeti.Vortex.equation_polynomialVortex`,
+{forward}`TauCeti.Vortex.tendsto_sectionValue_polynomialVortex`). -/
 def polynomialVortex (P : Polynomial ℂ) : ℂ → EuclideanSpace ℝ (Fin 4) :=
   amplitudeField (fun z ↦ backgroundAmplitude P.eval z + reducedSolution P z) P.eval
 
 variable (P : Polynomial ℂ)
 
-/-- The vortex of `P` is the field reconstructed from the amplitude `u₀ + w` and the section
-`P`. -/
+/-- The vortex of {lean}`P` is the field reconstructed from the amplitude $`u_0 + w` and the section
+{lean}`P`. -/
 theorem polynomialVortex_def :
     polynomialVortex P =
       amplitudeField (fun z ↦ backgroundAmplitude P.eval z + reducedSolution P z) P.eval :=
   (rfl)
 
-/-- The section of the vortex of `P` is `exp (u₀ + w) P`. -/
+/-- The section of the vortex of {lean}`P` is $`\exp (u_0 + w) P`. -/
 @[simp]
 theorem sectionValue_polynomialVortex (z : ℂ) :
     sectionValue (polynomialVortex P) z =
@@ -141,15 +148,15 @@ theorem equation_polynomialVortex (hP : P.Monic) (hm : 0 < P.natDegree) (z : ℂ
     equation (polynomialVortex P) z = 0 :=
   (equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue hP hm).1 z
 
-/-- The vortex of a monic polynomial of degree `m ≥ 1` has the degree-`m` end framing
-`α(z) (z / ‖z‖)⁻ᵐ → 1`. -/
+/-- The vortex of a monic polynomial of degree $`m \ge 1` has the degree-$`m` end framing
+$`\alpha(z) (z / \|z\|)^{-m} \to 1`. -/
 theorem tendsto_sectionValue_polynomialVortex (hP : P.Monic) (hm : 0 < P.natDegree) :
     Tendsto (fun z ↦ sectionValue (polynomialVortex P) z * ((z / (‖z‖ : ℂ)) ^ P.natDegree)⁻¹)
       (cocompact ℂ) (𝓝 1) :=
   (equation_amplitudeField_reducedSolution_eq_zero_and_tendsto_sectionValue hP hm).2
 
-/-- The zero divisor of the vortex of a nonzero polynomial `P` is the multiset of roots of `P`:
-its section `exp (u₀ + w) P` vanishes at each root to the order of that root. -/
+/-- The zero divisor of the vortex of a nonzero polynomial {lean}`P` is the multiset of roots of
+{lean}`P`: its section $`\exp (u_0 + w) P` vanishes at each root to the order of that root. -/
 theorem isZeroMultiplicity_sectionValue_polynomialVortex (hP : P ≠ 0) :
     IsZeroMultiplicity (sectionValue (polynomialVortex P)) fun z ↦ P.roots.count z := by
   simpa only [polynomialVortex_def, _root_.Polynomial.count_roots] using
@@ -200,7 +207,7 @@ private theorem exists_polynomialVortex_section_le (P : Polynomial ℂ) :
           (Real.exp_pos _).le
     _ = Real.exp (2 * B) := mul_one _
 
-/-- **The vortex of a polynomial is bounded.** -/
+/-- *The vortex of a polynomial is bounded.* -/
 theorem exists_norm_polynomialVortex_le (P : Polynomial ℂ) :
     ∃ M, ∀ z, ‖polynomialVortex P z‖ ≤ M := by
   obtain ⟨D, hD⟩ := exists_abs_polynomialVortex_connection_le P
@@ -223,12 +230,12 @@ theorem memLp_polynomialVortex (P : Polynomial ℂ) : MemLp (polynomialVortex P)
   exact memLp_top_of_bound (contDiff_polynomialVortex P).continuous.aestronglyMeasurable M
     (.of_forall hM)
 
-/-- **The `L∞` class of the vortex of a polynomial**, the coefficient of the realization
-`TauCeti.Vortex.sobolevGaugeFixedOperator` at that vortex. -/
+/-- *The $`L^\infty` class of the vortex of a polynomial*, the coefficient of the realization
+{name}`TauCeti.Vortex.sobolevGaugeFixedOperator` at that vortex. -/
 def polynomialVortexLp (P : Polynomial ℂ) : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤ :=
   (memLp_polynomialVortex P).toLp _
 
-/-- The `L∞` class of the vortex of `P` is represented by the vortex. -/
+/-- The $`L^\infty` class of the vortex of {lean}`P` is represented by the vortex. -/
 theorem polynomialVortexLp_ae_eq (P : Polynomial ℂ) :
     polynomialVortexLp P =ᵐ[μ⊤] polynomialVortex P :=
   (memLp_polynomialVortex P).coeFn_toLp
@@ -247,9 +254,10 @@ private theorem tendsto_normSq_polynomialVortex :
       (cocompact ℂ) (𝓝 1) :=
   tendsto_normSq_of_tendsto_sectionValue_mul_inv_pow (tendsto_sectionValue_polynomialVortex hP hm)
 
-/-- **The vortex of a monic polynomial satisfies the vortex hypotheses.** At a monic polynomial of
-positive degree, the vortex is `C¹`, solves the vortex equations, and has `|α| → 1` and
-`∇₁ α → 0` at infinity: the hypotheses under which the realizations at a vortex are analysed. -/
+/-- *The vortex of a monic polynomial satisfies the vortex hypotheses.* At a monic polynomial of
+positive degree, the vortex is $`C^1`, solves the vortex equations, and has $`|\alpha| \to 1` and
+$`\nabla_1 \alpha \to 0` at infinity: the hypotheses under which the realizations at a vortex are
+analysed. -/
 theorem polynomialVortex_spec :
     ContDiff ℝ 1 (polynomialVortex P) ∧ (∀ z, equation (polynomialVortex P) z = 0) ∧
       Tendsto (fun z ↦ 4 * (polynomialVortex P z 2 ^ 2 + polynomialVortex P z 3 ^ 2))
@@ -261,8 +269,8 @@ theorem polynomialVortex_spec :
       ((contDiff_euclidean.1 hx 2).of_le (by simp)) ((contDiff_euclidean.1 hx 3).of_le (by simp))
       (equation_polynomialVortex hP hm) (tendsto_normSq_polynomialVortex hP hm) 1⟩
 
-/-- **The realization at a vortex is onto.** At the vortex of a monic polynomial of positive
-degree, `L_P : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` is surjective. -/
+/-- *The realization at a vortex is onto.* At the vortex of a monic polynomial of positive
+degree, $`L_P : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` is surjective. -/
 theorem sobolevGaugeFixedOperator_polynomialVortexLp_surjective :
     Function.Surjective (sobolevGaugeFixedOperator (polynomialVortexLp P)) :=
   sobolevGaugeFixedOperator_surjective ((contDiff_polynomialVortex P).of_le (by simp))
@@ -270,7 +278,7 @@ theorem sobolevGaugeFixedOperator_polynomialVortexLp_surjective :
     (polynomialVortexLp_ae_eq P)
 
 /-- At the vortex of a monic polynomial of positive degree, the kernel of
-`L_P : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` is finite-dimensional. -/
+$`L_P : H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)` is finite-dimensional. -/
 theorem finiteDimensional_ker_sobolevGaugeFixedOperator_polynomialVortexLp :
     FiniteDimensional ℝ (sobolevGaugeFixedOperator (polynomialVortexLp P)).ker := by
   obtain ⟨hx, hsol, hlim, hcov⟩ := polynomialVortex_spec hP hm
@@ -281,9 +289,9 @@ end Realization
 
 /-! ### Continuity in the coefficients -/
 
-/-- **Uniform convergence of the vortices.** If the coefficients of the polynomials `P i` converge
-to those of a polynomial `Q` of positive degree, and eventually `deg P i ≤ deg Q`, then the
-vortices of `P i` converge to that of `Q` uniformly on the plane. -/
+/-- *Uniform convergence of the vortices.* If the coefficients of the polynomials $`P(i)` converge
+to those of a polynomial {lean}`Q` of positive degree, and eventually $`\deg P i \le \deg Q`, then
+the vortices of $`P(i)` converge to that of {lean}`Q` uniformly on the plane. -/
 theorem tendstoUniformly_polynomialVortex {ι : Type*} {l : Filter ι} {P : ι → Polynomial ℂ}
     {Q : Polynomial ℂ} (hQ : 0 < Q.natDegree) (hdeg : ∀ᶠ i in l, (P i).natDegree ≤ Q.natDegree)
     (hcoeff : ∀ k, Tendsto (fun i ↦ (P i).coeff k) l (𝓝 (Q.coeff k))) :
@@ -297,9 +305,9 @@ theorem tendstoUniformly_polynomialVortex {ι : Type*} {l : Filter ι} {P : ι �
 
 variable {X : Type*} [TopologicalSpace X] {P : X → Polynomial ℂ} {m : ℕ}
 
-/-- **Continuity of the `L∞` classes of the vortices.** For a family of polynomials of a fixed
-positive degree whose coefficients depend continuously on a parameter, the `L∞` classes of their
-vortices depend continuously on the parameter. -/
+/-- *Continuity of the $`L^\infty` classes of the vortices.* For a family of polynomials of a fixed
+positive degree whose coefficients depend continuously on a parameter, the $`L^\infty` classes of
+their vortices depend continuously on the parameter. -/
 theorem continuous_polynomialVortexLp (hm : 0 < m) (hdeg : ∀ x, (P x).natDegree = m)
     (hcoeff : ∀ k, Continuous fun x ↦ (P x).coeff k) :
     Continuous fun x ↦ polynomialVortexLp (P x) := by
@@ -319,10 +327,10 @@ variable (hm : 0 < m) (hmonic : ∀ x, (P x).Monic) (hdeg : ∀ x, (P x).natDegr
   (hcoeff : ∀ k, Continuous fun x ↦ (P x).coeff k)
 include hm hmonic hdeg hcoeff
 
-/-- **Continuity of the kernel projections along the vortex family.** For a family of monic
+/-- *Continuity of the kernel projections along the vortex family.* For a family of monic
 polynomials of a fixed positive degree whose coefficients depend continuously on a parameter, the
-projection of `H¹(ℂ)⁴` onto the kernel of `L_P : H¹ → L²` along its `L²`-orthogonal complement
-depends continuously on the parameter, in operator norm. -/
+projection of $`H^1(\mathbb{C})^4` onto the kernel of $`L_P : H^1 \to L^2` along its
+$`L^2`-orthogonal complement depends continuously on the parameter, in operator norm. -/
 theorem continuous_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp :
     Continuous fun x ↦ ContinuousLinearMap.orthogonalKerProjection sobolevFieldValues
       (sobolevGaugeFixedOperator (polynomialVortexLp (P x))) :=
@@ -333,10 +341,10 @@ theorem continuous_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialV
     fun x ↦ finiteDimensional_ker_sobolevGaugeFixedOperator_polynomialVortexLp (hmonic x)
       ((hdeg x).symm ▸ hm)
 
-/-- **Continuity of the right inverses along the vortex family.** For a family of monic
-polynomials of a fixed positive degree whose coefficients depend continuously on a parameter, the
-right inverse of `L_P : H¹ → L²` with values `L²`-orthogonal to its kernel depends continuously on
-the parameter, in operator norm. -/
+/-- *Continuity of the right inverses along the vortex family.* For a family of monic polynomials of
+a fixed positive degree whose coefficients depend continuously on a parameter, the right inverse of
+$`L_P : H^1 \to L^2` with values $`L^2`-orthogonal to its kernel depends continuously on the
+parameter, in operator norm. -/
 theorem continuous_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp :
     Continuous fun x ↦ ContinuousLinearMap.orthogonalRightInverse sobolevFieldValues
       (sobolevGaugeFixedOperator (polynomialVortexLp (P x))) :=
@@ -349,11 +357,13 @@ theorem continuous_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVo
 
 omit hm hmonic hdeg hcoeff
 
-/-- **The kernel projections are bounded over a compact window of divisors.** For `m ≥ 1` and a
-compact set `K` of coefficient tuples `c ∈ ℂᵐ`, symmetric coordinates on `Sym^m ℂ` that include
-divisors with colliding zeros, the orthogonal kernel projections of `L_P` at the vortices of the
-monic polynomials `P = TauCeti.Polynomial.monicOfCoeff c`, `c ∈ K`, are bounded in operator norm by
-one constant. -/
+/-- *The kernel projections are bounded over a compact window of divisors.* For $`m \ge 1` and a
+compact set {lean}`K` of coefficient tuples $`c \in \mathbb{C}^m`, symmetric coordinates on
+$`\operatorname{Sym}^m \mathbb{C}` that include divisors with colliding zeros, the orthogonal kernel
+projections of $`L_P` at the vortices of the monic polynomials $`P` =
+{name}`TauCeti.Polynomial.monicOfCoeff` applied to $`c`, $`c \in K`, are bounded in operator norm by
+one constant.
+-/
 theorem exists_norm_orthogonalKerProjection_sobolevGaugeFixedOperator_le_of_isCompact
     (hm : 0 < m) {K : Set (Fin m → ℂ)} (hK : IsCompact K) :
     ∃ C, ∀ c ∈ K, ‖ContinuousLinearMap.orthogonalKerProjection sobolevFieldValues
@@ -365,11 +375,13 @@ theorem exists_norm_orthogonalKerProjection_sobolevGaugeFixedOperator_le_of_isCo
       Polynomial.monic_monicOfCoeff Polynomial.natDegree_monicOfCoeff
       Polynomial.continuous_coeff_monicOfCoeff).continuousOn
 
-/-- **The right inverses are bounded over a compact window of divisors.** For `m ≥ 1` and a
-compact set `K` of coefficient tuples `c ∈ ℂᵐ`, symmetric coordinates on `Sym^m ℂ` that include
-divisors with colliding zeros, the right inverses of `L_P` orthogonal to its kernel at the vortices
-of the monic polynomials `P = TauCeti.Polynomial.monicOfCoeff c`, `c ∈ K`, are bounded in operator
-norm by one constant. -/
+/-- *The right inverses are bounded over a compact window of divisors.* For $`m \ge 1` and a compact
+set {lean}`K` of coefficient tuples $`c \in \mathbb{C}^m`, symmetric coordinates on
+$`\operatorname{Sym}^m \mathbb{C}` that include divisors with colliding zeros, the right inverses of
+$`L_P` orthogonal to its kernel at the vortices of the monic polynomials $`P` =
+{name}`TauCeti.Polynomial.monicOfCoeff` applied to $`c`, $`c \in K`, are bounded in operator norm by
+one constant.
+-/
 theorem exists_norm_orthogonalRightInverse_sobolevGaugeFixedOperator_le_of_isCompact
     (hm : 0 < m) {K : Set (Fin m → ℂ)} (hK : IsCompact K) :
     ∃ C, ∀ c ∈ K, ‖ContinuousLinearMap.orthogonalRightInverse sobolevFieldValues

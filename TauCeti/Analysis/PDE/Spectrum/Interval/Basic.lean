@@ -25,138 +25,149 @@ import TauCeti.Analysis.Sobolev.LipschitzDomain.RellichKondrachov
 import TauCeti.Analysis.Sobolev.W1p.Interval.AbsolutelyContinuous
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.Analysis.PDE.Neumann.SecondEigenvalue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirichlet, Neumann and mixed eigenvalues of `-Δ` on an interval
+# The Dirichlet, Neumann and mixed eigenvalues of $`-\Delta` on an interval
 
-On a bounded open interval `(a, b)` the Dirichlet eigenvalue problem for `-Δ = -d²/dx²` can be
-solved explicitly: its eigenvalues are exactly the numbers `(k π / (b - a))²`, `k ≥ 1`, with
-eigenfunctions `x ↦ sin (k π (x - a) / (b - a))`. This is the model Sturm--Liouville problem, the
-case of the general Dirichlet spectral theory of `TauCeti.PDE.IsDirichletEigenvalue` in which
-the whole spectrum is explicit. In particular the first Dirichlet eigenvalue
-is `(π / (b - a))²`, and by the Rayleigh principle this is the optimal constant in the Poincaré
-inequality `C ∫_a^b u² ≤ ∫_a^b |u'|²` on `H¹₀(a, b)`.
+On a bounded open interval $`(a, b)` the Dirichlet eigenvalue problem for $`-\Delta = -d^2/dx^2` can
+be solved explicitly: its eigenvalues are exactly the numbers $`(k \pi / (b - a))^2`, $`k \ge 1`,
+with eigenfunctions $`x \mapsto \sin (k \pi (x - a) / (b - a))`. This is the model Sturm--Liouville
+problem, the case of the general Dirichlet spectral theory of
+{name}`TauCeti.PDE.IsDirichletEigenvalue` in which the whole spectrum is explicit. In particular the
+first Dirichlet eigenvalue is $`(\pi / (b - a))^2`, and by the Rayleigh principle this is the
+optimal constant in the Poincaré inequality $`C \int_a^b u^2 \le \int_a^b |u'|^2` on $`H^1_0(a, b)`.
 
-The interval is realized as the open subset `TauCeti.PDE.intervalDomain a b` of the Euclidean line
-`EuclideanSpace ℝ (Fin 1)`, the setting of the Sobolev spaces and the energy forms.
+The interval is realized as the open subset {forward_lean}`TauCeti.PDE.intervalDomain a b` of the
+Euclidean line {lean}`EuclideanSpace ℝ (Fin 1)`, the setting of the Sobolev spaces and the energy
+forms.
 
-Each sine mode is `C^∞`, vanishes at `a` and `b` and satisfies `-Δw = (k π / (b - a))² w`
-classically, so it is a weak Dirichlet eigenfunction
-(`TauCeti.PDE.exists_value_ae_eq_and_energyFormH1_eq_of_laplacian_eq`). Conversely, the energy
-form is symmetric, so an eigenfunction for any other `κ` is orthogonal in `L²(a, b)` to every
-sine mode, and it vanishes by completeness of the sine system
-(`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_eq_zero`).
+Each sine mode is $`C^{\infty}`, vanishes at $`a` and $`b` and satisfies
+$`-\Delta w = (k \pi / (b - a))^2 w` classically, so it is a weak Dirichlet eigenfunction
+({name}`TauCeti.PDE.exists_value_ae_eq_and_energyFormH1_eq_of_laplacian_eq`). Conversely, the energy
+form is symmetric, so an eigenfunction for any other $`\kappa` is orthogonal in $`L^2(a, b)` to
+every sine mode, and it vanishes by completeness of the sine system
+({name}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_eq_zero`).
 
-The same explicit description holds for the other boundary conditions of the mixed problem, posed
-on the space `H¹_Γ(a, b)` of Sobolev functions vanishing on a boundary part `Γ`
-(`TauCeti.w1pVanishingOnSubmodule`), with the weak eigenvalue problem `∫ ∇u · ∇v = κ ∫ u v` for
-every `v ∈ H¹_Γ(a, b)`. On a domain with the Rellich property, the `κ` for which this problem has
-a nonzero solution are the eigenvalues of the mixed Laplacian `-Δ_Γ`
-(`TauCeti.PDE.spectrum_mixedOperator_laplacian`). The value map `W^{1,p}(a, b) → Lᵖ(a, b)` is
-compact (Rellich), since the interval is a ball of the line, so for `Γ = ∅` these numbers are the
-spectrum of the Neumann Laplacian `-Δ_∅`.
+The same explicit description holds for the other boundary conditions of the mixed problem, posed on
+the space $`H^1_{\Gamma}(a, b)` of Sobolev functions vanishing on a boundary part $`\Gamma`
+({name}`TauCeti.w1pVanishingOnSubmodule`), with the weak eigenvalue problem
+$`\int \nabla u \cdot \nabla v = \kappa \int u v` for every $`v \in H^1_{\Gamma}(a, b)`. On a domain
+with the Rellich property, the $`\kappa` for which this problem has a nonzero solution are the
+eigenvalues of the mixed Laplacian $`-\Delta_{\Gamma}`
+({name}`TauCeti.PDE.spectrum_mixedOperator_laplacian`). The value map $`W^{1,p}(a, b) \to L^p(a, b)`
+is compact (Rellich), since the interval is a ball of the line, so for $`\Gamma = \emptyset` these
+numbers are the spectrum of the Neumann Laplacian $`-\Delta_{\emptyset}`.
 
-* With no Dirichlet part, `Γ = ∅`, the Neumann eigenvalues are the numbers `(k π / (b - a))²`,
-  `k ≥ 0`, with eigenfunctions `cos (k π (x - a) / (b - a))`; the constants are the case `k = 0`.
-* With the Dirichlet part `Γ = {a}`, the mixed eigenvalues are the numbers
-  `((2k + 1) π / (2 (b - a)))²`, `k ≥ 0`, with eigenfunctions
-  `sin ((2k + 1) π (x - a) / (2 (b - a)))`. The least one, `(π / (2 (b - a)))²`, lies between the
-  least Neumann eigenvalue `0` and the least Dirichlet eigenvalue `(π / (b - a))²`.
+* With no Dirichlet part, $`\Gamma = \emptyset`, the Neumann eigenvalues are the numbers
+  $`(k \pi / (b - a))^2`, $`k \ge 0`, with eigenfunctions $`\cos (k \pi (x - a) / (b - a))`; the
+  constants are the case $`k = 0`.
+* With the Dirichlet part $`\Gamma = \{a\}`, the mixed eigenvalues are the numbers
+  $`((2k + 1) \pi / (2 (b - a)))^2`, $`k \ge 0`, with eigenfunctions
+  $`\sin ((2k + 1) \pi (x - a) / (2 (b - a)))`. The least one, $`(\pi / (2 (b - a)))^2`, lies
+  between the least Neumann eigenvalue $`0` and the least Dirichlet eigenvalue $`(\pi / (b - a))^2`.
 
-Each mode `g` satisfies `g'' = -κ g` on the whole line. Integrating by parts against a generator `φ`
-of `H¹_Γ(a, b)`, a test function on the line whose support misses `closure Γ`, leaves the boundary
-term `g'(b) φ(b) - g'(a) φ(a)`, which vanishes: `g'` vanishes at each Neumann endpoint and `φ` at
-each Dirichlet one. By density the mode is a weak eigenfunction. The Neumann modes are generators
-themselves after multiplication by a bump equal to one near `[a, b]`; the mixed modes are
-restrictions of the Dirichlet modes of the doubled interval `(a, 2b - a)`, symmetric about `b`.
-Completeness of the cosines (`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_cos_eq_zero`) and of the
-quarter-wave sines (`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`)
-excludes every other eigenvalue.
+Each mode $`g` satisfies $`g'' = -\kappa g` on the whole line. Integrating by parts against a
+generator $`\varphi` of $`H^1_{\Gamma}(a, b)`, a test function on the line whose support misses
+$`\operatorname{closure}(\Gamma)`, leaves the boundary term $`g'(b) \varphi(b) - g'(a) \varphi(a)`,
+which vanishes: $`g'` vanishes at each Neumann endpoint and $`\varphi` at each Dirichlet one. By
+density the mode is a weak eigenfunction. The Neumann modes are generators themselves after
+multiplication by a bump equal to one near $`[a, b]`; the mixed modes are restrictions of the
+Dirichlet modes of the doubled interval $`(a, 2b - a)`, symmetric about $`b`. Completeness of the
+cosines ({name}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_cos_eq_zero`) and of the quarter-wave
+sines ({name}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`) excludes
+every other eigenvalue.
 
-The weak Neumann eigenvalue problem can also be tested against all of `H¹(a, b)`, with no
-boundary condition on the test functions, which imposes the natural boundary condition
-`u'(a) = u'(b) = 0`. Its eigenvalues are the same numbers `(k π / (b - a))²`, `k ≥ 0`, with the
-cosine modes as eigenfunctions, and the least one is `0`, with the constants as eigenfunctions.
-Here a cosine mode `w` is a weak eigenfunction by integration by parts against the absolutely
-continuous representative of `v ∈ H¹(a, b)` (`TauCeti.W1p.intervalRepresentativeL`): the
-boundary terms vanish because `w'` vanishes at `a` and `b`, whatever the values of `v` there.
-This form does not need `H¹_∅(a, b) = H¹(a, b)`.
+The weak Neumann eigenvalue problem can also be tested against all of $`H^1(a, b)`, with no boundary
+condition on the test functions, which imposes the natural boundary condition $`u'(a) = u'(b) = 0`.
+Its eigenvalues are the same numbers $`(k \pi / (b - a))^2`, $`k \ge 0`, with the cosine modes as
+eigenfunctions, and the least one is $`0`, with the constants as eigenfunctions. Here a cosine mode
+$`w` is a weak eigenfunction by integration by parts against the absolutely continuous
+representative of $`v \in H^1(a, b)` ({name}`TauCeti.W1p.intervalRepresentativeL`): the boundary
+terms vanish because $`w'` vanishes at $`a` and $`b`, whatever the values of $`v` there. This form
+does not need $`H^1_{\emptyset}(a, b) = H^1(a, b)`.
 
-For finite `p` the space `H¹_∅(a, b)` is in fact all of `H¹(a, b)`
-(`TauCeti.PDE.w1pVanishingOnSubmodule_empty_intervalDomain_eq_top`), so the two weak Neumann
-problems agree. On the connected interval the eigenvalue `0`
-is simple, and the next one, the second Neumann eigenvalue `(π / (b - a))²`, is the minimum of the
-Rayleigh quotient `‖∇u‖² / ‖u‖²` over the nonzero `u ∈ H¹(a, b)` of mean zero
-(`TauCeti.PDE.exists_isLeast_neumannEigenvalue_pos_rayleigh_meanZero`). Its eigenfunctions are
-exactly the minimizers, and the cosine `cos (π (x - a) / (b - a))` is one of them.
+For finite $`p` the space $`H^1_{\emptyset}(a, b)` is in fact all of $`H^1(a, b)`
+({name}`TauCeti.PDE.w1pVanishingOnSubmodule_empty_intervalDomain_eq_top`), so the two weak Neumann
+problems agree. On the connected interval the eigenvalue $`0` is simple, and the next one, the
+second Neumann eigenvalue $`(\pi / (b - a))^2`, is the minimum of the Rayleigh quotient
+$`\|\nabla u\|^2 / \|u\|^2` over the nonzero $`u \in H^1(a, b)` of mean zero
+({name}`TauCeti.PDE.exists_isLeast_neumannEigenvalue_pos_rayleigh_meanZero`). Its eigenfunctions are
+exactly the minimizers, and the cosine $`\cos (\pi (x - a) / (b - a))` is one of them.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_value_ae_eq_sin_and_energyFormH1_eq`: the sine modes are weak Dirichlet
-  eigenfunctions.
-* `TauCeti.PDE.energyFormH1_eq_of_value_ae_eq_sin`, `TauCeti.PDE.norm_value_sq_of_value_ae_eq_sin`
-  and `TauCeti.PDE.energyFormH1_self_eq_of_value_ae_eq_sin`: every element of `H¹₀(a, b)` with a
-  sine mode as value is an eigenfunction, with `L²` norm `√((b - a) / 2)` and the corresponding
-  Dirichlet energy.
-* `TauCeti.PDE.exists_lt_sq_natCast_mul_pi_div` and
-  `TauCeti.PDE.exists_lt_and_energyFormH1_eq_intervalDomain`: the Dirichlet eigenvalues of `-Δ`
-  on `(a, b)` are unbounded.
-* `TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_sin_eq_zero`: the sine modes are complete in
-  `L²(a, b)`.
-* `TauCeti.PDE.isDirichletEigenvalue_laplacian_intervalDomain_iff`: the Dirichlet spectrum of
-  `-Δ` on `(a, b)` is `{(k π / (b - a))² | k ≥ 1}`.
-* `TauCeti.PDE.isLeast_isDirichletEigenvalue_laplacian_intervalDomain` and
-  `TauCeti.PDE.firstDirichletEigenvalue_laplacian_intervalDomain`: the first Dirichlet
-  eigenvalue is `(π / (b - a))²`.
-* `TauCeti.PDE.isGreatest_mul_norm_value_sq_le_energyFormH1_intervalDomain`: the sharp Poincaré
-  inequality on `H¹₀(a, b)`, with constant `(π / (b - a))²`.
-* `TauCeti.W1p.norm_value_le_div_pi_mul_norm_gradient_of_mem_w1p0Submodule`: the same inequality,
-  `‖u‖_{L²} ≤ (b - a) / π ‖u'‖_{L²}`, for the Sobolev classes on the interval `(a, b)` of the real
-  line, transported along the isometry `x ↦ x 0` of the Euclidean line onto `ℝ`.
-* `TauCeti.PDE.exists_value_ae_eq_cos_and_inner_gradient_eq` and
-  `TauCeti.PDE.exists_value_ae_eq_sin_two_mul_add_one_and_inner_gradient_eq`: the cosine modes are
-  weak Neumann eigenfunctions, and the quarter-wave sine modes weak mixed eigenfunctions for the
-  Dirichlet part `{a}`.
-* `TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_cos_eq_zero` and
-  `TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`: both systems are
-  complete in `L²(a, b)`.
-* `TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_empty`: the weak
-  Neumann eigenvalues of `-Δ` on `(a, b)`, tested on `H¹_∅(a, b)`, are
-  `{(k π / (b - a))² | k ≥ 0}`.
-* `TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_left` and
-  `TauCeti.PDE.isLeast_exists_ne_zero_forall_inner_gradient_eq_intervalDomain_left`: the weak
-  mixed eigenvalues of `-Δ` on `(a, b)` with Dirichlet part `Γ = {a}`, tested on `H¹_Γ(a, b)`, are
-  `{((2k + 1) π / (2 (b - a)))² | k ≥ 0}`, with least element `(π / (2 (b - a)))²`.
-* `TauCeti.PDE.isCompactOperator_value_intervalDomain`: Rellich compactness of
-  `W^{1,p}(a, b) → Lᵖ(a, b)`.
-* `TauCeti.PDE.hasEigenvalue_mixedSolutionOperator_laplacian_empty_intervalDomain_iff`: the
-  eigenvalues of the Neumann resolvent `(-Δ_∅ + 1)⁻¹` on `(a, b)` are the numbers
-  `(1 + (k π / (b - a))²)⁻¹`, `k ≥ 0`.
-* `TauCeti.PDE.spectrum_mixedOperator_laplacian_empty_intervalDomain`: the spectrum of the
-  Neumann Laplacian `-Δ_∅` on `(a, b)` is `{(k π / (b - a))² | k ≥ 0}`.
-* `TauCeti.PDE.exists_value_ae_eq_cos_and_energyFormH1_eq`: the cosine modes are weak Neumann
-  eigenfunctions tested on all of `H¹(a, b)`.
-* `TauCeti.PDE.exists_ne_zero_forall_energyFormH1_eq_iff_intervalDomain`: the weak Neumann
-  spectrum of `-Δ` on `(a, b)`, tested on `H¹(a, b)`, is `{(k π / (b - a))² | k ≥ 0}`.
-* `TauCeti.PDE.isLeast_setOf_exists_ne_zero_forall_energyFormH1_eq_intervalDomain`: its least
-  element is `0`.
-* `TauCeti.PDE.isLeast_neumannEigenvalue_pos_intervalDomain` and
-  `TauCeti.PDE.isLeast_rayleigh_meanZero_intervalDomain`: the second Neumann eigenvalue
-  `(π / (b - a))²` is the least positive one and the least Rayleigh quotient of mean zero.
-* `TauCeti.PDE.forall_inner_gradient_eq_iff_intervalDomain` and
-  `TauCeti.PDE.exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq`: its
+* {forward}`TauCeti.PDE.exists_value_ae_eq_sin_and_energyFormH1_eq`: the sine modes are weak
+  Dirichlet eigenfunctions.
+* {forward}`TauCeti.PDE.energyFormH1_eq_of_value_ae_eq_sin`,
+  {forward}`TauCeti.PDE.norm_value_sq_of_value_ae_eq_sin` and
+  {forward}`TauCeti.PDE.energyFormH1_self_eq_of_value_ae_eq_sin`: every element of $`H^1_0(a, b)`
+  with a sine mode as value is an eigenfunction, with $`L^2` norm {forward_lean}`√((b - a) / 2)` and
+  the corresponding Dirichlet energy.
+* {forward}`TauCeti.PDE.exists_lt_sq_natCast_mul_pi_div` and
+  {forward}`TauCeti.PDE.exists_lt_and_energyFormH1_eq_intervalDomain`: the Dirichlet eigenvalues of
+  $`-\Delta` on $`(a, b)` are unbounded.
+* {forward}`TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_sin_eq_zero`: the sine modes are complete
+  in $`L^2(a, b)`.
+* {forward}`TauCeti.PDE.isDirichletEigenvalue_laplacian_intervalDomain_iff`: the Dirichlet spectrum
+  of $`-\Delta` on $`(a, b)` is $`\{(k \pi / (b - a))^2 \mid k \ge 1\}`.
+* {forward}`TauCeti.PDE.isLeast_isDirichletEigenvalue_laplacian_intervalDomain` and
+  {forward}`TauCeti.PDE.firstDirichletEigenvalue_laplacian_intervalDomain`: the first Dirichlet
+  eigenvalue is $`(\pi / (b - a))^2`.
+* {forward}`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_energyFormH1_intervalDomain`: the sharp
+  Poincaré inequality on $`H^1_0(a, b)`, with constant $`(\pi / (b - a))^2`.
+* {forward}`TauCeti.W1p.norm_value_le_div_pi_mul_norm_gradient_of_mem_w1p0Submodule`: the same
+  inequality, $`\|u\|_{L^2} \le (b - a) / \pi \|u'\|_{L^2}`, for the Sobolev classes on the interval
+  $`(a, b)` of the real line, transported along the isometry $`x \mapsto x 0` of the Euclidean line
+  onto $`\mathbb{R}`.
+* {forward}`TauCeti.PDE.exists_value_ae_eq_cos_and_inner_gradient_eq` and
+  {forward}`TauCeti.PDE.exists_value_ae_eq_sin_two_mul_add_one_and_inner_gradient_eq`: the cosine
+  modes are weak Neumann eigenfunctions, and the quarter-wave sine modes weak mixed eigenfunctions
+  for the Dirichlet part $`\{a\}`.
+* {forward}`TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_cos_eq_zero` and
+  {forward}`TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`: both systems
+  are complete in $`L^2(a, b)`.
+* {forward}`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_empty`: the weak
+  Neumann eigenvalues of $`-\Delta` on $`(a, b)`, tested on $`H^1_{\emptyset}(a, b)`, are
+  $`\{(k \pi / (b - a))^2 \mid k \ge 0\}`.
+* {forward}`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_left` and
+  {forward}`TauCeti.PDE.isLeast_exists_ne_zero_forall_inner_gradient_eq_intervalDomain_left`: the
+  weak mixed eigenvalues of $`-\Delta` on $`(a, b)` with Dirichlet part $`\Gamma = \{a\}`, tested on
+  $`H^1_{\Gamma}(a, b)`, are $`\{((2k + 1) \pi / (2 (b - a)))^2 \mid k \ge 0\}`, with least element
+  $`(\pi / (2 (b - a)))^2`.
+* {forward}`TauCeti.PDE.isCompactOperator_value_intervalDomain`: Rellich compactness of
+  $`W^{1,p}(a, b) \to L^p(a, b)`.
+* {forward}`TauCeti.PDE.hasEigenvalue_mixedSolutionOperator_laplacian_empty_intervalDomain_iff`: the
+  eigenvalues of the Neumann resolvent $`(-\Delta_{\emptyset} + 1)^{-1}` on $`(a, b)` are the
+  numbers $`(1 + (k \pi / (b - a))^2)^{-1}`, $`k \ge 0`.
+* {forward}`TauCeti.PDE.spectrum_mixedOperator_laplacian_empty_intervalDomain`: the spectrum of the
+  Neumann Laplacian $`-\Delta_{\emptyset}` on $`(a, b)` is $`\{(k \pi / (b - a))^2 \mid k \ge 0\}`.
+* {forward}`TauCeti.PDE.exists_value_ae_eq_cos_and_energyFormH1_eq`: the cosine modes are weak
+  Neumann eigenfunctions tested on all of $`H^1(a, b)`.
+* {forward}`TauCeti.PDE.exists_ne_zero_forall_energyFormH1_eq_iff_intervalDomain`: the weak Neumann
+  spectrum of $`-\Delta` on $`(a, b)`, tested on $`H^1(a, b)`, is
+  $`\{(k \pi / (b - a))^2 \mid k \ge 0\}`.
+* {forward}`TauCeti.PDE.isLeast_setOf_exists_ne_zero_forall_energyFormH1_eq_intervalDomain`: its
+  least element is $`0`.
+* {forward}`TauCeti.PDE.isLeast_neumannEigenvalue_pos_intervalDomain` and
+  {forward}`TauCeti.PDE.isLeast_rayleigh_meanZero_intervalDomain`: the second Neumann eigenvalue
+  $`(\pi / (b - a))^2` is the least positive one and the least Rayleigh quotient of mean zero.
+* {forward}`TauCeti.PDE.forall_inner_gradient_eq_iff_intervalDomain` and
+  {forward}`TauCeti.PDE.exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq`: its
   eigenfunctions are the Rayleigh minimizers of mean zero, among them the first cosine mode.
-* `TauCeti.PDE.sq_natCast_mul_pi_div_ne`: distinct sine modes have distinct eigenvalues.
-* `TauCeti.PDE.setIntegral_mul_sin_eq_inner`: integrating against a sine mode is the `L²` pairing
-  with its `H¹` representative.
+* {forward}`TauCeti.PDE.sq_natCast_mul_pi_div_ne`: distinct sine modes have distinct eigenvalues.
+* {forward}`TauCeti.PDE.setIntegral_mul_sin_eq_inner`: integrating against a sine mode is the $`L^2`
+  pairing with its $`H^1` representative.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Section 8.6
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Section 8.6
   (the Sturm--Liouville problem), §8.4, Example 5 (a boundary condition at one endpoint),
   Section 9.8 and Problem 47 (the Neumann problem).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.5.1.
-* R. Courant and D. Hilbert, *Methods of Mathematical Physics*, Vol. I, Chapter VI, §1 (the
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.5.1.
+* R. Courant and D. Hilbert, _Methods of Mathematical Physics_, Vol. I, Chapter VI, §1 (the
   eigenvalues as minima of the Rayleigh quotient under orthogonality constraints, with natural
   boundary conditions when no boundary condition is imposed).
 -/
@@ -176,7 +187,8 @@ variable {a b : ℝ}
 
 attribute [local instance] W1p0.instNormedAddCommGroup
 
-/-- The `k`-th Dirichlet mode `t ↦ sin (k π (t - a) / (b - a))` of the interval `(a, b)`. -/
+/-- The {lean}`k`-th Dirichlet mode $`t \mapsto \sin (k \pi (t - a) / (b - a))` of the interval
+$`(a, b)`. -/
 private abbrev sineMode (a b : ℝ) (k : ℕ) (t : ℝ) : ℝ :=
   Real.sin (k * π * (t - a) / (b - a))
 
@@ -184,7 +196,8 @@ private theorem contDiff_sineMode (k : ℕ) : ContDiff ℝ ⊤ (sineMode a b k) 
   unfold sineMode
   fun_prop
 
-/-- The `k`-th Neumann mode `t ↦ cos (k π (t - a) / (b - a))` of the interval `(a, b)`. -/
+/-- The {lean}`k`-th Neumann mode $`t \mapsto \cos (k \pi (t - a) / (b - a))` of the interval
+$`(a, b)`. -/
 private abbrev cosineMode (a b : ℝ) (k : ℕ) (t : ℝ) : ℝ :=
   Real.cos (k * π * (t - a) / (b - a))
 
@@ -214,7 +227,8 @@ private theorem sineMode_right (hab : a < b) (k : ℕ) : sineMode a b k b = 0 :=
   rw [sineMode, mul_div_assoc, div_self (sub_pos.2 hab).ne', mul_one]
   exact Real.sin_nat_mul_pi k
 
-/-- For `k ≥ 1`, the square of the `k`-th sine mode has integral `(b - a) / 2` over `(a, b)`. -/
+/-- For $`k \ge 1`, the square of the {lean}`k`-th sine mode has integral $`(b - a) / 2` over
+$`(a, b)`. -/
 private theorem integral_sineMode_sq {k : ℕ} (hk : 0 < k) :
     ∫ t in a..b, sineMode a b k t ^ 2 = (b - a) / 2 := by
   rcases eq_or_ne b a with rfl | hba
@@ -240,10 +254,11 @@ private theorem frontier_intervalDomain_subset (hab : a < b) :
   exact (lineEquiv.symm.continuous.frontier_preimage_subset _).trans
     (preimage_mono (frontier_Ioo hab).subset)
 
-/-- **The sine modes are weak Dirichlet eigenfunctions of `-Δ` on an interval.** For every
-`k : ℕ`, the function `x ↦ sin (k π (x - a) / (b - a))` is the value of some `u ∈ H¹₀(a, b)` with
+/-- *The sine modes are weak Dirichlet eigenfunctions of $`-\Delta` on an interval.* For every
+$`k : \mathbb{N}`, the function $`x \mapsto \sin (k \pi (x - a) / (b - a))` is the value of some
+$`u \in H^1_0(a, b)` with
 
-`∫ ∇u · ∇v = (k π / (b - a))² ∫ u v` for every `v ∈ H¹₀(a, b)`. -/
+$`\int \nabla u \cdot \nabla v = (k \pi / (b - a))^2 \int u v` for every $`v \in H^1_0(a, b)`. -/
 theorem exists_value_ae_eq_sin_and_energyFormH1_eq (hab : a < b) (k : ℕ) :
     ∃ u : W1p0 volume (intervalDomain a b) 2,
       W1p.value (u : W1p volume (intervalDomain a b) 2)
@@ -272,13 +287,13 @@ theorem exists_value_ae_eq_sin_and_energyFormH1_eq (hab : a < b) (k : ℕ) :
   funext x
   simp only [hw, Function.comp_apply, lineEquiv_symm_apply]
 
-/-- Every element of `H¹₀(a, b)` whose value is the sine mode `x ↦ sin (k π (x - a) / (b - a))`
-is a weak Dirichlet eigenfunction of `-Δ`:
+/-- Every element of $`H^1_0(a, b)` whose value is the sine mode
+$`x \mapsto \sin (k \pi (x - a) / (b - a))` is a weak Dirichlet eigenfunction of $`-\Delta`:
 
-`∫ ∇u · ∇v = (k π / (b - a))² ∫ u v` for every `v ∈ H¹₀(a, b)`.
+$`\int \nabla u \cdot \nabla v = (k \pi / (b - a))^2 \int u v` for every $`v \in H^1_0(a, b)`.
 
-An element of `H¹₀(a, b)` is determined by its value, so this is the element of
-`TauCeti.PDE.exists_value_ae_eq_sin_and_energyFormH1_eq`. -/
+An element of $`H^1_0(a, b)` is determined by its value, so this is the element of
+{name}`TauCeti.PDE.exists_value_ae_eq_sin_and_energyFormH1_eq`. -/
 theorem energyFormH1_eq_of_value_ae_eq_sin (hab : a < b) (k : ℕ)
     {u : W1p0 volume (intervalDomain a b) 2}
     (hu : W1p.value (u : W1p volume (intervalDomain a b) 2)
@@ -294,8 +309,8 @@ theorem energyFormH1_eq_of_value_ae_eq_sin (hab : a < b) (k : ℕ)
   rw [this, W1p0.valueL_apply, W1p0.valueL_apply]
   exact hw.2 v
 
-/-- **The `L²` norm of a sine mode.** For `k ≥ 1`, an element of `H¹(a, b)` whose value is
-`x ↦ sin (k π (x - a) / (b - a))` has `‖u‖²_{L²(a, b)} = (b - a) / 2`. -/
+/-- *The $`L^2` norm of a sine mode.* For $`k \ge 1`, an element of $`H^1(a, b)` whose value is
+$`x \mapsto \sin (k \pi (x - a) / (b - a))` has $`\|u\|^2_{L^2(a, b)} = (b - a) / 2`. -/
 theorem norm_value_sq_of_value_ae_eq_sin (hab : a < b) {k : ℕ} (hk : 0 < k)
     {u : W1p volume (intervalDomain a b) 2}
     (hu : W1p.value u =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -308,8 +323,9 @@ theorem norm_value_sq_of_value_ae_eq_sin (hab : a < b) {k : ℕ} (hk : 0 < k)
     setIntegral_intervalDomain (fun t => sineMode a b k t ^ 2), ← integral_Ioc_eq_integral_Ioo,
     ← intervalIntegral.integral_of_le hab.le, integral_sineMode_sq hk]
 
-/-- **The Dirichlet energy of a sine mode.** For `k ≥ 1`, an element of `H¹₀(a, b)` whose value
-is `x ↦ sin (k π (x - a) / (b - a))` has `∫_a^b |u'|² = (k π / (b - a))² (b - a) / 2`. -/
+/-- *The Dirichlet energy of a sine mode.* For $`k \ge 1`, an element of $`H^1_0(a, b)` whose value
+is $`x \mapsto \sin (k \pi (x - a) / (b - a))` has
+$`\int_a^b |u'|^2 = (k \pi / (b - a))^2 (b - a) / 2`. -/
 theorem energyFormH1_self_eq_of_value_ae_eq_sin (hab : a < b) {k : ℕ} (hk : 0 < k)
     {u : W1p0 volume (intervalDomain a b) 2}
     (hu : W1p.value (u : W1p volume (intervalDomain a b) 2)
@@ -321,8 +337,8 @@ theorem energyFormH1_self_eq_of_value_ae_eq_sin (hab : a < b) {k : ℕ} (hk : 0 
   rw [energyFormH1_eq_of_value_ae_eq_sin hab k hu u, real_inner_self_eq_norm_sq,
     W1p0.valueL_apply, norm_value_sq_of_value_ae_eq_sin hab hk hu]
 
-/-- Distinct sine modes of `(a, b)` have distinct Dirichlet eigenvalues:
-`(j π / (b - a))² ≠ (k π / (b - a))²` for `j ≠ k`. -/
+/-- Distinct sine modes of $`(a, b)` have distinct Dirichlet eigenvalues:
+$`(j \pi / (b - a))^2 \ne (k \pi / (b - a))^2` for $`j \ne k`. -/
 theorem sq_natCast_mul_pi_div_ne (hab : a < b) {j k : ℕ} (h : j ≠ k) :
     (j * π / (b - a)) ^ 2 ≠ (k * π / (b - a)) ^ 2 := by
   have hba : 0 < b - a := sub_pos.2 hab
@@ -330,8 +346,8 @@ theorem sq_natCast_mul_pi_div_ne (hab : a < b) {j k : ℕ} (h : j ≠ k) :
     div_left_inj₀ hba.ne', mul_left_inj' Real.pi_ne_zero, Nat.cast_inj]
   exact h
 
-/-- The Dirichlet eigenvalues `(k π / (b - a))²`, `k ≥ 1`, of `-Δ` on `(a, b)` are unbounded:
-some of them exceed any given `C`. -/
+/-- The Dirichlet eigenvalues $`(k \pi / (b - a))^2`, $`k \ge 1`, of $`-\Delta` on $`(a, b)` are
+unbounded: some of them exceed any given {lean}`C`. -/
 theorem exists_lt_sq_natCast_mul_pi_div (hab : a ≠ b) (C : ℝ) :
     ∃ k : ℕ, 0 < k ∧ C < (k * π / (b - a)) ^ 2 := by
   have hq : 0 < π ^ 2 / (b - a) ^ 2 := by
@@ -349,9 +365,10 @@ theorem exists_lt_sq_natCast_mul_pi_div (hab : a ≠ b) (C : ℝ) :
   have hkk : (k : ℝ) ≤ k ^ 2 := by nlinarith
   nlinarith [mul_le_mul_of_nonneg_left hkk hq.le]
 
-/-- **The Dirichlet eigenvalues of `-Δ` on `(a, b)` are unbounded.** For every `C` there is a
-weak Dirichlet eigenfunction `s ∈ H¹₀(a, b)` of `-Δ`, `s ≠ 0` in `L²(a, b)`, whose eigenvalue
-`κ` exceeds `C`: a sine mode `x ↦ sin (k π (x - a) / (b - a))` with `(k π / (b - a))² > C`. -/
+/-- *The Dirichlet eigenvalues of $`-\Delta` on $`(a, b)` are unbounded.* For every {lean}`C` there
+is a weak Dirichlet eigenfunction $`s \in H^1_0(a, b)` of $`-\Delta`, $`s \ne 0` in $`L^2(a, b)`,
+whose eigenvalue $`\kappa` exceeds {lean}`C`: a sine mode
+$`x \mapsto \sin (k \pi (x - a) / (b - a))` with $`(k \pi / (b - a))^2 > C`. -/
 theorem exists_lt_and_energyFormH1_eq_intervalDomain (hab : a < b) (C : ℝ) :
     ∃ κ : ℝ, ∃ s : W1p0 volume (intervalDomain a b) 2, C < κ ∧ 0 < ‖W1p0.valueL s‖ ∧
       ∀ v : W1p0 volume (intervalDomain a b) 2,
@@ -368,8 +385,8 @@ theorem exists_lt_and_energyFormH1_eq_intervalDomain (hab : a < b) (C : ℝ) :
   rw [← h] at hnorm
   linarith
 
-/-- A class whose value is `x ↦ F (x 0)`, for a continuous `F` that does not vanish at some point
-of `[a, b]`, has nonzero value. -/
+/-- A class whose value is $`x \mapsto F (x 0)`, for a continuous {lean}`F` that does not vanish at
+some point of $`[a, b]`, has nonzero value. -/
 private theorem value_ne_zero_of_value_ae_eq (hab : a < b) {F : ℝ → ℝ} (hF : Continuous F)
     {t : ℝ} (ht : t ∈ Icc a b) (hFt : F t ≠ 0) {u : W1p volume (intervalDomain a b) 2}
     (hu : W1p.value u =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -389,8 +406,8 @@ private theorem value_ne_zero_of_value_ae_eq (hab : a < b) {F : ℝ → ℝ} (hF
     simpa [lineEquiv_apply_zero] using this
   exact hFt (hIoo.closure hF continuous_const (by rwa [closure_Ioo hab.ne]))
 
-/-- A class whose value is the cosine mode `x ↦ cos (k π (x - a) / (b - a))` has nonzero value:
-the mode is `1` at `a`. -/
+/-- A class whose value is the cosine mode $`x \mapsto \cos (k \pi (x - a) / (b - a))` has nonzero
+value: the mode is $`1` at {lean}`a`. -/
 theorem value_ne_zero_of_value_ae_eq_cos_intervalDomain (hab : a < b) {k : ℕ}
     {u : W1p volume (intervalDomain a b) 2}
     (hu : W1p.value u =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -399,8 +416,9 @@ theorem value_ne_zero_of_value_ae_eq_cos_intervalDomain (hab : a < b) {k : ℕ}
   value_ne_zero_of_value_ae_eq hab (F := fun t => Real.cos (k * π * (t - a) / (b - a)))
     (by fun_prop) (left_mem_Icc.2 hab.le) (by simp) hu
 
-/-- A class whose value is the quarter-wave sine mode `x ↦ sin ((2k + 1) π (x - a) / (2 (b - a)))`
-has nonzero value: the mode is `sin (k π + π / 2) = ± 1` at `b`. -/
+/-- A class whose value is the quarter-wave sine mode
+$`x \mapsto \sin ((2k + 1) \pi (x - a) / (2 (b - a)))` has nonzero value: the mode is
+$`\sin(k(\pi) + \pi / 2) = \pm 1` at {lean}`b`. -/
 theorem value_ne_zero_of_value_ae_eq_sin_two_mul_add_one_intervalDomain (hab : a < b) {k : ℕ}
     {u : W1p volume (intervalDomain a b) 2}
     (hu : W1p.value u =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -413,8 +431,8 @@ theorem value_ne_zero_of_value_ae_eq_sin_two_mul_add_one_intervalDomain (hab : a
     field_simp [(sub_pos.2 hab).ne'], Real.sin_add_pi_div_two, Real.cos_nat_mul_pi]
   exact pow_ne_zero _ (by norm_num)
 
-/-- `(k π / (b - a))²` is a Dirichlet eigenvalue of `-Δ` on `(a, b)` for every `k ≥ 1`, with
-eigenfunction `x ↦ sin (k π (x - a) / (b - a))`. -/
+/-- $`(k \pi / (b - a))^2` is a Dirichlet eigenvalue of $`-\Delta` on $`(a, b)` for every
+$`k \ge 1`, with eigenfunction $`x \mapsto \sin (k \pi (x - a) / (b - a))`. -/
 theorem isDirichletEigenvalue_laplacian_intervalDomain (hab : a < b) {k : ℕ} (hk : 0 < k) :
     IsDirichletEigenvalue volume (intervalDomain a b) (fun _ => 1) 0 0
       ((k * π / (b - a)) ^ 2) := by
@@ -436,8 +454,8 @@ theorem isDirichletEigenvalue_laplacian_intervalDomain (hab : a < b) {k : ℕ} (
       Real.sin_pi_div_two]
     exact one_ne_zero
 
-/-- An element of `L²(a, b)` whose integrals against every `F i (x 0)` vanish is zero, when the
-functions `F i` form a complete system among the integrable functions on `(a, b)`. -/
+/-- An element of $`L^2(a, b)` whose integrals against every $`F(i, x(0))` vanish is zero, when the
+functions $`F(i)` form a complete system among the integrable functions on $`(a, b)`. -/
 private theorem eq_zero_of_forall_setIntegral_mul_eq_zero_of_complete {ι : Type*} (F : ι → ℝ → ℝ)
     (hF : ∀ g : ℝ → ℝ, IntegrableOn g (Ioo a b) → (∀ i, ∫ t in Ioo a b, g t * F i t = 0) →
       g =ᵐ[volume.restrict (Ioo a b)] 0)
@@ -457,8 +475,8 @@ private theorem eq_zero_of_forall_setIntegral_mul_eq_zero_of_complete {ι : Type
   rw [h2]
   simpa using h1
 
-/-- The sine modes are complete in `L²(a, b)`: an element of `L²(a, b)` orthogonal to every
-`x ↦ sin (k π (x - a) / (b - a))`, `k ≥ 1`, is zero. -/
+/-- The sine modes are complete in $`L^2(a, b)`: an element of $`L^2(a, b)` orthogonal to every
+$`x \mapsto \sin (k \pi (x - a) / (b - a))`, $`k \ge 1`, is zero. -/
 theorem eq_zero_of_forall_setIntegral_mul_sin_eq_zero
     (f : Lp ℝ 2 (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))))
     (h : ∀ k : ℕ, 0 < k → ∫ x in intervalDomain a b,
@@ -469,8 +487,9 @@ theorem eq_zero_of_forall_setIntegral_mul_sin_eq_zero
     (fun _ hg hgF => ae_eq_zero_of_forall_setIntegral_mul_sin_eq_zero hg fun k hk => hgF ⟨k, hk⟩)
     f fun k => h k k.property
 
-/-- Integrating `F ∈ L²(a, b)` against the sine mode `x ↦ sin (j π (x - a) / (b - a))` is the `L²`
-pairing of `F` with any element of `H¹(a, b)` whose value is that sine mode. -/
+/-- Integrating $`F \in L^2(a, b)` against the sine mode $`x \mapsto \sin (j \pi (x - a) / (b - a))`
+is the $`L^2` pairing of {lean}`F` with any element of $`H^1(a, b)` whose value is that sine mode.
+-/
 theorem setIntegral_mul_sin_eq_inner
     (F : Lp ℝ 2 (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))))
     {s : W1p volume (intervalDomain a b) 2} {j : ℕ}
@@ -483,10 +502,10 @@ theorem setIntegral_mul_sin_eq_inner
   filter_upwards [hs] with x hx
   rw [hx, real_inner_eq_re_inner, RCLike.inner_apply, conj_trivial, RCLike.re_to_real, mul_comm]
 
-/-- **The Dirichlet spectrum of `-Δ` on an interval.** The Dirichlet eigenvalues of `-Δ` on
-`(a, b)` are exactly the numbers `(k π / (b - a))²` with `k ≥ 1`: the homogeneous Dirichlet
-problem `-Δu = κ u` in `(a, b)`, `u = 0` at `a` and `b`, has a nonzero weak solution in
-`H¹₀(a, b)` exactly for these `κ`. -/
+/-- *The Dirichlet spectrum of $`-\Delta` on an interval.* The Dirichlet eigenvalues of $`-\Delta`
+on $`(a, b)` are exactly the numbers $`(k \pi / (b - a))^2` with $`k \ge 1`: the homogeneous
+Dirichlet problem $`-\Delta u = \kappa u` in $`(a, b)`, $`u = 0` at {lean}`a` and {lean}`b`, has a
+nonzero weak solution in $`H^1_0(a, b)` exactly for these $`\kappa`. -/
 theorem isDirichletEigenvalue_laplacian_intervalDomain_iff (hab : a < b) {kappa : ℝ} :
     IsDirichletEigenvalue volume (intervalDomain a b) (fun _ => 1) 0 0 kappa ↔
       ∃ k : ℕ, 0 < k ∧ kappa = (k * π / (b - a)) ^ 2 := by
@@ -509,8 +528,8 @@ theorem isDirichletEigenvalue_laplacian_intervalDomain_iff (hab : a < b) {kappa 
   filter_upwards [hs] with x hx
   rw [hx]
 
-/-- The first Dirichlet eigenvalue of `-Δ` on `(a, b)` is `(π / (b - a))²`, the least element of
-the Dirichlet spectrum. -/
+/-- The first Dirichlet eigenvalue of $`-\Delta` on $`(a, b)` is $`(\pi / (b - a))^2`, the least
+element of the Dirichlet spectrum. -/
 theorem isLeast_isDirichletEigenvalue_laplacian_intervalDomain (hab : a < b) :
     IsLeast {kappa | IsDirichletEigenvalue volume (intervalDomain a b) (fun _ => 1) 0 0 kappa}
       ((π / (b - a)) ^ 2) := by
@@ -520,7 +539,7 @@ theorem isLeast_isDirichletEigenvalue_laplacian_intervalDomain (hab : a < b) :
   gcongr
   exact le_mul_of_one_le_left Real.pi_pos.le (Nat.one_le_cast.2 hk)
 
-/-- The interval domain `(a, b)` is nonempty exactly when `a < b`. -/
+/-- The interval domain $`(a, b)` is nonempty exactly when $`a < b`. -/
 theorem nonempty_intervalDomain_iff :
     (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))).Nonempty ↔ a < b := by
   refine ⟨fun ⟨x, hx⟩ => (mem_intervalDomain.1 hx).1.trans (mem_intervalDomain.1 hx).2,
@@ -529,8 +548,8 @@ theorem nonempty_intervalDomain_iff :
     LinearIsometryEquiv.symm_apply_apply]
   constructor <;> linarith
 
-/-- **The first Dirichlet eigenvalue of `-Δ` on an interval** `(a, b)` is `(π / (b - a))²`, for
-any choice of the boundedness and coercivity data defining it. -/
+/-- *The first Dirichlet eigenvalue of $`-\Delta` on an interval* $`(a, b)` is $`(\pi / (b - a))^2`,
+for any choice of the boundedness and coercivity data defining it. -/
 theorem firstDirichletEigenvalue_laplacian_intervalDomain (hab : a < b)
     (hcoeff : MemLp (fun x ↦ energyIntegrand ((fun _ => (1 : Matrix (Fin 1) (Fin 1) ℝ)) x)
         ((0 : EuclideanSpace ℝ (Fin 1) → EuclideanSpace ℝ (Fin 1)) x)
@@ -545,12 +564,12 @@ theorem firstDirichletEigenvalue_laplacian_intervalDomain (hab : a < b)
       (isDirichletEigenvalue_first hcoeff hcoercive isBounded_intervalDomain
         (fun _ _ => energyFormH1_one_zero_zero_comm _ _) (nonempty_intervalDomain_iff.2 hab)))
 
-/-- **The sharp Poincaré inequality on an interval.** For every `u ∈ H¹₀(a, b)`,
+/-- *The sharp Poincaré inequality on an interval.* For every $`u \in H^1_0(a, b)`,
 
-`(π / (b - a))² ∫_a^b u² ≤ ∫_a^b |u'|²`,
+$`(\pi / (b - a))^2 \int_a^b u^2 \le \int_a^b |u'|^2`,
 
-and `(π / (b - a))²` is the largest constant for which this holds: it is the first Dirichlet
-eigenvalue (`TauCeti.PDE.firstDirichletEigenvalue_laplacian_intervalDomain`). -/
+and $`(\pi / (b - a))^2` is the largest constant for which this holds: it is the first Dirichlet
+eigenvalue ({name}`TauCeti.PDE.firstDirichletEigenvalue_laplacian_intervalDomain`). -/
 theorem isGreatest_mul_norm_value_sq_le_energyFormH1_intervalDomain (hab : a < b) :
     IsGreatest {C : ℝ | ∀ u : W1p0 volume (intervalDomain a b) 2,
         C * ‖W1p.value (u : W1p volume (intervalDomain a b) 2)‖ ^ 2 ≤
@@ -566,8 +585,10 @@ theorem isGreatest_mul_norm_value_sq_le_energyFormH1_intervalDomain (hab : a < b
 
 /-! ### The weak Neumann and mixed eigenvalues
 
-The test space is `H¹_Γ(a, b)`, with `Γ = ∅` for the Neumann problem and `Γ = {a}` for the mixed
-problem with a Dirichlet condition at `a` and a Neumann condition at `b`. -/
+The test space is $`H^1_{\Gamma}(a, b)`, with $`\Gamma = \emptyset` for the Neumann problem and
+$`\Gamma = \{a\}` for the mixed problem with a Dirichlet condition at $`a` and a Neumann condition
+at $`b`.
+-/
 
 section Mixed
 
@@ -575,8 +596,8 @@ open scoped Distributions Gradient ContDiff ENNReal
 
 attribute [local instance] W1pVanishingOn.instNormedAddCommGroup
 
-/-- The cosine modes are complete in `L²(a, b)`: an element of `L²(a, b)` orthogonal to every
-`x ↦ cos (k π (x - a) / (b - a))`, `k ≥ 0`, is zero. -/
+/-- The cosine modes are complete in $`L^2(a, b)`: an element of $`L^2(a, b)` orthogonal to every
+$`x \mapsto \cos (k \pi (x - a) / (b - a))`, $`k \ge 0`, is zero. -/
 theorem eq_zero_of_forall_setIntegral_mul_cos_eq_zero
     (f : Lp ℝ 2 (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))))
     (h : ∀ k : ℕ, ∫ x in intervalDomain a b,
@@ -586,8 +607,8 @@ theorem eq_zero_of_forall_setIntegral_mul_cos_eq_zero
     (fun (k : ℕ) t => Real.cos (k * π * (t - a) / (b - a)))
     (fun _ hg hgF => ae_eq_zero_of_forall_setIntegral_mul_cos_eq_zero hg hgF) f h
 
-/-- The quarter-wave sine modes are complete in `L²(a, b)`: an element of `L²(a, b)` orthogonal
-to every `x ↦ sin ((2k + 1) π (x - a) / (2 (b - a)))`, `k ≥ 0`, is zero. -/
+/-- The quarter-wave sine modes are complete in $`L^2(a, b)`: an element of $`L^2(a, b)` orthogonal
+to every $`x \mapsto \sin ((2k + 1) \pi (x - a) / (2 (b - a)))`, $`k \ge 0`, is zero. -/
 theorem eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero
     (f : Lp ℝ 2 (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))))
     (h : ∀ k : ℕ, ∫ x in intervalDomain a b,
@@ -597,9 +618,11 @@ theorem eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero
     (fun (k : ℕ) t => Real.sin ((2 * k + 1) * π * (t - a) / (2 * (b - a))))
     (fun _ hg hgF => ae_eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero hg hgF) f h
 
-/-- **Integration by parts against a mode.** Let `g` satisfy `g'' = -κ g` on the line and let
-`u ∈ H¹(a, b)` have value `x ↦ g (x 0)`. For a test function `φ` on the line, restricted to
-`(a, b)`, `∫ ∇u · ∇φ = g'(b) φ(b) - g'(a) φ(a) + κ ∫ u φ`. -/
+/-- *Integration by parts against a mode.* Let {lean}`g` satisfy $`g'' = -\kappa g` on the line and
+let $`u \in H^1(a, b)` have value $`x \mapsto g (x 0)`. For a test function {lean}`φ` on the line,
+restricted to $`(a, b)`,
+$`\int \nabla u \cdot \nabla \varphi = g'(b) \varphi(b) - g'(a) \varphi(a) + \kappa \int u \varphi`.
+-/
 private theorem inner_gradient_restrictL_ofTestFunctionₗ_eq (hab : a ≤ b) {g g' : ℝ → ℝ}
     {kappa : ℝ} (hg : ∀ t, HasDerivAt g (g' t) t) (hg' : ∀ t, HasDerivAt g' (-kappa * g t) t)
     {u : W1p volume (intervalDomain a b) 2}
@@ -652,9 +675,10 @@ private theorem inner_gradient_restrictL_ofTestFunctionₗ_eq (hab : a ≤ b) {g
   rw [intervalIntegral.integral_const_mul]
   ring
 
-/-- A mode `g` with `g'' = -κ g` on the line, read on `(a, b)`, is a weak eigenfunction tested
-against all of `W^{1,2}_Γ(a, b)`, as soon as the boundary term `g'(b) φ(b) - g'(a) φ(a)` vanishes
-for every generator `φ` of `W^{1,2}_Γ(a, b)`. -/
+/-- A mode {lean}`g` with $`g'' = -\kappa g` on the line, read on $`(a, b)`, is a weak eigenfunction
+tested against all of $`W^{1,2}_{\Gamma}(a, b)`, as soon as the boundary term
+$`g'(b) \varphi(b) - g'(a) \varphi(a)` vanishes for every generator $`\varphi` of
+$`W^{1,2}_{\Gamma}(a, b)`. -/
 private theorem inner_gradient_eq_of_mem_w1pVanishingOnSubmodule (hab : a ≤ b) {g g' : ℝ → ℝ}
     {kappa : ℝ} (hg : ∀ t, HasDerivAt g (g' t) t) (hg' : ∀ t, HasDerivAt g' (-kappa * g t) t)
     {u : W1p volume (intervalDomain a b) 2}
@@ -669,11 +693,13 @@ private theorem inner_gradient_eq_of_mem_w1pVanishingOnSubmodule (hab : a ≤ b)
   refine inner_gradient_eq_mul_inner_value_of_mem_w1pVanishingOnSubmodule (fun φ hφ => ?_) hv
   rw [inner_gradient_restrictL_ofTestFunctionₗ_eq hab hg hg' hu φ, hbd φ hφ, sub_self, zero_add]
 
-/-- **The cosine modes are weak Neumann eigenfunctions of `-Δ` on an interval.** For every
-`k : ℕ`, the function `x ↦ cos (k π (x - a) / (b - a))` is the value of some `u ∈ H¹_∅(a, b)`,
-the closure in `H¹(a, b)` of the restrictions of test functions on the line, with
+/-- *The cosine modes are weak Neumann eigenfunctions of $`-\Delta` on an interval.* For every
+$`k : \mathbb{N}`, the function $`x \mapsto \cos (k \pi (x - a) / (b - a))` is the value of some
+$`u \in H^1_{\emptyset}(a, b)`, the closure in $`H^1(a, b)` of the restrictions of test functions on
+the line, with
 
-`∫ ∇u · ∇v = (k π / (b - a))² ∫ u v` for every `v ∈ H¹_∅(a, b)`. -/
+$`\int \nabla u \cdot \nabla v = (k \pi / (b - a))^2 \int u v` for every
+$`v \in H^1_{\emptyset}(a, b)`. -/
 theorem exists_value_ae_eq_cos_and_inner_gradient_eq (hab : a < b) (k : ℕ) :
     ∃ u : W1pVanishingOn volume (intervalDomain a b) 2 ∅,
       W1p.value (u : W1p volume (intervalDomain a b) 2)
@@ -717,15 +743,16 @@ theorem exists_value_ae_eq_cos_and_inner_gradient_eq (hab : a < b) (k : ℕ) :
     Real.sin_nat_mul_pi]
   simp
 
-/-- **The quarter-wave sine modes are weak mixed eigenfunctions of `-Δ` on an interval**, with a
-Dirichlet condition at `a` and a Neumann condition at `b`. For every `k : ℕ`, the function
-`x ↦ sin ((2k + 1) π (x - a) / (2 (b - a)))` is the value of some `u ∈ H¹_Γ(a, b)`,
-`Γ = {a}`, with
+/-- *The quarter-wave sine modes are weak mixed eigenfunctions of $`-\Delta` on an interval*, with a
+Dirichlet condition at {lean}`a` and a Neumann condition at {lean}`b`. For every $`k : \mathbb{N}`,
+the function $`x \mapsto \sin ((2k + 1) \pi (x - a) / (2 (b - a)))` is the value of some
+$`u \in H^1_{\Gamma}(a, b)`, $`\Gamma = \{a\}`, with
 
-`∫ ∇u · ∇v = ((2k + 1) π / (2 (b - a)))² ∫ u v` for every `v ∈ H¹_Γ(a, b)`.
+$`\int \nabla u \cdot \nabla v = ((2k + 1) \pi / (2 (b - a)))^2 \int u v` for every
+$`v \in H^1_{\Gamma}(a, b)`.
 
-The mode is the restriction of the `(2k + 1)`-th Dirichlet mode of the doubled interval
-`(a, 2b - a)`, symmetric about `b`. -/
+The mode is the restriction of the $`(2k + 1)`-th Dirichlet mode of the doubled interval
+$`(a, 2b - a)`, symmetric about {lean}`b`. -/
 theorem exists_value_ae_eq_sin_two_mul_add_one_and_inner_gradient_eq (hab : a < b) (k : ℕ) :
     ∃ u : W1pVanishingOn volume (intervalDomain a b) 2 {x | x 0 = a},
       W1p.value (u : W1p volume (intervalDomain a b) 2)
@@ -770,16 +797,17 @@ theorem exists_value_ae_eq_sin_two_mul_add_one_and_inner_gradient_eq (hab : a < 
     Real.cos_add_pi_div_two, Real.sin_nat_mul_pi]
   simp
 
-/-- **The weak Neumann eigenvalues of `-Δ` on an interval.** On `(a, b)` they are exactly the
-numbers `(k π / (b - a))²` with `k ≥ 0`: the problem
-`∫ ∇u · ∇v = κ ∫ u v` for every `v ∈ H¹_∅(a, b)` has a nonzero solution `u ∈ H¹_∅(a, b)`,
-imposing `u'(a) = u'(b) = 0` weakly, exactly for these `κ`. Here `H¹_∅(a, b)` is the space of the
-mixed problem with no Dirichlet part, as in the spectrum of the mixed Laplacian
-(`TauCeti.PDE.spectrum_mixedOperator_laplacian`): the closure in `H¹(a, b)` of the restrictions of
-test functions on the line. It is all of `H¹(a, b)`
-(`TauCeti.PDE.w1pVanishingOnSubmodule_empty_intervalDomain_eq_top`), so these are also the weak
-Neumann eigenvalues tested on `H¹(a, b)`. These numbers are the spectrum of the Neumann Laplacian
-(`TauCeti.PDE.spectrum_mixedOperator_laplacian_empty_intervalDomain`). -/
+/-- *The weak Neumann eigenvalues of $`-\Delta` on an interval.* On $`(a, b)` they are exactly the
+numbers $`(k \pi / (b - a))^2` with $`k \ge 0`: the problem
+$`\int \nabla u \cdot \nabla v = \kappa \int u v` for every $`v \in H^1_{\emptyset}(a, b)` has a
+nonzero solution $`u \in H^1_{\emptyset}(a, b)`, imposing $`u'(a) = u'(b) = 0` weakly, exactly for
+these $`\kappa`. Here $`H^1_{\emptyset}(a, b)` is the space of the mixed problem with no Dirichlet
+part, as in the spectrum of the mixed Laplacian
+({name}`TauCeti.PDE.spectrum_mixedOperator_laplacian`): the closure in $`H^1(a, b)` of the
+restrictions of test functions on the line. It is all of $`H^1(a, b)`
+({name}`TauCeti.PDE.w1pVanishingOnSubmodule_empty_intervalDomain_eq_top`), so these are also the
+weak Neumann eigenvalues tested on $`H^1(a, b)`. These numbers are the spectrum of the Neumann
+Laplacian ({forward}`TauCeti.PDE.spectrum_mixedOperator_laplacian_empty_intervalDomain`). -/
 theorem exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_empty (hab : a < b)
     {kappa : ℝ} :
     (∃ u : W1pVanishingOn volume (intervalDomain a b) 2 ∅, u ≠ 0 ∧
@@ -795,11 +823,12 @@ theorem exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_empty (hab : 
     (fun k => value_ne_zero_of_value_ae_eq_cos_intervalDomain hab (hwv k)) hw
     eq_zero_of_forall_setIntegral_mul_cos_eq_zero
 
-/-- **The weak mixed eigenvalues of `-Δ` on an interval with one Dirichlet endpoint.** With the
-Dirichlet part `Γ = {a}`, the weak mixed eigenvalues of `-Δ` on `(a, b)` are exactly the numbers
-`((2k + 1) π / (2 (b - a)))²` with `k ≥ 0`: the problem `∫ ∇u · ∇v = κ ∫ u v` for every
-`v ∈ H¹_Γ(a, b)` has a nonzero solution `u ∈ H¹_Γ(a, b)`, imposing `u(a) = 0` and `u'(b) = 0`,
-exactly for these `κ`. -/
+/-- *The weak mixed eigenvalues of $`-\Delta` on an interval with one Dirichlet endpoint.* With the
+Dirichlet part $`\Gamma = \{a\}`, the weak mixed eigenvalues of $`-\Delta` on $`(a, b)` are exactly
+the numbers $`((2k + 1) \pi / (2 (b - a)))^2` with $`k \ge 0`: the problem
+$`\int \nabla u \cdot \nabla v = \kappa \int u v` for every $`v \in H^1_{\Gamma}(a, b)` has a
+nonzero solution $`u \in H^1_{\Gamma}(a, b)`, imposing $`u(a) = 0` and $`u'(b) = 0`, exactly for
+these $`\kappa`. -/
 theorem exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_left (hab : a < b)
     {kappa : ℝ} :
     (∃ u : W1pVanishingOn volume (intervalDomain a b) 2 {x | x 0 = a}, u ≠ 0 ∧
@@ -816,9 +845,9 @@ theorem exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_left (hab : a
     (fun k => value_ne_zero_of_value_ae_eq_sin_two_mul_add_one_intervalDomain hab (hwv k)) hw
     eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero
 
-/-- The least weak mixed eigenvalue of `-Δ` on `(a, b)` with the Dirichlet part `{a}` is
-`(π / (2 (b - a)))²`. It lies strictly between the least Neumann eigenvalue `0` and the least
-Dirichlet eigenvalue `(π / (b - a))²`. -/
+/-- The least weak mixed eigenvalue of $`-\Delta` on $`(a, b)` with the Dirichlet part $`\{a\}` is
+$`(\pi / (2 (b - a)))^2`. It lies strictly between the least Neumann eigenvalue $`0` and the least
+Dirichlet eigenvalue $`(\pi / (b - a))^2`. -/
 theorem isLeast_exists_ne_zero_forall_inner_gradient_eq_intervalDomain_left (hab : a < b) :
     IsLeast {kappa | ∃ u : W1pVanishingOn volume (intervalDomain a b) 2 {x | x 0 = a}, u ≠ 0 ∧
       ∀ v : W1pVanishingOn volume (intervalDomain a b) 2 {x | x 0 = a},
@@ -833,9 +862,9 @@ theorem isLeast_exists_ne_zero_forall_inner_gradient_eq_intervalDomain_left (hab
   gcongr
   nlinarith [Real.pi_pos, (Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
 
-/-- **Rellich compactness on an interval.** For `1 ≤ p ≤ ∞`, the value map
-`W^{1,p}(a, b) → Lᵖ(a, b)` is a compact operator, since the interval is a ball of the line
-(`TauCeti.PDE.coe_intervalDomain_eq_ball`). -/
+/-- *Rellich compactness on an interval.* For $`1 \le p \le \infty`, the value map
+$`W^{1,p}(a, b) \to L^p(a, b)` is a compact operator, since the interval is a ball of the line
+({name}`TauCeti.PDE.coe_intervalDomain_eq_ball`). -/
 theorem isCompactOperator_value_intervalDomain {p : ℝ≥0∞} [Fact (1 ≤ p)] :
     IsCompactOperator (W1p.value (mu := volume) (Omega := intervalDomain a b) (p := p)) := by
   have h : intervalDomain a b =
@@ -844,10 +873,10 @@ theorem isCompactOperator_value_intervalDomain {p : ℝ≥0∞} [Fact (1 ≤ p)]
   rw [h]
   exact W1p.isCompactOperator_value_ball _ _
 
-/-- **The spectrum of the Neumann Laplacian on an interval.** The mixed Laplacian `-Δ_∅` on
-`(a, b)`, the self-adjoint realization of `-d²/dx²` with the Neumann condition `u' = 0` at both
-ends, has spectrum `{(k π / (b - a))² | k ≥ 0}`. Each cosine mode is an eigenfunction
-(`TauCeti.PDE.exists_value_ae_eq_cos_and_inner_gradient_eq`). -/
+/-- *The spectrum of the Neumann Laplacian on an interval.* The mixed Laplacian
+$`-\Delta_{\emptyset}` on $`(a, b)`, the self-adjoint realization of $`-d^2/dx^2` with the Neumann
+condition $`u' = 0` at both ends, has spectrum $`\{(k \pi / (b - a))^2 \mid k \ge 0\}`. Each cosine
+mode is an eigenfunction ({name}`TauCeti.PDE.exists_value_ae_eq_cos_and_inner_gradient_eq`). -/
 theorem spectrum_mixedOperator_laplacian_empty_intervalDomain (hab : a < b) :
     (mixedOperator (memLp_energyIntegrand_const_zero_zero (mu := volume)
       (Omega := intervalDomain a b) (1 : Matrix (Fin 1) (Fin 1) ℝ)) ∅).spectrum =
@@ -857,13 +886,15 @@ theorem spectrum_mixedOperator_laplacian_empty_intervalDomain (hab : a < b) :
   ext kappa
   exact exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_empty hab
 
-/-- **The eigenvalues of the Neumann resolvent on an interval.** The solution operator
-`(-Δ_∅ + 1)⁻¹` of the Neumann problem `-u'' + u = f` on `(a, b)`, `u'(a) = u'(b) = 0`, has
-eigenvalue `μ` exactly when `μ = (1 + (k π / (b - a))²)⁻¹` for some `k ≥ 0`: the reciprocals of
-the eigenvalues `1 + (k π / (b - a))²` of the shifted form. The largest, `1` at `k = 0`, has the
-kernel of `-Δ_∅` as eigenspace (`TauCeti.PDE.eigenspace_mixedSolutionOperator_laplacian_one`),
-which on the connected interval consists of the constants
-(`TauCeti.PDE.mem_eigenspace_mixedSolutionOperator_laplacian_empty_one_iff`). -/
+/-- *The eigenvalues of the Neumann resolvent on an interval.* The solution operator
+$`(-\Delta_{\emptyset} + 1)^{-1}` of the Neumann problem $`-u'' + u = f` on $`(a, b)`,
+$`u'(a) = u'(b) = 0`, has eigenvalue {lean}`μ` exactly when $`\mu = (1 + (k \pi / (b - a))^2)^{-1}`
+for some $`k \ge 0`: the reciprocals of the eigenvalues $`1 + (k \pi / (b - a))^2` of the shifted
+form. The largest, $`1` at $`k = 0`, has the kernel of $`-\Delta_{\emptyset}` as eigenspace
+({name}`TauCeti.PDE.eigenspace_mixedSolutionOperator_laplacian_one`), which on the connected
+interval consists of the constants
+({name (scope := "TauCeti.Analysis.PDE.Neumann.Multiplicity")}`TauCeti.PDE.mem_eigenspace_mixedSolutionOperator_laplacian_empty_one_iff`).
+-/
 theorem hasEigenvalue_mixedSolutionOperator_laplacian_empty_intervalDomain_iff (hab : a < b)
     (hB : IsCoercive (mixedForm (memLp_energyIntegrand_const_zero_zero (mu := volume)
       (Omega := intervalDomain a b) (1 : Matrix (Fin 1) (Fin 1) ℝ)) ∅ 1)) {μ : ℝ} :
@@ -884,8 +915,8 @@ theorem hasEigenvalue_mixedSolutionOperator_laplacian_empty_intervalDomain_iff (
 
 /-! ### The second Neumann eigenvalue -/
 
-/-- The weak Neumann eigenvalues of `-Δ` on `(a, b)` tested on `H¹(a, b)` are those tested on
-`H¹_∅(a, b)`, the numbers `(k π / (b - a))²`, since the two spaces agree. -/
+/-- The weak Neumann eigenvalues of $`-\Delta` on $`(a, b)` tested on $`H^1(a, b)` are those tested
+on $`H^1_{\emptyset}(a, b)`, the numbers $`(k \pi / (b - a))^2`, since the two spaces agree. -/
 private theorem exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain (hab : a < b)
     {kappa : ℝ} :
     (∃ u : W1p volume (intervalDomain a b) 2, u ≠ 0 ∧ ∀ v : W1p volume (intervalDomain a b) 2,
@@ -900,9 +931,9 @@ private theorem exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain (hab 
     exact ⟨u, fun h0 => hu (Subtype.ext h0),
       fun v => h ⟨v, mem_w1pVanishingOnSubmodule_empty_intervalDomain ENNReal.ofNat_ne_top v⟩⟩
 
-/-- **The second Neumann eigenvalue of an interval.** The least positive weak Neumann eigenvalue of
-`-Δ` on `(a, b)`, tested on `H¹(a, b)`, is `(π / (b - a))²`. Counted with multiplicity it is the
-second one, after the simple eigenvalue `0` of the constants. -/
+/-- *The second Neumann eigenvalue of an interval.* The least positive weak Neumann eigenvalue of
+$`-\Delta` on $`(a, b)`, tested on $`H^1(a, b)`, is $`(\pi / (b - a))^2`. Counted with multiplicity
+it is the second one, after the simple eigenvalue $`0` of the constants. -/
 theorem isLeast_neumannEigenvalue_pos_intervalDomain (hab : a < b) :
     IsLeast {kappa | 0 < kappa ∧ ∃ u : W1p volume (intervalDomain a b) 2, u ≠ 0 ∧
       ∀ v : W1p volume (intervalDomain a b) 2,
@@ -918,13 +949,14 @@ theorem isLeast_neumannEigenvalue_pos_intervalDomain (hab : a < b) :
   gcongr
   exact le_mul_of_one_le_left Real.pi_pos.le (Nat.one_le_cast.2 (Nat.one_le_iff_ne_zero.2 hk))
 
-/-- **The second Neumann eigenvalue of an interval is the least Rayleigh quotient of mean zero.**
-The minimum of `‖∇u‖² / ‖u‖²` over the `u ∈ H¹(a, b)` with `u ≠ 0` and `∫_a^b u = 0` is
-`(π / (b - a))²`, the least positive weak Neumann eigenvalue
-(`TauCeti.PDE.isLeast_neumannEigenvalue_pos_intervalDomain`). The lower bound is the sharp
-inequality `∫_a^b u² ≤ ((b - a) / π)² ∫_a^b u'²` for `u ∈ H¹(a, b)` of mean zero, the Neumann
-case of Wirtinger's inequality for arcs (`TauCeti.exists_mem_integral_norm_sub_sq_le`), and the
-first cosine mode attains it. -/
+/-- *The second Neumann eigenvalue of an interval is the least Rayleigh quotient of mean zero.* The
+minimum of $`\|\nabla u\|^2 / \|u\|^2` over the $`u \in H^1(a, b)` with $`u \ne 0` and
+$`\int_a^b u = 0` is $`(\pi / (b - a))^2`, the least positive weak Neumann eigenvalue
+({name}`TauCeti.PDE.isLeast_neumannEigenvalue_pos_intervalDomain`). The lower bound is the sharp
+inequality $`\int_a^b u^2 \le ((b - a) / \pi)^2 \int_a^b u'^2` for $`u \in H^1(a, b)` of mean zero,
+the Neumann case of Wirtinger's inequality for arcs
+({name (scope := "TauCeti.Analysis.Fourier.Wirtinger")}`TauCeti.exists_mem_integral_norm_sub_sq_le`),
+and the first cosine mode attains it. -/
 theorem isLeast_rayleigh_meanZero_intervalDomain (hab : a < b) :
     IsLeast {r | ∃ u : W1p volume (intervalDomain a b) 2, W1p.value u ≠ 0 ∧
         ∫ x in intervalDomain a b, W1p.value u x = 0 ∧
@@ -935,10 +967,10 @@ theorem isLeast_rayleigh_meanZero_intervalDomain (hab : a < b) :
     (nonempty_intervalDomain_iff.2 hab)
   rwa [h1.unique (isLeast_neumannEigenvalue_pos_intervalDomain hab)] at h2
 
-/-- **The eigenfunctions of the second Neumann eigenvalue of an interval are the Rayleigh
-minimizers of mean zero.** A class `u ∈ H¹(a, b)` satisfies
-`∫ ∇u · ∇v = (π / (b - a))² ∫ u v` for every `v ∈ H¹(a, b)` exactly when `∫_a^b u = 0` and
-`‖∇u‖² = (π / (b - a))² ‖u‖²`. -/
+/-- *The eigenfunctions of the second Neumann eigenvalue of an interval are the Rayleigh minimizers
+of mean zero.* A class $`u \in H^1(a, b)` satisfies
+$`\int \nabla u \cdot \nabla v = (\pi / (b - a))^2 \int u v` for every $`v \in H^1(a, b)` exactly
+when $`\int_a^b u = 0` and $`\|\nabla u\|^2 = (\pi / (b - a))^2 \|u\|^2`. -/
 theorem forall_inner_gradient_eq_iff_intervalDomain (u : W1p volume (intervalDomain a b) 2) :
     (∀ v : W1p volume (intervalDomain a b) 2,
         ⟪W1p.gradient u, W1p.gradient v⟫_ℝ =
@@ -956,9 +988,9 @@ theorem forall_inner_gradient_eq_iff_intervalDomain (u : W1p volume (intervalDom
     isCompactOperator_value_intervalDomain (isPreconnected_intervalDomain a b)
     (isLeast_neumannEigenvalue_pos_intervalDomain hab) u
 
-/-- **The second Neumann eigenvalue of an interval is attained by the first cosine mode.** Some
-`u ∈ H¹(a, b)` with value `x ↦ cos (π (x - a) / (b - a))` has mean zero and Rayleigh quotient
-`‖∇u‖² / ‖u‖² = (π / (b - a))²`. -/
+/-- *The second Neumann eigenvalue of an interval is attained by the first cosine mode.* Some
+$`u \in H^1(a, b)` with value $`x \mapsto \cos (\pi (x - a) / (b - a))` has mean zero and Rayleigh
+quotient $`\|\nabla u\|^2 / \|u\|^2 = (\pi / (b - a))^2`. -/
 theorem exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq (hab : a < b) :
     ∃ u : W1p volume (intervalDomain a b) 2,
       W1p.value u =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -981,12 +1013,12 @@ theorem exists_value_ae_eq_cos_and_setIntegral_eq_zero_and_rayleigh_eq (hab : a 
 
 end Mixed
 
-/-! ### The Neumann spectrum tested on `H¹(a, b)` -/
+/-! ### The Neumann spectrum tested on $`H^1(a, b)` -/
 
-/-- On the real interval, the Neumann mode tested against the derivative of any `v ∈ H¹(a, b)`:
-`∫ w' v' = (k π / (b - a))² ∫ w v` for `w = cos (k π (· - a) / (b - a))`. The boundary terms of
-the integration by parts vanish since `w'` vanishes at `a` and `b`; no condition on `v` is
-needed. -/
+/-- On the real interval, the Neumann mode tested against the derivative of any $`v \in H^1(a, b)`:
+$`\int w' v' = (k \pi / (b - a))^2 \int w v` for $`w = \cos (k \pi (\cdot - a) / (b - a))`. The
+boundary terms of the integration by parts vanish since $`w'` vanishes at {lean}`a` and {lean}`b`;
+no condition on {lean}`v` is needed. -/
 private theorem setIntegral_deriv_cosineMode_mul_gradient (hab : a < b) (k : ℕ)
     (v : W1p volume (⟨Ioo a b, isOpen_Ioo⟩ : Opens ℝ) 2) :
     ∫ t in Ioo a b, -(k * π / (b - a) * sineMode a b k t) * W1p.gradient v t =
@@ -1011,15 +1043,16 @@ private theorem setIntegral_deriv_cosineMode_mul_gradient (hab : a < b) (k : ℕ
   rw [ht]
   ring
 
-/-- **The cosine modes are weak Neumann eigenfunctions of `-Δ` on an interval, tested on
-`H¹(a, b)`.** For every `k : ℕ`, the function `x ↦ cos (k π (x - a) / (b - a))` is the value of
-some `u ∈ H¹(a, b)` with
+/-- *The cosine modes are weak Neumann eigenfunctions of $`-\Delta` on an interval, tested on
+$`H^1(a, b)`.* For every $`k : \mathbb{N}`, the function $`x \mapsto \cos (k \pi (x - a) / (b - a))`
+is the value of some $`u \in H^1(a, b)` with
 
-`∫ ∇u · ∇v = (k π / (b - a))² ∫ u v` for every `v ∈ H¹(a, b)`.
+$`\int \nabla u \cdot \nabla v = (k \pi / (b - a))^2 \int u v` for every $`v \in H^1(a, b)`.
 
-The test space is all of `H¹(a, b)`, with no boundary condition: this is the weak form of
-`-u'' = κ u` with the natural boundary condition `u'(a) = u'(b) = 0`. Compare
-`TauCeti.PDE.exists_value_ae_eq_cos_and_inner_gradient_eq`, tested on `H¹_∅(a, b)`. -/
+The test space is all of $`H^1(a, b)`, with no boundary condition: this is the weak form of
+$`-u'' = \kappa u` with the natural boundary condition $`u'(a) = u'(b) = 0`. Compare
+{name}`TauCeti.PDE.exists_value_ae_eq_cos_and_inner_gradient_eq`, tested on
+$`H^1_{\emptyset}(a, b)`. -/
 theorem exists_value_ae_eq_cos_and_energyFormH1_eq (hab : a < b) (k : ℕ) :
     ∃ u : W1p volume (intervalDomain a b) 2,
       W1p.value u =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -1055,19 +1088,20 @@ theorem exists_value_ae_eq_cos_and_energyFormH1_eq (hab : a < b) (k : ℕ) :
     filter_upwards [hwg] with t hg
     rw [hg, hderiv, mul_comm]
 
-/-- **The Neumann spectrum of `-Δ` on an interval, tested on `H¹(a, b)`.** The weak Neumann
-eigenvalues of `-Δ` on `(a, b)` are exactly the numbers `(k π / (b - a))²` with `k ≥ 0`: the
-problem `-u'' = κ u` in `(a, b)` with the natural boundary condition `u'(a) = u'(b) = 0`, in the
-weak form
+/-- *The Neumann spectrum of $`-\Delta` on an interval, tested on $`H^1(a, b)`.* The weak Neumann
+eigenvalues of $`-\Delta` on $`(a, b)` are exactly the numbers $`(k \pi / (b - a))^2` with
+$`k \ge 0`: the problem $`-u'' = \kappa u` in $`(a, b)` with the natural boundary condition
+$`u'(a) = u'(b) = 0`, in the weak form
 
-`∫ ∇u · ∇v = κ ∫ u v` for every `v ∈ H¹(a, b)`,
+$`\int \nabla u \cdot \nabla v = \kappa \int u v` for every $`v \in H^1(a, b)`,
 
-has a nonzero solution `u ∈ H¹(a, b)` exactly for these `κ`. Compared with the Dirichlet
-spectrum (`TauCeti.PDE.isDirichletEigenvalue_laplacian_intervalDomain_iff`), the eigenvalue `0` is
-added. Eigenfunctions for these `κ`, the cosine modes `x ↦ cos (k π (x - a) / (b - a))`, are
-supplied by `TauCeti.PDE.exists_value_ae_eq_cos_and_energyFormH1_eq`. The same numbers are the
-eigenvalues tested on `H¹_∅(a, b)`
-(`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_empty`). -/
+has a nonzero solution $`u \in H^1(a, b)` exactly for these $`\kappa`. Compared with the Dirichlet
+spectrum ({name}`TauCeti.PDE.isDirichletEigenvalue_laplacian_intervalDomain_iff`), the eigenvalue
+$`0` is added. Eigenfunctions for these $`\kappa`, the cosine modes
+$`x \mapsto \cos (k \pi (x - a) / (b - a))`, are supplied by
+{name}`TauCeti.PDE.exists_value_ae_eq_cos_and_energyFormH1_eq`. The same numbers are the eigenvalues
+tested on $`H^1_{\emptyset}(a, b)`
+({name}`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_intervalDomain_empty`). -/
 theorem exists_ne_zero_forall_energyFormH1_eq_iff_intervalDomain (hab : a < b) {kappa : ℝ} :
     (∃ u : W1p volume (intervalDomain a b) 2, u ≠ 0 ∧ ∀ v : W1p volume (intervalDomain a b) 2,
         energyFormH1 (fun _ => 1) 0 0 u v = kappa * ⟪W1p.value u, W1p.value v⟫_ℝ) ↔
@@ -1091,9 +1125,9 @@ theorem exists_ne_zero_forall_energyFormH1_eq_iff_intervalDomain (hab : a < b) {
     refine ⟨u, fun h0 => value_ne_zero_of_value_ae_eq_cos_intervalDomain hab hu
       (by rw [h0, map_zero]), hkappa ▸ heq⟩
 
-/-- The first Neumann eigenvalue of `-Δ` on `(a, b)`, tested on `H¹(a, b)`, is `0`, the least
-element of the Neumann spectrum. An eigenfunction for it, a constant, is supplied by
-`TauCeti.PDE.exists_value_ae_eq_cos_and_energyFormH1_eq` with `k = 0`. -/
+/-- The first Neumann eigenvalue of $`-\Delta` on $`(a, b)`, tested on $`H^1(a, b)`, is $`0`, the
+least element of the Neumann spectrum. An eigenfunction for it, a constant, is supplied by
+{name}`TauCeti.PDE.exists_value_ae_eq_cos_and_energyFormH1_eq` with $`k = 0`. -/
 theorem isLeast_setOf_exists_ne_zero_forall_energyFormH1_eq_intervalDomain (hab : a < b) :
     IsLeast {kappa | ∃ u : W1p volume (intervalDomain a b) 2, u ≠ 0 ∧
       ∀ v : W1p volume (intervalDomain a b) 2,
@@ -1110,11 +1144,11 @@ open scoped Real
 
 variable {a b : ℝ}
 
-/-- **The sharp Poincaré inequality on `H¹₀(a, b)` of the real line.** A class of
-`W^{1,2}_0(a, b)`, for the interval `(a, b)` of `ℝ`, satisfies
-`‖u‖_{L²(a,b)} ≤ (b - a) / π ‖u'‖_{L²(a,b)}`: the isometry `x ↦ x 0` carries it to a class of
-`H¹₀` of `TauCeti.PDE.intervalDomain a b` with the same norms, to which
-`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_energyFormH1_intervalDomain` applies. -/
+/-- *The sharp Poincaré inequality on $`H^1_0(a, b)` of the real line.* A class of
+$`W^{1,2}_0(a, b)`, for the interval $`(a, b)` of $`\mathbb{R}`, satisfies
+$`\|u\|_{L^2(a,b)} \le (b - a) / \pi \|u'\|_{L^2(a,b)}`: the isometry $`x \mapsto x 0` carries it to
+a class of $`H^1_0` of {lean}`TauCeti.PDE.intervalDomain a b` with the same norms, to which
+{name}`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_energyFormH1_intervalDomain` applies. -/
 theorem W1p.norm_value_le_div_pi_mul_norm_gradient_of_mem_w1p0Submodule (hab : a < b)
     {u : W1p volume ⟨Ioo a b, isOpen_Ioo⟩ 2}
     (hu : u ∈ w1p0Submodule volume ⟨Ioo a b, isOpen_Ioo⟩ 2) :

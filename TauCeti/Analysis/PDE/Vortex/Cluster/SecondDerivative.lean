@@ -10,64 +10,70 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.PDE.Regularity.PlanarGradientEstimate
 import TauCeti.Analysis.SpecialFunctions.Exp.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second derivatives of a split plane vortex in the unitary gauge of its clusters
 
-Let `x`, `y₁`, `y₂` be plane vortices with zero divisors `D₁ + D₂`, `D₁` and `D₂`, write
-`α_x = h α_{y₁} α_{y₂}`, and let `u` be the unitary gauge, `u h = |h|`. The file
-`TauCeti.Analysis.PDE.Vortex.Cluster.UnitaryGauge` shows that `u · x` is exponentially close in the
-separation `δ` of the clusters to the product field `mulField y₁ y₂` in `C¹`. This file proves the
-same rate for the second derivatives of the section difference and of the connection difference,
-for every rate `0 < c < 1 / 2`, provided the cluster sections have bounded derivatives of order at
-most two, `|D α_{y_i}|, |D² α_{y_i}| ≤ B`, in the gauge in which they are given. The constants
-depend only on the degrees, `c` and `B`.
+Let $`x`, $`y_1`, $`y_2` be plane vortices with zero divisors $`D_1 + D_2`, $`D_1` and $`D_2`, write
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}`, and let $`u` be the unitary gauge, $`u h = |h|`. The file
+{module}`TauCeti.Analysis.PDE.Vortex.Cluster.UnitaryGauge` shows that $`u \cdot x` is exponentially
+close in the separation $`\delta` of the clusters to the product field
+{forward_lean (ns := TauCeti.Vortex)}`mulField y₁ y₂` in $`C^1`. This file proves the same rate for
+the second derivatives of the section difference and of the connection difference, for every rate
+$`0 < c < 1 / 2`, provided the cluster sections have bounded derivatives of order at most two,
+$`|D \alpha_{y_i}|, |D^2 \alpha_{y_i}| \le B`, in the gauge in which they are given. The constants
+depend only on the degrees, $`c` and $`B`.
 
-**The ratio.** By the estimates of `UnitaryGauge`, `log |h|²` and its derivatives of order at most
-two are at most a constant times `ε = exp (-(c δ))`. Since `log |h|² ≤ 0`, the Faà di Bruno bound
-for `exp f - 1` (`ContDiffAt.norm_iteratedFDeriv_exp_sub_one_le`) gives the same rate for the
-derivatives of order at most two of `|h|² - 1 = exp (log |h|²) - 1` and of
-`|h| - 1 = exp (log |h|² / 2) - 1`.
+*The ratio.* By the estimates of {module}`TauCeti.Analysis.PDE.Vortex.Cluster.UnitaryGauge`,
+$`\log |h|^2` and its derivatives of order at most two are at most a constant times
+$`\varepsilon = \exp (-(c \delta))`. Since $`\log |h|^2 \le 0`, the Faà di Bruno bound for
+$`\exp f - 1` ({name}`ContDiffAt.norm_iteratedFDeriv_exp_sub_one_le`) gives the same rate for the
+derivatives of order at most two of $`|h|^2 - 1 = \exp (\log |h|^2) - 1` and of
+$`|h| - 1 = \exp (\log |h|^2 / 2) - 1`.
 
-**The section.** The section difference is `(|h| - 1) α_{y₁} α_{y₂}`
-(`TauCeti.Vortex.sectionValue_gaugeTransform_eq_norm_mul_sectionValue_mulField`), and the Leibniz
-rule bounds its second derivative by a constant times `ε`
-(`exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`).
+*The section.* The section difference is $`(|h| - 1) \alpha_{y_1} \alpha_{y_2}`
+({name}`TauCeti.Vortex.sectionValue_gaugeTransform_eq_norm_mul_sectionValue_mulField`), and the
+Leibniz rule bounds its second derivative by a constant times $`\varepsilon`
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp)}`exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`).
 
-**The connection.** The connection difference is `i ⋆d log |h|`
-(`TauCeti.Vortex.connectionDifferenceCLM_gaugeTransform_mulField_eq`), so its second derivative is
-controlled by the third derivative of `log |h|²`. That comes from the interior estimate for
-Poisson's equation (`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`)
-applied to the second derivatives, once the second derivative of the Laplacian
+*The connection.* The connection difference is $`i \star d \log |h|`
+({name}`TauCeti.Vortex.connectionDifferenceCLM_gaugeTransform_mulField_eq`), so its second
+derivative is controlled by the third derivative of $`\log |h|^2`. That comes from the interior
+estimate for Poisson's equation
+({name}`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) applied to the
+second derivatives, once the second derivative of the Laplacian
 
-`4 Δ log |h|² = (|h|² - 1) s₁ s₂ + (1 - s₁) (1 - s₂)`,  `s = |α|²`
+$`4 \Delta \log |h|^2 = (|h|^2 - 1) s_1 s_2 + (1 - s_1) (1 - s_2)`,  $`s = |\alpha|^2`
 
-(`TauCeti.Vortex.laplacian_log_norm_sq_eq_of_sectionValue_eq_mul`) is bounded. In the first term
-the factor `|h|² - 1` carries the rate. In the second, every term of the Leibniz expansion is a
-product of a derivative of `1 - s₁`, which decays exponentially away from the zeros of `D₁`, with a
-derivative of `1 - s₂`, which decays away from those of `D₂`, and the two zero sets are at
-distance at least `δ`
-(`exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_mul_norm_iteratedFDeriv_le_mul_exp`).
-So the third derivative of `log |h|²` is at most a constant times `ε`
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_three_log_norm_sq_le_mul_exp`), and so is the second
-derivative of the connection difference
-(`exists_norm_iteratedFDeriv_two_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp`).
+({name}`TauCeti.Vortex.laplacian_log_norm_sq_eq_of_sectionValue_eq_mul`) is bounded. In the first
+term the factor $`|h|^2 - 1` carries the rate. In the second, every term of the Leibniz expansion is
+a product of a derivative of $`1 - s_1`, which decays exponentially away from the zeros of $`D_1`,
+with a derivative of $`1 - s_2`, which decays away from those of $`D_2`, and the two zero sets are
+at distance at least $`\delta`
+({name (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_mul_norm_iteratedFDeriv_le_mul_exp)}`exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_mul_norm_iteratedFDeriv_le_mul_exp`).
+So the third derivative of $`\log |h|^2` is at most a constant times $`\varepsilon`
+({forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_three_log_norm_sq_le_mul_exp`), and so is the
+second derivative of the connection difference
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_two_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp)}`exists_norm_iteratedFDeriv_two_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp`).
 
 ## Main results
 
-* `exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`:
-  `‖D² (α_{u · x} - α_{y₁} α_{y₂})‖ ≤ K exp (-(c δ))`.
-* `exists_norm_iteratedFDeriv_three_log_norm_sq_le_mul_exp`:
-  `‖D³ log |h|²‖ ≤ K exp (-(c δ))`.
-* `exists_norm_iteratedFDeriv_two_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp`:
-  `‖D² (a - a')‖ ≤ K exp (-(c δ))` for the connection difference `a - a'` of `u · x` and the
-  product field.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp)}`exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`:
+  $`\|D^2 (\alpha_{u \cdot x} - \alpha_{y_1} \alpha_{y_2})\| \le K \exp (-(c \delta))`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_three_log_norm_sq_le_mul_exp)}`exists_norm_iteratedFDeriv_three_log_norm_sq_le_mul_exp`:
+  $`\|D^3 \log |h|^2\| \le K \exp (-(c \delta))`.
+* {forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_two_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp)}`exists_norm_iteratedFDeriv_two_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp`:
+  $`\|D^2 (a - a')\| \le K \exp (-(c \delta))` for the connection difference $`a - a'` of
+  $`u \cdot x` and the product field.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -82,14 +88,15 @@ namespace TauCeti.Vortex
 
 /-! ### Derivatives of the defects of the clusters -/
 
-/-- The section of a smooth field is `C²`. -/
+/-- The section of a smooth field is $`C^2`. -/
 private theorem contDiff_two_sectionValue {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : ContDiff ℝ ∞ y) :
     ContDiff ℝ 2 (sectionValue y) :=
   contDiff_sectionValue (contDiff_euclidean.1 (hy.of_le (by simp)) 2)
     (contDiff_euclidean.1 (hy.of_le (by simp)) 3)
 
-/-- If the section of a smooth vortex with `|α| → 1` at infinity has derivatives of order one and
-two at most `B`, then its derivatives of order at most two are at most `max B 1`. -/
+/-- If the section of a smooth vortex with $`|\alpha| \to 1` at infinity has derivatives of order
+one and two at most {lean}`B`, then its derivatives of order at most two are at most
+{lean}`max B 1`. -/
 private theorem norm_iteratedFDeriv_sectionValue_le {y : ℂ → EuclideanSpace ℝ (Fin 4)} {m : ℕ}
     {B : ℝ} (hy : ContDiff ℝ ∞ y) (hysol : ∀ z, equation y z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue y z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -105,8 +112,8 @@ private theorem norm_iteratedFDeriv_sectionValue_le {y : ℂ → EuclideanSpace 
     exact (hB₁ z).trans (le_max_left _ _)
   · exact (hB₂ z).trans (le_max_left _ _)
 
-/-- In the setting of `norm_iteratedFDeriv_sectionValue_le`, the derivatives of order at most two
-of `|α|²` are at most `4 max B 1 ²`. -/
+/-- In the setting of {name}`norm_iteratedFDeriv_sectionValue_le`, the derivatives of order at most
+two of $`|\alpha|^2` are at most $`4 \max(B, 1)^2`. -/
 private theorem norm_iteratedFDeriv_sq_norm_sectionValue_le {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     {m : ℕ} {B : ℝ} (hy : ContDiff ℝ ∞ y) (hysol : ∀ z, equation y z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue y z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -126,9 +133,9 @@ private theorem norm_iteratedFDeriv_sq_norm_sectionValue_le {y : ℂ → Euclide
   calc (2 : ℝ) ^ j ≤ 2 ^ 2 := pow_le_pow_right₀ one_le_two hj
     _ = 4 := by norm_num
 
-/-- Bounds `B` on the derivatives of order one and two of the section of a smooth vortex with
-`|α| → 1` at infinity give the bound `max 1 (4 max B 1 ²)` on the derivatives of order at most two
-of `1 - |α|²`. -/
+/-- Bounds {lean}`B` on the derivatives of order one and two of the section of a smooth vortex with
+$`|\alpha| \to 1` at infinity give the bound $`\max(1, 4 \max(B, 1)^2)` on the derivatives of order
+at most two of $`1 - |\alpha|^2`. -/
 private theorem norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_le
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} {m : ℕ} {B : ℝ} (hy : ContDiff ℝ ∞ y)
     (hysol : ∀ z, equation y z = 0)
@@ -152,12 +159,13 @@ private theorem norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_le
 
 /-! ### Derivatives of the ratio -/
 
-/-- **The derivatives of order at most two of `log |h|²`.** For all degrees `m₁` and `m₂`, every
-rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and `δ₀ ≥ 0` such that, in the
-setting of `exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp` but with `|D α_{y_i}| ≤ B` in
-place of its bound on `|∇ |α_{y_i}|²|`, the derivatives of order `j ≤ 2` of `log |h|²` are at most
-`K exp (-(c δ))` at every point. The bound `|∇ |α_{y_i}|²| ≤ 2 B` it needs is
-`norm_fderiv_sq_norm_sectionValue_le`. -/
+/-- *The derivatives of order at most two of $`\log |h|^2`.* For all degrees {lean}`m₁` and
+{lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants $`K` and
+$`\delta_0 \ge 0` such that, in the setting of
+{name}`exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp` but with $`|D \alpha_{y_i}| \le B` in
+place of its bound on $`|\nabla |\alpha_{y_i}|^2|`, the derivatives of order $`j \le 2` of
+$`\log |h|^2` are at most $`K \exp (-(c \delta))` at every point. The bound
+$`|\nabla |\alpha_{y_i}|^2| \le 2 B` it needs is {name}`norm_fderiv_sq_norm_sectionValue_le`. -/
 private theorem exists_forall_norm_iteratedFDeriv_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ}
     (B : ℝ) (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, 0 ≤ δ₀ ∧ ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ)
@@ -200,11 +208,13 @@ private theorem exists_forall_norm_iteratedFDeriv_log_norm_sq_le_mul_exp (m₁ m
       hh hh₀ hα δ (le_of_max_le_right (le_of_max_le_right hδ')) hδ z).trans
         (mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_right _ _)) hε)
 
-/-- **The derivatives of order at most two of `|h|² - 1` and `|h| - 1`.** For all degrees `m₁`
-and `m₂`, every rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and `δ₀ ≥ 0` such
-that, in the setting of `exists_forall_norm_iteratedFDeriv_log_norm_sq_le_mul_exp`, the derivatives
-of order `j ≤ 2` of `|h|² - 1` and of `|h| - 1` are at most `K exp (-(c δ))` at every point. Both
-are `exp f - 1` for `f = log |h|²` and `f = log |h|² / 2`, with `f ≤ 0` since `|h| ≤ 1`. -/
+/-- *The derivatives of order at most two of $`|h|^2 - 1` and $`|h| - 1`.* For all degrees
+{lean}`m₁` and {lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants
+$`K` and $`\delta_0 \ge 0` such that, in the setting of
+{name}`exists_forall_norm_iteratedFDeriv_log_norm_sq_le_mul_exp`, the derivatives of order
+$`j \le 2` of $`|h|^2 - 1` and of $`|h| - 1` are at most $`K \exp (-(c \delta))` at every point.
+Both are $`\exp f - 1` for $`f = \log |h|^2` and $`f = \log |h|^2 / 2`, with $`f \le 0` since
+$`|h| \le 1`. -/
 private theorem exists_forall_norm_iteratedFDeriv_norm_sub_one_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ}
     (B : ℝ) (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, 0 ≤ δ₀ ∧ ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ)
@@ -273,19 +283,21 @@ private theorem exists_forall_norm_iteratedFDeriv_norm_sub_one_le_mul_exp (m₁ 
 
 /-! ### The section -/
 
-/-- **Uniform pointwise bound on the second derivative of the section difference.** For all
-degrees `m₁` and `m₂`, every rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and
-`δ₀` with the following property. Let `y₁` and `y₂` be smooth plane vortices with the degree-`m₁`
-and degree-`m₂` end framings and zero divisors `D₁` and `D₂`, whose sections have derivatives
-`|D α_{y_i}| ≤ B` and `|D² α_{y_i}| ≤ B` everywhere, let `x` be a `C²` vortex with `|α| → 1` at
-infinity, let `α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C⁵` factor `h`, and let `u h = |h|`.
-If every zero of `D₁` is at distance at least `δ ≥ δ₀` from every zero of `D₂`, then at every point
+/-- *Uniform pointwise bound on the second derivative of the section difference.* For all degrees
+{lean}`m₁` and {lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants
+$`K` and $`\delta_0` with the following property. Let $`y_1` and $`y_2` be smooth plane vortices
+with the degree-{lean}`m₁` and degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`,
+whose sections have derivatives $`|D \alpha_{y_i}| \le B` and $`|D^2 \alpha_{y_i}| \le B`
+everywhere, let $`x` be a $`C^2` vortex with $`|\alpha| \to 1` at infinity, let
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing $`C^5` factor $`h`, and let
+$`u h = |h|`. If every zero of $`D_1` is at distance at least $`\delta \ge \delta_0` from every zero
+of $`D_2`, then at every point
 
-`‖D² (α_{u · x} - α_{y₁} α_{y₂})‖ ≤ K exp (-(c δ))`.
+$`\|D^2 (\alpha_{u \cdot x} - \alpha_{y_1} \alpha_{y_2})\| \le K \exp (-(c \delta))`.
 
-The section difference is `(|h| - 1) α_{y₁} α_{y₂}`, whose factors have derivatives of order at
-most two bounded by a constant times `exp (-(c δ))` and by a constant. The constants depend only on
-`m₁`, `m₂`, `c` and `B`. -/
+The section difference is $`(|h| - 1) \alpha_{y_1} \alpha_{y_2}`, whose factors have derivatives of
+order at most two bounded by a constant times $`\exp (-(c \delta))` and by a constant. The constants
+depend only on {lean}`m₁`, {lean}`m₂`, {lean}`c` and {lean}`B`. -/
 theorem exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp
     (m₁ m₂ : ℕ) {c : ℝ} (B : ℝ) (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ)
@@ -342,11 +354,12 @@ theorem exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_
 
 /-! ### The connection -/
 
-/-- **The Leibniz rule for the second derivative of the right side of the scalar equation.** At a
-point where the derivatives of order at most two of `g - 1` are at most `Cg` and those of `s₁` and
-`s₂` at most `Cs`, the second derivative of
-`(g s₁ s₂ - s₁ - s₂ + 1) / 4 = ((g - 1) s₁ s₂ + (1 - s₁) (1 - s₂)) / 4` is at most a quarter of
-`4 Cg (4 Cs²)` plus the overlaps `∑ᵢ (2 choose i) ‖Dⁱ (1 - s₁)‖ ‖D²⁻ⁱ (1 - s₂)‖`. -/
+/-- *The Leibniz rule for the second derivative of the right side of the scalar equation.* At a
+point where the derivatives of order at most two of $`g - 1` are at most {lean}`Cg` and those of
+{lean}`s₁` and {lean}`s₂` at most {lean}`Cs`, the second derivative of
+$`(g s_1 s_2 - s_1 - s_2 + 1) / 4 = ((g - 1) s_1 s_2 + (1 - s_1) (1 - s_2)) / 4` is at most a
+quarter of $`4 \, Cg \, (4 \, Cs^2)` plus the overlaps
+$`\sum_i \binom{2}{i} \|D^i (1 - s_1)\| \|D^{2-i} (1 - s_2)\|`. -/
 private theorem norm_iteratedFDeriv_two_mul_mul_sub_sub_add_one_div_four_le {g s₁ s₂ : ℂ → ℝ}
     {z : ℂ} (hg : ContDiff ℝ 2 g) (hs₁ : ContDiff ℝ 2 s₁) (hs₂ : ContDiff ℝ 2 s₂) {Cg Cs : ℝ}
     (hgC : ∀ p ≤ 2, ‖iteratedFDeriv ℝ p (fun w ↦ g w - 1) z‖ ≤ Cg)
@@ -389,13 +402,14 @@ private theorem norm_iteratedFDeriv_two_mul_mul_sub_sub_add_one_div_four_le {g s
       Nat.sub_zero]
     ring
 
-/-- **The second derivative of the Laplacian of the ratio.** For all degrees `m₁` and `m₂`, every
-rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and `δ₀` such that, in the setting
-of `exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`,
-`‖D² (Δ log |h|²)‖ ≤ K exp (-(c δ))` at every point. By the scalar equation,
-`4 Δ log |h|² = (|h|² - 1) s₁ s₂ + (1 - s₁) (1 - s₂)` with `s = |α|²`: in the first term the factor
-`|h|² - 1` is small, and each term of the Leibniz expansion of the second is an overlap of
-derivatives of the two defects. -/
+/-- *The second derivative of the Laplacian of the ratio.* For all degrees {lean}`m₁` and
+{lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants $`K` and
+$`\delta_0` such that, in the setting of
+{name}`exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`,
+$`\|D^2 (\Delta \log |h|^2)\| \le K \exp (-(c \delta))` at every point. By the scalar equation,
+$`4 \Delta \log |h|^2 = (|h|^2 - 1) s_1 s_2 + (1 - s_1) (1 - s_2)` with $`s = |\alpha|^2`: in the
+first term the factor $`|h|^2 - 1` is small, and each term of the Leibniz expansion of the second is
+an overlap of derivatives of the two defects. -/
 private theorem exists_norm_iteratedFDeriv_two_laplacian_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ)
     {c : ℝ} (B : ℝ) (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
@@ -459,20 +473,23 @@ private theorem exists_norm_iteratedFDeriv_two_laplacian_log_norm_sq_le_mul_exp 
       hp).trans (le_max_right 1 _))).trans ?_
   nlinarith [hKg₀]
 
-/-- **Uniform pointwise bound on the third derivative of the ratio.** For all degrees `m₁` and
-`m₂`, every rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and `δ₀` with the
-following property. Let `y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and
-degree-`m₂` end framings and zero divisors `D₁` and `D₂`, whose sections have derivatives
-`|D α_{y_i}| ≤ B` and `|D² α_{y_i}| ≤ B` everywhere, let `x` be a `C²` vortex with `|α| → 1` at
-infinity, and let `α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C⁶` factor `h`. If every zero of
-`D₁` is at distance at least `δ ≥ δ₀` from every zero of `D₂`, then at every point
+/-- *Uniform pointwise bound on the third derivative of the ratio.* For all degrees {lean}`m₁` and
+{lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants $`K` and
+$`\delta_0` with the following property. Let $`y_1` and $`y_2` be smooth plane vortices with the
+degree-{lean}`m₁` and degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, whose
+sections have derivatives $`|D \alpha_{y_i}| \le B` and $`|D^2 \alpha_{y_i}| \le B` everywhere, let
+$`x` be a $`C^2` vortex with $`|\alpha| \to 1` at infinity, and let
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing $`C^6` factor $`h`. If every zero
+of $`D_1` is at distance at least $`\delta \ge \delta_0` from every zero of $`D_2`, then at every
+point
 
-`‖D³ (log |h|²)‖ ≤ K exp (-(c δ))`.
+$`\|D^3 (\log |h|^2)\| \le K \exp (-(c \delta))`.
 
 This is the interior estimate for Poisson's equation applied to the second derivatives of
-`log |h|²`, which obey the bound of `exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp`, given
-the bound on the second derivatives of its Laplacian. The constants depend only on `m₁`, `m₂`, `c`
-and `B`. -/
+$`\log |h|^2`, which obey the bound of
+{name}`exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp`, given the bound on the second
+derivatives of its Laplacian. The constants depend only on {lean}`m₁`, {lean}`m₂`, {lean}`c` and
+{lean}`B`. -/
 theorem exists_norm_iteratedFDeriv_three_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (B : ℝ)
     (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
@@ -516,23 +533,24 @@ theorem exists_norm_iteratedFDeriv_three_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ
               (mul_le_mul_of_nonneg_right (le_max_left _ _) hε))
     _ = (8 * max K₂ 0 + 340 * max KL 0) * ε := by ring
 
-/-- **Uniform pointwise bound on the second derivative of the connection difference.** For all
-degrees `m₁` and `m₂`, every rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and
-`δ₀` with the following property. In the setting of
-`exists_norm_iteratedFDeriv_three_log_norm_sq_le_mul_exp`, let `u h = |h|`. Then the connection
-difference `a - a'` of `u · x` and the product field `mulField y₁ y₂`
-(`TauCeti.Vortex.connectionDifferenceCLM`) satisfies
+/-- *Uniform pointwise bound on the second derivative of the connection difference.* For all degrees
+{lean}`m₁` and {lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants
+$`K` and $`\delta_0` with the following property. In the setting of
+{name}`exists_norm_iteratedFDeriv_three_log_norm_sq_le_mul_exp`, let $`u h = |h|`. Then the
+connection difference $`a - a'` of $`u \cdot x` and the product field {forward_lean}`mulField y₁ y₂`
+({name}`TauCeti.Vortex.connectionDifferenceCLM`) satisfies
 
-`‖D² (a - a')‖ ≤ K exp (-(c δ))`
+$`\|D^2 (a - a')\| \le K \exp (-(c \delta))`
 
-at every point. Indeed `a - a' = i ⋆d log |h|`
-(`TauCeti.Vortex.connectionDifferenceCLM_gaugeTransform_mulField_eq`), so `‖D² (a - a')‖` is at
-most `‖D³ log |h|²‖`
-(`TauCeti.Vortex.norm_iteratedFDeriv_connectionDifferenceCLM_gaugeTransform_mulField_le`). This
-bound and `exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`
-bound the second derivatives of the connection difference and of the section difference
-separately; they are not combined here into one bound on the whole field difference. The constants
-depend only on `m₁`, `m₂`, `c` and `B`. -/
+at every point. Indeed $`a - a' = i \star d \log |h|`
+({name}`TauCeti.Vortex.connectionDifferenceCLM_gaugeTransform_mulField_eq`), so $`\|D^2 (a - a')\|`
+is at most $`\|D^3 \log |h|^2\|`
+({name}`TauCeti.Vortex.norm_iteratedFDeriv_connectionDifferenceCLM_gaugeTransform_mulField_le`).
+This bound and
+{name}`exists_norm_iteratedFDeriv_two_sectionValue_gaugeTransform_sub_mulField_le_mul_exp` bound the
+second derivatives of the connection difference and of the section difference separately; they are
+not combined here into one bound on the whole field difference. The constants depend only on
+{lean}`m₁`, {lean}`m₂`, {lean}`c` and {lean}`B`. -/
 theorem exists_norm_iteratedFDeriv_two_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp
     (m₁ m₂ : ℕ) {c : ℝ} (B : ℝ) (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ)

@@ -11,146 +11,158 @@ import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Postcomposition
 import TauCeti.Analysis.Sobolev.Semiclassical.Mixed
 import TauCeti.LinearAlgebra.CliffordAlgebra.Hermitian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residual of the physical section at a moving family of plane vortices
 
 Near a pseudoholomorphic curve, Taubes's approximate Seiberg–Witten solutions in a flat chart
-`V = ℂ_base × ℂ_normal` are moving families of plane vortices: for a family `Φ : ℂ × ℂ → ℝ⁴` of
-plane fields over the base, the pair at scale `h = (2r)^(-1/2)`
-(`TauCeti.SeibergWitten.scaledFamilyConnection`, `TauCeti.SeibergWitten.scaledFamilySpinor`) has
-at `y` the connection `h⁻¹ (Φ₀ e² + Φ₁ e³)` and the spinor `α_Φ u₀`, read at the vortex coordinates
-`(w(y), z(y) / h)`. The correction of such a pair to an actual solution is driven by the value
-`S(0, 0)` of Taubes's physical section (`TauCeti.SeibergWitten.flatPhysicalSection`) at the pair,
-its residual. This file computes that residual exactly, whether or not the slices `Φ (w, ·)` are
-plane vortices, and measures it in the rescaled target norms `F_(r,s-1)`
-(`TauCeti.SeibergWitten.rescaledTargetNormSq`).
+$`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` are moving families of plane
+vortices: for a family $`\Phi : \mathbb{C} \times \mathbb{C} \to \mathbb{R}^4` of plane fields over
+the base, the pair at scale $`h = (2r)^{-1/2}`
+({name}`TauCeti.SeibergWitten.scaledFamilyConnection`,
+{name}`TauCeti.SeibergWitten.scaledFamilySpinor`) has at $`y` the connection
+$`h^{-1} (\Phi_0 e^2 + \Phi_1 e^3)` and the spinor $`\alpha_{\Phi} u_0`, read at the vortex
+coordinates $`(w(y), z(y) / h)`. The correction of such a pair to an actual solution is driven by
+the value $`S(0, 0)` of Taubes's physical section
+({name}`TauCeti.SeibergWitten.flatPhysicalSection`) at the pair, its residual. This file computes
+that residual exactly, whether or not the slices $`\Phi (w, \cdot)` are plane vortices, and measures
+it in the rescaled target norms $`F_{r,s-1}` ({name}`TauCeti.SeibergWitten.rescaledTargetNormSq`).
 
-**The defect of a base coupling.** Let `P = pairedBaseCoupling (D_w Φ) = ∂_s Φ + J ∂_t Φ` be the
-base coupling of the family. With `μ = P₀ e₀ ∧ e₂ + P₁ e₀ ∧ e₃`, whose self-dual part is
-`(μ + ⋆μ) / 2`, the continuous linear map `TauCeti.SeibergWitten.baseCouplingDefect` sends `P` to
+*The defect of a base coupling.* Let
+$`P = \operatorname{pairedBaseCoupling}(D_w(\Phi)) = \partial_s \Phi + J \partial_t \Phi` be the
+base coupling of the family. With $`\mu = P_0 e_0 \land e_2 + P_1 e_0 \land e_3`, whose self-dual
+part is $`(\mu + \star\mu) / 2`, the continuous linear map
+{forward}`TauCeti.SeibergWitten.baseCouplingDefect` sends $`P` to
 
-`(0, -(μ + ⋆μ), 2 (P₂ + i P₃) c(e₀) u₀)`
-`  = (0, -(P₀ (e₀ ∧ e₂ - e₁ ∧ e₃) + P₁ (e₀ ∧ e₃ + e₁ ∧ e₂)), 2 (P₂ + i P₃) c(e₀) u₀)`
+$`(0, -(\mu + \star\mu), 2 (P_2 + i P_3) c(e_0) u_0)`
+$`= (0, -(P_0 (e_0 \land e_2 - e_1 \land e_3) + P_1 (e_0 \land e_3 + e_1 \land e_2)), 2 (P_2 + i P_3) c(e_0) u_0)`
 
 in the gauge, curvature and Dirac target of the section
-(`TauCeti.SeibergWitten.fst_snd_baseCouplingDefect`). For a unit spinor `u₀` its curvature and
-Dirac components have norms `√2 √(P₀² + P₁²)` and `2 √(P₂² + P₃²)`
-(`TauCeti.SeibergWitten.norm_sq_fst_snd_baseCouplingDefect`,
-`TauCeti.SeibergWitten.norm_snd_snd_baseCouplingDefect`), so
-`‖P‖ ≤ ‖baseCouplingDefect P‖ ≤ 2 ‖P‖` (`TauCeti.SeibergWitten.norm_le_norm_baseCouplingDefect`,
-`TauCeti.SeibergWitten.norm_baseCouplingDefect_le`).
+({forward}`TauCeti.SeibergWitten.fst_snd_baseCouplingDefect`). For a unit spinor $`u_0` its
+curvature and Dirac components have norms $`\sqrt{2} \sqrt{P_0^2 + P_1^2}` and
+$`2 \sqrt{P_2^2 + P_3^2}` ({forward}`TauCeti.SeibergWitten.norm_sq_fst_snd_baseCouplingDefect`,
+{forward}`TauCeti.SeibergWitten.norm_snd_snd_baseCouplingDefect`), so
+$`\|P\| \le \|\operatorname{baseCouplingDefect}(P)\| \le 2 \|P\|`
+({forward}`TauCeti.SeibergWitten.norm_le_norm_baseCouplingDefect`,
+{forward}`TauCeti.SeibergWitten.norm_baseCouplingDefect_le`).
 
-**The defect of a slice.** Let `E ∈ ℝ³` be the defects of the normalized plane vortex equations
-(`TauCeti.Vortex.equation`) of a slice. The continuous linear map
-`TauCeti.SeibergWitten.sliceEquationDefect` sends `E` to
+*The defect of a slice.* Let $`E \in \mathbb{R}^3` be the defects of the normalized plane vortex
+equations ({name}`TauCeti.Vortex.equation`) of a slice. The continuous linear map
+{forward}`TauCeti.SeibergWitten.sliceEquationDefect` sends $`E` to
 
-`(0, E₀ (e₀ ∧ e₁ + e₂ ∧ e₃), 2 (E₁ + i E₂) c(e₂) u₀)`,
+$`(0, E_0 (e_0 \land e_1 + e_2 \land e_3), 2 (E_1 + i E_2) c(e_2) u_0)`,
 
-which for a unitary frame is `(0, E₀ ω, 2 (E₁ + i E₂) c(e₂) u₀)`: the base-independent pullback of
-a plane field has flat curvature side `(1 / 8 + E₀) ω` and Dirac operator `2 (E₁ + i E₂) c(e₂) u₀`
-(`TauCeti.SeibergWitten.flatCurvature_normalModel_eq`,
-`TauCeti.SeibergWitten.flatDirac_normalModel_eq`). Its components have norms `√2 |E₀|` and
-`2 √(E₁² + E₂²)` for a unit spinor, so `‖E‖ ≤ ‖sliceEquationDefect E‖ ≤ 2 ‖E‖`
-(`TauCeti.SeibergWitten.norm_le_norm_sliceEquationDefect`,
-`TauCeti.SeibergWitten.norm_sliceEquationDefect_le`).
+which for a unitary frame is $`(0, E_0 \omega, 2 (E_1 + i E_2) c(e_2) u_0)`: the base-independent
+pullback of a plane field has flat curvature side $`(1 / 8 + E_0) \omega` and Dirac operator
+$`2 (E_1 + i E_2) c(e_2) u_0` ({name}`TauCeti.SeibergWitten.flatCurvature_normalModel_eq`,
+{name}`TauCeti.SeibergWitten.flatDirac_normalModel_eq`). Its components have norms $`\sqrt{2} |E_0|`
+and $`2 \sqrt{E_1^2 + E_2^2}` for a unit spinor, so
+$`\|E\| \le \|\operatorname{sliceEquationDefect}(E)\| \le 2 \|E\|`
+({forward}`TauCeti.SeibergWitten.norm_le_norm_sliceEquationDefect`,
+{forward}`TauCeti.SeibergWitten.norm_sliceEquationDefect_le`).
 
-**The residual at the unit scale.** On the pullback of the family at the unit scale, the normal
-model `TauCeti.SeibergWitten.familyNormalModelConnection`,
-`TauCeti.SeibergWitten.familyNormalModelSpinor`, the physical section at `(0, 0)` with forcing `η`
-is the defect of the slice over the base point plus the defect of the base coupling plus the
-forcing (`TauCeti.SeibergWitten.flatPhysicalSection_one_familyNormalModel_zero_zero`):
+*The residual at the unit scale.* On the pullback of the family at the unit scale, the normal model
+{name}`TauCeti.SeibergWitten.familyNormalModelConnection`,
+{name}`TauCeti.SeibergWitten.familyNormalModelSpinor`, the physical section at $`(0, 0)` with
+forcing $`\eta` is the defect of the slice over the base point plus the defect of the base coupling
+plus the forcing
+({forward}`TauCeti.SeibergWitten.flatPhysicalSection_one_familyNormalModel_zero_zero`):
 
-`S₁(0, 0)(y) = sliceEquationDefect (E (w(y), z(y))) + baseCouplingDefect (P (w(y), z(y)))`
-`  + (0, η, 0)`,
+$`S_1(0, 0)(y) = \operatorname{sliceEquationDefect}(E(w(y), z(y))) + \operatorname{baseCouplingDefect}(P(w(y), z(y)))`
+$`+ (0, \eta, 0)`,
 
-where `E (w, z)` are the defects of the slice `Φ (w, ·)` at `z`. When the slices are vortices,
-only the base coupling remains.
+where $`E(w, z)` are the defects of the slice $`\Phi (w, \cdot)` at $`z`. When the slices are
+vortices, only the base coupling remains.
 
-**The residual at scale `h`.** At scale `h ≠ 0` with forcing `η`, the residual at `y` is
+*The residual at scale $`h`.* At scale $`h \ne 0` with forcing $`\eta`, the residual at $`y` is
 
-`S_h(0, 0)(y) = sliceEquationDefect (E (w(y), z(y) / h)) +`
-`  h • (baseCouplingDefect (P (w(y), z(y) / h)) + (0, h η, 0))`
+$`S_h(0, 0)(y) = \operatorname{sliceEquationDefect}(E(w(y), z(y) / h)) +`
+$`h \cdot (\operatorname{baseCouplingDefect}(P(w(y), z(y) / h)) + (0, h(\eta), 0))`
 
-(`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_add`): the slice defects
-enter at order one and the base coupling at order `h`. With no forcing it is the profile
-`sliceEquationDefect ∘ E + h • baseCouplingDefect ∘ P`, read at the normal dilation `N y` of `y` by
-`h⁻¹` along the normal plane `span {e₂, e₃}`, whose frame coordinates are `(w(y), z(y) / h)`
-(`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_comp`). When the slice over
-the base point is a vortex, the residual at `y` is `h` times
-the unit-scale residual with forcing `h η`, read at `N y`
-(`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero`):
+({forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_add`): the slice
+defects enter at order one and the base coupling at order $`h`. With no forcing it is the profile
+$`\operatorname{sliceEquationDefect} \circ E + h \cdot \operatorname{baseCouplingDefect} \circ P`,
+read at the normal dilation $`N(y)` of $`y` by $`h^{-1}` along the normal plane
+$`\operatorname{span}\{e_2, e_3\}`, whose frame coordinates are $`(w(y), z(y) / h)`
+({forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_comp`). When the
+slice over the base point is a vortex, the residual at $`y` is $`h` times the unit-scale residual
+with forcing $`h \eta`, read at $`N(y)`
+({forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero`):
 
-`S_h(0, 0)(y) = h • S₁(0, 0)(N y)`.
+$`S_h(0, 0)(y) = h \cdot S_1(0, 0)(N y)`.
 
-So the residual of a moving family of vortices is `O(h)` pointwise, and with no forcing it is
-`h • baseCouplingDefect (P ∘ (w, z)) ∘ N`
-(`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_smul_comp`), the same
-profile at every scale. For the moving normalized vortices `(w, z) ↦ y_{σ w}(z)` the slices are
-vortices, so this residual formula holds for every differentiable family `σ` of divisor
-coordinates
-(`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_normalizedVortex_zero_zero_eq_smul_comp`).
+So the residual of a moving family of vortices is $`O(h)` pointwise, and with no forcing it is
+$`h \cdot \operatorname{baseCouplingDefect}(P \circ (w, z)) \circ N`
+({forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_smul_comp`), the same
+profile at every scale. For the moving normalized vortices $`(w, z) \mapsto y_{\sigma w}(z)` the
+slices are vortices, so this residual formula holds for every differentiable family $`\sigma` of
+divisor coordinates
+({forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_normalizedVortex_zero_zero_eq_smul_comp`).
 
-**Norms.** The normal dilation contributes the area factor `h²` of the normal plane, so for
-`0 < h ≤ 1` the residual of any moving family of plane fields has rescaled target norm
+*Norms.* The normal dilation contributes the area factor $`h^2` of the normal plane, so for
+$`0 < h \le 1` the residual of any moving family of plane fields has rescaled target norm
 
-`‖S_h(0, 0)‖_(F_(r,s-1)) ≤ 2 h (‖E ∘ (w, z)‖_(F_(1,s-1)) + h ‖P ∘ (w, z)‖_(F_(1,s-1)))`
+$`\|S_h(0, 0)\|_{F_{r,s-1}} \le 2 h (\|E \circ (w, z)\|_{F_{1,s-1}} + h \|P \circ (w, z)\|_{F_{1,s-1}})`
 
-(`TauCeti.SeibergWitten.`
-`sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`). For a moving family of
-vortices the slice defects vanish, and the residual has rescaled target norm
+(TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le)}`sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`).
+For a moving family of vortices the slice defects vanish, and the residual has rescaled target norm
 
-`‖S_h(0, 0)‖_(F_(r,s-1))² ≤ 4 h⁴ ‖P ∘ (w, z)‖_(F_(1,s-1))²`
+$`\|S_h(0, 0)\|_{F_{r,s-1}}^2 \le 4 h^4 \|P \circ (w, z)\|_{F_{1,s-1}}^2`
 
-(`TauCeti.SeibergWitten.rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`), and
-in order zero, the physical `L²` norm, it is for every `h > 0` exactly `h⁴` times the squared
-`L²` norm of the unit-scale profile
-(`TauCeti.SeibergWitten.rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero`), so
-`h⁴ ‖P ∘ (w, z)‖₂² ≤ ‖S_h(0, 0)‖_(F_(r,0))² ≤ 4 h⁴ ‖P ∘ (w, z)‖₂²`
-(`TauCeti.SeibergWitten.`
-`mul_sq_lpNorm_le_rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero`,
-`TauCeti.SeibergWitten.rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero_le`).
-The pointwise size `h` of the residual gains a further factor `h` from the normal volume `h²` in
-the physical `L²` norm, and no more: the derivatives along the dilated normal plane cost `h⁻¹`
-each, which the weights `h^(2j)` of the rescaled norms absorb. These bounds apply to any such
-family, including the moving normalized vortices, once its base coupling has the stated
-regularity and integrability.
+({forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`),
+and in order zero, the physical $`L^2` norm, it is for every $`h > 0` exactly $`h^4` times the
+squared $`L^2` norm of the unit-scale profile
+({forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero`),
+so $`h^4 \|P \circ (w, z)\|_2^2 \le \|S_h(0, 0)\|_{F_{r,0}}^2 \le 4 h^4 \|P \circ (w, z)\|_2^2`
+(TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.mul_sq_lpNorm_le_rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero)}`mul_sq_lpNorm_le_rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero`,
+{forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero_le`).
+The pointwise size $`h` of the residual gains a further factor $`h` from the normal volume $`h^2` in
+the physical $`L^2` norm, and no more: the derivatives along the dilated normal plane cost $`h^{-1}`
+each, which the weights $`h^{2j}` of the rescaled norms absorb. These bounds apply to any such
+family, including the moving normalized vortices, once its base coupling has the stated regularity
+and integrability.
 
 The statements are in a flat chart; the curvature of the normal tube, the background connection
 and the cutoffs, which enter the section on a four-manifold, are not treated here.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.baseCouplingDefect`: the defect in the target of the physical section
-  carried by a base coupling.
-* `TauCeti.SeibergWitten.sliceEquationDefect`: the defect in the target of the physical section
-  carried by the defects of the plane vortex equations of a slice.
+* {forward}`TauCeti.SeibergWitten.baseCouplingDefect`: the defect in the target of the physical
+  section carried by a base coupling.
+* {forward}`TauCeti.SeibergWitten.sliceEquationDefect`: the defect in the target of the physical
+  section carried by the defects of the plane vortex equations of a slice.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.flatPhysicalSection_one_familyNormalModel_zero_zero`: the residual of a
-  moving family of plane fields at the unit scale.
-* `TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_add`,
-  `TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_comp`: the residual of a
-  moving family of plane fields at scale `h`, and its dilated profile.
-* `TauCeti.SeibergWitten.`
-  `sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`: its rescaled target
-  norms, with the slice defects at order `h` and the base coupling at order `h²`.
-* `TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero`,
-  `TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_smul_comp`: the residual at
-  scale `h` of a moving family of vortices is `h` times the unit-scale residual in the dilated
-  normal coordinate.
-* `TauCeti.SeibergWitten.rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`:
-  its rescaled target norms are `O(h²)`.
-* `TauCeti.SeibergWitten.rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero`,
-  `TauCeti.SeibergWitten.`
-  `mul_sq_lpNorm_le_rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero`,
-  `TauCeti.SeibergWitten.rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero_le`:
-  in the physical `L²` norm it is exactly of order `h²`.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection_one_familyNormalModel_zero_zero`: the residual
+  of a moving family of plane fields at the unit scale.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_add`,
+  {forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_comp`: the residual
+  of a moving family of plane fields at scale $`h`, and its dilated profile.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le)}`sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`:
+  its rescaled target norms, with the slice defects at order $`h` and the base coupling at order
+  $`h^2`.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero`,
+  {forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_smul_comp`: the
+  residual at scale $`h` of a moving family of vortices is $`h` times the unit-scale residual in the
+  dilated normal coordinate.
+* {forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`:
+  its rescaled target norms are $`O(h^2)`.
+* {forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero`,
+  TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.mul_sq_lpNorm_le_rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero)}`mul_sq_lpNorm_le_rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero`,
+  {forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero_le`:
+  in the physical $`L^2` norm it is exactly of order $`h^2`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -179,13 +191,15 @@ section Defect
 variable [Fact (finrank ℝ V = 4)]
 
 variable (ρ e) in
-/-- The **defect of a base coupling** in the gauge, curvature and Dirac target of the physical
-section: the continuous linear map sending `P ∈ ℝ⁴` to
-`(0, -(P₀ (e₀ ∧ e₂ - e₁ ∧ e₃) + P₁ (e₀ ∧ e₃ + e₁ ∧ e₂)), 2 (P₂ + i P₃) c(e₀) u₀)`
-(`baseCouplingDefect_apply`). For a positively oriented frame its curvature component is
-`-(μ + ⋆μ)` with `μ = P₀ e₀ ∧ e₂ + P₁ e₀ ∧ e₃` (`fst_snd_baseCouplingDefect`). For the base
-coupling `P = ∂_s Φ + J ∂_t Φ` of a moving family of plane vortices it is the residual of the
-physical section at the unit scale (`flatPhysicalSection_one_familyNormalModel_zero_zero`). -/
+/-- The *defect of a base coupling* in the gauge, curvature and Dirac target of the physical
+section: the continuous linear map sending $`P \in \mathbb{R}^4` to
+$`(0, -(P_0 (e_0 \land e_2 - e_1 \land e_3) + P_1 (e_0 \land e_3 + e_1 \land e_2)), 2 (P_2 + i P_3) c(e_0) u_0)`
+({forward}`baseCouplingDefect_apply`). For a positively oriented frame its curvature component is
+$`-(\mu + \star\mu)` with $`\mu = P_0 e_0 \land e_2 + P_1 e_0 \land e_3`
+({forward}`fst_snd_baseCouplingDefect`). For the base coupling
+$`P = \partial_s \Phi + J \partial_t \Phi` of a moving family of plane vortices it is the residual
+of the physical section at the unit scale
+({forward}`flatPhysicalSection_one_familyNormalModel_zero_zero`). -/
 def baseCouplingDefect (u₀ : W) : EuclideanSpace ℝ (Fin 4) →L[ℝ] ℝ × ⋀[ℝ]^2 V × W :=
   (0 : EuclideanSpace ℝ (Fin 4) →L[ℝ] ℝ).prod
     ((-((EuclideanSpace.proj (0 : Fin 4)).smulRight
@@ -195,8 +209,9 @@ def baseCouplingDefect (u₀ : W) : EuclideanSpace ℝ (Fin 4) →L[ℝ] ℝ × 
       ((2 : ℝ) • ((EuclideanSpace.proj (2 : Fin 4)).smulRight (ρ (ι Q (e 0)) u₀) +
         (EuclideanSpace.proj (3 : Fin 4)).smulRight (I • ρ (ι Q (e 0)) u₀))))
 
-/-- The defect of a base coupling `P`:
-`(0, -(P₀ (e₀ ∧ e₂ - e₁ ∧ e₃) + P₁ (e₀ ∧ e₃ + e₁ ∧ e₂)), 2 (P₂ + i P₃) c(e₀) u₀)`. -/
+/-- The defect of a base coupling {lean}`P`:
+$`(0, -(P_0 (e_0 \land e_2 - e_1 \land e_3) + P_1 (e_0 \land e_3 + e_1 \land e_2)), 2 (P_2 + i P_3) c(e_0) u_0)`.
+-/
 @[simp]
 theorem baseCouplingDefect_apply (u₀ : W) (P : EuclideanSpace ℝ (Fin 4)) :
     baseCouplingDefect ρ e u₀ P =
@@ -209,7 +224,7 @@ theorem baseCouplingDefect_apply (u₀ : W) (P : EuclideanSpace ℝ (Fin 4)) :
   module
 
 /-- The squared norm of the curvature component of the defect of a base coupling is
-`2 (P₀² + P₁²)`. -/
+$`2 (P_0^2 + P_1^2)`. -/
 theorem norm_sq_fst_snd_baseCouplingDefect (u₀ : W) (P : EuclideanSpace ℝ (Fin 4)) :
     ‖(baseCouplingDefect ρ e u₀ P).2.1‖ ^ 2 = 2 * (P 0 ^ 2 + P 1 ^ 2) := by
   rw [baseCouplingDefect_apply, norm_neg, ← real_inner_self_eq_norm_sq]
@@ -218,8 +233,9 @@ theorem norm_sq_fst_snd_baseCouplingDefect (u₀ : W) (P : EuclideanSpace ℝ (F
   norm_num
   ring
 
-/-- For a positively oriented frame, the curvature component of the defect of a base coupling `P`
-is `-(μ + ⋆μ)`, twice the negative of the self-dual part of `μ = P₀ e₀ ∧ e₂ + P₁ e₀ ∧ e₃`. -/
+/-- For a positively oriented frame, the curvature component of the defect of a base coupling
+{lean}`P` is $`-(\mu + \star\mu)`, twice the negative of the self-dual part of
+$`\mu = P_0 e_0 \land e_2 + P_1 e_0 \land e_3`. -/
 theorem fst_snd_baseCouplingDefect (hkl : 2 + 2 = finrank ℝ V) (he : e.toBasis.orientation = o)
     (u₀ : W) (P : EuclideanSpace ℝ (Fin 4)) :
     (baseCouplingDefect ρ e u₀ P).2.1 =
@@ -230,13 +246,14 @@ theorem fst_snd_baseCouplingDefect (hkl : 2 + 2 = finrank ℝ V) (he : e.toBasis
   module
 
 variable (ρ e) in
-/-- The **defect of a slice** in the gauge, curvature and Dirac target of the physical section: the
-continuous linear map sending the defects `E ∈ ℝ³` of the normalized plane vortex equations
-(`TauCeti.Vortex.equation`) to `(0, E₀ (e₀ ∧ e₁ + e₂ ∧ e₃), 2 (E₁ + i E₂) c(e₂) u₀)`
-(`sliceEquationDefect_apply`). For a unitary frame, `e₀ ∧ e₁ + e₂ ∧ e₃` is the Kähler form `ω`. For
-the defects `E` of the slice of a moving family of plane fields over the base point, it is the part
-of the residual of the physical section that does not come from the base coupling
-(`flatPhysicalSection_one_familyNormalModel_zero_zero`). -/
+/-- The *defect of a slice* in the gauge, curvature and Dirac target of the physical section: the
+continuous linear map sending the defects $`E \in \mathbb{R}^3` of the normalized plane vortex
+equations ({name}`TauCeti.Vortex.equation`) to
+$`(0, E_0 (e_0 \land e_1 + e_2 \land e_3), 2 (E_1 + i E_2) c(e_2) u_0)`
+({forward}`sliceEquationDefect_apply`). For a unitary frame, $`e_0 \land e_1 + e_2 \land e_3` is the
+Kähler form $`\omega`. For the defects $`E` of the slice of a moving family of plane fields over the
+base point, it is the part of the residual of the physical section that does not come from the base
+coupling ({forward}`flatPhysicalSection_one_familyNormalModel_zero_zero`). -/
 def sliceEquationDefect (u₀ : W) : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ × ⋀[ℝ]^2 V × W :=
   (0 : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ).prod
     (((EuclideanSpace.proj (0 : Fin 3)).smulRight
@@ -244,8 +261,8 @@ def sliceEquationDefect (u₀ : W) : EuclideanSpace ℝ (Fin 3) →L[ℝ] ℝ ×
       ((2 : ℝ) • ((EuclideanSpace.proj (1 : Fin 3)).smulRight (ρ (ι Q (e 2)) u₀) +
         (EuclideanSpace.proj (2 : Fin 3)).smulRight (I • ρ (ι Q (e 2)) u₀))))
 
-/-- The defect of a slice with defects `E`:
-`(0, E₀ (e₀ ∧ e₁ + e₂ ∧ e₃), 2 (E₁ + i E₂) c(e₂) u₀)`. -/
+/-- The defect of a slice with defects {lean}`E`:
+$`(0, E_0 (e_0 \land e_1 + e_2 \land e_3), 2 (E_1 + i E_2) c(e_2) u_0)`. -/
 @[simp]
 theorem sliceEquationDefect_apply (u₀ : W) (E : EuclideanSpace ℝ (Fin 3)) :
     sliceEquationDefect ρ e u₀ E =
@@ -256,7 +273,7 @@ theorem sliceEquationDefect_apply (u₀ : W) (E : EuclideanSpace ℝ (Fin 3)) :
   rw [← Complex.coe_smul, ← Complex.coe_smul, ← Complex.coe_smul]
   module
 
-/-- The squared norm of the curvature component of the defect of a slice is `2 E₀²`. -/
+/-- The squared norm of the curvature component of the defect of a slice is $`2 E_0^2`. -/
 theorem norm_sq_fst_snd_sliceEquationDefect (u₀ : W) (E : EuclideanSpace ℝ (Fin 3)) :
     ‖(sliceEquationDefect ρ e u₀ E).2.1‖ ^ 2 = 2 * E 0 ^ 2 := by
   rw [sliceEquationDefect_apply, ← real_inner_self_eq_norm_sq]
@@ -265,7 +282,7 @@ theorem norm_sq_fst_snd_sliceEquationDefect (u₀ : W) (E : EuclideanSpace ℝ (
   norm_num
   ring
 
-/-- A triple `(0, a, b)` with `r² = ‖a‖² / 2 + ‖b‖² / 4` has norm at most `2 r`. -/
+/-- A triple $`(0, a, b)` with $`r^2 = \|a\|^2 / 2 + \|b\|^2 / 4` has norm at most {lean}`2 * r`. -/
 private theorem norm_le_two_mul_of_sq_eq {A B : Type*} [SeminormedAddCommGroup A]
     [SeminormedAddCommGroup B] {x : ℝ × A × B} (hx : x.1 = 0) {r : ℝ} (hr : 0 ≤ r)
     (h : r ^ 2 = ‖x.2.1‖ ^ 2 / 2 + ‖x.2.2‖ ^ 2 / 4) : ‖x‖ ≤ 2 * r := by
@@ -273,7 +290,7 @@ private theorem norm_le_two_mul_of_sq_eq {A B : Type*} [SeminormedAddCommGroup A
   · refine (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 ?_
     nlinarith [sq_nonneg ‖x.2.1‖, sq_nonneg ‖x.2.2‖]
 
-/-- A triple `(t, a, b)` with `r² = ‖a‖² / 2 + ‖b‖² / 4` has norm at least `r`. -/
+/-- A triple $`(t, a, b)` with $`r^2 = \|a\|^2 / 2 + \|b\|^2 / 4` has norm at least {lean}`r`. -/
 private theorem le_norm_of_sq_eq {A B : Type*} [SeminormedAddCommGroup A]
     [SeminormedAddCommGroup B] {x : ℝ × A × B} {r : ℝ} (hr : 0 ≤ r)
     (h : r ^ 2 = ‖x.2.1‖ ^ 2 / 2 + ‖x.2.2‖ ^ 2 / 4) : r ≤ ‖x‖ := by
@@ -287,14 +304,15 @@ variable [FiniteDimensional ℂ W] (hQ : ∀ v, Q v = -‖v‖ ^ 2)
   (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
 include hQ hρ
 
-/-- The Dirac component of the defect of a base coupling has norm `2 √(P₂² + P₃²) ‖u₀‖`. -/
+/-- The Dirac component of the defect of a base coupling has norm $`2 \sqrt{P_2^2 + P_3^2} \|u_0\|`.
+-/
 theorem norm_snd_snd_baseCouplingDefect (u₀ : W) (P : EuclideanSpace ℝ (Fin 4)) :
     ‖(baseCouplingDefect ρ e u₀ P).2.2‖ = 2 * √(P 2 ^ 2 + P 3 ^ 2) * ‖u₀‖ := by
   rw [baseCouplingDefect_apply, norm_smul, norm_map_ι_apply hQ hρ, e.orthonormal.1, one_mul,
     norm_mul, norm_add_mul_I, Complex.norm_two, mul_assoc]
 
 /-- The squared norms of the two nonzero components of the defect of a base coupling, for a unit
-spinor `u₀`, against the squared norm of the coupling. -/
+spinor {lean}`u₀`, against the squared norm of the coupling. -/
 private theorem norm_sq_baseCouplingDefect_components {u₀ : W} (hu₀ : ‖u₀‖ = 1)
     (P : EuclideanSpace ℝ (Fin 4)) :
     ‖P‖ ^ 2 = ‖(baseCouplingDefect ρ e u₀ P).2.1‖ ^ 2 / 2 +
@@ -304,30 +322,30 @@ private theorem norm_sq_baseCouplingDefect_components {u₀ : W} (hu₀ : ‖u�
   simp only [Real.norm_eq_abs, sq_abs]
   ring
 
-/-- **The defect of a base coupling is at most twice the coupling**, for a unit spinor `u₀`. -/
+/-- *The defect of a base coupling is at most twice the coupling*, for a unit spinor {lean}`u₀`. -/
 theorem norm_baseCouplingDefect_le {u₀ : W} (hu₀ : ‖u₀‖ = 1) (P : EuclideanSpace ℝ (Fin 4)) :
     ‖baseCouplingDefect ρ e u₀ P‖ ≤ 2 * ‖P‖ :=
   norm_le_two_mul_of_sq_eq (by simp) (norm_nonneg P)
     (norm_sq_baseCouplingDefect_components hQ hρ hu₀ P)
 
-/-- **The defect of a base coupling is at least the coupling**, for a unit spinor `u₀`. -/
+/-- *The defect of a base coupling is at least the coupling*, for a unit spinor {lean}`u₀`. -/
 theorem norm_le_norm_baseCouplingDefect {u₀ : W} (hu₀ : ‖u₀‖ = 1) (P : EuclideanSpace ℝ (Fin 4)) :
     ‖P‖ ≤ ‖baseCouplingDefect ρ e u₀ P‖ :=
   le_norm_of_sq_eq (norm_nonneg P) (norm_sq_baseCouplingDefect_components hQ hρ hu₀ P)
 
-/-- The defect of a base coupling has operator norm at most `2`, for a unit spinor `u₀`. -/
+/-- The defect of a base coupling has operator norm at most $`2`, for a unit spinor {lean}`u₀`. -/
 theorem opNorm_baseCouplingDefect_le {u₀ : W} (hu₀ : ‖u₀‖ = 1) :
     ‖baseCouplingDefect ρ e u₀‖ ≤ 2 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_two (norm_baseCouplingDefect_le hQ hρ hu₀)
 
-/-- The Dirac component of the defect of a slice has norm `2 √(E₁² + E₂²) ‖u₀‖`. -/
+/-- The Dirac component of the defect of a slice has norm $`2 \sqrt{E_1^2 + E_2^2} \|u_0\|`. -/
 theorem norm_snd_snd_sliceEquationDefect (u₀ : W) (E : EuclideanSpace ℝ (Fin 3)) :
     ‖(sliceEquationDefect ρ e u₀ E).2.2‖ = 2 * √(E 1 ^ 2 + E 2 ^ 2) * ‖u₀‖ := by
   rw [sliceEquationDefect_apply, norm_smul, norm_map_ι_apply hQ hρ, e.orthonormal.1, one_mul,
     norm_mul, norm_add_mul_I, Complex.norm_two, mul_assoc]
 
 /-- The squared norms of the two nonzero components of the defect of a slice, for a unit spinor
-`u₀`, against the squared norm of the defects. -/
+{lean}`u₀`, against the squared norm of the defects. -/
 private theorem norm_sq_sliceEquationDefect_components {u₀ : W} (hu₀ : ‖u₀‖ = 1)
     (E : EuclideanSpace ℝ (Fin 3)) :
     ‖E‖ ^ 2 = ‖(sliceEquationDefect ρ e u₀ E).2.1‖ ^ 2 / 2 +
@@ -337,18 +355,18 @@ private theorem norm_sq_sliceEquationDefect_components {u₀ : W} (hu₀ : ‖u�
   simp only [Real.norm_eq_abs, sq_abs]
   ring
 
-/-- **The defect of a slice is at most twice the defects**, for a unit spinor `u₀`. -/
+/-- *The defect of a slice is at most twice the defects*, for a unit spinor {lean}`u₀`. -/
 theorem norm_sliceEquationDefect_le {u₀ : W} (hu₀ : ‖u₀‖ = 1) (E : EuclideanSpace ℝ (Fin 3)) :
     ‖sliceEquationDefect ρ e u₀ E‖ ≤ 2 * ‖E‖ :=
   norm_le_two_mul_of_sq_eq (by simp) (norm_nonneg E)
     (norm_sq_sliceEquationDefect_components hQ hρ hu₀ E)
 
-/-- **The defect of a slice is at least the defects**, for a unit spinor `u₀`. -/
+/-- *The defect of a slice is at least the defects*, for a unit spinor {lean}`u₀`. -/
 theorem norm_le_norm_sliceEquationDefect {u₀ : W} (hu₀ : ‖u₀‖ = 1) (E : EuclideanSpace ℝ (Fin 3)) :
     ‖E‖ ≤ ‖sliceEquationDefect ρ e u₀ E‖ :=
   le_norm_of_sq_eq (norm_nonneg E) (norm_sq_sliceEquationDefect_components hQ hρ hu₀ E)
 
-/-- The defect of a slice has operator norm at most `2`, for a unit spinor `u₀`. -/
+/-- The defect of a slice has operator norm at most $`2`, for a unit spinor {lean}`u₀`. -/
 theorem opNorm_sliceEquationDefect_le {u₀ : W} (hu₀ : ‖u₀‖ = 1) :
     ‖sliceEquationDefect ρ e u₀‖ ≤ 2 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_two (norm_sliceEquationDefect_le hQ hρ hu₀)
@@ -361,9 +379,9 @@ section Residual
 
 variable [Fact (finrank ℝ V = 4)]
 
-/-- The curvature row of the residual: two self-dual two-vectors `F` and `G` whose coordinates
-along `e₀ ∧ e₁`, `e₀ ∧ e₂` and `e₀ ∧ e₃` differ by `0`, `-a` and `-b` satisfy
-`F = G - (a (e₀ ∧ e₂ - e₁ ∧ e₃) + b (e₀ ∧ e₃ + e₁ ∧ e₂))`. -/
+/-- The curvature row of the residual: two self-dual two-vectors {lean}`F` and {lean}`G` whose
+coordinates along $`e_0 \land e_1`, $`e_0 \land e_2` and $`e_0 \land e_3` differ by $`0`, $`-a` and
+$`-b` satisfy $`F = G - (a (e_0 \land e_2 - e_1 \land e_3) + b (e_0 \land e_3 + e_1 \land e_2))`. -/
 private theorem eq_sub_of_inner_of_hodgeStar_eq_self (hkl : 2 + 2 = finrank ℝ V)
     (he : e.toBasis.orientation = o) {F G : ⋀[ℝ]^2 V} (hF : o.hodgeStar hkl F = F)
     (hG : o.hodgeStar hkl G = G) {a b : ℝ}
@@ -387,14 +405,15 @@ variable [FiniteDimensional ℂ W] (hQ : ∀ v, Q v = -‖v‖ ^ 2)
 
 include hQ hkl he h₀ h₂ hρ hu₀
 
-/-- **The residual of a moving family of plane fields at the unit scale.** Let `Φ` be a family of
-plane fields over the base, differentiable at the coordinates `(w(y), z(y))` of `y`, and let `E` be
-the defects of the normalized plane vortex equations of its slice `Φ (w(y), ·)` at `z(y)`. Then
-Taubes's physical section at the unit scale, with forcing `η`, at the pullback of `Φ` and the
-increments `(0, 0)` is, at `y`, the defect of the slice plus the defect of the base coupling
-`P = pairedBaseCoupling (D_w Φ)` at `(w(y), z(y))` plus the forcing:
-`(0, E₀ ω - (P₀ (e₀ ∧ e₂ - e₁ ∧ e₃) + P₁ (e₀ ∧ e₃ + e₁ ∧ e₂)) + η,`
-`  2 (E₁ + i E₂) c(e₂) u₀ + 2 (P₂ + i P₃) c(e₀) u₀)`. -/
+/-- *The residual of a moving family of plane fields at the unit scale.* Let {lean}`Φ` be a family
+of plane fields over the base, differentiable at the coordinates $`(w(y), z(y))` of {lean}`y`, and
+let $`E` be the defects of the normalized plane vortex equations of its slice $`\Phi (w(y), \cdot)`
+at $`z(y)`. Then Taubes's physical section at the unit scale, with forcing {lean}`η`, at the
+pullback of {lean}`Φ` and the increments $`(0, 0)` is, at {lean}`y`, the defect of the slice plus
+the defect of the base coupling $`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))` at
+$`(w(y), z(y))` plus the forcing:
+$`(0, E_0 \omega - (P_0 (e_0 \land e_2 - e_1 \land e_3) + P_1 (e_0 \land e_3 + e_1 \land e_2)) + \eta,`
+$`2 (E_1 + i E_2) c(e_2) u_0 + 2 (P_2 + i P_3) c(e_0) u_0)`. -/
 theorem flatPhysicalSection_one_familyNormalModel_zero_zero
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) (η : ⋀[ℝ]^2 V)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, normalCoord e y)) :
@@ -423,13 +442,14 @@ theorem flatPhysicalSection_one_familyNormalModel_zero_zero
     rw [flatDirac_familyNormalModel_eq_add hQ h₀ h₂ hu₀ hΦ,
       flatDirac_normalModel_eq hQ h₀ h₂ hu₀ hx]
 
-/-- **The residual of a moving family of plane fields at scale `h`.** Let `h ≠ 0`, let `Φ` be a
-family of plane fields over the base, differentiable at `(w(y), z(y) / h)`, and let `E` be the
-defects of the normalized plane vortex equations of its slice `Φ (w(y), ·)` at `z(y) / h`. Then
-Taubes's physical section at scale `h` with forcing `η`, at the pair of `Φ` at scale `h` and the
-increments `(0, 0)`, is at `y` the defect of the slice plus `h` times the defect of the base
-coupling `P = pairedBaseCoupling (D_w Φ)` at `(w(y), z(y) / h)` and the forcing `h η`. The slice
-defect enters at order one and the base coupling at order `h`. -/
+/-- *The residual of a moving family of plane fields at scale {lean}`h`.* Let $`h \ne 0`, let
+{lean}`Φ` be a family of plane fields over the base, differentiable at $`(w(y), z(y) / h)`, and let
+$`E` be the defects of the normalized plane vortex equations of its slice $`\Phi (w(y), \cdot)` at
+$`z(y) / h`. Then Taubes's physical section at scale {lean}`h` with forcing {lean}`η`, at the pair
+of {lean}`Φ` at scale {lean}`h` and the increments $`(0, 0)`, is at {lean}`y` the defect of the
+slice plus {lean}`h` times the defect of the base coupling
+$`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))` at $`(w(y), z(y) / h)` and the forcing
+$`h \eta`. The slice defect enters at order one and the base coupling at order {lean}`h`. -/
 theorem flatPhysicalSection_scaledFamily_zero_zero_eq_add (hh : h ≠ 0)
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) (η : ⋀[ℝ]^2 V)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, h⁻¹ • normalCoord e y)) :
@@ -467,12 +487,13 @@ theorem flatPhysicalSection_scaledFamily_zero_zero_eq_add (hh : h ≠ 0)
     rw [flatDirac_scaledFamily_eq_add hQ h₀ h₂ hu₀ hh hΦ, flatDirac_normalModel_eq hQ h₀ h₂ hu₀ hx,
       hz, Complex.coe_smul, smul_add, smul_inv_smul₀ hh]
 
-/-- **The residual of a moving family of vortices at scale `h`.** Let `h ≠ 0`, and let `Φ` be a
-family of plane fields over the base, differentiable at `(w(y), z(y) / h)`, whose slice
-`Φ (w(y), ·)` solves the normalized plane vortex equations at `z(y) / h`. Then Taubes's physical
-section at scale `h` with forcing `η`, at the pair of `Φ` at scale `h` and the increments `(0, 0)`,
-is at `y` the physical section at the unit scale with forcing `h η`, at the pullback of `Φ`, read at
-the normal dilation of `y` by `h⁻¹` along the normal plane `span {e₂, e₃}`, times `h`. -/
+/-- *The residual of a moving family of vortices at scale {lean}`h`.* Let $`h \ne 0`, and let
+{lean}`Φ` be a family of plane fields over the base, differentiable at $`(w(y), z(y) / h)`, whose
+slice $`\Phi (w(y), \cdot)` solves the normalized plane vortex equations at $`z(y) / h`. Then
+Taubes's physical section at scale {lean}`h` with forcing {lean}`η`, at the pair of {lean}`Φ` at
+scale {lean}`h` and the increments $`(0, 0)`, is at {lean}`y` the physical section at the unit scale
+with forcing $`h \eta`, at the pullback of {lean}`Φ`, read at the normal dilation of {lean}`y` by
+$`h^{-1}` along the normal plane $`\operatorname{span}\{e_2, e_3\}`, times {lean}`h`. -/
 theorem flatPhysicalSection_scaledFamily_zero_zero (hh : h ≠ 0)
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) (η : ⋀[ℝ]^2 V)
     (hΦ : DifferentiableAt ℝ Φ (baseCoord e y, h⁻¹ • normalCoord e y))
@@ -488,13 +509,15 @@ theorem flatPhysicalSection_scaledFamily_zero_zero (hh : h ≠ 0)
     flatPhysicalSection_one_familyNormalModel_zero_zero hQ hkl he h₀ h₂ hρ hu₀ hW hu₀₁ _
       (by rwa [hw, hz]), hw, hz, hx, map_zero, zero_add, zero_add]
 
-/-- **The residual of a moving family of plane fields at scale `h` is a dilated profile.** Let
-`h ≠ 0` and let `Φ` be a differentiable family of plane fields over the base. With no forcing, the
-physical section at scale `h` at the pair of `Φ` and the increments `(0, 0)` is the profile
-`D_slice (E ∘ (w, z)) + h D_base (P ∘ (w, z))` composed with the normal dilation by `h⁻¹` along the
-normal plane `span {e₂, e₃}`, where `E` are the defects of the normalized plane vortex equations
-of the slices of `Φ`, `P = pairedBaseCoupling (D_w Φ)` its base coupling, and `D_slice`, `D_base`
-the defects of a slice and of a base coupling. -/
+/-- *The residual of a moving family of plane fields at scale {lean}`h` is a dilated profile.* Let
+$`h \ne 0` and let {lean}`Φ` be a differentiable family of plane fields over the base. With no
+forcing, the physical section at scale {lean}`h` at the pair of {lean}`Φ` and the increments
+$`(0, 0)` is the profile $`D_{\mathrm{slice}}(E \circ (w, z)) + h D_{\mathrm{base}}(P \circ (w, z))`
+composed with the normal dilation by $`h^{-1}` along the normal plane
+$`\operatorname{span}\{e_2, e_3\}`, where $`E` are the defects of the normalized plane vortex
+equations of the slices of {lean}`Φ`, $`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))` its base
+coupling, and $`D_{\mathrm{slice}}`, $`D_{\mathrm{base}}` the defects of a slice and of a base
+coupling. -/
 theorem flatPhysicalSection_scaledFamily_zero_zero_eq_comp (hh : h ≠ 0)
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) (hΦ : Differentiable ℝ Φ) :
     (fun y ↦ flatPhysicalSection o ρ e hkl h J.kahlerForm 0 (scaledFamilyConnection e h Φ)
@@ -510,12 +533,13 @@ theorem flatPhysicalSection_scaledFamily_zero_zero_eq_comp (hh : h ≠ 0)
   simp only [Function.comp_apply, Pi.add_apply, Pi.smul_apply, baseCoord_normalDilation,
     normalCoord_normalDilation]
 
-/-- **The residual of a moving family of vortices at scale `h` is a dilated profile.** Let `h ≠ 0`
-and let `Φ` be a differentiable family of plane fields over the base all of whose slices are
-plane vortices. With no forcing, the physical section at scale `h` at the pair of `Φ` and the
-increments `(0, 0)` is `h` times the defect of the base coupling `P = pairedBaseCoupling (D_w Φ)`
-read at the coordinates `(w, z)`, composed with the normal dilation by `h⁻¹` along the normal plane
-`span {e₂, e₃}`: at `y` it is `h` times the defect of `P` at `(w(y), z(y) / h)`. -/
+/-- *The residual of a moving family of vortices at scale {lean}`h` is a dilated profile.* Let
+$`h \ne 0` and let {lean}`Φ` be a differentiable family of plane fields over the base all of whose
+slices are plane vortices. With no forcing, the physical section at scale {lean}`h` at the pair of
+{lean}`Φ` and the increments $`(0, 0)` is {lean}`h` times the defect of the base coupling
+$`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))` read at the coordinates $`(w, z)`, composed with
+the normal dilation by $`h^{-1}` along the normal plane $`\operatorname{span}\{e_2, e_3\}`: at $`y`
+it is {lean}`h` times the defect of $`P` at $`(w(y), z(y) / h)`. -/
 theorem flatPhysicalSection_scaledFamily_zero_zero_eq_smul_comp (hh : h ≠ 0)
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) (hΦ : Differentiable ℝ Φ)
     (hx : ∀ p : ℂ × ℂ, Vortex.equation (fun z ↦ Φ (p.1, z)) p.2 = 0) :
@@ -529,11 +553,11 @@ theorem flatPhysicalSection_scaledFamily_zero_zero_eq_smul_comp (hh : h ≠ 0)
   funext y
   simp only [Function.comp_apply, Pi.add_apply, Pi.smul_apply, hx', map_zero, zero_add]
 
-/-- **The residual of moving normalized vortices at scale `h`.** For `m ≥ 1` and a differentiable
-family `σ : ℂ → ℂᵐ` of divisor coordinates over the base, the physical section at scale `h ≠ 0`,
-with no forcing, at the pair of the moving normalized vortices `(w, z) ↦ y_{σ w}(z)` and the
-increments `(0, 0)` is `h` times the defect of their base coupling, read in the normal coordinate
-dilated by `h⁻¹`. -/
+/-- *The residual of moving normalized vortices at scale {lean}`h`.* For $`m \ge 1` and a
+differentiable family $`\sigma : \mathbb{C} \to \mathbb{C}^m` of divisor coordinates over the base,
+the physical section at scale $`h \ne 0`, with no forcing, at the pair of the moving normalized
+vortices $`(w, z) \mapsto y_{\sigma w}(z)` and the increments $`(0, 0)` is {lean}`h` times the
+defect of their base coupling, read in the normal coordinate dilated by $`h^{-1}`. -/
 theorem flatPhysicalSection_scaledFamily_normalizedVortex_zero_zero_eq_smul_comp {m : ℕ}
     (hm : 0 < m) {σ : ℂ → Fin m → ℂ} (hσ : Differentiable ℝ σ) (hh : h ≠ 0)
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) :
@@ -552,15 +576,15 @@ theorem flatPhysicalSection_scaledFamily_normalizedVortex_zero_zero_eq_smul_comp
 
 variable [MeasurableSpace V] [BorelSpace V]
 
-/-- **The rescaled target norms of the residual of a moving family of plane fields.** Let
-`0 < h ≤ 1`, and let `Φ` be a differentiable family of plane fields over the base. Suppose that the
-defects `E` of the normalized plane vortex equations of its slices and its base coupling
-`P = pairedBaseCoupling (D_w Φ)`, read at the coordinates `(w, z)`, are of class `C^(s-1)` with
-square-integrable derivatives through order `s - 1`. With no forcing, the physical section at scale
-`h` at the pair of `Φ` and the increments `(0, 0)` satisfies
-`‖S_h(0, 0)‖_(F_(r,s-1)) ≤ 2 h (‖E‖_(F_(1,s-1)) + h ‖P‖_(F_(1,s-1)))`: the normal dilation
-contributes the area factor `h²` to the squared norms, and the base coupling enters the residual
-with a further factor `h`. -/
+/-- *The rescaled target norms of the residual of a moving family of plane fields.* Let
+$`0 < h \le 1`, and let {lean}`Φ` be a differentiable family of plane fields over the base. Suppose
+that the defects $`E` of the normalized plane vortex equations of its slices and its base coupling
+$`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))`, read at the coordinates $`(w, z)`, are of class
+$`C^{s-1}` with square-integrable derivatives through order $`s - 1`. With no forcing, the physical
+section at scale {lean}`h` at the pair of {lean}`Φ` and the increments $`(0, 0)` satisfies
+$`\|S_h(0, 0)\|_{F_{r,s-1}} \le 2 h (\|E\|_{F_{1,s-1}} + h \|P\|_{F_{1,s-1}})`: the normal dilation
+contributes the area factor $`h^2` to the squared norms, and the base coupling enters the residual
+with a further factor {lean}`h`. -/
 theorem sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le (s : ℕ)
     (hh : 0 < h) (hh₁ : h ≤ 1) (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : Differentiable ℝ Φ)
@@ -611,13 +635,13 @@ theorem sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le 
         gcongr
     _ = _ := by ring
 
-/-- **The rescaled target norms of the residual of a moving family of vortices.** Let
-`0 < h ≤ 1`, and let `Φ` be a differentiable family of plane fields over the base all of whose
-slices are plane vortices, with base coupling `P = pairedBaseCoupling (D_w Φ)` read at the
-coordinates `(w, z)` of class `C^(s-1)` with square-integrable derivatives through order `s - 1`.
-With no forcing, the physical section at scale `h` at the pair of `Φ` and the increments `(0, 0)`
-satisfies `‖S_h(0, 0)‖_(F_(r,s-1))² ≤ 4 h⁴ ‖P‖_(F_(1,s-1))²`: the factor `h²` of the residual
-itself and the area factor `h²` of the dilated normal plane. -/
+/-- *The rescaled target norms of the residual of a moving family of vortices.* Let $`0 < h \le 1`,
+and let {lean}`Φ` be a differentiable family of plane fields over the base all of whose slices are
+plane vortices, with base coupling $`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))` read at the
+coordinates $`(w, z)` of class $`C^{s-1}` with square-integrable derivatives through order $`s - 1`.
+With no forcing, the physical section at scale {lean}`h` at the pair of {lean}`Φ` and the increments
+$`(0, 0)` satisfies $`\|S_h(0, 0)\|_{F_{r,s-1}}^2 \le 4 h^4 \|P\|_{F_{1,s-1}}^2`: the factor $`h^2`
+of the residual itself and the area factor $`h^2` of the dilated normal plane. -/
 theorem rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le (s : ℕ) (hh : 0 < h)
     (hh₁ : h ≤ 1) (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : Differentiable ℝ Φ) (hx : ∀ p : ℂ × ℂ, Vortex.equation (fun z ↦ Φ (p.1, z)) p.2 = 0)
@@ -645,11 +669,11 @@ theorem rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le (s : 
   rw [mul_pow, mul_pow, mul_pow, Real.sq_sqrt (rescaledTargetNormSq_nonneg s 1 _)]
   ring
 
-/-- **The physical `L²` norm of the residual of a moving family of vortices.** Let `0 < h`, and
-let `Φ` be a differentiable family of plane fields over the base all of whose slices are plane
-vortices, with base coupling `P` read at the coordinates `(w, z)`. With no forcing, the physical
-section at scale `h` at the pair of `Φ` and the increments `(0, 0)` has squared `L²` norm `h⁴`
-times that of the defect of `P`. -/
+/-- *The physical $`L^2` norm of the residual of a moving family of vortices.* Let $`0 < h`, and let
+{lean}`Φ` be a differentiable family of plane fields over the base all of whose slices are plane
+vortices, with base coupling $`P` read at the coordinates $`(w, z)`. With no forcing, the physical
+section at scale {lean}`h` at the pair of {lean}`Φ` and the increments $`(0, 0)` has squared $`L^2`
+norm $`h^4` times that of the defect of $`P`. -/
 theorem rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero (hh : 0 < h)
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : Differentiable ℝ Φ) (hx : ∀ p : ℂ × ℂ, Vortex.equation (fun z ↦ Φ (p.1, z)) p.2 = 0) :
@@ -670,11 +694,11 @@ theorem rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero (hh 
     hΦ hx, rescaledTargetNormSq_smul, rescaledTargetNormSq_one, hN]
   ring
 
-/-- **The physical `L²` norm of the residual of a moving family of vortices, from below.** Let
-`0 < h`, and let `Φ` be a differentiable family of plane fields over the base all of whose
-slices are plane vortices, with square-integrable base coupling `P` read at the coordinates
-`(w, z)`. With no forcing, the physical section at scale `h` at the pair of `Φ` and the increments
-`(0, 0)` satisfies `h⁴ ‖P‖₂² ≤ ‖S_h(0, 0)‖_(F_(r,0))²`. -/
+/-- *The physical $`L^2` norm of the residual of a moving family of vortices, from below.* Let
+$`0 < h`, and let {lean}`Φ` be a differentiable family of plane fields over the base all of whose
+slices are plane vortices, with square-integrable base coupling $`P` read at the coordinates
+$`(w, z)`. With no forcing, the physical section at scale {lean}`h` at the pair of {lean}`Φ` and the
+increments $`(0, 0)` satisfies $`h^4 \|P\|_2^2 \le \|S_h(0, 0)\|_{F_{r,0}}^2`. -/
 theorem mul_sq_lpNorm_le_rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero
     (hh : 0 < h) (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : Differentiable ℝ Φ) (hx : ∀ p : ℂ × ℂ, Vortex.equation (fun z ↦ Φ (p.1, z)) p.2 = 0)
@@ -694,11 +718,11 @@ theorem mul_sq_lpNorm_le_rescaledTargetNormSq_one_flatPhysicalSection_scaledFami
   gcongr
   exact lpNorm_nonneg
 
-/-- **The physical `L²` norm of the residual of a moving family of vortices, from above.** Let
-`0 < h`, and let `Φ` be a differentiable family of plane fields over the base all of whose
-slices are plane vortices, with square-integrable base coupling `P` read at the coordinates
-`(w, z)`. With no forcing, the physical section at scale `h` at the pair of `Φ` and the increments
-`(0, 0)` satisfies `‖S_h(0, 0)‖_(F_(r,0))² ≤ 4 h⁴ ‖P‖₂²`. -/
+/-- *The physical $`L^2` norm of the residual of a moving family of vortices, from above.* Let
+$`0 < h`, and let {lean}`Φ` be a differentiable family of plane fields over the base all of whose
+slices are plane vortices, with square-integrable base coupling $`P` read at the coordinates
+$`(w, z)`. With no forcing, the physical section at scale {lean}`h` at the pair of {lean}`Φ` and the
+increments $`(0, 0)` satisfies $`\|S_h(0, 0)\|_{F_{r,0}}^2 \le 4 h^4 \|P\|_2^2`. -/
 theorem rescaledTargetNormSq_one_flatPhysicalSection_scaledFamily_zero_zero_le (hh : 0 < h)
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hΦ : Differentiable ℝ Φ) (hx : ∀ p : ℂ × ℂ, Vortex.equation (fun z ↦ Φ (p.1, z)) p.2 = 0)

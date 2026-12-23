@@ -9,73 +9,81 @@ public import TauCeti.Analysis.InnerProductSpace.AlternatingForm
 public import TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent
 public import TauCeti.Analysis.PDE.SeibergWitten.QuadraticTwoForm
 import TauCeti.Analysis.Calculus.DifferentialForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling large-parameter Seiberg–Witten fields to the flat limiting equations
 
-On a symplectic four-manifold Taubes perturbs the Seiberg–Witten equations by a large multiple `r`
-of the symplectic form. In a flat chart `V`, with the connection on the line `E` written `a = i b`
-and the normalized spinor `χ`, the equations read
+On a symplectic four-manifold Taubes perturbs the Seiberg–Witten equations by a large multiple $`r`
+of the symplectic form. In a flat chart $`V`, with the connection on the line $`E` written
+$`a = i b` and the normalized spinor $`\chi`, the equations read
 
-`D_b χ = 0`,  `F + ⋆F = (r / 4) ω - q(√r χ) - η`,  `F = i F_a = -db`,
+$`D_b \chi = 0`,  $`F + \star F = (r / 4) \omega - q(\sqrt{r} \chi) - \eta`,  $`F = i F_a = -db`,
 
-where `q` is the quadratic two-form `TauCeti.SeibergWitten.quadraticTwoForm`, indexed by real
-forms as in `TauCeti.Analysis.PDE.SeibergWitten.LargeParameterCurvature`. Their natural length
-scale is `h = (2 r)^(-1/2)`. Blowing a solution up by `h` about a point `x₀`, that is pulling it
-back along the dilation `z ↦ x₀ + h • z`, gives the connection form `z ↦ h • b (x₀ + h • z)` and
-the spinor `z ↦ χ (x₀ + h • z)`. Covariant derivatives scale by `h`
-(`TauCeti.SeibergWitten.covariantDeriv_comp_add_smul`) and curvature by `h²`
-(`TauCeti.extDeriv_comp_add_smul`), and since `h² r = 1 / 2` the rescaled fields solve
+where $`q` is the quadratic two-form {name}`TauCeti.SeibergWitten.quadraticTwoForm`, indexed by real
+forms as in {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameterCurvature`. Their
+natural length scale is $`h = (2 r)^{-1/2}`. Blowing a solution up by $`h` about a point $`x_0`,
+that is pulling it back along the dilation $`z \mapsto x_0 + h \cdot z`, gives the connection form
+$`z \mapsto h \cdot b (x_0 + h \cdot z)` and the spinor $`z \mapsto \chi (x_0 + h \cdot z)`.
+Covariant derivatives scale by $`h` ({name}`TauCeti.SeibergWitten.covariantDeriv_comp_add_smul`) and
+curvature by $`h^2` ({name}`TauCeti.extDeriv_comp_add_smul`), and since $`h^2 r = 1 / 2` the
+rescaled fields solve
 
-`D_b χ = 0`,  `F + ⋆F = ω / 8 - q(χ) / 2 - h² η`,
+$`D_b \chi = 0`,  $`F + \star F = \omega / 8 - q(\chi) / 2 - h^2 \eta`,
 
-the flat limiting equations of `TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` with the forcing
-`h² η`, which tends to zero as `r → ∞` for bounded `η`. Conversely the rescaled equations give back
-the original ones. The spinor is written in a constant frame `(w j)` of the positive half-spinors,
-`χ = ∑ⱼ αⱼ wⱼ`, with complex coefficients `αⱼ`, for instance `(u₀, v₀)` with `u₀` spanning the
-canonical line, so that `D_b χ = ∑ₖ ∑ⱼ (∇_b αⱼ)(eₖ) c(eₖ) wⱼ` for an orthonormal basis `(eₖ)`.
+the flat limiting equations of {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit` with
+the forcing $`h^2 \eta`, which tends to zero as $`r \to \infty` for bounded $`\eta`. Conversely the
+rescaled equations give back the original ones. The spinor is written in a constant frame $`(w_j)`
+of the positive half-spinors, $`\chi = \sum_j \alpha_j w_j`, with complex coefficients $`\alpha_j`,
+for instance $`(u_0, v_0)` with $`u_0` spanning the canonical line, so that
+$`D_b \chi = \sum_k \sum_j (\nabla_b \alpha_j)(e_k) c(e_k) w_j` for an orthonormal basis $`(e_k)`.
 
-The flat limiting equations are closed under convergence of `1`-jets at a point: if the
-connection forms and coefficients of solutions converge at `y`, together with their first
-derivatives, and the forcing tends to zero, the limit solves the unforced flat equations at `y`.
-So any limit of blown-up solutions, in this sense, solves the flat limiting equations
-(`sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale`).
+The flat limiting equations are closed under convergence of $`1`-jets at a point: if the connection
+forms and coefficients of solutions converge at $`y`, together with their first derivatives, and the
+forcing tends to zero, the limit solves the unforced flat equations at $`y`. So any limit of
+blown-up solutions, in this sense, solves the flat limiting equations
+({forward (full := TauCeti.SeibergWitten.sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale)}`sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale`).
 The flat limiting equations are also invariant under unit gauge transformations
-`(b, α) ↦ (b - Im (u⁻¹ du), u α)`: the Dirac expression is multiplied by `u` and the curvature and
-`q(χ)` are unchanged. So limits of gauge transforms of blown-up solutions solve them too
-(`sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm`).
+$`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1} du), u \alpha)`: the Dirac expression is
+multiplied by $`u` and the curvature and $`q(\chi)` are unchanged. So limits of gauge transforms of
+blown-up solutions solve them too
+({forward (full := TauCeti.SeibergWitten.sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm)}`sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm`).
 This is how the plane vortex equations, which are the base-independent solutions of the flat
-limiting equations on the canonical line, arise from Seiberg–Witten solutions at large `r`. The
+limiting equations on the canonical line, arise from Seiberg–Witten solutions at large $`r`. The
 compactness that produces convergent subsequences of blown-up solutions, modulo gauge and given
 uniform bounds on the blown-up fields, is in
-`TauCeti.Analysis.PDE.SeibergWitten.Rescaling.Compactness`.
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.Rescaling.Compactness`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.mul_sqrt_mul_sqrt_two_eq_one` and
-  `TauCeti.SeibergWitten.tendsto_nhds_zero_of_sq_mul_eq`: the length scale satisfies `h √r √2 = 1`,
-  and `h → 0` as `r → ∞`.
-* `TauCeti.SeibergWitten.smul_add_hodgeStar_smul_eq_iff`: the curvature equation at parameter `r`
-  for `F` is the flat curvature equation for `h² F` with forcing `h² η`, when `h² r = 1 / 2`.
-* `TauCeti.SeibergWitten.tendsto_sq_smul_of_norm_le`: the blown-up forcing `h² η` of bounded
-  forcings tends to zero as `r → ∞`.
-* `TauCeti.SeibergWitten.sum_sum_covariantDeriv_comp_add_smul_eq_zero_iff` and
-  `TauCeti.SeibergWitten.add_hodgeStar_extDeriv_comp_add_smul_eq_iff`: the Dirac and curvature
-  equations of the blown-up fields at `y` are those of the original fields at `x₀ + h • y`.
-* `TauCeti.SeibergWitten.sum_sum_covariantDeriv_sub_phaseForm_mul_smul`: a unit gauge multiplies
-  the Dirac expression by `u`.
-* `sum_sum_covariantDeriv_sub_phaseForm_mul_smul_eq_zero_and_add_hodgeStar_eq_iff`: gauge
-  invariance of the flat limiting equations.
-* `sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto`: the flat limiting
-  equations pass to limits of `1`-jets.
-* `sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale`: limits of
-  blown-up large-parameter solutions solve the flat limiting equations.
-* `sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm`:
+* {forward}`TauCeti.SeibergWitten.mul_sqrt_mul_sqrt_two_eq_one` and
+  {forward}`TauCeti.SeibergWitten.tendsto_nhds_zero_of_sq_mul_eq`: the length scale satisfies
+  $`h \sqrt{r} \sqrt{2} = 1`, and $`h \to 0` as $`r \to \infty`.
+* {forward}`TauCeti.SeibergWitten.smul_add_hodgeStar_smul_eq_iff`: the curvature equation at
+  parameter $`r` for $`F` is the flat curvature equation for $`h^2 F` with forcing $`h^2 \eta`, when
+  $`h^2 r = 1 / 2`.
+* {forward}`TauCeti.SeibergWitten.tendsto_sq_smul_of_norm_le`: the blown-up forcing $`h^2 \eta` of
+  bounded forcings tends to zero as $`r \to \infty`.
+* {forward}`TauCeti.SeibergWitten.sum_sum_covariantDeriv_comp_add_smul_eq_zero_iff` and
+  {forward}`TauCeti.SeibergWitten.add_hodgeStar_extDeriv_comp_add_smul_eq_iff`: the Dirac and
+  curvature equations of the blown-up fields at $`y` are those of the original fields at
+  $`x_0 + h \cdot y`.
+* {forward}`TauCeti.SeibergWitten.sum_sum_covariantDeriv_sub_phaseForm_mul_smul`: a unit gauge
+  multiplies the Dirac expression by $`u`.
+* {forward (full := TauCeti.SeibergWitten.sum_sum_covariantDeriv_sub_phaseForm_mul_smul_eq_zero_and_add_hodgeStar_eq_iff)}`sum_sum_covariantDeriv_sub_phaseForm_mul_smul_eq_zero_and_add_hodgeStar_eq_iff`:
+  gauge invariance of the flat limiting equations.
+* {forward (full := TauCeti.SeibergWitten.sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto)}`sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto`:
+  the flat limiting equations pass to limits of $`1`-jets.
+* {forward (full := TauCeti.SeibergWitten.sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale)}`sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale`:
+  limits of blown-up large-parameter solutions solve the flat limiting equations.
+* {forward (full := TauCeti.SeibergWitten.sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm)}`sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm`:
   limits of gauge transforms of blown-up solutions solve the flat limiting equations.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Sections 2 and 4.
 -/
 
@@ -91,30 +99,32 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   {W : Type*} [NormedAddCommGroup W] [InnerProductSpace ℂ W] [FiniteDimensional ℂ W]
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W} (hkl : 2 + 2 = finrank ℝ V)
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance instFiniteDimensionalRealRescaling : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
 /-! ### The length scale -/
 
-/-- The parameter `r` is positive at the length scale `h`, `h ^ 2 * r = 1 / 2`. -/
+/-- The parameter {lean}`r` is positive at the length scale {lean}`h`, $`h^2 \cdot r = 1 / 2`. -/
 theorem pos_of_sq_mul_eq {h r : ℝ} (hr : h ^ 2 * r = 1 / 2) : 0 < r :=
   pos_of_mul_pos_right (by rw [hr]; norm_num) (sq_nonneg h)
 
-/-- At the length scale `h = (2 r)^(-1/2)` of the parameter `r`, `h √r √2 = 1`. -/
+/-- At the length scale $`h = (2 r)^{-1/2}` of the parameter {lean}`r`, $`h \sqrt{r} \sqrt{2} = 1`.
+-/
 theorem mul_sqrt_mul_sqrt_two_eq_one {h r : ℝ} (hh : 0 < h) (hr : h ^ 2 * r = 1 / 2) :
     h * √r * √2 = 1 := by
   refine (pow_eq_one_iff_of_nonneg (by positivity) two_ne_zero).1 ?_
   rw [mul_pow, mul_pow, Real.sq_sqrt (pos_of_sq_mul_eq hr).le, Real.sq_sqrt zero_le_two]
   linarith
 
-/-- At the length scale `h = (2 r)^(-1/2)` of the parameter `r`, a distance `c / √r` is `c √2 h`. -/
+/-- At the length scale $`h = (2 r)^{-1/2}` of the parameter {lean}`r`, a distance $`c / \sqrt{r}`
+is $`c \sqrt{2} h`. -/
 theorem div_sqrt_eq_mul_sqrt_two_mul {h r : ℝ} (hh : 0 < h) (hr : h ^ 2 * r = 1 / 2) (c : ℝ) :
     c / √r = c * √2 * h := by
   rw [div_eq_iff (Real.sqrt_pos.2 (pos_of_sq_mul_eq hr)).ne']
   linear_combination -c * mul_sqrt_mul_sqrt_two_eq_one hh hr
 
-/-- Along a filter on which `r → ∞`, the length scales `h = (2 r)^(-1/2)` tend to zero. -/
+/-- Along a filter on which $`r \to \infty`, the length scales $`h = (2 r)^{-1/2}` tend to zero. -/
 theorem tendsto_nhds_zero_of_sq_mul_eq {I : Type*} {l : Filter I} {h r : I → ℝ}
     (hh : ∀ᶠ i in l, 0 < h i) (hr : ∀ᶠ i in l, h i ^ 2 * r i = 1 / 2)
     (hrl : Tendsto r l atTop) : Tendsto h l (𝓝 0) := by
@@ -129,9 +139,9 @@ theorem tendsto_nhds_zero_of_sq_mul_eq {I : Type*} {l : Filter I} {h r : I → �
 
 /-! ### The equations under rescaling -/
 
-/-- **The curvature equation under rescaling.** If `h² r = 1 / 2`, the large-parameter curvature
-equation `F + ⋆F = (r / 4) ω - q(√r ψ) - η` holds exactly when `h² F` solves the flat curvature
-equation `h² F + ⋆(h² F) = ω / 8 - q(ψ) / 2 - h² η`. -/
+/-- *The curvature equation under rescaling.* If $`h^2 r = 1 / 2`, the large-parameter curvature
+equation $`F + \star F = (r / 4) \omega - q(\sqrt{r} \psi) - \eta` holds exactly when $`h^2 F`
+solves the flat curvature equation $`h^2 F + \star(h^2 F) = \omega / 8 - q(\psi) / 2 - h^2 \eta`. -/
 theorem smul_add_hodgeStar_smul_eq_iff {h r : ℝ} (hr : h ^ 2 * r = 1 / 2) (ω F η : ⋀[ℝ]^2 V)
     (ψ : positiveHalfSpinors o ρ) :
     h ^ 2 • F + o.hodgeStar hkl (h ^ 2 • F) =
@@ -150,9 +160,9 @@ theorem smul_add_hodgeStar_smul_eq_iff {h r : ℝ} (hr : h ^ 2 * r = 1 / 2) (ω 
   rw [quadraticTwoForm_sqrt_smul o ρ hkl hr₀, Submodule.coe_smul, map_smul, ← smul_add, h₈, h₂,
     ← smul_smul, ← smul_smul, ← smul_sub, ← smul_sub, (smul_right_injective _ hh).eq_iff]
 
-/-- **The blown-up forcing tends to zero.** If `h i ^ 2 * r i = 1 / 2`, `r i → ∞` along `l` and
-the forcings `η i` are bounded by `K`, the blown-up forcing `h i ^ 2 • η i = η i / (2 r i)` tends
-to zero along `l`. -/
+/-- *The blown-up forcing tends to zero.* If $`h(i)^2 \cdot r(i) = 1 / 2`, $`r i \to \infty` along
+{lean}`l` and the forcings $`\eta i` are bounded by {lean}`K`, the blown-up forcing
+$`h i^2 \cdot \eta i = \eta i / (2 r i)` tends to zero along {lean}`l`. -/
 theorem tendsto_sq_smul_of_norm_le {τ F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {l : Filter τ} {h r : τ → ℝ} {η : τ → F} {K : ℝ} (hr : ∀ i, h i ^ 2 * r i = 1 / 2)
     (hrl : Tendsto r l atTop) (hη : ∀ i, ‖η i‖ ≤ K) :
@@ -167,10 +177,11 @@ theorem tendsto_sq_smul_of_norm_le {τ F : Type*} [NormedAddCommGroup F] [Normed
 variable {ν κ : Type*} [Fintype ν] [Fintype κ]
 
 omit [Fact (finrank ℝ V = 4)] [FiniteDimensional ℂ W] in
-/-- **The Dirac equation under rescaling.** For `h ≠ 0`, the Dirac equation
-`∑ₖ ∑ⱼ (∇_b αⱼ)(eₖ) c(eₖ) wⱼ = 0` of the spinor `∑ⱼ αⱼ wⱼ` holds at `x₀ + h • y` exactly when the
-Dirac equation of the blown-up fields `z ↦ h • b (x₀ + h • z)`, `z ↦ αⱼ (x₀ + h • z)` holds at
-`y`. -/
+/-- *The Dirac equation under rescaling.* For $`h \ne 0`, the Dirac equation
+$`\sum_k \sum_j (\nabla_b \alpha_j)(e_k) c(e_k) w_j = 0` of the spinor $`\sum_j \alpha_j w_j` holds
+at $`x_0 + h \cdot y` exactly when the Dirac equation of the blown-up fields
+$`z \mapsto h \cdot b (x_0 + h \cdot z)`, $`z \mapsto \alpha_j (x_0 + h \cdot z)` holds at
+{lean}`y`. -/
 theorem sum_sum_covariantDeriv_comp_add_smul_eq_zero_iff {h : ℝ} (hh : h ≠ 0) (e : ν → V)
     (w : κ → W) (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (α : κ → V → ℂ) (x₀ y : V) :
     ∑ k, ∑ j, covariantDeriv (fun z ↦ h • b (x₀ + h • z)) (fun z ↦ α j (x₀ + h • z)) y (e k) •
@@ -179,9 +190,9 @@ theorem sum_sum_covariantDeriv_comp_add_smul_eq_zero_iff {h : ℝ} (hh : h ≠ 0
   simp only [covariantDeriv_comp_add_smul, FunLike.coe_smul, Pi.smul_apply, Complex.real_smul,
     mul_smul, ← Finset.smul_sum, smul_eq_zero, Complex.ofReal_eq_zero, hh, false_or]
 
-/-- **The curvature of the blown-up connection.** Pulling a connection form `b` back along
-`z ↦ x₀ + h • z`, which turns it into `z ↦ h • b (x₀ + h • z)`, multiplies its real curvature
-`F = -db`, read as a two-vector, by `h²`. -/
+/-- *The curvature of the blown-up connection.* Pulling a connection form {lean}`b` back along
+$`z \mapsto x_0 + h \cdot z`, which turns it into $`z \mapsto h \cdot b (x_0 + h \cdot z)`,
+multiplies its real curvature $`F = -db`, read as a two-vector, by $`h^2`. -/
 theorem alternatingFormEquiv_symm_neg_extDeriv_comp_add_smul (h : ℝ)
     (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x₀ y : V) :
     (alternatingFormEquiv V 2).symm (-extDeriv (fun z ↦ h • b (x₀ + h • z)) y) =
@@ -189,11 +200,11 @@ theorem alternatingFormEquiv_symm_neg_extDeriv_comp_add_smul (h : ℝ)
   rw [← Pi.smul_def, extDeriv_fun_smul, extDeriv_comp_add_smul, smul_smul, ← sq,
     ← smul_neg, map_smul]
 
-/-- **The curvature equation of the blown-up connection.** If `h² r = 1 / 2`, the curvature
-`F = i F_a = -db` of a connection form `b` solves the large-parameter equation
-`F + ⋆F = (r / 4) ω - q(√r ψ) - η` at `x₀ + h • y` exactly when the curvature of the blown-up
-connection form `z ↦ h • b (x₀ + h • z)` solves the flat equation `F + ⋆F = ω / 8 - q(ψ) / 2 - h² η`
-at `y`. -/
+/-- *The curvature equation of the blown-up connection.* If $`h^2 r = 1 / 2`, the curvature
+$`F = i F_a = -db` of a connection form {lean}`b` solves the large-parameter equation
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} \psi) - \eta` at $`x_0 + h \cdot y` exactly when the
+curvature of the blown-up connection form $`z \mapsto h \cdot b (x_0 + h \cdot z)` solves the flat
+equation $`F + \star F = \omega / 8 - q(\psi) / 2 - h^2 \eta` at {lean}`y`. -/
 theorem add_hodgeStar_extDeriv_comp_add_smul_eq_iff {h r : ℝ} (hr : h ^ 2 * r = 1 / 2)
     (ω η : ⋀[ℝ]^2 V) (ψ : positiveHalfSpinors o ρ) (b : V → V [⋀^Fin 1]→L[ℝ] ℝ) (x₀ y : V) :
     (alternatingFormEquiv V 2).symm (-extDeriv (fun z ↦ h • b (x₀ + h • z)) y) +
@@ -209,9 +220,10 @@ theorem add_hodgeStar_extDeriv_comp_add_smul_eq_iff {h r : ℝ} (hr : h ^ 2 * r 
 /-! ### Gauge invariance of the flat limiting equations -/
 
 omit [Fact (finrank ℝ V = 4)] [FiniteDimensional ℂ W] in
-/-- **The Dirac expression under a unit gauge.** If `|u| = 1` near `y`, the gauge transformation
-`(b, α) ↦ (b - Im (u⁻¹ du), u α)` multiplies the Dirac expression
-`∑ₖ ∑ⱼ (∇_b αⱼ)(eₖ) c(eₖ) wⱼ` at `y` by `u y`. -/
+/-- *The Dirac expression under a unit gauge.* If $`|u| = 1` near {lean}`y`, the gauge
+transformation $`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1} du), u \alpha)` multiplies the
+Dirac expression $`\sum_k \sum_j (\nabla_b \alpha_j)(e_k) c(e_k) w_j` at {lean}`y` by {lean}`u y`.
+-/
 theorem sum_sum_covariantDeriv_sub_phaseForm_mul_smul (e : ν → V) (w : κ → W)
     {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : κ → V → ℂ} {u : V → ℂ} {y : V}
     (hu : ∀ᶠ z in 𝓝 y, ‖u z‖ = 1) (hud : DifferentiableAt ℝ u y)
@@ -221,10 +233,12 @@ theorem sum_sum_covariantDeriv_sub_phaseForm_mul_smul (e : ν → V) (w : κ →
   simp only [covariantDeriv_sub_phaseForm_mul hu hud (hα _), Finset.smul_sum,
     smul_apply, smul_eq_mul, mul_smul]
 
-/-- **Gauge invariance of the flat limiting equations.** For a gauge `u` of class `C²` near `y`
-with `|u| = 1` near `y`, the gauge transform `(b - Im (u⁻¹ du), u α)` solves the flat limiting
-equations `∑ₖ ∑ⱼ (∇_b αⱼ)(eₖ) c(eₖ) wⱼ = 0`, `F + ⋆F = ω / 8 - q(∑ⱼ αⱼ wⱼ) / 2 - η` at `y`
-exactly when `(b, α)` does. -/
+/-- *Gauge invariance of the flat limiting equations.* For a gauge {lean}`u` of class $`C^2` near
+{lean}`y` with $`|u| = 1` near {lean}`y`, the gauge transform
+$`(b - \operatorname{Im}(u^{-1} du), u \alpha)` solves the flat limiting equations
+$`\sum_k \sum_j (\nabla_b \alpha_j)(e_k) c(e_k) w_j = 0`,
+$`F + \star F = \omega / 8 - q(\sum_j \alpha_j w_j) / 2 - \eta` at {lean}`y` exactly when
+$`(b, \alpha)` does. -/
 theorem sum_sum_covariantDeriv_sub_phaseForm_mul_smul_eq_zero_and_add_hodgeStar_eq_iff
     (e : ν → V) (w : κ → positiveHalfSpinors o ρ) (ω η : ⋀[ℝ]^2 V)
     {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : κ → V → ℂ} {u : V → ℂ} {y : V}
@@ -255,14 +269,16 @@ theorem sum_sum_covariantDeriv_sub_phaseForm_mul_smul_eq_zero_and_add_hodgeStar_
 
 /-! ### Limits of solutions of the flat limiting equations -/
 
-/-- **The flat limiting equations pass to limits of `1`-jets.** Let `(b i, α i)` solve the flat
-limiting equations at `y`,
+/-- *The flat limiting equations pass to limits of $`1`-jets.* Let $`(b i, \alpha i)` solve the flat
+limiting equations at {lean}`y`,
 
-`∑ₖ ∑ⱼ (∇_{b i} αᵢⱼ)(eₖ) c(eₖ) wⱼ = 0`,  `F + ⋆F = ω / 8 - q(∑ⱼ αᵢⱼ(y) wⱼ) / 2 - η i`,
+$`\sum_k \sum_j (\nabla_{b(i)} \alpha_{ij})(e_k) c(e_k) w_j = 0`,
+$`F + \star F = \omega / 8 - q(\sum_j \alpha_{ij}(y) w_j) / 2 - \eta(i)`,
 
-with forcing `η i → 0`. If the values of `b i` and the values and first derivatives of the
-coefficients `α i j` at `y` converge to those of `(b₀, α₀)`, and so do the first derivatives of
-`b i` at `y`, then `(b₀, α₀)` solves the unforced flat limiting equations at `y`. -/
+with forcing $`\eta i \to 0`. If the values of $`b(i)` and the values and first derivatives of the
+coefficients $`\alpha i j` at {lean}`y` converge to those of $`(b_0, \alpha_0)`, and so do the first
+derivatives of $`b(i)` at {lean}`y`, then $`(b_0, \alpha_0)` solves the unforced flat limiting
+equations at {lean}`y`. -/
 theorem sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto {τ : Type*}
     {l : Filter τ} [l.NeBot] (e : ν → V) (w : κ → positiveHalfSpinors o ρ) (ω : ⋀[ℝ]^2 V)
     {b : τ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : τ → κ → V → ℂ} {η : τ → ⋀[ℝ]^2 V}
@@ -313,16 +329,19 @@ theorem sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto {τ 
     rw [sub_zero] at hrhs
     exact tendsto_nhds_unique_of_eventuallyEq hlhs hrhs hF
 
-/-- **Limits of blown-up large-parameter solutions solve the flat limiting equations.** Let
-`(b i, ∑ⱼ αᵢⱼ wⱼ)` solve the large-parameter Seiberg–Witten equations
+/-- *Limits of blown-up large-parameter solutions solve the flat limiting equations.* Let
+$`(b(i), \sum_j \alpha_{ij} w_j)` solve the large-parameter Seiberg–Witten equations
 
-`∑ₖ ∑ⱼ (∇_{b i} αᵢⱼ)(eₖ) c(eₖ) wⱼ = 0`,  `F + ⋆F = (r i / 4) ω - q(√(r i) ∑ⱼ αᵢⱼ wⱼ) - η i`
+$`\sum_k \sum_j (\nabla_{b(i)} \alpha_{ij})(e_k) c(e_k) w_j = 0`,
+$`F + \star F = (r(i) / 4) \omega - q(\sqrt{r(i)} \sum_j \alpha_{ij} w_j) - \eta(i)`
 
-at the points `x i + h i • y`, where `h i ^ 2 * r i = 1 / 2` and `h i ^ 2 • η i → 0`, as for
-`r i → ∞` with bounded forcing. If the fields blown up by `h i` about `x i`,
-`z ↦ h i • b i (x i + h i • z)` and `z ↦ αᵢⱼ (x i + h i • z)`, converge at `y` to `(b₀, α₀)`
-together with their first derivatives, then `(b₀, α₀)` solves the unforced flat limiting
-equations `∑ₖ ∑ⱼ (∇_{b₀} α₀ⱼ)(eₖ) c(eₖ) wⱼ = 0` and `F + ⋆F = ω / 8 - q(∑ⱼ α₀ⱼ wⱼ) / 2` at `y`. -/
+at the points $`x i + h i \cdot y`, where $`h(i)^2 \cdot r(i) = 1 / 2` and
+$`h i^2 \cdot \eta i \to 0`, as for $`r i \to \infty` with bounded forcing. If the fields blown up
+by $`h(i)` about $`x(i)`, $`z \mapsto h(i) \cdot b(i)(x(i) + h(i) \cdot z)` and
+$`z \mapsto \alpha_{ij}(x(i) + h(i) \cdot z)`, converge at {lean}`y` to $`(b_0, \alpha_0)` together
+with their first derivatives, then $`(b_0, \alpha_0)` solves the unforced flat limiting equations
+$`\sum_k \sum_j (\nabla_{b_0} \alpha_{0j})(e_k) c(e_k) w_j = 0` and
+$`F + \star F = \omega / 8 - q(\sum_j \alpha_{0j} w_j) / 2` at {lean}`y`. -/
 theorem sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale
     {τ : Type*} {l : Filter τ} [l.NeBot] (e : ν → V) (w : κ → positiveHalfSpinors o ρ)
     (ω : ⋀[ℝ]^2 V) {h r : τ → ℝ} {x : τ → V} {b : τ → V → V [⋀^Fin 1]→L[ℝ] ℝ}
@@ -361,16 +380,19 @@ theorem sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_resc
   · filter_upwards [hF] with i hi
     exact (add_hodgeStar_extDeriv_comp_add_smul_eq_iff hkl (hr i) ω (η i) _ (b i) (x i) y).2 hi
 
-/-- **Limits of gauge transforms of blown-up solutions solve the flat limiting equations.** Let
-`(b i, ∑ⱼ αᵢⱼ wⱼ)` solve the large-parameter Seiberg–Witten equations
+/-- *Limits of gauge transforms of blown-up solutions solve the flat limiting equations.* Let
+$`(b(i), \sum_j \alpha_{ij} w_j)` solve the large-parameter Seiberg–Witten equations
 
-`∑ₖ ∑ⱼ (∇_{b i} αᵢⱼ)(eₖ) c(eₖ) wⱼ = 0`,  `F + ⋆F = (r i / 4) ω - q(√(r i) ∑ⱼ αᵢⱼ wⱼ) - η i`
+$`\sum_k \sum_j (\nabla_{b(i)} \alpha_{ij})(e_k) c(e_k) w_j = 0`,
+$`F + \star F = (r(i) / 4) \omega - q(\sqrt{r(i)} \sum_j \alpha_{ij} w_j) - \eta(i)`
 
-at the points `x i + h i • y`, where `h i ^ 2 * r i = 1 / 2` and `h i ^ 2 • η i → 0`. Let `u i`
-be gauges of class `C²` near `y` with `|u i| = 1` near `y`, and suppose that the gauge transforms
-`(Bᵢ - Im (uᵢ⁻¹ duᵢ), uᵢ Aᵢⱼ)` of the blown-up fields `Bᵢ z = h i • b i (x i + h i • z)` and
-`Aᵢⱼ z = αᵢⱼ (x i + h i • z)` converge at `y`, together with their first derivatives, to
-`(b₀, α₀)`. Then `(b₀, α₀)` solves the unforced flat limiting equations at `y`. -/
+at the points $`x i + h i \cdot y`, where $`h(i)^2 \cdot r(i) = 1 / 2` and
+$`h i^2 \cdot \eta i \to 0`. Let $`u(i)` be gauges of class $`C^2` near {lean}`y` with $`|u(i)| = 1`
+near {lean}`y`, and suppose that the gauge transforms
+$`(B_i - \operatorname{Im}(u_i^{-1} du_i), u_i A_{ij})` of the blown-up fields
+$`B_i(z) = h(i) \cdot b(i)(x(i) + h(i) \cdot z)` and $`A_{ij}(z) = \alpha_{ij}(x(i) + h(i) \cdot z)`
+converge at {lean}`y`, together with their first derivatives, to $`(b_0, \alpha_0)`. Then
+$`(b_0, \alpha_0)` solves the unforced flat limiting equations at {lean}`y`. -/
 theorem sum_sum_covariantDeriv_smul_eq_zero_and_add_hodgeStar_eq_of_tendsto_rescale_sub_phaseForm
     {τ : Type*} {l : Filter τ} [l.NeBot] (e : ν → V) (w : κ → positiveHalfSpinors o ρ)
     (ω : ⋀[ℝ]^2 V) {h r : τ → ℝ} {x : τ → V} {b : τ → V → V [⋀^Fin 1]→L[ℝ] ℝ}

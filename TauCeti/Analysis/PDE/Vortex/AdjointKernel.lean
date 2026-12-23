@@ -10,14 +10,16 @@ public import Mathlib.MeasureTheory.Function.L2Space
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Liouville
 import TauCeti.Analysis.PDE.Vortex.Gauge.Weitzenbock
 
+set_option doc.verso true
+
 /-!
 # Vanishing of the smooth L² adjoint kernel of a plane vortex
 
-At any solution `x` of the plane vortex equations, a `C²` field `η` satisfying
-`L_x L_x* η = 0` has subharmonic squared norm. The Weitzenböck formula expresses its Laplacian
-as a sum of covariant-gradient squares and nonnegative potentials, including the strictly
-positive section potential `1 / 8 + |α|² / 8`. If `η` is in `L²`, the sub-mean-value inequality
-on arbitrarily large balls forces `η = 0`. In particular the smooth `L²` kernel of `L_x*`
+At any solution $`x` of the plane vortex equations, a $`C^2` field $`\eta` satisfying
+$`L_x L_x^* \eta = 0` has subharmonic squared norm. The Weitzenböck formula expresses its Laplacian
+as a sum of covariant-gradient squares and nonnegative potentials, including the strictly positive
+section potential $`1/8 + |\alpha|^2/8`. If $`\eta` is in $`L^2`, the sub-mean-value inequality on
+arbitrarily large balls forces $`\eta = 0`. In particular the smooth $`L^2` kernel of $`L_x^*`
 vanishes, at every vortex, without a degree restriction or an assumed pointwise decay rate.
 
 These statements concern classical fields. Identifying the completed operator's cokernel
@@ -25,7 +27,7 @@ also requires its Fredholm and weak elliptic regularity theorems.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2,
   Birkhäuser, 1980, Chapter III.
 -/
 
@@ -38,7 +40,7 @@ namespace TauCeti.Vortex
 open Complex InnerProductSpace Laplacian MeasureTheory
 open scoped RealInnerProductSpace
 
-/-- At a vortex, the squared norm of a classical solution of `L_x L_x* η = 0` is subharmonic.
+/-- At a vortex, the squared norm of a classical solution of $`L_x L_x^* \eta = 0` is subharmonic.
 No decay or integrability hypothesis is needed for this pointwise statement. -/
 theorem laplacian_norm_sq_nonneg_of_gaugeFixedOperator_gaugeFixedAdjoint_eq_zero
     {x η : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
@@ -81,7 +83,7 @@ theorem laplacian_norm_sq_nonneg_of_gaugeFixedOperator_gaugeFixedAdjoint_eq_zero
     sq_nonneg (fderiv ℝ (fun w ↦ η w 3) z 1 + x z 0 * η z 2),
     sq_nonneg (fderiv ℝ (fun w ↦ η w 3) z I + x z 1 * η z 2)]
 
-/-- The smooth `L²` kernel of `L_x L_x*` at any plane vortex is zero. -/
+/-- The smooth $`L^2` kernel of $`L_x L_x^*` at any plane vortex is zero. -/
 theorem eq_zero_of_memLp_of_gaugeFixedOperator_gaugeFixedAdjoint_eq_zero
     {μ : Measure ℂ} [μ.IsAddHaarMeasure]
     {x η : ℂ → EuclideanSpace ℝ (Fin 4)}
@@ -96,7 +98,7 @@ theorem eq_zero_of_memLp_of_gaugeFixedOperator_gaugeFixedAdjoint_eq_zero
   funext z
   exact norm_eq_zero.mp (sq_eq_zero_iff.mp (by simpa using congrFun hnorm z))
 
-/-- The smooth `L²` kernel of the formal adjoint of the gauge-fixed plane-vortex operator
+/-- The smooth $`L^2` kernel of the formal adjoint of the gauge-fixed plane-vortex operator
 vanishes. No finite-energy or asymptotic hypothesis on the vortex is required. -/
 theorem eq_zero_of_memLp_of_gaugeFixedAdjoint_eq_zero
     {μ : Measure ℂ} [μ.IsAddHaarMeasure]

@@ -10,50 +10,55 @@ public import TauCeti.Analysis.Distribution.Mass.FormCurrent
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.DifferentialForm.Regularity
 import TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass bounds for the curvature current at large parameter
 
-In Taubes's passage from Seiberg–Witten solutions on a symplectic four-manifold to
-pseudoholomorphic curves, a solution at parameter `r` has normalized spinor `χ = α u₀ + β` and an
-`E`-connection `a = i b`, whose curvature is `i F_a = -db`. Its **curvature current** is
+In Taubes's passage from Seiberg–Witten solutions on a symplectic four-manifold to pseudoholomorphic
+curves, a solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta` and an
+$`E`-connection $`a = i b`, whose curvature is $`i F_a = -db`. Its *curvature current* is
 
-`T_r(ζ) = (2π)⁻¹ ∫ i F_a ∧ ζ`
+$`T_r(\zeta) = (2\pi)^{-1} \int i F_a \wedge \zeta`
 
-(`Orientation.curvatureCurrent`). This file shows that the coarse large-parameter
-estimates bound the mass of `T_r` independently of `r`, and hence that the curvature currents have
-closed weak limits as `r → ∞`.
+({forward}`Orientation.curvatureCurrent`). This file shows that the coarse large-parameter
+estimates bound the mass of $`T_r` independently of $`r`, and hence that the curvature currents have
+closed weak limits as $`r \to \infty`.
 
-The scaled `L²` bound `r⁻¹ ‖F_a‖₂² ≤ C` alone only gives `‖F_a‖₂ = O(√r)`. The mass bound instead
-combines three inputs, each of which Taubes proves for actual solutions:
+The scaled $`L^2` bound $`r^{-1} \|F_a\|_2^2 \le C` alone only gives $`\|F_a\|_2 = O(\sqrt{r})`. The
+mass bound instead combines three inputs, each of which Taubes proves for actual solutions:
 
-* the `L¹` bound `r ∫ |1 - |α|² - |β|²| ≤ L` on the spinor defect;
-* the bound `|β|² ≤ (C / r) w₊ + C / r²` on the off-diagonal component, where
-  `w₊ = max (1 - |α|²) 0` is the vacuum defect;
-* the curvature bounds `|F_a⁺| ≤ (r / (4√2)) w₊ + C` and
-  `|F_a⁻| ≤ (r / (4√2)) (1 + C r^(-1/2)) w₊ + C`.
+* the $`L^1` bound $`r \int |1 - |\alpha|^2 - |\beta|^2| \le L` on the spinor defect;
+* the bound $`|\beta|^2 \le (C / r) w_+ + C / r^2` on the off-diagonal component, where
+  $`w_+ = \max(1 - |\alpha|^2, 0)` is the vacuum defect;
+* the curvature bounds $`|F_a^+| \le (r / (4\sqrt{2})) w_+ + C` and
+  $`|F_a^-| \le (r / (4\sqrt{2})) (1 + C r^{-1/2}) w_+ + C`.
 
-Since `1 - |α|² = (1 - |α|² - |β|²) + |β|²`, the first two give, once `r ≥ 2C`, the pointwise bound
-`w₊ ≤ 2 |1 - |α|² - |β|²| + 2C / r²` (`TauCeti.SeibergWitten.max_one_sub_le_two_mul_abs_sub_add`)
-and so the `L¹` bound `r ∫ w₊ ≤ 2L + 2C vol / r` on the vacuum defect
-(`TauCeti.SeibergWitten.mul_setIntegral_max_one_sub_le`). Integrating the curvature bound
-`|F_a| ≤ A r w₊ + B` then bounds `∫ |F_a|` independently of `r`
-(`TauCeti.SeibergWitten.setLIntegral_enorm_le_of_norm_le`), and with it the mass of `T_r`
-(`Orientation.exists_mass_curvatureCurrent_le`). Because `F_a` is exact, `T_r` has zero
-boundary (`Orientation.curvatureCurrent_comp_extDerivCLM`). The weak compactness of
-mass-bounded currents then provides, for any family of solutions with `r ≥ r₀`, a weak cluster
+Since $`1 - |\alpha|^2 = (1 - |\alpha|^2 - |\beta|^2) + |\beta|^2`, the first two give, once
+$`r \ge 2C`, the pointwise bound $`w_+ \le 2 |1 - |\alpha|^2 - |\beta|^2| + 2C / r^2`
+({name}`TauCeti.SeibergWitten.max_one_sub_le_two_mul_abs_sub_add`) and so the $`L^1` bound
+$`r \int w_+ \le 2L + 2C \operatorname{vol} / r` on the vacuum defect
+({name}`TauCeti.SeibergWitten.mul_setIntegral_max_one_sub_le`). Integrating the curvature bound
+$`|F_a| \le A r w_+ + B` then bounds $`\int |F_a|` independently of $`r`
+({name}`TauCeti.SeibergWitten.setLIntegral_enorm_le_of_norm_le`), and with it the mass of $`T_r`
+({forward}`Orientation.exists_mass_curvatureCurrent_le`). Because $`F_a` is exact, $`T_r` has zero
+boundary ({forward}`Orientation.curvatureCurrent_comp_extDerivCLM`). The weak compactness of
+mass-bounded currents then provides, for any family of solutions with $`r \ge r_0`, a weak cluster
 point which is a closed current of bounded mass
-(`Orientation.exists_mapClusterPt_curvatureCurrent`).
+({forward}`Orientation.exists_mapClusterPt_curvatureCurrent`).
 
-The setting is a coordinate chart: an oriented finite-dimensional real vector space with an open
-set `Ω` of finite Haar measure, on which the fields and estimates are given. The pointwise norms
-are operator norms of alternating maps, as in `Distribution.mass`; on an inner product space they
-differ from the Euclidean norms of forms by dimensional constants only. The estimates themselves,
-and the splitting of `i F_a` into its self-dual and anti-self-dual parts, are inputs here.
+The setting is a coordinate chart: an oriented finite-dimensional real vector space with an open set
+$`\Omega` of finite Haar measure, on which the fields and estimates are given. The pointwise norms
+are operator norms of alternating maps, as in {name}`Distribution.mass`; on an inner product space
+they differ from the Euclidean norms of forms by dimensional constants only. The estimates
+themselves, and the splitting of $`i F_a` into its self-dual and anti-self-dual parts, are inputs
+here.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 * C. H. Taubes, *Seiberg–Witten invariants and pseudo-holomorphic subvarieties for self-dual,
   harmonic 2-forms*, Geom. Topol. 3 (1999), 167–210.
@@ -71,22 +76,23 @@ universe u
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {l : ℕ} {n : ℕ∞}
 
-/-- The **curvature current** `T(ζ) = (2π)⁻¹ ∫ i F_a ∧ ζ` of the connection `a = i b` on the
-trivial line over `Ω`, whose curvature is `i F_a = -db`. It is `-(2π)⁻¹` times the current of the
-form `db` (`Orientation.formCurrent`). -/
+/-- The *curvature current* $`T(\zeta) = (2\pi)^{-1} \int i F_a \wedge \zeta` of the connection
+$`a = i b` on the trivial line over {lean}`Ω`, whose curvature is $`i F_a = -db`. It is
+$`-(2\pi)^{-1}` times the current of the form $`db` ({name}`Orientation.formCurrent`). -/
 noncomputable def curvatureCurrent (o : Orientation ℝ E (Fin (1 + 1 + l))) (Ω : Opens E)
     (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) : 𝓓^{n}(Ω, E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   -(2 * π)⁻¹ • o.formCurrent Ω (extDeriv b)
 
-/-- The curvature current is `-(2π)⁻¹` times the current of `db`. -/
+/-- The curvature current is $`-(2\pi)^{-1}` times the current of $`db`. -/
 theorem curvatureCurrent_def (o : Orientation ℝ E (Fin (1 + 1 + l))) (Ω : Opens E)
     (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) :
     (curvatureCurrent o Ω b : 𝓓^{n}(Ω, E [⋀^Fin l]→L[ℝ] ℝ) →L[ℝ] ℝ) =
       -(2 * π)⁻¹ • o.formCurrent Ω (extDeriv b) :=
   (rfl)
 
-/-- For a form `b` that is `C¹` on `Ω`, the curvature current is `ζ ↦ (2π)⁻¹ ∫ (-db) ∧ ζ`,
-computed in any basis `e` of the given orientation with its Haar measure. -/
+/-- For a form {lean}`b` that is $`C^1` on {lean}`Ω`, the curvature current is
+$`\zeta \mapsto (2\pi)^{-1} \int (-db) \wedge \zeta`, computed in any basis {lean}`e` of the given
+orientation with its Haar measure. -/
 theorem curvatureCurrent_apply (o : Orientation ℝ E (Fin (1 + 1 + l))) (Ω : Opens E)
     (e : Module.Basis (Fin (1 + 1 + l)) ℝ E) (he : e.orientation = o)
     {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} (hb : ContDiffOn ℝ 1 b Ω) (ζ : 𝓓^{n}(Ω, E [⋀^Fin l]→L[ℝ] ℝ)) :
@@ -102,8 +108,8 @@ theorem curvatureCurrent_apply (o : Orientation ℝ E (Fin (1 + 1 + l))) (Ω : O
     smul_apply, smul_eq_mul]
   ring
 
-/-- **The curvature current has zero boundary**: for a form `b` that is `C²` on `Ω`, `T (dη) = 0`
-for every test form `η`, because `i F_a = -db` is closed on `Ω`. -/
+/-- *The curvature current has zero boundary*: for a form {lean}`b` that is $`C^2` on {lean}`Ω`,
+$`T(d\eta) = 0` for every test form $`\eta`, because $`i F_a = -db` is closed on {lean}`Ω`. -/
 theorem curvatureCurrent_comp_extDerivCLM {k : ℕ} (o : Orientation ℝ E (Fin (1 + 1 + (k + 1))))
     (Ω : Opens E) {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} (hb : ContDiffOn ℝ 2 b Ω) :
     curvatureCurrent o Ω b ∘L (extDerivCLM : 𝓓(Ω, E [⋀^Fin k]→L[ℝ] ℝ) →L[ℝ] _) = 0 := by
@@ -115,17 +121,19 @@ theorem curvatureCurrent_comp_extDerivCLM {k : ℕ} (o : Orientation ℝ E (Fin 
 
 variable {H G : Type*} [NormedAddCommGroup H] [NormedAddCommGroup G]
 
-/-- **The mass of the curvature current is bounded independently of `r`.** Fix an open set `Ω` of
-finite Haar measure and constants `C, A ≥ 0`, `L` and `B`. There is `M` such that the following
-holds for every `r ≥ max 1 (2 C)` and all fields: a connection `a = i b`, a section `α` and a
-component `β`, such that on `Ω`, with the vacuum defect
-`w₊ = max (1 - |α|²) 0`,
+/-- *The mass of the curvature current is bounded independently of $`r`.* Fix an open set {lean}`Ω`
+of finite Haar measure and constants $`C, A \ge 0`, {lean}`L` and {lean}`B`. There is $`M` such that
+the following holds for every $`r \ge \max 1 (2 C)` and all fields: a connection $`a = i b`, a
+section $`\alpha` and a component $`\beta`, such that on {lean}`Ω`, with the vacuum defect
+$`w_+ = \max(1 - |\alpha|^2, 0)`,
 
-* `|β|² ≤ (C / r) w₊ + C / r²`,
-* the spinor defect `1 - |α|² - |β|²` is integrable with `r ∫_Ω |1 - |α|² - |β|²| ≤ L`,
-* `|db| ≤ A r w₊ + B`.
+* $`|\beta|^2 \le (C / r) w_+ + C / r^2`,
+* the spinor defect $`1 - |\alpha|^2 - |\beta|^2` is integrable with
+  $`r \int_\Omega |1 - |\alpha|^2 - |\beta|^2| \le L`,
+* $`|db| \le A r w_+ + B`.
 
-Then the curvature current `T = (2π)⁻¹ ∫ i F_a ∧ ·` of `a` has mass at most `M`. -/
+Then the curvature current $`T = (2\pi)^{-1} \int i F_a \wedge \cdot` of $`a` has mass at most $`M`.
+-/
 theorem exists_mass_curvatureCurrent_le (o : Orientation ℝ E (Fin (1 + 1 + l))) (Ω : Opens E)
     (μ : Measure E) [μ.IsAddHaarMeasure] (hΩ : μ Ω ≠ ∞) {C L A B : ℝ} (hC : 0 ≤ C)
     (hA : 0 ≤ A) :
@@ -161,21 +169,22 @@ theorem exists_mass_curvatureCurrent_le (o : Orientation ℝ E (Fin (1 + 1 + l))
         push_cast
         ring
 
-/-- **Closed weak limits of the curvature currents.** Fix an open set `Ω` of finite Haar measure,
-a constant `C ≥ 0` and a constant `L`. There is `M`, depending only on these data and the
-orientation, with the following property. Consider a family, indexed by `i` along a nontrivial
-filter, of parameters `rᵢ ≥ max 1 (2 C)` and fields `(bᵢ, αᵢ, βᵢ)` with `bᵢ` of class `C²` on
-`Ω` satisfying Taubes's coarse estimates there: with `w₊ = max (1 - |αᵢ|²) 0`,
+/-- *Closed weak limits of the curvature currents.* Fix an open set {lean}`Ω` of finite Haar
+measure, a constant $`C \ge 0` and a constant {lean}`L`. There is $`M`, depending only on these data
+and the orientation, with the following property. Consider a family, indexed by $`i` along a
+nontrivial filter, of parameters $`r_i \ge \max 1 (2 C)` and fields $`(b_i, \alpha_i, \beta_i)` with
+$`b_i` of class $`C^2` on {lean}`Ω` satisfying Taubes's coarse estimates there: with
+$`w_+ = \max(1 - |\alpha_i|^2, 0)`,
 
-* `|βᵢ|² ≤ (C / rᵢ) w₊ + C / rᵢ²`,
-* `rᵢ ∫_Ω |1 - |αᵢ|² - |βᵢ|²| ≤ L`, the spinor defect being integrable,
-* `i F_{aᵢ} = -dbᵢ = F⁺ + F⁻` with `|F⁺| ≤ (rᵢ / (4√2)) w₊ + C` and
-  `|F⁻| ≤ (rᵢ / (4√2)) (1 + C rᵢ^(-1/2)) w₊ + C`.
+* $`|\beta_i|^2 \le (C / r_i) w_+ + C / r_i^2`,
+* $`r_i \int_\Omega |1 - |\alpha_i|^2 - |\beta_i|^2| \le L`, the spinor defect being integrable,
+* $`i F_{a_i} = -db_i = F^+ + F^-` with $`|F^+| \le (r_i / (4\sqrt{2})) w_+ + C` and
+  $`|F^-| \le (r_i / (4\sqrt{2})) (1 + C r_i^{-1/2}) w_+ + C`.
 
-Then the curvature currents `Tᵢ = (2π)⁻¹ ∫ i F_{aᵢ} ∧ ·` have a cluster point `T`, for convergence
-on each test form, which is a closed current of mass at most `M`. The forms `F⁺` and `F⁻` may be
-any splitting of `i F_{aᵢ}`; in Taubes's estimates they are its self-dual and anti-self-dual
-parts. -/
+Then the curvature currents $`T_i = (2\pi)^{-1} \int i F_{a_i} \wedge \cdot` have a cluster point
+$`T`, for convergence on each test form, which is a closed current of mass at most $`M`. The forms
+$`F^+` and $`F^-` may be any splitting of $`i F_{a_i}`; in Taubes's estimates they are its self-dual
+and anti-self-dual parts. -/
 theorem exists_mapClusterPt_curvatureCurrent {k : ℕ}
     (o : Orientation ℝ E (Fin (1 + 1 + (k + 1)))) (Ω : Opens E) (μ : Measure E)
     [μ.IsAddHaarMeasure] (hΩ : μ Ω ≠ ∞) {C : ℝ} (L : ℝ) (hC : 0 ≤ C) :

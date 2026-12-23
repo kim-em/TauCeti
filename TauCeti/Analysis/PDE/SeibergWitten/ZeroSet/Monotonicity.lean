@@ -16,78 +16,89 @@ import TauCeti.Geometry.Symplectic.Complex.InnerProductSpace
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's monotonicity inequality for the defect energy
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β`, and its **defect energy** on a ball
-is `E(σ) = (r / 4) ∫_{B_σ} |1 - |χ|²|`. Taubes's monotonicity inequality
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta`, and its *defect
+energy* on a ball is $`E(\sigma) = (r / 4) \int_{B_\sigma} |1 - |\chi|^2|`. Taubes's monotonicity
+inequality
 
-`E(σ) ≤ (σ / 2) (1 + C σ) (1 + C r^(-1/2)) E'(σ) + C σ⁴`
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C r^{-1/2}) E'(\sigma) + C \sigma^4`
 
-is what turns the smallest-scale lower bound at a zero of `α` into the quadratic lower bound
-`E(σ) ≥ c σ²` (`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`), and gives the
-quadratic upper bound at every centre (`TauCeti.exists_forall_measure_closedBall_le_of_ae_le`).
-This file derives it in a flat chart, the four-dimensional real inner product space `E` with an
-orthogonal complex structure `J` and a unitary frame `e` (`J e₀ = e₁`, `J e₂ = e₃`), whose Kähler
-form is `ω = e⁰ ∧ e¹ + e² ∧ e³`, and then in a Darboux chart, where the geometry of the manifold
-contributes the factor `1 + C σ`.
+is what turns the smallest-scale lower bound at a zero of $`\alpha` into the quadratic lower bound
+$`E(\sigma) \ge c \sigma^2`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Covering")}`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`),
+and gives the quadratic upper bound at every centre
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.UpperDensity")}`TauCeti.exists_forall_measure_closedBall_le_of_ae_le`).
+This file derives it in a flat chart, the four-dimensional real inner product space $`E` with an
+orthogonal complex structure $`J` and a unitary frame $`e` ($`J e_0 = e_1`, $`J e_2 = e_3`), whose
+Kähler form is $`\omega = e^0 \land e^1 + e^2 \land e^3`, and then in a Darboux chart, where the
+geometry of the manifold contributes the factor $`1 + C \sigma`.
 
-The argument is Stokes's theorem for a closed two-form `F`, in the application the curvature
-`i F_a` of the connection on the twisting line. The Liouville form `λ = ι_{x - c} ω / 2` about the
-centre `c` has `dλ = ω`, so `F ∧ ω = d(F ∧ λ)` and the Kähler component `⟨F, ω⟩` of `F` integrates
-over a ball to the integral of `F ∧ λ` over its boundary sphere. In vector form `F ∧ λ` is the flux
-of the field `V(x) = (⋆F)(·, J (x - c))♯ / 2`, whose divergence is `⟨F, ω⟩` because `F` is closed,
-and at `x = c + y` the outward component of `V` is
+The argument is Stokes's theorem for a closed two-form $`F`, in the application the curvature
+$`i F_a` of the connection on the twisting line. The Liouville form
+$`\lambda = \iota_{x - c} \omega / 2` about the centre $`c` has $`d\lambda = \omega`, so
+$`F \wedge \omega = d(F \wedge \lambda)` and the Kähler component $`\langle F, \omega\rangle` of
+$`F` integrates over a ball to the integral of $`F \wedge \lambda` over its boundary sphere. In
+vector form $`F \wedge \lambda` is the flux of the field
+$`V(x) = (\star F)(\cdot, J (x - c))^\sharp / 2`, whose divergence is $`\langle F, \omega\rangle`
+because $`F` is closed, and at $`x = c + y` the outward component of $`V` is
 
-`⟪V (c + y), y⟫ = F_{c+y}(w, J w) / 2`,
+$`\langle V(c + y), y\rangle = F_{c+y}(w, J w) / 2`,
 
-where `w` is a vector of length `‖y‖` spanning, with `J w`, the complex line orthogonal to `y` and
-`J y`. Taubes's curvature estimates bound the Hermitian part `B(v, v) = F(v, J v)` of `F` above by
-the defect density `δ = (r / 4) |1 - |χ|²|`, as `F(v, J v) ≤ ((1 + κ) δ + K) ‖v‖²` (with `κ = 0`
-after his refined bound on the anti-self-dual part, and `κ = C r^(-1/2)` after the coarse one), and
-his formula for the `ω`-component gives `δ ≤ ⟨F, ω⟩ + K`. With the divergence theorem on a ball
-(`TauCeti.setIntegral_ball_trace_fderiv`) these two pointwise inequalities give
+where $`w` is a vector of length $`\|y\|` spanning, with $`J w`, the complex line orthogonal to $`y`
+and $`J y`. Taubes's curvature estimates bound the Hermitian part $`B(v, v) = F(v, J v)` of $`F`
+above by the defect density $`\delta = (r / 4) |1 - |\chi|^2|`, as
+$`F(v, J v) \le ((1 + \kappa) \delta + K) \|v\|^2` (with $`\kappa = 0` after his refined bound on
+the anti-self-dual part, and $`\kappa = C r^{-1/2}` after the coarse one), and his formula for the
+$`\omega`-component gives $`\delta \le \langle F, \omega\rangle + K`. With the divergence theorem on
+a ball ({name}`TauCeti.setIntegral_ball_trace_fderiv`) these two pointwise inequalities give
 
-`∫_{B_σ} δ ≤ (σ / 2) (1 + κ) σ³ ∫_S δ (c + σ θ) dθ + K (|S| / 2 + |B₁|) σ⁴`
+$`\int_{B_\sigma} \delta \le (\sigma / 2) (1 + \kappa) \sigma^3 \int_S \delta(c + \sigma \theta) \, d\theta + K (|S| / 2 + |B_1|) \sigma^4`
 
-(`TauCeti.SeibergWitten.setIntegral_ball_le_mul_integral_toSphere_add`), whose sphere integral is
-the derivative of the ball integrals (`ContinuousOn.hasDerivAt_setIntegral_ball`). For the defect
-measure `δ dμ` this is the differential inequality hypothesis of the covering and density
-arguments above with `C = 0` and `C r^(-1/2)` replaced by `κ`
-(`TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add`).
+({forward}`TauCeti.SeibergWitten.setIntegral_ball_le_mul_integral_toSphere_add`), whose sphere
+integral is the derivative of the ball integrals ({name}`ContinuousOn.hasDerivAt_setIntegral_ball`).
+For the defect measure $`\delta \, d\mu` this is the differential inequality hypothesis of the
+covering and density arguments above with $`C = 0` and $`C r^{-1/2}` replaced by $`\kappa`
+({forward}`TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add`).
 
 On a symplectic four-manifold, a Darboux chart about the centre makes the symplectic form the
-constant form `ω`, while the compatible complex structure `J' x` and the metric
-`g x = ω(·, J' x ·)` vary with the point; a linear symplectic change of coordinates makes them `J`
-and the Euclidean metric at `c`. In such a chart the bound on the ball needs no correction. The
-metric volume form is `ω² / 2`, the Lebesgue measure of the chart, and the Kähler component of
-`g x` is `F(f₀, f₁) + F(f₂, f₃)` in a `g x`-unitary frame `f`, which equals
-`F(e₀, e₁) + F(e₂, e₃)` because `ω` takes the standard values on both frames
-(`ContinuousAlternatingMap.apply_add_apply_eq_of_cross_eq_zero`). Only the Hermitian bound on the
-sphere sees the geometry. Replacing `J' x` by `J` changes `F(v, J' x v)` by at most
-`‖F‖ ‖J' x - J‖ ‖v‖²`, and Taubes's curvature bound `‖F‖ ≤ A δ + K` makes this a multiple of `δ`.
-If `J'` and `g` move by at most `L ‖x - c‖` from their values at the centre, the sphere of radius
-`σ` therefore carries the factor `1 + (1 + A) L σ`, which is the factor `1 + C σ` of the
-inequality (`TauCeti.SeibergWitten.measure_closedBall_le_mul_one_add_mul_deriv_add`). The balls
-are those of the chart.
+constant form $`\omega`, while the compatible complex structure $`J'(x)` and the metric
+$`g x = \omega(\cdot, J' x \cdot)` vary with the point; a linear symplectic change of coordinates
+makes them $`J` and the Euclidean metric at $`c`. In such a chart the bound on the ball needs no
+correction. The metric volume form is $`\omega^2 / 2`, the Lebesgue measure of the chart, and the
+Kähler component of $`g(x)` is $`F(f_0, f_1) + F(f_2, f_3)` in a $`g(x)`-unitary frame $`f`, which
+equals $`F(e_0, e_1) + F(e_2, e_3)` because $`\omega` takes the standard values on both frames
+({name (scope := "TauCeti.Geometry.Symplectic.MixedWedge")}`ContinuousAlternatingMap.apply_add_apply_eq_of_cross_eq_zero`).
+Only the Hermitian bound on the sphere sees the geometry. Replacing $`J'(x)` by $`J` changes
+$`F(v, J'(x) v)` by at most $`\|F\| \, \|J'(x) - J\| \, \|v\|^2`, and Taubes's curvature bound
+$`\|F\| \le A \delta + K` makes this a multiple of $`\delta`. If $`J'` and $`g` move by at most
+$`L \|x - c\|` from their values at the centre, the sphere of radius $`\sigma` therefore carries the
+factor $`1 + (1 + A) L \sigma`, which is the factor $`1 + C \sigma` of the inequality
+({forward}`TauCeti.SeibergWitten.measure_closedBall_le_mul_one_add_mul_deriv_add`). The balls are
+those of the chart.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.setIntegral_ball_le_mul_integral_toSphere_add`: the monotonicity
+* {forward}`TauCeti.SeibergWitten.setIntegral_ball_le_mul_integral_toSphere_add`: the monotonicity
   inequality, with the sphere integral.
-* `TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add`: the monotonicity inequality for the
-  measure `δ dμ`, with the derivative of the radial function `σ ↦ ∫_{B_σ} δ`.
-* `TauCeti.SeibergWitten.measure_closedBall_le_mul_one_add_mul_deriv_add`: the monotonicity
+* {forward}`TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add`: the monotonicity inequality
+  for the measure $`\delta \, d\mu`, with the derivative of the radial function
+  $`\sigma \mapsto \int_{B_{\sigma}} \delta`.
+* {forward}`TauCeti.SeibergWitten.measure_closedBall_le_mul_one_add_mul_deriv_add`: the monotonicity
   inequality in a Darboux chart, for a complex structure and a metric that vary with the point.
-* `TauCeti.SeibergWitten.measure_closedBall_le_mul_one_add_mul_deriv_add_of_frame`: the
-  monotonicity inequality in a symplectic frame `S x`, for a two-form `F x = G x ∘ S x`, from
-  bounds on `G`.
+* {forward}`TauCeti.SeibergWitten.measure_closedBall_le_mul_one_add_mul_deriv_add_of_frame`: the
+  monotonicity inequality in a symplectic frame $`S(x)`, for a two-form $`F x = G x \circ S x`, from
+  bounds on $`G`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -104,15 +115,16 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### The flux field -/
 
-/-- The product of the component `F(e_a, e_b)` of a two-form field and the coordinate
-`⟪e_k, x - c⟫` about the centre `c`. -/
+/-- The product of the component $`F(e_a, e_b)` of a two-form field and the coordinate
+$`\langle e_k, x - c\rangle` about the centre {lean}`c`. -/
 private def fluxTerm (e : OrthonormalBasis (Fin 4) ℝ E) (c : E) (F : E → E [⋀^Fin 2]→L[ℝ] ℝ)
     (a b k : Fin 4) (x : E) : ℝ :=
   F x ![e a, e b] * ⟪e k, x - c⟫
 
-/-- The flux field `V(x) = (⋆F)(·, J (x - c))♯ / 2` of a two-form field `F` about `c`, written in
-the frame `e`, for the complex structure `J` with `J e₀ = e₁` and `J e₂ = e₃`. Its divergence is
-the Kähler component `F(e₀, e₁) + F(e₂, e₃)` of a closed `F` (`trace_fderiv_fluxField`). -/
+/-- The flux field $`V(x) = (\star F)(\cdot, J (x - c))^\sharp / 2` of a two-form field {lean}`F`
+about {lean}`c`, written in the frame {lean}`e`, for the complex structure $`J` with $`J e_0 = e_1`
+and $`J e_2 = e_3`. Its divergence is the Kähler component $`F(e_0, e_1) + F(e_2, e_3)` of a closed
+{lean}`F` ({forward}`TauCeti.SeibergWitten.trace_fderiv_fluxField`). -/
 private def fluxField (e : OrthonormalBasis (Fin 4) ℝ E) (c : E) (F : E → E [⋀^Fin 2]→L[ℝ] ℝ)
     (x : E) : E :=
   (2 : ℝ)⁻¹ •
@@ -147,8 +159,10 @@ private lemma contDiffAt_fluxField (hF : ContDiffAt ℝ 1 F x) :
     ((((h 1 2 1).add (h 0 2 0)).add (h 0 1 3)).smul contDiffAt_const)).const_smul _
 
 variable [FiniteDimensional ℝ E] in
-/-- **The divergence of the flux field is the Kähler component of `F`.** If the two-form field `F`
-is differentiable and closed at `x`, then `tr (DV(x)) = F_x(e₀, e₁) + F_x(e₂, e₃)`. -/
+/-- *The divergence of the flux field is the Kähler component of {lean}`F`.* If the two-form field
+{lean}`F` is differentiable and closed at {lean}`x`, then
+$`\operatorname{tr}(DV(x)) = F_x(e_0, e_1) + F_x(e_2, e_3)`.
+-/
 private lemma trace_fderiv_fluxField (hF : DifferentiableAt ℝ F x) (hdF : extDeriv F x = 0) :
     LinearMap.trace ℝ E (fderiv ℝ (fluxField e c F) x : E →ₗ[ℝ] E) =
       F x ![e 0, e 1] + F x ![e 2, e 3] := by
@@ -175,8 +189,8 @@ private lemma trace_fderiv_fluxField (hF : DifferentiableAt ℝ F x) (hdF : extD
 
 /-! ### The boundary flux -/
 
-/-- For `y ∈ E`, the vector `w = -y₂ e₀ + y₃ e₁ + y₀ e₂ - y₁ e₃`, of the same length as `y`. With
-`J w` it spans the complex line orthogonal to `y` and `J y`. -/
+/-- For $`y \in E`, the vector $`w = -y_2 e_0 + y_3 e_1 + y_0 e_2 - y_1 e_3`, of the same length as
+{lean}`y`. With $`J w` it spans the complex line orthogonal to {lean}`y` and $`J y`. -/
 private def tangentVector (e : OrthonormalBasis (Fin 4) ℝ E) (y : E) : E :=
   -(e.repr y 2 • e 0) + e.repr y 3 • e 1 + e.repr y 0 • e 2 - e.repr y 1 • e 3
 
@@ -194,9 +208,9 @@ private lemma norm_tangentVector (y : E) : ‖tangentVector e y‖ = ‖y‖ := 
     even_two, Even.neg_pow, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-/-- **The outward flux density of the flux field.** At `c + y`, the component of `V` along `y`
-is half the value of `F` on the complex line orthogonal to `y`:
-`⟪V (c + y), y⟫ = F_{c+y}(w, J w) / 2`. -/
+/-- *The outward flux density of the flux field.* At $`c + y`, the component of $`V` along {lean}`y`
+is half the value of {lean}`F` on the complex line orthogonal to {lean}`y`:
+$`\langle V(c + y), y\rangle = F_{c+y}(w, J w) / 2`. -/
 private lemma inner_fluxField_add {J : AlmostComplexStructure E} (h₀ : J (e 0) = e 1)
     (h₂ : J (e 2) = e 3) (y : E) :
     ⟪fluxField e c F (c + y), y⟫ =
@@ -212,7 +226,7 @@ private lemma inner_fluxField_add {J : AlmostComplexStructure E} (h₀ : J (e 0)
 
 /-! ### The monotonicity inequality -/
 
-/-- A space with an orthonormal frame indexed by `Fin 4` is four-dimensional. -/
+/-- A space with an orthonormal frame indexed by {lean}`Fin 4` is four-dimensional. -/
 private lemma finrank_eq_four (e : OrthonormalBasis (Fin 4) ℝ E) :
     finrank ℝ E = 4 := by
   simpa using finrank_eq_card_basis e.toBasis
@@ -220,9 +234,9 @@ private lemma finrank_eq_four (e : OrthonormalBasis (Fin 4) ℝ E) :
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E}
   [μ.IsAddHaarMeasure]
 
-/-- **Stokes's theorem for the Kähler component.** For a two-form field `F` that is `C¹` near
-`closedBall c σ` and closed on `ball c σ`, the Kähler component `F(e₀, e₁) + F(e₂, e₃)` integrates
-over the ball to the flux of `V` through the sphere. -/
+/-- *Stokes's theorem for the Kähler component.* For a two-form field {lean}`F` that is $`C^1` near
+{lean}`closedBall c σ` and closed on {lean}`ball c σ`, the Kähler component
+$`F(e_0, e_1) + F(e_2, e_3)` integrates over the ball to the flux of $`V` through the sphere. -/
 private lemma setIntegral_ball_eq_integral_inner_fluxField {σ : ℝ} (hσ : 0 ≤ σ)
     (hF : ∀ x ∈ closedBall c σ, ContDiffAt ℝ 1 F x) (hdF : ∀ x ∈ ball c σ, extDeriv F x = 0) :
     ∫ x in ball c σ, (F x ![e 0, e 1] + F x ![e 2, e 3]) ∂μ =
@@ -236,9 +250,9 @@ private lemma setIntegral_ball_eq_integral_inner_fluxField {σ : ℝ} (hσ : 0 �
   exact (trace_fderiv_fluxField ((hF x (ball_subset_closedBall hx)).differentiableAt
     one_ne_zero) (hdF x hx)).symm
 
-/-- **The flux bound.** If the Hermitian part of `F` is bounded by `δ` on the sphere of radius
-`σ > 0` about `c`, `F(v, J v) ≤ ((1 + κ) δ + K) ‖v‖²`, then the flux of `V` through that sphere is
-at most `(σ / 2) ((1 + κ) ∫ δ + K |S|)`. -/
+/-- *The flux bound.* If the Hermitian part of {lean}`F` is bounded by {lean}`δ` on the sphere of
+radius $`\sigma > 0` about {lean}`c`, $`F(v, J v) \le ((1 + \kappa) \delta + K) \|v\|^2`, then the
+flux of $`V` through that sphere is at most $`(\sigma / 2) ((1 + \kappa) \int \delta + K |S|)`. -/
 private lemma integral_inner_fluxField_le {J : AlmostComplexStructure E}
     (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) {δ : E → ℝ} {σ κ K : ℝ} (hσ : 0 < σ)
     (hF : ∀ x ∈ closedBall c σ, ContDiffAt ℝ 1 F x) (hδ : ContinuousOn δ (closedBall c σ))
@@ -281,17 +295,18 @@ private lemma integral_inner_fluxField_le {J : AlmostComplexStructure E}
           integral_const_mul, integral_const, smul_eq_mul]
         ring
 
-/-- **Taubes's monotonicity inequality in a flat chart.** Let `J` be an orthogonal complex
-structure with unitary frame `e` (`J e₀ = e₁`, `J e₂ = e₃`), let `F` be a two-form field that is
-`C¹` at the points of the closed ball `closedBall c σ` and closed on the open ball, and let `δ` be
-continuous on the closed ball. Suppose that `δ` is
-bounded by the Kähler component of `F` on the ball, `δ ≤ F(e₀, e₁) + F(e₂, e₃) + K`, and that the
-Hermitian part of `F` is bounded by `δ` on the boundary sphere,
-`F(v, J v) ≤ ((1 + κ) δ + K) ‖v‖²`. Then
+/-- *Taubes's monotonicity inequality in a flat chart.* Let {lean}`J` be an orthogonal complex
+structure with unitary frame {lean}`e` ($`J e_0 = e_1`, $`J e_2 = e_3`), let {lean}`F` be a two-form
+field that is $`C^1` at the points of the closed ball {lean}`closedBall c σ` and closed on the open
+ball, and let {lean}`δ` be continuous on the closed ball. Suppose that {lean}`δ` is bounded by the
+Kähler component of {lean}`F` on the ball, $`\delta \le F(e_0, e_1) + F(e_2, e_3) + K`, and that the
+Hermitian part of {lean}`F` is bounded by {lean}`δ` on the boundary sphere,
+$`F(v, J v) \le ((1 + \kappa) \delta + K) \|v\|^2`. Then
 
-`∫_{B_σ} δ ≤ (σ / 2) (1 + κ) σ³ ∫_S δ (c + σ θ) dθ + K (|S| / 2 + |B₁|) σ⁴`,
+$`\int_{B_\sigma} \delta \le (\sigma / 2) (1 + \kappa) \sigma^3 \int_S \delta(c + \sigma \theta) \, d\theta + K (|S| / 2 + |B_1|) \sigma^4`,
 
-where `S` is the unit sphere with its surface measure `μ.toSphere` and `B₁` the unit ball. -/
+where $`S` is the unit sphere with its surface measure {lean}`μ.toSphere` and $`B_1` the unit ball.
+-/
 theorem setIntegral_ball_le_mul_integral_toSphere_add {J : AlmostComplexStructure E}
     (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) {δ : E → ℝ} {σ κ K : ℝ} (hσ : 0 ≤ σ)
     (hF : ∀ x ∈ closedBall c σ, ContDiffAt ℝ 1 F x) (hdF : ∀ x ∈ ball c σ, extDeriv F x = 0)
@@ -332,16 +347,17 @@ theorem setIntegral_ball_le_mul_integral_toSphere_add {J : AlmostComplexStructur
   rw [setIntegral_ball_eq_integral_inner_fluxField hσ.le hF hdF, hvol] at hball
   linear_combination hball + hsphere
 
-/-- **Taubes's monotonicity inequality for the defect measure.** Let `J`, `e` and the closed
-two-form field `F` be as in `setIntegral_ball_le_mul_integral_toSphere_add`, on the open ball
-`ball c R`, and let `δ ≥ 0` be a continuous density on that ball bounded by the Kähler component of
-`F`, `δ ≤ F(e₀, e₁) + F(e₂, e₃) + K`. Let `0 < σ < R` be a radius on whose sphere `δ` bounds the
-Hermitian part of `F`, `F(v, J v) ≤ ((1 + κ) δ + K) ‖v‖²`. Then the measure `ν = δ dμ` satisfies,
-at the radius `σ`, the differential inequality
+/-- *Taubes's monotonicity inequality for the defect measure.* Let {lean}`J`, {lean}`e` and the
+closed two-form field {lean}`F` be as in {name}`setIntegral_ball_le_mul_integral_toSphere_add`, on
+the open ball {lean}`ball c R`, and let $`\delta \ge 0` be a continuous density on that ball bounded
+by the Kähler component of {lean}`F`, $`\delta \le F(e_0, e_1) + F(e_2, e_3) + K`. Let
+$`0 < \sigma < R` be a radius on whose sphere {lean}`δ` bounds the Hermitian part of {lean}`F`,
+$`F(v, J v) \le ((1 + \kappa) \delta + K) \|v\|^2`. Then the measure $`\nu = \delta \, d\mu`
+satisfies, at the radius {lean}`σ`, the differential inequality
 
-`ν(B_σ) ≤ (σ / 2) (1 + κ) d/dσ ν(B_σ) + K (|S| / 2 + |B₁|) σ⁴`
+$`\nu(B_\sigma) \le (\sigma / 2) (1 + \kappa) \frac{d}{d\sigma} \nu(B_\sigma) + K (|S| / 2 + |B_1|) \sigma^4`
 
-for the closed balls `B_σ = closedBall c σ`. -/
+for the closed balls $`B_{\sigma} = \operatorname{closedBall}(c, \sigma)`. -/
 theorem measure_closedBall_le_mul_deriv_add {J : AlmostComplexStructure E}
     (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) {δ : E → ℝ} {R κ K σ : ℝ}
     (hF : ∀ x ∈ ball c R, ContDiffAt ℝ 1 F x) (hdF : ∀ x ∈ ball c R, extDeriv F x = 0)
@@ -383,19 +399,20 @@ theorem measure_closedBall_le_mul_deriv_add {J : AlmostComplexStructure E}
 
 /-! ### The monotonicity inequality in a Darboux chart -/
 
-/-- **Taubes's monotonicity inequality in a Darboux chart.** Let `J`, `e` and the closed two-form
-field `F` be as in `measure_closedBall_le_mul_deriv_add`, on the open ball `ball c R`, and let
-`δ ≥ 0` be a continuous density there bounded by the Kähler component of `F`,
-`δ ≤ F(e₀, e₁) + F(e₂, e₃) + K`. Let `0 < σ < R` be a radius on whose sphere `δ` bounds the
-Hermitian part of `F` only for a complex structure `J' x` and a quadratic form `g x` that vary with
-the point: `F(v, J' x v) ≤ ((1 + κ) δ + K) g x v`, where `J' x` is within `L ‖x - c‖` of `J`,
-`g x v` is at most `(1 + L ‖x - c‖) ‖v‖²`, and the norm of `F` is bounded by the density,
-`‖F‖ ≤ A δ + K`. Then the measure `ν = δ dμ` satisfies, at the radius `σ`, the differential
-inequality
+/-- *Taubes's monotonicity inequality in a Darboux chart.* Let {lean}`J`, {lean}`e` and the closed
+two-form field {lean}`F` be as in {name}`measure_closedBall_le_mul_deriv_add`, on the open ball
+{lean}`ball c R`, and let $`\delta \ge 0` be a continuous density there bounded by the Kähler
+component of {lean}`F`, $`\delta \le F(e_0, e_1) + F(e_2, e_3) + K`. Let $`0 < \sigma < R` be a
+radius on whose sphere {lean}`δ` bounds the Hermitian part of {lean}`F` only for a complex structure
+$`J'(x)` and a quadratic form $`g(x)` that vary with the point:
+$`F(v, J' x v) \le ((1 + \kappa) \delta + K) g x v`, where $`J'(x)` is within $`L \|x - c\|` of
+{lean}`J`, $`g(x, v)` is at most $`(1 + L \|x - c\|) \|v\|^2`, and the norm of {lean}`F` is bounded
+by the density, $`\|F\| \le A \delta + K`. Then the measure $`\nu = \delta \, d\mu` satisfies, at
+the radius {lean}`σ`, the differential inequality
 
-`ν(B_σ) ≤ (σ / 2) (1 + (1 + A) L σ) (1 + κ) d/dσ ν(B_σ) + K (1 + 2 L R) (|S| / 2 + |B₁|) σ⁴`
+$`\nu(B_\sigma) \le (\sigma / 2) (1 + (1 + A) L \sigma) (1 + \kappa) \frac{d}{d\sigma} \nu(B_\sigma) + K (1 + 2 L R) (|S| / 2 + |B_1|) \sigma^4`
 
-for the closed balls `B_σ = closedBall c σ`. -/
+for the closed balls $`B_{\sigma} = \operatorname{closedBall}(c, \sigma)`. -/
 theorem measure_closedBall_le_mul_one_add_mul_deriv_add {J : AlmostComplexStructure E}
     (h₀ : J (e 0) = e 1) (h₂ : J (e 2) = e 3) {J' : E → E → E} {g : E → E → ℝ} {δ : E → ℝ}
     {R κ K A L σ : ℝ} (hκ : 0 ≤ κ) (hK : 0 ≤ K) (hA : 0 ≤ A) (hL : 0 ≤ L)
@@ -449,20 +466,22 @@ theorem measure_closedBall_le_mul_one_add_mul_deriv_add {J : AlmostComplexStruct
     (fun x hx ↦ (hω x hx).trans (by linarith)) hB' hσ).trans_eq ?_
   ring
 
-/-- **Taubes's monotonicity inequality in a symplectic frame.** Let `J`, `e`, the closed two-form
-field `F` and the density `δ ≥ 0` be as in
-`measure_closedBall_le_mul_one_add_mul_deriv_add`, on the ball `ball c R`,
-with `δ ≤ F(e₀, e₁) + F(e₂, e₃) + K`. On the sphere of a radius `0 < σ < R`, let `F x = G x ∘ S x`
-for a coframe `S x` preserving `ω(u, v) = ⟪J u, v⟫` with `‖S x - 1‖ ≤ L ‖x - c‖`, and let `δ`
-bound the Hermitian part of `G x` for the constant structure `J`,
-`G x (u, J u) ≤ ((1 + κ) δ + K) ‖u‖²`, and its norm, `‖G x‖ ≤ A δ + K`. Then, with `M = L R`,
+/-- *Taubes's monotonicity inequality in a symplectic frame.* Let {lean}`J`, {lean}`e`, the closed
+two-form field {lean}`F` and the density $`\delta \ge 0` be as in
+{name}`measure_closedBall_le_mul_one_add_mul_deriv_add`, on the ball {lean}`ball c R`, with
+$`\delta \le F(e_0, e_1) + F(e_2, e_3) + K`. On the sphere of a radius $`0 < \sigma < R`, let
+$`F x = G x \circ S x` for a coframe $`S(x)` preserving $`\omega(u, v) = \langle J u, v\rangle` with
+$`\|S x - 1\| \le L \|x - c\|`, and let {lean}`δ` bound the Hermitian part of $`G(x)` for the
+constant structure {lean}`J`, $`G(x)(u, J u) \le ((1 + \kappa) \delta + K) \|u\|^2`, and its norm,
+$`\|G x\| \le A \delta + K`. Then, with $`M = L R`,
 
-`ν(B_σ) ≤ (σ / 2) (1 + (1 + A (1 + M)²) (2 + M) L σ) (1 + κ) d/dσ ν(B_σ) + K'' σ⁴`,
+$`\nu(B_\sigma) \le (\sigma / 2) (1 + (1 + A (1 + M)^2) (2 + M) L \sigma) (1 + \kappa) \frac{d}{d\sigma} \nu(B_\sigma) + K'' \sigma^4`,
 
-`K'' = K (1 + M)² (1 + 2 (2 + M) L R) (|S³| / 2 + |B₁|)`, for the measure `ν = δ dμ`, where
-`|S³|` and `|B₁|` are the measures of the unit sphere and the unit ball. This is
-`measure_closedBall_le_mul_one_add_mul_deriv_add` for the complex structure
-`J' x = (S x)⁻¹ J S x = J S†S` and the metric `g x v = ‖S x v‖²` of the frame. -/
+$`K'' = K (1 + M)^2 (1 + 2 (2 + M) L R) (|S^3| / 2 + |B_1|)`, for the measure
+$`\nu = \delta \, d\mu`, where $`|S^3|` and $`|B_1|` are the measures of the unit sphere and the
+unit ball. This is {name}`measure_closedBall_le_mul_one_add_mul_deriv_add` for the complex structure
+$`J'(x) = S(x)^{-1} J S(x) = J S^\dagger S` and the metric $`g(x, v) = \|S(x) v\|^2` of the frame.
+-/
 theorem measure_closedBall_le_mul_one_add_mul_deriv_add_of_frame {J : AlmostComplexStructure E}
     (h₀ : J (e 0) = e 1) (h₂₃ : J (e 2) = e 3) {G : E → E [⋀^Fin 2]→L[ℝ] ℝ}
     {S : E → E →L[ℝ] E} {δ : E → ℝ} {R κ K A L σ : ℝ} (hκ : 0 ≤ κ) (hK : 0 ≤ K) (hA : 0 ≤ A)

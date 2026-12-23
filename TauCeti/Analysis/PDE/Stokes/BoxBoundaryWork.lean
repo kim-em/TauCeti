@@ -11,34 +11,39 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.LinearAlgebra.Matrix.Trace.TransposeMul
 import TauCeti.MeasureTheory.Constructions.Pi.Restriction
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary work and Lorentz reciprocity on coordinate boxes
 
-`boxBoundaryWork` is the existing oriented `TauCeti.boxBoundarySum` applied to the work flux
-`σ(u,p) v`. Its face formula pairs the comparison velocity with the front traction `σ eᵢ`
-and subtracts the pairing with the same coordinate traction on the back face, whose outward
-normal is `-eᵢ`.
+{forward (full := TauCeti.Stokes.boxBoundaryWork)}`boxBoundaryWork` is the existing oriented
+{name}`TauCeti.boxBoundarySum` applied to the work flux $`\sigma(u,p) v`. Its face formula pairs the
+comparison velocity with the front traction $`\sigma e_i` and subtracts the pairing with the same
+coordinate traction on the back face, whose outward normal is $`-e_i`.
 
-The box work identity integrates the local stress identity by Mathlib's divergence theorem.
-The comparison velocity can be any `C¹` field. For a single incompressible solution,
-`boxBoundaryWork_dissipation` identifies total work with the integrated strain contraction, and
-`boxBoundaryWork_dissipation_nonneg` gives its sign for nonnegative viscosity.
-For two incompressible solutions with the same viscosity, the box work identity gives Lorentz
-reciprocity with body forces. The velocities and pressures have
+The box work identity integrates the local stress identity by Mathlib's divergence theorem. The
+comparison velocity can be any $`C^1` field. For a single incompressible solution,
+{forward (full := TauCeti.Stokes.boxBoundaryWork_dissipation)}`boxBoundaryWork_dissipation`
+identifies total work with the integrated strain contraction, and
+{forward (full := TauCeti.Stokes.boxBoundaryWork_dissipation_nonneg)}`boxBoundaryWork_dissipation_nonneg`
+gives its sign for nonnegative viscosity. For two incompressible solutions with the same viscosity,
+the box work identity gives Lorentz reciprocity with body forces. The velocities and pressures have
 the required regularity at every point of the closed box, and the equations hold in its interior.
-The results allow degenerate boxes. A constant pressure shift changes boundary work by a
-multiple of the total comparison flux.
+The results allow degenerate boxes. A constant pressure shift changes boundary work by a multiple of
+the total comparison flux.
 
-`boxBoundaryWork_sub_eq_boxBoundarySum_reciprocalFlux` identifies the difference of the two
-work integrals with the boundary flux of the reciprocal field. The stress-gradient pairing,
-strain-pressure work and work-flux divergence are integrable on arbitrary compact sets.
+{forward (full := TauCeti.Stokes.boxBoundaryWork_sub_eq_boxBoundarySum_reciprocalFlux)}`boxBoundaryWork_sub_eq_boxBoundarySum_reciprocalFlux`
+identifies the difference of the two work integrals with the boundary flux of the reciprocal field.
+The stress-gradient pairing, strain-pressure work and work-flux divergence are integrable on
+arbitrary compact sets.
 
 ## References
 
-* Sangtae Kim and Seppo J. Karrila, *Microhydrodynamics: Principles and Selected Applications*,
+* Sangtae Kim and Seppo J. Karrila, _Microhydrodynamics: Principles and Selected Applications_,
   Butterworth–Heinemann, 1991, §2.2–2.3.
-* `MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`, Mathlib's box divergence
+* {name}`MeasureTheory.integral_divergence_of_hasFDerivAt_off_countable`, Mathlib's box divergence
   theorem.
 -/
 
@@ -51,7 +56,7 @@ namespace TauCeti.Stokes
 
 variable {n : ℕ}
 
-/-- Work of the stress of `(u,p)` against the comparison field `v` on the oriented boundary
+/-- Work of the stress of $`(u,p)` against the comparison field {lean}`v` on the oriented boundary
 of a coordinate box. -/
 noncomputable def boxBoundaryWork (a b : Fin (n + 1) → ℝ) (μ : ℝ)
     (u : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ)
@@ -130,7 +135,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {s : Set (ι → ℝ)}
   {u v : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ}
 
 /-- The trace pairing of the stress with the comparison velocity gradient is integrable on a
-compact set for `C¹` velocities and continuous pressure. -/
+compact set for $`C^1` velocities and continuous pressure. -/
 theorem integrableOn_trace_transpose_stress_mul_velocityGradient (hs : IsCompact s) (μ : ℝ)
     (hu : ∀ x ∈ s, ContDiffAt ℝ 1 u x) (hp : ContinuousOn p s)
     (hv : ∀ x ∈ s, ContDiffAt ℝ 1 v x) :
@@ -141,7 +146,7 @@ theorem integrableOn_trace_transpose_stress_mul_velocityGradient (hs : IsCompact
       (continuousOn_velocityGradient hv).domRestrict).matrix_trace
   exact hc.integrableOn_compact hs
 
-/-- The strain-pressure work density is integrable on a compact set for `C¹` velocities
+/-- The strain-pressure work density is integrable on a compact set for $`C^1` velocities
 and continuous pressure. -/
 theorem integrableOn_two_mul_trace_sub_mul_trace_velocityGradient (hs : IsCompact s) (μ : ℝ)
     (hu : ∀ x ∈ s, ContDiffAt ℝ 1 u x) (hp : ContinuousOn p s)
@@ -152,8 +157,8 @@ theorem integrableOn_two_mul_trace_sub_mul_trace_velocityGradient (hs : IsCompac
   simpa only [stress_def, trace_transpose_newtonianStress_mul] using
     integrableOn_trace_transpose_stress_mul_velocityGradient (ρ := ρ) hs μ hu hp hv
 
-/-- The divergence of the work flux is integrable on a compact set for a `C²` velocity,
-`C¹` pressure and `C¹` comparison field. -/
+/-- The divergence of the work flux is integrable on a compact set for a $`C^2` velocity,
+$`C^1` pressure and $`C^1` comparison field. -/
 theorem integrableOn_trace_velocityGradient_stress_mulVec (hs : IsCompact s) (μ : ℝ)
     (hu : ∀ x ∈ s, ContDiffAt ℝ 2 u x) (hp : ∀ x ∈ s, ContDiffAt ℝ 1 p x)
     (hv : ∀ x ∈ s, ContDiffAt ℝ 1 v x) :
@@ -206,7 +211,7 @@ theorem integrableOn_dotProduct_of_stressDivergence_add_eq_zero {a b : Fin (n + 
   dsimp only at hx ⊢
   linarith
 
-/-- **Box work identity.** Integrating the momentum equation against any `C¹` comparison field
+/-- *Box work identity.* Integrating the momentum equation against any $`C^1` comparison field
 gives the boundary work plus body-force work as the strain-pressure work. -/
 theorem boxBoundaryWork_add_setIntegral_dotProduct {a b : Fin (n + 1) → ℝ} (hab : a ≤ b) (μ : ℝ)
     {u v f : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ}
@@ -245,7 +250,7 @@ theorem boxBoundaryWork_add_setIntegral_dotProduct {a b : Fin (n + 1) → ℝ} (
   rw [boxBoundaryWork_eq_boxBoundarySum]
   linarith
 
-/-- The box work identity with zero body force against an arbitrary `C¹` comparison field. -/
+/-- The box work identity with zero body force against an arbitrary $`C^1` comparison field. -/
 theorem boxBoundaryWork_eq_setIntegral_of_stressDivergence_eq_zero {a b : Fin (n + 1) → ℝ}
     (hab : a ≤ b) (μ : ℝ)
     {u v : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ}
@@ -262,11 +267,11 @@ theorem boxBoundaryWork_eq_setIntegral_of_stressDivergence_eq_zero {a b : Fin (n
   simpa using boxBoundaryWork_add_setIntegral_dotProduct hab μ hu hp hv
     (f := 0) (fun x hx ↦ by simpa using hm x hx)
 
-/-- For ordered box endpoints `a ≤ b`, a velocity that is `C²` at every point of the closed box,
-a pressure that is `C¹` at every point of the closed box, and an incompressible Stokes solution
-satisfying the Stokes equations only in the open box, boundary work plus body-force work equals
-`2 * μ` times the integral of the symmetric velocity gradient contracted with itself. The identity
-holds for any real viscosity. -/
+/-- For ordered box endpoints $`a \le b`, a velocity that is $`C^2` at every point of the closed
+box, a pressure that is $`C^1` at every point of the closed box, and an incompressible Stokes
+solution satisfying the Stokes equations only in the open box, boundary work plus body-force work
+equals $`2 \cdot \mu` times the integral of the symmetric velocity gradient contracted with itself.
+The identity holds for any real viscosity. -/
 theorem boxBoundaryWork_dissipation {a b : Fin (n + 1) → ℝ} (hab : a ≤ b) {μ : ℝ}
     {u f : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ}
     {p : (Fin (n + 1) → ℝ) → ℝ}
@@ -284,10 +289,10 @@ theorem boxBoundaryWork_dissipation {a b : Fin (n + 1) → ℝ} (hab : a ≤ b) 
   refine ae_restrict_Icc_mem_pi_Ioo.mono fun x hx ↦ ?_
   simp only [(hsol x hx).trace_velocityGradient_eq_zero, mul_zero, sub_zero]
 
-/-- For ordered box endpoints `a ≤ b`, a velocity that is `C²` at every point of the closed box,
-a pressure that is `C¹` at every point of the closed box, and an incompressible Stokes solution
-satisfying the Stokes equations only in the open box, the sum of boundary work and body-force work
-against the solution velocity is nonnegative when the viscosity is nonnegative. -/
+/-- For ordered box endpoints $`a \le b`, a velocity that is $`C^2` at every point of the closed
+box, a pressure that is $`C^1` at every point of the closed box, and an incompressible Stokes
+solution satisfying the Stokes equations only in the open box, the sum of boundary work and
+body-force work against the solution velocity is nonnegative when the viscosity is nonnegative. -/
 theorem boxBoundaryWork_dissipation_nonneg {a b : Fin (n + 1) → ℝ} (hab : a ≤ b)
     {μ : ℝ} (hμ : 0 ≤ μ)
     {u f : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ}
@@ -300,7 +305,7 @@ theorem boxBoundaryWork_dissipation_nonneg {a b : Fin (n + 1) → ℝ} (hab : a 
   exact mul_nonneg (mul_nonneg zero_le_two hμ)
     (integral_nonneg fun _ ↦ Matrix.trace_transpose_mul_self_nonneg _)
 
-/-- **Lorentz reciprocity on a box.** The total traction and body-force work of two
+/-- *Lorentz reciprocity on a box.* The total traction and body-force work of two
 incompressible solutions is symmetric. Both solutions have the same real viscosity. -/
 theorem boxBoundaryWork_reciprocity {a b : Fin (n + 1) → ℝ} (hab : a ≤ b) (μ : ℝ)
     {u v f g : (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ}

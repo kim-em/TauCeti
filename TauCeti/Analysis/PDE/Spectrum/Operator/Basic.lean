@@ -11,73 +11,83 @@ public import Mathlib.Analysis.InnerProductSpace.Laplacian
 import TauCeti.Analysis.PDE.WeakLaplacian
 import TauCeti.MeasureTheory.Function.Lp.Integral.Basic
 import TauCeti.Analysis.PDE.DirichletProblem.Poincare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet realization of a divergence-form operator
 
-Let `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` be a divergence-form operator on an open set `Ω ⊆ ℝⁿ` whose
-energy form `a` is bounded and coercive on `H¹₀(Ω)`. This file realizes `L` with the Dirichlet
-boundary condition as an unbounded operator on `L²(Ω)`, the partial linear map
-`TauCeti.PDE.dirichletOperator`. Its domain consists of the `u ∈ H¹₀(Ω)` with `L u ∈ L²(Ω)` in the
-weak sense, and it sends `u` to `L u`: `(u, f)` lies on its graph exactly when
+Let $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` be a divergence-form operator
+on an open set $`\Omega \subseteq \mathbb{R}^n` whose energy form $`a` is bounded and coercive on
+$`H^1_0(\Omega)`. This file realizes $`L` with the Dirichlet boundary condition as an unbounded
+operator on $`L^2(\Omega)`, the partial linear map {forward}`TauCeti.PDE.dirichletOperator`. Its
+domain consists of the $`u \in H^1_0(\Omega)` with $`L u \in L^2(\Omega)` in the weak sense, and it
+sends $`u` to $`L u`: $`(u, f)` lies on its graph exactly when
 
-`a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`,
+$`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`,
 
-that is, when `u` is the weak solution of the Dirichlet problem `L u = f` in `Ω`, `u = 0` on `∂Ω`
-(`TauCeti.PDE.mem_graph_dirichletOperator_iff`). For `L = -Δ` the weak condition is the
-distributional one, so the domain is `{u ∈ H¹₀(Ω) : Δu ∈ L²(Ω)}`, the values of `H¹₀(Ω)` whose
-distributional Laplacian on `Ω` is an `L²(Ω)` function
-(`TauCeti.PDE.mem_domain_dirichletOperator_laplacian_iff`). The boundary condition is
-membership in `H¹₀(Ω)`, so no regularity of `∂Ω` enters.
+that is, when $`u` is the weak solution of the Dirichlet problem $`L u = f` in $`\Omega`, $`u = 0`
+on $`\partial\Omega` ({forward}`TauCeti.PDE.mem_graph_dirichletOperator_iff`). For $`L = -\Delta`
+the weak condition is the distributional one, so the domain is
+$`\{u \in H^1_0(\Omega) : \Delta u \in L^2(\Omega)\}`, the values of $`H^1_0(\Omega)` whose
+distributional Laplacian on $`\Omega` is an $`L^2(\Omega)` function
+({forward}`TauCeti.PDE.mem_domain_dirichletOperator_laplacian_iff`). The boundary condition is
+membership in $`H^1_0(\Omega)`, so no regularity of $`\partial\Omega` enters.
 
 By coercivity the Dirichlet problem is uniquely solvable, and the realization is defined as the
-inverse of the injective solution operator `S = TauCeti.PDE.dirichletSolutionOperator`. Its
-operator theory follows from that of `S`
-(`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Inverse`,
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.Inverse`):
+inverse of the injective solution operator $`S` = {name}`TauCeti.PDE.dirichletSolutionOperator`. Its
+operator theory follows from that of $`S`
+({module}`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Inverse`,
+{module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.Inverse`):
 
-* `0` is a resolvent point with `R(0) = -S`, and on a bounded domain the resolvent is compact
-  (`TauCeti.PDE.hasCompactResolvent_dirichletOperator`);
+* $`0` is a resolvent point with $`R(0) = -S`, and on a bounded domain the resolvent is compact
+  ({forward}`TauCeti.PDE.hasCompactResolvent_dirichletOperator`);
 * on a bounded domain the spectrum is exactly the set of Dirichlet eigenvalues
-  (`TauCeti.PDE.spectrum_dirichletOperator`), and at every resolvent point `κ` the resolvent
-  sends `f` to `-u`, where `u` is a weak solution of `L u - κ u = f`
-  (`TauCeti.PDE.resolvent_dirichletOperator_apply`);
+  ({forward}`TauCeti.PDE.spectrum_dirichletOperator`), and at every resolvent point $`\kappa` the
+  resolvent sends $`f` to $`-u`, where $`u` is a weak solution of $`L u - \kappa u = f`
+  ({forward}`TauCeti.PDE.resolvent_dirichletOperator_apply`);
 * for a symmetric energy form, for instance with no drift and an almost everywhere symmetric
   principal coefficient, the realization is self-adjoint
-  (`TauCeti.PDE.isSelfAdjoint_dirichletOperator`).
+  ({forward}`TauCeti.PDE.isSelfAdjoint_dirichletOperator`).
 
-For `-Δ` on a nonempty bounded open subset of `ℝ^{n+1}` this is the self-adjoint Dirichlet
-Laplacian with compact resolvent, whose spectrum is the nondecreasing sequence of Dirichlet
-eigenvalues `0 < λ₀ ≤ λ₁ ≤ ⋯ → ∞` and which is diagonal in an orthonormal basis of `L²(Ω)`
-(`TauCeti.PDE.exists_isSelfAdjoint_dirichletOperator_laplacian`). In the generator convention
-`A = Δ`, the operator `A = -L` has spectrum `{-λₖ}`, and its resolvent at `λ` is `-R(-λ)`.
+For $`-\Delta` on a nonempty bounded open subset of $`\mathbb{R}^{n+1}` this is the self-adjoint
+Dirichlet Laplacian with compact resolvent, whose spectrum is the nondecreasing sequence of
+Dirichlet eigenvalues $`0 < \lambda_0 \le \lambda_1 \le \cdots \to \infty` and which is diagonal in
+an orthonormal basis of $`L^2(\Omega)`
+({forward}`TauCeti.PDE.exists_isSelfAdjoint_dirichletOperator_laplacian`). In the generator
+convention $`A = \Delta`, the operator $`A = -L` has spectrum $`\{-\lambda_k\}`, and its resolvent
+at $`\lambda` is $`-R(-\lambda)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.dirichletOperator`: the Dirichlet realization, with
-  `TauCeti.PDE.mem_graph_dirichletOperator_iff`, `TauCeti.PDE.mem_domain_dirichletOperator_iff`,
-  `TauCeti.PDE.isWeakSolutionDirichlet_dirichletOperator` and
-  `TauCeti.PDE.dirichletOperator_apply_eq_of_isWeakSolutionDirichlet`.
-* `TauCeti.PDE.isSelfAdjoint_dirichletOperator`: self-adjointness for a symmetric energy form.
-* `TauCeti.PDE.spectrum_dirichletOperator`: the spectrum is the Dirichlet spectrum.
-* `TauCeti.PDE.resolvent_dirichletOperator_apply`: the resolvent solves the shifted Dirichlet
-  problem.
-* `TauCeti.PDE.mem_graph_dirichletOperator_laplacian_iff` and
-  `TauCeti.PDE.mem_domain_dirichletOperator_laplacian_iff`: for `-Δ`, the graph and domain
-  through distributional Laplacians.
-* `TauCeti.PDE.neg_setIntegral_laplacian_mul_eq_setIntegral_dirichletOperator_mul`,
-  `TauCeti.PDE.dirichletOperator_apply_eq_of_forall_neg_setIntegral_laplacian_mul_eq` and their
-  unsigned forms `TauCeti.PDE.setIntegral_laplacian_mul_eq_setIntegral_neg_dirichletOperator_mul`,
-  `TauCeti.PDE.dirichletOperator_apply_eq_neg_of_forall_setIntegral_laplacian_mul_eq`: on its
-  domain, the Dirichlet Laplacian is the distributional `-Δ`.
-* `TauCeti.PDE.exists_isSelfAdjoint_dirichletOperator_laplacian`: the Dirichlet Laplacian.
+* {forward}`TauCeti.PDE.dirichletOperator`: the Dirichlet realization, with
+  {forward}`TauCeti.PDE.mem_graph_dirichletOperator_iff`,
+  {forward}`TauCeti.PDE.mem_domain_dirichletOperator_iff`,
+  {forward}`TauCeti.PDE.isWeakSolutionDirichlet_dirichletOperator` and
+  {forward}`TauCeti.PDE.dirichletOperator_apply_eq_of_isWeakSolutionDirichlet`.
+* {forward}`TauCeti.PDE.isSelfAdjoint_dirichletOperator`: self-adjointness for a symmetric energy
+  form.
+* {forward}`TauCeti.PDE.spectrum_dirichletOperator`: the spectrum is the Dirichlet spectrum.
+* {forward}`TauCeti.PDE.resolvent_dirichletOperator_apply`: the resolvent solves the shifted
+  Dirichlet problem.
+* {forward}`TauCeti.PDE.mem_graph_dirichletOperator_laplacian_iff` and
+  {forward}`TauCeti.PDE.mem_domain_dirichletOperator_laplacian_iff`: for $`-\Delta`, the graph and
+  domain through distributional Laplacians.
+* {forward}`TauCeti.PDE.neg_setIntegral_laplacian_mul_eq_setIntegral_dirichletOperator_mul`,
+  {forward}`TauCeti.PDE.dirichletOperator_apply_eq_of_forall_neg_setIntegral_laplacian_mul_eq` and
+  their unsigned forms
+  {forward}`TauCeti.PDE.setIntegral_laplacian_mul_eq_setIntegral_neg_dirichletOperator_mul`,
+  {forward}`TauCeti.PDE.dirichletOperator_apply_eq_neg_of_forall_setIntegral_laplacian_mul_eq`: on
+  its domain, the Dirichlet Laplacian is the distributional $`-\Delta`.
+* {forward}`TauCeti.PDE.exists_isSelfAdjoint_dirichletOperator_laplacian`: the Dirichlet Laplacian.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.5.1.
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.5.1.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Section 9.8.
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics IV: Analysis of Operators*,
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics IV: Analysis of Operators_,
   §XIII.14.
 -/
 
@@ -100,12 +110,13 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 /-! ### The realization -/
 
-/-- **The Dirichlet realization** of `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` on `L²(Ω)`, for an energy
-form that is coercive on `H¹₀(Ω)`. It is the inverse of the solution operator
-`S = TauCeti.PDE.dirichletSolutionOperator`, which is injective. Its domain consists of the
-values of the `u ∈ H¹₀(Ω)` with `L u ∈ L²(Ω)` weakly, and it sends such a `u` to `L u`: `(u, f)`
-lies on its graph exactly when `a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`
-(`TauCeti.PDE.mem_graph_dirichletOperator_iff`). -/
+/-- *The Dirichlet realization* of
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` on $`L^2(\Omega)`, for an energy
+form that is coercive on $`H^1_0(\Omega)`. It is the inverse of the solution operator $`S` =
+{name}`TauCeti.PDE.dirichletSolutionOperator`, which is injective. Its domain consists of the values
+of the $`u \in H^1_0(\Omega)` with $`L u \in L^2(\Omega)` weakly, and it sends such a $`u` to
+$`L u`: $`(u, f)` lies on its graph exactly when $`a(u, v) = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)` ({forward}`TauCeti.PDE.mem_graph_dirichletOperator_iff`). -/
 def dirichletOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff)) :
@@ -122,8 +133,8 @@ theorem dirichletOperator_def
         Lp ℝ 2 (mu.restrict Omega) →ₗ[ℝ] Lp ℝ 2 (mu.restrict Omega)).toPMap ⊤).inverse :=
   (rfl)
 
-/-- **The graph of the Dirichlet realization** consists of the pairs `(u, f)` for which
-`u ∈ H¹₀(Ω)` is a weak solution of `L u = f`. -/
+/-- *The graph of the Dirichlet realization* consists of the pairs $`(u, f)` for which
+$`u \in H^1_0(\Omega)` is a weak solution of $`L u = f`. -/
 theorem mem_graph_dirichletOperator_iff
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -139,8 +150,9 @@ theorem mem_graph_dirichletOperator_iff
   · rintro ⟨u, hu, hsol⟩
     rw [← eq_weakSolutionDirichlet hcoeff hcoercive hsol, hu]
 
-/-- **The domain of the Dirichlet realization**: the values of the `u ∈ H¹₀(Ω)` for which `L u`
-lies in `L²(Ω)`, that is, which weakly solve `L u = g` for some `g ∈ L²(Ω)`. -/
+/-- *The domain of the Dirichlet realization*: the values of the $`u \in H^1_0(\Omega)` for which
+$`L u` lies in $`L^2(\Omega)`, that is, which weakly solve $`L u = g` for some $`g \in L^2(\Omega)`.
+-/
 theorem mem_domain_dirichletOperator_iff
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -151,7 +163,7 @@ theorem mem_domain_dirichletOperator_iff
   simp only [LinearPMap.mem_domain_iff, mem_graph_dirichletOperator_iff]
   exact ⟨fun ⟨g, u, hu, hg⟩ => ⟨u, hu, g, hg⟩, fun ⟨u, hu, g, hg⟩ => ⟨g, u, hu, hg⟩⟩
 
-/-- The value of a weak solution of `L u = g` lies in the domain of the Dirichlet realization. -/
+/-- The value of a weak solution of $`L u = g` lies in the domain of the Dirichlet realization. -/
 theorem value_mem_domain_dirichletOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -160,8 +172,8 @@ theorem value_mem_domain_dirichletOperator
     W1p.value (u : W1p mu Omega 2) ∈ (dirichletOperator hcoeff hcoercive).domain :=
   (mem_domain_dirichletOperator_iff hcoeff hcoercive).2 ⟨u, rfl, g, hu⟩
 
-/-- **The Dirichlet realization is `L`**: if `u ∈ H¹₀(Ω)` represents `f` in its domain, then `u`
-is a weak solution of `L u = A f`. -/
+/-- *The Dirichlet realization is $`L`*: if $`u \in H^1_0(\Omega)` represents {lean}`f` in its
+domain, then {lean}`u` is a weak solution of $`L u = A f`. -/
 theorem isWeakSolutionDirichlet_dirichletOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -172,7 +184,7 @@ theorem isWeakSolutionDirichlet_dirichletOperator
     ((dirichletOperator hcoeff hcoercive).mem_graph f)
   rwa [Subtype.ext (W1p.ext_value (hw.trans hu.symm))] at hwf
 
-/-- The Dirichlet realization sends the value of a weak solution of `L u = g` to `g`. -/
+/-- The Dirichlet realization sends the value of a weak solution of $`L u = g` to {lean}`g`. -/
 theorem dirichletOperator_apply_eq_of_isWeakSolutionDirichlet
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -183,8 +195,8 @@ theorem dirichletOperator_apply_eq_of_isWeakSolutionDirichlet
     ((mem_graph_dirichletOperator_iff hcoeff hcoercive).2 ⟨u, hu, hg⟩)).symm
 
 /-- A Dirichlet eigenfunction is an eigenvector of the Dirichlet realization: if
-`a(u, v) = κ ⟪u, v⟫_{L²(Ω)}` for every `v ∈ H¹₀(Ω)`, the value of `u` lies in the domain and is
-sent to `κ u`. -/
+$`a(u, v) = \kappa \langle u, v\rangle_{L^2(\Omega)}` for every $`v \in H^1_0(\Omega)`, the value of
+{lean}`u` lies in the domain and is sent to $`\kappa u`. -/
 theorem exists_dirichletOperator_apply_eq_smul
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -199,9 +211,9 @@ theorem exists_dirichletOperator_apply_eq_smul
   exact ⟨value_mem_domain_dirichletOperator hcoeff hcoercive hsol,
     dirichletOperator_apply_eq_of_isWeakSolutionDirichlet hcoeff hcoercive rfl hsol⟩
 
-/-- **The resolvent of the Dirichlet realization solves the shifted Dirichlet problem.** At a
-point `κ` of the resolvent set, the resolvent sends `f` to `-u`, where `u` is a weak solution of
-`L u - κ u = f`. -/
+/-- *The resolvent of the Dirichlet realization solves the shifted Dirichlet problem.* At a point
+$`\kappa` of the resolvent set, the resolvent sends {lean}`f` to $`-u`, where {lean}`u` is a weak
+solution of $`L u - \kappa u = f`. -/
 theorem resolvent_dirichletOperator_apply
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -230,9 +242,9 @@ theorem resolvent_dirichletOperator_apply
 
 /-! ### Self-adjointness, resolvent and spectrum -/
 
-/-- **The Dirichlet realization of a symmetric coercive form is self-adjoint.** With no drift and
+/-- *The Dirichlet realization of a symmetric coercive form is self-adjoint.* With no drift and
 an almost everywhere symmetric principal coefficient the symmetry hypothesis is supplied by
-`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`. -/
+{name}`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`. -/
 theorem isSelfAdjoint_dirichletOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -245,7 +257,7 @@ theorem isSelfAdjoint_dirichletOperator
       (isSymmetric_dirichletSolutionOperator hcoeff hcoercive hsymm))
     (dirichletSolutionOperator_injective hcoeff hcoercive)
 
-/-- `0` is a resolvent point of the Dirichlet realization. -/
+/-- $`0` is a resolvent point of the Dirichlet realization. -/
 theorem zero_mem_continuousResolventSet_dirichletOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff)) :
@@ -253,7 +265,7 @@ theorem zero_mem_continuousResolventSet_dirichletOperator
   ContinuousLinearMap.zero_mem_continuousResolventSet_inverse_toPMap_top _
     (dirichletSolutionOperator_injective hcoeff hcoercive)
 
-/-- The resolvent of the Dirichlet realization at `0` is minus the solution operator. -/
+/-- The resolvent of the Dirichlet realization at $`0` is minus the solution operator. -/
 @[simp]
 theorem resolvent_dirichletOperator_zero
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -263,7 +275,7 @@ theorem resolvent_dirichletOperator_zero
   ContinuousLinearMap.resolvent_inverse_toPMap_top_zero _
     (dirichletSolutionOperator_injective hcoeff hcoercive)
 
-/-- **The Dirichlet realization has compact resolvent** on a bounded domain, by
+/-- *The Dirichlet realization has compact resolvent* on a bounded domain, by
 Rellich--Kondrachov. -/
 theorem hasCompactResolvent_dirichletOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -274,8 +286,9 @@ theorem hasCompactResolvent_dirichletOperator
     (dirichletSolutionOperator_injective hcoeff hcoercive)
     (isCompactOperator_dirichletSolutionOperator hcoeff hcoercive hOmega)
 
-/-- **The spectrum of the Dirichlet realization is the Dirichlet spectrum**: on a bounded domain,
-`κ` lies in the spectrum exactly when `L u = κ u` has a nonzero weak solution `u ∈ H¹₀(Ω)`. -/
+/-- *The spectrum of the Dirichlet realization is the Dirichlet spectrum*: on a bounded domain,
+$`\kappa` lies in the spectrum exactly when $`L u = \kappa u` has a nonzero weak solution
+$`u \in H^1_0(\Omega)`. -/
 theorem mem_spectrum_dirichletOperator_iff
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -312,9 +325,9 @@ open scoped Distributions
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)}
 
-/-- **The graph of the Dirichlet Laplacian.** For `-Δ`, `x = (f, g)` lies on the graph of the
-Dirichlet realization exactly when `f` is the value of some `u ∈ H¹₀(Ω)` and `-Δf = g` in the
-sense of distributions on `Ω`. -/
+/-- *The graph of the Dirichlet Laplacian.* For $`-\Delta`, $`x = (f, g)` lies on the graph of the
+Dirichlet realization exactly when $`f` is the value of some $`u \in H^1_0(\Omega)` and
+$`-\Delta f = g` in the sense of distributions on $`\Omega`. -/
 theorem mem_graph_dirichletOperator_laplacian_iff
     (hcoeff : MemLp (fun x ↦ energyIntegrand ((fun _ ↦ (1 : Matrix ι ι ℝ)) x)
       ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((0 : EuclideanSpace ℝ ι → ℝ) x)) ⊤
@@ -334,8 +347,9 @@ theorem mem_graph_dirichletOperator_laplacian_iff
   · rintro ⟨⟨u, rfl⟩, h⟩
     exact ⟨u, rfl, h⟩
 
-/-- **The domain of the Dirichlet Laplacian** is `{u ∈ H¹₀(Ω) : Δu ∈ L²(Ω)}`: the values of
-`H¹₀(Ω)` whose distributional Laplacian on `Ω` is an `L²(Ω)` function. -/
+/-- *The domain of the Dirichlet Laplacian* is
+$`\{u \in H^1_0(\Omega) : \Delta u \in L^2(\Omega)\}`: the values of $`H^1_0(\Omega)` whose
+distributional Laplacian on $`\Omega` is an $`L^2(\Omega)` function. -/
 theorem mem_domain_dirichletOperator_laplacian_iff
     (hcoeff : MemLp (fun x ↦ energyIntegrand ((fun _ ↦ (1 : Matrix ι ι ℝ)) x)
       ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((0 : EuclideanSpace ℝ ι → ℝ) x)) ⊤
@@ -351,8 +365,9 @@ theorem mem_domain_dirichletOperator_laplacian_iff
   refine and_congr_right' <| (Equiv.neg _).exists_congr fun g ↦ forall_congr' fun φ ↦ ?_
   rw [Equiv.neg_apply, Lp.integral_neg_mul, neg_eq_iff_eq_neg]
 
-/-- On its domain, the Dirichlet Laplacian is the distributional `-Δ`: for `f` in the domain,
-`-∫_Ω Δφ f = ∫_Ω (A f) φ` for every test function `φ` on `Ω`. -/
+/-- On its domain, the Dirichlet Laplacian is the distributional $`-\Delta`: for {lean}`f` in the
+domain, $`-\int_{\Omega} \Delta\varphi \, f = \int_{\Omega} (A f) \varphi` for every test function
+{lean}`φ` on $`\Omega`. -/
 theorem neg_setIntegral_laplacian_mul_eq_setIntegral_dirichletOperator_mul
     (hcoeff : MemLp (fun x ↦ energyIntegrand ((fun _ ↦ (1 : Matrix ι ι ℝ)) x)
       ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((0 : EuclideanSpace ℝ ι → ℝ) x)) ⊤
@@ -364,8 +379,8 @@ theorem neg_setIntegral_laplacian_mul_eq_setIntegral_dirichletOperator_mul
   ((mem_graph_dirichletOperator_laplacian_iff hcoeff hcoercive).1
     ((dirichletOperator hcoeff hcoercive).mem_graph f)).2 φ
 
-/-- The Dirichlet Laplacian sends `f` in its domain to `g` when `-Δf = g` in the sense of
-distributions on `Ω`. -/
+/-- The Dirichlet Laplacian sends {lean}`f` in its domain to {lean}`g` when $`-\Delta f = g` in the
+sense of distributions on $`\Omega`. -/
 theorem dirichletOperator_apply_eq_of_forall_neg_setIntegral_laplacian_mul_eq
     (hcoeff : MemLp (fun x ↦ energyIntegrand ((fun _ ↦ (1 : Matrix ι ι ℝ)) x)
       ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((0 : EuclideanSpace ℝ ι → ℝ) x)) ⊤
@@ -380,8 +395,10 @@ theorem dirichletOperator_apply_eq_of_forall_neg_setIntegral_laplacian_mul_eq
       hcoercive).2
     ⟨((mem_domain_dirichletOperator_laplacian_iff hcoeff hcoercive).1 f.property).1, hg⟩)).symm
 
-/-- On its domain, the Dirichlet Laplacian is the distributional `-Δ`, in unsigned form: for `f`
-in the domain, `∫_Ω Δφ f = ∫_Ω (-A f) φ` for every test function `φ` on `Ω`. -/
+/-- On its domain, the Dirichlet Laplacian is the distributional $`-\Delta`, in unsigned form: for
+{lean}`f` in the domain, $`\int_{\Omega} \Delta\varphi \, f = \int_{\Omega} (-A f) \varphi` for
+every test function {lean}`φ` on $`\Omega`.
+-/
 theorem setIntegral_laplacian_mul_eq_setIntegral_neg_dirichletOperator_mul
     (hcoeff : MemLp (fun x ↦ energyIntegrand ((fun _ ↦ (1 : Matrix ι ι ℝ)) x)
       ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((0 : EuclideanSpace ℝ ι → ℝ) x)) ⊤
@@ -393,8 +410,8 @@ theorem setIntegral_laplacian_mul_eq_setIntegral_neg_dirichletOperator_mul
   rw [Lp.integral_neg_mul,
     ← neg_setIntegral_laplacian_mul_eq_setIntegral_dirichletOperator_mul, neg_neg]
 
-/-- The Dirichlet Laplacian sends `f` in its domain to `-g` when `Δf = g` in the sense of
-distributions on `Ω`. -/
+/-- The Dirichlet Laplacian sends {lean}`f` in its domain to $`-g` when $`\Delta f = g` in the sense
+of distributions on $`\Omega`. -/
 theorem dirichletOperator_apply_eq_neg_of_forall_setIntegral_laplacian_mul_eq
     (hcoeff : MemLp (fun x ↦ energyIntegrand ((fun _ ↦ (1 : Matrix ι ι ℝ)) x)
       ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((0 : EuclideanSpace ℝ ι → ℝ) x)) ⊤
@@ -416,11 +433,12 @@ section Laplacian
 
 variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- **The Dirichlet Laplacian.** On a nonempty bounded open set `Ω ⊆ ℝ^{n+1}`, the Dirichlet
-realization of `-Δ` on `L²(Ω)`, with domain `{u ∈ H¹₀(Ω) : Δu ∈ L²(Ω)}`, is self-adjoint with
-compact resolvent. Its spectrum is a nondecreasing sequence `0 < λ₀ ≤ λ₁ ≤ ⋯ → ∞`, repeated
-according to multiplicity, with an orthonormal basis `(eₖ)` of `L²(Ω)` in its domain such that
-`-Δ eₖ = λₖ eₖ`. -/
+/-- *The Dirichlet Laplacian.* On a nonempty bounded open set $`\Omega \subseteq \mathbb{R}^{n+1}`,
+the Dirichlet realization of $`-\Delta` on $`L^2(\Omega)`, with domain
+$`\{u \in H^1_0(\Omega) : \Delta u \in L^2(\Omega)\}`, is self-adjoint with compact resolvent. Its
+spectrum is a nondecreasing sequence $`0 < \lambda_0 \le \lambda_1 \le \cdots \to \infty`, repeated
+according to multiplicity, with an orthonormal basis $`(e_k)` of $`L^2(\Omega)` in its domain such
+that $`-\Delta e_k = \lambda_k e_k`. -/
 theorem exists_isSelfAdjoint_dirichletOperator_laplacian
     (hOmega : IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))
     (hOmega_nonempty : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))).Nonempty) :

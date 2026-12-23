@@ -12,71 +12,79 @@ import TauCeti.Analysis.Sobolev.BesselPotential.Algebra
 import TauCeti.Analysis.Sobolev.BesselPotential.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding
 import TauCeti.Analysis.Sobolev.WeakDeriv.TemperedDistribution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic bootstrap for gauge-fixed plane vortices
 
-The framed degree-`m` plane vortex fields form the affine space `A_m^k = x_m + H^k`
-(`TauCeti.Vortex.framedFieldSpace`), and the vortex equation together with a gauge-fixing
-condition is an elliptic system on it. This file proves the corresponding regularity: a `C¹` field
-of `A_m^k`, `k ≥ 2`, whose equation and gauge-fixing defects lie in `H^k` lies in `A_m^(k+1)`.
-Hence a `C¹` vortex of `A_m^k` in the Coulomb slice through a base field lying in every `A_m^j` lies
-in every `A_m^j` and is smooth, so these solutions do not depend on the Sobolev order `k ≥ 2` used
-to define the field space.
+The framed degree-$`m` plane vortex fields form the affine space $`A_m^k = x_m + H^k`
+({name}`TauCeti.Vortex.framedFieldSpace`), and the vortex equation together with a gauge-fixing
+condition is an elliptic system on it. This file proves the corresponding regularity: a $`C^1` field
+of $`A_m^k`, $`k \ge 2`, whose equation and gauge-fixing defects lie in $`H^k` lies in $`A_m^{k+1}`.
+Hence a $`C^1` vortex of $`A_m^k` in the Coulomb slice through a base field lying in every $`A_m^j`
+lies in every $`A_m^j` and is smooth, so these solutions do not depend on the Sobolev order
+$`k \ge 2` used to define the field space.
 
-**The vacuum operator on classical fields.** At the vacuum `vacuumField` (`α = 1`, `a = 0`) the
-gauge-fixed operator `L₀ = gaugeFixedOperator vacuumField` has constant coefficients, and on
-tempered distributions it is a bijection `H^(s+1) → H^s` for every `s`
-(`TauCeti.Vortex.memSobolev_temperedVacuumOperator_iff`). For a `C¹` field `y ∈ H^s`, `s ≥ 1`,
-the classical first derivatives of `y` lie in `L²` and are its distributional derivatives
-(`TauCeti.lineDerivOp_toTemperedDistribution_ofReal_eq_of_contDiff`), so the
-classical expression `L₀ y` is the tempered vacuum operator applied to `y`. Consequently, if
-`L₀ y ∈ H^s` then `y ∈ H^(s+1)` (`TauCeti.Vortex.mem_sobolevFields_add_one_of_gaugeFixedOperator`).
+*The vacuum operator on classical fields.* At the vacuum
+{forward_lean (ns := TauCeti.Vortex)}`vacuumField` ($`\alpha = 1`, $`a = 0`) the gauge-fixed
+operator {forward_lean (ns := TauCeti.Vortex)}`L₀ = gaugeFixedOperator vacuumField` has constant
+coefficients, and on tempered distributions it is a bijection $`H^{s+1} \to H^s` for every $`s`
+({name}`TauCeti.Vortex.memSobolev_temperedVacuumOperator_iff`). For a $`C^1` field $`y \in H^s`,
+$`s \ge 1`, the classical first derivatives of $`y` lie in $`L^2` and are its distributional
+derivatives ({name}`TauCeti.lineDerivOp_toTemperedDistribution_ofReal_eq_of_contDiff`), so the
+classical expression $`L_0 y` is the tempered vacuum operator applied to $`y`. Consequently, if
+$`L_0 y \in H^s` then $`y \in H^{s+1}`
+({forward}`TauCeti.Vortex.mem_sobolevFields_add_one_of_gaugeFixedOperator`).
 
-**The gauge-fixed vortex map.** At a field `x ∈ A_m^n`, `n ≥ 2`, the operator `L_x` differs from
-`L₀` by a zeroth-order term whose coefficients are the coordinates of `x - vacuumField`. These are
-reference coordinates, smooth with bounded derivatives, plus an `H^n` tail, so the difference maps
-`H^n` to `H^n` (`TauCeti.Vortex.gaugeFixedOperator_sub_mem_sobolevFields`, in
-`TauCeti.Analysis.PDE.Vortex.EquationMap`). Let `x₀ ∈ A_m^(k+1)` be a `C¹` base field, for
-instance the reference field itself, and let `x ∈ A_m^k`, `k ≥ 2`, be a `C¹` field. Write
-`y = x - x_m`. The exact quadratic expansion of the equation about the reference field gives
+*The gauge-fixed vortex map.* At a field $`x \in A_m^n`, $`n \ge 2`, the operator $`L_x` differs
+from $`L_0` by a zeroth-order term whose coefficients are the coordinates of
+{forward_lean (ns := TauCeti.Vortex)}`x - vacuumField`. These are reference coordinates, smooth with
+bounded derivatives, plus an $`H^n` tail, so the difference maps $`H^n` to $`H^n`
+({name}`TauCeti.Vortex.gaugeFixedOperator_sub_mem_sobolevFields`, in
+{module}`TauCeti.Analysis.PDE.Vortex.EquationMap`). Let $`x_0 \in A_m^{k+1}` be a $`C^1` base field,
+for instance the reference field itself, and let $`x \in A_m^k`, $`k \ge 2`, be a $`C^1` field.
+Write $`y = x - x_m`. The exact quadratic expansion of the equation about the reference field gives
 
-`L_(x_m) y = (d₀*_(x_m) y, equation x - equation x_m - quadraticTerm y)`.
+$`L_{x_m} y = \left((d_0^*)_{x_m} y, \operatorname{equation}(x) - \operatorname{equation}(x_m) - \operatorname{quadraticTerm}(y)\right)`.
 
-The equation defect of `x_m` is smooth with compact support and the quadratic term maps `H^k` to
-`H^k`, since `H^k(ℂ)` is an algebra. The gauge-fixing row is controlled by the Coulomb condition
-relative to `x₀`, since `d₀*_(x_m) y - d₀*_(x₀) (x - x₀)` is `d₀*_(x_m) (x₀ - x_m)` plus
-products of `H^k` functions. Hence, if the equation defect of `x` and the gauge-fixing defect
-`d₀*_(x₀) (x - x₀)` lie in `H^k`, then `L₀ y ∈ H^k`, and the vacuum regularity gives `y ∈ H^(k+1)`,
-that is, `x ∈ A_m^(k+1)` (`TauCeti.Vortex.mem_framedFieldSpace_add_one_of_equation`).
+The equation defect of $`x_m` is smooth with compact support and the quadratic term maps $`H^k` to
+$`H^k`, since $`H^k(\mathbb{C})` is an algebra. The gauge-fixing row is controlled by the Coulomb
+condition relative to $`x_0`, since $`(d_0^*)_{x_m} y - (d_0^*)_{x_0} (x - x_0)` is
+$`(d_0^*)_{x_m} (x_0 - x_m)` plus products of $`H^k` functions. Hence, if the equation defect of
+$`x` and the gauge-fixing defect $`(d_0^*)_{x_0} (x - x_0)` lie in $`H^k`, then $`L_0 y \in H^k`,
+and the vacuum regularity gives $`y \in H^{k+1}`, that is, $`x \in A_m^{k+1}`
+({forward}`TauCeti.Vortex.mem_framedFieldSpace_add_one_of_equation`).
 
 For a solution of the vortex equation in the Coulomb slice through a base field lying in every
-`A_m^j`, iterating gives `x ∈ A_m^j` for every `j`, and the Sobolev embedding makes `x` smooth
-(`TauCeti.Vortex.mem_framedFieldSpace_of_equation_eq_zero`,
-`TauCeti.Vortex.contDiff_of_equation_eq_zero`). The reference field is such a base field
-(`TauCeti.Vortex.referenceField_mem_framedFieldSpace`).
+$`A_m^j`, iterating gives $`x \in A_m^j` for every $`j`, and the Sobolev embedding makes $`x` smooth
+({forward}`TauCeti.Vortex.mem_framedFieldSpace_of_equation_eq_zero`,
+{forward}`TauCeti.Vortex.contDiff_of_equation_eq_zero`). The reference field is such a base field
+({name}`TauCeti.Vortex.referenceField_mem_framedFieldSpace`).
 
-These are regularity statements for fields already assumed `C¹`. No slice theorem, which would put
-an arbitrary field of `A_m^k` into the Coulomb slice by a gauge transformation, is proved here.
+These are regularity statements for fields already assumed $`C^1`. No slice theorem, which would put
+an arbitrary field of $`A_m^k` into the Coulomb slice by a gauge transformation, is proved here.
 
 ## Main results
 
-All in the namespace `TauCeti.Vortex`:
+All in the namespace TauCeti.Vortex:
 
-* `mem_sobolevFields_add_one_of_gaugeFixedOperator`: a `C¹` field `y ∈ H^s`, `s ≥ 1`, with
-  `L₀ y ∈ H^s` lies in `H^(s+1)`.
-* `mem_framedFieldSpace_add_one_of_equation`: a `C¹` field of `A_m^k`, `k ≥ 2`, whose equation
-  defect and Coulomb defect relative to a base field of `A_m^(k+1)` lie in `H^k` lies in
-  `A_m^(k+1)`.
-* `mem_framedFieldSpace_of_equation_eq_zero`, `contDiff_of_equation_eq_zero`: a `C¹` vortex in
-  `A_m^k`, `k ≥ 2`, in the Coulomb slice through a base field lying in every `A_m^j` lies in every
-  `A_m^j` and is smooth.
+* {forward (full := TauCeti.Vortex.mem_sobolevFields_add_one_of_gaugeFixedOperator)}`mem_sobolevFields_add_one_of_gaugeFixedOperator`:
+  a $`C^1` field $`y \in H^s`, $`s \ge 1`, with $`L_0 y \in H^s` lies in $`H^{s+1}`.
+* {forward (full := TauCeti.Vortex.mem_framedFieldSpace_add_one_of_equation)}`mem_framedFieldSpace_add_one_of_equation`:
+  a $`C^1` field of $`A_m^k`, $`k \ge 2`, whose equation defect and Coulomb defect relative to a
+  base field of $`A_m^{k+1}` lie in $`H^k` lies in $`A_m^{k+1}`.
+* {forward (full := TauCeti.Vortex.mem_framedFieldSpace_of_equation_eq_zero)}`mem_framedFieldSpace_of_equation_eq_zero`,
+  {forward (full := TauCeti.Vortex.contDiff_of_equation_eq_zero)}`contDiff_of_equation_eq_zero`: a
+  $`C^1` vortex in $`A_m^k`, $`k \ge 2`, in the Coulomb slice through a base field lying in every
+  $`A_m^j` lies in every $`A_m^j` and is smooth.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -91,14 +99,14 @@ open scoped ContDiff LineDeriv SchwartzMap
 
 /-! ### Elliptic regularity of the vacuum operator on classical fields -/
 
-/-- The complexified tempered distribution of a real `L²` function on the plane. -/
+/-- The complexified tempered distribution of a real $`L^2` function on the plane. -/
 private abbrev toDistr : Lp ℝ 2 (volume : Measure ℂ) →ₗ[ℝ] 𝓢'(ℂ, ℂ) :=
   ((Lp.toTemperedDistributionCLM ℂ (volume : Measure ℂ) 2).restrictScalars ℝ).toLinearMap ∘ₗ
     Complex.ofRealCLM.compLpₗ (p := 2) (μ := (volume : Measure ℂ))
 
-/-- The tempered vacuum operator of a `C¹` field, given by `L²` representatives `u` of its
-coordinates and `u'` of their classical derivatives, is the distribution of an `L²` representative
-of the classical `L₀ y`. -/
+/-- The tempered vacuum operator of a $`C^1` field, given by $`L^2` representatives {lean}`u` of its
+coordinates and {lean}`u'` of their classical derivatives, is the distribution of an $`L^2`
+representative of the classical $`L_0 y`. -/
 private theorem exists_temperedVacuumOperator_eq {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (u : Fin 4 → Lp ℝ 2 (volume : Measure ℂ)) (u' : Fin 4 → ℂ → Lp ℝ 2 (volume : Measure ℂ))
     (huy : ∀ i, u i =ᵐ[volume] fun z ↦ y z i)
@@ -140,8 +148,9 @@ private theorem exists_temperedVacuumOperator_eq {y : ℂ → EuclideanSpace ℝ
       ring
     · rw [temperedVacuumOperator_apply_three, hD, hD, map_add, map_add, map_smul]
 
-/-- **Elliptic regularity of the vacuum operator.** A `C¹` field `y ∈ H^s`, `s ≥ 1`, whose image
-under the vacuum operator `L₀ = gaugeFixedOperator vacuumField` lies in `H^s` lies in `H^(s+1)`. -/
+/-- *Elliptic regularity of the vacuum operator.* A $`C^1` field $`y \in H^s`, $`s \ge 1`, whose
+image under the vacuum operator {forward_lean}`L₀ = gaugeFixedOperator vacuumField` lies in $`H^s`
+lies in $`H^{s+1}`. -/
 theorem mem_sobolevFields_add_one_of_gaugeFixedOperator {s : ℝ} (hs : 1 ≤ s)
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : y ∈ sobolevFields s) (hyc : ContDiff ℝ 1 y)
     (hL : gaugeFixedOperator vacuumField y ∈ sobolevFields s) : y ∈ sobolevFields (s + 1) := by
@@ -169,8 +178,9 @@ theorem mem_sobolevFields_add_one_of_gaugeFixedOperator {s : ℝ} (hs : 1 ≤ s)
 
 /-! ### The bootstrap -/
 
-/-- The Coulomb defect relative to a base field `x₀ ∈ A_m^(k+1)` controls the Coulomb defect
-relative to the reference field: if `d₀*_(x₀) (x - x₀) ∈ H^k` then `d₀*_(x_m) (x - x_m) ∈ H^k`. -/
+/-- The Coulomb defect relative to a base field $`x_0 \in A_m^{k+1}` controls the Coulomb defect
+relative to the reference field: if $`(d_0^*)_{x_0} (x - x_0) \in H^k` then
+$`(d_0^*)_{x_m} (x - x_m) \in H^k`. -/
 private theorem gaugeAdjoint_referenceField_mem {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
     (hk : 1 < k) {x₀ x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx₀ : x₀ ∈ framedFieldSpace f m (k + 1)) (hx₀c : ContDiff ℝ 1 x₀)
@@ -207,8 +217,10 @@ private theorem gaugeAdjoint_referenceField_mem {f : ContDiffBump (0 : ℝ)} {m 
     fderiv_fun_add (hdiff w (hxc.sub hx₀c) 1 z) (hdiff y₀ (hx₀c.sub hxmc) 1 z), FunLike.coe_add]
   ring
 
-/-- The equation rows of `L_(x_m) (x - x_m)` lie in `H^k` when the equation defect of `x` does:
-by the exact quadratic expansion they are `equation x - equation x_m - quadraticTerm (x - x_m)`. -/
+/-- The equation rows of $`L_{x_m} (x - x_m)` lie in $`H^k` when the equation defect of {lean}`x`
+does: by the exact quadratic expansion they are
+$`\operatorname{equation}(x) - \operatorname{equation}(x_m) - \operatorname{quadraticTerm}(x - x_m)`.
+-/
 private theorem linearizedEquation_referenceField_mem {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
     (hk : 1 < k) {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m k)
     (hxc : ContDiff ℝ 1 x) (heq : ∀ i, (fun z ↦ equation x z i) ∈ realSobolevFunctions ℂ k 2)
@@ -233,9 +245,10 @@ private theorem linearizedEquation_referenceField_mem {f : ContDiffBump (0 : ℝ
   simp only [Pi.sub_apply, hexp z, PiLp.add_apply, xm]
   ring
 
-/-- **Gauge-fixed fields gain one derivative.** Let `k ≥ 2`, let `x₀ ∈ A_m^(k+1)` be a `C¹` base
-field and let `x ∈ A_m^k` be a `C¹` field. If the equation defect of `x` and its Coulomb defect
-`d₀*_(x₀) (x - x₀)` relative to `x₀` lie in `H^k`, then `x ∈ A_m^(k+1)`. -/
+/-- *Gauge-fixed fields gain one derivative.* Let $`k \ge 2`, let $`x_0 \in A_m^{k+1}` be a $`C^1`
+base field and let $`x \in A_m^k` be a $`C^1` field. If the equation defect of {lean}`x` and its
+Coulomb defect $`(d_0^*)_{x_0} (x - x_0)` relative to {lean}`x₀` lie in $`H^k`, then
+$`x \in A_m^{k+1}`. -/
 theorem mem_framedFieldSpace_add_one_of_equation {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
     (hk : 1 < k) {x₀ x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx₀ : x₀ ∈ framedFieldSpace f m (k + 1)) (hx₀c : ContDiff ℝ 1 x₀)
@@ -263,9 +276,9 @@ theorem mem_framedFieldSpace_add_one_of_equation {f : ContDiffBump (0 : ℝ)} {m
   exact mem_framedFieldSpace.2 <| mem_sobolevFields_add_one_of_gaugeFixedOperator
     (by exact_mod_cast hk.le) hy (hxc.sub ((contDiff_referenceField f m).of_le (by simp))) hL₀
 
-/-- **Gauge-fixed vortices lie in every `A_m^j`.** Let `x₀` be a `C¹` base field lying in every
-`A_m^j`, such as the reference field. A `C¹` solution `x ∈ A_m^k`, `k ≥ 2`, of the vortex equation
-in the Coulomb slice `d₀*_(x₀) (x - x₀) = 0` lies in every `A_m^j`. -/
+/-- *Gauge-fixed vortices lie in every $`A_m^j`.* Let {lean}`x₀` be a $`C^1` base field lying in
+every $`A_m^j`, such as the reference field. A $`C^1` solution $`x \in A_m^k`, $`k \ge 2`, of the
+vortex equation in the Coulomb slice $`(d_0^*)_{x_0} (x - x_0) = 0` lies in every $`A_m^j`. -/
 theorem mem_framedFieldSpace_of_equation_eq_zero {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
     (hk : 1 < k) {x₀ x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx₀ : ∀ j : ℕ, x₀ ∈ framedFieldSpace f m j) (hx₀c : ContDiff ℝ 1 x₀)
@@ -285,9 +298,9 @@ theorem mem_framedFieldSpace_of_equation_eq_zero {f : ContDiffBump (0 : ℝ)} {m
       exact_mod_cast h
   exact framedFieldSpace_mono f m (by exact_mod_cast (Nat.le_add_left j k)) (hclimb j)
 
-/-- **Gauge-fixed vortices are smooth.** A `C¹` solution `x ∈ A_m^k`, `k ≥ 2`, of the vortex
-equation in the Coulomb slice `d₀*_(x₀) (x - x₀) = 0` through a `C¹` base field `x₀` lying in every
-`A_m^j` is smooth. -/
+/-- *Gauge-fixed vortices are smooth.* A $`C^1` solution $`x \in A_m^k`, $`k \ge 2`, of the vortex
+equation in the Coulomb slice $`(d_0^*)_{x_0} (x - x_0) = 0` through a $`C^1` base field {lean}`x₀`
+lying in every $`A_m^j` is smooth. -/
 theorem contDiff_of_equation_eq_zero {f : ContDiffBump (0 : ℝ)} {m k : ℕ}
     (hk : 1 < k) {x₀ x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx₀ : ∀ j : ℕ, x₀ ∈ framedFieldSpace f m j) (hx₀c : ContDiff ℝ 1 x₀)

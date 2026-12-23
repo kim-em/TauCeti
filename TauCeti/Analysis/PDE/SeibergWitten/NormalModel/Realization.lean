@@ -14,70 +14,81 @@ public import TauCeti.Analysis.Fredholm.Criteria
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The frozen normal model at a base frequency on `H¹`
+# The frozen normal model at a base frequency on $`H^1`
 
 Near a pseudoholomorphic curve, Taubes's rescaled large-parameter Seiberg–Witten solutions are
-modelled on `ℂ_base × ℂ_normal` by a plane vortex `x` in the normal factor. At a base frequency
-`ξ ∈ ℂ` the linearized equations act on a pair `(u, v)` of plane fields through the two rows
-(`TauCeti.SeibergWitten.frequencyNormalRow`, `TauCeti.SeibergWitten.frequencyPairedRow`)
+modelled on $`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` by a plane vortex $`x`
+in the normal factor. At a base frequency $`\xi \in \mathbb{C}` the linearized equations act on a
+pair $`(u, v)` of plane fields through the two rows
+({name}`TauCeti.SeibergWitten.frequencyNormalRow`, {name}`TauCeti.SeibergWitten.frequencyPairedRow`)
 
-`N_ξ(u, v) = L_x u - b_N(ξ) v`,  `P_ξ(u, v) = L_x* v + b_P(ξ) u`,
+$`N_{\xi}(u, v) = L_x u - b_N(\xi) v`,  $`P_{\xi}(u, v) = L_x^* v + b_P(\xi) u`,
 
-where `L_x` is the gauge-fixed vortex operator, `L_x*` its formal adjoint, and the base couplings
-`b_N(ξ) v = Re ξ • v - Im ξ • J' v` and `b_P(ξ) u = Re ξ • u + Im ξ • J u` multiply norms by
-`|ξ|` (`TauCeti.SeibergWitten.normalFrequencyCoupling`,
-`TauCeti.SeibergWitten.pairedFrequencyCoupling`). On compactly supported `C¹` fields it satisfies
-the energy identity `‖(N_ξ, P_ξ)‖² = ‖L_x u‖² + ‖L_x* v‖² + |ξ|² (‖u‖² + ‖v‖²)`
-(`TauCeti.SeibergWitten.integral_norm_sq_add_norm_sq_frequencyNormalModel`). This file realizes
-the family as a bounded operator
+where $`L_x` is the gauge-fixed vortex operator, $`L_x^*` its formal adjoint, and the base couplings
+$`b_N(\xi) v = \operatorname{Re} \xi \cdot v - \operatorname{Im} \xi \cdot J' v` and
+$`b_P(\xi) u = \operatorname{Re} \xi \cdot u + \operatorname{Im} \xi \cdot J u` multiply norms by
+$`|\xi|` ({name}`TauCeti.SeibergWitten.normalFrequencyCoupling`,
+{name}`TauCeti.SeibergWitten.pairedFrequencyCoupling`). On compactly supported $`C^1` fields it
+satisfies the energy identity
+$`\|(N_{\xi}, P_{\xi})\|^2 = \|L_x u\|^2 + \|L_x^* v\|^2 + |\xi|^2 (\|u\|^2 + \|v\|^2)`
+({name}`TauCeti.SeibergWitten.integral_norm_sq_add_norm_sq_frequencyNormalModel`). This file
+realizes the family as a bounded operator
 
-`T_ξ = sobolevFrequencyNormalModel a ξ : H¹(ℂ)⁴ × H¹(ℂ)⁴ → L²(ℂ; ℝ⁴) ⊕₂ L²(ℂ; ℝ⁴)`,
+$`T_{\xi} =` {forward_lean (ns := TauCeti.SeibergWitten)}`sobolevFrequencyNormalModel a ξ`
+$`: H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4) \oplus_2 L^2(\mathbb{C}; \mathbb{R}^4)`,
 
-built from the realizations `TauCeti.Vortex.sobolevGaugeFixedOperator` of `L_x` and
-`TauCeti.Vortex.sobolevGaugeFixedAdjoint` of `L_x*` at the `L∞` class `a` of `x`, and inverts it.
+built from the realizations {name}`TauCeti.Vortex.sobolevGaugeFixedOperator` of $`L_x` and
+{name}`TauCeti.Vortex.sobolevGaugeFixedAdjoint` of $`L_x^*` at the $`L^\infty` class $`a` of $`x`,
+and inverts it.
 
-* **The energy identity on `H¹`.** For a continuous field `x` it holds for every pair in
-  `H¹(ℂ)⁴ × H¹(ℂ)⁴` (`TauCeti.SeibergWitten.norm_sobolevFrequencyNormalModel_sq`), by density of
-  test fields. So `|ξ| ‖(u, v)‖_{L²} ≤ ‖T_ξ (u, v)‖`, and `T_ξ` is injective when `ξ ≠ 0`
-  (`TauCeti.SeibergWitten.injective_sobolevFrequencyNormalModel`).
-* **Coercivity.** At a `C¹` vortex `x` with `|α| → 1` and `∇₁ α → 0` at infinity, the coercive
-  estimates of `L_x` and `L_x*` on `H¹` upgrade this, for `ξ ≠ 0`, to
-  `‖(u, v)‖_{H¹} ≤ C ‖T_ξ (u, v)‖`
-  (`TauCeti.SeibergWitten.exists_norm_le_mul_norm_sobolevFrequencyNormalModel`), so `T_ξ` has
-  closed range.
-* **Index zero.** At `ξ = 0` the operator is the block sum of `L_x` and `L_x*`, of indices
-  `dim ker L_x` and `-dim ker L_x`, so it is Fredholm of index `0`. The family `ξ ↦ T_ξ` is
-  continuous in operator norm, and each member has a finite-dimensional kernel and a closed range,
-  so every member is Fredholm of index `0`
-  (`TauCeti.SeibergWitten.isFredholm_sobolevFrequencyNormalModel`,
-  `TauCeti.SeibergWitten.index_sobolevFrequencyNormalModel`).
-* **The inverse.** For `ξ ≠ 0`, `T_ξ` is injective of index zero, hence bijective
-  (`TauCeti.SeibergWitten.bijective_sobolevFrequencyNormalModel`), and its inverse
-  `TauCeti.SeibergWitten.sobolevFrequencyNormalModelEquiv` satisfies
-  `|ξ|² ‖(u, v)‖²_{L²} ≤ ‖f‖²` for `(u, v) = T_ξ⁻¹ f`
-  (`TauCeti.SeibergWitten.mul_norm_sq_add_norm_sq_sobolevFrequencyNormalModelEquiv_symm_le`). So
-  `T_ξ` is invertible as a bounded operator
-  (`TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel`), and
-  `ContinuousLinearMap.inverse` gives the same inverse
-  (`TauCeti.SeibergWitten.inverse_sobolevFrequencyNormalModel`).
-* **Smoothness.** `T_ξ` is affine in the `L∞` class `a` and real linear in `ξ`, so it is a smooth
-  function of the pair `(a, ξ)` in operator norm
-  (`TauCeti.SeibergWitten.contDiff_sobolevFrequencyNormalModel`).
+* *The energy identity on $`H^1`.* For a continuous field $`x` it holds for every pair in
+  $`H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4`
+  ({forward}`TauCeti.SeibergWitten.norm_sobolevFrequencyNormalModel_sq`), by density of test fields.
+  So $`|\xi| \|(u, v)\|_{L^2} \le \|T_{\xi} (u, v)\|`, and $`T_{\xi}` is injective when $`\xi \ne 0`
+  ({forward}`TauCeti.SeibergWitten.injective_sobolevFrequencyNormalModel`).
+* *Coercivity.* At a $`C^1` vortex $`x` with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at
+  infinity, the coercive estimates of $`L_x` and $`L_x^*` on $`H^1` upgrade this, for $`\xi \ne 0`,
+  to $`\|(u, v)\|_{H^1} \le C \|T_{\xi} (u, v)\|`
+  ({forward}`TauCeti.SeibergWitten.exists_norm_le_mul_norm_sobolevFrequencyNormalModel`), so
+  $`T_{\xi}` has closed range.
+* *Index zero.* At $`\xi = 0` the operator is the block sum of $`L_x` and $`L_x^*`, of indices
+  $`\dim \ker L_x` and $`-\dim \ker L_x`, so it is Fredholm of index $`0`. The family
+  $`\xi \mapsto T_{\xi}` is continuous in operator norm, and each member has a finite-dimensional
+  kernel and a closed range, so every member is Fredholm of index $`0`
+  ({forward}`TauCeti.SeibergWitten.isFredholm_sobolevFrequencyNormalModel`,
+  {forward}`TauCeti.SeibergWitten.index_sobolevFrequencyNormalModel`).
+* *The inverse.* For $`\xi \ne 0`, $`T_{\xi}` is injective of index zero, hence bijective
+  ({forward}`TauCeti.SeibergWitten.bijective_sobolevFrequencyNormalModel`), and its inverse
+  {forward}`TauCeti.SeibergWitten.sobolevFrequencyNormalModelEquiv` satisfies
+  $`|\xi|^2 \|(u, v)\|^2_{L^2} \le \|f\|^2` for $`(u, v) = T_{\xi}^{-1} f`
+  ({forward}`TauCeti.SeibergWitten.mul_norm_sq_add_norm_sq_sobolevFrequencyNormalModelEquiv_symm_le`).
+  So $`T_{\xi}` is invertible as a bounded operator
+  ({forward}`TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel`), and
+  {name}`ContinuousLinearMap.inverse` gives the same inverse
+  ({forward}`TauCeti.SeibergWitten.inverse_sobolevFrequencyNormalModel`).
+* *Smoothness.* $`T_{\xi}` is affine in the $`L^\infty` class $`a` and real linear in $`\xi`, so it
+  is a smooth function of the pair $`(a, \xi)` in operator norm
+  ({forward}`TauCeti.SeibergWitten.contDiff_sobolevFrequencyNormalModel`).
 
-A stability inequality alone does not give surjectivity: it is the index count at `ξ = 0`, where
-the kernel of `L_x` and the cokernel of `L_x*` cancel, that makes `T_ξ` onto. Here `T_ξ` is the
-full frozen-coefficient model at frequency `ξ`, with no compression or projection applied.
+A stability inequality alone does not give surjectivity: it is the index count at $`\xi = 0`, where
+the kernel of $`L_x` and the cokernel of $`L_x^*` cancel, that makes $`T_{\xi}` onto. Here
+$`T_{\xi}` is the full frozen-coefficient model at frequency $`\xi`, with no compression or
+projection applied.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.sobolevFrequencyNormalModel`: the realization `T_ξ` on `H¹`.
-* `TauCeti.SeibergWitten.sobolevFrequencyNormalModelEquiv`: its inverse for `ξ ≠ 0`.
+* {forward}`TauCeti.SeibergWitten.sobolevFrequencyNormalModel`: the realization $`T_{\xi}` on
+  $`H^1`.
+* {forward}`TauCeti.SeibergWitten.sobolevFrequencyNormalModelEquiv`: its inverse for $`\xi \ne 0`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -94,10 +105,11 @@ local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens 
 
 /-! ### The realization -/
 
-/-- **The frozen normal model at frequency `ξ` on `H¹`.** The bounded operator
-`(u, v) ↦ (L_x u - b_N(ξ) v, L_x* v + b_P(ξ) u)` from `H¹(ℂ)⁴ × H¹(ℂ)⁴` to the `L²` product
-`L²(ℂ; ℝ⁴) ⊕₂ L²(ℂ; ℝ⁴)`, whose zeroth-order coefficients are given by the `L∞` class `a` of the
-field `x`. -/
+/-- *The frozen normal model at frequency {lean}`ξ` on $`H^1`.* The bounded operator
+$`(u, v) \mapsto (L_x u - b_N(\xi) v, L_x^* v + b_P(\xi) u)` from
+$`H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4` to the $`L^2` product
+$`L^2(\mathbb{C}; \mathbb{R}^4) \oplus_2 L^2(\mathbb{C}; \mathbb{R}^4)`, whose zeroth-order
+coefficients are given by the $`L^\infty` class {lean}`a` of the field $`x`. -/
 def sobolevFrequencyNormalModel (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) (ξ : ℂ) :
     (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) × (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) →L[ℝ]
       WithLp 2 (Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ × Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤) :=
@@ -111,14 +123,14 @@ def sobolevFrequencyNormalModel (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) 
 
 variable (a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤) (ξ : ℂ)
 
-/-- The first row of the realization: `L_x u - b_N(ξ) v`. -/
+/-- The first row of the realization: $`L_x u - b_N(\xi) v`. -/
 theorem fst_sobolevFrequencyNormalModel
     (y : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) × (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)) :
     (sobolevFrequencyNormalModel a ξ y).fst = Vortex.sobolevGaugeFixedOperator a y.1 -
       (normalFrequencyCoupling ξ).compLpL 2 μ⊤ (Vortex.sobolevFieldValues y.2) := by
   simp [sobolevFrequencyNormalModel]
 
-/-- The second row of the realization: `L_x* v + b_P(ξ) u`. -/
+/-- The second row of the realization: $`L_x^* v + b_P(\xi) u`. -/
 theorem snd_sobolevFrequencyNormalModel
     (y : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) × (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)) :
     (sobolevFrequencyNormalModel a ξ y).snd = Vortex.sobolevGaugeFixedAdjoint a y.2 +
@@ -129,8 +141,8 @@ theorem snd_sobolevFrequencyNormalModel
 
 variable {a} {x : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- On a pair of test fields `(U, V)`, the first row of the realization is the classical normal row
-`L_x U - b_N(ξ) V` almost everywhere. -/
+/-- On a pair of test fields $`(U, V)`, the first row of the realization is the classical normal row
+$`L_x U - b_N(\xi) V` almost everywhere. -/
 theorem fst_sobolevFrequencyNormalModel_ofTestFunctionₗ_ae_eq (hax : a =ᵐ[μ⊤] x)
     (φ ψ : Fin 4 → 𝓓((⊤ : Opens ℂ), ℝ)) :
     (sobolevFrequencyNormalModel a ξ (fun j ↦ W1p.ofTestFunctionₗ volume ⊤ 2 (φ j),
@@ -147,8 +159,8 @@ theorem fst_sobolevFrequencyNormalModel_ofTestFunctionₗ_ae_eq (hax : a =ᵐ[μ
     Vortex.sobolevFieldValues_ofTestFunctionₗ_ae ψ] with z h₁ h₂ h₃ h₄
   rw [h₁, Pi.sub_apply, h₂, h₃, h₄, frequencyNormalRow_apply, normalFrequencyCoupling_apply]
 
-/-- On a pair of test fields `(U, V)`, the second row of the realization is the classical paired
-row `L_x* V + b_P(ξ) U` almost everywhere. -/
+/-- On a pair of test fields $`(U, V)`, the second row of the realization is the classical paired
+row $`L_x^* V + b_P(\xi) U` almost everywhere. -/
 theorem snd_sobolevFrequencyNormalModel_ofTestFunctionₗ_ae_eq (hax : a =ᵐ[μ⊤] x)
     (φ ψ : Fin 4 → 𝓓((⊤ : Opens ℂ), ℝ)) :
     (sobolevFrequencyNormalModel a ξ (fun j ↦ W1p.ofTestFunctionₗ volume ⊤ 2 (φ j),
@@ -165,10 +177,11 @@ theorem snd_sobolevFrequencyNormalModel_ofTestFunctionₗ_ae_eq (hax : a =ᵐ[μ
     Vortex.sobolevFieldValues_ofTestFunctionₗ_ae φ] with z h₁ h₂ h₃ h₄
   rw [h₁, Pi.add_apply, h₂, h₃, h₄, frequencyPairedRow_apply, pairedFrequencyCoupling_apply]
 
-/-- **The energy identity of the frozen normal model on `H¹`.** For a continuous field `x` with
-`L∞` class `a` and every pair `(u, v) ∈ H¹(ℂ)⁴ × H¹(ℂ)⁴`,
+/-- *The energy identity of the frozen normal model on $`H^1`.* For a continuous field {lean}`x`
+with $`L^\infty` class {lean}`a` and every pair
+$`(u, v) \in H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4`,
 
-`‖T_ξ (u, v)‖² = ‖L_x u‖² + ‖L_x* v‖² + |ξ|² (‖u‖²_{L²} + ‖v‖²_{L²})`. -/
+$`\|T_{\xi} (u, v)\|^2 = \|L_x u\|^2 + \|L_x^* v\|^2 + |\xi|^2 (\|u\|^2_{L^2} + \|v\|^2_{L^2})`. -/
 theorem norm_sobolevFrequencyNormalModel_sq (hx : Continuous x) (hax : a =ᵐ[μ⊤] x)
     (y : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) × (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)) :
     ‖sobolevFrequencyNormalModel a ξ y‖ ^ 2 =
@@ -214,8 +227,8 @@ theorem norm_sobolevFrequencyNormalModel_sq (hx : Continuous x) (hax : a =ᵐ[μ
     simp only [Opens.coe_top, Measure.restrict_univ]
     rw [← integral_add iN iP, integral_norm_sq_add_norm_sq_frequencyNormalModel hx hU hV hUc hVc]
 
-/-- **Clifford coercivity on `H¹`.** For a continuous field `x` with `L∞` class `a`,
-`|ξ|² (‖u‖²_{L²} + ‖v‖²_{L²}) ≤ ‖T_ξ (u, v)‖²`. -/
+/-- *Clifford coercivity on $`H^1`.* For a continuous field {lean}`x` with $`L^\infty` class
+{lean}`a`, $`|\xi|^2 (\|u\|^2_{L^2} + \|v\|^2_{L^2}) \le \|T_{\xi} (u, v)\|^2`. -/
 theorem mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq (hx : Continuous x)
     (hax : a =ᵐ[μ⊤] x)
     (y : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) × (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)) :
@@ -225,8 +238,8 @@ theorem mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq (hx : Con
   nlinarith [sq_nonneg ‖Vortex.sobolevGaugeFixedOperator a y.1‖,
     sq_nonneg ‖Vortex.sobolevGaugeFixedAdjoint a y.2‖]
 
-/-- **The frozen normal model is injective at every nonzero frequency**, for a continuous field
-`x` with `L∞` class `a`. -/
+/-- *The frozen normal model is injective at every nonzero frequency*, for a continuous field
+{lean}`x` with $`L^\infty` class {lean}`a`. -/
 theorem injective_sobolevFrequencyNormalModel (hx : Continuous x) (hax : a =ᵐ[μ⊤] x)
     (hξ : ξ ≠ 0) : Function.Injective (sobolevFrequencyNormalModel a ξ) := by
   refine (injective_iff_map_eq_zero _).2 fun y hy ↦ ?_
@@ -248,7 +261,7 @@ theorem injective_sobolevFrequencyNormalModel (hx : Continuous x) (hax : a =ᵐ[
 /-! ### Coercivity at a vortex -/
 
 /-- The integrals over a disc of the squared values of the four coordinates of a variation are
-at most its squared `L²` norm. -/
+at most its squared $`L^2` norm. -/
 private theorem sum_setIntegral_ball_value_sq_le (R : ℝ)
     (u : Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) :
     ∑ j, ∫ z in Metric.ball (0 : ℂ) R, W1p.value (u j) z ^ 2 ≤
@@ -266,9 +279,10 @@ private theorem sum_setIntegral_ball_value_sq_le (R : ℝ)
     _ = ∫ z, ‖(WithLp.toLp 2 fun j ↦ W1p.value (u j) z : EuclideanSpace ℝ (Fin 4))‖ ^ 2 :=
         integral_congr_ae (.of_forall fun z ↦ by simp [EuclideanSpace.real_norm_sq_eq])
 
-/-- **The coercive estimate of the frozen normal model at a nonzero frequency.** At a `C¹` vortex
-`x` with `|α| → 1` and `∇₁ α → 0` at infinity and with `L∞` class `a`, for `ξ ≠ 0` there is `C`
-with `‖(u, v)‖_{H¹} ≤ C ‖T_ξ (u, v)‖` for every pair in `H¹(ℂ)⁴ × H¹(ℂ)⁴`. -/
+/-- *The coercive estimate of the frozen normal model at a nonzero frequency.* At a $`C^1` vortex
+{lean}`x` with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity and with $`L^\infty` class
+{lean}`a`, for $`\xi \ne 0` there is $`C` with $`\|(u, v)\|_{H^1} \le C \|T_{\xi} (u, v)\|` for
+every pair in $`H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4`. -/
 theorem exists_norm_le_mul_norm_sobolevFrequencyNormalModel (hx : ContDiff ℝ 1 x)
     (hsol : ∀ z, Vortex.equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -318,9 +332,9 @@ theorem exists_norm_le_mul_norm_sobolevFrequencyNormalModel (hx : ContDiff ℝ 1
 
 /-! ### Smoothness in the coefficient and the frequency, and the block sum at frequency zero -/
 
-/-- **The realization is smooth in the coefficient and the frequency.** It is affine in the `L∞`
-class `a` and real linear in the frequency `ξ`, so it is a smooth function of the pair, in
-operator norm. -/
+/-- *The realization is smooth in the coefficient and the frequency.* It is affine in the
+$`L^\infty` class $`a` and real linear in the frequency $`\xi`, so it is a smooth function of the
+pair, in operator norm. -/
 theorem contDiff_sobolevFrequencyNormalModel {n : WithTop ℕ∞} :
     ContDiff ℝ n fun p : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤ × ℂ ↦
       sobolevFrequencyNormalModel p.1 p.2 := by
@@ -388,8 +402,8 @@ theorem continuous_sobolevFrequencyNormalModel : Continuous (sobolevFrequencyNor
   exact continuous_const.clm_comp ((ContinuousLinearMap.prodₗᵢ ℝ).continuous.comp
     (h₁.prodMk h₂))
 
-/-- At frequency zero the realization is the block sum of the realizations of `L_x` and
-`L_x*`. -/
+/-- At frequency zero the realization is the block sum of the realizations of $`L_x` and
+$`L_x^*`. -/
 theorem sobolevFrequencyNormalModel_zero :
     sobolevFrequencyNormalModel a 0 =
       (WithLp.prodContinuousLinearEquiv 2 ℝ _ _).symm.toContinuousLinearMap.comp
@@ -397,13 +411,13 @@ theorem sobolevFrequencyNormalModel_zero :
   refine ContinuousLinearMap.ext fun y ↦ ?_
   simp [sobolevFrequencyNormalModel, Prod.map_def]
 
-/-- At frequency zero the first row of the realization is `L_x u`. -/
+/-- At frequency zero the first row of the realization is $`L_x u`. -/
 theorem fst_sobolevFrequencyNormalModel_zero
     (y : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) × (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)) :
     (sobolevFrequencyNormalModel a 0 y).fst = Vortex.sobolevGaugeFixedOperator a y.1 := by
   simp [sobolevFrequencyNormalModel_zero]
 
-/-- At frequency zero the second row of the realization is `L_x* v`. -/
+/-- At frequency zero the second row of the realization is $`L_x^* v`. -/
 theorem snd_sobolevFrequencyNormalModel_zero
     (y : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) × (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)) :
     (sobolevFrequencyNormalModel a 0 y).snd = Vortex.sobolevGaugeFixedAdjoint a y.2 := by
@@ -419,8 +433,8 @@ variable (hx : ContDiff ℝ 1 x) (hsol : ∀ z, Vortex.equation x z = 0)
   (hax : a =ᵐ[μ⊤] x)
 include hx hsol hlim hcov hax
 
-/-- At frequency zero, at a vortex, the realization is Fredholm of index `0`: the index
-`dim ker L_x` of `L_x` and the index `-dim ker L_x` of `L_x*` cancel. -/
+/-- At frequency zero, at a vortex, the realization is Fredholm of index $`0`: the index
+$`\dim \ker L_x` of $`L_x` and the index $`-\dim \ker L_x` of $`L_x^*` cancel. -/
 private theorem isFredholm_sobolevFrequencyNormalModel_zero :
     (sobolevFrequencyNormalModel a 0).IsFredholm ∧ (sobolevFrequencyNormalModel a 0).index = 0 := by
   have := Vortex.finiteDimensional_ker_sobolevGaugeFixedOperator hx hsol hlim hcov hax
@@ -436,8 +450,8 @@ private theorem isFredholm_sobolevFrequencyNormalModel_zero :
       hlim hax]
   ring
 
-/-- **The frozen normal model is Fredholm at every frequency**, at a `C¹` vortex `x` with
-`|α| → 1` and `∇₁ α → 0` at infinity. -/
+/-- *The frozen normal model is Fredholm at every frequency*, at a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity. -/
 theorem isFredholm_sobolevFrequencyNormalModel : (sobolevFrequencyNormalModel a ξ).IsFredholm := by
   have h0 := isFredholm_sobolevFrequencyNormalModel_zero hx hsol hlim hcov hax
   refine ContinuousOn.isFredholm_of_isPreconnected
@@ -455,8 +469,8 @@ theorem isFredholm_sobolevFrequencyNormalModel : (sobolevFrequencyNormalModel a 
         rw [Real.coe_toNNReal _ hC]; exact h y).isClosedEmbedding
           (sobolevFrequencyNormalModel a ζ).uniformContinuous).isClosed_range
 
-/-- **The frozen normal model has index `0` at every frequency**, at a `C¹` vortex `x` with
-`|α| → 1` and `∇₁ α → 0` at infinity. -/
+/-- *The frozen normal model has index $`0` at every frequency*, at a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity. -/
 theorem index_sobolevFrequencyNormalModel : (sobolevFrequencyNormalModel a ξ).index = 0 := by
   rw [← (isFredholm_sobolevFrequencyNormalModel_zero hx hsol hlim hcov hax).2]
   exact ContinuousOn.index_eq_of_isPreconnected
@@ -464,8 +478,8 @@ theorem index_sobolevFrequencyNormalModel : (sobolevFrequencyNormalModel a ξ).i
     (fun ζ _ ↦ isFredholm_sobolevFrequencyNormalModel ζ hx hsol hlim hcov hax) isPreconnected_univ
     (Set.mem_univ ξ) (Set.mem_univ 0)
 
-/-- **The frozen normal model is invertible at every nonzero frequency**, at a `C¹` vortex `x`
-with `|α| → 1` and `∇₁ α → 0` at infinity: it is injective of index `0`. -/
+/-- *The frozen normal model is invertible at every nonzero frequency*, at a $`C^1` vortex {lean}`x`
+with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity: it is injective of index $`0`. -/
 theorem bijective_sobolevFrequencyNormalModel (hξ : ξ ≠ 0) :
     Function.Bijective (sobolevFrequencyNormalModel a ξ) := by
   have := (isFredholm_sobolevFrequencyNormalModel ξ hx hsol hlim hcov hax).finite_coker
@@ -473,9 +487,11 @@ theorem bijective_sobolevFrequencyNormalModel (hξ : ξ ≠ 0) :
     (injective_sobolevFrequencyNormalModel ξ hx.continuous hax hξ)
     (index_sobolevFrequencyNormalModel ξ hx hsol hlim hcov hax)
 
-/-- **The inverse of the frozen normal model** at a nonzero frequency `ξ`, at a `C¹` vortex `x`
-with `|α| → 1` and `∇₁ α → 0` at infinity: the realization as an isomorphism
-`H¹(ℂ)⁴ × H¹(ℂ)⁴ ≃ L²(ℂ; ℝ⁴) ⊕₂ L²(ℂ; ℝ⁴)`. -/
+/-- *The inverse of the frozen normal model* at a nonzero frequency {lean}`ξ`, at a $`C^1` vortex
+{lean}`x` with $`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity: the realization as an
+isomorphism
+$`H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4 \simeq L^2(\mathbb{C}; \mathbb{R}^4) \oplus_2 L^2(\mathbb{C}; \mathbb{R}^4)`.
+-/
 def sobolevFrequencyNormalModelEquiv (hξ : ξ ≠ 0) :
     ((Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) × (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)) ≃L[ℝ]
       WithLp 2 (Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ × Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤) :=
@@ -497,14 +513,14 @@ theorem toContinuousLinearMap_sobolevFrequencyNormalModelEquiv (hξ : ξ ≠ 0) 
       sobolevFrequencyNormalModel a ξ :=
   ContinuousLinearEquiv.coe_ofBijective _ _ _
 
-/-- **The realization is invertible at every nonzero frequency**, at a `C¹` vortex `x` with
-`|α| → 1` and `∇₁ α → 0` at infinity. -/
+/-- *The realization is invertible at every nonzero frequency*, at a $`C^1` vortex {lean}`x` with
+$`|\alpha| \to 1` and $`\nabla_1 \alpha \to 0` at infinity. -/
 theorem isInvertible_sobolevFrequencyNormalModel (hξ : ξ ≠ 0) :
     (sobolevFrequencyNormalModel a ξ).IsInvertible :=
   ⟨_, toContinuousLinearMap_sobolevFrequencyNormalModelEquiv ξ hx hsol hlim hcov hax hξ⟩
 
-/-- **The inverse of the realization at a nonzero frequency** is the inverse of the isomorphism
-`TauCeti.SeibergWitten.sobolevFrequencyNormalModelEquiv`. -/
+/-- *The inverse of the realization at a nonzero frequency* is the inverse of the isomorphism
+{name}`TauCeti.SeibergWitten.sobolevFrequencyNormalModelEquiv`. -/
 theorem inverse_sobolevFrequencyNormalModel (hξ : ξ ≠ 0) :
     (sobolevFrequencyNormalModel a ξ).inverse =
       ((sobolevFrequencyNormalModelEquiv ξ hx hsol hlim hcov hax hξ).symm :
@@ -513,7 +529,7 @@ theorem inverse_sobolevFrequencyNormalModel (hξ : ξ ≠ 0) :
   rw [← toContinuousLinearMap_sobolevFrequencyNormalModelEquiv ξ hx hsol hlim hcov hax hξ,
     ContinuousLinearMap.inverse_equiv]
 
-/-- The realization undoes its inverse: `T_ξ (T_ξ⁻¹ f) = f`. -/
+/-- The realization undoes its inverse: $`T_{\xi} (T_{\xi}^{-1} f) = f`. -/
 theorem sobolevFrequencyNormalModel_sobolevFrequencyNormalModelEquiv_symm_apply (hξ : ξ ≠ 0)
     (f : WithLp 2 (Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ × Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤)) :
     sobolevFrequencyNormalModel a ξ
@@ -521,8 +537,8 @@ theorem sobolevFrequencyNormalModel_sobolevFrequencyNormalModelEquiv_symm_apply 
   rw [← coe_sobolevFrequencyNormalModelEquiv ξ hx hsol hlim hcov hax hξ,
     ContinuousLinearEquiv.apply_symm_apply]
 
-/-- **The `L²` bound of the inverse**: for `(u, v) = T_ξ⁻¹ f`,
-`|ξ|² (‖u‖²_{L²} + ‖v‖²_{L²}) ≤ ‖f‖²`. -/
+/-- *The $`L^2` bound of the inverse*: for $`(u, v) = T_{\xi}^{-1} f`,
+$`|\xi|^2 (\|u\|^2_{L^2} + \|v\|^2_{L^2}) \le \|f\|^2`. -/
 theorem mul_norm_sq_add_norm_sq_sobolevFrequencyNormalModelEquiv_symm_le (hξ : ξ ≠ 0)
     (f : WithLp 2 (Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ × Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤)) :
     ‖ξ‖ ^ 2 * (‖Vortex.sobolevFieldValues

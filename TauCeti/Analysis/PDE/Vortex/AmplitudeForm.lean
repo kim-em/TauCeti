@@ -10,56 +10,63 @@ public import TauCeti.Analysis.PDE.Vortex.EndFraming
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Complex.Polynomial.ProdSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Every framed plane vortex is a reconstructed amplitude field
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has connection
-`a = i (b₁ ds + b₂ dt)` and section `α = 2 (p + i q)`. For an effective divisor `D` put
-`f(w) = ∏_{a ∈ D} (w - a)`. For a real function `u`, the field `TauCeti.Vortex.amplitudeField u f`
-has section `exp(u) f` and connection `i (-∂₂u ds + ∂₁u dt)`. It is a vortex exactly when `u`
-solves the regularized scalar equation
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has
+connection $`a = i (b_1 \, ds + b_2 \, dt)` and section $`\alpha = 2 (p + i q)`. For an effective
+divisor $`D` put $`f(w) = \prod_{a \in D} (w - a)`. For a real function $`u`, the field
+{forward_lean}`TauCeti.Vortex.amplitudeField u f` has section $`\exp(u) f` and connection
+$`i (-\partial_2 u \, ds + \partial_1 u \, dt)`. It is a vortex exactly when $`u` solves the
+regularized scalar equation
 
-`Δu = (exp(2u) |f|² - 1) / 8`,
+$`\Delta u = (\exp(2u) |f|^2 - 1) / 8`,
 
-and it has the degree-`m` end framing, `m = |D|`, exactly when `u + m log |z| → 0`
-(`TauCeti.Vortex.equation_amplitudeField_eq_zero_iff`,
-`TauCeti.Vortex.tendsto_sectionValue_amplitudeField_mul_inv_phase_iff_log`).
+and it has the degree-$`m` end framing, $`m = |D|`, exactly when $`u + m \log |z| \to 0`
+({name}`TauCeti.Vortex.equation_amplitudeField_eq_zero_iff`,
+{name}`TauCeti.Vortex.tendsto_sectionValue_amplitudeField_mul_inv_phase_iff_log`).
 
-This file proves the converse reconstruction: **every** smooth vortex with the degree-`m` end
-framing and zero divisor `D` is a smooth framed gauge transform of such an amplitude field
-(`TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`). The amplitude is determined by
-the vortex: `exp(u) |f| = |α|`, so `2 u = log |α|² - log |f|²` off the zeros of `f`
-(`TauCeti.Vortex.exp_mul_norm_eq_norm_sectionValue`), and two amplitudes giving gauge-equivalent
-fields coincide (`TauCeti.Vortex.eq_of_framedGaugeGroup_smul_amplitudeField_eq`). Consequently a
-smooth framed vortex with divisor `D` exists exactly when the scalar boundary problem for `D` has a
-smooth solution (`TauCeti.Vortex.exists_equation_eq_zero_iff_exists_laplacian_eq`).
+This file proves the converse reconstruction: *every* smooth vortex with the degree-$`m` end framing
+and zero divisor $`D` is a smooth framed gauge transform of such an amplitude field
+({forward}`TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`). The amplitude is
+determined by the vortex: $`\exp(u) |f| = |\alpha|`, so $`2 u = \log |\alpha|^2 - \log |f|^2` off
+the zeros of $`f` ({forward}`TauCeti.Vortex.exp_mul_norm_eq_norm_sectionValue`), and two amplitudes
+giving gauge-equivalent fields coincide
+({forward}`TauCeti.Vortex.eq_of_framedGaugeGroup_smul_amplitudeField_eq`). Consequently a smooth
+framed vortex with divisor $`D` exists exactly when the scalar boundary problem for $`D` has a
+smooth solution ({forward}`TauCeti.Vortex.exists_equation_eq_zero_iff_exists_laplacian_eq`).
 
-The argument compares the vortex `x` with the field of section `f` and zero connection. Their
-sections have the same zero multiplicities, so `α_x = h f` for a smooth nowhere-vanishing `h`
-(`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_prod_sub`, from
-`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul`). Off the zeros of `f`, the scalar equations
-`Δ log |α|² = (|α|² - 1) / 4` for `x` and `Δ log |f|² = 0` give the regularized equation for
-`u = log |h|` (`TauCeti.Vortex.laplacian_log_norm_eq`); it extends across the finitely many zeros
-by continuity (`TauCeti.Vortex.laplacian_log_norm_eq_of_dense`). Hence `amplitudeField u f` is a
-smooth vortex with the same end framing and divisor as `x`, and Taubes's uniqueness theorem
-(`TauCeti.Vortex.existsUnique_framedGaugeGroup_smul_eq`) supplies the framed gauge.
+The argument compares the vortex $`x` with the field of section $`f` and zero connection. Their
+sections have the same zero multiplicities, so $`\alpha_x = h f` for a smooth nowhere-vanishing $`h`
+({forward}`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_prod_sub`, from
+{name}`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul`). Off the zeros of $`f`, the scalar
+equations $`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4` for $`x` and $`\Delta \log |f|^2 = 0`
+give the regularized equation for $`u = \log |h|` ({name}`TauCeti.Vortex.laplacian_log_norm_eq`); it
+extends across the finitely many zeros by continuity
+({name}`TauCeti.Vortex.laplacian_log_norm_eq_of_dense`). Hence
+{forward_lean (ns := TauCeti.Vortex)}`amplitudeField u f` is a smooth vortex with the same end
+framing and divisor as $`x`, and Taubes's uniqueness theorem
+({name}`TauCeti.Vortex.existsUnique_framedGaugeGroup_smul_eq`) supplies the framed gauge.
 
 ## Main results
 
-* `TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`: every smooth framed vortex with
-  divisor `D` is a framed gauge transform of the amplitude field of a smooth solution of the
-  scalar boundary problem for `D`.
-* `TauCeti.Vortex.exp_mul_norm_eq_norm_sectionValue`,
-  `TauCeti.Vortex.eq_of_framedGaugeGroup_smul_amplitudeField_eq`: the amplitude is determined by
-  the gauge orbit.
-* `TauCeti.Vortex.exists_equation_eq_zero_iff_exists_laplacian_eq`: existence of a smooth framed
-  vortex with divisor `D` is equivalent to solvability of the scalar boundary problem.
+* {forward}`TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`: every smooth framed
+  vortex with divisor $`D` is a framed gauge transform of the amplitude field of a smooth solution
+  of the scalar boundary problem for $`D`.
+* {forward}`TauCeti.Vortex.exp_mul_norm_eq_norm_sectionValue`,
+  {forward}`TauCeti.Vortex.eq_of_framedGaugeGroup_smul_amplitudeField_eq`: the amplitude is
+  determined by the gauge orbit.
+* {forward}`TauCeti.Vortex.exists_equation_eq_zero_iff_exists_laplacian_eq`: existence of a smooth
+  framed vortex with divisor $`D` is equivalent to solvability of the scalar boundary problem.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg-Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -72,8 +79,8 @@ namespace TauCeti.Vortex
 open Complex Filter Polynomial InnerProductSpace Laplacian
 open scoped Topology ContDiff
 
-/-- **The amplitude is determined by the vortex.** If a framed gauge transform of the amplitude
-field `amplitudeField u f` is `x`, then `exp(u) |f| = |α_x|`. -/
+/-- *The amplitude is determined by the vortex.* If a framed gauge transform of the amplitude
+field {lean}`amplitudeField u f` is {lean}`x`, then $`\exp(u) |f| = |\alpha_x|`. -/
 theorem exp_mul_norm_eq_norm_sectionValue {x : ℂ → EuclideanSpace ℝ (Fin 4)} {u : ℂ → ℝ}
     {f : ℂ → ℂ} {g : framedGaugeGroup} (hx : g • amplitudeField u f = x) (z : ℂ) :
     Real.exp (u z) * ‖f z‖ = ‖sectionValue x z‖ := by
@@ -81,7 +88,7 @@ theorem exp_mul_norm_eq_norm_sectionValue {x : ℂ → EuclideanSpace ℝ (Fin 4
     one_mul, sectionValue_amplitudeField, norm_mul, norm_real, Real.norm_eq_abs,
     abs_of_pos (Real.exp_pos _)]
 
-/-- **Uniqueness of the amplitude.** If `f` vanishes only on a set with dense complement, two
+/-- *Uniqueness of the amplitude.* If {lean}`f` vanishes only on a set with dense complement, two
 continuous amplitudes whose amplitude fields are related by framed gauge transformations are
 equal. -/
 theorem eq_of_framedGaugeGroup_smul_amplitudeField_eq {u u' : ℂ → ℝ} (hu : Continuous u)
@@ -93,9 +100,10 @@ theorem eq_of_framedGaugeGroup_smul_amplitudeField_eq {u u' : ℂ → ℝ} (hu :
     (exp_mul_norm_eq_norm_sectionValue rfl z).symm
   exact mul_right_cancel₀ hfz.ne' this
 
-/-- **The section is a smooth unit times the divisor polynomial.** Let `x` have `Cᵏ` connection
-coefficients, `k ≥ 1`, differentiable section, vanishing holomorphicity rows and zero divisor `D`.
-Then `α = h ∏_{a ∈ D} (w - a)` for a nowhere-vanishing function `h` of class `Cᵏ`. -/
+/-- *The section is a smooth unit times the divisor polynomial.* Let {lean}`x` have $`C^k`
+connection coefficients, $`k \ge 1`, differentiable section, vanishing holomorphicity rows and zero
+divisor {lean}`D`. Then $`\alpha = h \prod_{a \in D} (w - a)` for a nowhere-vanishing function $`h`
+of class $`C^k`. -/
 theorem exists_contDiff_sectionValue_eq_mul_prod_sub {x : ℂ → EuclideanSpace ℝ (Fin 4)} {k : ℕ∞}
     (hk : 1 ≤ k) (hb₁ : ContDiff ℝ k (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ k (fun w ↦ x w 1))
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -120,11 +128,12 @@ theorem exists_contDiff_sectionValue_eq_mul_prod_sub {x : ℂ → EuclideanSpace
       continuous_const D))
   exact ⟨h, hh, hh₀, fun z ↦ by simpa [y, sectionValue_amplitudeField] using hα z⟩
 
-/-- **Every framed vortex is a reconstructed amplitude field.** Let `x` be a smooth solution of
-the vortex equation on the plane with the degree-`m` end framing `α(z) (z / |z|)⁻ᵐ → 1`, and let
-`D` be its zero divisor. Put `f(w) = ∏_{a ∈ D} (w - a)`. Then there is a smooth solution `u` of the
-regularized scalar equation `Δu = (exp(2u) |f|² - 1) / 8` with `u + m log |z| → 0` at infinity,
-and a smooth framed gauge `g` with `g • amplitudeField u f = x`. -/
+/-- *Every framed vortex is a reconstructed amplitude field.* Let {lean}`x` be a smooth solution of
+the vortex equation on the plane with the degree-{lean}`m` end framing
+$`\alpha(z) (z / |z|)^{-m} \to 1`, and let {lean}`D` be its zero divisor. Put
+$`f(w) = \prod_{a \in D} (w - a)`. Then there is a smooth solution $`u` of the regularized scalar
+equation $`\Delta u = (\exp(2u) |f|^2 - 1) / 8` with $`u + m \log |z| \to 0` at infinity, and a
+smooth framed gauge $`g` with $`g \cdot \operatorname{amplitudeField}(u, f) = x`. -/
 theorem exists_framedGaugeGroup_smul_amplitudeField_eq {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ContDiff ℝ ∞ x) (hsol : ∀ z, equation x z = 0) {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -190,11 +199,11 @@ theorem exists_framedGaugeGroup_smul_amplitudeField_eq {x : ℂ → EuclideanSpa
       hu.continuous D))
   exact ⟨u, hu, hΔ, hbc, g, hg⟩
 
-/-- **Framed vortices with divisor `D` exist exactly when the scalar boundary problem is
-solvable.** For an effective divisor `D` of degree `m` put `f(w) = ∏_{a ∈ D} (w - a)`. There is a
-smooth solution of the vortex equation on the plane with the degree-`m` end framing and zero
-divisor `D` if and only if there is a smooth solution `u` of `Δu = (exp(2u) |f|² - 1) / 8` with
-`u + m log |z| → 0` at infinity. -/
+/-- *Framed vortices with divisor {lean}`D` exist exactly when the scalar boundary problem is
+solvable.* For an effective divisor {lean}`D` of degree $`m` put $`f(w) = \prod_{a \in D} (w - a)`.
+There is a smooth solution of the vortex equation on the plane with the degree-$`m` end framing and
+zero divisor {lean}`D` if and only if there is a smooth solution $`u` of
+$`\Delta u = (\exp(2u) |f|^2 - 1) / 8` with $`u + m \log |z| \to 0` at infinity. -/
 theorem exists_equation_eq_zero_iff_exists_laplacian_eq (D : Multiset ℂ) :
     (∃ x : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ ∞ x ∧ (∀ z, equation x z = 0) ∧
       Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ Multiset.card D)⁻¹)

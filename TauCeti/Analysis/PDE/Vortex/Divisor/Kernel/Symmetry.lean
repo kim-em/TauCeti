@@ -13,108 +13,124 @@ public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.AffineIsom
 import TauCeti.Algebra.Polynomial.BigOperators
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.Linearization
 import TauCeti.RingTheory.Polynomial.SymmetricPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Translation and rotation laws of the kernel frame and the `L²` metric of plane vortices
+# Translation and rotation laws of the kernel frame and the $`L^2` metric of plane vortices
 
-For `c ∈ ℂᵐ`, `m ≥ 1`, let `y_c` be the normalized plane vortex whose zero divisor has the
-symmetric coordinates `c` (`TauCeti.Vortex.normalizedVortex`), let
-`E_c : ker L_{y_c} ≃ ℂᵐ` be the divisor coordinates on the kernel of its gauge-fixed operator
-(`TauCeti.Vortex.normalizedVortexKernelEquiv`), `F_c : v ↦ [E_c⁻¹ v]` the kernel frame with values
-in `L²(ℂ; ℝ⁴)` (`TauCeti.Vortex.normalizedVortexKernelFrame`) and
-`g_c(v, w) = ⟪F_c v, F_c w⟫` the `L²` metric of the kernel bundle in divisor coordinates
-(`TauCeti.Vortex.normalizedVortexKernelMetric`). The normalized vortices move with the symmetries
-of the plane up to explicit framed gauges (`TauCeti.Analysis.PDE.Vortex.Divisor.Symmetry`):
+For $`c \in \mathbb{C}^m`, $`m \ge 1`, let $`y_c` be the normalized plane vortex whose zero divisor
+has the symmetric coordinates $`c` ({name}`TauCeti.Vortex.normalizedVortex`), let
+$`E_c : \ker L_{y_c} \simeq \mathbb{C}^m` be the divisor coordinates on the kernel of its
+gauge-fixed operator ({name}`TauCeti.Vortex.normalizedVortexKernelEquiv`),
+$`F_c : v \mapsto [E_c^{-1} v]` the kernel frame with values in $`L^2(\mathbb{C}; \mathbb{R}^4)`
+({name}`TauCeti.Vortex.normalizedVortexKernelFrame`) and $`g_c(v, w) = \langle F_c v, F_c w \rangle`
+the $`L^2` metric of the kernel bundle in divisor coordinates
+({name}`TauCeti.Vortex.normalizedVortexKernelMetric`). The normalized vortices move with the
+symmetries of the plane up to explicit framed gauges
+({module}`TauCeti.Analysis.PDE.Vortex.Divisor.Symmetry`):
 
-* `y_(c^u) = u⁻ᵐ · R_u y_c` for a rotation `u` (`TauCeti.Vortex.normalizedVortex_rotateCoeff`),
-  where `c^u = TauCeti.Vortex.rotateCoeff u c` are the coefficients of `u⁻ᵐ P_c(u ·)`;
-* `y_(c + a) = h · T_a y_c` for a translation `a`
-  (`TauCeti.Vortex.normalizedVortex_translateCoeff`),
-  where `c + a = TauCeti.Polynomial.translateCoeff a c` are the coefficients of `P_c(· + a)` and
-  `h` is the normalizing translation gauge (`TauCeti.Vortex.normalizingTranslationGauge`).
+* $`y_{c^u} = u^{-m} \cdot R_u y_c` for a rotation $`u`
+  ({name}`TauCeti.Vortex.normalizedVortex_rotateCoeff`), where
+  $`c^u = \operatorname{rotateCoeff}(u, c)` ({name}`TauCeti.Vortex.rotateCoeff`) are the
+  coefficients of $`u^{-m} P_c(u \cdot)`;
+* $`y_{c + a} = h \cdot T_a y_c` for a translation $`a`
+  ({name}`TauCeti.Vortex.normalizedVortex_translateCoeff`), where
+  $`c + a = \operatorname{translateCoeff}(a, c)` ({name}`TauCeti.Polynomial.translateCoeff`) are the
+  coefficients of $`P_c(\cdot + a)` and $`h` is the normalizing translation gauge
+  ({name}`TauCeti.Vortex.normalizingTranslationGauge`).
 
 This file shows that the kernel frames, the divisor coordinates and the metric move in the same
 way, so that the moving kernel bundle over the divisor space, with its metric, is equivariant
 under the rigid motions of the plane.
 
-**Divisor variations.** A kernel element `y` of `L_x` has divisor variation `R` at the zero
-divisor `D` of `x` when `P_D α_y = α_x (P_D G + R)` for a continuous `G`
-(`TauCeti.Vortex.IsDivisorVariation`), where `α` denotes the section and `P_D = ∏_{a ∈ D} (X - a)`.
-This relation is preserved by the symmetries:
+*Divisor variations.* A kernel element $`y` of $`L_x` has divisor variation $`R` at the zero divisor
+$`D` of $`x` when $`P_D \alpha_y = \alpha_x (P_D G + R)` for a continuous $`G`
+({name}`TauCeti.Vortex.IsDivisorVariation`), where $`\alpha` denotes the section and
+$`P_D = \prod_{a \in D} (X - a)`. This relation is preserved by the symmetries:
 
-* a gauge transformation `u` of `x` together with the linear gauge action of `u` on `y` keeps `D`
-  and `R`, since `α_y` and `α_x` are both multiplied by `u`
-  (`TauCeti.Vortex.IsDivisorVariation.gaugeTransform`);
-* translating `x` and `y` by `a` moves `D` by `-a` and replaces `R` by `R(· + a)`
-  (`TauCeti.Vortex.IsDivisorVariation.translateField`);
-* rotating `x` and `y` by `u` multiplies `D` by `u⁻¹` and replaces `R` by `u⁻ᵐ R(u ·)`, with
-  `m` the degree of `D`, since `∏_{a ∈ D} (w - u⁻¹ a) = u⁻ᵐ P_D(u w)`
-  (`TauCeti.Vortex.IsDivisorVariation.rotateField`).
+* a gauge transformation $`u` of $`x` together with the linear gauge action of $`u` on $`y` keeps
+  $`D` and $`R`, since $`\alpha_y` and $`\alpha_x` are both multiplied by $`u`
+  ({forward}`TauCeti.Vortex.IsDivisorVariation.gaugeTransform`);
+* translating $`x` and $`y` by $`a` moves $`D` by $`-a` and replaces $`R` by $`R(\cdot + a)`
+  ({forward}`TauCeti.Vortex.IsDivisorVariation.translateField`);
+* rotating $`x` and $`y` by $`u` multiplies $`D` by $`u^{-1}` and replaces $`R` by
+  $`u^{-m} R(u \cdot)`, with $`m` the degree of $`D`, since
+  $`\prod_{a \in D} (w - u^{-1} a) = u^{-m} P_D(u w)`
+  ({forward}`TauCeti.Vortex.IsDivisorVariation.rotateField`).
 
 The gauge-fixed kernel itself moves with the field: gauge transformations, translations and
-rotations of `x` carry `gaugeFixedKernel x` into the kernel at the moved field
-(`TauCeti.Vortex.gaugeLinearAction_mem_gaugeFixedKernel`,
-`TauCeti.Vortex.translateField_mem_gaugeFixedKernel`,
-`TauCeti.Vortex.rotateField_mem_gaugeFixedKernel`).
+rotations of $`x` carry {forward_lean (ns := TauCeti.Vortex.IsDivisorVariation)}`gaugeFixedKernel x`
+into the kernel at the moved field ({name}`TauCeti.Vortex.gaugeLinearAction_mem_gaugeFixedKernel`,
+{name}`TauCeti.Vortex.translateField_mem_gaugeFixedKernel`,
+{name}`TauCeti.Vortex.rotateField_mem_gaugeFixedKernel`).
 
-**The divisor coordinates.** Since `E_c` is characterized by divisor variations
-(`TauCeti.Vortex.normalizedVortexKernelEquiv_eq_iff`), the kernel field with rotated coordinates
-is the rotated kernel field in the changed line frame, and the kernel field with translated
-coordinates is the translated kernel field transformed by `h`:
+*The divisor coordinates.* Since $`E_c` is characterized by divisor variations
+({name}`TauCeti.Vortex.normalizedVortexKernelEquiv_eq_iff`), the kernel field with rotated
+coordinates is the rotated kernel field in the changed line frame, and the kernel field with
+translated coordinates is the translated kernel field transformed by $`h`:
 
-`E_(c^u)⁻¹ (v^u) = u⁻ᵐ · R_u (E_c⁻¹ v)`,  `E_(c + a)⁻¹ (Λ_a v) = h · T_a (E_c⁻¹ v)`
+$`E_{c^u}^{-1}(v^u) = u^{-m} \cdot R_u (E_c^{-1} v)`,
+$`E_{c + a}^{-1}(\Lambda_a v) = h \cdot T_a (E_c^{-1} v)`
 
-(`TauCeti.Vortex.coe_normalizedVortexKernelEquiv_symm_rotateCoeff`,
-`TauCeti.Vortex.coe_normalizedVortexKernelEquiv_symm_translateCoeff`). Here `v^u = rotateCoeff u v`
-are the coefficients of `u⁻ᵐ R_v(u ·)` (`TauCeti.Vortex.coe_degreeLTEquiv_symm_rotateCoeff`), and
-`Λ_a v = TauCeti.Polynomial.translateCoeffLinearEquiv a v` are the coefficients of `R_v(· + a)`
-(`TauCeti.Polynomial.coe_degreeLTEquiv_symm_translateCoeffLinearEquiv`): the linear part of the
-affine map `c ↦ c + a` (`TauCeti.Polynomial.translateCoeff_add_right`).
+({forward}`TauCeti.Vortex.coe_normalizedVortexKernelEquiv_symm_rotateCoeff`,
+{forward}`TauCeti.Vortex.coe_normalizedVortexKernelEquiv_symm_translateCoeff`). Here
+$`v^u = \operatorname{rotateCoeff}(u, v)` are the coefficients of $`u^{-m} R_v(u \cdot)`
+({name}`TauCeti.Vortex.coe_degreeLTEquiv_symm_rotateCoeff`), and
+$`\Lambda_a v = \operatorname{translateCoeffLinearEquiv}(a, v)`
+({name}`TauCeti.Polynomial.translateCoeffLinearEquiv`) are the coefficients of $`R_v(\cdot + a)`
+({name}`TauCeti.Polynomial.coe_degreeLTEquiv_symm_translateCoeffLinearEquiv`): the linear part of
+the affine map $`c \mapsto c + a` ({name}`TauCeti.Polynomial.translateCoeff_add_right`).
 
-**The frame and the metric.** On `L²`, the rotation acts by the rigid motion
-`Lp.rigidMotionₗᵢ` of the rotation followed by the constant change of line frame `u⁻ᵐ`, and the
-translation by the rigid motion of the translation followed by the gauge action `gaugeLp` of `h`.
-All of these are linear isometries of `L²(ℂ; ℝ⁴)`, so
+*The frame and the metric.* On $`L^2`, the rotation acts by the rigid motion
+{name (full := MeasureTheory.Lp.rigidMotionₗᵢ)}`Lp.rigidMotionₗᵢ` of the rotation followed by the
+constant change of line frame $`u^{-m}`, and the translation by the rigid motion of the translation
+followed by the gauge action {forward_lean (ns := TauCeti.Vortex.IsDivisorVariation)}`gaugeLp` of
+$`h`. All of these are linear isometries of $`L^2(\mathbb{C}; \mathbb{R}^4)`, so
 
-`F_(c^u) (v^u) = u⁻ᵐ · R_u (F_c v)`,  `F_(c + a) (Λ_a v) = h · T_a (F_c v)`
+$`F_{c^u}(v^u) = u^{-m} \cdot R_u (F_c v)`,  $`F_{c + a}(\Lambda_a v) = h \cdot T_a (F_c v)`
 
-(`TauCeti.Vortex.normalizedVortexKernelFrame_rotateCoeff`,
-`TauCeti.Vortex.normalizedVortexKernelFrame_translateCoeff`), and the `L²` metric on the moduli
-space of vortices is invariant under the rigid motions of the plane:
+({forward}`TauCeti.Vortex.normalizedVortexKernelFrame_rotateCoeff`,
+{forward}`TauCeti.Vortex.normalizedVortexKernelFrame_translateCoeff`), and the $`L^2` metric on the
+moduli space of vortices is invariant under the rigid motions of the plane:
 
-`g_(c^u)(v^u, w^u) = g_c(v, w)`,  `g_(c + a)(Λ_a v, Λ_a w) = g_c(v, w)`
+$`g_{c^u}(v^u, w^u) = g_c(v, w)`,  $`g_{c + a}(\Lambda_a v, \Lambda_a w) = g_c(v, w)`
 
-(`TauCeti.Vortex.normalizedVortexKernelMetric_rotateCoeff`,
-`TauCeti.Vortex.normalizedVortexKernelMetric_translateCoeff`). The kernel coordinates `κ_c`, the
-orthogonal left inverse of `F_c`, move in the same way,
-`κ_(c^u) (u⁻ᵐ · R_u f) = (κ_c f)^u` and `κ_(c + a) (h · T_a f) = Λ_a (κ_c f)`
-(`TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_rotateCoeff`,
-`TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_translateCoeff`), since the
-moves are isometries carrying the kernel at `y_c` onto the kernel at the moved vortex. These laws
-move the bundle charts of the kernel bundle, and their bounds over a compact window of divisors,
-to every translate and rotation of the window.
+({forward}`TauCeti.Vortex.normalizedVortexKernelMetric_rotateCoeff`,
+{forward}`TauCeti.Vortex.normalizedVortexKernelMetric_translateCoeff`). The kernel coordinates
+$`\kappa_c`, the orthogonal left inverse of $`F_c`, move in the same way,
+$`\kappa_{c^u} (u^{-m} \cdot R_u f) = (\kappa_c f)^u` and
+$`\kappa_{c + a}(h \cdot T_a f) = \Lambda_a (\kappa_c f)`
+({forward}`TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_rotateCoeff`,
+{forward}`TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_translateCoeff`), since
+the moves are isometries carrying the kernel at $`y_c` onto the kernel at the moved vortex. These
+laws move the bundle charts of the kernel bundle, and their bounds over a compact window of
+divisors, to every translate and rotation of the window.
 
 ## Main results
 
-* `TauCeti.Vortex.IsDivisorVariation.gaugeTransform`,
-  `TauCeti.Vortex.IsDivisorVariation.translateField`,
-  `TauCeti.Vortex.IsDivisorVariation.rotateField`: divisor variations under the symmetries.
-* `TauCeti.Vortex.coe_normalizedVortexKernelEquiv_symm_rotateCoeff`,
-  `TauCeti.Vortex.coe_normalizedVortexKernelEquiv_symm_translateCoeff`: the rotation and
+* {forward}`TauCeti.Vortex.IsDivisorVariation.gaugeTransform`,
+  {forward}`TauCeti.Vortex.IsDivisorVariation.translateField`,
+  {forward}`TauCeti.Vortex.IsDivisorVariation.rotateField`: divisor variations under the symmetries.
+* {forward}`TauCeti.Vortex.coe_normalizedVortexKernelEquiv_symm_rotateCoeff`,
+  {forward}`TauCeti.Vortex.coe_normalizedVortexKernelEquiv_symm_translateCoeff`: the rotation and
   translation laws of the divisor coordinates.
-* `TauCeti.Vortex.normalizedVortexKernelFrame_rotateCoeff`,
-  `TauCeti.Vortex.normalizedVortexKernelFrame_translateCoeff`: the laws of the kernel frame.
-* `TauCeti.Vortex.normalizedVortexKernelMetric_rotateCoeff`,
-  `TauCeti.Vortex.normalizedVortexKernelMetric_translateCoeff`: the invariance of the `L²` metric.
-* `TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_rotateCoeff`,
-  `TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_translateCoeff`: the laws of
-  the kernel coordinates.
+* {forward}`TauCeti.Vortex.normalizedVortexKernelFrame_rotateCoeff`,
+  {forward}`TauCeti.Vortex.normalizedVortexKernelFrame_translateCoeff`: the laws of the kernel
+  frame.
+* {forward}`TauCeti.Vortex.normalizedVortexKernelMetric_rotateCoeff`,
+  {forward}`TauCeti.Vortex.normalizedVortexKernelMetric_translateCoeff`: the invariance of the
+  $`L^2` metric.
+* {forward}`TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_rotateCoeff`,
+  {forward}`TauCeti.Vortex.orthogonalLeftInverse_normalizedVortexKernelFrame_translateCoeff`: the
+  laws of the kernel coordinates.
 
 ## References
 
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179 (the `L²` metric on
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179 (the $`L^2` metric on
   the moduli space of vortices).
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -134,8 +150,8 @@ section DivisorVariation
 
 variable {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {D : Multiset ℂ} {R : ℂ[X]}
 
-/-- **Divisor variations are gauge invariant.** Transforming the field by a gauge `u` and the
-variation by the linear gauge action of `u` keeps the divisor variation. -/
+/-- *Divisor variations are gauge invariant.* Transforming the field by a gauge {lean}`u` and the
+variation by the linear gauge action of {lean}`u` keeps the divisor variation. -/
 theorem IsDivisorVariation.gaugeTransform (h : IsDivisorVariation x y D R) (u : ℂ → Circle) :
     IsDivisorVariation (gaugeTransform u x) (gaugeLinearAction u y) D R := by
   obtain ⟨G, hG, hxy⟩ := isDivisorVariation_iff.1 h
@@ -143,8 +159,9 @@ theorem IsDivisorVariation.gaugeTransform (h : IsDivisorVariation x y D R) (u : 
   rw [sectionValue_gaugeLinearAction, sectionValue_gaugeTransform, mul_left_comm, hxy w]
   ring
 
-/-- **Divisor variations under translations.** Translating the field and the variation by `a`
-moves the divisor by `-a` and translates the divisor variation: `R` becomes `R(· + a)`. -/
+/-- *Divisor variations under translations.* Translating the field and the variation by {lean}`a`
+moves the divisor by $`-a` and translates the divisor variation: {lean}`R` becomes $`R(\cdot + a)`.
+-/
 theorem IsDivisorVariation.translateField (h : IsDivisorVariation x y D R) (a : ℂ) :
     IsDivisorVariation (translateField a x) (translateField a y) (D.map (· - a)) (taylor a R) := by
   obtain ⟨G, hG, hxy⟩ := isDivisorVariation_iff.1 h
@@ -155,9 +172,9 @@ theorem IsDivisorVariation.translateField (h : IsDivisorVariation x y D R) (a : 
     rw [multiset_prod_X_sub_C_map_sub, taylor_eval]
   rw [sectionValue_translateField, sectionValue_translateField, hP, hxy (w + a), taylor_eval]
 
-/-- **Divisor variations under rotations.** Rotating the field and the variation by `u` multiplies
-the divisor by `u⁻¹` and rotates the divisor variation: `R` becomes `u⁻ᵐ R(u ·)`, where `m` is the
-degree of the divisor. -/
+/-- *Divisor variations under rotations.* Rotating the field and the variation by {lean}`u`
+multiplies the divisor by $`u^{-1}` and rotates the divisor variation: {lean}`R` becomes
+$`u^{-m} R(u \cdot)`, where $`m` is the degree of the divisor. -/
 theorem IsDivisorVariation.rotateField (h : IsDivisorVariation x y D R) (u : Circle) :
     IsDivisorVariation (rotateField u x) (rotateField u y) (D.map ((u : ℂ)⁻¹ * ·))
       (C ((u : ℂ)⁻¹ ^ Multiset.card D) * R.comp (C (u : ℂ) * X)) := by
@@ -179,10 +196,10 @@ section DivisorCoordinates
 
 variable {m : ℕ} (hm : 0 < m)
 
-/-- **The rotation law of the divisor coordinates.** The kernel field at `y_(c^u)` with the
-rotated divisor coordinates `v^u = rotateCoeff u v` is the rotation by `u` of the kernel field at
-`y_c` with divisor coordinates `v`, in the line frame changed by `u⁻ᵐ`:
-`E_(c^u)⁻¹ (v^u) = u⁻ᵐ · R_u (E_c⁻¹ v)`. -/
+/-- *The rotation law of the divisor coordinates.* The kernel field at $`y_{c^u}` with the rotated
+divisor coordinates $`v^u = \operatorname{rotateCoeff}(u, v)` is the rotation by {lean}`u` of the
+kernel field at $`y_c` with divisor coordinates {lean}`v`, in the line frame changed by $`u^{-m}`:
+$`E_{c^u}^{-1}(v^u) = u^{-m} \cdot R_u (E_c^{-1} v)`. -/
 theorem coe_normalizedVortexKernelEquiv_symm_rotateCoeff (u : Circle) (c v : Fin m → ℂ) :
     ((normalizedVortexKernelEquiv hm (rotateCoeff u c)).symm (rotateCoeff u v) :
         ℂ → EuclideanSpace ℝ (Fin 4)) =
@@ -204,10 +221,10 @@ theorem coe_normalizedVortexKernelEquiv_symm_rotateCoeff (u : Circle) (c v : Fin
   · rw [coeffEquiv_symm_rotateCoeff, Sym.coe_map]
   · rw [coe_degreeLTEquiv_symm_rotateCoeff, Sym.card_coe]
 
-/-- **The translation law of the divisor coordinates.** The kernel field at `y_(c + a)` whose
-divisor coordinates are those of the translated polynomial `R_v(· + a)` is the translate by `a` of
-the kernel field at `y_c` with divisor coordinates `v`, transformed by the normalizing translation
-gauge `h`: `E_(c + a)⁻¹ (Λ_a v) = h · T_a (E_c⁻¹ v)`. -/
+/-- *The translation law of the divisor coordinates.* The kernel field at $`y_{c + a}` whose divisor
+coordinates are those of the translated polynomial $`R_v(\cdot + a)` is the translate by {lean}`a`
+of the kernel field at $`y_c` with divisor coordinates {lean}`v`, transformed by the normalizing
+translation gauge $`h`: $`E_{c + a}^{-1}(\Lambda_a v) = h \cdot T_a (E_c^{-1} v)`. -/
 theorem coe_normalizedVortexKernelEquiv_symm_translateCoeff (a : ℂ) (c v : Fin m → ℂ) :
     ((normalizedVortexKernelEquiv hm (translateCoeff a c)).symm
         (translateCoeffLinearEquiv a v) :
@@ -240,9 +257,10 @@ section Frame
 
 variable {m : ℕ} (hm : 0 < m)
 
-/-- **The rotation law of the kernel frame.** The kernel frame at `y_(c^u)` on the rotated divisor
-coordinates `v^u = rotateCoeff u v` is the kernel frame at `y_c` on `v`, moved by the rotation `u`
-of the plane and the change of line frame by `u⁻ᵐ`: `F_(c^u) (v^u) = u⁻ᵐ · R_u (F_c v)`. -/
+/-- *The rotation law of the kernel frame.* The kernel frame at $`y_{c^u}` on the rotated divisor
+coordinates $`v^u = \operatorname{rotateCoeff}(u, v)` is the kernel frame at $`y_c` on {lean}`v`,
+moved by the rotation {lean}`u` of the plane and the change of line frame by $`u^{-m}`:
+$`F_{c^u}(v^u) = u^{-m} \cdot R_u (F_c v)`. -/
 theorem normalizedVortexKernelFrame_rotateCoeff (u : Circle) (c v : Fin m → ℂ) :
     normalizedVortexKernelFrame hm (rotateCoeff u c) (rotateCoeff u v) =
       (gaugeFrame (u⁻¹ ^ m)).compLpₗᵢ 2 volume
@@ -265,10 +283,10 @@ theorem normalizedVortexKernelFrame_rotateCoeff (u : Circle) (c v : Fin m → �
   rw [h₄, gaugeLinearAction_apply_eq_gaugeFrame, rotateField_apply_eq_fieldRotation,
     Circle.rigidMotion_apply, add_zero]
 
-/-- **The translation law of the kernel frame.** The kernel frame at `y_(c + a)` on the
-coordinates `Λ_a v` of the translated polynomial `R_v(· + a)` is the kernel frame at `y_c` on `v`,
-moved by the translation `a` of the plane and the normalizing translation gauge `h`, bundled as
-a continuous map: `F_(c + a) (Λ_a v) = h · T_a (F_c v)`. -/
+/-- *The translation law of the kernel frame.* The kernel frame at $`y_{c + a}` on the coordinates
+$`\Lambda_a v` of the translated polynomial $`R_v(\cdot + a)` is the kernel frame at $`y_c` on
+{lean}`v`, moved by the translation {lean}`a` of the plane and the normalizing translation gauge
+$`h`, bundled as a continuous map: $`F_{c + a}(\Lambda_a v) = h \cdot T_a (F_c v)`. -/
 theorem normalizedVortexKernelFrame_translateCoeff (a : ℂ) (c v : Fin m → ℂ) :
     normalizedVortexKernelFrame hm (translateCoeff a c)
         (translateCoeffLinearEquiv a v) =
@@ -293,18 +311,18 @@ theorem normalizedVortexKernelFrame_translateCoeff (a : ℂ) (c v : Fin m → �
     LinearIsometryEquiv.coe_refl, id_eq] at h₄ ⊢
   rw [h₄, translateField_apply]
 
-/-- **The `L²` metric is rotation invariant.** The `L²` metric of the vortex kernel bundle at the
-rotated divisor `c^u`, on the rotated divisor coordinates, is the metric at `c`:
-`g_(c^u)(v^u, w^u) = g_c(v, w)`. -/
+/-- *The $`L^2` metric is rotation invariant.* The $`L^2` metric of the vortex kernel bundle at the
+rotated divisor $`c^u`, on the rotated divisor coordinates, is the metric at {lean}`c`:
+$`g_{c^u}(v^u, w^u) = g_c(v, w)`. -/
 theorem normalizedVortexKernelMetric_rotateCoeff (u : Circle) (c v w : Fin m → ℂ) :
     normalizedVortexKernelMetric hm (rotateCoeff u c) (rotateCoeff u v) (rotateCoeff u w) =
       normalizedVortexKernelMetric hm c v w := by
   simp only [normalizedVortexKernelMetric_apply, normalizedVortexKernelFrame_rotateCoeff,
     LinearIsometryEquiv.inner_map_map]
 
-/-- **The `L²` metric is translation invariant.** The `L²` metric of the vortex kernel bundle at
-the translated divisor `c + a`, on the coordinates of the translated polynomials, is the metric
-at `c`: `g_(c + a)(Λ_a v, Λ_a w) = g_c(v, w)`. -/
+/-- *The $`L^2` metric is translation invariant.* The $`L^2` metric of the vortex kernel bundle at
+the translated divisor $`c + a`, on the coordinates of the translated polynomials, is the metric
+at {lean}`c`: $`g_{c + a}(\Lambda_a v, \Lambda_a w) = g_c(v, w)`. -/
 theorem normalizedVortexKernelMetric_translateCoeff (a : ℂ) (c v w : Fin m → ℂ) :
     normalizedVortexKernelMetric hm (translateCoeff a c)
         (translateCoeffLinearEquiv a v)
@@ -313,10 +331,10 @@ theorem normalizedVortexKernelMetric_translateCoeff (a : ℂ) (c v w : Fin m →
   simp only [normalizedVortexKernelMetric_apply, normalizedVortexKernelFrame_translateCoeff,
     LinearIsometryEquiv.inner_map_map]
 
-/-- **The rotation law of the kernel coordinates.** The kernel coordinates `κ_c`, the orthogonal
-left inverse of the kernel frame `F_c`, move with the rotations as the frame does: the kernel
-coordinates at `y_(c^u)` of the moved field `u⁻ᵐ · R_u f` are the rotated kernel coordinates of
-`f` at `y_c`, `κ_(c^u) (u⁻ᵐ · R_u f) = (κ_c f)^u`. -/
+/-- *The rotation law of the kernel coordinates.* The kernel coordinates $`\kappa_c`, the orthogonal
+left inverse of the kernel frame $`F_c`, move with the rotations as the frame does: the kernel
+coordinates at $`y_{c^u}` of the moved field $`u^{-m} \cdot R_u f` are the rotated kernel
+coordinates of {lean}`f` at $`y_c`, $`\kappa_{c^u} (u^{-m} \cdot R_u f) = (\kappa_c f)^u`. -/
 theorem orthogonalLeftInverse_normalizedVortexKernelFrame_rotateCoeff (u : Circle)
     (c : Fin m → ℂ) (f : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)) :
     (normalizedVortexKernelFrame hm (rotateCoeff u c)).orthogonalLeftInverse
@@ -335,10 +353,10 @@ theorem orthogonalLeftInverse_normalizedVortexKernelFrame_rotateCoeff (u : Circl
   rwa [LinearEquiv.restrictScalars_apply, rotateCoeffLinearEquiv_apply,
     LinearIsometryEquiv.trans_apply] at h
 
-/-- **The translation law of the kernel coordinates.** The kernel coordinates `κ_c`, the
-orthogonal left inverse of the kernel frame `F_c`, move with the translations as the frame does:
-the kernel coordinates at `y_(c + a)` of the moved field `h · T_a f` are the coordinates `Λ_a` of
-the translated polynomial of the kernel coordinates of `f` at `y_c`. -/
+/-- *The translation law of the kernel coordinates.* The kernel coordinates $`\kappa_c`, the
+orthogonal left inverse of the kernel frame $`F_c`, move with the translations as the frame does:
+the kernel coordinates at $`y_{c + a}` of the moved field $`h \cdot T_a f` are the coordinates
+$`\Lambda_a` of the translated polynomial of the kernel coordinates of {lean}`f` at $`y_c`. -/
 theorem orthogonalLeftInverse_normalizedVortexKernelFrame_translateCoeff (a : ℂ) (c : Fin m → ℂ)
     (f : Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)) :
     (normalizedVortexKernelFrame hm (translateCoeff a c)).orthogonalLeftInverse

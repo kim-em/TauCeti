@@ -15,96 +15,101 @@ import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Integral.Kernel.Pairing
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Integral.SchurTest
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endpoint Strichartz estimate of Keel and Tao
 
-Let `U(t) : H → L²(X, μ)`, `t ∈ ℝ`, be bounded operators, `‖U(t)‖ ≤ M`, whose time pairings
-satisfy the dispersive estimate with a decay rate `σ > 1`,
+Let $`U(t) : H \to L^2(X, \mu)`, $`t \in \mathbb{R}`, be bounded operators, $`\|U(t)\| \le M`, whose
+time pairings satisfy the dispersive estimate with a decay rate $`\sigma > 1`,
 
-`‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁`,  `s ≠ t`,
+$`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1`,  $`s \ne t`,
 
-and suppose a non-endpoint dual Strichartz estimate `‖∫ U(t)* G(t) dt‖ ≤ K ‖G‖_{L^p_t L^b_x}` is
-known, with `1 / b ∈ (1/2, 1/r')` and `1 / p = 1 + σ / 2 - σ / b`, where `r'` is the dual
-endpoint exponent, `1 / r' = (σ + 1) / (2σ)`. This file proves that the bilinear form
+and suppose a non-endpoint dual Strichartz estimate
+$`\left\|\int U(t)^* G(t)\,dt\right\| \le K \|G\|_{L^p_t L^b_x}` is known, with
+$`1 / b \in (1/2, 1/r')` and $`1 / p = 1 + \sigma / 2 - \sigma / b`, where $`r'` is the dual
+endpoint exponent, $`1 / r' = (\sigma + 1) / (2\sigma)`. This file proves that the bilinear form
 
-`T_R(F, G) = ∫∫_R ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt`
+$`T_R(F, G) = \iint_R \langle U(s)^* F(s), U(t)^* G(t) \rangle \,ds\,dt`
 
-over any measurable region `R` of pairs of times satisfies
+over any measurable region $`R` of pairs of times satisfies
 
-`|T_R(F, G)| ≤ C ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`
+$`|T_R(F, G)| \le C \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`
 
-(`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_endpoint`), with `C` depending only on the
-exponents and on `A`, `M`, `K`. Two regions give the endpoint estimates:
+({forward}`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_endpoint`), with $`C` depending only
+on the exponents and on $`A`, $`M`, $`K`. Two regions give the endpoint estimates:
 
-* the whole plane, with `G = F`, gives the **endpoint dual estimate**
-  `‖∫ U(t)* F(t) dt‖ ≤ C ‖F‖_{L²_t L^{r'}_x}`
-  (`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`), the dual form of the endpoint estimate
-  `‖U(·) f‖_{L²_t L^r_x} ≤ C ‖f‖`, `1/r + 1/r' = 1`;
-* the half plane `s < t` gives the **retarded endpoint estimate**
-  `|∫ ∫_{s < t} ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt| ≤ C ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`
-  (`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint`), the weak form of
-  the inhomogeneous estimate with the endpoint pair on both sides.
+* the whole plane, with $`G = F`, gives the *endpoint dual estimate*
+  $`\left\|\int U(t)^* F(t)\,dt\right\| \le C \|F\|_{L^2_t L^{r'}_x}`
+  ({forward}`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`), the dual form of the endpoint
+  estimate $`\|U(\cdot) f\|_{L^2_t L^r_x} \le C \|f\|`, $`1/r + 1/r' = 1`;
+* the half plane $`s < t` gives the *retarded endpoint estimate*
+  $`\left|\int \int_{s < t} \langle U(s)^* F(s), U(t)^* G(t) \rangle \,ds\,dt\right| \le C \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`
+  ({forward}`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint`), the weak
+  form of the inhomogeneous estimate with the endpoint pair on both sides.
 
-At the endpoint `q = 2` the time kernel `|s - t| ^ (-1)` of the `TT*` argument is not integrable,
+At the endpoint $`q = 2` the time kernel $`|s - t|^{-1}` of the $`TT^*` argument is not integrable,
 and the Hardy–Littlewood–Sobolev inequality of the non-endpoint case
-(`TauCeti.Analysis.PDE.Strichartz.TTStar`) fails. For the retarded estimate, both time exponents
-are `2`, so the Christ–Kiselev lemma of `TauCeti.Analysis.PDE.Strichartz.Retarded` does not apply
-either.
+({module}`TauCeti.Analysis.PDE.Strichartz.TTStar`) fails. For the retarded estimate, both time
+exponents are $`2`, so the Christ–Kiselev lemma of
+{module -checked}`TauCeti.Analysis.PDE.Strichartz.Retarded` does not apply either.
 
 ## The argument
 
 This is the argument of Keel and Tao. They combine three bounds on dyadic time shells by bilinear
 real interpolation; here that step is replaced by an atomic decomposition of the Lorentz space
-`L^{r',2}` at each time, which leads to the same exponent bookkeeping.
+$`L^{r',2}` at each time, which leads to the same exponent bookkeeping.
 
-* **Atoms.** At every time, `F(t)` is decomposed into its dyadic layers
-  `F(t) = ∑ₖ Fₖ(t)` (`MeasureTheory.Lp.dyadicLayer`): `Fₖ(t)` is bounded by the level
-  `aₖ(t) = f*(2ᵏ)` of the decreasing rearrangement of `‖F(t)‖` and supported on a set of measure
-  at most `2ᵏ⁺¹`, so `‖Fₖ(t)‖_s ≤ 2^{(k+1)/s} aₖ(t)` for every exponent `s`. Write
-  `Xₖ = ‖aₖ‖_{L²_t}`, and similarly `G = ∑ₗ Gₗ` with level norms `Yₗ`.
-* **Three bounds on a dyadic time shell.** On the part of `R` in the shell
-  `2ʲ ≤ |s - t| < 2ʲ⁺¹`, the pairing of `Fₖ` and `Gₗ` is bounded by the dispersive estimate in
-  `L²_t L¹_x`, and by the energy estimate together with the non-endpoint dual estimate in
-  `L²_t L²_x × L²_t L^b_x` and in `L²_t L^b_x × L²_t L²_x`
-  (`TauCeti.Analysis.PDE.Strichartz.TimeShell`). With the atom bounds, the three bounds are
-  `2^{eᵢ(j, k, l)} Xₖ Yₗ` up to constants, with exponents affine in `(j, k, l)`.
-* **Exponent bookkeeping.** With `u = k - σ j` and `v = l - σ j`, the smallest of the three
-  exponents is at most `(k + l) / r' - δ (|u| + |v|)` for some `δ > 0`: the dispersive exponent
-  wins when `u, v ≤ 0`, an energy exponent when `u, v ≥ 0`, and a convex combination of the
-  dispersive exponent and an energy exponent when `u` and `v` have opposite signs. This is where
-  `σ > 1` and the strict non-endpoint condition on `b` enter.
-* **Summation.** Summing over the shells `j` gives `2^{(k + l)/r'} 2^{-δ|k - l|/2} Xₖ Yₗ`, and
-  Schur's test on `ℤ` bounds the double sum over `k, l` by
-  `(∑ₖ (2^{k/r'} Xₖ)²)^{1/2} (∑ₗ (2^{l/r'} Yₗ)²)^{1/2}`. Each factor is an `L²_t` norm of the
-  dyadic discretization of the Lorentz gauge `‖F(t)‖_{r',2}`, which is at most `‖F(t)‖_{r'}` since
-  `r' ≤ 2` (`TauCeti.tsum_rpow_mul_decreasingRearrangement_sq_le`).
+* *Atoms.* At every time, $`F(t)` is decomposed into its dyadic layers $`F(t) = \sum_k F_k(t)`
+  ({name}`MeasureTheory.Lp.dyadicLayer`): $`F_k(t)` is bounded by the level $`a_k(t) = f\cdot(2^k)`
+  of the decreasing rearrangement of $`\|F(t)\|` and supported on a set of measure at most
+  $`2^{k+1}`, so $`\|F_k(t)\|_s \le 2^{(k+1)/s} a_k(t)` for every exponent $`s`. Write
+  $`X_k = \|a_k\|_{L^2_t}`, and similarly $`G = \sum_l G_l` with level norms $`Y_l`.
+* *Three bounds on a dyadic time shell.* On the part of $`R` in the shell
+  $`2^j \le |s - t| < 2^{j+1}`, the pairing of $`F_k` and $`G_l` is bounded by the dispersive
+  estimate in $`L^2_t L^1_x`, and by the energy estimate together with the non-endpoint dual
+  estimate in $`L^2_t L^2_x \times L^2_t L^b_x` and in $`L^2_t L^b_x \times L^2_t L^2_x`
+  ({module}`TauCeti.Analysis.PDE.Strichartz.TimeShell`). With the atom bounds, the three bounds are
+  $`2^{e_i(j, k, l)} X_k Y_l` up to constants, with exponents affine in $`(j, k, l)`.
+* *Exponent bookkeeping.* With $`u = k - \sigma j` and $`v = l - \sigma j`, the smallest of the
+  three exponents is at most $`(k + l) / r' - \delta (|u| + |v|)` for some $`\delta > 0`: the
+  dispersive exponent wins when $`u, v \le 0`, an energy exponent when $`u, v \ge 0`, and a convex
+  combination of the dispersive exponent and an energy exponent when $`u` and $`v` have opposite
+  signs. This is where $`\sigma > 1` and the strict non-endpoint condition on $`b` enter.
+* *Summation.* Summing over the shells $`j` gives $`2^{(k + l)/r'} 2^{-\delta|k - l|/2} X_k Y_l`,
+  and Schur's test on $`\mathbb{Z}` bounds the double sum over $`k, l` by
+  $`\left(\sum_k (2^{k/r'} X_k)^2\right)^{1/2} \left(\sum_l (2^{l/r'} Y_l)^2\right)^{1/2}`. Each
+  factor is an $`L^2_t` norm of the dyadic discretization of the Lorentz gauge $`\|F(t)\|_{r',2}`,
+  which is at most $`\|F(t)\|_{r'}` since $`r' \le 2`
+  ({name}`TauCeti.tsum_rpow_mul_decreasingRearrangement_sq_le`).
 
-Truncating the layer decompositions at `|k|, |l| ≤ N` and letting `N → ∞` by dominated convergence
-transfers the bound from the finite sums of atoms to `F` and `G`.
+Truncating the layer decompositions at $`|k|, |l| \le N` and letting $`N \to \infty` by dominated
+convergence transfers the bound from the finite sums of atoms to $`F` and $`G`.
 
 ## Main declarations
 
-* `TauCeti.exists_min_exponent_le`: the exponent bookkeeping of Keel and Tao.
-* `TauCeti.levelNorm`: the `L²` norm in time of the level `f*(2ᵏ)` of `F(t)`, which bounds the
-  mixed norms of the layers (`TauCeti.eLpNorm_eLpNorm_dyadicLayer_le`) and is square summable after
-  normalization (`TauCeti.tsum_sq_two_rpow_mul_levelNorm_le`).
-* `TauCeti.tsum_enorm_setIntegral_timeShell_inter_dyadicLayer_le`: the pairings of two atoms over
-  a region, summed over the dyadic time shells.
-* `TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_endpoint`: the endpoint bilinear estimate
-  on a region of times.
-* `TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`: the endpoint dual estimate.
-* `TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint`: the retarded
-  endpoint estimate.
-* `TauCeti.toReal_inv_holderConjugate_eq_of_endpoint` and
-  `TauCeti.lt_toReal_inv_and_toReal_inv_lt_and_eq_of_four_thirds`: the exponents of the endpoint
-  pair and of the `L^{4/3}_t` input.
+* {forward}`TauCeti.exists_min_exponent_le`: the exponent bookkeeping of Keel and Tao.
+* {forward}`TauCeti.levelNorm`: the $`L^2` norm in time of the level $`f\cdot(2^k)` of $`F(t)`,
+  which bounds the mixed norms of the layers ({forward}`TauCeti.eLpNorm_eLpNorm_dyadicLayer_le`) and
+  is square summable after normalization ({forward}`TauCeti.tsum_sq_two_rpow_mul_levelNorm_le`).
+* {forward}`TauCeti.tsum_enorm_setIntegral_timeShell_inter_dyadicLayer_le`: the pairings of two
+  atoms over a region, summed over the dyadic time shells.
+* {forward}`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_endpoint`: the endpoint bilinear
+  estimate on a region of times.
+* {forward}`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`: the endpoint dual estimate.
+* {forward}`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint`: the
+  retarded endpoint estimate.
+* {forward}`TauCeti.toReal_inv_holderConjugate_eq_of_endpoint` and
+  {forward}`TauCeti.lt_toReal_inv_and_toReal_inv_lt_and_eq_of_four_thirds`: the exponents of the
+  endpoint pair and of the $`L^{4/3}_t` input.
 
 ## References
 
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Theorem 1.2 (the homogeneous and the retarded endpoint estimates).
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
 -/
 
@@ -117,9 +122,10 @@ namespace TauCeti
 
 /-! ### Exponent bookkeeping -/
 
-/-- With `u = k - σ j`, `v = l - σ j`, the three exponent excesses over `(k + l) / r'` are
-`γ (u + v)`, `-η u - κ v` and `-κ u - η v`, where `γ, η, κ > 0`. Their minimum is at most
-`-δ (|u| + |v|)`, a negative multiple of `|u| + |v|` when moreover `κ < η`. -/
+/-- With $`u = k - \sigma j`, $`v = l - \sigma j`, the three exponent excesses over $`(k + l) / r'`
+are $`\gamma (u + v)`, $`-\eta u - \kappa v` and $`-\kappa u - \eta v`, where
+$`\gamma, \eta, \kappa > 0`. Their minimum is at most $`-\delta (|u| + |v|)`, a negative multiple of
+$`|u| + |v|` when moreover $`\kappa < \eta`. -/
 private theorem min_le_neg_mul_abs_add_abs {γ η κ : ℝ} (hγ : 0 < γ) (hη : 0 < η) (hκ : 0 < κ)
     (u v : ℝ) :
     min (γ * (u + v)) (min (-(η * u) - κ * v) (-(κ * u) - η * v)) ≤
@@ -157,10 +163,12 @@ private theorem min_le_neg_mul_abs_add_abs {γ η κ : ℝ} (hγ : 0 < γ) (hη 
     rw [abs_of_nonpos hu, abs_of_nonpos hv]
     nlinarith [mul_le_mul_of_nonneg_right hδγ (by linarith : (0 : ℝ) ≤ -u - v)]
 
-/-- **The exponent bookkeeping of Keel and Tao.** Let `σ > 1` and `1/2 < β < (σ + 1) / (2σ)`, and
-put `π = 1 + σ / 2 - σ β`. There is `δ > 0` such that for all `j, k, l`, the smallest of the
-dispersive exponent `(1 - σ) j + k + l` and the two energy exponents `π j + k / 2 + β l`,
-`π j + β k + l / 2` is at most `(σ + 1) / (2σ) (k + l) - δ (|k - σ j| + |l - σ j|)`. -/
+/-- *The exponent bookkeeping of Keel and Tao.* Let $`\sigma > 1` and
+$`1/2 < \beta < (\sigma + 1) / (2\sigma)`, and put $`\pi = 1 + \sigma / 2 - \sigma \beta`. There is
+$`\delta > 0` such that for all $`j, k, l`, the smallest of the dispersive exponent
+$`(1 - \sigma) j + k + l` and the two energy exponents $`\pi j + k / 2 + \beta l`,
+$`\pi j + \beta k + l / 2` is at most
+$`(\sigma + 1) / (2\sigma) (k + l) - \delta (|k - \sigma j| + |l - \sigma j|)`. -/
 theorem exists_min_exponent_le {σ β : ℝ} (hσ : 1 < σ) (hβ : 2⁻¹ < β)
     (hβσ : β < (σ + 1) / (2 * σ)) :
     ∃ δ > 0, ∀ j k l : ℝ,
@@ -199,7 +207,8 @@ variable {X E H : Type*} {mX : MeasurableSpace X} {μ : Measure X}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E] [NormedSpace ℝ E]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- The `L²` norm in time of the level `f*(2ᵏ)` of the decreasing rearrangement of `‖F(t)‖`. -/
+/-- The $`L^2` norm in time of the level $`f\cdot(2^k)` of the decreasing rearrangement of
+$`\|F(t)\|`. -/
 noncomputable def levelNorm (μ : Measure X) (F : ℝ → Lp E 2 μ) (k : ℤ) : ℝ≥0∞ :=
   eLpNorm (fun t ↦ μ.decreasingRearrangement (fun x ↦ ‖F t x‖ₑ) ((2 : ℝ) ^ k)) 2
 
@@ -215,8 +224,8 @@ private theorem two_rpow_mul_two_rpow (a b : ℝ) : (2 : ℝ≥0∞) ^ a * 2 ^ b
   (ENNReal.rpow_add _ _ two_ne_zero ENNReal.ofNat_ne_top).symm
 
 omit [CompleteSpace E] in
-/-- The mixed norm `L²_t L^s_x` of the `k`-th dyadic layers of `F` is at most
-`2^{(k+1)/s} ‖f*(2ᵏ)‖_{L²_t}`. -/
+/-- The mixed norm $`L^2_t L^s_x` of the {lean}`k`-th dyadic layers of {lean}`F` is at most
+$`2^{(k+1)/s} \|f^*(2^k)\|_{L^2_t}`. -/
 theorem eLpNorm_eLpNorm_dyadicLayer_le {F : ℝ → Lp E 2 μ} (hF : AEStronglyMeasurable F)
     (k : ℤ) (s : ℝ≥0∞) :
     eLpNorm (fun t ↦ eLpNorm (Lp.dyadicLayer k (F t)) s μ) 2 ≤
@@ -230,7 +239,7 @@ theorem eLpNorm_eLpNorm_dyadicLayer_le {F : ℝ → Lp E 2 μ} (hF : AEStronglyM
 
 omit [CompleteSpace E] [NormedSpace ℝ E] in
 /-- The normalized level norms are square summable, with sum controlled by the mixed norm
-`L²_t L^{r'}_x` of `F`, for `r' ≤ 2`. -/
+$`L^2_t L^{r'}_x` of {lean}`F`, for $`r' \le 2`. -/
 theorem tsum_sq_two_rpow_mul_levelNorm_le {r' : ℝ≥0∞} (hr'0 : r' ≠ 0) (hr'2 : r' ≤ 2)
     {F : ℝ → Lp E 2 μ} (hF : AEStronglyMeasurable F) :
     ∑' k : ℤ, (2 ^ ((k : ℝ) * r'.toReal⁻¹) * levelNorm μ F k) ^ 2 ≤
@@ -256,9 +265,9 @@ theorem tsum_sq_two_rpow_mul_levelNorm_le {r' : ℝ≥0∞} (hr'0 : r' ≠ 0) (h
         simp_rw [ENNReal.rpow_two]
 
 omit [CompleteSpace E] [NormedSpace ℝ E] in
-/-- Schur's test on `ℤ` for the kernel `2^{-δ |k - l| / 2}` against the normalized level norms of
-`F` and `G`, followed by the bound of the level sums by the mixed norms `L²_t L^{r'}_x`, for
-`r' ≤ 2`. -/
+/-- Schur's test on $`\mathbb{Z}` for the kernel $`2^{-\delta |k - l| / 2}` against the normalized
+level norms of {lean}`F` and {lean}`G`, followed by the bound of the level sums by the mixed norms
+$`L^2_t L^{r'}_x`, for $`r' \le 2`. -/
 private theorem tsum_tsum_two_rpow_mul_levelNorm_le {r' : ℝ≥0∞} (hr'0 : r' ≠ 0) (hr'2 : r' ≤ 2)
     (δ : ℝ) {F G : ℝ → Lp E 2 μ} (hF : AEStronglyMeasurable F) (hG : AEStronglyMeasurable G) :
     ∑' k : ℤ, ∑' l : ℤ, (2 : ℝ≥0∞) ^ (-(δ / 2 * |((k - l : ℤ) : ℝ)|)) *
@@ -295,8 +304,8 @@ private theorem ofReal_two_mul_two_zpow (j : ℤ) :
     ENNReal.ofReal (2 * (2 : ℝ) ^ j) = 2 ^ ((1 : ℝ) + j) := by
   rw [← zpow_one_add₀ two_ne_zero, ofReal_two_zpow, Int.cast_add, Int.cast_one]
 
-/-- The dispersive bound for two atoms on the part of a region `R` in a dyadic time shell, in
-`L²_t L¹_x`. -/
+/-- The dispersive bound for two atoms on the part of a region {lean}`R` in a dyadic time shell, in
+$`L^2_t L^1_x`. -/
 private theorem enorm_setIntegral_timeShell_inter_dyadicLayer_le_dispersive {σ : ℝ} (hσ : 1 < σ)
     {U : ℝ → H →L[𝕜] Lp E 2 μ} {A : ℝ≥0}
     (hD : ∀ s t, s ≠ t → ∀ g : Lp E 2 μ,
@@ -327,8 +336,8 @@ private theorem enorm_setIntegral_timeShell_inter_dyadicLayer_le_dispersive {σ 
 
 variable [NormedSpace ℝ H]
 
-/-- The bound for two atoms on the part of a region `R` in a dyadic time shell with an energy
-factor on the first one, in `L²_t L²_x × L²_t L^b_x`. -/
+/-- The bound for two atoms on the part of a region {lean}`R` in a dyadic time shell with an energy
+factor on the first one, in $`L^2_t L^2_x \times L^2_t L^b_x`. -/
 private theorem enorm_setIntegral_timeShell_inter_dyadicLayer_le_energy {p b : ℝ≥0∞}
     (hp2 : p ≤ 2) {U : ℝ → H →L[𝕜] Lp E 2 μ} {M K : ℝ≥0} (hM : ∀ t, ‖U t‖ₑ ≤ M)
     (hK : ∀ G : ℝ → Lp E 2 μ, AEStronglyMeasurable G → Integrable (fun t ↦ ((U t)†) (G t)) →
@@ -358,8 +367,8 @@ private theorem enorm_setIntegral_timeShell_inter_dyadicLayer_le_energy {p b : �
         rw [ofReal_two_mul_two_zpow, ← ENNReal.rpow_mul, ENNReal.toReal_ofNat]; ring
     _ = _ := by rw [he]; ring
 
-/-- The bound for two atoms on the part of a region `R` in a dyadic time shell with an energy
-factor on the second one, in `L²_t L^b_x × L²_t L²_x`. -/
+/-- The bound for two atoms on the part of a region {lean}`R` in a dyadic time shell with an energy
+factor on the second one, in $`L^2_t L^b_x \times L^2_t L^2_x`. -/
 private theorem enorm_setIntegral_timeShell_inter_dyadicLayer_le_energy' {p b : ℝ≥0∞}
     (hp2 : p ≤ 2) {U : ℝ → H →L[𝕜] Lp E 2 μ} {M K : ℝ≥0} (hM : ∀ t, ‖U t‖ₑ ≤ M)
     (hK : ∀ G : ℝ → Lp E 2 μ, AEStronglyMeasurable G → Integrable (fun t ↦ ((U t)†) (G t)) →
@@ -382,10 +391,10 @@ private theorem enorm_setIntegral_timeShell_inter_dyadicLayer_le_energy' {p b : 
     (hR.preimage measurable_swap) hG hF hUG hUF j l k).trans_eq ?_
   rw [add_right_comm _ ((l : ℝ) / 2), mul_comm (levelNorm μ G l)]
 
-/-- **The pairing of two atoms on part of a dyadic time shell.** On the part of a region `R` in
-the shell `2ʲ ≤ |s - t| < 2ʲ⁺¹`, the pairing of the dyadic layers `Fₖ` and `Gₗ` is at most
-`c 2^e Xₖ Yₗ`, where `e` is the smallest of the dispersive exponent `(1 - σ) j + k + l` and the two
-energy exponents. -/
+/-- *The pairing of two atoms on part of a dyadic time shell.* On the part of a region {lean}`R` in
+the shell $`2^j \le |s - t| < 2^{j+1}`, the pairing of the dyadic layers $`F_k` and $`G_l` is at
+most $`c 2^e X_k Y_l`, where $`e` is the smallest of the dispersive exponent
+$`(1 - \sigma) j + k + l` and the two energy exponents. -/
 private theorem enorm_setIntegral_timeShell_inter_dyadicLayer_le {σ : ℝ} (hσ : 1 < σ)
     {p b : ℝ≥0∞} (hp2 : p ≤ 2) {U : ℝ → H →L[𝕜] Lp E 2 μ} {A M K : ℝ≥0}
     (hM : ∀ t, ‖U t‖ₑ ≤ M)
@@ -414,10 +423,11 @@ private theorem enorm_setIntegral_timeShell_inter_dyadicLayer_le {σ : ℝ} (hσ
     · exact (enorm_setIntegral_timeShell_inter_dyadicLayer_le_energy' hp2 hM hK hR hF hG hUF hUG
         j k l).trans (by gcongr; exact le_add_self)
 
-/-- **Summing the atom pairings over the time shells.** If the smallest exponent is at most
-`ω (k + l) - δ (|k - σ j| + |l - σ j|)`, the pairings of `Fₖ` and `Gₗ` on the parts of a region `R`
-in all the shells add up to at most `c W 2^{-δ |k - l| / 2} (2^{ω k} Xₖ) (2^{ω l} Yₗ)`, with `W`
-independent of `k` and `l`. -/
+/-- *Summing the atom pairings over the time shells.* If the smallest exponent is at most
+$`\omega (k + l) - \delta (|k - \sigma j| + |l - \sigma j|)`, the pairings of $`F_k` and $`G_l` on
+the parts of a region {lean}`R` in all the shells add up to at most
+$`c W 2^{-\delta |k - l| / 2} (2^{\omega k} X_k) (2^{\omega l} Y_l)`, with $`W` independent of
+{lean}`k` and {lean}`l`. -/
 theorem tsum_enorm_setIntegral_timeShell_inter_dyadicLayer_le {σ : ℝ} (hσ : 1 < σ)
     {p b : ℝ≥0∞} (hp2 : p ≤ 2) {ω δ : ℝ} (hδ : 0 < δ)
     (hexp : ∀ j k l : ℝ, min ((1 - σ) * j + k + l) (min (p.toReal⁻¹ * j + k / 2 + b.toReal⁻¹ * l)
@@ -475,8 +485,8 @@ theorem tsum_enorm_setIntegral_timeShell_inter_dyadicLayer_le {σ : ℝ} (hσ : 
     _ = _ := by ring
 
 omit [NormedSpace ℝ H] in
-/-- The pairing of two families over a region `R` of times is at most the sum, over all pairs of
-dyadic layers, of the absolute values of the pairings of the layers over `R`. -/
+/-- The pairing of two families over a region {lean}`R` of times is at most the sum, over all pairs
+of dyadic layers, of the absolute values of the pairings of the layers over {lean}`R`. -/
 private theorem enorm_setIntegral_inner_adjoint_le_tsum_tsum {U : ℝ → H →L[𝕜] Lp E 2 μ}
     {M : ℝ≥0} (hM : ∀ t, ‖U t‖ₑ ≤ M)
     (hUm : ∀ G : ℝ → Lp E 2 μ, AEStronglyMeasurable G →
@@ -538,8 +548,8 @@ private theorem enorm_setIntegral_inner_adjoint_le_tsum_tsum {U : ℝ → H →L
 
 /-! ### The endpoint estimate -/
 
-/-- The exponents of the endpoint theorem: the non-endpoint time exponent satisfies `p ≤ 2` and
-the dual endpoint exponent satisfies `0 < r' ≤ 2`. -/
+/-- The exponents of the endpoint theorem: the non-endpoint time exponent satisfies $`p \le 2` and
+the dual endpoint exponent satisfies $`0 < r' \le 2`. -/
 private theorem le_two_and_ne_zero_and_le_two_of_endpoint {σ : ℝ} (hσ : 1 < σ) {p b r' : ℝ≥0∞}
     (hbσ : b.toReal⁻¹ < (σ + 1) / (2 * σ)) (hp : p.toReal⁻¹ = 1 + σ / 2 - σ * b.toReal⁻¹)
     (hr' : r'.toReal⁻¹ = (σ + 1) / (2 * σ)) : p ≤ 2 ∧ r' ≠ 0 ∧ r' ≤ 2 := by
@@ -560,26 +570,26 @@ private theorem le_two_and_ne_zero_and_le_two_of_endpoint {σ : ℝ} (hσ : 1 < 
   obtain ⟨hr'pos, hr'2⟩ := hle hr'half
   exact ⟨(hle (by rw [hp]; linarith)).2, (ENNReal.toReal_pos_iff.1 hr'pos).1.ne', hr'2⟩
 
-/-- **The endpoint Strichartz estimate of Keel and Tao on a region of times.** Let `σ > 1`, let
-`r'` be the dual endpoint exponent, `1 / r' = (σ + 1) / (2σ)`, and let `1/2 < 1/b < 1/r'` and
-`1/p = 1 + σ/2 - σ/b` be a non-endpoint pair. There is `C`, depending only on these exponents and
-on the constants `A`, `M`, `K`, with the following property. Let `U(t) : H → L²(X, μ)` be bounded
-operators, `‖U(t)‖ ≤ M`, depending measurably on `t`, whose time pairings satisfy the dispersive
-estimate
+/-- *The endpoint Strichartz estimate of Keel and Tao on a region of times.* Let $`\sigma > 1`, let
+{lean}`r'` be the dual endpoint exponent, $`1 / r' = (\sigma + 1) / (2\sigma)`, and let
+$`1/2 < 1/b < 1/r'` and $`1/p = 1 + \sigma/2 - \sigma/b` be a non-endpoint pair. There is $`C`,
+depending only on these exponents and on the constants {lean}`A`, {lean}`M`, {lean}`K`, with the
+following property. Let $`U(t) : H \to L^2(X, \mu)` be bounded operators, $`\|U(t)\| \le M`,
+depending measurably on $`t`, whose time pairings satisfy the dispersive estimate
 
-`‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁`,  `s ≠ t`,
+$`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1`,  $`s \ne t`,
 
-and which satisfy the dual Strichartz estimate `‖∫ U(t)* G(t) dt‖ ≤ K ‖G‖_{L^p_t L^b_x}` at the
-non-endpoint pair. Then for every measurable set `R` of pairs of times and all integrable
-`F, G : ℝ → L²(X, μ)`,
+and which satisfy the dual Strichartz estimate
+$`\left\|\int U(t)^* G(t)\,dt\right\| \le K \|G\|_{L^p_t L^b_x}` at the non-endpoint pair. Then for
+every measurable set $`R` of pairs of times and all integrable $`F, G : \mathbb{R} \to L^2(X, \mu)`,
 
-`|∫∫_R ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt| ≤ C ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`.
+$`\left|\iint_R \langle U(s)^* F(s), U(t)^* G(t) \rangle \,ds\,dt\right| \le C \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`.
 
-For `R` the whole plane and `G = F` it gives the endpoint dual estimate
-(`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`); for the half plane `s < t` it is the
-retarded endpoint estimate
-(`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint`). The bound is on
-the integral of the pairings over `R`, not on the integral of their absolute values. -/
+For $`R` the whole plane and $`G = F` it gives the endpoint dual estimate
+({forward}`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`); for the half plane $`s < t` it is
+the retarded endpoint estimate
+({forward}`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint`). The bound
+is on the integral of the pairings over $`R`, not on the integral of their absolute values. -/
 theorem exists_enorm_setIntegral_inner_adjoint_le_of_endpoint {σ : ℝ} (hσ : 1 < σ)
     {p b r' : ℝ≥0∞} (hb : 2⁻¹ < b.toReal⁻¹) (hbσ : b.toReal⁻¹ < (σ + 1) / (2 * σ))
     (hp : p.toReal⁻¹ = 1 + σ / 2 - σ * b.toReal⁻¹) (hr' : r'.toReal⁻¹ = (σ + 1) / (2 * σ))
@@ -635,20 +645,23 @@ theorem exists_enorm_setIntegral_inner_adjoint_le_of_endpoint {σ : ℝ} (hσ : 
           hG.aestronglyMeasurable
     _ = _ := by ring
 
-/-- **The endpoint dual Strichartz estimate of Keel and Tao.** Let `σ > 1`, let `r'` be the dual
-endpoint exponent, `1 / r' = (σ + 1) / (2σ)`, and let `U(t) : H → L²(X, μ)` be bounded operators,
-`‖U(t)‖ ≤ M`, that depend measurably on `t` and whose time pairings satisfy the dispersive estimate
+/-- *The endpoint dual Strichartz estimate of Keel and Tao.* Let $`\sigma > 1`, let {lean}`r'` be
+the dual endpoint exponent, $`1 / r' = (\sigma + 1) / (2\sigma)`, and let
+$`U(t) : H \to L^2(X, \mu)` be bounded operators, $`\|U(t)\| \le M`, that depend measurably on $`t`
+and whose time pairings satisfy the dispersive estimate
 
-`‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁`,  `s ≠ t`.
+$`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1`,  $`s \ne t`.
 
-Suppose that `U` satisfies a dual Strichartz estimate `‖∫ U(t)* G(t) dt‖ ≤ K ‖G‖_{L^p_t L^b_x}`
-at a non-endpoint pair: `1/2 < 1/b < 1/r'` and `1/p = 1 + σ/2 - σ/b`. Then there is `C` such
-that for every integrable `F : ℝ → L²(X, μ)`,
+Suppose that $`U` satisfies a dual Strichartz estimate
+$`\left\|\int U(t)^* G(t)\,dt\right\| \le K \|G\|_{L^p_t L^b_x}` at a non-endpoint pair:
+$`1/2 < 1/b < 1/r'` and $`1/p = 1 + \sigma/2 - \sigma/b`. Then there is $`C` such that for every
+integrable $`F : \mathbb{R} \to L^2(X, \mu)`,
 
-`‖∫ U(t)* F(t) dt‖ ≤ C ‖F‖_{L²_t L^{r'}_x}`.
+$`\left\|\int U(t)^* F(t)\,dt\right\| \le C \|F\|_{L^2_t L^{r'}_x}`.
 
-The constant `C` depends only on `σ`, the exponents and `A`, `M`, `K`, not on the family `U`: it
-is uniform over all families satisfying the three bounds with the same constants. -/
+The constant $`C` depends only on {lean}`σ`, the exponents and {lean}`A`, {lean}`M`, {lean}`K`, not
+on the family $`U`: it is uniform over all families satisfying the three bounds with the same
+constants. -/
 theorem exists_enorm_integral_adjoint_le_of_endpoint {σ : ℝ} (hσ : 1 < σ)
     {p b r' : ℝ≥0∞} (hb : 2⁻¹ < b.toReal⁻¹) (hbσ : b.toReal⁻¹ < (σ + 1) / (2 * σ))
     (hp : p.toReal⁻¹ = 1 + σ / 2 - σ * b.toReal⁻¹) (hr' : r'.toReal⁻¹ = (σ + 1) / (2 * σ))
@@ -670,21 +683,24 @@ theorem exists_enorm_integral_adjoint_le_of_endpoint {σ : ℝ} (hσ : 1 < σ)
   have h := hC U hM hD hK hUm Set.univ MeasurableSet.univ F F hF hF
   rwa [Measure.restrict_univ] at h
 
-/-- **The retarded endpoint Strichartz estimate of Keel and Tao.** Let `σ > 1`, let `r'` be the
-dual endpoint exponent, `1 / r' = (σ + 1) / (2σ)`, and let `1/2 < 1/b < 1/r'` and
-`1/p = 1 + σ/2 - σ/b` be a non-endpoint pair. There is `C`, depending only on these exponents and
-on the constants `A`, `M`, `K`, such that for all bounded operators `U(t) : H → L²(X, μ)`,
-`‖U(t)‖ ≤ M`, depending measurably on `t`, with the dispersive estimate
-`‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁` for `s ≠ t` and the dual Strichartz estimate
-`‖∫ U(t)* G(t) dt‖ ≤ K ‖G‖_{L^p_t L^b_x}`, and all integrable `F, G : ℝ → L²(X, μ)`,
+/-- *The retarded endpoint Strichartz estimate of Keel and Tao.* Let $`\sigma > 1`, let {lean}`r'`
+be the dual endpoint exponent, $`1 / r' = (\sigma + 1) / (2\sigma)`, and let $`1/2 < 1/b < 1/r'` and
+$`1/p = 1 + \sigma/2 - \sigma/b` be a non-endpoint pair. There is $`C`, depending only on these
+exponents and on the constants {lean}`A`, {lean}`M`, {lean}`K`, such that for all bounded operators
+$`U(t) : H \to L^2(X, \mu)`, $`\|U(t)\| \le M`, depending measurably on $`t`, with the dispersive
+estimate $`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1` for $`s \ne t` and the dual
+Strichartz estimate $`\left\|\int U(t)^* G(t)\,dt\right\| \le K \|G\|_{L^p_t L^b_x}`, and all
+integrable $`F, G : \mathbb{R} \to L^2(X, \mu)`,
 
-`|∫ ∫_{s < t} ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt| ≤ C ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`.
+$`\left|\int \int_{s < t} \langle U(s)^* F(s), U(t)^* G(t) \rangle \,ds\,dt\right| \le C \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`.
 
-When `U(t)` is a unitary group, the pairing is the Duhamel pairing `⟪U(t - s) F(s), G(t)⟫`, and
-this is the inhomogeneous Strichartz estimate
-`‖∫_{s < t} U(t - s) F(s) ds‖_{L²_t L^r_x} ≤ C ‖F‖_{L²_t L^{r'}_x}` at the endpoint pair on both
-sides, tested against `G`. Both time exponents are `2`, so the Christ–Kiselev lemma of
-`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le` does not apply. -/
+When $`U(t)` is a unitary group, the pairing is the Duhamel pairing
+$`\langle U(t - s) F(s), G(t) \rangle`, and this is the inhomogeneous Strichartz estimate
+$`\left\|\int_{s < t} U(t - s) F(s)\,ds\right\|_{L^2_t L^r_x} \le C \|F\|_{L^2_t L^{r'}_x}` at the
+endpoint pair on both sides, tested against $`G`. Both time exponents are $`2`, so the
+Christ–Kiselev lemma of
+{name (scope := "TauCeti.Analysis.PDE.Strichartz.Retarded")}`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le`
+does not apply. -/
 theorem exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint {σ : ℝ} (hσ : 1 < σ)
     {p b r' : ℝ≥0∞} (hb : 2⁻¹ < b.toReal⁻¹) (hbσ : b.toReal⁻¹ < (σ + 1) / (2 * σ))
     (hp : p.toReal⁻¹ = 1 + σ / 2 - σ * b.toReal⁻¹) (hr' : r'.toReal⁻¹ = (σ + 1) / (2 * σ))
@@ -708,9 +724,9 @@ theorem exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint {σ :
   rw [integral_setIntegral_Iio_eq_setIntegral hφ.integrableOn]
   exact hC U hM hD hK hUm _ (measurableSet_lt measurable_fst measurable_snd) F G hF hG
 
-/-- The dual endpoint exponent: if `r` is the spatial exponent of the endpoint pair,
-`1 / 2 + σ / r = σ / 2`, its Hölder conjugate `r'` satisfies `1 / r' = (σ + 1) / (2σ)`, the
-exponent of the endpoint theorem. -/
+/-- The dual endpoint exponent: if {lean}`r` is the spatial exponent of the endpoint pair,
+$`1 / 2 + \sigma / r = \sigma / 2`, its Hölder conjugate {lean}`r'` satisfies
+$`1 / r' = (\sigma + 1) / (2\sigma)`, the exponent of the endpoint theorem. -/
 theorem toReal_inv_holderConjugate_eq_of_endpoint {σ : ℝ} {r r' : ℝ≥0∞} [r'.HolderConjugate r]
     (hr : 2⁻¹ + σ * (r⁻¹).toReal = σ / 2) : r'.toReal⁻¹ = (σ + 1) / (2 * σ) := by
   have hσ : σ ≠ 0 := fun h ↦ by rw [h] at hr; norm_num at hr
@@ -721,9 +737,9 @@ theorem toReal_inv_holderConjugate_eq_of_endpoint {σ : ℝ} {r r' : ℝ≥0∞}
   field_simp
   linear_combination (-2) * hr
 
-/-- The exponents of the `L^{4/3}_t` case of the endpoint theorem: for `σ > 1` and
-`1 / b = 1 / 2 + 1 / (4σ)`, the pair `(4 / 3, b)` is non-endpoint, `1 / 2 < 1 / b < (σ + 1) / (2σ)`
-and `3 / 4 = 1 + σ / 2 - σ / b`. -/
+/-- The exponents of the $`L^{4/3}_t` case of the endpoint theorem: for $`\sigma > 1` and
+$`1 / b = 1 / 2 + 1 / (4\sigma)`, the pair $`(4 / 3, b)` is non-endpoint,
+$`1 / 2 < 1 / b < (\sigma + 1) / (2\sigma)` and $`3 / 4 = 1 + \sigma / 2 - \sigma / b`. -/
 theorem lt_toReal_inv_and_toReal_inv_lt_and_eq_of_four_thirds {σ : ℝ} (hσ : 1 < σ) {b : ℝ≥0∞}
     (hb : b.toReal⁻¹ = 2⁻¹ + (4 * σ)⁻¹) :
     2⁻¹ < b.toReal⁻¹ ∧ b.toReal⁻¹ < (σ + 1) / (2 * σ) ∧

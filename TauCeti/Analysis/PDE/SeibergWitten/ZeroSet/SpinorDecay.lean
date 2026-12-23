@@ -6,59 +6,69 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DecayLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Exponential decay of `β` and of the covariant derivatives away from the zeros
+# Exponential decay of $`\beta` and of the covariant derivatives away from the zeros
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β`, and `Z` denotes the zero set of
-`α`. Taubes's coarse bounds control `β` and the covariant derivatives of `α` and `β` by the vacuum
-defect `w₊ = max (1 - |α|²) 0`:
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta`, and $`Z` denotes the
+zero set of $`\alpha`. Taubes's coarse bounds control $`\beta` and the covariant derivatives of
+$`\alpha` and $`\beta` by the vacuum defect $`w_+ = \max(1 - |\alpha|^2, 0)`:
 
-`|β|² ≤ (C / r) w₊ + C / r²`,  `|∇_a α|² + r |∇β|² ≤ C r w₊ + C`.
+$`|\beta|^2 \le (C / r) w_+ + C / r^2`,  $`|\nabla_a \alpha|^2 + r |\nabla\beta|^2 \le C r w_+ + C`.
 
-Away from `Z` the vacuum defect is exponentially small on the length scale `r^(-1/2)`: if the ball
-of radius `R` about `x` misses `Z`, and `|α|² ≥ θ` at distance at least `ρ ≤ R / 2` from `Z`, then
-`1 - |α(x)|² ≤ 1216 C² / (θ³ r) + D exp (-√(θ r) R / 8)` with `D = 2 log θ⁻¹ e^{2n/3}`
-(`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp_of_forall_le_dist`). Substituting this
-off-zero bound into the coarse bounds at `x` gives the decay of `β` and of the covariant
-derivatives away from `Z`, the remaining spinor estimates of Taubes's Proposition 4.4:
+Away from $`Z` the vacuum defect is exponentially small on the length scale $`r^{-1/2}`: if the ball
+of radius $`R` about $`x` misses $`Z`, and $`|\alpha|^2 \ge \theta` at distance at least
+$`\rho \le R / 2` from $`Z`, then
+$`1 - |\alpha(x)|^2 \le 1216 C^2 / (\theta^3 r) + D \exp(-\sqrt{\theta r} R / 8)` with
+$`D = 2 \log \theta^{-1} e^{2n/3}`
+({name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp_of_forall_le_dist`). Substituting this
+off-zero bound into the coarse bounds at $`x` gives the decay of $`\beta` and of the covariant
+derivatives away from $`Z`, the remaining spinor estimates of Taubes's Proposition 4.4:
 
-* `|β(x)|² ≤ (1216 C³ / θ³ + C) / r² + (C D / r) exp (-√(θ r) R / 8)`
-  (`TauCeti.SeibergWitten.sq_le_div_sq_add_div_mul_exp_of_forall_le_dist`);
-* `|∇_a α(x)|² + r |∇β(x)|² ≤ 1216 C³ / θ³ + C + C D r exp (-√(θ r) R / 8)`
-  (`TauCeti.SeibergWitten.sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist`).
+* $`|\beta(x)|^2 \le (1216 C^3 / \theta^3 + C) / r^2 + (C D / r) \exp(-\sqrt{\theta r} R / 8)`
+  ({forward}`TauCeti.SeibergWitten.sq_le_div_sq_add_div_mul_exp_of_forall_le_dist`);
+* $`|\nabla_a \alpha(x)|^2 + r |\nabla\beta(x)|^2 \le 1216 C^3 / \theta^3 + C + C D r \exp(-\sqrt{\theta r} R / 8)`
+  ({forward}`TauCeti.SeibergWitten.sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist`).
 
-So `|β|²` is `O(r⁻²)` and `|∇_a α|² + r |∇β|²` is `O(1)` up to terms that decay like
-`exp (-c √r R)`. These floors are those of the coarse bounds, which also hold where `α` has no
-zeros at all; the exponential terms carry the concentration of `β` and of the covariant
-derivatives near `Z`. As for the vacuum defect, the statements are for functions `a`, `b`, `da`,
-`db`, `q` standing for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`, `|∂bar_a α|`, and the projected Weitzenböck
-equation, the gradient inequality, the coarse bounds and the lower bound on `|α|²` away from `Z`
-are hypotheses.
+So $`|\beta|^2` is $`O(r^{-2})` and $`|\nabla_a \alpha|^2 + r |\nabla\beta|^2` is $`O(1)` up to
+terms that decay like $`\exp(-c(\sqrt{r}, R))`. These floors are those of the coarse bounds, which
+also hold where $`\alpha` has no zeros at all; the exponential terms carry the concentration of
+$`\beta` and of the covariant derivatives near $`Z`. As for the vacuum defect, the statements are
+for functions $`a`, $`b`, $`da`, $`db`, $`q` standing for $`|\alpha|`, $`|\beta|`,
+$`|\nabla_a \alpha|`, $`|\nabla\beta|`, $`|\bar\partial_a \alpha|`, and the projected Weitzenböck
+equation, the gradient inequality, the coarse bounds and the lower bound on $`|\alpha|^2` away from
+$`Z` are hypotheses.
 
-**In a chart of a curved metric.** With the Laplace–Beltrami operator written in a chart as
-`L = ∑ᵢⱼ Aⁱʲ ∂ᵢ∂ⱼ + ∂_v`, under `0 ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `‖v‖ ≤ B`, the off-zero bound in a chart
-(`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist`) gives the same
-two estimates with `D = e^{n/8} log θ⁻¹` and the rate `θ r R / (16 (√(θ r) √Λ + B))`, which depends
-on the metric only through `Λ` and `B` (in the namespace `TauCeti.SeibergWitten`,
-`sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv` and
-`sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv`).
+*In a chart of a curved metric.* With the Laplace–Beltrami operator written in a chart as
+$`L = \sum_{ij} A^{ij} \partial_i \partial_j + \partial_v`, under
+$`0 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`\|v\| \le B`, the off-zero bound in a chart
+({name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist`) gives the
+same two estimates with $`D = e^{n/8} \log \theta^{-1}` and the rate
+$`\theta r R / (16 (\sqrt{\theta r} \sqrt{\Lambda} + B))`, which depends on the metric only through
+$`\Lambda` and $`B` (in the namespace TauCeti.SeibergWitten,
+{forward (full := TauCeti.SeibergWitten.sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv)}`sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv`
+and
+{forward (full := TauCeti.SeibergWitten.sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv)}`sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.sq_le_div_sq_add_div_mul_exp_of_forall_le_dist`: decay of `|β|²` away
-  from the zeros of `α`, in a flat chart.
-* `TauCeti.SeibergWitten.sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist`: decay of
-  `|∇_a α|² + r |∇β|²` away from the zeros of `α`, in a flat chart.
-* in the namespace `TauCeti.SeibergWitten`,
-  `sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv` and
-  `sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv`: the
-  same two estimates in a chart of a curved metric.
+* {forward}`TauCeti.SeibergWitten.sq_le_div_sq_add_div_mul_exp_of_forall_le_dist`: decay of
+  $`|\beta|^2` away from the zeros of $`\alpha`, in a flat chart.
+* {forward}`TauCeti.SeibergWitten.sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist`: decay of
+  $`|\nabla_a \alpha|^2 + r |\nabla\beta|^2` away from the zeros of $`\alpha`, in a flat chart.
+* in the namespace TauCeti.SeibergWitten,
+  {forward (full := TauCeti.SeibergWitten.sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv)}`sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv`
+  and
+  {forward (full := TauCeti.SeibergWitten.sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv)}`sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv`:
+  the same two estimates in a chart of a curved metric.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Proposition 4.4.
 -/
 
@@ -69,8 +79,9 @@ open scoped Gradient
 
 namespace TauCeti.SeibergWitten
 
-/-- The coarse bound on `β` under an off-zero bound: if `1 - s ≤ A / r + D` with `0 ≤ A` and
-`0 ≤ D`, then `b ≤ (C / r) max (1 - s) 0 + C / r²` gives `b ≤ (C A + C) / r² + C D / r`. -/
+/-- The coarse bound on $`\beta` under an off-zero bound: if $`1 - s \le A / r + D` with $`0 \le A`
+and $`0 \le D`, then $`b \le (C / r) \max (1 - s) 0 + C / r^2` gives
+$`b \le (C A + C) / r^2 + C D / r`. -/
 theorem le_div_sq_add_div_of_one_sub_le {s b r C A D : ℝ} (hr : 0 < r) (hC : 0 ≤ C)
     (hA : 0 ≤ A) (hD : 0 ≤ D) (hs : 1 - s ≤ A / r + D)
     (hb : b ≤ C / r * max (1 - s) 0 + C / r ^ 2) :
@@ -79,8 +90,8 @@ theorem le_div_sq_add_div_of_one_sub_le {s b r C A D : ℝ} (hr : 0 < r) (hC : 0
   calc b ≤ C / r * (A / r + D) + C / r ^ 2 := hb.trans (by gcongr)
     _ = (C * A + C) / r ^ 2 + C * D / r := by field_simp; ring
 
-/-- The coarse gradient bound under an off-zero bound: if `1 - s ≤ A / r + D` with `0 ≤ A` and
-`0 ≤ D`, then `g ≤ C r max (1 - s) 0 + C` gives `g ≤ C A + C + C D r`. -/
+/-- The coarse gradient bound under an off-zero bound: if $`1 - s \le A / r + D` with $`0 \le A` and
+$`0 \le D`, then $`g \le C r \max (1 - s) 0 + C` gives $`g \le C A + C + C D r`. -/
 theorem le_add_mul_of_one_sub_le {s g r C A D : ℝ} (hr : 0 < r) (hC : 0 ≤ C)
     (hA : 0 ≤ A) (hD : 0 ≤ D) (hs : 1 - s ≤ A / r + D)
     (hg : g ≤ C * r * max (1 - s) 0 + C) :
@@ -92,18 +103,19 @@ theorem le_add_mul_of_one_sub_le {s g r C A D : ℝ} (hr : 0 < r) (hC : 0 ≤ C)
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [Nontrivial E]
 
-/-- **Decay of `β` away from the zeros.** Consider functions `a`, `b`, `da`, `db`, `q` on a
-finite-dimensional real inner product space, standing for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`,
-`|∂bar_a α|` of a solution of Taubes's large-parameter Seiberg–Witten equations at parameter
-`r ≥ 1`, and a set `Z` (the zero set of `α`). Let `0 < θ ≤ 1` and `C ≥ 1`, and suppose that on the
-open ball of radius `R > 0` about `x` the hypotheses of the off-zero bound
-`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp_of_forall_le_dist` hold: the projected
-Weitzenböck equation, the gradient inequality at `ε = θ / (8 C)`, Taubes's coarse bounds, and
-`|α|² ≥ θ` at every point at distance at least `ρ` from `Z`. If `2 ρ ≤ R` and the ball misses
-`Z`, then
+/-- *Decay of $`\beta` away from the zeros.* Consider functions {lean}`a`, {lean}`b`, {lean}`da`,
+{lean}`db`, {lean}`q` on a finite-dimensional real inner product space, standing for $`|\alpha|`,
+$`|\beta|`, $`|\nabla_a \alpha|`, $`|\nabla\beta|`, $`|\bar\partial_a \alpha|` of a solution of
+Taubes's large-parameter Seiberg–Witten equations at parameter $`r \ge 1`, and a set {lean}`Z` (the
+zero set of $`\alpha`). Let $`0 < \theta \le 1` and $`C \ge 1`, and suppose that on the open ball of
+radius $`R > 0` about {lean}`x` the hypotheses of the off-zero bound
+{name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp_of_forall_le_dist` hold: the projected
+Weitzenböck equation, the gradient inequality at $`\varepsilon = \theta / (8 C)`, Taubes's coarse
+bounds, and $`|\alpha|^2 \ge \theta` at every point at distance at least {lean}`ρ` from {lean}`Z`.
+If $`2 \rho \le R` and the ball misses {lean}`Z`, then
 
-`|β(x)|² ≤ (1216 C³ / θ³ + C) / r² + (2 C log θ⁻¹ e^{2n/3} / r) exp (-√(θ r) R / 8)`,
-`n = dim E`. -/
+$`|\beta(x)|^2 \le (1216 C^3 / \theta^3 + C) / r^2 + (2 C \log \theta^{-1} e^{2n/3} / r) \exp(-\sqrt{\theta r} R / 8)`,
+$`n = \dim E`. -/
 theorem sq_le_div_sq_add_div_mul_exp_of_forall_le_dist {a b da db q : E → ℝ} {Z : Set E} {x : E}
     {r R ρ C θ : ℝ} (hr : 1 ≤ r) (hR : 0 < R) (hρ : 2 * ρ ≤ R) (hC : 1 ≤ C) (hθ : 0 < θ)
     (hθ1 : θ ≤ 1) (hZ : ∀ z ∈ Z, R ≤ dist x z)
@@ -130,13 +142,14 @@ theorem sq_le_div_sq_add_div_mul_exp_of_forall_le_dist {a b da db q : E → ℝ}
     (hβ x (mem_ball_self hR))).trans_eq ?_
   ring
 
-/-- **Decay of the covariant derivatives away from the zeros.** Under the hypotheses of
-`TauCeti.SeibergWitten.sq_le_div_sq_add_div_mul_exp_of_forall_le_dist` (with `a`, `da`, `db`
-standing for `|α|`, `|∇_a α|`, `|∇β|`, on the open ball of radius `R` about `x`, which misses the
-zero set `Z` of `α`, and `2 ρ ≤ R`),
+/-- *Decay of the covariant derivatives away from the zeros.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.sq_le_div_sq_add_div_mul_exp_of_forall_le_dist` (with {lean}`a`,
+{lean}`da`, {lean}`db` standing for $`|\alpha|`, $`|\nabla_a \alpha|`, $`|\nabla\beta|`, on the open
+ball of radius {lean}`R` about {lean}`x`, which misses the zero set {lean}`Z` of $`\alpha`, and
+$`2 \rho \le R`),
 
-`|∇_a α(x)|² + r |∇β(x)|² ≤ 1216 C³ / θ³ + C + 2 C log θ⁻¹ e^{2n/3} r exp (-√(θ r) R / 8)`,
-`n = dim E`. -/
+$`|\nabla_a \alpha(x)|^2 + r |\nabla\beta(x)|^2 \le 1216 C^3 / \theta^3 + C + 2 C \log \theta^{-1} e^{2n/3} r \exp(-\sqrt{\theta r} R / 8)`,
+$`n = \dim E`. -/
 theorem sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist {a b da db q : E → ℝ} {Z : Set E}
     {x : E} {r R ρ C θ : ℝ} (hr : 1 ≤ r) (hR : 0 < R) (hρ : 2 * ρ ≤ R) (hC : 1 ≤ C)
     (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hZ : ∀ z ∈ Z, R ≤ dist x z)
@@ -169,20 +182,22 @@ section Chart
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Decay of `β` away from the zeros in a chart of a curved metric.** On
-`ℝⁿ = EuclideanSpace ℝ ι`, let `L = ∑ᵢⱼ Aⁱʲ ∂ᵢ∂ⱼ + ∂_v` be an operator in non-divergence form,
-such as the Laplace–Beltrami operator of a metric `g` written in a chart. Consider functions `a`,
-`b`, `da`, `db`, `q`, standing for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`, `|∂bar_a α|` of a solution of
-Taubes's large-parameter Seiberg–Witten equations at parameter `r ≥ 1`, and a set `Z` (the zero
-set of `α`). Let `0 < θ ≤ 1` and `C ≥ 1`, and suppose that on the open ball of radius `R > 0`
-about `x` the hypotheses of the off-zero bound in a chart
-`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist` hold:
-`0 ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²`, `‖v‖ ≤ B`, the projected Weitzenböck equation written with `L`, the gradient
-inequality in the metric `g` at `ε = θ / (8 C)`, Taubes's coarse bounds, and `|α|² ≥ θ` at every
-point at distance at least `ρ` from `Z`. If `2 ρ ≤ R` and the ball misses `Z`, then
+/-- *Decay of $`\beta` away from the zeros in a chart of a curved metric.* On $`\mathbb{R}^n` =
+{lean}`EuclideanSpace ℝ ι`, let $`L = \sum_{ij} A^{ij} \partial_i \partial_j + \partial_v` be an
+operator in non-divergence form, such as the Laplace–Beltrami operator of a metric $`g` written in a
+chart. Consider functions {lean}`a`, {lean}`b`, {lean}`da`, {lean}`db`, {lean}`q`, standing for
+$`|\alpha|`, $`|\beta|`, $`|\nabla_a \alpha|`, $`|\nabla\beta|`, $`|\bar\partial_a \alpha|` of a
+solution of Taubes's large-parameter Seiberg–Witten equations at parameter $`r \ge 1`, and a set
+{lean}`Z` (the zero set of $`\alpha`). Let $`0 < \theta \le 1` and $`C \ge 1`, and suppose that on
+the open ball of radius $`R > 0` about {lean}`x` the hypotheses of the off-zero bound in a chart
+{name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist` hold:
+$`0 \le \xi^T A \xi \le \Lambda \|\xi\|^2`, $`\|v\| \le B`, the projected Weitzenböck equation
+written with $`L`, the gradient inequality in the metric $`g` at $`\varepsilon = \theta / (8 C)`,
+Taubes's coarse bounds, and $`|\alpha|^2 \ge \theta` at every point at distance at least {lean}`ρ`
+from {lean}`Z`. If $`2 \rho \le R` and the ball misses {lean}`Z`, then
 
-`|β(x)|² ≤ (1216 C³ / θ³ + C) / r² + (C e^{n/8} log θ⁻¹ / r) exp (-θ r R / (16 (√(θ r) √Λ + B)))`,
-`n = card ι`. -/
+$`|\beta(x)|^2 \le (1216 C^3 / \theta^3 + C) / r^2 + (C e^{n/8} \log \theta^{-1} / r) \exp(-\theta r R / (16 (\sqrt{\theta r} \sqrt{\Lambda} + B)))`,
+$`n = \operatorname{card} \iota`. -/
 theorem sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv
     {A : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {v : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {a b da db q : EuclideanSpace ℝ ι → ℝ} {Z : Set (EuclideanSpace ℝ ι)}
@@ -218,14 +233,16 @@ theorem sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_
     (hβ x (mem_ball_self hR))).trans_eq ?_
   ring
 
-/-- **Decay of the covariant derivatives away from the zeros in a chart of a curved metric.**
-Under the hypotheses of `TauCeti.SeibergWitten.`
-`sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv` (with
-`a`, `da`, `db` standing for `|α|`, `|∇_a α|`, `|∇β|`, on the open ball of radius `R` about `x`,
-which misses the zero set `Z` of `α`, and `2 ρ ≤ R`),
+/-- *Decay of the covariant derivatives away from the zeros in a chart of a curved metric.* Under
+the hypotheses of TauCeti.SeibergWitten.
+{name}`sq_le_div_sq_add_div_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv` (with
+{lean}`a`, {lean}`da`, {lean}`db` standing for $`|\alpha|`, $`|\nabla_a \alpha|`, $`|\nabla\beta|`,
+on the open ball of radius {lean}`R` about {lean}`x`, which misses the zero set {lean}`Z` of
+$`\alpha`, and $`2 \rho \le R`),
 
-`|∇_a α(x)|² + r |∇β(x)|² ≤ 1216 C³ / θ³ + C + C e^{n/8} log θ⁻¹ r exp (-λ R)`,
-`λ = θ r / (16 (√(θ r) √Λ + B))`, `n = card ι`. -/
+$`|\nabla_a \alpha(x)|^2 + r |\nabla\beta(x)|^2 \le 1216 C^3 / \theta^3 + C + C e^{n/8} \log \theta^{-1} r \exp(-\lambda R)`,
+$`\lambda = \theta r / (16 (\sqrt{\theta r} \sqrt{\Lambda} + B))`, $`n = \operatorname{card} \iota`.
+-/
 theorem sq_add_mul_sq_le_add_mul_mul_exp_of_forall_le_dist_of_sum_mul_fderiv_fderiv_add_fderiv
     {A : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {v : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {a b da db q : EuclideanSpace ℝ ι → ℝ} {Z : Set (EuclideanSpace ℝ ι)}

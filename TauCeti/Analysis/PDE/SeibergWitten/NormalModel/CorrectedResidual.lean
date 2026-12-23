@@ -16,138 +16,151 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Postcomposition
 import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.VolumeFactor
 import TauCeti.Analysis.PDE.Vortex.Divisor.Velocity.Decay
 import TauCeti.Analysis.PDE.Vortex.FramedGauge.GaugeLaplacian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residual of the corrected moving vortices
 
 Near a pseudoholomorphic curve, Taubes's approximate Seiberg–Witten solutions in a flat chart
-`V = ℂ_base × ℂ_normal` start from moving normalized plane vortices: for a family `σ : ℂ → ℂᵐ` of
-divisor coordinates over the base, the family `Φ (w, z) = y_{σ w}(z)`
-(`TauCeti.Vortex.normalizedVortex`), taken at scale `h = (2r)^(-1/2)`
-(`TauCeti.SeibergWitten.scaledFamilyConnection`, `TauCeti.SeibergWitten.scaledFamilySpinor`). The
-residual of this pair, the value `S_h(0, 0)` of Taubes's physical section
-(`TauCeti.SeibergWitten.flatPhysicalSection`), is `h` times the defect of the base coupling
-`P = pairedBaseCoupling (D_w Φ)` in the dilated normal coordinate
-(`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_smul_comp`), and `P` is the
-kernel field `K = E⁻¹ (∂_s σ + i ∂_t σ)` plus the gauge part `d₀ u(∂_s σ) + J d₀ u(∂_t σ)`
-(`TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_normalizedVortex_eq`), with `u` the gauge
-velocity. At leading order Taubes cancels the gauge part by the fast correction `f₁`, the paired
-family `Η = (-u(∂_s σ), u(∂_t σ), 0, 0)` (`TauCeti.SeibergWitten.gaugeVelocityCorrection`), a
-connection along the base. This file computes the residual of the corrected pair exactly and
-measures it.
+$`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` start from moving normalized
+plane vortices: for a family $`\sigma : \mathbb{C} \to \mathbb{C}^m` of divisor coordinates over the
+base, the family $`\Phi (w, z) = y_{\sigma w}(z)` ({name}`TauCeti.Vortex.normalizedVortex`), taken
+at scale $`h = (2r)^{-1/2}` ({name}`TauCeti.SeibergWitten.scaledFamilyConnection`,
+{name}`TauCeti.SeibergWitten.scaledFamilySpinor`). The residual of this pair, the value $`S_h(0, 0)`
+of Taubes's physical section ({name}`TauCeti.SeibergWitten.flatPhysicalSection`), is $`h` times the
+defect of the base coupling $`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))` in the dilated
+normal coordinate
+({name}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_smul_comp`), and $`P` is
+the kernel field $`K = E^{-1} (\partial_s \sigma + i \partial_t \sigma)` plus the gauge part
+$`d_0 u(\partial_s \sigma) + J d_0 u(\partial_t \sigma)`
+({name}`TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_normalizedVortex_eq`), with $`u` the gauge
+velocity. At leading order Taubes cancels the gauge part by the fast correction $`f_1`, the paired
+family $`\mathrm{H} = (-u(\partial_s \sigma), u(\partial_t \sigma), 0, 0)`
+({name}`TauCeti.SeibergWitten.gaugeVelocityCorrection`), a connection along the base. This file
+computes the residual of the corrected pair exactly and measures it.
 
-**The defect of a normal base coupling.** The base derivative of a paired family enters the rows
-of the flat equations through its normal base coupling `N = normalBaseCoupling (D_w Η)`. The
-continuous linear map `TauCeti.SeibergWitten.normalBaseCouplingDefect` sends it to
+*The defect of a normal base coupling.* The base derivative of a paired family enters the rows of
+the flat equations through its normal base coupling
+$`N = \operatorname{normalBaseCoupling}(D_w(\mathrm{H}))`. The continuous linear map
+{forward}`TauCeti.SeibergWitten.normalBaseCouplingDefect` sends it to
 
-`(N₀, N₁ (e₀ ∧ e₁ + e₂ ∧ e₃), 2 (N₂ + i N₃) c(e₂) u₀)`
+$`(N_0, N_1 (e_0 \land e_1 + e_2 \land e_3), 2 (N_2 + i N_3) c(e_2) u_0)`
 
-in the gauge, curvature and Dirac target of the section; its last two components are the defect of
-a slice with defects `(N₁, N₂, N₃)` (`TauCeti.SeibergWitten.sliceEquationDefect`), and for a unit
-spinor it has norm at most `2 ‖N‖` (`TauCeti.SeibergWitten.norm_normalBaseCouplingDefect_le`).
+in the gauge, curvature and Dirac target of the section; its last two components are the defect of a
+slice with defects $`(N_1, N_2, N_3)` ({name}`TauCeti.SeibergWitten.sliceEquationDefect`), and for a
+unit spinor it has norm at most $`2 \|N\|`
+({forward}`TauCeti.SeibergWitten.norm_normalBaseCouplingDefect_le`).
 
-**The residual at the unit scale.** Let `Η` be a paired family with vanishing section whose slice
-over `w(y)` agrees near `z(y)` with the gauge-velocity correction, for example the correction
-itself or a cut-off of it. The physical section at the unit scale, at the pullback of `Φ` and the
-increments `(b_Η, 0)`, `b_Η` the connection of `Η` along the base, is at `y`
+*The residual at the unit scale.* Let {forward_lean}`Η` be a paired family with vanishing section
+whose slice over $`w(y)` agrees near $`z(y)` with the gauge-velocity correction, for example the
+correction itself or a cut-off of it. The physical section at the unit scale, at the pullback of
+$`\Phi` and the increments $`(b_{\mathrm{H}}, 0)`, $`b_{\mathrm{H}}` the connection of
+{forward_lean}`Η` along the base, is at $`y`
 
-`D_base K + D_normal N + (0, η, 0)`
+$`D_{\mathrm{base}} K + D_{\mathrm{normal}} N + (0, \eta, 0)`
 
-(`TauCeti.SeibergWitten.flatPhysicalSection_one_normalizedVortex_correction`), where `D_base` is
-the defect of a base coupling (`TauCeti.SeibergWitten.baseCouplingDefect`) and `K`, `N` are read
-at `(w(y), z(y))`. The rows of the flat equations at the corrected pair are those of
-`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.MovingVortex`; the gauge row of the increment is
-the divergence `N₀` of `b_Η`.
+({forward}`TauCeti.SeibergWitten.flatPhysicalSection_one_normalizedVortex_correction`), where
+$`D_{\mathrm{base}}` is the defect of a base coupling
+({name}`TauCeti.SeibergWitten.baseCouplingDefect`) and $`K`, $`N` are read at $`(w(y), z(y))`. The
+rows of the flat equations at the corrected pair are those of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.MovingVortex`; the gauge row of the
+increment is the divergence $`N_0` of $`b_{\mathrm{H}}`.
 
-**The residual at scale `h`.** The correction enters the pair at scale `h` as the increment
-`TauCeti.SeibergWitten.scaledPairedConnection e h Η`, the connection `Η₀ e⁰ - Η₁ e¹` read at
-`(w(y), z(y) / h)`: blown up by `h` it is the paired family `(w, z) ↦ h Η (h w, z)` at the unit
-scale (`TauCeti.SeibergWitten.scaledPairedConnection_blowUp`), which is the gauge-velocity
-correction of the dilated divisor `w ↦ σ (h w)`
-(`TauCeti.SeibergWitten.gaugeVelocityCorrection_comp_smul`). So the residual at scale `h` is
+*The residual at scale $`h`.* The correction enters the pair at scale $`h` as the increment
+$`\operatorname{scaledPairedConnection}(e, h, \mathrm{H})`
+({name}`TauCeti.SeibergWitten.scaledPairedConnection`), the connection
+$`\mathrm{H}_0 e^0 - \mathrm{H}_1 e^1` read at $`(w(y), z(y) / h)`: blown up by $`h` it is the
+paired family $`(w, z) \mapsto h \mathrm{H}(h w, z)` at the unit scale
+({name}`TauCeti.SeibergWitten.scaledPairedConnection_blowUp`), which is the gauge-velocity
+correction of the dilated divisor $`w \mapsto \sigma(h w)`
+({name}`TauCeti.SeibergWitten.gaugeVelocityCorrection_comp_smul`). So the residual at scale $`h` is
 
-`S_h(b_Η, 0)(y) = h D_base K + h² (D_normal N + (0, η, 0))`,
+$`S_h(b_{\mathrm{H}}, 0)(y) = h D_{\mathrm{base}} K + h^2 (D_{\mathrm{normal}} N + (0, \eta, 0))`,
 
-with `K` and `N` read at `(w(y), z(y) / h)`
-(`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_normalizedVortex_scaledPairedConnection`):
-the slow defect `K` enters at order `h` and the base derivative of the correction at order `h²`,
-while without the correction the whole base coupling `P` enters at order `h`. With no forcing this
-is the profile `h (D_base ∘ K + h D_normal ∘ N)` in the dilated normal coordinate
-(`TauCeti.SeibergWitten.`
-`flatPhysicalSection_scaledFamily_normalizedVortex_gaugeVelocityCorrection_eq_smul_comp`).
+with $`K` and $`N` read at $`(w(y), z(y) / h)`
+({forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_normalizedVortex_scaledPairedConnection`):
+the slow defect $`K` enters at order $`h` and the base derivative of the correction at order $`h^2`,
+while without the correction the whole base coupling $`P` enters at order $`h`. With no forcing this
+is the profile $`h (D_{\mathrm{base}} \circ K + h D_{\mathrm{normal}} \circ N)` in the dilated
+normal coordinate (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_normalizedVortex_gaugeVelocityCorrection_eq_smul_comp)}`flatPhysicalSection_scaledFamily_normalizedVortex_gaugeVelocityCorrection_eq_smul_comp`).
 
-**Norms.** The normal dilation contributes the area factor `h²`, so for `0 < h ≤ 1` the rescaled
+*Norms.* The normal dilation contributes the area factor $`h^2`, so for $`0 < h \le 1` the rescaled
 target norms satisfy
 
-`‖S_h(b_Η, 0)‖_(F_(r,s-1)) ≤ 2 h² (‖K‖_(F_(1,s-1)) + h ‖N‖_(F_(1,s-1)))`
+$`\|S_h(b_{\mathrm{H}}, 0)\|_{F_{r,s-1}} \le 2 h^2 (\|K\|_{F_{1,s-1}} + h \|N\|_{F_{1,s-1}})`
 
-(`TauCeti.SeibergWitten.`
-`sqrt_rescaledTargetNormSq_flatPhysicalSection_normalizedVortex_gaugeVelocityCorrection_le`):
-only the slow defect `K`, which vanishes wherever `∂_s σ + i ∂_t σ = 0`, enters at order `h²`,
-while in the bound `2 h² ‖P‖` of the uncorrected pair
-(`TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`)
-the base coupling `P` still contains the gauge part where the divisor is holomorphic. The regularity
-of `Η`, `K` and `N` that the bound uses holds for every `C^(s+1)` divisor, `s ≥ 1`: the gauge
-velocity and the kernel fields are jointly smooth in the divisor, the direction and the point
-(`TauCeti.Vortex.contDiff_gaugeVelocity_uncurry`,
-`TauCeti.Vortex.contDiff_normalizedVortexKernelEquiv_symm_uncurry`), so `Η` is `C^s` and `K`, `N`
-are `C^(s-1)`, and only the square-integrability of their derivatives remains to be supplied
-(`TauCeti.SeibergWitten.`
-`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff`).
+(TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_normalizedVortex_gaugeVelocityCorrection_le)}`sqrt_rescaledTargetNormSq_flatPhysicalSection_normalizedVortex_gaugeVelocityCorrection_le`):
+only the slow defect $`K`, which vanishes wherever $`\partial_s \sigma + i \partial_t \sigma = 0`,
+enters at order $`h^2`, while in the bound $`2 h^2 \|P\|` of the uncorrected pair
+({name}`TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`)
+the base coupling $`P` still contains the gauge part where the divisor is holomorphic. The
+regularity of {forward_lean}`Η`, $`K` and $`N` that the bound uses holds for every $`C^{s+1}`
+divisor, $`s \ge 1`: the gauge velocity and the kernel fields are jointly smooth in the divisor, the
+direction and the point ({name}`TauCeti.Vortex.contDiff_gaugeVelocity_uncurry`,
+{name}`TauCeti.Vortex.contDiff_normalizedVortexKernelEquiv_symm_uncurry`), so {forward_lean}`Η` is
+$`C^s` and $`K`, $`N` are $`C^{s-1}`, and only the square-integrability of their derivatives remains
+to be supplied (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff)}`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff`).
 
-**Square-integrability.** The slow defect `K` is linear in `∂_s σ + i ∂_t σ` and the correction `Η`
-is linear in `Dσ`, so both vanish where these do. Over a compact part of the base the divisor
-coordinates and directions stay in a bounded window, where the kernel fields and the gauge velocity
-decay like `exp (-|z| / 4)` with all their joint derivatives
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortexKernelEquiv_symm_le_mul_exp`,
-`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`). By the Faà di Bruno
-bound the same holds for `K` and `N` over that part of the base, and such fields are in `L²`
-(`TauCeti.SeibergWitten.memLp_two_of_norm_le_mul_exp_normalCoord`). So the derivatives of `K`
-through order `s` are square-integrable when `σ` is holomorphic outside a compact set
-(`TauCeti.SeibergWitten.`
-`memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSupport`),
-those of `N` through order `s - 1` when `σ` is constant outside a compact set
-(`TauCeti.SeibergWitten.`
-`memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCompactSupport`), and in the
-latter case the bound on the residual holds with no further hypothesis
-(`TauCeti.SeibergWitten.`
-`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_hasCompactSupport`).
+*Square-integrability.* The slow defect $`K` is linear in $`\partial_s \sigma + i \partial_t \sigma`
+and the correction {forward_lean}`Η` is linear in $`D\sigma`, so both vanish where these do. Over a
+compact part of the base the divisor coordinates and directions stay in a bounded window, where the
+kernel fields and the gauge velocity decay like $`\exp (-|z| / 4)` with all their joint derivatives
+({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortexKernelEquiv_symm_le_mul_exp`,
+{name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`). By the Faà di
+Bruno bound the same holds for $`K` and $`N` over that part of the base, and such fields are in
+$`L^2` ({name}`TauCeti.SeibergWitten.memLp_two_of_norm_le_mul_exp_normalCoord`). So the derivatives
+of $`K` through order $`s` are square-integrable when $`\sigma` is holomorphic outside a compact set
+(TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSupport)}`memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSupport`),
+those of $`N` through order $`s - 1` when $`\sigma` is constant outside a compact set
+(TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCompactSupport)}`memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCompactSupport`),
+and in the latter case the bound on the residual holds with no further hypothesis
+(TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_hasCompactSupport)}`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_hasCompactSupport`).
 
-The statements are in a flat chart; the curvature of the normal tube, the background connection
-and the cutoffs are not treated here. In particular a global `O(h³)` bound is not stated: over the
-whole flat base, holomorphy of `σ` everywhere and square-integrability of `N` together force `σ` to
-be constant, so the order `h³` along a holomorphic divisor is a statement for the cut-off tube.
+The statements are in a flat chart; the curvature of the normal tube, the background connection and
+the cutoffs are not treated here. In particular a global $`O(h^3)` bound is not stated: over the
+whole flat base, holomorphy of $`\sigma` everywhere and square-integrability of $`N` together force
+$`\sigma` to be constant, so the order $`h^3` along a holomorphic divisor is a statement for the
+cut-off tube.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.normalBaseCouplingDefect`: the defect in the target of the physical section
-  carried by a normal base coupling.
+* {forward}`TauCeti.SeibergWitten.normalBaseCouplingDefect`: the defect in the target of the
+  physical section carried by a normal base coupling.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.flatPhysicalSection_one_normalizedVortex_correction`: the residual of the
-  corrected moving vortices at the unit scale.
-* `TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_normalizedVortex_scaledPairedConnection`:
-  the residual of the corrected moving vortices at scale `h`.
-* `TauCeti.SeibergWitten.`
-  `sqrt_rescaledTargetNormSq_flatPhysicalSection_normalizedVortex_gaugeVelocityCorrection_le`: its
-  rescaled target norms.
-* `TauCeti.SeibergWitten.`
-  `sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff`: the same
-  bound for a `C^(s+1)` divisor, with the regularity of `Η`, `K` and `N` derived.
-* `TauCeti.SeibergWitten.`
-  `memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSupport` and
-  `TauCeti.SeibergWitten.`
-  `memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCompactSupport`: the
-  square-integrability of `K` and `N` for a divisor holomorphic, respectively constant, outside a
-  compact set.
-* `TauCeti.SeibergWitten.`
-  `sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_hasCompactSupport`:
-  the bound for a `C^(s+1)` divisor constant outside a compact set, with no further hypothesis.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection_one_normalizedVortex_correction`: the residual
+  of the corrected moving vortices at the unit scale.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_normalizedVortex_scaledPairedConnection`:
+  the residual of the corrected moving vortices at scale $`h`.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_normalizedVortex_gaugeVelocityCorrection_le)}`sqrt_rescaledTargetNormSq_flatPhysicalSection_normalizedVortex_gaugeVelocityCorrection_le`:
+  its rescaled target norms.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff)}`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff`:
+  the same bound for a $`C^{s+1}` divisor, with the regularity of {forward_lean}`Η`, $`K` and $`N`
+  derived.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSupport)}`memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSupport`
+  and TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCompactSupport)}`memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCompactSupport`:
+  the square-integrability of $`K` and $`N` for a divisor holomorphic, respectively constant,
+  outside a compact set.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_hasCompactSupport)}`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_hasCompactSupport`:
+  the bound for a $`C^{s+1}` divisor constant outside a compact set, with no further hypothesis.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -178,14 +191,15 @@ section Defect
 variable [Fact (finrank ℝ V = 4)]
 
 variable (ρ e) in
-/-- The **defect of a normal base coupling** in the gauge, curvature and Dirac target of the
-physical section: the continuous linear map sending `N ∈ ℝ⁴` to
-`(N₀, N₁ (e₀ ∧ e₁ + e₂ ∧ e₃), 2 (N₂ + i N₃) c(e₂) u₀)` (`normalBaseCouplingDefect_apply`). Its
-last two components are the defect of a slice with defects `(N₁, N₂, N₃)`
-(`normalBaseCouplingDefect_eq_sliceEquationDefect`). For the normal base coupling
-`N = normalBaseCoupling (D_w Η)` of a paired family `Η` correcting a moving family of plane
-vortices, it is the part of the residual of the physical section that comes from the base
-derivative of the correction (`flatPhysicalSection_one_normalizedVortex_correction`). -/
+/-- The *defect of a normal base coupling* in the gauge, curvature and Dirac target of the physical
+section: the continuous linear map sending $`N \in \mathbb{R}^4` to
+$`(N_0, N_1 (e_0 \land e_1 + e_2 \land e_3), 2 (N_2 + i N_3) c(e_2) u_0)`
+({forward}`normalBaseCouplingDefect_apply`). Its last two components are the defect of a slice with
+defects $`(N_1, N_2, N_3)` ({forward}`normalBaseCouplingDefect_eq_sliceEquationDefect`). For the
+normal base coupling $`N = \operatorname{normalBaseCoupling}(D_w(\mathrm{H}))` of a paired family
+{forward_lean}`Η` correcting a moving family of plane vortices, it is the part of the residual of
+the physical section that comes from the base derivative of the correction
+({forward}`flatPhysicalSection_one_normalizedVortex_correction`). -/
 def normalBaseCouplingDefect (u₀ : W) : EuclideanSpace ℝ (Fin 4) →L[ℝ] ℝ × ⋀[ℝ]^2 V × W :=
   (EuclideanSpace.proj (0 : Fin 4)).prod
     (((EuclideanSpace.proj (1 : Fin 4)).smulRight
@@ -193,8 +207,8 @@ def normalBaseCouplingDefect (u₀ : W) : EuclideanSpace ℝ (Fin 4) →L[ℝ] �
       ((2 : ℝ) • ((EuclideanSpace.proj (2 : Fin 4)).smulRight (ρ (ι Q (e 2)) u₀) +
         (EuclideanSpace.proj (3 : Fin 4)).smulRight (I • ρ (ι Q (e 2)) u₀))))
 
-/-- The defect of a normal base coupling `N`:
-`(N₀, N₁ (e₀ ∧ e₁ + e₂ ∧ e₃), 2 (N₂ + i N₃) c(e₂) u₀)`. -/
+/-- The defect of a normal base coupling {lean}`N`:
+$`(N_0, N_1 (e_0 \land e_1 + e_2 \land e_3), 2 (N_2 + i N_3) c(e_2) u_0)`. -/
 @[simp]
 theorem normalBaseCouplingDefect_apply (u₀ : W) (N : EuclideanSpace ℝ (Fin 4)) :
     normalBaseCouplingDefect ρ e u₀ N =
@@ -205,8 +219,8 @@ theorem normalBaseCouplingDefect_apply (u₀ : W) (N : EuclideanSpace ℝ (Fin 4
   rw [← Complex.coe_smul, ← Complex.coe_smul, ← Complex.coe_smul]
   module
 
-/-- The curvature and Dirac components of the defect of a normal base coupling `N` are those of
-the defect of a slice with defects `(N₁, N₂, N₃)`. -/
+/-- The curvature and Dirac components of the defect of a normal base coupling {lean}`N` are those
+of the defect of a slice with defects $`(N_1, N_2, N_3)`. -/
 theorem normalBaseCouplingDefect_eq_sliceEquationDefect (u₀ : W) (N : EuclideanSpace ℝ (Fin 4)) :
     normalBaseCouplingDefect ρ e u₀ N =
       (N 0, (sliceEquationDefect ρ e u₀ !₂[N 1, N 2, N 3]).2) := by
@@ -216,7 +230,8 @@ variable [FiniteDimensional ℂ W] (hQ : ∀ v, Q v = -‖v‖ ^ 2)
   (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))
 
 include hQ hρ in
-/-- For a unit spinor `u₀`, the defect of a normal base coupling `N` has norm at most `2 ‖N‖`. -/
+/-- For a unit spinor {lean}`u₀`, the defect of a normal base coupling {lean}`N` has norm at most
+$`2 \|N\|`. -/
 theorem norm_normalBaseCouplingDefect_le {u₀ : W} (hu₀ : ‖u₀‖ = 1) (N : EuclideanSpace ℝ (Fin 4)) :
     ‖normalBaseCouplingDefect ρ e u₀ N‖ ≤ 2 * ‖N‖ := by
   have htail : ‖(!₂[N 1, N 2, N 3] : EuclideanSpace ℝ (Fin 3))‖ ≤ ‖N‖ := by
@@ -236,7 +251,8 @@ theorem norm_normalBaseCouplingDefect_le {u₀ : W} (hu₀ : ‖u₀‖ = 1) (N 
       _ ≤ 2 * ‖N‖ := by gcongr
 
 include hQ hρ in
-/-- For a unit spinor `u₀`, the defect of a normal base coupling has operator norm at most `2`. -/
+/-- For a unit spinor {lean}`u₀`, the defect of a normal base coupling has operator norm at most
+$`2`. -/
 theorem opNorm_normalBaseCouplingDefect_le {u₀ : W} (hu₀ : ‖u₀‖ = 1) :
     ‖normalBaseCouplingDefect ρ e u₀‖ ≤ 2 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_two (norm_normalBaseCouplingDefect_le hQ hρ hu₀)
@@ -257,22 +273,25 @@ variable [FiniteDimensional ℂ W] (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2
   (hm : 0 < m)
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The residual of the corrected moving vortices at the unit scale.** For `m ≥ 1` let
-`σ : ℂ → ℂᵐ` be real differentiable at the base point `w = w(y)` of `y`, let
-`Φ (w', z) = y_{σ w'} (z)` be the moving normalized vortices, and let `Η` be a paired family with
-vanishing section, differentiable at `(w(y), z(y))`, whose slice over `w` agrees near `z(y)` with
-that of the gauge-velocity correction (`gaugeVelocityCorrection`). Then Taubes's physical section at
-the unit scale with forcing `η`, at the pullback of `Φ` and the increments `(b_Η, 0)`, `b_Η` the
-connection of `Η` along the base, is at `y`
+/-- *The residual of the corrected moving vortices at the unit scale.* For $`m \ge 1` let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` be real differentiable at the base point $`w = w(y)` of
+{lean}`y`, let $`\Phi (w', z) = y_{\sigma w'} (z)` be the moving normalized vortices, and let
+{lean}`Η` be a paired family with vanishing section, differentiable at $`(w(y), z(y))`, whose slice
+over $`w` agrees near $`z(y)` with that of the gauge-velocity correction
+({name}`gaugeVelocityCorrection`). Then Taubes's physical section at the unit scale with forcing
+{lean}`η`, at the pullback of $`\Phi` and the increments $`(b_{\mathrm{H}}, 0)`, $`b_{\mathrm{H}}`
+the connection of {lean}`Η` along the base, is at {lean}`y`
 
-`D_base K + D_normal N + (0, η, 0)`,
+$`D_{\mathrm{base}} K + D_{\mathrm{normal}} N + (0, \eta, 0)`,
 
-with `K = E⁻¹ (∂_s σ + i ∂_t σ)` the kernel field of the slow defect at `z(y)`,
-`N = normalBaseCoupling (D_w Η)` at `(w(y), z(y))`, and `D_base`, `D_normal` the defects of a
-base coupling (`baseCouplingDefect`) and of a normal base coupling (`normalBaseCouplingDefect`). The
-gauge part of the uncorrected residual `D_base (pairedBaseCoupling (D_w Φ))`
-(`flatPhysicalSection_one_familyNormalModel_zero_zero`) is replaced by the base derivative of the
-correction. -/
+with $`K = E^{-1} (\partial_s \sigma + i \partial_t \sigma)` the kernel field of the slow defect at
+$`z(y)`, $`N = \operatorname{normalBaseCoupling}(D_w(\mathrm{H}))` at $`(w(y), z(y))`, and
+$`D_{\mathrm{base}}`, $`D_{\mathrm{normal}}` the defects of a base coupling
+({name}`baseCouplingDefect`) and of a normal base coupling ({name}`normalBaseCouplingDefect`). The
+gauge part of the uncorrected residual
+$`D_{\mathrm{base}}(\operatorname{pairedBaseCoupling}(D_w(\Phi)))`
+({name}`flatPhysicalSection_one_familyNormalModel_zero_zero`) is replaced by the base derivative of
+the correction. -/
 theorem flatPhysicalSection_one_normalizedVortex_correction
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) (η : ⋀[ℝ]^2 V)
     (hσ : DifferentiableAt ℝ σ (baseCoord e y))
@@ -341,8 +360,8 @@ section CompactSupport
 
 open scoped ContDiff
 
-/-- The coupling `D ↦ normalBaseCoupling (D ∘ inl)` of a derivative on `ℂ × ℂ` through its base
-directions. -/
+/-- The coupling $`D \mapsto \operatorname{normalBaseCoupling}(D \circ \operatorname{inl})` of a
+derivative on $`\mathbb{C} \times \mathbb{C}` through its base directions. -/
 private def baseSliceCoupling :
     (ℂ × ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)) →L[ℝ] EuclideanSpace ℝ (Fin 4) :=
   (LinearMap.toContinuousLinearMap normalBaseCoupling).comp
@@ -353,8 +372,9 @@ private theorem baseSliceCoupling_apply (D : ℂ × ℂ →L[ℝ] EuclideanSpace
     baseSliceCoupling D = normalBaseCoupling (D.comp (ContinuousLinearMap.inl ℝ ℂ ℂ)) :=
   rfl
 
-/-- The normal base coupling of the base derivative of a differentiable paired family `Η`, read at
-the coordinates of `y`, is the base-slice coupling of the joint derivative of `Η` there. -/
+/-- The normal base coupling of the base derivative of a differentiable paired family {lean}`Η`,
+read at the coordinates of $`y`, is the base-slice coupling of the joint derivative of {lean}`Η`
+there. -/
 private theorem normalBaseCoupling_fderiv_slice_eq {Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)}
     (hΗ : Differentiable ℝ Η) :
     (fun y ↦ normalBaseCoupling (fderiv ℝ (fun w ↦ Η (w, normalCoord e y)) (baseCoord e y))) =
@@ -365,16 +385,17 @@ private theorem normalBaseCoupling_fderiv_slice_eq {Η : ℂ × ℂ → Euclidea
 
 variable {m : ℕ} {σ : ℂ → Fin m → ℂ} [Fact (finrank ℝ V = 4)] [MeasurableSpace V] [BorelSpace V]
 
-/-- **The slow defect is square-integrable when the divisor is holomorphic outside a compact
-set.** Let `m ≥ 1` and let `σ : ℂ → ℂᵐ` be `C^(s+1)` with `∂_s σ + i ∂_t σ` compactly supported.
-Then every derivative of order `j ≤ s` of the slow defect `K = E⁻¹ (∂_s σ + i ∂_t σ)`, read at the
-coordinates `(w, z)`, is square-integrable on `V`. Indeed `K` vanishes wherever
-`∂_s σ + i ∂_t σ = 0`, and over the compact support of `∂_s σ + i ∂_t σ` the divisor coordinates and
-directions stay in a bounded window, where the kernel fields decay like `exp (-|z| / 4)` with all
-their joint derivatives
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortexKernelEquiv_symm_le_mul_exp`).
-This is the hypothesis on `K` of
-`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff`. -/
+/-- *The slow defect is square-integrable when the divisor is holomorphic outside a compact set.*
+Let $`m \ge 1` and let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be $`C^{s+1}` with
+$`\partial_s \sigma + i \partial_t \sigma` compactly supported. Then every derivative of order
+$`j \le s` of the slow defect $`K = E^{-1} (\partial_s \sigma + i \partial_t \sigma)`, read at the
+coordinates $`(w, z)`, is square-integrable on {lean}`V`. Indeed $`K` vanishes wherever
+$`\partial_s \sigma + i \partial_t \sigma = 0`, and over the compact support of
+$`\partial_s \sigma + i \partial_t \sigma` the divisor coordinates and directions stay in a bounded
+window, where the kernel fields decay like $`\exp (-|z| / 4)` with all their joint derivatives
+({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortexKernelEquiv_symm_le_mul_exp`).
+This is the hypothesis on $`K` of
+{forward}`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff`. -/
 theorem memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSupport (hm : 0 < m)
     {s : ℕ} (hσ : ContDiff ℝ (s + 1) σ)
     (hσc : HasCompactSupport fun w ↦ fderiv ℝ σ w 1 + I • fderiv ℝ σ w I) {j : ℕ} (hj : j ≤ s) :
@@ -408,9 +429,10 @@ theorem memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSuppo
     (by norm_num) (fun y ↦ (baseCoord e).continuous.iteratedFDeriv_eq_zero_of_forall_notMem
       (isClosed_tsupport δ) hzero j) (hK j hj)
 
-/-- Precomposing the gauge velocity `((c, v), z) ↦ u_c(v)(z)` with a continuous linear map `π`
-that does not increase the norm of the parameters and keeps the point keeps its decay: over
-`‖x.1‖ ≤ r`, the derivatives of order `i` of `x ↦ u (π x)` are `O(exp (-|x.2| / 4))`. -/
+/-- Precomposing the gauge velocity $`((c, v), z) \mapsto u_c(v)(z)` with a continuous linear map
+{lean}`π` that does not increase the norm of the parameters and keeps the point keeps its decay:
+over $`\|x_1\| \le r`, the derivatives of order {lean}`i` of $`x \mapsto u(\pi(x))` are
+$`O(\exp(-|x_2| / 4))`. -/
 private theorem isBigO_iteratedFDeriv_gaugeVelocity_comp {X : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] (hm : 0 < m) (π : X × ℂ →L[ℝ] ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ)
     (h₁ : ∀ x, ‖(π x).1‖ ≤ ‖x.1‖) (h₂ : ∀ x, (π x).2 = x.2) (r : ℝ) (i : ℕ) :
@@ -428,22 +450,23 @@ private theorem isBigO_iteratedFDeriv_gaugeVelocity_comp {X : Type*} [NormedAddC
         (mul_comm _ _)
   exact hπ.trans (hO.congr_right fun x ↦ by simp [h₂])
 
-/-- The gauge-velocity correction as a function of `((c, v₁, v₂), z)`: the field
-`(-u_c(v₁)(z), u_c(v₂)(z), 0, 0)`, so that `Η (w, z)` is its value at
-`((σ w, ∂_s σ w, ∂_t σ w), z)` (`gaugeVelocityCorrection_eq_correctionProfile`). -/
+/-- The gauge-velocity correction as a function of $`((c, v_1, v_2), z)`: the field
+$`(-u_c(v_1)(z), u_c(v_2)(z), 0, 0)`, so that $`\mathrm{H}(w, z)` is its value at
+$`((\sigma(w), \partial_s \sigma(w), \partial_t \sigma(w)), z)`
+({forward}`TauCeti.SeibergWitten.gaugeVelocityCorrection_eq_correctionProfile`). -/
 private def correctionProfile (hm : 0 < m)
     (x : ((Fin m → ℂ) × (Fin m → ℂ) × (Fin m → ℂ)) × ℂ) : EuclideanSpace ℝ (Fin 4) :=
   (-Vortex.gaugeVelocity hm x.1.1 x.1.2.1 x.2) • EuclideanSpace.single 0 1 +
     Vortex.gaugeVelocity hm x.1.1 x.1.2.2 x.2 • EuclideanSpace.single 1 1
 
-/-- The projection `((c, v₁, v₂), z) ↦ ((c, v₁), z)`. -/
+/-- The projection $`((c, v_1, v_2), z) \mapsto ((c, v_1), z)`. -/
 private def correctionProj₁ (m : ℕ) :
     ((Fin m → ℂ) × (Fin m → ℂ) × (Fin m → ℂ)) × ℂ →L[ℝ] ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ :=
   (((ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.fst ℝ _ _)).prod
     (((ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.snd ℝ _ _)).comp
       (ContinuousLinearMap.fst ℝ _ _))).prod (ContinuousLinearMap.snd ℝ _ _)
 
-/-- The projection `((c, v₁, v₂), z) ↦ ((c, v₂), z)`. -/
+/-- The projection $`((c, v_1, v_2), z) \mapsto ((c, v_2), z)`. -/
 private def correctionProj₂ (m : ℕ) :
     ((Fin m → ℂ) × (Fin m → ℂ) × (Fin m → ℂ)) × ℂ →L[ℝ] ((Fin m → ℂ) × (Fin m → ℂ)) × ℂ :=
   (((ContinuousLinearMap.fst ℝ _ _).comp (ContinuousLinearMap.fst ℝ _ _)).prod
@@ -471,10 +494,10 @@ private theorem gaugeVelocityCorrection_eq_correctionProfile (hm : 0 < m) (σ : 
   ext i
   fin_cases i <;> simp [correctionProfile]
 
-/-- **The correction profile decays.** Over every bounded window of `(c, v₁, v₂)`, every
-derivative of the correction profile is at most a constant times `exp (-|z| / 4)`, by the decay of
+/-- *The correction profile decays.* Over every bounded window of $`(c, v_1, v_2)`, every
+derivative of the correction profile is at most a constant times $`\exp (-|z| / 4)`, by the decay of
 the gauge velocity
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`). -/
+({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`). -/
 private theorem exists_norm_iteratedFDeriv_correctionProfile_le_mul_exp (hm : 0 < m) (r : ℝ)
     (i : ℕ) : ∃ K, ∀ p : (Fin m → ℂ) × (Fin m → ℂ) × (Fin m → ℂ), ‖p‖ ≤ r → ∀ z : ℂ,
       ‖iteratedFDeriv ℝ i (correctionProfile hm) (p, z)‖ ≤ K * Real.exp (-(1 / 4 * ‖z‖)) := by
@@ -505,16 +528,17 @@ private theorem exists_norm_iteratedFDeriv_correctionProfile_le_mul_exp (hm : 0 
       (mod_cast le_top) (hU₁.neg.isBigO_iteratedFDeriv_smul_const (mod_cast le_top) h₁ _)
       (hU₂.isBigO_iteratedFDeriv_smul_const (mod_cast le_top) h₂ _))
 
-/-- **The base derivative of the gauge-velocity correction is square-integrable when the divisor
-is constant outside a compact set.** Let `m ≥ 1` and let `σ : ℂ → ℂᵐ` be `C^(s+1)` with compactly
-supported derivative. Then every derivative of order `j < s` of
-`N = normalBaseCoupling (D_w Η)`, `Η` the gauge-velocity correction (`gaugeVelocityCorrection`),
-read at the coordinates `(w, z)`, is square-integrable on `V`. Indeed `Η` vanishes where `Dσ` does,
-and over the compact support of `Dσ` its derivatives of order at most `s` decay like
-`exp (-|z| / 4)`, because the gauge velocity decays with all its joint derivatives
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`). This is the
-hypothesis on `N` of
-`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff`. -/
+/-- *The base derivative of the gauge-velocity correction is square-integrable when the divisor is
+constant outside a compact set.* Let $`m \ge 1` and let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be
+$`C^{s+1}` with compactly supported derivative. Then every derivative of order $`j < s` of
+$`N = \operatorname{normalBaseCoupling}(D_w(\mathrm{H}))`, {forward_lean}`Η` the gauge-velocity
+correction ({name}`gaugeVelocityCorrection`), read at the coordinates $`(w, z)`, is
+square-integrable on {lean}`V`. Indeed {forward_lean}`Η` vanishes where $`D\sigma` does, and over
+the compact support of $`D\sigma` its derivatives of order at most {lean}`s` decay like
+$`\exp (-|z| / 4)`, because the gauge velocity decays with all its joint derivatives
+({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_gaugeVelocity_le_mul_exp`). This is the
+hypothesis on $`N` of
+{forward}`sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff`. -/
 theorem memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCompactSupport
     (hm : 0 < m) {s : ℕ} (hσ : ContDiff ℝ (s + 1) σ) (hσc : HasCompactSupport (fderiv ℝ σ))
     {j : ℕ} (hj : j < s) :
@@ -573,7 +597,7 @@ theorem memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCo
 
 end CompactSupport
 
-/-! ### The residual of the corrected moving vortices at scale `h` -/
+/-! ### The residual of the corrected moving vortices at scale $`h` -/
 
 section Scaled
 
@@ -586,21 +610,24 @@ variable [Fact (finrank ℝ V = 4)] [FiniteDimensional ℂ W] (hQ : ∀ v, Q v =
   (hm : 0 < m)
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The residual of the corrected moving vortices at scale `h`.** Let `h ≠ 0` and `m ≥ 1`, let
-`σ : ℂ → ℂᵐ` be real differentiable at the base point `w = w(y)` of `y`, let
-`Φ (w', z) = y_{σ w'} (z)` be the moving normalized vortices, and let `Η` be a paired family with
-vanishing section, differentiable at `(w(y), z(y) / h)`, whose slice over `w` agrees near
-`z(y) / h` with that of the gauge-velocity correction (`gaugeVelocityCorrection`). Then Taubes's
-physical section at scale `h` with forcing `η`, at the pair of `Φ` at scale `h` and the increments
-`(b_Η, 0)`, `b_Η` the connection of `Η` at scale `h` (`scaledPairedConnection`), is at `y`
+/-- *The residual of the corrected moving vortices at scale {lean}`h`.* Let $`h \ne 0` and
+$`m \ge 1`, let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be real differentiable at the base point
+$`w = w(y)` of {lean}`y`, let $`\Phi (w', z) = y_{\sigma w'} (z)` be the moving normalized vortices,
+and let {lean}`Η` be a paired family with vanishing section, differentiable at $`(w(y), z(y) / h)`,
+whose slice over $`w` agrees near $`z(y) / h` with that of the gauge-velocity correction
+({name}`gaugeVelocityCorrection`). Then Taubes's physical section at scale {lean}`h` with forcing
+{lean}`η`, at the pair of $`\Phi` at scale {lean}`h` and the increments $`(b_{\mathrm{H}}, 0)`,
+$`b_{\mathrm{H}}` the connection of {lean}`Η` at scale {lean}`h` ({name}`scaledPairedConnection`),
+is at {lean}`y`
 
-`h D_base K + h² (D_normal N + (0, η, 0))`,
+$`h D_{\mathrm{base}} K + h^2 (D_{\mathrm{normal}} N + (0, \eta, 0))`,
 
-with `K = E⁻¹ (∂_s σ + i ∂_t σ)` the kernel field of the slow defect at `z(y) / h` and
-`N = normalBaseCoupling (D_w Η)` at `(w(y), z(y) / h)`. Without the correction, the term of order
-`h` is the defect of the whole base coupling `pairedBaseCoupling (D_w Φ)`
-(`flatPhysicalSection_scaledFamily_zero_zero_eq_add`), gauge part included; with it, only its
-kernel part `K` remains at order `h`. -/
+with $`K = E^{-1} (\partial_s \sigma + i \partial_t \sigma)` the kernel field of the slow defect at
+$`z(y) / h` and $`N = \operatorname{normalBaseCoupling}(D_w(\mathrm{H}))` at $`(w(y), z(y) / h)`.
+Without the correction, the term of order {lean}`h` is the defect of the whole base coupling
+$`\operatorname{pairedBaseCoupling}(D_w(\Phi))`
+({name}`flatPhysicalSection_scaledFamily_zero_zero_eq_add`), gauge part included; with it, only its
+kernel part $`K` remains at order {lean}`h`. -/
 theorem flatPhysicalSection_scaledFamily_normalizedVortex_scaledPairedConnection (hh : h ≠ 0)
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) (η : ⋀[ℝ]^2 V)
     (hσ : DifferentiableAt ℝ σ (baseCoord e y))
@@ -664,13 +691,15 @@ theorem flatPhysicalSection_scaledFamily_normalizedVortex_scaledPairedConnection
   simp only [smul_add, Prod.smul_mk, smul_zero, add_assoc]
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The residual of the corrected moving vortices at scale `h` is a dilated profile.** Let
-`h ≠ 0`, `m ≥ 1`, let `σ : ℂ → ℂᵐ` be differentiable, and let its gauge-velocity correction `Η`
-(`gaugeVelocityCorrection`) be differentiable. With no forcing, the physical section at scale `h`
-at the pair of the moving normalized vortices `(w, z) ↦ y_{σ w}(z)` and the increments `(b_Η, 0)` is
-`h • (D_base ∘ K + h • D_normal ∘ N)` composed with the normal dilation by `h⁻¹` along the normal
-plane `span {e₂, e₃}`, where `K = E⁻¹ (∂_s σ + i ∂_t σ)` and `N = normalBaseCoupling (D_w Η)` are
-read at the coordinates `(w, z)`. -/
+/-- *The residual of the corrected moving vortices at scale {lean}`h` is a dilated profile.* Let
+$`h \ne 0`, $`m \ge 1`, let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be differentiable, and let its
+gauge-velocity correction {forward_lean}`Η` ({name}`gaugeVelocityCorrection`) be differentiable.
+With no forcing, the physical section at scale {lean}`h` at the pair of the moving normalized
+vortices $`(w, z) \mapsto y_{\sigma w}(z)` and the increments $`(b_{\mathrm{H}}, 0)` is
+$`h \cdot (D_{\mathrm{base}} \circ K + h \cdot D_{\mathrm{normal}} \circ N)` composed with the
+normal dilation by $`h^{-1}` along the normal plane $`\operatorname{span}\{e_2, e_3\}`, where
+$`K = E^{-1} (\partial_s \sigma + i \partial_t \sigma)` and
+$`N = \operatorname{normalBaseCoupling}(D_w(\mathrm{H}))` are read at the coordinates $`(w, z)`. -/
 theorem flatPhysicalSection_scaledFamily_normalizedVortex_gaugeVelocityCorrection_eq_smul_comp
     (hh : h ≠ 0) (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (hσ : Differentiable ℝ σ) (hΗ : Differentiable ℝ (gaugeVelocityCorrection hm σ)) :
@@ -696,16 +725,20 @@ theorem flatPhysicalSection_scaledFamily_normalizedVortex_gaugeVelocityCorrectio
 variable [MeasurableSpace V] [BorelSpace V]
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The rescaled target norms of the residual of the corrected moving vortices.** Let
-`0 < h ≤ 1`, `m ≥ 1`, let `σ : ℂ → ℂᵐ` be differentiable with differentiable gauge-velocity
-correction `Η`, and suppose that `K = E⁻¹ (∂_s σ + i ∂_t σ)` and `N = normalBaseCoupling (D_w Η)`,
-read at the coordinates `(w, z)`, are of class `C^(s-1)` with square-integrable derivatives through
-order `s - 1`. With no forcing, the physical section at scale `h` at the pair of the moving
-normalized vortices and the increments `(b_Η, 0)` satisfies
-`‖S_h(b_Η, 0)‖_(F_(r,s-1)) ≤ 2 h² (‖K‖_(F_(1,s-1)) + h ‖N‖_(F_(1,s-1)))`. Without the
-correction the bound is `2 h² ‖pairedBaseCoupling (D_w Φ)‖_(F_(1,s-1))`
-(`sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`), and the base
-coupling also contains the gauge part of the defect, which `∂bar σ` does not control. -/
+/-- *The rescaled target norms of the residual of the corrected moving vortices.* Let
+$`0 < h \le 1`, $`m \ge 1`, let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be differentiable with
+differentiable gauge-velocity correction {forward_lean}`Η`, and suppose that
+$`K = E^{-1} (\partial_s \sigma + i \partial_t \sigma)` and
+$`N = \operatorname{normalBaseCoupling}(D_w(\mathrm{H}))`, read at the coordinates $`(w, z)`, are of
+class $`C^{s-1}` with square-integrable derivatives through order $`s - 1`. With no forcing, the
+physical section at scale {lean}`h` at the pair of the moving normalized vortices and the increments
+$`(b_{\mathrm{H}}, 0)` satisfies
+$`\|S_h(b_{\mathrm{H}}, 0)\|_{F_{r,s-1}} \le 2 h^2 (\|K\|_{F_{1,s-1}} + h \|N\|_{F_{1,s-1}})`.
+Without the correction the bound is
+$`2 h^2 \|\operatorname{pairedBaseCoupling}(D_w(\Phi))\|_{F_{1,s-1}}`
+({name}`sqrt_rescaledTargetNormSq_flatPhysicalSection_scaledFamily_zero_zero_le`), and the base
+coupling also contains the gauge part of the defect, which $`\partial\operatorname{bar}(\sigma)`
+does not control. -/
 theorem sqrt_rescaledTargetNormSq_flatPhysicalSection_normalizedVortex_gaugeVelocityCorrection_le
     (s : ℕ) (hh : 0 < h) (hh₁ : h ≤ 1) (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (hu₀₁ : ‖u₀‖ = 1) (hσ : Differentiable ℝ σ)
@@ -773,15 +806,16 @@ theorem sqrt_rescaledTargetNormSq_flatPhysicalSection_normalizedVortex_gaugeVelo
     _ = _ := by ring
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The rescaled target norms of the residual of the corrected moving vortices, for a `C^(s+1)`
-moving divisor.** Let `s ≥ 1`, `0 < h ≤ 1` and `m ≥ 1`, and let `σ : ℂ → ℂᵐ` be `C^(s+1)`. Then
-the gauge-velocity correction `Η` is differentiable, and `K = E⁻¹ (∂_s σ + i ∂_t σ)` and
-`N = normalBaseCoupling (D_w Η)`, read at the coordinates `(w, z)`, are `C^(s-1)`
-(`contDiff_gaugeVelocityCorrection`,
-`TauCeti.Vortex.contDiff_normalizedVortexKernelEquiv_symm_uncurry`).
-So if the derivatives of `K` and `N` through order `s - 1` are square-integrable, the physical
-section at scale `h` at the pair of the moving normalized vortices and the increments `(b_Η, 0)`
-satisfies `‖S_h(b_Η, 0)‖_(F_(r,s-1)) ≤ 2 h² (‖K‖_(F_(1,s-1)) + h ‖N‖_(F_(1,s-1)))`. -/
+/-- *The rescaled target norms of the residual of the corrected moving vortices, for a $`C^{s+1}`
+moving divisor.* Let $`s \ge 1`, $`0 < h \le 1` and $`m \ge 1`, and let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` be $`C^{s+1}`. Then the gauge-velocity correction
+{forward_lean}`Η` is differentiable, and $`K = E^{-1} (\partial_s \sigma + i \partial_t \sigma)` and
+$`N = \operatorname{normalBaseCoupling}(D_w(\mathrm{H}))`, read at the coordinates $`(w, z)`, are
+$`C^{s-1}` ({name}`contDiff_gaugeVelocityCorrection`,
+{name}`TauCeti.Vortex.contDiff_normalizedVortexKernelEquiv_symm_uncurry`). So if the derivatives of
+$`K` and $`N` through order $`s - 1` are square-integrable, the physical section at scale {lean}`h`
+at the pair of the moving normalized vortices and the increments $`(b_{\mathrm{H}}, 0)` satisfies
+$`\|S_h(b_{\mathrm{H}}, 0)\|_{F_{r,s-1}} \le 2 h^2 (\|K\|_{F_{1,s-1}} + h \|N\|_{F_{1,s-1}})`. -/
 theorem sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_contDiff
     (s : ℕ) (hs : 1 ≤ s) (hh : 0 < h) (hh₁ : h ≤ 1) (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (hu₀₁ : ‖u₀‖ = 1) (hσ : ContDiff ℝ (s + 1) σ)
@@ -832,15 +866,17 @@ theorem sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le
     (hΗ.differentiable (by exact_mod_cast (by omega : s ≠ 0))) hK hKm hN hNm
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The rescaled target norms of the residual of the corrected moving vortices, for a divisor
-constant outside a compact set.** Let `s ≥ 1`, `0 < h ≤ 1` and `m ≥ 1`, and let `σ : ℂ → ℂᵐ` be
-`C^(s+1)` with compactly supported derivative. Then the slow defect `K = E⁻¹ (∂_s σ + i ∂_t σ)`
-and the base derivative `N = normalBaseCoupling (D_w Η)` of the gauge-velocity correction are
-square-integrable with their derivatives through order `s - 1`
-(`memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSupport`,
-`memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCompactSupport`), and the
-physical section at scale `h` at the pair of the moving normalized vortices and the increments
-`(b_Η, 0)` satisfies `‖S_h(b_Η, 0)‖_(F_(r,s-1)) ≤ 2 h² (‖K‖_(F_(1,s-1)) + h ‖N‖_(F_(1,s-1)))`. -/
+/-- *The rescaled target norms of the residual of the corrected moving vortices, for a divisor
+constant outside a compact set.* Let $`s \ge 1`, $`0 < h \le 1` and $`m \ge 1`, and let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` be $`C^{s+1}` with compactly supported derivative. Then the
+slow defect $`K = E^{-1} (\partial_s \sigma + i \partial_t \sigma)` and the base derivative
+$`N = \operatorname{normalBaseCoupling}(D_w(\mathrm{H}))` of the gauge-velocity correction are
+square-integrable with their derivatives through order $`s - 1`
+({name}`memLp_iteratedFDeriv_normalizedVortexKernelEquiv_symm_of_hasCompactSupport`,
+{name}`memLp_iteratedFDeriv_normalBaseCoupling_gaugeVelocityCorrection_of_hasCompactSupport`), and
+the physical section at scale {lean}`h` at the pair of the moving normalized vortices and the
+increments $`(b_{\mathrm{H}}, 0)` satisfies
+$`\|S_h(b_{\mathrm{H}}, 0)\|_{F_{r,s-1}} \le 2 h^2 (\|K\|_{F_{1,s-1}} + h \|N\|_{F_{1,s-1}})`. -/
 theorem
     sqrt_rescaledTargetNormSq_flatPhysicalSection_gaugeVelocityCorrection_le_of_hasCompactSupport
     (s : ℕ) (hs : 1 ≤ s) (hh : 0 < h) (hh₁ : h ≤ 1) (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2)

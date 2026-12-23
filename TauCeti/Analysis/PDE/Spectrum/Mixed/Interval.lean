@@ -8,53 +8,59 @@ module
 public import TauCeti.Analysis.PDE.Spectrum.Interval.SineBasis
 public import TauCeti.Analysis.PDE.Spectrum.Mixed.MinMax
 import TauCeti.Analysis.PDE.Spectrum.CompleteFamily
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Neumann and mixed eigenvalues of `-Δ` on an interval, listed by min–max
+# The Neumann and mixed eigenvalues of $`-\Delta` on an interval, listed by min–max
 
-On a bounded open interval `(a, b)`, realized as `TauCeti.PDE.intervalDomain a b` on the Euclidean
-line, this file computes the min–max mixed eigenvalues `λₖ(Γ)` of `-Δ`
-(`TauCeti.PDE.mixedEigenvalue`), counted from `k = 0` with multiplicity, for the boundary parts
-`Γ = ∅` and `Γ = {a}` (the case `Γ = {b}` is symmetric and not stated here):
+On a bounded open interval $`(a, b)`, realized as {forward_lean}`TauCeti.PDE.intervalDomain a b` on
+the Euclidean line, this file computes the min–max mixed eigenvalues $`\lambda_k(\Gamma)` of
+$`-\Delta` ({name}`TauCeti.PDE.mixedEigenvalue`), counted from $`k = 0` with multiplicity, for the
+boundary parts $`\Gamma = \emptyset` and $`\Gamma = \{a\}` (the case $`\Gamma = \{b\}` is symmetric
+and not stated here):
 
-* with no Dirichlet part, `Γ = ∅`, the Neumann eigenvalues are `λₖ(∅) = (k π / (b - a))²`;
-* with the Dirichlet part `Γ = {a}` and the Neumann condition at `b`, the mixed eigenvalues are
-  `λₖ({a}) = ((2k + 1) π / (2 (b - a)))²`.
+* with no Dirichlet part, $`\Gamma = \emptyset`, the Neumann eigenvalues are
+  $`\lambda_k(\emptyset) = (k \pi / (b - a))^2`;
+* with the Dirichlet part $`\Gamma = \{a\}` and the Neumann condition at $`b`, the mixed eigenvalues
+  are $`\lambda_k(\{a\}) = ((2k + 1) \pi / (2 (b - a)))^2`.
 
-Together with the Dirichlet eigenvalues `λₖ(∂Ω) = ((k + 1) π / (b - a))²`
-(`TauCeti.PDE.dirichletEigenvalue_laplacian_intervalDomain`) they interlace strictly,
+Together with the Dirichlet eigenvalues $`\lambda_k(\partial\Omega) = ((k + 1) \pi / (b - a))^2`
+({name}`TauCeti.PDE.dirichletEigenvalue_laplacian_intervalDomain`) they interlace strictly,
 
-`λₖ(∅) < λₖ({a}) < λₖ(∂Ω)` for every `k`,
+$`\lambda_k(\emptyset) < \lambda_k(\{a\}) < \lambda_k(\partial\Omega)` for every $`k`,
 
-refining the monotonicity in the boundary part (`TauCeti.PDE.mixedEigenvalue_laplacian_mono`).
-At `k = 0` on `(0, 1)` this reads `0 < π² / 4 < π²`, and at `k = 1` the second Neumann eigenvalue
-is `π²`, attained by `cos (π x)`.
+refining the monotonicity in the boundary part ({name}`TauCeti.PDE.mixedEigenvalue_laplacian_mono`).
+At $`k = 0` on $`(0, 1)` this reads $`0 < \pi^2 / 4 < \pi^2`, and at $`k = 1` the second Neumann
+eigenvalue is $`\pi^2`, attained by $`\cos(\pi(x))`.
 
-The sets of weak eigenvalues are already known: the cosine modes and the quarter-wave sine modes
-are weak eigenfunctions (`TauCeti.PDE.exists_value_ae_eq_cos_and_inner_gradient_eq`,
-`TauCeti.PDE.exists_value_ae_eq_sin_two_mul_add_one_and_inner_gradient_eq`), and each system is
-complete in `L²(a, b)` (`TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_cos_eq_zero`,
-`TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`). Their eigenvalues are
-distinct and increase with `k`, so the eigenfunctions are pairwise orthogonal, and the min–max
-principle for a complete family of eigenfunctions
-(`TauCeti.PDE.mixedEigenvalue_laplacian_eq_of_complete`) identifies the `k`-th eigenvalue of the
-family with `λₖ(Γ)`.
+The sets of weak eigenvalues are already known: the cosine modes and the quarter-wave sine modes are
+weak eigenfunctions ({name}`TauCeti.PDE.exists_value_ae_eq_cos_and_inner_gradient_eq`,
+{name}`TauCeti.PDE.exists_value_ae_eq_sin_two_mul_add_one_and_inner_gradient_eq`), and each system
+is complete in $`L^2(a, b)` ({name}`TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_cos_eq_zero`,
+{name}`TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero`). Their
+eigenvalues are distinct and increase with $`k`, so the eigenfunctions are pairwise orthogonal, and
+the min–max principle for a complete family of eigenfunctions
+({name}`TauCeti.PDE.mixedEigenvalue_laplacian_eq_of_complete`) identifies the $`k`-th eigenvalue of
+the family with $`\lambda_k(\Gamma)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.mixedEigenvalue_laplacian_intervalDomain_empty`: `λₖ(∅) = (k π / (b - a))²`.
-* `TauCeti.PDE.mixedEigenvalue_laplacian_intervalDomain_left`:
-  `λₖ({a}) = ((2k + 1) π / (2 (b - a)))²`.
-* `TauCeti.PDE.mixedEigenvalue_laplacian_intervalDomain_empty_lt_left` and
-  `TauCeti.PDE.mixedEigenvalue_laplacian_intervalDomain_left_lt_dirichletEigenvalue`: the strict
-  interlacing of the Neumann, mixed and Dirichlet eigenvalues.
+* {forward}`TauCeti.PDE.mixedEigenvalue_laplacian_intervalDomain_empty`:
+  $`\lambda_k(\emptyset) = (k \pi / (b - a))^2`.
+* {forward}`TauCeti.PDE.mixedEigenvalue_laplacian_intervalDomain_left`:
+  $`\lambda_k(\{a\}) = ((2k + 1) \pi / (2 (b - a)))^2`.
+* {forward}`TauCeti.PDE.mixedEigenvalue_laplacian_intervalDomain_empty_lt_left` and
+  {forward}`TauCeti.PDE.mixedEigenvalue_laplacian_intervalDomain_left_lt_dirichletEigenvalue`: the
+  strict interlacing of the Neumann, mixed and Dirichlet eigenvalues.
 
 ## References
 
-* R. Courant and D. Hilbert, *Methods of Mathematical Physics*, Vol. I, Chapter VI, §1–§2 (the
+* R. Courant and D. Hilbert, _Methods of Mathematical Physics_, Vol. I, Chapter VI, §1–§2 (the
   min–max characterization with natural boundary conditions, and the comparison of boundary
   conditions).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, Section 8.6
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Section 8.6
   and §8.4, Example 5 (the Sturm–Liouville problem with a boundary condition at one endpoint).
 -/
 
@@ -71,10 +77,10 @@ open scoped Real
 
 variable {a b : ℝ}
 
-/-- **The Neumann eigenvalues of `-Δ` on an interval, listed by min–max.** On `(a, b)` with no
-Dirichlet part, the `k`-th mixed eigenvalue `λₖ(∅)` of `TauCeti.PDE.mixedEigenvalue`, counted from
-`k = 0` with multiplicity, is `(k π / (b - a))²`, with eigenfunction
-`x ↦ cos (k π (x - a) / (b - a))`. -/
+/-- *The Neumann eigenvalues of $`-\Delta` on an interval, listed by min–max.* On $`(a, b)` with no
+Dirichlet part, the {lean}`k`-th mixed eigenvalue $`\lambda_k(\emptyset)` of
+{name}`TauCeti.PDE.mixedEigenvalue`, counted from $`k = 0` with multiplicity, is
+$`(k \pi / (b - a))^2`, with eigenfunction $`x \mapsto \cos (k \pi (x - a) / (b - a))`. -/
 theorem mixedEigenvalue_laplacian_intervalDomain_empty (hab : a < b) (k : ℕ) :
     mixedEigenvalue volume (intervalDomain a b) ∅ (fun _ => 1) 0 0 k = (k * π / (b - a)) ^ 2 := by
   choose w hwv hw using exists_value_ae_eq_cos_and_inner_gradient_eq hab
@@ -87,8 +93,8 @@ theorem mixedEigenvalue_laplacian_intervalDomain_empty (hab : a < b) (k : ℕ) :
       (sq_natCast_mul_pi_div_ne hab hij) (hw i) (hw j))
     hw eq_zero_of_forall_setIntegral_mul_cos_eq_zero k
 
-/-- The eigenvalues `((2k + 1) π / (2 (b - a)))²` of the quarter-wave sine modes of `(a, b)`
-increase strictly with `k`. -/
+/-- The eigenvalues $`((2k + 1) \pi / (2 (b - a)))^2` of the quarter-wave sine modes of $`(a, b)`
+increase strictly with $`k`. -/
 private theorem strictMono_sq_two_mul_add_one_mul_pi_div (hab : a < b) :
     StrictMono fun k : ℕ => ((2 * k + 1) * π / (2 * (b - a))) ^ 2 := fun i j hij => by
   have := sub_pos.2 hab
@@ -96,11 +102,12 @@ private theorem strictMono_sq_two_mul_add_one_mul_pi_div (hab : a < b) :
   dsimp only
   gcongr
 
-/-- **The mixed eigenvalues of `-Δ` on an interval with one Dirichlet endpoint, listed by
-min–max.** On `(a, b)` with the Dirichlet part `Γ = {a}` and the Neumann condition at `b`, the
-`k`-th mixed eigenvalue `λₖ(Γ)` of `TauCeti.PDE.mixedEigenvalue`, counted from `k = 0` with
-multiplicity, is `((2k + 1) π / (2 (b - a)))²`, with eigenfunction
-`x ↦ sin ((2k + 1) π (x - a) / (2 (b - a)))`. -/
+/-- *The mixed eigenvalues of $`-\Delta` on an interval with one Dirichlet endpoint, listed by
+min–max.* On $`(a, b)` with the Dirichlet part $`\Gamma = \{a\}` and the Neumann condition at
+{lean}`b`, the {lean}`k`-th mixed eigenvalue $`\lambda_k(\Gamma)` of
+{name}`TauCeti.PDE.mixedEigenvalue`, counted from $`k = 0` with multiplicity, is
+$`((2k + 1) \pi / (2 (b - a)))^2`, with eigenfunction
+$`x \mapsto \sin ((2k + 1) \pi (x - a) / (2 (b - a)))`. -/
 theorem mixedEigenvalue_laplacian_intervalDomain_left (hab : a < b) (k : ℕ) :
     mixedEigenvalue volume (intervalDomain a b) {x | x 0 = a} (fun _ => 1) 0 0 k =
       ((2 * k + 1) * π / (2 * (b - a))) ^ 2 := by
@@ -115,8 +122,9 @@ theorem mixedEigenvalue_laplacian_intervalDomain_left (hab : a < b) (k : ℕ) :
       (hw i) (hw j))
     hw eq_zero_of_forall_setIntegral_mul_sin_two_mul_add_one_eq_zero k
 
-/-- **The Neumann eigenvalues of an interval lie strictly below the mixed ones.** On `(a, b)`,
-`λₖ(∅) = (k π / (b - a))² < ((2k + 1) π / (2 (b - a)))² = λₖ({a})` for every `k`. -/
+/-- *The Neumann eigenvalues of an interval lie strictly below the mixed ones.* On $`(a, b)`,
+$`\lambda_k(\emptyset) = (k \pi / (b - a))^2 < ((2k + 1) \pi / (2 (b - a)))^2 = \lambda_k(\{a\})`
+for every {lean}`k`. -/
 theorem mixedEigenvalue_laplacian_intervalDomain_empty_lt_left (hab : a < b) (k : ℕ) :
     mixedEigenvalue volume (intervalDomain a b) ∅ (fun _ => 1) 0 0 k <
       mixedEigenvalue volume (intervalDomain a b) {x | x 0 = a} (fun _ => 1) 0 0 k := by
@@ -127,9 +135,9 @@ theorem mixedEigenvalue_laplacian_intervalDomain_empty_lt_left (hab : a < b) (k 
   gcongr
   linarith
 
-/-- **The mixed eigenvalues of an interval lie strictly below the Dirichlet ones.** On `(a, b)`,
-`λₖ({a}) = ((2k + 1) π / (2 (b - a)))² < ((k + 1) π / (b - a))²`, the `k`-th Dirichlet eigenvalue,
-for every `k`. -/
+/-- *The mixed eigenvalues of an interval lie strictly below the Dirichlet ones.* On $`(a, b)`,
+$`\lambda_k(\{a\}) = ((2k + 1) \pi / (2 (b - a)))^2 < ((k + 1) \pi / (b - a))^2`, the {lean}`k`-th
+Dirichlet eigenvalue, for every {lean}`k`. -/
 theorem mixedEigenvalue_laplacian_intervalDomain_left_lt_dirichletEigenvalue (hab : a < b)
     (k : ℕ) :
     mixedEigenvalue volume (intervalDomain a b) {x | x 0 = a} (fun _ => 1) 0 0 k <

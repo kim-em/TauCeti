@@ -7,87 +7,102 @@ module
 
 public import TauCeti.Geometry.Manifold.Riemannian.Laplacian
 import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise bounds on large-parameter Seiberg–Witten solutions from the maximum principle
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `ψ = α u₀ + β`, where `α` is a section of the
-twisting line and `β` the component orthogonal to the canonical spinor `u₀`. The two components
-satisfy projected Weitzenböck equations
+solution at parameter $`r` has normalized spinor $`\psi = \alpha u_0 + \beta`, where $`\alpha` is a
+section of the twisting line and $`\beta` the component orthogonal to the canonical spinor $`u_0`.
+The two components satisfy projected Weitzenböck equations
 
-`∇*∇α = (r / 4) (1 - |α|² - |β|²) α + 𝔞`,  `∇*∇β + (r / 4) (1 + |α|² + |β|²) β = 𝔟`,
+$`\nabla^*\nabla\alpha = (r / 4) (1 - |\alpha|^2 - |\beta|^2) \alpha + \mathfrak{a}`,
+$`\nabla^*\nabla\beta + (r / 4) (1 + |\alpha|^2 + |\beta|^2) \beta = \mathfrak{b}`,
 
-whose errors are bounded by `|𝔞| ≤ c (|∇β| + |α| + |β|)` and `|𝔟| ≤ c (|∇_a α| + |α| + |β|)`,
-with a constant `c` independent of `r` that absorbs the torsion of `J`, the curvature of the
-canonical connection and the forcing. Pairing with `α` and `β` and writing
-`Δ = div ∘ grad` (`TauCeti.Manifold.laplaceBeltrami`), so that `⟪∇*∇α, α⟫ = |∇_a α|² - Δ|α|² / 2`,
-gives the scalar inequalities
+whose errors are bounded by $`|\mathfrak{a}| \le c (|\nabla\beta| + |\alpha| + |\beta|)` and
+$`|\mathfrak{b}| \le c (|\nabla_a \alpha| + |\alpha| + |\beta|)`, with a constant $`c` independent
+of $`r` that absorbs the torsion of $`J`, the curvature of the canonical connection and the forcing.
+Pairing with $`\alpha` and $`\beta` and writing
+$`\Delta = \operatorname{div} \circ \operatorname{grad}` ({name}`TauCeti.Manifold.laplaceBeltrami`),
+so that
+$`\langle \nabla^*\nabla\alpha, \alpha \rangle = |\nabla_a \alpha|^2 - \Delta|\alpha|^2 / 2`, gives
+the scalar inequalities
 
-`-Δ|α|² / 2 + |∇_a α|² + (r / 4) (|α|² + |β|² - 1) |α|² ≤ c |α| (|∇β| + |α| + |β|)`,
-`-Δ|β|² / 2 + |∇β|² + (r / 4) (|α|² + |β|² + 1) |β|² ≤ c |β| (|∇_a α| + |α| + |β|)`.
+$`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 - 1) |\alpha|^2 \le c |\alpha| (|\nabla\beta| + |\alpha| + |\beta|)`,
+$`-\Delta|\beta|^2 / 2 + |\nabla\beta|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 + 1) |\beta|^2 \le c |\beta| (|\nabla_a \alpha| + |\alpha| + |\beta|)`.
 
 This file derives, by the maximum principle on a closed manifold, three of Taubes's coarse
-pointwise bounds. Two come from the inequalities above, with constants depending only on `c`:
+pointwise bounds. Two come from the inequalities above, with constants depending only on $`c`:
 
-* `|α|² + |β|² ≤ 1 + (c² + 8 c) / r` everywhere
-  (`TauCeti.SeibergWitten.norm_sq_add_norm_sq_le_one_add_div`). At a maximum of `|α|² + |β|²` the
-  Laplacian is nonpositive, and the sum of the two inequalities becomes
-  `(r / 4) (|ψ|² - 1) |ψ|² ≤ (c² / 4 + 2 c) |ψ|²` once the derivative terms of the right-hand
-  side are absorbed into `|∇_a α|² + |∇β|²`.
-* `|β|² ≤ (4 c² / r) (1 - |α|²) + K / r²` everywhere, for `r ≥ max 1 (max (32 c) (c² + 8 c))`
-  and `K = 128 c² + 128 c³ + 4 c⁴ + 64 c⁶`
-  (`TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq`). This is Taubes's comparison
-  argument: one evaluates the inequalities at a maximum of `|β|² + (κ / r) |α|²` with
-  `κ = 4 c²`. This choice lets the cross term `c |β| |∇_a α|` of the `β` inequality be absorbed
-  into `(κ / r) |∇_a α|² + (r / 16) |β|²`, the first term coming from the `α` inequality.
-  Substituting `|β|² = v + (κ / r) (1 - |α|²)`, the terms `c² |α|² (1 - |α|²)` of the two
-  potentials cancel, leaving `-(c² / 2) (1 - |α|²)` on the right-hand side, which is `O(r⁻¹)`
-  because `|α|² - 1 ≤ (c² + 8 c) / r`. Hence `v` is bounded with the error `O(r⁻²)` rather
-  than `O(r⁻¹)`. In particular
-  `|β|² ≤ (K / r) w₊ + K / r²` with `w₊ = max (1 - |α|²) 0`
-  (`TauCeti.SeibergWitten.norm_sq_le_div_mul_max_add_div_sq`), the form in which the coarse
-  bounds of `TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds`, such as
-  `TauCeti.SeibergWitten.integral_norm_sq_le_div_sq`, take it as a hypothesis.
+* $`|\alpha|^2 + |\beta|^2 \le 1 + (c^2 + 8 c) / r` everywhere
+  ({forward}`TauCeti.SeibergWitten.norm_sq_add_norm_sq_le_one_add_div`). At a maximum of
+  $`|\alpha|^2 + |\beta|^2` the Laplacian is nonpositive, and the sum of the two inequalities
+  becomes $`(r / 4) (|\psi|^2 - 1) |\psi|^2 \le (c^2 / 4 + 2 c) |\psi|^2` once the derivative terms
+  of the right-hand side are absorbed into $`|\nabla_a \alpha|^2 + |\nabla\beta|^2`.
+* $`|\beta|^2 \le (4 c^2 / r) (1 - |\alpha|^2) + K / r^2` everywhere, for
+  $`r \ge \max 1 (\max (32 c) (c^2 + 8 c))` and $`K = 128 c^2 + 128 c^3 + 4 c^4 + 64 c^6`
+  ({forward}`TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq`). This is Taubes's
+  comparison argument: one evaluates the inequalities at a maximum of
+  $`|\beta|^2 + (\kappa / r) |\alpha|^2` with $`\kappa = 4 c^2`. This choice lets the cross term
+  $`c |\beta| |\nabla_a \alpha|` of the $`\beta` inequality be absorbed into
+  $`(\kappa / r) |\nabla_a \alpha|^2 + (r / 16) |\beta|^2`, the first term coming from the $`\alpha`
+  inequality. Substituting $`|\beta|^2 = v + (\kappa / r) (1 - |\alpha|^2)`, the terms
+  $`c^2 |\alpha|^2 (1 - |\alpha|^2)` of the two potentials cancel, leaving
+  $`-(c^2 / 2) (1 - |\alpha|^2)` on the right-hand side, which is $`O(r^{-1})` because
+  $`|\alpha|^2 - 1 \le (c^2 + 8 c) / r`. Hence $`v` is bounded with the error $`O(r^{-2})` rather
+  than $`O(r^{-1})`. In particular $`|\beta|^2 \le (K / r) w_+ + K / r^2` with
+  $`w_+ = \max(1 - |\alpha|^2, 0)`
+  ({forward}`TauCeti.SeibergWitten.norm_sq_le_div_mul_max_add_div_sq`), the form in which the coarse
+  bounds of {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds`, such as
+  {name (scope := "TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds")}`TauCeti.SeibergWitten.integral_norm_sq_le_div_sq`,
+  take it as a hypothesis.
 
-The third comes from the `α` inequality in its `K₁` form. Once `|α|`, `|β|` and `|∇β|` are
-bounded, dropping `|∇_a α|²` and `(r / 4)|β|²|α|²` from the `α` inequality leaves
-`-Δ|α|² / 2 - (r / 4)(1 - |α|²)|α|² ≤ K₁` with `K₁` independent of `r`. At a
-maximum of `|α|²`, where `Δ|α|² ≤ 0`, this gives `(r / 4)(|α|² - 1)|α|² ≤ K₁`, hence the coarse
-bound `|α|² ≤ 1 + 4 K₁ / r` everywhere (`TauCeti.SeibergWitten.norm_sq_le_one_add_mul_div`).
-With `K₃ = 4 K₁` it supplies the hypothesis `|α|² ≤ 1 + K₃ / r` of the `β` bound
-`TauCeti.SeibergWitten.norm_sq_le_div_mul_max_one_sub_add_div` and of the gradient bound
-`TauCeti.SeibergWitten.norm_sq_le_mul_max_one_sub_add`.
+The third comes from the $`\alpha` inequality in its $`K_1` form. Once $`|\alpha|`, $`|\beta|` and
+$`|\nabla\beta|` are bounded, dropping $`|\nabla_a \alpha|^2` and $`(r / 4)|\beta|^2|\alpha|^2` from
+the $`\alpha` inequality leaves $`-\Delta|\alpha|^2 / 2 - (r / 4)(1 - |\alpha|^2)|\alpha|^2 \le K_1`
+with $`K_1` independent of $`r`. At a maximum of $`|\alpha|^2`, where $`\Delta|\alpha|^2 \le 0`,
+this gives $`(r / 4)(|\alpha|^2 - 1)|\alpha|^2 \le K_1`, hence the coarse bound
+$`|\alpha|^2 \le 1 + 4 K_1 / r` everywhere
+({forward}`TauCeti.SeibergWitten.norm_sq_le_one_add_mul_div`). With $`K_3 = 4 K_1` it supplies the
+hypothesis $`|\alpha|^2 \le 1 + K_3 / r` of the $`\beta` bound
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.BetaBound")}`TauCeti.SeibergWitten.norm_sq_le_div_mul_max_one_sub_add_div`
+and of the gradient bound
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.GradientBound")}`TauCeti.SeibergWitten.norm_sq_le_mul_max_one_sub_add`.
 
 The same statements hold at a local maximum on any boundaryless Riemannian manifold
-(`TauCeti.SeibergWitten.norm_sq_add_norm_sq_le_one_add_div_of_isLocalMax`,
-`TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq_of_isLocalMax`,
-`TauCeti.SeibergWitten.le_one_add_mul_div_of_isLocalMax`, the last for any scalar function `u`
-satisfying `-Δu / 2 - (r / 4)(1 - u) u ≤ K₁` at the maximum). The sections `α`,
-`β` and their covariant derivatives `∇_a α`, `∇β` are arbitrary families of elements of
-seminormed groups over the manifold satisfying the displayed inequalities; only the squared norms
-`|α|²` and `|β|²` need to be `C²`, and for the local statements only at the maximum. Deriving the
-scalar inequalities from the Seiberg–Witten equations is not done here.
+({forward}`TauCeti.SeibergWitten.norm_sq_add_norm_sq_le_one_add_div_of_isLocalMax`,
+{forward}`TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq_of_isLocalMax`,
+{forward}`TauCeti.SeibergWitten.le_one_add_mul_div_of_isLocalMax`, the last for any scalar function
+$`u` satisfying $`-\Delta u / 2 - (r / 4)(1 - u) u \le K_1` at the maximum). The sections $`\alpha`,
+$`\beta` and their covariant derivatives $`\nabla_a \alpha`, $`\nabla\beta` are arbitrary families
+of elements of seminormed groups over the manifold satisfying the displayed inequalities; only the
+squared norms $`|\alpha|^2` and $`|\beta|^2` need to be $`C^2`, and for the local statements only at
+the maximum. Deriving the scalar inequalities from the Seiberg–Witten equations is not done here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.norm_sq_add_norm_sq_le_one_add_div`: `|α|² + |β|² ≤ 1 + (c² + 8 c) / r`.
-* `TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq`:
-  `|β|² ≤ (4 c² / r) (1 - |α|²) + K / r²`.
-* `TauCeti.SeibergWitten.norm_sq_le_div_mul_max_add_div_sq`:
-  `|β|² ≤ (C / r) max (1 - |α|²) 0 + C / r²`.
-* `TauCeti.SeibergWitten.le_one_add_mul_div_of_isLocalMax`: the bound `u ≤ 1 + 4 K₁ / r` at a
-  local maximum of a function `u` satisfying `-Δu / 2 - (r / 4)(1 - u) u ≤ K₁` there.
-* `TauCeti.SeibergWitten.norm_sq_le_one_add_mul_div`: `|α|² ≤ 1 + 4 K₁ / r`, from the `α`
-  inequality alone.
+* {forward}`TauCeti.SeibergWitten.norm_sq_add_norm_sq_le_one_add_div`:
+  $`|\alpha|^2 + |\beta|^2 \le 1 + (c^2 + 8 c) / r`.
+* {forward}`TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq`:
+  $`|\beta|^2 \le (4 c^2 / r) (1 - |\alpha|^2) + K / r^2`.
+* {forward}`TauCeti.SeibergWitten.norm_sq_le_div_mul_max_add_div_sq`:
+  $`|\beta|^2 \le (C / r) \max(1 - |\alpha|^2, 0) + C / r^2`.
+* {forward}`TauCeti.SeibergWitten.le_one_add_mul_div_of_isLocalMax`: the bound
+  $`u \le 1 + 4 K_1 / r` at a local maximum of a function $`u` satisfying
+  $`-\Delta u / 2 - (r / 4)(1 - u) u \le K_1` there.
+* {forward}`TauCeti.SeibergWitten.norm_sq_le_one_add_mul_div`: $`|\alpha|^2 \le 1 + 4 K_1 / r`, from
+  the $`\alpha` inequality alone.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
-* C. H. Taubes, *The Seiberg–Witten equations and the Weinstein conjecture*, Geom. Topol. 11
+* C. H. Taubes, _The Seiberg–Witten equations and the Weinstein conjecture_, Geom. Topol. 11
   (2007), 2117–2202, Section 2.
 -/
 
@@ -99,9 +114,11 @@ namespace TauCeti.SeibergWitten
 
 /-! ### The pointwise algebra at a maximum -/
 
-/-- At a point where the Laplacian of `|α|² + |β|²` is nonpositive, the sum of the projected
-Weitzenböck inequalities gives `|α|² + |β|² ≤ 1 + (c² + 8 c) / r`. Here `a`, `b`, `da`, `db`
-stand for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`, and `ga`, `gb` for `Δ|α|²`, `Δ|β|²`. -/
+/-- At a point where the Laplacian of $`|\alpha|^2 + |\beta|^2` is nonpositive, the sum of the
+projected Weitzenböck inequalities gives $`|\alpha|^2 + |\beta|^2 \le 1 + (c^2 + 8 c) / r`. Here
+{lean}`a`, {lean}`b`, {lean}`da`, {lean}`db` stand for $`|\alpha|`, $`|\beta|`,
+$`|\nabla_a \alpha|`, $`|\nabla\beta|`, and {lean}`ga`, {lean}`gb` for $`\Delta|\alpha|^2`,
+$`\Delta|\beta|^2`. -/
 private theorem sq_add_sq_le_of_weitzenbock {a b da db ga gb c r : ℝ} (hc : 0 ≤ c) (hr : 0 < r)
     (hα : -ga / 2 + da ^ 2 + r / 4 * (a ^ 2 + b ^ 2 - 1) * a ^ 2 ≤ c * a * (db + a + b))
     (hβ : -gb / 2 + db ^ 2 + r / 4 * (a ^ 2 + b ^ 2 + 1) * b ^ 2 ≤ c * b * (da + a + b))
@@ -126,11 +143,12 @@ private theorem sq_add_sq_le_of_weitzenbock {a b da db ga gb c r : ℝ} (hc : 0 
     have : s - 1 ≤ (c ^ 2 + 8 * c) / r := by rw [le_div_iff₀ hr]; linarith
     linarith
 
-/-- The comparison step of the `β` bound. With `k = 4 c² / r`, `r ≥ 32 c` and
-`v = |β|² - k (1 - |α|²)`, at a point where `Δ|β|² + k Δ|α|² ≤ 0` the projected Weitzenböck
-inequalities bound `(r / 8 + (r / 4) |α|²) v` by
-`(8 c² / r) |α|² + (k c)² |α|² / 4 + k c (|α|² + |α| |β|) - (c² / 2) (1 - |α|²)`.
-The notation is that of `sq_add_sq_le_of_weitzenbock`. -/
+/-- The comparison step of the $`\beta` bound. With $`k = 4 c^2 / r`, $`r \ge 32 c` and
+$`v = |\beta|^2 - k (1 - |\alpha|^2)`, at a point where
+$`\Delta|\beta|^2 + k \Delta|\alpha|^2 \le 0` the projected Weitzenböck inequalities bound
+$`(r / 8 + (r / 4) |\alpha|^2) v` by
+$`(8 c^2 / r) |\alpha|^2 + (k c)^2 |\alpha|^2 / 4 + k c (|\alpha|^2 + |\alpha| |\beta|) - (c^2 / 2) (1 - |\alpha|^2)`.
+The notation is that of {name}`sq_add_sq_le_of_weitzenbock`. -/
 private theorem comparison_of_weitzenbock {a b da db ga gb c r k : ℝ} (hr : 0 < r)
     (hr32 : 32 * c ≤ r) (hk_def : k = 4 * c ^ 2 / r)
     (hα : -ga / 2 + da ^ 2 + r / 4 * (a ^ 2 + b ^ 2 - 1) * a ^ 2 ≤ c * a * (db + a + b))
@@ -175,8 +193,8 @@ private theorem comparison_of_weitzenbock {a b da db ga gb c r k : ℝ} (hr : 0 
   have : 0 ≤ c ^ 2 * a ^ 2 * b ^ 2 := by positivity
   linarith
 
-/-- The right-hand side of `comparison_of_weitzenbock` is `O(1 / r)` once `|α|² + |β|² ≤ 2` and
-`|α|² ≤ 1 + (c² + 8 c) / r`. -/
+/-- The right-hand side of {name}`comparison_of_weitzenbock` is $`O(1 / r)` once
+$`|\alpha|^2 + |\beta|^2 \le 2` and $`|\alpha|^2 \le 1 + (c^2 + 8 c) / r`. -/
 private theorem comparison_rhs_le {a b c r k : ℝ} (hc : 0 ≤ c) (hr1 : 1 ≤ r)
     (hk_def : k = 4 * c ^ 2 / r) (ha2 : a ^ 2 ≤ 2) (hab1 : a * b ≤ 1)
     (hw : -(1 - a ^ 2) ≤ (c ^ 2 + 8 * c) / r) :
@@ -207,10 +225,10 @@ private theorem comparison_rhs_le {a b c r k : ℝ} (hc : 0 ≤ c) (hr1 : 1 ≤ 
     field_simp; ring
   linarith
 
-/-- At a point where the Laplacian of `|β|² + (4 c² / r) |α|²` is nonpositive, the projected
-Weitzenböck inequalities and the bound `|α|² + |β|² ≤ 1 + (c² + 8 c) / r` give
-`|β|² ≤ (4 c² / r) (1 - |α|²) + K / r²`. The notation is that of
-`sq_add_sq_le_of_weitzenbock`. -/
+/-- At a point where the Laplacian of $`|\beta|^2 + (4 c^2 / r) |\alpha|^2` is nonpositive, the
+projected Weitzenböck inequalities and the bound $`|\alpha|^2 + |\beta|^2 \le 1 + (c^2 + 8 c) / r`
+give $`|\beta|^2 \le (4 c^2 / r) (1 - |\alpha|^2) + K / r^2`. The notation is that of
+{name}`sq_add_sq_le_of_weitzenbock`. -/
 private theorem sq_le_of_weitzenbock {a b da db ga gb c r : ℝ} (hc : 0 ≤ c) (hr1 : 1 ≤ r)
     (hr32 : 32 * c ≤ r) (hrK : c ^ 2 + 8 * c ≤ r)
     (hs : a ^ 2 + b ^ 2 ≤ 1 + (c ^ 2 + 8 * c) / r)
@@ -257,10 +275,10 @@ section LocalMax
 variable {G₁ G₂ : Type*} [SeminormedAddCommGroup G₁] [SeminormedAddCommGroup G₂]
   {Dα₀ : G₁} {Dβ₀ : G₂}
 
-/-- **The bound `|ψ|² ≤ 1 + O(1 / r)` at a local maximum.** At a local maximum `x₀` of
-`|α|² + |β|²`, the projected Weitzenböck inequalities at `x₀` give
-`|α(x₀)|² + |β(x₀)|² ≤ 1 + (c² + 8 c) / r`. Here `Dα₀` and `Dβ₀` stand for the values of
-`∇_a α` and `∇β` at `x₀`. -/
+/-- *The bound $`|\psi|^2 \le 1 + O(1 / r)` at a local maximum.* At a local maximum {lean}`x₀` of
+$`|\alpha|^2 + |\beta|^2`, the projected Weitzenböck inequalities at {lean}`x₀` give
+$`|\alpha(x_0)|^2 + |\beta(x_0)|^2 \le 1 + (c^2 + 8 c) / r`. Here {lean}`Dα₀` and {lean}`Dβ₀` stand
+for the values of $`\nabla_a \alpha` and $`\nabla\beta` at {lean}`x₀`. -/
 theorem norm_sq_add_norm_sq_le_one_add_div_of_isLocalMax {x₀ : M} (hc : 0 ≤ c) (hr : 0 < r)
     (hα₂ : ContMDiffAt I 𝓘(ℝ) 2 (fun x ↦ ‖α x‖ ^ 2) x₀)
     (hβ₂ : ContMDiffAt I 𝓘(ℝ) 2 (fun x ↦ ‖β x‖ ^ 2) x₀)
@@ -278,12 +296,13 @@ theorem norm_sq_add_norm_sq_le_one_add_div_of_isLocalMax {x₀ : M} (hc : 0 ≤ 
   rw [laplaceBeltrami_add_of_contMDiffAt I hα₂ hβ₂] at hlap
   exact sq_add_sq_le_of_weitzenbock hc hr hWα hWβ hlap
 
-/-- **Taubes's bound `|β|² ≤ (4 c² / r) (1 - |α|²) + O(r⁻²)` at a local maximum.** At a local
-maximum `x₀` of `|β|² + (4 c² / r) |α|²` where `|α|² + |β|² ≤ 1 + (c² + 8 c) / r`, the projected
-Weitzenböck inequalities at `x₀` give
-`|β(x₀)|² ≤ (4 c² / r) (1 - |α(x₀)|²) + (128 c² + 128 c³ + 4 c⁴ + 64 c⁶) / r²`, provided
-`r ≥ 1`, `r ≥ 32 c` and `r ≥ c² + 8 c`. The notation is that of
-`norm_sq_add_norm_sq_le_one_add_div_of_isLocalMax`. -/
+/-- *Taubes's bound $`|\beta|^2 \le (4 c^2 / r) (1 - |\alpha|^2) + O(r^{-2})` at a local maximum.*
+At a local maximum {lean}`x₀` of $`|\beta|^2 + (4 c^2 / r) |\alpha|^2` where
+$`|\alpha|^2 + |\beta|^2 \le 1 + (c^2 + 8 c) / r`, the projected Weitzenböck inequalities at
+{lean}`x₀` give
+$`|\beta(x_0)|^2 \le (4 c^2 / r) (1 - |\alpha(x_0)|^2) + (128 c^2 + 128 c^3 + 4 c^4 + 64 c^6) / r^2`,
+provided $`r \ge 1`, $`r \ge 32 c` and $`r \ge c^2 + 8 c`. The notation is that of
+{name}`norm_sq_add_norm_sq_le_one_add_div_of_isLocalMax`. -/
 theorem norm_sq_le_div_mul_one_sub_add_div_sq_of_isLocalMax {x₀ : M} (hc : 0 ≤ c) (hr1 : 1 ≤ r)
     (hr32 : 32 * c ≤ r) (hrK : c ^ 2 + 8 * c ≤ r)
     (hα₂ : ContMDiffAt I 𝓘(ℝ) 2 (fun x ↦ ‖α x‖ ^ 2) x₀)
@@ -308,10 +327,10 @@ theorem norm_sq_le_div_mul_one_sub_add_div_sq_of_isLocalMax {x₀ : M} (hc : 0 �
     laplaceBeltrami_smul_of_contMDiffAt I _ hα₂] at hlap
   exact sq_le_of_weitzenbock hc hr1 hr32 hrK hs hWα hWβ hlap
 
-/-- **Taubes's coarse bound at a maximum point.** If a function `u` that is `C²` at `x₀` has a
-local maximum there and satisfies `-Δu / 2 - (r / 4)(1 - u) u ≤ K₁` at `x₀`, with `0 < r`, then
-`u(x₀) ≤ 1 + 4 K₁ / r`. For `u = |α|²` this is the projected Weitzenböck inequality for `α` after
-dropping `|∇_a α|²`. -/
+/-- *Taubes's coarse bound at a maximum point.* If a function {lean}`u` that is $`C^2` at {lean}`x₀`
+has a local maximum there and satisfies $`-\Delta u / 2 - (r / 4)(1 - u) u \le K_1` at {lean}`x₀`,
+with $`0 < r`, then $`u(x_0) \le 1 + 4 K_1 / r`. For $`u = |\alpha|^2` this is the projected
+Weitzenböck inequality for $`\alpha` after dropping $`|\nabla_a \alpha|^2`. -/
 theorem le_one_add_mul_div_of_isLocalMax (hr : 0 < r) {u : M → ℝ} {x₀ : M}
     (hu : ContMDiffAt I 𝓘(ℝ) 2 u x₀) (hmax : IsLocalMax u x₀)
     (hW : -(laplaceBeltrami I u x₀ / 2) - r / 4 * (1 - u x₀) * u x₀ ≤ K₁) :
@@ -329,9 +348,9 @@ end LocalMax
 variable [CompactSpace M] {F₁ F₂ : M → Type*} [∀ x, SeminormedAddCommGroup (F₁ x)]
   [∀ x, SeminormedAddCommGroup (F₂ x)] {Dα : (x : M) → F₁ x} {Dβ : (x : M) → F₂ x}
 
-/-- **Taubes's bound `|α|² + |β|² ≤ 1 + O(1 / r)`.** On a closed Riemannian manifold, if the
-projected Weitzenböck inequalities hold everywhere, then
-`|α|² + |β|² ≤ 1 + (c² + 8 c) / r` everywhere. -/
+/-- *Taubes's bound $`|\alpha|^2 + |\beta|^2 \le 1 + O(1 / r)`.* On a closed Riemannian manifold, if
+the projected Weitzenböck inequalities hold everywhere, then
+$`|\alpha|^2 + |\beta|^2 \le 1 + (c^2 + 8 c) / r` everywhere. -/
 theorem norm_sq_add_norm_sq_le_one_add_div (hc : 0 ≤ c) (hr : 0 < r)
     (hα₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖α x‖ ^ 2) (hβ₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖β x‖ ^ 2)
     (hWα : ∀ x, -laplaceBeltrami I (fun x ↦ ‖α x‖ ^ 2) x / 2 + ‖Dα x‖ ^ 2 +
@@ -344,10 +363,10 @@ theorem norm_sq_add_norm_sq_le_one_add_div (hc : 0 ≤ c) (hr : 0 < r)
   exact (hx₀ (Set.mem_univ x)).trans <| norm_sq_add_norm_sq_le_one_add_div_of_isLocalMax hc hr
     (hα₂ x₀) (hβ₂ x₀) (hx₀.isLocalMax Filter.univ_mem) (hWα x₀) (hWβ x₀)
 
-/-- **Taubes's bound `|β|² ≤ (4 c² / r) (1 - |α|²) + O(r⁻²)`.** On a closed Riemannian manifold,
-if the projected Weitzenböck inequalities hold everywhere, then
-`|β|² ≤ (4 c² / r) (1 - |α|²) + (128 c² + 128 c³ + 4 c⁴ + 64 c⁶) / r²` everywhere, provided
-`r ≥ 1`, `r ≥ 32 c` and `r ≥ c² + 8 c`. -/
+/-- *Taubes's bound $`|\beta|^2 \le (4 c^2 / r) (1 - |\alpha|^2) + O(r^{-2})`.* On a closed
+Riemannian manifold, if the projected Weitzenböck inequalities hold everywhere, then
+$`|\beta|^2 \le (4 c^2 / r) (1 - |\alpha|^2) + (128 c^2 + 128 c^3 + 4 c^4 + 64 c^6) / r^2`
+everywhere, provided $`r \ge 1`, $`r \ge 32 c` and $`r \ge c^2 + 8 c`. -/
 theorem norm_sq_le_div_mul_one_sub_add_div_sq (hc : 0 ≤ c) (hr1 : 1 ≤ r) (hr32 : 32 * c ≤ r)
     (hrK : c ^ 2 + 8 * c ≤ r)
     (hα₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖α x‖ ^ 2) (hβ₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖β x‖ ^ 2)
@@ -367,9 +386,10 @@ theorem norm_sq_le_div_mul_one_sub_add_div_sq (hc : 0 ≤ c) (hr1 : 1 ≤ r) (hr
     hx₀ (Set.mem_univ x)
   linarith
 
-/-- **Taubes's bound `|β|² ≤ (C / r) w₊ + C / r²`.** Under the hypotheses of
-`TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq`, with `w₊ = max (1 - |α|²) 0` the
-vacuum defect and `C = 128 c² + 128 c³ + 4 c⁴ + 64 c⁶`, `|β|² ≤ (C / r) w₊ + C / r²` everywhere. -/
+/-- *Taubes's bound $`|\beta|^2 \le (C / r) w_+ + C / r^2`.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.norm_sq_le_div_mul_one_sub_add_div_sq`, with
+$`w_+ = \max(1 - |\alpha|^2, 0)` the vacuum defect and $`C = 128 c^2 + 128 c^3 + 4 c^4 + 64 c^6`,
+$`|\beta|^2 \le (C / r) w_+ + C / r^2` everywhere. -/
 theorem norm_sq_le_div_mul_max_add_div_sq (hc : 0 ≤ c) (hr1 : 1 ≤ r) (hr32 : 32 * c ≤ r)
     (hrK : c ^ 2 + 8 * c ≤ r)
     (hα₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖α x‖ ^ 2) (hβ₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖β x‖ ^ 2)
@@ -388,10 +408,11 @@ theorem norm_sq_le_div_mul_max_add_div_sq (hc : 0 ≤ c) (hr1 : 1 ≤ r) (hr32 :
         gcongr
         nlinarith [pow_nonneg hc 3, pow_nonneg hc 4, pow_nonneg hc 6, sq_nonneg c]
 
-/-- **Taubes's coarse bound** `|α|² ≤ 1 + C / r`. On a closed Riemannian manifold, suppose `|α|²`
-is `C²` and satisfies `-Δ|α|² / 2 - (r / 4)(1 - |α|²)|α|² ≤ K₁` everywhere, as the projected
-Weitzenböck inequality for `α` gives after dropping `|∇_a α|²`, with `0 < r`. Then
-`|α|² ≤ 1 + 4 K₁ / r` everywhere. -/
+/-- *Taubes's coarse bound* $`|\alpha|^2 \le 1 + C / r`. On a closed Riemannian manifold, suppose
+$`|\alpha|^2` is $`C^2` and satisfies
+$`-\Delta|\alpha|^2 / 2 - (r / 4)(1 - |\alpha|^2)|\alpha|^2 \le K_1` everywhere, as the projected
+Weitzenböck inequality for {lean}`α` gives after dropping $`|\nabla_a \alpha|^2`, with $`0 < r`.
+Then $`|\alpha|^2 \le 1 + 4 K_1 / r` everywhere. -/
 theorem norm_sq_le_one_add_mul_div (hr : 0 < r) (hα₂ : ContMDiff I 𝓘(ℝ) 2 fun x ↦ ‖α x‖ ^ 2)
     (hWα : ∀ x, -(laplaceBeltrami I (fun x ↦ ‖α x‖ ^ 2) x / 2) -
       r / 4 * (1 - ‖α x‖ ^ 2) * ‖α x‖ ^ 2 ≤ K₁) (x : M) :

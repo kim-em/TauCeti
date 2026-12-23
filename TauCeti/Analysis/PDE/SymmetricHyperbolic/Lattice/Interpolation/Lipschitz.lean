@@ -12,34 +12,45 @@ import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Data.Fintype.Pi
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lipschitz bound for multilinear interpolation
 
-Write `x[i ↦ t]` for the point `x` with its `i`th coordinate replaced by `t`. Along each
-coordinate line the multilinear interpolant `interp h v` is affine on every cell
-`t/h ∈ [m, m + 1]` (for `h > 0`, the interval `h m ≤ t ≤ h (m + 1)`), with the values at the
-two cell faces as end values
-(`interp_update_eq`): with `m = ⌊t/h⌋` and `θ = t/h − m`,
+Write $`x[i \mapsto t]` for the point $`x` with its $`i`th coordinate replaced by $`t`. Along each
+coordinate line the multilinear interpolant $`\operatorname{interp}(h, v)` is affine on every cell
+$`t/h \in [m, m + 1]` (for $`h > 0`, the interval $`h m \le t \le h (m + 1)`), with the values at
+the two cell faces as end values
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_update_eq)}`interp_update_eq`):
+with $`m = \lfloor t/h\rfloor` and $`\theta = t/h - m`,
 
-    interp h v (x[i ↦ t]) = (1 − θ) • interp h v (x[i ↦ h m]) + θ • interp h v (x[i ↦ h m + h]).
+    interp h v (x\[i ↦ t\]) = (1 − θ) • interp h v (x\[i ↦ h m\]) + θ • interp h v (x\[i ↦ h m +
+    h\]).
 
 The difference of the two face values is the interpolant of the forward difference
-`v (· + eᵢ) − v`, so it is bounded by any bound `C` on that difference
-(`norm_interp_update_add_sub_le`). The right derivative of the coordinate slice is therefore
-bounded by `C/h` for `h > 0`, and the mean value inequality bounds the change along the line
-by `(C/h) |s − t|`. Changing one coordinate at a time gives the **Lipschitz bound**
-(`norm_interp_sub_le`)
+$`v (\cdot + e_i) - v`, so it is bounded by any bound $`C` on that difference
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.norm_interp_update_add_sub_le)}`norm_interp_update_add_sub_le`).
+The right derivative of the coordinate slice is therefore bounded by $`C/h` for $`h > 0`, and the
+mean value inequality bounds the change along the line by $`(C/h) |s - t|`. Changing one coordinate
+at a time gives the *Lipschitz bound*
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.norm_interp_sub_le)}`norm_interp_sub_le`)
 
     ‖interp h v x − interp h v y‖ ≤ (C/|h|) Σᵢ |xᵢ − yᵢ|.
 
-It holds for every mesh: at `h = 0` the interpolant is constant (`interp_zero_mesh`), and a
-negative mesh reduces to a positive one by `interp (−h) v (−x) = interp h v x`
-(`interp_neg_mesh_neg`).
+It holds for every mesh: at $`h = 0` the interpolant is constant
+({name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_zero_mesh)}`interp_zero_mesh`), and a
+negative mesh reduces to a positive one by
+$`\operatorname{interp}(-h, v, -x) = \operatorname{interp}(h, v, x)`
+({name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_neg_mesh_neg)}`interp_neg_mesh_neg`).
 
-For a vector-valued lattice function with `‖D₊ᵢ v j‖ ≤ L` for all `i` and `j` this reads
-`‖interp h v x − interp h v y‖ ≤ L Σᵢ |xᵢ − yᵢ|` (`norm_interp_sub_le_of_fwdQuotFun`, and
-`norm_interp_sub_le_of_fwdQuot` for states).
+For a vector-valued lattice function with $`\|D_{+i} v j\| \le L` for all $`i` and $`j` this reads
+$`\|\operatorname{interp}(h, v, x) - \operatorname{interp}(h, v, y)\| \le L \sum_i |x_i - y_i|`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.norm_interp_sub_le_of_fwdQuotFun)}`norm_interp_sub_le_of_fwdQuotFun`,
+and
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.norm_interp_sub_le_of_fwdQuot)}`norm_interp_sub_le_of_fwdQuot`
+for states).
 -/
 
 public section
@@ -50,12 +61,13 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-- The point `x` with its `i`th coordinate replaced by `t`. -/
+/-- The point {lean}`x` with its {lean}`i`th coordinate replaced by {lean}`t`. -/
 private noncomputable abbrev updateCoord (x : EuclideanSpace ℝ (Fin n)) (i : Fin n) (t : ℝ) :
     EuclideanSpace ℝ (Fin n) :=
   WithLp.toLp 2 (Function.update (WithLp.ofLp x) i t)
 
-/-- The lattice cell of `x[i ↦ t]` has lower corner `⌊t/h⌋` in the coordinate `i`. -/
+/-- The lattice cell of $`x[i \mapsto t]` has lower corner $`\lfloor t/h\rfloor` in the coordinate
+{lean}`i`. -/
 private theorem interpIndex_updateCoord (h : ℝ) (x : EuclideanSpace ℝ (Fin n)) (i : Fin n)
     (t : ℝ) : interpIndex h (updateCoord x i t) =
       Function.update (interpIndex h x) i ⌊t / h⌋ := by
@@ -68,10 +80,10 @@ section Module
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- **Cell decomposition along a coordinate.** On the cell `t/h ∈ [m, m + 1)` with
-`m = ⌊t/h⌋` (for `h > 0`, the interval `h m ≤ t < h (m + 1)`), the interpolant along the
-`i`th coordinate line is the affine combination of its values on the two faces of the cell,
-with weights `1 − θ` and `θ = t/h − m`. -/
+/-- *Cell decomposition along a coordinate.* On the cell $`t/h \in [m, m + 1)` with
+$`m = \lfloor t/h\rfloor` (for $`h > 0`, the interval $`h m \le t < h (m + 1)`), the interpolant
+along the {lean}`i`th coordinate line is the affine combination of its values on the two faces of
+the cell, with weights $`1 - \theta` and $`\theta = t/h - m`. -/
 theorem interp_update_eq (h : ℝ) (v : (Fin n → ℤ) → E)
     (x : EuclideanSpace ℝ (Fin n)) (i : Fin n) (t : ℝ) :
     interp h v (WithLp.toLp 2 (Function.update (WithLp.ofLp x) i t)) =
@@ -130,8 +142,8 @@ end Module
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The two face values of a cell along the `i`th coordinate line differ by the interpolant of
-the forward difference `v (· + eᵢ) − v`, so by at most any bound on that difference. -/
+/-- The two face values of a cell along the {lean}`i`th coordinate line differ by the interpolant of
+the forward difference $`v (\cdot + e_i) - v`, so by at most any bound on that difference. -/
 theorem norm_interp_update_add_sub_le (h : ℝ) {v : (Fin n → ℤ) → E} {C : ℝ}
     {i : Fin n} (hv : ∀ j, ‖v (j + Pi.single i 1) - v j‖ ≤ C) (x : EuclideanSpace ℝ (Fin n))
     (t : ℝ) :
@@ -149,9 +161,9 @@ theorem norm_interp_update_add_sub_le (h : ℝ) {v : (Fin n → ℤ) → E} {C :
   rw [hpt, ← interp_translate hh, ← interp_sub]
   exact norm_interp_le h (fun j ↦ by simpa using hv j) _
 
-/-- Along the `i`th coordinate line, for a positive mesh, the interpolant changes by at most
-`(C/h) |s − t|`: by the mean value inequality, since its right derivative is a face difference
-divided by `h`. -/
+/-- Along the {lean}`i`th coordinate line, for a positive mesh, the interpolant changes by at most
+$`(C/h) |s - t|`: by the mean value inequality, since its right derivative is a face difference
+divided by {lean}`h`. -/
 private theorem norm_interp_update_sub_le_of_pos {h : ℝ} (hh : 0 < h) {v : (Fin n → ℤ) → E} {C : ℝ}
     {i : Fin n} (hv : ∀ j, ‖v (j + Pi.single i 1) - v j‖ ≤ C) (x : EuclideanSpace ℝ (Fin n))
     (s t : ℝ) :
@@ -232,9 +244,10 @@ private theorem norm_interp_sub_le_of_pos {h : ℝ} (hh : 0 < h) {v : (Fin n →
     rw [Finset.sum_insert hiS, mul_add]
     exact (norm_sub_le_norm_sub_add_norm_sub _ _ _).trans (add_le_add h₁ h₂)
 
-/-- **Lipschitz bound for multilinear interpolation.** If consecutive values of `v` in every
-coordinate direction differ by at most `C`, then
-`‖interp h v x − interp h v y‖ ≤ (C/|h|) Σᵢ |xᵢ − yᵢ|`. -/
+/-- *Lipschitz bound for multilinear interpolation.* If consecutive values of {lean}`v` in every
+coordinate direction differ by at most {lean}`C`, then
+$`\|\operatorname{interp}(h, v, x) - \operatorname{interp}(h, v, y)\| \le (C/|h|) \sum_i |x_i - y_i|`.
+-/
 theorem norm_interp_sub_le (h : ℝ) {v : (Fin n → ℤ) → E} {C : ℝ}
     (hv : ∀ i j, ‖v (j + Pi.single i 1) - v j‖ ≤ C) (x y : EuclideanSpace ℝ (Fin n)) :
     ‖interp h v x - interp h v y‖ ≤ C / |h| * ∑ i, |x i - y i| := by
@@ -246,9 +259,9 @@ theorem norm_interp_sub_le (h : ℝ) {v : (Fin n → ℤ) → E} {C : ℝ}
   · rw [abs_of_pos hpos]
     exact norm_interp_sub_le_of_pos hpos hv x y
 
-/-- **Lipschitz bound for the interpolant of a lattice function.** If the forward difference
-quotients satisfy `‖D₊ᵢ v j‖ ≤ L` for all `i` and `j`, then
-`‖interp h v x − interp h v y‖ ≤ L Σᵢ |xᵢ − yᵢ|`. -/
+/-- *Lipschitz bound for the interpolant of a lattice function.* If the forward difference
+quotients satisfy $`\|D_{+i} v j\| \le L` for all $`i` and $`j`, then
+$`\|\operatorname{interp}(h, v, x) - \operatorname{interp}(h, v, y)\| \le L \sum_i |x_i - y_i|`. -/
 theorem norm_interp_sub_le_of_fwdQuotFun (h : ℝ) {v : (Fin n → ℤ) → Fin N → ℝ}
     {L : ℝ} (hv : ∀ i j, ‖fwdQuotFun h (Pi.single i 1) v j‖ ≤ L)
     (x y : EuclideanSpace ℝ (Fin n)) :
@@ -262,9 +275,9 @@ theorem norm_interp_sub_le_of_fwdQuotFun (h : ℝ) {v : (Fin n → ℤ) → Fin 
   have := norm_interp_sub_le h hC x y
   rwa [mul_div_cancel_left₀ _ (abs_ne_zero.2 hh)] at this
 
-/-- **Lipschitz bound for the interpolant of a state.** If the forward difference quotients of a
-finitely supported state satisfy `‖D₊ᵢ v j‖ ≤ L`, then
-`‖interp h v x − interp h v y‖ ≤ L Σᵢ |xᵢ − yᵢ|`. -/
+/-- *Lipschitz bound for the interpolant of a state.* If the forward difference quotients of a
+finitely supported state satisfy $`\|D_{+i} v j\| \le L`, then
+$`\|\operatorname{interp}(h, v, x) - \operatorname{interp}(h, v, y)\| \le L \sum_i |x_i - y_i|`. -/
 theorem norm_interp_sub_le_of_fwdQuot (h : ℝ) {v : State n N} {L : ℝ}
     (hv : ∀ i j, ‖fwdQuot h (Pi.single i 1) v j‖ ≤ L) (x y : EuclideanSpace ℝ (Fin n)) :
     ‖interp h v x - interp h v y‖ ≤ L * ∑ i, |x i - y i| :=

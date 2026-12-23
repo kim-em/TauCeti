@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Analysis.PDE.Vortex.Divisor.Normalized
 import TauCeti.Analysis.PDE.Vortex.SpectralGap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The uniform spectral gap of `L_x L_x*` over the normalized vortices
+# The uniform spectral gap of $`L_x L_x^*` over the normalized vortices
 
-For `c ∈ ℂᵐ`, `m ≥ 1`, let `y_c` be the normalized plane vortex whose zero divisor has the
-symmetric coordinates `c` (`TauCeti.Vortex.normalizedVortex`), collisions of zeros included. Every
-`y_c` is a smooth plane vortex with the degree-`m` end framing, so the spectral gap of `L_x L_x*`,
-uniform over all such vortices
-(`TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`),
-holds along the whole family `c ↦ y_c` with one constant: there is `c > 0`, depending only on `m`,
-with `c ∫ |η|² ≤ ∫ |L_{y_a}* η|²` for every `a ∈ ℂᵐ` and every compactly supported `C²` field `η`.
-In Taubes's construction of Seiberg–Witten solutions near a pseudoholomorphic curve, this is the
-gap of the moving vortices `y_{σ w}` along a moving divisor `σ`.
+For $`c \in \mathbb{C}^m`, $`m \ge 1`, let $`y_c` be the normalized plane vortex whose zero divisor
+has the symmetric coordinates $`c` ({name}`TauCeti.Vortex.normalizedVortex`), collisions of zeros
+included. Every $`y_c` is a smooth plane vortex with the degree-$`m` end framing, so the spectral
+gap of $`L_x L_x^*`, uniform over all such vortices
+({name}`TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`),
+holds along the whole family $`c \mapsto y_c` with one constant: there is $`c > 0`, depending only
+on $`m`, with $`c \int |\eta|^2 \le \int |L_{y_a}^* \eta|^2` for every $`a \in \mathbb{C}^m` and
+every compactly supported $`C^2` field $`\eta`. In Taubes's construction of Seiberg–Witten solutions
+near a pseudoholomorphic curve, this is the gap of the moving vortices $`y_{\sigma w}` along a
+moving divisor $`\sigma`.
 
 ## Main results
 
-* `exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint_normalizedVortex`:
-  the spectral gap of `L_{y_a} L_{y_a}*`, uniform over all divisor coordinates `a`.
+* {forward (full := TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint_normalizedVortex)}`exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint_normalizedVortex`:
+  the spectral gap of $`L_{y_a} L_{y_a}^*`, uniform over all divisor coordinates $`a`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -40,10 +44,10 @@ namespace TauCeti.Vortex
 
 variable {m : ℕ} {μ : Measure ℂ} [μ.IsAddHaarMeasure]
 
-/-- **Uniform spectral gap of `L_x L_x*` over the normalized vortices.** There is `c > 0`,
-depending only on `m ≥ 1`, with `c ∫ |η|² ≤ ∫ |L_{y_a}* η|²` for every divisor coordinate `a` and
-every compactly supported `C²` field `η`, where `y_a` is the normalized plane vortex of divisor
-coordinates `a`. -/
+/-- *Uniform spectral gap of $`L_x L_x^*` over the normalized vortices.* There is $`c > 0`,
+depending only on $`m \ge 1`, with $`c \int |\eta|^2 \le \int |L_{y_a}^* \eta|^2` for every divisor
+coordinate $`a` and every compactly supported $`C^2` field $`\eta`, where $`y_a` is the normalized
+plane vortex of divisor coordinates $`a`. -/
 theorem
     exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint_normalizedVortex
     (hm : 0 < m) :

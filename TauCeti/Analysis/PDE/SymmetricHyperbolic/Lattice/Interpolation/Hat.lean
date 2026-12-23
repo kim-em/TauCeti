@@ -13,23 +13,30 @@ import Mathlib.Order.Interval.Finset.Basic
 import Mathlib.Topology.Algebra.Monoid.Defs
 import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Order.Floor.Abs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hat-function representation and continuity of multilinear interpolation
 
-The multilinear interpolant `interp h v` of a lattice function is a tensor product of
-one-dimensional hat functions `φ t = max 0 (1 − |t|)` (`hatFunction`):
+The multilinear interpolant $`\operatorname{interp}(h, v)` of a lattice function is a tensor product
+of one-dimensional hat functions $`\varphi t = \max 0 (1 - |t|)`
+({forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`hatFunction`):
 
     interp h v x = Σ_k (Π_i φ (xᵢ/h − kᵢ)) • v k,
 
-where the sum may run over any finite set of lattice points containing the vertices `j + 1_s`
-of the cell of `x` (`interp_eq_sum_hatFunction`): the other terms vanish, and on the vertex
-`j + 1_s` the product of hats is the weight `Π_{i ∈ s} θᵢ Π_{i ∉ s} (1 − θᵢ)`.
+where the sum may run over any finite set of lattice points containing the vertices $`j + 1_s` of
+the cell of $`x`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.interp_eq_sum_hatFunction)}`interp_eq_sum_hatFunction`):
+the other terms vanish, and on the vertex $`j + 1_s` the product of hats is the weight
+$`\Pi_{i \in s} \theta_i \Pi_{i \notin s} (1 - \theta_i)`.
 
-Near a point `x₀`, the vertices of the cells of nearby points lie in a fixed finite box, so
-the interpolant agrees near `x₀` with a finite sum of continuous functions. Hence `interp h v`
-is continuous (`continuous_interp`): the formulas on neighbouring cells agree on
-their common faces.
+Near a point $`x_0`, the vertices of the cells of nearby points lie in a fixed finite box, so the
+interpolant agrees near $`x_0` with a finite sum of continuous functions. Hence
+$`\operatorname{interp}(h, v)` is continuous
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.continuous_interp)}`continuous_interp`):
+the formulas on neighbouring cells agree on their common faces.
 -/
 
 public section
@@ -38,8 +45,8 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n : ℕ}
 
-/-- The product of hat functions at the vertex `j + 1_s` of the cell of `x` is the interpolation
-weight of `s`. -/
+/-- The product of hat functions at the vertex $`j + 1_s` of the cell of {lean}`x` is the
+interpolation weight of {lean}`s`. -/
 theorem prod_hatFunction_interpIndex_add (h : ℝ) (x : EuclideanSpace ℝ (Fin n))
     (s : Finset (Fin n)) :
     ∏ i, hatFunction (x i / h - (interpIndex h x + latticeIndicator s) i) =
@@ -64,7 +71,7 @@ theorem prod_hatFunction_interpIndex_add (h : ℝ) (x : EuclideanSpace ℝ (Fin 
     simp
 
 /-- The product of hat functions vanishes at lattice points that are not vertices of the cell of
-`x`. -/
+{lean}`x`. -/
 theorem prod_hatFunction_eq_zero (h : ℝ) (x : EuclideanSpace ℝ (Fin n)) {k : Fin n → ℤ}
     (hk : ∀ s, interpIndex h x + latticeIndicator s ≠ k) :
     ∏ i, hatFunction (x i / h - k i) = 0 := by
@@ -83,9 +90,10 @@ theorem prod_hatFunction_eq_zero (h : ℝ) (x : EuclideanSpace ℝ (Fin n)) {k :
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- **Hat-function representation.** The interpolant is
-`interp h v x = Σ_{k ∈ K} (Π_i φ (xᵢ/h − kᵢ)) • v k` for every finite set `K` of lattice points
-containing the vertices `j + 1_s` of the cell of `x`. -/
+/-- *Hat-function representation.* The interpolant is
+$`\operatorname{interp}(h, v, x) = \Sigma_{k \in K}(\Pi_i(\varphi, x_i/h - k_i)) \cdot v(k)` for
+every finite set {lean}`K` of lattice points containing the vertices $`j + 1_s` of the cell of
+{lean}`x`. -/
 theorem interp_eq_sum_hatFunction (h : ℝ) (v : (Fin n → ℤ) → E) (x : EuclideanSpace ℝ (Fin n))
     {K : Finset (Fin n → ℤ)} (hK : ∀ s, interpIndex h x + latticeIndicator s ∈ K) :
     interp h v x = ∑ k ∈ K, (∏ i, hatFunction (x i / h - k i)) • v k := by
@@ -104,7 +112,7 @@ theorem interp_eq_sum_hatFunction (h : ℝ) (v : (Fin n → ℤ) → E) (x : Euc
     rw [prod_hatFunction_eq_zero h x fun s hs ↦ hk (Finset.mem_image.2 ⟨s, by simp, hs⟩),
       zero_smul]
 
-/-- **Continuity of the interpolant.** The multilinear interpolant of any lattice function is
+/-- *Continuity of the interpolant.* The multilinear interpolant of any lattice function is
 continuous. -/
 theorem continuous_interp [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
     (h : ℝ) (v : (Fin n → ℤ) → E) : Continuous (interp h v) := by

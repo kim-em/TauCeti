@@ -21,115 +21,129 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Overlap
 import TauCeti.Analysis.SpecialFunctions.Log.Bounds
 import TauCeti.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.SpecialFunctions.Log.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A split plane vortex in the unitary gauge of its clusters
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has connection
-`a = i (b₁ ds + b₂ dt)` and section `α = 2 (p + i q)`. Let `x`, `y₁`, `y₂` be plane vortices with
-zero divisors `D₁ + D₂`, `D₁` and `D₂`. Then `α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing factor
-`h` (`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add`), and
-`TauCeti.Analysis.PDE.Vortex.Cluster` compares the moduli: `|h| ≤ 1`, `|h|` is exponentially close
-to one in the separation of the clusters, pointwise and in energy. This file compares the full
-fields. The phase `h / |h|` is removed by the gauge `u` with `u h = |h|`, after which `x` is
-compared with the tensor product field `mulField y₁ y₂`, of connection `a_{y₁} + a_{y₂}` and section
-`α_{y₁} α_{y₂}`.
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has
+connection $`a = i (b_1 \, ds + b_2 \, dt)` and section $`\alpha = 2 (p + i q)`. Let $`x`, $`y_1`,
+$`y_2` be plane vortices with zero divisors $`D_1 + D_2`, $`D_1` and $`D_2`. Then
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing factor $`h`
+({name}`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add`), and
+{module}`TauCeti.Analysis.PDE.Vortex.Cluster` compares the moduli: $`|h| \le 1`, $`|h|` is
+exponentially close to one in the separation of the clusters, pointwise and in energy. This file
+compares the full fields. The phase $`h / |h|` is removed by the gauge $`u` with $`u h = |h|`, after
+which $`x` is compared with the tensor product field
+{forward_lean (ns := TauCeti.Vortex)}`mulField y₁ y₂`, of connection $`a_{y_1} + a_{y_2}` and
+section $`\alpha_{y_1} \alpha_{y_2}`.
 
-**The gauge.** For smooth vortices with the end framings of degrees `m₁ + m₂`, `m₁` and `m₂`, the
-ratio `h` tends to one at infinity (`TauCeti.Vortex.tendsto_of_sectionValue_eq_mul_mul`), so
-`u = exp (-i arg h) = |h| / h` is a smooth framed gauge
-(`TauCeti.Vortex.exists_sectionValue_eq_mul_mul_and_exp_neg_arg_mem_framedGaugeGroup`).
+*The gauge.* For smooth vortices with the end framings of degrees $`m_1 + m_2`, $`m_1` and $`m_2`,
+the ratio $`h` tends to one at infinity
+({forward}`TauCeti.Vortex.tendsto_of_sectionValue_eq_mul_mul`), so $`u = \exp(-i \arg h) = |h| / h`
+is a smooth framed gauge
+({forward}`TauCeti.Vortex.exists_sectionValue_eq_mul_mul_and_exp_neg_arg_mem_framedGaugeGroup`).
 
-**The identities.** After the gauge, the section of `x` is `|h|` times that of the product field
-(`TauCeti.Vortex.sectionValue_gaugeTransform_eq_norm_mul_sectionValue_mulField`), and the
-holomorphicity equations `∂bar_a α = 0` of the two fields then determine the difference of their
-connections through `|h|` alone:
+*The identities.* After the gauge, the section of $`x` is $`|h|` times that of the product field
+({forward}`TauCeti.Vortex.sectionValue_gaugeTransform_eq_norm_mul_sectionValue_mulField`), and the
+holomorphicity equations $`\bar\partial_a \alpha = 0` of the two fields then determine the
+difference of their connections through $`|h|` alone:
 
-`|h| ((b₁ - b₁') ds + (b₂ - b₂') dt) = ∂₁|h| dt - ∂₂|h| ds`,
+$`|h| ((b_1 - b_1') \, ds + (b_2 - b_2') \, dt) = \partial_1 |h| \, dt - \partial_2 |h| \, ds`,
 
-that is, `a - a' = i ⋆d log |h|`
-(`TauCeti.Vortex.norm_smul_connectionDifferenceCLM_gaugeTransform_mulField_eq`,
-`TauCeti.Vortex.connectionDifferenceCLM_gaugeTransform_mulField_eq`). This is the pointwise
-identity `TauCeti.Vortex.smul_connectionDifferenceCLM_eq_of_sectionValue_eq_ofReal_mul` for two
-fields whose sections differ by a real factor, which holds where the sections do not vanish and
+that is, $`a - a' = i \star d \log |h|`
+({forward}`TauCeti.Vortex.norm_smul_connectionDifferenceCLM_gaugeTransform_mulField_eq`,
+{forward}`TauCeti.Vortex.connectionDifferenceCLM_gaugeTransform_mulField_eq`). This is the pointwise
+identity {name}`TauCeti.Vortex.smul_connectionDifferenceCLM_eq_of_sectionValue_eq_ofReal_mul` for
+two fields whose sections differ by a real factor, which holds where the sections do not vanish and
 extends across the finitely many zeros by continuity.
 
-**The estimates.** For every rate `0 ≤ c < 1 / 2` and clusters at distance at least `δ`, uniformly
-over all divisors of given degrees:
+*The estimates.* For every rate $`0 \le c < 1 / 2` and clusters at distance at least $`\delta`,
+uniformly over all divisors of given degrees:
 
-* the sections differ by at most `K exp (-(c δ))` at every point
-  (`TauCeti.Vortex.exists_norm_sectionValue_gaugeTransform_sub_sectionValue_mulField_le_mul_exp`),
-  since `|α_{u · x} - α_{y₁} α_{y₂}| = (1 - |h|) |α_{y₁} α_{y₂}|`;
-* for `c > 0` and `δ` beyond a threshold, the whole fields, connections included, differ by at most
-  `K exp (-(c δ))` in squared `L²` norm
-  (`TauCeti.Vortex.exists_integrable_and_integral_norm_gaugeTransform_sub_mulField_sq_le_mul_exp`).
-  The connection difference has norm `|∇|h|| / |h|`, which is controlled by the energy
-  `∫ ‖∇ |h|²‖² / |h|²` of `TauCeti.Analysis.PDE.Vortex.Cluster` once `|h|² ≥ 1 / 2`;
-* for `c > 0` and `δ` beyond a threshold, `log |h|²` is at most `K exp (-(c δ))` in absolute value
-  at every point (`TauCeti.Vortex.exists_abs_log_norm_sq_le_mul_exp`), and so is its Laplacian,
-  for every `c ≥ 0` and every `δ`
-  (`TauCeti.Vortex.exists_abs_laplacian_log_norm_sq_le_mul_exp`);
-* for `c > 0`, `δ` beyond a threshold and a `C⁴` factor `h`, the derivative of `log |h|²` is at
-  most `K exp (-(c δ))` at every point
-  (`TauCeti.Vortex.exists_norm_fderiv_log_norm_sq_le_mul_exp`), and hence so is the distance of the
-  whole fields, connections included
-  (`TauCeti.Vortex.exists_norm_gaugeTransform_sub_mulField_le_mul_exp`).
+* the sections differ by at most $`K \exp (-(c \delta))` at every point
+  ({forward}`TauCeti.Vortex.exists_norm_sectionValue_gaugeTransform_sub_sectionValue_mulField_le_mul_exp`),
+  since $`|\alpha_{u \cdot x} - \alpha_{y_1} \alpha_{y_2}| = (1 - |h|) |\alpha_{y_1} \alpha_{y_2}|`;
+* for $`c > 0` and $`\delta` beyond a threshold, the whole fields, connections included, differ by
+  at most $`K \exp (-(c \delta))` in squared $`L^2` norm
+  ({forward}`TauCeti.Vortex.exists_integrable_and_integral_norm_gaugeTransform_sub_mulField_sq_le_mul_exp`).
+  The connection difference has norm $`|\nabla|h|| / |h|`, which is controlled by the energy
+  $`\int \|\nabla |h|^2\|^2 / |h|^2` of {module}`TauCeti.Analysis.PDE.Vortex.Cluster` once
+  $`|h|^2 \ge 1 / 2`;
+* for $`c > 0` and $`\delta` beyond a threshold, $`\log |h|^2` is at most $`K \exp (-(c \delta))` in
+  absolute value at every point ({forward}`TauCeti.Vortex.exists_abs_log_norm_sq_le_mul_exp`), and
+  so is its Laplacian, for every $`c \ge 0` and every $`\delta`
+  ({forward}`TauCeti.Vortex.exists_abs_laplacian_log_norm_sq_le_mul_exp`);
+* for $`c > 0`, $`\delta` beyond a threshold and a $`C^4` factor $`h`, the derivative of
+  $`\log |h|^2` is at most $`K \exp (-(c \delta))` at every point
+  ({forward}`TauCeti.Vortex.exists_norm_fderiv_log_norm_sq_le_mul_exp`), and hence so is the
+  distance of the whole fields, connections included
+  ({forward}`TauCeti.Vortex.exists_norm_gaugeTransform_sub_mulField_le_mul_exp`).
 
-The pointwise bound on the connection difference `i ⋆d log |h|` comes from the scalar equation
-`4 Δ log |h|² = (|h|² - 1) s₁ s₂ + (1 - s₁) (1 - s₂)` of the ratio, with `s = |α|²`
-(`TauCeti.Vortex.laplacian_log_norm_sq_eq_of_sectionValue_eq_mul`). Both `log |h|²`, which is at
-most `2 (1 - |h|²)` in absolute value since `1 - K exp (-(c δ)) ≤ |h|² ≤ 1`, and its Laplacian, by
-the pointwise overlap bound `(1 - s₁) (1 - s₂) ≤ K exp (-(c δ))`, are at most a constant times
-`exp (-(c δ))` at every point, so the interior gradient estimate for Poisson's equation in the plane
-(`TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`) bounds the derivative by the same rate.
+The pointwise bound on the connection difference $`i \star d \log |h|` comes from the scalar
+equation $`4 \Delta \log |h|^2 = (|h|^2 - 1) s_1 s_2 + (1 - s_1) (1 - s_2)` of the ratio, with
+$`s = |\alpha|^2` ({name}`TauCeti.Vortex.laplacian_log_norm_sq_eq_of_sectionValue_eq_mul`). Both
+$`\log |h|^2`, which is at most $`2 (1 - |h|^2)` in absolute value since
+$`1 - K \exp(-(c \delta)) \le |h|^2 \le 1`, and its Laplacian, by the pointwise overlap bound
+$`(1 - s_1) (1 - s_2) \le K \exp (-(c \delta))`, are at most a constant times $`\exp (-(c \delta))`
+at every point, so the interior gradient estimate for Poisson's equation in the plane
+({name}`TauCeti.norm_fderiv_le_of_abs_le_of_abs_laplacian_le`) bounds the derivative by the same
+rate.
 
-**Second derivatives.** If moreover `|∇ |α_{y₁}|²| ≤ B` and `|∇ |α_{y₂}|²| ≤ B` everywhere, then
-for `δ` beyond a threshold and a `C⁵` factor `h` the second derivative of `log |h|²` is at most
-`K exp (-(c δ))` at every point, with `K` depending only on `m₁`, `m₂`, `c` and `B`
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp`). Since the connection
-difference is `a - a' = i ⋆d log |h|`
-(`TauCeti.Vortex.connectionDifferenceCLM_gaugeTransform_mulField_eq`), its derivative of each order
-`n` is at most the derivative of order `n + 1` of `log |h|²`
-(`TauCeti.Vortex.norm_iteratedFDeriv_connectionDifferenceCLM_gaugeTransform_mulField_le`), so its
-first derivative obeys the same bound
-(`TauCeti.Vortex.exists_norm_fderiv_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp`),
-so the connections are exponentially close in the separation in `C¹`. Differentiating the scalar
+*Second derivatives.* If moreover $`\bigl|\nabla |\alpha_{y_1}|^2\bigr| \le B` and
+$`\bigl|\nabla |\alpha_{y_2}|^2\bigr| \le B` everywhere, then for $`\delta` beyond a threshold and a
+$`C^5` factor $`h` the second derivative of $`\log |h|^2` is at most $`K \exp (-(c \delta))` at
+every point, with $`K` depending only on $`m_1`, $`m_2`, $`c` and $`B`
+({forward}`TauCeti.Vortex.exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp`). Since the
+connection difference is $`a - a' = i \star d \log |h|`
+({forward}`TauCeti.Vortex.connectionDifferenceCLM_gaugeTransform_mulField_eq`), its derivative of
+each order $`n` is at most the derivative of order $`n + 1` of $`\log |h|^2`
+({forward}`TauCeti.Vortex.norm_iteratedFDeriv_connectionDifferenceCLM_gaugeTransform_mulField_le`),
+so its first derivative obeys the same bound
+({forward}`TauCeti.Vortex.exists_norm_fderiv_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp`),
+so the connections are exponentially close in the separation in $`C^1`. Differentiating the scalar
 equation gives
 
-`4 D(Δ log |h|²) = D|h|² s₁ s₂ + (|h|² - 1) D(s₁ s₂) - (1 - s₂) D s₁ - (1 - s₁) D s₂`.
+$`4 D(\Delta \log |h|^2) = D|h|^2 s_1 s_2 + (|h|^2 - 1) D(s_1 s_2) - (1 - s_2) D s_1 - (1 - s_1) D s_2`.
 
-The first two terms are small by the first-order bound and the bound `B`. In the last two, `D s₁`
-decays exponentially away from the zeros of `D₁` while `1 - s₂` decays away from those of `D₂`, and
-the two zero sets are at distance at least `δ`. Such overlaps of derivatives of every order of the
-two defects `1 - s₁` and `1 - s₂`, given global bounds on those derivatives, are at most a constant
-times `exp (-(c δ))`
-(`exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_mul_norm_iteratedFDeriv_le_mul_exp`).
+The first two terms are small by the first-order bound and the bound $`B`. In the last two, $`D s_1`
+decays exponentially away from the zeros of $`D_1` while $`1 - s_2` decays away from those of
+$`D_2`, and the two zero sets are at distance at least $`\delta`. Such overlaps of derivatives of
+every order of the two defects $`1 - s_1` and $`1 - s_2`, given global bounds on those derivatives,
+are at most a constant times $`\exp (-(c \delta))`
+({forward (full := TauCeti.Vortex.exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_mul_norm_iteratedFDeriv_le_mul_exp)}`exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_mul_norm_iteratedFDeriv_le_mul_exp`).
 The interior estimate for the derivatives of a solution of Poisson's equation
-(`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) then bounds
-`D² log |h|²`.
+({name}`TauCeti.norm_iteratedFDeriv_succ_le_of_norm_iteratedFDeriv_laplacian_le`) then bounds
+$`D^2 \log |h|^2`.
 
-**First derivatives of the section.** The section difference is `(|h| - 1) α_{y₁} α_{y₂}`, with
-derivative `D|h| α_{y₁} α_{y₂} + (|h| - 1) D (α_{y₁} α_{y₂})`. Since `|h| ≤ 1`, `‖D|h|‖` is at
-most `‖D log |h|‖ = ‖D log |h|²‖ / 2`, and `||h| - 1| ≤ 1 - |h|²`. So if the cluster sections have
-derivatives `|D α_{y₁}|, |D α_{y₂}| ≤ B` in the gauge in which they are given, the derivative of
-the section difference is at most `K exp (-(c δ))`
-(`TauCeti.Vortex.exists_norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`). These
-bounds give `|∇ |α_{y_i}|²| ≤ 2 B`, which is the hypothesis of the connection estimate, so the
-derivative of the whole field difference `u · x - mulField y₁ y₂` obeys the same bound
-(`TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_sub_mulField_le_mul_exp`): the split vortex in
-the unitary gauge of its clusters is exponentially close in the separation to the product field in
-`C¹`. The second derivatives of the section and connection differences are compared in
-`TauCeti.Analysis.PDE.Vortex.Cluster.SecondDerivative`.
+*First derivatives of the section.* The section difference is
+$`(|h| - 1) \alpha_{y_1} \alpha_{y_2}`, with derivative
+$`D|h| \alpha_{y_1} \alpha_{y_2} + (|h| - 1) D (\alpha_{y_1} \alpha_{y_2})`. Since $`|h| \le 1`,
+$`\|D|h|\|` is at most $`\|D \log |h|\| = \|D \log |h|^2\| / 2`, and
+$`\bigl||h| - 1\bigr| \le 1 - |h|^2`. So if the cluster sections have derivatives
+$`|D \alpha_{y_1}|, |D \alpha_{y_2}| \le B` in the gauge in which they are given, the derivative of
+the section difference is at most $`K \exp (-(c \delta))`
+({forward}`TauCeti.Vortex.exists_norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`).
+These bounds give $`\bigl|\nabla |\alpha_{y_i}|^2\bigr| \le 2 B`, which is the hypothesis of the
+connection estimate, so the derivative of the whole field difference
+$`u \cdot x - \operatorname{mulField}(y_1, y_2)` obeys the same bound
+({forward}`TauCeti.Vortex.exists_norm_fderiv_gaugeTransform_sub_mulField_le_mul_exp`): the split
+vortex in the unitary gauge of its clusters is exponentially close in the separation to the product
+field in $`C^1`. The second derivatives of the section and connection differences are compared in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Cluster.SecondDerivative`.
 
-The derivatives of every order of `log |h|²`, of the connection and section differences and of
+The derivatives of every order of $`\log |h|^2`, of the connection and section differences and of
 the whole field difference obey bounds of the same form, given bounds on the derivatives of the
-cluster sections; they are proved in `TauCeti.Analysis.PDE.Vortex.Cluster.HigherDerivative`.
+cluster sections; they are proved in
+{module -checked}`TauCeti.Analysis.PDE.Vortex.Cluster.HigherDerivative`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -146,9 +160,10 @@ variable {x y y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)}
 
 /-! ### The unitary gauge -/
 
-/-- **The ratio of a vortex to its clusters tends to one.** If the sections of `x`, `y₁`, `y₂`
-carry the end framings of degrees `m₁ + m₂`, `m₁` and `m₂`, that is, `α (z / |z|)^(-m) → 1` at
-infinity, and `α_x = h α_{y₁} α_{y₂}`, then `h → 1` at infinity. -/
+/-- *The ratio of a vortex to its clusters tends to one.* If the sections of {lean}`x`, {lean}`y₁`,
+{lean}`y₂` carry the end framings of degrees $`m_1 + m_2`, {lean}`m₁` and {lean}`m₂`, that is,
+$`\alpha (z / |z|)^{-m} \to 1` at infinity, and $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}`, then
+$`h \to 1` at infinity. -/
 theorem tendsto_of_sectionValue_eq_mul_mul {m₁ m₂ : ℕ} {h : ℂ → ℂ}
     (hxframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ (m₁ + m₂))⁻¹)
       (cocompact ℂ) (𝓝 1))
@@ -165,22 +180,23 @@ theorem tendsto_of_sectionValue_eq_mul_mul {m₁ m₂ : ℕ} {h : ℂ → ℂ}
   rw [Pi.div_apply, div_eq_iff hz, hα z, pow_add, mul_inv]
   ring
 
-/-- **The section in the unitary gauge.** If `α_x = h α_{y₁} α_{y₂}` and the gauge `u` satisfies
-`u h = |h|`, then the section of `u · x` is `|h|` times the section `α_{y₁} α_{y₂}` of the product
-field. -/
+/-- *The section in the unitary gauge.* If $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` and the gauge
+{lean}`u` satisfies $`u h = |h|`, then the section of $`u \cdot x` is $`|h|` times the section
+$`\alpha_{y_1} \alpha_{y_2}` of the product field. -/
 theorem sectionValue_gaugeTransform_eq_norm_mul_sectionValue_mulField {h : ℂ → ℂ}
     {u : ℂ → Circle} (hα : ∀ z, sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z))
     (hu : ∀ z, (u z : ℂ) * h z = ‖h z‖) (z : ℂ) :
     sectionValue (gaugeTransform u x) z = ‖h z‖ * sectionValue (mulField y₁ y₂) z := by
   rw [sectionValue_gaugeTransform, hα, sectionValue_mulField, ← mul_assoc, hu]
 
-/-- **The connection in the unitary gauge.** Let `x`, `y₁`, `y₂` be `C¹` fields satisfying the
-holomorphicity rows `∂bar_a α = 0`, the zeros of `y₁` and `y₂` given by divisors `D₁` and `D₂`,
-let `α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C²` factor `h`, and let `u h = |h|`. Then
-the connection difference of `u · x` and the product field `mulField y₁ y₂` is determined by
-`|h|`:
+/-- *The connection in the unitary gauge.* Let {lean}`x`, {lean}`y₁`, {lean}`y₂` be $`C^1` fields
+satisfying the holomorphicity rows $`\bar\partial_a \alpha = 0`, the zeros of {lean}`y₁` and
+{lean}`y₂` given by divisors {lean}`D₁` and {lean}`D₂`, let
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing $`C^2` factor {lean}`h`, and let
+$`u h = |h|`. Then the connection difference of $`u \cdot x` and the product field
+{lean}`mulField y₁ y₂` is determined by $`|h|`:
 
-`|h| ((b₁ - b₁') ds + (b₂ - b₂') dt) = ∂₁|h| dt - ∂₂|h| ds`
+$`|h| ((b_1 - b_1') \, ds + (b_2 - b_2') \, dt) = \partial_1 |h| \, dt - \partial_2 |h| \, ds`
 
 at every point, zeros of the sections included. -/
 theorem norm_smul_connectionDifferenceCLM_gaugeTransform_mulField_eq {D₁ D₂ : Multiset ℂ}
@@ -221,11 +237,11 @@ theorem norm_smul_connectionDifferenceCLM_gaugeTransform_mulField_eq {D₁ D₂ 
   · exact equation_mulField_apply_one_eq_zero_and_apply_two_eq_zero
       (hcomp hy₁ 2 w) (hcomp hy₁ 3 w) (hcomp hy₂ 2 w) (hcomp hy₂ 3 w) (hy₁hol w) (hy₂hol w)
 
-/-- **The connection in the unitary gauge, through `log |h|²`.** In the setting of
-`norm_smul_connectionDifferenceCLM_gaugeTransform_mulField_eq`, the connection difference of
-`u · x` and the product field `mulField y₁ y₂` is `a - a' = i ⋆d log |h|`, that is
+/-- *The connection in the unitary gauge, through $`\log |h|^2`.* In the setting of
+{name}`norm_smul_connectionDifferenceCLM_gaugeTransform_mulField_eq`, the connection difference of
+$`u \cdot x` and the product field {lean}`mulField y₁ y₂` is $`a - a' = i \star d \log |h|`, that is
 
-`(b₁ - b₁') ds + (b₂ - b₂') dt = (∂₁ log |h|² dt - ∂₂ log |h|² ds) / 2`
+$`(b_1 - b_1') \, ds + (b_2 - b_2') \, dt = (\partial_1 \log |h|^2 \, dt - \partial_2 \log |h|^2 \, ds) / 2`
 
 at every point. -/
 theorem connectionDifferenceCLM_gaugeTransform_mulField_eq {D₁ D₂ : Multiset ℂ}
@@ -254,12 +270,12 @@ theorem connectionDifferenceCLM_gaugeTransform_mulField_eq {D₁ D₂ : Multiset
     pow_one, nsmul_eq_mul, Nat.cast_ofNat]
   field_simp
 
-/-- **The unitary gauge of a split vortex.** Let `x`, `y₁`, `y₂` be smooth plane fields satisfying
-the holomorphicity rows `∂bar_a α = 0`, with the end framings of degrees `m₁ + m₂`, `m₁` and `m₂`
-and zero divisors `D₁ + D₂`, `D₁` and `D₂`. Then
-`α_x = h α_{y₁} α_{y₂}` for a smooth nowhere-vanishing `h`, and the gauge
-`exp (-i arg h) = |h| / h`, with `exp (-i arg h) h = |h|` (`Circle.exp_neg_arg_mul_self`), is a
-smooth framed gauge. -/
+/-- *The unitary gauge of a split vortex.* Let {lean}`x`, {lean}`y₁`, {lean}`y₂` be smooth plane
+fields satisfying the holomorphicity rows $`\bar\partial_a \alpha = 0`, with the end framings of
+degrees $`m_1 + m_2`, {lean}`m₁` and {lean}`m₂` and zero divisors $`D_1 + D_2`, {lean}`D₁` and
+{lean}`D₂`. Then $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a smooth nowhere-vanishing $`h`, and
+the gauge $`\exp(-i \arg h) = |h| / h`, with $`\exp(-i \arg h) h = |h|`
+({name}`Circle.exp_neg_arg_mul_self`), is a smooth framed gauge. -/
 theorem exists_sectionValue_eq_mul_mul_and_exp_neg_arg_mem_framedGaugeGroup {m₁ m₂ : ℕ}
     {D₁ D₂ : Multiset ℂ} (hx : ContDiff ℝ ∞ x) (hy₁ : ContDiff ℝ ∞ y₁) (hy₂ : ContDiff ℝ ∞ y₂)
     (hxhol : ∀ z, equation x z 1 = 0 ∧ equation x z 2 = 0)
@@ -290,8 +306,9 @@ theorem exists_sectionValue_eq_mul_mul_and_exp_neg_arg_mem_framedGaugeGroup {m�
 
 /-! ### Uniform estimates for separated clusters -/
 
-/-- At a point where `α_{y₁} α_{y₂} ≠ 0`, a relative lower bound
-`(1 - ε) |α_{y₁}|² |α_{y₂}|² ≤ |α_x|²` for `α_x = h α_{y₁} α_{y₂}` gives `1 - ε ≤ |h|²`. -/
+/-- At a point where $`\alpha_{y_1} \alpha_{y_2} \ne 0`, a relative lower bound
+$`(1 - \varepsilon) |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \le |\alpha_x|^2` for
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` gives $`1 - \varepsilon \le |h|^2`. -/
 private theorem one_sub_le_sq_norm_of_sectionValue_eq_mul_of_ne_zero {h : ℂ → ℂ} {ε : ℝ} {z : ℂ}
     (hα : sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z))
     (hlow : (1 - ε) * (‖sectionValue y₁ z‖ ^ 2 * ‖sectionValue y₂ z‖ ^ 2) ≤
@@ -303,16 +320,17 @@ private theorem one_sub_le_sq_norm_of_sectionValue_eq_mul_of_ne_zero {h : ℂ �
   rw [← mul_pow, ← norm_mul]
   exact pow_pos (norm_pos_iff.2 hz) 2
 
-/-- **Uniform comparison of the sections in the unitary gauge.** For all degrees `m₁` and `m₂` and
-every rate `0 ≤ c < 1 / 2` there is a constant `K` with the following property. Let `y₁` and `y₂`
-be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero divisors `D₁`
-and `D₂`, let `x` be a `C²` vortex with `|α| → 1` at infinity and zero divisor `D₁ + D₂`, let
-`α_x = h α_{y₁} α_{y₂}`, and let `u h = |h|`. If every zero of `D₁` is at distance at least `δ`
-from every zero of `D₂`, then at every point
+/-- *Uniform comparison of the sections in the unitary gauge.* For all degrees {lean}`m₁` and
+{lean}`m₂` and every rate $`0 \le c < 1 / 2` there is a constant $`K` with the following property.
+Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and degree-{lean}`m₂` end
+framings and zero divisors $`D_1` and $`D_2`, let $`x` be a $`C^2` vortex with $`|\alpha| \to 1` at
+infinity and zero divisor $`D_1 + D_2`, let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}`, and let
+$`u h = |h|`. If every zero of $`D_1` is at distance at least $`\delta` from every zero of $`D_2`,
+then at every point
 
-`|α_{u · x} - α_{y₁} α_{y₂}| ≤ K exp (-(c δ))`.
+$`|\alpha_{u \cdot x} - \alpha_{y_1} \alpha_{y_2}| \le K \exp (-(c \delta))`.
 
-The constant depends only on `m₁`, `m₂` and `c`. -/
+The constant depends only on {lean}`m₁`, {lean}`m₂` and {lean}`c`. -/
 theorem exists_norm_sectionValue_gaugeTransform_sub_sectionValue_mulField_le_mul_exp
     (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ)
@@ -367,8 +385,9 @@ theorem exists_norm_sectionValue_gaugeTransform_sub_sectionValue_mulField_le_mul
         mul_le_mul_of_nonneg_left hprod (sub_nonneg.2 hh₁)
     _ ≤ max K 0 * ε := by nlinarith [norm_nonneg (h z)]
 
-/-- The section components of `u · x - mulField y₁ y₂`: since the section of `u · x` is `|h|`
-times that of the product field, `4 (Δp² + Δq²) = (|h| - 1)² |α_{y₁}|² |α_{y₂}|²`. -/
+/-- The section components of $`u \cdot x - \operatorname{mulField}(y_1, y_2)`: since the section of
+$`u \cdot x` is $`|h|` times that of the product field,
+$`4 (\Delta p^2 + \Delta q^2) = (|h| - 1)^2 |\alpha_{y_1}|^2 |\alpha_{y_2}|^2`. -/
 private theorem sq_add_sq_gaugeTransform_sub_mulField_eq {h : ℂ → ℂ} {u : ℂ → Circle}
     (hα : ∀ z, sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z))
     (hu : ∀ z, (u z : ℂ) * h z = ‖h z‖) (w : ℂ) :
@@ -385,8 +404,9 @@ private theorem sq_add_sq_gaugeTransform_sub_mulField_eq {h : ℂ → ℂ} {u : 
   simpa only [← sectionValue_sub, sq_norm_sectionValue, norm_mul, mul_pow, Complex.norm_real,
     Real.norm_eq_abs, sq_abs, Pi.sub_apply, PiLp.sub_apply] using hsec
 
-/-- The pointwise bound behind the `L²` comparison: where `|h|² ≥ 1 / 2`, the squared distance of
-`u · x` from the product field is at most `4 ‖∇ |h|²‖² / |h|² + (1 - |h|²)² |α_{y₁}|² |α_{y₂}|²`. -/
+/-- The pointwise bound behind the $`L^2` comparison: where $`|h|^2 \ge 1 / 2`, the squared distance
+of $`u \cdot x` from the product field is at most
+$`4 \|\nabla |h|^2\|^2 / |h|^2 + (1 - |h|^2)^2 |\alpha_{y_1}|^2 |\alpha_{y_2}|^2`. -/
 private theorem norm_sq_gaugeTransform_sub_mulField_le {D₁ D₂ : Multiset ℂ} {h : ℂ → ℂ}
     {u : ℂ → Circle} (hx : ContDiff ℝ 1 x) (hy₁ : ContDiff ℝ 1 y₁) (hy₂ : ContDiff ℝ 1 y₂)
     (hxhol : ∀ z, equation x z 1 = 0 ∧ equation x z 2 = 0)
@@ -442,8 +462,9 @@ private theorem norm_sq_gaugeTransform_sub_mulField_le {D₁ D₂ : Multiset ℂ
     nlinarith [mul_nonneg (mul_nonneg (sq_nonneg (r - 1)) hS₀) hfour]
   linarith [sq_nonneg a, sq_nonneg b, hsec']
 
-/-- A relative lower bound `(1 - ε) |α_{y₁}|² |α_{y₂}|² ≤ |α_x|²` for `α_x = h α_{y₁} α_{y₂}` gives
-`1 - ε ≤ |h|²` where `α_{y₁} α_{y₂} ≠ 0`, hence everywhere when those points are dense. -/
+/-- A relative lower bound $`(1 - \varepsilon) |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \le |\alpha_x|^2`
+for $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` gives $`1 - \varepsilon \le |h|^2` where
+$`\alpha_{y_1} \alpha_{y_2} \ne 0`, hence everywhere when those points are dense. -/
 private theorem one_sub_le_sq_norm_of_sectionValue_eq_mul {h : ℂ → ℂ} {ε : ℝ}
     (hS : Dense {z | sectionValue y₁ z * sectionValue y₂ z ≠ 0}) (hh : Continuous h)
     (hα : ∀ z, sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z))
@@ -454,8 +475,8 @@ private theorem one_sub_le_sq_norm_of_sectionValue_eq_mul {h : ℂ → ℂ} {ε 
     (fun w hw ↦ one_sub_le_sq_norm_of_sectionValue_eq_mul_of_ne_zero (hα w) (hlow w) hw)
     continuousOn_const (hh.norm.pow 2).continuousOn (hS.closure_eq ▸ Set.mem_univ z)
 
-/-- The divisor `D₁ + D₂` of `x` from `α_x = h α_{y₁} α_{y₂}` with `h` continuous and nowhere
-zero, in the form taken by the uniform estimates. -/
+/-- The divisor $`D_1 + D_2` of {lean}`x` from $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` with
+{lean}`h` continuous and nowhere zero, in the form taken by the uniform estimates. -/
 private theorem isZeroMultiplicity_sectionValue_count_add {D₁ D₂ : Multiset ℂ} {h : ℂ → ℂ}
     (hh : Continuous h) (hh₀ : ∀ z, h z ≠ 0)
     (hα : ∀ z, sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z))
@@ -466,9 +487,10 @@ private theorem isZeroMultiplicity_sectionValue_count_add {D₁ D₂ : Multiset 
     funext fun z ↦ Multiset.count_add z D₁ D₂]
   exact isZeroMultiplicity_sectionValue_of_eq_mul_mul hh hh₀ hα hD₁ hD₂
 
-/-- `1 - A exp (-(c δ)) ≤ |h|² ≤ 1` for the ratio `h` of a vortex to its clusters at distance at
-least `δ`, with `A ≥ 0`, uniformly over all divisors of given degrees: the relative comparison of
-the sections, transported from the dense set where the clusters do not vanish. -/
+/-- $`1 - A \exp(-(c \delta)) \le |h|^2 \le 1` for the ratio $`h` of a vortex to its clusters at
+distance at least $`\delta`, with $`A \ge 0`, uniformly over all divisors of given degrees: the
+relative comparison of the sections, transported from the dense set where the clusters do not
+vanish. -/
 private theorem exists_one_sub_mul_exp_le_sq_norm (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ A, 0 ≤ A ∧ ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
@@ -496,9 +518,9 @@ private theorem exists_one_sub_mul_exp_le_sq_norm (m₁ m₂ : ℕ) {c : ℝ} (h
       (tendsto_normSq_of_tendsto_sectionValue_mul_inv_pow hframe₂) hh hh₀ hα
       (dense_setOf_sectionValue_mul_ne_zero hD₁ hD₂) z)
 
-/-- Beyond a threshold separation `δ₀`, the ratio `h` of a split vortex to its clusters satisfies
-`1 - K exp (-(c δ)) ≤ |h|² ≤ 1` everywhere, with `K exp (-(c δ)) ≤ 1 / 2`, uniformly over all
-divisors of given degrees. -/
+/-- Beyond a threshold separation $`\delta_0`, the ratio $`h` of a split vortex to its clusters
+satisfies $`1 - K \exp(-(c \delta)) \le |h|^2 \le 1` everywhere, with
+$`K \exp (-(c \delta)) \le 1 / 2`, uniformly over all divisors of given degrees. -/
 private theorem exists_mul_exp_le_half_and_one_sub_mul_exp_le_sq_norm_le_one (m₁ m₂ : ℕ) {c : ℝ}
     (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, 0 ≤ K ∧ ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
@@ -523,17 +545,19 @@ private theorem exists_mul_exp_le_half_and_one_sub_mul_exp_le_sq_norm_le_one (m�
     hD₂ hh hh₀ hα δ hδ₀δ hδ ↦ ⟨hδ₀ δ hδ₀δ, hA x y₁ y₂ D₁ D₂ h hx hy₁ hy₂ hxsol hy₁sol hy₂sol hxlim
       hframe₁ hframe₂ hD₁ hD₂ hh hh₀ hα δ hδ⟩⟩
 
-/-- **Uniform `L²` comparison of the fields in the unitary gauge.** For all degrees `m₁` and `m₂`
-and every rate `0 < c < 1 / 2` there are constants `K` and `δ₀` with the following property. Let
-`y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, let `x` be a `C²` vortex with `|α| → 1` at infinity, let
-`α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C²` factor `h`, and let `u h = |h|`.
-If every zero of `D₁` is at distance at least `δ ≥ δ₀` from every zero of `D₂`, then
-`|u · x - mulField y₁ y₂|²` is integrable and
+/-- *Uniform $`L^2` comparison of the fields in the unitary gauge.* For all degrees {lean}`m₁` and
+{lean}`m₂` and every rate $`0 < c < 1 / 2` there are constants $`K` and $`\delta_0` with the
+following property. Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, let $`x` be a $`C^2` vortex with
+$`|\alpha| \to 1` at infinity, let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing
+$`C^2` factor $`h`, and let $`u h = |h|`. If every zero of $`D_1` is at distance at least
+$`\delta \ge \delta_0` from every zero of $`D_2`, then
+$`|u \cdot x - \operatorname{mulField}(y_1, y_2)|^2` is integrable and
 
-`∫ |u · x - mulField y₁ y₂|² ≤ K exp (-(c δ))`,
+$`\int |u \cdot x - \operatorname{mulField}(y_1, y_2)|^2 \le K \exp(-(c \delta))`,
 
-connection and section components together. The constants depend only on `m₁`, `m₂` and `c`. -/
+connection and section components together. The constants depend only on {lean}`m₁`, {lean}`m₂` and
+{lean}`c`. -/
 theorem exists_integrable_and_integral_norm_gaugeTransform_sub_mulField_sq_le_mul_exp
     (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ)
@@ -591,9 +615,9 @@ theorem exists_integrable_and_integral_norm_gaugeTransform_sub_mulField_sq_le_mu
         hK₂ x y₁ y₂ D₁ D₂ h hx hy₁ hy₂ hxsol hy₁sol hy₂sol hxlim hframe₁ hframe₂ hD₁ hD₂ hh hh₀ hα
           δ hδ
 
-/-- By the scalar equation of the ratio, the Laplacian of `log |h|²` is at most
-`((1 - |h|²) + (1 - s₁) (1 - s₂)) / 4` in absolute value at a point where `|h| ≤ 1`, with
-`s = |α|²`. -/
+/-- By the scalar equation of the ratio, the Laplacian of $`\log |h|^2` is at most
+$`((1 - |h|^2) + (1 - s_1) (1 - s_2)) / 4` in absolute value at a point where $`|h| \le 1`, with
+$`s = |\alpha|^2`. -/
 private theorem abs_laplacian_log_norm_sq_le {h : ℂ → ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
     (hxsol : ∀ z, equation x z = 0) (hy₁sol : ∀ z, equation y₁ z = 0)
@@ -622,16 +646,17 @@ private theorem abs_laplacian_log_norm_sq_le {h : ℂ → ℂ}
   rw [abs_le]
   constructor <;> nlinarith
 
-/-- **Uniform pointwise bound for the logarithm of the ratio.** For all degrees `m₁` and `m₂` and
-every rate `0 < c < 1 / 2` there are constants `K` and `δ₀` with the following property. Let `y₁`
-and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, let `x` be a `C²` vortex with `|α| → 1` at infinity, and let
-`α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C²` factor `h`. If every zero of `D₁` is at
-distance at least `δ ≥ δ₀` from every zero of `D₂`, then at every point
+/-- *Uniform pointwise bound for the logarithm of the ratio.* For all degrees {lean}`m₁` and
+{lean}`m₂` and every rate $`0 < c < 1 / 2` there are constants $`K` and $`\delta_0` with the
+following property. Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, let $`x` be a $`C^2` vortex with
+$`|\alpha| \to 1` at infinity, and let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a
+nowhere-vanishing $`C^2` factor $`h`. If every zero of $`D_1` is at distance at least
+$`\delta \ge \delta_0` from every zero of $`D_2`, then at every point
 
-`|log |h|²| ≤ K exp (-(c δ))`.
+$`\bigl|\log |h|^2\bigr| \le K \exp(-(c \delta))`.
 
-The constants depend only on `m₁`, `m₂` and `c`. -/
+The constants depend only on {lean}`m₁`, {lean}`m₂` and {lean}`c`. -/
 theorem exists_abs_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
       ContDiff ℝ 2 x → ContDiff ℝ ∞ y₁ → ContDiff ℝ ∞ y₂ → (∀ z, equation x z = 0) →
@@ -655,16 +680,17 @@ theorem exists_abs_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0
   have := Real.abs_log_le_two_mul_one_sub (by linarith [(hlow z).1]) (hlow z).2
   linarith [(hlow z).1]
 
-/-- **Uniform pointwise bound for the Laplacian of the logarithm of the ratio.** For all degrees
-`m₁` and `m₂` and every rate `0 ≤ c < 1 / 2` there is a constant `K` with the following property.
-With `x`, `y₁`, `y₂`, `D₁`, `D₂` and `h` as in
-`TauCeti.Vortex.exists_abs_log_norm_sq_le_mul_exp`, if every zero of `D₁` is at distance at least
-`δ` from every zero of `D₂`, then at every point
+/-- *Uniform pointwise bound for the Laplacian of the logarithm of the ratio.* For all degrees
+{lean}`m₁` and {lean}`m₂` and every rate $`0 \le c < 1 / 2` there is a constant $`K` with the
+following property. With $`x`, $`y_1`, $`y_2`, $`D_1`, $`D_2` and $`h` as in
+{name}`TauCeti.Vortex.exists_abs_log_norm_sq_le_mul_exp`, if every zero of $`D_1` is at distance at
+least $`\delta` from every zero of $`D_2`, then at every point
 
-`|Δ log |h|²| ≤ K exp (-(c δ))`.
+$`\bigl|\Delta \log |h|^2\bigr| \le K \exp(-(c \delta))`.
 
-Here `4 Δ log |h|² = (|h|² - 1) s₁ s₂ + (1 - s₁) (1 - s₂)` with `sᵢ = |α_{yᵢ}|²`, and both terms
-are small at every point. The constant depends only on `m₁`, `m₂` and `c`. -/
+Here $`4 \Delta \log |h|^2 = (|h|^2 - 1) s_1 s_2 + (1 - s_1) (1 - s_2)` with
+$`s_i = |\alpha_{y_i}|^2`, and both terms are small at every point. The constant depends only on
+{lean}`m₁`, {lean}`m₂` and {lean}`c`. -/
 theorem exists_abs_laplacian_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ K, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
@@ -693,19 +719,21 @@ theorem exists_abs_laplacian_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} 
   linarith [hKg y₁ y₂ D₁ D₂ hy₁ hy₂ hy₁sol hy₂sol hframe₁ hframe₂ hD₁ hD₂ δ hδ z,
     mul_le_mul_of_nonneg_right (le_max_left Kg 0) (Real.exp_pos (-(c * δ))).le]
 
-/-- **Uniform pointwise bound on the derivative of the ratio.** For all degrees `m₁` and `m₂` and
-every rate `0 < c < 1 / 2` there are constants `K` and `δ₀` with the following property. Let `y₁`
-and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, let `x` be a `C²` vortex with `|α| → 1` at infinity, and let
-`α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C⁴` factor `h`. If every zero of `D₁` is at
-distance at least `δ ≥ δ₀` from every zero of `D₂`, then at every point
+/-- *Uniform pointwise bound on the derivative of the ratio.* For all degrees {lean}`m₁` and
+{lean}`m₂` and every rate $`0 < c < 1 / 2` there are constants $`K` and $`\delta_0` with the
+following property. Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, let $`x` be a $`C^2` vortex with
+$`|\alpha| \to 1` at infinity, and let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a
+nowhere-vanishing $`C^4` factor $`h`. If every zero of $`D_1` is at distance at least
+$`\delta \ge \delta_0` from every zero of $`D_2`, then at every point
 
-`‖D (log |h|²)‖ ≤ K exp (-(c δ))`.
+$`\|D (\log |h|^2)\| \le K \exp(-(c \delta))`.
 
-In the unitary gauge `u h = |h|` the connection difference of `u · x` and the product field
-`mulField y₁ y₂` is `i ⋆d log |h|`
-(`TauCeti.Vortex.norm_smul_connectionDifferenceCLM_gaugeTransform_mulField_eq`), so this is a
-pointwise bound on that difference. The constants depend only on `m₁`, `m₂` and `c`. -/
+In the unitary gauge $`u h = |h|` the connection difference of $`u \cdot x` and the product field
+{forward_lean}`mulField y₁ y₂` is $`i \star d \log |h|`
+({name}`TauCeti.Vortex.norm_smul_connectionDifferenceCLM_gaugeTransform_mulField_eq`), so this is a
+pointwise bound on that difference. The constants depend only on {lean}`m₁`, {lean}`m₂` and
+{lean}`c`. -/
 theorem exists_norm_fderiv_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 < c)
     (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
@@ -735,16 +763,18 @@ theorem exists_norm_fderiv_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (h
             hD₁ hD₂ hh' hh₀ hα δ hδ y)
     _ = (8 * K₀ + 340 * K₂) * Real.exp (-(c * δ)) := by ring
 
-/-- **Uniform pointwise comparison of the fields in the unitary gauge.** For all degrees `m₁` and
-`m₂` and every rate `0 < c < 1 / 2` there are constants `K` and `δ₀` with the following property.
-Let `y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and
-zero divisors `D₁` and `D₂`, let `x` be a `C²` vortex with `|α| → 1` at infinity, let
-`α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C⁴` factor `h`, and let `u h = |h|`.
-If every zero of `D₁` is at distance at least `δ ≥ δ₀` from every zero of `D₂`, then at every point
+/-- *Uniform pointwise comparison of the fields in the unitary gauge.* For all degrees {lean}`m₁`
+and {lean}`m₂` and every rate $`0 < c < 1 / 2` there are constants $`K` and $`\delta_0` with the
+following property. Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, let $`x` be a $`C^2` vortex with
+$`|\alpha| \to 1` at infinity, let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing
+$`C^4` factor $`h`, and let $`u h = |h|`. If every zero of $`D_1` is at distance at least
+$`\delta \ge \delta_0` from every zero of $`D_2`, then at every point
 
-`|u · x - mulField y₁ y₂| ≤ K exp (-(c δ))`,
+$`|u \cdot x - \operatorname{mulField}(y_1, y_2)| \le K \exp(-(c \delta))`,
 
-connection and section components together. The constants depend only on `m₁`, `m₂` and `c`. -/
+connection and section components together. The constants depend only on {lean}`m₁`, {lean}`m₂` and
+{lean}`c`. -/
 theorem exists_norm_gaugeTransform_sub_mulField_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 < c)
     (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ)
@@ -809,11 +839,11 @@ theorem exists_norm_gaugeTransform_sub_mulField_le_mul_exp (m₁ m₂ : ℕ) {c 
 
 /-! ### Second derivatives -/
 
-/-- **Decay of a derivative of the defect with a global bound.** For every degree `m`, order `i`,
-rate `0 ≤ b < 1 / 2` and bound `B` there is a constant `L` such that, for every smooth plane
-vortex `y` with the degree-`m` end framing and zero divisor `D` whose defect `1 - |α|²` has
-derivative of order `i` at most `B` everywhere, that derivative is at most `L exp (-(b ρ))` at
-every point at distance at least `ρ` from every zero. -/
+/-- *Decay of a derivative of the defect with a global bound.* For every degree {lean}`m`, order
+{lean}`i`, rate $`0 \le b < 1 / 2` and bound {lean}`B` there is a constant $`L` such that, for every
+smooth plane vortex $`y` with the degree-{lean}`m` end framing and zero divisor $`D` whose defect
+$`1 - |\alpha|^2` has derivative of order {lean}`i` at most {lean}`B` everywhere, that derivative is
+at most $`L \exp (-(b \rho))` at every point at distance at least $`\rho` from every zero. -/
 private theorem exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_le_mul_exp (m i : ℕ)
     {b : ℝ} (hb₀ : 0 ≤ b) (hb : b < 1 / 2) (B : ℝ) :
     ∃ L, ∀ (y : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ y →
@@ -843,12 +873,14 @@ private theorem exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_le_mul_e
         ring
       _ ≤ _ := mul_le_mul_of_nonneg_right (le_add_of_nonneg_left hK₀) (Real.exp_pos _).le
 
-/-- **Overlap of derivatives of the defects.** For all degrees `m₁` and `m₂`, orders `i` and `j`,
-every rate `0 ≤ c < 1 / 2` and every bound `B` there is a constant `K` with the following property.
-Let `y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and
-zero divisors `D₁` and `D₂`, whose defects `1 - s₁` and `1 - s₂`, `s = |α|²`, have derivatives of
-orders `i` and `j` at most `B` everywhere. If every zero of `D₁` is at distance at least `δ` from
-every zero of `D₂`, then `‖Dⁱ (1 - s₁)‖ ‖Dʲ (1 - s₂)‖ ≤ K exp (-(c δ))` at every point. -/
+/-- *Overlap of derivatives of the defects.* For all degrees {lean}`m₁` and {lean}`m₂`, orders
+{lean}`i` and {lean}`j`, every rate $`0 \le c < 1 / 2` and every bound {lean}`B` there is a constant
+$`K` with the following property. Let $`y_1` and $`y_2` be smooth plane vortices with the
+degree-{lean}`m₁` and degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, whose
+defects $`1 - s_1` and $`1 - s_2`, $`s = |\alpha|^2`, have derivatives of orders {lean}`i` and
+{lean}`j` at most {lean}`B` everywhere. If every zero of $`D_1` is at distance at least $`\delta`
+from every zero of $`D_2`, then $`\|D^i (1 - s_1)\| \|D^j (1 - s_2)\| \le K \exp (-(c \delta))` at
+every point. -/
 theorem exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_mul_norm_iteratedFDeriv_le_mul_exp
     (m₁ m₂ i j : ℕ)
     {c : ℝ} (B : ℝ) (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
@@ -879,12 +911,13 @@ theorem exists_norm_iteratedFDeriv_one_sub_sq_norm_sectionValue_mul_norm_iterate
     (hL₂ y₂ D₂ hy₂ hy₂sol hframe₂ hD₂ hB₂) hδ z
   rwa [hD₁.card_eq_of_tendsto_mul_inv_pow hframe₁] at h
 
-/-- **Overlap of a gradient with a defect.** For all degrees `m₁` and `m₂`, every rate
-`0 ≤ c < 1 / 2` and every bound `B` there is a constant `K` with the following property. Let `y₁`
-and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, with `|∇ |α_{y₁}|²| ≤ B` everywhere. If every zero of `D₁` is at distance
-at least `δ` from every zero of `D₂`, then `|∇ |α_{y₁}|²| (1 - |α_{y₂}|²) ≤ K exp (-(c δ))` at
-every point. -/
+/-- *Overlap of a gradient with a defect.* For all degrees {lean}`m₁` and {lean}`m₂`, every rate
+$`0 \le c < 1 / 2` and every bound {lean}`B` there is a constant $`K` with the following property.
+Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and degree-{lean}`m₂` end
+framings and zero divisors $`D_1` and $`D_2`, with $`\bigl|\nabla |\alpha_{y_1}|^2\bigr| \le B`
+everywhere. If every zero of $`D_1` is at distance at least $`\delta` from every zero of $`D_2`,
+then $`\bigl|\nabla |\alpha_{y_1}|^2\bigr| (1 - |\alpha_{y_2}|^2) \le K \exp(-(c \delta))` at every
+point. -/
 private theorem exists_norm_fderiv_mul_one_sub_sq_norm_sectionValue_le_mul_exp (m₁ m₂ : ℕ)
     {c : ℝ} (B : ℝ) (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K, ∀ (y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ),
@@ -916,10 +949,11 @@ private theorem exists_norm_fderiv_mul_one_sub_sq_norm_sectionValue_le_mul_exp (
     (fun w ↦ (h₀ w).trans_le ((sub_le_self _ (sq_nonneg _)).trans (le_max_right _ _))) δ hδ z
   rwa [h₁, h₀] at h
 
-/-- **The product rule for the right side of the scalar equation.** At a point where
-`0 ≤ s₁, s₂ ≤ 1`, the derivative of
-`(g s₁ s₂ - s₁ - s₂ + 1) / 4 = ((g - 1) s₁ s₂ + (1 - s₁) (1 - s₂)) / 4` is at most a quarter of
-`|g - 1| (‖D s₁‖ + ‖D s₂‖) + ‖D g‖ + (1 - s₁) ‖D s₂‖ + (1 - s₂) ‖D s₁‖`. -/
+/-- *The product rule for the right side of the scalar equation.* At a point where
+$`0 \le s_1, s_2 \le 1`, the derivative of
+$`(g s_1 s_2 - s_1 - s_2 + 1) / 4 = ((g - 1) s_1 s_2 + (1 - s_1) (1 - s_2)) / 4` is at most a
+quarter of $`|g - 1| (\|D s_1\| + \|D s_2\|) + \|D g\| + (1 - s_1) \|D s_2\| + (1 - s_2) \|D s_1\|`.
+-/
 private theorem norm_fderiv_mul_mul_sub_sub_add_one_div_four_le {g s₁ s₂ : ℂ → ℝ} {z : ℂ}
     (hg : DifferentiableAt ℝ g z) (hs₁ : DifferentiableAt ℝ s₁ z) (hs₂ : DifferentiableAt ℝ s₂ z)
     (hs₁₀ : 0 ≤ s₁ z) (hs₂₀ : 0 ≤ s₂ z) (hs₁₁ : s₁ z ≤ 1) (hs₂₁ : s₂ z ≤ 1) :
@@ -954,11 +988,12 @@ private theorem norm_fderiv_mul_mul_sub_sub_add_one_div_four_le {g s₁ s₂ : �
   · rw [fderiv_const_sub, fderiv_const_sub, norm_neg, norm_neg, Real.norm_of_nonneg (by linarith),
       Real.norm_of_nonneg (by linarith), mul_comm ‖fderiv ℝ s₁ z‖]
 
-/-- **The derivative of the Laplacian of the ratio.** For all degrees `m₁` and `m₂`, every rate
-`0 < c < 1 / 2` and every bound `B` there are constants `K` and `δ₀` with the following property,
-in the setting of `exists_norm_fderiv_log_norm_sq_le_mul_exp`, when moreover
-`|∇ |α_{y₁}|²| ≤ B` and `|∇ |α_{y₂}|²| ≤ B` everywhere: at every point
-`‖D (Δ log |h|²)‖ ≤ K exp (-(c δ))`. -/
+/-- *The derivative of the Laplacian of the ratio.* For all degrees {lean}`m₁` and {lean}`m₂`, every
+rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants $`K` and $`\delta_0` with the
+following property, in the setting of {name}`exists_norm_fderiv_log_norm_sq_le_mul_exp`, when
+moreover $`\bigl|\nabla |\alpha_{y_1}|^2\bigr| \le B` and
+$`\bigl|\nabla |\alpha_{y_2}|^2\bigr| \le B` everywhere: at every point
+$`\|D (\Delta \log |h|^2)\| \le K \exp(-(c \delta))`. -/
 private theorem exists_norm_fderiv_laplacian_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (B : ℝ)
     (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
@@ -1031,21 +1066,24 @@ private theorem exists_norm_fderiv_laplacian_log_norm_sq_le_mul_exp (m₁ m₂ :
         · linarith
     _ = _ := by ring
 
-/-- **Uniform pointwise bound on the second derivative of the ratio.** For all degrees `m₁` and
-`m₂`, every rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and `δ₀` with the
-following property. Let `y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and
-degree-`m₂` end framings and zero divisors `D₁` and `D₂`, with `|∇ |α_{y₁}|²| ≤ B` and
-`|∇ |α_{y₂}|²| ≤ B` everywhere, let `x` be a `C²` vortex with `|α| → 1` at infinity, and let
-`α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C⁵` factor `h`. If every zero of `D₁` is at
-distance at least `δ ≥ δ₀` from every zero of `D₂`, then at every point
+/-- *Uniform pointwise bound on the second derivative of the ratio.* For all degrees {lean}`m₁` and
+{lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants $`K` and
+$`\delta_0` with the following property. Let $`y_1` and $`y_2` be smooth plane vortices with the
+degree-{lean}`m₁` and degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, with
+$`\bigl|\nabla |\alpha_{y_1}|^2\bigr| \le B` and $`\bigl|\nabla |\alpha_{y_2}|^2\bigr| \le B`
+everywhere, let $`x` be a $`C^2` vortex with $`|\alpha| \to 1` at infinity, and let
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing $`C^5` factor $`h`. If every zero
+of $`D_1` is at distance at least $`\delta \ge \delta_0` from every zero of $`D_2`, then at every
+point
 
-`‖D² (log |h|²)‖ ≤ K exp (-(c δ))`.
+$`\|D^2 (\log |h|^2)\| \le K \exp(-(c \delta))`.
 
-The constants depend only on `m₁`, `m₂`, `c` and `B`. The gradient `|∇ |α|²|` of a smooth plane
-vortex with an end framing is continuous and decays away from its zeros
-(`TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_exp_of_forall_le_norm_sub`), hence bounded, so
-the estimate applies to every pair of clusters, with a constant uniform over every family of
-cluster vortices sharing a bound `B`. -/
+The constants depend only on {lean}`m₁`, {lean}`m₂`, {lean}`c` and {lean}`B`. The gradient
+$`\bigl|\nabla |\alpha|^2\bigr|` of a smooth plane vortex with an end framing is continuous and
+decays away from its zeros
+({name}`TauCeti.Vortex.exists_norm_fderiv_normSq_le_mul_exp_of_forall_le_norm_sub`), hence bounded,
+so the estimate applies to every pair of clusters, with a constant uniform over every family of
+cluster vortices sharing a bound {lean}`B`. -/
 theorem exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (B : ℝ)
     (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
@@ -1087,11 +1125,12 @@ theorem exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp (m₁ m₂ : ℕ) 
                 (mul_le_mul_of_nonneg_right (le_max_left _ _) hε))
     _ = (8 * max KD 0 + 340 * max KL 0) * ε := by ring
 
-/-- **Derivatives of the connection difference through `log |h|²`.** In the setting of
-`connectionDifferenceCLM_gaugeTransform_mulField_eq`, with a `Cⁿ⁺²` factor `h`, the derivative of
-order `n` of the connection difference of `u · x` and the product field `mulField y₁ y₂` is at most
-the derivative of order `n + 1` of `log |h|²` in norm, at every point: the connection difference is
-the image of `D log |h|²` under a fixed linear map of norm at most one. -/
+/-- *Derivatives of the connection difference through $`\log |h|^2`.* In the setting of
+{name}`connectionDifferenceCLM_gaugeTransform_mulField_eq`, with a $`C^{n+2}` factor {lean}`h`, the
+derivative of order {lean}`n` of the connection difference of $`u \cdot x` and the product field
+{lean}`mulField y₁ y₂` is at most the derivative of order $`n + 1` of $`\log |h|^2` in norm, at
+every point: the connection difference is the image of $`D \log |h|^2` under a fixed linear map of
+norm at most one. -/
 theorem norm_iteratedFDeriv_connectionDifferenceCLM_gaugeTransform_mulField_le
     {D₁ D₂ : Multiset ℂ} {h : ℂ → ℂ} {u : ℂ → Circle} {n : ℕ}
     (hx : ContDiff ℝ 1 x) (hy₁ : ContDiff ℝ 1 y₁) (hy₂ : ContDiff ℝ 1 y₂)
@@ -1134,17 +1173,18 @@ theorem norm_iteratedFDeriv_connectionDifferenceCLM_gaugeTransform_mulField_le
   exact (L.norm_iteratedFDeriv_comp_left hdf.contDiffAt le_rfl).trans
     (mul_le_of_le_one_left (norm_nonneg _) hL)
 
-/-- **Uniform pointwise bound on the derivative of the connection difference.** For all degrees
-`m₁` and `m₂`, every rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and `δ₀` with
-the following property. In the setting of `exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp`,
-let `u h = |h|`. Then the connection difference `a - a'` of `u · x` and the product field
-`mulField y₁ y₂` (`TauCeti.Vortex.connectionDifferenceCLM`) has derivative
+/-- *Uniform pointwise bound on the derivative of the connection difference.* For all degrees
+{lean}`m₁` and {lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants
+$`K` and $`\delta_0` with the following property. In the setting of
+{name}`exists_norm_iteratedFDeriv_two_log_norm_sq_le_mul_exp`, let $`u h = |h|`. Then the connection
+difference $`a - a'` of $`u \cdot x` and the product field {forward_lean}`mulField y₁ y₂`
+({name}`TauCeti.Vortex.connectionDifferenceCLM`) has derivative
 
-`‖D (a - a')‖ ≤ K exp (-(c δ))`
+$`\|D (a - a')\| \le K \exp (-(c \delta))`
 
-at every point. Together with `exists_norm_gaugeTransform_sub_mulField_le_mul_exp`, the
-connections of `u · x` and of the product field are exponentially close in the separation in
-`C¹`. The constants depend only on `m₁`, `m₂`, `c` and `B`. -/
+at every point. Together with {name}`exists_norm_gaugeTransform_sub_mulField_le_mul_exp`, the
+connections of $`u \cdot x` and of the product field are exponentially close in the separation in
+$`C^1`. The constants depend only on {lean}`m₁`, {lean}`m₂`, {lean}`c` and {lean}`B`. -/
 theorem exists_norm_fderiv_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp
     (m₁ m₂ : ℕ) {c : ℝ} (B : ℝ) (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ)
@@ -1177,14 +1217,16 @@ theorem exists_norm_fderiv_connectionDifferenceCLM_gaugeTransform_mulField_le_mu
 
 /-! ### First derivatives of the section and of the whole field -/
 
-/-- **The derivative of the section difference at a point.** Let `α_x = h α_{y₁} α_{y₂}` for a
-nowhere-vanishing `C¹` factor `h`, and let `u h = |h|`. At a point where the cluster sections are
-differentiable with `|α_{y_i}| ≤ 1` and `|D α_{y_i}| ≤ B`, and where `1 - ε ≤ |h|² ≤ 1`,
+/-- *The derivative of the section difference at a point.* Let
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing $`C^1` factor {lean}`h`, and let
+$`u h = |h|`. At a point where the cluster sections are differentiable with $`|\alpha_{y_i}| \le 1`
+and $`|D \alpha_{y_i}| \le B`, and where $`1 - \varepsilon \le |h|^2 \le 1`,
 
-`‖D (α_{u · x} - α_{y₁} α_{y₂})‖ ≤ 2 B ε + ‖D log |h|²‖ / 2`.
+$`\|D (\alpha_{u \cdot x} - \alpha_{y_1} \alpha_{y_2})\| \le 2 B \varepsilon + \|D \log |h|^2\| / 2`.
 
-The section difference is `(|h| - 1) α_{y₁} α_{y₂}`, `||h| - 1| ≤ 1 - |h|² ≤ ε`, and
-`‖D|h|‖ ≤ ‖D log |h|‖ = ‖D log |h|²‖ / 2` since `|h| ≤ 1`. -/
+The section difference is $`(|h| - 1) \alpha_{y_1} \alpha_{y_2}`,
+$`\bigl||h| - 1\bigr| \le 1 - |h|^2 \le \varepsilon`, and
+$`\|D|h|\| \le \|D \log |h|\| = \|D \log |h|^2\| / 2` since $`|h| \le 1`. -/
 private theorem norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le {h : ℂ → ℂ}
     {u : ℂ → Circle} {B ε : ℝ} {z : ℂ} (hd₁ : DifferentiableAt ℝ (sectionValue y₁) z)
     (hd₂ : DifferentiableAt ℝ (sectionValue y₂) z) (hn₁ : ‖sectionValue y₁ z‖ ≤ 1)
@@ -1239,23 +1281,25 @@ private theorem norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le {h : ℂ
         gcongr
     _ = 2 * B * ε + ‖fderiv ℝ (fun w ↦ Real.log (‖h w‖ ^ 2)) z‖ / 2 := by ring
 
-/-- **Uniform pointwise bound on the derivative of the section difference.** For all degrees `m₁`
-and `m₂`, every rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and `δ₀` with the
-following property. Let `y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and
-degree-`m₂` end framings and zero divisors `D₁` and `D₂`, with `|D α_{y₁}| ≤ B` and
-`|D α_{y₂}| ≤ B` everywhere, let `x` be a `C²` vortex with `|α| → 1` at infinity, let
-`α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C⁴` factor `h`, and let `u h = |h|`. If every
-zero of `D₁` is at distance at least `δ ≥ δ₀` from every zero of `D₂`, then at every point
+/-- *Uniform pointwise bound on the derivative of the section difference.* For all degrees
+{lean}`m₁` and {lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants
+$`K` and $`\delta_0` with the following property. Let $`y_1` and $`y_2` be smooth plane vortices
+with the degree-{lean}`m₁` and degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`,
+with $`|D \alpha_{y_1}| \le B` and $`|D \alpha_{y_2}| \le B` everywhere, let $`x` be a $`C^2` vortex
+with $`|\alpha| \to 1` at infinity, let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a
+nowhere-vanishing $`C^4` factor $`h`, and let $`u h = |h|`. If every zero of $`D_1` is at distance
+at least $`\delta \ge \delta_0` from every zero of $`D_2`, then at every point
 
-`‖D (α_{u · x} - α_{y₁} α_{y₂})‖ ≤ K exp (-(c δ))`.
+$`\|D (\alpha_{u \cdot x} - \alpha_{y_1} \alpha_{y_2})\| \le K \exp (-(c \delta))`.
 
-The section difference is `(|h| - 1) α_{y₁} α_{y₂}`
-(`TauCeti.Vortex.sectionValue_gaugeTransform_eq_norm_mul_sectionValue_mulField`). Its derivative
-is `D|h| α_{y₁} α_{y₂} + (|h| - 1) D (α_{y₁} α_{y₂})`: the first term is at most
-`‖D log |h|²‖ / 2`, since `|h| ≤ 1` and `|α_{y₁} α_{y₂}| ≤ 1`, and the second at most
-`2 B (1 - |h|²)`. The bound `B` is on the derivatives of the cluster sections in the gauge in
-which they are given, which are the derivatives that enter the difference. The constants depend
-only on `m₁`, `m₂`, `c` and `B`. -/
+The section difference is $`(|h| - 1) \alpha_{y_1} \alpha_{y_2}`
+({name}`TauCeti.Vortex.sectionValue_gaugeTransform_eq_norm_mul_sectionValue_mulField`). Its
+derivative is $`D|h| \alpha_{y_1} \alpha_{y_2} + (|h| - 1) D (\alpha_{y_1} \alpha_{y_2})`: the first
+term is at most $`\|D \log |h|^2\| / 2`, since $`|h| \le 1` and
+$`|\alpha_{y_1} \alpha_{y_2}| \le 1`, and the second at most $`2 B (1 - |h|^2)`. The bound {lean}`B`
+is on the derivatives of the cluster sections in the gauge in which they are given, which are the
+derivatives that enter the difference. The constants depend only on {lean}`m₁`, {lean}`m₂`,
+{lean}`c` and {lean}`B`. -/
 theorem exists_norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le_mul_exp (m₁ m₂ : ℕ)
     {c : ℝ} (B : ℝ) (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ)
@@ -1301,22 +1345,22 @@ theorem exists_norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le_mul_exp (
   have hKDε : 0 ≤ max KD 0 * ε := mul_nonneg (le_max_right KD 0) hε
   linarith
 
-/-- **Uniform pointwise bound on the derivative of the field difference.** For all degrees `m₁`
-and `m₂`, every rate `0 < c < 1 / 2` and every bound `B` there are constants `K` and `δ₀` with the
-following property. In the setting of
-`exists_norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`, with a `C⁵` factor `h`,
-the whole fields, connections and sections together, satisfy
+/-- *Uniform pointwise bound on the derivative of the field difference.* For all degrees {lean}`m₁`
+and {lean}`m₂`, every rate $`0 < c < 1 / 2` and every bound {lean}`B` there are constants $`K` and
+$`\delta_0` with the following property. In the setting of
+{name}`exists_norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`, with a $`C^5` factor
+$`h`, the whole fields, connections and sections together, satisfy
 
-`‖D (u · x - mulField y₁ y₂)‖ ≤ K exp (-(c δ))`
+$`\|D (u \cdot x - \operatorname{mulField}(y_1, y_2))\| \le K \exp(-(c \delta))`
 
 at every point. The connection rows are bounded by
-`exists_norm_fderiv_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp`, whose bound on
-`|∇ |α_{y_i}|²|` follows from `|D α_{y_i}| ≤ B` and `|α_{y_i}| ≤ 1`
-(`norm_fderiv_sq_norm_sectionValue_le`), and the section rows by
-`exists_norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`. With
-`exists_norm_gaugeTransform_sub_mulField_le_mul_exp`, the split vortex in the unitary gauge of its
-clusters is exponentially close in the separation to the product field in `C¹`. The constants
-depend only on `m₁`, `m₂`, `c` and `B`. -/
+{name}`exists_norm_fderiv_connectionDifferenceCLM_gaugeTransform_mulField_le_mul_exp`, whose bound
+on $`\bigl|\nabla |\alpha_{y_i}|^2\bigr|` follows from $`|D \alpha_{y_i}| \le B` and
+$`|\alpha_{y_i}| \le 1` ({name}`norm_fderiv_sq_norm_sectionValue_le`), and the section rows by
+{name}`exists_norm_fderiv_sectionValue_gaugeTransform_sub_mulField_le_mul_exp`. With
+{name}`exists_norm_gaugeTransform_sub_mulField_le_mul_exp`, the split vortex in the unitary gauge of
+its clusters is exponentially close in the separation to the product field in $`C^1`. The constants
+depend only on {lean}`m₁`, {lean}`m₂`, {lean}`c` and {lean}`B`. -/
 theorem exists_norm_fderiv_gaugeTransform_sub_mulField_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (B : ℝ)
     (hc₀ : 0 < c) (hc : c < 1 / 2) :
     ∃ K δ₀, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ)

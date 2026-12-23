@@ -6,28 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Sobolev.W1p.BoundaryPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak mixed eigenvalues from a complete family of eigenfunctions
 
-Let `Ω` be an open set and `Γ` a set, typically a part of the frontier of `Ω`. A real number `κ`
-is a weak mixed eigenvalue of `-Δ` on `H¹_Γ(Ω)` (`TauCeti.W1pVanishingOn mu Ω 2 Γ`) when some
-nonzero `u ∈ H¹_Γ(Ω)` satisfies `∫ ∇u · ∇v = κ ∫ u v` for every `v ∈ H¹_Γ(Ω)`. Since the form
-`∫ ∇u · ∇v` is symmetric, eigenfunctions for distinct eigenvalues are orthogonal in `L²(Ω)`. So
-when a family of weak eigenfunctions, with eigenvalues `κₖ`, is complete in `L²(Ω)`, an
-eigenfunction for any other `κ` is orthogonal to the whole family, hence zero, and the weak mixed
-eigenvalues are exactly the `κₖ`. This is how separation of variables computes a spectrum: exhibit
+Let $`\Omega` be an open set and $`\Gamma` a set, typically a part of the frontier of $`\Omega`. A
+real number $`\kappa` is a weak mixed eigenvalue of $`-\Delta` on $`H^1_{\Gamma}(\Omega)`
+({name}`TauCeti.W1pVanishingOn` applied to mu, Ω, 2 and Γ) when some nonzero
+$`u \in H^1_{\Gamma}(\Omega)` satisfies $`\int \nabla u \cdot \nabla v = \kappa \int u v` for every
+$`v \in H^1_{\Gamma}(\Omega)`. Since the form $`\int \nabla u \cdot \nabla v` is symmetric,
+eigenfunctions for distinct eigenvalues are orthogonal in $`L^2(\Omega)`. So when a family of weak
+eigenfunctions, with eigenvalues $`\kappa_k`, is complete in $`L^2(\Omega)`, an eigenfunction for
+any other $`\kappa` is orthogonal to the whole family, hence zero, and the weak mixed eigenvalues
+are exactly the $`\kappa_k`. This is how separation of variables computes a spectrum: exhibit
 explicit eigenfunctions and prove their completeness. To show that an explicit function is a weak
-eigenfunction, it suffices to test it against the generators of `H¹_Γ(Ω)`.
+eigenfunction, it suffices to test it against the generators of $`H^1_{\Gamma}(\Omega)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.inner_gradient_eq_mul_inner_value_of_mem_w1pVanishingOnSubmodule`: a weak
-  eigen-identity of `-Δ_Γ` extends from the generators of `H¹_Γ(Ω)` to all of it.
-* `TauCeti.PDE.inner_value_eq_zero_of_forall_inner_gradient_eq`: weak mixed eigenfunctions for
-  distinct eigenvalues are orthogonal in `L²(Ω)`.
-* `TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_of_complete`: the weak mixed
-  eigenvalues are the eigenvalues of a family of weak eigenfunctions that is complete in `L²(Ω)`.
+* {forward}`TauCeti.PDE.inner_gradient_eq_mul_inner_value_of_mem_w1pVanishingOnSubmodule`: a weak
+  eigen-identity of $`-\Delta_{\Gamma}` extends from the generators of $`H^1_{\Gamma}(\Omega)` to
+  all of it.
+* {forward}`TauCeti.PDE.inner_value_eq_zero_of_forall_inner_gradient_eq`: weak mixed eigenfunctions
+  for distinct eigenvalues are orthogonal in $`L^2(\Omega)`.
+* {forward}`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_of_complete`: the weak mixed
+  eigenvalues are the eigenvalues of a family of weak eigenfunctions that is complete in
+  $`L^2(\Omega)`.
 -/
 
 public section
@@ -43,10 +50,11 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [FiniteDimensional ℝ E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {Γ : Set E}
 
-/-- **A weak eigen-identity extends from the generators of `H¹_Γ(Ω)` to all of it.** If
-`∫ ∇u · ∇v = κ ∫ u v` holds whenever `v` is the restriction to `Ω` of a test function on `E` whose
-support avoids the closure of `Γ`, then it holds for every `v ∈ H¹_Γ(Ω)`: both sides are continuous
-in `v`, and `H¹_Γ(Ω)` is the closure of those restrictions. -/
+/-- *A weak eigen-identity extends from the generators of $`H^1_{\Gamma}(\Omega)` to all of it.* If
+$`\int \nabla u \cdot \nabla v = \kappa \int u v` holds whenever {lean}`v` is the restriction to
+$`\Omega` of a test function on {lean}`E` whose support avoids the closure of {lean}`Γ`, then it
+holds for every $`v \in H^1_{\Gamma}(\Omega)`: both sides are continuous in {lean}`v`, and
+$`H^1_{\Gamma}(\Omega)` is the closure of those restrictions. -/
 theorem inner_gradient_eq_mul_inner_value_of_mem_w1pVanishingOnSubmodule {u : W1p mu Omega 2}
     {kappa : ℝ} (h : ∀ φ : 𝓓((⊤ : Opens E), ℝ), Disjoint (tsupport φ) (closure Γ) →
       ⟪W1p.gradient u, W1p.gradient (W1p.restrictL (le_top : Omega ≤ ⊤)
@@ -61,9 +69,11 @@ theorem inner_gradient_eq_mul_inner_value_of_mem_w1pVanishingOnSubmodule {u : W1
       (continuous_const.mul (continuous_const.inner
         (W1p.value.continuous)))) h hv
 
-/-- **Weak mixed eigenfunctions for distinct eigenvalues are orthogonal.** If `u` and `w` in
-`H¹_Γ(Ω)` satisfy `∫ ∇u · ∇v = κ ∫ u v` and `∫ ∇w · ∇v = κ' ∫ w v` for every `v ∈ H¹_Γ(Ω)`, with
-`κ ≠ κ'`, then `∫ u w = 0`, since the form `∫ ∇u · ∇v` is symmetric. -/
+/-- *Weak mixed eigenfunctions for distinct eigenvalues are orthogonal.* If {lean}`u` and {lean}`w`
+in $`H^1_{\Gamma}(\Omega)` satisfy $`\int \nabla u \cdot \nabla v = \kappa \int u v` and
+$`\int \nabla w \cdot \nabla v = \kappa' \int w v` for every $`v \in H^1_{\Gamma}(\Omega)`, with
+$`\kappa \ne \kappa'`, then $`\int u w = 0`, since the form $`\int \nabla u \cdot \nabla v` is
+symmetric. -/
 theorem inner_value_eq_zero_of_forall_inner_gradient_eq {u w : W1pVanishingOn mu Omega 2 Γ}
     {kappa kappa' : ℝ} (hne : kappa ≠ kappa')
     (hu : ∀ v : W1pVanishingOn mu Omega 2 Γ,
@@ -78,13 +88,14 @@ theorem inner_value_eq_zero_of_forall_inner_gradient_eq {u w : W1pVanishingOn mu
     mul_eq_zero] at h
   exact h.resolve_left (sub_ne_zero.2 hne)
 
-/-- **The weak mixed eigenvalues of a complete family of eigenfunctions.** Let `w k ∈ H¹_Γ(Ω)`,
-`k ∈ ι`, be weak mixed eigenfunctions of `-Δ` with eigenvalues `κₖ`, nonzero, with values the
-functions `F k`, and let the family `F` be complete in `L²(Ω)`: only `0` is orthogonal to every
-`F k`. Then `κ` is a weak mixed eigenvalue, that is `∫ ∇u · ∇v = κ ∫ u v` for every
-`v ∈ H¹_Γ(Ω)` has a nonzero solution `u ∈ H¹_Γ(Ω)`, exactly when `κ = κₖ` for some `k`: an
-eigenfunction for any other `κ` is orthogonal to the whole family
-(`TauCeti.PDE.inner_value_eq_zero_of_forall_inner_gradient_eq`), hence zero. -/
+/-- *The weak mixed eigenvalues of a complete family of eigenfunctions.* Let
+$`w k \in H^1_{\Gamma}(\Omega)`, $`k \in \iota`, be weak mixed eigenfunctions of $`-\Delta` with
+eigenvalues $`\kappa_k`, nonzero, with values the functions $`F(k)`, and let the family {lean}`F` be
+complete in $`L^2(\Omega)`: only $`0` is orthogonal to every $`F(k)`. Then $`\kappa` is a weak mixed
+eigenvalue, that is $`\int \nabla u \cdot \nabla v = \kappa \int u v` for every
+$`v \in H^1_{\Gamma}(\Omega)` has a nonzero solution $`u \in H^1_{\Gamma}(\Omega)`, exactly when
+$`\kappa = \kappa_k` for some $`k`: an eigenfunction for any other $`\kappa` is orthogonal to the
+whole family ({name}`TauCeti.PDE.inner_value_eq_zero_of_forall_inner_gradient_eq`), hence zero. -/
 theorem exists_ne_zero_forall_inner_gradient_eq_iff_of_complete {ι : Type*} {kappas : ι → ℝ}
     (F : ι → E → ℝ) (w : ι → W1pVanishingOn mu Omega 2 Γ)
     (hwv : ∀ k, W1p.value (w k : W1p mu Omega 2) =ᵐ[mu.restrict (Omega : Set E)] F k)

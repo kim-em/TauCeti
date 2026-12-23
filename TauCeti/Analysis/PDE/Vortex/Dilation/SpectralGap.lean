@@ -7,51 +7,63 @@ module
 
 public import TauCeti.Analysis.PDE.Vortex.Dilation.GaugeAdjoint
 public import TauCeti.Analysis.PDE.Vortex.SpectralGap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral gap of the coupled adjoint at a dilated vortex
 
-A field `x = (b₁, b₂, p, q)` represents the connection `a = i (b₁ ds + b₂ dt)` and the section
-`α = 2 (p + i q)`. On the normal plane of a pseudoholomorphic curve the plane vortex equation
-arises at coupling `c = 2 r`, `*iF_a = c (1 - |α|²) / 8` (`TauCeti.Vortex.coupledEquation c`), and
-the dilation `z ↦ t z` with `t² = c` carries a plane vortex `x` in the coordinate `w = t z` to the
-solution `dilateField t x` at coupling `t²` (`TauCeti.Vortex.coupledEquation_dilateField`). Its
-gauge-fixed operator is `L_(t²) = coupledGaugeFixedOperator (t ^ 2) (dilateField t x)`, with formal
-adjoint `L_(t²)^†` (`TauCeti.Vortex.coupledGaugeFixedAdjoint`) for the coefficient metric
-`|δb|² + t² |δα|² / 4` (`TauCeti.Vortex.coupledMetric`).
+A field $`x = (b_1, b_2, p, q)` represents the connection $`a = i (b_1 \, ds + b_2 \, dt)` and the
+section $`\alpha = 2 (p + i q)`. On the normal plane of a pseudoholomorphic curve the plane vortex
+equation arises at coupling $`c = 2 r`, $`*iF_a = c (1 - |\alpha|^2) / 8`
+({forward_lean}`TauCeti.Vortex.coupledEquation c`), and the dilation $`z \mapsto t z` with
+$`t^2 = c` carries a plane vortex $`x` in the coordinate $`w = t z` to the solution
+{forward_lean (ns := TauCeti.Vortex)}`dilateField t x` at coupling $`t^2`
+({name}`TauCeti.Vortex.coupledEquation_dilateField`). Its gauge-fixed operator is
+$`L_{t^2} = \operatorname{coupledGaugeFixedOperator}(t^2, \operatorname{dilateField}(t, x))`, with
+formal adjoint $`L_{t^2}^\dagger` ({name}`TauCeti.Vortex.coupledGaugeFixedAdjoint`) for the
+coefficient metric $`|\delta b|^2 + t^2 |\delta\alpha|^2 / 4`
+({name}`TauCeti.Vortex.coupledMetric`).
 
-At coupling one, `L_x L_x*` has a spectral gap at a vortex: `κ ∫ |η|² ≤ ∫ |L_x* η|²` for
-compactly supported `C²` fields `η`, with `κ > 0` depending on the vortex
-(`TauCeti.Vortex.exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`), or only
-on its degree `m`
-(`TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`).
+At coupling one, $`L_x L_x^*` has a spectral gap at a vortex:
+$`\kappa \int |\eta|^2 \le \int |L_x^* \eta|^2` for compactly supported $`C^2` fields $`\eta`, with
+$`\kappa > 0` depending on the vortex
+({name}`TauCeti.Vortex.exists_pos_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`), or
+only on its degree $`m`
+({name}`TauCeti.Vortex.exists_pos_forall_mul_integral_norm_sq_le_integral_norm_sq_gaugeFixedAdjoint`).
 This file shows that at the dilated vortex the gap is multiplied by the coupling:
 
-`κ t² ∫ ⟨η, η⟩_(t²) ≤ ∫ ⟨L_(t²)^† η, L_(t²)^† η⟩_(t²)`
+$`\kappa t^2 \int \langle \eta, \eta \rangle_{t^2} \le \int \langle L_{t^2}^\dagger \eta, L_{t^2}^\dagger \eta \rangle_{t^2}`
 
-for every `t` and every compactly supported `C²` field `η`
-(`mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField`). A dilated field
-has `L²` pairing at coupling `t²` equal to the pairing of the original field at coupling one
-(`TauCeti.Vortex.integral_coupledMetric_dilateField`), while the adjoint scales by `t²` in `L²`
-(`TauCeti.Vortex.integral_coupledMetric_coupledGaugeFixedAdjoint_dilateField`). So the lower
-bound of the quadratic form `η ↦ ∫ ⟨L_(t²)^† η, L_(t²)^† η⟩_(t²)` relative to `∫ ⟨η, η⟩_(t²)`
-grows like the coupling `t² = c`, with a constant `κ` that does not depend on `t`, and that serves
-all vortices of degree `m` when `κ` is the uniform gap.
+for every $`t` and every compactly supported $`C^2` field $`\eta`
+({forward (full := TauCeti.Vortex.mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField)}`mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField`).
+A dilated field has $`L^2` pairing at coupling $`t^2` equal to the pairing of the original field at
+coupling one ({name}`TauCeti.Vortex.integral_coupledMetric_dilateField`), while the adjoint scales
+by $`t^2` in $`L^2`
+({name}`TauCeti.Vortex.integral_coupledMetric_coupledGaugeFixedAdjoint_dilateField`). So the lower
+bound of the quadratic form
+$`\eta \mapsto \int \langle L_{t^2}^\dagger \eta, L_{t^2}^\dagger \eta \rangle_{t^2}` relative to
+$`\int \langle \eta, \eta \rangle_{t^2}` grows like the coupling $`t^2 = c`, with a constant
+$`\kappa` that does not depend on $`t`, and that serves all vortices of degree $`m` when $`\kappa`
+is the uniform gap.
 
 ## Main results
 
-* `mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField`: a spectral gap
-  `κ` of `L_x L_x*` gives the gap `κ t²` of the coupled operators at the dilated field.
-* `exists_pos_mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField`: at a
-  vortex with `|α| → 1`, one `κ > 0` serves every dilation.
-* `exists_pos_forall_mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField`:
-  one `κ > 0`, depending only on `m`, serves every dilation of every smooth vortex of degree `m`.
+* {forward (full := TauCeti.Vortex.mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField)}`mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField`:
+  a spectral gap $`\kappa` of $`L_x L_x^*` gives the gap $`\kappa t^2` of the coupled operators at
+  the dilated field.
+* {forward (full := TauCeti.Vortex.exists_pos_mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField)}`exists_pos_mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField`:
+  at a vortex with $`|\alpha| \to 1`, one $`\kappa > 0` serves every dilation.
+* {forward (full := TauCeti.Vortex.exists_pos_forall_mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField)}`exists_pos_forall_mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField`:
+  one $`\kappa > 0`, depending only on $`m`, serves every dilation of every smooth vortex of degree
+  $`m`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -64,10 +76,12 @@ open scoped ContDiff Topology RealInnerProductSpace
 
 variable {μ : Measure ℂ} [μ.IsAddHaarMeasure]
 
-/-- **The spectral gap of the coupled adjoint at a dilated field.** If `κ ∫ |η|² ≤ ∫ |L_x* η|²`
-for every compactly supported `C²` field `η`, then for every `t`, at the dilated field
-`dilateField t x` and coupling `t²`, `κ t² ∫ ⟨η, η⟩_(t²) ≤ ∫ ⟨L_(t²)^† η, L_(t²)^† η⟩_(t²)` for
-every compactly supported `C²` field `η`. -/
+/-- *The spectral gap of the coupled adjoint at a dilated field.* If
+$`\kappa \int |\eta|^2 \le \int |L_x^* \eta|^2` for every compactly supported $`C^2` field
+{lean}`η`, then for every {lean}`t`, at the dilated field {lean}`dilateField t x` and coupling
+$`t^2`,
+$`\kappa t^2 \int \langle \eta, \eta \rangle_{t^2} \le \int \langle L_{t^2}^\dagger \eta, L_{t^2}^\dagger \eta \rangle_{t^2}`
+for every compactly supported $`C^2` field {lean}`η`. -/
 theorem mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} {κ : ℝ}
     (hgap : ∀ η : ℂ → EuclideanSpace ℝ (Fin 4), ContDiff ℝ 2 η → HasCompactSupport η →
@@ -95,10 +109,12 @@ theorem mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateFiel
   exact mul_le_mul_of_nonneg_left
     (hgap η' (contDiff_dilateField hη t⁻¹) (hηc.dilateField (inv_ne_zero ht))) (sq_nonneg t)
 
-/-- **The spectral gap of the coupled adjoint at a dilated vortex.** For a `C¹` plane vortex `x`
-with `|α| → 1` at infinity there is `κ > 0` such that for every `t`, at coupling `t²`,
-`κ t² ∫ ⟨η, η⟩_(t²) ≤ ∫ ⟨L_(t²)^† η, L_(t²)^† η⟩_(t²)` at the dilated vortex `dilateField t x`,
-for every compactly supported `C²` field `η`. -/
+/-- *The spectral gap of the coupled adjoint at a dilated vortex.* For a $`C^1` plane vortex
+{lean}`x` with $`|\alpha| \to 1` at infinity there is $`\kappa > 0` such that for every $`t`, at
+coupling $`t^2`,
+$`\kappa t^2 \int \langle \eta, \eta \rangle_{t^2} \le \int \langle L_{t^2}^\dagger \eta, L_{t^2}^\dagger \eta \rangle_{t^2}`
+at the dilated vortex {forward_lean}`dilateField t x`, for every compactly supported $`C^2` field
+$`\eta`. -/
 theorem exists_pos_mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ 1 x) (hsol : ∀ z, equation x z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
@@ -113,12 +129,13 @@ theorem exists_pos_mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint
     mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField
       hgap t hη hηc⟩
 
-/-- **The uniform spectral gap of the coupled adjoint at dilated vortices of degree `m`.** There is
-`κ > 0`, depending only on `m`, such that for every smooth plane vortex `x` with the degree-`m` end
-framing and every `t`, at coupling `t²`,
-`κ t² ∫ ⟨η, η⟩_(t²) ≤ ∫ ⟨L_(t²)^† η, L_(t²)^† η⟩_(t²)` at the dilated vortex `dilateField t x`,
-for every compactly supported `C²` field `η`. The constant is uniform over the whole moduli space
-`Sym^m ℂ` and over all couplings. -/
+/-- *The uniform spectral gap of the coupled adjoint at dilated vortices of degree {lean}`m`.* There
+is $`\kappa > 0`, depending only on {lean}`m`, such that for every smooth plane vortex $`x` with the
+degree-{lean}`m` end framing and every $`t`, at coupling $`t^2`,
+$`\kappa t^2 \int \langle \eta, \eta \rangle_{t^2} \le \int \langle L_{t^2}^\dagger \eta, L_{t^2}^\dagger \eta \rangle_{t^2}`
+at the dilated vortex {forward_lean}`dilateField t x`, for every compactly supported $`C^2` field
+$`\eta`. The constant is uniform over the whole moduli space $`\operatorname{Sym}^m \mathbb{C}` and
+over all couplings. -/
 theorem exists_pos_forall_mul_sq_mul_integral_coupledMetric_le_coupledGaugeFixedAdjoint_dilateField
     (m : ℕ) :
     ∃ κ > 0, ∀ (x : ℂ → EuclideanSpace ℝ (Fin 4)) (D : Multiset ℂ), ContDiff ℝ ∞ x →

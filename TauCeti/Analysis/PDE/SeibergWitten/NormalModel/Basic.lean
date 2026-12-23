@@ -11,106 +11,149 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Curl
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Lp
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.InnerProductSpace.HodgeStar.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gauge-fixed normal model at a plane vortex
 
 Near a pseudoholomorphic curve, Taubes's large-parameter Seiberg–Witten solutions are modelled,
-after rescaling, on fields on the flat space `V = ℂ_base × ℂ_normal` that are plane vortices in
-the normal factor (`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit`). The linearization of the flat
-limiting equations, with its gauge-fixing row, is then a first-order operator on eight real
-components: the connection variation `b'` (four components) and the spinor variation `ζ ∈ W⁺`
-(two complex components). This file decomposes it, at a vortex pulled back from the normal factor,
-into the gauge-fixed vortex operator `L_x` and its adjoint `L_x*`
-(`TauCeti.Vortex.gaugeFixedOperator`, `TauCeti.Vortex.gaugeFixedAdjoint`), acting along the normal
-plane, coupled by a constant-coefficient first-order operator along the base.
+after rescaling, on fields on the flat space
+$`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` that are plane vortices in the
+normal factor ({module}`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit`). The linearization of the
+flat limiting equations, with its gauge-fixing row, is then a first-order operator on eight real
+components: the connection variation $`b'` (four components) and the spinor variation
+$`\zeta \in W^+` (two complex components). This file decomposes it, at a vortex pulled back from the
+normal factor, into the gauge-fixed vortex operator $`L_x` and its adjoint $`L_x^*`
+({name}`TauCeti.Vortex.gaugeFixedOperator`, {name}`TauCeti.Vortex.gaugeFixedAdjoint`), acting along
+the normal plane, coupled by a constant-coefficient first-order operator along the base.
 
-Fix a positively oriented unitary frame `(e₀, e₁, e₂, e₃)`, `J e₀ = e₁`, `J e₂ = e₃`, with base
-plane `⟨e₀, e₁⟩` and normal coordinate `z = ⟪e₂, ·⟫ + i ⟪e₃, ·⟫` (`normalCoord`), and a unit
-spinor `u₀` of the canonical line `P_α u₀ = u₀`. The **paired spinor** `β₀ = c(e₂) c(e₀) u₀`
-(`pairedSpinor`) is a unit spinor orthogonal to `u₀` (`norm_pairedSpinor`,
-`inner_pairedSpinor_eq_zero_of_cliffordProjection_apply_eq_self`), so `(u₀, β₀)` is a unitary
-frame of `W⁺` when `W⁺` has rank two, and `c(e₀) u₀`, `c(e₂) u₀` are orthonormal in `W⁻`.
-Clifford multiplication of a complex covector on `β₀` sees only its `∂`-components
-(`sum_smul_ι_apply_pairedSpinor_of_cliffordProjection_apply_eq_self`),
+Fix a positively oriented unitary frame $`(e_0, e_1, e_2, e_3)`, $`J e_0 = e_1`, $`J e_2 = e_3`,
+with base plane $`\langle e_0, e_1\rangle` and normal coordinate
+$`z = \langle e_2, \cdot\rangle + i \langle e_3, \cdot\rangle`
+({name}`TauCeti.SeibergWitten.normalCoord`), and a unit spinor $`u_0` of the canonical line
+$`P_{\alpha} u_0 = u_0`. The *paired spinor* $`\beta_0 = c(e_2) c(e_0) u_0`
+({name}`TauCeti.SeibergWitten.pairedSpinor`) is a unit spinor orthogonal to $`u_0`
+({name (full := TauCeti.SeibergWitten.norm_pairedSpinor)}`norm_pairedSpinor`,
+{name (full := TauCeti.SeibergWitten.inner_pairedSpinor_eq_zero_of_cliffordProjection_apply_eq_self)}`inner_pairedSpinor_eq_zero_of_cliffordProjection_apply_eq_self`),
+so $`(u_0, \beta_0)` is a unitary frame of $`W^+` when $`W^+` has rank two, and $`c(e_0) u_0`,
+$`c(e_2) u_0` are orthonormal in $`W^-`. Clifford multiplication of a complex covector on $`\beta_0`
+sees only its $`\partial`-components
+({name (full := TauCeti.SeibergWitten.sum_smul_ι_apply_pairedSpinor_of_cliffordProjection_apply_eq_self)}`sum_smul_ι_apply_pairedSpinor_of_cliffordProjection_apply_eq_self`),
 
-`∑ₖ y_k c(e_k) β₀ = (y₀ - i y₁) c(e₂) u₀ - (y₂ - i y₃) c(e₀) u₀`,
+$`\sum_k y_k c(e_k) \beta_0 = (y_0 - i y_1) c(e_2) u_0 - (y_2 - i y_3) c(e_0) u_0`,
 
-while on `u₀` it sees only the `∂bar`-components
-(`AlmostComplexStructure.sum_smul_ι_apply_of_bivectorExterior_apply`). The polarization `q'` of
-the quadratic map pairs with a two-form `x` as `⟪q'(ψ, φ), x⟫ = Re⟪φ, C(i x) ψ⟫ / 2`
-(`inner_quadraticTwoFormPolar_eq_re_inner`), and on the two lines its coordinates along
-`e₀ ∧ e₁`, `e₀ ∧ e₂`, `e₀ ∧ e₃` are `Re(conj α f) / 2`, `Im(α conj g) / 2` and `Re(α conj g) / 2`
-for `ψ = α u₀`, `φ = f u₀ + g β₀` (`inner_quadraticTwoFormPolar_ιMulti_zero_one` and its
-companions). A self-dual two-form is determined by these three coordinates.
+while on $`u_0` it sees only the $`\bar{\partial}`-components
+({name (full := TauCeti.AlmostComplexStructure.sum_smul_ι_apply_of_bivectorExterior_apply)}`AlmostComplexStructure.sum_smul_ι_apply_of_bivectorExterior_apply`).
+The polarization $`q'` of the quadratic map pairs with a two-form $`x` as
+$`\langle q'(\psi, \varphi), x\rangle = \operatorname{Re}\langle \varphi, C(i x) \psi\rangle / 2`
+({name (full := TauCeti.SeibergWitten.inner_quadraticTwoFormPolar_eq_re_inner)}`inner_quadraticTwoFormPolar_eq_re_inner`),
+and on the two lines its coordinates along $`e_0 \land e_1`, $`e_0 \land e_2`, $`e_0 \land e_3` are
+$`\operatorname{Re}(\operatorname{conj}(\alpha, f)) / 2`,
+$`\operatorname{Im}(\alpha \operatorname{conj}(g)) / 2` and
+$`\operatorname{Re}(\alpha \operatorname{conj}(g)) / 2` for $`\psi = \alpha u_0`,
+$`\varphi = f u_0 + g \beta_0`
+({forward (full := TauCeti.SeibergWitten.inner_quadraticTwoFormPolar_ιMulti_zero_one)}`inner_quadraticTwoFormPolar_ιMulti_zero_one`
+and its companions). A self-dual two-form is determined by these three coordinates.
 
-**The operator.** At a pair `(b, ψ)`, with connection `a = i b` and covariant derivative
-`∇ = d + i b`, the linearization of the flat limiting equations
-`∑ₖ c(eₖ) ∇_{eₖ} ψ = 0`, `F + ⋆F = ω / 8 - q(ψ) / 2`, `F = -db`, together with the gauge-fixing
-row, sends a variation `(b', ζ)` to
+*The operator.* At a pair $`(b, \psi)`, with connection $`a = i b` and covariant derivative
+$`\nabla = d + i b`, the linearization of the flat limiting equations
+$`\sum_k c(e_k) \nabla_{e_k} \psi = 0`, $`F + \star F = \omega / 8 - q(\psi) / 2`, $`F = -db`,
+together with the gauge-fixing row, sends a variation $`(b', \zeta)` to
 
-* `d₀*(b', ζ) = div b' + Re⟪i ψ, ζ⟫ / 4` (`flatDeformationGauge`), the formal adjoint of the
-  charge-one gauge action `d₀ f = (-df, i f ψ)` for the coefficient metric `|b'|² + |ζ|² / 4`;
-* `F' + ⋆F' + q'(ψ, ζ) / 2`, `F' = -db'` (`flatDeformationCurvature`), a self-dual two-vector
-  (`hodgeStar_flatDeformationCurvature`);
-* `∑ₖ c(eₖ) (∇_{eₖ} ζ + i b'(eₖ) ψ)` (`flatDeformationDirac`), in `W⁻`.
+* $`d_0^*(b', \zeta) = \operatorname{div} b' + \operatorname{Re}\langle i \psi, \zeta\rangle / 4`
+  ({forward (full := TauCeti.SeibergWitten.flatDeformationGauge)}`flatDeformationGauge`), the formal
+  adjoint of the charge-one gauge action $`d_0 f = (-df, i f \psi)` for the coefficient metric
+  $`|b'|^2 + |\zeta|^2 / 4`;
+* $`F' + \star F' + q'(\psi, \zeta) / 2`, $`F' = -db'`
+  ({forward (full := TauCeti.SeibergWitten.flatDeformationCurvature)}`flatDeformationCurvature`), a
+  self-dual two-vector
+  ({forward (full := TauCeti.SeibergWitten.hodgeStar_flatDeformationCurvature)}`hodgeStar_flatDeformationCurvature`);
+* $`\sum_k c(e_k) (\nabla_{e_k} \zeta + i b'(e_k) \psi)`
+  ({forward (full := TauCeti.SeibergWitten.flatDeformationDirac)}`flatDeformationDirac`), in $`W^-`.
 
-These are the normalizations of `TauCeti.Vortex.gaugeFixedOperator`: the plane vortex equation
-`∂bar_a α = 0`, `*i F_a = (1 - |α|²) / 8` is the flat limiting system at `r = 1 / 2`.
+These are the normalizations of {name}`TauCeti.Vortex.gaugeFixedOperator`: the plane vortex equation
+$`\bar{\partial}_a \alpha = 0`, $`\ast i F_a = (1 - |\alpha|^2) / 8` is the flat limiting system at
+$`r = 1 / 2`.
 
-**The normal model.** A pair of plane fields `(ξ, η)` gives the variation
-(`normalModelConnection`, `normalModelSpinor`)
+*The normal model.* A pair of plane fields $`(\xi, \eta)` gives the variation
+({forward (full := TauCeti.SeibergWitten.normalModelConnection)}`normalModelConnection`,
+{forward (full := TauCeti.SeibergWitten.normalModelSpinor)}`normalModelSpinor`)
 
-`b' = η₀(z) e⁰ - η₁(z) e¹ + ξ₀(z) e² + ξ₁(z) e³`,  `ζ = α_ξ(z) u₀ + α_η(z) β₀`,
+$`b' = \eta_0(z) e^0 - \eta_1(z) e^1 + \xi_0(z) e^2 + \xi_1(z) e^3`,
+$`\zeta = \alpha_{\xi}(z) u_0 + \alpha_{\eta}(z) \beta_0`,
 
-with `α_ξ = 2 (ξ₂ + i ξ₃)`. The normal block `ξ` carries a connection along the normal factor and a
-section of the canonical line, as for the vortex itself; the paired block `η` carries a
-connection along the base and a section of the complementary line. At the pullback
-`(b_x, α_x u₀)` of a plane field `x` (the case `(ξ, η) = (x, 0)`, see
-`normalModelConnection_zero_right` and `normalModelSpinor_zero_right`), the operator applied to the
-normal model of `(ξ, η)` is, at every point `y` and with `L_x`, `L_x*` evaluated at `z(y)`:
+with $`\alpha_{\xi} = 2 (\xi_2 + i \xi_3)`. The normal block $`\xi` carries a connection along the
+normal factor and a section of the canonical line, as for the vortex itself; the paired block
+$`\eta` carries a connection along the base and a section of the complementary line. At the pullback
+$`(b_x, \alpha_x u_0)` of a plane field $`x` (the case $`(\xi, \eta) = (x, 0)`, see
+{forward (full := TauCeti.SeibergWitten.normalModelConnection_zero_right)}`normalModelConnection_zero_right`
+and
+{forward (full := TauCeti.SeibergWitten.normalModelSpinor_zero_right)}`normalModelSpinor_zero_right`),
+the operator applied to the normal model of $`(\xi, \eta)` is, at every point $`y` and with $`L_x`,
+$`L_x^*` evaluated at $`z(y)`:
 
-* gauge row: `(L_x ξ)₀` (`flatDeformationGauge_normalModel`);
-* curvature row: `(L_x ξ)₁` along `e₀ ∧ e₁`, and `-(L_x* η)₀`, `-(L_x* η)₁` along `e₀ ∧ e₂`,
-  `e₀ ∧ e₃` (`inner_flatDeformationCurvature_normalModel_zero_one`, `_zero_two`, `_zero_three`);
-* Dirac row: `2 ((L_x* η)₂ + i (L_x* η)₃) c(e₀) u₀ + 2 ((L_x ξ)₂ + i (L_x ξ)₃) c(e₂) u₀`
-  (`flatDeformationDirac_normalModel`).
+* gauge row: $`(L_x \xi)_0`
+  ({forward (full := TauCeti.SeibergWitten.flatDeformationGauge_normalModel)}`flatDeformationGauge_normalModel`);
+* curvature row: $`(L_x \xi)_1` along $`e_0 \land e_1`, and $`-(L_x^* \eta)_0`, $`-(L_x^* \eta)_1`
+  along $`e_0 \land e_2`, $`e_0 \land e_3`
+  ({forward (full := TauCeti.SeibergWitten.inner_flatDeformationCurvature_normalModel_zero_one)}`inner_flatDeformationCurvature_normalModel_zero_one`,
+  {forward (full := TauCeti.SeibergWitten.inner_flatDeformationCurvature_normalModel_zero_two)}`inner_flatDeformationCurvature_normalModel_zero_two`
+  and
+  {forward (full := TauCeti.SeibergWitten.inner_flatDeformationCurvature_normalModel_zero_three)}`inner_flatDeformationCurvature_normalModel_zero_three`);
+* Dirac row:
+  $`2 ((L_x^* \eta)_2 + i (L_x^* \eta)_3) c(e_0) u_0 + 2 ((L_x \xi)_2 + i (L_x \xi)_3) c(e_2) u_0`
+  ({forward (full := TauCeti.SeibergWitten.flatDeformationDirac_normalModel)}`flatDeformationDirac_normalModel`).
 
-So on base-independent variations the eight-component operator is `L_x ⊕ L_x*`, up to the frame
-identifications and the scalar factors `1, 1, -1, -1, 2, 2` displayed above, and its kernel at a
-point is `ker L_x ⊕ ker L_x*` (`flatDeformation_normalModel_eq_zero_iff`). No regularity of `x`
-beyond its values is used, and `x` need not solve the vortex equations.
+So on base-independent variations the eight-component operator is $`L_x \oplus L_x^*`, up to the
+frame identifications and the scalar factors $`1, 1, -1, -1, 2, 2` displayed above, and its kernel
+at a point is $`\ker L_x \oplus \ker L_x^*`
+({forward (full := TauCeti.SeibergWitten.flatDeformation_normalModel_eq_zero_iff)}`flatDeformation_normalModel_eq_zero_iff`).
+No regularity of $`x` beyond its values is used, and $`x` need not solve the vortex equations.
 
-**Variations depending on the base.** With the base coordinate `w = ⟪e₀, ·⟫ + i ⟪e₁, ·⟫`
-(`baseCoord`), a family `(Ξ, Η)` of pairs of plane fields over the base, `Ξ, Η : ℂ × ℂ → ℝ⁴`,
-gives the variation whose value at `y` is that of the normal model of the plane fields
-`Ξ (w(y), ·)` and `Η (w(y), ·)` (`familyNormalModelConnection`, `familyNormalModelSpinor`). Its
-derivatives along `e₀` and `e₁` are the derivatives of the family along the base
-(`fderiv_comp_baseCoord_normalCoord_apply`). The operator applied to it is computed by the same
-rows (`flatDeformationGauge_familyNormalModel`,
-`inner_flatDeformationCurvature_familyNormalModel_zero_one` and its companions,
-`flatDeformationDirac_familyNormalModel`), with `L_x` and `L_x*` replaced by
+*Variations depending on the base.* With the base coordinate
+$`w = \langle e_0, \cdot\rangle + i \langle e_1, \cdot\rangle`
+({name}`TauCeti.SeibergWitten.baseCoord`), a family {forward_lean}`(Ξ, Η)` of pairs of plane fields
+over the base, $`\Xi, \mathrm{H} : \mathbb{C} \times \mathbb{C} \to \mathbb{R}^4`, gives the
+variation whose value at $`y` is that of the normal model of the plane fields $`\Xi (w(y), \cdot)`
+and $`\mathrm{H} (w(y), \cdot)`
+({forward (full := TauCeti.SeibergWitten.familyNormalModelConnection)}`familyNormalModelConnection`,
+{forward (full := TauCeti.SeibergWitten.familyNormalModelSpinor)}`familyNormalModelSpinor`). Its
+derivatives along $`e_0` and $`e_1` are the derivatives of the family along the base
+({name (full := TauCeti.SeibergWitten.fderiv_comp_baseCoord_normalCoord_apply)}`fderiv_comp_baseCoord_normalCoord_apply`).
+The operator applied to it is computed by the same rows
+({forward (full := TauCeti.SeibergWitten.flatDeformationGauge_familyNormalModel)}`flatDeformationGauge_familyNormalModel`,
+{forward (full := TauCeti.SeibergWitten.inner_flatDeformationCurvature_familyNormalModel_zero_one)}`inner_flatDeformationCurvature_familyNormalModel_zero_one`
+and its companions,
+{forward (full := TauCeti.SeibergWitten.flatDeformationDirac_familyNormalModel)}`flatDeformationDirac_familyNormalModel`),
+with $`L_x` and $`L_x^*` replaced by
 
-`N = L_x Ξ (w, ·) + normalBaseCoupling (D_w Η)`,  `P = L_x* Η (w, ·) + pairedBaseCoupling (D_w Ξ)`,
+$`N = L_x \Xi (w, \cdot) + \operatorname{normalBaseCoupling}(D_w \mathrm{H})`,
+$`P = L_x^* \mathrm{H} (w, \cdot) + \operatorname{pairedBaseCoupling}(D_w \Xi)`,
 
-where `D_w Φ : ℂ →L[ℝ] ℝ⁴` is the real derivative of the base slice `w' ↦ Φ (w', z(y))` at `w(y)`
-and, for such a base derivative `D`, `normalBaseCoupling D = D 1 + K (D i)` and
-`pairedBaseCoupling D = D 1 + K' (D i)` with `K (v₀, v₁, v₂, v₃) = (-v₁, v₀, v₃, -v₂)` and
-`K' (v₀, v₁, v₂, v₃) = (-v₁, v₀, -v₃, v₂)`. Writing `w = s + i t`, the two directions are the
-partial derivatives `∂_s Φ = D_w Φ 1` and `∂_t Φ = D_w Φ i` along the base. So along the base the
-paired family enters the normal rows and the normal family the paired rows, and the operator
-vanishes at a point exactly when `N` and `P` do (`flatDeformation_familyNormalModel_eq_zero_iff`).
-A family constant along the base has vanishing base couplings, and the results for
-base-independent variations are this special case (`familyNormalModelConnection_comp_snd`,
-`familyNormalModelSpinor_comp_snd`).
-The integrated squared norms of `N` and `P` are computed in
-`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Energy`.
+where $`D_w \Phi`, a continuous $`\mathbb{R}`-linear map from $`\mathbb{C}` to $`\mathbb{R}^4`, is
+the real derivative of the base slice $`w' \mapsto \Phi (w', z(y))` at $`w(y)` and, for such a base
+derivative $`D`, $`\operatorname{normalBaseCoupling}(D) = D(1) + K(D(i))` and
+$`\operatorname{pairedBaseCoupling}(D) = D(1) + K'(D(i))` with
+$`K (v_0, v_1, v_2, v_3) = (-v_1, v_0, v_3, -v_2)` and
+$`K' (v_0, v_1, v_2, v_3) = (-v_1, v_0, -v_3, v_2)`. Writing $`w = s + i t`, the two directions are
+the partial derivatives $`\partial_s \Phi = D_w \Phi(1)` and $`\partial_t \Phi = D_w \Phi(i)` along
+the base. So along the base the paired family enters the normal rows and the normal family the
+paired rows, and the operator vanishes at a point exactly when $`N` and $`P` do
+({forward (full := TauCeti.SeibergWitten.flatDeformation_familyNormalModel_eq_zero_iff)}`flatDeformation_familyNormalModel_eq_zero_iff`).
+A family constant along the base has vanishing base couplings, and the results for base-independent
+variations are this special case
+({forward (full := TauCeti.SeibergWitten.familyNormalModelConnection_comp_snd)}`familyNormalModelConnection_comp_snd`,
+{forward (full := TauCeti.SeibergWitten.familyNormalModelSpinor_comp_snd)}`familyNormalModelSpinor_comp_snd`).
+The integrated squared norms of $`N` and $`P` are computed in
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Energy`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -145,8 +188,10 @@ variable [Fact (finrank ℝ V = 4)] [FiniteDimensional ℂ W] (hQ : ∀ v, Q v =
 
 include hQ hkl h₀ h₂ hρ hu₀
 
-/-- **The quadratic term along `e₀ ∧ e₁`**: for a unit canonical spinor `u₀` with paired spinor
-`β₀`, `⟪q'(α u₀, f u₀ + g β₀), e₀ ∧ e₁⟫ = Re(conj α f) / 2`. -/
+/-- *The quadratic term along $`e_0 \land e_1`*: for a unit canonical spinor {lean}`u₀` with paired
+spinor $`\beta_0`,
+$`\langle q'(\alpha u_0, f u_0 + g \beta_0), e_0 \land e_1\rangle = \operatorname{Re}(\operatorname{conj}(\alpha) f) / 2`.
+-/
 theorem inner_quadraticTwoFormPolar_ιMulti_zero_one (hu₀₁ : ‖u₀‖ = 1) (α f g : ℂ) :
     ⟪(quadraticTwoFormPolar o ρ hkl (α • u₀) (f • u₀ + g • pairedSpinor e u₀) : ⋀[ℝ]^2 V),
         ιMulti ℝ 2 ![e 0, e 1]⟫ = (conj α * f).re / 2 := by
@@ -158,8 +203,10 @@ theorem inner_quadraticTwoFormPolar_ιMulti_zero_one (hu₀₁ : ‖u₀‖ = 1)
     inner_self_eq_norm_sq_to_K, hu₀₁, ← inner_conj_symm, h0]
   simp [mul_comm]
 
-/-- **The quadratic term along `e₀ ∧ e₂`**: for a unit canonical spinor `u₀` with paired spinor
-`β₀`, `⟪q'(α u₀, f u₀ + g β₀), e₀ ∧ e₂⟫ = Im(α conj g) / 2`. -/
+/-- *The quadratic term along $`e_0 \land e_2`*: for a unit canonical spinor {lean}`u₀` with paired
+spinor $`\beta_0`,
+$`\langle q'(\alpha u_0, f u_0 + g \beta_0), e_0 \land e_2\rangle = \operatorname{Im}(\alpha \operatorname{conj}(g)) / 2`.
+-/
 theorem inner_quadraticTwoFormPolar_ιMulti_zero_two (hu₀₁ : ‖u₀‖ = 1) (α f g : ℂ) :
     ⟪(quadraticTwoFormPolar o ρ hkl (α • u₀) (f • u₀ + g • pairedSpinor e u₀) : ⋀[ℝ]^2 V),
         ιMulti ℝ 2 ![e 0, e 2]⟫ = (α * conj g).im / 2 := by
@@ -171,8 +218,10 @@ theorem inner_quadraticTwoFormPolar_ιMulti_zero_two (hu₀₁ : ‖u₀‖ = 1)
     inner_smul_right, inner_self_eq_norm_sq_to_K, h1, h0]
   simp [mul_comm]
 
-/-- **The quadratic term along `e₀ ∧ e₃`**: for a unit canonical spinor `u₀` with paired spinor
-`β₀`, `⟪q'(α u₀, f u₀ + g β₀), e₀ ∧ e₃⟫ = Re(α conj g) / 2`. -/
+/-- *The quadratic term along $`e_0 \land e_3`*: for a unit canonical spinor {lean}`u₀` with paired
+spinor $`\beta_0`,
+$`\langle q'(\alpha u_0, f u_0 + g \beta_0), e_0 \land e_3\rangle = \operatorname{Re}(\alpha \operatorname{conj}(g)) / 2`.
+-/
 theorem inner_quadraticTwoFormPolar_ιMulti_zero_three (hu₀₁ : ‖u₀‖ = 1) (α f g : ℂ) :
     ⟪(quadraticTwoFormPolar o ρ hkl (α • u₀) (f • u₀ + g • pairedSpinor e u₀) : ⋀[ℝ]^2 V),
         ιMulti ℝ 2 ![e 0, e 3]⟫ = (α * conj g).re / 2 := by
@@ -194,10 +243,12 @@ section Deformation
 variable [Fact (finrank ℝ V = 4)]
 
 variable (e) in
-/-- The **gauge-fixing row** of the linearized flat limiting equations at a spinor `ψ`, applied to
-a variation `(b', ζ)` of the connection `a = i b` and of the spinor: the formal `L²` adjoint
-`d₀*(b', ζ) = div b' + Re⟪i ψ, ζ⟫ / 4` of the charge-one infinitesimal gauge action
-`d₀ f = (-df, i f ψ)`, for the coefficient metric `|b'|² + |ζ|² / 4`. -/
+/-- The *gauge-fixing row* of the linearized flat limiting equations at a spinor {lean}`ψ`, applied
+to a variation $`(b', \zeta)` of the connection $`a = i b` and of the spinor: the formal $`L^2`
+adjoint
+$`d_0^*(b', \zeta) = \operatorname{div} b' + \operatorname{Re}\langle i \psi, \zeta\rangle / 4` of
+the charge-one infinitesimal gauge action $`d_0 f = (-df, i f \psi)`, for the coefficient metric
+$`|b'|^2 + |\zeta|^2 / 4`. -/
 def flatDeformationGauge (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ) (ψ ζ : V → positiveHalfSpinors o ρ)
     (y : V) : ℝ :=
   ∑ k, fderiv ℝ (fun y' ↦ b' y' (fun _ ↦ e k)) y (e k) + (⟪I • (ψ y : W), (ζ y : W)⟫_ℂ).re / 4
@@ -212,11 +263,11 @@ theorem flatDeformationGauge_def (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
 variable [FiniteDimensional ℂ W] (hkl : 2 + 2 = finrank ℝ V)
 
 variable (o ρ) in
-/-- The **curvature row** of the linearized flat limiting equations at a spinor `ψ`, applied to a
-variation `(b', ζ)`: the derivative `F' + ⋆F' + q'(ψ, ζ) / 2`, `F' = -db'`, of the flat curvature
-equation `F + ⋆F = ω / 8 - q(ψ) / 2`
-(`sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff`), with the real curvature
-`F = -db` read as a two-vector. -/
+/-- The *curvature row* of the linearized flat limiting equations at a spinor {lean}`ψ`, applied to
+a variation $`(b', \zeta)`: the derivative $`F' + \star F' + q'(\psi, \zeta) / 2`, $`F' = -db'`, of
+the flat curvature equation $`F + \star F = \omega / 8 - q(\psi) / 2`
+({name}`sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff`), with the real curvature
+$`F = -db` read as a two-vector. -/
 def flatDeformationCurvature (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ) (ψ ζ : V → positiveHalfSpinors o ρ)
     (y : V) : ⋀[ℝ]^2 V :=
   (alternatingFormEquiv V 2).symm (-extDeriv b' y) +
@@ -243,9 +294,9 @@ theorem hodgeStar_flatDeformationCurvature (b' : V → V [⋀^Fin 1]→L[ℝ] �
 omit [FiniteDimensional ℂ W]
 
 variable (e) in
-/-- The **Dirac row** of the linearized flat limiting equations at a pair `(b, ψ)`, applied to a
-variation `(b', ζ)`: the derivative `∑ₖ c(eₖ) (∇_{eₖ} ζ + i b'(eₖ) ψ)`, `∇ = d + i b`, of the flat
-Dirac operator `∑ₖ c(eₖ) ∇_{eₖ} ψ`. -/
+/-- The *Dirac row* of the linearized flat limiting equations at a pair $`(b, \psi)`, applied to a
+variation $`(b', \zeta)`: the derivative $`\sum_k c(e_k) (\nabla_{e_k} \zeta + i b'(e_k) \psi)`,
+$`\nabla = d + i b`, of the flat Dirac operator $`\sum_k c(e_k) \nabla_{e_k} \psi`. -/
 def flatDeformationDirac (b b' : V → V [⋀^Fin 1]→L[ℝ] ℝ) (ψ ζ : V → positiveHalfSpinors o ρ)
     (y : V) : W :=
   ∑ k, ρ (ι Q (e k)) (fderiv ℝ (fun y' ↦ (ζ y' : W)) y (e k) +
@@ -265,15 +316,18 @@ end Deformation
 section Pullback
 
 variable (e) in
-/-- The **paired connection** `η₀(z) e⁰ - η₁(z) e¹` on `V = ℂ_base × ℂ_normal` of a plane field
-`η = (η₀, η₁, η₂, η₃)`, pulled back along the normal coordinate `z` (`normalCoord`). It points
-along the base factor; together with the section `η₂ + i η₃` on the paired spinor it is the
-variation through which the plane vortex adjoint operator enters the normal model. -/
+/-- The *paired connection* $`\eta_0(z) e^0 - \eta_1(z) e^1` on
+$`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` of a plane field
+$`\eta = (\eta_0, \eta_1, \eta_2, \eta_3)`, pulled back along the normal coordinate $`z`
+({name}`normalCoord`). It points along the base factor; together with the section
+$`\eta_2 + i \eta_3` on the paired spinor it is the variation through which the plane vortex adjoint
+operator enters the normal model. -/
 def pairedConnection (η : ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) : V [⋀^Fin 1]→L[ℝ] ℝ :=
   ContinuousAlternatingMap.ofSubsingletonLIE (0 : Fin 1)
     (η (normalCoord e y) 0 • innerSL ℝ (e 0) - η (normalCoord e y) 1 • innerSL ℝ (e 1))
 
-/-- The paired connection evaluated on a vector `v`: `η₀(z) ⟪e₀, v⟫ - η₁(z) ⟪e₁, v⟫`. -/
+/-- The paired connection evaluated on a vector {lean}`v`:
+$`\eta_0(z) \langle e_0, v\rangle - \eta_1(z) \langle e_1, v\rangle`. -/
 @[simp]
 theorem pairedConnection_apply (η : ℂ → EuclideanSpace ℝ (Fin 4)) (y v : V) :
     pairedConnection e η y (fun _ ↦ v) =
@@ -303,15 +357,17 @@ end Pullback
 section NormalModel
 
 variable (e) in
-/-- The **connection of the normal model** of a pair of plane fields `(ξ, η)`: the normal
-connection `ξ₀(z) e² + ξ₁(z) e³` of `ξ` (`normalConnection`) plus the paired connection
-`η₀(z) e⁰ - η₁(z) e¹` of `η` (`pairedConnection`), pulled back along the normal coordinate `z`. -/
+/-- The *connection of the normal model* of a pair of plane fields $`(\xi, \eta)`: the normal
+connection $`\xi_0(z) e^2 + \xi_1(z) e^3` of {lean}`ξ` ({name}`normalConnection`) plus the paired
+connection $`\eta_0(z) e^0 - \eta_1(z) e^1` of {lean}`η` ({name}`pairedConnection`), pulled back
+along the normal coordinate $`z`. -/
 def normalModelConnection (ξ η : ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     V [⋀^Fin 1]→L[ℝ] ℝ :=
   normalConnection e ξ y + pairedConnection e η y
 
 /-- The connection of the normal model on a vector:
-`b(v) = η₀(z) ⟪e₀, v⟫ - η₁(z) ⟪e₁, v⟫ + ξ₀(z) ⟪e₂, v⟫ + ξ₁(z) ⟪e₃, v⟫`. -/
+$`b(v) = \eta_0(z) \langle e_0, v\rangle - \eta_1(z) \langle e_1, v\rangle + \xi_0(z) \langle e_2, v\rangle + \xi_1(z) \langle e_3, v\rangle`.
+-/
 @[simp]
 theorem normalModelConnection_apply (ξ η : ℂ → EuclideanSpace ℝ (Fin 4)) (y v : V) :
     normalModelConnection e ξ η y (fun _ ↦ v) =
@@ -321,33 +377,33 @@ theorem normalModelConnection_apply (ξ η : ℂ → EuclideanSpace ℝ (Fin 4))
     pairedConnection_apply, normalCoord_re, normalCoord_im]
   ring
 
-/-- The connection of the normal model of `(ξ, 0)` is the normal connection of `ξ`. -/
+/-- The connection of the normal model of $`(\xi, 0)` is the normal connection of {lean}`ξ`. -/
 @[simp]
 theorem normalModelConnection_zero_right (ξ : ℂ → EuclideanSpace ℝ (Fin 4)) :
     normalModelConnection e ξ 0 = normalConnection e ξ := by
   funext y
   simp [normalModelConnection]
 
-/-- The connection of the normal model on `e₀` is `η₀(z)`. -/
+/-- The connection of the normal model on $`e_0` is $`\eta_0(z)`. -/
 -- These four frame values take priority over the general `normalModelConnection_apply`.
 @[simp high]
 theorem normalModelConnection_apply_zero (ξ η : ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     normalModelConnection e ξ η y (fun _ ↦ e 0) = η (normalCoord e y) 0 := by
   simp [normalModelConnection_apply, e.inner_eq_ite]
 
-/-- The connection of the normal model on `e₁` is `-η₁(z)`. -/
+/-- The connection of the normal model on $`e_1` is $`-\eta_1(z)`. -/
 @[simp high]
 theorem normalModelConnection_apply_one (ξ η : ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     normalModelConnection e ξ η y (fun _ ↦ e 1) = -η (normalCoord e y) 1 := by
   simp [normalModelConnection_apply, e.inner_eq_ite]
 
-/-- The connection of the normal model on `e₂` is `ξ₀(z)`. -/
+/-- The connection of the normal model on $`e_2` is $`\xi_0(z)`. -/
 @[simp high]
 theorem normalModelConnection_apply_two (ξ η : ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     normalModelConnection e ξ η y (fun _ ↦ e 2) = ξ (normalCoord e y) 0 := by
   simp [normalModelConnection_apply, e.inner_eq_ite]
 
-/-- The connection of the normal model on `e₃` is `ξ₁(z)`. -/
+/-- The connection of the normal model on $`e_3` is $`\xi_1(z)`. -/
 @[simp high]
 theorem normalModelConnection_apply_three (ξ η : ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     normalModelConnection e ξ η y (fun _ ↦ e 3) = ξ (normalCoord e y) 1 := by
@@ -356,10 +412,11 @@ theorem normalModelConnection_apply_three (ξ η : ℂ → EuclideanSpace ℝ (F
 variable [Fact (finrank ℝ V = 4)]
 
 variable (e) in
-/-- The **spinor of the normal model** of a pair of plane fields `(ξ, η)`: the section
-`α_ξ = 2 (ξ₂ + i ξ₃)` of `ξ` on the canonical spinor `u₀` plus the section `α_η` of `η` on the
-paired spinor `β₀ = c(e₂) c(e₀) u₀` (`pairedSpinor`), pulled back along the normal coordinate. For
-`η = 0` this is the pullback `α_ξ u₀` of `TauCeti.SeibergWitten.FlatLimit`. -/
+/-- The *spinor of the normal model* of a pair of plane fields $`(\xi, \eta)`: the section
+$`\alpha_{\xi} = 2 (\xi_2 + i \xi_3)` of {lean}`ξ` on the canonical spinor {lean}`u₀` plus the
+section $`\alpha_{\eta}` of {lean}`η` on the paired spinor $`\beta_0 = c(e_2) c(e_0) u_0`
+({name}`pairedSpinor`), pulled back along the normal coordinate. For $`\eta = 0` this is the
+pullback $`\alpha_{\xi} u_0` of {module}`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit`. -/
 def normalModelSpinor (u₀ : positiveHalfSpinors o ρ) (ξ η : ℂ → EuclideanSpace ℝ (Fin 4))
     (y : V) : positiveHalfSpinors o ρ :=
   Vortex.sectionValue ξ (normalCoord e y) • u₀ +
@@ -371,14 +428,14 @@ theorem normalModelSpinor_apply (u₀ : positiveHalfSpinors o ρ)
       Vortex.sectionValue η (normalCoord e y) • pairedSpinor e u₀ :=
   (rfl)
 
-/-- The spinor of the normal model as a spinor of `W`. -/
+/-- The spinor of the normal model as a spinor of {lean}`W`. -/
 theorem coe_normalModelSpinor (u₀ : positiveHalfSpinors o ρ)
     (ξ η : ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     (normalModelSpinor e u₀ ξ η y : W) = Vortex.sectionValue ξ (normalCoord e y) • (u₀ : W) +
       Vortex.sectionValue η (normalCoord e y) • (pairedSpinor e u₀ : W) :=
   (rfl)
 
-/-- The spinor of the normal model of `(ξ, 0)` is `α_ξ u₀`. -/
+/-- The spinor of the normal model of $`(\xi, 0)` is $`\alpha_{\xi} u_0`. -/
 @[simp]
 theorem normalModelSpinor_zero_right (u₀ : positiveHalfSpinors o ρ)
     (ξ : ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
@@ -392,13 +449,13 @@ end NormalModel
 section Family
 
 variable (e) in
-/-- The **connection of the normal model of a family** `(Ξ, Η)` of pairs of plane fields over the
-base, `Ξ (w, ·)` and `Η (w, ·)` being the plane fields over the base point `w`: at `y`, the
-connection of the normal model (`normalModelConnection`) of the plane fields over the base point
-`w(y)` (`baseCoord`). On a vector it is
-`Η₀ ⟪e₀, v⟫ - Η₁ ⟪e₁, v⟫ + Ξ₀ ⟪e₂, v⟫ + Ξ₁ ⟪e₃, v⟫`, evaluated at `(w(y), z(y))`. For families
-independent of the base point it is the connection of the normal model
-(`familyNormalModelConnection_comp_snd`). -/
+/-- The *connection of the normal model of a family* {lean}`(Ξ, Η)` of pairs of plane fields over
+the base, $`\Xi (w, \cdot)` and $`\mathrm{H} (w, \cdot)` being the plane fields over the base point
+$`w`: at {lean}`y`, the connection of the normal model ({name}`normalModelConnection`) of the plane
+fields over the base point $`w(y)` ({name}`baseCoord`). On a vector it is
+$`\mathrm{H}_0 \langle e_0, v\rangle - \mathrm{H}_1 \langle e_1, v\rangle + \Xi_0 \langle e_2, v\rangle + \Xi_1 \langle e_3, v\rangle`,
+evaluated at $`(w(y), z(y))`. For families independent of the base point it is the connection of the
+normal model ({forward}`familyNormalModelConnection_comp_snd`). -/
 def familyNormalModelConnection (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     V [⋀^Fin 1]→L[ℝ] ℝ :=
   normalModelConnection e (fun z ↦ Ξ (baseCoord e y, z)) (fun z ↦ Η (baseCoord e y, z)) y
@@ -420,26 +477,26 @@ theorem familyNormalModelConnection_apply (Ξ Η : ℂ × ℂ → EuclideanSpace
           Ξ (baseCoord e y, normalCoord e y) 1 * ⟪e 3, v⟫ := by
   simp [familyNormalModelConnection]
 
-/-- The connection of the normal model of a family on `e₀` is `Η₀`. -/
+/-- The connection of the normal model of a family on $`e_0` is {forward_lean}`Η₀`. -/
 -- These four frame values take priority over the general `familyNormalModelConnection_apply`.
 @[simp high]
 theorem familyNormalModelConnection_apply_zero (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     familyNormalModelConnection e Ξ Η y (fun _ ↦ e 0) = Η (baseCoord e y, normalCoord e y) 0 := by
   simp [familyNormalModelConnection]
 
-/-- The connection of the normal model of a family on `e₁` is `-Η₁`. -/
+/-- The connection of the normal model of a family on $`e_1` is {forward_lean}`-Η₁`. -/
 @[simp high]
 theorem familyNormalModelConnection_apply_one (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     familyNormalModelConnection e Ξ Η y (fun _ ↦ e 1) = -Η (baseCoord e y, normalCoord e y) 1 := by
   simp [familyNormalModelConnection]
 
-/-- The connection of the normal model of a family on `e₂` is `Ξ₀`. -/
+/-- The connection of the normal model of a family on $`e_2` is $`\Xi_0`. -/
 @[simp high]
 theorem familyNormalModelConnection_apply_two (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     familyNormalModelConnection e Ξ Η y (fun _ ↦ e 2) = Ξ (baseCoord e y, normalCoord e y) 0 := by
   simp [familyNormalModelConnection]
 
-/-- The connection of the normal model of a family on `e₃` is `Ξ₁`. -/
+/-- The connection of the normal model of a family on $`e_3` is $`\Xi_1`. -/
 @[simp high]
 theorem familyNormalModelConnection_apply_three (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     familyNormalModelConnection e Ξ Η y (fun _ ↦ e 3) = Ξ (baseCoord e y, normalCoord e y) 1 := by
@@ -491,9 +548,9 @@ theorem differentiableAt_familyNormalModelConnection
     (0 : Fin 1)).differentiableAt.comp y (((((hc hΗ 0).smul_const _).sub
       ((hc hΗ 1).smul_const _)).add ((hc hΞ 0).smul_const _)).add ((hc hΞ 1).smul_const _))
 
-/-- The derivative along `v` of the coefficient `Η₀` of the connection of the normal model of a
-family on `e₀`: its derivative along the base in the direction `w(v)` plus its derivative along the
-normal plane in the direction `z(v)`. -/
+/-- The derivative along {lean}`v` of the coefficient {forward_lean}`Η₀` of the connection of the
+normal model of a family on $`e_0`: its derivative along the base in the direction $`w(v)` plus its
+derivative along the normal plane in the direction $`z(v)`. -/
 theorem fderiv_familyNormalModelConnection_apply_zero
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y)) (v : V) :
     fderiv ℝ (fun y' ↦ familyNormalModelConnection e Ξ Η y' (fun _ ↦ e 0)) y v =
@@ -503,8 +560,8 @@ theorem fderiv_familyNormalModelConnection_apply_zero
   exact fderiv_comp_baseCoord_normalCoord_apply (c := fun p ↦ Η p 0)
     (differentiableAt_euclidean.1 hΗ 0) v
 
-/-- The derivative along `v` of the coefficient `-Η₁` of the connection of the normal model of a
-family on `e₁`. -/
+/-- The derivative along {lean}`v` of the coefficient {forward_lean}`-Η₁` of the connection of the
+normal model of a family on $`e_1`. -/
 theorem fderiv_familyNormalModelConnection_apply_one
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y)) (v : V) :
     fderiv ℝ (fun y' ↦ familyNormalModelConnection e Ξ Η y' (fun _ ↦ e 1)) y v =
@@ -514,8 +571,8 @@ theorem fderiv_familyNormalModelConnection_apply_one
   rw [fderiv_comp_baseCoord_normalCoord_apply (c := fun p ↦ Η p 1)
     (differentiableAt_euclidean.1 hΗ 1) v]
 
-/-- The derivative along `v` of the coefficient `Ξ₀` of the connection of the normal model of a
-family on `e₂`. -/
+/-- The derivative along {lean}`v` of the coefficient $`\Xi_0` of the connection of the normal model
+of a family on $`e_2`. -/
 theorem fderiv_familyNormalModelConnection_apply_two
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y)) (v : V) :
     fderiv ℝ (fun y' ↦ familyNormalModelConnection e Ξ Η y' (fun _ ↦ e 2)) y v =
@@ -525,8 +582,8 @@ theorem fderiv_familyNormalModelConnection_apply_two
   exact fderiv_comp_baseCoord_normalCoord_apply (c := fun p ↦ Ξ p 0)
     (differentiableAt_euclidean.1 hΞ 0) v
 
-/-- The derivative along `v` of the coefficient `Ξ₁` of the connection of the normal model of a
-family on `e₃`. -/
+/-- The derivative along {lean}`v` of the coefficient $`\Xi_1` of the connection of the normal model
+of a family on $`e_3`. -/
 theorem fderiv_familyNormalModelConnection_apply_three
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y)) (v : V) :
     fderiv ℝ (fun y' ↦ familyNormalModelConnection e Ξ Η y' (fun _ ↦ e 3)) y v =
@@ -539,9 +596,10 @@ theorem fderiv_familyNormalModelConnection_apply_three
 variable [Fact (finrank ℝ V = 4)]
 
 variable (e) in
-/-- The **spinor of the normal model of a family** `(Ξ, Η)` of pairs of plane fields over the
-base: at `y`, the spinor of the normal model (`normalModelSpinor`) of the plane fields over the base
-point `w(y)` (`baseCoord`), that is `α_Ξ u₀ + α_Η β₀` evaluated at `(w(y), z(y))`. -/
+/-- The *spinor of the normal model of a family* {lean}`(Ξ, Η)` of pairs of plane fields over the
+base: at {lean}`y`, the spinor of the normal model ({name}`normalModelSpinor`) of the plane fields
+over the base point $`w(y)` ({name}`baseCoord`), that is
+$`\alpha_{\Xi} u_0 + \alpha_{\mathrm{H}} \beta_0` evaluated at $`(w(y), z(y))`. -/
 def familyNormalModelSpinor (u₀ : positiveHalfSpinors o ρ)
     (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) : positiveHalfSpinors o ρ :=
   normalModelSpinor e u₀ (fun z ↦ Ξ (baseCoord e y, z)) (fun z ↦ Η (baseCoord e y, z)) y
@@ -554,7 +612,9 @@ theorem familyNormalModelSpinor_comp_snd (u₀ : positiveHalfSpinors o ρ)
     familyNormalModelSpinor e u₀ (ξ ∘ Prod.snd) (η ∘ Prod.snd) = normalModelSpinor e u₀ ξ η :=
   (rfl)
 
-/-- The spinor of the normal model of a family at `y`: `α_Ξ u₀ + α_Η β₀` at `(w(y), z(y))`. -/
+/-- The spinor of the normal model of a family at {lean}`y`:
+$`\alpha_{\Xi} u_0 + \alpha_{\mathrm{H}} \beta_0` at $`(w(y), z(y))`.
+-/
 theorem familyNormalModelSpinor_apply (u₀ : positiveHalfSpinors o ρ)
     (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     familyNormalModelSpinor e u₀ Ξ Η y =
@@ -562,7 +622,7 @@ theorem familyNormalModelSpinor_apply (u₀ : positiveHalfSpinors o ρ)
         Vortex.sectionValue (fun z ↦ Η (baseCoord e y, z)) (normalCoord e y) • pairedSpinor e u₀ :=
   (rfl)
 
-/-- The spinor of the normal model of a family as a spinor of `W`. -/
+/-- The spinor of the normal model of a family as a spinor of {lean}`W`. -/
 theorem coe_familyNormalModelSpinor (u₀ : positiveHalfSpinors o ρ)
     (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     (familyNormalModelSpinor e u₀ Ξ Η y : W) =
@@ -581,8 +641,9 @@ theorem familyNormalModelSpinor_add (u₀ : positiveHalfSpinors o ρ)
     PiLp.add_apply, ofReal_add]
   module
 
-/-- A paired family whose section vanishes everywhere does not change the spinor of the normal
-model of a family: the spinor is `α_Ξ u₀ + α_Η β₀`, and `α_Η = 0`. -/
+/-- A paired family whose section vanishes everywhere does not change the spinor of the normal model
+of a family: the spinor is $`\alpha_{\Xi} u_0 + \alpha_{\mathrm{H}} \beta_0`, and
+$`\alpha_{\mathrm{H}} = 0`. -/
 theorem familyNormalModelSpinor_eq_of_sectionValue_eq_zero (u₀ : positiveHalfSpinors o ρ)
     (Ξ : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) {Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)}
     (hΗ : ∀ p : ℂ × ℂ, Vortex.sectionValue (fun z ↦ Η (p.1, z)) p.2 = 0) :
@@ -592,8 +653,8 @@ theorem familyNormalModelSpinor_eq_of_sectionValue_eq_zero (u₀ : positiveHalfS
   rw [hΗ (baseCoord e y, normalCoord e y), ← Pi.zero_def, Vortex.sectionValue_zero]
 
 omit [Fact (finrank ℝ V = 4)] in
-/-- The section `α_Ξ (w, z) = 2 (Ξ₂ + i Ξ₃)` of a family, as a function of `(w, z)`, is
-differentiable where the family is. -/
+/-- The section $`\alpha_{\Xi} (w, z) = 2 (\Xi_2 + i \Xi_3)` of a family, as a function of
+$`(w, z)`, is differentiable where the family is. -/
 private theorem differentiableAt_familySectionValue {Φ : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)}
     {p : ℂ × ℂ} (hΦ : DifferentiableAt ℝ Φ p) :
     DifferentiableAt ℝ (fun q : ℂ × ℂ ↦ Vortex.sectionValue (fun z ↦ Φ (q.1, z)) q.2) p := by
@@ -612,9 +673,10 @@ theorem differentiableAt_familyNormalModelSpinor (u₀ : positiveHalfSpinors o �
     ((differentiableAt_familySectionValue hΗ).smul_const (pairedSpinor e u₀ : W))).comp y
       ((baseCoord e).prod (normalCoord e)).differentiableAt
 
-/-- The derivative of the spinor of the normal model of a family along a vector `v`: the
-derivatives of the sections `α_Ξ` and `α_Η` along the base, in the direction `w(v)`, plus those
-along the normal plane, in the direction `z(v)`, on `u₀` and on `β₀`. -/
+/-- The derivative of the spinor of the normal model of a family along a vector {lean}`v`: the
+derivatives of the sections $`\alpha_{\Xi}` and $`\alpha_{\mathrm{H}}` along the base, in the
+direction $`w(v)`, plus those along the normal plane, in the direction $`z(v)`, on {lean}`u₀` and on
+$`\beta_0`. -/
 theorem fderiv_familyNormalModelSpinor_apply (u₀ : positiveHalfSpinors o ρ)
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y)) (v : V) :
@@ -661,8 +723,8 @@ end Family
 
 section Coupling
 
-/-- The **base coupling of the normal rows**: the linear map `D ↦ D 1 + K (D i)`, with
-`K (v₀, v₁, v₂, v₃) = (-v₁, v₀, v₃, -v₂)`, through which the derivative `D` of the paired
+/-- The *base coupling of the normal rows*: the linear map $`D \mapsto D(1) + K(D(i))`, with
+$`K (v_0, v_1, v_2, v_3) = (-v_1, v_0, v_3, -v_2)`, through which the derivative $`D` of the paired
 family along the base enters the normal rows of the normal model. -/
 def normalBaseCoupling :
     (ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] EuclideanSpace ℝ (Fin 4) where
@@ -674,9 +736,9 @@ def normalBaseCoupling :
     ext i
     fin_cases i <;> simp <;> ring
 
-/-- The **base coupling of the paired rows**: the linear map `D ↦ D 1 + K' (D i)`, with
-`K' (v₀, v₁, v₂, v₃) = (-v₁, v₀, -v₃, v₂)`, through which the derivative `D` of the normal family
-along the base enters the paired rows of the normal model. -/
+/-- The *base coupling of the paired rows*: the linear map $`D \mapsto D(1) + K'(D(i))`, with
+$`K' (v_0, v_1, v_2, v_3) = (-v_1, v_0, -v_3, v_2)`, through which the derivative $`D` of the normal
+family along the base enters the paired rows of the normal model. -/
 def pairedBaseCoupling :
     (ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ] EuclideanSpace ℝ (Fin 4) where
   toFun D := !₂[D 1 0 - D I 1, D 1 1 + D I 0, D 1 2 - D I 3, D 1 3 + D I 2]
@@ -719,15 +781,17 @@ theorem pairedBaseCoupling_apply_two (D : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 
 theorem pairedBaseCoupling_apply_three (D : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)) :
     pairedBaseCoupling D 3 = D 1 3 + D I 2 := (rfl)
 
-/-- `normalBaseCoupling D = D 1 - J' (D i)`, for the complex structure
-`J' = TauCeti.Vortex.targetComplexStructure` on the target of the gauge-fixed operator. -/
+/-- $`\operatorname{normalBaseCoupling}(D) = D(1) - J'(D(i))`, for the complex structure
+{forward_lean}`J' = TauCeti.Vortex.targetComplexStructure` on the target of the gauge-fixed
+operator. -/
 theorem normalBaseCoupling_apply (D : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)) :
     normalBaseCoupling D = D 1 - Vortex.targetComplexStructure (D I) := by
   ext i
   fin_cases i <;> simp
 
-/-- `pairedBaseCoupling D = D 1 + J (D i)`, for the complex structure
-`J = TauCeti.Vortex.variationComplexStructure` on variations of plane vortex fields. -/
+/-- $`\operatorname{pairedBaseCoupling}(D) = D(1) + J(D(i))`, for the complex structure
+{forward_lean}`J = TauCeti.Vortex.variationComplexStructure` on variations of plane vortex fields.
+-/
 theorem pairedBaseCoupling_apply (D : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)) :
     pairedBaseCoupling D = D 1 + Vortex.variationComplexStructure (D I) := by
   ext i
@@ -754,11 +818,12 @@ variable [Fact (finrank ℝ V = 4)] [FiniteDimensional ℂ W] (hQ : ∀ v, Q v =
   (x : ℂ → EuclideanSpace ℝ (Fin 4))
 
 include hQ h₀ h₂ hρ hu₀ in
-/-- **The gauge-fixing row of the normal model of a family**: at the pullback `(b_x, α_x u₀)` of a
-plane field `x`, the gauge-fixing row of the linearized flat limiting equations, applied to the
-normal model of a family `(Ξ, Η)`, is the gauge row of `L_x` on the plane field `Ξ (w, ·)` over the
-base point `w = w(y)`, plus the gauge row `∂_s Η₀ - ∂_t Η₁` (`w = s + i t`) of the base coupling
-of the paired family (`normalBaseCoupling`), at the normal coordinate. -/
+/-- *The gauge-fixing row of the normal model of a family*: at the pullback $`(b_x, \alpha_x u_0)`
+of a plane field {lean}`x`, the gauge-fixing row of the linearized flat limiting equations, applied
+to the normal model of a family {lean}`(Ξ, Η)`, is the gauge row of $`L_x` on the plane field
+$`\Xi (w, \cdot)` over the base point $`w = w(y)`, plus the gauge row
+$`\partial_s \mathrm{H}_0 - \partial_t \mathrm{H}_1` ($`w = s + i t`) of the base coupling of the
+paired family ({name}`normalBaseCoupling`), at the normal coordinate. -/
 theorem flatDeformationGauge_familyNormalModel (hu₀₁ : ‖u₀‖ = 1)
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y)) :
@@ -786,9 +851,9 @@ theorem flatDeformationGauge_familyNormalModel (hu₀₁ : ‖u₀‖ = 1)
     ← hΗ.hasFDerivAt_slice_fst.differentiableAt.fderiv_piLp_apply]
   ring
 
-/-- The curvature row of a variation `(b', ζ)` paired with `e₀ ∧ eⱼ`, where
-`⋆(e₀ ∧ eⱼ) = s eₖ ∧ eₗ`: the curl of `b'` along `e₀ ∧ eⱼ`, plus `s` times its curl along
-`eₖ ∧ eₗ`, plus half the `q'`-coordinate. -/
+/-- The curvature row of a variation $`(b', \zeta)` paired with $`e_0 \land e_j`, where
+$`\star(e_0 \land e_j) = s\, e_k \land e_l`: the curl of {lean}`b'` along $`e_0 \land e_j`, plus
+{lean}`s` times its curl along $`e_k \land e_l`, plus half the $`q'`-coordinate. -/
 private theorem inner_flatDeformationCurvature_ιMulti_zero {b' : V → V [⋀^Fin 1]→L[ℝ] ℝ}
     (hb' : DifferentiableAt ℝ b' y) (ψ ζ : V → positiveHalfSpinors o ρ) {j k l : Fin 4} {s : ℝ}
     (hj : o.hodgeStar hkl (ιMulti ℝ 2 ![e 0, e j]) = s • ιMulti ℝ 2 ![e k, e l]) :
@@ -808,11 +873,12 @@ section Curvature
 
 include hQ hkl he h₀ h₂ hρ hu₀
 
-/-- **The curvature row of the normal model of a family along `e₀ ∧ e₁`**: at the pullback
-`(b_x, α_x u₀)` of a plane field `x`, the curvature row of the linearized flat limiting equations,
-applied to the normal model of a family `(Ξ, Η)`, pairs with `e₀ ∧ e₁` to the first equation row of
-`L_x` on `Ξ (w, ·)`, plus the corresponding row `∂_s Η₁ + ∂_t Η₀` (`w = s + i t`) of the base
-coupling of the paired family, at the normal coordinate. -/
+/-- *The curvature row of the normal model of a family along $`e_0 \land e_1`*: at the pullback
+$`(b_x, \alpha_x u_0)` of a plane field {lean}`x`, the curvature row of the linearized flat limiting
+equations, applied to the normal model of a family {lean}`(Ξ, Η)`, pairs with $`e_0 \land e_1` to
+the first equation row of $`L_x` on $`\Xi (w, \cdot)`, plus the corresponding row
+$`\partial_s \mathrm{H}_1 + \partial_t \mathrm{H}_0` ($`w = s + i t`) of the base coupling of the
+paired family, at the normal coordinate. -/
 theorem inner_flatDeformationCurvature_familyNormalModel_zero_one (hu₀₁ : ‖u₀‖ = 1)
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y)) :
@@ -835,11 +901,11 @@ theorem inner_flatDeformationCurvature_familyNormalModel_zero_one (hu₀₁ : �
     ← hΗ.hasFDerivAt_slice_fst.differentiableAt.fderiv_piLp_apply]
   ring
 
-/-- **The curvature row of the normal model of a family along `e₀ ∧ e₂`**: the curvature row of the
-linearized flat limiting equations at the pullback of `x`, applied to the normal model of a family
-`(Ξ, Η)`, pairs with `e₀ ∧ e₂` to minus the gauge row of `L_x*` on `Η (w, ·)`, minus the
-corresponding row `∂_s Ξ₀ - ∂_t Ξ₁` (`w = s + i t`) of the base coupling of the normal family, at
-the normal coordinate. -/
+/-- *The curvature row of the normal model of a family along $`e_0 \land e_2`*: the curvature row of
+the linearized flat limiting equations at the pullback of {lean}`x`, applied to the normal model of
+a family {lean}`(Ξ, Η)`, pairs with $`e_0 \land e_2` to minus the gauge row of $`L_x^*` on
+$`\mathrm{H} (w, \cdot)`, minus the corresponding row $`\partial_s \Xi_0 - \partial_t \Xi_1`
+($`w = s + i t`) of the base coupling of the normal family, at the normal coordinate. -/
 theorem inner_flatDeformationCurvature_familyNormalModel_zero_two (hu₀₁ : ‖u₀‖ = 1)
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y)) :
@@ -862,11 +928,11 @@ theorem inner_flatDeformationCurvature_familyNormalModel_zero_two (hu₀₁ : �
     ← hΞ.hasFDerivAt_slice_fst.differentiableAt.fderiv_piLp_apply]
   ring
 
-/-- **The curvature row of the normal model of a family along `e₀ ∧ e₃`**: the curvature row of the
-linearized flat limiting equations at the pullback of `x`, applied to the normal model of a family
-`(Ξ, Η)`, pairs with `e₀ ∧ e₃` to minus the curvature row of `L_x*` on `Η (w, ·)`, minus the
-corresponding row `∂_s Ξ₁ + ∂_t Ξ₀` (`w = s + i t`) of the base coupling of the normal family, at
-the normal coordinate. -/
+/-- *The curvature row of the normal model of a family along $`e_0 \land e_3`*: the curvature row of
+the linearized flat limiting equations at the pullback of {lean}`x`, applied to the normal model of
+a family {lean}`(Ξ, Η)`, pairs with $`e_0 \land e_3` to minus the curvature row of $`L_x^*` on
+$`\mathrm{H} (w, \cdot)`, minus the corresponding row $`\partial_s \Xi_1 + \partial_t \Xi_0`
+($`w = s + i t`) of the base coupling of the normal family, at the normal coordinate. -/
 theorem inner_flatDeformationCurvature_familyNormalModel_zero_three (hu₀₁ : ‖u₀‖ = 1)
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y)) :
@@ -892,10 +958,10 @@ theorem inner_flatDeformationCurvature_familyNormalModel_zero_three (hu₀₁ : 
 end Curvature
 
 omit [FiniteDimensional ℂ W] in
-/-- The Dirac row of the normal model of a family, split along the canonical spinor `u₀` and the
-paired spinor `β₀`: the `k`-th summand is `c(e_k)` applied to `X_k u₀ + Y_k β₀`, with `X_k` and
-`Y_k` the covariant derivatives of the two sections, along the base and the normal plane, `X_k`
-including the connection variation times `α_x`. -/
+/-- The Dirac row of the normal model of a family, split along the canonical spinor {lean}`u₀` and
+the paired spinor $`\beta_0`: the $`k`-th summand is $`c(e_k)` applied to $`X_k u_0 + Y_k \beta_0`,
+with $`X_k` and $`Y_k` the covariant derivatives of the two sections, along the base and the normal
+plane, $`X_k` including the connection variation times $`\alpha_x`. -/
 private theorem flatDeformationDirac_familyNormalModel_eq_sum
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y)) :
@@ -924,13 +990,14 @@ private theorem flatDeformationDirac_familyNormalModel_eq_sum
   module
 
 include hQ h₀ h₂ hu₀ in
-/-- **The Dirac row of the normal model of a family**: at the pullback `(b_x, α_x u₀)` of a plane
-field `x`, the Dirac row of the linearized flat limiting equations, applied to the normal model of
-a family `(Ξ, Η)`, is `2 (P₂ + i P₃) c(e₀) u₀ + 2 (N₂ + i N₃) c(e₂) u₀` at the normal coordinate,
-where `N = L_x Ξ (w, ·) + normalBaseCoupling (D_w Η)` and
-`P = L_x* Η (w, ·) + pairedBaseCoupling (D_w Ξ)`, `D_w Φ` being the real derivative of the base
-slice `Φ (·, z(y))` at `w = w(y)`. Along the base, the paired family thus enters
-the normal rows and the normal family the paired rows. -/
+/-- *The Dirac row of the normal model of a family*: at the pullback $`(b_x, \alpha_x u_0)` of a
+plane field {lean}`x`, the Dirac row of the linearized flat limiting equations, applied to the
+normal model of a family {lean}`(Ξ, Η)`, is
+$`2 (P_2 + i P_3) c(e_0) u_0 + 2 (N_2 + i N_3) c(e_2) u_0` at the normal coordinate, where
+$`N = L_x \Xi (w, \cdot) + \operatorname{normalBaseCoupling}(D_w \mathrm{H})` and
+$`P = L_x^* \mathrm{H} (w, \cdot) + \operatorname{pairedBaseCoupling}(D_w \Xi)`, $`D_w \Phi` being
+the real derivative of the base slice $`\Phi (\cdot, z(y))` at $`w = w(y)`. Along the base, the
+paired family thus enters the normal rows and the normal family the paired rows. -/
 theorem flatDeformationDirac_familyNormalModel
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y))
     (hΗ : DifferentiableAt ℝ Η (baseCoord e y, normalCoord e y)) :
@@ -993,10 +1060,11 @@ theorem flatDeformationDirac_familyNormalModel
 constant along the base, for which both base couplings vanish. -/
 
 include hQ h₀ h₂ hρ hu₀ in
-/-- **The gauge-fixing row of the normal model is the gauge row of `L_x`**: at the pullback
-`(b_x, α_x u₀)` of a plane field `x`, the gauge-fixing row of the linearized flat limiting
-equations, applied to the normal model of `(ξ, η)`, is `d₀* ξ = gaugeAdjoint x ξ` at the normal
-coordinate. The paired variation `η` does not enter. -/
+/-- *The gauge-fixing row of the normal model is the gauge row of $`L_x`*: at the pullback
+$`(b_x, \alpha_x u_0)` of a plane field {lean}`x`, the gauge-fixing row of the linearized flat
+limiting equations, applied to the normal model of $`(\xi, \eta)`, is
+$`d_0^*(\xi) = \operatorname{gaugeAdjoint}(x, \xi)` at the normal coordinate. The paired variation
+{lean}`η` does not enter. -/
 theorem flatDeformationGauge_normalModel (hu₀₁ : ‖u₀‖ = 1)
     (hξ : DifferentiableAt ℝ ξ (normalCoord e y)) (hη : DifferentiableAt ℝ η (normalCoord e y)) :
     flatDeformationGauge e (normalModelConnection e ξ η) (normalModelSpinor e u₀ x 0)
@@ -1010,10 +1078,10 @@ section Curvature
 
 include hQ hkl he h₀ h₂ hρ hu₀
 
-/-- **The curvature row of the normal model along `e₀ ∧ e₁` is the curvature row of `L_x`**: at
-the pullback `(b_x, α_x u₀)` of a plane field `x`, the curvature row of the linearized flat
-limiting equations, applied to the normal model of `(ξ, η)`, pairs with `e₀ ∧ e₁` to the first
-equation row `(L_x ξ)₁` at the normal coordinate. -/
+/-- *The curvature row of the normal model along $`e_0 \land e_1` is the curvature row of $`L_x`*:
+at the pullback $`(b_x, \alpha_x u_0)` of a plane field {lean}`x`, the curvature row of the
+linearized flat limiting equations, applied to the normal model of $`(\xi, \eta)`, pairs with
+$`e_0 \land e_1` to the first equation row $`(L_x \xi)_1` at the normal coordinate. -/
 theorem inner_flatDeformationCurvature_normalModel_zero_one (hu₀₁ : ‖u₀‖ = 1)
     (hξ : DifferentiableAt ℝ ξ (normalCoord e y)) (hη : DifferentiableAt ℝ η (normalCoord e y)) :
     ⟪flatDeformationCurvature o ρ hkl (normalModelConnection e ξ η) (normalModelSpinor e u₀ x 0)
@@ -1023,9 +1091,10 @@ theorem inner_flatDeformationCurvature_normalModel_zero_one (hu₀₁ : ‖u₀�
     (Ξ := ξ ∘ Prod.snd) (Η := η ∘ Prod.snd) hu₀₁ (differentiableAt_comp_snd_iff.2 hξ)
     (differentiableAt_comp_snd_iff.2 hη)
 
-/-- **The curvature row of the normal model along `e₀ ∧ e₂` is minus the gauge row of `L_x*`**:
-the curvature row of the linearized flat limiting equations at the pullback of `x`, applied to the
-normal model of `(ξ, η)`, pairs with `e₀ ∧ e₂` to `-(L_x* η)₀` at the normal coordinate. -/
+/-- *The curvature row of the normal model along $`e_0 \land e_2` is minus the gauge row of
+$`L_x^*`*: the curvature row of the linearized flat limiting equations at the pullback of {lean}`x`,
+applied to the normal model of $`(\xi, \eta)`, pairs with $`e_0 \land e_2` to $`-(L_x^* \eta)_0` at
+the normal coordinate. -/
 theorem inner_flatDeformationCurvature_normalModel_zero_two (hu₀₁ : ‖u₀‖ = 1)
     (hξ : DifferentiableAt ℝ ξ (normalCoord e y)) (hη : DifferentiableAt ℝ η (normalCoord e y)) :
     ⟪flatDeformationCurvature o ρ hkl (normalModelConnection e ξ η) (normalModelSpinor e u₀ x 0)
@@ -1035,10 +1104,10 @@ theorem inner_flatDeformationCurvature_normalModel_zero_two (hu₀₁ : ‖u₀�
     (Ξ := ξ ∘ Prod.snd) (Η := η ∘ Prod.snd) hu₀₁ (differentiableAt_comp_snd_iff.2 hξ)
     (differentiableAt_comp_snd_iff.2 hη)
 
-/-- **The curvature row of the normal model along `e₀ ∧ e₃` is minus the curvature row of
-`L_x*`**: the curvature row of the linearized flat limiting equations at the pullback of `x`,
-applied to the normal model of `(ξ, η)`, pairs with `e₀ ∧ e₃` to `-(L_x* η)₁` at the normal
-coordinate. -/
+/-- *The curvature row of the normal model along $`e_0 \land e_3` is minus the curvature row of
+$`L_x^*`*: the curvature row of the linearized flat limiting equations at the pullback of {lean}`x`,
+applied to the normal model of $`(\xi, \eta)`, pairs with $`e_0 \land e_3` to $`-(L_x^* \eta)_1` at
+the normal coordinate. -/
 theorem inner_flatDeformationCurvature_normalModel_zero_three (hu₀₁ : ‖u₀‖ = 1)
     (hξ : DifferentiableAt ℝ ξ (normalCoord e y)) (hη : DifferentiableAt ℝ η (normalCoord e y)) :
     ⟪flatDeformationCurvature o ρ hkl (normalModelConnection e ξ η) (normalModelSpinor e u₀ x 0)
@@ -1061,12 +1130,12 @@ theorem differentiableAt_normalModelSpinor (hξ : DifferentiableAt ℝ ξ (norma
       (normalCoord e).differentiableAt
 
 include hQ h₀ h₂ hu₀ in
-/-- **The Dirac row of the normal model is the `∂bar`-row of `L_x` plus that of `L_x*`**: at the
-pullback `(b_x, α_x u₀)` of a plane field `x`, the Dirac row of the linearized flat limiting
-equations, applied to the normal model of `(ξ, η)`, is
-`2 ((L_x* η)₂ + i (L_x* η)₃) c(e₀) u₀ + 2 ((L_x ξ)₂ + i (L_x ξ)₃) c(e₂) u₀` at the normal
-coordinate. The two frame vectors `c(e₀) u₀` and `c(e₂) u₀` of `W⁻` thus carry the paired and the
-normal block respectively. -/
+/-- *The Dirac row of the normal model is the $`\bar{\partial}`-row of $`L_x` plus that of
+$`L_x^*`*: at the pullback $`(b_x, \alpha_x u_0)` of a plane field {lean}`x`, the Dirac row of the
+linearized flat limiting equations, applied to the normal model of $`(\xi, \eta)`, is
+$`2 ((L_x^* \eta)_2 + i (L_x^* \eta)_3) c(e_0) u_0 + 2 ((L_x \xi)_2 + i (L_x \xi)_3) c(e_2) u_0` at
+the normal coordinate. The two frame vectors $`c(e_0) u_0` and $`c(e_2) u_0` of $`W^-` thus carry
+the paired and the normal block respectively. -/
 theorem flatDeformationDirac_normalModel (hξ : DifferentiableAt ℝ ξ (normalCoord e y))
     (hη : DifferentiableAt ℝ η (normalCoord e y)) :
     flatDeformationDirac e (normalModelConnection e x 0) (normalModelConnection e ξ η)
@@ -1092,12 +1161,13 @@ variable [FiniteDimensional ℂ W] (hQ : ∀ v, Q v = -‖v‖ ^ 2)
   {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The kernel of the normal model of a family at a point**: at the pullback `(b_x, α_x u₀)` of
-a plane field `x`, the three rows of the linearized flat limiting equations vanish at `y` on the
-normal model of a family `(Ξ, Η)` exactly when, at the base point `w = w(y)` and the normal
-coordinate `z = z(y)`, `L_x Ξ (w, ·) + normalBaseCoupling (D_w Η)` and
-`L_x* Η (w, ·) + pairedBaseCoupling (D_w Ξ)` vanish, `D_w Φ` being the real derivative of the base
-slice `Φ (·, z)` at `w`. -/
+/-- *The kernel of the normal model of a family at a point*: at the pullback $`(b_x, \alpha_x u_0)`
+of a plane field {lean}`x`, the three rows of the linearized flat limiting equations vanish at
+{lean}`y` on the normal model of a family {lean}`(Ξ, Η)` exactly when, at the base point $`w = w(y)`
+and the normal coordinate $`z = z(y)`,
+$`L_x \Xi (w, \cdot) + \operatorname{normalBaseCoupling}(D_w \mathrm{H})` and
+$`L_x^* \mathrm{H} (w, \cdot) + \operatorname{pairedBaseCoupling}(D_w \Xi)` vanish, $`D_w \Phi`
+being the real derivative of the base slice $`\Phi (\cdot, z)` at $`w`. -/
 theorem flatDeformation_familyNormalModel_eq_zero_iff (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)} {y : V} (hu₀₁ : ‖u₀‖ = 1)
     (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y))
@@ -1135,10 +1205,10 @@ theorem flatDeformation_familyNormalModel_eq_zero_iff (x : ℂ → EuclideanSpac
   tauto
 
 include hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The kernel of the normal model at a point is `ker L_x ⊕ ker L_x*`**: at the pullback
-`(b_x, α_x u₀)` of a plane field `x`, the three rows of the linearized flat limiting equations
-vanish at `y` on the normal model of `(ξ, η)` exactly when `L_x ξ` and `L_x* η` vanish at the
-normal coordinate of `y`. -/
+/-- *The kernel of the normal model at a point is $`\ker L_x \oplus \ker L_x^*`*: at the pullback
+$`(b_x, \alpha_x u_0)` of a plane field {lean}`x`, the three rows of the linearized flat limiting
+equations vanish at {lean}`y` on the normal model of $`(\xi, \eta)` exactly when $`L_x \xi` and
+$`L_x^* \eta` vanish at the normal coordinate of {lean}`y`. -/
 theorem flatDeformation_normalModel_eq_zero_iff (x : ℂ → EuclideanSpace ℝ (Fin 4))
     {ξ η : ℂ → EuclideanSpace ℝ (Fin 4)} {y : V} (hu₀₁ : ‖u₀‖ = 1)
     (hξ : DifferentiableAt ℝ ξ (normalCoord e y)) (hη : DifferentiableAt ℝ η (normalCoord e y)) :

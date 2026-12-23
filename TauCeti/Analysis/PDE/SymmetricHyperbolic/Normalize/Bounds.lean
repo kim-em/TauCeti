@@ -9,33 +9,37 @@ public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Normalize.Basic
 import TauCeti.Analysis.Calculus.ContDiff.Matrix
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Matrix.Rpow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded coefficients of the normalized system
 
-Let the time coefficient of `S` satisfy `λ • 1 ≤ A⁰` for some `0 < λ`, as it does when `S` is
-symmetric hyperbolic, and let its coefficients be smooth with bounded derivatives of every order
-(the class `C_b^∞`), each matrix coefficient being differentiated and bounded entrywise as a map
-into `Fin N → Fin N → ℝ`. Then the coefficients `Aʲ' = P Aʲ P` and
-`B' = P (A⁰ ∂ₜP + Σⱼ Aʲ ∂ⱼP + B P)` of the normalized system `S.normalize`, where
-`P = (A⁰)^{-1/2}`, are again smooth with bounded derivatives of every order. The time coefficient
-of `S.normalize` is the constant `1`.
+Let the time coefficient of $`S` satisfy $`\lambda \cdot 1 \le A^0` for some $`0 < \lambda`, as it
+does when $`S` is symmetric hyperbolic, and let its coefficients be smooth with bounded derivatives
+of every order (the class $`C_b^{\infty}`), each matrix coefficient being differentiated and bounded
+entrywise as a map into {forward_lean}`Fin N → Fin N → ℝ`. Then the coefficients
+$`A^{j\prime} = P A^j P` and $`B' = P (A^0 \partial_t P + \sum_j A^j \partial_j P + B P)` of the
+normalized system {name}`TauCeti.SymmetricHyperbolic.LinearSystem.normalize` of $`S`, where
+$`P = (A^0)^{-1/2}`, are again smooth with bounded derivatives of every order. The time coefficient
+of $`\operatorname{normalize}(S)` is the constant $`1`.
 
-The inverse square root `P` has bounded derivatives by
-`ContDiff.exists_bound_iteratedFDeriv_sqrt_comp`, with the lower bound `λ • 1 ≤ A⁰` assumed and
-the upper bound given by the bound on the values of `A⁰`. The derivatives `∂ₜP` and `∂ⱼP` are
-the derivative of `P` applied to fixed vectors
-(`TauCeti.SymmetricHyperbolic.matDt_eq_fderiv_apply` and
-`TauCeti.SymmetricHyperbolic.matDx_eq_fderiv_apply`), and products and sums of matrix fields
-preserve bounded derivatives (`TauCeti.matrix_mul_mem_smoothBoundedDerivatives`), so each step
-stays in the subspace `TauCeti.smoothBoundedDerivatives`.
+The inverse square root $`P` has bounded derivatives by
+{name}`ContDiff.exists_bound_iteratedFDeriv_sqrt_comp`, with the lower bound
+$`\lambda \cdot 1 \le A^0` assumed and the upper bound given by the bound on the values of $`A^0`.
+The derivatives $`\partial_t P` and $`\partial_j P` are the derivative of $`P` applied to fixed
+vectors ({name}`TauCeti.SymmetricHyperbolic.matDt_eq_fderiv_apply` and
+{name}`TauCeti.SymmetricHyperbolic.matDx_eq_fderiv_apply`), and products and sums of matrix fields
+preserve bounded derivatives ({name}`TauCeti.matrix_mul_mem_smoothBoundedDerivatives`), so each step
+stays in the subspace {name}`TauCeti.smoothBoundedDerivatives`.
 
 ## Main results
 
-* `LinearSystem.contDiff_and_exists_bound_iteratedFDeriv_normalize_A`:
-  the spatial coefficients of `S.normalize` are `C_b^∞`.
-* `LinearSystem.contDiff_and_exists_bound_iteratedFDeriv_normalize_B`:
-  the zeroth-order coefficient of `S.normalize` is `C_b^∞`.
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.contDiff_and_exists_bound_iteratedFDeriv_normalize_A)}`LinearSystem.contDiff_and_exists_bound_iteratedFDeriv_normalize_A`:
+  the spatial coefficients of $`\operatorname{normalize}(S)` are $`C_b^{\infty}`.
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.contDiff_and_exists_bound_iteratedFDeriv_normalize_B)}`LinearSystem.contDiff_and_exists_bound_iteratedFDeriv_normalize_B`:
+  the zeroth-order coefficient of $`\operatorname{normalize}(S)` is $`C_b^{\infty}`.
 -/
 
 public section
@@ -49,7 +53,9 @@ namespace LinearSystem
 
 variable {n N : ℕ} {lowerBound : ℝ}
 
-/-- If `λ • 1 ≤ A⁰` for some `0 < λ` and `A⁰` is `C_b^∞`, then so is `P = (A⁰)^{-1/2}`. -/
+/-- If $`\lambda \cdot 1 \le A^0` for some $`0 < \lambda` and $`A^0` is $`C_b^{\infty}`, then so is
+$`P = (A^0)^{-1/2}`.
+-/
 private theorem invSqrtA0_mem_smoothBoundedDerivatives (S : LinearSystem n N)
     (hc : 0 < lowerBound)
     (hlower : ∀ t x, lowerBound • (1 : Matrix (Fin N) (Fin N) ℝ) ≤ S.A0 t x)
@@ -72,10 +78,10 @@ private theorem invSqrtA0_mem_smoothBoundedDerivatives (S : LinearSystem n N)
     refine ⟨C', fun p ↦ ?_⟩
     simpa only [LinearSystem.invSqrtA0_def] using (hC' m le_rfl p).2
 
-/-- **The spatial coefficients of the normalized system are `C_b^∞`.** If `λ • 1 ≤ A⁰` for some
-`0 < λ` (as under symmetric hyperbolicity) and the coefficients `A⁰` and `Aʲ` are smooth with
-bounded derivatives of every order, entrywise, then so is the coefficient `P Aʲ P` of
-`S.normalize`, where `P = (A⁰)^{-1/2}`. -/
+/-- *The spatial coefficients of the normalized system are $`C_b^{\infty}`.* If
+$`\lambda \cdot 1 \le A^0` for some $`0 < \lambda` (as under symmetric hyperbolicity) and the
+coefficients $`A^0` and $`A^j` are smooth with bounded derivatives of every order, entrywise, then
+so is the coefficient $`P A^j P` of {lean}`S.normalize`, where $`P = (A^0)^{-1/2}`. -/
 theorem contDiff_and_exists_bound_iteratedFDeriv_normalize_A
     (S : LinearSystem n N) (hc : 0 < lowerBound)
     (hlower : ∀ t x, lowerBound • (1 : Matrix (Fin N) (Fin N) ℝ) ≤ S.A0 t x)
@@ -99,10 +105,11 @@ theorem contDiff_and_exists_bound_iteratedFDeriv_normalize_A
   exact (mem_smoothBoundedDerivatives _ _ _).1 <|
     matrix_mul_mem_smoothBoundedDerivatives (matrix_mul_mem_smoothBoundedDerivatives hP hA') hP
 
-/-- **The zeroth-order coefficient of the normalized system is `C_b^∞`.** If `λ • 1 ≤ A⁰` for
-some `0 < λ` (as under symmetric hyperbolicity) and the coefficients `A⁰`, `Aʲ` and `B` are
-smooth with bounded derivatives of every order, entrywise, then so is the coefficient
-`P (A⁰ ∂ₜP + Σⱼ Aʲ ∂ⱼP + B P)` of `S.normalize`, where `P = (A⁰)^{-1/2}`. -/
+/-- *The zeroth-order coefficient of the normalized system is $`C_b^{\infty}`.* If
+$`\lambda \cdot 1 \le A^0` for some $`0 < \lambda` (as under symmetric hyperbolicity) and the
+coefficients $`A^0`, $`A^j` and {name}`B` are smooth with bounded derivatives of every order,
+entrywise, then so is the coefficient $`P (A^0 \partial_t P + \sum_j A^j \partial_j P + B P)` of
+{lean}`S.normalize`, where $`P = (A^0)^{-1/2}`. -/
 theorem contDiff_and_exists_bound_iteratedFDeriv_normalize_B
     (S : LinearSystem n N) (hc : 0 < lowerBound)
     (hlower : ∀ t x, lowerBound • (1 : Matrix (Fin N) (Fin N) ℝ) ≤ S.A0 t x)

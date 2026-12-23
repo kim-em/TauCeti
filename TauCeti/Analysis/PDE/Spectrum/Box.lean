@@ -18,48 +18,54 @@ import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Orthogonality
 import TauCeti.LinearAlgebra.QuadraticForm.IntegerPoints
 import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirichlet spectrum of `-Δ` on a box
+# The Dirichlet spectrum of $`-\Delta` on a box
 
-On a product of bounded intervals `(aᵢ,bᵢ)`, the products
-`∏ᵢ sin (kᵢ π (xᵢ - aᵢ) / (bᵢ - aᵢ))`, with positive integer indices, are nonzero
-Dirichlet eigenfunctions of `-Δ`, with eigenvalue `∑ᵢ (kᵢ π / (bᵢ - aᵢ))²`.
+On a product of bounded intervals $`(a_i,b_i)`, the products
+$`\prod_i \sin(k_i \pi (x_i - a_i) / (b_i - a_i))`, with positive integer indices, are nonzero
+Dirichlet eigenfunctions of $`-\Delta`, with eigenvalue $`\sum_i (k_i \pi / (b_i - a_i))^2`.
 We prove the classical equation and vanishing on the frontier, then realize these functions
-in `H¹₀` with their weak eigenfunction identity. No smoothness of the boundary is needed.
+in $`H^1_0` with their weak eigenfunction identity. No smoothness of the boundary is needed.
 
-Conversely, these separated modes exhaust the spectrum. They are complete: a function integrable
-on the box and orthogonal to all of them vanishes
-(`TauCeti.PDE.ae_eq_zero_of_forall_setIntegral_mul_boxSineMode_eq_zero`, from the completeness
-of the product sine system `TauCeti.ae_eq_zero_of_forall_setIntegral_mul_prod_sin_eq_zero`). The
-energy form of `-Δ` is symmetric, so an eigenfunction with eigenvalue `κ` is orthogonal to the
-modes with other eigenvalues; subtracting its projection onto the finitely many modes with
-eigenvalue `κ` leaves a function orthogonal to every mode. Hence every Dirichlet eigenfunction is
-a finite combination of separated modes with the same eigenvalue
-(`TauCeti.PDE.exists_finset_value_ae_eq_sum_boxSineMode`), and the Dirichlet eigenvalues of `-Δ`
-on the box are exactly the sums `∑ᵢ (kᵢ π / (bᵢ - aᵢ))²`
-(`TauCeti.PDE.isDirichletEigenvalue_laplacian_boxDomain_iff`).
+Conversely, these separated modes exhaust the spectrum. They are complete: a function integrable on
+the box and orthogonal to all of them vanishes
+({forward}`TauCeti.PDE.ae_eq_zero_of_forall_setIntegral_mul_boxSineMode_eq_zero`, from the
+completeness of the product sine system
+{name}`TauCeti.ae_eq_zero_of_forall_setIntegral_mul_prod_sin_eq_zero`). The energy form of
+$`-\Delta` is symmetric, so an eigenfunction with eigenvalue $`\kappa` is orthogonal to the modes
+with other eigenvalues; subtracting its projection onto the finitely many modes with eigenvalue
+$`\kappa` leaves a function orthogonal to every mode. Hence every Dirichlet eigenfunction is a
+finite combination of separated modes with the same eigenvalue
+({forward}`TauCeti.PDE.exists_finset_value_ae_eq_sum_boxSineMode`), and the Dirichlet eigenvalues of
+$`-\Delta` on the box are exactly the sums $`\sum_i (k_i \pi / (b_i - a_i))^2`
+({forward}`TauCeti.PDE.isDirichletEigenvalue_laplacian_boxDomain_iff`).
 
-Distinct separated modes are orthogonal in `L²` of the box
-(`TauCeti.PDE.setIntegral_boxSineMode_mul_boxSineMode_eq_zero`): by Fubini the integral is a
-product of one-dimensional integrals, and the factor of a coordinate where the indices differ
-vanishes (`TauCeti.integral_sin_mul_sin_eq_zero_of_ne`). So the modes with eigenvalue `κ` form a
-basis of the eigenspace, and the multiplicity of `κ`, the dimension of the eigenspace of the
-Dirichlet solution operator for `κ⁻¹`, is the number of positive multi-indices with
-`∑ᵢ (kᵢ π / (bᵢ - aᵢ))² = κ` (`TauCeti.PDE.finrank_eigenspace_dirichletSolutionOperator_boxDomain`).
-An eigenvalue may have several separated modes: on `(0, π)²` the value `5 = 1² + 2² = 2² + 1²` is
-attained twice, and is an eigenvalue of multiplicity `2`.
+Distinct separated modes are orthogonal in $`L^2` of the box
+({forward}`TauCeti.PDE.setIntegral_boxSineMode_mul_boxSineMode_eq_zero`): by Fubini the integral is
+a product of one-dimensional integrals, and the factor of a coordinate where the indices differ
+vanishes ({name}`TauCeti.integral_sin_mul_sin_eq_zero_of_ne`). So the modes with eigenvalue
+$`\kappa` form a basis of the eigenspace, and the multiplicity of $`\kappa`, the dimension of the
+eigenspace of the Dirichlet solution operator for $`\kappa^{-1}`, is the number of positive
+multi-indices with $`\sum_i (k_i \pi / (b_i - a_i))^2 = \kappa`
+({forward}`TauCeti.PDE.finrank_eigenspace_dirichletSolutionOperator_boxDomain`). An eigenvalue may
+have several separated modes: on $`(0, \pi)^2` the value $`5 = 1^2 + 2^2 = 2^2 + 1^2` is attained
+twice, and is an eigenvalue of multiplicity $`2`.
 
-On the Euclidean plane, an integral over the rectangle `boxDomain a b` is the iterated integral
-over its sides (`TauCeti.PDE.setIntegral_boxDomain_eq_intervalIntegral`).
+On the Euclidean plane, an integral over the rectangle {name}`TauCeti.PDE.boxDomain` of $`a` and
+$`b` is the iterated integral over its sides
+({forward}`TauCeti.PDE.setIntegral_boxDomain_eq_intervalIntegral`).
 
 The passage from classical to weak eigenfunctions uses
-`TauCeti.PDE.exists_value_ae_eq_and_energyFormH1_eq_of_laplacian_eq`.
-The coordinate calculation uses `TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_single_self`.
+{name}`TauCeti.PDE.exists_value_ae_eq_and_energyFormH1_eq_of_laplacian_eq`. The coordinate
+calculation uses {name}`TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_single_self`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.5.1 (Dirichlet eigenvalues and
+* L. C. Evans, _Partial Differential Equations_, §6.5.1 (Dirichlet eigenvalues and
   separation of variables).
 -/
 
@@ -74,7 +80,7 @@ namespace TauCeti.PDE
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The product of the open intervals `(aᵢ,bᵢ)` in Euclidean space. -/
+/-- The product of the open intervals $`(a_i,b_i)` in Euclidean space. -/
 def boxDomain (a b : ι → ℝ) : Opens (EuclideanSpace ℝ ι) :=
   ⟨⋂ i, (fun x : EuclideanSpace ℝ ι ↦ x i) ⁻¹' Ioo (a i) (b i),
     isOpen_iInter_of_finite fun i ↦ isOpen_Ioo.preimage
@@ -115,7 +121,8 @@ theorem exists_eq_endpoint_of_mem_frontier_boxDomain {a b : ι → ℝ}
     ⟨lt_of_le_of_ne (hc i).1 (h i).1.symm, lt_of_le_of_ne (hc i).2 (h i).2⟩
   exact disjoint_frontier_iff_isOpen.mpr (boxDomain a b).isOpen |>.notMem_of_mem_right hi hx
 
-/-- A box `∏ⱼ (aⱼ, bⱼ)` with `aⱼ < bⱼ` for every `j` is nonempty: it contains its centre. -/
+/-- A box $`\prod_j (a_j, b_j)` with $`a_j < b_j` for every $`j` is nonempty: it contains its
+centre. -/
 theorem nonempty_boxDomain {a b : ι → ℝ} (hab : ∀ j, a j < b j) :
     (boxDomain a b : Set (EuclideanSpace ℝ ι)).Nonempty :=
   ⟨WithLp.toLp 2 fun j ↦ (a j + b j) / 2, mem_boxDomain.2 fun j ↦
@@ -129,7 +136,7 @@ theorem integrableOn_boxDomain {E : Type*} [NormedAddCommGroup E] {a b : ι → 
     IntegrableOn F (boxDomain a b) mu :=
   (hF.integrableOn_compact (isBounded_boxDomain a b).isCompact_closure).mono_set subset_closure
 
-/-- The volume of the box `∏ᵢ (aᵢ, bᵢ)` is `∏ᵢ (bᵢ - aᵢ)⁺`. -/
+/-- The volume of the box $`\prod_i (a_i, b_i)` is $`\prod_i (b_i - a_i)^+`. -/
 @[simp]
 theorem volume_boxDomain (a b : ι → ℝ) :
     volume (boxDomain a b : Set (EuclideanSpace ℝ ι)) = ∏ i, ENNReal.ofReal (b i - a i) := by
@@ -140,8 +147,8 @@ theorem volume_boxDomain (a b : ι → ℝ) :
   rw [hpre, (PiLp.volume_preserving_ofLp ι).measure_preimage
     (MeasurableSet.univ_pi fun _ ↦ measurableSet_Ioo).nullMeasurableSet, Real.volume_pi_Ioo]
 
-/-- The line through `x` parallel to the `i`-th axis meets the box in its `i`-th side exactly when
-the other coordinates of `x` lie in the box. -/
+/-- The line through {lean}`x` parallel to the {lean}`i`-th axis meets the box in its {lean}`i`-th
+side exactly when the other coordinates of {lean}`x` lie in the box. -/
 theorem toLp_update_mem_boxDomain_iff [DecidableEq ι] {a b : ι → ℝ} {i : ι} (x : ι → ℝ)
     (t : ℝ) :
     WithLp.toLp 2 (Function.update x i t) ∈ (boxDomain a b : Set (EuclideanSpace ℝ ι)) ↔
@@ -153,7 +160,7 @@ theorem toLp_update_mem_boxDomain_iff [DecidableEq ι] {a b : ι → ℝ} {i : �
     simpa using h.1
   · simpa [hj] using h.2 j hj
 
-/-- A part of the hyperplane `xᵢ = aᵢ` misses the box `∏ⱼ (aⱼ, bⱼ)`. -/
+/-- A part of the hyperplane $`x_i = a_i` misses the box $`\prod_j (a_j, b_j)`. -/
 theorem disjoint_boxDomain_of_forall_apply_eq_left {a b : ι → ℝ} {i : ι}
     {Γ : Set (EuclideanSpace ℝ ι)} (hΓ : ∀ x ∈ Γ, x i = a i) :
     Disjoint Γ (boxDomain a b : Set (EuclideanSpace ℝ ι)) :=
@@ -162,9 +169,9 @@ theorem disjoint_boxDomain_of_forall_apply_eq_left {a b : ι → ℝ} {i : ι}
     rw [hΓ x hx] at this
     exact lt_irrefl _ this
 
-/-- Along the line through `x` parallel to the `i`-th axis, the integral over the box is the
-integral over the `i`-th side when the other coordinates of `x` lie in the box, and `0`
-otherwise. -/
+/-- Along the line through {lean}`x` parallel to the {lean}`i`-th axis, the integral over the box is
+the integral over the {lean}`i`-th side when the other coordinates of {lean}`x` lie in the box, and
+$`0` otherwise. -/
 theorem lintegral_indicator_boxDomain_toLp_update [DecidableEq ι] {a b : ι → ℝ} {i : ι}
     (F : EuclideanSpace ℝ ι → ENNReal) (x : ι → ℝ) :
     ∫⁻ t, (boxDomain a b : Set (EuclideanSpace ℝ ι)).indicator F
@@ -180,9 +187,10 @@ theorem lintegral_indicator_boxDomain_toLp_update [DecidableEq ι] {a b : ι →
   · simp only [Set.indicator_apply, toLp_update_mem_boxDomain_iff, hx, and_false, ite_false,
       lintegral_zero]
 
-/-- **Comparison of integrals over a box along the lines parallel to one axis.** If `F, G ≥ 0` are
-continuous and the integral of `F` over each segment of the box parallel to the `i`-th axis is at
-most that of `G`, then `∫_Ω F ≤ ∫_Ω G`, for every additive Haar measure. -/
+/-- *Comparison of integrals over a box along the lines parallel to one axis.* If $`F, G \ge 0` are
+continuous and the integral of {lean}`F` over each segment of the box parallel to the {lean}`i`-th
+axis is at most that of {lean}`G`, then $`\int_{\Omega} F \le \int_{\Omega} G`, for every additive
+Haar measure. -/
 theorem setIntegral_boxDomain_le [DecidableEq ι] {a b : ι → ℝ} {i : ι}
     {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure] {F G : EuclideanSpace ℝ ι → ℝ}
     (hF : Continuous F) (hG : Continuous G) (hF0 : ∀ x, 0 ≤ F x) (hG0 : ∀ x, 0 ≤ G x)
@@ -206,16 +214,16 @@ theorem setIntegral_boxDomain_le [DecidableEq ι] {a b : ι → ℝ} {i : ι}
   · exact h x hx
   · exact le_rfl
 
-/-- The rectangle `boxDomain a b` of the Euclidean plane is the preimage of
-`(a₀, b₀) × (a₁, b₁)` under the coordinates `TauCeti.euclideanPlaneEquivProd`. -/
+/-- The rectangle {lean}`boxDomain a b` of the Euclidean plane is the preimage of
+$`(a_0, b_0) \times (a_1, b_1)` under the coordinates {name}`TauCeti.euclideanPlaneEquivProd`. -/
 theorem preimage_euclideanPlaneEquivProd_Ioo_prod_Ioo (a b : Fin 2 → ℝ) :
     euclideanPlaneEquivProd ⁻¹' (Ioo (a 0) (b 0) ×ˢ Ioo (a 1) (b 1)) =
       (boxDomain a b : Set (EuclideanSpace ℝ (Fin 2))) := by
   ext x
   simp [mem_boxDomain, Fin.forall_fin_two]
 
-/-- **Fubini on a rectangle.** The integral of a continuous function over the rectangle
-`boxDomain a b` of the Euclidean plane is the iterated integral over its sides. -/
+/-- *Fubini on a rectangle.* The integral of a continuous function over the rectangle
+{lean}`boxDomain a b` of the Euclidean plane is the iterated integral over its sides. -/
 theorem setIntegral_boxDomain_eq_intervalIntegral {a b : Fin 2 → ℝ} (hab : ∀ i, a i ≤ b i)
     {F : EuclideanSpace ℝ (Fin 2) → ℝ} (hF : Continuous F) :
     ∫ x in boxDomain a b, F x =
@@ -329,7 +337,7 @@ private theorem exists_boxSineMode_eq_one {a b : ι → ℝ} (hab : ∀ i, a i <
 
 variable [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
 
-/-- The separated sine mode is the value of an `H¹₀` function satisfying the weak
+/-- The separated sine mode is the value of an $`H^1_0` function satisfying the weak
 Dirichlet eigenfunction identity. This also allows zero indices, when the mode vanishes. -/
 theorem exists_value_ae_eq_boxSineMode_and_energyFormH1_eq {a b : ι → ℝ}
     (hab : ∀ i, a i < b i) (k : ι → ℕ) :
@@ -349,8 +357,8 @@ theorem exists_value_ae_eq_boxSineMode_and_energyFormH1_eq {a b : ι → ℝ}
     (fun x _ ↦ laplacian_boxSineMode a b k x)
 
 omit [DecidableEq ι] in
-/-- An element of `L²` of a box that is a.e. equal to a separated mode with positive indices is
-nonzero: the mode is continuous and takes the value `1` somewhere in the open box. -/
+/-- An element of $`L^2` of a box that is a.e. equal to a separated mode with positive indices is
+nonzero: the mode is continuous and takes the value $`1` somewhere in the open box. -/
 private theorem ne_zero_of_ae_eq_boxSineMode {a b : ι → ℝ} (hab : ∀ i, a i < b i) {k : ι → ℕ}
     (hk : ∀ i, 0 < k i) {ψ : Lp ℝ 2 (mu.restrict (boxDomain a b : Set (EuclideanSpace ℝ ι)))}
     (hψ : ψ =ᵐ[mu.restrict (boxDomain a b : Set (EuclideanSpace ℝ ι))] boxSineMode a b k) :
@@ -365,7 +373,7 @@ private theorem ne_zero_of_ae_eq_boxSineMode {a b : ι → ℝ} (hab : ∀ i, a 
   obtain ⟨x, hx, hpeak⟩ := exists_boxSineMode_eq_one hab hk
   simpa [hpeak] using hz hx
 
-/-- Every positive multi-index gives a Dirichlet eigenvalue of `-Δ` on a box. Its
+/-- Every positive multi-index gives a Dirichlet eigenvalue of $`-\Delta` on a box. Its
 nonzero eigenfunction is the product of the corresponding one-dimensional sine modes. -/
 theorem isDirichletEigenvalue_laplacian_boxDomain {a b : ι → ℝ}
     (hab : ∀ i, a i < b i) {k : ι → ℕ} (hk : ∀ i, 0 < k i) :
@@ -377,8 +385,8 @@ theorem isDirichletEigenvalue_laplacian_boxDomain {a b : ι → ℝ}
   exact ne_zero_of_ae_eq_boxSineMode hab hk hu (by rw [← W1p0.valueL_apply, h0, map_zero])
 
 omit [DecidableEq ι] in
-/-- The identification `ι → ℝ ≃ EuclideanSpace ℝ ι` carries the product of the intervals
-`(aᵢ, bᵢ)` onto the box, preserving volume. -/
+/-- The identification {lean}`ι → ℝ ≃ EuclideanSpace ℝ ι` carries the product of the intervals
+$`(a_i, b_i)` onto the box, preserving volume. -/
 private theorem measurePreserving_toLp_boxDomain (a b : ι → ℝ) :
     MeasurePreserving (MeasurableEquiv.toLp 2 (ι → ℝ))
       (volume.restrict (univ.pi fun i => Ioo (a i) (b i)))
@@ -391,7 +399,7 @@ private theorem measurePreserving_toLp_boxDomain (a b : ι → ℝ) :
   exact (PiLp.volume_preserving_toLp ι).restrict_preimage (boxDomain a b).isOpen.measurableSet
 
 omit [DecidableEq ι] in
-/-- **Completeness of the separated modes on a box.** A function integrable on a box and
+/-- *Completeness of the separated modes on a box.* A function integrable on a box and
 orthogonal to every separated sine mode with positive indices vanishes almost everywhere on the
 box. -/
 theorem ae_eq_zero_of_forall_setIntegral_mul_boxSineMode_eq_zero {a b : ι → ℝ}
@@ -426,8 +434,8 @@ theorem ae_eq_zero_of_forall_setIntegral_mul_boxSineMode_eq_zero {a b : ι → �
   exact (hTΩ.symm T).quasiMeasurePreserving.ae_eq_comp hzero
 
 omit [DecidableEq ι] in
-/-- Only finitely many positive multi-indices give the same separated eigenvalue `κ`: they are
-integer points of the ellipsoid `∑ᵢ (π kᵢ / (bᵢ - aᵢ))² = κ`. -/
+/-- Only finitely many positive multi-indices give the same separated eigenvalue $`\kappa`: they are
+integer points of the ellipsoid $`\sum_i (\pi k_i / (b_i - a_i))^2 = \kappa`. -/
 private theorem finite_setOf_forall_pos_and_sum_sq_eq {a b : ι → ℝ} (hab : ∀ i, a i < b i)
     (kappa : ℝ) :
     {k : ι → ℕ | (∀ i, 0 < k i) ∧
@@ -440,10 +448,10 @@ private theorem finite_setOf_forall_pos_and_sum_sq_eq {a b : ι → ℝ} (hab : 
   rw [Set.mem_preimage, Set.mem_ofPred_eq, ← hk.2]
   exact (Finset.sum_congr rfl fun i _ ↦ by rw [Pi.zero_apply]; push_cast; ring).le
 
-/-- Given `H¹₀` realizations `φ k` of the separated modes, an eigenfunction with eigenvalue `κ`
-lies in the span of the realizations whose eigenvalue is `κ`. Its orthogonal projection onto that
-finite-dimensional span differs from it by a function orthogonal to every mode, which vanishes by
-completeness. -/
+/-- Given $`H^1_0` realizations $`\varphi k` of the separated modes, an eigenfunction with
+eigenvalue $`\kappa` lies in the span of the realizations whose eigenvalue is $`\kappa`. Its
+orthogonal projection onto that finite-dimensional span differs from it by a function orthogonal to
+every mode, which vanishes by completeness. -/
 private theorem value_mem_span_of_energyFormH1_eq {a b : ι → ℝ} (hab : ∀ i, a i < b i)
     {φ : (ι → ℕ) → W1p0 mu (boxDomain a b) 2}
     (hφ : ∀ k, W1p.value (φ k : W1p mu (boxDomain a b) 2)
@@ -503,10 +511,11 @@ private theorem value_mem_span_of_energyFormH1_eq {a b : ι → ℝ} (hab : ∀ 
   rw [hP]
   exact V.starProjection_apply_mem _
 
-/-- **Dirichlet eigenfunctions on a box are products of sines.** Every solution `u ∈ H¹₀` of the
-Dirichlet eigenvalue identity for `-Δ` on the box `∏ᵢ (aᵢ, bᵢ)` with eigenvalue `κ` is, almost
-everywhere, a finite linear combination of separated sine modes `boxSineMode a b k` whose indices
-are positive and whose eigenvalue `∑ᵢ (kᵢ π / (bᵢ - aᵢ))²` is `κ`. -/
+/-- *Dirichlet eigenfunctions on a box are products of sines.* Every solution $`u \in H^1_0` of the
+Dirichlet eigenvalue identity for $`-\Delta` on the box $`\prod_i (a_i, b_i)` with eigenvalue
+$`\kappa` is, almost everywhere, a finite linear combination of separated sine modes
+{name (full := TauCeti.PDE.boxSineMode)}`boxSineMode` with parameters $`a`, $`b`, $`k` whose indices
+are positive and whose eigenvalue $`\sum_i (k_i \pi / (b_i - a_i))^2` is $`\kappa`. -/
 theorem exists_finset_value_ae_eq_sum_boxSineMode {a b : ι → ℝ} (hab : ∀ i, a i < b i)
     {kappa : ℝ} {u : W1p0 mu (boxDomain a b) 2}
     (hu : ∀ v : W1p0 mu (boxDomain a b) 2,
@@ -532,10 +541,10 @@ theorem exists_finset_value_ae_eq_sum_boxSineMode {a b : ι → ℝ} (hab : ∀ 
   filter_upwards [eventuallyEq_sum fun k _ ↦ (hφ k).const_smul (l k)] with x hx
   simpa using hx
 
-/-- **The Dirichlet spectrum of `-Δ` on a box.** The Dirichlet eigenvalues of `-Δ` on the box
-`∏ᵢ (aᵢ, bᵢ)` are exactly the sums `∑ᵢ (kᵢ π / (bᵢ - aᵢ))²` with positive integers `kᵢ`: the
-homogeneous Dirichlet problem `-Δu = κ u` has a nonzero weak solution in `H¹₀` of the box exactly
-for these `κ`. -/
+/-- *The Dirichlet spectrum of $`-\Delta` on a box.* The Dirichlet eigenvalues of $`-\Delta` on the
+box $`\prod_i (a_i, b_i)` are exactly the sums $`\sum_i (k_i \pi / (b_i - a_i))^2` with positive
+integers $`k_i`: the homogeneous Dirichlet problem $`-\Delta u = \kappa u` has a nonzero weak
+solution in $`H^1_0` of the box exactly for these $`\kappa`. -/
 theorem isDirichletEigenvalue_laplacian_boxDomain_iff {a b : ι → ℝ} (hab : ∀ i, a i < b i)
     {kappa : ℝ} :
     IsDirichletEigenvalue mu (boxDomain a b) (fun _ ↦ 1) 0 0 kappa ↔
@@ -557,10 +566,10 @@ theorem isDirichletEigenvalue_laplacian_boxDomain_iff {a b : ι → ℝ} (hab : 
 /-! ### Orthogonality of the separated modes and multiplicities -/
 
 omit [DecidableEq ι] in
-/-- **Orthogonality of the separated sine modes.** Two separated modes of a box with distinct
-multi-indices are orthogonal in `L²` of the box, for every additive Haar measure. The integral
+/-- *Orthogonality of the separated sine modes.* Two separated modes of a box with distinct
+multi-indices are orthogonal in $`L^2` of the box, for every additive Haar measure. The integral
 splits by Fubini into one-dimensional integrals, and the factor of a coordinate where the indices
-differ vanishes. No relation between `aᵢ` and `bᵢ` is assumed: an empty factor makes the box
+differ vanishes. No relation between $`a_i` and $`b_i` is assumed: an empty factor makes the box
 empty. -/
 theorem setIntegral_boxSineMode_mul_boxSineMode_eq_zero {a b : ι → ℝ} {k l : ι → ℕ}
     (hkl : k ≠ l) :
@@ -582,8 +591,9 @@ theorem setIntegral_boxSineMode_mul_boxSineMode_eq_zero {a b : ι → ℝ} {k l 
     exact integral_sin_mul_sin_eq_zero_of_ne (a i) (b i) hi
   · rw [Ioo_eq_empty hba.not_gt, Measure.restrict_empty, integral_zero_measure]
 
-/-- Given `H¹₀` realizations `φ k` of the separated modes, the eigenspace of the Dirichlet solution
-operator of `-Δ` on a box for `κ⁻¹` is spanned by the realizations whose eigenvalue is `κ`. -/
+/-- Given $`H^1_0` realizations $`\varphi k` of the separated modes, the eigenspace of the Dirichlet
+solution operator of $`-\Delta` on a box for $`\kappa^{-1}` is spanned by the realizations whose
+eigenvalue is $`\kappa`. -/
 private theorem eigenspace_dirichletSolutionOperator_eq_span {a b : ι → ℝ}
     (hab : ∀ i, a i < b i)
     (hcoeff : MemLp (fun x ↦ energyIntegrand ((fun _ ↦ (1 : Matrix ι ι ℝ)) x)
@@ -632,9 +642,9 @@ private theorem eigenspace_dirichletSolutionOperator_eq_span {a b : ι → ℝ}
     simpa only [W1p0.valueL_apply] using h
 
 omit [DecidableEq ι] in
-/-- Realizations in `L²` of the separated modes with positive indices are linearly independent:
-they are nonzero and, by `TauCeti.PDE.setIntegral_boxSineMode_mul_boxSineMode_eq_zero`, pairwise
-orthogonal. -/
+/-- Realizations in $`L^2` of the separated modes with positive indices are linearly independent:
+they are nonzero and, by {name}`TauCeti.PDE.setIntegral_boxSineMode_mul_boxSineMode_eq_zero`,
+pairwise orthogonal. -/
 private theorem linearIndependent_of_ae_eq_boxSineMode {a b : ι → ℝ} (hab : ∀ i, a i < b i)
     {s : Set (ι → ℕ)} (hs : ∀ k ∈ s, ∀ i, 0 < k i)
     {ψ : (ι → ℕ) → Lp ℝ 2 (mu.restrict (boxDomain a b : Set (EuclideanSpace ℝ ι)))}
@@ -649,15 +659,16 @@ private theorem linearIndependent_of_ae_eq_boxSineMode {a b : ι → ℝ} (hab :
   filter_upwards [hψ k, hψ l] with x hk hl
   simp [hk, hl, mul_comm]
 
-/-- **The multiplicity of a Dirichlet eigenvalue of a box.** On the box `∏ᵢ (aᵢ, bᵢ)`, the
-eigenspace of the Dirichlet solution operator of `-Δ` for the eigenvalue `κ⁻¹`, `κ ≠ 0`, has
-dimension the number of positive multi-indices `k` with `∑ᵢ (kᵢ π / (bᵢ - aᵢ))² = κ`. So the
-multiplicity of the Dirichlet eigenvalue `κ` is the number of separated modes with eigenvalue `κ`:
-these modes are eigenfunctions, they are orthogonal
-(`TauCeti.PDE.setIntegral_boxSineMode_mul_boxSineMode_eq_zero`), and every eigenfunction is a
-combination of them (`TauCeti.PDE.exists_finset_value_ae_eq_sum_boxSineMode`). Unlike the first
-Dirichlet eigenvalue of a connected domain, a higher eigenvalue need not be simple: on `(0, π)²`
-the value `5 = 1² + 2² = 2² + 1²` has multiplicity `2`. -/
+/-- *The multiplicity of a Dirichlet eigenvalue of a box.* On the box $`\prod_i (a_i, b_i)`, the
+eigenspace of the Dirichlet solution operator of $`-\Delta` for the eigenvalue $`\kappa^{-1}`,
+$`\kappa \ne 0`, has dimension the number of positive multi-indices $`k` with
+$`\sum_i (k_i \pi / (b_i - a_i))^2 = \kappa`. So the multiplicity of the Dirichlet eigenvalue
+$`\kappa` is the number of separated modes with eigenvalue $`\kappa`: these modes are
+eigenfunctions, they are orthogonal
+({name}`TauCeti.PDE.setIntegral_boxSineMode_mul_boxSineMode_eq_zero`), and every eigenfunction is a
+combination of them ({name}`TauCeti.PDE.exists_finset_value_ae_eq_sum_boxSineMode`). Unlike the
+first Dirichlet eigenvalue of a connected domain, a higher eigenvalue need not be simple: on
+$`(0, \pi)^2` the value $`5 = 1^2 + 2^2 = 2^2 + 1^2` has multiplicity $`2`. -/
 theorem finrank_eigenspace_dirichletSolutionOperator_boxDomain {a b : ι → ℝ}
     (hab : ∀ i, a i < b i)
     (hcoeff : MemLp (fun x ↦ energyIntegrand ((fun _ ↦ (1 : Matrix ι ι ℝ)) x)

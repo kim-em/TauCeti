@@ -19,58 +19,67 @@ import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 import TauCeti.MeasureTheory.Function.Lp.Integral.L2NormSq
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Wirtinger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mixed Laplacian on a box with one Dirichlet face
 
-Let `Ω = ∏ⱼ (aⱼ, bⱼ)` be a box in `EuclideanSpace ℝ ι` and let `Γ` be a part of the hyperplane
-`xᵢ = aᵢ` whose closure contains the open face `xᵢ = aᵢ` of `Ω`, such as that face itself. This file
-computes the bottom of the spectrum of the mixed Laplacian `-Δ_Γ`
-(`TauCeti.PDE.mixedOperator` for the identity coefficient), with the Dirichlet condition on `Γ` and
-the Neumann condition on the rest of the boundary: it is `k² = (π / (2 (bᵢ - aᵢ)))²`, the first
-eigenvalue of `-u''` on the side `(aᵢ, bᵢ)` with `u(aᵢ) = 0` and `u'(bᵢ) = 0`. The other directions
-contribute nothing, since the Neumann condition allows functions constant in them.
+Let $`\Omega = \prod_j (a_j, b_j)` be a box in {forward_lean}`EuclideanSpace ℝ ι` and let $`\Gamma`
+be a part of the hyperplane $`x_i = a_i` whose closure contains the open face $`x_i = a_i` of
+$`\Omega`, such as that face itself. This file computes the bottom of the spectrum of the mixed
+Laplacian $`-\Delta_{\Gamma}` ({name}`TauCeti.PDE.mixedOperator` for the identity coefficient), with
+the Dirichlet condition on $`\Gamma` and the Neumann condition on the rest of the boundary: it is
+$`k^2 = (\pi / (2 (b_i - a_i)))^2`, the first eigenvalue of $`-u''` on the side $`(a_i, b_i)` with
+$`u(a_i) = 0` and $`u'(b_i) = 0`. The other directions contribute nothing, since the Neumann
+condition allows functions constant in them.
 
-* **The sharp inequality.** Every `u ∈ H¹_Γ(Ω)` satisfies `k² ‖u‖²_{L²} ≤ ‖∇u‖²_{L²}`. On the
-  generators of `H¹_Γ(Ω)`, smooth functions vanishing on the face, this is Wirtinger's inequality
-  with one Dirichlet endpoint
-  (`AbsolutelyContinuousOnInterval.mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left`) on each
-  segment of `Ω` parallel to the `i`-th axis, integrated over the other coordinates
-  (`TauCeti.lintegral_le_lintegral_of_forall_lintegral_update_le`) and combined with
-  `(∂ᵢφ)² ≤ ‖∇φ‖²`. The inequality is a closed condition, so it passes to `H¹_Γ(Ω)`.
-* **The extremal function.** `sin (k (xᵢ - aᵢ))` vanishes on the hyperplane `xᵢ = aᵢ`, so it lies
-  in `H¹_Γ(Ω)` (`TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz_of_eqOn_zero`), and
-  its gradient `k cos (k (xᵢ - aᵢ)) eᵢ` has `‖∇u‖² = k² ‖u‖²`, since `sin²` and `cos²` have the
-  same integral over a quarter period
-  (`TauCeti.integral_sin_sq_and_integral_cos_sq_quarter_period`).
+* *The sharp inequality.* Every $`u \in H^1_{\Gamma}(\Omega)` satisfies
+  $`k^2 \|u\|^2_{L^2} \le \|\nabla u\|^2_{L^2}`. On the generators of $`H^1_{\Gamma}(\Omega)`,
+  smooth functions vanishing on the face, this is Wirtinger's inequality with one Dirichlet endpoint
+  ({name}`AbsolutelyContinuousOnInterval.mul_integral_sq_le_integral_deriv_sq_of_eq_zero_left`) on
+  each segment of $`\Omega` parallel to the $`i`-th axis, integrated over the other coordinates
+  ({name (scope := "TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace")}`TauCeti.lintegral_le_lintegral_of_forall_lintegral_update_le`)
+  and combined with $`(\partial_i \varphi)^2 \le \|\nabla \varphi\|^2`. The inequality is a closed
+  condition, so it passes to $`H^1_{\Gamma}(\Omega)`.
+* *The extremal function.* $`\sin (k (x_i - a_i))` vanishes on the hyperplane $`x_i = a_i`, so it
+  lies in $`H^1_{\Gamma}(\Omega)`
+  ({name}`TauCeti.W1p.mem_w1pVanishingOnSubmodule_of_locallyLipschitz_of_eqOn_zero`), and its
+  gradient $`k \cos (k (x_i - a_i)) e_i` has $`\|\nabla u\|^2 = k^2 \|u\|^2`, since $`\sin^2` and
+  $`\cos^2` have the same integral over a quarter period
+  ({name}`TauCeti.integral_sin_sq_and_integral_cos_sq_quarter_period`).
 
-So `k²` is the best constant in `C ‖u‖² ≤ ‖∇u‖²` on `H¹_Γ(Ω)`, `1 / k = 2 (bᵢ - aᵢ) / π` is the
-optimal Poincaré–Friedrichs constant, and `k² = ‖(-Δ_Γ)⁻¹‖⁻¹`. When `Ω` has the Rellich property
-this is the least point of the spectrum of `-Δ_Γ`
-(`TauCeti.PDE.isLeast_spectrum_mixedOperator_laplacian_of_poincare`). The unit square `(0, 1)²`
-has it, being a Lipschitz domain (`TauCeti.W1p.isCompactOperator_value_boxDomain_zero_one`), so
-its mixed Laplacian with one Dirichlet side has first eigenvalue `π² / 4`.
+So $`k^2` is the best constant in $`C \|u\|^2 \le \|\nabla u\|^2` on $`H^1_{\Gamma}(\Omega)`,
+$`1 / k = 2 (b_i - a_i) / \pi` is the optimal Poincaré–Friedrichs constant, and
+$`k^2 = \|(-\Delta_{\Gamma})^{-1}\|^{-1}`. When $`\Omega` has the Rellich property this is the least
+point of the spectrum of $`-\Delta_{\Gamma}`
+({name}`TauCeti.PDE.isLeast_spectrum_mixedOperator_laplacian_of_poincare`). The unit square
+$`(0, 1)^2` has it, being a Lipschitz domain
+({name}`TauCeti.W1p.isCompactOperator_value_boxDomain_zero_one`), so its mixed Laplacian with one
+Dirichlet side has first eigenvalue $`\pi^2 / 4`.
 
 ## Main declarations
 
-* `TauCeti.PDE.mul_norm_value_sq_le_norm_gradient_sq_of_mem_w1pVanishingOnSubmodule_boxDomain`: the
-  inequality `k² ‖u‖² ≤ ‖∇u‖²` on `H¹_Γ(Ω)`.
-* `TauCeti.PDE.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain` and
-  `TauCeti.PDE.isLeast_norm_value_le_mul_norm_gradient_boxDomain`: `k²` is the best constant, and
-  `2 (bᵢ - aᵢ) / π` the optimal Poincaré–Friedrichs constant.
-* `TauCeti.PDE.inv_norm_resolvent_mixedOperator_laplacian_zero_boxDomain`: `‖(-Δ_Γ)⁻¹‖⁻¹ = k²`.
-* `TauCeti.PDE.isLeast_spectrum_mixedOperator_laplacian_boxDomain`: under the Rellich property, `k²`
-  is the least point of the spectrum of `-Δ_Γ`.
-* `TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero`: under the Rellich property, `k²` is also
-  the least min–max mixed eigenvalue `λ₀(Γ)`.
-* `TauCeti.PDE.isLeast_spectrum_mixedOperator_laplacian_boxDomain_zero_one`: the first mixed
-  eigenvalue of the unit square with one Dirichlet side is `π² / 4`.
+* {forward}`TauCeti.PDE.mul_norm_value_sq_le_norm_gradient_sq_of_mem_w1pVanishingOnSubmodule_boxDomain`:
+  the inequality $`k^2 \|u\|^2 \le \|\nabla u\|^2` on $`H^1_{\Gamma}(\Omega)`.
+* {forward}`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain` and
+  {forward}`TauCeti.PDE.isLeast_norm_value_le_mul_norm_gradient_boxDomain`: $`k^2` is the best
+  constant, and $`2 (b_i - a_i) / \pi` the optimal Poincaré–Friedrichs constant.
+* {forward}`TauCeti.PDE.inv_norm_resolvent_mixedOperator_laplacian_zero_boxDomain`:
+  $`\|(-\Delta_{\Gamma})^{-1}\|^{-1} = k^2`.
+* {forward}`TauCeti.PDE.isLeast_spectrum_mixedOperator_laplacian_boxDomain`: under the Rellich
+  property, $`k^2` is the least point of the spectrum of $`-\Delta_{\Gamma}`.
+* {forward}`TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero`: under the Rellich property,
+  $`k^2` is also the least min–max mixed eigenvalue $`\lambda_0(\Gamma)`.
+* {forward}`TauCeti.PDE.isLeast_spectrum_mixedOperator_laplacian_boxDomain_zero_one`: the first
+  mixed eigenvalue of the unit square with one Dirichlet side is $`\pi^2 / 4`.
 
 ## References
 
-* R. Courant, D. Hilbert, *Methods of Mathematical Physics*, Vol. I, Chapter VI, §4 (the
+* R. Courant, D. Hilbert, _Methods of Mathematical Physics_, Vol. I, Chapter VI, §4 (the
   eigenvalues of rectangles by separation of variables, with mixed boundary conditions).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §8.4,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §8.4,
   Example 5 (a Dirichlet condition at one endpoint only) and Theorem 9.31 (the eigenbasis of the
   Laplacian).
 -/
@@ -88,11 +97,11 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {a b : ι → ℝ} {i : ι}
 
 variable [DecidableEq ι] in
-/-- **Wirtinger's inequality on a box, for a `C¹` function vanishing on one face.** If `φ` is `C¹`
-and vanishes on the face `xᵢ = aᵢ` of the box `Ω = ∏ⱼ (aⱼ, bⱼ)`, then
-`k² ∫_Ω φ² ≤ ∫_Ω ‖∇φ‖²` with `k = π / (2 (bᵢ - aᵢ))`, for every additive Haar measure. On each
-segment of `Ω` parallel to the `i`-th axis this is Wirtinger's inequality, since
-`(∂ᵢφ)² ≤ ‖∇φ‖²`. -/
+/-- *Wirtinger's inequality on a box, for a $`C^1` function vanishing on one face.* If {lean}`φ` is
+$`C^1` and vanishes on the face $`x_i = a_i` of the box $`\Omega = \prod_j (a_j, b_j)`, then
+$`k^2 \int_\Omega \varphi^2 \le \int_\Omega \|\nabla \varphi\|^2` with $`k = \pi / (2 (b_i - a_i))`,
+for every additive Haar measure. On each segment of $`\Omega` parallel to the {lean}`i`-th axis this
+is Wirtinger's inequality, since $`(\partial_i \varphi)^2 \le \|\nabla \varphi\|^2`. -/
 private theorem mul_setIntegral_sq_le_setIntegral_norm_gradient_sq (hab : a i < b i)
     {φ : EuclideanSpace ℝ ι → ℝ} (hφ : ContDiff ℝ 1 φ)
     (hφ0 : ∀ x : ι → ℝ, (∀ j ≠ i, x j ∈ Ioo (a j) (b j)) →
@@ -117,10 +126,11 @@ private theorem mul_setIntegral_sq_le_setIntegral_norm_gradient_sq (hab : a i < 
 
 variable {Γ : Set (EuclideanSpace ℝ ι)}
 
-/-- **The Poincaré–Friedrichs inequality on a box with a Dirichlet face, in Rayleigh form.** Let
-`Ω = ∏ⱼ (aⱼ, bⱼ)` be a box and let the closure of `Γ` contain the open face `xᵢ = aᵢ` of `Ω`. Every
-`u ∈ H¹_Γ(Ω)` satisfies `k² ‖u‖²_{L²(Ω)} ≤ ‖∇u‖²_{L²(Ω)}` with `k = π / (2 (bᵢ - aᵢ))`, for every
-additive Haar measure. -/
+/-- *The Poincaré–Friedrichs inequality on a box with a Dirichlet face, in Rayleigh form.* Let
+$`\Omega = \prod_j (a_j, b_j)` be a box and let the closure of {lean}`Γ` contain the open face
+$`x_i = a_i` of $`\Omega`. Every $`u \in H^1_{\Gamma}(\Omega)` satisfies
+$`k^2 \|u\|^2_{L^2(\Omega)} \le \|\nabla u\|^2_{L^2(\Omega)}` with $`k = \pi / (2 (b_i - a_i))`, for
+every additive Haar measure. -/
 theorem mul_norm_value_sq_le_norm_gradient_sq_of_mem_w1pVanishingOnSubmodule_boxDomain
     (hab : a i < b i)
     (hΓ : ∀ x : EuclideanSpace ℝ ι, x i = a i → (∀ j ≠ i, x j ∈ Ioo (a j) (b j)) → x ∈ closure Γ)
@@ -149,8 +159,8 @@ theorem mul_norm_value_sq_le_norm_gradient_sq_of_mem_w1pVanishingOnSubmodule_box
       (W1p.value_restrictL_ofTestFunctionₗ_ae le_top φ), hgrad]
   exact mul_setIntegral_sq_le_setIntegral_norm_gradient_sq hab (φ.contDiff.of_le (by simp)) hφ0
 
-/-- Integrals over a box of functions of the `i`-th coordinate compare as their integrals over the
-`i`-th side do. -/
+/-- Integrals over a box of functions of the {lean}`i`-th coordinate compare as their integrals over
+the {lean}`i`-th side do. -/
 private theorem setIntegral_comp_apply_le (hab : a i ≤ b i) {F G : ℝ → ℝ} (hF : Continuous F)
     (hG : Continuous G) (hF0 : ∀ t, 0 ≤ F t) (hG0 : ∀ t, 0 ≤ G t)
     (h : ∫ t in a i..b i, F t ≤ ∫ t in a i..b i, G t) :
@@ -168,8 +178,8 @@ private theorem setIntegral_comp_apply_le (hab : a i ≤ b i) {F G : ℝ → ℝ
 
 /-! ### The extremal function -/
 
-/-- The square of `sin (k (xᵢ - aᵢ))`, `k = π / (2 (bᵢ - aᵢ))`, has positive integral over the box
-`∏ⱼ (aⱼ, bⱼ)`: it is positive there, since `0 < k (xᵢ - aᵢ) < π / 2`. -/
+/-- The square of $`\sin (k (x_i - a_i))`, $`k = \pi / (2 (b_i - a_i))`, has positive integral over
+the box $`\prod_j (a_j, b_j)`: it is positive there, since $`0 < k (x_i - a_i) < \pi / 2`. -/
 private theorem setIntegral_boxDomain_sin_sq_pos (hab : ∀ j, a j < b j) :
     0 < ∫ x in boxDomain a b, Real.sin (π / (2 * (b i - a i)) * (x i - a i)) ^ 2 ∂mu := by
   set k := π / (2 * (b i - a i))
@@ -187,9 +197,9 @@ private theorem setIntegral_boxDomain_sin_sq_pos (hab : ∀ j, a j < b j) :
     inter_eq_right.2 fun x hx => (hpos x hx).ne']
   exact (boxDomain a b).isOpen.measure_pos mu (nonempty_boxDomain hab)
 
-/-- **The extremal function.** If `Γ` lies in the hyperplane `xᵢ = aᵢ`, the class of
-`sin (k (xᵢ - aᵢ))`, `k = π / (2 (bᵢ - aᵢ))`, lies in `H¹_Γ(Ω)` for the box `Ω = ∏ⱼ (aⱼ, bⱼ)`, is
-nonzero, and has `‖∇u‖² = k² ‖u‖²`. -/
+/-- *The extremal function.* If {lean}`Γ` lies in the hyperplane $`x_i = a_i`, the class of
+$`\sin (k (x_i - a_i))`, $`k = \pi / (2 (b_i - a_i))`, lies in $`H^1_{\Gamma}(\Omega)` for the box
+$`\Omega = \prod_j (a_j, b_j)`, is nonzero, and has $`\|\nabla u\|^2 = k^2 \|u\|^2`. -/
 private theorem exists_mem_w1pVanishingOnSubmodule_boxDomain_norm_gradient_sq_eq
     (hab : ∀ j, a j < b j) (hΓ : ∀ x ∈ Γ, x i = a i) :
     ∃ u ∈ w1pVanishingOnSubmodule mu (boxDomain a b) 2 Γ, 0 < ‖W1p.value u‖ ^ 2 ∧
@@ -239,10 +249,11 @@ private theorem exists_mem_w1pVanishingOnSubmodule_boxDomain_norm_gradient_sq_eq
 
 /-! ### The sharp constants -/
 
-/-- **The sharp Poincaré–Friedrichs inequality on a box with a Dirichlet face, Rayleigh form.** Let
-`Ω = ∏ⱼ (aⱼ, bⱼ)` be a nonempty box and `Γ` a part of the hyperplane `xᵢ = aᵢ` whose closure
-contains the open face `xᵢ = aᵢ` of `Ω`. The best constant `C` with `C ‖u‖²_{L²} ≤ ‖∇u‖²_{L²}` on
-`H¹_Γ(Ω)` is `(π / (2 (bᵢ - aᵢ)))²`, attained by `sin (π (xᵢ - aᵢ) / (2 (bᵢ - aᵢ)))`. -/
+/-- *The sharp Poincaré–Friedrichs inequality on a box with a Dirichlet face, Rayleigh form.* Let
+$`\Omega = \prod_j (a_j, b_j)` be a nonempty box and {lean}`Γ` a part of the hyperplane $`x_i = a_i`
+whose closure contains the open face $`x_i = a_i` of $`\Omega`. The best constant $`C` with
+$`C \|u\|^2_{L^2} \le \|\nabla u\|^2_{L^2}` on $`H^1_{\Gamma}(\Omega)` is
+$`(\pi / (2 (b_i - a_i)))^2`, attained by $`\sin (\pi (x_i - a_i) / (2 (b_i - a_i)))`. -/
 theorem isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain (hab : ∀ j, a j < b j)
     (hΓ : ∀ x ∈ Γ, x i = a i)
     (hface : ∀ x : EuclideanSpace ℝ ι, x i = a i → (∀ j ≠ i, x j ∈ Ioo (a j) (b j)) →
@@ -255,9 +266,10 @@ theorem isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain (hab : ∀ j,
     mul_norm_value_sq_le_norm_gradient_sq_of_mem_w1pVanishingOnSubmodule_boxDomain (hab i) hface
       hv) hu hu0 hgu
 
-/-- **The optimal Poincaré–Friedrichs constant of a box with a Dirichlet face.** Under the
-hypotheses of `TauCeti.PDE.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain`, the least
-`C ≥ 0` with `‖u‖_{L²} ≤ C ‖∇u‖_{L²}` on `H¹_Γ(Ω)` is `2 (bᵢ - aᵢ) / π`. -/
+/-- *The optimal Poincaré–Friedrichs constant of a box with a Dirichlet face.* Under the hypotheses
+of {name}`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain`, the least
+$`C \ge 0` with $`\|u\|_{L^2} \le C \|\nabla u\|_{L^2}` on $`H^1_{\Gamma}(\Omega)` is
+$`2 (b_i - a_i) / \pi`. -/
 theorem isLeast_norm_value_le_mul_norm_gradient_boxDomain (hab : ∀ j, a j < b j)
     (hΓ : ∀ x ∈ Γ, x i = a i)
     (hface : ∀ x : EuclideanSpace ℝ ι, x i = a i → (∀ j ≠ i, x j ∈ Ioo (a j) (b j)) →
@@ -275,10 +287,12 @@ theorem isLeast_norm_value_le_mul_norm_gradient_boxDomain (hab : ∀ j, a j < b 
 /-! ### The first mixed eigenvalue -/
 
 variable [DecidableEq ι] in
-/-- **The norm of the inverse of the mixed Laplacian on a box with a Dirichlet face.** Under the
-hypotheses of `TauCeti.PDE.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain`, `0` is a
-resolvent point of the mixed Laplacian `-Δ_Γ` on `Ω = ∏ⱼ (aⱼ, bⱼ)`, and its resolvent `R(0)`, minus
-the inverse of `-Δ_Γ`, has `‖R(0)‖⁻¹ = (π / (2 (bᵢ - aᵢ)))²`. -/
+/-- *The norm of the inverse of the mixed Laplacian on a box with a Dirichlet face.* Under the
+hypotheses of {name}`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain`, $`0`
+is a resolvent point of the mixed Laplacian $`-\Delta_{\Gamma}` on $`\Omega = \prod_j (a_j, b_j)`,
+and its resolvent $`R(0)`, minus the inverse of $`-\Delta_{\Gamma}`, has
+$`\|R(0)\|^{-1} = (\pi / (2 (b_i - a_i)))^2`.
+-/
 theorem inv_norm_resolvent_mixedOperator_laplacian_zero_boxDomain (hab : ∀ j, a j < b j)
     (hΓ : ∀ x ∈ Γ, x i = a i)
     (hface : ∀ x : EuclideanSpace ℝ ι, x i = a i → (∀ j ≠ i, x j ∈ Ioo (a j) (b j)) →
@@ -291,10 +305,11 @@ theorem inv_norm_resolvent_mixedOperator_laplacian_zero_boxDomain (hab : ∀ j, 
     (isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain hab hΓ hface)
 
 variable [DecidableEq ι] in
-/-- **The first mixed eigenvalue of a box with a Dirichlet face.** Under the hypotheses of
-`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain`, if the box
-`Ω = ∏ⱼ (aⱼ, bⱼ)` has the Rellich property that the value map `H¹(Ω) → L²(Ω)` is compact, the least
-point of the spectrum of the mixed Laplacian `-Δ_Γ` is `(π / (2 (bᵢ - aᵢ)))²`. -/
+/-- *The first mixed eigenvalue of a box with a Dirichlet face.* Under the hypotheses of
+{name}`TauCeti.PDE.isGreatest_mul_norm_value_sq_le_norm_gradient_sq_boxDomain`, if the box
+$`\Omega = \prod_j (a_j, b_j)` has the Rellich property that the value map
+$`H^1(\Omega) \to L^2(\Omega)` is compact, the least point of the spectrum of the mixed Laplacian
+$`-\Delta_{\Gamma}` is $`(\pi / (2 (b_i - a_i)))^2`. -/
 theorem isLeast_spectrum_mixedOperator_laplacian_boxDomain (hab : ∀ j, a j < b j)
     (hΓ : ∀ x ∈ Γ, x i = a i)
     (hface : ∀ x : EuclideanSpace ℝ ι, x i = a i → (∀ j ≠ i, x j ∈ Ioo (a j) (b j)) →
@@ -308,9 +323,9 @@ theorem isLeast_spectrum_mixedOperator_laplacian_boxDomain (hab : ∀ j, a j < b
     (isLeast_norm_value_le_mul_norm_gradient_boxDomain (mu := mu) hab hΓ hface).1.2 hK
 
 variable [DecidableEq ι] in
-/-- **The least mixed eigenvalue of `-Δ` on a box with a Dirichlet face.** Under the hypotheses of
-`TauCeti.PDE.isLeast_spectrum_mixedOperator_laplacian_boxDomain`, the least min–max mixed
-eigenvalue `λ₀(Γ)` of `-Δ` is `(π / (2 (bᵢ - aᵢ)))²`. -/
+/-- *The least mixed eigenvalue of $`-\Delta` on a box with a Dirichlet face.* Under the hypotheses
+of {name}`TauCeti.PDE.isLeast_spectrum_mixedOperator_laplacian_boxDomain`, the least min–max mixed
+eigenvalue $`\lambda_0(\Gamma)` of $`-\Delta` is $`(\pi / (2 (b_i - a_i)))^2`. -/
 theorem mixedEigenvalue_laplacian_boxDomain_zero (hab : ∀ j, a j < b j)
     (hΓ : ∀ x ∈ Γ, x i = a i)
     (hface : ∀ x : EuclideanSpace ℝ ι, x i = a i → (∀ j ≠ i, x j ∈ Ioo (a j) (b j)) →
@@ -326,10 +341,11 @@ theorem mixedEigenvalue_laplacian_boxDomain_zero (hab : ∀ j, a j < b j)
 
 /-! ### The unit square -/
 
-/-- **The first mixed eigenvalue of the unit square with one Dirichlet side is `π² / 4`.** Let `Γ`
-be a part of the side `xᵢ = 0` of the unit square `(0, 1)²` whose closure contains the open side,
-for instance `Γ = {0} × (0, 1)`. The least point of the spectrum of the mixed Laplacian `-Δ_Γ`, with
-the Dirichlet condition on `Γ` and the Neumann condition on the rest of the boundary, is `π² / 4`.
+/-- *The first mixed eigenvalue of the unit square with one Dirichlet side is $`\pi^2 / 4`.* Let
+{lean}`Γ` be a part of the side $`x_i = 0` of the unit square $`(0, 1)^2` whose closure contains the
+open side, for instance $`\Gamma = \{0\} \times (0, 1)`. The least point of the spectrum of the
+mixed Laplacian $`-\Delta_{\Gamma}`, with the Dirichlet condition on {lean}`Γ` and the Neumann
+condition on the rest of the boundary, is $`\pi^2 / 4`.
 -/
 theorem isLeast_spectrum_mixedOperator_laplacian_boxDomain_zero_one {i : Fin 2}
     {Γ : Set (EuclideanSpace ℝ (Fin 2))} (hΓ : ∀ x ∈ Γ, x i = 0)

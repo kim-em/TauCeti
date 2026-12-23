@@ -9,41 +9,49 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import TauCeti.MeasureTheory.Measure.FiniteMeasure.UpperDensity
 import TauCeti.Analysis.Calculus.PowerGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quadratic upper bound for the defect energy at large parameter
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β`, and its defect measure is
-`μ = (r / 4) |1 - |χ|²| dvol`, whose total mass is bounded independently of `r`. Taubes's
-monotonicity estimate says that, at every centre `x`, the defect energy
-`E(σ) = μ (closedBall x σ)` of the balls about `x` satisfies the differential inequality
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta`, and its defect
+measure is $`\mu = (r / 4) |1 - |\chi|^2| \, \operatorname{dvol}`, whose total mass is bounded
+independently of $`r`. Taubes's monotonicity estimate says that, at every centre $`x`, the defect
+energy $`E(\sigma) = \mu(\operatorname{closedBall}(x, \sigma))` of the balls about $`x` satisfies
+the differential inequality
 
-`E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ r^(-1/2)) E'(σ) + K σ⁴`
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 r^{-1/2}) E'(\sigma) + K \sigma^4`
 
-at almost every `σ ∈ (c₀ r^(-1/2), σ₀)`, with constants independent of `r`, of the solution and
-of `x`. Integrating it from `σ` up to the fixed radius `σ₀`, where `E(σ₀)` is bounded by the
-total mass `M`, gives the **quadratic upper bound**
+at almost every $`\sigma \in (c_0 r^{-1/2}, \sigma_0)`, with constants independent of $`r`, of the
+solution and of $`x`. Integrating it from $`\sigma` up to the fixed radius $`\sigma_0`, where
+$`E(\sigma_0)` is bounded by the total mass $`M`, gives the *quadratic upper bound*
 
-`μ (closedBall x σ) ≤ C' σ ²`  for `c₀ r^(-1/2) ≤ σ ≤ σ₀`,
+$`\mu(\operatorname{closedBall}(x, \sigma)) \le C' \sigma^2` for
+$`c_0 r^{-1/2} \le \sigma \le \sigma_0`,
 
-with `C'` depending only on `C, C₁, K, c₀, σ₀` and `M`
-(`TauCeti.exists_forall_measure_closedBall_le_of_ae_le`). The real-variable integration step is
-`TauCeti.le_mul_sq_of_le_mul_deriv_add`. Unlike the quadratic lower bound
-(`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`), which needs the
-smallest-scale lower bound `μ (closedBall x (c₀ / √r)) ≥ c₁ / r` at the centre, this bound holds at
-every centre. For the defect energy the smallest-scale bound holds at centres where `|α|² ≤ s₀` for
-a fixed threshold `s₀ < 1`, for instance at zeros of `α`
-(`TauCeti.SeibergWitten.ofReal_div_le_withDensity_closedBall_of_norm_sq_le`).
+with $`C'` depending only on $`C, C_1, K, c_0, \sigma_0` and $`M`
+({forward}`TauCeti.exists_forall_measure_closedBall_le_of_ae_le`). The real-variable integration
+step is {name}`TauCeti.le_mul_sq_of_le_mul_deriv_add`. Unlike the quadratic lower bound
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Covering")}`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`),
+which needs the smallest-scale lower bound
+$`\mu(\operatorname{closedBall}(x, c_0 / \sqrt{r})) \ge c_1 / r` at the centre, this bound holds at
+every centre. For the defect energy the smallest-scale bound holds at centres where
+$`|\alpha|^2 \le s_0` for a fixed threshold $`s_0 < 1`, for instance at zeros of $`\alpha`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Defect.Energy")}`TauCeti.SeibergWitten.ofReal_div_le_withDensity_closedBall_of_norm_sq_le`).
 
-For solutions at parameters `rᵢ → ∞` whose defect measures converge weakly to a finite measure
-`ν`, the smallest scale `c₀ rᵢ^(-1/2)` tends to zero and the bound passes to the limit
-(`TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_of_tendsto`):
-`ν (closedBall x ρ) ≤ C' ρ ²` for `0 ≤ ρ < σ₀`, at every point `x` where the hypotheses hold. In
-particular `ν` has no atoms there, and `ν A ≤ C' μH[2] A` for every set `A` of such points. With
-the lower density bound at the limit zero set
-(`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto`), the limit
-defect measure is comparable with the two-dimensional Hausdorff measure of the limit zero set.
+For solutions at parameters $`r_i \to \infty` whose defect measures converge weakly to a finite
+measure $`\nu`, the smallest scale $`c_0 r_i^{-1/2}` tends to zero and the bound passes to the limit
+({forward}`TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_of_tendsto`):
+$`\nu(\operatorname{closedBall}(x, \rho)) \le C' \rho^2` for $`0 \le \rho < \sigma_0`, at every
+point $`x` where the hypotheses hold. In particular $`\nu` has no atoms there, and
+$`\nu(A) \le C' \mu H[2](A)` for every set $`A` of such points. With the lower density bound at the
+limit zero set
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Density")}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto`),
+the limit defect measure is comparable with the two-dimensional Hausdorff measure of the limit zero
+set.
 
 The statements are for an arbitrary metric space and an arbitrary nontrivial filter, so they apply
 to the manifold with a distance inducing its topology, along any subsequence. The differential
@@ -51,7 +59,7 @@ inequality and the mass bound are hypotheses.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -66,13 +74,16 @@ namespace TauCeti
 
 variable [PseudoMetricSpace X]
 
-/-- **Quadratic upper bound from the monotonicity inequality.** Fix `C, C₁, K, M ≥ 0` and
-`c₀, σ₀ > 0`. There is a constant `C' > 0` with the following property. Let `r ≥ 1`, let `μ` be a
-measure and `x` a point such that `μ (closedBall x σ₀) ≤ M` and the function
-`E(σ) = μ (closedBall x σ)` satisfies Taubes's differential inequality
-`E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ r^(-1/2)) E'(σ) + K σ⁴` at almost every
-`σ ∈ (c₀ r^(-1/2), σ₀)`. Then `μ (closedBall x σ) ≤ C' σ ^ 2` for every radius
-`c₀ r^(-1/2) ≤ σ ≤ σ₀`. The constant `C'` depends neither on `r` nor on `μ` and `x`. -/
+/-- *Quadratic upper bound from the monotonicity inequality.* Fix $`C, C_1, K, M \ge 0` and
+$`c_0, \sigma_0 > 0`. There is a constant $`C' > 0` with the following property. Let $`r \ge 1`, let
+$`\mu` be a measure and $`x` a point such that $`\mu(\operatorname{closedBall}(x, \sigma_0)) \le M`
+and the function $`E(\sigma) = \mu(\operatorname{closedBall}(x, \sigma))` satisfies Taubes's
+differential inequality
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 r^{-1/2}) E'(\sigma) + K \sigma^4` at almost
+every $`\sigma \in (c_0 r^{-1/2}, \sigma_0)`. Then
+$`\mu(\operatorname{closedBall}(x, \sigma)) \le C'(\sigma)^2` for every radius
+$`c_0 r^{-1/2} \le \sigma \le \sigma_0`. The constant $`C'` depends neither on $`r` nor on $`\mu`
+and $`x`. -/
 theorem exists_forall_measure_closedBall_le_of_ae_le {C C₁ K M c₀ σ₀ : ℝ} (hC : 0 ≤ C)
     (hC₁ : 0 ≤ C₁) (hK : 0 ≤ K) (hM : 0 ≤ M) (hc₀ : 0 < c₀) (hσ₀ : 0 < σ₀) :
     ∃ C' > 0, ∀ r, 1 ≤ r → ∀ (μ : Measure X) (x : X),
@@ -124,14 +135,16 @@ namespace TauCeti.SeibergWitten
 
 variable [MetricSpace X] [BorelSpace X] {ι : Type*} {l : Filter ι}
 
-/-- **Upper density of the limit defect measure.** Fix `C, C₁, K, M ≥ 0` and `c₀, σ₀ > 0`.
-There is a constant `C' > 0` with the following property. Let `r i → ∞` along a nontrivial
-filter and let finite measures `μ i` converge weakly to `ν`. Let `A` be a set such that at every
-`x ∈ A`, eventually, `μ i (closedBall x σ₀) ≤ M` and the function
-`E(σ) = μ i (closedBall x σ)` satisfies Taubes's differential inequality
-`E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ (r i)^(-1/2)) E'(σ) + K σ⁴` at almost every
-`σ ∈ (c₀ (r i)^(-1/2), σ₀)`. Then `ν (closedBall x ρ) ≤ C' ρ ^ 2` for every `x ∈ A` and every
-radius `0 ≤ ρ < σ₀`, and `ν A ≤ C' μH[2] A`. -/
+/-- *Upper density of the limit defect measure.* Fix $`C, C_1, K, M \ge 0` and $`c_0, \sigma_0 > 0`.
+There is a constant $`C' > 0` with the following property. Let $`r i \to \infty` along a nontrivial
+filter and let finite measures $`\mu i` converge weakly to $`\nu`. Let $`A` be a set such that at
+every $`x \in A`, eventually, $`\mu(i, \operatorname{closedBall}(x, \sigma_0)) \le M` and the
+function $`E(\sigma) = \mu(i, \operatorname{closedBall}(x, \sigma))` satisfies Taubes's differential
+inequality
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 (r i)^{-1/2}) E'(\sigma) + K \sigma^4` at
+almost every $`\sigma \in (c_0 (r i)^{-1/2}, \sigma_0)`. Then
+$`\nu(\operatorname{closedBall}(x, \rho)) \le C'(\rho)^2` for every $`x \in A` and every radius
+$`0 \le \rho < \sigma_0`, and $`\nu(A) \le C' \mu H[2](A)`. -/
 theorem exists_forall_measure_closedBall_le_of_tendsto [l.NeBot] {C C₁ K M c₀ σ₀ : ℝ}
     (hC : 0 ≤ C) (hC₁ : 0 ≤ C₁) (hK : 0 ≤ K) (hM : 0 ≤ M) (hc₀ : 0 < c₀) (hσ₀ : 0 < σ₀) :
     ∃ C' > 0, ∀ (r : ι → ℝ) (μ : ι → FiniteMeasure X) (ν : FiniteMeasure X) (A : Set X),

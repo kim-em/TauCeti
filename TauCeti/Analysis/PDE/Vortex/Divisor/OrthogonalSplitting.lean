@@ -8,68 +8,73 @@ module
 public import TauCeti.Analysis.Fredholm.OrthogonalSplitting
 public import TauCeti.Analysis.PDE.Vortex.Divisor.RealCoordinates
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.SliceChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth orthogonal splittings of the vortex operator on the Sobolev scale
 
-For `c ∈ ℂᵐ`, `m ≥ 1`, let `y_c` be the normalized plane vortex whose zero divisor has symmetric
-coordinates `c`, collisions of zeros included, as a field of the affine Sobolev space
-`A_m^(k+1) = x_m + H^(k+1)(ℂ)⁴` (`TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`). For
-`k ≥ 2` the gauge-fixed operator at `y_c`,
+For $`c \in \mathbb{C}^m`, $`m \ge 1`, let $`y_c` be the normalized plane vortex whose zero divisor
+has symmetric coordinates $`c`, collisions of zeros included, as a field of the affine Sobolev space
+$`A_m^{k+1} = x_m + H^{k+1}(\mathbb{C})^4`
+({name}`TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`). For $`k \ge 2` the gauge-fixed operator
+at $`y_c`,
 
-`L_c = realSobolevGaugeFixedOperator f m hk (y_c - x_m) : (H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³`,
+$`L_c =` {name}`TauCeti.Vortex.realSobolevGaugeFixedOperator` applied to $`f`, $`m`, $`hk` and $`y_c - x_m`, of type $`(H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3`,
 
-is Fredholm and onto, with kernel of dimension `2m`
-(`TauCeti.Vortex.isFredholm_realSobolevGaugeFixedOperator`,
-`TauCeti.Vortex.realSobolevGaugeFixedOperator_surjective`). Gluing vortices into approximate
-solutions splits a variation `v ∈ (H^(k+1)_ℝ)⁴` along the kernel of `L_c` and its
-`L²`-orthogonal complement,
+is Fredholm and onto, with kernel of dimension $`2m`
+({name}`TauCeti.Vortex.isFredholm_realSobolevGaugeFixedOperator`,
+{name}`TauCeti.Vortex.realSobolevGaugeFixedOperator_surjective`). Gluing vortices into approximate
+solutions splits a variation $`v \in (H^{k+1}_{\mathbb{R}})^4` along the kernel of $`L_c` and its
+$`L^2`-orthogonal complement,
 
-`v = π_c v + Q_c (L_c v)`,
+$`v = \pi_c v + Q_c(L_c v)`,
 
-where `π_c` is the projection onto `ker L_c` along the `L²`-orthogonal complement and `Q_c` the
-right inverse of `L_c` with values in that complement
-(`ContinuousLinearMap.orthogonalKerProjection`, `ContinuousLinearMap.orthogonalRightInverse`). The
-`L²` pairing of real coordinates is read through the `L²` class of their field of continuous
-representatives in `L²(ℂ; ℝ⁴)`, an injective bounded map
-(`TauCeti.Vortex.continuousRepFieldLp`, `TauCeti.Vortex.continuousRepFieldLp_injective`).
+where $`\pi_c` is the projection onto $`\ker L_c` along the $`L^2`-orthogonal complement and $`Q_c`
+the right inverse of $`L_c` with values in that complement
+({name}`ContinuousLinearMap.orthogonalKerProjection`,
+{name}`ContinuousLinearMap.orthogonalRightInverse`). The $`L^2` pairing of real coordinates is read
+through the $`L^2` class of their field of continuous representatives in $`L^2(\mathbb{C}; \mathbb{R}^4)`, an injective
+bounded map ({name}`TauCeti.Vortex.continuousRepFieldLp`,
+{name}`TauCeti.Vortex.continuousRepFieldLp_injective`).
 
-This file proves that along any family of continuous vortices of `A_m^(k+1)`, `k ≥ 2`, lying in
-every `A_m^j`, whose real coordinates are `C^n` in a parameter, the kernel projections and right
-inverses are `C^n` in that parameter
-(`TauCeti.Vortex.contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator`,
-`TauCeti.Vortex.contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator`). For the normalized
-vortices, `π_c` and `Q_c` are therefore smooth functions of `c` in operator norm, for every Sobolev
-order `k ≥ 2`
-(`TauCeti.Vortex.contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator_normalizedVortex`,
-`TauCeti.Vortex.contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator_normalizedVortex`).
-In particular they and all their derivatives in `c` are bounded over every compact window of
-divisors, its collision locus included. On the first rung `H¹ → L²` of the scale the same
+This file proves that along any family of continuous vortices of $`A_m^{k+1}`, $`k \ge 2`, lying in
+every $`A_m^j`, whose real coordinates are $`C^n` in a parameter, the kernel projections and right
+inverses are $`C^n` in that parameter
+({forward}`TauCeti.Vortex.contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator`,
+{forward}`TauCeti.Vortex.contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator`). For the
+normalized vortices, $`\pi_c` and $`Q_c` are therefore smooth functions of $`c` in operator norm,
+for every Sobolev order $`k \ge 2`
+({forward}`TauCeti.Vortex.contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator_normalizedVortex`,
+{forward}`TauCeti.Vortex.contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator_normalizedVortex`).
+In particular they and all their derivatives in $`c` are bounded over every compact window of
+divisors, its collision locus included. On the first rung $`H^1 \to L^2` of the scale the same
 statements are
-`TauCeti.Vortex.contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp` and
-`TauCeti.Vortex.contDiff_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp`.
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Divisor.Smooth")}`TauCeti.Vortex.contDiff_orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp` and
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Divisor.Smooth")}`TauCeti.Vortex.contDiff_orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp`.
 
-The proof composes three facts. The gauge-fixed operator depends analytically on the coordinates
-of the field (`TauCeti.Vortex.contDiff_realSobolevGaugeFixedOperator`), so along a `C^n` family of
-fields it is `C^n` in the parameter; the real coordinates `y_c - x_m` depend smoothly on `c`
-(`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_normalizedVortex`). Near a
-Fredholm operator that is onto, the orthogonal kernel projection and right inverse are smooth
-functions of the operator (`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalKerProjection`,
-`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalRightInverse`).
+The proof composes three facts. The gauge-fixed operator depends analytically on the coordinates of
+the field ({name}`TauCeti.Vortex.contDiff_realSobolevGaugeFixedOperator`), so along a $`C^n` family
+of fields it is $`C^n` in the parameter; the real coordinates $`y_c - x_m` depend smoothly on $`c`
+({name}`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_normalizedVortex`). Near a Fredholm
+operator that is onto, the orthogonal kernel projection and right inverse are smooth functions of
+the operator ({name}`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalKerProjection`,
+{name}`ContinuousLinearMap.IsFredholm.contDiffAt_orthogonalRightInverse`).
 
 ## Main results
 
-* `TauCeti.Vortex.contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator`,
-  `TauCeti.Vortex.contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator`: along a `C^n`
-  family of vortices, the kernel projections and right inverses are `C^n`.
-* `TauCeti.Vortex.contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator_normalizedVortex`:
-  `c ↦ π_c` is smooth.
-* `TauCeti.Vortex.contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator_normalizedVortex`:
-  `c ↦ Q_c` is smooth.
+* {forward}`TauCeti.Vortex.contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator`,
+  {forward}`TauCeti.Vortex.contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator`: along a
+  $`C^n` family of vortices, the kernel projections and right inverses are $`C^n`.
+* {forward}`TauCeti.Vortex.contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator_normalizedVortex`:
+  $`c \mapsto \pi_c` is smooth.
+* {forward}`TauCeti.Vortex.contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator_normalizedVortex`:
+  $`c \mapsto Q_c` is smooth.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -92,11 +97,12 @@ variable {f : ContDiffBump (0 : ℝ)} (hk : 2 ≤ k) {X : Type*} [NormedAddCommG
   (hmem : ∀ p (j : ℕ), ⇑(x p) ∈ framedFieldSpace f m j) (hsol : ∀ p z, equation (x p) z = 0)
 include hx hmem hsol
 
-/-- **Smoothness of the kernel projections along a family of vortices on the Sobolev scale.** For
-`k ≥ 2`, along a family of continuous vortices `x p` of `A_m^(k+1)`, lying in `A_m^j` for every
-`j`, whose real coordinates are `C^n` in the parameter `p`, the projection of `(H^(k+1)_ℝ)⁴` onto
-the kernel of the gauge-fixed operator `L_{x p} : (H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³` along the
-`L²`-orthogonal complement of the kernel is a `C^n` function of `p`, in operator norm. -/
+/-- *Smoothness of the kernel projections along a family of vortices on the Sobolev scale.* For
+$`k \ge 2`, along a family of continuous vortices $`x(p)` of $`A_m^{k+1}`, lying in $`A_m^j` for every
+$`j`, whose real coordinates are $`C^n` in the parameter $`p`, the projection of
+$`(H^{k+1}_{\mathbb{R}})^4` onto the kernel of the gauge-fixed operator
+$`L_{x p} : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3` along the
+$`L^2`-orthogonal complement of the kernel is a $`C^n` function of $`p`, in operator norm. -/
 theorem contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator :
     ContDiff ℝ n fun p ↦
       orthogonalKerProjection (continuousRepFieldLp (k.cast_add_one_pos (α := ℝ)).le)
@@ -107,11 +113,11 @@ theorem contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator :
         (realSobolevGaugeFixedOperator_surjective hk _ (hmem p) (hsol p))).comp p
       (((contDiff_realSobolevGaugeFixedOperator hk).of_le le_top).comp hx).contDiffAt
 
-/-- **Smoothness of the right inverses along a family of vortices on the Sobolev scale.** For
-`k ≥ 2`, along a family of continuous vortices `x p` of `A_m^(k+1)`, lying in `A_m^j` for every
-`j`, whose real coordinates are `C^n` in the parameter `p`, the right inverse of the gauge-fixed
-operator `L_{x p} : (H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³` with values `L²`-orthogonal to its kernel is
-a `C^n` function of `p`, in operator norm. -/
+/-- *Smoothness of the right inverses along a family of vortices on the Sobolev scale.* For
+$`k \ge 2`, along a family of continuous vortices $`x(p)` of $`A_m^{k+1}`, lying in $`A_m^j` for every
+$`j`, whose real coordinates are $`C^n` in the parameter $`p`, the right inverse of the gauge-fixed
+operator $`L_{x p} : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3` with
+values $`L^2`-orthogonal to its kernel is a $`C^n` function of $`p`, in operator norm. -/
 theorem contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator :
     ContDiff ℝ n fun p ↦
       orthogonalRightInverse (continuousRepFieldLp (k.cast_add_one_pos (α := ℝ)).le)
@@ -126,11 +132,11 @@ end Family
 
 variable (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) (hk : 2 ≤ k)
 
-/-- **Smoothness of the kernel projections on the Sobolev scale.** For `m ≥ 1` and `k ≥ 2`, the
-projection of `(H^(k+1)_ℝ)⁴` onto the kernel of the gauge-fixed operator
-`L_c : (H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³` at the normalized vortex `y_c`, along the
-`L²`-orthogonal complement of the kernel, is a smooth function of the divisor coefficients
-`c ∈ ℂᵐ` in operator norm, collisions of zeros included. -/
+/-- *Smoothness of the kernel projections on the Sobolev scale.* For $`m \ge 1` and $`k \ge 2`, the
+projection of $`(H^{k+1}_{\mathbb{R}})^4` onto the kernel of the gauge-fixed operator
+$`L_c : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3` at the normalized
+vortex $`y_c`, along the $`L^2`-orthogonal complement of the kernel, is a smooth function of the
+divisor coefficients $`c \in \mathbb{C}^m` in operator norm, collisions of zeros included. -/
 theorem contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator_normalizedVortex :
     ContDiff ℝ ∞ fun c : Fin m → ℂ ↦
       orthogonalKerProjection (continuousRepFieldLp (k.cast_add_one_pos (α := ℝ)).le)
@@ -142,10 +148,11 @@ theorem contDiff_orthogonalKerProjection_realSobolevGaugeFixedOperator_normalize
       normalizedVortex_mem_framedFieldSpace hm f c j)
     (SobolevFieldSpace.equation_normalizedVortex hm f _)
 
-/-- **Smoothness of the right inverses on the Sobolev scale.** For `m ≥ 1` and `k ≥ 2`, the right
-inverse of the gauge-fixed operator `L_c : (H^(k+1)_ℝ)⁴ → H^k_ℝ × (H^k_ℝ)³` at the normalized
-vortex `y_c` with values `L²`-orthogonal to its kernel is a smooth function of the divisor
-coefficients `c ∈ ℂᵐ` in operator norm, collisions of zeros included. -/
+/-- *Smoothness of the right inverses on the Sobolev scale.* For $`m \ge 1` and $`k \ge 2`, the
+right inverse of the gauge-fixed operator
+$`L_c : (H^{k+1}_{\mathbb{R}})^4 \to H^k_{\mathbb{R}} \times (H^k_{\mathbb{R}})^3` at the normalized
+vortex $`y_c` with values $`L^2`-orthogonal to its kernel is a smooth function of the divisor
+coefficients $`c \in \mathbb{C}^m` in operator norm, collisions of zeros included. -/
 theorem contDiff_orthogonalRightInverse_realSobolevGaugeFixedOperator_normalizedVortex :
     ContDiff ℝ ∞ fun c : Fin m → ℂ ↦
       orthogonalRightInverse (continuousRepFieldLp (k.cast_add_one_pos (α := ℝ)).le)

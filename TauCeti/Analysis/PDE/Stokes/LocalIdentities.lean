@@ -11,75 +11,91 @@ public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.Analysis.PDE.Stokes.Stress
 import TauCeti.Analysis.Calculus.FDeriv.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local work and reciprocity identities of Stokes flow
 
-For a velocity field `u : (ι → ℝ) → ι → ℝ`, a pressure `p : (ι → ℝ) → ℝ` and a constant real
-viscosity `μ` on the coordinate space `ι → ℝ`, this file defines
+For a velocity field $`u : (\iota \to \mathbb{R}) \to \iota \to \mathbb{R}`, a pressure
+$`p : (\iota \to \mathbb{R}) \to \mathbb{R}` and a constant real viscosity $`\mu` on the coordinate
+space $`\iota \to \mathbb{R}`, this file defines
 
-* the velocity gradient `(Du)ᵢⱼ = ∂ⱼ uᵢ` (`TauCeti.Stokes.velocityGradient`), the matrix of
-  `fderiv ℝ u x` in the standard basis, whose trace is the divergence `div u`;
-* the stress field `σ(u,p)(x) = -p(x) I + μ (Du(x) + Du(x)ᵀ)` (`TauCeti.Stokes.stress`);
-* the row divergence `(Div σ)ᵢ = ∑ⱼ ∂ⱼ σᵢⱼ` of a matrix field (`TauCeti.Stokes.stressDivergence`),
-  so that the momentum equation of steady Stokes flow with body force `f` reads
-  `stressDivergence (stress μ u p) x + f x = 0`;
-* the predicate `TauCeti.Stokes.IsStokesSolutionAt`, consisting of exactly the momentum equation
-  and the incompressibility condition `div u = 0` at a point.
+* the velocity gradient $`(Du)_{ij} = \partial_j u_i` ({forward}`TauCeti.Stokes.velocityGradient`),
+  the matrix of $`\operatorname{fderiv}(\mathbb{R}, u, x)` in the standard basis, whose trace is the
+  divergence $`\operatorname{div}(u)`;
+* the stress field $`\sigma(u,p)(x) = -p(x) I + \mu (Du(x) + Du(x)^T)`
+  ({forward}`TauCeti.Stokes.stress`);
+* the row divergence $`(\operatorname{Div} \sigma)_i = \sum_j \partial_j \sigma_{ij}` of a matrix
+  field ({forward}`TauCeti.Stokes.stressDivergence`), so that the momentum equation of steady Stokes
+  flow with body force $`f` reads
+  $`\operatorname{stressDivergence}(\operatorname{stress}(\mu, u, p), x) + f(x) = 0`;
+* the predicate {forward}`TauCeti.Stokes.IsStokesSolutionAt`, consisting of exactly the momentum
+  equation and the incompressibility condition $`\operatorname{div}(u) = 0` at a point.
 
-The velocity gradient, the stress and the row divergence are additive at points of
-differentiability (`TauCeti.Stokes.velocityGradient_add`, `TauCeti.Stokes.stress_add`,
-`TauCeti.Stokes.stressDivergence_add` and their `_sub` forms) and commute with scaling everywhere
-(their `_const_smul` forms). In turn, `TauCeti.Stokes.IsStokesSolutionAt.add` adds solutions
-when the velocities are differentiable near the point and the stress entries are differentiable
-at the point. `TauCeti.Stokes.IsStokesSolutionAt.const_smul` scales solutions without extra
-regularity. `TauCeti.Stokes.IsStokesSolutionAt.finsetSum` extends addition to a finite family
-under the same regularity assumptions, using `TauCeti.Stokes.stress_finsetSum` for the
-stress of the summed fields. These results combine the body forces along with the velocities and
-pressures.
+The velocity gradient, the stress and the row divergence are additive at points of differentiability
+({forward}`TauCeti.Stokes.velocityGradient_add`, {forward}`TauCeti.Stokes.stress_add`,
+{forward}`TauCeti.Stokes.stressDivergence_add` and their subtraction forms
+{forward}`TauCeti.Stokes.velocityGradient_sub`, {forward}`TauCeti.Stokes.stress_sub` and
+{forward}`TauCeti.Stokes.stressDivergence_sub`) and commute with scaling everywhere
+({forward}`TauCeti.Stokes.velocityGradient_const_smul`,
+{forward}`TauCeti.Stokes.stress_const_smul` and
+{forward}`TauCeti.Stokes.stressDivergence_const_smul`). In turn,
+{forward}`TauCeti.Stokes.IsStokesSolutionAt.add` adds solutions when the velocities are
+differentiable near the point and the stress entries are differentiable at the point.
+{forward}`TauCeti.Stokes.IsStokesSolutionAt.const_smul` scales solutions without extra regularity.
+{forward}`TauCeti.Stokes.IsStokesSolutionAt.finsetSum` extends addition to a finite family under the
+same regularity assumptions, using {forward}`TauCeti.Stokes.stress_finsetSum` for the stress of the
+summed fields. These results combine the body forces along with the velocities and pressures.
 
 The main results are the pointwise identities behind the work–dissipation identity and the
-Lorentz reciprocal theorem (Kim–Karrila, *Microhydrodynamics*, §2.2–2.3). For the work flux
-`σ(u,p) v` of a stress against a comparison velocity `v`,
+Lorentz reciprocal theorem (Kim–Karrila, _Microhydrodynamics_, §2.2–2.3). For the work flux
+$`\sigma(u,p) v` of a stress against a comparison velocity $`v`,
 
-* `TauCeti.Stokes.trace_velocityGradient_stress_mulVec`:
-  `div (σ(u,p) v) = v · Div σ(u,p) + 2μ e(u) : e(v) - p div v`;
-* `TauCeti.Stokes.trace_velocityGradient_stress_mulVec_of_stressDivergence_add_eq_zero`: for a
-  solution of the momentum equation with force `f`, `div (σ(u,p) v) = 2μ e(u) : e(v) - p div v -
-  v · f`. The comparison field `v` only needs to be differentiable at the point and need not solve
-  any equation.
+* {forward}`TauCeti.Stokes.trace_velocityGradient_stress_mulVec`:
+  $`\operatorname{div}(\sigma(u,p) v) = v \cdot \operatorname{Div} \sigma(u,p) + 2\mu\, e(u) : e(v) - p \operatorname{div}(v)`;
+* {forward}`TauCeti.Stokes.trace_velocityGradient_stress_mulVec_of_stressDivergence_add_eq_zero`:
+  for a solution of the momentum equation with force $`f`,
+  $`\operatorname{div}(\sigma(u,p) v) = 2\mu\, e(u) : e(v) - p \operatorname{div}(v) - v \cdot f`.
+  The comparison field $`v` only needs to be differentiable at the point and need not solve any
+  equation.
 
-For the reciprocal flux `J = σ(u,p) v - σ(v,q) u`,
+For the reciprocal flux $`J = \sigma(u,p) v - \sigma(v,q) u`,
 
-* `TauCeti.Stokes.trace_velocityGradient_reciprocalFlux`:
-  `div J = v · Div σ(u,p) - u · Div σ(v,q) - p div v + q div u`;
-* `TauCeti.Stokes.trace_velocityGradient_reciprocalFlux_of_isStokesSolutionAt`: for two
-  incompressible solutions with forces `f` and `g`, `div J = u · g - v · f`.
+* {forward}`TauCeti.Stokes.trace_velocityGradient_reciprocalFlux`:
+  $`\operatorname{div}(J) = v \cdot \operatorname{Div} \sigma(u,p) - u \cdot \operatorname{Div} \sigma(v,q) - p \operatorname{div}(v) + q \operatorname{div}(u)`;
+* {forward}`TauCeti.Stokes.trace_velocityGradient_reciprocalFlux_of_isStokesSolutionAt`: for two
+  incompressible solutions with forces $`f` and $`g`,
+  $`\operatorname{div}(J) = u \cdot g - v \cdot f`.
 
-Here `e(A) = (A + Aᵀ)/2` is `TauCeti.PDE.coefficientSymmetricPart` and `A : B = tr (Aᵀ B)` is the
-trace pairing. The single-flow identity and the zero-force specializations are recorded as
-corollaries. All identities hold for every real `μ` and every finite index type. Only
-pointwise differentiability is assumed: the velocities whose stress is differentiated are twice
-differentiable at the point (`DifferentiableAt ℝ (fderiv ℝ u) x`), and the pressures are
-differentiable there. Since the stress is symmetric, `σ v = σᵀ v`, so the work flux is the
-flux `σᵀ v` whose normal component `v · σ n` is the work of the traction.
+Here $`e(A) = (A + A^T)/2` is {name}`TauCeti.PDE.coefficientSymmetricPart` and $`A : B = tr(A^T(B))`
+is the trace pairing. The single-flow identity and the zero-force specializations are recorded as
+corollaries. All identities hold for every real $`\mu` and every finite index type. Only pointwise
+differentiability is assumed: the velocities whose stress is differentiated are twice differentiable
+at the point ($`\operatorname{fderiv}(\mathbb{R}, u)` is differentiable at $`x`), and the pressures
+are differentiable there. Since the stress is symmetric, $`\sigma v = \sigma^T v`, so the work flux
+is the flux $`\sigma^T v` whose normal component $`v \cdot \sigma n` is the work of the traction.
 
-Finally, `TauCeti.Stokes.contDiffAt_stress_apply`, `TauCeti.Stokes.contDiffAt_stress_mulVec` and
-`TauCeti.Stokes.contDiffAt_reciprocalFlux` give the regularity of the stress, the work flux and the
-reciprocal flux from `C^{k+1}` velocities and `C^k` pressures, as needed to integrate these
-identities; `TauCeti.Stokes.differentiableAt_stress_mulVec` and
-`TauCeti.Stokes.differentiableAt_reciprocalFlux` are their pointwise differentiable counterparts.
-`TauCeti.Stokes.continuousOn_velocityGradient`, `TauCeti.Stokes.continuousOn_stress` and
-`TauCeti.Stokes.continuousOn_stress_mulVec` give continuity of the gradient, stress and work
-flux on a set. `TauCeti.Stokes.fderiv_velocityGradient_apply` computes the derivatives of the
-entries of the velocity gradient as second derivatives of the velocity.
-`TauCeti.Stokes.stress_mulVec_dotProduct` pairs the work flux with an arbitrary normal to give
-the work of the traction. `TauCeti.Stokes.dotProduct_stressDivergence` reads the component
-`a · Div σ` of the row divergence along a constant vector `a` as the divergence of `σᵀ a`.
+Finally, {forward}`TauCeti.Stokes.contDiffAt_stress_apply`,
+{forward}`TauCeti.Stokes.contDiffAt_stress_mulVec` and
+{forward}`TauCeti.Stokes.contDiffAt_reciprocalFlux` give the regularity of the stress, the work flux
+and the reciprocal flux from $`C^{k+1}` velocities and $`C^k` pressures, as needed to integrate
+these identities; {forward}`TauCeti.Stokes.differentiableAt_stress_mulVec` and
+{forward}`TauCeti.Stokes.differentiableAt_reciprocalFlux` are their pointwise differentiable
+counterparts. {forward}`TauCeti.Stokes.continuousOn_velocityGradient`,
+{forward}`TauCeti.Stokes.continuousOn_stress` and
+{forward}`TauCeti.Stokes.continuousOn_stress_mulVec` give continuity of the gradient, stress and
+work flux on a set. {forward}`TauCeti.Stokes.fderiv_velocityGradient_apply` computes the derivatives
+of the entries of the velocity gradient as second derivatives of the velocity.
+{forward}`TauCeti.Stokes.stress_mulVec_dotProduct` pairs the work flux with an arbitrary normal to
+give the work of the traction. {forward}`TauCeti.Stokes.dotProduct_stressDivergence` reads the
+component $`a \cdot \operatorname{Div} \sigma` of the row divergence along a constant vector $`a` as
+the divergence of $`\sigma^T a`.
 
 ## References
 
-* Sangtae Kim and Seppo J. Karrila, *Microhydrodynamics: Principles and Selected Applications*,
+* Sangtae Kim and Seppo J. Karrila, _Microhydrodynamics: Principles and Selected Applications_,
   Butterworth–Heinemann, 1991, §1.2 and §2.2–2.3.
 -/
 
@@ -94,8 +110,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Velocity gradient, stress field and row divergence -/
 
-/-- The velocity gradient `(Du)ᵢⱼ = ∂ⱼ uᵢ` of a vector field `u` at `x`: the matrix of the Fréchet
-derivative `fderiv ℝ u x` in the standard basis. Its trace is the divergence `div u`. -/
+/-- The velocity gradient $`(Du)_{ij} = \partial_j u_i` of a vector field {lean}`u` at {lean}`x`:
+the matrix of the Fréchet derivative {lean}`fderiv ℝ u x` in the standard basis. Its trace is the
+divergence $`\operatorname{div}(u)`. -/
 noncomputable def velocityGradient (u : (ι → ℝ) → ι → ℝ) (x : ι → ℝ) : Matrix ι ι ℝ :=
   LinearMap.toMatrix' (fderiv ℝ u x : (ι → ℝ) →ₗ[ℝ] ι → ℝ)
 
@@ -108,15 +125,15 @@ theorem velocityGradient_apply (u : (ι → ℝ) → ι → ℝ) (x : ι → ℝ
   simp [velocityGradient, LinearMap.toMatrix'_apply]
 
 /-- At a point of differentiability, the entries of the velocity gradient are the partial
-derivatives `∂ⱼ uᵢ` of the components of `u`. -/
+derivatives $`\partial_j u_i` of the components of {lean}`u`. -/
 theorem velocityGradient_apply_of_differentiableAt {u : (ι → ℝ) → ι → ℝ} {x : ι → ℝ}
     (hu : DifferentiableAt ℝ u x) (i j : ι) :
     velocityGradient u x i j = fderiv ℝ (fun y => u y i) x (Pi.single j 1) := by
   rw [velocityGradient_apply, fderiv_apply hu, ContinuousLinearMap.comp_apply,
     ContinuousLinearMap.proj_apply]
 
-/-- The trace of the velocity gradient is the divergence `∑ᵢ ∂ᵢ uᵢ`, in the form used by
-Mathlib's divergence theorem on a box. -/
+/-- The trace of the velocity gradient is the divergence $`\sum_i \partial_i u_i`, in the form used
+by Mathlib's divergence theorem on a box. -/
 theorem trace_velocityGradient_eq_sum (u : (ι → ℝ) → ι → ℝ) (x : ι → ℝ) :
     (velocityGradient u x).trace = ∑ i, fderiv ℝ u x (Pi.single i 1) i := by
   simp [Matrix.trace]
@@ -128,17 +145,17 @@ theorem trace_velocityGradient (u : (ι → ℝ) → ι → ℝ) (x : ι → ℝ
   rw [LinearMap.trace_eq_matrix_trace ℝ (Pi.basisFun ℝ ι), LinearMap.toMatrix_eq_toMatrix',
     velocityGradient]
 
-/-- The velocity gradient at `x` only depends on the field near `x`. -/
+/-- The velocity gradient at {lean}`x` only depends on the field near {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.velocityGradient_eq {u v : (ι → ℝ) → ι → ℝ} {x : ι → ℝ}
     (h : u =ᶠ[𝓝 x] v) : velocityGradient u x = velocityGradient v x := by
   rw [velocityGradient, velocityGradient, h.fderiv_eq]
 
-/-- Velocity fields that agree near `x` have velocity gradients that agree near `x`. -/
+/-- Velocity fields that agree near {lean}`x` have velocity gradients that agree near {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.velocityGradient {u v : (ι → ℝ) → ι → ℝ} {x : ι → ℝ}
     (h : u =ᶠ[𝓝 x] v) : velocityGradient u =ᶠ[𝓝 x] velocityGradient v :=
   h.eventuallyEq_nhds.mono fun _ hy => hy.velocityGradient_eq
 
-/-- The `velocityGradient` of the zero velocity field is zero at every point. -/
+/-- The {name}`velocityGradient` of the zero velocity field is zero at every point. -/
 @[simp]
 theorem velocityGradient_zero (x : ι → ℝ) : velocityGradient 0 x = 0 := by
   ext i j
@@ -152,7 +169,7 @@ theorem velocityGradient_add {u v : (ι → ℝ) → ι → ℝ} {x : ι → ℝ
   rw [velocityGradient, velocityGradient, velocityGradient, fderiv_add hu hv,
     ContinuousLinearMap.toLinearMap_add, map_add]
 
-/-- The `velocityGradient` of a finite sum is the sum of the velocity gradients at a point
+/-- The {name}`velocityGradient` of a finite sum is the sum of the velocity gradients at a point
 where each summand is differentiable. -/
 theorem velocityGradient_finsetSum {κ : Type*} {s : Finset κ} {x : ι → ℝ}
     {u : κ → (ι → ℝ) → ι → ℝ} (hu : ∀ a ∈ s, DifferentiableAt ℝ (u a) x) :
@@ -173,8 +190,8 @@ theorem velocityGradient_const_smul (c : ℝ) (u : (ι → ℝ) → ι → ℝ) 
   rw [velocityGradient, velocityGradient, fderiv_const_smul_field c, Pi.smul_apply,
     ContinuousLinearMap.toLinearMap_smul, map_smul]
 
-/-- The Newtonian stress field `σ(u,p)(x) = -p(x) I + μ (Du(x) + Du(x)ᵀ)` of a velocity `u` and a
-pressure `p` with constant viscosity `μ`. -/
+/-- The Newtonian stress field $`\sigma(u,p)(x) = -p(x) I + \mu (Du(x) + Du(x)^T)` of a velocity
+{lean}`u` and a pressure {lean}`p` with constant viscosity {lean}`μ`. -/
 noncomputable def stress (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι → ℝ) → ℝ) (x : ι → ℝ) :
     Matrix ι ι ℝ :=
   newtonianStress μ (p x) (velocityGradient u x)
@@ -182,7 +199,7 @@ noncomputable def stress (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι �
 theorem stress_def (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι → ℝ) → ℝ) (x : ι → ℝ) :
     stress μ u p x = newtonianStress μ (p x) (velocityGradient u x) := (rfl)
 
-/-- The `stress` field of zero velocity and pressure vanishes at any viscosity `μ`. -/
+/-- The {name}`stress` field of zero velocity and pressure vanishes at any viscosity {lean}`μ`. -/
 @[simp]
 theorem stress_zero (μ : ℝ) : stress μ (0 : (ι → ℝ) → ι → ℝ) 0 = 0 :=
   funext fun x => by
@@ -193,14 +210,15 @@ theorem transpose_stress (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι �
     (stress μ u p x)ᵀ = stress μ u p x :=
   transpose_newtonianStress μ (p x) _
 
-/-- Velocities and pressures that agree near `x` have stress fields that agree near `x`. -/
+/-- Velocities and pressures that agree near {lean}`x` have stress fields that agree near {lean}`x`.
+-/
 theorem _root_.Filter.EventuallyEq.stress {u v : (ι → ℝ) → ι → ℝ} {p q : (ι → ℝ) → ℝ}
     {x : ι → ℝ} (hu : u =ᶠ[𝓝 x] v) (hp : p =ᶠ[𝓝 x] q) (μ : ℝ) :
     stress μ u p =ᶠ[𝓝 x] stress μ v q := by
   filter_upwards [hu.velocityGradient, hp] with y hy hpy
   rw [stress_def, stress_def, hy, hpy]
 
-/-- The stress is additive in the pair `(u, p)` at a point where both velocities are
+/-- The stress is additive in the pair $`(u, p)` at a point where both velocities are
 differentiable. -/
 theorem stress_add (μ : ℝ) {u v : (ι → ℝ) → ι → ℝ} (p q : (ι → ℝ) → ℝ) {x : ι → ℝ}
     (hu : DifferentiableAt ℝ u x) (hv : DifferentiableAt ℝ v x) :
@@ -208,7 +226,7 @@ theorem stress_add (μ : ℝ) {u v : (ι → ℝ) → ι → ℝ} (p q : (ι →
   rw [stress_def, stress_def, stress_def, velocityGradient_add hu hv, Pi.add_apply,
     newtonianStress_add]
 
-/-- The `stress` of a finite sum of velocities and pressures is the sum of their stresses
+/-- The {name}`stress` of a finite sum of velocities and pressures is the sum of their stresses
 at a point where every summand velocity is differentiable. -/
 theorem stress_finsetSum {κ : Type*} (μ : ℝ) {s : Finset κ} {x : ι → ℝ}
     {u : κ → (ι → ℝ) → ι → ℝ} {p : κ → (ι → ℝ) → ℝ}
@@ -216,7 +234,7 @@ theorem stress_finsetSum {κ : Type*} (μ : ℝ) {s : Finset κ} {x : ι → ℝ
     stress μ (∑ a ∈ s, u a) (∑ a ∈ s, p a) x = ∑ a ∈ s, stress μ (u a) (p a) x := by
   simp only [stress_def, Finset.sum_apply, velocityGradient_finsetSum hu, newtonianStress_sum]
 
-/-- The stress commutes with subtraction in the pair `(u, p)` at a point where both velocities
+/-- The stress commutes with subtraction in the pair $`(u, p)` at a point where both velocities
 are differentiable. -/
 theorem stress_sub (μ : ℝ) {u v : (ι → ℝ) → ι → ℝ} (p q : (ι → ℝ) → ℝ) {x : ι → ℝ}
     (hu : DifferentiableAt ℝ u x) (hv : DifferentiableAt ℝ v x) :
@@ -224,15 +242,16 @@ theorem stress_sub (μ : ℝ) {u v : (ι → ℝ) → ι → ℝ} (p q : (ι →
   rw [stress_def, stress_def, stress_def, velocityGradient_sub hu hv, Pi.sub_apply,
     newtonianStress_sub]
 
-/-- The stress commutes with scaling the pair `(u, p)`. -/
+/-- The stress commutes with scaling the pair $`(u, p)`. -/
 theorem stress_const_smul (μ c : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι → ℝ) → ℝ) (x : ι → ℝ) :
     stress μ (c • u) (c • p) x = c • stress μ u p x := by
   rw [stress_def, stress_def, velocityGradient_const_smul, Pi.smul_apply, smul_eq_mul,
     newtonianStress_smul]
 
-/-- The row divergence `(Div σ)ᵢ = ∑ⱼ ∂ⱼ σᵢⱼ` of a matrix field `σ` at `x`. For the stress field
-`σ(u,p)`, the momentum equation of steady Stokes flow with body force `f` is
-`stressDivergence (stress μ u p) x + f x = 0`. -/
+/-- The row divergence $`(\operatorname{Div} \sigma)_i = \sum_j \partial_j \sigma_{ij}` of a matrix
+field {lean}`σ` at {lean}`x`. For the stress field $`\sigma(u,p)`, the momentum equation of steady
+Stokes flow with body force $`f` is
+$`\operatorname{stressDivergence}(\operatorname{stress}(\mu, u, p), x) + f(x) = 0`. -/
 noncomputable def stressDivergence (σ : (ι → ℝ) → Matrix ι ι ℝ) (x : ι → ℝ) : ι → ℝ :=
   fun i => ∑ j, fderiv ℝ (fun y => σ y i j) x (Pi.single j 1)
 
@@ -240,7 +259,8 @@ noncomputable def stressDivergence (σ : (ι → ℝ) → Matrix ι ι ℝ) (x :
 theorem stressDivergence_apply (σ : (ι → ℝ) → Matrix ι ι ℝ) (x : ι → ℝ) (i : ι) :
     stressDivergence σ x i = ∑ j, fderiv ℝ (fun y => σ y i j) x (Pi.single j 1) := (rfl)
 
-/-- The row divergence is additive on matrix fields whose entries are differentiable at `x`. -/
+/-- The row divergence is additive on matrix fields whose entries are differentiable at {lean}`x`.
+-/
 theorem stressDivergence_add {σ τ : (ι → ℝ) → Matrix ι ι ℝ} {x : ι → ℝ}
     (hσ : ∀ i j, DifferentiableAt ℝ (fun y => σ y i j) x)
     (hτ : ∀ i j, DifferentiableAt ℝ (fun y => τ y i j) x) :
@@ -250,7 +270,7 @@ theorem stressDivergence_add {σ τ : (ι → ℝ) → Matrix ι ι ℝ} {x : ι
     fderiv_fun_add (hσ i _) (hτ i _), add_apply]
 
 /-- The row divergence commutes with subtraction of matrix fields whose entries are
-differentiable at `x`. -/
+differentiable at {lean}`x`. -/
 theorem stressDivergence_sub {σ τ : (ι → ℝ) → Matrix ι ι ℝ} {x : ι → ℝ}
     (hσ : ∀ i j, DifferentiableAt ℝ (fun y => σ y i j) x)
     (hτ : ∀ i j, DifferentiableAt ℝ (fun y => τ y i j) x) :
@@ -269,7 +289,7 @@ theorem stressDivergence_const_smul (c : ℝ) (σ : (ι → ℝ) → Matrix ι �
     funext fun y => by rw [Pi.smul_apply, Pi.smul_apply, Matrix.smul_apply]
   rw [hc, fderiv_const_smul_field, Pi.smul_apply, smul_apply, smul_eq_mul]
 
-/-- The row divergence at `x` only depends on the matrix field near `x`. -/
+/-- The row divergence at {lean}`x` only depends on the matrix field near {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.stressDivergence_eq {σ τ : (ι → ℝ) → Matrix ι ι ℝ}
     {x : ι → ℝ} (h : σ =ᶠ[𝓝 x] τ) : stressDivergence σ x = stressDivergence τ x := by
   funext i
@@ -278,25 +298,26 @@ theorem _root_.Filter.EventuallyEq.stressDivergence_eq {σ τ : (ι → ℝ) →
     h.mono fun y hy => congrArg (fun M : Matrix ι ι ℝ => M i j) hy
   rw [hij.fderiv_eq]
 
-/-- The incompressible steady Stokes equations at a point `x`, with viscosity `μ`, velocity `u`,
-pressure `p` and body-force density `f`: the momentum equation `Div σ(u,p) + f = 0` and the
-incompressibility condition `div u = 0`. -/
+/-- The incompressible steady Stokes equations at a point {lean}`x`, with viscosity {lean}`μ`,
+velocity {lean}`u`, pressure {lean}`p` and body-force density {lean}`f`: the momentum equation
+$`\operatorname{Div} \sigma(u,p) + f = 0` and the incompressibility condition
+$`\operatorname{div}(u) = 0`. -/
 structure IsStokesSolutionAt (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι → ℝ) → ℝ)
     (f : (ι → ℝ) → ι → ℝ) (x : ι → ℝ) : Prop where
-  /-- The momentum equation `Div σ(u,p) + f = 0` at `x`. -/
+  /-- The momentum equation $`\operatorname{Div} \sigma(u,p) + f = 0` at {lean}`x`. -/
   stressDivergence_add_eq_zero : stressDivergence (stress μ u p) x + f x = 0
-  /-- The incompressibility condition `div u = 0` at `x`. -/
+  /-- The incompressibility condition $`\operatorname{div}(u) = 0` at {lean}`x`. -/
   trace_velocityGradient_eq_zero : (velocityGradient u x).trace = 0
 
-/-- Zero velocity, pressure and body force satisfy `IsStokesSolutionAt` at any point `x` and
-viscosity `μ`. -/
+/-- Zero velocity, pressure and body force satisfy {name}`IsStokesSolutionAt` at any point {lean}`x`
+and viscosity {lean}`μ`. -/
 theorem IsStokesSolutionAt.zero (μ : ℝ) (x : ι → ℝ) : IsStokesSolutionAt μ 0 0 0 x := by
   refine ⟨funext fun i => ?_, ?_⟩
   · simp [stressDivergence_apply]
   · simp
 
 /-- Two pointwise Stokes solutions at the same viscosity can be added if their velocities
-are differentiable near `x` and their stress entries are differentiable at `x`. -/
+are differentiable near {lean}`x` and their stress entries are differentiable at {lean}`x`. -/
 theorem IsStokesSolutionAt.add {μ : ℝ} {u v f g : (ι → ℝ) → ι → ℝ}
     {p q : (ι → ℝ) → ℝ} {x : ι → ℝ}
     (h : IsStokesSolutionAt μ u p f x) (h' : IsStokesSolutionAt μ v q g x)
@@ -317,7 +338,7 @@ theorem IsStokesSolutionAt.add {μ : ℝ} {u v f g : (ι → ℝ) → ι → ℝ
       h.trace_velocityGradient_eq_zero, h'.trace_velocityGradient_eq_zero, add_zero]
 
 /-- Scaling velocity, pressure and body force by a real constant preserves
-`IsStokesSolutionAt` at fixed viscosity, without additional regularity. -/
+{name}`IsStokesSolutionAt` at fixed viscosity, without additional regularity. -/
 theorem IsStokesSolutionAt.const_smul {μ : ℝ} {u f : (ι → ℝ) → ι → ℝ}
     {p : (ι → ℝ) → ℝ} {x : ι → ℝ} (h : IsStokesSolutionAt μ u p f x) (c : ℝ) :
     IsStokesSolutionAt μ (c • u) (c • p) (c • f) x := by
@@ -331,8 +352,8 @@ theorem IsStokesSolutionAt.const_smul {μ : ℝ} {u f : (ι → ℝ) → ι → 
   · simp only [velocityGradient_const_smul, Matrix.trace_smul, h.trace_velocityGradient_eq_zero,
       smul_zero]
 
-/-- Finite sums preserve `IsStokesSolutionAt` at fixed viscosity if each summand has
-velocity differentiable near `x` and stress entries differentiable at `x`. -/
+/-- Finite sums preserve {name}`IsStokesSolutionAt` at fixed viscosity if each summand has
+velocity differentiable near {lean}`x` and stress entries differentiable at {lean}`x`. -/
 theorem IsStokesSolutionAt.finsetSum {κ : Type*} {μ : ℝ} {x : ι → ℝ} {s : Finset κ}
     {u f : κ → (ι → ℝ) → ι → ℝ} {p : κ → (ι → ℝ) → ℝ}
     (h : ∀ a ∈ s, IsStokesSolutionAt μ (u a) (p a) (f a) x)
@@ -356,17 +377,17 @@ theorem IsStokesSolutionAt.finsetSum {κ : Type*} {μ : ℝ} {x : ι → ℝ} {s
 
 /-! ### Regularity of the stress and the work flux -/
 
-/-- The entries of the velocity gradient of a velocity that is twice differentiable at `x` are
-differentiable at `x`. -/
+/-- The entries of the velocity gradient of a velocity that is twice differentiable at {lean}`x` are
+differentiable at {lean}`x`. -/
 theorem differentiableAt_velocityGradient_apply {u : (ι → ℝ) → ι → ℝ} {x : ι → ℝ}
     (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (i j : ι) :
     DifferentiableAt ℝ (fun y => velocityGradient u y i j) x := by
   simp only [velocityGradient_apply]
   exact differentiableAt_pi.1 (hu.clm_apply (differentiableAt_const _)) i
 
-/-- The derivative of the entry `∂ⱼ uᵢ` of the velocity gradient in a direction `v` is the
-second derivative `D²u x (v, eⱼ)` in the `i`-th component, for a velocity twice differentiable at
-`x`. -/
+/-- The derivative of the entry $`\partial_j u_i` of the velocity gradient in a direction {lean}`v`
+is the second derivative $`D^2u x (v, e_j)` in the {lean}`i`-th component, for a velocity twice
+differentiable at {lean}`x`. -/
 theorem fderiv_velocityGradient_apply {u : (ι → ℝ) → ι → ℝ} {x : ι → ℝ}
     (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (i j : ι) (v : ι → ℝ) :
     fderiv ℝ (fun y => velocityGradient u y i j) x v =
@@ -376,8 +397,8 @@ theorem fderiv_velocityGradient_apply {u : (ι → ℝ) → ι → ℝ} {x : ι 
     fderiv_clm_apply hu (differentiableAt_const _)]
   simp
 
-/-- The entries of the stress are differentiable at `x` when the velocity is twice differentiable
-and the pressure is differentiable at `x`. -/
+/-- The entries of the stress are differentiable at {lean}`x` when the velocity is twice
+differentiable and the pressure is differentiable at {lean}`x`. -/
 theorem differentiableAt_stress_apply (μ : ℝ) {u : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ}
     {x : ι → ℝ} (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (hp : DifferentiableAt ℝ p x)
     (i j : ι) : DifferentiableAt ℝ (fun y => stress μ u p y i j) x := by
@@ -388,14 +409,14 @@ theorem differentiableAt_stress_apply (μ : ℝ) {u : (ι → ℝ) → ι → �
   · exact hp
   · exact differentiableAt_const _
 
-/-- The entries of the velocity gradient of a `C^{k+1}` velocity are `C^k`. -/
+/-- The entries of the velocity gradient of a $`C^{k+1}` velocity are $`C^k`. -/
 theorem contDiffAt_velocityGradient_apply {k : WithTop ℕ∞} {u : (ι → ℝ) → ι → ℝ} {x : ι → ℝ}
     (hu : ContDiffAt ℝ (k + 1) u x) (i j : ι) :
     ContDiffAt ℝ k (fun y => velocityGradient u y i j) x := by
   simp only [velocityGradient_apply]
   exact contDiffAt_pi.1 ((hu.fderiv_right le_rfl).clm_apply contDiffAt_const) i
 
-/-- The entries of the stress of a `C^{k+1}` velocity and a `C^k` pressure are `C^k`. -/
+/-- The entries of the stress of a $`C^{k+1}` velocity and a $`C^k` pressure are $`C^k`. -/
 theorem contDiffAt_stress_apply (μ : ℝ) {k : WithTop ℕ∞} {u : (ι → ℝ) → ι → ℝ}
     {p : (ι → ℝ) → ℝ} {x : ι → ℝ} (hu : ContDiffAt ℝ (k + 1) u x) (hp : ContDiffAt ℝ k p x)
     (i j : ι) : ContDiffAt ℝ k (fun y => stress μ u p y i j) x := by
@@ -406,13 +427,13 @@ theorem contDiffAt_stress_apply (μ : ℝ) {k : WithTop ℕ∞} {u : (ι → ℝ
   · exact hp
   · exact contDiffAt_const
 
-/-- The velocity gradient is continuous on a set where the velocity is `C¹` at each point. -/
+/-- The velocity gradient is continuous on a set where the velocity is $`C^1` at each point. -/
 theorem continuousOn_velocityGradient {s : Set (ι → ℝ)} {u : (ι → ℝ) → ι → ℝ}
     (hu : ∀ x ∈ s, ContDiffAt ℝ 1 u x) : ContinuousOn (velocityGradient u) s :=
   continuousOn_pi.mpr fun i ↦ continuousOn_pi.mpr fun j x hx ↦
     (contDiffAt_velocityGradient_apply (k := 0) (hu x hx) i j).continuousAt.continuousWithinAt
 
-/-- The stress is continuous on a set where the velocity is `C¹` at each point and the pressure
+/-- The stress is continuous on a set where the velocity is $`C^1` at each point and the pressure
 is continuous on the set. -/
 theorem continuousOn_stress (μ : ℝ) {s : Set (ι → ℝ)} {u : (ι → ℝ) → ι → ℝ}
     {p : (ι → ℝ) → ℝ} (hu : ∀ x ∈ s, ContDiffAt ℝ 1 u x) (hp : ContinuousOn p s) :
@@ -426,7 +447,7 @@ theorem continuousOn_stress (μ : ℝ) {s : Set (ι → ℝ)} {u : (ι → ℝ) 
     continuous_id.matrix_transpose.comp_continuousOn hA
   exact ((hA.add hAt).const_smul μ).sub (hp.smul continuousOn_const)
 
-/-- The work flux is continuous on a set where the velocity is `C¹` at each point and the
+/-- The work flux is continuous on a set where the velocity is $`C^1` at each point and the
 pressure and comparison field are continuous. -/
 theorem continuousOn_stress_mulVec (μ : ℝ) {s : Set (ι → ℝ)} {u v : (ι → ℝ) → ι → ℝ}
     {p : (ι → ℝ) → ℝ} (hu : ∀ x ∈ s, ContDiffAt ℝ 1 u x)
@@ -435,8 +456,8 @@ theorem continuousOn_stress_mulVec (μ : ℝ) {s : Set (ι → ℝ)} {u v : (ι 
   continuousOn_iff_continuous_domRestrict.mpr
     ((continuousOn_stress μ hu hp).domRestrict.matrix_mulVec hv.domRestrict)
 
-/-- The work flux `σ(u,p) v` of a `C^{k+1}` velocity `u` and a `C^k` pressure `p` against a `C^k`
-velocity `v` is `C^k`. -/
+/-- The work flux $`\sigma(u,p) v` of a $`C^{k+1}` velocity {lean}`u` and a $`C^k` pressure
+{lean}`p` against a $`C^k` velocity {lean}`v` is $`C^k`. -/
 theorem contDiffAt_stress_mulVec (μ : ℝ) {k : WithTop ℕ∞} {u v : (ι → ℝ) → ι → ℝ}
     {p : (ι → ℝ) → ℝ} {x : ι → ℝ} (hu : ContDiffAt ℝ (k + 1) u x) (hp : ContDiffAt ℝ k p x)
     (hv : ContDiffAt ℝ k v x) : ContDiffAt ℝ k (fun y => stress μ u p y *ᵥ v y) x := by
@@ -445,8 +466,9 @@ theorem contDiffAt_stress_mulVec (μ : ℝ) {k : WithTop ℕ∞} {u v : (ι → 
   exact ContDiffAt.sum fun j _ =>
     (contDiffAt_stress_apply μ hu hp i j).mul (contDiffAt_pi.1 hv j)
 
-/-- The work flux `σ(u,p) v` is differentiable at `x` when the velocity `u` is twice
-differentiable and the pressure `p` and the velocity `v` are differentiable at `x`. -/
+/-- The work flux $`\sigma(u,p) v` is differentiable at {lean}`x` when the velocity {lean}`u` is
+twice differentiable and the pressure {lean}`p` and the velocity {lean}`v` are differentiable at
+{lean}`x`. -/
 theorem differentiableAt_stress_mulVec (μ : ℝ) {u v : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ}
     {x : ι → ℝ} (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (hp : DifferentiableAt ℝ p x)
     (hv : DifferentiableAt ℝ v x) : DifferentiableAt ℝ (fun y => stress μ u p y *ᵥ v y) x :=
@@ -454,8 +476,8 @@ theorem differentiableAt_stress_mulVec (μ : ℝ) {u v : (ι → ℝ) → ι →
 
 /-! ### The product rule for the divergence of a matrix times a vector -/
 
-/-- The divergence of `A v`, for a differentiable matrix field `A` and vector field `v`, is
-`tr (A Dv) + v · Div Aᵀ`. -/
+/-- The divergence of $`A v`, for a differentiable matrix field {lean}`A` and vector field
+{lean}`v`, is $`\operatorname{tr}(A\, Dv) + v \cdot \operatorname{Div} A^T`. -/
 theorem trace_velocityGradient_mulVec {A : (ι → ℝ) → Matrix ι ι ℝ} {v : (ι → ℝ) → ι → ℝ}
     {x : ι → ℝ} (hA : ∀ i j, DifferentiableAt ℝ (fun y => A y i j) x)
     (hv : DifferentiableAt ℝ v x) :
@@ -474,8 +496,9 @@ theorem trace_velocityGradient_mulVec {A : (ι → ℝ) → Matrix ι ι ℝ} {v
   rw [h]
   simp only [dotProduct, stressDivergence_apply, transpose_apply]
 
-/-- The row divergence paired with a constant vector `a` is the divergence of `σᵀ a`:
-`a · Div σ = div (σᵀ a)`, for a matrix field `σ` whose entries are differentiable at `x`. -/
+/-- The row divergence paired with a constant vector {lean}`a` is the divergence of $`\sigma^T a`:
+$`a \cdot \operatorname{Div} \sigma = \operatorname{div}(\sigma^T(a))`, for a matrix field {lean}`σ`
+whose entries are differentiable at {lean}`x`. -/
 theorem dotProduct_stressDivergence {σ : (ι → ℝ) → Matrix ι ι ℝ} {x : ι → ℝ}
     (hσ : ∀ i j, DifferentiableAt ℝ (fun y => σ y i j) x) (a : ι → ℝ) :
     a ⬝ᵥ stressDivergence σ x = (velocityGradient (fun y => (σ y)ᵀ *ᵥ a) x).trace := by
@@ -489,10 +512,11 @@ theorem dotProduct_stressDivergence {σ : (ι → ℝ) → Matrix ι ι ℝ} {x 
 
 /-! ### The pairing identity for the work flux -/
 
-/-- **Pairing identity.** The divergence of the work flux `σ(u,p) v` of the stress of `(u,p)`
-against a velocity `v` is `v · Div σ(u,p) + 2μ e(u) : e(v) - p div v`. The velocity `u` is twice
-differentiable at `x`, the pressure `p` and the comparison velocity `v` are differentiable at `x`,
-and no equation is assumed. -/
+/-- *Pairing identity.* The divergence of the work flux $`\sigma(u,p) v` of the stress of $`(u,p)`
+against a velocity {lean}`v` is
+$`v \cdot \operatorname{Div} \sigma(u,p) + 2\mu\, e(u) : e(v) - p \operatorname{div}(v)`. The
+velocity {lean}`u` is twice differentiable at {lean}`x`, the pressure {lean}`p` and the comparison
+velocity {lean}`v` are differentiable at {lean}`x`, and no equation is assumed. -/
 theorem trace_velocityGradient_stress_mulVec (μ : ℝ) {u v : (ι → ℝ) → ι → ℝ}
     {p : (ι → ℝ) → ℝ} {x : ι → ℝ} (hu : DifferentiableAt ℝ (fderiv ℝ u) x)
     (hp : DifferentiableAt ℝ p x) (hv : DifferentiableAt ℝ v x) :
@@ -506,9 +530,11 @@ theorem trace_velocityGradient_stress_mulVec (μ : ℝ) {u v : (ι → ℝ) → 
   rw [← transpose_stress μ u p x, stress_def, trace_transpose_newtonianStress_mul]
   ring
 
-/-- The pairing identity for a solution of the momentum equation `Div σ(u,p) + f = 0` at `x`:
-`div (σ(u,p) v) = 2μ e(u) : e(v) - p div v - v · f`, for any comparison velocity `v` that is
-differentiable at `x`. Neither field is assumed incompressible. -/
+/-- The pairing identity for a solution of the momentum equation
+$`\operatorname{Div} \sigma(u,p) + f = 0` at {lean}`x`:
+$`\operatorname{div}(\sigma(u,p) v) = 2\mu\, e(u) : e(v) - p \operatorname{div}(v) - v \cdot f`, for
+any comparison velocity {lean}`v` that is differentiable at {lean}`x`. Neither field is assumed
+incompressible. -/
 theorem trace_velocityGradient_stress_mulVec_of_stressDivergence_add_eq_zero (μ : ℝ)
     {u v f : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ} {x : ι → ℝ}
     (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (hp : DifferentiableAt ℝ p x)
@@ -521,8 +547,9 @@ theorem trace_velocityGradient_stress_mulVec_of_stressDivergence_add_eq_zero (μ
     dotProduct_neg]
   ring
 
-/-- **Single-flow identity.** For a solution of the momentum equation `Div σ(u,p) + f = 0` at `x`,
-`div (σ(u,p) u) = 2μ e(u) : e(u) - p div u - u · f`. -/
+/-- *Single-flow identity.* For a solution of the momentum equation
+$`\operatorname{Div} \sigma(u,p) + f = 0` at {lean}`x`,
+$`\operatorname{div}(\sigma(u,p) u) = 2\mu\, e(u) : e(u) - p \operatorname{div}(u) - u \cdot f`. -/
 theorem trace_velocityGradient_stress_mulVec_self (μ : ℝ) {u f : (ι → ℝ) → ι → ℝ}
     {p : (ι → ℝ) → ℝ} {x : ι → ℝ} (hu₁ : DifferentiableAt ℝ u x)
     (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (hp : DifferentiableAt ℝ p x)
@@ -533,8 +560,8 @@ theorem trace_velocityGradient_stress_mulVec_self (μ : ℝ) {u f : (ι → ℝ)
         p x * (velocityGradient u x).trace - u x ⬝ᵥ f x :=
   trace_velocityGradient_stress_mulVec_of_stressDivergence_add_eq_zero μ hu hp hu₁ huf
 
-/-- **Single-flow identity, incompressible case.** For an incompressible solution with force `f`
-at `x`, `div (σ(u,p) u) = 2μ e(u) : e(u) - u · f`. -/
+/-- *Single-flow identity, incompressible case.* For an incompressible solution with force {lean}`f`
+at {lean}`x`, $`\operatorname{div}(\sigma(u,p) u) = 2\mu\, e(u) : e(u) - u \cdot f`. -/
 theorem IsStokesSolutionAt.trace_velocityGradient_stress_mulVec_self {μ : ℝ}
     {u f : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ} {x : ι → ℝ} (h : IsStokesSolutionAt μ u p f x)
     (hu₁ : DifferentiableAt ℝ u x) (hu : DifferentiableAt ℝ (fderiv ℝ u) x)
@@ -546,8 +573,8 @@ theorem IsStokesSolutionAt.trace_velocityGradient_stress_mulVec_self {μ : ℝ}
       h.stressDivergence_add_eq_zero,
     h.trace_velocityGradient_eq_zero, mul_zero, sub_zero]
 
-/-- **Local dissipation.** For an incompressible solution with zero body force at `x`,
-`div (σ(u,p) u) = 2μ e(u) : e(u)`. -/
+/-- *Local dissipation.* For an incompressible solution with zero body force at {lean}`x`,
+$`\operatorname{div}(\sigma(u,p) u) = 2\mu\, e(u) : e(u)`. -/
 theorem IsStokesSolutionAt.trace_velocityGradient_stress_mulVec_self_of_force_eq_zero {μ : ℝ}
     {u : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ} {x : ι → ℝ} (h : IsStokesSolutionAt μ u p 0 x)
     (hu₁ : DifferentiableAt ℝ u x) (hu : DifferentiableAt ℝ (fderiv ℝ u) x)
@@ -560,10 +587,11 @@ theorem IsStokesSolutionAt.trace_velocityGradient_stress_mulVec_self_of_force_eq
 
 /-! ### The reciprocal flux -/
 
-/-- The reciprocal flux `J = σ(u,p) v - σ(v,q) u` of two flows `(u,p)` and `(v,q)` with the same
-viscosity `μ`. Since the stress is symmetric, this is `σ(u,p)ᵀ v - σ(v,q)ᵀ u`, and its normal
-component `J · n = v · σ(u,p) n - u · σ(v,q) n` is the difference of the reciprocal tractions'
-works (`TauCeti.Stokes.reciprocalFlux_dotProduct`). -/
+/-- The reciprocal flux $`J = \sigma(u,p) v - \sigma(v,q) u` of two flows $`(u,p)` and $`(v,q)` with
+the same viscosity {lean}`μ`. Since the stress is symmetric, this is
+$`\sigma(u,p)^T v - \sigma(v,q)^T u`, and its normal component
+$`J \cdot n = v \cdot \sigma(u,p) n - u \cdot \sigma(v,q) n` is the difference of the reciprocal
+tractions' works ({forward}`TauCeti.Stokes.reciprocalFlux_dotProduct`). -/
 noncomputable def reciprocalFlux (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι → ℝ) → ℝ)
     (v : (ι → ℝ) → ι → ℝ) (q : (ι → ℝ) → ℝ) (x : ι → ℝ) : ι → ℝ :=
   stress μ u p x *ᵥ v x - stress μ v q x *ᵥ u x
@@ -572,16 +600,16 @@ theorem reciprocalFlux_def (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι
     (v : (ι → ℝ) → ι → ℝ) (q : (ι → ℝ) → ℝ) (x : ι → ℝ) :
     reciprocalFlux μ u p v q x = stress μ u p x *ᵥ v x - stress μ v q x *ᵥ u x := (rfl)
 
-/-- The reciprocal flux is the difference of the work fluxes `σ(u,p) v` and `σ(v,q) u`, as
-functions. -/
+/-- The reciprocal flux is the difference of the work fluxes $`\sigma(u,p) v` and $`\sigma(v,q) u`,
+as functions. -/
 theorem reciprocalFlux_eq_sub (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι → ℝ) → ℝ)
     (v : (ι → ℝ) → ι → ℝ) (q : (ι → ℝ) → ℝ) :
     reciprocalFlux μ u p v q =
       (fun y => stress μ u p y *ᵥ v y) - fun y => stress μ v q y *ᵥ u y :=
   funext fun y => by rw [reciprocalFlux_def, Pi.sub_apply]
 
-/-- The reciprocal flux is differentiable at `x` when the velocities are twice differentiable and
-the pressures are differentiable at `x`. -/
+/-- The reciprocal flux is differentiable at {lean}`x` when the velocities are twice differentiable
+and the pressures are differentiable at {lean}`x`. -/
 theorem differentiableAt_reciprocalFlux (μ : ℝ) {u v : (ι → ℝ) → ι → ℝ} {p q : (ι → ℝ) → ℝ}
     {x : ι → ℝ} (hu₁ : DifferentiableAt ℝ u x) (hv₁ : DifferentiableAt ℝ v x)
     (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (hv : DifferentiableAt ℝ (fderiv ℝ v) x)
@@ -591,7 +619,7 @@ theorem differentiableAt_reciprocalFlux (μ : ℝ) {u v : (ι → ℝ) → ι �
   exact (differentiableAt_stress_mulVec μ hu hp hv₁).sub
     (differentiableAt_stress_mulVec μ hv hq hu₁)
 
-/-- The reciprocal flux of `C^{k+1}` velocities and `C^k` pressures is `C^k`. -/
+/-- The reciprocal flux of $`C^{k+1}` velocities and $`C^k` pressures is $`C^k`. -/
 theorem contDiffAt_reciprocalFlux (μ : ℝ) {k : WithTop ℕ∞} {u v : (ι → ℝ) → ι → ℝ}
     {p q : (ι → ℝ) → ℝ} {x : ι → ℝ} (hu : ContDiffAt ℝ (k + 1) u x)
     (hv : ContDiffAt ℝ (k + 1) v x) (hp : ContDiffAt ℝ k p x) (hq : ContDiffAt ℝ k q x) :
@@ -600,7 +628,7 @@ theorem contDiffAt_reciprocalFlux (μ : ℝ) {k : WithTop ℕ∞} {u v : (ι →
   exact (contDiffAt_stress_mulVec μ hu hp (hv.of_le le_self_add)).sub
     (contDiffAt_stress_mulVec μ hv hq (hu.of_le le_self_add))
 
-/-- The normal component of the work flux is the work `v · σ(u,p) ν` of the traction. -/
+/-- The normal component of the work flux is the work $`v \cdot \sigma(u,p) \nu` of the traction. -/
 theorem stress_mulVec_dotProduct (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι → ℝ) → ℝ)
     (v : (ι → ℝ) → ι → ℝ) (x ν : ι → ℝ) :
     (stress μ u p x *ᵥ v x) ⬝ᵥ ν = v x ⬝ᵥ (stress μ u p x *ᵥ ν) := by
@@ -608,16 +636,18 @@ theorem stress_mulVec_dotProduct (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p
   exact Matrix.IsSymm.dotProduct_mulVec_comm (transpose_stress μ u p x)
 
 /-- The normal component of the reciprocal flux is the difference of the works
-`v · σ(u,p) n - u · σ(v,q) n` of the two tractions on a surface with normal `n`. -/
+$`v \cdot \sigma(u,p) n - u \cdot \sigma(v,q) n` of the two tractions on a surface with normal $`n`.
+-/
 theorem reciprocalFlux_dotProduct (μ : ℝ) (u : (ι → ℝ) → ι → ℝ) (p : (ι → ℝ) → ℝ)
     (v : (ι → ℝ) → ι → ℝ) (q : (ι → ℝ) → ℝ) (x ν : ι → ℝ) :
     reciprocalFlux μ u p v q x ⬝ᵥ ν =
       v x ⬝ᵥ (stress μ u p x *ᵥ ν) - u x ⬝ᵥ (stress μ v q x *ᵥ ν) := by
   simp only [reciprocalFlux_def, sub_dotProduct, stress_mulVec_dotProduct]
 
-/-- **Reciprocal flux identity.** For velocities `u`, `v` twice differentiable at `x` and
-pressures `p`, `q` differentiable at `x`,
-`div J = v · Div σ(u,p) - u · Div σ(v,q) - p div v + q div u`. No equation is assumed. -/
+/-- *Reciprocal flux identity.* For velocities {lean}`u`, {lean}`v` twice differentiable at
+{lean}`x` and pressures {lean}`p`, {lean}`q` differentiable at {lean}`x`,
+$`\operatorname{div}(J) = v \cdot \operatorname{Div} \sigma(u,p) - u \cdot \operatorname{Div} \sigma(v,q) - p \operatorname{div}(v) + q \operatorname{div}(u)`.
+No equation is assumed. -/
 theorem trace_velocityGradient_reciprocalFlux (μ : ℝ) {u v : (ι → ℝ) → ι → ℝ}
     {p q : (ι → ℝ) → ℝ} {x : ι → ℝ} (hu₁ : DifferentiableAt ℝ u x)
     (hv₁ : DifferentiableAt ℝ v x) (hu : DifferentiableAt ℝ (fderiv ℝ u) x)
@@ -636,9 +666,9 @@ theorem trace_velocityGradient_reciprocalFlux (μ : ℝ) {u v : (ι → ℝ) →
     (velocityGradient v x)
   linear_combination h
 
-/-- **Local reciprocity.** For incompressible solutions `(u,p)` with force `f` and `(v,q)` with
-force `g` at `x`, of the Stokes equations with the same viscosity `μ`, the reciprocal flux
-satisfies `div J = u · g - v · f`. -/
+/-- *Local reciprocity.* For incompressible solutions $`(u,p)` with force {lean}`f` and $`(v,q)`
+with force {lean}`g` at {lean}`x`, of the Stokes equations with the same viscosity {lean}`μ`, the
+reciprocal flux satisfies $`\operatorname{div}(J) = u \cdot g - v \cdot f`. -/
 theorem trace_velocityGradient_reciprocalFlux_of_isStokesSolutionAt {μ : ℝ}
     {u v f g : (ι → ℝ) → ι → ℝ} {p q : (ι → ℝ) → ℝ} {x : ι → ℝ}
     (huf : IsStokesSolutionAt μ u p f x) (hvg : IsStokesSolutionAt μ v q g x)
@@ -653,8 +683,8 @@ theorem trace_velocityGradient_reciprocalFlux_of_isStokesSolutionAt {μ : ℝ}
     dotProduct_neg, dotProduct_neg]
   ring
 
-/-- **Local reciprocity, zero-force case.** The reciprocal flux of two incompressible solutions
-with zero body force at `x` is divergence free there. -/
+/-- *Local reciprocity, zero-force case.* The reciprocal flux of two incompressible solutions
+with zero body force at {lean}`x` is divergence free there. -/
 theorem trace_velocityGradient_reciprocalFlux_eq_zero {μ : ℝ} {u v : (ι → ℝ) → ι → ℝ}
     {p q : (ι → ℝ) → ℝ} {x : ι → ℝ} (hu₀ : IsStokesSolutionAt μ u p 0 x)
     (hv₀ : IsStokesSolutionAt μ v q 0 x) (hu₁ : DifferentiableAt ℝ u x)

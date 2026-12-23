@@ -18,41 +18,47 @@ import TauCeti.Dynamics.Flow.Interval
 import TauCeti.Dynamics.Flow.TimeDependent.TestFunction
 import TauCeti.Analysis.SpecialFunctions.Log.PosLog
 import TauCeti.MeasureTheory.Integral.WeakContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The continuity equation with a log-Lipschitz velocity
 
-Let `E` be a finite-dimensional inner product space and `v` a bounded velocity field on
-`[a, c] × E`. Assume `v` is continuous in time at every point and log-Lipschitz in space with a
-constant `C` (`TauCeti.LogLipschitzWith`): `‖v t x - v t y‖ ≤ C ℓ(dist x y)` when `dist x y ≤ 1`,
-with `ℓ(r) = r (1 + log⁺ r⁻¹)`. Let a density `ρ` be bounded in `L¹` on `[a, c]` and weakly
-continuous in time against continuous compactly supported functions. If `ρ` solves the continuity
-equation `∂ₜρ + div (ρ v) = 0` weakly on `[a, c)` with initial value `0`, then `ρ t = 0` almost
-everywhere for every `t ∈ [a, c]` (`TauCeti.ae_eq_zero_of_weak_continuity_equation`).
+Let $`E` be a finite-dimensional inner product space and $`v` a bounded velocity field on
+$`[a, c] \times E`. Assume $`v` is continuous in time at every point and log-Lipschitz in space with
+a constant $`C` ({name}`TauCeti.LogLipschitzWith`):
+$`\|v t x - v t y\| \le C \mathcal{l}(\operatorname{dist} x y)` when
+$`\operatorname{dist} x y \le 1`, with $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`. Let a density
+$`\rho` be bounded in $`L^1` on $`[a, c]` and weakly continuous in time against continuous compactly
+supported functions. If $`\rho` solves the continuity equation
+$`\partial_t \rho + \operatorname{div}(\rho v) = 0` weakly on $`[a, c)` with initial value $`0`,
+then $`\rho t = 0` almost everywhere for every $`t \in [a, c]`
+({forward}`TauCeti.ae_eq_zero_of_weak_continuity_equation`).
 
 The proof is by duality.
 
-* Mollifying `v` in space and time (`TauCeti.spaceTimeMollify`) gives smooth fields `W`. Each `W`
-  is globally Lipschitz in space with constant `C K (1 + 4m)`, where `K` is the first moment of the
-  mollifier's gradient (`TauCeti.mollifierMoment`). On a given compact set, `W` is within
-  `(1 + 3C) √2 e^{-2m}` of `v`.
-* Test the equation against `ζ (Y t T x)`, where `Y` is the two-time flow of `W`. This gives
-  `|∫ ρ T ζ| ≤ A ‖∇ζ‖ e^{L (T - a)} sup |v - W| (T - a)`
-  (`TauCeti.abs_integral_mul_le_of_norm_sub_le`).
-* The bound tends to `0` as `m → ∞` when `C K (T - a) ≤ 1/4`.
-* Restarting from later times covers `[a, c]` in finitely many steps.
+* Mollifying $`v` in space and time ({name}`TauCeti.spaceTimeMollify`) gives smooth fields $`W`.
+  Each $`W` is globally Lipschitz in space with constant $`C K (1 + 4m)`, where $`K` is the first
+  moment of the mollifier's gradient ({name}`TauCeti.mollifierMoment`). On a given compact set, $`W`
+  is within $`(1 + 3C) \sqrt{2} e^{-2m}` of $`v`.
+* Test the equation against $`\zeta(Y(t, T, x))`, where $`Y` is the two-time flow of $`W`. This
+  gives $`\left|\int \rho(T) \zeta\right| \le A \|\nabla \zeta\| e^{L (T - a)} \sup |v - W| (T - a)`
+  ({forward}`TauCeti.abs_integral_mul_le_of_norm_sub_le`).
+* The bound tends to $`0` as $`m \to \infty` when $`C K (T - a) \le 1/4`.
+* Restarting from later times covers $`[a, c]` in finitely many steps.
 
 ## Main declarations
 
-* `TauCeti.integral_mul_eq_intervalIntegral_fderiv`: the duality identity.
-* `TauCeti.abs_integral_mul_le_of_norm_sub_le`: the duality bound.
-* `TauCeti.ae_eq_zero_of_weak_continuity_equation`: uniqueness for the continuity equation.
+* {forward}`TauCeti.integral_mul_eq_intervalIntegral_fderiv`: the duality identity.
+* {forward}`TauCeti.abs_integral_mul_le_of_norm_sub_le`: the duality bound.
+* {forward}`TauCeti.ae_eq_zero_of_weak_continuity_equation`: uniqueness for the continuity equation.
 
 ## References
 
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Chapter 3 (transport equations with non-Lipschitz velocities).
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 8 (Yudovich's theorem).
 -/
 
@@ -70,9 +76,11 @@ section Duality
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {a c : ℝ} {v : ℝ → E → E} {ρ : ℝ → E → ℝ}
 
-/-- **The tested equation at one time.** If `∂ₜG + ⟪W, ∇G⟫ = 0` at time `t` and `G t`, `∇G t`
-vanish off a compact set, then testing against `χ(t) G(t, x)` gives
-`∫ ρ t (∂ₜ + ⟪v t, ∇⟫)(χ G) = χ' t ∫ ρ t G t + χ t ∫ ρ t ⟪v t - W t, ∇G t⟫`. -/
+/-- *The tested equation at one time.* If $`\partial_t G + \langle W, \nabla G \rangle = 0` at time
+{lean}`t` and $`G(t)`, $`\nabla G t` vanish off a compact set, then testing against
+$`\chi(t) G(t, x)` gives
+$`\int \rho(t) (\partial_t + \langle v(t), \nabla \rangle)(\chi G) = \chi'(t) \int \rho(t) G(t) + \chi(t) \int \rho(t) \langle v(t) - W(t), \nabla G(t) \rangle`.
+-/
 lemma integral_mul_fderiv_fst_mul_apply {t : ℝ} (hρt : Integrable (ρ t)) (hvx : Continuous (v t))
     {W : ℝ → E → E} (hWc : Continuous fun p : ℝ × E ↦ W p.1 p.2) {G : ℝ × E → ℝ}
     (hGs : ContDiff ℝ (⊤ : ℕ∞) G) (hGW : ∀ x, fderiv ℝ G (t, x) (1, W t x) = 0) {Kc : Set E}
@@ -99,10 +107,11 @@ lemma integral_mul_fderiv_fst_mul_apply {t : ℝ} (hρt : Integrable (ρ t)) (hv
   rw [fderiv_fst_mul_apply (hχ t) ((hGs.differentiable (by simp)) (t, x)), hsplit]
   ring
 
-/-- **The duality identity.** Let `ρ` be bounded in `L¹` and weakly continuous on `[a, c]`, and let
-it solve `∂ₜρ + div (ρ v) = 0`, `ρ a = 0`, weakly on `[a, c)`. For a smooth, globally Lipschitz
-field `W` with flow `Y`, the transported test function `G (t, x) = ζ (Y t T x)` gives
-`∫ ρ T ζ = ∫_a^T ∫ ρ t ⟪v t - W t, ∇G t⟫`. -/
+/-- *The duality identity.* Let {lean}`ρ` be bounded in $`L^1` and weakly continuous on $`[a, c]`,
+and let it solve $`\partial_t \rho + \operatorname{div}(\rho v) = 0`, {lean}`ρ a = 0`, weakly on
+$`[a, c)`. For a smooth, globally Lipschitz field {lean}`W` with flow $`Y`, the transported test
+function $`G(t, x) = \zeta(Y(t, T, x))` gives
+$`\int \rho(T) \zeta = \int_a^T \int \rho(t) \langle v(t) - W(t), \nabla G(t) \rangle`. -/
 lemma integral_mul_eq_intervalIntegral_fderiv (hac : a < c) {A : ℝ}
     (hρ : ∀ t ∈ Icc a c, Integrable (ρ t)) (hA : ∀ t ∈ Icc a c, ∫ x, ‖ρ t x‖ ≤ A)
     (hρc : ∀ g : E → ℝ, Continuous g → HasCompactSupport g →
@@ -156,9 +165,9 @@ lemma integral_mul_eq_intervalIntegral_fderiv (hac : a < c) {A : ℝ}
     (fun χ hχ hχc hχs ↦ by simpa only [smul_eq_mul] using hprim χ hχ hχc hχs) T hT
   simpa [G, timeDependentFlow_self] using h
 
-/-- **The duality bound.** In the setting of `integral_mul_eq_intervalIntegral_fderiv`, if `ζ` is
-`Lζ`-Lipschitz, every `W s` is `L`-Lipschitz and `‖v t - W t‖ ≤ B` on `[a, T]`, then
-`|∫ ρ T ζ| ≤ A Lζ exp (L (T - a)) B (T - a)`. -/
+/-- *The duality bound.* In the setting of {name}`integral_mul_eq_intervalIntegral_fderiv`, if
+{lean}`ζ` is {lean}`Lζ`-Lipschitz, every $`W(s)` is {lean}`L`-Lipschitz and $`\|v t - W t\| \le B`
+on $`[a, T]`, then $`\left|\int \rho(T) \zeta\right| \le A L_\zeta \exp(L (T - a)) B (T - a)`. -/
 lemma abs_integral_mul_le_of_norm_sub_le (hac : a < c) {A : ℝ}
     (hρ : ∀ t ∈ Icc a c, Integrable (ρ t)) (hA : ∀ t ∈ Icc a c, ∫ x, ‖ρ t x‖ ≤ A)
     (hρc : ∀ g : E → ℝ, Continuous g → HasCompactSupport g →
@@ -199,8 +208,8 @@ lemma abs_integral_mul_le_of_norm_sub_le (hac : a < c) {A : ℝ}
         rw [integral_mul_const]
         exact mul_le_mul_of_nonneg_right (hA t ht') (by positivity)
 
-/-- The spatial scale `r = 2 e⁻⁴ᵐ`, `m ≥ 1`: `0 < r ≤ 1`, `√r = √2 e⁻²ᵐ` and
-`log⁺ (r / 2)⁻¹ = 4m`. -/
+/-- The spatial scale $`r = 2 e^{-4m}`, $`m \ge 1`: $`0 < r \le 1`, $`\sqrt{r} = \sqrt{2} e^{-2m}`
+and $`\log^+ (r / 2)^{-1} = 4m`. -/
 private lemma mollifierScale_facts {m : ℕ} (hm : 1 ≤ m) :
     0 < 2 * exp (-(2 * (m : ℝ))) ^ 2 ∧ 2 * exp (-(2 * (m : ℝ))) ^ 2 ≤ 1 ∧
       √(2 * exp (-(2 * (m : ℝ))) ^ 2) = √2 * exp (-(2 * (m : ℝ))) ∧
@@ -220,10 +229,11 @@ private lemma mollifierScale_facts {m : ℕ} (hm : 1 ≤ m) :
     congr 1; ring
   rw [h, posLog_eq_log (by rw [abs_of_pos (exp_pos _)]; exact one_le_exp (by positivity)), log_exp]
 
-/-- **Smoothing the field at scale `m`.** A field bounded by `V`, continuous on `[a, c] × E` and
-`C`-log-Lipschitz in space, is within `(1 + 3C) √2 e⁻²ᵐ` on `[a, c] × Q`, `Q` compact, of a
-smooth, globally Lipschitz field `W`. The field `W` is bounded by `V`, the bound of `v`, and its
-time slices are `C K₁ (1 + 4m)`-Lipschitz, `K₁ = mollifierMoment (volume : Measure E)`. -/
+/-- *Smoothing the field at scale {lean}`m`.* A field bounded by {lean}`V`, continuous on
+$`[a, c] \times E` and {lean}`C`-log-Lipschitz in space, is within $`(1 + 3C) \sqrt{2} e^{-2m}` on
+$`[a, c] \times Q`, {lean}`Q` compact, of a smooth, globally Lipschitz field $`W`. The field $`W` is
+bounded by {lean}`V`, the bound of {lean}`v`, and its time slices are $`C K_1 (1 + 4m)`-Lipschitz,
+$`K_1 =` {lean}`mollifierMoment (volume : Measure E)`. -/
 private lemma exists_smooth_approx (hac : a < c) {V : ℝ} {C : ℝ≥0}
     (hV : ∀ t ∈ Icc a c, ∀ x, ‖v t x‖ ≤ V) (hvC : ∀ t ∈ Icc a c, LogLipschitzWith C (v t))
     (hv : ContinuousOn (fun p : ℝ × E ↦ v p.1 p.2) (Icc a c ×ˢ univ)) {Q : Set E}
@@ -281,9 +291,10 @@ private lemma exists_smooth_approx (hac : a < c) {V : ℝ} {C : ℝ≥0}
         refine h.trans <| (mul_le_mul_of_nonneg_left ((mul_one_add_posLog_inv_le_three_mul_sqrt
           (norm_nonneg _) hy1).trans h3) C.coe_nonneg).trans_eq (by ring)
 
-/-- **One mollification scale.** Comparing with the smooth field of `exists_smooth_approx`, the
-duality bound gives `|∫ ρ T ζ| ≤ A Lζ (1 + 3C) √2 exp (C K₁ (T - a)) (T - a) e⁻ᵐ` once
-`C K₁ (T - a) ≤ 1/4`. -/
+/-- *One mollification scale.* Comparing with the smooth field of {name}`exists_smooth_approx`, the
+duality bound gives
+$`\left|\int \rho(T) \zeta\right| \le A L_\zeta (1 + 3C) \sqrt{2} \exp(C K_1 (T - a)) (T - a) e^{-m}`
+once $`C K_1 (T - a) \le 1/4`. -/
 private lemma abs_integral_mul_le_exp_neg (hac : a < c) {A V : ℝ} {C : ℝ≥0}
     (hρ : ∀ t ∈ Icc a c, Integrable (ρ t)) (hA : ∀ t ∈ Icc a c, ∫ x, ‖ρ t x‖ ≤ A)
     (hρc : ∀ g : E → ℝ, Continuous g → HasCompactSupport g →
@@ -324,7 +335,7 @@ private lemma abs_integral_mul_le_exp_neg (hac : a < c) {A V : ℝ} {C : ℝ≥0
     _ = A * Lζ * (1 + 3 * C) * √2 * exp (C * K₁ * (T - a)) * (T - a) * (exp m * e) := by ring
     _ = _ := by rw [hme]
 
-/-- **The local step.** If `C K₁ (T - a) ≤ 1/4`, then `ρ T = 0` almost everywhere. -/
+/-- *The local step.* If $`C K_1 (T - a) \le 1/4`, then {lean}`ρ T = 0` almost everywhere. -/
 private lemma ae_eq_zero_of_mul_sub_le (hac : a < c) {A V : ℝ} {C : ℝ≥0}
     (hρ : ∀ t ∈ Icc a c, Integrable (ρ t)) (hA : ∀ t ∈ Icc a c, ∫ x, ‖ρ t x‖ ≤ A)
     (hρc : ∀ g : E → ℝ, Continuous g → HasCompactSupport g →
@@ -347,13 +358,15 @@ private lemma ae_eq_zero_of_mul_sub_le (hac : a < c) {A V : ℝ} {C : ℝ≥0}
   exact abs_nonpos_iff.1 (ge_of_tendsto hX (eventually_atTop.2 ⟨1, fun m hm ↦
     abs_integral_mul_le_exp_neg hac hρ hA hρc hV hvC hcont hweak hζ hζc hζL hT hτ hm⟩))
 
-/-- **Uniqueness for the continuity equation with a log-Lipschitz field.** Let
-`v : ℝ → E → E` be bounded on `[a, c]`, `C`-log-Lipschitz in space (`TauCeti.LogLipschitzWith`:
-`‖v t x - v t y‖ ≤ C ℓ(dist x y)` when `dist x y ≤ 1`, with `ℓ(r) = r (1 + log⁺ r⁻¹)`), and
-continuous in time at every point. Let `ρ` be bounded in `L¹` and weakly continuous on `[a, c]`
-and solve `∂ₜρ + div (ρ v) = 0` with `ρ a = 0`, weakly on `[a, c)`:
-`∫∫ ρ (∂ₜψ + ⟪v, ∇ψ⟫) = 0` for smooth compactly supported `ψ` vanishing for `t ≥ c`.
-Then `ρ t = 0` almost everywhere for every `t ∈ [a, c]`. -/
+/-- *Uniqueness for the continuity equation with a log-Lipschitz field.* Let
+$`v : \mathbb{R} \to E \to E` be bounded on $`[a, c]`, {lean}`C`-log-Lipschitz in space
+({name}`TauCeti.LogLipschitzWith`: $`\|v t x - v t y\| \le C \mathcal{l}(\operatorname{dist} x y)`
+when $`\operatorname{dist} x y \le 1`, with $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`), and
+continuous in time at every point. Let {lean}`ρ` be bounded in $`L^1` and weakly continuous on
+$`[a, c]` and solve $`\partial_t \rho + \operatorname{div}(\rho v) = 0` with {lean}`ρ a = 0`, weakly
+on $`[a, c)`: $`\iint \rho (\partial_t \psi + \langle v, \nabla \psi \rangle) = 0` for smooth
+compactly supported $`\psi` vanishing for $`t \ge c`. Then {lean}`ρ t = 0` almost everywhere for
+every $`t \in [a, c]`. -/
 theorem ae_eq_zero_of_weak_continuity_equation (hac : a < c) {A V : ℝ} {C : ℝ≥0}
     (hρ : ∀ t ∈ Icc a c, Integrable (ρ t)) (hA : ∀ t ∈ Icc a c, ∫ x, ‖ρ t x‖ ≤ A)
     (hρc : ∀ g : E → ℝ, Continuous g → HasCompactSupport g →

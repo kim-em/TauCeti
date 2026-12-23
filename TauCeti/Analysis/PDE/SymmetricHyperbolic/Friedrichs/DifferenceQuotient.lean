@@ -9,25 +9,33 @@ public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Friedrichs.Scheme
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Leibniz
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Norm
 import Mathlib.Algebra.Order.Sub.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Difference quotients of Friedrichs' scheme
 
-This file differentiates one step of Friedrichs' scheme (`friedrichsStep`) by an iterated forward
-difference quotient `D₊^α`. Write `α` also for the lattice vector `(α₁, …, αₙ)`.
+This file differentiates one step of Friedrichs' scheme
+({forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`friedrichsStep`) by an iterated
+forward difference quotient $`D_+^{\alpha}`. Write $`\alpha` also for the lattice vector
+$`(\alpha_1, \ldots, \alpha_n)`.
 
-* `friedrichsRemainder h α a b g v` is the remainder
-  `R_α = Σ_{β < α} (α choose β) [−Σᵢ (D₊^{α−β}aᵢ)(·+β) D₀ᵢ D₊^β v − (D₊^{α−β}b)(·+β) D₊^β v]
-    − b(·+α) D₊^α v + D₊^α g`;
-* `fwdQuotPow_friedrichsStep`: **the differentiated scheme**,
-  `D₊^α (Q v) = P^{(α)} D₊^α v + k R_α`, where `P^{(α)}` is the Friedrichs operator with the
-  coefficients translated by `α`;
-* `gridNorm_friedrichsRemainder_le`: the bound of `‖R_α‖_h` by the norms of `D₊^β v` for `β < α`,
-  of `D₀ᵢ D₊^β v`, of `D₊^α v` and of `D₊^α g`, with constants the bounds of the difference
-  quotients of the coefficients; with `gridNorm_ctrQuot_le`, which bounds `‖D₀ᵢ w‖_h` by
-  `‖D₊ᵢ w‖_h`, every term is of order at most `|α|` in `v`.
+* {forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`friedrichsRemainder h α a b g v` is
+  the remainder
+  $`R_{\alpha} = \sum_{\beta < \alpha} \binom{\alpha}{\beta} \left[-\sum_i (D_+^{\alpha-\beta} a_i)(\cdot+\beta)\, D_{0i} D_+^{\beta} v - (D_+^{\alpha-\beta} b)(\cdot+\beta)\, D_+^{\beta} v\right] - b(\cdot+\alpha)\, D_+^{\alpha} v + D_+^{\alpha} g`;
+* {forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.fwdQuotPow_friedrichsStep)}`fwdQuotPow_friedrichsStep`:
+  *the differentiated scheme*, $`D_+^{\alpha} (Q v) = P^{(\alpha)} D_+^{\alpha} v + k R_{\alpha}`,
+  where $`P^{(\alpha)}` is the Friedrichs operator with the coefficients translated by $`\alpha`;
+* {forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsRemainder_le)}`gridNorm_friedrichsRemainder_le`:
+  the bound of $`\|R_{\alpha}\|_h` by the norms of $`D_+^{\beta} v` for $`\beta < \alpha`, of
+  $`D_{0i} D_+^{\beta} v`, of $`D_+^{\alpha} v` and of $`D_+^{\alpha} g`, with constants the bounds
+  of the difference quotients of the coefficients; with
+  {name (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_ctrQuot_le)}`gridNorm_ctrQuot_le`,
+  which bounds $`\|D_{0i} w\|_h` by $`\|D_{+i} w\|_h`, every term is of order at most $`|\alpha|` in
+  $`v`.
 
-Reference: F. John, *Partial Differential Equations*, 4th ed., Springer, 1982, Ch. 5 §3 (b).
+Reference: F. John, _Partial Differential Equations_, 4th ed., Springer, 1982, Ch. 5 §3 (b).
 -/
 
 public section
@@ -38,11 +46,11 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-! ### The differentiated scheme -/
+/-! ## The differentiated scheme -/
 
-/-- The remainder `R_α` of the differentiated Friedrichs scheme:
-`R_α = Σ_{β < α} (α choose β) [−Σᵢ (D₊^{α−β}aᵢ)(·+β) D₀ᵢ D₊^β v − (D₊^{α−β}b)(·+β) D₊^β v]
-− b(·+α) D₊^α v + D₊^α g`. -/
+/-- The remainder $`R_{\alpha}` of the differentiated Friedrichs scheme:
+$`R_{\alpha} = \sum_{\beta < \alpha} \binom{\alpha}{\beta} \left[-\sum_i (D_+^{\alpha-\beta} a_i)(\cdot+\beta)\, D_{0i} D_+^{\beta} v - (D_+^{\alpha-\beta} b)(\cdot+\beta)\, D_+^{\beta} v\right] - b(\cdot+\alpha)\, D_+^{\alpha} v + D_+^{\alpha} g`.
+-/
 noncomputable def friedrichsRemainder (h : ℝ) (α : Fin n → ℕ)
     (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ)
     (b : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (g v : State n N) : State n N :=
@@ -53,7 +61,7 @@ noncomputable def friedrichsRemainder (h : ℝ) (α : Fin n → ℕ)
           (fwdQuotPow h β v)) -
     fieldMulVec (translate (fun l ↦ (α l : ℤ)) b) (fwdQuotPow h α v) + fwdQuotPow h α g
 
-/-- The defining formula of the remainder `R_α`. -/
+/-- The defining formula of the remainder $`R_{\alpha}`. -/
 theorem friedrichsRemainder_def (h : ℝ) (α : Fin n → ℕ)
     (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ)
     (b : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (g v : State n N) :
@@ -66,9 +74,9 @@ theorem friedrichsRemainder_def (h : ℝ) (α : Fin n → ℕ)
         fieldMulVec (translate (fun l ↦ (α l : ℤ)) b) (fwdQuotPow h α v) + fwdQuotPow h α g := by
   rw [friedrichsRemainder]
 
-/-- **The differentiated scheme.** `D₊^α (Q v) = P^{(α)} D₊^α v + k R_α`, where `P^{(α)}` is the
-Friedrichs operator with the coefficients `aᵢ(· + α)` translated by `α`, and `R_α` is
-`friedrichsRemainder`. -/
+/-- *The differentiated scheme.* $`D_+^{\alpha} (Q v) = P^{(\alpha)} D_+^{\alpha} v + k R_{\alpha}`,
+where $`P^{(\alpha)}` is the Friedrichs operator with the coefficients $`a_i(\cdot + \alpha)`
+translated by {lean}`α`, and $`R_{\alpha}` is {name}`friedrichsRemainder`. -/
 theorem fwdQuotPow_friedrichsStep (h k : ℝ) (α : Fin n → ℕ)
     (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ)
     (b : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (g v : State n N) :
@@ -85,11 +93,12 @@ theorem fwdQuotPow_friedrichsStep (h k : ℝ) (α : Fin n → ℕ)
 
 /-! ### The bound on the remainder -/
 
-/-- **The bound on the remainder.** If the difference quotients of order `γ ≤ α` of the
-coefficients satisfy `|(D₊^γ aᵢ)(j) ξ| ≤ A γ i |ξ|` and `|(D₊^γ b)(j) ξ| ≤ B γ |ξ|`, then
-`‖R_α‖_h ≤ Σ_{β < α} (α choose β) (Σᵢ A (α−β) i ‖D₀ᵢ D₊^β v‖_h + B (α−β) ‖D₊^β v‖_h)
-  + B 0 ‖D₊^α v‖_h + ‖D₊^α g‖_h`. Every norm on the right is of a difference quotient of `v` of
-order at most `|α|` (with `gridNorm_ctrQuot_le` for the centred ones). -/
+/-- *The bound on the remainder.* If the difference quotients of order $`\gamma \le \alpha` of the
+coefficients satisfy $`|(D_+^{\gamma} a_i)(j) \xi| \le A \gamma i |\xi|` and
+$`|(D_+^{\gamma} b)(j) \xi| \le B \gamma |\xi|`, then
+$`\|R_{\alpha}\|_h \le \sum_{\beta < \alpha} \binom{\alpha}{\beta} \left(\sum_i A(\alpha-\beta, i) \|D_{0i} D_+^{\beta} v\|_h + B(\alpha-\beta) \|D_+^{\beta} v\|_h\right) + B(0) \|D_+^{\alpha} v\|_h + \|D_+^{\alpha} g\|_h`.
+Every norm on the right is of a difference quotient of {lean}`v` of order at most $`|\alpha|` (with
+{name}`gridNorm_ctrQuot_le` for the centred ones). -/
 theorem gridNorm_friedrichsRemainder_le {h : ℝ} (hh : 0 ≤ h) (α : Fin n → ℕ)
     {a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     {b : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ} {A : (Fin n → ℕ) → Fin n → ℝ}

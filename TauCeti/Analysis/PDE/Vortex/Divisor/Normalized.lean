@@ -22,73 +22,81 @@ import TauCeti.Analysis.Sobolev.BesselPotential.SmoothFamily
 import TauCeti.Analysis.Sobolev.BesselPotential.SmoothMultiplier
 import TauCeti.Analysis.Sobolev.BesselPotential.ZeroAtInfty
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized family of plane vortices over the divisor space
 
-For `c ∈ ℂᵐ`, `m ≥ 1`, let `P_c = TauCeti.Polynomial.monicOfCoeff c`, the monic polynomial whose
-lower coefficients `c` are the symmetric coordinates of its zero divisor in `Sym^m ℂ`, collisions
-of zeros included. Taubes's plane vortex with this divisor is `x_c = polynomialVortex P_c`, with
-section `exp (u₀ + w_c) P_c`, where `u₀ = -log (1 + ‖P_c‖²) / 2` and `w_c` is the reduced
-solution. Its phase tends to the winding phase `(z / |z|)ᵐ` only like `1 / |z|`, so `x_c` itself
-need not lie in the affine Sobolev space `A_m^s = x_m + H^s(ℂ)⁴`. The **normalized vortex**
+For $`c \in \mathbb{C}^m`, $`m \ge 1`, let `P_c = TauCeti.Polynomial.monicOfCoeff c`, the monic
+polynomial whose lower coefficients $`c` are the symmetric coordinates of its zero divisor in
+$`\operatorname{Sym}^m \mathbb{C}`, collisions of zeros included. Taubes's plane vortex with this
+divisor is $`x_c = \operatorname{polynomialVortex}(P_c)`, with section $`\exp (u_0 + w_c) P_c`,
+where `u₀ = -log (1 + ‖P_c‖²) / 2` and $`w_c` is the reduced solution. Its phase tends to the
+winding phase $`(z / |z|)^m` only like $`1 / |z|`, so $`x_c` itself need not lie in the affine
+Sobolev space $`A_m^s = x_m + H^s(\mathbb{C})^4`. The *normalized vortex*
 
-`y_c = g_c · x_c`    (`TauCeti.Vortex.normalizedVortex`)
+$`y_c = g_c \cdot x_c`    ({name}`TauCeti.Vortex.normalizedVortex`)
 
 applies the end-normalizing polynomial gauge `g_c = TauCeti.Vortex.polynomialGauge c`; it lies in
-every `A_m^s` (`TauCeti.Vortex.normalizedVortex_mem_framedFieldSpace`), and its gauge orbit is the
-vortex orbit with divisor `P_c`. This file proves that these representatives form a smooth family:
-the coordinates `y_c - x_m ∈ H^s(ℂ)⁴` depend smoothly on `c` for every `s ≥ 0`
-(`TauCeti.Vortex.SobolevFieldSpace.contDiff_subRef_normalizedVortex`). Through the elementary
-symmetric chart `Sym.coeffHomeomorph` this is a smooth family of representatives over every compact
-window of divisors, collisions included, with exterior phase the fixed winding phase, smooth in
-the Sobolev topology of `A_m^s`, which is the topology of the Coulomb slice charts of the vortex
-moduli space.
+every $`A_m^s` ({forward}`TauCeti.Vortex.normalizedVortex_mem_framedFieldSpace`), and its gauge
+orbit is the vortex orbit with divisor $`P_c`. This file proves that these representatives form a
+smooth family: the coordinates $`y_c - x_m \in H^s(\mathbb{C})^4` depend smoothly on $`c` for every
+$`s \ge 0` ({forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_subRef_normalizedVortex`). Through
+the elementary symmetric chart
+{name (scope := "TauCeti.Analysis.Polynomial.SymmetricPower")}`Sym.coeffHomeomorph` this is a smooth
+family of representatives over every compact window of divisors, collisions included, with exterior
+phase the fixed winding phase, smooth in the Sobolev topology of $`A_m^s`, which is the topology of
+the Coulomb slice charts of the vortex moduli space.
 
-**The proof.** Fix `c₀`. The difference `y_c - y_{c₀}` is the sum of three kinds of terms.
+*The proof.* Fix $`c_0`. The difference $`y_c - y_{c_0}` is the sum of three kinds of terms.
 
-* *The reduced solution.* The connection of `y_c` contains the derivatives of `w_c`, and its
-  section the factor `exp w_c`. By `TauCeti.Vortex.contDiff_ofRealSobolevFunction_reducedSolution`,
-  `w_c` is smooth in every `H^s(ℂ)`, and the derivatives and `u ↦ exp u - 1` act smoothly on
-  `H^s(ℂ)`, `s > 1`.
-* *The core of the background.* The rest of `y_c` is the normalized background field, built from
-  `u₀`, `P_c` and `g_c`, jointly smooth in `(c, z)`. Cut off by `1 - χ`, for a cutoff `χ` equal to
-  `1` outside a large disc, it is compactly supported in a fixed disc, so it is smooth in every
-  `H^s(ℂ)` (`BesselPotentialSpace.exists_contDiff_inclusionLp_ae_eq_of_forall_le_norm`).
-* *The exterior of the background.* Outside that disc the polynomial gauge has turned the phase of
-  `P_c` into the winding phase, and the background field of `c` is obtained from that of `c₀` by
-  the complex gauge `exp (V_c / 2)`: its section is multiplied by `exp (V_c / 2)` and its connection
-  changes by `(-∂_I V_c / 2, ∂_1 V_c / 2)`, where `V_c = log ((1 - φ_c) / (1 - φ_{c₀}))` and
-  `φ_c = (1 + ‖P_c‖²)⁻¹`. With a weight `μ` equal to `(1 - φ_{c₀})⁻¹` outside a disc,
-  `U_c = μ (φ_{c₀} - φ_c)` is smooth in `H^(k+1)(ℂ)` and vanishes at `c₀`, and
-  `V_c = log (1 + U_c)` is its image under the smooth local inverse of `u ↦ exp u - 1` near `0`
-  (`BesselPotentialSpace.exists_contDiffAt_expSubOne_eq`). Multiplied by `χ`, these terms are
-  smooth in `H^k(ℂ)`.
+* _The reduced solution._ The connection of $`y_c` contains the derivatives of $`w_c`, and its
+  section the factor $`\exp w_c`. By
+  {name}`TauCeti.Vortex.contDiff_ofRealSobolevFunction_reducedSolution`, $`w_c` is smooth in every
+  $`H^s(\mathbb{C})`, and the derivatives and $`u \mapsto \exp u - 1` act smoothly on
+  $`H^s(\mathbb{C})`, $`s > 1`.
+* _The core of the background._ The rest of $`y_c` is the normalized background field, built from
+  $`u_0`, $`P_c` and $`g_c`, jointly smooth in $`(c, z)`. Cut off by $`1 - \chi`, for a cutoff
+  $`\chi` equal to $`1` outside a large disc, it is compactly supported in a fixed disc, so it is
+  smooth in every $`H^s(\mathbb{C})`
+  ({name}`BesselPotentialSpace.exists_contDiff_inclusionLp_ae_eq_of_forall_le_norm`).
+* _The exterior of the background._ Outside that disc the polynomial gauge has turned the phase of
+  $`P_c` into the winding phase, and the background field of $`c` is obtained from that of $`c_0` by
+  the complex gauge $`\exp (V_c / 2)`: its section is multiplied by $`\exp (V_c / 2)` and its
+  connection changes by `(-∂_I V_c / 2, ∂_1 V_c / 2)`, where
+  $`V_c = \log ((1 - \varphi_c) / (1 - \varphi_{c_0}))` and `φ_c = (1 + ‖P_c‖²)⁻¹`. With a weight
+  $`\mu` equal to $`(1 - \varphi_{c_0})^{-1}` outside a disc,
+  $`U_c = \mu (\varphi_{c_0} - \varphi_c)` is smooth in $`H^{k+1}(\mathbb{C})` and vanishes at
+  $`c_0`, and $`V_c = \log (1 + U_c)` is its image under the smooth local inverse of
+  $`u \mapsto \exp u - 1` near $`0` ({name}`BesselPotentialSpace.exists_contDiffAt_expSubOne_eq`).
+  Multiplied by $`\chi`, these terms are smooth in $`H^k(\mathbb{C})`.
 
 ## Main definitions
 
-* `TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`: the normalized vortex
-  `TauCeti.Vortex.normalizedVortex c = g_c · x_c` (defined, with its joint smoothness in `(c, z)`,
-  in `Divisor/JointSmooth.lean`) as a point of `A_m^s`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`: the normalized vortex
+  `TauCeti.Vortex.normalizedVortex c = g_c · x_c` (defined, with its joint smoothness in $`(c, z)`,
+  in {module}`TauCeti.Analysis.PDE.Vortex.Divisor.JointSmooth`) as a point of $`A_m^s`.
 
 ## Main results
 
-* `TauCeti.Vortex.normalizedVortex_mem_framedFieldSpace`: `y_c` lies in every `A_m^s`.
-* `TauCeti.Vortex.equation_normalizedVortex`,
-  `TauCeti.Vortex.isZeroMultiplicity_sectionValue_normalizedVortex`: `y_c` is a vortex whose zero
-  divisor has coefficients `c`.
-* `TauCeti.Vortex.SobolevFieldSpace.contDiff_subRef_normalizedVortex`: the coordinates of `y_c` in
-  `H^s(ℂ)⁴` are smooth in `c`, for every `s ≥ 0`.
-* `TauCeti.Vortex.SobolevFieldSpace.continuous_normalizedVortex`: `c ↦ y_c` is continuous into
-  `A_m^s`.
+* {forward}`TauCeti.Vortex.normalizedVortex_mem_framedFieldSpace`: $`y_c` lies in every $`A_m^s`.
+* {forward}`TauCeti.Vortex.equation_normalizedVortex`,
+  {forward}`TauCeti.Vortex.isZeroMultiplicity_sectionValue_normalizedVortex`: $`y_c` is a vortex
+  whose zero divisor has coefficients $`c`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_subRef_normalizedVortex`: the coordinates of
+  $`y_c` in $`H^s(\mathbb{C})^4` are smooth in $`c`, for every $`s \ge 0`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.continuous_normalizedVortex`: $`c \mapsto y_c` is
+  continuous into $`A_m^s`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -106,7 +114,7 @@ open TauCeti.Polynomial
 
 variable {m : ℕ}
 
-/-- **The normalized vortex lies in every `A_m^s`.** -/
+/-- *The normalized vortex lies in every $`A_m^s`.* -/
 theorem normalizedVortex_mem_framedFieldSpace (hm : 0 < m) (f : ContDiffBump (0 : ℝ))
     (c : Fin m → ℂ) (s : ℝ) : normalizedVortex c ∈ framedFieldSpace f m s := by
   have hP := monic_monicOfCoeff c
@@ -119,7 +127,7 @@ theorem normalizedVortex_mem_framedFieldSpace (hm : 0 < m) (f : ContDiffBump (0 
       Real.exp (backgroundAmplitude (monicOfCoeff c).eval z + reducedSolution (monicOfCoeff c) z))
     fun z ↦ sectionValue_polynomialVortex _ z).1 s
 
-/-- The normalized vortex `y_c` solves the vortex equations. -/
+/-- The normalized vortex $`y_c` solves the vortex equations. -/
 theorem equation_normalizedVortex (hm : 0 < m) (c : Fin m → ℂ) (z : ℂ) :
     equation (normalizedVortex c) z = 0 := by
   have hd : 0 < (monicOfCoeff c).natDegree := by rwa [natDegree_monicOfCoeff]
@@ -130,9 +138,9 @@ theorem equation_normalizedVortex (hm : 0 < m) (c : Fin m → ℂ) (z : ℂ) :
     fun i ↦ (((contDiff_piLp 2).1 hx i).differentiable (by simp)) z).2
       (equation_polynomialVortex (monic_monicOfCoeff c) hd z)
 
-/-- **The zero divisor of the normalized vortex.** The section of `y_c` vanishes exactly at the
-roots of `P_c`, with their multiplicities: its zero divisor is the point of `Sym ℂ m` with
-coefficients `c`. -/
+/-- *The zero divisor of the normalized vortex.* The section of $`y_c` vanishes exactly at the
+roots of $`P_c`, with their multiplicities: its zero divisor is the point of {lean}`Sym ℂ m` with
+coefficients {lean}`c`. -/
 theorem isZeroMultiplicity_sectionValue_normalizedVortex (c : Fin m → ℂ) :
     IsZeroMultiplicity (sectionValue (normalizedVortex c))
       fun z ↦ (((Sym.coeffEquiv ℂ m).symm c : Sym ℂ m) : Multiset ℂ).count z := by
@@ -141,7 +149,7 @@ theorem isZeroMultiplicity_sectionValue_normalizedVortex (c : Fin m → ℂ) :
     (contDiff_polynomialGauge.comp (contDiff_prodMk_right c)).continuous
     (isZeroMultiplicity_sectionValue_polynomialVortex (monic_monicOfCoeff c).ne_zero)
 
-/-- The section of the normalized vortex `y_c` tends to the vacuum in norm, `|α|² → 1` at
+/-- The section of the normalized vortex $`y_c` tends to the vacuum in norm, `|α|² → 1` at
 infinity. -/
 theorem tendsto_normSq_normalizedVortex (hm : 0 < m) (c : Fin m → ℂ) :
     Tendsto (fun z ↦ 4 * (normalizedVortex c z 2 ^ 2 + normalizedVortex c z 3 ^ 2))
@@ -151,21 +159,21 @@ theorem tendsto_normSq_normalizedVortex (hm : 0 < m) (c : Fin m → ℂ) :
 
 /-! ### The background and reduced parts of the normalized vortex -/
 
-/-- The background amplitude `u₀ = -log (1 + ‖P_c‖²) / 2` of `P_c`. -/
+/-- The background amplitude `u₀ = -log (1 + ‖P_c‖²) / 2` of $`P_c`. -/
 private abbrev bgAmp (c : Fin m → ℂ) : ℂ → ℝ :=
   backgroundAmplitude (monicOfCoeff c).eval
 
-/-- The reduced solution `w_c` of `P_c`. -/
+/-- The reduced solution $`w_c` of $`P_c`. -/
 private abbrev redSol (c : Fin m → ℂ) : ℂ → ℝ :=
   reducedSolution (monicOfCoeff c)
 
 /-- The connection coordinate `∂_v u₀ - Im (conj g_c ∂_{I v} g_c)` of the normalized background
-field along the direction `v`: its two connection coordinates are `-bgConn c I` and
-`bgConn c 1`. -/
+field along the direction {lean}`v`: its two connection coordinates are {lean}`-bgConn c I` and
+{lean}`bgConn c 1`. -/
 private def bgConn (c : Fin m → ℂ) (v z : ℂ) : ℝ :=
   fderiv ℝ (bgAmp c) z v - gaugeForm (polynomialGauge c) z (I * v)
 
-/-- The section `p + i q` of the normalized background field, `g_c exp (u₀) P_c / 2`. -/
+/-- The section `p + i q` of the normalized background field, $`g_c \exp (u_0) P_c / 2`. -/
 private def bgSection (c : Fin m → ℂ) (z : ℂ) : ℂ :=
   (polynomialGauge c z : ℂ) * ((Real.exp (bgAmp c z) : ℂ) * (monicOfCoeff c).eval z) / 2
 
@@ -206,12 +214,12 @@ private theorem normalizedVortex_apply_two_add_three (c : Fin m → ℂ) (z : �
 private abbrev defect (c : Fin m → ℂ) (z : ℂ) : ℝ :=
   (1 + ‖(monicOfCoeff c).eval z‖ ^ 2)⁻¹
 
-/-- The logarithm `Λ_c = log (1 - φ_c) / 2` of the modulus `‖P_c‖ / √(1 + ‖P_c‖²)` of the
-background section. -/
+/-- The logarithm $`\Lambda_c = \log (1 - \varphi_c) / 2` of the modulus `‖P_c‖ / √(1 + ‖P_c‖²)` of
+the background section. -/
 private abbrev logMod (c : Fin m → ℂ) (z : ℂ) : ℝ :=
   Real.log (1 - defect c z) / 2
 
-/-- Where `P_c` does not vanish, `Λ_c = u₀ + log ‖P_c‖`. -/
+/-- Where $`P_c` does not vanish, $`\Lambda_c = u_0 + \log \|P_c\|`. -/
 private theorem logMod_eq (c : Fin m → ℂ) {z : ℂ} (hz : (monicOfCoeff c).eval z ≠ 0) :
     logMod c z = bgAmp c z + Real.log ‖(monicOfCoeff c).eval z‖ := by
   have h1 : (0 : ℝ) < 1 + ‖(monicOfCoeff c).eval z‖ ^ 2 := by positivity
@@ -224,7 +232,7 @@ private theorem logMod_eq (c : Fin m → ℂ) {z : ℂ} (hz : (monicOfCoeff c).e
   push_cast
   ring
 
-/-- The derivative of `log ‖P_c‖` where `P_c` does not vanish:
+/-- The derivative of $`\log \|P_c\|` where $`P_c` does not vanish:
 `D log ‖P_c‖ (v) = ⟪P_c, P_c' v⟫ / ‖P_c‖²`. -/
 private theorem hasFDerivAt_log_norm_eval (c : Fin m → ℂ) {z : ℂ}
     (hz : (monicOfCoeff c).eval z ≠ 0) :
@@ -237,21 +245,21 @@ private theorem hasFDerivAt_log_norm_eval (c : Fin m → ℂ) {z : ℂ}
   refine ⟨_, ((hasFDerivAt_log_norm_of_ne hz).comp z hP :), fun v ↦ ?_⟩
   simp [div_eq_inv_mul, mul_comm]
 
-/-- Near a point where `P_c` does not vanish, `Λ_c = u₀ + log ‖P_c‖`. -/
+/-- Near a point where $`P_c` does not vanish, $`\Lambda_c = u_0 + \log \|P_c\|`. -/
 private theorem logMod_eventuallyEq (c : Fin m → ℂ) {z : ℂ} (hz : (monicOfCoeff c).eval z ≠ 0) :
     logMod c =ᶠ[𝓝 z] fun w ↦ bgAmp c w + Real.log ‖(monicOfCoeff c).eval w‖ := by
   filter_upwards [((monicOfCoeff c).continuous.continuousAt.eventually_ne hz)] with w hw
   exact logMod_eq c hw
 
-/-- Where `P_c` does not vanish, `Λ_c` is differentiable. -/
+/-- Where $`P_c` does not vanish, $`\Lambda_c` is differentiable. -/
 private theorem differentiableAt_logMod (c : Fin m → ℂ) {z : ℂ}
     (hz : (monicOfCoeff c).eval z ≠ 0) : DifferentiableAt ℝ (logMod c) z := by
   obtain ⟨L, hL, -⟩ := hasFDerivAt_log_norm_eval c hz
   exact ((((contDiff_bgAmp c).differentiable (by simp) z).hasFDerivAt.fun_add
     hL).differentiableAt).congr_of_eventuallyEq (logMod_eventuallyEq c hz)
 
-/-- Near a point where `P_c` does not vanish, `Λ_c = u₀ + log ‖P_c‖`, so the derivative of `Λ_c`
-is that of `u₀` plus `⟪P_c, P_c' v⟫ / ‖P_c‖²`. -/
+/-- Near a point where $`P_c` does not vanish, $`\Lambda_c = u_0 + \log \|P_c\|`, so the derivative
+of $`\Lambda_c` is that of $`u_0` plus `⟪P_c, P_c' v⟫ / ‖P_c‖²`. -/
 private theorem fderiv_logMod_apply (c : Fin m → ℂ) {z : ℂ} (hz : (monicOfCoeff c).eval z ≠ 0)
     (v : ℂ) :
     fderiv ℝ (logMod c) z v = fderiv ℝ (bgAmp c) z v +
@@ -263,8 +271,8 @@ private theorem fderiv_logMod_apply (c : Fin m → ℂ) {z : ℂ} (hz : (monicOf
     hLv]
 
 /-- Outside the disc where the polynomial gauge normalizes, the background connection coordinate
-along `v` is `∂_v Λ_c - m Im (I v / z)`: the term `Im (P_c' (I v) / P_c)` of the gauge form is
-`⟪P_c, P_c' v⟫ / ‖P_c‖²`, the derivative of `log ‖P_c‖`. -/
+along {lean}`v` is `∂_v Λ_c - m Im (I v / z)`: the term $`\operatorname{Im}(P_c' (I(v)) / P_c)` of
+the gauge form is `⟪P_c, P_c' v⟫ / ‖P_c‖²`, the derivative of $`\log \|P_c\|`. -/
 private theorem bgConn_eq (c : Fin m → ℂ) {z : ℂ} (hP : (monicOfCoeff c).eval z ≠ 0)
     (hz : m * ∑ i, ‖c i‖ ^ 2 + 2 < ‖z‖ ^ 2) (v : ℂ) :
     bgConn c v z = fderiv ℝ (logMod c) z v - m * (I * v / z).im := by
@@ -282,7 +290,7 @@ private theorem bgConn_eq (c : Fin m → ℂ) {z : ℂ} (hP : (monicOfCoeff c).e
   ring
 
 /-- Outside the disc where the polynomial gauge normalizes, the background section is
-`exp (Λ_c) (z / |z|)ᵐ / 2`. -/
+$`\exp (\Lambda_c) (z / |z|)^m / 2`. -/
 private theorem bgSection_eq (c : Fin m → ℂ) {z : ℂ} (hP : (monicOfCoeff c).eval z ≠ 0)
     (hz : m * ∑ i, ‖c i‖ ^ 2 + 2 < ‖z‖ ^ 2) :
     bgSection c z = Real.exp (logMod c z) * windingPhase m z / 2 := by
@@ -293,14 +301,14 @@ private theorem bgSection_eq (c : Fin m → ℂ) {z : ℂ} (hP : (monicOfCoeff c
 
 /-! ### A common exterior over a neighbourhood of a divisor -/
 
-/-- The squared radius `R₀` serves the coefficients near `c₀`: beyond it every `P_c`,
-`c ∈ ball c₀ 1`, is nonzero and the polynomial gauge of `c` normalizes. -/
+/-- The squared radius {lean}`R₀` serves the coefficients near {lean}`c₀`: beyond it every $`P_c`,
+$`c \in \operatorname{ball}(c_0, 1)`, is nonzero and the polynomial gauge of $`c` normalizes. -/
 private def IsGoodRadius (c₀ : Fin m → ℂ) (R₀ : ℝ) : Prop :=
   ∀ c ∈ ball c₀ 1, ∀ z : ℂ, R₀ < ‖z‖ ^ 2 →
     (monicOfCoeff c).eval z ≠ 0 ∧ m * ∑ i, ‖c i‖ ^ 2 + 2 < ‖z‖ ^ 2
 
-/-- Over the coefficients near `c₀`, one radius `R₀` serves: beyond it every `P_c` is nonzero and
-the polynomial gauge of `c` normalizes, and slightly inside it `‖P_{c₀}‖ ≥ 1`. -/
+/-- Over the coefficients near {lean}`c₀`, one radius $`R_0` serves: beyond it every $`P_c` is
+nonzero and the polynomial gauge of $`c` normalizes, and slightly inside it $`\|P_{c_0}\| \ge 1`. -/
 private theorem exists_radius (hm : 0 < m) (c₀ : Fin m → ℂ) :
     ∃ R₀ : ℝ, 1 ≤ R₀ ∧ IsGoodRadius c₀ R₀ ∧
       ∀ z : ℂ, R₀ - 1 < ‖z‖ ^ 2 → 1 ≤ ‖(monicOfCoeff c₀).eval z‖ := by
@@ -332,24 +340,24 @@ private theorem exists_radius (hm : 0 < m) (c₀ : Fin m → ℂ) :
     have : max r 0 ^ 2 < ‖z‖ ^ 2 := by nlinarith [sq_nonneg A, sq_nonneg (m * A)]
     exact (le_max_left r 0).trans_lt (lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) this)
 
-/-- The cutoff equal to `1` beyond the squared radius `R₀` and to `0` inside `R₀ - 1`. -/
+/-- The cutoff equal to $`1` beyond the squared radius {lean}`R₀` and to $`0` inside $`R_0 - 1`. -/
 private abbrev innerCut (R₀ : ℝ) (z : ℂ) : ℝ :=
   Real.smoothTransition (‖z‖ ^ 2 - (R₀ - 1))
 
-/-- The cutoff equal to `1` beyond the squared radius `R₀ + 2` and to `0` inside `R₀ + 1`. -/
+/-- The cutoff equal to $`1` beyond the squared radius $`R_0 + 2` and to $`0` inside $`R_0 + 1`. -/
 private abbrev outerCut (R₀ : ℝ) : ℂ → ℝ :=
   innerCut (R₀ + 2)
 
 private theorem contDiff_innerCut (R₀ : ℝ) : ContDiff ℝ ∞ (innerCut R₀) :=
   Real.smoothTransition.contDiff.comp ((contDiff_norm_sq ℝ).sub contDiff_const)
 
-/-- The cutoff `innerCut R₀` is `1` outside the disc of radius `|R₀| + 1`. -/
+/-- The cutoff {lean}`innerCut R₀` is $`1` outside the disc of radius $`|R_0| + 1`. -/
 private theorem innerCut_eq_one {R₀ : ℝ} {z : ℂ} (hz : |R₀| + 1 ≤ ‖z‖) : innerCut R₀ z = 1 :=
   Real.smoothTransition.one_of_one_le
     (by nlinarith [le_abs_self R₀, abs_nonneg R₀, mul_le_mul hz hz (by positivity) (norm_nonneg z)])
 
-/-- The cutoff `innerCut R₀` has bounded derivatives: it is bounded by `1`, and it agrees with the
-constant `1` outside a disc. -/
+/-- The cutoff {lean}`innerCut R₀` has bounded derivatives: it is bounded by $`1`, and it agrees
+with the constant $`1` outside a disc. -/
 private theorem exists_bound_iteratedFDeriv_innerCut (R₀ : ℝ) (n : ℕ) :
     ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (innerCut R₀) z‖ ≤ C := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -361,16 +369,17 @@ private theorem exists_bound_iteratedFDeriv_innerCut (R₀ : ℝ) (n : ℕ) :
     simp only [zero_apply, add_zero]
     exact innerCut_eq_one (le_of_lt (by simpa using hz))
 
-/-- The weight `(1 - χ₀ φ_{c₀})⁻¹`, equal to `(1 - φ_{c₀})⁻¹` beyond `R₀`. -/
+/-- The weight $`(1 - \chi_0 \varphi_{c_0})^{-1}`, equal to $`(1 - \varphi_{c_0})^{-1}` beyond
+{lean}`R₀`. -/
 private abbrev weight (c₀ : Fin m → ℂ) (R₀ : ℝ) (z : ℂ) : ℝ :=
   (1 - innerCut R₀ z * defect c₀ z)⁻¹
 
-/-- `U_c = (φ_{c₀} - φ_c) / (1 - χ₀ φ_{c₀})`, so that `1 + U_c = (1 - φ_c) / (1 - φ_{c₀})` beyond
-`R₀`. -/
+/-- $`U_c = (\varphi_{c_0} - \varphi_c) / (1 - \chi_0 \varphi_{c_0})`, so that
+$`1 + U_c = (1 - \varphi_c) / (1 - \varphi_{c_0})` beyond {lean}`R₀`. -/
 private abbrev ratioSubOne (c₀ : Fin m → ℂ) (R₀ : ℝ) (c : Fin m → ℂ) (z : ℂ) : ℝ :=
   weight c₀ R₀ z * (defect c₀ z - defect c z)
 
-/-- `V_c = log (1 + U_c)`, equal to `2 (Λ_c - Λ_{c₀})` beyond `R₀`. -/
+/-- $`V_c = \log (1 + U_c)`, equal to $`2 (\Lambda_c - \Lambda_{c_0})` beyond {lean}`R₀`. -/
 private abbrev logRatio (c₀ : Fin m → ℂ) (R₀ : ℝ) (c : Fin m → ℂ) (z : ℂ) : ℝ :=
   Real.log (1 + ratioSubOne c₀ R₀ c z)
 
@@ -397,7 +406,7 @@ private theorem innerCut_mul_defect_le {c₀ : Fin m → ℂ} {R₀ : ℝ}
           mul_le_mul_of_nonneg_right (Real.smoothTransition.le_one _) (by positivity)
       _ ≤ 1 / 2 := by rw [one_mul]; exact hd
 
-/-- Beyond `R₀`, `V_c = 2 (Λ_c - Λ_{c₀})` near every point. -/
+/-- Beyond {lean}`R₀`, $`V_c = 2 (\Lambda_c - \Lambda_{c_0})` near every point. -/
 private theorem logRatio_eventuallyEq {c₀ : Fin m → ℂ} {R₀ : ℝ}
     (hR : IsGoodRadius c₀ R₀)
     {c : Fin m → ℂ} (hc : c ∈ ball c₀ 1) {z : ℂ} (hz : R₀ < ‖z‖ ^ 2) :
@@ -419,7 +428,8 @@ private theorem logRatio_eventuallyEq {c₀ : Fin m → ℂ} {R₀ : ℝ}
   rw [logRatio, hq, Real.log_div (by linarith) (by linarith), logMod, logMod]
   ring
 
-/-- Beyond `R₀`, the background connection coordinates along `v` differ by `∂_v V_c / 2`. -/
+/-- Beyond {lean}`R₀`, the background connection coordinates along {lean}`v` differ by
+`∂_v V_c / 2`. -/
 private theorem bgConn_sub_eq {c₀ : Fin m → ℂ} {R₀ : ℝ} (hR : IsGoodRadius c₀ R₀)
     {c : Fin m → ℂ} (hc : c ∈ ball c₀ 1) {z : ℂ} (hz : R₀ < ‖z‖ ^ 2) (v : ℂ) :
     bgConn c v z - bgConn c₀ v z = fderiv ℝ (logRatio c₀ R₀ c) z v / 2 := by
@@ -432,7 +442,7 @@ private theorem bgConn_sub_eq {c₀ : Fin m → ℂ} {R₀ : ℝ} (hR : IsGoodRa
   simp only [smul_apply, smul_eq_mul]
   ring
 
-/-- Beyond `R₀`, the background sections differ by the factor `exp (V_c / 2)`. -/
+/-- Beyond {lean}`R₀`, the background sections differ by the factor $`\exp (V_c / 2)`. -/
 private theorem bgSection_eq_mul {c₀ : Fin m → ℂ} {R₀ : ℝ}
     (hR : IsGoodRadius c₀ R₀)
     {c : Fin m → ℂ} (hc : c ∈ ball c₀ 1) {z : ℂ} (hz : R₀ < ‖z‖ ^ 2) :
@@ -448,7 +458,7 @@ private theorem bgSection_eq_mul {c₀ : Fin m → ℂ} {R₀ : ℝ}
 
 /-! ### The pointwise decomposition of the difference of two normalized vortices -/
 
-/-- Multiplied by the outer cutoff, functions agreeing beyond `R₀` agree everywhere. -/
+/-- Multiplied by the outer cutoff, functions agreeing beyond {lean}`R₀` agree everywhere. -/
 private theorem outerCut_smul_eq {M : Type*} [AddCommGroup M] [Module ℝ M] {R₀ : ℝ} {a b : ℂ → M}
     (hab : ∀ z, R₀ < ‖z‖ ^ 2 → a z = b z) (z : ℂ) :
     outerCut R₀ z • a z = outerCut R₀ z • b z := by
@@ -461,8 +471,8 @@ section Decomposition
 
 variable {c₀ : Fin m → ℂ} {R₀ : ℝ} {c : Fin m → ℂ}
 
-/-- The connection part of `y_c - y_{c₀}` along `v`: the core of the background difference, the
-exterior term `χ ∂_v V_c / 2` and the term `∂_v (w_c - w_{c₀})`. -/
+/-- The connection part of $`y_c - y_{c_0}` along {lean}`v`: the core of the background difference,
+the exterior term `χ ∂_v V_c / 2` and the term `∂_v (w_c - w_{c₀})`. -/
 private theorem bgConn_add_fderiv_redSol_sub_eq (hR : IsGoodRadius c₀ R₀) (hc : c ∈ ball c₀ 1)
     (v z : ℂ) :
     bgConn c v z + fderiv ℝ (redSol c) z v - (bgConn c₀ v z + fderiv ℝ (redSol c₀) z v) =
@@ -476,8 +486,8 @@ private theorem bgConn_add_fderiv_redSol_sub_eq (hR : IsGoodRadius c₀ R₀) (h
     (((contDiff_reducedSolution _).differentiable (by simp)) z), sub_apply]
   linear_combination h
 
-/-- The section of `y_c - y_{c₀}`, with `σ₀ = p + i q` the section of `y_{c₀}`, as a combination
-of `bgSection c - bgSection c₀` and `σ₀` with real coefficients. -/
+/-- The section of $`y_c - y_{c_0}`, with $`\sigma_0 = p + i q` the section of $`y_{c_0}`, as a
+combination of {lean}`bgSection c - bgSection c₀` and $`\sigma_0` with real coefficients. -/
 private theorem normalizedVortex_sub_section (hR : IsGoodRadius c₀ R₀) (hc : c ∈ ball c₀ 1)
     (z : ℂ) :
     (normalizedVortex c z 2 : ℂ) + normalizedVortex c z 3 * I -
@@ -498,8 +508,8 @@ private theorem normalizedVortex_sub_section (hR : IsGoodRadius c₀ R₀) (hc :
   field_simp
   linear_combination (Real.exp (redSol c z) : ℂ) * hs
 
-/-- An `ℝ`-linear functional `ℓ` of the section of `y_c - y_{c₀}`; `ℓ = re` and `ℓ = im` give its
-third and fourth coordinates. -/
+/-- An $`\mathbb{R}`-linear functional {lean}`ℓ` of the section of $`y_c - y_{c_0}`;
+$`\mathcal{l} = re` and $`\mathcal{l} = im` give its third and fourth coordinates. -/
 private theorem map_normalizedVortex_sub_section (hR : IsGoodRadius c₀ R₀) (hc : c ∈ ball c₀ 1)
     (ℓ : ℂ →L[ℝ] ℝ) (z : ℂ) :
     ℓ ((normalizedVortex c z 2 : ℂ) + normalizedVortex c z 3 * I) -
@@ -517,12 +527,13 @@ end Decomposition
 
 /-! ### Bounded derivatives -/
 
-/-- The defect `φ_c` is smooth. -/
+/-- The defect $`\varphi_c` is smooth. -/
 private theorem contDiff_defect (c : Fin m → ℂ) : ContDiff ℝ ∞ (defect c) :=
   (contDiff_const.add ((((monicOfCoeff c).differentiable.contDiff (n := ∞)).restrict_scalars
     ℝ).norm_sq ℝ)).inv fun _ ↦ by positivity
 
-/-- For `m ≥ 1` the defect `φ_c`, which lies in every Sobolev space, has bounded derivatives. -/
+/-- For $`m \ge 1` the defect $`\varphi_c`, which lies in every Sobolev space, has bounded
+derivatives. -/
 private theorem exists_bound_iteratedFDeriv_defect (hm : 0 < m) (c : Fin m → ℂ) (n : ℕ) :
     ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (defect c) z‖ ≤ C :=
   exists_norm_iteratedFDeriv_le_of_mem_realSobolevFunctions (s := n + 2) (k := n)
@@ -530,7 +541,8 @@ private theorem exists_bound_iteratedFDeriv_defect (hm : 0 < m) (c : Fin m → �
     (_root_.Polynomial.inv_one_add_norm_eval_sq_mem_realSobolevFunctions
       (by rwa [natDegree_monicOfCoeff]) _) (contDiff_defect c).continuous le_rfl
 
-/-- The product `χ₀ φ_{c₀}` has bounded derivatives: outside a disc it is `φ_{c₀}`. -/
+/-- The product $`\chi_0 \varphi_{c_0}` has bounded derivatives: outside a disc it is
+$`\varphi_{c_0}`. -/
 private theorem exists_bound_iteratedFDeriv_innerCut_mul_defect (hm : 0 < m) (c₀ : Fin m → ℂ)
     (R₀ : ℝ) (n : ℕ) :
     ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ innerCut R₀ z * defect c₀ z) z‖ ≤ C := by
@@ -544,7 +556,7 @@ private theorem contDiff_weight {c₀ : Fin m → ℂ} {R₀ : ℝ}
   (contDiff_const.sub ((contDiff_innerCut R₀).mul (contDiff_defect c₀))).inv
     fun z ↦ by linarith [hq z]
 
-/-- The weight `(1 - χ₀ φ_{c₀})⁻¹` has bounded derivatives. -/
+/-- The weight $`(1 - \chi_0 \varphi_{c_0})^{-1}` has bounded derivatives. -/
 private theorem exists_bound_iteratedFDeriv_weight (hm : 0 < m) {c₀ : Fin m → ℂ} {R₀ : ℝ}
     (hq : ∀ z, 0 ≤ innerCut R₀ z * defect c₀ z ∧ innerCut R₀ z * defect c₀ z ≤ 1 / 2) (n : ℕ) :
     ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (weight c₀ R₀) z‖ ≤ C := by
@@ -591,17 +603,18 @@ private theorem contDiff_bgSection_uncurry :
     (contDiff_parametric_backgroundAmplitude (f := fun c ↦ (monicOfCoeff c).eval) hP))).mul
     hP)).div_const 2
 
-/-! ### The logarithmic ratio as a smooth family in `H^(k+1)` -/
+/-! ### The logarithmic ratio as a smooth family in $`H^{k+1}` -/
 
-/-- The complexification `z ↦ (g z : ℂ)` of a smooth real function `g` with bounded derivatives
-has bounded derivatives. -/
+/-- The complexification $`z \mapsto (g z : \mathbb{C})` of a smooth real function {lean}`g` with
+bounded derivatives has bounded derivatives. -/
 private theorem exists_bound_iteratedFDeriv_ofReal {g : ℂ → ℝ} (hg : ContDiff ℝ ∞ g)
     (hbd : ∀ n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n g z‖ ≤ C) (n : ℕ) :
     ∃ C, ∀ z, ‖iteratedFDeriv ℝ n (fun z ↦ (g z : ℂ)) z‖ ≤ C :=
   ofRealCLM.exists_bound_iteratedFDeriv_comp_left (hg.of_le (by exact_mod_cast le_top))
     (fun i _ ↦ hbd i) n le_rfl
 
-/-- Multiplication by a smooth real function `g` with bounded derivatives, on `H^N(ℂ)`. -/
+/-- Multiplication by a smooth real function {lean}`g` with bounded derivatives, on
+$`H^N(\mathbb{C})`. -/
 private theorem exists_realMulCLM {g : ℂ → ℝ} (hg : ContDiff ℝ ∞ g)
     (hbd : ∀ n, ∃ C, ∀ z, ‖iteratedFDeriv ℝ n g z‖ ≤ C) (N : ℕ) :
     ∃ M : H^{(N : ℝ)}(ℂ) →L[ℂ] H^{(N : ℝ)}(ℂ), ∀ u, ⇑(inclusionLp N.cast_nonneg (M u)) =ᵐ[volume]
@@ -616,8 +629,8 @@ private theorem contDiff_ratioSubOne {c₀ : Fin m → ℂ} {R₀ : ℝ}
     ContDiff ℝ ∞ (ratioSubOne c₀ R₀ c) :=
   (contDiff_weight hq).mul ((contDiff_defect c₀).sub (contDiff_defect c))
 
-/-- **The ratio `U_c` is a smooth family in `H^(k+1)`**, vanishing at `c₀`: the multiplier
-`(1 - χ₀ φ_{c₀})⁻¹` applied to `φ_{c₀} - φ_c`. -/
+/-- *The ratio $`U_c` is a smooth family in $`H^{k+1}`*, vanishing at {lean}`c₀`: the multiplier
+$`(1 - \chi_0 \varphi_{c_0})^{-1}` applied to $`\varphi_{c_0} - \varphi_c`. -/
 private theorem exists_ratioSubOne_family (hm : 0 < m) (k : ℕ) (c₀ : Fin m → ℂ) {R₀ : ℝ}
     (hq : ∀ z, 0 ≤ innerCut R₀ z * defect c₀ z ∧ innerCut R₀ z * defect c₀ z ≤ 1 / 2) :
     ∃ U : (Fin m → ℂ) → H^{(k : ℝ) + 1}(ℂ), ContDiff ℝ ∞ U ∧ U c₀ = 0 ∧
@@ -641,9 +654,9 @@ private theorem exists_ratioSubOne_family (hm : 0 < m) (k : ℕ) (c₀ : Fin m �
       (coeFn_inclusionLp_sobolevBackgroundDefect (hdeg c) _)] with z h₁ h₂
   rw [h₁, h₂, ← ofReal_sub, ← ofReal_mul]
 
-/-- **The logarithmic ratio `V_c` is a smooth family in `H^(k+1)` near `c₀`.** There is a family of
-elements of `H^(k+1)(ℂ)`, smooth at `c₀`, whose `L²` function near `c₀` is `log (1 + U_c)`, where
-`1 + U_c` is positive. -/
+/-- *The logarithmic ratio $`V_c` is a smooth family in $`H^{k+1}` near {lean}`c₀`.* There is a
+family of elements of $`H^{k+1}(\mathbb{C})`, smooth at {lean}`c₀`, whose $`L^2` function near
+{lean}`c₀` is $`\log (1 + U_c)`, where $`1 + U_c` is positive. -/
 private theorem exists_logRatio_family (hm : 0 < m) {k : ℕ} (hk : 2 ≤ k) (c₀ : Fin m → ℂ)
     {R₀ : ℝ} (hR' : ∀ z : ℂ, R₀ - 1 < ‖z‖ ^ 2 → 1 ≤ ‖(monicOfCoeff c₀).eval z‖) :
     ∃ V : (Fin m → ℂ) → H^{(k : ℝ) + 1}(ℂ), ContDiffAt ℝ ∞ V c₀ ∧
@@ -693,10 +706,10 @@ private theorem exists_logRatio_family (hm : 0 < m) {k : ℕ} (hk : 2 ≤ k) (c�
   rw [logRatio, ofReal_log (hpos z).le, ← he,
     log_exp (by linarith [neg_abs_le v.im]) (by linarith [le_abs_self v.im])]
 
-/-! ### Families of real functions that are smooth in `H^s` at a point -/
+/-! ### Families of real functions that are smooth in $`H^s` at a point -/
 
-/-- The family of real functions `F c` is smooth in `H^s(ℂ)` at `c₀`
-(`BesselPotentialSpace.IsSmoothFamilyAt`). -/
+/-- The family of real functions `F c` is smooth in $`H^s(\mathbb{C})` at {lean}`c₀`
+({name}`BesselPotentialSpace.IsSmoothFamilyAt`). -/
 private abbrev IsSmoothAt (s : ℝ) (hs : 0 ≤ s) (c₀ : Fin m → ℂ) (F : (Fin m → ℂ) → ℂ → ℝ) :
     Prop :=
   IsSmoothFamilyAt s 2 hs c₀ fun c z ↦ (F c z : ℂ)
@@ -722,12 +735,12 @@ private theorem IsSmoothAt.const_mul (a : ℝ) (hF : IsSmoothAt s hs c₀ F) :
   (IsSmoothFamilyAt.smul (γ := fun _ ↦ (a : ℂ)) contDiffAt_const hF).congr
     (.of_forall fun _ ↦ funext fun _ ↦ (ofReal_mul _ _).symm)
 
-/-- Products, in the algebra `H^s(ℂ)`, `s > 1`. -/
+/-- Products, in the algebra $`H^s(\mathbb{C})`, $`s > 1`. -/
 private theorem IsSmoothAt.mul (hs' : (finrank ℝ ℂ : ℝ) < 2 * s) (hF : IsSmoothAt s hs c₀ F)
     (hG : IsSmoothAt s hs c₀ G) : IsSmoothAt s hs c₀ fun c z ↦ F c z * G c z :=
   (IsSmoothFamilyAt.mul hs' hF hG).congr (.of_forall fun _ ↦ funext fun _ ↦ (ofReal_mul _ _).symm)
 
-/-- Exponentials, in the algebra `H^s(ℂ)`, `s > 1`. -/
+/-- Exponentials, in the algebra $`H^s(\mathbb{C})`, $`s > 1`. -/
 private theorem IsSmoothAt.exp_sub_one (hs' : (finrank ℝ ℂ : ℝ) < 2 * s)
     (hF : IsSmoothAt s hs c₀ F) : IsSmoothAt s hs c₀ fun c z ↦ Real.exp (F c z) - 1 :=
   (IsSmoothFamilyAt.cexp_sub_one hs' hF).congr (.of_forall fun _ ↦ funext fun _ ↦ by
@@ -743,7 +756,7 @@ private theorem IsSmoothAt.realMul {N : ℕ} {g : ℂ → ℝ} (hg : ContDiff �
     (.of_norm_iteratedFDeriv_le (ofRealCLM.contDiff.comp hg) hbd') hF).congr
     (.of_forall fun _ ↦ funext fun _ ↦ by rw [smul_eq_mul, ofReal_mul])
 
-/-- Directional derivatives, from `H^(s+1)` to `H^s`. -/
+/-- Directional derivatives, from $`H^{s+1}` to $`H^s`. -/
 private theorem IsSmoothAt.fderiv_apply (hF : IsSmoothAt (s + 1) (by linarith) c₀ F)
     (hF1 : ∀ᶠ c in 𝓝 c₀, ContDiff ℝ 1 (F c)) (v : ℂ) :
     IsSmoothAt s hs c₀ fun c z ↦ fderiv ℝ (F c) z v := by
@@ -755,7 +768,7 @@ end IsSmoothAt
 
 /-! ### The pieces of the difference of two normalized vortices -/
 
-/-- The core `(1 - χ) F_c` of a jointly smooth family is smooth in every `H^k`. -/
+/-- The core $`(1 - \chi) F_c` of a jointly smooth family is smooth in every $`H^k`. -/
 private theorem isSmoothAt_core {F : (Fin m → ℂ) → ℂ → ℝ}
     (hF : ContDiff ℝ ∞ fun p : (Fin m → ℂ) × ℂ ↦ F p.1 p.2) (R₀ : ℝ) (k : ℕ)
     (c₀ : Fin m → ℂ) :
@@ -767,13 +780,13 @@ private theorem isSmoothAt_core {F : (Fin m → ℂ) → ℂ → ℝ}
     (R := |R₀ + 2| + 1) (fun c z hz ↦ by simp [innerCut_eq_one hz]) k.cast_nonneg
   exact IsSmoothFamilyAt.of_contDiff hD hDF
 
-/-- The reduced solution `w_c` is smooth in every `H^s`. -/
+/-- The reduced solution $`w_c` is smooth in every $`H^s`. -/
 private theorem isSmoothAt_redSol {s : ℝ} (hs : 0 ≤ s) (c₀ : Fin m → ℂ) :
     IsSmoothAt s hs c₀ fun c z ↦ redSol c z :=
   IsSmoothFamilyAt.of_contDiff (contDiff_ofRealSobolevFunction_reducedSolution hs)
     fun _ ↦ coeFn_inclusionLp_ofRealSobolevFunction hs _
 
-/-- The difference `w_c - w_{c₀}` is smooth in every `H^s`. -/
+/-- The difference $`w_c - w_{c_0}` is smooth in every $`H^s`. -/
 private theorem isSmoothAt_redSol_sub {s : ℝ} (hs : 0 ≤ s) (c₀ : Fin m → ℂ) :
     IsSmoothAt s hs c₀ fun c z ↦ redSol c z - redSol c₀ z :=
   (isSmoothAt_redSol hs c₀).sub (.of_contDiff (D := fun _ ↦ ofRealSobolevFunction hs
@@ -797,8 +810,8 @@ private theorem contDiff_normalizedVortex_apply (c₀ : Fin m → ℂ) (j : Fin 
   (EuclideanSpace.proj j : EuclideanSpace ℝ (Fin 4) →L[ℝ] ℝ).contDiff.comp
     (contDiff_normalizedVortex c₀)
 
-/-- The common setting of the four coordinates: a radius `R₀` for the coefficients near `c₀`, and
-the logarithmic ratio `V_c`, smooth in `H^(k+1)` and of class `C¹`. -/
+/-- The common setting of the four coordinates: a radius $`R_0` for the coefficients near
+{lean}`c₀`, and the logarithmic ratio $`V_c`, smooth in $`H^{k+1}` and of class $`C^1`. -/
 private theorem exists_radius_isSmoothAt_logRatio (hm : 0 < m) {k : ℕ} (hk : 2 ≤ k)
     (c₀ : Fin m → ℂ) :
     ∃ R₀ : ℝ, IsGoodRadius c₀ R₀ ∧
@@ -812,8 +825,8 @@ private theorem exists_radius_isSmoothAt_logRatio (hm : 0 < m) {k : ℕ} (hk : 2
   exact (((contDiff_const.add (contDiff_ratioSubOne (fun z ↦ (hq z).2) c)).log
     fun z ↦ (h.1 z).ne').of_le (by simp))
 
-/-- **The connection part of `y_c - y_{c₀}` along `v` is smooth in `H^k` at `c₀`.** The
-connection coordinates of `y_c` are `-(bgConn c I + ∂_I w_c)` and `bgConn c 1 + ∂_1 w_c`. -/
+/-- *The connection part of $`y_c - y_{c_0}` along {lean}`v` is smooth in $`H^k` at {lean}`c₀`.* The
+connection coordinates of $`y_c` are `-(bgConn c I + ∂_I w_c)` and `bgConn c 1 + ∂_1 w_c`. -/
 private theorem isSmoothAt_bgConn_add_fderiv_redSol_sub (hm : 0 < m) {k : ℕ} (hk : 2 ≤ k)
     (c₀ : Fin m → ℂ) (v : ℂ) :
     IsSmoothAt k k.cast_nonneg c₀ fun c z ↦
@@ -832,8 +845,8 @@ private theorem isSmoothAt_bgConn_add_fderiv_redSol_sub (hm : 0 < m) {k : ℕ} (
   rw [bgConn_add_fderiv_redSol_sub_eq hR hc v z]
   ring
 
-/-- **The section coordinates of `y_c - y_{c₀}` are smooth in `H^k` at `c₀`.** Here `ℓ` is `re` or
-`im`, and the coordinate `j` is `ℓ` of the section. -/
+/-- *The section coordinates of $`y_c - y_{c_0}` are smooth in $`H^k` at {lean}`c₀`.* Here {lean}`ℓ`
+is {name}`re` or {name}`im`, and the coordinate {lean}`j` is {lean}`ℓ` of the section. -/
 private theorem isSmoothAt_normalizedVortex_sub_section (hm : 0 < m) {k : ℕ} (hk : 2 ≤ k)
     (c₀ : Fin m → ℂ) (ℓ : ℂ →L[ℝ] ℝ) (j : Fin 4)
     (hℓ : ∀ (c : Fin m → ℂ) z, ℓ ((normalizedVortex c z 2 : ℂ) + normalizedVortex c z 3 * I) =
@@ -862,7 +875,7 @@ private theorem isSmoothAt_normalizedVortex_sub_section (hm : 0 < m) {k : ℕ} (
   rw [h, show logRatio c₀ R₀ c z / 2 = 1 / 2 * logRatio c₀ R₀ c z by ring]
   ring
 
-/-- **The coordinates of `y_c - y_{c₀}` are smooth in `H^k` at `c₀`.** -/
+/-- *The coordinates of $`y_c - y_{c_0}` are smooth in $`H^k` at {lean}`c₀`.* -/
 private theorem isSmoothAt_normalizedVortex_sub (hm : 0 < m) {k : ℕ} (hk : 2 ≤ k)
     (c₀ : Fin m → ℂ) (j : Fin 4) :
     IsSmoothAt k k.cast_nonneg c₀ fun c z ↦ normalizedVortex c z j - normalizedVortex c₀ z j := by
@@ -877,12 +890,13 @@ private theorem isSmoothAt_normalizedVortex_sub (hm : 0 < m) {k : ℕ} (hk : 2 �
   · exact isSmoothAt_normalizedVortex_sub_section hm hk c₀ reCLM 2 fun c z ↦ by simp
   · exact isSmoothAt_normalizedVortex_sub_section hm hk c₀ imCLM 3 fun c z ↦ by simp
 
-/-! ### The normalized vortices as a smooth family in `A_m^s` -/
+/-! ### The normalized vortices as a smooth family in $`A_m^s` -/
 
 namespace SobolevFieldSpace
 
-/-- **The normalized vortex** with divisor coefficients `c ∈ ℂᵐ`, `m ≥ 1`, as a field of the affine
-Sobolev space `A_m^s` (`TauCeti.Vortex.normalizedVortex_mem_framedFieldSpace`). -/
+/-- *The normalized vortex* with divisor coefficients $`c \in \mathbb{C}^m`, $`m \ge 1`, as a field
+of the affine Sobolev space $`A_m^s` ({name}`TauCeti.Vortex.normalizedVortex_mem_framedFieldSpace`).
+-/
 def normalizedVortex (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) (s : ℝ) (c : Fin m → ℂ) :
     SobolevFieldSpace f m s :=
   ⟨Vortex.normalizedVortex c, normalizedVortex_mem_framedFieldSpace hm f c s,
@@ -893,15 +907,16 @@ theorem coe_normalizedVortex (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) (s : ℝ)
     ⇑(normalizedVortex hm f s c) = Vortex.normalizedVortex c :=
   (rfl)
 
-/-- The normalized vortex of `A_m^s` solves the vortex equations. -/
+/-- The normalized vortex of $`A_m^s` solves the vortex equations. -/
 theorem equation_normalizedVortex (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) (s : ℝ) (c : Fin m → ℂ)
     (z : ℂ) : equation (normalizedVortex hm f s c) z = 0 := by
   rw [coe_normalizedVortex]
   exact Vortex.equation_normalizedVortex hm c z
 
-/-- **The normalized plane vortices form a smooth family in every Sobolev space.** For `m ≥ 1` and
-`s ≥ 0`, the coordinates `y_c - x_m` in `H^s(ℂ)⁴` of the normalized vortex `y_c` with divisor
-coefficients `c ∈ ℂᵐ` depend smoothly on `c`, collisions of zeros included. -/
+/-- *The normalized plane vortices form a smooth family in every Sobolev space.* For $`m \ge 1` and
+$`s \ge 0`, the coordinates $`y_c - x_m` in $`H^s(\mathbb{C})^4` of the normalized vortex $`y_c`
+with divisor coefficients $`c \in \mathbb{C}^m` depend smoothly on $`c`, collisions of zeros
+included. -/
 theorem contDiff_subRef_normalizedVortex (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {s : ℝ}
     (hs : 0 ≤ s) : ContDiff ℝ ∞ fun c ↦ (normalizedVortex hm f s c).subRef := by
   refine contDiff_pi.2 fun j ↦ contDiff_iff_contDiffAt.2 fun c₀ ↦ ?_
@@ -927,7 +942,7 @@ theorem contDiff_subRef_normalizedVortex (hm : 0 < m) (f : ContDiffBump (0 : ℝ
   push_cast
   ring
 
-/-- The normalized vortices depend continuously on their divisor coefficients in `A_m^s`. -/
+/-- The normalized vortices depend continuously on their divisor coefficients in $`A_m^s`. -/
 theorem continuous_normalizedVortex (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {s : ℝ}
     (hs : 0 ≤ s) : Continuous (normalizedVortex hm f s) :=
   continuous_induced_rng.2 (contDiff_subRef_normalizedVortex hm f hs).continuous

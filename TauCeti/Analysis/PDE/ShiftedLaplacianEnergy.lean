@@ -6,31 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Integrated.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower bounds for the shifted-Laplacian energy form
 
-The shifted Laplacian `-Δ + m` is a model for divergence-form energy estimates. The pointwise file
-`TauCeti.Analysis.PDE.EnergyLowerBounds` already proves that the jet density
-`energyIntegrand 1 0 m U U` has lower bound `min 1 m * ‖U‖²` for arbitrary real mass `m`.
-This file integrates that estimate for raw value-gradient jet fields.
+The shifted Laplacian $`-\Delta + m` is a model for divergence-form energy estimates. The pointwise
+file {module}`TauCeti.Analysis.PDE.EnergyLowerBounds` already proves that the jet density
+$`\operatorname{energyIntegrand}(1, 0, m, U, U)` has lower bound $`\min(1, m) \cdot \|U\|^2` for
+arbitrary real mass $`m`. This file integrates that estimate for raw value-gradient jet fields.
 
-The inputs are arbitrary jet fields `U : X → ℝ × EuclideanSpace ℝ n` rather than Sobolev
+The inputs are arbitrary jet fields
+$`U : X \to \mathbb{R} \times \operatorname{EuclideanSpace}(\mathbb{R}, n)` rather than Sobolev
 functions, and the statements carry the Bochner-integrability hypotheses needed to compare scalar
-integrals. For the jet field of an `H¹` function they bound the shifted Dirichlet form from
-below; for a positive constant mass the bound is coercive.
+integrals. For the jet field of an $`H^1` function they bound the shifted Dirichlet form from below;
+for a positive constant mass the bound is coercive.
 
 ## Main declarations
 
-* `TauCeti.PDE.integral_min_one_mass_mul_norm_sq_le_energyFormIntegral_one_zero_mass_self`:
-  a variable real mass gives a lower bound with coefficient `min 1 (m x)`.
-* `TauCeti.PDE.integral_min_one_const_mass_mul_norm_sq_le_energyFormIntegral_one_zero_mass_self`:
+* {forward}`TauCeti.PDE.integral_min_one_mass_mul_norm_sq_le_energyFormIntegral_one_zero_mass_self`:
+  a variable real mass gives a lower bound with coefficient $`\min(1, m(x))`.
+* {forward}`TauCeti.PDE.integral_min_one_const_mass_mul_norm_sq_le_energyFormIntegral_one_zero_mass_self`:
   the constant-mass specialization.
-* `TauCeti.PDE.integral_norm_sq_le_energyFormIntegral_one_zero_mass_self_of_one_le`:
-  when the constant mass is at least `1`, the shifted-Laplacian form controls the full jet
-  norm with constant `1`.
-* `TauCeti.PDE.energyFormIntegral_one_zero_zero_self_nonneg` and
-  `TauCeti.PDE.energyFormIntegral_one_zero_mass_self_nonneg`: nonnegativity of the
+* {forward}`TauCeti.PDE.integral_norm_sq_le_energyFormIntegral_one_zero_mass_self_of_one_le`:
+  when the constant mass is at least $`1`, the shifted-Laplacian form controls the full jet
+  norm with constant $`1`.
+* {forward}`TauCeti.PDE.energyFormIntegral_one_zero_zero_self_nonneg` and
+  {forward}`TauCeti.PDE.energyFormIntegral_one_zero_mass_self_nonneg`: nonnegativity of the
   Dirichlet and nonnegative shifted-Laplacian diagonal forms.
 -/
 
@@ -53,9 +57,9 @@ variable {μ : Measure X} {m : X → ℝ} {U : X → ℝ × EuclideanSpace ℝ n
 
 /-- Integrated diagonal lower bound for the shifted-Laplacian model with variable real mass.
 
-Pointwise, `energyIntegrand 1 0 (m x) (U x) (U x)` is
-`‖(U x).2‖² + m x * (U x).1²`, which is bounded below by
-`min 1 (m x) * ‖U x‖²` even when `m x` is negative. -/
+Pointwise, $`\operatorname{energyIntegrand}(1, 0, m(x), U(x), U(x))` is
+$`\|U(x)_2\|^2 + m(x) \cdot U(x)_1^2`, which is bounded below by
+$`\min(1, m(x)) \cdot \|U(x)\|^2` even when $`m(x)` is negative. -/
 lemma integral_min_one_mass_mul_norm_sq_le_energyFormIntegral_one_zero_mass_self
     (hlower : Integrable (fun x => min 1 (m x) * ‖U x‖ ^ 2) μ)
     (henergy : Integrable (fun x => energyIntegrand (1 : Matrix n n ℝ) 0 (m x) (U x) (U x)) μ) :
@@ -79,7 +83,7 @@ lemma energyFormIntegral_one_zero_mass_self_nonneg (hm : ∀ᵐ x ∂μ, 0 ≤ m
   rw [← Matrix.toQuadraticForm'_apply, toQuadraticForm'_one]
   exact sq_nonneg ‖ξ‖
 
-/-- The Dirichlet model `-Δ` has nonnegative diagonal energy. -/
+/-- The Dirichlet model $`-\Delta` has nonnegative diagonal energy. -/
 lemma energyFormIntegral_one_zero_zero_self_nonneg :
     0 ≤ energyFormIntegral μ (fun _ => (1 : Matrix n n ℝ)) (fun _ => 0) (fun _ => 0) U U :=
   energyFormIntegral_one_zero_mass_self_nonneg
@@ -100,8 +104,8 @@ lemma energyFormIntegral_one_zero_const_mass_self_nonneg {c : ℝ} (hc : 0 ≤ c
   energyFormIntegral_one_zero_mass_self_nonneg
     (m := fun _ => c) (U := U) (Filter.Eventually.of_forall fun _ => hc)
 
-/-- If the constant mass is at least `1`, the shifted-Laplacian diagonal form controls the
-full raw jet `L²` density with constant `1`. -/
+/-- If the constant mass is at least $`1`, the shifted-Laplacian diagonal form controls the
+full raw jet $`L^2` density with constant $`1`. -/
 lemma integral_norm_sq_le_energyFormIntegral_one_zero_mass_self_of_one_le {c : ℝ} (hc : 1 ≤ c)
     (hlower : Integrable (fun x => ‖U x‖ ^ 2) μ) (henergy : Integrable
       (fun x => energyIntegrand (1 : Matrix n n ℝ) 0 c (U x) (U x)) μ) :
@@ -112,8 +116,8 @@ lemma integral_norm_sq_le_energyFormIntegral_one_zero_mass_self_of_one_le {c : �
     integral_min_one_const_mass_mul_norm_sq_le_energyFormIntegral_one_zero_mass_self
       (U := U) (c := c) (by simpa [hmin] using hlower) henergy
 
-/-- For constant mass `1`, the shifted-Laplacian diagonal form controls the full raw jet
-`L²` density with constant `1`. -/
+/-- For constant mass $`1`, the shifted-Laplacian diagonal form controls the full raw jet
+$`L^2` density with constant $`1`. -/
 lemma integral_norm_sq_le_energyFormIntegral_one_zero_one_self
     (hlower : Integrable (fun x => ‖U x‖ ^ 2) μ) (henergy : Integrable
       (fun x => energyIntegrand (1 : Matrix n n ℝ) 0 1 (U x) (U x)) μ) :

@@ -10,35 +10,38 @@ public import TauCeti.Analysis.PDE.Strichartz.Retarded
 public import TauCeti.Analysis.PDE.Strichartz.TTStar
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.MeasureTheory.Integral.RieszThorin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strichartz estimates at the admissible pairs of a dispersive family
 
-Let `U(t) : H → L²(X, μ)`, `t ∈ ℝ`, be bounded operators from a complex Hilbert space, for
-instance a unitary propagator `exp(itΔ)` on `H = L²(ℝⁿ)`, satisfying the two hypotheses of the
-abstract Strichartz theorem of Keel and Tao:
+Let $`U(t) : H \to L^2(X, \mu)`, $`t \in \mathbb{R}`, be bounded operators from a complex Hilbert
+space, for instance a unitary propagator $`\exp(it\Delta)` on $`H = L^2(\mathbb{R}^n)`, satisfying
+the two hypotheses of the abstract Strichartz theorem of Keel and Tao:
 
-* the **energy estimate** `‖U(t)‖ ≤ M`;
-* the **dispersive estimate** `‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁` for `s ≠ t`, with a decay
-  rate `σ > 0`.
+* the *energy estimate* $`\|U(t)\| \le M`;
+* the *dispersive estimate* $`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1` for
+  $`s \ne t`, with a decay rate $`\sigma > 0`.
 
-A pair of exponents `(q, r)` is `σ`-admissible when `2 ≤ q ≤ ∞` and `1 / q + σ / r = σ / 2`,
-excluding the endpoint `q = 2` when `σ = 1`, where the pair would be `(2, ∞)`. This file proves
-that such a family satisfies the Strichartz estimates at every `σ`-admissible pair, with constants
-depending only on the exponents, `A` and `M`:
+A pair of exponents $`(q, r)` is $`\sigma`-admissible when $`2 \le q \le \infty` and
+$`1 / q + \sigma / r = \sigma / 2`, excluding the endpoint $`q = 2` when $`\sigma = 1`, where the
+pair would be $`(2, \infty)`. This file proves that such a family satisfies the Strichartz estimates
+at every $`\sigma`-admissible pair, with constants depending only on the exponents, $`A` and $`M`:
 
-* the dual estimate `‖∫ U(s)* F(s) ds‖ ≤ C ‖F‖_{L^{q'}_t L^{r'}_x}`
-  (`TauCeti.exists_enorm_integral_adjoint_le_of_dispersive`);
-* the homogeneous estimate `‖U(·) f‖_{L^q_t L^r_x} ≤ C ‖f‖`, in weak form
-  (`TauCeti.exists_enorm_integral_inner_apply_le_of_dispersive`);
-* for any two `σ`-admissible pairs `(q, r)` and `(q₁, r₁)`, the retarded estimate
-  `|∫ ∫_{s < t} ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt|`
-  `  ≤ C ‖F‖_{L^{q₁'}_t L^{r₁'}_x} ‖G‖_{L^{q'}_t L^{r'}_x}`
-  (`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_dispersive`), which for a
-  unitary group is the inhomogeneous estimate for the Duhamel integral
-  `∫_{s < t} U(t - s) F(s) ds` tested against `G`.
+* the dual estimate $`\left\|\int U(s)^* F(s)\, ds\right\| \le C \|F\|_{L^{q'}_t L^{r'}_x}`
+  ({forward}`TauCeti.exists_enorm_integral_adjoint_le_of_dispersive`);
+* the homogeneous estimate $`\|U(\cdot) f\|_{L^q_t L^r_x} \le C \|f\|`, in weak form
+  ({forward}`TauCeti.exists_enorm_integral_inner_apply_le_of_dispersive`);
+* for any two $`\sigma`-admissible pairs $`(q, r)` and $`(q_1, r_1)`, the retarded estimate
+  $`\left|\int \int_{s < t} \langle U(s)^* F(s), U(t)^* G(t)\rangle\, ds\, dt\right|`
+  $`\le C \|F\|_{L^{q_1'}_t L^{r_1'}_x} \|G\|_{L^{q'}_t L^{r'}_x}`
+  ({forward}`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_dispersive`), which
+  for a unitary group is the inhomogeneous estimate for the Duhamel integral
+  $`\int_{s < t} U(t - s) F(s) ds` tested against $`G`.
 
-Since the constants depend on the family only through `A` and `M`, the same statements give the
+Since the constants depend on the family only through $`A` and $`M`, the same statements give the
 Strichartz estimates of every propagator with an energy and a dispersive estimate, as soon as
 these two are known.
 
@@ -46,37 +49,39 @@ these two are known.
 
 The three regimes of the time exponent are handled by the existing engines.
 
-* **Interpolation.** The Riesz–Thorin theorem between the dispersive bound `L¹ → L^∞` and the
-  energy bound `L² → L²` (`ContinuousLinearMap.eLpNorm_apply_le_rpow_mul_rpow_mul_eLpNorm`) gives
-  `‖U(s) U(t)* g‖_r ≤ A ^ (1 - θ) M ^ (2θ) |s - t| ^ (-σ (1 - θ)) ‖g‖_{r'}` with `θ = 2 / r`
-  (`TauCeti.eLpNorm_apply_adjoint_le_of_dispersive`). Along a `σ`-admissible pair the decay
-  exponent is `σ (1 - 2 / r) = 2 / q`.
-* **`2 < q < ∞`.** This decay is the input of the `TT*` argument with the Hardy–Littlewood–Sobolev
-  inequality (`TauCeti.exists_enorm_integral_adjoint_le`).
-* **`q = ∞`.** Admissibility forces `r = 2`, and the energy estimate with Minkowski's inequality in
-  time gives the bound (`TauCeti.enorm_integral_adjoint_le_eLpNorm_one_of_enorm_le`).
-* **`q = 2`.** Admissibility forces `σ > 1` and the endpoint exponent `1 / r' = (σ + 1) / (2σ)`.
-  The endpoint theorem of Keel and Tao
-  (`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_endpoint`) needs a non-endpoint dual
-  estimate as an input; the `TT*` argument supplies it in `L^{4/3}_t L^b_x` at the admissible pair
-  `(4, r₄)`, `1 / r₄ = 1 / 2 - 1 / (4σ)`. This gives the endpoint bilinear estimate on every
-  region of times (`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_dispersive`), and with
-  the same input the endpoint dual estimate
-  (`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`).
+* *Interpolation.* The Riesz–Thorin theorem between the dispersive bound $`L^1 \to L^{\infty}` and
+  the energy bound $`L^2 \to L^2`
+  ({name}`ContinuousLinearMap.eLpNorm_apply_le_rpow_mul_rpow_mul_eLpNorm`) gives
+  $`\|U(s) U(t)^* g\|_r \le A^{1 - \theta} M^{2\theta} |s - t|^{-\sigma (1 - \theta)} \|g\|_{r'}`
+  with $`\theta = 2 / r` ({forward}`TauCeti.eLpNorm_apply_adjoint_le_of_dispersive`). Along a
+  $`\sigma`-admissible pair the decay exponent is $`\sigma (1 - 2 / r) = 2 / q`.
+* *$`2 < q < \infty`.* This decay is the input of the $`TT^*` argument with the
+  Hardy–Littlewood–Sobolev inequality ({name}`TauCeti.exists_enorm_integral_adjoint_le`).
+* *$`q = \infty`.* Admissibility forces $`r = 2`, and the energy estimate with Minkowski's
+  inequality in time gives the bound
+  ({name}`TauCeti.enorm_integral_adjoint_le_eLpNorm_one_of_enorm_le`).
+* *$`q = 2`.* Admissibility forces $`\sigma > 1` and the endpoint exponent
+  $`1 / r' = (\sigma + 1) / (2\sigma)`. The endpoint theorem of Keel and Tao
+  ({name}`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_endpoint`) needs a non-endpoint dual
+  estimate as an input; the $`TT^*` argument supplies it in $`L^{4/3}_t L^b_x` at the admissible
+  pair $`(4, r_4)`, $`1 / r_4 = 1 / 2 - 1 / (4\sigma)`. This gives the endpoint bilinear estimate on
+  every region of times
+  ({forward}`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_dispersive`), and with the same
+  input the endpoint dual estimate ({name}`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`).
 
 For the retarded estimate, two endpoint pairs are the retarded endpoint estimate
-(`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint`);
-otherwise the time exponents satisfy `q₁' < q`, and the Christ–Kiselev lemma
-(`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le_of_holderConjugate`) passes the product
-of the two dual estimates to that region.
+({name}`TauCeti.exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_endpoint`); otherwise the
+time exponents satisfy $`q_1' < q`, and the Christ–Kiselev lemma
+({name}`TauCeti.enorm_integral_setIntegral_Iio_inner_adjoint_le_of_holderConjugate`) passes the
+product of the two dual estimates to that region.
 
 ## References
 
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Theorem 1.2.
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
-* M. Christ and A. Kiselev, *Maximal functions associated to filtrations*, J. Funct. Anal. 179
+* M. Christ and A. Kiselev, _Maximal functions associated to filtrations_, J. Funct. Anal. 179
   (2001), 409–425.
 -/
 
@@ -91,12 +96,13 @@ variable {X H : Type*} {mX : MeasurableSpace X} {μ : Measure X}
   [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
   {σ : ℝ} {A M : ℝ≥0} {r r' : ℝ≥0∞} [r'.HolderConjugate r]
 
-/-- **The dispersive estimate interpolated with the energy estimate.** Let `U(t) : H → L²(X, μ)`
-be bounded operators with `‖U(t)‖ ≤ M` whose time pairings satisfy the dispersive estimate
-`‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁` for `s ≠ t`. For `2 ≤ r ≤ ∞` with Hölder conjugate
-`r'` and `θ = 2 / r`, the Riesz–Thorin theorem gives, for `s ≠ t` and `g ∈ L²`,
+/-- *The dispersive estimate interpolated with the energy estimate.* Let $`U(t) : H \to L^2(X, \mu)`
+be bounded operators with $`\|U(t)\| \le M` whose time pairings satisfy the dispersive estimate
+$`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1` for $`s \ne t`. For
+$`2 \le r \le \infty` with Hölder conjugate {lean}`r'` and $`\theta = 2 / r`, the Riesz–Thorin
+theorem gives, for $`s \ne t` and $`g \in L^2`,
 
-`‖U(s) U(t)* g‖_r ≤ A ^ (1 - θ) M ^ (2θ) |s - t| ^ (-σ (1 - θ)) ‖g‖_{r'}`. -/
+$`\|U(s) U(t)^* g\|_r \le A^{1 - \theta} M^{2\theta} |s - t|^{-\sigma (1 - \theta)} \|g\|_{r'}`. -/
 theorem eLpNorm_apply_adjoint_le_of_dispersive {U : ℝ → H →L[ℂ] Lp ℂ 2 μ}
     (hM : ∀ t, ‖U t‖ₑ ≤ M)
     (hD : ∀ s t, s ≠ t → ∀ g : Lp ℂ 2 μ,
@@ -130,9 +136,10 @@ theorem eLpNorm_apply_adjoint_le_of_dispersive {U : ℝ → H →L[ℂ] Lp ℂ 2
     g).trans_eq ?_
   rw [hsplit, ENNReal.coe_mul, ENNReal.coe_rpow_of_ne_zero hst', ← eNorm_eq_nnNorm]
 
-/-- Along an admissible pair `1 / q + σ / r = σ / 2` with `σ > 0` and `q < ∞`, the time
-pairings of a family with the energy and dispersive estimates decay like `|s - t| ^ (-2 / q)` from
-`L^{r'}` to `L^r`, for every `g ∈ L²`, in the form the `TT*` argument takes. -/
+/-- Along an admissible pair $`1 / q + \sigma / r = \sigma / 2` with $`\sigma > 0` and
+$`q < \infty`, the time pairings of a family with the energy and dispersive estimates decay like
+$`|s - t|^{-2 / q}` from $`L^{r'}` to $`L^r`, for every $`g \in L^2`, in the form the $`TT^*`
+argument takes. -/
 private theorem eLpNorm_apply_adjoint_le_of_admissible (hσ : 0 < σ) {q : ℝ≥0}
     (hqr : (q : ℝ)⁻¹ + σ * (r⁻¹).toReal = σ / 2) {U : ℝ → H →L[ℂ] Lp ℂ 2 μ}
     (hM : ∀ t, ‖U t‖ₑ ≤ M)
@@ -153,9 +160,9 @@ private theorem eLpNorm_apply_adjoint_le_of_admissible (hσ : 0 < σ) {q : ℝ�
 
 variable [NormedSpace ℝ H]
 
-/-- The dual Strichartz estimate at a non-endpoint admissible pair, `2 < q < ∞`: the `TT*`
-argument `TauCeti.exists_enorm_integral_adjoint_le` with the decay of
-`eLpNorm_apply_adjoint_le_of_admissible`. -/
+/-- The dual Strichartz estimate at a non-endpoint admissible pair, $`2 < q < \infty`: the $`TT^*`
+argument {name}`TauCeti.exists_enorm_integral_adjoint_le` with the decay of
+{name}`eLpNorm_apply_adjoint_le_of_admissible`. -/
 private theorem exists_enorm_integral_adjoint_le_of_two_lt (hσ : 0 < σ) {p q : ℝ≥0}
     (hq : 2 < q) (hpq : p.HolderConjugate q) (hqr : (q : ℝ)⁻¹ + σ * (r⁻¹).toReal = σ / 2)
     (A M : ℝ≥0) :
@@ -172,9 +179,10 @@ private theorem exists_enorm_integral_adjoint_le_of_two_lt (hσ : 0 < σ) {p q :
   exact hC U B (fun s t hst g ↦ eLpNorm_apply_adjoint_le_of_admissible hσ hqr hM hD hst g) F hF
 
 /-- The non-endpoint input of the endpoint theorem from the energy and dispersive estimates: for
-`σ > 1`, the `TT*` argument at the admissible pair `(4, r₄)`, `1 / r₄ = 1 / 2 - 1 / (4σ)`, gives
-the dual estimate in `L^{4/3}_t L^b_x`, `1 / b = 1 / 2 + 1 / (4σ)`, together with the exponent
-conditions on `(4 / 3, b)` of the endpoint theorem. -/
+$`\sigma > 1`, the $`TT^*` argument at the admissible pair $`(4, r_4)`,
+$`1 / r_4 = 1 / 2 - 1 / (4\sigma)`, gives the dual estimate in $`L^{4/3}_t L^b_x`,
+$`1 / b = 1 / 2 + 1 / (4\sigma)`, together with the exponent conditions on $`(4 / 3, b)` of the
+endpoint theorem. -/
 private theorem exists_enorm_integral_adjoint_le_four_thirds (hσ : 1 < σ) (A M : ℝ≥0) :
     ∃ b : ℝ≥0∞, 2⁻¹ < b.toReal⁻¹ ∧ b.toReal⁻¹ < (σ + 1) / (2 * σ) ∧
       ((4 / 3 : ℝ≥0) : ℝ≥0∞).toReal⁻¹ = 1 + σ / 2 - σ * b.toReal⁻¹ ∧
@@ -208,18 +216,18 @@ private theorem exists_enorm_integral_adjoint_le_four_thirds (hσ : 1 < σ) (A M
     (by rw [ENNReal.toReal_inv, inv_inv, ENNReal.toReal_ofReal hxp] : b.toReal⁻¹ = _)
   exact ⟨b, hb₁, hb₂, hp, K, fun U hM hD G hG _ ↦ hK U hM hD G hG⟩
 
-/-- **The endpoint bilinear estimate from the energy and dispersive estimates.** Let `σ > 1` and
-let `r'` be the dual endpoint exponent, `1 / r' = (σ + 1) / (2σ)`. There is `C`, depending only on
-`σ`, `A` and `M`, such that for all bounded operators `U(t) : H → L²(X, μ)`, `‖U(t)‖ ≤ M`,
-depending measurably on `t`, with the dispersive estimate
-`‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁` for `s ≠ t`, every measurable set `R` of pairs of
-times and all integrable `F, G : ℝ → L²(X, μ)`,
+/-- *The endpoint bilinear estimate from the energy and dispersive estimates.* Let $`\sigma > 1` and
+let {lean}`r'` be the dual endpoint exponent, $`1 / r' = (\sigma + 1) / (2\sigma)`. There is $`C`,
+depending only on {lean}`σ`, {lean}`A` and {lean}`M`, such that for all bounded operators
+$`U(t) : H \to L^2(X, \mu)`, $`\|U(t)\| \le M`, depending measurably on $`t`, with the dispersive
+estimate $`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1` for $`s \ne t`, every
+measurable set $`R` of pairs of times and all integrable $`F, G : \mathbb{R} \to L^2(X, \mu)`,
 
-`|∫∫_R ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt| ≤ C ‖F‖_{L²_t L^{r'}_x} ‖G‖_{L²_t L^{r'}_x}`.
+$`\left|\iint_R \langle U(s)^* F(s), U(t)^* G(t)\rangle\, ds\, dt\right| \le C \|F\|_{L^2_t L^{r'}_x} \|G\|_{L^2_t L^{r'}_x}`.
 
-This is `TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_endpoint` with its non-endpoint
-input, the dual estimate in `L^{4/3}_t L^b_x`, `1 / b = 1 / 2 + 1 / (4σ)`, at the admissible pair
-`(4, r₄)`, `1 / r₄ = 1 / 2 - 1 / (4σ)`, supplied by the `TT*` argument. -/
+This is {name}`TauCeti.exists_enorm_setIntegral_inner_adjoint_le_of_endpoint` with its non-endpoint
+input, the dual estimate in $`L^{4/3}_t L^b_x`, $`1 / b = 1 / 2 + 1 / (4\sigma)`, at the admissible
+pair $`(4, r_4)`, $`1 / r_4 = 1 / 2 - 1 / (4\sigma)`, supplied by the $`TT^*` argument. -/
 theorem exists_enorm_setIntegral_inner_adjoint_le_of_dispersive (hσ : 1 < σ)
     (hr' : r'.toReal⁻¹ = (σ + 1) / (2 * σ)) (A M : ℝ≥0) :
     ∃ C : ℝ≥0, ∀ U : ℝ → H →L[ℂ] Lp ℂ 2 μ, (∀ t, ‖U t‖ₑ ≤ M) →
@@ -236,27 +244,28 @@ theorem exists_enorm_setIntegral_inner_adjoint_le_of_dispersive (hσ : 1 < σ)
     (μ := μ) (E := ℂ) hσ hb₁ hb₂ hp hr' A M K
   exact ⟨C, fun U hM hD hUm ↦ hC U hM hD (hK U hM hD) hUm⟩
 
-/-- Two admissible pairs `1 / q + σ / r = σ / 2` with the same time exponent `q` have the same
-spatial exponent. -/
+/-- Two admissible pairs $`1 / q + \sigma / r = \sigma / 2` with the same time exponent {lean}`q`
+have the same spatial exponent. -/
 private theorem eq_of_admissible (hσ : 0 < σ) {q r₁ : ℝ≥0∞} (hr : r ≠ 0) (hr₁ : r₁ ≠ 0)
     (hqr : (q⁻¹).toReal + σ * (r⁻¹).toReal = σ / 2)
     (hqr₁ : (q⁻¹).toReal + σ * (r₁⁻¹).toReal = σ / 2) : r = r₁ :=
   inv_injective ((ENNReal.toReal_eq_toReal_iff' (ENNReal.inv_ne_top.2 hr)
     (ENNReal.inv_ne_top.2 hr₁)).1 (mul_left_cancel₀ hσ.ne' (by linarith)))
 
-/-- **The dual Strichartz estimate at every admissible pair.** Let `σ > 0`, and let `(q, r)` be
-`σ`-admissible, `2 ≤ q ≤ ∞` and `1 / q + σ / r = σ / 2`, with `σ > 1` when `q = 2`; let `p` and
-`r'` be the Hölder conjugates of `q` and `r`. There is `C`, depending only on these exponents and on
-`A` and `M`, such that for all bounded operators `U(t) : H → L²(X, μ)`, `‖U(t)‖ ≤ M`, depending
-measurably on `t`, with the dispersive estimate `‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁` for
-`s ≠ t`, and every almost everywhere strongly measurable `F : ℝ → L²(X, μ)`,
+/-- *The dual Strichartz estimate at every admissible pair.* Let $`\sigma > 0`, and let $`(q, r)` be
+{lean}`σ`-admissible, $`2 \le q \le \infty` and $`1 / q + \sigma / r = \sigma / 2`, with
+$`\sigma > 1` when $`q = 2`; let {lean}`p` and {lean}`r'` be the Hölder conjugates of {lean}`q` and
+{lean}`r`. There is $`C`, depending only on these exponents and on {lean}`A` and {lean}`M`, such
+that for all bounded operators $`U(t) : H \to L^2(X, \mu)`, $`\|U(t)\| \le M`, depending measurably
+on $`t`, with the dispersive estimate $`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1`
+for $`s \ne t`, and every almost everywhere strongly measurable $`F : \mathbb{R} \to L^2(X, \mu)`,
 
-`‖∫ U(s)* F(s) ds‖ ≤ C ‖F‖_{L^p_t L^{r'}_x}`.
+$`\left\|\int U(s)^* F(s)\, ds\right\| \le C \|F\|_{L^p_t L^{r'}_x}`.
 
-No integrability of `s ↦ U(s)* F(s)` is assumed: without it the Bochner integral is `0`.
+No integrability of $`s \mapsto U(s)^* F(s)` is assumed: without it the Bochner integral is $`0`.
 
-For `q = ∞` the pair is the energy pair `(∞, 2)`, for `2 < q < ∞` this is the `TT*` argument, and
-for `q = 2` the endpoint estimate of Keel and Tao. -/
+For $`q = \infty` the pair is the energy pair $`(\infty, 2)`, for $`2 < q < \infty` this is the
+$`TT^*` argument, and for $`q = 2` the endpoint estimate of Keel and Tao. -/
 theorem exists_enorm_integral_adjoint_le_of_dispersive (hσ : 0 < σ) {p q : ℝ≥0∞}
     [p.HolderConjugate q] (hq : 2 ≤ q) (hq2 : q = 2 → 1 < σ)
     (hqr : (q⁻¹).toReal + σ * (r⁻¹).toReal = σ / 2) (A M : ℝ≥0) :
@@ -299,14 +308,14 @@ theorem exists_enorm_integral_adjoint_le_of_dispersive (hσ : 0 < σ) {p q : ℝ
       (r' := r') hσ (by exact_mod_cast hq) (ENNReal.holderConjugate_coe_iff.1 ‹_›) hqr A M
     exact ⟨C, fun U hM hD _ F hF ↦ hC U hM hD F hF⟩
 
-/-- **The homogeneous Strichartz estimate at every admissible pair**, in weak form. Under the
-hypotheses of `TauCeti.exists_enorm_integral_adjoint_le_of_dispersive`, there is `C` such that for
-every `f ∈ H` and every almost everywhere strongly measurable `G : ℝ → L²(X, μ)` for which
-`t ↦ U(t)* G(t)` is integrable,
+/-- *The homogeneous Strichartz estimate at every admissible pair*, in weak form. Under the
+hypotheses of {name}`TauCeti.exists_enorm_integral_adjoint_le_of_dispersive`, there is $`C` such
+that for every $`f \in H` and every almost everywhere strongly measurable
+$`G : \mathbb{R} \to L^2(X, \mu)` for which $`t \mapsto U(t)^* G(t)` is integrable,
 
-`|∫ ⟪U(t) f, G(t)⟫ dt| ≤ C ‖f‖ ‖G‖_{L^p_t L^{r'}_x}`.
+$`\left|\int \langle U(t) f, G(t)\rangle\, dt\right| \le C \|f\| \|G\|_{L^p_t L^{r'}_x}`.
 
-This is the estimate `‖U(·) f‖_{L^q_t L^r_x} ≤ C ‖f‖` tested against `G`. -/
+This is the estimate $`\|U(\cdot) f\|_{L^q_t L^r_x} \le C \|f\|` tested against $`G`. -/
 theorem exists_enorm_integral_inner_apply_le_of_dispersive (hσ : 0 < σ) {p q : ℝ≥0∞}
     [p.HolderConjugate q] (hq : 2 ≤ q) (hq2 : q = 2 → 1 < σ)
     (hqr : (q⁻¹).toReal + σ * (r⁻¹).toReal = σ / 2) (A M : ℝ≥0) :
@@ -329,21 +338,24 @@ theorem exists_enorm_integral_inner_apply_le_of_dispersive (hσ : 0 < σ) {p q :
         exact hC U hM hD hUm G hG
     _ = _ := by ring
 
-/-- **The retarded Strichartz estimate for any two admissible pairs**, in weak form. Let `σ > 0`
-and let `(q, r)` and `(q₁, r₁)` be `σ`-admissible, `2 ≤ q, q₁ ≤ ∞`, `1 / q + σ / r = σ / 2` and
-`1 / q₁ + σ / r₁ = σ / 2`, with `σ > 1` when `q = 2` or `q₁ = 2`; let `p`, `p₁`, `r'` and `r₁'` be
-the Hölder conjugates of `q`, `q₁`, `r` and `r₁`. There is `C`, depending only on these exponents
-and on `A` and `M`, such that for all bounded operators `U(t) : H → L²(X, μ)`, `‖U(t)‖ ≤ M`,
-depending measurably on `t`, with the dispersive estimate
-`‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁` for `s ≠ t`, and all integrable `F, G : ℝ → L²(X, μ)`,
+/-- *The retarded Strichartz estimate for any two admissible pairs*, in weak form. Let $`\sigma > 0`
+and let $`(q, r)` and $`(q_1, r_1)` be {lean}`σ`-admissible, $`2 \le q, q_1 \le \infty`,
+$`1 / q + \sigma / r = \sigma / 2` and $`1 / q_1 + \sigma / r_1 = \sigma / 2`, with $`\sigma > 1`
+when $`q = 2` or $`q_1 = 2`; let {lean}`p`, {lean}`p₁`, {lean}`r'` and {lean}`r₁'` be the Hölder
+conjugates of {lean}`q`, {lean}`q₁`, {lean}`r` and {lean}`r₁`. There is $`C`, depending only on
+these exponents and on {lean}`A` and {lean}`M`, such that for all bounded operators
+$`U(t) : H \to L^2(X, \mu)`, $`\|U(t)\| \le M`, depending measurably on $`t`, with the dispersive
+estimate $`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1` for $`s \ne t`, and all
+integrable $`F, G : \mathbb{R} \to L^2(X, \mu)`,
 
-`|∫ ∫_{s < t} ⟪U(s)* F(s), U(t)* G(t)⟫ ds dt| ≤ C ‖F‖_{L^{p₁}_t L^{r₁'}_x} ‖G‖_{L^p_t L^{r'}_x}`.
+$`\left|\int \int_{s < t} \langle U(s)^* F(s), U(t)^* G(t)\rangle\, ds\, dt\right| \le C \|F\|_{L^{p_1}_t L^{r_1'}_x} \|G\|_{L^p_t L^{r'}_x}`.
 
-When `U(t)` is a unitary group, the pairing is the Duhamel pairing `⟪U(t - s) F(s), G(t)⟫`, and
-this is the inhomogeneous Strichartz estimate
-`‖∫_{s < t} U(t - s) F(s) ds‖_{L^q_t L^r_x} ≤ C ‖F‖_{L^{p₁}_t L^{r₁'}_x}` tested against `G`. When
-both pairs are at the endpoint this is the estimate of Keel and Tao on the region `s < t`;
-otherwise the Christ–Kiselev lemma passes the product of the two dual estimates to that region. -/
+When $`U(t)` is a unitary group, the pairing is the Duhamel pairing
+$`\langle U(t - s) F(s), G(t)\rangle`, and this is the inhomogeneous Strichartz estimate
+$`\left\|\int_{s < t} U(t - s) F(s)\, ds\right\|_{L^q_t L^r_x} \le C \|F\|_{L^{p_1}_t L^{r_1'}_x}`
+tested against $`G`. When both pairs are at the endpoint this is the estimate of Keel and Tao on the
+region $`s < t`; otherwise the Christ–Kiselev lemma passes the product of the two dual estimates to
+that region. -/
 theorem exists_enorm_integral_setIntegral_Iio_inner_adjoint_le_of_dispersive (hσ : 0 < σ)
     {p q p₁ q₁ r₁ r₁' : ℝ≥0∞} [p.HolderConjugate q] [p₁.HolderConjugate q₁]
     [r₁'.HolderConjugate r₁] (hq : 2 ≤ q) (hq2 : q = 2 → 1 < σ)

@@ -6,76 +6,83 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.VacuumDecay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero localization at every threshold from the decay of the vacuum defect
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β`, and `Z` denotes the zero set of
-`α`. The natural length scale is `h = (2 r)^(-1/2)`. Taubes's zero localization says that for every
-threshold `σ < 1` there is a constant `K` such that, once `r` is large, every point with
-`|α|² ≤ σ` lies within distance `K / √r` of `Z`.
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta`, and $`Z` denotes the
+zero set of $`\alpha`. The natural length scale is $`h = (2 r)^{-1/2}`. Taubes's zero localization
+says that for every threshold $`\sigma < 1` there is a constant $`K` such that, once $`r` is large,
+every point with $`|\alpha|^2 \le \sigma` lies within distance $`K / \sqrt{r}` of $`Z`.
 
-Rescaled compactness only gives a weak form of this: a lower bound `|α|² ≥ θ`, for one fixed
-`θ > 0`, at every point at distance at least `ρ / √r` from `Z`. This file upgrades such a lower
-bound, in a flat chart, to localization at every threshold `σ < 1`, uniformly in the solution. The
-mechanism is the exponential decay of the vacuum defect on balls where `|α|² ≥ θ`
-(`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`).
+Rescaled compactness only gives a weak form of this: a lower bound $`|\alpha|^2 \ge \theta`, for one
+fixed $`\theta > 0`, at every point at distance at least $`\rho / \sqrt{r}` from $`Z`. This file
+upgrades such a lower bound, in a flat chart, to localization at every threshold $`\sigma < 1`,
+uniformly in the solution. The mechanism is the exponential decay of the vacuum defect on balls
+where $`|\alpha|^2 \ge \theta` ({name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`).
 
-* **The off-zero bound.** If the open ball of radius `R ≥ 2 ρ / √r` about `x` misses `Z`, every
-  point of the concentric ball of radius `R / 2` is at distance at least `ρ / √r` from `Z`, so
-  `|α|² ≥ θ` there, and the decay estimate on that ball gives
+* *The off-zero bound.* If the open ball of radius $`R \ge 2 \rho / \sqrt{r}` about $`x` misses
+  $`Z`, every point of the concentric ball of radius $`R / 2` is at distance at least
+  $`\rho / \sqrt{r}` from $`Z`, so $`|\alpha|^2 \ge \theta` there, and the decay estimate on that
+  ball gives
 
-  `1 - |α(x)|² ≤ 1216 C² / (θ³ r) + 2 log θ⁻¹ e^{2n/3} exp (-√(θ r) R / 8)`
+  $`1 - |\alpha(x)|^2 \le 1216 C^2 / (\theta^3 r) + 2 \log \theta^{-1} e^{2n/3} \exp(-\sqrt{\theta r} R / 8)`
 
-  (`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp_of_forall_le_dist`). With
-  `h = (2 r)^(-1/2)` the exponential is `exp (-c R / h)` for `c = √θ / (8 √2)`: this is the
-  off-zero bound taken as a hypothesis in `TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Localization`,
-  for radii at least `2 √2 ρ h` of balls on which the analytic hypotheses hold, even without the
-  term `(C / r) w₊`.
-* **Localization.** For every `σ < 1` there are `K > 0` and `r₀ ≥ 1`, depending only on `C`, `θ`,
-  `ρ`, `σ` and the dimension of the chart, such that for `r ≥ r₀` every point `x` with
-  `|α(x)|² ≤ σ` lies within distance `K / √r` of `Z`, provided the analytic hypotheses hold on the
-  ball of radius `K / √r` about `x`
-  (`TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`). The choice
-  `σ = 1 / 2` covers the support of the cutoff current.
+  ({forward}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp_of_forall_le_dist`). With
+  $`h = (2 r)^{-1/2}` the exponential is $`\exp(-c(R) / h)` for $`c = \sqrt{\theta} / (8 \sqrt{2})`:
+  this is the off-zero bound taken as a hypothesis in
+  {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Localization`, for radii at least
+  $`2 \sqrt{2} \rho h` of balls on which the analytic hypotheses hold, even without the term
+  $`(C / r) w_+`.
+* *Localization.* For every $`\sigma < 1` there are $`K > 0` and $`r_0 \ge 1`, depending only on
+  $`C`, $`\theta`, $`\rho`, $`\sigma` and the dimension of the chart, such that for $`r \ge r_0`
+  every point $`x` with $`|\alpha(x)|^2 \le \sigma` lies within distance $`K / \sqrt{r}` of $`Z`,
+  provided the analytic hypotheses hold on the ball of radius $`K / \sqrt{r}` about $`x`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`). The choice
+  $`\sigma = 1 / 2` covers the support of the cutoff current.
 
-The analytic inputs are those of `TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`: the
-projected Weitzenböck equation for `α`, the gradient inequality for `|α|²` and Taubes's coarse
-bounds, stated for functions `a`, `b`, `da`, `db`, `q` standing for `|α|`, `|β|`, `|∇_a α|`,
-`|∇β|`, `|∂bar_a α|`, together with the lower bound on `|α|²` away from `Z`. The set `Z` is
-arbitrary: the statements use only distances to it. The lower bound itself, which comes from
-rescaled compactness and the classification of zero-free flat limits, is not proved here.
+The analytic inputs are those of {name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`: the
+projected Weitzenböck equation for $`\alpha`, the gradient inequality for $`|\alpha|^2` and Taubes's
+coarse bounds, stated for functions $`a`, $`b`, $`da`, $`db`, $`q` standing for $`|\alpha|`,
+$`|\beta|`, $`|\nabla_a \alpha|`, $`|\nabla\beta|`, $`|\bar\partial_a \alpha|`, together with the
+lower bound on $`|\alpha|^2` away from $`Z`. The set $`Z` is arbitrary: the statements use only
+distances to it. The lower bound itself, which comes from rescaled compactness and the
+classification of zero-free flat limits, is not proved here.
 
-**In a chart of a curved metric.** On a closed four-manifold the estimates are read in charts,
-where the Laplace–Beltrami operator of the metric `g` is the operator in non-divergence form
-`L = ∑ᵢⱼ Aⁱʲ ∂ᵢ∂ⱼ + ∂_v`, with `A = g⁻¹` and drift `v = -gⁱʲ Γᵏᵢⱼ`. Under `0 ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and
-`‖v‖ ≤ B`, the decay estimate of the vacuum defect in a chart
-(`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`) gives the same two statements:
+*In a chart of a curved metric.* On a closed four-manifold the estimates are read in charts, where
+the Laplace–Beltrami operator of the metric $`g` is the operator in non-divergence form
+$`L = \sum_{ij} A^{ij} \partial_i \partial_j + \partial_v`, with $`A = g^{-1}` and drift
+$`v = -g^{ij} \Gamma^k_{ij}`. Under $`0 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`\|v\| \le B`,
+the decay estimate of the vacuum defect in a chart
+({name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`) gives the same two statements:
 
 * the off-zero bound
-  `1 - |α(x)|² ≤ 1216 C² / (θ³ r) + e^{n/8} log θ⁻¹ exp (-θ r R / (16 (√(θ r) √Λ + B)))`
-  (`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist`);
-* localization at every threshold `σ < 1`, in the namespace `TauCeti.SeibergWitten`
-  (`exists_forall_exists_dist_le_div_sqrt_of_sq_le_of_sum_mul_fderiv_fderiv_add_fderiv`).
-  At radius `K / √r` and `r ≥ 1` the rate of the off-zero bound is at least
-  `θ K / (16 (√θ √Λ + B))`, so `K` and `r₀` depend on the metric only through `Λ` and `B`, and are
-  uniform over the charts of a compact family of metrics.
+  $`1 - |\alpha(x)|^2 \le 1216 C^2 / (\theta^3 r) + e^{n/8} \log \theta^{-1} \exp(-\theta r R / (16 (\sqrt{\theta r} \sqrt{\Lambda} + B)))`
+  ({forward}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist`);
+* localization at every threshold $`\sigma < 1`, in the namespace TauCeti.SeibergWitten
+  ({forward (full := TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le_of_sum_mul_fderiv_fderiv_add_fderiv)}`exists_forall_exists_dist_le_div_sqrt_of_sq_le_of_sum_mul_fderiv_fderiv_add_fderiv`).
+  At radius $`K / \sqrt{r}` and $`r \ge 1` the rate of the off-zero bound is at least
+  $`\theta K / (16 (\sqrt{\theta} \sqrt{\Lambda} + B))`, so $`K` and $`r_0` depend on the metric
+  only through $`\Lambda` and $`B`, and are uniform over the charts of a compact family of metrics.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp_of_forall_le_dist`: the off-zero bound
-  from a lower bound on `|α|²` away from `Z`.
-* `TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`: localization of
-  `{|α|² ≤ σ}` within distance `K / √r` of `Z`, for every `σ < 1`.
-* `TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist` and, in the
-  same namespace,
-  `exists_forall_exists_dist_le_div_sqrt_of_sq_le_of_sum_mul_fderiv_fderiv_add_fderiv`: the same
-  two statements in a chart of a curved metric.
+* {forward}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp_of_forall_le_dist`: the off-zero
+  bound from a lower bound on $`|\alpha|^2` away from $`Z`.
+* {forward}`TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`: localization of
+  $`\{|\alpha|^2 \le \sigma\}` within distance $`K / \sqrt{r}` of $`Z`, for every $`\sigma < 1`.
+* {forward}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist` and, in
+  the same namespace,
+  {forward (full := TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le_of_sum_mul_fderiv_fderiv_add_fderiv)}`exists_forall_exists_dist_le_div_sqrt_of_sq_le_of_sum_mul_fderiv_fderiv_add_fderiv`:
+  the same two statements in a chart of a curved metric.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Proposition 4.4.
 -/
 
@@ -89,20 +96,22 @@ namespace TauCeti.SeibergWitten
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [Nontrivial E]
 
-/-- **The off-zero bound from a lower bound away from the zeros.** Consider functions `a`, `b`,
-`da`, `db`, `q` on a finite-dimensional real inner product space, standing for `|α|`, `|β|`,
-`|∇_a α|`, `|∇β|`, `|∂bar_a α|` of a solution of Taubes's large-parameter Seiberg–Witten equations
-at parameter `r ≥ 1`, and a set `Z` (the zero set of `α`). Let `0 < θ ≤ 1` and `C ≥ 1`, and
-suppose that on the open ball of radius `R > 0` about `x`:
+/-- *The off-zero bound from a lower bound away from the zeros.* Consider functions {lean}`a`,
+{lean}`b`, {lean}`da`, {lean}`db`, {lean}`q` on a finite-dimensional real inner product space,
+standing for $`|\alpha|`, $`|\beta|`, $`|\nabla_a \alpha|`, $`|\nabla\beta|`,
+$`|\bar\partial_a \alpha|` of a solution of Taubes's large-parameter Seiberg–Witten equations at
+parameter $`r \ge 1`, and a set {lean}`Z` (the zero set of $`\alpha`). Let $`0 < \theta \le 1` and
+$`C \ge 1`, and suppose that on the open ball of radius $`R > 0` about {lean}`x`:
 
-* `|α|²` is of class `C²`, and the projected Weitzenböck equation, the gradient inequality at
-  `ε = θ / (8 C)` and Taubes's coarse bounds hold, as in
-  `TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`;
-* `|α|² ≥ θ` at every point at distance at least `ρ` from `Z`.
+* $`|\alpha|^2` is of class $`C^2`, and the projected Weitzenböck equation, the gradient inequality
+  at $`\varepsilon = \theta / (8 C)` and Taubes's coarse bounds hold, as in
+  {name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`;
+* $`|\alpha|^2 \ge \theta` at every point at distance at least {lean}`ρ` from {lean}`Z`.
 
-If `2 ρ ≤ R` and the ball misses `Z`, then
+If $`2 \rho \le R` and the ball misses {lean}`Z`, then
 
-`1 - |α(x)|² ≤ 1216 C² / (θ³ r) + 2 log θ⁻¹ e^{2n/3} exp (-√(θ r) R / 8)`,  `n = dim E`. -/
+$`1 - |\alpha(x)|^2 \le 1216 C^2 / (\theta^3 r) + 2 \log \theta^{-1} e^{2n/3} \exp(-\sqrt{\theta r} R / 8)`,
+$`n = \dim E`. -/
 theorem one_sub_sq_le_div_add_mul_exp_of_forall_le_dist {a b da db q : E → ℝ} {Z : Set E} {x : E}
     {r R ρ C θ : ℝ} (hr : 1 ≤ r) (hR : 0 < R) (hρ : 2 * ρ ≤ R) (hC : 1 ≤ C) (hθ : 0 < θ)
     (hθ1 : θ ≤ 1) (hZ : ∀ z ∈ Z, R ≤ dist x z)
@@ -134,9 +143,10 @@ theorem one_sub_sq_le_div_add_mul_exp_of_forall_le_dist {a b da db q : E → ℝ
     (fun y hy ↦ hq y (hsub' hy))
   rwa [show √(θ * r) * (R / 2) / 4 = √(θ * r) * R / 8 by ring] at hdecay
 
-/-- The constants of the localization: if `η > 0` and `κ > 0`, then for `K` and `r` large enough
-`1216 C² / (θ³ r) + B exp (-κ K) < η`. The rate `κ` is that of the off-zero bound at radius
-`K / √r`: `√θ / 8` in a flat chart and `θ / (16 (√θ √Λ + B))` in a chart of a curved metric. -/
+/-- The constants of the localization: if $`\eta > 0` and $`\kappa > 0`, then for $`K` and $`r`
+large enough $`1216 C^2 / (\theta^3 r) + B \exp(-\kappa K) < \eta`. The rate {lean}`κ` is that of
+the off-zero bound at radius $`K / \sqrt{r}`: $`\sqrt{\theta} / 8` in a flat chart and
+$`\theta / (16 (\sqrt{\theta} \sqrt{\Lambda} + B))` in a chart of a curved metric. -/
 private theorem exists_div_add_mul_exp_lt {C θ η B κ : ℝ} (hη : 0 < η) (hκ : 0 < κ) (ρ : ℝ) :
     ∃ K r₀ : ℝ, 0 < K ∧ 2 * ρ ≤ K ∧ 1 ≤ r₀ ∧ ∀ r, r₀ ≤ r →
       1216 * C ^ 2 / (θ ^ 3 * r) + B * Real.exp (-(κ * K)) < η := by
@@ -166,19 +176,21 @@ private theorem exists_div_add_mul_exp_lt {C θ η B κ : ℝ} (hη : 0 < η) (h
         field_simp
   linarith
 
-/-- **Zero localization at every threshold.** Let `C ≥ 1`, `0 < θ ≤ 1`, `ρ` real and `σ < 1`.
-There are constants `K > 0` and `r₀ ≥ 1`, depending only on `C`, `θ`, `ρ`, `σ` and `E`, with the
-following property. Consider functions `a`, `b`, `da`, `db`, `q` standing for `|α|`, `|β|`,
-`|∇_a α|`, `|∇β|`, `|∂bar_a α|` of a solution of Taubes's large-parameter Seiberg–Witten equations
-at parameter `r ≥ r₀`, a set `Z` (the zero set of `α`) and a point `x` such that on the open ball
-of radius `K / √r` about `x`:
+/-- *Zero localization at every threshold.* Let $`C \ge 1`, $`0 < \theta \le 1`, {lean}`ρ` real and
+$`\sigma < 1`. There are constants $`K > 0` and $`r_0 \ge 1`, depending only on {lean}`C`,
+{lean}`θ`, {lean}`ρ`, {lean}`σ` and {lean}`E`, with the following property. Consider functions $`a`,
+$`b`, $`da`, $`db`, $`q` standing for $`|\alpha|`, $`|\beta|`, $`|\nabla_a \alpha|`,
+$`|\nabla\beta|`, $`|\bar\partial_a \alpha|` of a solution of Taubes's large-parameter
+Seiberg–Witten equations at parameter $`r \ge r_0`, a set $`Z` (the zero set of $`\alpha`) and a
+point $`x` such that on the open ball of radius $`K / \sqrt{r}` about $`x`:
 
-* `|α|²` is of class `C²`, and the projected Weitzenböck equation, the gradient inequality at
-  `ε = θ / (8 C)` and Taubes's coarse bounds hold, as in
-  `TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`;
-* `|α|² ≥ θ` at every point at distance at least `ρ / √r` from `Z`.
+* $`|\alpha|^2` is of class $`C^2`, and the projected Weitzenböck equation, the gradient inequality
+  at $`\varepsilon = \theta / (8 C)` and Taubes's coarse bounds hold, as in
+  {name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_mul_exp`;
+* $`|\alpha|^2 \ge \theta` at every point at distance at least $`\rho / \sqrt{r}` from $`Z`.
 
-If `|α(x)|² ≤ σ`, then `x` lies within distance `K / √r` of a point of `Z`. -/
+If $`|\alpha(x)|^2 \le \sigma`, then $`x` lies within distance $`K / \sqrt{r}` of a point of $`Z`.
+-/
 theorem exists_forall_exists_dist_le_div_sqrt_of_sq_le (C θ ρ : ℝ) (hC : 1 ≤ C) (hθ : 0 < θ)
     (hθ1 : θ ≤ 1) {σ : ℝ} (hσ : σ < 1) :
     ∃ K r₀ : ℝ, 0 < K ∧ 1 ≤ r₀ ∧ ∀ {a b da db q : E → ℝ} {Z : Set E} {x : E} {r : ℝ}, r₀ ≤ r →
@@ -216,24 +228,26 @@ section Chart
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The off-zero bound in a chart of a curved metric.** On `ℝⁿ = EuclideanSpace ℝ ι`, let
-`L = ∑ᵢⱼ Aⁱʲ ∂ᵢ∂ⱼ + ∂_v` be an operator in non-divergence form, such as the Laplace–Beltrami
-operator of a metric `g` written in a chart, with `A = g⁻¹` and `v` the drift `-gⁱʲ Γᵏᵢⱼ`.
-Consider functions `a`, `b`, `da`, `db`, `q`, standing for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`,
-`|∂bar_a α|` of a solution of Taubes's large-parameter Seiberg–Witten equations at parameter
-`r ≥ 1`, and a set `Z` (the zero set of `α`). Let `0 < θ ≤ 1` and `C ≥ 1`, and suppose that on
-the open ball of radius `R > 0` about `x`:
+/-- *The off-zero bound in a chart of a curved metric.* On $`\mathbb{R}^n` =
+{lean}`EuclideanSpace ℝ ι`, let $`L = \sum_{ij} A^{ij} \partial_i \partial_j + \partial_v` be an
+operator in non-divergence form, such as the Laplace–Beltrami operator of a metric $`g` written in a
+chart, with $`A = g^{-1}` and {lean}`v` the drift $`-g^{ij} \Gamma^k_{ij}`. Consider functions
+{lean}`a`, {lean}`b`, {lean}`da`, {lean}`db`, {lean}`q`, standing for $`|\alpha|`, $`|\beta|`,
+$`|\nabla_a \alpha|`, $`|\nabla\beta|`, $`|\bar\partial_a \alpha|` of a solution of Taubes's
+large-parameter Seiberg–Witten equations at parameter $`r \ge 1`, and a set {lean}`Z` (the zero set
+of $`\alpha`). Let $`0 < \theta \le 1` and $`C \ge 1`, and suppose that on the open ball of radius
+$`R > 0` about {lean}`x`:
 
-* `0 ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `‖v‖ ≤ B`;
-* `|α|²` is of class `C²`, and the projected Weitzenböck equation written with `L`, the gradient
-  inequality in the metric `g` at `ε = θ / (8 C)` and Taubes's coarse bounds hold, as in
-  `TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`;
-* `|α|² ≥ θ` at every point at distance at least `ρ` from `Z`.
+* $`0 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`\|v\| \le B`;
+* $`|\alpha|^2` is of class $`C^2`, and the projected Weitzenböck equation written with $`L`, the
+  gradient inequality in the metric $`g` at $`\varepsilon = \theta / (8 C)` and Taubes's coarse
+  bounds hold, as in {name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`;
+* $`|\alpha|^2 \ge \theta` at every point at distance at least {lean}`ρ` from {lean}`Z`.
 
-If `2 ρ ≤ R` and the ball misses `Z`, then
+If $`2 \rho \le R` and the ball misses {lean}`Z`, then
 
-`1 - |α(x)|² ≤ 1216 C² / (θ³ r) + e^{n/8} log θ⁻¹ exp (-θ r R / (16 (√(θ r) √Λ + B)))`,
-`n = card ι`. -/
+$`1 - |\alpha(x)|^2 \le 1216 C^2 / (\theta^3 r) + e^{n/8} \log \theta^{-1} \exp(-\theta r R / (16 (\sqrt{\theta r} \sqrt{\Lambda} + B)))`,
+$`n = \operatorname{card} \iota`. -/
 theorem one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist
     {A : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {v : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {a b da db q : EuclideanSpace ℝ ι → ℝ} {Z : Set (EuclideanSpace ℝ ι)}
@@ -274,8 +288,8 @@ theorem one_sub_sq_le_div_add_exp_mul_mul_exp_of_forall_le_dist
   generalize √(θ * r) * √Λ + B = D at hdecay ⊢
   rwa [show θ * r * (R / 2) / (8 * D) = θ * r * R / (16 * D) by ring] at hdecay
 
-/-- At radius `K / √r`, the rate of the off-zero bound in a chart is at least
-`θ K / (16 (√θ √Λ + B))`, uniformly in `r ≥ 1`. -/
+/-- At radius $`K / \sqrt{r}`, the rate of the off-zero bound in a chart is at least
+$`\theta K / (16 (\sqrt{\theta} \sqrt{\Lambda} + B))`, uniformly in $`r \ge 1`. -/
 private theorem mul_le_div_of_one_le {r K θ Λ B : ℝ} (hr : 1 ≤ r) (hK : 0 ≤ K) (hθ : 0 < θ)
     (hΛ : 0 < Λ) (hB : 0 ≤ B) :
     θ / (16 * (√θ * √Λ + B)) * K ≤ θ * r * (K / √r) / (16 * (√(θ * r) * √Λ + B)) := by
@@ -291,24 +305,26 @@ private theorem mul_le_div_of_one_le {r K θ Λ B : ℝ} (hr : 1 ≤ r) (hK : 0 
   have hθKB : 0 ≤ θ * K * B := by positivity
   nlinarith [mul_le_mul_of_nonneg_left hs hθKB]
 
-/-- **Zero localization at every threshold in a chart of a curved metric.** Let `C ≥ 1`,
-`0 < θ ≤ 1`, `Λ > 0`, `B` and `ρ` real, and `σ < 1`. There are constants `K > 0` and `r₀ ≥ 1`,
-depending only on `C`, `θ`, `ρ`, `σ`, `Λ`, `B` and `ι`, with the following property. On
-`ℝⁿ = EuclideanSpace ℝ ι`, let `L = ∑ᵢⱼ Aⁱʲ ∂ᵢ∂ⱼ + ∂_v` be an operator in non-divergence form, such
-as the Laplace–Beltrami operator of a metric `g` written in a chart. Consider functions `a`, `b`,
-`da`, `db`, `q` standing for `|α|`, `|β|`, `|∇_a α|`, `|∇β|`, `|∂bar_a α|` of a solution of
-Taubes's large-parameter Seiberg–Witten equations at parameter `r ≥ r₀`, a set `Z` (the zero set of
-`α`) and a point `x` such that on the open ball of radius `K / √r` about `x`:
+/-- *Zero localization at every threshold in a chart of a curved metric.* Let $`C \ge 1`,
+$`0 < \theta \le 1`, $`\Lambda > 0`, {lean}`B` and {lean}`ρ` real, and $`\sigma < 1`. There are
+constants $`K > 0` and $`r_0 \ge 1`, depending only on {lean}`C`, {lean}`θ`, {lean}`ρ`, {lean}`σ`,
+{lean}`Λ`, {lean}`B` and {lean}`ι`, with the following property. On $`\mathbb{R}^n` =
+{lean}`EuclideanSpace ℝ ι`, let $`L = \sum_{ij} A^{ij} \partial_i \partial_j + \partial_v` be an
+operator in non-divergence form, such as the Laplace–Beltrami operator of a metric $`g` written in a
+chart. Consider functions $`a`, $`b`, $`da`, $`db`, $`q` standing for $`|\alpha|`, $`|\beta|`,
+$`|\nabla_a \alpha|`, $`|\nabla\beta|`, $`|\bar\partial_a \alpha|` of a solution of Taubes's
+large-parameter Seiberg–Witten equations at parameter $`r \ge r_0`, a set $`Z` (the zero set of
+$`\alpha`) and a point $`x` such that on the open ball of radius $`K / \sqrt{r}` about $`x`:
 
-* `0 ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` and `‖v‖ ≤ B`;
-* `|α|²` is of class `C²`, and the projected Weitzenböck equation written with `L`, the gradient
-  inequality in the metric `g` at `ε = θ / (8 C)` and Taubes's coarse bounds hold, as in
-  `TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`;
-* `|α|² ≥ θ` at every point at distance at least `ρ / √r` from `Z`.
+* $`0 \le \xi^T A \xi \le \Lambda \|\xi\|^2` and $`\|v\| \le B`;
+* $`|\alpha|^2` is of class $`C^2`, and the projected Weitzenböck equation written with $`L`, the
+  gradient inequality in the metric $`g` at $`\varepsilon = \theta / (8 C)` and Taubes's coarse
+  bounds hold, as in {name}`TauCeti.SeibergWitten.one_sub_sq_le_div_add_exp_mul_mul_exp`;
+* $`|\alpha|^2 \ge \theta` at every point at distance at least $`\rho / \sqrt{r}` from $`Z`.
 
-If `|α(x)|² ≤ σ`, then `x` lies within distance `K / √r` of a point of `Z`. The constants depend
-on the metric only through the bounds `Λ` on `g⁻¹` and `B` on the drift, so they are uniform over
-the charts of a compact family of metrics. -/
+If $`|\alpha(x)|^2 \le \sigma`, then $`x` lies within distance $`K / \sqrt{r}` of a point of $`Z`.
+The constants depend on the metric only through the bounds {lean}`Λ` on $`g^{-1}` and {lean}`B` on
+the drift, so they are uniform over the charts of a compact family of metrics. -/
 theorem exists_forall_exists_dist_le_div_sqrt_of_sq_le_of_sum_mul_fderiv_fderiv_add_fderiv
     (C θ ρ Λ B : ℝ) (hC : 1 ≤ C) (hθ : 0 < θ) (hθ1 : θ ≤ 1) (hΛ0 : 0 < Λ) {σ : ℝ}
     (hσ : σ < 1) :

@@ -10,62 +10,73 @@ public import Mathlib.Analysis.Convex.Segment
 public import Mathlib.Basic.ENNReal.Inv
 import Mathlib.Analysis.Convex.Combination
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regions of admissible Strichartz exponents
 
-Let `σ ≥ 0` be the decay rate of a dispersive estimate `‖U(s) U(t)*‖_{L¹ → L^∞} ≲ |s - t| ^ (-σ)`.
-Following Keel and Tao, a pair of exponents `(q, r)` is `σ`-admissible
-(`TauCeti.strichartzAdmissiblePairs σ`) when `2 ≤ q, r ≤ ∞`,
+Let $`\sigma \ge 0` be the decay rate of a dispersive estimate
+$`\|U(s) U(t)^*\|_{L^1 \to L^\infty} \lesssim |s - t|^{-\sigma}`. Following Keel and Tao, a pair of
+exponents $`(q, r)` is $`\sigma`-admissible ({forward_lean}`TauCeti.strichartzAdmissiblePairs σ`)
+when $`2 \le q, r \le \infty`,
 
-`1 / q + σ / r ≤ σ / 2`,
+$`1 / q + \sigma / r \le \sigma / 2`,
 
-and `(q, r) ≠ (2, ∞)` when `σ = 1`. It is sharp `σ`-admissible
-(`TauCeti.sharpStrichartzAdmissiblePairs σ`) when moreover equality holds. With `d` the dimension,
-the Schrödinger equation has `σ = d / 2`, and its admissible pairs, `2 / q + d / r = d / 2` with
-`(q, r, d) ≠ (2, ∞, 2)`, are the sharp `d / 2`-admissible ones. The wave equation has
-`σ = (d - 1) / 2`, and its admissible pairs, `1 / q + (d - 1) / (2 r) ≤ (d - 1) / 4` with
-`(q, r, d) ≠ (2, ∞, 3)`, are the `(d - 1) / 2`-admissible ones.
+and $`(q, r) \ne (2, \infty)` when $`\sigma = 1`. It is sharp $`\sigma`-admissible
+({forward_lean}`TauCeti.sharpStrichartzAdmissiblePairs σ`) when moreover equality holds. With $`d`
+the dimension, the Schrödinger equation has $`\sigma = d / 2`, and its admissible pairs,
+$`2 / q + d / r = d / 2` with $`(q, r, d) \ne (2, \infty, 2)`, are the sharp $`d / 2`-admissible
+ones. The wave equation has $`\sigma = (d - 1) / 2`, and its admissible pairs,
+$`1 / q + (d - 1) / (2 r) \le (d - 1) / 4` with $`(q, r, d) \ne (2, \infty, 3)`, are the
+$`(d - 1) / 2`-admissible ones.
 
-This file describes both sets in the `(1 / q, 1 / r)` plane, through the map
-`(q, r) ↦ (1 / q, 1 / r)`, which is injective on them
-(`TauCeti.injOn_toReal_inv_strichartzAdmissiblePairs`).
-They lie in the square `[0, 1/2]²`, and in it they are cut out by the line `x + σ y = σ / 2` through
-`(0, 1/2)`, the image of `(∞, 2)`:
+This file describes both sets in the $`(1 / q, 1 / r)` plane, through the map
+$`(q, r) \mapsto (1 / q, 1 / r)`, which is injective on them
+({forward}`TauCeti.injOn_toReal_inv_strichartzAdmissiblePairs`). They lie in the square
+$`[0, 1/2]^2`, and in it they are cut out by the line $`x + \sigma y = \sigma / 2` through
+$`(0, 1/2)`, the image of $`(\infty, 2)`:
 
-* the sharp `σ`-admissible pairs form the segment of that line from `(0, 1/2)` to the endpoint where
-  the line leaves the square, which is `(σ / 2, 0)` for `σ < 1`, that is `(q, r) = (2 / σ, ∞)`
-  (`TauCeti.image_sharpStrichartzAdmissiblePairs_of_lt_one`), and `(1/2, 1/2 - 1 / (2σ))` for
-  `σ > 1`, that is the Keel–Tao endpoint `(2, 2σ / (σ - 1))`
-  (`TauCeti.image_sharpStrichartzAdmissiblePairs_of_one_lt`).
-  The segment is closed, except for `σ = 1`, when the endpoint `(1/2, 0)`, that is `(2, ∞)`, is
-  excluded (`TauCeti.image_sharpStrichartzAdmissiblePairs_one`);
-* the `σ`-admissible pairs form the part of the square on or below that line: the triangle with
-  vertices `(0, 0)`, `(σ / 2, 0)` and `(0, 1/2)` for `σ < 1`
-  (`TauCeti.image_strichartzAdmissiblePairs_of_lt_one`), the same triangle without its vertex
-  `(1/2, 0)` for `σ = 1` (`TauCeti.image_strichartzAdmissiblePairs_one`), and for `σ > 1` the
-  quadrilateral with vertices `(0, 0)`, `(1/2, 0)`, `(1/2, 1/2 - 1 / (2σ))` and `(0, 1/2)`
-  (`TauCeti.image_strichartzAdmissiblePairs_of_one_lt`).
+* the sharp $`\sigma`-admissible pairs form the segment of that line from $`(0, 1/2)` to the
+  endpoint where the line leaves the square, which is $`(\sigma / 2, 0)` for $`\sigma < 1`, that is
+  $`(q, r) = (2 / \sigma, \infty)`
+  ({forward}`TauCeti.image_sharpStrichartzAdmissiblePairs_of_lt_one`), and
+  $`(1/2, 1/2 - 1 / (2\sigma))` for $`\sigma > 1`, that is the Keel–Tao endpoint
+  $`(2, 2\sigma / (\sigma - 1))`
+  ({forward}`TauCeti.image_sharpStrichartzAdmissiblePairs_of_one_lt`). The segment is closed, except
+  for $`\sigma = 1`, when the endpoint $`(1/2, 0)`, that is $`(2, \infty)`, is excluded
+  ({forward}`TauCeti.image_sharpStrichartzAdmissiblePairs_one`);
+* the $`\sigma`-admissible pairs form the part of the square on or below that line: the triangle
+  with vertices $`(0, 0)`, $`(\sigma / 2, 0)` and $`(0, 1/2)` for $`\sigma < 1`
+  ({forward}`TauCeti.image_strichartzAdmissiblePairs_of_lt_one`), the same triangle without its
+  vertex $`(1/2, 0)` for $`\sigma = 1` ({forward}`TauCeti.image_strichartzAdmissiblePairs_one`), and
+  for $`\sigma > 1` the quadrilateral with vertices $`(0, 0)`, $`(1/2, 0)`,
+  $`(1/2, 1/2 - 1 / (2\sigma))` and $`(0, 1/2)`
+  ({forward}`TauCeti.image_strichartzAdmissiblePairs_of_one_lt`).
 
-For the Schrödinger equation in dimension `d` the endpoints are `(4, ∞)` for `d = 1`, the excluded
-`(2, ∞)` for `d = 2`, and `(2, 2d / (d - 2))` for `d ≥ 3`. For the wave equation the region is a
-triangle in dimensions `2` and `3`, the vertex `(2, ∞)` missing in dimension `3`, and in dimension
-`d ≥ 4` a quadrilateral, whose fourth vertex is the endpoint `(2, 2 (d - 1) / (d - 3))`.
+For the Schrödinger equation in dimension $`d` the endpoints are $`(4, \infty)` for $`d = 1`, the
+excluded $`(2, \infty)` for $`d = 2`, and $`(2, 2d / (d - 2))` for $`d \ge 3`. For the wave equation
+the region is a triangle in dimensions $`2` and $`3`, the vertex $`(2, \infty)` missing in dimension
+$`3`, and in dimension $`d \ge 4` a quadrilateral, whose fourth vertex is the endpoint
+$`(2, 2 (d - 1) / (d - 3))`.
 
-The general descriptions, valid for every real `σ`, are
-`TauCeti.image_strichartzAdmissiblePairs` and `TauCeti.image_sharpStrichartzAdmissiblePairs`. The
-Strichartz estimates are stated at these pairs: at the sharp pairs for an abstract dispersive family
-(`TauCeti.exists_enorm_integral_adjoint_le_of_dispersive`) and for the Schrödinger group
-(`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_le`), and at the `(d - 1) / 2`-admissible
-pairs with `r < ∞` for the wave equation, in
-`TauCeti.exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_eHomogeneousSobolevNorm`.
-Those theorems take admissibility as separate hypotheses on `q` and `r`.
+The general descriptions, valid for every real $`\sigma`, are
+{forward}`TauCeti.image_strichartzAdmissiblePairs` and
+{forward}`TauCeti.image_sharpStrichartzAdmissiblePairs`. The Strichartz estimates are stated at
+these pairs: at the sharp pairs for an abstract dispersive family
+({name (scope := "TauCeti.Analysis.PDE.Strichartz.Admissible")}`TauCeti.exists_enorm_integral_adjoint_le_of_dispersive`)
+and for the Schrödinger group
+({name (scope := "TauCeti.Analysis.PDE.Schrodinger.MixedNorm")}`TauCeti.exists_eLpNorm_eLpNorm_schrodingerPropagator_le`),
+and at the $`(d - 1) / 2`-admissible pairs with $`r < \infty` for the wave equation, in
+{name (scope := "TauCeti.Analysis.PDE.Wave.Sobolev.Seminorm")}`TauCeti.exists_eLpNorm_eLpNorm_waveCosPropagator_add_waveSinPropagator_le_eHomogeneousSobolevNorm`.
+Those theorems take admissibility as separate hypotheses on $`q` and $`r`.
 
 ## References
 
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
-  Section 1 (the definition of `σ`-admissible pairs, before Theorem 1.2).
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
+  Section 1 (the definition of $`\sigma`-admissible pairs, before Theorem 1.2).
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3.
 -/
 
@@ -76,16 +87,17 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The `σ`-admissible exponent pairs of Keel and Tao: the pairs `(q, r)` with `2 ≤ q, r ≤ ∞`
-and `1 / q + σ / r ≤ σ / 2`, except `(2, ∞)` when `σ = 1`. With `σ = (d - 1) / 2` these are the
-admissible pairs of the wave equation in dimension `d`. -/
+/-- The {lean}`σ`-admissible exponent pairs of Keel and Tao: the pairs $`(q, r)` with
+$`2 \le q, r \le \infty` and $`1 / q + \sigma / r \le \sigma / 2`, except $`(2, \infty)` when
+$`\sigma = 1`. With $`\sigma = (d - 1) / 2` these are the admissible pairs of the wave equation in
+dimension $`d`. -/
 def strichartzAdmissiblePairs (σ : ℝ) : Set (ℝ≥0∞ × ℝ≥0∞) :=
   {p | 2 ≤ p.1 ∧ 2 ≤ p.2 ∧ (p.1⁻¹).toReal + σ * (p.2⁻¹).toReal ≤ σ / 2 ∧
     (p = (2, ∞) → σ ≠ 1)}
 
-/-- The sharp `σ`-admissible exponent pairs of Keel and Tao: the `σ`-admissible pairs with
-`1 / q + σ / r = σ / 2`. With `σ = d / 2` these are the admissible pairs of the Schrödinger
-equation in dimension `d`. -/
+/-- The sharp {lean}`σ`-admissible exponent pairs of Keel and Tao: the {lean}`σ`-admissible pairs
+with $`1 / q + \sigma / r = \sigma / 2`. With $`\sigma = d / 2` these are the admissible pairs of
+the Schrödinger equation in dimension $`d`. -/
 def sharpStrichartzAdmissiblePairs (σ : ℝ) : Set (ℝ≥0∞ × ℝ≥0∞) :=
   {p | p ∈ strichartzAdmissiblePairs σ ∧ (p.1⁻¹).toReal + σ * (p.2⁻¹).toReal = σ / 2}
 
@@ -106,8 +118,8 @@ theorem sharpStrichartzAdmissiblePairs_subset_strichartzAdmissiblePairs :
     sharpStrichartzAdmissiblePairs σ ⊆ strichartzAdmissiblePairs σ :=
   fun _ hp ↦ hp.1
 
-/-- The map `(q, r) ↦ (1 / q, 1 / r)` is injective on the `σ`-admissible pairs, so they are
-determined by their reciprocals. -/
+/-- The map $`(q, r) \mapsto (1 / q, 1 / r)` is injective on the {lean}`σ`-admissible pairs, so they
+are determined by their reciprocals. -/
 theorem injOn_toReal_inv_strichartzAdmissiblePairs :
     InjOn (Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal))
       (strichartzAdmissiblePairs σ) := by
@@ -119,8 +131,8 @@ theorem injOn_toReal_inv_strichartzAdmissiblePairs :
         ← ENNReal.toReal_inv])
   exact ⟨key hq hq' h.1, key hr hr' h.2⟩
 
-/-- The reciprocals `(1 / q, 1 / r)` of the pairs with `2 ≤ q, r` satisfying a condition `R` on
-them are the points of the square `[0, 1/2]²` satisfying `R`. -/
+/-- The reciprocals $`(1 / q, 1 / r)` of the pairs with $`2 \le q, r` satisfying a condition
+{lean}`R` on them are the points of the square $`[0, 1/2]^2` satisfying {lean}`R`. -/
 private theorem image_setOf_two_le_and (R : ℝ × ℝ → Prop) :
     Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal) ''
         {p | 2 ≤ p.1 ∧ 2 ≤ p.2 ∧ R ((p.1⁻¹).toReal, (p.2⁻¹).toReal)} =
@@ -134,7 +146,8 @@ private theorem image_setOf_two_le_and (R : ℝ × ℝ → Prop) :
   · rintro ⟨⟨⟨q, hq, rfl⟩, r, hr, rfl⟩, hR⟩
     exact ⟨q, r, ⟨hq, hr, hR⟩, rfl, rfl⟩
 
-/-- Among the pairs with `2 ≤ r`, the pair `(2, ∞)` is the one with reciprocals `(1/2, 0)`. -/
+/-- Among the pairs with $`2 \le r`, the pair $`(2, \infty)` is the one with reciprocals
+$`(1/2, 0)`. -/
 private theorem eq_two_top_iff {q r : ℝ≥0∞} (hr : 2 ≤ r) :
     (q, r) = (2, ∞) ↔ ((q⁻¹).toReal, (r⁻¹).toReal) = ((2 : ℝ)⁻¹, 0) := by
   simp only [Prod.mk.injEq]
@@ -142,9 +155,9 @@ private theorem eq_two_top_iff {q r : ℝ≥0∞} (hr : 2 ≤ r) :
     (by simpa using (ENNReal.toReal_inv_eq_inv_natCast_iff (r := q) (n := 2) two_ne_zero).symm)
     (ENNReal.toReal_inv_eq_zero_iff (two_pos.trans_le hr).ne').symm
 
-/-- **The `σ`-admissible region.** For every real `σ`, the reciprocals `(1 / q, 1 / r)` of the
-`σ`-admissible pairs are the points of the square `[0, 1/2]²` on or below the line
-`x + σ y = σ / 2`, except the point `(1/2, 0)` when `σ = 1`. -/
+/-- *The {lean}`σ`-admissible region.* For every real {lean}`σ`, the reciprocals $`(1 / q, 1 / r)`
+of the {lean}`σ`-admissible pairs are the points of the square $`[0, 1/2]^2` on or below the line
+$`x + \sigma y = \sigma / 2`, except the point $`(1/2, 0)` when $`\sigma = 1`. -/
 theorem image_strichartzAdmissiblePairs (σ : ℝ) :
     Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal) ''
         strichartzAdmissiblePairs σ =
@@ -157,9 +170,9 @@ theorem image_strichartzAdmissiblePairs (σ : ℝ) :
   refine and_congr_right fun _ ↦ and_congr_right fun hr ↦ ?_
   rw [eq_two_top_iff hr]
 
-/-- **The sharp `σ`-admissible line.** For every real `σ`, the reciprocals `(1 / q, 1 / r)` of the
-sharp `σ`-admissible pairs are the points of the square `[0, 1/2]²` on the line
-`x + σ y = σ / 2`, except the point `(1/2, 0)` when `σ = 1`. -/
+/-- *The sharp {lean}`σ`-admissible line.* For every real {lean}`σ`, the reciprocals
+$`(1 / q, 1 / r)` of the sharp {lean}`σ`-admissible pairs are the points of the square $`[0, 1/2]^2`
+on the line $`x + \sigma y = \sigma / 2`, except the point $`(1/2, 0)` when $`\sigma = 1`. -/
 theorem image_sharpStrichartzAdmissiblePairs (σ : ℝ) :
     Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal) ''
         sharpStrichartzAdmissiblePairs σ =
@@ -177,35 +190,36 @@ theorem image_sharpStrichartzAdmissiblePairs (σ : ℝ) :
 
 /-! ### The geometry of the square cut by the line -/
 
-/-- The part of the square `[0, 1/2]²` on or below the line `x + σ y = σ / 2` is convex. -/
+/-- The part of the square $`[0, 1/2]^2` on or below the line $`x + \sigma y = \sigma / 2` is
+convex. -/
 private theorem convex_setOf_le (σ : ℝ) :
     Convex ℝ {z : ℝ × ℝ | z ∈ Icc (0 : ℝ) 2⁻¹ ×ˢ Icc (0 : ℝ) 2⁻¹ ∧ z.1 + σ * z.2 ≤ σ / 2} :=
   ((convex_Icc _ _).prod (convex_Icc _ _)).inter <|
     convex_halfSpace_le (LinearMap.fst ℝ ℝ ℝ + σ • LinearMap.snd ℝ ℝ ℝ).isLinear _
 
-/-- The part of the square `[0, 1/2]²` on the line `x + σ y = σ / 2` is convex. -/
+/-- The part of the square $`[0, 1/2]^2` on the line $`x + \sigma y = \sigma / 2` is convex. -/
 private theorem convex_setOf_eq (σ : ℝ) :
     Convex ℝ {z : ℝ × ℝ | z ∈ Icc (0 : ℝ) 2⁻¹ ×ˢ Icc (0 : ℝ) 2⁻¹ ∧ z.1 + σ * z.2 = σ / 2} :=
   ((convex_Icc _ _).prod (convex_Icc _ _)).inter <|
     convex_hyperplane (LinearMap.fst ℝ ℝ ℝ + σ • LinearMap.snd ℝ ℝ ℝ).isLinear _
 
-/-- The point `(0, 1/2)`, the reciprocal of `(∞, 2)`, lies in the square `[0, 1/2]²` on the line
-`x + σ y = σ / 2`. -/
+/-- The point $`(0, 1/2)`, the reciprocal of $`(\infty, 2)`, lies in the square $`[0, 1/2]^2` on the
+line $`x + \sigma y = \sigma / 2`. -/
 private theorem zero_inv_two_mem_setOf_eq (σ : ℝ) :
     ((0 : ℝ), (2⁻¹ : ℝ)) ∈
       {z : ℝ × ℝ | z ∈ Icc (0 : ℝ) 2⁻¹ ×ˢ Icc (0 : ℝ) 2⁻¹ ∧ z.1 + σ * z.2 = σ / 2} :=
   ⟨⟨⟨le_rfl, by norm_num⟩, by norm_num, le_rfl⟩, by ring⟩
 
-/-- For `0 ≤ σ`, the origin lies in the square `[0, 1/2]²` on or below the line
-`x + σ y = σ / 2`. -/
+/-- For $`0 \le \sigma`, the origin lies in the square $`[0, 1/2]^2` on or below the line
+$`x + \sigma y = \sigma / 2`. -/
 private theorem zero_mem_setOf_le (h0 : 0 ≤ σ) :
     (0 : ℝ × ℝ) ∈
       {z : ℝ × ℝ | z ∈ Icc (0 : ℝ) 2⁻¹ ×ˢ Icc (0 : ℝ) 2⁻¹ ∧ z.1 + σ * z.2 ≤ σ / 2} :=
   ⟨⟨⟨le_rfl, by norm_num⟩, le_rfl, by norm_num⟩,
     by simp only [Prod.fst_zero, Prod.snd_zero, mul_zero, add_zero]; linarith⟩
 
-/-- For `1 ≤ σ`, the point `(1/2, 1/2 - 1 / (2σ))` lies in the square `[0, 1/2]²` on the line
-`x + σ y = σ / 2`. -/
+/-- For $`1 \le \sigma`, the point $`(1/2, 1/2 - 1 / (2\sigma))` lies in the square $`[0, 1/2]^2` on
+the line $`x + \sigma y = \sigma / 2`. -/
 private theorem endpoint_mem_setOf_eq (h1 : 1 ≤ σ) :
     ((2⁻¹ : ℝ), 2⁻¹ - (2 * σ)⁻¹) ∈
       {z : ℝ × ℝ | z ∈ Icc (0 : ℝ) 2⁻¹ ×ˢ Icc (0 : ℝ) 2⁻¹ ∧ z.1 + σ * z.2 = σ / 2} := by
@@ -216,8 +230,8 @@ private theorem endpoint_mem_setOf_eq (h1 : 1 ≤ σ) :
   field_simp
   ring
 
-/-- For `0 ≤ σ ≤ 1`, the line `x + σ y = σ / 2` meets the square `[0, 1/2]²` in the segment from
-`(0, 1/2)` to `(σ / 2, 0)`. -/
+/-- For $`0 \le \sigma \le 1`, the line $`x + \sigma y = \sigma / 2` meets the square $`[0, 1/2]^2`
+in the segment from $`(0, 1/2)` to $`(\sigma / 2, 0)`. -/
 private theorem setOf_eq_eq_segment_of_le_one (h0 : 0 ≤ σ) (h1 : σ ≤ 1) :
     {z : ℝ × ℝ | z ∈ Icc (0 : ℝ) 2⁻¹ ×ˢ Icc (0 : ℝ) 2⁻¹ ∧ z.1 + σ * z.2 = σ / 2} =
       segment ℝ (0, 2⁻¹) (σ / 2, 0) := by
@@ -230,8 +244,8 @@ private theorem setOf_eq_eq_segment_of_le_one (h0 : 0 ≤ σ) (h1 : σ ≤ 1) :
   · exact zero_inv_two_mem_setOf_eq σ
   · exact ⟨⟨⟨by linarith, by linarith⟩, le_rfl, by norm_num⟩, by ring⟩
 
-/-- For `1 ≤ σ`, the line `x + σ y = σ / 2` meets the square `[0, 1/2]²` in the segment from
-`(0, 1/2)` to `(1/2, 1/2 - 1 / (2σ))`. -/
+/-- For $`1 \le \sigma`, the line $`x + \sigma y = \sigma / 2` meets the square $`[0, 1/2]^2` in the
+segment from $`(0, 1/2)` to $`(1/2, 1/2 - 1 / (2\sigma))`. -/
 private theorem setOf_eq_eq_segment_of_one_le (h1 : 1 ≤ σ) :
     {z : ℝ × ℝ | z ∈ Icc (0 : ℝ) 2⁻¹ ×ˢ Icc (0 : ℝ) 2⁻¹ ∧ z.1 + σ * z.2 = σ / 2} =
       segment ℝ (0, 2⁻¹) (2⁻¹, 2⁻¹ - (2 * σ)⁻¹) := by
@@ -245,8 +259,9 @@ private theorem setOf_eq_eq_segment_of_one_le (h1 : 1 ≤ σ) :
     field_simp
     linarith
 
-/-- For `0 ≤ σ ≤ 1`, the part of the square `[0, 1/2]²` on or below the line
-`x + σ y = σ / 2` is the triangle with vertices `(0, 0)`, `(σ / 2, 0)` and `(0, 1/2)`. -/
+/-- For $`0 \le \sigma \le 1`, the part of the square $`[0, 1/2]^2` on or below the line
+$`x + \sigma y = \sigma / 2` is the triangle with vertices $`(0, 0)`, $`(\sigma / 2, 0)` and
+$`(0, 1/2)`. -/
 private theorem setOf_le_eq_convexHull_of_le_one (h0 : 0 ≤ σ) (h1 : σ ≤ 1) :
     {z : ℝ × ℝ | z ∈ Icc (0 : ℝ) 2⁻¹ ×ˢ Icc (0 : ℝ) 2⁻¹ ∧ z.1 + σ * z.2 ≤ σ / 2} =
       convexHull ℝ {0, (σ / 2, 0), (0, 2⁻¹)} := by
@@ -291,8 +306,9 @@ private theorem setOf_le_eq_convexHull_of_le_one (h0 : 0 ≤ σ) (h1 : σ ≤ 1)
     · exact ⟨⟨⟨by linarith, by linarith⟩, le_rfl, by norm_num⟩, by simp⟩
     · exact And.imp_right le_of_eq (zero_inv_two_mem_setOf_eq σ)
 
-/-- For `1 ≤ σ`, the part of the square `[0, 1/2]²` on or below the line `x + σ y = σ / 2` is the
-quadrilateral with vertices `(0, 0)`, `(1/2, 0)`, `(1/2, 1/2 - 1 / (2σ))` and `(0, 1/2)`. -/
+/-- For $`1 \le \sigma`, the part of the square $`[0, 1/2]^2` on or below the line
+$`x + \sigma y = \sigma / 2` is the quadrilateral with vertices $`(0, 0)`, $`(1/2, 0)`,
+$`(1/2, 1/2 - 1 / (2\sigma))` and $`(0, 1/2)`. -/
 private theorem setOf_le_eq_convexHull_of_one_le (h1 : 1 ≤ σ) :
     {z : ℝ × ℝ | z ∈ Icc (0 : ℝ) 2⁻¹ ×ˢ Icc (0 : ℝ) 2⁻¹ ∧ z.1 + σ * z.2 ≤ σ / 2} =
       convexHull ℝ {0, (2⁻¹, 0), (2⁻¹, 2⁻¹ - (2 * σ)⁻¹), (0, 2⁻¹)} := by
@@ -348,10 +364,10 @@ private theorem setOf_le_eq_convexHull_of_one_le (h1 : 1 ≤ σ) :
 
 /-! ### The admissible segments and regions -/
 
-/-- **The sharp admissible segment, `σ < 1`.** For `0 ≤ σ < 1`, the reciprocals `(1 / q, 1 / r)`
-of the sharp `σ`-admissible pairs form the closed segment from `(0, 1/2)` to `(σ / 2, 0)`, the
-reciprocals of `(∞, 2)` and `(2 / σ, ∞)`. For the Schrödinger equation on the line, `σ = 1/2`,
-the second endpoint is `(4, ∞)`. -/
+/-- *The sharp admissible segment, $`\sigma < 1`.* For $`0 \le \sigma < 1`, the reciprocals
+$`(1 / q, 1 / r)` of the sharp {lean}`σ`-admissible pairs form the closed segment from $`(0, 1/2)`
+to $`(\sigma / 2, 0)`, the reciprocals of $`(\infty, 2)` and $`(2 / \sigma, \infty)`. For the
+Schrödinger equation on the line, $`\sigma = 1/2`, the second endpoint is $`(4, \infty)`. -/
 theorem image_sharpStrichartzAdmissiblePairs_of_lt_one (h0 : 0 ≤ σ) (h1 : σ < 1) :
     Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal) ''
         sharpStrichartzAdmissiblePairs σ =
@@ -360,10 +376,10 @@ theorem image_sharpStrichartzAdmissiblePairs_of_lt_one (h0 : 0 ≤ σ) (h1 : σ 
   ext z
   exact and_congr_right fun _ ↦ and_iff_left fun _ ↦ h1.ne
 
-/-- **The sharp admissible segment, `σ = 1`.** The reciprocals `(1 / q, 1 / r)` of the sharp
-`1`-admissible pairs form the segment from `(0, 1/2)` to `(1/2, 0)` without its endpoint
-`(1/2, 0)`, the reciprocal of the excluded pair `(2, ∞)`. This is the Schrödinger equation in the
-plane. -/
+/-- *The sharp admissible segment, $`\sigma = 1`.* The reciprocals $`(1 / q, 1 / r)` of the sharp
+$`1`-admissible pairs form the segment from $`(0, 1/2)` to $`(1/2, 0)` without its endpoint
+$`(1/2, 0)`, the reciprocal of the excluded pair $`(2, \infty)`. This is the Schrödinger equation in
+the plane. -/
 theorem image_sharpStrichartzAdmissiblePairs_one :
     Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal) ''
         sharpStrichartzAdmissiblePairs 1 =
@@ -374,11 +390,11 @@ theorem image_sharpStrichartzAdmissiblePairs_one :
   ext z
   simp [and_assoc]
 
-/-- **The sharp admissible segment, `σ > 1`.** For `1 < σ`, the reciprocals `(1 / q, 1 / r)` of
-the sharp `σ`-admissible pairs form the closed segment from `(0, 1/2)` to
-`(1/2, 1/2 - 1 / (2σ))`, the reciprocals of `(∞, 2)` and of the Keel–Tao endpoint
-`(2, 2σ / (σ - 1))`. For the Schrödinger equation in dimension `d ≥ 3`, `σ = d / 2`, the endpoint
-is `(2, 2d / (d - 2))`. -/
+/-- *The sharp admissible segment, $`\sigma > 1`.* For $`1 < \sigma`, the reciprocals
+$`(1 / q, 1 / r)` of the sharp {lean}`σ`-admissible pairs form the closed segment from $`(0, 1/2)`
+to $`(1/2, 1/2 - 1 / (2\sigma))`, the reciprocals of $`(\infty, 2)` and of the Keel–Tao endpoint
+$`(2, 2\sigma / (\sigma - 1))`. For the Schrödinger equation in dimension $`d \ge 3`,
+$`\sigma = d / 2`, the endpoint is $`(2, 2d / (d - 2))`. -/
 theorem image_sharpStrichartzAdmissiblePairs_of_one_lt (h1 : 1 < σ) :
     Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal) ''
         sharpStrichartzAdmissiblePairs σ =
@@ -387,10 +403,10 @@ theorem image_sharpStrichartzAdmissiblePairs_of_one_lt (h1 : 1 < σ) :
   ext z
   exact and_congr_right fun _ ↦ and_iff_left fun _ ↦ h1.ne'
 
-/-- **The admissible triangle, `σ < 1`.** For `0 ≤ σ < 1`, the reciprocals `(1 / q, 1 / r)` of
-the `σ`-admissible pairs form the closed triangle with vertices `(0, 0)`, `(σ / 2, 0)` and
-`(0, 1/2)`. For the wave equation in the plane, `σ = 1/2`, the vertex `(1/4, 0)` is the reciprocal
-of `(4, ∞)`. -/
+/-- *The admissible triangle, $`\sigma < 1`.* For $`0 \le \sigma < 1`, the reciprocals
+$`(1 / q, 1 / r)` of the {lean}`σ`-admissible pairs form the closed triangle with vertices
+$`(0, 0)`, $`(\sigma / 2, 0)` and $`(0, 1/2)`. For the wave equation in the plane, $`\sigma = 1/2`,
+the vertex $`(1/4, 0)` is the reciprocal of $`(4, \infty)`. -/
 theorem image_strichartzAdmissiblePairs_of_lt_one (h0 : 0 ≤ σ) (h1 : σ < 1) :
     Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal) ''
         strichartzAdmissiblePairs σ =
@@ -399,10 +415,10 @@ theorem image_strichartzAdmissiblePairs_of_lt_one (h0 : 0 ≤ σ) (h1 : σ < 1) 
   ext z
   exact and_congr_right fun _ ↦ and_iff_left fun _ ↦ h1.ne
 
-/-- **The admissible triangle, `σ = 1`.** The reciprocals `(1 / q, 1 / r)` of the `1`-admissible
-pairs form the triangle with vertices `(0, 0)`, `(1/2, 0)` and `(0, 1/2)` without its vertex
-`(1/2, 0)`, the reciprocal of the excluded pair `(2, ∞)`. This is the wave equation in dimension
-`3`. -/
+/-- *The admissible triangle, $`\sigma = 1`.* The reciprocals $`(1 / q, 1 / r)` of the
+$`1`-admissible pairs form the triangle with vertices $`(0, 0)`, $`(1/2, 0)` and $`(0, 1/2)` without
+its vertex $`(1/2, 0)`, the reciprocal of the excluded pair $`(2, \infty)`. This is the wave
+equation in dimension $`3`. -/
 theorem image_strichartzAdmissiblePairs_one :
     Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal) ''
         strichartzAdmissiblePairs 1 =
@@ -413,11 +429,11 @@ theorem image_strichartzAdmissiblePairs_one :
   ext z
   simp [and_assoc]
 
-/-- **The admissible quadrilateral, `σ > 1`.** For `1 < σ`, the reciprocals `(1 / q, 1 / r)` of
-the `σ`-admissible pairs form the closed quadrilateral with vertices `(0, 0)`, `(1/2, 0)`,
-`(1/2, 1/2 - 1 / (2σ))` and `(0, 1/2)`; the third vertex is the reciprocal of the Keel–Tao
-endpoint `(2, 2σ / (σ - 1))`. For the wave equation in dimension `d ≥ 4`, `σ = (d - 1) / 2`, it is
-`(2, 2 (d - 1) / (d - 3))`. -/
+/-- *The admissible quadrilateral, $`\sigma > 1`.* For $`1 < \sigma`, the reciprocals
+$`(1 / q, 1 / r)` of the {lean}`σ`-admissible pairs form the closed quadrilateral with vertices
+$`(0, 0)`, $`(1/2, 0)`, $`(1/2, 1/2 - 1 / (2\sigma))` and $`(0, 1/2)`; the third vertex is the
+reciprocal of the Keel–Tao endpoint $`(2, 2\sigma / (\sigma - 1))`. For the wave equation in
+dimension $`d \ge 4`, $`\sigma = (d - 1) / 2`, it is $`(2, 2 (d - 1) / (d - 3))`. -/
 theorem image_strichartzAdmissiblePairs_of_one_lt (h1 : 1 < σ) :
     Prod.map (fun q : ℝ≥0∞ ↦ (q⁻¹).toReal) (fun r : ℝ≥0∞ ↦ (r⁻¹).toReal) ''
         strichartzAdmissiblePairs σ =

@@ -10,30 +10,40 @@ public import TauCeti.Analysis.Matrix.Sqrt.IteratedFDeriv
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Matrix.ContDiff
 import TauCeti.Analysis.Matrix.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalization of the time coefficient
 
-For a linear system `S` with positive definite time coefficient `A⁰`, let
-`P = (A⁰)^{-1/2} = (CFC.sqrt A⁰)⁻¹` (`LinearSystem.invSqrtA0`). The normalized system
-`S.normalize` has the coefficients
+For a linear system $`S` with positive definite time coefficient $`A^0`, let
+$`P = (A^0)^{-1/2} = (\operatorname{CFC.sqrt}(A^0))^{-1}`
+({forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.invSqrtA0)}`LinearSystem.invSqrtA0`).
+The normalized system {forward}`TauCeti.SymmetricHyperbolic.LinearSystem.normalize` of $`S` has the
+coefficients
 
     A⁰' = 1,   Aʲ' = P Aʲ P,   B' = P (A⁰ ∂ₜP + Σⱼ Aʲ ∂ⱼP + B P).
 
-It is the change of unknown `u = P v` of `LinearSystem.apply_mulVec` followed by multiplication by
-`P`, using that `P A⁰ P = 1` where `A⁰` is positive definite
-(`LinearSystem.invSqrtA0_mul_A0_mul_invSqrtA0`).
+It is the change of unknown $`u = P v` of
+{name (full := TauCeti.SymmetricHyperbolic.LinearSystem.apply_mulVec)}`LinearSystem.apply_mulVec`
+followed by multiplication by $`P`, using that $`P A^0 P = 1` where $`A^0` is positive definite
+({forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.invSqrtA0_mul_A0_mul_invSqrtA0)}`LinearSystem.invSqrtA0_mul_A0_mul_invSqrtA0`).
 
 ## Main results
 
-* `LinearSystem.IsSymmetricHyperbolic.normalize`: if `S` is symmetric hyperbolic, `S.normalize`
-  is symmetric hyperbolic with constant `1`.
-* `LinearSystem.isPropagationSpeed_normalize_iff`: if `A⁰` is positive definite, `c` is a speed
-  for `S` if and only if it is a speed for `S.normalize`.
-* `LinearSystem.normalize_apply`: `S.normalize.apply v = P (S.apply (P v))`.
-* `LinearSystem.isClassicalSolution_normalize_iff`: for `A⁰` positive definite and of class `C¹`,
-  `v = (A⁰)^{1/2} u` is a classical solution of `S.normalize` with source `P F` on `[0, T]` if and
-  only if `u` is a classical solution of `S` with source `F`.
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.IsSymmetricHyperbolic.normalize)}`LinearSystem.IsSymmetricHyperbolic.normalize`:
+  if $`S` is symmetric hyperbolic, {forward}`TauCeti.SymmetricHyperbolic.LinearSystem.normalize` of
+  $`S` is symmetric hyperbolic with constant $`1`.
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.isPropagationSpeed_normalize_iff)}`LinearSystem.isPropagationSpeed_normalize_iff`:
+  if $`A^0` is positive definite, $`c` is a speed for $`S` if and only if it is a speed for
+  {forward}`TauCeti.SymmetricHyperbolic.LinearSystem.normalize` of $`S`.
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.normalize_apply)}`LinearSystem.normalize_apply`:
+  $`\operatorname{apply}(\operatorname{normalize}(S), v) = P \operatorname{apply}(S, P v)`.
+* {forward (full := TauCeti.SymmetricHyperbolic.LinearSystem.isClassicalSolution_normalize_iff)}`LinearSystem.isClassicalSolution_normalize_iff`:
+  for $`A^0` positive definite and of class $`C^1`, $`v = (A^0)^{1/2} u` is a classical solution of
+  {forward_lean (ns := TauCeti.SymmetricHyperbolic)}`(S : LinearSystem n N).normalize` with source
+  $`P F` on $`[0, T]` if and only if $`u` is a classical solution of $`S` with source $`F`.
 -/
 
 public section
@@ -47,7 +57,7 @@ variable {n N : ℕ}
 
 /-! ### The normalized system -/
 
-/-- The inverse square root `P = (A⁰)^{-1/2}` of the time coefficient. -/
+/-- The inverse square root $`P = (A^0)^{-1/2}` of the time coefficient. -/
 noncomputable def LinearSystem.invSqrtA0 (S : LinearSystem n N) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin N) (Fin N) ℝ :=
   (CFC.sqrt (S.A0 t x))⁻¹
@@ -67,57 +77,58 @@ theorem LinearSystem.isSymm_invSqrtA0 (S : LinearSystem n N) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : (S.invSqrtA0 t x).IsSymm :=
   isHermitian_iff_isSymm.mp (S.isHermitian_invSqrtA0 t x)
 
-/-- The normalized system, with time coefficient `1`, spatial coefficients `P Aʲ P` and
-zeroth-order coefficient `P (A⁰ ∂ₜP + Σⱼ Aʲ ∂ⱼP + B P)`, where `P = (A⁰)^{-1/2}`. -/
+/-- The normalized system, with time coefficient $`1`, spatial coefficients $`P A^j P` and
+zeroth-order coefficient $`P (A^0 \partial_t P + \sum_j A^j \partial_j P + B P)`, where
+$`P = (A^0)^{-1/2}`. -/
 noncomputable def LinearSystem.normalize (S : LinearSystem n N) : LinearSystem n N where
   A0 _ _ := 1
   A j t x := S.invSqrtA0 t x * S.A j t x * S.invSqrtA0 t x
   B t x := S.invSqrtA0 t x * (S.A0 t x * matDt S.invSqrtA0 t x +
     ∑ j, S.A j t x * matDx S.invSqrtA0 j t x + S.B t x * S.invSqrtA0 t x)
 
-/-- The time coefficient of the normalized system is `1`. -/
+/-- The time coefficient of the normalized system is $`1`. -/
 @[simp] theorem LinearSystem.normalize_A0 (S : LinearSystem n N) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : S.normalize.A0 t x = 1 := by
   rw [LinearSystem.normalize]
 
-/-- The spatial coefficients of the normalized system are `P Aʲ P`. -/
+/-- The spatial coefficients of the normalized system are $`P A^j P`. -/
 @[simp] theorem LinearSystem.normalize_A (S : LinearSystem n N) (j : Fin n) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     S.normalize.A j t x = S.invSqrtA0 t x * S.A j t x * S.invSqrtA0 t x := by
   rw [LinearSystem.normalize]
 
 /-- The zeroth-order coefficient of the normalized system is
-`P (A⁰ ∂ₜP + Σⱼ Aʲ ∂ⱼP + B P)`. -/
+$`P (A^0 \partial_t P + \sum_j A^j \partial_j P + B P)`. -/
 @[simp] theorem LinearSystem.normalize_B (S : LinearSystem n N) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) :
     S.normalize.B t x = S.invSqrtA0 t x * (S.A0 t x * matDt S.invSqrtA0 t x +
       ∑ j, S.A j t x * matDx S.invSqrtA0 j t x + S.B t x * S.invSqrtA0 t x) := by
   rw [LinearSystem.normalize]
 
-/-- If `A⁰` is positive definite at `(t, x)`, then `P A⁰ P = 1` there. -/
+/-- If $`A^0` is positive definite at $`(t, x)`, then $`P A^0 P = 1` there. -/
 theorem LinearSystem.invSqrtA0_mul_A0_mul_invSqrtA0 (S : LinearSystem n N) {t : ℝ}
     {x : EuclideanSpace ℝ (Fin n)} (h : (S.A0 t x).PosDef) :
     S.invSqrtA0 t x * S.A0 t x * S.invSqrtA0 t x = 1 := by
   rw [LinearSystem.invSqrtA0_def]
   simpa only [(isHermitian_inv_sqrt _).eq] using h.conjTranspose_inv_sqrt_mul_mul_inv_sqrt
 
-/-- If `A⁰` is positive definite at `(t, x)`, then `P ((A⁰)^{1/2} w) = w` there. -/
+/-- If $`A^0` is positive definite at $`(t, x)`, then $`P ((A^0)^{1/2} w) = w` there. -/
 theorem LinearSystem.invSqrtA0_mulVec_cfcSqrt_mulVec (S : LinearSystem n N) {t : ℝ}
     {x : EuclideanSpace ℝ (Fin n)} (h : (S.A0 t x).PosDef) (w : Fin N → ℝ) :
     S.invSqrtA0 t x *ᵥ (CFC.sqrt (S.A0 t x) *ᵥ w) = w := by
   rw [LinearSystem.invSqrtA0_def, mulVec_mulVec, nonsing_inv_mul _ h.isUnit_det_sqrt,
     one_mulVec]
 
-/-- If `A⁰` is positive definite at `(t, x)`, then `(A⁰)^{1/2} (P w) = w` there. -/
+/-- If $`A^0` is positive definite at $`(t, x)`, then $`(A^0)^{1/2} (P w) = w` there. -/
 theorem LinearSystem.cfcSqrt_mulVec_invSqrtA0_mulVec (S : LinearSystem n N) {t : ℝ}
     {x : EuclideanSpace ℝ (Fin n)} (h : (S.A0 t x).PosDef) (w : Fin N → ℝ) :
     CFC.sqrt (S.A0 t x) *ᵥ (S.invSqrtA0 t x *ᵥ w) = w := by
   rw [LinearSystem.invSqrtA0_def, mulVec_mulVec, mul_nonsing_inv _ h.isUnit_det_sqrt,
     one_mulVec]
 
-/-- **The normalized expression.** If `A⁰` is positive definite at `(t, x)`, the entries of `P`
-are differentiable in time and space there and `v` has the partial derivatives there, then
-`S.normalize.apply v = P (S.apply (P v))`. -/
+/-- *The normalized expression.* If $`A^0` is positive definite at $`(t, x)`, the entries of $`P`
+are differentiable in time and space there and {lean}`v` has the partial derivatives there, then
+$`\operatorname{apply}(\operatorname{normalize}(S), v) = P \operatorname{apply}(S, P v)`. -/
 theorem LinearSystem.normalize_apply (S : LinearSystem n N)
     {v : ℝ → EuclideanSpace ℝ (Fin n) → Fin N → ℝ} {t : ℝ} {x : EuclideanSpace ℝ (Fin n)}
     (h : (S.A0 t x).PosDef)
@@ -135,7 +146,7 @@ namespace LinearSystem.IsSymmetricHyperbolic
 
 variable {S : LinearSystem n N} {lowerBound : ℝ}
 
-/-- **The normalized system is symmetric hyperbolic with constant `1`.** -/
+/-- *The normalized system is symmetric hyperbolic with constant $`1`.* -/
 theorem normalize (hS : S.IsSymmetricHyperbolic lowerBound) :
     S.normalize.IsSymmetricHyperbolic 1 := by
   obtain ⟨-, hco⟩ := (S.isSymmetricHyperbolic_iff lowerBound).mp hS
@@ -146,8 +157,8 @@ theorem normalize (hS : S.IsSymmetricHyperbolic lowerBound) :
 
 end LinearSystem.IsSymmetricHyperbolic
 
-/-- **Speeds are unchanged by normalization**: if `A⁰` is positive definite everywhere, `c` is a
-speed for `S` if and only if it is a speed for `S.normalize`. -/
+/-- *Speeds are unchanged by normalization*: if $`A^0` is positive definite everywhere, {lean}`c` is
+a speed for {lean}`S` if and only if it is a speed for {lean}`S.normalize`. -/
 theorem LinearSystem.isPropagationSpeed_normalize_iff (S : LinearSystem n N)
     (hpos : ∀ t x, (S.A0 t x).PosDef) (c : ℝ) :
     S.normalize.IsPropagationSpeed c ↔ S.IsPropagationSpeed c := by
@@ -179,7 +190,7 @@ theorem LinearSystem.isPropagationSpeed_normalize_iff (S : LinearSystem n N)
 
 /-! ### Regularity and classical solutions -/
 
-/-- If `A⁰` is positive definite everywhere and `C^k`, so is each entry of its square root. -/
+/-- If $`A^0` is positive definite everywhere and $`C^k`, so is each entry of its square root. -/
 theorem LinearSystem.contDiff_cfcSqrt_A0_apply (S : LinearSystem n N)
     (hpos : ∀ t x, (S.A0 t x).PosDef) {k : ℕ∞ω}
     (hA0 : ContDiff ℝ k fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (S.A0 p.1 p.2))
@@ -187,7 +198,8 @@ theorem LinearSystem.contDiff_cfcSqrt_A0_apply (S : LinearSystem n N)
     ContDiff ℝ k fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ CFC.sqrt (S.A0 p.1 p.2) a b :=
   contDiff_sqrt_comp_apply hA0 (fun p ↦ hpos p.1 p.2) a b
 
-/-- If `A⁰` is positive definite everywhere and `C^k`, so is each entry of `P = (A⁰)^{-1/2}`. -/
+/-- If $`A^0` is positive definite everywhere and $`C^k`, so is each entry of $`P = (A^0)^{-1/2}`.
+-/
 theorem LinearSystem.contDiff_invSqrtA0_apply (S : LinearSystem n N)
     (hpos : ∀ t x, (S.A0 t x).PosDef) {k : ℕ∞ω}
     (hA0 : ContDiff ℝ k fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (S.A0 p.1 p.2))
@@ -196,8 +208,8 @@ theorem LinearSystem.contDiff_invSqrtA0_apply (S : LinearSystem n N)
   simpa only [LinearSystem.invSqrtA0_def] using
     contDiff_inv_sqrt_comp_apply hA0 (fun p ↦ hpos p.1 p.2) a b
 
-/-- If `A⁰` is positive definite everywhere and `C^k` with `k ≠ 0`, the entries of
-`P = (A⁰)^{-1/2}` are differentiable in time. -/
+/-- If $`A^0` is positive definite everywhere and $`C^k` with $`k \ne 0`, the entries of
+$`P = (A^0)^{-1/2}` are differentiable in time. -/
 theorem LinearSystem.differentiableAt_invSqrtA0_time (S : LinearSystem n N)
     (hpos : ∀ t x, (S.A0 t x).PosDef) {k : ℕ∞ω}
     (hA0 : ContDiff ℝ k fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (S.A0 p.1 p.2))
@@ -206,8 +218,8 @@ theorem LinearSystem.differentiableAt_invSqrtA0_time (S : LinearSystem n N)
   have hg : DifferentiableAt ℝ (fun s : ℝ ↦ (s, x)) t := by fun_prop
   exact ((S.contDiff_invSqrtA0_apply hpos hA0 a b).differentiable hk (t, x)).comp t hg
 
-/-- If `A⁰` is positive definite everywhere and `C^k` with `k ≠ 0`, the entries of
-`P = (A⁰)^{-1/2}` are differentiable in space. -/
+/-- If $`A^0` is positive definite everywhere and $`C^k` with $`k \ne 0`, the entries of
+$`P = (A^0)^{-1/2}` are differentiable in space. -/
 theorem LinearSystem.differentiableAt_invSqrtA0_space (S : LinearSystem n N)
     (hpos : ∀ t x, (S.A0 t x).PosDef) {k : ℕ∞ω}
     (hA0 : ContDiff ℝ k fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (S.A0 p.1 p.2))
@@ -216,10 +228,10 @@ theorem LinearSystem.differentiableAt_invSqrtA0_space (S : LinearSystem n N)
   have hg : DifferentiableAt ℝ (fun y : EuclideanSpace ℝ (Fin n) ↦ (t, y)) x := by fun_prop
   exact ((S.contDiff_invSqrtA0_apply hpos hA0 a b).differentiable hk (t, x)).comp x hg
 
-/-- **Classical solutions of the normalized system.** Let `A⁰` be positive definite everywhere
-and of class `C¹`. Then `v = (A⁰)^{1/2} u` is a classical solution of `S.normalize` with source
-`P F` on `[0, T]`, where `P = (A⁰)^{-1/2}`, if and only if `u` is a classical solution of `S` with
-source `F`. -/
+/-- *Classical solutions of the normalized system.* Let $`A^0` be positive definite everywhere and
+of class $`C^1`. Then $`v = (A^0)^{1/2} u` is a classical solution of {lean}`S.normalize` with
+source $`P F` on $`[0, T]`, where $`P = (A^0)^{-1/2}`, if and only if {lean}`u` is a classical
+solution of {lean}`S` with source {lean}`F`. -/
 theorem LinearSystem.isClassicalSolution_normalize_iff (S : LinearSystem n N)
     (hpos : ∀ t x, (S.A0 t x).PosDef)
     (hA0 : ContDiff ℝ 1 fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (S.A0 p.1 p.2))

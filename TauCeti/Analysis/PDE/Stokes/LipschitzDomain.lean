@@ -10,54 +10,70 @@ public import TauCeti.Analysis.PDE.Stokes.CoordinateFree
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.InnerProductSpace.Positive
 import TauCeti.Topology.Algebra.Module.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary work and Lorentz reciprocity on bounded Lipschitz domains
 
-Let `Ω` be a bounded Lipschitz domain in a finite-dimensional real inner product space `F` of
-dimension at least two, with outer normal `ν = TauCeti.outerNormal volume ⊤ Ω` and surface measure
-`Hⁿ⁻¹ = μHE[finrank ℝ F - 1]` on its frontier. For a velocity `u`, a pressure `p` and a constant
-viscosity `μ`, let `σ(u,p) = -p I + μ (Du + Du†)` be the coordinate-free Newtonian stress
-`TauCeti.Stokes.stressOperator`, and write `e(u) = (Du + Du†) / 2` for the strain, spelled
-`selfAdjointPart ℝ (fderiv ℝ u x)`. The *boundary work* of the stress of `(u,p)` against a
-comparison velocity `v` is
+Let $`\Omega` be a bounded Lipschitz domain in a finite-dimensional real inner product space $`F` of
+dimension at least two, with outer normal
+$`\nu = \operatorname{outerNormal}(\operatorname{volume}, \top, \Omega)` and surface measure
+$`H^{n-1} = \mu H^E[\operatorname{finrank}(\mathbb{R}, F) - 1]` on its frontier. For a velocity
+$`u`, a pressure $`p` and a constant viscosity $`\mu`, let
+$`\sigma(u,p) = -p I + \mu (Du + Du^\dagger)` be the coordinate-free Newtonian stress
+{name}`TauCeti.Stokes.stressOperator`, and write $`e(u) = (Du + Du^\dagger) / 2` for the strain,
+spelled $`\operatorname{selfAdjointPart}(\mathbb{R}, \operatorname{fderiv}(\mathbb{R}, u, x))`. The
+_boundary work_ of the stress of $`(u,p)` against a comparison velocity $`v` is
 
-`B_Ω(v;u,p) = ∫_{∂Ω} v · σ(u,p) ν dHⁿ⁻¹` (`TauCeti.Stokes.boundaryWork`).
+$`B_\Omega(v;u,p) = \int_{\partial\Omega} v \cdot \sigma(u,p) \nu \, dH^{n-1}`
+({forward}`TauCeti.Stokes.boundaryWork`).
 
-This file integrates the pointwise identity `div (σ(u,p) v) = (Div σ(u,p)) · v + 2μ e(u) : e(v) -
-p div v` (`TauCeti.Stokes.trace_fderiv_stressOperator_apply`) over `Ω` by the divergence theorem
-`Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal_of_isBounded`.
-The velocities are `C²`, the pressures `C¹` and the comparison velocity `C¹` at every point of
-`closure Ω`; the steady Stokes equations `Div σ(u,p) + f = 0` and `div u = 0` are assumed only in
-`Ω`, where `Div σ = TauCeti.traceL (fderiv ℝ σ x)` is the divergence of the operator field `σ`.
-The body force `f` needs no regularity of its own: on `Ω` it is `-Div σ(u,p)`.
+This file integrates the pointwise identity
+$`\operatorname{div}(\sigma(u,p) v) = (\operatorname{Div} \sigma(u,p)) \cdot v + 2\mu\, e(u) : e(v) - p \operatorname{div} v`
+({name}`TauCeti.Stokes.trace_fderiv_stressOperator_apply`) over $`\Omega` by the divergence theorem
+{name}`Set.IsLipschitzDomain.setIntegral_trace_fderiv_eq_setIntegral_inner_outerNormal_of_isBounded`.
+The velocities are $`C^2`, the pressures $`C^1` and the comparison velocity $`C^1` at every point of
+$`\operatorname{closure}(\Omega)`; the steady Stokes equations
+$`\operatorname{Div} \sigma(u,p) + f = 0` and $`\operatorname{div}(u) = 0` are assumed only in
+$`\Omega`, where
+$`\operatorname{Div} \sigma = \operatorname{traceL}(\operatorname{fderiv}(\mathbb{R}, \sigma, x))`
+is the divergence of the operator field $`\sigma`. The body force $`f` needs no regularity of its
+own: on $`\Omega` it is $`-\operatorname{Div} \sigma(u,p)`.
 
 ## Main results
 
-* `TauCeti.Stokes.boundaryWork_add_right`, `TauCeti.Stokes.boundaryWork_add_left` and their
-  `zero` and `smul` companions: `B_Ω(v;u,p)` is linear in `v` and in the pair `(u,p)`.
-* `TauCeti.Stokes.boundaryWork_add_setIntegral_inner`: the **general work identity**
-  `B_Ω(v;u,p) + ∫_Ω v · f = ∫_Ω (2μ e(u) : e(v) - p div v)`, for a solution `(u,p)` of the
-  momentum equation with body force `f` and any `C¹` comparison velocity `v`. Neither field need
-  be incompressible, and `v` need not solve any equation.
-* `TauCeti.Stokes.boundaryWork_reciprocity`: **Lorentz reciprocity**
-  `B_Ω(v;u,p) + ∫_Ω v · f = B_Ω(u;v,q) + ∫_Ω u · g` for two incompressible solutions `(u,p,f)`
-  and `(v,q,g)` with the same viscosity, and its force-free form
-  `TauCeti.Stokes.boundaryWork_reciprocity_of_force_eq_zero`.
-* `TauCeti.Stokes.boundaryWork_dissipation`: the **work–dissipation identity**
-  `B_Ω(u;u,p) + ∫_Ω u · f = 2μ ∫_Ω e(u) : e(u)` for an incompressible solution, which is
-  nonnegative when `μ ≥ 0` (`TauCeti.Stokes.boundaryWork_dissipation_nonneg`).
+* {forward}`TauCeti.Stokes.boundaryWork_add_right`, {forward}`TauCeti.Stokes.boundaryWork_add_left`
+  and their companions {forward}`TauCeti.Stokes.boundaryWork_zero_right`,
+  {forward}`TauCeti.Stokes.boundaryWork_smul_right`,
+  {forward}`TauCeti.Stokes.boundaryWork_zero_left` and
+  {forward}`TauCeti.Stokes.boundaryWork_smul_left`:
+  $`B_\Omega(v;u,p)` is linear in $`v` and in the pair $`(u,p)`.
+* {forward}`TauCeti.Stokes.boundaryWork_add_setIntegral_inner`: the *general work identity*
+  $`B_\Omega(v;u,p) + \int_\Omega v \cdot f = \int_\Omega (2\mu\, e(u) : e(v) - p \operatorname{div} v)`,
+  for a solution $`(u,p)` of the momentum equation with body force $`f` and any $`C^1` comparison
+  velocity $`v`. Neither field need be incompressible, and $`v` need not solve any equation.
+* {forward}`TauCeti.Stokes.boundaryWork_reciprocity`: *Lorentz reciprocity*
+  $`B_\Omega(v;u,p) + \int_\Omega v \cdot f = B_\Omega(u;v,q) + \int_\Omega u \cdot g` for two
+  incompressible solutions $`(u,p,f)` and $`(v,q,g)` with the same viscosity, and its force-free
+  form {forward}`TauCeti.Stokes.boundaryWork_reciprocity_of_force_eq_zero`.
+* {forward}`TauCeti.Stokes.boundaryWork_dissipation`: the *work–dissipation identity*
+  $`B_\Omega(u;u,p) + \int_\Omega u \cdot f = 2\mu \int_\Omega e(u) : e(u)` for an incompressible
+  solution, which is nonnegative when $`\mu \ge 0`
+  ({forward}`TauCeti.Stokes.boundaryWork_dissipation_nonneg`).
 
 All identities hold for every real viscosity, and the domain need not be connected. The bounded
-Lipschitz domains `Ω ⊆ WithLp 2 (ℝ × E)` of `Set.IsLipschitzDomainWith` are included through
-`Set.IsLipschitzDomainWith.isLipschitzDomain`.
+Lipschitz domains $`\Omega \subseteq \operatorname{WithLp}(2, \mathbb{R} \times E)` of
+{name}`Set.IsLipschitzDomainWith` are included through
+{name}`Set.IsLipschitzDomainWith.isLipschitzDomain`.
 
 ## References
 
-* Sangtae Kim and Seppo J. Karrila, *Microhydrodynamics: Principles and Selected Applications*,
+* Sangtae Kim and Seppo J. Karrila, _Microhydrodynamics: Principles and Selected Applications_,
   Butterworth–Heinemann, 1991, §2.2 (energy dissipation) and §2.3 (the Lorentz reciprocal
   theorem).
-* John Happel and Howard Brenner, *Low Reynolds Number Hydrodynamics*, 1983 edition, §3-5.
+* John Happel and Howard Brenner, _Low Reynolds Number Hydrodynamics_, 1983 edition, §3-5.
 -/
 
 public section
@@ -76,10 +92,13 @@ section Domain
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] [MeasurableSpace F] [BorelSpace F] {Ω : Set F}
 
-/-- The **boundary work** `B_Ω(v;u,p) = ∫_{∂Ω} v · σ(u,p) ν dHⁿ⁻¹` of the stress of a velocity `u`
-and a pressure `p`, with viscosity `μ`, against a comparison velocity `v` on the frontier of `Ω`.
-Here `ν = TauCeti.outerNormal volume ⊤ Ω` is the outer normal of `Ω`, `σ(u,p) ν` is the traction,
-and `Hⁿ⁻¹ = μHE[finrank ℝ F - 1]` is the surface measure. -/
+/-- The *boundary work*
+$`B_\Omega(v;u,p) = \int_{\partial\Omega} v \cdot \sigma(u,p) \nu \, dH^{n-1}` of the stress of a
+velocity {lean}`u` and a pressure {lean}`p`, with viscosity {lean}`μ`, against a comparison velocity
+{lean}`v` on the frontier of {lean}`Ω`. Here $`\nu`, given by {name}`TauCeti.outerNormal` applied to
+$`\operatorname{volume}`, $`\top` and $`\Omega` is the outer normal of {lean}`Ω`, $`\sigma(u,p) \nu`
+is the traction, and $`H^{n-1} = \mu H^E[\operatorname{finrank}(\mathbb{R}, F) - 1]` is the surface
+measure. -/
 noncomputable def boundaryWork (Ω : Set F) (μ : ℝ) (u : F → F) (p : F → ℝ) (v : F → F) : ℝ :=
   ∫ x in frontier Ω, ⟪v x, stressOperator μ u p x (outerNormal volume ⊤ Ω x)⟫_ℝ
     ∂μHE[finrank ℝ F - 1]
@@ -91,9 +110,10 @@ theorem boundaryWork_def (Ω : Set F) (μ : ℝ) (u : F → F) (p : F → ℝ) (
 
 /-! #### Linearity of the boundary work
 
-The boundary work is linear in the comparison velocity `v` and in the velocity–pressure pair
-`(u,p)`. Additivity needs the two integrands to be integrable on the frontier, and additivity in
-`(u,p)` also needs the velocities to be differentiable there, so that `D(u₁ + u₂) = Du₁ + Du₂`. -/
+The boundary work is linear in the comparison velocity $`v` and in the velocity–pressure pair
+$`(u,p)`. Additivity needs the two integrands to be integrable on the frontier, and additivity in
+$`(u,p)` also needs the velocities to be differentiable there, so that
+$`D(u_1 + u_2) = Du_1 + Du_2`. -/
 
 @[simp]
 theorem boundaryWork_zero_right (Ω : Set F) (μ : ℝ) (u : F → F) (p : F → ℝ) :
@@ -139,14 +159,15 @@ theorem boundaryWork_add_left (μ : ℝ) {u₁ u₂ v : F → F} {p₁ p₂ : F 
     rw [stressOperator_add μ p₁ p₂ (hu₁ x hx) (hu₂ x hx), add_apply, inner_add_right]]
   exact integral_add h₁ h₂
 
-/-- **General work identity on a bounded Lipschitz domain.** Let `Ω` be a bounded Lipschitz domain
-in a space of dimension at least two. If the velocity `u` is `C²` and the pressure `p` is `C¹` at
-every point of `closure Ω`, and the momentum equation `Div σ(u,p) + f = 0` holds in `Ω`, then for
-every comparison velocity `v` that is `C¹` at every point of `closure Ω`,
+/-- *General work identity on a bounded Lipschitz domain.* Let {lean}`Ω` be a bounded Lipschitz
+domain in a space of dimension at least two. If the velocity {lean}`u` is $`C^2` and the pressure
+{lean}`p` is $`C^1` at every point of {lean}`closure Ω`, and the momentum equation
+$`\operatorname{Div} \sigma(u,p) + f = 0` holds in {lean}`Ω`, then for every comparison velocity
+{lean}`v` that is $`C^1` at every point of {lean}`closure Ω`,
 
-`B_Ω(v;u,p) + ∫_Ω v · f = ∫_Ω (2μ e(u) : e(v) - p div v)`.
+$`B_\Omega(v;u,p) + \int_\Omega v \cdot f = \int_\Omega (2\mu\, e(u) : e(v) - p \operatorname{div} v)`.
 
-Neither field need be incompressible, and `v` need not satisfy any equation. -/
+Neither field need be incompressible, and {lean}`v` need not satisfy any equation. -/
 theorem boundaryWork_add_setIntegral_inner (hn : 2 ≤ finrank ℝ F) (hΩ : Ω.IsLipschitzDomain E)
     (hb : Bornology.IsBounded Ω) (μ : ℝ) {u v f : F → F} {p : F → ℝ}
     (hu : ∀ x ∈ closure Ω, ContDiffAt ℝ 2 u x) (hp : ∀ x ∈ closure Ω, ContDiffAt ℝ 1 p x)
@@ -199,9 +220,10 @@ theorem boundaryWork_add_setIntegral_inner (hn : 2 ≤ finrank ℝ F) (hΩ : Ω.
   rw [integral_add hI₁ hI₂]
   ring
 
-/-- The general work identity with zero body force: for a solution `(u,p)` of `Div σ(u,p) = 0`
-in `Ω` and any comparison velocity `v` that is `C¹` near `closure Ω`,
-`B_Ω(v;u,p) = ∫_Ω (2μ e(u) : e(v) - p div v)`. -/
+/-- The general work identity with zero body force: for a solution $`(u,p)` of
+$`\operatorname{Div} \sigma(u,p) = 0` in {lean}`Ω` and any comparison velocity {lean}`v` that is
+$`C^1` near {lean}`closure Ω`,
+$`B_\Omega(v;u,p) = \int_\Omega (2\mu\, e(u) : e(v) - p \operatorname{div} v)`. -/
 theorem boundaryWork_eq_setIntegral_of_traceL_fderiv_stressOperator_eq_zero
     (hn : 2 ≤ finrank ℝ F) (hΩ : Ω.IsLipschitzDomain E) (hb : Bornology.IsBounded Ω) (μ : ℝ)
     {u v : F → F} {p : F → ℝ}
@@ -215,12 +237,12 @@ theorem boundaryWork_eq_setIntegral_of_traceL_fderiv_stressOperator_eq_zero
   simpa using boundaryWork_add_setIntegral_inner hn hΩ hb μ hu hp hv (f := 0)
     fun x hx ↦ by simpa using hm x hx
 
-/-- **Lorentz reciprocity on a bounded Lipschitz domain.** For two incompressible solutions
-`(u,p,f)` and `(v,q,g)` of the steady Stokes equations in `Ω` with the same real viscosity, with
-`C²` velocities and `C¹` pressures near `closure Ω`, the total traction and body-force work is
+/-- *Lorentz reciprocity on a bounded Lipschitz domain.* For two incompressible solutions $`(u,p,f)`
+and $`(v,q,g)` of the steady Stokes equations in {lean}`Ω` with the same real viscosity, with $`C^2`
+velocities and $`C^1` pressures near {lean}`closure Ω`, the total traction and body-force work is
 symmetric:
 
-`B_Ω(v;u,p) + ∫_Ω v · f = B_Ω(u;v,q) + ∫_Ω u · g`. -/
+$`B_\Omega(v;u,p) + \int_\Omega v \cdot f = B_\Omega(u;v,q) + \int_\Omega u \cdot g`. -/
 theorem boundaryWork_reciprocity (hn : 2 ≤ finrank ℝ F) (hΩ : Ω.IsLipschitzDomain E)
     (hb : Bornology.IsBounded Ω) (μ : ℝ) {u v f g : F → F} {p q : F → ℝ}
     (hu : ∀ x ∈ closure Ω, ContDiffAt ℝ 2 u x) (hp : ∀ x ∈ closure Ω, ContDiffAt ℝ 1 p x)
@@ -239,8 +261,8 @@ theorem boundaryWork_reciprocity (hn : 2 ≤ finrank ℝ F) (hΩ : Ω.IsLipschit
   rw [hdu x hx, hdv x hx, mul_zero, mul_zero, sub_zero, sub_zero, toLinearMap_comp,
     LinearMap.trace_comp_comm', ← toLinearMap_comp]
 
-/-- **Lorentz reciprocity without body forces.** For two incompressible force-free solutions with
-the same real viscosity, `B_Ω(v;u,p) = B_Ω(u;v,q)`. -/
+/-- *Lorentz reciprocity without body forces.* For two incompressible force-free solutions with
+the same real viscosity, $`B_\Omega(v;u,p) = B_\Omega(u;v,q)`. -/
 theorem boundaryWork_reciprocity_of_force_eq_zero (hn : 2 ≤ finrank ℝ F)
     (hΩ : Ω.IsLipschitzDomain E) (hb : Bornology.IsBounded Ω) (μ : ℝ) {u v : F → F}
     {p q : F → ℝ}
@@ -254,13 +276,13 @@ theorem boundaryWork_reciprocity_of_force_eq_zero (hn : 2 ≤ finrank ℝ F)
   simpa using boundaryWork_reciprocity hn hΩ hb μ hu hp hv hq (f := 0) (g := 0)
     (fun x hx ↦ by simpa using hum x hx) (fun x hx ↦ by simpa using hvm x hx) hdu hdv
 
-/-- **Work–dissipation identity on a bounded Lipschitz domain.** For an incompressible solution
-`(u,p,f)` of the steady Stokes equations in `Ω`, with `u` `C²` and `p` `C¹` near `closure Ω`, the
-boundary work plus the body-force work is the dissipation
+/-- *Work–dissipation identity on a bounded Lipschitz domain.* For an incompressible solution
+$`(u,p,f)` of the steady Stokes equations in {lean}`Ω`, with {lean}`u` $`C^2` and {lean}`p` $`C^1`
+near {lean}`closure Ω`, the boundary work plus the body-force work is the dissipation
 
-`B_Ω(u;u,p) + ∫_Ω u · f = 2μ ∫_Ω e(u) : e(u)`,
+$`B_\Omega(u;u,p) + \int_\Omega u \cdot f = 2\mu \int_\Omega e(u) : e(u)`,
 
-for every real viscosity `μ`. -/
+for every real viscosity {lean}`μ`. -/
 theorem boundaryWork_dissipation (hn : 2 ≤ finrank ℝ F) (hΩ : Ω.IsLipschitzDomain E)
     (hb : Bornology.IsBounded Ω) (μ : ℝ) {u f : F → F} {p : F → ℝ}
     (hu : ∀ x ∈ closure Ω, ContDiffAt ℝ 2 u x) (hp : ∀ x ∈ closure Ω, ContDiffAt ℝ 1 p x)

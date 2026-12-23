@@ -21,145 +21,159 @@ import TauCeti.Analysis.SpecialFunctions.Log.NormSq
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Topology.Compactness.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plane vortices with split divisors
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has connection
-`a = i (b₁ ds + b₂ dt)` and section `α = 2 (p + i q)` (`TauCeti.Vortex.sectionValue`). This file
-compares a plane vortex whose zero divisor splits as `D₁ + D₂` with the vortices of the two
-clusters `D₁` and `D₂`.
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has
+connection $`a = i (b_1 \, ds + b_2 \, dt)` and section $`\alpha = 2 (p + i q)`
+({name}`TauCeti.Vortex.sectionValue`). This file compares a plane vortex whose zero divisor splits
+as $`D_1 + D_2` with the vortices of the two clusters $`D_1` and $`D_2`.
 
-For vortices `x`, `y₁`, `y₂` with divisors `D₁ + D₂`, `D₁`, `D₂`, the factorization theorem
-`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add` in
-`TauCeti.Analysis.PDE.Vortex.Product` gives `α_x = h α_{y₁} α_{y₂}` with `h` nowhere vanishing
-and of class `C^k` when the connections are `C^k`, `1 ≤ k`, and the sections are differentiable.
-For the `C²` fields in the comparison below, taking `k = 2` gives a `C²` factor.
+For vortices $`x`, $`y_1`, $`y_2` with divisors $`D_1 + D_2`, $`D_1`, $`D_2`, the factorization
+theorem {name}`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add` in
+{module}`TauCeti.Analysis.PDE.Vortex.Product` gives $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` with
+$`h` nowhere vanishing and of class $`C^k` when the connections are $`C^k`, $`1 \le k`, and the
+sections are differentiable. For the $`C^2` fields in the comparison below, taking $`k = 2` gives a
+$`C^2` factor.
 
-**The pointwise comparison.** Write `s = |α|²`. Off the zeros, the scalar equations
-`Δ log s = (s - 1) / 4` of the three vortices give, for `w = log |h|²`,
+*The pointwise comparison.* Write $`s = |\alpha|^2`. Off the zeros, the scalar equations
+$`\Delta \log s = (s - 1) / 4` of the three vortices give, for $`w = \log |h|^2`,
 
-`4 Δ w = s_x - s₁ - s₂ + 1 = |h|² s₁ s₂ - s₁ - s₂ + 1`,
+$`4 \Delta w = s_x - s_1 - s_2 + 1 = |h|^2 s_1 s_2 - s_1 - s_2 + 1`,
 
 and by continuity this holds everywhere
-(`TauCeti.Vortex.laplacian_log_norm_sq_eq_of_sectionValue_eq_mul`). Where `w > 0`, that is
-`|h| > 1`, the right side is at least `s₁ s₂ - s₁ - s₂ + 1 = (1 - s₁) (1 - s₂) ≥ 0`, because
-`s₁, s₂ ≤ 1`. Since `w → 0` at infinity, the weak maximum principle gives `w ≤ 0`, that is
+({forward}`TauCeti.Vortex.laplacian_log_norm_sq_eq_of_sectionValue_eq_mul`). Where $`w > 0`, that is
+$`|h| > 1`, the right side is at least $`s_1 s_2 - s_1 - s_2 + 1 = (1 - s_1) (1 - s_2) \ge 0`,
+because $`s_1, s_2 \le 1`. Since $`w \to 0` at infinity, the weak maximum principle gives
+$`w \le 0`, that is
 
-`|α_x| ≤ |α_{y₁}| |α_{y₂}|`
+$`|\alpha_x| \le |\alpha_{y_1}| |\alpha_{y_2}|`
 
-(`TauCeti.Vortex.norm_sectionValue_le_mul_of_add`). In particular adding zeros decreases the
-modulus of a vortex: a vortex with divisor `D₁ + D₂` satisfies `|α_x| ≤ |α_{y₁}|` for every
-vortex `y₁` with divisor `D₁` (`TauCeti.Vortex.norm_sectionValue_le_of_add`).
+({forward}`TauCeti.Vortex.norm_sectionValue_le_mul_of_add`). In particular adding zeros decreases
+the modulus of a vortex: a vortex with divisor $`D_1 + D_2` satisfies
+$`|\alpha_x| \le |\alpha_{y_1}|` for every vortex $`y_1` with divisor $`D_1`
+({forward}`TauCeti.Vortex.norm_sectionValue_le_of_add`).
 
-**The overlap identity.** The flux identity `∫ (1 - s) = 16 π deg D`
-(`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_card`) is additive in the divisor, so
-`∫ (s₁ s₂ - s_x) = ∫ (1 - s₁) (1 - s₂)`. With the pointwise comparison this is an identity for
-the `L¹` distance between `s_x` and the product `s₁ s₂`:
+*The overlap identity.* The flux identity $`\int (1 - s) = 16 \pi \deg D`
+({name}`TauCeti.Vortex.integral_one_sub_normSq_eq_mul_card`) is additive in the divisor, so
+$`\int (s_1 s_2 - s_x) = \int (1 - s_1) (1 - s_2)`. With the pointwise comparison this is an
+identity for the $`L^1` distance between $`s_x` and the product $`s_1 s_2`:
 
-`∫ |s_x - s₁ s₂| = ∫ (1 - s₁) (1 - s₂)`
+$`\int |s_x - s_1 s_2| = \int (1 - s_1) (1 - s_2)`
 
-(`TauCeti.Vortex.integral_abs_sq_norm_sectionValue_sub_mul_eq`). The right side is the overlap of
-the two defects `1 - s₁` and `1 - s₂`, each concentrated near its own cluster and decaying
-exponentially away from it (`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`). When the
-clusters are far apart the overlap is small, and `|α_x|²` is close in `L¹` to the product
-`|α_{y₁}|² |α_{y₂}|²`: if the second cluster is translated by `-a`, the `L¹` distance tends to
-zero as `a → ∞`
-(`TauCeti.Vortex.tendsto_integral_abs_sq_norm_sectionValue_sub_mul`).
+({forward}`TauCeti.Vortex.integral_abs_sq_norm_sectionValue_sub_mul_eq`). The right side is the
+overlap of the two defects $`1 - s_1` and $`1 - s_2`, each concentrated near its own cluster and
+decaying exponentially away from it ({name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp`). When
+the clusters are far apart the overlap is small, and $`|\alpha_x|^2` is close in $`L^1` to the
+product $`|\alpha_{y_1}|^2 |\alpha_{y_2}|^2`: if the second cluster is translated by $`-a`, the
+$`L^1` distance tends to zero as $`a \to \infty`
+({forward}`TauCeti.Vortex.tendsto_integral_abs_sq_norm_sectionValue_sub_mul`).
 
-**Uniform separation estimates.** The overlap is in fact exponentially small in the separation,
-uniformly over all divisors of given degrees. A smooth framed vortex of degree `m` satisfies
-`1 - |α(z)|² ≤ K exp (-c ρ)` wherever every zero is at distance at least `ρ` from `z`, with `K`
-depending only on `m` and the rate `0 ≤ c < 1 / 2`
-(`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`). By the triangle
-inequality the two defects then overlap by `exp (-(c δ))` times radial exponentials about the
-zeros of `D₁`, whenever every zero of `D₁` is at distance at least `δ` from every zero of `D₂`
-(`TauCeti.integral_mul_le_mul_exp_of_forall_le_norm_sub`). Hence, for every rate `0 ≤ c < 1 / 2`,
+*Uniform separation estimates.* The overlap is in fact exponentially small in the separation,
+uniformly over all divisors of given degrees. A smooth framed vortex of degree $`m` satisfies
+$`1 - |\alpha(z)|^2 \le K \exp (-c \rho)` wherever every zero is at distance at least $`\rho` from
+$`z`, with $`K` depending only on $`m` and the rate $`0 \le c < 1 / 2`
+({name}`TauCeti.Vortex.exists_one_sub_normSq_le_mul_exp_of_forall_le_norm_sub`). By the triangle
+inequality the two defects then overlap by $`\exp (-(c \delta))` times radial exponentials about the
+zeros of $`D_1`, whenever every zero of $`D_1` is at distance at least $`\delta` from every zero of
+$`D_2` ({name}`TauCeti.integral_mul_le_mul_exp_of_forall_le_norm_sub`). Hence, for every rate
+$`0 \le c < 1 / 2`,
 
-`∫ (1 - s₁) (1 - s₂) ≤ K exp (-(c δ))`,  `∫ |s_x - s₁ s₂| ≤ K exp (-(c δ))`,
+$`\int (1 - s_1) (1 - s_2) \le K \exp (-(c \delta))`,
+$`\int |s_x - s_1 s_2| \le K \exp (-(c \delta))`,
 
-with `K` depending only on the degrees of `D₁` and `D₂` and on `c`, not on the vortices or on
+with $`K` depending only on the degrees of $`D_1` and $`D_2` and on $`c`, not on the vortices or on
 the positions of the clusters
-(`TauCeti.Vortex.exists_integral_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp`,
-`TauCeti.Vortex.exists_integral_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`). These estimates
-apply in the noncompact regime where the clusters move apart, possibly while each cluster also
-moves or changes shape, which no compact window of divisors covers.
+({forward}`TauCeti.Vortex.exists_integral_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp`,
+{forward}`TauCeti.Vortex.exists_integral_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`). These
+estimates apply in the noncompact regime where the clusters move apart, possibly while each cluster
+also moves or changes shape, which no compact window of divisors covers.
 
-**The energy of the ratio.** The factor `h` in `α_x = h α_{y₁} α_{y₂}` measures how far `x` is from
-the product of its clusters, and `g = |h|²` satisfies `0 < g ≤ 1`. Since
-`Δ g = g Δ log g + ‖∇g‖² / g` and `4 Δ log g = (1 - s₁) (1 - s₂) - (1 - g) s₁ s₂`, integrating
-`Δ g` and `Δ log g`, both of integral zero (`TauCeti.integral_laplacian_eq_zero_of_integrable`),
+*The energy of the ratio.* The factor $`h` in $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` measures how
+far $`x` is from the product of its clusters, and $`g = |h|^2` satisfies $`0 < g \le 1`. Since
+$`\Delta g = g \Delta \log g + \|\nabla g\|^2 / g` and
+$`4 \Delta \log g = (1 - s_1) (1 - s_2) - (1 - g) s_1 s_2`, integrating $`\Delta g` and
+$`\Delta \log g`, both of integral zero ({name}`TauCeti.integral_laplacian_eq_zero_of_integrable`),
 gives the energy identity
 
-`4 ∫ ‖∇g‖² / g + ∫ (1 - g)² s₁ s₂ = ∫ (1 - g) (1 - s₁) (1 - s₂)`
+$`4 \int \|\nabla g\|^2 / g + \int (1 - g)^2 s_1 s_2 = \int (1 - g) (1 - s_1) (1 - s_2)`
 
-(`TauCeti.Vortex.four_mul_integral_norm_gradient_sq_div_add_integral_eq`),
-with an integrable energy density `‖∇g‖² / g = 4 ‖∇ |h|‖²`
-(`TauCeti.Vortex.integrable_norm_gradient_sq_div_of_sectionValue_eq_mul`). No bound on `h`
-beyond `|h| ≤ 1` and no decay of derivatives at infinity enter. The right side is at most the
-overlap, so for clusters at distance at least `δ` both terms on the left are at most
-`K exp (-(c δ))`, uniformly over all divisors of given degrees
-(`TauCeti.Vortex.exists_four_mul_integral_norm_gradient_sq_div_add_integral_le_mul_exp`).
+({forward}`TauCeti.Vortex.four_mul_integral_norm_gradient_sq_div_add_integral_eq`),
+with an integrable energy density $`\|\nabla g\|^2 / g = 4 \|\nabla |h|\|^2`
+({forward}`TauCeti.Vortex.integrable_norm_gradient_sq_div_of_sectionValue_eq_mul`). No bound on $`h`
+beyond $`|h| \le 1` and no decay of derivatives at infinity enter. The right side is at most the
+overlap, so for clusters at distance at least $`\delta` both terms on the left are at most
+$`K \exp (-(c \delta))`, uniformly over all divisors of given degrees
+({forward}`TauCeti.Vortex.exists_four_mul_integral_norm_gradient_sq_div_add_integral_le_mul_exp`).
 
-**Uniform pointwise comparison.** The overlap bound and the `L¹` comparison above also hold
-pointwise, near the zeros included. Write `α_x = h α_{y₁} α_{y₂}` with `|h| ≤ 1`, so that
-`u = -log |h|² ≥ 0` satisfies
-`4 Δ u = (1 - |h|²) s₁ s₂ - (1 - s₁) (1 - s₂)`. The overlap `(1 - s₁) (1 - s₂)` is at most
-`K exp (-(c δ))` at every point, by the triangle inequality between the two clusters
-(`TauCeti.Vortex.exists_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp`), so `Δ u` is bounded
-below by `-K exp (-(c δ)) / 4`, and the mean-value inequality for such functions bounds `u` at
-every point by its average over a ball of fixed radius, up to `O(exp (-(c δ)))`. Off fixed discs
-about the zeros, `s₁ s₂ ≥ 9 / 16` and `u` is controlled by `|s_x - s₁ s₂| = (1 - e^(-u)) s₁ s₂`,
-whose integral is the `L¹` distance above; the discs fill at most half of the ball, where `u` is
-at most its supremum `M`. This gives `M ≤ M / 2 + O((1 + M) exp (-(c δ)))`, hence
-`M = O(exp (-(c δ)))`. So, uniformly over all divisors of given degrees,
+*Uniform pointwise comparison.* The overlap bound and the $`L^1` comparison above also hold
+pointwise, near the zeros included. Write $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` with
+$`|h| \le 1`, so that $`u = -\log |h|^2 \ge 0` satisfies
+$`4 \Delta u = (1 - |h|^2) s_1 s_2 - (1 - s_1) (1 - s_2)`. The overlap $`(1 - s_1) (1 - s_2)` is at
+most $`K \exp (-(c \delta))` at every point, by the triangle inequality between the two clusters
+({forward}`TauCeti.Vortex.exists_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp`), so
+$`\Delta u` is bounded below by $`-K \exp (-(c \delta)) / 4`, and the mean-value inequality for such
+functions bounds $`u` at every point by its average over a ball of fixed radius, up to
+$`O(\exp (-(c \delta)))`. Off fixed discs about the zeros, $`s_1 s_2 \ge 9 / 16` and $`u` is
+controlled by $`|s_x - s_1 s_2| = (1 - e^{-u}) s_1 s_2`, whose integral is the $`L^1` distance
+above; the discs fill at most half of the ball, where $`u` is at most its supremum $`M`. This gives
+$`M \le M / 2 + O((1 + M) \exp (-(c \delta)))`, hence $`M = O(\exp (-(c \delta)))`. So, uniformly
+over all divisors of given degrees,
 
-`(1 - K exp (-(c δ))) s₁ s₂ ≤ s_x ≤ s₁ s₂`,  `|s_x - s₁ s₂| ≤ K exp (-(c δ))`
+$`(1 - K \exp (-(c \delta))) s_1 s_2 \le s_x \le s_1 s_2`,
+$`|s_x - s_1 s_2| \le K \exp (-(c \delta))`
 
-(`TauCeti.Vortex.exists_one_sub_mul_exp_mul_le_sq_norm_sectionValue`,
-`TauCeti.Vortex.exists_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`). The first bound is relative:
-near the zeros, where both sides vanish, `|α_x|²` is still `|α_{y₁}|² |α_{y₂}|²` up to a factor
-exponentially close to one.
+({forward}`TauCeti.Vortex.exists_one_sub_mul_exp_mul_le_sq_norm_sectionValue`,
+{forward}`TauCeti.Vortex.exists_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`). The first bound is
+relative: near the zeros, where both sides vanish, $`|\alpha_x|^2` is still
+$`|\alpha_{y_1}|^2 |\alpha_{y_2}|^2` up to a factor exponentially close to one.
 
 ## Main results
 
-* `TauCeti.Vortex.norm_sectionValue_le_mul_of_add`: `|α_x| ≤ |α_{y₁}| |α_{y₂}|` for vortices with
-  divisors `D₁ + D₂`, `D₁` and `D₂`.
-* `TauCeti.Vortex.norm_sectionValue_le_of_add`: `|α_x| ≤ |α_{y₁}|` for vortices with divisors
-  `D₁ + D₂` and `D₁`.
-* `TauCeti.Vortex.integrable_one_sub_sq_norm_sectionValue_mul_one_sub`: the overlap
-  `(1 - s₁) (1 - s₂)` is integrable when `1 - s₁` is integrable and `y₂` has continuous section
-  with `s₂ → 1` at infinity.
-* `TauCeti.Vortex.integrable_sq_norm_sectionValue_sub_mul`: the comparison error `s_x - s₁ s₂` of
-  three vortices is integrable.
-* `TauCeti.Vortex.integral_abs_sq_norm_sectionValue_sub_mul_eq`:
-  `∫ |s_x - s₁ s₂| = ∫ (1 - s₁) (1 - s₂)`.
-* `TauCeti.Vortex.tendsto_integral_abs_sq_norm_sectionValue_sub_mul`: the `L¹` distance between
-  `|α_x|²` and `|α_{y₁}|² |α_{y₂}|²` tends to zero as the two clusters separate.
-* `TauCeti.Vortex.exists_integral_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp`,
-  `TauCeti.Vortex.exists_integral_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`: the overlap and the
-  `L¹` distance are at most `K exp (-(c δ))` for clusters at distance at least `δ`, uniformly over
-  all divisors of given degrees.
-* `TauCeti.Vortex.integrable_norm_gradient_sq_div_of_sectionValue_eq_mul`,
-  `TauCeti.Vortex.four_mul_integral_norm_gradient_sq_div_add_integral_eq`:
-  for `α_x = h α_{y₁} α_{y₂}` and `g = |h|²`, the energy density `‖∇g‖² / g` is integrable and
-  `4 ∫ ‖∇g‖² / g + ∫ (1 - g)² s₁ s₂ = ∫ (1 - g) (1 - s₁) (1 - s₂)`.
-* `TauCeti.Vortex.exists_four_mul_integral_norm_gradient_sq_div_add_integral_le_mul_exp`: that
-  energy is at most `K exp (-(c δ))` for clusters at distance at least `δ`, uniformly over all
-  divisors of given degrees.
-* `TauCeti.Vortex.exists_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp`: the overlap
-  `(1 - s₁) (1 - s₂)` is at most `K exp (-(c δ))` at every point.
-* `TauCeti.Vortex.exists_one_sub_mul_exp_mul_le_sq_norm_sectionValue`: the relative bound
-  `(1 - K exp (-(c δ))) |α_{y₁}|² |α_{y₂}|² ≤ |α_x|²` at every point.
-* `TauCeti.Vortex.exists_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`: the pointwise distance
-  `| |α_x|² - |α_{y₁}|² |α_{y₂}|² |` is at most `K exp (-(c δ))`, uniformly over all divisors of
-  given degrees.
+* {forward}`TauCeti.Vortex.norm_sectionValue_le_mul_of_add`:
+  $`|\alpha_x| \le |\alpha_{y_1}| |\alpha_{y_2}|` for vortices with divisors $`D_1 + D_2`, $`D_1`
+  and $`D_2`.
+* {forward}`TauCeti.Vortex.norm_sectionValue_le_of_add`: $`|\alpha_x| \le |\alpha_{y_1}|` for
+  vortices with divisors $`D_1 + D_2` and $`D_1`.
+* {forward}`TauCeti.Vortex.integrable_one_sub_sq_norm_sectionValue_mul_one_sub`: the overlap
+  $`(1 - s_1) (1 - s_2)` is integrable when $`1 - s_1` is integrable and $`y_2` has continuous
+  section with $`s_2 \to 1` at infinity.
+* {forward}`TauCeti.Vortex.integrable_sq_norm_sectionValue_sub_mul`: the comparison error
+  $`s_x - s_1 s_2` of three vortices is integrable.
+* {forward}`TauCeti.Vortex.integral_abs_sq_norm_sectionValue_sub_mul_eq`:
+  $`\int |s_x - s_1 s_2| = \int (1 - s_1) (1 - s_2)`.
+* {forward}`TauCeti.Vortex.tendsto_integral_abs_sq_norm_sectionValue_sub_mul`: the $`L^1` distance
+  between $`|\alpha_x|^2` and $`|\alpha_{y_1}|^2 |\alpha_{y_2}|^2` tends to zero as the two clusters
+  separate.
+* {forward}`TauCeti.Vortex.exists_integral_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp`,
+  {forward}`TauCeti.Vortex.exists_integral_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`: the overlap
+  and the $`L^1` distance are at most $`K \exp (-(c \delta))` for clusters at distance at least
+  $`\delta`, uniformly over all divisors of given degrees.
+* {forward}`TauCeti.Vortex.integrable_norm_gradient_sq_div_of_sectionValue_eq_mul`,
+  {forward}`TauCeti.Vortex.four_mul_integral_norm_gradient_sq_div_add_integral_eq`: for
+  $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` and $`g = |h|^2`, the energy density
+  $`\|\nabla g\|^2 / g` is integrable and
+  $`4 \int \|\nabla g\|^2 / g + \int (1 - g)^2 s_1 s_2 = \int (1 - g) (1 - s_1) (1 - s_2)`.
+* {forward}`TauCeti.Vortex.exists_four_mul_integral_norm_gradient_sq_div_add_integral_le_mul_exp`:
+  that energy is at most $`K \exp (-(c \delta))` for clusters at distance at least $`\delta`,
+  uniformly over all divisors of given degrees.
+* {forward}`TauCeti.Vortex.exists_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp`: the overlap
+  $`(1 - s_1) (1 - s_2)` is at most $`K \exp (-(c \delta))` at every point.
+* {forward}`TauCeti.Vortex.exists_one_sub_mul_exp_mul_le_sq_norm_sectionValue`: the relative bound
+  $`(1 - K \exp (-(c \delta))) |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \le |\alpha_x|^2` at every point.
+* {forward}`TauCeti.Vortex.exists_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`: the pointwise
+  distance $`\bigl| |\alpha_x|^2 - |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \bigr|` is at most
+  $`K \exp (-(c \delta))`, uniformly over all divisors of given degrees.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -178,22 +192,23 @@ section Comparison
 
 variable {x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- A component of a `C²` field is `C²`. -/
+/-- A component of a $`C^2` field is $`C^2`. -/
 private theorem contDiff_apply {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : ContDiff ℝ 2 u)
     (i : Fin 4) : ContDiff ℝ 2 fun w ↦ u w i :=
   (contDiff_piLp 2).1 hu i
 
-/-- A component of a `C²` field is differentiable. -/
+/-- A component of a $`C^2` field is differentiable. -/
 private theorem differentiable_apply {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : ContDiff ℝ 2 u)
     (i : Fin 4) : Differentiable ℝ fun w ↦ u w i :=
   (contDiff_apply hu i).differentiable two_ne_zero
 
-/-- The squared modulus `|α|²` of a `C²` field is continuous. -/
+/-- The squared modulus $`|\alpha|^2` of a $`C^2` field is continuous. -/
 private theorem continuous_sq_norm_sectionValue {u : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : ContDiff ℝ 2 u) : Continuous fun z ↦ ‖sectionValue u z‖ ^ 2 :=
   (continuous_sectionValue hu.continuous).norm.pow 2
 
-/-- For two `C²` vortices with `|α| → 1` at infinity, `|α_{y₁}|² |α_{y₂}|² ≤ 1`. -/
+/-- For two $`C^2` vortices with $`|\alpha| \to 1` at infinity,
+$`|\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \le 1`. -/
 theorem sq_norm_sectionValue_mul_sq_norm_sectionValue_le_one (hy₁ : ContDiff ℝ 2 y₁)
     (hy₂ : ContDiff ℝ 2 y₂) (hy₁sol : ∀ z, equation y₁ z = 0) (hy₂sol : ∀ z, equation y₂ z = 0)
     (hy₁lim : Tendsto (fun z ↦ 4 * (y₁ z 2 ^ 2 + y₁ z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -203,7 +218,7 @@ theorem sq_norm_sectionValue_mul_sq_norm_sectionValue_le_one (hy₁ : ContDiff �
     (sq_norm_sectionValue_le_one hy₂ hy₂sol hy₂lim z) (by positivity) zero_le_one).trans_eq
       (one_mul 1)
 
-/-- The logarithm of `|α|² = 4 (p² + q²)` is `C²` where the section does not vanish. -/
+/-- The logarithm of $`|\alpha|^2 = 4 (p^2 + q^2)` is $`C^2` where the section does not vanish. -/
 private theorem contDiffAt_log_normSq {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : ContDiff ℝ 2 u)
     {z : ℂ} (hz : sectionValue u z ≠ 0) :
     ContDiffAt ℝ 2 (fun w ↦ Real.log (4 * (u w 2 ^ 2 + u w 3 ^ 2))) z :=
@@ -211,8 +226,8 @@ private theorem contDiffAt_log_normSq {u : ℂ → EuclideanSpace ℝ (Fin 4)} (
     rw [← sq_norm_sectionValue]
     exact pow_ne_zero 2 (norm_ne_zero_iff.2 hz)
 
-/-- The scalar equation of a vortex in terms of `|α|²`: `Δ log |α|² = (|α|² - 1) / 4` at a point
-where the section does not vanish. -/
+/-- The scalar equation of a vortex in terms of $`|\alpha|^2`:
+$`\Delta \log |\alpha|^2 = (|\alpha|^2 - 1) / 4` at a point where the section does not vanish. -/
 private theorem laplacian_log_normSq_eq {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : ContDiff ℝ 2 u)
     (hsol : ∀ z, equation u z = 0) {z : ℂ} (hz : sectionValue u z ≠ 0) :
     Δ (fun w ↦ Real.log (4 * (u w 2 ^ 2 + u w 3 ^ 2))) z = (‖sectionValue u z‖ ^ 2 - 1) / 4 := by
@@ -220,9 +235,10 @@ private theorem laplacian_log_normSq_eq {u : ℂ → EuclideanSpace ℝ (Fin 4)}
     (contDiff_apply hu 3).contDiffAt (by rwa [Ne, ← sectionValue_eq_zero_iff])
     (.of_forall hsol), sq_norm_sectionValue]
 
-/-- **The scalar equation of the ratio.** If `α_x = h α_{y₁} α_{y₂}` for vortices `x`, `y₁`, `y₂`
-and a nowhere-vanishing `C²` factor `h`, then off the zeros of `α_{y₁} α_{y₂}`,
-`Δ log |h|² = (|α_x|² - |α_{y₁}|² - |α_{y₂}|² + 1) / 4`. -/
+/-- *The scalar equation of the ratio.* If $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for vortices
+{lean}`x`, {lean}`y₁`, {lean}`y₂` and a nowhere-vanishing $`C^2` factor {lean}`h`, then off the
+zeros of $`\alpha_{y_1} \alpha_{y_2}`,
+$`\Delta \log |h|^2 = (|\alpha_x|^2 - |\alpha_{y_1}|^2 - |\alpha_{y_2}|^2 + 1) / 4`. -/
 private theorem laplacian_log_norm_sq_eq_of_mul {h : ℂ → ℂ} {z : ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
     (hxsol : ∀ z, equation x z = 0) (hy₁sol : ∀ z, equation y₁ z = 0)
@@ -255,15 +271,17 @@ private theorem laplacian_log_norm_sq_eq_of_mul {h : ℂ → ℂ} {z : ℂ}
     laplacian_log_normSq_eq hy₁ hy₁sol hz₁, laplacian_log_normSq_eq hy₂ hy₂sol hz₂] at hΔ
   linarith
 
-/-- If `α_x = h α_{y₁} α_{y₂}`, then `|α_x|² = |h|² (|α_{y₁}|² |α_{y₂}|²)`. -/
+/-- If $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}`, then
+$`|\alpha_x|^2 = |h|^2 (|\alpha_{y_1}|^2 |\alpha_{y_2}|^2)`. -/
 private theorem sq_norm_sectionValue_eq_mul_of_eq_mul {h : ℂ → ℂ}
     (hα : ∀ z, sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z)) (z : ℂ) :
     ‖sectionValue x z‖ ^ 2 = ‖h z‖ ^ 2 * (‖sectionValue y₁ z‖ ^ 2 * ‖sectionValue y₂ z‖ ^ 2) := by
   rw [hα z, norm_mul, norm_mul, mul_pow, mul_pow]
 
-/-- **The scalar equation of the ratio, everywhere.** If `α_x = h α_{y₁} α_{y₂}` for vortices `x`,
-`y₁`, `y₂` and a nowhere-vanishing `C²` factor `h`, and the zeros of `α_{y₁} α_{y₂}` have empty
-interior, then `Δ log |h|² = (|h|² |α_{y₁}|² |α_{y₂}|² - |α_{y₁}|² - |α_{y₂}|² + 1) / 4`
+/-- *The scalar equation of the ratio, everywhere.* If $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for
+vortices {lean}`x`, {lean}`y₁`, {lean}`y₂` and a nowhere-vanishing $`C^2` factor {lean}`h`, and the
+zeros of $`\alpha_{y_1} \alpha_{y_2}` have empty interior, then
+$`\Delta \log |h|^2 = (|h|^2 |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 - |\alpha_{y_1}|^2 - |\alpha_{y_2}|^2 + 1) / 4`
 everywhere, by continuity from the complement of those zeros. -/
 theorem laplacian_log_norm_sq_eq_of_sectionValue_eq_mul {h : ℂ → ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
@@ -283,8 +301,8 @@ theorem laplacian_log_norm_sq_eq_of_sectionValue_eq_mul {h : ℂ → ℂ}
       rw [laplacian_log_norm_sq_eq_of_mul hx hy₁ hy₂ hxsol hy₁sol hy₂sol hh hh₀ hα hz,
         sq_norm_sectionValue_eq_mul_of_eq_mul hα z]
 
-/-- At infinity `|h|² = |α_x|² / (|α_{y₁}|² |α_{y₂}|²) → 1` when `α_x = h α_{y₁} α_{y₂}` and the
-three sections have modulus tending to one. -/
+/-- At infinity $`|h|^2 = |\alpha_x|^2 / (|\alpha_{y_1}|^2 |\alpha_{y_2}|^2) \to 1` when
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` and the three sections have modulus tending to one. -/
 private theorem tendsto_norm_sq_of_sectionValue_eq_mul {h : ℂ → ℂ}
     (hxlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hy₁lim : Tendsto (fun z ↦ 4 * (y₁ z 2 ^ 2 + y₁ z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -298,8 +316,8 @@ private theorem tendsto_norm_sq_of_sectionValue_eq_mul {h : ℂ → ℂ}
   filter_upwards [(hy₁lim.mul hy₂lim).eventually_ne (by norm_num : (1 : ℝ) * 1 ≠ 0)] with z hz
   rw [Pi.div_apply, div_eq_iff hz, sq_norm_sectionValue_eq_mul_of_eq_mul hα z]
 
-/-- If `α_x = h α_{y₁} α_{y₂}` and the three sections have modulus tending to one at infinity, then
-`log |h|² → 0` at infinity. -/
+/-- If $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` and the three sections have modulus tending to one
+at infinity, then $`\log |h|^2 \to 0` at infinity. -/
 private theorem tendsto_log_norm_sq_of_sectionValue_eq_mul {h : ℂ → ℂ}
     (hxlim : Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
     (hy₁lim : Tendsto (fun z ↦ 4 * (y₁ z 2 ^ 2 + y₁ z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -310,9 +328,10 @@ private theorem tendsto_log_norm_sq_of_sectionValue_eq_mul {h : ℂ → ℂ}
     (tendsto_norm_sq_of_sectionValue_eq_mul hxlim hy₁lim hy₂lim hα)
   rwa [Real.log_one] at hlog
 
-/-- **The maximum principle for the ratio.** If `α_x = h α_{y₁} α_{y₂}` for vortices `x`, `y₁`, `y₂`
-with `|α| → 1` at infinity and a nowhere-vanishing `C²` factor `h`, and the zeros of
-`α_{y₁} α_{y₂}` have empty interior, then `|h| ≤ 1`. -/
+/-- *The maximum principle for the ratio.* If $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for vortices
+{lean}`x`, {lean}`y₁`, {lean}`y₂` with $`|\alpha| \to 1` at infinity and a nowhere-vanishing $`C^2`
+factor {lean}`h`, and the zeros of $`\alpha_{y_1} \alpha_{y_2}` have empty interior, then
+$`|h| \le 1`. -/
 theorem norm_le_one_of_sectionValue_eq_mul {h : ℂ → ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
     (hxsol : ∀ z, equation x z = 0) (hy₁sol : ∀ z, equation y₁ z = 0)
@@ -341,10 +360,11 @@ theorem norm_le_one_of_sectionValue_eq_mul {h : ℂ → ℂ}
   rw [Real.log_nonpos_iff (by positivity)] at hw₀
   exact (pow_le_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 hw₀
 
-/-- **The zeros of a field with a nowhere-vanishing ratio to two others.** If
-`α_x = h α_{y₁} α_{y₂}` for a continuous nowhere-vanishing `h`, and the sections of `y₁` and `y₂`
-have zero multiplicities `m₁` and `m₂`, then the section of `x` has zero multiplicities `m₁ + m₂`.
-This is the converse of `TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add`. -/
+/-- *The zeros of a field with a nowhere-vanishing ratio to two others.* If
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a continuous nowhere-vanishing {lean}`h`, and the
+sections of {lean}`y₁` and {lean}`y₂` have zero multiplicities {lean}`m₁` and {lean}`m₂`, then the
+section of {lean}`x` has zero multiplicities $`m_1 + m_2`. This is the converse of
+{name}`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add`. -/
 theorem isZeroMultiplicity_sectionValue_of_eq_mul_mul {m₁ m₂ : ℂ → ℕ} {h : ℂ → ℂ}
     (hh : Continuous h) (hh₀ : ∀ z, h z ≠ 0)
     (hα : ∀ z, sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z))
@@ -354,8 +374,8 @@ theorem isZeroMultiplicity_sectionValue_of_eq_mul_mul {m₁ m₂ : ℂ → ℕ} 
   rw [funext hα]
   exact (hm₁.mul hm₂).mul_left_of_continuous hh hh₀
 
-/-- **The product of two sections with finite divisors is nonzero on a dense set.** The zeros of
-`α_{y₁} α_{y₂}` lie in the finite set `D₁ + D₂`, so they have empty interior. -/
+/-- *The product of two sections with finite divisors is nonzero on a dense set.* The zeros of
+$`\alpha_{y_1} \alpha_{y_2}` lie in the finite set $`D_1 + D_2`, so they have empty interior. -/
 theorem dense_setOf_sectionValue_mul_ne_zero {D₁ D₂ : Multiset ℂ}
     (hD₁ : IsZeroMultiplicity (sectionValue y₁) (Multiset.count · D₁))
     (hD₂ : IsZeroMultiplicity (sectionValue y₂) (Multiset.count · D₂)) :
@@ -367,11 +387,13 @@ theorem dense_setOf_sectionValue_mul_ne_zero {D₁ D₂ : Multiset ℂ}
     simpa using hz
   exact ((D₁ + D₂).toFinset.finite_toSet.subset hsub).countable.dense_compl ℝ
 
-/-- **The ratio of a vortex to the vortices of its clusters.** Let `x`, `y₁`, `y₂` be `C²`
-vortices on the plane with `|α| → 1` at infinity and zero divisors `D₁ + D₂`, `D₁` and `D₂`. Then
-`α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C²` function `h` with `|h| ≤ 1`, whose logarithm
-`log |h|²` tends to zero at infinity and satisfies the scalar equation
-`Δ log |h|² = (|h|² |α_{y₁}|² |α_{y₂}|² - |α_{y₁}|² - |α_{y₂}|² + 1) / 4` everywhere. -/
+/-- *The ratio of a vortex to the vortices of its clusters.* Let {lean}`x`, {lean}`y₁`, {lean}`y₂`
+be $`C^2` vortices on the plane with $`|\alpha| \to 1` at infinity and zero divisors $`D_1 + D_2`,
+{lean}`D₁` and {lean}`D₂`. Then $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing
+$`C^2` function $`h` with $`|h| \le 1`, whose logarithm $`\log |h|^2` tends to zero at infinity and
+satisfies the scalar equation
+$`\Delta \log |h|^2 = (|h|^2 |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 - |\alpha_{y_1}|^2 - |\alpha_{y_2}|^2 + 1) / 4`
+everywhere. -/
 private theorem exists_ratio_of_add {D₁ D₂ : Multiset ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
     (hxsol : ∀ z, equation x z = 0) (hy₁sol : ∀ z, equation y₁ z = 0)
@@ -405,9 +427,9 @@ private theorem exists_ratio_of_add {D₁ D₂ : Multiset ℂ}
     tendsto_log_norm_sq_of_sectionValue_eq_mul hxlim hy₁lim hy₂lim hα,
     laplacian_log_norm_sq_eq_of_sectionValue_eq_mul hx hy₁ hy₂ hxsol hy₁sol hy₂sol hh hh₀ hα hdense⟩
 
-/-- **A vortex is dominated by the vortices of its clusters.** Let `x`, `y₁`, `y₂` be `C²`
-vortices on the plane with `|α| → 1` at infinity and zero divisors `D₁ + D₂`, `D₁` and `D₂`.
-Then `|α_x| ≤ |α_{y₁}| |α_{y₂}|` everywhere. -/
+/-- *A vortex is dominated by the vortices of its clusters.* Let {lean}`x`, {lean}`y₁`, {lean}`y₂`
+be $`C^2` vortices on the plane with $`|\alpha| \to 1` at infinity and zero divisors $`D_1 + D_2`,
+{lean}`D₁` and {lean}`D₂`. Then $`|\alpha_x| \le |\alpha_{y_1}| |\alpha_{y_2}|` everywhere. -/
 theorem norm_sectionValue_le_mul_of_add {D₁ D₂ : Multiset ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
     (hxsol : ∀ z, equation x z = 0) (hy₁sol : ∀ z, equation y₁ z = 0)
@@ -424,9 +446,9 @@ theorem norm_sectionValue_le_mul_of_add {D₁ D₂ : Multiset ℂ}
   rw [hα z, norm_mul, ← norm_mul (sectionValue y₁ z)]
   exact mul_le_of_le_one_left (norm_nonneg _) (hh₁ z)
 
-/-- **Adding zeros decreases the modulus of a vortex.** Let `x` and `y` be `C²` vortices on the
-plane with `|α| → 1` at infinity and zero divisors `D₁ + D₂` and `D₁`. Then `|α_x| ≤ |α_y|`
-everywhere. -/
+/-- *Adding zeros decreases the modulus of a vortex.* Let {lean}`x` and {lean}`y` be $`C^2` vortices
+on the plane with $`|\alpha| \to 1` at infinity and zero divisors $`D_1 + D_2` and {lean}`D₁`. Then
+$`|\alpha_x| \le |\alpha_y|` everywhere. -/
 theorem norm_sectionValue_le_of_add {y : ℂ → EuclideanSpace ℝ (Fin 4)} {D₁ D₂ : Multiset ℂ}
     (hx : ContDiff ℝ 2 x) (hy : ContDiff ℝ 2 y)
     (hxsol : ∀ z, equation x z = 0) (hysol : ∀ z, equation y z = 0)
@@ -454,8 +476,8 @@ section Overlap
 
 variable {x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- The defect `1 - |α|²` of a field with continuous section and `|α| → 1` at infinity is
-bounded. -/
+/-- The defect $`1 - |\alpha|^2` of a field with continuous section and $`|\alpha| \to 1` at
+infinity is bounded. -/
 private theorem exists_forall_norm_one_sub_sq_norm_sectionValue_le
     {u : ℂ → EuclideanSpace ℝ (Fin 4)} (hu : Continuous (sectionValue u))
     (hlim : Tendsto (fun z ↦ 4 * (u z 2 ^ 2 + u z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
@@ -467,10 +489,11 @@ private theorem exists_forall_norm_one_sub_sq_norm_sectionValue_le
   obtain ⟨C, hC⟩ := isBounded_iff_forall_norm_le.1 g.isBounded_range
   exact ⟨C, fun z ↦ hC _ ⟨z, rfl⟩⟩
 
-/-- The overlap `(1 - |α_{y₁}|²) (1 - |α_{y₂}|²)` is `μ`-integrable when the defect
-`1 - |α_{y₁}|²` is `μ`-integrable and `y₂` has continuous section with `|α_{y₂}| → 1` at infinity.
-The defect is integrable, for instance, when `μ` is an additive Haar measure and `y₁` is a `C²`
-vortex with `|α| → 1` at infinity (`TauCeti.Vortex.integrable_one_sub_sq_norm_sectionValue`). -/
+/-- The overlap $`(1 - |\alpha_{y_1}|^2) (1 - |\alpha_{y_2}|^2)` is {lean}`μ`-integrable when the
+defect $`1 - |\alpha_{y_1}|^2` is {lean}`μ`-integrable and {lean}`y₂` has continuous section with
+$`|\alpha_{y_2}| \to 1` at infinity. The defect is integrable, for instance, when {lean}`μ` is an
+additive Haar measure and {lean}`y₁` is a $`C^2` vortex with $`|\alpha| \to 1` at infinity
+({name}`TauCeti.Vortex.integrable_one_sub_sq_norm_sectionValue`). -/
 theorem integrable_one_sub_sq_norm_sectionValue_mul_one_sub {μ : Measure ℂ}
     (h₁ : Integrable (fun z ↦ 1 - ‖sectionValue y₁ z‖ ^ 2) μ) (hy₂ : Continuous (sectionValue y₂))
     (hy₂lim : Tendsto (fun z ↦ 4 * (y₂ z 2 ^ 2 + y₂ z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
@@ -478,8 +501,9 @@ theorem integrable_one_sub_sq_norm_sectionValue_mul_one_sub {μ : Measure ℂ}
   obtain ⟨C, hC⟩ := exists_forall_norm_one_sub_sq_norm_sectionValue_le hy₂ hy₂lim
   exact h₁.mul_bdd (continuous_const.sub (hy₂.norm.pow 2)).aestronglyMeasurable (.of_forall hC)
 
-/-- The comparison error `|α_x|² - |α_{y₁}|² |α_{y₂}|²` of three vortices with `|α| → 1` at
-infinity is integrable: it is a combination of the three defects and the overlap. -/
+/-- The comparison error $`|\alpha_x|^2 - |\alpha_{y_1}|^2 |\alpha_{y_2}|^2` of three vortices with
+$`|\alpha| \to 1` at infinity is integrable: it is a combination of the three defects and the
+overlap. -/
 theorem integrable_sq_norm_sectionValue_sub_mul
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
     (hxsol : ∀ z, equation x z = 0) (hy₁sol : ∀ z, equation y₁ z = 0)
@@ -497,11 +521,13 @@ theorem integrable_sq_norm_sectionValue_sub_mul
   simp only [Pi.add_apply, Pi.sub_apply]
   ring
 
-/-- **The overlap identity.** Let `x`, `y₁`, `y₂` be `C²` vortices on the plane with `|α| → 1` at
-infinity and zero divisors `D₁ + D₂`, `D₁` and `D₂`. The `L¹` distance between `|α_x|²` and the
-product `|α_{y₁}|² |α_{y₂}|²` is the overlap of the defects of `y₁` and `y₂`:
+/-- *The overlap identity.* Let {lean}`x`, {lean}`y₁`, {lean}`y₂` be $`C^2` vortices on the plane
+with $`|\alpha| \to 1` at infinity and zero divisors $`D_1 + D_2`, {lean}`D₁` and {lean}`D₂`. The
+$`L^1` distance between $`|\alpha_x|^2` and the product $`|\alpha_{y_1}|^2 |\alpha_{y_2}|^2` is the
+overlap of the defects of {lean}`y₁` and {lean}`y₂`:
 
-`∫ | |α_x|² - |α_{y₁}|² |α_{y₂}|² | = ∫ (1 - |α_{y₁}|²) (1 - |α_{y₂}|²)`. -/
+$`\int \bigl| |\alpha_x|^2 - |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \bigr| = \int (1 - |\alpha_{y_1}|^2) (1 - |\alpha_{y_2}|^2)`.
+-/
 theorem integral_abs_sq_norm_sectionValue_sub_mul_eq {D₁ D₂ : Multiset ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
     (hxsol : ∀ z, equation x z = 0) (hy₁sol : ∀ z, equation y₁ z = 0)
@@ -545,10 +571,11 @@ theorem integral_abs_sq_norm_sectionValue_sub_mul_eq {D₁ D₂ : Multiset ℂ}
   push_cast
   ring
 
-/-- The overlap of the defect of `y₁` with the defect of the translate `z ↦ y₂ (z + a)` tends to
-zero as `a → ∞`, by dominated convergence: the absolute value of the integrand is at most
-`C |1 - |α_{y₁}|²|`, where `C` bounds `|1 - |α_{y₂}|²|` and the defect of `y₁` is
-`μ`-integrable, and the integrand tends to zero pointwise because `|α_{y₂}| → 1` at infinity. -/
+/-- The overlap of the defect of {lean}`y₁` with the defect of the translate
+$`z \mapsto y_2 (z + a)` tends to zero as $`a \to \infty`, by dominated convergence: the absolute
+value of the integrand is at most $`C \bigl|1 - |\alpha_{y_1}|^2\bigr|`, where $`C` bounds
+$`\bigl|1 - |\alpha_{y_2}|^2\bigr|` and the defect of {lean}`y₁` is {lean}`μ`-integrable, and the
+integrand tends to zero pointwise because $`|\alpha_{y_2}| \to 1` at infinity. -/
 private theorem tendsto_integral_one_sub_mul_one_sub_comp_add {μ : Measure ℂ}
     (h₁ : Integrable (fun z ↦ 1 - ‖sectionValue y₁ z‖ ^ 2) μ) (hy₂ : Continuous (sectionValue y₂))
     (hy₂lim : Tendsto (fun z ↦ 4 * (y₂ z 2 ^ 2 + y₂ z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
@@ -574,13 +601,14 @@ private theorem tendsto_integral_one_sub_mul_one_sub_comp_add {μ : Measure ℂ}
       ((hy₂.comp (continuous_id.add continuous_const)).norm.pow 2)).aestronglyMeasurable)
     (.of_forall fun a ↦ .of_forall (hbound a)) (h₁.norm.const_mul C) (.of_forall hpt)
 
-/-- **Separated clusters.** Let `y₁` and `y₂` be `C²` vortices on the plane with `|α| → 1` at
-infinity and zero divisors `D₁` and `D₂`, and for each `a ∈ ℂ` let `x a` be a `C²` vortex with
-`|α| → 1` at infinity whose zero divisor is `D₁` together with the translate `D₂ - a`. As the
-second cluster moves off to infinity, `|α_{x a}|²` approaches `|α_{y₁}|² |α_{y₂}(· + a)|²` in
-`L¹`:
+/-- *Separated clusters.* Let {lean}`y₁` and {lean}`y₂` be $`C^2` vortices on the plane with
+$`|\alpha| \to 1` at infinity and zero divisors {lean}`D₁` and {lean}`D₂`, and for each
+$`a \in \mathbb{C}` let $`x(a)` be a $`C^2` vortex with $`|\alpha| \to 1` at infinity whose zero
+divisor is {lean}`D₁` together with the translate $`D_2 - a`. As the second cluster moves off to
+infinity, $`|\alpha_{x a}|^2` approaches $`|\alpha_{y_1}|^2 |\alpha_{y_2}(\cdot + a)|^2` in $`L^1`:
 
-`∫ | |α_{x a}(z)|² - |α_{y₁}(z)|² |α_{y₂}(z + a)|² | → 0`  as `a → ∞`. -/
+$`\int \bigl| |\alpha_{x a}(z)|^2 - |\alpha_{y_1}(z)|^2 |\alpha_{y_2}(z + a)|^2 \bigr| \to 0` as
+$`a \to \infty`. -/
 theorem tendsto_integral_abs_sq_norm_sectionValue_sub_mul {D₁ D₂ : Multiset ℂ}
     {x : ℂ → ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx : ∀ a, ContDiff ℝ 2 (x a)) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
@@ -610,11 +638,12 @@ theorem tendsto_integral_abs_sq_norm_sectionValue_sub_mul {D₁ D₂ : Multiset 
     (integrable_one_sub_sq_norm_sectionValue hy₁ hy₁sol hy₁lim)
     (continuous_sectionValue hy₂.continuous) hy₂lim
 
-/-- **A common decay rate for the defects of separated clusters.** For every rate `0 ≤ c < 1 / 2`
-there is a faster rate `c < b < 1 / 2` such that, for every degree `m`, the defect `1 - |α|²` of a
-smooth plane vortex with the degree-`m` end framing and zero divisor `D` is nonnegative and at most
-`K exp (-(b ρ))` wherever every zero is at distance at least `ρ`, with `K ≥ 0` depending only on
-`m` and `c`. The excess `b - c` is what the overlap of two such defects leaves over. -/
+/-- *A common decay rate for the defects of separated clusters.* For every rate $`0 \le c < 1 / 2`
+there is a faster rate $`c < b < 1 / 2` such that, for every degree $`m`, the defect
+$`1 - |\alpha|^2` of a smooth plane vortex with the degree-$`m` end framing and zero divisor $`D` is
+nonnegative and at most $`K \exp (-(b \rho))` wherever every zero is at distance at least $`\rho`,
+with $`K \ge 0` depending only on $`m` and {lean}`c`. The excess $`b - c` is what the overlap of two
+such defects leaves over. -/
 theorem exists_rate_one_sub_sq_norm_sectionValue_le_mul_exp {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ b, c < b ∧ b < 1 / 2 ∧ ∀ m : ℕ, ∃ K, 0 ≤ K ∧
@@ -635,16 +664,16 @@ theorem exists_rate_one_sub_sq_norm_sectionValue_le_mul_exp {c : ℝ} (hc₀ : 0
     fun z ρ hρ ↦ ?_⟩⟩
   simpa only [sq_norm_sectionValue] using hK y D hy hsol hframe hD z ρ hρ
 
-/-- **Uniform overlap of separated clusters.** For all degrees `m₁` and `m₂`, every rate
-`0 ≤ c < 1 / 2` and every additive Haar measure `μ` on the plane there is a constant `K` with the
-following property. Let `y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂`
-end framings and zero divisors `D₁` and `D₂`, and suppose every zero of `D₁` is at distance at
-least `δ` from every zero of `D₂`. Then
+/-- *Uniform overlap of separated clusters.* For all degrees {lean}`m₁` and {lean}`m₂`, every rate
+$`0 \le c < 1 / 2` and every additive Haar measure {lean}`μ` on the plane there is a constant $`K`
+with the following property. Let $`y_1` and $`y_2` be smooth plane vortices with the
+degree-{lean}`m₁` and degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, and
+suppose every zero of $`D_1` is at distance at least $`\delta` from every zero of $`D_2`. Then
 
-`∫ (1 - |α_{y₁}|²) (1 - |α_{y₂}|²) dμ ≤ K exp (-(c δ))`.
+$`\int (1 - |\alpha_{y_1}|^2) (1 - |\alpha_{y_2}|^2) \, d\mu \le K \exp (-(c \delta))`.
 
-The constant depends only on `m₁`, `m₂`, `c` and `μ`, not on the vortices or on the positions of
-their zeros. -/
+The constant depends only on {lean}`m₁`, {lean}`m₂`, {lean}`c` and {lean}`μ`, not on the vortices or
+on the positions of their zeros. -/
 theorem exists_integral_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp (μ : Measure ℂ)
     [μ.IsAddHaarMeasure] (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K, ∀ (y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ),
@@ -667,17 +696,17 @@ theorem exists_integral_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp (μ 
   have h := integral_mul_le_mul_exp_of_forall_le_norm_sub μ hc₀ hcb hf₀ hg₀ hf hg hδ
   rwa [hD₁.card_eq_of_tendsto_mul_inv_pow hframe₁] at h
 
-/-- **Uniform `L¹` comparison of a vortex with its separated clusters.** For all degrees `m₁` and
-`m₂` and every rate `0 ≤ c < 1 / 2` there is a constant `K` with the following property. Let `y₁`
-and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, let `x` be a `C²` vortex with `|α| → 1` at infinity and zero divisor
-`D₁ + D₂`, and suppose every zero of `D₁` is at distance at least `δ` from every zero of `D₂`.
-Then
+/-- *Uniform $`L^1` comparison of a vortex with its separated clusters.* For all degrees {lean}`m₁`
+and {lean}`m₂` and every rate $`0 \le c < 1 / 2` there is a constant $`K` with the following
+property. Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, let $`x` be a $`C^2` vortex with
+$`|\alpha| \to 1` at infinity and zero divisor $`D_1 + D_2`, and suppose every zero of $`D_1` is at
+distance at least $`\delta` from every zero of $`D_2`. Then
 
-`∫ | |α_x|² - |α_{y₁}|² |α_{y₂}|² | ≤ K exp (-(c δ))`.
+$`\int \bigl| |\alpha_x|^2 - |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \bigr| \le K \exp (-(c \delta))`.
 
-The constant depends only on `m₁`, `m₂` and `c`, not on the vortices or on the positions of
-their zeros. -/
+The constant depends only on {lean}`m₁`, {lean}`m₂` and {lean}`c`, not on the vortices or on the
+positions of their zeros. -/
 theorem exists_integral_abs_sq_norm_sectionValue_sub_mul_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ),
@@ -711,10 +740,10 @@ open scoped Gradient
 
 variable {x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)} {h : ℂ → ℂ}
 
-/-- For `α_x = h α_{y₁} α_{y₂}`, the function `g = |h|²` satisfies the hypotheses of
-`TauCeti.integral_norm_gradient_sq_div_eq`: `0 < g ≤ 1`, and `1 - g`, `log g` and
-`Δ log g = ((1 - s₁) (1 - s₂) + (s_x - s₁ s₂)) / 4` are integrable. Off a compact set,
-`s₁ s₂ ≥ 1 / 2`, so `1 - g ≤ 2 |s_x - s₁ s₂|` there. -/
+/-- For $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}`, the function $`g = |h|^2` satisfies the
+hypotheses of {name}`TauCeti.integral_norm_gradient_sq_div_eq`: $`0 < g \le 1`, and $`1 - g`,
+$`\log g` and $`\Delta \log g = ((1 - s_1) (1 - s_2) + (s_x - s_1 s_2)) / 4` are integrable. Off a
+compact set, $`s_1 s_2 \ge 1 / 2`, so $`1 - g \le 2 |s_x - s_1 s_2|` there. -/
 private theorem integrable_one_sub_norm_sq_and_integrable_log_of_sectionValue_eq_mul
     {D₁ D₂ : Multiset ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
@@ -765,10 +794,11 @@ private theorem integrable_one_sub_norm_sq_and_integrable_log_of_sectionValue_eq
   rw [sq_norm_sectionValue_eq_mul_of_eq_mul hα z]
   ring
 
-/-- **The energy density of the ratio is integrable.** Let `x`, `y₁`, `y₂` be `C²` vortices on the
-plane with `|α| → 1` at infinity, the zeros of `y₁` and `y₂` given by divisors `D₁` and `D₂`, and
-let `α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C²` factor `h`. Then `‖∇ |h|²‖² / |h|²`, which
-is `4 ‖∇ |h|‖²`, is integrable. -/
+/-- *The energy density of the ratio is integrable.* Let {lean}`x`, {lean}`y₁`, {lean}`y₂` be $`C^2`
+vortices on the plane with $`|\alpha| \to 1` at infinity, the zeros of {lean}`y₁` and {lean}`y₂`
+given by divisors {lean}`D₁` and {lean}`D₂`, and let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a
+nowhere-vanishing $`C^2` factor {lean}`h`. Then $`\|\nabla |h|^2\|^2 / |h|^2`, which is
+$`4 \|\nabla |h|\|^2`, is integrable. -/
 theorem integrable_norm_gradient_sq_div_of_sectionValue_eq_mul {D₁ D₂ : Multiset ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
     (hxsol : ∀ z, equation x z = 0) (hy₁sol : ∀ z, equation y₁ z = 0)
@@ -787,10 +817,12 @@ theorem integrable_norm_gradient_sq_div_of_sectionValue_eq_mul {D₁ D₂ : Mult
   exact integrable_norm_gradient_sq_div (hh.norm_sq ℝ)
     (fun z ↦ pow_pos (norm_pos_iff.2 (hh₀ z)) 2) hg₁ hgi hwi hΔwi
 
-/-- **Integrability of the section defect against the clusters.** If `α_x = h α_{y₁} α_{y₂}` for
-vortices `x`, `y₁`, `y₂` with `|α| → 1` at infinity and a continuous factor with `|h|² ≤ 1`, then
-`(1 - |h|²)² |α_{y₁}|² |α_{y₂}|²` is integrable: it is at most
-`| |α_x|² - |α_{y₁}|² |α_{y₂}|² |`. -/
+/-- *Integrability of the section defect against the clusters.* If
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for vortices {lean}`x`, {lean}`y₁`, {lean}`y₂` with
+$`|\alpha| \to 1` at infinity and a continuous factor with $`|h|^2 \le 1`, then
+$`(1 - |h|^2)^2 |\alpha_{y_1}|^2 |\alpha_{y_2}|^2` is integrable: it is at most
+$`\bigl| |\alpha_x|^2 - |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \bigr|`.
+-/
 theorem integrable_one_sub_sq_norm_sq_mul_of_sectionValue_eq_mul
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
     (hxsol : ∀ z, equation x z = 0) (hy₁sol : ∀ z, equation y₁ z = 0)
@@ -812,17 +844,19 @@ theorem integrable_one_sub_sq_norm_sq_mul_of_sectionValue_eq_mul
       simp only [Pi.neg_apply, sq_norm_sectionValue_eq_mul_of_eq_mul hα z]
       ring)
 
-/-- **The energy identity of a vortex against its clusters.** Let `x`, `y₁`, `y₂` be `C²` vortices
-on the plane with `|α| → 1` at infinity, the zeros of `y₁` and `y₂` given by divisors `D₁` and
-`D₂`, and let `α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C²` factor `h`, as for a vortex with
-divisor `D₁ + D₂` (`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add`). Write
-`g = |h|²` and `sᵢ = |α_{yᵢ}|²`. Then
+/-- *The energy identity of a vortex against its clusters.* Let {lean}`x`, {lean}`y₁`, {lean}`y₂` be
+$`C^2` vortices on the plane with $`|\alpha| \to 1` at infinity, the zeros of {lean}`y₁` and
+{lean}`y₂` given by divisors {lean}`D₁` and {lean}`D₂`, and let
+$`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a nowhere-vanishing $`C^2` factor {lean}`h`, as for a
+vortex with divisor $`D_1 + D_2`
+({name}`TauCeti.Vortex.exists_contDiff_sectionValue_eq_mul_mul_of_add`). Write $`g = |h|^2` and
+$`s_i = |\alpha_{y_i}|^2`. Then
 
-`4 ∫ ‖∇g‖² / g + ∫ (1 - g)² s₁ s₂ = ∫ (1 - g) (1 - s₁) (1 - s₂)`.
+$`4 \int \|\nabla g\|^2 / g + \int (1 - g)^2 s_1 s_2 = \int (1 - g) (1 - s_1) (1 - s_2)`.
 
-Both terms on the left are nonnegative, and `‖∇g‖² / g = 4 ‖∇ |h|‖²`. Under these hypotheses
-`0 < g ≤ 1`, by the maximum principle for the ratio `h`, so the right side is at most the overlap
-`∫ (1 - s₁) (1 - s₂)` of the defects of the clusters. -/
+Both terms on the left are nonnegative, and $`\|\nabla g\|^2 / g = 4 \|\nabla |h|\|^2`. Under these
+hypotheses $`0 < g \le 1`, by the maximum principle for the ratio {lean}`h`, so the right side is at
+most the overlap $`\int (1 - s_1) (1 - s_2)` of the defects of the clusters. -/
 theorem four_mul_integral_norm_gradient_sq_div_add_integral_eq
     {D₁ D₂ : Multiset ℂ}
     (hx : ContDiff ℝ 2 x) (hy₁ : ContDiff ℝ 2 y₁) (hy₂ : ContDiff ℝ 2 y₂)
@@ -868,17 +902,18 @@ theorem four_mul_integral_norm_gradient_sq_div_add_integral_eq
   rw [hEq, ← integral_const_mul, key]
   ring
 
-/-- **Uniform energy bound for a vortex against its separated clusters.** For all degrees `m₁`
-and `m₂` and every rate `0 ≤ c < 1 / 2` there is a constant `K` with the following property. Let
-`y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, let `x` be a `C²` vortex with `|α| → 1` at infinity, and let
-`α_x = h α_{y₁} α_{y₂}` for a nowhere-vanishing `C²` factor `h`. If every zero of `D₁` is at
-distance at least `δ` from every zero of `D₂`, then, with `g = |h|²` and `sᵢ = |α_{yᵢ}|²`,
+/-- *Uniform energy bound for a vortex against its separated clusters.* For all degrees {lean}`m₁`
+and {lean}`m₂` and every rate $`0 \le c < 1 / 2` there is a constant $`K` with the following
+property. Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, let $`x` be a $`C^2` vortex with
+$`|\alpha| \to 1` at infinity, and let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` for a
+nowhere-vanishing $`C^2` factor $`h`. If every zero of $`D_1` is at distance at least $`\delta` from
+every zero of $`D_2`, then, with $`g = |h|^2` and $`s_i = |\alpha_{y_i}|^2`,
 
-`4 ∫ ‖∇g‖² / g + ∫ (1 - g)² s₁ s₂ ≤ K exp (-(c δ))`.
+$`4 \int \|\nabla g\|^2 / g + \int (1 - g)^2 s_1 s_2 \le K \exp (-(c \delta))`.
 
-So `|h|` is close to one in this energy, exponentially in the separation, uniformly over all
-divisors of given degrees. The constant depends only on `m₁`, `m₂` and `c`. -/
+So $`|h|` is close to one in this energy, exponentially in the separation, uniformly over all
+divisors of given degrees. The constant depends only on {lean}`m₁`, {lean}`m₂` and {lean}`c`. -/
 theorem exists_four_mul_integral_norm_gradient_sq_div_add_integral_le_mul_exp (m₁ m₂ : ℕ)
     {c : ℝ} (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ) (h : ℂ → ℂ),
@@ -927,16 +962,16 @@ open scoped Real
 
 variable {x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-- **Pointwise overlap of separated clusters.** For all degrees `m₁` and `m₂` and every rate
-`0 ≤ c < 1 / 2` there is a constant `K` with the following property. Let `y₁` and `y₂` be smooth
-plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero divisors `D₁` and `D₂`,
-and suppose every zero of `D₁` is at distance at least `δ` from every zero of `D₂`. Then at every
-point
+/-- *Pointwise overlap of separated clusters.* For all degrees {lean}`m₁` and {lean}`m₂` and every
+rate $`0 \le c < 1 / 2` there is a constant $`K` with the following property. Let $`y_1` and $`y_2`
+be smooth plane vortices with the degree-{lean}`m₁` and degree-{lean}`m₂` end framings and zero
+divisors $`D_1` and $`D_2`, and suppose every zero of $`D_1` is at distance at least $`\delta` from
+every zero of $`D_2`. Then at every point
 
-`(1 - |α_{y₁}|²) (1 - |α_{y₂}|²) ≤ K exp (-(c δ))`.
+$`(1 - |\alpha_{y_1}|^2) (1 - |\alpha_{y_2}|^2) \le K \exp (-(c \delta))`.
 
-The constant depends only on `m₁`, `m₂` and `c`, not on the vortices or on the positions of
-their zeros. -/
+The constant depends only on {lean}`m₁`, {lean}`m₂` and {lean}`c`, not on the vortices or on the
+positions of their zeros. -/
 theorem exists_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ}
     (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K, ∀ (y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ),
@@ -959,8 +994,8 @@ theorem exists_one_sub_sq_norm_sectionValue_mul_one_sub_le_mul_exp (m₁ m₂ : 
   have h := mul_le_mul_mul_card_mul_exp_of_forall_le_norm_sub hc₀ hcb hf₀ hg₀ hf hg hδ z
   rwa [hD₁.card_eq_of_tendsto_mul_inv_pow hframe₁] at h
 
-/-- Off the discs of radius `√(m (16 m + 1) / (1 / 4))` about its zeros, a smooth plane vortex with
-the degree-`m` end framing has `|α|² > 3 / 4`. -/
+/-- Off the discs of radius $`\sqrt{m (16 m + 1) / (1 / 4)}` about its zeros, a smooth plane vortex
+with the degree-{lean}`m` end framing has $`|\alpha|^2 > 3 / 4`. -/
 private theorem three_div_four_lt_sq_norm_sectionValue {u : ℂ → EuclideanSpace ℝ (Fin 4)} {m : ℕ}
     {D : Multiset ℂ} (hu : ContDiff ℝ ∞ u) (hsol : ∀ z, equation u z = 0)
     (hframe : Tendsto (fun z ↦ sectionValue u z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1))
@@ -972,14 +1007,15 @@ private theorem three_div_four_lt_sq_norm_sectionValue {u : ℂ → EuclideanSpa
   rw [sq_norm_sectionValue]
   linarith
 
-/-- If `|w| ≤ 1`, then `-log |w|² ≥ 0`. -/
+/-- If $`|w| \le 1`, then $`-\log |w|^2 \ge 0`. -/
 private theorem neg_log_sq_norm_nonneg {w : ℂ} (hw : ‖w‖ ≤ 1) : 0 ≤ -Real.log (‖w‖ ^ 2) :=
   neg_nonneg.2 (Real.log_nonpos (by positivity) (pow_le_one₀ (norm_nonneg _) hw))
 
-/-- **The ratio against the comparison error.** Let `α_x = h α_{y₁} α_{y₂}` with `0 < |h| ≤ 1`,
-write `u = -log |h|² ≥ 0` and `s = |α|²`, and suppose `u ≤ M`. At a point where
-`s₁ s₂ ≥ 9 / 16`, `u ≤ (16 / 9) (1 + M) |s_x - s₁ s₂|`: with `t = |h|² = e^(-u)`,
-`|s_x - s₁ s₂| = (1 - t) s₁ s₂` and `u ≤ (1 + u) (1 - t)`, since `1 + u ≤ e^u`. -/
+/-- *The ratio against the comparison error.* Let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` with
+$`0 < |h| \le 1`, write $`u = -\log |h|^2 \ge 0` and $`s = |\alpha|^2`, and suppose $`u \le M`. At a
+point where $`s_1 s_2 \ge 9 / 16`, $`u \le (16 / 9) (1 + M) |s_x - s_1 s_2|`: with
+$`t = |h|^2 = e^{-u}`, $`|s_x - s_1 s_2| = (1 - t) s_1 s_2` and $`u \le (1 + u) (1 - t)`, since
+$`1 + u \le e^u`. -/
 private theorem neg_log_norm_sq_le_mul_abs {h : ℂ → ℂ} {M : ℝ} {z : ℂ} (hh₀ : h z ≠ 0)
     (hh₁ : ‖h z‖ ≤ 1) (hα : sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z))
     (hM : -Real.log (‖h z‖ ^ 2) ≤ M)
@@ -1004,12 +1040,13 @@ private theorem neg_log_norm_sq_le_mul_abs {h : ℂ → ℂ} {M : ℝ} {z : ℂ}
   rw [hq]
   nlinarith [mul_nonneg hM₀ (sub_nonneg.2 ht₁)]
 
-/-- **The integral of the ratio over a ball.** In the setting of
-`TauCeti.Vortex.neg_log_norm_sq_le_mul_abs`, suppose `0 < |h| ≤ 1` and `u = -log |h|² ≤ M`
-everywhere, `u` is continuous, and `s₁ s₂ ≥ 9 / 16` at distance at least `L ≥ 0` from the `n` points
-of `D`. Then over every ball `B`, `∫_B u ≤ M n π L² + (16 / 9) (1 + M) ∫ |s_x - s₁ s₂|`: on the
-discs of radius `L` about the points of `D` the integrand is at most `M`, and off them it is at
-most `(16 / 9) (1 + M) |s_x - s₁ s₂|`. -/
+/-- *The integral of the ratio over a ball.* In the setting of
+{name}`TauCeti.Vortex.neg_log_norm_sq_le_mul_abs`, suppose $`0 < |h| \le 1` and
+$`u = -\log |h|^2 \le M` everywhere, $`u` is continuous, and $`s_1 s_2 \ge 9 / 16` at distance at
+least $`L \ge 0` from the $`n` points of {lean}`D`. Then over every ball $`B`,
+$`\int_B u \le M n \pi L^2 + (16 / 9) (1 + M) \int |s_x - s_1 s_2|`: on the discs of radius
+{lean}`L` about the points of {lean}`D` the integrand is at most {lean}`M`, and off them it is at
+most $`(16 / 9) (1 + M) |s_x - s_1 s_2|`. -/
 private theorem setIntegral_neg_log_norm_sq_le {D : Multiset ℂ} {h : ℂ → ℂ} {L M : ℝ}
     (hh : Continuous fun z ↦ -Real.log (‖h z‖ ^ 2)) (hh₀ : ∀ z, h z ≠ 0) (hh₁ : ∀ z, ‖h z‖ ≤ 1)
     (hα : ∀ z, sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z))
@@ -1064,17 +1101,19 @@ private theorem setIntegral_neg_log_norm_sq_le {D : Multiset ℂ} {h : ℂ → �
         rw [mul_comm _ M]
         gcongr
 
-/-- **The mean-value step.** Let `α_x = h α_{y₁} α_{y₂}` with `|h| ≤ 1` and
-`Δ log |h|² = (|h|² s₁ s₂ - s₁ - s₂ + 1) / 4`, where `s = |α|²`, and write `u = -log |h|² ≥ 0`.
-Suppose the overlap `(1 - s₁) (1 - s₂)` is at most `ε` everywhere, `s₁ s₂ ≥ 9 / 16` at distance at
-least `L ≥ 0` from the `n` points of `D`, and `u ≤ M`. Then, with `S = 2 n L² + 1`,
+/-- *The mean-value step.* Let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` with $`|h| \le 1` and
+$`\Delta \log |h|^2 = (|h|^2 s_1 s_2 - s_1 - s_2 + 1) / 4`, where $`s = |\alpha|^2`, and write
+$`u = -\log |h|^2 \ge 0`. Suppose the overlap $`(1 - s_1) (1 - s_2)` is at most {lean}`ε`
+everywhere, $`s_1 s_2 \ge 9 / 16` at distance at least $`L \ge 0` from the $`n` points of {lean}`D`,
+and $`u \le M`. Then, with $`S = 2 n L^2 + 1`,
 
-`u z₀ ≤ M / 2 + (16 / 9) (1 + M) ∫ |s_x - s₁ s₂| / (π S) + ε S / 32`
+$`u(z_0) \le M / 2 + (16 / 9) (1 + M) \int |s_x - s_1 s_2| / (\pi S) + \varepsilon S / 32`
 
-at every point `z₀`. Indeed `Δ u ≥ -ε / 4`, so the mean-value inequality on the ball of radius
-`√S` about `z₀`, of area `π S`, bounds `u z₀` by the average of `u` plus `ε S / 32`. The discs of
-radius `L` about the points of `D` fill at most half of the ball, so
-`TauCeti.Vortex.setIntegral_neg_log_norm_sq_le` bounds that average. -/
+at every point {lean}`z₀`. Indeed $`\Delta u \ge -\varepsilon / 4`, so the mean-value inequality on
+the ball of radius $`\sqrt{S}` about {lean}`z₀`, of area $`\pi S`, bounds $`u z_0` by the average of
+$`u` plus $`\varepsilon S / 32`. The discs of radius {lean}`L` about the points of {lean}`D` fill at
+most half of the ball, so {name}`TauCeti.Vortex.setIntegral_neg_log_norm_sq_le` bounds that average.
+-/
 private theorem neg_log_norm_sq_le {D : Multiset ℂ} {h : ℂ → ℂ} {L M ε : ℝ}
     (hh : ContDiff ℝ 2 h) (hh₀ : ∀ z, h z ≠ 0) (hh₁ : ∀ z, ‖h z‖ ≤ 1)
     (hα : ∀ z, sectionValue x z = h z * (sectionValue y₁ z * sectionValue y₂ z))
@@ -1122,12 +1161,14 @@ private theorem neg_log_norm_sq_le {D : Multiset ℂ} {h : ℂ → ℂ} {L M ε 
     linarith
   exact le_of_mul_le_mul_left hkey hπS
 
-/-- **Absorbing the supremum.** Let `α_x = h α_{y₁} α_{y₂}` with `h` continuous, `0 < |h| ≤ 1` and
-`log |h|² → 0` at infinity, and suppose that every bound `M` of `u = -log |h|²` satisfies
-`u ≤ M / 2 + A (1 + M) ε + B ε` everywhere, with `B ≥ 0` and `ε > 0`. Then
-`(1 - 4 (A + B) ε) |α_{y₁}|² |α_{y₂}|² ≤ |α_x|²`. Indeed, for the supremum `M` of `u`, the
-hypothesis gives `M ≤ 4 (A + B) ε` when `A ε ≤ 1 / 4`, and `|h|² = e^(-u) ≥ 1 - M`; when
-`A ε > 1 / 4` the left side is nonpositive. -/
+/-- *Absorbing the supremum.* Let $`\alpha_x = h \alpha_{y_1} \alpha_{y_2}` with {lean}`h`
+continuous, $`0 < |h| \le 1` and $`\log |h|^2 \to 0` at infinity, and suppose that every bound $`M`
+of $`u = -\log |h|^2` satisfies $`u \le M / 2 + A (1 + M) \varepsilon + B \varepsilon` everywhere,
+with $`B \ge 0` and $`\varepsilon > 0`. Then
+$`(1 - 4 (A + B) \varepsilon) |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \le |\alpha_x|^2`. Indeed, for the
+supremum $`M` of $`u`, the hypothesis gives $`M \le 4 (A + B) \varepsilon` when
+$`A \varepsilon \le 1 / 4`, and $`|h|^2 = e^{-u} \ge 1 - M`; when $`A \varepsilon > 1 / 4` the left
+side is nonpositive. -/
 private theorem one_sub_mul_mul_le_sq_norm_sectionValue {h : ℂ → ℂ} {A B ε : ℝ}
     (hB : 0 ≤ B) (hε : 0 < ε) (hh : Continuous h) (hh₀ : ∀ z, h z ≠ 0)
     (hh₁ : ∀ z, ‖h z‖ ≤ 1)
@@ -1164,19 +1205,20 @@ private theorem one_sub_mul_mul_le_sq_norm_sectionValue {h : ℂ → ℂ} {A B �
     have h₁ : 1 - 4 * (A + B) * ε ≤ 0 := by nlinarith [mul_nonneg hB hε.le]
     exact (mul_nonpos_of_nonpos_of_nonneg h₁ hs).trans (by positivity)
 
-/-- **Uniform relative comparison of a vortex with its separated clusters.** For all degrees `m₁`
-and `m₂` and every rate `0 ≤ c < 1 / 2` there is a constant `K` with the following property. Let
-`y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, let `x` be a `C²` vortex with `|α| → 1` at infinity and zero divisor
-`D₁ + D₂`, and suppose every zero of `D₁` is at distance at least `δ` from every zero of `D₂`.
-Then at every point
+/-- *Uniform relative comparison of a vortex with its separated clusters.* For all degrees
+{lean}`m₁` and {lean}`m₂` and every rate $`0 \le c < 1 / 2` there is a constant $`K` with the
+following property. Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, let $`x` be a $`C^2` vortex with
+$`|\alpha| \to 1` at infinity and zero divisor $`D_1 + D_2`, and suppose every zero of $`D_1` is at
+distance at least $`\delta` from every zero of $`D_2`. Then at every point
 
-`(1 - K exp (-(c δ))) |α_{y₁}|² |α_{y₂}|² ≤ |α_x|²`.
+$`(1 - K \exp (-(c \delta))) |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \le |\alpha_x|^2`.
 
-Together with `|α_x| ≤ |α_{y₁}| |α_{y₂}|` (`TauCeti.Vortex.norm_sectionValue_le_mul_of_add`), this
-says that `|α_x|²` is the product `|α_{y₁}|² |α_{y₂}|²` up to a factor exponentially close to one,
-also near the zeros, where both sides vanish. The constant depends only on `m₁`, `m₂` and `c`,
-not on the vortices or on the positions of their zeros. -/
+Together with $`|\alpha_x| \le |\alpha_{y_1}| |\alpha_{y_2}|`
+({name}`TauCeti.Vortex.norm_sectionValue_le_mul_of_add`), this says that $`|\alpha_x|^2` is the
+product $`|\alpha_{y_1}|^2 |\alpha_{y_2}|^2` up to a factor exponentially close to one, also near
+the zeros, where both sides vanish. The constant depends only on {lean}`m₁`, {lean}`m₂` and
+{lean}`c`, not on the vortices or on the positions of their zeros. -/
 theorem exists_one_sub_mul_exp_mul_le_sq_norm_sectionValue (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ K, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ),
@@ -1241,18 +1283,19 @@ theorem exists_one_sub_mul_exp_mul_le_sq_norm_sectionValue (m₁ m₂ : ℕ) {c 
         linarith
     _ = M / 2 + A * (1 + M) * ε + B * ε := by simp only [A, B]; ring
 
-/-- **Uniform pointwise comparison of a vortex with its separated clusters.** For all degrees `m₁`
-and `m₂` and every rate `0 ≤ c < 1 / 2` there is a constant `K` with the following property. Let
-`y₁` and `y₂` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, let `x` be a `C²` vortex with `|α| → 1` at infinity and zero divisor
-`D₁ + D₂`, and suppose every zero of `D₁` is at distance at least `δ` from every zero of `D₂`.
-Then at every point
+/-- *Uniform pointwise comparison of a vortex with its separated clusters.* For all degrees
+{lean}`m₁` and {lean}`m₂` and every rate $`0 \le c < 1 / 2` there is a constant $`K` with the
+following property. Let $`y_1` and $`y_2` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, let $`x` be a $`C^2` vortex with
+$`|\alpha| \to 1` at infinity and zero divisor $`D_1 + D_2`, and suppose every zero of $`D_1` is at
+distance at least $`\delta` from every zero of $`D_2`. Then at every point
 
-`| |α_x|² - |α_{y₁}|² |α_{y₂}|² | ≤ K exp (-(c δ))`.
+$`\bigl| |\alpha_x|^2 - |\alpha_{y_1}|^2 |\alpha_{y_2}|^2 \bigr| \le K \exp (-(c \delta))`.
 
-This is the uniform counterpart of the `L¹` comparison
-`TauCeti.Vortex.exists_integral_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`. The constant depends
-only on `m₁`, `m₂` and `c`, not on the vortices or on the positions of their zeros. -/
+This is the uniform counterpart of the $`L^1` comparison
+{name}`TauCeti.Vortex.exists_integral_abs_sq_norm_sectionValue_sub_mul_le_mul_exp`. The constant
+depends only on {lean}`m₁`, {lean}`m₂` and {lean}`c`, not on the vortices or on the positions of
+their zeros. -/
 theorem exists_abs_sq_norm_sectionValue_sub_mul_le_mul_exp (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ K, ∀ (x y₁ y₂ : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ),

@@ -6,59 +6,69 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Manifold.Riemannian.MaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise bounds on the spinor components at large parameter
 
-On a closed symplectic four-manifold Taubes writes a solution of the large-parameter
-Seiberg–Witten equations as `Ψ = √r (α u₀ + β)`, where `u₀` spans the canonical line of the
-positive spinors, `α` is a section of the line `E` and `β` of `K⁻¹ E`. Projecting the
-Weitzenböck formula for `D_A Ψ = 0` onto the two summands, and using the curvature equation
-`F_A⁺ = q(Ψ) + F_{A₀}⁺ - i r ω / 4 + ρ`, gives
+On a closed symplectic four-manifold Taubes writes a solution of the large-parameter Seiberg–Witten
+equations as $`\Psi = \sqrt{r} (\alpha u_0 + \beta)`, where $`u_0` spans the canonical line of the
+positive spinors, $`\alpha` is a section of the line $`E` and $`\beta` of $`K^{-1} E`. Projecting
+the Weitzenböck formula for $`D_A \Psi = 0` onto the two summands, and using the curvature equation
+$`F_A^+ = q(\Psi) + F_{A_0}^+ - i r \omega / 4 + \rho`, gives
 
-`∇*∇ α + (r / 4) (|α|² + |β|² - 1) α = 𝔞`,  `∇*∇ β + (r / 4) (|α|² + |β|² + 1) β = 𝔟`,
+$`\nabla^*\nabla \alpha + (r / 4) (|\alpha|^2 + |\beta|^2 - 1) \alpha = \mathfrak{a}`,
+$`\nabla^*\nabla \beta + (r / 4) (|\alpha|^2 + |\beta|^2 + 1) \beta = \mathfrak{b}`,
 
-where the errors, which collect the derivatives of `u₀`, the curvature of `A₀` and the forcing
-`ρ`, satisfy `|𝔞| ≤ c (|∇_a β| + |α| + |β|)` and `|𝔟| ≤ c (|∇_a α| + |α| + |β|)` with a constant
-`c` independent of `r`. Taking the real inner product with `α` and using the identity
-`(1 / 2) d*d |α|² + |∇_a α|² = Re ⟪α, ∇*∇ α⟫`, and likewise for `β`, gives the two differential
-inequalities
+where the errors, which collect the derivatives of $`u_0`, the curvature of $`A_0` and the forcing
+$`\rho`, satisfy $`|\mathfrak{a}| \le c (|\nabla_a \beta| + |\alpha| + |\beta|)` and
+$`|\mathfrak{b}| \le c (|\nabla_a \alpha| + |\alpha| + |\beta|)` with a constant $`c` independent of
+$`r`. Taking the real inner product with $`\alpha` and using the identity
+$`(1 / 2) d^*d |\alpha|^2 + |\nabla_a \alpha|^2 = \operatorname{Re} \langle \alpha, \nabla^*\nabla \alpha \rangle`,
+and likewise for $`\beta`, gives the two differential inequalities
 
-`-Δ|α|² / 2 + |∇_a α|² + (r / 4) (|α|² + |β|² - 1) |α|² ≤ c |α| (|∇_a β| + |α| + |β|)`,
-`-Δ|β|² / 2 + |∇_a β|² + (r / 4) (|α|² + |β|² + 1) |β|² ≤ c |β| (|∇_a α| + |α| + |β|)`,
+$`-\Delta|\alpha|^2 / 2 + |\nabla_a \alpha|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 - 1) |\alpha|^2 \le c |\alpha| (|\nabla_a \beta| + |\alpha| + |\beta|)`,
+$`-\Delta|\beta|^2 / 2 + |\nabla_a \beta|^2 + (r / 4) (|\alpha|^2 + |\beta|^2 + 1) |\beta|^2 \le c |\beta| (|\nabla_a \alpha| + |\alpha| + |\beta|)`,
 
-where `Δ = div ∘ grad = -d*d` is the Laplace–Beltrami operator
-(`TauCeti.Manifold.laplaceBeltrami`). This file draws Taubes's first two pointwise bounds from
-these inequalities by the maximum principle on a compact boundaryless Riemannian manifold:
+where $`\Delta = \operatorname{div} \circ \operatorname{grad} = -d^*d` is the Laplace–Beltrami
+operator ({name}`TauCeti.Manifold.laplaceBeltrami`). This file draws Taubes's first two pointwise
+bounds from these inequalities by the maximum principle on a compact boundaryless Riemannian
+manifold:
 
-* `|α|² + |β|² ≤ 1 + (8 c + c²) / r` (`TauCeti.SeibergWitten.sq_add_sq_le_one_add_div`);
-* `|β|² ≤ (κ / r) max (1 - |α|²) 0 + C / r²` for every `κ ≥ 4 c²` and `r ≥ max 1 (16 c)`, with
-  `C` an explicit polynomial in `c` and `κ`
-  (`TauCeti.SeibergWitten.sq_le_div_mul_max_add_div_sq`).
+* $`|\alpha|^2 + |\beta|^2 \le 1 + (8 c + c^2) / r`
+  ({forward}`TauCeti.SeibergWitten.sq_add_sq_le_one_add_div`);
+* $`|\beta|^2 \le (\kappa / r) \max(1 - |\alpha|^2, 0) + C / r^2` for every $`\kappa \ge 4 c^2` and
+  $`r \ge \max 1 (16 c)`, with $`C` an explicit polynomial in $`c` and $`\kappa`
+  ({forward}`TauCeti.SeibergWitten.sq_le_div_mul_max_add_div_sq`).
 
-The constants depend only on `c` and `κ`, not on `r`, the manifold or the solution. The first bound
-comes from the sum of the two inequalities, which bounds the full spinor: a function `u`
-with `a u² - b u ≤ Δu` and `a > 0` is at most `max (b / a) 0`
-(`TauCeti.Manifold.le_max_div_zero_of_mul_sq_sub_mul_le_laplaceBeltrami`), because `Δu ≤ 0` at a
-maximum of `u`. The second applies the maximum principle to `|β|² - (κ / r) (1 - |α|²)`: at its
-maximum, if it is nonnegative, the damping `(r / 4) |α|² |β|²` of the `β` inequality cancels the
-term `(κ / 4) (1 - |α|²) |α|²` from the `α` inequality, and what is left forces `|β|² = O(r⁻²)`
-there.
+The constants depend only on $`c` and $`\kappa`, not on $`r`, the manifold or the solution. The
+first bound comes from the sum of the two inequalities, which bounds the full spinor: a function
+$`u` with $`a u^2 - b u \le \Delta u` and $`a > 0` is at most {forward_lean}`max (b / a) 0`
+({name}`TauCeti.Manifold.le_max_div_zero_of_mul_sq_sub_mul_le_laplaceBeltrami`), because
+$`\Delta u \le 0` at a maximum of $`u`. The second applies the maximum principle to
+$`|\beta|^2 - (\kappa / r) (1 - |\alpha|^2)`: at its maximum, if it is nonnegative, the damping
+$`(r / 4) |\alpha|^2 |\beta|^2` of the $`\beta` inequality cancels the term
+$`(\kappa / 4) (1 - |\alpha|^2) |\alpha|^2` from the $`\alpha` inequality, and what is left forces
+$`|\beta|^2 = O(r^{-2})` there.
 
-The functions `A`, `B`, `Dα`, `Dβ` in the statements stand for `|α|`, `|β|`, `|∇_a α|` and
-`|∇_a β|`. Only the squares `|α|²` and `|β|²` need to be `C²`, as they are for smooth `α` and `β`.
-The differential inequalities themselves are hypotheses: deriving them from the Dirac equation
-needs the Weitzenböck formula for the `Spinᶜ` Dirac operator, which is not part of this file.
+The functions $`A`, $`B`, $`D\alpha`, $`D\beta` in the statements stand for $`|\alpha|`, $`|\beta|`,
+$`|\nabla_a \alpha|` and $`|\nabla_a \beta|`. Only the squares $`|\alpha|^2` and $`|\beta|^2` need
+to be $`C^2`, as they are for smooth $`\alpha` and $`\beta`. The differential inequalities
+themselves are hypotheses: deriving them from the Dirac equation needs the Weitzenböck formula for
+the $`\operatorname{Spin}^c` Dirac operator, which is not part of this file.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.sq_add_sq_le_one_add_div`: `|α|² + |β|² ≤ 1 + (8 c + c²) / r`.
-* `TauCeti.SeibergWitten.sq_le_div_mul_max_add_div_sq`:
-  `|β|² ≤ (κ / r) max (1 - |α|²) 0 + C / r²`.
+* {forward}`TauCeti.SeibergWitten.sq_add_sq_le_one_add_div`:
+  $`|\alpha|^2 + |\beta|^2 \le 1 + (8 c + c^2) / r`.
+* {forward}`TauCeti.SeibergWitten.sq_le_div_mul_max_add_div_sq`:
+  $`|\beta|^2 \le (\kappa / r) \max(1 - |\alpha|^2, 0) + C / r^2`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
 * C. H. Taubes, *Seiberg–Witten invariants and pseudo-holomorphic subvarieties for self-dual,
   harmonic 2-forms*, Geom. Topol. 3 (1999), 167–210, Section 2.
@@ -79,10 +89,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
   [IsContMDiffRiemannianBundle I 1 E (fun x : M ↦ TangentSpace I x)] [CompactSpace M]
 
-/-- **Taubes's bound on the full spinor.** On a compact boundaryless Riemannian manifold, let
-`A`, `B`, `Dα`, `Dβ` stand for `|α|`, `|β|`, `|∇_a α|` and `|∇_a β|`, with `A²` and `B²` of class
-`C²`, and suppose they satisfy the projected Weitzenböck inequalities with constant `c ≥ 0`.
-Then `|α|² + |β|² ≤ 1 + (8 c + c²) / r`. -/
+/-- *Taubes's bound on the full spinor.* On a compact boundaryless Riemannian manifold, let
+{lean}`A`, {lean}`B`, {lean}`Dα`, {lean}`Dβ` stand for $`|\alpha|`, $`|\beta|`, $`|\nabla_a \alpha|`
+and $`|\nabla_a \beta|`, with $`A^2` and $`B^2` of class $`C^2`, and suppose they satisfy the
+projected Weitzenböck inequalities with constant $`c \ge 0`. Then
+$`|\alpha|^2 + |\beta|^2 \le 1 + (8 c + c^2) / r`. -/
 theorem sq_add_sq_le_one_add_div {A B Dα Dβ : M → ℝ} {r c : ℝ} (hr : 0 < r) (hc : 0 ≤ c)
     (hA : ContMDiff I 𝓘(ℝ) 2 fun x ↦ A x ^ 2) (hB : ContMDiff I 𝓘(ℝ) 2 fun x ↦ B x ^ 2)
     (hα : ∀ x, -laplaceBeltrami I (fun y ↦ A y ^ 2) x / 2 + Dα x ^ 2 +
@@ -104,10 +115,13 @@ theorem sq_add_sq_le_one_add_div {A B Dα Dβ : M → ℝ} {r c : ℝ} (hr : 0 <
   nlinarith [hα y, hβ y, sq_nonneg (Dβ y - c * A y / 2), sq_nonneg (Dα y - c * B y / 2),
     mul_nonneg hc (sq_nonneg (A y - B y)), mul_nonneg hr.le (sq_nonneg (B y))]
 
-/-- The pointwise step of Taubes's bound on `β`, at a point where
-`f = |β|² - (κ / r) (1 - |α|²)` is nonnegative and `Δf ≤ 0`: there `(r / 16) |β|² ≤ K₁ |α|²`, with
-`K₁ = κ c / r + κ² c² / (4 r²) + 8 c² / r + 8 κ² c² / r³`. The real numbers `A`, `B`, `Dα`, `Dβ`
-are the values of `|α|`, `|β|`, `|∇_a α|`, `|∇_a β|`, and `LA`, `LB` those of `Δ|α|²`, `Δ|β|²`. -/
+/-- The pointwise step of Taubes's bound on $`\beta`, at a point where
+$`f = |\beta|^2 - (\kappa / r) (1 - |\alpha|^2)` is nonnegative and $`\Delta f \le 0`: there
+$`(r / 16) |\beta|^2 \le K_1 |\alpha|^2`, with
+$`K_1 = \kappa c / r + \kappa^2 c^2 / (4 r^2) + 8 c^2 / r + 8 \kappa^2 c^2 / r^3`. The real numbers
+{lean}`A`, {lean}`B`, {lean}`Dα`, {lean}`Dβ` are the values of $`|\alpha|`, $`|\beta|`,
+$`|\nabla_a \alpha|`, $`|\nabla_a \beta|`, and {lean}`LA`, {lean}`LB` those of $`\Delta|\alpha|^2`,
+$`\Delta|\beta|^2`. -/
 private theorem div_mul_sq_le_of_add_div_mul_nonpos {A B Dα Dβ LA LB r c κ : ℝ} (hr : 0 < r)
     (hκc : 4 * c ^ 2 ≤ κ) (hrc : 16 * c ≤ r)
     (hα : -LA / 2 + Dα ^ 2 + r / 4 * (A ^ 2 + B ^ 2 - 1) * A ^ 2 ≤ c * A * (Dβ + A + B))
@@ -154,9 +168,10 @@ private theorem div_mul_sq_le_of_add_div_mul_nonpos {A B Dα Dβ LA LB r c κ : 
   nlinarith [mul_nonneg hκ (mul_nonneg (sq_nonneg A) (sq_nonneg B)), sq_nonneg (B ^ 2),
     mul_nonneg hr.le (sq_nonneg (B ^ 2))]
 
-/-- The arithmetic closing Taubes's bound on `β` at the maximum of
-`f = |β|² - (κ / r) (1 - |α|²)`: the pointwise step `(r / 16) |β|² ≤ K₁ |α|²` and the full-spinor
-bound `|α|² ≤ 1 + (8 c + c²) / r` give `f ≤ C / r²` for `r ≥ 1`. -/
+/-- The arithmetic closing Taubes's bound on $`\beta` at the maximum of
+$`f = |\beta|^2 - (\kappa / r) (1 - |\alpha|^2)`: the pointwise step
+$`(r / 16) |\beta|^2 \le K_1 |\alpha|^2` and the full-spinor bound
+$`|\alpha|^2 \le 1 + (8 c + c^2) / r` give $`f \le C / r^2` for $`r \ge 1`. -/
 private theorem sq_sub_div_mul_le_div_sq {A B r c κ : ℝ} (hr₁ : 1 ≤ r) (hc : 0 ≤ c) (hκ : 0 ≤ κ)
     (hb : r / 16 * B ^ 2 ≤
       (κ * c / r + κ ^ 2 * c ^ 2 / (4 * r ^ 2) + 8 * c ^ 2 / r + 8 * κ ^ 2 * c ^ 2 / r ^ 3) *
@@ -201,15 +216,17 @@ private theorem sq_sub_div_mul_le_div_sq {A B r c κ : ℝ} (hr₁ : 1 ≤ r) (h
   rw [le_div_iff₀ (by positivity)]
   nlinarith [hb', hκs]
 
-/-- **Taubes's bound on `β`.** On a compact boundaryless Riemannian manifold, let `A`, `B`, `Dα`,
-`Dβ` stand for `|α|`, `|β|`, `|∇_a α|` and `|∇_a β|`, with `A²` and `B²` of class `C²`, and
-suppose they satisfy the projected Weitzenböck inequalities with constant `c ≥ 0`. Then for every
-`κ ≥ 4 c²` and every `r ≥ max 1 (16 c)`,
+/-- *Taubes's bound on $`\beta`.* On a compact boundaryless Riemannian manifold, let {lean}`A`,
+{lean}`B`, {lean}`Dα`, {lean}`Dβ` stand for $`|\alpha|`, $`|\beta|`, $`|\nabla_a \alpha|` and
+$`|\nabla_a \beta|`, with $`A^2` and $`B^2` of class $`C^2`, and suppose they satisfy the projected
+Weitzenböck inequalities with constant $`c \ge 0`. Then for every $`\kappa \ge 4 c^2` and every
+$`r \ge \max 1 (16 c)`,
 
-`|β|² ≤ (κ / r) max (1 - |α|²) 0 + C / r²`,
+$`|\beta|^2 \le (\kappa / r) \max(1 - |\alpha|^2, 0) + C / r^2`,
 
-with `C = (16 κ c + 128 c² + 132 κ² c²) (1 + 8 c + c²) + κ (8 c + c²)`. In terms of the vacuum
-defect `w₊ = max (1 - |α|²) 0` this is `|β|² ≤ (κ / r) w₊ + C / r²`. -/
+with $`C = (16 \kappa c + 128 c^2 + 132 \kappa^2 c^2) (1 + 8 c + c^2) + \kappa (8 c + c^2)`. In
+terms of the vacuum defect $`w_+ = \max(1 - |\alpha|^2, 0)` this is
+$`|\beta|^2 \le (\kappa / r) w_+ + C / r^2`. -/
 theorem sq_le_div_mul_max_add_div_sq {A B Dα Dβ : M → ℝ} {r c κ : ℝ} (hc : 0 ≤ c)
     (hκc : 4 * c ^ 2 ≤ κ) (hr₁ : 1 ≤ r) (hrc : 16 * c ≤ r)
     (hA : ContMDiff I 𝓘(ℝ) 2 fun x ↦ A x ^ 2) (hB : ContMDiff I 𝓘(ℝ) 2 fun x ↦ B x ^ 2)

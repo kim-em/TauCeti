@@ -8,75 +8,81 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Dirac.ScalarOneForm
 public import TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Weitzenbock
 import TauCeti.LinearAlgebra.CliffordAlgebra.Bivector.OrthonormalBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's vector equation for the large-parameter equations on a manifold
 
-On a symplectic four-manifold Taubes writes a solution of the Seiberg–Witten equations perturbed
-by `r ω` through its normalized spinor `χ = φ + β`, `φ = P_α χ` on the canonical line and
-`β = P_β χ` on its complement. His coarse pointwise bounds rest on a second-order equation of
-Ginzburg–Landau type for the whole spinor,
+On a symplectic four-manifold Taubes writes a solution of the Seiberg–Witten equations perturbed by
+$`r \omega` through its normalized spinor $`\chi = \varphi + \beta`, $`\varphi = P_{\alpha} \chi` on
+the canonical line and $`\beta = P_{\beta} \chi` on its complement. His coarse pointwise bounds rest
+on a second-order equation of Ginzburg–Landau type for the whole spinor,
 
-`∇*∇χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + 𝔯 = 0`,   `|𝔯| ≤ K |χ|`,
+$`\nabla^* \nabla \chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \mathfrak{r} = 0`,
+$`|\mathfrak{r}| \le K |\chi|`,
 
-the hypothesis `heq` of the projected Weitzenböck inequalities
-(`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`,
-`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_complement`). In a flat chart
-this equation is `TauCeti.SeibergWitten.sum_covariantDeriv_eq_of_add_hodgeStar_eq`. This file
-derives it on a Riemannian manifold, from the Dirac equation and the curvature equation.
+the hypothesis heq of the projected Weitzenböck inequalities
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Projected.Weitzenbock")}`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_canonical`,
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Projected.Weitzenbock")}`TauCeti.SeibergWitten.neg_laplaceBeltrami_norm_sq_div_two_add_le_complement`).
+In a flat chart this equation is
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.FlatWeitzenbock")}`TauCeti.SeibergWitten.sum_covariantDeriv_eq_of_add_hodgeStar_eq`.
+This file derives it on a Riemannian manifold, from the Dirac equation and the curvature equation.
 
-**Setting.** `V` is a Riemannian vector bundle over `M` with Clifford multiplication `c`, a field
-`J` of complex structures commuting with `c` (multiplication by `i`), and a reference connection
-`∇` compatible with `c` and the Levi-Civita connection, such as the spin connection of the
-canonical connection `A₀`. A connection `A₀ + 2 i b` on the determinant line gives the spinor
-connection `∇' = ∇ + b ⊗ J` (`CovariantDerivative.smulRightOneForm`), whose Dirac operator `D'`
-satisfies the twisted Weitzenböck formula (`CovariantDerivative.`
-`roughLaplacian_addOneForm_smulRightOneForm_add_add_eq_zero_of_diracOperator_eq_zero`): a
-solution of `D' χ = 0` has
+*Setting.* $`V` is a Riemannian vector bundle over $`M` with Clifford multiplication $`c`, a field
+$`J` of complex structures commuting with $`c` (multiplication by $`i`), and a reference connection
+$`\nabla` compatible with $`c` and the Levi-Civita connection, such as the spin connection of the
+canonical connection $`A_0`. A connection $`A_0 + 2 i b` on the determinant line gives the spinor
+connection $`\nabla' = \nabla + b \otimes J` ({name}`CovariantDerivative.smulRightOneForm`), whose
+Dirac operator $`D'` satisfies the twisted Weitzenböck formula ({name}`CovariantDerivative`
+{name (full := CovariantDerivative.roughLaplacian_addOneForm_smulRightOneForm_add_add_eq_zero_of_diracOperator_eq_zero)}`roughLaplacian_addOneForm_smulRightOneForm_add_add_eq_zero_of_diracOperator_eq_zero`):
+a solution of $`D' \chi = 0` has
 
-`∇'*∇'χ + (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R^∇(eᵢ, eⱼ) χ + (1 / 2) ∑ᵢ ∑ⱼ db(eᵢ, eⱼ) c(eᵢ) c(eⱼ) J χ = 0`.
+$`\nabla'^* \nabla' \chi + (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R^{\nabla}(e_i, e_j) \chi + (1 / 2) \sum_i \sum_j db(e_i, e_j) c(e_i) c(e_j) J \chi = 0`.
 
-The curvature `R^∇` of the reference connection enters as a term of order zero, bounded
-independently of `r`.
+The curvature $`R^{\nabla}` of the reference connection enters as a term of order zero, bounded
+independently of $`r`.
 
-**The Clifford frame.** The curvature equation is a statement about the model Clifford module:
-at the point `x` the tangent space is identified with an oriented Euclidean four-space `U` by a
-linear isometry `τ`, and the fibre `V x` with a Hermitian Clifford module `W` by a real linear
-isometry `κ` carrying `c` to the model Clifford multiplication and `J` to multiplication by `i`.
-For the spinor bundle of a `Spinᶜ` structure such a frame is the reading of the fibre in a frame
-of the principal bundle. Through it, `db` at `x` is a two-vector `G` of `U`, characterized by
-`⟪G, τ u ∧ τ v⟫ = db(u, v)`, and `χ(x)` is a positive half-spinor `χ₀`. Then the twisting term is
-the model Clifford action `C(iG) χ₀`
-(`CliffordAlgebra.sum_sum_inner_smul_ι_apply_ι_apply`), and under the curvature equation
-`G + ⋆G = r q(χ₀) - (r / 4) Ω + η`, for any two-vector `Ω`, it is
-`(r / 4) (|χ₀|² - 1) χ₀ + (r / 2) P_β χ₀ + (1 / 2) C(iη) χ₀` with `P_β = P(-Ω)`
-(`TauCeti.SeibergWitten.cliffordRestriction_apply_of_add_hodgeStar_eq`). When `Ω` is self-dual
-with `|Ω|² = 2`, such as the model two-vector of the normalized symplectic form, `P_β` is the
-orthogonal projection onto the complement of the canonical line
-(`TauCeti.SeibergWitten.isStarProjection_cliffordProjection`). With imaginary forms
-indexed by real forms as elsewhere, this curvature equation is Taubes's
-`F_A⁺ = q(Ψ) + F_{A₀}⁺ - i r ω / 4 + η` for `A = A₀ + 2 i b` and `Ψ = √r χ`, since
-`F_A - F_{A₀} = 2 i db` and `2 (db)⁺ = G + ⋆G`.
+*The Clifford frame.* The curvature equation is a statement about the model Clifford module: at the
+point $`x` the tangent space is identified with an oriented Euclidean four-space $`U` by a linear
+isometry $`\tau`, and the fibre $`V(x)` with a Hermitian Clifford module $`W` by a real linear
+isometry $`\kappa` carrying $`c` to the model Clifford multiplication and $`J` to multiplication by
+$`i`. For the spinor bundle of a $`\operatorname{Spin}^c` structure such a frame is the reading of
+the fibre in a frame of the principal bundle. Through it, $`db` at $`x` is a two-vector $`G` of
+$`U`, characterized by $`\langle G, \tau(u) \wedge \tau(v) \rangle = db(u, v)`, and $`\chi(x)` is a
+positive half-spinor $`\chi_0`. Then the twisting term is the model Clifford action $`C(iG) \chi_0`
+({name}`CliffordAlgebra.sum_sum_inner_smul_ι_apply_ι_apply`), and under the curvature equation
+$`G + \star G = r q(\chi_0) - (r / 4) \Omega + \eta`, for any two-vector $`\Omega`, it is
+$`(r / 4) (|\chi_0|^2 - 1) \chi_0 + (r / 2) P_{\beta} \chi_0 + (1 / 2) C(i\eta) \chi_0` with
+$`P_{\beta} = P(-\Omega)`
+({name}`TauCeti.SeibergWitten.cliffordRestriction_apply_of_add_hodgeStar_eq`). When $`\Omega` is
+self-dual with $`|\Omega|^2 = 2`, such as the model two-vector of the normalized symplectic form,
+$`P_{\beta}` is the orthogonal projection onto the complement of the canonical line
+({name}`TauCeti.SeibergWitten.isStarProjection_cliffordProjection`). With imaginary forms indexed by
+real forms as elsewhere, this curvature equation is Taubes's
+$`F_A^+ = q(\Psi) + F_{A_0}^+ - i r \omega / 4 + \eta` for $`A = A_0 + 2 i b` and
+$`\Psi = \sqrt{r} \chi`, since $`F_A - F_{A_0} = 2 i db` and $`2 (db)^+ = G + \star G`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.map_inv_two_smul_sum_sum_eq_cliffordRestriction_apply`: in a Clifford
-  frame, the twisting term of the Weitzenböck formula is the model Clifford action of the
+* {forward}`TauCeti.SeibergWitten.map_inv_two_smul_sum_sum_eq_cliffordRestriction_apply`: in a
+  Clifford frame, the twisting term of the Weitzenböck formula is the model Clifford action of the
   curvature.
-* `TauCeti.SeibergWitten.roughLaplacian_add_smul_add_smul_add_eq_zero_of_diracOperator_eq_zero`:
+* {forward}`TauCeti.SeibergWitten.roughLaplacian_add_smul_add_smul_add_eq_zero_of_diracOperator_eq_zero`:
   Taubes's vector equation at a point, with the remainder
-  `𝔯 = (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R^∇(eᵢ, eⱼ) χ + κ⁻¹ ((1 / 2) C(iη) χ₀)`.
-* `TauCeti.SeibergWitten.norm_add_symm_cliffordRestriction_le`: the bound
-  `|𝔯| ≤ (K + (√2 / 2) |η|) |χ|` on that remainder, given
-  `|(1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R^∇(eᵢ, eⱼ) χ| ≤ K |χ|`.
+  $`\mathfrak{r} = (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R^{\nabla}(e_i, e_j) \chi + \kappa^{-1}((1 / 2) C(i\eta) \chi_0)`.
+* {forward}`TauCeti.SeibergWitten.norm_add_symm_cliffordRestriction_le`: the bound
+  $`|\mathfrak{r}| \le (K + (\sqrt{2} / 2) |\eta|) |\chi|` on that remainder, given
+  $`|(1 / 2) \sum_i \sum_j c(e_i) c(e_j) R^{\nabla}(e_i, e_j) \chi| \le K |\chi|`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 2.
-* C. H. Taubes, *The Seiberg–Witten invariants and symplectic forms*, Math. Res. Lett. 1 (1994),
+* C. H. Taubes, _The Seiberg–Witten invariants and symplectic forms_, Math. Res. Lett. 1 (1994),
   809–822.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Appendix D.
 -/
 
@@ -103,17 +109,19 @@ section Frame
 variable {T S : Type*} [NormedAddCommGroup T] [InnerProductSpace ℝ T]
   [NormedAddCommGroup S] [NormedSpace ℝ S]
 
-/-- **The twisting term in a Clifford frame.** Let `τ : T ≃ U` and `κ : S ≃ W` identify a
-Euclidean space `T`, such as the tangent space at a point, and a space `S` with a Clifford
-multiplication `c` and an endomorphism `J`, such as the fibre of a Clifford module bundle, with a
-model Clifford module, carrying `c` to the model Clifford multiplication and `J` to multiplication
-by `i`. Let `G` be the two-vector of `U` reading the two-form `F` of `T`,
-`⟪G, τ u ∧ τ v⟫ = F(u, v)`. Then for a positive half-spinor `χ₀ = κ s`,
+/-- *The twisting term in a Clifford frame.* Let $`\tau : T \simeq U` and $`\kappa : S \simeq W`
+identify a Euclidean space {lean}`T`, such as the tangent space at a point, and a space {lean}`S`
+with a Clifford multiplication {lean}`c` and an endomorphism {lean}`J`, such as the fibre of a
+Clifford module bundle, with a model Clifford module, carrying {lean}`c` to the model Clifford
+multiplication and {lean}`J` to multiplication by $`i`. Let {lean}`G` be the two-vector of {lean}`U`
+reading the two-form {lean}`F` of {lean}`T`, $`\langle G, \tau(u) \wedge \tau(v) \rangle = F(u, v)`.
+Then for a positive half-spinor {lean}`χ₀ = κ s`,
 
-`κ ((1 / 2) ∑ᵢ ∑ⱼ F(eᵢ, eⱼ) c(eᵢ) c(eⱼ) J s) = C(iG) χ₀`
+$`\kappa((1 / 2) \sum_i \sum_j F(e_i, e_j) c(e_i) c(e_j) J s) = C(iG) \chi_0`
 
-for every orthonormal basis `eᵢ` of `T`: the twisting term of the Weitzenböck formula of a Dirac
-operator twisted by a one-form with differential `F` is the Clifford action of `F`. -/
+for every orthonormal basis $`e_i` of {lean}`T`: the twisting term of the Weitzenböck formula of a
+Dirac operator twisted by a one-form with differential {lean}`F` is the Clifford action of
+{lean}`F`. -/
 theorem map_inv_two_smul_sum_sum_eq_cliffordRestriction_apply (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     {c : T →L[ℝ] S →L[ℝ] S} {J : S →L[ℝ] S} (τ : T ≃ₗᵢ[ℝ] U) (κ : S ≃ₗᵢ[ℝ] W)
     (hκc : ∀ v s, κ (c v s) = ρ (ι Q (τ v)) (κ s)) (hκJ : ∀ s, κ (J s) = Complex.I • κ s)
@@ -129,12 +137,13 @@ theorem map_inv_two_smul_sum_sum_eq_cliffordRestriction_apply (hQ : ∀ v, Q v =
   rw [h, coe_cliffordRestriction_apply, map_smul, smul_smul,
     inv_mul_cancel₀ (two_ne_zero (α := ℝ)), one_smul]
 
-/-- **The remainder of Taubes's vector equation is bounded by the spinor.** In the setting of
-`TauCeti.SeibergWitten.roughLaplacian_add_smul_add_smul_add_eq_zero_of_diracOperator_eq_zero`, if
-the curvature term of the reference connection satisfies
-`|(1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R^∇(eᵢ, eⱼ) s| ≤ K |s|`, then the remainder
-`𝔯 = (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R^∇(eᵢ, eⱼ) s + κ⁻¹ ((1 / 2) C(iη) χ₀)` satisfies
-`|𝔯| ≤ (K + (√2 / 2) |η|) |s|`, with a constant independent of the parameter `r`. -/
+/-- *The remainder of Taubes's vector equation is bounded by the spinor.* In the setting of
+{forward}`TauCeti.SeibergWitten.roughLaplacian_add_smul_add_smul_add_eq_zero_of_diracOperator_eq_zero`,
+if the curvature term of the reference connection satisfies
+$`|(1 / 2) \sum_i \sum_j c(e_i) c(e_j) R^{\nabla}(e_i, e_j) s| \le K |s|`, then the remainder
+$`\mathfrak{r} = (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R^{\nabla}(e_i, e_j) s + \kappa^{-1}((1 / 2) C(i\eta) \chi_0)`
+satisfies $`|\mathfrak{r}| \le (K + (\sqrt{2} / 2) |\eta|) |s|`, with a constant independent of the
+parameter $`r`. -/
 theorem norm_add_symm_cliffordRestriction_le (hQ : ∀ v, Q v = -‖v‖ ^ 2)
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v)) (κ : S ≃ₗᵢ[ℝ] W) {s A : S}
     {χ₀ : positiveHalfSpinors o ρ} (hχ₀ : κ s = χ₀) {K : ℝ} (hA : ‖A‖ ≤ K * ‖s‖)
@@ -169,25 +178,28 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [IsManifold I ∞ M] [T2Space M] [FiniteDimensional ℝ F] [ContMDiffVectorBundle ∞ F V I]
   [IsContMDiffRiemannianBundle I ∞ E (fun x : M ↦ TangentSpace I x)]
 
-/-- **Taubes's vector equation on a manifold.** Let `∇` be a smooth connection on `V` compatible
-with the Clifford multiplication `c` (with `c(v)² = -⟪v, v⟫` at `x`) and with a metric connection
-`∇ᵀ` on the tangent bundle whose torsion vanishes at `x`, let `J` be a smooth field of
-endomorphisms commuting with `c` at `x` and parallel along `χ` at `x`, and let `b` be a smooth real
-one-form. Suppose that the Dirac operator of `∇' = ∇ + b ⊗ J` annihilates the smooth section `χ`
-near `x`. Read `x` in a Clifford frame `(τ, κ)` of a model Clifford module, in which `χ(x)` is the
-positive half-spinor `χ₀` and `db` at `x` is the two-vector `G`, and suppose that `G` satisfies the
-large-parameter curvature equation `G + ⋆G = r q(χ₀) - (r / 4) Ω + η` for some two-vector `Ω`.
-Then at `x`
+/-- *Taubes's vector equation on a manifold.* Let $`\nabla` be a smooth connection on {lean}`V`
+compatible with the Clifford multiplication {lean}`c` (with $`c(v)^2 = -\langle v, v \rangle` at
+{lean}`x`) and with a metric connection $`\nabla^T` on the tangent bundle whose torsion vanishes at
+{lean}`x`, let {lean}`J` be a smooth field of endomorphisms commuting with {lean}`c` at {lean}`x`
+and parallel along $`\chi` at {lean}`x`, and let {lean}`b` be a smooth real one-form. Suppose that
+the Dirac operator of $`\nabla' = \nabla + b \otimes J` annihilates the smooth section $`\chi` near
+{lean}`x`. Read {lean}`x` in a Clifford frame $`(\tau, \kappa)` of a model Clifford module, in which
+$`\chi(x)` is the positive half-spinor {lean}`χ₀` and $`db` at {lean}`x` is the two-vector
+{lean}`G`, and suppose that {lean}`G` satisfies the large-parameter curvature equation
+$`G + \star G = r q(\chi_0) - (r / 4) \Omega + \eta` for some two-vector {lean}`Ω`. Then at
+{lean}`x`
 
-`∇'*∇'χ + (r / 4) (|χ|² - 1) χ + (r / 2) β + 𝔯 = 0`,
+$`\nabla'^* \nabla' \chi + (r / 4) (|\chi|^2 - 1) \chi + (r / 2) \beta + \mathfrak{r} = 0`,
 
-where `β = κ⁻¹ (P_β χ₀)` with `P_β = P(-Ω)`, and
-`𝔯 = (1 / 2) ∑ᵢ ∑ⱼ c(eᵢ) c(eⱼ) R^∇(eᵢ, eⱼ) χ + κ⁻¹ ((1 / 2) C(iη) χ₀)` collects the curvature of
-the reference connection and the forcing, for every orthonormal basis `eᵢ` of `T_x M`. No
-normalization of `Ω` is needed. When `Ω` is self-dual with `‖Ω‖² = 2`, as for the model two-vector
-of the normalized symplectic form, `P_β` is the orthogonal projection onto the complement of the
-canonical line (`TauCeti.SeibergWitten.isStarProjection_cliffordProjection`), so `β` is the
-component of `χ` along that complement. -/
+where $`\beta = \kappa^{-1}(P_{\beta} \chi_0)` with $`P_{\beta} = P(-\Omega)`, and
+$`\mathfrak{r} = (1 / 2) \sum_i \sum_j c(e_i) c(e_j) R^{\nabla}(e_i, e_j) \chi + \kappa^{-1}((1 / 2) C(i\eta) \chi_0)`
+collects the curvature of the reference connection and the forcing, for every orthonormal basis
+$`e_i` of $`T_x M`. No normalization of {lean}`Ω` is needed. When {lean}`Ω` is self-dual with
+$`\|\Omega\|^2 = 2`, as for the model two-vector of the normalized symplectic form, $`P_{\beta}` is
+the orthogonal projection onto the complement of the canonical line
+({name}`TauCeti.SeibergWitten.isStarProjection_cliffordProjection`), so $`\beta` is the component of
+$`\chi` along that complement. -/
 theorem roughLaplacian_add_smul_add_smul_add_eq_zero_of_diracOperator_eq_zero
     (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2 = finrank ℝ U)
     (hρ : ∀ v, LinearMap.adjoint (ρ (ι Q v)) = -ρ (ι Q v))

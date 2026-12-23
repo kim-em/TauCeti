@@ -9,65 +9,73 @@ public import TauCeti.Analysis.PDE.Vortex.Dilation.Basic
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts
 import TauCeti.MeasureTheory.Integral.Dilation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The deformation complex of the plane vortex equation at every coupling
 
-A field `x = (b₁, b₂, p, q)` represents the connection `a = i (b₁ ds + b₂ dt)` and the section
-`α = 2 (p + i q)`. The plane vortex equation with coupling `c` is `∂bar_a α = 0`,
-`*iF_a = c (1 - |α|²) / 8` (`TauCeti.Vortex.coupledEquation c`). It arises at `c = 2 r` on the
-normal plane of a pseudoholomorphic curve, before the dilation `w = √(2 r) z` normalizes the
-coupling to one. At coupling `c` the natural metric on variations `(δb, δα)` is the coefficient
-metric `|δb|² + c |δα|² / 4` (`TauCeti.Vortex.coupledMetric c`), which at `c = 2 r = λ²` is the
-metric `|b|² + λ² |ζ|² / 4` of the gauge slice of Taubes's gluing construction. For `c = 1` it is
-the Euclidean metric of the field coordinates.
+A field $`x = (b_1, b_2, p, q)` represents the connection $`a = i (b_1 \, ds + b_2 \, dt)` and the
+section $`\alpha = 2 (p + i q)`. The plane vortex equation with coupling $`c` is
+$`\bar\partial_a \alpha = 0`, $`* i F_a = c (1 - |\alpha|^2) / 8`
+({forward_lean}`TauCeti.Vortex.coupledEquation c`). It arises at $`c = 2 r` on the normal plane of a
+pseudoholomorphic curve, before the dilation $`w = \sqrt{2 r} z` normalizes the coupling to one. At
+coupling $`c` the natural metric on variations $`(\delta b, \delta\alpha)` is the coefficient metric
+$`|\delta b|^2 + c |\delta\alpha|^2 / 4` ({forward_lean}`TauCeti.Vortex.coupledMetric c`), which at
+$`c = 2 r = \lambda^2` is the metric $`|b|^2 + \lambda^2 |\zeta|^2 / 4` of the gauge slice of
+Taubes's gluing construction. For $`c = 1` it is the Euclidean metric of the field coordinates.
 
-The gauge-fixed linearization at coupling `c` (`TauCeti.Vortex.coupledGaugeFixedOperator c`) has
-gauge-fixing row `d₀*_c y = ∂₁ y₀ + ∂₂ y₁ + c (p y₃ - q y₂)` and the three rows of the linearized
-coupled equation. This file proves that it is the gauge-fixed operator of a deformation complex for
-that metric:
+The gauge-fixed linearization at coupling $`c`
+({forward_lean}`TauCeti.Vortex.coupledGaugeFixedOperator c`) has gauge-fixing row
+$`d_0^{*_c} y = \partial_1 y_0 + \partial_2 y_1 + c (p y_3 - q y_2)` and the three rows of the
+linearized coupled equation. This file proves that it is the gauge-fixed operator of a deformation
+complex for that metric:
 
-* `d₀*_c` is the formal `L²` adjoint of the infinitesimal gauge action
-  `d₀ f = (-∂₁ f, -∂₂ f, -q f, p f)` (`TauCeti.Vortex.gaugeDirection`) for the coefficient metric
-  at coupling `c`: `∫ f d₀*_c y = ∫ ⟨d₀ f, y⟩_c`
-  (`TauCeti.Vortex.integral_mul_coupledGaugeFixedOperator_apply_zero`), from the pointwise Green
-  identity `TauCeti.Vortex.mul_coupledGaugeFixedOperator_apply_zero_eq`;
-* the linearized coupled equation kills the gauge directions at a solution, `d₁ d₀ = 0`, and
-  `d₀*_c d₀` is the gauge Laplacian `-Δ + c |α|² / 4`
-  (`TauCeti.Vortex.coupledGaugeFixedOperator_gaugeDirection`,
-  `TauCeti.Vortex.coupledGaugeFixedOperator_gaugeDirection_of_coupledEquation_eq_zero`).
+* $`d_0^{*_c}` is the formal $`L^2` adjoint of the infinitesimal gauge action
+  $`d_0 f = (-\partial_1 f, -\partial_2 f, -q f, p f)` ({name}`TauCeti.Vortex.gaugeDirection`) for
+  the coefficient metric at coupling $`c`: $`\int f \, d_0^{*_c} y = \int \langle d_0 f, y\rangle_c`
+  ({forward}`TauCeti.Vortex.integral_mul_coupledGaugeFixedOperator_apply_zero`), from the pointwise
+  Green identity {forward}`TauCeti.Vortex.mul_coupledGaugeFixedOperator_apply_zero_eq`;
+* the linearized coupled equation kills the gauge directions at a solution, $`d_1 d_0 = 0`, and
+  $`d_0^{*_c} d_0` is the gauge Laplacian $`-\Delta + c |\alpha|^2 / 4`
+  ({forward}`TauCeti.Vortex.coupledGaugeFixedOperator_gaugeDirection`,
+  {forward}`TauCeti.Vortex.coupledGaugeFixedOperator_gaugeDirection_of_coupledEquation_eq_zero`).
 
-Under the dilation `z ↦ t z` (`TauCeti.Vortex.dilateField`) the coefficient metric at coupling
-`t² c` of two pulled-back variations is `t²` times the metric at coupling `c`
-(`TauCeti.Vortex.coupledMetric_dilateField`). This is the same factor `t²` by which the gauge row
-scales (`TauCeti.Vortex.coupledGaugeFixedOperator_dilateField`), so the adjoint identities at the
-couplings `c` and `t² c` correspond under the dilation. For `c = 1` these are the identities
-`TauCeti.Vortex.integral_mul_gaugeAdjoint`, `TauCeti.Vortex.linearizedEquation_gaugeDirection` and
-`TauCeti.Vortex.gaugeAdjoint_gaugeDirection` of the normalized equation.
+Under the dilation $`z \mapsto t z` ({name}`TauCeti.Vortex.dilateField`) the coefficient metric at
+coupling $`t^2 c` of two pulled-back variations is $`t^2` times the metric at coupling $`c`
+({forward}`TauCeti.Vortex.coupledMetric_dilateField`). This is the same factor $`t^2` by which the
+gauge row scales ({name}`TauCeti.Vortex.coupledGaugeFixedOperator_dilateField`), so the adjoint
+identities at the couplings $`c` and $`t^2 c` correspond under the dilation. For $`c = 1` these are
+the identities {name}`TauCeti.Vortex.integral_mul_gaugeAdjoint`,
+{name}`TauCeti.Vortex.linearizedEquation_gaugeDirection` and
+{name}`TauCeti.Vortex.gaugeAdjoint_gaugeDirection` of the normalized equation.
 
-**The formal adjoint.** For the coefficient metric at coupling `c` on the variations and on the
-target `ℝ ⊕ ℝ ⊕ ℂ` alike, the whole operator `L_c` has the formal adjoint `L_c^†`
-(`TauCeti.Vortex.coupledGaugeFixedAdjoint c`): `∫ ⟨L_c y, η⟩_c = ∫ ⟨y, L_c^† η⟩_c`
-(`TauCeti.Vortex.integral_coupledMetric_coupledGaugeFixedOperator`), from the pointwise Green
-identity `TauCeti.Vortex.coupledMetric_coupledGaugeFixedOperator_eq`. It is the normalized adjoint
-`L_x*` (`TauCeti.Vortex.gaugeFixedAdjoint`) with the factor `c` on the section values in its two
-connection rows, and it is `L_x*` at `c = 1`. These are the metrics for which the dilation acts by
-constant factors: the adjoint at the dilated field and coupling `t² c` has the row weights
-`(t², t², t, t)` of the operator (`TauCeti.Vortex.coupledGaugeFixedAdjoint_dilateField`). With
-the change of area `t⁻²` of the plane, the `L²` pairing of dilated variations for the metric at
-coupling `t² c` is the pairing before dilation at coupling `c`
-(`TauCeti.Vortex.integral_coupledMetric_dilateField`), while the `L²` pairings of the images
-under `L_c` and `L_c^†` acquire the factor `t²`
-(`TauCeti.Vortex.integral_coupledMetric_coupledGaugeFixedOperator_dilateField`,
-`TauCeti.Vortex.integral_coupledMetric_coupledGaugeFixedAdjoint_dilateField`). At `c = 1` and
-`t² = 2 r` these compare the gauge-fixed operator of the coupled equation and its adjoint in the
-physical coordinate, in the `L²` norms of the gauge slice, with those of the plane vortex.
+*The formal adjoint.* For the coefficient metric at coupling $`c` on the variations and on the
+target $`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}` alike, the whole operator $`L_c` has the
+formal adjoint $`L_c^\dagger` ({forward_lean}`TauCeti.Vortex.coupledGaugeFixedAdjoint c`):
+$`\int \langle L_c y, \eta\rangle_c = \int \langle y, L_c^\dagger \eta\rangle_c`
+({forward}`TauCeti.Vortex.integral_coupledMetric_coupledGaugeFixedOperator`), from the pointwise
+Green identity {forward}`TauCeti.Vortex.coupledMetric_coupledGaugeFixedOperator_eq`. It is the
+normalized adjoint $`L_x^*` ({name}`TauCeti.Vortex.gaugeFixedAdjoint`) with the factor $`c` on the
+section values in its two connection rows, and it is $`L_x^*` at $`c = 1`. These are the metrics for
+which the dilation acts by constant factors: the adjoint at the dilated field and coupling $`t^2 c`
+has the row weights $`(t^2, t^2, t, t)` of the operator
+({forward}`TauCeti.Vortex.coupledGaugeFixedAdjoint_dilateField`). With the change of area $`t^{-2}`
+of the plane, the $`L^2` pairing of dilated variations for the metric at coupling $`t^2 c` is the
+pairing before dilation at coupling $`c`
+({forward}`TauCeti.Vortex.integral_coupledMetric_dilateField`), while the $`L^2` pairings of the
+images under $`L_c` and $`L_c^\dagger` acquire the factor $`t^2`
+({forward}`TauCeti.Vortex.integral_coupledMetric_coupledGaugeFixedOperator_dilateField`,
+{forward}`TauCeti.Vortex.integral_coupledMetric_coupledGaugeFixedAdjoint_dilateField`). At $`c = 1`
+and $`t^2 = 2 r` these compare the gauge-fixed operator of the coupled equation and its adjoint in
+the physical coordinate, in the $`L^2` norms of the gauge slice, with those of the plane vortex.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -80,14 +88,16 @@ namespace TauCeti.Vortex
 open Complex MeasureTheory
 open scoped Laplacian RealInnerProductSpace
 
-/-! ### The coefficient metric at coupling `c` -/
+/-! ### The coefficient metric at coupling $`c` -/
 
-/-- **The coefficient metric at coupling `c`** on variations `u = (δb₁, δb₂, δp, δq)` of a vortex
-field: `⟨u, v⟩_c = u₀ v₀ + u₁ v₁ + c (u₂ v₂ + u₃ v₃)`, that is `|δb|² + c |δα|² / 4` for the
-section `α = 2 (p + i q)`. For `c = 1` it is the Euclidean inner product (`coupledMetric_one`), and
-for `c > 0` it is positive definite (`coupledMetric_apply_self_pos`). The gauge-fixing row of
-`coupledGaugeFixedOperator c` is the formal adjoint of the gauge action for this metric
-(`integral_mul_coupledGaugeFixedOperator_apply_zero`). -/
+/-- *The coefficient metric at coupling {lean}`c`* on variations
+$`u = (\delta b_1, \delta b_2, \delta p, \delta q)` of a vortex field:
+$`\langle u, v\rangle_c = u_0 v_0 + u_1 v_1 + c (u_2 v_2 + u_3 v_3)`, that is
+$`|\delta b|^2 + c |\delta\alpha|^2 / 4` for the section $`\alpha = 2 (p + i q)`. For $`c = 1` it is
+the Euclidean inner product ({forward}`coupledMetric_one`), and for $`c > 0` it is positive definite
+({forward}`coupledMetric_apply_self_pos`). The gauge-fixing row of
+{lean}`coupledGaugeFixedOperator c` is the formal adjoint of the gauge action for this metric
+({forward}`integral_mul_coupledGaugeFixedOperator_apply_zero`). -/
 def coupledMetric (c : ℝ) : LinearMap.BilinForm ℝ (EuclideanSpace ℝ (Fin 4)) :=
   LinearMap.mk₂ ℝ (fun u v ↦ u 0 * v 0 + u 1 * v 1 + c * (u 2 * v 2 + u 3 * v 3))
     (fun _ _ _ ↦ by simp only [PiLp.add_apply]; ring)
@@ -95,13 +105,13 @@ def coupledMetric (c : ℝ) : LinearMap.BilinForm ℝ (EuclideanSpace ℝ (Fin 4
     (fun _ _ _ ↦ by simp only [PiLp.add_apply]; ring)
     (fun _ _ _ ↦ by simp only [PiLp.smul_apply, smul_eq_mul]; ring)
 
-/-- The defining formula of `coupledMetric`. -/
+/-- The defining formula of {name}`coupledMetric`. -/
 @[simp]
 theorem coupledMetric_apply (c : ℝ) (u v : EuclideanSpace ℝ (Fin 4)) :
     coupledMetric c u v = u 0 * v 0 + u 1 * v 1 + c * (u 2 * v 2 + u 3 * v 3) :=
   (rfl)
 
-/-- The coefficient metric at coupling `c` is the Euclidean inner product corrected on the
+/-- The coefficient metric at coupling {lean}`c` is the Euclidean inner product corrected on the
 section components. -/
 theorem coupledMetric_apply_eq_inner_add (c : ℝ) (u v : EuclideanSpace ℝ (Fin 4)) :
     coupledMetric c u v = ⟪u, v⟫ + (c - 1) * (u 2 * v 2 + u 3 * v 3) := by
@@ -117,8 +127,8 @@ theorem coupledMetric_one (u v : EuclideanSpace ℝ (Fin 4)) : coupledMetric 1 u
 theorem coupledMetric_isSymm (c : ℝ) : (coupledMetric c).IsSymm :=
   ⟨fun u v ↦ by simp only [coupledMetric_apply]; ring⟩
 
-/-- The coefficient metric at coupling `c` dominates `min 1 c` times the squared Euclidean
-norm. -/
+/-- The coefficient metric at coupling {lean}`c` dominates {lean}`min 1 c` times the squared
+Euclidean norm. -/
 theorem min_mul_norm_sq_le_coupledMetric_apply_self (c : ℝ) (u : EuclideanSpace ℝ (Fin 4)) :
     min 1 c * ‖u‖ ^ 2 ≤ coupledMetric c u u := by
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_four, coupledMetric_apply]
@@ -135,10 +145,10 @@ theorem coupledMetric_apply_self_pos {c : ℝ} (hc : 0 < c) {u : EuclideanSpace 
   (mul_pos (lt_min one_pos hc) (pow_pos (norm_pos_iff.2 hu) 2)).trans_le
     (min_mul_norm_sq_le_coupledMetric_apply_self c u)
 
-/-- **The dilation factor of the coefficient metric.** For variations pulled back by the dilation
-`z ↦ t z`, the coefficient metric at coupling `t² c` is `t²` times the coefficient metric at
-coupling `c` at the dilated point: the connection components acquire the factor `t` and the
-section components the coupling factor `t²`. -/
+/-- *The dilation factor of the coefficient metric.* For variations pulled back by the dilation
+$`z \mapsto t z`, the coefficient metric at coupling $`t^2 c` is $`t^2` times the coefficient metric
+at coupling {lean}`c` at the dilated point: the connection components acquire the factor {lean}`t`
+and the section components the coupling factor $`t^2`. -/
 theorem coupledMetric_dilateField (c t : ℝ) (u v : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     coupledMetric (t ^ 2 * c) (dilateField t u z) (dilateField t v z) =
       t ^ 2 * coupledMetric c (u (t • z)) (v (t • z)) := by
@@ -149,7 +159,7 @@ theorem coupledMetric_dilateField (c t : ℝ) (u v : ℂ → EuclideanSpace ℝ 
 /-! ### The gauge-fixing row is the adjoint of the gauge action -/
 
 /-- The gauge-fixing row of the coupled gauge-fixed operator:
-`d₀*_c y = ∂₁ y₀ + ∂₂ y₁ + c (p y₃ - q y₂)`. -/
+$`d_0^{*_c} y = \partial_1 y_0 + \partial_2 y_1 + c (p y_3 - q y_2)`. -/
 theorem coupledGaugeFixedOperator_apply_zero (c : ℝ) (x y : ℂ → EuclideanSpace ℝ (Fin 4))
     (z : ℂ) : coupledGaugeFixedOperator c x y z 0 =
       fderiv ℝ (fun w ↦ y w 0) z 1 + fderiv ℝ (fun w ↦ y w 1) z I +
@@ -158,8 +168,9 @@ theorem coupledGaugeFixedOperator_apply_zero (c : ℝ) (x y : ℂ → EuclideanS
     gaugeAdjoint_def, Matrix.cons_val_zero]
   ring
 
-/-- **The pointwise Green identity for the coupled gauge-fixing row**: `f d₀*_c y` is the
-coefficient metric `⟨d₀ f, y⟩_c` plus the divergence `∂₁ (f y₀) + ∂₂ (f y₁)`. -/
+/-- *The pointwise Green identity for the coupled gauge-fixing row*: $`f \, d_0^{*_c} y` is the
+coefficient metric $`\langle d_0 f, y\rangle_c` plus the divergence
+$`\partial_1 (f y_0) + \partial_2 (f y_1)`. -/
 theorem mul_coupledGaugeFixedOperator_apply_zero_eq (c : ℝ)
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ} {z : ℂ}
     (hy : DifferentiableAt ℝ y z) (hf : DifferentiableAt ℝ f z) :
@@ -173,11 +184,11 @@ theorem mul_coupledGaugeFixedOperator_apply_zero_eq (c : ℝ)
 
 variable {μ : Measure ℂ} [μ.IsAddHaarMeasure]
 
-/-- **`d₀*_c` is the formal adjoint of the gauge action for the coefficient metric at coupling
-`c`, for integrable data**: `∫ f d₀*_c y = ∫ ⟨d₀ f, y⟩_c` for a field `x`, a differentiable
-variation `y` and a differentiable phase `f` such that the currents `f y₀`, `f y₁` and their
-derivatives `∂₁ (f y₀)`, `∂₂ (f y₁)` are integrable. When `f d₀*_c y` is not integrable, both
-integrals are zero. -/
+/-- *$`d_0^{*_c}` is the formal adjoint of the gauge action for the coefficient metric at coupling
+{lean}`c`, for integrable data*: $`\int f \, d_0^{*_c} y = \int \langle d_0 f, y\rangle_c` for a
+field {lean}`x`, a differentiable variation {lean}`y` and a differentiable phase {lean}`f` such that
+the currents $`f y_0`, $`f y_1` and their derivatives $`\partial_1 (f y_0)`, $`\partial_2 (f y_1)`
+are integrable. When $`f \, d_0^{*_c} y` is not integrable, both integrals are zero. -/
 theorem integral_mul_coupledGaugeFixedOperator_apply_zero_of_integrable (c : ℝ)
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ}
     (hy : Differentiable ℝ y) (hf : Differentiable ℝ f)
@@ -189,9 +200,11 @@ theorem integral_mul_coupledGaugeFixedOperator_apply_zero_of_integrable (c : ℝ
   integral_eq_of_eq_add_fderiv_mul_of_integrable hy hf h₀ h₁ h₀' h₁' fun z ↦
     mul_coupledGaugeFixedOperator_apply_zero_eq c (hy z) (hf z)
 
-/-- **`d₀*_c` is the formal adjoint of the gauge action for the coefficient metric at coupling
-`c`**: `∫ f d₀*_c y = ∫ ⟨d₀ f, y⟩_c` for a field `x`, a `C¹` variation `y` and a compactly
-supported `C¹` phase `f`. At `c = 1` this is `integral_mul_gaugeAdjoint`. -/
+/-- *$`d_0^{*_c}` is the formal adjoint of the gauge action for the coefficient metric at coupling
+{lean}`c`*: $`\int f \, d_0^{*_c} y = \int \langle d_0 f, y\rangle_c` for a field {lean}`x`, a
+$`C^1` variation {lean}`y` and a compactly supported $`C^1` phase {lean}`f`. At $`c = 1` this is
+{name}`integral_mul_gaugeAdjoint`.
+-/
 theorem integral_mul_coupledGaugeFixedOperator_apply_zero (c : ℝ)
     {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ}
     (hy : ContDiff ℝ 1 y) (hf : ContDiff ℝ 1 f) (hfc : HasCompactSupport f) :
@@ -203,10 +216,10 @@ theorem integral_mul_coupledGaugeFixedOperator_apply_zero (c : ℝ)
 
 /-! ### The deformation complex -/
 
-/-- **The coupled gauge-fixed operator on gauge directions.** At a field `x` with differentiable
-section components, the gauge-fixing row of `d₀ f` is the gauge Laplacian
-`-Δ f + c (p² + q²) f = -Δ f + c |α|² f / 4`, the curvature row vanishes, and the two `∂bar` rows
-are `f` times the `∂bar` defects of the coupled equation. -/
+/-- *The coupled gauge-fixed operator on gauge directions.* At a field {lean}`x` with differentiable
+section components, the gauge-fixing row of $`d_0 f` is the gauge Laplacian
+$`-\Delta f + c (p^2 + q^2) f = -\Delta f + c |\alpha|^2 f / 4`, the curvature row vanishes, and the
+two $`\bar\partial` rows are {lean}`f` times the $`\bar\partial` defects of the coupled equation. -/
 theorem coupledGaugeFixedOperator_gaugeDirection (c : ℝ) {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {f : ℂ → ℝ} {z : ℂ} (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) (hf : ContDiffAt ℝ 2 f z) :
@@ -230,9 +243,9 @@ theorem coupledGaugeFixedOperator_gaugeDirection (c : ℝ) {x : ℂ → Euclidea
       Matrix.cons_val_one, Matrix.cons_val] <;>
     ring
 
-/-- **`d₁ d₀ = 0` at a solution of the coupled equation.** At a point where the coupled vortex
-equation holds, the coupled gauge-fixed operator sends the gauge direction `d₀ f` to the gauge
-Laplacian `(-Δ f + c (p² + q²) f, 0, 0, 0)`: the gauge directions lie in the kernel of the
+/-- *$`d_1 d_0 = 0` at a solution of the coupled equation.* At a point where the coupled vortex
+equation holds, the coupled gauge-fixed operator sends the gauge direction $`d_0 f` to the gauge
+Laplacian $`(-\Delta f + c (p^2 + q^2) f, 0, 0, 0)`: the gauge directions lie in the kernel of the
 linearized coupled equation. -/
 theorem coupledGaugeFixedOperator_gaugeDirection_of_coupledEquation_eq_zero (c : ℝ)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ} {z : ℂ}
@@ -245,19 +258,20 @@ theorem coupledGaugeFixedOperator_gaugeDirection_of_coupledEquation_eq_zero (c :
 
 /-! ### The formal adjoint of the coupled gauge-fixed operator -/
 
-/-- **The formal adjoint of the coupled gauge-fixed operator.** At coupling `c` the gauge-fixed
-operator `L_c = coupledGaugeFixedOperator c x` is formally adjoint to `L_c^†` for the coefficient
-metric at coupling `c` (`coupledMetric c`) on the variations and on the target `ℝ ⊕ ℝ ⊕ ℂ` alike:
-`∫ ⟨L_c y, η⟩_c = ∫ ⟨y, L_c^† η⟩_c`
-(`integral_coupledMetric_coupledGaugeFixedOperator`). It is the adjoint `L_x*` of the
-normalized operator (`gaugeFixedAdjoint`) with the coupling factor `c` on the section values in
-its two connection rows:
+/-- *The formal adjoint of the coupled gauge-fixed operator.* At coupling {lean}`c` the gauge-fixed
+operator $`L_c = \operatorname{coupledGaugeFixedOperator}(c, x)` is formally adjoint to
+$`L_c^\dagger` for the coefficient metric at coupling {lean}`c` ({lean}`coupledMetric c`) on the
+variations and on the target $`\mathbb{R} \oplus \mathbb{R} \oplus \mathbb{C}` alike:
+$`\int \langle L_c y, \eta\rangle_c = \int \langle y, L_c^\dagger \eta\rangle_c`
+({forward}`integral_coupledMetric_coupledGaugeFixedOperator`). It is the adjoint $`L_x^*` of the
+normalized operator ({name}`gaugeFixedAdjoint`) with the coupling factor {lean}`c` on the section
+values in its two connection rows:
 
-`L_c^† η = (-∂₁η₀ - ∂₂η₁ + c (p η₃ - q η₂), ∂₁η₁ - ∂₂η₀ - c (p η₂ + q η₃), (L_x* η)₂, (L_x* η)₃)`.
+$`L_c^\dagger \eta = (-\partial_1\eta_0 - \partial_2\eta_1 + c (p \eta_3 - q \eta_2), \partial_1\eta_1 - \partial_2\eta_0 - c (p \eta_2 + q \eta_3), (L_x^* \eta)_2, (L_x^* \eta)_3)`.
 
-These metrics are the ones that the dilation `z ↦ t z` scales by the constant `t²`
-(`coupledMetric_dilateField`), so that the adjoints at the couplings `c` and `t² c` correspond
-(`coupledGaugeFixedAdjoint_dilateField`). -/
+These metrics are the ones that the dilation $`z \mapsto t z` scales by the constant $`t^2`
+({name}`coupledMetric_dilateField`), so that the adjoints at the couplings {lean}`c` and $`t^2 c`
+correspond ({forward}`coupledGaugeFixedAdjoint_dilateField`). -/
 def coupledGaugeFixedAdjoint (c : ℝ) (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   gaugeFixedAdjoint x η z +
@@ -281,7 +295,7 @@ theorem coupledGaugeFixedAdjoint_one (x η : ℂ → EuclideanSpace ℝ (Fin 4))
   fin_cases i <;> simp [coupledGaugeFixedAdjoint]
 
 /-- The first connection row of the coupled adjoint:
-`(L_c^† η)₀ = -∂₁ η₀ - ∂₂ η₁ + c (p η₃ - q η₂)`. -/
+$`(L_c^\dagger \eta)_0 = -\partial_1 \eta_0 - \partial_2 \eta_1 + c (p \eta_3 - q \eta_2)`. -/
 theorem coupledGaugeFixedAdjoint_apply_zero (c : ℝ) (x η : ℂ → EuclideanSpace ℝ (Fin 4))
     (z : ℂ) : coupledGaugeFixedAdjoint c x η z 0 =
       -fderiv ℝ (fun w ↦ η w 0) z 1 - fderiv ℝ (fun w ↦ η w 1) z I +
@@ -291,7 +305,7 @@ theorem coupledGaugeFixedAdjoint_apply_zero (c : ℝ) (x η : ℂ → EuclideanS
   ring
 
 /-- The second connection row of the coupled adjoint:
-`(L_c^† η)₁ = ∂₁ η₁ - ∂₂ η₀ - c (p η₂ + q η₃)`. -/
+$`(L_c^\dagger \eta)_1 = \partial_1 \eta_1 - \partial_2 \eta_0 - c (p \eta_2 + q \eta_3)`. -/
 theorem coupledGaugeFixedAdjoint_apply_one (c : ℝ) (x η : ℂ → EuclideanSpace ℝ (Fin 4))
     (z : ℂ) : coupledGaugeFixedAdjoint c x η z 1 =
       -fderiv ℝ (fun w ↦ η w 0) z I + fderiv ℝ (fun w ↦ η w 1) z 1 -
@@ -300,9 +314,10 @@ theorem coupledGaugeFixedAdjoint_apply_one (c : ℝ) (x η : ℂ → EuclideanSp
     Matrix.cons_val_one, Matrix.cons_val_zero]
   ring
 
-/-- **The pointwise Green identity for the coupled gauge-fixed operator**:
-`⟨L_c y, η⟩_c - ⟨y, L_c^† η⟩_c` is the divergence `∂₁ V₁ + ∂₂ V₂` of the currents of the
-normalized Green identity, paired with `(η₀, η₁, c η₂, c η₃)`. -/
+/-- *The pointwise Green identity for the coupled gauge-fixed operator*:
+$`\langle L_c y, \eta\rangle_c - \langle y, L_c^\dagger \eta\rangle_c` is the divergence
+$`\partial_1 V_1 + \partial_2 V_2` of the currents of the normalized Green identity, paired with
+$`(\eta_0, \eta_1, c \eta_2, c \eta_3)`. -/
 theorem coupledMetric_coupledGaugeFixedOperator_eq (c : ℝ)
     {x y η : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hy : DifferentiableAt ℝ y z) (hη : DifferentiableAt ℝ η z) :
@@ -320,9 +335,11 @@ theorem coupledMetric_coupledGaugeFixedOperator_eq (c : ℝ)
     fderiv_fun_sub]
   ring
 
-/-- **`L_c^†` is the formal adjoint of the coupled gauge-fixed operator** for the coefficient
-metric at coupling `c`: `∫ ⟨L_c y, η⟩_c = ∫ ⟨y, L_c^† η⟩_c` for a field `x` and `C¹` fields `y`,
-`η`, one of which is compactly supported. At `c = 1` this is `integral_inner_gaugeFixedOperator`.
+/-- *$`L_c^\dagger` is the formal adjoint of the coupled gauge-fixed operator* for the coefficient
+metric at coupling {lean}`c`:
+$`\int \langle L_c y, \eta\rangle_c = \int \langle y, L_c^\dagger \eta\rangle_c` for a field
+{lean}`x` and $`C^1` fields {lean}`y`, {lean}`η`, one of which is compactly supported. At $`c = 1`
+this is {name}`integral_inner_gaugeFixedOperator`.
 -/
 theorem integral_coupledMetric_coupledGaugeFixedOperator (c : ℝ)
     {x y η : ℂ → EuclideanSpace ℝ (Fin 4)} (hy : ContDiff ℝ 1 y) (hη : ContDiff ℝ 1 η)
@@ -348,9 +365,9 @@ theorem integral_coupledMetric_coupledGaugeFixedOperator (c : ℝ)
 
 /-! ### Dilation of the formal adjoint -/
 
-/-- **The dilation law of the coupled adjoint.** Changing the coupling from `c` to `t² c`, the
+/-- *The dilation law of the coupled adjoint.* Changing the coupling from {lean}`c` to $`t^2 c`, the
 formal adjoint at the dilated field, applied to the dilated variation, has the row weights
-`(t², t², t, t)` of the operator itself (`coupledGaugeFixedOperator_dilateField`). -/
+$`(t^2, t^2, t, t)` of the operator itself ({name}`coupledGaugeFixedOperator_dilateField`). -/
 theorem coupledGaugeFixedAdjoint_dilateField (c t : ℝ)
     (x η : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     coupledGaugeFixedAdjoint (t ^ 2 * c) (dilateField t x) (dilateField t η) z =
@@ -367,10 +384,10 @@ theorem coupledGaugeFixedAdjoint_dilateField (c t : ℝ)
     simp only [fderiv_dilateField_apply] <;>
     simp [dilateField_apply] <;> ring
 
-/-- **The `L²` pullback factor of the coefficient metric.** For `t ≠ 0` the `L²` pairing of two
-dilated variations for the coefficient metric at coupling `t² c` equals the pairing of the original
-variations at coupling `c`: the factor `t²` of `coupledMetric_dilateField` cancels the change of
-area `t⁻²` of the plane. -/
+/-- *The $`L^2` pullback factor of the coefficient metric.* For $`t \ne 0` the $`L^2` pairing of two
+dilated variations for the coefficient metric at coupling $`t^2 c` equals the pairing of the
+original variations at coupling {lean}`c`: the factor $`t^2` of {name}`coupledMetric_dilateField`
+cancels the change of area $`t^{-2}` of the plane. -/
 theorem integral_coupledMetric_dilateField (c : ℝ) {t : ℝ} (ht : t ≠ 0)
     (u v : ℂ → EuclideanSpace ℝ (Fin 4)) :
     ∫ z, coupledMetric (t ^ 2 * c) (dilateField t u z) (dilateField t v z) ∂μ =
@@ -380,9 +397,9 @@ theorem integral_coupledMetric_dilateField (c : ℝ) {t : ℝ} (ht : t ≠ 0)
     Measure.integral_comp_real_smul_complex μ (fun z ↦ coupledMetric c (u z) (v z)) t, smul_eq_mul,
     ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero 2 ht), one_mul]
 
-/-- **The `L²` pullback factor in row-weight form.** Scaling both dilated variations by `t` (the
-row weights `(t², t², t, t)` of `smul_dilateField_apply`) multiplies the pairing of
-`integral_coupledMetric_dilateField` by `t²`; at `t = 0` both sides vanish. -/
+/-- *The $`L^2` pullback factor in row-weight form.* Scaling both dilated variations by {lean}`t`
+(the row weights $`(t^2, t^2, t, t)` of {name}`smul_dilateField_apply`) multiplies the pairing of
+{name}`integral_coupledMetric_dilateField` by $`t^2`; at $`t = 0` both sides vanish. -/
 theorem integral_coupledMetric_smul_dilateField (c t : ℝ) (u v : ℂ → EuclideanSpace ℝ (Fin 4)) :
     ∫ z, coupledMetric (t ^ 2 * c) (t • dilateField t u z) (t • dilateField t v z) ∂μ =
       t ^ 2 * ∫ z, coupledMetric c (u z) (v z) ∂μ := by
@@ -391,9 +408,9 @@ theorem integral_coupledMetric_smul_dilateField (c t : ℝ) (u v : ℂ → Eucli
   simp_rw [map_smul, LinearMap.smul_apply, smul_eq_mul, ← mul_assoc, ← sq]
   rw [integral_const_mul, integral_coupledMetric_dilateField c ht]
 
-/-- **The `L²` pullback factor of the coupled gauge-fixed operator.** The `L²` pairing for the
-coefficient metric at coupling `t² c` of the coupled operator at the dilated field, applied to
-dilated variations, is `t²` times the pairing at coupling `c` before dilation. -/
+/-- *The $`L^2` pullback factor of the coupled gauge-fixed operator.* The $`L^2` pairing for the
+coefficient metric at coupling $`t^2 c` of the coupled operator at the dilated field, applied to
+dilated variations, is $`t^2` times the pairing at coupling {lean}`c` before dilation. -/
 theorem integral_coupledMetric_coupledGaugeFixedOperator_dilateField (c t : ℝ)
     (x y w : ℂ → EuclideanSpace ℝ (Fin 4)) :
     ∫ z, coupledMetric (t ^ 2 * c)
@@ -405,9 +422,9 @@ theorem integral_coupledMetric_coupledGaugeFixedOperator_dilateField (c t : ℝ)
   simp_rw [coupledGaugeFixedOperator_dilateField, ← smul_dilateField_apply]
   exact integral_coupledMetric_smul_dilateField c t _ _
 
-/-- **The `L²` pullback factor of the coupled adjoint.** The `L²` pairing for the coefficient
-metric at coupling `t² c` of the coupled adjoint at the dilated field, applied to dilated
-variations, is `t²` times the pairing at coupling `c` before dilation. -/
+/-- *The $`L^2` pullback factor of the coupled adjoint.* The $`L^2` pairing for the coefficient
+metric at coupling $`t^2 c` of the coupled adjoint at the dilated field, applied to dilated
+variations, is $`t^2` times the pairing at coupling {lean}`c` before dilation. -/
 theorem integral_coupledMetric_coupledGaugeFixedAdjoint_dilateField (c t : ℝ)
     (x η ζ : ℂ → EuclideanSpace ℝ (Fin 4)) :
     ∫ z, coupledMetric (t ^ 2 * c)

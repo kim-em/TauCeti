@@ -11,83 +11,94 @@ import Mathlib.Analysis.Complex.Conformal
 import TauCeti.Analysis.Calculus.ParametricIntegral.CompactSupport
 import TauCeti.Analysis.PDE.Vortex.Gauge.IntegrationByParts
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The slow family of the frozen normal model is `∂bar`
+# The slow family of the frozen normal model is $`\bar\partial`
 
 Near a pseudoholomorphic curve, Taubes's rescaled large-parameter Seiberg–Witten solutions are
-modelled on `ℂ_base × ℂ_normal` by a plane vortex `x` in the normal factor. The linearized
-equations at such a frozen model act on a normal family `Ξ` and a paired family `Η` of plane fields
-over the base, through the two rows
-(`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Basic`)
+modelled on $`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` by a plane vortex $`x`
+in the normal factor. The linearized equations at such a frozen model act on a normal family $`\Xi`
+and a paired family {forward_lean}`Η` of plane fields over the base, through the two rows
+({module}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Basic`)
 
-`N = L_x Ξ (w, ·) + normalBaseCoupling (D_w Η)`,  `P = L_x* Η (w, ·) + pairedBaseCoupling (D_w Ξ)`,
+$`N = L_x \Xi(w, \cdot) + \operatorname{normalBaseCoupling}(D_w \mathrm{H})`,
+$`P = L_x^* \mathrm{H}(w, \cdot) + \operatorname{pairedBaseCoupling}(D_w \Xi)`,
 
-where `L_x` is the gauge-fixed vortex operator, `D_w` the derivative along the base `w = s + i t`
-and `pairedBaseCoupling D = D 1 + J (D i)` for the complex structure `J` of variations
-(`TauCeti.SeibergWitten.pairedBaseCoupling_apply`). At a vortex of degree `m`, `L_x` is onto with
-a kernel `K` of real dimension `2m`, so `L_x*` is injective with range orthogonal to `K`. The
-*slow* variable of the model is the `K`-component of `Ξ`, and the *slow* equation the
-`K`-component of `P`; the other components are governed by the invertible fast blocks. This file
-computes the pairings of the paired row with `C¹` fields `κ` with `L_x κ = 0`, which only involve
-`Ξ`, and shows that in the divisor coordinates of `K` the base-coupling term of the paired row of
-a kernel-valued family, which is the whole paired row when `Η = 0`, is the kernel field whose
-coordinates are `2 ∂bar` of the coordinates of the family.
+where $`L_x` is the gauge-fixed vortex operator, $`D_w` the derivative along the base $`w = s + i t`
+and $`\operatorname{pairedBaseCoupling}(D) = D(1) + J(D(i))` for the complex structure $`J` of
+variations ({name}`TauCeti.SeibergWitten.pairedBaseCoupling_apply`). At a vortex of degree $`m`,
+$`L_x` is onto with a kernel $`K` of real dimension $`2m`, so $`L_x^*` is injective with range
+orthogonal to $`K`. The _slow_ variable of the model is the $`K`-component of $`\Xi`, and the _slow_
+equation the $`K`-component of $`P`; the other components are governed by the invertible fast
+blocks. This file computes the pairings of the paired row with $`C^1` fields $`\kappa` with
+$`L_x \kappa = 0`, which only involve $`\Xi`, and shows that in the divisor coordinates of $`K` the
+base-coupling term of the paired row of a kernel-valued family, which is the whole paired row when
+{forward_lean}`Η = 0`, is the kernel field whose coordinates are $`2 \bar\partial` of the
+coordinates of the family.
 
-**Pairing the paired row with the kernel.** For a continuous field `x`, compactly supported
-`C¹` families `Ξ`, `Η` and a `C¹` field `κ` with `L_x κ = 0`, pairing the paired row with `κ` over
-the normal plane gives
+*Pairing the paired row with the kernel.* For a continuous field $`x`, compactly supported $`C^1`
+families $`\Xi`, {forward_lean}`Η` and a $`C^1` field $`\kappa` with $`L_x \kappa = 0`, pairing the
+paired row with $`\kappa` over the normal plane gives
 
-`∫ ⟪κ, P (w, ·)⟫ = ∂_s ∫ ⟪κ, Ξ (w, ·)⟫ - ∂_t ∫ ⟪J κ, Ξ (w, ·)⟫`
+$`\int \langle \kappa, P(w, \cdot) \rangle = \partial_s \int \langle \kappa, \Xi(w, \cdot) \rangle - \partial_t \int \langle J \kappa, \Xi(w, \cdot) \rangle`
 
-(`TauCeti.SeibergWitten.integral_inner_gaugeFixedAdjoint_add_pairedBaseCoupling`). The paired
-family drops out, since `∫ ⟪κ, L_x* η⟫ = ∫ ⟪L_x κ, η⟫ = 0`. Informally, as `J` preserves `K`
-(`TauCeti.Vortex.variationComplexStructure_comp_mem_gaugeFixedKernel`) and is an isometry, letting
-`κ` range over an orthonormal basis of `K` reads this identity as saying that the `K`-component of
-`P` is `∂_s k + J ∂_t k` for the `K`-component `k` of `Ξ`; this file does not define these
-components or the projection onto `K`.
+({forward}`TauCeti.SeibergWitten.integral_inner_gaugeFixedAdjoint_add_pairedBaseCoupling`). The
+paired family drops out, since
+$`\int \langle \kappa, L_x^* \eta \rangle = \int \langle L_x \kappa, \eta \rangle = 0`. Informally,
+as $`J` preserves $`K` ({name}`TauCeti.Vortex.variationComplexStructure_comp_mem_gaugeFixedKernel`)
+and is an isometry, letting $`\kappa` range over an orthonormal basis of $`K` reads this identity as
+saying that the $`K`-component of $`P` is $`\partial_s k + J \partial_t k` for the $`K`-component
+$`k` of $`\Xi`; this file does not define these components or the projection onto $`K`.
 
-**Divisor coordinates.** At a smooth field with `∂bar_a α = 0`, `|α| → 1` at infinity and zero
-divisor `D ∈ Sym^m ℂ`, for instance a smooth framed degree-`m` vortex, the divisor variation
-identifies `K` with the tangent space `ℂ[X]_{<m}` of `Sym^m ℂ`
-(`TauCeti.Vortex.gaugeFixedKernelEquivDegreeLT`), complex linearly for `J`
-(`TauCeti.Vortex.gaugeFixedKernelEquivDegreeLT_gaugeFixedKernelAlmostComplexStructure`). Composed
-with the coefficients of polynomials of degree less than `m`, this is the real-linear isomorphism
-`TauCeti.Vortex.gaugeFixedKernelEquivCoeff : K ≃ ℂ^m`, with `J` corresponding to `i`. A map
-`c : ℂ → ℂ^m` from the base to these coordinates gives the kernel-valued normal family
-`Ξ (w, z) = (E⁻¹ (c w)) z`, on which `L_x Ξ (w, ·) = 0` and
+*Divisor coordinates.* At a smooth field with $`\bar\partial_a \alpha = 0`, $`|\alpha| \to 1` at
+infinity and zero divisor $`D \in \operatorname{Sym}^m \mathbb{C}`, for instance a smooth framed
+degree-$`m` vortex, the divisor variation identifies $`K` with the tangent space
+$`\mathbb{C}[X]_{<m}` of $`\operatorname{Sym}^m \mathbb{C}`
+({name}`TauCeti.Vortex.gaugeFixedKernelEquivDegreeLT`), complex linearly for $`J`
+({name}`TauCeti.Vortex.gaugeFixedKernelEquivDegreeLT_gaugeFixedKernelAlmostComplexStructure`).
+Composed with the coefficients of polynomials of degree less than $`m`, this is the real-linear
+isomorphism $`E : K \simeq_{\mathbb{R}} \mathbb{C}^m`
+({name}`TauCeti.Vortex.gaugeFixedKernelEquivCoeff`), with $`J` corresponding to $`i`.
+A map $`c : \mathbb{C} \to \mathbb{C}^m` from the base to these coordinates gives the kernel-valued
+normal family $`\Xi(w, z) = (E^{-1}(c(w)))(z)`, on which $`L_x \Xi (w, \cdot) = 0` and
 
-`pairedBaseCoupling (D_w Ξ) = E⁻¹ (∂_s c + i ∂_t c) = E⁻¹ (2 ∂bar c)`
+$`\operatorname{pairedBaseCoupling}(D_w \Xi) = E^{-1}(\partial_s c + i \partial_t c) = E^{-1}(2 \bar\partial c)`
 
-(`TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_gaugeFixedKernelEquivCoeff_symm`). So with
-`Η = 0` the linearized flat limiting equations vanish on the normal model of this family at every
-point over `w` exactly when `c` satisfies the Cauchy–Riemann equation at `w`
-(`flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff`),
-and at every point of `ℂ_base × ℂ_normal` exactly when `c` is holomorphic
-(`flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff_differentiable`):
+({forward}`TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_gaugeFixedKernelEquivCoeff_symm`). So
+with {forward_lean}`Η = 0` the linearized flat limiting equations vanish on the normal model of this
+family at every point over $`w` exactly when $`c` satisfies the Cauchy–Riemann equation at $`w`
+({forward (full := TauCeti.SeibergWitten.flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff)}`flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff`),
+and at every point of $`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` exactly when
+$`c` is holomorphic
+({forward (full := TauCeti.SeibergWitten.flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff_differentiable)}`flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff_differentiable`):
 the kernel-valued solutions of the frozen model are the holomorphic maps from the base to the
 tangent space of the divisor space.
 
-The model is frozen: the vortex `x` does not move with the base point. Along a curve the vortex
-varies with a divisor `σ (w)`, and the slow block acquires the derivatives of the moving kernel
-projections, which are not treated here.
+The model is frozen: the vortex $`x` does not move with the base point. Along a curve the vortex
+varies with a divisor $`\sigma (w)`, and the slow block acquires the derivatives of the moving
+kernel projections, which are not treated here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.integral_inner_gaugeFixedAdjoint_add_pairedBaseCoupling`: pairing the
-  paired row with a `C¹` field `κ` with `L_x κ = 0` gives `∂_s ⟨κ, Ξ⟩ - ∂_t ⟨J κ, Ξ⟩`; the paired
+* {forward}`TauCeti.SeibergWitten.integral_inner_gaugeFixedAdjoint_add_pairedBaseCoupling`: pairing
+  the paired row with a $`C^1` field $`\kappa` with $`L_x \kappa = 0` gives
+  $`\partial_s \langle \kappa, \Xi \rangle - \partial_t \langle J \kappa, \Xi \rangle`; the paired
   family drops out.
-* `TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_gaugeFixedKernelEquivCoeff_symm`: on a
-  kernel-valued family in divisor coordinates `c`, the base-coupling term of the paired row (the
-  whole paired row when `Η = 0`) is the kernel field `E⁻¹ (∂_s c + i ∂_t c)`.
-* `flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff_differentiable`:
-  such a family solves the frozen model exactly when `c` is holomorphic.
+* {forward}`TauCeti.SeibergWitten.pairedBaseCoupling_fderiv_gaugeFixedKernelEquivCoeff_symm`: on a
+  kernel-valued family in divisor coordinates $`c`, the base-coupling term of the paired row (the
+  whole paired row when {forward_lean}`Η = 0`) is the kernel field
+  $`E^{-1}(\partial_s c + i \partial_t c)`.
+* {forward (full := TauCeti.SeibergWitten.flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff_differentiable)}`flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff_differentiable`:
+  such a family solves the frozen model exactly when $`c` is holomorphic.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* T. M. Samols, *Vortex scattering*, Comm. Math. Phys. 145 (1992), 149–179.
+* T. M. Samols, _Vortex scattering_, Comm. Math. Phys. 145 (1992), 149–179.
 -/
 
 public section
@@ -106,16 +117,16 @@ section KernelComponent
 variable {x κ : ℂ → EuclideanSpace ℝ (Fin 4)} {Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)}
   {ν : Measure ℂ} [ν.IsAddHaarMeasure]
 
-/-- **The pairing of the paired row of the frozen normal model with the kernel.** Let `x` be a
-continuous plane field, `Ξ` and `Η` compactly supported `C¹` families of plane fields over the
-base, and `κ` a `C¹` field with `L_x κ = 0`. Pairing the paired row
-`P = L_x* Η (w, ·) + pairedBaseCoupling (D_w Ξ)` of the normal model with `κ` over the normal plane
-gives
+/-- *The pairing of the paired row of the frozen normal model with the kernel.* Let {lean}`x` be a
+continuous plane field, {lean}`Ξ` and {lean}`Η` compactly supported $`C^1` families of plane fields
+over the base, and {lean}`κ` a $`C^1` field with $`L_x \kappa = 0`. Pairing the paired row
+$`P = L_x^* \mathrm{H}(w, \cdot) + \operatorname{pairedBaseCoupling}(D_w \Xi)` of the normal model
+with {lean}`κ` over the normal plane gives
 
-`∫ ⟪κ, P (w, ·)⟫ = ∂_s ∫ ⟪κ, Ξ (w, ·)⟫ - ∂_t ∫ ⟪J κ, Ξ (w, ·)⟫`,
+$`\int \langle \kappa, P(w, \cdot) \rangle = \partial_s \int \langle \kappa, \Xi(w, \cdot) \rangle - \partial_t \int \langle J \kappa, \Xi(w, \cdot) \rangle`,
 
-with `w = s + i t` and `J` the complex structure of variations. The paired family `Η` does not
-contribute. -/
+with $`w = s + i t` and $`J` the complex structure of variations. The paired family {lean}`Η` does
+not contribute. -/
 theorem integral_inner_gaugeFixedAdjoint_add_pairedBaseCoupling (hx : Continuous x)
     (hΞ : ContDiff ℝ 1 Ξ) (hΞc : HasCompactSupport Ξ) (hΗ : ContDiff ℝ 1 Η)
     (hΗc : HasCompactSupport Η) (hκ : ContDiff ℝ 1 κ)
@@ -161,8 +172,8 @@ variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {m : ℕ} {D : Sym ℂ m}
   (hD : IsZeroMultiplicity (Vortex.sectionValue x) fun z ↦ (D : Multiset ℂ).count z)
 
 include hx hhol hlim hD in
-/-- The values of the kernel field with divisor coordinates `v`, a continuous real-linear map of
-`v`. -/
+/-- The values of the kernel field with divisor coordinates $`v`, a continuous real-linear map of
+$`v`. -/
 private theorem exists_hasFDerivAt_gaugeFixedKernelEquivCoeff_symm_apply {c : ℂ → Fin m → ℂ} {w : ℂ}
     (hc : DifferentiableAt ℝ c w) (z : ℂ) :
     ∃ L : (Fin m → ℂ) →L[ℝ] EuclideanSpace ℝ (Fin 4),
@@ -177,13 +188,14 @@ private theorem exists_hasFDerivAt_gaugeFixedKernelEquivCoeff_symm_apply {c : �
     (LinearMap.toContinuousLinearMap L₀).hasFDerivAt.comp w hc.hasFDerivAt⟩
 
 include hx hhol hlim hD in
-/-- **The base coupling of a kernel-valued family is `E⁻¹ (∂_s c + i ∂_t c)`.** At a smooth
-field `x` with `∂bar_a α = 0`, `|α|² → 1` at infinity and zero divisor `D ∈ Sym^m ℂ`, let
-`E : ker L_x ≃ ℂ^m` be the divisor coordinates of the kernel of `L_x`
-(`TauCeti.Vortex.gaugeFixedKernelEquivCoeff`). For a map `c` from the base to `ℂ^m`, real
-differentiable at `w`, the base coupling of the paired rows applied to the base derivative of the
-kernel-valued family `(w', z) ↦ (E⁻¹ (c w')) z` is the kernel field with divisor coordinates
-`∂_s c + i ∂_t c = 2 ∂bar c`, where `w = s + i t`. -/
+/-- *The base coupling of a kernel-valued family is $`E^{-1}(\partial_s c + i \partial_t c)`.* At a
+smooth field {lean}`x` with $`\bar\partial_a \alpha = 0`, $`|\alpha|^2 \to 1` at infinity and zero
+divisor $`D \in \operatorname{Sym}^m \mathbb{C}`, let $`E : \ker L_x \simeq \mathbb{C}^m` be the
+divisor coordinates of the kernel of $`L_x` ({name}`TauCeti.Vortex.gaugeFixedKernelEquivCoeff`). For
+a map {lean}`c` from the base to $`\mathbb{C}^m`, real differentiable at {lean}`w`, the base
+coupling of the paired rows applied to the base derivative of the kernel-valued family
+$`(w', z) \mapsto (E^{-1}(c(w')))(z)` is the kernel field with divisor coordinates
+$`\partial_s c + i \partial_t c = 2 \bar\partial c`, where $`w = s + i t`. -/
 theorem pairedBaseCoupling_fderiv_gaugeFixedKernelEquivCoeff_symm {c : ℂ → Fin m → ℂ} {w : ℂ}
     (hc : DifferentiableAt ℝ c w) (z : ℂ) :
     pairedBaseCoupling (fderiv ℝ (fun w' ↦
@@ -199,7 +211,8 @@ theorem pairedBaseCoupling_fderiv_gaugeFixedKernelEquivCoeff_symm {c : ℂ → F
     Vortex.coe_gaugeFixedKernelAlmostComplexStructure_apply, ← hL]
 
 include hx hhol hlim hD in
-/-- The kernel-valued family with divisor coordinates `c` is differentiable wherever `c` is. -/
+/-- The kernel-valued family with divisor coordinates {lean}`c` is differentiable wherever {lean}`c`
+is. -/
 private theorem differentiableAt_gaugeFixedKernelEquivCoeff_symm {c : ℂ → Fin m → ℂ} {w : ℂ}
     (hc : DifferentiableAt ℝ c w) (z : ℂ) :
     DifferentiableAt ℝ (fun p : ℂ × ℂ ↦
@@ -236,10 +249,10 @@ variable [Fact (finrank ℝ V = 4)] (hkl : 2 + 2 = finrank ℝ V) (he : e.toBasi
   {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
 
 include hx hhol hlim hD hQ hkl he h₀ h₂ hρ hu₀ in
-/-- At a point `y` over the base point `w`, the three rows of the linearized flat limiting
-equations vanish on the normal model of the kernel-valued normal family `Ξ` with divisor
-coordinates `c`, and paired family zero, exactly when the kernel field with divisor coordinates
-`∂_s c + i ∂_t c` vanishes at the normal coordinate of `y`. -/
+/-- At a point {lean}`y` over the base point {lean}`w`, the three rows of the linearized flat
+limiting equations vanish on the normal model of the kernel-valued normal family {lean}`Ξ` with
+divisor coordinates {lean}`c`, and paired family zero, exactly when the kernel field with divisor
+coordinates $`\partial_s c + i \partial_t c` vanishes at the normal coordinate of {lean}`y`. -/
 private theorem flatDeformation_familyNormalModel_eq_zero_iff_of_baseCoord_eq
     {c : ℂ → Fin m → ℂ} {w : ℂ} (hc : DifferentiableAt ℝ c w) (hu₀₁ : ‖u₀‖ = 1)
     {Ξ : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)}
@@ -270,14 +283,15 @@ private theorem flatDeformation_familyNormalModel_eq_zero_iff_of_baseCoord_eq
   simp [E]
 
 include hx hhol hlim hD hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The frozen normal model on a kernel-valued family is the Cauchy–Riemann operator.** At a
-smooth field `x` with `∂bar_a α = 0`, `|α|² → 1` at infinity and zero divisor `D ∈ Sym^m ℂ`, let
-`c` be a map from the base to the divisor coordinates `ℂ^m` of the kernel of `L_x`
-(`TauCeti.Vortex.gaugeFixedKernelEquivCoeff`), real differentiable at `w`. The three rows of the
-linearized flat limiting equations at the pullback of `x` vanish on the normal model of the
-kernel-valued normal family `(w', z) ↦ (E⁻¹ (c w')) z`, with paired family zero, at every point
-over the base point `w` exactly when `c` satisfies the Cauchy–Riemann equation
-`∂_t c = i ∂_s c` at `w`. -/
+/-- *The frozen normal model on a kernel-valued family is the Cauchy–Riemann operator.* At a smooth
+field {lean}`x` with $`\bar\partial_a \alpha = 0`, $`|\alpha|^2 \to 1` at infinity and zero divisor
+$`D \in \operatorname{Sym}^m \mathbb{C}`, let {lean}`c` be a map from the base to the divisor
+coordinates $`\mathbb{C}^m` of the kernel of $`L_x`
+({name}`TauCeti.Vortex.gaugeFixedKernelEquivCoeff`), real differentiable at {lean}`w`. The three
+rows of the linearized flat limiting equations at the pullback of {lean}`x` vanish on the normal
+model of the kernel-valued normal family $`(w', z) \mapsto (E^{-1}(c(w')))(z)`, with paired family
+zero, at every point over the base point {lean}`w` exactly when {lean}`c` satisfies the
+Cauchy–Riemann equation $`\partial_t c = i \partial_s c` at {lean}`w`. -/
 theorem flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff
     {c : ℂ → Fin m → ℂ} {w : ℂ} (hc : DifferentiableAt ℝ c w) (hu₀₁ : ‖u₀‖ = 1) :
     (∀ y : V, baseCoord e y = w →
@@ -321,14 +335,15 @@ theorem flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zer
       ZeroMemClass.coe_zero, Pi.zero_apply]
 
 include hx hhol hlim hD hQ hkl he h₀ h₂ hρ hu₀ in
-/-- **The kernel-valued solutions of the frozen normal model are holomorphic.** At a smooth field
-`x` with `∂bar_a α = 0`, `|α|² → 1` at infinity and zero divisor `D ∈ Sym^m ℂ`, let `c` be a real
-differentiable map from the base to the divisor coordinates `ℂ^m` of the kernel of `L_x`. The
-linearized flat limiting equations at the pullback of `x` vanish everywhere on
-`ℂ_base × ℂ_normal` on the normal model of the kernel-valued normal family
-`(w, z) ↦ (E⁻¹ (c w)) z`, with paired family zero, exactly when `c` is holomorphic: the
-kernel-valued solutions of the frozen model are the holomorphic maps from the base to the tangent
-space of the divisor space. -/
+/-- *The kernel-valued solutions of the frozen normal model are holomorphic.* At a smooth field
+{lean}`x` with $`\bar\partial_a \alpha = 0`, $`|\alpha|^2 \to 1` at infinity and zero divisor
+$`D \in \operatorname{Sym}^m \mathbb{C}`, let {lean}`c` be a real differentiable map from the base
+to the divisor coordinates $`\mathbb{C}^m` of the kernel of $`L_x`. The linearized flat limiting
+equations at the pullback of {lean}`x` vanish everywhere on
+$`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` on the normal model of the
+kernel-valued normal family $`(w, z) \mapsto (E^{-1}(c(w)))(z)`, with paired family zero, exactly
+when {lean}`c` is holomorphic: the kernel-valued solutions of the frozen model are the holomorphic
+maps from the base to the tangent space of the divisor space. -/
 theorem flatDeformation_familyNormalModel_gaugeFixedKernelEquivCoeff_symm_eq_zero_iff_differentiable
     {c : ℂ → Fin m → ℂ} (hc : Differentiable ℝ c) (hu₀₁ : ‖u₀‖ = 1) :
     (∀ y : V,

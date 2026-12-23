@@ -8,72 +8,80 @@ module
 public import TauCeti.Analysis.PDE.Spectrum.Operator.Mixed
 public import TauCeti.Analysis.Sobolev.LipschitzDomain.RellichKondrachov
 import TauCeti.Analysis.InnerProductSpace.Variational.Rayleigh
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first mixed eigenvalue
 
-Let `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` be a divergence-form operator on an open set `Ω ⊆ ℝⁿ`, let
-`Γ` be a set disjoint from `Ω`, typically a part of its boundary, and write `H¹_Γ(Ω)` for the
-space `TauCeti.W1pVanishingOn mu Ω 2 Γ` of Sobolev functions vanishing on `Γ`. A **mixed
-eigenvalue** is a `κ` for which
+Let $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` be a divergence-form operator
+on an open set $`\Omega \subseteq \mathbb{R}^n`, let $`\Gamma` be a set disjoint from $`\Omega`,
+typically a part of its boundary, and write $`H^1_{\Gamma}(\Omega)` for the space
+{name}`TauCeti.W1pVanishingOn` applied to mu, Ω, 2 and Γ of Sobolev functions vanishing on
+$`\Gamma`. A *mixed eigenvalue* is a $`\kappa` for which
 
-`a(u, v) = κ ∫_Ω u v` for every `v ∈ H¹_Γ(Ω)`
+$`a(u, v) = \kappa \int_{\Omega} u v` for every $`v \in H^1_{\Gamma}(\Omega)`
 
-has a nonzero solution `u ∈ H¹_Γ(Ω)` (`TauCeti.PDE.IsMixedEigenvalue`): the Dirichlet condition
-on `Γ`, the natural (conormal) condition on the rest of the boundary. When the energy form is
-coercive on `H¹_Γ(Ω)` itself, with no shift, this file defines the **first mixed eigenvalue** `λ₁`
-as the reciprocal of the norm of the solution operator `S` of the mixed problem
-(`TauCeti.PDE.firstMixedEigenvalue`), as `TauCeti.PDE.firstDirichletEigenvalue` does for
-`Γ = ∂Ω`, with which it agrees there (`TauCeti.PDE.firstMixedEigenvalue_frontier`). For a
-symmetric energy form:
+has a nonzero solution $`u \in H^1_{\Gamma}(\Omega)` ({name}`TauCeti.PDE.IsMixedEigenvalue`): the
+Dirichlet condition on $`\Gamma`, the natural (conormal) condition on the rest of the boundary. When
+the energy form is coercive on $`H^1_{\Gamma}(\Omega)` itself, with no shift, this file defines the
+*first mixed eigenvalue* $`\lambda_1` as the reciprocal of the norm of the solution operator $`S` of
+the mixed problem ({forward}`TauCeti.PDE.firstMixedEigenvalue`), as
+{name}`TauCeti.PDE.firstDirichletEigenvalue` does for $`\Gamma = \partial\Omega`, with which it
+agrees there ({forward}`TauCeti.PDE.firstMixedEigenvalue_frontier`). For a symmetric energy form:
 
-* `λ₁ ‖u‖²_{L²} ≤ a(u, u)` on `H¹_Γ(Ω)`, and `λ₁` is the largest constant with this property
-  (`TauCeti.PDE.isGreatest_firstMixedEigenvalue`);
-* `λ₁` is at most every mixed eigenvalue (`TauCeti.PDE.firstMixedEigenvalue_le`), and on a domain
-  with the Rellich property, that the value map `H¹(Ω) → L²(Ω)` is compact, it is itself a mixed
-  eigenvalue: it is the minimum of the Rayleigh quotient `a(u, u) / ‖u‖²_{L²}`
-  (`TauCeti.PDE.isLeast_rayleighQuotient_firstMixedEigenvalue`) and the least point of the
-  spectrum of the mixed realization `A`
-  (`TauCeti.PDE.isLeast_spectrum_mixedOperator_firstMixedEigenvalue`);
-* `0` is a resolvent point of `A`, with resolvent `-S` there
-  (`TauCeti.PDE.zero_mem_continuousResolventSet_mixedOperator`,
-  `TauCeti.PDE.resolvent_mixedOperator_zero`), so `A` has the inverse `S`, which is symmetric and,
-  under the Rellich property, compact.
+* $`\lambda_1 \|u\|^2_{L^2} \le a(u, u)` on $`H^1_{\Gamma}(\Omega)`, and $`\lambda_1` is the largest
+  constant with this property ({forward}`TauCeti.PDE.isGreatest_firstMixedEigenvalue`);
+* $`\lambda_1` is at most every mixed eigenvalue ({forward}`TauCeti.PDE.firstMixedEigenvalue_le`),
+  and on a domain with the Rellich property, that the value map $`H^1(\Omega) \to L^2(\Omega)` is
+  compact, it is itself a mixed eigenvalue: it is the minimum of the Rayleigh quotient
+  $`a(u, u) / \|u\|^2_{L^2}` ({forward}`TauCeti.PDE.isLeast_rayleighQuotient_firstMixedEigenvalue`)
+  and the least point of the spectrum of the mixed realization $`A`
+  ({forward}`TauCeti.PDE.isLeast_spectrum_mixedOperator_firstMixedEigenvalue`);
+* $`0` is a resolvent point of $`A`, with resolvent $`-S` there
+  ({name}`TauCeti.PDE.zero_mem_continuousResolventSet_mixedOperator`,
+  {name}`TauCeti.PDE.resolvent_mixedOperator_zero`), so $`A` has the inverse $`S`, which is
+  symmetric and, under the Rellich property, compact.
 
-For the mixed Laplacian `-Δ_Γ`, with energy form `∫_Ω ∇u · ∇v`, coercivity on `H¹_Γ(Ω)` is exactly
-a **Poincaré–Friedrichs inequality** `‖u‖_{L²} ≤ P ‖∇u‖_{L²}`
-(`TauCeti.PDE.UniformlyEllipticOn.isCoercive_energyFormH1LVanishingOn_of_poincare`, transported
-along `TauCeti.PDE.mixedForm_zero`), and `λ₁ = 1 / P²` for the optimal
-constant `P` (`TauCeti.PDE.isLeast_norm_value_le_mul_norm_gradient_inv_sqrt_firstMixedEigenvalue`).
-On a bounded connected Lipschitz domain the Poincaré–Friedrichs inequality holds as soon as `Γ`
-meets the boundary in a set of positive surface measure. There, then, `λ₁ > 0` is the least point
-of the spectrum of `-Δ_Γ`, it is the reciprocal of the square of the optimal Poincaré–Friedrichs
-constant, and `-Δ_Γ` has a compact self-adjoint inverse
-(`TauCeti.PDE.exists_firstMixedEigenvalue_laplacian_of_isLipschitzDomain`). For `Γ = ∅` none
-of this holds on a bounded `Ω`: the constants have zero energy, and `0` is a mixed eigenvalue.
+For the mixed Laplacian $`-\Delta_{\Gamma}`, with energy form
+$`\int_{\Omega} \nabla u \cdot \nabla v`, coercivity on $`H^1_{\Gamma}(\Omega)` is exactly a
+*Poincaré–Friedrichs inequality* $`\|u\|_{L^2} \le P \|\nabla u\|_{L^2}`
+({name}`TauCeti.PDE.UniformlyEllipticOn.isCoercive_energyFormH1LVanishingOn_of_poincare`,
+transported along {name}`TauCeti.PDE.mixedForm_zero`), and $`\lambda_1 = 1 / P^2` for the optimal
+constant $`P`
+({forward}`TauCeti.PDE.isLeast_norm_value_le_mul_norm_gradient_inv_sqrt_firstMixedEigenvalue`). On a
+bounded connected Lipschitz domain the Poincaré–Friedrichs inequality holds as soon as $`\Gamma`
+meets the boundary in a set of positive surface measure. There, then, $`\lambda_1 > 0` is the least
+point of the spectrum of $`-\Delta_{\Gamma}`, it is the reciprocal of the square of the optimal
+Poincaré–Friedrichs constant, and $`-\Delta_{\Gamma}` has a compact self-adjoint inverse
+({forward}`TauCeti.PDE.exists_firstMixedEigenvalue_laplacian_of_isLipschitzDomain`). For
+$`\Gamma = \emptyset` none of this holds on a bounded $`\Omega`: the constants have zero energy, and
+$`0` is a mixed eigenvalue.
 
 ## Main declarations
 
-* `TauCeti.PDE.firstMixedEigenvalue`: the first mixed eigenvalue `‖S‖⁻¹`.
-* `TauCeti.PDE.firstMixedEigenvalue_pos`, `TauCeti.PDE.firstMixedEigenvalue_le`,
-  `TauCeti.PDE.isMixedEigenvalue_firstMixedEigenvalue`: it is positive, at most every mixed
+* {forward}`TauCeti.PDE.firstMixedEigenvalue`: the first mixed eigenvalue $`\|S\|^{-1}`.
+* {forward}`TauCeti.PDE.firstMixedEigenvalue_pos`, {forward}`TauCeti.PDE.firstMixedEigenvalue_le`,
+  {forward}`TauCeti.PDE.isMixedEigenvalue_firstMixedEigenvalue`: it is positive, at most every mixed
   eigenvalue, and under the Rellich property a mixed eigenvalue.
-* `TauCeti.PDE.firstMixedEigenvalue_mul_norm_value_sq_le`,
-  `TauCeti.PDE.isGreatest_firstMixedEigenvalue` and
-  `TauCeti.PDE.isLeast_rayleighQuotient_firstMixedEigenvalue`: the Rayleigh principle.
-* `TauCeti.PDE.isLeast_spectrum_mixedOperator_firstMixedEigenvalue`: it is the bottom of the
-  spectrum of the mixed realization.
-* `TauCeti.PDE.firstMixedEigenvalue_frontier`: at `Γ = ∂Ω` it is the first Dirichlet eigenvalue.
-* `TauCeti.PDE.isLeast_norm_value_le_mul_norm_gradient_inv_sqrt_firstMixedEigenvalue`: for `-Δ_Γ`,
-  the optimal Poincaré–Friedrichs constant.
-* `TauCeti.PDE.exists_firstMixedEigenvalue_laplacian_of_isLipschitzDomain`: the mixed Laplacian
-  on a bounded connected Lipschitz domain, for `Γ` of positive surface measure.
+* {forward}`TauCeti.PDE.firstMixedEigenvalue_mul_norm_value_sq_le`,
+  {forward}`TauCeti.PDE.isGreatest_firstMixedEigenvalue` and
+  {forward}`TauCeti.PDE.isLeast_rayleighQuotient_firstMixedEigenvalue`: the Rayleigh principle.
+* {forward}`TauCeti.PDE.isLeast_spectrum_mixedOperator_firstMixedEigenvalue`: it is the bottom of
+  the spectrum of the mixed realization.
+* {forward}`TauCeti.PDE.firstMixedEigenvalue_frontier`: at $`\Gamma = \partial\Omega` it is the
+  first Dirichlet eigenvalue.
+* {forward}`TauCeti.PDE.isLeast_norm_value_le_mul_norm_gradient_inv_sqrt_firstMixedEigenvalue`: for
+  $`-\Delta_{\Gamma}`, the optimal Poincaré–Friedrichs constant.
+* {forward}`TauCeti.PDE.exists_firstMixedEigenvalue_laplacian_of_isLipschitzDomain`: the mixed
+  Laplacian on a bounded connected Lipschitz domain, for $`\Gamma` of positive surface measure.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
-  Theorem 9.31 and its proof (the Dirichlet case, which carries over to `H¹_Γ(Ω)`).
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.5.1, Theorem 2 (the
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
+  Theorem 9.31 and its proof (the Dirichlet case, which carries over to $`H^1_{\Gamma}(\Omega)`).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.5.1, Theorem 2 (the
   variational characterization of the principal eigenvalue).
 -/
 
@@ -98,11 +106,12 @@ attribute [local instance] W1pVanishingOn.instNormedAddCommGroup
 
 /-! ### The first mixed eigenvalue -/
 
-/-- The **first mixed eigenvalue** of a divergence-form operator whose energy form is coercive on
-`H¹_Γ(Ω)`: the reciprocal of the norm of the mixed solution operator. For a symmetric energy form
-it is the optimal constant in `λ₁ ‖u‖²_{L²} ≤ a(u, u)`
-(`TauCeti.PDE.isGreatest_firstMixedEigenvalue`), and on a domain with the Rellich property it is
-the least mixed eigenvalue (`TauCeti.PDE.isLeast_spectrum_mixedOperator_firstMixedEigenvalue`). -/
+/-- The *first mixed eigenvalue* of a divergence-form operator whose energy form is coercive on
+$`H^1_{\Gamma}(\Omega)`: the reciprocal of the norm of the mixed solution operator. For a symmetric
+energy form it is the optimal constant in $`\lambda_1 \|u\|^2_{L^2} \le a(u, u)`
+({forward}`TauCeti.PDE.isGreatest_firstMixedEigenvalue`), and on a domain with the Rellich property
+it is the least mixed eigenvalue
+({forward}`TauCeti.PDE.isLeast_spectrum_mixedOperator_firstMixedEigenvalue`). -/
 def firstMixedEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (Γ : Set (EuclideanSpace ℝ ι)) (hB : IsCoercive (mixedForm hcoeff Γ 0)) : ℝ :=
@@ -127,7 +136,8 @@ private theorem mixedForm_zero_comm
   rw [mixedForm_zero_apply, mixedForm_zero_apply]
   exact hsymm u v
 
-/-- The first mixed eigenvalue is positive on a nonempty `Ω`, when `Γ` misses `Ω`. -/
+/-- The first mixed eigenvalue is positive on a nonempty $`\Omega`, when {lean}`Γ` misses $`\Omega`.
+-/
 theorem firstMixedEigenvalue_pos
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hB : IsCoercive (mixedForm hcoeff Γ 0)) (hΓ : Disjoint Γ Omega)
@@ -137,8 +147,9 @@ theorem firstMixedEigenvalue_pos
   exact inv_pos.mpr (norm_pos_iff.mpr
     (hB.formSolutionOperator_ne_zero (W1pVanishingOn.valueL_ne_zero hΓ hOmega)))
 
-/-- **The first mixed eigenvalue is at most every mixed eigenvalue**: if
-`a(u, v) = κ ∫_Ω u v` for some nonzero `u ∈ H¹_Γ(Ω)` and every `v ∈ H¹_Γ(Ω)`, then `λ₁ ≤ κ`. -/
+/-- *The first mixed eigenvalue is at most every mixed eigenvalue*: if
+$`a(u, v) = \kappa \int_{\Omega} u v` for some nonzero $`u \in H^1_{\Gamma}(\Omega)` and every
+$`v \in H^1_{\Gamma}(\Omega)`, then $`\lambda_1 \le \kappa`. -/
 theorem firstMixedEigenvalue_le
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hB : IsCoercive (mixedForm hcoeff Γ 0)) {kappa : ℝ}
@@ -150,9 +161,9 @@ theorem firstMixedEigenvalue_le
     rw [mixedForm_zero_apply, heq v, W1pVanishingOn.valueL_apply,
       W1pVanishingOn.valueL_apply]
 
-/-- **The first mixed eigenvalue is a mixed eigenvalue** on a nonempty domain with the Rellich
-property, for a symmetric energy form: `a(u, v) = λ₁ ∫_Ω u v` for some nonzero `u ∈ H¹_Γ(Ω)` and
-every `v ∈ H¹_Γ(Ω)`. -/
+/-- *The first mixed eigenvalue is a mixed eigenvalue* on a nonempty domain with the Rellich
+property, for a symmetric energy form: $`a(u, v) = \lambda_1 \int_{\Omega} u v` for some nonzero
+$`u \in H^1_{\Gamma}(\Omega)` and every $`v \in H^1_{\Gamma}(\Omega)`. -/
 theorem isMixedEigenvalue_firstMixedEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hB : IsCoercive (mixedForm hcoeff Γ 0)) (hΓ : Disjoint Γ Omega)
@@ -173,9 +184,10 @@ theorem isMixedEigenvalue_firstMixedEigenvalue
 
 /-! ### The Rayleigh principle -/
 
-/-- **The first mixed eigenvalue is a Poincaré constant for the energy form**:
-`λ₁ ‖u‖²_{L²(Ω)} ≤ a(u, u)` for every `u ∈ H¹_Γ(Ω)`, for a symmetric energy form. By
-`TauCeti.PDE.isGreatest_firstMixedEigenvalue` it is the largest such constant. -/
+/-- *The first mixed eigenvalue is a Poincaré constant for the energy form*:
+$`\lambda_1 \|u\|^2_{L^2(\Omega)} \le a(u, u)` for every $`u \in H^1_{\Gamma}(\Omega)`, for a
+symmetric energy form. By {forward}`TauCeti.PDE.isGreatest_firstMixedEigenvalue` it is the largest
+such constant. -/
 theorem firstMixedEigenvalue_mul_norm_value_sq_le
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hB : IsCoercive (mixedForm hcoeff Γ 0))
@@ -190,9 +202,11 @@ theorem firstMixedEigenvalue_mul_norm_value_sq_le
     (mixedForm_zero_comm hcoeff hsymm) u
   rwa [mixedForm_zero_apply, W1pVanishingOn.valueL_apply] at h
 
-/-- **The first mixed eigenvalue is the optimal Poincaré constant of the energy form**: on a
-nonempty `Ω`, for `Γ` missing `Ω` and a symmetric energy form, `λ₁` is the largest `C` with
-`C ‖u‖²_{L²(Ω)} ≤ a(u, u)` for every `u ∈ H¹_Γ(Ω)`. No compactness is needed. -/
+/-- *The first mixed eigenvalue is the optimal Poincaré constant of the energy form*: on a nonempty
+$`\Omega`, for {lean}`Γ` missing $`\Omega` and a symmetric energy form, $`\lambda_1` is the largest
+$`C` with $`C \|u\|^2_{L^2(\Omega)} \le a(u, u)` for every $`u \in H^1_{\Gamma}(\Omega)`. No
+compactness is needed.
+-/
 theorem isGreatest_firstMixedEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hB : IsCoercive (mixedForm hcoeff Γ 0)) (hΓ : Disjoint Γ Omega)
@@ -214,13 +228,14 @@ theorem isGreatest_firstMixedEigenvalue
   exact hB.isGreatest_inv_norm_formSolutionOperator (mixedForm_zero_comm hcoeff hsymm)
     (W1pVanishingOn.valueL_ne_zero hΓ hOmega)
 
-/-- **The Rayleigh principle for the mixed problem.** On a nonempty domain with the Rellich
-property, for `Γ` missing `Ω` and a symmetric energy form, the first mixed eigenvalue is the
+/-- *The Rayleigh principle for the mixed problem.* On a nonempty domain with the Rellich property,
+for {lean}`Γ` missing $`\Omega` and a symmetric energy form, the first mixed eigenvalue is the
 minimum of the Rayleigh quotient
 
-`a(u, u) / ‖u‖²_{L²(Ω)}`
+$`a(u, u) / \|u\|^2_{L^2(\Omega)}`
 
-over the `u ∈ H¹_Γ(Ω)` with nonzero value; the minimum is attained at an eigenfunction. -/
+over the $`u \in H^1_{\Gamma}(\Omega)` with nonzero value; the minimum is attained at an
+eigenfunction. -/
 theorem isLeast_rayleighQuotient_firstMixedEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hB : IsCoercive (mixedForm hcoeff Γ 0)) (hΓ : Disjoint Γ Omega)
@@ -245,7 +260,7 @@ theorem isLeast_rayleighQuotient_firstMixedEigenvalue
 
 /-! ### The mixed realization -/
 
-/-- Coercivity of the unshifted mixed form is the Gårding inequality with `ω = 0`. -/
+/-- Coercivity of the unshifted mixed form is the Gårding inequality with $`\omega = 0`. -/
 private theorem exists_garding_of_isCoercive_mixedForm_zero
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hB : IsCoercive (mixedForm hcoeff Γ 0)) :
@@ -260,9 +275,10 @@ private theorem exists_garding_of_isCoercive_mixedForm_zero
   rw [zero_mul, add_zero, sq, ← mul_assoc]
   exact hv
 
-/-- **The first mixed eigenvalue is the bottom of the spectrum.** On a nonempty domain with the
-Rellich property, for `Γ` missing `Ω` and a symmetric energy form coercive on `H¹_Γ(Ω)`, the first
-mixed eigenvalue is the least point of the spectrum of the mixed realization. -/
+/-- *The first mixed eigenvalue is the bottom of the spectrum.* On a nonempty domain with the
+Rellich property, for {lean}`Γ` missing $`\Omega` and a symmetric energy form coercive on
+$`H^1_{\Gamma}(\Omega)`, the first mixed eigenvalue is the least point of the spectrum of the mixed
+realization. -/
 theorem isLeast_spectrum_mixedOperator_firstMixedEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hB : IsCoercive (mixedForm hcoeff Γ 0)) (hΓ : Disjoint Γ Omega)
@@ -278,9 +294,9 @@ theorem isLeast_spectrum_mixedOperator_firstMixedEigenvalue
     fun kappa hkappa ↦ firstMixedEigenvalue_le hcoeff hB
       ((mem_spectrum_mixedOperator_iff hcoeff hΓ htheta hgarding hK).1 hkappa)⟩
 
-/-- **At the whole frontier the first mixed eigenvalue is the first Dirichlet eigenvalue**: the
-mixed realization at `Γ = ∂Ω` is the Dirichlet realization, so the two solution operators, minus
-their resolvents at `0`, agree. -/
+/-- *At the whole frontier the first mixed eigenvalue is the first Dirichlet eigenvalue*: the mixed
+realization at $`\Gamma = \partial\Omega` is the Dirichlet realization, so the two solution
+operators, minus their resolvents at $`0`, agree. -/
 theorem firstMixedEigenvalue_frontier
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hB : IsCoercive (mixedForm hcoeff (frontier (Omega : Set (EuclideanSpace ℝ ι))) 0))
@@ -297,10 +313,12 @@ section Laplacian
 
 variable [DecidableEq ι]
 
-/-- **The optimal Poincaré–Friedrichs constant is `1 / √λ₁`.** On a nonempty `Ω`, for `Γ` missing
-`Ω`, when `∫_Ω ∇u · ∇v` is coercive on `H¹_Γ(Ω)`, the least `P ≥ 0` with
-`‖u‖_{L²(Ω)} ≤ P ‖∇u‖_{L²(Ω)}` for every `u ∈ H¹_Γ(Ω)` is `1 / √λ₁` for the first mixed
-eigenvalue `λ₁` of `-Δ_Γ`: `λ₁` is the reciprocal of the square of the optimal constant. -/
+/-- *The optimal Poincaré–Friedrichs constant is $`1 / \sqrt{\lambda_1}`.* On a nonempty $`\Omega`,
+for {lean}`Γ` missing $`\Omega`, when $`\int_{\Omega} \nabla u \cdot \nabla v` is coercive on
+$`H^1_{\Gamma}(\Omega)`, the least $`P \ge 0` with
+$`\|u\|_{L^2(\Omega)} \le P \|\nabla u\|_{L^2(\Omega)}` for every $`u \in H^1_{\Gamma}(\Omega)` is
+$`1 / \sqrt{\lambda_1}` for the first mixed eigenvalue $`\lambda_1` of $`-\Delta_{\Gamma}`:
+$`\lambda_1` is the reciprocal of the square of the optimal constant. -/
 theorem isLeast_norm_value_le_mul_norm_gradient_inv_sqrt_firstMixedEigenvalue
     (hΓ : Disjoint Γ Omega) (hOmega : (Omega : Set (EuclideanSpace ℝ ι)).Nonempty)
     (hB : IsCoercive (mixedForm (memLp_energyIntegrand_const_zero_zero (mu := mu) (Omega := Omega)
@@ -336,18 +354,21 @@ theorem isLeast_norm_value_le_mul_norm_gradient_inv_sqrt_firstMixedEigenvalue
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The first mixed eigenvalue of `-Δ_Γ` for a boundary part of positive measure.** Let
-`Ω ⊆ EuclideanSpace ℝ ι` be a bounded connected Lipschitz domain, and let `Γ`, disjoint from `Ω`,
-meet the frontier of `Ω` in a set of positive surface measure. Then `∫_Ω ∇u · ∇v` is coercive on
-`H¹_Γ(Ω)`, and its first mixed eigenvalue `λ₁`
+/-- *The first mixed eigenvalue of $`-\Delta_{\Gamma}` for a boundary part of positive measure.* Let
+$`\Omega \subseteq \operatorname{EuclideanSpace}(\mathbb{R}, \iota)` be a bounded connected
+Lipschitz domain, and let {lean}`Γ`, disjoint from $`\Omega`, meet the frontier of $`\Omega` in a
+set of positive surface measure. Then $`\int_{\Omega} \nabla u \cdot \nabla v` is coercive on
+$`H^1_{\Gamma}(\Omega)`, and its first mixed eigenvalue $`\lambda_1`
 
 * is positive;
-* is the least point of the spectrum of the mixed Laplacian `-Δ_Γ`;
-* is the reciprocal of the square of the optimal Poincaré–Friedrichs constant: `1 / √λ₁` is the
-  least `P ≥ 0` with `‖u‖_{L²(Ω)} ≤ P ‖∇u‖_{L²(Ω)}` on `H¹_Γ(Ω)`.
+* is the least point of the spectrum of the mixed Laplacian $`-\Delta_{\Gamma}`;
+* is the reciprocal of the square of the optimal Poincaré–Friedrichs constant:
+  $`1 / \sqrt{\lambda_1}` is the least $`P \ge 0` with
+  $`\|u\|_{L^2(\Omega)} \le P \|\nabla u\|_{L^2(\Omega)}` on $`H^1_{\Gamma}(\Omega)`.
 
-Moreover `-Δ_Γ` is invertible with a compact self-adjoint inverse: `0` is a resolvent point, where
-the resolvent is `-S` for the mixed solution operator `S`, which is compact and symmetric. -/
+Moreover $`-\Delta_{\Gamma}` is invertible with a compact self-adjoint inverse: $`0` is a resolvent
+point, where the resolvent is $`-S` for the mixed solution operator $`S`, which is compact and
+symmetric. -/
 theorem exists_firstMixedEigenvalue_laplacian_of_isLipschitzDomain
     (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).IsLipschitzDomain E)
     (hb : IsBounded (Omega : Set (EuclideanSpace ℝ ι)))

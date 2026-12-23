@@ -12,70 +12,77 @@ import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.Lp.Integral.Functional
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Function.LpSeminorm.SquareSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing frequency-localized mixed-norm estimates over Littlewood–Paley blocks
 
-Let `V` be a nontrivial finite-dimensional real inner product space, let `Pⱼ`, `j ∈ ℤ`, be the
-`L²` Fourier multipliers with the homogeneous Littlewood–Paley cutoffs `ψⱼ`
-(`ContDiffBump.littlewoodPaley`) as symbols, and let `T(b)`, `b ∈ β`, be a measurable family of
-bounded operators on `L²(V, F)`. Strichartz estimates are first proved for frequency-localized
-data, in the form
+Let $`V` be a nontrivial finite-dimensional real inner product space, let $`P_j`,
+$`j \in \mathbb{Z}`, be the $`L^2` Fourier multipliers with the homogeneous Littlewood–Paley cutoffs
+$`\psi_j` ({name}`ContDiffBump.littlewoodPaley`) as symbols, and let $`T(b)`, $`b \in \beta`, be a
+measurable family of bounded operators on $`L^2(V, F)`. Strichartz estimates are first proved for
+frequency-localized data, in the form
 
-`‖T(·) Pₖ x‖_{L^q_b L^r_x} ≤ C 2^{kσ} ‖x‖₂` for every `k ∈ ℤ` and `x ∈ L²`,
+$`\|T(\cdot) P_k x\|_{L^q_b L^r_x} \le C 2^{k\sigma} \|x\|_2` for every $`k \in \mathbb{Z}` and
+$`x \in L^2`,
 
-with `C` independent of the scale `k`. This file sums such estimates over the blocks: they imply
+with $`C` independent of the scale $`k`. This file sums such estimates over the blocks: they imply
 
-`‖T(·) f‖_{L^q_b L^r_x} ≤ K C ∑ⱼ 2^{jσ} ‖Pⱼ f‖₂`
+$`\|T(\cdot) f\|_{L^q_b L^r_x} \le K C \sum_j 2^{j\sigma} \|P_j f\|_2`
 
-for every `f ∈ L²` (`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum`), where `K` depends only on
-the bump function and on `σ`, and `1 ≤ q, r`. The right-hand side is the norm of `f` in the
-homogeneous Besov space `\dot B^σ_{2,1}`, written through the blocks of `f`. Since it is an `ℓ¹`
-sum rather than a square function, no Littlewood–Paley inequality in `L^r` is needed, and the
-exponent `r = ∞` is allowed.
+for every $`f \in L^2` ({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum`), where $`K`
+depends only on the bump function and on $`\sigma`, and $`1 \le q, r`. The right-hand side is the
+norm of $`f` in the homogeneous Besov space $`\dot B^{\sigma}_{2,1}`, written through the blocks of
+$`f`. Since it is an $`\mathcal{l}^1` sum rather than a square function, no Littlewood–Paley
+inequality in $`L^r` is needed, and the exponent $`r = \infty` is allowed.
 
-For `2 ≤ q ≤ ∞`, `2 ≤ r < ∞` and operators `T(b)` commuting with the blocks, the `ℓ¹` sum improves
-to the square sum:
+For $`2 \le q \le \infty`, $`2 \le r < \infty` and operators $`T(b)` commuting with the blocks, the
+$`\mathcal{l}^1` sum improves to the square sum:
 
-`‖T(·) f‖_{L^q_b L^r_x} ≤ K C (∑ⱼ 2^{2jσ} ‖Pⱼ f‖₂²)^{1/2}`
+$`\|T(\cdot) f\|_{L^q_b L^r_x} \le K C \left(\sum_j 2^{2j\sigma} \|P_j f\|_2^2\right)^{1/2}`
 
-(`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_sq_rpow`), where `K` now also depends on `r`. The
-right-hand side is the Littlewood–Paley form of the norm of `f` in the homogeneous Sobolev space
-`\dot H^σ`.
+({forward}`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_sq_rpow`), where $`K` now also depends on
+$`r`. The right-hand side is the Littlewood–Paley form of the norm of $`f` in the homogeneous
+Sobolev space $`\dot H^{\sigma}`.
 
-`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_of_littlewoodPaley_le_of_one_le` and
-`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le` state both summations
-for a single family `T(b)` whose frequency-localized estimates hold with some constant, absorbing
-`K C` into one constant; this is the form used by the Strichartz estimates for the wave equation.
-When the frequency-localized estimates hold at every `b`, `‖T(b) Pₖ x‖_r ≤ C 2^{kσ} ‖x‖₂`, so does
-the square-sum bound, `‖T(b) f‖_r ≤ K C (∑ⱼ 2^{2jσ} ‖Pⱼ f‖₂²)^{1/2}`
-(`ContDiffBump.exists_forall_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`).
+{forward}`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_of_littlewoodPaley_le_of_one_le` and
+{forward}`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le` state both
+summations for a single family $`T(b)` whose frequency-localized estimates hold with some constant,
+absorbing $`K C` into one constant; this is the form used by the Strichartz estimates for the wave
+equation. When the frequency-localized estimates hold at every $`b`,
+$`\|T(b) P_k x\|_r \le C 2^{k\sigma} \|x\|_2`, so does the square-sum bound,
+$`\|T(b) f\|_r \le K C \left(\sum_j 2^{2j\sigma} \|P_j f\|_2^2\right)^{1/2}`
+({forward}`ContDiffBump.exists_forall_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`).
 
 ## The argument
 
-The block `Pⱼ f` is reproduced by its neighbouring blocks, `Pⱼ f = ∑_{|k - j| < L} Pₖ Pⱼ f`
-(`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley`), so the
-frequency-localized estimate applied to `x = Pⱼ f` bounds `‖T(·) Pⱼ f‖_{L^q L^r}` by
-`K C 2^{jσ} ‖Pⱼ f‖₂`. This holds for every `x ∈ L²` reproduced by finitely many blocks
-(`TauCeti.eLpNorm_eLpNorm_apply_le_of_sum_fourierMultiplierCLM_eq`), such as the blocks of a
-tempered distribution in a homogeneous Besov space. The partial sums of the blocks converge to `f`
-in `L²` (`ContDiffBump.tendsto_sum_fourierMultiplierCLM_littlewoodPaley`), and the `L^r` seminorm
-is lower semicontinuous on `L²` (`TauCeti.lowerSemicontinuous_eLpNorm_Lp`), so at each `b`,
-`‖T(b) f‖_r ≤ ∑ⱼ ‖T(b) Pⱼ f‖_r`. Minkowski's inequality for countable sums in `L^q`
-(`eLpNorm_tsum_le`) finishes the proof.
+The block $`P_j f` is reproduced by its neighbouring blocks, $`P_j f = \sum_{|k - j| < L} P_k P_j f`
+({name}`ContDiffBump.sum_fourierMultiplierCLM_fourierMultiplierCLM_littlewoodPaley`), so the
+frequency-localized estimate applied to $`x = P_j f` bounds $`\|T(\cdot) P_j f\|_{L^q L^r}` by
+$`K C 2^{j\sigma} \|P_j f\|_2`. This holds for every $`x \in L^2` reproduced by finitely many blocks
+({forward}`TauCeti.eLpNorm_eLpNorm_apply_le_of_sum_fourierMultiplierCLM_eq`), such as the blocks of
+a tempered distribution in a homogeneous Besov space. The partial sums of the blocks converge to
+$`f` in $`L^2` ({name}`ContDiffBump.tendsto_sum_fourierMultiplierCLM_littlewoodPaley`), and the
+$`L^r` seminorm is lower semicontinuous on $`L^2` ({name}`TauCeti.lowerSemicontinuous_eLpNorm_Lp`),
+so at each $`b`, $`\|T(b) f\|_r \le \sum_j \|T(b) P_j f\|_r`. Minkowski's inequality for countable
+sums in $`L^q` ({name (full := MeasureTheory.eLpNorm_tsum_le)}`eLpNorm_tsum_le`) finishes the proof.
 
 For the square sum, the reverse Littlewood–Paley inequality
-(`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`)
-bounds `‖T(b) f‖_r` by the `L^r` norm of `(∑ⱼ |Pⱼ T(b) f|²)^{1/2} = (∑ⱼ |T(b) Pⱼ f|²)^{1/2}`. Since
-`r ≥ 2` and `q ≥ 2`, Minkowski's inequality for square sums
-(`MeasureTheory.eLpNorm_tsum_sq_rpow_le`), first in `L^r` and then in `L^q`, moves the square sum
-outside both norms. This square-function bound,
-`‖u‖_{L^q_b L^r_x} ≤ A (∑ⱼ ‖Pⱼ u‖²_{L^q_b L^r_x})^{1/2}` for any measurable `u : β → L²`, is
-`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_eLpNorm_eLpNorm_fourierMultiplierCLM_sq_rpow`.
+({name}`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`)
+bounds $`\|T(b) f\|_r` by the $`L^r` norm of
+$`\left(\sum_j |P_j T(b) f|^2\right)^{1/2} = \left(\sum_j |T(b) P_j f|^2\right)^{1/2}`. Since
+$`r \ge 2` and $`q \ge 2`, Minkowski's inequality for square sums
+({name}`MeasureTheory.eLpNorm_tsum_sq_rpow_le`), first in $`L^r` and then in $`L^q`, moves the
+square sum outside both norms. This square-function bound,
+$`\|u\|_{L^q_b L^r_x} \le A \left(\sum_j \|P_j u\|^2_{L^q_b L^r_x}\right)^{1/2}` for any measurable
+$`u : \beta \to L^2`, is
+{forward}`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_eLpNorm_eLpNorm_fourierMultiplierCLM_sq_rpow`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, proof of Theorem 2.6.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Section 2.2.
@@ -93,14 +100,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
   {β : Type*} {mβ : MeasurableSpace β} {ρ : Measure β}
 
-/-- **The mixed-norm estimate for a function reproduced by finitely many blocks.** Let `Pₖ` be the
-`L²` Fourier multipliers with symbols `m k`, and let the family `T(b)` satisfy the
-frequency-localized estimates `‖T(·) Pₖ y‖_{L^q_b L^r_x} ≤ C 2^{kσ} ‖y‖₂`. If `x ∈ L²` is
-reproduced by the blocks `P_{d + j}`, `d ∈ S`, that is `∑_{d ∈ S} P_{d + j} x = x`, then
+/-- *The mixed-norm estimate for a function reproduced by finitely many blocks.* Let $`P_k` be the
+$`L^2` Fourier multipliers with symbols $`m(k)`, and let the family $`T(b)` satisfy the
+frequency-localized estimates $`\|T(\cdot) P_k y\|_{L^q_b L^r_x} \le C 2^{k\sigma} \|y\|_2`. If
+$`x \in L^2` is reproduced by the blocks $`P_{d + j}`, $`d \in S`, that is
+$`\sum_{d \in S} P_{d + j} x = x`, then
 
-`‖T(·) x‖_{L^q_b L^r_x} ≤ (∑_{d ∈ S} 2^{dσ}) C 2^{jσ} ‖x‖₂`.
+$`\|T(\cdot) x\|_{L^q_b L^r_x} \le \left(\sum_{d \in S} 2^{d\sigma}\right) C 2^{j\sigma} \|x\|_2`.
 
-This applies to a homogeneous Littlewood–Paley block `x = Pⱼ f`, which is reproduced by its
+This applies to a homogeneous Littlewood–Paley block $`x = P_j f`, which is reproduced by its
 neighbouring blocks. -/
 theorem eLpNorm_eLpNorm_apply_le_of_sum_fourierMultiplierCLM_eq {σ : ℝ} {q r : ℝ≥0∞}
     (hq : 1 ≤ q) (hr : 1 ≤ r) {m : ℤ → Lp ℂ ∞ (volume : Measure V)}
@@ -150,8 +158,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {β : Type*} {mβ : MeasurableSpace β} {ρ : Measure β}
 
 omit [Nontrivial V] in
-/-- The frequency-localized estimate applied to `x = Pⱼ f` bounds `‖T(·) Pⱼ f‖_{L^q L^r}` by
-`K C 2^{jσ} ‖Pⱼ f‖₂`, since `Pⱼ f` is reproduced by its neighbouring blocks. -/
+/-- The frequency-localized estimate applied to $`x = P_j f` bounds $`\|T(\cdot) P_j f\|_{L^q L^r}`
+by $`K C 2^{j\sigma} \|P_j f\|_2`, since $`P_j f` is reproduced by its neighbouring blocks. -/
 private theorem eLpNorm_eLpNorm_apply_fourierMultiplierCLM_le {σ : ℝ} {q r : ℝ≥0∞} (hq : 1 ≤ q)
     (hr : 1 ≤ r) {L : ℕ}
     (hL : ∀ j k : ℤ, j + L ≤ k → ∀ ξ : V, φ.littlewoodPaley j ξ * φ.littlewoodPaley k ξ = 0)
@@ -172,20 +180,22 @@ private theorem eLpNorm_eLpNorm_apply_fourierMultiplierCLM_le {σ : ℝ} {q r : 
   simp only [addRightEmbedding_apply] at hrep
   exact TauCeti.eLpNorm_eLpNorm_apply_le_of_sum_fourierMultiplierCLM_eq hq hr hT hC hrep
 
-/-- **Littlewood–Paley summation of mixed-norm estimates.** On a nontrivial space, for every
-`σ ∈ ℝ` and exponents `1 ≤ q, r ≤ ∞` there is `K` with the following property. Let `Pⱼ` be the
-`L²` Fourier multiplier with the homogeneous Littlewood–Paley cutoff `ψⱼ` built from `φ` as
-symbol, and let `T(b)`, `b ∈ β`, be bounded operators on `L²(V, F)` such that `b ↦ T(b) x` is
-almost everywhere strongly measurable for every `x`. If
+/-- *Littlewood–Paley summation of mixed-norm estimates.* On a nontrivial space, for every
+$`\sigma \in \mathbb{R}` and exponents $`1 \le q, r \le \infty` there is $`K` with the following
+property. Let $`P_j` be the $`L^2` Fourier multiplier with the homogeneous Littlewood–Paley cutoff
+$`\psi_j` built from {lean}`φ` as symbol, and let $`T(b)`, $`b \in \beta`, be bounded operators on
+$`L^2(V, F)` such that $`b \mapsto T(b) x` is almost everywhere strongly measurable for every $`x`.
+If
 
-`‖T(·) Pₖ x‖_{L^q_b L^r_x} ≤ C 2^{kσ} ‖x‖₂` for every `k ∈ ℤ` and every `x ∈ L²`,
+$`\|T(\cdot) P_k x\|_{L^q_b L^r_x} \le C 2^{k\sigma} \|x\|_2` for every $`k \in \mathbb{Z}` and
+every $`x \in L^2`,
 
-then for every `f ∈ L²`,
+then for every $`f \in L^2`,
 
-`‖T(·) f‖_{L^q_b L^r_x} ≤ K C ∑ⱼ 2^{jσ} ‖Pⱼ f‖₂`.
+$`\|T(\cdot) f\|_{L^q_b L^r_x} \le K C \sum_j 2^{j\sigma} \|P_j f\|_2`.
 
-The constant `K` depends only on `φ` and `σ`. Each symbol enters as any element of `L^∞` almost
-everywhere equal to `ψⱼ`. -/
+The constant $`K` depends only on {lean}`φ` and {lean}`σ`. Each symbol enters as any element of
+$`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_eLpNorm_eLpNorm_le_mul_tsum (σ : ℝ) {q r : ℝ≥0∞} (hq : 1 ≤ q) (hr : 1 ≤ r) :
     ∃ K : ℝ≥0, ∀ m : ℤ → Lp ℂ ∞ (volume : Measure V),
       (∀ j, m j =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley j ξ : ℂ)) →
@@ -218,11 +228,11 @@ theorem exists_eLpNorm_eLpNorm_le_mul_tsum (σ : ℝ) {q r : ℝ≥0∞} (hq : 1
         tsum_le_tsum fun j ↦ φ.eLpNorm_eLpNorm_apply_fourierMultiplierCLM_le hq hr hL hm hT hC j f
     _ = _ := ENNReal.tsum_mul_left
 
-/-- `ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum` for a single family `T(b)` whose
-frequency-localized estimates hold with some constant `C`, along exponents `1 ≤ q` and `1 ≤ r`:
-there is `C'` such that for every `f ∈ L²`,
+/-- {name}`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum` for a single family $`T(b)` whose
+frequency-localized estimates hold with some constant $`C`, along exponents $`1 \le q` and
+$`1 \le r`: there is $`C'` such that for every $`f \in L^2`,
 
-`‖T(·) f‖_{L^q_b L^r_x} ≤ C' ∑ⱼ 2^{jσ} ‖Pⱼ f‖₂`. -/
+$`\|T(\cdot) f\|_{L^q_b L^r_x} \le C' \sum_j 2^{j\sigma} \|P_j f\|_2`. -/
 theorem exists_eLpNorm_eLpNorm_le_tsum_of_littlewoodPaley_le_of_one_le {q r : ℝ≥0∞}
     (hq : 1 ≤ q) (hr : 1 ≤ r) (σ : ℝ)
     (T : β → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -243,19 +253,21 @@ theorem exists_eLpNorm_eLpNorm_le_tsum_of_littlewoodPaley_le_of_one_le {q r : �
   push_cast
   ring
 
-/-- **The square-function bound for mixed norms.** On a nontrivial space, for exponents
-`2 ≤ q ≤ ∞` and `2 ≤ r < ∞` there is `A` with the following property. Let `Pⱼ` be the `L²`
-Fourier multiplier with the homogeneous Littlewood–Paley cutoff `ψⱼ` built from `φ` as symbol. Then
-every almost everywhere strongly measurable `u : β → L²(V, F)` satisfies
+/-- *The square-function bound for mixed norms.* On a nontrivial space, for exponents
+$`2 \le q \le \infty` and $`2 \le r < \infty` there is $`A` with the following property. Let $`P_j`
+be the $`L^2` Fourier multiplier with the homogeneous Littlewood–Paley cutoff $`\psi_j` built from
+{lean}`φ` as symbol. Then every almost everywhere strongly measurable $`u : \beta \to L^2(V, F)`
+satisfies
 
-`‖u‖_{L^q_b L^r_x} ≤ A (∑ⱼ ‖Pⱼ u‖²_{L^q_b L^r_x})^{1/2}`.
+$`\|u\|_{L^q_b L^r_x} \le A \left(\sum_j \|P_j u\|^2_{L^q_b L^r_x}\right)^{1/2}`.
 
-At each `b`, the reverse Littlewood–Paley inequality
-(`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`)
-and Minkowski's inequality in `L^{r/2}` bound `‖u(b)‖_r` by the square sum of the `‖Pⱼ u(b)‖_r`;
-Minkowski's inequality in `L^{q/2}` (`MeasureTheory.eLpNorm_tsum_sq_rpow_le`) then moves the
-square sum outside the norm in `b`. The constant `A` depends only on `φ`, `r` and `F`. Each symbol
-enters as any element of `L^∞` almost everywhere equal to `ψⱼ`. -/
+At each $`b`, the reverse Littlewood–Paley inequality
+({name}`TauCeti.exists_eLpNorm_le_mul_eLpNorm_tsum_enorm_fourierMultiplierCLM_littlewoodPaley_sq_rpow`)
+and Minkowski's inequality in $`L^{r/2}` bound $`\|u(b)\|_r` by the square sum of the
+$`\|P_j u(b)\|_r`; Minkowski's inequality in $`L^{q/2}`
+({name}`MeasureTheory.eLpNorm_tsum_sq_rpow_le`) then moves the square sum outside the norm in $`b`.
+The constant $`A` depends only on {lean}`φ`, {lean}`r` and {lean}`F`. Each symbol enters as any
+element of $`L^{\infty}` almost everywhere equal to $`\psi_j`. -/
 theorem exists_eLpNorm_eLpNorm_le_mul_tsum_eLpNorm_eLpNorm_fourierMultiplierCLM_sq_rpow
     {q r : ℝ≥0∞} (hq : 2 ≤ q) (hr : 2 ≤ r) (hr_top : r ≠ ∞) :
     ∃ A : ℝ≥0, ∀ m : ℤ → Lp ℂ ∞ (volume : Measure V),
@@ -292,22 +304,25 @@ theorem exists_eLpNorm_eLpNorm_le_mul_tsum_eLpNorm_eLpNorm_fourierMultiplierCLM_
         gcongr
         exact eLpNorm_tsum_sq_rpow_le ha hq
 
-/-- **Littlewood–Paley summation of mixed-norm estimates in square-sum form.** On a nontrivial
-space, for every `σ ∈ ℝ` and exponents `2 ≤ q ≤ ∞` and `2 ≤ r < ∞` there is `K` with the following
-property. Let `Pⱼ` be the `L²` Fourier multiplier with the homogeneous Littlewood–Paley cutoff `ψⱼ`
-built from `φ` as symbol, and let `T(b)`, `b ∈ β`, be bounded operators on `L²(V, F)` commuting
-with every `Pⱼ`, such that `b ↦ T(b) x` is almost everywhere strongly measurable for every `x`. If
+/-- *Littlewood–Paley summation of mixed-norm estimates in square-sum form.* On a nontrivial space,
+for every $`\sigma \in \mathbb{R}` and exponents $`2 \le q \le \infty` and $`2 \le r < \infty` there
+is $`K` with the following property. Let $`P_j` be the $`L^2` Fourier multiplier with the
+homogeneous Littlewood–Paley cutoff $`\psi_j` built from {lean}`φ` as symbol, and let $`T(b)`,
+$`b \in \beta`, be bounded operators on $`L^2(V, F)` commuting with every $`P_j`, such that
+$`b \mapsto T(b) x` is almost everywhere strongly measurable for every $`x`. If
 
-`‖T(·) Pₖ x‖_{L^q_b L^r_x} ≤ C 2^{kσ} ‖x‖₂` for every `k ∈ ℤ` and every `x ∈ L²`,
+$`\|T(\cdot) P_k x\|_{L^q_b L^r_x} \le C 2^{k\sigma} \|x\|_2` for every $`k \in \mathbb{Z}` and
+every $`x \in L^2`,
 
-then for every `f ∈ L²`,
+then for every $`f \in L^2`,
 
-`‖T(·) f‖_{L^q_b L^r_x} ≤ K C (∑ⱼ 2^{2jσ} ‖Pⱼ f‖₂²)^{1/2}`.
+$`\|T(\cdot) f\|_{L^q_b L^r_x} \le K C \left(\sum_j 2^{2j\sigma} \|P_j f\|_2^2\right)^{1/2}`.
 
-The right-hand side is the Littlewood–Paley form of the norm of `f` in the homogeneous Sobolev space
-`\dot H^σ`; it is at most the `\dot B^σ_{2,1}` norm of
-`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum`. The constant `K` depends only on `φ`, `σ`, `r`
-and `F`. Each symbol enters as any element of `L^∞` almost everywhere equal to `ψⱼ`. -/
+The right-hand side is the Littlewood–Paley form of the norm of $`f` in the homogeneous Sobolev
+space $`\dot H^{\sigma}`; it is at most the $`\dot B^{\sigma}_{2,1}` norm of
+{name}`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum`. The constant $`K` depends only on
+{lean}`φ`, {lean}`σ`, {lean}`r` and {lean}`F`. Each symbol enters as any element of $`L^{\infty}`
+almost everywhere equal to $`\psi_j`. -/
 theorem exists_eLpNorm_eLpNorm_le_mul_tsum_sq_rpow (σ : ℝ) {q r : ℝ≥0∞} (hq : 2 ≤ q)
     (hr : 2 ≤ r) (hr_top : r ≠ ∞) :
     ∃ K : ℝ≥0, ∀ m : ℤ → Lp ℂ ∞ (volume : Measure V),
@@ -343,11 +358,12 @@ theorem exists_eLpNorm_eLpNorm_le_mul_tsum_sq_rpow (σ : ℝ) {q r : ℝ≥0∞}
         rw [ENNReal.tsum_mul_sq_rpow_inv_two, ENNReal.coe_mul]
         ring
 
-/-- `ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_sq_rpow` for a single family `T(b)` commuting
-with the Fourier multipliers whose frequency-localized estimates hold with some constant `C`, along
-exponents `2 ≤ q` and `2 ≤ r < ∞`: there is `C'` such that for every `f ∈ L²`,
+/-- {name}`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_sq_rpow` for a single family $`T(b)`
+commuting with the Fourier multipliers whose frequency-localized estimates hold with some constant
+$`C`, along exponents $`2 \le q` and $`2 \le r < \infty`: there is $`C'` such that for every
+$`f \in L^2`,
 
-`‖T(·) f‖_{L^q_b L^r_x} ≤ C' (∑ⱼ 2^{2jσ} ‖Pⱼ f‖₂²)^{1/2}`. -/
+$`\|T(\cdot) f\|_{L^q_b L^r_x} \le C' \left(\sum_j 2^{2j\sigma} \|P_j f\|_2^2\right)^{1/2}`. -/
 theorem exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le {q r : ℝ≥0∞}
     (hq : 2 ≤ q) (hr : 2 ≤ r) (hr_top : r ≠ ∞) (σ : ℝ)
     (T : β → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -371,15 +387,16 @@ theorem exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le {q r : ℝ�
   push_cast
   ring
 
-/-- **The square-sum estimate at every point.** Let `2 ≤ r < ∞` and let `T(b)`, `b ∈ β`, be
-bounded operators on `L²(V, F)` commuting with the `L²` Fourier multipliers, whose
-frequency-localized estimates hold at every `b` with one constant `C`,
-`‖T(b) Pₖ x‖_r ≤ C 2^{kσ} ‖x‖₂`. Then there is `C'` such that for every `b` and every `f ∈ L²`,
+/-- *The square-sum estimate at every point.* Let $`2 \le r < \infty` and let $`T(b)`,
+$`b \in \beta`, be bounded operators on $`L^2(V, F)` commuting with the $`L^2` Fourier multipliers,
+whose frequency-localized estimates hold at every $`b` with one constant $`C`,
+$`\|T(b) P_k x\|_r \le C 2^{k\sigma} \|x\|_2`. Then there is $`C'` such that for every $`b` and
+every $`f \in L^2`,
 
-`‖T(b) f‖_r ≤ C' (∑ⱼ 2^{2jσ} ‖Pⱼ f‖₂²)^{1/2}`.
+$`\|T(b) f\|_r \le C' \left(\sum_j 2^{2j\sigma} \|P_j f\|_2^2\right)^{1/2}`.
 
-This is `ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_sq_rpow` over a one-point measure space,
-applied to each operator `T(b)` separately; no measurability in `b` is needed. -/
+This is {name}`ContDiffBump.exists_eLpNorm_eLpNorm_le_mul_tsum_sq_rpow` over a one-point measure
+space, applied to each operator $`T(b)` separately; no measurability in $`b` is needed. -/
 theorem exists_forall_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le {r : ℝ≥0∞} (hr : 2 ≤ r)
     (hr_top : r ≠ ∞) (σ : ℝ) {ι : Type*}
     (T : ι → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))

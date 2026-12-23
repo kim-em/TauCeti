@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Comp
 
+set_option doc.verso true
+
 /-!
 # Affine formulas and derivatives along lattice coordinate lines
 

@@ -9,45 +9,53 @@ public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Covering
 public import TauCeti.MeasureTheory.Measure.FiniteMeasure.LowerDensity
 public import TauCeti.MeasureTheory.Measure.Vague.LowerDensity
 import TauCeti.MeasureTheory.Covering.HausdorffDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower density of the limit defect measure at the limit zero set
 
-Consider solutions of the Seiberg–Witten equations on a symplectic four-manifold `X` at
-parameters `rᵢ → ∞`, with normalized spinors `χᵢ = αᵢ u₀ + βᵢ`, zero sets `Zᵢ = αᵢ⁻¹(0)` and
-defect measures `μᵢ = (rᵢ / 4) |1 - |χᵢ|²| dvol`, whose total masses are bounded independently of
-`i`. Along a subsequence the zero sets converge in the Hausdorff distance to a closed set `Z` (see
-`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`) and the defect measures converge weakly to a
-finite measure `ν`.
+Consider solutions of the Seiberg–Witten equations on a symplectic four-manifold $`X` at parameters
+$`r_i \to \infty`, with normalized spinors $`\chi_i = \alpha_i u_0 + \beta_i`, zero sets
+$`Z_i = \alpha_i^{-1}(0)` and defect measures
+$`\mu_i = (r_i / 4) |1 - |\chi_i|^2| \, \operatorname{dvol}`, whose total masses are bounded
+independently of $`i`. Along a subsequence the zero sets converge in the Hausdorff distance to a
+closed set $`Z` (see {module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`) and the
+defect measures converge weakly to a finite measure $`\nu`.
 
-At every zero `x` of `αᵢ`, the defect energy `E(σ) = μᵢ (closedBall x σ)` satisfies Taubes's
-differential inequality `E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ rᵢ^(-1/2)) E'(σ) + K σ⁴` for almost
-every `σ ∈ (c₀ rᵢ^(-1/2), σ₀)` and the smallest-scale bound `E(c₀ rᵢ^(-1/2)) ≥ c₁ / rᵢ`, with
-constants independent of `i`. Integrating the inequality gives `μᵢ (closedBall x ρ) ≥ c ρ ²` for
-`c₀ rᵢ^(-1/2) ≤ ρ ≤ ρ₀`
-(`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`), and since the smallest
-scale `c₀ rᵢ^(-1/2)` tends to zero this bound passes to the limit
-(`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`). The result
-(`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto`) is the
-support-point lower density of the limit measure:
+At every zero $`x` of $`\alpha_i`, the defect energy
+$`E(\sigma) = \mu_i(\operatorname{closedBall}(x, \sigma))` satisfies Taubes's differential
+inequality $`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 r_i^{-1/2}) E'(\sigma) + K \sigma^4`
+for almost every $`\sigma \in (c_0 r_i^{-1/2}, \sigma_0)` and the smallest-scale bound
+$`E(c_0 r_i^{-1/2}) \ge c_1 / r_i`, with constants independent of $`i`. Integrating the inequality
+gives $`\mu_i(\operatorname{closedBall}(x, \rho)) \ge c \rho^2` for
+$`c_0 r_i^{-1/2} \le \rho \le \rho_0`
+({name}`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`), and since the smallest
+scale $`c_0 r_i^{-1/2}` tends to zero this bound passes to the limit
+({name}`MeasureTheory.FiniteMeasure.le_measure_closedBall_of_tendsto`). The result
+({forward}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto`) is
+the support-point lower density of the limit measure:
 
-`ν (closedBall x ρ) ≥ c ρ ²`  for every `x ∈ Z` and `0 < ρ ≤ ρ₀`,
+$`\nu(\operatorname{closedBall}(x, \rho)) \ge c \rho^2` for every $`x \in Z` and
+$`0 < \rho \le \rho_0`,
 
-with `c` and `ρ₀` depending only on the constants of the differential inequality. By the density
-comparison for Hausdorff measure, `(c / 4) μH[2] Z ≤ ν U` for every open `U ⊇ Z`. Taking `U` to be
-the whole space, the limit zero set has two-dimensional Hausdorff measure at most `4 ν(X) / c`,
-which is finite.
+with $`c` and $`\rho_0` depending only on the constants of the differential inequality. By the
+density comparison for Hausdorff measure, $`(c / 4) \mu_H[2](Z) \le \nu(U)` for every open
+$`U \supseteq Z`. Taking $`U` to be the whole space, the limit zero set has two-dimensional
+Hausdorff measure at most $`4 \nu(X) / c`, which is finite.
 
 On a noncompact manifold, or on the total space of a normal bundle after rescaling, the defect
 measures are only locally finite, with masses bounded on compact sets, and the constants of the
-differential inequality are only locally uniform. A subsequence of such measures converges
-vaguely, against continuous compactly supported functions, to a locally finite measure `ν`
-(`TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`). Let `Z₀` be a set of limits of
-zeros: every point of `Z₀` is a limit of points of `Zᵢ`. If near each point the differential
-inequality and the smallest-scale bound hold at the zeros of `αᵢ` with constants depending on the
-point, then near each point the limit measure has a lower density bound at the points of `Z₀`
-with uniform constants, and `Z₀` has locally finite two-dimensional Hausdorff measure
-(`exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto_integral_compactlySupported`).
+differential inequality are only locally uniform. A subsequence of such measures converges vaguely,
+against continuous compactly supported functions, to a locally finite measure $`\nu`
+({name (scope := "TauCeti.MeasureTheory.Measure.Prokhorov")}`TauCeti.exists_subseq_tendsto_integral_of_iSup_measure_ne_top`).
+Let $`Z_0` be a set of limits of zeros: every point of $`Z_0` is a limit of points of $`Z_i`. If
+near each point the differential inequality and the smallest-scale bound hold at the zeros of
+$`\alpha_i` with constants depending on the point, then near each point the limit measure has a
+lower density bound at the points of $`Z_0` with uniform constants, and $`Z_0` has locally finite
+two-dimensional Hausdorff measure
+({forward (full := TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto_integral_compactlySupported)}`exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto_integral_compactlySupported`).
 
 The statements are for an arbitrary metric space, proper in the locally finite case, and an
 arbitrary nontrivial filter, so they apply to the manifold with a distance inducing its topology,
@@ -55,7 +63,7 @@ along any subsequence. The differential inequality and the smallest-scale bound 
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -68,15 +76,18 @@ namespace TauCeti.SeibergWitten
 
 variable {X ι : Type*} [MetricSpace X] [MeasurableSpace X] [BorelSpace X] {l : Filter ι}
 
-/-- **Lower density of the limit defect measure.** Fix `C, C₁, K ≥ 0` and `c₀, c₁, σ₀ > 0`.
-There are constants `c > 0` and `ρ₀ > 0` with the following property. Let `r i → ∞` along a
-nontrivial filter, let finite measures `μ i` converge weakly to `ν`, and let closed sets `Z i`
-converge to `Z₀` in the Hausdorff distance. Suppose that eventually, at every point `x ∈ Z i`,
-the function `E(σ) = μ i (closedBall x σ)` satisfies Taubes's differential inequality
-`E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ (r i)^(-1/2)) E'(σ) + K σ⁴` at almost every
-`σ ∈ (c₀ (r i)^(-1/2), σ₀)`, and `E(c₀ (r i)^(-1/2)) ≥ c₁ / r i`. Then
-`ν (closedBall x ρ) ≥ c ρ ^ 2` for every `x ∈ Z₀` and every radius `0 < ρ ≤ ρ₀`, and
-`(c / 4) μH[2] Z₀ ≤ ν U` for every open set `U` containing `Z₀`. -/
+/-- *Lower density of the limit defect measure.* Fix $`C, C_1, K \ge 0` and
+$`c_0, c_1, \sigma_0 > 0`. There are constants $`c > 0` and $`\rho_0 > 0` with the following
+property. Let $`r i \to \infty` along a nontrivial filter, let finite measures $`\mu i` converge
+weakly to $`\nu`, and let closed sets $`Z i` converge to $`Z_0` in the Hausdorff distance. Suppose
+that eventually, at every point $`x \in Z i`, the function
+$`E(\sigma) = \mu(i, \operatorname{closedBall}(x, \sigma))` satisfies Taubes's differential
+inequality
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 (r i)^{-1/2}) E'(\sigma) + K \sigma^4` at
+almost every $`\sigma \in (c_0 (r i)^{-1/2}, \sigma_0)`, and $`E(c_0 (r i)^{-1/2}) \ge c_1 / r i`.
+Then $`\nu(\operatorname{closedBall}(x, \rho)) \ge c(\rho)^2` for every $`x \in Z_0` and every
+radius $`0 < \rho \le \rho_0`, and $`(c / 4) \mu_H[2](Z_0) \le \nu(U)` for every open set $`U`
+containing $`Z_0`. -/
 theorem exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto [l.NeBot]
     {C C₁ K c₀ c₁ σ₀ : ℝ} (hC : 0 ≤ C) (hC₁ : 0 ≤ C₁) (hK : 0 ≤ K) (hc₀ : 0 < c₀) (hc₁ : 0 < c₁)
     (hσ₀ : 0 < σ₀) :
@@ -112,16 +123,19 @@ theorem exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto [l.NeBot]
     FiniteMeasure.mul_hausdorffMeasure_le_measure_of_tendsto hμ hZ hh hρ₀ hdens' hU hZU
 
 open scoped CompactlySupported in
-/-- **Lower density of a vague limit of defect measures.** Let `X` be a proper metric space, let
-`r i → ∞` along a nontrivial filter, let locally finite measures `μ i` converge vaguely to `ν`,
-and let every point of `Z₀` be a limit of points of `Z i`. Suppose that every point has a
-neighbourhood `U` and constants `C, C₁, K ≥ 0` and `c₀, c₁, σ₀ > 0` such that eventually, at
-every point `y ∈ Z i ∩ U`, the function `E(σ) = μ i (closedBall y σ)` satisfies Taubes's
-differential inequality `E(σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ (r i)^(-1/2)) E'(σ) + K σ⁴` at almost
-every `σ ∈ (c₀ (r i)^(-1/2), σ₀)`, and `E(c₀ (r i)^(-1/2)) ≥ c₁ / r i`. Then every point has a
-neighbourhood `V` and constants `c, ρ₀ > 0` with `ν (closedBall y ρ) ≥ c ρ ^ 2` for every
-`y ∈ Z₀ ∩ V` and every radius `0 < ρ ≤ ρ₀`, and `Z₀` has locally finite two-dimensional
-Hausdorff measure. -/
+/-- *Lower density of a vague limit of defect measures.* Let {lean}`X` be a proper metric space, let
+$`r i \to \infty` along a nontrivial filter, let locally finite measures $`\mu i` converge vaguely
+to {lean}`ν`, and let every point of {lean}`Z₀` be a limit of points of $`Z i`. Suppose that every
+point has a neighbourhood $`U` and constants $`C, C_1, K \ge 0` and $`c_0, c_1, \sigma_0 > 0` such
+that eventually, at every point $`y \in Z i \cap U`, the function
+$`E(\sigma) = \mu(i, \operatorname{closedBall}(y, \sigma))` satisfies Taubes's differential
+inequality
+$`E(\sigma) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 (r i)^{-1/2}) E'(\sigma) + K \sigma^4` at
+almost every $`\sigma \in (c_0 (r i)^{-1/2}, \sigma_0)`, and $`E(c_0 (r i)^{-1/2}) \ge c_1 / r i`.
+Then every point has a neighbourhood $`V` and constants $`c, \rho_0 > 0` with
+$`\nu(\operatorname{closedBall}(y, \rho)) \ge c(\rho)^2` for every $`y \in Z_0 \cap V` and every
+radius $`0 < \rho \le \rho_0`, and {lean}`Z₀` has locally finite two-dimensional Hausdorff measure.
+-/
 theorem exists_forall_ofReal_mul_sq_le_measure_closedBall_of_tendsto_integral_compactlySupported
     [ProperSpace X] [l.NeBot] {r : ι → ℝ} (hr : Tendsto r l atTop) {μ : ι → Measure X}
     [∀ i, IsLocallyFiniteMeasure (μ i)] {ν : Measure X} [IsLocallyFiniteMeasure ν]

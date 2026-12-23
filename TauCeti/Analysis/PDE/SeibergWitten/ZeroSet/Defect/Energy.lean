@@ -9,90 +9,102 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 public import TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The defect energy of a ball centred where the spinor component is small
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β`, and its **defect energy** on a set
-`B` is
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta`, and its *defect
+energy* on a set $`B` is
 
-`E_r(B) = (r / 4) ∫_B |1 - |χ|²| = (r / 4) ∫_B |1 - |α|² - |β|²|`.
+$`E_r(B) = (r / 4) \int_B |1 - |\chi|^2| = (r / 4) \int_B |1 - |\alpha|^2 - |\beta|^2|`.
 
-Write `w₊ = max (1 - |α|²) 0`. Among Taubes's coarse a priori estimates, which hold with a
-constant `C` independent of `r` and of the solution, are
+Write $`w_+ = \max(1 - |\alpha|^2, 0)`. Among Taubes's coarse a priori estimates, which hold with a
+constant $`C` independent of $`r` and of the solution, are
 
-* `|α|² + |β|² ≤ 1 + C / r`, of which only `|α|² ≤ 1 + C / r` is used here,
-* `|β|² ≤ (C / r) w₊ + C / r²`,
-* `|∇_a α|² ≤ C r w₊ + C`.
+* $`|\alpha|^2 + |\beta|^2 \le 1 + C / r`, of which only $`|\alpha|^2 \le 1 + C / r` is used here,
+* $`|\beta|^2 \le (C / r) w_+ + C / r^2`,
+* $`|\nabla_a \alpha|^2 \le C r w_+ + C`.
 
-Since `w₊ ≤ 1`, the last bound gives `|∇_a α| = O(√r)`. By the gauge-invariant inequality
-`|d |α|²| ≤ 2 |α| |∇_a α|` (`TauCeti.SeibergWitten.norm_fderiv_norm_sq_le_mul_norm_covariantDeriv`)
-and the mean value inequality, `|α|²` therefore grows at most linearly, at rate `O(√r)`
-(`TauCeti.SeibergWitten.norm_sq_le_norm_sq_add_mul_dist`). Fix a threshold `s₀ < 1` and a centre
-`x₀` with `|α(x₀)|² ≤ s₀`: a zero of `α` (`s₀ = 0`), a point where `|α| ≤ 1 / 2` as in Taubes's
-monotonicity argument (`s₀ = 1 / 4`), or a point of a set `{|α|² ≤ c}`, `0 ≤ c < 1`, containing
-the support of a cutoff current whose cutoff `χ` equals `1` on `(c, ∞)` (`s₀ = c`,
-`TauCeti.SeibergWitten.tsupport_cutoffCurrent_subset`). On the ball of radius `ρ = c₀ / √r` about
-`x₀`, with `256 C c₀² ≤ (1 - s₀)²`, the growth bound keeps `|α|² ≤ s₀ + (1 - s₀) / 4`, while
-`|β|² ≤ (1 - s₀) / 4` once `8 C ≤ (1 - s₀) r`, so the defect density is at least `(1 - s₀) / 2`
-there (`TauCeti.SeibergWitten.one_sub_div_two_le_one_sub_norm_sq_sub_norm_sq_of_norm_sq_le`).
+Since $`w_+ \le 1`, the last bound gives $`|\nabla_a \alpha| = O(\sqrt{r})`. By the gauge-invariant
+inequality $`|d |\alpha|^2| \le 2 |\alpha| |\nabla_a \alpha|`
+({name}`TauCeti.SeibergWitten.norm_fderiv_norm_sq_le_mul_norm_covariantDeriv`) and the mean value
+inequality, $`|\alpha|^2` therefore grows at most linearly, at rate $`O(\sqrt{r})`
+({forward}`TauCeti.SeibergWitten.norm_sq_le_norm_sq_add_mul_dist`). Fix a threshold $`s_0 < 1` and a
+centre $`x_0` with $`|\alpha(x_0)|^2 \le s_0`: a zero of $`\alpha` ($`s_0 = 0`), a point where
+$`|\alpha| \le 1 / 2` as in Taubes's monotonicity argument ($`s_0 = 1 / 4`), or a point of a set
+$`\{|\alpha|^2 \le c\}`, $`0 \le c < 1`, containing the support of a cutoff current whose cutoff
+$`\chi` equals $`1` on $`(c, \infty)` ($`s_0 = c`,
+{name}`TauCeti.SeibergWitten.tsupport_cutoffCurrent_subset`). On the ball of radius
+$`\rho = c_0 / \sqrt{r}` about $`x_0`, with $`256 C c_0^2 \le (1 - s_0)^2`, the growth bound keeps
+$`|\alpha|^2 \le s_0 + (1 - s_0) / 4`, while $`|\beta|^2 \le (1 - s_0) / 4` once
+$`8 C \le (1 - s_0) r`, so the defect density is at least $`(1 - s_0) / 2` there
+({forward}`TauCeti.SeibergWitten.one_sub_div_two_le_one_sub_norm_sq_sub_norm_sq_of_norm_sq_le`).
 Hence
 
-`E_r(B_ρ) ≥ (r (1 - s₀) / 8) Vol(B_ρ)`
+$`E_r(B_{\rho}) \ge (r (1 - s_0) / 8) \operatorname{Vol}(B_{\rho})`
 
-(`TauCeti.SeibergWitten.ofReal_mul_measure_le_setLIntegral_of_norm_sq_le`). For an additive Haar
-measure on a space of dimension four, `Vol(B_ρ) = Vol(B₁) ρ⁴`, and the radius `ρ = c₀ / √r` gives
+({forward}`TauCeti.SeibergWitten.ofReal_mul_measure_le_setLIntegral_of_norm_sq_le`). For an additive
+Haar measure on a space of dimension four,
+$`\operatorname{Vol}(B_{\rho}) = \operatorname{Vol}(B_1) \rho^4`, and the radius
+$`\rho = c_0 / \sqrt{r}` gives
 
-`E_r(B_{c₀ / √r}) ≥ c₁ / r`,  `c₁ = (1 - s₀) c₀⁴ Vol(B₁) / 8`
+$`E_r(B_{c_0 / \sqrt{r}}) \ge c_1 / r`,  $`c_1 = (1 - s_0) c_0^4 \operatorname{Vol}(B_1) / 8`
 
-(`TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`). This is the lower bound at the
-smallest scale which Taubes's monotonicity inequality for the defect energy propagates to the
-quadratic lower bound `E_r(B_σ) + A σ⁴ ≥ c′ σ²` for all radii `c₀ / √r ≤ σ ≤ 1`
-(`TauCeti.mul_sq_le_add_of_le_mul_deriv_add`). The constants `c₀` and `c₁` depend only on `C`, on
-`s₀` and on the measure of the unit ball, not on `r` or on the solution. Stated for the measure
-`E_r = δ dμ`, with the monotonicity inequality
-`E_r(B_σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ r^(-1/2)) E_r'(σ) + K' σ⁴` as a hypothesis, the
-propagation gives `E_r(B_σ) ≥ c σ²` for `c₀ / √r ≤ σ ≤ ρ₀`
-(`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_withDensity_closedBall_of_norm_sq_le`);
+({forward}`TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`). This is the lower bound
+at the smallest scale which Taubes's monotonicity inequality for the defect energy propagates to the
+quadratic lower bound $`E_r(B_{\sigma}) + A \sigma^4 \ge c' \sigma^2` for all radii
+$`c_0 / \sqrt{r} \le \sigma \le 1`
+({name (scope := "TauCeti.Analysis.Calculus.PowerGrowth")}`TauCeti.mul_sq_le_add_of_le_mul_deriv_add`).
+The constants $`c_0` and $`c_1` depend only on $`C`, on $`s_0` and on the measure of the unit ball,
+not on $`r` or on the solution. Stated for the measure $`E_r = \delta \, d\mu`, with the
+monotonicity inequality
+$`E_r(B_{\sigma}) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 r^{-1/2}) E_r'(\sigma) + K' \sigma^4` as
+a hypothesis, the propagation gives $`E_r(B_{\sigma}) \ge c \sigma^2` for
+$`c_0 / \sqrt{r} \le \sigma \le \rho_0`
+({forward}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_withDensity_closedBall_of_norm_sq_le`);
 this is the step shared by the flat chart and the Darboux chart.
 
 The statements are local: the hypotheses are only required on the ball itself. As in
-`TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent`, the space `E` plays the role of a coordinate
-chart, `α` is a section of the trivial line with connection form `a = i b`, and `β` takes values
-in an arbitrary normed group. The measure in the integral is arbitrary; the volume of the ball is
-computed only for an additive Haar measure.
+{module}`TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent`, the space $`E` plays the role of a
+coordinate chart, $`\alpha` is a section of the trivial line with connection form $`a = i b`, and
+$`\beta` takes values in an arbitrary normed group. The measure in the integral is arbitrary; the
+volume of the ball is computed only for an additive Haar measure.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.defectMeasure`: the defect measure `(r / 4) |1 - |α|² - |β|²| μ`, whose
-  value on a set is its defect energy.
+* {forward}`TauCeti.SeibergWitten.defectMeasure`: the defect measure
+  $`(r / 4) |1 - |\alpha|^2 - |\beta|^2| \mu`, whose value on a set is its defect energy.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.toReal_defectMeasure_apply`: `E_r(B) = (r / 4) ∫_B |1 - |α|² - |β|²|` as
-  real numbers, and `TauCeti.SeibergWitten.mul_setIntegral_abs_le_four_mul_toReal`: a bound
-  `E_r(B) ≤ A` gives the `L¹` defect bound `r ∫_B |1 - |α|² - |β|²| ≤ 4 A`.
-* `TauCeti.SeibergWitten.norm_sq_le_norm_sq_add_mul_dist`:
-  `|α(y)|² ≤ |α(x₀)|² + 2 A G |y - x₀|` on a convex set containing `x₀`, if `|α| ≤ A` and
-  `|∇_a α| ≤ G` there.
-* `TauCeti.SeibergWitten.one_sub_div_two_le_one_sub_norm_sq_sub_norm_sq_of_norm_sq_le`: under the
-  coarse bounds, `1 - |α|² - |β|² ≥ (1 - s₀) / 2` on the ball of radius `ρ` about a point with
-  `|α|² ≤ s₀`, when `256 C r ρ² ≤ (1 - s₀)²`.
-* `TauCeti.SeibergWitten.ofReal_mul_measure_le_setLIntegral_of_norm_sq_le`:
-  `E_r(B_ρ) ≥ (r (1 - s₀) / 8) μ(B_ρ)`.
-* `TauCeti.SeibergWitten.ofReal_mul_measure_ball_le_setLIntegral_of_norm_sq_le`: the Haar measure
-  form `E_r(B_ρ) ≥ (r (1 - s₀) / 8) ρⁿ μ(B₁)` in dimension `n`.
-* `TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`: in dimension four,
-  `E_r(B_{c₀ / √r}) ≥ c₁ / r`.
-* `TauCeti.SeibergWitten.ofReal_div_le_withDensity_closedBall_of_norm_sq_le`: the same bound for
-  the measure `δ dμ`, with `|φ| = |α|`.
-* `TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_withDensity_closedBall_of_norm_sq_le`:
-  the quadratic lower bound `E_r(B_σ) ≥ c σ²` from Taubes's monotonicity inequality.
+* {forward}`TauCeti.SeibergWitten.toReal_defectMeasure_apply`:
+  $`E_r(B) = (r / 4) \int_B |1 - |\alpha|^2 - |\beta|^2|` as real numbers, and
+  {forward}`TauCeti.SeibergWitten.mul_setIntegral_abs_le_four_mul_toReal`: a bound $`E_r(B) \le A`
+  gives the $`L^1` defect bound $`r \int_B |1 - |\alpha|^2 - |\beta|^2| \le 4 A`.
+* {forward}`TauCeti.SeibergWitten.norm_sq_le_norm_sq_add_mul_dist`:
+  $`|\alpha(y)|^2 \le |\alpha(x_0)|^2 + 2 A G |y - x_0|` on a convex set containing $`x_0`, if
+  $`|\alpha| \le A` and $`|\nabla_a \alpha| \le G` there.
+* {forward}`TauCeti.SeibergWitten.one_sub_div_two_le_one_sub_norm_sq_sub_norm_sq_of_norm_sq_le`:
+  under the coarse bounds, $`1 - |\alpha|^2 - |\beta|^2 \ge (1 - s_0) / 2` on the ball of radius
+  $`\rho` about a point with $`|\alpha|^2 \le s_0`, when $`256 C r \rho^2 \le (1 - s_0)^2`.
+* {forward}`TauCeti.SeibergWitten.ofReal_mul_measure_le_setLIntegral_of_norm_sq_le`:
+  $`E_r(B_{\rho}) \ge (r (1 - s_0) / 8) \mu(B_{\rho})`.
+* {forward}`TauCeti.SeibergWitten.ofReal_mul_measure_ball_le_setLIntegral_of_norm_sq_le`: the Haar
+  measure form $`E_r(B_{\rho}) \ge (r (1 - s_0) / 8) \rho^n \mu(B_1)` in dimension $`n`.
+* {forward}`TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`: in dimension four,
+  $`E_r(B_{c_0 / \sqrt{r}}) \ge c_1 / r`.
+* {forward}`TauCeti.SeibergWitten.ofReal_div_le_withDensity_closedBall_of_norm_sq_le`: the same
+  bound for the measure $`\delta \, d\mu`, with $`|\varphi| = |\alpha|`.
+* {forward}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_withDensity_closedBall_of_norm_sq_le`:
+  the quadratic lower bound $`E_r(B_{\sigma}) \ge c \sigma^2` from Taubes's monotonicity inequality.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 3 (Propositions 3.1 and 3.2).
 -/
 
@@ -105,8 +117,9 @@ namespace TauCeti.SeibergWitten
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   {α : E → ℂ} {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {β : E → F} {x₀ : E}
 
-/-- **Linear growth of `|α|²`.** Let `s` be a convex set containing `x₀`. If `|α| ≤ A` and
-`|∇_a α| ≤ G` on `s`, then `|α(y)|² ≤ |α(x₀)|² + 2 A G |y - x₀|` on `s`. -/
+/-- *Linear growth of $`|\alpha|^2`.* Let {lean}`s` be a convex set containing {lean}`x₀`. If
+$`|\alpha| \le A` and $`|\nabla_a \alpha| \le G` on {lean}`s`, then
+$`|\alpha(y)|^2 \le |\alpha(x_0)|^2 + 2 A G |y - x_0|` on {lean}`s`. -/
 theorem norm_sq_le_norm_sq_add_mul_dist {s : Set E} {A G : ℝ} (hs : Convex ℝ s) (hx₀ : x₀ ∈ s)
     (hα : ∀ y ∈ s, DifferentiableAt ℝ α y) (hA : ∀ y ∈ s, ‖α y‖ ≤ A)
     (hG : ∀ y ∈ s, ‖covariantDeriv b α y‖ ≤ G) {y : E} (hy : y ∈ s) :
@@ -123,12 +136,13 @@ theorem norm_sq_le_norm_sq_add_mul_dist {s : Set E} {A G : ℝ} (hs : Convex ℝ
   rw [Real.norm_eq_abs, ← dist_eq_norm] at this
   linarith [le_abs_self (‖α y‖ ^ 2 - ‖α x₀‖ ^ 2)]
 
-/-- **The spinor is small near a point where `α` is small.** Let `s₀ ≥ |α(x₀)|²`. Suppose that, on
-the closed ball of radius `ρ` about `x₀`, the coarse large-parameter bounds `|α|² ≤ 1 + C / r`
-(a consequence of `|α|² + |β|² ≤ 1 + C / r`), `|β|² ≤ (C / r) w₊ + C / r²` and
-`|∇_a α|² ≤ C r w₊ + C` hold, where `w₊ = max (1 - |α|²) 0`. If `r ≥ 1`, `8 C ≤ (1 - s₀) r` and
-`256 C r ρ² ≤ (1 - s₀)²`, then `1 - |α|² - |β|² ≥ (1 - s₀) / 2` on that ball. At a zero of `α`,
-with `s₀ = 0`, the bound is `1 / 2`. -/
+/-- *The spinor is small near a point where {lean}`α` is small.* Let $`s_0 \ge |\alpha(x_0)|^2`.
+Suppose that, on the closed ball of radius {lean}`ρ` about {lean}`x₀`, the coarse large-parameter
+bounds $`|\alpha|^2 \le 1 + C / r` (a consequence of $`|\alpha|^2 + |\beta|^2 \le 1 + C / r`),
+$`|\beta|^2 \le (C / r) w_+ + C / r^2` and $`|\nabla_a \alpha|^2 \le C r w_+ + C` hold, where
+$`w_+ = \max(1 - |\alpha|^2, 0)`. If $`r \ge 1`, $`8 C \le (1 - s_0) r` and
+$`256 C r \rho^2 \le (1 - s_0)^2`, then $`1 - |\alpha|^2 - |\beta|^2 \ge (1 - s_0) / 2` on that
+ball. At a zero of {lean}`α`, with $`s_0 = 0`, the bound is $`1 / 2`. -/
 theorem one_sub_div_two_le_one_sub_norm_sq_sub_norm_sq_of_norm_sq_le {C r ρ s₀ : ℝ} (hC : 0 ≤ C)
     (hr : 1 ≤ r) (hrC : 8 * C ≤ (1 - s₀) * r) (hρ : 256 * C * r * ρ ^ 2 ≤ (1 - s₀) ^ 2)
     (hα : ∀ y ∈ closedBall x₀ ρ, DifferentiableAt ℝ α y)
@@ -177,9 +191,10 @@ theorem one_sub_div_two_le_one_sub_norm_sq_sub_norm_sq_of_norm_sq_le {C r ρ s�
     nlinarith [hw y, mul_le_mul_of_nonneg_left (hw y) (div_nonneg hC hr₀.le)]
   linarith
 
-/-- For `ε > 0`, every `c₀ > 0` dominates a radius `c > 0` with `256 C c² ≤ ε`, the smallness
-condition under which the coarse bounds control the defect energy at the smallest scale
-(`ofReal_div_le_setLIntegral_of_norm_sq_le`, with `ε = (1 - s₀)²`). -/
+/-- For $`\varepsilon > 0`, every $`c_0 > 0` dominates a radius $`c > 0` with
+$`256 C c^2 \le \varepsilon`, the smallness condition under which the coarse bounds control the
+defect energy at the smallest scale ({forward}`ofReal_div_le_setLIntegral_of_norm_sq_le`, with
+$`\varepsilon = (1 - s_0)^2`). -/
 theorem exists_le_and_mul_sq_le {C c₀ ε : ℝ} (hc₀ : 0 < c₀) (hε : 0 < ε) :
     ∃ c, 0 < c ∧ c ≤ c₀ ∧ 256 * C * c ^ 2 ≤ ε := by
   set t := min 1 ε
@@ -202,16 +217,18 @@ theorem exists_le_and_mul_sq_le {C c₀ ε : ℝ} (hc₀ : 0 < c₀) (hε : 0 < 
 
 variable [MeasurableSpace E]
 
-/-- The **defect measure** `(r / 4) |1 - |α|² - |β|²| μ` of the normalized spinor `χ = α u₀ + β` at
-parameter `r`. Its value on a set `B` is the defect energy `E_r(B)` (`defectMeasure_apply`). Only
-the norm of `α` enters, so `α` may take values in any normed group; for instance it may be the
-canonical-line component `φ = α u₀` itself. -/
+/-- The *defect measure* $`(r / 4) |1 - |\alpha|^2 - |\beta|^2| \mu` of the normalized spinor
+$`\chi = \alpha u_0 + \beta` at parameter {lean}`r`. Its value on a set $`B` is the defect energy
+$`E_r(B)` ({forward}`defectMeasure_apply`). Only the norm of {lean}`α` enters, so {lean}`α` may take
+values in any normed group; for instance it may be the canonical-line component
+$`\varphi = \alpha u_0` itself. -/
 noncomputable def defectMeasure {G : Type*} [NormedAddCommGroup G] (μ : Measure E) (r : ℝ)
     (α : E → G) (β : E → F) : Measure E :=
   μ.withDensity fun y ↦ ENNReal.ofReal (r / 4 * |1 - ‖α y‖ ^ 2 - ‖β y‖ ^ 2|)
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- The defect measure is the measure with density `(r / 4) |1 - |α|² - |β|²|` against `μ`. -/
+/-- The defect measure is the measure with density $`(r / 4) |1 - |\alpha|^2 - |\beta|^2|` against
+{lean}`μ`. -/
 theorem defectMeasure_def {G : Type*} [NormedAddCommGroup G] (μ : Measure E) (r : ℝ)
     (α : E → G) (β : E → F) :
     defectMeasure μ r α β =
@@ -219,16 +236,17 @@ theorem defectMeasure_def {G : Type*} [NormedAddCommGroup G] (μ : Measure E) (r
   (rfl)
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- The defect measure of a set `B` is the defect energy
-`E_r(B) = (r / 4) ∫_B |1 - |α|² - |β|²|`. -/
+/-- The defect measure of a set $`B` is the defect energy
+$`E_r(B) = (r / 4) \int_B |1 - |\alpha|^2 - |\beta|^2|`. -/
 theorem defectMeasure_apply {G : Type*} [NormedAddCommGroup G] (μ : Measure E) [SFinite μ]
     (r : ℝ) (α : E → G) (β : E → F) (s : Set E) :
     defectMeasure μ r α β s = ∫⁻ y in s, ENNReal.ofReal (r / 4 * |1 - ‖α y‖ ^ 2 - ‖β y‖ ^ 2|) ∂μ :=
   withDensity_apply' _ s
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- For `r ≥ 0`, the real value of the defect measure of a set `B` is the Bochner integral
-`(r / 4) ∫_B |1 - |α|² - |β|²|`. If the density is not integrable on `B`, both sides are `0`. -/
+/-- For $`r \ge 0`, the real value of the defect measure of a set $`B` is the Bochner integral
+$`(r / 4) \int_B |1 - |\alpha|^2 - |\beta|^2|`. If the density is not integrable on $`B`, both sides
+are $`0`. -/
 theorem toReal_defectMeasure_apply {G : Type*} [NormedAddCommGroup G] {μ : Measure E}
     [SFinite μ] {r : ℝ} {α : E → G} {β : E → F} {s : Set E} (hr : 0 ≤ r)
     (hm : AEStronglyMeasurable (fun y ↦ 1 - ‖α y‖ ^ 2 - ‖β y‖ ^ 2) (μ.restrict s)) :
@@ -241,8 +259,8 @@ theorem toReal_defectMeasure_apply {G : Type*} [NormedAddCommGroup G] {μ : Meas
 
 open scoped ENNReal in
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] in
-/-- A bound `E_r(B) ≤ A` on the defect energy gives the `L¹` defect bound
-`r ∫_B |1 - |α|² - |β|²| ≤ 4 A`. -/
+/-- A bound $`E_r(B) \le A` on the defect energy gives the $`L^1` defect bound
+$`r \int_B |1 - |\alpha|^2 - |\beta|^2| \le 4 A`. -/
 theorem mul_setIntegral_abs_le_four_mul_toReal {G : Type*} [NormedAddCommGroup G]
     {μ : Measure E} [SFinite μ] {r : ℝ} {α : E → G} {β : E → F} {s : Set E} {A : ℝ≥0∞}
     (hr : 0 ≤ r) (hA : A ≠ ∞) (hle : defectMeasure μ r α β s ≤ A)
@@ -256,11 +274,12 @@ section OpensMeasurable
 
 variable [OpensMeasurableSpace E]
 
-/-- **The defect energy of a small ball about a point where `α` is small.** Let
-`s₀ ≥ |α(x₀)|²`. Under the coarse large-parameter bounds on the closed ball of radius `ρ` about
-`x₀`, with `r ≥ 1`, `8 C ≤ (1 - s₀) r` and `256 C r ρ² ≤ (1 - s₀)²`, the defect energy
-`E_r = (r / 4) ∫ |1 - |α|² - |β|²|` of that ball is at least `r (1 - s₀) / 8` times its measure,
-for every measure `μ`. -/
+/-- *The defect energy of a small ball about a point where {lean}`α` is small.* Let
+$`s_0 \ge |\alpha(x_0)|^2`. Under the coarse large-parameter bounds on the closed ball of radius
+{lean}`ρ` about {lean}`x₀`, with $`r \ge 1`, $`8 C \le (1 - s_0) r` and
+$`256 C r \rho^2 \le (1 - s_0)^2`, the defect energy
+$`E_r = (r / 4) \int |1 - |\alpha|^2 - |\beta|^2|` of that ball is at least $`r (1 - s_0) / 8` times
+its measure, for every measure {lean}`μ`. -/
 theorem ofReal_mul_measure_le_setLIntegral_of_norm_sq_le {μ : Measure E} {C r ρ s₀ : ℝ}
     (hC : 0 ≤ C) (hr : 1 ≤ r) (hrC : 8 * C ≤ (1 - s₀) * r)
     (hρ : 256 * C * r * ρ ^ 2 ≤ (1 - s₀) ^ 2)
@@ -285,11 +304,11 @@ end OpensMeasurable
 
 variable [FiniteDimensional ℝ E] [BorelSpace E]
 
-/-- **The defect energy of a small ball about a point where `α` is small, for a Haar measure.**
-For an additive Haar measure `μ` on a space of dimension `n`, under the hypotheses of
-`ofReal_mul_measure_le_setLIntegral_of_norm_sq_le` and `ρ ≥ 0`, the defect energy of the closed
-ball of radius `ρ` about `x₀` is at least `(r (1 - s₀) / 8) ρⁿ μ(B₁)`, where `B₁` is the unit
-ball. -/
+/-- *The defect energy of a small ball about a point where {lean}`α` is small, for a Haar measure.*
+For an additive Haar measure {lean}`μ` on a space of dimension $`n`, under the hypotheses of
+{name}`ofReal_mul_measure_le_setLIntegral_of_norm_sq_le` and $`\rho \ge 0`, the defect energy of the
+closed ball of radius {lean}`ρ` about {lean}`x₀` is at least $`(r (1 - s_0) / 8) \rho^n \mu(B_1)`,
+where $`B_1` is the unit ball. -/
 theorem ofReal_mul_measure_ball_le_setLIntegral_of_norm_sq_le {μ : Measure E}
     [μ.IsAddHaarMeasure] {C r ρ s₀ : ℝ} (hC : 0 ≤ C) (hr : 1 ≤ r) (hrC : 8 * C ≤ (1 - s₀) * r)
     (hρ₀ : 0 ≤ ρ) (hρ : 256 * C * r * ρ ^ 2 ≤ (1 - s₀) ^ 2)
@@ -307,15 +326,16 @@ theorem ofReal_mul_measure_ball_le_setLIntegral_of_norm_sq_le {μ : Measure E}
   rw [Measure.addHaar_closedBall μ x₀ hρ₀, ← mul_assoc,
     ← ENNReal.ofReal_mul (by positivity)]
 
-/-- **The defect energy at the smallest scale.** Let `μ` be an additive Haar measure on a space of
-dimension four, let `s₀ ≥ |α(x₀)|²` and let `c₀ ≥ 0` with `256 C c₀² ≤ (1 - s₀)²`. Under the
-coarse large-parameter bounds on the closed ball of radius `c₀ / √r` about `x₀`, with `r ≥ 1` and
-`8 C ≤ (1 - s₀) r`, the defect energy of that ball satisfies
+/-- *The defect energy at the smallest scale.* Let {lean}`μ` be an additive Haar measure on a space
+of dimension four, let $`s_0 \ge |\alpha(x_0)|^2` and let $`c_0 \ge 0` with
+$`256 C c_0^2 \le (1 - s_0)^2`. Under the coarse large-parameter bounds on the closed ball of radius
+$`c_0 / \sqrt{r}` about {lean}`x₀`, with $`r \ge 1` and $`8 C \le (1 - s_0) r`, the defect energy of
+that ball satisfies
 
-`E_r(B_{c₀ / √r}) ≥ c₁ / r`,  `c₁ = (1 - s₀) c₀⁴ μ(B₁) / 8`.
+$`E_r(B_{c_0 / \sqrt{r}}) \ge c_1 / r`,  $`c_1 = (1 - s_0) c_0^4 \mu(B_1) / 8`.
 
-The constant `c₁` does not depend on `r` or on the fields. At a zero of `α`, with `s₀ = 0`, it is
-`c₀⁴ μ(B₁) / 8`. -/
+The constant $`c_1` does not depend on {lean}`r` or on the fields. At a zero of {lean}`α`, with
+$`s_0 = 0`, it is $`c_0^4 \mu(B_1) / 8`. -/
 theorem ofReal_div_le_setLIntegral_of_norm_sq_le {μ : Measure E} [μ.IsAddHaarMeasure]
     (hE : finrank ℝ E = 4) {C r c₀ s₀ : ℝ} (hC : 0 ≤ C) (hr : 1 ≤ r)
     (hrC : 8 * C ≤ (1 - s₀) * r) (hc₀ : 0 ≤ c₀) (hc₀C : 256 * C * c₀ ^ 2 ≤ (1 - s₀) ^ 2)
@@ -347,9 +367,11 @@ theorem ofReal_div_le_setLIntegral_of_norm_sq_le {μ : Measure E} [μ.IsAddHaarM
     ← ENNReal.ofReal_mul (by positivity)]
   ring_nf
 
-/-- The smallest-scale lower bound `E_r(B_{c₀ / √r}) ≥ c₁ / r`, `c₁ = (1 - s₀) c₀⁴ |B₁| / 8`, for
-the defect energy `δ dμ`, `δ = (r / 4) |1 - |φ|² - |β|²|`, at a point `x₀` with `|α(x₀)|² ≤ s₀`,
-when `|φ| = |α|` (`TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`). -/
+/-- The smallest-scale lower bound $`E_r(B_{c_0 / \sqrt{r}}) \ge c_1 / r`,
+$`c_1 = (1 - s_0) c_0^4 |B_1| / 8`, for the defect energy $`\delta \, d\mu`,
+$`\delta = (r / 4) |1 - |\varphi|^2 - |\beta|^2|`, at a point {lean}`x₀` with
+$`|\alpha(x_0)|^2 \le s_0`, when $`|\varphi| = |\alpha|`
+({name}`TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`). -/
 theorem ofReal_div_le_withDensity_closedBall_of_norm_sq_le {G : Type*} [NormedAddCommGroup G]
     {φ : E → G} {μ : Measure E} [μ.IsAddHaarMeasure] (hE : finrank ℝ E = 4) {K r c₀ s₀ : ℝ}
     (hK : 0 ≤ K) (hr : 1 ≤ r) (hrK : 8 * K ≤ (1 - s₀) * r) (hc₀ : 0 ≤ c₀)
@@ -373,22 +395,26 @@ theorem ofReal_div_le_withDensity_closedBall_of_norm_sq_le {G : Type*} [NormedAd
   refine h.trans_eq (setLIntegral_congr_fun measurableSet_closedBall fun y hy ↦ ?_)
   rw [hφα y hy]
 
-/-- **Quadratic lower bound for the defect energy from the monotonicity inequality.** Let `μ` be
-an additive Haar measure on a space of dimension four, and fix constants `K, C, C₁, K' ≥ 0`, a
-radius `R > 0` and a threshold `s₀ < 1`. There are constants `c₀, c, ρ₀ > 0` with the following
-property. Let `r ≥ 1` with `8 K ≤ (1 - s₀) r`, and let `x₀` be a point with `|α(x₀)|² ≤ s₀`, such
-as a zero of `α` (`s₀ = 0`) or a point of a set `{|α|² ≤ c}`, `0 ≤ c < 1`, containing the
-support of a cutoff current whose cutoff `χ` equals `1` on `(c, ∞)` (`s₀ = c`). Suppose that on
-the ball `ball x₀ R` the fields `φ` and `β` are continuous, `α` is differentiable with
-`|α| = |φ|`, and Taubes's coarse bounds `|φ|² + |β|² ≤ 1 + K / r`, `|β|² ≤ (K / r) w₊ + K / r²` and
-`|∇_a α|² ≤ K r w₊ + K` hold, where `w₊ = max (1 - |φ|²) 0`. If the defect energy `ν = δ dμ`,
-`δ = (r / 4) |1 - |φ|² - |β|²|`, satisfies Taubes's monotonicity inequality
+/-- *Quadratic lower bound for the defect energy from the monotonicity inequality.* Let {lean}`μ` be
+an additive Haar measure on a space of dimension four, and fix constants $`K, C, C_1, K' \ge 0`, a
+radius $`R > 0` and a threshold $`s_0 < 1`. There are constants $`c_0, c, \rho_0 > 0` with the
+following property. Let $`r \ge 1` with $`8 K \le (1 - s_0) r`, and let $`x_0` be a point with
+$`|\alpha(x_0)|^2 \le s_0`, such as a zero of $`\alpha` ($`s_0 = 0`) or a point of a set
+$`\{|\alpha|^2 \le c\}`, $`0 \le c < 1`, containing the support of a cutoff current whose cutoff
+$`\chi` equals $`1` on $`(c, \infty)` ($`s_0 = c`). Suppose that on the ball
+$`\operatorname{ball}(x_0, R)` the fields $`\varphi` and $`\beta` are continuous, $`\alpha` is
+differentiable with $`|\alpha| = |\varphi|`, and Taubes's coarse bounds
+$`|\varphi|^2 + |\beta|^2 \le 1 + K / r`, $`|\beta|^2 \le (K / r) w_+ + K / r^2` and
+$`|\nabla_a \alpha|^2 \le K r w_+ + K` hold, where $`w_+ = \max(1 - |\varphi|^2, 0)`. If the defect
+energy $`\nu = \delta \, d\mu`, $`\delta = (r / 4) |1 - |\varphi|^2 - |\beta|^2|`, satisfies
+Taubes's monotonicity inequality
 
-`ν(B_σ) ≤ (σ / 2) (1 + C σ) (1 + C₁ / √r) d/dσ ν(B_σ) + K' σ⁴`
+$`\nu(B_{\sigma}) \le (\sigma / 2) (1 + C \sigma) (1 + C_1 / \sqrt{r}) \frac{d}{d\sigma} \nu(B_{\sigma}) + K' \sigma^4`
 
-at every radius `0 < σ < R`, then `ν(B_σ) ≥ c σ²` for every `c₀ / √r ≤ σ ≤ ρ₀`. The integration
-(`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`) propagates the
-smallest-scale bound `ofReal_div_le_withDensity_closedBall_of_norm_sq_le`. -/
+at every radius $`0 < \sigma < R`, then $`\nu(B_{\sigma}) \ge c \sigma^2` for every
+$`c_0 / \sqrt{r} \le \sigma \le \rho_0`. The integration
+({name}`TauCeti.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_ae_le`) propagates the
+smallest-scale bound {name}`ofReal_div_le_withDensity_closedBall_of_norm_sq_le`. -/
 theorem exists_forall_ofReal_mul_sq_le_withDensity_closedBall_of_norm_sq_le {G : Type*}
     [NormedAddCommGroup G] {μ : Measure E} [μ.IsAddHaarMeasure] (hE : finrank ℝ E = 4)
     {K C C₁ K' R s₀ : ℝ} (hK : 0 ≤ K) (hC : 0 ≤ C) (hC₁ : 0 ≤ C₁) (hK' : 0 ≤ K') (hR : 0 < R)

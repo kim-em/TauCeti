@@ -14,59 +14,66 @@ import TauCeti.Analysis.PDE.Vortex.Kernel.Dimension
 import TauCeti.Analysis.PDE.Vortex.ScalarEquation
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of a split plane vortex is spanned by the kernels of its clusters
 
-Let `x` and `y` be plane vortices of degrees `m₁` and `m₂` whose zero divisors `D₁` and `D₂` are
-at distance at least `δ`, and let `X` be a plane vortex within `ε` of the product field
-`mulField x y` (`TauCeti.Analysis.PDE.Vortex.Product`). A kernel element `k` of the gauge-fixed
-operator `L_x` is transported to the variation `mulVariation k y` of the product field, and a
-kernel element `k'` of `L_y` to `mulVariation k' x`, since the product is commutative
-(`TauCeti.Vortex.mulField_comm`). Each transport lies near the weak kernel of `L_X`
-(`TauCeti.Vortex.exists_norm_sub_starProjection_mulVariation_le`). This file proves the converse
-needed to compare kernel projections at a split vortex: for `δ` large and `ε` small, the
-orthogonal projections of the transported kernels span the weak kernel of `L_X`, and form a basis
-of it.
+Let $`x` and $`y` be plane vortices of degrees $`m_1` and $`m_2` whose zero divisors $`D_1` and
+$`D_2` are at distance at least $`\delta`, and let $`X` be a plane vortex within $`\varepsilon` of
+the product field {forward_lean (ns := TauCeti.Vortex)}`mulField x y`
+({module}`TauCeti.Analysis.PDE.Vortex.Product`). A kernel element $`k` of the gauge-fixed operator
+$`L_x` is transported to the variation {forward_lean (ns := TauCeti.Vortex)}`mulVariation k y` of
+the product field, and a kernel element $`k'` of $`L_y` to
+{forward_lean (ns := TauCeti.Vortex)}`mulVariation k' x`, since the product is commutative
+({name}`TauCeti.Vortex.mulField_comm`). Each transport lies near the weak kernel of $`L_X`
+({name}`TauCeti.Vortex.exists_norm_sub_starProjection_mulVariation_le`). This file proves the
+converse needed to compare kernel projections at a split vortex: for $`\delta` large and
+$`\varepsilon` small, the orthogonal projections of the transported kernels span the weak kernel of
+$`L_X`, and form a basis of it.
 
-**Near orthogonality.** Kernel elements decay exponentially away from the zeros, uniformly over the
-moduli space, so for every rate `0 ≤ c < 1 / 2`, kernel elements `k` of `L_x` and `k'` of `L_y`
-satisfy `∫ |k| |k'| ≤ K exp (-(c δ)) ‖k‖₂ ‖k'‖₂`
-(`TauCeti.Vortex.exists_eLpNorm_norm_mul_norm_le`).
+*Near orthogonality.* Kernel elements decay exponentially away from the zeros, uniformly over the
+moduli space, so for every rate $`0 \le c < 1 / 2`, kernel elements $`k` of $`L_x` and $`k'` of
+$`L_y` satisfy $`\int |k| |k'| \le K \exp(-(c \delta)) \|k\|_2 \|k'\|_2`
+({forward}`TauCeti.Vortex.exists_eLpNorm_norm_mul_norm_le`).
 
-**The lower bound.** The transports are almost isometric, almost orthogonal and near the kernel of
-`L_X`. Hence the orthogonal projection `P` to the weak kernel of `L_X` satisfies
+*The lower bound.* The transports are almost isometric, almost orthogonal and near the kernel of
+$`L_X`. Hence the orthogonal projection $`P` to the weak kernel of $`L_X` satisfies
 
-`(1 - A exp (-(c δ)) - B ε) (‖k‖₂ + ‖k'‖₂) ≤ 2 ‖P (mulVariation k y + mulVariation k' x)‖`,
+$`(1 - A \exp(-(c \delta)) - B \varepsilon) (\|k\|_2 + \|k'\|_2) \le 2 \|P(\operatorname{mulVariation}(k, y) + \operatorname{mulVariation}(k', x))\|`,
 
-with `A` and `B` depending only on the degrees and the rate
-(`TauCeti.Vortex.exists_mul_add_le_two_mul_norm_starProjection`).
+with $`A` and $`B` depending only on the degrees and the rate
+({forward}`TauCeti.Vortex.exists_mul_add_le_two_mul_norm_starProjection`).
 
-**The basis.** For `δ ≥ δ₀` and `ε ≤ ε₀` the factor is positive, so the linear map
-`(k, k') ↦ P (mulVariation k y + mulVariation k' x)` from `gaugeFixedKernel x × gaugeFixedKernel y`
-to the weak kernel of `L_X` is injective. When `X` has degree `m₁ + m₂` and bounded derivatives,
-both sides have real dimension `2 (m₁ + m₂)`, so it is bijective
-(`TauCeti.Vortex.exists_orthogonalProjectionOnto_comp_coprod_mulVariationToLp_bijective`).
+*The basis.* For $`\delta \ge \delta_0` and $`\varepsilon \le \varepsilon_0` the factor is positive,
+so the linear map
+$`(k, k') \mapsto P(\operatorname{mulVariation}(k, y) + \operatorname{mulVariation}(k', x))` from
+{forward_lean (ns := TauCeti.Vortex)}`gaugeFixedKernel x × gaugeFixedKernel y` to the weak kernel of
+$`L_X` is injective. When $`X` has degree $`m_1 + m_2` and bounded derivatives, both sides have real
+dimension $`2 (m_1 + m_2)`, so it is bijective
+({forward}`TauCeti.Vortex.exists_orthogonalProjectionOnto_comp_coprod_mulVariationToLp_bijective`).
 
 ## Main definitions
 
-* `TauCeti.Vortex.mulVariationToLp`: the `L²` class of the transport `mulVariation k y`, as a
-  linear map on the kernel of `L_x`.
+* {forward}`TauCeti.Vortex.mulVariationToLp`: the $`L^2` class of the transport
+  {forward_lean (ns := TauCeti.Vortex)}`mulVariation k y`, as a linear map on the kernel of $`L_x`.
 
 ## Main results
 
-* `TauCeti.Vortex.exists_eLpNorm_norm_mul_norm_le`: kernel elements of separated clusters are
-  almost orthogonal.
-* `TauCeti.Vortex.exists_mul_add_le_two_mul_norm_starProjection`: the transported kernels stay
-  independent after projection to the kernel at a nearby vortex.
-* `TauCeti.Vortex.exists_orthogonalProjectionOnto_comp_coprod_mulVariationToLp_bijective`: the
-  projections of the transported kernels form a basis of the kernel at a nearby vortex.
+* {forward}`TauCeti.Vortex.exists_eLpNorm_norm_mul_norm_le`: kernel elements of separated clusters
+  are almost orthogonal.
+* {forward}`TauCeti.Vortex.exists_mul_add_le_two_mul_norm_starProjection`: the transported kernels
+  stay independent after projection to the kernel at a nearby vortex.
+* {forward}`TauCeti.Vortex.exists_orthogonalProjectionOnto_comp_coprod_mulVariationToLp_bijective`:
+  the projections of the transported kernels form a basis of the kernel at a nearby vortex.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -81,7 +88,7 @@ namespace TauCeti.Vortex
 
 variable {k x y : ℂ → EuclideanSpace ℝ (Fin 4)}
 
-/-! ### The `L²` class of a transported variation -/
+/-! ### The $`L^2` class of a transported variation -/
 
 /-- The transported variation of a kernel element is square integrable. -/
 private theorem memLp_mulVariation_of_mem_gaugeFixedKernel (hy : Continuous y)
@@ -90,9 +97,9 @@ private theorem memLp_mulVariation_of_mem_gaugeFixedKernel (hy : Continuous y)
   memLp_mulVariation (mem_gaugeFixedKernel.1 hk).1.continuous (memLp_of_mem_gaugeFixedKernel hk)
     hy hy₁
 
-/-- The `L²` class of the transported variation `mulVariation k y` of a kernel element `k` of
-`L_x`, as a real-linear map on `gaugeFixedKernel x`, for a continuous field `y` with
-`|α_y| ≤ 1`. -/
+/-- The $`L^2` class of the transported variation {forward_lean}`mulVariation k y` of a kernel
+element $`k` of $`L_x`, as a real-linear map on {lean}`gaugeFixedKernel x`, for a continuous field
+{lean}`y` with $`|\alpha_y| \le 1`. -/
 def mulVariationToLp (x : ℂ → EuclideanSpace ℝ (Fin 4)) (hy : Continuous y)
     (hy₁ : ∀ z, 4 * (y z 2 ^ 2 + y z 3 ^ 2) ≤ 1) :
     gaugeFixedKernel x →ₗ[ℝ] Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ) where
@@ -104,26 +111,27 @@ def mulVariationToLp (x : ℂ → EuclideanSpace ℝ (Fin 4)) (hy : Continuous y
     simp only [Submodule.coe_smul, mulVariation_smul_left, RingHom.id_apply]
     exact MemLp.toLp_const_smul _ _
 
-/-- The `L²` class `mulVariationToLp x hy hy₁ k` agrees almost everywhere with
-`mulVariation k y`. -/
+/-- The $`L^2` class {lean}`mulVariationToLp x hy hy₁ k` agrees almost everywhere with
+{lean}`mulVariation k y`. -/
 theorem coeFn_mulVariationToLp (hy : Continuous y) (hy₁ : ∀ z, 4 * (y z 2 ^ 2 + y z 3 ^ 2) ≤ 1)
     (k : gaugeFixedKernel x) : mulVariationToLp x hy hy₁ k =ᵐ[volume] mulVariation k y :=
   (memLp_mulVariation_of_mem_gaugeFixedKernel hy hy₁ k.property).coeFn_toLp
 
 /-! ### Kernel elements of separated clusters are almost orthogonal -/
 
-/-- **Kernel elements of separated clusters are almost orthogonal.** For degrees `m₁`, `m₂` and a
-rate `0 ≤ c < 1 / 2` there is `K` with the following property. Let `x` and `y` be smooth plane
-vortices with the degree-`m₁` and degree-`m₂` end framings and zero divisors `D₁` and `D₂`, with
-every zero of `D₁` at distance at least `δ` from every zero of `D₂`. Every `C²` square-integrable
-solution `k` of `L_x k = 0` and every `C²` square-integrable solution `k'` of `L_y k' = 0` satisfy
+/-- *Kernel elements of separated clusters are almost orthogonal.* For degrees {lean}`m₁`,
+{lean}`m₂` and a rate $`0 \le c < 1 / 2` there is $`K` with the following property. Let $`x` and
+$`y` be smooth plane vortices with the degree-{lean}`m₁` and degree-{lean}`m₂` end framings and zero
+divisors $`D_1` and $`D_2`, with every zero of $`D_1` at distance at least $`\delta` from every zero
+of $`D_2`. Every $`C^2` square-integrable solution $`k` of $`L_x k = 0` and every $`C^2`
+square-integrable solution $`k'` of $`L_y k' = 0` satisfy
 
-`∫ |k| |k'| ≤ K exp (-(c δ)) ‖k‖₂ ‖k'‖₂`.
+$`\int |k| |k'| \le K \exp(-(c \delta)) \|k\|_2 \|k'\|_2`.
 
-The constant depends only on the degrees and the rate: `k` decays exponentially away from the
-zeros of `D₁` and `k'` away from those of `D₂`, uniformly over the moduli spaces
-(`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`), and the
-two distances add up to at least `δ`. -/
+The constant depends only on the degrees and the rate: $`k` decays exponentially away from the zeros
+of $`D_1` and $`k'` away from those of $`D_2`, uniformly over the moduli spaces
+({name}`TauCeti.Vortex.exists_forall_eLpNorm_exp_mul_infDist_smul_le_of_mem_gaugeFixedKernel`), and
+the two distances add up to at least $`\delta`. -/
 theorem exists_eLpNorm_norm_mul_norm_le (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 ≤ c) (hc : c < 1 / 2) :
     ∃ K : ℝ≥0, ∀ (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ),
       ContDiff ℝ ∞ x → ContDiff ℝ ∞ y → (∀ z, equation x z = 0) → (∀ z, equation y z = 0) →
@@ -187,7 +195,9 @@ theorem exists_eLpNorm_norm_mul_norm_le (m₁ m₂ : ℕ) {c : ℝ} (hc₀ : 0 �
 
 /-! ### The transported kernels stay independent at a nearby vortex -/
 
-/-- The real form of the lower bound `‖k‖₂ ≤ ‖V‖₂ + K e ‖k‖₂` for a transported variation `V`. -/
+/-- The real form of the lower bound $`\|k\|_2 \le \|V\|_2 + K e \|k\|_2` for a transported
+variation {lean}`V`.
+-/
 private theorem toReal_eLpNorm_le_norm_toLp_add {V w : ℂ → EuclideanSpace ℝ (Fin 4)}
     {K : ℝ≥0} {e : ℝ} (he : 0 ≤ e) (hk : MemLp k 2 volume) (hV : MemLp V 2 volume)
     (h₁ : eLpNorm k 2 ≤ eLpNorm V 2 + eLpNorm w 2)
@@ -200,8 +210,9 @@ private theorem toReal_eLpNorm_le_norm_toLp_add {V w : ℂ → EuclideanSpace �
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal he, ENNReal.coe_toReal,
     ← Lp.norm_toLp V hV] using h
 
-/-- The `L²` inner product of the transports `mulVariation k y` and `mulVariation k' x` is at most
-`K e ‖k‖₂ ‖k'‖₂` when `∫ |k| |k'| ≤ K e ‖k‖₂ ‖k'‖₂` and `|α_x|, |α_y| ≤ 1`. -/
+/-- The $`L^2` inner product of the transports {lean}`mulVariation k y` and
+{lean}`mulVariation k' x` is at most $`K e \|k\|_2 \|k'\|_2` when
+$`\int |k| |k'| \le K e \|k\|_2 \|k'\|_2` and $`|\alpha_x|, |\alpha_y| \le 1`. -/
 private theorem abs_inner_toLp_mulVariation_le {k' : ℂ → EuclideanSpace ℝ (Fin 4)} {K : ℝ≥0}
     {e : ℝ} (he : 0 ≤ e) (hk : Continuous k) (hk' : Continuous k') (hk₂ : MemLp k 2 volume)
     (hk₂' : MemLp k' 2 volume) (hx₁ : ∀ z, 4 * (x z 2 ^ 2 + x z 3 ^ 2) ≤ 1)
@@ -220,22 +231,23 @@ private theorem abs_inner_toLp_mulVariation_le {k' : ℂ → EuclideanSpace ℝ 
     ENNReal.toReal_ofReal (abs_nonneg _)] at h'
   simpa [ENNReal.toReal_mul, ENNReal.toReal_ofReal he] using h'
 
-/-- **The transported kernels stay independent at a nearby vortex.** For degrees `m₁`, `m₂`, `m`
-and a rate `0 ≤ c < 1 / 2` there are constants `A` and `B` with the following property. Let `x`
-and `y` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, every zero of `D₁` at distance at least `δ` from every zero of `D₂`, and
-let `X` be a smooth plane vortex with the degree-`m` end framing within `ε` of the product field
-`mulField x y` at every point. Let `k` and `k'` be `C²` square-integrable solutions of `L_x k = 0`
-and `L_y k' = 0`, and `u` the `L²` class of `mulVariation k y + mulVariation k' x`, the sum of
-their transports to the product field (`TauCeti.Vortex.mulField_comm`). Then the orthogonal
-projection `P u` of `u` to the weak kernel of `L_X` satisfies
+/-- *The transported kernels stay independent at a nearby vortex.* For degrees {lean}`m₁`,
+{lean}`m₂`, {lean}`m` and a rate $`0 \le c < 1 / 2` there are constants $`A` and $`B` with the
+following property. Let $`x` and $`y` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, every zero of $`D_1` at distance
+at least $`\delta` from every zero of $`D_2`, and let $`X` be a smooth plane vortex with the
+degree-{lean}`m` end framing within $`\varepsilon` of the product field {forward_lean}`mulField x y`
+at every point. Let $`k` and $`k'` be $`C^2` square-integrable solutions of $`L_x k = 0` and
+$`L_y k' = 0`, and $`u` the $`L^2` class of {forward_lean}`mulVariation k y + mulVariation k' x`,
+the sum of their transports to the product field ({name}`TauCeti.Vortex.mulField_comm`). Then the
+orthogonal projection $`P u` of $`u` to the weak kernel of $`L_X` satisfies
 
-`(1 - A exp (-(c δ)) - B ε) (‖k‖₂ + ‖k'‖₂) ≤ 2 ‖P u‖`.
+$`(1 - A \exp(-(c \delta)) - B \varepsilon) (\|k\|_2 + \|k'\|_2) \le 2 \|P u\|`.
 
 The constants depend only on the degrees and the rate. The transports are almost isometric
-(`TauCeti.Vortex.eLpNorm_le_eLpNorm_mulVariation_add`), almost orthogonal
-(`TauCeti.Vortex.exists_eLpNorm_norm_mul_norm_le`) and close to the weak kernel of `L_X`
-(`TauCeti.Vortex.exists_norm_sub_starProjection_mulVariation_le`). -/
+({name}`TauCeti.Vortex.eLpNorm_le_eLpNorm_mulVariation_add`), almost orthogonal
+({name}`TauCeti.Vortex.exists_eLpNorm_norm_mul_norm_le`) and close to the weak kernel of $`L_X`
+({name}`TauCeti.Vortex.exists_norm_sub_starProjection_mulVariation_le`). -/
 theorem exists_mul_add_le_two_mul_norm_starProjection (m₁ m₂ m : ℕ) {c : ℝ} (hc₀ : 0 ≤ c)
     (hc : c < 1 / 2) :
     ∃ A B : ℝ, ∀ (x y X : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ),
@@ -305,8 +317,8 @@ theorem exists_mul_add_le_two_mul_norm_starProjection (m₁ m₂ m : ℕ) {c : �
 
 /-! ### The transported kernels span the kernel at a nearby vortex -/
 
-/-- For `δ ≥ 4 log (2 (|A| + 1))` and `0 ≤ ε ≤ 1 / (2 (|B| + 1))`, the factor
-`1 - A exp (-(δ / 4)) - B ε` is positive. -/
+/-- For $`\delta \ge 4 \log (2 (|A| + 1))` and $`0 \le \varepsilon \le 1 / (2 (|B| + 1))`, the
+factor $`1 - A \exp (-(\delta / 4)) - B \varepsilon` is positive. -/
 private theorem one_sub_mul_exp_sub_mul_pos {A B δ ε : ℝ} (hδ : 4 * Real.log (2 * (|A| + 1)) ≤ δ)
     (hε₀ : 0 ≤ ε) (hε : ε ≤ 1 / (2 * (|B| + 1))) :
     0 < 1 - A * Real.exp (-(1 / 4 * δ)) - B * ε := by
@@ -328,22 +340,24 @@ private theorem one_sub_mul_exp_sub_mul_pos {A B δ ε : ℝ} (hδ : 4 * Real.lo
     linarith [abs_nonneg B]
   linarith
 
-/-- **The kernel of a split vortex is spanned by the kernels of its clusters.** For degrees `m₁`
-and `m₂` there are a separation `δ₀` and a closeness `ε₀ > 0` with the following property. Let `x`
-and `y` be smooth plane vortices with the degree-`m₁` and degree-`m₂` end framings and zero
-divisors `D₁` and `D₂`, every zero of `D₁` at distance at least `δ ≥ δ₀` from every zero of `D₂`,
-and let `X` be a smooth plane vortex with bounded derivatives and the degree-`(m₁ + m₂)` end
-framing within `ε ≤ ε₀` of the product field `mulField x y` at every point. Then the real-linear
-map
+/-- *The kernel of a split vortex is spanned by the kernels of its clusters.* For degrees {lean}`m₁`
+and {lean}`m₂` there are a separation $`\delta_0` and a closeness $`\varepsilon_0 > 0` with the
+following property. Let $`x` and $`y` be smooth plane vortices with the degree-{lean}`m₁` and
+degree-{lean}`m₂` end framings and zero divisors $`D_1` and $`D_2`, every zero of $`D_1` at distance
+at least $`\delta \ge \delta_0` from every zero of $`D_2`, and let $`X` be a smooth plane vortex
+with bounded derivatives and the degree-$`(m_1 + m_2)` end framing within
+$`\varepsilon \le \varepsilon_0` of the product field {forward_lean}`mulField x y` at every point.
+Then the real-linear map
 
-`(k, k') ↦ P (mulVariation k y + mulVariation k' x)`
+$`(k, k') \mapsto P(\operatorname{mulVariation}(k, y) + \operatorname{mulVariation}(k', x))`
 
-from `gaugeFixedKernel x × gaugeFixedKernel y` to the weak kernel of `L_X`, where `P` is the
-orthogonal projection, is bijective. So the projections of the transported cluster kernels form a
-basis of the kernel at the split vortex. It is injective by the lower bound
-`TauCeti.Vortex.exists_mul_add_le_two_mul_norm_starProjection`, and both sides have real dimension
-`2 (m₁ + m₂)` (`TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul`,
-`TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`). -/
+from {forward_lean}`gaugeFixedKernel x × gaugeFixedKernel y` to the weak kernel of $`L_X`, where
+$`P` is the orthogonal projection, is bijective. So the projections of the transported cluster
+kernels form a basis of the kernel at the split vortex. It is injective by the lower bound
+{name}`TauCeti.Vortex.exists_mul_add_le_two_mul_norm_starProjection`, and both sides have real
+dimension $`2 (m_1 + m_2)` ({name}`TauCeti.Vortex.finrank_gaugeFixedKernel_eq_two_mul`,
+{name}`TauCeti.Vortex.finrank_weakGaugeFixedKernel_eq_two_mul_of_tendsto_sectionValue_mul_inv_pow`).
+-/
 theorem exists_orthogonalProjectionOnto_comp_coprod_mulVariationToLp_bijective (m₁ m₂ : ℕ) :
     ∃ δ₀ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (x y X : ℂ → EuclideanSpace ℝ (Fin 4)) (D₁ D₂ : Multiset ℂ)
       (hx : ContDiff ℝ ∞ x) (hy : ContDiff ℝ ∞ y), ContDiff ℝ ∞ X →

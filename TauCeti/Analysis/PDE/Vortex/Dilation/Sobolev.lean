@@ -10,33 +10,37 @@ public import TauCeti.Analysis.PDE.Vortex.FieldSpace
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.Sobolev
 import TauCeti.Analysis.Sobolev.BesselPotential.ChangeOfVariables
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilations on the affine Sobolev field space
 
-Pulling a field back by the dilation `z ↦ t • z` (`TauCeti.Vortex.dilateField`) acts on the
-affine Sobolev field space `A_m^s` of framed plane vortex fields.
+Pulling a field back by the dilation $`z \mapsto t \cdot z` ({name}`TauCeti.Vortex.dilateField`)
+acts on the affine Sobolev field space $`A_m^s` of framed plane vortex fields.
 
 * Nonzero dilations preserve the Sobolev fields of every real order
-  (`TauCeti.Vortex.dilateField_mem_sobolevFields_iff`).
+  ({forward}`TauCeti.Vortex.dilateField_mem_sobolevFields_iff`).
 * A positive dilation fixes the reference field off a disc, since the winding phase is homogeneous
-  of degree `0` and the angular form `dθ` is invariant under dilations
-  (`TauCeti.Vortex.hasCompactSupport_dilateField_referenceField_sub`), so it maps `A_m^s` onto
-  itself (`TauCeti.Vortex.dilateField_mem_framedFieldSpace_iff`), as the bijection
-  `TauCeti.Vortex.dilateFramedField`.
-* For `t ≠ 0`, pullback of a gauge, `u ↦ u (t ·)`, preserves the Sobolev gauge groups `G_s` of
-  every order `s > 1` (`TauCeti.Vortex.comp_smul_mem_sobolevGaugeGroup_iff`), as the automorphism
-  `TauCeti.Vortex.dilateSobolevGauge`. Since pulling back a gauge transform is the gauge transform
-  by the pulled-back gauge (`TauCeti.Vortex.dilateField_gaugeTransform`), a nonzero dilation maps
-  `G_s` gauge orbits onto `G_s` gauge orbits
-  (`TauCeti.Vortex.exists_sobolevGaugeGroup_gaugeTransform_dilateField_eq_iff`).
-  For `k > 1` and `t > 0` it intertwines the actions of `G_(k+1)` on `A_m^k`
-  (`TauCeti.Vortex.dilateFramedField_smul`), so it maps `G_(k+1)` orbits onto `G_(k+1)` orbits
-  (`TauCeti.Vortex.exists_sobolevGaugeGroup_smul_dilateFramedField_eq_iff`).
+  of degree $`0` and the angular form $`d\theta` is invariant under dilations
+  ({forward}`TauCeti.Vortex.hasCompactSupport_dilateField_referenceField_sub`), so it maps $`A_m^s`
+  onto itself ({forward}`TauCeti.Vortex.dilateField_mem_framedFieldSpace_iff`), as the bijection
+  {forward}`TauCeti.Vortex.dilateFramedField`.
+* For $`t \ne 0`, pullback of a gauge, $`u \mapsto u (t \cdot)`, preserves the Sobolev gauge groups
+  $`G_s` of every order $`s > 1` ({forward}`TauCeti.Vortex.comp_smul_mem_sobolevGaugeGroup_iff`), as
+  the automorphism {forward}`TauCeti.Vortex.dilateSobolevGauge`. Since pulling back a gauge
+  transform is the gauge transform by the pulled-back gauge
+  ({name}`TauCeti.Vortex.dilateField_gaugeTransform`), a nonzero dilation maps $`G_s` gauge orbits
+  onto $`G_s` gauge orbits
+  ({forward}`TauCeti.Vortex.exists_sobolevGaugeGroup_gaugeTransform_dilateField_eq_iff`). For
+  $`k > 1` and $`t > 0` it intertwines the actions of $`G_{k+1}` on $`A_m^k`
+  ({forward}`TauCeti.Vortex.dilateFramedField_smul`), so it maps $`G_{k+1}` orbits onto $`G_{k+1}`
+  orbits ({forward}`TauCeti.Vortex.exists_sobolevGaugeGroup_smul_dilateFramedField_eq_iff`).
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -64,7 +68,7 @@ theorem dilateField_mem_sobolevFields (ht : t ≠ 0) {s : ℝ}
   · simpa [dilateField_apply] using h 2
   · simpa [dilateField_apply] using h 3
 
-/-- A field lies in `H^s` exactly when its pullback by a nonzero dilation does. -/
+/-- A field lies in $`H^s` exactly when its pullback by a nonzero dilation does. -/
 @[simp]
 theorem dilateField_mem_sobolevFields_iff (ht : t ≠ 0) {s : ℝ}
     {y : ℂ → EuclideanSpace ℝ (Fin 4)} :
@@ -73,7 +77,7 @@ theorem dilateField_mem_sobolevFields_iff (ht : t ≠ 0) {s : ℝ}
   simpa [inv_mul_cancel₀ ht] using dilateField_mem_sobolevFields (inv_ne_zero ht) h
 
 /-- A positive dilation fixes the reference field off a disc: the winding phase is homogeneous of
-degree `0` and the angular form `dθ` is invariant. So the two differ by a compactly supported
+degree $`0` and the angular form $`d\theta` is invariant. So the two differ by a compactly supported
 field. -/
 theorem hasCompactSupport_dilateField_referenceField_sub (f : ContDiffBump (0 : ℝ)) (m : ℕ)
     (ht : 0 < t) : HasCompactSupport (dilateField t (referenceField f m) - referenceField f m) := by
@@ -94,8 +98,8 @@ theorem hasCompactSupport_dilateField_referenceField_sub (f : ContDiffBump (0 : 
   ext i
   fin_cases i <;> simp [abs_of_pos ht] <;> field_simp
 
-/-- **Dilation of the affine field space.** A positive dilation maps `A_m^s` into itself, for
-every real order `s`. -/
+/-- *Dilation of the affine field space.* A positive dilation maps $`A_m^s` into itself, for
+every real order {lean}`s`. -/
 theorem dilateField_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {s : ℝ} (ht : 0 < t)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedFieldSpace f m s) :
     dilateField t x ∈ framedFieldSpace f m s := by
@@ -111,7 +115,7 @@ theorem dilateField_mem_framedFieldSpace {f : ContDiffBump (0 : ℝ)} {s : ℝ} 
   rw [hsplit]
   exact add_mem (dilateField_mem_sobolevFields ht.ne' hx) href
 
-/-- A field lies in `A_m^s` exactly when its pullback by a positive dilation does. -/
+/-- A field lies in $`A_m^s` exactly when its pullback by a positive dilation does. -/
 @[simp]
 theorem dilateField_mem_framedFieldSpace_iff {f : ContDiffBump (0 : ℝ)} {s : ℝ} (ht : 0 < t)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} :
@@ -119,8 +123,8 @@ theorem dilateField_mem_framedFieldSpace_iff {f : ContDiffBump (0 : ℝ)} {s : �
   refine ⟨fun h ↦ ?_, dilateField_mem_framedFieldSpace ht⟩
   simpa [inv_mul_cancel₀ ht.ne'] using dilateField_mem_framedFieldSpace (inv_pos.2 ht) h
 
-/-- **Dilation of `A_m^s`**: for `t > 0`, pullback by `z ↦ t • z` as a bijection of the affine
-field space `A_m^s`, with inverse the pullback by `z ↦ t⁻¹ • z`. -/
+/-- *Dilation of $`A_m^s`*: for $`t > 0`, pullback by $`z \mapsto t \cdot z` as a bijection of the
+affine field space $`A_m^s`, with inverse the pullback by $`z \mapsto t^{-1} \cdot z`. -/
 def dilateFramedField {f : ContDiffBump (0 : ℝ)} {s : ℝ} (ht : 0 < t) :
     framedFieldSpace f m s ≃ framedFieldSpace f m s where
   toFun x := ⟨dilateField t x, dilateField_mem_framedFieldSpace ht x.property⟩
@@ -142,8 +146,8 @@ theorem coe_dilateFramedField_symm {f : ContDiffBump (0 : ℝ)} {s : ℝ} (ht : 
 
 /-! ### The Sobolev gauge groups -/
 
-/-- Pullback by a nonzero dilation preserves the Sobolev gauge group `G_s` of each order
-`s > 1`. -/
+/-- Pullback by a nonzero dilation preserves the Sobolev gauge group $`G_s` of each order
+$`s > 1`. -/
 theorem comp_smul_mem_sobolevGaugeGroup (ht : t ≠ 0) {s : ℝ} {hs : 1 < s} {u : ℂ → Circle}
     (hu : u ∈ sobolevGaugeGroup hs) : (fun z ↦ u (t • z)) ∈ sobolevGaugeGroup hs := by
   obtain ⟨hc, h₁, h₂⟩ := (mem_sobolevGaugeGroup hs u).1 hu
@@ -153,7 +157,7 @@ theorem comp_smul_mem_sobolevGaugeGroup (ht : t ≠ 0) {s : ℝ} {hs : 1 < s} {u
     comp_continuousLinearEquiv_mem_realSobolevFunctions (by norm_num) (by norm_num)
       (.smulLeft (Units.mk0 t ht)) h₂⟩
 
-/-- A gauge lies in the Sobolev gauge group `G_s`, `s > 1`, exactly when its pullback by a nonzero
+/-- A gauge lies in the Sobolev gauge group $`G_s`, $`s > 1`, exactly when its pullback by a nonzero
 dilation does. -/
 theorem comp_smul_mem_sobolevGaugeGroup_iff (ht : t ≠ 0) {s : ℝ} {hs : 1 < s} {u : ℂ → Circle} :
     (fun z ↦ u (t • z)) ∈ sobolevGaugeGroup hs ↔ u ∈ sobolevGaugeGroup hs := by
@@ -161,8 +165,8 @@ theorem comp_smul_mem_sobolevGaugeGroup_iff (ht : t ≠ 0) {s : ℝ} {hs : 1 < s
   simpa only [smul_smul, mul_inv_cancel₀ ht, one_smul] using
     comp_smul_mem_sobolevGaugeGroup (inv_ne_zero ht) h
 
-/-- **Dilation of Sobolev gauges**: the automorphism `u ↦ u (t • ·)` of the Sobolev gauge group
-`G_s`, for `t ≠ 0`. -/
+/-- *Dilation of Sobolev gauges*: the automorphism $`u \mapsto u (t \cdot \cdot)` of the Sobolev
+gauge group $`G_s`, for $`t \ne 0`. -/
 def dilateSobolevGauge {s : ℝ} {hs : 1 < s} (ht : t ≠ 0) :
     sobolevGaugeGroup hs ≃* sobolevGaugeGroup hs where
   toFun u := ⟨fun w ↦ u.val (t • w), comp_smul_mem_sobolevGaugeGroup ht u.property⟩
@@ -188,8 +192,9 @@ theorem coe_dilateSobolevGauge_symm_apply {s : ℝ} {hs : 1 < s} (ht : t ≠ 0)
     ((dilateSobolevGauge ht).symm u : ℂ → Circle) w = (u : ℂ → Circle) (t⁻¹ • w) :=
   (rfl)
 
-/-- **Dilation preserves Sobolev gauge orbits.** For `t ≠ 0` and `s > 1`, the fields `x` and `y`
-are related by a gauge transformation in `G_s` exactly when their pullbacks by `z ↦ t z` are. -/
+/-- *Dilation preserves Sobolev gauge orbits.* For $`t \ne 0` and $`s > 1`, the fields {lean}`x` and
+{lean}`y` are related by a gauge transformation in $`G_s` exactly when their pullbacks by
+$`z \mapsto t z` are. -/
 theorem exists_sobolevGaugeGroup_gaugeTransform_dilateField_eq_iff (ht : t ≠ 0) {s : ℝ}
     {hs : 1 < s} {x y : ℂ → EuclideanSpace ℝ (Fin 4)} :
     (∃ u ∈ sobolevGaugeGroup hs, gaugeTransform u (dilateField t y) = dilateField t x) ↔
@@ -204,8 +209,8 @@ theorem exists_sobolevGaugeGroup_gaugeTransform_dilateField_eq_iff (ht : t ≠ 0
   refine ⟨fun h ↦ ?_, key ht⟩
   simpa [inv_mul_cancel₀ ht] using key (inv_ne_zero ht) h
 
-/-- **Dilation intertwines the actions of `G_(k+1)` on `A_m^k`**: for `k > 1` and `t > 0`,
-pulling back `u • x` gives the pulled-back gauge acting on the pulled-back field. -/
+/-- *Dilation intertwines the actions of $`G_{k+1}` on $`A_m^k`*: for $`k > 1` and $`t > 0`,
+pulling back $`u \cdot x` gives the pulled-back gauge acting on the pulled-back field. -/
 theorem dilateFramedField_smul {k : ℕ} [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1}
     {f : ContDiffBump (0 : ℝ)} (ht : 0 < t) (u : sobolevGaugeGroup hs)
     (x : framedFieldSpace f m k) :
@@ -215,8 +220,8 @@ theorem dilateFramedField_smul {k : ℕ} [Fact (1 < k)] {hs : 1 < (k : ℝ) + 1}
     coe_dilateFramedField, funext (coe_dilateSobolevGauge_apply ht.ne' u),
     dilateField_gaugeTransform]
 
-/-- **Dilation preserves `G_(k+1)` orbits in `A_m^k`.** For `k > 1` and `t > 0`, two framed fields
-of `A_m^k` lie in the same `G_(k+1)` orbit exactly when their pullbacks by `z ↦ t z` do. -/
+/-- *Dilation preserves $`G_{k+1}` orbits in $`A_m^k`.* For $`k > 1` and $`t > 0`, two framed fields
+of $`A_m^k` lie in the same $`G_{k+1}` orbit exactly when their pullbacks by $`z \mapsto t z` do. -/
 theorem exists_sobolevGaugeGroup_smul_dilateFramedField_eq_iff {k : ℕ} [Fact (1 < k)]
     {hs : 1 < (k : ℝ) + 1} {f : ContDiffBump (0 : ℝ)} (ht : 0 < t)
     {x y : framedFieldSpace f m k} :

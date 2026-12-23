@@ -15,132 +15,146 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Postcomposition
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rescaled Hilbert norms of Taubes's gluing construction
 
-In Taubes's construction of Seiberg–Witten solutions from pseudoholomorphic curves, the
-equations at parameter `r` are solved near an approximate solution `(a_app, χ_app)` by a
-contraction in Hilbert norms adapted to the length scale `h = λ⁻¹` of the vortices, where
-`λ = √(2 r)`. A connection increment `b` and a normalized spinor increment `ζ` are measured by
+In Taubes's construction of Seiberg–Witten solutions from pseudoholomorphic curves, the equations at
+parameter $`r` are solved near an approximate solution $`(a_{\mathrm{app}}, \chi_{\mathrm{app}})` by
+a contraction in Hilbert norms adapted to the length scale $`h = \lambda^{-1}` of the vortices,
+where $`\lambda = \sqrt{2 r}`. A connection increment $`b` and a normalized spinor increment
+$`\zeta` are measured by
 
-`‖(b, ζ)‖_(E_(r,s))² = ∑_{j ≤ s} λ^(-2j) (λ⁻² ‖∇ʲ b‖₂² + ‖∇ʲ ζ‖₂² / 4)`,
+$`\|(b, \zeta)\|_{E_{r,s}}^2 = \sum_{j \le s} \lambda^{-2j} (\lambda^{-2} \|\nabla^j b\|_2^2 + \|\nabla^j \zeta\|_2^2 / 4)`,
 
-and the values `y = (f, τ, ν)` of the gauge-fixed Seiberg–Witten section, in the gauge, curvature
-and negative-spinor target, by
+and the values $`y = (f, \tau, \nu)` of the gauge-fixed Seiberg–Witten section, in the gauge,
+curvature and negative-spinor target, by
 
-`‖y‖_(F_(r,s-1))² = ∑_{j ≤ s - 1} λ^(-2j) ‖∇ʲ y‖₂²`.
+$`\|y\|_{F_{r,s-1}}^2 = \sum_{j \le s - 1} \lambda^{-2j} \|\nabla^j y\|_2^2`.
 
 This file defines these two quantities for fields on a finite-dimensional real inner product
-space `V`, a flat chart, with the derivatives `∇ʲ` read as the iterated derivatives
-`iteratedFDeriv ℝ j`, and with `h = λ⁻¹` as the parameter:
-`TauCeti.SeibergWitten.rescaledFieldNormSq s h b ζ` and
-`TauCeti.SeibergWitten.rescaledTargetNormSq s h y`. It proves:
+space $`V`, a flat chart, with the derivatives $`\nabla^j` read as the iterated derivatives
+$`\operatorname{iteratedFDeriv}(\mathbb{R}, j)`, and with $`h = \lambda^{-1}` as the parameter:
+{forward}`TauCeti.SeibergWitten.rescaledFieldNormSq` of $`s`, $`h`, $`b`, $`\zeta` and
+{forward}`TauCeti.SeibergWitten.rescaledTargetNormSq` of $`s`, $`h`, $`y`. It proves:
 
-* **The scaling check.** In the rescaled coordinate `w = λ y`, the connection has plane
-  coefficient `b_w(w) = λ⁻¹ b(λ⁻¹ w)` and the spinor is `ζ_w(w) = ζ(λ⁻¹ w)`, and
-  `‖(b, ζ)‖_(E_(r,s))² = λ⁻ⁿ ∑_{j ≤ s} (‖∇ʲ b_w‖₂² + ‖∇ʲ ζ_w‖₂² / 4)` for `n = dim V`
-  (`TauCeti.SeibergWitten.rescaledFieldNormSq_eq_rpow_mul`): the rescaled norm is the unit-scale
-  norm of the rescaled fields, with the coefficient metric `|b|² + |δα|² / 4` of the plane vortex
-  equations and the volume factor `λ⁻ⁿ`. The weight `λ⁻²` on `b` is what makes the connection and
-  the section scale alike. The same holds for the target norm
-  (`TauCeti.SeibergWitten.rescaledTargetNormSq_eq_rpow_mul`).
-* **Equivalence with the fixed-order norms.** For `0 < h ≤ 1`, that is `λ ≥ 1`, the rescaled norm
-  lies between `h^(2s+2)` times and one times the unit-scale norm of the same fields
-  (`TauCeti.SeibergWitten.pow_mul_rescaledFieldNormSq_one_le`,
-  `TauCeti.SeibergWitten.rescaledFieldNormSq_le_rescaledFieldNormSq_one`, and for the target
-  `TauCeti.SeibergWitten.pow_mul_rescaledTargetNormSq_one_le`,
-  `TauCeti.SeibergWitten.rescaledTargetNormSq_le_rescaledTargetNormSq_one`). The constants
-  degenerate as `h → 0`, which is why the estimates of the construction are stated in the
+* *The scaling check.* In the rescaled coordinate $`w = \lambda y`, the connection has plane
+  coefficient $`b_w(w) = \lambda^{-1} b(\lambda^{-1} w)` and the spinor is
+  $`\zeta_w(w) = \zeta(\lambda^{-1} w)`, and
+  $`\|(b, \zeta)\|_{E_{r,s}}^2 = \lambda^{-n} \sum_{j \le s} (\|\nabla^j b_w\|_2^2 + \|\nabla^j \zeta_w\|_2^2 / 4)`
+  for $`n = \dim V` ({forward}`TauCeti.SeibergWitten.rescaledFieldNormSq_eq_rpow_mul`): the rescaled
+  norm is the unit-scale norm of the rescaled fields, with the coefficient metric
+  $`|b|^2 + |\delta\alpha|^2 / 4` of the plane vortex equations and the volume factor
+  $`\lambda^{-n}`. The weight $`\lambda^{-2}` on $`b` is what makes the connection and the section
+  scale alike. The same holds for the target norm
+  ({forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_eq_rpow_mul`).
+* *Equivalence with the fixed-order norms.* For $`0 < h \le 1`, that is $`\lambda \ge 1`, the
+  rescaled norm lies between $`h^{2s+2}` times and one times the unit-scale norm of the same fields
+  ({forward}`TauCeti.SeibergWitten.pow_mul_rescaledFieldNormSq_one_le`,
+  {forward}`TauCeti.SeibergWitten.rescaledFieldNormSq_le_rescaledFieldNormSq_one`, and for the
+  target {forward}`TauCeti.SeibergWitten.pow_mul_rescaledTargetNormSq_one_le`,
+  {forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_le_rescaledTargetNormSq_one`). The constants
+  degenerate as $`h \to 0`, which is why the estimates of the construction are stated in the
   rescaled norms.
-* **Comparison with the semiclassical norms.** Up to the factor `hⁿ` and the constant `s + 1`,
-  the rescaled field norm is the square of the semiclassical Sobolev norms
-  `‖f‖_{s,h} = h^(-n/2) ∑_{i ≤ s} hⁱ ‖Dⁱ f‖₂` (`TauCeti.semiclassicalSobolevNorm`):
-  `hⁿ (h² ‖b‖_{s,h}² + ‖ζ‖_{s,h}² / 4)` lies between `‖(b, ζ)‖_(E_(r,s))²` and `s + 1` times it
-  (`TauCeti.SeibergWitten.rescaledFieldNormSq_le_rpow_mul`,
-  `TauCeti.SeibergWitten.rpow_mul_le_mul_rescaledFieldNormSq`). So the Sobolev embedding,
-  algebra, multiplier and change-of-chart estimates of the semiclassical norms, all with
-  constants independent of `h`, hold for the rescaled field norm.
-* **Gauge, bundle and tube charts.** Multiplying the spinor increment by a gauge `g` with
-  semiclassical bounds `hⁱ ‖Dⁱ g‖ ≤ M` for `i ≤ s`, such as a change of unitary gauge varying on the
-  scale `h`, changes the rescaled norm by at most a factor depending only on `s` and `M`
-  (`TauCeti.SeibergWitten.rescaledFieldNormSq_smul_le`). The same holds for changes of frame of
-  the connection and spinor bundles, `(b, ζ) ↦ (A b, A' ζ)` with operator-valued `A` and `A'`
-  obeying such bounds (`TauCeti.SeibergWitten.rescaledFieldNormSq_clm_apply_le`, and
-  `TauCeti.SeibergWitten.rescaledTargetNormSq_clm_apply_le` for the target), and for reading the
-  fields in a chart `Φ` controlled at the scale `h`
-  (`TauCeti.SeibergWitten.rescaledFieldNormSq_comp_le`). These rest on the semiclassical
+* *Comparison with the semiclassical norms.* Up to the factor $`h^n` and the constant $`s + 1`, the
+  rescaled field norm is the square of the semiclassical Sobolev norms
+  $`\|f\|_{s,h} = h^{-n/2} \sum_{i \le s} h^i \|D^i f\|_2`
+  ({name}`TauCeti.semiclassicalSobolevNorm`): $`h^n (h^2 \|b\|_{s,h}^2 + \|\zeta\|_{s,h}^2 / 4)`
+  lies between $`\|(b, \zeta)\|_{E_{r,s}}^2` and $`s + 1` times it
+  ({forward}`TauCeti.SeibergWitten.rescaledFieldNormSq_le_rpow_mul`,
+  {forward}`TauCeti.SeibergWitten.rpow_mul_le_mul_rescaledFieldNormSq`). So the Sobolev embedding,
+  algebra, multiplier and change-of-chart estimates of the semiclassical norms, all with constants
+  independent of $`h`, hold for the rescaled field norm.
+* *Gauge, bundle and tube charts.* Multiplying the spinor increment by a gauge $`g` with
+  semiclassical bounds $`h^i \|D^i g\| \le M` for $`i \le s`, such as a change of unitary gauge
+  varying on the scale $`h`, changes the rescaled norm by at most a factor depending only on $`s`
+  and $`M` ({forward}`TauCeti.SeibergWitten.rescaledFieldNormSq_smul_le`). The same holds for
+  changes of frame of the connection and spinor bundles, $`(b, \zeta) \mapsto (A b, A' \zeta)` with
+  operator-valued $`A` and $`A'` obeying such bounds
+  ({forward}`TauCeti.SeibergWitten.rescaledFieldNormSq_clm_apply_le`, and
+  {forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_clm_apply_le` for the target), and for
+  reading the fields in a chart $`\Phi` controlled at the scale $`h`
+  ({forward}`TauCeti.SeibergWitten.rescaledFieldNormSq_comp_le`). These rest on the semiclassical
   multiplier and change-of-chart estimates
-  (`TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left`,
-  `TauCeti.semiclassicalSobolevNorm_comp_le`).
-* **The algebra estimate.** For `n < 2k` and a continuous bilinear map `L` between
+  ({name}`TauCeti.semiclassicalSobolevNorm_clm_apply_le_of_le_left`,
+  {name}`TauCeti.semiclassicalSobolevNorm_comp_le`).
+* *The algebra estimate.* For $`n < 2k` and a continuous bilinear map $`L` between
   finite-dimensional spaces,
-  `‖L (f, g)‖_(F_(r,k)) ≤ C ‖L‖ h^(-n/2) ‖f‖_(F_(r,k)) ‖g‖_(F_(r,k))` with `C` independent of `h`
-  (`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_bilinear_le`), from the algebra
-  estimate of the semiclassical norms (`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`).
-  The components of the rescaled norm are bounded by it, `h ‖b‖_(F_(r,s)) ≤ ‖(b, ζ)‖_(E_(r,s))`
-  and `‖ζ‖_(F_(r,s)) ≤ 2 ‖(b, ζ)‖_(E_(r,s))`
-  (`TauCeti.SeibergWitten.mul_sqrt_rescaledTargetNormSq_le_sqrt_rescaledFieldNormSq`,
-  `TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_le_two_mul_sqrt_rescaledFieldNormSq`), so this
-  controls the quadratic terms of the Seiberg–Witten equations in the rescaled norms.
-* **Evaluation at a point.** For `n < 2k` a field is bounded at every point by its target norm,
-  `‖y(x)‖ ≤ C h^(-n/2) ‖y‖_(F_(r,k))`, with `C` independent of `h`
-  (`TauCeti.SeibergWitten.exists_norm_le_mul_rpow_mul_sqrt_rescaledTargetNormSq`). For `n < 2s`
-  the components of a pair are bounded by its rescaled norm,
-  `‖ζ(x)‖ ≤ C h^(-n/2) ‖(b, ζ)‖_(E_(r,s))` and `‖b(x)‖ ≤ C h^(-n/2-1) ‖(b, ζ)‖_(E_(r,s))`
-  (`TauCeti.SeibergWitten.exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_right`,
-  `TauCeti.SeibergWitten.exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_left`). In a
-  four-dimensional chart, `s ≥ 3`, evaluating a normalized spinor at a point thus costs `λ²` and
-  evaluating a connection costs `λ³` (`TauCeti.SeibergWitten.`
-  `exists_norm_le_mul_inv_pow_mul_sqrt_rescaledFieldNormSq_of_finrank_eq_four`). This is the cost
-  in the rescaled norms of point conditions on the spinor, such as the incidence of a curve with a
-  fixed point. The power of `h` is optimal: a fixed profile placed at scale
-  `h` about `x` takes the value one at `x` and has rescaled norm of order `h^(n/2)`
-  (`TauCeti.SeibergWitten.exists_norm_eq_one_and_sqrt_rescaledFieldNormSq_le_mul_rpow`).
-* **Seminorm.** The square roots satisfy the triangle inequality on fields with square-integrable
-  derivatives (`TauCeti.SeibergWitten.sqrt_rescaledFieldNormSq_add_le`,
-  `TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_add_le`), by Minkowski's inequality.
-* **Linear changes of variables and normal dilations.** For a linear automorphism `N` of `V` with
-  `h ‖N‖ ≤ 1`, every derivative of `F ∘ N` gains at most the factor `h⁻¹` that its weight absorbs,
-  so `‖F ∘ N‖_(F_(r,s-1))² ≤ |det N|⁻¹ ∑_{j < s} ‖Dʲ F‖₂²`; if `‖N⁻¹‖ ≤ 1`, then
-  `|det N|⁻¹ ‖F‖_(F_(r,s-1))² ≤ ‖F ∘ N‖_(F_(r,s-1))²`
-  (`TauCeti.SeibergWitten.rescaledTargetNormSq_comp_continuousLinearEquiv_le`,
-  `TauCeti.SeibergWitten.`
-  `mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_continuousLinearEquiv`,
-  and the same for the rescaled norm of `(h⁻¹ b ∘ N, ζ ∘ N)`, where the lower bound also
-  assumes `0 ≤ h ≤ 1`). The case of interest is the normal
-  dilation `N = normalDilation K h⁻¹` along a subspace `K` of normal directions
-  (`Submodule.normalDilation`), which reads a field in the normal coordinate rescaled by `h`: such
-  a field varies on the scale `h` along `K` and on the unit scale along `Kᗮ`. Then `|det N|⁻¹` is
-  the volume factor `h ^ dim K` of the normal directions, and
-  `h ^ dim K ‖F‖_(F_(r,s-1))² ≤ ‖F ∘ N‖_(F_(r,s-1))² ≤ h ^ dim K ∑_{j < s} ‖Dʲ F‖₂²`
-  for `0 < h ≤ 1` (`TauCeti.SeibergWitten.rescaledTargetNormSq_comp_normalDilation_inv_le`,
-  `TauCeti.SeibergWitten.`
-  `pow_mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_normalDilation_inv`,
-  `TauCeti.SeibergWitten.rescaledFieldNormSq_comp_normalDilation_inv_le`,
-  `TauCeti.SeibergWitten.`
-  `pow_mul_rescaledFieldNormSq_le_rescaledFieldNormSq_comp_normalDilation_inv`).
-  For a field near a pseudoholomorphic curve in a flat chart `ℂ_base × ℂ_normal`, with `K` the
-  normal plane, this bounds the rescaled norm in the physical coordinate above by the area factor
-  `h²` times the unit-scale norm in the vortex coordinate, and below by `h²` times the rescaled
-  norm at the scale `h` of the field in the vortex coordinate.
+  $`\|L (f, g)\|_{F_{r,k}} \le C \|L\| h^{-n/2} \|f\|_{F_{r,k}} \|g\|_{F_{r,k}}` with $`C`
+  independent of $`h`
+  ({forward}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_bilinear_le`), from the algebra
+  estimate of the semiclassical norms ({name}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`).
+  The components of the rescaled norm are bounded by it,
+  $`h \|b\|_{F_{r,s}} \le \|(b, \zeta)\|_{E_{r,s}}` and
+  $`\|\zeta\|_{F_{r,s}} \le 2 \|(b, \zeta)\|_{E_{r,s}}`
+  ({forward}`TauCeti.SeibergWitten.mul_sqrt_rescaledTargetNormSq_le_sqrt_rescaledFieldNormSq`,
+  {forward}`TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_le_two_mul_sqrt_rescaledFieldNormSq`),
+  so this controls the quadratic terms of the Seiberg–Witten equations in the rescaled norms.
+* *Evaluation at a point.* For $`n < 2k` a field is bounded at every point by its target norm,
+  $`\|y(x)\| \le C h^{-n/2} \|y\|_{F_{r,k}}`, with $`C` independent of $`h`
+  ({forward}`TauCeti.SeibergWitten.exists_norm_le_mul_rpow_mul_sqrt_rescaledTargetNormSq`). For
+  $`n < 2s` the components of a pair are bounded by its rescaled norm,
+  $`\|\zeta(x)\| \le C h^{-n/2} \|(b, \zeta)\|_{E_{r,s}}` and
+  $`\|b(x)\| \le C h^{-n/2-1} \|(b, \zeta)\|_{E_{r,s}}`
+  ({forward}`TauCeti.SeibergWitten.exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_right`,
+  {forward}`TauCeti.SeibergWitten.exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_left`). In a
+  four-dimensional chart, $`s \ge 3`, evaluating a normalized spinor at a point thus costs
+  $`\lambda^2` and evaluating a connection costs $`\lambda^3` (TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_norm_le_mul_inv_pow_mul_sqrt_rescaledFieldNormSq_of_finrank_eq_four)}`exists_norm_le_mul_inv_pow_mul_sqrt_rescaledFieldNormSq_of_finrank_eq_four`).
+  This is the cost in the rescaled norms of point conditions on the spinor, such as the incidence of
+  a curve with a fixed point. The power of $`h` is optimal: a fixed profile placed at scale $`h`
+  about $`x` takes the value one at $`x` and has rescaled norm of order $`h^{n/2}`
+  ({forward}`TauCeti.SeibergWitten.exists_norm_eq_one_and_sqrt_rescaledFieldNormSq_le_mul_rpow`).
+* *Seminorm.* The square roots satisfy the triangle inequality on fields with square-integrable
+  derivatives ({forward}`TauCeti.SeibergWitten.sqrt_rescaledFieldNormSq_add_le`,
+  {forward}`TauCeti.SeibergWitten.sqrt_rescaledTargetNormSq_add_le`), by Minkowski's inequality.
+* *Linear changes of variables and normal dilations.* For a linear automorphism $`N` of $`V` with
+  $`h \|N\| \le 1`, every derivative of $`F \circ N` gains at most the factor $`h^{-1}` that its
+  weight absorbs, so $`\|F \circ N\|_{F_{r,s-1}}^2 \le |\det N|^{-1} \sum_{j < s} \|D^j F\|_2^2`; if
+  $`\|N^{-1}\| \le 1`, then $`|\det N|^{-1} \|F\|_{F_{r,s-1}}^2 \le \|F \circ N\|_{F_{r,s-1}}^2`
+  ({forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_comp_continuousLinearEquiv_le`,
+  TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_continuousLinearEquiv)}`mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_continuousLinearEquiv`,
+  and the same for the rescaled norm of $`(h^{-1} b \circ N, \zeta \circ N)`, where the lower bound
+  also assumes $`0 \le h \le 1`). The case of interest is the normal dilation
+  $`N = \operatorname{normalDilation}(K, h^{-1})` along a subspace $`K` of normal directions
+  ({name}`Submodule.normalDilation`), which reads a field in the normal coordinate rescaled by $`h`:
+  such a field varies on the scale $`h` along $`K` and on the unit scale along $`K^{\perp}`. Then
+  $`|\det N|^{-1}` is the volume factor $`h^{\dim K}` of the normal directions, and
+  $`h^{\dim K} \|F\|_{F_{r,s-1}}^2 \le \|F \circ N\|_{F_{r,s-1}}^2 \le h^{\dim K} \sum_{j < s} \|D^j F\|_2^2`
+  for $`0 < h \le 1`
+  ({forward}`TauCeti.SeibergWitten.rescaledTargetNormSq_comp_normalDilation_inv_le`,
+  TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.pow_mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_normalDilation_inv)}`pow_mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_normalDilation_inv`,
+  {forward}`TauCeti.SeibergWitten.rescaledFieldNormSq_comp_normalDilation_inv_le`,
+  TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.pow_mul_rescaledFieldNormSq_le_rescaledFieldNormSq_comp_normalDilation_inv)}`pow_mul_rescaledFieldNormSq_le_rescaledFieldNormSq_comp_normalDilation_inv`).
+  For a field near a pseudoholomorphic curve in a flat chart
+  $`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`, with $`K` the normal plane,
+  this bounds the rescaled norm in the physical coordinate above by the area factor $`h^2` times the
+  unit-scale norm in the vortex coordinate, and below by $`h^2` times the rescaled norm at the scale
+  $`h` of the field in the vortex coordinate.
 
-The derivatives are measured in the operator norm of `iteratedFDeriv`, which is equivalent to
-the Hilbert–Schmidt norm of the tensor `∇ʲ` with constants depending only on `j` and `n`; with it
-the quantities above are equivalent to Hilbert norms, but are not themselves defined by an inner
-product. The fields are smooth functions on a flat chart; the completion to the Sobolev spaces of
-sections of the bundles over a four-manifold, with its reference connections, is not treated here.
+The derivatives are measured in the operator norm of {name}`iteratedFDeriv`, which is equivalent to
+the Hilbert–Schmidt norm of the tensor $`\nabla^j` with constants depending only on $`j` and $`n`;
+with it the quantities above are equivalent to Hilbert norms, but are not themselves defined by an
+inner product. The fields are smooth functions on a flat chart; the completion to the Sobolev spaces
+of sections of the bundles over a four-manifold, with its reference connections, is not treated
+here.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.rescaledFieldNormSq s h b ζ`: the square of the norm of
-  `(b, ζ)` in `E_(r,s)`, at the scale `h = (2 r)^(-1/2)`.
-* `TauCeti.SeibergWitten.rescaledTargetNormSq s h y`: the square of the norm of `y` in
-  `F_(r,s-1)`.
+* {forward}`TauCeti.SeibergWitten.rescaledFieldNormSq` of $`s`, $`h`, $`b`, $`\zeta`: the square of
+  the norm of $`(b, \zeta)` in $`E_{r,s}`, at the scale $`h = (2 r)^{-1/2}`.
+* {forward}`TauCeti.SeibergWitten.rescaledTargetNormSq` of $`s`, $`h`, $`y`: the square of the norm
+  of $`y` in $`F_{r,s-1}`.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -158,19 +172,21 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-! ### Definitions -/
 
-/-- The square of the **rescaled norm** `E_(r,s)` of a connection increment `b` and a
-normalized spinor increment `ζ`, at the scale `h = λ⁻¹ = (2 r)^(-1/2)`, with the derivatives in
-the operator norm:
-`‖(b, ζ)‖_(E_(r,s))² = ∑_{j ≤ s} h^(2j) (h² ‖Dʲ b‖₂² + ‖Dʲ ζ‖₂² / 4)`. A derivative contributes
-`0` when it is not square integrable (`MeasureTheory.lpNorm_of_not_memLp`). -/
+/-- The square of the *rescaled norm* $`E_{r,s}` of a connection increment {lean}`b` and a
+normalized spinor increment {lean}`ζ`, at the scale $`h = \lambda^{-1} = (2 r)^{-1/2}`, with the
+derivatives in the operator norm:
+$`\|(b, \zeta)\|_{E_{r,s}}^2 = \sum_{j \le s} h^{2j} (h^2 \|D^j b\|_2^2 + \|D^j \zeta\|_2^2 / 4)`. A
+derivative contributes $`0` when it is not square integrable
+({name}`MeasureTheory.lpNorm_of_not_memLp`). -/
 noncomputable def rescaledFieldNormSq (s : ℕ) (h : ℝ) (b : V → B) (ζ : V → S) : ℝ :=
   ∑ j ∈ Finset.range (s + 1), h ^ (2 * j) *
     (h ^ 2 * lpNorm (iteratedFDeriv ℝ j b) 2 volume ^ 2 +
       lpNorm (iteratedFDeriv ℝ j ζ) 2 volume ^ 2 / 4)
 
-/-- The square of the **rescaled target norm** `F_(r,s-1)` of a field `y` with values in the
-gauge, curvature and negative-spinor target, at the scale `h = λ⁻¹ = (2 r)^(-1/2)`:
-`‖y‖_(F_(r,s-1))² = ∑_{j < s} h^(2j) ‖Dʲ y‖₂²`, through the derivatives of order `s - 1`. -/
+/-- The square of the *rescaled target norm* $`F_{r,s-1}` of a field {lean}`y` with values in the
+gauge, curvature and negative-spinor target, at the scale $`h = \lambda^{-1} = (2 r)^{-1/2}`:
+$`\|y\|_{F_{r,s-1}}^2 = \sum_{j < s} h^{2j} \|D^j y\|_2^2`, through the derivatives of order
+$`s - 1`. -/
 noncomputable def rescaledTargetNormSq (s : ℕ) (h : ℝ) (y : V → T) : ℝ :=
   ∑ j ∈ Finset.range s, h ^ (2 * j) * lpNorm (iteratedFDeriv ℝ j y) 2 volume ^ 2
 
@@ -185,8 +201,8 @@ theorem rescaledTargetNormSq_def (s : ℕ) (h : ℝ) (y : V → T) :
       ∑ j ∈ Finset.range s, h ^ (2 * j) * lpNorm (iteratedFDeriv ℝ j y) 2 volume ^ 2 :=
   (rfl)
 
-/-- The rescaled norm in terms of the target norm through order `s`:
-`‖(b, ζ)‖_(E_(r,s))² = h² ‖b‖_(F_(r,s))² + ‖ζ‖_(F_(r,s))² / 4`. -/
+/-- The rescaled norm in terms of the target norm through order {lean}`s`:
+$`\|(b, \zeta)\|_{E_{r,s}}^2 = h^2 \|b\|_{F_{r,s}}^2 + \|\zeta\|_{F_{r,s}}^2 / 4`. -/
 theorem rescaledFieldNormSq_eq_rescaledTargetNormSq (s : ℕ) (h : ℝ) (b : V → B) (ζ : V → S) :
     rescaledFieldNormSq s h b ζ =
       h ^ 2 * rescaledTargetNormSq (s + 1) h b + rescaledTargetNormSq (s + 1) h ζ / 4 := by
@@ -194,15 +210,16 @@ theorem rescaledFieldNormSq_eq_rescaledTargetNormSq (s : ℕ) (h : ℝ) (b : V �
     Finset.sum_div, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- The target norm as a sum of squares of the scaled `L²` norms of the derivatives:
-`‖y‖_(F_(r,s-1))² = ∑_{j < s} (hʲ ‖Dʲ y‖₂)²`. -/
+/-- The target norm as a sum of squares of the scaled $`L^2` norms of the derivatives:
+$`\|y\|_{F_{r,s-1}}^2 = \sum_{j < s} (h^j \|D^j y\|_2)^2`. -/
 theorem rescaledTargetNormSq_eq_sum_sq (s : ℕ) (h : ℝ) (y : V → T) :
     rescaledTargetNormSq s h y =
       ∑ j ∈ Finset.range s, (h ^ j * lpNorm (iteratedFDeriv ℝ j y) 2 volume) ^ 2 :=
   Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- The rescaled norm as a sum of squares of the scaled `L²` norms of the derivatives:
-`‖(b, ζ)‖_(E_(r,s))² = h² ∑_{j ≤ s} (hʲ ‖Dʲ b‖₂)² + (∑_{j ≤ s} (hʲ ‖Dʲ ζ‖₂)²) / 4`. -/
+/-- The rescaled norm as a sum of squares of the scaled $`L^2` norms of the derivatives:
+$`\|(b, \zeta)\|_{E_{r,s}}^2 = h^2 \sum_{j \le s} (h^j \|D^j b\|_2)^2 + (\sum_{j \le s} (h^j \|D^j \zeta\|_2)^2) / 4`.
+-/
 theorem rescaledFieldNormSq_eq_sum_sq (s : ℕ) (h : ℝ) (b : V → B) (ζ : V → S) :
     rescaledFieldNormSq s h b ζ =
       h ^ 2 * ∑ j ∈ Finset.range (s + 1), (h ^ j * lpNorm (iteratedFDeriv ℝ j b) 2 volume) ^ 2 +
@@ -211,13 +228,14 @@ theorem rescaledFieldNormSq_eq_sum_sq (s : ℕ) (h : ℝ) (b : V → B) (ζ : V 
   rw [rescaledFieldNormSq_eq_rescaledTargetNormSq, rescaledTargetNormSq_eq_sum_sq,
     rescaledTargetNormSq_eq_sum_sq]
 
-/-- The target norm of order zero is the square of the `L²` norm `lpNorm y 2`, at every scale. -/
+/-- The target norm of order zero is the square of the $`L^2` norm {lean}`lpNorm y 2`, at every
+scale. -/
 theorem rescaledTargetNormSq_one (h : ℝ) (y : V → T) :
     rescaledTargetNormSq 1 h y = lpNorm y 2 volume ^ 2 := by
   rw [rescaledTargetNormSq, Finset.sum_range_one, pow_zero, one_mul, lpNorm_iteratedFDeriv_zero]
 
-/-- **The target norm of order zero** is the squared `L²` norm, at every scale:
-`‖y‖_(F_(r,0))² = ∫ |y|²` for an almost everywhere strongly measurable `y`. -/
+/-- *The target norm of order zero* is the squared $`L^2` norm, at every scale:
+$`\|y\|_{F_{r,0}}^2 = \int |y|^2` for an almost everywhere strongly measurable {lean}`y`. -/
 theorem rescaledTargetNormSq_one_eq_integral (h : ℝ) {y : V → T}
     (hy : AEStronglyMeasurable y volume) :
     rescaledTargetNormSq 1 h y = ∫ x, ‖y x‖ ^ 2 := by
@@ -243,7 +261,7 @@ theorem rescaledFieldNormSq_neg (s : ℕ) (h : ℝ) (b : V → B) (ζ : V → S)
     rescaledFieldNormSq s h (-b) (-ζ) = rescaledFieldNormSq s h b ζ := by
   simp [rescaledFieldNormSq_eq_rescaledTargetNormSq]
 
-/-- Scaling the field by `c` scales the target norm by `c²`. -/
+/-- Scaling the field by {lean}`c` scales the target norm by $`c^2`. -/
 theorem rescaledTargetNormSq_smul (s : ℕ) (h c : ℝ) (y : V → T) :
     rescaledTargetNormSq s h (c • y) = c ^ 2 * rescaledTargetNormSq s h y := by
   have hy (j : ℕ) : iteratedFDeriv ℝ j (c • y) = c • iteratedFDeriv ℝ j y :=
@@ -252,7 +270,7 @@ theorem rescaledTargetNormSq_smul (s : ℕ) (h c : ℝ) (y : V → T) :
     sq_abs, Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- Scaling both increments by `c` scales the rescaled norm by `c²`. -/
+/-- Scaling both increments by {lean}`c` scales the rescaled norm by $`c^2`. -/
 theorem rescaledFieldNormSq_smul (s : ℕ) (h c : ℝ) (b : V → B) (ζ : V → S) :
     rescaledFieldNormSq s h (c • b) (c • ζ) = c ^ 2 * rescaledFieldNormSq s h b ζ := by
   rw [rescaledFieldNormSq_eq_rescaledTargetNormSq, rescaledFieldNormSq_eq_rescaledTargetNormSq,
@@ -274,7 +292,7 @@ theorem rescaledFieldNormSq_nonneg (s : ℕ) (h : ℝ) (b : V → B) (ζ : V →
   positivity
 
 /-- The connection component is controlled by the rescaled norm with its weight:
-`h ‖b‖_(F_(r,s)) ≤ ‖(b, ζ)‖_(E_(r,s))`. -/
+$`h \|b\|_{F_{r,s}} \le \|(b, \zeta)\|_{E_{r,s}}`. -/
 theorem mul_sqrt_rescaledTargetNormSq_le_sqrt_rescaledFieldNormSq (s : ℕ) (h : ℝ) (b : V → B)
     (ζ : V → S) :
     h * √(rescaledTargetNormSq (s + 1) h b) ≤ √(rescaledFieldNormSq s h b ζ) := by
@@ -284,7 +302,7 @@ theorem mul_sqrt_rescaledTargetNormSq_le_sqrt_rescaledFieldNormSq (s : ℕ) (h :
   exact le_add_of_nonneg_right (div_nonneg (rescaledTargetNormSq_nonneg _ _ _) (by norm_num))
 
 /-- The spinor component is controlled by the rescaled norm:
-`‖ζ‖_(F_(r,s)) ≤ 2 ‖(b, ζ)‖_(E_(r,s))`. -/
+$`\|\zeta\|_{F_{r,s}} \le 2 \|(b, \zeta)\|_{E_{r,s}}`. -/
 theorem sqrt_rescaledTargetNormSq_le_two_mul_sqrt_rescaledFieldNormSq (s : ℕ) (h : ℝ)
     (b : V → B) (ζ : V → S) :
     √(rescaledTargetNormSq (s + 1) h ζ) ≤ 2 * √(rescaledFieldNormSq s h b ζ) := by
@@ -296,8 +314,8 @@ theorem sqrt_rescaledTargetNormSq_le_two_mul_sqrt_rescaledFieldNormSq (s : ℕ) 
 
 /-! ### The scaling check -/
 
-/-- The dilation law of a single term: for `ζ` of class `Cʲ` and `h > 0`,
-`h^(2j) ‖Dʲ ζ‖₂² = hⁿ ‖Dʲ (ζ (h • ·))‖₂²`. -/
+/-- The dilation law of a single term: for {lean}`ζ` of class $`C^j` and $`h > 0`,
+$`h^{2j} \|D^j \zeta\|_2^2 = h^n \|D^j (\zeta(h \,\cdot))\|_2^2`. -/
 private theorem pow_mul_lpNorm_sq_eq {j : ℕ} {ζ : V → S} (hζ : ContDiff ℝ j ζ) {h : ℝ}
     (hh : 0 < h) :
     h ^ (2 * j) * lpNorm (iteratedFDeriv ℝ j ζ) 2 volume ^ 2 =
@@ -310,8 +328,8 @@ private theorem pow_mul_lpNorm_sq_eq {j : ℕ} {ζ : V → S} (hζ : ContDiff �
   push_cast
   ring
 
-/-- **The scaling check for the target norm.** For `y` of class `C^(s-1)` and `h > 0`,
-`‖y‖_(F_(r,s-1))² = hⁿ ∑_{j < s} ‖Dʲ y_w‖₂²` with `y_w(w) = y(h w)`, `n = dim V`. -/
+/-- *The scaling check for the target norm.* For {lean}`y` of class $`C^{s-1}` and $`h > 0`,
+$`\|y\|_{F_{r,s-1}}^2 = h^n \sum_{j < s} \|D^j y_w\|_2^2` with $`y_w(w) = y(h w)`, $`n = \dim V`. -/
 theorem rescaledTargetNormSq_eq_rpow_mul {s : ℕ} {y : V → T} (hy : ContDiff ℝ (s - 1 : ℕ) y)
     {h : ℝ} (hh : 0 < h) :
     rescaledTargetNormSq s h y =
@@ -322,12 +340,13 @@ theorem rescaledTargetNormSq_eq_rpow_mul {s : ℕ} {y : V → T} (hy : ContDiff 
   rw [one_pow, one_mul]
   exact pow_mul_lpNorm_sq_eq (hy.of_le (by exact_mod_cast hjs)) hh
 
-/-- **The scaling check for the rescaled norm.** In the rescaled coordinate `w = λ y`,
-`λ = h⁻¹`, the connection increment has plane coefficient `b_w(w) = h b(h w)` and the spinor
-increment is `ζ_w(w) = ζ(h w)`, and
-`‖(b, ζ)‖_(E_(r,s))² = hⁿ ∑_{j ≤ s} (‖Dʲ b_w‖₂² + ‖Dʲ ζ_w‖₂² / 4)`, for `b` and `ζ` of class
-`Cˢ` and `n = dim V`: the unit-scale norm of the rescaled fields, in the coefficient metric
-`|b|² + |δα|² / 4`, times the volume factor `hⁿ`. -/
+/-- *The scaling check for the rescaled norm.* In the rescaled coordinate $`w = \lambda y`,
+$`\lambda = h^{-1}`, the connection increment has plane coefficient $`b_w(w) = h b(h w)` and the
+spinor increment is $`\zeta_w(w) = \zeta(h w)`, and
+$`\|(b, \zeta)\|_{E_{r,s}}^2 = h^n \sum_{j \le s} (\|D^j b_w\|_2^2 + \|D^j \zeta_w\|_2^2 / 4)`, for
+{lean}`b` and {lean}`ζ` of class $`C^s` and $`n = \dim V`: the unit-scale norm of the rescaled
+fields, in the coefficient metric $`|b|^2 + |\delta\alpha|^2 / 4`, times the volume factor $`h^n`.
+-/
 theorem rescaledFieldNormSq_eq_rpow_mul {s : ℕ} {b : V → B} {ζ : V → S} (hb : ContDiff ℝ s b)
     (hζ : ContDiff ℝ s ζ) {h : ℝ} (hh : 0 < h) :
     rescaledFieldNormSq s h b ζ = h ^ (finrank ℝ V : ℝ) *
@@ -340,8 +359,8 @@ theorem rescaledFieldNormSq_eq_rpow_mul {s : ℕ} {b : V → B} {ζ : V → S} (
 
 /-! ### Equivalence with the fixed-order norms -/
 
-/-- **The target norm below the unit-scale norm.** For `0 ≤ h ≤ 1`,
-`‖y‖_(F_(r,s-1))² ≤ ∑_{j < s} ‖Dʲ y‖₂²`. -/
+/-- *The target norm below the unit-scale norm.* For $`0 \le h \le 1`,
+$`\|y\|_{F_{r,s-1}}^2 \le \sum_{j < s} \|D^j y\|_2^2`. -/
 theorem rescaledTargetNormSq_le_rescaledTargetNormSq_one (s : ℕ) {h : ℝ} (hh : 0 ≤ h)
     (hh₁ : h ≤ 1) (y : V → T) :
     rescaledTargetNormSq s h y ≤ rescaledTargetNormSq s 1 y := by
@@ -349,8 +368,8 @@ theorem rescaledTargetNormSq_le_rescaledTargetNormSq_one (s : ℕ) {h : ℝ} (hh
   rw [one_pow, one_mul]
   exact mul_le_of_le_one_left (sq_nonneg _) (pow_le_one₀ hh hh₁)
 
-/-- **The unit-scale target norm below the rescaled one.** For `0 ≤ h ≤ 1`,
-`h^(2(s-1)) ∑_{j < s} ‖Dʲ y‖₂² ≤ ‖y‖_(F_(r,s-1))²`. -/
+/-- *The unit-scale target norm below the rescaled one.* For $`0 \le h \le 1`,
+$`h^{2(s-1)} \sum_{j < s} \|D^j y\|_2^2 \le \|y\|_{F_{r,s-1}}^2`. -/
 theorem pow_mul_rescaledTargetNormSq_one_le (s : ℕ) {h : ℝ} (hh : 0 ≤ h) (hh₁ : h ≤ 1)
     (y : V → T) :
     h ^ (2 * (s - 1)) * rescaledTargetNormSq s 1 y ≤ rescaledTargetNormSq s h y := by
@@ -360,8 +379,8 @@ theorem pow_mul_rescaledTargetNormSq_one_le (s : ℕ) {h : ℝ} (hh : 0 ≤ h) (
   exact mul_le_mul_of_nonneg_right
     (pow_le_pow_of_le_one hh hh₁ (by have := Finset.mem_range.1 hj; omega)) (sq_nonneg _)
 
-/-- **The rescaled norm below the unit-scale norm.** For `0 ≤ h ≤ 1`,
-`‖(b, ζ)‖_(E_(r,s))² ≤ ∑_{j ≤ s} (‖Dʲ b‖₂² + ‖Dʲ ζ‖₂² / 4)`. -/
+/-- *The rescaled norm below the unit-scale norm.* For $`0 \le h \le 1`,
+$`\|(b, \zeta)\|_{E_{r,s}}^2 \le \sum_{j \le s} (\|D^j b\|_2^2 + \|D^j \zeta\|_2^2 / 4)`. -/
 theorem rescaledFieldNormSq_le_rescaledFieldNormSq_one (s : ℕ) {h : ℝ} (hh : 0 ≤ h) (hh₁ : h ≤ 1)
     (b : V → B) (ζ : V → S) : rescaledFieldNormSq s h b ζ ≤ rescaledFieldNormSq s 1 b ζ := by
   rw [rescaledFieldNormSq_eq_rescaledTargetNormSq, rescaledFieldNormSq_eq_rescaledTargetNormSq,
@@ -371,8 +390,10 @@ theorem rescaledFieldNormSq_le_rescaledFieldNormSq_one (s : ℕ) {h : ℝ} (hh :
       (rescaledTargetNormSq_le_rescaledTargetNormSq_one _ hh hh₁ b)
   · exact rescaledTargetNormSq_le_rescaledTargetNormSq_one _ hh hh₁ ζ
 
-/-- **The unit-scale norm below the rescaled norm.** For `0 ≤ h ≤ 1`, the unit-scale norm loses at
-most `h^(2s+2)`: `h^(2s+2) ∑_{j ≤ s} (‖Dʲ b‖₂² + ‖Dʲ ζ‖₂² / 4) ≤ ‖(b, ζ)‖_(E_(r,s))²`. -/
+/-- *The unit-scale norm below the rescaled norm.* For $`0 \le h \le 1`, the unit-scale norm loses
+at most $`h^{2s+2}`:
+$`h^{2s+2} \sum_{j \le s} (\|D^j b\|_2^2 + \|D^j \zeta\|_2^2 / 4) \le \|(b, \zeta)\|_{E_{r,s}}^2`.
+-/
 theorem pow_mul_rescaledFieldNormSq_one_le (s : ℕ) {h : ℝ} (hh : 0 ≤ h) (hh₁ : h ≤ 1)
     (b : V → B) (ζ : V → S) :
     h ^ (2 * s + 2) * rescaledFieldNormSq s 1 b ζ ≤ rescaledFieldNormSq s h b ζ := by
@@ -389,9 +410,9 @@ theorem pow_mul_rescaledFieldNormSq_one_le (s : ℕ) {h : ℝ} (hh : 0 ≤ h) (h
 
 /-! ### Comparison with the semiclassical norms -/
 
-/-- **The rescaled norm below the semiclassical norms.** For `h > 0`,
-`‖(b, ζ)‖_(E_(r,s))² ≤ hⁿ (h² ‖b‖_{s,h}² + ‖ζ‖_{s,h}² / 4)`, where `‖·‖_{s,h}` is the
-semiclassical Sobolev norm `TauCeti.semiclassicalSobolevNorm`. -/
+/-- *The rescaled norm below the semiclassical norms.* For $`h > 0`,
+$`\|(b, \zeta)\|_{E_{r,s}}^2 \le h^n (h^2 \|b\|_{s,h}^2 + \|\zeta\|_{s,h}^2 / 4)`, where
+$`\|\cdot\|_{s,h}` is the semiclassical Sobolev norm {name}`TauCeti.semiclassicalSobolevNorm`. -/
 theorem rescaledFieldNormSq_le_rpow_mul (s : ℕ) {h : ℝ} (hh : 0 < h) (b : V → B) (ζ : V → S) :
     rescaledFieldNormSq s h b ζ ≤ h ^ (finrank ℝ V : ℝ) *
       (h ^ 2 * semiclassicalSobolevNorm s h b ^ 2 + semiclassicalSobolevNorm s h ζ ^ 2 / 4) := by
@@ -400,8 +421,8 @@ theorem rescaledFieldNormSq_le_rpow_mul (s : ℕ) {h : ℝ} (hh : 0 < h) (b : V 
   · exact sum_sq_le_rpow_mul_semiclassicalSobolevNorm_sq s hh b
   · exact sum_sq_le_rpow_mul_semiclassicalSobolevNorm_sq s hh ζ
 
-/-- **The semiclassical norms below the rescaled norm.** For `h > 0`,
-`hⁿ (h² ‖b‖_{s,h}² + ‖ζ‖_{s,h}² / 4) ≤ (s + 1) ‖(b, ζ)‖_(E_(r,s))²`. -/
+/-- *The semiclassical norms below the rescaled norm.* For $`h > 0`,
+$`h^n (h^2 \|b\|_{s,h}^2 + \|\zeta\|_{s,h}^2 / 4) \le (s + 1) \|(b, \zeta)\|_{E_{r,s}}^2`. -/
 theorem rpow_mul_le_mul_rescaledFieldNormSq (s : ℕ) {h : ℝ} (hh : 0 < h) (b : V → B)
     (ζ : V → S) :
     h ^ (finrank ℝ V : ℝ) *
@@ -414,8 +435,9 @@ theorem rpow_mul_le_mul_rescaledFieldNormSq (s : ℕ) {h : ℝ} (hh : 0 < h) (b 
 
 /-! ### Gauge, bundle and tube charts -/
 
-/-- If the square sums of `b'` and `ζ'` are at most `c₁` and `c₂` times those of `b` and `ζ`,
-then `‖(b', ζ')‖_(E_(r,s))² ≤ max c₁ c₂ ‖(b, ζ)‖_(E_(r,s))²`. -/
+/-- If the square sums of {lean}`b'` and {lean}`ζ'` are at most {lean}`c₁` and {lean}`c₂` times
+those of {lean}`b` and {lean}`ζ`, then
+$`\|(b', \zeta')\|_{E_{r,s}}^2 \le \max(c_1, c_2) \|(b, \zeta)\|_{E_{r,s}}^2`. -/
 private theorem rescaledFieldNormSq_le_max_mul {s : ℕ} {h c₁ c₂ : ℝ} {b : V → B} {ζ : V → S}
     {B' S' : Type*} [NormedAddCommGroup B'] [NormedSpace ℝ B'] [NormedAddCommGroup S']
     [NormedSpace ℝ S'] {b' : V → B'} {ζ' : V → S'}
@@ -438,11 +460,12 @@ section Gauge
 
 variable {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [NormedSpace 𝕜 S] [IsScalarTower ℝ 𝕜 S]
 
-/-- **Multiplication of the spinor increment by a gauge with semiclassical bounds.** Let `ζ` be of
-class `Cˢ` with square-integrable derivatives through order `s`, and let `g : V → 𝕜` be of class
-`Cˢ` with `hⁱ ‖Dⁱ g‖ ≤ M` everywhere for `i ≤ s`, such as a unitary gauge varying on the scale
-`h`. Then `‖(b, g ζ)‖_(E_(r,s))² ≤ max 1 ((s + 1) ((s + 1) 2ˢ M)²) ‖(b, ζ)‖_(E_(r,s))²`, with a
-constant depending only on `s` and `M`, not on `h`. -/
+/-- *Multiplication of the spinor increment by a gauge with semiclassical bounds.* Let {lean}`ζ` be
+of class $`C^s` with square-integrable derivatives through order {lean}`s`, and let
+$`g : V \to \mathbb{k}` be of class $`C^s` with $`h^i \|D^i g\| \le M` everywhere for $`i \le s`,
+such as a unitary gauge varying on the scale {lean}`h`. Then
+$`\|(b, g \zeta)\|_{E_{r,s}}^2 \le \max(1, (s + 1) ((s + 1) 2^s M)^2) \|(b, \zeta)\|_{E_{r,s}}^2`,
+with a constant depending only on {lean}`s` and {lean}`M`, not on {lean}`h`. -/
 theorem rescaledFieldNormSq_smul_le {s : ℕ} {h M : ℝ} {g : V → 𝕜} {ζ : V → S}
     (hg : ContDiff ℝ s g) (hζ : ContDiff ℝ s ζ) (hζm : ∀ i ≤ s, MemLp (iteratedFDeriv ℝ i ζ) 2)
     (hh : 0 < h) (hM : ∀ i ≤ s, ∀ x, h ^ i * ‖iteratedFDeriv ℝ i g x‖ ≤ M) (b : V → B) :
@@ -454,12 +477,14 @@ theorem rescaledFieldNormSq_smul_le {s : ℕ} {h M : ℝ} {g : V → 𝕜} {ζ :
 
 end Gauge
 
-/-- **Changes of bundle frames.** Let `b` and `ζ` be of class `Cˢ` with square-integrable
-derivatives through order `s`, and let `A : V → B →L[ℝ] B'` and `A' : V → S →L[ℝ] S'` be of class
-`Cˢ` with `hⁱ ‖Dⁱ A‖ ≤ M` and `hⁱ ‖Dⁱ A'‖ ≤ M'` everywhere for `i ≤ s`, such as changes of
-unitary frames of the connection and spinor bundles varying on the scale `h`. Then
-`‖(A b, A' ζ)‖_(E_(r,s))² ≤ max c c' ‖(b, ζ)‖_(E_(r,s))²` with `c = (s + 1) ((s + 1) 2ˢ M)²` and
-`c' = (s + 1) ((s + 1) 2ˢ M')²`, constants depending only on `s`, `M` and `M'`, not on `h`. -/
+/-- *Changes of bundle frames.* Let {lean}`b` and {lean}`ζ` be of class $`C^s` with
+square-integrable derivatives through order {lean}`s`, and let {lean}`A : V → B →L[ℝ] B'` and
+{lean}`A' : V → S →L[ℝ] S'` be of class $`C^s` with $`h^i \|D^i A\| \le M` and
+$`h^i \|D^i A'\| \le M'` everywhere for $`i \le s`, such as changes of unitary frames of the
+connection and spinor bundles varying on the scale {lean}`h`. Then
+$`\|(A b, A' \zeta)\|_{E_{r,s}}^2 \le \max(c, c') \|(b, \zeta)\|_{E_{r,s}}^2` with
+$`c = (s + 1) ((s + 1) 2^s M)^2` and $`c' = (s + 1) ((s + 1) 2^s M')^2`, constants depending only on
+{lean}`s`, {lean}`M` and {lean}`M'`, not on {lean}`h`. -/
 theorem rescaledFieldNormSq_clm_apply_le {s : ℕ} {h M M' : ℝ} {b : V → B} {ζ : V → S}
     {B' S' : Type*} [NormedAddCommGroup B'] [NormedSpace ℝ B'] [NormedAddCommGroup S']
     [NormedSpace ℝ S'] {A : V → B →L[ℝ] B'} {A' : V → S →L[ℝ] S'} (hA : ContDiff ℝ s A)
@@ -476,14 +501,16 @@ theorem rescaledFieldNormSq_clm_apply_le {s : ℕ} {h M M' : ℝ} {b : V → B} 
     (sum_sq_le_mul_sum_sq_of_semiclassicalSobolevNorm_le s hh
       (semiclassicalSobolevNorm_clm_apply_le_of_le_left hA' hζ hζm hh hM').2)
 
-/-- **Changes of tube charts.** Let `Φ : V → V` be a chart at scale `h`: an injective map of class
-`Cˢ` with `h^(i-1) ‖Dⁱ Φ‖ ≤ L` for `1 ≤ i ≤ s` and `c ≤ |det DΦ|` with `c > 0`, as in
-`TauCeti.semiclassicalSobolevNorm_comp_le`. For `b` and `ζ` of class `Cˢ` with square-integrable
-derivatives through order `s`, the fields read in the chart satisfy
-`‖(b ∘ Φ, ζ ∘ Φ)‖_(E_(r,s))² ≤ (s + 1) K² ‖(b, ζ)‖_(E_(r,s))²` with
-`K = TauCeti.Wkp.compLBound 2 s L c`, a constant depending only on `s`, `L` and `c`, not on `h`.
-The components of a connection form are then transformed by the transpose of `DΦ`, a change of
-frame as in `TauCeti.SeibergWitten.rescaledFieldNormSq_clm_apply_le`. -/
+/-- *Changes of tube charts.* Let $`\Phi : V \to V` be a chart at scale {lean}`h`: an injective map
+of class $`C^s` with $`h^{i-1} \|D^i \Phi\| \le L` for $`1 \le i \le s` and $`c \le |\det D\Phi|`
+with $`c > 0`, as in {name}`TauCeti.semiclassicalSobolevNorm_comp_le`. For {lean}`b` and {lean}`ζ`
+of class $`C^s` with square-integrable derivatives through order {lean}`s`, the fields read in the
+chart satisfy
+$`\|(b \circ \Phi, \zeta \circ \Phi)\|_{E_{r,s}}^2 \le (s + 1) K^2 \|(b, \zeta)\|_{E_{r,s}}^2` with
+{forward_lean}`K = TauCeti.Wkp.compLBound 2 s L c`, a constant depending only on {lean}`s`,
+{lean}`L` and {lean}`c`, not on {lean}`h`. The components of a connection form are then transformed
+by the transpose of $`D\Phi`, a change of frame as in
+{name}`TauCeti.SeibergWitten.rescaledFieldNormSq_clm_apply_le`. -/
 theorem rescaledFieldNormSq_comp_le {s : ℕ} {h L c : ℝ} {b : V → B} {ζ : V → S} {Φ : V → V}
     (hb : ContDiff ℝ s b) (hζ : ContDiff ℝ s ζ) (hbm : ∀ i ≤ s, MemLp (iteratedFDeriv ℝ i b) 2)
     (hζm : ∀ i ≤ s, MemLp (iteratedFDeriv ℝ i ζ) 2) (hΦ : ContDiff ℝ s Φ)
@@ -501,26 +528,26 @@ theorem rescaledFieldNormSq_comp_le {s : ℕ} {h L c : ℝ} {b : V → B} {ζ : 
 
 /-! ### The target norm against the semiclassical norms -/
 
-/-- **The target norm below the semiclassical norm.** For `h > 0`,
-`‖y‖_(F_(r,k))² ≤ hⁿ ‖y‖_{k,h}²`. -/
+/-- *The target norm below the semiclassical norm.* For $`h > 0`,
+$`\|y\|_{F_{r,k}}^2 \le h^n \|y\|_{k,h}^2`. -/
 theorem rescaledTargetNormSq_succ_le_rpow_mul (k : ℕ) {h : ℝ} (hh : 0 < h) (y : V → T) :
     rescaledTargetNormSq (k + 1) h y ≤
       h ^ (finrank ℝ V : ℝ) * semiclassicalSobolevNorm k h y ^ 2 := by
   rw [rescaledTargetNormSq_eq_sum_sq]
   exact sum_sq_le_rpow_mul_semiclassicalSobolevNorm_sq k hh y
 
-/-- **The semiclassical norm below the target norm.** For `h > 0`,
-`hⁿ ‖y‖_{k,h}² ≤ (k + 1) ‖y‖_(F_(r,k))²`. -/
+/-- *The semiclassical norm below the target norm.* For $`h > 0`,
+$`h^n \|y\|_{k,h}^2 \le (k + 1) \|y\|_{F_{r,k}}^2`. -/
 theorem rpow_mul_le_mul_rescaledTargetNormSq_succ (k : ℕ) {h : ℝ} (hh : 0 < h) (y : V → T) :
     h ^ (finrank ℝ V : ℝ) * semiclassicalSobolevNorm k h y ^ 2 ≤
       (k + 1) * rescaledTargetNormSq (k + 1) h y := by
   rw [rescaledTargetNormSq_eq_sum_sq]
   exact rpow_mul_semiclassicalSobolevNorm_sq_le k hh y
 
-/-- **Changes of frame of the target bundle.** If `y` is of class `Cᵏ` with square-integrable
-derivatives through order `k`, and `A : V → T →L[ℝ] T'` is of class `Cᵏ` with `hⁱ ‖Dⁱ A‖ ≤ M`
-everywhere for `i ≤ k`, then
-`‖A y‖_(F_(r,k))² ≤ (k + 1) ((k + 1) 2ᵏ M)² ‖y‖_(F_(r,k))²`. -/
+/-- *Changes of frame of the target bundle.* If {lean}`y` is of class $`C^k` with square-integrable
+derivatives through order {lean}`k`, and {lean}`A : V → T →L[ℝ] T'` is of class $`C^k` with
+$`h^i \|D^i A\| \le M` everywhere for $`i \le k`, then
+$`\|A y\|_{F_{r,k}}^2 \le (k + 1) ((k + 1) 2^k M)^2 \|y\|_{F_{r,k}}^2`. -/
 theorem rescaledTargetNormSq_clm_apply_le {k : ℕ} {h M : ℝ} {y : V → T} {T' : Type*}
     [NormedAddCommGroup T'] [NormedSpace ℝ T'] {A : V → T →L[ℝ] T'} (hA : ContDiff ℝ k A)
     (hy : ContDiff ℝ k y) (hym : ∀ i ≤ k, MemLp (iteratedFDeriv ℝ i y) 2) (hh : 0 < h)
@@ -531,9 +558,9 @@ theorem rescaledTargetNormSq_clm_apply_le {k : ℕ} {h M : ℝ} {y : V → T} {T
   exact sum_sq_le_mul_sum_sq_of_semiclassicalSobolevNorm_le k hh
     (semiclassicalSobolevNorm_clm_apply_le_of_le_left hA hy hym hh hM).2
 
-/-- **Isometric changes of the target.** For a linear isometry `g : T →ₗᵢ[ℝ] T'`, such as the
-inclusion of one factor of a product of targets, and `y` of class `C^(s-1)`,
-`‖g ∘ y‖_(F_(r,s-1)) = ‖y‖_(F_(r,s-1))`. -/
+/-- *Isometric changes of the target.* For a linear isometry {lean}`g : T →ₗᵢ[ℝ] T'`, such as the
+inclusion of one factor of a product of targets, and {lean}`y` of class $`C^{s-1}`,
+$`\|g \circ y\|_{F_{r,s-1}} = \|y\|_{F_{r,s-1}}`. -/
 theorem rescaledTargetNormSq_linearIsometry_comp {s : ℕ} {y : V → T} {T' : Type*}
     [NormedAddCommGroup T'] [NormedSpace ℝ T'] (g : T →ₗᵢ[ℝ] T') (hy : ContDiff ℝ (s - 1 : ℕ) y)
     (h : ℝ) : rescaledTargetNormSq s h (g ∘ y) = rescaledTargetNormSq s h y :=
@@ -541,9 +568,9 @@ theorem rescaledTargetNormSq_linearIsometry_comp {s : ℕ} {y : V → T} {T' : T
     rw [g.lpNorm_iteratedFDeriv_comp_left hy
       (by exact_mod_cast Nat.le_sub_one_of_lt (Finset.mem_range.1 hj))]
 
-/-- **Bounded changes of the target.** For a continuous linear map `g : T →L[ℝ] T'` and `y` of
-class `C^(s-1)` with square-integrable derivatives through order `s - 1`,
-`‖g ∘ y‖_(F_(r,s-1))² ≤ ‖g‖² ‖y‖_(F_(r,s-1))²`. -/
+/-- *Bounded changes of the target.* For a continuous linear map {lean}`g : T →L[ℝ] T'` and
+{lean}`y` of class $`C^{s-1}` with square-integrable derivatives through order $`s - 1`,
+$`\|g \circ y\|_{F_{r,s-1}}^2 \le \|g\|^2 \|y\|_{F_{r,s-1}}^2`. -/
 theorem rescaledTargetNormSq_clm_comp_le {s : ℕ} {y : V → T} {T' : Type*} [NormedAddCommGroup T']
     [NormedSpace ℝ T'] (g : T →L[ℝ] T') (hy : ContDiff ℝ (s - 1 : ℕ) y)
     (hym : ∀ j < s, MemLp (iteratedFDeriv ℝ j y) 2) (h : ℝ) :
@@ -560,9 +587,9 @@ theorem rescaledTargetNormSq_clm_comp_le {s : ℕ} {y : V → T} {T' : Type*} [N
         · exact lpNorm_nonneg
     _ = _ := by ring
 
-/-- **Bounded changes of the target**, unsquared. For a continuous linear map `g : T →L[ℝ] T'` of
-operator norm at most `C` and `y` of class `C^(s-1)` with square-integrable derivatives through
-order `s - 1`, `‖g ∘ y‖_(F_(r,s-1)) ≤ C ‖y‖_(F_(r,s-1))`. -/
+/-- *Bounded changes of the target*, unsquared. For a continuous linear map {lean}`g : T →L[ℝ] T'`
+of operator norm at most {lean}`C` and {lean}`y` of class $`C^{s-1}` with square-integrable
+derivatives through order $`s - 1`, $`\|g \circ y\|_{F_{r,s-1}} \le C \|y\|_{F_{r,s-1}}`. -/
 theorem sqrt_rescaledTargetNormSq_clm_comp_le {s : ℕ} {y : V → T} {T' : Type*}
     [NormedAddCommGroup T'] [NormedSpace ℝ T'] (g : T →L[ℝ] T') (hy : ContDiff ℝ (s - 1 : ℕ) y)
     (hym : ∀ j < s, MemLp (iteratedFDeriv ℝ j y) 2) (h : ℝ) {C : ℝ} (hg : ‖g‖ ≤ C) :
@@ -575,8 +602,8 @@ theorem sqrt_rescaledTargetNormSq_clm_comp_le {s : ℕ} {y : V → T} {T' : Type
 
 /-! ### The algebra estimate -/
 
-/-- The square-root form of `rpow_mul_le_mul_rescaledTargetNormSq_succ`:
-`h^(n/2) ‖y‖_{k,h} ≤ √(k + 1) ‖y‖_(F_(r,k))`. -/
+/-- The square-root form of {name}`rpow_mul_le_mul_rescaledTargetNormSq_succ`:
+$`h^{n/2} \|y\|_{k,h} \le \sqrt{k + 1} \|y\|_{F_{r,k}}`. -/
 private theorem rpow_mul_semiclassicalSobolevNorm_le_sqrt {T' : Type*} [NormedAddCommGroup T']
     [NormedSpace ℝ T'] (k : ℕ) {h : ℝ} (hh : 0 < h) (y : V → T') :
     h ^ ((finrank ℝ V : ℝ) / 2) * semiclassicalSobolevNorm k h y ≤
@@ -587,17 +614,19 @@ private theorem rpow_mul_semiclassicalSobolevNorm_le_sqrt {T' : Type*} [NormedAd
   rw [mul_pow, ← Real.rpow_natCast, ← Real.rpow_mul hh.le]
   norm_num
 
-/-- **The algebra estimate for the target norm.** Let `B` and `S` be finite-dimensional and
-`n = dim V < 2k`. There is a constant `C ≥ 0` such that for every `h > 0`, every continuous bilinear
-map `L : B →L[ℝ] S →L[ℝ] T` and all `f`, `g` of class `Cᵏ` with square-integrable derivatives
-through order `k`, the derivatives of `L (f, g)` through order `k` are square integrable and
+/-- *The algebra estimate for the target norm.* Let {lean}`B` and {lean}`S` be finite-dimensional
+and $`n = \dim V < 2k`. There is a constant $`C \ge 0` such that for every $`h > 0`, every
+continuous bilinear map $`L` in {lean}`B →L[ℝ] S →L[ℝ] T` and all $`f`, $`g` of class $`C^k` with
+square-integrable derivatives through order {lean}`k`, the derivatives of $`L(f, g)` through order
+{lean}`k` are square integrable and
 
-`‖L (f, g)‖_(F_(r,k)) ≤ C ‖L‖ h^(-n/2) ‖f‖_(F_(r,k)) ‖g‖_(F_(r,k))`.
+$`\|L (f, g)\|_{F_{r,k}} \le C \|L\| h^{-n/2} \|f\|_{F_{r,k}} \|g\|_{F_{r,k}}`.
 
-The factor `h^(-n/2)` is the price of the missing volume normalization: the target norm is
-comparable to `h^(n/2)` times the semiclassical norm,
-`‖y‖_(F_(r,k))² ≤ hⁿ ‖y‖_{k,h}² ≤ (k + 1) ‖y‖_(F_(r,k))²`, and the semiclassical norm is an
-algebra norm uniformly in `h` (`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`). -/
+The factor $`h^{-n/2}` is the price of the missing volume normalization: the target norm is
+comparable to $`h^{n/2}` times the semiclassical norm,
+$`\|y\|_{F_{r,k}}^2 \le h^n \|y\|_{k,h}^2 \le (k + 1) \|y\|_{F_{r,k}}^2`, and the semiclassical norm
+is an algebra norm uniformly in $`h` ({name}`TauCeti.exists_semiclassicalSobolevNorm_bilinear_le`).
+-/
 theorem exists_sqrt_rescaledTargetNormSq_bilinear_le {k : ℕ} (hk : finrank ℝ V < 2 * k)
     [FiniteDimensional ℝ B] [FiniteDimensional ℝ S] :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (L : B →L[ℝ] S →L[ℝ] T) (f : V → B) (g : V → S),
@@ -647,14 +676,16 @@ theorem exists_sqrt_rescaledTargetNormSq_bilinear_le {k : ℕ} (hk : finrank ℝ
 
 /-! ### Evaluation at a point -/
 
-/-- **Evaluation in the target norm.** If `n = dim V < 2k`, there is a constant `C ≥ 0` such that
-for every `h > 0` and every `y` of class `Cᵏ` with square-integrable derivatives through order `k`,
+/-- *Evaluation in the target norm.* If $`n = \dim V < 2k`, there is a constant $`C \ge 0` such that
+for every $`h > 0` and every $`y` of class $`C^k` with square-integrable derivatives through order
+{lean}`k`,
 
-`‖y(x)‖ ≤ C h^(-n/2) ‖y‖_(F_(r,k))`
+$`\|y(x)\| \le C h^{-n/2} \|y\|_{F_{r,k}}`
 
-at every point `x`. The factor `h^(-n/2) = λ^(n/2)` is the cost of evaluating a field at a point in
-the target norm: that norm is comparable to `h^(n/2)` times the semiclassical norm, which bounds the
-values uniformly in `h` (`TauCeti.exists_norm_le_mul_semiclassicalSobolevNorm`). -/
+at every point $`x`. The factor $`h^{-n/2} = \lambda^{n/2}` is the cost of evaluating a field at a
+point in the target norm: that norm is comparable to $`h^{n/2}` times the semiclassical norm, which
+bounds the values uniformly in $`h` ({name}`TauCeti.exists_norm_le_mul_semiclassicalSobolevNorm`).
+-/
 theorem exists_norm_le_mul_rpow_mul_sqrt_rescaledTargetNormSq {k : ℕ}
     (hk : finrank ℝ V < 2 * k) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ y : V → T, ContDiff ℝ k y →
@@ -675,15 +706,17 @@ theorem exists_norm_le_mul_rpow_mul_sqrt_rescaledTargetNormSq {k : ℕ}
     _ = C₀ * √(k + 1 : ℝ) * h ^ (-(finrank ℝ V : ℝ) / 2) *
           √(rescaledTargetNormSq (k + 1) h y) := by ring
 
-/-- **Evaluating the spinor increment costs `h^(-n/2)`.** If `n = dim V < 2s`, there is a constant
-`C ≥ 0` such that for every `h > 0`, every connection increment `b` and every spinor increment `ζ`
-of class `Cˢ` with square-integrable derivatives through order `s`,
+/-- *Evaluating the spinor increment costs $`h^{-n/2}`.* If $`n = \dim V < 2s`, there is a constant
+$`C \ge 0` such that for every $`h > 0`, every connection increment $`b` and every spinor increment
+$`\zeta` of class $`C^s` with square-integrable derivatives through order {lean}`s`,
 
-`‖ζ(x)‖ ≤ C h^(-n/2) ‖(b, ζ)‖_(E_(r,s))`
+$`\|\zeta(x)\| \le C h^{-n/2} \|(b, \zeta)\|_{E_{r,s}}`
 
-at every point `x`. In dimension four, with `λ = h⁻¹`, this is the evaluation cost `λ²`
-(`exists_norm_le_mul_inv_pow_mul_sqrt_rescaledFieldNormSq_of_finrank_eq_four`), and the power of
-`h` cannot be improved (`exists_norm_eq_one_and_sqrt_rescaledFieldNormSq_le_mul_rpow`). -/
+at every point $`x`. In dimension four, with $`\lambda = h^{-1}`, this is the evaluation cost
+$`\lambda^2`
+({forward}`exists_norm_le_mul_inv_pow_mul_sqrt_rescaledFieldNormSq_of_finrank_eq_four`), and the
+power of $`h` cannot be improved
+({forward}`exists_norm_eq_one_and_sqrt_rescaledFieldNormSq_le_mul_rpow`). -/
 theorem exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_right {s : ℕ}
     (hs : finrank ℝ V < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (b : V → B) (ζ : V → S), ContDiff ℝ s ζ →
@@ -698,14 +731,15 @@ theorem exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_right {s : ℕ}
           (sqrt_rescaledTargetNormSq_le_two_mul_sqrt_rescaledFieldNormSq s h b ζ) hc
     _ = 2 * C * h ^ (-(finrank ℝ V : ℝ) / 2) * √(rescaledFieldNormSq s h b ζ) := by ring
 
-/-- **Evaluating the connection increment costs `h^(-n/2 - 1)`.** If `n = dim V < 2s`, there is a
-constant `C ≥ 0` such that for every `h > 0`, every spinor increment `ζ` and every connection
-increment `b` of class `Cˢ` with square-integrable derivatives through order `s`,
+/-- *Evaluating the connection increment costs $`h^{-n/2 - 1}`.* If $`n = \dim V < 2s`, there is a
+constant $`C \ge 0` such that for every $`h > 0`, every spinor increment $`\zeta` and every
+connection increment $`b` of class $`C^s` with square-integrable derivatives through order
+{lean}`s`,
 
-`‖b(x)‖ ≤ C h^(-n/2 - 1) ‖(b, ζ)‖_(E_(r,s))`
+$`\|b(x)\| \le C h^{-n/2 - 1} \|(b, \zeta)\|_{E_{r,s}}`
 
-at every point `x`: one more factor `λ = h⁻¹` than for the spinor, from the weight `λ⁻²` on `b` in
-the rescaled norm. -/
+at every point $`x`: one more factor $`\lambda = h^{-1}` than for the spinor, from the weight
+$`\lambda^{-2}` on $`b` in the rescaled norm. -/
 theorem exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_left {s : ℕ}
     (hs : finrank ℝ V < 2 * s) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (b : V → B) (ζ : V → S), ContDiff ℝ s b →
@@ -725,13 +759,16 @@ theorem exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_left {s : ℕ}
         rw [Real.rpow_sub hh, Real.rpow_one]
         ring
 
-/-- **The evaluation cost in dimension four.** Let `dim V = 4` and `s ≥ 3`. There is a constant
-`C ≥ 0` such that for every `h > 0` and all connection and spinor increments `b` and `ζ` of class
-`Cˢ` with square-integrable derivatives through order `s`, at every point `x`, with `λ = h⁻¹`,
+/-- *The evaluation cost in dimension four.* Let $`\dim V = 4` and $`s \ge 3`. There is a constant
+$`C \ge 0` such that for every $`h > 0` and all connection and spinor increments $`b` and $`\zeta`
+of class $`C^s` with square-integrable derivatives through order {lean}`s`, at every point $`x`,
+with $`\lambda = h^{-1}`,
 
-`‖ζ(x)‖ ≤ C λ² ‖(b, ζ)‖_(E_(r,s))` and `‖b(x)‖ ≤ C λ³ ‖(b, ζ)‖_(E_(r,s))`.
+$`\|\zeta(x)\| \le C \lambda^2 \|(b, \zeta)\|_{E_{r,s}}` and
+$`\|b(x)\| \le C \lambda^3 \|(b, \zeta)\|_{E_{r,s}}`.
 
-The power `λ²` cannot be lowered (`exists_norm_eq_one_and_sqrt_rescaledFieldNormSq_le_mul_rpow`). -/
+The power $`\lambda^2` cannot be lowered
+({forward}`exists_norm_eq_one_and_sqrt_rescaledFieldNormSq_le_mul_rpow`). -/
 theorem exists_norm_le_mul_inv_pow_mul_sqrt_rescaledFieldNormSq_of_finrank_eq_four
     (hV : finrank ℝ V = 4) {s : ℕ} (hs : 3 ≤ s) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (b : V → B) (ζ : V → S), ContDiff ℝ s b → ContDiff ℝ s ζ →
@@ -758,14 +795,15 @@ theorem exists_norm_le_mul_inv_pow_mul_sqrt_rescaledFieldNormSq_of_finrank_eq_fo
     exact le_max_right C₁ C₂
 
 open scoped ContDiff in
-/-- **The evaluation cost is sharp.** If the spinor space `S` is nontrivial, there is a constant
-`K` such that for every `h > 0` and every point `x` some smooth compactly supported spinor
-increment `ζ`, a fixed profile placed at scale `h` about `x`, has
+/-- *The evaluation cost is sharp.* If the spinor space {lean}`S` is nontrivial, there is a constant
+$`K` such that for every $`h > 0` and every point $`x` some smooth compactly supported spinor
+increment $`\zeta`, a fixed profile placed at scale $`h` about $`x`, has
 
-`‖ζ(x)‖ = 1` and `‖(0, ζ)‖_(E_(r,s)) ≤ K h^(n/2)`.
+$`\|\zeta(x)\| = 1` and $`\|(0, \zeta)\|_{E_{r,s}} \le K h^{n/2}`.
 
-So the factor `h^(-n/2)` of `exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_right` cannot be
-improved: in dimension four the evaluation cost `λ²`, `λ = h⁻¹`, is attained up to a constant. -/
+So the factor $`h^{-n/2}` of {name}`exists_norm_le_mul_rpow_mul_sqrt_rescaledFieldNormSq_right`
+cannot be improved: in dimension four the evaluation cost $`\lambda^2`, $`\lambda = h^{-1}`, is
+attained up to a constant. -/
 theorem exists_norm_eq_one_and_sqrt_rescaledFieldNormSq_le_mul_rpow [Nontrivial S] (s : ℕ) :
     ∃ K, ∀ h : ℝ, 0 < h → ∀ x : V, ∃ ζ : V → S, ContDiff ℝ ∞ ζ ∧ HasCompactSupport ζ ∧
       ‖ζ x‖ = 1 ∧ √(rescaledFieldNormSq s h (0 : V → B) ζ) ≤ K * h ^ ((finrank ℝ V : ℝ) / 2) := by
@@ -793,9 +831,9 @@ theorem exists_norm_eq_one_and_sqrt_rescaledFieldNormSq_le_mul_rpow [Nontrivial 
 
 /-! ### The triangle inequality -/
 
-/-- **The triangle inequality for the target norm.** For `y` and `y'` of class `C^(s-1)` with
-square-integrable derivatives through order `s - 1`, and `h ≥ 0`,
-`‖y + y'‖_(F_(r,s-1)) ≤ ‖y‖_(F_(r,s-1)) + ‖y'‖_(F_(r,s-1))`. -/
+/-- *The triangle inequality for the target norm.* For {lean}`y` and {lean}`y'` of class $`C^{s-1}`
+with square-integrable derivatives through order $`s - 1`, and $`h \ge 0`,
+$`\|y + y'\|_{F_{r,s-1}} \le \|y\|_{F_{r,s-1}} + \|y'\|_{F_{r,s-1}}`. -/
 theorem sqrt_rescaledTargetNormSq_add_le {s : ℕ} {y y' : V → T}
     (hy : ContDiff ℝ (s - 1 : ℕ) y) (hy' : ContDiff ℝ (s - 1 : ℕ) y')
     (hym : ∀ j < s, MemLp (iteratedFDeriv ℝ j y) 2) {h : ℝ} (hh : 0 ≤ h) :
@@ -816,9 +854,11 @@ theorem sqrt_rescaledTargetNormSq_add_le {s : ℕ} {y y' : V → T}
     ← mul_add]
   exact mul_le_mul_of_nonneg_left (lpNorm_add_le (hym j hjs) one_le_two) (pow_nonneg hh j)
 
-/-- **The triangle inequality for the rescaled norm.** For connection and spinor increments of
-class `Cˢ`, with `b` and `ζ` having square-integrable derivatives through order `s`, and `h ≥ 0`,
-`‖(b + b', ζ + ζ')‖_(E_(r,s)) ≤ ‖(b, ζ)‖_(E_(r,s)) + ‖(b', ζ')‖_(E_(r,s))`. -/
+/-- *The triangle inequality for the rescaled norm.* For connection and spinor increments of class
+$`C^s`, with {lean}`b` and {lean}`ζ` having square-integrable derivatives through order {lean}`s`,
+and $`h \ge 0`,
+$`\|(b + b', \zeta + \zeta')\|_{E_{r,s}} \le \|(b, \zeta)\|_{E_{r,s}} + \|(b', \zeta')\|_{E_{r,s}}`.
+-/
 theorem sqrt_rescaledFieldNormSq_add_le {s : ℕ} {b b' : V → B} {ζ ζ' : V → S}
     (hb : ContDiff ℝ s b) (hb' : ContDiff ℝ s b') (hζ : ContDiff ℝ s ζ) (hζ' : ContDiff ℝ s ζ')
     (hbm : ∀ j ≤ s, MemLp (iteratedFDeriv ℝ j b) 2)
@@ -853,17 +893,18 @@ section LinearChange
 
 variable {h : ℝ}
 
-/-- A rescaled connection increment read through a map `N`, `y ↦ c • b (N y)`, is `c • (b ∘ N)`. -/
+/-- A rescaled connection increment read through a map {lean}`N`, {lean}`fun y ↦ c • b (N y)`, is
+$`c \cdot (b \circ N)`. -/
 private theorem fun_smul_apply_eq_smul_comp {α M : Type*} [SMul ℝ M] (c : ℝ) (b : α → M)
     (N : α → α) :
     (fun y ↦ c • b (N y)) = c • (b ∘ N) := by
   ext; simp
 
-/-- **The target norm under a linear change of variables, from above.** Let `N` be a linear
-automorphism of `V` with `h ‖N‖ ≤ 1`, such as a dilation by `h⁻¹`, in all or only some
-directions. Then `‖F ∘ N‖_(F_(r,s-1))² ≤ |det N|⁻¹ ∑_{j < s} ‖Dʲ F‖₂²`: each derivative of
-`F ∘ N` gains at most the factor `‖N‖ ≤ h⁻¹`, which its weight `h` absorbs, and the change of
-variables gains the volume factor `|det N|⁻¹`. -/
+/-- *The target norm under a linear change of variables, from above.* Let {lean}`N` be a linear
+automorphism of {lean}`V` with $`h \|N\| \le 1`, such as a dilation by $`h^{-1}`, in all or only
+some directions. Then $`\|F \circ N\|_{F_{r,s-1}}^2 \le |\det N|^{-1} \sum_{j < s} \|D^j F\|_2^2`:
+each derivative of $`F \circ N` gains at most the factor $`\|N\| \le h^{-1}`, which its weight
+{lean}`h` absorbs, and the change of variables gains the volume factor $`|\det N|^{-1}`. -/
 theorem rescaledTargetNormSq_comp_continuousLinearEquiv_le (s : ℕ) (N : V ≃L[ℝ] V) (hh : 0 ≤ h)
     (hN : h * ‖(N : V →L[ℝ] V)‖ ≤ 1) (F : V → T) :
     rescaledTargetNormSq s h (F ∘ N) ≤
@@ -889,9 +930,9 @@ theorem rescaledTargetNormSq_comp_continuousLinearEquiv_le (s : ℕ) (N : V ≃L
       rw [Measure.lpNorm_comp_continuousLinearEquiv_two_sq]
       ring
 
-/-- **The target norm under a linear change of variables, from below.** For a linear
-automorphism `N` of `V` with `‖N⁻¹‖ ≤ 1`, and every scale `h`,
-`|det N|⁻¹ ‖F‖_(F_(r,s-1))² ≤ ‖F ∘ N‖_(F_(r,s-1))²`. -/
+/-- *The target norm under a linear change of variables, from below.* For a linear
+automorphism {lean}`N` of {lean}`V` with $`\|N^{-1}\| \le 1`, and every scale {lean}`h`,
+$`|\det N|^{-1} \|F\|_{F_{r,s-1}}^2 \le \|F \circ N\|_{F_{r,s-1}}^2`. -/
 theorem mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_continuousLinearEquiv (s : ℕ)
     (N : V ≃L[ℝ] V) (hN : ‖(N.symm : V →L[ℝ] V)‖ ≤ 1) (h : ℝ) (F : V → T) :
     |(LinearMap.det (N : V →ₗ[ℝ] V))⁻¹| * rescaledTargetNormSq s h F ≤
@@ -904,11 +945,13 @@ theorem mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_continuousLinearEq
   exact (N.lpNorm_iteratedFDeriv_le_pow_mul_lpNorm_iteratedFDeriv_comp_right F j).trans
     (mul_le_of_le_one_left lpNorm_nonneg (pow_le_one₀ (norm_nonneg _) hN))
 
-/-- **The rescaled norm under a linear change of variables, from above.** For a linear
-automorphism `N` of `V` with `h ‖N‖ ≤ 1`, the increments `(h⁻¹ b ∘ N, ζ ∘ N)` satisfy
-`‖(h⁻¹ b ∘ N, ζ ∘ N)‖_(E_(r,s))² ≤ |det N|⁻¹ ∑_{j ≤ s} (‖Dʲ b‖₂² + ‖Dʲ ζ‖₂² / 4)`. The factor
-`h⁻¹` on the connection normalizes a connection increment whose coefficients are measured at the
-unit scale, as `b_w = h b (h ·)` does in `rescaledFieldNormSq_eq_rpow_mul`. -/
+/-- *The rescaled norm under a linear change of variables, from above.* For a linear automorphism
+{lean}`N` of {lean}`V` with $`h \|N\| \le 1`, the increments $`(h^{-1} b \circ N, \zeta \circ N)`
+satisfy
+$`\|(h^{-1} b \circ N, \zeta \circ N)\|_{E_{r,s}}^2 \le |\det N|^{-1} \sum_{j \le s} (\|D^j b\|_2^2 + \|D^j \zeta\|_2^2 / 4)`.
+The factor $`h^{-1}` on the connection normalizes a connection increment whose coefficients are
+measured at the unit scale, as $`b_w = h b (h \cdot)` does in
+{name}`rescaledFieldNormSq_eq_rpow_mul`. -/
 theorem rescaledFieldNormSq_comp_continuousLinearEquiv_le (s : ℕ) (N : V ≃L[ℝ] V) (hh : 0 ≤ h)
     (hN : h * ‖(N : V →L[ℝ] V)‖ ≤ 1) (b : V → B) (ζ : V → S) :
     rescaledFieldNormSq s h (fun y ↦ h⁻¹ • b (N y)) (ζ ∘ N) ≤
@@ -934,9 +977,10 @@ theorem rescaledFieldNormSq_comp_continuousLinearEquiv_le (s : ℕ) (N : V ≃L[
       gcongr
     _ = _ := by ring
 
-/-- **The rescaled norm under a linear change of variables, from below.** For a linear
-automorphism `N` of `V` with `‖N⁻¹‖ ≤ 1` and `0 ≤ h ≤ 1`,
-`|det N|⁻¹ ‖(b, ζ)‖_(E_(r,s))² ≤ ‖(h⁻¹ b ∘ N, ζ ∘ N)‖_(E_(r,s))²`. -/
+/-- *The rescaled norm under a linear change of variables, from below.* For a linear automorphism
+{lean}`N` of {lean}`V` with $`\|N^{-1}\| \le 1` and $`0 \le h \le 1`,
+$`|\det N|^{-1} \|(b, \zeta)\|_{E_{r,s}}^2 \le \|(h^{-1} b \circ N, \zeta \circ N)\|_{E_{r,s}}^2`.
+-/
 theorem mul_rescaledFieldNormSq_le_rescaledFieldNormSq_comp_continuousLinearEquiv (s : ℕ)
     (N : V ≃L[ℝ] V) (hN : ‖(N.symm : V →L[ℝ] V)‖ ≤ 1) (hh : 0 ≤ h) (hh₁ : h ≤ 1) (b : V → B)
     (ζ : V → S) :
@@ -970,11 +1014,12 @@ theorem mul_rescaledFieldNormSq_le_rescaledFieldNormSq_comp_continuousLinearEqui
 
 variable (K : Submodule ℝ V)
 
-/-- **The target norm of a field in the rescaled normal coordinate.** For a subspace `K` of normal
-directions and `0 < h ≤ 1`, a field `F` read in the normal coordinate rescaled by `h`,
-`F ∘ normalDilation K h⁻¹`, varies on the scale `h` along `K` and on the unit scale along `Kᗮ`.
-Its target norm at the scale `h` is at most the volume factor `h ^ dim K` times the unit-scale
-norm `∑_{j < s} ‖Dʲ F‖₂²` of `F`. -/
+/-- *The target norm of a field in the rescaled normal coordinate.* For a subspace {lean}`K` of
+normal directions and $`0 < h \le 1`, a field {lean}`F` read in the normal coordinate rescaled by
+{lean}`h`, $`F \circ \operatorname{normalDilation}(K, h^{-1})`, varies on the scale {lean}`h` along
+{lean}`K` and on the unit scale along {lean}`Kᗮ`. Its target norm at the scale {lean}`h` is at most
+the volume factor $`h^{\dim K}` times the unit-scale norm $`\sum_{j < s} \|D^j F\|_2^2` of
+{lean}`F`. -/
 theorem rescaledTargetNormSq_comp_normalDilation_inv_le (s : ℕ) (hh : 0 < h) (hh₁ : h ≤ 1)
     (F : V → T) :
     rescaledTargetNormSq s h (F ∘ K.normalDilation h⁻¹) ≤
@@ -984,9 +1029,10 @@ theorem rescaledTargetNormSq_comp_normalDilation_inv_le (s : ℕ) (hh : 0 < h) (
     (K.mul_norm_normalDilationEquiv_inv_le_one hh hh₁) F
   rwa [K.abs_inv_det_normalDilationEquiv_inv hh, Submodule.coeFn_normalDilationEquiv] at this
 
-/-- **The target norm of a field in the rescaled normal coordinate, from below.** For a subspace
-`K` of normal directions and `0 < h ≤ 1`,
-`h ^ dim K ‖F‖_(F_(r,s-1))² ≤ ‖F ∘ normalDilation K h⁻¹‖_(F_(r,s-1))²`. -/
+/-- *The target norm of a field in the rescaled normal coordinate, from below.* For a subspace
+{lean}`K` of normal directions and $`0 < h \le 1`,
+$`h^{\dim K} \|F\|_{F_{r,s-1}}^2 \le \|F \circ \operatorname{normalDilation}(K, h^{-1})\|_{F_{r,s-1}}^2`.
+-/
 theorem pow_mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_normalDilation_inv (s : ℕ)
     (hh : 0 < h) (hh₁ : h ≤ 1) (F : V → T) :
     h ^ finrank ℝ K * rescaledTargetNormSq s h F ≤
@@ -996,10 +1042,11 @@ theorem pow_mul_rescaledTargetNormSq_le_rescaledTargetNormSq_comp_normalDilation
     (K.norm_normalDilationEquiv_inv_symm_le_one hh hh₁) h F
   rwa [K.abs_inv_det_normalDilationEquiv_inv hh, Submodule.coeFn_normalDilationEquiv] at this
 
-/-- **The rescaled norm of increments in the rescaled normal coordinate.** For a subspace `K` of
-normal directions and `0 < h ≤ 1`, the increments `(h⁻¹ b ∘ N, ζ ∘ N)`,
-`N = normalDilation K h⁻¹`, satisfy
-`‖(h⁻¹ b ∘ N, ζ ∘ N)‖_(E_(r,s))² ≤ h ^ dim K ∑_{j ≤ s} (‖Dʲ b‖₂² + ‖Dʲ ζ‖₂² / 4)`. -/
+/-- *The rescaled norm of increments in the rescaled normal coordinate.* For a subspace {lean}`K` of
+normal directions and $`0 < h \le 1`, the increments $`(h^{-1} b \circ N, \zeta \circ N)`,
+$`N = \operatorname{normalDilation}(K, h^{-1})`, satisfy
+$`\|(h^{-1} b \circ N, \zeta \circ N)\|_{E_{r,s}}^2 \le h^{\dim K} \sum_{j \le s} (\|D^j b\|_2^2 + \|D^j \zeta\|_2^2 / 4)`.
+-/
 theorem rescaledFieldNormSq_comp_normalDilation_inv_le (s : ℕ) (hh : 0 < h) (hh₁ : h ≤ 1)
     (b : V → B) (ζ : V → S) :
     rescaledFieldNormSq s h (fun y ↦ h⁻¹ • b (K.normalDilation h⁻¹ y))
@@ -1011,9 +1058,10 @@ theorem rescaledFieldNormSq_comp_normalDilation_inv_le (s : ℕ) (hh : 0 < h) (h
     b ζ
   rwa [K.abs_inv_det_normalDilationEquiv_inv hh, Submodule.coeFn_normalDilationEquiv] at this
 
-/-- **The rescaled norm of increments in the rescaled normal coordinate, from below.** For a
-subspace `K` of normal directions and `0 < h ≤ 1`, with `N = normalDilation K h⁻¹`,
-`h ^ dim K ‖(b, ζ)‖_(E_(r,s))² ≤ ‖(h⁻¹ b ∘ N, ζ ∘ N)‖_(E_(r,s))²`. -/
+/-- *The rescaled norm of increments in the rescaled normal coordinate, from below.* For a subspace
+{lean}`K` of normal directions and $`0 < h \le 1`, with
+$`N = \operatorname{normalDilation}(K, h^{-1})`,
+$`h^{\dim K} \|(b, \zeta)\|_{E_{r,s}}^2 \le \|(h^{-1} b \circ N, \zeta \circ N)\|_{E_{r,s}}^2`. -/
 theorem pow_mul_rescaledFieldNormSq_le_rescaledFieldNormSq_comp_normalDilation_inv (s : ℕ)
     (hh : 0 < h) (hh₁ : h ≤ 1) (b : V → B) (ζ : V → S) :
     h ^ finrank ℝ K * rescaledFieldNormSq s h b ζ ≤

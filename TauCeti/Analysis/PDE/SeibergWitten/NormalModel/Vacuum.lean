@@ -11,69 +11,70 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frozen normal model at the vacuum is invertible at every frequency
 
 Near a pseudoholomorphic curve, Taubes's rescaled large-parameter Seiberg–Witten solutions are
-modelled on `ℂ_base × ℂ_normal` by a plane vortex `x` in the normal factor; away from the curve
-the model field is the vacuum `x₀ = (0, 0, 1/2, 0)` (`TauCeti.Vortex.vacuumField`). At a base
-frequency `ξ ∈ ℂ` the frozen normal model is the bounded operator
-(`TauCeti.SeibergWitten.sobolevFrequencyNormalModel`)
+modelled on $`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` by a plane vortex $`x`
+in the normal factor; away from the curve the model field is the vacuum $`x_0 = (0, 0, 1/2, 0)`
+({name}`TauCeti.Vortex.vacuumField`). At a base frequency $`\xi \in \mathbb{C}` the frozen normal
+model is the bounded operator ({name}`TauCeti.SeibergWitten.sobolevFrequencyNormalModel`)
 
-`T_ξ (u, v) = (L_x u - b_N(ξ) v, L_x* v + b_P(ξ) u) : H¹(ℂ)⁴ × H¹(ℂ)⁴ → L² ⊕₂ L²`.
+$`T_{\xi} (u, v) = (L_x u - b_N(\xi) v, L_x^* v + b_P(\xi) u) : H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4 \to L^2 \oplus_2 L^2`.
 
-At a vortex of degree `m ≥ 1` it is invertible only for `ξ ≠ 0`: at `ξ = 0` it is the block sum of
-`L_x` and `L_x*`, with a kernel and a cokernel of dimension `2m`, and the `L²` bound of its inverse
-at `ξ ≠ 0` is `1 / |ξ|`
-(`TauCeti.SeibergWitten.mul_norm_sq_add_norm_sq_sobolevFrequencyNormalModelEquiv_symm_le`). At the
-vacuum the mass `1 / 4` of `L₀` and `L₀*` removes this degeneration. The energy identity
-`‖T_ξ (u, v)‖² = ‖L₀ u‖² + ‖L₀* v‖² + |ξ|² (‖u‖² + ‖v‖²)`
-(`TauCeti.SeibergWitten.norm_sobolevFrequencyNormalModel_sq`) and the vacuum lower bounds
-`‖u‖² ≤ 4 ‖L₀ u‖²`, `‖v‖² ≤ 4 ‖L₀* v‖²` on `H¹`
-(`TauCeti.Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedOperator_sq`,
-`TauCeti.Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedAdjoint_sq`) give
+At a vortex of degree $`m \ge 1` it is invertible only for $`\xi \ne 0`: at $`\xi = 0` it is the
+block sum of $`L_x` and $`L_x^*`, with a kernel and a cokernel of dimension $`2m`, and the $`L^2`
+bound of its inverse at $`\xi \ne 0` is $`1 / |\xi|`
+({name}`TauCeti.SeibergWitten.mul_norm_sq_add_norm_sq_sobolevFrequencyNormalModelEquiv_symm_le`). At
+the vacuum the mass $`1 / 4` of $`L_0` and $`L_0^*` removes this degeneration. The energy identity
+$`\|T_{\xi} (u, v)\|^2 = \|L_0 u\|^2 + \|L_0^* v\|^2 + |\xi|^2 (\|u\|^2 + \|v\|^2)`
+({name}`TauCeti.SeibergWitten.norm_sobolevFrequencyNormalModel_sq`) and the vacuum lower bounds
+$`\|u\|^2 \le 4 \|L_0 u\|^2`, $`\|v\|^2 \le 4 \|L_0^* v\|^2` on $`H^1`
+({name}`TauCeti.Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedOperator_sq`,
+{name}`TauCeti.Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedAdjoint_sq`) give
 
-`(1 / 4 + |ξ|²) (‖u‖²_{L²} + ‖v‖²_{L²}) ≤ ‖T_ξ (u, v)‖²`
+$`(1 / 4 + |\xi|^2) (\|u\|^2_{L^2} + \|v\|^2_{L^2}) \le \|T_{\xi} (u, v)\|^2`
 
-for every frequency, zero included
-(`TauCeti.SeibergWitten.`
-`mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq_of_ae_eq_vacuumField`).
-This is the symbol bound `‖L₀ x‖² ≥ (|ξ|² + 1 / 4) ‖x‖²` of the flat vacuum operator on
-`ℂ_base × ℂ_normal` in the base frequency.
+for every frequency, zero included (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq_of_ae_eq_vacuumField)}`mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq_of_ae_eq_vacuumField`).
+This is the symbol bound $`\|L_0 x\|^2 \ge (|\xi|^2 + 1 / 4) \|x\|^2` of the flat vacuum operator on
+$`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` in the base frequency.
 
-Since `L₀` and `L₀*` are isomorphisms `H¹ → L²`
-(`TauCeti.Vortex.isInvertible_sobolevGaugeFixedOperator_of_ae_eq_vacuumField`,
-`TauCeti.Vortex.isInvertible_sobolevGaugeFixedAdjoint_of_ae_eq_vacuumField`), and the energy
-identity bounds `‖L₀ u‖` and `‖L₀* v‖` by `‖T_ξ (u, v)‖`, there is `C` with
-`‖(u, v)‖_{H¹} ≤ C ‖T_ξ (u, v)‖` for every frequency
-(`TauCeti.SeibergWitten.`
-`exists_forall_norm_le_mul_norm_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`). So every `T_ξ`
-is injective, and together with its index `0`
-(`TauCeti.SeibergWitten.index_sobolevFrequencyNormalModel`) it is invertible
-(`TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`), with
-inverses bounded uniformly in the frequency, also in the `H¹` norm: `‖T_ξ⁻¹‖ ≤ C` for every `ξ ∈ ℂ`
-(`TauCeti.SeibergWitten.`
-`exists_forall_norm_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_vacuumField`).
-The inverse is a smooth function of the frequency on all of `ℂ`
-(`TauCeti.SeibergWitten.contDiff_inverse_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`).
+Since $`L_0` and $`L_0^*` are isomorphisms $`H^1 \to L^2`
+({name}`TauCeti.Vortex.isInvertible_sobolevGaugeFixedOperator_of_ae_eq_vacuumField`,
+{name}`TauCeti.Vortex.isInvertible_sobolevGaugeFixedAdjoint_of_ae_eq_vacuumField`), and the energy
+identity bounds $`\|L_0 u\|` and $`\|L_0^* v\|` by $`\|T_{\xi} (u, v)\|`, there is $`C` with
+$`\|(u, v)\|_{H^1} \le C \|T_{\xi} (u, v)\|` for every frequency (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_forall_norm_le_mul_norm_sobolevFrequencyNormalModel_of_ae_eq_vacuumField)}`exists_forall_norm_le_mul_norm_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`).
+So every $`T_{\xi}` is injective, and together with its index $`0`
+({name}`TauCeti.SeibergWitten.index_sobolevFrequencyNormalModel`) it is invertible
+({forward}`TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`),
+with inverses bounded uniformly in the frequency, also in the $`H^1` norm: $`\|T_{\xi}^{-1}\| \le C`
+for every $`\xi \in \mathbb{C}` (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_forall_norm_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_vacuumField)}`exists_forall_norm_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_vacuumField`).
+The inverse is a smooth function of the frequency on all of $`\mathbb{C}`
+({forward}`TauCeti.SeibergWitten.contDiff_inverse_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.`
-  `mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq_of_ae_eq_vacuumField`: the lower
-  bound `(1 / 4 + |ξ|²) ‖(u, v)‖²_{L²} ≤ ‖T_ξ (u, v)‖²` at the vacuum.
-* `TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`: at the
-  vacuum, the frozen normal model is invertible at every frequency.
-* `TauCeti.SeibergWitten.`
-  `exists_forall_norm_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_vacuumField`: its inverses
-  are bounded uniformly in the frequency.
-* `TauCeti.SeibergWitten.contDiff_inverse_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`: the
-  inverse is smooth in the frequency.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq_of_ae_eq_vacuumField)}`mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq_of_ae_eq_vacuumField`:
+  the lower bound $`(1 / 4 + |\xi|^2) \|(u, v)\|^2_{L^2} \le \|T_{\xi} (u, v)\|^2` at the vacuum.
+* {forward}`TauCeti.SeibergWitten.isInvertible_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`: at
+  the vacuum, the frozen normal model is invertible at every frequency.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_forall_norm_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_vacuumField)}`exists_forall_norm_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_vacuumField`:
+  its inverses are bounded uniformly in the frequency.
+* {forward}`TauCeti.SeibergWitten.contDiff_inverse_sobolevFrequencyNormalModel_of_ae_eq_vacuumField`:
+  the inverse is smooth in the frequency.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -90,10 +91,11 @@ local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens 
 
 variable {a : Lp (EuclideanSpace ℝ (Fin 4)) ∞ μ⊤}
 
-/-- **The vacuum lower bound of the frozen normal model.** At an `L∞` class `a` of the vacuum, for
-every frequency `ξ` and every pair `(u, v) ∈ H¹(ℂ)⁴ × H¹(ℂ)⁴`,
+/-- *The vacuum lower bound of the frozen normal model.* At an $`L^\infty` class {lean}`a` of the
+vacuum, for every frequency {lean}`ξ` and every pair
+$`(u, v) \in H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4`,
 
-`(1 / 4 + |ξ|²) (‖u‖²_{L²} + ‖v‖²_{L²}) ≤ ‖T_ξ (u, v)‖²`. -/
+$`(1 / 4 + |\xi|^2) (\|u\|^2_{L^2} + \|v\|^2_{L^2}) \le \|T_{\xi} (u, v)\|^2`. -/
 theorem mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq_of_ae_eq_vacuumField
     (ha : a =ᵐ[μ⊤] Vortex.vacuumField) (ξ : ℂ)
     (y : (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2) × (Fin 4 → W1p (volume : Measure ℂ) ⊤ 2)) :
@@ -104,9 +106,9 @@ theorem mul_norm_sq_add_norm_sq_le_norm_sobolevFrequencyNormalModel_sq_of_ae_eq_
   nlinarith [Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedOperator_sq ha y.1,
     Vortex.norm_sobolevFieldValues_sq_le_four_mul_norm_sobolevGaugeFixedAdjoint_sq ha y.2]
 
-/-- **The uniform coercive estimate of the frozen normal model at the vacuum.** At an `L∞` class
-of the vacuum there is `C` with `‖(u, v)‖_{H¹} ≤ C ‖T_ξ (u, v)‖` for every frequency `ξ` and every
-pair in `H¹(ℂ)⁴ × H¹(ℂ)⁴`. -/
+/-- *The uniform coercive estimate of the frozen normal model at the vacuum.* At an $`L^\infty`
+class of the vacuum there is $`C` with $`\|(u, v)\|_{H^1} \le C \|T_{\xi} (u, v)\|` for every
+frequency $`\xi` and every pair in $`H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4`. -/
 theorem exists_forall_norm_le_mul_norm_sobolevFrequencyNormalModel_of_ae_eq_vacuumField
     (ha : a =ᵐ[μ⊤] Vortex.vacuumField) :
     ∃ C ≥ 0, ∀ ξ y, ‖y‖ ≤ C * ‖sobolevFrequencyNormalModel a ξ y‖ := by
@@ -136,7 +138,8 @@ theorem exists_forall_norm_le_mul_norm_sobolevFrequencyNormalModel_of_ae_eq_vacu
   exact max_le ((h₁ y.1).trans (mul_le_mul (le_max_left _ _) hL (norm_nonneg _) hC))
     ((h₂ y.2).trans (mul_le_mul (le_max_right _ _) hA (norm_nonneg _) hC))
 
-/-- At an `L∞` class of the vacuum, the frozen normal model is injective at every frequency. -/
+/-- At an $`L^\infty` class of the vacuum, the frozen normal model is injective at every frequency.
+-/
 theorem injective_sobolevFrequencyNormalModel_of_ae_eq_vacuumField
     (ha : a =ᵐ[μ⊤] Vortex.vacuumField) (ξ : ℂ) :
     Function.Injective (sobolevFrequencyNormalModel a ξ) := by
@@ -144,8 +147,8 @@ theorem injective_sobolevFrequencyNormalModel_of_ae_eq_vacuumField
     exists_forall_norm_le_mul_norm_sobolevFrequencyNormalModel_of_ae_eq_vacuumField ha
   exact ContinuousLinearMap.injective_of_forall_norm_le (h ξ)
 
-/-- **At the vacuum, the frozen normal model is invertible at every frequency**, zero included: it
-is injective by the uniform coercive estimate and has index `0`. -/
+/-- *At the vacuum, the frozen normal model is invertible at every frequency*, zero included: it
+is injective by the uniform coercive estimate and has index $`0`. -/
 theorem isInvertible_sobolevFrequencyNormalModel_of_ae_eq_vacuumField
     (ha : a =ᵐ[μ⊤] Vortex.vacuumField) (ξ : ℂ) :
     (sobolevFrequencyNormalModel a ξ).IsInvertible := by
@@ -159,8 +162,8 @@ theorem isInvertible_sobolevFrequencyNormalModel_of_ae_eq_vacuumField
       (index_sobolevFrequencyNormalModel ξ Vortex.contDiff_vacuumField Vortex.equation_vacuumField
         Vortex.tendsto_normSq_vacuumField Vortex.tendsto_covariantDerivative_vacuumField ha))
 
-/-- **The `L²` bound of the inverse at the vacuum**: for `(u, v) = T_ξ⁻¹ f`,
-`(1 / 4 + |ξ|²) (‖u‖²_{L²} + ‖v‖²_{L²}) ≤ ‖f‖²`, at every frequency `ξ`. -/
+/-- *The $`L^2` bound of the inverse at the vacuum*: for $`(u, v) = T_{\xi}^{-1} f`,
+$`(1 / 4 + |\xi|^2) (\|u\|^2_{L^2} + \|v\|^2_{L^2}) \le \|f\|^2`, at every frequency {lean}`ξ`. -/
 theorem mul_norm_sq_add_norm_sq_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_vacuumField
     (ha : a =ᵐ[μ⊤] Vortex.vacuumField) (ξ : ℂ)
     (f : WithLp 2 (Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤ × Lp (EuclideanSpace ℝ (Fin 4)) 2 μ⊤)) :
@@ -173,9 +176,10 @@ theorem mul_norm_sq_add_norm_sq_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_
   rwa [(isInvertible_sobolevFrequencyNormalModel_of_ae_eq_vacuumField ha ξ).self_apply_inverse f]
     at h
 
-/-- **The inverses of the frozen normal model at the vacuum are bounded uniformly in the
-frequency**: at an `L∞` class of the vacuum there is `C` with `‖T_ξ⁻¹‖ ≤ C` for every `ξ ∈ ℂ`, in
-the operator norm from `L² ⊕₂ L²` to `H¹(ℂ)⁴ × H¹(ℂ)⁴`. -/
+/-- *The inverses of the frozen normal model at the vacuum are bounded uniformly in the frequency*:
+at an $`L^\infty` class of the vacuum there is $`C` with $`\|T_{\xi}^{-1}\| \le C` for every
+$`\xi \in \mathbb{C}`, in the operator norm from $`L^2 \oplus_2 L^2` to
+$`H^1(\mathbb{C})^4 \times H^1(\mathbb{C})^4`. -/
 theorem exists_forall_norm_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_vacuumField
     (ha : a =ᵐ[μ⊤] Vortex.vacuumField) :
     ∃ C ≥ 0, ∀ ξ, ‖(sobolevFrequencyNormalModel a ξ).inverse‖ ≤ C := by
@@ -186,8 +190,8 @@ theorem exists_forall_norm_inverse_sobolevFrequencyNormalModel_le_of_ae_eq_vacuu
   rwa [(isInvertible_sobolevFrequencyNormalModel_of_ae_eq_vacuumField ha ξ).self_apply_inverse f]
     at hf
 
-/-- **The inverse of the frozen normal model at the vacuum is smooth in the frequency** on all of
-`ℂ`, in operator norm. -/
+/-- *The inverse of the frozen normal model at the vacuum is smooth in the frequency* on all of
+$`\mathbb{C}`, in operator norm. -/
 theorem contDiff_inverse_sobolevFrequencyNormalModel_of_ae_eq_vacuumField
     (ha : a =ᵐ[μ⊤] Vortex.vacuumField) {n : WithTop ℕ∞} :
     ContDiff ℝ n fun ξ ↦ (sobolevFrequencyNormalModel a ξ).inverse :=

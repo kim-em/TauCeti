@@ -8,14 +8,16 @@ module
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Quasilinear
 public import Mathlib.Algebra.Order.Star.Real
 
+set_option doc.verso true
+
 /-!
 # Scalar transport as a symmetric hyperbolic system
 
-The transport equation `∂ₜu + a ∂ₓu = 0` is the quasilinear symmetric hyperbolic system with one
-state and one space dimension, time coefficient `1`, spatial coefficient `a` and no source. The
-travelling field `u(t, x) = x - a t` is a classical solution. Every positive-speed round cone
-centered at the transport speed dominates, while for `a = 3` the cone of speed one centered at
-zero does not.
+The transport equation $`\partial_t u + a\, \partial_x u = 0` is the quasilinear symmetric
+hyperbolic system with one state and one space dimension, time coefficient $`1`, spatial coefficient
+$`a` and no source. The travelling field $`u(t, x) = x - a t` is a classical solution. Every
+positive-speed round cone centered at the transport speed dominates, while for $`a = 3` the cone of
+speed one centered at zero does not.
 -/
 
 public section
@@ -27,8 +29,8 @@ namespace TauCeti
 
 namespace QuasilinearSystem
 
-/-- The scalar transport equation `∂ₜu + a ∂ₓu = 0` as a quasilinear symmetric hyperbolic
-system on all states. -/
+/-- The scalar transport equation $`\partial_t u + a\, \partial_x u = 0` as a quasilinear symmetric
+hyperbolic system on all states. -/
 @[expose, simps]
 noncomputable def scalarTransport (a : ℝ) : QuasilinearSystem 1 1 where
   domain := univ
@@ -45,7 +47,7 @@ noncomputable def scalarTransport (a : ℝ) : QuasilinearSystem 1 1 where
   spaceCoefficient_of_notMem _ _ hu := absurd (mem_univ _) hu
   source_of_notMem _ hu := absurd (mem_univ _) hu
 
-/-- The symbol of scalar transport is the covector evaluated at `(1, a)`. -/
+/-- The symbol of scalar transport is the covector evaluated at $`(1, a)`. -/
 theorem scalarTransport_symbol (a : ℝ) (U : EuclideanSpace ℝ (Fin 1))
     (ζ : (ℝ × EuclideanSpace ℝ (Fin 1)) →L[ℝ] ℝ) :
     (scalarTransport a).symbol U ζ = ζ (1, EuclideanSpace.single 0 a) • 1 := by
@@ -55,7 +57,7 @@ theorem scalarTransport_symbol (a : ℝ) (U : EuclideanSpace ℝ (Fin 1))
   rw [h, map_add, map_smul, symbol_apply]
   simp [smul_smul, add_smul, mul_comm]
 
-/-- The travelling field `u(t, x) = x - a t` solves scalar transport classically everywhere. -/
+/-- The travelling field $`u(t, x) = x - a t` solves scalar transport classically everywhere. -/
 theorem scalarTransport_isClassicalSolution (a : ℝ) :
     (scalarTransport a).IsClassicalSolution univ
       (fun z ↦ z.2 - z.1 • EuclideanSpace.single 0 a) := by
@@ -80,8 +82,8 @@ theorem scalarTransport_dominates (a : ℝ) (U : EuclideanSpace ℝ (Fin 1)) {c 
   exact PosSemidef.one.smul
     (le_trans (mul_nonneg hc.le (norm_nonneg _)) hζ)
 
-/-- For transport speed `3` the round cone of speed one centered at zero does not dominate: the
-covector `(1, -1)` lies in its dual cone but has a negative symbol. -/
+/-- For transport speed $`3` the round cone of speed one centered at zero does not dominate: the
+covector $`(1, -1)` lies in its dual cone but has a negative symbol. -/
 theorem not_scalarTransport_three_dominates (U : EuclideanSpace ℝ (Fin 1)) :
     ¬(scalarTransport 3).Dominates U 1 0 := by
   rw [dominates_iff]

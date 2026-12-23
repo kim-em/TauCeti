@@ -17,63 +17,69 @@ import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Haar.EuclideanSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mixed spectrum of `-Δ` on a rectangle with one Dirichlet side
+# The mixed spectrum of $`-\Delta` on a rectangle with one Dirichlet side
 
-On the rectangle `R = (a 0, b 0) × (a 1, b 1)` of the Euclidean plane (`TauCeti.PDE.boxDomain` on
-`Fin 2`), take the Dirichlet condition on the left side `Γ = {a 0} × (a 1, b 1)` and the Neumann
-condition on the other three sides. The weak eigenvalue problem is posed on the space
-`H¹_Γ(R)` of Sobolev functions vanishing on `Γ` (`TauCeti.w1pVanishingOnSubmodule`):
-`∫ ∇u · ∇v = κ ∫ u v` for every `v ∈ H¹_Γ(R)`. The test functions are free on the other sides,
-which is how they impose the Neumann condition. Separation of variables solves the problem
-completely. With `L₀ = b 0 - a 0` and `L₁ = b 1 - a 1`, the eigenfunctions are the products
+On the rectangle $`R = (a 0, b 0) \times (a 1, b 1)` of the Euclidean plane
+({name}`TauCeti.PDE.boxDomain` on {lean}`Fin 2`), take the Dirichlet condition on the left side
+$`\Gamma = \{a 0\} \times (a 1, b 1)` and the Neumann condition on the other three sides. The weak
+eigenvalue problem is posed on the space $`H^1_{\Gamma}(R)` of Sobolev functions vanishing on
+$`\Gamma` ({name}`TauCeti.w1pVanishingOnSubmodule`):
+$`\int \nabla u \cdot \nabla v = \kappa \int u v` for every $`v \in H^1_{\Gamma}(R)`. The test
+functions are free on the other sides, which is how they impose the Neumann condition. Separation of
+variables solves the problem completely. With $`L_0 = b 0 - a 0` and $`L_1 = b 1 - a 1`, the
+eigenfunctions are the products
 
-`sin ((2k + 1) π (x 0 - a 0) / (2 L₀)) cos (l π (x 1 - a 1) / L₁)`, `k, l ≥ 0`,
+$`\sin ((2k + 1) \pi (x 0 - a 0) / (2 L_0)) \cos (l \pi (x 1 - a 1) / L_1)`, $`k, l \ge 0`,
 
-of the quarter-wave sines of `(a 0, b 0)`, which vanish at `a 0` and have zero derivative at
-`b 0`, and the cosines of `(a 1, b 1)`. Their eigenvalues are
-`((2k + 1) π / (2 L₀))² + (l π / L₁)²`, and there are no others.
+of the quarter-wave sines of $`(a 0, b 0)`, which vanish at $`a 0` and have zero derivative at
+$`b 0`, and the cosines of $`(a 1, b 1)`. Their eigenvalues are
+$`((2k + 1) \pi / (2 L_0))^2 + (l \pi / L_1)^2`, and there are no others.
 
-* **The modes are eigenfunctions.** Each mode lies in `H¹_Γ(R)`. On a larger rectangle,
+* *The modes are eigenfunctions.* Each mode lies in $`H^1_{\Gamma}(R)`. On a larger rectangle,
   doubled across the right side and widened vertically, a version of the mode cut off in the
-  vertical direction vanishes on the frontier, so it lies in `H¹₀` there; its restriction to `R`
-  vanishes on `Γ`, which misses the larger rectangle. Against a generator `φ` of `H¹_Γ(R)`, the
-  divergence theorem for `φ ∇u` on the closed rectangle gives `∫ ∇u · ∇φ = κ ∫ u φ`. The boundary
-  term vanishes on every side: on the left side `φ` vanishes, and on the other three the normal
-  derivative of the mode does. The identity is closed in `v`, so it holds on all of `H¹_Γ(R)`.
-* **The modes are complete.** For an element of `L²(R)` orthogonal to every mode, the coefficient
+  vertical direction vanishes on the frontier, so it lies in $`H^1_0` there; its restriction to $`R`
+  vanishes on $`\Gamma`, which misses the larger rectangle. Against a generator $`\varphi` of
+  $`H^1_{\Gamma}(R)`, the divergence theorem for $`\varphi \nabla u` on the closed rectangle gives
+  $`\int \nabla u \cdot \nabla \varphi = \kappa \int u \varphi`. The boundary term vanishes on every
+  side: on the left side $`\varphi` vanishes, and on the other three the normal derivative of the
+  mode does. The identity is closed in $`v`, so it holds on all of $`H^1_{\Gamma}(R)`.
+* *The modes are complete.* For an element of $`L^2(R)` orthogonal to every mode, the coefficient
   of each quarter-wave sine in the first variable is orthogonal to every cosine in the second, so
   it vanishes; then almost every slice is orthogonal to every quarter-wave sine
-  (`TauCeti.ae_eq_zero_prod_of_forall_integral_mul_eq_zero`).
-* **No other eigenvalues.** The form `∫ ∇u · ∇v` is symmetric, so an eigenfunction for a `κ`
-  outside the list would be orthogonal to every mode, hence zero
-  (`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_of_complete`).
+  ({name}`TauCeti.ae_eq_zero_prod_of_forall_integral_mul_eq_zero`).
+* *No other eigenvalues.* The form $`\int \nabla u \cdot \nabla v` is symmetric, so an eigenfunction
+  for a $`\kappa` outside the list would be orthogonal to every mode, hence zero
+  ({name}`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_of_complete`).
 
-The least eigenvalue is `(π / (2 L₀))²`, and it is simple: its eigenfunctions are the multiples
-of `sin (π (x 0 - a 0) / (2 L₀))`. On the unit square it
-is `π² / 4`, and the next one is `5 π² / 4 = (π / 2)² + π²`, not `9 π² / 4 = (3 π / 2)²`.
+The least eigenvalue is $`(\pi / (2 L_0))^2`, and it is simple: its eigenfunctions are the multiples
+of $`\sin (\pi (x 0 - a 0) / (2 L_0))`. On the unit square it is $`\pi^2 / 4`, and the next one is
+$`5 \pi^2 / 4 = (\pi / 2)^2 + \pi^2`, not $`9 \pi^2 / 4 = (3 \pi / 2)^2`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_value_ae_eq_sin_mul_cos_and_inner_gradient_eq_boxDomain`: the separated
-  modes are weak mixed eigenfunctions.
-* `TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_sin_mul_cos_eq_zero_boxDomain`: the separated
-  modes are complete in `L²(R)`.
-* `TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_boxDomain_left`: the weak mixed
-  eigenvalues are exactly the numbers `((2k + 1) π / (2 L₀))² + (l π / L₁)²`.
-* `TauCeti.PDE.isLeast_exists_ne_zero_forall_inner_gradient_eq_boxDomain_left`: the least one is
-  `(π / (2 L₀))²`.
-* `TauCeti.PDE.exists_value_ae_eq_mul_sin_of_forall_inner_gradient_eq_boxDomain_left`: the least
-  one is simple, with eigenfunctions the multiples of `sin (π (x 0 - a 0) / (2 L₀))`.
-* `TauCeti.PDE.isLeast_exists_ne_zero_forall_inner_gradient_eq_boxDomain_zero_one_left`: on the
-  unit square the two least eigenvalues are `π² / 4` and `5 π² / 4`.
+* {forward}`TauCeti.PDE.exists_value_ae_eq_sin_mul_cos_and_inner_gradient_eq_boxDomain`: the
+  separated modes are weak mixed eigenfunctions.
+* {forward}`TauCeti.PDE.eq_zero_of_forall_setIntegral_mul_sin_mul_cos_eq_zero_boxDomain`: the
+  separated modes are complete in $`L^2(R)`.
+* {forward}`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_boxDomain_left`: the weak mixed
+  eigenvalues are exactly the numbers $`((2k + 1) \pi / (2 L_0))^2 + (l \pi / L_1)^2`.
+* {forward}`TauCeti.PDE.isLeast_exists_ne_zero_forall_inner_gradient_eq_boxDomain_left`: the least
+  one is $`(\pi / (2 L_0))^2`.
+* {forward}`TauCeti.PDE.exists_value_ae_eq_mul_sin_of_forall_inner_gradient_eq_boxDomain_left`: the
+  least one is simple, with eigenfunctions the multiples of $`\sin (\pi (x 0 - a 0) / (2 L_0))`.
+* {forward}`TauCeti.PDE.isLeast_exists_ne_zero_forall_inner_gradient_eq_boxDomain_zero_one_left`: on
+  the unit square the two least eigenvalues are $`\pi^2 / 4` and $`5 \pi^2 / 4`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.5.1 (eigenvalues and
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.5.1 (eigenvalues and
   separation of variables).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §8.4,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §8.4,
   Example 5 (a Dirichlet condition at one endpoint) and Section 9.8.
 -/
 
@@ -86,11 +92,13 @@ open scoped Gradient Distributions ContDiff
 
 namespace TauCeti.PDE
 
-/-- **Integration by parts against a separated mode on a rectangle.** Let `g₀'' = -κ₀ g₀` and
-`g₁'' = -κ₁ g₁` on the line, and let `ψ` be a `C¹` function on the plane vanishing on the left
-side of the rectangle `[a, b]`. If `g₀'` vanishes at `b.1` and `g₁'` at `a.2` and `b.2`, then
-`∫ ∇(g₀ ⊗ g₁) · ∇ψ = (κ₀ + κ₁) ∫ (g₀ ⊗ g₁) ψ` over the rectangle: by the divergence theorem the
-boundary term is the integral of `ψ ∂_ν (g₀ ⊗ g₁)` over the sides, which vanishes on each side. -/
+/-- *Integration by parts against a separated mode on a rectangle.* Let $`g_0'' = -\kappa_0 g_0` and
+$`g_1'' = -\kappa_1 g_1` on the line, and let {lean}`ψ` be a $`C^1` function on the plane vanishing
+on the left side of the rectangle $`[a, b]`. If {lean}`g₀'` vanishes at {lean}`b.1` and {lean}`g₁'`
+at {lean}`a.2` and {lean}`b.2`, then
+$`\int \nabla(g_0 \otimes g_1) \cdot \nabla \psi = (\kappa_0 + \kappa_1) \int (g_0 \otimes g_1) \psi`
+over the rectangle: by the divergence theorem the boundary term is the integral of
+$`\psi \, \partial_\nu (g_0 \otimes g_1)` over the sides, which vanishes on each side. -/
 private theorem setIntegral_Icc_mul_fderiv_add_eq {g₀ g₀' g₁ g₁' : ℝ → ℝ} {κ₀ κ₁ : ℝ}
     (h₀ : ∀ t, HasDerivAt g₀ (g₀' t) t) (h₀' : ∀ t, HasDerivAt g₀' (-κ₀ * g₀ t) t)
     (h₁ : ∀ t, HasDerivAt g₁ (g₁' t) t) (h₁' : ∀ t, HasDerivAt g₁' (-κ₁ * g₁ t) t)
@@ -149,15 +157,15 @@ private theorem setIntegral_Icc_mul_fderiv_add_eq {g₀ g₀' g₁ g₁' : ℝ �
 
 /-! ### The rectangle in coordinates -/
 
-/-- The rectangle `boxDomain a b` in the coordinates of `ℝ × ℝ`. -/
+/-- The rectangle {lean}`boxDomain a b` in the coordinates of $`\mathbb{R} \times \mathbb{R}`. -/
 private theorem preimage_euclideanPlaneEquivProd_symm_boxDomain (a b : Fin 2 → ℝ) :
     euclideanPlaneEquivProd.symm ⁻¹' (boxDomain a b : Set (EuclideanSpace ℝ (Fin 2))) =
       Ioo (a 0) (b 0) ×ˢ Ioo (a 1) (b 1) := by
   ext p
   simp [Fin.forall_fin_two]
 
-/-- An integral over the rectangle `boxDomain a b` of the plane is an integral over the closed
-rectangle `[a 0, b 0] × [a 1, b 1]` of `ℝ × ℝ`. -/
+/-- An integral over the rectangle {lean}`boxDomain a b` of the plane is an integral over the closed
+rectangle $`[a 0, b 0] \times [a 1, b 1]` of $`\mathbb{R} \times \mathbb{R}`. -/
 private theorem setIntegral_boxDomain_eq (a b : Fin 2 → ℝ) (F : EuclideanSpace ℝ (Fin 2) → ℝ) :
     ∫ x in boxDomain a b, F x =
       ∫ p in Icc (a 0, a 1) (b 0, b 1), F (euclideanPlaneEquivProdL.symm p) := by
@@ -166,8 +174,8 @@ private theorem setIntegral_boxDomain_eq (a b : Fin 2 → ℝ) (F : EuclideanSpa
     preimage_euclideanPlaneEquivProd_symm_boxDomain, ← Icc_prod_Icc, Measure.volume_eq_prod]
   exact setIntegral_congr_set (Measure.set_prod_ae_eq Ioo_ae_eq_Icc Ioo_ae_eq_Icc)
 
-/-- The gradient pairing of a separated function `g₀ (x 0) g₁ (x 1)` with a `C¹` function `φ`, in
-the coordinates of `ℝ × ℝ`. -/
+/-- The gradient pairing of a separated function $`g_0 (x 0) g_1 (x 1)` with a $`C^1` function
+{lean}`φ`, in the coordinates of $`\mathbb{R} \times \mathbb{R}`. -/
 private theorem inner_gradient_euclideanPlaneEquivProdL_symm {g₀ g₀' g₁ g₁' : ℝ → ℝ}
     (h₀ : ∀ t, HasDerivAt g₀ (g₀' t) t) (h₁ : ∀ t, HasDerivAt g₁ (g₁' t) t)
     (φ : EuclideanSpace ℝ (Fin 2) → ℝ) (p : ℝ × ℝ) :
@@ -195,8 +203,8 @@ private theorem inner_gradient_euclideanPlaneEquivProdL_symm {g₀ g₀' g₁ g�
     zero_ne_one, not_false_eq_true, PiLp.single_eq_of_ne, smul_eq_mul]
   ring
 
-/-- The points `(a 0, y)`, `y ∈ [a 1, b 1]`, lie in the closure of the left side
-`{a 0} × (a 1, b 1)` of the rectangle. -/
+/-- The points {lean}`(a 0, y)`, {lean}`y ∈ [a 1, b 1]`, lie in the closure of the left side
+$`\{a 0\} \times (a 1, b 1)` of the rectangle. -/
 private theorem euclideanPlaneEquivProdL_symm_mem_closure_leftSide {a b : Fin 2 → ℝ}
     (hab : a 1 < b 1) {y : ℝ} (hy : y ∈ Icc (a 1) (b 1)) :
     euclideanPlaneEquivProdL.symm (a 0, y) ∈
@@ -211,11 +219,12 @@ private theorem euclideanPlaneEquivProdL_symm_mem_closure_leftSide {a b : Fin 2 
   rw [closure_prod_eq, closure_singleton, closure_Ioo hab.ne]
   exact ⟨rfl, hy⟩
 
-/-- **A separated mode is a weak mixed eigenfunction on the rectangle.** Let `g₀'' = -κ₀ g₀` and
-`g₁'' = -κ₁ g₁` on the line, with `g₀'(b 0) = 0` and `g₁'(a 1) = g₁'(b 1) = 0`, and let
-`u ∈ H¹` of the rectangle have value `g₀ (x 0) g₁ (x 1)`. Then `∫ ∇u · ∇v = (κ₀ + κ₁) ∫ u v` for
-every `v` vanishing on the left side: for the generators of that space this is the integration by
-parts `setIntegral_Icc_mul_fderiv_add_eq`, and the identity is closed in `v`. -/
+/-- *A separated mode is a weak mixed eigenfunction on the rectangle.* Let $`g_0'' = -\kappa_0 g_0`
+and $`g_1'' = -\kappa_1 g_1` on the line, with $`g_0'(b 0) = 0` and $`g_1'(a 1) = g_1'(b 1) = 0`,
+and let $`u \in H^1` of the rectangle have value $`g_0 (x 0) g_1 (x 1)`. Then
+$`\int \nabla u \cdot \nabla v = (\kappa_0 + \kappa_1) \int u v` for every {lean}`v` vanishing on
+the left side: for the generators of that space this is the integration by parts
+{name}`setIntegral_Icc_mul_fderiv_add_eq`, and the identity is closed in {lean}`v`. -/
 private theorem inner_gradient_eq_of_mem_w1pVanishingOnSubmodule {a b : Fin 2 → ℝ}
     (hab : ∀ i, a i < b i) {g₀ g₀' g₁ g₁' : ℝ → ℝ} {κ₀ κ₁ : ℝ}
     (h₀ : ∀ t, HasDerivAt g₀ (g₀' t) t) (h₀' : ∀ t, HasDerivAt g₀' (-κ₀ * g₀ t) t)
@@ -268,9 +277,10 @@ private theorem inner_gradient_eq_of_mem_w1pVanishingOnSubmodule {a b : Fin 2 �
     (x := euclideanPlaneEquivProdL.symm (a 0, y)) fun h =>
       hφ.notMem_of_mem_left h (euclideanPlaneEquivProdL_symm_mem_closure_leftSide (hab 1) hy)
 
-/-- The quarter-wave sine `sin ((2k + 1) π (x 0 - a 0) / (2 (b 0 - a 0)))`, times any function
-`χ (x 1)` vanishing at `a 1 - 1` and `b 1 + 1`, vanishes on the frontier of the rectangle
-`(a 0, 2 b 0 - a 0) × (a 1 - 1, b 1 + 1)`: the sine vanishes at both vertical sides. -/
+/-- The quarter-wave sine $`\sin ((2k + 1) \pi (x 0 - a 0) / (2 (b 0 - a 0)))`, times any function
+{lean}`χ (x 1)` vanishing at {lean}`a 1 - 1` and {lean}`b 1 + 1`, vanishes on the frontier of the
+rectangle $`(a 0, 2 b 0 - a 0) \times (a 1 - 1, b 1 + 1)`: the sine vanishes at both vertical sides.
+-/
 private theorem sin_mul_eq_zero_of_mem_frontier_boxDomain {a b : Fin 2 → ℝ} (hab : a 0 < b 0)
     (k : ℕ) {χ : ℝ → ℝ} (hχa : χ (a 1 - 1) = 0) (hχb : χ (b 1 + 1) = 0)
     {x : EuclideanSpace ℝ (Fin 2)}
@@ -291,10 +301,10 @@ private theorem sin_mul_eq_zero_of_mem_frontier_boxDomain {a b : Fin 2 → ℝ} 
   · simp [hi, hχa]
   · simp [hi, hχb]
 
-/-- `sin ((2k + 1) π (x 0 - a 0) / (2 (b 0 - a 0))) cos (d (x 1 - a 1))` is the value of an element
-of `H¹` of the rectangle `boxDomain a b` that vanishes on its left side. It is the restriction of an
-element of `H¹₀` of a larger rectangle, doubled to the right and widened vertically, on which the
-mode is cut off in the vertical direction. -/
+/-- $`\sin ((2k + 1) \pi (x 0 - a 0) / (2 (b 0 - a 0))) \cos (d (x 1 - a 1))` is the value of an
+element of $`H^1` of the rectangle {lean}`boxDomain a b` that vanishes on its left side. It is the
+restriction of an element of $`H^1_0` of a larger rectangle, doubled to the right and widened
+vertically, on which the mode is cut off in the vertical direction. -/
 private theorem exists_mem_w1pVanishingOnSubmodule_value_ae_eq_sin_mul_cos {a b : Fin 2 → ℝ}
     (hab : ∀ i, a i < b i) (k : ℕ) (d : ℝ) :
     ∃ u : W1p volume (boxDomain a b) 2,
@@ -347,17 +357,17 @@ private theorem exists_mem_w1pVanishingOnSubmodule_value_ae_eq_sin_mul_cos {a b 
   rw [h1, h2, hW_def]
   simp only [hχ1, mul_one]
 
-/-- **The separated modes are weak mixed eigenfunctions of `-Δ` on a rectangle**, with a Dirichlet
-condition on the left side `Γ = {a 0} × (a 1, b 1)` and a Neumann condition on the other three
-sides. For all `k l : ℕ` the function
+/-- *The separated modes are weak mixed eigenfunctions of $`-\Delta` on a rectangle*, with a
+Dirichlet condition on the left side $`\Gamma = \{a 0\} \times (a 1, b 1)` and a Neumann condition
+on the other three sides. For all $`k l : \mathbb{N}` the function
 
-`x ↦ sin ((2k + 1) π (x 0 - a 0) / (2 (b 0 - a 0))) cos (l π (x 1 - a 1) / (b 1 - a 1))`
+$`x \mapsto \sin ((2k + 1) \pi (x 0 - a 0) / (2 (b 0 - a 0))) \cos (l \pi (x 1 - a 1) / (b 1 - a 1))`
 
-is the value of some `u ∈ H¹_Γ` of the rectangle with
+is the value of some $`u \in H^1_{\Gamma}` of the rectangle with
 
-`∫ ∇u · ∇v = (((2k + 1) π / (2 (b 0 - a 0)))² + (l π / (b 1 - a 1))²) ∫ u v`
+$`\int \nabla u \cdot \nabla v = \left(\left(\frac{(2k + 1) \pi}{2 (b 0 - a 0)}\right)^2 + \left(\frac{l \pi}{b 1 - a 1}\right)^2\right) \int u v`
 
-for every `v ∈ H¹_Γ`. -/
+for every $`v \in H^1_{\Gamma}`. -/
 theorem exists_value_ae_eq_sin_mul_cos_and_inner_gradient_eq_boxDomain {a b : Fin 2 → ℝ}
     (hab : ∀ i, a i < b i) (k l : ℕ) :
     ∃ u : W1pVanishingOn volume (boxDomain a b) 2
@@ -394,14 +404,14 @@ theorem exists_value_ae_eq_sin_mul_cos_and_inner_gradient_eq_boxDomain {a b : Fi
       Real.cos_add_pi_div_two, Real.sin_nat_mul_pi, neg_zero, mul_zero]
   · rw [show c₁ * (b 1 - a 1) = l * π by rw [hc₁]; field_simp, Real.sin_nat_mul_pi, mul_zero]
 
-/-- **Completeness of the separated mixed modes on a rectangle.** An element of `L²` of the
-rectangle `boxDomain a b` orthogonal to every
+/-- *Completeness of the separated mixed modes on a rectangle.* An element of $`L^2` of the
+rectangle {lean}`boxDomain a b` orthogonal to every
 
-`x ↦ sin ((2k + 1) π (x 0 - a 0) / (2 (b 0 - a 0))) cos (l π (x 1 - a 1) / (b 1 - a 1))`,
+$`x \mapsto \sin ((2k + 1) \pi (x 0 - a 0) / (2 (b 0 - a 0))) \cos (l \pi (x 1 - a 1) / (b 1 - a 1))`,
 
-`k l : ℕ`, is zero: its coefficients in the first variable are orthogonal to every cosine, so they
-vanish, and then its slices are orthogonal to every quarter-wave sine. No relation between `a` and
-`b` is assumed: an empty side makes the rectangle empty. -/
+$`k l : \mathbb{N}`, is zero: its coefficients in the first variable are orthogonal to every cosine,
+so they vanish, and then its slices are orthogonal to every quarter-wave sine. No relation between
+{lean}`a` and {lean}`b` is assumed: an empty side makes the rectangle empty. -/
 theorem eq_zero_of_forall_setIntegral_mul_sin_mul_cos_eq_zero_boxDomain {a b : Fin 2 → ℝ}
     (f : Lp ℝ 2 (volume.restrict (boxDomain a b : Set (EuclideanSpace ℝ (Fin 2)))))
     (h : ∀ k l : ℕ, ∫ x in boxDomain a b, f x *
@@ -448,8 +458,9 @@ theorem eq_zero_of_forall_setIntegral_mul_sin_mul_cos_eq_zero_boxDomain {a b : F
   rw [← hGE]
   exact (hE.quasiMeasurePreserving.ae_eq_comp hG0).trans (Lp.coeFn_zero _ _ _).symm
 
-/-- Each separated mixed mode is nonzero somewhere in the rectangle: near the corner `a`, where the
-sine factor is `sin (π / 4)` and the argument of the cosine factor lies in `[0, π / 4)`. -/
+/-- Each separated mixed mode is nonzero somewhere in the rectangle: near the corner {lean}`a`,
+where the sine factor is {lean}`sin (π / 4)` and the argument of the cosine factor lies in
+$`[0, \pi / 4)`. -/
 private theorem exists_mem_boxDomain_sin_mul_cos_ne_zero {a b : Fin 2 → ℝ} (hab : ∀ i, a i < b i)
     (k l : ℕ) :
     ∃ x ∈ (boxDomain a b : Set (EuclideanSpace ℝ (Fin 2))),
@@ -502,12 +513,14 @@ private theorem value_ne_zero_of_value_ae_eq_sin_mul_cos {a b : Fin 2 → ℝ} (
 
 attribute [local instance] W1pVanishingOn.instNormedAddCommGroup
 
-/-- **The weak mixed eigenvalues of `-Δ` on a rectangle with one Dirichlet side.** On the rectangle
-`(a 0, b 0) × (a 1, b 1)`, with a Dirichlet condition on the left side
-`Γ = {a 0} × (a 1, b 1)` and a Neumann condition on the other three sides, the problem
-`∫ ∇u · ∇v = κ ∫ u v` for every `v ∈ H¹_Γ` has a nonzero solution `u ∈ H¹_Γ` exactly when
+/-- *The weak mixed eigenvalues of $`-\Delta` on a rectangle with one Dirichlet side.* On the
+rectangle $`(a 0, b 0) \times (a 1, b 1)`, with a Dirichlet condition on the left side
+$`\Gamma = \{a 0\} \times (a 1, b 1)` and a Neumann condition on the other three sides, the problem
+$`\int \nabla u \cdot \nabla v = \kappa \int u v` for every $`v \in H^1_{\Gamma}` has a nonzero
+solution $`u \in H^1_{\Gamma}` exactly when
 
-`κ = ((2k + 1) π / (2 (b 0 - a 0)))² + (l π / (b 1 - a 1))²` for some `k l : ℕ`. -/
+$`\kappa = ((2k + 1) \pi / (2 (b 0 - a 0)))^2 + (l \pi / (b 1 - a 1))^2` for some
+$`k l : \mathbb{N}`. -/
 theorem exists_ne_zero_forall_inner_gradient_eq_iff_boxDomain_left {a b : Fin 2 → ℝ}
     (hab : ∀ i, a i < b i) {kappa : ℝ} :
     (∃ u : W1pVanishingOn volume (boxDomain a b) 2
@@ -532,10 +545,10 @@ theorem exists_ne_zero_forall_inner_gradient_eq_iff_boxDomain_left {a b : Fin 2 
     fun f hf => eq_zero_of_forall_setIntegral_mul_sin_mul_cos_eq_zero_boxDomain f
       fun k l => hf (k, l)).trans Prod.exists
 
-/-- **The first mixed eigenvalue of a rectangle with one Dirichlet side** is
-`(π / (2 (b 0 - a 0)))²`, the case `k = l = 0`, with eigenfunction
-`sin (π (x 0 - a 0) / (2 (b 0 - a 0)))`. It depends only on the width `b 0 - a 0` in the direction
-normal to the Dirichlet side. -/
+/-- *The first mixed eigenvalue of a rectangle with one Dirichlet side* is
+$`(\pi / (2 (b 0 - a 0)))^2`, the case $`k = l = 0`, with eigenfunction
+$`\sin (\pi (x 0 - a 0) / (2 (b 0 - a 0)))`. It depends only on the width {lean}`b 0 - a 0` in the
+direction normal to the Dirichlet side. -/
 theorem isLeast_exists_ne_zero_forall_inner_gradient_eq_boxDomain_left {a b : Fin 2 → ℝ}
     (hab : ∀ i, a i < b i) :
     IsLeast {kappa | ∃ u : W1pVanishingOn volume (boxDomain a b) 2
@@ -557,11 +570,11 @@ theorem isLeast_exists_ne_zero_forall_inner_gradient_eq_boxDomain_left {a b : Fi
   have := pow_le_pow_left₀ (by positivity) hk 2
   nlinarith [sq_nonneg (l * π / (b 1 - a 1))]
 
-/-- **The least mixed eigenvalue of the rectangle is simple.** With the Dirichlet part
-`Γ = {a 0} × (a 1, b 1)`, every weak mixed eigenfunction `u ∈ H¹_Γ` with the eigenvalue
-`(π / (2 (b 0 - a 0)))²` is a multiple of `sin (π (x 0 - a 0) / (2 (b 0 - a 0)))`. Every other
-separated mode has a larger eigenvalue, so `u` minus its projection on the first mode is orthogonal
-to all of them. -/
+/-- *The least mixed eigenvalue of the rectangle is simple.* With the Dirichlet part
+$`\Gamma = \{a 0\} \times (a 1, b 1)`, every weak mixed eigenfunction $`u \in H^1_{\Gamma}` with the
+eigenvalue $`(\pi / (2 (b 0 - a 0)))^2` is a multiple of
+$`\sin (\pi (x 0 - a 0) / (2 (b 0 - a 0)))`. Every other separated mode has a larger eigenvalue, so
+{lean}`u` minus its projection on the first mode is orthogonal to all of them. -/
 theorem exists_value_ae_eq_mul_sin_of_forall_inner_gradient_eq_boxDomain_left {a b : Fin 2 → ℝ}
     (hab : ∀ i, a i < b i)
     {u : W1pVanishingOn volume (boxDomain a b) 2
@@ -625,12 +638,13 @@ theorem exists_value_ae_eq_mul_sin_of_forall_inner_gradient_eq_boxDomain_left {a
   rw [h1, Pi.smul_apply, h2, smul_eq_mul]
   simp
 
-/-- **The mixed eigenvalues of the unit square with one Dirichlet side.** On `(0, 1)²` with a
-Dirichlet condition on the side `{0} × (0, 1)` and a Neumann condition on the other three sides, the
-least weak mixed eigenvalue is `π² / 4`, with eigenfunction `sin (π x / 2)`, and the least one
-above it is `5 π² / 4 = (π / 2)² + π²`, with eigenfunction `sin (π x / 2) cos (π y)`. It lies below
-`9 π² / 4`, the second eigenvalue `(3 π / 2)²` of the interval `(0, 1)` with a Dirichlet condition
-at `0`: the Neumann direction contributes an eigenvalue before the Dirichlet one does. -/
+/-- *The mixed eigenvalues of the unit square with one Dirichlet side.* On $`(0, 1)^2` with a
+Dirichlet condition on the side $`\{0\} \times (0, 1)` and a Neumann condition on the other three
+sides, the least weak mixed eigenvalue is $`\pi^2 / 4`, with eigenfunction $`\sin(\pi(x) / 2)`, and
+the least one above it is $`5 \pi^2 / 4 = (\pi / 2)^2 + \pi^2`, with eigenfunction
+$`\sin(\pi x / 2) \cos(\pi y)`. It lies below $`9 \pi^2 / 4`, the second eigenvalue $`(3 \pi / 2)^2`
+of the interval $`(0, 1)` with a Dirichlet condition at $`0`: the Neumann direction contributes an
+eigenvalue before the Dirichlet one does. -/
 theorem isLeast_exists_ne_zero_forall_inner_gradient_eq_boxDomain_zero_one_left :
     IsLeast {kappa | ∃ u : W1pVanishingOn volume (boxDomain (0 : Fin 2 → ℝ) 1) 2
         {x : EuclideanSpace ℝ (Fin 2) | x 0 = 0 ∧ x 1 ∈ Ioo 0 1}, u ≠ 0 ∧

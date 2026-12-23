@@ -14,88 +14,98 @@ import TauCeti.Analysis.Normed.Lp.DiscreteConvolution
 import TauCeti.Analysis.SpecificLimits.DyadicSum
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Series
 import TauCeti.MeasureTheory.Function.LpSeminorm.SquareSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Evolution of data in the homogeneous Sobolev space `\dot H^σ` by dyadic series
+# Evolution of data in the homogeneous Sobolev space $`\dot H^\sigma` by dyadic series
 
-Let `V` be a finite-dimensional real inner product space, let `Pⱼ`, `j ∈ ℤ`, be the homogeneous
-Littlewood–Paley blocks built from a bump function `φ`, and let `T(b)`, `b ∈ β`, be a measurable
-family of bounded operators on `L²(V, F)`, such as the propagators `T(t)` of a dispersive equation.
-For `2 ≤ q` and `2 ≤ r < ∞` the Littlewood–Paley square function improves the frequency-localized
-Strichartz estimates of an operator family commuting with the blocks to the square-sum bound
+Let $`V` be a finite-dimensional real inner product space, let $`P_j`, $`j \in \mathbb{Z}`, be the
+homogeneous Littlewood–Paley blocks built from a bump function $`\varphi`, and let $`T(b)`,
+$`b \in \beta`, be a measurable family of bounded operators on $`L^2(V, F)`, such as the propagators
+$`T(t)` of a dispersive equation. For $`2 \le q` and $`2 \le r < \infty` the Littlewood–Paley square
+function improves the frequency-localized Strichartz estimates of an operator family commuting with
+the blocks to the square-sum bound
 
-`‖T(·) f‖_{L^q_b L^r_x} ≤ C (∑ⱼ 2^{2jσ} ‖Pⱼ f‖₂²)^{1/2}` for every `f ∈ L²`
+$`\|T(\cdot) f\|_{L^q_b L^r_x} \le C \left(\sum_j 2^{2j\sigma} \|P_j f\|_2^2\right)^{1/2}` for every
+$`f \in L^2`
 
-(`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`), whose right side is
-the norm of `f` in the homogeneous Sobolev space `\dot H^σ = \dot B^σ_{2,2}`, written through its
-blocks. This file takes such a bound as its hypothesis and treats data in `\dot B^σ_{2,2}`
-(`TauCeti.HomogeneousBesovSpace`), a space of tempered distributions modulo those with spectrum
-at the origin, on which `T(b)` has no meaning a priori. The blocks `Pⱼ u` of such a datum `u` are
-`L²` functions, so each term of the dyadic series
+({name}`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`), whose right
+side is the norm of $`f` in the homogeneous Sobolev space $`\dot H^\sigma = \dot B^\sigma_{2,2}`,
+written through its blocks. This file takes such a bound as its hypothesis and treats data in
+$`\dot B^\sigma_{2,2}` ({name}`TauCeti.HomogeneousBesovSpace`), a space of tempered distributions
+modulo those with spectrum at the origin, on which $`T(b)` has no meaning a priori. The blocks
+$`P_j u` of such a datum $`u` are $`L^2` functions, so each term of the dyadic series
 
-`∑ⱼ T(b) Pⱼ u`
+$`\sum_j T(b) P_j u`
 
-is defined. The file builds no evolution operator on `\dot H^σ`; it shows that this series
-converges (`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`):
-there is `U : β → L^r` such that the partial sums `∑_{j ∈ s} T(·) Pⱼ u` converge to `U` in the
-mixed norm `L^q_b L^r_x` along the finite sets `s` of scales, with the Strichartz estimate
+is defined. The file builds no evolution operator on $`\dot H^\sigma`; it shows that this series
+converges
+({forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`):
+there is $`U : \beta \to L^r` such that the partial sums $`\sum_{j \in s} T(\cdot) P_j u` converge
+to $`U` in the mixed norm $`L^q_b L^r_x` along the finite sets $`s` of scales, with the Strichartz
+estimate
 
-`‖U‖_{L^q_b L^r_x} ≤ C ‖u‖_{\dot H^σ}`,
+$`\|U\|_{L^q_b L^r_x} \le C \|u\|_{\dot H^\sigma}`,
 
-and, when `u` is an `L²` function `f`, `U(b) = T(b) f` for almost every `b`, so the series extends
-the evolution of `L²`. This is the `ℓ²` counterpart of
-`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block`, which treats
-`\dot B^σ_{2,1}`; that space is contained in `\dot B^σ_{2,2}`, and for it the series converges
-absolutely in mixed norm and in `L^r` at almost every `b`. For `\dot B^σ_{2,2}` the mixed norms of
-the pieces need not be summable, and the convergence is only in mixed norm.
+and, when $`u` is an $`L^2` function $`f`, $`U(b) = T(b) f` for almost every $`b`, so the series
+extends the evolution of $`L^2`. This is the $`\mathcal{l}^2` counterpart of
+{name}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block`, which treats
+$`\dot B^\sigma_{2,1}`; that space is contained in $`\dot B^\sigma_{2,2}`, and for it the series
+converges absolutely in mixed norm and in $`L^r` at almost every $`b`. For $`\dot B^\sigma_{2,2}`
+the mixed norms of the pieces need not be summable, and the convergence is only in mixed norm.
 
-When the square-sum estimate holds at every `b` of a topological space,
-`‖T(b) f‖_r ≤ C (∑ⱼ 2^{2jσ} ‖Pⱼ f‖₂²)^{1/2}`, and each `b ↦ T(b) Pₖ x` is continuous for the `L^r`
-distance, the series converges in `L^r` uniformly in `b`, to a continuous `U : β → L^r`
-(`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`).
+When the square-sum estimate holds at every $`b` of a topological space,
+$`\|T(b) f\|_r \le C \left(\sum_j 2^{2j\sigma} \|P_j f\|_2^2\right)^{1/2}`, and each
+$`b \mapsto T(b) P_k x` is continuous for the $`L^r` distance, the series converges in $`L^r`
+uniformly in $`b`, to a continuous $`U : \beta \to L^r`
+({forward}`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`).
 For an evolution in time this is the statement that the solution is continuous with values in
-`L^r`; it is the `ℓ²` counterpart of
-`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block`.
+$`L^r`; it is the $`\mathcal{l}^2` counterpart of
+{name}`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block`.
 
 ## The argument
 
-The partial sum `x_t = ∑_{j ∈ t} Pⱼ u` over a finite set `t` of scales is an `L²` function, and its
-block `Pₖ x_t` only involves the scales `j ∈ t` with `|k - j| < L`, since far blocks of `Pⱼ u`
-vanish
-(`TemperedDistribution.exists_fourierMultiplierCLM_eq_zero_of_eq_homogeneousLittlewoodPaleyBlock`),
-and `Pₖ` has norm at most `1` on `L²`. So the weighted block norms of `x_t` are dominated by the
-discrete convolution of the weighted block norms of `u` over `t` with the kernel `2^{dσ}`,
-`|d| < L`, and Young's inequality (`DiscreteConvolution.tsum_addRingConvolution_sq_rpow_le'`) turns
-the square-sum bound into
+The partial sum $`x_t = \sum_{j \in t} P_j u` over a finite set $`t` of scales is an $`L^2`
+function, and its block $`P_k x_t` only involves the scales $`j \in t` with $`|k - j| < L`, since
+far blocks of $`P_j u` vanish
+({name}`TemperedDistribution.exists_fourierMultiplierCLM_eq_zero_of_eq_homogeneousLittlewoodPaleyBlock`),
+and $`P_k` has norm at most $`1` on $`L^2`. So the weighted block norms of $`x_t` are dominated by
+the discrete convolution of the weighted block norms of $`u` over $`t` with the kernel
+$`2^{d\sigma}`, $`|d| < L`, and Young's inequality
+({name}`DiscreteConvolution.tsum_addRingConvolution_sq_rpow_le'`) turns the square-sum bound into
 
-`‖T(·) x_t‖_{L^q_b L^r_x} ≤ C' (∑_{j ∈ t} 2^{2jσ} ‖Pⱼ u‖₂²)^{1/2}`.
+$`\|T(\cdot) x_t\|_{L^q_b L^r_x} \le C' \left(\sum_{j \in t} 2^{2j\sigma} \|P_j u\|_2^2\right)^{1/2}`.
 
-When `t` avoids a finite set `s`, the right side is at most the tail `τ(s)` of the `\dot H^σ` norm
-outside `s`, which tends to `0` as `s` grows. The partial sums are thus Cauchy in mixed norm, so
-they converge in mixed norm to some `U`, with `‖U - T(·) x_s‖_{L^q_b L^r_x} ≤ C' τ(s)` for every
-finite `s` (`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_le_tsum_sq_rpow`); at
-`s = ∅` this is the Strichartz estimate. For an `L²` datum `f` the same domination, now by the
-blocks of `f` outside `s` (`ContDiffBump.fourierMultiplierCLM_sub_sum_eq_sum_sdiff`), bounds the
-mixed norm of `T(·) (f - x_s)` by `C' τ(s)`, so `U = T(·) f` almost everywhere.
+When $`t` avoids a finite set $`s`, the right side is at most the tail $`\tau(s)` of the
+$`\dot H^\sigma` norm outside $`s`, which tends to $`0` as $`s` grows. The partial sums are thus
+Cauchy in mixed norm, so they converge in mixed norm to some $`U`, with
+$`\|U - T(\cdot) x_s\|_{L^q_b L^r_x} \le C' \tau(s)` for every finite $`s`
+({name}`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_le_tsum_sq_rpow`); at
+$`s = \emptyset` this is the Strichartz estimate. For an $`L^2` datum $`f` the same domination, now
+by the blocks of $`f` outside $`s` ({name}`ContDiffBump.fourierMultiplierCLM_sub_sum_eq_sum_sdiff`),
+bounds the mixed norm of $`T(\cdot) (f - x_s)` by $`C' \tau(s)`, so $`U = T(\cdot) f` almost
+everywhere.
 
-The same domination, applied at a single `b` to the norm `‖T(b) ·‖_r`, bounds the partial sums
-over the sets `t` avoiding `s` by `C' τ(s)` at every `b` at once. So at every `b` the series
-converges in `L^r`, to within `C' τ(s)` of its partial sum over `s`
-(`MeasureTheory.exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint` over a one-point space), and the
-convergence is uniform in `b`. The pieces `b ↦ T(b) Pⱼ u` are continuous
-(`ContDiffBump.tendsto_eLpNorm_apply_block_sub`), hence so is the uniform limit.
+The same domination, applied at a single $`b` to the norm $`\|T(b) \cdot\|_r`, bounds the partial
+sums over the sets $`t` avoiding $`s` by $`C' \tau(s)` at every $`b` at once. So at every $`b` the
+series converges in $`L^r`, to within $`C' \tau(s)` of its partial sum over $`s`
+({name}`MeasureTheory.exists_eLpNorm_eLpNorm_sub_sum_le_of_disjoint` over a one-point space), and
+the convergence is uniform in $`b`. The pieces $`b \mapsto T(b) P_j u` are continuous
+({name}`ContDiffBump.tendsto_eLpNorm_apply_block_sub`), hence so is the uniform limit.
 
 ## Main declarations
 
-* `ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`: the
-  dyadic series of the evolution of a datum in `\dot H^σ` converges in mixed norm, with the
-  Strichartz estimate, and agrees with the evolution of `L²` on `L²` data.
-* `ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`:
-  under the square-sum estimate at every `b`, it converges uniformly to a continuous limit.
+* {forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`: the
+  dyadic series of the evolution of a datum in $`\dot H^\sigma` converges in mixed norm, with the
+  Strichartz estimate, and agrees with the evolution of $`L^2` on $`L^2` data.
+* {forward}`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow`:
+  under the square-sum estimate at every $`b`, it converges uniformly to a continuous limit.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.6 and its proof.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Sections 2.2 and 2.4.
@@ -115,10 +125,11 @@ variable {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteD
 
 /-! ### Partial sums of the blocks -/
 
-/-- Let `y : ℤ → L²` and let `t` be a finite set of scales, contained in `A`, such that `Pₖ (y j)`
-vanishes for `j ∈ t` with `|k - j| ≥ L`. Then the weighted block
-`2^{kσ} ‖Pₖ ∑_{j ∈ t} y j‖₂` is at most the discrete convolution at `k` of the kernel `2^{dσ}`,
-`|d| < L`, with the weighted norms `2^{jσ} ‖y j‖₂`, `j ∈ A`. -/
+/-- Let $`y : \mathbb{Z} \to L^2` and let {lean}`t` be a finite set of scales, contained in
+{lean}`A`, such that $`P_k(y(j))` vanishes for $`j \in t` with $`|k - j| \ge L`. Then the weighted
+block $`2^{k\sigma} \left\|P_k \sum_{j \in t} y(j)\right\|_2` is at most the discrete convolution at
+{lean}`k` of the kernel $`2^{d\sigma}`, $`|d| < L`, with the weighted norms
+$`2^{j\sigma} \|y(j)\|_2`, $`j \in A`. -/
 private theorem ofReal_mul_enorm_sum_le_addRingConvolution {σ : ℝ}
     {m : Lp ℂ ∞ (volume : Measure V)} {k : ℤ}
     (hm : m =ᵐ[volume] fun ξ ↦ (φ.littlewoodPaley k ξ : ℂ)) (L : ℕ)
@@ -142,10 +153,11 @@ private theorem ofReal_mul_enorm_sum_le_addRingConvolution {σ : ℝ}
     (fun j _ _ ↦ le_of_eq (by rw [← TauCeti.ofReal_zpow_add_rpow two_pos, sub_add_cancel]))
     (fun j _ _ ↦ hP j) fun j hj hd ↦ by simp [hvan j hj hd]
 
-/-- Under a square-sum bound `N f ≤ C (∑ₖ 2^{2kσ} ‖Pₖ f‖₂²)^{1/2}` for a function `N` on `L²`, such
-as the mixed norm `‖T(·) f‖_{L^q_b L^r_x}` or the norm `‖T(b) f‖_r` at a single `b`, an `L²`
-function `x` whose weighted blocks are dominated by a discrete convolution,
-`2^{kσ} ‖Pₖ x‖₂ ≤ (c ⋆ a) k`, satisfies `N x ≤ C (∑ c) (∑ⱼ a j ²)^{1/2}`, by Young's inequality. -/
+/-- Under a square-sum bound $`N(f) \le C \left(\sum_k 2^{2k\sigma} \|P_k f\|_2^2\right)^{1/2}` for
+a function {lean}`N` on $`L^2`, such as the mixed norm $`\|T(\cdot) f\|_{L^q_b L^r_x}` or the norm
+$`\|T(b) f\|_r` at a single $`b`, an $`L^2` function {lean}`x` whose weighted blocks are dominated
+by a discrete convolution, $`2^{k\sigma} \|P_k x\|_2 \le (c \star a)(k)`, satisfies
+$`N(x) \le C \left(\sum c\right) \left(\sum_j a(j)^2\right)^{1/2}`, by Young's inequality. -/
 private theorem le_mul_tsum_mul_tsum_sq_rpow_of_le_addRingConvolution {σ : ℝ}
     {N : Lp F 2 (volume : Measure V) → ℝ≥0∞} {m : ℤ → Lp ℂ ∞ (volume : Measure V)} {C : ℝ≥0}
     (hC : ∀ f : Lp F 2 (volume : Measure V),
@@ -164,13 +176,14 @@ private theorem le_mul_tsum_mul_tsum_sq_rpow_of_le_addRingConvolution {σ : ℝ}
     _ ≤ C * ((∑' d, c d) * (∑' j, a j ^ 2) ^ (2⁻¹ : ℝ)) := by gcongr
     _ = _ := (mul_assoc ..).symm
 
-/-- **The partial sums of the blocks.** There is `K < ∞`, depending only on `φ` and `σ`, with the
-following property. Let `N` be a function on `L²`, such as the mixed norm
-`‖T(·) f‖_{L^q_b L^r_x}` or the norm `‖T(b) f‖_r` at a single `b`, with the square-sum bound
-`N f ≤ C (∑ₖ 2^{2kσ} ‖Pₖ f‖₂²)^{1/2}`. Then for every `u ∈ \dot B^σ_{2,2}` the partial sum
-`x_t = ∑_{j ∈ t} Pⱼ u` over a finite set `t` of scales satisfies
-`N x_t ≤ C K (∑_{j ∈ t} 2^{2jσ} ‖Pⱼ u‖₂²)^{1/2}`, and, if `u` is an `L²` function `f`,
-`N (f - x_s) ≤ C K (∑_{j ∉ s} 2^{2jσ} ‖Pⱼ u‖₂²)^{1/2}`. -/
+/-- *The partial sums of the blocks.* There is $`K < \infty`, depending only on {lean}`φ` and
+{lean}`σ`, with the following property. Let $`N` be a function on $`L^2`, such as the mixed norm
+$`\|T(\cdot) f\|_{L^q_b L^r_x}` or the norm $`\|T(b) f\|_r` at a single $`b`, with the square-sum
+bound $`N(f) \le C \left(\sum_k 2^{2k\sigma} \|P_k f\|_2^2\right)^{1/2}`. Then for every
+$`u \in \dot B^\sigma_{2,2}` the partial sum $`x_t = \sum_{j \in t} P_j u` over a finite set $`t` of
+scales satisfies $`N(x_t) \le C K \left(\sum_{j \in t} 2^{2j\sigma} \|P_j u\|_2^2\right)^{1/2}`,
+and, if $`u` is an $`L^2` function $`f`,
+$`N(f - x_s) \le C K \left(\sum_{j \notin s} 2^{2j\sigma} \|P_j u\|_2^2\right)^{1/2}`. -/
 private theorem exists_apply_sum_block_le (σ : ℝ) :
     ∃ K : ℝ≥0∞, K ≠ ∞ ∧ ∀ (N : Lp F 2 (volume : Measure V) → ℝ≥0∞) (C : ℝ≥0),
       (∀ m : ℤ → Lp ℂ ∞ (volume : Measure V),
@@ -227,19 +240,21 @@ private theorem exists_apply_sum_block_le (σ : ℝ) :
 
 /-! ### Convergence of the dyadic series -/
 
-/-- **The dyadic series of the evolution of a datum in `\dot H^σ`.** Let `1 ≤ q`, `1 ≤ r`, let
-`Pⱼ` be the homogeneous Littlewood–Paley blocks built from `φ`, and let `T(b)`, `b ∈ β`, be bounded
-operators on `L²(V, F)` such that `b ↦ T(b) x` is almost everywhere strongly measurable for every
-`x`, with the square-sum Strichartz estimate
+/-- *The dyadic series of the evolution of a datum in $`\dot H^\sigma`.* Let $`1 \le q`, $`1 \le r`,
+let $`P_j` be the homogeneous Littlewood–Paley blocks built from {lean}`φ`, and let $`T(b)`,
+$`b \in \beta`, be bounded operators on $`L^2(V, F)` such that $`b \mapsto T(b) x` is almost
+everywhere strongly measurable for every $`x`, with the square-sum Strichartz estimate
 
-`‖T(·) f‖_{L^q_b L^r_x} ≤ C (∑ⱼ 2^{2jσ} ‖Pⱼ f‖₂²)^{1/2}` for every `f ∈ L²`,
+$`\|T(\cdot) f\|_{L^q_b L^r_x} \le C \left(\sum_j 2^{2j\sigma} \|P_j f\|_2^2\right)^{1/2}` for every
+$`f \in L^2`,
 
-as given by `ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`. Then there
-is `C'` such that for every `u ∈ \dot H^σ = \dot B^σ_{2,2}` the series `∑ⱼ T(·) Pⱼ u` converges:
-there is `U : β → L^r` such that the partial sums `∑_{j ∈ s} T(·) Pⱼ u` converge to `U` in
-`L^q_b L^r_x` along the finite sets `s` of scales, and `‖U‖_{L^q_b L^r_x} ≤ C' ‖u‖_{\dot H^σ}`.
-If `u` is an `L²` function `f`, then `U(b) = T(b) f` for almost every `b`. The constant `C'`
-depends only on `φ`, `σ` and the constant of the square-sum estimate. -/
+as given by {name}`ContDiffBump.exists_eLpNorm_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`. Then
+there is $`C'` such that for every $`u \in \dot H^\sigma = \dot B^\sigma_{2,2}` the series
+$`\sum_j T(\cdot) P_j u` converges: there is $`U : \beta \to L^r` such that the partial sums
+$`\sum_{j \in s} T(\cdot) P_j u` converge to $`U` in $`L^q_b L^r_x` along the finite sets $`s` of
+scales, and $`\|U\|_{L^q_b L^r_x} \le C' \|u\|_{\dot H^\sigma}`. If $`u` is an $`L^2` function $`f`,
+then $`U(b) = T(b) f` for almost every $`b`. The constant $`C'` depends only on {lean}`φ`, {lean}`σ`
+and the constant of the square-sum estimate. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow {q r : ℝ≥0∞}
     [Fact (1 ≤ r)] (hq : 1 ≤ q) (σ : ℝ)
     (T : β → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -276,9 +291,10 @@ theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow {q
 
 /-! ### Uniform limits of the partial sums -/
 
-/-- If each `b ↦ T(b) Pₖ x` is continuous for the `L^r` distance, then a function `U : ι → L^r`
-that the partial sums `∑_{j ∈ s} T(b) Pⱼ u` of a datum `u ∈ \dot B^σ_{2,q}` approximate within
-`τ s` at every `b`, with `τ s → 0`, is continuous: it is a uniform limit of continuous functions. -/
+/-- If each $`b \mapsto T(b) P_k x` is continuous for the $`L^r` distance, then a function
+$`U : \iota \to L^r` that the partial sums $`\sum_{j \in s} T(b) P_j u` of a datum
+$`u \in \dot B^\sigma_{2,q}` approximate within $`\tau s` at every $`b`, with $`\tau s \to 0`, is
+continuous: it is a uniform limit of continuous functions. -/
 private theorem continuous_of_eLpNorm_sub_sum_block_le {r q : ℝ≥0∞} [Fact (1 ≤ r)] {ι : Type*}
     [TopologicalSpace ι] {σ : ℝ}
     (T : ι → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -323,21 +339,23 @@ private theorem continuous_of_eLpNorm_sub_sum_block_le {r q : ℝ≥0∞} [Fact 
 
 /-! ### Uniform convergence of the dyadic series -/
 
-/-- **The dyadic series of an evolution of a datum in `\dot H^σ`, uniformly in the parameter.** Let
-`1 ≤ r`, let `Pⱼ` be the homogeneous Littlewood–Paley blocks built from `φ`, and let `T(b)`,
-`b ∈ ι`, be bounded operators on `L²(V, F)` indexed by a topological space, with the square-sum
-estimate at every `b`,
+/-- *The dyadic series of an evolution of a datum in $`\dot H^\sigma`, uniformly in the parameter.*
+Let $`1 \le r`, let $`P_j` be the homogeneous Littlewood–Paley blocks built from {lean}`φ`, and let
+$`T(b)`, $`b \in \iota`, be bounded operators on $`L^2(V, F)` indexed by a topological space, with
+the square-sum estimate at every $`b`,
 
-`‖T(b) f‖_r ≤ C (∑ⱼ 2^{2jσ} ‖Pⱼ f‖₂²)^{1/2}` for every `b ∈ ι` and `f ∈ L²`,
+$`\|T(b) f\|_r \le C \left(\sum_j 2^{2j\sigma} \|P_j f\|_2^2\right)^{1/2}` for every $`b \in \iota`
+and $`f \in L^2`,
 
-as given by `ContDiffBump.exists_forall_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`, and such
-that each `b ↦ T(b) Pₖ x` is continuous for the `L^r` distance. Then there is `C'` such that for
-every `u ∈ \dot H^σ = \dot B^σ_{2,2}` the series `∑ⱼ T(b) Pⱼ u` converges in `L^r` uniformly in
-`b`: there is a continuous `U : ι → L^r` such that `sup_b ‖U(b) - ∑_{j ∈ s} T(b) Pⱼ u‖_r` tends to
-`0` along the finite sets `s` of scales, and `‖U(b)‖_r ≤ C' ‖u‖_{\dot H^σ}` for every `b`. This is
-the `ℓ²` counterpart of `ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block`,
-which treats `\dot B^σ_{2,1}`. The constant `C'` depends only on `φ`, `σ` and the constant of the
-square-sum estimate. -/
+as given by {name}`ContDiffBump.exists_forall_eLpNorm_le_tsum_sq_rpow_of_littlewoodPaley_le`, and
+such that each $`b \mapsto T(b) P_k x` is continuous for the $`L^r` distance. Then there is $`C'`
+such that for every $`u \in \dot H^\sigma = \dot B^\sigma_{2,2}` the series $`\sum_j T(b) P_j u`
+converges in $`L^r` uniformly in $`b`: there is a continuous $`U : \iota \to L^r` such that
+$`\sup_b \|U(b) - \sum_{j \in s} T(b) P_j u\|_r` tends to $`0` along the finite sets $`s` of scales,
+and $`\|U(b)\|_r \le C' \|u\|_{\dot H^\sigma}` for every $`b`. This is the $`\mathcal{l}^2`
+counterpart of {name}`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block`,
+which treats $`\dot B^\sigma_{2,1}`. The constant $`C'` depends only on {lean}`φ`, {lean}`σ` and the
+constant of the square-sum estimate. -/
 theorem exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block_of_le_tsum_sq_rpow
     {r : ℝ≥0∞} [Fact (1 ≤ r)] {ι : Type*} [TopologicalSpace ι] (σ : ℝ)
     (T : ι → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))

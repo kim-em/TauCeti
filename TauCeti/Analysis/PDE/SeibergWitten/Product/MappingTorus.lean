@@ -8,18 +8,24 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.Product.Label
 public import TauCeti.AlgebraicTopology.Singular.MappingTorus.IntersectionForm
 import TauCeti.LinearAlgebra.BilinearForm.HyperbolicPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Line labels on `(ℝ / pℤ) × Y_φ`: the self-dual part of the determinant class
+# Line labels on $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}`: the self-dual part of the
+determinant class
 
-For the product `(ℝ / pℤ) × Y_φ` with a surface mapping torus `Y_φ` with `b₁(Y_φ) = 1`, the pairing
-against `[ℝ / pℤ] × [Y_φ]` has a hyperbolic pair spanning it modulo torsion
-(`TauCeti.MappingTorus.exists_hyperbolicPair_singularCupPairing_addCircleProd`), so its scalar
+For the product $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}` with a surface mapping torus
+$`Y_{\varphi}` with $`b_1(Y_{\varphi}) = 1`, the pairing against
+$`[\mathbb{R} / p\mathbb{Z}] \times [Y_{\varphi}]` has a hyperbolic pair spanning it modulo torsion
+({name}`TauCeti.MappingTorus.exists_hyperbolicPair_singularCupPairing_addCircleProd`), so its scalar
 extension is a nondegenerate plane with positive index one. There a nonpullback label with
-`d(e) ≥ 0` has `l · h ≠ 0` for every class `h` with `h · h > 0`
-(`TauCeti.SeibergWitten.baseChange_one_tmul_two_smul_sub_ne_zero_mappingTorus`), with no
+$`d(e) \ge 0` has $`l \cdot h \ne 0` for every class $`h` with $`h \cdot h > 0`
+({forward}`TauCeti.SeibergWitten.baseChange_one_tmul_two_smul_sub_ne_zero_mappingTorus`), with no
 nondegeneracy hypothesis: this specialises
-`TauCeti.SeibergWitten.exists_mem_baseChange_one_tmul_two_smul_sub_ne_zero_of_nonneg` to `Y_φ`.
+{name}`TauCeti.SeibergWitten.exists_mem_baseChange_one_tmul_two_smul_sub_ne_zero_of_nonneg` to
+$`Y_{\varphi}`.
 -/
 
 public section
@@ -50,18 +56,23 @@ variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [NormedSpace ℝ E'] [FiniteDimensional ℝ E'] [ChartedSpace E' N]
   (o' : HomologicalOrientation N E' 3) (hn' : finrank ℝ E' = 3) (g : N ≃ₜ MappingTorus φ)
 
-/-- **Nonpullback labels with `d(e) ≥ 0` on `(ℝ / pℤ) × Y_φ` pair nontrivially with every positive
-class.** Let `φ` be an orientation-preserving homeomorphism of a closed connected oriented surface
-with `det (1 - φ_*) ≠ 0` on `H₁(F; ℤ)`, so that `b₁(Y_φ) = 1`, and let `[Y_φ] = g_*[N]_ℤ` be the
-fundamental class carried by a homeomorphism `g : N ≃ₜ Y_φ` from a closed oriented three-manifold.
-Let `κ` be pulled back from `Y_φ`, let `e` not be pulled back from `Y_φ`, and let
-`d(e) = e · e - κ · e ≥ 0` against `[ℝ / pℤ] × [Y_φ]`. Then `l = 2e - κ` has `l · h ≠ 0` for every
-class `h` of `K ⊗[ℤ] H²((ℝ / pℤ) × Y_φ; ℤ)` with `h · h > 0`. Here the scalar extension of the
-pairing is nondegenerate with positive index one, so the line through `h` is a maximal
-positive-definite subspace. If `K = ℝ`, `[ℝ / pℤ] × [Y_φ]` is the fundamental class of the
-product, and `ℝ ⊗[ℤ] H²(X; ℤ) = H²(X; ℝ)` carries `h` to the class of a self-dual harmonic form of
-a metric (none of these identifications is proved here), this says that `l⁺ ≠ 0` for every
-metric: the wall value `-2π l · [ω_g]` of the unperturbed equations never vanishes. -/
+/-- *Nonpullback labels with $`d(e) \ge 0` on $`(\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}` pair
+nontrivially with every positive class.* Let {lean}`φ` be an orientation-preserving homeomorphism of
+a closed connected oriented surface with $`\det(1 - \varphi_*) \ne 0` on $`H_1(F; \mathbb{Z})`, so
+that $`b_1(Y_{\varphi}) = 1`, and let $`[Y_{\varphi}] = g_*[N]_{\mathbb{Z}}` be the fundamental
+class carried by a homeomorphism $`g \colon N \simeq_{\mathrm{t}} Y_{\varphi}` from a closed
+oriented three-manifold. Let {lean}`κ` be pulled back from $`Y_{\varphi}`, let {lean}`e` not be
+pulled back from $`Y_{\varphi}`, and let $`d(e) = e \cdot e - \kappa \cdot e \ge 0` against
+$`[\mathbb{R} / p\mathbb{Z}] \times [Y_{\varphi}]`. Then $`l = 2e - \kappa` has $`l \cdot h \ne 0`
+for every class {lean}`h` of
+$`K \otimes_{\mathbb{Z}} H^2((\mathbb{R} / p\mathbb{Z}) \times Y_{\varphi}; \mathbb{Z})` with
+$`h \cdot h > 0`. Here the scalar extension of the pairing is nondegenerate with positive index one,
+so the line through {lean}`h` is a maximal positive-definite subspace. If $`K = \mathbb{R}`,
+$`[\mathbb{R} / p\mathbb{Z}] \times [Y_{\varphi}]` is the fundamental class of the product, and
+$`\mathbb{R} \otimes_{\mathbb{Z}} H^2(X; \mathbb{Z}) = H^2(X; \mathbb{R})` carries {lean}`h` to the
+class of a self-dual harmonic form of a metric (none of these identifications is proved here), this
+says that $`l^+ \ne 0` for every metric: the wall value $`-2\pi l \cdot [\omega_g]` of the
+unperturbed equations never vanishes. -/
 theorem baseChange_one_tmul_two_smul_sub_ne_zero_mappingTorus (p : ℝ) [Fact (0 < p)]
     (hφ : o.mapFundamentalClass hn ⟨φ, φ.continuous⟩ = o.fundamentalClass hn)
     (hdet : (LinearMap.id -

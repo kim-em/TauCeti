@@ -10,54 +10,59 @@ import TauCeti.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.Calculus.DifferentialForm.Regularity
 import TauCeti.Topology.Order.Compact
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness modulo gauge for blown-up solutions on balls
 
 Taubes's compactness theorem for blown-up large-parameter Seiberg–Witten fields
-(`TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale` and its
-smooth version) is stated for fields defined and regular on the whole flat chart `V`. Actual
+({name}`TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale` and its
+smooth version) is stated for fields defined and regular on the whole flat chart $`V`. Actual
 solutions on a symplectic four-manifold are read in charts, such as the Darboux charts of
-`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DarbouxChart`, so they are only defined on balls. This
-file proves the compactness theorem for such fields.
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DarbouxChart`, so they are only defined
+on balls. This file proves the compactness theorem for such fields.
 
-Let the fields `(b n, (α n j)ⱼ)` be regular on the balls `ball (x n) (δ n)`, and blow them up by
-`h n` about `x n`. Suppose the blown-up radii `δ n / |h n|` tend to infinity, in the form
-`∀ R, ∀ᶠ n, |h n| * R < δ n`. Then every ball `ball 0 R` of the blown-up picture lies in the domain
-of the blown-up fields for all large `n`. So the uniform bounds on the blown-up curvatures and
-covariant derivatives are only asked for all large `n` on each ball, and the equations at each
-blown-up point only for all large `n`. The conclusion is that of the theorem on `V`: along a
-subsequence the blown-up fields in radial gauge centred at the origin converge locally uniformly on
-the whole of `V`, and the limit solves the unforced flat limiting equations
-(`TauCeti.SeibergWitten.`
-`exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn`, and
-`TauCeti.SeibergWitten.`
-`exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn` in every
-order).
+Let the fields $`(b n, (\alpha n j)_j)` be regular on the balls
+$`\operatorname{ball}(x(n), \delta(n))`, and blow them up by $`h(n)` about $`x(n)`. Suppose the
+blown-up radii $`\delta n / |h n|` tend to infinity, in the form
+$`\forall R, \forall^{\mathsf{f}} n, |h(n)| \cdot R < \delta(n)`. Then every ball
+$`\operatorname{ball}(0, R)` of the blown-up picture lies in the domain of the blown-up fields for
+all large $`n`. So the uniform bounds on the blown-up curvatures and covariant derivatives are only
+asked for all large $`n` on each ball, and the equations at each blown-up point only for all large
+$`n`. The conclusion is that of the theorem on $`V`: along a subsequence the blown-up fields in
+radial gauge centred at the origin converge locally uniformly on the whole of $`V`, and the limit
+solves the unforced flat limiting equations (TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn)}`exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn`,
+and TauCeti.SeibergWitten.
+{forward (full := TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn)}`exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn`
+in every order).
 
-The proof cuts the fields off. A field regular on `ball (x n) (δ n)` agrees near every point of
-`ball (x n) (δ n / 2)` with a field regular on `V`
-(`ContDiffOn.exists_contDiff_eventuallyEq_on_isClosed`). On each blown-up ball `ball 0 R` the
-cut-off fields eventually agree with the original ones near every point, so they solve the same
-equations at each blown-up point for all large `n`, and they satisfy the same bounds there. For the
-finitely many remaining indices the bounds hold on the bounded ball by continuity. The theorem on
-`V` applies to the cut-off fields. The radial gauge and the radial connection on `ball 0 R` only see
-the connection on that ball (`Set.EqOn.radialGauge`, `Set.EqOn.radialConnection`), so on each ball
-the fields in radial gauge eventually agree with those of the cut-off fields, and they converge to
-the same limit.
+The proof cuts the fields off. A field regular on $`\operatorname{ball}(x(n), \delta(n))` agrees
+near every point of $`\operatorname{ball}(x(n), \delta(n) / 2)` with a field regular on $`V`
+({name}`ContDiffOn.exists_contDiff_eventuallyEq_on_isClosed`). On each blown-up ball
+$`\operatorname{ball}(0, R)` the cut-off fields eventually agree with the original ones near every
+point, so they solve the same equations at each blown-up point for all large $`n`, and they satisfy
+the same bounds there. For the finitely many remaining indices the bounds hold on the bounded ball
+by continuity. The theorem on $`V` applies to the cut-off fields. The radial gauge and the radial
+connection on $`\operatorname{ball}(0, R)` only see the connection on that ball
+({name}`Set.EqOn.radialGauge`, {name}`Set.EqOn.radialConnection`), so on each ball the fields in
+radial gauge eventually agree with those of the cut-off fields, and they converge to the same limit.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.`
-  `exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn`: Taubes's
-  compactness modulo gauge for blown-up solutions on balls whose blown-up radii tend to infinity.
-* `TauCeti.SeibergWitten.`
-  `exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn`: the same
-  in every order, with a smooth limit.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn)}`exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn`:
+  Taubes's compactness modulo gauge for blown-up solutions on balls whose blown-up radii tend to
+  infinity.
+* TauCeti.SeibergWitten.
+  {forward (full := TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn)}`exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn`:
+  the same in every order, with a smooth limit.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: From the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (Proposition 4.2).
 -/
 
@@ -74,14 +79,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   {ρ : CliffordAlgebra Q →ₐ[ℝ] Module.End ℂ W} (hkl : 2 + 2 = finrank ℝ V)
   {ν κ : Type*} [Fintype ν] [Fintype κ]
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance instFiniteDimensionalRealRescalingBallCompactness : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
 omit [Fintype κ] in
-/-- The cut-off of the fields: fields regular on the balls `ball (x n) (δ n)` agree with fields
-regular on `V` near `x n + h n • z` for every `z` in a blown-up ball `ball 0 R`, for all large `n`,
-when the blown-up radii tend to infinity. So do the blown-up fields near `z`. -/
+/-- The cut-off of the fields: fields regular on the balls $`\operatorname{ball}(x(n), \delta(n))`
+agree with fields regular on {lean}`V` near $`x n + h n \cdot z` for every $`z` in a blown-up ball
+{forward_lean}`ball 0 R`, for all large $`n`, when the blown-up radii tend to infinity. So do the
+blown-up fields near $`z`. -/
 private theorem exists_contDiff_eventuallyEq_rescale {N N' : ℕ∞} {h δ : ℕ → ℝ}
     {x : ℕ → V} {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → κ → V → ℂ}
     (hδ : ∀ R, ∀ᶠ n in atTop, |h n| * R < δ n)
@@ -118,9 +124,9 @@ private theorem exists_contDiff_eventuallyEq_rescale {N N' : ℕ∞} {h δ : ℕ
     fun z hz ↦ by simp only [(hbb n _ (hz' z hz)).eq_of_nhds],
     fun j z hz ↦ (hαα n j _ (hz' z hz)).eq_of_nhds⟩
 
-/-- The curvature bounds of finitely many orders `m ∈ s` pass, on every ball about the origin, from
-blown-up connections `B n` holding for all large `n` to connections `B' n` that eventually agree
-with them on that ball and whose curvature derivatives are continuous, for all `n`. -/
+/-- The curvature bounds of finitely many orders $`m \in s` pass, on every ball about the origin,
+from blown-up connections $`B(n)` holding for all large $`n` to connections $`B'(n)` that eventually
+agree with them on that ball and whose curvature derivatives are continuous, for all $`n`. -/
 private theorem exists_forall_norm_iteratedFDeriv_extDeriv_le {s : Set ℕ} (hs : s.Finite)
     {B B' : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ}
     (hB' : ∀ n, ∀ m ∈ s, Continuous fun z ↦ ‖iteratedFDeriv ℝ m (extDeriv (B' n)) z‖)
@@ -136,10 +142,10 @@ private theorem exists_forall_norm_iteratedFDeriv_extDeriv_le {s : Set ℕ} (hs 
   exact hn m hm z hz
 
 omit [Fintype κ] in
-/-- The bounds on the iterated covariant derivatives of finitely many orders `m ∈ s` pass, on every
-ball about the origin, from blown-up pairs `(B n, A n)` holding for all large `n` to pairs
-`(B' n, A' n)` that eventually agree with them on that ball and whose iterated covariant
-derivatives are continuous, for all `n`. -/
+/-- The bounds on the iterated covariant derivatives of finitely many orders $`m \in s` pass, on
+every ball about the origin, from blown-up pairs $`(B(n), A(n))` holding for all large $`n` to pairs
+$`(B'(n), A'(n))` that eventually agree with them on that ball and whose iterated covariant
+derivatives are continuous, for all $`n`. -/
 private theorem exists_forall_norm_iteratedCovariantDeriv_le [Finite κ] {s : Set ℕ} (hs : s.Finite)
     {B B' : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {A A' : ℕ → κ → V → ℂ}
     (hA' : ∀ n j, ∀ m ∈ s, Continuous fun z ↦ ‖iteratedCovariantDeriv (B' n) (A' n j) m z‖)
@@ -233,25 +239,30 @@ private theorem tendstoLocallyUniformly_radialGauge_congr {B B' : ℕ → V → 
     exact fun y hy ↦
       ((eventuallyEq_of_mem (isOpen_ball.mem_nhds hy) hU).iteratedFDeriv ℝ m).eq_of_nhds
 
-/-- **Taubes's compactness modulo gauge for blown-up solutions on balls.** Let `(b n, ∑ⱼ αₙⱼ wⱼ)`
-be fields on the balls `ball (x n) (δ n)` of `V`, the connection forms of class `C^(k+2)` and the
-spinor coefficients of class `C^(l+1)` there, with `1 ≤ k` and `1 ≤ l ≤ k + 1`, and let
-`h n ^ 2 * r n = 1 / 2`. Blow them up by `h n` about `x n`: `Bₙ z = h n • b n (x n + h n • z)`,
-`Aₙⱼ z = αₙⱼ (x n + h n • z)`, and suppose the blown-up radii `δ n / |h n|` tend to infinity, in the
-form `∀ R, ∀ᶠ n, |h n| * R < δ n`. Suppose that
+/-- *Taubes's compactness modulo gauge for blown-up solutions on balls.* Let
+$`(b(n), \sum_j \alpha_{nj} w_j)` be fields on the balls $`\operatorname{ball}(x(n), \delta(n))` of
+{lean}`V`, the connection forms of class $`C^{k+2}` and the spinor coefficients of class $`C^{l+1}`
+there, with $`1 \le k` and $`1 \le l \le k + 1`, and let $`h(n)^2 \cdot r(n) = 1 / 2`. Blow them up
+by $`h(n)` about $`x(n)`: $`B_n(z) = h(n) \cdot b(n)(x(n) + h(n) \cdot z)`,
+$`A_{nj}(z) = \alpha_{nj}(x(n) + h(n) \cdot z)`, and suppose the blown-up radii $`\delta n / |h n|`
+tend to infinity, in the form $`\forall R, \forall^{\mathsf{f}} n, |h(n)| \cdot R < \delta(n)`.
+Suppose that
 
-* at each point `y`, for all large `n`, the fields solve the large-parameter equations
-  `∑ₖ ∑ⱼ (∇_{b n} αₙⱼ)(eₖ) c(eₖ) wⱼ = 0`, `F + ⋆F = (r n / 4) ω - q(√(r n) ∑ⱼ αₙⱼ wⱼ) - η n` at
-  `x n + h n • y`, with blown-up forcing `h n ^ 2 • η n (x n + h n • y) → 0`;
-* on every ball about the origin, for all large `n`, the derivatives of order at most `k + 1` of the
-  blown-up curvatures `dBₙ` and the iterated covariant derivatives `∇ʲ_{Bₙ} Aₙⱼ` of order at most
-  `l + 1` are bounded uniformly in `n` and `j`.
+* at each point $`y`, for all large $`n`, the fields solve the large-parameter equations
+  $`\sum_k \sum_j (\nabla_{b(n)} \alpha_{nj})(e_k)\, c(e_k)\, w_j = 0`,
+  $`F + \star F = (r(n) / 4)\, \omega - q(\sqrt{r(n)} \sum_j \alpha_{nj} w_j) - \eta(n)` at
+  $`x n + h n \cdot y`, with blown-up forcing $`h(n)^2 \cdot \eta(n)(x(n) + h(n) \cdot y) \to 0`;
+* on every ball about the origin, for all large $`n`, the derivatives of order at most $`k + 1` of
+  the blown-up curvatures $`dB_n` and the iterated covariant derivatives $`\nabla^j_{B_n} A_{nj}` of
+  order at most $`l + 1` are bounded uniformly in $`n` and $`j`.
 
 Then along a subsequence the blown-up fields in radial gauge centred at the origin converge on all
-of `V`: the radial connections `K (dBₙ)` with their derivatives of order at most `k`, and the
-transformed sections `(uₙ Aₙⱼ)ⱼ`, `uₙ = exp (i K Bₙ)`, with their derivatives of order at most `l`,
-locally uniformly. The limit `(b', α')` is of class `Cᵏ × Cˡ` and solves the unforced flat limiting
-equations `∑ₖ ∑ⱼ (∇_{b'} α'ⱼ)(eₖ) c(eₖ) wⱼ = 0`, `F + ⋆F = ω / 8 - q(∑ⱼ α'ⱼ wⱼ) / 2` everywhere. -/
+of {lean}`V`: the radial connections $`K(dB_n)` with their derivatives of order at most {lean}`k`,
+and the transformed sections $`(u_n A_{nj})_j`, $`u_n = \exp(i(K, B_n))`, with their derivatives of
+order at most {lean}`l`, locally uniformly. The limit $`(b', \alpha')` is of class $`C^k \times C^l`
+and solves the unforced flat limiting equations
+$`\sum_k \sum_j (\nabla_{b'} \alpha'_j)(e_k)\, c(e_k)\, w_j = 0`,
+$`F + \star F = \omega / 8 - q(\sum_j \alpha'_j w_j) / 2` everywhere. -/
 theorem exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn (e : ν → V)
     (w : κ → positiveHalfSpinors o ρ) (ω : ⋀[ℝ]^2 V) {h r δ : ℕ → ℝ} {x : ℕ → V}
     {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → κ → V → ℂ} {η : ℕ → V → ⋀[ℝ]^2 V} {k l : ℕ}
@@ -326,24 +337,28 @@ theorem exists_strictMono_tendstoLocallyUniformly_radialGauge_rescale_of_contDif
       (b₀ := iteratedFDeriv ℝ m b')).2 (hconvα m hm),
     hflat⟩
 
-/-- **Smooth compactness modulo gauge for blown-up solutions on balls.** Let `(b n, ∑ⱼ αₙⱼ wⱼ)` be
-fields smooth on the balls `ball (x n) (δ n)` of `V`, with `h n ^ 2 * r n = 1 / 2`, blown up by
-`h n` about `x n`: `Bₙ z = h n • b n (x n + h n • z)`, `Aₙⱼ z = αₙⱼ (x n + h n • z)`, and suppose
-the blown-up radii `δ n / |h n|` tend to infinity, in the form `∀ R, ∀ᶠ n, |h n| * R < δ n`.
+/-- *Smooth compactness modulo gauge for blown-up solutions on balls.* Let
+$`(b(n), \sum_j \alpha_{nj} w_j)` be fields smooth on the balls
+$`\operatorname{ball}(x(n), \delta(n))` of {lean}`V`, with $`h(n)^2 \cdot r(n) = 1 / 2`, blown up by
+$`h(n)` about $`x(n)`: $`B_n(z) = h(n) \cdot b(n)(x(n) + h(n) \cdot z)`,
+$`A_{nj}(z) = \alpha_{nj}(x(n) + h(n) \cdot z)`, and suppose the blown-up radii $`\delta n / |h n|`
+tend to infinity, in the form $`\forall R, \forall^{\mathsf{f}} n, |h(n)| \cdot R < \delta(n)`.
 Suppose that
 
-* at each point `y`, for all large `n`, the fields solve the large-parameter equations
-  `∑ₖ ∑ⱼ (∇_{b n} αₙⱼ)(eₖ) c(eₖ) wⱼ = 0`, `F + ⋆F = (r n / 4) ω - q(√(r n) ∑ⱼ αₙⱼ wⱼ) - η n` at
-  `x n + h n • y`, with blown-up forcing `h n ^ 2 • η n (x n + h n • y) → 0`;
-* for every order `m` and on every ball about the origin, for all large `n`, the derivatives of
-  order `m` of the blown-up curvatures `dBₙ` and the iterated covariant derivatives `∇ᵐ_{Bₙ} Aₙⱼ`
-  are bounded uniformly in `n` and `j`.
+* at each point $`y`, for all large $`n`, the fields solve the large-parameter equations
+  $`\sum_k \sum_j (\nabla_{b(n)} \alpha_{nj})(e_k)\, c(e_k)\, w_j = 0`,
+  $`F + \star F = (r(n) / 4)\, \omega - q(\sqrt{r(n)} \sum_j \alpha_{nj} w_j) - \eta(n)` at
+  $`x n + h n \cdot y`, with blown-up forcing $`h(n)^2 \cdot \eta(n)(x(n) + h(n) \cdot y) \to 0`;
+* for every order $`m` and on every ball about the origin, for all large $`n`, the derivatives of
+  order $`m` of the blown-up curvatures $`dB_n` and the iterated covariant derivatives
+  $`\nabla^m_{B_n} A_{nj}` are bounded uniformly in $`n` and $`j`.
 
-Then along one subsequence the blown-up fields in radial gauge centred at the origin converge on
-all of `V` in every order: the radial connections `K (dBₙ)` and the transformed sections
-`(uₙ Aₙⱼ)ⱼ`, `uₙ = exp (i K Bₙ)`, with their derivatives of every order, locally uniformly. The
-limit `(b', α')` is smooth and solves the unforced flat limiting equations
-`∑ₖ ∑ⱼ (∇_{b'} α'ⱼ)(eₖ) c(eₖ) wⱼ = 0`, `F + ⋆F = ω / 8 - q(∑ⱼ α'ⱼ wⱼ) / 2` everywhere. -/
+Then along one subsequence the blown-up fields in radial gauge centred at the origin converge on all
+of {lean}`V` in every order: the radial connections $`K(dB_n)` and the transformed sections
+$`(u_n A_{nj})_j`, $`u_n = \exp(i(K, B_n))`, with their derivatives of every order, locally
+uniformly. The limit $`(b', \alpha')` is smooth and solves the unforced flat limiting equations
+$`\sum_k \sum_j (\nabla_{b'} \alpha'_j)(e_k)\, c(e_k)\, w_j = 0`,
+$`F + \star F = \omega / 8 - q(\sum_j \alpha'_j w_j) / 2` everywhere. -/
 theorem exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale_of_contDiffOn
     (e : ν → V) (w : κ → positiveHalfSpinors o ρ) (ω : ⋀[ℝ]^2 V) {h r δ : ℕ → ℝ} {x : ℕ → V}
     {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → κ → V → ℂ} {η : ℕ → V → ⋀[ℝ]^2 V}

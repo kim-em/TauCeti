@@ -7,46 +7,57 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Residual
 public import TauCeti.Analysis.PDE.Vortex.Graft
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residual of the physical section at a moving initial vortex graft
 
 Taubes's initial approximate Seiberg–Witten solution near a pseudoholomorphic curve is a moving
-family of plane vortices inserted into the exterior vacuum of the normal disc by a cutoff. In a
-flat chart `V = ℂ_base × ℂ_normal` this is the family of grafts
+family of plane vortices inserted into the exterior vacuum of the normal disc by a cutoff. In a flat
+chart $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` this is the family of
+grafts
 
-`Φ (w, z) = x_ref (z) + χ_R (z) (y_{σ w} (z) - x_ref (z))`,  `χ_R (z) = φ (z / R)`,
+$`\Phi(w, z) = x_{\mathrm{ref}}(z) + \chi_R(z)\,(y_{\sigma w}(z) - x_{\mathrm{ref}}(z))`,
+$`\chi_R (z) = \varphi (z / R)`,
 
-of the normalized plane vortices `y_{σ w}` with divisor coordinates `σ w` into the reference field
-`x_ref`, the vacuum of winding `m` outside a disc (`TauCeti.Vortex.vortexGraft`), for a bump
-function `φ` equal to one on the ball of radius `φ.rIn`. Its pair at scale `h = (2r)^(-1/2)`
-(`TauCeti.SeibergWitten.scaledFamilyConnection`, `TauCeti.SeibergWitten.scaledFamilySpinor`) is
-the vortex where `|z| ≤ φ.rIn R h` and the vacuum where `|z| ≥ φ.rOut R h`.
+of the normalized plane vortices $`y_{\sigma w}` with divisor coordinates $`\sigma w` into the
+reference field $`x_{\mathrm{ref}}`, the vacuum of winding $`m` outside a disc
+({name}`TauCeti.Vortex.vortexGraft`), for a bump function $`\varphi` equal to one on the ball of
+radius $`r_{\mathrm{in}}` ({name}`ContDiffBump.rIn`). Its pair at scale $`h = (2r)^{-1/2}`
+({name}`TauCeti.SeibergWitten.scaledFamilyConnection`,
+{name}`TauCeti.SeibergWitten.scaledFamilySpinor`) is the vortex where
+$`|z| \le r_{\mathrm{in}} R h`, with $`r_{\mathrm{in}}` the {name}`ContDiffBump.rIn` of $`\varphi`
+and the vacuum where $`|z| \ge r_{\mathrm{out}} R h`, with $`r_{\mathrm{out}}` the
+{name}`ContDiffBump.rOut` of $`\varphi`.
 
-The slices of `Φ` are not vortices on the cutoff annulus, so the residual of the physical section
-at the pair has, besides `h` times the defect of the base coupling `P = pairedBaseCoupling (D_w Φ)`,
-the defect of the slices
-(`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_add`). That defect is the
-cutoff error of the graft, which is `O(exp (-c φ.rIn R))` for every rate `c < 1 / 2`, uniformly
-over a bounded window of divisor coordinates
-(`TauCeti.Vortex.exists_norm_iteratedFDeriv_equation_vortexGraft_bump_comp_inv_smul_le_mul_exp`).
-Hence, uniformly over the scale `h`, over the window and over the point,
+The slices of $`\Phi` are not vortices on the cutoff annulus, so the residual of the physical
+section at the pair has, besides $`h` times the defect of the base coupling
+$`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))`, the defect of the slices
+({name}`TauCeti.SeibergWitten.flatPhysicalSection_scaledFamily_zero_zero_eq_add`). That defect is
+the cutoff error of the graft, which is $`O(\exp(-c\, r_{\mathrm{in}} R))`, with $`r_{\mathrm{in}}`
+the {name}`ContDiffBump.rIn` of $`\varphi` for every rate $`c < 1 / 2`, uniformly over a bounded
+window of divisor coordinates
+({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_equation_vortexGraft_bump_comp_inv_smul_le_mul_exp`).
+Hence, uniformly over the scale $`h`, over the window and over the point,
 
-`‖S_h(0, 0)(y) - h D_base (P (w(y), z(y) / h))‖ ≤ K exp (-c φ.rIn R)`
+$`\| S_h(0, 0)(y) - h\, D_{\mathrm{base}}(P(w(y), z(y) / h)) \| \le K \exp(-c\, r_{\mathrm{in}} R)`,
+with $`r_{\mathrm{in}}` the {name}`ContDiffBump.rIn` of $`\varphi`
 
-(`TauCeti.SeibergWitten.exists_norm_flatPhysicalSection_scaledFamily_vortexGraft_sub_le`): the
-residual of the graft is that of the moving vortices, up to an error smaller than every power of
-the radius `R` of the cutoff in vortex units.
+({forward}`TauCeti.SeibergWitten.exists_norm_flatPhysicalSection_scaledFamily_vortexGraft_sub_le`):
+the residual of the graft is that of the moving vortices, up to an error smaller than every power of
+the radius $`R` of the cutoff in vortex units.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_norm_flatPhysicalSection_scaledFamily_vortexGraft_sub_le`: the
-  residual of the moving initial vortex graft at scale `h` is `h` times the defect of its base
+* {forward}`TauCeti.SeibergWitten.exists_norm_flatPhysicalSection_scaledFamily_vortexGraft_sub_le`:
+  the residual of the moving initial vortex graft at scale $`h` is $`h` times the defect of its base
   coupling, up to an exponentially small error in the cutoff radius.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -74,13 +85,15 @@ variable (hQ : ∀ v, Q v = -‖v‖ ^ 2) (hkl : 2 + 2 = finrank ℝ V)
   {u₀ : positiveHalfSpinors o ρ} (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
 include hQ hkl he h₀ h₂ hρ hu₀
 
-/-- **The residual of the moving initial vortex graft.** Let `m ≥ 1`, let `S` be a bounded set of
-divisor coordinates, `φ` a bump function on `ℂ`, and `c < 1 / 2` a rate. There is `K` such that for
-every radius `R > 0` with `f.rOut < (φ.rIn R)²`, every differentiable family `σ` of divisor
-coordinates with values in `S`, every scale `h ≠ 0` and every point `y`, the physical section at
-scale `h`, with no forcing, at the pair of the grafts `Φ (w, z)` of `y_{σ w}` with the cutoff
-`z ↦ φ (z / R)` and the increments `(0, 0)` differs from `h` times the defect of the base coupling
-`P = pairedBaseCoupling (D_w Φ)` at `(w(y), z(y) / h)` by at most `K exp (-c φ.rIn R)`. -/
+/-- *The residual of the moving initial vortex graft.* Let $`m \ge 1`, let {lean}`S` be a bounded
+set of divisor coordinates, {lean}`φ` a bump function on $`\mathbb{C}`, and $`c < 1 / 2` a rate.
+There is $`K` such that for every radius $`R > 0` with
+$`r_{\mathrm{out}}(f) < (r_{\mathrm{in}}(\varphi) R)^2`, every differentiable family $`\sigma` of
+divisor coordinates with values in {lean}`S`, every scale $`h \ne 0` and every point $`y`, the
+physical section at scale $`h`, with no forcing, at the pair of the grafts $`\Phi (w, z)` of
+$`y_{\sigma w}` with the cutoff $`z \mapsto \varphi (z / R)` and the increments $`(0, 0)` differs
+from $`h` times the defect of the base coupling $`P = \operatorname{pairedBaseCoupling}(D_w(\Phi))`
+at $`(w(y), z(y) / h)` by at most $`K \exp(-c \,\cdot` {lean}`φ.rIn` $`\cdot R)`. -/
 theorem exists_norm_flatPhysicalSection_scaledFamily_vortexGraft_sub_le (hm : 0 < m)
     (f : ContDiffBump (0 : ℝ)) (φ : ContDiffBump (0 : ℂ)) {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) {c : ℝ} (hc : c < 1 / 2)

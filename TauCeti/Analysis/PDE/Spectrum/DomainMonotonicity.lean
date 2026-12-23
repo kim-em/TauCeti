@@ -8,29 +8,31 @@ module
 public import TauCeti.Analysis.PDE.Spectrum.Basic
 public import TauCeti.Analysis.PDE.EnergyForm.Restriction
 
+set_option doc.verso true
+
 /-!
 # Domain monotonicity of the first Dirichlet eigenvalue
 
-For nested nonempty open sets `U ⊆ Ω`, the first Dirichlet eigenvalue of a symmetric
-coercive energy form on `Ω` is at most its first Dirichlet eigenvalue on `U`. No boundary
-regularity or connectedness is needed: extension by zero embeds `H¹₀(U)` into `H¹₀(Ω)`
-and preserves both the energy and the `L²` norm.
+For nested nonempty open sets $`U \subseteq \Omega`, the first Dirichlet eigenvalue of a symmetric
+coercive energy form on $`\Omega` is at most its first Dirichlet eigenvalue on $`U`. No boundary
+regularity or connectedness is needed: extension by zero embeds $`H^1_0(U)` into $`H^1_0(\Omega)`
+and preserves both the energy and the $`L^2` norm.
 
-The result is stated for the existing `firstDirichletEigenvalue`, the reciprocal norm of
-the solution operator. It therefore also applies on unbounded open sets when the forms
-are coercive, even if the spectral bottom is not attained. On bounded nonempty open sets
-these quantities are actual eigenvalues. Nonemptiness of `U` is essential: on the empty
-set the solution operator is zero and its reciprocal norm has the default value zero.
+The result is stated for the existing {name}`TauCeti.PDE.firstDirichletEigenvalue`, the reciprocal
+norm of the solution operator. It therefore also applies on unbounded open sets when the forms are
+coercive, even if the spectral bottom is not attained. On bounded nonempty open sets these
+quantities are actual eigenvalues. Nonemptiness of $`U` is essential: on the empty set the solution
+operator is zero and its reciprocal norm has the default value zero.
 
-The coefficients are the same on the two domains. Coefficient boundedness, coercivity and
-symmetry need only be supplied on `Ω`: boundedness restricts to `U`, and the other two
-properties pass to `U` under zero extension. In particular the theorem applies to
-`-Δ` on bounded open sets, with the coercivity data supplied by
-`exists_isCoercive_laplacian_of_isBounded`.
+The coefficients are the same on the two domains. Coefficient boundedness, coercivity and symmetry
+need only be supplied on $`\Omega`: boundedness restricts to $`U`, and the other two properties pass
+to $`U` under zero extension. In particular the theorem applies to $`-\Delta` on bounded open sets,
+with the coercivity data supplied by
+{name (scope := "TauCeti.Analysis.PDE.DirichletProblem.Poincare")}`TauCeti.PDE.exists_isCoercive_laplacian_of_isBounded`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 6.5: the Rayleigh principle for
+* L. C. Evans, _Partial Differential Equations_, Section 6.5: the Rayleigh principle for
   Dirichlet eigenvalues.
 -/
 
@@ -48,7 +50,7 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
 
-/-- **Domain monotonicity of the first Dirichlet eigenvalue.** Enlarging a nonempty domain
+/-- *Domain monotonicity of the first Dirichlet eigenvalue.* Enlarging a nonempty domain
 can only decrease the spectral bottom of a symmetric coercive Dirichlet form with fixed
 coefficients. Boundedness and boundary regularity of the domains are not required. -/
 theorem firstDirichletEigenvalue_le_of_domain_le (hU : U ≤ Omega)

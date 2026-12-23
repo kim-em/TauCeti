@@ -9,28 +9,31 @@ public import TauCeti.Analysis.PDE.Semilinear.PowerNonlinearity.Basic
 public import TauCeti.Analysis.InnerProductSpace.NormPow
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Estimates for the power nonlinearity
 
-The function `TauCeti.Semilinear.powerNonlinearity μ p`, `N(z) = μ |z|^{p-1} z`, occurs in both
-semilinear wave equations and nonlinear Schrödinger equations (with `p = α + 1`).
-For `p ≥ 1` we prove continuous real differentiability, compute the derivative and establish
-the pointwise estimate
-`|N(z) - N(w)| ≤ |μ| p max(|z|, |w|)^{p-1} |z-w|`.
-Hölder's inequality controls `N(f) - N(g)` in `L^{r/p}` by `f - g` in `L^r`, for `r ≥ 1`.
-In particular, `r = p + 1` gives the dual-space estimate used in the Duhamel contraction.
-These estimates allow the nonlinear term in Duhamel's formula to be treated by contraction.
-The exact norm formula `TauCeti.Semilinear.eLpNorm_powerNonlinearity` also gives the mapping
-property `L^{sp} → L^s` (`TauCeti.Semilinear.memLp_powerNonlinearity`).
+The function {forward_lean}`TauCeti.Semilinear.powerNonlinearity μ p`, $`N(z) = \mu |z|^{p-1} z`,
+occurs in both semilinear wave equations and nonlinear Schrödinger equations (with
+$`p = \alpha + 1`). For $`p \ge 1` we prove continuous real differentiability, compute the
+derivative and establish the pointwise estimate
+$`|N(z) - N(w)| \le |\mu| p \max(|z|, |w|)^{p-1} |z-w|`. Hölder's inequality controls $`N(f) - N(g)`
+in $`L^{r/p}` by $`f - g` in $`L^r`, for $`r \ge 1`. In particular, $`r = p + 1` gives the
+dual-space estimate used in the Duhamel contraction. These estimates allow the nonlinear term in
+Duhamel's formula to be treated by contraction. The exact norm formula
+{forward}`TauCeti.Semilinear.eLpNorm_powerNonlinearity` also gives the mapping property
+$`L^{sp} \to L^s` ({forward}`TauCeti.Semilinear.memLp_powerNonlinearity`).
 
-The nonlinearity is parametrised by the exponent `p` of `μ|z|^{p-1}z`; the Schrödinger
-power `α > 0` corresponds to `p = α + 1 > 1`. All Lebesgue estimates below hold on an arbitrary
-measure space.
+The nonlinearity is parametrised by the exponent $`p` of $`\mu|z|^{p-1}z`; the Schrödinger power
+$`\alpha > 0` corresponds to $`p = \alpha + 1 > 1`. All Lebesgue estimates below hold on an
+arbitrary measure space.
 
 ## References
 
-* T. Cazenave, *Semilinear Schrödinger Equations*, Courant Lecture Notes in Mathematics 10,
+* T. Cazenave, _Semilinear Schrödinger Equations_, Courant Lecture Notes in Mathematics 10,
   AMS, 2003, Proposition 3.2.5 and the estimates (4.6.6)–(4.6.7).
 -/
 
@@ -45,7 +48,7 @@ namespace TauCeti.Semilinear
 
 variable {μ p : ℝ}
 
-/-- The real derivative of `μ |z|^{p-1} z`, including at the origin. -/
+/-- The real derivative of $`\mu |z|^{p-1} z`, including at the origin. -/
 theorem hasFDerivAt_powerNonlinearity (μ : ℝ) (hp : 1 ≤ p) (z : ℂ) :
     HasFDerivAt (powerNonlinearity μ p)
       (μ • (‖z‖ ^ (p - 1) • ContinuousLinearMap.id ℝ ℂ +
@@ -53,7 +56,7 @@ theorem hasFDerivAt_powerNonlinearity (μ : ℝ) (hp : 1 ≤ p) (z : ℂ) :
   simpa only [Pi.smul_def, ← powerNonlinearity_eq_smul] using
     (TauCeti.hasFDerivAt_norm_rpow_smul_self (E := ℂ) (sub_nonneg.2 hp) z).const_smul μ
 
-/-- The derivative is bounded by `|μ| p |z|^{p-1}`. -/
+/-- The derivative is bounded by $`|\mu| p |z|^{p-1}`. -/
 theorem norm_fderiv_powerNonlinearity_le (μ : ℝ) (hp : 1 ≤ p) (z : ℂ) :
     ‖fderiv ℝ (powerNonlinearity μ p) z‖ ≤ |μ| * p * ‖z‖ ^ (p - 1) := by
   rw [funext (powerNonlinearity_eq_smul μ p),
@@ -80,13 +83,13 @@ theorem norm_powerNonlinearity_sub_le_add (μ : ℝ) (hp : 1 ≤ p) (z w : ℂ) 
   exact max_le (le_add_of_nonneg_right (norm_nonneg _))
     (le_add_of_nonneg_left (norm_nonneg _))
 
-/-- The power nonlinearity is continuous for every positive power `p`. -/
+/-- The power nonlinearity is continuous for every positive power {lean}`p`. -/
 theorem continuous_powerNonlinearity (μ : ℝ) (hp : 0 < p) :
     Continuous (powerNonlinearity μ p) := by
   simpa only [Pi.smul_def, ← powerNonlinearity_eq_smul] using
     (TauCeti.continuous_norm_rpow_smul_self (E := ℂ) (p := p - 1) (by linarith)).const_smul μ
 
-/-- For `p ≥ 1` the nonlinearity is continuously differentiable as a map of the real plane. -/
+/-- For $`p \ge 1` the nonlinearity is continuously differentiable as a map of the real plane. -/
 theorem contDiff_powerNonlinearity (μ : ℝ) (hp : 1 ≤ p) :
     ContDiff ℝ 1 (powerNonlinearity μ p) := by
   simpa only [Pi.smul_def, ← powerNonlinearity_eq_smul] using
@@ -103,7 +106,7 @@ section Lebesgue
 variable {X : Type*} [MeasurableSpace X] {ν : Measure X} {f g : X → ℂ}
 
 /-- The exact Lebesgue norm of the power nonlinearity. In particular the natural domain
-for its `L^s` norm is `L^{sp}`. -/
+for its $`L^s` norm is $`L^{sp}`. -/
 theorem eLpNorm_powerNonlinearity (μ : ℝ) (hp : 0 < p)
     (hf : AEStronglyMeasurable f ν) (s : ℝ≥0∞) :
     eLpNorm (fun x ↦ powerNonlinearity μ p (f x)) s ν =
@@ -119,7 +122,7 @@ theorem eLpNorm_powerNonlinearity (μ : ℝ) (hp : 0 < p)
       simpa only [Pi.smul_def, Pi.smul_apply, smul_eq_mul, Real.eNorm_eq_ofReal (abs_nonneg μ),
         eLpNorm_norm_rpow _ hf hp] using h
 
-/-- Applying the power nonlinearity sends `L^{sp}` into `L^s`. -/
+/-- Applying the power nonlinearity sends $`L^{sp}` into $`L^s`. -/
 theorem memLp_powerNonlinearity (μ : ℝ) (hp : 0 < p) {s : ℝ≥0∞}
     (hf : MemLp f (s * ENNReal.ofReal p) ν) :
     MemLp (fun x ↦ powerNonlinearity μ p (f x)) s ν := by
@@ -152,8 +155,8 @@ private theorem eLpNorm_powerNonlinearity_sub_le_smul (μ : ℝ) (hp : 1 ≤ p)
         eLpNorm_const_smul (|μ| * p)
           ((fun x ↦ (‖f x‖ + ‖g x‖) ^ (p - 1)) • (f - g)) s ν
 
-/-- The `L^{r/p}` norm of `N(f) - N(g)` is bounded by the `L^r` norm of `f - g`
-times a factor depending on the `L^r` norms of `f` and `g`, for finite real `r ≥ 1`. -/
+/-- The $`L^{r/p}` norm of $`N(f) - N(g)` is bounded by the $`L^r` norm of $`f - g` times a factor
+depending on the $`L^r` norms of {lean}`f` and {lean}`g`, for finite real $`r \ge 1`. -/
 theorem eLpNorm_powerNonlinearity_sub_le (μ : ℝ) (hp : 1 ≤ p) {r : ℝ} (hr : 1 ≤ r)
     (hf : AEStronglyMeasurable f ν) (hg : AEStronglyMeasurable g ν) :
     eLpNorm (fun x ↦ powerNonlinearity μ p (f x) - powerNonlinearity μ p (g x))
@@ -194,9 +197,9 @@ theorem eLpNorm_powerNonlinearity_sub_le (μ : ℝ) (hp : 1 ≤ p) {r : ℝ} (hr
       exact (eLpNorm_add_le (by simpa using hr : (1 : ℝ≥0∞) ≤ ENNReal.ofReal r)).trans_eq
         (by rw [eLpNorm_norm f hf, eLpNorm_norm g hg])
 
-/-- The spatial estimate for the Duhamel contraction: the dual `L^{(p+1)/p}` norm of
-`N(f) - N(g)` is bounded by the `L^{p+1}` norm of `f - g` times a factor depending on the
-`L^{p+1}` norms of `f` and `g`. -/
+/-- The spatial estimate for the Duhamel contraction: the dual $`L^{(p+1)/p}` norm of
+$`N(f) - N(g)` is bounded by the $`L^{p+1}` norm of $`f - g` times a factor depending on the
+$`L^{p+1}` norms of {lean}`f` and {lean}`g`. -/
 theorem eLpNorm_powerNonlinearity_sub_le_dual (μ : ℝ) (hp : 1 ≤ p)
     (hf : AEStronglyMeasurable f ν) (hg : AEStronglyMeasurable g ν) :
     eLpNorm (fun x ↦ powerNonlinearity μ p (f x) - powerNonlinearity μ p (g x))

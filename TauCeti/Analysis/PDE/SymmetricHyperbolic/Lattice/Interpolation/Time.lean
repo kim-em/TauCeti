@@ -14,32 +14,51 @@ import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 import Mathlib.Topology.UnitInterval
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Topology.ContinuousMap.Ascoli
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Space-time interpolation of a sequence of grid functions
 
-For lattice functions `v 0, …, v N`, a mesh `h` and a time step `k`, `timeInterp h k N v` is the
-polygonal interpolation `TauCeti.polygonalInterpolation 0 k N` of the points
-`m ↦ interp h (v m) x`, where each `interp h (v m)` is multilinear on each spatial cell. For
-`k > 0` it equals `interp h (v m)` at the time `m k`, `m ≤ N` (`timeInterp_natCast_mul`), and
-is affine in `t` between two such times (`timeInterp_eq_of_mem_Icc`); at `t = 0` it is
-`interp h (v 0)` (`timeInterp_apply_zero`). Before `0` and after `N k` it decays to `0` within
-one step (`timeInterp_eq_of_le`, `timeInterp_eq_of_natCast_mul_le`). It is linear in the
-sequence `v` (`timeInterp_zero`, `timeInterp_add`, `timeInterp_neg`, `timeInterp_sub`,
-`timeInterp_smul`, `map_timeInterp`), and jointly continuous in `(t, x)`
-(`continuous_uncurry_timeInterp`).
-Through it the iterates of a difference scheme become functions on `[0, N k] × ℝⁿ`.
+For lattice functions $`v 0, \ldots, v N`, a mesh $`h` and a time step $`k`,
+$`\operatorname{timeInterp}(h, k, N, v)` is the polygonal interpolation
+{name}`TauCeti.polygonalInterpolation` with start $`0`, step $`k` and $`N` steps of the points
+$`m \mapsto \operatorname{interp}(h, v(m))(x)`, where each $`\operatorname{interp}(h, v(m))` is
+multilinear on each spatial cell. For $`k > 0` it equals $`\operatorname{interp}(h, v(m))` at the
+time $`m k`, $`m \le N`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_natCast_mul)}`timeInterp_natCast_mul`),
+and is affine in $`t` between two such times
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_eq_of_mem_Icc)}`timeInterp_eq_of_mem_Icc`);
+at $`t = 0` it is $`\operatorname{interp}(h, v(0))`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_apply_zero)}`timeInterp_apply_zero`).
+Before $`0` and after $`N k` it decays to $`0` within one step
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_eq_of_le)}`timeInterp_eq_of_le`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_eq_of_natCast_mul_le)}`timeInterp_eq_of_natCast_mul_le`).
+It is linear in the sequence $`v`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_zero)}`timeInterp_zero`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_add)}`timeInterp_add`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_neg)}`timeInterp_neg`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_sub)}`timeInterp_sub`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_smul)}`timeInterp_smul`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.map_timeInterp)}`map_timeInterp`), and
+jointly continuous in $`(t, x)`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.continuous_uncurry_timeInterp)}`continuous_uncurry_timeInterp`).
+Through it the iterates of a difference scheme become functions on $`[0, N k] \times \mathbb{R}^n`.
 
 Bounds on the values, on the forward differences in space and on the increments in time make the
-interpolant bounded and Lipschitz in `(t, x)` (`norm_timeInterp_le`, `norm_timeInterp_sub_le`),
-and it vanishes outside a box when the grid functions do (`timeInterp_eq_zero_of_lt_abs`). For a
-sequence of meshes with uniform such bounds and `N k ≥ T`, Arzelà–Ascoli gives a subsequence
-along which the interpolants converge uniformly on `[0, T] × ℝⁿ`
-(`exists_strictMono_tendstoUniformlyOn_timeInterp`).
+interpolant bounded and Lipschitz in $`(t, x)`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.norm_timeInterp_le)}`norm_timeInterp_le`,
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.norm_timeInterp_sub_le)}`norm_timeInterp_sub_le`),
+and it vanishes outside a box when the grid functions do
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.timeInterp_eq_zero_of_lt_abs)}`timeInterp_eq_zero_of_lt_abs`).
+For a sequence of meshes with uniform such bounds and $`N k \ge T`, Arzelà–Ascoli gives a
+subsequence along which the interpolants converge uniformly on $`[0, T] \times \mathbb{R}^n`
+({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.exists_strictMono_tendstoUniformlyOn_timeInterp)}`exists_strictMono_tendstoUniformlyOn_timeInterp`).
 
 ## References
 
-* F. John, *Partial Differential Equations*, 4th ed., Springer, 1982, Ch. 5 §3 (b).
+* F. John, _Partial Differential Equations_, 4th ed., Springer, 1982, Ch. 5 §3 (b).
 -/
 
 public section
@@ -54,10 +73,11 @@ section Module
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- The space-time interpolant `U(t, x)` of the time levels `v 0, …, v N` with mesh `h` in
-space and time step `k`: the polygonal interpolation in `t` of the interpolants `interp h (v m)`,
-which are multilinear on each spatial cell. For `k > 0` it passes through `interp h (v m)` at the
-times `m k`, `m ≤ N` (`timeInterp_natCast_mul`), and is affine in `t` between two such times. -/
+/-- The space-time interpolant $`U(t, x)` of the time levels $`v 0, \ldots, v N` with mesh {lean}`h`
+in space and time step {lean}`k`: the polygonal interpolation in {lean}`t` of the interpolants
+$`\operatorname{interp}(h, v(m))`, which are multilinear on each spatial cell. For $`k > 0` it
+passes through $`\operatorname{interp}(h, v(m))` at the times $`m k`, $`m \le N`
+({forward}`timeInterp_natCast_mul`), and is affine in {lean}`t` between two such times. -/
 noncomputable def timeInterp (h k : ℝ) (N : ℕ) (v : ℕ → (Fin n → ℤ) → E) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : E :=
   polygonalInterpolation 0 k N (fun m ↦ interp h (v m) x) t
@@ -68,7 +88,9 @@ theorem timeInterp_def (h k : ℝ) (N : ℕ) (v : ℕ → (Fin n → ℤ) → E)
     timeInterp h k N v t x = polygonalInterpolation 0 k N (fun m ↦ interp h (v m) x) t := by
   rw [timeInterp]
 
-/-- At the time `m k`, for `m ≤ N`, the space-time interpolant is the interpolant of `v m`. -/
+/-- At the time $`m k`, for $`m \le N`, the space-time interpolant is the interpolant of
+{lean}`v m`.
+-/
 @[simp]
 theorem timeInterp_natCast_mul (h : ℝ) {k : ℝ} (hk : 0 < k) {N m : ℕ} (hm : m ≤ N)
     (v : ℕ → (Fin n → ℤ) → E) (x : EuclideanSpace ℝ (Fin n)) :
@@ -76,14 +98,16 @@ theorem timeInterp_natCast_mul (h : ℝ) {k : ℝ} (hk : 0 < k) {N m : ℕ} (hm 
   simpa [timeInterp_def] using
     polygonalInterpolation_apply_grid (a := 0) (fun m ↦ interp h (v m) x) hk hm
 
-/-- At the time `0` the space-time interpolant is the interpolant of the initial level `v 0`. -/
+/-- At the time $`0` the space-time interpolant is the interpolant of the initial level {lean}`v 0`.
+-/
 @[simp]
 theorem timeInterp_apply_zero (h : ℝ) {k : ℝ} (hk : 0 < k) (N : ℕ) (v : ℕ → (Fin n → ℤ) → E)
     (x : EuclideanSpace ℝ (Fin n)) : timeInterp h k N v 0 x = interp h (v 0) x := by
   simpa only [Nat.cast_zero, zero_mul] using timeInterp_natCast_mul h hk N.zero_le v x
 
-/-- **The affine formula on a time step.** On `[m k, (m + 1) k]`, for `m < N`, the space-time
-interpolant is the affine segment from the interpolant of `v m` to that of `v (m + 1)`. -/
+/-- *The affine formula on a time step.* On $`[m k, (m + 1) k]`, for $`m < N`, the space-time
+interpolant is the affine segment from the interpolant of {lean}`v m` to that of {lean}`v (m + 1)`.
+-/
 theorem timeInterp_eq_of_mem_Icc (h : ℝ) {k : ℝ} (hk : 0 < k) {N m : ℕ} (hm : m < N)
     (v : ℕ → (Fin n → ℤ) → E) {t : ℝ} (ht : t ∈ Icc (m * k) ((m + 1) * k))
     (x : EuclideanSpace ℝ (Fin n)) :
@@ -93,17 +117,18 @@ theorem timeInterp_eq_of_mem_Icc (h : ℝ) {k : ℝ} (hk : 0 < k) {N m : ℕ} (h
     polygonalInterpolation_eq_of_mem_Icc (a := 0) (fun m ↦ interp h (v m) x) hk hm
       (by simpa using ht)
 
-/-- **Before the initial time.** For `t ≤ 0` the space-time interpolant is the interpolant of
-`v 0` scaled by `max 0 (1 - |t| / k)`, which decreases from `1` at `0` to `0` at `-k`. -/
+/-- *Before the initial time.* For $`t \le 0` the space-time interpolant is the interpolant of
+{lean}`v 0` scaled by {lean}`max 0 (1 - |t| / k)`, which decreases from $`1` at $`0` to $`0` at
+$`-k`. -/
 theorem timeInterp_eq_of_le (h : ℝ) {k : ℝ} (hk : 0 < k) (N : ℕ) (v : ℕ → (Fin n → ℤ) → E)
     {t : ℝ} (ht : t ≤ 0) (x : EuclideanSpace ℝ (Fin n)) :
     timeInterp h k N v t x = max 0 (1 - |t| / k) • interp h (v 0) x := by
   simpa only [timeInterp_def, sub_zero] using
     polygonalInterpolation_eq_of_le (N := N) (fun m ↦ interp h (v m) x) hk ht
 
-/-- **After the final time.** For `t ≥ N k` the space-time interpolant is the interpolant of
-`v N` scaled by `max 0 (1 - |t - N k| / k)`, which decreases from `1` at `N k` to `0` at
-`(N + 1) k`. -/
+/-- *After the final time.* For $`t \ge N k` the space-time interpolant is the interpolant of
+{lean}`v N` scaled by $`\max(0, 1 - |t - N k| / k)`, which decreases from $`1` at $`N k` to $`0` at
+$`(N + 1) k`. -/
 theorem timeInterp_eq_of_natCast_mul_le (h : ℝ) {k : ℝ} (hk : 0 < k) {N : ℕ}
     (v : ℕ → (Fin n → ℤ) → E) {t : ℝ} (ht : N * k ≤ t) (x : EuclideanSpace ℝ (Fin n)) :
     timeInterp h k N v t x = max 0 (1 - |t - N * k| / k) • interp h (v N) x := by
@@ -153,7 +178,8 @@ theorem timeInterp_sub (h k : ℝ) (N : ℕ) (v w : ℕ → (Fin n → ℤ) → 
   congr 1 with m
   simp
 
-/-- The space-time interpolant of a sequence scaled by `c` is the interpolant scaled by `c`. -/
+/-- The space-time interpolant of a sequence scaled by {lean}`c` is the interpolant scaled by
+{lean}`c`. -/
 @[simp]
 theorem timeInterp_smul (h k : ℝ) (N : ℕ) (c : ℝ) (v : ℕ → (Fin n → ℤ) → E) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : timeInterp h k N (c • v) t x = c • timeInterp h k N v t x := by
@@ -161,8 +187,8 @@ theorem timeInterp_smul (h k : ℝ) (N : ℕ) (c : ℝ) (v : ℕ → (Fin n → 
   congr 1 with m
   simp
 
-/-- **Support**: if every lattice cell meeting the support of one of the grid functions lies in
-the box `|xᵢ| ≤ R`, that is `h (|jᵢ| + 1) ≤ R` on the supports, then the space-time interpolant
+/-- *Support*: if every lattice cell meeting the support of one of the grid functions lies in the
+box $`|x_i| \le R`, that is $`h (|j_i| + 1) \le R` on the supports, then the space-time interpolant
 vanishes outside that box, at every time. -/
 theorem timeInterp_eq_zero_of_lt_abs {h k R : ℝ} (hh : 0 < h) {N : ℕ} {v : ℕ → (Fin n → ℤ) → E}
     (hv : ∀ m ≤ N, ∀ j ∈ support (v m), ∀ i, h * (|j i| + 1) ≤ R) (t : ℝ)
@@ -184,8 +210,8 @@ theorem timeInterp_eq_zero_of_lt_abs {h k R : ℝ} (hh : 0 < h) {N : ℕ} {v : �
   rw [interp_eq_zero_of_lt_abs hh (hJ m (Nat.lt_succ_iff.1 (Finset.mem_range.1 hm))) hxJ,
     smul_zero]
 
-/-- **Continuity.** The space-time interpolant of any sequence of lattice functions is jointly
-continuous in `(t, x)`, for every mesh and time step. -/
+/-- *Continuity.* The space-time interpolant of any sequence of lattice functions is jointly
+continuous in $`(t, x)`, for every mesh and time step. -/
 theorem continuous_uncurry_timeInterp [TopologicalSpace E] [ContinuousAdd E]
     [ContinuousSMul ℝ E] (h k : ℝ) (N : ℕ) (v : ℕ → (Fin n → ℤ) → E) :
     Continuous (uncurry (timeInterp h k N v)) := by
@@ -202,15 +228,15 @@ section Seminormed
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {h k C L M : ℝ} {N : ℕ}
   {v : ℕ → (Fin n → ℤ) → E}
 
-/-- **Bound**: the space-time interpolant is bounded by any bound on the grid functions. -/
+/-- *Bound*: the space-time interpolant is bounded by any bound on the grid functions. -/
 theorem norm_timeInterp_le (hk : 0 < k) (hC : ∀ m ≤ N, ∀ j, ‖v m j‖ ≤ C) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : ‖timeInterp h k N v t x‖ ≤ C := by
   rw [timeInterp_def]
   exact norm_polygonalInterpolation_le hk (fun m hm ↦ norm_interp_le h (hC m hm) x) t
 
-/-- **Lipschitz bound in space and time**: if the forward differences of the grid functions are
-bounded by `L h` and their increments by `M k`, then on `[0, N k] × ℝⁿ`
-`‖U(t, x) − U(s, y)‖ ≤ M |t − s| + L Σᵢ |xᵢ − yᵢ|`. -/
+/-- *Lipschitz bound in space and time*: if the forward differences of the grid functions are
+bounded by $`L h` and their increments by $`M k`, then on $`[0, N k] \times \mathbb{R}^n`
+$`\|U(t, x) - U(s, y)\| \le M |t - s| + L \Sigma_i |x_i - y_i|`. -/
 theorem norm_timeInterp_sub_le (hh : 0 < h) (hk : 0 < k)
     (hL : ∀ m ≤ N, ∀ i j, ‖v m (j + Pi.single i 1) - v m j‖ ≤ L * h)
     (hM : ∀ m < N, ∀ j, ‖v (m + 1) j - v m j‖ ≤ M * k) {s t : ℝ}
@@ -246,8 +272,9 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {h k T L M : ℝ} {N : ℕ}
   {v : ℕ → (Fin n → ℤ) → E}
 
-/-- With the time projected onto `[0, T] ⊆ [0, N k]`, the space-time interpolant is Lipschitz on
-`ℝ × ℝⁿ`, with a constant depending only on the bounds `L` and `M`. -/
+/-- With the time projected onto $`[0, T] \subseteq [0, N k]`, the space-time interpolant is
+Lipschitz on $`\mathbb{R} \times \mathbb{R}^n`, with a constant depending only on the bounds
+{lean}`L` and {lean}`M`. -/
 private theorem lipschitzWith_timeInterp_projIcc (hT : 0 ≤ T) (hTN : T ≤ N * k) (hh : 0 < h)
     (hk : 0 < k) (hL : ∀ m ≤ N, ∀ i j, ‖v m (j + Pi.single i 1) - v m j‖ ≤ L * h)
     (hM : ∀ m < N, ∀ j, ‖v (m + 1) j - v m j‖ ≤ M * k) :
@@ -273,12 +300,13 @@ private theorem lipschitzWith_timeInterp_projIcc (hT : 0 ≤ T) (hTN : T ≤ N *
     mul_le_mul_of_nonneg_left h2 (abs_nonneg L),
     mul_le_mul_of_nonneg_right (le_max_left (max M 0 + √n * |L|) 0) (dist_nonneg (x := p) (y := q))]
 
-/-- **Arzelà–Ascoli for space-time interpolants.** Let `h l, k l > 0` be meshes and time steps
-and `N l` numbers of steps with `N l * k l ≥ T`, and let the grid functions `v l m`, `m ≤ N l`,
-satisfy, uniformly in `l`, the hypotheses of `norm_timeInterp_le`, `norm_timeInterp_sub_le` and
-`timeInterp_eq_zero_of_lt_abs`, with values in a finite-dimensional space. Then along a
-subsequence the space-time interpolants converge uniformly on `[0, T] × ℝⁿ` to a function
-continuous there and vanishing outside the box `|xᵢ| ≤ R`. -/
+/-- *Arzelà–Ascoli for space-time interpolants.* Let $`h(l), k(l) > 0` be meshes and time steps and
+$`N(l)` numbers of steps with $`N(l) \cdot k(l) \ge T`, and let the grid functions $`v(l, m)`,
+$`m \le N l`, satisfy, uniformly in $`l`, the hypotheses of {name}`norm_timeInterp_le`,
+{name}`norm_timeInterp_sub_le` and {name}`timeInterp_eq_zero_of_lt_abs`, with values in a
+finite-dimensional space. Then along a subsequence the space-time interpolants converge uniformly on
+$`[0, T] \times \mathbb{R}^n` to a function continuous there and vanishing outside the box
+$`|x_i| \le R`. -/
 theorem exists_strictMono_tendstoUniformlyOn_timeInterp [FiniteDimensional ℝ E] {h k : ℕ → ℝ}
     {N : ℕ → ℕ} (hh : ∀ l, 0 < h l) (hk : ∀ l, 0 < k l) (hN : ∀ l, T ≤ N l * k l)
     {v : ℕ → ℕ → (Fin n → ℤ) → E} {R : ℝ} (hC : ∀ l, ∀ m ≤ N l, ∀ j, ‖v l m j‖ ≤ C)

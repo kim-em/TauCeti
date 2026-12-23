@@ -9,19 +9,23 @@ public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Quasilinear
 import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.LinearAlgebra.Matrix.PosDef.CoordinateBound
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous dominating cones of quasilinear symmetric hyperbolic systems
 
-At an admissible state `U`, the symbol `ζ₀ A⁰(U) + Σᵢ ζᵢ Aⁱ(U)` of a quasilinear symmetric
-hyperbolic system is positive semidefinite as soon as the time component `ζ₀` is large compared
-with the spatial part `ζ′` of the covector. Quantitatively, the trace of `A⁰(U)⁻¹` controls the
-squared length of a vector by its `A⁰(U)`-quadratic value, and the Frobenius norms of the `Aⁱ(U)`
-control their quadratic forms. Hence the round cone centred at zero with speed
+At an admissible state $`U`, the symbol $`\zeta_0 A^0(U) + \Sigma_i \zeta_i A^i(U)` of a quasilinear
+symmetric hyperbolic system is positive semidefinite as soon as the time component $`\zeta_0` is
+large compared with the spatial part $`\zeta'` of the covector. Quantitatively, the trace of
+$`A^0(U)^{-1}` controls the squared length of a vector by its $`A^0(U)`-quadratic value, and the
+Frobenius norms of the $`A^i(U)` control their quadratic forms. Hence the round cone centred at zero
+with speed
 
-  `1 + tr (A⁰(U)⁻¹) · Σᵢ ‖Aⁱ(U)‖`
+  $`1 + tr (A^0(U)^{-1}) \cdot \Sigma_i \|A^i(U)\|`
 
-dominates the system at `U`. This speed depends continuously on the state in the admissible
+dominates the system at $`U`. This speed depends continuously on the state in the admissible
 region, since inversion is continuous at invertible matrices. So every system has a continuous
 dominating cone map, which is the cone field along which causal curves, causal pasts and domains of
 dependence of a classical solution are formed. On a compact set of admissible states the speed is
@@ -29,19 +33,20 @@ bounded, so a single round cone with any prescribed centre dominates at all of t
 
 ## Main declarations
 
-* `TauCeti.QuasilinearSystem.dominatingSpeed`: the speed `1 + tr (A⁰(U)⁻¹) · Σᵢ ‖Aⁱ(U)‖`.
-* `TauCeti.QuasilinearSystem.dominates_dominatingSpeed`: the cone with this speed centred at zero
-  dominates at every state.
-* `TauCeti.QuasilinearSystem.continuousOn_dominatingSpeed`: the speed is continuous on the
+* {forward}`TauCeti.QuasilinearSystem.dominatingSpeed`: the speed
+  $`1 + tr (A^0(U)^{-1}) \cdot \Sigma_i \|A^i(U)\|`.
+* {forward}`TauCeti.QuasilinearSystem.dominates_dominatingSpeed`: the cone with this speed centred
+  at zero dominates at every state.
+* {forward}`TauCeti.QuasilinearSystem.continuousOn_dominatingSpeed`: the speed is continuous on the
   admissible states.
-* `TauCeti.QuasilinearSystem.exists_continuousOn_dominates`: a continuous dominating cone map
-  exists.
-* `TauCeti.QuasilinearSystem.exists_forall_dominates_of_isCompact`: maximal speed, a single cone
-  with prescribed centre dominates on a compact set of admissible states.
+* {forward}`TauCeti.QuasilinearSystem.exists_continuousOn_dominates`: a continuous dominating cone
+  map exists.
+* {forward}`TauCeti.QuasilinearSystem.exists_forall_dominates_of_isCompact`: maximal speed, a single
+  cone with prescribed centre dominates on a compact set of admissible states.
 
 ## References
 
-* K. O. Friedrichs, *Symmetric hyperbolic linear differential equations*, Comm. Pure Appl. Math.
+* K. O. Friedrichs, _Symmetric hyperbolic linear differential equations_, Comm. Pure Appl. Math.
   7 (1954), 345–392.
 * A. Majda, *Compressible Fluid Flow and Systems of Conservation Laws in Several Space
   Variables*, Springer (1984), Chapter 2, §2.1.
@@ -58,12 +63,14 @@ namespace QuasilinearSystem
 
 variable {n N : ℕ} (Q : QuasilinearSystem n N)
 
-/-- A speed for which the round cone centred at zero dominates the system at an admissible
-state: `1 + tr (A⁰(U)⁻¹) · Σᵢ ‖Aⁱ(U)‖`, with the Frobenius norms of the spatial coefficients. -/
+/-- A speed for which the round cone centred at zero dominates the system at an admissible state:
+$`1 + tr (A^0(U)^{-1}) \cdot \Sigma_i \|A^i(U)\|`, with the Frobenius norms of the spatial
+coefficients. -/
 noncomputable def dominatingSpeed (U : EuclideanSpace ℝ (Fin N)) : ℝ :=
   1 + (Q.timeCoefficient U)⁻¹.trace * ∑ i, ‖Q.spaceCoefficient i U‖
 
-/-- The dominating speed is `1 + tr (A⁰(U)⁻¹) · Σᵢ ‖Aⁱ(U)‖`, for the Frobenius norm. -/
+/-- The dominating speed is $`1 + tr (A^0(U)^{-1}) \cdot \Sigma_i \|A^i(U)\|`, for the Frobenius
+norm. -/
 theorem dominatingSpeed_def (U : EuclideanSpace ℝ (Fin N)) :
     Q.dominatingSpeed U =
       1 + (Q.timeCoefficient U)⁻¹.trace * ∑ i, ‖Q.spaceCoefficient i U‖ := (rfl)
@@ -98,7 +105,7 @@ theorem continuousOn_dominatingSpeed : ContinuousOn Q.dominatingSpeed Q.domain :
       continuous_norm.comp_continuousOn (Q.continuousOn_spaceCoefficient i)
   exact continuousOn_const.add (hinv.mul hspace)
 
-/-- The round cone centred at zero with speed `dominatingSpeed` dominates the system at every
+/-- The round cone centred at zero with speed {name}`dominatingSpeed` dominates the system at every
 state. Outside the admissible region the symbol vanishes, so domination there is trivial. -/
 theorem dominates_dominatingSpeed (U : EuclideanSpace ℝ (Fin N)) :
     Q.Dominates U (Q.dominatingSpeed U) 0 := by
@@ -146,7 +153,7 @@ theorem exists_continuousOn_dominates :
   ⟨fun U ↦ (Q.dominatingSpeed U, 0), Q.continuousOn_dominatingSpeed.prodMk continuousOn_const,
     Q.dominates_dominatingSpeed⟩
 
-/-- **Maximal speed.** On a compact set of admissible states, a single round cone with any
+/-- *Maximal speed.* On a compact set of admissible states, a single round cone with any
 prescribed centre dominates the system at every state. -/
 theorem exists_forall_dominates_of_isCompact {K : Set (EuclideanSpace ℝ (Fin N))}
     (hK : IsCompact K) (hKQ : K ⊆ Q.domain) (w : EuclideanSpace ℝ (Fin n)) :

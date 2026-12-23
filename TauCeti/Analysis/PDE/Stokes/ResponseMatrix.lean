@@ -9,16 +9,20 @@ public import TauCeti.Analysis.PDE.Stokes.BoxBoundaryWork
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 import TauCeti.LinearAlgebra.Matrix.Trace.TransposeMul
 import TauCeti.MeasureTheory.Constructions.Pi.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # Stokes boundary-response matrix on a coordinate box
 
-The entries of `boxBoundaryResponse` are ordered so that a column gives the work of one
-Stokes traction against the velocities indexing the rows. The box work identity identifies
-these entries with integrated strain pairings, giving reciprocity and positive semidefiniteness.
-Since boundary work is bilinear, replacing the family by the linear combinations given by the
-columns of a matrix `C` changes the response matrix `R` to the congruent matrix `Cᵀ * R * C`.
-For divergence-free velocities, constant pressure shifts leave the matrix unchanged.
-For the work and reciprocity identities, see Kim and Karrila, *Microhydrodynamics*, §§2.2–2.3.
+The entries of {forward (full := TauCeti.Stokes.boxBoundaryResponse)}`boxBoundaryResponse` are
+ordered so that a column gives the work of one Stokes traction against the velocities indexing the
+rows. The box work identity identifies these entries with integrated strain pairings, giving
+reciprocity and positive semidefiniteness. Since boundary work is bilinear, replacing the family by
+the linear combinations given by the columns of a matrix $`C` changes the response matrix $`R` to
+the congruent matrix $`C^T \cdot R \cdot C`. For divergence-free velocities, constant pressure
+shifts leave the matrix unchanged. For the work and reciprocity identities, see Kim and Karrila,
+_Microhydrodynamics_, §§2.2–2.3.
 -/
 
 public section
@@ -30,14 +34,14 @@ namespace TauCeti.Stokes
 
 variable {n : ℕ} {κ : Type*}
 
-/-- The box boundary-response matrix: entry `(i, j)` is the work of the traction of
-`(u j, p j)` against the velocity `u i`. The family need not be finite to define its entries. -/
+/-- The box boundary-response matrix: entry $`(i, j)` is the work of the traction of $`(u(j), p(j))`
+against the velocity $`u(i)`. The family need not be finite to define its entries. -/
 noncomputable def boxBoundaryResponse (a b : Fin (n + 1) → ℝ) (μ : ℝ)
     (u : κ → (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ)
     (p : κ → (Fin (n + 1) → ℝ) → ℝ) : Matrix κ κ ℝ :=
   fun i j ↦ boxBoundaryWork a b μ (u j) (p j) (u i)
 
-/-- The `(i, j)` entry of the response matrix is box boundary work against velocity `u i`. -/
+/-- The $`(i, j)` entry of the response matrix is box boundary work against velocity {lean}`u i`. -/
 @[simp] theorem boxBoundaryResponse_apply (a b : Fin (n + 1) → ℝ) (μ : ℝ)
     (u : κ → (Fin (n + 1) → ℝ) → Fin (n + 1) → ℝ)
     (p : κ → (Fin (n + 1) → ℝ) → ℝ) (i j : κ) :
@@ -82,7 +86,7 @@ theorem boxBoundaryResponse_isSymm (hab : a ≤ b)
     boxBoundaryWork_reciprocity_of_force_eq_zero hab μ (hu i) (hp i) (hu j) (hp j) (hsol i) (hsol j)
 
 /-- The quadratic form of the response matrix is the viscous dissipation of the
-coefficient-weighted velocity: `2 * μ` times its integrated strain square. The Stokes
+coefficient-weighted velocity: $`2 \cdot \mu` times its integrated strain square. The Stokes
 equations are required only in the open box. -/
 theorem dotProduct_boxBoundaryResponse_mulVec [Fintype κ] (hab : a ≤ b)
     (hu : ∀ i x, x ∈ Icc a b → ContDiffAt ℝ 2 (u i) x)
@@ -132,10 +136,10 @@ theorem dotProduct_boxBoundaryResponse_mulVec [Fintype κ] (hab : a ≤ b)
         Matrix.trace_smul, smul_eq_mul, Finset.mul_sum, g, e]
       exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- **Congruence of the response matrix.** Replacing the family `(u i, p i)` by the linear
-combinations `∑ i, C i j • u i` and `∑ i, C i j • p i` turns the response matrix `R` into
-`Cᵀ * R * C`. The velocities need only be `C¹` and the pressures continuous on the closed box;
-no Stokes equations are assumed. -/
+/-- *Congruence of the response matrix.* Replacing the family $`(u(i), p(i))` by the linear
+combinations $`\sum_i C(i, j) \cdot u(i)` and $`\sum_i C(i, j) \cdot p(i)` turns the response matrix
+$`R` into $`C^T \cdot R \cdot C`. The velocities need only be $`C^1` and the pressures continuous on
+the closed box; no Stokes equations are assumed. -/
 theorem boxBoundaryResponse_sum_smul [Fintype κ] {ι : Type*} (hab : a ≤ b)
     (hu : ∀ i x, x ∈ Icc a b → ContDiffAt ℝ 1 (u i) x)
     (hp : ∀ i, ContinuousOn (p i) (Icc a b)) (C : Matrix κ ι ℝ) :
@@ -167,8 +171,8 @@ theorem boxBoundaryResponse_sum_smul [Fintype κ] {ι : Type*} (hab : a ≤ b)
       rw [Finset.sum_comm]
       exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- **Pressure-gauge invariance of the response matrix.** Shifting each pressure `p i` by a
-constant `c i` leaves the response matrix unchanged when every velocity of the family is `C¹`
+/-- *Pressure-gauge invariance of the response matrix.* Shifting each pressure $`p(i)` by a
+constant $`c(i)` leaves the response matrix unchanged when every velocity of the family is $`C^1`
 on the closed box and divergence-free in its interior. -/
 theorem boxBoundaryResponse_add_pressure_of_trace_velocityGradient_eq_zero (hab : a ≤ b)
     (c : κ → ℝ)

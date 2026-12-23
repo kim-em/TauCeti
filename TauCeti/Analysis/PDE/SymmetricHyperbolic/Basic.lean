@@ -15,22 +15,26 @@ import TauCeti.Analysis.Calculus.FDeriv.Matrix
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear symmetric hyperbolic systems
 
 A linear system on spacetime has a time coefficient, one coefficient for each spatial derivative,
 and a zeroth-order coefficient. Symmetric hyperbolicity requires symmetry of the principal
-coefficients and a uniform positive lower bound for the time coefficient. A classical solution
-is jointly `C¹` on the closed time slab and satisfies the forced equation on its interior.
-Symmetric hyperbolicity makes the time coefficient positive definite, and a change of unknown
-`u = P v` yields the expression with coefficients `A0 * P`, `A j * P` and a collected
-zeroth-order coefficient.
+coefficients and a uniform positive lower bound for the time coefficient. A classical solution is
+jointly $`C^1` on the closed time slab and satisfies the forced equation on its interior. Symmetric
+hyperbolicity makes the time coefficient positive definite, and a change of unknown $`u = P v`
+yields the expression with coefficients $`A_0 \cdot P`,
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LinearSystem.IsPropagationSpeed)}`A j * P` and a
+collected zeroth-order coefficient.
 
 ## References
 
-* K. O. Friedrichs, *Symmetric Hyperbolic Linear Differential Equations* (1954), p. 348.
-* F. John, *Partial Differential Equations* (1982), Ch. 5, §3(a).
+* K. O. Friedrichs, _Symmetric Hyperbolic Linear Differential Equations_ (1954), p. 348.
+* F. John, _Partial Differential Equations_ (1982), Ch. 5, §3(a).
 
 ## Acknowledgments
 
@@ -61,7 +65,7 @@ noncomputable def matDt
     matDt M t x a b = deriv (fun s ↦ M s x a b) t := by
   rw [matDt, Matrix.of_apply]
 
-/-- The entrywise time derivative of a jointly `C¹` matrix coefficient is jointly continuous. -/
+/-- The entrywise time derivative of a jointly $`C^1` matrix coefficient is jointly continuous. -/
 theorem continuous_matDt
     {M : ℝ → EuclideanSpace ℝ (Fin n) → Matrix (Fin N) (Fin N) ℝ}
     (hM : ContDiff ℝ 1 fun p : ℝ × EuclideanSpace ℝ (Fin n) ↦ of.symm (M p.1 p.2)) :
@@ -74,7 +78,7 @@ theorem continuous_matDt
   simp only [Function.comp_apply, matDt_apply]
   exact (hasDerivAt_pi.1 (hasDerivAt_pi.1 h a) b).deriv
 
-/-- The entrywise derivative of a matrix coefficient in spatial coordinate `j`. -/
+/-- The entrywise derivative of a matrix coefficient in spatial coordinate {lean}`j`. -/
 noncomputable def matDx
     (M : ℝ → EuclideanSpace ℝ (Fin n) → Matrix (Fin N) (Fin N) ℝ)
     (j : Fin n) (t : ℝ) (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin N) (Fin N) ℝ :=
@@ -87,8 +91,8 @@ noncomputable def matDx
     matDx M j t x a b = fderiv ℝ (fun y ↦ M t y a b) x (EuclideanSpace.single j 1) := by
   rw [matDx, Matrix.of_apply]
 
-/-- The entrywise time derivative of a matrix coefficient that is differentiable at `(t, x)` is its
-derivative there applied to `(1, 0)`. -/
+/-- The entrywise time derivative of a matrix coefficient that is differentiable at $`(t, x)` is its
+derivative there applied to $`(1, 0)`. -/
 theorem matDt_eq_fderiv_apply
     {M : ℝ → EuclideanSpace ℝ (Fin n) → Matrix (Fin N) (Fin N) ℝ} {t : ℝ}
     {x : EuclideanSpace ℝ (Fin n)}
@@ -100,8 +104,8 @@ theorem matDt_eq_fderiv_apply
   rw [matDt_apply, of_apply]
   exact (hasDerivAt_pi.1 (hasDerivAt_pi.1 h a) b).deriv
 
-/-- The entrywise derivative in spatial coordinate `j` of a matrix coefficient that is
-differentiable at `(t, x)` is its derivative there applied to `(0, eⱼ)`. -/
+/-- The entrywise derivative in spatial coordinate {lean}`j` of a matrix coefficient that is
+differentiable at $`(t, x)` is its derivative there applied to $`(0, e_j)`. -/
 theorem matDx_eq_fderiv_apply
     {M : ℝ → EuclideanSpace ℝ (Fin n) → Matrix (Fin N) (Fin N) ℝ} {t : ℝ}
     {x : EuclideanSpace ℝ (Fin n)}
@@ -128,7 +132,8 @@ theorem matDx_eq_fderiv_apply
   ext a b
   simp
 
-/-- Coefficients of a first-order linear system for `N` unknowns in `n` spatial dimensions. -/
+/-- Coefficients of a first-order linear system for {lean}`N` unknowns in {lean}`n` spatial
+dimensions. -/
 @[ext] structure LinearSystem (n N : ℕ) where
   /-- The time derivative coefficient. -/
   A0 : ℝ → EuclideanSpace ℝ (Fin n) → Matrix (Fin N) (Fin N) ℝ
@@ -173,8 +178,8 @@ theorem LinearSystem.isSymmetricHyperbolic_iff (S : LinearSystem n N) (lowerBoun
         ∀ ξ : Fin N → ℝ, lowerBound * (ξ ⬝ᵥ ξ) ≤ ξ ⬝ᵥ (S.A0 t x *ᵥ ξ) :=
   Iff.rfl
 
-/-- Symmetric hyperbolicity with constant `lowerBound` makes `A0 - lowerBound • 1` positive
-semidefinite at every point. -/
+/-- Symmetric hyperbolicity with constant {lean}`lowerBound` makes {lean}`S.A0 t x - lowerBound • 1`
+positive semidefinite at every point. -/
 theorem LinearSystem.IsSymmetricHyperbolic.posSemidef_sub {S : LinearSystem n N}
     {lowerBound : ℝ} (hS : S.IsSymmetricHyperbolic lowerBound) (t : ℝ)
     (x : EuclideanSpace ℝ (Fin n)) : (S.A0 t x - lowerBound • 1).PosSemidef := by
@@ -192,7 +197,7 @@ theorem LinearSystem.IsSymmetricHyperbolic.posDef_A0 {S : LinearSystem n N}
   simpa only [sub_add_cancel] using Matrix.PosDef.posSemidef_add (hS.posSemidef_sub t x)
     (Matrix.PosDef.one.smul ((S.isSymmetricHyperbolic_iff lowerBound).mp hS).1)
 
-/-- The bound of the spatial principal symbol by the time coefficient with constant `c`. -/
+/-- The bound of the spatial principal symbol by the time coefficient with constant {lean}`c`. -/
 def LinearSystem.IsPropagationSpeed (S : LinearSystem n N) (c : ℝ) : Prop :=
   0 ≤ c ∧ ∀ t x (direction : EuclideanSpace ℝ (Fin n)), ‖direction‖ ≤ 1 →
     ∀ ξ : Fin N → ℝ,
@@ -207,8 +212,9 @@ theorem LinearSystem.isPropagationSpeed_iff (S : LinearSystem n N) (c : ℝ) :
             c * (ξ ⬝ᵥ (S.A0 t x *ᵥ ξ)) :=
   Iff.rfl
 
-/-- A speed `c` bounds the spatial part of the symbol from below:
-`0 ≤ c ⟪A⁰ξ, ξ⟫ + Σⱼ wⱼ ⟪Aʲξ, ξ⟫` for every direction `‖w‖ ≤ 1`. -/
+/-- A speed {lean}`c` bounds the spatial part of the symbol from below:
+$`0 \le c \langle A^0 \xi, \xi \rangle + \sum_j w_j \langle A^j \xi, \xi \rangle` for every
+direction $`\|w\| \le 1`. -/
 theorem LinearSystem.IsPropagationSpeed.dotProduct_add_sum_nonneg {S : LinearSystem n N} {c : ℝ}
     (hc : S.IsPropagationSpeed c) (t : ℝ) (x : EuclideanSpace ℝ (Fin n))
     {w : EuclideanSpace ℝ (Fin n)} (hw : ‖w‖ ≤ 1) (ξ : Fin N → ℝ) :
@@ -217,7 +223,7 @@ theorem LinearSystem.IsPropagationSpeed.dotProduct_add_sum_nonneg {S : LinearSys
   simp only [sum_mulVec, smul_mulVec, dotProduct_sum, dotProduct_smul, smul_eq_mul] at h
   linarith [neg_abs_le (∑ j, w j * (ξ ⬝ᵥ (S.A j t x *ᵥ ξ)))]
 
-/-- A classical solution with source `F` has joint `C¹` regularity on the closed slab and
+/-- A classical solution with source {lean}`F` has joint $`C^1` regularity on the closed slab and
 satisfies the equation pointwise on the open slab. -/
 def LinearSystem.IsClassicalSolution (S : LinearSystem n N)
     (F : ℝ → EuclideanSpace ℝ (Fin n) → (Fin N → ℝ)) (T : ℝ)
@@ -276,9 +282,12 @@ theorem LinearSystem.apply_smul (S : LinearSystem n N)
   simp only [LinearSystem.apply, deriv_fun_const_smul_field, hx,
     smul_apply, Matrix.mulVec_smul, Finset.smul_sum, smul_add]
 
-/-- Change of unknown: applying the differential expression to `u = P v` gives the expression
-with principal coefficients `A0 * P` and `A j * P` applied to `v`, whose zeroth-order coefficient
-`A0 * matDt P + ∑ j, A j * matDx P j + B * P` collects the derivatives of the matrix field. -/
+/-- Change of unknown: applying the differential expression to $`u = P v` gives the expression with
+principal coefficients $`A_0 \cdot P` and
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LinearSystem.IsPropagationSpeed)}`A j * P` applied
+to {lean}`v`, whose zeroth-order coefficient
+$`A_0 \cdot \operatorname{matDt}(P) + \sum_j A_j \cdot \operatorname{matDx}(P, j) + B \cdot P`
+collects the derivatives of the matrix field. -/
 theorem LinearSystem.apply_mulVec (S : LinearSystem n N)
     (P : ℝ → EuclideanSpace ℝ (Fin n) → Matrix (Fin N) (Fin N) ℝ)
     (v : ℝ → EuclideanSpace ℝ (Fin n) → Fin N → ℝ)
@@ -353,7 +362,7 @@ theorem differentiableAt_space (hu : S.IsClassicalSolution F T u) (ht : t ∈ Io
     (x : EuclideanSpace ℝ (Fin n)) : DifferentiableAt ℝ (u t) x := by
   simpa using (hu.differentiableAt_uncurry ht x).hasFDerivAt_slice_snd.differentiableAt
 
-/-- The spatial slice of a classical solution at a time of the open slab is `C¹`. -/
+/-- The spatial slice of a classical solution at a time of the open slab is $`C^1`. -/
 theorem contDiff_space (hu : S.IsClassicalSolution F T u) (ht : t ∈ Ioo 0 T) :
     ContDiff ℝ 1 (u t) :=
   contDiff_iff_contDiffAt.2 fun x ↦
@@ -396,7 +405,8 @@ theorem neg (hu : S.IsClassicalSolution F T u) : S.IsClassicalSolution (-F) T (-
 
 end LinearSystem.IsClassicalSolution
 
-/-- A spatial quadratic-form bound of `M` gives propagation speed `√n * M / lowerBound`. -/
+/-- A spatial quadratic-form bound of {lean}`M` gives propagation speed {lean}`√n * M / lowerBound`.
+-/
 theorem LinearSystem.IsSymmetricHyperbolic.isPropagationSpeed_of_bound
     {n N : ℕ} {S : LinearSystem n N} {lowerBound M : ℝ}
     (hS : S.IsSymmetricHyperbolic lowerBound) (hM : 0 ≤ M)

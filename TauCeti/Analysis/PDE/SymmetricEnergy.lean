@@ -6,37 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric pointwise energy integrands
 
-For a divergence-form operator with no drift term, a symmetric principal coefficient
-matrix gives a symmetric pointwise jet bilinear form `energyIntegrand A 0 c`.  This file
-records that finite-dimensional bookkeeping before the energy form is integrated over a
-Sobolev space.
+For a divergence-form operator with no drift term, a symmetric principal coefficient matrix gives a
+symmetric pointwise jet bilinear form $`\operatorname{energyIntegrand}(A, 0, c)`. This file records
+that finite-dimensional bookkeeping before the energy form is integrated over a Sobolev space.
 
 The weak formulation and the Dirichlet spectrum need the integrated form coming from symmetric
-coefficients to be a symmetric coercive bilinear form.  The already-existing
-`coefficientSymmetricPart` replaces a possibly nonsymmetric coefficient matrix by
-`(A + Aᵀ) / 2`; here we prove the corresponding facts for the full zero-drift jet integrand.
+coefficients to be a symmetric coercive bilinear form. The already-existing
+{forward_lean (ns := TauCeti.PDE)}`coefficientSymmetricPart` replaces a possibly nonsymmetric
+coefficient matrix by $`(A + A^T) / 2`; here we prove the corresponding facts for the full
+zero-drift jet integrand.
 
 The quantitative diagonal lower bounds are supplied separately by
-`TauCeti.Analysis.PDE.EnergyLowerBounds` and its `UniformlyEllipticOn` wrappers.  In the
-zero-drift case with positive mass and a principal quadratic lower bound, combine
-`energyIntegrand_zero_drift_flip_eq_of_isSymm` or
-`energyIntegrand_coefficientSymmetricPart_zero_drift_flip_eq` with
-`min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self` rather than introducing a
-separate conjunction API.
+{module -checked}`TauCeti.Analysis.PDE.EnergyLowerBounds` and its
+{name (full := TauCeti.PDE.UniformlyEllipticOn)}`UniformlyEllipticOn` wrappers. In the zero-drift
+case with positive mass and a principal quadratic lower bound, combine
+{forward (full := TauCeti.PDE.energyIntegrand_zero_drift_flip_eq_of_isSymm)}`energyIntegrand_zero_drift_flip_eq_of_isSymm`
+or
+{forward (full := TauCeti.PDE.energyIntegrand_coefficientSymmetricPart_zero_drift_flip_eq)}`energyIntegrand_coefficientSymmetricPart_zero_drift_flip_eq`
+with
+{name (scope := "TauCeti.Analysis.PDE.EnergyLowerBounds")}`TauCeti.PDE.min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self`
+rather than introducing a separate conjunction API.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyIntegrand_zero_drift_transpose_apply`: transposing the principal
+* {forward}`TauCeti.PDE.energyIntegrand_zero_drift_transpose_apply`: transposing the principal
   coefficient swaps the two jet arguments.
-* `TauCeti.PDE.energyIntegrand_zero_drift_comm_of_isSymm`: a symmetric principal
+* {forward}`TauCeti.PDE.energyIntegrand_zero_drift_comm_of_isSymm`: a symmetric principal
   coefficient gives a symmetric zero-drift jet form.
-* `TauCeti.PDE.energyIntegrand_coefficientSymmetricPart_zero_drift_apply`: the symmetric
+* {forward}`TauCeti.PDE.energyIntegrand_coefficientSymmetricPart_zero_drift_apply`: the symmetric
   part has zero-drift jet form equal to the average of the original form and its transpose.
-* `TauCeti.PDE.energyIntegrand_coefficientSymmetricPart_self`: the diagonal energy density
+* {forward}`TauCeti.PDE.energyIntegrand_coefficientSymmetricPart_self`: the diagonal energy density
   is unchanged by replacing the principal coefficient by its symmetric part.
 -/
 
@@ -70,11 +76,12 @@ lemma energyIntegrand_zero_drift_comm_of_isSymm {A : Matrix n n ℝ} (hA : A.IsS
 
 /-- Bundled-map form of symmetry for the zero-drift jet integrand.
 
-Downstream energy forms that need the same integrand to be both symmetric and bounded below
-pair this with `min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self`.  For a
-nonsymmetric principal coefficient, first pass to `coefficientSymmetricPart` using the uniform
-ellipticity API in `TauCeti.Analysis.PDE.Ellipticity.Basic`, then apply this lemma to the
-symmetric coefficient field. -/
+Downstream energy forms that need the same integrand to be both symmetric and bounded below pair
+this with
+{name (scope := "TauCeti.Analysis.PDE.EnergyLowerBounds")}`TauCeti.PDE.min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self`.
+For a nonsymmetric principal coefficient, first pass to {name}`coefficientSymmetricPart` using the
+uniform ellipticity API in {Lean.Doc.module}`TauCeti.Analysis.PDE.Ellipticity.Basic`, then apply
+this lemma to the symmetric coefficient field. -/
 @[simp]
 lemma energyIntegrand_zero_drift_flip_eq_of_isSymm {A : Matrix n n ℝ} (hA : A.IsSymm) (c : ℝ) :
     (energyIntegrand A 0 c).flip = energyIntegrand A 0 c := by

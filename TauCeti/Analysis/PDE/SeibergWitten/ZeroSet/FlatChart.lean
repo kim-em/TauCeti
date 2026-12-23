@@ -12,88 +12,98 @@ public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Defect.Energy
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Monotonicity
 import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Mass
 import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Defect.Monotonicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of the defect energy for large-parameter solutions in a flat chart
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = φ + β`, with `φ = α u₀` in the canonical line
-and `β` in its complement, and the real curvature form `F = i F_a` of the connection on the
-twisting line satisfies
+solution at parameter $`r` has normalized spinor $`\chi = \varphi + \beta`, with
+$`\varphi = \alpha u_0` in the canonical line and $`\beta` in its complement, and the real curvature
+form $`F = i F_a` of the connection on the twisting line satisfies
 
-`F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η`
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta`
 
-(see `TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature`). Its defect energy is the
-measure `E_r = δ dμ` with density `δ = (r / 4) |1 - |φ|² - |β|²|`
-(`TauCeti.SeibergWitten.defectMeasure`). This file works in a flat chart: the four-dimensional
-real inner product space `E` with an orthogonal complex structure `J` and a positively oriented
-unitary frame `e` (`J e₀ = e₁`, `J e₂ = e₃`), whose Kähler form is `ω = e⁰ ∧ e¹ + e² ∧ e³`.
-The curvature `F` is a closed two-form field, and the curvature equation is read through the
-identification of two-forms with `⋀² E` (`TauCeti.alternatingFormEquiv`).
+(see {module}`TauCeti.Analysis.PDE.SeibergWitten.LargeParameter.Curvature`). Its defect energy is
+the measure $`E_r = \delta \, d\mu` with density $`\delta = (r / 4) |1 - |\varphi|^2 - |\beta|^2|`
+({name}`TauCeti.SeibergWitten.defectMeasure`). This file works in a flat chart: the four-dimensional
+real inner product space $`E` with an orthogonal complex structure $`J` and a positively oriented
+unitary frame $`e` ($`J e_0 = e_1`, $`J e_2 = e_3`), whose Kähler form is
+$`\omega = e^0 \land e^1 + e^2 \land e^3`. The curvature $`F` is a closed two-form field, and the
+curvature equation is read through the identification of two-forms with $`\bigwedge^2 E`
+({name}`TauCeti.alternatingFormEquiv`).
 
 Taubes's monotonicity inequality in a flat chart
-(`TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add`) takes two pointwise inequalities as
-hypotheses: the bound `δ ≤ F(e₀, e₁) + F(e₂, e₃) + K` of the defect density by the Kähler
-component of `F`, and the bound `F(v, J v) ≤ ((1 + κ) δ + K) ‖v‖²` of the Hermitian part of `F`.
-Both follow from the curvature equation together with Taubes's coarse bounds
+({name}`TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add`) takes two pointwise inequalities
+as hypotheses: the bound $`\delta \le F(e_0, e_1) + F(e_2, e_3) + K` of the defect density by the
+Kähler component of $`F`, and the bound $`F(v, J v) \le ((1 + \kappa) \delta + K) \|v\|^2` of the
+Hermitian part of $`F`. Both follow from the curvature equation together with Taubes's coarse bounds
 
-`|φ|² + |β|² ≤ 1 + K / r`,  `|β|² ≤ (K / r) w₊ + K / r²`,
-`|F⁻| ≤ (r / (4 √2)) (1 + C / √r) w₊ + C`,
+$`|\varphi|^2 + |\beta|^2 \le 1 + K / r`,  $`|\beta|^2 \le (K / r) w_+ + K / r^2`,
+$`|F^-| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C`,
 
-where `w₊ = max (1 - |φ|²) 0` and `F⁻ = (F - ⋆F) / 2`, and a bound `|η| ≤ H` on the forcing, with
-`κ = C / √r` (`TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_inner_add`,
-`TauCeti.SeibergWitten.hermitianForm_apply_self_le_of_add_hodgeStar_eq`, read on two-forms as
-`TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_apply_add_apply_add` and
-`TauCeti.SeibergWitten.apply_apply_le_of_add_hodgeStar_eq`). So the defect energy of a solution
-satisfies the monotonicity inequality
+where $`w_+ = \max(1 - |\varphi|^2, 0)` and $`F^- = (F - \star F) / 2`, and a bound $`|\eta| \le H`
+on the forcing, with $`\kappa = C / \sqrt{r}`
+({name}`TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_inner_add`,
+{name}`TauCeti.SeibergWitten.hermitianForm_apply_self_le_of_add_hodgeStar_eq`, read on two-forms as
+{forward}`TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_apply_add_apply_add` and
+{forward}`TauCeti.SeibergWitten.apply_apply_le_of_add_hodgeStar_eq`). So the defect energy of a
+solution satisfies the monotonicity inequality
 
-`E_r(B_σ) ≤ (σ / 2) (1 + C r^(-1/2)) E_r'(σ) + K' (|S| / 2 + |B₁|) σ⁴`,
-`K' = (1 + C) K + √2 H / 2 + C`
+$`E_r(B_{\sigma}) \le (\sigma / 2) (1 + C r^{-1/2}) E_r'(\sigma) + K' (|S| / 2 + |B_1|) \sigma^4`,
+$`K' = (1 + C) K + \sqrt{2} H / 2 + C`
 
-(`TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add_of_add_hodgeStar_eq`), with `C` and
-`K'` independent of `r` and of the solution. Only the `ω`-component of the curvature equation
-enters, so this is the case of the spinor-free inequality
-`TauCeti.SeibergWitten.toReal_defectMeasure_closedBall_le_mul_deriv_add` with
-`|⟪ω, F⟫ / 2 - (r / 8) (1 - |φ|² + |β|²)| ≤ √2 H / 4` and `r |β|² ≤ 2 K`.
+({forward}`TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add_of_add_hodgeStar_eq`), with
+$`C` and $`K'` independent of $`r` and of the solution. Only the $`\omega`-component of the
+curvature equation enters, so this is the case of the spinor-free inequality
+{name}`TauCeti.SeibergWitten.toReal_defectMeasure_closedBall_le_mul_deriv_add` with
+$`|\langle \omega, F \rangle / 2 - (r / 8) (1 - |\varphi|^2 + |\beta|^2)| \le \sqrt{2} H / 4` and
+$`r |\beta|^2 \le 2 K`.
 
-Fix a threshold `s₀ < 1`. At a point where `|α|² ≤ s₀`, for instance a zero of `α`, Taubes's
-gradient bound `|∇_a α|² ≤ K r w₊ + K` gives the smallest-scale lower bound
-`E_r(B_{c₀ / √r}) ≥ c₁ / r` (`TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`),
-and integrating the monotonicity inequality propagates it to Taubes's quadratic lower bound
+Fix a threshold $`s_0 < 1`. At a point where $`|\alpha|^2 \le s_0`, for instance a zero of
+$`\alpha`, Taubes's gradient bound $`|\nabla_a \alpha|^2 \le K r w_+ + K` gives the smallest-scale
+lower bound $`E_r(B_{c_0 / \sqrt{r}}) \ge c_1 / r`
+({name}`TauCeti.SeibergWitten.ofReal_div_le_setLIntegral_of_norm_sq_le`), and integrating the
+monotonicity inequality propagates it to Taubes's quadratic lower bound
 
-`E_r(B_σ) ≥ c σ²`  for `c₀ / √r ≤ σ ≤ ρ₀`
+$`E_r(B_{\sigma}) \ge c \sigma^2`  for $`c_0 / \sqrt{r} \le \sigma \le \rho_0`
 
-(`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_add_hodgeStar_eq`).
-By the maximal disjoint half-ball argument a set `Z` of points where `|α|² ≤ s₀`, in a region where
-the equations hold, is then covered by `N(σ) ≤ 4 E_r(Z_{σ/2}) / (c σ²)` balls of radius `σ`
-centred in `Z`, for `r ≥ (2 c₀ / σ)²`
-(`TauCeti.SeibergWitten.exists_forall_coveringNumber_le_of_add_hodgeStar_eq`). With `s₀ = 0` this
-covers the zeros of `α`. With `s₀ = c` for a threshold `0 ≤ c < 1` it covers the set
-`{|α|² ≤ c}`, which contains the support of a cutoff current built with a cutoff `χ` equal to `1`
-on `(c, ∞)` (`TauCeti.SeibergWitten.tsupport_cutoffCurrent_subset`). The constants `c₀`, `c` and
-`ρ₀` depend only on `K`, `C`, `H`, `s₀`, the radius `R` of the balls on which the equations hold,
-and the volume of the unit ball; they depend neither on `r` nor on the solution. The factor
-`1 + C r^(-1/2)` is absorbed into the constants, since it is integrated only over the range
-`σ ≥ c₀ r^(-1/2)`
-(`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_withDensity_closedBall_of_norm_sq_le`).
+({forward}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_add_hodgeStar_eq`).
+By the maximal disjoint half-ball argument a set $`Z` of points where $`|\alpha|^2 \le s_0`, in a
+region where the equations hold, is then covered by
+$`N(\sigma) \le 4 E_r(Z_{\sigma/2}) / (c \sigma^2)` balls of radius $`\sigma` centred in $`Z`, for
+$`r \ge (2 c_0 / \sigma)^2`
+({forward}`TauCeti.SeibergWitten.exists_forall_coveringNumber_le_of_add_hodgeStar_eq`). With
+$`s_0 = 0` this covers the zeros of $`\alpha`. With $`s_0 = c` for a threshold $`0 \le c < 1` it
+covers the set $`\{|\alpha|^2 \le c\}`, which contains the support of a cutoff current built with a
+cutoff $`\chi` equal to $`1` on $`(c, \infty)`
+({name}`TauCeti.SeibergWitten.tsupport_cutoffCurrent_subset`). The constants $`c_0`, $`c` and
+$`\rho_0` depend only on $`K`, $`C`, $`H`, $`s_0`, the radius $`R` of the balls on which the
+equations hold, and the volume of the unit ball; they depend neither on $`r` nor on the solution.
+The factor $`1 + C r^{-1/2}` is absorbed into the constants, since it is integrated only over the
+range $`\sigma \ge c_0 r^{-1/2}`
+({name}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_withDensity_closedBall_of_norm_sq_le`).
 
-The curvature geometry of the manifold, which turns the factor `1` in front of `E_r'(σ)` into
-`1 + C σ` in Darboux coordinates, is treated in
-`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DarbouxChart`.
+The curvature geometry of the manifold, which turns the factor $`1` in front of $`E_r'(\sigma)` into
+$`1 + C \sigma` in Darboux coordinates, is treated in
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DarbouxChart`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add_of_add_hodgeStar_eq`: Taubes's
+* {forward}`TauCeti.SeibergWitten.measure_closedBall_le_mul_deriv_add_of_add_hodgeStar_eq`: Taubes's
   monotonicity inequality for the defect energy of a solution.
-* `TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_add_hodgeStar_eq`:
-  the quadratic lower bound for the defect energy of balls centred where `|α|² ≤ s₀ < 1`.
-* `TauCeti.SeibergWitten.exists_forall_coveringNumber_le_of_add_hodgeStar_eq`: the covering
-  bound `N(σ) ≤ 4 E_r(Z_{σ/2}) / (c σ²)` for a set `Z` where `|α|² ≤ s₀`, where `Z_{σ/2}` is the
-  closed `σ / 2`-thickening of `Z`; it becomes `N(σ) ≤ C σ⁻²` once the defect energy is bounded.
+* {forward}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_add_hodgeStar_eq`:
+  the quadratic lower bound for the defect energy of balls centred where $`|\alpha|^2 \le s_0 < 1`.
+* {forward}`TauCeti.SeibergWitten.exists_forall_coveringNumber_le_of_add_hodgeStar_eq`: the covering
+  bound $`N(\sigma) \le 4 E_r(Z_{\sigma/2}) / (c \sigma^2)` for a set $`Z` where
+  $`|\alpha|^2 \le s_0`, where $`Z_{\sigma/2}` is the closed $`\sigma / 2`-thickening of $`Z`; it
+  becomes $`N(\sigma) \le C \sigma^{-2}` once the defect energy is bounded.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -120,11 +130,13 @@ attribute [local instance] finiteDimensional_of_finrank_four
 include h₀ h₂₃ hQ he
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The defect density is bounded by the Kähler component of a two-form.** If the two-vector of
-the two-form `G` satisfies the curvature equation `G + ⋆G = (r / 4) ω - q(√r (φ + β)) - η` with
-`r > 0`, `K ≥ 0` and `‖φ‖² + ‖β‖² ≤ 1 + K / r`, then the defect density
-`δ = (r / 4) |1 - ‖φ‖² - ‖β‖²|` satisfies `δ ≤ G(e₀, e₁) + G(e₂, e₃) + K / 2 + √2 ‖η‖ / 2`
-(`TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_inner_add`). -/
+/-- *The defect density is bounded by the Kähler component of a two-form.* If the two-vector of the
+two-form {lean}`G` satisfies the curvature equation
+$`G + \star G = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` with $`r > 0`, $`K \ge 0` and
+$`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r`, then the defect density
+$`\delta = (r / 4) |1 - \|\varphi\|^2 - \|\beta\|^2|` satisfies
+$`\delta \le G(e_0, e_1) + G(e_2, e_3) + K / 2 + \sqrt{2} \|\eta\| / 2`
+({name}`TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_inner_add`). -/
 theorem div_mul_abs_one_sub_sub_le_apply_add_apply_add {G : E [⋀^Fin 2]→L[ℝ] ℝ}
     {φ β : positiveHalfSpinors o ρ} {η : ⋀[ℝ]^2 E} {r K : ℝ} (hr : 0 < r) (hK : 0 ≤ K)
     (hφ : cliffordProjection o ρ J.kahlerForm φ = φ)
@@ -140,14 +152,15 @@ theorem div_mul_abs_one_sub_sub_le_apply_add_apply_add {G : E [⋀^Fin 2]→L[�
   rwa [AlmostComplexStructure.inner_kahlerForm_alternatingFormEquiv_symm h₀ h₂₃] at h
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The Hermitian part of a two-form is bounded by the defect density.** If the two-vector of
-the two-form `G` satisfies the curvature equation `G + ⋆G = (r / 4) ω - q(√r (φ + β)) - η` with
-`r ≥ 1`, Taubes's coarse bounds `‖β‖² ≤ (K / r) w₊ + K / r²` and
-`‖G⁻‖ ≤ (r / (4 √2)) (1 + C / √r) w₊ + C` with `C ≥ 0`, where `w₊ = max (1 - ‖φ‖²) 0` and
-`G⁻ = (G - ⋆G) / 2`, then
-`G(v, J v) ≤ ((1 + C / √r) δ + (1 + C) K + √2 ‖η‖ / 2 + C) ‖v‖²`,
-`δ = (r / 4) |1 - ‖φ‖² - ‖β‖²|`
-(`TauCeti.SeibergWitten.hermitianForm_apply_self_le_of_add_hodgeStar_eq`). -/
+/-- *The Hermitian part of a two-form is bounded by the defect density.* If the two-vector of the
+two-form {lean}`G` satisfies the curvature equation
+$`G + \star G = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` with $`r \ge 1`, Taubes's
+coarse bounds $`\|\beta\|^2 \le (K / r) w_+ + K / r^2` and
+$`\|G^-\| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C` with $`C \ge 0`, where
+$`w_+ = \max(1 - \|\varphi\|^2, 0)` and $`G^- = (G - \star G) / 2`, then
+$`G(v, J v) \le ((1 + C / \sqrt{r}) \delta + (1 + C) K + \sqrt{2} \|\eta\| / 2 + C) \|v\|^2`,
+$`\delta = (r / 4) |1 - \|\varphi\|^2 - \|\beta\|^2|`
+({name}`TauCeti.SeibergWitten.hermitianForm_apply_self_le_of_add_hodgeStar_eq`). -/
 theorem apply_apply_le_of_add_hodgeStar_eq {G : E [⋀^Fin 2]→L[ℝ] ℝ}
     {φ β : positiveHalfSpinors o ρ} {η : ⋀[ℝ]^2 E} {r K C : ℝ} (hr : 1 ≤ r)
     (hφ : cliffordProjection o ρ J.kahlerForm φ = φ)
@@ -166,18 +179,21 @@ theorem apply_apply_le_of_add_hodgeStar_eq {G : E [⋀^Fin 2]→L[ℝ] ℝ}
     hGm v
   rwa [J.hermitianForm_alternatingFormEquiv_symm_apply_self] at h
 
-/-- **Taubes's monotonicity inequality for large-parameter solutions in a flat chart.** Let `F` be
-a closed `C¹` two-form field on the ball `ball c R`, and let `φ`, `β` be continuous fields of
-positive half-spinors in the canonical line of `J` and in its complement. Suppose that on the ball
-the curvature equation `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` holds, with `r ≥ 1`, Taubes's
-coarse bounds `‖φ‖² + ‖β‖² ≤ 1 + K / r`, `‖β‖² ≤ (K / r) w₊ + K / r²` and
-`‖F⁻‖ ≤ (r / (4 √2)) (1 + C / √r) w₊ + C`, where `w₊ = max (1 - ‖φ‖²) 0` and `F⁻ = (F - ⋆F) / 2`,
-and a forcing bound `‖η‖ ≤ H`, where `K, C ≥ 0`. Then the defect energy `ν = δ dμ`,
-`δ = (r / 4) |1 - ‖φ‖² - ‖β‖²|`, satisfies at every radius `0 < σ < R`
+/-- *Taubes's monotonicity inequality for large-parameter solutions in a flat chart.* Let {lean}`F`
+be a closed $`C^1` two-form field on the ball {lean}`ball c R`, and let {lean}`φ`, {lean}`β` be
+continuous fields of positive half-spinors in the canonical line of {lean}`J` and in its complement.
+Suppose that on the ball the curvature equation
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` holds, with $`r \ge 1`,
+Taubes's coarse bounds $`\|\varphi\|^2 + \|\beta\|^2 \le 1 + K / r`,
+$`\|\beta\|^2 \le (K / r) w_+ + K / r^2` and
+$`\|F^-\| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C`, where
+$`w_+ = \max(1 - \|\varphi\|^2, 0)` and $`F^- = (F - \star F) / 2`, and a forcing bound
+$`\|\eta\| \le H`, where $`K, C \ge 0`. Then the defect energy $`\nu = \delta \, d\mu`,
+$`\delta = (r / 4) |1 - \|\varphi\|^2 - \|\beta\|^2|`, satisfies at every radius $`0 < \sigma < R`
 
-`ν(B_σ) ≤ (σ / 2) (1 + C / √r) d/dσ ν(B_σ) + ((1 + C) K + √2 H / 2 + C) (|S| / 2 + |B₁|) σ⁴`
+$`\nu(B_\sigma) \le (\sigma / 2) (1 + C / \sqrt{r}) \frac{d}{d\sigma} \nu(B_\sigma) + ((1 + C) K + \sqrt{2} H / 2 + C) (|S| / 2 + |B_1|) \sigma^4`
 
-for the closed balls `B_σ = closedBall c σ`. -/
+for the closed balls $`B_{\sigma} = \operatorname{closedBall}(c, \sigma)`. -/
 theorem measure_closedBall_le_mul_deriv_add_of_add_hodgeStar_eq
     {F : E → E [⋀^Fin 2]→L[ℝ] ℝ} {φ β : E → positiveHalfSpinors o ρ} {η : E → ⋀[ℝ]^2 E}
     {c : E} {R r K C H σ : ℝ} (hr : 1 ≤ r) (hK : 0 ≤ K) (hC₀ : 0 ≤ C)
@@ -220,20 +236,23 @@ theorem measure_closedBall_le_mul_deriv_add_of_add_hodgeStar_eq
     hdF hφc hβc hcurv hφβ hβB hFm hσ).trans ?_
   gcongr
 
-/-- **Quadratic lower bound for the defect energy where `α` is small.** Fix constants
-`K, C, H ≥ 0`, a radius `R > 0` and a threshold `s₀ < 1`. There are constants `c₀, c, ρ₀ > 0` with
-the following property. Let `r ≥ 1` with `8 K ≤ (1 - s₀) r`. On the ball `ball x₀ R` let `F` be a
-closed `C¹` two-form
-field, let `φ`, `β` be continuous fields of positive half-spinors in the canonical line of `J` and
-in its complement, and let `α` be a differentiable function with `|α| = |φ|` (the coefficient of
-`φ = α u₀`), whose covariant derivative for the connection form `b` is `∇_a α`. Suppose that on
-the ball the curvature equation `F + ⋆F = (r / 4) ω - q(√r (φ + β)) - η` holds, with Taubes's
-coarse bounds `|φ|² + |β|² ≤ 1 + K / r`, `|β|² ≤ (K / r) w₊ + K / r²`,
-`|∇_a α|² ≤ K r w₊ + K` and `‖F⁻‖ ≤ (r / (4 √2)) (1 + C / √r) w₊ + C`, where
-`w₊ = max (1 - |φ|²) 0` and `F⁻ = (F - ⋆F) / 2`, and the forcing bound `‖η‖ ≤ H`. If
-`|α(x₀)|² ≤ s₀`, for instance if `x₀` is a zero of `α` (`s₀ = 0`), then the defect energy
-`ν = δ dμ`, `δ = (r / 4) |1 - |φ|² - |β|²|`, satisfies `ν(B_σ) ≥ c σ²` for every
-`c₀ / √r ≤ σ ≤ ρ₀`. -/
+/-- *Quadratic lower bound for the defect energy where $`\alpha` is small.* Fix constants
+$`K, C, H \ge 0`, a radius $`R > 0` and a threshold $`s_0 < 1`. There are constants
+$`c_0, c, \rho_0 > 0` with the following property. Let $`r \ge 1` with $`8 K \le (1 - s_0) r`. On
+the ball $`\operatorname{ball}(x_0, R)` let $`F` be a closed $`C^1` two-form field, let $`\varphi`,
+$`\beta` be continuous fields of positive half-spinors in the canonical line of {lean}`J` and in its
+complement, and let $`\alpha` be a differentiable function with $`|\alpha| = |\varphi|` (the
+coefficient of $`\varphi = \alpha u_0`), whose covariant derivative for the connection form $`b` is
+$`\nabla_a \alpha`. Suppose that on the ball the curvature equation
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} (\varphi + \beta)) - \eta` holds, with Taubes's coarse
+bounds $`|\varphi|^2 + |\beta|^2 \le 1 + K / r`, $`|\beta|^2 \le (K / r) w_+ + K / r^2`,
+$`|\nabla_a \alpha|^2 \le K r w_+ + K` and
+$`\|F^-\| \le (r / (4 \sqrt{2})) (1 + C / \sqrt{r}) w_+ + C`, where
+$`w_+ = \max(1 - |\varphi|^2, 0)` and $`F^- = (F - \star F) / 2`, and the forcing bound
+$`\|\eta\| \le H`. If $`|\alpha(x_0)|^2 \le s_0`, for instance if $`x_0` is a zero of $`\alpha`
+($`s_0 = 0`), then the defect energy $`\nu = \delta \, d\mu`,
+$`\delta = (r / 4) |1 - |\varphi|^2 - |\beta|^2|`, satisfies $`\nu(B_{\sigma}) \ge c \sigma^2` for
+every $`c_0 / \sqrt{r} \le \sigma \le \rho_0`. -/
 theorem exists_forall_ofReal_mul_sq_le_measure_closedBall_of_add_hodgeStar_eq {K C H R s₀ : ℝ}
     (hK : 0 ≤ K) (hC : 0 ≤ C) (hH : 0 ≤ H) (hR : 0 < R) (hs₀ : s₀ < 1) :
     ∃ c₀ > 0, ∃ c > 0, ∃ ρ₀ > 0, ∀ r, 1 ≤ r → 8 * K ≤ (1 - s₀) * r →
@@ -271,16 +290,19 @@ theorem exists_forall_ofReal_mul_sq_le_measure_closedBall_of_add_hodgeStar_eq {K
   exact (measure_closedBall_le_mul_deriv_add_of_add_hodgeStar_eq (μ := μ) h₀ h₂₃ hQ hkl he hr hK
     hC hF hdF hφc hβc hφ hβ hφβ hβK hη hFeq hFm hs).trans_eq (by ring)
 
-/-- **Covering the set where `α` is small.** Fix constants `K, C, H ≥ 0`, a radius `R > 0` and a
-threshold `s₀ < 1`. There are constants `c₀, c, ρ₀ > 0` with the following property. Let `r ≥ 1`
-with `8 K ≤ (1 - s₀) r`, and let the fields `F`, `φ`, `β`, `α`, `b`, `η` satisfy the hypotheses of
-`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_add_hodgeStar_eq` on a
-set `U`. Let `Z` be a set of points with `|α|² ≤ s₀`, such as zeros of `α` (`s₀ = 0`) or points of
-a set `{|α|² ≤ c}`, `0 ≤ c < 1`, containing the support of a cutoff current whose cutoff `χ` equals
-`1` on `(c, ∞)` (`s₀ = c`), with `ball x R ⊆ U` for every `x ∈ Z`. Then for every
-`σ > 0` with `σ ≤ 2 ρ₀`, as soon as `r ≥ (2 c₀ / σ)²`, the set `Z` is covered by at most
-`4 ν(Z_{σ/2}) / (c σ²)` closed balls of radius `σ` centred in `Z`, where `ν = δ dμ` is the defect
-energy, `δ = (r / 4) |1 - |φ|² - |β|²|`, and `Z_{σ/2}` is the closed `σ / 2`-thickening of `Z`. -/
+/-- *Covering the set where $`\alpha` is small.* Fix constants $`K, C, H \ge 0`, a radius $`R > 0`
+and a threshold $`s_0 < 1`. There are constants $`c_0, c, \rho_0 > 0` with the following property.
+Let $`r \ge 1` with $`8 K \le (1 - s_0) r`, and let the fields $`F`, $`\varphi`, $`\beta`,
+$`\alpha`, $`b`, $`\eta` satisfy the hypotheses of
+{name}`TauCeti.SeibergWitten.exists_forall_ofReal_mul_sq_le_measure_closedBall_of_add_hodgeStar_eq`
+on a set $`U`. Let $`Z` be a set of points with $`|\alpha|^2 \le s_0`, such as zeros of $`\alpha`
+($`s_0 = 0`) or points of a set $`\{|\alpha|^2 \le c\}`, $`0 \le c < 1`, containing the support of a
+cutoff current whose cutoff $`\chi` equals $`1` on $`(c, \infty)` ($`s_0 = c`), with
+$`\operatorname{ball}(x, R) \subseteq U` for every $`x \in Z`. Then for every $`\sigma > 0` with
+$`\sigma \le 2 \rho_0`, as soon as $`r \ge (2 c_0 / \sigma)^2`, the set $`Z` is covered by at most
+$`4 \nu(Z_{\sigma/2}) / (c \sigma^2)` closed balls of radius $`\sigma` centred in $`Z`, where
+$`\nu = \delta \, d\mu` is the defect energy, $`\delta = (r / 4) |1 - |\varphi|^2 - |\beta|^2|`, and
+$`Z_{\sigma/2}` is the closed $`\sigma / 2`-thickening of $`Z`. -/
 theorem exists_forall_coveringNumber_le_of_add_hodgeStar_eq {K C H R s₀ : ℝ} (hK : 0 ≤ K)
     (hC : 0 ≤ C) (hH : 0 ≤ H) (hR : 0 < R) (hs₀ : s₀ < 1) :
     ∃ c₀ > 0, ∃ c > 0, ∃ ρ₀ > 0, ∀ r, 1 ≤ r → 8 * K ≤ (1 - s₀) * r →

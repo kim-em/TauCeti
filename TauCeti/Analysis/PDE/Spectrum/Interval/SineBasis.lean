@@ -9,37 +9,42 @@ public import TauCeti.Analysis.PDE.Spectrum.Interval.Basic
 public import TauCeti.Analysis.PDE.Spectrum.MinMax
 import TauCeti.Analysis.InnerProductSpace.Variational.EigenExpansion
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet sine basis on an interval
 
-For `a < b`, the normalized Dirichlet sine modes form an orthonormal basis `(eₖ)` of `L²(a, b)`.
-Orthogonality follows from symmetry of the energy form and distinctness of the eigenvalues.
-Completeness follows from Fourier sine completeness.
-The interval Laplacian has a coercive symmetric energy form on `H¹₀(a, b)`. Its expansion in
-the sine basis expresses the Dirichlet energy in sine coefficients and characterizes
-`H¹₀(a, b)` inside `L²(a, b)` by summability of `κₖ ⟪eₖ, f⟫²`, where `κₖ` is the eigenvalue. Since
-`κₖ = ((k + 1) π / (b - a))²` increases with `k`, the Courant–Fischer min–max principle
-(`TauCeti.PDE.dirichletEigenvalue_eq_of_hilbertBasis`) identifies `κₖ` with the `k`-th min–max
-Dirichlet eigenvalue `λₖ(a, b)`.
+For $`a < b`, the normalized Dirichlet sine modes form an orthonormal basis $`(e_k)` of
+$`L^2(a, b)`. Orthogonality follows from symmetry of the energy form and distinctness of the
+eigenvalues. Completeness follows from Fourier sine completeness. The interval Laplacian has a
+coercive symmetric energy form on $`H^1_0(a, b)`. Its expansion in the sine basis expresses the
+Dirichlet energy in sine coefficients and characterizes $`H^1_0(a, b)` inside $`L^2(a, b)` by
+summability of $`\kappa_k \langle e_k, f \rangle^2`, where $`\kappa_k` is the eigenvalue. Since
+$`\kappa_k = ((k + 1) \pi / (b - a))^2` increases with $`k`, the Courant–Fischer min–max principle
+({name}`TauCeti.PDE.dirichletEigenvalue_eq_of_hilbertBasis`) identifies $`\kappa_k` with the $`k`-th
+min–max Dirichlet eigenvalue $`\lambda_k(a, b)`.
 
 ## Main declarations
 
-* `TauCeti.PDE.sineHilbertBasis`: the normalized sine modes form an orthonormal basis of
-  `L²(a, b)` (`TauCeti.PDE.sineHilbertBasis_ae_eq`), each the value of a weak Dirichlet
-  eigenfunction (`TauCeti.PDE.exists_value_eq_sineHilbertBasis`); the coordinates in it are the
-  normalized sine integrals (`TauCeti.PDE.sineHilbertBasis_repr_apply`).
-* `TauCeti.PDE.hasSum_energyFormH1_self_intervalDomain`: Parseval's identity for the Dirichlet
-  energy, `∫_a^b |v'|² = ∑ₖ ((k + 1) π / (b - a))² ⟪eₖ, v⟫²` for `v ∈ H¹₀(a, b)`.
-* `TauCeti.PDE.exists_value_eq_iff_summable_intervalDomain`: `H¹₀(a, b)` in sine coefficients, the
-  classes `f ∈ L²(a, b)` with `∑ₖ ((k + 1) π / (b - a))² ⟪eₖ, f⟫² < ∞`.
-* `TauCeti.PDE.dirichletEigenvalue_laplacian_intervalDomain`: the `k`-th min–max Dirichlet
-  eigenvalue is `((k + 1) π / (b - a))²`.
+* {forward}`TauCeti.PDE.sineHilbertBasis`: the normalized sine modes form an orthonormal basis of
+  $`L^2(a, b)` ({forward}`TauCeti.PDE.sineHilbertBasis_ae_eq`), each the value of a weak Dirichlet
+  eigenfunction ({forward}`TauCeti.PDE.exists_value_eq_sineHilbertBasis`); the coordinates in it are
+  the normalized sine integrals ({forward}`TauCeti.PDE.sineHilbertBasis_repr_apply`).
+* {forward}`TauCeti.PDE.hasSum_energyFormH1_self_intervalDomain`: Parseval's identity for the
+  Dirichlet energy, $`\int_a^b |v'|^2 = \sum_k ((k + 1) \pi / (b - a))^2 \langle e_k, v \rangle^2`
+  for $`v \in H^1_0(a, b)`.
+* {forward}`TauCeti.PDE.exists_value_eq_iff_summable_intervalDomain`: $`H^1_0(a, b)` in sine
+  coefficients, the classes $`f \in L^2(a, b)` with
+  $`\sum_k ((k + 1) \pi / (b - a))^2 \langle e_k, f \rangle^2 < \infty`.
+* {forward}`TauCeti.PDE.dirichletEigenvalue_laplacian_intervalDomain`: the $`k`-th min–max Dirichlet
+  eigenvalue is $`((k + 1) \pi / (b - a))^2`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*, §8.6.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.5.1.
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, §8.6.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.5.1.
 -/
 
 public section
@@ -55,7 +60,7 @@ variable {a b : ℝ}
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
 
-/-- A weak Dirichlet eigenfunction in `H¹₀(a, b)` whose value is the `(k + 1)`-th sine mode. -/
+/-- A weak Dirichlet eigenfunction in $`H^1_0(a, b)` whose value is the $`(k + 1)`-th sine mode. -/
 private def sineEigenfunction (hab : a < b) (k : ℕ) : W1p0 volume (intervalDomain a b) 2 :=
   (exists_value_ae_eq_sin_and_energyFormH1_eq hab (k + 1)).choose
 
@@ -90,8 +95,8 @@ private theorem inner_value_sineEigenfunction (hab : a < b) (j k : ℕ) :
       ((energyFormH1_one_zero_zero_eq_inner _ _).trans (inner_gradient_sineEigenfunction hab j _))
       ((energyFormH1_one_zero_zero_eq_inner _ _).trans (inner_gradient_sineEigenfunction hab k _))
 
-/-- The `k`-th vector of the sine basis: the value of the `(k + 1)`-th sine eigenfunction,
-normalized in `L²(a, b)`. -/
+/-- The {lean}`k`-th vector of the sine basis: the value of the $`(k + 1)`-th sine eigenfunction,
+normalized in $`L^2(a, b)`. -/
 private def sineVector (hab : a < b) (k : ℕ) :
     Lp ℝ 2 (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))) :=
   √(2 / (b - a)) • W1p.value (sineEigenfunction hab k : W1p volume (intervalDomain a b) 2)
@@ -120,11 +125,11 @@ private theorem orthogonal_span_sineVector (hab : a < b) :
   rw [setIntegral_mul_sin_eq_inner f (value_sineEigenfunction_ae hab k), real_inner_comm]
   exact h.resolve_left (by positivity)
 
-/-- **The sine basis of `L²(a, b)`.** The normalized Dirichlet sine modes
-`√(2 / (b - a)) sin ((k + 1) π (x - a) / (b - a))`, `k ∈ ℕ`, form an orthonormal basis of
-`L²(a, b)` (`TauCeti.PDE.sineHilbertBasis_ae_eq`). Each of them is the value of a weak Dirichlet
-eigenfunction of `-Δ` with eigenvalue `((k + 1) π / (b - a))²`
-(`TauCeti.PDE.exists_value_eq_sineHilbertBasis`). -/
+/-- *The sine basis of $`L^2(a, b)`.* The normalized Dirichlet sine modes
+$`\sqrt{2 / (b - a)} \sin((k + 1) \pi (x - a) / (b - a))`, $`k \in \mathbb{N}`, form an orthonormal
+basis of $`L^2(a, b)` ({forward}`TauCeti.PDE.sineHilbertBasis_ae_eq`). Each of them is the value of
+a weak Dirichlet eigenfunction of $`-\Delta` with eigenvalue $`((k + 1) \pi / (b - a))^2`
+({forward}`TauCeti.PDE.exists_value_eq_sineHilbertBasis`). -/
 def sineHilbertBasis (hab : a < b) : HilbertBasis ℕ ℝ
     (Lp ℝ 2 (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))))) :=
   HilbertBasis.mkOfOrthogonalEqBot (orthonormal_sineVector hab) (orthogonal_span_sineVector hab)
@@ -133,8 +138,8 @@ private theorem sineHilbertBasis_apply (hab : a < b) (k : ℕ) :
     sineHilbertBasis hab k = sineVector hab k := by
   rw [sineHilbertBasis, HilbertBasis.coe_mkOfOrthogonalEqBot]
 
-/-- The `k`-th vector of the sine basis of `L²(a, b)` is the class of
-`x ↦ √(2 / (b - a)) sin ((k + 1) π (x - a) / (b - a))`. -/
+/-- The {lean}`k`-th vector of the sine basis of $`L^2(a, b)` is the class of
+$`x \mapsto \sqrt{2 / (b - a)} \sin((k + 1) \pi (x - a) / (b - a))`. -/
 theorem sineHilbertBasis_ae_eq (hab : a < b) (k : ℕ) :
     sineHilbertBasis hab k
       =ᵐ[volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -145,8 +150,9 @@ theorem sineHilbertBasis_ae_eq (hab : a < b) (k : ℕ) :
     value_sineEigenfunction_ae hab k] with x h₁ h₂
   rw [h₁, Pi.smul_apply, h₂, smul_eq_mul, Nat.cast_add_one]
 
-/-- The coordinates of `f ∈ L²(a, b)` in the sine basis are its normalized sine integrals:
-`⟪eₖ, f⟫ = √(2 / (b - a)) ∫_a^b f(x) sin ((k + 1) π (x - a) / (b - a)) dx`. -/
+/-- The coordinates of $`f \in L^2(a, b)` in the sine basis are its normalized sine integrals:
+$`\langle e_k, f \rangle = \sqrt{2 / (b - a)} \int_a^b f(x) \sin((k + 1) \pi (x - a) / (b - a)) \, dx`.
+-/
 theorem sineHilbertBasis_repr_apply (hab : a < b)
     (f : Lp ℝ 2 (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1)))))
     (k : ℕ) :
@@ -157,8 +163,10 @@ theorem sineHilbertBasis_repr_apply (hab : a < b)
   rw [HilbertBasis.repr_apply_apply, sineHilbertBasis_apply, sineVector, real_inner_smul_left,
     real_inner_comm, h]
 
-/-- Each vector of the sine basis of `L²(a, b)` is the value of a weak Dirichlet eigenfunction
-`u ∈ H¹₀(a, b)` of `-Δ`: `∫ ∇u · ∇v = ((k + 1) π / (b - a))² ∫ u v` for every `v ∈ H¹₀(a, b)`. -/
+/-- Each vector of the sine basis of $`L^2(a, b)` is the value of a weak Dirichlet eigenfunction
+$`u \in H^1_0(a, b)` of $`-\Delta`:
+$`\int \nabla u \cdot \nabla v = ((k + 1) \pi / (b - a))^2 \int u v` for every $`v \in H^1_0(a, b)`.
+-/
 theorem exists_value_eq_sineHilbertBasis (hab : a < b) (k : ℕ) :
     ∃ u : W1p0 volume (intervalDomain a b) 2,
       W1p.value (u : W1p volume (intervalDomain a b) 2) = sineHilbertBasis hab k ∧
@@ -174,10 +182,10 @@ theorem exists_value_eq_sineHilbertBasis (hab : a < b) (k : ℕ) :
       inner_gradient_sineEigenfunction hab k v]
     ring
 
-/-- **The Dirichlet eigenvalues of `-Δ` on an interval, listed by min–max.** On `(a, b)` the
-`k`-th Dirichlet eigenvalue `λₖ` of `TauCeti.PDE.dirichletEigenvalue`, counted from `k = 0` with
-multiplicity, is `((k + 1) π / (b - a))²`. For equal endpoints the min–max infimum is over the
-empty set and both sides are zero. -/
+/-- *The Dirichlet eigenvalues of $`-\Delta` on an interval, listed by min–max.* On $`(a, b)` the
+{lean}`k`-th Dirichlet eigenvalue $`\lambda_k` of {name}`TauCeti.PDE.dirichletEigenvalue`, counted
+from $`k = 0` with multiplicity, is $`((k + 1) \pi / (b - a))^2`. For equal endpoints the min–max
+infimum is over the empty set and both sides are zero. -/
 theorem dirichletEigenvalue_laplacian_intervalDomain (hab : a ≤ b) (k : ℕ) :
     dirichletEigenvalue volume (intervalDomain a b) (fun _ => 1) 0 0 k =
       (((k : ℝ) + 1) * π / (b - a)) ^ 2 := by
@@ -196,11 +204,11 @@ theorem dirichletEigenvalue_laplacian_intervalDomain (hab : a ≤ b) (k : ℕ) :
   rw [energyFormH1_one_zero_zero_eq_inner]
   exact real_inner_self_nonneg
 
-/-- **Parseval's identity for the Dirichlet energy on an interval.** For `v ∈ H¹₀(a, b)` with sine
-coefficients `cₖ = ⟪eₖ, v⟫_{L²(a, b)}` in the sine basis `(eₖ)` of `L²(a, b)`
-(`TauCeti.PDE.sineHilbertBasis`),
+/-- *Parseval's identity for the Dirichlet energy on an interval.* For $`v \in H^1_0(a, b)` with
+sine coefficients $`c_k = \langle e_k, v \rangle_{L^2(a, b)}` in the sine basis $`(e_k)` of
+$`L^2(a, b)` ({name}`TauCeti.PDE.sineHilbertBasis`),
 
-`∫_a^b |v'|² = ∑ₖ ((k + 1) π / (b - a))² cₖ²`. -/
+$`\int_a^b |v'|^2 = \sum_k ((k + 1) \pi / (b - a))^2 c_k^2`. -/
 theorem hasSum_energyFormH1_self_intervalDomain (hab : a < b)
     (v : W1p0 volume (intervalDomain a b) 2) :
     HasSum (fun k : ℕ => (((k : ℝ) + 1) * π / (b - a)) ^ 2 *
@@ -216,9 +224,9 @@ theorem hasSum_energyFormH1_self_intervalDomain (hab : a < b)
     (energyFormH1L0_comm hcoeff fun _ _ ↦ energyFormH1_one_zero_zero_comm _ _)
     W1p0.valueL_injective hu heq v
 
-/-- **`H¹₀(a, b)` in sine coefficients.** A class `f ∈ L²(a, b)` is the value of some
-`v ∈ H¹₀(a, b)` exactly when its sine coefficients `cₖ = ⟪eₖ, f⟫_{L²(a, b)}` satisfy
-`∑ₖ ((k + 1) π / (b - a))² cₖ² < ∞`. -/
+/-- *$`H^1_0(a, b)` in sine coefficients.* A class $`f \in L^2(a, b)` is the value of some
+$`v \in H^1_0(a, b)` exactly when its sine coefficients $`c_k = \langle e_k, f \rangle_{L^2(a, b)}`
+satisfy $`\sum_k ((k + 1) \pi / (b - a))^2 c_k^2 < \infty`. -/
 theorem exists_value_eq_iff_summable_intervalDomain (hab : a < b)
     (f : Lp ℝ 2 (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))))) :
     (∃ v : W1p0 volume (intervalDomain a b) 2,

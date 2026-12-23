@@ -15,42 +15,50 @@ import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Integral.NormRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion function of the unit ball as a weak solution
 
-Let `B` be the unit ball of `ℝⁿ`, `n ≥ 1`, and `v(x) = (1 - ‖x‖²) / (2n)` its torsion function
-(`TauCeti.PDE.ballTorsionFunction`). This file identifies `v` with the Lax–Milgram solution of the
-Dirichlet problem `-Δu = 1` in `B`, `u = 0` on `∂B`, and computes its norms in `H¹(B)`:
+Let $`B` be the unit ball of $`\mathbb{R}^n`, $`n \ge 1`, and $`v(x) = (1 - \|x\|^2) / (2n)` its
+torsion function ({name}`TauCeti.PDE.ballTorsionFunction`). This file identifies $`v` with the
+Lax–Milgram solution of the Dirichlet problem $`-\Delta u = 1` in $`B`, $`u = 0` on $`\partial B`,
+and computes its norms in $`H^1(B)`:
 
-* an element `u ∈ H¹₀(B)` is the weak solution of `-Δu = 1` exactly when it equals `v` almost
-  everywhere (`TauCeti.PDE.isWeakSolutionDirichlet_iff_value_ae_eq_ballTorsionFunction`);
-* if `u ∈ H¹(B)` equals `v`, then `‖∇u‖²_{L²} = |B| / (n (n + 2))`
-  (`TauCeti.PDE.norm_gradient_sq_of_value_ae_eq_ballTorsionFunction`) and
-  `‖u‖²_{L²} = 2 |B| / (n² (n + 2) (n + 4))`
-  (`TauCeti.PDE.norm_value_sq_of_value_ae_eq_ballTorsionFunction`).
+* an element $`u \in H^1_0(B)` is the weak solution of $`-\Delta u = 1` exactly when it equals $`v`
+  almost everywhere
+  ({forward}`TauCeti.PDE.isWeakSolutionDirichlet_iff_value_ae_eq_ballTorsionFunction`);
+* if $`u \in H^1(B)` equals $`v`, then $`\|\nabla u\|^2_{L^2} = |B| / (n (n + 2))`
+  ({forward}`TauCeti.PDE.norm_gradient_sq_of_value_ae_eq_ballTorsionFunction`) and
+  $`\|u\|^2_{L^2} = 2 |B| / (n^2 (n + 2) (n + 4))`
+  ({forward}`TauCeti.PDE.norm_value_sq_of_value_ae_eq_ballTorsionFunction`).
 
-The domain is any `Ω : Opens ℝⁿ` whose underlying set is the unit ball, so the statements apply to
-whichever bundling of the ball a caller uses. The norms are radial integrals, computed from the
-moments `∫_B ‖x‖^s = n / (n + s) |B|` (`TauCeti.integral_norm_rpow_ball`). Their sum is
-`‖u‖²_{H¹}`, the left side of the a priori bound `‖u‖_{H¹} ≤ ‖f‖_{L²} / C` for a coercivity
-constant `C` of the energy form on `H¹₀(B)`.
+The domain is any $`\Omega` of type {name}`TopologicalSpace.Opens` of $`\mathbb{R}^n` whose
+underlying set is the unit ball, so the statements apply to whichever bundling of the ball a caller
+uses. The norms are radial integrals, computed from the moments $`\int_B \|x\|^s = n / (n + s) |B|`
+({name}`TauCeti.integral_norm_rpow_ball`). Their sum is $`\|u\|^2_{H^1}`, the left side of the a
+priori bound $`\|u\|_{H^1} \le \|f\|_{L^2} / C` for a coercivity constant $`C` of the energy form on
+$`H^1_0(B)`.
 
-More generally, on `ℝⁿ = EuclideanSpace ℝ ι`, `n = card ι`, the file records the `H¹` facts about
-`v` that its weak formulation needs:
+More generally, on $`\mathbb{R}^n` = {name}`EuclideanSpace` over $`\mathbb{R}` indexed by $`\iota`,
+$`n = \operatorname{card} \iota`, the file records the $`H^1` facts about $`v` that its weak
+formulation needs:
 
-* on every bounded open set it is represented by an element of `H¹` whose weak gradient is its
-  classical gradient `-x / n` (`TauCeti.PDE.exists_w1p_value_ae_eq_ballTorsionFunction`);
-* the precise representative of the gradient of such an element is `-x / n`
-  (`TauCeti.PDE.eqOn_preciseRepresentative_gradient_ballTorsionFunction`);
-* on every open set, for `n ≥ 1`, such an element solves `-Δu = 1` weakly with a scalar datum:
-  `∫_Ω ∇u · ∇φ = ∫_Ω φ` for every test function `φ`
-  (`energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_setIntegral_of_ae_eq_ballTorsionFunction`).
+* on every bounded open set it is represented by an element of $`H^1` whose weak gradient is its
+  classical gradient $`-x / n` ({forward}`TauCeti.PDE.exists_w1p_value_ae_eq_ballTorsionFunction`);
+* the precise representative of the gradient of such an element is $`-x / n`
+  ({forward}`TauCeti.PDE.eqOn_preciseRepresentative_gradient_ballTorsionFunction`);
+* on every open set, for $`n \ge 1`, such an element solves $`-\Delta u = 1` weakly with a scalar
+  datum: $`\int_{\Omega} \nabla u \cdot \nabla\varphi = \int_{\Omega} \varphi` for every test
+  function $`\varphi`
+  ({forward (full := TauCeti.PDE.energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_setIntegral_of_ae_eq_ballTorsionFunction)}`energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_setIntegral_of_ae_eq_ballTorsionFunction`).
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.1.2, §6.2.1–§6.2.2.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.1.2, §6.2.1–§6.2.2.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 8.2.
 -/
 
@@ -67,8 +75,8 @@ namespace PDE
 
 variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
-/-- The radial moments `∫_B ‖x‖^s = (n + 1) |B| / (n + 1 + s)` of the unit ball `B` of `ℝ^{n+1}`,
-for `s ≥ 0`. -/
+/-- The radial moments $`\int_B \|x\|^s = (n + 1) |B| / (n + 1 + s)` of the unit ball $`B` of
+$`\mathbb{R}^{n+1}`, for $`s \ge 0`. -/
 private theorem integral_ball_norm_rpow {s : ℝ} (hs : 0 ≤ s) :
     ∫ x in ball (0 : EuclideanSpace ℝ (Fin (n + 1))) 1, ‖x‖ ^ s =
       (n + 1) * volume.real (ball (0 : EuclideanSpace ℝ (Fin (n + 1))) 1) / (n + 1 + s) := by
@@ -77,9 +85,10 @@ private theorem integral_ball_norm_rpow {s : ℝ} (hs : 0 ≤ s) :
   push_cast
   ring
 
-/-- **The weak solution of `-Δu = 1` on the unit ball is the torsion function.** On the unit ball
-`B` of `ℝ^{n+1}`, an element `u ∈ H¹₀(B)` solves `-Δu = 1` in `B`, `u = 0` on `∂B`, weakly
-exactly when it equals `(1 - ‖x‖²) / (2(n + 1))` almost everywhere. -/
+/-- *The weak solution of $`-\Delta u = 1` on the unit ball is the torsion function.* On the unit
+ball $`B` of $`\mathbb{R}^{n+1}`, an element $`u \in H^1_0(B)` solves $`-\Delta u = 1` in $`B`,
+$`u = 0` on $`\partial B`, weakly exactly when it equals $`(1 - \|x\|^2) / (2(n + 1))` almost
+everywhere. -/
 theorem isWeakSolutionDirichlet_iff_value_ae_eq_ballTorsionFunction
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball 0 1)
     {f : Lp ℝ 2 (volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))))}
@@ -107,9 +116,9 @@ theorem isWeakSolutionDirichlet_iff_value_ae_eq_ballTorsionFunction
   have huu₀ : u = u₀ := Subtype.ext (W1p.ext_value (Lp.ext (hu.trans (key hu₀).symm)))
   exact huu₀ ▸ hu₀
 
-/-- **The Dirichlet energy of the torsion function of the unit ball.** If `u ∈ H¹(B)` equals the
-torsion function `(1 - ‖x‖²) / (2(n + 1))` of the unit ball `B` of `ℝ^{n+1}`, then
-`‖∇u‖²_{L²(B)} = |B| / ((n + 1)(n + 3))`. -/
+/-- *The Dirichlet energy of the torsion function of the unit ball.* If $`u \in H^1(B)` equals the
+torsion function $`(1 - \|x\|^2) / (2(n + 1))` of the unit ball $`B` of $`\mathbb{R}^{n+1}`, then
+$`\|\nabla u\|^2_{L^2(B)} = |B| / ((n + 1)(n + 3))`. -/
 theorem norm_gradient_sq_of_value_ae_eq_ballTorsionFunction
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball 0 1) {u : W1p volume Omega 2}
     (hu : W1p.value u =ᵐ[volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))]
@@ -128,9 +137,9 @@ theorem norm_gradient_sq_of_value_ae_eq_ballTorsionFunction
   field_simp
   ring
 
-/-- **The `L²` norm of the torsion function of the unit ball.** If `u ∈ H¹(B)` equals the torsion
-function `(1 - ‖x‖²) / (2(n + 1))` of the unit ball `B` of `ℝ^{n+1}`, then
-`‖u‖²_{L²(B)} = 2 |B| / ((n + 1)² (n + 3)(n + 5))`. -/
+/-- *The $`L^2` norm of the torsion function of the unit ball.* If $`u \in H^1(B)` equals the
+torsion function $`(1 - \|x\|^2) / (2(n + 1))` of the unit ball $`B` of $`\mathbb{R}^{n+1}`, then
+$`\|u\|^2_{L^2(B)} = 2 |B| / ((n + 1)^2 (n + 3)(n + 5))`. -/
 theorem norm_value_sq_of_value_ae_eq_ballTorsionFunction
     (hΩ : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) = ball 0 1) {u : W1p volume Omega 2}
     (hu : W1p.value u =ᵐ[volume.restrict (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))]
@@ -162,7 +171,7 @@ theorem norm_value_sq_of_value_ae_eq_ballTorsionFunction
 variable {ι : Type*} [Fintype ι]
 
 /-- On a bounded open set, the torsion function of the unit ball is represented by an element of
-`H¹(Ω)` whose weak gradient is its classical gradient `-x / n`. -/
+$`H^1(\Omega)` whose weak gradient is its classical gradient $`-x / n`. -/
 theorem exists_w1p_value_ae_eq_ballTorsionFunction {Ω : Opens (EuclideanSpace ℝ ι)}
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι))) :
     ∃ u : W1p volume Ω 2, W1p.value u =ᵐ[volume.restrict Ω] ballTorsionFunction ι ∧
@@ -172,7 +181,7 @@ theorem exists_w1p_value_ae_eq_ballTorsionFunction {Ω : Opens (EuclideanSpace �
       contDiff_ballTorsionFunction.contDiffOn hΩ.isCompact_closure subset_closure (subset_univ _)
 
 /-- The precise representative of the gradient of the torsion function is its classical gradient
-`-x / n` on the open set. -/
+$`-x / n` on the open set. -/
 theorem eqOn_preciseRepresentative_gradient_ballTorsionFunction
     {Ω : Opens (EuclideanSpace ℝ ι)} {u : W1p volume Ω 2}
     (hu : W1p.value u =ᵐ[volume.restrict Ω] ballTorsionFunction ι) :
@@ -184,9 +193,10 @@ theorem eqOn_preciseRepresentative_gradient_ballTorsionFunction
   simpa [gradient_ballTorsionFunction_eq] using
     W1p.gradient_ae_eq_of_contDiffOn u contDiff_ballTorsionFunction.contDiffOn hu
 
-/-- **The torsion function solves `-Δu = 1` weakly, with a scalar datum.** In dimension `n ≥ 1`,
-on every open set `Ω`, an element of `H¹(Ω)` equal to the torsion function satisfies
-`∫_Ω ∇u · ∇φ = ∫_Ω φ` for every test function `φ`. -/
+/-- *The torsion function solves $`-\Delta u = 1` weakly, with a scalar datum.* In dimension
+$`n \ge 1`, on every open set {lean}`Ω`, an element of $`H^1(\Omega)` equal to the torsion function
+satisfies $`\int_{\Omega} \nabla u \cdot \nabla\varphi = \int_{\Omega} \varphi` for every test
+function {lean}`φ`. -/
 theorem energyFormH1_one_zero_zero_ofTestFunctionₗ_eq_setIntegral_of_ae_eq_ballTorsionFunction
     [Nonempty ι] [DecidableEq ι] {Ω : Opens (EuclideanSpace ℝ ι)} {u : W1p volume Ω 2}
     (hu : W1p.value u =ᵐ[volume.restrict Ω] ballTorsionFunction ι)

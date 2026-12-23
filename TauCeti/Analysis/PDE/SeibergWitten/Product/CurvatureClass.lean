@@ -8,48 +8,55 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.RestrictScalars
 public import TauCeti.Analysis.PDE.SeibergWitten.Product.Label
 public import TauCeti.Geometry.Manifold.SmoothSingular.AddCircleProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Labels on `(ℝ / pℤ) × Y` whose real class has a representative without circle component
+# Labels on $`(\mathbb{R} / p\mathbb{Z}) \times Y` whose real class has a representative without
+circle component
 
-Let `Y` be a boundaryless smooth manifold and `X = (ℝ / pℤ) × Y`, with the unit vector field
-`∂ₛ = (1, 0)` of the circle factor. For a `Spinᶜ` structure on `X` twisted by a Hermitian line `E`,
-with `e = c₁(E)`, canonical class `κ` and determinant class `l = 2e - κ`, let `F` be the real
-curvature form of a solution of the unperturbed Seiberg–Witten equations, `F_A = i F`. The abstract
-energy argument (`TauCeti.SeibergWitten.`
-`interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`) shows that a
-solution of the Dirac equation whose curvature satisfies `∫ F ∧ F ≥ 0` has `ι_{∂ₛ} F = 0`; on the
-product with the product metric and `κ` pulled back from `Y`, Chern–Weil turns `d(e) ≥ 0` into
-`∫ F ∧ F ≥ 0`.
-The closed form `-F / 2π` represents the real first Chern class of the determinant line, the real
-image of `l`. This file shows that a label whose real determinant class has a closed representative
-without circle component is pulled back from `Y`, two-torsion included
-(`TauCeti.SeibergWitten.mem_range_singularCohomologyMap_snd_addCircle_of_interior_eq_zero`):
+Let $`Y` be a boundaryless smooth manifold and $`X = (\mathbb{R} / p\mathbb{Z}) \times Y`, with the
+unit vector field $`\partial_s = (1, 0)` of the circle factor. For a $`\operatorname{Spin}^c`
+structure on $`X` twisted by a Hermitian line $`E`, with $`e = c_1(E)`, canonical class $`\kappa`
+and determinant class $`l = 2e - \kappa`, let $`F` be the real curvature form of a solution of the
+unperturbed Seiberg–Witten equations, $`F_A = i F`. The abstract energy argument (namespace
+TauCeti.SeibergWitten:
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Product.DiracEnergy")}`TauCeti.SeibergWitten.interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`)
+shows that a solution of the Dirac equation whose curvature satisfies $`\int F \wedge F \ge 0` has
+$`\iota_{\partial_s} F = 0`; on the product with the product metric and $`\kappa` pulled back from
+$`Y`, Chern–Weil turns $`d(e) \ge 0` into $`\int F \wedge F \ge 0`. The closed form $`-F / 2\pi`
+represents the real first Chern class of the determinant line, the real image of $`l`. This file
+shows that a label whose real determinant class has a closed representative without circle component
+is pulled back from $`Y`, two-torsion included
+({forward}`TauCeti.SeibergWitten.mem_range_singularCohomologyMap_snd_addCircle_of_interior_eq_zero`):
 
-* the singular class of a closed form `α` with `ι_{∂ₛ} α = 0` is pulled back from `Y`
-  (`TauCeti.deRhamHom_mk_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`);
+* the singular class of a closed form $`\alpha` with $`\iota_{\partial_s} \alpha = 0` is pulled back
+  from $`Y` ({name}`TauCeti.deRhamHom_mk_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`);
 * the comparison of real cohomology computed from real chains with real cohomology computed from
-  integral chains (`TopCat.restrictScalarsCohomologyMap` along `ℤ → ℝ`) is natural in the space
-  (`TopCat.restrictScalarsCohomologyMap_naturality`), so it keeps pulled-back classes pulled back;
-* a label is pulled back from `Y` as soon as the real image of `l` is, when `κ` is
-  (`TauCeti.SeibergWitten.`
-  `homologyMap_two_smul_sub_mem_range_singularCohomologyMap_snd_addCircle_iff`).
+  integral chains ({name}`TopCat.restrictScalarsCohomologyMap` along $`\mathbb{Z} \to \mathbb{R}`)
+  is natural in the space ({name}`TopCat.restrictScalarsCohomologyMap_naturality`), so it keeps
+  pulled-back classes pulled back;
+* a label is pulled back from $`Y` as soon as the real image of $`l` is, when $`\kappa` is
+  (namespace TauCeti.SeibergWitten:
+  {name (full := TauCeti.SeibergWitten.homologyMap_two_smul_sub_mem_range_singularCohomologyMap_snd_addCircle_iff)}`homologyMap_two_smul_sub_mem_range_singularCohomologyMap_snd_addCircle_iff`).
 
-Two links are not formalized here: the instantiation of the abstract energy argument for the
-product `Spinᶜ` bundle on `X`, with its hypothesis `∫ F ∧ F ≥ 0` derived from `d(e) ≥ 0`, and the
-identification of the real class of `-F / 2π` with the real image of `l` (Chern–Weil), which is a
-hypothesis here. Together with them, this would say that a label that is not pulled back from `Y`
-and has `d(e) ≥ 0` admits no solution of the unperturbed equations.
+Two links are not formalized here: the instantiation of the abstract energy argument for the product
+$`\operatorname{Spin}^c` bundle on $`X`, with its hypothesis $`\int F \wedge F \ge 0` derived from
+$`d(e) \ge 0`, and the identification of the real class of $`-F / 2\pi` with the real image of $`l`
+(Chern–Weil), which is a hypothesis here. Together with them, this would say that a label that is
+not pulled back from $`Y` and has $`d(e) \ge 0` admits no solution of the unperturbed equations.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.mem_range_singularCohomologyMap_snd_addCircle_of_interior_eq_zero`: if
-  `κ` is pulled back from `Y` and the real image of `l = 2e - κ` is the class of a closed two-form
-  `α` with `ι_{∂ₛ} α = 0`, then `e` is pulled back from `Y`.
+* {forward}`TauCeti.SeibergWitten.mem_range_singularCohomologyMap_snd_addCircle_of_interior_eq_zero`:
+  if $`\kappa` is pulled back from $`Y` and the real image of $`l = 2e - \kappa` is the class of a
+  closed two-form $`\alpha` with $`\iota_{\partial_s} \alpha = 0`, then $`e` is pulled back from
+  $`Y`.
 
 ## References
 
-* S. Baldridge, *Seiberg–Witten invariants, orbifolds, and circle actions*, Trans. Amer. Math.
+* S. Baldridge, _Seiberg–Witten invariants, orbifolds, and circle actions_, Trans. Amer. Math.
   Soc. 355 (2003), 1669–1697, Theorem A.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §5.2.
@@ -76,13 +83,15 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {e κ : (TopCat.of (AddCircle p) ⊗ TopCat.of Y).singularCohomology (𝟙_ (ModuleCat.{0} ℤ)) ℤ
     (𝟙_ (ModuleCat.{0} ℤ)) 2}
 
-/-- **A label is pulled back from `Y` when its real determinant class has a representative without
-circle component.** On `(ℝ / pℤ) × Y`, let `κ ∈ H²((ℝ / pℤ) × Y; ℤ)` be pulled back from `Y`, and
-let `α` be a closed real two-form whose contraction with the unit field `∂ₛ = (1, 0)` of the circle
-factor vanishes. If the singular class of `α`, read in real cohomology computed from integral
-chains, is the real image of `l = 2e - κ`, then `e` is pulled back from `Y`, two-torsion included.
-For a solution of the unperturbed Seiberg–Witten equations with `d(e) ≥ 0`, `α = -F / 2π` for its
-real curvature form `F_A = i F`. -/
+/-- *A label is pulled back from {lean}`Y` when its real determinant class has a representative
+without circle component.* On $`(\mathbb{R} / p\mathbb{Z}) \times Y`, let
+$`\kappa \in H^2((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z})` be pulled back from {lean}`Y`,
+and let {lean}`α` be a closed real two-form whose contraction with the unit field
+$`\partial_s = (1, 0)` of the circle factor vanishes. If the singular class of {lean}`α`, read in
+real cohomology computed from integral chains, is the real image of $`l = 2e - \kappa`, then
+{lean}`e` is pulled back from {lean}`Y`, two-torsion included. For a solution of the unperturbed
+Seiberg–Witten equations with $`d(e) \ge 0`, $`\alpha = -F / 2\pi` for its real curvature form
+$`F_A = i F`. -/
 theorem mem_range_singularCohomologyMap_snd_addCircle_of_interior_eq_zero
     (α : closedForms (𝓘(ℝ).prod I) (AddCircle p × Y) 2)
     (hι : RoughForm.interior (I := 𝓘(ℝ).prod I) (M := AddCircle p × Y) (F := ℝ)

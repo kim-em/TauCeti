@@ -8,75 +8,81 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.ConfinedLimit
 public import TauCeti.Analysis.PDE.SeibergWitten.Rescaling.Compactness
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Defect.BlowUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The modulus of a large-parameter solution away from its zeros
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β u₁`, where `u₀` spans the canonical
-line and `u₁` its complement, and `Z` denotes the zero set of `α`. The length scale is
-`h = (2 r)^(-1/2)`. Taubes's zero localization says that for every threshold `σ < 1` there is a
-constant `K` such that, once `r` is large, every point with `|α|² ≤ σ` lies within distance `K h`
-of `Z`. By the decay of the vacuum defect
-(`TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`) this reduces to a lower
-bound on `|α|` for one threshold at the points at distance at least `ϱ h` from `Z`, for a fixed
-`ϱ > 0`. This file proves that lower bound in its sequential form, by Taubes's blow-up argument,
-in a flat chart `V`.
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta u_1`, where $`u_0`
+spans the canonical line and $`u_1` its complement, and $`Z` denotes the zero set of $`\alpha`. The
+length scale is $`h = (2 r)^{-1/2}`. Taubes's zero localization says that for every threshold
+$`\sigma < 1` there is a constant $`K` such that, once $`r` is large, every point with
+$`|\alpha|^2 \le \sigma` lies within distance $`K h` of $`Z`. By the decay of the vacuum defect
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DecayLocalization")}`TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`)
+this reduces to a lower bound on $`|\alpha|` for one threshold at the points at distance at least
+$`\varrho h` from $`Z`, for a fixed $`\varrho > 0`. This file proves that lower bound in its
+sequential form, by Taubes's blow-up argument, in a flat chart $`V`.
 
-Let `(b n, α n 0 u₀ + α n 1 u₁)` be solutions at parameters `r n → ∞`, blown up by `h n` about
-points `x n` (`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`), and suppose that `α n 0` has no
-zeros within distance `ϱ h n` of `x n`. Then `α n 0 (x n)` does not tend to zero
-(`TauCeti.SeibergWitten.not_tendsto_zero_of_forall_mem_ball_ne_zero`). The argument runs as
+Let $`(b n, \alpha n 0 u_0 + \alpha n 1 u_1)` be solutions at parameters $`r n \to \infty`, blown up
+by $`h n` about points $`x n` ({module}`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`), and suppose
+that $`\alpha n 0` has no zeros within distance $`\varrho h n` of $`x n`. Then $`\alpha n 0 (x n)`
+does not tend to zero
+({forward}`TauCeti.SeibergWitten.not_tendsto_zero_of_forall_mem_ball_ne_zero`). The argument runs as
 follows.
 
-* **Smooth limit.** Under uniform bounds on the derivatives of every order of the blown-up
-  curvatures and spinor coefficients, a subsequence of the blown-up fields in radial gauge
-  converges in every order to a smooth solution `(b', α')` of the unforced flat limiting equations
-  (`TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`).
+* *Smooth limit.* Under uniform bounds on the derivatives of every order of the blown-up curvatures
+  and spinor coefficients, a subsequence of the blown-up fields in radial gauge converges in every
+  order to a smooth solution $`(b', \alpha')` of the unforced flat limiting equations
+  ({name}`TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale`).
   The radial gauge has modulus one, so the moduli of the blown-up coefficients converge to those of
-  `α'`. If the blown-up `α n 1` tend to zero, as Taubes's bound on `β` gives, then `α' · 1 = 0`
-  and the limit is a flat pair `(b', α' · 0 u₀)` for the canonical line alone.
-* **Quadratic defect growth.** Taubes's quadratic upper bound `E_r(B_σ) ≤ C σ²` on the defect
-  energy about `x n` passes to the limit as `∫_{B_R} (1 - |α' · 0|²) ≤ 8 C (1 + 2 c₀²) R²` for
-  every `R ≥ 1` (`TauCeti.SeibergWitten.setIntegral_ball_one_sub_norm_sq_le_of_tendsto`).
-* **No zero at the origin.** On the ball of radius `ϱ` about the origin, `α' · 0` is the locally
-  uniform limit of the gauged blown-up coefficients, which have no zeros there. With the quadratic
-  defect growth and the smoothness of `b'`, Hurwitz's theorem for flat pairs excludes zeros of the
-  limit on that ball
-  (`TauCeti.SeibergWitten.forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le`).
-  If `α n 0 (x n) → 0`, the limit would vanish at the origin.
+  $`\alpha'`. If the blown-up $`\alpha n 1` tend to zero, as Taubes's bound on $`\beta` gives, then
+  $`\alpha' \cdot 1 = 0` and the limit is a flat pair $`(b', \alpha' \cdot 0 u_0)` for the canonical
+  line alone.
+* *Quadratic defect growth.* Taubes's quadratic upper bound $`E_r(B_{\sigma}) \le C \sigma^2` on the
+  defect energy about $`x n` passes to the limit as
+  $`\int_{B_R} (1 - |\alpha' \cdot 0|^2) \le 8 C (1 + 2 c_0^2) R^2` for every $`R \ge 1`
+  ({name}`TauCeti.SeibergWitten.setIntegral_ball_one_sub_norm_sq_le_of_tendsto`).
+* *No zero at the origin.* On the ball of radius $`\varrho` about the origin, $`\alpha' \cdot 0` is
+  the locally uniform limit of the gauged blown-up coefficients, which have no zeros there. With the
+  quadratic defect growth and the smoothness of $`b'`, Hurwitz's theorem for flat pairs excludes
+  zeros of the limit on that ball
+  ({name}`TauCeti.SeibergWitten.forall_ne_zero_of_tendstoLocallyUniformlyOn_of_setIntegral_ball_le`).
+  If $`\alpha n 0 (x n) \to 0`, the limit would vanish at the origin.
 
-Extracting a subsequence along which `α n 0 (x n) → 0` turns this into the uniform form: under the
-same hypotheses, `|α n 0 (x n)|²` is eventually bounded below by a positive constant
-(`TauCeti.SeibergWitten.exists_pos_eventually_le_norm_sq_of_ne_zero`).
+Extracting a subsequence along which $`\alpha n 0 (x n) \to 0` turns this into the uniform form:
+under the same hypotheses, $`|\alpha n 0 (x n)|^2` is eventually bounded below by a positive
+constant ({forward}`TauCeti.SeibergWitten.exists_pos_eventually_le_norm_sq_of_ne_zero`).
 
-**Uniform constants.** The constants are uniform over all solutions satisfying the hypotheses with
-fixed bounds: given bounds on the derivatives of the blown-up fields, a common rate of decay for
-the blown-up forcing and `β`, and the defect constants, there are `θ > 0` and `r₀` such that
-`|α 0 x|² ≥ θ` for every such solution at a parameter `r ≥ r₀` and every point `x` at distance at
-least `ϱ h` from the zeros of `α 0`
-(`TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`). Otherwise
-solutions at parameters `r n ≥ n` with `|α n 0 (x n)|² < 1 / (n + 1)` would contradict the
-sequential statement.
+*Uniform constants.* The constants are uniform over all solutions satisfying the hypotheses with
+fixed bounds: given bounds on the derivatives of the blown-up fields, a common rate of decay for the
+blown-up forcing and $`\beta`, and the defect constants, there are $`\theta > 0` and $`r_0` such
+that $`|\alpha 0 x|^2 \ge \theta` for every such solution at a parameter $`r \ge r_0` and every
+point $`x` at distance at least $`\varrho h` from the zeros of $`\alpha 0`
+({forward}`TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`).
+Otherwise solutions at parameters $`r n \ge n` with $`|\alpha n 0 (x n)|^2 < 1 / (n + 1)` would
+contradict the sequential statement.
 
 The analytic inputs, namely the derivative bounds of the blown-up fields, the decay of the
-blown-up `β` and the quadratic defect bound, are hypotheses, as in the other files on the zero
+blown-up $`\beta` and the quadratic defect bound, are hypotheses, as in the other files on the zero
 set.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.not_tendsto_zero_of_forall_mem_ball_ne_zero`: along large-parameter
-  solutions whose canonical-line coefficient has no zeros within distance `ϱ h` of the points
-  `x n`, the coefficient at `x n` does not tend to zero.
-* `TauCeti.SeibergWitten.exists_pos_eventually_le_norm_sq_of_ne_zero`: under the same
-  hypotheses, `|α n 0 (x n)|²` is eventually bounded below by a positive constant.
-* `TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`: the lower
-  bound with constants `θ` and `r₀` uniform over all solutions satisfying the hypotheses with
-  fixed bounds.
+* {forward}`TauCeti.SeibergWitten.not_tendsto_zero_of_forall_mem_ball_ne_zero`: along
+  large-parameter solutions whose canonical-line coefficient has no zeros within distance
+  $`\varrho h` of the points $`x n`, the coefficient at $`x n` does not tend to zero.
+* {forward}`TauCeti.SeibergWitten.exists_pos_eventually_le_norm_sq_of_ne_zero`: under the same
+  hypotheses, $`|\alpha n 0 (x n)|^2` is eventually bounded below by a positive constant.
+* {forward}`TauCeti.SeibergWitten.exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero`: the
+  lower bound with constants $`\theta` and $`r_0` uniform over all solutions satisfying the
+  hypotheses with fixed bounds.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (Propositions 4.2 and 4.4).
 -/
 
@@ -89,8 +95,9 @@ namespace TauCeti.SeibergWitten
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
-/-- A blown-up coefficient in radial gauge is continuous, and it has no zeros on the ball of
-radius `ϱ` about the origin when the coefficient has none within distance `ϱ h` of the centre. -/
+/-- A blown-up coefficient in radial gauge is continuous, and it has no zeros on the ball of radius
+{lean}`ϱ` about the origin when the coefficient has none within distance $`\varrho h` of the centre.
+-/
 private theorem continuousOn_radialGauge_mul_and_ne_zero {b : V → V [⋀^Fin 1]→L[ℝ] ℝ}
     {a : V → ℂ} {x : V} {h ϱ : ℝ} (hh : 0 < h) (hb : Continuous b) (ha : Continuous a)
     (hzero : ∀ y ∈ ball x (ϱ * h), a y ≠ 0) :
@@ -109,7 +116,7 @@ private theorem continuousOn_radialGauge_mul_and_ne_zero {b : V → V [⋀^Fin 1
 
 variable [Fact (finrank ℝ V = 4)]
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance instFiniteDimensionalRealModulusLowerBound : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
@@ -124,23 +131,25 @@ variable {e : OrthonormalBasis (Fin 4) ℝ V} {J : AlmostComplexStructure V}
   (hw : cliffordProjection o ρ J.kahlerForm (w 0) = w 0) (hw₁ : ‖w 0‖ = 1)
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ in
-/-- **Large-parameter solutions do not vanish in the limit away from their zeros.** Let `e` be a
-positively oriented unitary frame of `V`, `J e₀ = e₁` and `J e₂ = e₃`, and let `w 0 = u₀` be a unit
-spinor of the canonical line and `w 1 = u₁` any spinor. Let `(b n, ∑ⱼ αₙⱼ wⱼ)` be smooth fields
-on `V`, with `h n > 0`, `h n ^ 2 * r n = 1 / 2` and `r n → ∞`. Suppose that
+/-- *Large-parameter solutions do not vanish in the limit away from their zeros.* Let {lean}`e` be a
+positively oriented unitary frame of {lean}`V`, $`J e_0 = e_1` and $`J e_2 = e_3`, and let
+$`w 0 = u_0` be a unit spinor of the canonical line and $`w 1 = u_1` any spinor. Let
+$`(b n, \sum_j \alpha_{nj} w_j)` be smooth fields on {lean}`V`, with $`h n > 0`,
+$`h(n)^2 \cdot r(n) = 1 / 2` and $`r n \to \infty`. Suppose that
 
 * the hypotheses of the smooth compactness theorem
-  `exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale` hold for the blow-ups
-  by `h n` about `x n`, with symplectic form `ω = J.kahlerForm`: the large-parameter equations
-  with vanishing blown-up forcing, and bounds on the derivatives of every order of the blown-up
-  fields on every ball;
-* the blown-up coefficients `α n 1 (x n + h n • z)` of `u₁` tend to zero at every `z`;
-* the defect energy satisfies Taubes's quadratic bound
-  `E_(r n)(B_σ(x n)) ≤ C σ²` for `c₀ / √(r n) ≤ σ ≤ σ₀`, for all large `n`;
-* for all large `n`, the coefficient `α n 0` of `u₀` has no zeros within distance `ϱ h n` of
-  `x n`, for some `ϱ > 0`.
+  {name}`exists_strictMono_contDiff_tendstoLocallyUniformly_radialGauge_rescale` hold for the
+  blow-ups by $`h n` about $`x n`, with symplectic form $`\omega` equal to
+  {name}`AlmostComplexStructure.kahlerForm` of $`J`: the large-parameter equations with vanishing
+  blown-up forcing, and bounds on the derivatives of every order of the blown-up fields on every
+  ball;
+* the blown-up coefficients $`\alpha n 1 (x n + h n \cdot z)` of $`u_1` tend to zero at every $`z`;
+* the defect energy satisfies Taubes's quadratic bound $`E_{r n}(B_{\sigma}(x n)) \le C \sigma^2`
+  for $`c_0 / \sqrt{r n} \le \sigma \le \sigma_0`, for all large $`n`;
+* for all large $`n`, the coefficient $`\alpha n 0` of $`u_0` has no zeros within distance
+  $`\varrho h n` of $`x n`, for some $`\varrho > 0`.
 
-Then `α n 0 (x n)` does not tend to zero. -/
+Then $`\alpha n 0 (x n)` does not tend to zero. -/
 theorem not_tendsto_zero_of_forall_mem_ball_ne_zero [MeasurableSpace V] [BorelSpace V]
     {μ : Measure V} [μ.IsAddHaarMeasure]
     {h r : ℕ → ℝ} {x : ℕ → V} {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → Fin 2 → V → ℂ}
@@ -222,9 +231,10 @@ theorem not_tendsto_zero_of_forall_mem_ball_ne_zero [MeasurableSpace V] [BorelSp
 
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ in
-/-- **The canonical-line coefficient is bounded below away from its zeros.** Under the hypotheses
-of `not_tendsto_zero_of_forall_mem_ball_ne_zero`, with the blown-up coefficients of `u₁` tending to
-zero in modulus, `|α n 0 (x n)|²` is eventually bounded below by a positive constant. -/
+/-- *The canonical-line coefficient is bounded below away from its zeros.* Under the hypotheses of
+{name}`not_tendsto_zero_of_forall_mem_ball_ne_zero`, with the blown-up coefficients of $`u_1`
+tending to zero in modulus, $`|\alpha n 0 (x n)|^2` is eventually bounded below by a positive
+constant. -/
 theorem exists_pos_eventually_le_norm_sq_of_ne_zero [MeasurableSpace V] [BorelSpace V]
     {μ : Measure V} [μ.IsAddHaarMeasure]
     {h r : ℕ → ℝ} {x : ℕ → V} {b : ℕ → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → Fin 2 → V → ℂ}
@@ -269,25 +279,26 @@ theorem exists_pos_eventually_le_norm_sq_of_ne_zero [MeasurableSpace V] [BorelSp
     (fun n ↦ (hψα n).le) tendsto_one_div_add_atTop_nhds_zero_nat
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ in
-/-- **A uniform lower bound on the canonical-line coefficient away from its zeros.** Fix bounds
-`A m R` and `B m R` on the derivatives of order `m` of the blown-up curvatures and spinor
-coefficients on the ball of radius `R`, a common rate `ε z r → 0` for the decay of the blown-up
-forcing and of the coefficient of `u₁` at each blown-up point `z`, Taubes's quadratic defect
-constants `C`, `c₀`, `σ₀`, and a radius `ϱ > 0`. There are `θ > 0` and `r₀` with the following
-property. Let `(b, α 0 u₀ + α 1 u₁)` be a smooth solution of the large-parameter equations with
-forcing `η` at a parameter `r ≥ r₀`, `h > 0` with `h ^ 2 * r = 1 / 2`, and `x` a point such that,
-blown up by `h` about `x`,
+/-- *A uniform lower bound on the canonical-line coefficient away from its zeros.* Fix bounds
+$`A m R` and $`B m R` on the derivatives of order $`m` of the blown-up curvatures and spinor
+coefficients on the ball of radius $`R`, a common rate $`\varepsilon z r \to 0` for the decay of the
+blown-up forcing and of the coefficient of $`u_1` at each blown-up point $`z`, Taubes's quadratic
+defect constants {lean}`C`, {lean}`c₀`, {lean}`σ₀`, and a radius $`\varrho > 0`. There are
+$`\theta > 0` and $`r_0` with the following property. Let $`(b, \alpha 0 u_0 + \alpha 1 u_1)` be a
+smooth solution of the large-parameter equations with forcing $`\eta` at a parameter $`r \ge r_0`,
+$`h > 0` with $`h^2 \cdot r = 1 / 2`, and $`x` a point such that, blown up by $`h` about $`x`,
 
-* the curvature and the spinor coefficients have their derivatives of order `m` on the ball of
-  radius `R` bounded by `A m R` and `B m R`;
-* the forcing `h ^ 2 η` and the coefficient `α 1` are bounded at each blown-up point `z` by
-  `ε z r`;
-* the defect energy satisfies `E_r(B_σ(x)) ≤ C σ²` for `c₀ / √r ≤ σ ≤ σ₀`;
-* the coefficient `α 0` has no zeros within distance `ϱ h` of `x`.
+* the curvature and the spinor coefficients have their derivatives of order $`m` on the ball of
+  radius $`R` bounded by $`A m R` and $`B m R`;
+* the forcing $`h^2 \eta` and the coefficient $`\alpha 1` are bounded at each blown-up point $`z` by
+  $`\varepsilon z r`;
+* the defect energy satisfies $`E_r(B_{\sigma}(x)) \le C \sigma^2` for
+  $`c_0 / \sqrt{r} \le \sigma \le \sigma_0`;
+* the coefficient $`\alpha 0` has no zeros within distance $`\varrho h` of $`x`.
 
-Then `θ ≤ |α 0 x|²`. This is the uniform form of
-`exists_pos_eventually_le_norm_sq_of_ne_zero`: the constants `θ` and `r₀` depend only on the
-bounds, not on the solution or the point. -/
+Then $`\theta \le |\alpha 0 x|^2`. This is the uniform form of
+{name}`exists_pos_eventually_le_norm_sq_of_ne_zero`: the constants $`\theta` and $`r_0` depend only
+on the bounds, not on the solution or the point. -/
 theorem exists_pos_forall_le_norm_sq_of_forall_mem_ball_ne_zero [MeasurableSpace V]
     [BorelSpace V] (μ : Measure V) [μ.IsAddHaarMeasure] (A B : ℕ → ℝ → ℝ) {ε : V → ℝ → ℝ}
     (hε : ∀ z, Tendsto (ε z) atTop (𝓝 0)) {C c₀ σ₀ ϱ : ℝ} (hσ₀ : 0 < σ₀) (hϱ : 0 < ϱ) :

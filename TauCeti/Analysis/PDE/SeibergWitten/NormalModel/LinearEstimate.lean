@@ -11,67 +11,72 @@ import Mathlib.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Lp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear estimate and the mapping property of the physical section
 
 Taubes's construction of Seiberg–Witten solutions near a pseudoholomorphic curve solves the
-large-parameter equations by a contraction for the gauge-fixed physical section
-`S(b', ζ)` at the length scale `h = (2r)^(-1/2)` (`TauCeti.SeibergWitten.flatPhysicalSection`),
-in the rescaled Hilbert norms `E_(r,s)` of the increments and `F_(r,s-1)` of the values
-(`TauCeti.SeibergWitten.rescaledFieldNormSq`, `TauCeti.SeibergWitten.rescaledTargetNormSq`). The
-section is its value at the approximate solution `(b, χ)`, plus a linear part, plus quadratic
-remainders (`TauCeti.SeibergWitten.flatPhysicalSection_eq_add`). The quadratic remainders are
-controlled in `TauCeti.Analysis.PDE.SeibergWitten.NormalModel.QuadraticEstimate`. This file
-controls the linear part and deduces that the section maps the increments of finite `E_(r,k+1)`
-norm to fields of finite `F_(r,k)` norm, in a flat chart.
+large-parameter equations by a contraction for the gauge-fixed physical section $`S(b', \zeta)` at
+the length scale $`h = (2r)^{-1/2}` ({name}`TauCeti.SeibergWitten.flatPhysicalSection`), in the
+rescaled Hilbert norms $`E_{r,s}` of the increments and $`F_{r,s-1}` of the values
+({name}`TauCeti.SeibergWitten.rescaledFieldNormSq`,
+{name}`TauCeti.SeibergWitten.rescaledTargetNormSq`). The section is its value at the approximate
+solution $`(b, \chi)`, plus a linear part, plus quadratic remainders
+({name}`TauCeti.SeibergWitten.flatPhysicalSection_eq_add`). The quadratic remainders are controlled
+in {module}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.QuadraticEstimate`. This file controls
+the linear part and deduces that the section maps the increments of finite $`E_{r,k+1}` norm to
+fields of finite $`F_{r,k}` norm, in a flat chart.
 
-**The linear part.** It consists of the three rows of the normal model: the gauge row
-`d₀*(h² b', ζ) = h² div b' + Re⟪i χ, ζ⟫ / 4`, the curvature row `F'_χ(h² b', ζ)` with
-`F' = -d(h² b')` read as a self-dual two-vector, and `h` times the Dirac row
-`D'_{(b, χ)}(b', ζ) = D_b ζ + i c(b') χ`. Each row is a constant-coefficient first-order operator
-applied to the derivative of an increment, weighted by `h²` or `h`, plus a multiplication by the
-approximate solution. If `(b, χ)` varies on the scale `h` to order `k`,
+*The linear part.* It consists of the three rows of the normal model: the gauge row
+$`d_0^*(h^2 b', \zeta) = h^2 \operatorname{div} b' + \operatorname{Re}\langle i \chi, \zeta \rangle / 4`,
+the curvature row $`F'_{\chi}(h^2 b', \zeta)` with $`F' = -d(h^2 b')` read as a self-dual
+two-vector, and $`h` times the Dirac row $`D'_{(b, \chi)}(b', \zeta) = D_b \zeta + i c(b') \chi`.
+Each row is a constant-coefficient first-order operator applied to the derivative of an increment,
+weighted by $`h^2` or $`h`, plus a multiplication by the approximate solution. If $`(b, \chi)`
+varies on the scale $`h` to order $`k`,
 
-`h^(i+1) ‖Dⁱ b‖ ≤ M`, `hⁱ ‖Dⁱ χ‖ ≤ M` for `i ≤ k`,
+$`h^{i+1} \|D^i b\| \le M`, $`h^i \|D^i \chi\| \le M` for $`i \le k`,
 
-then each part is bounded in the semiclassical norms
-`‖·‖_{k,h}` (`TauCeti.semiclassicalSobolevNorm`) with constants independent of `h`: a derivative
-costs a factor `h⁻¹` (`TauCeti.mul_semiclassicalSobolevNorm_clm_comp_fderiv_le`), which the weights
-`h²` and `h` absorb, and multiplication by a field with these bounds is bounded
-(`TauCeti.semiclassicalSobolevNorm_clm_apply_apply_le_of_le_left`). In the rescaled norms this is
-the linear estimate
+then each part is bounded in the semiclassical norms $`\|\cdot\|_{k,h}`
+({name}`TauCeti.semiclassicalSobolevNorm`) with constants independent of $`h`: a derivative costs a
+factor $`h^{-1}` ({name}`TauCeti.mul_semiclassicalSobolevNorm_clm_comp_fderiv_le`), which the
+weights $`h^2` and $`h` absorb, and multiplication by a field with these bounds is bounded
+({name}`TauCeti.semiclassicalSobolevNorm_clm_apply_apply_le_of_le_left`). In the rescaled norms this
+is the linear estimate
 
-`‖(d₀*(h² b', ζ), F'_χ(h² b', ζ), h D'_{(b, χ)}(b', ζ))‖_(F_(r,k)) ≤ C ‖(b', ζ)‖_(E_(r,k+1))`
+$`\|(d_0^*(h^2 b', \zeta), F'_{\chi}(h^2 b', \zeta), h D'_{(b, \chi)}(b', \zeta))\|_{F_{r,k}} \le C \|(b', \zeta)\|_{E_{r,k+1}}`
 
-(`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_le`), with `C`
-depending only on `k` and `M`.
+({forward}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_le`), with $`C`
+depending only on $`k` and $`M`.
 
-**The mapping property.** The quadratic remainders `q(ζ) / 2` and `h i c(b') ζ = i c(h b') ζ` are
-bilinear, so for `k ≥ 3` the algebra estimate of the semiclassical norms bounds them by the square
-of the increment. Together,
+*The mapping property.* The quadratic remainders $`q(\zeta) / 2` and
+$`h i c(b') \zeta = i c(h b') \zeta` are bilinear, so for $`k \ge 3` the algebra estimate of the
+semiclassical norms bounds them by the square of the increment. Together,
 
-`‖S(b', ζ) - S(0, 0)‖_(F_(r,k)) ≤ C ‖(b', ζ)‖_(E_(r,k+1)) + (C / h²) ‖(b', ζ)‖_(E_(r,k+1))²`
+$`\|S(b', \zeta) - S(0, 0)\|_{F_{r,k}} \le C \|(b', \zeta)\|_{E_{r,k+1}} + (C / h^2) \|(b', \zeta)\|_{E_{r,k+1}}^2`
 
-(`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_sub_le`), and the
-derivatives of `S(b', ζ) - S(0, 0)` through order `k` are square integrable. The factor `h⁻²` is
-the volume factor of the four-space: the norms carry no volume normalization. So the section maps
-the increments of finite norm `E_(r,k+1)` into `F_(r,k)` once its value `S(0, 0)` at the approximate
-solution has finite norm.
+({forward}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_sub_le`), and
+the derivatives of $`S(b', \zeta) - S(0, 0)` through order $`k` are square integrable. The factor
+$`h^{-2}` is the volume factor of the four-space: the norms carry no volume normalization. So the
+section maps the increments of finite norm $`E_{r,k+1}` into $`F_{r,k}` once its value $`S(0, 0)` at
+the approximate solution has finite norm.
 
 The statements are for fields on a flat chart. The curvature of the normal tube, the background
 connection and the cutoffs, which enter the section on a four-manifold, are not treated here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_le`: the linear
+* {forward}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_le`: the linear
   estimate of the normal model in the rescaled norms.
-* `TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_sub_le`: the
-  physical section maps `E_(r,k+1)` into `F_(r,k)`, with its linear and quadratic bounds.
+* {forward}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_sub_le`: the
+  physical section maps $`E_{r,k+1}` into $`F_{r,k}`, with its linear and quadratic bounds.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -93,7 +98,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 section Operators
 
-/-- The divergence `φ ↦ ∑ₖ φ (eₖ) (eₖ)` of the derivative `φ` of a connection form. -/
+/-- The divergence $`\varphi \mapsto \sum_k \varphi(e_k)(e_k)` of the derivative $`\varphi` of a
+connection form. -/
 private def divergenceL : (V →L[ℝ] V [⋀^Fin 1]→L[ℝ] ℝ) →L[ℝ] ℝ :=
   ∑ k, (ContinuousAlternatingMap.apply ℝ V ℝ (fun _ ↦ e k)).comp
     (ContinuousLinearMap.apply ℝ _ (e k))
@@ -108,8 +114,8 @@ attribute [local instance] finiteDimensional_of_finrank_four
 variable [Fact (finrank ℝ V = 4)]
 
 variable (ρ) in
-/-- The Dirac operator with constant symbol, `φ ↦ ∑ₖ c(eₖ) φ (eₖ)`, applied to the derivative `φ`
-of a spinor field. -/
+/-- The Dirac operator with constant symbol, $`\varphi \mapsto \sum_k c(e_k) \varphi(e_k)`, applied
+to the derivative $`\varphi` of a spinor field. -/
 private def diracSymbolL : (V →L[ℝ] W) →L[ℝ] W :=
   LinearMap.toContinuousLinearMap
     { toFun := fun φ ↦ ∑ k, ρ (ι Q (e k)) (φ (e k))
@@ -121,8 +127,8 @@ private theorem diracSymbolL_apply (φ : V →L[ℝ] W) :
   (rfl)
 
 variable (o ρ) in
-/-- The pairing `(ψ, ζ) ↦ Re⟪i ψ, ζ⟫ / 4` of the gauge-fixing row, as a continuous real-bilinear
-map. -/
+/-- The pairing $`(\psi, \zeta) \mapsto \operatorname{Re}\langle i \psi, \zeta \rangle / 4` of the
+gauge-fixing row, as a continuous real-bilinear map. -/
 private def gaugePairingL :
     positiveHalfSpinors o ρ →L[ℝ] positiveHalfSpinors o ρ →L[ℝ] ℝ :=
   LinearMap.toContinuousBilinearMap <| LinearMap.mk₂ ℝ
@@ -140,8 +146,9 @@ private theorem gaugePairingL_apply (ψ ζ : positiveHalfSpinors o ρ) :
 variable (hkl : 2 + 2 = finrank ℝ V)
 
 variable (o) in
-/-- The constant-coefficient part `φ ↦ F' + ⋆F'`, `F' = -alt(φ)`, of the curvature row, applied to
-the derivative `φ` of a connection form, with the curvature read as a two-vector. -/
+/-- The constant-coefficient part $`\varphi \mapsto F' + \star F'`,
+$`F' = -\operatorname{alt}(\varphi)`, of the curvature row, applied to the derivative $`\varphi` of
+a connection form, with the curvature read as a two-vector. -/
 private def curvatureSymbolL : (V →L[ℝ] V [⋀^Fin 1]→L[ℝ] ℝ) →L[ℝ] ⋀[ℝ]^2 V :=
   haveI : FiniteDimensional ℝ (V [⋀^Fin 2]→L[ℝ] ℝ) := (alternatingFormEquiv V 2).finiteDimensional
   (LinearMap.toContinuousLinearMap ((LinearMap.id + (o.hodgeStar hkl).toLinearMap) ∘ₗ
@@ -166,7 +173,8 @@ attribute [local instance] finiteDimensional_of_finrank_four
 variable [Fact (finrank ℝ V = 4)] {e} {h : ℝ} {b b' : V → V [⋀^Fin 1]→L[ℝ] ℝ}
   {ψ ζ : V → positiveHalfSpinors o ρ} {y : V}
 
-/-- The gauge row at `(h² b', ζ)` is `h² div b' + Re⟪i ψ, ζ⟫ / 4`. -/
+/-- The gauge row at $`(h^2 b', \zeta)` is
+$`h^2 \operatorname{div} b' + \operatorname{Re}\langle i \psi, \zeta \rangle / 4`. -/
 private theorem flatDeformationGauge_sq_smul_eq (hb' : DifferentiableAt ℝ b' y) :
     flatDeformationGauge e (h ^ 2 • b') ψ ζ y =
       h ^ 2 * divergenceL e (fderiv ℝ b' y) + gaugePairingL o ρ (ψ y) (ζ y) := by
@@ -179,7 +187,8 @@ private theorem flatDeformationGauge_sq_smul_eq (hb' : DifferentiableAt ℝ b' y
 
 variable (hkl : 2 + 2 = finrank ℝ V)
 
-/-- The curvature row at `(h² b', ζ)` is `h² (F' + ⋆F') + q'(ψ, ζ) / 2`, `F' = -db'`. -/
+/-- The curvature row at $`(h^2 b', \zeta)` is $`h^2 (F' + \star F') + q'(\psi, \zeta) / 2`,
+$`F' = -d b'`. -/
 private theorem flatDeformationCurvature_sq_smul_eq :
     flatDeformationCurvature o ρ hkl (h ^ 2 • b') ψ ζ y =
       h ^ 2 • curvatureSymbolL o hkl (fderiv ℝ b' y) +
@@ -190,8 +199,8 @@ private theorem flatDeformationCurvature_sq_smul_eq :
     quadraticTwoFormPolarL_apply, ← smul_neg, map_smul, map_smul, smul_add]
 
 variable (e) in
-/-- The flat Dirac operator of a spinor field `ζ` for the connection `b` is the constant-symbol
-Dirac operator of `ζ` plus the Clifford multiplication `i c(b) ζ`. -/
+/-- The flat Dirac operator of a spinor field {lean}`ζ` for the connection {lean}`b` is the
+constant-symbol Dirac operator of {lean}`ζ` plus the Clifford multiplication $`i c(b) \zeta`. -/
 private theorem flatDirac_eq_diracSymbolL_add (b : V → V [⋀^Fin 1]→L[ℝ] ℝ)
     (ζ : V → positiveHalfSpinors o ρ) (y : V) :
     flatDirac ρ b (fun y' ↦ (ζ y' : W)) y =
@@ -203,8 +212,9 @@ private theorem flatDirac_eq_diracSymbolL_add (b : V → V [⋀^Fin 1]→L[ℝ] 
   rw [flatDirac_eq_sum ρ e, diracSymbolL_apply]
   simp
 
-/-- The Dirac row at `(b', ζ)`, weighted by `h`, is `h D₀ ζ + i c(h b) ζ + i c(b') (h ψ)`, with
-`D₀` the constant-symbol Dirac operator. -/
+/-- The Dirac row at $`(b', \zeta)`, weighted by {lean}`h`, is
+$`h D_0 \zeta + i c(h b) \zeta + i c(b') (h \psi)`, with $`D_0` the constant-symbol Dirac operator.
+-/
 private theorem smul_flatDeformationDirac_eq :
     (h : ℂ) • flatDeformationDirac e b b' ψ ζ y =
       h • diracSymbolL ρ e (fderiv ℝ (fun y' ↦ (ζ y' : W)) y) +
@@ -225,8 +235,9 @@ variable [Fact (finrank ℝ V = 4)] [MeasurableSpace V] [BorelSpace V] {k : ℕ}
   {b b' : V → V [⋀^Fin 1]→L[ℝ] ℝ} {ψ ζ : V → positiveHalfSpinors o ρ}
 
 variable (o ρ) in
-/-- **The gauge row in the semiclassical norms**: `‖d₀*(h² b', ζ)‖_{k,h} ≤
-C (h ‖b'‖_{k+1,h} + ‖ζ‖_{k+1,h})` when `ψ` has semiclassical `Cᵏ` bounds. -/
+/-- *The gauge row in the semiclassical norms*:
+$`\|d_0^*(h^2 b', \zeta)\|_{k,h} \le C (h \|b'\|_{k+1,h} + \|\zeta\|_{k+1,h})` when $`\psi` has
+semiclassical $`C^k` bounds. -/
 private theorem exists_semiclassicalSobolevNorm_flatDeformationGauge_le (k : ℕ) (M : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
       (ψ ζ : V → positiveHalfSpinors o ρ), ContDiff ℝ k ψ →
@@ -256,8 +267,9 @@ private theorem exists_semiclassicalSobolevNorm_flatDeformationGauge_le (k : ℕ
 variable (hkl : 2 + 2 = finrank ℝ V)
 
 variable (o ρ) in
-/-- **The curvature row in the semiclassical norms**: `‖F'_ψ(h² b', ζ)‖_{k,h} ≤
-C (h ‖b'‖_{k+1,h} + ‖ζ‖_{k+1,h})` when `ψ` has semiclassical `Cᵏ` bounds. -/
+/-- *The curvature row in the semiclassical norms*:
+$`\|F'_{\psi}(h^2 b', \zeta)\|_{k,h} \le C (h \|b'\|_{k+1,h} + \|\zeta\|_{k+1,h})` when $`\psi` has
+semiclassical $`C^k` bounds. -/
 private theorem exists_semiclassicalSobolevNorm_flatDeformationCurvature_le (k : ℕ) (M : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
       (ψ ζ : V → positiveHalfSpinors o ρ), ContDiff ℝ k ψ →
@@ -289,8 +301,9 @@ private theorem exists_semiclassicalSobolevNorm_flatDeformationCurvature_le (k :
 
 
 variable (o ρ) in
-/-- **The Dirac row in the semiclassical norms**: `‖h D'_{(b, ψ)}(b', ζ)‖_{k,h} ≤
-C (h ‖b'‖_{k+1,h} + ‖ζ‖_{k+1,h})` when `h b` and `ψ` have semiclassical `Cᵏ` bounds. -/
+/-- *The Dirac row in the semiclassical norms*:
+$`\|h D'_{(b, \psi)}(b', \zeta)\|_{k,h} \le C (h \|b'\|_{k+1,h} + \|\zeta\|_{k+1,h})` when $`h b`
+and $`\psi` have semiclassical $`C^k` bounds. -/
 private theorem exists_semiclassicalSobolevNorm_smul_flatDeformationDirac_le (k : ℕ) (M : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (b b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
       (ψ ζ : V → positiveHalfSpinors o ρ), ContDiff ℝ k b → ContDiff ℝ k ψ →
@@ -356,9 +369,9 @@ private theorem exists_semiclassicalSobolevNorm_smul_flatDeformationDirac_le (k 
 
 
 variable (o ρ) in
-/-- **The linear part of the physical section in the semiclassical norms**: the three rows of the
-normal model, at `(h² b', ζ)` for the gauge and curvature rows and weighted by `h` for the Dirac
-row, have semiclassical norm at most `C (h ‖b'‖_{k+1,h} + ‖ζ‖_{k+1,h})`. -/
+/-- *The linear part of the physical section in the semiclassical norms*: the three rows of the
+normal model, at $`(h^2 b', \zeta)` for the gauge and curvature rows and weighted by $`h` for the
+Dirac row, have semiclassical norm at most $`C (h \|b'\|_{k+1,h} + \|\zeta\|_{k+1,h})`. -/
 private theorem exists_semiclassicalSobolevNorm_flatDeformation_le (k : ℕ) (M : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (b b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
       (ψ ζ : V → positiveHalfSpinors o ρ), ContDiff ℝ k b → ContDiff ℝ k ψ →
@@ -402,7 +415,7 @@ variable [Fact (finrank ℝ V = 4)] [MeasurableSpace V] [BorelSpace V]
   (hkl : 2 + 2 = finrank ℝ V)
 
 omit [FiniteDimensional ℂ W] in
-/-- `h² (h ‖b'‖_{k+1,h} + ‖ζ‖_{k+1,h}) ≤ 3 √(k + 2) ‖(b', ζ)‖_(E_(r,k+1))`. -/
+/-- $`h^2 (h \|b'\|_{k+1,h} + \|\zeta\|_{k+1,h}) \le 3 \sqrt{k + 2} \|(b', \zeta)\|_{E_{r,k+1}}`. -/
 private theorem sq_mul_add_le_sqrt_rescaledFieldNormSq (k : ℕ) {h : ℝ} (hh : 0 < h)
     (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ) (ζ : V → positiveHalfSpinors o ρ) :
     h ^ 2 * (h * semiclassicalSobolevNorm (k + 1) h b' + semiclassicalSobolevNorm (k + 1) h ζ) ≤
@@ -411,17 +424,19 @@ private theorem sq_mul_add_le_sqrt_rescaledFieldNormSq (k : ℕ) {h : ℝ} (hh :
   linarith
 
 variable (o ρ) in
-/-- **The linear estimate of the flat normal model in the rescaled norms.** Let `h > 0` be the
-length scale, and let the reference pair `(b, ψ)` vary on the scale `h` to order `k`:
-`h^(i+1) ‖Dⁱ b‖ ≤ M` and `hⁱ ‖Dⁱ ψ‖ ≤ M` for `i ≤ k`. For increments `(b', ζ)` of class
-`Cᵏ⁺¹` with square-integrable derivatives through order `k + 1`, the linear part of Taubes's
-physical section at scale `h` (`TauCeti.SeibergWitten.flatPhysicalSection_eq_add`), formed by the
-gauge and curvature rows of the normal model at `(h² b', ζ)` and `h` times its Dirac row at
-`(b', ζ)`, has square-integrable derivatives through order `k`, and
+/-- *The linear estimate of the flat normal model in the rescaled norms.* Let $`h > 0` be the length
+scale, and let the reference pair $`(b, \psi)` vary on the scale $`h` to order {lean}`k`:
+$`h^{i+1} \|D^i b\| \le M` and $`h^i \|D^i \psi\| \le M` for $`i \le k`. For increments
+$`(b', \zeta)` of class $`C^{k+1}` with square-integrable derivatives through order $`k + 1`, the
+linear part of Taubes's physical section at scale $`h`
+({name}`TauCeti.SeibergWitten.flatPhysicalSection_eq_add`), formed by the gauge and curvature rows
+of the normal model at $`(h^2 b', \zeta)` and $`h` times its Dirac row at $`(b', \zeta)`, has
+square-integrable derivatives through order {lean}`k`, and
 
-`‖(d₀*(h² b', ζ), F'_ψ(h² b', ζ), h D'_{(b, ψ)}(b', ζ))‖_(F_(r,k)) ≤ C ‖(b', ζ)‖_(E_(r,k+1))`,
+$`\|(d_0^*(h^2 b', \zeta), F'_{\psi}(h^2 b', \zeta), h D'_{(b, \psi)}(b', \zeta))\|_{F_{r,k}} \le C \|(b', \zeta)\|_{E_{r,k+1}}`,
 
-with `C` depending on `k` and `M` but not on `h`, the reference pair or the increments. -/
+with $`C` depending on {lean}`k` and {lean}`M` but not on $`h`, the reference pair or the
+increments. -/
 theorem exists_sqrt_rescaledTargetNormSq_flatDeformation_le (k : ℕ) (M : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (b b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
       (ψ ζ : V → positiveHalfSpinors o ρ), ContDiff ℝ k b → ContDiff ℝ k ψ →
@@ -452,8 +467,9 @@ theorem exists_sqrt_rescaledTargetNormSq_flatDeformation_le (k : ℕ) (M : ℝ) 
     _ = _ := by ring
 
 omit [MeasurableSpace V] [BorelSpace V] in
-/-- The change `S(b', ζ) - S(0, 0)` of the physical section, row by row: the linear part plus the
-quadratic remainders `q(ζ) / 2 = q'(ζ, ζ) / 4` and `h i c(b') ζ = i c(h b') ζ`. -/
+/-- The change $`S(b', \zeta) - S(0, 0)` of the physical section, row by row: the linear part plus
+the quadratic remainders $`q(\zeta) / 2 = q'(\zeta, \zeta) / 4` and
+$`h i c(b') \zeta = i c(h b') \zeta`. -/
 private theorem flatPhysicalSection_sub_flatPhysicalSection_zero_zero {h : ℝ} {ω η : ⋀[ℝ]^2 V}
     {b b' : V → V [⋀^Fin 1]→L[ℝ] ℝ} {χ ζ : V → positiveHalfSpinors o ρ} {y : V} (hh : h ≠ 0)
     (hb : DifferentiableAt ℝ b y) (hb' : DifferentiableAt ℝ b' y)
@@ -475,9 +491,9 @@ private theorem flatPhysicalSection_sub_flatPhysicalSection_zero_zero {h : ℝ} 
     simp only [Complex.coe_smul]
 
 variable (o ρ) in
-/-- **The quadratic remainders in the semiclassical norms**: with
-`P = h ‖b'‖_{k+1,h} + ‖ζ‖_{k+1,h}`, the remainders `q'(ζ, ζ) / 4` and `i c(h b') ζ` of the physical
-section have semiclassical norm at most `C P²`. -/
+/-- *The quadratic remainders in the semiclassical norms*: with
+$`P = h \|b'\|_{k+1,h} + \|\zeta\|_{k+1,h}`, the remainders $`q'(\zeta, \zeta) / 4` and
+$`i c(h b') \zeta` of the physical section have semiclassical norm at most $`C P^2`. -/
 private theorem exists_semiclassicalSobolevNorm_quadraticRemainder_le {k : ℕ} (hk : 2 < k) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
       (ζ : V → positiveHalfSpinors o ρ), ContDiff ℝ (k + 1) b' → ContDiff ℝ (k + 1) ζ →
@@ -529,8 +545,8 @@ private theorem exists_semiclassicalSobolevNorm_quadraticRemainder_le {k : ℕ} 
   · nlinarith [mul_le_mul_of_nonneg_left hbζ hCc, mul_nonneg hCq hP]
 
 variable (o ρ) in
-/-- **The physical section in the semiclassical norms**: with `P = h ‖b'‖_{k+1,h} + ‖ζ‖_{k+1,h}`,
-`‖S(b', ζ) - S(0, 0)‖_{k,h} ≤ C P + C P²`. -/
+/-- *The physical section in the semiclassical norms*: with
+$`P = h \|b'\|_{k+1,h} + \|\zeta\|_{k+1,h}`, $`\|S(b', \zeta) - S(0, 0)\|_{k,h} \le C P + C P^2`. -/
 private theorem exists_semiclassicalSobolevNorm_flatPhysicalSection_sub_le {k : ℕ} (hk : 2 < k)
     (M : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (ω η : ⋀[ℝ]^2 V) (b b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
@@ -577,22 +593,23 @@ private theorem exists_semiclassicalSobolevNorm_flatPhysicalSection_sub_le {k : 
     semiclassicalSobolevNorm (k + 1) h b' + semiclassicalSobolevNorm (k + 1) h ζ))]
 
 variable (o ρ) in
-/-- **The physical section maps the rescaled domain to the rescaled target.** Let `k ≥ 3`, let
-`h > 0` be the length scale `(2r)^(-1/2)`, and let the approximate solution `(b, χ)` vary on the
-scale `h` to order `k`: `h^(i+1) ‖Dⁱ b‖ ≤ M` and `hⁱ ‖Dⁱ χ‖ ≤ M` for `i ≤ k`. For increments
-`(b', ζ)` of class `Cᵏ⁺¹` with square-integrable derivatives through order `k + 1`, the change
-`S(b', ζ) - S(0, 0)` of Taubes's physical section (`TauCeti.SeibergWitten.flatPhysicalSection`)
-has square-integrable derivatives through order `k`, and
+/-- *The physical section maps the rescaled domain to the rescaled target.* Let $`k \ge 3`, let
+$`h > 0` be the length scale $`(2r)^{-1/2}`, and let the approximate solution $`(b, \chi)` vary on
+the scale $`h` to order {lean}`k`: $`h^{i+1} \|D^i b\| \le M` and $`h^i \|D^i \chi\| \le M` for
+$`i \le k`. For increments $`(b', \zeta)` of class $`C^{k+1}` with square-integrable derivatives
+through order $`k + 1`, the change $`S(b', \zeta) - S(0, 0)` of Taubes's physical section
+({name}`TauCeti.SeibergWitten.flatPhysicalSection`) has square-integrable derivatives through order
+{lean}`k`, and
 
-`‖S(b', ζ) - S(0, 0)‖_(F_(r,k)) ≤ C ‖(b', ζ)‖_(E_(r,k+1)) + (C / h²) ‖(b', ζ)‖_(E_(r,k+1))²`,
+$`\|S(b', \zeta) - S(0, 0)\|_{F_{r,k}} \le C \|(b', \zeta)\|_{E_{r,k+1}} + (C / h^2) \|(b', \zeta)\|_{E_{r,k+1}}^2`,
 
-with `C` depending on `k` and `M` but not on `h`, the approximate solution, the Kähler form, the
-forcing or the increments. The first term bounds the linear part
-(`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_le`), the second the
-quadratic remainders `q(ζ) / 2` and `i c(h b') ζ`, through the algebra estimate of the
-semiclassical norms; the factor `h⁻²` is the volume factor of the four-space. So the section
-sends the increments of finite norm `E_(r,k+1)` to fields of finite norm `F_(r,k)` as soon as its
-value `S(0, 0)` at the approximate solution has finite norm. -/
+with $`C` depending on {lean}`k` and {lean}`M` but not on $`h`, the approximate solution, the Kähler
+form, the forcing or the increments. The first term bounds the linear part
+({name}`TauCeti.SeibergWitten.exists_sqrt_rescaledTargetNormSq_flatDeformation_le`), the second the
+quadratic remainders $`q(\zeta) / 2` and $`i c(h b') \zeta`, through the algebra estimate of the
+semiclassical norms; the factor $`h^{-2}` is the volume factor of the four-space. So the section
+sends the increments of finite norm $`E_{r,k+1}` to fields of finite norm $`F_{r,k}` as soon as its
+value $`S(0, 0)` at the approximate solution has finite norm. -/
 theorem exists_sqrt_rescaledTargetNormSq_flatPhysicalSection_sub_le {k : ℕ} (hk : 2 < k)
     (M : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ h : ℝ, 0 < h → ∀ (ω η : ⋀[ℝ]^2 V) (b b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)

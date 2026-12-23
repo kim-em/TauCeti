@@ -16,67 +16,74 @@ import TauCeti.Analysis.Calculus.DifferentialForm.Wedge
 import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Mass
 import TauCeti.Analysis.InnerProductSpace.HodgeStar.Kahler.Wedge
 import TauCeti.Analysis.PDE.SeibergWitten.CoarseBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of large-parameter solutions losing the mass of their cutoff currents
 
-Consider solutions of the large-parameter Seiberg–Witten equations at parameters `r_k → ∞`,
-written in a flat chart `E` of dimension four with an orthogonal complex structure `J`, a
-positively oriented unitary frame `e` and Kähler form `ω`. The normalized spinor is
-`α_k u₀ + β_k` with `u₀` a unit canonical spinor, the connection is `a_k = i b_k`, and the real
-curvature `i F_{a_k} = -d b_k` satisfies
+Consider solutions of the large-parameter Seiberg–Witten equations at parameters $`r_k \to \infty`,
+written in a flat chart $`E` of dimension four with an orthogonal complex structure $`J`, a
+positively oriented unitary frame $`e` and Kähler form $`\omega`. The normalized spinor is
+$`\alpha_k u_0 + \beta_k` with $`u_0` a unit canonical spinor, the connection is $`a_k = i b_k`, and
+the real curvature $`i F_{a_k} = -d b_k` satisfies
 
-`i F_a + ⋆ i F_a = (r / 4) ω - q(√r (α u₀ + β)) - η`.
+$`i F_a + \star i F_a = (r / 4) \omega - q(\sqrt{r} (\alpha u_0 + \beta)) - \eta`.
 
-The cutoff currents `Θ_k = i F_{a_k} + d(χ(|α_k|²) τ_k)` (`TauCeti.SeibergWitten.cutoffCurrent`)
-converge to the current of the limiting curve. This file shows that when their mass `∫_K |Θ_k|`
-tends to `0` on every compact set `K`, the zero sets of the `α_k` have no limit points.
+The cutoff currents $`\Theta_k = i F_{a_k} + d(\chi(|\alpha_k|^2) \tau_k)`
+({name}`TauCeti.SeibergWitten.cutoffCurrent`) converge to the current of the limiting curve. This
+file shows that when their mass $`\int_K |\Theta_k|` tends to $`0` on every compact set $`K`, the
+zero sets of the $`\alpha_k` have no limit points.
 
-* **The defect energy is controlled by the curvature.** The curvature equation bounds the defect
-  density `δ = (r / 4) |1 - |α|² - |β|²|` by the Kähler component of `i F_a`,
-  `δ ≤ ⟪ω, i F_a⟫ + K / 2 + √2 ‖η‖ / 2`
-  (`TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_inner_add`),
-  and `⟪ω, i F_a⟫ vol = i F_a ∧ ω`. So for a test function `ψ ≥ 0`,
-  `∫ ψ δ ≤ ∫ i F_a ∧ ψ ω + (K / 2 + √2 N / 2) ∫ ψ`
-  (`TauCeti.SeibergWitten.integral_defectMeasure_le_integral_wedge_add`).
-* **Loss of mass bounds the limit defect measure.** The curvature current `i F_a` and the cutoff
-  current `Θ` have the same limits against test forms
-  (`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`), and
-  `∫ Θ_k ∧ ψ ω → 0` when the mass of `Θ_k` tends to `0`. Hence every vague limit `ν` of the defect
-  measures satisfies `∫ ψ dν ≤ (K / 2 + √2 N / 2) ∫ ψ dμ`
-  (`TauCeti.SeibergWitten.integral_le_mul_integral_of_tendsto_setIntegral_norm_cutoffCurrent`),
-  and testing with bump functions gives the quartic upper density `ν (B_s(y)) ≤ M s⁴`
-  (`TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_ofReal_mul_pow_four`).
-* **The limit of the zero sets is empty.** Taubes's monotonicity inequality gives the limit
-  defect measure quadratic lower density `ν (B_s(y)) ≥ c s²` at the points `y` of the
-  Kuratowski limit `Z₀` of the zero sets (`TauCeti.SeibergWitten.`
-  `exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`).
-  For small `s` this contradicts the quartic upper bound, so `Z₀ = ∅`
-  (`TauCeti.SeibergWitten.eq_empty_of_isKuratowskiLimit_of_tendsto_setIntegral_norm_cutoffCurrent`).
+* *The defect energy is controlled by the curvature.* The curvature equation bounds the defect
+  density $`\delta = (r / 4) |1 - |\alpha|^2 - |\beta|^2|` by the Kähler component of $`i F_a`,
+  $`\delta \le \langle \omega, i F_a \rangle + K / 2 + \sqrt{2} \|\eta\| / 2`
+  ({name}`TauCeti.SeibergWitten.div_mul_abs_one_sub_sub_le_inner_add`), and
+  $`\langle \omega, i F_a \rangle \operatorname{vol} = i F_a \wedge \omega`. So for a test function
+  $`\psi \ge 0`,
+  $`\int \psi \delta \le \int i F_a \wedge \psi \omega + (K / 2 + \sqrt{2} N / 2) \int \psi`
+  ({forward}`TauCeti.SeibergWitten.integral_defectMeasure_le_integral_wedge_add`).
+* *Loss of mass bounds the limit defect measure.* The curvature current $`i F_a` and the cutoff
+  current $`\Theta` have the same limits against test forms
+  ({name}`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_wedge_iff`), and
+  $`\int \Theta_k \wedge \psi \omega \to 0` when the mass of $`\Theta_k` tends to $`0`. Hence every
+  vague limit $`\nu` of the defect measures satisfies
+  $`\int \psi \, d\nu \le (K / 2 + \sqrt{2} N / 2) \int \psi \, d\mu`
+  ({forward}`TauCeti.SeibergWitten.integral_le_mul_integral_of_tendsto_setIntegral_norm_cutoffCurrent`),
+  and testing with bump functions gives the quartic upper density $`\nu (B_s(y)) \le M s^4`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_ofReal_mul_pow_four`).
+* *The limit of the zero sets is empty.* Taubes's monotonicity inequality gives the limit defect
+  measure quadratic lower density $`\nu (B_s(y)) \ge c s^2` at the points $`y` of the Kuratowski
+  limit $`Z_0` of the zero sets (in the namespace TauCeti.SeibergWitten,
+  {name (full := TauCeti.SeibergWitten.exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall)}`exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`).
+  For small $`s` this contradicts the quartic upper bound, so $`Z_0 = \emptyset`
+  ({forward}`TauCeti.SeibergWitten.eq_empty_of_isKuratowskiLimit_of_tendsto_setIntegral_norm_cutoffCurrent`).
 
-This reaches the conclusion of `TauCeti.SeibergWitten.eq_empty_of_tendsto_setIntegral_norm`
+This reaches the conclusion of
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.Limit")}`TauCeti.SeibergWitten.eq_empty_of_tendsto_setIntegral_norm`
 without its hypothesis that the limit zero charges are positive on pseudoholomorphic discs; the
-inputs are instead the curvature equation and Taubes's coarse bounds and monotonicity inequality.
-On a closed symplectic four-manifold the mass of the cutoff current exceeds its area
-`2π ⟨c₁(E) ∪ [ω], [X]⟩` by `O(r^(-1/2))`
-(`TauCeti.SeibergWitten.integral_norm_le_integral_inner_kahlerForm_add_div`), so the mass tends to
-`0` for a label of area zero, such as a torsion label.
+inputs are instead the curvature equation and Taubes's coarse bounds and monotonicity inequality. On
+a closed symplectic four-manifold the mass of the cutoff current exceeds its area
+$`2\pi \langle c_1(E) \cup [\omega], [X]\rangle` by $`O(r^{-1/2})`
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.CutoffArea")}`TauCeti.SeibergWitten.integral_norm_le_integral_inner_kahlerForm_add_div`),
+so the mass tends to $`0` for a label of area zero, such as a torsion label.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.integral_defectMeasure_le_integral_wedge_add`: the defect energy against a
-  test function is bounded by the pairing of the curvature with `ψ ω`.
-* `TauCeti.SeibergWitten.integral_le_mul_integral_of_tendsto_setIntegral_norm_cutoffCurrent`: a
-  limit of defect measures is bounded by a multiple of Lebesgue measure when the cutoff currents
+* {forward}`TauCeti.SeibergWitten.integral_defectMeasure_le_integral_wedge_add`: the defect energy
+  against a test function is bounded by the pairing of the curvature with $`\psi \omega`.
+* {forward}`TauCeti.SeibergWitten.integral_le_mul_integral_of_tendsto_setIntegral_norm_cutoffCurrent`:
+  a limit of defect measures is bounded by a multiple of Lebesgue measure when the cutoff currents
   lose their mass.
-* `TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_ofReal_mul_pow_four`: such a limit
-  has quartic upper density.
-* `TauCeti.SeibergWitten.eq_empty_of_isKuratowskiLimit_of_tendsto_setIntegral_norm_cutoffCurrent`:
+* {forward}`TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_ofReal_mul_pow_four`: such a
+  limit has quartic upper density.
+* {forward}`TauCeti.SeibergWitten.eq_empty_of_isKuratowskiLimit_of_tendsto_setIntegral_norm_cutoffCurrent`:
   the limit of the zero sets is then empty.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Sections 3 and 5.
 -/
 
@@ -102,7 +109,7 @@ attribute [local instance] finiteDimensional_of_finrank_four
 
 omit [MeasurableSpace E] [BorelSpace E] in
 include h₀ h₂₃ hQ he in
-/-- Pointwise form of `integral_defectMeasure_le_integral_wedge_add`. -/
+/-- Pointwise form of {forward}`integral_defectMeasure_le_integral_wedge_add`. -/
 private theorem mul_div_mul_abs_le_wedge_add {G : E [⋀^Fin 2]→L[ℝ] ℝ}
     {u₀ β : positiveHalfSpinors o ρ} {a : ℂ} {η : ⋀[ℝ]^2 E} {r K N s : ℝ} (hr : 0 < r)
     (hK : 0 ≤ K) (hs : 0 ≤ s) (hu₀ : cliffordProjection o ρ J.kahlerForm u₀ = u₀)
@@ -131,17 +138,17 @@ private theorem mul_div_mul_abs_le_wedge_add {G : E [⋀^Fin 2]→L[ℝ] ℝ}
   nlinarith
 
 include h₀ h₂₃ hQ he in
-/-- **The defect energy against a test function is bounded by the Kähler component of the
-curvature.** Let `ψ ≥ 0` be a continuous, compactly supported function, `u₀` a unit canonical
-spinor, and let `G` be a continuous two-form field such that on the support of `ψ` the curvature
-equation `G + ⋆G = (r / 4) ω - q(√r (α u₀ + β)) - η` holds, with `β` in the complement of the
-canonical line, `|α|² + |β|² ≤ 1 + K / r` and `‖η‖ ≤ N`, where `r > 0` and `K ≥ 0`. Then for every
-measure `μ` that is finite on compact sets, the defect measure
-`(r / 4) |1 - |α|² - |β|²| μ` satisfies
+/-- *The defect energy against a test function is bounded by the Kähler component of the curvature.*
+Let $`\psi \ge 0` be a continuous, compactly supported function, {lean}`u₀` a unit canonical spinor,
+and let {lean}`G` be a continuous two-form field such that on the support of {lean}`ψ` the curvature
+equation $`G + \star G = (r / 4) \omega - q(\sqrt{r} (\alpha u_0 + \beta)) - \eta` holds, with
+{lean}`β` in the complement of the canonical line, $`|\alpha|^2 + |\beta|^2 \le 1 + K / r` and
+$`\|\eta\| \le N`, where $`r > 0` and $`K \ge 0`. Then for every measure {lean}`μ` that is finite on
+compact sets, the defect measure $`(r / 4) |1 - |\alpha|^2 - |\beta|^2| \mu` satisfies
 
-`∫ ψ d((r / 4) |1 - |α|² - |β|²| μ) ≤ ∫ G ∧ ψ ω dμ + (K / 2 + √2 N / 2) ∫ ψ dμ`,
+$`\int \psi \, d((r / 4) |1 - |\alpha|^2 - |\beta|^2| \mu) \le \int G \wedge \psi \omega \, d\mu + (K / 2 + \sqrt{2} N / 2) \int \psi \, d\mu`,
 
-with the four-form `G ∧ ψ ω` evaluated on the frame `e`. -/
+with the four-form $`G \land \psi \omega` evaluated on the frame {lean}`e`. -/
 theorem integral_defectMeasure_le_integral_wedge_add {μ : Measure E}
     [IsFiniteMeasureOnCompacts μ] {ψ : E → ℝ} {G : E → E [⋀^Fin 2]→L[ℝ] ℝ}
     {u₀ : positiveHalfSpinors o ρ} {α : E → ℂ} {β : E → positiveHalfSpinors o ρ}
@@ -178,24 +185,26 @@ theorem integral_defectMeasure_le_integral_wedge_add {μ : Measure E}
       mul_zero, add_zero, le_refl]
 
 include h₀ h₂₃ hQ he in
-/-- **A limit of defect measures is bounded by Lebesgue measure when the cutoff currents lose their
-mass.** Let `(a_i, α_i, β_i)`, `a_i = i b_i`, be fields along a nontrivial filter `l` at parameters
-`r_i → ∞` with a fixed unit canonical spinor `u₀`, and let `S` be a compact set on which eventually
+/-- *A limit of defect measures is bounded by Lebesgue measure when the cutoff currents lose their
+mass.* Let $`(a_i, \alpha_i, \beta_i)`, $`a_i = i b_i`, be fields along a nontrivial filter
+{lean}`l` at parameters $`r_i \to \infty` with a fixed unit canonical spinor {lean}`u₀`, and let
+{lean}`S` be a compact set on which eventually
 
-* the curvature equation `i F_{a_i} + ⋆ i F_{a_i} = (r_i / 4) ω - q(√r_i (α_i u₀ + β_i)) - η_i`
-  holds, with `i F_{a_i} = -d b_i`, `β_i` in the complement of the canonical line and
-  `‖η_i‖ ≤ N`;
-* `|α_i|² + |β_i|² ≤ 1 + K / r_i`, and the coarse bounds of
-  `TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero` hold with
-  a constant `C`.
+* the curvature equation
+  $`i F_{a_i} + \star i F_{a_i} = (r_i / 4) \omega - q(\sqrt{r_i} (\alpha_i u_0 + \beta_i)) - \eta_i`
+  holds, with $`i F_{a_i} = -d b_i`, $`\beta_i` in the complement of the canonical line and
+  $`\|\eta_i\| \le N`;
+* $`|\alpha_i|^2 + |\beta_i|^2 \le 1 + K / r_i`, and the coarse bounds of
+  {name}`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero` hold
+  with a constant {lean}`C`.
 
-Suppose the mass `∫_S |Θ_i|` of the cutoff currents tends to `0`. If `ψ ≥ 0` is a `C²` function
-supported in `S` along which the defect measures `(r_i / 4) |1 - |α_i|² - |β_i|²| μ` converge to
-`∫ ψ dν`, then
+Suppose the mass $`\int_S |\Theta_i|` of the cutoff currents tends to $`0`. If $`\psi \ge 0` is a
+$`C^2` function supported in {lean}`S` along which the defect measures
+$`(r_i / 4) |1 - |\alpha_i|^2 - |\beta_i|^2| \mu` converge to $`\int \psi \, d\nu`, then
 
-`∫ ψ dν ≤ (K / 2 + √2 N / 2) ∫ ψ dμ`,
+$`\int \psi \, d\nu \le (K / 2 + \sqrt{2} N / 2) \int \psi \, d\mu`,
 
-where `μ` is the Lebesgue measure of the frame `e`. -/
+where $`\mu` is the Lebesgue measure of the frame {lean}`e`. -/
 theorem integral_le_mul_integral_of_tendsto_setIntegral_norm_cutoffCurrent {ι : Type*}
     {l : Filter ι} [l.NeBot] {χ : ℝ → ℝ} {c C K N : ℝ} {S : Set E} {ψ : E → ℝ}
     {ν : Measure E} {u₀ : positiveHalfSpinors o ρ} {α : ι → E → ℂ}
@@ -259,24 +268,27 @@ theorem integral_le_mul_integral_of_tendsto_setIntegral_norm_cutoffCurrent {ι :
     (by simpa using hF0.add_const ((K / 2 + √2 * N / 2) * ∫ x, ψ x ∂μ)) hfin
 
 include h₀ h₂₃ hQ he in
-/-- **Limits of defect measures losing the mass of their cutoff currents have quartic upper
-density.** Let `(a_i, α_i, β_i)`, `a_i = i b_i`, be fields along a nontrivial filter `l` at
-parameters `r_i → ∞` with a fixed unit canonical spinor `u₀`. Suppose that, locally uniformly,
-eventually
+/-- *Limits of defect measures losing the mass of their cutoff currents have quartic upper density.*
+Let $`(a_i, \alpha_i, \beta_i)`, $`a_i = i b_i`, be fields along a nontrivial filter {lean}`l` at
+parameters $`r_i \to \infty` with a fixed unit canonical spinor {lean}`u₀`. Suppose that, locally
+uniformly, eventually
 
 * near every point the curvature equation
-  `i F_{a_i} + ⋆ i F_{a_i} = (r_i / 4) ω - q(√r_i (α_i u₀ + β_i)) - η_i`, `i F_{a_i} = -d b_i`,
-  holds, with `β_i` in the complement of the canonical line;
-* the forcing `η_i` is bounded, the `L¹` defect bound `r_i ∫_K |1 - |α_i|² - |β_i|²| ≤ C` and the
-  `L²` bound on `∂bar_{a_i} α_i` of
-  `TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero` hold on
-  every compact set `K`, and
-* near every point Taubes's coarse bounds `|α|² ≤ 1 + C / r`, `|β|² ≤ (C / r) w₊ + C / r²` and
-  `|∇_a α|² ≤ C r w₊ + C` hold, with `w₊ = max (1 - |α|²) 0`.
+  $`i F_{a_i} + \star i F_{a_i} = (r_i / 4) \omega - q(\sqrt{r_i} (\alpha_i u_0 + \beta_i)) - \eta_i`,
+  $`i F_{a_i} = -d b_i`, holds, with $`\beta_i` in the complement of the canonical line;
+* the forcing $`\eta_i` is bounded, the $`L^1` defect bound
+  $`r_i \int_K |1 - |\alpha_i|^2 - |\beta_i|^2| \le C` and the $`L^2` bound on
+  $`\bar{\partial}_{a_i} \alpha_i` of
+  {name}`TauCeti.SeibergWitten.tendsto_integral_cutoffCurrent_add_extDeriv_wedge_nhds_zero` hold on
+  every compact set $`K`, and
+* near every point Taubes's coarse bounds $`|\alpha|^2 \le 1 + C / r`,
+  $`|\beta|^2 \le (C / r) w_+ + C / r^2` and $`|\nabla_a \alpha|^2 \le C r w_+ + C` hold, with
+  $`w_+ = \max(1 - |\alpha|^2, 0)`.
 
-If the mass `∫_K |Θ_i|` of the cutoff currents tends to `0` on every compact set `K`, then every
-vague limit `ν` of the defect measures `(r_i / 4) |1 - |α_i|² - |β_i|²| μ` satisfies
-`ν (B_s(y)) ≤ M s⁴` for all small radii `s`, with `M` depending on `y`. -/
+If the mass $`\int_K |\Theta_i|` of the cutoff currents tends to $`0` on every compact set $`K`,
+then every vague limit {lean}`ν` of the defect measures
+$`(r_i / 4) |1 - |\alpha_i|^2 - |\beta_i|^2| \mu` satisfies $`\nu (B_s(y)) \le M s^4` for all small
+radii $`s`, with $`M` depending on {lean}`y`. -/
 theorem exists_forall_measure_closedBall_le_ofReal_mul_pow_four {ι : Type*} {l : Filter ι}
     [l.NeBot] {χ : ℝ → ℝ} {c : ℝ} {ν : Measure E} [IsLocallyFiniteMeasure ν]
     {u₀ : positiveHalfSpinors o ρ} {α : ι → E → ℂ} {β : ι → E → positiveHalfSpinors o ρ}
@@ -357,29 +369,31 @@ theorem exists_forall_measure_closedBall_le_ofReal_mul_pow_four {ι : Type*} {l 
   ring
 
 include h₀ h₂₃ hQ he in
-/-- **A limit of large-parameter solutions losing the mass of its cutoff currents has no zeros.**
-Let `(a_k, α_k, β_k)`, `a_k = i b_k`, be fields in a flat chart `E` of dimension four at
-parameters `r_k → ∞`, with a fixed unit canonical spinor `u₀`, satisfying near every point,
-eventually, the curvature equation
-`i F_{a_k} + ⋆ i F_{a_k} = (r_k / 4) ω - q(√r_k (α_k u₀ + β_k)) - η_k`, `i F_{a_k} = -d b_k`,
-with `β_k` in the complement of the canonical line, and let the zero sets of the `α_k` converge to
-`Z₀` in the sense of Kuratowski. Suppose that
+/-- *A limit of large-parameter solutions losing the mass of its cutoff currents has no zeros.* Let
+$`(a_k, \alpha_k, \beta_k)`, $`a_k = i b_k`, be fields in a flat chart {lean}`E` of dimension four
+at parameters $`r_k \to \infty`, with a fixed unit canonical spinor {lean}`u₀`, satisfying near
+every point, eventually, the curvature equation
+$`i F_{a_k} + \star i F_{a_k} = (r_k / 4) \omega - q(\sqrt{r_k} (\alpha_k u_0 + \beta_k)) - \eta_k`,
+$`i F_{a_k} = -d b_k`, with $`\beta_k` in the complement of the canonical line, and let the zero
+sets of the $`\alpha_k` converge to {lean}`Z₀` in the sense of Kuratowski. Suppose that
 
 * the hypotheses of
-  `TauCeti.SeibergWitten.exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`
-  hold: the defect measures of compact sets are bounded, and near every point Taubes's coarse
-  bounds and his monotonicity inequality at the zeros of `α_k` hold eventually;
-* on every compact set the forcing `η_k` is eventually bounded and the `L²` bound
-  `‖∂bar_{a_k} α_k‖₂ ≤ C r_k^(-1/2) (‖∇_{a_k} α_k‖₂ + 1)` holds eventually.
+  {name}`TauCeti.SeibergWitten.exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`
+  hold: the defect measures of compact sets are bounded, and near every point Taubes's coarse bounds
+  and his monotonicity inequality at the zeros of $`\alpha_k` hold eventually;
+* on every compact set the forcing $`\eta_k` is eventually bounded and the $`L^2` bound
+  $`\|\bar{\partial}_{a_k} \alpha_k\|_2 \le C r_k^{-1/2} (\|\nabla_{a_k} \alpha_k\|_2 + 1)` holds
+  eventually.
 
-If the mass `∫_K |Θ_k|` of the cutoff currents tends to `0` on every compact set `K`, then
-`Z₀` is empty. Indeed, a vague limit `ν` of a subsequence of the defect measures has quadratic
-lower density `ν (B_s(y)) ≥ c s²` at the points `y` of `Z₀` (`TauCeti.SeibergWitten.`
-`exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`),
-while the loss of mass gives the quartic upper bound `ν (B_s(y)) ≤ M s⁴`
-(`TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_ofReal_mul_pow_four`).
-Unlike `TauCeti.SeibergWitten.eq_empty_of_tendsto_setIntegral_norm`, no positivity of the limit
-zero charges of pseudoholomorphic discs is assumed. -/
+If the mass $`\int_K |\Theta_k|` of the cutoff currents tends to $`0` on every compact set $`K`,
+then {lean}`Z₀` is empty. Indeed, a vague limit $`\nu` of a subsequence of the defect measures has
+quadratic lower density $`\nu (B_s(y)) \ge c s^2` at the points $`y` of {lean}`Z₀` (in the namespace
+TauCeti.SeibergWitten,
+{name}`exists_strictMono_tendsto_integral_defectMeasure_and_le_measure_closedBall`), while the loss
+of mass gives the quartic upper bound $`\nu (B_s(y)) \le M s^4`
+({name}`TauCeti.SeibergWitten.exists_forall_measure_closedBall_le_ofReal_mul_pow_four`). Unlike
+{name (scope := "TauCeti.Analysis.PDE.SeibergWitten.DiscCharge.Limit")}`TauCeti.SeibergWitten.eq_empty_of_tendsto_setIntegral_norm`,
+no positivity of the limit zero charges of pseudoholomorphic discs is assumed. -/
 theorem eq_empty_of_isKuratowskiLimit_of_tendsto_setIntegral_norm_cutoffCurrent {χ : ℝ → ℝ}
     {c : ℝ} {u₀ : positiveHalfSpinors o ρ} {α : ℕ → E → ℂ} {β : ℕ → E → positiveHalfSpinors o ρ}
     {b : ℕ → E → E [⋀^Fin 1]→L[ℝ] ℝ} {η : ℕ → E → ⋀[ℝ]^2 E} {r : ℕ → ℝ} {Z₀ : Set E}

@@ -9,94 +9,115 @@ public import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Expansion
 public import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Gauge
 import TauCeti.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.PDE.SeibergWitten.Rescaling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taubes's physical section of the large-parameter equations in a flat chart
 
 In Taubes's construction of Seiberg–Witten solutions near a pseudoholomorphic curve, the
-large-parameter equations at parameter `r` are solved near an approximate solution
-`(b, χ)` (a real connection form `b`, for the connection `a = i b` on the line, and a normalized
-spinor `χ`) by a contraction for the gauge-fixed **physical section**, a map of the increments
-`(b', ζ)` to the gauge, curvature and spinor target. With `λ = √(2 r)` and the length scale
-`h = λ⁻¹`, in a flat chart `V` and in the normalization of the large-parameter equations of
-`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`, it is
+large-parameter equations at parameter $`r` are solved near an approximate solution $`(b, \chi)` (a
+real connection form $`b`, for the connection $`a = i b` on the line, and a normalized spinor
+$`\chi`) by a contraction for the gauge-fixed *physical section*, a map of the increments
+$`(b', \zeta)` to the gauge, curvature and spinor target. With $`\lambda = \sqrt{2 r}` and the
+length scale $`h = \lambda^{-1}`, in a flat chart $`V` and in the normalization of the
+large-parameter equations of {module}`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`, it is
 
-`S(b', ζ) = (λ⁻² d₀,λ²*(b', ζ), λ⁻² (F + ⋆F - (r / 4) ω + q(√r ψ) + η), (λ √r)⁻¹ D_B (√r ψ))`,
+$`S(b', \zeta) = (\lambda^{-2} d_{0,\lambda^2}^*(b', \zeta), \lambda^{-2} (F + \star F - (r / 4) \omega + q(\sqrt{r} \psi) + \eta), (\lambda \sqrt{r})^{-1} D_B (\sqrt{r} \psi))`,
 
-where `B = b + b'` and `ψ = χ + ζ` are the new fields, `F = -dB`, `q` is the quadratic two-form
-(`TauCeti.SeibergWitten.quadraticTwoForm`), `η` is the forcing, and `D_B` is the flat Dirac
-operator (`TauCeti.SeibergWitten.flatDirac`). It vanishes at a point exactly when the gauge row
-`d₀,λ²*(b', ζ)` vanishes there and the large-parameter equations `D_B ψ = 0`,
-`F + ⋆F = (r / 4) ω - q(√r ψ) - η` hold there.
+where $`B = b + b'` and $`\psi = \chi + \zeta` are the new fields, $`F = -dB`, $`q` is the quadratic
+two-form ({name}`TauCeti.SeibergWitten.quadraticTwoForm`), $`\eta` is the forcing, and $`D_B` is the
+flat Dirac operator ({name}`TauCeti.SeibergWitten.flatDirac`). It vanishes at a point exactly when
+the gauge row $`d_{0,\lambda^2}^*(b', \zeta)` vanishes there and the large-parameter equations
+$`D_B \psi = 0`, $`F + \star F = (r / 4) \omega - q(\sqrt{r} \psi) - \eta` hold there.
 
-**The gauge-fixing row.** The gauge row `d₀,λ²*` (Taubes writes `d₀,r*`; here, as in
-`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Gauge`, the subscript is the coupling `λ² = 2 r`)
-is the formal `L²` adjoint of the charge-one infinitesimal gauge action `d₀ f = (-df, i f χ)` for
-the coefficient metric `|b'|² + λ² |ζ|² / 4`, in which the spinor carries the weight `λ²` of the
-rescaled Hilbert norms (`TauCeti.Analysis.PDE.SeibergWitten.RescaledNorm`). It is the gauge-fixing
-row at coupling `c = λ²`, `TauCeti.SeibergWitten.flatCoupledDeformationGauge` of
-`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Gauge`. The gauge row of the section is
-`λ⁻² d₀,λ²*`; at `t = h` the dilation `flatCoupledDeformationGauge_comp_add_smul` turns it into the
-row at coupling one.
+*The gauge-fixing row.* The gauge row $`d_{0,\lambda^2}^*` (Taubes writes $`d_0,r^*`; here, as in
+{module}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Gauge`, the subscript is the coupling
+$`\lambda^2 = 2 r`) is the formal $`L^2` adjoint of the charge-one infinitesimal gauge action
+$`d_0 f = (-df, i f \chi)` for the coefficient metric $`|b'|^2 + \lambda^2 |\zeta|^2 / 4`, in which
+the spinor carries the weight $`\lambda^2` of the rescaled Hilbert norms
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.RescaledNorm`). It is the gauge-fixing row at
+coupling $`c = \lambda^2`, {name}`TauCeti.SeibergWitten.flatCoupledDeformationGauge` of
+{module}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Gauge`. The gauge row of the section is
+$`\lambda^{-2} d_{0,\lambda^2}^*`; at $`t = h` the dilation
+{name (full := TauCeti.SeibergWitten.flatCoupledDeformationGauge_comp_add_smul)}`flatCoupledDeformationGauge_comp_add_smul`
+turns it into the row at coupling one.
 
-**The section.** `TauCeti.SeibergWitten.flatPhysicalSection h ω η b χ b' ζ` is the section above,
-with `h` in place of `r`: its curvature row is `h² (F + ⋆F) + q(ψ) / 2 - ω / 8 + h² η`, the flat
-curvature side `TauCeti.SeibergWitten.flatCurvature` of `(h² B, ψ)` minus `ω / 8` plus `h² η`, and
-its Dirac row is `h D_B ψ`. Its gauge row is the normal-model row of `(h² b', ζ)`
-(`fst_flatPhysicalSection`). It has the following properties.
+*The section.* {forward}`TauCeti.SeibergWitten.flatPhysicalSection` applied to h, ω, η, b, χ, b' and
+ζ is the section above, with $`h` in place of $`r`: its curvature row is
+$`h^2 (F + \star F) + q(\psi) / 2 - \omega / 8 + h^2 \eta`, the flat curvature side
+{name}`TauCeti.SeibergWitten.flatCurvature` of $`(h^2 B, \psi)` minus $`\omega / 8` plus
+$`h^2 \eta`, and its Dirac row is $`h D_B \psi`. Its gauge row is the normal-model row of
+$`(h^2 b', \zeta)`
+({forward (full := TauCeti.SeibergWitten.fst_flatPhysicalSection)}`fst_flatPhysicalSection`). It has
+the following properties.
 
-* **Zeros.** If `h² r = 1 / 2`, the section vanishes at a point exactly when the gauge row
-  `d₀,2r*(b', ζ)` vanishes there and `(B, ψ)` solves the large-parameter equations there
-  (`flatPhysicalSection_eq_zero_iff`).
-* **Dilation to the unit scale.** Blown up by `h` about `x₀`, that is pulled back along
-  `z ↦ x₀ + h • z`, the four fields give the unit-scale section with forcing `h² η`
-  (`flatPhysicalSection_comp_add_smul`), whose rows are the normal-model gauge row, the flat
-  curvature side and the flat Dirac operator of the flat limiting equations
-  (`flatPhysicalSection_one`). This identifies the rows of the physical section with those of the
-  flat limiting equations of `TauCeti.Analysis.PDE.SeibergWitten.Rescaling`, with no remaining
-  factor of `λ` in any row.
-* **Exact expansion.** At every scale the section is its value at `(0, 0)`, plus its linear part,
-  the gauge and curvature rows of the normal model at `(h² b', ζ)` and `h` times the Dirac row
-  `D'_{(b, χ)}(b', ζ)` of the normal model at `(b', ζ)`, plus the quadratic remainders `q(ζ) / 2`
-  and `h i c(b') ζ` (`flatPhysicalSection_eq_add`). The value at `(0, 0)` is the error of the
-  approximate solution, with vanishing gauge row (`flatPhysicalSection_zero_zero`). Along a line
-  of increments `t ↦ (t b', t ζ)` the section is a quadratic polynomial in `t`
-  (`flatPhysicalSection_smul`), so its derivative at `(0, 0)` is the linear part
-  (`hasDerivAt_flatPhysicalSection_smul`).
-* **The derivative at every increment.** The section is exactly quadratic in the increments, so
-  it has the same expansion about every increment `(b₀, ζ₀)`, with the quadratic remainders
+* *Zeros.* If $`h^2 r = 1 / 2`, the section vanishes at a point exactly when the gauge row
+  $`d_0,2r\cdot(b', \zeta)` vanishes there and $`(B, \psi)` solves the large-parameter equations
+  there
+  ({forward (full := TauCeti.SeibergWitten.flatPhysicalSection_eq_zero_iff)}`flatPhysicalSection_eq_zero_iff`).
+* *Dilation to the unit scale.* Blown up by $`h` about $`x_0`, that is pulled back along
+  $`z \mapsto x_0 + h \cdot z`, the four fields give the unit-scale section with forcing $`h^2 \eta`
+  ({forward (full := TauCeti.SeibergWitten.flatPhysicalSection_comp_add_smul)}`flatPhysicalSection_comp_add_smul`),
+  whose rows are the normal-model gauge row, the flat curvature side and the flat Dirac operator of
+  the flat limiting equations
+  ({forward (full := TauCeti.SeibergWitten.flatPhysicalSection_one)}`flatPhysicalSection_one`). This
+  identifies the rows of the physical section with those of the flat limiting equations of
+  {module}`TauCeti.Analysis.PDE.SeibergWitten.Rescaling`, with no remaining factor of $`\lambda` in
+  any row.
+* *Exact expansion.* At every scale the section is its value at $`(0, 0)`, plus its linear part, the
+  gauge and curvature rows of the normal model at $`(h^2 b', \zeta)` and $`h` times the Dirac row
+  $`D'_{(b, \chi)}(b', \zeta)` of the normal model at $`(b', \zeta)`, plus the quadratic remainders
+  $`q(\zeta) / 2` and $`h i c(b') \zeta`
+  ({forward (full := TauCeti.SeibergWitten.flatPhysicalSection_eq_add)}`flatPhysicalSection_eq_add`).
+  The value at $`(0, 0)` is the error of the approximate solution, with vanishing gauge row
+  ({forward (full := TauCeti.SeibergWitten.flatPhysicalSection_zero_zero)}`flatPhysicalSection_zero_zero`).
+  Along a line of increments $`t \mapsto (t b', t \zeta)` the section is a quadratic polynomial in
+  $`t`
+  ({forward (full := TauCeti.SeibergWitten.flatPhysicalSection_smul)}`flatPhysicalSection_smul`), so
+  its derivative at $`(0, 0)` is the linear part
+  ({forward (full := TauCeti.SeibergWitten.hasDerivAt_flatPhysicalSection_smul)}`hasDerivAt_flatPhysicalSection_smul`).
+* *The derivative at every increment.* The section is exactly quadratic in the increments, so it has
+  the same expansion about every increment $`(b_0, \zeta_0)`, with the quadratic remainders
   unchanged and the linear part replaced by its derivative there
-  (`TauCeti.SeibergWitten.flatPhysicalSectionDeriv`, `flatPhysicalSection_add`,
-  `flatPhysicalSection_add_smul`, `hasDerivAt_flatPhysicalSection_add_smul`). The derivative is
-  made of the rows of the normal model at the moved pair `(b + b₀, χ + ζ₀)`, except the gauge row,
-  which keeps the reference spinor `χ`: the section holds its reference gauge operator fixed in
-  all increments. It is linear in the direction (`flatPhysicalSectionDeriv_smul`,
-  `flatPhysicalSectionDeriv_add`), and moving the increment by `(δb, δζ)` changes it only through
-  the quadratic terms of the equations, by `(0, q'(δζ, w) / 2, i c(h δb) w + i c(h v) δζ)` in the
-  direction `(v, w)` (`flatPhysicalSectionDeriv_add_sub`).
+  ({forward}`TauCeti.SeibergWitten.flatPhysicalSectionDeriv`,
+  {forward (full := TauCeti.SeibergWitten.flatPhysicalSection_add)}`flatPhysicalSection_add`,
+  {forward (full := TauCeti.SeibergWitten.flatPhysicalSection_add_smul)}`flatPhysicalSection_add_smul`,
+  {forward (full := TauCeti.SeibergWitten.hasDerivAt_flatPhysicalSection_add_smul)}`hasDerivAt_flatPhysicalSection_add_smul`).
+  The derivative is made of the rows of the normal model at the moved pair
+  $`(b + b_0, \chi + \zeta_0)`, except the gauge row, which keeps the reference spinor $`\chi`: the
+  section holds its reference gauge operator fixed in all increments. It is linear in the direction
+  ({forward (full := TauCeti.SeibergWitten.flatPhysicalSectionDeriv_smul)}`flatPhysicalSectionDeriv_smul`,
+  {forward (full := TauCeti.SeibergWitten.flatPhysicalSectionDeriv_add)}`flatPhysicalSectionDeriv_add`),
+  and moving the increment by $`(\delta b, \delta \zeta)` changes it only through the quadratic
+  terms of the equations, by
+  $`(0, q'(\delta \zeta, w) / 2, i c(h \delta b) w + i c(h v) \delta \zeta)` in the direction
+  $`(v, w)`
+  ({forward (full := TauCeti.SeibergWitten.flatPhysicalSectionDeriv_add_sub)}`flatPhysicalSectionDeriv_add_sub`).
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.flatPhysicalSection`: Taubes's physical section at scale `h`.
-* `TauCeti.SeibergWitten.flatPhysicalSectionDeriv`: its derivative at an increment.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection`: Taubes's physical section at scale $`h`.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSectionDeriv`: its derivative at an increment.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.flatPhysicalSection_eq_zero_iff`: the zeros of the section.
-* `TauCeti.SeibergWitten.flatPhysicalSection_comp_add_smul`: the dilation of the section to the
-  unit scale.
-* `TauCeti.SeibergWitten.flatPhysicalSection_eq_add`: its exact expansion.
-* `TauCeti.SeibergWitten.hasDerivAt_flatPhysicalSection_smul`: its linear part is its first
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection_eq_zero_iff`: the zeros of the section.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection_comp_add_smul`: the dilation of the section to
+  the unit scale.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection_eq_add`: its exact expansion.
+* {forward}`TauCeti.SeibergWitten.hasDerivAt_flatPhysicalSection_smul`: its linear part is its first
   variation.
-* `TauCeti.SeibergWitten.flatPhysicalSection_add`,
-  `TauCeti.SeibergWitten.hasDerivAt_flatPhysicalSection_add_smul`: its exact expansion about
-  every increment, whose linear part is the first variation there.
-* `TauCeti.SeibergWitten.flatPhysicalSectionDeriv_add_sub`: the change of the derivative between
-  two increments.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSection_add`,
+  {forward}`TauCeti.SeibergWitten.hasDerivAt_flatPhysicalSection_add_smul`: its exact expansion
+  about every increment, whose linear part is the first variation there.
+* {forward}`TauCeti.SeibergWitten.flatPhysicalSectionDeriv_add_sub`: the change of the derivative
+  between two increments.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -129,19 +150,24 @@ section Section
 variable [FiniteDimensional ℂ W] (hkl : 2 + 2 = finrank ℝ V)
 
 variable (e o ρ) in
-/-- **Taubes's physical section in a flat chart** at scale `h = λ⁻¹ = (2 r)^(-1/2)`, with Kähler
-form `ω` and forcing `η`, near the approximate solution `(b, χ)`, applied to the increments
-`(b', ζ)`. With `B = b + b'`, `ψ = χ + ζ` and `F = -dB` it has the three rows
+/-- *Taubes's physical section in a flat chart* at scale $`h = \lambda^{-1} = (2 r)^{-1/2}`, with
+Kähler form {lean}`ω` and forcing {lean}`η`, near the approximate solution $`(b, \chi)`, applied to
+the increments $`(b', \zeta)`. With $`B = b + b'`, $`\psi = \chi + \zeta` and $`F = -dB` it has the
+three rows
 
-* gauge: `λ⁻² d₀,λ²*(b', ζ) = h² d₀,(h²)⁻¹*(b', ζ)`, the gauge-fixing row at `χ` for the coefficient
-  metric `|b'|² + λ² |ζ|² / 4` (`flatCoupledDeformationGauge`), multiplied by `λ⁻²`;
-* curvature: `λ⁻² (F + ⋆F - (r / 4) ω + q(√r ψ) + η) = h² (F + ⋆F) + q(ψ) / 2 - ω / 8 + h² η`,
-  written as the flat curvature side `flatCurvature (h² B) ψ` minus `ω / 8` plus `h² η`;
-* Dirac: `(λ √r)⁻¹ D_B (√r ψ) = h D_B ψ`.
+* gauge: $`\lambda^{-2} d_{0,\lambda^2}^*(b', \zeta) = h^2 d_{0,(h^2)^{-1}}^*(b', \zeta)`, the
+  gauge-fixing row at {lean}`χ` for the coefficient metric $`|b'|^2 + \lambda^2 |\zeta|^2 / 4`
+  ({name}`flatCoupledDeformationGauge`), multiplied by $`\lambda^{-2}`;
+* curvature:
+  $`\lambda^{-2} (F + \star F - (r / 4) \omega + q(\sqrt{r} \psi) + \eta) = h^2 (F + \star F) + q(\psi) / 2 - \omega / 8 + h^2 \eta`,
+  written as the flat curvature side $`\operatorname{flatCurvature}(h^2(B), \psi)` minus
+  $`\omega / 8` plus $`h^2 \eta`;
+* Dirac: $`(\lambda \sqrt{r})^{-1} D_B (\sqrt{r} \psi) = h D_B \psi`.
 
-For `h² r = 1 / 2`, it vanishes at a point exactly when the gauge row `d₀,2r*(b', ζ)` vanishes
-there and the large-parameter equations `D_B ψ = 0`, `F + ⋆F = (r / 4) ω - q(√r ψ) - η` hold there
-(`flatPhysicalSection_eq_zero_iff`). -/
+For $`h^2 r = 1 / 2`, it vanishes at a point exactly when the gauge row $`d_0,2r\cdot(b', \zeta)`
+vanishes there and the large-parameter equations $`D_B \psi = 0`,
+$`F + \star F = (r / 4) \omega - q(\sqrt{r} \psi) - \eta` hold there
+({forward}`flatPhysicalSection_eq_zero_iff`). -/
 def flatPhysicalSection (h : ℝ) (ω η : ⋀[ℝ]^2 V) (b : V → V [⋀^Fin 1]→L[ℝ] ℝ)
     (χ : V → positiveHalfSpinors o ρ) (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
     (ζ : V → positiveHalfSpinors o ρ) (y : V) : ℝ × ⋀[ℝ]^2 V × W :=
@@ -158,8 +184,10 @@ theorem flatPhysicalSection_def :
         (h : ℂ) • flatDirac ρ (b + b') (fun y' ↦ ((χ + ζ) y' : W)) y) :=
   (rfl)
 
-/-- **The gauge row of the physical section** is the gauge row of the flat normal model applied
-to `(h² b', ζ)`: `λ⁻² d₀,λ²*(b', ζ) = h² div b' + Re⟪i χ, ζ⟫ / 4`. -/
+/-- *The gauge row of the physical section* is the gauge row of the flat normal model applied to
+$`(h^2 b', \zeta)`:
+$`\lambda^{-2} d_{0,\lambda^2}^*(b', \zeta) = h^2 \operatorname{div} b' + \operatorname{Re}\langle i \chi, \zeta \rangle / 4`.
+-/
 theorem fst_flatPhysicalSection (hh : h ≠ 0) :
     (flatPhysicalSection o ρ e hkl h ω η b χ b' ζ y).1 =
       flatDeformationGauge e (h ^ 2 • b') χ ζ y := by
@@ -167,23 +195,25 @@ theorem fst_flatPhysicalSection (hh : h ≠ 0) :
   rw [flatPhysicalSection_def, ← flatCoupledDeformationGauge_smul,
     flatCoupledDeformationGauge_eq_flatDeformationGauge_smul, inv_smul_smul₀ (pow_ne_zero 2 hh)]
 
-/-- **The physical section at `(0, 0)`**, the error of the approximate solution `(b, χ)`: its
-gauge row vanishes, its curvature row is `flatCurvature (h² b) χ - ω / 8 + h² η` and its Dirac row
-is `h D_b χ`. -/
+/-- *The physical section at $`(0, 0)`*, the error of the approximate solution $`(b, \chi)`: its
+gauge row vanishes, its curvature row is
+$`\operatorname{flatCurvature}(h^2(b), \chi) - \omega / 8 + h^2(\eta)` and its Dirac row is
+$`h D_b \chi`. -/
 theorem flatPhysicalSection_zero_zero :
     flatPhysicalSection o ρ e hkl h ω η b χ 0 0 y =
       (0, flatCurvature o ρ hkl (h ^ 2 • b) χ y - (8⁻¹ : ℝ) • ω + h ^ 2 • η,
         (h : ℂ) • flatDirac ρ b (fun y' ↦ (χ y' : W)) y) := by
   rw [flatPhysicalSection_def, flatCoupledDeformationGauge_zero, mul_zero, add_zero, add_zero]
 
-/-- The gauge row of the physical section vanishes at `(0, 0)`. -/
+/-- The gauge row of the physical section vanishes at $`(0, 0)`. -/
 @[simp]
 theorem fst_flatPhysicalSection_zero_zero :
     (flatPhysicalSection o ρ e hkl h ω η b χ 0 0 y).1 = 0 := by
   rw [flatPhysicalSection_zero_zero]
 
-/-- The curvature row of the physical section is `h² (F + ⋆F) + q(ψ) / 2 - ω / 8 + h² η`, with
-`F = -d(b + b')` and `ψ = χ + ζ`. -/
+/-- The curvature row of the physical section is
+$`h^2 (F + \star F) + q(\psi) / 2 - \omega / 8 + h^2 \eta`, with $`F = -d(b + b')` and
+$`\psi = \chi + \zeta`. -/
 theorem fst_snd_flatPhysicalSection :
     (flatPhysicalSection o ρ e hkl h ω η b χ b' ζ y).2.1 =
       h ^ 2 • ((alternatingFormEquiv V 2).symm (-extDeriv (b + b') y) +
@@ -193,14 +223,15 @@ theorem fst_snd_flatPhysicalSection :
   rw [flatPhysicalSection_def, flatCurvature_def, extDeriv_smul, ← smul_neg, map_smul, map_smul,
     smul_add]
 
-/-- The Dirac row of the physical section is `h D_B ψ`, with `B = b + b'` and `ψ = χ + ζ`. -/
+/-- The Dirac row of the physical section is $`h D_B \psi`, with $`B = b + b'` and
+$`\psi = \chi + \zeta`. -/
 theorem snd_snd_flatPhysicalSection :
     (flatPhysicalSection o ρ e hkl h ω η b χ b' ζ y).2.2 =
       (h : ℂ) • flatDirac ρ (b + b') (fun y' ↦ ((χ + ζ) y' : W)) y :=
   (rfl)
 
-/-- **The physical section at the unit scale** has the rows of the flat limiting equations: the
-gauge row of the flat normal model, the flat curvature side minus `ω / 8` plus the forcing, and the
+/-- *The physical section at the unit scale* has the rows of the flat limiting equations: the gauge
+row of the flat normal model, the flat curvature side minus $`\omega / 8` plus the forcing, and the
 flat Dirac operator. -/
 theorem flatPhysicalSection_one :
     flatPhysicalSection o ρ e hkl 1 ω η b χ b' ζ y =
@@ -210,11 +241,12 @@ theorem flatPhysicalSection_one :
   rw [flatPhysicalSection_def]
   simp
 
-/-- **The zeros of the physical section.** If `h² r = 1 / 2`, the physical section at scale `h`
-vanishes at `y` exactly when the gauge row of the increment `(b', ζ)` at `χ` vanishes at `y`,
-`d₀,2r*(b', ζ) = 0` for the coefficient metric `|b'|² + 2 r |ζ|² / 4`, and the fields
-`(B, ψ) = (b + b', χ + ζ)` solve the large-parameter Seiberg–Witten equations
-`F + ⋆F = (r / 4) ω - q(√r ψ) - η`, `F = -dB`, and `D_B ψ = 0` at `y`. -/
+/-- *The zeros of the physical section.* If $`h^2 r = 1 / 2`, the physical section at scale
+{lean}`h` vanishes at {lean}`y` exactly when the gauge row of the increment $`(b', \zeta)` at
+{lean}`χ` vanishes at {lean}`y`, $`d_0,2r\cdot(b', \zeta) = 0` for the coefficient metric
+$`|b'|^2 + 2 r |\zeta|^2 / 4`, and the fields $`(B, \psi) = (b + b', \chi + \zeta)` solve the
+large-parameter Seiberg–Witten equations $`F + \star F = (r / 4) \omega - q(\sqrt{r} \psi) - \eta`,
+$`F = -dB`, and $`D_B \psi = 0` at {lean}`y`. -/
 theorem flatPhysicalSection_eq_zero_iff {r : ℝ} (hr : h ^ 2 * r = 1 / 2) :
     flatPhysicalSection o ρ e hkl h ω η b χ b' ζ y = 0 ↔
       flatCoupledDeformationGauge e (2 * r) b' χ ζ y = 0 ∧
@@ -250,12 +282,13 @@ theorem flatPhysicalSection_eq_zero_iff {r : ℝ} (hr : h ^ 2 * r = 1 / 2) :
   rw [Prod.ext_iff, Prod.ext_iff, Prod.fst_zero, Prod.snd_zero, Prod.fst_zero, Prod.snd_zero, h₁,
     h₂, h₃]
 
-/-- **The dilation of the physical section to the unit scale.** For `h ≠ 0`, blowing the reference
-fields `(b, χ)` and the increments `(b', ζ)` up by `h` about `x₀`, that is pulling them back along
-`z ↦ x₀ + h • z`, which turns a connection form `b` into `z ↦ h • b (x₀ + h • z)`, the physical
-section at the unit scale with forcing `h² η` of the pulled-back fields at `y` is the physical
-section at scale `h` with forcing `η` at `x₀ + h • y`. The rows on the left are those of the flat
-limiting equations (`flatPhysicalSection_one`). -/
+/-- *The dilation of the physical section to the unit scale.* For $`h \ne 0`, blowing the reference
+fields $`(b, \chi)` and the increments $`(b', \zeta)` up by {lean}`h` about {lean}`x₀`, that is
+pulling them back along $`z \mapsto x_0 + h \cdot z`, which turns a connection form {lean}`b` into
+$`z \mapsto h \cdot b (x_0 + h \cdot z)`, the physical section at the unit scale with forcing
+$`h^2 \eta` of the pulled-back fields at {lean}`y` is the physical section at scale {lean}`h` with
+forcing {lean}`η` at $`x_0 + h \cdot y`. The rows on the left are those of the flat limiting
+equations ({name}`flatPhysicalSection_one`). -/
 theorem flatPhysicalSection_comp_add_smul (hh : h ≠ 0) (x₀ : V) :
     flatPhysicalSection o ρ e hkl 1 ω (h ^ 2 • η) (fun z ↦ h • b (x₀ + h • z))
         (fun z ↦ χ (x₀ + h • z)) (fun z ↦ h • b' (x₀ + h • z)) (fun z ↦ ζ (x₀ + h • z)) y =
@@ -280,19 +313,23 @@ theorem flatPhysicalSection_comp_add_smul (hh : h ≠ 0) (x₀ : V) :
 /-! ### The derivative of the physical section -/
 
 variable (e o ρ) in
-/-- **The derivative of the physical section** at scale `h` near `(b, χ)`, at the increment
-`(b₀, ζ₀)`, in the direction `(v, w)`. Its rows are those of the flat normal model at the moved pair
-`(b + b₀, χ + ζ₀)`, except the gauge row, which keeps the reference spinor `χ`:
+/-- *The derivative of the physical section* at scale {lean}`h` near $`(b, \chi)`, at the increment
+$`(b_0, \zeta_0)`, in the direction $`(v, w)`. Its rows are those of the flat normal model at the
+moved pair $`(b + b_0, \chi + \zeta_0)`, except the gauge row, which keeps the reference spinor
+{lean}`χ`:
 
-* gauge: `d₀*(h² v, w) = h² div v + Re⟪i χ, w⟫ / 4`, the gauge row at `χ`;
-* curvature: `F'_(χ + ζ₀)(h² v, w) = h² (F' + ⋆F') + q'(χ + ζ₀, w) / 2`, with `F' = -dv`;
-* Dirac: `h D'_{(b + b₀, χ + ζ₀)}(v, w) = h (D_(b + b₀) w + i c(v) (χ + ζ₀))`.
+* gauge:
+  $`d_0^*(h^2 v, w) = h^2 \operatorname{div} v + \operatorname{Re}\langle i \chi, w \rangle / 4`,
+  the gauge row at {lean}`χ`;
+* curvature: $`F'_{\chi + \zeta_0}(h^2 v, w) = h^2 (F' + \star F') + q'(\chi + \zeta_0, w) / 2`,
+  with $`F' = -dv`;
+* Dirac: $`h D'_{(b + b_0, \chi + \zeta_0)}(v, w) = h (D_{b + b_0} w + i c(v) (\chi + \zeta_0))`.
 
 The section holds its reference gauge operator fixed, so its gauge row is linear in the increment
-and contributes the same row at every increment. Along a line of increments through `(b₀, ζ₀)` the
-section is a quadratic polynomial whose linear coefficient is this derivative
-(`flatPhysicalSection_add_smul`, `hasDerivAt_flatPhysicalSection_add_smul`). At `(0, 0)` it is
-the linear part of the section (`flatPhysicalSectionDeriv_zero_zero`). -/
+and contributes the same row at every increment. Along a line of increments through
+$`(b_0, \zeta_0)` the section is a quadratic polynomial whose linear coefficient is this derivative
+({forward}`flatPhysicalSection_add_smul`, {forward}`hasDerivAt_flatPhysicalSection_add_smul`). At
+$`(0, 0)` it is the linear part of the section ({forward}`flatPhysicalSectionDeriv_zero_zero`). -/
 def flatPhysicalSectionDeriv (h : ℝ) (b : V → V [⋀^Fin 1]→L[ℝ] ℝ)
     (χ : V → positiveHalfSpinors o ρ) (b₀ : V → V [⋀^Fin 1]→L[ℝ] ℝ)
     (ζ₀ : V → positiveHalfSpinors o ρ) (v : V → V [⋀^Fin 1]→L[ℝ] ℝ)
@@ -310,9 +347,9 @@ theorem flatPhysicalSectionDeriv_def :
         (h : ℂ) • flatDeformationDirac e (b + b₀) v (χ + ζ₀) w y) :=
   (rfl)
 
-/-- **The derivative of the physical section at `(0, 0)`** is its linear part: the gauge and
-curvature rows of the flat normal model at `(h² v, w)` and `h` times its Dirac row
-`D'_{(b, χ)}(v, w)`. -/
+/-- *The derivative of the physical section at $`(0, 0)`* is its linear part: the gauge and
+curvature rows of the flat normal model at $`(h^2 v, w)` and {lean}`h` times its Dirac row
+$`D'_{(b, \chi)}(v, w)`. -/
 @[simp]
 theorem flatPhysicalSectionDeriv_zero_zero :
     flatPhysicalSectionDeriv o ρ e hkl h b χ 0 0 v w y =
@@ -322,7 +359,7 @@ theorem flatPhysicalSectionDeriv_zero_zero :
   rw [flatPhysicalSectionDeriv_def, add_zero, add_zero]
 
 /-- The derivative of the physical section is linear in the direction: scaling the direction
-`(v, w)` by `t` scales the derivative by `t`. -/
+$`(v, w)` by {lean}`t` scales the derivative by {lean}`t`. -/
 theorem flatPhysicalSectionDeriv_smul (t : ℝ) :
     flatPhysicalSectionDeriv o ρ e hkl h b χ b₀ ζ₀ (t • v) (t • w) y =
       t • flatPhysicalSectionDeriv o ρ e hkl h b χ b₀ ζ₀ v w y := by
@@ -349,12 +386,13 @@ theorem flatPhysicalSectionDeriv_add {v₁ v₂ : V → V [⋀^Fin 1]→L[ℝ] �
     flatDeformationDirac_add hw₁ hw₂, smul_add, flatCoupledDeformationGauge_one, Prod.mk_add_mk,
     Prod.mk_add_mk]
 
-/-- **The physical section along a line of increments.** For `h ≠ 0`, connection forms `b₀`,
-`b + b₀` and `v` differentiable at `y` and spinor fields `χ + ζ₀` and `w` differentiable at `y`, the
-physical section at scale `h` near `(b, χ)` at the increments `(b₀ + t v, ζ₀ + t w)` is a quadratic
-polynomial in `t`: its value at `(b₀, ζ₀)`, plus `t` times its derivative at `(b₀, ζ₀)` in the
-direction `(v, w)`, plus `t²` times the quadratic remainders `(0, q(w) / 2, h i c(v) w)`, which do
-not depend on `(b₀, ζ₀)`. -/
+/-- *The physical section along a line of increments.* For $`h \ne 0`, connection forms {lean}`b₀`,
+$`b + b_0` and {lean}`v` differentiable at {lean}`y` and spinor fields $`\chi + \zeta_0` and
+{lean}`w` differentiable at {lean}`y`, the physical section at scale {lean}`h` near $`(b, \chi)` at
+the increments $`(b_0 + t v, \zeta_0 + t w)` is a quadratic polynomial in {lean}`t`: its value at
+$`(b_0, \zeta_0)`, plus {lean}`t` times its derivative at $`(b_0, \zeta_0)` in the direction
+$`(v, w)`, plus $`t^2` times the quadratic remainders $`(0, q(w) / 2, h i c(v) w)`, which do not
+depend on $`(b_0, \zeta_0)`. -/
 theorem flatPhysicalSection_add_smul (hh : h ≠ 0) (hb₀ : DifferentiableAt ℝ b₀ y)
     (hbb₀ : DifferentiableAt ℝ (b + b₀) y) (hv : DifferentiableAt ℝ v y)
     (hχζ₀ : DifferentiableAt ℝ (fun y' ↦ ((χ + ζ₀) y' : W)) y)
@@ -388,13 +426,13 @@ theorem flatPhysicalSection_add_smul (hh : h ≠ 0) (hb₀ : DifferentiableAt �
     rw [hB, hψ, flatDirac_add_smul e hχζ₀ hw t]
     simp only [smul_add, smul_comm (h : ℂ) t, smul_comm (h : ℂ) (t ^ 2)]
 
-/-- **The exact expansion of the physical section at an increment.** Under the hypotheses of
-`flatPhysicalSection_add_smul`,
+/-- *The exact expansion of the physical section at an increment.* Under the hypotheses of
+{name}`flatPhysicalSection_add_smul`,
 
-`S(b₀ + v, ζ₀ + w) = S(b₀, ζ₀) + S'_{(b₀, ζ₀)}(v, w) + (0, q(w) / 2, h i c(v) w)`,
+$`S(b_0 + v, \zeta_0 + w) = S(b_0, \zeta_0) + S'_{(b_0, \zeta_0)}(v, w) + (0, q(w) / 2, h i c(v) w)`,
 
-where `S'_{(b₀, ζ₀)}` is the derivative of the section at `(b₀, ζ₀)`
-(`flatPhysicalSectionDeriv`). -/
+where $`S'_{(b_0, \zeta_0)}` is the derivative of the section at $`(b_0, \zeta_0)`
+({name}`flatPhysicalSectionDeriv`). -/
 theorem flatPhysicalSection_add (hh : h ≠ 0) (hb₀ : DifferentiableAt ℝ b₀ y)
     (hbb₀ : DifferentiableAt ℝ (b + b₀) y) (hv : DifferentiableAt ℝ v y)
     (hχζ₀ : DifferentiableAt ℝ (fun y' ↦ ((χ + ζ₀) y' : W)) y)
@@ -406,9 +444,10 @@ theorem flatPhysicalSection_add (hh : h ≠ 0) (hb₀ : DifferentiableAt ℝ b�
           (h : ℂ) • flatDirac ρ v (fun _ ↦ (w y : W)) y) := by
   simpa only [one_smul, one_pow] using flatPhysicalSection_add_smul hkl hh hb₀ hbb₀ hv hχζ₀ hw 1
 
-/-- **The derivative of the physical section is its first variation**: under the hypotheses of
-`flatPhysicalSection_add_smul`, the derivative of `t ↦ S(b₀ + t v, ζ₀ + t w)` at `t = 0` is the
-derivative `S'_{(b₀, ζ₀)}(v, w)` of the section at `(b₀, ζ₀)` (`flatPhysicalSectionDeriv`). -/
+/-- *The derivative of the physical section is its first variation*: under the hypotheses of
+{name}`flatPhysicalSection_add_smul`, the derivative of $`t \mapsto S(b_0 + t v, \zeta_0 + t w)` at
+$`t = 0` is the derivative $`S'_{(b_0, \zeta_0)}(v, w)` of the section at $`(b_0, \zeta_0)`
+({name}`flatPhysicalSectionDeriv`). -/
 theorem hasDerivAt_flatPhysicalSection_add_smul (hh : h ≠ 0) (hb₀ : DifferentiableAt ℝ b₀ y)
     (hbb₀ : DifferentiableAt ℝ (b + b₀) y) (hv : DifferentiableAt ℝ v y)
     (hχζ₀ : DifferentiableAt ℝ (fun y' ↦ ((χ + ζ₀) y' : W)) y)
@@ -418,17 +457,19 @@ theorem hasDerivAt_flatPhysicalSection_add_smul (hh : h ≠ 0) (hb₀ : Differen
   simp_rw [flatPhysicalSection_add_smul hkl hh hb₀ hbb₀ hv hχζ₀ hw]
   exact hasDerivAt_add_smul_add_sq_smul _ _ _
 
-/-- **The exact expansion of the physical section.** For `h ≠ 0`, connection forms `b` and `b'`
-differentiable at `y` and spinor fields `χ` and `ζ` differentiable at `y`, the physical section at
-scale `h` near `(b, χ)` applied to the increments `(b', ζ)` is its value at `(0, 0)`, plus the gauge
-and curvature rows of the flat normal model at `(h² b', ζ)` and `h` times its Dirac row
-`D'_{(b, χ)}(b', ζ)` at `(b', ζ)`, plus the quadratic remainders `q(ζ) / 2` and `h i c(b') ζ`:
+/-- *The exact expansion of the physical section.* For $`h \ne 0`, connection forms {lean}`b` and
+{lean}`b'` differentiable at {lean}`y` and spinor fields {lean}`χ` and {lean}`ζ` differentiable at
+{lean}`y`, the physical section at scale {lean}`h` near $`(b, \chi)` applied to the increments
+$`(b', \zeta)` is its value at $`(0, 0)`, plus the gauge and curvature rows of the flat normal model
+at $`(h^2 b', \zeta)` and {lean}`h` times its Dirac row $`D'_{(b, \chi)}(b', \zeta)` at
+$`(b', \zeta)`, plus the quadratic remainders $`q(\zeta) / 2` and $`h i c(b') \zeta`:
 
-`S(b', ζ) = S(0, 0) + (d₀*(h² b', ζ), F'_χ(h² b', ζ), h D'_{(b, χ)}(b', ζ))`
-`  + (0, q(ζ) / 2, h i c(b') ζ)`.
+$`S(b', \zeta) = S(0, 0) + (d_0^*(h^2 b', \zeta), F'_\chi(h^2 b', \zeta), h D'_{(b, \chi)}(b', \zeta))`
+$`+ (0, q(\zeta) / 2, h i c(b') \zeta)`.
 
-The value `S(0, 0)` has vanishing gauge row and is the error of the approximate solution
-(`flatPhysicalSection_zero_zero`). This is `flatPhysicalSection_add` at the increment `(0, 0)`. -/
+The value $`S(0, 0)` has vanishing gauge row and is the error of the approximate solution
+({name}`flatPhysicalSection_zero_zero`). This is {name}`flatPhysicalSection_add` at the increment
+$`(0, 0)`. -/
 theorem flatPhysicalSection_eq_add (hh : h ≠ 0) (hb : DifferentiableAt ℝ b y)
     (hb' : DifferentiableAt ℝ b' y) (hχ : DifferentiableAt ℝ (fun y' ↦ (χ y' : W)) y)
     (hζ : DifferentiableAt ℝ (fun y' ↦ (ζ y' : W)) y) :
@@ -443,10 +484,10 @@ theorem flatPhysicalSection_eq_add (hh : h ≠ 0) (hb : DifferentiableAt ℝ b y
     flatPhysicalSection_add (e := e) (ω := ω) (η := η) (b₀ := 0) (ζ₀ := 0) hkl hh
       (differentiableAt_const _) (by simpa using hb) hb' (by simpa using hχ) hζ
 
-/-- **The physical section along a line of increments.** Under the hypotheses of
-`flatPhysicalSection_eq_add`, the section at `(t b', t ζ)` is a quadratic polynomial in `t`: its
-value at `(0, 0)`, plus `t` times its linear part, plus `t²` times its quadratic part. This is
-`flatPhysicalSection_add_smul` at the increment `(0, 0)`. -/
+/-- *The physical section along a line of increments.* Under the hypotheses of
+{name}`flatPhysicalSection_eq_add`, the section at $`(t b', t \zeta)` is a quadratic polynomial in
+{lean}`t`: its value at $`(0, 0)`, plus {lean}`t` times its linear part, plus $`t^2` times its
+quadratic part. This is {name}`flatPhysicalSection_add_smul` at the increment $`(0, 0)`. -/
 theorem flatPhysicalSection_smul (hh : h ≠ 0) (hb : DifferentiableAt ℝ b y)
     (hb' : DifferentiableAt ℝ b' y) (hχ : DifferentiableAt ℝ (fun y' ↦ (χ y' : W)) y)
     (hζ : DifferentiableAt ℝ (fun y' ↦ (ζ y' : W)) y) (t : ℝ) :
@@ -461,10 +502,11 @@ theorem flatPhysicalSection_smul (hh : h ≠ 0) (hb : DifferentiableAt ℝ b y)
     flatPhysicalSection_add_smul (e := e) (ω := ω) (η := η) (b₀ := 0) (ζ₀ := 0) hkl hh
       (differentiableAt_const _) (by simpa using hb) hb' (by simpa using hχ) hζ t
 
-/-- **The linear part of the physical section is its first variation**: under the hypotheses of
-`flatPhysicalSection_eq_add`, the derivative of `t ↦ S(t b', t ζ)` at `t = 0` is the linear part
-`(d₀*(h² b', ζ), F'_χ(h² b', ζ), h D'_{(b, χ)}(b', ζ))`: the gauge and curvature rows of the flat
-normal model at `(h² b', ζ)` and `h` times its Dirac row at `(b', ζ)`. -/
+/-- *The linear part of the physical section is its first variation*: under the hypotheses of
+{name}`flatPhysicalSection_eq_add`, the derivative of $`t \mapsto S(t b', t \zeta)` at $`t = 0` is
+the linear part $`(d_0^*(h^2 b', \zeta), F'_\chi(h^2 b', \zeta), h D'_{(b, \chi)}(b', \zeta))`: the
+gauge and curvature rows of the flat normal model at $`(h^2 b', \zeta)` and {lean}`h` times its
+Dirac row at $`(b', \zeta)`. -/
 theorem hasDerivAt_flatPhysicalSection_smul (hh : h ≠ 0) (hb : DifferentiableAt ℝ b y)
     (hb' : DifferentiableAt ℝ b' y) (hχ : DifferentiableAt ℝ (fun y' ↦ (χ y' : W)) y)
     (hζ : DifferentiableAt ℝ (fun y' ↦ (ζ y' : W)) y) :
@@ -476,11 +518,11 @@ theorem hasDerivAt_flatPhysicalSection_smul (hh : h ≠ 0) (hb : DifferentiableA
     hasDerivAt_flatPhysicalSection_add_smul (e := e) (ω := ω) (η := η) (b₀ := 0) (ζ₀ := 0) hkl hh
       (differentiableAt_const _) (by simpa using hb) hb' (by simpa using hχ) hζ
 
-/-- **The derivative of the physical section at two increments.** Moving the increment from
-`(b₀, ζ₀)` to `(b₀ + δb, ζ₀ + δζ)` changes the derivative in the direction `(v, w)` only through the
-quadratic terms of the equations: the gauge row does not change, the curvature row changes by
-`q'(δζ, w) / 2` and the Dirac row by `i c(h δb) w + i c(h v) δζ`. No differentiability is
-needed. -/
+/-- *The derivative of the physical section at two increments.* Moving the increment from
+$`(b_0, \zeta_0)` to {lean}`(b₀ + δb, ζ₀ + δζ)` changes the derivative in the direction $`(v, w)`
+only through the quadratic terms of the equations: the gauge row does not change, the curvature row
+changes by $`q'(\delta \zeta, w) / 2` and the Dirac row by
+$`i c(h \delta b) w + i c(h v) \delta \zeta`. No differentiability is needed. -/
 theorem flatPhysicalSectionDeriv_add_sub (δb : V → V [⋀^Fin 1]→L[ℝ] ℝ)
     (δζ : V → positiveHalfSpinors o ρ) :
     flatPhysicalSectionDeriv o ρ e hkl h b χ (b₀ + δb) (ζ₀ + δζ) v w y -

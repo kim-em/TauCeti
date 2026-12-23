@@ -10,68 +10,77 @@ public import TauCeti.Analysis.PDE.SeibergWitten.CutoffCurrent
 import TauCeti.Analysis.Calculus.DifferentialForm.Regularity
 import TauCeti.Analysis.Normed.Module.Alternating.Basic
 import TauCeti.Analysis.Normed.Module.Alternating.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The anti-invariant part of the cutoff current and the Newton defects of its slices
 
-Let `(a, α)` be an abelian Higgs pair with `a = i b` on a real normed space `E`, with covariant
-derivative `∇_a α` and cutoff current `Θ = i F_a + d(χ(|α|²) τ)`
-(`TauCeti.SeibergWitten.cutoffCurrent`), where `i F_a = -db`. In Taubes's passage from
-Seiberg–Witten solutions to pseudoholomorphic curves, the rescaled `Θ` is a closed two-form on a
-tube `V × ℂ` about the limiting curve, and the coefficients of the monic polynomial whose roots are
-the zeros of `α` in a normal disc are the Newton coefficients `b_j` of the moments of its normal
-slices. Their equation `∂bar b_j + j ν b_j + … = A_j` is driven by the Newton combination `A_j` of
-the moment defects, and `A_j` is bounded by the fibre integral of `‖Θ - L^* Θ‖`, twice the part of
-`Θ` anti-invariant under the complex structure `L` of the normal model
-(`TauCeti.norm_sum_newtonCoeff_sliceMoment_smul_le`). This file bounds that anti-invariant part by
-the two quantities that the large-parameter equations control.
+Let $`(a, \alpha)` be an abelian Higgs pair with $`a = i b` on a real normed space $`E`, with
+covariant derivative $`\nabla_a \alpha` and cutoff current
+$`\Theta = i F_a + d(\chi(|\alpha|^2) \tau)` ({name}`TauCeti.SeibergWitten.cutoffCurrent`), where
+$`i F_a = -db`. In Taubes's passage from Seiberg–Witten solutions to pseudoholomorphic curves, the
+rescaled $`\Theta` is a closed two-form on a tube $`V \times \mathbb{C}` about the limiting curve,
+and the coefficients of the monic polynomial whose roots are the zeros of $`\alpha` in a normal disc
+are the Newton coefficients $`b_j` of the moments of its normal slices. Their equation
+$`\partial\operatorname{bar}(b_j) + j(\nu, b_j) + \ldots = A_j` is driven by the Newton combination
+$`A_j` of the moment defects, and $`A_j` is bounded by the fibre integral of
+$`\|\Theta - L^* \Theta\|`, twice the part of $`\Theta` anti-invariant under the complex structure
+$`L` of the normal model ({name}`TauCeti.norm_sum_newtonCoeff_sliceMoment_smul_le`). This file
+bounds that anti-invariant part by the two quantities that the large-parameter equations control.
 
-**The pointwise bound.** For any real-linear map `L : E → E`, write
-`G = ∇_a α ∘ L - i ∇_a α` for the failure of `∇_a α` to intertwine `L` with `i`. Since
-`Θ(v, w) = (1 - χ(s)) i F_a(v, w) + 2 χ'(s) Im (conj (∇_v α) ∇_w α)` with `s = |α|²`
-(`TauCeti.SeibergWitten.cutoffCurrent_apply_pair`) and `∇_{L v} α = i ∇_v α + G v`,
+*The pointwise bound.* For any real-linear map $`L : E \to E`, write
+$`G = \nabla_a \alpha \circ L - i \nabla_a \alpha` for the failure of $`\nabla_a \alpha` to
+intertwine $`L` with $`i`. Since
+$`\Theta(v, w) = (1 - \chi(s))\, i F_a(v, w) + 2 \chi'(s) \operatorname{Im}(\operatorname{conj}(\nabla_v \alpha)\, \nabla_w \alpha)`
+with $`s = |\alpha|^2` ({name}`TauCeti.SeibergWitten.cutoffCurrent_apply_pair`) and
+$`\nabla_{L v} \alpha = i \nabla_v \alpha + G v`,
 
-`‖Θ - L^* Θ‖ ≤ |1 - χ(s)| ‖F_a - L^* F_a‖ + 2 |χ'(s)| ‖G‖ (2 ‖∇_a α‖ + ‖G‖)`
+$`\|\Theta - L^* \Theta\| \le |1 - \chi(s)| \|F_a - L^* F_a\| + 2 |\chi'(s)| \|G\| (2 \|\nabla_a \alpha\| + \|G\|)`
 
-(`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le`). No property of `L`
-is used. When `L` is an almost complex structure `J`, `G = -2 i ∂bar_a α`
-(`TauCeti.SeibergWitten.covariantDeriv_comp_sub_I_smul_eq`); for a nearby `L`,
-`‖G‖ ≤ 2 ‖∂bar_a α‖ + ‖∇_a α‖ ‖L - J‖`
-(`TauCeti.SeibergWitten.norm_covariantDeriv_comp_sub_I_smul_le`), and the pullbacks of a form
-along `L` and `J` differ by at most `2 ‖F_a‖ max (‖L‖, ‖J‖) ‖L - J‖`
-(`ContinuousAlternatingMap.norm_compContinuousLinearMap_sub_compContinuousLinearMap_le`). So the
-anti-`L`-invariant part of `Θ` is controlled by the anti-`J`-invariant part of the curvature, by
-`∂bar_a α`, and by the distance from `L` to `J`
-(`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le_of_norm_sub_le`).
+({forward}`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le`). No property of
+$`L` is used. When $`L` is an almost complex structure $`J`, $`G = -2 i \bar\partial_a \alpha`
+({name}`TauCeti.SeibergWitten.covariantDeriv_comp_sub_I_smul_eq`); for a nearby $`L`,
+$`\|G\| \le 2 \|\bar\partial_a \alpha\| + \|\nabla_a \alpha\| \|L - J\|`
+({name}`TauCeti.SeibergWitten.norm_covariantDeriv_comp_sub_I_smul_le`), and the pullbacks of a form
+along $`L` and $`J` differ by at most $`2 \|F_a\| \max (\|L\|, \|J\|) \|L - J\|`
+({name}`ContinuousAlternatingMap.norm_compContinuousLinearMap_sub_compContinuousLinearMap_le`). So
+the anti-$`L`-invariant part of $`\Theta` is controlled by the anti-$`J`-invariant part of the
+curvature, by $`\bar\partial_a \alpha`, and by the distance from $`L` to $`J`
+({forward}`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le_of_norm_sub_le`).
 
-**The Newton defects.** On `V × ℂ`, with `L(z, w)` the complex structure of a normal
-Cauchy–Riemann operator `D = ∂bar + ν W + μ \bar W` and `Θ` vanishing outside `V × K` for a compact
-`K` in the closed disc of radius `R`, the Newton combination of the moment defects of the slices
-of `Θ` satisfies, over a set `S` of the base on which the slices have total variation at most `B`,
+*The Newton defects.* On $`V \times \mathbb{C}`, with $`L(z, w)` the complex structure of a normal
+Cauchy–Riemann operator $`D = \bar\partial + \nu W + \mu \bar W` and $`\Theta` vanishing outside
+$`V \times K` for a compact $`K` in the closed disc of radius $`R`, the Newton combination of the
+moment defects of the slices of $`\Theta` satisfies, over a set $`S` of the base on which the slices
+have total variation at most $`B`,
 
-`‖A_j(z)‖ ≤ j ((B + 1) R)^(j-1) ∫_K (|1 - χ(s)| ‖F_a - L^* F_a‖ + 2 |χ'(s)| ‖G‖ (2 ‖∇_a α‖ + ‖G‖))`
+$`\|A_j(z)\| \le j ((B + 1) R)^{j-1} \int_K (|1 - \chi(s)| \|F_a - L^* F_a\| + 2 |\chi'(s)| \|G\| (2 \|\nabla_a \alpha\| + \|G\|))`
 
-(`TauCeti.SeibergWitten.norm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le`), and the same
-bound holds between `Lᵖ(S)` norms
-(`TauCeti.SeibergWitten.eLpNorm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le`). The `L^{p_m}`
-estimate of the Newton combination in Taubes's analysis is thereby reduced to `L^{p_m}` estimates of
-the fibre integrals of the anti-invariant curvature and of `‖G‖ ‖∇_a α‖`.
+({forward}`TauCeti.SeibergWitten.norm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le`), and the
+same bound holds between $`L^p(S)` norms
+({forward}`TauCeti.SeibergWitten.eLpNorm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le`). The
+$`L^{p_m}` estimate of the Newton combination in Taubes's analysis is thereby reduced to $`L^{p_m}`
+estimates of the fibre integrals of the anti-invariant curvature and of
+$`\|G\| \|\nabla_a \alpha\|`.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le`: the pointwise bound on
-  the anti-`L`-invariant part of the cutoff current.
-* `TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le_of_norm_sub_le`: the
-  pointwise bound through the anti-`J`-invariant curvature, `∂bar_a α` and `‖L - J‖`.
-* `TauCeti.SeibergWitten.norm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le`,
-  `TauCeti.SeibergWitten.eLpNorm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le`: the Newton
-  combination of the moment defects of the slices of the cutoff current.
+* {forward}`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le`: the pointwise
+  bound on the anti-$`L`-invariant part of the cutoff current.
+* {forward}`TauCeti.SeibergWitten.norm_cutoffCurrent_sub_compContinuousLinearMap_le_of_norm_sub_le`:
+  the pointwise bound through the anti-$`J`-invariant curvature, $`\bar\partial_a \alpha` and
+  $`\|L - J\|`.
+* {forward}`TauCeti.SeibergWitten.norm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le`,
+  {forward}`TauCeti.SeibergWitten.eLpNorm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le`: the
+  Newton combination of the moment defects of the slices of the cutoff current.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
-* C. H. Taubes, *Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: from pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -91,8 +100,9 @@ section Pointwise
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {α : E → ℂ} {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {χ : ℝ → ℝ} {x : E}
 
-/-- The algebra behind the pointwise bound: if `a' = i a + c` and `b' = i b + d`, then
-`Im (conj a b) - Im (conj a' b') = -Im (conj (i a) d + conj c (i b) + conj c d)`. -/
+/-- The algebra behind the pointwise bound: if $`a' = i a + c` and $`b' = i b + d`, then
+$`\operatorname{Im}(\operatorname{conj}(a, b)) - \operatorname{Im}(\operatorname{conj}(a', b')) = -\operatorname{Im}(\operatorname{conj}(i(a), d) + \operatorname{conj}(c, i(b)) + \operatorname{conj}(c, d))`.
+-/
 private theorem im_conj_mul_sub_im_conj_mul (a b c d : ℂ) :
     (conj a * b).im - (conj (I * a + c) * (I * b + d)).im =
       -(conj (I * a) * d + conj c * (I * b) + conj c * d).im := by
@@ -100,13 +110,14 @@ private theorem im_conj_mul_sub_im_conj_mul (a b c d : ℂ) :
     conj_im, I_re, I_im]
   ring
 
-/-- **The anti-`L`-invariant part of the cutoff current.** For a cutoff `χ` vanishing near `0` and
-differentiable at `s = |α(x)|²`, and any continuous real-linear map `L`, put
-`G = ∇_a α ∘ L - i ∇_a α`. Then, at `x`,
+/-- *The anti-{lean}`L`-invariant part of the cutoff current.* For a cutoff {lean}`χ` vanishing near
+$`0` and differentiable at $`s = |\alpha(x)|^2`, and any continuous real-linear map {lean}`L`, put
+$`G = \nabla_a \alpha \circ L - i \nabla_a \alpha`. Then, at {lean}`x`,
 
-`‖Θ - L^* Θ‖ ≤ |1 - χ(s)| ‖F_a - L^* F_a‖ + 2 |χ'(s)| ‖G‖ (2 ‖∇_a α‖ + ‖G‖)`,
+$`\|\Theta - L^* \Theta\| \le |1 - \chi(s)| \|F_a - L^* F_a\| + 2 |\chi'(s)| \|G\| (2 \|\nabla_a \alpha\| + \|G\|)`,
 
-where `Θ` is the cutoff current, `i F_a = -db` and `L^* θ = θ (L ·, L ·)`. -/
+where $`\Theta` is the cutoff current, $`i F_a = -db` and
+$`L^* \theta = \theta(L\,\cdot, L\,\cdot)`. -/
 theorem norm_cutoffCurrent_sub_compContinuousLinearMap_le (hα : ContDiffAt ℝ 2 α x)
     (hb : DifferentiableAt ℝ b x) (hχ : DifferentiableAt ℝ χ (normSq (α x)))
     (hχ₀ : χ =ᶠ[𝓝 0] 0) (L : E →L[ℝ] E) :
@@ -168,16 +179,17 @@ section AlmostComplex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   (J : AlmostComplexStructure E)
 
-/-- **The anti-`L`-invariant part of the cutoff current, through `J`.** For a cutoff `χ` vanishing
-near `0` and differentiable at `s = |α(x)|²`, an almost complex structure `J` and a continuous
-real-linear map `L` with `‖L - J‖ ≤ δ` and `‖L‖, ‖J‖ ≤ N`, put
-`g = 2 ‖∂bar_a α‖ + ‖∇_a α‖ δ`. Then, at `x`,
+/-- *The anti-{lean}`L`-invariant part of the cutoff current, through {lean}`J`.* For a cutoff
+{lean}`χ` vanishing near $`0` and differentiable at $`s = |\alpha(x)|^2`, an almost complex
+structure {lean}`J` and a continuous real-linear map {lean}`L` with $`\|L - J\| \le \delta` and
+$`\|L\|, \|J\| \le N`, put $`g = 2 \|\bar\partial_a \alpha\| + \|\nabla_a \alpha\| \delta`. Then, at
+{lean}`x`,
 
-`‖Θ - L^* Θ‖ ≤ |1 - χ(s)| (‖F_a - J^* F_a‖ + 2 N δ ‖F_a‖) + 2 |χ'(s)| g (2 ‖∇_a α‖ + g)`,
+$`\|\Theta - L^* \Theta\| \le |1 - \chi(s)| (\|F_a - J^* F_a\| + 2 N \delta \|F_a\|) + 2 |\chi'(s)| g (2 \|\nabla_a \alpha\| + g)`,
 
-where `Θ` is the cutoff current and `i F_a = -db`: the anti-`L`-invariant part of `Θ` is controlled
-by the anti-`J`-invariant part of the curvature, by `∂bar_a α` and by the distance from `L` to
-`J`. -/
+where $`\Theta` is the cutoff current and $`i F_a = -db`: the anti-{lean}`L`-invariant part of
+$`\Theta` is controlled by the anti-{lean}`J`-invariant part of the curvature, by
+$`\bar\partial_a \alpha` and by the distance from {lean}`L` to {lean}`J`. -/
 theorem norm_cutoffCurrent_sub_compContinuousLinearMap_le_of_norm_sub_le {α : E → ℂ}
     {b : E → E [⋀^Fin 1]→L[ℝ] ℝ} {χ : ℝ → ℝ} {x : E} (hα : ContDiffAt ℝ 2 α x)
     (hb : DifferentiableAt ℝ b x) (hχ : DifferentiableAt ℝ χ (normSq (α x)))
@@ -234,9 +246,9 @@ section Newton
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   {α : V × ℂ → ℂ} {b : V × ℂ → (V × ℂ) [⋀^Fin 1]→L[ℝ] ℝ} {χ : ℝ → ℝ} {K : Set ℂ} {R : ℝ}
 
-/-- The pointwise bound of the anti-invariant part of the cutoff current along the fibre over `z`,
-for the structures `L(z, w)`, written as a function of `w`. It is continuous for a `C¹` cutoff,
-a `C¹` section and a `C¹` connection form. -/
+/-- The pointwise bound of the anti-invariant part of the cutoff current along the fibre over
+{lean}`z`, for the structures $`L(z, w)`, written as a function of $`w`. It is continuous for a
+$`C^1` cutoff, a $`C^1` section and a $`C^1` connection form. -/
 private theorem continuous_defectBound (hα : ContDiff ℝ 1 α) (hb : ContDiff ℝ 1 b)
     (hχ : ContDiff ℝ 1 χ) {z : V} {L : ℂ → V × ℂ →L[ℝ] V × ℂ} (hL : Continuous L) :
     Continuous fun w ↦
@@ -264,17 +276,18 @@ private theorem continuous_defectBound (hα : ContDiff ℝ 1 α) (hb : ContDiff 
     ((continuous_const.mul (hχ'.comp hs).abs).mul
       (hG.norm.mul ((continuous_const.mul hD.norm).add hG.norm)))
 
-/-- **The Newton defects of the slices of the cutoff current.** Let `(b, α)` be a pair on `V × ℂ`
-with `α` of class `C³` and `b` of class `C²`, and `χ` a `C²` cutoff vanishing near `0`, whose
-cutoff current `Θ` vanishes outside `V × K`, for a compact `K` in the closed disc of radius
-`R ≥ 0`. Let `L(z, w)` be the complex structure of the normal Cauchy–Riemann operator
-`D = ∂bar + ν W + μ \bar W`, and suppose that the slice of `Θ` over `z` has total variation at most
-`B`. Then the Newton combination `A_j(z)` of the moment defects of the slices of `Θ` satisfies
+/-- *The Newton defects of the slices of the cutoff current.* Let $`(b, \alpha)` be a pair on
+$`V \times \mathbb{C}` with {lean}`α` of class $`C^3` and {lean}`b` of class $`C^2`, and {lean}`χ` a
+$`C^2` cutoff vanishing near $`0`, whose cutoff current $`\Theta` vanishes outside $`V \times K`,
+for a compact {lean}`K` in the closed disc of radius $`R \ge 0`. Let $`L(z, w)` be the complex
+structure of the normal Cauchy–Riemann operator $`D = \bar\partial + \nu W + \mu \bar W`, and
+suppose that the slice of $`\Theta` over {lean}`z` has total variation at most {lean}`B`. Then the
+Newton combination $`A_j(z)` of the moment defects of the slices of $`\Theta` satisfies
 
-`‖A_j(z)‖ ≤ j ((B + 1) R)^(j-1) ∫_K (|1 - χ(s)| ‖F_a - L^* F_a‖ + 2 |χ'(s)| ‖G‖ (2 ‖∇_a α‖ + ‖G‖))`,
+$`\|A_j(z)\| \le j ((B + 1) R)^{j-1} \int_K (|1 - \chi(s)| \|F_a - L^* F_a\| + 2 |\chi'(s)| \|G\| (2 \|\nabla_a \alpha\| + \|G\|))`,
 
-with `s = |α|²`, `i F_a = -db`, `G = ∇_a α ∘ L - i ∇_a α` and all quantities at `(z, w)`,
-`w ∈ K`. -/
+with $`s = |\alpha|^2`, $`i F_a = -db`, $`G = \nabla_a \alpha \circ L - i \nabla_a \alpha` and all
+quantities at $`(z, w)`, $`w \in K`. -/
 theorem norm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le (hα : ContDiff ℝ 3 α)
     (hb : ContDiff ℝ 2 b) (hχ : ContDiff ℝ 2 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0) (hK : IsCompact K)
     (hKR : K ⊆ closedBall 0 R) (hR : 0 ≤ R) (hT : ∀ z, ∀ w ∉ K, cutoffCurrent χ b α (z, w) = 0)
@@ -318,15 +331,15 @@ theorem norm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le (hα : ContDiff �
   exact norm_cutoffCurrent_sub_compContinuousLinearMap_le (hα.contDiffAt.of_le (by norm_num))
     ((hb.differentiable (by norm_num)) _) ((hχ.differentiable (by norm_num)) _) hχ₀ _
 
-/-- **The `Lᵖ` bound of the Newton defects of the slices of the cutoff current.** Under the
-hypotheses of `TauCeti.SeibergWitten.norm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le` at
-every point of a measurable set `S` of the base, the `Lᵖ(S)` norm of the Newton combination `A_j`
-of the moment defects of the slices of the cutoff current is at most `j ((B + 1) R)^(j-1)` times
-the `Lᵖ(S)` norm of the fibre integral over `K` of
+/-- *The $`L^p` bound of the Newton defects of the slices of the cutoff current.* Under the
+hypotheses of {name}`TauCeti.SeibergWitten.norm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le`
+at every point of a measurable set {lean}`S` of the base, the $`L^p(S)` norm of the Newton
+combination $`A_j` of the moment defects of the slices of the cutoff current is at most
+$`j ((B + 1) R)^{j-1}` times the $`L^p(S)` norm of the fibre integral over {lean}`K` of
 
-`|1 - χ(s)| ‖F_a - L^* F_a‖ + 2 |χ'(s)| ‖G‖ (2 ‖∇_a α‖ + ‖G‖)`,
+$`|1 - \chi(s)| \|F_a - L^* F_a\| + 2 |\chi'(s)| \|G\| (2 \|\nabla_a \alpha\| + \|G\|)`,
 
-where `G = ∇_a α ∘ L - i ∇_a α`. -/
+where $`G = \nabla_a \alpha \circ L - i \nabla_a \alpha`. -/
 theorem eLpNorm_sum_newtonCoeff_sliceMoment_cutoffCurrent_smul_le [MeasurableSpace V]
     (hα : ContDiff ℝ 3 α) (hb : ContDiff ℝ 2 b) (hχ : ContDiff ℝ 2 χ) (hχ₀ : χ =ᶠ[𝓝 0] 0)
     (hK : IsCompact K) (hKR : K ⊆ closedBall 0 R) (hR : 0 ≤ R)

@@ -7,25 +7,28 @@ module
 
 public import TauCeti.Analysis.PDE.Vortex.Divisor.Normalized
 public import TauCeti.Analysis.PDE.Vortex.FramedGauge.RealChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized plane vortices in real Sobolev coordinates
 
-For `c ∈ ℂᵐ`, `m ≥ 1`, the normalized plane vortex `y_c` of `A_m^s`
-(`TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`) has real coordinates `y_c - x_m` in the real
-elements of `H^s(ℂ)⁴`. This file shows that these coordinates are smooth in the divisor
-coefficients `c`, collisions of zeros included
-(`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_normalizedVortex`), and that for `s > 1`
-their derivative in a direction `v ∈ ℂᵐ` has as continuous representatives the velocity
-`w ↦ ∂_v y_c (w)`
-(`TauCeti.Vortex.SobolevFieldSpace.continuousRepField_fderiv_realSubRef_normalizedVortex`).
+For $`c \in \mathbb{C}^m`, $`m \ge 1`, the normalized plane vortex $`y_c` of $`A_m^s`
+({name}`TauCeti.Vortex.SobolevFieldSpace.normalizedVortex`) has real coordinates $`y_c - x_m` in the
+real elements of $`H^s(\mathbb{C})^4`. This file shows that these coordinates are smooth in the
+divisor coefficients $`c`, collisions of zeros included
+({forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_normalizedVortex`), and that for
+$`s > 1` their derivative in a direction $`v \in \mathbb{C}^m` has as continuous representatives the
+velocity $`w \mapsto \partial_v y_c(w)`
+({forward}`TauCeti.Vortex.SobolevFieldSpace.continuousRepField_fderiv_realSubRef_normalizedVortex`).
 
 ## Main results
 
-* `TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_normalizedVortex`: the real coordinates of
-  `y_c` are smooth in `c`.
-* `TauCeti.Vortex.SobolevFieldSpace.continuousRepField_fderiv_realSubRef_normalizedVortex`: their
-  derivative is the velocity `∂_v y_c` read in real coordinates.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.contDiff_realSubRef_normalizedVortex`: the real
+  coordinates of $`y_c` are smooth in $`c`.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.continuousRepField_fderiv_realSubRef_normalizedVortex`:
+  their derivative is the velocity $`\partial_v y_c` read in real coordinates.
 -/
 
 public section
@@ -40,17 +43,18 @@ namespace TauCeti.Vortex.SobolevFieldSpace
 
 variable {m : ℕ}
 
-/-- The real coordinates `y_c - x_m` of the normalized vortex `y_c` in `A_m^s`, `s ≥ 0`, depend
-smoothly on its divisor coefficients `c ∈ ℂᵐ`, collisions of zeros included. -/
+/-- The real coordinates $`y_c - x_m` of the normalized vortex $`y_c` in $`A_m^s`, $`s \ge 0`,
+depend smoothly on its divisor coefficients $`c \in \mathbb{C}^m`, collisions of zeros included. -/
 theorem contDiff_realSubRef_normalizedVortex (hm : 0 < m) (f : ContDiffBump (0 : ℝ)) {s : ℝ}
     (hs : 0 ≤ s) : ContDiff ℝ ∞ fun c ↦ (normalizedVortex hm f s c).realSubRef hs := by
   simp_rw [realSubRef_eq_realPartCLM_subRef]
   exact contDiff_pi.2 fun j ↦ (BesselPotentialSpace.realPartCLM ℂ _).contDiff.comp
     ((contDiff_apply ℝ _ j).comp (contDiff_subRef_normalizedVortex hm f hs))
 
-/-- **The velocity of the normalized vortices in real coordinates.** For `s > 1`, the field of
-continuous representatives of the derivative, in the direction `v ∈ ℂᵐ`, of the real coordinates
-of the normalized vortex `y_c` of `A_m^s` is the velocity `w ↦ ∂_v y_c (w)`. -/
+/-- *The velocity of the normalized vortices in real coordinates.* For $`s > 1`, the field of
+continuous representatives of the derivative, in the direction $`v \in \mathbb{C}^m`, of the real
+coordinates of the normalized vortex $`y_c` of $`A_m^s` is the velocity
+$`w \mapsto \partial_v y_c(w)`. -/
 theorem continuousRepField_fderiv_realSubRef_normalizedVortex (hm : 0 < m)
     (f : ContDiffBump (0 : ℝ)) {s : ℝ} (hs : 1 < s) {h : 0 ≤ s} (c v : Fin m → ℂ) :
     continuousRepField (fderiv ℝ (fun c' ↦ (normalizedVortex hm f s c').realSubRef h) c v) =

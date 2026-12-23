@@ -8,37 +8,42 @@ module
 public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Quasilinear
 import Mathlib.Analysis.Calculus.ContDiff.WithLp
 import TauCeti.Analysis.Matrix.ContDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetrizers of first-order quasilinear systems
 
-Many first-order systems come in the normal form `∂ₜU + Σᵢ Mⁱ(U) ∂ᵢU = f(U)` with spatial
-coefficients `Mⁱ(U)` that are not symmetric; the compressible Euler equations written with
-material derivatives are the basic example. A *symmetrizer* on an open set `G` of states is a
-smooth family `S(U)` of positive definite matrices such that every product `S(U) Mⁱ(U)` is
-symmetric. Multiplying the normal form on the left by `S(U)` gives the quasilinear symmetric
-hyperbolic system with time coefficient `S`, spatial coefficients `S Mⁱ` and source `S f`.
+Many first-order systems come in the normal form $`\partial_t U + \sum_i M^i(U) \partial_i U = f(U)`
+with spatial coefficients $`M^i(U)` that are not symmetric; the compressible Euler equations written
+with material derivatives are the basic example. A _symmetrizer_ on an open set $`G` of states is a
+smooth family $`S(U)` of positive definite matrices such that every product $`S(U) M^i(U)` is
+symmetric. Multiplying the normal form on the left by $`S(U)` gives the quasilinear symmetric
+hyperbolic system with time coefficient $`S`, spatial coefficients $`S M^i` and source $`S f`.
 
 Since a positive definite matrix is invertible, the multiplication does not change the classical
-solutions: a `C¹` field with values in `G` solves the symmetrized system exactly when it solves
+solutions: a $`C^1` field with values in $`G` solves the symmetrized system exactly when it solves
 the normal form. This is proved for every system whose spatial coefficients and source factor
 through its time coefficient, and specialised to the system built from a symmetrizer. At an
 admissible state the symbol of such a system is the time coefficient times
-`ζ₀ + Σᵢ ζᵢ Mⁱ(U)`.
+$`\zeta_0 + \Sigma_i \zeta_i M^i(U)`.
 
 ## Main declarations
 
-* `TauCeti.QuasilinearSystem.isClassicalSolution_iff_of_factor`: if `Aⁱ = A⁰ Mⁱ` and
-  `F = A⁰ f` on the admissible states, the classical solutions are the `C¹` admissible fields
-  solving `∂ₜU + Σᵢ Mⁱ(U) ∂ᵢU = f(U)`.
-* `TauCeti.QuasilinearSystem.ofSymmetrizer`: the system `(G, S, S M¹, …, S Mⁿ, S f)`.
-* `TauCeti.QuasilinearSystem.ofSymmetrizer_isClassicalSolution_iff`: its classical solutions
-  are the `C¹` fields with values in `G` solving the normal form.
-* `TauCeti.QuasilinearSystem.ofSymmetrizer_symbol`: its symbol is `S (ζ₀ + Σᵢ ζᵢ Mⁱ)`.
+* {forward}`TauCeti.QuasilinearSystem.isClassicalSolution_iff_of_factor`: if $`A^i = A^0 M^i` and
+  $`F = A^0 f` on the admissible states, the classical solutions are the $`C^1` admissible fields
+  solving $`\partial_t U + \sum_i M^i(U) \partial_i U = f(U)`.
+* {forward}`TauCeti.QuasilinearSystem.ofSymmetrizer`: the system
+  $`(G, S, S M^1, \ldots, S M^n, S f)`.
+* {forward}`TauCeti.QuasilinearSystem.ofSymmetrizer_isClassicalSolution_iff`: its classical
+  solutions are the $`C^1` fields with values in $`G` solving the normal form.
+* {forward}`TauCeti.QuasilinearSystem.ofSymmetrizer_symbol`: its symbol is
+  $`S (\zeta_0 + \sum_i \zeta_i M^i)`.
 
 ## References
 
-* K. O. Friedrichs, *Symmetric hyperbolic linear differential equations*, Comm. Pure Appl. Math.
+* K. O. Friedrichs, _Symmetric hyperbolic linear differential equations_, Comm. Pure Appl. Math.
   7 (1954), 345–392.
 * A. Majda, *Compressible Fluid Flow and Systems of Conservation Laws in Several Space
   Variables*, Springer (1984), Chapter 2, §2.1.
@@ -61,9 +66,9 @@ variable (Q : QuasilinearSystem n N)
   {M : Fin n → EuclideanSpace ℝ (Fin N) → Matrix (Fin N) (Fin N) ℝ}
   {f : EuclideanSpace ℝ (Fin N) → EuclideanSpace ℝ (Fin N)}
 
-/-- At an admissible state of a system whose spatial coefficients and source factor through its
-time coefficient as `Aⁱ = A⁰ Mⁱ` and `F = A⁰ f`, the system and its normal form impose the same
-condition on a time derivative `a` and spatial derivatives `bᵢ`. -/
+/-- At an admissible state of a system whose spatial coefficients and source factor through its time
+coefficient as $`A^i = A^0 M^i` and $`F = A^0 f`, the system and its normal form impose the same
+condition on a time derivative {lean}`a` and spatial derivatives $`b_i`. -/
 theorem timeCoefficient_mulVec_add_sum_eq_source_iff
     (hM : ∀ i, ∀ u ∈ Q.domain, Q.spaceCoefficient i u = Q.timeCoefficient u * M i u)
     (hf : ∀ u ∈ Q.domain, (Q.source u).ofLp = Q.timeCoefficient u *ᵥ (f u).ofLp)
@@ -76,9 +81,9 @@ theorem timeCoefficient_mulVec_add_sum_eq_source_iff
   simp only [hM _ u hu, mulVec_mulVec]
 
 /-- If the spatial coefficients and source of a system factor through its time coefficient as
-`Aⁱ = A⁰ Mⁱ` and `F = A⁰ f` on the admissible states, then its classical solutions on `D` are
-exactly the `C¹` fields with admissible values solving the normal form
-`∂ₜU + Σᵢ Mⁱ(U) ∂ᵢU = f(U)`, derivatives taken within `D`. -/
+$`A^i = A^0 M^i` and $`F = A^0 f` on the admissible states, then its classical solutions on
+{lean}`D` are exactly the $`C^1` fields with admissible values solving the normal form
+$`\partial_t U + \sum_i M^i(U) \partial_i U = f(U)`, derivatives taken within {lean}`D`. -/
 theorem isClassicalSolution_iff_of_factor
     (hM : ∀ i, ∀ u ∈ Q.domain, Q.spaceCoefficient i u = Q.timeCoefficient u * M i u)
     (hf : ∀ u ∈ Q.domain, (Q.source u).ofLp = Q.timeCoefficient u *ᵥ (f u).ofLp)
@@ -97,9 +102,9 @@ theorem isClassicalSolution_iff_of_factor
     exact ⟨hD, hU, hmaps, fun z hz ↦
       (Q.timeCoefficient_mulVec_add_sum_eq_source_iff hM hf (hmaps hz) _ _).mpr (heq z hz)⟩
 
-/-- If the spatial coefficients factor through the time coefficient as `Aⁱ = A⁰ Mⁱ` on the
-admissible states, then the symbol is `A⁰ (ζ₀ + Σᵢ ζᵢ Mⁱ)`; off the admissible states both sides
-vanish. -/
+/-- If the spatial coefficients factor through the time coefficient as $`A^i = A^0 M^i` on the
+admissible states, then the symbol is $`A^0 (\zeta_0 + \sum_i \zeta_i M^i)`; off the admissible
+states both sides vanish. -/
 theorem symbol_eq_timeCoefficient_mul
     (hM : ∀ i, ∀ u ∈ Q.domain, Q.spaceCoefficient i u = Q.timeCoefficient u * M i u)
     (u : EuclideanSpace ℝ (Fin N)) (ζ : (ℝ × EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ) :
@@ -121,10 +126,11 @@ variable (G : Set (EuclideanSpace ℝ (Fin N))) (hG : IsOpen G)
   (hSpos : ∀ u ∈ G, (S u).PosDef) (hSM : ∀ i, ∀ u ∈ G, (S u * M i u).IsHermitian)
 
 /-- The quasilinear symmetric hyperbolic system obtained from the normal-form system
-`∂ₜU + Σᵢ Mⁱ(U) ∂ᵢU = f(U)` on the open set `G` of states by multiplying it on the left by a
-symmetrizer `S`: a smooth family of positive definite matrices on `G` making each `S Mⁱ`
-symmetric. Its time coefficient is `S`, its spatial coefficients are the `S Mⁱ` and its source is
-`S f` on `G`; all of them vanish off `G`. -/
+$`\partial_t U + \sum_i M^i(U) \partial_i U = f(U)` on the open set {lean}`G` of states by
+multiplying it on the left by a symmetrizer {lean}`S`: a smooth family of positive definite matrices
+on {lean}`G` making each $`S M^i` symmetric. Its time coefficient is {lean}`S`, its spatial
+coefficients are the $`S M^i` and its source is $`S f` on {lean}`G`; all of them vanish off
+{lean}`G`. -/
 noncomputable def ofSymmetrizer : QuasilinearSystem n N where
   domain := G
   isOpen_domain := hG
@@ -147,23 +153,24 @@ noncomputable def ofSymmetrizer : QuasilinearSystem n N where
   spaceCoefficient_of_notMem _ _ hu := indicator_of_notMem hu _
   source_of_notMem _ hu := indicator_of_notMem hu _
 
-/-- The admissible states of the symmetrized system are those of `G`. -/
+/-- The admissible states of the symmetrized system are those of {lean}`G`. -/
 @[simp]
 theorem ofSymmetrizer_domain : (ofSymmetrizer G hG S M f hS hM hf hSpos hSM).domain = G := (rfl)
 
-/-- The time coefficient of the symmetrized system is the symmetrizer on `G` and zero off it. -/
+/-- The time coefficient of the symmetrized system is the symmetrizer on {lean}`G` and zero off it.
+-/
 @[simp]
 theorem ofSymmetrizer_timeCoefficient :
     (ofSymmetrizer G hG S M f hS hM hf hSpos hSM).timeCoefficient = G.indicator S := (rfl)
 
-/-- The spatial coefficients of the symmetrized system are the products `S Mⁱ` on `G` and zero
-off it. -/
+/-- The spatial coefficients of the symmetrized system are the products $`S M^i` on {lean}`G` and
+zero off it. -/
 @[simp]
 theorem ofSymmetrizer_spaceCoefficient (i : Fin n) :
     (ofSymmetrizer G hG S M f hS hM hf hSpos hSM).spaceCoefficient i =
       G.indicator fun u ↦ S u * M i u := (rfl)
 
-/-- The source of the symmetrized system is `S f` on `G` and zero off it. -/
+/-- The source of the symmetrized system is $`S f` on {lean}`G` and zero off it. -/
 @[simp]
 theorem ofSymmetrizer_source :
     (ofSymmetrizer G hG S M f hS hM hf hSpos hSM).source =
@@ -187,8 +194,8 @@ private theorem source_ofSymmetrizer_eq_mulVec (u : EuclideanSpace ℝ (Fin N))
   simp [hu]
 
 /-- Symmetrization does not change the classical solutions: those of the system built from a
-symmetrizer on `G` are exactly the `C¹` fields with values in `G` solving the normal form
-`∂ₜU + Σᵢ Mⁱ(U) ∂ᵢU = f(U)`, derivatives taken within `D`. -/
+symmetrizer on {lean}`G` are exactly the $`C^1` fields with values in {lean}`G` solving the normal
+form $`\partial_t U + \sum_i M^i(U) \partial_i U = f(U)`, derivatives taken within {lean}`D`. -/
 theorem ofSymmetrizer_isClassicalSolution_iff {D : Set (ℝ × EuclideanSpace ℝ (Fin n))}
     {U : ℝ × EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin N)} :
     (ofSymmetrizer G hG S M f hS hM hf hSpos hSM).IsClassicalSolution D U ↔
@@ -200,8 +207,8 @@ theorem ofSymmetrizer_isClassicalSolution_iff {D : Set (ℝ × EuclideanSpace �
     (spaceCoefficient_ofSymmetrizer_eq_mul G hG S M f hS hM hf hSpos hSM)
     (source_ofSymmetrizer_eq_mulVec G hG S M f hS hM hf hSpos hSM)
 
-/-- At a state of `G`, the symbol of the system built from a symmetrizer is
-`S (ζ₀ + Σᵢ ζᵢ Mⁱ)`. -/
+/-- At a state of {lean}`G`, the symbol of the system built from a symmetrizer is
+$`S (\zeta_0 + \sum_i \zeta_i M^i)`. -/
 theorem ofSymmetrizer_symbol {u : EuclideanSpace ℝ (Fin N)} (hu : u ∈ G)
     (ζ : (ℝ × EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ) :
     (ofSymmetrizer G hG S M f hS hM hf hSpos hSM).symbol u ζ =

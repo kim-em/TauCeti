@@ -13,94 +13,102 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.SpecialFunctions.Exp.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The background amplitude of the prescribed-zero vortex problem
 
-Let `P` be a monic polynomial of degree `m`. A field of the form `amplitudeField u P.eval`, with
-section `α = exp(u) P` and zero divisor `P`, is a vortex with the degree-`m` end framing exactly
-when `u` solves the regularized scalar equation
+Let $`P` be a monic polynomial of degree $`m`. A field of the form
+$`\operatorname{amplitudeField}(u, P)`, with section $`\alpha = \exp(u) P` and zero divisor $`P`, is
+a vortex with the degree-$`m` end framing exactly when $`u` solves the regularized scalar equation
 
-`Δu = (exp(2u) |P|² - 1) / 8`,    `u + m log |z| → 0` at infinity
+$`\Delta u = (\exp(2u) |P|^2 - 1) / 8`,    $`u + m \log |z| \to 0` at infinity
 
-(`TauCeti.Vortex.equation_amplitudeField_eq_zero_iff`,
-`TauCeti.Vortex.tendsto_sectionValue_amplitudeField_mul_inv_phase_iff_log`, for `C²` amplitudes
-`u`). Conversely, every smooth vortex with this end framing and zero divisor `P` is a framed gauge
-transform of such an amplitude field
-(`TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`, in
-`TauCeti.Analysis.PDE.Vortex.AmplitudeForm`). For `m ≥ 1` the solution `u` grows like
-`-m log |z|`, so it is not square integrable on `ℂ` and in particular does not lie in the
-unweighted space `H¹(ℂ)`. Following Taubes, this file subtracts an explicit smooth background with
-the same growth. Here the background is
+({name}`TauCeti.Vortex.equation_amplitudeField_eq_zero_iff`,
+{name}`TauCeti.Vortex.tendsto_sectionValue_amplitudeField_mul_inv_phase_iff_log`, for $`C^2`
+amplitudes $`u`). Conversely, every smooth vortex with this end framing and zero divisor $`P` is a
+framed gauge transform of such an amplitude field
+({name (scope := "TauCeti.Analysis.PDE.Vortex.AmplitudeForm")}`TauCeti.Vortex.exists_framedGaugeGroup_smul_amplitudeField_eq`,
+in {module -checked}`TauCeti.Analysis.PDE.Vortex.AmplitudeForm`). For $`m \ge 1` the solution $`u`
+grows like $`-m \log |z|`, so it is not square integrable on $`\mathbb{C}` and in particular does
+not lie in the unweighted space $`H^1(\mathbb{C})`. Following Taubes, this file subtracts an
+explicit smooth background with the same growth. Here the background is
 
-`u₀ = -log (1 + |P|²) / 2`    (`TauCeti.Vortex.backgroundAmplitude`),
+$`u_0 = -\log(1 + |P|^2) / 2`    ({forward}`TauCeti.Vortex.backgroundAmplitude`),
 
-which needs no choice of roots and no cutoff. For `m ≥ 1`, `u₀ + m log |z| → 0`. For a
-correction `w`:
+which needs no choice of roots and no cutoff. For $`m \ge 1`, $`u_0 + m \log |z| \to 0`. For a
+correction $`w`:
 
-* if `w` is `C²` at `z`, then `u = u₀ + w` solves the scalar equation at `z` exactly when
+* if $`w` is $`C^2` at $`z`, then $`u = u_0 + w` solves the scalar equation at $`z` exactly when
 
-  `Δw = (exp(2w) h - 1) / 8 + g`,    `h = |P|² / (1 + |P|²)`,    `g = 2 |P'|² / (1 + |P|²)²`;
+  $`\Delta w = (\exp(2w) h - 1) / 8 + g`, $`h = |P|^2 / (1 + |P|^2)`,
+  $`g = 2 |P'|^2 / (1 + |P|^2)^2`;
 
-  here `g = -Δu₀` and `h = exp(2u₀) |P|²` (`TauCeti.Vortex.backgroundWeight`) is the squared
-  modulus of the background section;
-* if `m ≥ 1`, then for every `w` the reconstructed section has the degree-`m` end framing
-  exactly when `w → 0` at infinity.
+  here $`g = -\Delta u_0` and $`h = \exp(2u_0) |P|^2` ({forward}`TauCeti.Vortex.backgroundWeight`)
+  is the squared modulus of the background section;
+* if $`m \ge 1`, then for every $`w` the reconstructed section has the degree-$`m` end framing
+  exactly when $`w \to 0` at infinity.
 
-So, for `m ≥ 1` and `C²` corrections `w`, the field `amplitudeField (u₀ + w) P.eval` is a vortex
-with the degree-`m` end framing exactly when `w` solves the reduced equation and tends to zero at
-infinity. The reduced equation has smooth coefficients with `0 ≤ h < 1`. The defect
-`1 - h = (1 + |P|²)⁻¹` is square integrable (`Polynomial.memLp_inv_one_add_norm_eval_sq`) and the
-source `g` is integrable; these are the integrability properties of the coefficients that a
-variational treatment of the reduced equation on `H¹(ℂ)` uses. Existence of a solution of the
-reduced equation is not proved here.
+So, for $`m \ge 1` and $`C^2` corrections $`w`, the field
+$`\operatorname{amplitudeField}(u_0 + w, P)` is a vortex with the degree-$`m` end framing exactly
+when $`w` solves the reduced equation and tends to zero at infinity. The reduced equation has smooth
+coefficients with $`0 \le h < 1`. The defect $`1 - h = (1 + |P|^2)^{-1}` is square integrable
+({name}`Polynomial.memLp_inv_one_add_norm_eval_sq`) and the source $`g` is integrable; these are the
+integrability properties of the coefficients that a variational treatment of the reduced equation on
+$`H^1(\mathbb{C})` uses. Existence of a solution of the reduced equation is not proved here.
 
-**Dependence on the polynomial.** The background section is the image
-`exp(u₀) P = (√(1 + ‖P‖²))⁻¹ • P` of `P` under the radial map
-`OpenPartialHomeomorph.univUnitBall` onto the open unit disc, and the background connection is
-`Du₀ = -⟪P, DP⟫ / (1 + ‖P‖²)`. Let the coefficients of polynomials `P i` converge to those of `Q`,
-with eventually `deg P i ≤ deg Q`. Then `P i - Q` and its derivative are bounded by
-`δ i (1 + ‖Q‖)` with `δ i → 0`, while `‖Q'‖ ≤ C (1 + ‖Q‖)`. The radial map turns errors of this
-size into uniformly small ones (`OpenPartialHomeomorph.norm_univUnitBall_sub_le_of_norm_sub_le`),
-so the background sections and the derivatives `Du₀` converge uniformly on the whole plane, not
-only on compact sets; zeros of `P i` may collide in the limit. The fields reconstructed from
-amplitudes `u₀ + w i` then converge uniformly whenever differentiable corrections `w i` converge
-uniformly together with their first derivatives and the limit `w₀` is bounded above. This is the
-background half of the continuity of the vortex field `amplitudeField (u₀ + w_P) P` in `P`, the
-correction `w_P` entering through these hypotheses.
+*Dependence on the polynomial.* The background section is the image
+$`\exp(u_0) P = (\sqrt{1 + \|P\|^2})^{-1} \cdot P` of $`P` under the radial map
+{name}`OpenPartialHomeomorph.univUnitBall` onto the open unit disc, and the background connection is
+$`Du_0 = -\langle P, DP \rangle / (1 + \|P\|^2)`. Let the coefficients of polynomials $`P(i)`
+converge to those of $`Q`, with eventually $`\deg P i \le \deg Q`. Then $`P(i) - Q` and its
+derivative are bounded by $`\delta i (1 + \|Q\|)` with $`\delta i \to 0`, while
+$`\|Q'\| \le C (1 + \|Q\|)`. The radial map turns errors of this size into uniformly small ones
+({name}`OpenPartialHomeomorph.norm_univUnitBall_sub_le_of_norm_sub_le`), so the background sections
+and the derivatives $`Du_0` converge uniformly on the whole plane, not only on compact sets; zeros
+of $`P(i)` may collide in the limit. The fields reconstructed from amplitudes $`u_0 + w i` then
+converge uniformly whenever differentiable corrections $`w(i)` converge uniformly together with
+their first derivatives and the limit $`w_0` is bounded above. This is the background half of the
+continuity of the vortex field $`\operatorname{amplitudeField}(u_0 + w_P, P)` in $`P`, the
+correction $`w_P` entering through these hypotheses.
 
 ## Main results
 
-* `TauCeti.Vortex.laplacian_backgroundAmplitude`: `Δu₀ = -2 |f'|² / (1 + |f|²)²` for holomorphic
-  `f`.
-* `TauCeti.Vortex.equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff`: the field
-  reconstructed from `u₀ + w` solves the vortex equation at `z` exactly when `w` solves the
-  reduced equation at `z`.
-* `TauCeti.Vortex.tendsto_backgroundAmplitude_add_natDegree_mul_log`: `u₀ + m log |z| → 0`.
-* `TauCeti.Vortex.tendsto_sectionValue_amplitudeField_backgroundAmplitude_add_iff`: the end
-  framing of the reconstructed section is equivalent to `w → 0`.
-* `TauCeti.Vortex.integrable_laplacian_backgroundAmplitude`: the source term of the reduced
+* {forward}`TauCeti.Vortex.laplacian_backgroundAmplitude`: $`\Delta u_0 = -2 |f'|^2 / (1 + |f|^2)^2`
+  for holomorphic $`f`.
+* {forward}`TauCeti.Vortex.equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff`: the field
+  reconstructed from $`u_0 + w` solves the vortex equation at $`z` exactly when $`w` solves the
+  reduced equation at $`z`.
+* {forward}`TauCeti.Vortex.tendsto_backgroundAmplitude_add_natDegree_mul_log`:
+  $`u_0 + m \log |z| \to 0`.
+* {forward}`TauCeti.Vortex.tendsto_sectionValue_amplitudeField_backgroundAmplitude_add_iff`: the end
+  framing of the reconstructed section is equivalent to $`w \to 0`.
+* {forward}`TauCeti.Vortex.integrable_laplacian_backgroundAmplitude`: the source term of the reduced
   equation is integrable.
-* `TauCeti.Vortex.exp_backgroundAmplitude_smul`, `TauCeti.Vortex.hasFDerivAt_backgroundAmplitude`:
-  the background section is `univUnitBall ∘ f`, and `Du₀ = -⟪f, Df⟫ / (1 + ‖f‖²)`.
-* `TauCeti.Vortex.exists_abs_fderiv_backgroundAmplitude_apply_le`: for a polynomial `P`, the
-  derivative `Du₀` is bounded on the plane.
-* `TauCeti.Vortex.tendstoUniformly_exp_backgroundAmplitude_smul`,
-  `TauCeti.Vortex.tendstoUniformly_fderiv_backgroundAmplitude`: along polynomials whose
+* {forward}`TauCeti.Vortex.exp_backgroundAmplitude_smul`,
+  {forward}`TauCeti.Vortex.hasFDerivAt_backgroundAmplitude`: the background section is
+  {name (full := OpenPartialHomeomorph.univUnitBall)}`univUnitBall` $`\circ f`, and
+  $`Du_0 = -\langle f, Df \rangle / (1 + \|f\|^2)`.
+* {forward}`TauCeti.Vortex.exists_abs_fderiv_backgroundAmplitude_apply_le`: for a polynomial $`P`,
+  the derivative $`Du_0` is bounded on the plane.
+* {forward}`TauCeti.Vortex.tendstoUniformly_exp_backgroundAmplitude_smul`,
+  {forward}`TauCeti.Vortex.tendstoUniformly_fderiv_backgroundAmplitude`: along polynomials whose
   coefficients converge, the background sections and the derivatives of the background amplitudes
   converge uniformly on the plane.
-* `TauCeti.Vortex.continuous_ofFun_exp_backgroundAmplitude_smul`,
-  `TauCeti.Vortex.continuous_ofFun_fderiv_backgroundAmplitude`: the same as continuity in the
-  uniform topology for families of a fixed degree.
-* `TauCeti.Vortex.tendstoUniformly_amplitudeField_backgroundAmplitude_add`: the reconstructed
-  fields converge uniformly when the corrections and their derivatives do and the limit correction
-  is bounded above.
+* {forward}`TauCeti.Vortex.continuous_ofFun_exp_backgroundAmplitude_smul`,
+  {forward}`TauCeti.Vortex.continuous_ofFun_fderiv_backgroundAmplitude`: the same as continuity in
+  the uniform topology for families of a fixed degree.
+* {forward}`TauCeti.Vortex.tendstoUniformly_amplitudeField_backgroundAmplitude_add`: the
+  reconstructed fields converge uniformly when the corrections and their derivatives do and the
+  limit correction is bounded above.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -114,9 +122,9 @@ open Complex Filter Topology InnerProductSpace RealInnerProductSpace Laplacian M
 
 variable {f : ℂ → ℂ} {z : ℂ}
 
-/-- The background amplitude `u₀ = -log (1 + ‖f‖²) / 2`. For a polynomial `f` it is smooth on the
-whole plane, and for a monic polynomial `f` of degree `m ≥ 1` it has the growth `-m log ‖z‖` of a
-degree-`m` vortex amplitude at infinity. -/
+/-- The background amplitude $`u_0 = -\log(1 + \|f\|^2) / 2`. For a polynomial {lean}`f` it is
+smooth on the whole plane, and for a monic polynomial {lean}`f` of degree $`m \ge 1` it has the
+growth $`-m \log \|z\|` of a degree-$`m` vortex amplitude at infinity. -/
 def backgroundAmplitude (f : ℂ → ℂ) (z : ℂ) : ℝ :=
   -Real.log (1 + ‖f z‖ ^ 2) / 2
 
@@ -124,24 +132,24 @@ def backgroundAmplitude (f : ℂ → ℂ) (z : ℂ) : ℝ :=
 theorem backgroundAmplitude_apply (f : ℂ → ℂ) (z : ℂ) :
     backgroundAmplitude f z = -Real.log (1 + ‖f z‖ ^ 2) / 2 := (rfl)
 
-/-- `exp (2 u₀) = (1 + ‖f‖²)⁻¹`. -/
+/-- $`\exp(2 u_0) = (1 + \|f\|^2)^{-1}`. -/
 @[simp]
 theorem exp_two_mul_backgroundAmplitude (f : ℂ → ℂ) (z : ℂ) :
     Real.exp (2 * backgroundAmplitude f z) = (1 + ‖f z‖ ^ 2)⁻¹ := by
   rw [backgroundAmplitude_apply, mul_div_cancel₀ _ two_ne_zero, Real.exp_neg,
     Real.exp_log (by positivity)]
 
-/-- The coefficient `h = ‖f‖² / (1 + ‖f‖²)` of the reduced vortex equation, equal to
-`exp (2u₀) ‖f‖²` for the background amplitude `u₀`. -/
+/-- The coefficient $`h = \|f\|^2 / (1 + \|f\|^2)` of the reduced vortex equation, equal to
+$`\exp(2u_0) \|f\|^2` for the background amplitude $`u_0`. -/
 def backgroundWeight (f : ℂ → ℂ) (z : ℂ) : ℝ :=
   ‖f z‖ ^ 2 / (1 + ‖f z‖ ^ 2)
 
-/-- The defining formula of `TauCeti.Vortex.backgroundWeight`. -/
+/-- The defining formula of {name}`TauCeti.Vortex.backgroundWeight`. -/
 theorem backgroundWeight_def (f : ℂ → ℂ) (z : ℂ) :
     backgroundWeight f z = ‖f z‖ ^ 2 / (1 + ‖f z‖ ^ 2) := (rfl)
 
-/-- `h = exp (2u₀) ‖f‖²`: the coefficient `TauCeti.Vortex.backgroundWeight` is the squared modulus
-of the background section. -/
+/-- $`h = \exp(2u_0) \|f\|^2`: the coefficient {name}`TauCeti.Vortex.backgroundWeight` is the
+squared modulus of the background section. -/
 theorem exp_two_mul_backgroundAmplitude_mul_sq_norm (f : ℂ → ℂ) (z : ℂ) :
     Real.exp (2 * backgroundAmplitude f z) * ‖f z‖ ^ 2 = backgroundWeight f z := by
   rw [exp_two_mul_backgroundAmplitude, backgroundWeight_def, inv_mul_eq_div]
@@ -150,13 +158,14 @@ theorem backgroundWeight_nonneg (f : ℂ → ℂ) (z : ℂ) : 0 ≤ backgroundWe
   rw [backgroundWeight_def]
   positivity
 
-/-- The coefficient `h = ‖f‖² / (1 + ‖f‖²)` is less than one: its defect `1 - h` is
-`(1 + ‖f‖²)⁻¹`. -/
+/-- The coefficient $`h = \|f\|^2 / (1 + \|f\|^2)` is less than one: its defect $`1 - h` is
+$`(1 + \|f\|^2)^{-1}`. -/
 theorem backgroundWeight_lt_one (f : ℂ → ℂ) (z : ℂ) : backgroundWeight f z < 1 := by
   rw [backgroundWeight_def, div_lt_one (by positivity)]
   exact lt_one_add _
 
-/-- The coefficient `h = ‖f‖² / (1 + ‖f‖²)` is `1` minus its defect `(1 + ‖f‖²)⁻¹`. -/
+/-- The coefficient $`h = \|f\|^2 / (1 + \|f\|^2)` is $`1` minus its defect $`(1 + \|f\|^2)^{-1}`.
+-/
 theorem backgroundWeight_eq_one_sub_inv (f : ℂ → ℂ) (z : ℂ) :
     backgroundWeight f z = 1 - (1 + ‖f z‖ ^ 2)⁻¹ := by
   rw [backgroundWeight_def]
@@ -169,7 +178,7 @@ theorem continuous_backgroundWeight (hf : Continuous f) : Continuous (background
   rw [hh]
   exact (hf.norm.pow 2).div (continuous_const.add (hf.norm.pow 2)) fun z ↦ by positivity
 
-/-- The coefficient `h = ‖f‖² / (1 + ‖f‖²)` is as smooth as `f`. -/
+/-- The coefficient $`h = \|f\|^2 / (1 + \|f\|^2)` is as smooth as {lean}`f`. -/
 theorem contDiff_backgroundWeight {n : WithTop ℕ∞} (hf : ContDiff ℝ n f) :
     ContDiff ℝ n (backgroundWeight f) := by
   have hh : backgroundWeight f = fun z ↦ ‖f z‖ ^ 2 / (1 + ‖f z‖ ^ 2) :=
@@ -186,20 +195,20 @@ theorem contDiff_parametric_backgroundAmplitude {P : Type*} [NormedAddCommGroup 
   have h : ContDiff ℝ n fun p : P × ℂ ↦ 1 + ‖f p.1 p.2‖ ^ 2 := contDiff_const.add (hf.norm_sq ℝ)
   exact (h.log fun p ↦ by positivity).neg.div_const 2
 
-/-- The background amplitude is as smooth as `f`, including at the zeros of `f`. -/
+/-- The background amplitude is as smooth as {lean}`f`, including at the zeros of {lean}`f`. -/
 theorem contDiff_backgroundAmplitude {n : WithTop ℕ∞} (hf : ContDiff ℝ n f) :
     ContDiff ℝ n (backgroundAmplitude f) :=
   (contDiff_parametric_backgroundAmplitude (P := Unit) (f := fun _ ↦ f)
     (hf.comp contDiff_snd)).comp ((contDiff_const (c := ())).prodMk contDiff_id)
 
-/-- The background amplitude is as smooth at `z` as `f`. -/
+/-- The background amplitude is as smooth at {lean}`z` as {lean}`f`. -/
 theorem contDiffAt_backgroundAmplitude {n : WithTop ℕ∞} (hf : ContDiffAt ℝ n f z) :
     ContDiffAt ℝ n (backgroundAmplitude f) z := by
   have h : ContDiffAt ℝ n (fun z ↦ 1 + ‖f z‖ ^ 2) z := contDiffAt_const.add (hf.norm_sq ℝ)
   exact (h.log (by positivity)).neg.div_const 2
 
 /-- The Laplacian of the background amplitude of a holomorphic function:
-`Δu₀ = -2 ‖f'‖² / (1 + ‖f‖²)²`. -/
+$`\Delta u_0 = -2 \|f'\|^2 / (1 + \|f\|^2)^2`. -/
 theorem laplacian_backgroundAmplitude (hf : AnalyticAt ℂ f z) :
     Δ (backgroundAmplitude f) z = -(2 * ‖deriv f z‖ ^ 2 / (1 + ‖f z‖ ^ 2) ^ 2) := by
   have hlog : ContDiffAt ℝ 2 (fun w ↦ Real.log (1 + ‖f w‖ ^ 2)) z :=
@@ -211,11 +220,11 @@ theorem laplacian_backgroundAmplitude (hf : AnalyticAt ℂ f z) :
   rw [heq, laplacian_smul _ hlog, laplacian_log_one_add_norm_sq_of_analyticAt hf, smul_eq_mul]
   ring
 
-/-- **Reduction of the scalar vortex equation to the background.** For a holomorphic `f`, the
-amplitude `u₀ + w` solves the regularized scalar equation `Δu = (exp (2u) ‖f‖² - 1) / 8` at `z`
-exactly when `w` solves the reduced equation
-`Δw = (exp (2w) h - 1) / 8 + 2 ‖f'‖² / (1 + ‖f‖²)²` at `z`, where `h = ‖f‖² / (1 + ‖f‖²)`
-(`TauCeti.Vortex.backgroundWeight`). -/
+/-- *Reduction of the scalar vortex equation to the background.* For a holomorphic {lean}`f`, the
+amplitude $`u_0 + w` solves the regularized scalar equation $`\Delta u = (\exp(2u) \|f\|^2 - 1) / 8`
+at {lean}`z` exactly when {lean}`w` solves the reduced equation
+$`\Delta w = (\exp(2w) h - 1) / 8 + 2 \|f'\|^2 / (1 + \|f\|^2)^2` at {lean}`z`, where
+$`h = \|f\|^2 / (1 + \|f\|^2)` ({name}`TauCeti.Vortex.backgroundWeight`). -/
 theorem laplacian_backgroundAmplitude_add_eq_iff {w : ℂ → ℝ} (hf : AnalyticAt ℂ f z)
     (hw : ContDiffAt ℝ 2 w z) :
     Δ (fun z ↦ backgroundAmplitude f z + w z) z =
@@ -231,8 +240,8 @@ theorem laplacian_backgroundAmplitude_add_eq_iff {w : ℂ → ℝ} (hf : Analyti
   rw [← Pi.add_def, hbg.laplacian_add hw, laplacian_backgroundAmplitude hf, hexp]
   constructor <;> intro h <;> linarith
 
-/-- The field reconstructed from the amplitude `u₀ + w` and a holomorphic `f` solves the vortex
-equation at `z` exactly when `w` solves the reduced equation at `z`. -/
+/-- The field reconstructed from the amplitude $`u_0 + w` and a holomorphic {lean}`f` solves the
+vortex equation at {lean}`z` exactly when {lean}`w` solves the reduced equation at {lean}`z`. -/
 theorem equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff {w : ℂ → ℝ}
     (hf : AnalyticAt ℂ f z) (hw : ContDiffAt ℝ 2 w z) :
     equation (amplitudeField (fun z ↦ backgroundAmplitude f z + w z) f) z = 0 ↔
@@ -243,8 +252,8 @@ theorem equation_amplitudeField_backgroundAmplitude_add_eq_zero_iff {w : ℂ →
   rw [equation_amplitudeField_eq_zero_iff (hbg.add hw) hf.differentiableAt,
     laplacian_backgroundAmplitude_add_eq_iff hf hw]
 
-/-- For a monic polynomial `P` of degree `m ≥ 1`, the background amplitude has the growth of a
-degree-`m` vortex amplitude: `u₀ + m log ‖z‖ → 0` at infinity. -/
+/-- For a monic polynomial {lean}`P` of degree $`m \ge 1`, the background amplitude has the growth
+of a degree-$`m` vortex amplitude: $`u_0 + m \log \|z\| \to 0` at infinity. -/
 theorem tendsto_backgroundAmplitude_add_natDegree_mul_log {P : Polynomial ℂ} (hP : P.Monic)
     (hm : 0 < P.natDegree) :
     Tendsto (fun z ↦ backgroundAmplitude P.eval z + P.natDegree * Real.log ‖z‖)
@@ -273,9 +282,9 @@ theorem tendsto_backgroundAmplitude_add_natDegree_mul_log {P : Polynomial ℂ} (
   push_cast
   ring
 
-/-- The end framing of the section reconstructed from `u₀ + w` is equivalent to `w → 0` at
+/-- The end framing of the section reconstructed from $`u_0 + w` is equivalent to $`w \to 0` at
 infinity. Thus the boundary condition of the prescribed-zero vortex problem becomes a decay
-condition on the correction `w`. -/
+condition on the correction {lean}`w`. -/
 theorem tendsto_sectionValue_amplitudeField_backgroundAmplitude_add_iff {P : Polynomial ℂ}
     (hP : P.Monic) (hm : 0 < P.natDegree) (w : ℂ → ℝ) :
     Tendsto (fun z ↦ sectionValue
@@ -294,8 +303,8 @@ theorem tendsto_sectionValue_amplitudeField_backgroundAmplitude_add_iff {P : Pol
 
 /-! ### Integrability of the coefficients of the reduced equation -/
 
-/-- For every complex polynomial `P`, the Laplacian of the background amplitude, the source term
-`-g` of the reduced equation, is integrable on the plane. -/
+/-- For every complex polynomial {lean}`P`, the Laplacian of the background amplitude, the source
+term $`-g` of the reduced equation, is integrable on the plane. -/
 theorem integrable_laplacian_backgroundAmplitude (P : Polynomial ℂ) :
     Integrable (Δ (backgroundAmplitude P.eval)) := by
   have hΔ : Δ (backgroundAmplitude P.eval) = fun z ↦
@@ -308,21 +317,22 @@ theorem integrable_laplacian_backgroundAmplitude (P : Polynomial ℂ) :
 
 /-! ### The background section and the derivative of the background amplitude -/
 
-/-- `exp u₀ = (√(1 + ‖f‖²))⁻¹`. -/
+/-- $`\exp(u_0) = (\sqrt{1 + \|f\|^2})^{-1}`. -/
 @[simp]
 theorem exp_backgroundAmplitude (f : ℂ → ℂ) (z : ℂ) :
     Real.exp (backgroundAmplitude f z) = (√(1 + ‖f z‖ ^ 2))⁻¹ := by
   rw [← Real.sqrt_inv, eq_comm, Real.sqrt_eq_iff_mul_self_eq_of_pos (Real.exp_pos _),
     ← Real.exp_add, ← two_mul, exp_two_mul_backgroundAmplitude]
 
-/-- The background section `exp(u₀) f` is the image of `f` under the radial map
-`OpenPartialHomeomorph.univUnitBall : w ↦ (√(1 + ‖w‖²))⁻¹ • w` onto the open unit disc. -/
+/-- The background section $`\exp(u_0) f` is the image of {lean}`f` under the radial map
+{name}`OpenPartialHomeomorph.univUnitBall`, $`w \mapsto (\sqrt{1 + \|w\|^2})^{-1} w`, onto the open
+unit disc. -/
 theorem exp_backgroundAmplitude_smul (f : ℂ → ℂ) (z : ℂ) :
     Real.exp (backgroundAmplitude f z) • f z = OpenPartialHomeomorph.univUnitBall (f z) := by
   rw [exp_backgroundAmplitude, OpenPartialHomeomorph.univUnitBall_apply]
 
-/-- The derivative of the background amplitude `u₀ = -log (1 + ‖f‖²) / 2`:
-`Du₀ = -⟪f, Df⟫ / (1 + ‖f‖²)`. -/
+/-- The derivative of the background amplitude $`u_0 = -\log(1 + \|f\|^2) / 2`:
+$`Du_0 = -\langle f, Df \rangle / (1 + \|f\|^2)`. -/
 theorem hasFDerivAt_backgroundAmplitude {f' : ℂ →L[ℝ] ℂ} (hf : HasFDerivAt f f' z) :
     HasFDerivAt (backgroundAmplitude f) (-(1 + ‖f z‖ ^ 2)⁻¹ • (innerSL ℝ (f z)).comp f') z := by
   have h := ((hf.norm_sq.const_add 1).log (by positivity : 1 + ‖f z‖ ^ 2 ≠ 0)).const_mul
@@ -333,14 +343,14 @@ theorem hasFDerivAt_backgroundAmplitude {f' : ℂ →L[ℝ] ℂ} (hf : HasFDeriv
     ring
   module
 
-/-- The derivative of the background amplitude of a real-differentiable `f`. -/
+/-- The derivative of the background amplitude of a real-differentiable {lean}`f`. -/
 theorem fderiv_backgroundAmplitude (hf : DifferentiableAt ℝ f z) :
     fderiv ℝ (backgroundAmplitude f) z =
       -(1 + ‖f z‖ ^ 2)⁻¹ • (innerSL ℝ (f z)).comp (fderiv ℝ f z) :=
   (hasFDerivAt_backgroundAmplitude hf.hasFDerivAt).fderiv
 
-/-- The derivative of the background amplitude of a complex-differentiable `f`, applied to a
-vector `v`: `Du₀(v) = -⟪f, v f'⟫ / (1 + ‖f‖²)`. -/
+/-- The derivative of the background amplitude of a complex-differentiable {lean}`f`, applied to a
+vector {lean}`v`: $`Du_0(v) = -\langle f, v f' \rangle / (1 + \|f\|^2)`. -/
 theorem fderiv_backgroundAmplitude_apply (hf : DifferentiableAt ℂ f z) (v : ℂ) :
     fderiv ℝ (backgroundAmplitude f) z v = -((1 + ‖f z‖ ^ 2)⁻¹ * ⟪f z, v * deriv f z⟫_ℝ) := by
   rw [(hasFDerivAt_backgroundAmplitude (hf.hasDerivAt.hasFDerivAt.restrictScalars ℝ)).fderiv]
@@ -367,9 +377,9 @@ theorem exists_abs_fderiv_backgroundAmplitude_apply_le (P : Polynomial ℂ) :
 
 variable {ι : Type*} {l : Filter ι} {P : ι → Polynomial ℂ} {Q : Polynomial ℂ}
 
-/-- **Uniform convergence of the background sections.** If the coefficients of the polynomials
-`P i` converge to those of `Q`, and eventually `deg P i ≤ deg Q`, then the background sections
-`exp(u₀) P = P / √(1 + ‖P‖²)` converge uniformly on the whole plane. -/
+/-- *Uniform convergence of the background sections.* If the coefficients of the polynomials $`P(i)`
+converge to those of {lean}`Q`, and eventually $`\deg P i \le \deg Q`, then the background sections
+$`\exp(u_0) P = P / \sqrt{1 + \|P\|^2}` converge uniformly on the whole plane. -/
 theorem tendstoUniformly_exp_backgroundAmplitude_smul
     (hdeg : ∀ᶠ i in l, (P i).natDegree ≤ Q.natDegree)
     (hcoeff : ∀ k, Tendsto (fun i ↦ (P i).coeff k) l (𝓝 (Q.coeff k))) :
@@ -382,10 +392,10 @@ theorem tendstoUniformly_exp_backgroundAmplitude_smul
   rw [dist_comm, dist_eq_norm, exp_backgroundAmplitude_smul, exp_backgroundAmplitude_smul]
   linarith [OpenPartialHomeomorph.norm_univUnitBall_sub_le_of_norm_sub_le (hi z).1]
 
-/-- **Uniform convergence of the derivatives of the background amplitudes.** If the coefficients of
-the polynomials `P i` converge to those of `Q`, and eventually `deg P i ≤ deg Q`, then the
-derivatives `Du₀ = -⟪P, D P⟫ / (1 + ‖P‖²)` of the background amplitudes converge uniformly on the
-whole plane, in operator norm. -/
+/-- *Uniform convergence of the derivatives of the background amplitudes.* If the coefficients of
+the polynomials $`P(i)` converge to those of {lean}`Q`, and eventually $`\deg P i \le \deg Q`, then
+the derivatives $`Du_0 = -\langle P, D P \rangle / (1 + \|P\|^2)` of the background amplitudes
+converge uniformly on the whole plane, in operator norm. -/
 theorem tendstoUniformly_fderiv_backgroundAmplitude
     (hdeg : ∀ᶠ i in l, (P i).natDegree ≤ Q.natDegree)
     (hcoeff : ∀ k, Tendsto (fun i ↦ (P i).coeff k) l (𝓝 (Q.coeff k))) :
@@ -419,10 +429,10 @@ theorem tendstoUniformly_fderiv_backgroundAmplitude
   · rw [norm_mul, hv, one_mul]
     exact hQ' z
 
-/-- **Continuity of the background sections in the uniform topology.** For a family of
-polynomials of a fixed degree whose coefficients depend continuously on a parameter, the background
-sections `exp(u₀) P` depend continuously on the parameter in the topology of uniform convergence on
-the plane. -/
+/-- *Continuity of the background sections in the uniform topology.* For a family of polynomials of
+a fixed degree whose coefficients depend continuously on a parameter, the background sections
+$`\exp(u_0) P` depend continuously on the parameter in the topology of uniform convergence on the
+plane. -/
 theorem continuous_ofFun_exp_backgroundAmplitude_smul {X : Type*} [TopologicalSpace X]
     {P : X → Polynomial ℂ} {m : ℕ} (hdeg : ∀ x, (P x).natDegree = m)
     (hcoeff : ∀ k, Continuous fun x ↦ (P x).coeff k) :
@@ -433,8 +443,8 @@ theorem continuous_ofFun_exp_backgroundAmplitude_smul {X : Type*} [TopologicalSp
       (Eventually.of_forall fun y ↦ ((hdeg y).trans (hdeg x).symm).le)
       fun k ↦ (hcoeff k).continuousAt
 
-/-- **Continuity of the derivatives of the background amplitudes in the uniform topology.** Under
-the hypotheses of `TauCeti.Vortex.continuous_ofFun_exp_backgroundAmplitude_smul`, the derivatives
+/-- *Continuity of the derivatives of the background amplitudes in the uniform topology.* Under the
+hypotheses of {name}`TauCeti.Vortex.continuous_ofFun_exp_backgroundAmplitude_smul`, the derivatives
 of the background amplitudes depend continuously on the parameter in the topology of uniform
 convergence on the plane. -/
 theorem continuous_ofFun_fderiv_backgroundAmplitude {X : Type*} [TopologicalSpace X]
@@ -446,7 +456,7 @@ theorem continuous_ofFun_fderiv_backgroundAmplitude {X : Type*} [TopologicalSpac
       (Eventually.of_forall fun y ↦ ((hdeg y).trans (hdeg x).symm).le)
       fun k ↦ (hcoeff k).continuousAt
 
-/-- The derivatives `D (u₀ + w i)` of the amplitudes converge uniformly when the corrections are
+/-- The derivatives $`D(u_0 + w(i))` of the amplitudes converge uniformly when the corrections are
 differentiable and their derivatives converge uniformly. -/
 private theorem tendstoUniformly_fderiv_backgroundAmplitude_add {w : ι → ℂ → ℝ} {w₀ : ℂ → ℝ}
     (hdeg : ∀ᶠ i in l, (P i).natDegree ≤ Q.natDegree)
@@ -468,9 +478,9 @@ private theorem tendstoUniformly_fderiv_backgroundAmplitude_add {w : ι → ℂ 
   simp_rw [e₁, e₂]
   exact (tendstoUniformly_fderiv_backgroundAmplitude hdeg hcoeff).add hconv'
 
-/-- The sections `exp (w i) • exp(u₀) P i` converge uniformly when `w i → w₀` uniformly and `w₀` is
-bounded above: a uniformly convergent bounded real factor times a uniformly convergent factor
-bounded by `1`. -/
+/-- The sections $`\exp(w(i)) \cdot \exp(u_0) P(i)` converge uniformly when $`w i \to w_0` uniformly
+and {lean}`w₀` is bounded above: a uniformly convergent bounded real factor times a uniformly
+convergent factor bounded by $`1`. -/
 private theorem tendstoUniformly_exp_smul_exp_backgroundAmplitude_smul {w : ι → ℂ → ℝ}
     {w₀ : ℂ → ℝ} (hdeg : ∀ᶠ i in l, (P i).natDegree ≤ Q.natDegree)
     (hcoeff : ∀ k, Tendsto (fun i ↦ (P i).coeff k) l (𝓝 (Q.coeff k))) {M : ℝ}
@@ -504,28 +514,29 @@ private theorem tendstoUniformly_exp_smul_exp_backgroundAmplitude_smul {w : ι �
   rw [Real.norm_eq_abs] at hE'
   nlinarith [Real.exp_pos M]
 
-/-- The second section coordinate of the field reconstructed from `u + w` is
-`(exp w • exp u • f).re / 2`. -/
+/-- The second section coordinate of the field reconstructed from $`u + w` is
+$`\operatorname{Re}(\exp(w) \cdot \exp(u) \cdot f) / 2`. -/
 private theorem amplitudeField_add_apply_two (u w : ℂ → ℝ) (f : ℂ → ℂ) (z : ℂ) :
     amplitudeField (fun z ↦ u z + w z) f z 2 =
       2⁻¹ * (Real.exp (w z) • Real.exp (u z) • f z).re := by
   rw [amplitudeField_apply_two, Real.exp_add, smul_re, smul_re, smul_eq_mul, smul_eq_mul]
   ring
 
-/-- The third section coordinate of the field reconstructed from `u + w` is
-`(exp w • exp u • f).im / 2`. -/
+/-- The third section coordinate of the field reconstructed from $`u + w` is
+$`\operatorname{Im}(\exp(w) \cdot \exp(u) \cdot f) / 2`. -/
 private theorem amplitudeField_add_apply_three (u w : ℂ → ℝ) (f : ℂ → ℂ) (z : ℂ) :
     amplitudeField (fun z ↦ u z + w z) f z 3 =
       2⁻¹ * (Real.exp (w z) • Real.exp (u z) • f z).im := by
   rw [amplitudeField_apply_three, Real.exp_add, smul_im, smul_im, smul_eq_mul, smul_eq_mul]
   ring
 
-/-- **Uniform convergence of the reconstructed fields.** Let the coefficients of the polynomials
-`P i` converge to those of `Q`, with eventually `deg P i ≤ deg Q`, and let `w i`, `w₀` be
-differentiable corrections such that `w i → w₀` and `D (w i) → D w₀` uniformly on the plane, with
-`w₀` bounded above. Then the fields `amplitudeField (u₀ + w i) (P i)` reconstructed from the
-amplitudes `u₀ + w i`, `u₀` the background amplitude of `P i`, converge uniformly on the plane to
-`amplitudeField (u₀ + w₀) Q`. -/
+/-- *Uniform convergence of the reconstructed fields.* Let the coefficients of the polynomials
+$`P(i)` converge to those of {lean}`Q`, with eventually $`\deg P i \le \deg Q`, and let $`w(i)`,
+{lean}`w₀` be differentiable corrections such that $`w i \to w_0` and $`D(w(i)) \to D w_0` uniformly
+on the plane, with {lean}`w₀` bounded above. Then the fields
+$`\operatorname{amplitudeField}(u_0 + w(i), P(i))` reconstructed from the amplitudes $`u_0 + w i`,
+$`u_0` the background amplitude of $`P(i)`, converge uniformly on the plane to
+{forward_lean}`amplitudeField (u₀ + w₀) Q`. -/
 theorem tendstoUniformly_amplitudeField_backgroundAmplitude_add {w : ι → ℂ → ℝ} {w₀ : ℂ → ℝ}
     (hdeg : ∀ᶠ i in l, (P i).natDegree ≤ Q.natDegree)
     (hcoeff : ∀ k, Tendsto (fun i ↦ (P i).coeff k) l (𝓝 (Q.coeff k)))

@@ -13,93 +13,103 @@ import TauCeti.Analysis.PDE.Vortex.FramedGauge.WindowBound
 import TauCeti.Analysis.Calculus.FDeriv.Integrable.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coercivity of the normal model modulo the moving kernel along a moving divisor
 
 Near a pseudoholomorphic curve, Taubes's rescaled large-parameter Seiberg–Witten solutions are
-modelled on `ℂ_base × ℂ_normal` by plane vortices in the normal factor whose zero divisors move
-with the base point. For `σ : ℂ → ℂᵐ` describing a moving divisor in symmetric coordinates,
-collisions of zeros included, the model family is `X (w, z) = y_{σ w}(z)`, with `y_c` the
-normalized plane vortex of divisor coordinates `c` (`TauCeti.Vortex.normalizedVortex`). The
-linearized equations at this family act on a normal family `Ξ` and a paired family `Η` of plane
-fields over the base, through the rows
+modelled on $`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` by plane vortices in
+the normal factor whose zero divisors move with the base point. For
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` describing a moving divisor in symmetric coordinates,
+collisions of zeros included, the model family is $`X (w, z) = y_{\sigma w}(z)`, with $`y_c` the
+normalized plane vortex of divisor coordinates $`c` ({name}`TauCeti.Vortex.normalizedVortex`). The
+linearized equations at this family act on a normal family $`\Xi` and a paired family
+{forward_lean}`Η` of plane fields over the base, through the rows
 
-`N = L_X Ξ + normalBaseCoupling (D_w Η)`,  `P = L_X* Η + pairedBaseCoupling (D_w Ξ)`
+$`N = L_X \Xi + \operatorname{normalBaseCoupling}(D_w \mathrm{H})`,
+$`P = L_X^* \mathrm{H} + \operatorname{pairedBaseCoupling}(D_w \Xi)`
 
-of the normal model (`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Energy`). At a degree-`m`
-vortex the operator `L_x` has a kernel of real dimension `2m`, which moves with the divisor: with
-`Π_c` the orthogonal projection onto the weak `L²` kernel of `L_{y_c}`, the slow component of the
-normal slice `u w` over `w` is `Π_{σ w} (u w)`.
+of the normal model ({module}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Energy`). At a
+degree-$`m` vortex the operator $`L_x` has a kernel of real dimension $`2m`, which moves with the
+divisor: with $`\Pi_c` the orthogonal projection onto the weak $`L^2` kernel of $`L_{y_c}`, the slow
+component of the normal slice $`u(w)` over $`w` is $`\Pi_{\sigma w} (u w)`.
 
 This file proves that the normal model along the moving vortices is coercive modulo the moving
-kernel, with constants uniform over a bounded window `S` of divisors
-(`exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`).
-There is `c > 0`, depending only on `m`, and for every bounded `S` a constant `K ≥ 0`, such that,
-whenever `σ` is `C¹` and on the support of `Η` takes values in `S` with `‖Dσ‖ ≤ δ`,
+kernel, with constants uniform over a bounded window $`S` of divisors
+({forward (full := TauCeti.SeibergWitten.exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add)}`exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`).
+There is $`c > 0`, depending only on $`m`, and for every bounded $`S` a constant $`K \ge 0`, such
+that, whenever $`\sigma` is $`C^1` and on the support of {forward_lean}`Η` takes values in $`S` with
+$`\|D\sigma\| \le \delta`,
 
-`c (∫ ‖u w - Π_{σ w} u w‖² dw + ∫ |Η|²) + ∫ (|∂_s Ξ|² + |∂_t Ξ|² + |∂_s Η|² + |∂_t Η|²)
-  ≤ ∫ (|N|² + |P|²) + K δ ∫ (|Ξ|² + |Η|²)`.
+$`c \left(\int \|u(w) - \Pi_{\sigma w} u(w)\|^2 \, dw + \int |\mathrm{H}|^2\right) + \int \left(|\partial_s \Xi|^2 + |\partial_t \Xi|^2 + |\partial_s \mathrm{H}|^2 + |\partial_t \mathrm{H}|^2\right) \le \int \left(|N|^2 + |P|^2\right) + K \delta \int \left(|\Xi|^2 + |\mathrm{H}|^2\right)`.
 
-In Taubes's coordinates, rescaled by `h = (2r)^(-1/2)`, a divisor varying smoothly along the curve
-has `δ = O(h)`, so the motion of the vortices costs only `O(h)` in this estimate. The inputs are:
+In Taubes's coordinates, rescaled by $`h = (2r)^{-1/2}`, a divisor varying smoothly along the curve
+has $`\delta = O(h)`, so the motion of the vortices costs only $`O(h)` in this estimate. The inputs
+are:
 
 * the coercivity modulo the moving kernel along any moving family of fields
-  (`TauCeti.SeibergWitten.mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`),
+  ({name}`TauCeti.SeibergWitten.mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`),
   whose correction is controlled by the base derivative of the family;
-* the spectral gap of `L_x L_x*`, uniform over the normalized vortices `y_c`
-  (`TauCeti.Analysis.PDE.Vortex.Divisor.SpectralGap`);
-* the bound on the joint derivative of `(c, z) ↦ y_c(z)` over the window
-  (`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded`), so that
-  the base derivative of `X` is at most a constant times `‖Dσ‖`.
+* the spectral gap of $`L_x L_x^*`, uniform over the normalized vortices $`y_c`
+  ({module}`TauCeti.Analysis.PDE.Vortex.Divisor.SpectralGap`);
+* the bound on the joint derivative of $`(c, z) \mapsto y_c(z)` over the window
+  ({name}`TauCeti.Vortex.exists_norm_iteratedFDeriv_uncurry_normalizedVortex_le_of_isBounded`), so
+  that the base derivative of $`X` is at most a constant times $`\|D\sigma\|`.
 
-The left side is a genuine integral: the projection `Π_c` is smooth in `c`
-(`TauCeti.Vortex.contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex`), so along a
-continuous `σ` the squared distance `w ↦ ‖u w - Π_{σ w} u w‖²` is continuous and compactly supported
-(`integrable_norm_sub_starProjection_weakGaugeFixedKernel_normalizedVortex_sq`).
+The left side is a genuine integral: the projection $`\Pi_c` is smooth in $`c`
+({name}`TauCeti.Vortex.contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex`), so along a
+continuous $`\sigma` the squared distance $`w \mapsto \|u(w) - \Pi_{\sigma w} u(w)\|^2` is
+continuous and compactly supported
+({forward (full := TauCeti.SeibergWitten.integrable_norm_sub_starProjection_weakGaugeFixedKernel_normalizedVortex_sq)}`integrable_norm_sub_starProjection_weakGaugeFixedKernel_normalizedVortex_sq`).
 
-**The slow component.** The slow component `v w = Π_{σ w} (u w)` is not controlled in `L²` by
-this estimate: at base frequency zero the kernel directions are not seen by `N` and `P`. It is
-controlled through its base derivatives. Along a `C¹` divisor the slices `u` of a compactly
-supported `C¹` family are `C¹` in `L²` (`MeasureTheory.Lp.contDiff_of_ae_eq_of_contDiff`), so `v`
-is `C¹` (`contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`), and its base
-derivatives differ from the projections of the base derivatives of `u` by at most a window constant
-times `|Dσ| ‖u w‖`
-(`Vortex.exists_forall_norm_fderiv_starProjection_weakGaugeFixedKernel_normalizedVortex_sub_le`).
-Since `Π_c` has norm at most one and `‖∂_d u w‖² = ∫ |∂_d Ξ (w, ·)|²`, integrating over the base
-gives, for a constant `C` depending only on the window, whenever `σ` takes values in `S` with
-`‖Dσ‖ ≤ δ` on the support of `Ξ`,
+*The slow component.* The slow component $`v w = \Pi_{\sigma w} (u w)` is not controlled in $`L^2`
+by this estimate: at base frequency zero the kernel directions are not seen by $`N` and $`P`. It is
+controlled through its base derivatives. Along a $`C^1` divisor the slices $`u` of a compactly
+supported $`C^1` family are $`C^1` in $`L^2`
+({name}`MeasureTheory.Lp.contDiff_of_ae_eq_of_contDiff`), so $`v` is $`C^1`
+({forward (full := TauCeti.SeibergWitten.contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply)}`contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`),
+and its base derivatives differ from the projections of the base derivatives of $`u` by at most a
+window constant times $`|D\sigma| \, \|u(w)\|`
+({name (full := TauCeti.Vortex.exists_forall_norm_fderiv_starProjection_weakGaugeFixedKernel_normalizedVortex_sub_le)}`Vortex.exists_forall_norm_fderiv_starProjection_weakGaugeFixedKernel_normalizedVortex_sub_le`).
+Since $`\Pi_c` has norm at most one and
+$`\|\partial_d u(w)\|^2 = \int |\partial_d \Xi(w, \cdot)|^2`, integrating over the base gives, for a
+constant $`C` depending only on the window, whenever $`\sigma` takes values in $`S` with
+$`\|D\sigma\| \le \delta` on the support of $`\Xi`,
 
-`∫ (‖∂_s v‖² + ‖∂_t v‖²) dw ≤ 2 ∫ (|∂_s Ξ|² + |∂_t Ξ|²) + C δ² ∫ |Ξ|²`
+$`\int \left(\|\partial_s v\|^2 + \|\partial_t v\|^2\right) dw \le 2 \int \left(|\partial_s \Xi|^2 + |\partial_t \Xi|^2\right) + C \delta^2 \int |\Xi|^2`
 
-(`exists_forall_integral_norm_fderiv_starProjection_sq_le`). With the coercivity above, the base
-energy of the slow component is bounded by the normal model,
+({forward (full := TauCeti.SeibergWitten.exists_forall_integral_norm_fderiv_starProjection_sq_le)}`exists_forall_integral_norm_fderiv_starProjection_sq_le`).
+With the coercivity above, the base energy of the slow component is bounded by the normal model,
 
-`∫ (‖∂_s v‖² + ‖∂_t v‖²) dw ≤ 2 ∫ (|N|² + |P|²) + K (δ + δ²) ∫ (|Ξ|² + |Η|²)`
+$`\int \left(\|\partial_s v\|^2 + \|\partial_t v\|^2\right) dw \le 2 \int \left(|N|^2 + |P|^2\right) + K (\delta + \delta^2) \int \left(|\Xi|^2 + |\mathrm{H}|^2\right)`
 
-(`exists_forall_integral_norm_fderiv_starProjection_sq_le_familyNormalModel_add`),
-when the divisor condition holds on the supports of both `Ξ` and `Η`. So the normal model controls
-the fast part of the normal family in `L²` and its slow part through its base derivatives, at cost
-`O(δ)` for a slowly moving divisor.
+({forward (full := TauCeti.SeibergWitten.exists_forall_integral_norm_fderiv_starProjection_sq_le_familyNormalModel_add)}`exists_forall_integral_norm_fderiv_starProjection_sq_le_familyNormalModel_add`),
+when the divisor condition holds on the supports of both $`\Xi` and {forward_lean}`Η`. So the normal
+model controls the fast part of the normal family in $`L^2` and its slow part through its base
+derivatives, at cost $`O(\delta)` for a slowly moving divisor.
 
 ## Main results
 
-* `exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`:
+* {forward (full := TauCeti.SeibergWitten.exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add)}`exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`:
   coercivity of the normal model modulo the moving kernel along a moving divisor, uniformly over a
   bounded window of divisors.
-* `integrable_norm_sub_starProjection_weakGaugeFixedKernel_normalizedVortex_sq`: the squared
-  distance of the normal slices to the moving kernel is integrable.
-* `exists_forall_integral_norm_fderiv_starProjection_sq_le`: the base energy of the slow component
-  is at most twice that of the normal family, up to the motion of the kernel.
-* `exists_forall_integral_norm_fderiv_starProjection_sq_le_familyNormalModel_add`: the base
-  energy of the slow component is controlled by the normal model.
-* `contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`,
-  `hasCompactSupport_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`: the slow
-  component is `C¹` along the base, with compact support.
+* {forward (full := TauCeti.SeibergWitten.integrable_norm_sub_starProjection_weakGaugeFixedKernel_normalizedVortex_sq)}`integrable_norm_sub_starProjection_weakGaugeFixedKernel_normalizedVortex_sq`:
+  the squared distance of the normal slices to the moving kernel is integrable.
+* {forward (full := TauCeti.SeibergWitten.exists_forall_integral_norm_fderiv_starProjection_sq_le)}`exists_forall_integral_norm_fderiv_starProjection_sq_le`:
+  the base energy of the slow component is at most twice that of the normal family, up to the motion
+  of the kernel.
+* {forward (full := TauCeti.SeibergWitten.exists_forall_integral_norm_fderiv_starProjection_sq_le_familyNormalModel_add)}`exists_forall_integral_norm_fderiv_starProjection_sq_le_familyNormalModel_add`:
+  the base energy of the slow component is controlled by the normal model.
+* {forward (full := TauCeti.SeibergWitten.contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply)}`contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`,
+  {forward (full := TauCeti.SeibergWitten.hasCompactSupport_starProjection_weakGaugeFixedKernel_normalizedVortex_apply)}`hasCompactSupport_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`:
+  the slow component is $`C^1` along the base, with compact support.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -114,10 +124,11 @@ namespace TauCeti.SeibergWitten
 
 variable {m : ℕ}
 
-/-- **The squared distance to the moving kernel is integrable.** Along a continuous moving divisor
-`σ`, the `L²` classes `u w` of the normal slices `Ξ (w, ·)` of a compactly supported continuous
-family have squared distance `‖u w - Π_{σ w} u w‖²` to the weak kernel at `y_{σ w}` integrable in
-`w`: it is continuous, since `Π_c` is smooth in `c`, and compactly supported. -/
+/-- *The squared distance to the moving kernel is integrable.* Along a continuous moving divisor
+{lean}`σ`, the $`L^2` classes $`u(w)` of the normal slices $`\Xi (w, \cdot)` of a compactly
+supported continuous family have squared distance $`\|u(w) - \Pi_{\sigma w} u(w)\|^2` to the weak
+kernel at $`y_{\sigma w}` integrable in $`w`: it is continuous, since $`\Pi_c` is smooth in $`c`,
+and compactly supported. -/
 theorem integrable_norm_sub_starProjection_weakGaugeFixedKernel_normalizedVortex_sq
     {μ : Measure ℂ} [IsFiniteMeasureOnCompacts μ] {σ : ℂ → Fin m → ℂ} (hσ : Continuous σ)
     {Ξ : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)}
@@ -139,19 +150,20 @@ theorem integrable_norm_sub_starProjection_weakGaugeFixedKernel_normalizedVortex
   contrapose hw
   simp [Function.notMem_support.1 hw]
 
-/-- **Coercivity of the normal model modulo the moving kernel along a moving divisor.** There is
-`c > 0`, depending only on `m ≥ 1`, and for every bounded window `S` of divisor coordinates a
-constant `K ≥ 0`, with the following property. Let `σ : ℂ → ℂᵐ` be a `C¹` moving divisor in
-symmetric coordinates, collisions of zeros included, and let `X (w, z) = y_{σ w}(z)` be the moving
-normalized vortices. Let `Ξ`, `Η` be compactly supported `C²` families of plane fields over the
-base, with rows `N`, `P` of the normal model at `X`, and suppose that on the support of `Η` the
-divisor lies in `S` and moves at speed `‖Dσ‖ ≤ δ`. With `u w ∈ L²(ℂ; ℝ⁴)` the class of the normal
-slice `Ξ (w, ·)` and `Π_{σ w}` the orthogonal projection onto the weak kernel of `L_{y_{σ w}}`,
+/-- *Coercivity of the normal model modulo the moving kernel along a moving divisor.* There is
+$`c > 0`, depending only on $`m \ge 1`, and for every bounded window $`S` of divisor coordinates a
+constant $`K \ge 0`, with the following property. Let $`\sigma : \mathbb{C} \to \mathbb{C}^m` be a
+$`C^1` moving divisor in symmetric coordinates, collisions of zeros included, and let
+$`X (w, z) = y_{\sigma w}(z)` be the moving normalized vortices. Let $`\Xi`, {forward_lean}`Η` be
+compactly supported $`C^2` families of plane fields over the base, with rows $`N`, $`P` of the
+normal model at $`X`, and suppose that on the support of {forward_lean}`Η` the divisor lies in $`S`
+and moves at speed $`\|D\sigma\| \le \delta`. With $`u(w) \in L^2(\mathbb{C}; \mathbb{R}^4)` the
+class of the normal slice $`\Xi (w, \cdot)` and $`\Pi_{\sigma w}` the orthogonal projection onto the
+weak kernel of $`L_{y_{\sigma w}}`,
 
-`c (∫ ‖u w - Π_{σ w} u w‖² dw + ∫ |Η|²) + ∫ (|∂_s Ξ|² + |∂_t Ξ|² + |∂_s Η|² + |∂_t Η|²)
-  ≤ ∫ (|N|² + |P|²) + K δ ∫ (|Ξ|² + |Η|²)`,
+$`c \left(\int \|u(w) - \Pi_{\sigma w} u(w)\|^2 \, dw + \int |\mathrm{H}|^2\right) + \int \left(|\partial_s \Xi|^2 + |\partial_t \Xi|^2 + |\partial_s \mathrm{H}|^2 + |\partial_t \mathrm{H}|^2\right) \le \int \left(|N|^2 + |P|^2\right) + K \delta \int \left(|\Xi|^2 + |\mathrm{H}|^2\right)`,
 
-where `w = s + i t`. -/
+where $`w = s + i t`. -/
 theorem exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add
     {μ : Measure ℂ} [μ.IsAddHaarMeasure] (hm : 0 < m) :
     ∃ c > 0, ∀ S : Set (Fin m → ℂ), Bornology.IsBounded S → ∃ K, 0 ≤ K ∧
@@ -223,9 +235,10 @@ theorem exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_famil
 
 local notation "L²ℝ⁴" => Lp (EuclideanSpace ℝ (Fin 4)) 2 (volume : Measure ℂ)
 
-/-- **The slow component is `C¹` along the base.** Along a `C¹` moving divisor `σ`, the projections
-`Π_{σ w} (u w)` of the `L²` classes `u w` of the normal slices `Ξ (w, ·)` of a compactly supported
-`C¹` family onto the weak kernels at `y_{σ w}` form a `C¹` map of `w`. -/
+/-- *The slow component is $`C^1` along the base.* Along a $`C^1` moving divisor {lean}`σ`, the
+projections $`\Pi_{\sigma w} (u w)` of the $`L^2` classes $`u(w)` of the normal slices
+$`\Xi (w, \cdot)` of a compactly supported $`C^1` family onto the weak kernels at $`y_{\sigma w}`
+form a $`C^1` map of $`w`. -/
 theorem contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply
     {σ : ℂ → Fin m → ℂ} (hσ : ContDiff ℝ 1 σ) {Ξ : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)}
     (hΞ : ContDiff ℝ 1 Ξ) (hΞc : HasCompactSupport Ξ) {u : ℂ → L²ℝ⁴}
@@ -235,11 +248,11 @@ theorem contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply
   ((Vortex.contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex.of_le (by simp)).comp
     hσ).clm_apply (Lp.contDiff_of_ae_eq_of_contDiff ENNReal.ofNat_ne_top hΞ hΞc hu)
 
-/-- **The slow component has compact support.** The projections `Π_{σ w} (u w)` of the `L²` classes
-`u w` of the normal slices `Ξ (w, ·)` of a compactly supported family vanish for `w` off the
-projection of the support of `Ξ`. With
-`contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply` the base energy of the slow
-component is therefore integrable (`TauCeti.integrable_norm_fderiv_sq_add`). -/
+/-- *The slow component has compact support.* The projections $`\Pi_{\sigma w} (u w)` of the $`L^2`
+classes $`u(w)` of the normal slices $`\Xi (w, \cdot)` of a compactly supported family vanish for
+$`w` off the projection of the support of {lean}`Ξ`. With
+{name}`contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply` the base energy of the
+slow component is therefore integrable ({name}`TauCeti.integrable_norm_fderiv_sq_add`). -/
 theorem hasCompactSupport_starProjection_weakGaugeFixedKernel_normalizedVortex_apply
     {σ : ℂ → Fin m → ℂ} {Ξ : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)} (hΞc : HasCompactSupport Ξ)
     {u : ℂ → L²ℝ⁴} (hu : ∀ w, u w =ᵐ[volume] fun z ↦ Ξ (w, z)) :
@@ -250,7 +263,7 @@ theorem hasCompactSupport_starProjection_weakGaugeFixedKernel_normalizedVortex_a
       contrapose hw
       simp [Function.notMem_support.1 hw]
 
-/-- Off the projection of the support of `Ξ` to the base, the slow component vanishes near the
+/-- Off the projection of the support of {lean}`Ξ` to the base, the slow component vanishes near the
 base point. -/
 private theorem eventuallyEq_starProjection_zero_of_forall_notMem_tsupport
     {σ : ℂ → Fin m → ℂ} {Ξ : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)} (hΞc : HasCompactSupport Ξ)
@@ -267,9 +280,10 @@ private theorem eventuallyEq_starProjection_zero_of_forall_notMem_tsupport
   simp [this]
 
 /-- The slow component at a base point where the divisor lies in the window: if the commutator of
-the moving projection with derivatives is at most `C |∂_d σ| ‖u‖` on the window and the divisor
-moves at speed at most `δ` at `w`, then
-`|∂_s Π u|² + |∂_t Π u|² ≤ 2 (|∂_s u|² + |∂_t u|²) + 4 C² δ² ‖u w‖²` at `w`. -/
+the moving projection with derivatives is at most $`C \, |\partial_d \sigma| \, \|u\|` on the window
+and the divisor moves at speed at most {lean}`δ` at {lean}`w`, then
+$`|\partial_s \Pi u|^2 + |\partial_t \Pi u|^2 \le 2 \left(|\partial_s u|^2 + |\partial_t u|^2\right) + 4 C^2 \delta^2 \|u(w)\|^2`
+at {lean}`w`. -/
 private theorem norm_fderiv_starProjection_sq_add_le {S : Set (Fin m → ℂ)} {C : ℝ} (hC₀ : 0 ≤ C)
     (hC : ∀ (σ : ℂ → Fin m → ℂ) (u : ℂ → L²ℝ⁴) (x d : ℂ), σ x ∈ S →
       DifferentiableAt ℝ σ x → DifferentiableAt ℝ u x →
@@ -300,19 +314,20 @@ private theorem norm_fderiv_starProjection_sq_add_le {S : Set (Fin m → ℂ)} {
     nlinarith [pow_le_pow_left₀ (norm_nonneg _) h 2, sq_nonneg (‖fderiv ℝ u w d‖ - C * δ * ‖u w‖)]
   linarith [key 1 norm_one, key I Complex.norm_I]
 
-/-- **The base energy of the slow component along a moving divisor.** For every bounded window `S`
-of divisor coordinates there is a constant `C ≥ 0` with the following property. Let `σ : ℂ → ℂᵐ`
-be a `C¹` moving divisor, `Ξ` a compactly supported `C¹` family of plane fields over the base with
-`L²` slices `u w`, and suppose that on the support of `Ξ` the divisor lies in `S` and moves at
-speed `‖Dσ‖ ≤ δ`. Then the slow component `v w = Π_{σ w} (u w)`, the projection onto the weak
-kernel at `y_{σ w}`, satisfies, with `w = s + i t`,
+/-- *The base energy of the slow component along a moving divisor.* For every bounded window
+{lean}`S` of divisor coordinates there is a constant $`C \ge 0` with the following property. Let
+$`\sigma : \mathbb{C} \to \mathbb{C}^m` be a $`C^1` moving divisor, $`\Xi` a compactly supported
+$`C^1` family of plane fields over the base with $`L^2` slices $`u(w)`, and suppose that on the
+support of $`\Xi` the divisor lies in {lean}`S` and moves at speed $`\|D\sigma\| \le \delta`. Then
+the slow component $`v w = \Pi_{\sigma w} (u w)`, the projection onto the weak kernel at
+$`y_{\sigma w}`, satisfies, with $`w = s + i t`,
 
-`∫ (‖∂_s v‖² + ‖∂_t v‖²) dw ≤ 2 ∫ (|∂_s Ξ|² + |∂_t Ξ|²) + C δ² ∫ |Ξ|²`.
+$`\int \left(\|\partial_s v\|^2 + \|\partial_t v\|^2\right) dw \le 2 \int \left(|\partial_s \Xi|^2 + |\partial_t \Xi|^2\right) + C \delta^2 \int |\Xi|^2`.
 
 So the base energy of the normal family controls that of its slow component, up to the motion of
-the kernel. The left side is a genuine integral: `v` is `C¹` with compact support
-(`contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`,
-`hasCompactSupport_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`). -/
+the kernel. The left side is a genuine integral: $`v` is $`C^1` with compact support
+({name}`contDiff_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`,
+{name}`hasCompactSupport_starProjection_weakGaugeFixedKernel_normalizedVortex_apply`). -/
 theorem exists_forall_integral_norm_fderiv_starProjection_sq_le {μ : Measure ℂ} [SFinite μ]
     [IsFiniteMeasureOnCompacts μ] {S : Set (Fin m → ℂ)} (hS : Bornology.IsBounded S) :
     ∃ C, 0 ≤ C ∧ ∀ σ : ℂ → Fin m → ℂ, ContDiff ℝ 1 σ →
@@ -369,19 +384,20 @@ theorem exists_forall_integral_norm_fderiv_starProjection_sq_le {μ : Measure �
           integral_add (hL₂ 1).1 (hL₂ I).1, (hL₂ 1).2, (hL₂ I).2,
           Lp.integral_norm_sq_eq_integral_prod_of_ae_eq hi₀ hu, integral_add (hi 1) (hi I)]
 
-/-- **The slow component is controlled by the normal model along a moving divisor.** For every
-bounded window `S` of divisor coordinates, `m ≥ 1`, there is a constant `K ≥ 0` with the following
-property. Let `σ` be a `C¹` moving divisor and `Ξ`, `Η` compactly supported `C²` families with rows
-`N`, `P` of the normal model at the moving vortices `y_{σ w}`, and suppose that on the supports of
-`Ξ` and `Η` the divisor lies in `S` and moves at speed `‖Dσ‖ ≤ δ`. Then the slow component
-`v w = Π_{σ w} (u w)` of the `L²` slices `u w` of `Ξ` satisfies
+/-- *The slow component is controlled by the normal model along a moving divisor.* For every bounded
+window {lean}`S` of divisor coordinates, $`m \ge 1`, there is a constant $`K \ge 0` with the
+following property. Let $`\sigma` be a $`C^1` moving divisor and $`\Xi`, {forward_lean}`Η` compactly
+supported $`C^2` families with rows $`N`, $`P` of the normal model at the moving vortices
+$`y_{\sigma w}`, and suppose that on the supports of $`\Xi` and {forward_lean}`Η` the divisor lies
+in {lean}`S` and moves at speed $`\|D\sigma\| \le \delta`. Then the slow component
+$`v w = \Pi_{\sigma w} (u w)` of the $`L^2` slices $`u(w)` of $`\Xi` satisfies
 
-`∫ (‖∂_s v‖² + ‖∂_t v‖²) dw ≤ 2 ∫ (|N|² + |P|²) + K (δ + δ²) ∫ (|Ξ|² + |Η|²)`.
+$`\int \left(\|\partial_s v\|^2 + \|\partial_t v\|^2\right) dw \le 2 \int \left(|N|^2 + |P|^2\right) + K (\delta + \delta^2) \int \left(|\Xi|^2 + |\mathrm{H}|^2\right)`.
 
 Together with the coercivity modulo the moving kernel
-(`exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`), this
-controls both components of the normal family: the fast part in `L²` and the slow part through its
-base derivatives. -/
+({name}`exists_pos_forall_mul_add_integral_le_integral_norm_sq_add_norm_sq_familyNormalModel_add`),
+this controls both components of the normal family: the fast part in $`L^2` and the slow part
+through its base derivatives. -/
 theorem exists_forall_integral_norm_fderiv_starProjection_sq_le_familyNormalModel_add
     {μ : Measure ℂ} [μ.IsAddHaarMeasure] (hm : 0 < m) {S : Set (Fin m → ℂ)}
     (hS : Bornology.IsBounded S) :

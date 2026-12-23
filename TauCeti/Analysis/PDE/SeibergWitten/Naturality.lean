@@ -10,50 +10,59 @@ public import TauCeti.Analysis.InnerProductSpace.HodgeStar.Isometry
 public import TauCeti.Analysis.InnerProductSpace.ExteriorPower.Basic
 -- Private: the intertwining of the whole Clifford algebra is used only inside proofs.
 import TauCeti.LinearAlgebra.CliffordAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Clifford map and of the quadratic two-form
 
-Let `W` and `W'` be Hermitian Clifford modules over oriented real inner product spaces `V` and
-`V'` of dimension four, for quadratic forms `Q` and `Q'` (in the Seiberg–Witten setting
-`Q v = -‖v‖²` and `Q' v = -‖v‖²`). Let `f : V ≃ V'` be a linear isometry carrying the orientation
-`o` to `o'`, and `U : W ≃ W'` an equivalence intertwining Clifford multiplication along `f`:
+Let $`W` and $`W'` be Hermitian Clifford modules over oriented real inner product spaces $`V` and
+$`V'` of dimension four, for quadratic forms $`Q` and $`Q'` (in the Seiberg–Witten setting
+$`Q(v) = -\|v\|^2` and $`Q'(v) = -\|v\|^2`). Let $`f : V \simeq V'` be a linear isometry carrying
+the orientation $`o` to $`o'`, and $`U : W \simeq W'` an equivalence intertwining Clifford
+multiplication along $`f`:
 
-  `U c(v) = c'(f v) U` for all `v ∈ V`.
+  $`U c(v) = c'(f(v)) U` for all $`v \in V`.
 
-No normalization of `Q` and `Q'` is assumed: unless `W = 0`, the intertwining forces
-`Q' (f v) = Q v` (`CliffordAlgebra.map_app_of_forall_ι`), so `f` is an isometry of the quadratic
-forms, and if `W = 0` every statement below is trivial.
+No normalization of $`Q` and $`Q'` is assumed: unless $`W = 0`, the intertwining forces
+$`Q'(f(v)) = Q(v)` ({name}`CliffordAlgebra.map_app_of_forall_ι`), so $`f` is an isometry of the
+quadratic forms, and if $`W = 0` every statement below is trivial.
 
-Such pairs `(f, U)` are the transition data of a `Spinᶜ` structure. For an element `[s, z]` of
-`Spinᶜ(4)` acting on one spinor module, `f` is the rotation of `s` and `U = z ρ(s)`; for a change
-of frame, `f` and `U` compare two fibres. The equivariance of the pointwise algebra of the
-Seiberg–Witten equations under these pairs is what lets it be assembled into bundle maps.
+Such pairs $`(f, U)` are the transition data of a $`\operatorname{Spin}^c` structure. For an element
+$`[s, z]` of $`\operatorname{Spin}^c(4)` acting on one spinor module, $`f` is the rotation of $`s`
+and $`U = z \rho(s)`; for a change of frame, $`f` and $`U` compare two fibres. The equivariance of
+the pointwise algebra of the Seiberg–Witten equations under these pairs is what lets it be assembled
+into bundle maps.
 
-By `CliffordAlgebra.comp_chirality_eq_chirality_comp`, `U` intertwines the chirality elements, so
-it restricts to `U⁺ : W⁺ ≃ W'⁺` (`CliffordAlgebra.positiveHalfSpinorsEquiv`). This file proves the
-naturality under `(f, U)` of the Clifford map `C : α ↦ C(iα)`
-(`TauCeti.SeibergWitten.cliffordRestriction`), of its adjoint `τ = C*`
-(`TauCeti.SeibergWitten.cliffordRestrictionAdjoint`) and, for unitary `U`, of the quadratic
-two-form `q(ψ) = τ(Q₀(ψ)) / 4` (`TauCeti.SeibergWitten.quadraticTwoForm`) and its polarization,
-which is the real derivative of `q`. Two-forms are transported by `⋀²f`, which preserves the
-self-dual forms since `f` commutes with the Hodge stars (`Orientation.hodgeStar_map`).
+By {name}`CliffordAlgebra.comp_chirality_eq_chirality_comp`, $`U` intertwines the chirality
+elements, so it restricts to $`U^+ : W^+ \simeq W'^+`
+({name}`CliffordAlgebra.positiveHalfSpinorsEquiv`). This file proves the naturality under $`(f, U)`
+of the Clifford map $`C : \alpha \mapsto C(i\alpha)`
+({name}`TauCeti.SeibergWitten.cliffordRestriction`), of its adjoint $`\tau = C^*`
+({name}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint`) and, for unitary $`U`, of the quadratic
+two-form $`q(\psi) = \tau(Q_0(\psi)) / 4` ({name}`TauCeti.SeibergWitten.quadraticTwoForm`) and its
+polarization, which is the real derivative of $`q`. Two-forms are transported by $`\Lambda^2 f`,
+which preserves the self-dual forms since $`f` commutes with the Hodge stars
+({name}`Orientation.hodgeStar_map`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.cliffordRestriction_map`: `C'(i ⋀²f α) = U⁺ C(iα) U⁺⁻¹`.
-* `TauCeti.SeibergWitten.cliffordRestrictionAdjoint_conjContinuousAlgEquiv`:
-  `τ'(U⁺ T U⁺⁻¹) = ⋀²f τ(T)` for every endomorphism `T` of `W⁺`.
-* `TauCeti.SeibergWitten.quadraticTwoForm_positiveHalfSpinorsEquiv`: `q'(U⁺ ψ) = ⋀²f q(ψ)` for
-  unitary `U`; this is the `Spinᶜ` equivariance of `q`.
-* `TauCeti.SeibergWitten.quadraticTwoFormPolar_positiveHalfSpinorsEquiv`: the same for the
-  polarization of `q`, `q'(U⁺ ψ, U⁺ φ) = ⋀²f q(ψ, φ)`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestriction_map`:
+  $`C'(i \Lambda^2 f\, \alpha) = U^+ C(i\alpha) (U^+)^{-1}`.
+* {forward}`TauCeti.SeibergWitten.cliffordRestrictionAdjoint_conjContinuousAlgEquiv`:
+  $`\tau'(U^+ T (U^+)^{-1}) = \Lambda^2 f\, \tau(T)` for every endomorphism $`T` of $`W^+`.
+* {forward}`TauCeti.SeibergWitten.quadraticTwoForm_positiveHalfSpinorsEquiv`:
+  $`q'(U^+ \psi) = \Lambda^2 f\, q(\psi)` for unitary $`U`; this is the $`\operatorname{Spin}^c`
+  equivariance of $`q`.
+* {forward}`TauCeti.SeibergWitten.quadraticTwoFormPolar_positiveHalfSpinorsEquiv`: the same for the
+  polarization of $`q`, $`q'(U^+ \psi, U^+ \varphi) = \Lambda^2 f\, q(\psi, \varphi)`.
 
 ## References
 
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1 and §4.1.
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry* (1989), Appendix D.
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_ (1989), Appendix D.
 -/
 
 public section
@@ -75,10 +84,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (fin
   {ρ' : CliffordAlgebra Q' →ₐ[ℝ] Module.End ℂ W'}
   {f : V ≃ₗᵢ[ℝ] V'} (ho : o.map (Fin 4) f.toLinearEquiv = o')
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance : FiniteDimensional ℝ V := .of_fact_finrank_eq_succ 3
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance : FiniteDimensional ℝ V' := .of_fact_finrank_eq_succ 3
 
 /-! ### The Clifford map and its adjoint -/
@@ -89,9 +98,10 @@ variable {U : W ≃ₗ[ℂ] W'}
   (hU : ∀ v, U.toLinearMap ∘ₗ ρ (ι Q v) = ρ' (ι Q' (f v)) ∘ₗ U.toLinearMap)
 
 include ho hU in
-/-- **Naturality of the Clifford map**: for an equivalence `U` intertwining Clifford
-multiplication along an orientation-preserving isometry `f`, `C'(i ⋀²f α) = U⁺ C(iα) U⁺⁻¹` on the
-positive half-spinors. No normalization of the quadratic forms is needed. -/
+/-- *Naturality of the Clifford map*: for an equivalence {lean}`U` intertwining Clifford
+multiplication along an orientation-preserving isometry {lean}`f`,
+$`C'(i \Lambda^2 f\, \alpha) = U^+ C(i\alpha) (U^+)^{-1}` on the positive half-spinors. No
+normalization of the quadratic forms is needed. -/
 theorem cliffordRestriction_map (x : ⋀[ℝ]^2 V) :
     cliffordRestriction o' ρ' (exteriorPower.map 2 f.toLinearMap x) =
       ContinuousLinearEquiv.conjContinuousAlgEquiv
@@ -117,9 +127,10 @@ theorem cliffordRestriction_map (x : ⋀[ℝ]^2 V) :
   simp [hψ]
 
 include ho hU in
-/-- **Naturality of the adjoint `τ = C*` of the Clifford map**: for an equivalence `U`
-intertwining Clifford multiplication along an orientation-preserving isometry `f`,
-`τ'(U⁺ T U⁺⁻¹) = ⋀²f τ(T)` for every endomorphism `T` of the positive half-spinors. -/
+/-- *Naturality of the adjoint $`\tau = C^*` of the Clifford map*: for an equivalence {lean}`U`
+intertwining Clifford multiplication along an orientation-preserving isometry {lean}`f`,
+$`\tau'(U^+ T (U^+)^{-1}) = \Lambda^2 f\, \tau(T)` for every endomorphism {lean}`T` of the positive
+half-spinors. -/
 theorem cliffordRestrictionAdjoint_conjContinuousAlgEquiv (hkl : 2 + 2 = finrank ℝ V)
     (hkl' : 2 + 2 = finrank ℝ V')
     (T : positiveHalfSpinors o ρ →L[ℂ] positiveHalfSpinors o ρ) :
@@ -167,8 +178,8 @@ variable {U : W ≃ₗᵢ[ℂ] W'}
 
 omit [FiniteDimensional ℂ W'] in
 include ho hU in
-/-- The restriction of a unitary Clifford intertwiner conjugates `Q₀`:
-`Q₀(U⁺ ψ) = U⁺ Q₀(ψ) U⁺⁻¹`. -/
+/-- The restriction of a unitary Clifford intertwiner conjugates $`Q_0`:
+$`Q_0(U^+ \psi) = U^+ Q_0(\psi) U^{+-1}`. -/
 private theorem quadraticEnd_positiveHalfSpinorsEquiv (ψ : positiveHalfSpinors o ρ) :
     quadraticEnd (positiveHalfSpinorsEquiv o ρ o' ρ' U.toLinearEquiv
         (comp_chirality_eq_chirality_comp ho hU) ψ) =
@@ -181,8 +192,8 @@ private theorem quadraticEnd_positiveHalfSpinorsEquiv (ψ : positiveHalfSpinors 
 
 omit [FiniteDimensional ℂ W'] in
 include ho hU in
-/-- The restriction of a unitary Clifford intertwiner conjugates the polarization `B` of `Q₀`:
-`B(U⁺ ψ, U⁺ φ) = U⁺ B(ψ, φ) U⁺⁻¹`. -/
+/-- The restriction of a unitary Clifford intertwiner conjugates the polarization $`B` of $`Q_0`:
+$`B(U^+ \psi, U^+ \varphi) = U^+ B(\psi, \varphi) U^{+-1}`. -/
 private theorem quadraticEndPolar_positiveHalfSpinorsEquiv (ψ φ : positiveHalfSpinors o ρ) :
     quadraticEndPolar
         (positiveHalfSpinorsEquiv o ρ o' ρ' U.toLinearEquiv
@@ -207,8 +218,9 @@ private theorem quadraticEndPolar_positiveHalfSpinorsEquiv (ψ φ : positiveHalf
     rw [← Complex.coe_smul, map_smul, LinearIsometryEquiv.apply_symm_apply, Complex.coe_smul]
 
 include ho hU in
-/-- **`Spinᶜ` equivariance of the quadratic two-form**: for a unitary equivalence `U` intertwining
-Clifford multiplication along an orientation-preserving isometry `f`, `q'(U⁺ ψ) = ⋀²f q(ψ)`. -/
+/-- *$`\operatorname{Spin}^c` equivariance of the quadratic two-form*: for a unitary equivalence
+{lean}`U` intertwining Clifford multiplication along an orientation-preserving isometry {lean}`f`,
+$`q'(U^+ \psi) = \Lambda^2 f\, q(\psi)`. -/
 theorem quadraticTwoForm_positiveHalfSpinorsEquiv (hkl : 2 + 2 = finrank ℝ V)
     (hkl' : 2 + 2 = finrank ℝ V') (ψ : positiveHalfSpinors o ρ) :
     (quadraticTwoForm o' ρ' hkl' (positiveHalfSpinorsEquiv o ρ o' ρ' U.toLinearEquiv
@@ -220,9 +232,9 @@ theorem quadraticTwoForm_positiveHalfSpinorsEquiv (hkl : 2 + 2 = finrank ℝ V)
     map_smul]
 
 include ho hU in
-/-- **Equivariance of the polarization of `q`**, which is its real derivative: for a unitary
-equivalence `U` intertwining Clifford multiplication along an orientation-preserving isometry `f`,
-`q'(U⁺ ψ, U⁺ φ) = ⋀²f q(ψ, φ)`. -/
+/-- *Equivariance of the polarization of $`q`*, which is its real derivative: for a unitary
+equivalence {lean}`U` intertwining Clifford multiplication along an orientation-preserving isometry
+{lean}`f`, $`q'(U^+ \psi, U^+ \varphi) = \Lambda^2 f\, q(\psi, \varphi)`. -/
 theorem quadraticTwoFormPolar_positiveHalfSpinorsEquiv (hkl : 2 + 2 = finrank ℝ V)
     (hkl' : 2 + 2 = finrank ℝ V') (ψ φ : positiveHalfSpinors o ρ) :
     (quadraticTwoFormPolar o' ρ' hkl'

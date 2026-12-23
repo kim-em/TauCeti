@@ -11,55 +11,73 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Lp
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth plane vortex equation and its deformation complex
 
-Write a field as `x = (b₁, b₂, p, q)`, representing the imaginary connection
-`a = i (b₁ ds + b₂ dt)` and section `α = 2 (p + i q)`. The coefficient metric
-`|b|² + |δα|² / 4` is then the Euclidean metric on variations of `x`.
-Fields take values in `EuclideanSpace ℝ (Fin 4)` and equation defects in
-`EuclideanSpace ℝ (Fin 3)`, with these Euclidean coefficient norms.
-`sectionValue x` is the section `α` of a field `x`, and `sectionVariation F` is the variation
-of the section alone by `F`, with no connection part.
-`equation x` has three real components: the defect in
-`*iF_a = (1 - |α|²) / 8` and the real and imaginary parts of `∂bar_a α`.
-The convention is `∂bar_a α = (∇₁α + i ∇₂α) / 2`, with `∇ = d + a`.
-`phaseGauge` realizes the action of `exp (i f)`; its composition law holds for
-differentiable phases, and its first variation requires no phase regularity.
-Covariance of the equation requires `C²` phases. Where the section does not vanish,
-`∂bar_a α = 0` determines the connection from the section (`eq_of_forall_section_eq`).
-Where `∂bar_a α = 0`, the covariant derivative is complex linear,
-`d_a α (v) = v · d_a α (1)` (`covariantDerivative_eq_mul_of_equation_eq_zero`), so
-`|d_a α (v)| = |v| |d_a α (1)|` (`norm_covariantDerivative_eq_mul_of_equation_eq_zero`), and it
-controls the gradient of `|α|²` through `(∂_s |α|²)² + (∂_t |α|²)² = 4 |α|² |d_a α (1)|²`
-(`fderiv_normSq_apply_one_sq_add_apply_I_sq`), so `4 |α|² |d_a α (1)|² ≤ 2 |∇ |α|²|²`
-(`mul_sq_norm_covariantDerivative_one_le`) and `|d_a α (1)| ≤ |∇ |α|²|` where `|α|² ≥ 1 / 2`
-(`norm_covariantDerivative_one_le_norm_fderiv_normSq`).
+Write a field as $`x = (b_1, b_2, p, q)`, representing the imaginary connection
+$`a = i (b_1 \, ds + b_2 \, dt)` and section $`\alpha = 2 (p + i q)`. The coefficient metric
+$`|b|^2 + |\delta\alpha|^2 / 4` is then the Euclidean metric on variations of $`x`. Fields take
+values in {lean}`EuclideanSpace ℝ (Fin 4)` and equation defects in {lean}`EuclideanSpace ℝ (Fin 3)`,
+with these Euclidean coefficient norms. {forward_lean (ns := TauCeti.Vortex)}`sectionValue x` is the
+section $`\alpha` of a field $`x`, and {forward_lean (ns := TauCeti.Vortex)}`sectionVariation F` is
+the variation of the section alone by $`F`, with no connection part.
+{forward_lean (ns := TauCeti.Vortex)}`equation x` has three real components: the defect in
+$`{*}iF_a = (1 - |\alpha|^2) / 8` and the real and imaginary parts of $`\bar\partial_a \alpha`. The
+convention is $`\bar\partial_a \alpha = (\nabla_1 \alpha + i \nabla_2 \alpha) / 2`, with
+$`\nabla = d + a`. {forward (full := TauCeti.Vortex.phaseGauge)}`phaseGauge` realizes the action of
+$`\exp(i(f))`; its composition law holds for differentiable phases, and its first variation requires
+no phase regularity. Covariance of the equation requires $`C^2` phases. Where the section does not
+vanish, $`\bar\partial_a \alpha = 0` determines the connection from the section
+({forward (full := TauCeti.Vortex.eq_of_forall_section_eq)}`eq_of_forall_section_eq`). Where
+$`\bar\partial_a \alpha = 0`, the covariant derivative is complex linear,
+$`d_a \alpha (v) = v \cdot d_a \alpha (1)`
+({forward (full := TauCeti.Vortex.covariantDerivative_eq_mul_of_equation_eq_zero)}`covariantDerivative_eq_mul_of_equation_eq_zero`),
+so $`|d_a \alpha (v)| = |v| |d_a \alpha (1)|`
+({forward (full := TauCeti.Vortex.norm_covariantDerivative_eq_mul_of_equation_eq_zero)}`norm_covariantDerivative_eq_mul_of_equation_eq_zero`),
+and it controls the gradient of $`|\alpha|^2` through
+$`(\partial_s |\alpha|^2)^2 + (\partial_t |\alpha|^2)^2 = 4 |\alpha|^2 |d_a \alpha (1)|^2`
+({forward (full := TauCeti.Vortex.fderiv_normSq_apply_one_sq_add_apply_I_sq)}`fderiv_normSq_apply_one_sq_add_apply_I_sq`),
+so $`4 |\alpha|^2 |d_a \alpha (1)|^2 \le 2 |\nabla |\alpha|^2|^2`
+({forward (full := TauCeti.Vortex.mul_sq_norm_covariantDerivative_one_le)}`mul_sq_norm_covariantDerivative_one_le`)
+and $`|d_a \alpha (1)| \le |\nabla |\alpha|^2|` where $`|\alpha|^2 \ge 1 / 2`
+({forward (full := TauCeti.Vortex.norm_covariantDerivative_one_le_norm_fderiv_normSq)}`norm_covariantDerivative_one_le_norm_fderiv_normSq`).
 With the curvature equation, this linearity gives the energy density of a solution as
-`(65 / 64) (1 - |α|²)² + 2 |d_a α (1)|²` (`energyDensity_eq_of_equation_eq_zero`), so bounds on
-the modulus defect and on `|d_a α (1)|` bound it (`energyDensity_le_of_equation_eq_zero`); in
-particular it is continuous on a solution with continuous `b₁` and `C¹` section
-(`continuous_energyDensity_of_equation_eq_zero`).
+$`(65 / 64) (1 - |\alpha|^2)^2 + 2 |d_a \alpha (1)|^2`
+({forward (full := TauCeti.Vortex.energyDensity_eq_of_equation_eq_zero)}`energyDensity_eq_of_equation_eq_zero`),
+so bounds on the modulus defect and on $`|d_a \alpha (1)|` bound it
+({forward (full := TauCeti.Vortex.energyDensity_le_of_equation_eq_zero)}`energyDensity_le_of_equation_eq_zero`);
+in particular it is continuous on a solution with continuous $`b_1` and $`C^1` section
+({forward (full := TauCeti.Vortex.continuous_energyDensity_of_equation_eq_zero)}`continuous_energyDensity_of_equation_eq_zero`).
 
-`equation_add_smul` gives the exact quadratic expansion, whose quadratic remainder
-`quadraticTerm` is the diagonal of the bilinear map `quadraticTermBilinear` and is homogeneous of
-degree two under real weights (`quadraticTerm_fun_smul`), and `hasDerivAt_equation` identifies
-`linearizedEquation` as its first variation. For the
-charge-one infinitesimal gauge action `gaugeDirection x f`, the off-shell composition is
-`(0, -f * (equation x)₂, f * (equation x)₁)`. Consequently it vanishes at every
-solution, giving the differential-complex identity without a gauge-fixing assumption.
-For a family of fields `F_q` depending on a parameter, the section of the velocity
-`w ↦ ∂_v F_p (w)` is the velocity of the sections (`sectionValue_fderiv`), and if the family is
-jointly `C²` and solves the equation near `p`, its velocity solves the linearized equation
-(`linearizedEquation_fderiv_eq_zero`), by swapping the parameter and spatial derivatives
-(`TauCeti.fderiv_fderiv_slice_piLp_apply_comm`).
-The vacuum is `(0, 0, 1/2, 0)`; its linearization agrees with the last three rows of
-`vacuumOperator`. This is a smooth differential expression; no completed field space,
-Fredholm property or quotient construction is asserted.
+{forward (full := TauCeti.Vortex.equation_add_smul)}`equation_add_smul` gives the exact quadratic
+expansion, whose quadratic remainder {forward (full := TauCeti.Vortex.quadraticTerm)}`quadraticTerm`
+is the diagonal of the bilinear map
+{forward (full := TauCeti.Vortex.quadraticTermBilinear)}`quadraticTermBilinear` and is homogeneous
+of degree two under real weights
+({forward (full := TauCeti.Vortex.quadraticTerm_fun_smul)}`quadraticTerm_fun_smul`), and
+{forward (full := TauCeti.Vortex.hasDerivAt_equation)}`hasDerivAt_equation` identifies
+{forward (full := TauCeti.Vortex.linearizedEquation)}`linearizedEquation` as its first variation.
+For the charge-one infinitesimal gauge action
+{forward_lean (ns := TauCeti.Vortex)}`gaugeDirection x f`, the off-shell composition is
+$`(0, -f \cdot \operatorname{equation}(x)_2, f \cdot \operatorname{equation}(x)_1)`. Consequently it
+vanishes at every solution, giving the differential-complex identity without a gauge-fixing
+assumption. For a family of fields $`F_q` depending on a parameter, the section of the velocity
+$`w \mapsto \partial_v F_p (w)` is the velocity of the sections
+({forward (full := TauCeti.Vortex.sectionValue_fderiv)}`sectionValue_fderiv`), and if the family is
+jointly $`C^2` and solves the equation near $`p`, its velocity solves the linearized equation
+({forward (full := TauCeti.Vortex.linearizedEquation_fderiv_eq_zero)}`linearizedEquation_fderiv_eq_zero`),
+by swapping the parameter and spatial derivatives
+({name}`TauCeti.fderiv_fderiv_slice_piLp_apply_comm`). The vacuum is $`(0, 0, 1/2, 0)`; its
+linearization agrees with the last three rows of
+{forward_lean (ns := TauCeti.Vortex)}`vacuumOperator`. This is a smooth differential expression; no
+completed field space, Fredholm property or quotient construction is asserted.
 
-The normalization follows `TauCeti.Vortex.vacuumOperator` and A. Jaffe and C. H. Taubes,
-*Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980.
+The normalization follows {name}`TauCeti.Vortex.vacuumOperator` and A. Jaffe and C. H. Taubes,
+_Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980.
 -/
 
 public section
@@ -72,7 +90,7 @@ open Complex Filter
 open scoped Topology
 
 /-- The three real defects of the plane vortex equation in the coordinates
-`a = i (x₀ ds + x₁ dt)`, `α = 2 (x₂ + i x₃)`. -/
+$`a = i (x_0 \, ds + x_1 \, dt)`, $`\alpha = 2 (x_2 + i x_3)`. -/
 def equation (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : EuclideanSpace ℝ (Fin 3) :=
   !₂[fderiv ℝ (fun w ↦ x w 0) z I - fderiv ℝ (fun w ↦ x w 1) z 1 +
       (4 * (x z 2 ^ 2 + x z 3 ^ 2) - 1) / 8,
@@ -81,7 +99,7 @@ def equation (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : EuclideanSpace
     fderiv ℝ (fun w ↦ x w 3) z 1 + fderiv ℝ (fun w ↦ x w 2) z I +
       x z 0 * x z 2 - x z 1 * x z 3]
 
-/-- The actual section `α = 2(p + i q)` represented by a real vortex field. -/
+/-- The actual section $`\alpha = 2(p + i q)` represented by a real vortex field. -/
 def sectionValue (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : ℂ :=
   2 * ((x z 2 : ℂ) + (x z 3 : ℂ) * I)
 
@@ -89,26 +107,28 @@ def sectionValue (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : ℂ :=
 theorem sectionValue_apply (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     sectionValue x z = 2 * ((x z 2 : ℂ) + (x z 3 : ℂ) * I) := (rfl)
 
-/-- The real part of the section `α = 2 (p + i q)` is `2 p`. -/
+/-- The real part of the section $`\alpha = 2 (p + i q)` is $`2 p`. -/
 @[simp]
 theorem sectionValue_re (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     (sectionValue x z).re = 2 * x z 2 := by
   simp [sectionValue_apply]
 
-/-- The imaginary part of the section `α = 2 (p + i q)` is `2 q`. -/
+/-- The imaginary part of the section $`\alpha = 2 (p + i q)` is $`2 q`. -/
 @[simp]
 theorem sectionValue_im (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     (sectionValue x z).im = 2 * x z 3 := by
   simp [sectionValue_apply]
 
-/-- The real part of `conj α_x α_y` in the field coordinates: `4 (p_x p_y + q_x q_y)`. -/
+/-- The real part of $`\operatorname{conj}(\alpha_x, \alpha_y)` in the field coordinates:
+$`4 (p_x p_y + q_x q_y)`. -/
 theorem conj_sectionValue_mul_sectionValue_re (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     (starRingEnd ℂ (sectionValue x z) * sectionValue y z).re =
       4 * (x z 2 * y z 2 + x z 3 * y z 3) := by
   simp only [mul_re, conj_re, conj_im, sectionValue_re, sectionValue_im]
   ring
 
-/-- The imaginary part of `conj α_x α_y` in the field coordinates: `4 (p_x q_y - q_x p_y)`. -/
+/-- The imaginary part of $`\operatorname{conj}(\alpha_x, \alpha_y)` in the field coordinates:
+$`4 (p_x q_y - q_x p_y)`. -/
 theorem conj_sectionValue_mul_sectionValue_im (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     (starRingEnd ℂ (sectionValue x z) * sectionValue y z).im =
       4 * (x z 2 * y z 3 - x z 3 * y z 2) := by
@@ -136,8 +156,8 @@ theorem sectionValue_sub (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
   simp only [sectionValue_apply, Pi.sub_apply, PiLp.sub_apply, ofReal_sub]
   ring
 
-/-- The section is `c` exactly when the real section coordinates are `c.re / 2` and
-`c.im / 2`. -/
+/-- The section is {lean}`c` exactly when the real section coordinates are {lean}`c.re / 2` and
+{lean}`c.im / 2`. -/
 theorem sectionValue_eq_iff {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z c : ℂ} :
     sectionValue x z = c ↔ x z 2 = c.re / 2 ∧ x z 3 = c.im / 2 := by
   simp only [Complex.ext_iff, sectionValue_apply, mul_re, mul_im, add_re, add_im, ofReal_re,
@@ -176,8 +196,8 @@ theorem apply_eq_of_sectionValue_eq {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {
   · simp only [Fin.reduceFinMk, Fin.isValue]
     linarith
 
-/-- The **variation of the section alone** by `F`: zero connection variation and section
-variation `δα = F`, in the real coordinates of `TauCeti.Vortex.equation`. -/
+/-- The *variation of the section alone* by {lean}`F`: zero connection variation and section
+variation $`\delta\alpha = F`, in the real coordinates of {name}`TauCeti.Vortex.equation`. -/
 def sectionVariation (F : ℂ → ℂ) (z : ℂ) : EuclideanSpace ℝ (Fin 4) :=
   !₂[0, 0, (F z).re / 2, (F z).im / 2]
 
@@ -191,19 +211,19 @@ theorem sectionVariation_apply_zero (F : ℂ → ℂ) (z : ℂ) : sectionVariati
 theorem sectionVariation_apply_one (F : ℂ → ℂ) (z : ℂ) : sectionVariation F z 1 = 0 :=
   (rfl)
 
-/-- The real section component of the variation of the section alone by `F`. -/
+/-- The real section component of the variation of the section alone by {lean}`F`. -/
 @[simp]
 theorem sectionVariation_apply_two (F : ℂ → ℂ) (z : ℂ) :
     sectionVariation F z 2 = (F z).re / 2 :=
   (rfl)
 
-/-- The imaginary section component of the variation of the section alone by `F`. -/
+/-- The imaginary section component of the variation of the section alone by {lean}`F`. -/
 @[simp]
 theorem sectionVariation_apply_three (F : ℂ → ℂ) (z : ℂ) :
     sectionVariation F z 3 = (F z).im / 2 :=
   (rfl)
 
-/-- The section variation of `sectionVariation F` is `F`. -/
+/-- The section variation of {lean}`sectionVariation F` is {lean}`F`. -/
 @[simp]
 theorem sectionValue_sectionVariation (F : ℂ → ℂ) (z : ℂ) :
     sectionValue (sectionVariation F) z = F z := by
@@ -236,8 +256,8 @@ theorem sectionVariation_smul (r : ℝ) (F : ℂ → ℂ) :
   ext z i
   fin_cases i <;> simp [sectionVariation, mul_div_assoc]
 
-/-- A field is the variation of the section alone by `F` at a point exactly when its connection
-coordinates vanish there and its section is `F`. -/
+/-- A field is the variation of the section alone by {lean}`F` at a point exactly when its
+connection coordinates vanish there and its section is {lean}`F`. -/
 theorem eq_sectionVariation_iff {y : ℂ → EuclideanSpace ℝ (Fin 4)} {F : ℂ → ℂ} {z : ℂ} :
     y z = sectionVariation F z ↔ y z 0 = 0 ∧ y z 1 = 0 ∧ sectionValue y z = F z := by
   refine ⟨fun h ↦ ?_, fun ⟨h₀, h₁, hs⟩ ↦ apply_eq_of_sectionValue_eq h₀ h₁ (by simp [hs])⟩
@@ -245,7 +265,7 @@ theorem eq_sectionVariation_iff {y : ℂ → EuclideanSpace ℝ (Fin 4)} {F : �
     simp only [sectionValue_apply, h]
   simp [h, hs]
 
-/-- The variation of the section alone by a `Cⁿ` function is `Cⁿ`. -/
+/-- The variation of the section alone by a $`C^n` function is $`C^n`. -/
 theorem contDiff_sectionVariation {F : ℂ → ℂ} {n : WithTop ℕ∞} (hF : ContDiff ℝ n F) :
     ContDiff ℝ n (sectionVariation F) := by
   refine contDiff_euclidean.2 fun i ↦ ?_
@@ -255,39 +275,40 @@ theorem contDiff_sectionVariation {F : ℂ → ℂ} {n : WithTop ℕ∞} (hF : C
   · simpa [sectionVariation] using (reCLM.contDiff.comp hF).div_const 2
   · simpa [sectionVariation] using (imCLM.contDiff.comp hF).div_const 2
 
-/-- The squared modulus `|α|² = 4 (p² + q²)` of the section in the real field coordinates. -/
+/-- The squared modulus $`|\alpha|^2 = 4 (p^2 + q^2)` of the section in the real field coordinates.
+-/
 theorem sq_norm_sectionValue (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     ‖sectionValue x z‖ ^ 2 = 4 * (x z 2 ^ 2 + x z 3 ^ 2) := by
   rw [sectionValue_apply, ← normSq_eq_norm_sq, normSq_apply]
   simp only [mul_re, mul_im, add_re, add_im, ofReal_re, ofReal_im, I_re, I_im, re_ofNat, im_ofNat]
   ring
 
-/-- The squared modulus `|α|² = 4 (p² + q²)` of the section, as `Complex.normSq`. -/
+/-- The squared modulus $`|\alpha|^2 = 4 (p^2 + q^2)` of the section, as {name}`Complex.normSq`. -/
 theorem normSq_sectionValue (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     normSq (sectionValue x z) = 4 * (x z 2 ^ 2 + x z 3 ^ 2) := by
   rw [normSq_eq_norm_sq, sq_norm_sectionValue]
 
-/-- A lower bound `c² < 4 (p² + q²)` on the squared modulus of the section in the real field
-coordinates bounds its modulus: `c < |α|`. -/
+/-- A lower bound $`c^2 < 4 (p^2 + q^2)` on the squared modulus of the section in the real field
+coordinates bounds its modulus: $`c < |\alpha|`. -/
 theorem lt_norm_sectionValue_of_sq_lt {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ} {c : ℝ}
     (h : c ^ 2 < 4 * (x z 2 ^ 2 + x z 3 ^ 2)) : c < ‖sectionValue x z‖ :=
   lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) (by rwa [sq_norm_sectionValue])
 
-/-- The potential `P = |α|² / 4` in terms of the section `α`. -/
+/-- The potential $`P = |\alpha|^2 / 4` in terms of the section $`\alpha`. -/
 theorem ofReal_sq_add_sq_eq_conj_sectionValue_mul_sectionValue_div_four
     (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     ((x z 2 ^ 2 + x z 3 ^ 2 : ℝ) : ℂ) =
       starRingEnd ℂ (sectionValue x z) * sectionValue x z / 4 := by
   apply Complex.ext <;> simp [sectionValue_apply, sq] <;> ring
 
-/-- The section of a field is bounded by the field: `|α| ≤ 2 |x|`. -/
+/-- The section of a field is bounded by the field: $`|\alpha| \le 2 |x|`. -/
 theorem norm_sectionValue_le (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     ‖sectionValue x z‖ ≤ 2 * ‖x z‖ := by
   rw [← sq_le_sq₀ (norm_nonneg _) (by positivity), sq_norm_sectionValue, mul_pow,
     EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_four]
   nlinarith [sq_nonneg (x z 0), sq_nonneg (x z 1)]
 
-/-- The section of a field is bounded by its section coordinates: `|α| ≤ 2 (|p| + |q|)`. -/
+/-- The section of a field is bounded by its section coordinates: $`|\alpha| \le 2 (|p| + |q|)`. -/
 theorem norm_sectionValue_le_two_mul_abs_add_abs (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     ‖sectionValue x z‖ ≤ 2 * (|x z 2| + |x z 3|) := by
   rw [sectionValue_apply, norm_mul, Complex.norm_two]
@@ -295,7 +316,7 @@ theorem norm_sectionValue_le_two_mul_abs_add_abs (x : ℂ → EuclideanSpace ℝ
   refine (norm_add_le _ _).trans ?_
   rw [norm_mul, norm_I, mul_one, norm_real, norm_real, Real.norm_eq_abs, Real.norm_eq_abs]
 
-/-- The section of a field vanishes exactly where `p ^ 2 + q ^ 2` does, for `p, q` its real
+/-- The section of a field vanishes exactly where $`p^2 + q^2` does, for $`p, q` its real
 coordinates. -/
 theorem sectionValue_eq_zero_iff (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     sectionValue x z = 0 ↔ x z 2 ^ 2 + x z 3 ^ 2 = 0 := by
@@ -311,8 +332,9 @@ theorem tendsto_sectionValue_zero {l : Filter ℂ} {x : ℂ → EuclideanSpace �
   simp only [PiLp.zero_apply, ofReal_zero, zero_mul, add_zero, mul_zero] at this
   exact this.congr fun z ↦ (sectionValue_apply x z).symm
 
-/-- The end framing `α(z) · phase(z) → 1`, with `|phase| → 1` at infinity, gives the section
-modulus `|α|` tending to one at infinity. -/
+/-- The end framing $`\alpha(z) \cdot \operatorname{phase}(z) \to 1`, with
+$`|\operatorname{phase}| \to 1` at infinity, gives the section modulus $`|\alpha|` tending to one at
+infinity. -/
 theorem tendsto_norm_sectionValue_of_tendsto_sectionValue_mul {phase : ℂ → ℂ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hphase : Filter.Tendsto (fun z ↦ ‖phase z‖) (Filter.cocompact ℂ) (nhds 1))
@@ -324,8 +346,9 @@ theorem tendsto_norm_sectionValue_of_tendsto_sectionValue_mul {phase : ℂ → �
   filter_upwards [hphase.eventually_ne one_ne_zero] with z hz
   rw [Pi.div_apply, norm_mul, mul_div_cancel_right₀ _ hz]
 
-/-- The end framing `α(z) · phase(z) → 1`, with `|phase| → 1` at infinity, gives the squared modulus
-`|α|² = 4 (p² + q²)` tending to one at infinity. -/
+/-- The end framing $`\alpha(z) \cdot \operatorname{phase}(z) \to 1`, with
+$`|\operatorname{phase}| \to 1` at infinity, gives the squared modulus $`|\alpha|^2 = 4 (p^2 + q^2)`
+tending to one at infinity. -/
 theorem tendsto_normSq_of_tendsto_sectionValue_mul {phase : ℂ → ℂ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hphase : Filter.Tendsto (fun z ↦ ‖phase z‖) (Filter.cocompact ℂ) (nhds 1))
@@ -334,20 +357,20 @@ theorem tendsto_normSq_of_tendsto_sectionValue_mul {phase : ℂ → ℂ}
   simpa only [sq_norm_sectionValue, one_pow] using
     (tendsto_norm_sectionValue_of_tendsto_sectionValue_mul hphase hfr).pow 2
 
-/-- The inverse degree-`m` phase `((z / |z|) ^ m)⁻¹` has unit modulus away from the origin, so in
-particular eventually at infinity. -/
+/-- The inverse degree-{lean}`m` phase $`((z / |z|)^m)^{-1}` has unit modulus away from the origin,
+so in particular eventually at infinity. -/
 theorem eventually_norm_inv_phase_eq_one (m : ℕ) :
     ∀ᶠ z : ℂ in cocompact ℂ, ‖((z / (‖z‖ : ℂ)) ^ m)⁻¹‖ = 1 := by
   filter_upwards [(isCompact_singleton (x := (0 : ℂ))).compl_mem_cocompact] with z hz
   simp [norm_inv, norm_pow, norm_ne_zero_iff.mpr hz]
 
-/-- The modulus of the inverse degree-`m` winding phase tends to one at infinity. -/
+/-- The modulus of the inverse degree-{lean}`m` winding phase tends to one at infinity. -/
 theorem tendsto_norm_inv_phase (m : ℕ) :
     Tendsto (fun z : ℂ ↦ ‖((z / (‖z‖ : ℂ)) ^ m)⁻¹‖) (cocompact ℂ) (𝓝 1) :=
   tendsto_const_nhds.congr' ((eventually_norm_inv_phase_eq_one m).mono fun _ h ↦ h.symm)
 
-/-- A field whose section has the degree-`m` end framing `α(z) (z / |z|)^(-m) → 1` has section
-modulus `|α|` tending to one at infinity. -/
+/-- A field whose section has the degree-{lean}`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1` has
+section modulus $`|\alpha|` tending to one at infinity. -/
 theorem tendsto_norm_sectionValue_of_tendsto_sectionValue_mul_inv_pow {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hframe : Filter.Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹)
@@ -355,8 +378,8 @@ theorem tendsto_norm_sectionValue_of_tendsto_sectionValue_mul_inv_pow {m : ℕ}
     Filter.Tendsto (fun z ↦ ‖sectionValue x z‖) (Filter.cocompact ℂ) (nhds 1) :=
   tendsto_norm_sectionValue_of_tendsto_sectionValue_mul (tendsto_norm_inv_phase m) hframe
 
-/-- A field whose section has the degree-`m` end framing `α(z) (z / |z|)^(-m) → 1` has squared
-modulus `|α|² = 4 (p² + q²)` tending to one at infinity. -/
+/-- A field whose section has the degree-{lean}`m` end framing $`\alpha(z) (z / |z|)^{-m} \to 1` has
+squared modulus $`|\alpha|^2 = 4 (p^2 + q^2)` tending to one at infinity. -/
 theorem tendsto_normSq_of_tendsto_sectionValue_mul_inv_pow {m : ℕ}
     {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hframe : Filter.Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹)
@@ -364,23 +387,23 @@ theorem tendsto_normSq_of_tendsto_sectionValue_mul_inv_pow {m : ℕ}
     Filter.Tendsto (fun z ↦ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) (Filter.cocompact ℂ) (nhds 1) :=
   tendsto_normSq_of_tendsto_sectionValue_mul (tendsto_norm_inv_phase m) hframe
 
-/-- The section with its real coordinates composed with `ofRealCLM`, the form used to compute its
-regularity and derivative. -/
+/-- The section with its real coordinates composed with {name}`ofRealCLM`, the form used to compute
+its regularity and derivative. -/
 private theorem sectionValue_eq_ofRealCLM (x : ℂ → EuclideanSpace ℝ (Fin 4)) :
     sectionValue x = fun w ↦ 2 * ((ofRealCLM ∘ fun w ↦ x w 2) w +
       (ofRealCLM ∘ fun w ↦ x w 3) w * I) := by
   funext w
   simp only [sectionValue_apply, Function.comp_apply, ofRealCLM_apply]
 
-/-- The squared modulus `|α|² = 4 (p² + q²)` is as regular as the real coordinates of the
+/-- The squared modulus $`|\alpha|^2 = 4 (p^2 + q^2)` is as regular as the real coordinates of the
 section. -/
 theorem contDiff_normSq {x : ℂ → EuclideanSpace ℝ (Fin 4)} {n : WithTop ℕ∞}
     (hp : ContDiff ℝ n (fun w ↦ x w 2)) (hq : ContDiff ℝ n (fun w ↦ x w 3)) :
     ContDiff ℝ n (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) :=
   contDiff_const.mul ((hp.pow 2).add (hq.pow 2))
 
-/-- The derivative of the squared modulus `|α|² = 4 (p² + q²)` in terms of those of the real
-coordinates of the section: `d |α|² (v) = 8 (p ∂_v p + q ∂_v q)`. -/
+/-- The derivative of the squared modulus $`|\alpha|^2 = 4 (p^2 + q^2)` in terms of those of the
+real coordinates of the section: $`d |\alpha|^2 (v) = 8 (p \, \partial_v p + q \, \partial_v q)`. -/
 theorem fderiv_normSq_apply {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (v : ℂ) :
@@ -392,7 +415,7 @@ theorem fderiv_normSq_apply {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     nsmul_eq_mul, Nat.cast_ofNat]
   ring
 
-/-- The section `α = 2 (p + i q)` is as regular as its real coordinates. -/
+/-- The section $`\alpha = 2 (p + i q)` is as regular as its real coordinates. -/
 theorem contDiff_sectionValue {x : ℂ → EuclideanSpace ℝ (Fin 4)} {n : WithTop ℕ∞}
     (hp : ContDiff ℝ n (fun w ↦ x w 2)) (hq : ContDiff ℝ n (fun w ↦ x w 3)) :
     ContDiff ℝ n (sectionValue x) := by
@@ -406,7 +429,7 @@ theorem continuous_sectionValue {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : C
   (contDiff_sectionValue (n := 0) (contDiff_zero.2 ((EuclideanSpace.proj 2).continuous.comp hx))
     (contDiff_zero.2 ((EuclideanSpace.proj 3).continuous.comp hx))).continuous
 
-/-- The section `α = 2 (p + i q)` is differentiable wherever its real coordinates are. -/
+/-- The section $`\alpha = 2 (p + i q)` is differentiable wherever its real coordinates are. -/
 theorem differentiableAt_sectionValue {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) :
     DifferentiableAt ℝ (sectionValue x) z := by
@@ -422,7 +445,7 @@ theorem differentiableAt_sectionValue_of_differentiableAt
     ((EuclideanSpace.proj (𝕜 := ℝ) (2 : Fin 4)).differentiableAt.comp z hx :)
     ((EuclideanSpace.proj (𝕜 := ℝ) (3 : Fin 4)).differentiableAt.comp z hx :)
 
-/-- The section of a field `C^n` at a point is `C^n` there. -/
+/-- The section of a field $`C^n` at a point is $`C^n` there. -/
 theorem contDiffAt_sectionValue_of_contDiffAt {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     {n : WithTop ℕ∞} (hx : ContDiffAt ℝ n x z) : ContDiffAt ℝ n (sectionValue x) z := by
   have hi (i : Fin 4) : ContDiffAt ℝ n (fun w ↦ ((x w i : ℝ) : ℂ)) z :=
@@ -433,12 +456,13 @@ theorem contDiffAt_sectionValue_of_contDiffAt {x : ℂ → EuclideanSpace ℝ (F
   rw [h]
   exact contDiffAt_const.mul ((hi 2).add ((hi 3).mul contDiffAt_const))
 
-/-- The section of a `C^n` field is `C^n`. -/
+/-- The section of a $`C^n` field is $`C^n`. -/
 theorem contDiff_sectionValue_of_contDiff {x : ℂ → EuclideanSpace ℝ (Fin 4)} {n : WithTop ℕ∞}
     (hx : ContDiff ℝ n x) : ContDiff ℝ n (sectionValue x) :=
   contDiff_iff_contDiffAt.2 fun _ ↦ contDiffAt_sectionValue_of_contDiffAt hx.contDiffAt
 
-/-- The derivative of the section `α = 2 (p + i q)` in terms of those of its real coordinates. -/
+/-- The derivative of the section $`\alpha = 2 (p + i q)` in terms of those of its real coordinates.
+-/
 theorem fderiv_sectionValue_apply {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (v : ℂ) :
@@ -452,9 +476,10 @@ theorem fderiv_sectionValue_apply {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : 
     ofRealCLM_apply, smul_eq_mul]
   ring
 
-/-- **The section of the velocity of a family of fields is the velocity of its sections.** If the
-fields `F_q` are differentiable in the parameter at `p` at the point `z`, then the section of the
-velocity `w ↦ ∂_v F_p (w)` at `z` is the derivative of `q ↦ α_q (z)` at `p` in the direction `v`. -/
+/-- *The section of the velocity of a family of fields is the velocity of its sections.* If the
+fields $`F_q` are differentiable in the parameter at {lean}`p` at the point {lean}`z`, then the
+section of the velocity $`w \mapsto \partial_v F_p (w)` at {lean}`z` is the derivative of
+$`q \mapsto \alpha_q (z)` at {lean}`p` in the direction {lean}`v`. -/
 theorem sectionValue_fderiv {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {F : P → ℂ → EuclideanSpace ℝ (Fin 4)} {p : P} {z : ℂ}
     (hF : DifferentiableAt ℝ (fun q ↦ F q z) p) (v : P) :
@@ -472,8 +497,8 @@ theorem sectionValue_fderiv {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ 
     (S.hasFDerivAt.comp p hF.hasFDerivAt).fderiv, ContinuousLinearMap.comp_apply, hS,
     sectionValue_apply]
 
-/-- Where the section is nonzero, its modulus `|α| = √|α|²` is differentiable, with derivative
-`d |α|² / (2 |α|)`. -/
+/-- Where the section is nonzero, its modulus $`|\alpha| = \sqrt{|\alpha|^2}` is differentiable,
+with derivative $`d |\alpha|^2 / (2 |\alpha|)`. -/
 theorem hasFDerivAt_norm_sectionValue {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hα : sectionValue x z ≠ 0) :
@@ -486,8 +511,8 @@ theorem hasFDerivAt_norm_sectionValue {x : ℂ → EuclideanSpace ℝ (Fin 4)} {
     (by rw [← sq_norm_sectionValue]; exact pow_ne_zero 2 (norm_ne_zero_iff.mpr hα))
   simpa only [hsqrt] using h
 
-/-- Where `|α|² ≥ 1 / 4`, the derivative of the modulus `|α|` of the section is at most that of
-`|α|²`. -/
+/-- Where $`|\alpha|^2 \ge 1 / 4`, the derivative of the modulus $`|\alpha|` of the section is at
+most that of $`|\alpha|^2`. -/
 theorem norm_fderiv_norm_sectionValue_le {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hquarter : 1 / 4 ≤ 4 * (x z 2 ^ 2 + x z 3 ^ 2)) :
@@ -502,7 +527,7 @@ theorem norm_fderiv_norm_sectionValue_le {x : ℂ → EuclideanSpace ℝ (Fin 4)
   linarith
 
 /-- The derivative of a field is controlled by those of its connection coefficients and of its
-section: `‖D x‖ ≤ ‖D b₁‖ + ‖D b₂‖ + ‖D α‖ / 2`. -/
+section: $`\|D x\| \le \|D b_1\| + \|D b_2\| + \|D \alpha\| / 2`. -/
 theorem norm_fderiv_le_add_norm_fderiv_sectionValue (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     ‖fderiv ℝ x z‖ ≤ ‖fderiv ℝ (fun w ↦ x w 0) z‖ + ‖fderiv ℝ (fun w ↦ x w 1) z‖ +
       ‖fderiv ℝ (sectionValue x) z‖ / 2 := by
@@ -540,8 +565,8 @@ theorem norm_fderiv_le_add_norm_fderiv_sectionValue (x : ℂ → EuclideanSpace 
         (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 hsq
     _ = _ := by ring
 
-/-- The covariant derivative `d_a α`, with the charge-one connection `a = i(b₁ ds + b₂ dt)`.
-The argument `v` is an actual real tangent vector to the plane. -/
+/-- The covariant derivative $`d_a \alpha`, with the charge-one connection
+$`a = i(b_1 ds + b_2 dt)`. The argument {lean}`v` is an actual real tangent vector to the plane. -/
 def covariantDerivative (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z v : ℂ) : ℂ :=
   fderiv ℝ (sectionValue x) z v +
     I * ((x z 0 * v.re + x z 1 * v.im : ℝ) : ℂ) * sectionValue x z
@@ -552,7 +577,7 @@ theorem covariantDerivative_apply (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z v 
       I * ((x z 0 * v.re + x z 1 * v.im : ℝ) : ℂ) * sectionValue x z := (rfl)
 
 /-- The covariant derivative is real-linear in the tangent vector, so it is determined by its
-values on the coordinate frame `(1, i)`. -/
+values on the coordinate frame $`(1, i)`. -/
 theorem covariantDerivative_eq_re_mul_add_im_mul (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z v : ℂ) :
     covariantDerivative x z v =
       v.re * covariantDerivative x z 1 + v.im * covariantDerivative x z I := by
@@ -563,8 +588,9 @@ theorem covariantDerivative_eq_re_mul_add_im_mul (x : ℂ → EuclideanSpace ℝ
   push_cast
   ring
 
-/-- The covariant derivative `∇₁ α` in the real field coordinates: for a field differentiable at
-`z`, `∇₁ α = 2 ((∂₁ p - b₁ q) + i (∂₁ q + b₁ p))`. -/
+/-- The covariant derivative $`\nabla_1 \alpha` in the real field coordinates: for a field
+differentiable at {lean}`z`,
+$`\nabla_1 \alpha = 2 ((\partial_1 p - b_1 q) + i (\partial_1 q + b_1 p))`. -/
 theorem covariantDerivative_one_eq {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hx : DifferentiableAt ℝ x z) :
     covariantDerivative x z 1 =
@@ -582,7 +608,7 @@ theorem covariantDerivative_one_eq {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z :
   linear_combination (2 * (x z 0 : ℂ) * (x z 3 : ℂ)) * I_sq
 
 /-- The real part of the covariant derivative in the real field coordinates:
-`Re ∇_v α = 2 (∂_v p - b(v) q)`. -/
+$`\operatorname{Re} \nabla_v \alpha = 2 (\partial_v p - b(v) q)`. -/
 theorem covariantDerivative_re {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (v : ℂ) :
@@ -592,7 +618,7 @@ theorem covariantDerivative_re {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ
   ring
 
 /-- The imaginary part of the covariant derivative in the real field coordinates:
-`Im ∇_v α = 2 (∂_v q + b(v) p)`. -/
+$`\operatorname{Im} \nabla_v \alpha = 2 (\partial_v q + b(v) p)`. -/
 theorem covariantDerivative_im {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (v : ℂ) :
@@ -601,7 +627,7 @@ theorem covariantDerivative_im {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ
   simp [covariantDerivative_apply, fderiv_sectionValue_apply hp hq, sectionValue_apply]
   ring
 
-/-- The covariant derivative of the section of a `C¹` field in a fixed direction is
+/-- The covariant derivative of the section of a $`C^1` field in a fixed direction is
 continuous. -/
 theorem continuous_covariantDerivative {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : ContDiff ℝ 1 x)
     (v : ℂ) : Continuous fun z ↦ covariantDerivative x z v := by
@@ -612,8 +638,8 @@ theorem continuous_covariantDerivative {x : ℂ → EuclideanSpace ℝ (Fin 4)} 
       ((hxi 3).differentiable one_ne_zero _)]
   fun_prop
 
-/-- The covariant derivative of the section along `1` is continuous when `b₁` is continuous and
-the section is `C¹`; it does not involve `b₂`. -/
+/-- The covariant derivative of the section along $`1` is continuous when $`b_1` is continuous and
+the section is $`C^1`; it does not involve $`b_2`. -/
 theorem continuous_covariantDerivative_one {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hb : Continuous (fun w ↦ x w 0))
     (hp : ContDiff ℝ 1 (fun w ↦ x w 2)) (hq : ContDiff ℝ 1 (fun w ↦ x w 3)) :
@@ -624,17 +650,17 @@ theorem continuous_covariantDerivative_one {x : ℂ → EuclideanSpace ℝ (Fin 
   simp only [covariantDerivative_apply, one_re, one_im, mul_one, mul_zero, add_zero]
   exact h.add ((continuous_const.mul (continuous_ofReal.comp hb)).mul hα.continuous)
 
-/-- The real curvature coefficient: `F_a = i curvature ds ∧ dt`. -/
+/-- The real curvature coefficient: $`F_a = i \operatorname{curvature} \, ds \wedge dt`. -/
 def curvature (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : ℝ :=
   fderiv ℝ (fun w ↦ x w 1) z 1 - fderiv ℝ (fun w ↦ x w 0) z I
 
-/-- The curvature coefficient in the oriented coordinate frame `(1, i)`. -/
+/-- The curvature coefficient in the oriented coordinate frame $`(1, i)`. -/
 theorem curvature_apply (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     curvature x z = fderiv ℝ (fun w ↦ x w 1) z 1 -
       fderiv ℝ (fun w ↦ x w 0) z I := (rfl)
 
-/-- The physical energy density `|F_a|² + |d_a α|² + (1 - |α|²)²` in the Euclidean plane.
-No finite-energy condition is built into a field's type. -/
+/-- The physical energy density $`|F_a|^2 + |d_a \alpha|^2 + (1 - |\alpha|^2)^2` in the Euclidean
+plane. No finite-energy condition is built into a field's type. -/
 def energyDensity (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : ℝ :=
   curvature x z ^ 2 + ‖covariantDerivative x z 1‖ ^ 2 +
     ‖covariantDerivative x z I‖ ^ 2 + (1 - ‖sectionValue x z‖ ^ 2) ^ 2
@@ -644,8 +670,10 @@ theorem energyDensity_apply (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     energyDensity x z = curvature x z ^ 2 + ‖covariantDerivative x z 1‖ ^ 2 +
       ‖covariantDerivative x z I‖ ^ 2 + (1 - ‖sectionValue x z‖ ^ 2) ^ 2 := (rfl)
 
-/-- The first-order linearization of `equation` at the field `x`, applied to a variation `y`.
-The coordinates of `y` represent `δa = i (y₀ ds + y₁ dt)` and `δα = 2 (y₂ + i y₃)`. -/
+/-- The first-order linearization of {name}`equation` at the field {lean}`x`, applied to a variation
+{lean}`y`. The coordinates of {lean}`y` represent $`\delta a = i (y_0 \, ds + y_1 \, dt)` and
+$`\delta\alpha = 2 (y_2 + i y_3)`.
+-/
 def linearizedEquation (x y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
     EuclideanSpace ℝ (Fin 3) :=
   !₂[fderiv ℝ (fun w ↦ y w 0) z I - fderiv ℝ (fun w ↦ y w 1) z 1 +
@@ -661,20 +689,21 @@ def quadraticTerm (y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) : Euclidean
     -y z 0 * y z 3 - y z 1 * y z 2,
     y z 0 * y z 2 - y z 1 * y z 3]
 
-/-- The infinitesimal charge-one gauge action of `i f`: `δa = -i df`, `δα = i f α`. -/
+/-- The infinitesimal charge-one gauge action of $`i f`: $`\delta a = -i \, df`,
+$`\delta\alpha = i f \alpha`. -/
 def gaugeDirection (x : ℂ → EuclideanSpace ℝ (Fin 4)) (f : ℂ → ℝ) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   !₂[-fderiv ℝ f z 1, -fderiv ℝ f z I, -f z * x z 3, f z * x z 2]
 
-/-- The gauge transformation with phase `exp (i f)`, in real field coordinates.
-Its connection part is `a - i df` and its section part is `exp (i f) α`. -/
+/-- The gauge transformation with phase $`\exp(i(f))`, in real field coordinates.
+Its connection part is $`a - i \, df` and its section part is $`\exp(i(f), \alpha)`. -/
 def phaseGauge (x : ℂ → EuclideanSpace ℝ (Fin 4)) (f : ℂ → ℝ) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   !₂[x z 0 - fderiv ℝ f z 1, x z 1 - fderiv ℝ f z I,
     Real.cos (f z) * x z 2 - Real.sin (f z) * x z 3,
     Real.sin (f z) * x z 2 + Real.cos (f z) * x z 3]
 
-/-- The normalized vacuum field, with zero connection and section `α = 1`. -/
+/-- The normalized vacuum field, with zero connection and section $`\alpha = 1`. -/
 def vacuumField (_ : ℂ) : EuclideanSpace ℝ (Fin 4) := !₂[0, 0, 1 / 2, 0]
 
 /-- The curvature defect of the vortex equation. -/
@@ -698,9 +727,9 @@ theorem equation_apply_two (x : ℂ → EuclideanSpace ℝ (Fin 4)) (z : ℂ) :
       x z 0 * x z 2 - x z 1 * x z 3 := by
   rfl
 
-/-- In the real field coordinates, `2 ∂bar_a α = ∇₁ α + i ∇₂ α` is twice the complex-equation
-defect: `∇₁ α + i ∇₂ α = 2 (E₁ + i E₂)`, where `E₁` and `E₂` are the second and third components
-of `TauCeti.Vortex.equation`. -/
+/-- In the real field coordinates, $`2 \bar\partial_a \alpha = \nabla_1 \alpha + i \nabla_2 \alpha`
+is twice the complex-equation defect: $`\nabla_1 \alpha + i \nabla_2 \alpha = 2 (E_1 + i E_2)`,
+where $`E_1` and $`E_2` are the second and third components of {name}`TauCeti.Vortex.equation`. -/
 theorem covariantDerivative_one_add_I_mul_covariantDerivative_I {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {z : ℂ} (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) :
@@ -715,7 +744,7 @@ theorem equation_congr_nhds {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
   have hi (i : Fin 4) : (fun w ↦ x w i) =ᶠ[𝓝 z] fun w ↦ y w i := h.mono fun w hw ↦ by simp only [hw]
   simp only [equation, h.eq_of_nhds, (hi _).fderiv_eq]
 
-/-- The vortex defects of a `Cⁿ⁺¹` field form a `Cⁿ` field. -/
+/-- The vortex defects of a $`C^{n+1}` field form a $`C^n` field. -/
 theorem contDiff_equation {x : ℂ → EuclideanSpace ℝ (Fin 4)} {n m : WithTop ℕ∞}
     (hx : ContDiff ℝ n x) (hmn : m + 1 ≤ n) : ContDiff ℝ m (equation x) := by
   have hc (i : Fin 4) : ContDiff ℝ n (fun w ↦ x w i) :=
@@ -734,8 +763,9 @@ theorem contDiff_equation {x : ℂ → EuclideanSpace ℝ (Fin 4)} {n m : WithTo
   · simp only [Fin.reduceFinMk, equation_apply_two]
     exact (((hd 3 1).add (hd 2 I)).add ((hv 0).mul (hv 2))).sub ((hv 1).mul (hv 3))
 
-/-- At a solution of the vortex equation the curvature coefficient `∂₁ b₂ - ∂₂ b₁` of
-`F_a = i (∂₁ b₂ - ∂₂ b₁) ds ∧ dt` is `-(1 - |α|²) / 8`. -/
+/-- At a solution of the vortex equation the curvature coefficient
+$`\partial_1 b_2 - \partial_2 b_1` of $`F_a = i (\partial_1 b_2 - \partial_2 b_1) \, ds \wedge dt`
+is $`-(1 - |\alpha|^2) / 8`. -/
 theorem curvature_eq_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hsol : equation x z = 0) :
     fderiv ℝ (fun w ↦ x w 1) z 1 - fderiv ℝ (fun w ↦ x w 0) z I =
@@ -744,8 +774,8 @@ theorem curvature_eq_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)
   simp only [equation_apply_zero, PiLp.zero_apply] at h
   linarith
 
-/-- Where the holomorphicity rows `∂bar_a α = 0` hold, the covariant derivative is complex linear
-in the tangent vector: `d_a α (v) = v · d_a α (1)`. -/
+/-- Where the holomorphicity rows $`\bar\partial_a \alpha = 0` hold, the covariant derivative is
+complex linear in the tangent vector: $`d_a \alpha (v) = v \cdot d_a \alpha (1)`. -/
 theorem covariantDerivative_eq_mul_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0) (v : ℂ) :
@@ -761,7 +791,9 @@ theorem covariantDerivative_eq_mul_of_equation_eq_zero {x : ℂ → EuclideanSpa
       (v.re + v.im * I) * covariantDerivative x z 1 := by ring
     _ = v * covariantDerivative x z 1 := by rw [re_add_im]
 
-/-- Where the holomorphicity rows `∂bar_a α = 0` hold, `|d_a α (v)| = |v| |d_a α (1)|`. -/
+/-- Where the holomorphicity rows $`\bar\partial_a \alpha = 0` hold,
+$`|d_a \alpha (v)| = |v| |d_a \alpha (1)|`.
+-/
 theorem norm_covariantDerivative_eq_mul_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {z : ℂ} (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) (h₁ : equation x z 1 = 0)
@@ -769,9 +801,11 @@ theorem norm_covariantDerivative_eq_mul_of_equation_eq_zero {x : ℂ → Euclide
     ‖covariantDerivative x z v‖ = ‖v‖ * ‖covariantDerivative x z 1‖ := by
   rw [covariantDerivative_eq_mul_of_equation_eq_zero hp hq h₁ h₂ v, norm_mul]
 
-/-- At a solution of the vortex equation the energy density is determined by the modulus defect
-and one covariant derivative: `|F_a|² + |d_a α|² + (1 - |α|²)² = (65 / 64) (1 - |α|²)² +
-2 |d_a α (1)|²`, since `curvature = -(1 - |α|²) / 8` and `|d_a α (i)| = |d_a α (1)|`. -/
+/-- At a solution of the vortex equation the energy density is determined by the modulus defect and
+one covariant derivative:
+$`|F_a|^2 + |d_a \alpha|^2 + (1 - |\alpha|^2)^2 = (65 / 64) (1 - |\alpha|^2)^2 + 2 |d_a \alpha (1)|^2`,
+since $`\operatorname{curvature} = -(1 - |\alpha|^2) / 8` and
+$`|d_a \alpha (i)| = |d_a \alpha (1)|`. -/
 theorem energyDensity_eq_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hsol : equation x z = 0) :
@@ -782,9 +816,9 @@ theorem energyDensity_eq_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fi
       (by simp [hsol]) (by simp [hsol]) I, norm_mul, norm_I, one_mul]
   ring
 
-/-- At a solution of the vortex equation, bounds `0 ≤ 1 - |α|² ≤ A` on the modulus defect and
-`|d_a α (1)| ≤ B` on one covariant derivative bound the energy density by
-`(65 / 64) A² + 2 B²` (`energyDensity_eq_of_equation_eq_zero`). -/
+/-- At a solution of the vortex equation, bounds $`0 \le 1 - |\alpha|^2 \le A` on the modulus defect
+and $`|d_a \alpha (1)| \le B` on one covariant derivative bound the energy density by
+$`(65 / 64) A^2 + 2 B^2` ({name}`energyDensity_eq_of_equation_eq_zero`). -/
 theorem energyDensity_le_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     {A B : ℝ} (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) (hsol : equation x z = 0)
@@ -796,9 +830,9 @@ theorem energyDensity_le_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fi
   have := pow_le_pow_left₀ (norm_nonneg _) hcov 2
   linarith
 
-/-- On a vortex whose `b₁` is continuous and whose section is `C¹`, the energy density is
-continuous: the equation gives `|d_a α (i)| = |d_a α (1)|` and `curvature = -(1 - |α|²) / 8`,
-neither of which involves `b₂`. -/
+/-- On a vortex whose $`b_1` is continuous and whose section is $`C^1`, the energy density is
+continuous: the equation gives $`|d_a \alpha (i)| = |d_a \alpha (1)|` and
+$`\operatorname{curvature} = -(1 - |\alpha|^2) / 8`, neither of which involves $`b_2`. -/
 theorem continuous_energyDensity_of_equation_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hb : Continuous (fun w ↦ x w 0))
     (hp : ContDiff ℝ 1 (fun w ↦ x w 2)) (hq : ContDiff ℝ 1 (fun w ↦ x w 3))
@@ -813,7 +847,8 @@ theorem continuous_energyDensity_of_equation_eq_zero {x : ℂ → EuclideanSpace
   have := continuous_covariantDerivative_one hb hp hq
   fun_prop
 
-/-- The squared modulus of `d_a α (1) = 2 ((∂_s p - b₁ q) + i (∂_s q + b₁ p))`. -/
+/-- The squared modulus of
+$`d_a \alpha (1) = 2 ((\partial_s p - b_1 q) + i (\partial_s q + b_1 p))`. -/
 theorem sq_norm_covariantDerivative_one {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) :
     ‖covariantDerivative x z 1‖ ^ 2 =
@@ -825,8 +860,9 @@ theorem sq_norm_covariantDerivative_one {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     ofReal_re, ofReal_im, I_re, I_im, re_ofNat, im_ofNat]
   ring
 
-/-- Where the holomorphicity rows `∂bar_a α = 0` hold, the gradient of `|α|²` and the covariant
-derivative of `α` satisfy `(∂_s |α|²)² + (∂_t |α|²)² = 4 |α|² |d_a α (1)|²`. -/
+/-- Where the holomorphicity rows $`\bar\partial_a \alpha = 0` hold, the gradient of $`|\alpha|^2`
+and the covariant derivative of $`\alpha` satisfy
+$`(\partial_s |\alpha|^2)^2 + (\partial_t |\alpha|^2)^2 = 4 |\alpha|^2 |d_a \alpha (1)|^2`. -/
 theorem fderiv_normSq_apply_one_sq_add_apply_I_sq {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0) :
@@ -844,8 +880,9 @@ theorem fderiv_normSq_apply_one_sq_add_apply_I_sq {x : ℂ → EuclideanSpace �
       x z 2 * (fderiv ℝ (fun w ↦ x w 3) z 1 + x z 0 * x z 2))) *
     (x z 2 * h₂ - x z 3 * h₁)
 
-/-- Where the holomorphicity rows `∂bar_a α = 0` hold, the covariant derivative is controlled by
-the gradient of `|α|²`: `4 |α|² |d_a α (1)|² ≤ 2 |∇ |α|²|²`. -/
+/-- Where the holomorphicity rows $`\bar\partial_a \alpha = 0` hold, the covariant derivative is
+controlled by the gradient of $`|\alpha|^2`:
+$`4 |\alpha|^2 |d_a \alpha (1)|^2 \le 2 |\nabla |\alpha|^2|^2`. -/
 theorem mul_sq_norm_covariantDerivative_one_le {x : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (h₁ : equation x z 1 = 0) (h₂ : equation x z 2 = 0) :
@@ -864,8 +901,9 @@ theorem mul_sq_norm_covariantDerivative_one_le {x : ℂ → EuclideanSpace ℝ (
     exact sq_le_sq' (neg_le_of_abs_le h) (le_of_abs_le h)
   linarith
 
-/-- Where the holomorphicity rows `∂bar_a α = 0` hold and `|α|² ≥ 1 / 2`, the covariant derivative
-is bounded by the gradient of `|α|²`: `|d_a α (1)| ≤ |∇ |α|²|`. -/
+/-- Where the holomorphicity rows $`\bar\partial_a \alpha = 0` hold and $`|\alpha|^2 \ge 1 / 2`, the
+covariant derivative is bounded by the gradient of $`|\alpha|^2`:
+$`|d_a \alpha (1)| \le |\nabla |\alpha|^2|`. -/
 theorem norm_covariantDerivative_one_le_norm_fderiv_normSq {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {z : ℂ} (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
     (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z) (h₁ : equation x z 1 = 0)
@@ -921,7 +959,8 @@ theorem quadraticTerm_apply_two (y : ℂ → EuclideanSpace ℝ (Fin 4)) (z : �
   rfl
 
 /-- A continuous bilinear map of two field values whose diagonal is the quadratic remainder:
-`quadraticTerm y z = quadraticTermBilinear (y z) (y z)` (`quadraticTerm_eq_quadraticTermBilinear`).
+{forward_lean}`quadraticTerm y z = quadraticTermBilinear (y z) (y z)`
+({forward}`quadraticTerm_eq_quadraticTermBilinear`).
 -/
 def quadraticTermBilinear :
     EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 4) →L[ℝ] EuclideanSpace ℝ (Fin 3) :=
@@ -936,14 +975,14 @@ def quadraticTermBilinear :
         (fun _ _ _ ↦ by ext i; fin_cases i <;> simp <;> ring)
         (fun _ _ _ ↦ by ext i; fin_cases i <;> simp <;> ring)
 
-/-- The defining formula of `quadraticTermBilinear`. -/
+/-- The defining formula of {name}`quadraticTermBilinear`. -/
 @[simp]
 theorem quadraticTermBilinear_apply (u v : EuclideanSpace ℝ (Fin 4)) :
     quadraticTermBilinear u v =
       !₂[(u 2 * v 2 + u 3 * v 3) / 2, -u 0 * v 3 - u 1 * v 2, u 0 * v 2 - u 1 * v 3] :=
   (rfl)
 
-/-- The quadratic remainder is the diagonal of the bilinear map `quadraticTermBilinear`. -/
+/-- The quadratic remainder is the diagonal of the bilinear map {name}`quadraticTermBilinear`. -/
 theorem quadraticTerm_eq_quadraticTermBilinear (y : ℂ → EuclideanSpace ℝ (Fin 4)) :
     quadraticTerm y = fun z ↦ quadraticTermBilinear (y z) (y z) := by
   ext z i
@@ -1051,8 +1090,8 @@ theorem gaugeDirection_sub (x : ℂ → EuclideanSpace ℝ (Fin 4)) {f g : ℂ �
   ext i
   fin_cases i <;> simp [fderiv_sub hf hg] <;> ring
 
-/-- The infinitesimal gauge actions of phases depending on a parameter, `C^(n+1)` jointly in the
-parameter and the point, at fields `Cⁿ` jointly in the parameter and the point, are `Cⁿ` jointly
+/-- The infinitesimal gauge actions of phases depending on a parameter, $`C^{n+1}` jointly in the
+parameter and the point, at fields $`C^n` jointly in the parameter and the point, are $`C^n` jointly
 in the parameter and the point. -/
 theorem contDiff_parametric_gaugeDirection {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {n : WithTop ℕ∞} {x : P → ℂ → EuclideanSpace ℝ (Fin 4)} {f : P → ℂ → ℝ}
@@ -1072,7 +1111,7 @@ theorem contDiff_parametric_gaugeDirection {P : Type*} [NormedAddCommGroup P] [N
   · simpa using (hf'.mul (hx' 3)).neg
   · simpa using hf'.mul (hx' 2)
 
-/-- The infinitesimal gauge action of a `C^(n+1)` phase at a `Cⁿ` field is `Cⁿ`. -/
+/-- The infinitesimal gauge action of a $`C^{n+1}` phase at a $`C^n` field is $`C^n`. -/
 theorem contDiff_gaugeDirection {x : ℂ → EuclideanSpace ℝ (Fin 4)} {f : ℂ → ℝ}
     {n : WithTop ℕ∞} (hx : ContDiff ℝ n x) (hf : ContDiff ℝ (n + 1) f) :
     ContDiff ℝ n (gaugeDirection x f) :=
@@ -1091,7 +1130,7 @@ theorem gaugeDirection_zero (x : ℂ → EuclideanSpace ℝ (Fin 4)) : gaugeDire
 theorem vacuumField_apply (z : ℂ) : vacuumField z = !₂[0, 0, 1 / 2, 0] := by
   rfl
 
-/-- The section of the vacuum field is the constant `1`. -/
+/-- The section of the vacuum field is the constant $`1`. -/
 @[simp]
 theorem sectionValue_vacuumField (z : ℂ) : sectionValue vacuumField z = 1 := by
   simp [sectionValue_apply]
@@ -1111,8 +1150,8 @@ theorem exists_norm_iteratedFDeriv_vacuumField_apply_le (i : Fin 4) (n : ℕ) :
   rw [vacuumField_eq_const]
   exact ⟨_, norm_iteratedFDeriv_const_le n (vacuumField 0 i)⟩
 
-/-- The section `α = 2 (p + i q)` of the vacuum has modulus one at infinity: `4 (p² + q²) = 1` at
-`(p, q) = (1/2, 0)`. -/
+/-- The section $`\alpha = 2 (p + i q)` of the vacuum has modulus one at infinity:
+$`4 (p^2 + q^2) = 1` at $`(p, q) = (1/2, 0)`. -/
 theorem tendsto_normSq_vacuumField :
     Tendsto (fun z ↦ 4 * (vacuumField z 2 ^ 2 + vacuumField z 3 ^ 2)) (cocompact ℂ) (𝓝 1) := by
   have h (z : ℂ) : 4 * (vacuumField z 2 ^ 2 + vacuumField z 3 ^ 2) = 1 := by
@@ -1207,9 +1246,10 @@ theorem equation_phaseGauge_eq_zero_iff {x : ℂ → EuclideanSpace ℝ (Fin 4)}
   · linear_combination Real.cos (f z) * h₁ + Real.sin (f z) * h₂ - equation x z 1 * htrig
   · linear_combination -Real.sin (f z) * h₁ + Real.cos (f z) * h₂ - equation x z 2 * htrig
 
-/-- **The section of a vortex determines its connection where it does not vanish.** If two fields
-satisfy the holomorphicity equation `∂bar_a α = 0`, have continuous connection components and the
-same section, and the zero set of that section has empty interior, then the fields are equal. -/
+/-- *The section of a vortex determines its connection where it does not vanish.* If two fields
+satisfy the holomorphicity equation $`\bar\partial_a \alpha = 0`, have continuous connection
+components and the same section, and the zero set of that section has empty interior, then the
+fields are equal. -/
 theorem eq_of_forall_section_eq {x y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hx₀ : Continuous fun z ↦ x z 0) (hx₁ : Continuous fun z ↦ x z 1)
     (hy₀ : Continuous fun z ↦ y z 0) (hy₁ : Continuous fun z ↦ y z 1)
@@ -1245,7 +1285,7 @@ theorem equation_add_smul {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
   fin_cases i <;>
     simp [fderiv_fun_add, fderiv_const_mul, hx, hy] <;> ring
 
-/-- The differential expression `linearizedEquation` is the first variation along every
+/-- The differential expression {name}`linearizedEquation` is the first variation along every
 differentiable field direction, evaluated at any fixed point of the plane. -/
 theorem hasDerivAt_equation {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {z : ℂ}
     (hx : ∀ i, DifferentiableAt ℝ (fun w ↦ x w i) z)
@@ -1276,7 +1316,7 @@ theorem linearizedEquation_gaugeDirection {x : ℂ → EuclideanSpace ℝ (Fin 4
   · ring
 
 /-- At a solution, the infinitesimal gauge action followed by the linearized equation is zero.
-This is the differential-complex identity `d₁ d₀ = 0`. -/
+This is the differential-complex identity $`d_1 d_0 = 0`. -/
 theorem linearizedEquation_gaugeDirection_eq_zero {x : ℂ → EuclideanSpace ℝ (Fin 4)}
     {f : ℂ → ℝ} {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z)
@@ -1286,17 +1326,18 @@ theorem linearizedEquation_gaugeDirection_eq_zero {x : ℂ → EuclideanSpace �
   ext i
   fin_cases i <;> simp
 
-/-! ### The velocity of a family of vortices solves the linearized equation -/
+/-! ## The velocity of a family of vortices solves the linearized equation -/
 
 section Linearization
 
 variable {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
   {F : P → ℂ → EuclideanSpace ℝ (Fin 4)} {p : P} {z : ℂ}
 
-/-- **The velocity of a family of vortices solves the linearized equation.** Let `F` be a family of
-plane fields, jointly `C²` in the parameter and the point near `(p, z)`, solving the vortex
-equation at `z` for all parameters near `p`. Then for every direction `v` the velocity
-`w ↦ ∂_v F_p (w)` satisfies the linearized vortex equation `d₁ ∂_v F_p = 0` of `F_p` at `z`. -/
+/-- *The velocity of a family of vortices solves the linearized equation.* Let {lean}`F` be a family
+of plane fields, jointly $`C^2` in the parameter and the point near $`(p, z)`, solving the vortex
+equation at {lean}`z` for all parameters near {lean}`p`. Then for every direction {lean}`v` the
+velocity $`w \mapsto \partial_v F_p (w)` satisfies the linearized vortex equation
+$`d_1 \partial_v F_p = 0` of $`F_p` at {lean}`z`. -/
 theorem linearizedEquation_fderiv_eq_zero (hF : ContDiffAt ℝ 2 (Function.uncurry F) (p, z))
     (hsol : ∀ᶠ q in 𝓝 p, equation (F q) z = 0) (v : P) :
     linearizedEquation (F p) (fun w ↦ fderiv ℝ (fun q ↦ F q w) p v) z = 0 := by

@@ -9,38 +9,44 @@ public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit
 public import TauCeti.Topology.VectorBundle.Trivialization
 
 import TauCeti.Topology.MetricSpace.Closeds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An empty limit zero set forces the twisting line bundle to be trivial
 
-Consider solutions of the Seiberg–Witten equations on a closed symplectic four-manifold `X` at
-parameters `rᵢ → ∞`, twisted by a line bundle `E`, with normalized spinors `χᵢ = αᵢ u₀ + βᵢ`, where
-`αᵢ` is a section of `E`, `sᵢ = |αᵢ|²` and zero sets `Zᵢ = αᵢ⁻¹(0)`. Along a subsequence the zero
-sets converge in the Hausdorff distance to a closed set `Z`, the support of the limiting curve
-(`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`). This file treats the case where the limit is
-empty.
+Consider solutions of the Seiberg–Witten equations on a closed symplectic four-manifold $`X` at
+parameters $`r_i \to \infty`, twisted by a line bundle $`E`, with normalized spinors
+$`\chi_i = \alpha_i u_0 + \beta_i`, where $`\alpha_i` is a section of $`E`, $`s_i = |\alpha_i|^2`
+and zero sets $`Z_i = \alpha_i^{-1}(0)`. Along a subsequence the zero sets converge in the Hausdorff
+distance to a closed set $`Z`, the support of the limiting curve
+({module}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`). This file treats the case where the
+limit is empty.
 
-When `X` is compact and `Z = ∅`, the compact-set vacuum
-`TauCeti.SeibergWitten.eventually_forall_lt_of_isKuratowskiLimit` applies with `K = X`, since
-Hausdorff limits are Kuratowski limits (`Filter.Tendsto.isKuratowskiLimit`), so for every `σ < 1`
-eventually `σ < sᵢ` on all of `X`. With `σ = 0`, eventually `αᵢ` vanishes nowhere
-(`TauCeti.SeibergWitten.eventually_forall_ne_zero_of_tendsto_bot`), so it trivializes the line
-bundle `E` (`TauCeti.SeibergWitten.exists_trivialization_baseSet_eq_univ_of_tendsto_bot`): `E` has
-a linear trivialization over the whole of `X`, given by `αᵢ` through
-`TauCeti.VectorBundle.sectionTrivialization`. This is a statement about the actual topological line
-bundle, including its torsion: the vanishing of the real Chern class, which is all that weak
+When $`X` is compact and $`Z = \emptyset`, the compact-set vacuum
+{name}`TauCeti.SeibergWitten.eventually_forall_lt_of_isKuratowskiLimit` applies with $`K = X`, since
+Hausdorff limits are Kuratowski limits ({name}`Filter.Tendsto.isKuratowskiLimit`), so for every
+$`\sigma < 1` eventually $`\sigma < s_i` on all of $`X`. With $`\sigma = 0`, eventually $`\alpha_i`
+vanishes nowhere ({forward}`TauCeti.SeibergWitten.eventually_forall_ne_zero_of_tendsto_bot`), so it
+trivializes the line bundle $`E`
+({forward}`TauCeti.SeibergWitten.exists_trivialization_baseSet_eq_univ_of_tendsto_bot`): $`E` has a
+linear trivialization over the whole of $`X`, given by $`\alpha_i` through
+{name}`TauCeti.VectorBundle.sectionTrivialization`. This is a statement about the actual topological
+line bundle, including its torsion: the vanishing of the real Chern class, which is all that weak
 convergence of the curvature currents to zero detects, would not suffice.
 
-Contrapositively, if `E` has no linear trivialization over `X`, for instance if `c₁(E)` is a
+Contrapositively, if $`E` has no linear trivialization over $`X`, for instance if $`c_1(E)` is a
 nonzero torsion class, then no such sequence of solutions has an empty limit zero set.
 
-As in `TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`, the analytic input is Taubes's off-zero
-bound `w₊ ≤ (C / r) w₊ + C / r + C exp (-c R / h)`, `w₊ = max (1 - |α|²) 0`, taken as a hypothesis,
-and the statements hold along an arbitrary filter, for instance along a subsequence.
+As in {module}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`, the analytic input is Taubes's
+off-zero bound $`w_+ \le (C / r) w_+ + C / r + C \exp(-c R / h)`, $`w_+ = \max(1 - |\alpha|^2, 0)`,
+taken as a hypothesis, and the statements hold along an arbitrary filter, for instance along a
+subsequence.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -55,13 +61,14 @@ variable {X : Type*} [MetricSpace X] [CompactSpace X] {ι : Type*} {l : Filter �
 
 variable {E : X → Type*} {α : ι → ∀ x, E x}
 
-/-- **An empty limit zero set forces the sections to vanish nowhere.** Let `α i` be sections of a
-bundle `E` over a compact metric space `X`, and `s i` real functions with `s i x ≤ 0` wherever
-`α i x = 0`, such as `s i x = ‖α i x‖ ^ 2`. Let closed sets `Z i` converge in the Hausdorff distance
-to the empty set along `l`, while `r i → ∞` and `h i → 0⁺`, and let `c > 0`. If eventually the
-off-zero bound `max (1 - s i x) 0 ≤ (C / r i) max (1 - s i x) 0 + C / r i + C exp (-c R / h i)`
-holds at every point `x`, for every radius `R ≥ c₀ h i` of an open ball about `x` missing `Z i`,
-then eventually `α i` vanishes nowhere. -/
+/-- *An empty limit zero set forces the sections to vanish nowhere.* Let $`\alpha i` be sections of
+a bundle {lean}`E` over a compact metric space {lean}`X`, and $`s i` real functions with
+$`s i x \le 0` wherever $`\alpha i x = 0`, such as $`s i x = \|\alpha i x\|^2`. Let closed sets
+$`Z i` converge in the Hausdorff distance to the empty set along {lean}`l`, while $`r i \to \infty`
+and $`h i \to 0^+`, and let $`c > 0`. If eventually the off-zero bound
+$`\max(1 - s i x, 0) \le (C / r i) \max(1 - s i x, 0) + C / r i + C \exp(-c R / h i)` holds at every
+point $`x`, for every radius $`R \ge c_0 h i` of an open ball about $`x` missing $`Z i`, then
+eventually $`\alpha i` vanishes nowhere. -/
 theorem eventually_forall_ne_zero_of_tendsto_bot [∀ x, Zero (E x)] (C c c₀ : ℝ) (hc : 0 < c)
     (hr : Tendsto r l atTop) (hh : Tendsto h l (𝓝 0)) (hZ : Tendsto Z l (𝓝 ⊥))
     (hh₀ : ∀ᶠ i in l, 0 < h i)
@@ -79,12 +86,12 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [∀ x, AddCommGroup (E x
   [∀ x, TopologicalSpace (E x)] [TopologicalSpace (TotalSpace 𝕜 E)] [FiberBundle 𝕜 E]
   [VectorBundle 𝕜 𝕜 E]
 
-/-- **The empty-limit vacuum forces the line bundle to be trivial.** Let `α i` be continuous
-sections of a line bundle `E` over a compact metric space `X`, and `s i` real functions with
-`s i x ≤ 0` wherever `α i x = 0`, such as `s i x = ‖α i x‖ ^ 2`. If the closed sets `Z i` converge
-to the empty set along a nontrivial filter and the off-zero bound of
-`TauCeti.SeibergWitten.eventually_forall_ne_zero_of_tendsto_bot` holds, then `E` has a linear
-trivialization over the whole of `X`. -/
+/-- *The empty-limit vacuum forces the line bundle to be trivial.* Let $`\alpha i` be continuous
+sections of a line bundle {lean}`E` over a compact metric space {lean}`X`, and $`s i` real functions
+with $`s i x \le 0` wherever $`\alpha i x = 0`, such as $`s i x = \|\alpha i x\|^2`. If the closed
+sets $`Z i` converge to the empty set along a nontrivial filter and the off-zero bound of
+{name}`TauCeti.SeibergWitten.eventually_forall_ne_zero_of_tendsto_bot` holds, then {lean}`E` has a
+linear trivialization over the whole of {lean}`X`. -/
 theorem exists_trivialization_baseSet_eq_univ_of_tendsto_bot [l.NeBot] (C c c₀ : ℝ) (hc : 0 < c)
     (hr : Tendsto r l atTop) (hh : Tendsto h l (𝓝 0)) (hZ : Tendsto Z l (𝓝 ⊥))
     (hh₀ : ∀ᶠ i in l, 0 < h i)

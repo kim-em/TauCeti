@@ -10,111 +10,119 @@ public import TauCeti.Analysis.PDE.FredholmAlternative
 import TauCeti.Analysis.PDE.EnergyForm.Poincare
 import TauCeti.Analysis.PDE.EnergyForm.Garding
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet spectrum of a divergence-form elliptic operator
 
-For a divergence-form operator `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` on an open set
-`Ω ⊆ ℝⁿ`, a real number `κ` is a **Dirichlet eigenvalue** when the homogeneous Dirichlet
-problem `L u = κ u` in `Ω`, `u = 0` on `∂Ω`, has a nonzero weak solution: some
-`u ∈ H¹₀(Ω)`, `u ≠ 0`, with
+For a divergence-form operator $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` on
+an open set $`\Omega \subseteq \mathbb{R}^n`, a real number $`\kappa` is a *Dirichlet eigenvalue*
+when the homogeneous Dirichlet problem $`L u = \kappa u` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`, has a nonzero weak solution: some $`u \in H^1_0(\Omega)`, $`u \ne 0`, with
 
-`a(u, v) = κ ∫_Ω u v` for every `v ∈ H¹₀(Ω)`,
+$`a(u, v) = \kappa \int_{\Omega} u v` for every $`v \in H^1_0(\Omega)`,
 
-where `a` is the energy form of `L`.  This file develops that eigenvalue problem through the
-**solution operator** `S : L²(Ω) → L²(Ω)`, which sends `f` to the value of the weak solution of
-`L u = f`.
+where $`a` is the energy form of $`L`. This file develops that eigenvalue problem through the
+*solution operator* $`S : L^2(\Omega) \to L^2(\Omega)`, which sends $`f` to the value of the weak
+solution of $`L u = f`.
 
-`S` is the inverse of `L` under the homogeneous boundary condition, and it is the object that
-carries the spectral theory: it is compact for a bounded `Ω` because the inclusion
-`H¹₀(Ω) → L²(Ω)` is (Rellich--Kondrachov), it is symmetric when the energy form is, and its
-nonzero eigenvalues are exactly the reciprocals of the Dirichlet eigenvalues.  Mathlib's
+$`S` is the inverse of $`L` under the homogeneous boundary condition, and it is the object that
+carries the spectral theory: it is compact for a bounded $`\Omega` because the inclusion
+$`H^1_0(\Omega) \to L^2(\Omega)` is (Rellich--Kondrachov), it is symmetric when the energy form is,
+and its nonzero eigenvalues are exactly the reciprocals of the Dirichlet eigenvalues. Mathlib's
 spectral theorem for compact self-adjoint operators then applies, giving eigenvectors with dense
-span in `L²(Ω)` and finite-dimensional eigenspaces at the nonzero eigenvalues; the eigenvalue `0`
-is absent because the value map `H¹₀(Ω) → L²(Ω)` has dense range.  Assembling Hilbert bases of
-the eigenspaces turns that density into an orthonormal basis of `L²(Ω)` of Dirichlet
-eigenfunctions, in which the solution operator is diagonal.
+span in $`L^2(\Omega)` and finite-dimensional eigenspaces at the nonzero eigenvalues; the eigenvalue
+$`0` is absent because the value map $`H^1_0(\Omega) \to L^2(\Omega)` has dense range. Assembling
+Hilbert bases of the eigenspaces turns that density into an orthonormal basis of $`L^2(\Omega)` of
+Dirichlet eigenfunctions, in which the solution operator is diagonal.
 
 ## Hypotheses, and what each result needs
 
-No regularity of `∂Ω` is used anywhere: the boundary condition is membership in `H¹₀(Ω)`, the
-closure of `C_c^∞(Ω)`.  The hypotheses are carried separately and named at each statement.
+No regularity of $`\partial\Omega` is used anywhere: the boundary condition is membership in
+$`H^1_0(\Omega)`, the closure of $`C_c^{\infty}(\Omega)`. The hypotheses are carried separately and
+named at each statement.
 
-* **Coercivity** of the energy form on `H¹₀(Ω)` is what makes the solution operator exist at
-  all.  It also forces every Dirichlet eigenvalue to be *positive*, and quantitatively to be at
-  least the coercivity constant, because the `L²` norm of a Sobolev jet is dominated by its
+* *Coercivity* of the energy form on $`H^1_0(\Omega)` is what makes the solution operator exist at
+  all.  It also forces every Dirichlet eigenvalue to be _positive_, and quantitatively to be at
+  least the coercivity constant, because the $`L^2` norm of a Sobolev jet is dominated by its
   graph norm.  For a domain inside a ball this is the explicit Poincaré constant of
-  `TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_subset_ball`, so the
+  {name}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_subset_ball`, so the
   first Dirichlet eigenvalue is bounded below by the constant in the Poincaré inequality.
-* **Boundedness** of `Ω` is what makes the solution operator compact, hence what gives
+* *Boundedness* of $`\Omega` is what makes the solution operator compact, hence what gives
   finite-dimensional eigenspaces and the spectral theorem.  It is not needed for the eigenvalue
   bounds.
-* **Symmetry** of the energy form is what makes the solution operator self-adjoint.  It is not
-  an assumption on `Ω` either: with no drift and an almost everywhere symmetric principal
+* *Symmetry* of the energy form is what makes the solution operator self-adjoint.  It is not
+  an assumption on $`\Omega` either: with no drift and an almost everywhere symmetric principal
   coefficient it holds outright,
-  by `TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`.
-* **Dense range** of the value map `H¹₀(Ω) → L²(Ω)` rules out the eigenvalue `0` of the solution
-  operator: the kernel of the solution operator is exactly the orthogonal complement of its
-  range.  The density follows because the range contains all test functions and test functions
-  are dense in `L²(Ω)`.
+  by {name}`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`.
+* *Dense range* of the value map $`H^1_0(\Omega) \to L^2(\Omega)` rules out the eigenvalue $`0` of
+  the solution operator: the kernel of the solution operator is exactly the orthogonal complement of
+  its range. The density follows because the range contains all test functions and test functions
+  are dense in $`L^2(\Omega)`.
 
 ## The Fredholm alternative in eigenvalue language
 
-Reading the Fredholm alternative for a scalar mass shift through this vocabulary gives the
-familiar statement: if `κ` is *not* a Dirichlet eigenvalue, then `L u - κ u = f` has exactly one
-weak solution for every `f ∈ L²(Ω)`, with mass coefficient written explicitly as `c - κ` in
-`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_sub_const_of_not_isDirichletEigenvalue`.
+Reading the Fredholm alternative for a scalar mass shift through this vocabulary gives the familiar
+statement: if $`\kappa` is _not_ a Dirichlet eigenvalue, then $`L u - \kappa u = f` has exactly one
+weak solution for every $`f \in L^2(\Omega)`, with mass coefficient written explicitly as
+$`c - \kappa` in
+{forward}`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_sub_const_of_not_isDirichletEigenvalue`.
 
 ## The variational characterization
 
-The first Dirichlet eigenvalue is not only the least one: it is the minimum of the Rayleigh
-quotient `a(u, u) / ‖u‖²_{L²(Ω)}` over `H¹₀(Ω)`, equivalently the largest constant `C` for which
-the Poincaré-type inequality `C‖u‖²_{L²(Ω)} ≤ a(u, u)` holds.  The inequality itself needs
-neither boundedness nor nonemptiness of `Ω`; boundedness together with nonemptiness makes the
-minimum *attained*, through compactness of the solution operator and nonvanishing of the value
-map.
+The first Dirichlet eigenvalue is not only the least one: it is the minimum of the Rayleigh quotient
+$`a(u, u) / \|u\|^2_{L^2(\Omega)}` over $`H^1_0(\Omega)`, equivalently the largest constant $`C` for
+which the Poincaré-type inequality $`C\|u\|^2_{L^2(\Omega)} \le a(u, u)` holds. The inequality
+itself needs neither boundedness nor nonemptiness of $`\Omega`; boundedness together with
+nonemptiness makes the minimum _attained_, through compactness of the solution operator and
+nonvanishing of the value map.
 
 ## Main declarations
 
-* `TauCeti.PDE.dirichletSolutionOperator`: the solution operator on `L²(Ω)`, with
-  `TauCeti.PDE.dirichletSolutionOperator_apply` identifying it as the value of the weak
-  solution, and `TauCeti.PDE.isCompactOperator_dirichletSolutionOperator`,
-  `TauCeti.PDE.isSymmetric_dirichletSolutionOperator` and
-  `TauCeti.PDE.inner_dirichletSolutionOperator_self_nonneg`; on the empty domain it is zero
-  (`TauCeti.PDE.dirichletSolutionOperator_eq_zero_of_eq_empty`).
-* `TauCeti.PDE.IsDirichletEigenvalue`: the Dirichlet eigenvalue problem, with
-  `TauCeti.PDE.isDirichletEigenvalue_iff_setIntegral` writing it as an integral identity and
-  `TauCeti.PDE.isDirichletEigenvalue_iff_exists_isWeakSolutionDirichlet_sub_const` matching it
-  with a homogeneous weak equation for the mass coefficient `c - κ`.
-* `TauCeti.PDE.inner_value_eq_zero_of_energyFormH1_eq_of_ne`: for a symmetric form,
-  eigenfunctions of distinct eigenvalues are orthogonal in `L²(Ω)`, with
-  `TauCeti.PDE.W1p.inner_value_eq_zero_of_energyFormH1_eq_of_ne` for any test space.
-* `TauCeti.PDE.firstDirichletEigenvalue` and `TauCeti.PDE.isDirichletEigenvalue_first`: the least
-  Dirichlet eigenvalue and its attainment on a nonempty bounded domain; on the empty domain it is
-  `0` (`TauCeti.PDE.firstDirichletEigenvalue_eq_zero_of_eq_empty`).
-* `TauCeti.PDE.pos_of_isDirichletEigenvalue` and `TauCeti.PDE.le_of_isDirichletEigenvalue`:
-  every Dirichlet eigenvalue is positive, and at least the coercivity constant.
-* `TauCeti.PDE.isLeast_rayleighQuotient_firstDirichletEigenvalue`: the Rayleigh principle, that
-  the first Dirichlet eigenvalue is the minimum of `a(u, u) / ‖u‖²_{L²(Ω)}`, with its inequality
-  half `TauCeti.PDE.firstDirichletEigenvalue_mul_norm_value_sq_le` and its reading as the optimal
-  Poincaré constant `TauCeti.PDE.isGreatest_firstDirichletEigenvalue`.
-* `TauCeti.PDE.isDirichletEigenvalue_iff_hasEigenvalue`: the reciprocal correspondence with the
-  nonzero eigenvalues of the solution operator.
-* `TauCeti.PDE.finiteDimensional_eigenspace_dirichletSolutionOperator` and
-  `TauCeti.PDE.orthogonalComplement_iSup_eigenspaces_dirichletSolutionOperator_eq_bot`: the
-  eigenspaces are finite dimensional and the eigenfunctions span a dense subspace of `L²(Ω)`.
-* `TauCeti.PDE.exists_hilbertBasis_forall_isDirichletEigenvalue`: the Dirichlet eigenfunctions
-  form an orthonormal basis of `L²(Ω)`, and the Dirichlet problem is solved in it by the
-  eigenfunction expansion.
-* `TauCeti.PDE.UniformlyEllipticOn.le_of_isDirichletEigenvalue_of_subset_ball` and
-  `TauCeti.PDE.le_of_isDirichletEigenvalue_laplacian_of_subset_ball`: the explicit lower bound
-  on the Dirichlet spectrum of a domain inside a ball, and its `-Δ` case
-  `1/(2(4R² + 1)) ≤ κ`.
+* {forward}`TauCeti.PDE.dirichletSolutionOperator`: the solution operator on $`L^2(\Omega)`, with
+  {forward}`TauCeti.PDE.dirichletSolutionOperator_apply` identifying it as the value of the weak
+  solution, and {forward}`TauCeti.PDE.isCompactOperator_dirichletSolutionOperator`,
+  {forward}`TauCeti.PDE.isSymmetric_dirichletSolutionOperator` and
+  {forward}`TauCeti.PDE.inner_dirichletSolutionOperator_self_nonneg`; on the empty domain it is zero
+  ({forward}`TauCeti.PDE.dirichletSolutionOperator_eq_zero_of_eq_empty`).
+* {forward}`TauCeti.PDE.IsDirichletEigenvalue`: the Dirichlet eigenvalue problem, with
+  {forward}`TauCeti.PDE.isDirichletEigenvalue_iff_setIntegral` writing it as an integral identity
+  and {forward}`TauCeti.PDE.isDirichletEigenvalue_iff_exists_isWeakSolutionDirichlet_sub_const`
+  matching it with a homogeneous weak equation for the mass coefficient $`c - \kappa`.
+* {forward}`TauCeti.PDE.inner_value_eq_zero_of_energyFormH1_eq_of_ne`: for a symmetric form,
+  eigenfunctions of distinct eigenvalues are orthogonal in $`L^2(\Omega)`, with
+  {forward}`TauCeti.PDE.W1p.inner_value_eq_zero_of_energyFormH1_eq_of_ne` for any test space.
+* {forward}`TauCeti.PDE.firstDirichletEigenvalue` and
+  {forward}`TauCeti.PDE.isDirichletEigenvalue_first`: the least Dirichlet eigenvalue and its
+  attainment on a nonempty bounded domain; on the empty domain it is $`0`
+  ({forward}`TauCeti.PDE.firstDirichletEigenvalue_eq_zero_of_eq_empty`).
+* {forward}`TauCeti.PDE.pos_of_isDirichletEigenvalue` and
+  {forward}`TauCeti.PDE.le_of_isDirichletEigenvalue`: every Dirichlet eigenvalue is positive, and at
+  least the coercivity constant.
+* {forward}`TauCeti.PDE.isLeast_rayleighQuotient_firstDirichletEigenvalue`: the Rayleigh principle,
+  that the first Dirichlet eigenvalue is the minimum of $`a(u, u) / \|u\|^2_{L^2(\Omega)}`, with its
+  inequality half {forward}`TauCeti.PDE.firstDirichletEigenvalue_mul_norm_value_sq_le` and its
+  reading as the optimal Poincaré constant
+  {forward}`TauCeti.PDE.isGreatest_firstDirichletEigenvalue`.
+* {forward}`TauCeti.PDE.isDirichletEigenvalue_iff_hasEigenvalue`: the reciprocal correspondence with
+  the nonzero eigenvalues of the solution operator.
+* {forward}`TauCeti.PDE.finiteDimensional_eigenspace_dirichletSolutionOperator` and
+  {forward}`TauCeti.PDE.orthogonalComplement_iSup_eigenspaces_dirichletSolutionOperator_eq_bot`: the
+  eigenspaces are finite dimensional and the eigenfunctions span a dense subspace of $`L^2(\Omega)`.
+* {forward}`TauCeti.PDE.exists_hilbertBasis_forall_isDirichletEigenvalue`: the Dirichlet
+  eigenfunctions form an orthonormal basis of $`L^2(\Omega)`, and the Dirichlet problem is solved in
+  it by the eigenfunction expansion.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.le_of_isDirichletEigenvalue_of_subset_ball` and
+  {forward}`TauCeti.PDE.le_of_isDirichletEigenvalue_laplacian_of_subset_ball`: the explicit lower
+  bound on the Dirichlet spectrum of a domain inside a ball, and its $`-\Delta` case
+  $`1/(2(4R^2 + 1)) \le \kappa`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 6.5 (eigenvalues and eigenfunctions);
-D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+L. C. Evans, _Partial Differential Equations_, Section 6.5 (eigenvalues and eigenfunctions);
+D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
 Chapter 8, Section 8.12; H. Brezis, *Functional Analysis, Sobolev Spaces and Partial
 Differential Equations*, Section 9.8.
 -/
@@ -138,13 +146,13 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
 
-/-! ### The solution operator on `L²(Ω)` -/
+/-! ### The solution operator on $`L^2(\Omega)` -/
 
-/-- **The solution operator of the Dirichlet problem**: the map sending `f ∈ L²(Ω)` to the
-value of the unique weak solution of `L u = f` in `Ω`, `u = 0` on `∂Ω`.  It inverts the
-Dirichlet problem, and it is the operator whose spectrum carries the Dirichlet eigenvalue
-problem; `TauCeti.PDE.dirichletSolutionOperator_apply` identifies its value with the
-Lax--Milgram solution. -/
+/-- *The solution operator of the Dirichlet problem*: the map sending $`f \in L^2(\Omega)` to the
+value of the unique weak solution of $`L u = f` in $`\Omega`, $`u = 0` on $`\partial\Omega`. It
+inverts the Dirichlet problem, and it is the operator whose spectrum carries the Dirichlet
+eigenvalue problem; {forward}`TauCeti.PDE.dirichletSolutionOperator_apply` identifies its value with
+the Lax--Milgram solution. -/
 def dirichletSolutionOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff)) :
@@ -152,7 +160,7 @@ def dirichletSolutionOperator
   hcoercive.formSolutionOperator W1p0.valueL
 
 /-- The solution operator of the Dirichlet problem is the solution operator of the energy form
-along the value inclusion `H¹₀(Ω) → L²(Ω)`. -/
+along the value inclusion $`H^1_0(\Omega) \to L^2(\Omega)`. -/
 theorem dirichletSolutionOperator_def
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff)) :
@@ -181,7 +189,7 @@ theorem dirichletSolutionOperator_apply
   rw [IsCoercive.formSolutionOperator_apply,
     formSolutionMap_valueL_eq_weakSolutionDirichlet hcoeff hcoercive f, W1p0.valueL_apply]
 
-/-- **The solution operator is compact on a bounded domain**, by Rellich--Kondrachov. -/
+/-- *The solution operator is compact on a bounded domain*, by Rellich--Kondrachov. -/
 theorem isCompactOperator_dirichletSolutionOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -190,9 +198,9 @@ theorem isCompactOperator_dirichletSolutionOperator
   hcoercive.isCompactOperator_formSolutionOperator
     (W1p0.isCompactOperator_valueL (by simp) hOmega)
 
-/-- **The solution operator is self-adjoint for a symmetric energy form.**  With no drift and an
+/-- *The solution operator is self-adjoint for a symmetric energy form.*  With no drift and an
 almost everywhere symmetric principal coefficient the symmetry hypothesis is supplied by
-`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`. -/
+{name}`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`. -/
 theorem isSymmetric_dirichletSolutionOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -205,7 +213,7 @@ theorem isSymmetric_dirichletSolutionOperator
   exact hcoercive.isSymmetric_formSolutionOperator
     (W1p0.valueL (mu := mu) (Omega := Omega) (p := 2)) (energyFormH1L0_comm hcoeff hsymm)
 
-/-- **The solution operator is positive semidefinite**: its quadratic form is the energy of the
+/-- *The solution operator is positive semidefinite*: its quadratic form is the energy of the
 solution it produces. -/
 theorem inner_dirichletSolutionOperator_self_nonneg
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -213,8 +221,8 @@ theorem inner_dirichletSolutionOperator_self_nonneg
     0 ≤ ⟪f, dirichletSolutionOperator hcoeff hcoercive f⟫_ℝ :=
   hcoercive.inner_formSolutionOperator_self_nonneg W1p0.valueL f
 
-/-- **The solution operator is injective**: a forcing whose weak solution vanishes is zero,
-because the value map `H¹₀(Ω) → L²(Ω)` has dense range. -/
+/-- *The solution operator is injective*: a forcing whose weak solution vanishes is zero,
+because the value map $`H^1_0(\Omega) \to L^2(\Omega)` has dense range. -/
 theorem dirichletSolutionOperator_injective
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff)) :
@@ -222,7 +230,8 @@ theorem dirichletSolutionOperator_injective
   rw [dirichletSolutionOperator_def]
   exact hcoercive.formSolutionOperator_injective W1p0.denseRange_valueL_two
 
-/-- **On the empty domain the solution operator is zero**, since `L²(∅)` is the zero space. -/
+/-- *On the empty domain the solution operator is zero*, since $`L^2(\emptyset)` is the zero space.
+-/
 theorem dirichletSolutionOperator_eq_zero_of_eq_empty
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -234,16 +243,17 @@ theorem dirichletSolutionOperator_eq_zero_of_eq_empty
 
 /-! ### Dirichlet eigenvalues -/
 
-/-- **A Dirichlet eigenvalue** of the divergence-form operator
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` on `Ω`: a real number `κ` for which the homogeneous
-Dirichlet problem `L u = κ u` has a nonzero weak solution `u ∈ H¹₀(Ω)`, that is
+/-- *A Dirichlet eigenvalue* of the divergence-form operator
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` on $`\Omega`: a real number
+$`\kappa` for which the homogeneous Dirichlet problem $`L u = \kappa u` has a nonzero weak solution
+$`u \in H^1_0(\Omega)`, that is
 
-`a(u, v) = κ ∫_Ω u v` for every `v ∈ H¹₀(Ω)`.
+$`a(u, v) = \kappa \int_{\Omega} u v` for every $`v \in H^1_0(\Omega)`.
 
-The boundary condition is membership in `H¹₀(Ω)`, so no regularity of `∂Ω` enters, and nothing
-is assumed about the coefficients here; each theorem below names the hypotheses it uses.
-`TauCeti.PDE.isDirichletEigenvalue_iff_setIntegral` writes the condition out as an integral
-identity. -/
+The boundary condition is membership in $`H^1_0(\Omega)`, so no regularity of $`\partial\Omega`
+enters, and nothing is assumed about the coefficients here; each theorem below names the hypotheses
+it uses. {forward}`TauCeti.PDE.isDirichletEigenvalue_iff_setIntegral` writes the condition out as an
+integral identity. -/
 def IsDirichletEigenvalue (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
     (Omega : Opens (EuclideanSpace ℝ ι)) (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ)
@@ -252,8 +262,8 @@ def IsDirichletEigenvalue (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMe
     energyFormH1 a b c (u : W1p mu Omega 2) (v : W1p mu Omega 2) =
       kappa * ⟪W1p.value (u : W1p mu Omega 2), W1p.value (v : W1p mu Omega 2)⟫_ℝ
 
-/-- Unfolding `TauCeti.PDE.IsDirichletEigenvalue`: a nonzero `u ∈ H¹₀(Ω)` with
-`a(u, v) = κ ⟪u, v⟫_{L²(Ω)}` for every `v ∈ H¹₀(Ω)`. -/
+/-- Unfolding {name}`TauCeti.PDE.IsDirichletEigenvalue`: a nonzero $`u \in H^1_0(\Omega)` with
+$`a(u, v) = \kappa \langle u, v\rangle_{L^2(\Omega)}` for every $`v \in H^1_0(\Omega)`. -/
 theorem isDirichletEigenvalue_iff (kappa : ℝ) :
     IsDirichletEigenvalue mu Omega a b c kappa ↔
       ∃ u : W1p0 mu Omega 2, u ≠ 0 ∧ ∀ v : W1p0 mu Omega 2,
@@ -262,7 +272,7 @@ theorem isDirichletEigenvalue_iff (kappa : ℝ) :
   Iff.rfl
 
 /-- Being a Dirichlet eigenvalue, written out as the integral identity
-`a(u, v) = κ ∫_Ω u v`. -/
+$`a(u, v) = \kappa \int_{\Omega} u v`. -/
 theorem isDirichletEigenvalue_iff_setIntegral (kappa : ℝ) :
     IsDirichletEigenvalue mu Omega a b c kappa ↔
       ∃ u : W1p0 mu Omega 2, u ≠ 0 ∧ ∀ v : W1p0 mu Omega 2,
@@ -271,11 +281,12 @@ theorem isDirichletEigenvalue_iff_setIntegral (kappa : ℝ) :
             W1p.value (v : W1p mu Omega 2) x ∂mu := by
   simp only [IsDirichletEigenvalue, W1p.inner_value_eq_setIntegral]
 
-/-- **Eigenfunctions of distinct eigenvalues are orthogonal**, whatever the test space. For an
-energy form without drift and with an almost everywhere symmetric principal coefficient, if
-`u, v ∈ H¹(Ω)` satisfy `a(u, v) = κ ⟪u, v⟫_{L²(Ω)}` and `a(v, u) = κ' ⟪v, u⟫_{L²(Ω)}` with
-`κ ≠ κ'`, then `u` and `v` are orthogonal in `L²(Ω)`. This applies to Dirichlet and Neumann
-eigenfunctions alike. -/
+/-- *Eigenfunctions of distinct eigenvalues are orthogonal*, whatever the test space. For an energy
+form without drift and with an almost everywhere symmetric principal coefficient, if
+$`u, v \in H^1(\Omega)` satisfy $`a(u, v) = \kappa \langle u, v\rangle_{L^2(\Omega)}` and
+$`a(v, u) = \kappa' \langle v, u\rangle_{L^2(\Omega)}` with $`\kappa \ne \kappa'`, then {lean}`u`
+and {lean}`v` are orthogonal in $`L^2(\Omega)`. This applies to Dirichlet and Neumann eigenfunctions
+alike. -/
 theorem W1p.inner_value_eq_zero_of_energyFormH1_eq_of_ne
     (ha : ∀ᵐ x ∂mu.restrict (Omega : Set (EuclideanSpace ℝ ι)), (a x).IsSymm)
     {u v : W1p mu Omega 2} {kappa kappa' : ℝ} (hne : kappa ≠ kappa')
@@ -286,9 +297,10 @@ theorem W1p.inner_value_eq_zero_of_energyFormH1_eq_of_ne
   rw [real_inner_comm (W1p.value u), ← sub_eq_zero, ← sub_mul, mul_eq_zero] at key
   exact key.resolve_left (sub_ne_zero.2 hne)
 
-/-- **Eigenfunctions of distinct eigenvalues are orthogonal.** For an energy form without drift
-and with an almost everywhere symmetric principal coefficient, two solutions of the Dirichlet
-eigenvalue identity `a(u, v) = κ ⟪u, v⟫_{L²(Ω)}` with different `κ` are orthogonal in `L²(Ω)`. -/
+/-- *Eigenfunctions of distinct eigenvalues are orthogonal.* For an energy form without drift and
+with an almost everywhere symmetric principal coefficient, two solutions of the Dirichlet eigenvalue
+identity $`a(u, v) = \kappa \langle u, v\rangle_{L^2(\Omega)}` with different $`\kappa` are
+orthogonal in $`L^2(\Omega)`. -/
 theorem inner_value_eq_zero_of_energyFormH1_eq_of_ne
     (ha : ∀ᵐ x ∂mu.restrict (Omega : Set (EuclideanSpace ℝ ι)), (a x).IsSymm)
     {u v : W1p0 mu Omega 2} {kappa kappa' : ℝ} (hne : kappa ≠ kappa')
@@ -300,7 +312,7 @@ theorem inner_value_eq_zero_of_energyFormH1_eq_of_ne
   W1p.inner_value_eq_zero_of_energyFormH1_eq_of_ne ha hne (hu v) (hv u)
 
 /-- A domain with a Dirichlet eigenvalue is nonempty: on the empty domain the only element of
-`H¹₀(Ω)` is `0`. -/
+$`H^1_0(\Omega)` is $`0`. -/
 theorem nonempty_of_isDirichletEigenvalue {kappa : ℝ}
     (hkappa : IsDirichletEigenvalue mu Omega a b c kappa) :
     (Omega : Set (EuclideanSpace ℝ ι)).Nonempty := by
@@ -335,8 +347,8 @@ theorem isDirichletEigenvalue_iff_exists_isWeakSolutionDirichlet_sub_const
   rw [isDirichletEigenvalue_iff_exists_isWeakSolutionDirichletMassShift]
   simp only [isWeakSolutionDirichletMassShift_iff_isWeakSolutionDirichlet_sub_const hcoeff]
 
-/-- **Every Dirichlet eigenvalue of a coercive form is positive.**  Coercivity of the energy
-form on `H¹₀(Ω)` is the only hypothesis: neither boundedness nor any regularity of `Ω` is
+/-- *Every Dirichlet eigenvalue of a coercive form is positive.* Coercivity of the energy form on
+$`H^1_0(\Omega)` is the only hypothesis: neither boundedness nor any regularity of $`\Omega` is
 needed. -/
 theorem pos_of_isDirichletEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -348,10 +360,10 @@ theorem pos_of_isDirichletEigenvalue
   rw [energyFormH1L0_apply, W1p0.valueL_apply, W1p0.valueL_apply]
   exact heq v
 
-/-- **The Dirichlet spectrum lies above the coercivity constant.**  Any diagonal lower bound
-`C‖w‖²_{H¹} ≤ a(w, w)` on `H¹₀(Ω)` bounds every Dirichlet eigenvalue below by `C`.  The `C`
-available on a bounded domain is a Poincaré constant, so this says that the first Dirichlet
-eigenvalue is at least the Poincaré constant. -/
+/-- *The Dirichlet spectrum lies above the coercivity constant.* Any diagonal lower bound
+$`C\|w\|^2_{H^1} \le a(w, w)` on $`H^1_0(\Omega)` bounds every Dirichlet eigenvalue below by
+{lean}`C`. The {lean}`C` available on a bounded domain is a Poincaré constant, so this says that the
+first Dirichlet eigenvalue is at least the Poincaré constant. -/
 theorem le_of_isDirichletEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -369,10 +381,10 @@ theorem le_of_isDirichletEigenvalue
   · rw [energyFormH1L0_apply, W1p0.valueL_apply, W1p0.valueL_apply]
     exact heq v
 
-/-- The **first Dirichlet eigenvalue** is the reciprocal of the norm of the Dirichlet solution
+/-- The *first Dirichlet eigenvalue* is the reciprocal of the norm of the Dirichlet solution
 operator.  On a nonempty bounded domain with symmetric energy form this value is attained and is
-the least Dirichlet eigenvalue; see `TauCeti.PDE.isDirichletEigenvalue_first` and
-`TauCeti.PDE.firstDirichletEigenvalue_le`. -/
+the least Dirichlet eigenvalue; see {forward}`TauCeti.PDE.isDirichletEigenvalue_first` and
+{forward}`TauCeti.PDE.firstDirichletEigenvalue_le`. -/
 def firstDirichletEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff)) : ℝ :=
@@ -386,11 +398,11 @@ theorem firstDirichletEigenvalue_def
     firstDirichletEigenvalue hcoeff hcoercive =
       ‖dirichletSolutionOperator hcoeff hcoercive‖⁻¹ := (rfl)
 
-/-- On the empty domain the first Dirichlet eigenvalue is `0`, the reciprocal of the norm of the
+/-- On the empty domain the first Dirichlet eigenvalue is $`0`, the reciprocal of the norm of the
 zero solution operator, and it is not a Dirichlet eigenvalue
-(`TauCeti.PDE.nonempty_of_isDirichletEigenvalue`). So the positivity and attainment of the first
-eigenvalue (`TauCeti.PDE.firstDirichletEigenvalue_pos`,
-`TauCeti.PDE.isDirichletEigenvalue_first`) need a nonempty domain. -/
+({name}`TauCeti.PDE.nonempty_of_isDirichletEigenvalue`). So the positivity and attainment of the
+first eigenvalue ({forward}`TauCeti.PDE.firstDirichletEigenvalue_pos`,
+{forward}`TauCeti.PDE.isDirichletEigenvalue_first`) need a nonempty domain. -/
 theorem firstDirichletEigenvalue_eq_zero_of_eq_empty
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -399,7 +411,7 @@ theorem firstDirichletEigenvalue_eq_zero_of_eq_empty
   rw [firstDirichletEigenvalue_def,
     dirichletSolutionOperator_eq_zero_of_eq_empty hcoeff hcoercive hOmega, norm_zero, inv_zero]
 
-/-- **Existence of a Dirichlet eigenvalue.**  On a nonempty bounded domain with a symmetric energy
+/-- *Existence of a Dirichlet eigenvalue.*  On a nonempty bounded domain with a symmetric energy
 form, the Dirichlet eigenvalue problem has a nonzero weak solution. -/
 theorem exists_isDirichletEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -417,9 +429,9 @@ theorem exists_isDirichletEigenvalue
   have hv := heq v
   rwa [energyFormH1L0_apply, W1p0.valueL_apply, W1p0.valueL_apply] at hv
 
-/-- **The Dirichlet eigenvalues are the reciprocals of the nonzero eigenvalues of the solution
-operator.**  This is the passage that turns the eigenvalue problem for the unbounded operator
-`L` into one for a bounded — and, on a bounded domain, compact — operator on `L²(Ω)`. -/
+/-- *The Dirichlet eigenvalues are the reciprocals of the nonzero eigenvalues of the solution
+operator.*  This is the passage that turns the eigenvalue problem for the unbounded operator
+$`L` into one for a bounded — and, on a bounded domain, compact — operator on $`L^2(\Omega)`. -/
 theorem isDirichletEigenvalue_iff_hasEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff)) {kappa : ℝ} (hkappa : kappa ≠ 0) :
@@ -493,12 +505,12 @@ theorem le_firstDirichletEigenvalue
 
 /-! ### The Rayleigh principle -/
 
-/-- **The quantity `firstDirichletEigenvalue` is a Poincaré constant for the energy form**:
+/-- *The quantity {name}`firstDirichletEigenvalue` is a Poincaré constant for the energy form*:
 
-`κ₁ ‖u‖²_{L²(Ω)} ≤ a(u, u)` for every `u ∈ H¹₀(Ω)`,
+$`\kappa_1 \|u\|^2_{L^2(\Omega)} \le a(u, u)` for every $`u \in H^1_0(\Omega)`,
 
-and by `TauCeti.PDE.isGreatest_firstDirichletEigenvalue` it is the largest constant for
-which this holds.  Neither boundedness nor nonemptiness of `Ω` is needed here: only coercivity,
+and by {forward}`TauCeti.PDE.isGreatest_firstDirichletEigenvalue` it is the largest constant for
+which this holds. Neither boundedness nor nonemptiness of $`\Omega` is needed here: only coercivity,
 which makes the solution operator exist, and symmetry, which gives the energy form its
 Cauchy--Schwarz inequality. -/
 theorem firstDirichletEigenvalue_mul_norm_value_sq_le
@@ -516,14 +528,15 @@ theorem firstDirichletEigenvalue_mul_norm_value_sq_le
     (W1p0.valueL (mu := mu) (Omega := Omega) (p := 2)) (energyFormH1L0_comm hcoeff hsymm) u
   rwa [energyFormH1L0_apply, W1p0.valueL_apply] at h
 
-/-- **The Rayleigh principle for the Dirichlet problem.**  On a nonempty bounded domain with a
-symmetric energy form, the first Dirichlet eigenvalue is the *minimum* of the Rayleigh quotient
+/-- *The Rayleigh principle for the Dirichlet problem.*  On a nonempty bounded domain with a
+symmetric energy form, the first Dirichlet eigenvalue is the _minimum_ of the Rayleigh quotient
 
-`a(u, u) / ‖u‖²_{L²(Ω)}`
+$`a(u, u) / \|u\|^2_{L^2(\Omega)}`
 
-over the `u ∈ H¹₀(Ω)` with nonzero `L²` value; the minimum is attained at an eigenfunction.
-Boundedness of `Ω` enters only through the attainment, by way of Rellich--Kondrachov: the
-inequality alone is `TauCeti.PDE.firstDirichletEigenvalue_mul_norm_value_sq_le`. -/
+over the $`u \in H^1_0(\Omega)` with nonzero $`L^2` value; the minimum is attained at an
+eigenfunction. Boundedness of $`\Omega` enters only through the attainment, by way of
+Rellich--Kondrachov: the inequality alone is
+{name}`TauCeti.PDE.firstDirichletEigenvalue_mul_norm_value_sq_le`. -/
 theorem isLeast_rayleighQuotient_firstDirichletEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -547,11 +560,12 @@ theorem isLeast_rayleighQuotient_firstDirichletEigenvalue
   exact hcoercive.isLeast_rayleighQuotient (W1p0.isCompactOperator_valueL (by simp) hOmega)
     (energyFormH1L0_comm hcoeff hsymm) (W1p0.valueL_ne_zero hOmega_nonempty)
 
-/-- **The quantity `firstDirichletEigenvalue` is the optimal Poincaré constant** of the energy
-form: it is the greatest `C` with `C ‖u‖²_{L²(Ω)} ≤ a(u, u)` for all `u ∈ H¹₀(Ω)`.  This is the
-Rayleigh principle read as an inequality, and it shows that the bound
-`TauCeti.PDE.firstDirichletEigenvalue_mul_norm_value_sq_le` is optimal.  Boundedness of `Ω` is
-not needed because this optimal-constant characterization does not assert attainment. -/
+/-- *The quantity {name}`firstDirichletEigenvalue` is the optimal Poincaré constant* of the energy
+form: it is the greatest $`C` with $`C \|u\|^2_{L^2(\Omega)} \le a(u, u)` for all
+$`u \in H^1_0(\Omega)`. This is the Rayleigh principle read as an inequality, and it shows that the
+bound {name}`TauCeti.PDE.firstDirichletEigenvalue_mul_norm_value_sq_le` is optimal. Boundedness of
+$`\Omega` is not needed because this optimal-constant characterization does not assert attainment.
+-/
 theorem isGreatest_firstDirichletEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -574,7 +588,7 @@ theorem isGreatest_firstDirichletEigenvalue
   exact hcoercive.isGreatest_inv_norm_formSolutionOperator
     (energyFormH1L0_comm hcoeff hsymm) (W1p0.valueL_ne_zero hOmega_nonempty)
 
-/-- **The eigenspaces of the Dirichlet problem are finite dimensional** on a bounded domain. -/
+/-- *The eigenspaces of the Dirichlet problem are finite dimensional* on a bounded domain. -/
 theorem finiteDimensional_eigenspace_dirichletSolutionOperator
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -585,8 +599,8 @@ theorem finiteDimensional_eigenspace_dirichletSolutionOperator
   exact hcoercive.finiteDimensional_eigenspace_formSolutionOperator
     (W1p0.isCompactOperator_valueL (by simp) hOmega) hnu
 
-/-- **The spectral theorem for the Dirichlet problem**: on a bounded domain and for a symmetric
-energy form, the eigenvectors of the solution operator span a dense subspace of `L²(Ω)`. -/
+/-- *The spectral theorem for the Dirichlet problem*: on a bounded domain and for a symmetric
+energy form, the eigenvectors of the solution operator span a dense subspace of $`L^2(\Omega)`. -/
 theorem orthogonalComplement_iSup_eigenspaces_dirichletSolutionOperator_eq_bot
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -600,9 +614,9 @@ theorem orthogonalComplement_iSup_eigenspaces_dirichletSolutionOperator_eq_bot
   exact hcoercive.orthogonalComplement_iSup_eigenspaces_formSolutionOperator_eq_bot
     (W1p0.isCompactOperator_valueL (by simp) hOmega) (energyFormH1L0_comm hcoeff hsymm)
 
-/-- **The Dirichlet eigenfunctions span a dense subspace of `L²(Ω)`.**  The value map
-`H¹₀(Ω) → L²(Ω)` has dense range, so the eigenvalue `0` of the solution operator is absent and
-the eigenspaces at nonzero eigenvalues already have trivial orthogonal complement. -/
+/-- *The Dirichlet eigenfunctions span a dense subspace of $`L^2(\Omega)`.* The value map
+$`H^1_0(\Omega) \to L^2(\Omega)` has dense range, so the eigenvalue $`0` of the solution operator is
+absent and the eigenspaces at nonzero eigenvalues already have trivial orthogonal complement. -/
 theorem orthogonalComplement_iSup_eigenspaces_ne_zero_dirichletSolutionOperator_eq_bot
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -618,12 +632,14 @@ theorem orthogonalComplement_iSup_eigenspaces_ne_zero_dirichletSolutionOperator_
     (hcoercive.eigenspace_formSolutionOperator_zero_eq_bot W1p0.denseRange_valueL_two)
     (energyFormH1L0_comm hcoeff hsymm)
 
-/-- **The Dirichlet eigenfunctions form an orthonormal basis of `L²(Ω)`.**  On a bounded domain
-and for a symmetric energy form, `L²(Ω)` has an orthonormal basis whose vectors are the values of
-weak solutions `u ∈ H¹₀(Ω)` of `L u = κ u` at positive Dirichlet eigenvalues `κ`, and the
-`L²(Ω)` value of the weak solution to the Dirichlet problem has the eigenfunction expansion
-`W1p.value u = ∑ κ⁻¹ ⟪eₖ, f⟫ eₖ`.  No regularity of `∂Ω` enters, and `L²(Ω)` is not assumed
-separable, so the basis is indexed by a set of functions as in `exists_hilbertBasis`. -/
+/-- *The Dirichlet eigenfunctions form an orthonormal basis of $`L^2(\Omega)`.* On a bounded domain
+and for a symmetric energy form, $`L^2(\Omega)` has an orthonormal basis whose vectors are the
+values of weak solutions $`u \in H^1_0(\Omega)` of $`L u = \kappa u` at positive Dirichlet
+eigenvalues $`\kappa`, and the $`L^2(\Omega)` value of the weak solution to the Dirichlet problem
+has the eigenfunction expansion
+$`\operatorname{value}(u) = \sum \kappa^{-1} \langle e_k, f\rangle e_k`. No regularity of
+$`\partial\Omega` enters, and $`L^2(\Omega)` is not assumed separable, so the basis is indexed by a
+set of functions as in {name}`exists_hilbertBasis`. -/
 theorem exists_hilbertBasis_forall_isDirichletEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -658,9 +674,9 @@ theorem exists_hilbertBasis_forall_isDirichletEigenvalue
   · unfold dirichletSolutionOperator
     exact hsum
 
-/-- **The Fredholm alternative in eigenvalue language.**  On a bounded domain, if `κ` is not a
-Dirichlet eigenvalue then `L u - κ u = f` in `Ω`, `u = 0` on `∂Ω`, has exactly one weak solution
-for every `f ∈ L²(Ω)`. -/
+/-- *The Fredholm alternative in eigenvalue language.* On a bounded domain, if $`\kappa` is not a
+Dirichlet eigenvalue then $`L u - \kappa u = f` in $`\Omega`, $`u = 0` on $`\partial\Omega`, has
+exactly one weak solution for every $`f \in L^2(\Omega)`. -/
 theorem existsUnique_isWeakSolutionDirichlet_sub_const_of_not_isDirichletEigenvalue
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoercive : IsCoercive (energyFormH1L0 hcoeff))
@@ -687,15 +703,15 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
 namespace UniformlyEllipticOn
 
-/-- **A lower bound for the Dirichlet spectrum of a domain inside a ball.**  For
-`Ω ⊆ B(z, R) ⊆ ℝ^{n+1}` with a uniformly elliptic principal part, a drift bounded by `β`, a
-bounded nonnegative mass coefficient and the smallness condition `2βR < λ`, every Dirichlet
-eigenvalue satisfies
+/-- *A lower bound for the Dirichlet spectrum of a domain inside a ball.* For
+$`\Omega \subseteq B(z, R) \subseteq \mathbb{R}^{n+1}` with a uniformly elliptic principal part, a
+drift bounded by $`\beta`, a bounded nonnegative mass coefficient and the smallness condition
+$`2\beta R < \lambda`, every Dirichlet eigenvalue satisfies
 
-`(λ² - 4β²R²)/(2λ(4R² + 1)) ≤ κ`.
+$`(\lambda^2 - 4\beta^2R^2)/(2\lambda(4R^2 + 1)) \le \kappa`.
 
 The constant is the Poincaré constant of the ball, which is positive under the smallness
-condition, so in particular the Dirichlet spectrum is bounded away from `0`. -/
+condition, so in particular the Dirichlet spectrum is bounded away from $`0`. -/
 theorem le_of_isDirichletEigenvalue_of_subset_ball
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -725,10 +741,11 @@ theorem le_of_isDirichletEigenvalue_of_subset_ball
 
 end UniformlyEllipticOn
 
-/-- **The Dirichlet spectrum of `-Δ` on a domain inside a ball.**  For
-`Ω ⊆ B(z, R) ⊆ ℝ^{n+1}`, every `κ` for which `-Δu = κu` in `Ω`, `u = 0` on `∂Ω`, has a nonzero
-weak solution satisfies `1/(2(4R² + 1)) ≤ κ`; in particular the first Dirichlet eigenvalue of
-`-Δ` is positive.  The bound is the Poincaré constant of the ball, not the sharp eigenvalue. -/
+/-- *The Dirichlet spectrum of $`-\Delta` on a domain inside a ball.* For
+$`\Omega \subseteq B(z, R) \subseteq \mathbb{R}^{n+1}`, every $`\kappa` for which
+$`-\Delta u = \kappa u` in $`\Omega`, $`u = 0` on $`\partial\Omega`, has a nonzero weak solution
+satisfies $`1/(2(4R^2 + 1)) \le \kappa`; in particular the first Dirichlet eigenvalue of $`-\Delta`
+is positive. The bound is the Poincaré constant of the ball, not the sharp eigenvalue. -/
 theorem le_of_isDirichletEigenvalue_laplacian_of_subset_ball
     {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
     (hball : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ Metric.ball z R) {kappa : ℝ}
@@ -740,7 +757,7 @@ theorem le_of_isDirichletEigenvalue_laplacian_of_subset_ball
     (fun _ _ ↦ le_rfl) hball (by simp) hkappa
   simpa using key
 
-/-- **Every Dirichlet eigenvalue of `-Δ` is positive** on a domain inside a ball. -/
+/-- *Every Dirichlet eigenvalue of $`-\Delta` is positive* on a domain inside a ball. -/
 theorem pos_of_isDirichletEigenvalue_laplacian_of_subset_ball
     {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
     (hball : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ Metric.ball z R) {kappa : ℝ}

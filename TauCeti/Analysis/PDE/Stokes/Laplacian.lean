@@ -11,47 +11,58 @@ public import Mathlib.Analysis.InnerProductSpace.Laplacian
 public import TauCeti.Analysis.PDE.Stokes.LocalIdentities
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stress divergence of Stokes flow in Laplacian form
 
-For a velocity `u : (ι → ℝ) → ι → ℝ`, a pressure `p : (ι → ℝ) → ℝ` and a constant real viscosity
-`μ`, the row divergence of the Newtonian stress `σ(u,p) = -p I + μ (Du + Duᵀ)` is
+For a velocity $`u : (\iota \to \mathbb{R}) \to \iota \to \mathbb{R}`, a pressure
+$`p : (\iota \to \mathbb{R}) \to \mathbb{R}` and a constant real viscosity $`\mu`, the row
+divergence of the Newtonian stress $`\sigma(u,p) = -p I + \mu (Du + Du^T)` is
 
-`Div σ(u,p) = -grad p + μ Δu + μ grad (div u)`
+$`\operatorname{Div} \sigma(u,p) = -\operatorname{grad} p + \mu \Delta u + \mu \operatorname{grad}(\operatorname{div} u)`
 
-(Kim–Karrila, *Microhydrodynamics*, §1.2). This file proves this identity with Mathlib's
-`gradient` and vector-valued Laplacian `InnerProductSpace.laplacian` on `EuclideanSpace ℝ ι`.
-The coordinate fields of `TauCeti.Stokes.stress` live on the sup-normed space `ι → ℝ`, which
-carries no inner product, so they are read on Euclidean space through `WithLp.ofLp` and
-`WithLp.toLp`: the Euclidean velocity is `y ↦ toLp 2 (u (ofLp y))`, the Euclidean pressure is
-`y ↦ p (ofLp y)`, and the divergence is the trace of the velocity gradient. The agreement of
-`gradient` and `laplacian` with the coordinate formulas `∂ᵢ f` and `∑ᵢ ∂ᵢ∂ᵢ f` is
-`TauCeti.gradient_comp_ofLp_apply` and `TauCeti.laplacian_comp_ofLp_apply`.
+(Kim–Karrila, _Microhydrodynamics_, §1.2). This file proves this identity with Mathlib's
+{name}`gradient` and vector-valued Laplacian $`\Delta` on {forward_lean}`EuclideanSpace ℝ ι`. The
+coordinate fields of {name}`TauCeti.Stokes.stress` live on the sup-normed space
+$`\iota \to \mathbb{R}`, which carries no inner product, so they are read on Euclidean space through
+{name}`WithLp.ofLp` and {name}`WithLp.toLp`: the Euclidean velocity is
+$`y \mapsto \operatorname{toLp}(2, u(\operatorname{ofLp}(y)))`, the Euclidean pressure is
+$`y \mapsto p(\operatorname{ofLp}(y))`, and the divergence is the trace of the velocity gradient.
+The agreement of {name}`gradient` and {name (full := Laplacian.laplacian)}`laplacian` with the
+coordinate formulas $`\partial_i f` and $`\sum_i \partial_i \partial_i f` is
+{name}`TauCeti.gradient_comp_ofLp_apply` and {name}`TauCeti.laplacian_comp_ofLp_apply`.
 
-The identity splits along `σ(u,p) = μ Du + μ Duᵀ - p I`:
+The identity splits along $`\sigma(u,p) = \mu Du + \mu Du^T - p I`:
 
-* `TauCeti.Stokes.toLp_stressDivergence_velocityGradient`: `Div (Du) = Δu`;
-* `TauCeti.Stokes.toLp_stressDivergence_transpose_velocityGradient`:
-  `Div (Duᵀ) = grad (div u)`, which interchanges the second derivatives
-  `∂ⱼ∂ᵢ uⱼ = ∂ᵢ∂ⱼ uⱼ` and so uses the symmetry of `D²u x`;
-* `TauCeti.Stokes.toLp_stressDivergence_smul_one`: `Div (p I) = grad p`.
+* {forward}`TauCeti.Stokes.toLp_stressDivergence_velocityGradient`:
+  $`\operatorname{Div}(Du) = \Delta u`;
+* {forward}`TauCeti.Stokes.toLp_stressDivergence_transpose_velocityGradient`:
+  $`\operatorname{Div}(Du^T) = \operatorname{grad}(\operatorname{div} u)`, which interchanges the
+  second derivatives $`\partial_j \partial_i u_j = \partial_i \partial_j u_j` and so uses the
+  symmetry of $`D^2u x`;
+* {forward}`TauCeti.Stokes.toLp_stressDivergence_smul_one`:
+  $`\operatorname{Div}(p(I)) = \operatorname{grad}(p)`.
 
-They combine to `TauCeti.Stokes.toLp_stressDivergence_stress`. The hypotheses are pointwise: `u`
-is twice differentiable at `x` with symmetric second derivative there (as for a velocity `C²` near
-`x`, by `ContDiffAt.isSymmSndFDerivAt`), and `p` is differentiable at `x`. No sign or nonzero
-assumption on `μ` is needed.
+They combine to {forward}`TauCeti.Stokes.toLp_stressDivergence_stress`. The hypotheses are
+pointwise: $`u` is twice differentiable at $`x` with symmetric second derivative there (as for a
+velocity $`C^2` near $`x`, by {name}`ContDiffAt.isSymmSndFDerivAt`), and $`p` is differentiable at
+$`x`. No sign or nonzero assumption on $`\mu` is needed.
 
-When the divergence vanishes on a neighbourhood of `x`, its gradient vanishes at `x`, and the
-momentum equation `Div σ(u,p) + f = 0` is equivalent to the Laplacian form
-`-grad p + μ Δu + f = 0` (`TauCeti.Stokes.stressDivergence_stress_add_eq_zero_iff`).
-`TauCeti.Stokes.forall_stressDivergence_stress_add_eq_zero_iff_of_isOpen` states this equivalence
-on an open set where `u` is `C²`, `p` is differentiable and `div u = 0`. Vanishing of the
-divergence at the single point `x` would not suffice.
+When the divergence vanishes on a neighbourhood of $`x`, its gradient vanishes at $`x`, and the
+momentum equation $`\operatorname{Div} \sigma(u,p) + f = 0` is equivalent to the Laplacian form
+$`-\operatorname{grad} p + \mu \Delta u + f = 0`
+({forward}`TauCeti.Stokes.stressDivergence_stress_add_eq_zero_iff`).
+{forward}`TauCeti.Stokes.forall_stressDivergence_stress_add_eq_zero_iff_of_isOpen` states this
+equivalence on an open set where $`u` is $`C^2`, $`p` is differentiable and
+$`\operatorname{div}(u) = 0`. Vanishing of the divergence at the single point $`x` would not
+suffice.
 
 ## References
 
-* Sangtae Kim and Seppo J. Karrila, *Microhydrodynamics: Principles and Selected Applications*,
+* Sangtae Kim and Seppo J. Karrila, _Microhydrodynamics: Principles and Selected Applications_,
   Butterworth–Heinemann, 1991, §1.2.
 -/
 
@@ -64,7 +75,7 @@ namespace TauCeti.Stokes
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The row divergence of the isotropic field `p I` is the gradient of `p`, read on Euclidean
+/-- The row divergence of the isotropic field $`p I` is the gradient of {lean}`p`, read on Euclidean
 space. No differentiability is needed. -/
 theorem toLp_stressDivergence_smul_one (p : (ι → ℝ) → ℝ) (x : ι → ℝ) :
     WithLp.toLp 2 (stressDivergence (fun y => p y • (1 : Matrix ι ι ℝ)) x) =
@@ -77,8 +88,9 @@ theorem toLp_stressDivergence_smul_one (p : (ι → ℝ) → ℝ) (x : ι → �
       funext fun y => by simp [Ne.symm hj]
     rw [h, fderiv_const_apply, _root_.zero_apply]
 
-/-- The row divergence of the velocity gradient is the vector Laplacian, `Div (Du) = Δu`, read on
-Euclidean space, for a velocity twice differentiable at `x`. -/
+/-- The row divergence of the velocity gradient is the vector Laplacian,
+$`\operatorname{Div}(Du) = \Delta u`, read on Euclidean space, for a velocity twice differentiable
+at {lean}`x`. -/
 theorem toLp_stressDivergence_velocityGradient {u : (ι → ℝ) → ι → ℝ} {x : ι → ℝ}
     (hu : DifferentiableAt ℝ (fderiv ℝ u) x) :
     WithLp.toLp 2 (stressDivergence (velocityGradient u) x) =
@@ -92,9 +104,10 @@ theorem toLp_stressDivergence_velocityGradient {u : (ι → ℝ) → ι → ℝ}
   ext i
   simp only [stressDivergence_apply, fderiv_velocityGradient_apply hu, Finset.sum_apply]
 
-/-- **Interchange of second derivatives.** The row divergence of the transposed velocity gradient
-is the gradient of the divergence, `Div (Duᵀ) = grad (div u)`, read on Euclidean space, for a
-velocity twice differentiable at `x` with symmetric second derivative there. -/
+/-- *Interchange of second derivatives.* The row divergence of the transposed velocity gradient is
+the gradient of the divergence,
+$`\operatorname{Div}(Du^T) = \operatorname{grad}(\operatorname{div} u)`, read on Euclidean space,
+for a velocity twice differentiable at {lean}`x` with symmetric second derivative there. -/
 theorem toLp_stressDivergence_transpose_velocityGradient {u : (ι → ℝ) → ι → ℝ} {x : ι → ℝ}
     (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (hsymm : IsSymmSndFDerivAt ℝ u x) :
     WithLp.toLp 2 (stressDivergence (fun y => (velocityGradient u y)ᵀ) x) =
@@ -109,10 +122,11 @@ theorem toLp_stressDivergence_transpose_velocityGradient {u : (ι → ℝ) → �
   simp only [transpose_apply, _root_.sum_apply, fderiv_velocityGradient_apply hu,
     hsymm.eq]
 
-/-- **The Laplacian form of the stress divergence.** For a constant viscosity `μ`, a velocity `u`
-twice differentiable at `x` with symmetric second derivative there, and a pressure `p`
-differentiable at `x`, `Div σ(u,p) = -grad p + μ Δu + μ grad (div u)` at `x`, with Mathlib's
-gradient and Laplacian of the fields read on Euclidean space. -/
+/-- *The Laplacian form of the stress divergence.* For a constant viscosity {lean}`μ`, a velocity
+{lean}`u` twice differentiable at {lean}`x` with symmetric second derivative there, and a pressure
+{lean}`p` differentiable at {lean}`x`,
+$`\operatorname{Div} \sigma(u,p) = -\operatorname{grad} p + \mu \Delta u + \mu \operatorname{grad}(\operatorname{div} u)`
+at {lean}`x`, with Mathlib's gradient and Laplacian of the fields read on Euclidean space. -/
 theorem toLp_stressDivergence_stress (μ : ℝ) {u : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ}
     {x : ι → ℝ} (hu : DifferentiableAt ℝ (fderiv ℝ u) x) (hsymm : IsSymmSndFDerivAt ℝ u x)
     (hp : DifferentiableAt ℝ p x) :
@@ -140,8 +154,8 @@ theorem toLp_stressDivergence_stress (μ : ℝ) {u : (ι → ℝ) → ι → ℝ
     toLp_stressDivergence_transpose_velocityGradient hu hsymm, toLp_stressDivergence_smul_one]
   module
 
-/-- When the divergence of `u` vanishes near `x`, the stress divergence is
-`Div σ(u,p) = -grad p + μ Δu` at `x`. -/
+/-- When the divergence of {lean}`u` vanishes near {lean}`x`, the stress divergence is
+$`\operatorname{Div} \sigma(u,p) = -\operatorname{grad} p + \mu \Delta u` at {lean}`x`. -/
 theorem toLp_stressDivergence_stress_of_eventuallyEq (μ : ℝ) {u : (ι → ℝ) → ι → ℝ}
     {p : (ι → ℝ) → ℝ} {x : ι → ℝ} (hu : DifferentiableAt ℝ (fderiv ℝ u) x)
     (hsymm : IsSymmSndFDerivAt ℝ u x) (hp : DifferentiableAt ℝ p x)
@@ -157,9 +171,10 @@ theorem toLp_stressDivergence_stress_of_eventuallyEq (μ : ℝ) {u : (ι → ℝ
     simp
   rw [toLp_stressDivergence_stress μ hu hsymm hp, hgrad, smul_zero, add_zero]
 
-/-- **The momentum equation in Laplacian form.** When the divergence of `u` vanishes near `x`,
-the momentum equation `Div σ(u,p) + f = 0` at `x` is equivalent to `-grad p + μ Δu + f = 0` at
-`x`, with Mathlib's gradient and Laplacian of the fields read on Euclidean space. -/
+/-- *The momentum equation in Laplacian form.* When the divergence of {lean}`u` vanishes near
+{lean}`x`, the momentum equation $`\operatorname{Div} \sigma(u,p) + f = 0` at {lean}`x` is
+equivalent to $`-\operatorname{grad} p + \mu \Delta u + f = 0` at {lean}`x`, with Mathlib's gradient
+and Laplacian of the fields read on Euclidean space. -/
 theorem stressDivergence_stress_add_eq_zero_iff (μ : ℝ) {u f : (ι → ℝ) → ι → ℝ}
     {p : (ι → ℝ) → ℝ} {x : ι → ℝ} (hu : DifferentiableAt ℝ (fderiv ℝ u) x)
     (hsymm : IsSymmSndFDerivAt ℝ u x) (hp : DifferentiableAt ℝ p x)
@@ -171,9 +186,10 @@ theorem stressDivergence_stress_add_eq_zero_iff (μ : ℝ) {u f : (ι → ℝ) �
   rw [← toLp_stressDivergence_stress_of_eventuallyEq μ hu hsymm hp hdiv, ← WithLp.toLp_add,
     ← WithLp.toLp_zero 2, (WithLp.toLp_injective 2).eq_iff]
 
-/-- **The momentum equation in Laplacian form on an open set.** On an open set `s` where the
-velocity `u` is `C²`, the pressure `p` is differentiable and `div u = 0`, the momentum equation
-`Div σ(u,p) + f = 0` holds on `s` if and only if `-grad p + μ Δu + f = 0` does. -/
+/-- *The momentum equation in Laplacian form on an open set.* On an open set {lean}`s` where the
+velocity {lean}`u` is $`C^2`, the pressure {lean}`p` is differentiable and
+$`\operatorname{div}(u) = 0`, the momentum equation $`\operatorname{Div} \sigma(u,p) + f = 0` holds
+on {lean}`s` if and only if $`-\operatorname{grad} p + \mu \Delta u + f = 0` does. -/
 theorem forall_stressDivergence_stress_add_eq_zero_iff_of_isOpen (μ : ℝ)
     {u f : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ} {s : Set (ι → ℝ)} (hs : IsOpen s)
     (hu : ContDiffOn ℝ 2 u s) (hp : DifferentiableOn ℝ p s)

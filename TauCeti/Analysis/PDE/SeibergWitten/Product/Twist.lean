@@ -9,75 +9,82 @@ public import TauCeti.Analysis.PDE.SeibergWitten.Product.Label
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Curvature.HermitianLine.AddCircleProd
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.FirstChernClass
 public import TauCeti.Topology.VectorBundle.SpinStructure.Twist.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisted `Spinᶜ` structures on `(ℝ / pℤ) × Y` with pulled-back labels
+# Twisted $`\mathrm{Spin}^c` structures on $`(\mathbb{R} / p\mathbb{Z}) \times Y` with pulled-back
+labels
 
-Let `Y` be a space, `X = (ℝ / pℤ) × Y`, and `s₀` a `Spinᶜ` structure on a real vector bundle over
-`X` whose first Chern class is pulled back from `Y` along the projection `pr₂ : X → Y`. For the
-canonical `Spinᶜ` structure of an almost complex structure `J`, `c₁(s₀) = c₁(TX, J)`
-(`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure_eq_firstChernClass`), and
-on a symplectic suspension `X_φ = (ℝ / ℤ) × Y_φ` with its block structure this class is pulled back
-from `Y_φ` (`TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`). Every
-`Spinᶜ` structure inducing the same orientations is a twist `s₀ ⊗ L` of `s₀` by a principal
-`U(1)`-bundle `L` (`TauCeti.SpinCStructure.exists_twist_equiv_iff_fiberOrientation_eq`), with
-Hermitian line `E = L ×_{U(1)} ℂ`, and
+Let $`Y` be a space, $`X = (\mathbb{R} / p\mathbb{Z}) \times Y`, and $`s_0` a $`\mathrm{Spin}^c`
+structure on a real vector bundle over $`X` whose first Chern class is pulled back from $`Y` along
+the projection $`pr_2 : X \to Y`. For the canonical $`\mathrm{Spin}^c` structure of an almost
+complex structure $`J`, $`c_1(s_0) = c_1(TX, J)`
+({name (scope := "TauCeti.Topology.VectorBundle.SpinStructure.AlmostComplex.Anticanonical")}`TauCeti.OrthonormalFrameBundle.firstChernClass_canonicalSpinCStructure_eq_firstChernClass`),
+and on a symplectic suspension $`X_{\varphi} = (\mathbb{R} / \mathbb{Z}) \times Y_{\varphi}` with
+its block structure this class is pulled back from $`Y_{\varphi}`
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Suspension.FirstChernClass")}`TauCeti.SmoothMappingTorus.firstChernClass_suspensionAlmostComplexStructure`).
+Every $`\mathrm{Spin}^c` structure inducing the same orientations is a twist $`s_0 \otimes L` of
+$`s_0` by a principal $`U(1)`-bundle $`L`
+({name}`TauCeti.SpinCStructure.exists_twist_equiv_iff_fiberOrientation_eq`), with Hermitian line
+$`E = L \times_{U(1)} \mathbb{C}`, and
 
-`c₁(s₀ ⊗ L) = c₁(s₀) + 2 c₁(E)`
+$`c_1(s_0 \otimes L) = c_1(s_0) + 2 c_1(E)`
 
-(`TauCeti.SpinCStructure.firstChernClass_twist`). This file reads the integral pullback of labels
-on `X` (`TauCeti.SeibergWitten.two_smul_sub_mem_range_singularCohomologyMap_snd_addCircle_iff`) on
-these twists: since the cross summand `H¹(Y; ℤ)` of `H²(X; ℤ)` is torsion-free, the first Chern
-class of `s₀ ⊗ L` is pulled back from `Y` if and only if `c₁(E)` is, every torsion class of
-`H²(Y; ℤ)` included. The classes are read in `H²(X; ℤ)` through
-`TopCat.uliftIntegralCohomologyEquiv`, since first Chern classes take values in `ULift ℤ`.
+({name}`TauCeti.SpinCStructure.firstChernClass_twist`). This file reads the integral pullback of
+labels on $`X`
+({name}`TauCeti.SeibergWitten.two_smul_sub_mem_range_singularCohomologyMap_snd_addCircle_iff`) on
+these twists: since the cross summand $`H^1(Y; \mathbb{Z})` of $`H^2(X; \mathbb{Z})` is
+torsion-free, the first Chern class of $`s_0 \otimes L` is pulled back from $`Y` if and only if
+$`c_1(E)` is, every torsion class of $`H^2(Y; \mathbb{Z})` included. The classes are read in
+$`H^2(X; \mathbb{Z})` through {name}`TopCat.uliftIntegralCohomologyEquiv`, since first Chern classes
+take values in {lean}`ULift ℤ`.
 
-* **Integral pullback**
-  (`TauCeti.SpinCStructure.`
-  `firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff`): `s₀ ⊗ L` has a pulled-back
-  first Chern class if and only if `E` has.
-* **After an injective change of coefficients**, such as `ℤ → ℝ`
-  (`TauCeti.SpinCStructure.`
-  `homologyMap_firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff`): `E` has a
-  pulled-back first Chern class if and only if the real first Chern class of `s₀ ⊗ L` is pulled
-  back. So when `c₁(E)` is not pulled back from `Y`, neither is the real first Chern class of
-  `s₀ ⊗ L`.
-* **Every `Spinᶜ` structure**
-  (`TauCeti.SpinCStructure.`
-  `firstChernClass_mem_range_singularCohomologyMap_snd_iff_exists_twist`): a `Spinᶜ` structure
-  inducing the same orientations as `s₀` has a pulled-back first Chern class if and only if it is
-  equivalent to the twist of `s₀` by a principal `U(1)`-bundle whose line has a pulled-back first
-  Chern class. Equivalent `Spinᶜ` structures have the same first Chern class
-  (`TauCeti.OrthonormalFrameLift.Equiv.firstChernClass_eq`).
-* **From a Hermitian connection**
-  (`TauCeti.SpinCStructure.`
-  `lineFirstChernClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`): when `Y` is a
-  path-connected manifold, if the determinant line of `s₀ ⊗ L` carries a Hermitian connection whose
-  real curvature form `f` has no circle component, `ι_{∂ₛ} f = 0`, then `c₁(E)` is pulled back from
-  `Y`, two-torsion included. The connection enters through the Euler class of a Hermitian line with
-  that connection, assumed equal to `c₁(s₀ ⊗ L)`. For a solution of the unperturbed Seiberg–Witten
-  equations on `S¹ × Y` with the product metric and `∫ F_A ∧ F_A ≥ 0`, the energy argument gives
-  `ι_{∂ₛ} F_A = 0` (`TauCeti.SeibergWitten.`
-  `interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`).
+* *Integral pullback* ({name}`TauCeti.SpinCStructure`.
+  {forward (full := TauCeti.SpinCStructure.firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff)}`firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff`):
+  $`s_0 \otimes L` has a pulled-back first Chern class if and only if $`E` has.
+* *After an injective change of coefficients*, such as $`\mathbb{Z} \to \mathbb{R}`
+  ({name}`TauCeti.SpinCStructure`.
+  {forward (full := TauCeti.SpinCStructure.homologyMap_firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff)}`homologyMap_firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff`):
+  $`E` has a pulled-back first Chern class if and only if the real first Chern class of
+  $`s_0 \otimes L` is pulled back. So when $`c_1(E)` is not pulled back from $`Y`, neither is the
+  real first Chern class of $`s_0 \otimes L`.
+* *Every $`\mathrm{Spin}^c` structure* ({name}`TauCeti.SpinCStructure`.
+  {forward (full := TauCeti.SpinCStructure.firstChernClass_mem_range_singularCohomologyMap_snd_iff_exists_twist)}`firstChernClass_mem_range_singularCohomologyMap_snd_iff_exists_twist`):
+  a $`\mathrm{Spin}^c` structure inducing the same orientations as $`s_0` has a pulled-back first
+  Chern class if and only if it is equivalent to the twist of $`s_0` by a principal $`U(1)`-bundle
+  whose line has a pulled-back first Chern class. Equivalent $`\mathrm{Spin}^c` structures have the
+  same first Chern class ({name}`TauCeti.OrthonormalFrameLift.Equiv.firstChernClass_eq`).
+* *From a Hermitian connection* ({name}`TauCeti.SpinCStructure`.
+  {forward (full := TauCeti.SpinCStructure.lineFirstChernClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero)}`lineFirstChernClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`):
+  when $`Y` is a path-connected manifold, if the determinant line of $`s_0 \otimes L` carries a
+  Hermitian connection whose real curvature form $`f` has no circle component,
+  $`\iota_{\partial_s} f = 0`, then $`c_1(E)` is pulled back from $`Y`, two-torsion included. The
+  connection enters through the Euler class of a Hermitian line with that connection, assumed equal
+  to $`c_1(s_0 \otimes L)`. For a solution of the unperturbed Seiberg–Witten equations on
+  $`S^1 \times Y` with the product metric and $`\int F_A \wedge F_A \ge 0`, the energy argument
+  gives $`\iota_{\partial_s} F_A = 0` (the theorem
+  {name (scope := "TauCeti.Analysis.PDE.SeibergWitten.Product.DiracEnergy")}`TauCeti.SeibergWitten.interior_eq_zero_and_integralTopForm_wedge_eq_zero_of_diracOperator_eq_zero`).
 
 ## Main results
 
-* `TauCeti.SpinCStructure.firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff`: the
-  integral pullback of twists.
-* `TauCeti.SpinCStructure.`
-  `homologyMap_firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff`: the same through
-  an injective change of coefficients.
-* `TauCeti.SpinCStructure.firstChernClass_mem_range_singularCohomologyMap_snd_iff_exists_twist`:
-  up to equivalence, the `Spinᶜ` structures with pulled-back first Chern classes are the twists
-  of `s₀` by principal `U(1)`-bundles whose lines have pulled-back first Chern classes.
-* `TauCeti.SpinCStructure.`
-  `lineFirstChernClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`: if the
-  determinant line of a twist has a connection without circle curvature, then the first Chern
+* {forward}`TauCeti.SpinCStructure.firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff`:
+  the integral pullback of twists.
+* {name}`TauCeti.SpinCStructure`.
+  {forward (full := TauCeti.SpinCStructure.homologyMap_firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff)}`homologyMap_firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff`:
+  the same through an injective change of coefficients.
+* {forward}`TauCeti.SpinCStructure.firstChernClass_mem_range_singularCohomologyMap_snd_iff_exists_twist`:
+  up to equivalence, the $`\mathrm{Spin}^c` structures with pulled-back first Chern classes are the
+  twists of $`s_0` by principal $`U(1)`-bundles whose lines have pulled-back first Chern classes.
+* {name}`TauCeti.SpinCStructure`.
+  {forward (full := TauCeti.SpinCStructure.lineFirstChernClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero)}`lineFirstChernClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero`:
+  if the determinant line of a twist has a connection without circle curvature, then the first Chern
   class of the twisting line is pulled back.
 
 ## References
 
-* S. Baldridge, *Seiberg–Witten invariants, orbifolds, and circle actions*, Trans. Amer. Math.
+* S. Baldridge, _Seiberg–Witten invariants, orbifolds, and circle actions_, Trans. Amer. Math.
   Soc. 355 (2003), 1669–1697, Theorem A.
 * J. W. Morgan, *The Seiberg–Witten equations and applications to the topology of smooth
   four-manifolds*, Mathematical Notes 44, Princeton University Press, 1996, §3.1.
@@ -107,8 +114,9 @@ variable {p : ℝ} [Fact (0 < p)] {Y : Type} [TopologicalSpace Y]
   {n : ℕ} [NeZero n]
 
 omit [Fact (0 < p)] in
-/-- Read in `H²((ℝ / pℤ) × Y; ℤ)`, the first Chern class of a twist is `2 e - κ` for the class `e`
-of the line and `κ = -c₁(s)`, the form of a label. -/
+/-- Read in $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y; \mathbb{Z})`, the first Chern class of a
+twist is $`2 e - \kappa` for the class $`e` of the line and $`\kappa = -c_1(s)`, the form of a
+label. -/
 private theorem uliftIntegralCohomologyEquiv_firstChernClass_twist (s : SpinCStructure F V n) :
     (TopCat.of (AddCircle p × Y)).uliftIntegralCohomologyEquiv 2 (s.twist L).firstChernClass =
       (2 : ℤ) • (TopCat.of (AddCircle p × Y)).uliftIntegralCohomologyEquiv 2
@@ -117,11 +125,13 @@ private theorem uliftIntegralCohomologyEquiv_firstChernClass_twist (s : SpinCStr
   rw [firstChernClass_twist, map_add, map_nsmul]
   abel
 
-/-- **Integral pullback of twisted `Spinᶜ` structures on `(ℝ / pℤ) × Y`.** Let `s` be a `Spinᶜ`
-structure on `(ℝ / pℤ) × Y` whose first Chern class is pulled back from `Y`, and `L` a principal
-`U(1)`-bundle with Hermitian line `E`. Then the first Chern class of the twist `s ⊗ L` is pulled
-back from `Y` if and only if `c₁(E)` is, every torsion class included: the cross class of
-`c₁(s ⊗ L) = c₁(s) + 2 c₁(E)` is twice that of `c₁(E)`, and `H¹(Y; ℤ)` is torsion-free. -/
+/-- *Integral pullback of twisted $`\mathrm{Spin}^c` structures on
+$`(\mathbb{R} / p\mathbb{Z}) \times Y`.* Let {lean}`s` be a $`\mathrm{Spin}^c` structure on
+$`(\mathbb{R} / p\mathbb{Z}) \times Y` whose first Chern class is pulled back from {lean}`Y`, and
+{lean}`L` a principal $`U(1)`-bundle with Hermitian line $`E`. Then the first Chern class of the
+twist $`s \otimes L` is pulled back from {lean}`Y` if and only if $`c_1(E)` is, every torsion class
+included: the cross class of $`c_1(s \otimes L) = c_1(s) + 2 c_1(E)` is twice that of $`c_1(E)`, and
+$`H^1(Y; \mathbb{Z})` is torsion-free. -/
 theorem firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff
     (s : SpinCStructure F V n)
     (hs : (TopCat.of (AddCircle p × Y)).uliftIntegralCohomologyEquiv 2 s.firstChernClass ∈
@@ -141,11 +151,13 @@ theorem firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff
   exact SeibergWitten.two_smul_sub_mem_range_singularCohomologyMap_snd_addCircle_iff
     (neg_mem hs)
 
-/-- **Pullback of twisted `Spinᶜ` structures through an injective change of coefficients.** Let `s`
-be a `Spinᶜ` structure on `(ℝ / pℤ) × Y` whose first Chern class is pulled back from `Y`, `L` a
-principal `U(1)`-bundle with Hermitian line `E`, and `g : ℤ ⟶ M'` injective, for instance `ℤ → ℝ`.
-Then `c₁(E)` is pulled back from `Y`, two-torsion included, if and only if the image of
-`c₁(s ⊗ L)` in `H²((ℝ / pℤ) × Y; M')` is. -/
+/-- *Pullback of twisted $`\mathrm{Spin}^c` structures through an injective change of coefficients.*
+Let {lean}`s` be a $`\mathrm{Spin}^c` structure on $`(\mathbb{R} / p\mathbb{Z}) \times Y` whose
+first Chern class is pulled back from {lean}`Y`, {lean}`L` a principal $`U(1)`-bundle with Hermitian
+line $`E`, and $`g : \mathbb{Z} \longrightarrow M'` injective, for instance
+$`\mathbb{Z} \to \mathbb{R}`. Then $`c_1(E)` is pulled back from {lean}`Y`, two-torsion included, if
+and only if the image of $`c_1(s \otimes L)` in $`H^2((\mathbb{R} / p\mathbb{Z}) \times Y; M')` is.
+-/
 theorem homologyMap_firstChernClass_twist_mem_range_singularCohomologyMap_snd_iff
     (s : SpinCStructure F V n)
     (hs : (TopCat.of (AddCircle p × Y)).uliftIntegralCohomologyEquiv 2 s.firstChernClass ∈
@@ -167,12 +179,13 @@ theorem homologyMap_firstChernClass_twist_mem_range_singularCohomologyMap_snd_if
   exact SeibergWitten.homologyMap_two_smul_sub_mem_range_singularCohomologyMap_snd_addCircle_iff g
     hg (neg_mem hs)
 
-/-- **The `Spinᶜ` structures on `(ℝ / pℤ) × Y` with pulled-back first Chern classes.** Let `s` be a
-`Spinᶜ` structure on `(ℝ / pℤ) × Y` whose first Chern class is pulled back from `Y`, and `t` a
-`Spinᶜ` structure inducing the same orientation of every fibre, on a vector bundle with continuous
-fibre norms. Then the first Chern class of `t` is pulled back from `Y` if and only if `t` is
-equivalent to the twist of `s` by a principal `U(1)`-bundle whose Hermitian line has a first Chern
-class pulled back from `Y`. -/
+/-- *The $`\mathrm{Spin}^c` structures on $`(\mathbb{R} / p\mathbb{Z}) \times Y` with pulled-back
+first Chern classes.* Let {lean}`s` be a $`\mathrm{Spin}^c` structure on
+$`(\mathbb{R} / p\mathbb{Z}) \times Y` whose first Chern class is pulled back from {lean}`Y`, and
+{lean}`t` a $`\mathrm{Spin}^c` structure inducing the same orientation of every fibre, on a vector
+bundle with continuous fibre norms. Then the first Chern class of {lean}`t` is pulled back from
+{lean}`Y` if and only if {lean}`t` is equivalent to the twist of {lean}`s` by a principal
+$`U(1)`-bundle whose Hermitian line has a first Chern class pulled back from {lean}`Y`. -/
 theorem firstChernClass_mem_range_singularCohomologyMap_snd_iff_exists_twist
     [ContinuousFiberNorm F V] (s t : SpinCStructure F V n)
     (o : Orientation ℝ (EuclideanSpace ℝ (Fin n)) (Fin n))
@@ -218,13 +231,15 @@ variable {E H : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {J : Π x : AddCircle p × Y, W x →L[ℝ] W x}
 
 open IsHermitianLine in
-/-- **A connection without circle curvature on the determinant line of a twist gives a pulled-back
-first Chern class of the twisting line.** Let `Y` be a path-connected manifold, `s` a `Spinᶜ`
-structure on `(ℝ / pℤ) × Y` whose first Chern class is pulled back from `Y`, and `L` a principal
-`U(1)`-bundle with Hermitian line `E`. Let `(W, J, ∇)` be a Hermitian line over `(ℝ / pℤ) × Y`,
-oriented by `o` as a complex line, with the first Chern class `c₁(s ⊗ L)`, whose real curvature form
-`f` (with `i F_∇ = -f`) satisfies `ι_{∂ₛ} f = 0` for the unit field `∂ₛ = (1, 0)` of the circle
-factor. Then `c₁(E)` is pulled back from `Y`, two-torsion included. -/
+/-- *A connection without circle curvature on the determinant line of a twist gives a pulled-back
+first Chern class of the twisting line.* Let {lean}`Y` be a path-connected manifold, {lean}`s` a
+$`\mathrm{Spin}^c` structure on $`(\mathbb{R} / p\mathbb{Z}) \times Y` whose first Chern class is
+pulled back from {lean}`Y`, and {lean}`L` a principal $`U(1)`-bundle with Hermitian line {lean}`E`.
+Let $`(W, J, \nabla)` be a Hermitian line over $`(\mathbb{R} / p\mathbb{Z}) \times Y`, oriented by
+{lean}`o` as a complex line, with the first Chern class $`c_1(s \otimes L)`, whose real curvature
+form $`f` (with $`i F_{\nabla} = -f`) satisfies $`\iota_{\partial_s} f = 0` for the unit field
+$`\partial_s = (1, 0)` of the circle factor. Then $`c_1(E)` is pulled back from {lean}`Y`,
+two-torsion included. -/
 theorem lineFirstChernClass_mem_range_singularCohomologyMap_snd_of_interior_eq_zero
     [PathConnectedSpace Y] (s : SpinCStructure F V n)
     (hs : (TopCat.of (AddCircle p × Y)).uliftIntegralCohomologyEquiv 2 s.firstChernClass ∈

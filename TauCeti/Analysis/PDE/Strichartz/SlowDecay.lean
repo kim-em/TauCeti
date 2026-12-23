@@ -12,50 +12,59 @@ import Mathlib.MeasureTheory.Function.LpSeminorm.Count
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Basic.Real.ConjExponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The endpoint Strichartz estimate fails at the decay rate `σ = 1`
+# The endpoint Strichartz estimate fails at the decay rate $`\sigma = 1`
 
 The abstract endpoint theorem of Keel and Tao
-(`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`) concerns bounded operators
-`U(t) : H → L²(X, μ)` with the energy bound `‖U(t)‖ ≤ M`, the dispersive estimate
-`‖U(s) U(t)* g‖_∞ ≤ A |s - t| ^ (-σ) ‖g‖₁` and a non-endpoint dual Strichartz estimate. For
-`σ > 1` it gives the endpoint dual estimate `‖∫ U(t)* F(t) dt‖ ≤ C ‖F‖_{L²_t L^{r'}_x}`,
-`1 / r' = (σ + 1) / (2σ)`. At `σ = 1` the endpoint pair is `(q, r) = (2, ∞)`, the excluded triple
-`(2, ∞, 1)` of `σ`-admissibility; for the Schrödinger propagator this is the pair `(2, ∞)` in
-dimension two. This file shows that the hypothesis `σ > 1` cannot be weakened to `σ ≥ 1`: there
-is a family satisfying every other hypothesis with `σ = 1`, `A = M = 1`, for which the endpoint
-dual estimate, with `r' = 1`, fails for every constant
-(`TauCeti.not_forall_exists_enorm_integral_adjoint_le_of_decay_one`).
+({name}`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint`) concerns bounded operators
+$`U(t) : H \to L^2(X, \mu)` with the energy bound $`\|U(t)\| \le M`, the dispersive estimate
+$`\|U(s) U(t)^* g\|_\infty \le A |s - t|^{-\sigma} \|g\|_1` and a non-endpoint dual Strichartz
+estimate. For $`\sigma > 1` it gives the endpoint dual estimate
+$`\|\int U(t)^* F(t)\, dt\| \le C \|F\|_{L^2_t L^{r'}_x}`, $`1 / r' = (\sigma + 1) / (2\sigma)`. At
+$`\sigma = 1` the endpoint pair is $`(q, r) = (2, \infty)`, the excluded triple $`(2, \infty, 1)` of
+$`\sigma`-admissibility; for the Schrödinger propagator this is the pair $`(2, \infty)` in dimension
+two. This file shows that the hypothesis $`\sigma > 1` cannot be weakened to $`\sigma \ge 1`: there
+is a family satisfying every other hypothesis with $`\sigma = 1`, $`A = M = 1`, for which the
+endpoint dual estimate, with $`r' = 1`, fails for every constant
+({forward}`TauCeti.not_forall_exists_enorm_integral_adjoint_le_of_decay_one`).
 
 ## The family
 
-Let `X` be a single point, so that `L²(X)`, `L¹(X)` and `L^∞(X)` are all the line. A family
-`U(t) = ⟪e(t), ·⟫` given by vectors `e(t)` of a Hilbert space has `U(s) U(t)* = ⟪e(s), e(t)⟫`, so
-the dispersive estimate with `σ = 1` asks `|⟪e(s), e(t)⟫| ≤ A |s - t|⁻¹`, while the endpoint dual
-estimate asks `‖∫ G(t) e(t) dt‖ ≤ C ‖G‖_{L²}`. Testing against `G = 1_{[0, N]}`, the latter fails as
-soon as the Gram kernel `⟪e(s), e(t)⟫` is not integrable along the diagonal: the borderline decay
-`|s - t|⁻¹` leaves a logarithm.
+Let $`X` be a single point, so that $`L^2(X)`, $`L^1(X)` and $`L^{\infty}(X)` are all the line. A
+family $`U(t) = \langle e(t), \cdot \rangle` given by vectors $`e(t)` of a Hilbert space has
+$`U(s) U(t)^* = \langle e(s), e(t) \rangle`, so the dispersive estimate with $`\sigma = 1` asks
+$`|\langle e(s), e(t) \rangle| \le A |s - t|^{-1}`, while the endpoint dual estimate asks
+$`\|\int G(t) e(t)\, dt\| \le C \|G\|_{L^2}`. Testing against $`G = 1_{[0, N]}`, the latter fails as
+soon as the Gram kernel $`\langle e(s), e(t) \rangle` is not integrable along the diagonal: the
+borderline decay $`|s - t|^{-1}` leaves a logarithm.
 
-The vectors `e(t) = TauCeti.slowDecayVector t` in `L²(ℝ²)` are
-`e(t)(x, y) = √(2 / (1 + y)³)` for `y > 0` and `t ≤ x ≤ t + y`, and `0` elsewhere: a superposition
-over `y > 0` of the indicators of the intervals `[t, t + y]`. The intervals for `s` and `t`
-overlap in length `(y - |s - t|)⁺`, so
-`⟪e(s), e(t)⟫ = ∫_{|s - t|}^∞ 2 (y - |s - t|) / (1 + y)³ dy = (1 + |s - t|)⁻¹`
-(`TauCeti.inner_slowDecayVector`). This kernel is bounded by `1` and by `|s - t|⁻¹`, but
-`‖∫_0^N e(t) dt‖² = ∫_0^N ∫_0^N (1 + |s - t|)⁻¹ ds dt ≥ (N + 1) log (N + 1) - N`
-(`TauCeti.le_norm_setIntegral_slowDecayVector_sq`), which is not `O(N)`.
+The vectors $`e(t)` given by {forward_lean}`TauCeti.slowDecayVector t` in $`L^2(\mathbb{R}^2)` are
+$`e(t)(x, y) = \sqrt{2 / (1 + y)^3}` for $`y > 0` and $`t \le x \le t + y`, and $`0` elsewhere: a
+superposition over $`y > 0` of the indicators of the intervals $`[t, t + y]`. The intervals for $`s`
+and $`t` overlap in length $`(y - |s - t|)^+`, so
+$`\langle e(s), e(t) \rangle = \int_{|s - t|}^\infty 2 (y - |s - t|) / (1 + y)^3\, dy = (1 + |s - t|)^{-1}`
+({forward}`TauCeti.inner_slowDecayVector`). This kernel is bounded by $`1` and by $`|s - t|^{-1}`,
+but
+$`\|\int_0^N e(t)\, dt\|^2 = \int_0^N \int_0^N (1 + |s - t|)^{-1}\, ds\, dt \ge (N + 1) \log(N + 1) - N`
+({forward}`TauCeti.le_norm_setIntegral_slowDecayVector_sq`), which is not $`O(N)`.
 
-The family `TauCeti.slowDecayFamily t = ⟪e(t), ·⟫ 1 : L²(ℝ²) → L²(δ)` then has norm `1`
-(`TauCeti.norm_slowDecayFamily`), pairings decaying like `|s - t| ^ (-γ)` for every `0 ≤ γ ≤ 1`
-(`TauCeti.eLpNorm_slowDecayFamily_apply_adjoint_apply_le`), hence, by the non-endpoint `TT*`
-argument `TauCeti.exists_enorm_integral_adjoint_le`, the dual Strichartz estimates at every
-non-endpoint pair (`TauCeti.exists_enorm_integral_slowDecayFamily_adjoint_le`), but no endpoint
-estimate (`TauCeti.not_exists_enorm_integral_slowDecayFamily_adjoint_le`).
+The family {forward}`TauCeti.slowDecayFamily`,
+$`\operatorname{slowDecayFamily}(t) = \langle e(t), \cdot \rangle\, 1 : L^2(\mathbb{R}^2) \to L^2(\delta)`,
+then has norm $`1`
+({forward}`TauCeti.norm_slowDecayFamily`), pairings decaying like $`|s - t|^{-\gamma}` for every
+$`0 \le \gamma \le 1` ({forward}`TauCeti.eLpNorm_slowDecayFamily_apply_adjoint_apply_le`), hence, by
+the non-endpoint $`TT^*` argument {name}`TauCeti.exists_enorm_integral_adjoint_le`, the dual
+Strichartz estimates at every non-endpoint pair
+({forward}`TauCeti.exists_enorm_integral_slowDecayFamily_adjoint_le`), but no endpoint estimate
+({forward}`TauCeti.not_exists_enorm_integral_slowDecayFamily_adjoint_le`).
 
-The kernel `(1 + |τ|)⁻¹` is convex and decreasing on `τ ≥ 0`, so by Pólya's criterion it is
-positive definite; the vectors above realize it as a superposition of the triangle kernels
-`(y - |τ|)⁺`, the autocorrelations of the indicators of intervals of length `y`, which is the
+The kernel $`(1 + |\tau|)^{-1}` is convex and decreasing on $`\tau \ge 0`, so by Pólya's criterion
+it is positive definite; the vectors above realize it as a superposition of the triangle kernels
+$`(y - |\tau|)^+`, the autocorrelations of the indicators of intervals of length $`y`, which is the
 mechanism of that criterion.
 
 The failure of the endpoint estimate for the two-dimensional Schrödinger propagator itself, due to
@@ -63,13 +72,13 @@ Montgomery-Smith, is not proved here.
 
 ## References
 
-* M. Keel and T. Tao, *Endpoint Strichartz estimates*, Amer. J. Math. 120 (1998), 955–980,
+* M. Keel and T. Tao, _Endpoint Strichartz estimates_, Amer. J. Math. 120 (1998), 955–980,
   Theorem 1.2.
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Section 2.3, the remark after Theorem 2.3.
 * S. J. Montgomery-Smith, *Time decay for the bounded mean oscillation of solutions of the
   Schrödinger and wave equations*, Duke Math. J. 91 (1998), 393–408.
-* G. Pólya, *Remarks on characteristic functions*, Proc. First Berkeley Symp. Math. Statist.
+* G. Pólya, _Remarks on characteristic functions_, Proc. First Berkeley Symp. Math. Statist.
   Probab. (1949), 115–123.
 -/
 
@@ -80,12 +89,13 @@ public section
 
 namespace TauCeti
 
-/-! ### The vectors `e(t)` and their Gram kernel -/
+/-! ### The vectors $`e(t)` and their Gram kernel -/
 
-/-- The region `{(x, y) | 0 < y, t ≤ x ≤ t + y}` carrying `e(t)`. -/
+/-- The region $`\{(x, y) \mid 0 < y,\ t \le x \le t + y\}` carrying $`e(t)`. -/
 private def slowDecayRegion (t : ℝ) : Set (ℝ × ℝ) := {z | 0 < z.2 ∧ t ≤ z.1 ∧ z.1 ≤ t + z.2}
 
-/-- The function `e(t)(x, y) = √(2 / (1 + y)³)` on `slowDecayRegion t`, and `0` elsewhere. -/
+/-- The function $`e(t)(x, y) = \sqrt{2 / (1 + y)^3}` on {lean}`slowDecayRegion t`, and $`0`
+elsewhere. -/
 private noncomputable def slowDecayProfile (t : ℝ) : ℝ × ℝ → ℝ :=
   (slowDecayRegion t).indicator fun z ↦ √(2 / (1 + z.2) ^ 3)
 
@@ -107,7 +117,7 @@ private theorem measurable_slowDecayProfile (t : ℝ) : Measurable (slowDecayPro
 private theorem slowDecayProfile_nonneg (t : ℝ) (z : ℝ × ℝ) : 0 ≤ slowDecayProfile t z :=
   indicator_nonneg (fun _ _ ↦ sqrt_nonneg _) z
 
-/-- The product `e(s) e(t)` at `(x, y)`: the weight `2 / (1 + y)³` on the overlap of the two
+/-- The product $`e(s) e(t)` at $`(x, y)`: the weight $`2 / (1 + y)^3` on the overlap of the two
 intervals. -/
 private theorem slowDecayProfile_mul (s t : ℝ) (z : ℝ × ℝ) :
     slowDecayProfile s z * slowDecayProfile t z =
@@ -139,7 +149,8 @@ private theorem two_mul_sub_div_one_add_pow_three_nonneg {c y : ℝ} (hc : 0 ≤
   div_nonneg (mul_nonneg zero_le_two (by linarith [mem_Ioi.mp hy]))
     (pow_nonneg (by linarith [mem_Ioi.mp hy]) 3)
 
-/-- `∫_c^∞ 2 (y - c) / (1 + y)³ dy = (1 + c)⁻¹` for `c ≥ 0`, with the integrand integrable. -/
+/-- $`\int_c^{\infty} 2 (y - c) / (1 + y)^3 dy = (1 + c)^{-1}` for $`c \ge 0`, with the integrand
+integrable. -/
 private theorem integral_Ioi_two_mul_sub_div_one_add_pow_three {c : ℝ} (hc : 0 ≤ c) :
     IntegrableOn (fun y ↦ 2 * (y - c) / (1 + y) ^ 3) (Ioi c) ∧
       ∫ y in Ioi c, 2 * (y - c) / (1 + y) ^ 3 = (1 + c)⁻¹ := by
@@ -171,8 +182,9 @@ private theorem integral_Ioi_two_mul_sub_div_one_add_pow_three {c : ℝ} (hc : 0
   field_simp
   ring
 
-/-- The Gram integral `∫ e(s) e(t) = (1 + |s - t|)⁻¹`, as a lower Lebesgue integral. Integrating
-first along `x`, the overlap of `[s, s + y]` and `[t, t + y]` has length `(y - |s - t|)⁺`. -/
+/-- The Gram integral $`\int e(s) e(t) = (1 + |s - t|)^{-1}`, as a lower Lebesgue integral.
+Integrating first along $`x`, the overlap of $`[s, s + y]` and $`[t, t + y]` has length
+$`(y - |s - t|)^+`. -/
 private theorem lintegral_slowDecayProfile_mul (s t : ℝ) :
     ∫⁻ z, ENNReal.ofReal (slowDecayProfile s z * slowDecayProfile t z) =
       ENNReal.ofReal (1 + |s - t|)⁻¹ := by
@@ -228,20 +240,21 @@ private theorem memLp_slowDecayProfile (t : ℝ) : MemLp (slowDecayProfile t) 2 
   (memLp_two_iff_integrable_sq (measurable_slowDecayProfile t).aestronglyMeasurable).mpr
     (by simpa [sq] using integrable_slowDecayProfile_mul t t)
 
-/-- The vector `e(t) ∈ L²(ℝ²)`, `e(t)(x, y) = √(2 / (1 + y)³)` for `y > 0` and `t ≤ x ≤ t + y`,
-and `0` elsewhere (`TauCeti.coeFn_slowDecayVector`). Its Gram kernel is
-`⟪e(s), e(t)⟫ = (1 + |s - t|)⁻¹` (`TauCeti.inner_slowDecayVector`), which decays like
-`|s - t|⁻¹` but is not integrable along the diagonal. -/
+/-- The vector $`e(t) \in L^2(\mathbb{R}^2)`, $`e(t)(x, y) = \sqrt{2 / (1 + y)^3}` for $`y > 0` and
+$`t \le x \le t + y`, and $`0` elsewhere ({forward}`TauCeti.coeFn_slowDecayVector`). Its Gram kernel
+is $`\langle e(s), e(t) \rangle = (1 + |s - t|)^{-1}` ({forward}`TauCeti.inner_slowDecayVector`),
+which decays like $`|s - t|^{-1}` but is not integrable along the diagonal. -/
 noncomputable def slowDecayVector (t : ℝ) : Lp ℝ 2 (volume : Measure (ℝ × ℝ)) :=
   (memLp_slowDecayProfile t).toLp _
 
-/-- The representative of `e(t)`: `√(2 / (1 + y)³)` on `{(x, y) | 0 < y, t ≤ x ≤ t + y}`. -/
+/-- The representative of $`e(t)`: $`\sqrt{2 / (1 + y)^3}` on
+$`\{(x, y) \mid 0 < y,\ t \le x \le t + y\}`. -/
 theorem coeFn_slowDecayVector (t : ℝ) :
     (slowDecayVector t : ℝ × ℝ → ℝ) =ᵐ[volume]
       {z : ℝ × ℝ | 0 < z.2 ∧ t ≤ z.1 ∧ z.1 ≤ t + z.2}.indicator fun z ↦ √(2 / (1 + z.2) ^ 3) :=
   (memLp_slowDecayProfile t).coeFn_toLp
 
-/-- **The Gram kernel of `e(t)`**: `⟪e(s), e(t)⟫ = (1 + |s - t|)⁻¹`. -/
+/-- *The Gram kernel of $`e(t)`*: $`\langle e(s), e(t) \rangle = (1 + |s - t|)^{-1}`. -/
 @[simp]
 theorem inner_slowDecayVector (s t : ℝ) :
     ⟪slowDecayVector s, slowDecayVector t⟫_ℝ = (1 + |s - t|)⁻¹ := by
@@ -251,7 +264,7 @@ theorem inner_slowDecayVector (s t : ℝ) :
     (memLp_slowDecayProfile t).coeFn_toLp] with z hs ht
   simp [slowDecayVector, hs, ht, mul_comm]
 
-/-- Each `e(t)` is a unit vector. -/
+/-- Each $`e(t)` is a unit vector. -/
 @[simp]
 theorem norm_slowDecayVector (t : ℝ) : ‖slowDecayVector t‖ = 1 := by
   have h : ‖slowDecayVector t‖ ^ 2 = 1 := by
@@ -259,14 +272,15 @@ theorem norm_slowDecayVector (t : ℝ) : ‖slowDecayVector t‖ = 1 := by
     simp
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).mp h
 
-/-- `‖e(s) - e(t)‖² = 2 - 2 (1 + |s - t|)⁻¹`. -/
+/-- $`\|e(s) - e(t)\|^2 = 2 - 2 (1 + |s - t|)^{-1}`. -/
 theorem norm_slowDecayVector_sub (s t : ℝ) :
     ‖slowDecayVector s - slowDecayVector t‖ = √(2 - 2 * (1 + |s - t|)⁻¹) := by
   rw [← sqrt_sq (norm_nonneg _), norm_sub_sq_real]
   simp only [norm_slowDecayVector, inner_slowDecayVector]
   ring_nf
 
-/-- `t ↦ e(t)` is continuous in `L²(ℝ²)`, since `‖e(s) - e(t)‖ → 0` as `s → t`. -/
+/-- $`t \mapsto e(t)` is continuous in $`L^2(\mathbb{R}^2)`, since $`\|e(s) - e(t)\| \to 0` as
+$`s \to t`. -/
 theorem continuous_slowDecayVector : Continuous slowDecayVector := by
   refine continuous_iff_continuousAt.mpr fun t ↦ ?_
   rw [ContinuousAt, tendsto_iff_norm_sub_tendsto_zero]
@@ -277,9 +291,9 @@ theorem continuous_slowDecayVector : Continuous slowDecayVector := by
         (by positivity : (0 : ℝ) < 1 + |s - t|).ne'))).sqrt
   simpa using this.tendsto t
 
-/-- **The Gram kernel is not integrable along the diagonal**:
-`‖∫_0^N e(t) dt‖² = ∫_0^N ∫_0^N (1 + |s - t|)⁻¹ ds dt ≥ (N + 1) log (N + 1) - N`, which is not
-`O(N)`. -/
+/-- *The Gram kernel is not integrable along the diagonal*:
+$`\|\int_0^N e(t)\, dt\|^2 = \int_0^N \int_0^N (1 + |s - t|)^{-1}\, ds\, dt \ge (N + 1) \log(N + 1) - N`,
+which is not $`O(N)`. -/
 theorem le_norm_setIntegral_slowDecayVector_sq {N : ℝ} (hN : 0 ≤ N) :
     (N + 1) * log (N + 1) - N ≤ ‖∫ t in Icc 0 N, slowDecayVector t‖ ^ 2 := by
   have hint : IntegrableOn slowDecayVector (Icc 0 N) :=
@@ -326,11 +340,12 @@ theorem le_norm_setIntegral_slowDecayVector_sq {N : ℝ} (hN : 0 ≤ N) :
         · exact (continuous_slowDecayVector.inner continuous_const).integrableOn_Icc
     _ = ‖X‖ ^ 2 := h1.symm
 
-/-! ### The family `U(t) = ⟪e(t), ·⟫` into a one-point space -/
+/-! ### The family $`U(t) = \langle e(t), \cdot \rangle` into a one-point space -/
 
-/-- The operators `U(t) g = ⟪e(t), g⟫ 1` from `L²(ℝ²)` to the `L²` space of a single point, with
-`e(t) = TauCeti.slowDecayVector t`. They have norm `1`, and their pairings
-`U(s) U(t)* = ⟪e(s), e(t)⟫ = (1 + |s - t|)⁻¹` decay like `|s - t|⁻¹`. -/
+/-- The operators $`U(t) g = \langle e(t), g \rangle 1` from $`L^2(\mathbb{R}^2)` to the $`L^2`
+space of a single point, with $`e(t)` given by {forward_lean}`TauCeti.slowDecayVector t`. They have
+norm $`1`, and their pairings $`U(s) U(t)^* = \langle e(s), e(t) \rangle = (1 + |s - t|)^{-1}` decay
+like $`|s - t|^{-1}`. -/
 noncomputable def slowDecayFamily (t : ℝ) :
     Lp ℝ 2 (volume : Measure (ℝ × ℝ)) →L[ℝ] Lp ℝ 2 (Measure.dirac ()) :=
   InnerProductSpace.rankOne ℝ (Lp.const 2 (Measure.dirac ()) (1 : ℝ)) (slowDecayVector t)
@@ -340,24 +355,24 @@ theorem slowDecayFamily_apply (t : ℝ) (f : Lp ℝ 2 (volume : Measure (ℝ × 
     slowDecayFamily t f = ⟪slowDecayVector t, f⟫_ℝ • Lp.const 2 (Measure.dirac ()) (1 : ℝ) := by
   rw [slowDecayFamily, InnerProductSpace.rankOne_apply]
 
-/-- The energy bound: each `U(t)` has norm `1`. -/
+/-- The energy bound: each $`U(t)` has norm $`1`. -/
 @[simp]
 theorem norm_slowDecayFamily (t : ℝ) : ‖slowDecayFamily t‖ = 1 := by
   simp [slowDecayFamily]
 
-/-- The adjoint `U(t)* g = g(pt) e(t)`. -/
+/-- The adjoint $`U(t)^* g = g(\mathrm{pt})\, e(t)`. -/
 @[simp]
 theorem slowDecayFamily_adjoint_apply (t : ℝ) (g : Lp ℝ 2 (Measure.dirac ())) :
     ((slowDecayFamily t)†) g = (g : Unit → ℝ) () • slowDecayVector t := by
   simp [slowDecayFamily]
 
-/-- The pairings `U(s) U(t)* g = (1 + |s - t|)⁻¹ g`. -/
+/-- The pairings $`U(s) U(t)^* g = (1 + |s - t|)^{-1} g`. -/
 theorem slowDecayFamily_apply_adjoint_apply (s t : ℝ) (g : Lp ℝ 2 (Measure.dirac ())) :
     slowDecayFamily s (((slowDecayFamily t)†) g) =
       ((g : Unit → ℝ) () * (1 + |s - t|)⁻¹) • Lp.const 2 (Measure.dirac ()) (1 : ℝ) := by
   simp [slowDecayFamily, smul_smul]
 
-/-- `(1 + |τ|)⁻¹ ≤ |τ| ^ (-γ)` for `τ ≠ 0` and `0 ≤ γ ≤ 1`. -/
+/-- $`(1 + |\tau|)^{-1} \le |\tau|^{-\gamma}` for $`\tau \ne 0` and $`0 \le \gamma \le 1`. -/
 private theorem ofReal_inv_one_add_abs_le_rpow {τ γ : ℝ} (hτ : τ ≠ 0) (hγ₀ : 0 ≤ γ)
     (hγ₁ : γ ≤ 1) : ENNReal.ofReal (1 + |τ|)⁻¹ ≤ ‖τ‖ₑ ^ (-γ) := by
   have hpos : 0 < |τ| := abs_pos.mpr hτ
@@ -371,10 +386,10 @@ private theorem ofReal_inv_one_add_abs_le_rpow {τ γ : ℝ} (hτ : τ ≠ 0) (h
     rw [Real.rpow_one] at this
     linarith
 
-/-- **The dispersive estimate for `U(t)`**: for `s ≠ t` and every `0 ≤ γ ≤ 1`,
-`‖U(s) U(t)* g‖_p ≤ |s - t| ^ (-γ) ‖g‖_{p'}`, for all exponents `p, p' ≠ 0`, which all agree on a
-point. With `γ = 1`, `p = ∞` and `p' = 1` this is the dispersive estimate with decay rate `σ = 1`
-and constant `1`. -/
+/-- *The dispersive estimate for $`U(t)`*: for $`s \ne t` and every $`0 \le \gamma \le 1`,
+$`\|U(s) U(t)^* g\|_p \le |s - t|^{-\gamma} \|g\|_{p'}`, for all exponents $`p, p' \ne 0`, which all
+agree on a point. With $`\gamma = 1`, $`p = \infty` and $`p' = 1` this is the dispersive estimate
+with decay rate $`\sigma = 1` and constant $`1`. -/
 theorem eLpNorm_slowDecayFamily_apply_adjoint_apply_le {γ : ℝ} (hγ₀ : 0 ≤ γ) (hγ₁ : γ ≤ 1)
     {s t : ℝ} (hst : s ≠ t) (g : Lp ℝ 2 (Measure.dirac ())) {p p' : ℝ≥0∞} (hp : p ≠ 0)
     (hp' : p' ≠ 0) :
@@ -392,7 +407,7 @@ theorem eLpNorm_slowDecayFamily_apply_adjoint_apply_le {γ : ℝ} (hγ₀ : 0 �
   rw [Real.eNorm_of_nonneg (by positivity)]
   exact ofReal_inv_one_add_abs_le_rpow (sub_ne_zero.mpr hst) hγ₀ hγ₁
 
-/-- `t ↦ U(t)* G(t)` is almost everywhere strongly measurable when `G` is. -/
+/-- $`t \mapsto U(t)^* G(t)` is almost everywhere strongly measurable when {lean}`G` is. -/
 theorem aestronglyMeasurable_slowDecayFamily_adjoint_apply {G : ℝ → Lp ℝ 2 (Measure.dirac ())}
     (hG : AEStronglyMeasurable G) :
     AEStronglyMeasurable fun t ↦ ((slowDecayFamily t)†) (G t) := by
@@ -404,11 +419,12 @@ theorem aestronglyMeasurable_slowDecayFamily_adjoint_apply {G : ℝ → Lp ℝ 2
   exact ((innerSL ℝ _).continuous.comp_aestronglyMeasurable hG).smul
     continuous_slowDecayVector.aestronglyMeasurable
 
-/-- **The non-endpoint dual Strichartz estimates for `U(t)`.** For every time exponent `1 < p < 2`,
-the dual of a non-endpoint pair at the decay rate `σ = 1`, and every exponent `b ≠ 0`, there is
-`K` with `‖∫ U(t)* G(t) dt‖ ≤ K ‖G‖_{L^p_t L^b_x}`. This is the non-endpoint `TT*` argument
-`TauCeti.exists_enorm_integral_adjoint_le`, with the decay `|s - t| ^ (-2 / q)`,
-`1 / p + 1 / q = 1`, of `TauCeti.eLpNorm_slowDecayFamily_apply_adjoint_apply_le`. -/
+/-- *The non-endpoint dual Strichartz estimates for $`U(t)`.* For every time exponent $`1 < p < 2`,
+the dual of a non-endpoint pair at the decay rate $`\sigma = 1`, and every exponent $`b \ne 0`,
+there is $`K` with $`\|\int U(t)^* G(t)\, dt\| \le K \|G\|_{L^p_t L^b_x}`. This is the non-endpoint
+$`TT^*` argument {name}`TauCeti.exists_enorm_integral_adjoint_le`, with the decay
+$`|s - t|^{-2 / q}`, $`1 / p + 1 / q = 1`, of
+{name}`TauCeti.eLpNorm_slowDecayFamily_apply_adjoint_apply_le`. -/
 theorem exists_enorm_integral_slowDecayFamily_adjoint_le {p b : ℝ≥0∞} (hp₁ : 2⁻¹ < p.toReal⁻¹)
     (hp₂ : p.toReal⁻¹ < 1) (hb : b ≠ 0) :
     ∃ K : ℝ≥0, ∀ G : ℝ → Lp ℝ 2 (Measure.dirac ()), AEStronglyMeasurable G →
@@ -434,10 +450,11 @@ theorem exists_enorm_integral_slowDecayFamily_adjoint_le {p b : ℝ≥0∞} (hp�
   -- on a point every exponent gives the same norm, so `b` may be replaced by `2`
   simpa only [eLpNorm_dirac _ _ hb, eLpNorm_dirac _ _ two_ne_zero] using h
 
-/-- **The endpoint dual estimate fails for `U(t)`**: no constant `C` gives
-`‖∫ U(t)* F(t) dt‖ ≤ C ‖F‖_{L²_t L¹_x}` for every integrable `F`. For `F = 1_{[0, N]}` the left
-side is `‖∫_0^N e(t) dt‖`, whose square is at least `(N + 1) log (N + 1) - N`
-(`TauCeti.le_norm_setIntegral_slowDecayVector_sq`), while the right side is `C √N`. -/
+/-- *The endpoint dual estimate fails for $`U(t)`*: no constant $`C` gives
+$`\|\int U(t)^* F(t)\, dt\| \le C \|F\|_{L^2_t L^1_x}` for every integrable $`F`. For
+$`F = 1_{[0, N]}` the left side is $`\|\int_0^N e(t) dt\|`, whose square is at least
+$`(N + 1) \log(N + 1) - N` ({name}`TauCeti.le_norm_setIntegral_slowDecayVector_sq`), while the right
+side is $`C \sqrt{N}`. -/
 theorem not_exists_enorm_integral_slowDecayFamily_adjoint_le :
     ¬ ∃ C : ℝ≥0, ∀ F : ℝ → Lp ℝ 2 (Measure.dirac ()), Integrable F →
       ‖∫ t, ((slowDecayFamily t)†) (F t)‖ₑ ≤
@@ -478,15 +495,16 @@ theorem not_exists_enorm_integral_slowDecayFamily_adjoint_le :
     exact log_lt_log (exp_pos _) (by rw [← hN_def]; linarith)
   nlinarith [log_nonneg (show (1 : ℝ) ≤ N + 1 by linarith)]
 
-/-- **The endpoint theorem of Keel and Tao fails at the decay rate `σ = 1`.** This is the negation
-of the statement of `TauCeti.exists_enorm_integral_adjoint_le_of_endpoint` with `σ = 1`, for
-`H = L²(ℝ²)` and a one-point measure space. There the exponents of that theorem are a dual
-non-endpoint pair `(p, b)` with `1 / 2 < 1 / b < 1` and `1 / p = 3 / 2 - 1 / b`, so `1 < p < 2`,
-and the dual endpoint exponent `r' = 1`; the statement fails for all such exponents, and more
-generally for every `1 < p < 2` and all `b, r' ≠ 0`. The family `TauCeti.slowDecayFamily` satisfies
-the energy bound with `M = 1`, the dispersive estimate with `A = 1`, the non-endpoint dual estimate
-and the measurability hypothesis, but no endpoint dual estimate. So the hypothesis `1 < σ` of the
-endpoint theorem cannot be weakened to `1 ≤ σ`. -/
+/-- *The endpoint theorem of Keel and Tao fails at the decay rate $`\sigma = 1`.* This is the
+negation of the statement of {name}`TauCeti.exists_enorm_integral_adjoint_le_of_endpoint` with
+$`\sigma = 1`, for $`H = L^2(\mathbb{R}^2)` and a one-point measure space. There the exponents of
+that theorem are a dual non-endpoint pair $`(p, b)` with $`1 / 2 < 1 / b < 1` and
+$`1 / p = 3 / 2 - 1 / b`, so $`1 < p < 2`, and the dual endpoint exponent $`r' = 1`; the statement
+fails for all such exponents, and more generally for every $`1 < p < 2` and all $`b, r' \ne 0`. The
+family {name}`TauCeti.slowDecayFamily` satisfies the energy bound with $`M = 1`, the dispersive
+estimate with $`A = 1`, the non-endpoint dual estimate and the measurability hypothesis, but no
+endpoint dual estimate. So the hypothesis $`1 < \sigma` of the endpoint theorem cannot be weakened
+to $`1 \le \sigma`. -/
 theorem not_forall_exists_enorm_integral_adjoint_le_of_decay_one {p b r' : ℝ≥0∞}
     (hp₁ : 2⁻¹ < p.toReal⁻¹) (hp₂ : p.toReal⁻¹ < 1) (hb : b ≠ 0) (hr' : r' ≠ 0) :
     ¬ ∀ A M K : ℝ≥0, ∃ C : ℝ≥0, ∀ U : ℝ → Lp ℝ 2 (volume : Measure (ℝ × ℝ)) →L[ℝ]

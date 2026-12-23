@@ -6,44 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Vortex.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Framed plane vortices at every coupling
 
-The plane vortex equations with curvature coefficient `c / 8`,
+The plane vortex equations with curvature coefficient $`c / 8`,
 
-`∂bar_a α = 0`,  `*iF_a = c (1 - |α|²) / 8`
+$`\bar\partial_a \alpha = 0`,  $`{*}iF_a = c (1 - |\alpha|^2) / 8`
 
-(`TauCeti.Vortex.coupledEquation c`), arise at `c = 2 r` as the leading equations of the
-large-parameter Seiberg–Witten equations on the normal plane of a pseudoholomorphic curve, where
-the curvature coefficient is `r / 4`. Pulling a field back by the dilation `z ↦ t • z`
-(`TauCeti.Vortex.dilateField`) changes the coupling from `c` to `t² c`
-(`TauCeti.Vortex.coupledEquation_dilateField`), so for `c > 0` the dilation by `c^(-1/2)`, the
-coordinate change `w = √(2 r) z`, carries vortices of coupling `c` to the normalized vortices of
-coupling one. This file proves Taubes's classification of the smooth framed vortices
-`TauCeti.Vortex.framedVortexSubMulAction c m` at coupling one and transports it along that
-dilation to every positive coupling.
+({forward_lean}`TauCeti.Vortex.coupledEquation c`), arise at $`c = 2 r` as the leading equations of
+the large-parameter Seiberg–Witten equations on the normal plane of a pseudoholomorphic curve, where
+the curvature coefficient is $`r / 4`. Pulling a field back by the dilation $`z \mapsto t \cdot z`
+({name}`TauCeti.Vortex.dilateField`) changes the coupling from $`c` to $`t^2 c`
+({name}`TauCeti.Vortex.coupledEquation_dilateField`), so for $`c > 0` the dilation by $`c^{-1/2}`,
+the coordinate change $`w = \sqrt{2 r} z`, carries vortices of coupling $`c` to the normalized
+vortices of coupling one. This file proves Taubes's classification of the smooth framed vortices
+{forward_lean}`TauCeti.Vortex.framedVortexSubMulAction c m` at coupling one and transports it along
+that dilation to every positive coupling.
 
-* For `t > 0` and `t² c = c'`, the dilation is a bijection `framedVortexDilate` from the
-  vortices of coupling `c` to those of coupling `c'`. It intertwines the gauge actions through
-  the dilation of framed gauges `dilateGauge`, and divides divisors by `t`
-  (`framedVortexDivisor_framedVortexDilate`). The case `t = c^(-1/2)` is the normalization
-  `framedVortexNormalize` to coupling one. Its inverse, the dilation by `c^(1/2)`, carries
-  vortices of coupling one to coupling `c` and divides divisors by `c^(1/2)`
-  (`framedVortexDivisor_framedVortexNormalize_symm`).
-* For `c > 0`, two framed vortices of coupling `c` differ by a smooth framed gauge exactly when
-  their zero divisors agree (`framedVortexDivisor_eq_framedVortexDivisor_iff`, Taubes's uniqueness
-  theorem at `c = 1`), and every effective divisor of degree `m` is the zero divisor of one
-  (`framedVortexDivisor_surjective`, Taubes's existence theorem at `c = 1`). Hence the framed gauge
-  orbits of vortices of coupling `c` are in bijection with `Sym ℂ m` (`framedVortexModuliEquiv`).
+* For $`t > 0` and $`t^2 c = c'`, the dilation is a bijection
+  {forward (full := TauCeti.Vortex.framedVortexDilate)}`framedVortexDilate` from the vortices of
+  coupling $`c` to those of coupling $`c'`. It intertwines the gauge actions through the dilation of
+  framed gauges {forward_lean (ns := TauCeti.Vortex)}`dilateGauge`, and divides divisors by $`t`
+  ({forward (full := TauCeti.Vortex.framedVortexDivisor_framedVortexDilate)}`framedVortexDivisor_framedVortexDilate`).
+  The case $`t = c^{-1/2}` is the normalization
+  {forward (full := TauCeti.Vortex.framedVortexNormalize)}`framedVortexNormalize` to coupling one.
+  Its inverse, the dilation by $`c^{1/2}`, carries vortices of coupling one to coupling $`c` and
+  divides divisors by $`c^{1/2}`
+  ({forward (full := TauCeti.Vortex.framedVortexDivisor_framedVortexNormalize_symm)}`framedVortexDivisor_framedVortexNormalize_symm`).
+* For $`c > 0`, two framed vortices of coupling $`c` differ by a smooth framed gauge exactly when
+  their zero divisors agree
+  ({forward (full := TauCeti.Vortex.framedVortexDivisor_eq_framedVortexDivisor_iff)}`framedVortexDivisor_eq_framedVortexDivisor_iff`,
+  Taubes's uniqueness theorem at $`c = 1`), and every effective divisor of degree $`m` is the zero
+  divisor of one
+  ({forward (full := TauCeti.Vortex.framedVortexDivisor_surjective)}`framedVortexDivisor_surjective`,
+  Taubes's existence theorem at $`c = 1`). Hence the framed gauge orbits of vortices of coupling
+  $`c` are in bijection with $`\operatorname{Sym} \mathbb{C} m`
+  ({forward (full := TauCeti.Vortex.framedVortexModuliEquiv)}`framedVortexModuliEquiv`).
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -59,8 +69,8 @@ namespace TauCeti.Vortex
 
 variable {c c' t : ℝ} {m : ℕ}
 
-/-- A positive dilation carries the framed vortices of coupling `c` to those of coupling
-`t² c`. -/
+/-- A positive dilation carries the framed vortices of coupling {lean}`c` to those of coupling
+$`t^2 c`. -/
 theorem dilateField_mem_framedVortexSubMulAction (ht : 0 < t)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} (hx : x ∈ framedVortexSubMulAction c m) :
     dilateField t x ∈ framedVortexSubMulAction (t ^ 2 * c) m := by
@@ -69,8 +79,8 @@ theorem dilateField_mem_framedVortexSubMulAction (ht : 0 < t)
     fun z ↦ (coupledEquation_dilateField_apply_eq_zero_iff c t ht.ne' x z).2 (hsol _),
     tendsto_sectionValue_dilateField hfr ht⟩
 
-/-- A positive dilation preserves and reflects framed vortices, changing the coupling from `c`
-to `t² c`. -/
+/-- A positive dilation preserves and reflects framed vortices, changing the coupling from {lean}`c`
+to $`t^2 c`. -/
 theorem dilateField_mem_framedVortexSubMulAction_iff (ht : 0 < t)
     {x : ℂ → EuclideanSpace ℝ (Fin 4)} :
     dilateField t x ∈ framedVortexSubMulAction (t ^ 2 * c) m ↔
@@ -79,9 +89,10 @@ theorem dilateField_mem_framedVortexSubMulAction_iff (ht : 0 < t)
   have hc : t⁻¹ ^ 2 * (t ^ 2 * c) = c := by field_simp
   simpa [hc, ht.ne'] using dilateField_mem_framedVortexSubMulAction (inv_pos.2 ht) h
 
-/-- **Dilation between couplings.** For `t > 0` with `t² c = c'`, pulling back by
-`z ↦ t • z` is a bijection from the framed degree-`m` vortices of coupling `c` onto those of
-coupling `c'`, with inverse the pullback by `z ↦ t⁻¹ • z`. -/
+/-- *Dilation between couplings.* For $`t > 0` with $`t^2 c = c'`, pulling back by
+$`z \mapsto t \cdot z` is a bijection from the framed degree-{lean}`m` vortices of coupling
+{lean}`c` onto those of coupling {lean}`c'`, with inverse the pullback by
+$`z \mapsto t^{-1} \cdot z`. -/
 def framedVortexDilate (ht : 0 < t) (h : t ^ 2 * c = c') (m : ℕ) :
     framedVortexSubMulAction c m ≃ framedVortexSubMulAction c' m where
   toFun x := ⟨dilateField t x, h ▸ dilateField_mem_framedVortexSubMulAction ht x.property⟩
@@ -109,14 +120,14 @@ theorem coe_framedVortexDilate_symm (ht : 0 < t) (h : t ^ 2 * c = c')
   (rfl)
 
 /-- The dilation between couplings intertwines the framed gauge actions through
-`dilateGauge`. -/
+{name}`dilateGauge`. -/
 theorem framedVortexDilate_smul (ht : 0 < t) (h : t ^ 2 * c = c') (u : framedGaugeGroup)
     (x : framedVortexSubMulAction c m) :
     framedVortexDilate ht h m (u • x) = dilateGauge ht.ne' u • framedVortexDilate ht h m x :=
   Subtype.ext (dilateField_framedGaugeGroup_smul ht.ne' u x)
 
-/-- **Dilation law for the divisor.** The dilation between couplings divides the divisor
-by `t`. -/
+/-- *Dilation law for the divisor.* The dilation between couplings divides the divisor
+by {lean}`t`. -/
 @[simp]
 theorem framedVortexDivisor_framedVortexDilate (ht : 0 < t) (h : t ^ 2 * c = c')
     (x : framedVortexSubMulAction c m) :
@@ -126,7 +137,7 @@ theorem framedVortexDivisor_framedVortexDilate (ht : 0 < t) (h : t ^ 2 * c = c')
   exact isZeroMultiplicity_sectionValue_dilateField
     (isZeroMultiplicity_sectionValue_framedVortexDivisor x) ht.ne'
 
-/-- The inverse of the dilation between couplings multiplies the divisor by `t`. -/
+/-- The inverse of the dilation between couplings multiplies the divisor by {lean}`t`. -/
 @[simp]
 theorem framedVortexDivisor_framedVortexDilate_symm (ht : 0 < t) (h : t ^ 2 * c = c')
     (y : framedVortexSubMulAction c' m) :
@@ -138,8 +149,8 @@ theorem framedVortexDivisor_framedVortexDilate_symm (ht : 0 < t) (h : t ^ 2 * c 
 
 /-! ### Normalization to coupling one -/
 
-/-- **Normalization to coupling one.** For `c > 0`, the dilation by `c^(-1/2)` identifies the
-framed degree-`m` vortices of coupling `c` with those of coupling one. -/
+/-- *Normalization to coupling one.* For $`c > 0`, the dilation by $`c^{-1/2}` identifies the
+framed degree-{lean}`m` vortices of coupling {lean}`c` with those of coupling one. -/
 def framedVortexNormalize (hc : 0 < c) (m : ℕ) :
     framedVortexSubMulAction c m ≃ framedVortexSubMulAction 1 m :=
   framedVortexDilate (inv_pos.2 (Real.sqrt_pos.2 hc))
@@ -155,14 +166,14 @@ theorem coe_framedVortexNormalize_symm (hc : 0 < c) (y : framedVortexSubMulActio
     ((framedVortexNormalize hc m).symm y : ℂ → EuclideanSpace ℝ (Fin 4)) = dilateField √c y := by
   rw [framedVortexNormalize, coe_framedVortexDilate_symm, inv_inv]
 
-/-- The normalization intertwines the framed gauge actions through `dilateGauge`. -/
+/-- The normalization intertwines the framed gauge actions through {name}`dilateGauge`. -/
 theorem framedVortexNormalize_smul (hc : 0 < c) (u : framedGaugeGroup)
     (x : framedVortexSubMulAction c m) :
     framedVortexNormalize hc m (u • x) =
       dilateGauge (inv_ne_zero (Real.sqrt_pos.2 hc).ne') u • framedVortexNormalize hc m x :=
   framedVortexDilate_smul _ _ u x
 
-/-- The normalization to coupling one multiplies the divisor by `c^(1/2)`. -/
+/-- The normalization to coupling one multiplies the divisor by $`c^{1/2}`. -/
 @[simp]
 theorem framedVortexDivisor_framedVortexNormalize (hc : 0 < c)
     (x : framedVortexSubMulAction c m) :
@@ -170,7 +181,7 @@ theorem framedVortexDivisor_framedVortexNormalize (hc : 0 < c)
       (framedVortexDivisor x).map ((√c : ℂ) * ·) := by
   rw [framedVortexNormalize, framedVortexDivisor_framedVortexDilate, Complex.ofReal_inv, inv_inv]
 
-/-- The inverse of the normalization to coupling one divides the divisor by `c^(1/2)`. -/
+/-- The inverse of the normalization to coupling one divides the divisor by $`c^{1/2}`. -/
 @[simp]
 theorem framedVortexDivisor_framedVortexNormalize_symm (hc : 0 < c)
     (y : framedVortexSubMulAction 1 m) :
@@ -178,7 +189,7 @@ theorem framedVortexDivisor_framedVortexNormalize_symm (hc : 0 < c)
       (framedVortexDivisor y).map ((√c : ℂ)⁻¹ * ·) := by
   rw [framedVortexNormalize, framedVortexDivisor_framedVortexDilate_symm, Complex.ofReal_inv]
 
-/-- Multiplication of divisors by `c^(1/2)`, `c > 0`, is injective. -/
+/-- Multiplication of divisors by $`c^{1/2}`, $`c > 0`, is injective. -/
 private theorem sym_map_sqrt_mul_injective (hc : 0 < c) :
     Function.Injective (Sym.map (n := m) ((√c : ℂ) * ·)) :=
   Sym.map_injective (mul_right_injective₀ (Complex.ofReal_ne_zero.2 (Real.sqrt_pos.2 hc).ne')) m
@@ -197,8 +208,8 @@ private theorem framedVortexDivisor_eq_framedVortexDivisor_iff_of_one
     (isZeroMultiplicity_sectionValue_framedVortexDivisor y)]
   simp only [Subtype.ext_iff, SubMulAction.val_smul]
 
-/-- **Taubes's uniqueness theorem, at every positive coupling.** Two smooth framed degree-`m`
-vortices of coupling `c > 0` have the same divisor exactly when they differ by a smooth framed
+/-- *Taubes's uniqueness theorem, at every positive coupling.* Two smooth framed degree-{lean}`m`
+vortices of coupling $`c > 0` have the same divisor exactly when they differ by a smooth framed
 gauge. -/
 theorem framedVortexDivisor_eq_framedVortexDivisor_iff (hc : 0 < c)
     {x y : framedVortexSubMulAction c m} :
@@ -214,8 +225,8 @@ theorem framedVortexDivisor_eq_framedVortexDivisor_iff (hc : 0 < c)
   · rintro ⟨u, rfl⟩
     exact ⟨_, (framedVortexNormalize_smul hc u y).symm⟩
 
-/-- **Taubes's existence theorem, at every positive coupling.** Every effective divisor of degree
-`m` is the divisor of a smooth framed degree-`m` vortex of coupling `c > 0`. -/
+/-- *Taubes's existence theorem, at every positive coupling.* Every effective divisor of degree
+{lean}`m` is the divisor of a smooth framed degree-{lean}`m` vortex of coupling $`c > 0`. -/
 theorem framedVortexDivisor_surjective (hc : 0 < c) (m : ℕ) :
     Function.Surjective (framedVortexDivisor (c := c) (m := m)) := fun D ↦ by
   obtain ⟨x, hx, hsol, hfr, hD⟩ :=
@@ -227,9 +238,9 @@ theorem framedVortexDivisor_surjective (hc : 0 < c) (m : ℕ) :
     framedVortexDivisor_eq_iff]
   exact hD
 
-/-- **The moduli space of framed plane vortices of coupling `c > 0` is `Sym ℂ m`** (Taubes). The
-divisor identifies the orbits of the smooth framed gauge group on the smooth framed degree-`m`
-vortices of coupling `c` with the effective divisors of degree `m`. -/
+/-- *The moduli space of framed plane vortices of coupling $`c > 0` is {lean}`Sym ℂ m`* (Taubes).
+The divisor identifies the orbits of the smooth framed gauge group on the smooth framed
+degree-{lean}`m` vortices of coupling {lean}`c` with the effective divisors of degree {lean}`m`. -/
 def framedVortexModuliEquiv (hc : 0 < c) (m : ℕ) :
     MulAction.orbitRel.Quotient framedGaugeGroup (framedVortexSubMulAction c m) ≃ Sym ℂ m :=
   Equiv.ofBijective

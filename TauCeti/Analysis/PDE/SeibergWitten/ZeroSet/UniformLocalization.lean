@@ -8,73 +8,80 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.DecayLocalization
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit
 public import TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.ModulusLowerBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zero localization with constants uniform over a family of solutions
 
 In the large-parameter analysis of the Seiberg–Witten equations on a symplectic four-manifold, a
-solution at parameter `r` has normalized spinor `χ = α u₀ + β u₁`, where `u₀` spans the canonical
-line and `u₁` its complement, and the length scale is `h = (2 r)^(-1/2)`. Taubes's zero
-localization says that for every threshold `σ < 1` there are constants `K` and `r₀` such that, for
-`r ≥ r₀`, every point with `|α|² ≤ σ` lies within distance `K h` of a zero of `α`. The constants
-depend on the bounds the solutions satisfy, not on the solution: one pair `K`, `r₀` serves every
-solution for a compact family of geometric data and forcing. This file proves both steps of the
-localization in that uniform form, in a flat chart `V`, for a family of solutions
-`(b i, α i 0 u₀ + α i 1 u₁)` at parameters `r i`, indexed by an arbitrary type `I`.
+solution at parameter $`r` has normalized spinor $`\chi = \alpha u_0 + \beta u_1`, where $`u_0`
+spans the canonical line and $`u_1` its complement, and the length scale is $`h = (2 r)^{-1/2}`.
+Taubes's zero localization says that for every threshold $`\sigma < 1` there are constants $`K` and
+$`r_0` such that, for $`r \ge r_0`, every point with $`|\alpha|^2 \le \sigma` lies within distance
+$`K h` of a zero of $`\alpha`. The constants depend on the bounds the solutions satisfy, not on the
+solution: one pair $`K`, $`r_0` serves every solution for a compact family of geometric data and
+forcing. This file proves both steps of the localization in that uniform form, in a flat chart $`V`,
+for a family of solutions $`(b i, \alpha i 0 u_0 + \alpha i 1 u_1)` at parameters $`r(i)`, indexed
+by an arbitrary type $`I`.
 
-* **The lower bound away from the zeros.** There are `θ > 0` and `r₀` such that for every member
-  with `r i ≥ r₀` and every point `x` at which `α i 0` has no zero within distance `ϱ h i`,
-  `|α i 0 (x)|² ≥ θ`
-  (`TauCeti.SeibergWitten.exists_pos_forall_forall_le_norm_sq_of_forall_mem_ball_ne_zero`).
-  Otherwise there are members with `r i → ∞` and points away from their zeros at which
-  `|α|² → 0`, which Taubes's blow-up argument excludes
-  (`TauCeti.SeibergWitten.exists_pos_eventually_le_norm_sq_of_ne_zero`).
-* **Localization at every threshold.** For every `σ < 1` there are `K > 0` and `r₀` such that for
-  every member with `r i ≥ r₀`, every point with `|α i 0|² ≤ σ` lies within distance `K h i` of a
-  zero of `α i 0`
-  (`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`). The lower bound
-  above, at distance `h = (1 / √2) / √r` from the zeros, is the input of the decay of the vacuum
-  defect (`TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`), whose constants
+* *The lower bound away from the zeros.* There are $`\theta > 0` and $`r_0` such that for every
+  member with $`r i \ge r_0` and every point $`x` at which $`\alpha i 0` has no zero within distance
+  $`\varrho h i`, $`|\alpha(i, 0)(x)|^2 \ge \theta`
+  ({forward}`TauCeti.SeibergWitten.exists_pos_forall_forall_le_norm_sq_of_forall_mem_ball_ne_zero`).
+  Otherwise there are members with $`r i \to \infty` and points away from their zeros at which
+  $`|\alpha|^2 \to 0`, which Taubes's blow-up argument excludes
+  ({name}`TauCeti.SeibergWitten.exists_pos_eventually_le_norm_sq_of_ne_zero`).
+* *Localization at every threshold.* For every $`\sigma < 1` there are $`K > 0` and $`r_0` such that
+  for every member with $`r i \ge r_0`, every point with $`|\alpha(i, 0)|^2 \le \sigma` lies within
+  distance $`K h(i)` of a zero of $`\alpha i 0`
+  ({forward}`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`). The
+  lower bound above, at distance $`h = (1 / \sqrt{2}) / \sqrt{r}` from the zeros, is the input of
+  the decay of the vacuum defect
+  ({name}`TauCeti.SeibergWitten.exists_forall_exists_dist_le_div_sqrt_of_sq_le`), whose constants
   depend only on the bounds and the threshold.
-* **The off-zero bound.** The same lower bound feeds the decay of the vacuum defect on every ball
-  of radius `R ≥ 2 h i` missing the zeros, which gives Taubes's off-zero bound
-  `max (1 - |α i 0 (x)|²) 0 ≤ D / r i + D exp (-c R / h i)` with constants `D`, `c > 0` and `r₀`
-  depending only on the bounds of the family
-  (`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`).
-* **Limits of the zero sets.** The off-zero bound is the input of
-  `TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`, so along any sequence of members with
-  `r i → ∞` whose zero sets converge in the sense of Kuratowski to a closed set `Z₀`:
-  `|α i 0|² → 1` uniformly on compact sets disjoint from `Z₀`
-  (`TauCeti.SeibergWitten.tendstoUniformlyOn_norm_sq_of_isKuratowskiLimit_setOf_eq_zero`); for
-  `0 ≤ σ < 1` the sets `{|α i 0|² ≤ σ}` converge to `Z₀` as well
-  (`TauCeti.SeibergWitten.isKuratowskiLimit_setOf_norm_sq_le`); limits of points with
-  `|α i 0|² ≤ σ` lie on `Z₀`
-  (`TauCeti.SeibergWitten.mem_of_isKuratowskiLimit_setOf_eq_zero_of_tendsto`); and the supports
-  of the cutoff currents eventually miss every compact set disjoint from `Z₀`
-  (`TauCeti.SeibergWitten.`
-  `eventually_disjoint_tsupport_cutoffCurrent_of_isKuratowskiLimit_setOf_eq_zero`).
+* *The off-zero bound.* The same lower bound feeds the decay of the vacuum defect on every ball of
+  radius $`R \ge 2 h i` missing the zeros, which gives Taubes's off-zero bound
+  $`\max(1 - |\alpha(i, 0)(x)|^2, 0) \le D / r(i) + D \exp(-c R / h(i))` with constants $`D`,
+  $`c > 0` and $`r_0` depending only on the bounds of the family
+  ({forward}`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`).
+* *Limits of the zero sets.* The off-zero bound is the input of
+  {module}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`, so along any sequence of members with
+  $`r i \to \infty` whose zero sets converge in the sense of Kuratowski to a closed set $`Z_0`:
+  $`|\alpha(i, 0)|^2 \to 1` uniformly on compact sets disjoint from $`Z_0`
+  ({forward}`TauCeti.SeibergWitten.tendstoUniformlyOn_norm_sq_of_isKuratowskiLimit_setOf_eq_zero`);
+  for $`0 \le \sigma < 1` the sets $`\{|\alpha(i, 0)|^2 \le \sigma\}` converge to $`Z_0` as well
+  ({forward}`TauCeti.SeibergWitten.isKuratowskiLimit_setOf_norm_sq_le`); limits of points with
+  $`|\alpha(i, 0)|^2 \le \sigma` lie on $`Z_0`
+  ({forward}`TauCeti.SeibergWitten.mem_of_isKuratowskiLimit_setOf_eq_zero_of_tendsto`); and the
+  supports of the cutoff currents eventually miss every compact set disjoint from $`Z_0` (in the
+  namespace TauCeti.SeibergWitten,
+  {forward (full := TauCeti.SeibergWitten.eventually_disjoint_tsupport_cutoffCurrent_of_isKuratowskiLimit_setOf_eq_zero)}`eventually_disjoint_tsupport_cutoffCurrent_of_isKuratowskiLimit_setOf_eq_zero`).
 
-The uniform hypotheses are those of the two inputs, required of every member and at every point:
-the large-parameter equations, a bound on the forcing, bounds on the derivatives of every order of
-the fields blown up by `h i` about every centre, Taubes's coarse bounds and the projected
-Weitzenböck inequality for `|α|²`, and Taubes's quadratic bound on the defect energy of balls. As in
-the other files on the zero set, these analytic inputs are hypotheses here.
+The uniform hypotheses are those of the two inputs, required of every member and at every point: the
+large-parameter equations, a bound on the forcing, bounds on the derivatives of every order of the
+fields blown up by $`h(i)` about every centre, Taubes's coarse bounds and the projected Weitzenböck
+inequality for $`|\alpha|^2`, and Taubes's quadratic bound on the defect energy of balls. As in the
+other files on the zero set, these analytic inputs are hypotheses here.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.exists_pos_forall_forall_le_norm_sq_of_forall_mem_ball_ne_zero`: the
-  canonical-line coefficient is bounded below at distance `ϱ h` from its zeros, uniformly.
-* `TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`: Taubes's zero
-  localization at every threshold `σ < 1`, with constants uniform over the family.
-* `TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`: Taubes's off-zero
-  bound, with constants uniform over the family.
-* `TauCeti.SeibergWitten.tendstoUniformlyOn_norm_sq_of_isKuratowskiLimit_setOf_eq_zero`,
-  `TauCeti.SeibergWitten.isKuratowskiLimit_setOf_norm_sq_le`: the vacuum on compact sets away from
-  the limit `Z₀` of the zero sets, and the convergence of the regions of small modulus to `Z₀`.
+* {forward}`TauCeti.SeibergWitten.exists_pos_forall_forall_le_norm_sq_of_forall_mem_ball_ne_zero`:
+  the canonical-line coefficient is bounded below at distance $`\varrho h` from its zeros,
+  uniformly.
+* {forward}`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`: Taubes's
+  zero localization at every threshold $`\sigma < 1`, with constants uniform over the family.
+* {forward}`TauCeti.SeibergWitten.exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`: Taubes's
+  off-zero bound, with constants uniform over the family.
+* {forward}`TauCeti.SeibergWitten.tendstoUniformlyOn_norm_sq_of_isKuratowskiLimit_setOf_eq_zero`,
+  {forward}`TauCeti.SeibergWitten.isKuratowskiLimit_setOf_norm_sq_le`: the vacuum on compact sets
+  away from the limit $`Z_0` of the zero sets, and the convergence of the regions of small modulus
+  to $`Z_0`.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (Propositions 4.2 and 4.4).
 -/
 
@@ -87,7 +94,7 @@ namespace TauCeti.SeibergWitten
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Fact (finrank ℝ V = 4)]
 
-/-- The dimension `Fact` makes the oriented four-space finite-dimensional. -/
+/-- The dimension {name}`Fact` makes the oriented four-space finite-dimensional. -/
 local instance instFiniteDimensionalRealUniformLocalization : FiniteDimensional ℝ V :=
   .of_fact_finrank_eq_succ 3
 
@@ -95,8 +102,9 @@ local instance instFiniteDimensionalRealUniformLocalization : FiniteDimensional 
 local instance instNontrivialUniformLocalization : Nontrivial V :=
   Module.nontrivial_of_finrank_eq_succ (R := ℝ) (Fact.out : finrank ℝ V = 3 + 1)
 
-/-- Since `max (1 - |α|²) 0 ≤ 1`, Taubes's bound `|β|² ≤ (C / r) max (1 - |α|²) 0 + C / r²` gives
-`|β|² ≤ C / r + C / r²`. -/
+/-- Since $`\max(1 - |\alpha|^2, 0) \le 1`, Taubes's bound
+$`|\beta|^2 \le (C / r) \max(1 - |\alpha|^2, 0) + C / r^2` gives $`|\beta|^2 \le C / r + C / r^2`.
+-/
 private theorem sq_le_div_add_div_sq {a b C h r : ℝ} (hr : h ^ 2 * r = 1 / 2) (hC : 0 ≤ C)
     (hβ : b ^ 2 ≤ C / r * max (1 - a ^ 2) 0 + C / r ^ 2) : b ^ 2 ≤ C / r + C / r ^ 2 := by
   refine hβ.trans (add_le_add_left (mul_le_of_le_one_right
@@ -114,22 +122,25 @@ variable {e : OrthonormalBasis (Fin 4) ℝ V} {J : AlmostComplexStructure V}
   (hw : cliffordProjection o ρ J.kahlerForm (w 0) = w 0) (hw₁ : ‖w 0‖ = 1)
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ in
-/-- **The canonical-line coefficient is bounded below away from its zeros, uniformly.** Let `e`
-be a positively oriented unitary frame of `V`, `J e₀ = e₁` and `J e₂ = e₃`, and let `w 0 = u₀` be a
-unit spinor of the canonical line and `w 1 = u₁` any spinor. Let `(b i, ∑ⱼ αᵢⱼ wⱼ)`, `i ∈ I`, be
-smooth fields on `V` at parameters `r i`, with `h i > 0` and `h i ^ 2 * r i = 1 / 2`. Suppose that
-every member
+/-- *The canonical-line coefficient is bounded below away from its zeros, uniformly.* Let {lean}`e`
+be a positively oriented unitary frame of {lean}`V`, $`J e_0 = e_1` and $`J e_2 = e_3`, and let
+$`w 0 = u_0` be a unit spinor of the canonical line and $`w 1 = u_1` any spinor. Let
+$`(b(i), \sum_j \alpha_{ij} w_j)`, $`i \in I`, be smooth fields on {lean}`V` at parameters $`r(i)`,
+with $`h(i) > 0` and $`h(i)^2 \cdot r(i) = 1 / 2`. Suppose that every member
 
-* solves the large-parameter equations with symplectic form `ω = J.kahlerForm` and forcing `η i`
-  everywhere, the forcings being bounded by one constant;
-* has its fields blown up by `h i` about every centre `x` bounded in every order on every ball,
+* solves the large-parameter equations with symplectic form $`\omega` the Kähler form
+  {name (full := TauCeti.AlmostComplexStructure.kahlerForm)}`kahlerForm` of {lean}`J` and forcing
+  $`\eta i` everywhere, the forcings being bounded by one constant;
+* has its fields blown up by $`h(i)` about every centre $`x` bounded in every order on every ball,
   with bounds depending only on the order and the radius;
-* satisfies `|α i 1|² ≤ C / r i + C / r i ^ 2`, as Taubes's coarse bound on `β` gives;
-* satisfies Taubes's quadratic bound `E_(r i)(B_σ(x)) ≤ C σ²` on the defect energy for
-  `c₀ / √(r i) ≤ σ ≤ σ₀`, about every centre `x`.
+* satisfies $`|\alpha(i, 1)|^2 \le C / r(i) + C / r(i)^2`, as Taubes's coarse bound on $`\beta`
+  gives;
+* satisfies Taubes's quadratic bound $`E_{r i}(B_{\sigma}(x)) \le C \sigma^2` on the defect energy
+  for $`c_0 / \sqrt{r i} \le \sigma \le \sigma_0`, about every centre $`x`.
 
-Then for every `ϱ > 0` there are `θ > 0` and `r₀` such that, whenever `r i ≥ r₀` and `α i 0` has no
-zero within distance `ϱ h i` of `x`, `|α i 0 (x)|² ≥ θ`. -/
+Then for every $`\varrho > 0` there are $`\theta > 0` and $`r_0` such that, whenever $`r i \ge r_0`
+and $`\alpha i 0` has no zero within distance $`\varrho h i` of $`x`,
+$`|\alpha(i, 0)(x)|^2 \ge \theta`. -/
 theorem exists_pos_forall_forall_le_norm_sq_of_forall_mem_ball_ne_zero [MeasurableSpace V]
     [BorelSpace V] {μ : Measure V} [μ.IsAddHaarMeasure] {I : Type*}
     {h r : I → ℝ} {b : I → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : I → Fin 2 → V → ℂ}
@@ -185,21 +196,25 @@ theorem exists_pos_forall_forall_le_norm_sq_of_forall_mem_ball_ne_zero [Measurab
   exact (hn.trans_lt ((hlt n).trans hn')).false
 
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ in
-/-- **Taubes's zero localization at every threshold, uniformly over a family.** Consider a family
-of fields satisfying the hypotheses of
-`exists_pos_forall_forall_le_norm_sq_of_forall_mem_ball_ne_zero`, with `C ≥ 1`, together with
-functions `da i`, `db i`, `q i` standing for `|∇_a α|`, `|∇β|` and `|∂bar_a α|`, such that at
-every point, with `a = |α i 0|` and `b = |α i 1|`:
+/-- *Taubes's zero localization at every threshold, uniformly over a family.* Consider a family of
+fields satisfying the hypotheses of
+{name}`exists_pos_forall_forall_le_norm_sq_of_forall_mem_ball_ne_zero`, with $`C \ge 1`, together
+with functions $`\operatorname{da}(i)`, $`\operatorname{db}(i)`, $`q(i)` standing for
+$`|\nabla_a \alpha|`, $`|\nabla\beta|` and $`|\bar\partial_a \alpha|`, such that at every point,
+with $`a = |\alpha i 0|` and $`b = |\alpha i 1|`:
 
 * the projected Weitzenböck inequality
-  `-C a (db + a + b) ≤ -Δ(a²) / 2 + da² + (r / 4)(a² + b² - 1) a²` holds;
-* the gradient inequality `2 a² ((1 - ε) da² - (2 + 18 / ε) q²) ≤ |∇(a²)|²` holds for every
-  `ε > 0`, as `TauCeti.SeibergWitten.two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq` gives;
-* Taubes's coarse bounds `b² ≤ (C / r) max (1 - a²) 0 + C / r²`,
-  `da² + r db² ≤ C r max (1 - a²) 0 + C`, `a² ≤ 1 + C / r` and `q² ≤ C` hold.
+  $`-C a (db + a + b) \le -\Delta(a^2) / 2 + da^2 + (r / 4)(a^2 + b^2 - 1) a^2` holds;
+* the gradient inequality
+  $`2 a^2 ((1 - \varepsilon) da^2 - (2 + 18 / \varepsilon) q^2) \le |\nabla(a^2)|^2` holds for every
+  $`\varepsilon > 0`, as
+  {name}`TauCeti.SeibergWitten.two_mul_norm_sq_mul_sub_le_norm_gradient_norm_sq` gives;
+* Taubes's coarse bounds $`b^2 \le (C / r) \max (1 - a^2) 0 + C / r^2`,
+  $`da^2 + r db^2 \le C r \max (1 - a^2) 0 + C`, $`a^2 \le 1 + C / r` and $`q^2 \le C` hold.
 
-Then for every `σ < 1` there are `K > 0` and `r₀` such that, whenever `r i ≥ r₀`, every point `x`
-with `|α i 0 (x)|² ≤ σ` lies within distance `K h i` of a zero of `α i 0`. -/
+Then for every $`\sigma < 1` there are $`K > 0` and $`r_0` such that, whenever $`r i \ge r_0`, every
+point $`x` with $`|\alpha(i, 0)(x)|^2 \le \sigma` lies within distance $`K h(i)` of a zero of
+$`\alpha i 0`. -/
 theorem exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le [MeasurableSpace V]
     [BorelSpace V] {μ : Measure V} [μ.IsAddHaarMeasure] {I : Type*}
     {h r : I → ℝ} {b : I → V → V [⋀^Fin 1]→L[ℝ] ℝ} {α : I → Fin 2 → V → ℂ}
@@ -289,17 +304,19 @@ variable [MeasurableSpace V] [BorelSpace V] {μ : Measure V} [μ.IsAddHaarMeasur
 include hkl he h₀ h₂₃ hQ h₂ hρ hw hw₁ hh hr hb hα hD hF hη hFb hcov hW hG hβ hgrad hup hq hC hσ₀
   hbound
 
-/-- **Taubes's off-zero bound, uniformly over a family.** Under the hypotheses of
-`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`, there are constants
-`D ≥ 0`, `c > 0` and `r₀` such that for every member with `r i ≥ r₀`, every point `x` and every
-radius `R ≥ 2 h i` such that `α i 0` has no zero within distance less than `R` of `x`,
+/-- *Taubes's off-zero bound, uniformly over a family.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.exists_forall_exists_eq_zero_dist_le_mul_of_norm_sq_le`, there are
+constants $`D \ge 0`, $`c > 0` and $`r_0` such that for every member with $`r i \ge r_0`, every
+point $`x` and every radius $`R \ge 2 h i` such that $`\alpha i 0` has no zero within distance less
+than $`R` of $`x`,
 
-`max (1 - |α i 0 (x)|²) 0 ≤ D / r i + D exp (-c R / h i)`.
+$`\max(1 - |\alpha(i, 0)(x)|^2, 0) \le D / r(i) + D \exp(-c R / h(i))`.
 
 This is the off-zero bound taken as a hypothesis in
-`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Localization` and
-`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`, without the term `(D / r) max (1 - |α|²) 0`,
-with `c₀ = 2` and constants depending only on the bounds of the family. -/
+{module}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Localization` and
+{module}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`, without the term
+$`(D / r) \max(1 - |\alpha|^2, 0)`, with $`c_0 = 2` and constants depending only on the bounds of
+the family. -/
 theorem exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp :
     ∃ D c r₀, 0 ≤ D ∧ 0 < c ∧ ∀ i, r₀ ≤ r i → ∀ x R, 2 * h i ≤ R →
       (∀ z, α i 0 z = 0 → R ≤ dist x z) →
@@ -342,9 +359,9 @@ theorem exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp :
     (add_nonneg (div_nonneg (add_nonneg hD₁ hD₂) hr₀.le)
       (mul_nonneg (add_nonneg hD₁ hD₂) (Real.exp_pos _).le))
 
-/-- Along a filter on which `r → ∞`, the off-zero bound of
-`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp` eventually holds in the form taken as a
-hypothesis in `TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`, with `c₀ = 2`. -/
+/-- Along a filter on which $`r \to \infty`, the off-zero bound of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp` eventually holds in the form taken as a
+hypothesis in {module}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Limit`, with $`c_0 = 2`. -/
 private theorem exists_eventually_max_one_sub_norm_sq_le {l : Filter I}
     (hrl : Tendsto r l atTop) :
     ∃ D c, 0 < c ∧ ∀ᶠ i in l, ∀ x R, 2 * h i ≤ R → (∀ z ∈ {z | α i 0 z = 0}, R ≤ dist x z) →
@@ -358,10 +375,10 @@ private theorem exists_eventually_max_one_sub_norm_sq_le {l : Filter I}
   nlinarith [mul_nonneg (div_nonneg hD (pos_of_sq_mul_eq (hr i)).le)
     (le_max_right (1 - ‖α i 0 x‖ ^ 2) 0)]
 
-/-- **The vacuum on compact sets away from the limit of the zero sets.** Under the hypotheses of
-`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`, let `r i → ∞` along a filter `l` and let
-the zero sets of `α i 0` converge to `Z₀` in the sense of Kuratowski. Then `|α i 0|² → 1`
-uniformly on every compact set `K` disjoint from `Z₀`. -/
+/-- *The vacuum on compact sets away from the limit of the zero sets.* Under the hypotheses of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`, let $`r i \to \infty` along a filter
+{lean}`l` and let the zero sets of $`\alpha i 0` converge to {lean}`Z₀` in the sense of Kuratowski.
+Then $`|\alpha(i, 0)|^2 \to 1` uniformly on every compact set {lean}`K` disjoint from {lean}`Z₀`. -/
 theorem tendstoUniformlyOn_norm_sq_of_isKuratowskiLimit_setOf_eq_zero {l : Filter I}
     (hrl : Tendsto r l atTop) {Z₀ : Set V}
     (hZ : IsKuratowskiLimit l (fun i ↦ {z | α i 0 z = 0}) Z₀) {K : Set V} (hK : IsCompact K)
@@ -373,10 +390,11 @@ theorem tendstoUniformlyOn_norm_sq_of_isKuratowskiLimit_setOf_eq_zero {l : Filte
     (tendsto_nhds_zero_of_sq_mul_eq (.of_forall hh) (.of_forall hr) hrl) hZ hK hKZ
     (.of_forall hh) (hoff.mono fun i hi x _ ↦ hi x) (.of_forall fun i x _ ↦ hup i x)
 
-/-- **The regions of small modulus converge to the limit of the zero sets.** Under the hypotheses
-of `exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`, let `r i → ∞` along a filter `l` and let
-the zero sets of `α i 0` converge to `Z₀` in the sense of Kuratowski. Then for every
-`0 ≤ σ < 1` the sublevel sets `{x | |α i 0 (x)|² ≤ σ}` also converge to `Z₀`. -/
+/-- *The regions of small modulus converge to the limit of the zero sets.* Under the hypotheses of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`, let $`r i \to \infty` along a filter
+{lean}`l` and let the zero sets of $`\alpha i 0` converge to {lean}`Z₀` in the sense of Kuratowski.
+Then for every $`0 \le \sigma < 1` the sublevel sets $`\{x \mid |\alpha(i, 0)(x)|^2 \le \sigma\}`
+also converge to {lean}`Z₀`. -/
 theorem isKuratowskiLimit_setOf_norm_sq_le {l : Filter I} (hrl : Tendsto r l atTop)
     {Z₀ : Set V} (hZ : IsKuratowskiLimit l (fun i ↦ {z | α i 0 z = 0}) Z₀) {σ : ℝ} (hσ0 : 0 ≤ σ)
     (hσ1 : σ < 1) :
@@ -389,10 +407,11 @@ theorem isKuratowskiLimit_setOf_norm_sq_le {l : Filter I} (hrl : Tendsto r l atT
   have hz : α i 0 z = 0 := hz
   simpa [hz] using hσ0
 
-/-- **Limits of points of small modulus lie on the limit of the zero sets.** Under the hypotheses
-of `exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`, let `r i → ∞` along a nontrivial filter
-`l` and let the zero sets of `α i 0` converge to `Z₀` in the sense of Kuratowski. If points
-`y i → x` satisfy eventually `|α i 0 (y i)|² ≤ σ` for a fixed `σ < 1`, then `x ∈ Z₀`. -/
+/-- *Limits of points of small modulus lie on the limit of the zero sets.* Under the hypotheses of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`, let $`r i \to \infty` along a
+nontrivial filter {lean}`l` and let the zero sets of $`\alpha i 0` converge to {lean}`Z₀` in the
+sense of Kuratowski. If points $`y i \to x` satisfy eventually $`|\alpha(i, 0)(y(i))|^2 \le \sigma`
+for a fixed $`\sigma < 1`, then $`x \in Z_0`. -/
 theorem mem_of_isKuratowskiLimit_setOf_eq_zero_of_tendsto {l : Filter I} [l.NeBot]
     (hrl : Tendsto r l atTop) {Z₀ : Set V}
     (hZ : IsKuratowskiLimit l (fun i ↦ {z | α i 0 z = 0}) Z₀) {σ : ℝ} (hσ1 : σ < 1) {y : I → V}
@@ -404,11 +423,12 @@ theorem mem_of_isKuratowskiLimit_setOf_eq_zero_of_tendsto {l : Filter I} [l.NeBo
     (tendsto_nhds_zero_of_sq_mul_eq (.of_forall hh) (.of_forall hr) hrl) hZ (.of_forall hh)
     hyx hys (hoff.mono fun i hi ↦ hi (y i))
 
-/-- **The cutoff currents concentrate at the limit of the zero sets.** Under the hypotheses of
-`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`, let `r i → ∞` along a filter `l` and let
-the zero sets of `α i 0` converge to `Z₀` in the sense of Kuratowski. For a cutoff `χ` equal to one
-above a threshold `0 ≤ σ < 1`, the supports of the cutoff currents
-`Θ i = i F_{a i} + d(χ(|α i 0|²) τ i)` eventually miss every compact set disjoint from `Z₀`. -/
+/-- *The cutoff currents concentrate at the limit of the zero sets.* Under the hypotheses of
+{name}`exists_forall_max_one_sub_norm_sq_le_div_add_mul_exp`, let $`r i \to \infty` along a filter
+{lean}`l` and let the zero sets of $`\alpha i 0` converge to {lean}`Z₀` in the sense of Kuratowski.
+For a cutoff {lean}`χ` equal to one above a threshold $`0 \le \sigma < 1`, the supports of the
+cutoff currents $`\Theta(i) = i F_{a(i)} + d(\chi(|\alpha(i, 0)|^2) \tau(i))` eventually miss every
+compact set disjoint from {lean}`Z₀`. -/
 theorem eventually_disjoint_tsupport_cutoffCurrent_of_isKuratowskiLimit_setOf_eq_zero
     {l : Filter I} (hrl : Tendsto r l atTop) {Z₀ : Set V}
     (hZ : IsKuratowskiLimit l (fun i ↦ {z | α i 0 z = 0}) Z₀) {χ : ℝ → ℝ} {σ : ℝ} (hσ0 : 0 ≤ σ)

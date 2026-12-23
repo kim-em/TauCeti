@@ -12,53 +12,66 @@ import Mathlib.MeasureTheory.Integral.Asymptotics
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Liouville
 import TauCeti.Analysis.PDE.Vortex.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complexified gauge directions and the kernel of the gauge-fixed vortex operator
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has connection
-`a = i (b₁ ds + b₂ dt)` and section `α = 2 (p + i q)`, and a variation `y` has section variation
-`δα = 2 (y₂ + i y₃)`. For a complex function `h = u + i v`, the complexified gauge direction
-`complexGaugeDirection x h` is the variation with
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has
+connection $`a = i (b_1\, ds + b_2\, dt)` and section $`\alpha = 2 (p + i q)`, and a variation $`y`
+has section variation $`\delta\alpha = 2 (y_2 + i y_3)`. For a complex function $`h = u + i v`, the
+complexified gauge direction {forward_lean (ns := TauCeti.Vortex)}`complexGaugeDirection x h` is the
+variation with
 
-`δα = h α`,    `δa = i (y₀ ds + y₁ dt)`,    `y₀ + i y₁ = 2 i ∂bar h`.
+$`\delta\alpha = h \alpha`, $`\delta a = i (y_0\, ds + y_1\, dt)`,
+$`y_0 + i(y_1) = 2 i \partial\operatorname{bar}(h)`.
 
-Its imaginary part `v` is the infinitesimal unitary gauge action `gaugeDirection x v`, and its real
-part `u` is the infinitesimal action of the complex gauge `exp u`, which rescales the section and
-changes the connection by `i (-∂₂ u ds + ∂₁ u dt)`, preserving the holomorphicity equation
-`∂bar_a α = 0`. At any field, the gauge-fixed operator `L_x = d₀* ⊕ d₁` sends it to
+Its imaginary part $`v` is the infinitesimal unitary gauge action
+{forward_lean (ns := TauCeti.Vortex)}`gaugeDirection x v`, and its real part $`u` is the
+infinitesimal action of the complex gauge $`\exp u`, which rescales the section and changes the
+connection by $`i (-\partial_2 u\, ds + \partial_1 u\, dt)`, preserving the holomorphicity equation
+$`\bar\partial_a \alpha = 0`. At any field, the gauge-fixed operator $`L_x = d_0^* \oplus d_1` sends
+it to
 
-`L_x (complexGaugeDirection x h) = ((-Δ h + P h).im, (-Δ h + P h).re, h E)`,    `P = |α|² / 4`,
+$`L_x(\operatorname{complexGaugeDirection}(x, h)) = (\operatorname{Im}(-\Delta h + P h), \operatorname{Re}(-\Delta h + P h), h E)`,
+$`P = |\alpha|^2 / 4`,
 
-where `E` is the complex defect `∂bar_a α` of `x` (`gaugeFixedOperator_complexGaugeDirection`).
+where $`E` is the complex defect $`\bar\partial_a \alpha` of $`x`
+({forward (full := TauCeti.Vortex.gaugeFixedOperator_complexGaugeDirection)}`gaugeFixedOperator_complexGaugeDirection`).
 
-Conversely, at a vortex, the two holomorphicity rows of `d₁ y = 0` determine the connection part
-of `y` from its section part wherever `α ≠ 0`. Hence a variation with `d₁ y = 0` whose section
-variation is divisible by `α`, `δα = h α` with `h` of class `C¹`, is the complexified gauge
-direction of `h` (`eq_complexGaugeDirection_of_forall_sectionValue_eq_mul`). If moreover
-`L_x y = 0`, then `-Δ h + P h = 0`, so `|h|²` is subharmonic. When `y` is square integrable and
-`|α| → 1` at infinity, `h` is square integrable too, and the sub-mean-value inequality forces
-`h = 0`. Therefore:
+Conversely, at a vortex, the two holomorphicity rows of $`d_1 y = 0` determine the connection part
+of $`y` from its section part wherever $`\alpha \ne 0`. Hence a variation with $`d_1 y = 0` whose
+section variation is divisible by $`\alpha`, $`\delta\alpha = h \alpha` with $`h` of class $`C^1`,
+is the complexified gauge direction of $`h`
+({forward (full := TauCeti.Vortex.eq_complexGaugeDirection_of_forall_sectionValue_eq_mul)}`eq_complexGaugeDirection_of_forall_sectionValue_eq_mul`).
+If moreover $`L_x y = 0`, then $`-\Delta h + P h = 0`, so $`|h|^2` is subharmonic. When $`y` is
+square integrable and $`|\alpha| \to 1` at infinity, $`h` is square integrable too, and the
+sub-mean-value inequality forces $`h = 0`. Therefore:
 
-* `eq_zero_of_memLp_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul`: at a plane field
-  satisfying the holomorphicity rows of the vortex equation, with `|α| → 1`, a continuous `L²`
-  solution of `L_x y = 0` whose section variation is a `C²` multiple of `α` vanishes.
-* `eq_zero_of_memLp_of_gaugeFixedOperator_eq_zero_of_sectionValue_ne_zero`: at such a field
-  with `|α| → 1` and no zeros, the `C²` kernel of `L_x` in `L²` is zero.
+* {forward (full := TauCeti.Vortex.eq_zero_of_memLp_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul)}`eq_zero_of_memLp_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul`:
+  at a plane field satisfying the holomorphicity rows of the vortex equation, with
+  $`|\alpha| \to 1`, a continuous $`L^2` solution of $`L_x y = 0` whose section variation is a
+  $`C^2` multiple of $`\alpha` vanishes.
+* {forward (full := TauCeti.Vortex.eq_zero_of_memLp_of_gaugeFixedOperator_eq_zero_of_sectionValue_ne_zero)}`eq_zero_of_memLp_of_gaugeFixedOperator_eq_zero_of_sectionValue_ne_zero`:
+  at such a field with $`|\alpha| \to 1` and no zeros, the $`C^2` kernel of $`L_x` in $`L^2` is
+  zero.
 
-At a vortex with zeros of total multiplicity `m`, the quotient `δα / α` of a kernel element is
-defined away from the zeros of `α`, and the first theorem says that it cannot extend to a `C²`
-function on the whole plane unless the kernel element is zero. This is the injectivity behind
-the identification of the kernel of `L_x` with the tangent space of the symmetric product
-`Sym^m ℂ` of vortex divisors, in which the singular part of `δα / α` at a zero of multiplicity
-`n` is a principal part of order at most `n`. The construction of that principal-part map and
-its surjectivity, which needs the existence theory of vortices, are not treated here.
+At a vortex with zeros of total multiplicity $`m`, the quotient $`\delta\alpha / \alpha` of a kernel
+element is defined away from the zeros of $`\alpha`, and the first theorem says that it cannot
+extend to a $`C^2` function on the whole plane unless the kernel element is zero. This is the
+injectivity behind the identification of the kernel of $`L_x` with the tangent space of the
+symmetric product $`\operatorname{Sym}^m \mathbb{C}` of vortex divisors, in which the singular part
+of $`\delta\alpha / \alpha` at a zero of multiplicity $`n` is a principal part of order at most
+$`n`. The construction of that principal-part map and its surjectivity, which needs the existence
+theory of vortices, are not treated here.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2,
   Birkhäuser, 1980, Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -71,10 +84,11 @@ namespace TauCeti.Vortex
 open Complex Filter MeasureTheory Topology
 open scoped Laplacian RealInnerProductSpace
 
-/-- The infinitesimal complexified gauge action of a complex function `h = u + i v` at the field
-`x`: the variation with section variation `δα = h α` and connection variation
-`δa = i (y₀ ds + y₁ dt)`, `y₀ + i y₁ = 2 i ∂bar h`. Its imaginary part is the unitary gauge action
-`gaugeDirection x v`; its real part is the action of the complex gauge `exp u`. -/
+/-- The infinitesimal complexified gauge action of a complex function $`h = u + i v` at the field
+{lean}`x`: the variation with section variation $`\delta\alpha = h \alpha` and connection variation
+$`\delta a = i (y_0\, ds + y_1\, dt)`, $`y_0 + i(y_1) = 2 i \partial\operatorname{bar}(h)`. Its
+imaginary part is the unitary gauge action {forward_lean}`gaugeDirection x v`; its real part is the
+action of the complex gauge $`\exp u`. -/
 def complexGaugeDirection (x : ℂ → EuclideanSpace ℝ (Fin 4)) (h : ℂ → ℂ) (z : ℂ) :
     EuclideanSpace ℝ (Fin 4) :=
   !₂[-(fderiv ℝ h z 1).im - (fderiv ℝ h z I).re, (fderiv ℝ h z 1).re - (fderiv ℝ h z I).im,
@@ -108,14 +122,14 @@ theorem complexGaugeDirection_apply_three (x : ℂ → EuclideanSpace ℝ (Fin 4
     complexGaugeDirection x h z 3 = (h z).re * x z 3 + (h z).im * x z 2 := by
   rfl
 
-/-- The section variation of the complexified gauge action of `h` is `h α`. -/
+/-- The section variation of the complexified gauge action of {lean}`h` is $`h \alpha`. -/
 @[simp]
 theorem sectionValue_complexGaugeDirection (x : ℂ → EuclideanSpace ℝ (Fin 4)) (h : ℂ → ℂ)
     (z : ℂ) : sectionValue (complexGaugeDirection x h) z = h z * sectionValue x z := by
   apply Complex.ext <;> simp [sectionValue_apply] <;> ring
 
-/-- The connection variation of the complexified gauge action of `h` is `2 i ∂bar h`, as the
-complex coefficient `y₀ + i y₁`. -/
+/-- The connection variation of the complexified gauge action of {lean}`h` is
+$`2 i \partial\operatorname{bar}(h)`, as the complex coefficient $`y_0 + i y_1`. -/
 theorem complexGaugeDirection_apply_zero_add_apply_one_mul_I
     (x : ℂ → EuclideanSpace ℝ (Fin 4)) (h : ℂ → ℂ) (z : ℂ) :
     (complexGaugeDirection x h z 0 : ℂ) + complexGaugeDirection x h z 1 * I =
@@ -145,8 +159,8 @@ theorem complexGaugeDirection_smul (x : ℂ → EuclideanSpace ℝ (Fin 4)) (f :
   ext i
   fin_cases i <;> simp [fderiv_const_smul_field] <;> ring
 
-/-- On imaginary functions `i f` the complexified gauge action is the unitary gauge action
-`gaugeDirection x f`. -/
+/-- On imaginary functions $`i f` the complexified gauge action is the unitary gauge action
+{lean}`gaugeDirection x f`. -/
 theorem complexGaugeDirection_ofReal_mul_I (x : ℂ → EuclideanSpace ℝ (Fin 4)) {f : ℂ → ℝ}
     {z : ℂ} (hf : DifferentiableAt ℝ f z) :
     complexGaugeDirection x (fun w ↦ (f w : ℂ) * I) z = gaugeDirection x f z := by
@@ -161,7 +175,7 @@ section Operator
 
 variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {h : ℂ → ℂ} {z : ℂ}
 
-/-- A directional derivative of `h` is differentiable where `fderiv ℝ h` is. -/
+/-- A directional derivative of {lean}`h` is differentiable where {lean}`fderiv ℝ h` is. -/
 private theorem hasFDerivAt_fderiv_apply (hh : DifferentiableAt ℝ (fderiv ℝ h) z) (c : ℂ) :
     HasFDerivAt (fun w ↦ fderiv ℝ h w c) (fderiv ℝ (fun w ↦ fderiv ℝ h w c) z) z :=
   (hh.clm_apply (differentiableAt_const c)).hasFDerivAt
@@ -216,8 +230,9 @@ private theorem fderiv_complexGaugeDirection_apply_three
   simp
   ring
 
-/-- **The gauge-fixing row on complexified gauge directions**: at every field,
-`d₀* (complexGaugeDirection x h) = (-Δ h + P h).im`, where `P = p² + q² = |α|² / 4`. -/
+/-- *The gauge-fixing row on complexified gauge directions*: at every field,
+$`d_0^*(\operatorname{complexGaugeDirection}(x, h)) = \operatorname{Im}(-\Delta h + P h)`, where
+$`P = p^2 + q^2 = |\alpha|^2 / 4`. -/
 theorem gaugeAdjoint_complexGaugeDirection (hh : ContDiffAt ℝ 2 h z) :
     gaugeAdjoint x (complexGaugeDirection x h) z =
       (-Δ h z + (x z 2 ^ 2 + x z 3 ^ 2) • h z).im := by
@@ -229,8 +244,8 @@ theorem gaugeAdjoint_complexGaugeDirection (hh : ContDiffAt ℝ 2 h z) :
   simp [-ofReal_pow]
   ring
 
-/-- The curvature row of `d₁` on complexified gauge directions: at every field it is
-`(-Δ h + P h).re`, where `P = p² + q² = |α|² / 4`. -/
+/-- The curvature row of $`d_1` on complexified gauge directions: at every field it is
+$`\operatorname{Re}(-\Delta h + P h)`, where $`P = p^2 + q^2 = |\alpha|^2 / 4`. -/
 theorem linearizedEquation_complexGaugeDirection_apply_zero (hh : ContDiffAt ℝ 2 h z) :
     linearizedEquation x (complexGaugeDirection x h) z 0 =
       (-Δ h z + (x z 2 ^ 2 + x z 3 ^ 2) • h z).re := by
@@ -242,8 +257,8 @@ theorem linearizedEquation_complexGaugeDirection_apply_zero (hh : ContDiffAt ℝ
   simp [-ofReal_pow]
   ring
 
-/-- The first holomorphicity row of `d₁` on complexified gauge directions is the corresponding
-row of `h E`, where `E` is the complex defect `∂bar_a α` of `x`. -/
+/-- The first holomorphicity row of $`d_1` on complexified gauge directions is the corresponding
+row of $`h E`, where $`E` is the complex defect $`\bar\partial_a \alpha` of {lean}`x`. -/
 theorem linearizedEquation_complexGaugeDirection_apply_one
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hh : DifferentiableAt ℝ h z) :
@@ -254,8 +269,8 @@ theorem linearizedEquation_complexGaugeDirection_apply_one
   simp
   ring
 
-/-- The second holomorphicity row of `d₁` on complexified gauge directions is the corresponding
-row of `h E`, where `E` is the complex defect `∂bar_a α` of `x`. -/
+/-- The second holomorphicity row of $`d_1` on complexified gauge directions is the corresponding
+row of $`h E`, where $`E` is the complex defect $`\bar\partial_a \alpha` of {lean}`x`. -/
 theorem linearizedEquation_complexGaugeDirection_apply_two
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hh : DifferentiableAt ℝ h z) :
@@ -266,10 +281,10 @@ theorem linearizedEquation_complexGaugeDirection_apply_two
   simp
   ring
 
-/-- **The gauge-fixed operator on complexified gauge directions.** At every field,
-`L_x (complexGaugeDirection x h) = ((-Δ h + P h).im, (-Δ h + P h).re, h E)`, where
-`P = p² + q² = |α|² / 4` and `E` is the complex defect `∂bar_a α` of `x`, written in its two real
-rows. -/
+/-- *The gauge-fixed operator on complexified gauge directions.* At every field,
+$`L_x(\operatorname{complexGaugeDirection}(x, h)) = (\operatorname{Im}(-\Delta h + P h), \operatorname{Re}(-\Delta h + P h), h E)`,
+where $`P = p^2 + q^2 = |\alpha|^2 / 4` and $`E` is the complex defect $`\bar\partial_a \alpha` of
+{lean}`x`, written in its two real rows. -/
 theorem gaugeFixedOperator_complexGaugeDirection
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hh : ContDiffAt ℝ 2 h z) :
@@ -286,7 +301,7 @@ theorem gaugeFixedOperator_complexGaugeDirection
   · simpa using linearizedEquation_complexGaugeDirection_apply_one hp hq hh₁
   · simpa using linearizedEquation_complexGaugeDirection_apply_two hp hq hh₁
 
-/-- The complexified gauge action of a `C¹` function on a field with continuous section
+/-- The complexified gauge action of a $`C^1` function on a field with continuous section
 coordinates is continuous. -/
 theorem continuous_complexGaugeDirection (hp : Continuous fun w ↦ x w 2)
     (hq : Continuous fun w ↦ x w 3) (hh : ContDiff ℝ 1 h) :
@@ -319,10 +334,10 @@ section Divisible
 
 variable {x y : ℂ → EuclideanSpace ℝ (Fin 4)} {h : ℂ → ℂ}
 
-/-- **Recovering a variation from its section part.** At a point where the two holomorphicity rows
-of the vortex equation hold and `α ≠ 0`, a variation `y` satisfying the two holomorphicity rows of
-`d₁ y = 0`, whose section variation is `δα = h α` near the point, agrees there with the
-complexified gauge direction of `h`. -/
+/-- *Recovering a variation from its section part.* At a point where the two holomorphicity rows of
+the vortex equation hold and $`\alpha \ne 0`, a variation {lean}`y` satisfying the two
+holomorphicity rows of $`d_1 y = 0`, whose section variation is $`\delta\alpha = h \alpha` near the
+point, agrees there with the complexified gauge direction of {lean}`h`. -/
 theorem apply_eq_complexGaugeDirection_of_sectionValue_eq_mul {z : ℂ}
     (hp : DifferentiableAt ℝ (fun w ↦ x w 2) z) (hq : DifferentiableAt ℝ (fun w ↦ x w 3) z)
     (hh : DifferentiableAt ℝ h z) (hsol₁ : equation x z 1 = 0) (hsol₂ : equation x z 2 = 0)
@@ -371,10 +386,11 @@ theorem apply_eq_complexGaugeDirection_of_sectionValue_eq_mul {z : ℂ}
   · exact hv₂
   · exact hv₃
 
-/-- **Variations with section variation divisible by `α`.** Let `x` satisfy the holomorphicity rows
-of the vortex equation, with zeros of `α` of empty interior. A continuous variation `y` satisfying
-the holomorphicity rows of `d₁ y = 0`, whose section variation is `δα = h α` for a `C¹` function
-`h`, is the complexified gauge direction of `h`. -/
+/-- *Variations with section variation divisible by $`\alpha`.* Let {lean}`x` satisfy the
+holomorphicity rows of the vortex equation, with zeros of $`\alpha` of empty interior. A continuous
+variation {lean}`y` satisfying the holomorphicity rows of $`d_1 y = 0`, whose section variation is
+$`\delta\alpha = h \alpha` for a $`C^1` function {lean}`h`, is the complexified gauge direction of
+{lean}`h`. -/
 theorem eq_complexGaugeDirection_of_forall_sectionValue_eq_mul
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
     (hhol : ∀ z, equation x z 1 = 0 ∧ equation x z 2 = 0)
@@ -410,10 +426,10 @@ private theorem integrable_norm_sq_of_memLp_sectionValue_mul {μ : Measure ℂ}
     nlinarith [sq_nonneg (y z 0), sq_nonneg (y z 1)]
   nlinarith [sq_nonneg ‖h z‖]
 
-/-- **Kernel elements divisible by the section vanish.** At a `C¹` plane field satisfying the
-holomorphicity rows of the vortex equation, with `|α| → 1` at infinity, a continuous
-square-integrable solution `y` of `L_x y = 0` whose section variation is `δα = h α` for a `C²`
-function `h` is zero. No decay rate is assumed. -/
+/-- *Kernel elements divisible by the section vanish.* At a $`C^1` plane field satisfying the
+holomorphicity rows of the vortex equation, with $`|\alpha| \to 1` at infinity, a continuous
+square-integrable solution {lean}`y` of $`L_x y = 0` whose section variation is
+$`\delta\alpha = h \alpha` for a $`C^2` function {lean}`h` is zero. No decay rate is assumed. -/
 theorem eq_zero_of_memLp_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul
     {μ : Measure ℂ} [μ.IsAddHaarMeasure]
     (hx : ContDiff ℝ 1 x) (hhol : ∀ z, equation x z 1 = 0 ∧ equation x z 2 = 0)
@@ -457,9 +473,9 @@ theorem eq_zero_of_memLp_of_gaugeFixedOperator_eq_zero_of_sectionValue_eq_mul
     norm_eq_zero.mp (sq_eq_zero_iff.mp (by simpa using congrFun hnorm z))
   rw [hyh, h₀, complexGaugeDirection_zero]
 
-/-- **The kernel of `L_x` at a field without zeros.** At a `C²` plane field satisfying the
+/-- *The kernel of $`L_x` at a field without zeros.* At a $`C^2` plane field satisfying the
 holomorphicity rows of the vortex equation, whose section has no zeros and tends to unit modulus
-at infinity, every `C²` square-integrable solution of `L_x y = 0`
+at infinity, every $`C^2` square-integrable solution of $`L_x y = 0`
 vanishes. -/
 theorem eq_zero_of_memLp_of_gaugeFixedOperator_eq_zero_of_sectionValue_ne_zero
     {μ : Measure ℂ} [μ.IsAddHaarMeasure]

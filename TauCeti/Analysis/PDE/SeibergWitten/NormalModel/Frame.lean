@@ -7,87 +7,106 @@ module
 
 public import TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Basic
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The frame intertwiners of the normal model
 
 Near a pseudoholomorphic curve, Taubes's rescaled large-parameter Seiberg–Witten solutions are
-modelled on `V = ℂ_base × ℂ_normal` by a plane vortex `x` in the normal factor, and the gauge-fixed
-linearization of the flat limiting equations acts on variations `(b', ζ)`: a real one-form `b'`
-(four components) and a positive spinor `ζ ∈ W⁺` (two complex components)
-(`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Basic`). That file computes the operator on the
-*normal model* of a family `(Ξ, Η)` of pairs of plane fields over the base
-(`familyNormalModelConnection`, `familyNormalModelSpinor`), where it is
-`L_x ⊕ L_x*` coupled along the base. This file shows that the normal model is a change of frame,
-so that this computation describes the operator on every variation.
+modelled on $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` by a plane vortex
+$`x` in the normal factor, and the gauge-fixed linearization of the flat limiting equations acts on
+variations $`(b', \zeta)`: a real one-form $`b'` (four components) and a positive spinor
+$`\zeta \in W^+` (two complex components)
+({module}`TauCeti.Analysis.PDE.SeibergWitten.NormalModel.Basic`). That file computes the operator on
+the _normal model_ of a family {forward_lean}`(Ξ, Η)` of pairs of plane fields over the base
+({name (full := TauCeti.SeibergWitten.familyNormalModelConnection)}`familyNormalModelConnection`,
+{name (full := TauCeti.SeibergWitten.familyNormalModelSpinor)}`familyNormalModelSpinor`), where it
+is $`L_x \oplus L_x^*` coupled along the base. This file shows that the normal model is a change of
+frame, so that this computation describes the operator on every variation.
 
-Fix a positively oriented unitary frame `(e₀, e₁, e₂, e₃)`, `J e₀ = e₁`, `J e₂ = e₃`, and a unit
-spinor `u₀` of the canonical line, with paired spinor `β₀ = c(e₂) c(e₀) u₀` (`pairedSpinor`).
+Fix a positively oriented unitary frame $`(e_0, e_1, e_2, e_3)`, $`J e_0 = e_1`, $`J e_2 = e_3`, and
+a unit spinor $`u_0` of the canonical line, with paired spinor $`\beta_0 = c(e_2) c(e_0) u_0`
+({name (full := TauCeti.SeibergWitten.pairedSpinor)}`pairedSpinor`).
 
-**The pointwise frame map.** A pair `(ξ, η)` of vectors of `ℝ⁴` gives the value
-(`normalModelFrame`)
+*The pointwise frame map.* A pair $`(\xi, \eta)` of vectors of $`\mathbb{R}^4` gives the value
+({forward (full := TauCeti.SeibergWitten.normalModelFrame)}`normalModelFrame`)
 
-`b' = η₀ e⁰ - η₁ e¹ + ξ₀ e² + ξ₁ e³`,  `ζ = 2 (ξ₂ + i ξ₃) u₀ + 2 (η₂ + i η₃) β₀`,
+$`b' = \eta_0 e^0 - \eta_1 e^1 + \xi_0 e^2 + \xi_1 e^3`,
+$`\zeta = 2 (\xi_2 + i \xi_3) u_0 + 2 (\eta_2 + i \eta_3) \beta_0`,
 
-the value of the normal model at a point where the family takes the values `(ξ, η)`
-(`familyNormalModel_eq_normalModelFrame`). Its left inverse reads off the coefficients
-`b'(e_k)` and the coordinates `⟪u₀, ζ⟫`, `⟪β₀, ζ⟫` (`normalModelFrameCoord`,
-`normalModelFrameCoord_normalModelFrame`). When `W⁺` has rank two, `(u₀, β₀)` is a unitary frame of
-`W⁺`, so the frame map is a linear equivalence of `ℝ⁴ × ℝ⁴` with the space of values
-(`normalModelFrameEquiv`). It is an isometry for the coefficient metric `|b'|² + |ζ|² / 4` of the
-gauge-fixing row (`sum_sq_add_norm_sq_div_four_normalModelFrame`):
+the value of the normal model at a point where the family takes the values $`(\xi, \eta)`
+({forward (full := TauCeti.SeibergWitten.familyNormalModel_eq_normalModelFrame)}`familyNormalModel_eq_normalModelFrame`).
+Its left inverse reads off the coefficients $`b'(e_k)` and the coordinates
+$`\langle u_0, \zeta \rangle`, $`\langle \beta_0, \zeta \rangle`
+({forward (full := TauCeti.SeibergWitten.normalModelFrameCoord)}`normalModelFrameCoord`,
+{forward (full := TauCeti.SeibergWitten.normalModelFrameCoord_normalModelFrame)}`normalModelFrameCoord_normalModelFrame`).
+When $`W^+` has rank two, $`(u_0, \beta_0)` is a unitary frame of $`W^+`, so the frame map is a
+linear equivalence of $`\mathbb{R}^4 \times \mathbb{R}^4` with the space of values
+({forward (full := TauCeti.SeibergWitten.normalModelFrameEquiv)}`normalModelFrameEquiv`). It is an
+isometry for the coefficient metric $`|b'|^2 + |\zeta|^2 / 4` of the gauge-fixing row
+({forward (full := TauCeti.SeibergWitten.sum_sq_add_norm_sq_div_four_normalModelFrame)}`sum_sq_add_norm_sq_div_four_normalModelFrame`):
 
-`∑ₖ b'(e_k)² + |ζ|² / 4 = |ξ|² + |η|²`.
+$`\sum_k b'(e_k)^2 + |\zeta|^2 / 4 = |\xi|^2 + |\eta|^2`.
 
-**Every variation is a normal model.** Reading a variation `(b', ζ)` in the frame coordinates
-`(w, z)` of the points of `V` (`baseNormalCoordHomeomorph`) gives a family
-(`normalModelFrameFamily`) whose normal model is `(b', ζ)`
-(`familyNormalModelConnection_normalModelFrameFamily`,
-`familyNormalModelSpinor_normalModelFrameFamily`), the only such family
-(`normalModelFrameFamily_familyNormalModel`), and which is differentiable where the variation is
-(`differentiableAt_normalModelFrameFamily`). Consequently, at the pullback `(b_x, α_x u₀)` of a
-plane field `x`, the three rows of the linearized flat limiting equations vanish at a point on any
-variation differentiable there exactly when the two rows
-`N = L_x Ξ (w, ·) + normalBaseCoupling (D_w Η)` and `P = L_x* Η (w, ·) + pairedBaseCoupling (D_w Ξ)`
-of its family vanish (`flatDeformation_eq_zero_iff_normalModelFrameFamily`).
+*Every variation is a normal model.* Reading a variation $`(b', \zeta)` in the frame coordinates
+$`(w, z)` of the points of $`V`
+({name (full := TauCeti.SeibergWitten.baseNormalCoordHomeomorph)}`baseNormalCoordHomeomorph`) gives
+a family ({forward (full := TauCeti.SeibergWitten.normalModelFrameFamily)}`normalModelFrameFamily`)
+whose normal model is $`(b', \zeta)`
+({forward (full := TauCeti.SeibergWitten.familyNormalModelConnection_normalModelFrameFamily)}`familyNormalModelConnection_normalModelFrameFamily`,
+{forward (full := TauCeti.SeibergWitten.familyNormalModelSpinor_normalModelFrameFamily)}`familyNormalModelSpinor_normalModelFrameFamily`),
+the only such family
+({forward (full := TauCeti.SeibergWitten.normalModelFrameFamily_familyNormalModel)}`normalModelFrameFamily_familyNormalModel`),
+and which is differentiable where the variation is
+({forward (full := TauCeti.SeibergWitten.differentiableAt_normalModelFrameFamily)}`differentiableAt_normalModelFrameFamily`).
+Consequently, at the pullback $`(b_x, \alpha_x u_0)` of a plane field $`x`, the three rows of the
+linearized flat limiting equations vanish at a point on any variation differentiable there exactly
+when the two rows $`N = L_x \Xi(w, \cdot) + `
+{name (full := TauCeti.SeibergWitten.normalBaseCoupling)}`normalBaseCoupling` $`(D_w \mathrm{H})`
+and $`P = L_x^* \mathrm{H}(w, \cdot) + `
+{name (full := TauCeti.SeibergWitten.pairedBaseCoupling)}`pairedBaseCoupling` $`(D_w \Xi)` of its
+family vanish
+({forward (full := TauCeti.SeibergWitten.flatDeformation_eq_zero_iff_normalModelFrameFamily)}`flatDeformation_eq_zero_iff_normalModelFrameFamily`).
 
-**The target.** On a normal model, the gauge row, the self-dual curvature row and the Dirac row in
-`W⁻` are `N₀`, the coordinates `(N₁, -P₀, -P₁)` along `e₀ ∧ e₁`, `e₀ ∧ e₂`, `e₀ ∧ e₃`, and
-`2 (P₂ + i P₃) c(e₀) u₀ + 2 (N₂ + i N₃) c(e₂) u₀`. Since `c(e₀) u₀` and `c(e₂) u₀` are orthonormal
-and a self-dual two-vector has squared norm twice the sum of the squares of these coordinates, the
-outputs carry the norms of `N` and `P`
-(`sq_add_norm_sq_div_two_add_norm_sq_div_four_flatDeformation_familyNormalModel`):
+*The target.* On a normal model, the gauge row, the self-dual curvature row and the Dirac row in
+$`W^-` are $`N_0`, the coordinates $`(N_1, -P_0, -P_1)` along $`e_0 \land e_1`, $`e_0 \land e_2`,
+$`e_0 \land e_3`, and $`2 (P_2 + i P_3) c(e_0) u_0 + 2 (N_2 + i N_3) c(e_2) u_0`. Since
+$`c(e_0) u_0` and $`c(e_2) u_0` are orthonormal and a self-dual two-vector has squared norm twice
+the sum of the squares of these coordinates, the outputs carry the norms of $`N` and $`P`
+({forward (full := TauCeti.SeibergWitten.sq_add_norm_sq_div_two_add_norm_sq_div_four_flatDeformation_familyNormalModel)}`sq_add_norm_sq_div_two_add_norm_sq_div_four_flatDeformation_familyNormalModel`):
 
-`|d₀*|² + |F'⁺|² / 2 + |D'|² / 4 = |N|² + |P|²`.
+$`|d_0^*|^2 + |F'^+|^2 / 2 + |D'|^2 / 4 = |N|^2 + |P|^2`.
 
-So, when `W⁺` has rank two and `u₀` is a unit vector, the frame map identifies variations with
-families isometrically; on a variation differentiable at `y` the outputs vanish exactly when `N`
-and `P` do, and on a normal model their weighted norms equal `|N|² + |P|²`. That the outputs
-exhaust `ℝ ⊕ Λ⁺ ⊕ W⁻` when `W⁻` has rank two is not used here.
+So, when $`W^+` has rank two and $`u_0` is a unit vector, the frame map identifies variations with
+families isometrically; on a variation differentiable at $`y` the outputs vanish exactly when $`N`
+and $`P` do, and on a normal model their weighted norms equal $`|N|^2 + |P|^2`. That the outputs
+exhaust $`\mathbb{R} \oplus \Lambda^+ \oplus W^-` when $`W^-` has rank two is not used here.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.normalModelFrame`, `TauCeti.SeibergWitten.normalModelFrameCoord`: the
-  frame map and its coordinates.
-* `TauCeti.SeibergWitten.normalModelFrameEquiv`: the frame map as a linear equivalence when `W⁺`
-  has rank two.
-* `TauCeti.SeibergWitten.normalModelFrameFamily`: the family of a variation.
+* {forward}`TauCeti.SeibergWitten.normalModelFrame`,
+  {forward}`TauCeti.SeibergWitten.normalModelFrameCoord`: the frame map and its coordinates.
+* {forward}`TauCeti.SeibergWitten.normalModelFrameEquiv`: the frame map as a linear equivalence when
+  $`W^+` has rank two.
+* {forward}`TauCeti.SeibergWitten.normalModelFrameFamily`: the family of a variation.
 
 ## Main results
 
-* `TauCeti.SeibergWitten.sum_sq_add_norm_sq_div_four_normalModelFrame`: the frame map is an
+* {forward}`TauCeti.SeibergWitten.sum_sq_add_norm_sq_div_four_normalModelFrame`: the frame map is an
   isometry for the coefficient metric.
-* `TauCeti.SeibergWitten.familyNormalModelConnection_normalModelFrameFamily`,
-  `TauCeti.SeibergWitten.familyNormalModelSpinor_normalModelFrameFamily`: every variation is the
-  normal model of its family.
-* `TauCeti.SeibergWitten.flatDeformation_eq_zero_iff_normalModelFrameFamily`: the kernel at a
-  point of the linearized flat limiting equations on every variation.
-* `sq_add_norm_sq_div_two_add_norm_sq_div_four_flatDeformation_familyNormalModel` (in
-  `TauCeti.SeibergWitten`): the norms of the outputs on a normal model.
+* {forward}`TauCeti.SeibergWitten.familyNormalModelConnection_normalModelFrameFamily`,
+  {forward}`TauCeti.SeibergWitten.familyNormalModelSpinor_normalModelFrameFamily`: every variation
+  is the normal model of its family.
+* {forward}`TauCeti.SeibergWitten.flatDeformation_eq_zero_iff_normalModelFrameFamily`: the kernel at
+  a point of the linearized flat limiting equations on every variation.
+* {forward}`TauCeti.SeibergWitten.sq_add_norm_sq_div_two_add_norm_sq_div_four_flatDeformation_familyNormalModel`:
+  the norms of the outputs on a normal model.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -118,12 +137,13 @@ section Frame
 variable [Fact (finrank ℝ V = 4)]
 
 variable (e) in
-/-- The **frame map of the normal model** at a unit canonical spinor `u₀`: the pair `(ξ, η)` of
-vectors of `ℝ⁴` goes to the value at the origin of the normal model of the constant family
-`(ξ, η)`, that is the one-form `η₀ e⁰ - η₁ e¹ + ξ₀ e² + ξ₁ e³` and the positive spinor
-`2 (ξ₂ + i ξ₃) u₀ + 2 (η₂ + i η₃) β₀`, `β₀` the paired spinor. It is the value of the normal model
-of any family at a point where the family takes the values `(ξ, η)`
-(`familyNormalModel_eq_normalModelFrame`). -/
+/-- The *frame map of the normal model* at a unit canonical spinor {lean}`u₀`: the pair
+$`(\xi, \eta)` of vectors of $`\mathbb{R}^4` goes to the value at the origin of the normal model of
+the constant family $`(\xi, \eta)`, that is the one-form
+$`\eta_0 e^0 - \eta_1 e^1 + \xi_0 e^2 + \xi_1 e^3` and the positive spinor
+$`2 (\xi_2 + i \xi_3) u_0 + 2 (\eta_2 + i \eta_3) \beta_0`, $`\beta_0` the paired spinor. It is the
+value of the normal model of any family at a point where the family takes the values $`(\xi, \eta)`
+({forward}`familyNormalModel_eq_normalModelFrame`). -/
 def normalModelFrame (u₀ : positiveHalfSpinors o ρ) :
     (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4)) →ₗ[ℝ]
       (V [⋀^Fin 1]→L[ℝ] ℝ) × positiveHalfSpinors o ρ where
@@ -146,11 +166,12 @@ def normalModelFrame (u₀ : positiveHalfSpinors o ρ) :
       module
 
 variable (e) in
-/-- The **frame coordinates** of a value `(b', ζ)` of a variation: the pair
-`(b'(e₂), b'(e₃), Re ⟪u₀, ζ⟫ / 2, Im ⟪u₀, ζ⟫ / 2)`,
-`(b'(e₀), -b'(e₁), Re ⟪β₀, ζ⟫ / 2, Im ⟪β₀, ζ⟫ / 2)` of vectors of `ℝ⁴`, `β₀` the paired spinor. It
-inverts the frame map (`normalModelFrameCoord_normalModelFrame`,
-`normalModelFrame_normalModelFrameCoord`). -/
+/-- The *frame coordinates* of a value $`(b', \zeta)` of a variation: the pair
+$`(b'(e_2), b'(e_3), \operatorname{Re} \langle u_0, \zeta \rangle / 2, \operatorname{Im} \langle u_0, \zeta \rangle / 2)`,
+$`(b'(e_0), -b'(e_1), \operatorname{Re} \langle \beta_0, \zeta \rangle / 2, \operatorname{Im} \langle \beta_0, \zeta \rangle / 2)`
+of vectors of $`\mathbb{R}^4`, $`\beta_0` the paired spinor. It inverts the frame map
+({forward}`normalModelFrameCoord_normalModelFrame`,
+{forward}`normalModelFrame_normalModelFrameCoord`). -/
 def normalModelFrameCoord (u₀ : positiveHalfSpinors o ρ) :
     (V [⋀^Fin 1]→L[ℝ] ℝ) × positiveHalfSpinors o ρ →ₗ[ℝ]
       (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4)) where
@@ -176,7 +197,7 @@ theorem normalModelFrame_apply_fst_apply (u₀ : positiveHalfSpinors o ρ)
       p.2 0 * ⟪e 0, v⟫ - p.2 1 * ⟪e 1, v⟫ + p.1 0 * ⟪e 2, v⟫ + p.1 1 * ⟪e 3, v⟫ :=
   familyNormalModelConnection_apply _ _ 0 v
 
-/-- The spinor of the frame map: `2 (ξ₂ + i ξ₃) u₀ + 2 (η₂ + i η₃) β₀`. -/
+/-- The spinor of the frame map: $`2 (\xi_2 + i \xi_3) u_0 + 2 (\eta_2 + i \eta_3) \beta_0`. -/
 @[simp]
 theorem normalModelFrame_apply_snd (u₀ : positiveHalfSpinors o ρ)
     (p : EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4)) :
@@ -206,8 +227,9 @@ variable [Fact (finrank ℝ V = 4)] [FiniteDimensional ℂ W] (hQ : ∀ v, Q v =
 
 include hQ h₀ h₂ hρ hu₀
 
-/-- **The frame coordinates invert the frame map**: for a unit canonical spinor `u₀`, the frame
-coordinates of the value `normalModelFrame e u₀ (ξ, η)` are `(ξ, η)`. -/
+/-- *The frame coordinates invert the frame map*: for a unit canonical spinor {lean}`u₀`, the frame
+coordinates of the value $`\operatorname{normalModelFrame}(e, u_0, (\xi, \eta))` are $`(\xi, \eta)`.
+-/
 theorem normalModelFrameCoord_normalModelFrame (hu₀₁ : ‖u₀‖ = 1)
     (p : EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4)) :
     normalModelFrameCoord e u₀ (normalModelFrame e u₀ p) = p := by
@@ -218,9 +240,9 @@ theorem normalModelFrameCoord_normalModelFrame (hu₀₁ : ‖u₀‖ = 1)
     inner_pairedSpinor_pairedSpinor hQ hρ, inner_self_eq_one_of_norm_eq_one hu₀₁, e.inner_eq_ite]
   congr 1 <;> ext i <;> fin_cases i <;> simp
 
-/-- **The frame map inverts the frame coordinates**: when `W⁺` has rank two, every value `(b', ζ)`
-of a variation is the frame map of its frame coordinates, since `(u₀, β₀)` is then a unitary frame
-of `W⁺`. -/
+/-- *The frame map inverts the frame coordinates*: when $`W^+` has rank two, every value
+$`(b', \zeta)` of a variation is the frame map of its frame coordinates, since $`(u_0, \beta_0)` is
+then a unitary frame of $`W^+`. -/
 theorem normalModelFrame_normalModelFrameCoord (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2)
     (hu₀₁ : ‖u₀‖ = 1) (q : (V [⋀^Fin 1]→L[ℝ] ℝ) × positiveHalfSpinors o ρ) :
     normalModelFrame e u₀ (normalModelFrameCoord e u₀ q) = q := by
@@ -238,9 +260,9 @@ theorem normalModelFrame_normalModelFrameCoord (hW : finrank ℂ (positiveHalfSp
       hQ h₀ h₂ hu₀ hρ hW hu₀₁ ζ]
     congr 2 <;> simp only [Complex.ext_iff] <;> constructor <;> simp <;> ring
 
-/-- **The frame map is an isometry for the coefficient metric**: the value `(b', ζ)` of the frame
-map at `(ξ, η)` has `∑ₖ b'(e_k)² + |ζ|² / 4 = |ξ|² + |η|²`, the coefficient metric of the
-gauge-fixing row (`flatDeformationGauge`). -/
+/-- *The frame map is an isometry for the coefficient metric*: the value $`(b', \zeta)` of the frame
+map at $`(\xi, \eta)` has $`\sum_k b'(e_k)^2 + |\zeta|^2 / 4 = |\xi|^2 + |\eta|^2`, the coefficient
+metric of the gauge-fixing row ({name}`flatDeformationGauge`). -/
 theorem sum_sq_add_norm_sq_div_four_normalModelFrame (hu₀₁ : ‖u₀‖ = 1)
     (p : EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4)) :
     ∑ k, (normalModelFrame e u₀ p).1 (fun _ ↦ e k) ^ 2 + ‖(normalModelFrame e u₀ p).2‖ ^ 2 / 4 =
@@ -252,9 +274,9 @@ theorem sum_sq_add_norm_sq_div_four_normalModelFrame (hu₀₁ : ‖u₀‖ = 1)
   simp [e.inner_eq_ite, Fin.sum_univ_four, ← sq, mul_pow, Complex.sq_norm, Complex.normSq_apply]
   ring
 
-/-- **The frame intertwiner of the normal model**: when `W⁺` has rank two, the frame map is a linear
-equivalence of `ℝ⁴ × ℝ⁴` with the values `(b', ζ)` of a variation, with inverse the frame
-coordinates. -/
+/-- *The frame intertwiner of the normal model*: when $`W^+` has rank two, the frame map is a linear
+equivalence of $`\mathbb{R}^4 \times \mathbb{R}^4` with the values $`(b', \zeta)` of a variation,
+with inverse the frame coordinates. -/
 def normalModelFrameEquiv (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1) :
     (EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4)) ≃ₗ[ℝ]
       (V [⋀^Fin 1]→L[ℝ] ℝ) × positiveHalfSpinors o ρ :=
@@ -282,8 +304,8 @@ section Family
 
 variable [Fact (finrank ℝ V = 4)]
 
-/-- The value at `y` of the normal model of a family `(Ξ, Η)` is the frame map of the values of the
-family at the frame coordinates `(w(y), z(y))` of `y`. -/
+/-- The value at {lean}`y` of the normal model of a family {lean}`(Ξ, Η)` is the frame map of the
+values of the family at the frame coordinates $`(w(y), z(y))` of {lean}`y`. -/
 theorem familyNormalModel_eq_normalModelFrame (u₀ : positiveHalfSpinors o ρ)
     (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) (y : V) :
     (familyNormalModelConnection e Ξ Η y, familyNormalModelSpinor e u₀ Ξ Η y) =
@@ -294,26 +316,27 @@ theorem familyNormalModel_eq_normalModelFrame (u₀ : positiveHalfSpinors o ρ)
   · simp [familyNormalModelSpinor_apply, normalModelFrame_apply_snd, Vortex.sectionValue_apply]
 
 variable (e) in
-/-- The **family of a variation** `(b', ζ)`: at `(w, z)`, the frame coordinates of the value of the
-variation at the point of `V` with base coordinate `w` and normal coordinate `z`. Its normal model
-is the variation (`familyNormalModelConnection_normalModelFrameFamily`,
-`familyNormalModelSpinor_normalModelFrameFamily`). -/
+/-- The *family of a variation* $`(b', \zeta)`: at $`(w, z)`, the frame coordinates of the value of
+the variation at the point of {lean}`V` with base coordinate $`w` and normal coordinate $`z`. Its
+normal model is the variation ({forward}`familyNormalModelConnection_normalModelFrameFamily`,
+{forward}`familyNormalModelSpinor_normalModelFrameFamily`). -/
 def normalModelFrameFamily (u₀ : positiveHalfSpinors o ρ) (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ)
     (ζ : V → positiveHalfSpinors o ρ) (p : ℂ × ℂ) :
     EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4) :=
   normalModelFrameCoord e u₀
     (b' ((baseNormalCoordHomeomorph e).symm p), ζ ((baseNormalCoordHomeomorph e).symm p))
 
-/-- The family of a variation at `p`: the frame coordinates of the value of the variation at the
-point of `V` with frame coordinates `p` (`baseNormalCoordHomeomorph_symm_apply`). -/
+/-- The family of a variation at {lean}`p`: the frame coordinates of the value of the variation at
+the point of {lean}`V` with frame coordinates {lean}`p`
+({name}`baseNormalCoordHomeomorph_symm_apply`). -/
 theorem normalModelFrameFamily_apply (u₀ : positiveHalfSpinors o ρ)
     (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ) (ζ : V → positiveHalfSpinors o ρ) (p : ℂ × ℂ) :
     normalModelFrameFamily e u₀ b' ζ p = normalModelFrameCoord e u₀
       (b' ((baseNormalCoordHomeomorph e).symm p), ζ ((baseNormalCoordHomeomorph e).symm p)) :=
   (rfl)
 
-/-- The family of a variation at the frame coordinates of `y` is the frame coordinates of the value
-of the variation at `y`. -/
+/-- The family of a variation at the frame coordinates of {lean}`y` is the frame coordinates of the
+value of the variation at {lean}`y`. -/
 @[simp]
 theorem normalModelFrameFamily_baseCoord_normalCoord (u₀ : positiveHalfSpinors o ρ)
     (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ) (ζ : V → positiveHalfSpinors o ρ) (y : V) :
@@ -370,8 +393,8 @@ private theorem familyNormalModel_normalModelFrameFamily_apply
   rw [familyNormalModel_eq_normalModelFrame, normalModelFrameFamily_baseCoord_normalCoord,
     normalModelFrame_normalModelFrameCoord hQ h₀ h₂ hρ hu₀ hW hu₀₁]
 
-/-- **Every connection variation is the connection of a normal model**: when `W⁺` has rank two, the
-connection of the normal model of the family of a variation `(b', ζ)` is `b'`. -/
+/-- *Every connection variation is the connection of a normal model*: when $`W^+` has rank two, the
+connection of the normal model of the family of a variation $`(b', \zeta)` is {lean}`b'`. -/
 theorem familyNormalModelConnection_normalModelFrameFamily
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ) (ζ : V → positiveHalfSpinors o ρ) :
@@ -380,8 +403,8 @@ theorem familyNormalModelConnection_normalModelFrameFamily
   funext fun y ↦ congrArg Prod.fst
     (familyNormalModel_normalModelFrameFamily_apply hQ h₀ h₂ hρ hu₀ hW hu₀₁ b' ζ y)
 
-/-- **Every spinor variation is the spinor of a normal model**: when `W⁺` has rank two, the spinor
-of the normal model of the family of a variation `(b', ζ)` is `ζ`. -/
+/-- *Every spinor variation is the spinor of a normal model*: when $`W^+` has rank two, the spinor
+of the normal model of the family of a variation $`(b', \zeta)` is {lean}`ζ`. -/
 theorem familyNormalModelSpinor_normalModelFrameFamily
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (b' : V → V [⋀^Fin 1]→L[ℝ] ℝ) (ζ : V → positiveHalfSpinors o ρ) :
@@ -390,9 +413,9 @@ theorem familyNormalModelSpinor_normalModelFrameFamily
   funext fun y ↦ congrArg Prod.snd
     (familyNormalModel_normalModelFrameFamily_apply hQ h₀ h₂ hρ hu₀ hW hu₀₁ b' ζ y)
 
-/-- **The family of a normal model is the family itself**: for a unit canonical spinor `u₀`, the
-family of the normal model of `(Ξ, Η)` is `(Ξ, Η)`. So a variation is the normal model of exactly
-one family. -/
+/-- *The family of a normal model is the family itself*: for a unit canonical spinor {lean}`u₀`, the
+family of the normal model of {lean}`(Ξ, Η)` is {lean}`(Ξ, Η)`. So a variation is the normal model
+of exactly one family. -/
 theorem normalModelFrameFamily_familyNormalModel (hu₀₁ : ‖u₀‖ = 1)
     (Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)) :
     normalModelFrameFamily e u₀ (familyNormalModelConnection e Ξ Η)
@@ -406,13 +429,14 @@ theorem normalModelFrameFamily_familyNormalModel (hu₀₁ : ‖u₀‖ = 1)
 variable (hkl : 2 + 2 = finrank ℝ V) (he : e.toBasis.orientation = o)
 include hkl he
 
-/-- **The kernel of the linearized flat limiting equations at a point, on every variation**: let
-`W⁺` have rank two. At the pullback `(b_x, α_x u₀)` of a plane field `x`, the three rows of the
-linearized flat limiting equations vanish at `y` on a variation `(b', ζ)` differentiable at `y`
-exactly when, for its family `(Ξ, Η)` (`normalModelFrameFamily`), the rows
-`L_x Ξ (w, ·) + normalBaseCoupling (D_w Η)` and `L_x* Η (w, ·) + pairedBaseCoupling (D_w Ξ)`
-vanish at the frame coordinates `(w, z)` of `y`, `D_w Φ` being the real derivative of the base
-slice `Φ (·, z)` at `w`. -/
+/-- *The kernel of the linearized flat limiting equations at a point, on every variation*: let
+$`W^+` have rank two. At the pullback $`(b_x, \alpha_x u_0)` of a plane field {lean}`x`, the three
+rows of the linearized flat limiting equations vanish at {lean}`y` on a variation $`(b', \zeta)`
+differentiable at {lean}`y` exactly when, for its family {forward_lean}`(Ξ, Η)`
+({name}`normalModelFrameFamily`), the rows $`L_x \Xi(w, \cdot) + ` {name}`normalBaseCoupling`
+$`(D_w \mathrm{H})` and $`L_x^* \mathrm{H}(w, \cdot) + ` {name}`pairedBaseCoupling` $`(D_w \Xi)`
+vanish at the frame coordinates $`(w, z)` of {lean}`y`, $`D_w \Phi` being the real derivative of the
+base slice $`\Phi (\cdot, z)` at $`w`. -/
 theorem flatDeformation_eq_zero_iff_normalModelFrameFamily
     (hW : finrank ℂ (positiveHalfSpinors o ρ) = 2) (hu₀₁ : ‖u₀‖ = 1)
     (x : ℂ → EuclideanSpace ℝ (Fin 4)) {b' : V → V [⋀^Fin 1]→L[ℝ] ℝ}
@@ -437,12 +461,15 @@ theorem flatDeformation_eq_zero_iff_normalModelFrameFamily
   rwa [familyNormalModelConnection_normalModelFrameFamily hQ h₀ h₂ hρ hu₀ hW hu₀₁,
     familyNormalModelSpinor_normalModelFrameFamily hQ h₀ h₂ hρ hu₀ hW hu₀₁] at h
 
-/-- **The outputs of the normal model carry the norms of its rows**: at the pullback
-`(b_x, α_x u₀)` of a plane field `x`, the gauge row `d₀*`, the self-dual curvature row `F'⁺` and the
-Dirac row `D'` of the linearized flat limiting equations on the normal model of a family `(Ξ, Η)`
-satisfy `|d₀*|² + |F'⁺|² / 2 + |D'|² / 4 = |N|² + |P|²` at `y`, where
-`N = L_x Ξ (w, ·) + normalBaseCoupling (D_w Η)` and `P = L_x* Η (w, ·) + pairedBaseCoupling (D_w Ξ)`
-at the frame coordinates `(w, z)` of `y`. -/
+/-- *The outputs of the normal model carry the norms of its rows*: at the pullback
+$`(b_x, \alpha_x u_0)` of a plane field {lean}`x`, the gauge row $`d_0^*`, the self-dual curvature
+row $`F'^+` and the Dirac row $`D'` of the linearized flat limiting equations on the normal model of
+a family {lean}`(Ξ, Η)` satisfy $`|d_0^*|^2 + |F'^+|^2 / 2 + |D'|^2 / 4 = |N|^2 + |P|^2` at
+{lean}`y`, where $`N = L_x \Xi(w, \cdot) + `
+{name (full := TauCeti.SeibergWitten.normalBaseCoupling)}`normalBaseCoupling` $`(D_w \mathrm{H})`
+and $`P = L_x^* \mathrm{H}(w, \cdot) + `
+{name (full := TauCeti.SeibergWitten.pairedBaseCoupling)}`pairedBaseCoupling` $`(D_w \Xi)` at the
+frame coordinates $`(w, z)` of {lean}`y`. -/
 theorem sq_add_norm_sq_div_two_add_norm_sq_div_four_flatDeformation_familyNormalModel
     (hu₀₁ : ‖u₀‖ = 1) (x : ℂ → EuclideanSpace ℝ (Fin 4)) {Ξ Η : ℂ × ℂ → EuclideanSpace ℝ (Fin 4)}
     {y : V} (hΞ : DifferentiableAt ℝ Ξ (baseCoord e y, normalCoord e y))

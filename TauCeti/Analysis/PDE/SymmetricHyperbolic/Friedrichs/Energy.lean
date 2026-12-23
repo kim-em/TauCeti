@@ -14,40 +14,54 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-step energy inequality for Friedrichs' scheme
 
-For symmetric lattice coefficient fields `a i` (standing for `Aⁱ(t, x_j)`) and mesh ratio
-`μ = k/h`, the Friedrichs operator is a sum of the shifted states `v(j ± eᵢ)` with the matrix
-weights `(2n)⁻¹ ∓ (μ/2) aᵢ(j)`, which sum to `1`. Under the **CFL condition**
-`n μ |⟪aᵢ(j) ξ, ξ⟫| ≤ |ξ|²` they are positive semidefinite
-(`Matrix.IsSymm.posSemidef_smul_one_add`, `Matrix.IsSymm.posSemidef_smul_one_sub`), and the
-positive-weights inequality `TauCeti.star_sum_mulVec_dotProduct_self_le` gives the pointwise
-bound `friedrichsOp_apply_dotProduct_self_le`. Summing over the lattice and shifting:
+For symmetric lattice coefficient fields $`a(i)` (standing for $`A^i(t, x_j)`) and mesh ratio
+$`\mu = k/h`, the Friedrichs operator is a sum of the shifted states $`v(j \pm e_i)` with the matrix
+weights $`(2n)^{-1} \mp (\mu/2) a_i(j)`, which sum to $`1`. Under the *CFL condition*
+$`n \mu |\langle a_i(j) \xi, \xi \rangle| \le |\xi|^2` they are positive semidefinite
+({name}`Matrix.IsSymm.posSemidef_smul_one_add`, {name}`Matrix.IsSymm.posSemidef_smul_one_sub`), and
+the positive-weights inequality {name}`TauCeti.star_sum_mulVec_dotProduct_self_le` gives the
+pointwise bound
+{forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.friedrichsOp_apply_dotProduct_self_le)}`friedrichsOp_apply_dotProduct_self_le`.
+Summing over the lattice and shifting:
 
-* `gridNormSq_friedrichsOp_le`: if `⟪(aᵢ(j + eᵢ) − aᵢ(j − eᵢ)) ξ, ξ⟫ ≤ ℓ |ξ|²`, then
-  `‖P v‖²_h ≤ (1 + n (k/2h) ℓ) ‖v‖²_h`; with `ℓ = 2hL` this is
-  `‖P v‖_h ≤ (1 + k nL/2) ‖v‖_h` (`gridNorm_friedrichsOp_le`);
-* `gridNorm_friedrichsStep_le`, the **one-step inequality**: with the lattice Lipschitz bound
-  `ℓ = 2hL` and `|b(j) ξ| ≤ M |ξ|`,
-  `‖Q v‖_h ≤ (1 + k (nL/2 + M)) ‖v‖_h + k ‖g‖_h`;
-* `gridNorm_friedrichsStep_le_of_lipschitz`: the same for coefficients sampled at grid points,
-  `a i j = Aⁱ(gridPoint h j)`, from `|⟪(Aⁱ(x) − Aⁱ(y)) ξ, ξ⟫| ≤ L ‖x − y‖ |ξ|²`;
-* `apply_friedrichsIter_le`: by Mathlib's `discrete_gronwall`, a one-step inequality
-  `Φ(Q v) ≤ (1 + k c) Φ(v) + k Φ(g)` for a nonnegative functional `Φ` at every step gives
-  `Φ(u^m) ≤ e^{c m k} (Φ(u⁰) + k Σ_{l < m} Φ(g l))` for the iterates, and
-  `Φ(u^m) ≤ e^{c T} (U + T G)` on a time interval (`apply_friedrichsIter_le_of_le`);
-* `gridNorm_friedrichsIter_le`, **stability**: if these hypotheses hold at every step,
-  `‖u^m‖_h ≤ e^{(nL/2 + M) m k} (‖u⁰‖_h + k Σ_{l < m} ‖g l‖_h)` for the iterates; on
-  a time interval `m k ≤ T` with `‖g l‖_h ≤ G` this is
-  `‖u^m‖_h ≤ e^{(nL/2 + M) T} (‖u⁰‖_h + T G)` (`gridNorm_friedrichsIter_le_of_le`), and for grid
-  restrictions of data vanishing outside a fixed box and `0 < h ≤ 1` the bound is independent of
-  the mesh (`gridNorm_friedrichsIter_le_of_comp_gridPoint`).
+* {forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNormSq_friedrichsOp_le)}`gridNormSq_friedrichsOp_le`:
+  if $`\langle (a_i(j + e_i) - a_i(j - e_i)) \xi, \xi \rangle \le \ell |\xi|^2`, then
+  $`\|P v\|_h^2 \le (1 + n (k/2h) \ell) \|v\|_h^2`; with $`\ell = 2hL` this is
+  $`\|P v\|_h \le (1 + k nL/2) \|v\|_h`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsOp_le)}`gridNorm_friedrichsOp_le`);
+* {forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsStep_le)}`gridNorm_friedrichsStep_le`,
+  the *one-step inequality*: with the lattice Lipschitz bound $`\ell = 2hL` and
+  $`|b(j) \xi| \le M |\xi|`, $`\|Q v\|_h \le (1 + k (nL/2 + M)) \|v\|_h + k \|g\|_h`;
+* {forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsStep_le_of_lipschitz)}`gridNorm_friedrichsStep_le_of_lipschitz`:
+  the same for coefficients sampled at grid points,
+  $`a(i, j) = A^i(\operatorname{gridPoint}(h, j))`, from
+  $`|\langle (A^i(x) - A^i(y)) \xi, \xi \rangle| \le L \|x - y\| |\xi|^2`;
+* {forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.apply_friedrichsIter_le)}`apply_friedrichsIter_le`:
+  by Mathlib's {name}`discrete_gronwall`, a one-step inequality
+  $`\Phi(Q v) \le (1 + k c) \Phi(v) + k \Phi(g)` for a nonnegative functional $`\Phi` at every step
+  gives $`\Phi(u^m) \le e^{c m k} (\Phi(u^0) + k \Sigma_{l < m} \Phi(g l))` for the iterates, and
+  $`\Phi(u^m) \le e^{c T} (U + T G)` on a time interval
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.apply_friedrichsIter_le_of_le)}`apply_friedrichsIter_le_of_le`);
+* {forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsIter_le)}`gridNorm_friedrichsIter_le`,
+  *stability*: if these hypotheses hold at every step,
+  $`\|u^m\|_h \le e^{(nL/2 + M) m k} (\|u^0\|_h + k \Sigma_{l < m} \|g l\|_h)` for the iterates; on
+  a time interval $`m k \le T` with $`\|g l\|_h \le G` this is
+  $`\|u^m\|_h \le e^{(nL/2 + M) T} (\|u^0\|_h + T G)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsIter_le_of_le)}`gridNorm_friedrichsIter_le_of_le`),
+  and for grid restrictions of data vanishing outside a fixed box and $`0 < h \le 1` the bound is
+  independent of the mesh
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.gridNorm_friedrichsIter_le_of_comp_gridPoint)}`gridNorm_friedrichsIter_le_of_comp_gridPoint`).
 
-See Lax, *Hyperbolic Partial Differential Equations* (2006), Theorem 8.1, p. 85, and (8.11),
-p. 85; John, *Partial Differential Equations* (1982), Ch. 5 §3 (b); compare Friedrichs,
-*Symmetric hyperbolic linear differential equations* (1954), §19, (19.18)–(19.20),
+See Lax, _Hyperbolic Partial Differential Equations_ (2006), Theorem 8.1, p. 85, and (8.11),
+p. 85; John, _Partial Differential Equations_ (1982), Ch. 5 §3 (b); compare Friedrichs,
+_Symmetric hyperbolic linear differential equations_ (1954), §19, (19.18)–(19.20),
 pp. 381–382.
 -/
 
@@ -59,7 +73,8 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-- The Friedrichs weights `(2n)⁻¹ − cᵢ` and `(2n)⁻¹ + c'ᵢ` sum to `1 + Σᵢ (c'ᵢ − cᵢ)`. -/
+/-- The Friedrichs weights $`(2n)^{-1} - c_i` and $`(2n)^{-1} + c'_i` sum to
+$`1 + \Sigma_i (c'_i - c_i)`. -/
 private theorem sum_inv_two_mul_smul_one_sub_add (hn : n ≠ 0)
     (c c' : Fin n → Matrix (Fin N) (Fin N) ℝ) :
     ∑ i, ((2 * n : ℝ)⁻¹ • (1 : Matrix (Fin N) (Fin N) ℝ) - c i + ((2 * n : ℝ)⁻¹ • 1 + c' i)) =
@@ -71,8 +86,8 @@ private theorem sum_inv_two_mul_smul_one_sub_add (hn : n ≠ 0)
   simp only [hterm, Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin,
     ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, mul_inv_cancel₀ hnR, one_smul]
 
-/-- The CFL condition `n μ |⟪A ξ, ξ⟫| ≤ |ξ|²` bounds the quadratic form of `(μ/2) A` by
-`(2n)⁻¹ |ξ|²`. -/
+/-- The CFL condition $`n \mu |\langle A \xi, \xi \rangle| \le |\xi|^2` bounds the quadratic form of
+$`(\mu/2) A` by $`(2n)^{-1} |\xi|^2`. -/
 private theorem abs_dotProduct_smul_mulVec_le_of_cfl {A : Matrix (Fin N) (Fin N) ℝ} {μ : ℝ}
     (hn : n ≠ 0) (hμ : 0 ≤ μ) (hcfl : ∀ ξ : Fin N → ℝ, n * μ * |ξ ⬝ᵥ (A *ᵥ ξ)| ≤ ξ ⬝ᵥ ξ)
     (ξ : Fin N → ℝ) : |ξ ⬝ᵥ (((μ / 2) • A) *ᵥ ξ)| ≤ (2 * n : ℝ)⁻¹ * (ξ ⬝ᵥ ξ) := by
@@ -83,7 +98,7 @@ private theorem abs_dotProduct_smul_mulVec_le_of_cfl {A : Matrix (Fin N) (Fin N)
     _ ≤ ξ ⬝ᵥ ξ := hcfl ξ
 
 /-- The Friedrichs operator at a lattice point as a sum of shifted values with the matrix
-weights `(2n)⁻¹ ∓ (k/2h) aᵢ(j)`. -/
+weights $`(2n)^{-1} \mp (k/2h) a_i(j)`. -/
 theorem friedrichsOp_apply_eq_sum_weights (h k : ℝ)
     (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (v : State n N) (j : Fin n → ℤ) :
     friedrichsOp h k a v j = ∑ i,
@@ -94,10 +109,10 @@ theorem friedrichsOp_apply_eq_sum_weights (h k : ℝ)
   simp only [sub_mulVec, add_mulVec, smul_mulVec, one_mulVec, mulVec_sub]
   module
 
-/-- **The pointwise positive-weights bound** for the Friedrichs operator: under the CFL
-condition with symmetric coefficients,
-`|P v (j)|² ≤ Σᵢ (⟪Wᵢ⁺(j) v(j + eᵢ), v(j + eᵢ)⟫ + ⟪Wᵢ⁻(j) v(j − eᵢ), v(j − eᵢ)⟫)` with
-`Wᵢ^± = (2n)⁻¹ ∓ (k/2h) aᵢ`. -/
+/-- *The pointwise positive-weights bound* for the Friedrichs operator: under the CFL condition with
+symmetric coefficients,
+$`|P v (j)|^2 \le \Sigma_i (\langle W_i^+(j) v(j + e_i), v(j + e_i) \rangle + \langle W_i^-(j) v(j - e_i), v(j - e_i) \rangle)`
+with $`W_i^{\pm} = (2n)^{-1} \mp (k/2h) a_i`. -/
 theorem friedrichsOp_apply_dotProduct_self_le {h k : ℝ} (hn : n ≠ 0) (hμ : 0 ≤ k / h)
     {a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ} (hsymm : ∀ i j, (a i j).IsSymm)
     (hcfl : ∀ i j (ξ : Fin N → ℝ), n * (k / h) * |ξ ⬝ᵥ (a i j *ᵥ ξ)| ≤ ξ ⬝ᵥ ξ)
@@ -128,9 +143,9 @@ theorem friedrichsOp_apply_dotProduct_self_le {h k : ℝ} (hn : n ≠ 0) (hμ : 
     ← Finset.sum_add_distrib] using
     TauCeti.star_sum_mulVec_dotProduct_self_le Finset.univ W hW hsum w
 
-/-- Summing the pointwise positive-weights bound over the lattice: `‖P v‖²_h` is at most the sum
-over `i` of the pairings of the shifted states `v(· ± eᵢ)` with the weights
-`(2n)⁻¹ ∓ (k/2h) aᵢ` applied to them. -/
+/-- Summing the pointwise positive-weights bound over the lattice: $`\|P v\|_h^2` is at most the sum
+over $`i` of the pairings of the shifted states $`v(\cdot \pm e_i)` with the weights
+$`(2n)^{-1} \mp (k/2h) a_i` applied to them. -/
 private theorem gridNormSq_friedrichsOp_le_sum_gridPairing {h k : ℝ} (hh : 0 < h) (hk : 0 ≤ k)
     (hn : n ≠ 0) {a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     (hsymm : ∀ i j, (a i j).IsSymm)
@@ -171,7 +186,7 @@ private theorem gridNormSq_friedrichsOp_le_sum_gridPairing {h k : ℝ} (hh : 0 <
         simp only [fieldMulVec_apply, e]
 
 /-- The Friedrichs weights translated to the shifted states sum to
-`1 + κ Σᵢ (aᵢ(y + eᵢ) − aᵢ(y − eᵢ))` at each lattice point `y`. -/
+$`1 + \kappa \Sigma_i (a_i(y + e_i) - a_i(y - e_i))` at each lattice point {lean}`y`. -/
 private theorem sum_translate_friedrichs_weights (hn : n ≠ 0) (κ : ℝ)
     (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (y : Fin n → ℤ) :
     ∑ i, (translate (-Pi.single i 1) (fun j ↦ (2 * n : ℝ)⁻¹ • 1 - κ • a i j) y +
@@ -181,9 +196,9 @@ private theorem sum_translate_friedrichs_weights (hn : n ≠ 0) (κ : ℝ)
   rw [sum_inv_two_mul_smul_one_sub_add hn, Finset.smul_sum]
   simp only [smul_sub]
 
-/-- **The squared-norm bound for the Friedrichs operator.** Under the CFL condition with
-symmetric coefficients, if `⟪(aᵢ(j + eᵢ) − aᵢ(j − eᵢ)) ξ, ξ⟫ ≤ ℓ |ξ|²` for all `i`, `j`, `ξ`,
-then `‖P v‖²_h ≤ (1 + n (k/2h) ℓ) ‖v‖²_h`. -/
+/-- *The squared-norm bound for the Friedrichs operator.* Under the CFL condition with symmetric
+coefficients, if $`\langle (a_i(j + e_i) - a_i(j - e_i)) \xi, \xi \rangle \le \ell |\xi|^2` for all
+$`i`, $`j`, $`\xi`, then $`\|P v\|_h^2 \le (1 + n (k/2h) \ell) \|v\|_h^2`. -/
 theorem gridNormSq_friedrichsOp_le {h k ℓ : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (hn : n ≠ 0)
     {a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ} (hsymm : ∀ i j, (a i j).IsSymm)
     (hcfl : ∀ i j (ξ : Fin N → ℝ), n * (k / h) * |ξ ⬝ᵥ (a i j *ᵥ ξ)| ≤ ξ ⬝ᵥ ξ)
@@ -218,9 +233,10 @@ theorem gridNormSq_friedrichsOp_le {h k ℓ : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (
         rw [gridNormSq_eq_sum_of_subset h v subset_rfl, ← Finset.mul_sum]
         ring
 
-/-- **The norm bound for the Friedrichs operator.** Under the CFL condition with symmetric
-coefficients and the lattice Lipschitz bound `⟪(aᵢ(j + eᵢ) − aᵢ(j − eᵢ)) ξ, ξ⟫ ≤ 2hL |ξ|²` with
-`0 ≤ L`, `‖P v‖_h ≤ (1 + k nL/2) ‖v‖_h`. -/
+/-- *The norm bound for the Friedrichs operator.* Under the CFL condition with symmetric
+coefficients and the lattice Lipschitz bound
+$`\langle (a_i(j + e_i) - a_i(j - e_i)) \xi, \xi \rangle \le 2hL |\xi|^2` with $`0 \le L`,
+$`\|P v\|_h \le (1 + k nL/2) \|v\|_h`. -/
 theorem gridNorm_friedrichsOp_le {h k L : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (hn : n ≠ 0)
     {a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ} (hsymm : ∀ i j, (a i j).IsSymm)
     (hcfl : ∀ i j (ξ : Fin N → ℝ), n * (k / h) * |ξ ⬝ᵥ (a i j *ᵥ ξ)| ≤ ξ ⬝ᵥ ξ)
@@ -235,11 +251,12 @@ theorem gridNorm_friedrichsOp_le {h k L : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (hn :
   rw [mul_pow, sq_gridNorm hh.le]
   nlinarith [gridNormSq_nonneg hh.le v, sq_nonneg (n * k * L / 2)]
 
-/-- **The one-step energy inequality for Friedrichs' scheme.** Assume `0 < h`, `0 ≤ k`,
-`n ≠ 0`, symmetric coefficients `aᵢ(j)`, the CFL condition `n (k/h) |⟪aᵢ(j) ξ, ξ⟫| ≤ |ξ|²`, the
-lattice Lipschitz bound `⟪(aᵢ(j + eᵢ) − aᵢ(j − eᵢ)) ξ, ξ⟫ ≤ 2hL |ξ|²` with `0 ≤ L`, and
-`|b(j) ξ| ≤ M |ξ|` with `0 ≤ M`. Then one step `Q v = P v + k (g − b v)` satisfies
-`‖Q v‖_h ≤ (1 + k (nL/2 + M)) ‖v‖_h + k ‖g‖_h`. -/
+/-- *The one-step energy inequality for Friedrichs' scheme.* Assume $`0 < h`, $`0 \le k`,
+$`n \ne 0`, symmetric coefficients $`a_i(j)`, the CFL condition
+$`n (k/h) |\langle a_i(j) \xi, \xi \rangle| \le |\xi|^2`, the lattice Lipschitz bound
+$`\langle (a_i(j + e_i) - a_i(j - e_i)) \xi, \xi \rangle \le 2hL |\xi|^2` with $`0 \le L`, and
+$`|b(j) \xi| \le M |\xi|` with $`0 \le M`. Then one step $`Q v = P v + k (g - b v)` satisfies
+$`\|Q v\|_h \le (1 + k (nL/2 + M)) \|v\|_h + k \|g\|_h`. -/
 theorem gridNorm_friedrichsStep_le {h k L M : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (hn : n ≠ 0)
     {a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ} (hsymm : ∀ i j, (a i j).IsSymm)
     (hcfl : ∀ i j (ξ : Fin N → ℝ), n * (k / h) * |ξ ⬝ᵥ (a i j *ᵥ ξ)| ≤ ξ ⬝ᵥ ξ)
@@ -262,10 +279,11 @@ theorem gridNorm_friedrichsStep_le {h k L M : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (
         gcongr
     _ = (1 + k * (n * L / 2 + M)) * gridNorm h v + k * gridNorm h g := by ring
 
-/-- **The one-step energy inequality for sampled coefficients.** For coefficient matrices
-`Aⁱ` on `ℝⁿ` sampled at grid points, `a i j = Aⁱ(gridPoint h j)`, the Lipschitz bound
-`|⟪(Aⁱ(x) − Aⁱ(y)) ξ, ξ⟫| ≤ L ‖x − y‖ |ξ|²` gives the hypothesis of
-`gridNorm_friedrichsStep_le`, so `‖Q v‖_h ≤ (1 + k (nL/2 + M)) ‖v‖_h + k ‖g‖_h`. -/
+/-- *The one-step energy inequality for sampled coefficients.* For coefficient matrices $`A^i` on
+$`\mathbb{R}^n` sampled at grid points, $`a(i, j) = A^i(\operatorname{gridPoint}(h, j))`, the
+Lipschitz bound $`|\langle (A^i(x) - A^i(y)) \xi, \xi \rangle| \le L \|x - y\| |\xi|^2` gives the
+hypothesis of {name}`gridNorm_friedrichsStep_le`, so
+$`\|Q v\|_h \le (1 + k (nL/2 + M)) \|v\|_h + k \|g\|_h`. -/
 theorem gridNorm_friedrichsStep_le_of_lipschitz {h k L M : ℝ} (hh : 0 < h) (hk : 0 ≤ k)
     (hn : n ≠ 0) {A : Fin n → EuclideanSpace ℝ (Fin n) → Matrix (Fin N) (Fin N) ℝ}
     (hsymm : ∀ i x, (A i x).IsSymm)
@@ -283,10 +301,11 @@ theorem gridNorm_friedrichsStep_le_of_lipschitz {h k L M : ℝ} (hh : 0 < h) (hk
   rw [norm_gridPoint_add_single_sub_gridPoint_sub_single hh.le] at this
   exact this.trans_eq (by ring)
 
-/-- **Discrete Gronwall for Friedrichs' scheme.** If a nonnegative functional `Φ` on states
-satisfies the one-step inequality `Φ(Q_l v) ≤ (1 + k c) Φ(v) + k Φ(g l)` with `c ≥ 0` for the step
-`Q_l v = P_l v + k (g l − b l v)` of every time level `l`, then the iterates satisfy
-`Φ(u^m) ≤ e^{c m k} (Φ(u⁰) + k Σ_{l < m} Φ(g l))`, by Mathlib's `discrete_gronwall`. -/
+/-- *Discrete Gronwall for Friedrichs' scheme.* If a nonnegative functional {lean}`Φ` on states
+satisfies the one-step inequality $`\Phi(Q_l v) \le (1 + k c) \Phi(v) + k \Phi(g l)` with $`c \ge 0`
+for the step $`Q_l v = P_l v + k (g l - b l v)` of every time level $`l`, then the iterates satisfy
+$`\Phi(u^m) \le e^{c m k} (\Phi(u^0) + k \Sigma_{l < m} \Phi(g l))`, by Mathlib's
+{name}`discrete_gronwall`. -/
 theorem apply_friedrichsIter_le {h k c : ℝ} {Φ : State n N → ℝ} (hΦ : ∀ v, 0 ≤ Φ v)
     (hk : 0 ≤ k) (hc : 0 ≤ c) {a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     {b : ℕ → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ} {g : ℕ → State n N}
@@ -305,9 +324,9 @@ theorem apply_friedrichsIter_le {h k c : ℝ} {Φ : State n N → ℝ} (hΦ : �
   congr 2
   ring
 
-/-- **Discrete Gronwall for Friedrichs' scheme on a time interval.** Under the hypotheses of
-`apply_friedrichsIter_le`, if `Φ(u⁰) ≤ U`, `Φ(g l) ≤ G` for `l < m` with `G ≥ 0`, and `m k ≤ T`,
-then `Φ(u^m) ≤ e^{c T} (U + T G)`. -/
+/-- *Discrete Gronwall for Friedrichs' scheme on a time interval.* Under the hypotheses of
+{name}`apply_friedrichsIter_le`, if $`\Phi(u^0) \le U`, $`\Phi(g l) \le G` for $`l < m` with
+$`G \ge 0`, and $`m k \le T`, then $`\Phi(u^m) \le e^{c T} (U + T G)`. -/
 theorem apply_friedrichsIter_le_of_le {h k c U G T : ℝ} {Φ : State n N → ℝ}
     (hΦ : ∀ v, 0 ≤ Φ v) (hk : 0 ≤ k) (hc : 0 ≤ c)
     {a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
@@ -327,10 +346,10 @@ theorem apply_friedrichsIter_le_of_le {h k c U G T : ℝ} {Φ : State n N → �
       (add_nonneg (hΦ u₀) (mul_nonneg hk (Finset.sum_nonneg fun l _ ↦ hΦ (g l))))
       (Real.exp_pos _).le)
 
-/-- **Stability of Friedrichs' scheme.** If at every step `m` the coefficients `a m` are
-symmetric and satisfy the CFL condition and the lattice Lipschitz bound with constant `L ≥ 0`,
-and `|b m (j) ξ| ≤ M |ξ|` with `M ≥ 0`, then the iterates satisfy
-`‖u^m‖_h ≤ e^{(nL/2 + M) m k} (‖u⁰‖_h + k Σ_{l < m} ‖g l‖_h)`. -/
+/-- *Stability of Friedrichs' scheme.* If at every step {lean}`m` the coefficients {lean}`a m` are
+symmetric and satisfy the CFL condition and the lattice Lipschitz bound with constant $`L \ge 0`,
+and $`|b m (j) \xi| \le M |\xi|` with $`M \ge 0`, then the iterates satisfy
+$`\|u^m\|_h \le e^{(nL/2 + M) m k} (\|u^0\|_h + k \Sigma_{l < m} \|g l\|_h)`. -/
 theorem gridNorm_friedrichsIter_le {h k L M : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (hn : n ≠ 0)
     {a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     (hsymm : ∀ m i j, (a m i j).IsSymm)
@@ -347,9 +366,9 @@ theorem gridNorm_friedrichsIter_le {h k L M : ℝ} (hh : 0 < h) (hk : 0 ≤ k) (
   apply_friedrichsIter_le (gridNorm_nonneg h) hk (by positivity)
     (fun l ↦ gridNorm_friedrichsStep_le hh hk hn (hsymm l) (hcfl l) hL0 (hL l) hM (hb l) (g l)) u₀ m
 
-/-- **Stability on a time interval.** Under the hypotheses of `gridNorm_friedrichsIter_le`, if
-`‖u⁰‖_h ≤ U`, `‖g l‖_h ≤ G` for `l < m` with `G ≥ 0`, and `m k ≤ T`, then
-`‖u^m‖_h ≤ e^{(nL/2 + M) T} (U + T G)`. -/
+/-- *Stability on a time interval.* Under the hypotheses of {name}`gridNorm_friedrichsIter_le`, if
+$`\|u^0\|_h \le U`, $`\|g l\|_h \le G` for $`l < m` with $`G \ge 0`, and $`m k \le T`, then
+$`\|u^m\|_h \le e^{(nL/2 + M) T} (U + T G)`. -/
 theorem gridNorm_friedrichsIter_le_of_le {h k L M U G T : ℝ} (hh : 0 < h) (hk : 0 ≤ k)
     (hn : n ≠ 0) {a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}
     (hsymm : ∀ m i j, (a m i j).IsSymm)
@@ -366,12 +385,12 @@ theorem gridNorm_friedrichsIter_le_of_le {h k L M U G T : ℝ} (hh : 0 < h) (hk 
     (fun l ↦ gridNorm_friedrichsStep_le hh hk hn (hsymm l) (hcfl l) hL0 (hL l) hM (hb l) (g l))
     hu₀ hG hg hT
 
-/-- **Stability, uniformly in the mesh.** Let `0 < h ≤ 1`, let the initial value `u⁰` and the
-sources `g l` be the grid restrictions of `f₀` and of `F l`, all vanishing outside the box
-`‖x‖_∞ ≤ R` with `|f₀|² ≤ M₀` and `|F l|² ≤ M_F`, and assume the hypotheses of
-`gridNorm_friedrichsIter_le`. Then for `m k ≤ T`,
-`‖u^m‖_h ≤ e^{(nL/2 + M) T} (√((2R + 2)ⁿ M₀) + T √((2R + 2)ⁿ M_F))`, a bound independent
-of `h`. -/
+/-- *Stability, uniformly in the mesh.* Let $`0 < h \le 1`, let the initial value $`u^0` and the
+sources $`g(l)` be the grid restrictions of {lean}`f₀` and of $`F(l)`, all vanishing outside the box
+$`\|x\|_{\infty} \le R` with $`|f_0|^2 \le M_0` and $`|F(l)|^2 \le M_F`, and assume the hypotheses
+of {name}`gridNorm_friedrichsIter_le`. Then for $`m k \le T`,
+$`\|u^m\|_h \le e^{(nL/2 + M) T} (\sqrt{(2R + 2)^n M_0} + T \sqrt{(2R + 2)^n M_F})`, a bound
+independent of {lean}`h`. -/
 theorem gridNorm_friedrichsIter_le_of_comp_gridPoint {h k L M R M₀ M_F T : ℝ} (hh : 0 < h)
     (hh1 : h ≤ 1) (hk : 0 ≤ k) (hn : n ≠ 0)
     {a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ}

@@ -8,18 +8,22 @@ module
 public import TauCeti.Analysis.PDE.SeibergWitten.HolomorphicGauge
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.Conformal.Hurwitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hurwitz's theorem for the sections of flat abelian Higgs pairs
 
-Let `V` be a finite-dimensional complex normed space, such as `ℂ_base × ℂ_normal`, and let
-`(a, α)` be a flat abelian Higgs pair on the trivial line over `V`, with `a = i b` for a smooth
-real one-form `b` whose curvature is invariant under the complex structure and `∂bar_a α = 0`.
-The limits of Taubes's rescaled large-parameter Seiberg–Witten solutions near a pseudoholomorphic
-curve are such pairs. This file proves the Hurwitz alternative for their sections: if `α` is the
-locally uniform limit, on a connected open set `U`, of continuous functions without zeros on `U`,
-then `α` is nowhere zero on `U` or vanishes identically there
-(`TauCeti.SeibergWitten.forall_ne_zero_or_forall_eq_zero_of_tendstoLocallyUniformlyOn`).
+Let $`V` be a finite-dimensional complex normed space, such as
+$`\mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}`, and let $`(a, \alpha)` be a flat
+abelian Higgs pair on the trivial line over $`V`, with $`a = i b` for a smooth real one-form $`b`
+whose curvature is invariant under the complex structure and $`\bar\partial_a \alpha = 0`. The
+limits of Taubes's rescaled large-parameter Seiberg–Witten solutions near a pseudoholomorphic curve
+are such pairs. This file proves the Hurwitz alternative for their sections: if $`\alpha` is the
+locally uniform limit, on a connected open set $`U`, of continuous functions without zeros on $`U`,
+then $`\alpha` is nowhere zero on $`U` or vanishes identically there
+({forward}`TauCeti.SeibergWitten.forall_ne_zero_or_forall_eq_zero_of_tendstoLocallyUniformlyOn`).
 
 The approximants are only assumed continuous: they are the sections of the rescaled solutions,
 which solve the large-parameter equations of a curved metric rather than the flat ones. This is the
@@ -27,32 +31,32 @@ step of Taubes's zero localization that excludes a zero of a rescaled limit at a
 fixed rescaled distance away from the zeros of the solutions: unless the limit section vanishes on
 the whole ball, it has no zero there.
 
-In a complex gauge, `α = e^(-γ) f` with `f` holomorphic on `V`
-(`TauCeti.SeibergWitten.exists_contDiff_differentiable_exp_mul_of_covariantDBar_eq_zero`): a
+In a complex gauge, $`\alpha = e^{-\gamma} f` with $`f` holomorphic on $`V`
+({name}`TauCeti.SeibergWitten.exists_contDiff_differentiable_exp_mul_of_covariantDBar_eq_zero`): a
 continuous function without zeros times a holomorphic one. Hurwitz's theorem for continuous
-approximants on a complex normed space (`TauCeti.hurwitz_of_continuousOn_of_eq_mul`), which
+approximants on a complex normed space ({name}`TauCeti.hurwitz_of_continuousOn_of_eq_mul`), which
 restricts to complex lines through a zero, then gives the alternative.
 
-The same gauge gives unique continuation: since `e^γ α` is holomorphic, hence analytic, a section
-that vanishes near a point vanishes identically
-(`TauCeti.SeibergWitten.eq_zero_of_covariantDBar_eq_zero_of_eventuallyEq_zero`). Applying the
-alternative on balls then removes the connectedness hypothesis: a locally uniform limit of
-continuous zero-free functions on any open set `U` either vanishes identically or has no zeros on
-`U` (`TauCeti.SeibergWitten.eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn`).
+The same gauge gives unique continuation: since $`e^{\gamma} \alpha` is holomorphic, hence analytic,
+a section that vanishes near a point vanishes identically
+({forward}`TauCeti.SeibergWitten.eq_zero_of_covariantDBar_eq_zero_of_eventuallyEq_zero`). Applying
+the alternative on balls then removes the connectedness hypothesis: a locally uniform limit of
+continuous zero-free functions on any open set $`U` either vanishes identically or has no zeros on
+$`U` ({forward}`TauCeti.SeibergWitten.eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.forall_ne_zero_or_forall_eq_zero_of_tendstoLocallyUniformlyOn`: a
-  section with `∂bar_a α = 0` that is a locally uniform limit of continuous functions without zeros
-  on a connected open set is nowhere zero or identically zero there.
-* `TauCeti.SeibergWitten.eq_zero_of_covariantDBar_eq_zero_of_eventuallyEq_zero`: unique
+* {forward}`TauCeti.SeibergWitten.forall_ne_zero_or_forall_eq_zero_of_tendstoLocallyUniformlyOn`: a
+  section with $`\bar\partial_a \alpha = 0` that is a locally uniform limit of continuous functions
+  without zeros on a connected open set is nowhere zero or identically zero there.
+* {forward}`TauCeti.SeibergWitten.eq_zero_of_covariantDBar_eq_zero_of_eventuallyEq_zero`: unique
   continuation for the sections of flat pairs.
-* `TauCeti.SeibergWitten.eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn`: such a limit on
-  any open set either vanishes identically or has no zeros there.
+* {forward}`TauCeti.SeibergWitten.eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn`: such a
+  limit on any open set either vanishes identically or has no zeros there.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Section 4 (rescaled limits and Proposition 4.4).
 -/
 
@@ -66,12 +70,13 @@ namespace TauCeti.SeibergWitten
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   {ι : Type*} {l : Filter ι}
 
-/-- **Hurwitz's theorem for a flat abelian Higgs pair.** Let `b` be a smooth connection form on a
-finite-dimensional complex space whose curvature is invariant under the complex structure,
-`db(i v, i w) = db(v, w)`, and let `α` be a real-differentiable section with `∂bar_a α = 0` for
-`a = i b`. If `α` is the locally uniform limit, on a connected open set `U`, of functions `F i`
-that, for infinitely many `i` (frequently along `l`), are continuous and without zeros on `U`,
-then `α` is nowhere zero on `U` or identically zero on `U`. -/
+/-- *Hurwitz's theorem for a flat abelian Higgs pair.* Let {lean}`b` be a smooth connection form on
+a finite-dimensional complex space whose curvature is invariant under the complex structure,
+$`\operatorname{db}(i(v), i(w)) = \operatorname{db}(v, w)`, and let {lean}`α` be a
+real-differentiable section with $`\bar\partial_a \alpha = 0` for $`a = i b`. If {lean}`α` is the
+locally uniform limit, on a connected open set {lean}`U`, of functions $`F(i)` that, for infinitely
+many $`i` (frequently along {lean}`l`), are continuous and without zeros on {lean}`U`, then
+{lean}`α` is nowhere zero on {lean}`U` or identically zero on {lean}`U`. -/
 theorem forall_ne_zero_or_forall_eq_zero_of_tendstoLocallyUniformlyOn
     {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} (hb : ContDiff ℝ ∞ b)
     (hJ : ∀ x v w, extDeriv b x ![I • v, I • w] = extDeriv b x ![v, w])
@@ -88,10 +93,10 @@ theorem forall_ne_zero_or_forall_eq_zero_of_tendstoLocallyUniformlyOn
     (continuous_exp.comp hγ.continuous.neg).continuousOn (fun _ _ ↦ exp_ne_zero _)
     hf.differentiableOn (fun _ _ ↦ by simp [← mul_assoc, ← Complex.exp_add]) hconv hF
 
-/-- **Unique continuation for flat abelian Higgs pairs.** Let `b` be a smooth connection form on a
-finite-dimensional complex space whose curvature is invariant under the complex structure, and let
-`α` be a real-differentiable section with `∂bar_a α = 0` for `a = i b`. If `α` vanishes near some
-point, it vanishes identically. -/
+/-- *Unique continuation for flat abelian Higgs pairs.* Let {lean}`b` be a smooth connection form on
+a finite-dimensional complex space whose curvature is invariant under the complex structure, and let
+{lean}`α` be a real-differentiable section with $`\bar\partial_a \alpha = 0` for $`a = i b`. If
+{lean}`α` vanishes near some point, it vanishes identically. -/
 theorem eq_zero_of_covariantDBar_eq_zero_of_eventuallyEq_zero
     {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} (hb : ContDiff ℝ ∞ b)
     (hJ : ∀ x v w, extDeriv b x ![I • v, I • w] = extDeriv b x ![v, w])
@@ -109,12 +114,13 @@ theorem eq_zero_of_covariantDBar_eq_zero_of_eventuallyEq_zero
   funext x
   simpa [exp_ne_zero] using hzero (mem_univ x)
 
-/-- **Hurwitz's alternative for flat abelian Higgs pairs, globally.** Let `b` be a smooth
-connection form on a finite-dimensional complex space whose curvature is invariant under the
-complex structure, and let `α` be a real-differentiable section with `∂bar_a α = 0` for `a = i b`.
-If `α` is the locally uniform limit, on an open set `U`, of functions `F i` that, for infinitely
-many `i` (frequently along `l`), are continuous and without zeros on `U`, then either `α` vanishes
-identically or `α` has no zeros on `U`. -/
+/-- *Hurwitz's alternative for flat abelian Higgs pairs, globally.* Let {lean}`b` be a smooth
+connection form on a finite-dimensional complex space whose curvature is invariant under the complex
+structure, and let {lean}`α` be a real-differentiable section with $`\bar\partial_a \alpha = 0` for
+$`a = i b`. If {lean}`α` is the locally uniform limit, on an open set {lean}`U`, of functions
+$`F(i)` that, for infinitely many $`i` (frequently along {lean}`l`), are continuous and without
+zeros on {lean}`U`, then either {lean}`α` vanishes identically or {lean}`α` has no zeros on
+{lean}`U`. -/
 theorem eq_zero_or_forall_ne_zero_of_tendstoLocallyUniformlyOn
     {b : V → V [⋀^Fin 1]→L[ℝ] ℝ} (hb : ContDiff ℝ ∞ b)
     (hJ : ∀ x v w, extDeriv b x ![I • v, I • w] = extDeriv b x ![v, w])

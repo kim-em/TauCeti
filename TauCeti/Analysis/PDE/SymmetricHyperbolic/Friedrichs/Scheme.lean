@@ -9,36 +9,47 @@ public import TauCeti.Analysis.PDE.SymmetricHyperbolic.Lattice.Restriction.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Friedrichs' scheme
 
-This file sets up Friedrichs' explicit difference scheme (for `n = 1` the Lax–Friedrichs scheme)
-for a linear symmetric hyperbolic system `∂ₜu + Σᵢ Aⁱ ∂ᵢu + B u = F` with `A⁰ = 1`, on the
-lattice of mesh `h` with time step `k`. The coefficients enter through lattice fields: `a i j`
-stands for `Aⁱ(t, x_j)`, `b j` for `B(t, x_j)`, and the source is a finitely supported state `g`,
-the grid restriction of `F(t, ·)`.
+This file sets up Friedrichs' explicit difference scheme (for $`n = 1` the Lax–Friedrichs scheme)
+for a linear symmetric hyperbolic system $`\partial_t u + \Sigma_i A^i \partial_i u + B u = F` with
+$`A^0 = 1`, on the lattice of mesh $`h` with time step $`k`. The coefficients enter through lattice
+fields: $`a(i, j)` stands for $`A^i(t, x_j)`, $`b(j)` for $`B(t, x_j)`, and the source is a finitely
+supported state $`g`, the grid restriction of $`F(t, \cdot)`.
 
-* `friedrichsOp h k a` is the Friedrichs operator
-  `P v (j) = Σᵢ [(2n)⁻¹ (v(j+eᵢ) + v(j−eᵢ)) − (k/2h) aᵢ(j) (v(j+eᵢ) − v(j−eᵢ))]`
-  (`friedrichsOp_apply`), and for `n ≥ 1`, `h ≠ 0` it is
-  `P v = v + (h²/2n) Σᵢ D₊ᵢD₋ᵢ v − k Σᵢ aᵢ D₀ᵢ v` (`friedrichsOp_eq`), the identity plus a
-  second-order diffusion term and a centred transport term; for all `h` and `n` it is
-  `P v = Σᵢ (2n)⁻¹ (τ_{eᵢ} v + τ_{−eᵢ} v) − k Σᵢ aᵢ D₀ᵢ v` (`friedrichsOp_eq_sum_sub_smul_sum`),
+* {forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`friedrichsOp h k a` is the
+  Friedrichs operator
+  $`P v (j) = \Sigma_i [(2n)^{-1} (v(j+e_i) + v(j-e_i)) - (k/2h) a_i(j) (v(j+e_i) - v(j-e_i))]`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.friedrichsOp_apply)}`friedrichsOp_apply`),
+  and for $`n \ge 1`, $`h \ne 0` it is
+  $`P v = v + (h^2/2n) \Sigma_i D_{+i}D_{-i} v - k \Sigma_i a_i D_{0i} v`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.friedrichsOp_eq)}`friedrichsOp_eq`),
+  the identity plus a second-order diffusion term and a centred transport term; for all $`h` and
+  $`n` it is $`P v = \Sigma_i (2n)^{-1} (\tau_{e_i} v + \tau_{-e_i} v) - k \Sigma_i a_i D_{0i} v`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.friedrichsOp_eq_sum_sub_smul_sum)}`friedrichsOp_eq_sum_sub_smul_sum`),
   averaging minus centred transport;
-* `friedrichsStep h k a b g v = P v + k (g − b v)` is one step `Q` of the scheme;
-* `friedrichsIter h k a b g u₀ m` is the iterate `u^m`, with `u⁰ = u₀` and
-  `u^{m+1} = Q_{t_m} u^m`, using the coefficients `a m`, `b m` and the source `g m` at step `m`.
-  It is linear in the pair `(g, u₀)` (`friedrichsIterₗ`);
-* support: if `u₀` and every `g l` vanish outside the box `|jᵢ| ≤ J`, then `u^m` vanishes
-  outside the box `|jᵢ| ≤ J + m` (`abs_le_of_mem_support_friedrichsIter`); at the grid points
-  this is the numerical domain of dependence `‖x_j‖_∞ ≤ R + m h`
-  (`abs_gridPoint_le_of_mem_support_friedrichsIter`), which for `m k ≤ T` lies in
-  `‖x_j‖_∞ ≤ R + T/μ` with `μ = k/h` (`abs_gridPoint_le_add_div_of_mem_support_friedrichsIter`).
+* $`\operatorname{friedrichsStep}(h, k, a, b, g, v) = P v + k (g - b v)` is one step $`Q` of the
+  scheme;
+* {forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`friedrichsIter h k a b g u₀ m` is
+  the iterate $`u^m`, with $`u^0 = u_0` and $`u^{m+1} = Q_{t_m} u^m`, using the coefficients
+  $`a(m)`, $`b(m)` and the source $`g(m)` at step $`m`. It is linear in the pair $`(g, u_0)`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.friedrichsIterₗ)}`friedrichsIterₗ`);
+* support: if $`u_0` and every $`g(l)` vanish outside the box $`|j_i| \le J`, then $`u^m` vanishes
+  outside the box $`|j_i| \le J + m`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.abs_le_of_mem_support_friedrichsIter)}`abs_le_of_mem_support_friedrichsIter`);
+  at the grid points this is the numerical domain of dependence $`\|x_j\|_{\infty} \le R + m h`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.abs_gridPoint_le_of_mem_support_friedrichsIter)}`abs_gridPoint_le_of_mem_support_friedrichsIter`),
+  which for $`m k \le T` lies in $`\|x_j\|_{\infty} \le R + T/\mu` with $`\mu = k/h`
+  ({forward (full := TauCeti.SymmetricHyperbolic.LatticeGrid.abs_gridPoint_le_add_div_of_mem_support_friedrichsIter)}`abs_gridPoint_le_add_div_of_mem_support_friedrichsIter`).
 
-See Lax, *Hyperbolic Partial Differential Equations* (2006), (8.9)–(8.10), p. 84, and (8.69),
-p. 104, and John, *Partial Differential Equations* (1982), Ch. 5 §3 (b); compare Friedrichs,
-*Symmetric hyperbolic linear differential equations* (1954), §15.
+See Lax, _Hyperbolic Partial Differential Equations_ (2006), (8.9)–(8.10), p. 84, and (8.69),
+p. 104, and John, _Partial Differential Equations_ (1982), Ch. 5 §3 (b); compare Friedrichs,
+_Symmetric hyperbolic linear differential equations_ (1954), §15.
 -/
 public section
 
@@ -48,11 +59,11 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-! ### The Friedrichs operator -/
+/-! ## The Friedrichs operator -/
 
 /-- The Friedrichs operator
-`P v = Σᵢ [(2n)⁻¹ (τ_{eᵢ} v + τ_{−eᵢ} v) − (k/2h) aᵢ (τ_{eᵢ} v − τ_{−eᵢ} v)]` for lattice matrix
-fields `a i`, standing for the coefficients `Aⁱ(t, x_j)`. -/
+$`P v = \Sigma_i [(2n)^{-1} (\tau_{e_i} v + \tau_{-e_i} v) - (k/2h) a_i (\tau_{e_i} v - \tau_{-e_i} v)]`
+for lattice matrix fields $`a(i)`, standing for the coefficients $`A^i(t, x_j)`. -/
 noncomputable def friedrichsOp (h k : ℝ) (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) :
     State n N →ₗ[ℝ] State n N :=
   ∑ i, ((2 * n : ℝ)⁻¹ • (shiftₗ (Pi.single i 1) + shiftₗ (-Pi.single i 1)) -
@@ -67,8 +78,8 @@ noncomputable def friedrichsOp (h k : ℝ) (a : Fin n → (Fin n → ℤ) → Ma
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp [sub_eq_add_neg, mulVec_add, mulVec_neg]
 
-/-- **The Friedrichs operator as a perturbed identity.** For `n ≥ 1` and `h ≠ 0`,
-`P v = v + (h²/2n) Σᵢ D₊ᵢ D₋ᵢ v − k Σᵢ aᵢ D₀ᵢ v`. -/
+/-- *The Friedrichs operator as a perturbed identity.* For $`n \ge 1` and $`h \ne 0`,
+$`P v = v + (h^2/2n) \Sigma_i D_{+i} D_{-i} v - k \Sigma_i a_i D_{0i} v`. -/
 theorem friedrichsOp_eq {h : ℝ} (hn : n ≠ 0) (hh : h ≠ 0) (k : ℝ)
     (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (v : State n N) :
     friedrichsOp h k a v = v + (h ^ 2 / (2 * n)) •
@@ -97,7 +108,7 @@ theorem friedrichsOp_eq {h : ℝ} (hn : n ≠ 0) (hh : h ≠ 0) (k : ℝ)
   simp [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.smul_sum, hn']
 
 /-- The Friedrichs operator is averaging minus centred transport:
-`P v = Σᵢ (2n)⁻¹ (τ_{eᵢ} v + τ_{−eᵢ} v) − k Σᵢ aᵢ D₀ᵢ v`. -/
+$`P v = \Sigma_i (2n)^{-1} (\tau_{e_i} v + \tau_{-e_i} v) - k \Sigma_i a_i D_{0i} v`. -/
 theorem friedrichsOp_eq_sum_sub_smul_sum (h k : ℝ)
     (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (v : State n N) :
     friedrichsOp h k a v =
@@ -112,9 +123,9 @@ theorem friedrichsOp_eq_sum_sub_smul_sum (h k : ℝ)
 
 /-! ### One step and the iterates -/
 
-/-- One step `Q v = P v + k (g − b v)` of Friedrichs' scheme, with `a i` and `b` the lattice
-fields of the coefficients `Aⁱ(t, ·)` and `B(t, ·)` and `g` the grid restriction of the source
-`F(t, ·)`. -/
+/-- One step $`Q v = P v + k (g - b v)` of Friedrichs' scheme, with $`a(i)` and {lean}`b` the
+lattice fields of the coefficients $`A^i(t, \cdot)` and $`B(t, \cdot)` and {lean}`g` the grid
+restriction of the source $`F(t, \cdot)`. -/
 noncomputable def friedrichsStep (h k : ℝ) (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ)
     (b : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (g v : State n N) : State n N :=
   friedrichsOp h k a v + k • (g - fieldMulVec b v)
@@ -126,7 +137,7 @@ theorem friedrichsStep_def (h k : ℝ) (a : Fin n → (Fin n → ℤ) → Matrix
   rw [friedrichsStep]
 
 /-- Evaluation of one step of the scheme at a lattice point:
-`Q v (j) = Σᵢ [(2n)⁻¹ (v(j+eᵢ) + v(j−eᵢ)) − (k/2h) aᵢ(j)(v(j+eᵢ) − v(j−eᵢ))] + k (g j − b j v j)`.
+$`Q v (j) = \Sigma_i [(2n)^{-1} (v(j+e_i) + v(j-e_i)) - (k/2h) a_i(j)(v(j+e_i) - v(j-e_i))] + k (g j - b j v j)`.
 -/
 @[simp] theorem friedrichsStep_apply (h k : ℝ) (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ)
     (b : (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (g v : State n N) (j : Fin n → ℤ) :
@@ -151,8 +162,8 @@ theorem friedrichsStep_smul (h k : ℝ) (a : Fin n → (Fin n → ℤ) → Matri
   simp only [friedrichsStep_def, map_smul]
   module
 
-/-- The iterates `u^m` of Friedrichs' scheme: `u⁰ = u₀` and `u^{m+1} = Q_{t_m} u^m`, where the
-step `m` uses the coefficient fields `a m`, `b m` and the source `g m`. -/
+/-- The iterates $`u^m` of Friedrichs' scheme: $`u^0 = u_0` and $`u^{m+1} = Q_{t_m} u^m`, where the
+step $`m` uses the coefficient fields $`a(m)`, $`b(m)` and the source $`g(m)`. -/
 noncomputable def friedrichsIter (h k : ℝ)
     (a : ℕ → Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ)
     (b : ℕ → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ) (g : ℕ → State n N) (u₀ : State n N) :
@@ -191,22 +202,22 @@ theorem friedrichsIter_smul (c : ℝ) (g : ℕ → State n N) (u₀ : State n N)
   | succ m ih => rw [friedrichsIter_succ, ih, Pi.smul_apply, friedrichsStep_smul,
       friedrichsIter_succ]
 
-/-- The `m`th iterate of Friedrichs' scheme as a linear map of the pair `(g, u₀)` of the sources
-and the initial state. -/
+/-- The {lean}`m`th iterate of Friedrichs' scheme as a linear map of the pair $`(g, u_0)` of the
+sources and the initial state. -/
 noncomputable def friedrichsIterₗ (m : ℕ) : ((ℕ → State n N) × State n N) →ₗ[ℝ] State n N where
   toFun p := friedrichsIter h k a b p.1 p.2 m
   map_add' p q := friedrichsIter_add h k a b p.1 q.1 p.2 q.2 m
   map_smul' c p := friedrichsIter_smul h k a b c p.1 p.2 m
 
-/-- Applying `friedrichsIterₗ` is iterating the scheme. -/
+/-- Applying {name}`friedrichsIterₗ` is iterating the scheme. -/
 @[simp] theorem friedrichsIterₗ_apply (m : ℕ) (g : ℕ → State n N) (u₀ : State n N) :
     friedrichsIterₗ h k a b m (g, u₀) = friedrichsIter h k a b g u₀ m := by
   rw [friedrichsIterₗ, LinearMap.coe_mk, AddHom.coe_mk]
 
 /-! ### Supports -/
 
-/-- If `v` and `g` vanish outside the box `|jᵢ| ≤ J`, then one step of the scheme vanishes
-outside the box `|jᵢ| ≤ J + 1`. -/
+/-- If {lean}`v` and {lean}`g` vanish outside the box $`|j_i| \le J`, then one step of the scheme
+vanishes outside the box $`|j_i| \le J + 1`. -/
 theorem abs_le_of_mem_support_friedrichsStep {J : ℤ} {v g : State n N}
     (hv : ∀ j ∈ v.support, ∀ i, |j i| ≤ J) (hg : ∀ j ∈ g.support, ∀ i, |j i| ≤ J) (h k : ℝ)
     (a : Fin n → (Fin n → ℤ) → Matrix (Fin N) (Fin N) ℝ)
@@ -235,8 +246,8 @@ theorem abs_le_of_mem_support_friedrichsStep {J : ℤ} {v g : State n N}
     fieldMulVec_apply, hp, hm, hctr, hvj, hgj, add_zero, smul_zero, mulVec_zero,
     Finset.sum_const_zero, sub_zero]
 
-/-- **Support of the iterates.** If the initial state and every source vanish outside the box
-`|jᵢ| ≤ J`, then the `m`th iterate vanishes outside the box `|jᵢ| ≤ J + m`. -/
+/-- *Support of the iterates.* If the initial state and every source vanish outside the box
+$`|j_i| \le J`, then the {lean}`m`th iterate vanishes outside the box $`|j_i| \le J + m`. -/
 theorem abs_le_of_mem_support_friedrichsIter {J : ℤ} {g : ℕ → State n N} {u₀ : State n N}
     (hu₀ : ∀ j ∈ u₀.support, ∀ i, |j i| ≤ J) (hg : ∀ l, ∀ j ∈ (g l).support, ∀ i, |j i| ≤ J)
     (m : ℕ) : ∀ j ∈ (friedrichsIter h k a b g u₀ m).support, ∀ i, |j i| ≤ J + m := by
@@ -251,9 +262,9 @@ theorem abs_le_of_mem_support_friedrichsIter {J : ℤ} {g : ℕ → State n N} {
     push_cast
     linarith
 
-/-- **Numerical domain of dependence.** For `h > 0`, if the initial state and every source
-vanish outside the lattice box `|jᵢ| ≤ J` with `h J ≤ R`, then the `m`th iterate vanishes at every
-grid point outside `‖x_j‖_∞ ≤ R + m h`. -/
+/-- *Numerical domain of dependence.* For $`h > 0`, if the initial state and every source vanish
+outside the lattice box $`|j_i| \le J` with $`h J \le R`, then the {lean}`m`th iterate vanishes at
+every grid point outside $`\|x_j\|_{\infty} \le R + m h`. -/
 theorem abs_gridPoint_le_of_mem_support_friedrichsIter {h k : ℝ} (hh : 0 < h) {J : ℤ} {R : ℝ}
     (hJR : h * J ≤ R) {g : ℕ → State n N} {u₀ : State n N}
     (hu₀ : ∀ j ∈ u₀.support, ∀ i, |j i| ≤ J) (hg : ∀ l, ∀ j ∈ (g l).support, ∀ i, |j i| ≤ J)
@@ -265,9 +276,9 @@ theorem abs_gridPoint_le_of_mem_support_friedrichsIter {h k : ℝ} (hh : 0 < h) 
   have : (|j i| : ℝ) ≤ J + m := by exact_mod_cast hji
   nlinarith
 
-/-- Under the hypotheses of `abs_gridPoint_le_of_mem_support_friedrichsIter`, for `k > 0` and
-`m k ≤ T` the `m`th iterate vanishes at every grid point outside `‖x_j‖_∞ ≤ R + T/μ`, where
-`μ = k/h`. -/
+/-- Under the hypotheses of {name}`abs_gridPoint_le_of_mem_support_friedrichsIter`, for $`k > 0` and
+$`m k \le T` the {lean}`m`th iterate vanishes at every grid point outside
+$`\|x_j\|_{\infty} \le R + T/\mu`, where $`\mu = k/h`. -/
 theorem abs_gridPoint_le_add_div_of_mem_support_friedrichsIter {h k : ℝ} (hh : 0 < h)
     (hk : 0 < k) {J : ℤ} {R T : ℝ} (hJR : h * J ≤ R) {g : ℕ → State n N} {u₀ : State n N}
     (hu₀ : ∀ j ∈ u₀.support, ∀ i, |j i| ≤ J) (hg : ∀ l, ∀ j ∈ (g l).support, ∀ i, |j i| ≤ J)

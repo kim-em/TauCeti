@@ -12,65 +12,73 @@ import Mathlib.Order.Filter.AtTopBot.Interval
 import TauCeti.Analysis.Fourier.LittlewoodPaley.Reconstruction
 import TauCeti.MeasureTheory.Function.Lp.InfiniteSum
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Evolution of data in the homogeneous Besov space `\dot B^σ_{2,1}` by dyadic series
+# Evolution of data in the homogeneous Besov space $`\dot B^{\sigma}_{2,1}` by dyadic series
 
-Let `V` be a finite-dimensional real inner product space, let `Pⱼ`, `j ∈ ℤ`, be the homogeneous
-Littlewood–Paley blocks built from a bump function `φ`, and let `T(b)`, `b ∈ β`, be a measurable
-family of bounded operators on `L²(V, F)`, such as the propagators `T(t)` of a dispersive equation.
-Strichartz estimates are first proved for frequency-localized data,
+Let $`V` be a finite-dimensional real inner product space, let $`P_j`, $`j \in \mathbb{Z}`, be the
+homogeneous Littlewood–Paley blocks built from a bump function $`\varphi`, and let $`T(b)`,
+$`b \in \beta`, be a measurable family of bounded operators on $`L^2(V, F)`, such as the propagators
+$`T(t)` of a dispersive equation. Strichartz estimates are first proved for frequency-localized
+data,
 
-`‖T(·) Pₖ x‖_{L^q_b L^r_x} ≤ C 2^{kσ} ‖x‖₂` for every `k ∈ ℤ` and `x ∈ L²`.
+$`\|T(\cdot) P_k x\|_{L^q_b L^r_x} \le C 2^{k\sigma} \|x\|_2` for every $`k \in \mathbb{Z}` and
+$`x \in L^2`.
 
-This file treats data in the homogeneous Besov space `\dot B^σ_{2,1}`
-(`TauCeti.HomogeneousBesovSpace`), a space of tempered distributions modulo those with spectrum at
-the origin, on which `T(b)` has no meaning a priori. The blocks `Pⱼ u` of such a datum `u` are `L²`
-functions, so each term of the dyadic series
+This file treats data in the homogeneous Besov space $`\dot B^{\sigma}_{2,1}`
+({name}`TauCeti.HomogeneousBesovSpace`), a space of tempered distributions modulo those with
+spectrum at the origin, on which $`T(b)` has no meaning a priori. The blocks $`P_j u` of such a
+datum $`u` are $`L^2` functions, so each term of the dyadic series
 
-`∑ⱼ T(b) Pⱼ u`
+$`\sum_j T(b) P_j u`
 
-is defined. The file builds no evolution operator on `\dot B^σ_{2,1}`; it shows that this series
-converges (`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block`): there is some
-`U : β → L^r`, determined for almost every `b`, such that the partial sums converge to `U(b)` in
-`L^r` for almost every `b`, and to `U` in the mixed norm `L^q_b L^r_x`, with the Strichartz estimate
+is defined. The file builds no evolution operator on $`\dot B^{\sigma}_{2,1}`; it shows that this
+series converges ({forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block`): there
+is some $`U : \beta \to L^r`, determined for almost every $`b`, such that the partial sums converge
+to $`U(b)` in $`L^r` for almost every $`b`, and to $`U` in the mixed norm $`L^q_b L^r_x`, with the
+Strichartz estimate
 
-`‖U‖_{L^q_b L^r_x} ≤ C ‖u‖_{\dot B^σ_{2,1}}`.
+$`\|U\|_{L^q_b L^r_x} \le C \|u\|_{\dot B^{\sigma}_{2,1}}`.
 
-When the datum is an `L²` function `f`, any such limit `U` agrees with `T(b) f` for almost every
-`b` (`ContDiffBump.ae_ae_eq_apply_of_tendsto_eLpNorm_sub_sum_apply_block`).
+When the datum is an $`L^2` function $`f`, any such limit $`U` agrees with $`T(b) f` for almost
+every $`b` ({forward}`ContDiffBump.ae_ae_eq_apply_of_tendsto_eLpNorm_sub_sum_apply_block`).
 
-When the frequency-localized estimates hold at every `b` of a topological space,
-`‖T(b) Pₖ x‖_r ≤ C 2^{kσ} ‖x‖₂`, and each `b ↦ T(b) Pₖ x` is continuous for the `L^r` distance,
-the series converges in `L^r` uniformly in `b`, to a continuous `U : β → L^r`
-(`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block`). For an evolution in
-time this is the statement that the solution is continuous with values in `L^r`.
+When the frequency-localized estimates hold at every $`b` of a topological space,
+$`\|T(b) P_k x\|_r \le C 2^{k\sigma} \|x\|_2`, and each $`b \mapsto T(b) P_k x` is continuous for
+the $`L^r` distance, the series converges in $`L^r` uniformly in $`b`, to a continuous
+$`U : \beta \to L^r`
+({forward}`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block`). For an
+evolution in time this is the statement that the solution is continuous with values in $`L^r`.
 
-On `L²` functions the blocks `Pⱼ` of tempered distributions are the `L²` Fourier multipliers with
-symbols `ψⱼ` (`TemperedDistribution.homogeneousLittlewoodPaleyBlock_toTemperedDistribution`), which
-is how the two descriptions of the blocks are compared. Each block `Pⱼ u` is reproduced by its
-neighbouring blocks, `Pⱼ u = ∑_{-L ≤ k - j < L} Pₖ Pⱼ u`
-(`TauCeti.HomogeneousBesovSpace.exists_sum_fourierMultiplierCLM_block_eq`), so the
-frequency-localized estimates bound the piece `T(·) Pⱼ u` by `K C 2^{jσ} ‖Pⱼ u‖₂`
-(`TauCeti.eLpNorm_eLpNorm_apply_le_of_sum_fourierMultiplierCLM_eq`). These bounds sum to
-`K C ‖u‖_{\dot B^σ_{2,1}}`, and a series with summable mixed norms converges
-(`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`).
+On $`L^2` functions the blocks $`P_j` of tempered distributions are the $`L^2` Fourier multipliers
+with symbols $`\psi_j`
+({name}`TemperedDistribution.homogeneousLittlewoodPaleyBlock_toTemperedDistribution`), which is how
+the two descriptions of the blocks are compared. Each block $`P_j u` is reproduced by its
+neighbouring blocks, $`P_j u = \sum_{-L \le k - j < L} P_k P_j u`
+({name}`TauCeti.HomogeneousBesovSpace.exists_sum_fourierMultiplierCLM_block_eq`), so the
+frequency-localized estimates bound the piece $`T(\cdot) P_j u` by $`K C 2^{j\sigma} \|P_j u\|_2`
+({name}`TauCeti.eLpNorm_eLpNorm_apply_le_of_sum_fourierMultiplierCLM_eq`). These bounds sum to
+$`K C \|u\|_{\dot B^{\sigma}_{2,1}}`, and a series with summable mixed norms converges
+({name}`MeasureTheory.exists_tendsto_eLpNorm_eLpNorm_sub_sum_of_tsum_ne_top`).
 
 ## Main declarations
 
-* `ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block`: the dyadic series of the
-  evolution of a datum in `\dot B^σ_{2,1}` converges, with the Strichartz estimate.
-* `ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block`: under estimates at
-  every `b`, it converges uniformly to a continuous limit.
-* `ContDiffBump.ae_ae_eq_apply_of_tendsto_eLpNorm_sub_sum_apply_block`: for `L²` data the sum is
-  the evolution of `L²`.
-* `ContDiffBump.tendsto_eLpNorm_apply_block_sub`: the pieces `b ↦ T(b) Pⱼ u` of the series are
-  continuous for the `L^r` distance when the frequency-localized evolutions are, for data in every
-  `\dot B^σ_{2,q}`.
+* {forward}`ContDiffBump.exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block`: the dyadic series of
+  the evolution of a datum in $`\dot B^{\sigma}_{2,1}` converges, with the Strichartz estimate.
+* {forward}`ContDiffBump.exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block`: under
+  estimates at every $`b`, it converges uniformly to a continuous limit.
+* {forward}`ContDiffBump.ae_ae_eq_apply_of_tendsto_eLpNorm_sub_sum_apply_block`: for $`L^2` data the
+  sum is the evolution of $`L^2`.
+* {forward}`ContDiffBump.tendsto_eLpNorm_apply_block_sub`: the pieces $`b \mapsto T(b) P_j u` of the
+  series are continuous for the $`L^r` distance when the frequency-localized evolutions are, for
+  data in every $`\dot B^{\sigma}_{2,q}`.
 
 ## References
 
-* T. Tao, *Nonlinear Dispersive Equations: Local and Global Analysis*, CBMS Regional Conference
+* T. Tao, _Nonlinear Dispersive Equations: Local and Global Analysis_, CBMS Regional Conference
   Series in Mathematics 106, AMS, 2006, Theorem 2.6 and its proof.
 * H. Bahouri, J.-Y. Chemin and R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Section 2.4.
@@ -89,18 +97,19 @@ namespace ContDiffBump
 
 variable {β : Type*} {mβ : MeasurableSpace β} {ρ : Measure β}
 
-/-- **The dyadic series of the evolution of a datum in `\dot B^σ_{2,1}`.** Let `1 ≤ q`, `1 ≤ r`,
-let `Pⱼ` be the homogeneous Littlewood–Paley blocks built from `φ`, and let `T(b)`, `b ∈ β`, be
-bounded operators on `L²(V, F)` such that `b ↦ T(b) x` is almost everywhere strongly measurable for
-every `x`, with the frequency-localized estimates
+/-- *The dyadic series of the evolution of a datum in $`\dot B^{\sigma}_{2,1}`.* Let $`1 \le q`,
+$`1 \le r`, let $`P_j` be the homogeneous Littlewood–Paley blocks built from {lean}`φ`, and let
+$`T(b)`, $`b \in \beta`, be bounded operators on $`L^2(V, F)` such that $`b \mapsto T(b) x` is
+almost everywhere strongly measurable for every $`x`, with the frequency-localized estimates
 
-`‖T(·) Pₖ x‖_{L^q_b L^r_x} ≤ C 2^{kσ} ‖x‖₂` for every `k ∈ ℤ` and `x ∈ L²`.
+$`\|T(\cdot) P_k x\|_{L^q_b L^r_x} \le C 2^{k\sigma} \|x\|_2` for every $`k \in \mathbb{Z}` and
+$`x \in L^2`.
 
-Then there is `C'` such that for every `u ∈ \dot B^σ_{2,1}` the series `∑ⱼ T(·) Pⱼ u` converges:
-there is `U : β → L^r` such that the partial sums `∑_{j ∈ s} T(b) Pⱼ u` converge to `U(b)` in
-`L^r` for almost every `b`, and to `U` in `L^q_b L^r_x`, and
-`‖U‖_{L^q_b L^r_x} ≤ C' ‖u‖_{\dot B^σ_{2,1}}`.
-The constant `C'` depends only on `φ`, `σ` and the constant of the frequency-localized estimates. -/
+Then there is $`C'` such that for every $`u \in \dot B^{\sigma}_{2,1}` the series
+$`\sum_j T(\cdot) P_j u` converges: there is $`U : \beta \to L^r` such that the partial sums
+$`\sum_{j \in s} T(b) P_j u` converge to $`U(b)` in $`L^r` for almost every $`b`, and to $`U` in
+$`L^q_b L^r_x`, and $`\|U\|_{L^q_b L^r_x} \le C' \|u\|_{\dot B^{\sigma}_{2,1}}`. The constant $`C'`
+depends only on {lean}`φ`, {lean}`σ` and the constant of the frequency-localized estimates. -/
 theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block {q r : ℝ≥0∞} [Fact (1 ≤ r)]
     (hq : 1 ≤ q) (σ : ℝ) (T : β → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
     (hT : ∀ x, AEStronglyMeasurable (fun b ↦ T b x) ρ)
@@ -140,9 +149,9 @@ theorem exists_tendsto_eLpNorm_eLpNorm_sub_sum_apply_block {q r : ℝ≥0∞} [F
     (hsum.trans_lt (by simp [ENNReal.mul_lt_top])).ne
   exact ⟨U, hae, hmix, hle.trans hsum⟩
 
-/-- **The dyadic series extends the evolution of `L²`.** If `u ∈ \dot B^σ_{2,q}` is an `L²` function
-`f` and the dyadic series `∑ⱼ T(b) Pⱼ u` converges in `L^r` to `U(b)` for almost every `b`, then
-`U(b) = T(b) f` for almost every `b`. -/
+/-- *The dyadic series extends the evolution of $`L^2`.* If $`u \in \dot B^{\sigma}_{2,q}` is an
+$`L^2` function {lean}`f` and the dyadic series $`\sum_j T(b) P_j u` converges in $`L^r` to $`U(b)`
+for almost every $`b`, then $`U(b) = T(b) f` for almost every $`b`. -/
 theorem ae_ae_eq_apply_of_tendsto_eLpNorm_sub_sum_apply_block [Nontrivial V] {σ : ℝ}
     {q r : ℝ≥0∞} [Fact (1 ≤ r)]
     (T : β → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -164,9 +173,10 @@ theorem ae_ae_eq_apply_of_tendsto_eLpNorm_sub_sum_apply_block [Nontrivial V] {σ
   simp only [Function.comp_apply, map_sum,
     TauCeti.HomogeneousBesovSpace.block_eq_fourierMultiplierCLM hf (hm _)]
 
-/-- The frequency-localized estimates of a single operator `A` bound `A Pⱼ u` by
-`K C 2^{jσ} ‖Pⱼ u‖₂`, with `K` depending only on `φ` and `σ`. This is the mixed-norm estimate
-`TauCeti.eLpNorm_eLpNorm_apply_le_of_sum_fourierMultiplierCLM_eq` over a one-point measure space. -/
+/-- The frequency-localized estimates of a single operator $`A` bound $`A P_j u` by
+$`K C 2^{j\sigma} \|P_j u\|_2`, with $`K` depending only on {lean}`φ` and {lean}`σ`. This is the
+mixed-norm estimate {name}`TauCeti.eLpNorm_eLpNorm_apply_le_of_sum_fourierMultiplierCLM_eq` over a
+one-point measure space. -/
 private theorem exists_forall_eLpNorm_apply_block_le {r : ℝ≥0∞} [Fact (1 ≤ r)] (σ : ℝ) :
     ∃ K : ℝ≥0, ∀ (A : Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V)) (C : ℝ≥0),
       (∀ (j : ℤ) (m : Lp ℂ ∞ (volume : Measure V)),
@@ -190,9 +200,9 @@ private theorem exists_forall_eLpNorm_apply_block_le {r : ℝ≥0∞} [Fact (1 �
   refine h.trans_eq ?_
   rw [← TauCeti.HomogeneousBesovSpace.ofReal_mul_eNorm_block, mul_assoc]
 
-/-- **The pieces of a dyadic series are continuous.** If each `b ↦ T(b) Pₖ x` is continuous for
-the `L^r` distance, so is `b ↦ T(b) Pⱼ u` for every `u ∈ \dot B^σ_{2,q}`, since the block `Pⱼ u`
-is reproduced by finitely many blocks. -/
+/-- *The pieces of a dyadic series are continuous.* If each $`b \mapsto T(b) P_k x` is continuous
+for the $`L^r` distance, so is $`b \mapsto T(b) P_j u` for every $`u \in \dot B^{\sigma}_{2,q}`,
+since the block $`P_j u` is reproduced by finitely many blocks. -/
 theorem tendsto_eLpNorm_apply_block_sub {r q : ℝ≥0∞} [Fact (1 ≤ r)] {β : Type*}
     [TopologicalSpace β] {σ : ℝ}
     (T : β → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))
@@ -226,19 +236,20 @@ theorem tendsto_eLpNorm_apply_block_sub {r q : ℝ≥0∞} [Fact (1 ≤ r)] {β 
         exact eLpNorm_sum_le Fact.out
     _ = _ := Finset.sum_congr rfl fun d _ ↦ eLpNorm_congr_ae (Lp.coeFn_sub _ _)
 
-/-- **The dyadic series of an evolution continuous in time.** Let `1 ≤ r`, let `Pⱼ` be the
-homogeneous Littlewood–Paley blocks built from `φ`, and let `T(b)`, `b ∈ β`, be bounded operators
-on `L²(V, F)` indexed by a topological space, with the frequency-localized estimates at every
-`b`,
+/-- *The dyadic series of an evolution continuous in time.* Let $`1 \le r`, let $`P_j` be the
+homogeneous Littlewood–Paley blocks built from {lean}`φ`, and let $`T(b)`, $`b \in \beta`, be
+bounded operators on $`L^2(V, F)` indexed by a topological space, with the frequency-localized
+estimates at every $`b`,
 
-`‖T(b) Pₖ x‖_r ≤ C 2^{kσ} ‖x‖₂` for every `k ∈ ℤ`, `b ∈ β` and `x ∈ L²`,
+$`\|T(b) P_k x\|_r \le C 2^{k\sigma} \|x\|_2` for every $`k \in \mathbb{Z}`, $`b \in \beta` and
+$`x \in L^2`,
 
-and such that each `b ↦ T(b) Pₖ x` is continuous for the `L^r` distance. Then there is `C'` such
-that for every `u ∈ \dot B^σ_{2,1}` the series `∑ⱼ T(b) Pⱼ u` converges in `L^r` uniformly in `b`:
-there is a continuous `U : β → L^r` such that `sup_b ‖U(b) - ∑_{j ∈ s} T(b) Pⱼ u‖_r` tends to `0`
-along the finite sets `s` of scales, and `‖U(b)‖_r ≤ C' ‖u‖_{\dot B^σ_{2,1}}` for every `b`.
-The constant `C'` depends only on `φ`, `σ` and the constant of the frequency-localized
-estimates. -/
+and such that each $`b \mapsto T(b) P_k x` is continuous for the $`L^r` distance. Then there is
+$`C'` such that for every $`u \in \dot B^{\sigma}_{2,1}` the series $`\sum_j T(b) P_j u` converges
+in $`L^r` uniformly in $`b`: there is a continuous $`U : \beta \to L^r` such that
+$`\sup_b \|U(b) - \sum_{j \in s} T(b) P_j u\|_r` tends to $`0` along the finite sets $`s` of scales,
+and $`\|U(b)\|_r \le C' \|u\|_{\dot B^{\sigma}_{2,1}}` for every $`b`. The constant $`C'` depends
+only on {lean}`φ`, {lean}`σ` and the constant of the frequency-localized estimates. -/
 theorem exists_continuous_tendsto_iSup_eLpNorm_sub_sum_apply_block {r : ℝ≥0∞} [Fact (1 ≤ r)]
     {β : Type*} [TopologicalSpace β] (σ : ℝ)
     (T : β → Lp F 2 (volume : Measure V) →L[ℂ] Lp F 2 (volume : Measure V))

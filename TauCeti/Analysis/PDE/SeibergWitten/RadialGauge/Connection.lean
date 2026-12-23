@@ -18,86 +18,100 @@ import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Data.Set.Finite
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The radial connection of an abelian Higgs pair and compactness modulo gauge in `Cᵏ` and `C^∞`
+# The radial connection of an abelian Higgs pair and compactness modulo gauge in $`C^k` and
+$`C^{\infty}`
 
 The radial phase and the local compactness of abelian Higgs pairs in radial gauge are in
-`TauCeti.Analysis.PDE.SeibergWitten.RadialGauge`; this file treats the gauge `exp (i K b)` as a
-unitary map, bounds the derivatives of the radial connection by those of the curvature, and
-extracts limits of the connections in `Cᵏ_loc`.
+{module -checked}`TauCeti.Analysis.PDE.SeibergWitten.RadialGauge`; this file treats the gauge
+$`\exp(i(K, b))` as a unitary map, bounds the derivatives of the radial connection by those of the
+curvature, and extracts limits of the connections in $`C^k_{\mathrm{loc}}`.
 
-Let `(a, α)` be a pair consisting of an imaginary connection form `a = i b` on the trivial
-Hermitian line over a real normed space `E` and a section `α : E → ℂ`, with covariant derivative
-`∇_b α = dα + i b α` (`TauCeti.SeibergWitten.covariantDeriv`). A circle-valued gauge `u` acts by
-`(b, α) ↦ (b - Im (u⁻¹ du), u α)` and `∇_{b - Im (u⁻¹ du)} (u α) = u ∇_b α`
-(`TauCeti.SeibergWitten.covariantDeriv_sub_phaseForm_mul`), while the curvature `-db` is
-unchanged. The connection form itself can be large in a bad gauge even when the curvature is
-small; this file chooses a gauge in which the connection is controlled by the curvature alone.
+Let $`(a, \alpha)` be a pair consisting of an imaginary connection form $`a = i b` on the trivial
+Hermitian line over a real normed space $`E` and a section $`\alpha : E \to \mathbb{C}`, with
+covariant derivative $`\nabla_b \alpha = d\alpha + i b \alpha`
+({name}`TauCeti.SeibergWitten.covariantDeriv`). A circle-valued gauge $`u` acts by
+$`(b, \alpha) \mapsto (b - \operatorname{Im}(u^{-1} du), u \alpha)` and
+$`\nabla_{b - \operatorname{Im}(u^{-1} du)} (u \alpha) = u \nabla_b \alpha`
+({name}`TauCeti.SeibergWitten.covariantDeriv_sub_phaseForm_mul`), while the curvature $`-db` is
+unchanged. The connection form itself can be large in a bad gauge even when the curvature is small;
+this file chooses a gauge in which the connection is controlled by the curvature alone.
 
-Fix a centre `x₀`. Contracting the curvature along the rays from `x₀` with the Poincaré homotopy
-operator `K` (`TauCeti.poincareHomotopy`) gives the **radial connection**
+Fix a centre $`x_0`. Contracting the curvature along the rays from $`x_0` with the Poincaré homotopy
+operator $`K` ({name}`TauCeti.poincareHomotopy`) gives the *radial connection*
 
-`b_rad = K (db)`,  `b_rad(x) = ∫₀¹ t db(x₀ + t (x - x₀))(x - x₀, ·) dt`
+$`b_{\mathrm{rad}} = K(db)`,
+$`b_{\mathrm{rad}}(x) = \int_0^1 t\, db(x_0 + t (x - x_0))(x - x_0, \cdot)\, dt`
 
-(`TauCeti.SeibergWitten.radialConnection`). It vanishes on the radial direction,
-`b_rad(x)(x - x₀) = 0` (`TauCeti.SeibergWitten.radialConnection_apply_sub_center`), and has the same
-curvature as `b` (`TauCeti.SeibergWitten.extDeriv_radialConnection`). By the homotopy formula
-`d (K b) + K (db) = b`, the gauge `u = exp (i K b)` with phase
-`(K b)(x) = ∫₀¹ b(x₀ + t (x - x₀))(x - x₀) dt` (`TauCeti.SeibergWitten.radialGauge`) satisfies
-`Im (u⁻¹ du) = b - b_rad` (`TauCeti.SeibergWitten.phaseForm_radialGauge`): it carries `(b, α)` to
-the pair `(b_rad, u α)` in **radial gauge**, and fixes the fibre over `x₀`, `u(x₀) = 1`. The
-radial connection depends only on the curvature, so it is unchanged by gauge transformations of `b`
-(`TauCeti.SeibergWitten.radialConnection_sub_phaseForm`).
+({forward}`TauCeti.SeibergWitten.radialConnection`). It vanishes on the radial direction,
+$`b_{\mathrm{rad}}(x)(x - x_0) = 0`
+({forward}`TauCeti.SeibergWitten.radialConnection_apply_sub_center`), and has the same curvature as
+$`b` ({forward}`TauCeti.SeibergWitten.extDeriv_radialConnection`). By the homotopy formula
+$`d(K(b)) + K(db) = b`, the gauge $`u = \exp(i(K, b))` with phase
+$`(K b)(x) = \int_0^1 b(x_0 + t (x - x_0))(x - x_0)\, dt`
+({forward}`TauCeti.SeibergWitten.radialGauge`) satisfies
+$`\operatorname{Im}(u^{-1} du) = b - b_{\mathrm{rad}}`
+({forward}`TauCeti.SeibergWitten.phaseForm_radialGauge`): it carries $`(b, \alpha)` to the pair
+$`(b_{\mathrm{rad}}, u \alpha)` in *radial gauge*, and fixes the fibre over $`x_0`, $`u(x_0) = 1`.
+The radial connection depends only on the curvature, so it is unchanged by gauge transformations of
+$`b` ({forward}`TauCeti.SeibergWitten.radialConnection_sub_phaseForm`).
 
-Since `b_rad` is an integral of the curvature, its derivatives on a ball about `x₀` are bounded
-by those of the curvature: for every order `i` there is a constant `A`, depending only on `x₀`,
-the radius and `i`, with `‖Dⁱ b_rad‖ ≤ A sup_{j ≤ i} ‖Dʲ db‖` on the ball
-(`TauCeti.SeibergWitten.exists_norm_iteratedFDeriv_radialConnection_le`). In radial gauge the
-section has `d(u α) = u ∇_b α - i b_rad u α`, so its derivative is bounded by the gauge invariant
-quantities `|∇_b α|` and `|α|` together with `|b_rad|`
-(`TauCeti.SeibergWitten.norm_fderiv_radialGauge_mul_le`).
+Since $`b_{\mathrm{rad}}` is an integral of the curvature, its derivatives on a ball about $`x_0`
+are bounded by those of the curvature: for every order $`i` there is a constant $`A`, depending only
+on $`x_0`, the radius and $`i`, with $`\|D^i b_{\mathrm{rad}}\| \le A \sup_{j \le i} \|D^j db\|` on
+the ball ({forward}`TauCeti.SeibergWitten.exists_norm_iteratedFDeriv_radialConnection_le`). In
+radial gauge the section has $`d(u \alpha) = u \nabla_b \alpha - i b_{\mathrm{rad}} u \alpha`, so
+its derivative is bounded by the gauge invariant quantities $`|\nabla_b \alpha|` and $`|\alpha|`
+together with $`|b_{\mathrm{rad}}|`
+({forward}`TauCeti.SeibergWitten.norm_fderiv_radialGauge_mul_le`).
 
-This radial, or exponential, gauge gives **compactness modulo gauge**
-(`TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformlyOn_radialConnection`): for a
-sequence of pairs on a finite-dimensional space whose curvatures have derivatives of order at most
-`k + 1` bounded on a ball about `x₀`, and whose sections satisfy `|α| ≤ C` and `|∇_b α| ≤ C` there,
-a subsequence of the radial gauge pairs converges on the ball: the connections in `Cᵏ_loc`, that
-is with their derivatives of order at most `k` locally uniformly on the ball, and the sections
-locally uniformly. Taubes's analysis supplies such bounds for the large-parameter Seiberg–Witten
-fields rescaled by `r^(-1/2)` about a point, and this is the step that extracts their limits modulo
-gauge.
+This radial, or exponential, gauge gives *compactness modulo gauge*
+({forward}`TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformlyOn_radialConnection`): for
+a sequence of pairs on a finite-dimensional space whose curvatures have derivatives of order at most
+$`k + 1` bounded on a ball about $`x_0`, and whose sections satisfy $`|\alpha| \le C` and
+$`|\nabla_b \alpha| \le C` there, a subsequence of the radial gauge pairs converges on the ball: the
+connections in $`C^k_{\mathrm{loc}}`, that is with their derivatives of order at most $`k` locally
+uniformly on the ball, and the sections locally uniformly. Taubes's analysis supplies such bounds
+for the large-parameter Seiberg–Witten fields rescaled by $`r^{-1/2}` about a point, and this is the
+step that extracts their limits modulo gauge.
 
-The sections converge in `Cˡ`, for `l ≤ k + 1`, when their higher covariant derivatives are
-bounded. The radial gauge multiplies the iterated covariant derivatives `∇ʲ α`
-(`iteratedCovariantDeriv`) by `u`, so their norms are unchanged
-(`TauCeti.SeibergWitten.norm_iteratedCovariantDeriv_radialConnection_radialGauge_mul`), and in
-radial gauge the connection form is bounded with its derivatives, so bounds on `∇ʲ α` for
-`j ≤ l + 1` bound the derivatives of order at most `l + 1` of `u α`
-(`TauCeti.SeibergWitten.exists_norm_iteratedFDeriv_le_of_norm_iteratedCovariantDeriv_le`). A
-subsequence of the radial gauge pairs then converges on the ball, the connections in `Cᵏ_loc` and
-the sections in `Cˡ_loc`
-(`exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_radialGauge_mul`); the compactness
-above is its case `l = 0`. When the bounds hold on every ball about `x₀`, uniformly for finitely
-many sections transformed by the same gauge, such as the components of a spinor, one subsequence
-converges in this sense on the whole space
-(`exists_strictMono_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul`). For smooth pairs
-bounded in every order, a diagonal extraction gives one subsequence converging in every order, to
-a smooth limit
-(`exists_strictMono_contDiff_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul`).
+The sections converge in $`C^l`, for $`l \le k + 1`, when their higher covariant derivatives are
+bounded. The radial gauge multiplies the iterated covariant derivatives $`\nabla^j \alpha`
+({name (full := TauCeti.SeibergWitten.iteratedCovariantDeriv)}`iteratedCovariantDeriv`) by $`u`, so
+their norms are unchanged
+({forward}`TauCeti.SeibergWitten.norm_iteratedCovariantDeriv_radialConnection_radialGauge_mul`), and
+in radial gauge the connection form is bounded with its derivatives, so bounds on $`\nabla^j \alpha`
+for $`j \le l + 1` bound the derivatives of order at most $`l + 1` of $`u \alpha`
+({name}`TauCeti.SeibergWitten.exists_norm_iteratedFDeriv_le_of_norm_iteratedCovariantDeriv_le`). A
+subsequence of the radial gauge pairs then converges on the ball, the connections in
+$`C^k_{\mathrm{loc}}` and the sections in $`C^l_{\mathrm{loc}}`
+({forward (full := TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_radialGauge_mul)}`exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_radialGauge_mul`);
+the compactness above is its case $`l = 0`. When the bounds hold on every ball about $`x_0`,
+uniformly for finitely many sections transformed by the same gauge, such as the components of a
+spinor, one subsequence converges in this sense on the whole space
+({forward (full := TauCeti.SeibergWitten.exists_strictMono_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul)}`exists_strictMono_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul`).
+For smooth pairs bounded in every order, a diagonal extraction gives one subsequence converging in
+every order, to a smooth limit
+({forward (full := TauCeti.SeibergWitten.exists_strictMono_contDiff_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul)}`exists_strictMono_contDiff_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul`).
 These are the gauge-theoretic half of the local compactness of Taubes's rescaled solutions; the
 bounds on the curvature and on the covariant derivatives themselves come from the equations.
 
 ## Main definitions
 
-* `TauCeti.SeibergWitten.radialConnection x₀ b`: the connection form `K (db)` in radial gauge.
-* `TauCeti.SeibergWitten.radialGauge x₀ b`: the gauge `exp (i K b)` carrying `b` to it.
+* {forward}`TauCeti.SeibergWitten.radialConnection` (at $`x_0`, of $`b`): the connection form
+  $`K(db)` in radial gauge.
+* {forward}`TauCeti.SeibergWitten.radialGauge` (at $`x_0`, of $`b`): the gauge $`\exp(i(K, b))`
+  carrying $`b` to it.
 
 ## References
 
-* K. K. Uhlenbeck, *Removable singularities in Yang–Mills fields*, Comm. Math. Phys. 83 (1982),
+* K. K. Uhlenbeck, _Removable singularities in Yang–Mills fields_, Comm. Math. Phys. 83 (1982),
   11–29, Section 2 (exponential gauge).
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918.
 -/
 
@@ -115,9 +129,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The radial gauge -/
 
-/-- The **radial connection** `K (db)` with centre `x₀`: the Poincaré homotopy operator applied
-to the curvature `db` of the connection form `b`. It is the connection form of the gauge
-equivalent pair in radial gauge (`TauCeti.SeibergWitten.phaseForm_radialGauge`). -/
+/-- The *radial connection* $`K(db)` with centre {lean}`x₀`: the Poincaré homotopy operator applied
+to the curvature $`db` of the connection form {lean}`b`. It is the connection form of the gauge
+equivalent pair in radial gauge ({forward}`TauCeti.SeibergWitten.phaseForm_radialGauge`). -/
 def radialConnection (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) : E → E [⋀^Fin 1]→L[ℝ] ℝ :=
   poincareHomotopy x₀ (extDeriv b)
 
@@ -125,9 +139,10 @@ theorem radialConnection_def (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) :
     radialConnection x₀ b = poincareHomotopy x₀ (extDeriv b) :=
   (rfl)
 
-/-- The **radial gauge** with centre `x₀`: the circle-valued function `exp (i (K b))`, whose phase
-`(K b)(x) = ∫₀¹ b(x₀ + t (x - x₀))(x - x₀) dt` is the Poincaré homotopy operator applied to `b`.
-It carries `b` to the radial connection (`TauCeti.SeibergWitten.phaseForm_radialGauge`). -/
+/-- The *radial gauge* with centre {lean}`x₀`: the circle-valued function $`\exp(i(K(b)))`, whose
+phase $`(K b)(x) = \int_0^1 b(x_0 + t (x - x_0))(x - x_0)\, dt` is the Poincaré homotopy operator
+applied to {lean}`b`. It carries {lean}`b` to the radial connection
+({forward}`TauCeti.SeibergWitten.phaseForm_radialGauge`). -/
 def radialGauge (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (x : E) : ℂ :=
   exp ((poincareHomotopy x₀ b x 0 : ℝ) * I)
 
@@ -152,7 +167,7 @@ theorem radialConnection_self (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) 
     radialConnection x₀ b x₀ = 0 :=
   poincareHomotopy_self x₀ _
 
-/-- The radial connection vanishes on the radial direction `x - x₀`. -/
+/-- The radial connection vanishes on the radial direction $`x - x_0`. -/
 @[simp]
 theorem radialConnection_apply_sub_center (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) (x : E) :
     radialConnection x₀ b x (fun _ ↦ x - x₀) = 0 := by
@@ -183,14 +198,14 @@ theorem contDiff_radialGauge {r : ℕ∞} (x₀ : E) (hb : ContDiff ℝ r b) :
   ((ofRealCLM.contDiff.comp (contDiff_poincareHomotopy_apply_zero x₀ hb)).mul
     contDiff_const).cexp
 
-/-- The radial connection of a `C^(r + 1)` connection form is `C^r`. -/
+/-- The radial connection of a $`C^{r + 1}` connection form is $`C^r`. -/
 theorem contDiff_radialConnection {r : ℕ∞} (x₀ : E) (hb : ContDiff ℝ (r + 1) b) :
     ContDiff ℝ r (radialConnection x₀ b) :=
   contDiff_poincareHomotopy x₀ (contDiff_extDeriv hb le_rfl)
 
-/-- **The radial gauge.** The gauge `u = exp (i K b)` carries the connection form `b` to the
-radial connection `K (db)`: its phase form is `Im (u⁻¹ du) = b - K (db)`. This is the homotopy
-formula `d (K b) + K (db) = b`. -/
+/-- *The radial gauge.* The gauge $`u = \exp(i(K, b))` carries the connection form {lean}`b` to the
+radial connection $`K(db)`: its phase form is $`\operatorname{Im}(u^{-1}(du)) = b - K(db)`. This is
+the homotopy formula $`d(K(b)) + K(db) = b`. -/
 theorem phaseForm_radialGauge (x₀ : E) (hb : ContDiff ℝ 1 b) (x : E) :
     phaseForm (radialGauge x₀ b) x = b x - radialConnection x₀ b x := by
   set f : E → ℝ := fun y ↦ poincareHomotopy x₀ b y 0 with hf_def
@@ -215,15 +230,15 @@ theorem phaseForm_radialGauge (x₀ : E) (hb : ContDiff ℝ 1 b) (x : E) :
   have hu0 : radialGauge x₀ b x ≠ 0 := exp_ne_zero _
   simp [hu0, hf_def]
 
-/-- The radial connection is the gauge transform of `b` by the radial gauge,
-`K (db) = b - Im (u⁻¹ du)` for `u = exp (i K b)`. -/
+/-- The radial connection is the gauge transform of {lean}`b` by the radial gauge,
+$`K(db) = b - \operatorname{Im}(u^{-1}(du))` for $`u = \exp(i(K, b))`. -/
 theorem sub_phaseForm_radialGauge (x₀ : E) (hb : ContDiff ℝ 1 b) :
     b - phaseForm (radialGauge x₀ b) = radialConnection x₀ b := by
   funext x
   rw [Pi.sub_apply, phaseForm_radialGauge x₀ hb, sub_sub_cancel]
 
-/-- **Covariance in radial gauge.** The radial gauge carries the section `α` to `u α` with
-`∇_{K (db)} (u α) = u ∇_b α`. -/
+/-- *Covariance in radial gauge.* The radial gauge carries the section {lean}`α` to $`u \alpha` with
+$`\nabla_{K(db)} (u \alpha) = u \nabla_b \alpha`. -/
 theorem covariantDeriv_radialConnection_radialGauge_mul (x₀ : E) (hb : ContDiff ℝ 1 b)
     (hα : DifferentiableAt ℝ α x) :
     covariantDeriv (radialConnection x₀ b) (radialGauge x₀ b * α) x =
@@ -232,7 +247,7 @@ theorem covariantDeriv_radialConnection_radialGauge_mul (x₀ : E) (hb : ContDif
   exact covariantDeriv_sub_phaseForm_mul (.of_forall (norm_radialGauge x₀ b))
     ((contDiff_radialGauge x₀ hb).differentiable one_ne_zero x) hα
 
-/-- The radial connection has the same curvature as `b`. -/
+/-- The radial connection has the same curvature as {lean}`b`. -/
 theorem extDeriv_radialConnection (x₀ : E) (hb : ContDiff ℝ 2 b) :
     extDeriv (radialConnection x₀ b) = extDeriv b := by
   funext x
@@ -240,9 +255,9 @@ theorem extDeriv_radialConnection (x₀ : E) (hb : ContDiff ℝ 2 b) :
     (contDiff_extDeriv hb (by norm_num)) x
   rwa [extDeriv_extDeriv hb (by simp), poincareHomotopy_zero, Pi.zero_apply, add_zero] at h
 
-/-- **Gauge invariance.** The radial connection depends only on the curvature, so it does not
-change under a gauge transformation `b ↦ b - Im (u⁻¹ du)` by a nowhere vanishing `C²` function
-`u`. -/
+/-- *Gauge invariance.* The radial connection depends only on the curvature, so it does not change
+under a gauge transformation $`b \mapsto b - \operatorname{Im}(u^{-1} du)` by a nowhere vanishing
+$`C^2` function {lean}`u`. -/
 theorem radialConnection_sub_phaseForm (x₀ : E) (b : E → E [⋀^Fin 1]→L[ℝ] ℝ) {u : E → ℂ}
     (hu : ContDiff ℝ 2 u) (hu₀ : ∀ y, u y ≠ 0) :
     radialConnection x₀ (b - phaseForm u) = radialConnection x₀ b := by
@@ -261,8 +276,8 @@ theorem radialConnection_sub_phaseForm (x₀ : E) (b : E → E [⋀^Fin 1]→L[�
       extDeriv_zero_of_not_differentiableAt hb']
 
 /-- In radial gauge the derivative of the section is controlled by gauge invariant quantities and
-the radial connection: `|d(u α)| ≤ |∇_b α| + |K (db)| |α|`, since
-`d(u α) = u ∇_b α - i K (db) u α`. -/
+the radial connection: $`|d(u \alpha)| \le |\nabla_b \alpha| + |K(db)|\, |\alpha|`, since
+$`d(u \alpha) = u \nabla_b \alpha - i K(db) u \alpha`. -/
 theorem norm_fderiv_radialGauge_mul_le (x₀ : E) (hb : ContDiff ℝ 1 b)
     (hα : DifferentiableAt ℝ α x) :
     ‖fderiv ℝ (radialGauge x₀ b * α) x‖ ≤
@@ -284,9 +299,10 @@ theorem norm_fderiv_radialGauge_mul_le (x₀ : E) (hb : ContDiff ℝ 1 b)
 
 /-! ### Derivative bounds and compactness modulo gauge -/
 
-/-- **Derivative bounds in radial gauge.** On a ball about the centre, the derivatives of order
-`i` of the radial connection are bounded by a constant times a bound on the derivatives of order
-at most `i` of the curvature. The constant depends only on the centre, the radius and `i`. -/
+/-- *Derivative bounds in radial gauge.* On a ball about the centre, the derivatives of order
+{lean}`i` of the radial connection are bounded by a constant times a bound on the derivatives of
+order at most {lean}`i` of the curvature. The constant depends only on the centre, the radius and
+{lean}`i`. -/
 theorem exists_norm_iteratedFDeriv_radialConnection_le [FiniteDimensional ℝ E] (x₀ : E) (R : ℝ)
     (i : ℕ) :
     ∃ A, 0 ≤ A ∧ ∀ {b : E → E [⋀^Fin 1]→L[ℝ] ℝ}, ContDiff ℝ (i + 1) b → ∀ {B : ℝ},
@@ -306,7 +322,7 @@ theorem exists_norm_iteratedFDeriv_radialConnection_le [FiniteDimensional ℝ E]
   exact hA (contDiff_extDeriv hb le_rfl) fun j hj z hz ↦
     hB j hj z ((convex_ball x₀ R).segment_subset (mem_ball_self hR) hx hz)
 
-/-- Uniform bounds on the derivatives of order at most `k + 1` of the radial connections of a
+/-- Uniform bounds on the derivatives of order at most $`k + 1` of the radial connections of a
 sequence of connection forms, on a ball about the centre, from uniform bounds on the derivatives of
 their curvatures. -/
 private theorem exists_forall_norm_iteratedFDeriv_radialConnection_le [FiniteDimensional ℝ E]
@@ -326,9 +342,9 @@ private theorem exists_forall_norm_iteratedFDeriv_radialConnection_le [FiniteDim
         Finset.single_le_sum (fun j _ ↦ mul_nonneg (hA'0 j) (abs_nonneg A))
           (Finset.mem_range.2 (by omega))
 
-/-- **Covariance in radial gauge.** The radial gauge carries the iterated covariant derivatives
-of `α` for `b` to those of `u α` for the radial connection:
-`∇ⁿ_{K (db)} (u α) = u ∇ⁿ_b α` for `u = exp (i K b)`. -/
+/-- *Covariance in radial gauge.* The radial gauge carries the iterated covariant derivatives
+of {lean}`α` for {lean}`b` to those of $`u \alpha` for the radial connection:
+$`\nabla^n_{K(db)} (u \alpha) = u \nabla^n_b \alpha` for $`u = \exp(i(K, b))`. -/
 theorem iteratedCovariantDeriv_radialConnection_radialGauge_mul (x₀ : E) {n : ℕ}
     (hb : ContDiff ℝ (max (n - 1) 1 : ℕ) b) (hα : ContDiff ℝ n α) (x : E) :
     iteratedCovariantDeriv (radialConnection x₀ b) (radialGauge x₀ b * α) n x =
@@ -347,17 +363,17 @@ theorem norm_iteratedCovariantDeriv_radialConnection_radialGauge_mul (x₀ : E) 
   rw [iteratedCovariantDeriv_radialConnection_radialGauge_mul x₀ hb hα, norm_smul,
     norm_radialGauge, one_mul]
 
-/-- The radial gauge of a `C^(k+2)` connection form, times a `C^(l+1)` section with `l ≤ k + 1`,
-is `C^(l+1)`. -/
+/-- The radial gauge of a $`C^{k+2}` connection form, times a $`C^{l+1}` section with
+$`l \le k + 1`, is $`C^{l+1}`. -/
 private theorem contDiff_radialGauge_mul {k l : ℕ} (hl : l ≤ k + 1) (x₀ : E)
     (hb : ContDiff ℝ (k + 2) b) (hα : ContDiff ℝ (l + 1) α) :
     ContDiff ℝ (l + 1) (radialGauge x₀ b * α) :=
   ((contDiff_radialGauge x₀ hb).of_le
     (by beta_reduce; exact_mod_cast (by omega : l + 1 ≤ k + 2))).mul hα
 
-/-- Uniform bounds on the derivatives of order at most `l + 1` of a family of sections in radial
-gauge, on a ball about the centre, from uniform bounds on the derivatives of order at most `k + 1`
-of the curvatures and on the iterated covariant derivatives of order at most `l + 1` of the
+/-- Uniform bounds on the derivatives of order at most $`l + 1` of a family of sections in radial
+gauge, on a ball about the centre, from uniform bounds on the derivatives of order at most $`k + 1`
+of the curvatures and on the iterated covariant derivatives of order at most $`l + 1` of the
 sections. -/
 private theorem exists_forall_norm_iteratedFDeriv_radialGauge_mul_le [FiniteDimensional ℝ E]
     {ι : Type*} {b : ι → E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : ι → E → ℂ} (x₀ : E) (R : ℝ) {k l : ℕ}
@@ -382,14 +398,15 @@ private theorem exists_forall_norm_iteratedFDeriv_radialGauge_mul_le [FiniteDime
     ((hb n).of_le (by norm_cast; omega)) ((hα n).of_le (by norm_cast; omega))]
   exact hcov n i (by omega) y hy
 
-/-- **Compactness modulo gauge in `Cᵏ`.** Let `(bₙ, αₙ)` be pairs on a finite-dimensional space,
-with `bₙ` of class `C^(k+2)` and `αₙ` of class `C^(l+1)` for some `l ≤ k + 1`, whose curvatures
-have derivatives of order at most `k + 1` bounded by `A` on the ball of radius `R` about `x₀`, and
-whose iterated covariant derivatives `∇ʲ αₙ` of order at most `l + 1` are bounded by `C` there.
-Then along a subsequence the radial gauge pairs `(K (dbₙ), uₙ αₙ)` converge on the ball: the
-radial connections, with their derivatives of order at most `k`, converge locally uniformly on the
-ball to a connection form `b` of class `Cᵏ`, and the sections, with their derivatives of order at
-most `l`, to a section `α` of class `Cˡ`. -/
+/-- *Compactness modulo gauge in $`C^k`.* Let $`(b_n, \alpha_n)` be pairs on a finite-dimensional
+space, with $`b_n` of class $`C^{k+2}` and $`\alpha_n` of class $`C^{l+1}` for some $`l \le k + 1`,
+whose curvatures have derivatives of order at most $`k + 1` bounded by {lean}`A` on the ball of
+radius {lean}`R` about {lean}`x₀`, and whose iterated covariant derivatives $`\nabla^j \alpha_n` of
+order at most $`l + 1` are bounded by {lean}`C` there. Then along a subsequence the radial gauge
+pairs $`(K (db_n), u_n \alpha_n)` converge on the ball: the radial connections, with their
+derivatives of order at most {lean}`k`, converge locally uniformly on the ball to a connection form
+{lean}`b` of class $`C^k`, and the sections, with their derivatives of order at most {lean}`l`, to a
+section {lean}`α` of class $`C^l`. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_radialGauge_mul
     [FiniteDimensional ℝ E] {b : ℕ → E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → E → ℂ} (x₀ : E) (R : ℝ)
     (k l : ℕ) (hl : l ≤ k + 1) (hb : ∀ n, ContDiff ℝ (k + 2) (b n))
@@ -418,15 +435,16 @@ theorem exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_radialGauge_m
   exact ⟨φ ∘ ψ, hφ.comp hψ, b', α', hb', hα',
     fun j hj ↦ (hconv j hj).comp_tendsto hψ.tendsto_atTop, hconvα⟩
 
-/-- **Compactness modulo gauge on the whole space.** Let `bₙ` be connection forms of class
-`C^(k+2)` on a finite-dimensional space and `αₙ = (αₙⱼ)ⱼ` finitely many sections of class
-`C^(l+1)`, `l ≤ k + 1`, such as the components of a spinor in a constant frame. Suppose that on
-every ball about `x₀` the derivatives of order at most `k + 1` of the curvatures and the iterated
-covariant derivatives `∇ʲ αₙⱼ` of order at most `l + 1` are bounded uniformly in `n` and in the
-component. Then along one subsequence the radial gauge pairs converge locally uniformly on the
-whole space: the radial connections `K (dbₙ)` with their derivatives of order at most `k` to a
-connection form of class `Cᵏ`, and the sections `(uₙ αₙⱼ)ⱼ`, all transformed by the same radial
-gauge `uₙ`, with their derivatives of order at most `l` to a section of class `Cˡ`. -/
+/-- *Compactness modulo gauge on the whole space.* Let $`b_n` be connection forms of class
+$`C^{k+2}` on a finite-dimensional space and $`\alpha_n = (\alpha_{nj})_j` finitely many sections of
+class $`C^{l+1}`, $`l \le k + 1`, such as the components of a spinor in a constant frame. Suppose
+that on every ball about {lean}`x₀` the derivatives of order at most $`k + 1` of the curvatures and
+the iterated covariant derivatives $`\nabla^j \alpha_{nj}` of order at most $`l + 1` are bounded
+uniformly in $`n` and in the component. Then along one subsequence the radial gauge pairs converge
+locally uniformly on the whole space: the radial connections $`K (db_n)` with their derivatives of
+order at most {lean}`k` to a connection form of class $`C^k`, and the sections
+$`(u_n \alpha_{nj})_j`, all transformed by the same radial gauge $`u_n`, with their derivatives of
+order at most {lean}`l` to a section of class $`C^l`. -/
 theorem exists_strictMono_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul
     [FiniteDimensional ℝ E] {κ : Type*} [Fintype κ] {b : ℕ → E → E [⋀^Fin 1]→L[ℝ] ℝ}
     {α : ℕ → κ → E → ℂ} (x₀ : E) (k l : ℕ) (hl : l ≤ k + 1)
@@ -479,15 +497,15 @@ theorem exists_strictMono_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul
       ((hconv i hi).comp_tendsto hψ.tendsto_atTop),
     fun i hi ↦ tendstoLocallyUniformlyOn_univ.1 (hconvα i hi)⟩
 
-/-- **Compactness modulo gauge in every order.** Let `bₙ` be smooth connection forms on a
-finite-dimensional space and `αₙ = (αₙⱼ)ⱼ` finitely many smooth sections, such as the components
-of a spinor in a constant frame. Suppose that for every order `m` and on every ball about `x₀`, the
-derivatives of order `m` of the curvatures and the iterated covariant derivatives `∇ᵐ αₙⱼ` are
-bounded uniformly in `n` and in the component. Then along one subsequence the radial gauge pairs
-converge locally uniformly on the whole space in every order: the radial connections `K (dbₙ)`
-with their derivatives of every order to a smooth connection form, and the sections `(uₙ αₙⱼ)ⱼ`,
-all transformed by the same radial gauge `uₙ`, with their derivatives of every order to a smooth
-section. -/
+/-- *Compactness modulo gauge in every order.* Let $`b_n` be smooth connection forms on a
+finite-dimensional space and $`\alpha_n = (\alpha_{nj})_j` finitely many smooth sections, such as
+the components of a spinor in a constant frame. Suppose that for every order $`m` and on every ball
+about {lean}`x₀`, the derivatives of order $`m` of the curvatures and the iterated covariant
+derivatives $`\nabla^m \alpha_{nj}` are bounded uniformly in $`n` and in the component. Then along
+one subsequence the radial gauge pairs converge locally uniformly on the whole space in every order:
+the radial connections $`K (db_n)` with their derivatives of every order to a smooth connection
+form, and the sections $`(u_n \alpha_{nj})_j`, all transformed by the same radial gauge $`u_n`, with
+their derivatives of every order to a smooth section. -/
 theorem exists_strictMono_contDiff_tendstoLocallyUniformly_iteratedFDeriv_radialGauge_mul
     [FiniteDimensional ℝ E] {κ : Type*} [Fintype κ] {b : ℕ → E → E [⋀^Fin 1]→L[ℝ] ℝ}
     {α : ℕ → κ → E → ℂ} (x₀ : E)
@@ -546,14 +564,15 @@ theorem exists_strictMono_contDiff_tendstoLocallyUniformly_iteratedFDeriv_radial
     fun m ↦ tendstoLocallyUniformlyOn_univ.1 ((hconv m).comp_tendsto hφ₂.tendsto_atTop),
     fun m ↦ tendstoLocallyUniformlyOn_univ.1 (hconvα m)⟩
 
-/-- **Compactness modulo gauge.** Let `(bₙ, αₙ)` be pairs on a finite-dimensional space, with
-`bₙ` of class `C^(k+2)` and `αₙ` of class `C¹`, whose curvatures have derivatives of order at most
-`k + 1` bounded by `A` on the ball of radius `R` about `x₀`, and whose sections satisfy `|αₙ| ≤ C`
-and `|∇_{bₙ} αₙ| ≤ C` there. Then along a subsequence the radial gauge pairs
-`(K (dbₙ), uₙ αₙ)` converge on the ball: the radial connections, with their derivatives of order at
-most `k`, locally uniformly to a connection form `b` of class `Cᵏ`, and the sections locally
-uniformly to a continuous section. This is the case `l = 0` of
-`exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_radialGauge_mul`. -/
+/-- *Compactness modulo gauge.* Let $`(b_n, \alpha_n)` be pairs on a finite-dimensional space, with
+$`b_n` of class $`C^{k+2}` and $`\alpha_n` of class $`C^1`, whose curvatures have derivatives of
+order at most $`k + 1` bounded by {lean}`A` on the ball of radius {lean}`R` about {lean}`x₀`, and
+whose sections satisfy $`|\alpha_n| \le C` and $`|\nabla_{b_n} \alpha_n| \le C` there. Then along a
+subsequence the radial gauge pairs $`(K (db_n), u_n \alpha_n)` converge on the ball: the radial
+connections, with their derivatives of order at most {lean}`k`, locally uniformly to a connection
+form {lean}`b` of class $`C^k`, and the sections locally uniformly to a continuous section. This is
+the case $`l = 0` of
+{name}`exists_strictMono_tendstoLocallyUniformlyOn_iteratedFDeriv_radialGauge_mul`. -/
 theorem exists_strictMono_tendstoLocallyUniformlyOn_radialConnection [FiniteDimensional ℝ E]
     {b : ℕ → E → E [⋀^Fin 1]→L[ℝ] ℝ} {α : ℕ → E → ℂ} (x₀ : E) (R : ℝ) (k : ℕ)
     (hb : ∀ n, ContDiff ℝ (k + 2) (b n)) (hα : ∀ n, ContDiff ℝ 1 (α n)) {A C : ℝ}

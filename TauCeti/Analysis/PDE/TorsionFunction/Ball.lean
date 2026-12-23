@@ -10,29 +10,41 @@ public import TauCeti.Analysis.Calculus.Morse.Linearization
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Calculus.Gradient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion function of the unit ball
 
-On `ℝⁿ = EuclideanSpace ℝ ι`, let `v` be the torsion function of the unit ball, the concave
-paraboloid
+On $`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`, let $`v` be the torsion
+function of the unit ball, the concave paraboloid
 
-`v(x) = (1 - ‖x‖²) / (2n)` (`TauCeti.PDE.ballTorsionFunction`),
+$`v(x) = (1 - \|x\|^2) / (2n)` ({forward}`TauCeti.PDE.ballTorsionFunction`),
 
-which solves `-Δv = 1` and vanishes on the unit sphere. This file computes its elementary
-calculus. All declarations are in the `TauCeti.PDE` namespace.
+which solves $`-\Delta v = 1` and vanishes on the unit sphere. This file computes its elementary
+calculus. All declarations are in the TauCeti.PDE namespace.
 
-* `v` is smooth (`contDiff_ballTorsionFunction`), vanishes on the unit sphere
-  (`ballTorsionFunction_eq_zero_of_mem_sphere`) and attains its maximum `1 / (2n)` at the origin
-  (`ballTorsionFunction_zero`, `ballTorsionFunction_le`).
-* Its gradient is `∇v(x) = -x / n` (`gradient_ballTorsionFunction`).
-* Its Hessian operator is `-1 / n` times the identity (`hessianOperator_ballTorsionFunction`), so
-  `|det D²v| = n⁻ⁿ` (`abs_det_hessianOperator_ballTorsionFunction`) and, for `n ≥ 1`, `Δv = -1`
-  (`sum_fderiv_fderiv_ballTorsionFunction`, `laplacian_ballTorsionFunction`).
+* $`v` is smooth
+  ({forward (full := TauCeti.PDE.contDiff_ballTorsionFunction)}`contDiff_ballTorsionFunction`),
+  vanishes on the unit sphere
+  ({forward (full := TauCeti.PDE.ballTorsionFunction_eq_zero_of_mem_sphere)}`ballTorsionFunction_eq_zero_of_mem_sphere`)
+  and attains its maximum $`1 / (2n)` at the origin
+  ({forward (full := TauCeti.PDE.ballTorsionFunction_zero)}`ballTorsionFunction_zero`,
+  {forward (full := TauCeti.PDE.ballTorsionFunction_le)}`ballTorsionFunction_le`).
+* Its gradient is $`\nabla v(x) = -x / n`
+  ({forward (full := TauCeti.PDE.gradient_ballTorsionFunction)}`gradient_ballTorsionFunction`).
+* Its Hessian operator is $`-1 / n` times the identity
+  ({forward (full := TauCeti.PDE.hessianOperator_ballTorsionFunction)}`hessianOperator_ballTorsionFunction`),
+  so $`|\det D^2v| = n^{-n}`
+  ({forward (full := TauCeti.PDE.abs_det_hessianOperator_ballTorsionFunction)}`abs_det_hessianOperator_ballTorsionFunction`)
+  and, for $`n \ge 1`, $`\Delta v = -1`
+  ({forward (full := TauCeti.PDE.sum_fderiv_fderiv_ballTorsionFunction)}`sum_fderiv_fderiv_ballTorsionFunction`,
+  {forward (full := TauCeti.PDE.laplacian_ballTorsionFunction)}`laplacian_ballTorsionFunction`).
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 9.1.
 -/
 
@@ -49,9 +61,11 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The **torsion function of the unit ball** of `ℝⁿ = EuclideanSpace ℝ ι`, `n = card ι`: the
-concave paraboloid `v(x) = (1 - ‖x‖²) / (2n)`. It solves `-Δv = 1` and vanishes on the unit
-sphere, and on the unit ball it attains equality in the Aleksandrov measure estimate. -/
+/-- The *torsion function of the unit ball* of
+$`\mathbb{R}^n = \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`,
+$`n = \operatorname{card} \iota`: the concave paraboloid $`v(x) = (1 - \|x\|^2) / (2n)`. It solves
+$`-\Delta v = 1` and vanishes on the unit sphere, and on the unit ball it attains equality in the
+Aleksandrov measure estimate. -/
 def ballTorsionFunction (ι : Type*) [Fintype ι] (x : EuclideanSpace ℝ ι) : ℝ :=
   (1 - ‖x‖ ^ 2) / (2 * Fintype.card ι)
 
@@ -60,8 +74,8 @@ theorem ballTorsionFunction_apply (x : EuclideanSpace ℝ ι) :
     ballTorsionFunction ι x = (1 - ‖x‖ ^ 2) / (2 * Fintype.card ι) :=
   (rfl)
 
-/-- The torsion function as a quadratic `(a / 2) ‖x‖² + c`, the form of
-`TauCeti.gradient_mul_norm_sq_add`. -/
+/-- The torsion function as a quadratic $`(a / 2) \|x\|^2 + c`, the form of
+{name}`TauCeti.gradient_mul_norm_sq_add`. -/
 private theorem ballTorsionFunction_eq :
     ballTorsionFunction ι = fun x => -(Fintype.card ι : ℝ)⁻¹ / 2 * ‖x‖ ^ 2 +
       (2 * Fintype.card ι : ℝ)⁻¹ := by
@@ -81,30 +95,30 @@ theorem ballTorsionFunction_eq_zero_of_mem_sphere {x : EuclideanSpace ℝ ι}
   rw [mem_sphere_zero_iff_norm] at hx
   simp [ballTorsionFunction_apply, hx]
 
-/-- The value of the torsion function at the origin is `1 / (2n)`. -/
+/-- The value of the torsion function at the origin is $`1 / (2n)`. -/
 theorem ballTorsionFunction_zero : ballTorsionFunction ι 0 = 1 / (2 * Fintype.card ι) := by
   simp [ballTorsionFunction_apply]
 
-/-- The torsion function is at most its value `1 / (2n)` at the origin. -/
+/-- The torsion function is at most its value $`1 / (2n)` at the origin. -/
 theorem ballTorsionFunction_le (x : EuclideanSpace ℝ ι) :
     ballTorsionFunction ι x ≤ 1 / (2 * Fintype.card ι) := by
   rw [ballTorsionFunction_apply]
   gcongr
   linarith [sq_nonneg ‖x‖]
 
-/-- The gradient of the torsion function is `∇v(x) = -x / n`. -/
+/-- The gradient of the torsion function is $`\nabla v(x) = -x / n`. -/
 @[simp]
 theorem gradient_ballTorsionFunction (x : EuclideanSpace ℝ ι) :
     ∇ (ballTorsionFunction ι) x = -(Fintype.card ι : ℝ)⁻¹ • x := by
   rw [ballTorsionFunction_eq]
   exact gradient_mul_norm_sq_add _ _ x
 
-/-- The gradient of the torsion function, as a function: `∇v = fun x => -x / n`. -/
+/-- The gradient of the torsion function, as a function: $`\nabla v = x \mapsto -x / n`. -/
 theorem gradient_ballTorsionFunction_eq :
     ∇ (ballTorsionFunction ι) = fun x => -(Fintype.card ι : ℝ)⁻¹ • x :=
   funext gradient_ballTorsionFunction
 
-/-- The Hessian operator of the torsion function is `-1 / n` times the identity. -/
+/-- The Hessian operator of the torsion function is $`-1 / n` times the identity. -/
 @[simp]
 theorem hessianOperator_ballTorsionFunction (x : EuclideanSpace ℝ ι) :
     hessianOperator (ballTorsionFunction ι) x =
@@ -112,7 +126,8 @@ theorem hessianOperator_ballTorsionFunction (x : EuclideanSpace ℝ ι) :
   rw [← fderiv_gradient, gradient_ballTorsionFunction_eq]
   exact ((hasFDerivAt_id x).const_smul (-(Fintype.card ι : ℝ)⁻¹)).fderiv
 
-/-- The second derivatives of the torsion function: `D²v(x)(w₁, w₂) = -⟪w₁, w₂⟫ / n`. -/
+/-- The second derivatives of the torsion function:
+$`D^2 v(x)(w_1, w_2) = -\langle w_1, w_2 \rangle / n`. -/
 @[simp]
 theorem fderiv_fderiv_ballTorsionFunction (x w₁ w₂ : EuclideanSpace ℝ ι) :
     fderiv ℝ (fderiv ℝ (ballTorsionFunction ι)) x w₁ w₂ =
@@ -120,7 +135,7 @@ theorem fderiv_fderiv_ballTorsionFunction (x w₁ w₂ : EuclideanSpace ℝ ι) 
   rw [← inner_hessianOperator_left, hessianOperator_ballTorsionFunction]
   simp [real_inner_smul_left]
 
-/-- **The torsion function solves `-Δv = 1`**, in every dimension `n ≥ 1`. -/
+/-- *The torsion function solves $`-\Delta v = 1`*, in every dimension $`n \ge 1`. -/
 theorem sum_fderiv_fderiv_ballTorsionFunction [Nonempty ι] [DecidableEq ι]
     (x : EuclideanSpace ℝ ι) :
     ∑ i, fderiv ℝ (fderiv ℝ (ballTorsionFunction ι)) x (EuclideanSpace.single i 1)
@@ -131,7 +146,7 @@ theorem sum_fderiv_fderiv_ballTorsionFunction [Nonempty ι] [DecidableEq ι]
     nsmul_eq_mul]
   field_simp
 
-/-- **The Laplacian of the torsion function is `Δv = -1`**, in every dimension `n ≥ 1`. -/
+/-- *The Laplacian of the torsion function is $`\Delta v = -1`*, in every dimension $`n \ge 1`. -/
 @[simp]
 theorem laplacian_ballTorsionFunction [Nonempty ι] (x : EuclideanSpace ℝ ι) :
     Δ (ballTorsionFunction ι) x = -1 := by
@@ -141,13 +156,13 @@ theorem laplacian_ballTorsionFunction [Nonempty ι] (x : EuclideanSpace ℝ ι) 
     EuclideanSpace.basisFun_apply]
   exact sum_fderiv_fderiv_ballTorsionFunction x
 
-/-- The determinant of the Hessian operator of the torsion function is `(-1 / n)ⁿ`. -/
+/-- The determinant of the Hessian operator of the torsion function is $`(-1 / n)^n`. -/
 theorem det_hessianOperator_ballTorsionFunction (x : EuclideanSpace ℝ ι) :
     (hessianOperator (ballTorsionFunction ι) x).det =
       (-(Fintype.card ι : ℝ)⁻¹) ^ Fintype.card ι := by
   simp [ContinuousLinearMap.det, LinearMap.det_smul, -neg_smul]
 
-/-- The absolute value of the Hessian determinant of the torsion function is `n⁻ⁿ`. -/
+/-- The absolute value of the Hessian determinant of the torsion function is $`n^{-n}`. -/
 theorem abs_det_hessianOperator_ballTorsionFunction (x : EuclideanSpace ℝ ι) :
     |(hessianOperator (ballTorsionFunction ι) x).det| =
       (Fintype.card ι : ℝ)⁻¹ ^ Fintype.card ι := by

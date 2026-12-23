@@ -10,50 +10,58 @@ public import TauCeti.Analysis.PDE.Spectrum.Mixed.MinMax
 import TauCeti.Analysis.PDE.Spectrum.Operator.Box
 import TauCeti.Analysis.PDE.Spectrum.Rectangle
 import TauCeti.Analysis.Sobolev.LipschitzDomain.Examples.BoxDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The mixed eigenvalues of `-Δ` on a rectangle, listed by min–max
+# The mixed eigenvalues of $`-\Delta` on a rectangle, listed by min–max
 
-On the rectangle `R = (a 0, b 0) × (a 1, b 1)` of the Euclidean plane (`TauCeti.PDE.boxDomain` on
-`Fin 2`), take the Dirichlet condition on the left side `Γ = {a 0} × (a 1, b 1)` and the Neumann
-condition on the other three sides. This file identifies the first two min–max mixed eigenvalues
-`λ₀(Γ) ≤ λ₁(Γ)` of `-Δ` (`TauCeti.PDE.mixedEigenvalue`, counted from `k = 0` with multiplicity)
-when `R` has the Rellich property, which the unit square has
-(`TauCeti.W1p.isCompactOperator_value_boxDomain_zero_one`). With `L₀ = b 0 - a 0` and
-`L₁ = b 1 - a 1`:
+On the rectangle $`R = (a 0, b 0) \times (a 1, b 1)` of the Euclidean plane
+({name}`TauCeti.PDE.boxDomain` on {lean}`Fin 2`), take the Dirichlet condition on the left side
+$`\Gamma = \{a 0\} \times (a 1, b 1)` and the Neumann condition on the other three sides. This file
+identifies the first two min–max mixed eigenvalues $`\lambda_0(\Gamma) \le \lambda_1(\Gamma)` of
+$`-\Delta` ({name}`TauCeti.PDE.mixedEigenvalue`, counted from $`k = 0` with multiplicity) when $`R`
+has the Rellich property, which the unit square has
+({name}`TauCeti.W1p.isCompactOperator_value_boxDomain_zero_one`). With $`L_0 = b 0 - a 0` and
+$`L_1 = b 1 - a 1`:
 
 * the min–max values are exactly the separated eigenvalues
-  `((2k + 1) π / (2 L₀))² + (l π / L₁)²`, `k, l ≥ 0`;
-* `λ₀(Γ) = (π / (2 L₀))²`, which holds on every box with a Dirichlet face
-  (`TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero`);
-* `λ₁(Γ) = min ((3 π / (2 L₀))²) ((π / (2 L₀))² + (π / L₁)²)`.
+  $`((2k + 1) \pi / (2 L_0))^2 + (l \pi / L_1)^2`, $`k, l \ge 0`;
+* $`\lambda_0(\Gamma) = (\pi / (2 L_0))^2`, which holds on every box with a Dirichlet face
+  ({name}`TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero`);
+* $`\lambda_1(\Gamma) = \min((3 \pi / (2 L_0))^2, (\pi / (2 L_0))^2 + (\pi / L_1)^2)`.
 
-On the unit square `λ₀(Γ) = π² / 4` and `λ₁(Γ) = 5 π² / 4`, not `9 π² / 4`: the second mode
-`sin (π x / 2) cos (π y)` oscillates in the Neumann direction, and its eigenvalue lies below that
-of the second mode `sin (3 π x / 2)` of the interval with one Dirichlet endpoint.
+On the unit square $`\lambda_0(\Gamma) = \pi^2 / 4` and $`\lambda_1(\Gamma) = 5 \pi^2 / 4`, not
+$`9 \pi^2 / 4`: the second mode $`\sin(\pi x / 2) \cos(\pi y)` oscillates in the Neumann direction,
+and its eigenvalue lies below that of the second mode $`\sin(3 \pi x / 2)` of the interval with one
+Dirichlet endpoint.
 
-The separated modes `sin ((2k + 1) π (x 0 - a 0) / (2 L₀)) cos (l π (x 1 - a 1) / L₁)` are
-complete in `L²(R)` and are the only weak eigenfunctions
-(`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_boxDomain_left`), and the min–max values
-are the weak mixed eigenvalues (`TauCeti.PDE.isMixedEigenvalue_iff_exists_mixedEigenvalue_eq`).
-The list `λ₀(Γ) ≤ λ₁(Γ) ≤ ⋯` repeats each eigenvalue as often as its multiplicity, so `λ₁(Γ)` is
-the second least eigenvalue only because the least one is simple
-(`TauCeti.PDE.exists_value_ae_eq_mul_sin_of_forall_inner_gradient_eq_boxDomain_left`): two
-orthonormal eigenfunctions for `λ₀(Γ)` cannot both be multiples of the same sine.
+The separated modes $`\sin ((2k + 1) \pi (x 0 - a 0) / (2 L_0)) \cos (l \pi (x 1 - a 1) / L_1)` are
+complete in $`L^2(R)` and are the only weak eigenfunctions
+({name}`TauCeti.PDE.exists_ne_zero_forall_inner_gradient_eq_iff_boxDomain_left`), and the min–max
+values are the weak mixed eigenvalues
+({name}`TauCeti.PDE.isMixedEigenvalue_iff_exists_mixedEigenvalue_eq`). The list
+$`\lambda_0(\Gamma) \le \lambda_1(\Gamma) \le \cdots` repeats each eigenvalue as often as its
+multiplicity, so $`\lambda_1(\Gamma)` is the second least eigenvalue only because the least one is
+simple ({name}`TauCeti.PDE.exists_value_ae_eq_mul_sin_of_forall_inner_gradient_eq_boxDomain_left`):
+two orthonormal eigenfunctions for $`\lambda_0(\Gamma)` cannot both be multiples of the same sine.
 
 ## Main declarations
 
-* `TauCeti.PDE.range_mixedEigenvalue_laplacian_boxDomain_left`: the min–max values are the
+* {forward}`TauCeti.PDE.range_mixedEigenvalue_laplacian_boxDomain_left`: the min–max values are the
   separated eigenvalues.
-* `TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_left_zero_lt_one`: `λ₀(Γ) < λ₁(Γ)`.
-* `TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_left_one`: the value of `λ₁(Γ)`.
-* `TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero_one_left_zero` and
-  `TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero_one_left_one`: `λ₀(Γ) = π² / 4` and
-  `λ₁(Γ) = 5 π² / 4` on the unit square.
+* {forward}`TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_left_zero_lt_one`:
+  $`\lambda_0(\Gamma) < \lambda_1(\Gamma)`.
+* {forward}`TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_left_one`: the value of
+  $`\lambda_1(\Gamma)`.
+* {forward}`TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero_one_left_zero` and
+  {forward}`TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero_one_left_one`:
+  $`\lambda_0(\Gamma) = \pi^2 / 4` and $`\lambda_1(\Gamma) = 5 \pi^2 / 4` on the unit square.
 
 ## References
 
-* R. Courant and D. Hilbert, *Methods of Mathematical Physics*, Vol. I, Chapter VI, §1–§2 and §4
+* R. Courant and D. Hilbert, _Methods of Mathematical Physics_, Vol. I, Chapter VI, §1–§2 and §4
   (the min–max characterization with natural boundary conditions, and the eigenvalues of
   rectangles by separation of variables).
 -/
@@ -70,13 +78,14 @@ attribute [local instance] W1pVanishingOn.instNormedAddCommGroup
 
 variable {a b : Fin 2 → ℝ}
 
-/-- The left side `{a 0} × (a 1, b 1)` of a rectangle misses the rectangle. -/
+/-- The left side $`\{a 0\} \times (a 1, b 1)` of a rectangle misses the rectangle. -/
 private theorem disjoint_left_boxDomain :
     Disjoint {x : EuclideanSpace ℝ (Fin 2) | x 0 = a 0 ∧ x 1 ∈ Ioo (a 1) (b 1)}
       (boxDomain a b : Set (EuclideanSpace ℝ (Fin 2))) :=
   disjoint_boxDomain_of_forall_apply_eq_left (i := 0) fun _ hx ↦ hx.1
 
-/-- `TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero` for the left side of a rectangle. -/
+/-- {name}`TauCeti.PDE.mixedEigenvalue_laplacian_boxDomain_zero` for the left side of a rectangle.
+-/
 private theorem mixedEigenvalue_laplacian_boxDomain_left_zero (hab : ∀ i, a i < b i)
     (hK : IsCompactOperator (W1p.value (mu := volume) (Omega := boxDomain a b) (p := 2))) :
     mixedEigenvalue volume (boxDomain a b)
@@ -85,11 +94,11 @@ private theorem mixedEigenvalue_laplacian_boxDomain_left_zero (hab : ∀ i, a i 
   mixedEigenvalue_laplacian_boxDomain_zero (i := 0) hab (fun _ hx ↦ hx.1)
     (fun _ hx0 hx1 ↦ subset_closure ⟨hx0, hx1 1 (by decide)⟩) hK
 
-/-- **The min–max mixed eigenvalues of a rectangle with one Dirichlet side.** On the rectangle
-`(a 0, b 0) × (a 1, b 1)` with the Rellich property, with a Dirichlet condition on the left side
-`Γ = {a 0} × (a 1, b 1)` and a Neumann condition on the other three sides, the values `λₖ(Γ)` of the
-min–max principle are exactly the numbers
-`((2k + 1) π / (2 (b 0 - a 0)))² + (l π / (b 1 - a 1))²`, `k, l ∈ ℕ`. -/
+/-- *The min–max mixed eigenvalues of a rectangle with one Dirichlet side.* On the rectangle
+$`(a 0, b 0) \times (a 1, b 1)` with the Rellich property, with a Dirichlet condition on the left
+side $`\Gamma = \{a 0\} \times (a 1, b 1)` and a Neumann condition on the other three sides, the
+values $`\lambda_k(\Gamma)` of the min–max principle are exactly the numbers
+$`((2k + 1) \pi / (2 (b 0 - a 0)))^2 + (l \pi / (b 1 - a 1))^2`, $`k, l \in \mathbb{N}`. -/
 theorem range_mixedEigenvalue_laplacian_boxDomain_left (hab : ∀ i, a i < b i)
     (hK : IsCompactOperator (W1p.value (mu := volume) (Omega := boxDomain a b) (p := 2))) :
     range (mixedEigenvalue volume (boxDomain a b)
@@ -104,9 +113,9 @@ theorem range_mixedEigenvalue_laplacian_boxDomain_left (hab : ∀ i, a i < b i)
     isMixedEigenvalue_iff]
   simp only [energyFormH1_one_zero_zero_eq_inner]
 
-/-- **The least mixed eigenvalue of the rectangle occurs once in the min–max list**:
-`λ₀(Γ) < λ₁(Γ)` for the left side `Γ = {a 0} × (a 1, b 1)` of a rectangle with the Rellich
-property, since `λ₀(Γ)` is a simple eigenvalue. -/
+/-- *The least mixed eigenvalue of the rectangle occurs once in the min–max list*:
+$`\lambda_0(\Gamma) < \lambda_1(\Gamma)` for the left side $`\Gamma = \{a 0\} \times (a 1, b 1)` of
+a rectangle with the Rellich property, since $`\lambda_0(\Gamma)` is a simple eigenvalue. -/
 theorem mixedEigenvalue_laplacian_boxDomain_left_zero_lt_one (hab : ∀ i, a i < b i)
     (hK : IsCompactOperator (W1p.value (mu := volume) (Omega := boxDomain a b) (p := 2))) :
     mixedEigenvalue volume (boxDomain a b)
@@ -142,8 +151,8 @@ theorem mixedEigenvalue_laplacian_boxDomain_left_zero_lt_one (hab : ∀ i, a i <
     Set (EuclideanSpace ℝ (Fin 2))))] with x hx
   rw [hx, hr, zero_mul, Pi.zero_apply]
 
-/-- Among the numbers `(2k + 1)² c² + l² d²`, `k, l ∈ ℕ`, those above `c²` are at least
-`min (9 c²) (c² + d²)`: either `l ≥ 1`, or `l = 0` and `k ≥ 1`. -/
+/-- Among the numbers $`(2k + 1)^2 c^2 + l^2 d^2`, $`k, l \in \mathbb{N}`, those above $`c^2` are at
+least $`\min (9 c^2) (c^2 + d^2)`: either $`l \ge 1`, or $`l = 0` and $`k \ge 1`. -/
 private theorem min_le_of_sq_lt_sq_mul_add_sq_mul {c d : ℝ} (k l : ℕ)
     (h : c ^ 2 < (2 * k + 1) ^ 2 * c ^ 2 + l ^ 2 * d ^ 2) :
     min (9 * c ^ 2) (c ^ 2 + d ^ 2) ≤ (2 * k + 1) ^ 2 * c ^ 2 + l ^ 2 * d ^ 2 := by
@@ -163,12 +172,13 @@ private theorem min_le_of_sq_lt_sq_mul_add_sq_mul {c d : ℝ} (k l : ℕ)
     nlinarith [mul_le_mul_of_nonneg_right hk1 (sq_nonneg c),
       mul_le_mul_of_nonneg_right hl2 (sq_nonneg d)]
 
-/-- **The second mixed eigenvalue of a rectangle with one Dirichlet side.** On the rectangle
-`(a 0, b 0) × (a 1, b 1)` with the Rellich property, with a Dirichlet condition on the left side
-`Γ = {a 0} × (a 1, b 1)` and a Neumann condition on the other three sides, the min–max value
-`λ₁(Γ)` is the smaller of `(3 π / (2 (b 0 - a 0)))²`, the eigenvalue of
-`sin (3 π (x 0 - a 0) / (2 (b 0 - a 0)))`, and `(π / (2 (b 0 - a 0)))² + (π / (b 1 - a 1))²`, the
-eigenvalue of `sin (π (x 0 - a 0) / (2 (b 0 - a 0))) cos (π (x 1 - a 1) / (b 1 - a 1))`. -/
+/-- *The second mixed eigenvalue of a rectangle with one Dirichlet side.* On the rectangle
+$`(a 0, b 0) \times (a 1, b 1)` with the Rellich property, with a Dirichlet condition on the left
+side $`\Gamma = \{a 0\} \times (a 1, b 1)` and a Neumann condition on the other three sides, the
+min–max value $`\lambda_1(\Gamma)` is the smaller of $`(3 \pi / (2 (b 0 - a 0)))^2`, the eigenvalue
+of $`\sin (3 \pi (x 0 - a 0) / (2 (b 0 - a 0)))`, and
+$`(\pi / (2 (b 0 - a 0)))^2 + (\pi / (b 1 - a 1))^2`, the eigenvalue of
+$`\sin (\pi (x 0 - a 0) / (2 (b 0 - a 0))) \cos (\pi (x 1 - a 1) / (b 1 - a 1))`. -/
 theorem mixedEigenvalue_laplacian_boxDomain_left_one (hab : ∀ i, a i < b i)
     (hK : IsCompactOperator (W1p.value (mu := volume) (Omega := boxDomain a b) (p := 2))) :
     mixedEigenvalue volume (boxDomain a b)
@@ -216,8 +226,9 @@ theorem mixedEigenvalue_laplacian_boxDomain_left_one (hab : ∀ i, a i < b i)
     rw [← hj]
     exact hmono (Nat.one_le_iff_ne_zero.2 hj0)
 
-/-- **The least mixed eigenvalue of the unit square with one Dirichlet side** is `λ₀(Γ) = π² / 4`,
-for `Γ = {0} × (0, 1)` with the Neumann condition on the other three sides. -/
+/-- *The least mixed eigenvalue of the unit square with one Dirichlet side* is
+$`\lambda_0(\Gamma) = \pi^2 / 4`, for $`\Gamma = \{0\} \times (0, 1)` with the Neumann condition on
+the other three sides. -/
 theorem mixedEigenvalue_laplacian_boxDomain_zero_one_left_zero :
     mixedEigenvalue volume (boxDomain (0 : Fin 2 → ℝ) 1)
       {x : EuclideanSpace ℝ (Fin 2) | x 0 = 0 ∧ x 1 ∈ Ioo 0 1} (fun _ ↦ 1) 0 0 0 = π ^ 2 / 4 := by
@@ -227,10 +238,12 @@ theorem mixedEigenvalue_laplacian_boxDomain_zero_one_left_zero :
   rw [h]
   ring
 
-/-- **The second mixed eigenvalue of the unit square with one Dirichlet side** is
-`λ₁(Γ) = 5 π² / 4 = (π / 2)² + π²`, with eigenfunction `sin (π x / 2) cos (π y)`, for
-`Γ = {0} × (0, 1)` with the Neumann condition on the other three sides. It is not `9 π² / 4`, the
-second eigenvalue `(3 π / 2)²` of the interval `(0, 1)` with a Dirichlet condition at `0`. -/
+/-- *The second mixed eigenvalue of the unit square with one Dirichlet side* is
+$`\lambda_1(\Gamma) = 5 \pi^2 / 4 = (\pi / 2)^2 + \pi^2`, with eigenfunction
+$`\sin(\pi x / 2) \cos(\pi y)`, for $`\Gamma = \{0\} \times (0, 1)` with the Neumann condition on
+the other three sides. It is not $`9 \pi^2 / 4`, the second eigenvalue $`(3 \pi / 2)^2` of the
+interval $`(0, 1)` with a Dirichlet condition at $`0`.
+-/
 theorem mixedEigenvalue_laplacian_boxDomain_zero_one_left_one :
     mixedEigenvalue volume (boxDomain (0 : Fin 2 → ℝ) 1)
       {x : EuclideanSpace ℝ (Fin 2) | x 0 = 0 ∧ x 1 ∈ Ioo 0 1} (fun _ ↦ 1) 0 0 1 =

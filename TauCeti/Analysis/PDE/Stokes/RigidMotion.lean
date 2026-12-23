@@ -9,62 +9,73 @@ public import TauCeti.Analysis.PDE.Stokes.CoordinateFree
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.FDeriv.Matrix
 import TauCeti.Analysis.InnerProductSpace.Trace.FDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariance of Stokes flow under rigid motions
 
-A rigid motion `T x = O x + c`, with `O` orthogonal and `c` a translation, transports a velocity
-`u`, a pressure `p` and a body force `f` to the fields `u'`, `p'` and `f'` determined by
-`u' (T x) = O (u x)`, `p' (T x) = p x` and `f' (T x) = O (f x)`, that is
-`u' y = O (u (O⁻¹ (y - c)))`, `p' y = p (O⁻¹ (y - c))` and `f' y = O (f (O⁻¹ (y - c)))`. This file
-shows that the velocity gradient, the stress, the traction, the divergence of the stress and the
-steady Stokes equations are covariant under this transport (Kim–Karrila, *Microhydrodynamics*,
-§1.2). No condition is imposed on `det O`, so reflections are included.
+A rigid motion $`T(x) = O x + c`, with $`O` orthogonal and $`c` a translation, transports a velocity
+$`u`, a pressure $`p` and a body force $`f` to the fields $`u'`, $`p'` and $`f'` determined by
+$`u'(T(x)) = O(u(x))`, $`p'(T(x)) = p(x)` and $`f'(T(x)) = O(f(x))`, that is
+$`u' y = O (u (O^{-1} (y - c)))`, $`p' y = p (O^{-1} (y - c))` and $`f' y = O (f (O^{-1} (y - c)))`.
+This file shows that the velocity gradient, the stress, the traction, the divergence of the stress
+and the steady Stokes equations are covariant under this transport (Kim–Karrila,
+_Microhydrodynamics_, §1.2). No condition is imposed on $`\det O`, so reflections are included.
 
-On the coordinate space `ι → ℝ`, with `O ∈ Matrix.orthogonalGroup ι ℝ` and `O⁻¹ = Oᵀ`:
+On the coordinate space $`\iota \to \mathbb{R}`, with
+$`O \in \operatorname{orthogonalGroup}(\iota, \mathbb{R})` and $`O^{-1} = O^T`:
 
-* `TauCeti.Stokes.velocityGradient_rigidMotion`: `Du' (T x) = O Du(x) Oᵀ`, and so
-  `div u' (T x) = div u x` (`TauCeti.Stokes.trace_velocityGradient_rigidMotion`);
-* `TauCeti.Stokes.stress_rigidMotion`: `σ(u',p') (T x) = O σ(u,p)(x) Oᵀ`, or as fields
-  `σ(u',p') = O σ(u,p)(Oᵀ (· - c)) Oᵀ` (`TauCeti.Stokes.stress_rigidMotion_eq`), and the traction
-  on the rotated normal is the rotated traction, `σ(u',p') (T x) (O n) = O (σ(u,p)(x) n)`
-  (`TauCeti.Stokes.stress_rigidMotion_mulVec`);
-* `TauCeti.Stokes.stressDivergence_rigidMotion`: the row divergence of the transported matrix
-  field `y ↦ O σ(O⁻¹ (y - c)) Oᵀ` at `T x` is `O (Div σ)(x)`, for any matrix field `σ` whose entries
-  are differentiable at `x`; in particular `Div σ(u',p') (T x) = O Div σ(u,p)(x)`
-  (`TauCeti.Stokes.stressDivergence_stress_rigidMotion`);
-* `TauCeti.Stokes.isStokesSolutionAt_rigidMotion_iff`: the transported fields solve the pointwise
-  Stokes equations at `T x` exactly when the original fields solve them at `x`.
+* {forward}`TauCeti.Stokes.velocityGradient_rigidMotion`: $`Du'(T(x)) = O\, Du(x)\, O^T`, and so
+  $`\operatorname{div}(u', T(x)) = \operatorname{div}(u, x)`
+  ({forward}`TauCeti.Stokes.trace_velocityGradient_rigidMotion`);
+* {forward}`TauCeti.Stokes.stress_rigidMotion`: $`\sigma(u',p') (T x) = O \sigma(u,p)(x) O^T`, or as
+  fields $`\sigma(u',p') = O \sigma(u,p)(O^T (\cdot - c)) O^T`
+  ({forward}`TauCeti.Stokes.stress_rigidMotion_eq`), and the traction on the rotated normal is the
+  rotated traction, $`\sigma(u',p') (T x) (O n) = O (\sigma(u,p)(x) n)`
+  ({forward}`TauCeti.Stokes.stress_rigidMotion_mulVec`);
+* {forward}`TauCeti.Stokes.stressDivergence_rigidMotion`: the row divergence of the transported
+  matrix field $`y \mapsto O \sigma(O^{-1} (y - c)) O^T` at $`T(x)` is
+  $`O (\operatorname{Div} \sigma)(x)`, for any matrix field $`\sigma` whose entries are
+  differentiable at $`x`; in particular
+  $`\operatorname{Div} \sigma(u',p') (T x) = O \operatorname{Div} \sigma(u,p)(x)`
+  ({forward}`TauCeti.Stokes.stressDivergence_stress_rigidMotion`);
+* {forward}`TauCeti.Stokes.isStokesSolutionAt_rigidMotion_iff`: the transported fields solve the
+  pointwise Stokes equations at $`T(x)` exactly when the original fields solve them at $`x`.
 
-The velocity gradient and stress laws need no regularity. The divergence laws assume the entries
-of the stress differentiable at `x`, as for `TauCeti.Stokes.IsStokesSolutionAt.add`, since the row
-divergence differentiates entry by entry.
+The velocity gradient and stress laws need no regularity. The divergence laws assume the entries of
+the stress differentiable at $`x`, as for {name}`TauCeti.Stokes.IsStokesSolutionAt.add`, since the
+row divergence differentiates entry by entry.
 
-Without coordinates, for real inner product spaces `F` and `G`, a linear isometric equivalence
-`O : F ≃ₗᵢ[ℝ] G` and `c : G`, the same transport along `T x = O x + c` takes fields on `F` to fields
-on `G`; for `G = F` this is a rigid motion of `F`. With the coordinate-free stress
-`TauCeti.Stokes.stressOperator`, and conjugation `A ↦ O A O⁻¹` written
-`LinearIsometryEquiv.conjStarAlgEquiv`:
+Without coordinates, for real inner product spaces $`F` and $`G`, a linear isometric equivalence
+$`O` from $`F` to $`G` and $`c : G`, the same transport along $`T(x) = O x + c` takes fields on $`F`
+to fields on $`G`; for $`G = F` this is a rigid motion of $`F`. With the coordinate-free stress
+{name}`TauCeti.Stokes.stressOperator`, and conjugation $`A \mapsto O A O^{-1}` written
+{name}`LinearIsometryEquiv.conjStarAlgEquiv`:
 
-* `LinearIsometryEquiv.fderiv_rigidMotion` and `LinearIsometryEquiv.trace_fderiv_rigidMotion` (in
-  `TauCeti.Analysis.Calculus.FDeriv.Equiv`): `Du' (T x) = O Du(x) O⁻¹`, and so
-  `div u' (T x) = div u x`, with no regularity assumption;
-* `LinearIsometryEquiv.stressOperator_rigidMotion`: `σ(u',p') (T x) = O σ(u,p)(x) O⁻¹`, or as
-  fields `LinearIsometryEquiv.stressOperator_rigidMotion_eq`, with the traction law
-  `LinearIsometryEquiv.stressOperator_rigidMotion_apply`;
-* `LinearIsometryEquiv.traceL_fderiv_rigidMotion` (in
-  `TauCeti.Analysis.InnerProductSpace.Trace.FDeriv`): in finite dimension, the divergence
-  `TauCeti.traceL (fderiv ℝ σ x)` of an operator field `σ` is covariant, with no regularity
-  assumption; in particular `Div σ(u',p') (T x) = O Div σ(u,p)(x)`
-  (`LinearIsometryEquiv.traceL_fderiv_stressOperator_rigidMotion`).
+* {name}`LinearIsometryEquiv.fderiv_rigidMotion` and
+  {name}`LinearIsometryEquiv.trace_fderiv_rigidMotion` (in
+  {module}`TauCeti.Analysis.Calculus.FDeriv.Equiv`): $`Du'(T(x)) = O\, Du(x)\, O^{-1}`, and so
+  $`\operatorname{div}(u', T(x)) = \operatorname{div}(u, x)`, with no regularity assumption;
+* {forward}`LinearIsometryEquiv.stressOperator_rigidMotion`:
+  $`\sigma(u',p') (T x) = O \sigma(u,p)(x) O^{-1}`, or as fields
+  {forward}`LinearIsometryEquiv.stressOperator_rigidMotion_eq`, with the traction law
+  {forward}`LinearIsometryEquiv.stressOperator_rigidMotion_apply`;
+* {name}`LinearIsometryEquiv.traceL_fderiv_rigidMotion` (in
+  {module}`TauCeti.Analysis.InnerProductSpace.Trace.FDeriv`): in finite dimension, the divergence
+  $`\operatorname{traceL}(\operatorname{fderiv}(\mathbb{R}, \sigma, x))` of an operator field
+  $`\sigma` is covariant, with no regularity assumption; in particular
+  $`\operatorname{Div} \sigma(u',p') (T x) = O \operatorname{Div} \sigma(u,p)(x)`
+  ({forward}`LinearIsometryEquiv.traceL_fderiv_stressOperator_rigidMotion`).
 
-The chain rule behind all of these is `ContinuousLinearEquiv.fderiv_comp_comp_symm_sub`, and the
-pointwise frame laws are `TauCeti.Stokes.newtonianStress_mul_mul_transpose` and
-`LinearIsometryEquiv.newtonianStressOperator_conjStarAlgEquiv`.
+The chain rule behind all of these is {name}`ContinuousLinearEquiv.fderiv_comp_comp_symm_sub`, and
+the pointwise frame laws are {name}`TauCeti.Stokes.newtonianStress_mul_mul_transpose` and
+{name}`LinearIsometryEquiv.newtonianStressOperator_conjStarAlgEquiv`.
 
 ## References
 
-* Sangtae Kim and Seppo J. Karrila, *Microhydrodynamics: Principles and Selected Applications*,
+* Sangtae Kim and Seppo J. Karrila, _Microhydrodynamics: Principles and Selected Applications_,
   Butterworth–Heinemann, 1991, §1.2.
 -/
 
@@ -79,9 +90,9 @@ section Coordinates
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {O : Matrix ι ι ℝ}
 
-/-- **Covariance of the velocity gradient.** The velocity `y ↦ O u(Oᵀ (y - c))` transported by
-the rigid motion `x ↦ O x + c` has velocity gradient `O Du(x) Oᵀ` at `O x + c`. No regularity of
-`u` is needed. -/
+/-- *Covariance of the velocity gradient.* The velocity $`y \mapsto O u(O^T (y - c))` transported by
+the rigid motion $`x \mapsto O x + c` has velocity gradient $`O\, Du(x)\, O^T` at $`O x + c`. No
+regularity of {lean}`u` is needed. -/
 theorem velocityGradient_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ) (u : (ι → ℝ) → ι → ℝ)
     (c x : ι → ℝ) :
     velocityGradient (fun y => O *ᵥ u (Oᵀ *ᵥ (y - c))) (O *ᵥ x + c) =
@@ -101,7 +112,7 @@ theorem velocityGradient_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ) (u : (�
     LinearMap.toMatrix'_comp, he, he', toMatrix'_mulVecLin, Matrix.mul_assoc]
 
 /-- The divergence is invariant under a rigid motion: the transported velocity has divergence
-`div u (x)` at `O x + c`. -/
+$`\operatorname{div}(u, x)` at $`O x + c`. -/
 theorem trace_velocityGradient_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ)
     (u : (ι → ℝ) → ι → ℝ) (c x : ι → ℝ) :
     (velocityGradient (fun y => O *ᵥ u (Oᵀ *ᵥ (y - c))) (O *ᵥ x + c)).trace =
@@ -109,8 +120,8 @@ theorem trace_velocityGradient_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ)
   rw [velocityGradient_rigidMotion hO, trace_mul_cycle, (mem_orthogonalGroup_iff' ι ℝ).mp hO,
     Matrix.one_mul]
 
-/-- **Covariance of the stress.** The stress of the velocity and pressure transported by the rigid
-motion `x ↦ O x + c` is `O σ(u,p)(x) Oᵀ` at `O x + c`. -/
+/-- *Covariance of the stress.* The stress of the velocity and pressure transported by the rigid
+motion $`x \mapsto O x + c` is $`O \sigma(u,p)(x) O^T` at $`O x + c`. -/
 theorem stress_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ) (μ : ℝ) (u : (ι → ℝ) → ι → ℝ)
     (p : (ι → ℝ) → ℝ) (c x : ι → ℝ) :
     stress μ (fun y => O *ᵥ u (Oᵀ *ᵥ (y - c))) (fun y => p (Oᵀ *ᵥ (y - c))) (O *ᵥ x + c) =
@@ -119,8 +130,9 @@ theorem stress_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ) (μ : ℝ) (u : (
     add_sub_cancel_right, mulVec_mulVec, (mem_orthogonalGroup_iff' ι ℝ).mp hO, one_mulVec,
     stress_def]
 
-/-- **Covariance of the stress field.** The stress of the velocity and pressure transported by the
-rigid motion `x ↦ O x + c` is the transported matrix field `y ↦ O σ(u,p)(Oᵀ (y - c)) Oᵀ`. -/
+/-- *Covariance of the stress field.* The stress of the velocity and pressure transported by the
+rigid motion $`x \mapsto O x + c` is the transported matrix field
+$`y \mapsto O \sigma(u,p)(O^T (y - c)) O^T`. -/
 theorem stress_rigidMotion_eq (hO : O ∈ orthogonalGroup ι ℝ) (μ : ℝ) (u : (ι → ℝ) → ι → ℝ)
     (p : (ι → ℝ) → ℝ) (c : ι → ℝ) :
     stress μ (fun y => O *ᵥ u (Oᵀ *ᵥ (y - c))) (fun y => p (Oᵀ *ᵥ (y - c))) =
@@ -130,8 +142,8 @@ theorem stress_rigidMotion_eq (hO : O ∈ orthogonalGroup ι ℝ) (μ : ℝ) (u 
     rw [mulVec_mulVec, (mem_orthogonalGroup_iff ι ℝ).mp hO, one_mulVec, sub_add_cancel]
   simpa only [hy] using stress_rigidMotion hO μ u p c (Oᵀ *ᵥ (y - c))
 
-/-- **Covariance of the traction.** At `O x + c`, the transported stress acting on the rotated
-normal `O ν` is the rotated traction `O (σ(u,p)(x) ν)`. -/
+/-- *Covariance of the traction.* At $`O x + c`, the transported stress acting on the rotated
+normal $`O \nu` is the rotated traction $`O (\sigma(u,p)(x) \nu)`. -/
 theorem stress_rigidMotion_mulVec (hO : O ∈ orthogonalGroup ι ℝ) (μ : ℝ)
     (u : (ι → ℝ) → ι → ℝ) (p : (ι → ℝ) → ℝ) (c x ν : ι → ℝ) :
     stress μ (fun y => O *ᵥ u (Oᵀ *ᵥ (y - c))) (fun y => p (Oᵀ *ᵥ (y - c))) (O *ᵥ x + c) *ᵥ
@@ -139,9 +151,9 @@ theorem stress_rigidMotion_mulVec (hO : O ∈ orthogonalGroup ι ℝ) (μ : ℝ)
   rw [stress_rigidMotion hO, mulVec_mulVec, Matrix.mul_assoc, mulVec_mulVec,
     (mem_orthogonalGroup_iff' ι ℝ).mp hO, Matrix.mul_one]
 
-/-- **Covariance of the row divergence.** For a matrix field `σ` whose entries are differentiable
-at `x`, the transported field `y ↦ O σ(Oᵀ (y - c)) Oᵀ` has row divergence `O (Div σ)(x)` at
-`O x + c`. -/
+/-- *Covariance of the row divergence.* For a matrix field {lean}`σ` whose entries are
+differentiable at {lean}`x`, the transported field $`y \mapsto O \sigma(O^T (y - c)) O^T` has row
+divergence $`O (\operatorname{Div} \sigma)(x)` at $`O x + c`. -/
 theorem stressDivergence_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ)
     {σ : (ι → ℝ) → Matrix ι ι ℝ} (c : ι → ℝ) {x : ι → ℝ}
     (hσ : ∀ i j, DifferentiableAt ℝ (fun y => σ y i j) x) :
@@ -180,9 +192,9 @@ theorem stressDivergence_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ)
   funext i
   simpa using key (Pi.single i 1)
 
-/-- **Covariance of the stress divergence.** If the entries of `σ(u,p)` are differentiable at `x`,
-then the stress of the transported velocity and pressure has divergence `O (Div σ(u,p))(x)` at
-`O x + c`. -/
+/-- *Covariance of the stress divergence.* If the entries of $`\sigma(u,p)` are differentiable at
+{lean}`x`, then the stress of the transported velocity and pressure has divergence
+$`O (\operatorname{Div} \sigma(u,p))(x)` at $`O x + c`. -/
 theorem stressDivergence_stress_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ) (μ : ℝ)
     {u : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ} (c : ι → ℝ) {x : ι → ℝ}
     (hσ : ∀ i j, DifferentiableAt ℝ (fun y => stress μ u p y i j) x) :
@@ -190,9 +202,10 @@ theorem stressDivergence_stress_rigidMotion (hO : O ∈ orthogonalGroup ι ℝ) 
         (O *ᵥ x + c) = O *ᵥ stressDivergence (stress μ u p) x := by
   rw [stress_rigidMotion_eq hO, stressDivergence_rigidMotion hO c hσ]
 
-/-- **Covariance of the Stokes equations.** If the entries of `σ(u,p)` are differentiable at `x`,
-then the velocity, pressure and body force transported by the rigid motion `x ↦ O x + c` solve the
-pointwise Stokes equations at `O x + c` if and only if `(u, p, f)` solves them at `x`. -/
+/-- *Covariance of the Stokes equations.* If the entries of $`\sigma(u,p)` are differentiable at
+{lean}`x`, then the velocity, pressure and body force transported by the rigid motion
+$`x \mapsto O x + c` solve the pointwise Stokes equations at $`O x + c` if and only if $`(u, p, f)`
+solves them at {lean}`x`. -/
 theorem isStokesSolutionAt_rigidMotion_iff (hO : O ∈ orthogonalGroup ι ℝ) {μ : ℝ}
     {u f : (ι → ℝ) → ι → ℝ} {p : (ι → ℝ) → ℝ} (c : ι → ℝ) {x : ι → ℝ}
     (hσ : ∀ i j, DifferentiableAt ℝ (fun y => stress μ u p y i j) x) :
@@ -226,9 +239,9 @@ section CoordinateFree
 variable {F G : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [NormedAddCommGroup G]
   [InnerProductSpace ℝ G]
 
-/-- **Covariance of the coordinate-free stress.** For a linear isometric equivalence `O`, the
-stress of the velocity `y ↦ O u(O⁻¹ (y - c))` and pressure `y ↦ p(O⁻¹ (y - c))` at `O x + c` is
-the conjugate `O σ(u,p)(x) O⁻¹`. No regularity is needed. -/
+/-- *Covariance of the coordinate-free stress.* For a linear isometric equivalence {lean}`O`, the
+stress of the velocity $`y \mapsto O u(O^{-1} (y - c))` and pressure $`y \mapsto p(O^{-1} (y - c))`
+at {lean}`O x + c` is the conjugate $`O \sigma(u,p)(x) O^{-1}`. No regularity is needed. -/
 theorem _root_.LinearIsometryEquiv.stressOperator_rigidMotion [CompleteSpace F] [CompleteSpace G]
     (O : F ≃ₗᵢ[ℝ] G) (μ : ℝ) (u : F → F) (p : F → ℝ) (c : G) (x : F) :
     stressOperator μ (fun y => O (u (O.symm (y - c)))) (fun y => p (O.symm (y - c))) (O x + c) =
@@ -236,9 +249,10 @@ theorem _root_.LinearIsometryEquiv.stressOperator_rigidMotion [CompleteSpace F] 
   rw [stressOperator_def, O.fderiv_rigidMotion, add_sub_cancel_right, O.symm_apply_apply,
     stressOperator_def, ← O.newtonianStressOperator_conjStarAlgEquiv]
 
-/-- **Covariance of the coordinate-free stress field.** For a linear isometric equivalence `O`, the
-stress of the velocity `y ↦ O u(O⁻¹ (y - c))` and pressure `y ↦ p(O⁻¹ (y - c))` is the transported
-operator field `y ↦ O σ(u,p)(O⁻¹ (y - c)) O⁻¹`. -/
+/-- *Covariance of the coordinate-free stress field.* For a linear isometric equivalence {lean}`O`,
+the stress of the velocity $`y \mapsto O u(O^{-1} (y - c))` and pressure
+$`y \mapsto p(O^{-1} (y - c))` is the transported operator field
+$`y \mapsto O \sigma(u,p)(O^{-1} (y - c)) O^{-1}`. -/
 theorem _root_.LinearIsometryEquiv.stressOperator_rigidMotion_eq [CompleteSpace F]
     [CompleteSpace G] (O : F ≃ₗᵢ[ℝ] G) (μ : ℝ) (u : F → F) (p : F → ℝ) (c : G) :
     stressOperator μ (fun y => O (u (O.symm (y - c)))) (fun y => p (O.symm (y - c))) =
@@ -247,8 +261,8 @@ theorem _root_.LinearIsometryEquiv.stressOperator_rigidMotion_eq [CompleteSpace 
   have hy : O (O.symm (y - c)) + c = y := by rw [O.apply_symm_apply, sub_add_cancel]
   simpa only [hy] using O.stressOperator_rigidMotion μ u p c (O.symm (y - c))
 
-/-- **Covariance of the coordinate-free traction.** At `O x + c`, the transported stress acting on
-the normal `O ν` is `O (σ(u,p)(x) ν)`. -/
+/-- *Covariance of the coordinate-free traction.* At {lean}`O x + c`, the transported stress acting
+on the normal {lean}`O ν` is $`O (\sigma(u,p)(x) \nu)`. -/
 theorem _root_.LinearIsometryEquiv.stressOperator_rigidMotion_apply [CompleteSpace F]
     [CompleteSpace G] (O : F ≃ₗᵢ[ℝ] G) (μ : ℝ) (u : F → F) (p : F → ℝ) (c : G) (x ν : F) :
     stressOperator μ (fun y => O (u (O.symm (y - c)))) (fun y => p (O.symm (y - c))) (O x + c)
@@ -256,8 +270,9 @@ theorem _root_.LinearIsometryEquiv.stressOperator_rigidMotion_apply [CompleteSpa
   rw [O.stressOperator_rigidMotion, LinearIsometryEquiv.conjStarAlgEquiv_apply_apply,
     O.symm_apply_apply]
 
-/-- **Covariance of the coordinate-free stress divergence.** The stress of the transported velocity
-and pressure has divergence `O (Div σ(u,p))(x)` at `O x + c`, with no regularity assumption. -/
+/-- *Covariance of the coordinate-free stress divergence.* The stress of the transported velocity
+and pressure has divergence $`O (\operatorname{Div} \sigma(u,p))(x)` at {lean}`O x + c`, with no
+regularity assumption. -/
 theorem _root_.LinearIsometryEquiv.traceL_fderiv_stressOperator_rigidMotion [FiniteDimensional ℝ F]
     [FiniteDimensional ℝ G] (O : F ≃ₗᵢ[ℝ] G) (μ : ℝ) (u : F → F) (p : F → ℝ) (c : G) (x : F) :
     traceL (fderiv ℝ

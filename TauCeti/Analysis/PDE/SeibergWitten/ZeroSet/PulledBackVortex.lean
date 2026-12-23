@@ -18,79 +18,91 @@ import TauCeti.Analysis.InnerProductSpace.HodgeStar.Isometry
 import TauCeti.Analysis.PDE.Vortex.Flux.Basic
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The defect energy and the curvature current of a pulled-back plane vortex
 
-Let `V = ℂ_base × ℂ_normal` be a Euclidean four-space with an orthonormal frame `e`, whose first two
-vectors span the base plane and whose last two span the normal plane, with base and normal
-coordinates `w = ⟪e₀, ·⟫ + i ⟪e₁, ·⟫` (`TauCeti.SeibergWitten.baseCoord`) and
-`z = ⟪e₂, ·⟫ + i ⟪e₃, ·⟫` (`TauCeti.SeibergWitten.normalCoord`). A plane vortex `X` of degree `m`,
-pulled back along the normal coordinate after dilation by `√(2r)`, is a solution of the flat
-large-parameter Seiberg–Witten equations at parameter `r` which is constant along the base
-(`sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff_equation_eq_zero` in
-`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit`), with section `α(y) = α_X(√(2r) z(y))`. It is
-the model of a large-parameter solution near a pseudoholomorphic curve, and this file computes the
-two quantities through which Taubes's analysis sees the curve: the defect energy of balls and the
-curvature current.
+Let $`V = \mathbb{C}_{\mathrm{base}} \times \mathbb{C}_{\mathrm{normal}}` be a Euclidean four-space
+with an orthonormal frame $`e`, whose first two vectors span the base plane and whose last two span
+the normal plane, with base and normal coordinates
+$`w = \langle e_0, \cdot \rangle + i \langle e_1, \cdot \rangle`
+({name}`TauCeti.SeibergWitten.baseCoord`) and
+$`z = \langle e_2, \cdot \rangle + i \langle e_3, \cdot \rangle`
+({name}`TauCeti.SeibergWitten.normalCoord`). A plane vortex $`X` of degree $`m`, pulled back along
+the normal coordinate after dilation by $`\sqrt{2r}`, is a solution of the flat large-parameter
+Seiberg–Witten equations at parameter $`r` which is constant along the base
+({name (full := TauCeti.SeibergWitten.sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff_equation_eq_zero)}`sum_covariantDeriv_smul_ι_apply_eq_zero_and_add_hodgeStar_eq_iff_equation_eq_zero`
+in {module}`TauCeti.Analysis.PDE.SeibergWitten.FlatLimit`), with section
+$`\alpha(y) = \alpha_X(\sqrt{2r} z(y))`. It is the model of a large-parameter solution near a
+pseudoholomorphic curve, and this file computes the two quantities through which Taubes's analysis
+sees the curve: the defect energy of balls and the curvature current.
 
-**The defect energy.** Taubes's defect energy of a set `B` is `E_r(B) = (r / 4) ∫_B |1 - |α|²|`.
-The splitting `y ↦ (w(y), z(y))` carries the volume of `V` to that of `ℂ × ℂ`
-(`TauCeti.SeibergWitten.measurePreserving_baseNormalCoordHomeomorph`), so the integral over a ball
-of radius `σ` of a function of the normal coordinate is an integral over the normal plane weighted
-by the area `π (σ² - |ζ - z(c)|²)` of the base slices of the ball
-(`TauCeti.SeibergWitten.setIntegral_ball_comp_normalCoord`). The substitution `u = √(2r) ζ` then
-gives, for every continuous `α_X`,
+*The defect energy.* Taubes's defect energy of a set $`B` is
+$`E_r(B) = (r / 4) \int_B |1 - |\alpha|^2|`. The splitting $`y \mapsto (w(y), z(y))` carries the
+volume of $`V` to that of $`\mathbb{C} \times \mathbb{C}`
+({forward}`TauCeti.SeibergWitten.measurePreserving_baseNormalCoordHomeomorph`), so the integral over
+a ball of radius $`\sigma` of a function of the normal coordinate is an integral over the normal
+plane weighted by the area $`\pi (\sigma^2 - |\zeta - z(c)|^2)` of the base slices of the ball
+({forward}`TauCeti.SeibergWitten.setIntegral_ball_comp_normalCoord`). The substitution
+$`u = \sqrt{2r} \zeta` then gives, for every continuous $`\alpha_X`,
 
-`E_r(B_σ(c)) = (π / 8) ∫_ℂ max (σ² - |u - u₀|² / (2 r)) 0 · |1 - |α_X(u)|²| du`,
+$`E_r(B_\sigma(c)) = (\pi / 8) \int_{\mathbb{C}} \max(\sigma^2 - |u - u_0|^2 / (2 r), 0) \cdot |1 - |\alpha_X(u)|^2| \, du`,
 
-with `u₀ = √(2r) z(c)` (`TauCeti.SeibergWitten.setIntegral_ball_mul_abs_one_sub_norm_sq_eq`). For a
-vortex, `|α_X| ≤ 1` and `∫ (1 - |α_X|²) = 16 π m`
-(`TauCeti.Vortex.integral_one_sub_sq_norm_sectionValue_eq_mul_card`), so
+with $`u_0 = \sqrt{2r} z(c)`
+({forward}`TauCeti.SeibergWitten.setIntegral_ball_mul_abs_one_sub_norm_sq_eq`). For a vortex,
+$`|\alpha_X| \le 1` and $`\int (1 - |\alpha_X|^2) = 16 \pi m`
+({name}`TauCeti.Vortex.integral_one_sub_sq_norm_sectionValue_eq_mul_card`), so
 
-`2 π² m σ² - (π / (16 r)) ∫ |u - u₀|² (1 - |α_X(u)|²) du ≤ E_r(B_σ(c)) ≤ 2 π² m σ²`
+$`2 \pi^2 m \sigma^2 - (\pi / (16 r)) \int |u - u_0|^2 (1 - |\alpha_X(u)|^2) \, du \le E_r(B_\sigma(c)) \le 2 \pi^2 m \sigma^2`
 
-for every radius `σ ≥ 0` and every centre `c`
-(`TauCeti.SeibergWitten.setIntegral_ball_defect_le`,
-`TauCeti.SeibergWitten.sub_le_setIntegral_ball_defect`). For a centre on the base plane `u₀ = 0`,
-and `E_r(B_σ) = 2 π² m σ² + O(1 / r)` uniformly in `σ`, the constant being the second moment of the
-vortex defect (`TauCeti.SeibergWitten.abs_setIntegral_ball_defect_sub_le`). So the quadratic
-growth `E_r(B_σ) ≤ C σ²` of the defect energy, which Taubes's monotonicity inequality
-(`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Monotonicity`) propagates, is attained, with the
-constant `2 π² m`; the leading term `2 π² m σ²` is the case of equality `E = (σ / 2) dE / dσ` of the
-differential inequality behind it.
+for every radius $`\sigma \ge 0` and every centre $`c`
+({forward}`TauCeti.SeibergWitten.setIntegral_ball_defect_le`,
+{forward}`TauCeti.SeibergWitten.sub_le_setIntegral_ball_defect`). For a centre on the base plane
+$`u_0 = 0`, and $`E_r(B_{\sigma}) = 2 \pi^2 m \sigma^2 + O(1 / r)` uniformly in $`\sigma`, the
+constant being the second moment of the vortex defect
+({forward}`TauCeti.SeibergWitten.abs_setIntegral_ball_defect_sub_le`). So the quadratic growth
+$`E_r(B_{\sigma}) \le C \sigma^2` of the defect energy, which Taubes's monotonicity inequality
+({module -checked}`TauCeti.Analysis.PDE.SeibergWitten.ZeroSet.Monotonicity`) propagates, is
+attained, with the constant $`2 \pi^2 m`; the leading term $`2 \pi^2 m \sigma^2` is the case of
+equality $`E = (\sigma / 2) \, dE / d\sigma` of the differential inequality behind it.
 
-**The curvature current.** The real curvature `F_r = -db_r` of the pulled-back connection is a
-multiple of `e₂ ∧ e₃`, so its wedge with a two-form `ζ`, read on the frame, only sees
-`ζ(e₀, e₁)` (`TauCeti.SeibergWitten.wedge_neg_extDeriv_normalConnection_apply`); for the vortex the
-coefficient is `(r / 4) (1 - |α_X(√(2r) z)|²)`, of integral `2 π m` over each normal plane. These
-densities concentrate on the base plane as `r → ∞`, so the curvature currents
-`T_r(ζ) = (2π)⁻¹ ∫ F_r ∧ ζ` converge to `m` times the current of integration over the base plane
-(`TauCeti.SeibergWitten.tendsto_integral_wedge_neg_extDeriv_normalConnection_dilateField`).
+*The curvature current.* The real curvature $`F_r = -db_r` of the pulled-back connection is a
+multiple of $`e_2 \land e_3`, so its wedge with a two-form $`\zeta`, read on the frame, only sees
+$`\zeta(e_0, e_1)` ({forward}`TauCeti.SeibergWitten.wedge_neg_extDeriv_normalConnection_apply`); for
+the vortex the coefficient is $`(r / 4) (1 - |\alpha_X(\sqrt{2r} z)|^2)`, of integral $`2 \pi m`
+over each normal plane. These densities concentrate on the base plane as $`r \to \infty`, so the
+curvature currents $`T_r(\zeta) = (2\pi)^{-1} \int F_r \wedge \zeta` converge to $`m` times the
+current of integration over the base plane
+({forward}`TauCeti.SeibergWitten.tendsto_integral_wedge_neg_extDeriv_normalConnection_dilateField`).
 
 ## Main results
 
-* `TauCeti.SeibergWitten.measurePreserving_baseNormalCoordHomeomorph`: the frame coordinates
-  `y ↦ (w(y), z(y))` preserve volume.
-* `TauCeti.SeibergWitten.map_baseCoord_inv_smul_normalCoord_volume`,
-  `TauCeti.SeibergWitten.integral_comp_baseCoord_inv_smul_normalCoord`: with the normal coordinate
-  dilated by `h⁻¹`, they carry the volume to `h²` times the volume of `ℂ × ℂ`.
-* `TauCeti.SeibergWitten.setIntegral_ball_comp_normalCoord`: the slice formula for integrals over
-  a ball of functions of the normal coordinate.
-* `TauCeti.SeibergWitten.setIntegral_ball_mul_abs_one_sub_norm_sq_eq`: the defect energy of a ball
-  for a section pulled back along the dilated normal coordinate, as an integral over the plane.
-* `TauCeti.SeibergWitten.setIntegral_ball_defect_le`,
-  `TauCeti.SeibergWitten.sub_le_setIntegral_ball_defect`: the two-sided bound for a vortex.
-* `TauCeti.SeibergWitten.abs_setIntegral_ball_defect_sub_le`: `E_r(B_σ) = 2 π² m σ² + O(1 / r)`
-  for balls centred on the base plane.
-* `TauCeti.SeibergWitten.wedge_neg_extDeriv_normalConnection_apply`: the curvature of a pulled-back
-  connection wedged with a two-form.
-* `TauCeti.SeibergWitten.tendsto_integral_wedge_neg_extDeriv_normalConnection_dilateField`: the
-  curvature currents converge to `m` times the base plane.
+* {forward}`TauCeti.SeibergWitten.measurePreserving_baseNormalCoordHomeomorph`: the frame
+  coordinates $`y \mapsto (w(y), z(y))` preserve volume.
+* {forward}`TauCeti.SeibergWitten.map_baseCoord_inv_smul_normalCoord_volume`,
+  {forward}`TauCeti.SeibergWitten.integral_comp_baseCoord_inv_smul_normalCoord`: with the normal
+  coordinate dilated by $`h^{-1}`, they carry the volume to $`h^2` times the volume of
+  $`\mathbb{C} \times \mathbb{C}`.
+* {forward}`TauCeti.SeibergWitten.setIntegral_ball_comp_normalCoord`: the slice formula for
+  integrals over a ball of functions of the normal coordinate.
+* {forward}`TauCeti.SeibergWitten.setIntegral_ball_mul_abs_one_sub_norm_sq_eq`: the defect energy of
+  a ball for a section pulled back along the dilated normal coordinate, as an integral over the
+  plane.
+* {forward}`TauCeti.SeibergWitten.setIntegral_ball_defect_le`,
+  {forward}`TauCeti.SeibergWitten.sub_le_setIntegral_ball_defect`: the two-sided bound for a vortex.
+* {forward}`TauCeti.SeibergWitten.abs_setIntegral_ball_defect_sub_le`:
+  $`E_r(B_{\sigma}) = 2 \pi^2 m \sigma^2 + O(1 / r)` for balls centred on the base plane.
+* {forward}`TauCeti.SeibergWitten.wedge_neg_extDeriv_normalConnection_apply`: the curvature of a
+  pulled-back connection wedged with a two-form.
+* {forward}`TauCeti.SeibergWitten.tendsto_integral_wedge_neg_extDeriv_normalConnection_dilateField`:
+  the curvature currents converge to $`m` times the base plane.
 
 ## References
 
-* C. H. Taubes, *SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves*,
+* C. H. Taubes, _SW ⇒ Gr: from the Seiberg–Witten equations to pseudo-holomorphic curves_,
   J. Amer. Math. Soc. 9 (1996), 845–918, Sections 3–5.
 -/
 
@@ -112,9 +124,9 @@ section Splitting
 
 variable [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V]
 
-/-- **The frame coordinates preserve volume**: `y ↦ (w(y), z(y))`, the base and normal
-coordinates of an orthonormal frame, carries the volume of `V` to the product Lebesgue measure on
-`ℂ × ℂ`. -/
+/-- *The frame coordinates preserve volume*: $`y \mapsto (w(y), z(y))`, the base and normal
+coordinates of an orthonormal frame, carries the volume of {lean}`V` to the product Lebesgue measure
+on $`\mathbb{C} \times \mathbb{C}`. -/
 theorem measurePreserving_baseNormalCoordHomeomorph :
     MeasurePreserving (baseNormalCoordHomeomorph e) volume volume := by
   have h : ⇑(baseNormalCoordHomeomorph e) = WithLp.ofLp ∘ baseNormalCoordEquiv e :=
@@ -123,7 +135,7 @@ theorem measurePreserving_baseNormalCoordHomeomorph :
   exact (WithLp.volume_preserving_ofLp ℂ ℂ).comp (baseNormalCoordEquiv e).measurePreserving
 
 omit [FiniteDimensional ℝ V] [MeasurableSpace V] [BorelSpace V] in
-/-- The frame coordinates with the normal coordinate dilated by `h⁻¹` are the frame coordinates
+/-- The frame coordinates with the normal coordinate dilated by $`h^{-1}` are the frame coordinates
 followed by the dilation of the normal factor. -/
 private theorem baseCoord_inv_smul_normalCoord_eq_comp (h : ℝ) :
     (fun y ↦ (baseCoord e y, h⁻¹ • normalCoord e y)) =
@@ -131,18 +143,19 @@ private theorem baseCoord_inv_smul_normalCoord_eq_comp (h : ℝ) :
   funext fun y ↦ by simp
 
 omit [FiniteDimensional ℝ V] in
-/-- The frame coordinates with the normal coordinate dilated by `h⁻¹ ≠ 0` form a measurable
-embedding of `V` into `ℂ × ℂ`. -/
+/-- The frame coordinates with the normal coordinate dilated by $`h^{-1} \ne 0` form a measurable
+embedding of {lean}`V` into $`\mathbb{C} \times \mathbb{C}`. -/
 private theorem measurableEmbedding_baseCoord_inv_smul_normalCoord {h : ℝ} (hh : h ≠ 0) :
     MeasurableEmbedding fun y ↦ (baseCoord e y, h⁻¹ • normalCoord e y) := by
   rw [baseCoord_inv_smul_normalCoord_eq_comp]
   exact ((Homeomorph.refl ℂ).prodCongr (Homeomorph.smulOfNeZero h⁻¹ (inv_ne_zero hh)))
     |>.measurableEmbedding.comp (baseNormalCoordHomeomorph e).measurableEmbedding
 
-/-- **The volume factor of the vortex coordinates.** For `h ≠ 0`, the coordinates
-`y ↦ (w(y), z(y) / h)`, in which the normal plane is dilated by `h⁻¹` and the base is not, carry
-the volume of `V` to `h²` times the product Lebesgue measure on `ℂ × ℂ`: the factor `h²` is the
-area element of the dilated normal plane, while the base keeps its unit scale. -/
+/-- *The volume factor of the vortex coordinates.* For $`h \ne 0`, the coordinates
+$`y \mapsto (w(y), z(y) / h)`, in which the normal plane is dilated by $`h^{-1}` and the base is
+not, carry the volume of {lean}`V` to $`h^2` times the product Lebesgue measure on
+$`\mathbb{C} \times \mathbb{C}`: the factor $`h^2` is the area element of the dilated normal plane,
+while the base keeps its unit scale. -/
 theorem map_baseCoord_inv_smul_normalCoord_volume {h : ℝ} (hh : h ≠ 0) :
     Measure.map (fun y ↦ (baseCoord e y, h⁻¹ • normalCoord e y)) volume =
       ENNReal.ofReal (h ^ 2) • (volume : Measure (ℂ × ℂ)) := by
@@ -155,19 +168,19 @@ theorem map_baseCoord_inv_smul_normalCoord_volume {h : ℝ} (hh : h ≠ 0) :
   congr 2
   simp only [inv_pow, inv_inv, abs_pow, sq_abs]
 
-/-- The frame coordinates with the normal coordinate dilated by `h⁻¹ ≠ 0` are quasi measure
-preserving: by `map_baseCoord_inv_smul_normalCoord_volume` they carry the volume to a multiple of
-the volume. -/
+/-- The frame coordinates with the normal coordinate dilated by $`h^{-1} \ne 0` are quasi measure
+preserving: by {name}`map_baseCoord_inv_smul_normalCoord_volume` they carry the volume to a multiple
+of the volume. -/
 theorem quasiMeasurePreserving_baseCoord_inv_smul_normalCoord {h : ℝ} (hh : h ≠ 0) :
     QuasiMeasurePreserving (fun y ↦ (baseCoord e y, h⁻¹ • normalCoord e y)) volume volume :=
   ⟨(measurableEmbedding_baseCoord_inv_smul_normalCoord e hh).measurable.aemeasurable, by
     rw [map_baseCoord_inv_smul_normalCoord_volume e hh]
     exact Measure.smul_absolutelyContinuous⟩
 
-/-- **Change of variables to the vortex coordinates.** For `h ≠ 0`, the integral over `V` of a
-function of `(w(y), z(y) / h)` is `h²` times its integral over `ℂ × ℂ`:
-`∫_V F(w(y), z(y) / h) dy = h² ∫_{ℂ × ℂ} F`. No integrability is needed: both sides vanish
-together when `F` is not integrable. -/
+/-- *Change of variables to the vortex coordinates.* For $`h \ne 0`, the integral over {lean}`V` of
+a function of $`(w(y), z(y) / h)` is $`h^2` times its integral over $`\mathbb{C} \times \mathbb{C}`:
+$`\int_V F(w(y), z(y) / h) dy = h^2 \int_{\mathbb{C} \times \mathbb{C}} F`. No integrability is
+needed: both sides vanish together when {lean}`F` is not integrable. -/
 theorem integral_comp_baseCoord_inv_smul_normalCoord {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {h : ℝ} (hh : h ≠ 0) (F : ℂ × ℂ → E) :
     ∫ y, F (baseCoord e y, h⁻¹ • normalCoord e y) = h ^ 2 • ∫ p, F p := by
@@ -175,11 +188,13 @@ theorem integral_comp_baseCoord_inv_smul_normalCoord {E : Type*} [NormedAddCommG
     map_baseCoord_inv_smul_normalCoord_volume e hh, integral_smul_measure,
     ENNReal.toReal_ofReal (sq_nonneg h)]
 
-/-- **The slice formula for a ball.** The integral over the ball of radius `σ ≥ 0` about `c` of a
-continuous function of the normal coordinate `z` is an integral over the normal plane, weighted by
-the area `π (σ² - |ζ - z(c)|²)` of the base slice of the ball at normal coordinate `ζ`:
+/-- *The slice formula for a ball.* The integral over the ball of radius $`\sigma \ge 0` about
+{lean}`c` of a continuous function of the normal coordinate $`z` is an integral over the normal
+plane, weighted by the area $`\pi (\sigma^2 - |\zeta - z(c)|^2)` of the base slice of the ball at
+normal coordinate $`\zeta`:
 
-`∫_{B_σ(c)} g(z(y)) dy = ∫_ℂ π max (σ² - |ζ - z(c)|²) 0 · g(ζ) dζ`. -/
+$`\int_{B_\sigma(c)} g(z(y)) \, dy = \int_{\mathbb{C}} \pi \max(\sigma^2 - |\zeta - z(c)|^2, 0) \cdot g(\zeta) \, d\zeta`.
+-/
 theorem setIntegral_ball_comp_normalCoord {g : ℂ → ℝ} (hg : Continuous g) (c : V) {σ : ℝ}
     (hσ : 0 ≤ σ) :
     ∫ y in ball c σ, g (normalCoord e y) =
@@ -238,14 +253,13 @@ section Defect
 
 variable [MeasurableSpace V] [BorelSpace V] [FiniteDimensional ℝ V]
 
-/-- **The defect energy of a ball for a section pulled back along the dilated normal coordinate.**
-For a continuous `α : ℂ → ℂ`, `r > 0` and `σ ≥ 0`, the defect energy of the ball `B_σ(c)` of the
-section `y ↦ α(√(2r) z(y))` is
+/-- *The defect energy of a ball for a section pulled back along the dilated normal coordinate.* For
+a continuous $`\alpha : \mathbb{C} \to \mathbb{C}`, $`r > 0` and $`\sigma \ge 0`, the defect energy
+of the ball $`B_{\sigma}(c)` of the section $`y \mapsto \alpha(\sqrt{2r} z(y))` is
 
-`(r / 4) ∫_{B_σ(c)} |1 - |α(√(2r) z(y))|²| dy
-  = (π / 8) ∫_ℂ max (σ² - |u - u₀|² / (2 r)) 0 · |1 - |α(u)|²| du`,
+$`(r / 4) \int_{B_\sigma(c)} |1 - |\alpha(\sqrt{2r} z(y))|^2| \, dy = (\pi / 8) \int_{\mathbb{C}} \max(\sigma^2 - |u - u_0|^2 / (2 r), 0) \cdot |1 - |\alpha(u)|^2| \, du`,
 
-with `u₀ = √(2r) z(c)`. -/
+with $`u_0 = \sqrt{2r} z(c)`. -/
 theorem setIntegral_ball_mul_abs_one_sub_norm_sq_eq {α : ℂ → ℂ} (hα : Continuous α) {r : ℝ}
     (hr : 0 < r) (c : V) {σ : ℝ} (hσ : 0 ≤ σ) :
     ∫ y in ball c σ, r / 4 * |1 - ‖α (√(2 * r) • normalCoord e y)‖ ^ 2| =
@@ -291,12 +305,12 @@ private theorem setIntegral_ball_defect_eq (hX : ContDiff ℝ 2 X)
   congr 2 with u
   rw [abs_of_nonneg (Vortex.one_sub_sq_norm_sectionValue_nonneg hX hsol hlim u)]
 
-/-- For `r ≥ 0` the weight `max (σ² - |u - u₀|² / (2 r)) 0` is at most `σ²`. -/
+/-- For $`r \ge 0` the weight $`\max(\sigma^2 - |u - u_0|^2 / (2 r), 0)` is at most $`\sigma^2`. -/
 private theorem max_sub_div_le {r : ℝ} (hr : 0 ≤ r) (σ : ℝ) (u u₀ : ℂ) :
     max (σ ^ 2 - ‖u - u₀‖ ^ 2 / (2 * r)) 0 ≤ σ ^ 2 :=
   max_le (sub_le_self _ (by positivity)) (sq_nonneg σ)
 
-/-- The weight `max (σ² - |u - u₀|² / (2 r)) 0` times the vortex defect is integrable. -/
+/-- The weight $`\max(\sigma^2 - |u - u_0|^2 / (2 r), 0)` times the vortex defect is integrable. -/
 private theorem integrable_max_mul_defect (hX : ContDiff ℝ 2 X)
     (hsol : ∀ z, Vortex.equation X z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (X z 2 ^ 2 + X z 3 ^ 2)) (cocompact ℂ) (𝓝 1)) {r : ℝ}
@@ -315,12 +329,12 @@ variable (hX : ContDiff ℝ 2 X) (hsol : ∀ z, Vortex.equation X z = 0)
   (hD : IsZeroMultiplicity (Vortex.sectionValue X) (Multiset.count · D))
 include hX hsol hlim hD
 
-/-- **Upper bound on the defect energy of a ball for the pulled-back vortex.** Let `X` be a `C²`
-plane vortex with `|α| → 1` at infinity and zero divisor `D` of degree `m`. Pulled back along the
-normal coordinate after dilation by `√(2r)`, `r > 0`, its defect energy on every ball of radius
-`σ` is at most `2 π² m σ²`:
+/-- *Upper bound on the defect energy of a ball for the pulled-back vortex.* Let {lean}`X` be a
+$`C^2` plane vortex with $`|\alpha| \to 1` at infinity and zero divisor {lean}`D` of degree $`m`.
+Pulled back along the normal coordinate after dilation by $`\sqrt{2r}`, $`r > 0`, its defect energy
+on every ball of radius {lean}`σ` is at most $`2 \pi^2 m \sigma^2`:
 
-`(r / 4) ∫_{B_σ(c)} |1 - |α|²| ≤ 2 π² m σ²`. -/
+$`(r / 4) \int_{B_\sigma(c)} |1 - |\alpha|^2| \le 2 \pi^2 m \sigma^2`. -/
 theorem setIntegral_ball_defect_le {r : ℝ} (hr : 0 < r) (c : V) (σ : ℝ) :
     ∫ y in ball c σ,
         r / 4 * |1 - ‖Vortex.sectionValue (Vortex.dilateField √(2 * r) X) (normalCoord e y)‖ ^ 2| ≤
@@ -340,12 +354,13 @@ theorem setIntegral_ball_defect_le {r : ℝ} (hr : 0 < r) (c : V) (σ : ℝ) :
   rw [integral_const_mul, hflux] at h
   nlinarith [Real.pi_pos]
 
-/-- **Lower bound on the defect energy of a ball for the pulled-back vortex.** Under the
-hypotheses of `TauCeti.SeibergWitten.setIntegral_ball_defect_le`, the defect energy of the ball of
-radius `σ ≥ 0` about `c` falls short of `2 π² m σ²` by at most `π / (16 r)` times the second
-moment of the vortex defect about `u₀ = √(2r) z(c)`:
+/-- *Lower bound on the defect energy of a ball for the pulled-back vortex.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.setIntegral_ball_defect_le`, the defect energy of the ball of radius
+$`\sigma \ge 0` about {lean}`c` falls short of $`2 \pi^2 m \sigma^2` by at most $`\pi / (16 r)`
+times the second moment of the vortex defect about $`u_0 = \sqrt{2r} z(c)`:
 
-`2 π² m σ² - (π / (16 r)) ∫ |u - u₀|² (1 - |α_X(u)|²) du ≤ (r / 4) ∫_{B_σ(c)} |1 - |α|²|`. -/
+$`2 \pi^2 m \sigma^2 - (\pi / (16 r)) \int |u - u_0|^2 (1 - |\alpha_X(u)|^2) \, du \le (r / 4) \int_{B_\sigma(c)} |1 - |\alpha|^2|`.
+-/
 theorem sub_le_setIntegral_ball_defect {r : ℝ} (hr : 0 < r) (c : V) {σ : ℝ} (hσ : 0 ≤ σ) :
     2 * π ^ 2 * D.card * σ ^ 2 - π / (16 * r) *
         ∫ u, ‖u - √(2 * r) • normalCoord e c‖ ^ 2 * (1 - ‖Vortex.sectionValue X u‖ ^ 2) ≤
@@ -378,14 +393,14 @@ theorem sub_le_setIntegral_ball_defect {r : ℝ} (hr : 0 < r) (c : V) {σ : ℝ}
         ring
     _ ≤ _ := by gcongr
 
-/-- **The defect energy of a ball centred on the base plane.** Under the hypotheses of
-`TauCeti.SeibergWitten.setIntegral_ball_defect_le`, if the centre `c` lies on the base plane,
-`z(c) = 0`, then for every radius `σ ≥ 0`
+/-- *The defect energy of a ball centred on the base plane.* Under the hypotheses of
+{name}`TauCeti.SeibergWitten.setIntegral_ball_defect_le`, if the centre {lean}`c` lies on the base
+plane, $`z(c) = 0`, then for every radius $`\sigma \ge 0`
 
-`|(r / 4) ∫_{B_σ(c)} |1 - |α|²| - 2 π² m σ²| ≤ (π / (16 r)) ∫ |u|² (1 - |α_X(u)|²) du`,
+$`\left|(r / 4) \int_{B_\sigma(c)} |1 - |\alpha|^2| - 2 \pi^2 m \sigma^2\right| \le (\pi / (16 r)) \int |u|^2 (1 - |\alpha_X(u)|^2) \, du`,
 
-so `E_r(B_σ(c)) = 2 π² m σ² + O(1 / r)` uniformly in `σ`, with the second moment of the vortex
-defect as constant. -/
+so $`E_r(B_{\sigma}(c)) = 2 \pi^2 m \sigma^2 + O(1 / r)` uniformly in {lean}`σ`, with the second
+moment of the vortex defect as constant. -/
 theorem abs_setIntegral_ball_defect_sub_le {r : ℝ} (hr : 0 < r) {c : V}
     (hc : normalCoord e c = 0) {σ : ℝ} (hσ : 0 ≤ σ) :
     |(∫ y in ball c σ,
@@ -406,10 +421,10 @@ end Defect
 
 /-! ### Concentration of the curvature density -/
 
-/-- **Concentration along the normal plane.** If `f ≥ 0` has integral `16 π m`, `m > 0`, and
-`|u|² f(u) → 0` at infinity, then the measures `(r / 4) f(√(2r) n) dn` concentrate at `0` with
-mass `2 π m`: against a continuous compactly supported `Ψ`,
-`(2π)⁻¹ ∫ (r / 4) f(√(2r) n) Ψ(n) dn → m Ψ(0)` as `r → ∞`. -/
+/-- *Concentration along the normal plane.* If $`f \ge 0` has integral $`16 \pi m`, $`m > 0`, and
+$`|u|^2 f(u) \to 0` at infinity, then the measures $`(r / 4) f(\sqrt{2r} n) dn` concentrate at $`0`
+with mass $`2 \pi m`: against a continuous compactly supported {lean}`Ψ`,
+$`(2\pi)^{-1} \int (r / 4) f(\sqrt{2r} n) \Psi(n) \, dn \to m \Psi(0)` as $`r \to \infty`. -/
 private theorem tendsto_integral_mul_comp_sqrt_smul_mul {f Ψ : ℂ → ℝ} {m : ℝ} (hm : 0 < m)
     (hnn : ∀ u, 0 ≤ f u) (hflux : ∫ u, f u = 16 * π * m)
     (hdecay : Tendsto (fun u ↦ ‖u‖ ^ 2 * f u) (cocompact ℂ) (𝓝 0)) (hΨ : Continuous Ψ)
@@ -438,8 +453,9 @@ private theorem tendsto_integral_mul_comp_sqrt_smul_mul {f Ψ : ℂ → ℝ} {m 
 
 /-! ### The curvature current -/
 
-/-- The base component `ζ(e₀, e₁)` of a continuous compactly supported two-form, read on `ℂ × ℂ`
-through the frame coordinates, is continuous and compactly supported. -/
+/-- The base component $`\zeta(e_0, e_1)` of a continuous compactly supported two-form, read on
+$`\mathbb{C} \times \mathbb{C}` through the frame coordinates, is continuous and compactly
+supported. -/
 private theorem continuous_and_hasCompactSupport_apply_baseNormalCoordHomeomorph_symm
     {ζ : V → V [⋀^Fin 2]→L[ℝ] ℝ} (hζ : Continuous ζ) (hζc : HasCompactSupport ζ) :
     Continuous (fun p ↦ ζ ((baseNormalCoordHomeomorph e).symm p) ![e 0, e 1]) ∧
@@ -457,11 +473,11 @@ variable [Fact (finrank ℝ V = 4)] {o : Orientation ℝ V (Fin 4)}
 attribute [local instance] finiteDimensional_of_finrank_four
 
 include he in
-/-- **The curvature current of a pulled-back connection.** For the connection pulled back from a
-plane field `x` along the normal coordinate, the real curvature `F = -db` wedged with a two-form
-`ζ` and evaluated on a positively oriented orthonormal frame is
-`(F ∧ ζ)(e₀, e₁, e₂, e₃) = -(∂₁ b₂ - ∂₂ b₁)(z) ζ(e₀, e₁)`: the curvature current pairs `ζ` only with
-its component along the base plane. -/
+/-- *The curvature current of a pulled-back connection.* For the connection pulled back from a plane
+field {lean}`x` along the normal coordinate, the real curvature $`F = -db` wedged with a two-form
+{lean}`ζ` and evaluated on a positively oriented orthonormal frame is
+$`(F \wedge \zeta)(e_0, e_1, e_2, e_3) = -(\partial_1 b_2 - \partial_2 b_1)(z) \, \zeta(e_0, e_1)`:
+the curvature current pairs {lean}`ζ` only with its component along the base plane. -/
 theorem wedge_neg_extDeriv_normalConnection_apply {x : ℂ → EuclideanSpace ℝ (Fin 4)} {y : V}
     (hx : DifferentiableAt ℝ x (normalCoord e y)) (ζ : V [⋀^Fin 2]→L[ℝ] ℝ) :
     (-extDeriv (normalConnection e x) y).wedge ζ (e ∘ finCongr (hkl.trans Fact.out)) =
@@ -474,9 +490,9 @@ theorem wedge_neg_extDeriv_normalConnection_apply {x : ℂ → EuclideanSpace �
 variable [MeasurableSpace V] [BorelSpace V] {X : ℂ → EuclideanSpace ℝ (Fin 4)} {D : Multiset ℂ}
 
 include hkl he in
-/-- For `r > 0` the curvature current of the pulled-back vortex is an integral over the normal
-plane of the density `(r / 4) (1 - |α_X(√(2r) n)|²)` against the integral of `ζ(e₀, e₁)` along the
-base. -/
+/-- For $`r > 0` the curvature current of the pulled-back vortex is an integral over the normal
+plane of the density $`(r / 4) (1 - |\alpha_X(\sqrt{2r} n)|^2)` against the integral of
+$`\zeta(e_0, e_1)` along the base. -/
 private theorem integral_wedge_neg_extDeriv_normalConnection_dilateField_eq (hX : ContDiff ℝ 2 X)
     (hsol : ∀ z, Vortex.equation X z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (X z 2 ^ 2 + X z 3 ^ 2)) (cocompact ℂ) (𝓝 1))
@@ -519,15 +535,17 @@ private theorem integral_wedge_neg_extDeriv_normalConnection_dilateField_eq (hX 
   exact integral_const_mul _ _
 
 include hkl he in
-/-- **The curvature currents of the pulled-back vortex converge to the base plane with
-multiplicity `m`.** Let `X` be a `C²` plane vortex with `|α| → 1` at infinity and zero divisor `D`
-of degree `m`, and pull it back along the normal coordinate after dilation by `√(2r)`. The
-curvature currents `T_r(ζ) = (2π)⁻¹ ∫ F_r ∧ ζ`, with `F_r = -db_r` the real curvature of the
-pulled-back connection and top-degree coefficients read on the positively oriented orthonormal
-frame `e`, converge as `r → ∞` to `m` times the current of integration over the base plane
-`ℂ × {0}`, oriented by `(e₀, e₁)`: for every continuous compactly supported two-form `ζ`,
+/-- *The curvature currents of the pulled-back vortex converge to the base plane with multiplicity
+$`m`.* Let {lean}`X` be a $`C^2` plane vortex with $`|\alpha| \to 1` at infinity and zero divisor
+{lean}`D` of degree $`m`, and pull it back along the normal coordinate after dilation by
+$`\sqrt{2r}`. The curvature currents $`T_r(\zeta) = (2\pi)^{-1} \int F_r \wedge \zeta`, with
+$`F_r = -db_r` the real curvature of the pulled-back connection and top-degree coefficients read on
+the positively oriented orthonormal frame {lean}`e`, converge as $`r \to \infty` to $`m` times the
+current of integration over the base plane $`\mathbb{C} \times \{0\}`, oriented by $`(e_0, e_1)`:
+for every continuous compactly supported two-form {lean}`ζ`,
 
-`T_r(ζ) → m ∫_ℂ ζ(Re w e₀ + Im w e₁)(e₀, e₁) dw`. -/
+$`T_r(\zeta) \to m \int_{\mathbb{C}} \zeta(\operatorname{Re} w e_0 + \operatorname{Im} w e_1)(e_0, e_1) dw`.
+-/
 theorem tendsto_integral_wedge_neg_extDeriv_normalConnection_dilateField (hX : ContDiff ℝ 2 X)
     (hsol : ∀ z, Vortex.equation X z = 0)
     (hlim : Tendsto (fun z ↦ 4 * (X z 2 ^ 2 + X z 3 ^ 2)) (cocompact ℂ) (𝓝 1))

@@ -7,74 +7,90 @@ module
 
 public import TauCeti.Analysis.PDE.Vortex.Dilation.Coupled.GaugeFixedOperator
 import TauCeti.Analysis.Sobolev.BesselPotential.LineDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of the coupled gauge-fixed vortex operator on the Sobolev scale
 
-A field `x = (b₁, b₂, p, q)` represents the connection `a = i (b₁ ds + b₂ dt)` and the section
-`α = 2 (p + i q)`. At coupling `c` the gauge-fixed linearization `L_c`
-(`TauCeti.Vortex.coupledGaugeFixedOperator c`) of the plane vortex equation
-`∂bar_a α = 0`, `*iF_a = c (1 - |α|²) / 8` has, for the coefficient metric
-`|δb|² + c |δα|² / 4` (`TauCeti.Vortex.coupledMetric c`) on the variations and on the target
-alike, the formal adjoint `L_c^†` (`TauCeti.Vortex.coupledGaugeFixedAdjoint c`). On the normal
-plane of a pseudoholomorphic curve the equation arises at coupling `c = 2 r = λ²`, and the inverse
-of `L_c L_c^†` is the one controlled by the rescaled norms of Taubes's gluing construction. The
-operator `L_c` is realized on the affine Sobolev field spaces `A_m^(k+1) = x_m + H^(k+1)(ℂ)⁴` by
-`TauCeti.Vortex.sobolevScaleCoupledGaugeFixedOperator`. This file does the same for `L_c^†`.
+A field $`x = (b_1, b_2, p, q)` represents the connection $`a = i (b_1 \, ds + b_2 \, dt)` and the
+section $`\alpha = 2 (p + i q)`. At coupling $`c` the gauge-fixed linearization $`L_c`
+({forward_lean}`TauCeti.Vortex.coupledGaugeFixedOperator c`) of the plane vortex equation
+$`\bar\partial_a \alpha = 0`, $`{*}iF_a = c (1 - |\alpha|^2) / 8` has, for the coefficient metric
+$`|\delta b|^2 + c |\delta\alpha|^2 / 4` ({forward_lean}`TauCeti.Vortex.coupledMetric c`) on the
+variations and on the target alike, the formal adjoint $`L_c^\dagger`
+({forward_lean}`TauCeti.Vortex.coupledGaugeFixedAdjoint c`). On the normal plane of a
+pseudoholomorphic curve the equation arises at coupling $`c = 2 r = \lambda^2`, and the inverse of
+$`L_c L_c^\dagger` is the one controlled by the rescaled norms of Taubes's gluing construction. The
+operator $`L_c` is realized on the affine Sobolev field spaces
+$`A_m^{k+1} = x_m + H^{k+1}(\mathbb{C})^4` by
+{name}`TauCeti.Vortex.sobolevScaleCoupledGaugeFixedOperator`. This file does the same for
+$`L_c^\dagger`.
 
-* **The Sobolev realization.** For `k ≥ 1` and complexified coordinates `y ∈ H^(k+1)(ℂ)⁴` of
-  `x_m + y`, `TauCeti.Vortex.sobolevScaleCoupledGaugeFixedAdjoint f m c hk y` is the bounded
-  operator `L_c^† : H^(k+1)(ℂ)⁴ → H^k(ℂ)⁴`. Its two connection rows are
-  `-∂₁ η₀ - ∂₂ η₁ + c (p η₃ - q η₂)` and `-∂₂ η₀ + ∂₁ η₁ - c (p η₂ + q η₃)`, and its two section
-  rows, which do not depend on `c`, are those of the normalized adjoint
-  `TauCeti.Vortex.gaugeFixedAdjoint`. On complexified coordinates of real fields it computes the
-  pointwise operator `coupledGaugeFixedAdjoint c` almost everywhere
-  (`TauCeti.Vortex.coeFn_inclusionLp_sobolevScaleCoupledGaugeFixedAdjoint_ae_eq`).
-* **Duality.** When the coordinates `y` are real, `L_c` and `L_c^†` are adjoint for the `L²`
-  pairing weighted by the coefficient metric, `⟨L_c h, η⟩_c = ⟨h, L_c^† η⟩_c` with the weights
-  `(1, 1, c, c)` on the four coordinates, for all `h, η ∈ H^(k+1)(ℂ)⁴`
-  (`TauCeti.Vortex.sum_mul_inner_sobolevScaleCoupledGaugeFixedOperator_eq`). Derivatives are
-  skew-adjoint on `H^(k+1)(ℂ)`
-  (`BesselPotentialSpace.inner_inclusionLp_lineDerivCLM_right_eq_neg_left`), and multiplication by
-  a real coordinate of the field is self-adjoint
-  (`TauCeti.Vortex.inner_inclusionLp_fieldMulCLM_right_eq_left`). This is the Sobolev counterpart
-  of the pointwise Green identity `TauCeti.Vortex.coupledMetric_coupledGaugeFixedOperator_eq`.
-* **Dilation.** For `t > 0`, the dilation `z ↦ t • z` of fields
-  (`TauCeti.Vortex.SobolevFieldSpace.dilate`) acts on the coordinates of a variation by
-  `η_j ↦ c_j D_t η_j`, where `D_t` is the dilation `u ↦ u (t • ·)` of `H^s(ℂ)`
-  (`BesselPotentialSpace.dilate`) and `c_j = ![t, t, 1, 1] j`. Changing the coupling from `c` to
-  `t² c`, the adjoint has the row weights `(t², t², t, t)` of the operator
-  (`TauCeti.Vortex.SobolevFieldSpace.sobolevScaleCoupledGaugeFixedAdjoint_subRef_dilate`):
+* *The Sobolev realization.* For $`k \ge 1` and complexified coordinates
+  $`y \in H^{k+1}(\mathbb{C})^4` of $`x_m + y`,
+  {forward}`TauCeti.Vortex.sobolevScaleCoupledGaugeFixedAdjoint` applied to $`f`, $`m`, $`c`, the
+  hypothesis hk and $`y` is the bounded operator
+  $`L_c^\dagger : H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})^4`. Its two connection rows are
+  $`-\partial_1 \eta_0 - \partial_2 \eta_1 + c (p \eta_3 - q \eta_2)` and
+  $`-\partial_2 \eta_0 + \partial_1 \eta_1 - c (p \eta_2 + q \eta_3)`, and its two section rows,
+  which do not depend on $`c`, are those of the normalized adjoint
+  {name}`TauCeti.Vortex.gaugeFixedAdjoint`. On complexified coordinates of real fields it computes
+  the pointwise operator
+  {forward_lean (ns := TauCeti.Vortex.SobolevFieldSpace)}`coupledGaugeFixedAdjoint c` almost
+  everywhere
+  ({forward}`TauCeti.Vortex.coeFn_inclusionLp_sobolevScaleCoupledGaugeFixedAdjoint_ae_eq`).
+* *Duality.* When the coordinates $`y` are real, $`L_c` and $`L_c^\dagger` are adjoint for the
+  $`L^2` pairing weighted by the coefficient metric,
+  $`\langle L_c h, \eta\rangle_c = \langle h, L_c^\dagger \eta\rangle_c` with the weights
+  $`(1, 1, c, c)` on the four coordinates, for all $`h, \eta \in H^{k+1}(\mathbb{C})^4`
+  ({forward}`TauCeti.Vortex.sum_mul_inner_sobolevScaleCoupledGaugeFixedOperator_eq`). Derivatives
+  are skew-adjoint on $`H^{k+1}(\mathbb{C})`
+  ({name}`BesselPotentialSpace.inner_inclusionLp_lineDerivCLM_right_eq_neg_left`), and
+  multiplication by a real coordinate of the field is self-adjoint
+  ({name}`TauCeti.Vortex.inner_inclusionLp_fieldMulCLM_right_eq_left`). This is the Sobolev
+  counterpart of the pointwise Green identity
+  {name}`TauCeti.Vortex.coupledMetric_coupledGaugeFixedOperator_eq`.
+* *Dilation.* For $`t > 0`, the dilation $`z \mapsto t \cdot z` of fields
+  ({name}`TauCeti.Vortex.SobolevFieldSpace.dilate`) acts on the coordinates of a variation by
+  $`\eta_j \mapsto c_j D_t \eta_j`, where $`D_t` is the dilation $`u \mapsto u (t \cdot \cdot)` of
+  $`H^s(\mathbb{C})` ({name}`BesselPotentialSpace.dilate`) and $`c_j = (t, t, 1, 1)_j`. Changing the
+  coupling from $`c` to $`t^2 c`, the adjoint has the row weights $`(t^2, t^2, t, t)` of the
+  operator
+  ({forward}`TauCeti.Vortex.SobolevFieldSpace.sobolevScaleCoupledGaugeFixedAdjoint_subRef_dilate`):
 
-  `L_(t² c)^†(x(t •)) (c_j D_t η_j) = (t² D_t (L_c^† η)₀, t² D_t (L_c^† η)₁, t D_t (L_c^† η)₂,
-    t D_t (L_c^† η)₃)`.
+  $`L_{t^2 c}^\dagger(x(t \cdot))(c_j D_t \eta_j) = (t^2 D_t (L_c^\dagger \eta)_0, t^2 D_t (L_c^\dagger \eta)_1, t D_t (L_c^\dagger \eta)_2, t D_t (L_c^\dagger \eta)_3)`.
 
   This is the Sobolev counterpart of the pointwise scaling
-  `TauCeti.Vortex.coupledGaugeFixedAdjoint_dilateField`. For a field at coupling one, such as a
-  plane vortex in the coordinate `w`, its dilate is a field at coupling `t²`
-  (`TauCeti.Vortex.SobolevFieldSpace.sobolevScaleCoupledGaugeFixedAdjoint_sq_subRef_dilate`); for
-  `t = √(2 r)` this compares the adjoint of the coupled operator in the physical coordinate with
-  that of the plane vortex.
+  {name}`TauCeti.Vortex.coupledGaugeFixedAdjoint_dilateField`. For a field at coupling one, such as
+  a plane vortex in the coordinate $`w`, its dilate is a field at coupling $`t^2`
+  ({forward}`TauCeti.Vortex.SobolevFieldSpace.sobolevScaleCoupledGaugeFixedAdjoint_sq_subRef_dilate`);
+  for $`t = \sqrt{2 r}` this compares the adjoint of the coupled operator in the physical coordinate
+  with that of the plane vortex.
 
 ## Main definitions
 
-* `TauCeti.Vortex.sobolevScaleCoupledGaugeFixedAdjoint`: the formal adjoint of the coupled
-  gauge-fixed operator, `H^(k+1)(ℂ)⁴ → H^k(ℂ)⁴`.
+* {forward}`TauCeti.Vortex.sobolevScaleCoupledGaugeFixedAdjoint`: the formal adjoint of the coupled
+  gauge-fixed operator, $`H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})^4`.
 
 ## Main results
 
-* `TauCeti.Vortex.coeFn_inclusionLp_sobolevScaleCoupledGaugeFixedAdjoint_ae_eq`: on real fields, the
-  Sobolev operator computes `coupledGaugeFixedAdjoint c`.
-* `TauCeti.Vortex.sum_mul_inner_sobolevScaleCoupledGaugeFixedOperator_eq`: it is the adjoint of
-  `sobolevScaleCoupledGaugeFixedOperator` for the `L²` pairing of the coefficient metric.
-* `TauCeti.Vortex.SobolevFieldSpace.sobolevScaleCoupledGaugeFixedAdjoint_subRef_dilate`: the
-  dilation law with row weights `(t², t², t, t)`.
+* {forward}`TauCeti.Vortex.coeFn_inclusionLp_sobolevScaleCoupledGaugeFixedAdjoint_ae_eq`: on real
+  fields, the Sobolev operator computes
+  {forward_lean (ns := TauCeti.Vortex.SobolevFieldSpace)}`coupledGaugeFixedAdjoint c`.
+* {forward}`TauCeti.Vortex.sum_mul_inner_sobolevScaleCoupledGaugeFixedOperator_eq`: it is the
+  adjoint of
+  {forward_lean (ns := TauCeti.Vortex.SobolevFieldSpace)}`sobolevScaleCoupledGaugeFixedOperator` for
+  the $`L^2` pairing of the coefficient metric.
+* {forward}`TauCeti.Vortex.SobolevFieldSpace.sobolevScaleCoupledGaugeFixedAdjoint_subRef_dilate`:
+  the dilation law with row weights $`(t^2, t^2, t, t)`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334 (the rescaling to the vortex coordinate).
 -/
 
@@ -92,17 +108,16 @@ variable {f : ContDiffBump (0 : ℝ)} {m k : ℕ} {t : ℝ}
 /-! ### The coupled adjoint between Sobolev spaces -/
 
 variable (f m) in
-/-- **The formal adjoint of the coupled gauge-fixed operator between Sobolev spaces.** For
-`k ≥ 1` and complexified coordinates `y ∈ H^(k+1)(ℂ)⁴`, the complexified formal adjoint `L_c^†`
-(`TauCeti.Vortex.coupledGaugeFixedAdjoint c`) at `x_m + y`, as a bounded operator
-`H^(k+1)(ℂ)⁴ → H^k(ℂ)⁴`. Writing `X_a` for multiplication by the coordinate `a` of `x_m + y`, it
-sends `η` to
-`(-∂₁ η₀ - ∂₂ η₁ + c (X₂ η₃ - X₃ η₂), -∂₂ η₀ + ∂₁ η₁ - c (X₂ η₂ + X₃ η₃),
-  -∂₁ η₂ - ∂₂ η₃ - X₁ η₂ + X₀ η₃ - X₃ η₀ + X₂ η₁,
-  -∂₁ η₃ + ∂₂ η₂ - X₀ η₂ - X₁ η₃ + X₂ η₀ + X₃ η₁)`.
+/-- *The formal adjoint of the coupled gauge-fixed operator between Sobolev spaces.* For $`k \ge 1`
+and complexified coordinates $`y \in H^{k+1}(\mathbb{C})^4`, the complexified formal adjoint
+$`L_c^\dagger` ({lean}`TauCeti.Vortex.coupledGaugeFixedAdjoint c`) at $`x_m + y`, as a bounded
+operator $`H^{k+1}(\mathbb{C})^4 \to H^k(\mathbb{C})^4`. Writing $`X_a` for multiplication by the
+coordinate $`a` of $`x_m + y`, it sends $`\eta` to
+$`(-\partial_1 \eta_0 - \partial_2 \eta_1 + c (X_2 \eta_3 - X_3 \eta_2), -\partial_2 \eta_0 + \partial_1 \eta_1 - c (X_2 \eta_2 + X_3 \eta_3), -\partial_1 \eta_2 - \partial_2 \eta_3 - X_1 \eta_2 + X_0 \eta_3 - X_3 \eta_0 + X_2 \eta_1, -\partial_1 \eta_3 + \partial_2 \eta_2 - X_0 \eta_2 - X_1 \eta_3 + X_2 \eta_0 + X_3 \eta_1)`.
 It acts on complexified coordinates and is distinct from the realization
-`TauCeti.Vortex.sobolevGaugeFixedAdjoint : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the normalized adjoint with an
-`L∞` coefficient. -/
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Sobolev.Adjoint.Basic")}`TauCeti.Vortex.sobolevGaugeFixedAdjoint`,
+a map $`H^1(\mathbb{C})^4 \to L^2(\mathbb{C}; \mathbb{R}^4)`, of the normalized adjoint with an
+$`L^\infty` coefficient. -/
 def sobolevScaleCoupledGaugeFixedAdjoint (c : ℝ) (hk : 1 ≤ k) (y : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     (Fin 4 → H^{(k : ℝ) + 1}(ℂ)) →L[ℂ] (Fin 4 → H^{(k : ℝ)}(ℂ)) :=
   let D (v : ℂ) (b : Fin 4) : (Fin 4 → H^{(k : ℝ) + 1}(ℂ)) →L[ℂ] H^{(k : ℝ)}(ℂ) :=
@@ -118,7 +133,7 @@ section apply
 
 variable (c : ℝ) (hk : 1 ≤ k) (y η : Fin 4 → H^{(k : ℝ) + 1}(ℂ))
 
-/-- The first connection row of `sobolevScaleCoupledGaugeFixedAdjoint`. -/
+/-- The first connection row of {name}`sobolevScaleCoupledGaugeFixedAdjoint`. -/
 @[simp]
 theorem sobolevScaleCoupledGaugeFixedAdjoint_apply_zero :
     sobolevScaleCoupledGaugeFixedAdjoint f m c hk y η 0 =
@@ -127,7 +142,7 @@ theorem sobolevScaleCoupledGaugeFixedAdjoint_apply_zero :
         (c : ℂ) • (fieldMulCLM f m hk y 2 (η 3) - fieldMulCLM f m hk y 3 (η 2)) :=
   (rfl)
 
-/-- The second connection row of `sobolevScaleCoupledGaugeFixedAdjoint`. -/
+/-- The second connection row of {name}`sobolevScaleCoupledGaugeFixedAdjoint`. -/
 @[simp]
 theorem sobolevScaleCoupledGaugeFixedAdjoint_apply_one :
     sobolevScaleCoupledGaugeFixedAdjoint f m c hk y η 1 =
@@ -136,8 +151,8 @@ theorem sobolevScaleCoupledGaugeFixedAdjoint_apply_one :
         (c : ℂ) • (fieldMulCLM f m hk y 2 (η 2) + fieldMulCLM f m hk y 3 (η 3)) :=
   (rfl)
 
-/-- The real section row of `sobolevScaleCoupledGaugeFixedAdjoint`, which does not depend on the
-coupling. -/
+/-- The real section row of {name}`sobolevScaleCoupledGaugeFixedAdjoint`, which does not depend on
+the coupling. -/
 @[simp]
 theorem sobolevScaleCoupledGaugeFixedAdjoint_apply_two :
     sobolevScaleCoupledGaugeFixedAdjoint f m c hk y η 2 =
@@ -147,8 +162,8 @@ theorem sobolevScaleCoupledGaugeFixedAdjoint_apply_two :
         fieldMulCLM f m hk y 3 (η 0) + fieldMulCLM f m hk y 2 (η 1) :=
   (rfl)
 
-/-- The imaginary section row of `sobolevScaleCoupledGaugeFixedAdjoint`, which does not depend on
-the coupling. -/
+/-- The imaginary section row of {name}`sobolevScaleCoupledGaugeFixedAdjoint`, which does not depend
+on the coupling. -/
 @[simp]
 theorem sobolevScaleCoupledGaugeFixedAdjoint_apply_three :
     sobolevScaleCoupledGaugeFixedAdjoint f m c hk y η 3 =
@@ -160,10 +175,10 @@ theorem sobolevScaleCoupledGaugeFixedAdjoint_apply_three :
 
 end apply
 
-/-- **The Sobolev coupled adjoint computes the pointwise one.** If the coordinates of `u` and `w`
-are almost everywhere those of the real fields `y` and `η`, with `η` of class `C¹`, then
-`sobolevScaleCoupledGaugeFixedAdjoint f m c hk u w` is almost everywhere the formal adjoint
-`coupledGaugeFixedAdjoint c (x_m + y) η`. -/
+/-- *The Sobolev coupled adjoint computes the pointwise one.* If the coordinates of {lean}`u` and
+{lean}`w` are almost everywhere those of the real fields {lean}`y` and {lean}`η`, with {lean}`η` of
+class $`C^1`, then {lean}`sobolevScaleCoupledGaugeFixedAdjoint f m c hk u w` is almost everywhere
+the formal adjoint $`\operatorname{coupledGaugeFixedAdjoint}(c, x_m + y, \eta)`. -/
 theorem coeFn_inclusionLp_sobolevScaleCoupledGaugeFixedAdjoint_ae_eq (c : ℝ) (hk : 1 ≤ k)
     {u w : Fin 4 → H^{(k : ℝ) + 1}(ℂ)} {y η : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : ∀ a, ⇑(inclusionLp (by positivity) (u a)) =ᵐ[volume] fun z ↦ (y z a : ℂ))
@@ -216,11 +231,13 @@ theorem coeFn_inclusionLp_sobolevScaleCoupledGaugeFixedAdjoint_ae_eq (c : ℝ) (
 
 /-! ### Duality -/
 
-/-- **The coupled adjoint is the `L²` adjoint of the coupled operator for the coefficient
-metric.** If the coordinates of `u` are almost everywhere those of the real field `y`, then for all
-`h, η ∈ H^(k+1)(ℂ)⁴`, `⟨L_c h, η⟩_c = ⟨h, L_c^† η⟩_c`, where `⟨·, ·⟩_c` is the sum of the `L²`
-inner products of the four coordinates with the weights `(1, 1, c, c)` of the coefficient metric
-`coupledMetric c`, on the target of `L_c` as on its domain. -/
+/-- *The coupled adjoint is the $`L^2` adjoint of the coupled operator for the coefficient metric.*
+If the coordinates of {lean}`u` are almost everywhere those of the real field {lean}`y`, then for
+all $`h, \eta \in H^{k+1}(\mathbb{C})^4`,
+$`\langle L_c h, \eta\rangle_c = \langle h, L_c^\dagger \eta\rangle_c`, where
+$`\langle\cdot, \cdot\rangle_c` is the sum of the $`L^2` inner products of the four coordinates with
+the weights $`(1, 1, c, c)` of the coefficient metric {lean}`coupledMetric c`, on the target of
+$`L_c` as on its domain. -/
 theorem sum_mul_inner_sobolevScaleCoupledGaugeFixedOperator_eq (c : ℝ) (hk : 1 ≤ k)
     {u : Fin 4 → H^{(k : ℝ) + 1}(ℂ)} {y : ℂ → EuclideanSpace ℝ (Fin 4)}
     (hu : ∀ a, ⇑(inclusionLp (by positivity) (u a)) =ᵐ[volume] fun z ↦ (y z a : ℂ))
@@ -252,11 +269,12 @@ namespace SobolevFieldSpace
 
 /-! ### Dilation of the coupled adjoint -/
 
-/-- **The dilation of the coupled adjoint.** For `t > 0`, the formal adjoint of the coupled
-gauge-fixed operator at coupling `t² c`, at the coordinates of the dilated field `x(t •)` and on
-the dilated variation `c_j D_t η_j` (with `c_j = ![t, t, 1, 1] j`), is the dilate of the adjoint at
-coupling `c` at `x` on `η`, with its two connection rows multiplied by `t²` and its two section
-rows by `t`. This is the Sobolev counterpart of `coupledGaugeFixedAdjoint_dilateField`. -/
+/-- *The dilation of the coupled adjoint.* For $`t > 0`, the formal adjoint of the coupled
+gauge-fixed operator at coupling $`t^2 c`, at the coordinates of the dilated field $`x(t \cdot)` and
+on the dilated variation $`c_j D_t \eta_j` (with $`c_j = (t, t, 1, 1)_j`), is the dilate of the
+adjoint at coupling {lean}`c` at {lean}`x` on {lean}`η`, with its two connection rows multiplied by
+$`t^2` and its two section rows by {lean}`t`. This is the Sobolev counterpart of
+{name}`coupledGaugeFixedAdjoint_dilateField`. -/
 theorem sobolevScaleCoupledGaugeFixedAdjoint_subRef_dilate (c : ℝ) (hk : 1 ≤ k) (ht : 0 < t)
     (x : SobolevFieldSpace f m ((k : ℝ) + 1)) (η : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     sobolevScaleCoupledGaugeFixedAdjoint f m (t ^ 2 * c) hk (subRef (dilate ht x))
@@ -277,11 +295,11 @@ theorem sobolevScaleCoupledGaugeFixedAdjoint_subRef_dilate (c : ℝ) (hk : 1 ≤
     push_cast <;>
     module
 
-/-- **The coupled adjoint of a dilated field at coupling one.** For `t > 0`, the formal adjoint at
-coupling `t²`, at the coordinates of the dilated field `x(t •)` and on the dilated variation
-`c_j D_t η_j`, is the dilate of the adjoint at coupling one at `x` on `η`, with row weights
-`(t², t², t, t)`. For `t = √(2 r)` this compares the adjoint of the gauge-fixed operator at
-coupling `2 r` in the physical coordinate with that of the plane vortex equation. -/
+/-- *The coupled adjoint of a dilated field at coupling one.* For $`t > 0`, the formal adjoint at
+coupling $`t^2`, at the coordinates of the dilated field $`x(t \cdot)` and on the dilated variation
+$`c_j D_t \eta_j`, is the dilate of the adjoint at coupling one at {lean}`x` on {lean}`η`, with row
+weights $`(t^2, t^2, t, t)`. For $`t = \sqrt{2 r}` this compares the adjoint of the gauge-fixed
+operator at coupling $`2 r` in the physical coordinate with that of the plane vortex equation. -/
 theorem sobolevScaleCoupledGaugeFixedAdjoint_sq_subRef_dilate (hk : 1 ≤ k) (ht : 0 < t)
     (x : SobolevFieldSpace f m ((k : ℝ) + 1)) (η : Fin 4 → H^{(k : ℝ) + 1}(ℂ)) :
     sobolevScaleCoupledGaugeFixedAdjoint f m (t ^ 2) hk (subRef (dilate ht x))

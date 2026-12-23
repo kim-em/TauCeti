@@ -12,111 +12,125 @@ public import TauCeti.Analysis.PDE.Vortex.Isometry
 public import TauCeti.Analysis.PDE.Vortex.RigidMotion
 import TauCeti.Analysis.Polynomial.Monic.OfCoeff
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translation, rotation and line-frame laws of the plane vortex family and its splitting
 
-Taubes's plane vortex with zero divisor the roots of a polynomial `P` is the field
-`x_P = TauCeti.Vortex.polynomialVortex P`, reconstructed from the amplitude `u₀ + w_P` and the
-section `P`, where `u₀ = -log (1 + ‖P‖²) / 2` is the background amplitude and `w_P` the smooth
-reduced solution. For `c ∈ ℂᵐ` the normalized vortex `y_c = TauCeti.Vortex.normalizedVortex c`
-is `x_(P_c)` for the monic polynomial `P_c` with lower coefficients `c`, followed by the polynomial
-gauge `g_c` that turns the phase of its section into the winding phase `(z / |z|)ᵐ` outside a disc.
-This file shows that these explicit families transform under the symmetries of the plane and of
-the line at infinity as their divisors do, up to explicit framed gauges. These are the laws that
-let the kernel projections, right inverses and decay estimates of a vortex be moved by a rigid
-motion of the plane, as gluing a vortex along a curve requires.
+Taubes's plane vortex with zero divisor the roots of a polynomial $`P` is the field
+`x_P = TauCeti.Vortex.polynomialVortex P`, reconstructed from the amplitude $`u_0 + w_P` and the
+section $`P`, where `u₀ = -log (1 + ‖P‖²) / 2` is the background amplitude and $`w_P` the smooth
+reduced solution. For $`c \in \mathbb{C}^m` the normalized vortex
+`y_c = TauCeti.Vortex.normalizedVortex c` is $`x_{P_c}` for the monic polynomial $`P_c` with lower
+coefficients $`c`, followed by the polynomial gauge $`g_c` that turns the phase of its section into
+the winding phase $`(z / |z|)^m` outside a disc. This file shows that these explicit families
+transform under the symmetries of the plane and of the line at infinity as their divisors do, up to
+explicit framed gauges. These are the laws that let the kernel projections, right inverses and decay
+estimates of a vortex be moved by a rigid motion of the plane, as gluing a vortex along a curve
+requires.
 
-**The reduced solution.** Taubes's functional depends on `P` only through `‖P‖` and `‖P'‖`, so its
-minimizer moves with affine isometries of the plane
-(`TauCeti.Vortex.reducedMinimizer_compAffineIsometryEquivL`). Since `w_P` is the unique continuous
-representative of the minimizer, the same holds pointwise for `w_P`
-(`TauCeti.Vortex.reducedSolution_compAffineIsometryEquivL`): `w_(P ∘ (· + a)) = w_P ∘ (· + a)`,
-`w_(P ∘ (u ·)) = w_P ∘ (u ·)` for `|u| = 1`, and `w_(c P) = w_P` for `|c| = 1`.
+*The reduced solution.* Taubes's functional depends on $`P` only through $`\|P\|` and $`\|P'\|`, so
+its minimizer moves with affine isometries of the plane
+({name}`TauCeti.Vortex.reducedMinimizer_compAffineIsometryEquivL`). Since $`w_P` is the unique
+continuous representative of the minimizer, the same holds pointwise for $`w_P`
+({forward}`TauCeti.Vortex.reducedSolution_compAffineIsometryEquivL`):
+$`w_{P \circ (\cdot + a)} = w_P \circ (\cdot + a)`, $`w_{P \circ (u \cdot)} = w_P \circ (u \cdot)`
+for $`|u| = 1`, and $`w_{c P} = w_P` for $`|c| = 1`.
 
-**The vortex of a polynomial.** Consequently
-(`TauCeti.Vortex.translateField_polynomialVortex`, `TauCeti.Vortex.rotateField_polynomialVortex`,
-`TauCeti.Vortex.polynomialVortex_C_mul`):
+*The vortex of a polynomial.* Consequently
+({forward}`TauCeti.Vortex.translateField_polynomialVortex`,
+{forward}`TauCeti.Vortex.rotateField_polynomialVortex`,
+{forward}`TauCeti.Vortex.polynomialVortex_C_mul`):
 
-* translating the plane by `a` translates the vortex: `T_a x_P = x_(P ∘ (· + a))`, whose zeros
-  are those of `P` moved by `-a`;
-* rotating the plane by `u` rotates the vortex: `R_u x_P = x_(P ∘ (u ·))`;
-* a unit constant `c` in front of `P` is the constant gauge `c`: `x_(c P) = c · x_P`.
+* translating the plane by $`a` translates the vortex: $`T_a x_P = x_{P \circ (\cdot + a)}`, whose
+  zeros are those of $`P` moved by $`-a`;
+* rotating the plane by $`u` rotates the vortex: $`R_u x_P = x_{P \circ (u \cdot)}`;
+* a unit constant $`c` in front of $`P` is the constant gauge $`c`: $`x_{c P} = c \cdot x_P`.
 
-In particular the vortex with a single zero at `z₀` is the translate of the vortex centred at `0`
-(`TauCeti.Vortex.polynomialVortex_X_sub_C`), and the vortex `x_(Xᵐ)` with an `m`-fold zero at `0`
-is rotation-equivariant up to the constant line-frame gauge `u⁻ᵐ`, like the reference field
-(`TauCeti.Vortex.gaugeTransform_rotateField_polynomialVortex_X_pow`).
+In particular the vortex with a single zero at $`z_0` is the translate of the vortex centred at $`0`
+({forward}`TauCeti.Vortex.polynomialVortex_X_sub_C`), and the vortex $`x_{X^m}` with an $`m`-fold
+zero at $`0` is rotation-equivariant up to the constant line-frame gauge $`u^{-m}`, like the
+reference field ({forward}`TauCeti.Vortex.gaugeTransform_rotateField_polynomialVortex_X_pow`).
 
-**The normalized vortices.** On the symmetric coordinates `c` of the divisor, a rotation acts by
-`TauCeti.Vortex.rotateCoeff` (the coefficients of `u⁻ᵐ P_c(u ·)`) and a translation by
-`TauCeti.Polynomial.translateCoeff` (the coefficients of `P_c(· + a)`). Then:
+*The normalized vortices.* On the symmetric coordinates $`c` of the divisor, a rotation acts by
+{name}`TauCeti.Vortex.rotateCoeff` (the coefficients of $`u^{-m} P_c(u \cdot)`) and a translation by
+{name}`TauCeti.Polynomial.translateCoeff` (the coefficients of $`P_c(\cdot + a)`). Then:
 
-* `y_(c^u) = u⁻ᵐ · R_u y_c` (`TauCeti.Vortex.normalizedVortex_rotateCoeff`): the normalized
-  family is equivariant for the action `x ↦ u⁻ᵐ · R_u x` of rotations on the framed fields, which
-  preserves every `A_m^s` (`TauCeti.Vortex.gaugeTransform_rotateField_mem_framedFieldSpace`);
-* `y_(c + a) = h · T_a y_c` for the framed gauge `h(z) = g_(c + a)(z) g_c(z + a)⁻¹`
-  (`TauCeti.Vortex.normalizedVortex_translateCoeff`,
-  `TauCeti.Vortex.normalizingTranslationGauge_mem_framedGaugeGroup`), where `c + a` stands for
-  `translateCoeff a c`. Translations do not preserve the winding phase, so the normalized family
-  is equivariant only up to this gauge. Outside a disc `h` is the translation gauge `τ`
-  (`TauCeti.Vortex.exists_forall_normalizingTranslationGauge_eq_translationGauge`), which carries
-  `T_a` back to framed fields, and `h τ⁻¹` lies in the Sobolev gauge group `G_(k+1)`, `k ≥ 2`
-  (`TauCeti.Vortex.normalizingTranslationGauge_mul_inv_translationGauge_mem_sobolevGaugeGroup`):
-  in `A_m^k`, `y_(c + a)` lies in the `G_(k+1)`-orbit of `τ · T_a y_c`.
+* $`y_{c^u} = u^{-m} \cdot R_u y_c` ({forward}`TauCeti.Vortex.normalizedVortex_rotateCoeff`): the
+  normalized family is equivariant for the action $`x \mapsto u^{-m} \cdot R_u x` of rotations on
+  the framed fields, which preserves every $`A_m^s`
+  ({name}`TauCeti.Vortex.gaugeTransform_rotateField_mem_framedFieldSpace`);
+* $`y_{c + a} = h \cdot T_a y_c` for the framed gauge $`h(z) = g_{c + a}(z) g_c(z + a)^{-1}`
+  ({forward}`TauCeti.Vortex.normalizedVortex_translateCoeff`,
+  {forward}`TauCeti.Vortex.normalizingTranslationGauge_mem_framedGaugeGroup`), where $`c + a` stands
+  for $`\operatorname{translateCoeff}(a, c)`. Translations do not preserve the winding phase, so the
+  normalized family is equivariant only up to this gauge. Outside a disc $`h` is the translation
+  gauge $`\tau`
+  ({forward}`TauCeti.Vortex.exists_forall_normalizingTranslationGauge_eq_translationGauge`), which
+  carries $`T_a` back to framed fields, and $`h \tau^{-1}` lies in the Sobolev gauge group
+  $`G_{k+1}`, $`k \ge 2`
+  ({forward}`TauCeti.Vortex.normalizingTranslationGauge_mul_inv_translationGauge_mem_sobolevGaugeGroup`):
+  in $`A_m^k`, $`y_{c + a}` lies in the $`G_{k+1}`-orbit of $`\tau \cdot T_a y_c`.
 
-**The kernel projections and right inverses.** The realization
-`L_P : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the gauge-fixed operator at the `L∞` class of the vortex of `P`
-(`TauCeti.Vortex.polynomialVortexLp`) splits along the `L²` pairing into the projection `π_P`
-onto its kernel and the right inverse `Q_P` with values orthogonal to the kernel. The class of the
-vortex moves with `P`: moving it by `z ↦ u z + a` gives the class for `P(u · + a)`
-(`TauCeti.Vortex.polynomialVortexLp_comp_C_mul_X_add_C`), and changing its line frame by a unit
-constant `c` gives the class for `c P` (`TauCeti.Vortex.polynomialVortexLp_C_mul`). In the
-symmetric coordinates `c ∈ ℂᵐ` of the divisor, where `P_c = monicOfCoeff c`, the class for the
-translated coefficients is the translated class, and the class for the rotated coefficients is
-the rotated class in the line frame changed by `u⁻ᵐ`
-(`TauCeti.Vortex.polynomialVortexLp_monicOfCoeff_translateCoeff`,
-`TauCeti.Vortex.polynomialVortexLp_monicOfCoeff_rotateCoeff`). With the rigid-motion and
-line-frame laws of the realization (`TauCeti.Analysis.PDE.Vortex.RigidMotion`), these give the
-translation and rotation laws of the splitting along the vortex family:
+*The kernel projections and right inverses.* The realization `L_P : H¹(ℂ)⁴ → L²(ℂ; ℝ⁴)` of the
+gauge-fixed operator at the `L∞` class of the vortex of $`P`
+({name}`TauCeti.Vortex.polynomialVortexLp`) splits along the $`L^2` pairing into the projection
+$`\pi_P` onto its kernel and the right inverse $`Q_P` with values orthogonal to the kernel. The
+class of the vortex moves with $`P`: moving it by $`z \mapsto u z + a` gives the class for
+$`P(u \cdot + a)` ({forward}`TauCeti.Vortex.polynomialVortexLp_comp_C_mul_X_add_C`), and changing
+its line frame by a unit constant $`c` gives the class for `c P`
+({forward}`TauCeti.Vortex.polynomialVortexLp_C_mul`). In the symmetric coordinates
+$`c \in \mathbb{C}^m` of the divisor, where $`P_c = \operatorname{monicOfCoeff}(c)`, the class for
+the translated coefficients is the translated class, and the class for the rotated coefficients is
+the rotated class in the line frame changed by $`u^{-m}`
+({forward}`TauCeti.Vortex.polynomialVortexLp_monicOfCoeff_translateCoeff`,
+{forward}`TauCeti.Vortex.polynomialVortexLp_monicOfCoeff_rotateCoeff`). With the rigid-motion and
+line-frame laws of the realization ({module}`TauCeti.Analysis.PDE.Vortex.RigidMotion`), these give
+the translation and rotation laws of the splitting along the vortex family:
 
-* `π_(P_(c + a)) = T_a ∘ π_(P_c) ∘ T_a⁻¹` and `Q_(P_(c + a)) = T_a ∘ Q_(P_c) ∘ T_a⁻¹`, with the
-  translation acting on variations and on targets;
-* `π_(P_(c^u)) = (u⁻ᵐ R_u) ∘ π_(P_c) ∘ (u⁻ᵐ R_u)⁻¹` and likewise for `Q`, with the rotation
-  `R_u` followed by the change of line frame by `u⁻ᵐ`.
+* $`\pi_{P_{c + a}} = T_a \circ \pi_{P_c} \circ T_a^{-1}` and
+  $`Q_{P_{c + a}} = T_a \circ Q_{P_c} \circ T_a^{-1}`, with the translation acting on variations and
+  on targets;
+* $`\pi_{P_{c^u}} = (u^{-m} R_u) \circ \pi_{P_c} \circ (u^{-m} R_u)^{-1}` and likewise for $`Q`,
+  with the rotation $`R_u` followed by the change of line frame by $`u^{-m}`.
 
-Permutations of the zeros act trivially, since `c` consists of symmetric functions of the zeros.
+Permutations of the zeros act trivially, since $`c` consists of symmetric functions of the zeros.
 These conjugations carry the kernel projections and right inverses at a divisor, and their
 estimates, to every translate and rotation of that divisor.
 
 ## Main definitions
 
-* `TauCeti.Vortex.normalizingTranslationGauge`: the framed gauge relating `T_a y_c` to
-  `y_(translateCoeff a c)`.
+* {forward}`TauCeti.Vortex.normalizingTranslationGauge`: the framed gauge relating $`T_a y_c` to
+  $`y_{\operatorname{translateCoeff}(a, c)}`.
 
 ## Main results
 
-* `TauCeti.Vortex.reducedSolution_compAffineIsometryEquivL`: the reduced solution moves with
-  affine isometries of the plane.
-* `TauCeti.Vortex.translateField_polynomialVortex`, `TauCeti.Vortex.rotateField_polynomialVortex`,
-  `TauCeti.Vortex.polynomialVortex_C_mul`: the translation, rotation and line-frame laws of the
-  vortex of a polynomial.
-* `TauCeti.Vortex.normalizedVortex_rotateCoeff`, `TauCeti.Vortex.normalizedVortex_translateCoeff`:
-  the rotation and translation laws of the normalized vortices.
-* `TauCeti.Vortex.normalizingTranslationGauge_mul_inv_translationGauge_mem_sobolevGaugeGroup`:
-  the translation law is compatible with the Sobolev gauge orbits of `A_m^k`.
+* {forward}`TauCeti.Vortex.reducedSolution_compAffineIsometryEquivL`: the reduced solution moves
+  with affine isometries of the plane.
+* {forward}`TauCeti.Vortex.translateField_polynomialVortex`,
+  {forward}`TauCeti.Vortex.rotateField_polynomialVortex`,
+  {forward}`TauCeti.Vortex.polynomialVortex_C_mul`: the translation, rotation and line-frame laws of
+  the vortex of a polynomial.
+* {forward}`TauCeti.Vortex.normalizedVortex_rotateCoeff`,
+  {forward}`TauCeti.Vortex.normalizedVortex_translateCoeff`: the rotation and translation laws of
+  the normalized vortices.
+* {forward}`TauCeti.Vortex.normalizingTranslationGauge_mul_inv_translationGauge_mem_sobolevGaugeGroup`:
+  the translation law is compatible with the Sobolev gauge orbits of $`A_m^k`.
 * the translation and rotation laws of the kernel projections and right inverses along the vortex
   family, in the namespace `TauCeti.Vortex`:
-  `orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_translateCoeff`,
-  `orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp_translateCoeff`,
-  `orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_rotateCoeff` and
-  `orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp_rotateCoeff`.
+  {forward (full := TauCeti.Vortex.orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_translateCoeff)}`orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_translateCoeff`,
+  {forward (full := TauCeti.Vortex.orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp_translateCoeff)}`orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp_translateCoeff`,
+  {forward (full := TauCeti.Vortex.orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_rotateCoeff)}`orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_rotateCoeff`
+  and
+  {forward (full := TauCeti.Vortex.orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp_rotateCoeff)}`orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp_rotateCoeff`.
 
 ## References
 
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Progress in Physics 2, Birkhäuser, 1980,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Progress in Physics 2, Birkhäuser, 1980,
   Chapter III.
 -/
 
@@ -135,9 +149,9 @@ section ReducedSolution
 
 variable {P Q : Polynomial ℂ}
 
-/-- **Isometry equivariance of the reduced solution.** If an affine isometry `g` of the plane
-carries the norms of `P` and `P'` to those of `Q` and `Q'`, then the reduced solution of `Q` is
-the reduced solution of `P` composed with `g`. -/
+/-- *Isometry equivariance of the reduced solution.* If an affine isometry {lean}`g` of the plane
+carries the norms of {lean}`P` and $`P'` to those of {lean}`Q` and $`Q'`, then the reduced solution
+of {lean}`Q` is the reduced solution of {lean}`P` composed with {lean}`g`. -/
 theorem reducedSolution_compAffineIsometryEquivL (g : ℂ ≃ᵃⁱ[ℝ] ℂ)
     (hQ : ∀ z, ‖Q.eval z‖ = ‖P.eval (g z)‖)
     (hQ' : ∀ z, ‖Q.derivative.eval z‖ = ‖P.derivative.eval (g z)‖) :
@@ -163,23 +177,23 @@ theorem reducedSolution_compAffineIsometryEquivL (g : ℂ ≃ᵃⁱ[ℝ] ℂ)
 
 variable (P)
 
-/-- **The translation law of the reduced solution**: the reduced solution of `P.comp (X + C a)`,
-whose zeros are those of `P` translated by `-a`, is that of `P` at `z + a`. -/
+/-- *The translation law of the reduced solution*: the reduced solution of {lean}`P.comp (X + C a)`,
+whose zeros are those of {lean}`P` translated by $`-a`, is that of {lean}`P` at $`z + a`. -/
 @[simp]
 theorem reducedSolution_comp_X_add_C (a z : ℂ) :
     reducedSolution (P.comp (X + C a)) z = reducedSolution P (z + a) :=
   congrFun (reducedSolution_compAffineIsometryEquivL (AffineIsometryEquiv.vaddConst ℝ a)
     (fun z ↦ by simp) (fun z ↦ by simp [derivative_comp])) z
 
-/-- **The rotation law of the reduced solution**: for `u` on the unit circle, the reduced
-solution of `P.comp (C u * X)` is that of `P` at `u z`. -/
+/-- *The rotation law of the reduced solution*: for {lean}`u` on the unit circle, the reduced
+solution of `P.comp (C u * X)` is that of {lean}`P` at `u z`. -/
 @[simp]
 theorem reducedSolution_comp_C_mul_X (u : Circle) (z : ℂ) :
     reducedSolution (P.comp (C (u : ℂ) * X)) z = reducedSolution P (u * z) :=
   congrFun (reducedSolution_compAffineIsometryEquivL (rotation u).toAffineIsometryEquiv
     (fun z ↦ by simp) (fun z ↦ by simp [derivative_comp])) z
 
-/-- **The line-frame law of the reduced solution**: multiplying `P` by a unit constant does not
+/-- *The line-frame law of the reduced solution*: multiplying {lean}`P` by a unit constant does not
 change its reduced solution. -/
 @[simp]
 theorem reducedSolution_C_mul {c : ℂ} (hc : ‖c‖ = 1) :
@@ -195,8 +209,9 @@ section PolynomialVortex
 
 variable (P : Polynomial ℂ)
 
-/-- **The translation law of the plane vortices**: translating the vortex of `P` by `a` gives the
-vortex of `P.comp (X + C a)`, whose zeros are those of `P` translated by `-a`. -/
+/-- *The translation law of the plane vortices*: translating the vortex of {lean}`P` by {lean}`a`
+gives the vortex of {lean}`P.comp (X + C a)`, whose zeros are those of {lean}`P` translated by
+$`-a`. -/
 @[simp]
 theorem translateField_polynomialVortex (a : ℂ) :
     translateField a (polynomialVortex P) = polynomialVortex (P.comp (X + C a)) := by
@@ -207,8 +222,8 @@ theorem translateField_polynomialVortex (a : ℂ) :
   · funext z
     simp
 
-/-- **The rotation law of the plane vortices**: rotating the vortex of `P` by `u` gives the vortex
-of `P.comp (C u * X)`. -/
+/-- *The rotation law of the plane vortices*: rotating the vortex of {lean}`P` by {lean}`u` gives
+the vortex of `P.comp (C u * X)`. -/
 @[simp]
 theorem rotateField_polynomialVortex (u : Circle) :
     rotateField u (polynomialVortex P) = polynomialVortex (P.comp (C (u : ℂ) * X)) := by
@@ -219,8 +234,8 @@ theorem rotateField_polynomialVortex (u : Circle) :
   · funext z
     simp
 
-/-- **The line-frame law of the plane vortices**: the vortex of `c P`, for `c` on the unit
-circle, is the vortex of `P` transformed by the constant gauge `c`. -/
+/-- *The line-frame law of the plane vortices*: the vortex of `c P`, for {lean}`c` on the unit
+circle, is the vortex of {lean}`P` transformed by the constant gauge {lean}`c`. -/
 @[simp]
 theorem polynomialVortex_C_mul (c : Circle) :
     polynomialVortex (C (c : ℂ) * P) = gaugeTransform (fun _ ↦ c) (polynomialVortex P) := by
@@ -232,14 +247,15 @@ theorem polynomialVortex_C_mul (c : Circle) :
   · funext z
     simp
 
-/-- **The vortex of a single zero** at `z₀` is the vortex centred at `0`, translated by `-z₀`. -/
+/-- *The vortex of a single zero* at {lean}`z₀` is the vortex centred at $`0`, translated by
+$`-z_0`. -/
 theorem polynomialVortex_X_sub_C (z₀ : ℂ) :
     polynomialVortex (X - C z₀) = translateField (-z₀) (polynomialVortex X) := by
   rw [translateField_polynomialVortex, X_comp, map_neg, ← sub_eq_add_neg]
 
-/-- **Rotation symmetry of the centred vortex.** The vortex of `Xᵐ`, with an `m`-fold zero at
-`0`, is rotation-equivariant up to the line frame: rotating it by `u` and applying the constant
-gauge `u⁻ᵐ` returns it. -/
+/-- *Rotation symmetry of the centred vortex.* The vortex of $`X^m`, with an {lean}`m`-fold zero at
+$`0`, is rotation-equivariant up to the line frame: rotating it by {lean}`u` and applying the
+constant gauge $`u^{-m}` returns it. -/
 theorem gaugeTransform_rotateField_polynomialVortex_X_pow (m : ℕ) (u : Circle) :
     gaugeTransform (fun _ ↦ u⁻¹ ^ m) (rotateField u (polynomialVortex (X ^ m))) =
       polynomialVortex (X ^ m) := by
@@ -259,9 +275,9 @@ section Normalized
 
 variable {m : ℕ}
 
-/-- **The rotation law of the normalized vortices.** The normalized vortex with rotated
-coefficients is the rotated normalized vortex followed by the constant line-frame gauge `u⁻ᵐ`:
-`y_(c^u) = u⁻ᵐ · R_u y_c`. -/
+/-- *The rotation law of the normalized vortices.* The normalized vortex with rotated
+coefficients is the rotated normalized vortex followed by the constant line-frame gauge $`u^{-m}`:
+$`y_{c^u} = u^{-m} \cdot R_u y_c`. -/
 theorem normalizedVortex_rotateCoeff (u : Circle) (c : Fin m → ℂ) :
     normalizedVortex (rotateCoeff u c) =
       gaugeTransform (fun _ ↦ u⁻¹ ^ m) (rotateField u (normalizedVortex c)) := by
@@ -271,14 +287,14 @@ theorem normalizedVortex_rotateCoeff (u : Circle) (c : Fin m → ℂ) :
     ← gaugeTransform_mul (differentiable_polynomialGauge _) (differentiable_const _),
     ← gaugeTransform_mul (differentiable_const _) (differentiable_polynomialGauge _), mul_comm]
 
-/-- **The normalizing translation gauge** `h(z) = g_(c + a)(z) g_c(z + a)⁻¹`, where `g_c` is the
-polynomial gauge and `c + a` stands for `translateCoeff a c`: it carries the translate `T_a y_c`
-of the normalized vortex to the normalized vortex with translated coefficients
-(`TauCeti.Vortex.normalizedVortex_translateCoeff`). -/
+/-- *The normalizing translation gauge* $`h(z) = g_{c + a}(z) g_c(z + a)^{-1}`, where $`g_c` is the
+polynomial gauge and $`c + a` stands for {lean}`translateCoeff a c`: it carries the translate
+$`T_a y_c` of the normalized vortex to the normalized vortex with translated coefficients
+({forward}`TauCeti.Vortex.normalizedVortex_translateCoeff`). -/
 def normalizingTranslationGauge (a : ℂ) (c : Fin m → ℂ) (z : ℂ) : Circle :=
   polynomialGauge (translateCoeff a c) z * (polynomialGauge c (z + a))⁻¹
 
-/-- The normalizing translation gauge at `z` is `g_(c + a)(z) g_c(z + a)⁻¹`. -/
+/-- The normalizing translation gauge at {lean}`z` is $`g_{c + a}(z) g_c(z + a)^{-1}`. -/
 theorem normalizingTranslationGauge_apply (a : ℂ) (c : Fin m → ℂ) (z : ℂ) :
     normalizingTranslationGauge a c z =
       polynomialGauge (translateCoeff a c) z * (polynomialGauge c (z + a))⁻¹ :=
@@ -301,9 +317,9 @@ theorem continuous_normalizingTranslationGauge (a : ℂ) (c : Fin m → ℂ) :
     Continuous (normalizingTranslationGauge a c) :=
   continuous_induced_rng.2 (contDiff_normalizingTranslationGauge a c).continuous
 
-/-- **The translation law of the normalized vortices.** The normalized vortex with translated
+/-- *The translation law of the normalized vortices.* The normalized vortex with translated
 coefficients is the translated normalized vortex transformed by the normalizing translation gauge:
-`y_(c + a) = h · T_a y_c`. -/
+$`y_{c + a} = h \cdot T_a y_c`. -/
 theorem normalizedVortex_translateCoeff (a : ℂ) (c : Fin m → ℂ) :
     normalizedVortex (translateCoeff a c) =
       gaugeTransform (normalizingTranslationGauge a c) (translateField a (normalizedVortex c)) := by
@@ -319,8 +335,8 @@ theorem normalizedVortex_translateCoeff (a : ℂ) (c : Fin m → ℂ) :
     translateField_polynomialVortex, ← taylor_apply, ← monicOfCoeff_translateCoeff,
     ← gaugeTransform_mul hh hg, hprod]
 
-/-- **The normalizing translation gauge outside a disc** is the translation gauge: far out, both
-carry the translated winding phase `((z + a) / |z + a|)ᵐ` to the winding phase `(z / |z|)ᵐ`. -/
+/-- *The normalizing translation gauge outside a disc* is the translation gauge: far out, both
+carry the translated winding phase $`((z + a) / |z + a|)^m` to the winding phase $`(z / |z|)^m`. -/
 theorem exists_forall_normalizingTranslationGauge_eq_translationGauge (a : ℂ)
     (c : Fin m → ℂ) : ∃ R, ∀ z : ℂ, R ≤ ‖z‖ →
       normalizingTranslationGauge a c z = translationGauge m a z := by
@@ -359,11 +375,11 @@ theorem exists_forall_normalizingTranslationGauge_eq_translationGauge (a : ℂ)
   rw [normalizingTranslationGauge_apply, Circle.coe_mul, Circle.coe_inv, ← key,
     mul_inv_cancel_right₀ (Circle.coe_ne_zero _)]
 
-/-- **The translated normalized vortex up to the translation gauge.** The normalized vortex with
+/-- *The translated normalized vortex up to the translation gauge.* The normalized vortex with
 translated coefficients is the translated normalized vortex followed by the translation gauge
-`τ`, which keeps framed fields framed
-(`TauCeti.Vortex.gaugeTransform_translationGauge_translateField_mem_framedFieldSpace`), and then
-by the gauge `h τ⁻¹`, where `h` is the normalizing translation gauge. -/
+$`\tau`, which keeps framed fields framed
+({name}`TauCeti.Vortex.gaugeTransform_translationGauge_translateField_mem_framedFieldSpace`), and
+then by the gauge $`h \tau^{-1}`, where $`h` is the normalizing translation gauge. -/
 theorem normalizedVortex_translateCoeff_eq_gaugeTransform_mul_inv (a : ℂ) (c : Fin m → ℂ) :
     normalizedVortex (translateCoeff a c) =
       gaugeTransform (normalizingTranslationGauge a c * (translationGauge m a)⁻¹)
@@ -374,12 +390,12 @@ theorem normalizedVortex_translateCoeff_eq_gaugeTransform_mul_inv (a : ℂ) (c :
     (differentiable_of_mem_framedGaugeGroup hτ), inv_mul_cancel_right,
     normalizedVortex_translateCoeff]
 
-/-- **The translated normalized vortex lies in the same Sobolev gauge orbit.** For `k ≥ 2`, the
-gauge `h τ⁻¹` relating the normalized vortex with translated coefficients to the translated
-normalized vortex followed by the translation gauge `τ`
-(`TauCeti.Vortex.normalizedVortex_translateCoeff_eq_gaugeTransform_mul_inv`), where `h` is the
-normalizing translation gauge, lies in the Sobolev gauge group `G_(k+1)`. Both fields lie in
-`A_m^k`, so they lie in the same `G_(k+1)`-orbit there. -/
+/-- *The translated normalized vortex lies in the same Sobolev gauge orbit.* For $`k \ge 2`, the
+gauge $`h \tau^{-1}` relating the normalized vortex with translated coefficients to the translated
+normalized vortex followed by the translation gauge $`\tau`
+({name}`TauCeti.Vortex.normalizedVortex_translateCoeff_eq_gaugeTransform_mul_inv`), where $`h` is
+the normalizing translation gauge, lies in the Sobolev gauge group $`G_{k+1}`. Both fields lie in
+$`A_m^k`, so they lie in the same $`G_{k+1}`-orbit there. -/
 theorem normalizingTranslationGauge_mul_inv_translationGauge_mem_sobolevGaugeGroup {k : ℕ}
     (hk : 1 < k) (a : ℂ) (c : Fin m → ℂ) :
     normalizingTranslationGauge a c * (translationGauge m a)⁻¹ ∈
@@ -413,8 +429,8 @@ open scoped ENNReal
 
 local notation "μ⊤" => Measure.restrict (volume : Measure ℂ) ((⊤ : Opens ℂ) : Set ℂ)
 
-/-- **The rigid-motion law of the `L∞` classes of the plane vortices.** Moving the class of the
-vortex of `P` by `z ↦ u z + a` gives the class of the vortex of `P(u · + a)`. -/
+/-- *The rigid-motion law of the `L∞` classes of the plane vortices.* Moving the class of the
+vortex of {lean}`P` by $`z \mapsto u z + a` gives the class of the vortex of $`P(u \cdot + a)`. -/
 theorem polynomialVortexLp_comp_C_mul_X_add_C (P : Polynomial ℂ) (u : Circle) (a : ℂ) :
     polynomialVortexLp (P.comp (C (u : ℂ) * X + C a)) =
       coefficientMotion u a (polynomialVortexLp P) := by
@@ -424,9 +440,9 @@ theorem polynomialVortexLp_comp_C_mul_X_add_C (P : Polynomial ℂ) (u : Circle) 
   rw [h₁, h₂, translateField_polynomialVortex, rotateField_polynomialVortex, comp_assoc]
   simp
 
-/-- **The line-frame law of the `L∞` classes of the plane vortices.** For `c` on the unit circle,
-the class of the vortex of `c P` is the class of the vortex of `P` in the line frame changed by
-`c`. -/
+/-- *The line-frame law of the `L∞` classes of the plane vortices.* For {lean}`c` on the unit
+circle, the class of the vortex of `c P` is the class of the vortex of {lean}`P` in the line frame
+changed by {lean}`c`. -/
 theorem polynomialVortexLp_C_mul (P : Polynomial ℂ) (c : Circle) :
     polynomialVortexLp (C (c : ℂ) * P) =
       (gaugeFrame c).compLpₗᵢ ∞ μ⊤ (polynomialVortexLp P) := by
@@ -438,17 +454,17 @@ theorem polynomialVortexLp_C_mul (P : Polynomial ℂ) (c : Circle) :
 
 variable {m : ℕ}
 
-/-- **The translation law of the vortex family in symmetric coordinates.** The class of the vortex
-with translated coefficients is the class of the vortex of `P_c` translated by `a`. -/
+/-- *The translation law of the vortex family in symmetric coordinates.* The class of the vortex
+with translated coefficients is the class of the vortex of $`P_c` translated by {lean}`a`. -/
 theorem polynomialVortexLp_monicOfCoeff_translateCoeff (a : ℂ) (c : Fin m → ℂ) :
     polynomialVortexLp (monicOfCoeff (translateCoeff a c)) =
       coefficientMotion 1 a (polynomialVortexLp (monicOfCoeff c)) := by
   rw [← polynomialVortexLp_comp_C_mul_X_add_C, monicOfCoeff_translateCoeff, taylor_apply]
   simp
 
-/-- **The rotation law of the vortex family in symmetric coordinates.** The class of the vortex
-with rotated coefficients is the class of the vortex of `P_c` rotated by `u`, in the line frame
-changed by `u⁻ᵐ`. -/
+/-- *The rotation law of the vortex family in symmetric coordinates.* The class of the vortex with
+rotated coefficients is the class of the vortex of $`P_c` rotated by {lean}`u`, in the line frame
+changed by $`u^{-m}`. -/
 theorem polynomialVortexLp_monicOfCoeff_rotateCoeff (u : Circle) (c : Fin m → ℂ) :
     polynomialVortexLp (monicOfCoeff (rotateCoeff u c)) =
       (gaugeFrame (u⁻¹ ^ m)).compLpₗᵢ ∞ μ⊤
@@ -456,10 +472,10 @@ theorem polynomialVortexLp_monicOfCoeff_rotateCoeff (u : Circle) (c : Fin m → 
   rw [monicOfCoeff_rotateCoeff_eq_C_mul_comp, polynomialVortexLp_C_mul,
     ← polynomialVortexLp_comp_C_mul_X_add_C, map_zero, add_zero]
 
-/-- **The translation law of the kernel projections along the vortex family.** The projection of
-`H¹(ℂ)⁴` onto the kernel of the realization at the vortex with translated coefficients, along the
-`L²`-orthogonal complement of the kernel, is the projection at the vortex of `P_c` conjugated by
-the translation of variations. -/
+/-- *The translation law of the kernel projections along the vortex family.* The projection of
+$`H^1(\mathbb{C})^4` onto the kernel of the realization at the vortex with translated coefficients,
+along the $`L^2`-orthogonal complement of the kernel, is the projection at the vortex of $`P_c`
+conjugated by the translation of variations. -/
 theorem orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_translateCoeff
     (a : ℂ) (c : Fin m → ℂ) :
     ContinuousLinearMap.orthogonalKerProjection sobolevFieldValues
@@ -471,9 +487,9 @@ theorem orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_tra
   rw [polynomialVortexLp_monicOfCoeff_translateCoeff,
     orthogonalKerProjection_sobolevGaugeFixedOperator_coefficientMotion]
 
-/-- **The translation law of the right inverses along the vortex family.** The right inverse of
-the realization at the vortex with translated coefficients, with values `L²`-orthogonal to its
-kernel, is the right inverse at the vortex of `P_c` conjugated by the translations of targets and
+/-- *The translation law of the right inverses along the vortex family.* The right inverse of
+the realization at the vortex with translated coefficients, with values $`L^2`-orthogonal to its
+kernel, is the right inverse at the vortex of $`P_c` conjugated by the translations of targets and
 variations. -/
 theorem orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp_translateCoeff
     (a : ℂ) (c : Fin m → ℂ) :
@@ -487,10 +503,10 @@ theorem orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp_tran
   rw [polynomialVortexLp_monicOfCoeff_translateCoeff,
     orthogonalRightInverse_sobolevGaugeFixedOperator_coefficientMotion]
 
-/-- **The rotation law of the kernel projections along the vortex family.** The projection of
-`H¹(ℂ)⁴` onto the kernel of the realization at the vortex with rotated coefficients, along the
-`L²`-orthogonal complement of the kernel, is the projection at the vortex of `P_c` conjugated by
-the rotation of variations followed by the change of line frame by `u⁻ᵐ`. -/
+/-- *The rotation law of the kernel projections along the vortex family.* The projection of
+$`H^1(\mathbb{C})^4` onto the kernel of the realization at the vortex with rotated coefficients,
+along the $`L^2`-orthogonal complement of the kernel, is the projection at the vortex of $`P_c`
+conjugated by the rotation of variations followed by the change of line frame by $`u^{-m}`. -/
 theorem orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_rotateCoeff
     (u : Circle) (c : Fin m → ℂ) :
     ContinuousLinearMap.orthogonalKerProjection sobolevFieldValues
@@ -505,10 +521,10 @@ theorem orthogonalKerProjection_sobolevGaugeFixedOperator_polynomialVortexLp_rot
     orthogonalKerProjection_sobolevGaugeFixedOperator_compLpₗᵢ_gaugeFrame,
     orthogonalKerProjection_sobolevGaugeFixedOperator_coefficientMotion]
 
-/-- **The rotation law of the right inverses along the vortex family.** The right inverse of the
-realization at the vortex with rotated coefficients, with values `L²`-orthogonal to its kernel, is
-the right inverse at the vortex of `P_c` conjugated by the rotations of targets and variations
-followed by the changes of line frame by `u⁻ᵐ`. -/
+/-- *The rotation law of the right inverses along the vortex family.* The right inverse of the
+realization at the vortex with rotated coefficients, with values $`L^2`-orthogonal to its kernel, is
+the right inverse at the vortex of $`P_c` conjugated by the rotations of targets and variations
+followed by the changes of line frame by $`u^{-m}`. -/
 theorem orthogonalRightInverse_sobolevGaugeFixedOperator_polynomialVortexLp_rotateCoeff
     (u : Circle) (c : Fin m → ℂ) :
     ContinuousLinearMap.orthogonalRightInverse sobolevFieldValues

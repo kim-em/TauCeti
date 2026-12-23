@@ -14,70 +14,77 @@ public import Mathlib.Data.Sym.Basic
 public import Mathlib.Topology.UniformSpace.LocallyUniformConvergence
 public import TauCeti.Topology.Sym.Basic
 import TauCeti.Analysis.Complex.ContinuousLog.Rouche
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero divisor of a framed plane vortex
 
-In the coordinates of `TauCeti.Vortex.equation`, a field `x = (b₁, b₂, p, q)` has section
-`α = 2 (p + i q)` (`TauCeti.Vortex.sectionValue`). Its degree-`m` end framing is
-`α(z) (z / |z|)⁻ᵐ → 1` at infinity; every continuous field of the affine space `A_m^s`, `s > 1`,
-has it (`TauCeti.Vortex.tendsto_sectionValue_mul_inv_pow`).
+In the coordinates of {name}`TauCeti.Vortex.equation`, a field $`x = (b_1, b_2, p, q)` has section
+$`\alpha = 2 (p + i q)` ({name}`TauCeti.Vortex.sectionValue`). Its degree-$`m` end framing is
+$`\alpha(z) (z / |z|)^{-m} \to 1` at infinity; every continuous field of the affine space $`A_m^s`,
+$`s > 1`, has it
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FieldSpace")}`TauCeti.Vortex.tendsto_sectionValue_mul_inv_pow`).
 
-Under the holomorphicity rows `∂bar_a α = 0` with `Cᵏ` connection coefficients, `k ≥ 1`, the
-section factors near every point as `(w - z) ^ n z * v w` with `v` of class `Cᵏ` at `z` and
-nonzero there (`TauCeti.Vortex.exists_contDiffAt_section_eq_pow_mul`), so `n` is a zero
-multiplicity function of the section (`TauCeti.IsZeroMultiplicity`). When `α` is eventually nonzero
-near infinity (in particular when `|α|² → 1`), the zeros are isolated and bounded, hence form an
-effective divisor `D : Multiset ℂ`
-(`TauCeti.Vortex.exists_multiset_sectionValue_eq_pow_count_mul`,
-`TauCeti.Vortex.exists_multiset_isZeroMultiplicity_sectionValue`,
-`TauCeti.Vortex.exists_multiset_isZeroMultiplicity_sectionValue_of_tendsto`,
-`TauCeti.Vortex.exists_multiset_isZeroMultiplicity_sectionValue_of_contDiff`). Under the degree-`m`
-end framing, the topological argument principle `TauCeti.finsum_eq_of_tendsto_mul_inv_pow` shows
-that the multiplicities add up to `m`. Hence the zeros of a framed degree-`m` vortex section,
-counted with multiplicity, form an effective divisor of degree `m`, a point of `Sym ℂ m`
-(`TauCeti.Vortex.exists_sym_sectionValue_eq_pow_count_mul`). Only the holomorphicity rows are
-used; the curvature equation is not needed. The divisor is determined by the section, since zero
-multiplicities are unique (`TauCeti.IsZeroMultiplicity.unique`).
+Under the holomorphicity rows $`\bar\partial_a \alpha = 0` with $`C^k` connection coefficients,
+$`k \ge 1`, the section factors near every point as $`(w - z)^{n(z)} v(w)` with $`v` of class $`C^k`
+at $`z` and nonzero there ({forward}`TauCeti.Vortex.exists_contDiffAt_section_eq_pow_mul`), so $`n`
+is a zero multiplicity function of the section ({name}`TauCeti.IsZeroMultiplicity`). When $`\alpha`
+is eventually nonzero near infinity (in particular when $`|\alpha|^2 \to 1`), the zeros are isolated
+and bounded, hence form an effective divisor $`D`, a {lean}`Multiset ℂ`
+({forward}`TauCeti.Vortex.exists_multiset_sectionValue_eq_pow_count_mul`,
+{forward}`TauCeti.Vortex.exists_multiset_isZeroMultiplicity_sectionValue`,
+{forward}`TauCeti.Vortex.exists_multiset_isZeroMultiplicity_sectionValue_of_tendsto`,
+{forward}`TauCeti.Vortex.exists_multiset_isZeroMultiplicity_sectionValue_of_contDiff`). Under the
+degree-$`m` end framing, the topological argument principle
+{name}`TauCeti.finsum_eq_of_tendsto_mul_inv_pow` shows that the multiplicities add up to $`m`. Hence
+the zeros of a framed degree-$`m` vortex section, counted with multiplicity, form an effective
+divisor of degree $`m`, a point of $`\operatorname{Sym} \mathbb{C} m`
+({forward}`TauCeti.Vortex.exists_sym_sectionValue_eq_pow_count_mul`). Only the holomorphicity rows
+are used; the curvature equation is not needed. The divisor is determined by the section, since zero
+multiplicities are unique ({name}`TauCeti.IsZeroMultiplicity.unique`).
 
 The second part of the file proves how the divisor transforms, which is the action of the
-symmetries of the vortex equations on `Sym^m ℂ`:
+symmetries of the vortex equations on $`\operatorname{Sym}^m \mathbb{C}`:
 
-* translating a field by `a`, that is pulling it back by `z ↦ z + a`, moves its divisor by `-a`
-  (`TauCeti.Vortex.isZeroMultiplicity_sectionValue_translateField`);
-* rotating a field by `u`, that is pulling it back by `z ↦ u z`, rotates its divisor by `u⁻¹`
-  (`TauCeti.Vortex.isZeroMultiplicity_sectionValue_rotateField`);
-* dilating a field by `t ≠ 0`, that is pulling it back by `z ↦ t z`, divides its divisor by `t`
-  (`TauCeti.Vortex.isZeroMultiplicity_sectionValue_dilateField`);
+* translating a field by $`a`, that is pulling it back by $`z \mapsto z + a`, moves its divisor by
+  $`-a` ({forward}`TauCeti.Vortex.isZeroMultiplicity_sectionValue_translateField`);
+* rotating a field by $`u`, that is pulling it back by $`z \mapsto u z`, rotates its divisor by
+  $`u^{-1}` ({forward}`TauCeti.Vortex.isZeroMultiplicity_sectionValue_rotateField`);
+* dilating a field by $`t \ne 0`, that is pulling it back by $`z \mapsto t z`, divides its divisor
+  by $`t` ({forward}`TauCeti.Vortex.isZeroMultiplicity_sectionValue_dilateField`);
 * continuous gauge transformations, in particular the smooth framed gauges and the constant
   line-frame gauges, do not change the divisor
-  (`TauCeti.Vortex.isZeroMultiplicity_sectionValue_gaugeTransform`).
+  ({forward}`TauCeti.Vortex.isZeroMultiplicity_sectionValue_gaugeTransform`).
 
 The divisor also depends continuously on the field: if fields converge locally uniformly, the
-divisors of their sections converge in `Sym ℂ m`
-(`TauCeti.Vortex.tendsto_of_tendstoLocallyUniformly`), by Hurwitz's theorem
-`TauCeti.IsZeroMultiplicity.tendsto_of_tendstoLocallyUniformly`. Since `H^s(ℂ)`, `s > 1`, embeds
-continuously in the bounded continuous functions, convergence in the affine field space `A_m^s` is
-stronger than locally uniform convergence. The topology of `A_m^s` on its continuous fields, and the
-resulting continuity of the divisor (`TauCeti.Vortex.SobolevFieldSpace.tendsto_of_tendsto`), are in
-`TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldTopology`.
+divisors of their sections converge in $`\operatorname{Sym} \mathbb{C} m`
+({forward}`TauCeti.Vortex.tendsto_of_tendstoLocallyUniformly`), by Hurwitz's theorem
+{name}`TauCeti.IsZeroMultiplicity.tendsto_of_tendstoLocallyUniformly`. Since $`H^s(\mathbb{C})`,
+$`s > 1`, embeds continuously in the bounded continuous functions, convergence in the affine field
+space $`A_m^s` is stronger than locally uniform convergence. The topology of $`A_m^s` on its
+continuous fields, and the resulting continuity of the divisor
+({name (scope := "TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldTopology")}`TauCeti.Vortex.SobolevFieldSpace.tendsto_of_tendsto`),
+are in {module -checked}`TauCeti.Analysis.PDE.Vortex.FramedGauge.FieldTopology`.
 
 Conversely, by Taubes's uniqueness theorem
-(`TauCeti.Vortex.existsUnique_framedGaugeGroup_smul_eq`), two smooth framed vortices with a common
-end framing are related by a framed gauge exactly when their divisors are equal
-(`TauCeti.Vortex.exists_framedGaugeGroup_smul_eq_iff`): the divisor is a complete invariant of
-the framed gauge orbit. In the other direction, the field reconstructed from `∏_{a ∈ D} (w - a)`
-and a continuous amplitude has divisor `D`
-(`TauCeti.Vortex.isZeroMultiplicity_sectionValue_amplitudeField_prod_sub`). Existence of a
+({name}`TauCeti.Vortex.existsUnique_framedGaugeGroup_smul_eq`), two smooth framed vortices with a
+common end framing are related by a framed gauge exactly when their divisors are equal
+({forward}`TauCeti.Vortex.exists_framedGaugeGroup_smul_eq_iff`): the divisor is a complete invariant
+of the framed gauge orbit. In the other direction, the field reconstructed from
+$`\prod_{a \in D} (w - a)` and a continuous amplitude has divisor $`D`
+({forward}`TauCeti.Vortex.isZeroMultiplicity_sectionValue_amplitudeField_prod_sub`). Existence of a
 vortex for a given divisor is not proved here.
 
-The identification of the framing degree with the flux `(2π)⁻¹ ∫ i F_a` (Jaffe–Taubes,
-Chapter III) is `TauCeti.Vortex.integral_curvature_eq_of_tendsto_sectionValue_mul_inv_pow`.
+The identification of the framing degree with the flux $`(2\pi)^{-1} \int i F_a` (Jaffe–Taubes,
+Chapter III) is
+{name (scope := "TauCeti.Analysis.PDE.Vortex.Flux.Basic")}`TauCeti.Vortex.integral_curvature_eq_of_tendsto_sectionValue_mul_inv_pow`.
 
 ## References
 
-* A. Jaffe and C. H. Taubes, *Vortices and Monopoles*, Birkhäuser, 1980, Chapter III.
-* C. H. Taubes, *Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations*,
+* A. Jaffe and C. H. Taubes, _Vortices and Monopoles_, Birkhäuser, 1980, Chapter III.
+* C. H. Taubes, _Arbitrary N-vortex solutions to the first order Ginzburg–Landau equations_,
   Comm. Math. Phys. 72 (1980), 277–292.
 -/
 
@@ -95,7 +102,8 @@ variable {x : ℂ → EuclideanSpace ℝ (Fin 4)} {k : ℕ∞} (hn : 1 ≤ k)
 
 include hn hb₁ hb₂ hp hq hhol
 
-/-- Local `Cᵏ` factorization and zero-multiplicity count of a section nonvanishing near infinity. -/
+/-- Local $`C^k` factorization and zero-multiplicity count of a section nonvanishing near infinity.
+-/
 private theorem exists_multiset_isZeroMultiplicity_and_eq_pow_count_mul
     (htail : ∀ᶠ w in cocompact ℂ, sectionValue x w ≠ 0) :
     ∃ D : Multiset ℂ, IsZeroMultiplicity (sectionValue x) (fun z ↦ D.count z) ∧
@@ -108,11 +116,11 @@ private theorem exists_multiset_isZeroMultiplicity_and_eq_pow_count_mul
   obtain ⟨D, rfl⟩ := hmult.exists_eq_count htail
   exact ⟨D, hmult, fun z ↦ ⟨v z, hvc z, hv₀ z, hvf z⟩⟩
 
-/-- **The zero divisor of a vortex section nonvanishing near infinity.** If the section of a field
-with `Cᵏ` connection coefficients, `k ≥ 1`, satisfying the holomorphicity rows is eventually
-nonzero near infinity, then there is an effective divisor `D : Multiset ℂ` whose multiplicity at
-each `z` is the exponent of a local factorization `α(w) = (w - z) ^ D(z) v(w)`, with `v` of class
-`Cᵏ` at `z` and nonzero there. -/
+/-- *The zero divisor of a vortex section nonvanishing near infinity.* If the section of a field
+with $`C^k` connection coefficients, $`k \ge 1`, satisfying the holomorphicity rows is eventually
+nonzero near infinity, then there is an effective divisor $`D`, a {lean}`Multiset ℂ` whose
+multiplicity at each $`z` is the exponent of a local factorization $`\alpha(w) = (w - z)^D(z) v(w)`,
+with $`v` of class $`C^k` at $`z` and nonzero there. -/
 theorem exists_multiset_sectionValue_eq_pow_count_mul
     (htail : ∀ᶠ w in cocompact ℂ, sectionValue x w ≠ 0) :
     ∃ D : Multiset ℂ, ∀ z, ∃ v : ℂ → ℂ, ContDiffAt ℝ k v z ∧ v z ≠ 0 ∧
@@ -122,10 +130,10 @@ theorem exists_multiset_sectionValue_eq_pow_count_mul
   ⟨D, hD⟩
 
 omit hn hb₁ hb₂ hp hq hhol in
-/-- The zero multiplicities of a field with `C¹` connection coefficients satisfying the
-holomorphicity rows and nonvanishing near infinity are the counts of an effective divisor
-`D : Multiset ℂ`: the form of `exists_multiset_sectionValue_eq_pow_count_mul` used by
-`TauCeti.IsZeroMultiplicity`. -/
+/-- The zero multiplicities of a field with $`C^1` connection coefficients satisfying the
+holomorphicity rows and nonvanishing near infinity are the counts of an effective divisor $`D`, a
+{lean}`Multiset ℂ`: the form of {name}`exists_multiset_sectionValue_eq_pow_count_mul` used by
+{name}`TauCeti.IsZeroMultiplicity`. -/
 theorem exists_multiset_isZeroMultiplicity_sectionValue
     (hb₁ : ContDiff ℝ 1 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 1 (fun w ↦ x w 1))
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -137,9 +145,9 @@ theorem exists_multiset_isZeroMultiplicity_sectionValue
   ⟨D, hmult⟩
 
 omit hn hb₁ hb₂ hp hq hhol in
-/-- The zero multiplicities of a field with `C¹` connection coefficients and differentiable section
-satisfying the holomorphicity rows with `|α|² → 1` at infinity are the counts of an effective
-divisor `D : Multiset ℂ`. -/
+/-- The zero multiplicities of a field with $`C^1` connection coefficients and differentiable
+section satisfying the holomorphicity rows with $`|\alpha|^2 \to 1` at infinity are the counts of an
+effective divisor $`D`, a {lean}`Multiset ℂ`. -/
 theorem exists_multiset_isZeroMultiplicity_sectionValue_of_tendsto
     (hb₁ : ContDiff ℝ 1 (fun w ↦ x w 0)) (hb₂ : ContDiff ℝ 1 (fun w ↦ x w 1))
     (hp : Differentiable ℝ (fun w ↦ x w 2)) (hq : Differentiable ℝ (fun w ↦ x w 3))
@@ -152,10 +160,10 @@ theorem exists_multiset_isZeroMultiplicity_sectionValue_of_tendsto
   simp [hz] at hw
 
 omit hn hb₁ hb₂ hp hq hhol in
-/-- The zero multiplicities of a `C¹` field satisfying the holomorphicity rows with `|α|² → 1` at
-infinity are the counts of an effective divisor `D : Multiset ℂ`: the form of
-`exists_multiset_isZeroMultiplicity_sectionValue_of_tendsto` with one regularity hypothesis on
-the whole field. -/
+/-- The zero multiplicities of a $`C^1` field satisfying the holomorphicity rows with
+$`|\alpha|^2 \to 1` at infinity are the counts of an effective divisor $`D`, a {lean}`Multiset ℂ`:
+the form of {name}`exists_multiset_isZeroMultiplicity_sectionValue_of_tendsto` with one regularity
+hypothesis on the whole field. -/
 theorem exists_multiset_isZeroMultiplicity_sectionValue_of_contDiff (hx : ContDiff ℝ 1 x)
     (hhol : ∀ w, equation x w 1 = 0 ∧ equation x w 2 = 0)
     (hlim : Tendsto (fun w ↦ 4 * (x w 2 ^ 2 + x w 3 ^ 2)) (cocompact ℂ) (𝓝 1)) :
@@ -164,11 +172,11 @@ theorem exists_multiset_isZeroMultiplicity_sectionValue_of_contDiff (hx : ContDi
   exact exists_multiset_isZeroMultiplicity_sectionValue_of_tendsto (hi 0) (hi 1)
     ((hi 2).differentiable one_ne_zero) ((hi 3).differentiable one_ne_zero) hhol hlim
 
-/-- **The zero divisor of a framed degree-`m` vortex lies in `Sym ℂ m`.** If the section of a
-field with `Cᵏ` connection coefficients, `k ≥ 1`, satisfying the holomorphicity rows has the
-end framing `α(z) (z / |z|)⁻ᵐ → 1`, then there is an effective divisor `D` of degree `m` whose
-multiplicity at each `z` is the exponent of a local factorization `α(w) = (w - z) ^ D(z) v(w)`,
-with `v` of class `Cᵏ` at `z` and nonzero there. -/
+/-- *The zero divisor of a framed degree-{lean}`m` vortex lies in {lean}`Sym ℂ m`.* If the section
+of a field with $`C^k` connection coefficients, $`k \ge 1`, satisfying the holomorphicity rows has
+the end framing $`\alpha(z) (z / |z|)^{-m} \to 1`, then there is an effective divisor $`D` of degree
+{lean}`m` whose multiplicity at each $`z` is the exponent of a local factorization
+$`\alpha(w) = (w - z)^D(z) v(w)`, with $`v` of class $`C^k` at $`z` and nonzero there. -/
 theorem exists_sym_sectionValue_eq_pow_count_mul {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
     ∃ D : Sym ℂ m, ∀ z, ∃ v : ℂ → ℂ, ContDiffAt ℝ k v z ∧ v z ≠ 0 ∧
@@ -180,9 +188,9 @@ theorem exists_sym_sectionValue_eq_pow_count_mul {m : ℕ}
     exists_multiset_isZeroMultiplicity_and_eq_pow_count_mul hn hb₁ hb₂ hp hq hhol htail
   exact ⟨⟨D, hmult.card_eq_of_tendsto_mul_inv_pow hframe⟩, hD⟩
 
-/-- The zero multiplicities of a framed degree-`m` field satisfying the holomorphicity rows are
-the counts of an effective divisor of degree `m`: the form of
-`exists_sym_sectionValue_eq_pow_count_mul` used by `TauCeti.IsZeroMultiplicity`. -/
+/-- The zero multiplicities of a framed degree-{lean}`m` field satisfying the holomorphicity rows
+are the counts of an effective divisor of degree {lean}`m`: the form of
+{name}`exists_sym_sectionValue_eq_pow_count_mul` used by {name}`TauCeti.IsZeroMultiplicity`. -/
 theorem exists_sym_isZeroMultiplicity_sectionValue {m : ℕ}
     (hframe : Tendsto (fun z ↦ sectionValue x z * ((z / (‖z‖ : ℂ)) ^ m)⁻¹) (cocompact ℂ) (𝓝 1)) :
     ∃ D : Sym ℂ m, IsZeroMultiplicity (sectionValue x) fun z ↦ (D : Multiset ℂ).count z := by
@@ -199,8 +207,8 @@ section Laws
 
 variable {y : ℂ → EuclideanSpace ℝ (Fin 4)} {D D' : Multiset ℂ}
 
-/-- **Translation law for the divisor.** Translating a field by `a`, that is pulling it back by
-`z ↦ z + a`, moves its zero divisor `D` to `D - a`. -/
+/-- *Translation law for the divisor.* Translating a field by {lean}`a`, that is pulling it back by
+$`z \mapsto z + a`, moves its zero divisor {lean}`D` to $`D - a`. -/
 theorem isZeroMultiplicity_sectionValue_translateField
     (h : IsZeroMultiplicity (sectionValue x) fun z ↦ D.count z) (a : ℂ) :
     IsZeroMultiplicity (sectionValue (translateField a x)) fun z ↦ (D.map (· - a)).count z := by
@@ -211,8 +219,8 @@ theorem isZeroMultiplicity_sectionValue_translateField
     rw [one_mul, ← Multiset.count_map_eq_count' (· - a) D (sub_left_injective (b := a)) (z + a),
       add_sub_cancel_right]
 
-/-- **Rotation law for the divisor.** Rotating a field by `u`, that is pulling it back by
-`z ↦ u z`, rotates its zero divisor `D` to `u⁻¹ D`. -/
+/-- *Rotation law for the divisor.* Rotating a field by {lean}`u`, that is pulling it back by
+$`z \mapsto u z`, rotates its zero divisor {lean}`D` to $`u^{-1} D`. -/
 theorem isZeroMultiplicity_sectionValue_rotateField
     (h : IsZeroMultiplicity (sectionValue x) fun z ↦ D.count z) (u : Circle) :
     IsZeroMultiplicity (sectionValue (rotateField u x))
@@ -220,8 +228,8 @@ theorem isZeroMultiplicity_sectionValue_rotateField
   convert h.comp_const_mul (Circle.coe_ne_zero u) using 1
   exact funext (sectionValue_rotateField u x)
 
-/-- **Dilation law for the divisor.** Pulling a field back by `z ↦ t • z`, `t ≠ 0`, divides
-its zero divisor `D` by `t`. -/
+/-- *Dilation law for the divisor.* Pulling a field back by $`z \mapsto t \cdot z`, $`t \ne 0`,
+divides its zero divisor {lean}`D` by {lean}`t`. -/
 theorem isZeroMultiplicity_sectionValue_dilateField
     (h : IsZeroMultiplicity (sectionValue x) fun z ↦ D.count z) {t : ℝ}
     (ht : t ≠ 0) :
@@ -230,7 +238,7 @@ theorem isZeroMultiplicity_sectionValue_dilateField
   convert h.comp_const_mul (Complex.ofReal_ne_zero.2 ht) using 1
   exact funext fun w ↦ by rw [sectionValue_dilateField, Complex.real_smul]
 
-/-- **Gauge invariance of the divisor.** A continuous gauge transformation multiplies the
+/-- *Gauge invariance of the divisor.* A continuous gauge transformation multiplies the
 section by a function without zeros, so it does not change the zero multiplicities. This applies
 to the smooth framed gauges and to the constant line-frame gauges. -/
 theorem isZeroMultiplicity_sectionValue_gaugeTransform {n : ℂ → ℕ} {u : ℂ → Circle}
@@ -247,9 +255,10 @@ theorem isZeroMultiplicity_sectionValue_framedGaugeGroup_smul {n : ℂ → ℕ}
   isZeroMultiplicity_sectionValue_gaugeTransform
     ((mem_framedGaugeGroup _).1 u.property).1.continuous h
 
-/-- **The divisor is a complete invariant of the framed gauge orbit.** Two smooth vortices `x`
-and `y` with the same end framing `α (z) · phase (z) → 1`, where `|phase| → 1` at infinity, and
-with zero divisors `D` and `D'`, are related by a smooth framed gauge exactly when `D = D'`. -/
+/-- *The divisor is a complete invariant of the framed gauge orbit.* Two smooth vortices {lean}`x`
+and {lean}`y` with the same end framing $`\alpha(z) \cdot \operatorname{phase}(z) \to 1`, where
+$`|\operatorname{phase}| \to 1` at infinity, and with zero divisors {lean}`D` and {lean}`D'`, are
+related by a smooth framed gauge exactly when $`D = D'`. -/
 theorem exists_framedGaugeGroup_smul_eq_iff (hx : ContDiff ℝ ∞ x) (hy : ContDiff ℝ ∞ y)
     (hxsol : ∀ z, equation x z = 0) (hysol : ∀ z, equation y z = 0) {phase : ℂ → ℂ}
     (hphase : Tendsto (fun z ↦ ‖phase z‖) (cocompact ℂ) (𝓝 1))
@@ -266,8 +275,8 @@ theorem exists_framedGaugeGroup_smul_eq_iff (hx : ContDiff ℝ ∞ x) (hy : Cont
     exact (existsUnique_framedGaugeGroup_smul_eq hx hy hxsol hysol hphase hxfr hyfr
       (isZeroMultiplicity_iff.1 hD) (isZeroMultiplicity_iff.1 hD')).exists
 
-/-- A reconstructed field with a continuous amplitude `u` has the zero multiplicities of the
-function `f` it is built from, since its section is `exp(u) f`. -/
+/-- A reconstructed field with a continuous amplitude {lean}`u` has the zero multiplicities of the
+function {lean}`f` it is built from, since its section is $`\exp(u) f`. -/
 theorem isZeroMultiplicity_sectionValue_amplitudeField {u : ℂ → ℝ} (hu : Continuous u)
     {f : ℂ → ℂ} {n : ℂ → ℕ} (h : IsZeroMultiplicity f n) :
     IsZeroMultiplicity (sectionValue (amplitudeField u f)) n := by
@@ -275,8 +284,8 @@ theorem isZeroMultiplicity_sectionValue_amplitudeField {u : ℂ → ℝ} (hu : C
     funext (sectionValue_amplitudeField u f)]
   exact h.mul_left_of_continuous (by fun_prop) fun z ↦ by simp
 
-/-- **The divisor of a reconstructed field.** The field reconstructed from `∏_{a ∈ D} (w - a)`
-and a continuous amplitude has zero divisor `D`. -/
+/-- *The divisor of a reconstructed field.* The field reconstructed from $`\prod_{a \in D} (w - a)`
+and a continuous amplitude has zero divisor {lean}`D`. -/
 theorem isZeroMultiplicity_sectionValue_amplitudeField_prod_sub {u : ℂ → ℝ} (hu : Continuous u)
     (D : Multiset ℂ) :
     IsZeroMultiplicity (sectionValue (amplitudeField u fun w ↦ (D.map fun a ↦ w - a).prod))
@@ -287,9 +296,9 @@ end Laws
 
 /-! ### Continuity of the divisor -/
 
-/-- **Continuity of the divisor.** If fields `y i` converge locally uniformly to `x`, and the zero
-multiplicities of their sections are the counts of `E i` and of `D` in `Sym ℂ m`, then `E i → D`
-in `Sym ℂ m`. -/
+/-- *Continuity of the divisor.* If fields $`y(i)` converge locally uniformly to {lean}`x`, and the
+zero multiplicities of their sections are the counts of $`E(i)` and of {lean}`D` in {lean}`Sym ℂ m`,
+then $`E i \to D` in {lean}`Sym ℂ m`. -/
 theorem tendsto_of_tendstoLocallyUniformly {m : ℕ} {ι : Type*} {l : Filter ι}
     {y : ι → ℂ → EuclideanSpace ℝ (Fin 4)} {D : Sym ℂ m} {E : ι → Sym ℂ m}
     (hx : IsZeroMultiplicity (sectionValue x) fun z ↦ (D : Multiset ℂ).count z)

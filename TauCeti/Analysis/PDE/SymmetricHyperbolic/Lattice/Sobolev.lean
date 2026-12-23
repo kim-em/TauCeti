@@ -14,28 +14,36 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.Matrix.DotProduct
 
+set_option doc.verso true
+
 /-!
 # The discrete Sobolev inequality on the integer lattice
 
 The discrete Sobolev inequality bounds the value of a finitely supported state at every lattice
-point by the discrete norms of its mixed first differences: for `h > 0`,
+point by the discrete norms of its mixed first differences: for $`h > 0`,
 
-    |v j|² ≤ Σ_{s ⊆ Fin n} ‖D₊^{1_s} v‖²_h,
+$$`|v(j)|^2 \le \sum_{s \subseteq \operatorname{Fin} n} \|D_+^{1_s} v\|_h^2,`
 
-where `D₊^α` is the iterated forward difference quotient `fwdQuotPow h α` and `1_s` is the
-indicator multi-index `indicatorIdx s` of `s` (`dotProduct_self_le_sum_gridNormSq_fwdQuotPow`).
-The constant is `1`, independent of `h` and `n`. Applied to `D₊^β v` it gives the pointwise bound
-`|D₊^β v j|² ≤ Σ_s ‖D₊^{β + 1_s} v‖²_h` on differences
-(`dotProduct_self_fwdQuotPow_le_sum_gridNormSq_fwdQuotPow_add`). In terms of the discrete norm of
-order `r` (`higherGridNorm`), `|D₊^β v j| ≤ E_r(v)` whenever `|β| + n ≤ r`
-(`dotProduct_self_fwdQuotPow_le_higherGridNorm_sq`).
+where $`D_+^\alpha` is the iterated forward difference quotient
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`fwdQuotPow h α` and $`1_s` is the
+indicator multi-index of $`s`,
+{forward_lean (ns := TauCeti.SymmetricHyperbolic.LatticeGrid)}`indicatorIdx s`
+({forward}`TauCeti.SymmetricHyperbolic.LatticeGrid.dotProduct_self_le_sum_gridNormSq_fwdQuotPow`).
+The constant is $`1`, independent of $`h` and $`n`. Applied to $`D_+^\beta v` it gives the
+pointwise bound $`|D_+^\beta v(j)|^2 \le \sum_s \|D_+^{\beta + 1_s} v\|_h^2` on differences
+({forward}`TauCeti.SymmetricHyperbolic.LatticeGrid.dotProduct_self_fwdQuotPow_le_sum_gridNormSq_fwdQuotPow_add`).
+In terms of the discrete norm of order $`r`
+({name}`TauCeti.SymmetricHyperbolic.LatticeGrid.higherGridNorm`),
+$`|D_+^\beta v(j)| \le E_r(v)` whenever $`|\beta| + n \le r`
+({forward}`TauCeti.SymmetricHyperbolic.LatticeGrid.dotProduct_self_fwdQuotPow_le_higherGridNorm_sq`).
 
 It is the discrete analogue of the Sobolev inequality on a cube proved by induction over the
-coordinates in F. John, *Partial Differential Equations*, 4th ed., Springer, 1982, Ch. 5 §3,
-Problem 3, (3.25a)–(3.25d), pp. 169–170. In one dimension, with `a_m` the values along a line
-through `j`, `|a₀|² = Σ_{m ≥ 0}(|a_m|² − |a_{m+1}|²)`, and each term is at most
-`(h/2)(|a_m|² + |a_{m+1}|²) + h |h⁻¹(a_{m+1} − a_m)|²`. In `n` dimensions the one-dimensional bound
-is applied in each coordinate in turn to the slices through `j`, carried out with sums in `ℝ≥0∞`.
+coordinates in F. John, _Partial Differential Equations_, 4th ed., Springer, 1982, Ch. 5 §3,
+Problem 3, (3.25a)–(3.25d), pp. 169–170. In one dimension, with $`a_m` the values along a line
+through $`j`, $`|a_0|^2 = \sum_{m \ge 0}(|a_m|^2 - |a_{m+1}|^2)`, and each term is at most
+$`(h/2)(|a_m|^2 + |a_{m+1}|^2) + h |h^{-1}(a_{m+1} - a_m)|^2`. In $`n` dimensions the
+one-dimensional bound is applied in each coordinate in turn to the slices through $`j`, carried out
+with sums in $`[0, \infty]`.
 -/
 
 public section
@@ -47,23 +55,24 @@ namespace TauCeti.SymmetricHyperbolic.LatticeGrid
 
 variable {n N : ℕ}
 
-/-! ### Indicator multi-indices -/
+/-! ## Indicator multi-indices -/
 
-/-- The indicator multi-index `1_s` of a set `s` of coordinate directions: `1` on `s` and `0` off
-it, so that `D₊^{1_s}` takes one forward difference in each direction of `s`. -/
+/-- The indicator multi-index $`1_s` of a set {lean}`s` of coordinate directions: $`1` on {lean}`s`
+and $`0` off it, so that $`D_+^{1_s}` takes one forward difference in each direction of {lean}`s`.
+-/
 def indicatorIdx (s : Finset (Fin n)) : Fin n → ℕ := fun i ↦ if i ∈ s then 1 else 0
 
-/-- The indicator multi-index is `1` on `s` and `0` off it. -/
+/-- The indicator multi-index is $`1` on {lean}`s` and $`0` off it. -/
 @[simp] theorem indicatorIdx_apply (s : Finset (Fin n)) (i : Fin n) :
     indicatorIdx s i = if i ∈ s then 1 else 0 := by
   rw [indicatorIdx]
 
-/-- The indicator multi-index of the empty set is `0`. -/
+/-- The indicator multi-index of the empty set is $`0`. -/
 @[simp] theorem indicatorIdx_empty : indicatorIdx (∅ : Finset (Fin n)) = 0 := by
   ext i
   simp
 
-/-- The indicator multi-index of a single direction `i` is the unit multi-index `e_i`. -/
+/-- The indicator multi-index of a single direction {lean}`i` is the unit multi-index $`e_i`. -/
 @[simp] theorem indicatorIdx_singleton (i : Fin n) : indicatorIdx {i} = Pi.single i 1 := by
   ext l
   by_cases hli : l = i
@@ -71,7 +80,7 @@ def indicatorIdx (s : Finset (Fin n)) : Fin n → ℕ := fun i ↦ if i ∈ s th
     simp
   · simp [hli]
 
-/-- Adding a new direction `i ∉ s` to `s` adds the unit multi-index `e_i` to `1_s`. -/
+/-- Adding a new direction $`i \notin s` to {lean}`s` adds the unit multi-index $`e_i` to $`1_s`. -/
 theorem indicatorIdx_insert {s : Finset (Fin n)} {i : Fin n} (hi : i ∉ s) :
     indicatorIdx (insert i s) = indicatorIdx s + Pi.single i 1 := by
   ext l
@@ -83,7 +92,7 @@ theorem indicatorIdx_insert {s : Finset (Fin n)} {i : Fin n} (hi : i ∉ s) :
 /-! ### The one-dimensional inequality -/
 
 /-- The pointwise inequality behind the one-dimensional discrete Sobolev inequality:
-`|x|² − |y|² ≤ (h/2)(|x|² + |y|²) + h |h⁻¹(y − x)|²` for `h > 0`. -/
+$`|x|^2 - |y|^2 \le (h/2)(|x|^2 + |y|^2) + h |h^{-1}(y - x)|^2` for $`h > 0`. -/
 private theorem dotProduct_self_sub_le {h : ℝ} (hh : 0 < h) (x y : Fin N → ℝ) :
     x ⬝ᵥ x - y ⬝ᵥ y ≤
       h / 2 * (x ⬝ᵥ x) + h / 2 * (y ⬝ᵥ y) + h * ((h⁻¹ • (y - x)) ⬝ᵥ (h⁻¹ • (y - x))) := by
@@ -103,7 +112,8 @@ private theorem dotProduct_self_sub_le {h : ℝ} (hh : 0 < h) (x y : Fin N → �
     exact (mul_nonneg_iff_of_pos_left hh).1 (this ▸ sq_nonneg _)
   nlinarith [mul_nonneg hh.le (sq_nonneg (a - b))]
 
-/-- The value of a state at `k` vanishes far out along the line through `k` in direction `i`. -/
+/-- The value of a state at {lean}`k` vanishes far out along the line through {lean}`k` in direction
+{lean}`i`. -/
 private theorem exists_apply_add_nsmul_eq_zero (w : State n N) (i : Fin n) (k : Fin n → ℤ) :
     ∃ M : ℕ, ∀ m : ℕ, M ≤ m → w (k + (m : ℤ) • Pi.single i 1) = 0 := by
   refine ⟨w.support.sup (fun k' ↦ (k' i - k i).toNat) + 1, fun m hm ↦ ?_⟩
@@ -113,8 +123,8 @@ private theorem exists_apply_add_nsmul_eq_zero (w : State n N) (i : Fin n) (k : 
     add_sub_cancel_left, Int.toNat_natCast] at hle
   omega
 
-/-- The one-dimensional discrete Sobolev inequality along the line through `k` in direction `i`,
-with real sums over the first `M + 1` points. -/
+/-- The one-dimensional discrete Sobolev inequality along the line through {lean}`k` in direction
+{lean}`i`, with real sums over the first $`M + 1` points. -/
 private theorem dotProduct_self_le_sum_range {h : ℝ} (hh : 0 < h) (w : State n N) (i : Fin n)
     (k : Fin n → ℤ) {M : ℕ} (hM : ∀ m : ℕ, M ≤ m → w (k + (m : ℤ) • Pi.single i 1) = 0) :
     w k ⬝ᵥ w k ≤ h * ∑ m ∈ Finset.range (M + 1),
@@ -154,12 +164,12 @@ private theorem dotProduct_self_le_sum_range {h : ℝ} (hh : 0 < h) (w : State n
 
 /-! ### Slices through a lattice point -/
 
-/-- The squared Euclidean length of a state at a lattice point, in `ℝ≥0∞`. -/
+/-- The squared Euclidean length of a state at a lattice point, in $`\mathbb{R}\ge0\infty`. -/
 private noncomputable def sqLen (w : State n N) (k : Fin n → ℤ) : ℝ≥0∞ :=
   ENNReal.ofReal (w k ⬝ᵥ w k)
 
-/-- The one-dimensional discrete Sobolev inequality along the line through `k` in direction `i`,
-in `ℝ≥0∞`. -/
+/-- The one-dimensional discrete Sobolev inequality along the line through {lean}`k` in direction
+{lean}`i`, in $`\mathbb{R}\ge0\infty`. -/
 private theorem sqLen_le_tsum {h : ℝ} (hh : 0 < h) (w : State n N) (i : Fin n)
     (k : Fin n → ℤ) :
     sqLen w k ≤ ENNReal.ofReal h * ∑' m : ℤ, (sqLen w (k + m • Pi.single i 1) +
@@ -174,10 +184,11 @@ private theorem sqLen_le_tsum {h : ℝ} (hh : 0 < h) (w : State n N) (i : Fin n)
   exact Finset.sum_congr rfl fun m _ ↦
     ENNReal.ofReal_add (dotProduct_self_nonneg _) (dotProduct_self_nonneg _)
 
-/-- The displacements that vanish off the coordinates in `T`. -/
+/-- The displacements that vanish off the coordinates in {lean}`T`. -/
 private abbrev Disp (T : Finset (Fin n)) := {g : Fin n → ℤ // ∀ l ∉ T, g l = 0}
 
-/-- The sum of `f` over the slice through `j` spanned by the coordinate directions in `T`. -/
+/-- The sum of {lean}`f` over the slice through {lean}`j` spanned by the coordinate directions in
+{lean}`T`. -/
 private noncomputable def slab (T : Finset (Fin n)) (j : Fin n → ℤ)
     (f : (Fin n → ℤ) → ℝ≥0∞) : ℝ≥0∞ :=
   ∑' g : Disp T, f (j + g)
@@ -194,7 +205,7 @@ private theorem slab_univ (j : Fin n → ℤ) (f : (Fin n → ℤ) → ℝ≥0�
   Equiv.tsum_eq ((Equiv.subtypeUnivEquiv fun _ l hl ↦ absurd (Finset.mem_univ l) hl).trans
     (Equiv.addLeft j)) f
 
-/-- Adding a direction `i ∉ T` to a slice sums over the lines in direction `i`. -/
+/-- Adding a direction $`i \notin T` to a slice sums over the lines in direction {lean}`i`. -/
 private theorem slab_insert {T : Finset (Fin n)} {i : Fin n} (hi : i ∉ T) (j : Fin n → ℤ)
     (f : (Fin n → ℤ) → ℝ≥0∞) :
     slab (insert i T) j f = ∑' g : Disp T, ∑' m : ℤ, f (j + g.val + m • Pi.single i 1) := by
@@ -225,7 +236,7 @@ private theorem slab_insert {T : Finset (Fin n)} {i : Fin n} (hi : i ∉ T) (j :
   simp only [e, Equiv.coe_fn_mk, add_assoc]
 
 /-- The slice inequality behind the discrete Sobolev inequality, by induction on the set of
-directions `T`. -/
+directions {lean}`T`. -/
 private theorem sqLen_le_slab {h : ℝ} (hh : 0 < h) (v : State n N) (j : Fin n → ℤ)
     (T : Finset (Fin n)) :
     sqLen v j ≤ ENNReal.ofReal h ^ T.card *
@@ -263,7 +274,7 @@ private theorem sqLen_le_slab {h : ℝ} (hh : 0 < h) (v : State n N) (j : Fin n 
           rw [Finset.sum_powerset_insert hi, hins, Finset.card_insert_of_notMem hi, pow_succ,
             mul_assoc, ← Finset.mul_sum, Finset.sum_add_distrib]
 
-/-- The extended squared norm of a state is the extended `hⁿ`-weighted sum of its squared
+/-- The extended squared norm of a state is the extended $`h^n`-weighted sum of its squared
 lengths. -/
 private theorem ofReal_pow_mul_tsum_sqLen {h : ℝ} (hh : 0 ≤ h) (w : State n N) :
     ENNReal.ofReal h ^ n * ∑' k, sqLen w k = ENNReal.ofReal (gridNormSq h w) := by
@@ -274,10 +285,10 @@ private theorem ofReal_pow_mul_tsum_sqLen {h : ℝ} (hh : 0 ≤ h) (w : State n 
 
 /-! ### The discrete Sobolev inequality -/
 
-/-- **Discrete Sobolev inequality.** For `h > 0`, the squared value of a finitely supported state
-at any lattice point is at most the sum, over the sets `s` of coordinate directions, of the
-squared discrete norms of its mixed forward differences `D₊^{1_s} v`:
-`|v j|² ≤ Σ_{s ⊆ Fin n} ‖D₊^{1_s} v‖²_h`. -/
+/-- *Discrete Sobolev inequality.* For $`h > 0`, the squared value of a finitely supported state
+at any lattice point is at most the sum, over the sets $`s` of coordinate directions, of the
+squared discrete norms of its mixed forward differences $`D_+^{1_s} v`:
+$`|v(j)|^2 \le \sum_{s \subseteq \operatorname{Fin} n} \|D_+^{1_s} v\|_h^2`. -/
 theorem dotProduct_self_le_sum_gridNormSq_fwdQuotPow {h : ℝ} (hh : 0 < h) (v : State n N)
     (j : Fin n → ℤ) :
     v j ⬝ᵥ v j ≤
@@ -289,8 +300,8 @@ theorem dotProduct_self_le_sum_gridNormSq_fwdQuotPow {h : ℝ} (hh : 0 < h) (v :
   exact (ENNReal.ofReal_le_ofReal_iff
     (Finset.sum_nonneg fun s _ ↦ gridNormSq_nonneg hh.le _)).1 key
 
-/-- The discrete Sobolev inequality applied to a difference: for `h > 0`,
-`|D₊^β v j|² ≤ Σ_{s ⊆ Fin n} ‖D₊^{β + 1_s} v‖²_h`. -/
+/-- The discrete Sobolev inequality applied to a difference: for $`h > 0`,
+$`|D_+^{\beta} v(j)|^2 \le \sum_{s \subseteq \operatorname{Fin} n} \|D_+^{\beta + 1_s} v\|_h^2`. -/
 theorem dotProduct_self_fwdQuotPow_le_sum_gridNormSq_fwdQuotPow_add {h : ℝ} (hh : 0 < h)
     (β : Fin n → ℕ) (v : State n N) (j : Fin n → ℤ) :
     fwdQuotPow h β v j ⬝ᵥ fwdQuotPow h β v j ≤
@@ -307,13 +318,14 @@ theorem indicatorIdx_injective : Function.Injective (indicatorIdx (n := n)) := b
   simp only [indicatorIdx_apply] at this
   split_ifs at this <;> simp_all
 
-/-- The order of the indicator multi-index `1_s` is the number of directions in `s`. -/
+/-- The order of the indicator multi-index $`1_s` is the number of directions in {lean}`s`. -/
 theorem sum_indicatorIdx (s : Finset (Fin n)) : ∑ i, indicatorIdx s i = s.card := by
   simp
 
-/-- **Discrete Sobolev inequality in the norm of order `r`.** For `h > 0` and a multi-index `β`
-with `|β| + n ≤ r`, every value of `D₊^β v` is bounded by the discrete norm of order `r`:
-`|D₊^β v j|² ≤ E_r(v)²`. The constant is `1`, independent of `h`. -/
+/-- *Discrete Sobolev inequality in the norm of order {lean}`r`.* For $`h > 0` and a multi-index
+{lean}`β` with $`|\beta| + n \le r`, every value of $`D_+^{\beta} v` is bounded by the discrete norm
+of order {lean}`r`: $`|D_+^{\beta} v(j)|^2 \le E_r(v)^2`. The constant is $`1`, independent of
+{lean}`h`. -/
 theorem dotProduct_self_fwdQuotPow_le_higherGridNorm_sq {h : ℝ} (hh : 0 < h) {r : ℕ}
     {β : Fin n → ℕ} (hβ : ∑ i, β i + n ≤ r) (v : State n N) (j : Fin n → ℤ) :
     fwdQuotPow h β v j ⬝ᵥ fwdQuotPow h β v j ≤ higherGridNorm h r v ^ 2 := by
