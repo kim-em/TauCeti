@@ -6,16 +6,19 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear isometric equivalences from compatible scalar actions
 
-`LinearIsometryEquiv.toSemilinearIsometryEquivOfMapSMul` upgrades a linear isometric equivalence
-over one ring `R` to a `σ`-semilinear isometric equivalence over another ring `S` acting on the same
-spaces, given that it is compatible with the `S`-actions. For instance, a real-linear isometric
-equivalence of complex normed spaces which commutes with complex scalars is a complex-linear
-isometric equivalence, and one which conjugates them is a conjugate-linear isometric equivalence.
-This is the isometric analogue of Mathlib's `AddEquiv.toLinearEquiv`.
+{forward}`LinearIsometryEquiv.toSemilinearIsometryEquivOfMapSMul` upgrades a linear isometric
+equivalence over one ring $`R` to a $`\sigma`-semilinear isometric equivalence over another ring
+$`S` acting on the same spaces, given that it is compatible with the $`S`-actions. For instance, a
+real-linear isometric equivalence of complex normed spaces which commutes with complex scalars is a
+complex-linear isometric equivalence, and one which conjugates them is a conjugate-linear isometric
+equivalence. This is the isometric analogue of Mathlib's {name}`AddEquiv.toLinearEquiv`.
 -/
 
 public section
@@ -27,8 +30,8 @@ variable {R S S₂ E F : Type*} [Semiring R] [Semiring S] [Semiring S₂]
   [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [Module R E] [Module R F]
   [Module S E] [Module S₂ F]
 
-/-- A linear isometric equivalence over `R` which is `σ`-semilinear for the actions of another
-ring `S`, as a `σ`-semilinear isometric equivalence over `S`. -/
+/-- A linear isometric equivalence over {lean}`R` which is {lean}`σ`-semilinear for the actions of
+another ring {lean}`S`, as a {lean}`σ`-semilinear isometric equivalence over {lean}`S`. -/
 def toSemilinearIsometryEquivOfMapSMul (f : E ≃ₗᵢ[R] F)
     (hf : ∀ (c : S) (x : E), f (c • x) = σ c • f x) : E ≃ₛₗᵢ[σ] F where
   toFun := f

@@ -12,76 +12,84 @@ public import TauCeti.Topology.Algebra.Module.Complement
 import Mathlib.Topology.Homeomorph.Lemmas
 import Mathlib.Topology.MetricSpace.Ultra.Pi
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.IdempotentRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row-compact maps between modules with property (Pr)
 
-A module `M` over a normed ring `R` has property (Pr) (`TauCeti.HasPr R M`) if it is a continuous
-linear retract `M →ⁱ C₀(J, R) →ʳ M`, `r ∘ i = id`, of a model space. A continuous linear map
-`u : M →L[R] N` between two such modules is **row compact** in the sense of (Pr) modules
-(`ContinuousLinearMap.IsPrCompact`) if for some retract presentations `(iM, rM)` of `M` and
-`(iN, rN)` of `N` the extension `iN ∘ u ∘ rM : C₀(J, R) →L[R] C₀(I, R)` is row compact
-(`ContinuousLinearMap.IsRowCompact`). This extends row compactness from model spaces to their
-continuous linear retracts, without choosing an orthonormal basis of `M` or `N`.
+A module $`M` over a normed ring $`R` has property (Pr) ({name}`TauCeti.HasPr` for $`R` and $`M`) if
+it is a continuous linear retract $`M \xrightarrow{i} C_0(J, R) \xrightarrow{r} M`,
+$`r \circ i = id`, of a model space. A continuous linear map $`u \colon M \to N` (continuous and
+$`R`-linear) between two such modules is *row compact* in the sense of (Pr) modules
+({forward}`ContinuousLinearMap.IsPrCompact`) if for some retract presentations $`(i_M, r_M)` of $`M`
+and $`(i_N, r_N)` of $`N` the extension $`i_N \circ u \circ r_M`, a continuous $`R`-linear map from
+$`C_0(J, R)` to $`C_0(I, R)`, is row compact ({name}`ContinuousLinearMap.IsRowCompact`). This
+extends row compactness from model spaces to their continuous linear retracts, without choosing an
+orthonormal basis of $`M` or $`N`.
 
 Over ultrametric Tate scalars the condition does not depend on the presentations. If
-`iN ∘ u ∘ rM` is row compact and `j : N →L[R] C₀(I', R)`, `s : C₀(J', R) →L[R] M` are any
-continuous linear maps, then `j ∘ u ∘ s` is the composite `(j ∘ rN) ∘ (iN ∘ u ∘ rM) ∘ (iM ∘ s)`,
-which is row compact because row-compact maps form a two-sided operator ideal
-(`ContinuousLinearMap.isRowCompact_comp_of_retract`). No finite-dimensional complement of the
-range of `iM` is presumed.
+$`i_N \circ u \circ r_M` is row compact and $`j \colon N \to C_0(I', R)`,
+$`s \colon C_0(J', R) \to M` are any continuous linear maps, then $`j \circ u \circ s` is the
+composite $`(j \circ r_N) \circ (i_N \circ u \circ r_M) \circ (i_M \circ s)`, which is row compact
+because row-compact maps form a two-sided operator ideal
+({forward}`ContinuousLinearMap.isRowCompact_comp_of_retract`). No finite-dimensional complement of
+the range of $`i_M` is presumed.
 
-The ideal, closedness and approximation properties of row-compact maps transport to (Pr)
-modules. Over complete ultrametric Tate scalars, let `M` be a normed module with a bounded scalar
-action (`IsBoundedSMul`). If `M` is finitely generated with (Pr), every map into `M` from a module
-with (Pr) is row compact. The identity of `M` is row compact exactly when `M` has (Pr) and is
-finitely generated. Hence a row-compact endomorphism `u` of `M` with `(1 - u) ^ n = 0` forces `M`
+The ideal, closedness and approximation properties of row-compact maps transport to (Pr) modules.
+Over complete ultrametric Tate scalars, let $`M` be a normed module with a bounded scalar action
+({name}`IsBoundedSMul`). If $`M` is finitely generated with (Pr), every map into $`M` from a module
+with (Pr) is row compact. The identity of $`M` is row compact exactly when $`M` has (Pr) and is
+finitely generated. Hence a row-compact endomorphism $`u` of $`M` with $`(1 - u)^n = 0` forces $`M`
 to be finitely generated projective.
 
-A row-compact idempotent `e` of a module with (Pr) has finitely generated projective range: through
-a retract presentation `r ∘ i = id`, the inclusion `i` identifies `range e` with the range of the
-row-compact idempotent `i ∘ e ∘ r` of the model space
-(`ContinuousLinearMap.IsRowCompact.projective_range_of_isIdempotentElem`).
+A row-compact idempotent $`e` of a module with (Pr) has finitely generated projective range: through
+a retract presentation $`r \circ i = id`, the inclusion $`i` identifies $`\operatorname{range}(e)`
+with the range of the row-compact idempotent $`i \circ e \circ r` of the model space
+({name}`ContinuousLinearMap.IsRowCompact.projective_range_of_isIdempotentElem`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.IsPrCompact`: row compactness of a map between modules with property (Pr),
-  through retract presentations.
+* {forward}`ContinuousLinearMap.IsPrCompact`: row compactness of a map between modules with property
+  (Pr), through retract presentations.
 
 ## Main results
 
-* `ContinuousLinearMap.IsPrCompact.isRowCompact_comp`: for a row-compact `u : M →L[R] N`, every
-  composite `j ∘ u ∘ s` with model spaces is row compact; in particular the extension through any
-  presentation is.
-* `ContinuousLinearMap.isPrCompact_iff_isRowCompact_comp`: independence of the presentation.
-* `ContinuousLinearMap.isPrCompact_iff_isRowCompact`: on model spaces the notion is row
+* {forward}`ContinuousLinearMap.IsPrCompact.isRowCompact_comp`: for a row-compact
+  $`u \colon M \to N` (continuous and $`R`-linear), every composite $`j \circ u \circ s` with model
+  spaces is row compact; in particular the extension through any presentation is.
+* {forward}`ContinuousLinearMap.isPrCompact_iff_isRowCompact_comp`: independence of the
+  presentation.
+* {forward}`ContinuousLinearMap.isPrCompact_iff_isRowCompact`: on model spaces the notion is row
   compactness.
-* `ContinuousLinearMap.IsPrCompact.comp_clm`, `ContinuousLinearMap.IsPrCompact.clm_comp`,
-  `ContinuousLinearMap.IsPrCompact.restrict_of_isTopCompl`,
-  `ContinuousLinearMap.isPrCompact_of_tendsto`: the closed operator ideal property and
+* {forward}`ContinuousLinearMap.IsPrCompact.comp_clm`,
+  {forward}`ContinuousLinearMap.IsPrCompact.clm_comp`,
+  {forward}`ContinuousLinearMap.IsPrCompact.restrict_of_isTopCompl`,
+  {forward}`ContinuousLinearMap.isPrCompact_of_tendsto`: the closed operator ideal property and
   restriction to topologically complemented invariant submodules.
-* `ContinuousLinearMap.IsPrCompact.aeval`: polynomials with zero constant coefficient preserve
-  row compactness.
-* `ContinuousLinearMap.IsPrCompact.tendsto_ringOpNorm_comp_indicatorCLM_comp_sub`: a row-compact
-  map is the operator-norm limit of its truncations `rN ∘ π_S ∘ iN ∘ u` through any presentation
-  of the target.
-* `ContinuousLinearMap.IsPrCompact.isCompletelyContinuous`: row-compact maps are completely
+* {forward}`ContinuousLinearMap.IsPrCompact.aeval`: polynomials with zero constant coefficient
+  preserve row compactness.
+* {forward}`ContinuousLinearMap.IsPrCompact.tendsto_ringOpNorm_comp_indicatorCLM_comp_sub`: a
+  row-compact map is the operator-norm limit of its truncations $`r_N \circ \pi_S \circ i_N \circ u`
+  through any presentation of the target.
+* {forward}`ContinuousLinearMap.IsPrCompact.isCompletelyContinuous`: row-compact maps are completely
   continuous.
-* `ContinuousLinearMap.isPrCompact_id_iff`: the identity is row compact exactly on finitely
+* {forward}`ContinuousLinearMap.isPrCompact_id_iff`: the identity is row compact exactly on finitely
   generated modules with property (Pr).
-* `ContinuousLinearMap.IsPrCompact.projective_of_one_sub_pow_eq_zero`: a row-compact `u` with
-  `(1 - u) ^ n = 0` forces the module to be finitely generated projective.
-* `ContinuousLinearMap.IsPrCompact.finite_range_of_isIdempotentElem`,
-  `ContinuousLinearMap.IsPrCompact.projective_range_of_isIdempotentElem`: a row-compact idempotent
-  has finitely generated projective range.
+* {forward}`ContinuousLinearMap.IsPrCompact.projective_of_one_sub_pow_eq_zero`: a row-compact $`u`
+  with $`(1 - u)^n = 0` forces the module to be finitely generated projective.
+* {forward}`ContinuousLinearMap.IsPrCompact.finite_range_of_isIdempotentElem`,
+  {forward}`ContinuousLinearMap.IsPrCompact.projective_range_of_isIdempotentElem`: a row-compact
+  idempotent has finitely generated projective range.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§1–3.
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois Representations*, LMS Lecture Note
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§1–3.
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois Representations_, LMS Lecture Note
   Series 320 (2007), §2.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -101,12 +109,13 @@ section SeminormedRing
 variable {R : Type w} [SeminormedRing R] {M : Type u} {N : Type v}
   [SeminormedAddCommGroup M] [Module R M] [SeminormedAddCommGroup N] [Module R N]
 
-/-- A continuous linear map `u : M →L[R] N` between modules with property (Pr) is **row compact**
-if there are continuous linear retract presentations `rM ∘ iM = id` of `M` through `C₀(J, R)` and
-`rN ∘ iN = id` of `N` through `C₀(I, R)` such that the extension `iN ∘ u ∘ rM` is row compact.
-Over ultrametric Tate scalars this does not depend on the presentations
-(`ContinuousLinearMap.isPrCompact_iff_isRowCompact_comp`). The index types live in the universes
-of `M` and `N`, as in `TauCeti.HasPr`. -/
+/-- A continuous linear map {lean}`u : M →L[R] N` between modules with property (Pr) is *row
+compact* if there are continuous linear retract presentations $`r_M \circ i_M = \operatorname{id}`
+of {lean}`M` through $`C_0(J, R)` and $`r_N \circ i_N = \operatorname{id}` of {lean}`N` through
+$`C_0(I, R)` such that the extension $`i_N \circ u \circ r_M` is row compact. Over ultrametric Tate
+scalars this does not depend on the presentations
+({forward}`ContinuousLinearMap.isPrCompact_iff_isRowCompact_comp`). The index types live in the
+universes of {lean}`M` and {lean}`N`, as in {name}`TauCeti.HasPr`. -/
 def IsPrCompact (u : M →L[R] N) : Prop :=
   ∃ (J : Type u) (_ : TopologicalSpace J) (_ : DiscreteTopology J) (_ : DecidableEq J)
     (I : Type v) (_ : TopologicalSpace I) (_ : DiscreteTopology I)
@@ -116,7 +125,7 @@ def IsPrCompact (u : M →L[R] N) : Prop :=
 
 /-- A map is row compact in the sense of (Pr) modules exactly when it has row-compact extensions
 through some retract presentations of its source and target. This is the introduction and
-elimination interface for `ContinuousLinearMap.IsPrCompact`. -/
+elimination interface for {name}`ContinuousLinearMap.IsPrCompact`. -/
 theorem isPrCompact_def (u : M →L[R] N) :
     u.IsPrCompact ↔
       ∃ (J : Type u) (_ : TopologicalSpace J) (_ : DiscreteTopology J) (_ : DecidableEq J)
@@ -126,8 +135,9 @@ theorem isPrCompact_def (u : M →L[R] N) :
         rM.comp iM = .id R M ∧ rN.comp iN = .id R N ∧ (iN.comp (u.comp rM)).IsRowCompact :=
   Iff.rfl
 
-/-- **Retract factorisation**: if `rM ∘ iM = id` and `rN ∘ iN = id` present the source and target
-of `u`, then `u` factors through its extension as `rN ∘ (iN ∘ u ∘ rM) ∘ iM`. -/
+/-- *Retract factorisation*: if {lean}`rM ∘ iM = id` and {lean}`rN ∘ iN = id` present the source and
+target of {lean}`u`, then {lean}`u` factors through its extension as
+{lean}`rN ∘ (iN ∘ u ∘ rM) ∘ iM`. -/
 theorem comp_comp_comp_of_retract {J : Type*} [TopologicalSpace J] {I : Type*}
     [TopologicalSpace I] {iM : M →L[R] C₀(J, R)} {rM : C₀(J, R) →L[R] M} {iN : N →L[R] C₀(I, R)}
     {rN : C₀(I, R) →L[R] N} (hM : rM.comp iM = .id R M) (hN : rN.comp iN = .id R N)
@@ -207,10 +217,10 @@ variable {R : Type w} [NormedCommRing R] [IsUltrametricDist R] [TauCeti.NormedRi
   [SeminormedAddCommGroup L] [Module R L] [SeminormedAddCommGroup M] [Module R M]
   [SeminormedAddCommGroup N] [Module R N] [SeminormedAddCommGroup P] [Module R P]
 
-/-- **Independence of the presentation.** Over ultrametric Tate scalars, if the extension
-`iN ∘ u ∘ rM` of `u` through retract presentations of its source and target is row compact, then
-so is every composite `j ∘ u ∘ s` with continuous linear maps `j` into and `s` out of model
-spaces: it factors as `(j ∘ rN) ∘ (iN ∘ u ∘ rM) ∘ (iM ∘ s)`. -/
+/-- *Independence of the presentation.* Over ultrametric Tate scalars, if the extension
+{lean}`iN ∘ u ∘ rM` of {lean}`u` through retract presentations of its source and target is row
+compact, then so is every composite $`j \circ u \circ s` with continuous linear maps {lean}`j` into
+and {lean}`s` out of model spaces: it factors as {lean}`(j ∘ rN) ∘ (iN ∘ u ∘ rM) ∘ (iM ∘ s)`. -/
 theorem isRowCompact_comp_of_retract {J : Type*} [TopologicalSpace J] [DiscreteTopology J]
     [DecidableEq J] {I : Type*} [TopologicalSpace I] [DiscreteTopology I]
     {iM : M →L[R] C₀(J, R)} {rM : C₀(J, R) →L[R] M} {iN : N →L[R] C₀(I, R)}
@@ -225,9 +235,10 @@ theorem isRowCompact_comp_of_retract {J : Type*} [TopologicalSpace J] [DiscreteT
   rw [this]
   exact (hu.comp_clm _).clm_comp _
 
-/-- Over ultrametric Tate scalars, for a row-compact map `u` between (Pr) modules every composite
-`j ∘ u ∘ s` with continuous linear maps into and out of model spaces is row compact. In
-particular the extension of `u` through any retract presentations is row compact. -/
+/-- Over ultrametric Tate scalars, for a row-compact map {lean}`u` between (Pr) modules every
+composite $`j \circ u \circ s` with continuous linear maps into and out of model spaces is row
+compact. In particular the extension of {lean}`u` through any retract presentations is row compact.
+-/
 theorem IsPrCompact.isRowCompact_comp {u : M →L[R] N} (hu : u.IsPrCompact) {J' I' : Type*}
     [TopologicalSpace J'] [DiscreteTopology J'] [DecidableEq J'] [TopologicalSpace I']
     [DiscreteTopology I'] (j : N →L[R] C₀(I', R)) (s : C₀(J', R) →L[R] M) :
@@ -235,8 +246,8 @@ theorem IsPrCompact.isRowCompact_comp {u : M →L[R] N} (hu : u.IsPrCompact) {J'
   let ⟨_, _, _, _, _, _, _, _, _, _, _, hM, hN, h⟩ := hu
   isRowCompact_comp_of_retract hM hN h j s
 
-/-- **Row compactness on (Pr) modules does not depend on the presentation**: over ultrametric
-Tate scalars, `u` is row compact exactly when its extension through any one pair of retract
+/-- *Row compactness on (Pr) modules does not depend on the presentation*: over ultrametric
+Tate scalars, {lean}`u` is row compact exactly when its extension through any one pair of retract
 presentations is. -/
 theorem isPrCompact_iff_isRowCompact_comp {J : Type u} [TopologicalSpace J] [DiscreteTopology J]
     [DecidableEq J] {I : Type v} [TopologicalSpace I] [DiscreteTopology I]
@@ -245,9 +256,9 @@ theorem isPrCompact_iff_isRowCompact_comp {J : Type u} [TopologicalSpace J] [Dis
     {u : M →L[R] N} : u.IsPrCompact ↔ (iN.comp (u.comp rM)).IsRowCompact :=
   ⟨fun hu ↦ hu.isRowCompact_comp iN rM, isPrCompact_of_isRowCompact_comp hM hN⟩
 
-/-- **Transport along equivalences with model spaces**: over ultrametric Tate scalars, a map
+/-- *Transport along equivalences with model spaces*: over ultrametric Tate scalars, a map
 between potentially orthonormalisable modules is row compact exactly when its conjugate
-`eN ∘ u ∘ eM⁻¹` between the model spaces is. -/
+$`e_N \circ u \circ e_M^{-1}` between the model spaces is. -/
 theorem isPrCompact_iff_isRowCompact_comp_symm {J : Type u} [TopologicalSpace J]
     [DiscreteTopology J] [DecidableEq J] {I : Type v} [TopologicalSpace I] [DiscreteTopology I]
     (eM : M ≃L[R] C₀(J, R)) (eN : N ≃L[R] C₀(I, R)) {u : M →L[R] N} :
@@ -301,8 +312,9 @@ theorem IsPrCompact.clm_comp {u : M →L[R] N} (hu : u.IsPrCompact) (w : N →L[
   rw [comp_assoc] at h
   exact isPrCompact_of_isRowCompact_comp hM hP h
 
-/-- The restriction of a `(Pr)`-compact operator `u` to a `u`-invariant submodule `p` with a
-topological complement `q` (not necessarily `u`-invariant) is `(Pr)`-compact. -/
+/-- The restriction of a $`(\Pr)`-compact operator {lean}`u` to a {lean}`u`-invariant submodule
+{lean}`p` with a topological complement {lean}`q` (not necessarily {lean}`u`-invariant) is
+$`(\Pr)`-compact. -/
 theorem IsPrCompact.restrict_of_isTopCompl {u : M →L[R] M} (hu : u.IsPrCompact)
     {p q : Submodule R M} (h : p.IsTopCompl q) (hu_maps : ∀ x ∈ p, u x ∈ p) :
     (u.restrict hu_maps).IsPrCompact := by
@@ -326,7 +338,7 @@ variable {R : Type w} [NormedCommRing R] [IsUltrametricDist R] [TauCeti.NormedRi
   {M : Type u} {N : Type v} [SeminormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
   [SeminormedAddCommGroup N] [Module R N] [IsBoundedSMul R N]
 
-/-- **Closedness**: over ultrametric Tate scalars, an operator-norm limit of row-compact maps
+/-- *Closedness*: over ultrametric Tate scalars, an operator-norm limit of row-compact maps
 between (Pr) modules is row compact. -/
 theorem isPrCompact_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {u : M →L[R] N}
     {v : ι → M →L[R] N} (h : Tendsto (fun n ↦ ‖u - v n‖) l (𝓝 0))
@@ -342,10 +354,11 @@ theorem isPrCompact_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {u : M →
         (mul_le_mul_of_nonneg_left (ringOpNorm_comp_le _ _) (ringOpNorm_nonneg _))
     _ = ‖iN‖ * ‖rM‖ * ‖u - v n‖ := by ring
 
-/-- **Approximation by truncations**: over ultrametric Tate scalars, if `rN ∘ iN = id` presents
-the target of a row-compact map `u` between (Pr) modules, then the truncations
-`rN ∘ π_S ∘ iN ∘ u` converge to `u` in operator norm as the finite set `S` of coordinates grows.
-Here `π_S = ZeroAtInftyContinuousMap.indicatorCLM R S` is the coordinate projection. -/
+/-- *Approximation by truncations*: over ultrametric Tate scalars, if {lean}`rN ∘ iN = id` presents
+the target of a row-compact map {lean}`u` between (Pr) modules, then the truncations
+$`r_N \circ \pi_S \circ i_N \circ u` converge to {lean}`u` in operator norm as the finite set $`S`
+of coordinates grows. Here $`\pi_S` = {name}`ZeroAtInftyContinuousMap.indicatorCLM` applied to $`R`
+and $`S` is the coordinate projection. -/
 theorem IsPrCompact.tendsto_ringOpNorm_comp_indicatorCLM_comp_sub {I : Type*}
     [TopologicalSpace I] [DiscreteTopology I] {iN : N →L[R] C₀(I, R)} {rN : C₀(I, R) →L[R] N}
     (hN : rN.comp iN = .id R N) {u : M →L[R] N} (hu : u.IsPrCompact) :
@@ -391,7 +404,7 @@ variable {R : Type w} [NormedRing R] [IsUltrametricDist R] [TauCeti.NormedRing.I
 
 /-- Over complete ultrametric Tate scalars, every continuous linear map from a module with
 property (Pr) into a finitely generated module with property (Pr) is row compact. A finitely
-generated module with (Pr) is a retract of `C₀(S, R)` for a finite set `S` of generators. -/
+generated module with (Pr) is a retract of $`C_0(S, R)` for a finite set $`S` of generators. -/
 theorem isPrCompact_of_finite [Module.Finite R M] (hM : HasPr R M) {L : Type*}
     [SeminormedAddCommGroup L] [Module R L] (hL : HasPr R L) (u : L →L[R] M) :
     u.IsPrCompact := by
@@ -412,7 +425,7 @@ theorem isPrCompact_of_finite [Module.Finite R M] (hM : HasPr R M) {L : Type*}
     (rN := q.comp (e : C₀(s, R) →L[R] (s → R))) ?_ hL _
   exact ContinuousLinearMap.ext fun x ↦ by simpa using DFunLike.congr_fun ht x
 
-/-- **The identity criterion on (Pr) modules**: over complete ultrametric Tate scalars, the
+/-- *The identity criterion on (Pr) modules*: over complete ultrametric Tate scalars, the
 identity of a module is row compact exactly when the module has property (Pr) and is finitely
 generated. -/
 theorem isPrCompact_id_iff :
@@ -421,15 +434,15 @@ theorem isPrCompact_id_iff :
   have := hu.hasPr_source.completeSpace
   exact isCompletelyContinuous_id_iff.1 hu.isCompletelyContinuous
 
-/-- **The finiteness germ**: over complete ultrametric Tate scalars, a row-compact endomorphism
-`u` of a (Pr) module with `(1 - u) ^ n = 0` forces the module to be finitely generated. -/
+/-- *The finiteness germ*: over complete ultrametric Tate scalars, a row-compact endomorphism
+{lean}`u` of a (Pr) module with $`(1 - u)^n = 0` forces the module to be finitely generated. -/
 theorem IsPrCompact.finite_of_one_sub_pow_eq_zero {u : M →L[R] M} (hu : u.IsPrCompact) {n : ℕ}
     (hn : (1 - u) ^ n = 0) : Module.Finite R M :=
   have := hu.hasPr_source.completeSpace
   hu.isCompletelyContinuous.finite_of_one_sub_pow_eq_zero hn
 
-/-- Over complete ultrametric Tate scalars, a row-compact endomorphism `u` of a (Pr) module with
-`(1 - u) ^ n = 0` forces the module to be finitely generated projective. -/
+/-- Over complete ultrametric Tate scalars, a row-compact endomorphism {lean}`u` of a (Pr) module
+with $`(1 - u)^n = 0` forces the module to be finitely generated projective. -/
 theorem IsPrCompact.projective_of_one_sub_pow_eq_zero {u : M →L[R] M} (hu : u.IsPrCompact)
     {n : ℕ} (hn : (1 - u) ^ n = 0) : Module.Projective R M :=
   have := hu.finite_of_one_sub_pow_eq_zero hn
@@ -442,7 +455,7 @@ section Idempotent
 variable {R : Type w} [NormedCommRing R] [IsUltrametricDist R] [TauCeti.NormedRing.IsTate R]
   [CompleteSpace R] {M : Type u} [SeminormedAddCommGroup M] [Module R M]
 
-/-- **A row-compact idempotent of a (Pr) module has finitely generated range.** -/
+/-- *A row-compact idempotent of a (Pr) module has finitely generated range.* -/
 theorem IsPrCompact.finite_range_of_isIdempotentElem {e : M →L[R] M} (hu : e.IsPrCompact)
     (he : IsIdempotentElem e) : Module.Finite R (LinearMap.range (e : M →ₗ[R] M)) := by
   classical
@@ -452,7 +465,7 @@ theorem IsPrCompact.finite_range_of_isIdempotentElem {e : M →L[R] M} (hu : e.I
     hc.finite_range_of_isIdempotentElem (isIdempotentElem_comp_comp_of_retract he hri)
   exact .equiv (rangeEquivOfRetract e hri).symm
 
-/-- **A row-compact idempotent of a (Pr) module has projective range.** -/
+/-- *A row-compact idempotent of a (Pr) module has projective range.* -/
 theorem IsPrCompact.projective_range_of_isIdempotentElem {e : M →L[R] M} (hu : e.IsPrCompact)
     (he : IsIdempotentElem e) : Module.Projective R (LinearMap.range (e : M →ₗ[R] M)) := by
   classical

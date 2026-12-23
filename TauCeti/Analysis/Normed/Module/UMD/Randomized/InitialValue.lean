@@ -18,11 +18,12 @@ initial value is independently randomized together with the differences. Convers
 tests recover the zero-start bound. The two directions are treated separately; neither
 requires the other randomized bound or a deterministic UMD bound.
 
-This permits symmetrization of finite paths with nonzero mean, as used in estimates for
-the Rademacher projection and in geometric obstructions to randomized UMD bounds.
-All extended exponents, including zero and infinity, are covered. In a real seminormed
-space (`[NormedSpace ℝ F]`) with $`1 \le p`, the upper bound also allows suppression of the
-randomized initial term while retaining the original terminal value in the denominator.
+This permits symmetrization of finite paths with nonzero mean, as used in estimates for the
+Rademacher projection and in geometric obstructions to randomized UMD bounds. All extended
+exponents, including zero and infinity, are covered. In a real seminormed space
+({lean}`∀ (F : Type) [SeminormedAddCommGroup F], NormedSpace ℝ F → True`) with $`1 \le p`, the upper
+bound also allows suppression of the randomized initial term while retaining the original terminal
+value in the denominator.
 
 ## References
 

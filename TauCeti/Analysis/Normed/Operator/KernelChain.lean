@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.MulAction
 import TauCeti.Analysis.Normed.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # Norm bounds for successive finite kernel sums
 
@@ -52,10 +54,10 @@ theorem norm_le_mul_prod_of_kernel_steps (classes : ∀ j, Finset (X j)) (u : �
           (hK n hn q p hp).trans (mul_le_mul_of_nonneg_left (hu p hp) (hM n hn))
       _ = _ := by rw [sum_const, nsmul_eq_mul]; ring
 
-/-- A finite linear combination of kernel chains is bounded by the coefficient `ℓ¹` norm times
-the common bound for a single chain. The kernels and initial data may vary with the summand.
-For a nonempty chain, the initial bound is required only on `classes 0`; for an empty chain,
-it is required only at `q`. -/
+/-- A finite linear combination of kernel chains is bounded by the coefficient $`\mathcal{l}^1` norm
+times the common bound for a single chain. The kernels and initial data may vary with the summand.
+For a nonempty chain, the initial bound is required only on {lean}`classes 0`; for an empty chain,
+it is required only at {lean}`q`. -/
 theorem norm_sum_smul_le_mul_prod_of_kernel_steps {𝕜 η : Type*} [SeminormedAddGroup 𝕜]
     {n : ℕ} [SMulZeroClass 𝕜 (V n)] [IsBoundedSMul 𝕜 (V n)]
     (classes : ∀ j, Finset (X j)) (s : Finset η) (c : η → 𝕜)

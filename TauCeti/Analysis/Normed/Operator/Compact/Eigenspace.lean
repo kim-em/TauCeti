@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension
 public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 import Mathlib.RingTheory.Finiteness.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional eigenspaces of compact operators
@@ -19,24 +22,26 @@ the corresponding generalized eigenspace is finite dimensional.
 
 The eigenspace proof restricts the compact operator to its eigenspace, where it is a nonzero
 scalar multiple of the identity. Compactness of that identity forces finite dimensionality. The
-generalized statement then uses the filtration by kernels of `(T - μ)^n`: the difference operator
-maps stage `n + 1` into stage `n`, and its kernel embeds into the ordinary eigenspace.
+generalized statement then uses the filtration by kernels of $`(T - \mu)^n`: the difference operator
+maps stage $`n + 1` into stage $`n`, and its kernel embeds into the ordinary eigenspace.
 
 Mathlib proves the eigenspace result as
-`ContinuousLinearMap.finite_dimensional_eigenspace` in the setting of complete inner-product
-spaces over `RCLike` fields. The argument used there needs neither a norm nor completeness of the
-ambient space; the declarations below record it for Hausdorff topological vector spaces over
-arbitrary complete nontrivially normed fields, which covers the Banach spaces of Fredholm theory.
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Spectrum")}`ContinuousLinearMap.finite_dimensional_eigenspace`
+in the setting of complete inner-product spaces over
+{name (scope := "Mathlib.Analysis.RCLike.Basic")}`RCLike` fields. The argument used there needs
+neither a norm nor completeness of the ambient space; the declarations below record it for Hausdorff
+topological vector spaces over arbitrary complete nontrivially normed fields, which covers the
+Banach spaces of Fredholm theory.
 
 ## Main declarations
 
-* `IsCompactOperator.finiteDimensional_eigenspace`: the eigenspace of a compact operator at a
-  nonzero scalar is finite dimensional.
-* `IsCompactOperator.finiteDimensional_genEigenspace_nat`: every finite-order generalized
+* {forward}`IsCompactOperator.finiteDimensional_eigenspace`: the eigenspace of a compact operator at
+  a nonzero scalar is finite dimensional.
+* {forward}`IsCompactOperator.finiteDimensional_genEigenspace_nat`: every finite-order generalized
   eigenspace at a nonzero scalar is finite dimensional.
 
 The mathematical argument is the finite-dimensional eigenspace step in the Riesz--Schauder
-theory; see, for example, Conway, *A Course in Functional Analysis*, Chapter VI, Section 5.
+theory; see, for example, Conway, _A Course in Functional Analysis_, Chapter VI, Section 5.
 -/
 
 public section
@@ -53,8 +58,10 @@ variable {T : E →L[𝕜] E} {μ : 𝕜}
 /-- The eigenspace of a compact operator on a Hausdorff topological vector space at a nonzero
 scalar is finite dimensional.
 
-Unlike Mathlib's `ContinuousLinearMap.finite_dimensional_eigenspace`, this needs no inner product
-or norm on the space and works over any complete nontrivially normed field. -/
+Unlike Mathlib's
+{name (scope := "Mathlib.Analysis.InnerProductSpace.Spectrum")}`ContinuousLinearMap.finite_dimensional_eigenspace`,
+this needs no inner product or norm on the space and works over any complete nontrivially normed
+field. -/
 theorem finiteDimensional_eigenspace (hT : IsCompactOperator T)
     (hμ : μ ≠ 0) :
     FiniteDimensional 𝕜 (eigenspace T.toLinearMap μ) := by

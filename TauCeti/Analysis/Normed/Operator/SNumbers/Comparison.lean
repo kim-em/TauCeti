@@ -9,42 +9,47 @@ public import TauCeti.Analysis.Normed.Operator.SNumbers.Bernstein
 public import TauCeti.Analysis.Normed.Operator.SNumbers.Kolmogorov
 public import TauCeti.Analysis.Normed.Operator.SNumbers.MaxDifference
 public import TauCeti.Analysis.Normed.Operator.SNumbers.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Any two s-number sequences are equivalent up to `e (n + 1)`
+# Any two s-number sequences are equivalent up to $`e(n + 1)`
 
-Over `ℝ` or `ℂ` every s-number sequence lies between the Hilbert and the approximation numbers,
-`hₙ(T) ≤ sₙ(T) ≤ aₙ(T)`, and the maximal difference theorem bounds the top of this sandwich by
-its bottom: `aₙ(T) ≤ e (n + 1) hₙ(T)`. Chaining the three inequalities gives, for any two s-number
-sequences `s` and `t` and every bounded operator `T` between normed spaces,
-`sₙ(T) ≤ e (n + 1) tₙ(T)`.
+Over $`\mathbb{R}` or $`\mathbb{C}` every s-number sequence lies between the Hilbert and the
+approximation numbers, $`h_n(T) \le s_n(T) \le a_n(T)`, and the maximal difference theorem bounds
+the top of this sandwich by its bottom: $`a_n(T) \le e (n + 1) h_n(T)`. Chaining the three
+inequalities gives, for any two s-number sequences $`s` and $`t` and every bounded operator $`T`
+between normed spaces, $`s_n(T) \le e (n + 1) t_n(T)`.
 
 Specialised to the Gelfand, Kolmogorov and Bernstein numbers, the comparison reads
-`max (cₙ(T), dₙ(T)) ≤ e (n + 1) bₙ(T)`; the comparison of these three widths goes back to
-Mityagin and Henkin. This file proves that bound for bounded operators between spaces in
-arbitrary universes with a seminormed codomain. There s-number families, which are indexed by the
-normed spaces of a single universe, do not apply directly. The only additional input is
-`hₙ(T) ≤ bₙ(T)`, which holds because every compression of `T` through `ℓ₂` by contractions acts
-between Hilbert spaces, where the Bernstein numbers are the approximation numbers.
+$`\max (c_n(T), d_n(T)) \le e (n + 1) b_n(T)`; the comparison of these three widths goes back to
+Mityagin and Henkin. This file proves that bound for bounded operators between spaces in arbitrary
+universes with a seminormed codomain. There s-number families, which are indexed by the normed
+spaces of a single universe, do not apply directly. The only additional input is
+$`h_n(T) \le b_n(T)`, which holds because every compression of $`T` through $`\mathcal{l}_2` by
+contractions acts between Hilbert spaces, where the Bernstein numbers are the approximation numbers.
 
 ## Main declarations
 
-* `TauCeti.SNumbers.IsSNumberSequence.le_exp_mul`: any two s-number sequences satisfy
-  `sₙ(T) ≤ e (n + 1) tₙ(T)`.
-* `ContinuousLinearMap.hilbertNumber_le_bernsteinNumber`: `hₙ(T) ≤ bₙ(T)`.
-* `ContinuousLinearMap.singularValue_le_exp_mul_bernsteinNumber`: `aₙ(T) ≤ e (n + 1) bₙ(T)`.
-* `ContinuousLinearMap.max_gelfandNumber_kolmogorovNumber_le`:
-  `max (cₙ(T), dₙ(T)) ≤ e (n + 1) bₙ(T)`.
+* {forward}`TauCeti.SNumbers.IsSNumberSequence.le_exp_mul`: any two s-number sequences satisfy
+  $`s_n(T) \le e (n + 1) t_n(T)`.
+* {forward}`ContinuousLinearMap.hilbertNumber_le_bernsteinNumber`: $`h_n(T) \le b_n(T)`.
+* {forward}`ContinuousLinearMap.singularValue_le_exp_mul_bernsteinNumber`:
+  $`a_n(T) \le e (n + 1) b_n(T)`.
+* {forward}`ContinuousLinearMap.max_gelfandNumber_kolmogorovNumber_le`:
+  $`\max (c_n(T), d_n(T)) \le e (n + 1) b_n(T)`.
 
 ## References
 
-* M. Ullrich, *On bounds between all s-numbers and widths of convex sets*, arXiv:2608.05024
+* M. Ullrich, _On bounds between all s-numbers and widths of convex sets_, arXiv:2608.05024
   (2026), Theorem 1 and its corollaries.
-* B. S. Mityagin and G. M. Henkin, *Inequalities between n-diameters*, Proc. Sem. Funct. Anal.
+* B. S. Mityagin and G. M. Henkin, _Inequalities between n-diameters_, Proc. Sem. Funct. Anal.
   Voronezh 7 (1963), 97–103, for the problem of comparing Gelfand and Kolmogorov numbers with
   Bernstein numbers.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `SNumbers/Inequalities.lean`: an earlier Lean formalization of these comparisons.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  [SNumbers/Inequalities.lean](https://github.com/mario-ullrich/Lean-SNumbers/blob/HEAD/SNumbers/Inequalities.lean):
+  an earlier Lean formalization of these comparisons.
 -/
 
 public section
@@ -61,9 +66,10 @@ section Bernstein
 
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Hilbert numbers below Bernstein numbers.** `hₙ(T) ≤ bₙ(T)` for every bounded operator `T`
-over `ℝ` or `ℂ`. This is `TauCeti.SNumbers.IsSNumberSequence.hilbertNumber_le` for the Bernstein
-numbers, for spaces in arbitrary universes and a seminormed codomain. -/
+/-- *Hilbert numbers below Bernstein numbers.* $`h_n(T) \le b_n(T)` for every bounded operator
+{lean}`T` over $`\mathbb{R}` or $`\mathbb{C}`. This is
+{name}`TauCeti.SNumbers.IsSNumberSequence.hilbertNumber_le` for the Bernstein numbers, for spaces in
+arbitrary universes and a seminormed codomain. -/
 theorem hilbertNumber_le_bernsteinNumber (T : E →L[𝕜] F) (n : ℕ) :
     T.hilbertNumber n ≤ T.bernsteinNumber n := by
   refine hilbertNumber_le_iff.mpr fun A B hA hB ↦ ?_
@@ -78,16 +84,17 @@ theorem hilbertNumber_le_bernsteinNumber (T : E →L[𝕜] F) (n : ℕ) :
         · exact_mod_cast hA
     _ = T.bernsteinNumber n := by rw [one_mul, mul_one]
 
-/-- **Approximation numbers against Bernstein numbers.** `aₙ(T) ≤ e (n + 1) bₙ(T)` for every
-bounded operator `T` over `ℝ` or `ℂ`. -/
+/-- *Approximation numbers against Bernstein numbers.* $`a_n(T) \le e (n + 1) b_n(T)` for every
+bounded operator {lean}`T` over $`\mathbb{R}` or $`\mathbb{C}`. -/
 theorem singularValue_le_exp_mul_bernsteinNumber (T : E →L[𝕜] F) (n : ℕ) :
     (T.singularValue n : ℝ) ≤ Real.exp 1 * ((n : ℝ) + 1) * T.bernsteinNumber n := by
   refine (T.singularValue_le_exp_mul_hilbertNumber n).trans ?_
   gcongr
   exact_mod_cast T.hilbertNumber_le_bernsteinNumber n
 
-/-- **Gelfand and Kolmogorov numbers against Bernstein numbers.**
-`max (cₙ(T), dₙ(T)) ≤ e (n + 1) bₙ(T)` for every bounded operator `T` over `ℝ` or `ℂ`. -/
+/-- *Gelfand and Kolmogorov numbers against Bernstein numbers.*
+$`\max (c_n(T), d_n(T)) \le e (n + 1) b_n(T)` for every bounded operator {lean}`T` over
+$`\mathbb{R}` or $`\mathbb{C}`. -/
 theorem max_gelfandNumber_kolmogorovNumber_le (T : E →L[𝕜] F) (n : ℕ) :
     max (T.gelfandNumber n : ℝ) (T.kolmogorovNumber n) ≤
       Real.exp 1 * ((n : ℝ) + 1) * T.bernsteinNumber n :=
@@ -106,8 +113,9 @@ namespace TauCeti.SNumbers.IsSNumberSequence
 variable {𝕜 : Type u} [RCLike 𝕜] {s t : SNumberFamily 𝕜} {X Y : Type u}
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- **Any two s-number sequences are equivalent.** Over `ℝ` or `ℂ`, any two s-number sequences
-`s` and `t` satisfy `sₙ(T) ≤ e (n + 1) tₙ(T)` for every bounded operator `T` and every `n`. -/
+/-- *Any two s-number sequences are equivalent.* Over $`\mathbb{R}` or $`\mathbb{C}`, any two
+s-number sequences $`s` and $`t` satisfy $`s_n(T) \le e (n + 1) t_n(T)` for every bounded operator
+{lean}`T` and every {lean}`n`. -/
 theorem le_exp_mul (hs : IsSNumberSequence s) (ht : IsSNumberSequence t) (T : X →L[𝕜] Y)
     (n : ℕ) : (s T n : ℝ) ≤ Real.exp 1 * ((n : ℝ) + 1) * t T n := by
   calc (s T n : ℝ) ≤ T.singularValue n := by exact_mod_cast hs.le_singularValue T n

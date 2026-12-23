@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.RingOpNorm.OpenMapping
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.GeneralizedInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operators with a generalized inverse between Banach spaces
 
-A continuous linear map `T : E →L[R] F` has a generalized inverse
-(`ContinuousLinearMap.HasGeneralizedInverse`) if and only if it is a strict map with closed
-complemented kernel and range (`ContinuousLinearMap.hasGeneralizedInverse_iff`). Between Banach
-spaces strictness is automatic, by the open mapping theorem
-(`ContinuousLinearMap.isStrictMap_of_isClosed_range_of_isTate`), since a closed complemented range
-is closed.
+A continuous linear map $`T`, from $`E` to $`F` over $`R`, has a generalized inverse
+({name}`ContinuousLinearMap.HasGeneralizedInverse`) if and only if it is a strict map with closed
+complemented kernel and range ({name}`ContinuousLinearMap.hasGeneralizedInverse_iff`). Between
+Banach spaces strictness is automatic, by the open mapping theorem
+({name}`ContinuousLinearMap.isStrictMap_of_isClosed_range_of_isTate`), since a closed complemented
+range is closed.
 
 ## Main results
 
-* `ContinuousLinearMap.hasGeneralizedInverse_iff_closedComplemented`: between Banach spaces,
-  over a nontrivially normed field or a Tate normed ring, `T` has a generalized inverse if and
-  only if its kernel and range are closed complemented.
+* {forward}`ContinuousLinearMap.hasGeneralizedInverse_iff_closedComplemented`: between Banach
+  spaces, over a nontrivially normed field or a Tate normed ring, $`T` has a generalized inverse if
+  and only if its kernel and range are closed complemented.
 
 ## References
 
-* T. Diez and G. Rudolph, *Normal form of equivariant maps in infinite dimensions*, Ann. Global
+* T. Diez and G. Rudolph, _Normal form of equivariant maps in infinite dimensions_, Ann. Global
   Anal. Geom. (2021), §2.1, Corollary 2.6 and Remark 2.7.
 -/
 
@@ -41,7 +44,7 @@ variable {R E F : Type*} [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
   [NormedAddCommGroup F] [CompleteSpace F] [Module R F] [IsBoundedSMul R F]
   {T : E →L[R] F}
 
-/-- **Characterization of operators with a generalized inverse between Banach spaces.** A
+/-- *Characterization of operators with a generalized inverse between Banach spaces.* A
 continuous linear map from a complete seminormed module to a complete normed module, over a
 nontrivially normed field or more generally a Tate normed ring, has a generalized inverse if and
 only if its kernel and range are closed complemented. -/

@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of a linear isometry
 
-The powers of a linear isometry `U` of `E` are compatible with the coercions to linear and
-continuous linear endomorphisms of `E` (`LinearIsometry.toLinearMap_pow`,
-`LinearIsometry.toContinuousLinearMap_pow`).
+The powers of a linear isometry $`U` of $`E` are compatible with the coercions to linear and
+continuous linear endomorphisms of $`E` ({forward}`LinearIsometry.toLinearMap_pow`,
+{forward}`LinearIsometry.toContinuousLinearMap_pow`).
 -/
 
 public section

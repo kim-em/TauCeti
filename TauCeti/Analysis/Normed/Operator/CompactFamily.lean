@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Topology.Order.Compact
 import TauCeti.Topology.MetricSpace.HausdorffDistance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform inverse bounds near compact families
@@ -18,18 +21,18 @@ remains invertible on a common neighborhood of that slice, with a uniform operat
 on its inverses. Only the domain of the operators needs to be complete.
 
 A continuous family of bounded operators is uniformly bounded on a compact parameter set
-(`IsCompact.exists_forall_norm_apply_le_mul_norm`).
+({forward}`IsCompact.exists_forall_norm_apply_le_mul_norm`).
 
 A continuous family of bounded operators with a continuous family of left inverses moves norms
 by a uniformly bounded factor in both directions on a compact parameter set
-(`IsCompact.exists_norm_apply_le_and_norm_le`).
+({forward}`IsCompact.exists_norm_apply_le_and_norm_le`).
 
-Invertibility at the zeros of a map `d` is uniform on a compact set: if `A x` is invertible
-wherever `d x = 0` on a compact `K`, with `d` and `A` continuous on `K`, then every operator close
-to `A x` at a point `x ∈ K` where `d x` is small is invertible
-(`IsCompact.exists_pos_forall_isInvertible_of_norm_le`). This is the case of the open set of
-invertible operators from a Banach space in `IsCompact.exists_pos_forall_mem_of_norm_le`. This
-drives the persistence of nondegenerate critical points and fixed points under small
+Invertibility at the zeros of a map $`d` is uniform on a compact set: if $`A(x)` is invertible
+wherever $`d(x) = 0` on a compact $`K`, with $`d` and $`A` continuous on $`K`, then every operator
+close to $`A(x)` at a point $`x \in K` where $`d(x)` is small is invertible
+({forward}`IsCompact.exists_pos_forall_isInvertible_of_norm_le`). This is the case of the open set
+of invertible operators from a Banach space in {name}`IsCompact.exists_pos_forall_mem_of_norm_le`.
+This drives the persistence of nondegenerate critical points and fixed points under small
 perturbations.
 -/
 
@@ -76,9 +79,10 @@ theorem exists_mem_nhds_isInvertible_norm_inverse_le {K : Set X} (hK : IsCompact
   refine ⟨V, hV, C, by positivity, fun x hx y hy ↦ ?_⟩
   exact (hUV ⟨subset_of_mem_nhdsSet hU hx, hy⟩).imp_right le_of_lt
 
-/-- On a compact parameter set `K` where `Φ (S x)` is invertible, if `Φ` is continuous and `S` and
-`J` are continuous on `K`, then `Φ (S x - δ • J x)` remains invertible with uniformly bounded
-inverses for all sufficiently small real weights `δ`. -/
+/-- On a compact parameter set {lean}`K` where $`\Phi(S(x))` is invertible, if {lean}`Φ` is
+continuous and {lean}`S` and {lean}`J` are continuous on {lean}`K`, then
+$`\Phi(S(x) - \delta \cdot J(x))` remains invertible with uniformly bounded inverses for all
+sufficiently small real weights $`\delta`. -/
 theorem exists_pos_isInvertible_map_sub_smul_norm_inverse_le
     {M : Type*} [AddCommGroup M] [TopologicalSpace M] [IsTopologicalAddGroup M]
     [Module ℝ M] [ContinuousSMul ℝ M]
@@ -105,11 +109,12 @@ theorem exists_pos_isInvertible_map_sub_smul_norm_inverse_le
 
 end IsCompact
 
-/-- **Invertibility near the zeros of a map is uniform on a compact set.**
+/-- *Invertibility near the zeros of a map is uniform on a compact set.*
 
-Let `d` and `A` be continuous on a compact set `K`, where `A` takes values in the operators from a
-Banach space, and let `A x` be invertible at every zero `x ∈ K` of `d`. Then there is `δ > 0` such
-that, at every point `x ∈ K` with `‖d x‖ ≤ δ`, every operator within `δ` of `A x` is invertible. -/
+Let {lean}`d` and {lean}`A` be continuous on a compact set {lean}`K`, where {lean}`A` takes values
+in the operators from a Banach space, and let $`A(x)` be invertible at every zero $`x \in K` of
+{lean}`d`. Then there is $`\delta > 0` such that, at every point $`x \in K` with
+$`\|d x\| \le \delta`, every operator within $`\delta` of $`A(x)` is invertible. -/
 theorem IsCompact.exists_pos_forall_isInvertible_of_norm_le {𝕜 X F E G : Type*}
     [NontriviallyNormedField 𝕜] [TopologicalSpace X] [NormedAddCommGroup F] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [CompleteSpace E] [NormedAddCommGroup G] [NormedSpace 𝕜 G] {K : Set X}
@@ -126,16 +131,17 @@ variable {𝕜 X E F : Type*} [NontriviallyNormedField 𝕜] [TopologicalSpace X
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- On a compact parameter set, a continuous family of operators is uniformly bounded: some
-`A ≥ 0` has `‖L x v‖ ≤ A ‖v‖` for every `x ∈ K` and every `v`. -/
+$`A \ge 0` has $`\|L x v\| \le A \|v\|` for every $`x \in K` and every $`v`. -/
 theorem exists_forall_norm_apply_le_mul_norm {K : Set X} (hK : IsCompact K)
     {L : X → E →L[𝕜] F} (hL : ContinuousOn L K) :
     ∃ A, 0 ≤ A ∧ ∀ x ∈ K, ∀ v, ‖L x v‖ ≤ A * ‖v‖ := by
   obtain ⟨A, hA⟩ := hK.exists_bound_of_continuousOn hL
   exact ⟨|A|, abs_nonneg A, fun x hx v ↦ (L x).le_of_opNorm_le ((hA x hx).trans (le_abs_self A)) v⟩
 
-/-- On a compact parameter set, a continuous family of operators `L x` with a continuous family of
-left inverses `Linv x` changes norms by a uniformly bounded factor: `‖L x v‖` and `‖v‖` are
-comparable uniformly in `x`, since the norms of `L` and `Linv` are bounded there. -/
+/-- On a compact parameter set, a continuous family of operators $`L(x)` with a continuous family of
+left inverses $`\operatorname{Linv}(x)` changes norms by a uniformly bounded factor: $`\|L x v\|`
+and $`\|v\|` are comparable uniformly in $`x`, since the norms of {lean}`L` and {lean}`Linv` are
+bounded there. -/
 theorem exists_norm_apply_le_and_norm_le {K : Set X} (hK : IsCompact K) {L : X → E →L[𝕜] F}
     {Linv : X → F →L[𝕜] E} (hL : ContinuousOn L K) (hLinv : ContinuousOn Linv K)
     (hLL : ∀ x ∈ K, (Linv x).comp (L x) = ContinuousLinearMap.id 𝕜 E) :

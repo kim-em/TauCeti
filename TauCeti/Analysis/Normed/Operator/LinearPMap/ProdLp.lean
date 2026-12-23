@@ -7,43 +7,53 @@ module
 
 public import Mathlib.Analysis.Normed.Lp.ProdLp
 public import Mathlib.Topology.Algebra.Module.LinearPMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Direct sums of partial linear maps on `L^p` products
+# Direct sums of partial linear maps on $`L^p` products
 
-For partial linear maps `f : E →ₗ.[R] E'` and `g : F →ₗ.[R] F'`, the direct sum `f ⊕ g` acts on
-the `L^p` product `WithLp p (E × F)` by `(x, y) ↦ (f x, g y)`. Its domain is the product of the
-two domains, transported through the identification `WithLp p (E × F) ≃ E × F`. For `p = 2` and
-Hilbert spaces `E`, `F` this is the orthogonal direct sum of two unbounded operators, acting on
-the Hilbert direct sum `WithLp 2 (E × F)`.
+For partial linear maps a partial $`R`-linear map $`f` from $`E` to $`E'` and a partial $`R`-linear
+map $`g` from $`F` to $`F'`, the direct sum $`f \oplus g` acts on the $`L^p` product
+{forward_lean}`WithLp p (E × F)` by $`(x, y) \mapsto (f x, g y)`. Its domain is the product of the
+two domains, transported through the identification {forward_lean}`WithLp p (E × F) ≃ E × F`. For
+$`p = 2` and Hilbert spaces $`E`, $`F` this is the orthogonal direct sum of two unbounded operators,
+acting on the Hilbert direct sum {forward_lean}`WithLp 2 (E × F)`.
 
 The direct sum is densely defined exactly when both summands are, and closed exactly when both
-summands are. Both statements hold over arbitrary topological modules, since `WithLp p (E × F)`
-carries the product topology for every `p`.
+summands are. Both statements hold over arbitrary topological modules, since
+{forward_lean}`WithLp p (E × F)` carries the product topology for every $`p`.
 
-Two partial linear maps `f : E →ₗ.[R] E'` and `g : E →ₗ.[R] F'` on the same space also give the
-partial linear map `x ↦ (f x, g x)` into `WithLp p (E' × F')`, on the intersection of their
-domains, the partial analogue of `LinearMap.prod`. It is closed when `f` and `g` are. For a
-Hilbert complex `d₀`, `d₁`, the map `u ↦ (d₀† u, d₁ u)` of this form is the operator whose
-`T†T` is the Laplacian.
+Two partial linear maps a partial $`R`-linear map $`f` from $`E` to $`E'` and a partial $`R`-linear
+map $`g` from $`E` to $`F'` on the same space also give the partial linear map
+$`x \mapsto (f x, g x)` into {forward_lean}`WithLp p (E' × F')`, on the intersection of their
+domains, the partial analogue of {name}`LinearMap.prod`. It is closed when $`f` and $`g` are. For a
+Hilbert complex $`d_0`, $`d_1`, the map $`u \mapsto (d_0^\dagger u, d_1 u)` of this form is the
+operator whose $`T^\dagger T` is the Laplacian.
 
 ## Main declarations
 
-* `LinearPMap.withLpProdMap p f g`: the direct sum of `f` and `g` on `WithLp p (E × F)`.
-* `LinearPMap.mem_withLpProdMap_domain`: `(x, y)` lies in the domain exactly when `x` lies in the
-  domain of `f` and `y` in the domain of `g`.
-* `LinearPMap.withLpProdMap_apply_toLp`: on the domain, `(f ⊕ g) (x, y) = (f x, g y)`.
-* `LinearPMap.mem_graph_withLpProdMap_iff`: the graph of `f ⊕ g` is the product of the graphs.
-* `LinearPMap.dense_withLpProdMap_domain_iff`: `f ⊕ g` is densely defined if and only if `f` and
-  `g` are.
-* `LinearPMap.isClosed_withLpProdMap_iff`: `f ⊕ g` is closed if and only if `f` and `g` are.
-* `LinearPMap.withLpProd p f g`: the partial linear map `x ↦ (f x, g x)` on `dom f ∩ dom g`.
-* `LinearPMap.mem_graph_withLpProd_iff` and `LinearPMap.IsClosed.withLpProd`: its graph is cut out
-  by the graphs of `f` and `g`, so it is closed when `f` and `g` are.
+* {forward}`LinearPMap.withLpProdMap` $`p` $`f` $`g`: the direct sum of $`f` and $`g` on
+  {forward_lean}`WithLp p (E × F)`.
+* {forward}`LinearPMap.mem_withLpProdMap_domain`: $`(x, y)` lies in the domain exactly when $`x`
+  lies in the domain of $`f` and $`y` in the domain of $`g`.
+* {forward}`LinearPMap.withLpProdMap_apply_toLp`: on the domain,
+  $`(f \oplus g) (x, y) = (f x, g y)`.
+* {forward}`LinearPMap.mem_graph_withLpProdMap_iff`: the graph of $`f \oplus g` is the product of
+  the graphs.
+* {forward}`LinearPMap.dense_withLpProdMap_domain_iff`: $`f \oplus g` is densely defined if and only
+  if $`f` and $`g` are.
+* {forward}`LinearPMap.isClosed_withLpProdMap_iff`: $`f \oplus g` is closed if and only if $`f` and
+  $`g` are.
+* {forward}`LinearPMap.withLpProd` $`p` $`f` $`g`: the partial linear map $`x \mapsto (f x, g x)` on
+  $`\operatorname{dom}(f) \cap \operatorname{dom}(g)`.
+* {forward}`LinearPMap.mem_graph_withLpProd_iff` and {forward}`LinearPMap.IsClosed.withLpProd`: its
+  graph is cut out by the graphs of $`f` and $`g`, so it is closed when $`f` and $`g` are.
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Graduate Texts in
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Graduate Texts in
   Mathematics 265, Springer (2012), Chapter 1.
 -/
 
@@ -60,9 +70,9 @@ section Algebra
 variable [Ring R] [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
   [AddCommGroup F] [Module R F] [AddCommGroup F'] [Module R F']
 
-/-- The direct sum of two partial linear maps on the `L^p` product: the partial linear map
-`(x, y) ↦ (f x, g y)` on `WithLp p (E × F)`, whose domain is the product of the domains of `f`
-and `g`. -/
+/-- The direct sum of two partial linear maps on the $`L^p` product: the partial linear map
+$`(x, y) \mapsto (f x, g y)` on {lean}`WithLp p (E × F)`, whose domain is the product of the domains
+of {lean}`f` and {lean}`g`. -/
 noncomputable def withLpProdMap (f : E →ₗ.[R] E') (g : F →ₗ.[R] F') :
     WithLp p (E × F) →ₗ.[R] WithLp p (E' × F') where
   domain := (f.domain.prod g.domain).comap (WithLp.linearEquiv p R (E × F)).toLinearMap
@@ -77,7 +87,7 @@ noncomputable def withLpProdMap (f : E →ₗ.[R] E') (g : F →ₗ.[R] F') :
 
 variable {p} {f : E →ₗ.[R] E'} {g : F →ₗ.[R] F'}
 
-/-- The domain of the direct sum is the product of the two domains, transported to the `L^p`
+/-- The domain of the direct sum is the product of the two domains, transported to the $`L^p`
 product. -/
 theorem withLpProdMap_domain (f : E →ₗ.[R] E') (g : F →ₗ.[R] F') :
     (f.withLpProdMap p g).domain =
@@ -85,20 +95,20 @@ theorem withLpProdMap_domain (f : E →ₗ.[R] E') (g : F →ₗ.[R] F') :
   (rfl)
 
 /-- A vector lies in the domain of the direct sum exactly when its first coordinate lies in the
-domain of `f` and its second coordinate in the domain of `g`. -/
+domain of {lean}`f` and its second coordinate in the domain of {lean}`g`. -/
 @[simp]
 theorem mem_withLpProdMap_domain {x : WithLp p (E × F)} :
     x ∈ (f.withLpProdMap p g).domain ↔ x.fst ∈ f.domain ∧ x.snd ∈ g.domain :=
   Iff.rfl
 
-/-- The first coordinate of the direct sum is `f` applied to the first coordinate. -/
+/-- The first coordinate of the direct sum is {lean}`f` applied to the first coordinate. -/
 @[simp]
 theorem withLpProdMap_apply_fst (x : (f.withLpProdMap p g).domain) :
     (f.withLpProdMap p g x).fst =
       f ⟨(x : WithLp p (E × F)).fst, (mem_withLpProdMap_domain.mp x.property).1⟩ :=
   (rfl)
 
-/-- The second coordinate of the direct sum is `g` applied to the second coordinate. -/
+/-- The second coordinate of the direct sum is {lean}`g` applied to the second coordinate. -/
 @[simp]
 theorem withLpProdMap_apply_snd (x : (f.withLpProdMap p g).domain) :
     (f.withLpProdMap p g x).snd =
@@ -110,15 +120,15 @@ theorem toLp_mem_withLpProdMap_domain (x : f.domain) (y : g.domain) :
     toLp p ((x : E), (y : F)) ∈ (f.withLpProdMap p g).domain :=
   ⟨x.property, y.property⟩
 
-/-- On the domain, the direct sum acts by `(f ⊕ g) (x, y) = (f x, g y)`. -/
+/-- On the domain, the direct sum acts by $`(f \oplus g) (x, y) = (f x, g y)`. -/
 theorem withLpProdMap_apply_toLp (x : f.domain) (y : g.domain) :
     f.withLpProdMap p g ⟨toLp p ((x : E), (y : F)), toLp_mem_withLpProdMap_domain x y⟩ =
       toLp p (f x, g y) :=
   (rfl)
 
-/-- The graph of the direct sum is the product of the graphs: `(u, v)` lies on the graph of
-`f ⊕ g` exactly when the first coordinates lie on the graph of `f` and the second coordinates on
-the graph of `g`. -/
+/-- The graph of the direct sum is the product of the graphs: $`(u, v)` lies on the graph of
+$`f \oplus g` exactly when the first coordinates lie on the graph of {lean}`f` and the second
+coordinates on the graph of {lean}`g`. -/
 theorem mem_graph_withLpProdMap_iff {z : WithLp p (E × F) × WithLp p (E' × F')} :
     z ∈ (f.withLpProdMap p g).graph ↔
       (z.1.fst, z.2.fst) ∈ f.graph ∧ (z.1.snd, z.2.snd) ∈ g.graph := by
@@ -197,8 +207,8 @@ section Pair
 variable [Ring R] [AddCommGroup E] [Module R E] [AddCommGroup E'] [Module R E']
   [AddCommGroup F'] [Module R F']
 
-/-- The partial linear map `x ↦ (f x, g x)` into the `L^p` product `WithLp p (E' × F')`, on the
-intersection of the domains of `f` and `g`. -/
+/-- The partial linear map $`x \mapsto (f x, g x)` into the $`L^p` product
+{lean}`WithLp p (E' × F')`, on the intersection of the domains of {lean}`f` and {lean}`g`. -/
 noncomputable def withLpProd (f : E →ₗ.[R] E') (g : E →ₗ.[R] F') :
     E →ₗ.[R] WithLp p (E' × F') where
   domain := f.domain ⊓ g.domain
@@ -208,46 +218,49 @@ noncomputable def withLpProd (f : E →ₗ.[R] E') (g : E →ₗ.[R] F') :
 
 variable {p} {f : E →ₗ.[R] E'} {g : E →ₗ.[R] F'}
 
-/-- The domain of `x ↦ (f x, g x)` is the intersection of the domains of `f` and `g`. -/
+/-- The domain of $`x \mapsto (f x, g x)` is the intersection of the domains of {lean}`f` and
+{lean}`g`. -/
 theorem withLpProd_domain (f : E →ₗ.[R] E') (g : E →ₗ.[R] F') :
     (f.withLpProd p g).domain = f.domain ⊓ g.domain :=
   (rfl)
 
-/-- A vector lies in the domain of `x ↦ (f x, g x)` exactly when it lies in the domains of `f`
-and of `g`. -/
+/-- A vector lies in the domain of $`x \mapsto (f x, g x)` exactly when it lies in the domains of
+{lean}`f` and of {lean}`g`. -/
 @[simp]
 theorem mem_withLpProd_domain {x : E} :
     x ∈ (f.withLpProd p g).domain ↔ x ∈ f.domain ∧ x ∈ g.domain :=
   Submodule.mem_inf
 
-/-- The domain of `x ↦ (f x, g x)` is contained in the domain of `f`. -/
+/-- The domain of $`x \mapsto (f x, g x)` is contained in the domain of {lean}`f`. -/
 theorem withLpProd_domain_le_left : (f.withLpProd p g).domain ≤ f.domain :=
   inf_le_left
 
-/-- The domain of `x ↦ (f x, g x)` is contained in the domain of `g`. -/
+/-- The domain of $`x \mapsto (f x, g x)` is contained in the domain of {lean}`g`. -/
 theorem withLpProd_domain_le_right : (f.withLpProd p g).domain ≤ g.domain :=
   inf_le_right
 
-/-- The first coordinate of `x ↦ (f x, g x)` is `f x`. -/
+/-- The first coordinate of $`x \mapsto (f x, g x)` is $`f(x)`. -/
 @[simp]
 theorem withLpProd_apply_fst (x : (f.withLpProd p g).domain) :
     (f.withLpProd p g x).fst = f ⟨x, withLpProd_domain_le_left x.property⟩ :=
   (rfl)
 
-/-- The second coordinate of `x ↦ (f x, g x)` is `g x`. -/
+/-- The second coordinate of $`x \mapsto (f x, g x)` is $`g(x)`. -/
 @[simp]
 theorem withLpProd_apply_snd (x : (f.withLpProd p g).domain) :
     (f.withLpProd p g x).snd = g ⟨x, withLpProd_domain_le_right x.property⟩ :=
   (rfl)
 
-/-- On the common domain, `x ↦ (f x, g x)`. -/
+/-- On the common domain, $`x \mapsto (f x, g x)`. -/
 theorem withLpProd_apply (x : (f.withLpProd p g).domain) :
     f.withLpProd p g x = toLp p (f ⟨x, withLpProd_domain_le_left x.property⟩,
       g ⟨x, withLpProd_domain_le_right x.property⟩) :=
   (rfl)
 
-/-- The graph of `x ↦ (f x, g x)`: `(x, v)` lies on it exactly when `(x, v.fst)` lies on the graph
-of `f` and `(x, v.snd)` on the graph of `g`. -/
+/-- The graph of $`x \mapsto (f x, g x)`: $`(x, v)` lies on it exactly when the pair of $`x` and the
+first component of $`v` lies on the graph of {lean}`f` and the pair of $`x` and the second
+component of $`v` on the graph of {lean}`g`.
+-/
 theorem mem_graph_withLpProd_iff {z : E × WithLp p (E' × F')} :
     z ∈ (f.withLpProd p g).graph ↔ (z.1, z.2.fst) ∈ f.graph ∧ (z.1, z.2.snd) ∈ g.graph := by
   obtain ⟨u, v⟩ := z
@@ -269,7 +282,8 @@ variable {p} [CommRing R] [AddCommGroup E] [Module R E] [AddCommGroup E'] [Modul
   [AddCommGroup F'] [Module R F'] [TopologicalSpace E] [TopologicalSpace E'] [TopologicalSpace F']
   {f : E →ₗ.[R] E'} {g : E →ₗ.[R] F'}
 
-/-- The partial linear map `x ↦ (f x, g x)` is closed when `f` and `g` are closed. -/
+/-- The partial linear map $`x \mapsto (f x, g x)` is closed when {lean}`f` and {lean}`g` are
+closed. -/
 theorem IsClosed.withLpProd (hf : f.IsClosed) (hg : g.IsClosed) :
     (f.withLpProd p g).IsClosed := by
   have hgraph : ((f.withLpProd p g).graph : Set (E × WithLp p (E' × F'))) =

@@ -7,15 +7,18 @@ module
 
 public import TauCeti.Algebra.Ring.CayleyChart
 public import TauCeti.Analysis.Normed.Operator.ComplexLinearPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cayley equation for a real-linear map
 
-`ContinuousLinearMap.complexAntilinearPart_eq_comp_cayleyCoord_iff` expresses
-intertwining a real endomorphism with multiplication by `i` as an equation between
-the two complex parts of the map. It uses `TauCeti.cayleyCoord_mul_add` to clear
-the Cayley denominator. `ContinuousLinearMap.complexAntilinearPart_cayleyCoord_apply` identifies
-the Cayley coordinate of a square root of `-1` with its conjugate-linear part.
+{forward}`ContinuousLinearMap.complexAntilinearPart_eq_comp_cayleyCoord_iff` expresses intertwining
+a real endomorphism with multiplication by $`i` as an equation between the two complex parts of the
+map. It uses {name}`TauCeti.cayleyCoord_mul_add` to clear the Cayley denominator.
+{forward}`ContinuousLinearMap.complexAntilinearPart_cayleyCoord_apply` identifies the Cayley
+coordinate of a square root of $`-1` with its conjugate-linear part.
 -/
 
 public section
@@ -27,9 +30,9 @@ namespace ContinuousLinearMap
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- When `i + A` is invertible, a real-linear map `L` intertwines `A` with multiplication
-by `i` exactly when its complex-antilinear part is its complex-linear part
-precomposed with the Cayley coordinate of `A`. -/
+/-- When $`i + A` is invertible, a real-linear map {lean}`L` intertwines {lean}`A` with
+multiplication by $`i` exactly when its complex-antilinear part is its complex-linear part
+precomposed with the Cayley coordinate of {lean}`A`. -/
 theorem complexAntilinearPart_eq_comp_cayleyCoord_iff {L : V →L[ℝ] W} {A : V →L[ℝ] V}
     (hA : IsUnit (lsmul ℝ ℂ I + A)) :
     (∀ v, L.complexAntilinearPart v = L.complexLinearPart (cayleyCoord (lsmul ℝ ℂ I) A v)) ↔
@@ -58,7 +61,7 @@ theorem complexAntilinearPart_eq_comp_cayleyCoord_iff {L : V →L[ℝ] W} {A : V
     obtain ⟨w, rfl⟩ := hsurj v
     exact sub_eq_zero.mp ((hcomp w).trans (sub_eq_zero.mpr (h w)))
 
-/-- The Cayley coordinate of a square root of `-1` equals its complex-antilinear part
+/-- The Cayley coordinate of a square root of $`-1` equals its complex-antilinear part
 on every vector. -/
 theorem complexAntilinearPart_cayleyCoord_apply {A : V →L[ℝ] V} (hA : A * A = -1) (v : V) :
     (cayleyCoord (lsmul ℝ ℂ I) A).complexAntilinearPart v = cayleyCoord (lsmul ℝ ℂ I) A v := by

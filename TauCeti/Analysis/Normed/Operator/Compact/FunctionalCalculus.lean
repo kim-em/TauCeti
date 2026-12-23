@@ -12,22 +12,26 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Eigenvector
 import TauCeti.Analysis.Normed.Operator.Compact.Spectrum
 import TauCeti.Topology.Algebra.GroupWithZero.DifferenceQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functional calculus of a compact self-adjoint operator on eigenvectors
 
 The nonzero spectral values of a compact operator are isolated
-(`IsCompactOperator.eventually_mem_spectrum_real_imp_eq`), so the difference quotient at such a
-value of a function continuous on the spectrum is again continuous on the spectrum. Hence the
-continuous functional calculus of a compact self-adjoint operator `T` on a complex Hilbert space
-acts on an eigenvector for a nonzero eigenvalue `μ` as multiplication by `f μ`, for every real
-function `f` continuous on the spectrum of `T`. Unlike the finite-dimensional statement
-`ContinuousLinearMap.cfc_apply_of_apply_eq_smul`, this needs continuity of `f`.
+({name}`IsCompactOperator.eventually_mem_spectrum_real_imp_eq`), so the difference quotient at such
+a value of a function continuous on the spectrum is again continuous on the spectrum. Hence the
+continuous functional calculus of a compact self-adjoint operator $`T` on a complex Hilbert space
+acts on an eigenvector for a nonzero eigenvalue $`\mu` as multiplication by $`f \mu`, for every real
+function $`f` continuous on the spectrum of $`T`. Unlike the finite-dimensional statement
+{name (scope := "TauCeti.Analysis.InnerProductSpace.FunctionalCalculusComparison")}`ContinuousLinearMap.cfc_apply_of_apply_eq_smul`,
+this needs continuity of $`f`.
 
 ## Main results
 
-* `IsCompactOperator.cfc_apply_of_apply_eq_smul`: if `T x = μ x` with `μ ≠ 0`, then
-  `f(T) x = f(μ) x`.
+* {forward}`IsCompactOperator.cfc_apply_of_apply_eq_smul`: if $`T x = \mu x` with $`\mu \ne 0`, then
+  $`f(T) x = f(\mu) x`.
 -/
 
 public section
@@ -36,9 +40,9 @@ namespace IsCompactOperator
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
 
-/-- **Eigenvector action of the functional calculus of a compact self-adjoint operator.** If
-`T x = μ x` for a real `μ ≠ 0`, then `f(T) x = f(μ) x` for every real function `f` continuous on
-the spectrum of `T`. -/
+/-- *Eigenvector action of the functional calculus of a compact self-adjoint operator.* If
+$`T x = \mu x` for a real $`\mu \ne 0`, then $`f(T) x = f(\mu) x` for every real function {lean}`f`
+continuous on the spectrum of {lean}`T`. -/
 theorem cfc_apply_of_apply_eq_smul {T : H →L[ℂ] H} (hT : IsCompactOperator T) (f : ℝ → ℝ)
     {x : H} {μ : ℝ} (hμ : μ ≠ 0) (hx : T x = (μ : ℂ) • x)
     (hf : ContinuousOn f (spectrum ℝ T) := by cfc_cont_tac)

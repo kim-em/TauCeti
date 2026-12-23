@@ -7,73 +7,79 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Chart.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts of a Lyapunov–Schmidt reduction: symmetry laws
 
-A chart of a Lyapunov–Schmidt reduction sees the configurations `Ψ p y` with `p ∈ U`, `y` in the
-range of `Q p` of norm at most `r`, and `y` solving the complementary equation
-`e p + D p y + N p y = 0` and the obstruction equation `Φ p y = 0`
-(`TauCeti.chartSolutions`). In the uniqueness ball these are the configurations `Ψ p (x p)` at
-the zeros of the reduced section `F p = Φ p (x p)`, where `x p` is the correction constructed at
-`p` (`TauCeti.chartSolutions_eq_image`). This file records how the solutions seen by a chart
-behave when its data have a symmetry, which is what is needed to assemble the oriented count of a
-gluing construction from charts without omitting a solution or counting one twice. The refinement
-laws, in the parameter set and the radius, are in
-`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Chart.Basic`.
+A chart of a Lyapunov–Schmidt reduction sees the configurations $`\Psi p y` with $`p \in U`, $`y` in
+the range of $`Q(p)` of norm at most $`r`, and $`y` solving the complementary equation
+$`e(p) + D(p, y) + N(p, y) = 0` and the obstruction equation $`\Phi p y = 0`
+({name}`TauCeti.chartSolutions`). In the uniqueness ball these are the configurations
+$`\Psi(p, x(p))` at the zeros of the reduced section $`F(p) = \Phi(p, x(p))`, where $`x(p)` is the
+correction constructed at $`p` ({name}`TauCeti.chartSolutions_eq_image`). This file records how the
+solutions seen by a chart behave when its data have a symmetry, which is what is needed to assemble
+the oriented count of a gluing construction from charts without omitting a solution or counting one
+twice. The refinement laws, in the parameter set and the radius, are in
+{module}`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Chart.Basic`.
 
-A *symmetry* of the chart moves the parameters by a map `g : P → P`, the corrections at `p` by a
-map `A p` that does not increase norms and carries the range of `Q p` into that of `Q (g p)`, and
-the configurations by a map `h : Z → Z`, so that `Ψ (g p) (A p y) = h (Ψ p y)`, and it carries
-solutions of the complementary and the obstruction equations at `p` to solutions at `g p`. The
-intended examples are translations and rotations of the plane acting on the divisors of plane
-vortices, and gauge transformations acting on a slice. The laws that do not mention
-`TauCeti.chartSolutions` are in the namespace `TauCeti.ChartSymmetry`.
+A _symmetry_ of the chart moves the parameters by a map $`g : P \to P`, the corrections at $`p` by a
+map $`A(p)` that does not increase norms and carries the range of $`Q(p)` into that of $`Q(g(p))`,
+and the configurations by a map $`h : Z \to Z`, so that $`\Psi(g(p), A(p, y)) = h(\Psi(p, y))`, and
+it carries solutions of the complementary and the obstruction equations at $`p` to solutions at
+$`g(p)`. The intended examples are translations and rotations of the plane acting on the divisors of
+plane vortices, and gauge transformations acting on a slice. The laws that do not mention
+{name}`TauCeti.chartSolutions` are in the namespace TauCeti.ChartSymmetry.
 
-* The symmetry carries the solutions seen over `U` to solutions seen over any set containing
-  `g '' U` (`TauCeti.image_chartSolutions_subset`). No uniqueness is needed for this.
-* In the uniqueness ball it commutes with the corrections: if `x p` is the correction at every
-  `p ∈ U`, then `x (g p) = A p (x p)` whenever `p` and `g p` lie in `U`
-  (`TauCeti.ChartSymmetry.apply_apply_eq_apply_apply_of_add_add_eq_zero`). If moreover
-  `Φ (g p) (A p y) = T p (Φ p y)`, the reduced section is equivariant, `F (g p) = T p (F p)`
-  (`TauCeti.ChartSymmetry.apply_apply_eq_apply_apply_of_forall_apply_apply_eq`). A zero `p` of
-  `F` in `U` with `g p ∈ U` is mapped to a zero of `F` in `U`
-  (`TauCeti.ChartSymmetry.apply_mem_preimage_zero_inter`), so if `g` maps `U` into itself it maps
-  the zeros of `F` in `U` to zeros of `F` in `U`
-  (`TauCeti.ChartSymmetry.mapsTo_preimage_zero_inter`).
-* **The stabilizer law.** If `g` fixes a parameter `p ∈ U`, then `A p` fixes the correction at
-  `p` (`TauCeti.ChartSymmetry.apply_eq_self_of_apply_eq_of_add_add_eq_zero`).
-* **The gauge law.** If the symmetry acts trivially on configurations, `h = id`, as a gauge
-  transformation does on gauge equivalence classes, carries zeros of the obstruction map to
-  zeros, and the chart parametrizes its solutions injectively, then `g` fixes every zero `p` of
-  the reduced section in `U` with `g p ∈ U`
-  (`TauCeti.ChartSymmetry.apply_eq_self_of_injOn_of_add_add_eq_zero`).
+* The symmetry carries the solutions seen over $`U` to solutions seen over any set containing
+  $`g '' U` ({forward}`TauCeti.image_chartSolutions_subset`). No uniqueness is needed for this.
+* In the uniqueness ball it commutes with the corrections: if $`x(p)` is the correction at every
+  $`p \in U`, then $`x(g(p)) = A(p, x(p))` whenever $`p` and $`g(p)` lie in $`U`
+  ({forward}`TauCeti.ChartSymmetry.apply_apply_eq_apply_apply_of_add_add_eq_zero`). If moreover
+  $`\Phi(g(p), A(p, y)) = T(p, \Phi(p, y))`, the reduced section is equivariant,
+  $`F(g(p)) = T(p, F(p))`
+  ({forward}`TauCeti.ChartSymmetry.apply_apply_eq_apply_apply_of_forall_apply_apply_eq`). A zero
+  $`p` of $`F` in $`U` with $`g p \in U` is mapped to a zero of $`F` in $`U`
+  ({forward}`TauCeti.ChartSymmetry.apply_mem_preimage_zero_inter`), so if $`g` maps $`U` into itself
+  it maps the zeros of $`F` in $`U` to zeros of $`F` in $`U`
+  ({forward}`TauCeti.ChartSymmetry.mapsTo_preimage_zero_inter`).
+* *The stabilizer law.* If $`g` fixes a parameter $`p \in U`, then $`A(p)` fixes the correction at
+  $`p` ({forward}`TauCeti.ChartSymmetry.apply_eq_self_of_apply_eq_of_add_add_eq_zero`).
+* *The gauge law.* If the symmetry acts trivially on configurations, $`h = \operatorname{id}`, as a
+  gauge transformation does on gauge equivalence classes, carries zeros of the obstruction map to
+  zeros, and the chart parametrizes its solutions injectively, then $`g` fixes every zero $`p` of
+  the reduced section in $`U` with $`g p \in U`
+  ({forward}`TauCeti.ChartSymmetry.apply_eq_self_of_injOn_of_add_add_eq_zero`).
 
-For a group `Γ` acting on the parameters and on the configurations, with symmetries `A γ` for
-every `γ`, and a `Γ`-invariant parameter set `U`, the solutions seen by the chart form a
-`Γ`-invariant set (`TauCeti.smul_chartSolutions`), the correction at `p` is fixed by the maps
-`A γ p` of the stabilizer of `p` (`TauCeti.ChartSymmetry.apply_eq_self_of_mem_stabilizer`), and
-the reduced section is equivariant
-(`TauCeti.ChartSymmetry.apply_apply_eq_apply_apply_of_forall_apply_apply_eq` with `g := (γ • ·)`).
+For a group $`\Gamma` acting on the parameters and on the configurations, with symmetries
+$`A \gamma` for every $`\gamma`, and a $`\Gamma`-invariant parameter set $`U`, the solutions seen by
+the chart form a $`\Gamma`-invariant set ({forward}`TauCeti.smul_chartSolutions`), the correction at
+$`p` is fixed by the maps $`A \gamma p` of the stabilizer of $`p`
+({forward}`TauCeti.ChartSymmetry.apply_eq_self_of_mem_stabilizer`), and the reduced section is
+equivariant ({forward}`TauCeti.ChartSymmetry.apply_apply_eq_apply_apply_of_forall_apply_apply_eq`
+with $`g := (\gamma \bullet \cdot)`).
 
 ## Main results
 
-* `TauCeti.image_chartSolutions_subset`: a symmetry of a chart carries its solutions to solutions.
-* `TauCeti.ChartSymmetry.apply_apply_eq_apply_apply_of_add_add_eq_zero`: the corrections are
-  equivariant.
-* `TauCeti.ChartSymmetry.apply_eq_self_of_apply_eq_of_add_add_eq_zero`,
-  `TauCeti.ChartSymmetry.apply_eq_self_of_mem_stabilizer`: the stabilizer of a parameter fixes
-  its correction.
-* `TauCeti.ChartSymmetry.apply_eq_self_of_injOn_of_add_add_eq_zero`: a symmetry acting trivially
-  on the configurations of an injective chart fixes the zeros of its reduced section.
-* `TauCeti.smul_chartSolutions`: the solutions seen by a chart with a group of symmetries form an
-  invariant set.
+* {forward}`TauCeti.image_chartSolutions_subset`: a symmetry of a chart carries its solutions to
+  solutions.
+* {forward}`TauCeti.ChartSymmetry.apply_apply_eq_apply_apply_of_add_add_eq_zero`: the corrections
+  are equivariant.
+* {forward}`TauCeti.ChartSymmetry.apply_eq_self_of_apply_eq_of_add_add_eq_zero`,
+  {forward}`TauCeti.ChartSymmetry.apply_eq_self_of_mem_stabilizer`: the stabilizer of a parameter
+  fixes its correction.
+* {forward}`TauCeti.ChartSymmetry.apply_eq_self_of_injOn_of_add_add_eq_zero`: a symmetry acting
+  trivially on the configurations of an injective chart fixes the zeros of its reduced section.
+* {forward}`TauCeti.smul_chartSolutions`: the solutions seen by a chart with a group of symmetries
+  form an invariant set.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -97,11 +103,12 @@ variable [Norm X] [∀ p, Add (Y p)] [∀ p, Zero (Y p)] {Q : ∀ p, G p} {D N :
   (hS : ∀ p y, e p + D p y + N p y = 0 → e (g p) + D (g p) (A p y) + N (g p) (A p y) = 0)
 
 include hAQ hA hS in
-/-- **A symmetry of a chart carries its solutions to solutions.** Let `g` move the parameters,
-`A p` the corrections at `p` and `h` the configurations, with `Ψ (g p) (A p y) = h (Ψ p y)`, such
-that `A p` does not increase norms, carries the range of `Q p` into that of `Q (g p)`, and carries
-solutions of the complementary and the obstruction equations at `p` to solutions at `g p`. If `g`
-maps `U` into `U'`, then `h` maps the solutions seen over `U` to solutions seen over `U'`. -/
+/-- *A symmetry of a chart carries its solutions to solutions.* Let {lean}`g` move the parameters,
+$`A(p)` the corrections at $`p` and {lean}`h` the configurations, with
+$`\Psi(g(p), A(p, y)) = h(\Psi(p, y))`, such that $`A(p)` does not increase norms, carries the range
+of $`Q(p)` into that of $`Q(g(p))`, and carries solutions of the complementary and the obstruction
+equations at $`p` to solutions at $`g(p)`. If {lean}`g` maps {lean}`U` into {lean}`U'`, then
+{lean}`h` maps the solutions seen over {lean}`U` to solutions seen over {lean}`U'`. -/
 theorem image_chartSolutions_subset (hΦ : ∀ p y, Φ p y = 0 → Φ (g p) (A p y) = 0)
     (hΨ : ∀ p y, Ψ (g p) (A p y) = h (Ψ p y)) (hg : MapsTo g U U') :
     h '' chartSolutions Q D N e Φ Ψ U r ⊆ chartSolutions Q D N e Φ Ψ U' r := by
@@ -124,11 +131,11 @@ variable {Γ : Type*} [Group Γ] [MulAction Γ P] [MulAction Γ Z] [Norm X] [∀
   (hU : ∀ γ : Γ, MapsTo (γ • ·) U U)
 
 include hAQ hA hS hU in
-/-- **The solutions seen by a chart with a group of symmetries form an invariant set.** Let a
-group `Γ` act on the parameters and on the configurations, and let every `γ` give a symmetry of
-the chart, `Ψ (γ • p) (A γ p y) = γ • Ψ p y`, with `A γ p` as in
-`TauCeti.image_chartSolutions_subset`. If `U` is `Γ`-invariant, so is the set of solutions seen
-over `U`. -/
+/-- *The solutions seen by a chart with a group of symmetries form an invariant set.* Let a group
+{lean}`Γ` act on the parameters and on the configurations, and let every {lean}`γ` give a symmetry
+of the chart, $`\Psi (\gamma \cdot p) (A \gamma p y) = \gamma \cdot \Psi p y`, with $`A \gamma p` as
+in {name}`TauCeti.image_chartSolutions_subset`. If {lean}`U` is {lean}`Γ`-invariant, so is the set
+of solutions seen over {lean}`U`. -/
 theorem smul_chartSolutions (hΦ : ∀ γ p y, Φ p y = 0 → Φ (γ • p) (A γ p y) = 0)
     (hΨ : ∀ γ p y, Ψ (γ • p) (A γ p y) = γ • Ψ p y) (γ : Γ) :
     γ • chartSolutions Q D N e Φ Ψ U r = chartSolutions Q D N e Φ Ψ U r := by
@@ -159,10 +166,10 @@ variable {C L : ℝ≥0} {δ : ℝ}
   (hx : ∀ p ∈ U, x p ∈ range (Q p) ∧ ‖x p‖ ≤ r ∧ e p + D p (x p) + N p (x p) = 0)
 
 include hAQ hA hS hDQ hQ hN hrδ hr hx in
-/-- **The corrections are equivariant.** In the uniqueness ball, `C L r < 1`, let `x p` be the
-correction at every `p ∈ U`. If a symmetry of the chart maps `p ∈ U` to `g p ∈ U`, then
-`x (g p) = A p (x p)`: the image of the correction at `p` is a solution at `g p` in the uniqueness
-ball, so it is the correction there. -/
+/-- *The corrections are equivariant.* In the uniqueness ball, $`C L r < 1`, let {lean}`x p` be the
+correction at every $`p \in U`. If a symmetry of the chart maps $`p \in U` to {lean}`g p ∈ U`, then
+{lean}`x (g p) = A p (x p)`: the image of the correction at {lean}`p` is a solution at {lean}`g p`
+in the uniqueness ball, so it is the correction there. -/
 theorem apply_apply_eq_apply_apply_of_add_add_eq_zero {p : P} (hp : p ∈ U) (hgp : g p ∈ U) :
     x (g p) = A p (x p) := by
   obtain ⟨hxQ, hxr, hxe⟩ := hx p hp
@@ -171,8 +178,8 @@ theorem apply_apply_eq_apply_apply_of_add_add_eq_zero {p : P} (hp : p ∈ U) (hg
     hgQ hge (hAQ p hxQ) (hS p _ hxe)
 
 include hAQ hA hS hDQ hQ hN hrδ hr hx in
-/-- **The stabilizer law.** In the uniqueness ball, if a symmetry of the chart fixes a parameter
-`p ∈ U`, then `A p` fixes the correction at `p`. -/
+/-- *The stabilizer law.* In the uniqueness ball, if a symmetry of the chart fixes a parameter
+$`p \in U`, then {lean}`A p` fixes the correction at {lean}`p`. -/
 theorem apply_eq_self_of_apply_eq_of_add_add_eq_zero {p : P} (hp : p ∈ U) (hgp : g p = p) :
     A p (x p) = x p := by
   have h := apply_apply_eq_apply_apply_of_add_add_eq_zero hAQ hA hS hDQ hQ hN hrδ hr hx hp
@@ -182,9 +189,9 @@ theorem apply_eq_self_of_apply_eq_of_add_add_eq_zero {p : P} (hp : p ∈ U) (hgp
 
 omit [Zero V] in
 include hAQ hA hS hDQ hQ hN hrδ hr hx in
-/-- **The reduced section is equivariant.** In the uniqueness ball, let `F` agree on `U` with the
-reduced section `p ↦ Φ p (x p)`. If `Φ (g p) (A p y) = T p (Φ p y)` and a symmetry of the chart
-maps `p ∈ U` to `g p ∈ U`, then `F (g p) = T p (F p)`. -/
+/-- *The reduced section is equivariant.* In the uniqueness ball, let {lean}`F` agree on {lean}`U`
+with the reduced section {lean}`fun p ↦ Φ p (x p)`. If $`\Phi(g(p), A(p, y)) = T(p, \Phi(p, y))` and
+a symmetry of the chart maps $`p \in U` to {lean}`g p ∈ U`, then {lean}`F (g p) = T p (F p)`. -/
 theorem apply_apply_eq_apply_apply_of_forall_apply_apply_eq {T : P → V → V} {F : P → V}
     (hΦT : ∀ p y, Φ (g p) (A p y) = T p (Φ p y)) (hF : ∀ p ∈ U, F p = Φ p (x p)) {p : P}
     (hp : p ∈ U) (hgp : g p ∈ U) : F (g p) = T p (F p) := by
@@ -192,10 +199,10 @@ theorem apply_apply_eq_apply_apply_of_forall_apply_apply_eq {T : P → V → V} 
     hΦT, hF p hp]
 
 include hAQ hA hS hDQ hQ hN hrδ hr hx in
-/-- **A symmetry maps a zero of the reduced section to a zero.** In the uniqueness ball, let `F`
-agree on `U` with the reduced section. If a symmetry of the chart carries zeros of the
-obstruction map at `p` to zeros at `g p`, then it maps a zero `p` of `F` in `U` with `g p ∈ U` to
-a zero of `F` in `U`. -/
+/-- *A symmetry maps a zero of the reduced section to a zero.* In the uniqueness ball, let {lean}`F`
+agree on {lean}`U` with the reduced section. If a symmetry of the chart carries zeros of the
+obstruction map at {lean}`p` to zeros at {lean}`g p`, then it maps a zero {lean}`p` of {lean}`F` in
+{lean}`U` with {lean}`g p ∈ U` to a zero of {lean}`F` in {lean}`U`. -/
 theorem apply_mem_preimage_zero_inter {F : P → V}
     (hΦ : ∀ p y, Φ p y = 0 → Φ (g p) (A p y) = 0) (hF : ∀ p ∈ U, F p = Φ p (x p)) {p : P}
     (hp : p ∈ F ⁻¹' {0} ∩ U) (hgp : g p ∈ U) : g p ∈ F ⁻¹' {0} ∩ U := by
@@ -205,21 +212,22 @@ theorem apply_mem_preimage_zero_inter {F : P → V}
   exact hΦ p _ ((hF p hp.2).symm.trans hp.1)
 
 include hAQ hA hS hDQ hQ hN hrδ hr hx in
-/-- **A symmetry maps zeros of the reduced section to zeros.** In the uniqueness ball, let `F`
-agree on `U` with the reduced section. If a symmetry of the chart maps `U` into itself and
-carries zeros of the obstruction map at `p` to zeros at `g p`, it maps the zeros of `F` in `U` to
-zeros of `F` in `U`. -/
+/-- *A symmetry maps zeros of the reduced section to zeros.* In the uniqueness ball, let {lean}`F`
+agree on {lean}`U` with the reduced section. If a symmetry of the chart maps {lean}`U` into itself
+and carries zeros of the obstruction map at $`p` to zeros at $`g(p)`, it maps the zeros of {lean}`F`
+in {lean}`U` to zeros of {lean}`F` in {lean}`U`. -/
 theorem mapsTo_preimage_zero_inter {F : P → V} (hΦ : ∀ p y, Φ p y = 0 → Φ (g p) (A p y) = 0)
     (hF : ∀ p ∈ U, F p = Φ p (x p)) (hg : MapsTo g U U) :
     MapsTo g (F ⁻¹' {0} ∩ U) (F ⁻¹' {0} ∩ U) := fun _ hp ↦
   apply_mem_preimage_zero_inter hAQ hA hS hDQ hQ hN hrδ hr hx hΦ hF hp (hg hp.2)
 
 include hAQ hA hS hDQ hQ hN hrδ hr hx in
-/-- **The gauge law.** In the uniqueness ball, let `F` agree on `U` with the reduced section, and
-let a symmetry of the chart carry zeros of the obstruction map to zeros and act trivially on
-configurations, `Ψ (g p) (A p y) = Ψ p y`, as a gauge transformation does on gauge equivalence
-classes. If the chart parametrizes its solutions injectively, `p ↦ Ψ p (x p)` being injective on
-the zeros of `F` in `U`, then `g` fixes every zero `p` of `F` in `U` with `g p ∈ U`. -/
+/-- *The gauge law.* In the uniqueness ball, let {lean}`F` agree on {lean}`U` with the reduced
+section, and let a symmetry of the chart carry zeros of the obstruction map to zeros and act
+trivially on configurations, {lean}`∀ p y, Ψ (g p) (A p y) = Ψ p y`, as a gauge transformation does
+on gauge equivalence classes. If the chart parametrizes its solutions injectively,
+{lean}`fun p ↦ Ψ p (x p)` being injective on the zeros of {lean}`F` in {lean}`U`, then {lean}`g`
+fixes every zero {lean}`p` of {lean}`F` in {lean}`U` with {lean}`g p ∈ U`. -/
 theorem apply_eq_self_of_injOn_of_add_add_eq_zero {F : P → V}
     (hΦ : ∀ p y, Φ p y = 0 → Φ (g p) (A p y) = 0) (hΨ : ∀ p y, Ψ (g p) (A p y) = Ψ p y)
     (hF : ∀ p ∈ U, F p = Φ p (x p)) (hinj : InjOn (fun p ↦ Ψ p (x p)) (F ⁻¹' {0} ∩ U)) {p : P}
@@ -251,9 +259,9 @@ variable {C L : ℝ≥0} {δ : ℝ}
   (hx : ∀ p ∈ U, x p ∈ range (Q p) ∧ ‖x p‖ ≤ r ∧ e p + D p (x p) + N p (x p) = 0)
 
 include hAQ hA hS hDQ hQ hN hrδ hr hx in
-/-- **The stabilizer of a parameter fixes its correction.** In the uniqueness ball, with a group
-`Γ` of symmetries of the chart, every `γ` in the stabilizer of `p ∈ U` fixes the correction at
-`p`: `A γ p (x p) = x p`. -/
+/-- *The stabilizer of a parameter fixes its correction.* In the uniqueness ball, with a group
+{lean}`Γ` of symmetries of the chart, every {lean}`γ` in the stabilizer of $`p \in U` fixes the
+correction at {lean}`p`: {lean}`A γ p (x p) = x p`. -/
 theorem apply_eq_self_of_mem_stabilizer {p : P} (hp : p ∈ U) {γ : Γ}
     (hγ : γ ∈ MulAction.stabilizer Γ p) : A γ p (x p) = x p :=
   apply_eq_self_of_apply_eq_of_add_add_eq_zero (hAQ γ) (hA γ) (hS γ) hDQ hQ hN hrδ hr hx hp

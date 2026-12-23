@@ -10,25 +10,29 @@ public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 import TauCeti.Analysis.Normed.Module.WeakSpace.Bounded
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weakly compact operators into `c₀`
+# Weakly compact operators into $`c_0`
 
-A weakly null sequence `f` of continuous linear functionals on a real or complex normed space `E`
-defines a bounded operator `E →L[𝕜] C₀(ℕ, 𝕜)`, sending `y` to the sequence of values `f n y`.
-This operator is weakly compact (`TauCeti.exists_isWeaklyCompact_apply_eq`): by Gantmacher's
-criterion it suffices that its bidual adjoint sends each `Φ ∈ E**` to the canonical image of the
-sequence `n ↦ Φ (f n)`, which is checked against the coordinate series of functionals on `c₀`,
-using the duality `c₀* = ℓ¹`.
+A weakly null sequence $`f` of continuous linear functionals on a real or complex normed space $`E`
+defines a bounded operator a continuous $`\Bbbk`-linear map from $`E` to $`C_0(\mathbb{N}, \Bbbk)`,
+sending $`y` to the sequence of values $`f(n)(y)`. This operator is weakly compact
+({forward}`TauCeti.exists_isWeaklyCompact_apply_eq`): by Gantmacher's criterion it suffices that its
+bidual adjoint sends each $`\Phi \in E\cdot\cdot` to the canonical image of the sequence
+$`n \mapsto \Phi(f(n))`, which is checked against the coordinate series of functionals on $`c_0`,
+using the duality $`c_0^* = \mathcal{l}^1`.
 
 ## Main results
 
-* `TauCeti.exists_isWeaklyCompact_apply_eq`: a weakly null sequence of functionals defines a
-  weakly compact operator into `c₀`.
+* {forward}`TauCeti.exists_isWeaklyCompact_apply_eq`: a weakly null sequence of functionals defines
+  a weakly compact operator into $`c_0`.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §5.4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §5.4.
 -/
 
 public section
@@ -41,8 +45,8 @@ namespace TauCeti
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 open ZeroAtInftyContinuousMap in
-/-- A weakly null sequence of functionals defines a weakly compact operator into `c₀`, sending
-`y` to the sequence of values `f n y`. -/
+/-- A weakly null sequence of functionals defines a weakly compact operator into $`c_0`, sending
+$`y` to the sequence of values $`f(n)(y)`. -/
 theorem exists_isWeaklyCompact_apply_eq {f : ℕ → StrongDual 𝕜 E}
     (hf : Tendsto (fun n ↦ toWeakSpace 𝕜 (StrongDual 𝕜 E) (f n)) atTop (𝓝 0)) :
     ∃ T : E →L[𝕜] C₀(ℕ, 𝕜), T.IsWeaklyCompact ∧ ∀ y n, T y n = f n y := by

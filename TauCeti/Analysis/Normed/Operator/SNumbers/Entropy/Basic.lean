@@ -14,75 +14,92 @@ public import TauCeti.Analysis.Normed.Operator.SNumbers.Basic
 import TauCeti.Analysis.Normed.Module.CoveringNumber
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Topology.MetricSpace.CoveringNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy numbers of bounded operators
 
-For a bounded linear map `T : E →L[𝕜] F` between seminormed spaces, the `n`-th (dyadic) entropy
-number `eₙ(T)` is the infimum of all radii `ε ≥ 0` for which the image `T(B_E)` of the closed unit
-ball can be covered by at most `2 ^ n` closed `ε`-balls in `F`. Indexing starts at zero, so
-`e₀(T)` measures the smallest single closed ball in `F` containing `T(B_E)`.
+For a bounded linear map $`T` from $`E` to $`F` (continuous and 𝕜-linear) between seminormed spaces,
+the $`n`-th (dyadic) entropy number $`e_n(T)` is the infimum of all radii $`\varepsilon \ge 0` for
+which the image $`T(B_E)` of the closed unit ball can be covered by at most $`2^n` closed
+$`\varepsilon`-balls in $`F`. Indexing starts at zero, so $`e_0(T)` measures the smallest single
+closed ball in $`F` containing $`T(B_E)`.
 
-Over `ℝ` or `ℂ`, in Pietsch's terminology (*Operator Ideals*, Chapter 12), entropy numbers are
-*pseudo-s-numbers*: they satisfy the norm, monotonicity, perturbation, and two-sided ideal laws
-together with the mixed-index additive and multiplicative inequalities
-`e_{m+n}(S + T) ≤ eₘ(S) + eₙ(T)` and `e_{m+n}(B ∘L S) ≤ eₘ(B) * eₙ(S)`,
-and they detect compactness (`IsCompactOperator T ↔ eₙ(T) → 0` when `F` is complete), yet they
-fail the finite-rank vanishing axiom because `eₙ(T) > 0` for every nonzero operator into a normed
-space (with the quantitative bound `‖T‖₊ / 2 ^ n ≤ eₙ(T)`).
+Over $`\mathbb{R}` or $`\mathbb{C}`, in Pietsch's terminology (_Operator Ideals_, Chapter 12),
+entropy numbers are _pseudo-s-numbers_: they satisfy the norm, monotonicity, perturbation, and
+two-sided ideal laws together with the mixed-index additive and multiplicative inequalities
+$`e_{m+n}(S + T) \le e_m(S) + e_n(T)` and $`e_{m+n}(B \circ S) \le e_m(B) \cdot e_n(S)`, and they
+detect compactness ($`T \text{ compact} \iff e_n(T) \to 0` when $`F` is complete), yet they fail the
+finite-rank vanishing axiom because $`e_n(T) > 0` for every nonzero operator into a normed space
+(with the quantitative bound $`\|T\|_+ / 2^n \le e_n(T)`).
 
 The hypotheses track the exact scalar-field and norm geometry each law needs:
-* Over any `NontriviallyNormedField 𝕜`, we establish the covering-number characterizations,
-  monotonicity, `eₙ(T) ≤ ‖T‖₊`, additivity `e_{m+n}(S + T) ≤ eₘ(S) + eₙ(T)`, the perturbation and
-  `1`-Lipschitz bounds, postcomposition `eₙ(B ∘L T) ≤ ‖B‖₊ * eₙ(T)`, scalar homogeneity, the
-  metric separation lower bounds, `eₙ(T) = 0 ↔ ‖T‖₊ = 0` (hence `eₙ(T) > 0` for `T ≠ 0` and
-  `¬ IsSNumberSequence entropy` when the target is a `NormedAddCommGroup`), and the
-  characterization of total boundedness and compactness.
-* Over a `DenselyNormedField 𝕜`, rescaling balls into the unit ball yields multiplicativity
-  `e_{m+n}(B ∘L S) ≤ eₘ(B) * eₙ(S)`, precomposition `eₙ(T ∘L A) ≤ eₙ(T) * ‖A‖₊`, and the
-  two-sided ideal inequality `eₙ(B ∘L T ∘L A) ≤ ‖B‖₊ * eₙ(T) * ‖A‖₊`. Over a non-densely normed
-  field such as `ℚ₂`, precomposition can fail on normed spaces equipped with a rescaled module norm
-  (such as `(3 / 2) |·|₂` on `ℚ₂`) because unit balls ignore scalar gaps in the value group.
-* Over `RCLike 𝕜`, symmetry and convexity of real segments give `‖T‖₊ / 2 ^ n ≤ eₙ(T)` and hence
-  `e₀(T) = ‖T‖₊` on seminormed spaces. On a `NormedAddCommGroup` (so nonzero vectors have positive
-  norm; a space with the zero seminorm has `e₀(id) = 0`), comparing Haar volumes in finite
-  dimension and applying Riesz's lemma in infinite dimension give the lower bound `1 / 2 ≤ eₙ(id_X)`
-  for every index `n` strictly below `Module.rank 𝕜 X`.
+* Over any {forward_lean}`NontriviallyNormedField 𝕜`, we establish the covering-number
+  characterizations, monotonicity, $`e_n(T) \le \|T\|_+`, additivity
+  $`e_{m+n}(S + T) \le e_m(S) + e_n(T)`, the perturbation and $`1`-Lipschitz bounds, postcomposition
+  $`e_n(B \circ T) \le \|B\|_+ \cdot e_n(T)`, scalar homogeneity, the metric separation lower
+  bounds, $`e_n(T) = 0 \iff \|T\|_+ = 0` (hence $`e_n(T) > 0` for $`T \ne 0` and the failure of
+  {name}`TauCeti.SNumbers.IsSNumberSequence` for {forward}`TauCeti.SNumbers.entropy` when the target
+  is a {name}`NormedAddCommGroup`), and the characterization of total boundedness and compactness.
+* Over a {forward_lean}`DenselyNormedField 𝕜`, rescaling balls into the unit ball yields
+  multiplicativity $`e_{m+n}(B \circ S) \le e_m(B) \cdot e_n(S)`, precomposition
+  $`e_n(T \circ A) \le e_n(T) \cdot \|A\|_+`, and the two-sided ideal inequality
+  $`e_n(B \circ T \circ A) \le \|B\|_+ \cdot e_n(T) \cdot \|A\|_+`. Over a non-densely normed field
+  such as $`\mathbb{Q}_2`, precomposition can fail on normed spaces equipped with a rescaled module
+  norm (such as $`(3 / 2) |\cdot|_2` on $`\mathbb{Q}_2`) because unit balls ignore scalar gaps in
+  the value group.
+* Over {forward_lean}`RCLike 𝕜`, symmetry and convexity of real segments give
+  $`\|T\|_+ / 2^n \le e_n(T)` and hence $`e_0(T) = \|T\|_+` on seminormed spaces. On a
+  {name}`NormedAddCommGroup` (so nonzero vectors have positive norm; a space with the zero seminorm
+  has $`e_0(id) = 0`), comparing Haar volumes in finite dimension and applying Riesz's lemma in
+  infinite dimension give the lower bound $`1 / 2 \le e_n(id_X)` for every index $`n` strictly below
+  {name}`Module.rank` of $`X` over 𝕜.
 
 ## Main declarations
 
-* `ContinuousLinearMap.entropyNumber`: the dyadic entropy numbers `eₙ(T)`.
-* `ContinuousLinearMap.entropyNumber_eq_iInf_externalCoveringNumber`: `eₙ(T)` as the infimum of
-  radii `ε` with `Metric.externalCoveringNumber ε (T '' closedBall 0 1) ≤ 2 ^ n`.
-* `ContinuousLinearMap.antitone_entropyNumber`, `ContinuousLinearMap.entropyNumber_le_nnnorm`,
-  `ContinuousLinearMap.entropyNumber_zero`: monotonicity, operator-norm bound, and `e₀(T) = ‖T‖₊`.
-* `ContinuousLinearMap.entropyNumber_add_index_le`: `e_{m+n}(S + T) ≤ eₘ(S) + eₙ(T)`.
-* `ContinuousLinearMap.entropyNumber_comp_add_le_mul`: `e_{m+n}(B ∘L S) ≤ eₘ(B) * eₙ(S)`.
-* `ContinuousLinearMap.entropyNumber_comp_comp_le`: `eₙ(B ∘L T ∘L A) ≤ ‖B‖₊ * eₙ(T) * ‖A‖₊`.
-* `ContinuousLinearMap.tendsto_entropyNumber_atTop_nhds_zero_iff_totallyBounded`,
-  `ContinuousLinearMap.isCompactOperator_iff_tendsto_entropyNumber`: total boundedness and
-  compactness via `eₙ(T) → 0`.
-* `ContinuousLinearMap.div_two_le_entropyNumber_of_subset_image`,
-  `ContinuousLinearMap.div_two_le_entropyNumber_of_pairwise_le_dist`,
-  `ContinuousLinearMap.div_two_le_entropyNumber_of_le_dist`: separation lower bounds `δ / 2 ≤ eₙ(T)`
-  from more than `2 ^ n` separated points.
-* `ContinuousLinearMap.nnnorm_div_two_pow_le_entropyNumber`,
-  `ContinuousLinearMap.entropyNumber_pos`: `‖T‖₊ / 2 ^ n ≤ eₙ(T)` and strict positivity on nonzero
-  operators.
-* `ContinuousLinearMap.one_half_le_entropyNumber_id`: `1 / 2 ≤ eₙ(id_X)` for `n < Module.rank 𝕜 X`.
-* `TauCeti.SNumbers.entropy`, `TauCeti.SNumbers.not_isSNumberSequence_entropy`: the family
-  wrapper and proof that entropy numbers fail Pietsch's s-number axioms.
+* {forward}`ContinuousLinearMap.entropyNumber`: the dyadic entropy numbers $`e_n(T)`.
+* {forward}`ContinuousLinearMap.entropyNumber_eq_iInf_externalCoveringNumber`: $`e_n(T)` as the
+  infimum of radii $`\varepsilon` with $`N(\varepsilon, T(\overline{B}(0, 1))) \le 2^n`, where $`N`
+  is {name}`Metric.externalCoveringNumber` and $`\overline{B}(0, 1)` is {name}`Metric.closedBall`
+  $`0\ 1`.
+* {forward}`ContinuousLinearMap.antitone_entropyNumber`,
+  {forward}`ContinuousLinearMap.entropyNumber_le_nnnorm`,
+  {forward}`ContinuousLinearMap.entropyNumber_zero`: monotonicity, operator-norm bound, and
+  $`e_0(T) = \|T\|_+`.
+* {forward}`ContinuousLinearMap.entropyNumber_add_index_le`: $`e_{m+n}(S + T) \le e_m(S) + e_n(T)`.
+* {forward}`ContinuousLinearMap.entropyNumber_comp_add_le_mul`:
+  $`e_{m+n}(B \circ S) \le e_m(B) \cdot e_n(S)`.
+* {forward}`ContinuousLinearMap.entropyNumber_comp_comp_le`:
+  $`e_n(B \circ T \circ A) \le \|B\|_+ \cdot e_n(T) \cdot \|A\|_+`.
+* {forward}`ContinuousLinearMap.tendsto_entropyNumber_atTop_nhds_zero_iff_totallyBounded`,
+  {forward}`ContinuousLinearMap.isCompactOperator_iff_tendsto_entropyNumber`: total boundedness and
+  compactness via $`e_n(T) \to 0`.
+* {forward}`ContinuousLinearMap.div_two_le_entropyNumber_of_subset_image`,
+  {forward}`ContinuousLinearMap.div_two_le_entropyNumber_of_pairwise_le_dist`,
+  {forward}`ContinuousLinearMap.div_two_le_entropyNumber_of_le_dist`: separation lower bounds
+  $`\delta / 2 \le e_n(T)` from more than $`2^n` separated points.
+* {forward}`ContinuousLinearMap.nnnorm_div_two_pow_le_entropyNumber`,
+  {forward}`ContinuousLinearMap.entropyNumber_pos`: $`\|T\|_+ / 2^n \le e_n(T)` and strict
+  positivity on nonzero operators.
+* {forward}`ContinuousLinearMap.one_half_le_entropyNumber_id`: $`1 / 2 \le e_n(id_X)` for
+  $`n` strictly less than {name}`Module.rank` of $`X` over 𝕜.
+* {forward}`TauCeti.SNumbers.entropy`, {forward}`TauCeti.SNumbers.not_isSNumberSequence_entropy`:
+  the family wrapper and proof that entropy numbers fail Pietsch's s-number axioms.
 
 ## References
 
-* A. Pietsch, *Operator Ideals*, North-Holland Mathematical Library 20, North-Holland (1980),
+* A. Pietsch, _Operator Ideals_, North-Holland Mathematical Library 20, North-Holland (1980),
   Chapter 12.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), §2.11.
-* B. Carl and I. Stephani, *Entropy, Compactness and the Approximation of Operators*, Cambridge
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), §2.11.
+* B. Carl and I. Stephani, _Entropy, Compactness and the Approximation of Operators_, Cambridge
   Tracts in Mathematics 98, Cambridge University Press (1990), Chapters 1–2.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `SNumbers/Entropy.lean` and `SNumbers/EntropyBounds.lean`: an earlier Lean formalization of
-  entropy numbers and their lower bounds.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  [SNumbers/Entropy.lean](https://github.com/mario-ullrich/Lean-SNumbers/blob/main/SNumbers/Entropy.lean)
+  and
+  [SNumbers/EntropyBounds.lean](https://github.com/mario-ullrich/Lean-SNumbers/blob/main/SNumbers/EntropyBounds.lean):
+  an earlier Lean formalization of entropy numbers and their lower bounds.
 -/
 
 public section
@@ -106,15 +123,16 @@ variable {E F G H : Type*}
 
 /-! ### Definition and covering characterizations -/
 
-/-- The `n`-th (dyadic) entropy number `eₙ(T)` of a bounded linear map `T`: the infimum of all
-radii `ε ≥ 0` for which the image of the closed unit ball under `T` is covered by at most `2 ^ n`
-closed `ε`-balls in `F`. Indexing starts at zero, so `e₀(T)` uses a single ball. -/
+/-- The {lean}`n`-th (dyadic) entropy number $`e_n(T)` of a bounded linear map {lean}`T`: the
+infimum of all radii $`\varepsilon \ge 0` for which the image of the closed unit ball under
+{lean}`T` is covered by at most $`2^n` closed $`\varepsilon`-balls in {lean}`F`. Indexing starts at
+zero, so $`e_0(T)` uses a single ball. -/
 noncomputable def entropyNumber (T : E →L[𝕜] F) (n : ℕ) : ℝ≥0 :=
   ⨅ ε : {ε : ℝ≥0 // ∃ N : Finset F, N.card ≤ 2 ^ n ∧
       (T : E → F) '' closedBall 0 1 ⊆ ⋃ y ∈ (N : Set F), closedBall y ε},
     ε.val
 
-/-- Defining infimum formula for the `n`-th entropy number. -/
+/-- Defining infimum formula for the {lean}`n`-th entropy number. -/
 theorem entropyNumber_def (T : E →L[𝕜] F) (n : ℕ) :
     T.entropyNumber n =
       ⨅ ε : {ε : ℝ≥0 // ∃ N : Finset F, N.card ≤ 2 ^ n ∧
@@ -127,7 +145,8 @@ private instance (T : E →L[𝕜] F) (n : ℕ) :
   ⟨⟨‖T‖₊, {0}, by simpa using Nat.one_le_two_pow,
     by simpa using (T.lipschitzWith.mapsTo_closedBall 0 1).image_subset⟩⟩
 
-/-- Any covering of `T '' closedBall 0 1` by at most `2 ^ n` closed `ε`-balls bounds `eₙ(T)`. -/
+/-- Any covering of {lean}`T '' closedBall 0 1` by at most $`2^n` closed {lean}`ε`-balls bounds
+$`e_n(T)`. -/
 theorem entropyNumber_le_of_subset_biUnion (T : E →L[𝕜] F) {n : ℕ} {ε : ℝ≥0} {N : Finset F}
     (hcard : N.card ≤ 2 ^ n)
     (hcov : (T : E → F) '' closedBall 0 1 ⊆ ⋃ y ∈ (N : Set F), closedBall y ε) :
@@ -137,13 +156,15 @@ theorem entropyNumber_le_of_subset_biUnion (T : E →L[𝕜] F) {n : ℕ} {ε : 
       (T : E → F) '' closedBall 0 1 ⊆ ⋃ y ∈ (N : Set F), closedBall y ε} ↦ x.val)
     (OrderBot.bddBelow _) ⟨ε, N, hcard, hcov⟩
 
-/-- Any `ε`-cover of `T '' closedBall 0 1` of cardinality at most `2 ^ n` bounds `eₙ(T)`. -/
+/-- Any {lean}`ε`-cover of {lean}`T '' closedBall 0 1` of cardinality at most $`2^n` bounds
+$`e_n(T)`. -/
 theorem entropyNumber_le_of_isCover (T : E →L[𝕜] F) {n : ℕ} {ε : ℝ≥0} {N : Finset F}
     (hcard : N.card ≤ 2 ^ n) (hcov : IsCover ε ((T : E → F) '' closedBall 0 1) N) :
     T.entropyNumber n ≤ ε :=
   T.entropyNumber_le_of_subset_biUnion hcard hcov.subset_iUnion_closedBall
 
-/-- Bounding the external covering number of `T '' closedBall 0 1` by `2 ^ n` bounds `eₙ(T)`. -/
+/-- Bounding the external covering number of {lean}`T '' closedBall 0 1` by $`2^n` bounds $`e_n(T)`.
+-/
 theorem entropyNumber_le_of_externalCoveringNumber_le (T : E →L[𝕜] F) {n : ℕ} {ε : ℝ≥0}
     (h : externalCoveringNumber ε ((T : E → F) '' closedBall 0 1) ≤ 2 ^ n) :
     T.entropyNumber n ≤ ε := by
@@ -151,7 +172,7 @@ theorem entropyNumber_le_of_externalCoveringNumber_le (T : E →L[𝕜] F) {n : 
   obtain ⟨N, hcard, hcov⟩ := externalCoveringNumber_le_natCast_iff.mp h
   exact T.entropyNumber_le_of_isCover hcard hcov
 
-/-- Lower-bound characterization of `eₙ(T)` in terms of unions of closed balls. -/
+/-- Lower-bound characterization of $`e_n(T)` in terms of unions of closed balls. -/
 theorem le_entropyNumber_iff {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0} :
     c ≤ T.entropyNumber n ↔
       ∀ (ε : ℝ≥0) (N : Finset F), N.card ≤ 2 ^ n →
@@ -159,14 +180,14 @@ theorem le_entropyNumber_iff {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0} :
   rw [entropyNumber_def, le_ciInf_iff (OrderBot.bddBelow _), Subtype.forall]
   exact ⟨fun h ε N hcard hcov ↦ h ε ⟨N, hcard, hcov⟩, fun h ε ⟨N, hcard, hcov⟩ ↦ h ε N hcard hcov⟩
 
-/-- Lower-bound characterization of `eₙ(T)` in terms of `Metric.IsCover`. -/
+/-- Lower-bound characterization of $`e_n(T)` in terms of {name}`Metric.IsCover`. -/
 theorem le_entropyNumber_iff_isCover {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0} :
     c ≤ T.entropyNumber n ↔
       ∀ (ε : ℝ≥0) (N : Finset F), N.card ≤ 2 ^ n →
         IsCover ε ((T : E → F) '' closedBall 0 1) N → c ≤ ε := by
   simp_rw [le_entropyNumber_iff, isCover_iff_subset_iUnion_closedBall]
 
-/-- `eₙ(T)` is the greatest lower bound of admissible covering radii. -/
+/-- $`e_n(T)` is the greatest lower bound of admissible covering radii. -/
 theorem isGLB_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
     IsGLB {ε : ℝ≥0 | ∃ N : Finset F, N.card ≤ 2 ^ n ∧
       IsCover ε ((T : E → F) '' closedBall 0 1) N} (T.entropyNumber n) := by
@@ -174,8 +195,8 @@ theorem isGLB_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
   rintro ε ⟨N, hcard, hcov⟩
   exact T.entropyNumber_le_of_isCover hcard hcov
 
-/-- Any radius strictly above `eₙ(T)` admits a cover of `T '' closedBall 0 1` by at most `2 ^ n`
-points. -/
+/-- Any radius strictly above $`e_n(T)` admits a cover of {lean}`T '' closedBall 0 1` by at most
+$`2^n` points. -/
 theorem exists_isCover_of_entropyNumber_lt {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0}
     (h : T.entropyNumber n < c) :
     ∃ N : Finset F, N.card ≤ 2 ^ n ∧ IsCover c ((T : E → F) '' closedBall 0 1) N := by
@@ -183,8 +204,8 @@ theorem exists_isCover_of_entropyNumber_lt {T : E →L[𝕜] F} {n : ℕ} {c : �
   obtain ⟨⟨ε, N, hcard, hcov⟩, hlt⟩ := exists_lt_of_ciInf_lt h
   exact ⟨N, hcard, (IsCover.of_subset_iUnion_closedBall hcov).mono_radius hlt.le⟩
 
-/-- `eₙ(T)` is the infimum of all radii at which `T '' closedBall 0 1` has external covering number
-at most `2 ^ n`. -/
+/-- $`e_n(T)` is the infimum of all radii at which {lean}`T '' closedBall 0 1` has external covering
+number at most $`2^n`. -/
 theorem entropyNumber_eq_iInf_externalCoveringNumber (T : E →L[𝕜] F) (n : ℕ) :
     T.entropyNumber n =
       ⨅ ε : {ε : ℝ≥0 // externalCoveringNumber ε ((T : E → F) '' closedBall 0 1) ≤ 2 ^ n},
@@ -217,12 +238,12 @@ theorem antitone_entropyNumber (T : E →L[𝕜] F) : Antitone T.entropyNumber :
   fun _ _ hmn ↦ le_entropyNumber_iff_isCover.mpr fun _ _ hcard hcov ↦
     T.entropyNumber_le_of_isCover (hcard.trans (Nat.pow_le_pow_right (by positivity) hmn)) hcov
 
-/-- Successive entropy numbers decrease: `e_{n+1}(T) ≤ eₙ(T)`. -/
+/-- Successive entropy numbers decrease: $`e_{n+1}(T) \le e_n(T)`. -/
 theorem entropyNumber_succ_le (T : E →L[𝕜] F) (n : ℕ) :
     T.entropyNumber (n + 1) ≤ T.entropyNumber n :=
   T.antitone_entropyNumber n.le_succ
 
-/-- The range of `T.entropyNumber` is bounded above. -/
+/-- The range of {lean}`T.entropyNumber` is bounded above. -/
 theorem bddAbove_range_entropyNumber (T : E →L[𝕜] F) : BddAbove (range T.entropyNumber) :=
   ⟨‖T‖₊, forall_mem_range.mpr T.entropyNumber_le_nnnorm⟩
 
@@ -236,7 +257,7 @@ theorem entropyNumber_eq_zero_of_nnnorm_eq_zero {T : E →L[𝕜] F} (hT : ‖T�
 theorem zero_entropyNumber (n : ℕ) : (0 : E →L[𝕜] F).entropyNumber n = 0 :=
   entropyNumber_eq_zero_of_nnnorm_eq_zero nnNorm_zero n
 
-/-- **Mixed-index additive inequality.** `e_{m+n}(S + T) ≤ eₘ(S) + eₙ(T)`. -/
+/-- *Mixed-index additive inequality.* $`e_{m+n}(S + T) \le e_m(S) + e_n(T)`. -/
 theorem entropyNumber_add_index_le (S T : E →L[𝕜] F) (m n : ℕ) :
     (S + T).entropyNumber (m + n) ≤ S.entropyNumber m + T.entropyNumber n := by
   classical
@@ -257,7 +278,7 @@ theorem entropyNumber_add_index_le (S T : E →L[𝕜] F) (m n : ℕ) :
     exact (dist_add_add_le (S x) (T x) y₁ y₂).trans
       (add_le_add (mem_closedBall.mp hx₁) (mem_closedBall.mp hx₂))
 
-/-- **Perturbation inequality.** `eₙ(S + T) ≤ eₙ(S) + ‖T‖₊`. -/
+/-- *Perturbation inequality.* $`e_n(S + T) \le e_n(S) + \|T\|_+`. -/
 theorem entropyNumber_add_le (S T : E →L[𝕜] F) (n : ℕ) :
     (S + T).entropyNumber n ≤ S.entropyNumber n + ‖T‖₊ :=
   calc (S + T).entropyNumber n
@@ -265,7 +286,7 @@ theorem entropyNumber_add_le (S T : E →L[𝕜] F) (n : ℕ) :
     _ ≤ S.entropyNumber n + T.entropyNumber 0 := S.entropyNumber_add_index_le T n 0
     _ ≤ S.entropyNumber n + ‖T‖₊ := by gcongr; exact T.entropyNumber_le_nnnorm 0
 
-/-- At each index, entropy numbers satisfy `|eₙ(S) - eₙ(T)| ≤ ‖S - T‖`. -/
+/-- At each index, entropy numbers satisfy $`|e_n(S) - e_n(T)| \le \|S - T\|`. -/
 theorem abs_entropyNumber_sub_entropyNumber_le (S T : E →L[𝕜] F) (n : ℕ) :
     |(S.entropyNumber n : ℝ) - T.entropyNumber n| ≤ ‖S - T‖ := by
   have key (A B : E →L[𝕜] F) : (A.entropyNumber n : ℝ) ≤ B.entropyNumber n + ‖A - B‖ := by
@@ -275,13 +296,13 @@ theorem abs_entropyNumber_sub_entropyNumber_le (S T : E →L[𝕜] F) (n : ℕ) 
   rw [abs_sub_le_iff]
   exact ⟨sub_le_iff_le_add'.mpr (key S T), sub_le_iff_le_add'.mpr (norm_sub_rev T S ▸ key T S)⟩
 
-/-- At each fixed index, `T ↦ eₙ(T)` is `1`-Lipschitz in the operator norm. -/
+/-- At each fixed index, $`T \mapsto e_n(T)` is $`1`-Lipschitz in the operator norm. -/
 theorem lipschitzWith_entropyNumber (n : ℕ) :
     LipschitzWith 1 fun T : E →L[𝕜] F ↦ T.entropyNumber n :=
   LipschitzWith.of_dist_le_mul fun S T ↦ by
     simpa [NNReal.dist_eq, dist_eq_norm] using abs_entropyNumber_sub_entropyNumber_le S T n
 
-/-- At each fixed index, `T ↦ eₙ(T)` is continuous in the operator norm topology. -/
+/-- At each fixed index, $`T \mapsto e_n(T)` is continuous in the operator norm topology. -/
 @[fun_prop]
 theorem continuous_entropyNumber (n : ℕ) : Continuous fun T : E →L[𝕜] F ↦ T.entropyNumber n :=
   (lipschitzWith_entropyNumber n).continuous
@@ -322,7 +343,7 @@ theorem entropyNumber_comp_comp_le_of_norm_le_one {B : G →L[𝕜] H} {A : E �
     _ ≤ 1 * T.entropyNumber n := by gcongr; exact T.entropyNumber_comp_le_of_norm_le_one hA n
     _ = T.entropyNumber n := one_mul _
 
-/-- Scalar homogeneity of entropy numbers: `eₙ(c • T) = ‖c‖₊ * eₙ(T)`. -/
+/-- Scalar homogeneity of entropy numbers: $`e_n(c \cdot T) = \|c\|_+ \cdot e_n(T)`. -/
 @[simp]
 theorem entropyNumber_smul (c : 𝕜) (T : E →L[𝕜] F) (n : ℕ) :
     (c • T).entropyNumber n = ‖c‖₊ * T.entropyNumber n := by
@@ -351,8 +372,9 @@ theorem entropyNumber_neg (T : E →L[𝕜] F) (n : ℕ) : (-T).entropyNumber n 
 
 /-! ### Separation lower bounds -/
 
-/-- **Separation lower bound on `T(B_E)`.** If `T '' closedBall 0 1` contains a finite set of
-strictly more than `2 ^ n` points at mutual distance at least `δ`, then `δ / 2 ≤ eₙ(T)`. -/
+/-- *Separation lower bound on $`T(B_E)`.* If {lean}`T '' closedBall 0 1` contains a finite set of
+strictly more than $`2^n` points at mutual distance at least {lean}`δ`, then
+$`\delta / 2 \le e_n(T)`. -/
 theorem div_two_le_entropyNumber_of_subset_image {T : E →L[𝕜] F} {n : ℕ} {s : Finset F} {δ : ℝ}
     (hs : (s : Set F) ⊆ (T : E → F) '' closedBall 0 1)
     (hsep : (s : Set F).Pairwise (δ ≤ dist · ·)) (hcard : 2 ^ n < s.card) :
@@ -364,9 +386,9 @@ theorem div_two_le_entropyNumber_of_subset_image {T : E →L[𝕜] F} {n : ℕ} 
       exact_mod_cast hcov.div_two_le_of_card_lt hs hsep (hN.trans_lt hcard)
   exact_mod_cast hnn
 
-/-- **Indexed separation lower bound.** If `f : ι → E` maps a finite index type of cardinality
-strictly greater than `2 ^ n` into `closedBall 0 1` and the images `T (f i)` lie at mutual distance
-at least `δ`, then `δ / 2 ≤ eₙ(T)`. -/
+/-- *Indexed separation lower bound.* If $`f : \iota \to E` maps a finite index type of cardinality
+strictly greater than $`2^n` into {lean}`closedBall 0 1` and the images $`T(f(i))` lie at mutual
+distance at least {lean}`δ`, then $`\delta / 2 \le e_n(T)`. -/
 theorem div_two_le_entropyNumber_of_pairwise_le_dist {ι : Type*} [Fintype ι] {T : E →L[𝕜] F}
     {n : ℕ} {f : ι → E} {δ : ℝ} (hf : ∀ i, f i ∈ closedBall 0 1)
     (hsep : Pairwise fun i j ↦ δ ≤ dist (T (f i)) (T (f j))) (hcard : 2 ^ n < Fintype.card ι) :
@@ -388,8 +410,9 @@ theorem div_two_le_entropyNumber_of_pairwise_le_dist {ι : Type*} [Fintype ι] {
     exact hsep (ne_of_apply_ne (T ∘ f) hne)
   · rwa [Finset.card_image_of_injective _ hinj, Finset.card_univ]
 
-/-- **Separation lower bound via preimages.** If `s ⊆ closedBall 0 1` has strictly more than
-`2 ^ n` points whose images under `T` lie at mutual distance at least `δ`, then `δ / 2 ≤ eₙ(T)`. -/
+/-- *Separation lower bound via preimages.* If {forward_lean}`s ⊆ closedBall 0 1` has strictly more
+than $`2^n` points whose images under {lean}`T` lie at mutual distance at least {lean}`δ`, then
+$`\delta / 2 \le e_n(T)`. -/
 theorem div_two_le_entropyNumber_of_le_dist {T : E →L[𝕜] F} {n : ℕ} {s : Finset E} {δ : ℝ}
     (hs : (s : Set E) ⊆ closedBall 0 1)
     (hsep : (s : Set E).Pairwise fun x y ↦ δ ≤ dist (T x) (T y)) (hcard : 2 ^ n < s.card) :
@@ -400,8 +423,8 @@ theorem div_two_le_entropyNumber_of_le_dist {T : E →L[𝕜] F} {n : ℕ} {s : 
 
 /-! ### Vanishing and positivity -/
 
-/-- Sampling `(a ^ k) • u` for `0 ≤ k ≤ 2 ^ n` bounds `eₙ(T)` below on any unit-ball vector `u` and
-contractive scalar `a`. -/
+/-- Sampling $`(a^k) \cdot u` for $`0 \le k \le 2^n` bounds $`e_n(T)` below on any unit-ball vector
+{lean}`u` and contractive scalar {lean}`a`. -/
 private theorem pow_mul_one_sub_mul_div_two_le_entropyNumber {T : E →L[𝕜] F} {u : E}
     (hu : u ∈ closedBall 0 1) {a : 𝕜} (ha : ‖a‖ ≤ 1) (n : ℕ) :
     ‖a‖ ^ (2 ^ n) * (1 - ‖a‖) * ‖T u‖ / 2 ≤ T.entropyNumber n := by
@@ -439,7 +462,7 @@ private theorem pow_mul_one_sub_mul_div_two_le_entropyNumber {T : E →L[𝕜] F
     · exact hsep_lt hlt
     · rw [dist_comm]; exact hsep_lt hgt
 
-/-- The `n`-th entropy number vanishes if and only if `‖T‖₊ = 0`. -/
+/-- The {lean}`n`-th entropy number vanishes if and only if {lean}`‖T‖₊ = 0`. -/
 theorem entropyNumber_eq_zero_iff_nnnorm_eq_zero {T : E →L[𝕜] F} {n : ℕ} :
     T.entropyNumber n = 0 ↔ ‖T‖₊ = 0 := by
   refine ⟨fun h0 ↦ ?_, fun h ↦ entropyNumber_eq_zero_of_nnnorm_eq_zero h n⟩
@@ -461,7 +484,7 @@ theorem entropyNumber_eq_zero_iff_nnnorm_eq_zero {T : E →L[𝕜] F} {n : ℕ} 
 
 /-! ### Total boundedness and compactness -/
 
-/-- Entropy numbers tend to zero if and only if `T '' closedBall 0 1` is totally bounded. -/
+/-- Entropy numbers tend to zero if and only if {lean}`T '' closedBall 0 1` is totally bounded. -/
 theorem tendsto_entropyNumber_atTop_nhds_zero_iff_totallyBounded (T : E →L[𝕜] F) :
     Tendsto T.entropyNumber atTop (𝓝 0) ↔
       TotallyBounded ((T : E → F) '' closedBall 0 1) := by
@@ -485,7 +508,8 @@ theorem _root_.IsCompactOperator.tendsto_entropyNumber {T : E →L[𝕜] F} (hT 
   T.tendsto_entropyNumber_atTop_nhds_zero_iff_totallyBounded.mpr
     (hT.totallyBounded_image_closedBall 1)
 
-/-- For a complete codomain, `T` is compact if and only if its entropy numbers tend to zero. -/
+/-- For a complete codomain, {lean}`T` is compact if and only if its entropy numbers tend to zero.
+-/
 theorem isCompactOperator_iff_tendsto_entropyNumber [CompleteSpace F] (T : E →L[𝕜] F) :
     IsCompactOperator T ↔ Tendsto T.entropyNumber atTop (𝓝 0) :=
   (isCompactOperator_iff_totallyBounded_image_closedBall T.toLinearMap one_pos).trans
@@ -498,13 +522,13 @@ section NormedCodomain
 variable {E F : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- With a normed codomain, `eₙ(T) = 0` if and only if `T = 0`. -/
+/-- With a normed codomain, $`e_n(T) = 0` if and only if $`T = 0`. -/
 @[simp]
 theorem entropyNumber_eq_zero_iff {T : E →L[𝕜] F} {n : ℕ} :
     T.entropyNumber n = 0 ↔ T = 0 :=
   entropyNumber_eq_zero_iff_nnnorm_eq_zero.trans T.opNNNorm_eq_zero_iff
 
-/-- **Failure of the rank axiom.** Every nonzero operator into a normed space has strictly
+/-- *Failure of the rank axiom.* Every nonzero operator into a normed space has strictly
 positive entropy numbers at all indices. -/
 theorem entropyNumber_pos {T : E →L[𝕜] F} (hT : T ≠ 0) (n : ℕ) : 0 < T.entropyNumber n :=
   pos_iff_ne_zero.mpr (entropyNumber_eq_zero_iff.not.mpr hT)
@@ -523,8 +547,8 @@ variable {𝕜 E F G H : Type*} [DenselyNormedField 𝕜]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
   [SeminormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- **Mixed-index multiplicative inequality.** Over a densely normed field,
-`e_{m+n}(B ∘L S) ≤ eₘ(B) * eₙ(S)`. -/
+/-- *Mixed-index multiplicative inequality.* Over a densely normed field,
+$`e_{m+n}(B \circ S) \le e_m(B) \cdot e_n(S)`. -/
 theorem entropyNumber_comp_add_le_mul (B : F →L[𝕜] G) (S : E →L[𝕜] F) (m n : ℕ) :
     (B ∘L S).entropyNumber (m + n) ≤ B.entropyNumber m * S.entropyNumber n := by
   classical
@@ -585,7 +609,7 @@ theorem entropyNumber_comp_le_right (T : F →L[𝕜] G) (A : E →L[𝕜] F) (n
     _ ≤ T.entropyNumber n * A.entropyNumber 0 := T.entropyNumber_comp_add_le_mul A n 0
     _ ≤ T.entropyNumber n * ‖A‖₊ := by gcongr; exact A.entropyNumber_le_nnnorm 0
 
-/-- **Two-sided ideal inequality** for entropy numbers over a densely normed field. -/
+/-- *Two-sided ideal inequality* for entropy numbers over a densely normed field. -/
 theorem entropyNumber_comp_comp_le (B : G →L[𝕜] H) (T : F →L[𝕜] G) (A : E →L[𝕜] F) (n : ℕ) :
     (B ∘L T ∘L A).entropyNumber n ≤ ‖B‖₊ * T.entropyNumber n * ‖A‖₊ := by
   refine (B.entropyNumber_comp_le_left (T ∘L A) n).trans ?_
@@ -594,7 +618,7 @@ theorem entropyNumber_comp_comp_le (B : G →L[𝕜] H) (T : F →L[𝕜] G) (A 
   exact T.entropyNumber_comp_le_right A n
 
 /-- In an infinite-dimensional normed space over a complete densely normed field, every entropy
-number of the identity map is at least `1 / 2`. -/
+number of the identity map is at least $`1 / 2`. -/
 theorem one_half_le_entropyNumber_id_of_not_finiteDimensional [CompleteSpace 𝕜]
     {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] (hX : ¬ FiniteDimensional 𝕜 X) (n : ℕ) :
     (1 / 2 : ℝ≥0) ≤ (ContinuousLinearMap.id 𝕜 X).entropyNumber n := by
@@ -622,7 +646,8 @@ theorem one_half_le_entropyNumber_id_of_not_finiteDimensional [CompleteSpace �
 
 end DenselyNormedField
 
-/-! ### Segment lower bound, zeroth term, and the identity lower bound over `ℝ` and `ℂ` -/
+/-! ### Segment lower bound, zeroth term, and the identity lower bound over $`\mathbb{R}` and
+$`\mathbb{C}` -/
 
 section RCLike
 
@@ -633,7 +658,7 @@ section Seminormed
 variable {E F : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Segment lower bound.** Over `ℝ` or `ℂ`, `‖T‖₊ / 2 ^ n ≤ eₙ(T)`. -/
+/-- *Segment lower bound.* Over $`\mathbb{R}` or $`\mathbb{C}`, $`\|T\|_+ / 2^n \le e_n(T)`. -/
 theorem nnnorm_div_two_pow_le_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
     ‖T‖₊ / 2 ^ n ≤ T.entropyNumber n := by
   rw [← NNReal.coe_le_coe]
@@ -666,12 +691,13 @@ theorem nnnorm_div_two_pow_le_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
   have hdiv : ‖T u‖ / 2 ^ n ≤ T.entropyNumber n := (le_of_eq (by ring)).trans hbound
   exact (div_le_iff₀ (by positivity : (0 : ℝ) < 2 ^ n)).mp hdiv
 
-/-- Over `ℝ` or `ℂ`, the zeroth entropy number equals the operator norm. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the zeroth entropy number equals the operator norm. -/
 @[simp]
 theorem entropyNumber_zero (T : E →L[𝕜] F) : T.entropyNumber 0 = ‖T‖₊ :=
   (T.entropyNumber_le_nnnorm 0).antisymm (by simpa using T.nnnorm_div_two_pow_le_entropyNumber 0)
 
-/-- Over `ℝ` or `ℂ`, the supremum of all entropy numbers is the operator norm. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, the supremum of all entropy numbers is the operator norm.
+-/
 @[simp]
 theorem iSup_entropyNumber (T : E →L[𝕜] F) : ⨆ n, T.entropyNumber n = ‖T‖₊ :=
   (ciSup_le T.entropyNumber_le_nnnorm).antisymm
@@ -683,8 +709,8 @@ section Normed
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- **Identity lower bound.** Over `ℝ` or `ℂ`, `1 / 2 ≤ eₙ(id_X)` for every index `n` strictly
-below the dimension of `X`. -/
+/-- *Identity lower bound.* Over $`\mathbb{R}` or $`\mathbb{C}`, $`1 / 2 \le e_n(id_X)` for every
+index {lean}`n` strictly below the dimension of {lean}`X`. -/
 theorem one_half_le_entropyNumber_id {n : ℕ} (hn : (n : Cardinal) < Module.rank 𝕜 X) :
     (1 / 2 : ℝ≥0) ≤ (ContinuousLinearMap.id 𝕜 X).entropyNumber n := by
   by_cases hfin : FiniteDimensional 𝕜 X
@@ -723,7 +749,7 @@ end RCLike
 
 end ContinuousLinearMap
 
-/-! ### Family wrapper in `TauCeti.SNumbers` -/
+/-! ### Family wrapper in TauCeti.SNumbers -/
 
 universe u
 
@@ -731,14 +757,15 @@ namespace TauCeti.SNumbers
 
 variable {𝕜 : Type u} [NontriviallyNormedField 𝕜]
 
-/-- The family of dyadic entropy numbers on bounded operators between normed spaces. Over `ℝ` or
-`ℂ` (`RCLike 𝕜`) they form a pseudo-s-number family (with the two-sided ideal inequality holding
-more generally over any `DenselyNormedField 𝕜`), whereas over any nontrivially normed field they
-fail the finite-rank vanishing axiom (`not_isSNumberSequence_entropy`). -/
+/-- The family of dyadic entropy numbers on bounded operators between normed spaces. Over
+$`\mathbb{R}` or $`\mathbb{C}` ({lean}`RCLike 𝕜`) they form a pseudo-s-number family (with the
+two-sided ideal inequality holding more generally over any {lean}`DenselyNormedField 𝕜`), whereas
+over any nontrivially normed field they fail the finite-rank vanishing axiom
+({forward}`not_isSNumberSequence_entropy`). -/
 noncomputable def entropy : SNumberFamily 𝕜 :=
   fun T ↦ T.entropyNumber
 
-/-- Evaluation of the entropy family is `ContinuousLinearMap.entropyNumber`. -/
+/-- Evaluation of the entropy family is {name}`ContinuousLinearMap.entropyNumber`. -/
 @[simp]
 theorem entropy_apply {X Y : Type u}
     [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]

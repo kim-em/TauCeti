@@ -8,25 +8,27 @@ module
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
 public import TauCeti.Analysis.Normed.Operator.Dense
 
+set_option doc.verso true
+
 /-!
 # Yosida approximations of partial linear operators
 
-For a partial linear map `A` over a nontrivially normed field, the bounded Yosida approximation
-at `z` is `z² R(z) - z I`. At a resolvent point it factors through `A` and the normalized
+For a partial linear map $`A` over a nontrivially normed field, the bounded Yosida approximation
+at $`z` is $`z^2 R(z) - z I`. At a resolvent point it factors through $`A` and the normalized
 resolvent, and approximations at two resolvent points commute. A contractive normalized
-resolvent gives the estimate `‖A_z‖ ≤ 2 * ‖z‖`.
+resolvent gives the estimate $`\|A_z\| \le 2 \cdot \|z\|`.
 
 For a densely defined operator, norm decay of the resolvents and a uniform bound on the
 normalized resolvents imply strong convergence of the normalized resolvents to the identity.
-The Yosida approximations then converge to `A` on its domain. These criteria apply to any
+The Yosida approximations then converge to $`A` on its domain. These criteria apply to any
 scalar family and filter; they do not require completeness or a semigroup structure.
 
 The algebraic construction and estimates are developed in the semigroup literature below.
 
 ## References
 
-* Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section II.3.5.
-* Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section II.3.5.
+* Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Chapter 1.
 -/
 
@@ -38,11 +40,12 @@ namespace LinearPMap
 
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- The **Yosida approximation** of an unbounded operator `A` at `lambda`:
-`A_lambda = lambda ^ 2 R(lambda, A) - lambda I`.
+/-- The *Yosida approximation* of an unbounded operator {lean}`A` at {lean}`lambda`:
+$`A_\lambda = \lambda^2 R(\lambda, A) - \lambda I`.
 
-The definition is meaningful when `lambda` belongs to the resolvent set of `A`; its algebraic API
-carries that membership explicitly, while the norm estimates carry the resolvent bound they use. -/
+The definition is meaningful when {lean}`lambda` belongs to the resolvent set of {lean}`A`; its
+algebraic API carries that membership explicitly, while the norm estimates carry the resolvent bound
+they use. -/
 def yosidaApproximation (A : X →ₗ.[𝕜] X) (lambda : 𝕜) : X →L[𝕜] X :=
   lambda ^ 2 • LinearPMap.resolvent A lambda - lambda • 1
 
@@ -58,7 +61,7 @@ theorem yosidaApproximation_apply (A : X →ₗ.[𝕜] X) (lambda : 𝕜) (x : X
       lambda ^ 2 • LinearPMap.resolvent A lambda x - lambda • x := by
   simp [yosidaApproximation]
 
-/-- At a point of the resolvent set, the Yosida approximation is `lambda A R(lambda, A)`
+/-- At a point of the resolvent set, the Yosida approximation is $`\lambda A R(\lambda, A)`
 pointwise. -/
 theorem yosidaApproximation_apply_eq_smul_apply_resolvent {A : X →ₗ.[𝕜] X} {lambda : 𝕜}
     (hlambda : lambda ∈ LinearPMap.continuousResolventSet A) (x : X) :
@@ -93,8 +96,8 @@ theorem yosidaApproximation_comm {A : X →ₗ.[𝕜] X} {lambda mu : 𝕜}
   rw [yosidaApproximation, yosidaApproximation]
   exact (hRR.sub_left hone_R).sub_right (hR_one.sub_left hone_one)
 
-/-- At a resolvent point, the Yosida approximation acts on `x ∈ D(A)` as
-`A_lambda x = lambda R(lambda, A) (A x)`. -/
+/-- At a resolvent point, the Yosida approximation acts on $`x \in D(A)` as
+$`A_\lambda x = \lambda R(\lambda, A)(A x)`. -/
 theorem yosidaApproximation_apply_eq_smul_resolvent_apply {A : X →ₗ.[𝕜] X} {lambda : 𝕜}
     (hlambda : lambda ∈ LinearPMap.continuousResolventSet A) (x : A.domain) :
     yosidaApproximation A lambda (x : X) =
@@ -137,8 +140,8 @@ theorem tendsto_smul_resolvent_apply {ι : Type*} {l : Filter ι} {z : ι → �
   simpa only [_root_.smul_apply, one_apply_eq_self] using
     tendsto_smul_resolvent_apply_of_mem hres hzero ⟨y, hy⟩
 
-/-- Convergence of normalized resolvents at `A x` gives convergence of Yosida approximations
-on the domain of `A`. -/
+/-- Convergence of normalized resolvents at {lean}`A x` gives convergence of Yosida approximations
+on the domain of {lean}`A`. -/
 theorem tendsto_yosidaApproximation_apply {ι : Type*} {l : Filter ι} {z : ι → 𝕜}
     {A : X →ₗ.[𝕜] X} (hres : ∀ᶠ i in l, z i ∈ A.continuousResolventSet) (x : A.domain)
     (hlim : Filter.Tendsto (fun i => z i • A.resolvent (z i) (A x)) l (nhds (A x))) :

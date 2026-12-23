@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.Normed.Operator.Splitting.Family
 -- Private: used only inside proofs.
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bordered operators and kernel vectors near a corank-one operator
 
-The bordered operator `(w, μ) ↦ (L w + μ ℓ, ℓ w)` of `L : E → E*` and `ℓ ∈ E*` is injective
-when the kernel of `L` lies in the line spanned by `v`, every `L w` vanishes at `v` (as when `L` is
-symmetric and `L v = 0`), and `ℓ v = 1`. It is the pair of
-`(w, μ) ↦ L w + μ ℓ` with the coordinate `(w, μ) ↦ ℓ w`, so if `E` is finite-dimensional over a
-complete field, the kernel section `ContinuousLinearMap.kerSection` of that pair gives, for
-operators `L z` near such an `L z₀`, a vector `W z` tending to `v` as `z → z₀`, which is the kernel
-vector of `L z` normalized by `ℓ` whenever `L z` is degenerate.
+The bordered operator $`(w, \mu) \mapsto (L w + \mu \mathcal{l}, \mathcal{l} w)` of $`L : E \to E^*`
+and $`\mathcal{l} \in E^*` is injective when the kernel of $`L` lies in the line spanned by $`v`,
+every $`L w` vanishes at $`v` (as when $`L` is symmetric and $`L v = 0`), and $`\mathcal{l} v = 1`.
+It is the pair of $`(w, \mu) \mapsto L w + \mu \mathcal{l}` with the coordinate
+$`(w, \mu) \mapsto \mathcal{l} w`, so if $`E` is finite-dimensional over a complete field, the
+kernel section {name}`ContinuousLinearMap.kerSection` of that pair gives, for operators $`L z` near
+such an $`L z_0`, a vector $`W z` tending to $`v` as $`z \to z_0`, which is the kernel vector of
+$`L z` normalized by $`\mathcal{l}` whenever $`L z` is degenerate.
 
 ## Main results
 
-* `ContinuousLinearMap.injective_coprod_toSpanSingleton_prod_comp_fst`: the bordered operator of
-  an operator whose kernel lies in a line that its range annihilates is injective.
-* `ContinuousLinearMap.exists_tendsto_eventually_apply_eq_zero`: for operators `L z` near an
-  operator `L z₀` with kernel spanned by `v`, a vector annihilated by its range, a kernel vector
-  of `L z` normalized by `ℓ`, tending to `v` as `z → z₀`.
+* {forward}`ContinuousLinearMap.injective_coprod_toSpanSingleton_prod_comp_fst`: the bordered
+  operator of an operator whose kernel lies in a line that its range annihilates is injective.
+* {forward}`ContinuousLinearMap.exists_tendsto_eventually_apply_eq_zero`: for operators $`L z` near
+  an operator $`L z_0` with kernel spanned by $`v`, a vector annihilated by its range, a kernel
+  vector of $`L z` normalized by $`\mathcal{l}`, tending to $`v` as $`z \to z_0`.
 -/
 
 public section
@@ -37,9 +41,10 @@ open Filter Function Module Topology
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- If the kernel of `H₀ : E → E*` lies in the line spanned by `v`, every `H₀ w` vanishes at `v`
-(as when `H₀` is symmetric and `H₀ v = 0`), and `ℓ v = 1`, the bordered operator
-`(w, μ) ↦ (H₀ w + μ ℓ, ℓ w)` of `H₀` and `ℓ` is injective. -/
+/-- If the kernel of $`H_0 : E \to E^*` lies in the line spanned by {lean}`v`, every $`H_0 w`
+vanishes at {lean}`v` (as when {lean}`H₀` is symmetric and {lean}`H₀ v = 0`), and {lean}`ℓ v = 1`,
+the bordered operator $`(w, \mu) \mapsto (H_0 w + \mu \mathcal{l}, \mathcal{l} w)` of {lean}`H₀` and
+{lean}`ℓ` is injective. -/
 theorem injective_coprod_toSpanSingleton_prod_comp_fst {H₀ : E →L[𝕜] StrongDual 𝕜 E}
     {v : E} (hrange : ∀ w, H₀ w v = 0) {ℓ : StrongDual 𝕜 E} (hℓ : ℓ v = 1)
     (hker : ∀ u, H₀ u = 0 → ∃ c : 𝕜, u = c • v) :
@@ -59,13 +64,14 @@ theorem injective_coprod_toSpanSingleton_prod_comp_fst {H₀ : E →L[𝕜] Stro
 
 variable [CompleteSpace 𝕜] [FiniteDimensional 𝕜 E]
 
-/-- **Kernel vectors near a corank-one operator.** Let `L z : E → E*` depend continuously on `z`
-at `z₀`, with the kernel of `L z₀` the line spanned by `v`, every `L z₀ w` vanishing at `v` (as
-when `L z₀` is symmetric), and let `ℓ v = 1`.
-Then there is a function `W`, tending to `v` at `z₀`, such that near `z₀`, whenever `L z` has a
-nonzero kernel vector, `W z` is the kernel vector of `L z` normalized by `ℓ`. It is the first
-component of the kernel section, at `1`, of `(w, μ) ↦ L z w + μ ℓ` with coordinate
-`(w, μ) ↦ ℓ w`; the pair is the bordered operator of `L z` and `ℓ`, invertible near `z₀`. -/
+/-- *Kernel vectors near a corank-one operator.* Let $`L z : E \to E^*` depend continuously on $`z`
+at {lean}`z₀`, with the kernel of {lean}`L z₀` the line spanned by {lean}`v`, every $`L z_0 w`
+vanishing at {lean}`v` (as when {lean}`L z₀` is symmetric), and let {lean}`ℓ v = 1`. Then there is a
+function $`W`, tending to {lean}`v` at {lean}`z₀`, such that near {lean}`z₀`, whenever $`L z` has a
+nonzero kernel vector, $`W z` is the kernel vector of $`L z` normalized by {lean}`ℓ`. It is the
+first component of the kernel section, at $`1`, of $`(w, \mu) \mapsto L z w + \mu \mathcal{l}` with
+coordinate $`(w, \mu) \mapsto \mathcal{l} w`; the pair is the bordered operator of $`L z` and
+{lean}`ℓ`, invertible near {lean}`z₀`. -/
 theorem exists_tendsto_eventually_apply_eq_zero {X : Type*} [TopologicalSpace X]
     {L : X → E →L[𝕜] StrongDual 𝕜 E} {z₀ : X} (hL : ContinuousAt L z₀)
     {v : E} (hv : L z₀ v = 0) (hrange : ∀ w, L z₀ w v = 0) {ℓ : StrongDual 𝕜 E}

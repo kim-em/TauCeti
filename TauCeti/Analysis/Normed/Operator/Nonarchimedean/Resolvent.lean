@@ -12,90 +12,93 @@ import TauCeti.Topology.Algebra.InfiniteSum.LinearRecurrence
 import TauCeti.Algebra.Ring.Commute
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fredholm resolvent of a row-compact operator
 
-Let `R` be a complete ultrametric normed commutative ring with `‖1‖ = 1` and Tate scalars, `I` a
-discrete index type, and `u` an endomorphism of the model space `C₀(I, R)` with Fredholm
-determinant `H_u(T) = det (1 - T u) = ∑ cₙ Tⁿ`, the principal-minor series
-`u.matrixCoeff.charPowerSeries`. The **Fredholm resolvent** of `u` is the power series
-`V(T) = ∑ Vₘ Tᵐ` with operator coefficients
+Let $`R` be a complete ultrametric normed commutative ring with $`\|1\| = 1` and Tate scalars, $`I`
+a discrete index type, and $`u` an endomorphism of the model space $`C_0(I, R)` with Fredholm
+determinant $`H_u(T) = \det(1 - T u) = \sum c_n T^n`, the principal-minor series
+{name}`Matrix.charPowerSeries` of {name}`ContinuousLinearMap.matrixCoeff` $`u`. The *Fredholm
+resolvent* of $`u` is the power series $`V(T) = \sum V_m T^m` with operator coefficients
 
-`Vₘ = ∑ k ∈ range (m + 1), cₖ • u ^ (m - k)` (`ContinuousLinearMap.resolventCoeff`),
+$`V_m = \sum_{k = 0}^{m} c_k \cdot u^{m - k}` ({forward}`ContinuousLinearMap.resolventCoeff`),
 
-the series `ContinuousLinearMap.resolventSeries`. Formally `V(T) = H_u(T) (1 - T u)⁻¹`: it
-satisfies
+the series {forward}`ContinuousLinearMap.resolventSeries`. Formally $`V(T) = H_u(T) (1 - T u)^{-1}`:
+it satisfies
 
-`(1 - T u) V(T) = V(T) (1 - T u) = H_u(T) • 1`
+$`(1 - T u) V(T) = V(T) (1 - T u) = H_u(T) \cdot 1`
 
-(`ContinuousLinearMap.one_sub_C_mul_X_mul_resolventSeries`,
-`ContinuousLinearMap.resolventSeries_mul_one_sub_C_mul_X`). For a finite matrix `A` it is the
-adjugate of `1 - T A` (`Matrix.coeff_adjugate_one_sub_X_smul_apply`). The definition and these
-identities are algebraic and hold over any seminormed commutative ring.
+({forward}`ContinuousLinearMap.one_sub_C_mul_X_mul_resolventSeries`,
+{forward}`ContinuousLinearMap.resolventSeries_mul_one_sub_C_mul_X`). For a finite matrix $`A` it is
+the adjugate of $`1 - T A` ({name}`Matrix.coeff_adjugate_one_sub_X_smul_apply`). The definition and
+these identities are algebraic and hold over any seminormed commutative ring.
 
-The analytic content is that `V` is entire in operator norm when `u` is row compact, even
-though the Neumann series `(1 - T u)⁻¹ = ∑ uⁿ Tⁿ` need not converge. If `r i` bounds the `i`-th
-row of the matrix of `u`, the coefficients satisfy the same estimate as the determinant:
-`‖Vₘ‖ ≤ c` whenever `c ≥ 0` bounds `∏ i ∈ s, r i` for every `m`-element set `s`
-(`ContinuousLinearMap.IsRowCompact.ringOpNorm_resolventCoeff_le`). Consequently
-`‖Vₘ‖ * ρ ^ m → 0` for every `ρ`: the resolvent is a restricted power series at every radius,
-that is, entire (`ContinuousLinearMap.IsRowCompact.isEntire_resolventSeries`), as is the
-determinant itself (`ContinuousLinearMap.IsRowCompact.isEntire_charPowerSeries`).
+The analytic content is that $`V` is entire in operator norm when $`u` is row compact, even though
+the Neumann series $`(1 - T u)^{-1} = \sum u^n T^n` need not converge. If $`r(i)` bounds the $`i`-th
+row of the matrix of $`u`, the coefficients satisfy the same estimate as the determinant:
+$`\|V_m\| \le c` whenever $`c \ge 0` bounds $`\prod_{i \in s} r(i)` for every $`m`-element set $`s`
+({forward}`ContinuousLinearMap.IsRowCompact.ringOpNorm_resolventCoeff_le`). Consequently
+$`\|V_m\| \cdot \rho^m \to 0` for every $`\rho`: the resolvent is a restricted power series at every
+radius, that is, entire ({forward}`ContinuousLinearMap.IsRowCompact.isEntire_resolventSeries`), as
+is the determinant itself ({forward}`ContinuousLinearMap.IsRowCompact.isEntire_charPowerSeries`).
 
-Both series can therefore be evaluated at every scalar `a`. The value
-`V(a) = ∑ₘ aᵐ • Vₘ` (`ContinuousLinearMap.resolventAt`, the evaluation
-`PowerSeries.evalScalar` of `V` at `a`) converges in operator norm
-(`ContinuousLinearMap.IsRowCompact.hasSum_resolventAt`), commutes with `u`
-(`ContinuousLinearMap.commute_resolventAt`), is bounded by any uniform bound on
-`‖a‖ ^ m * ‖Vₘ‖` (`ContinuousLinearMap.ringOpNorm_resolventAt_le`), and satisfies the evaluated
-identity
+Both series can therefore be evaluated at every scalar $`a`. The value
+$`V(a) = \sum_m a^m \cdot V_m` ({forward}`ContinuousLinearMap.resolventAt`, the evaluation
+{name}`PowerSeries.evalScalar` of $`V` at $`a`) converges in operator norm
+({forward}`ContinuousLinearMap.IsRowCompact.hasSum_resolventAt`), commutes with $`u`
+({forward}`ContinuousLinearMap.commute_resolventAt`), is bounded by any uniform bound on
+$`\|a\|^m \cdot \|V_m\|` ({forward}`ContinuousLinearMap.ringOpNorm_resolventAt_le`), and satisfies
+the evaluated identity
 
-`(1 - a • u) V(a) = V(a) (1 - a • u) = H_u(a) • 1`
+$`(1 - a \cdot u) V(a) = V(a) (1 - a \cdot u) = H_u(a) \cdot 1`
 
-(`ContinuousLinearMap.IsRowCompact.one_sub_smul_mul_resolventAt`,
-`ContinuousLinearMap.IsRowCompact.resolventAt_mul_one_sub_smul`), where `H_u(a)` is the value
-`PowerSeries.evalAt` of the determinant at `a`. Hence `1 - a • u` is invertible whenever `H_u(a)`
-is a unit of `R`, with inverse `H_u(a)⁻¹ • V(a)`
-(`ContinuousLinearMap.IsRowCompact.isUnit_one_sub_smul`,
-`ContinuousLinearMap.IsRowCompact.inverse_one_sub_smul_eq`). This needs no inverse of any
-operator in advance: the formal Neumann series `∑ aⁿ uⁿ` need not converge. The value `V(a)` is
-an operator-norm limit of polynomials in `u`
-(`ContinuousLinearMap.resolventAt_mem_closure_adjoin`).
+({forward}`ContinuousLinearMap.IsRowCompact.one_sub_smul_mul_resolventAt`,
+{forward}`ContinuousLinearMap.IsRowCompact.resolventAt_mul_one_sub_smul`), where $`H_u(a)` is the
+value {name}`PowerSeries.evalAt` of the determinant at $`a`. Hence $`1 - a \cdot u` is invertible
+whenever $`H_u(a)` is a unit of $`R`, with inverse $`H_u(a)^{-1} \cdot V(a)`
+({forward}`ContinuousLinearMap.IsRowCompact.isUnit_one_sub_smul`,
+{forward}`ContinuousLinearMap.IsRowCompact.inverse_one_sub_smul_eq`). This needs no inverse of any
+operator in advance: the formal Neumann series $`\sum a^n u^n` need not converge. The value $`V(a)`
+is an operator-norm limit of polynomials in $`u`
+({forward}`ContinuousLinearMap.resolventAt_mem_closure_adjoin`).
 
-The same holds for the Hasse derivatives `ΔᵏV` of the resolvent (`PowerSeries.hasseDeriv`, which
-divides by no factorials): their values `ΔᵏV(a)` (`ContinuousLinearMap.resolventHasseDerivAt`)
-converge in operator norm (`ContinuousLinearMap.IsRowCompact.hasSum_resolventHasseDerivAt`),
-commute with `u` and lie in the closure of the polynomials in `u`. Differentiating the resolvent
-identity gives
+The same holds for the Hasse derivatives $`\Delta^kV` of the resolvent
+({name}`PowerSeries.hasseDeriv`, which divides by no factorials): their values $`\Delta^kV(a)`
+({forward}`ContinuousLinearMap.resolventHasseDerivAt`) converge in operator norm
+({forward}`ContinuousLinearMap.IsRowCompact.hasSum_resolventHasseDerivAt`), commute with $`u` and
+lie in the closure of the polynomials in $`u`. Differentiating the resolvent identity gives
 
-`(1 - a • u) Δᵏ⁺¹V(a) = Δᵏ⁺¹V(a) (1 - a • u) = Δᵏ⁺¹H_u(a) • 1 + u ΔᵏV(a)`
+$`(1 - a \cdot u) \Delta^{k+1}V(a) = \Delta^{k+1}V(a) (1 - a \cdot u) = \Delta^{k+1}H_u(a) \cdot 1 + u \Delta^kV(a)`
 
-(`ContinuousLinearMap.IsRowCompact.one_sub_smul_mul_resolventHasseDerivAt_succ`,
-`ContinuousLinearMap.IsRowCompact.resolventHasseDerivAt_succ_mul_one_sub_smul`). Put
-`C = 1 - a • u`. If `ΔʲH_u(a) = 0` for `j < h`, it follows that
-`C ^ (h + 1) ΔʰV(a) = ΔʰH_u(a) • C ^ h`
-(`ContinuousLinearMap.IsRowCompact.one_sub_smul_pow_succ_mul_resolventHasseDerivAt`). If moreover
-`ΔʰH_u(a)` is a unit, so that `a` is a good zero of order `h` of `H_u`, then
-`b = ΔʰH_u(a)⁻¹ • ΔʰV(a)` satisfies `C ^ h (C b - 1) = 0`
-(`ContinuousLinearMap.IsRowCompact.one_sub_smul_pow_succ_mul_inverse_smul_resolventHasseDerivAt`).
-This is the identity behind the Riesz decomposition of `u` at a good zero: `1 - (C b) ^ h` is
-the Riesz projector onto the generalized eigenspace `ker C ^ h`, and `(C b) ^ h` is its
-complementary projector.
+({forward}`ContinuousLinearMap.IsRowCompact.one_sub_smul_mul_resolventHasseDerivAt_succ`,
+{forward}`ContinuousLinearMap.IsRowCompact.resolventHasseDerivAt_succ_mul_one_sub_smul`). Put
+$`C = 1 - a \cdot u`. If $`\Delta^jH_u(a) = 0` for $`j < h`, it follows that
+$`C^{h + 1} \Delta^hV(a) = \Delta^hH_u(a) \cdot C^h`
+({forward}`ContinuousLinearMap.IsRowCompact.one_sub_smul_pow_succ_mul_resolventHasseDerivAt`). If
+moreover $`\Delta^hH_u(a)` is a unit, so that $`a` is a good zero of order $`h` of $`H_u`, then
+$`b = \Delta^hH_u(a)^{-1} \cdot \Delta^hV(a)` satisfies $`C^h (C b - 1) = 0`
+({forward}`ContinuousLinearMap.IsRowCompact.one_sub_smul_pow_succ_mul_inverse_smul_resolventHasseDerivAt`).
+This is the identity behind the Riesz decomposition of $`u` at a good zero: $`1 - (C b)^h` is the
+Riesz projector onto the generalized eigenspace $`\ker C^h`, and $`(C b)^h` is its complementary
+projector.
 
-The coefficient estimate `‖Vₘ‖ ≤ c` is first proved for the output truncations `π_S ∘ u` to
-finite sets `S` of coordinates. The entries of their resolvent coefficients are entries of the
-coefficients of `adjugate (1 - T A)` for finite blocks `A`, which are coefficients of
-determinants of matrices of linear polynomials
-(`Matrix.norm_sum_coeff_charpolyRev_smul_pow_apply_le`). It then passes to `u` because the
-truncations converge to `u` in operator norm, and each coefficient of the determinant, hence
-each `Vₘ`, is continuous in operator norm on row-compact operators.
+The coefficient estimate $`\|V_m\| \le c` is first proved for the output truncations
+$`\pi_S \circ u` to finite sets $`S` of coordinates. The entries of their resolvent coefficients are
+entries of the coefficients of $`\operatorname{adjugate}(1 - T(A))` for finite blocks $`A`, which
+are coefficients of determinants of matrices of linear polynomials
+({name}`Matrix.norm_sum_coeff_charpolyRev_smul_pow_apply_le`). It then passes to $`u` because the
+truncations converge to $`u` in operator norm, and each coefficient of the determinant, hence each
+$`V_m`, is continuous in operator norm on row-compact operators.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–7.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–7.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A.
 -/
 
@@ -112,9 +115,9 @@ section Algebraic
 
 variable [SeminormedCommRing R]
 
-/-- The `m`-th coefficient `∑ k ∈ range (m + 1), cₖ • u ^ (m - k)` of the Fredholm resolvent
-`det (1 - T u) (1 - T u)⁻¹` of an endomorphism `u` of `C₀(I, R)`, where `cₖ` is the `k`-th
-coefficient of the Fredholm determinant `u.matrixCoeff.charPowerSeries`. -/
+/-- The {lean}`m`-th coefficient $`\sum_{k = 0}^{m} c_k \cdot u^{m - k}` of the Fredholm resolvent
+$`\det (1 - T u) (1 - T u)^{-1}` of an endomorphism {lean}`u` of $`C_0(I, R)`, where $`c_k` is the
+$`k`-th coefficient of the Fredholm determinant {lean}`u.matrixCoeff.charPowerSeries`. -/
 noncomputable def resolventCoeff (u : C₀(I, R) →L[R] C₀(I, R)) (m : ℕ) :
     C₀(I, R) →L[R] C₀(I, R) :=
   ∑ k ∈ range (m + 1), u.matrixCoeff.charCoeff k • u ^ (m - k)
@@ -127,14 +130,14 @@ theorem resolventCoeff_def (u : C₀(I, R) →L[R] C₀(I, R)) (m : ℕ) :
 theorem resolventCoeff_zero (u : C₀(I, R) →L[R] C₀(I, R)) : u.resolventCoeff 0 = 1 := by
   simp [resolventCoeff_def]
 
-/-- The recursion `V_{m+1} = c_{m+1} • 1 + u * V_m` for the coefficients of the Fredholm
+/-- The recursion $`V_{m+1} = c_{m+1} \cdot 1 + u \cdot V_m` for the coefficients of the Fredholm
 resolvent. -/
 theorem resolventCoeff_succ (u : C₀(I, R) →L[R] C₀(I, R)) (m : ℕ) :
     u.resolventCoeff (m + 1) = u.matrixCoeff.charCoeff (m + 1) • 1 + u * u.resolventCoeff m := by
   rw [resolventCoeff_def, resolventCoeff_def]
   exact TauCeti.sum_range_succ_smul_pow_sub u.matrixCoeff.charCoeff u m
 
-/-- The recursion `V_{m+1} = c_{m+1} • 1 + V_m * u` for the coefficients of the Fredholm
+/-- The recursion $`V_{m+1} = c_{m+1} \cdot 1 + V_m \cdot u` for the coefficients of the Fredholm
 resolvent. -/
 theorem resolventCoeff_succ' (u : C₀(I, R) →L[R] C₀(I, R)) (m : ℕ) :
     u.resolventCoeff (m + 1) = u.matrixCoeff.charCoeff (m + 1) • 1 + u.resolventCoeff m * u := by
@@ -147,8 +150,8 @@ theorem commute_resolventCoeff (u : C₀(I, R) →L[R] C₀(I, R)) (m : ℕ) :
   exact (eq_sub_of_add_eq' (u.resolventCoeff_succ m).symm).trans
     (eq_sub_of_add_eq' (u.resolventCoeff_succ' m).symm).symm
 
-/-- The **Fredholm resolvent** `V(T) = det (1 - T u) (1 - T u)⁻¹` of an endomorphism `u` of
-`C₀(I, R)`, the power series with coefficients `ContinuousLinearMap.resolventCoeff`. -/
+/-- The *Fredholm resolvent* $`V(T) = \det (1 - T u) (1 - T u)^{-1}` of an endomorphism {lean}`u` of
+$`C_0(I, R)`, the power series with coefficients {name}`ContinuousLinearMap.resolventCoeff`. -/
 noncomputable def resolventSeries (u : C₀(I, R) →L[R] C₀(I, R)) :
     PowerSeries (C₀(I, R) →L[R] C₀(I, R)) :=
   PowerSeries.mk u.resolventCoeff
@@ -162,14 +165,14 @@ theorem coeff_resolventSeries (u : C₀(I, R) →L[R] C₀(I, R)) (m : ℕ) :
     PowerSeries.coeff m u.resolventSeries = u.resolventCoeff m := by
   rw [resolventSeries_def, PowerSeries.coeff_mk]
 
-/-- **The resolvent identity** `(1 - T u) V(T) = det (1 - T u) • 1`. -/
+/-- *The resolvent identity* $`(1 - T u) V(T) = \det(1 - T u) \cdot 1`. -/
 theorem one_sub_C_mul_X_mul_resolventSeries (u : C₀(I, R) →L[R] C₀(I, R)) :
     (1 - PowerSeries.C u * PowerSeries.X) * u.resolventSeries =
       PowerSeries.map (algebraMap R _) u.matrixCoeff.charPowerSeries := by
   rw [Matrix.charPowerSeries_def, resolventSeries_def]
   exact TauCeti.powerSeries_one_sub_C_mul_X_mul_mk_sum_smul_pow u.matrixCoeff.charCoeff u
 
-/-- **The resolvent identity** `V(T) (1 - T u) = det (1 - T u) • 1`. -/
+/-- *The resolvent identity* $`V(T) (1 - T u) = \det(1 - T u) \cdot 1`. -/
 theorem resolventSeries_mul_one_sub_C_mul_X (u : C₀(I, R) →L[R] C₀(I, R)) :
     u.resolventSeries * (1 - PowerSeries.C u * PowerSeries.X) =
       PowerSeries.map (algebraMap R _) u.matrixCoeff.charPowerSeries := by
@@ -177,7 +180,7 @@ theorem resolventSeries_mul_one_sub_C_mul_X (u : C₀(I, R) →L[R] C₀(I, R)) 
   exact TauCeti.powerSeries_mk_sum_smul_pow_mul_one_sub_C_mul_X u.matrixCoeff.charCoeff u
 
 /-- The coefficients of the Hasse derivatives of the Fredholm resolvent:
-`coeff m (Δᵏ V) = (m + k).choose k • V_{m+k}`. -/
+$`\operatorname{coeff}_m(\Delta^k V) = \binom{m + k}{k} \cdot V_{m+k}`. -/
 theorem coeff_hasseDeriv_resolventSeries (u : C₀(I, R) →L[R] C₀(I, R)) (k m : ℕ) :
     PowerSeries.coeff m (PowerSeries.hasseDeriv k u.resolventSeries) =
       ((m + k).choose k : R) • u.resolventCoeff (m + k) := by
@@ -185,7 +188,7 @@ theorem coeff_hasseDeriv_resolventSeries (u : C₀(I, R) →L[R] C₀(I, R)) (k 
   simp [coeff_resolventSeries]
 
 /-- The constant coefficient of the differentiated resolvent identity
-`(1 - T u) Δᵏ⁺¹V(T) = Δᵏ⁺¹H_u(T) • 1 + u Δᵏ V(T)`. -/
+$`(1 - T u) \Delta^{k+1}V(T) = \Delta^{k+1}H_u(T) \cdot 1 + u \Delta^k V(T)`. -/
 private theorem coeff_zero_hasseDeriv_succ_resolventSeries (u : C₀(I, R) →L[R] C₀(I, R))
     (k : ℕ) :
     PowerSeries.coeff 0 (PowerSeries.hasseDeriv (k + 1) u.resolventSeries) =
@@ -195,9 +198,9 @@ private theorem coeff_zero_hasseDeriv_succ_resolventSeries (u : C₀(I, R) →L[
     PowerSeries.coeff_hasseDeriv, Matrix.coeff_charPowerSeries]
   simp only [zero_add, Nat.choose_self, Nat.cast_one, one_smul, one_mul, resolventCoeff_succ]
 
-/-- The coefficient of `T ^ (m + 1)` in the differentiated resolvent identity
-`(1 - T u) Δᵏ⁺¹V(T) = Δᵏ⁺¹H_u(T) • 1 + u Δᵏ V(T)`: the recursion `resolventCoeff_succ`
-combined with Pascal's rule. -/
+/-- The coefficient of $`T^{m + 1}` in the differentiated resolvent identity
+$`(1 - T u) \Delta^{k+1}V(T) = \Delta^{k+1}H_u(T) \cdot 1 + u \Delta^k V(T)`: the recursion
+{name}`resolventCoeff_succ` combined with Pascal's rule. -/
 private theorem coeff_succ_hasseDeriv_succ_resolventSeries (u : C₀(I, R) →L[R] C₀(I, R))
     (k m : ℕ) :
     PowerSeries.coeff (m + 1) (PowerSeries.hasseDeriv (k + 1) u.resolventSeries) =
@@ -214,8 +217,8 @@ private theorem coeff_succ_hasseDeriv_succ_resolventSeries (u : C₀(I, R) →L[
   push_cast
   module
 
-/-- The terms `dₘ = aᵐ • Vₘ` of the value at a scalar `a` of the Fredholm resolvent obey the
-first-order recurrence `dₘ₊₁ = (a • u) * dₘ + (cₘ₊₁ aᵐ⁺¹) • 1`. -/
+/-- The terms $`d_m = a^m \cdot V_m` of the value at a scalar {lean}`a` of the Fredholm resolvent
+obey the first-order recurrence $`d_{m+1} = (a \cdot u) \cdot d_m + (c_{m+1}(a^{m+1})) \cdot 1`. -/
 private theorem pow_succ_smul_resolventCoeff_succ (u : C₀(I, R) →L[R] C₀(I, R)) (a : R)
     (m : ℕ) :
     a ^ (m + 1) • u.resolventCoeff (m + 1) =
@@ -233,10 +236,11 @@ section Analytic
 variable [NormedCommRing R] [IsUltrametricDist R]
 
 variable [NormOneClass R] in
-/-- **Resolvent entries of a map with finitely many nonzero rows.** If the rows of `w` outside a
-finite set `F` vanish and `r i` bounds the `i`-th row of `w`, then `c ≥ 0` bounds the entries
-of `w.resolventCoeff m` in `F × F` whenever it bounds `∏ i ∈ s, r i` for every `m`-element set
-`s`. These entries are those of the resolvent of the finite block of `w` on `F`. -/
+/-- *Resolvent entries of a map with finitely many nonzero rows.* If the rows of {lean}`w` outside a
+finite set {lean}`F` vanish and $`r(i)` bounds the $`i`-th row of {lean}`w`, then $`c \ge 0` bounds
+the entries of {lean}`w.resolventCoeff m` in $`F \times F` whenever it bounds
+$`\prod_{i \in s} r(i)` for every {lean}`m`-element set $`s`. These entries are those of the
+resolvent of the finite block of {lean}`w` on {lean}`F`. -/
 private theorem norm_matrixCoeff_resolventCoeff_le_of_row_eq_zero
     {w : C₀(I, R) →L[R] C₀(I, R)} {F : Finset I} (hw : ∀ i ∉ F, ∀ j, w.matrixCoeff i j = 0)
     {r : I → ℝ} (hr : ∀ i j, ‖w.matrixCoeff i j‖ ≤ r i) {m : ℕ} {c : ℝ} (hc : 0 ≤ c)
@@ -261,8 +265,8 @@ private theorem norm_matrixCoeff_resolventCoeff_le_of_row_eq_zero
     hs (s.map (Function.Embedding.subtype _)) (by rw [card_map, hs'])
 
 variable [NormOneClass R] in
-/-- **The Fredholm determinant is entire.** For a row-compact `u`, the principal-minor series
-`det (1 - T u)` is a restricted power series at every radius. -/
+/-- *The Fredholm determinant is entire.* For a row-compact {lean}`u`, the principal-minor series
+$`\det(1 - T(u))` is a restricted power series at every radius. -/
 theorem IsRowCompact.isEntire_charPowerSeries {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) : u.matrixCoeff.charPowerSeries.IsEntire :=
   PowerSeries.isEntire_iff.2 <|
@@ -272,11 +276,11 @@ variable [CompleteSpace R] [TauCeti.NormedRing.IsTate R]
 
 open scoped TauCeti.RingOpNorm
 
-/-- **Operator-norm bound for the Fredholm resolvent.** If `u` is row compact, `r i` bounds the
-`i`-th row of its matrix, and `c ≥ 0` bounds `∏ i ∈ s, r i` for every `m`-element set `s`, then
-`c` bounds the operator norm of the `m`-th coefficient of the Fredholm resolvent of `u`. This is
-the bound satisfied by the `m`-th coefficient of the Fredholm determinant
-(`Matrix.norm_charCoeff_le`). -/
+/-- *Operator-norm bound for the Fredholm resolvent.* If {lean}`u` is row compact, $`r(i)` bounds
+the $`i`-th row of its matrix, and $`c \ge 0` bounds $`\prod_{i \in s} r(i)` for every
+{lean}`m`-element set $`s`, then {lean}`c` bounds the operator norm of the {lean}`m`-th coefficient
+of the Fredholm resolvent of {lean}`u`. This is the bound satisfied by the {lean}`m`-th coefficient
+of the Fredholm determinant ({name}`Matrix.norm_charCoeff_le`). -/
 theorem IsRowCompact.ringOpNorm_resolventCoeff_le {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) {r : I → ℝ} (hr : ∀ i j, ‖u.matrixCoeff i j‖ ≤ r i) {m : ℕ} {c : ℝ}
     (hc : 0 ≤ c) (hs : ∀ s : Finset I, s.card = m → ∏ i ∈ s, r i ≤ c) :
@@ -303,11 +307,11 @@ theorem IsRowCompact.ringOpNorm_resolventCoeff_le {u : C₀(I, R) →L[R] C₀(I
   exact norm_matrixCoeff_resolventCoeff_le_of_row_eq_zero hrow hrS hc hs
     ⟨a, mem_insert_self _ _⟩ ⟨b, mem_insert_of_mem (mem_insert_self _ _)⟩
 
-/-- **Uniform tail bound for the Fredholm resolvent.** Suppose `u` is row compact and `r i`
-bounds the `i`-th row of its matrix, and let `0 ≤ ρ`, `0 ≤ q`, `1 ≤ B`, and `T` a finite
-set of indices with `ρ * r i ≤ q` off `T` and `ρ * r i ≤ B` everywhere. Then
-`‖u.resolventCoeff m‖ * ρ ^ m ≤ B ^ #T * q ^ (m - #T)`, with truncated subtraction in the
-exponent. The bound depends on `u` only through `r`. -/
+/-- *Uniform tail bound for the Fredholm resolvent.* Suppose {lean}`u` is row compact and $`r(i)`
+bounds the $`i`-th row of its matrix, and let $`0 \le \rho`, $`0 \le q`, $`1 \le B`, and {lean}`T` a
+finite set of indices with $`\rho \cdot r(i) \le q` off {lean}`T` and $`\rho \cdot r(i) \le B`
+everywhere. Then {lean}`‖u.resolventCoeff m‖ * ρ ^ m ≤ B ^ #T * q ^ (m - #T)`, with truncated
+subtraction in the exponent. The bound depends on {lean}`u` only through {lean}`r`. -/
 theorem IsRowCompact.ringOpNorm_resolventCoeff_mul_pow_le {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) {r : I → ℝ} (hr : ∀ i j, ‖u.matrixCoeff i j‖ ≤ r i)
     {ρ q B : ℝ} (hρ : 0 ≤ ρ) (hq₀ : 0 ≤ q) (hB : 1 ≤ B) (T : Finset I)
@@ -316,9 +320,10 @@ theorem IsRowCompact.ringOpNorm_resolventCoeff_mul_pow_le {u : C₀(I, R) →L[R
   TauCeti.mul_pow_le_of_forall_prod_le (fun i ↦ (norm_nonneg _).trans (hr i i))
     (fun _ hc hs ↦ hu.ringOpNorm_resolventCoeff_le hr hc hs) hρ hq₀ hB T hT hrB
 
-/-- **The Fredholm resolvent is entire.** For a row-compact `u`, the resolvent
-`det (1 - T u) (1 - T u)⁻¹` is a restricted power series at every radius in the Banach ring of
-operators: `‖u.resolventCoeff m‖ * c ^ m → 0` for every `c`. -/
+/-- *The Fredholm resolvent is entire.* For a row-compact {lean}`u`, the resolvent
+$`\det (1 - T u) (1 - T u)^{-1}` is a restricted power series at every radius in the Banach ring of
+operators: {lean}`∀ c : ℝ, Tendsto (fun m : ℕ ↦ ‖u.resolventCoeff m‖ * c ^ m) atTop (𝓝 0)` for every
+$`c`. -/
 theorem IsRowCompact.isEntire_resolventSeries {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) : u.resolventSeries.IsEntire := PowerSeries.isEntire_iff.2 fun c ↦ by
   rw [← PowerSeries.isRestricted_abs_iff, PowerSeries.isRestricted_iff']
@@ -334,19 +339,19 @@ variable [NormedCommRing R] [TauCeti.NormedRing.IsTate R]
 
 open scoped TauCeti.RingOpNorm
 
-/-- The value `V(a) = ∑ₘ aᵐ • Vₘ` at a scalar `a` of the Fredholm resolvent
-`V(T) = det (1 - T u) (1 - T u)⁻¹` of an endomorphism `u` of `C₀(I, R)`, the sum being taken in
-the operator norm. It takes the junk value `0` when the sum does not converge; for row-compact
-`u` over a complete ring it converges at every `a`
-(`ContinuousLinearMap.IsRowCompact.hasSum_resolventAt`).
+/-- The value $`V(a) = \sum_m a^m \cdot V_m` at a scalar {lean}`a` of the Fredholm resolvent
+$`V(T) = \det (1 - T u) (1 - T u)^{-1}` of an endomorphism {lean}`u` of $`C_0(I, R)`, the sum being
+taken in the operator norm. It takes the junk value $`0` when the sum does not converge; for
+row-compact {lean}`u` over a complete ring it converges at every {lean}`a`
+({forward}`ContinuousLinearMap.IsRowCompact.hasSum_resolventAt`).
 
 The coefficients of the resolvent are operators rather than scalars, so this is the evaluation
-`PowerSeries.evalScalar` at a scalar rather than `PowerSeries.evalAt`. -/
+{name}`PowerSeries.evalScalar` at a scalar rather than {name}`PowerSeries.evalAt`. -/
 noncomputable def resolventAt (u : C₀(I, R) →L[R] C₀(I, R)) (a : R) : C₀(I, R) →L[R] C₀(I, R) :=
   u.resolventSeries.evalScalar a
 
-/-- The value of the Fredholm resolvent at `a` is the evaluation of the series
-`ContinuousLinearMap.resolventSeries` at `a`. -/
+/-- The value of the Fredholm resolvent at {lean}`a` is the evaluation of the series
+{name}`ContinuousLinearMap.resolventSeries` at {lean}`a`. -/
 theorem resolventAt_eq_evalScalar (u : C₀(I, R) →L[R] C₀(I, R)) (a : R) :
     u.resolventAt a = u.resolventSeries.evalScalar a :=
   (rfl)
@@ -355,24 +360,25 @@ theorem resolventAt_def (u : C₀(I, R) →L[R] C₀(I, R)) (a : R) :
     u.resolventAt a = ∑' m, a ^ m • u.resolventCoeff m := by
   simp only [resolventAt_eq_evalScalar, PowerSeries.evalScalar_def, coeff_resolventSeries]
 
-/-- At the scalar `0` the resolvent is the identity, its constant coefficient. -/
+/-- At the scalar $`0` the resolvent is the identity, its constant coefficient. -/
 @[simp]
 theorem resolventAt_zero (u : C₀(I, R) →L[R] C₀(I, R)) : u.resolventAt 0 = 1 := by
   rw [resolventAt_eq_evalScalar, PowerSeries.evalScalar_at_zero,
     ← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_resolventSeries, resolventCoeff_zero]
 
-/-- The value `ΔᵏV(a) = ∑ₘ aᵐ • (m + k).choose k • V_{m+k}` at a scalar `a` of the `k`-th Hasse
-derivative of the Fredholm resolvent `V(T)` of an endomorphism `u` of `C₀(I, R)`, the sum being
-taken in the operator norm. It takes the junk value `0` when the sum does not converge; for
-row-compact `u` over a complete ultrametric ring it converges at every `a`
-(`ContinuousLinearMap.IsRowCompact.hasSum_resolventHasseDerivAt`). For `k = 0` it is the value
-`ContinuousLinearMap.resolventAt` of the resolvent itself. -/
+/-- The value $`\Delta^kV(a) = \sum_m a^m \cdot \binom{m + k}{k} \cdot V_{m+k}` at a scalar
+{lean}`a` of the {lean}`k`-th Hasse derivative of the Fredholm resolvent $`V(T)` of an endomorphism
+{lean}`u` of $`C_0(I, R)`, the sum being taken in the operator norm. It takes the junk value $`0`
+when the sum does not converge; for row-compact {lean}`u` over a complete ultrametric ring it
+converges at every {lean}`a`
+({forward}`ContinuousLinearMap.IsRowCompact.hasSum_resolventHasseDerivAt`). For $`k = 0` it is the
+value {name}`ContinuousLinearMap.resolventAt` of the resolvent itself. -/
 noncomputable def resolventHasseDerivAt (u : C₀(I, R) →L[R] C₀(I, R)) (k : ℕ) (a : R) :
     C₀(I, R) →L[R] C₀(I, R) :=
   (PowerSeries.hasseDeriv k u.resolventSeries).evalScalar a
 
-/-- The value at `a` of the `k`-th Hasse derivative of the Fredholm resolvent is the evaluation
-at `a` of the series `PowerSeries.hasseDeriv k u.resolventSeries`. -/
+/-- The value at {lean}`a` of the {lean}`k`-th Hasse derivative of the Fredholm resolvent is the
+evaluation at {lean}`a` of the series {lean}`PowerSeries.hasseDeriv k u.resolventSeries`. -/
 theorem resolventHasseDerivAt_eq_evalScalar (u : C₀(I, R) →L[R] C₀(I, R)) (k : ℕ) (a : R) :
     u.resolventHasseDerivAt k a = (PowerSeries.hasseDeriv k u.resolventSeries).evalScalar a :=
   (rfl)
@@ -383,14 +389,16 @@ theorem resolventHasseDerivAt_def (u : C₀(I, R) →L[R] C₀(I, R)) (k : ℕ) 
   simp only [resolventHasseDerivAt_eq_evalScalar, PowerSeries.evalScalar_def,
     coeff_hasseDeriv_resolventSeries]
 
-/-- The `0`-th Hasse derivative of the resolvent at `a` is the value `V(a)` of the resolvent. -/
+/-- The $`0`-th Hasse derivative of the resolvent at {lean}`a` is the value $`V(a)` of the
+resolvent. -/
 @[simp]
 theorem resolventHasseDerivAt_zero (u : C₀(I, R) →L[R] C₀(I, R)) (a : R) :
     u.resolventHasseDerivAt 0 a = u.resolventAt a := by
   rw [resolventHasseDerivAt_eq_evalScalar, PowerSeries.hasseDeriv_zero, LinearMap.id_apply,
     resolventAt_eq_evalScalar]
 
-/-- At the scalar `0`, the `k`-th Hasse derivative of the resolvent is its `k`-th coefficient. -/
+/-- At the scalar $`0`, the {lean}`k`-th Hasse derivative of the resolvent is its {lean}`k`-th
+coefficient. -/
 @[simp]
 theorem resolventHasseDerivAt_at_zero (u : C₀(I, R) →L[R] C₀(I, R)) (k : ℕ) :
     u.resolventHasseDerivAt k 0 = u.resolventCoeff k := by
@@ -409,8 +417,8 @@ theorem commute_resolventHasseDerivAt (u : C₀(I, R) →L[R] C₀(I, R)) (k : �
     simpa only [coeff_hasseDeriv_resolventSeries] using
       (u.commute_resolventCoeff (m + k)).smul_right _) a
 
-/-- The normalised Hasse derivative `b = c⁻¹ • ΔʰV(a)` of the resolvent commutes with
-`1 - a • u`. -/
+/-- The normalised Hasse derivative $`b = c^{-1} \cdot \Delta^hV(a)` of the resolvent commutes with
+$`1 - a \cdot u`. -/
 theorem commute_one_sub_smul_inverse_smul_resolventHasseDerivAt
     (u : C₀(I, R) →L[R] C₀(I, R)) (a c : R) (h : ℕ) :
     Commute (1 - a • u) (Ring.inverse c • u.resolventHasseDerivAt h a) :=
@@ -418,7 +426,7 @@ theorem commute_one_sub_smul_inverse_smul_resolventHasseDerivAt
     a).smul_right _
 
 /-- The Hasse derivatives of the Fredholm resolvent at a scalar lie in the operator-norm closure
-of the polynomials in `u`. -/
+of the polynomials in {lean}`u`. -/
 theorem resolventHasseDerivAt_mem_closure_adjoin (u : C₀(I, R) →L[R] C₀(I, R)) (k : ℕ) (a : R) :
     u.resolventHasseDerivAt k a ∈
       closure (Algebra.adjoin R {u} : Set (C₀(I, R) →L[R] C₀(I, R))) := by
@@ -438,15 +446,15 @@ theorem commute_resolventAt (u : C₀(I, R) →L[R] C₀(I, R)) (a : R) :
   simpa using u.commute_resolventHasseDerivAt 0 a
 
 /-- The value of the Fredholm resolvent at a scalar lies in the operator-norm closure of the
-polynomials in `u`. -/
+polynomials in {lean}`u`. -/
 theorem resolventAt_mem_closure_adjoin (u : C₀(I, R) →L[R] C₀(I, R)) (a : R) :
     u.resolventAt a ∈ closure (Algebra.adjoin R {u} : Set (C₀(I, R) →L[R] C₀(I, R))) := by
   simpa using u.resolventHasseDerivAt_mem_closure_adjoin 0 a
 
 variable [IsUltrametricDist R]
 
-/-- **Operator-norm bound for the value of the Fredholm resolvent.** If `c` bounds
-`‖a‖ ^ m * ‖Vₘ‖` for every `m`, then it bounds the operator norm of `V(a)`. -/
+/-- *Operator-norm bound for the value of the Fredholm resolvent.* If {lean}`c` bounds
+$`\|a\|^m \cdot \|V_m\|` for every $`m`, then it bounds the operator norm of $`V(a)`. -/
 theorem ringOpNorm_resolventAt_le (u : C₀(I, R) →L[R] C₀(I, R)) (a : R) {c : ℝ}
     (h : ∀ m, ‖a‖ ^ m * ‖u.resolventCoeff m‖ ≤ c) : ‖u.resolventAt a‖ ≤ c := by
   rw [resolventAt_eq_evalScalar]
@@ -455,9 +463,9 @@ theorem ringOpNorm_resolventAt_le (u : C₀(I, R) →L[R] C₀(I, R)) (a : R) {c
 
 variable [CompleteSpace R]
 
-/-- **Hasse derivatives of the Fredholm resolvent at a scalar.** For a row-compact `u` and every
-scalar `a`, the series `∑ₘ aᵐ • (m + k).choose k • V_{m+k}` converges in operator norm to
-`ΔᵏV(a)`. -/
+/-- *Hasse derivatives of the Fredholm resolvent at a scalar.* For a row-compact {lean}`u` and every
+scalar {lean}`a`, the series $`\sum_m a^m \cdot \binom{m + k}{k} \cdot V_{m+k}` converges in
+operator norm to $`\Delta^kV(a)`. -/
 theorem IsRowCompact.hasSum_resolventHasseDerivAt {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) (k : ℕ) (a : R) :
     HasSum (fun m ↦ a ^ m • ((m + k).choose k : R) • u.resolventCoeff (m + k))
@@ -466,15 +474,15 @@ theorem IsRowCompact.hasSum_resolventHasseDerivAt {u : C₀(I, R) →L[R] C₀(I
   simpa only [coeff_hasseDeriv_resolventSeries] using
     (hu.isEntire_resolventSeries.hasseDeriv k).hasSum_evalScalar a
 
-/-- **Evaluation of the Fredholm resolvent.** For a row-compact `u` and every scalar `a`, the
-series `∑ₘ aᵐ • Vₘ` converges in operator norm to `V(a)`. -/
+/-- *Evaluation of the Fredholm resolvent.* For a row-compact {lean}`u` and every scalar {lean}`a`,
+the series $`\sum_m a^m \cdot V_m` converges in operator norm to $`V(a)`. -/
 theorem IsRowCompact.hasSum_resolventAt {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact)
     (a : R) : HasSum (fun m ↦ a ^ m • u.resolventCoeff m) (u.resolventAt a) := by
   simpa using hu.hasSum_resolventHasseDerivAt 0 a
 
-/-- **The evaluated resolvent identity** `(1 - a • u) V(a) = H_u(a) • 1`, where
-`H_u(a) = det (1 - a u)` is the value at `a` of the entire Fredholm determinant of the
-row-compact operator `u`. -/
+/-- *The evaluated resolvent identity* $`(1 - a \cdot u) V(a) = H_u(a) \cdot 1`, where
+$`H_u(a) = \det(1 - a(u))` is the value at {lean}`a` of the entire Fredholm determinant of the
+row-compact operator {lean}`u`. -/
 theorem IsRowCompact.one_sub_smul_mul_resolventAt {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) (a : R) :
     (1 - a • u) * u.resolventAt a = u.matrixCoeff.charPowerSeries.evalAt a • 1 := by
@@ -487,7 +495,8 @@ theorem IsRowCompact.one_sub_smul_mul_resolventAt {u : C₀(I, R) →L[R] C₀(I
     fun m ↦ by simpa using congr($(pow_succ_smul_resolventCoeff_succ u a m) x)
   simpa using sub_eq_of_eq_add' h
 
-/-- **The evaluated resolvent identity** `V(a) (1 - a • u) = H_u(a) • 1` for a row-compact `u`. -/
+/-- *The evaluated resolvent identity* $`V(a) (1 - a \cdot u) = H_u(a) \cdot 1` for a row-compact
+{lean}`u`. -/
 theorem IsRowCompact.resolventAt_mul_one_sub_smul {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) (a : R) :
     u.resolventAt a * (1 - a • u) = u.matrixCoeff.charPowerSeries.evalAt a • 1 := by
@@ -495,7 +504,7 @@ theorem IsRowCompact.resolventAt_mul_one_sub_smul {u : C₀(I, R) →L[R] C₀(I
     ((u.commute_resolventAt a).smul_left a)
   exact h'.eq.symm.trans (hu.one_sub_smul_mul_resolventAt a)
 
-/-- If `H_u(a)` is a unit, `H_u(a)⁻¹ • V(a)` is a two-sided inverse of `1 - a • u`. -/
+/-- If $`H_u(a)` is a unit, $`H_u(a)^{-1} \cdot V(a)` is a two-sided inverse of $`1 - a \cdot u`. -/
 private theorem IsRowCompact.mul_inverse_smul_resolventAt {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) {a : R} (ha : IsUnit (u.matrixCoeff.charPowerSeries.evalAt a)) :
     (1 - a • u) * (Ring.inverse (u.matrixCoeff.charPowerSeries.evalAt a) • u.resolventAt a) = 1 ∧
@@ -507,14 +516,16 @@ private theorem IsRowCompact.mul_inverse_smul_resolventAt {u : C₀(I, R) →L[R
   · rw [mul_def, smul_comp, ← mul_def, hu.resolventAt_mul_one_sub_smul, smul_smul,
       Ring.inverse_mul_cancel _ ha, one_smul]
 
-/-- **Invertibility from the Fredholm determinant.** If `u` is row compact and `H_u(a)`, the
-value at `a` of its Fredholm determinant, is a unit of `R`, then `1 - a • u` is invertible. -/
+/-- *Invertibility from the Fredholm determinant.* If {lean}`u` is row compact and $`H_u(a)`, the
+value at {lean}`a` of its Fredholm determinant, is a unit of {lean}`R`, then $`1 - a \cdot u` is
+invertible. -/
 theorem IsRowCompact.isUnit_one_sub_smul {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact)
     {a : R} (ha : IsUnit (u.matrixCoeff.charPowerSeries.evalAt a)) : IsUnit (1 - a • u) :=
   ⟨⟨_, _, (hu.mul_inverse_smul_resolventAt ha).1, (hu.mul_inverse_smul_resolventAt ha).2⟩, rfl⟩
 
-/-- **The inverse of `1 - a • u`.** If `u` is row compact and `H_u(a)`, the value at `a` of its
-Fredholm determinant, is a unit of `R`, then the inverse of `1 - a • u` is `H_u(a)⁻¹ • V(a)`. -/
+/-- *The inverse of $`1 - a \cdot u`.* If {lean}`u` is row compact and $`H_u(a)`, the value at
+{lean}`a` of its Fredholm determinant, is a unit of {lean}`R`, then the inverse of $`1 - a \cdot u`
+is $`H_u(a)^{-1} \cdot V(a)`. -/
 theorem IsRowCompact.inverse_one_sub_smul_eq {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) {a : R} (ha : IsUnit (u.matrixCoeff.charPowerSeries.evalAt a)) :
     Ring.inverse (1 - a • u) =
@@ -530,10 +541,11 @@ variable [NormedCommRing R] [TauCeti.NormedRing.IsTate R] [IsUltrametricDist R] 
 
 open scoped TauCeti.RingOpNorm
 
-/-- **The differentiated resolvent identity** `(1 - a • u) Δᵏ⁺¹V(a) = Δᵏ⁺¹H_u(a) • 1 + u ΔᵏV(a)`
-for a row-compact `u`, where `Δᵏ⁺¹H_u(a)` is the value at `a` of the `(k + 1)`-th Hasse
-derivative of the Fredholm determinant. It is the value at `a` of the Hasse derivative of
-`(1 - T u) V(T) = H_u(T) • 1`. -/
+/-- *The differentiated resolvent identity*
+$`(1 - a \cdot u) \Delta^{k+1}V(a) = \Delta^{k+1}H_u(a) \cdot 1 + u \Delta^kV(a)` for a row-compact
+{lean}`u`, where $`\Delta^{k+1}H_u(a)` is the value at {lean}`a` of the $`(k + 1)`-th Hasse
+derivative of the Fredholm determinant. It is the value at {lean}`a` of the Hasse derivative of
+$`(1 - T u) V(T) = H_u(T) \cdot 1`. -/
 theorem IsRowCompact.one_sub_smul_mul_resolventHasseDerivAt_succ
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) (k : ℕ) (a : R) :
     (1 - a • u) * u.resolventHasseDerivAt (k + 1) a =
@@ -558,8 +570,9 @@ theorem IsRowCompact.one_sub_smul_mul_resolventHasseDerivAt_succ
       module
   simpa [resolventHasseDerivAt_eq_evalScalar] using sub_eq_of_eq_add' h
 
-/-- **The differentiated resolvent identity** `Δᵏ⁺¹V(a) (1 - a • u) = Δᵏ⁺¹H_u(a) • 1 + u ΔᵏV(a)`
-for a row-compact `u`. -/
+/-- *The differentiated resolvent identity*
+$`\Delta^{k+1}V(a) (1 - a \cdot u) = \Delta^{k+1}H_u(a) \cdot 1 + u \Delta^kV(a)` for a row-compact
+{lean}`u`. -/
 theorem IsRowCompact.resolventHasseDerivAt_succ_mul_one_sub_smul
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) (k : ℕ) (a : R) :
     u.resolventHasseDerivAt (k + 1) a * (1 - a • u) =
@@ -569,10 +582,10 @@ theorem IsRowCompact.resolventHasseDerivAt_succ_mul_one_sub_smul
     ((u.commute_resolventHasseDerivAt (k + 1) a).smul_left a)
   exact h'.eq.symm.trans (hu.one_sub_smul_mul_resolventHasseDerivAt_succ k a)
 
-/-- **The resolvent at a zero of the Fredholm determinant.** Let `u` be row compact, put
-`C = 1 - a • u`, and suppose the Hasse derivatives `ΔʲH_u(a)` vanish for `j < h`. Then
-`C ^ (h + 1) ΔʰV(a) = ΔʰH_u(a) • C ^ h`. For `h = 0` this is the evaluated resolvent identity.
-In particular `C ^ (j + 1) ΔʲV(a) = 0` for `j < h`. -/
+/-- *The resolvent at a zero of the Fredholm determinant.* Let {lean}`u` be row compact, put
+$`C = 1 - a \cdot u`, and suppose the Hasse derivatives $`\Delta^jH_u(a)` vanish for $`j < h`. Then
+$`C^{h + 1} \Delta^hV(a) = \Delta^hH_u(a) \cdot C^h`. For $`h = 0` this is the evaluated resolvent
+identity. In particular $`C^{j + 1} \Delta^jV(a) = 0` for $`j < h`. -/
 theorem IsRowCompact.one_sub_smul_pow_succ_mul_resolventHasseDerivAt
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {a : R} {h : ℕ}
     (hH : ∀ j < h, (PowerSeries.hasseDeriv j u.matrixCoeff.charPowerSeries).evalAt a = 0) :
@@ -586,11 +599,11 @@ theorem IsRowCompact.one_sub_smul_pow_succ_mul_resolventHasseDerivAt
     (fun k _ ↦ hu.one_sub_smul_mul_resolventHasseDerivAt_succ k a)
     fun j hj ↦ by ext; simp [hH j hj]).trans (mul_smul_one _ _)
 
-/-- **The Riesz identity at a good zero.** Let `u` be row compact, put `C = 1 - a • u`, and
-suppose `ΔʲH_u(a) = 0` for `j < h` while `c = ΔʰH_u(a)` is a unit, so that `a` is a good zero
-of order `h` of the Fredholm determinant. Then `b = c⁻¹ • ΔʰV(a)` satisfies
-`C ^ (h + 1) b = C ^ h`, that is, `C ^ h (C b - 1) = 0`. This is the identity from which the
-Riesz projector `1 - (C b) ^ h` at `a` and its complementary projector `(C b) ^ h` are built. -/
+/-- *The Riesz identity at a good zero.* Let {lean}`u` be row compact, put $`C = 1 - a \cdot u`, and
+suppose $`\Delta^jH_u(a) = 0` for $`j < h` while $`c = \Delta^hH_u(a)` is a unit, so that {lean}`a`
+is a good zero of order {lean}`h` of the Fredholm determinant. Then $`b = c^{-1} \cdot \Delta^hV(a)`
+satisfies $`C^{h + 1} b = C^h`, that is, $`C^h (C b - 1) = 0`. This is the identity from which the
+Riesz projector $`1 - (C b)^h` at {lean}`a` and its complementary projector $`(C b)^h` are built. -/
 theorem IsRowCompact.one_sub_smul_pow_succ_mul_inverse_smul_resolventHasseDerivAt
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {a : R} {h : ℕ}
     (hH : ∀ j < h, (PowerSeries.hasseDeriv j u.matrixCoeff.charPowerSeries).evalAt a = 0)
@@ -601,8 +614,9 @@ theorem IsRowCompact.one_sub_smul_pow_succ_mul_inverse_smul_resolventHasseDerivA
   rw [mul_def, comp_smul, ← mul_def, hu.one_sub_smul_pow_succ_mul_resolventHasseDerivAt hH,
     smul_smul, Ring.inverse_mul_cancel _ hc, one_smul]
 
-/-- The normalised Hasse derivative of the resolvent inverts `1 - a • u` up to a multiple of `u`:
-`(1 - a • u) (c⁻¹ • Δᵏ⁺¹V(a)) = 1 + c⁻¹ • u ΔᵏV(a)` when `c = Δᵏ⁺¹H_u(a)` is a unit. -/
+/-- The normalised Hasse derivative of the resolvent inverts $`1 - a \cdot u` up to a multiple of
+{lean}`u`: $`(1 - a \cdot u) (c^{-1} \cdot \Delta^{k+1}V(a)) = 1 + c^{-1} \cdot u \Delta^kV(a)` when
+$`c = \Delta^{k+1}H_u(a)` is a unit. -/
 theorem IsRowCompact.one_sub_smul_mul_inverse_smul_resolventHasseDerivAt_succ
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact)
     {a : R} {k : ℕ}

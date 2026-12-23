@@ -8,51 +8,61 @@ module
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.LinearAlgebra.LinearPMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively bounded partial linear maps
 
-A partial linear map `V` is *relatively bounded* with respect to a partial linear map `A`, with
-constants `a` and `b`, when the domain of `A` lies in the domain of `V` and
+A partial linear map $`V` is _relatively bounded_ with respect to a partial linear map $`A`, with
+constants $`a` and $`b`, when the domain of $`A` lies in the domain of $`V` and
 
-`‖V x‖ ≤ a * ‖x‖ + b * ‖A x‖` for every `x` in the domain of `A`.
+$`\|V(x)\| \le a \|x\| + b \|A(x)\|` for every $`x` in the domain of $`A`.
 
 This is the size condition of perturbation theory for unbounded operators: the perturbation is
-controlled by the graph of `A` rather than by `‖x‖` alone, and the Kato–Rellich theorem asks for
-`b < 1`. The infimum of the admissible `b` is Kato's *`A`-bound* of `V`.
+controlled by the graph of $`A` rather than by $`\|x\|` alone, and the Kato–Rellich theorem asks for
+$`b < 1`. The infimum of the admissible $`b` is Kato's _$`A`-bound_ of $`V`.
 
 This file sets up the predicate and its elementary calculus: the zero map is relatively bounded
-with constants `0, 0`; the constants may be increased; relative bounds add under sums and
+with constants $`0, 0`; the constants may be increased; relative bounds add under sums and
 differences, scale under scalar multiplication and are unchanged by negation; and the restriction
-of a bounded operator `T` to a subspace containing the domain of `A` is relatively bounded with
-constants `‖T‖, 0`. Sums and differences use Mathlib's addition of partial linear maps, whose
+of a bounded operator $`T` to a subspace containing the domain of $`A` is relatively bounded with
+constants $`\|T\|, 0`. Sums and differences use Mathlib's addition of partial linear maps, whose
 domain is the intersection of the two domains.
 
-The predicate only compares norms, so `V` and `A` may be semilinear over different ring
+The predicate only compares norms, so $`V` and $`A` may be semilinear over different ring
 homomorphisms out of a common scalar ring, and their codomains need no compatibility between norm
 and scalar multiplication.
 
 ## Main declarations
 
-* `LinearPMap.IsRelativelyBounded V A a b`: `V` is `A`-bounded with constants `a, b`.
-* `LinearPMap.IsRelativelyBounded.mono`: increasing the constants.
-* `LinearPMap.IsRelativelyBounded.domain_add`: the domain of `A + V` is the domain of `A`.
-* `LinearPMap.IsRelativelyBounded.norm_sub_apply_le`: the relative bound for a difference.
-* `LinearPMap.IsRelativelyBounded.tendsto_apply`: an `A`-bounded `V` is continuous for the graph
-  norm of `A`.
-* `LinearPMap.IsRelativelyBounded.add`, `.sub`, `.neg`, `.smul`: the linear calculus.
-* `LinearPMap.IsRelativelyBounded.isRelativelyBounded_self_add`: for `A`-bound `b < 1`, `A` is
-  `(A + V)`-bounded.
-* `LinearPMap.isRelativelyBounded_zero`, `ContinuousLinearMap.isRelativelyBounded_toPMap`: the
-  zero map and restrictions of bounded operators.
-* `LinearPMap.exists_normalized_of_not_isRelativelyBounded`: over a normed `ℝ`-algebra, a relative
-  bound that fails, fails at a vector of graph norm `‖x‖ + ‖A x‖ = 1`.
-* `LinearPMap.exists_dual_apply_eq_of_isRelativelyBounded`: by Hahn–Banach on the graph of `A`,
-  every functional of `V x` for an `A`-bounded `V` is a continuous functional of `(x, A x)`.
+* {forward}`LinearPMap.IsRelativelyBounded` applied to $`V, A, a, b`: $`V` is $`A`-bounded with
+  constants $`a, b`.
+* {forward}`LinearPMap.IsRelativelyBounded.mono`: increasing the constants.
+* {forward}`LinearPMap.IsRelativelyBounded.domain_add`: the domain of $`A + V` is the domain of
+  $`A`.
+* {forward}`LinearPMap.IsRelativelyBounded.norm_sub_apply_le`: the relative bound for a difference.
+* {forward}`LinearPMap.IsRelativelyBounded.tendsto_apply`: an $`A`-bounded $`V` is continuous for
+  the graph norm of $`A`.
+* {forward}`LinearPMap.IsRelativelyBounded.add`, {forward}`LinearPMap.IsRelativelyBounded.sub`,
+  {forward}`LinearPMap.IsRelativelyBounded.neg`, {forward}`LinearPMap.IsRelativelyBounded.smul`: the
+  linear calculus.
+* {forward}`LinearPMap.IsRelativelyBounded.isRelativelyBounded_self_add`: for $`A`-bound $`b < 1`,
+  $`A` is $`(A + V)`-bounded.
+* {forward}`LinearPMap.isRelativelyBounded_zero`,
+  {forward}`ContinuousLinearMap.isRelativelyBounded_toPMap`: the zero map and restrictions of
+  bounded operators.
+* {forward}`LinearPMap.exists_normalized_of_not_isRelativelyBounded`: over a normed
+  $`\mathbb{R}`-algebra, a relative bound that fails, fails at a vector of graph norm
+  $`\|x\| + \|A x\| = 1`.
+* {forward}`LinearPMap.exists_dual_apply_eq_of_isRelativelyBounded`: by Hahn–Banach on the graph of
+  $`A`, every functional of $`V(x)` for an $`A`-bounded $`V` is a continuous functional of
+  $`(x, A(x))`.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, 2nd ed., Springer (1976), §IV.1.1.
+* T. Kato, _Perturbation Theory for Linear Operators_, 2nd ed., Springer (1976), §IV.1.1.
 * M. Reed and B. Simon, *Methods of Modern Mathematical Physics II: Fourier Analysis,
   Self-Adjointness*, Academic Press (1975), §X.2.
 -/
@@ -65,13 +75,13 @@ variable {R S T E F G : Type*} [Ring R] [Ring S] [Ring T] {σ : R →+* S} {τ :
   [SeminormedAddCommGroup E] [Module R E] [SeminormedAddCommGroup F] [Module T F]
   [SeminormedAddCommGroup G] [Module S G]
 
-/-- A partial linear map `V` is *relatively bounded* with respect to `A`, with constants `a` and
-`b`, when `A.domain ≤ V.domain` and `‖V x‖ ≤ a * ‖x‖ + b * ‖A x‖` for every `x` in the domain of
-`A`. -/
+/-- A partial linear map {lean}`V` is _relatively bounded_ with respect to {lean}`A`, with constants
+{lean}`a` and {lean}`b`, when {lean}`A.domain ≤ V.domain` and $`\|V(x)\| \le a \|x\| + b \|A(x)\|`
+for every $`x` in the domain of {lean}`A`. -/
 structure IsRelativelyBounded (V : E →ₛₗ.[σ] G) (A : E →ₛₗ.[τ] F) (a b : ℝ) : Prop where
-  /-- The domain of `A` lies in the domain of `V`. -/
+  /-- The domain of {lean}`A` lies in the domain of {lean}`V`. -/
   domain_le : A.domain ≤ V.domain
-  /-- The relative bound `‖V x‖ ≤ a * ‖x‖ + b * ‖A x‖` on the domain of `A`. -/
+  /-- The relative bound $`\|V(x)\| \le a \|x\| + b \|A(x)\|` on the domain of {lean}`A`. -/
   norm_apply_le : ∀ x : A.domain, ‖V ⟨x, domain_le x.property⟩‖ ≤ a * ‖(x : E)‖ + b * ‖A x‖
 
 namespace IsRelativelyBounded
@@ -84,8 +94,8 @@ theorem mono (h : V.IsRelativelyBounded A a b) (ha : a ≤ a') (hb : b ≤ b') :
   domain_le := h.domain_le
   norm_apply_le x := (h.norm_apply_le x).trans (by gcongr)
 
-/-- A relative bound with constants `a, b` bounds `‖V x‖` by `(|a| + |b|)` times the larger of
-`‖x‖` and `‖A x‖`. -/
+/-- A relative bound with constants $`a, b` bounds $`\|V x\|` by $`(|a| + |b|)` times the larger of
+$`\|x\|` and {lean}`‖A x‖`. -/
 theorem norm_apply_le_abs_add_abs_mul_max (h : V.IsRelativelyBounded A a b) (x : A.domain) :
     ‖V ⟨x, h.domain_le x.property⟩‖ ≤ (|a| + |b|) * max ‖(x : E)‖ ‖A x‖ := by
   have h₁ : a * ‖(x : E)‖ ≤ |a| * max ‖(x : E)‖ ‖A x‖ :=
@@ -96,12 +106,14 @@ theorem norm_apply_le_abs_add_abs_mul_max (h : V.IsRelativelyBounded A a b) (x :
       (mul_le_mul_of_nonneg_left (le_max_right _ _) (abs_nonneg b))
   linarith [h.norm_apply_le x]
 
-/-- If `V` is relatively bounded with respect to `A`, then `A + V` has the same domain as `A`. -/
+/-- If {lean}`V` is relatively bounded with respect to {lean}`A`, then $`A + V` has the same domain
+as {lean}`A`. -/
 theorem domain_add {V : E →ₛₗ.[τ] F} (h : V.IsRelativelyBounded A a b) :
     (A + V).domain = A.domain :=
   inf_eq_left.2 h.domain_le
 
-/-- The relative bound applied to a difference: `‖V x - V y‖ ≤ a ‖x - y‖ + b ‖A x - A y‖`. -/
+/-- The relative bound applied to a difference: $`\|V x - V y\| \le a \|x - y\| + b \|A x - A y\|`.
+-/
 theorem norm_sub_apply_le (h : V.IsRelativelyBounded A a b) (x y : A.domain) :
     ‖V ⟨x, h.domain_le x.property⟩ - V ⟨y, h.domain_le y.property⟩‖ ≤
       a * ‖(x : E) - y‖ + b * ‖A x - A y‖ := by
@@ -112,8 +124,8 @@ theorem norm_sub_apply_le (h : V.IsRelativelyBounded A a b) (x y : A.domain) :
   exact h.norm_apply_le (x - y)
 
 open Filter Topology in
-/-- An `A`-bounded partial linear map is continuous for the graph norm of `A`: if `u n → x` and
-`A (u n) → A x` along a filter, then `V (u n) → V x`. -/
+/-- An {lean}`A`-bounded partial linear map is continuous for the graph norm of {lean}`A`: if
+$`u n \to x` and $`A(u(n)) \to A(x)` along a filter, then $`V(u(n)) \to V(x)`. -/
 theorem tendsto_apply (h : V.IsRelativelyBounded A a b) {ι : Type*} {l : Filter ι}
     {u : ι → A.domain} {x : A.domain}
     (hu : Tendsto (fun i ↦ (u i : E)) l (𝓝 x)) (hAu : Tendsto (fun i ↦ A (u i)) l (𝓝 (A x))) :
@@ -143,7 +155,7 @@ theorem sub (hV : V.IsRelativelyBounded A a b) (hW : W.IsRelativelyBounded A a' 
     (V - W).IsRelativelyBounded A (a + a') (b + b') :=
   sub_eq_add_neg V W ▸ hV.add hW.neg
 
-/-- A scalar multiple `c • V` is relatively bounded with the constants scaled by `‖c‖`. -/
+/-- A scalar multiple $`c \cdot V` is relatively bounded with the constants scaled by $`\|c\|`. -/
 theorem smul {M : Type*} [SeminormedRing M] [DistribMulAction M G] [IsBoundedSMul M G]
     [SMulCommClass S M G] (h : V.IsRelativelyBounded A a b) (c : M) :
     (c • V).IsRelativelyBounded A (‖c‖ * a) (‖c‖ * b) where
@@ -154,8 +166,9 @@ theorem smul {M : Type*} [SeminormedRing M] [DistribMulAction M G] [IsBoundedSMu
           (norm_smul_le _ _).trans (by gcongr; exact h.norm_apply_le x)
       _ = _ := by ring
 
-/-- If `V` is `A`-bounded with `A`-bound `b < 1`, then `A` is `(A + V)`-bounded: the graph norm
-of `A + V` dominates that of `A` up to a constant factor. -/
+/-- If {lean}`V` is {lean}`A`-bounded with {lean}`A`-bound $`b < 1`, then {lean}`A` is
+$`(A + V)`-bounded: the graph norm of $`A + V` dominates that of {lean}`A` up to a constant factor.
+-/
 theorem isRelativelyBounded_self_add {V : E →ₛₗ.[τ] F} (h : V.IsRelativelyBounded A a b)
     (hb : b < 1) : A.IsRelativelyBounded (A + V) (a / (1 - b)) (1 - b)⁻¹ where
   domain_le := h.domain_add.le
@@ -175,7 +188,7 @@ theorem isRelativelyBounded_self_add {V : E →ₛₗ.[τ] F} (h : V.IsRelativel
 
 end IsRelativelyBounded
 
-/-- The zero map is relatively bounded with constants `0, 0`. -/
+/-- The zero map is relatively bounded with constants $`0, 0`. -/
 theorem isRelativelyBounded_zero (A : E →ₛₗ.[τ] F) :
     (0 : E →ₛₗ.[σ] G).IsRelativelyBounded A 0 0 where
   domain_le := le_top
@@ -187,7 +200,7 @@ variable {𝕜 E F G : Type*} [NormedField 𝕜] [NormedAlgebra ℝ 𝕜] [Norme
   [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [SeminormedAddCommGroup G]
   [NormedSpace 𝕜 G]
 
-/-- If a relative bound fails, it fails at a vector of graph norm `‖x‖ + ‖A x‖ = 1`. -/
+/-- If a relative bound fails, it fails at a vector of graph norm $`\|x\| + \|A x\| = 1`. -/
 theorem exists_normalized_of_not_isRelativelyBounded {A : E →ₗ.[𝕜] F} {V : E →ₗ.[𝕜] G}
     (hle : A.domain ≤ V.domain) {a b : ℝ} (h : ¬ V.IsRelativelyBounded A a b) :
     ∃ u : A.domain, ‖(u : E)‖ + ‖A u‖ = 1 ∧
@@ -227,8 +240,8 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [IsRCLikeNormedFiel
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- For an `A`-bounded `V`, every functional of `V x` is a continuous functional of `(x, A x)`,
-by Hahn–Banach on the graph of `A`. -/
+/-- For an {lean}`A`-bounded {lean}`V`, every functional of $`V(x)` is a continuous functional of
+$`(x, A(x))`, by Hahn–Banach on the graph of {lean}`A`. -/
 theorem exists_dual_apply_eq_of_isRelativelyBounded {A : E →ₗ.[𝕜] F} {V : E →ₗ.[𝕜] G}
     {a b : ℝ} (hV : V.IsRelativelyBounded A a b) (f : StrongDual 𝕜 G) :
     ∃ g : StrongDual 𝕜 (E × F), ∀ x : A.domain,
@@ -273,8 +286,9 @@ variable {𝕜 𝕜₂ R E F G : Type*} [NontriviallyNormedField 𝕜] [Nontrivi
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [Module R F]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜₂ G]
 
-/-- The restriction of a bounded operator `T` to a subspace `p` containing the domain of a partial
-linear map `A` is relatively bounded with respect to `A`, with constants `‖T‖, 0`. -/
+/-- The restriction of a bounded operator {lean}`T` to a subspace {lean}`p` containing the domain of
+a partial linear map {lean}`A` is relatively bounded with respect to {lean}`A`, with constants
+$`\|T\|, 0`. -/
 theorem isRelativelyBounded_toPMap (T : E →SL[σ] G) {A : E →ₛₗ.[τ] F} {p : Submodule 𝕜 E}
     (hp : A.domain ≤ p) : ((T : E →ₛₗ[σ] G).toPMap p).IsRelativelyBounded A ‖T‖ 0 where
   domain_le := hp

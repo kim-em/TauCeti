@@ -10,42 +10,53 @@ public import TauCeti.Analysis.Normed.Operator.SNumbers.Kolmogorov
 import Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional
 import Mathlib.Topology.Algebra.SeparationQuotient.Section
 import TauCeti.Analysis.Normed.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pietsch's lifting identity for Kolmogorov numbers
 
-Over a complete nontrivially normed field `𝕜`, scalar `ℓ¹` spaces have the metric lifting property
-for finite-rank approximation: every bounded operator `S : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] F` into a
-seminormed space has equal approximation and Kolmogorov numbers,
-`S.singularValue n = S.kolmogorovNumber n`
-(`ContinuousLinearMap.singularValue_lpOne_eq_kolmogorovNumber`). Neither completeness nor
-Hausdorffness of `F` is required, and `ι` and `F` may live in arbitrary universes.
+Over a complete nontrivially normed field $`\mathbb{k}`, scalar $`\mathcal{l}^1` spaces have the
+metric lifting property for finite-rank approximation: every bounded operator $`S`, a continuous
+$`\mathbb{k}`-linear map from {name}`lp` (exponent $`1`, $`\mathbb{k}`-valued functions on $`\iota`)
+to $`F`, into a seminormed space has equal approximation and Kolmogorov numbers, $`a_n(S) = d_n(S)`
+({name}`ContinuousLinearMap.singularValue` of $`S` at $`n` equals
+{name}`ContinuousLinearMap.kolmogorovNumber` of $`S` at $`n`)
+({forward}`ContinuousLinearMap.singularValue_lpOne_eq_kolmogorovNumber`). Neither completeness nor
+Hausdorffness of $`F` is required, and $`\iota` and $`F` may live in arbitrary universes.
 
-Combining this equality on scalar `ℓ¹` with quotient invariance of Kolmogorov numbers
-(`ContinuousLinearMap.kolmogorovNumber_comp_of_isQuotient`) expresses the Kolmogorov numbers
-of an arbitrary operator `T : E →L[𝕜] F` as approximation numbers after precomposition with a
-summation surjection (**Pietsch's lifting identity**):
-* for any operator `Q : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] E` over a complete nontrivially normed field
-  `𝕜` whose underlying bounded additive homomorphism is a normed quotient map,
-  `(T ∘L Q).singularValue n = T.kolmogorovNumber n`
-  (`ContinuousLinearMap.singularValue_comp_lpOne_of_isQuotient`);
-* in particular, for a complete normed domain `E` over a complete densely normed field `𝕜`,
-  `(T ∘L TauCeti.unitBallSummation 𝕜 E).singularValue n = T.kolmogorovNumber n`
-  (`ContinuousLinearMap.singularValue_comp_unitBallSummation`).
+Combining this equality on scalar $`\mathcal{l}^1` with quotient invariance of Kolmogorov numbers
+({name}`ContinuousLinearMap.kolmogorovNumber_comp_of_isQuotient`) expresses the Kolmogorov numbers
+of an arbitrary operator $`T`, a continuous $`\mathbb{k}`-linear map from $`E` to $`F`, as
+approximation numbers after precomposition with a summation surjection (*Pietsch's lifting
+identity*):
+* for any operator $`Q`, a continuous $`\mathbb{k}`-linear map from {name}`lp` (exponent $`1`,
+  $`\mathbb{k}`-valued functions on $`\iota`) to $`E`, over a complete nontrivially normed field
+  $`\mathbb{k}` whose underlying bounded additive homomorphism is a normed quotient map,
+  $`a_n(T \circ Q) = d_n(T)` ({name}`ContinuousLinearMap.singularValue` of $`T \circ Q` at $`n`
+  equals {name}`ContinuousLinearMap.kolmogorovNumber` of $`T` at $`n`)
+  ({forward}`ContinuousLinearMap.singularValue_comp_lpOne_of_isQuotient`);
+* in particular, for a complete normed domain $`E` over a complete densely normed field
+  $`\mathbb{k}`, $`a_n(T \circ U) = d_n(T)` with $`U` the summation surjection
+  {forward}`TauCeti.unitBallSummation` for $`\mathbb{k}` and $`E`
+  ({name}`ContinuousLinearMap.singularValue` of $`T \circ U` at $`n` equals
+  {name}`ContinuousLinearMap.kolmogorovNumber` of $`T` at $`n`)
+  ({forward}`ContinuousLinearMap.singularValue_comp_unitBallSummation`).
 
 ## Main results
 
-* `ContinuousLinearMap.singularValue_lpOne_eq_kolmogorovNumber`: `aₙ(S) = dₙ(S)` for operators
-  out of `lp (fun _ : ι ↦ 𝕜) 1` over complete scalar fields.
-* `ContinuousLinearMap.singularValue_comp_lpOne_of_isQuotient`: `aₙ(T ∘ Q) = dₙ(T)` for every
-  normed quotient map `Q` from scalar `ℓ¹`.
-* `ContinuousLinearMap.singularValue_comp_unitBallSummation`: Pietsch's lifting identity.
+* {forward}`ContinuousLinearMap.singularValue_lpOne_eq_kolmogorovNumber`: $`a_n(S) = d_n(S)` for
+  operators out of scalar $`\mathcal{l}^1` on $`\iota` over complete scalar fields.
+* {forward}`ContinuousLinearMap.singularValue_comp_lpOne_of_isQuotient`: $`a_n(T \circ Q) = d_n(T)`
+  for every normed quotient map $`Q` from scalar $`\mathcal{l}^1`.
+* {forward}`ContinuousLinearMap.singularValue_comp_unitBallSummation`: Pietsch's lifting identity.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), §4, Theorem 4.3.
-* A. Pietsch, *Operator Ideals*, North-Holland (1980), §11.5.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), §2.4.
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), §4, Theorem 4.3.
+* A. Pietsch, _Operator Ideals_, North-Holland (1980), §11.5.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), §2.4.
 -/
 
 public section
@@ -60,8 +71,9 @@ variable {𝕜 ι F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- Over a complete scalar field, uniform approximation of the unit coordinate images of
-`S : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] F` within `C ≥ 0` by vectors in a finite-dimensional subspace
-`V ≤ F` yields a bounded operator `L` with range in `V` and `‖S - L‖ ≤ C`. -/
+{lean}`S : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] F` within $`C \ge 0` by vectors in a finite-dimensional
+subspace $`V \le F` yields a bounded operator $`L` with range in {lean}`V` and $`\|S - L\| \le C`.
+-/
 private theorem exists_range_le_norm_sub_le_of_lpOne [DecidableEq ι]
     (S : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] F) (V : Submodule 𝕜 F) [FiniteDimensional 𝕜 V]
     {C : ℝ} (hC : 0 ≤ C) {v : ι → V} (hv : ∀ i : ι, ‖S (lp.single 1 i 1) - (v i : F)‖ ≤ C) :
@@ -98,9 +110,9 @@ private theorem exists_range_le_norm_sub_le_of_lpOne [DecidableEq ι]
     _ ≤ C + 0 := add_le_add (hv i) hout.le
     _ = C := add_zero C
 
-/-- **Lifting property of scalar `ℓ¹`.** Over a complete nontrivially normed field, the
+/-- *Lifting property of scalar $`\mathcal{l}^1`.* Over a complete nontrivially normed field, the
 approximation numbers and Kolmogorov numbers coincide for every bounded operator out of
-`lp (fun _ : ι ↦ 𝕜) 1` into a seminormed space. -/
+{lean}`lp (fun _ : ι ↦ 𝕜) 1` into a seminormed space. -/
 theorem singularValue_lpOne_eq_kolmogorovNumber (S : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] F) (n : ℕ) :
     S.singularValue n = S.kolmogorovNumber n := by
   classical
@@ -125,9 +137,10 @@ theorem singularValue_lpOne_eq_kolmogorovNumber (S : lp (fun _ : ι ↦ 𝕜) 1 
       rw [coe_nnNorm]
       linarith
 
-/-- Precomposing `T : E →L[𝕜] F` with any continuous linear operator out of scalar `ℓ¹` whose
-underlying bounded additive homomorphism is a normed quotient map turns the Kolmogorov numbers of
-`T` into approximation numbers, over any complete nontrivially normed field. -/
+/-- Precomposing {lean}`T : E →L[𝕜] F` with any continuous linear operator out of scalar
+$`\mathcal{l}^1` whose underlying bounded additive homomorphism is a normed quotient map turns the
+Kolmogorov numbers of {lean}`T` into approximation numbers, over any complete nontrivially normed
+field. -/
 theorem singularValue_comp_lpOne_of_isQuotient {E : Type*}
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] (T : E →L[𝕜] F)
     {Q : lp (fun _ : ι ↦ 𝕜) 1 →L[𝕜] E} (hQ : Q.toNormedAddGroupHom.IsQuotient) (n : ℕ) :
@@ -143,9 +156,9 @@ variable {𝕜 E F : Type*} [DenselyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Pietsch's lifting identity.** Over a complete densely normed field and for a complete normed
-domain `E`, the approximation numbers of `T ∘L TauCeti.unitBallSummation 𝕜 E` equal the Kolmogorov
-numbers of `T`. -/
+/-- *Pietsch's lifting identity.* Over a complete densely normed field and for a complete normed
+domain {lean}`E`, the approximation numbers of {lean}`T ∘L TauCeti.unitBallSummation 𝕜 E` equal the
+Kolmogorov numbers of {lean}`T`. -/
 @[simp]
 theorem singularValue_comp_unitBallSummation (T : E →L[𝕜] F) (n : ℕ) :
     (T ∘L TauCeti.unitBallSummation 𝕜 E).singularValue n = T.kolmogorovNumber n :=

@@ -11,22 +11,25 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import Mathlib.Analysis.LocallyConvex.WeakSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak topology in finite dimension
 
-The weak topology of a finite-dimensional normed space over `RCLike` scalars is Hausdorff, since
-continuous linear functionals separate points, so `toWeakSpace` is a continuous linear
-equivalence (`TauCeti.toWeakSpaceContinuousLinearEquiv`): the weak topology is the norm topology.
-In particular a set is weakly closed exactly when it is closed
-(`TauCeti.isClosed_toWeakSpace_image_iff`).
+The weak topology of a finite-dimensional normed space over {name}`RCLike` scalars is Hausdorff,
+since continuous linear functionals separate points, so {name}`toWeakSpace` is a continuous linear
+equivalence ({forward}`TauCeti.toWeakSpaceContinuousLinearEquiv`): the weak topology is the norm
+topology. In particular a set is weakly closed exactly when it is closed
+({forward}`TauCeti.isClosed_toWeakSpace_image_iff`).
 
 ## Main results
 
-* `TauCeti.toWeakSpaceContinuousLinearEquiv`: in finite dimension, `toWeakSpace` is a
+* {forward}`TauCeti.toWeakSpaceContinuousLinearEquiv`: in finite dimension, {name}`toWeakSpace` is a
   continuous linear equivalence, so the weak and norm topologies agree.
-* `TauCeti.isClosed_toWeakSpace_image_iff`: in finite dimension, a set is weakly closed exactly
-  when it is closed.
+* {forward}`TauCeti.isClosed_toWeakSpace_image_iff`: in finite dimension, a set is weakly closed
+  exactly when it is closed.
 -/
 
 public section
@@ -37,19 +40,19 @@ variable {𝕜 V : Type*} [RCLike 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜
   [FiniteDimensional 𝕜 V]
 
 variable (𝕜 V) in
-/-- In finite dimension, the weak topology is the norm topology: `toWeakSpace` is a continuous
-linear equivalence onto `WeakSpace 𝕜 V`. -/
+/-- In finite dimension, the weak topology is the norm topology: {name}`toWeakSpace` is a continuous
+linear equivalence onto {lean}`WeakSpace 𝕜 V`. -/
 noncomputable def toWeakSpaceContinuousLinearEquiv : V ≃L[𝕜] WeakSpace 𝕜 V :=
   (toWeakSpace 𝕜 V).toContinuousLinearEquiv
 
-/-- The continuous linear equivalence onto the weak space is `toWeakSpace`. -/
+/-- The continuous linear equivalence onto the weak space is {name}`toWeakSpace`. -/
 @[simp]
 theorem coe_toWeakSpaceContinuousLinearEquiv :
     ⇑(toWeakSpaceContinuousLinearEquiv 𝕜 V) = toWeakSpace 𝕜 V := by
   simp [toWeakSpaceContinuousLinearEquiv]
 
 /-- The inverse of the continuous linear equivalence onto the weak space is that of
-`toWeakSpace`. -/
+{name}`toWeakSpace`. -/
 @[simp]
 theorem coe_toWeakSpaceContinuousLinearEquiv_symm :
     ⇑(toWeakSpaceContinuousLinearEquiv 𝕜 V).symm = (toWeakSpace 𝕜 V).symm := by

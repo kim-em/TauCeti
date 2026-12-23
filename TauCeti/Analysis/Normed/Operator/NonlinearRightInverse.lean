@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Banach
 
+set_option doc.verso true
+
 /-!
 # Composition of bounded nonlinear right inverses
 
-Right inverses of two continuous linear maps compose in the reverse order of the original
-maps. Their norm-bound constants multiply. No linearity, continuity, or completeness assumption
-on the right inverses is needed beyond the native `NonlinearRightInverse` data.
+Right inverses of two continuous linear maps compose in the reverse order of the original maps.
+Their norm-bound constants multiply. No linearity, continuity, or completeness assumption on the
+right inverses is needed beyond the native {name}`ContinuousLinearMap.NonlinearRightInverse` data.
 -/
 
 public section

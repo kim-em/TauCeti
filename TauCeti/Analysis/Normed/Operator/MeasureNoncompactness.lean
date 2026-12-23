@@ -11,33 +11,38 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Module.RieszLemma
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.Analysis.Subadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measure of noncompactness of a bounded operator
 
-For a continuous linear map `T : E →L[𝕜] F`, `T.ballMeasureNoncompactness` is the ball-cover
-measure of noncompactness `χ(T(B₁))` of the image of the closed unit ball. It vanishes exactly on
-compact operators when `F` is complete, it is bounded by the operator norm, subadditive,
-homogeneous, and, over a densely normed field, it satisfies `χ(T(A)) ≤ χ(T) χ(A)` for bounded `A`
-and is submultiplicative under composition.
+For a continuous linear map $`T` from $`E` to $`F` over $`\Bbbk`,
+{forward (full := ContinuousLinearMap.ballMeasureNoncompactness)}`ballMeasureNoncompactness` of $`T`
+is the ball-cover measure of noncompactness $`\chi(T(B_1))` of the image of the closed unit ball. It
+vanishes exactly on compact operators when $`F` is complete, it is bounded by the operator norm,
+subadditive, homogeneous, and, over a densely normed field, it satisfies
+$`\chi(T(A)) \le \chi(T) \chi(A)` for bounded $`A` and is submultiplicative under composition.
 
-For an endomorphism `T`, `T.ballNoncompactnessRadius` is
-`r_χ(T) = inf_{n ≥ 1} χ(T ^ n) ^ (1 / n)`. It is homogeneous and unchanged by adding a compact
-operator. Over a densely normed field, Fekete's lemma for submultiplicative sequences makes it also
-the limit of `χ(T ^ n) ^ (1 / n)`. On a complex Banach space it is at most the spectral
+For an endomorphism $`T`,
+{forward (full := ContinuousLinearMap.ballNoncompactnessRadius)}`ballNoncompactnessRadius` of $`T`
+is $`r_{\chi}(T) = \inf_{n \ge 1} \chi(T^n)^{1 / n}`. It is homogeneous and unchanged by adding a
+compact operator. Over a densely normed field, Fekete's lemma for submultiplicative sequences makes
+it also the limit of $`\chi(T^n)^{1 / n}`. On a complex Banach space it is at most the spectral
 radius by Gelfand's formula. In an infinite-dimensional space over a complete densely normed field,
 closed balls have measure equal to their radius by Riesz's lemma, so the identity has
-`χ = r_χ = 1`.
+$`\chi = r_{\chi} = 1`.
 
 These quantities enter Hennion's bound for the essential spectral radius of quasi-compact
 operators.
 
 ## References
 
-* H. Hennion, *Quasi-compacité. Cas des noyaux lipschitziens et des noyaux markoviens*,
+* H. Hennion, _Quasi-compacité. Cas des noyaux lipschitziens et des noyaux markoviens_,
   Publications mathématiques et informatiques de Rennes (1995), fascicule 2, pp. 1–50, §5,
   Définitions 5.1–5.2 and Propositions 5.1–5.2, pp. 19–20.
-  <https://www.numdam.org/item/PSMIR_1995___2_A6_0.pdf>
+  {url}`https://www.numdam.org/item/PSMIR_1995___2_A6_0.pdf`
 -/
 
 public section
@@ -99,12 +104,12 @@ section NontriviallyNormedField
 variable [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- The measure of noncompactness `χ(T)` of a bounded operator: the ball-cover measure of
+/-- The measure of noncompactness $`\chi(T)` of a bounded operator: the ball-cover measure of
 noncompactness of the image of the closed unit ball. -/
 noncomputable def ballMeasureNoncompactness (T : E →L[𝕜] F) : ℝ≥0∞ :=
   (T '' closedBall 0 1).ballMeasureNoncompactness
 
-/-- Unfolding lemma for `ContinuousLinearMap.ballMeasureNoncompactness`. -/
+/-- Unfolding lemma for {name}`ContinuousLinearMap.ballMeasureNoncompactness`. -/
 theorem ballMeasureNoncompactness_def (T : E →L[𝕜] F) :
     T.ballMeasureNoncompactness = (T '' closedBall 0 1).ballMeasureNoncompactness :=
   (rfl)
@@ -185,8 +190,8 @@ compact operators. -/
     ⟨closedBall 0 1, closedBall_mem_nhds _ one_pos, _,
       hT.closure.isCompact_of_isClosed isClosed_closure, subset_closure⟩
 
-/-- A cover of `A` of radius below `‖c‖` bounds `χ(T(A))` by `‖c‖ χ(T)`. Over a densely normed
-field, `ballMeasureNoncompactness_image_le` is the sharp form. -/
+/-- A cover of {lean}`A` of radius below $`\|c\|` bounds $`\chi(T(A))` by $`\|c\| \chi(T)`. Over a
+densely normed field, {forward}`ballMeasureNoncompactness_image_le` is the sharp form. -/
 theorem ballMeasureNoncompactness_image_le_of_lt_nnNorm (T : E →L[𝕜] F) {A : Set E} {c : 𝕜}
     (hc : A.ballMeasureNoncompactness < ‖c‖₊) :
     (T '' A).ballMeasureNoncompactness ≤ ‖c‖₊ * T.ballMeasureNoncompactness := by
@@ -260,21 +265,21 @@ theorem ballMeasureNoncompactness_add_pow_of_eq_zero (T : E →L[𝕜] E) {K : E
       (ballMeasureNoncompactness_mul_eq_zero_of_left _ hL)]
     exact ballMeasureNoncompactness_mul_eq_zero_of_right _ hK
 
-/-- The noncompactness radius `r_χ(T) = inf_{n ≥ 1} χ(T ^ n) ^ (1 / n)` of an endomorphism; over
-a densely normed field, by
-`ballMeasureNoncompactness_pow_rpow_inv_tendsto_nhds_ballNoncompactnessRadius`
-it is also the limit of `χ(T ^ n) ^ (1 / n)`. -/
+/-- The noncompactness radius $`r_{\chi}(T) = \inf_{n \ge 1} \chi(T^n)^{1 / n}` of an endomorphism;
+over a densely normed field, by
+{forward}`ballMeasureNoncompactness_pow_rpow_inv_tendsto_nhds_ballNoncompactnessRadius` it is also
+the limit of $`\chi(T^n)^{1 / n}`. -/
 noncomputable def ballNoncompactnessRadius (T : E →L[𝕜] E) : ℝ≥0∞ :=
   ⨅ (n : ℕ) (_ : n ≠ 0), (T ^ n).ballMeasureNoncompactness ^ (n⁻¹ : ℝ)
 
-/-- The noncompactness radius is at most every root `χ(T ^ n) ^ (1 / n)`, `n ≥ 1`. -/
+/-- The noncompactness radius is at most every root $`\chi(T^n)^{1 / n}`, $`n \ge 1`. -/
 theorem ballNoncompactnessRadius_le_ballMeasureNoncompactness_pow_rpow_inv (T : E →L[𝕜] E) {n : ℕ}
     (hn : n ≠ 0) :
     T.ballNoncompactnessRadius ≤ (T ^ n).ballMeasureNoncompactness ^ (n⁻¹ : ℝ) :=
   iInf₂_le n hn
 
 /-- Lower bounds for the noncompactness radius are lower bounds for every root
-`χ(T ^ n) ^ (1 / n)`, `n ≥ 1`. -/
+$`\chi(T^n)^{1 / n}`, $`n \ge 1`. -/
 theorem le_ballNoncompactnessRadius_iff (T : E →L[𝕜] E) {a : ℝ≥0∞} :
     a ≤ T.ballNoncompactnessRadius ↔
       ∀ n : ℕ, n ≠ 0 → a ≤ (T ^ n).ballMeasureNoncompactness ^ (n⁻¹ : ℝ) :=
@@ -344,7 +349,8 @@ section DenselyNormedField
 variable [DenselyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- The image of a bounded set `A` under `T` has measure of noncompactness at most `χ(T) χ(A)`. -/
+/-- The image of a bounded set {lean}`A` under {lean}`T` has measure of noncompactness at most
+$`\chi(T) \chi(A)`. -/
 theorem ballMeasureNoncompactness_image_le (T : E →L[𝕜] F) {A : Set E} (hA : IsBounded A) :
     (T '' A).ballMeasureNoncompactness ≤
       T.ballMeasureNoncompactness * A.ballMeasureNoncompactness := by
@@ -379,14 +385,14 @@ theorem ballMeasureNoncompactness_mul_le (S T : E →L[𝕜] E) :
       S.ballMeasureNoncompactness * T.ballMeasureNoncompactness :=
   ballMeasureNoncompactness_comp_le S T
 
-/-- `χ(T ^ (m + n)) ≤ χ(T ^ m) χ(T ^ n)`. -/
+/-- $`\chi(T^{m + n}) \le \chi(T^m) \chi(T^n)`. -/
 theorem ballMeasureNoncompactness_pow_add_le (T : E →L[𝕜] E) (m n : ℕ) :
     (T ^ (m + n)).ballMeasureNoncompactness ≤
       (T ^ m).ballMeasureNoncompactness * (T ^ n).ballMeasureNoncompactness := by
   rw [pow_add]
   exact ballMeasureNoncompactness_mul_le _ _
 
-/-- **Fekete's lemma** for the measure of noncompactness: `χ(T ^ n) ^ (1 / n)` converges to the
+/-- *Fekete's lemma* for the measure of noncompactness: $`\chi(T^n)^{1 / n}` converges to the
 noncompactness radius. -/
 theorem ballMeasureNoncompactness_pow_rpow_inv_tendsto_nhds_ballNoncompactnessRadius
     (T : E →L[𝕜] E) :
@@ -418,13 +424,13 @@ section Identity
 variable [DenselyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 /-- In an infinite-dimensional space over a complete densely normed field, the identity has
-measure of noncompactness `1`. -/
+measure of noncompactness $`1`. -/
 theorem ballMeasureNoncompactness_one (hE : ¬FiniteDimensional 𝕜 E) :
     (1 : E →L[𝕜] E).ballMeasureNoncompactness = 1 := by
   simpa [ballMeasureNoncompactness_def] using Set.ballMeasureNoncompactness_closedBall hE 0 1
 
 /-- In an infinite-dimensional space over a complete densely normed field, the identity has
-noncompactness radius `1`. -/
+noncompactness radius $`1`. -/
 theorem ballNoncompactnessRadius_one (hE : ¬FiniteDimensional 𝕜 E) :
     (1 : E →L[𝕜] E).ballNoncompactnessRadius = 1 := by
   refine tendsto_nhds_unique

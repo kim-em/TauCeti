@@ -15,37 +15,45 @@ import TauCeti.Analysis.Normed.Module.Dual.Functoriality
 import TauCeti.Analysis.Normed.Module.Dual.Goldstine
 import TauCeti.Analysis.Normed.Module.Dual.Submodule
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly compact operators
 
-A bounded operator `T : E →L[𝕜] F` between real or complex normed spaces is *weakly compact*
-if the image of the closed unit ball of `E` is relatively compact in the weak topology of `F`,
-that is, its closure in `WeakSpace 𝕜 F` is compact. Equivalently, `T` is a compact operator
-into `WeakSpace 𝕜 F`; this lets weak compactness reuse Mathlib's `IsCompactOperator` API.
+A bounded operator $`T` from $`E` to $`F` (a continuous $`𝕜`-linear map) between real or complex
+normed spaces is _weakly compact_ if the image of the closed unit ball of $`E` is relatively compact
+in the weak topology of $`F`, that is, its closure in {name}`WeakSpace` applied to $`𝕜` and $`F` is
+compact. Equivalently, $`T` is a compact operator into {name}`WeakSpace` applied to $`𝕜` and $`F`;
+this lets weak compactness reuse Mathlib's {name}`IsCompactOperator` API.
 
 ## Main results
 
-* `ContinuousLinearMap.isWeaklyCompact_iff_isCompactOperator`: weak compactness as compactness
-  into the weak topology.
-* `ContinuousLinearMap.IsWeaklyCompact.add`, `.smul`, `.comp_clm`, `.clm_comp`: weakly compact
-  operators are stable under sums, scalar multiples and composition with bounded operators.
-* `IsCompactOperator.isWeaklyCompact`: compact operators are weakly compact.
-* `ContinuousLinearMap.isWeaklyCompact_id_iff`: the identity is weakly compact exactly on a
+* {forward}`ContinuousLinearMap.isWeaklyCompact_iff_isCompactOperator`: weak compactness as
+  compactness into the weak topology.
+* {forward}`ContinuousLinearMap.IsWeaklyCompact.add`,
+  {forward}`ContinuousLinearMap.IsWeaklyCompact.smul`,
+  {forward}`ContinuousLinearMap.IsWeaklyCompact.comp_clm`,
+  {forward}`ContinuousLinearMap.IsWeaklyCompact.clm_comp`: weakly compact operators are stable under
+  sums, scalar multiples and composition with bounded operators.
+* {forward}`IsCompactOperator.isWeaklyCompact`: compact operators are weakly compact.
+* {forward}`ContinuousLinearMap.isWeaklyCompact_id_iff`: the identity is weakly compact exactly on a
   reflexive space.
-* `ContinuousLinearMap.isWeaklyCompact_id_and_not_isCompactOperator_id`: on an
+* {forward}`ContinuousLinearMap.isWeaklyCompact_id_and_not_isCompactOperator_id`: on an
   infinite-dimensional reflexive space the identity is weakly compact but not compact.
-* `ContinuousLinearMap.isWeaklyCompact_iff_range_subset`: **Gantmacher's criterion**, `T` is
-  weakly compact iff its bidual adjoint `T**` takes values in the canonical image of `F`.
-* `ContinuousLinearMap.isWeaklyCompact_precomp_iff`: **Gantmacher's theorem**, an operator into
-  a Banach space is weakly compact iff its adjoint is.
+* {forward}`ContinuousLinearMap.isWeaklyCompact_iff_range_subset`: *Gantmacher's criterion*, $`T` is
+  weakly compact iff its bidual adjoint $`T\cdot\cdot` takes values in the canonical image of $`F`.
+* {forward}`ContinuousLinearMap.isWeaklyCompact_precomp_iff`: *Gantmacher's theorem*, an operator
+  into a Banach space is weakly compact iff its adjoint is.
 
-The adjoint of `T` is `ContinuousLinearMap.precomp 𝕜 T`, and the bidual adjoint is obtained by
-applying `precomp` twice.
+The adjoint of $`T` is {name}`ContinuousLinearMap.precomp` applied to the scalar field $`\Bbbk`
+and $`T`, and the bidual adjoint is obtained by applying
+{forward (full := ContinuousLinearMap.IsWeaklyCompact.precomp)}`precomp` twice.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §3.5.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §3.5.
 -/
 
 public section
@@ -59,12 +67,12 @@ variable {𝕜 E F G : Type*} [RCLike 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- A bounded operator is *weakly compact* if the image of the closed unit ball is relatively
-compact in the weak topology of the codomain: its closure in `WeakSpace 𝕜 F` is compact. -/
+/-- A bounded operator is _weakly compact_ if the image of the closed unit ball is relatively
+compact in the weak topology of the codomain: its closure in {lean}`WeakSpace 𝕜 F` is compact. -/
 def IsWeaklyCompact (T : E →L[𝕜] F) : Prop :=
   IsCompact (closure (toWeakSpace 𝕜 F '' (T '' closedBall 0 1)))
 
-/-- Unfolding lemma for `ContinuousLinearMap.IsWeaklyCompact`. -/
+/-- Unfolding lemma for {name}`ContinuousLinearMap.IsWeaklyCompact`. -/
 theorem isWeaklyCompact_def {T : E →L[𝕜] F} :
     T.IsWeaklyCompact ↔ IsCompact (closure (toWeakSpace 𝕜 F '' (T '' closedBall 0 1))) :=
   Iff.rfl
@@ -179,8 +187,8 @@ theorem isWeaklyCompact_id_and_not_isCompactOperator_id
 
 /-! ### Gantmacher's theorem -/
 
-/-- **Gantmacher's criterion**, forward direction: the bidual adjoint `T**` of a weakly compact
-operator takes values in the canonical image of the codomain in its bidual. -/
+/-- *Gantmacher's criterion*, forward direction: the bidual adjoint $`T\cdot\cdot` of a weakly
+compact operator takes values in the canonical image of the codomain in its bidual. -/
 theorem IsWeaklyCompact.range_precomp_precomp_subset {T : E →L[𝕜] F} (hT : T.IsWeaklyCompact) :
     range (precomp 𝕜 (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E)) ⊆
       range (inclusionInDoubleDual 𝕜 F) := by
@@ -209,8 +217,9 @@ theorem IsWeaklyCompact.range_precomp_precomp_subset {T : E →L[𝕜] F} (hT : 
     (image_closure_subset_closure_image (WeakDual.continuous_precomp (precomp 𝕜 T)) ⟨_, hΦ, rfl⟩)
   exact ⟨y, by simpa [A] using hy⟩
 
-/-- **Gantmacher's criterion**, reverse direction: a bounded operator whose bidual adjoint `T**`
-takes values in the canonical image of the codomain in its bidual is weakly compact. -/
+/-- *Gantmacher's criterion*, reverse direction: a bounded operator whose bidual adjoint
+$`T\cdot\cdot` takes values in the canonical image of the codomain in its bidual is weakly compact.
+-/
 theorem IsWeaklyCompact.of_range_precomp_precomp_subset {T : E →L[𝕜] F}
     (h : range (precomp 𝕜 (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E)) ⊆
       range (inclusionInDoubleDual 𝕜 F)) :
@@ -237,8 +246,8 @@ theorem IsWeaklyCompact.of_range_precomp_precomp_subset {T : E →L[𝕜] F}
     rintro _ ⟨Φ, -, rfl⟩
     exact (NormedSpace.toWeakDual_mem_range_inclusionInDoubleDualWeak_iff 𝕜 F _).2 (h ⟨_, rfl⟩)
 
-/-- **Gantmacher's criterion.** A bounded operator is weakly compact iff its bidual adjoint
-`T**` takes values in the canonical image of the codomain in its bidual. No completeness is
+/-- *Gantmacher's criterion.* A bounded operator is weakly compact iff its bidual adjoint
+$`T\cdot\cdot` takes values in the canonical image of the codomain in its bidual. No completeness is
 assumed. -/
 theorem isWeaklyCompact_iff_range_subset {T : E →L[𝕜] F} :
     T.IsWeaklyCompact ↔
@@ -254,7 +263,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Gantmacher's theorem**, forward direction: the adjoint of a weakly compact operator is
+/-- *Gantmacher's theorem*, forward direction: the adjoint of a weakly compact operator is
 weakly compact. -/
 theorem IsWeaklyCompact.precomp {T : E →L[𝕜] F} (hT : T.IsWeaklyCompact) :
     (ContinuousLinearMap.precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).IsWeaklyCompact := by
@@ -270,7 +279,7 @@ theorem IsWeaklyCompact.precomp {T : E →L[𝕜] F} (hT : T.IsWeaklyCompact) :
   simp only [dual_def, precomp_apply, comp_apply] at h ⊢
   rw [hy', h]
 
-/-- **Gantmacher's theorem**, reverse direction: an operator into a Banach space whose adjoint is
+/-- *Gantmacher's theorem*, reverse direction: an operator into a Banach space whose adjoint is
 weakly compact is weakly compact. -/
 theorem IsWeaklyCompact.of_precomp [CompleteSpace F] {T : E →L[𝕜] F}
     (hT : (ContinuousLinearMap.precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).IsWeaklyCompact) :
@@ -301,7 +310,7 @@ theorem IsWeaklyCompact.of_precomp [CompleteSpace F] {T : E →L[𝕜] F}
   simp only [hg0, precomp_apply, comp_apply, map_zero] at h
   exact one_ne_zero (hψ.symm.trans h.symm)
 
-/-- **Gantmacher's theorem.** An operator into a Banach space is weakly compact iff its adjoint
+/-- *Gantmacher's theorem.* An operator into a Banach space is weakly compact iff its adjoint
 is weakly compact. -/
 theorem isWeaklyCompact_precomp_iff [CompleteSpace F] {T : E →L[𝕜] F} :
     (ContinuousLinearMap.precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).IsWeaklyCompact ↔

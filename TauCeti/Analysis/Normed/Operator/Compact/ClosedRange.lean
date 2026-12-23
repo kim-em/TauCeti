@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Baire.CompleteMetrizable
 
+set_option doc.verso true
+
 /-!
 # Closed range of a compact operator
 
@@ -16,8 +18,8 @@ For a compact operator into a Banach space, closed range is equivalent to finite
 In particular, a compact operator of infinite rank between Hilbert spaces cannot have
 a bounded generalized inverse.
 
-See H. W. Engl, M. Hanke and A. Neubauer, *Regularization of Inverse Problems* (1996),
-Proposition 2.7, and R. Kress, *Linear Integral Equations*, 3rd ed., Theorem 15.4.
+See H. W. Engl, M. Hanke and A. Neubauer, _Regularization of Inverse Problems_ (1996),
+Proposition 2.7, and R. Kress, _Linear Integral Equations_, 3rd ed., Theorem 15.4.
 -/
 
 open Set Metric

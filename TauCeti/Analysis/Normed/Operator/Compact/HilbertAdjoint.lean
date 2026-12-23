@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Adjoint
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of Hilbert-space adjoints
 
-Between Hilbert spaces the compact operators are closed under adjoints. Together with the
-two-sided ideal property (`IsCompactOperator.mul_left`, `IsCompactOperator.mul_right` in
-`TauCeti.Analysis.Normed.Operator.Compact.Basic`), this makes the compact operators on a Hilbert
-space a two-sided `*`-ideal. These are the algebraic rules used to manipulate the compactness
-conditions in the definition of a Fredholm module, such as compactness of commutators `[F, a]` and
-of the defects `(F² - 1) a`. The Banach-space dual of a compact operator is treated separately in
-`TauCeti.Analysis.Normed.Operator.Compact.Adjoint`.
+Between Hilbert spaces the compact operators are closed under adjoints. Together with the two-sided
+ideal property
+({name (scope := "TauCeti.Analysis.Normed.Operator.Compact.Basic")}`IsCompactOperator.mul_left`,
+{name (scope := "TauCeti.Analysis.Normed.Operator.Compact.Basic")}`IsCompactOperator.mul_right` in
+{module -checked}`TauCeti.Analysis.Normed.Operator.Compact.Basic`), this makes the compact operators
+on a Hilbert space a two-sided $`*`-ideal. These are the algebraic rules used to manipulate the
+compactness conditions in the definition of a Fredholm module, such as compactness of commutators
+$`[F, a]` and of the defects $`(F^2 - 1) a`. The Banach-space dual of a compact operator is treated
+separately in {module -checked}`TauCeti.Analysis.Normed.Operator.Compact.Adjoint`.
 
 The adjoint statement uses approximation numbers: an operator into a Hilbert space is compact
 exactly when its approximation numbers tend to zero, and an operator and its adjoint have the same
@@ -25,11 +30,14 @@ approximation numbers.
 
 ## Main declarations
 
-* `IsCompactOperator.adjoint`: the Hilbert-space adjoint of a compact operator is compact.
-* `ContinuousLinearMap.isCompactOperator_adjoint_iff`: `T†` is compact exactly when `T` is.
-* `IsCompactOperator.star`: on a Hilbert space, `star T` is compact when `T` is.
-* `ContinuousLinearMap.isCompactOperator_star_iff`: `star T` is compact exactly when `T` is.
-* `IsCompactOperator.conjStarAlgEquiv`: conjugating by a unitary preserves compactness.
+* {forward}`IsCompactOperator.adjoint`: the Hilbert-space adjoint of a compact operator is compact.
+* {forward}`ContinuousLinearMap.isCompactOperator_adjoint_iff`: $`T^\dagger` is compact exactly when
+  $`T` is.
+* {forward}`IsCompactOperator.star`: on a Hilbert space, $`\operatorname{star}(T)` is compact when
+  $`T` is.
+* {forward}`ContinuousLinearMap.isCompactOperator_star_iff`: $`\operatorname{star}(T)` is compact
+  exactly when $`T` is.
+* {forward}`IsCompactOperator.conjStarAlgEquiv`: conjugating by a unitary preserves compactness.
 -/
 
 public section
@@ -44,7 +52,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Compactness of the adjoint.** The Hilbert-space adjoint of a compact operator is compact. -/
+/-- *Compactness of the adjoint.* The Hilbert-space adjoint of a compact operator is compact. -/
 theorem adjoint {T : E →L[𝕜] F} (hT : IsCompactOperator T) : IsCompactOperator (T†) := by
   rw [ContinuousLinearMap.isCompactOperator_iff_tendsto_singularValue] at hT ⊢
   rwa [funext (ContinuousLinearMap.singularValue_adjoint T)]
@@ -54,8 +62,8 @@ theorem star {T : E →L[𝕜] E} (hT : IsCompactOperator T) : IsCompactOperator
   rw [ContinuousLinearMap.star_eq_adjoint]
   exact hT.adjoint
 
-/-- Conjugating a compact operator by a unitary `U : E ≃ F` gives a compact operator
-`U T U*`. -/
+/-- Conjugating a compact operator by a unitary $`U : E \simeq F` gives a compact operator
+$`U T U^*`. -/
 theorem conjStarAlgEquiv {T : E →L[𝕜] E} (hT : IsCompactOperator T) (U : E ≃ₗᵢ[𝕜] F) :
     IsCompactOperator (U.conjStarAlgEquiv T) := by
   rw [LinearIsometryEquiv.conjStarAlgEquiv_apply, ContinuousLinearMap.coe_comp,

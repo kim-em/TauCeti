@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.RingOpNorm.Banach
 
+set_option doc.verso true
+
 /-!
 # Small scalar twists of ultrametric difference operators
 
@@ -17,7 +19,7 @@ operator is an isometry, so the inverse has exactly the same pointwise norm as t
 inverse.
 
 The first lemma gives the general perturbation criterion, and the second applies it to
-`a • g - 1` when `g - 1` has a bounded inverse and `a` is close enough to one.
+$`a \cdot g - 1` when $`g - 1` has a bounded inverse and $`a` is close enough to one.
 -/
 
 public section
@@ -33,8 +35,8 @@ section Ring
 variable [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
   [Module R E] [IsBoundedSMul R E]
 
-/-- If the composite of `r` with the inverse of `e` has norm less than one,
-then `e + r` is invertible. Its inverse has the same pointwise norm as `e.symm`. -/
+/-- If the composite of {lean}`r` with the inverse of {lean}`e` has norm less than one,
+then $`e + r` is invertible. Its inverse has the same pointwise norm as {lean}`e.symm`. -/
 theorem exists_equiv_add_and_norm_symm_apply_eq_of_norm_symm_apply_le
     (e : E ≃L[R] E) (r : E →L[R] E)
     {δ : ℝ} (hδ : 0 ≤ δ) (hδ' : δ < 1)
@@ -60,8 +62,8 @@ section CommRing
 variable [SeminormedCommRing R] [TauCeti.NormedRing.IsTate R]
   [Module R E] [IsBoundedSMul R E]
 
-/-- If the difference of a contraction and the identity has inverse bound `C`, a scalar
-twist with `C * ‖a - 1‖ < 1` is again invertible with the same inverse bound. -/
+/-- If the difference of a contraction and the identity has inverse bound {lean}`C`, a scalar
+twist with $`C \cdot \|a - 1\| < 1` is again invertible with the same inverse bound. -/
 theorem exists_equiv_smul_sub_and_norm_symm_apply_eq_of_norm_symm_apply_le
     (e : E ≃L[R] E) (g : E →L[R] E)
     (he : ∀ x, e x = g x - x) (hg : ∀ x, ‖g x‖ ≤ ‖x‖)

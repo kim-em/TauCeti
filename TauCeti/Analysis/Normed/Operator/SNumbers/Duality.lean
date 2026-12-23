@@ -11,38 +11,42 @@ import Mathlib.Analysis.Normed.Module.DoubleDual
 import TauCeti.Analysis.Normed.Module.Dual.Quotient
 import TauCeti.Analysis.Normed.Module.Dual.Submodule
 import TauCeti.LinearAlgebra.SesquilinearForm.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Duality between Gelfand and Kolmogorov numbers
 
-The dual operator `T' = ContinuousLinearMap.precomp 𝕜 T : F* → E*` of `T : E →L[𝕜] F`
-exchanges the Gelfand and Kolmogorov numbers. Restricting to a subspace of finite codimension
-on one side corresponds to passing to the quotient by a finite-dimensional subspace on the
-other, through annihilators and preannihilators.
+The dual operator $`T' : F^* \to E^*`, given by {name}`ContinuousLinearMap.precomp` applied to
+$`\Bbbk` and $`T`, of a continuous $`\Bbbk`-linear map $`T` from $`E` to $`F` exchanges the Gelfand
+and Kolmogorov numbers. Restricting to a subspace of finite codimension on one side corresponds to
+passing to the quotient by a finite-dimensional subspace on the other, through annihilators and
+preannihilators.
 
-* Over any nontrivially normed field, `cₙ(T') ≤ dₙ(T)`: a subspace `V ≤ F` of dimension at
-  most `n` has an annihilator `Vᗮ ≤ F*` of codimension at most `n`, and every functional
-  vanishing on `V` factors through `F ⧸ V` with the same norm.
-* Over `ℝ` or `ℂ`, `dₙ(T') = cₙ(T)`. A subspace `M ≤ E` of codimension at most `n` has an
-  annihilator `Mᗮ ≤ E*` of dimension at most `n`, and `E* ⧸ Mᗮ` is isometric to `M*`, which
-  gives `dₙ(T') ≤ cₙ(T)`. Conversely a subspace `V ≤ E*` of dimension at most `n` has a
-  preannihilator `V_⊥ ≤ E` of codimension at most `n`, and on `V_⊥` the Hahn–Banach theorem
-  bounds `‖T x‖` by `‖π_V ∘ T'‖ ‖x‖`.
+* Over any nontrivially normed field, $`c_n(T') \le d_n(T)`: a subspace $`V \le F` of dimension at
+  most $`n` has an annihilator $`V^\perp \le F^*` of codimension at most $`n`, and every functional
+  vanishing on $`V` factors through $`F / V` with the same norm.
+* Over $`\mathbb{R}` or $`\mathbb{C}`, $`d_n(T') = c_n(T)`. A subspace $`M \le E` of codimension at
+  most $`n` has an annihilator $`M^\perp \le E^*` of dimension at most $`n`, and $`E^* / M^\perp` is
+  isometric to $`M^*`, which gives $`d_n(T') \le c_n(T)`. Conversely a subspace $`V \le E^*` of
+  dimension at most $`n` has a preannihilator $`V_\perp \le E` of codimension at most $`n`, and on
+  $`V_\perp` the Hahn–Banach theorem bounds $`\|T x\|` by $`\|\pi_V \circ T'\| \|x\|`.
 
-No completeness of `E` or `F` is assumed. For compact `T` the first inequality is an equality,
-`cₙ(T') = dₙ(T)` (Pietsch 1974, Theorem 6.3), whose proof goes through `dₙ(T'')` and the
+No completeness of $`E` or $`F` is assumed. For compact $`T` the first inequality is an equality,
+$`c_n(T') = d_n(T)` (Pietsch 1974, Theorem 6.3), whose proof goes through $`d_n(T'')` and the
 principle of local reflexivity.
 
 ## Main statements
 
-* `ContinuousLinearMap.gelfandNumber_precomp_le`: `cₙ(T') ≤ dₙ(T)`.
-* `ContinuousLinearMap.kolmogorovNumber_precomp`: `dₙ(T') = cₙ(T)`.
+* {forward}`ContinuousLinearMap.gelfandNumber_precomp_le`: $`c_n(T') \le d_n(T)`.
+* {forward}`ContinuousLinearMap.kolmogorovNumber_precomp`: $`d_n(T') = c_n(T)`.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), Theorems 6.2
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), Theorems 6.2
   and 6.3.
-* A. Pietsch, *Operator Ideals*, North-Holland, 1980, Chapter 11.
+* A. Pietsch, _Operator Ideals_, North-Holland, 1980, Chapter 11.
 -/
 
 public section
@@ -55,8 +59,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Gelfand numbers of the dual operator.** The Gelfand numbers of the dual operator
-`T' : F* → E*` are at most the Kolmogorov numbers of `T`: `cₙ(T') ≤ dₙ(T)`. -/
+/-- *Gelfand numbers of the dual operator.* The Gelfand numbers of the dual operator
+$`T' : F^* \to E^*` are at most the Kolmogorov numbers of {lean}`T`: $`c_n(T') \le d_n(T)`. -/
 theorem gelfandNumber_precomp_le (T : E →L[𝕜] F) (n : ℕ) :
     (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).gelfandNumber n ≤
       T.kolmogorovNumber n := by
@@ -80,9 +84,9 @@ theorem gelfandNumber_precomp_le (T : E →L[𝕜] F) (n : ℕ) :
 
 variable [IsRCLikeNormedField 𝕜]
 
-/-- `dₙ(T') ≤ cₙ(T)`: the annihilator of a subspace `M` of codimension at most `n` has dimension
-at most `n`, and the quotient norm of `φ ∘ T` modulo it is the norm of `φ ∘ T` restricted to
-`M`. -/
+/-- $`d_n(T') \le c_n(T)`: the annihilator of a subspace $`M` of codimension at most {lean}`n` has
+dimension at most {lean}`n`, and the quotient norm of $`\varphi \circ T` modulo it is the norm of
+$`\varphi \circ T` restricted to $`M`. -/
 private theorem kolmogorovNumber_precomp_le (T : E →L[𝕜] F) (n : ℕ) :
     (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).kolmogorovNumber n ≤
       T.gelfandNumber n := by
@@ -99,8 +103,9 @@ private theorem kolmogorovNumber_precomp_le (T : E →L[𝕜] F) (n : ℕ) :
     _ ≤ ‖f‖₊ * ‖T ∘L M.subtypeL‖₊ := opNNNorm_comp_le _ _
     _ = ‖T ∘L M.subtypeL‖₊ * ‖f‖₊ := mul_comm _ _
 
-/-- `cₙ(T) ≤ dₙ(T')`: the preannihilator of a subspace `V ≤ E*` of dimension at most `n` has
-codimension at most `n`, and on it `‖T x‖ ≤ ‖π_V ∘ T'‖ ‖x‖` by the Hahn–Banach theorem. -/
+/-- $`c_n(T) \le d_n(T')`: the preannihilator of a subspace $`V \le E^*` of dimension at most
+{lean}`n` has codimension at most {lean}`n`, and on it $`\|T x\| \le \|\pi_V \circ T'\| \|x\|` by
+the Hahn–Banach theorem. -/
 private theorem gelfandNumber_le_kolmogorovNumber_precomp (T : E →L[𝕜] F) (n : ℕ) :
     T.gelfandNumber n ≤
       (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).kolmogorovNumber n := by
@@ -127,8 +132,9 @@ private theorem gelfandNumber_le_kolmogorovNumber_precomp (T : E →L[𝕜] F) (
         · exact le_opNorm _ _
     _ = ‖V.mkQL ∘L precomp 𝕜 T‖ * ‖x‖ * ‖f‖ := by ring
 
-/-- **Kolmogorov numbers of the dual operator.** Over `ℝ` or `ℂ`, the Kolmogorov numbers of the
-dual operator `T' : F* → E*` are the Gelfand numbers of `T`: `dₙ(T') = cₙ(T)`. -/
+/-- *Kolmogorov numbers of the dual operator.* Over $`\mathbb{R}` or $`\mathbb{C}`, the Kolmogorov
+numbers of the dual operator $`T' : F^* \to E^*` are the Gelfand numbers of {lean}`T`:
+$`d_n(T') = c_n(T)`. -/
 theorem kolmogorovNumber_precomp (T : E →L[𝕜] F) (n : ℕ) :
     (precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E).kolmogorovNumber n =
       T.gelfandNumber n :=

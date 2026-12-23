@@ -10,21 +10,23 @@ public import TauCeti.Analysis.Normed.Module.Dual.Quotient
 import Mathlib.Analysis.LocallyConvex.Separation
 import TauCeti.Analysis.LocallyConvex.WeakDual.Basic
 
+set_option doc.verso true
+
 /-!
 # The scalar quotient of an order-unit space
 
-The norm modulo the scalar line is half the oscillation of the evaluation function on the weak-*
+The norm modulo the scalar line is half the oscillation of the evaluation function on the weak-\*
 state space. Subtracting the midpoint of the extreme evaluations gives a norm-minimizing
 representative.
 
 The continuous dual of this quotient is the annihilator of the order unit, by
-`Submodule.quotientDualEquivAnnihilator`. Its closed ball of radius two consists exactly of
+{name}`Submodule.quotientDualEquivAnnihilator`. Its closed ball of radius two consists exactly of
 differences of states when pulled back to the original space. This normalization lets one compare
 state distances with seminorm bounds on the quotient.
 
 ## References
 
-* M. A. Rieffel, *Metrics on state spaces*, Doc. Math. 4 (1999), 559–600, Lemma 2.1.
+* M. A. Rieffel, _Metrics on state spaces_, Doc. Math. 4 (1999), 559–600, Lemma 2.1.
 -/
 
 public section
@@ -107,8 +109,8 @@ theorem norm_sub_midpoint_smul_eq_norm_quotient_mk (h : IsOrderUnitNorm e) (a : 
       ‖(Submodule.Quotient.mk a : E ⧸ (ℝ ∙ e))‖ :=
   (h.quotient_norm_formulas a).2
 
-/-- Some pair of states realizes twice the quotient norm of `a` modulo the order unit as the
-difference of their values at `a`. -/
+/-- Some pair of states realizes twice the quotient norm of {lean}`a` modulo the order unit as the
+difference of their values at {lean}`a`. -/
 theorem exists_apply_sub_apply_eq_two_mul_norm_quotient_mk (h : IsOrderUnitNorm e) (a : E) :
     ∃ φ ∈ OrderUnit.stateSpace e, ∃ ψ ∈ OrderUnit.stateSpace e,
       φ a - ψ a = 2 * ‖(Submodule.Quotient.mk a : E ⧸ (ℝ ∙ e))‖ := by
@@ -118,8 +120,8 @@ theorem exists_apply_sub_apply_eq_two_mul_norm_quotient_mk (h : IsOrderUnitNorm 
     (fun θ => hmax θ.property) (fun θ => hmin θ.property)).1]
   ring
 
-/-- The values of two states at `a` differ by at most twice the quotient norm of `a` modulo the
-order unit. -/
+/-- The values of two states at {lean}`a` differ by at most twice the quotient norm of {lean}`a`
+modulo the order unit. -/
 theorem abs_apply_sub_apply_le_two_mul_norm_quotient_mk (h : IsOrderUnitNorm e)
     {φ ψ : WeakDual ℝ E} (hφ : φ ∈ OrderUnit.stateSpace e) (hψ : ψ ∈ OrderUnit.stateSpace e)
     (a : E) : |φ a - ψ a| ≤ 2 * ‖(Submodule.Quotient.mk a : E ⧸ (ℝ ∙ e))‖ := by

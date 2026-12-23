@@ -9,57 +9,63 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import TauCeti.Analysis.Normed.Module.Compactoid
 public import TauCeti.Analysis.Normed.Operator.CompletelyContinuous
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operators with compactoid image
 
-A continuous linear map `u : E →L[K] F` between normed spaces over a normed field `K` *has
-compactoid image* (`ContinuousLinearMap.HasCompactoidImage`) if it maps the closed unit ball of
-`E` to a compactoid subset of `F`. These are the compact operators of nonarchimedean Banach space
-theory in the sense of Schikhof: over a field such as `ℂ_p`, which is not locally compact, the
-topological notion `IsCompactOperator` is too restrictive (the identity of a line has finite rank
-but is not a compact operator), and compactoidness of the image of the unit ball replaces relative
-compactness.
+A continuous linear map $`u` from $`E` to $`F` between normed spaces over a normed field $`K` *has
+compactoid image* ({forward}`ContinuousLinearMap.HasCompactoidImage`) if it maps the closed unit
+ball of $`E` to a compactoid subset of $`F`. These are the compact operators of nonarchimedean
+Banach space theory in the sense of Schikhof: over a field such as $`\mathbb{C}_p`, which is not
+locally compact, the topological notion {name}`IsCompactOperator` is too restrictive (the identity
+of a line has finite rank but is not a compact operator), and compactoidness of the image of the
+unit ball replaces relative compactness.
 
 Over a nontrivially normed field, an operator has compactoid image exactly when it maps every
-bounded set to a compactoid set (`ContinuousLinearMap.hasCompactoidImage_iff_forall_isBounded`).
-Operators with compactoid image form a closed two-sided operator ideal: they are stable under
-sums, scalar multiples and composition on either side with continuous linear maps, and under
-limits in operator norm (`ContinuousLinearMap.isClosed_setOf_hasCompactoidImage`). Topologically
-compact operators have compactoid image (`IsCompactOperator.hasCompactoidImage`). Over a complete
+bounded set to a compactoid set
+({forward}`ContinuousLinearMap.hasCompactoidImage_iff_forall_isBounded`). Operators with compactoid
+image form a closed two-sided operator ideal: they are stable under sums, scalar multiples and
+composition on either side with continuous linear maps, and under limits in operator norm
+({forward}`ContinuousLinearMap.isClosed_setOf_hasCompactoidImage`). Topologically compact operators
+have compactoid image ({forward}`IsCompactOperator.hasCompactoidImage`). Over a complete
 nontrivially normed field, so do completely continuous operators, the operator-norm limits of maps
-of finite rank (`ContinuousLinearMap.IsCompletelyContinuous.hasCompactoidImage`); over a locally
-compact field these are moreover compact operators
-(`ContinuousLinearMap.IsCompletelyContinuous.isCompactOperator`). For maps into an ultrametric
-Banach space the converse holds too
-(`ContinuousLinearMap.hasCompactoidImage_iff_isCompletelyContinuous`, in
-`TauCeti.Analysis.Normed.Operator.Compactoid.CompletelyContinuous`).
+of finite rank ({forward}`ContinuousLinearMap.IsCompletelyContinuous.hasCompactoidImage`); over a
+locally compact field these are moreover compact operators
+({forward}`ContinuousLinearMap.IsCompletelyContinuous.isCompactOperator`). For maps into an
+ultrametric Banach space the converse holds too
+({name (scope := "TauCeti.Analysis.Normed.Operator.Compactoid.CompletelyContinuous")}`ContinuousLinearMap.hasCompactoidImage_iff_isCompletelyContinuous`,
+in {module -checked}`TauCeti.Analysis.Normed.Operator.Compactoid.CompletelyContinuous`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.HasCompactoidImage`: the image of the closed unit ball is compactoid.
+* {forward}`ContinuousLinearMap.HasCompactoidImage`: the image of the closed unit ball is
+  compactoid.
 
 ## Main results
 
-* `ContinuousLinearMap.hasCompactoidImage_iff_forall_isBounded`: compactoid image of every
+* {forward}`ContinuousLinearMap.hasCompactoidImage_iff_forall_isBounded`: compactoid image of every
   bounded set.
-* `ContinuousLinearMap.HasCompactoidImage.add`, `ContinuousLinearMap.HasCompactoidImage.smul`,
-  `ContinuousLinearMap.HasCompactoidImage.clm_comp`,
-  `ContinuousLinearMap.HasCompactoidImage.comp_clm`,
-  `ContinuousLinearMap.isClosed_setOf_hasCompactoidImage`: the closed operator ideal.
-* `IsCompactOperator.hasCompactoidImage`: compact operators have compactoid image.
-* `LinearMap.IsFiniteRank.hasCompactoidImage`,
-  `ContinuousLinearMap.IsCompletelyContinuous.hasCompactoidImage`: over a complete field, maps of
-  finite rank and completely continuous maps have compactoid image.
-* `ContinuousLinearMap.IsCompletelyContinuous.isCompactOperator`: over a locally compact field,
-  completely continuous maps into a Banach space are compact operators.
+* {forward}`ContinuousLinearMap.HasCompactoidImage.add`,
+  {forward}`ContinuousLinearMap.HasCompactoidImage.smul`,
+  {forward}`ContinuousLinearMap.HasCompactoidImage.clm_comp`,
+  {forward}`ContinuousLinearMap.HasCompactoidImage.comp_clm`,
+  {forward}`ContinuousLinearMap.isClosed_setOf_hasCompactoidImage`: the closed operator ideal.
+* {forward}`IsCompactOperator.hasCompactoidImage`: compact operators have compactoid image.
+* {forward}`LinearMap.IsFiniteRank.hasCompactoidImage`,
+  {forward}`ContinuousLinearMap.IsCompletelyContinuous.hasCompactoidImage`: over a complete field,
+  maps of finite rank and completely continuous maps have compactoid image.
+* {forward}`ContinuousLinearMap.IsCompletelyContinuous.isCompactOperator`: over a locally compact
+  field, completely continuous maps into a Banach space are compact operators.
 
 ## References
 
-* W. H. Schikhof, *Banach spaces over nonarchimedean valued fields*, Topology Proceedings **24**
+* W. H. Schikhof, _Banach spaces over nonarchimedean valued fields_, Topology Proceedings *24*
   (1999), 547–581, §2.15.
-* N. De Grande-De Kimpe, *Non-archimedean nuclearity*, Groupe de travail d'analyse
-  ultramétrique **9**, no. 3 (1981–1982), exp. J4, §2.1.
+* N. De Grande-De Kimpe, _Non-archimedean nuclearity_, Groupe de travail d'analyse
+  ultramétrique *9*, no. 3 (1981–1982), exp. J4, §2.1.
 -/
 
 public section
@@ -75,7 +81,7 @@ section NormedField
 variable [NormedField K] [SeminormedAddCommGroup E] [NormedSpace K E]
   [SeminormedAddCommGroup F] [NormedSpace K F] [SeminormedAddCommGroup G] [NormedSpace K G]
 
-/-- A continuous linear map **has compactoid image** if it maps the closed unit ball to a
+/-- A continuous linear map *has compactoid image* if it maps the closed unit ball to a
 compactoid set. -/
 def HasCompactoidImage (u : E →L[K] F) : Prop :=
   IsCompactoidSet K (u '' closedBall 0 1)
@@ -123,8 +129,9 @@ theorem HasCompactoidImage.clm_comp {u : E →L[K] F} (hu : u.HasCompactoidImage
   rw [HasCompactoidImage, coe_comp, Set.image_comp]
   exact IsCompactoidSet.image hu v
 
-/-- **Compactoid image is closed under uniform approximation.** A continuous linear map that is,
-for every `ε > 0`, uniformly `ε`-close to a map with compactoid image has compactoid image. -/
+/-- *Compactoid image is closed under uniform approximation.* A continuous linear map that is, for
+every $`\varepsilon > 0`, uniformly {lean}`ε`-close to a map with compactoid image has compactoid
+image. -/
 theorem hasCompactoidImage_of_forall_approx {u : E →L[K] F}
     (h : ∀ ε : ℝ, 0 < ε → ∃ v : E →L[K] F, v.HasCompactoidImage ∧
       ∀ x, ‖u x - v x‖ ≤ ε * ‖x‖) :
@@ -159,7 +166,7 @@ theorem HasCompactoidImage.comp_clm {u : F →L[K] G} (hu : u.HasCompactoidImage
   rw [HasCompactoidImage, coe_comp, Set.image_comp]
   exact hasCompactoidImage_iff_forall_isBounded.1 hu _ (isBounded_closedBall.image v)
 
-/-- **Compactoid image is closed in operator norm.** -/
+/-- *Compactoid image is closed in operator norm.* -/
 theorem isClosed_setOf_hasCompactoidImage : IsClosed {u : E →L[K] F | u.HasCompactoidImage} := by
   refine isClosed_of_closure_subset fun u hu ↦ hasCompactoidImage_of_forall_approx fun ε hε ↦ ?_
   obtain ⟨v, hv, huv⟩ := Metric.mem_closure_iff.mp hu ε hε
@@ -170,7 +177,7 @@ end NontriviallyNormedField
 
 end ContinuousLinearMap
 
-/-- **Compact operators have compactoid image.** A continuous linear map that is a compact
+/-- *Compact operators have compactoid image.* A continuous linear map that is a compact
 operator in the topological sense maps the closed unit ball into a compact set, which is
 compactoid. -/
 theorem IsCompactOperator.hasCompactoidImage {K E F : Type*} [NontriviallyNormedField K]
@@ -187,7 +194,7 @@ variable {K E F : Type*} [NontriviallyNormedField K] [CompleteSpace K]
 
 open ContinuousLinearMap
 
-/-- Over a complete nontrivially normed field, **a map of finite rank has compactoid image**: the
+/-- Over a complete nontrivially normed field, *a map of finite rank has compactoid image*: the
 image of the closed unit ball is a bounded subset of a finite-dimensional subspace. -/
 theorem LinearMap.IsFiniteRank.hasCompactoidImage {u : E →L[K] F}
     (hu : (u : E →ₗ[K] F).IsFiniteRank) : u.HasCompactoidImage := by
@@ -202,8 +209,8 @@ theorem LinearMap.IsFiniteRank.hasCompactoidImage {u : E →L[K] F}
   rintro _ ⟨x, hx, rfl⟩
   exact ⟨⟨u x, hQu x⟩, ⟨x, hx, rfl⟩, rfl⟩
 
-/-- Over a complete nontrivially normed field, **completely continuous maps have compactoid
-image**. -/
+/-- Over a complete nontrivially normed field, *completely continuous maps have compactoid
+image*. -/
 theorem ContinuousLinearMap.IsCompletelyContinuous.hasCompactoidImage {u : E →L[K] F}
     (hu : u.IsCompletelyContinuous) : u.HasCompactoidImage :=
   hasCompactoidImage_of_forall_approx fun ε hε ↦
@@ -211,9 +218,9 @@ theorem ContinuousLinearMap.IsCompletelyContinuous.hasCompactoidImage {u : E →
     ⟨v, hv.hasCompactoidImage, huv⟩
 
 omit [CompleteSpace K] in
-/-- Over a locally compact nontrivially normed field, such as `ℚ_p`, **completely continuous maps
-into a Banach space are compact operators**: the image of the closed unit ball is compactoid, hence
-totally bounded, so its closure is compact. -/
+/-- Over a locally compact nontrivially normed field, such as $`\mathbb{Q}_p`, *completely
+continuous maps into a Banach space are compact operators*: the image of the closed unit ball is
+compactoid, hence totally bounded, so its closure is compact. -/
 theorem ContinuousLinearMap.IsCompletelyContinuous.isCompactOperator [ProperSpace K]
     [CompleteSpace F] {u : E →L[K] F} (hu : u.IsCompletelyContinuous) : IsCompactOperator u :=
   (isCompactOperator_iff_totallyBounded_image_closedBall _ one_pos).mpr

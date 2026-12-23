@@ -7,45 +7,51 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Extend
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closure of the range of a linear map, and extensions of operators to it
 
-Let `R : D →ₗ[𝕜] H` be a linear map from a vector space `D` without topology to a normed space
-`H`. The closure of its range (`LinearMap.rangeClosure`) is a closed subspace of `H`, hence a
-Banach space when `H` is, in which the elements `R u` (`LinearMap.toRangeClosure`) are dense. This
-is how a space of smooth objects `D`, measured by the norm `‖R u‖`, is completed inside a known
-Banach space: Sobolev spaces of functions and of sections on a compact manifold are of this form,
-with `R` the chart readings.
+Let $`R`, a $`\Bbbk`-linear map from $`D` to $`H`, be a linear map from a vector space $`D` without
+topology to a normed space $`H`. The closure of its range ({forward}`LinearMap.rangeClosure`) is a
+closed subspace of $`H`, hence a Banach space when $`H` is, in which the elements $`R(u)`
+({forward}`LinearMap.toRangeClosure`) are dense. This is how a space of smooth objects $`D`,
+measured by the norm $`\|R u\|`, is completed inside a known Banach space: Sobolev spaces of
+functions and of sections on a compact manifold are of this form, with $`R` the chart readings.
 
-A linear map `P : D →ₗ[𝕜] D'` satisfying an a priori estimate `‖R' (P u)‖ ≤ C ‖R u‖` extends by
-continuity to a continuous linear map between the closures (`LinearMap.rangeClosureExtension`).
-The extension is unique, and extensions add and compose. Two linear maps `R`, `R'` out of `D`
-controlling each other give isomorphic closures (`LinearMap.rangeClosureCongr`).
+A $`\Bbbk`-linear map $`P : D \to D'` satisfying an a priori estimate
+$`\|R' (P u)\| \le C \|R u\|` extends by continuity to a continuous linear map between the closures
+({forward}`LinearMap.rangeClosureExtension`). The extension is unique, and extensions add and
+compose. Two linear maps $`R`, $`R'` out of $`D` controlling each other give isomorphic closures
+({forward}`LinearMap.rangeClosureCongr`).
 
 ## Main definitions
 
-* `LinearMap.rangeClosure`: the closure of the range of `R`.
-* `LinearMap.toRangeClosure`: `R` with codomain restricted to the closure of its range.
-* `LinearMap.rangeClosureMap`: the restriction to the closures of a continuous linear map `T`
-  with `T ∘ R = R'`.
-* `LinearMap.rangeClosureExtension`: the continuous extension of `P : D →ₗ[𝕜] D'` from the
-  closure of the range of `R` to that of `R'`.
-* `LinearMap.rangeClosureCongr`: the isomorphism between the closures of two linear maps that
-  control each other.
+* {forward}`LinearMap.rangeClosure`: the closure of the range of $`R`.
+* {forward}`LinearMap.toRangeClosure`: $`R` with codomain restricted to the closure of its range.
+* {forward}`LinearMap.rangeClosureMap`: the restriction to the closures of a continuous linear map
+  $`T` with $`T \circ R = R'`.
+* {forward}`LinearMap.rangeClosureExtension`: the continuous extension of a $`\Bbbk`-linear map
+  $`P : D \to D'` from the closure of the range of $`R` to that of $`R'`.
+* {forward}`LinearMap.rangeClosureCongr`: the isomorphism between the closures of two linear maps
+  that control each other.
 
 ## Main results
 
-* `LinearMap.denseRange_toRangeClosure`: the elements `R u` are dense in the closure.
-* `LinearMap.norm_rangeClosureMap_le`, `LinearMap.rangeClosureMap_injective`: the restriction of a
-  map `T` to the closures has operator norm at most `‖T‖`, and it is injective when `T` is.
-* `LinearMap.denseRange_rangeClosureMap`: the restriction of a map between the closures has dense
-  range.
-* `LinearMap.rangeClosure_ext`: a continuous linear map out of the closure is determined by its
-  values on the elements `R u`.
-* `LinearMap.rangeClosureExtension_toRangeClosure`, `LinearMap.rangeClosureExtension_eq`: the
-  extension of a map satisfying an a priori estimate agrees with it, and is the only continuous
-  map that does; `LinearMap.rangeClosureExtension_comp`: extensions compose.
+* {forward}`LinearMap.denseRange_toRangeClosure`: the elements $`R(u)` are dense in the closure.
+* {forward}`LinearMap.norm_rangeClosureMap_le`, {forward}`LinearMap.rangeClosureMap_injective`: the
+  restriction of a map $`T` to the closures has operator norm at most $`\|T\|`, and it is injective
+  when $`T` is.
+* {forward}`LinearMap.denseRange_rangeClosureMap`: the restriction of a map between the closures has
+  dense range.
+* {forward}`LinearMap.rangeClosure_ext`: a continuous linear map out of the closure is determined by
+  its values on the elements $`R(u)`.
+* {forward}`LinearMap.rangeClosureExtension_toRangeClosure`,
+  {forward}`LinearMap.rangeClosureExtension_eq`: the extension of a map satisfying an a priori
+  estimate agrees with it, and is the only continuous map that does;
+  {forward}`LinearMap.rangeClosureExtension_comp`: extensions compose.
 -/
 
 public section
@@ -57,8 +63,8 @@ namespace LinearMap
 variable {𝕜 D H : Type*} [NontriviallyNormedField 𝕜] [AddCommGroup D] [Module 𝕜 D]
   [NormedAddCommGroup H] [NormedSpace 𝕜 H] (R : D →ₗ[𝕜] H)
 
-/-- The **closure of the range** of a linear map `R : D →ₗ[𝕜] H` into a normed space: a closed
-subspace of `H`, hence a Banach space when `H` is. -/
+/-- The *closure of the range* of a linear map {lean}`R : D →ₗ[𝕜] H` into a normed space: a closed
+subspace of {lean}`H`, hence a Banach space when {lean}`H` is. -/
 abbrev rangeClosure : Submodule 𝕜 H :=
   (range R).topologicalClosure
 
@@ -68,7 +74,7 @@ instance [CompleteSpace H] : CompleteSpace R.rangeClosure :=
 theorem isClosed_rangeClosure : IsClosed (R.rangeClosure : Set H) :=
   Submodule.isClosed_topologicalClosure _
 
-/-- The elements of the closure of the range of `R` are the limits of values of `R`. -/
+/-- The elements of the closure of the range of {lean}`R` are the limits of values of {lean}`R`. -/
 theorem mem_rangeClosure_iff {x : H} : x ∈ R.rangeClosure ↔ x ∈ closure (Set.range R) := by
   rw [← SetLike.mem_coe, rangeClosure, Submodule.topologicalClosure_coe, coe_range]
 
@@ -77,7 +83,8 @@ theorem mem_of_mem_rangeClosure_of_forall {S : Set H} (hS : IsClosed S)
     (h : ∀ u, R u ∈ S) {x : H} (hx : x ∈ R.rangeClosure) : x ∈ S :=
   closure_minimal (Set.range_subset_iff.2 h) hS (R.mem_rangeClosure_iff.1 hx)
 
-/-- The closure of the range of `R` is the smallest closed subspace containing every `R u`. -/
+/-- The closure of the range of {lean}`R` is the smallest closed subspace containing every $`R(u)`.
+-/
 theorem rangeClosure_le_of_isClosed {S : Submodule 𝕜 H} (hS : IsClosed (S : Set H))
     (h : ∀ u, R u ∈ S) : R.rangeClosure ≤ S :=
   Submodule.topologicalClosure_minimal _ (range_le_iff_comap.2 (eq_top_iff.2 fun u _ ↦ h u)) hS
@@ -85,7 +92,7 @@ theorem rangeClosure_le_of_isClosed {S : Submodule 𝕜 H} (hS : IsClosed (S : S
 theorem apply_mem_rangeClosure (u : D) : R u ∈ R.rangeClosure :=
   Submodule.le_topologicalClosure _ (mem_range_self _ u)
 
-/-- The linear map `R` with codomain restricted to the closure of its range. -/
+/-- The linear map {lean}`R` with codomain restricted to the closure of its range. -/
 def toRangeClosure : D →ₗ[𝕜] R.rangeClosure :=
   R.codRestrict _ R.apply_mem_rangeClosure
 
@@ -96,13 +103,13 @@ theorem coe_toRangeClosure (u : D) : (R.toRangeClosure u : H) = R u :=
 theorem norm_toRangeClosure (u : D) : ‖R.toRangeClosure u‖ = ‖R u‖ :=
   (rfl)
 
-/-- **The values of `R` are dense** in the closure of its range. -/
+/-- *The values of {lean}`R` are dense* in the closure of its range. -/
 theorem denseRange_toRangeClosure : DenseRange R.toRangeClosure := by
   rw [DenseRange, Subtype.dense_iff, ← Set.range_comp]
   exact (Submodule.topologicalClosure_coe _).le
 
-/-- A continuous linear map out of the closure of the range of `R` is determined by its values on
-the elements `R u`. -/
+/-- A continuous linear map out of the closure of the range of {lean}`R` is determined by its values
+on the elements $`R(u)`. -/
 theorem rangeClosure_ext {F : Type*} [TopologicalSpace F] [AddCommMonoid F] [Module 𝕜 F]
     [T2Space F] {f g : R.rangeClosure →L[𝕜] F}
     (h : ∀ u, f (R.toRangeClosure u) = g (R.toRangeClosure u)) : f = g :=
@@ -113,8 +120,8 @@ theorem rangeClosure_ext {F : Type*} [TopologicalSpace F] [AddCommMonoid F] [Mod
 
 variable {H' : Type*} [NormedAddCommGroup H'] [NormedSpace 𝕜 H'] {R}
 
-/-- A continuous linear map `T : H →L[𝕜] H'` with `T (R u) = R' u` for every `u` maps the closure
-of the range of `R` into that of `R'`. -/
+/-- A continuous linear map {lean}`T : H →L[𝕜] H'` with {lean}`∀ u, T (R u) = R' u` for every $`u`
+maps the closure of the range of {lean}`R` into that of {lean}`R'`. -/
 theorem map_mem_rangeClosure {R' : D →ₗ[𝕜] H'} {T : H →L[𝕜] H'} (hT : ∀ u, T (R u) = R' u)
     {x : H} (hx : x ∈ R.rangeClosure) : T x ∈ R'.rangeClosure := by
   refine Submodule.topologicalClosure_mono ?_
@@ -124,8 +131,9 @@ theorem map_mem_rangeClosure {R' : D →ₗ[𝕜] H'} {T : H →L[𝕜] H'} (hT 
 
 variable (R) (R' : D →ₗ[𝕜] H')
 
-/-- The restriction of a continuous linear map `T : H →L[𝕜] H'` with `T (R u) = R' u` for every
-`u` to a map from the closure of the range of `R` to that of `R'`. -/
+/-- The restriction of a continuous linear map {lean}`T : H →L[𝕜] H'` with
+{lean}`∀ u, T (R u) = R' u` for every $`u` to a map from the closure of the range of {lean}`R` to
+that of {lean}`R'`. -/
 def rangeClosureMap (T : H →L[𝕜] H') (hT : ∀ u, T (R u) = R' u) :
     R.rangeClosure →L[𝕜] R'.rangeClosure :=
   T.restrict fun _ hx ↦ map_mem_rangeClosure hT hx
@@ -142,12 +150,12 @@ theorem rangeClosureMap_toRangeClosure {T : H →L[𝕜] H'} (hT : ∀ u, T (R u
     R.rangeClosureMap R' T hT (R.toRangeClosure u) = R'.toRangeClosure u :=
   Subtype.ext (hT u)
 
-/-- The restriction of `T` to the closures has the norms of `T`. -/
+/-- The restriction of {lean}`T` to the closures has the norms of {lean}`T`. -/
 theorem norm_rangeClosureMap_apply {T : H →L[𝕜] H'} (hT : ∀ u, T (R u) = R' u)
     (x : R.rangeClosure) : ‖R.rangeClosureMap R' T hT x‖ = ‖T x‖ :=
   (rfl)
 
-/-- The restriction of `T` to the closures has operator norm at most that of `T`. -/
+/-- The restriction of {lean}`T` to the closures has operator norm at most that of {lean}`T`. -/
 theorem norm_rangeClosureMap_le {T : H →L[𝕜] H'} (hT : ∀ u, T (R u) = R' u) :
     ‖R.rangeClosureMap R' T hT‖ ≤ ‖T‖ :=
   ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg T) fun x ↦ by
@@ -159,8 +167,8 @@ theorem rangeClosureMap_injective {T : H →L[𝕜] H'} (hT : ∀ u, T (R u) = R
     (hT' : Function.Injective T) : Function.Injective (R.rangeClosureMap R' T hT) :=
   fun _ _ h ↦ Subtype.ext (hT' (congrArg Subtype.val h))
 
-/-- The restriction to the closures of a continuous linear map `T` with `T (R u) = R' u` has dense
-range: its range contains every `R' u`. -/
+/-- The restriction to the closures of a continuous linear map {lean}`T` with
+{lean}`∀ u, T (R u) = R' u` has dense range: its range contains every $`R'(u)`. -/
 theorem denseRange_rangeClosureMap {T : H →L[𝕜] H'} (hT : ∀ u, T (R u) = R' u) :
     DenseRange (R.rangeClosureMap R' T hT) :=
   .of_comp (g := R.toRangeClosure) <| by
@@ -174,40 +182,42 @@ variable {D' D'' H'' : Type*} [AddCommGroup D'] [Module 𝕜 D'] [AddCommGroup D
   [NormedAddCommGroup H''] [NormedSpace 𝕜 H''] [CompleteSpace H']
 
 variable (R) in
-/-- The **extension of an operator** `P : D →ₗ[𝕜] D'` to a continuous linear map from the closure
-of the range of `R : D →ₗ[𝕜] H` to that of `R' : D' →ₗ[𝕜] H'`, by continuity from the dense
-values of `R` (`LinearMap.extendOfNorm`). It extends `P` exactly when `P` satisfies an a priori
-estimate `‖R' (P u)‖ ≤ C ‖R u‖` (`LinearMap.rangeClosureExtension_toRangeClosure`), and it is then
-the unique continuous extension (`LinearMap.rangeClosureExtension_eq`). -/
+/-- The *extension of an operator* {lean}`P : D →ₗ[𝕜] D'` to a continuous linear map from the
+closure of the range of {lean}`R : D →ₗ[𝕜] H` to that of {lean}`R' : D' →ₗ[𝕜] H'`, by continuity
+from the dense values of {lean}`R` ({name}`LinearMap.extendOfNorm`). It extends {lean}`P` exactly
+when {lean}`P` satisfies an a priori estimate $`\|R' (P u)\| \le C \|R u\|`
+({forward}`LinearMap.rangeClosureExtension_toRangeClosure`), and it is then the unique continuous
+extension ({forward}`LinearMap.rangeClosureExtension_eq`). -/
 def rangeClosureExtension (R' : D' →ₗ[𝕜] H') (P : D →ₗ[𝕜] D') :
     R.rangeClosure →L[𝕜] R'.rangeClosure :=
   (R'.toRangeClosure ∘ₗ P).extendOfNorm R.toRangeClosure
 
 variable {R' : D' →ₗ[𝕜] H'} {P : D →ₗ[𝕜] D'}
 
-/-- An operator satisfying an a priori estimate `‖R' (P u)‖ ≤ C ‖R u‖` is extended by
-`LinearMap.rangeClosureExtension`. -/
+/-- An operator satisfying an a priori estimate $`\|R' (P u)\| \le C \|R u\|` is extended by
+{name}`LinearMap.rangeClosureExtension`. -/
 theorem rangeClosureExtension_toRangeClosure (hP : ∃ C, ∀ u, ‖R' (P u)‖ ≤ C * ‖R u‖) (u : D) :
     R.rangeClosureExtension R' P (R.toRangeClosure u) = R'.toRangeClosure (P u) :=
   extendOfNorm_eq R.denseRange_toRangeClosure
     (by simpa only [comp_apply, norm_toRangeClosure] using hP) u
 
-/-- The a priori estimate `‖R' (P u)‖ ≤ C ‖R u‖` persists for the extension of `P`. -/
+/-- The a priori estimate $`\|R' (P u)\| \le C \|R u\|` persists for the extension of {lean}`P`. -/
 theorem norm_rangeClosureExtension_apply_le {C : ℝ} (hP : ∀ u, ‖R' (P u)‖ ≤ C * ‖R u‖)
     (x : R.rangeClosure) : ‖R.rangeClosureExtension R' P x‖ ≤ C * ‖x‖ :=
   norm_extendOfNorm_apply_le R.denseRange_toRangeClosure C
     (by simpa only [comp_apply, norm_toRangeClosure] using hP) x
 
-/-- **Uniqueness of the extension.** A continuous linear map between the closures that agrees with
-`P` is the extension of `P`. No estimate is assumed: the continuity of `L` provides it. -/
+/-- *Uniqueness of the extension.* A continuous linear map between the closures that agrees with
+{lean}`P` is the extension of {lean}`P`. No estimate is assumed: the continuity of {lean}`L`
+provides it. -/
 theorem rangeClosureExtension_eq (L : R.rangeClosure →L[𝕜] R'.rangeClosure)
     (hL : ∀ u, L (R.toRangeClosure u) = R'.toRangeClosure (P u)) :
     R.rangeClosureExtension R' P = L :=
   extendOfNorm_unique R.denseRange_toRangeClosure ‖L‖
     (fun u ↦ by simpa only [comp_apply, ← hL] using L.le_opNorm _) L (LinearMap.ext hL)
 
-/-- The extension of the identity is the restriction of any continuous linear map `T` with
-`T (R u) = R' u`. -/
+/-- The extension of the identity is the restriction of any continuous linear map {lean}`T` with
+{lean}`∀ u, T (R u) = R' u`. -/
 theorem rangeClosureExtension_id {R' : D →ₗ[𝕜] H'} {T : H →L[𝕜] H'}
     (hT : ∀ u, T (R u) = R' u) :
     R.rangeClosureExtension R' LinearMap.id = R.rangeClosureMap R' T hT :=
@@ -238,7 +248,7 @@ theorem rangeClosureExtension_smul (a : 𝕜) (hP : ∃ C, ∀ u, ‖R' (P u)‖
   rangeClosureExtension_eq _ fun u ↦ by simp [rangeClosureExtension_toRangeClosure hP]
 
 variable [CompleteSpace H] in
-/-- The extension of the identity from the closure of the range of `R` to itself is the
+/-- The extension of the identity from the closure of the range of {lean}`R` to itself is the
 identity. -/
 @[simp]
 theorem rangeClosureExtension_id_self : R.rangeClosureExtension R LinearMap.id = 1 :=
@@ -246,8 +256,9 @@ theorem rangeClosureExtension_id_self : R.rangeClosureExtension R LinearMap.id =
 
 variable [CompleteSpace H'']
 
-/-- Following the extension of `P` by the restriction of a continuous linear map `T` with
-`T (R' v) = R'' v` gives the extension of `P` into the closure of the range of `R''`. -/
+/-- Following the extension of {lean}`P` by the restriction of a continuous linear map {lean}`T`
+with {lean}`∀ v, T (R' v) = R'' v` gives the extension of {lean}`P` into the closure of the range of
+{lean}`R''`. -/
 theorem rangeClosureMap_comp_rangeClosureExtension {R'' : D' →ₗ[𝕜] H''} {T : H' →L[𝕜] H''}
     (hT : ∀ v, T (R' v) = R'' v) (hP : ∃ C, ∀ u, ‖R' (P u)‖ ≤ C * ‖R u‖) :
     R'.rangeClosureMap R'' T hT ∘L R.rangeClosureExtension R' P =
@@ -256,8 +267,9 @@ theorem rangeClosureMap_comp_rangeClosureExtension {R'' : D' →ₗ[𝕜] H''} {
     rw [ContinuousLinearMap.comp_apply, rangeClosureExtension_toRangeClosure hP,
       rangeClosureMap_toRangeClosure]).symm
 
-/-- Precomposing the extension of `P` with the restriction of a continuous linear map `T` with
-`T (R₀ u) = R u` gives the extension of `P` from the closure of the range of `R₀`. -/
+/-- Precomposing the extension of {lean}`P` with the restriction of a continuous linear map
+{lean}`T` with {lean}`∀ u, T (R₀ u) = R u` gives the extension of {lean}`P` from the closure of the
+range of {lean}`R₀`. -/
 theorem rangeClosureExtension_comp_rangeClosureMap {H₀ : Type*} [NormedAddCommGroup H₀]
     [NormedSpace 𝕜 H₀] {R₀ : D →ₗ[𝕜] H₀} {T : H₀ →L[𝕜] H} (hT : ∀ u, T (R₀ u) = R u)
     (hP : ∃ C, ∀ u, ‖R' (P u)‖ ≤ C * ‖R u‖) :
@@ -266,7 +278,7 @@ theorem rangeClosureExtension_comp_rangeClosureMap {H₀ : Type*} [NormedAddComm
     rw [ContinuousLinearMap.comp_apply, rangeClosureMap_toRangeClosure,
       rangeClosureExtension_toRangeClosure hP]).symm
 
-/-- **The extension of a composition** is the composition of the extensions, when both operators
+/-- *The extension of a composition* is the composition of the extensions, when both operators
 satisfy a priori estimates. -/
 theorem rangeClosureExtension_comp {R'' : D'' →ₗ[𝕜] H''} {Q : D' →ₗ[𝕜] D''}
     (hQ : ∃ C, ∀ u, ‖R'' (Q u)‖ ≤ C * ‖R' u‖) (hP : ∃ C, ∀ u, ‖R' (P u)‖ ≤ C * ‖R u‖) :
@@ -281,10 +293,10 @@ theorem rangeClosureExtension_comp {R'' : D'' →ₗ[𝕜] H''} {Q : D' →ₗ[�
 variable [CompleteSpace H]
 
 variable (R) in
-/-- **Linear maps controlling each other have isomorphic range closures.** If `R` and `R'` out of
-the same space `D` satisfy `‖R' u‖ ≤ C ‖R u‖` and `‖R u‖ ≤ C' ‖R' u‖`, the closures of their
-ranges are isomorphic Banach spaces, through the isomorphism sending `R u` to `R' u`
-(`LinearMap.rangeClosureCongr_toRangeClosure`). -/
+/-- *Linear maps controlling each other have isomorphic range closures.* If {lean}`R` and {lean}`R'`
+out of the same space {lean}`D` satisfy $`\|R' u\| \le C \|R u\|` and $`\|R u\| \le C' \|R' u\|`,
+the closures of their ranges are isomorphic Banach spaces, through the isomorphism sending $`R(u)`
+to $`R'(u)` ({forward}`LinearMap.rangeClosureCongr_toRangeClosure`). -/
 def rangeClosureCongr (R' : D →ₗ[𝕜] H') (h : ∃ C, ∀ u, ‖R' u‖ ≤ C * ‖R u‖)
     (h' : ∃ C, ∀ u, ‖R u‖ ≤ C * ‖R' u‖) : R.rangeClosure ≃L[𝕜] R'.rangeClosure :=
   (LinearEquiv.refl 𝕜 D).extend R.toRangeClosure R'.toRangeClosure R.denseRange_toRangeClosure
@@ -303,7 +315,7 @@ theorem rangeClosureCongr_symm_toRangeClosure {R' : D →ₗ[𝕜] H'}
   rw [rangeClosureCongr, LinearEquiv.extend_symm_eq, LinearEquiv.refl_symm,
     LinearEquiv.refl_apply]
 
-/-- The isomorphism between the range closure of `R` and itself is the identity. -/
+/-- The isomorphism between the range closure of {lean}`R` and itself is the identity. -/
 @[simp]
 theorem rangeClosureCongr_self (h h' : ∃ C, ∀ u, ‖R u‖ ≤ C * ‖R u‖) :
     R.rangeClosureCongr R h h' = ContinuousLinearEquiv.refl 𝕜 _ :=

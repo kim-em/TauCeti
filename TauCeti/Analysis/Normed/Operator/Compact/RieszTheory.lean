@@ -11,72 +11,80 @@ import TauCeti.Analysis.Normed.Module.RieszLemma
 import TauCeti.Analysis.Normed.Operator.ClosedRange
 import TauCeti.Analysis.Normed.Operator.Compact.Eigenspace
 import TauCeti.LinearAlgebra.End.RangePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz theory for compact perturbations of the identity
 
-Let `K` be a compact operator on a normed space `X` over a nontrivially normed field `𝕜` and write
-`A = 1 - K`. This file proves three finiteness facts about `A`: its kernel is finite dimensional,
-its range is closed, and its cokernel is finite dimensional; the two finite-dimensionality
-statements need `𝕜` to be complete. Together they are the operator-theoretic half of
-the Riesz--Schauder theory. When `X` is a Banach space they make `A` a Fredholm operator
-(`TauCeti.isFredholm_one_sub`) and they upgrade Mathlib's spectral Fredholm alternative for compact
-operators to a statement about Fredholm operators. On a general normed space a Fredholm operator
-also needs `A` to be a strict map, which uses the lower bound
-`IsCompactOperator.exists_pos_mul_norm_le_of_disjoint_ker` below.
+Let $`K` be a compact operator on a normed space $`X` over a nontrivially normed field $`\mathbb{k}`
+and write $`A = 1 - K`. This file proves three finiteness facts about $`A`: its kernel is finite
+dimensional, its range is closed, and its cokernel is finite dimensional; the two
+finite-dimensionality statements need $`\mathbb{k}` to be complete. Together they are the
+operator-theoretic half of the Riesz--Schauder theory. When $`X` is a Banach space they make $`A` a
+Fredholm operator
+({name (scope := "TauCeti.Analysis.Fredholm.CompactPerturbation")}`TauCeti.isFredholm_one_sub`) and
+they upgrade Mathlib's spectral Fredholm alternative for compact operators to a statement about
+Fredholm operators. On a general normed space a Fredholm operator also needs $`A` to be a strict
+map, which uses the lower bound {forward}`IsCompactOperator.exists_pos_mul_norm_le_of_disjoint_ker`
+below.
 
 The stabilising range chain also gives Riesz's theorem
-`IsCompactOperator.surjective_one_sub_of_injective`: injectivity of `1 - K` implies surjectivity,
-without completeness assumptions.
+{forward}`IsCompactOperator.surjective_one_sub_of_injective`: injectivity of $`1 - K` implies
+surjectivity, without completeness assumptions.
 
-The kernel argument is `IsCompactOperator.finiteDimensional_eigenspace` at the eigenvalue `1`,
-and holds on any Hausdorff topological vector space. The closed-range argument uses the
-sequential criterion `ContinuousLinearMap.isClosed_range_of_exists_subseq_tendsto` from
-`TauCeti.Analysis.Normed.Operator.ClosedRange`. The cokernel argument uses the separation
-consequence `IsCompactOperator.exists_dist_lt_of_norm_le`.
+The kernel argument is {name}`IsCompactOperator.finiteDimensional_eigenspace` at the eigenvalue
+$`1`, and holds on any Hausdorff topological vector space. The closed-range argument uses the
+sequential criterion {name}`ContinuousLinearMap.isClosed_range_of_exists_subseq_tendsto` from
+{module}`TauCeti.Analysis.Normed.Operator.ClosedRange`. The cokernel argument uses the separation
+consequence {name}`IsCompactOperator.exists_dist_lt_of_norm_le`.
 
-* On `ker A` the operator `K` restricts to the identity, and a compact identity forces finite
+* On $`\ker A` the operator $`K` restricts to the identity, and a compact identity forces finite
   dimension.
-* For the range, if `A xₙ` converges and the `xₙ` are bounded, then along a subsequence on which
-  `K` converges the identity `x = A x + K x` makes `xₙ` converge in `X`. The sequential criterion
-  turns this into closedness of `range A`, choosing preimages almost as far from `ker A` as their
-  norm. No completeness of `X` or of `𝕜` is needed.
+* For the range, if $`A x_n` converges and the $`x_n` are bounded, then along a subsequence on which
+  $`K` converges the identity $`x = A(x) + K(x)` makes $`x_n` converge in $`X`. The sequential
+  criterion turns this into closedness of $`\operatorname{range} A`, choosing preimages almost as
+  far from $`\ker A` as their norm. No completeness of $`X` or of $`\mathbb{k}` is needed.
 * For the cokernel, run the classical Riesz argument on the decreasing chain of ranges
-  `range A ⊇ range A² ⊇ ⋯`. Each `Aⁿ` is again `1` minus a compact operator, so each of these
-  ranges is closed, and Riesz's lemma would otherwise produce a separated bounded sequence. Once
-  the chain stabilises at `p`, the finite-dimensional `ker (A ^ p)` and `range (A ^ p) ≤ range A`
-  together span `X`, so `ker (A ^ p)` surjects onto the cokernel.
+  $`\operatorname{range} A \supseteq \operatorname{range} A^2 \supseteq \cdots`. Each $`A^n` is
+  again $`1` minus a compact operator, so each of these ranges is closed, and Riesz's lemma would
+  otherwise produce a separated bounded sequence. Once the chain stabilises at $`p`, the
+  finite-dimensional $`\ker (A^p)` and $`\operatorname{range}(A^p) \le \operatorname{range} A`
+  together span $`X`, so $`\ker (A^p)` surjects onto the cokernel.
 
 ## Main declarations
 
-* `IsCompactOperator.exists_pos_mul_norm_le_of_disjoint_ker`: `1 - K` is bounded below on
+* {forward}`IsCompactOperator.exists_pos_mul_norm_le_of_disjoint_ker`: $`1 - K` is bounded below on
   any closed subspace meeting its kernel trivially.
-* `IsCompactOperator.isCompactOperator_one_sub_pow`: `1 - (1 - K) ^ n` is compact, so
-  every power of `1 - K` is again a compact perturbation of the identity. This holds for any
+* {forward}`IsCompactOperator.isCompactOperator_one_sub_pow`: $`1 - (1 - K)^n` is compact, so
+  every power of $`1 - K` is again a compact perturbation of the identity. This holds for any
   continuous endomorphism of a topological module.
-* `IsCompactOperator.finiteDimensional_ker_one_sub`: `ker (1 - K)` is finite dimensional. This
-  holds on any Hausdorff topological vector space.
-* `IsCompactOperator.finiteDimensional_ker_pow_one_sub`: `ker ((1 - K) ^ n)` is finite dimensional.
-* `IsCompactOperator.isClosed_range_one_sub`: `range (1 - K)` is closed; neither `X` nor `𝕜` need
-  be complete.
-* `IsCompactOperator.isClosed_range_pow_one_sub`: `range ((1 - K) ^ n)` is closed.
-* `IsCompactOperator.exists_succ_eq_of_descending_chain`: for compact `K` on a seminormed space over
-  a nontrivially normed field, a decreasing chain of subspaces, each closed in the previous one, on
-  which `1 - K` steps down the chain, cannot be strictly decreasing: `V (p + 1) = V p` for some
-  `p`.
-* `IsCompactOperator.exists_succ_eq_of_ascending_chain`: for compact `K` on a seminormed space over
-  a nontrivially normed field, an increasing chain of subspaces, each closed in the next one, on
-  which `K - μ n • 1` steps down the chain for scalars `μ n` bounded away from zero, cannot be
-  strictly increasing: `V (p + 1) = V p` for some `p`.
-* `IsCompactOperator.finiteDimensional_quotient_range_one_sub`: `X ⧸ range (1 - K)` is
-  finite dimensional.
-* `IsCompactOperator.surjective_one_sub_of_injective`: Riesz's theorem, an injective `1 - K` is
-  surjective.
-* `IsCompactOperator.bijective_one_sub_iff_injective`: so `1 - K` is bijective exactly when it is
-  injective.
+* {forward}`IsCompactOperator.finiteDimensional_ker_one_sub`: $`\ker (1 - K)` is finite dimensional.
+  This holds on any Hausdorff topological vector space.
+* {forward}`IsCompactOperator.finiteDimensional_ker_pow_one_sub`: $`\ker ((1 - K)^n)` is finite
+  dimensional.
+* {forward}`IsCompactOperator.isClosed_range_one_sub`: $`\operatorname{range}(1 - K)` is closed;
+  neither $`X` nor $`\mathbb{k}` need be complete.
+* {forward}`IsCompactOperator.isClosed_range_pow_one_sub`: $`\operatorname{range}((1 - K)^n)` is
+  closed.
+* {forward}`IsCompactOperator.exists_succ_eq_of_descending_chain`: for compact $`K` on a seminormed
+  space over a nontrivially normed field, a decreasing chain of subspaces, each closed in the
+  previous one, on which $`1 - K` steps down the chain, cannot be strictly decreasing:
+  $`V(p + 1) = V(p)` for some $`p`.
+* {forward}`IsCompactOperator.exists_succ_eq_of_ascending_chain`: for compact $`K` on a seminormed
+  space over a nontrivially normed field, an increasing chain of subspaces, each closed in the next
+  one, on which $`K - \mu n \cdot 1` steps down the chain for scalars $`\mu n` bounded away from
+  zero, cannot be strictly increasing: $`V(p + 1) = V(p)` for some $`p`.
+* {forward}`IsCompactOperator.finiteDimensional_quotient_range_one_sub`:
+  $`X / \operatorname{range}(1 - K)` is finite dimensional.
+* {forward}`IsCompactOperator.surjective_one_sub_of_injective`: Riesz's theorem, an injective
+  $`1 - K` is surjective.
+* {forward}`IsCompactOperator.bijective_one_sub_iff_injective`: so $`1 - K` is bijective exactly
+  when it is injective.
 
 The argument is the classical Riesz theory of compact operators; see, for example, Conway,
-*A Course in Functional Analysis*, Chapter VI, Section 5, or Rudin, *Functional Analysis*,
+_A Course in Functional Analysis_, Chapter VI, Section 5, or Rudin, _Functional Analysis_,
 Chapter 4.
 -/
 
@@ -129,12 +137,12 @@ variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜]
 variable [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 variable {K : X →L[𝕜] X}
 
-/-- Let `K` be a compact operator on a seminormed space over a nontrivially normed field. A
-decreasing chain of subspaces, each closed in the previous one and stable under `1 - K` in the
-sense that `1 - K` carries the `n`-th one into the `(n + 1)`-st, cannot be strictly decreasing:
-`V (p + 1) = V p` for some `p`. For a chain of closed subspaces
-`hV : ∀ n, IsClosed (V n : Set X)`, the closedness hypothesis is
-`fun n ↦ (hV (n + 1)).preimage continuous_subtypeVal`. -/
+/-- Let {lean}`K` be a compact operator on a seminormed space over a nontrivially normed field. A
+decreasing chain of subspaces, each closed in the previous one and stable under $`1 - K` in the
+sense that $`1 - K` carries the $`n`-th one into the $`(n + 1)`-st, cannot be strictly decreasing:
+$`V(p + 1) = V(p)` for some $`p`. For a chain of closed subspaces
+{lean}`∀ n, IsClosed (V n : Set X)`, say hV,, the closedness hypothesis is {name}`IsClosed.preimage`
+applied, for each $`n`, to $`hV(n + 1)` and {name}`continuous_subtypeVal`. -/
 theorem _root_.IsCompactOperator.exists_succ_eq_of_descending_chain (hK : IsCompactOperator K)
     {V : ℕ → Submodule 𝕜 X} (hmono : ∀ n, V (n + 1) ≤ V n)
     (hclosed : ∀ n, IsClosed (((↑) : V n → X) ⁻¹' V (n + 1)))
@@ -158,12 +166,13 @@ theorem _root_.IsCompactOperator.exists_succ_eq_of_descending_chain (hK : IsComp
   rw [dist_eq_norm] at hlt
   exact (key m n hmn).not_gt hlt
 
-/-- Let `K` be a compact operator on a seminormed space over a nontrivially normed field, and let
-`μ n` be scalars with `ε ≤ ‖μ n‖` for a fixed `ε > 0`. An increasing chain of subspaces, each
-closed in the next one, such that `K - μ n • 1` carries the `(n + 1)`-st one into the `n`-th,
-cannot be strictly increasing: `V (p + 1) = V p` for some `p`. For a chain of closed subspaces
-`hV : ∀ n, IsClosed (V n : Set X)`, the closedness hypothesis is
-`fun n ↦ (hV n).preimage continuous_subtypeVal`. -/
+/-- Let {lean}`K` be a compact operator on a seminormed space over a nontrivially normed field, and
+let $`\mu n` be scalars with $`\varepsilon \le \|\mu n\|` for a fixed $`\varepsilon > 0`. An
+increasing chain of subspaces, each closed in the next one, such that $`K - \mu n \cdot 1` carries
+the $`(n + 1)`-st one into the $`n`-th, cannot be strictly increasing: $`V(p + 1) = V(p)` for some
+$`p`. For a chain of closed subspaces {lean}`∀ n, IsClosed (V n : Set X)`, say hV,, the closedness
+hypothesis is {name}`IsClosed.preimage` applied, for each $`n`, to $`hV(n)` and
+{name}`continuous_subtypeVal`. -/
 theorem _root_.IsCompactOperator.exists_succ_eq_of_ascending_chain (hK : IsCompactOperator K)
     {V : ℕ → Submodule 𝕜 X} {μ : ℕ → 𝕜} {ε : ℝ} (hε : 0 < ε) (hμ : ∀ n, ε ≤ ‖μ n‖)
     (hmono : ∀ n, V n ≤ V (n + 1)) (hclosed : ∀ n, IsClosed (((↑) : V (n + 1) → X) ⁻¹' V n))
@@ -200,8 +209,8 @@ variable {K : X →L[𝕜] X}
 
 namespace IsCompactOperator
 
-/-- A bounded sequence whose `(1 - K)`-images tend to `z` has a subsequence converging to a point
-`y` with `(1 - K) y = z`. -/
+/-- A bounded sequence whose $`(1 - K)`-images tend to {lean}`z` has a subsequence converging to a
+point $`y` with $`(1 - K)(y) = z`. -/
 private theorem _root_.IsCompactOperator.exists_subseq_tendsto_one_sub_apply_eq
     (hK : IsCompactOperator K) {R : ℝ} {v : ℕ → X} (hvle : ∀ n, ‖v n‖ ≤ R) {z : X}
     (hAtendsto : Tendsto (fun n => (1 - K : X →L[𝕜] X) (v n)) atTop (𝓝 z)) :
@@ -215,9 +224,9 @@ private theorem _root_.IsCompactOperator.exists_subseq_tendsto_one_sub_apply_eq
   exact ⟨z + y, ψ, hψ, hvsub,
     tendsto_nhds_unique (((1 - K : X →L[𝕜] X).continuous.tendsto (z + y)).comp hvsub) hAψ⟩
 
-/-- On a closed subspace `M` meeting `ker (1 - K)` only in `0`, the operator `1 - K` is bounded
-below. Unlike the general compact-error estimate theorem, this does not require a complete
-domain: the identity `x = (1 - K) x + K x` supplies the subsequential limit in `X`. -/
+/-- On a closed subspace {lean}`M` meeting $`\ker (1 - K)` only in $`0`, the operator $`1 - K` is
+bounded below. Unlike the general compact-error estimate theorem, this does not require a complete
+domain: the identity $`x = (1 - K)(x) + K(x)` supplies the subsequential limit in {lean}`X`. -/
 theorem _root_.IsCompactOperator.exists_pos_mul_norm_le_of_disjoint_ker (hK : IsCompactOperator K)
     {M : Submodule 𝕜 X} (hM : IsClosed (M : Set X))
     (hdisj : Disjoint (LinearMap.ker ((1 - K : X →L[𝕜] X) : X →ₗ[𝕜] X)) M) :
@@ -246,7 +255,7 @@ theorem _root_.IsCompactOperator.exists_pos_mul_norm_le_of_disjoint_ker (hK : Is
   rw [hy0, norm_zero] at hyge
   exact hyge.not_gt (by positivity)
 
-/-- A compact perturbation of the identity has closed range. Neither `X` nor the scalar field
+/-- A compact perturbation of the identity has closed range. Neither {lean}`X` nor the scalar field
 needs to be complete. -/
 theorem _root_.IsCompactOperator.isClosed_range_one_sub (hK : IsCompactOperator K) :
     IsClosed (LinearMap.range ((1 - K : X →L[𝕜] X) : X →ₗ[𝕜] X) : Set X) :=
@@ -298,8 +307,8 @@ theorem _root_.IsCompactOperator.finiteDimensional_quotient_range_one_sub [Compl
   have hkerfin := hK.finiteDimensional_ker_pow_one_sub p
   exact Submodule.FG.cofg_of_codisjoint hcod (Module.Finite.iff_fg.mp hkerfin)
 
-/-- **Riesz's theorem.** An injective compact perturbation of the identity is surjective. Neither
-`X` nor the scalar field needs to be complete. -/
+/-- *Riesz's theorem.* An injective compact perturbation of the identity is surjective. Neither
+{lean}`X` nor the scalar field needs to be complete. -/
 theorem _root_.IsCompactOperator.surjective_one_sub_of_injective (hK : IsCompactOperator K)
     (hinj : Function.Injective (1 - K : X →L[𝕜] X)) :
     Function.Surjective (1 - K : X →L[𝕜] X) := by

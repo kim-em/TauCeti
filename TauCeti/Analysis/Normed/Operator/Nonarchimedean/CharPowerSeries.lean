@@ -7,27 +7,33 @@ module
 
 public import TauCeti.Analysis.Matrix.FiniteCompression
 public import TauCeti.Analysis.Normed.Operator.RowCompact.Sequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of Fredholm series in operator norm
 
-A norm-convergent family of operators on `C₀(I, R)` whose entries share a null row majorant
-has determinants converging in every positive-radius Gauss norm; in particular so does a
-norm-convergent sequence of row-compact operators. This continuity permits finite determinant
-identities to pass to limits of row-compact operators. The finite identities apply to output
-truncations `π_S ∘ u` to a finite set `S` of coordinates, whose determinant is the polynomial
-determinant of the finite block of `u` on `S`
-(`ContinuousLinearMap.charPowerSeries_matrixCoeff_indicatorCLM_comp`). For a polynomial `B` with
-`B(0) = 0`, the determinant of `B(π_S ∘ u)` is likewise the polynomial `det (1 - X B(A))`
-(`ContinuousLinearMap.charPowerSeries_matrixCoeff_aeval_indicatorCLM_comp`).
+A norm-convergent family of operators on $`C_0(I, R)` whose entries share a null row majorant has
+determinants converging in every positive-radius Gauss norm; in particular so does a norm-convergent
+sequence of row-compact operators. This continuity permits finite determinant identities to pass to
+limits of row-compact operators. The finite identities apply to output truncations $`\pi_S \circ u`
+to a finite set $`S` of coordinates, whose determinant is the polynomial determinant of the finite
+block of $`u` on $`S`
+({forward}`ContinuousLinearMap.charPowerSeries_matrixCoeff_indicatorCLM_comp`). For a polynomial
+$`B` with $`B(0) = 0`, the determinant of $`B(\pi_S \circ u)` is likewise the polynomial
+$`\det(1 - X B(A))`
+({forward}`ContinuousLinearMap.charPowerSeries_matrixCoeff_aeval_indicatorCLM_comp`).
 
-The determinant is `u.matrixCoeff.charPowerSeries`.
-Scalars may be complete ultrametric norm-one Tate rings, not just fields.
+The determinant is
+{name (scope := "TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Basic")}`Matrix.charPowerSeries`
+of the {name}`ContinuousLinearMap.matrixCoeff` of $`u`. Scalars may be complete ultrametric norm-one
+Tate rings, not just fields.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
 -/
 
 public section
@@ -40,9 +46,9 @@ open scoped ZeroAtInfty
 variable {I R : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq I]
   [NormedCommRing R]
 
-/-- The determinant of the output truncation `π_S ∘ u` to a finite set `S` is the polynomial
-`det (1 - X A)` for the finite block `A` of the matrix of `u` on `S`, since the rows of
-`π_S ∘ u` outside `S` vanish. -/
+/-- The determinant of the output truncation $`\pi_S \circ u` to a finite set {lean}`S` is the
+polynomial $`\det(1 - X(A))` for the finite block $`A` of the matrix of {lean}`u` on {lean}`S`,
+since the rows of $`\pi_S \circ u` outside {lean}`S` vanish. -/
 theorem charPowerSeries_matrixCoeff_indicatorCLM_comp (S : Finset I)
     (u : C₀(I, R) →L[R] C₀(I, R)) :
     ((indicatorCLM R (S : Set I)).comp u).matrixCoeff.charPowerSeries =
@@ -55,9 +61,9 @@ theorem charPowerSeries_matrixCoeff_indicatorCLM_comp (S : Finset I)
   rw [hmatrix, TauCeti.charPowerSeries_outputTruncation]
 
 open Polynomial in
-/-- **Spectral mapping for an output truncation.** If `B(0) = 0`, the Fredholm determinant of
-`B(π_S ∘ u)` is the polynomial `det (1 - T B(A))` for the block `A` of `u` on `S`, since the rows
-of `B(π_S ∘ u)` outside `S` vanish. -/
+/-- *Spectral mapping for an output truncation.* If $`B(0) = 0`, the Fredholm determinant of
+$`B(\pi_S \circ u)` is the polynomial $`\det(1 - T B(A))` for the block $`A` of {lean}`u` on
+{lean}`S`, since the rows of $`B(\pi_S \circ u)` outside {lean}`S` vanish. -/
 theorem charPowerSeries_matrixCoeff_aeval_indicatorCLM_comp (S : Finset I)
     (u : C₀(I, R) →L[R] C₀(I, R)) {B : R[X]} (hB0 : B.coeff 0 = 0) :
     (aeval ((indicatorCLM R (S : Set I)).comp u) B).matrixCoeff.charPowerSeries =
@@ -87,9 +93,9 @@ variable {I R : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq I]
   [NormedCommRing R] [IsUltrametricDist R] [NormedRing.IsTate R]
   {u : C₀(I, R) →L[R] C₀(I, R)} {v : ℕ → C₀(I, R) →L[R] C₀(I, R)}
 
-/-- If operators `w a` on `C₀(I, R)` converge in operator norm to `w₀`, and all their entries
-are bounded by a common null row majorant `r`, then their Fredholm series converge in Gauss norm
-at every positive radius. -/
+/-- If operators $`w(a)` on $`C_0(I, R)` converge in operator norm to {lean}`w₀`, and all their
+entries are bounded by a common null row majorant {lean}`r`, then their Fredholm series converge in
+Gauss norm at every positive radius. -/
 theorem tendsto_gaussNorm_charPowerSeries_sub_charPowerSeries_of_tendsto_ringOpNorm_of_le
     [CompleteSpace R] {α : Type*} {l : Filter α}
     {w : α → C₀(I, R) →L[R] C₀(I, R)} {w₀ : C₀(I, R) →L[R] C₀(I, R)} {r : I → ℝ}

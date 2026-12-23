@@ -10,66 +10,76 @@ public import TauCeti.Analysis.Normed.Operator.RingOpNorm
 public import TauCeti.Topology.MetricSpace.Algebra
 import Mathlib.Topology.Baire.CompleteMetrizable
 import TauCeti.Topology.Algebra.OpenMapping.Henkel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative mapping theorems over Tate rings
 
-`TauCeti.HasZeroSequenceOfUnits.isOpenMap` proves Henkel's topological open mapping theorem for
-surjective equivariant additive maps out of a complete first-countable uniform additive group into
-a `T₀` Baire target over any scalar ring admitting a zero sequence of units. When the scalar ring is
-a Tate normed ring (`TauCeti.NormedRing.IsTate`), the powers of a multiplicative pseudo-uniformiser
-supply that zero sequence of units, and exact scaling by integer powers of the pseudo-uniformiser
-turns topological openness into quantitative linear preimage bounds.
+{name}`TauCeti.HasZeroSequenceOfUnits.isOpenMap` proves Henkel's topological open mapping theorem
+for surjective equivariant additive maps out of a complete first-countable uniform additive group
+into a $`T_0` Baire target over any scalar ring admitting a zero sequence of units. When the scalar
+ring is a Tate normed ring ({name}`TauCeti.NormedRing.IsTate`), the powers of a multiplicative
+pseudo-uniformiser supply that zero sequence of units, and exact scaling by integer powers of the
+pseudo-uniformiser turns topological openness into quantitative linear preimage bounds.
 
 This file develops those quantitative mapping theorems and their finite-free consequences over any
-Tate seminormed ring `R` (no commutativity or ultrametric hypothesis on `R` is needed):
+Tate seminormed ring $`R` (no commutativity or ultrametric hypothesis on $`R` is needed):
 
-* **Quantitative preimage bounds from openness**: if `ϖ` is a multiplicative pseudo-uniformiser on
-  `R` and the image of `ball (0 : M) R₀` under `f : M →ₗ[R] N` contains `ball (0 : N) δ` with
-  `‖(ϖ.unit : R)‖ ^ k < δ`, then `f` is surjective onto the normed module `N` and every `y : N`
-  admits a preimage `x` with `‖x‖ ≤ R₀ * (‖(ϖ.unit : R)‖ ^ (k + 1))⁻¹ * ‖y‖`
-  (`TauCeti.NormedRing.PseudoUniformizer.exists_preimage_norm_le_of_ball_subset`). Consequently,
-  any open linear map into a normed module over a Tate ring is surjective with a linear preimage
-  bound (`LinearMap.exists_preimage_norm_le_of_isOpenMap`).
-* **Quantitative Banach open mapping**: a surjective continuous linear map `f : M →L[R] N` from a
+* *Quantitative preimage bounds from openness*: if $`\varpi` is a multiplicative pseudo-uniformiser
+  on $`R` and the image of $`\operatorname{ball}(0 : M, R_0)` under an $`R`-linear map
+  $`f \colon M \to N` contains $`\operatorname{ball}(0 : N, \delta)` with $`\|\varpi\|^{k} < \delta`
+  (norm of the unit underlying $`\varpi`), then $`f` is surjective onto the normed module $`N` and
+  every $`y : N` admits a preimage $`x` with
+  $`\|x\| \le R_0 \cdot (\|\varpi\|^{k+1})^{-1} \cdot \|y\|`
+  ({forward}`TauCeti.NormedRing.PseudoUniformizer.exists_preimage_norm_le_of_ball_subset`).
+  Consequently, any open linear map into a normed module over a Tate ring is surjective with a
+  linear preimage bound ({forward}`LinearMap.exists_preimage_norm_le_of_isOpenMap`).
+* *Quantitative Banach open mapping*: a surjective continuous linear map $`f \colon M \to N` from a
   complete seminormed module to a complete normed module over a Tate ring is an open
-  quotient map and admits a constant `C > 0` such that every `y : N` lifts to `x : M` with
-  `‖x‖ ≤ C * ‖y‖` (`ContinuousLinearMap.exists_preimage_norm_le_of_isTate`).
-* **Closed-range strictness and antilipschitz criteria**: a continuous linear map with closed range
+  quotient map and admits a constant $`C > 0` such that every $`y : N` lifts to $`x : M` with
+  $`\|x\| \le C \cdot \|y\|` ({forward}`ContinuousLinearMap.exists_preimage_norm_le_of_isTate`).
+* *Closed-range strictness and antilipschitz criteria*: a continuous linear map with closed range
   from a complete seminormed module to a complete normed module over a Tate ring
   is strict and admits linear preimage bounds on its range; if it is also injective, it is
-  antilipschitz and induces a `ContinuousLinearEquiv` onto its range
-  (`ContinuousLinearMap.isClosed_range_iff_antilipschitz_of_injective_of_isTate`,
-  `ContinuousLinearMap.equivRangeOfIsTate`).
-* **Bounded inverse and closed graph theorems** packaged for `ContinuousLinearEquiv` and
-  `ContinuousLinearMap` over Tate rings (`LinearEquiv.toContinuousLinearEquivOfContinuousOfIsTate`,
-  `ContinuousLinearEquiv.ofBijectiveOfIsTate`, `ContinuousLinearMap.isUnit_iff_bijective_of_isTate`,
-  `LinearMap.continuous_of_isClosed_graph_of_isTate`,
-  `LinearMap.continuous_of_seq_closed_graph_of_isTate`,
-  `ContinuousLinearMap.ofIsClosedGraphOfIsTate`, and
-  `ContinuousLinearMap.ofSeqClosedGraphOfIsTate`).
-* **Quantitative finite spanning**: any finite family `v : ι → N` satisfying
-  `Submodule.span R (Set.range v) = ⊤` in a complete normed module over a complete
-  Tate ring admits a constant `C > 0`
-  representing every `y : N` as `∑ i, c i • v i` with `‖c‖ ≤ C * ‖y‖`
-  (`TauCeti.exists_linearCombination_eq_and_norm_le`).
+  antilipschitz and induces a {name}`ContinuousLinearEquiv` onto its range
+  ({forward}`ContinuousLinearMap.isClosed_range_iff_antilipschitz_of_injective_of_isTate`,
+  {forward}`ContinuousLinearMap.equivRangeOfIsTate`).
+* *Bounded inverse and closed graph theorems* packaged for {name}`ContinuousLinearEquiv` and
+  {name}`ContinuousLinearMap` over Tate rings
+  ({forward}`LinearEquiv.toContinuousLinearEquivOfContinuousOfIsTate`,
+  {forward}`ContinuousLinearEquiv.ofBijectiveOfIsTate`,
+  {forward}`ContinuousLinearMap.isUnit_iff_bijective_of_isTate`,
+  {forward}`LinearMap.continuous_of_isClosed_graph_of_isTate`,
+  {forward}`LinearMap.continuous_of_seq_closed_graph_of_isTate`,
+  {forward}`ContinuousLinearMap.ofIsClosedGraphOfIsTate`, and
+  {forward}`ContinuousLinearMap.ofSeqClosedGraphOfIsTate`).
+* *Quantitative finite spanning*: any finite family $`v : \iota \to N` satisfying
+  $`\operatorname{span}_R(\operatorname{range}(v)) = \top` in a complete normed module over a
+  complete Tate ring admits a constant $`C > 0` representing every $`y : N` as
+  $`\sum_i c(i) \bullet v(i)` with $`\|c\| \le C \cdot \|y\|`
+  ({forward}`TauCeti.exists_linearCombination_eq_and_norm_le`).
 
-The API and the bounded-inverse, range-equivalence, bijective-map, unit and closed-graph
-packaging are adapted from `Mathlib/Analysis/Normed/Operator/Banach.lean`, in particular
-`LinearEquiv.continuous_symm`, `LinearEquiv.toContinuousLinearEquivOfContinuous`,
-`ContinuousLinearMap.equivRange`,
-`ContinuousLinearMap.isClosed_range_iff_antilipschitz_of_injective`,
-`ContinuousLinearEquiv.ofBijective`, `ContinuousLinearMap.isUnit_iff_bijective`,
-`ContinuousLinearMap.ofIsClosedGraph` and `ContinuousLinearMap.ofSeqClosedGraph`.
+The API and the bounded-inverse, range-equivalence, bijective-map, unit and closed-graph packaging
+are adapted from {module}`Mathlib.Analysis.Normed.Operator.Banach`, in particular
+{name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`LinearEquiv.continuous_symm`,
+{name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`LinearEquiv.toContinuousLinearEquivOfContinuous`,
+{name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`ContinuousLinearMap.equivRange`,
+{name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`ContinuousLinearMap.isClosed_range_iff_antilipschitz_of_injective`,
+{name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`ContinuousLinearEquiv.ofBijective`,
+{name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`ContinuousLinearMap.isUnit_iff_bijective`,
+{name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`ContinuousLinearMap.ofIsClosedGraph` and
+{name (scope := "Mathlib.Analysis.Normed.Operator.Banach")}`ContinuousLinearMap.ofSeqClosedGraph`.
 
 ## References
 
-* K. Buzzard, *The Analytic Continuation of p-adic Modular Forms* (eigenbook), §2.
-* L. Henkel, *An Open Mapping Theorem for rings which have a zero sequence of units*,
+* K. Buzzard, _The Analytic Continuation of p-adic Modular Forms_ (eigenbook), §2.
+* L. Henkel, _An Open Mapping Theorem for rings which have a zero sequence of units_,
   arXiv:1407.5647.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §8.
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §8.
 -/
 
 public section
@@ -83,10 +93,10 @@ variable {R M N : Type*} [SeminormedRing R]
   [SeminormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
   [NormedAddCommGroup N] [Module R N] [IsBoundedSMul R N]
 
-/-- **Quantitative preimage bound from ball containment.** If `ϖ` is a multiplicative
-pseudo-uniformiser on `R`, `‖(ϖ.unit : R)‖ ^ k < δ`, and `ball (0 : N) δ ⊆ f '' ball (0 : M) R₀`,
-then every `y : N` admits `x : M` with `f x = y` and
-`‖x‖ ≤ R₀ * (‖(ϖ.unit : R)‖ ^ (k + 1))⁻¹ * ‖y‖`. -/
+/-- *Quantitative preimage bound from ball containment.* If {lean}`ϖ` is a multiplicative
+pseudo-uniformiser on {lean}`R`, {lean}`‖(ϖ.unit : R)‖ ^ k < δ`, and
+{lean}`ball (0 : N) δ ⊆ f '' ball (0 : M) R₀`, then every $`y : N` admits $`x : M` with $`f(x) = y`
+and $`\|x\| \le R_0 \cdot (\|\varpi\|^{k+1})^{-1} \cdot \|y\|`. -/
 theorem exists_preimage_norm_le_of_ball_subset (ϖ : PseudoUniformizer R) (f : M →ₗ[R] N)
     {δ R₀ : ℝ} (k : ℤ) (hδ : ‖(ϖ.unit : R)‖ ^ k < δ)
     (hball : ball (0 : N) δ ⊆ f '' ball (0 : M) R₀) (y : N) :
@@ -120,9 +130,9 @@ variable {R M N : Type*} [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
   [SeminormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
   [NormedAddCommGroup N] [Module R N] [IsBoundedSMul R N]
 
-/-- If the image of the unit ball under `f : M →ₗ[R] N` is a neighbourhood of `0` in a normed
-module `N` over a Tate ring `R`, then `f` is surjective and admits a constant `C > 0` such that
-every `y : N` lifts to `x : M` with `‖x‖ ≤ C * ‖y‖`. -/
+/-- If the image of the unit ball under {lean}`f : M →ₗ[R] N` is a neighbourhood of $`0` in a normed
+module {lean}`N` over a Tate ring {lean}`R`, then {lean}`f` is surjective and admits a constant
+$`C > 0` such that every $`y : N` lifts to $`x : M` with $`\|x\| \le C \cdot \|y\|`. -/
 theorem exists_preimage_norm_le_of_nhds_zero (f : M →ₗ[R] N)
     (hnhds : f '' ball (0 : M) 1 ∈ 𝓝 (0 : N)) :
     ∃ C > 0, ∀ y : N, ∃ x : M, f x = y ∧ ‖x‖ ≤ C * ‖y‖ := by
@@ -135,7 +145,7 @@ theorem exists_preimage_norm_le_of_nhds_zero (f : M →ₗ[R] N)
   exact ϖ.exists_preimage_norm_le_of_ball_subset f k (by simpa using hk) hball y
 
 /-- Any open linear map into a normed module over a Tate ring is surjective and admits a linear
-preimage bound `‖x‖ ≤ C * ‖y‖` with `C > 0`. -/
+preimage bound $`\|x\| \le C \cdot \|y\|` with $`C > 0`. -/
 theorem exists_preimage_norm_le_of_isOpenMap (f : M →ₗ[R] N) (hopen : IsOpenMap f) :
     ∃ C > 0, ∀ y : N, ∃ x : M, f x = y ∧ ‖x‖ ≤ C * ‖y‖ :=
   f.exists_preimage_norm_le_of_nhds_zero <|
@@ -150,7 +160,7 @@ variable {R M N : Type*} [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
   [Module R M] [IsBoundedSMul R M]
   [NormedAddCommGroup N] [CompleteSpace N] [Module R N] [IsBoundedSMul R N]
 
-/-- **Open Mapping Theorem for normed modules over a Tate ring.**
+/-- *Open Mapping Theorem for normed modules over a Tate ring.*
 A surjective continuous linear map from a complete seminormed module to a complete
 normed module over a Tate ring is an open map. -/
 theorem isOpenMap_of_isTate (f : M →ₗ[R] N) (hf : Continuous f) (hsurj : Surjective f) :
@@ -158,9 +168,9 @@ theorem isOpenMap_of_isTate (f : M →ₗ[R] N) (hf : Continuous f) (hsurj : Sur
   TauCeti.HasZeroSequenceOfUnits.isOpenMap f hsurj hf.continuousAt
     fun _ ↦ (continuous_id.smul continuous_const).continuousAt
 
-/-- **Quantitative Open Mapping Theorem** for linear maps over a Tate ring: every surjective
-continuous linear map from a complete seminormed module to a complete normed module
-admits a constant `C > 0` such that every `y : N` lifts to `x : M` with `‖x‖ ≤ C * ‖y‖`. -/
+/-- *Quantitative Open Mapping Theorem* for linear maps over a Tate ring: every surjective
+continuous linear map from a complete seminormed module to a complete normed module admits a
+constant $`C > 0` such that every $`y : N` lifts to $`x : M` with $`\|x\| \le C \cdot \|y\|`. -/
 theorem exists_preimage_norm_le_of_surjective (f : M →ₗ[R] N) (hf : Continuous f)
     (hsurj : Surjective f) :
     ∃ C > 0, ∀ y : N, ∃ x : M, f x = y ∧ ‖x‖ ≤ C * ‖y‖ :=
@@ -177,7 +187,7 @@ variable {R M N : Type*} [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
   [Module R M] [IsBoundedSMul R M]
   [NormedAddCommGroup N] [CompleteSpace N] [Module R N] [IsBoundedSMul R N]
 
-/-- **Bounded Inverse Theorem** for linear equivalences over a Tate ring: the inverse of a
+/-- *Bounded Inverse Theorem* for linear equivalences over a Tate ring: the inverse of a
 continuous linear equivalence from a complete seminormed module to a complete normed
 module is continuous. -/
 theorem continuous_symm_of_isTate (e : M ≃ₗ[R] N) (he : Continuous e) :
@@ -185,8 +195,8 @@ theorem continuous_symm_of_isTate (e : M ≃ₗ[R] N) (he : Continuous e) :
   continuous_def.mpr fun s hs ↦
     e.toEquiv.image_eq_preimage_symm s ▸ e.toLinearMap.isOpenMap_of_isTate he e.surjective s hs
 
-/-- Promote a continuous linear equivalence `e : M ≃ₗ[R] N` from a complete seminormed
-module to a complete normed module over a Tate ring to a bundled `ContinuousLinearEquiv`. -/
+/-- Promote a continuous linear equivalence {lean}`e : M ≃ₗ[R] N` from a complete seminormed
+module to a complete normed module over a Tate ring to a bundled {name}`ContinuousLinearEquiv`. -/
 def toContinuousLinearEquivOfContinuousOfIsTate (e : M ≃ₗ[R] N) (he : Continuous e) :
     M ≃L[R] N where
   toLinearEquiv := e
@@ -231,7 +241,7 @@ variable {R M N : Type*} [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
   [Module R M] [IsBoundedSMul R M]
   [NormedAddCommGroup N] [CompleteSpace N] [Module R N] [IsBoundedSMul R N]
 
-/-- **Bounded Inverse Theorem**: a bijective continuous linear map from a complete
+/-- *Bounded Inverse Theorem*: a bijective continuous linear map from a complete
 seminormed module to a complete normed module over a Tate ring is a continuous linear
 equivalence. -/
 noncomputable def ofBijectiveOfIsTate (f : M →L[R] N) (hf : Bijective f) :
@@ -285,16 +295,17 @@ theorem isQuotientMap_of_isTate (f : M →L[R] N) (hsurj : Surjective f) : IsQuo
   TauCeti.HasZeroSequenceOfUnits.isQuotientMap f hsurj f.continuous.continuousAt
     fun _ ↦ (continuous_id.smul continuous_const).continuousAt
 
-/-- **Quantitative Open Mapping Theorem**: for a surjective continuous linear map `f : M →L[R] N`
-from a complete seminormed module to a complete normed module over a Tate ring, there
-exists `C > 0` such that every `y : N` lifts to `x : M` with `‖x‖ ≤ C * ‖y‖`. -/
+/-- *Quantitative Open Mapping Theorem*: for a surjective continuous linear map
+{lean}`f : M →L[R] N` from a complete seminormed module to a complete normed module over a Tate
+ring, there exists $`C > 0` such that every $`y : N` lifts to $`x : M` with
+$`\|x\| \le C \cdot \|y\|`. -/
 theorem exists_preimage_norm_le_of_isTate (f : M →L[R] N) (hsurj : Surjective f) :
     ∃ C > 0, ∀ y : N, ∃ x : M, f x = y ∧ ‖x‖ ≤ C * ‖y‖ :=
   f.toLinearMap.exists_preimage_norm_le_of_surjective f.continuous hsurj
 
-/-- A continuous linear map `f : M →L[R] N` with closed range from a complete
+/-- A continuous linear map {lean}`f : M →L[R] N` with closed range from a complete
 seminormed module to a complete normed module over a Tate ring is a strict morphism
-(`Topology.IsStrictMap`). -/
+({name}`Topology.IsStrictMap`). -/
 theorem isStrictMap_of_isClosed_range_of_isTate (f : M →L[R] N)
     (hclosed : IsClosed (Set.range f)) : Topology.IsStrictMap f :=
   f.toLinearMap.isStrictMap_of_isClosed_range_of_hasZeroSequenceOfUnits
@@ -302,17 +313,17 @@ theorem isStrictMap_of_isClosed_range_of_isTate (f : M →L[R] N)
     (fun _ ↦ (continuous_id.smul continuous_const).continuousAt)
     (by rwa [LinearMap.coe_range])
 
-/-- A continuous linear map `f : M →L[R] N` with closed range from a complete
+/-- A continuous linear map {lean}`f : M →L[R] N` with closed range from a complete
 seminormed module to a complete normed module over a Tate ring is open onto its range. -/
 theorem isOpenMap_rangeRestrict_of_isClosed_range_of_isTate (f : M →L[R] N)
     (hclosed : IsClosed (Set.range f)) : IsOpenMap f.rangeRestrict :=
   (LinearMap.isStrictMap_iff_isOpenQuotientMap_rangeRestrict.mp
     (f.isStrictMap_of_isClosed_range_of_isTate hclosed)).isOpenMap
 
-/-- **Quantitative preimage bound for closed-range operators**: if `f : M →L[R] N` from a complete
-seminormed module to a complete normed module over a Tate ring has closed range,
-there exists `C > 0` such that every `y ∈ Set.range f` lifts to `x : M` with `f x = y` and
-`‖x‖ ≤ C * ‖y‖`. -/
+/-- *Quantitative preimage bound for closed-range operators*: if {lean}`f : M →L[R] N` from a
+complete seminormed module to a complete normed module over a Tate ring has closed range, there
+exists $`C > 0` such that every {forward_lean}`y ∈ Set.range f` lifts to $`x : M` with $`f(x) = y`
+and $`\|x\| \le C \cdot \|y\|`. -/
 theorem exists_preimage_norm_le_of_isClosed_range_of_isTate (f : M →L[R] N)
     (hclosed : IsClosed (Set.range f)) :
     ∃ C > 0, ∀ y ∈ Set.range f, ∃ x : M, f x = y ∧ ‖x‖ ≤ C * ‖y‖ := by
@@ -324,8 +335,9 @@ theorem exists_preimage_norm_le_of_isClosed_range_of_isTate (f : M →L[R] N)
   obtain ⟨x, hx, hnorm⟩ := hlift ⟨y, hy⟩
   exact ⟨x, congrArg Subtype.val hx, hnorm⟩
 
-/-- If `f : M →L[R] N` from a complete seminormed module to a complete normed module
-over a Tate ring is injective and has closed range, then `‖x‖ ≤ C * ‖f x‖` for some `C > 0`. -/
+/-- If {lean}`f : M →L[R] N` from a complete seminormed module to a complete normed module over a
+Tate ring is injective and has closed range, then $`\|x\| \le C \cdot \|f(x)\|` for some $`C > 0`.
+-/
 theorem exists_norm_le_of_injective_of_isClosed_range_of_isTate (f : M →L[R] N) (hinj : Injective f)
     (hclosed : IsClosed (Set.range f)) :
     ∃ C > 0, ∀ x : M, ‖x‖ ≤ C * ‖f x‖ := by
@@ -334,9 +346,9 @@ theorem exists_norm_le_of_injective_of_isClosed_range_of_isTate (f : M →L[R] N
   obtain ⟨x', hx', hnorm⟩ := hlift (f x) ⟨x, rfl⟩
   rwa [hinj hx'] at hnorm
 
-/-- If `f : M →L[R] N` from a complete seminormed module to a complete normed module
-over a Tate ring is injective and has closed range, then `f` is `AntilipschitzWith K` for some
-`K ≠ 0`. -/
+/-- If {lean}`f : M →L[R] N` from a complete seminormed module to a complete normed module over a
+Tate ring is injective and has closed range, then {lean}`f` is {name}`AntilipschitzWith` with
+constant $`K` for some $`K \ne 0`. -/
 theorem antilipschitz_of_injective_of_isClosed_range_of_isTate (f : M →L[R] N)
     (hinj : Injective f) (hclosed : IsClosed (Set.range f)) :
     ∃ K : ℝ≥0, K ≠ 0 ∧ AntilipschitzWith K f := by
@@ -344,8 +356,8 @@ theorem antilipschitz_of_injective_of_isClosed_range_of_isTate (f : M →L[R] N)
   refine ⟨⟨C, hC.le⟩, NNReal.coe_ne_zero.mp hC.ne', ?_⟩
   exact AddMonoidHomClass.antilipschitz_of_bound f hbound
 
-/-- For an injective continuous linear map `f : M' →L[R] N` from a complete normed
-module to a complete normed module over a Tate ring, the range of `f` is closed if and only if `f`
+/-- For an injective continuous linear map {lean}`f : M' →L[R] N` from a complete normed module to a
+complete normed module over a Tate ring, the range of {lean}`f` is closed if and only if {lean}`f`
 is antilipschitz. -/
 theorem isClosed_range_iff_antilipschitz_of_injective_of_isTate
     {M' : Type*} [NormedAddCommGroup M'] [CompleteSpace M']
@@ -393,7 +405,7 @@ theorem equivRangeOfIsTate_symm_apply_apply (f : M →L[R] N) (hinj : Injective 
   (f.equivRangeOfIsTate hinj hclosed).symm_apply_apply x
 
 /-- A continuous linear endomorphism of a complete normed module over a Tate ring is a
-unit in `N →L[R] N` if and only if it is bijective. -/
+unit in {lean}`N →L[R] N` if and only if it is bijective. -/
 theorem isUnit_iff_bijective_of_isTate (f : N →L[R] N) :
     IsUnit f ↔ Bijective f :=
   ⟨fun ⟨u, hu⟩ ↦ hu ▸ (ContinuousLinearEquiv.ofUnit u).bijective,
@@ -414,7 +426,7 @@ variable {R M N : Type*} [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
 
 -- Adapted from `LinearMap.continuous_of_isClosed_graph` in
 -- `Mathlib/Analysis/Normed/Operator/Banach.lean`.
-/-- **Closed Graph Theorem** for normed modules over a Tate ring: a linear map from a complete
+/-- *Closed Graph Theorem* for normed modules over a Tate ring: a linear map from a complete
 normed module to a complete seminormed module whose graph is closed is continuous. -/
 theorem continuous_of_isClosed_graph_of_isTate (f : M →ₗ[R] N)
     (hg : IsClosed (f.graph : Set (M × N))) :
@@ -430,7 +442,7 @@ theorem continuous_of_isClosed_graph_of_isTate (f : M →ₗ[R] N)
 
 -- Adapted from `LinearMap.continuous_of_seq_closed_graph` in
 -- `Mathlib/Analysis/Normed/Operator/Banach.lean`.
-/-- **Sequential Closed Graph Theorem** for normed modules over a Tate ring: a linear map from a
+/-- *Sequential Closed Graph Theorem* for normed modules over a Tate ring: a linear map from a
 complete normed module to a complete seminormed module whose graph is sequentially closed is
 continuous. -/
 theorem continuous_of_seq_closed_graph_of_isTate (f : M →ₗ[R] N)
@@ -519,10 +531,10 @@ variable {R N ι : Type*} [Fintype ι] [SeminormedRing R]
   [CompleteSpace R] [TauCeti.NormedRing.IsTate R]
   [NormedAddCommGroup N] [CompleteSpace N] [Module R N] [IsBoundedSMul R N]
 
-/-- **Quantitative finite spanning over a complete Tate ring.**
-If a finite family `v : ι → N` spans a complete normed module `N` over a complete
-Tate ring `R`, then there exists `C > 0` such that every `y : N` can be written as
-`∑ i, c i • v i` with `‖c‖ ≤ C * ‖y‖` (and hence `‖c i‖ ≤ C * ‖y‖` for every `i`). -/
+/-- *Quantitative finite spanning over a complete Tate ring.* If a finite family $`v : \iota \to N`
+spans a complete normed module {lean}`N` over a complete Tate ring {lean}`R`, then there exists
+$`C > 0` such that every $`y : N` can be written as $`\sum_i c(i) \bullet v(i)` with
+$`\|c\| \le C \cdot \|y\|` (and hence $`\|c(i)\| \le C \cdot \|y\|` for every $`i`). -/
 theorem exists_linearCombination_eq_and_norm_le (v : ι → N)
     (hspan : Submodule.span R (Set.range v) = ⊤) :
     ∃ C > 0, ∀ y : N, ∃ c : ι → R, (∑ i : ι, c i • v i) = y ∧ ‖c‖ ≤ C * ‖y‖ := by

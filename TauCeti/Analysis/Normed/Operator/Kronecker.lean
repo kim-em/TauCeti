@@ -7,28 +7,33 @@ module
 
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Kronecker
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of Kronecker products of operators
 
-Over a nontrivially normed field, the Kronecker product `ContinuousLinearMap.kronecker f g` of
-operators on finite coordinates is bounded by `‖f‖ * ‖g‖` for the supremum norms
-(`ContinuousLinearMap.norm_kronecker_le`). Hence it is the continuous bilinear map
-`ContinuousLinearMap.kroneckerL`, and continuous families of operators have continuous
-Kronecker products (`Continuous.clm_kronecker`, `ContinuousOn.clm_kronecker`,
-`ContinuousAt.clm_kronecker`). The field need not be complete. This continuity makes Kronecker
-products of continuous transition maps the transition maps of a vector-bundle core.
+Over a nontrivially normed field, the Kronecker product $`\operatorname{kronecker}(f, g)` of
+operators on finite coordinates is bounded by $`\|f\| \cdot \|g\|` for the supremum norms
+({forward}`ContinuousLinearMap.norm_kronecker_le`). Hence it is the continuous bilinear map
+{forward}`ContinuousLinearMap.kroneckerL`, and continuous families of operators have continuous
+Kronecker products ({forward}`Continuous.clm_kronecker`, {forward}`ContinuousOn.clm_kronecker`,
+{forward}`ContinuousAt.clm_kronecker`). The field need not be complete. This continuity makes
+Kronecker products of continuous transition maps the transition maps of a vector-bundle core.
 
-Over any normed field `𝕜` (without assuming nontriviality of the norm or completeness),
-`ContinuousLinearEquiv.finProdCLM` identifies `Fin (m * n) → 𝕜` with
-`(Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)` by reading `finProdFinEquiv (i, j)` as the `(j, i)` matrix
-entry, `Continuous.clm_homCoordConj` and `ContinuousOn.clm_homCoordConj` establish continuity of
-coordinate operator conjugation `ContinuousLinearMap.homCoordConj` in both factors, and
-`ContinuousLinearEquiv.kroneckerCurry` supplies the tensor-Hom currying equivalence on finite
-coordinate spaces. Currying intertwines Kronecker precomposition with operator conjugation
-(`ContinuousLinearMap.kroneckerCurry_comp_kronecker`); in particular the coevaluation
-`kroneckerCurry (id)` transforms like a bundle map under changes of frame
-(`ContinuousLinearMap.homCoordConj_kronecker_comp_kroneckerCurry_id`).
+Over any normed field $`\mathbb{k}` (without assuming nontriviality of the norm or completeness),
+{forward}`ContinuousLinearEquiv.finProdCLM` identifies {forward_lean}`Fin (m * n) → 𝕜` with the
+space of continuous $`\mathbb{k}`-linear maps from {forward_lean}`Fin m → 𝕜` to
+{forward_lean}`Fin n → 𝕜` by reading {forward_lean}`finProdFinEquiv (i, j)` as the $`(j, i)` matrix
+entry, {forward}`Continuous.clm_homCoordConj` and {forward}`ContinuousOn.clm_homCoordConj` establish
+continuity of coordinate operator conjugation {name}`ContinuousLinearMap.homCoordConj` in both
+factors, and {forward}`ContinuousLinearEquiv.kroneckerCurry` supplies the tensor-Hom currying
+equivalence on finite coordinate spaces. Currying intertwines Kronecker precomposition with operator
+conjugation ({forward}`ContinuousLinearMap.kroneckerCurry_comp_kronecker`); in particular the
+coevaluation {forward}`ContinuousLinearEquiv.kroneckerCurry` applied to {lean}`id` transforms like a
+bundle map under changes of frame
+({forward}`ContinuousLinearMap.homCoordConj_kronecker_comp_kroneckerCurry_id`).
 -/
 
 public section
@@ -94,20 +99,21 @@ theorem Continuous.clm_kronecker (hf : Continuous f) (hg : Continuous g) :
 
 end Continuity
 
-/-! ### Operators on finite coordinates as product-indexed vectors -/
+/-! ## Operators on finite coordinates as product-indexed vectors -/
 
 namespace ContinuousLinearEquiv
 
 variable (𝕜 : Type*) [NormedField 𝕜]
 
-/-- Linear map reading `Fin (m * n) → 𝕜` as `(Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)`. -/
+/-- Linear map reading {lean}`Fin (m * n) → 𝕜` as {lean}`(Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)`. -/
 private def finProdToCLM (m n : ℕ) :
     (Fin (m * n) → 𝕜) →L[𝕜] ((Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) :=
   ∑ k : Fin (m * n), (ContinuousLinearMap.proj k).smulRight
     ((ContinuousLinearMap.single 𝕜 (fun _ : Fin n ↦ 𝕜) (finProdFinEquiv.symm k).2).comp
       (ContinuousLinearMap.proj (finProdFinEquiv.symm k).1))
 
-/-- Linear map encoding `(Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)` in `Fin (m * n) → 𝕜` by its columns. -/
+/-- Linear map encoding {lean}`(Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)` in {lean}`Fin (m * n) → 𝕜` by its
+columns. -/
 private def finProdOfCLM (m n : ℕ) :
     ((Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) →L[𝕜] (Fin (m * n) → 𝕜) :=
   ContinuousLinearMap.pi fun k ↦ (ContinuousLinearMap.proj (finProdFinEquiv.symm k).2).comp
@@ -129,9 +135,11 @@ private def finProdOfCLM (m n : ℕ) :
     Function.comp_apply, ContinuousLinearMap.proj_apply, ContinuousLinearMap.applyₗ_apply_apply,
     Equiv.symm_apply_apply]
 
-/-- Identify `Fin (m * n) → 𝕜` with the continuous linear maps `(Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)`,
-sending `v` to the operator `u ↦ fun j ↦ ∑ i, u i * v (finProdFinEquiv (i, j))`. Both directions
-are explicit coordinate maps, so the scalar field need not be complete or nontrivially normed. -/
+/-- Identify {lean}`Fin (m * n) → 𝕜` with the continuous linear maps
+{lean}`(Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)`, sending $`v` to the operator
+$`u \mapsto \left(j \mapsto \sum_i u(i) \cdot v(\operatorname{finProdFinEquiv}(i, j))\right)`. Both
+directions are explicit coordinate maps, so the scalar field need not be complete or nontrivially
+normed. -/
 def finProdCLM (m n : ℕ) :
     (Fin (m * n) → 𝕜) ≃L[𝕜] ((Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) :=
   ofContinuousLinearMap (finProdToCLM 𝕜 m n) (finProdOfCLM 𝕜 m n)
@@ -248,8 +256,8 @@ namespace ContinuousLinearEquiv
 
 variable (𝕜 : Type*) [NormedField 𝕜]
 
-/-- Currying equivalence between operators out of Kronecker coordinates `Fin (m * p) → 𝕜` and
-operators into Hom coordinates `Fin (m * n) → 𝕜`. -/
+/-- Currying equivalence between operators out of Kronecker coordinates {lean}`Fin (m * p) → 𝕜` and
+operators into Hom coordinates {lean}`Fin (m * n) → 𝕜`. -/
 def kroneckerCurry (m p n : ℕ) :
     ((Fin (m * p) → 𝕜) →L[𝕜] (Fin n → 𝕜)) ≃L[𝕜] ((Fin p → 𝕜) →L[𝕜] (Fin (m * n) → 𝕜)) :=
   (finProdCLM 𝕜 (m * p) n).symm.trans <|
@@ -272,8 +280,8 @@ variable {𝕜} {m p n : ℕ}
   exact (congrArg ((finProdCLM 𝕜 (m * p) n).symm F) (by simp)).trans
     (finProdCLM_symm_apply F (finProdFinEquiv (i, l)) j)
 
-/-- Read through `finProdCLM`, the curried operator sends `(c, u)` to `F` applied to the pure
-tensor `u ⊗ c`. -/
+/-- Read through {name}`finProdCLM`, the curried operator sends $`(c, u)` to {lean}`F` applied to
+the pure tensor $`u \otimes c`. -/
 theorem finProdCLM_kroneckerCurry_apply (F : (Fin (m * p) → 𝕜) →L[𝕜] (Fin n → 𝕜))
     (c : Fin p → 𝕜) (u : Fin m → 𝕜) :
     finProdCLM 𝕜 m n (kroneckerCurry 𝕜 m p n F c) u =
@@ -306,9 +314,10 @@ theorem kroneckerCurry_comp_kronecker (S : (Fin m' → 𝕜) →L[𝕜] (Fin m �
   simp only [comp_apply, finProdCLM_homCoordConj,
     ContinuousLinearEquiv.finProdCLM_kroneckerCurry_apply, kronecker_apply_mul]
 
-/-- The coevaluation `kroneckerCurry (id)` intertwines `P` with the operator conjugation by `S`
-and `T ⊗ P`, whenever `T` is a left inverse of `S`. This is the transition law of the
-coevaluation `C ⟶ hom A (A ⊗ C)` of vector bundles. -/
+/-- The coevaluation {forward}`ContinuousLinearEquiv.kroneckerCurry` applied to {lean}`id`
+intertwines {lean}`P` with the operator conjugation by {lean}`S` and $`T \otimes P`, whenever
+{lean}`T` is a left inverse of {lean}`S`. This is the transition law of the coevaluation
+$`C \longrightarrow \hom A (A \otimes C)` of vector bundles. -/
 theorem homCoordConj_kronecker_comp_kroneckerCurry_id {S : (Fin m' → 𝕜) →L[𝕜] (Fin m → 𝕜)}
     {T : (Fin m → 𝕜) →L[𝕜] (Fin m' → 𝕜)} (hTS : T.comp S = ContinuousLinearMap.id 𝕜 _)
     (P : (Fin p → 𝕜) →L[𝕜] (Fin p' → 𝕜)) :
@@ -331,7 +340,7 @@ theorem homCoordConj_kronecker_comp_kroneckerCurry_id {S : (Fin m' → 𝕜) →
   obtain ⟨⟨i, j⟩, rfl⟩ := finProdFinEquiv.surjective k
   simp [ContinuousLinearEquiv.kroneckerCurry_apply_apply, Pi.single_apply, Prod.mk.injEq, ite_and]
 
-/-- Uncurrying any operator into Hom coordinates factors through `kroneckerHomEv`. -/
+/-- Uncurrying any operator into Hom coordinates factors through {name}`kroneckerHomEv`. -/
 theorem kroneckerCurry_symm_apply_eq (G : (Fin p → 𝕜) →L[𝕜] (Fin (m * n) → 𝕜)) :
     (ContinuousLinearEquiv.kroneckerCurry 𝕜 m p n).symm G =
       (kroneckerHomEv 𝕜 m n).comp ((ContinuousLinearMap.id 𝕜 (Fin m → 𝕜)).kronecker G) := by

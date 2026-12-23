@@ -10,49 +10,53 @@ public import TauCeti.Analysis.LocallyConvex.StrongOperatorTopology.Basic
 public import TauCeti.Analysis.Normed.Operator.Compact.Spectrum
 public import TauCeti.Analysis.Normed.Operator.Compact.StrongConvergence
 public import TauCeti.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Collectively compact families of operators
 
-A family `A : ι → X →L[𝕜] Y` of continuous linear maps between normed spaces is *collectively
-compact* (`TauCeti.IsCollectivelyCompact`) when the union over `i` of the images of the closed
-unit ball under `A i` has compact closure, that is, when all vectors `A i x` with `‖x‖ ≤ 1` lie
-in a common compact set (`TauCeti.IsCollectivelyCompact.of_isCompact_subset` and
-`TauCeti.IsCollectivelyCompact.exists_isCompact`). Every member of such a family is compact
-(`TauCeti.IsCollectivelyCompact.isCompactOperator`), the family is bounded in operator norm
-(`TauCeti.IsCollectivelyCompact.isBounded_range`), and a pointwise limit along a nontrivial filter
-is compact (`TauCeti.IsCollectivelyCompact.isCompactOperator_of_tendsto`). A finite family is
-collectively compact exactly when each member is compact
-(`TauCeti.isCollectivelyCompact_iff_forall_isCompactOperator`).
+A family $`A` indexed by $`\iota`, each $`A(i)` a continuous $`\Bbbk`-linear map from $`X` to $`Y`,
+of continuous linear maps between normed spaces is *collectively compact*
+({forward}`TauCeti.IsCollectivelyCompact`) when the union over $`i` of the images of the closed unit
+ball under $`A(i)` has compact closure, that is, when all vectors $`A(i)(x)` with $`\|x\| \le 1` lie
+in a common compact set ({forward}`TauCeti.IsCollectivelyCompact.of_isCompact_subset` and
+{forward}`TauCeti.IsCollectivelyCompact.exists_isCompact`). Every member of such a family is compact
+({forward}`TauCeti.IsCollectivelyCompact.isCompactOperator`), the family is bounded in operator norm
+({forward}`TauCeti.IsCollectivelyCompact.isBounded_range`), and a pointwise limit along a nontrivial
+filter is compact ({forward}`TauCeti.IsCollectivelyCompact.isCompactOperator_of_tendsto`). A finite
+family is collectively compact exactly when each member is compact
+({forward}`TauCeti.isCollectivelyCompact_iff_forall_isCompactOperator`).
 
 Collective compactness turns pointwise convergence into norm convergence after composition. If
-`Lₙ → L` pointwise and the `Lₙ` are bounded, then `‖(Lₙ - L) Aᵢ‖ → 0` uniformly in `i`
-(`TauCeti.IsCollectivelyCompact.eventually_norm_sub_comp_le_of_norm_le`); on a Banach space the
-bound is automatic by Banach–Steinhaus
-(`TauCeti.IsCollectivelyCompact.eventually_norm_sub_comp_le`).
-For a collectively compact sequence `Aₙ → A` pointwise on a Banach space this gives Anselone's
-lemma, `‖(Aₙ - A) A‖ → 0` and `‖(Aₙ - A) Aₙ‖ → 0`
-(`TauCeti.IsCollectivelyCompact.tendsto_norm_sub_comp`). The case of a single compact operator `K`
-is `IsCompactOperator.tendsto_norm_sub_comp`: in particular `‖K - Pₙ K‖ → 0` when `Pₙ → 1`
-pointwise on a Banach space.
+$`L_n \to L` pointwise and the $`L_n` are bounded, then $`\|(L_n - L) A_i\| \to 0` uniformly in $`i`
+({forward}`TauCeti.IsCollectivelyCompact.eventually_norm_sub_comp_le_of_norm_le`); on a Banach space
+the bound is automatic by Banach–Steinhaus
+({forward}`TauCeti.IsCollectivelyCompact.eventually_norm_sub_comp_le`). For a collectively compact
+sequence $`A_n \to A` pointwise on a Banach space this gives Anselone's lemma,
+$`\|(A_n - A) A\| \to 0` and $`\|(A_n - A) A_n\| \to 0`
+({forward}`TauCeti.IsCollectivelyCompact.tendsto_norm_sub_comp`). The case of a single compact
+operator $`K` is {forward}`IsCompactOperator.tendsto_norm_sub_comp`: in particular
+$`\|K - P_n K\| \to 0` when $`P_n \to 1` pointwise on a Banach space.
 
-These are the tools for approximation methods for second-kind equations `φ - A φ = f` whose
-approximating operators converge only pointwise, such as the Nyström method, whose operators
+These are the tools for approximation methods for second-kind equations $`\varphi - A \varphi = f`
+whose approximating operators converge only pointwise, such as the Nyström method, whose operators
 form a collectively compact family but do not converge in norm. The perturbation theorem
-`TauCeti.isUnit_one_sub_of_norm_comp_lt` shows that smallness of `(1 - A)⁻¹ (S - A) S`, rather
-than of `S - A`, suffices: for compact `S` it makes `1 - S` invertible, with an explicit bound
-on the inverse and on the distance between the solutions of `φ - A φ = f` and `φ - S φ = g`.
-Anselone's lemma makes this quantity small for `S = Aₙ`, which gives the convergence theorem
-`TauCeti.eventually_secondKind_boundedInverse`: if `1 - A` is injective, then eventually the
-`1 - Aₙ` are invertible with uniformly bounded inverses, and the approximate solutions converge
-at the rate of `‖(Aₙ - A) φ‖`.
+{forward}`TauCeti.isUnit_one_sub_of_norm_comp_lt` shows that smallness of $`(1 - A)^{-1} (S - A) S`,
+rather than of $`S - A`, suffices: for compact $`S` it makes $`1 - S` invertible, with an explicit
+bound on the inverse and on the distance between the solutions of $`\varphi - A \varphi = f` and
+$`\varphi - S \varphi = g`. Anselone's lemma makes this quantity small for $`S = A_n`, which gives
+the convergence theorem {forward}`TauCeti.eventually_secondKind_boundedInverse`: if $`1 - A` is
+injective, then eventually the $`1 - A_n` are invertible with uniformly bounded inverses, and the
+approximate solutions converge at the rate of $`\|(A_n - A) \varphi\|`.
 
 ## References
 
 * P. M. Anselone, *Collectively Compact Operator Approximation Theory and Applications to
   Integral Equations*, Prentice-Hall, 1971.
-* R. Kress, *Linear Integral Equations*, 3rd ed., Springer, 2014, Section 10.3.
-* K. E. Atkinson, *The Numerical Solution of Integral Equations of the Second Kind*, Cambridge
+* R. Kress, _Linear Integral Equations_, 3rd ed., Springer, 2014, Section 10.3.
+* K. E. Atkinson, _The Numerical Solution of Integral Equations of the Second Kind_, Cambridge
   University Press, 1997, Lemma 3.1.2 and Theorem 4.1.1.
 -/
 
@@ -66,12 +70,12 @@ variable {𝕜 X Y Z ι : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
   [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
 
-/-- A family of operators is *collectively compact* when the union over the family of the images
+/-- A family of operators is _collectively compact_ when the union over the family of the images
 of the closed unit ball has compact closure. -/
 def IsCollectivelyCompact (A : ι → X →L[𝕜] Y) : Prop :=
   IsCompact (closure (⋃ i, A i '' closedBall (0 : X) 1))
 
-/-- Unfolding `TauCeti.IsCollectivelyCompact`. -/
+/-- Unfolding {name}`TauCeti.IsCollectivelyCompact`. -/
 theorem isCollectivelyCompact_iff {A : ι → X →L[𝕜] Y} :
     IsCollectivelyCompact A ↔ IsCompact (closure (⋃ i, A i '' closedBall (0 : X) 1)) :=
   Iff.rfl
@@ -80,21 +84,21 @@ namespace IsCollectivelyCompact
 
 variable {A : ι → X →L[𝕜] Y}
 
-/-- Every vector `A i x` with `‖x‖ ≤ 1` lies in the compact set defining collective
+/-- Every vector {lean}`A i x` with $`\|x\| \le 1` lies in the compact set defining collective
 compactness. -/
 private theorem apply_mem_closure (i : ι) {x : X} (hx : ‖x‖ ≤ 1) :
     A i x ∈ closure (⋃ j, A j '' closedBall (0 : X) 1) :=
   subset_closure (mem_iUnion_of_mem i (mem_image_of_mem _ (mem_closedBall_zero_iff.2 hx)))
 
-/-- A family is collectively compact as soon as all vectors `A i x` with `‖x‖ ≤ 1` lie in a
+/-- A family is collectively compact as soon as all vectors $`A(i)(x)` with $`\|x\| \le 1` lie in a
 common compact set. -/
 theorem of_isCompact_subset {s : Set Y} (hs : IsCompact s)
     (hA : ∀ i x, ‖x‖ ≤ 1 → A i x ∈ s) : IsCollectivelyCompact A :=
   hs.closure_of_subset <| iUnion_subset fun i ↦ image_subset_iff.2 fun x hx ↦
     hA i x (mem_closedBall_zero_iff.1 hx)
 
-/-- The vectors `A i x` with `‖x‖ ≤ 1` of a collectively compact family lie in a common compact
-set. -/
+/-- The vectors $`A(i)(x)` with $`\|x\| \le 1` of a collectively compact family lie in a common
+compact set. -/
 theorem exists_isCompact (h : IsCollectivelyCompact A) :
     ∃ s : Set Y, IsCompact s ∧ ∀ i x, ‖x‖ ≤ 1 → A i x ∈ s :=
   ⟨_, h, fun i _ hx ↦ apply_mem_closure i hx⟩
@@ -132,9 +136,9 @@ theorem isCompactOperator_of_tendsto (h : IsCollectivelyCompact A) {l : Filter �
       isClosed_closure.mem_of_tendsto (hL x) (Eventually.of_forall fun i ↦
         apply_mem_closure i (mem_closedBall_zero_iff.1 hx))⟩
 
-/-- **Uniformity on collectively compact families.** If uniformly bounded operators `L j`
-converge pointwise to `L₀`, then `(L j - L₀) ∘L A i` tends to `0` in operator norm uniformly in
-`i`. No completeness is needed. -/
+/-- *Uniformity on collectively compact families.* If uniformly bounded operators $`L(j)` converge
+pointwise to {lean}`L₀`, then $`(L(j) - L_0) \circ A(i)` tends to $`0` in operator norm uniformly in
+$`i`. No completeness is needed. -/
 theorem eventually_norm_sub_comp_le_of_norm_le {κ : Type*} (h : IsCollectivelyCompact A)
     {l : Filter κ} {L : κ → Y →L[𝕜] Z} {L₀ : Y →L[𝕜] Z} {C : ℝ} (hC : ∀ j, ‖L j‖ ≤ C)
     (hL : ∀ y, Tendsto (fun j ↦ L j y) l (𝓝 (L₀ y))) :
@@ -151,9 +155,9 @@ theorem eventually_norm_sub_comp_le_of_norm_le {κ : Type*} (h : IsCollectivelyC
     _ = ε * (1 / ‖c‖) := by ring
     _ ≤ ε * ‖x‖ := by gcongr
 
-/-- **Uniformity on collectively compact families** (Kress, Theorem 10.10). If `L n → L₀`
-pointwise on a Banach space, then `(L n - L₀) ∘L A i` tends to `0` in operator norm uniformly
-in `i`. -/
+/-- *Uniformity on collectively compact families* (Kress, Theorem 10.10). If $`L n \to L_0`
+pointwise on a Banach space, then $`(L(n) - L_0) \circ A(i)` tends to $`0` in operator norm
+uniformly in $`i`. -/
 theorem eventually_norm_sub_comp_le [CompleteSpace Y] (h : IsCollectivelyCompact A)
     {L : ℕ → Y →L[𝕜] Z} {L₀ : Y →L[𝕜] Z} (hL : ∀ y, Tendsto (fun n ↦ L n y) atTop (𝓝 (L₀ y))) :
     ∀ ε > 0, ∀ᶠ n in atTop, ∀ i, ‖(L n - L₀) ∘L A i‖ ≤ ε :=
@@ -178,9 +182,10 @@ variable {𝕜 X Y Z : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
   [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
 
-/-- If `L n → L₀` pointwise on a Banach space and `K` is compact, then `(L n - L₀) ∘L K → 0` in
-operator norm (Atkinson, Lemma 3.1.2). With `L n = P n` and `L₀ = 1` this is `‖K - P n K‖ → 0`
-for operators `P n` converging pointwise to the identity. -/
+/-- If $`L n \to L_0` pointwise on a Banach space and {lean}`K` is compact, then
+$`(L(n) - L_0) \circ K \to 0` in operator norm (Atkinson, Lemma 3.1.2). With $`L(n) = P(n)` and
+$`L_0 = 1` this is $`\|K - P n K\| \to 0` for operators $`P(n)` converging pointwise to the
+identity. -/
 theorem tendsto_norm_sub_comp [CompleteSpace Y] {K : X →L[𝕜] Y} (hK : IsCompactOperator K)
     {L : ℕ → Y →L[𝕜] Z} {L₀ : Y →L[𝕜] Z} (hL : ∀ y, Tendsto (fun n ↦ L n y) atTop (𝓝 (L₀ y))) :
     Tendsto (fun n ↦ ‖(L n - L₀) ∘L K‖) atTop (𝓝 0) := by
@@ -198,9 +203,9 @@ namespace TauCeti.IsCollectivelyCompact
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [CompleteSpace X]
 
-/-- **Anselone's lemma** (Kress, Corollary 10.11). For a collectively compact sequence `A n`
-converging pointwise to `A₀` on a Banach space, `(A n - A₀) ∘L A₀ → 0` and
-`(A n - A₀) ∘L A n → 0` in operator norm. -/
+/-- *Anselone's lemma* (Kress, Corollary 10.11). For a collectively compact sequence $`A(n)`
+converging pointwise to {lean}`A₀` on a Banach space, $`(A(n) - A_0) \circ A_0 \to 0` and
+$`(A(n) - A_0) \circ A(n) \to 0` in operator norm. -/
 theorem tendsto_norm_sub_comp {A : ℕ → X →L[𝕜] X} (hA : IsCollectivelyCompact A)
     {A₀ : X →L[𝕜] X} (h : ∀ x, Tendsto (fun n ↦ A n x) atTop (𝓝 (A₀ x))) :
     Tendsto (fun n ↦ ‖(A n - A₀) ∘L A₀‖) atTop (𝓝 0) ∧
@@ -219,7 +224,7 @@ variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] 
   [CompleteSpace X]
 
 omit [CompleteSpace X] in
-/-- With `R` the inverse of `1 - A`, `(1 + R S) (1 - S) = 1 - R (S - A) S`. -/
+/-- With $`R` the inverse of $`1 - A`, $`(1 + R S)(1 - S) = 1 - R (S - A) S`. -/
 private theorem one_add_mul_mul_one_sub {A S : X →L[𝕜] X} (hA : IsUnit (1 - A)) :
     (1 + Ring.inverse (1 - A) * S) * (1 - S) = 1 - Ring.inverse (1 - A) * ((S - A) * S) := by
   have h : Ring.inverse (1 - A) * S - Ring.inverse (1 - A) * (A * S) = S := by
@@ -227,11 +232,12 @@ private theorem one_add_mul_mul_one_sub {A S : X →L[𝕜] X} (hA : IsUnit (1 -
   rw [← sub_eq_zero, ← sub_eq_zero.2 h]
   noncomm_ring
 
-/-- **Perturbation through `(S - A) S`** (Atkinson, Theorem 4.1.1; Kress, Theorem 10.12). On a
-Banach space, let `1 - A` be invertible, `S` compact and `q = ‖(1 - A)⁻¹ (S - A) S‖ < 1`. Then
-`1 - S` is invertible with `‖(1 - S)⁻¹‖ ≤ (1 + ‖(1 - A)⁻¹ S‖) / (1 - q)`, and the same factor
-bounds the distance between solutions of `φ - A φ = f` and `φS - S φS = fS` by
-`‖(S - A) φ‖ + ‖fS - f‖`. -/
+/-- *Perturbation through {lean}`(S - A) * S`* (Atkinson, Theorem 4.1.1; Kress, Theorem 10.12). On a
+Banach space, let $`1 - A` be invertible, {lean}`S` compact and
+$`q = \|(1 - A)^{-1} (S - A) S\| < 1`. Then $`1 - S` is invertible with
+$`\|(1 - S)^{-1}\| \le (1 + \|(1 - A)^{-1} S\|) / (1 - q)`, and the same factor bounds the distance
+between solutions of $`\varphi - A \varphi = f` and $`\varphi_S - S \varphi_S = f_S` by
+$`\|(S - A) \varphi\| + \|f_S - f\|`. -/
 theorem isUnit_one_sub_of_norm_comp_lt {A S : X →L[𝕜] X} (hA : IsUnit (1 - A))
     (hS : IsCompactOperator S) (h : ‖Ring.inverse (1 - A) * ((S - A) * S)‖ < 1) :
     IsUnit (1 - S) ∧
@@ -278,11 +284,11 @@ theorem isUnit_one_sub_of_norm_comp_lt {A S : X →L[𝕜] X} (hA : IsUnit (1 - 
         exact mul_le_mul hnorm (norm_add_le _ _) (norm_nonneg _)
           (div_nonneg (by positivity) hq.le)
 
-/-- **Collectively compact approximation** (Kress, Theorem 10.12 and Corollary 10.14). Let `A n`
-be a collectively compact sequence converging pointwise to `A` on a Banach space, with `1 - A`
-injective. Then for large `n` the operators `1 - A n` are invertible with uniformly bounded
-inverses, and the solutions of `φ - A φ = f` and `φn - A n φn = fn` satisfy
-`‖φn - φ‖ ≤ C (‖(A n - A) φ‖ + ‖fn - f‖)`. -/
+/-- *Collectively compact approximation* (Kress, Theorem 10.12 and Corollary 10.14). Let $`A(n)` be
+a collectively compact sequence converging pointwise to {lean}`A` on a Banach space, with $`1 - A`
+injective. Then for large $`n` the operators $`1 - A(n)` are invertible with uniformly bounded
+inverses, and the solutions of $`\varphi - A \varphi = f` and $`\varphi_n - A(n) \varphi_n = f_n`
+satisfy $`\|\varphi_n - \varphi\| \le C (\|(A(n) - A) \varphi\| + \|f_n - f\|)`. -/
 theorem eventually_secondKind_boundedInverse {A : X →L[𝕜] X} {An : ℕ → X →L[𝕜] X}
     (hinj : Function.Injective (1 - A : X →L[𝕜] X)) (hcc : IsCollectivelyCompact An)
     (hpt : ∀ x, Tendsto (fun n ↦ An n x) atTop (𝓝 (A x))) :

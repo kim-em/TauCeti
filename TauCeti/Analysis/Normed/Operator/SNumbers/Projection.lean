@@ -9,13 +9,16 @@ public import TauCeti.Analysis.Normed.Operator.SNumbers.Gelfand
 public import TauCeti.Analysis.Normed.Operator.SNumbers.Kolmogorov
 import TauCeti.Analysis.Normed.Module.KadecSnobar
 
+set_option doc.verso true
+
 /-!
 # Projection bounds for approximation numbers
 
-Over `ℝ` or `ℂ`, the approximation numbers of an operator are bounded by `1 + √n` times
-either its Gelfand numbers or its Kolmogorov numbers. These inequalities compare approximation
-by finite-rank operators with restriction to subspaces of finite codimension and passage to
-quotients by finite-dimensional subspaces. Neither ambient space needs to be complete.
+Over $`\mathbb{R}` or $`\mathbb{C}`, the approximation numbers of an operator are bounded by
+$`1 + \sqrt{n}` times either its Gelfand numbers or its Kolmogorov numbers. These inequalities
+compare approximation by finite-rank operators with restriction to subspaces of finite codimension
+and passage to quotients by finite-dimensional subspaces. Neither ambient space needs to be
+complete.
 
 The Gelfand bound uses a Garling–Gordon projection with prescribed kernel; the Kolmogorov bound
 uses a Kadec–Snobar projection onto an admissible subspace of the target. The final theorem
@@ -23,9 +26,9 @@ combines the two estimates using the smaller of the two numbers.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), §2.10.2.
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), Theorem 8.4.
-* M. I. Kadec and M. G. Snobar, *Certain functionals on the Minkowski compactum*,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), §2.10.2.
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), Theorem 8.4.
+* M. I. Kadec and M. G. Snobar, _Certain functionals on the Minkowski compactum_,
   Mat. Zametki 10 (1971), 453–457.
 * D. J. H. Garling and Y. Gordon, *Relations between some constants associated with finite
   dimensional Banach spaces*, Israel J. Math. 9 (1971), 346–361.
@@ -81,8 +84,9 @@ private theorem singularValue_le_sqrt_mul_norm_comp_subtypeL (T : E →L[𝕜] F
     simpa using (hc.tendsto 0).mono_left nhdsWithin_le_nhds
   exact ge_of_tendsto hlim (Filter.eventually_of_mem self_mem_nhdsWithin hε)
 
-/-- Approximation numbers are bounded by `1 + √n` times the Gelfand numbers, over `ℝ` or `ℂ`.
-The source is normed and the target may be seminormed; neither needs to be complete. -/
+/-- Approximation numbers are bounded by $`1 + \sqrt{n}` times the Gelfand numbers, over
+$`\mathbb{R}` or $`\mathbb{C}`. The source is normed and the target may be seminormed; neither needs
+to be complete. -/
 theorem singularValue_le_sqrt_mul_gelfandNumber (T : E →L[𝕜] F) (n : ℕ) :
     (T.singularValue n : ℝ) ≤ (1 + √(n : ℝ)) * T.gelfandNumber n := by
   have : Nonempty {M : Submodule 𝕜 E // IsClosed (M : Set E) ∧
@@ -99,8 +103,9 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Approximation numbers are bounded by `1 + √n` times the Kolmogorov numbers, over `ℝ` or `ℂ`.
-The target is normed and the source may be seminormed; neither needs to be complete. -/
+/-- Approximation numbers are bounded by $`1 + \sqrt{n}` times the Kolmogorov numbers, over
+$`\mathbb{R}` or $`\mathbb{C}`. The target is normed and the source may be seminormed; neither needs
+to be complete. -/
 theorem singularValue_le_sqrt_mul_kolmogorovNumber (T : E →L[𝕜] F) (n : ℕ) :
     (T.singularValue n : ℝ) ≤ (1 + √(n : ℝ)) * T.kolmogorovNumber n := by
   have : Nonempty {V : Submodule 𝕜 F // Module.rank 𝕜 V ≤ n} := ⟨⟨⊥, by simp⟩⟩
@@ -141,8 +146,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Approximation numbers are bounded by `1 + √n` times the smaller of the Gelfand and
-Kolmogorov numbers, over `ℝ` or `ℂ`, without completeness assumptions. -/
+/-- Approximation numbers are bounded by $`1 + \sqrt{n}` times the smaller of the Gelfand and
+Kolmogorov numbers, over $`\mathbb{R}` or $`\mathbb{C}`, without completeness assumptions. -/
 theorem singularValue_le_sqrt_mul_min_gelfandNumber_kolmogorovNumber (T : E →L[𝕜] F) (n : ℕ) :
     (T.singularValue n : ℝ) ≤
       (1 + √(n : ℝ)) * min (T.gelfandNumber n : ℝ) (T.kolmogorovNumber n : ℝ) := by

@@ -8,56 +8,62 @@ module
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszColeman.FiniteSlope
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Operator.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator norm bounds the slopes, and the unit-root part
 
-Let `u` be a `(Pr)`-compact endomorphism of a normed space `M` over a complete ultrametric
-nontrivially normed field `K`, with Fredholm series `H_u = det (1 - T u)`.
+Let $`u` be a $`(\Pr)`-compact endomorphism of a normed space $`M` over a complete ultrametric
+nontrivially normed field $`K`, with Fredholm series $`H_u = \det(1 - T(u))`.
 
-**Leading coefficients.** If `H_u = Q * S` is a coprime factorisation into a polynomial `Q` with
-`Q(0) = 1` and an entire series `S`, then `Q = det (1 - T (u|_F))` for the finite-dimensional
-Riesz–Coleman summand `F = ker Q*(u)`, so the leading coefficient of `Q` is `± det (u|_F)`. The
-determinant of an endomorphism of a normed space of dimension `n` has norm at most the `n`-th power
-of its operator norm, hence `‖Q.leadingCoeff‖ ≤ ‖u‖ ^ deg Q`.
+*Leading coefficients.* If $`H_u = Q \cdot S` is a coprime factorisation into a polynomial $`Q` with
+$`Q(0) = 1` and an entire series $`S`, then $`Q = \det (1 - T (u|_F))` for the finite-dimensional
+Riesz–Coleman summand $`F = \ker Q\cdot(u)`, so the leading coefficient of $`Q` is
+$`\pm \det (u|_F)`. The determinant of an endomorphism of a normed space of dimension $`n` has norm
+at most the $`n`-th power of its operator norm, hence
+$`\|\operatorname{leadingCoeff}(Q)\| \le \|u\|^{\deg Q}`.
 
-**Slopes.** Suppose that the norm of `K` comes from a real additive valuation `v` with base `b > 1`.
-Applied to the factor `Q_(≤σ)` carrying the slopes of the Fredholm polygon at most `σ`, whose
-leading coefficient has valuation the sum of these slopes, the bound shows that every finite slope
-`σ` of the Fredholm polygon satisfies `b ^ (-σ) ≤ ‖u‖`, that is, `σ ≥ -logb b ‖u‖`. Over an
-algebraically closed field, where the slopes are the valuations of the nonzero eigenvalues, this
-is the bound `‖λ‖ ≤ ‖u‖` on the eigenvalues `λ`. On a model space
-`C₀(I, K)` the same bound also follows from the matrix coefficients
-(`ContinuousLinearMap.isSupportingLine_newtonPolygon_charPowerSeries`), but the bound here depends
-only on the norm of `M`, not on a presentation as a direct summand of a model space.
+*Slopes.* Suppose that the norm of $`K` comes from a real additive valuation $`v` with base
+$`b > 1`. Applied to the factor $`Q_{\le\sigma}` carrying the slopes of the Fredholm polygon at most
+$`\sigma`, whose leading coefficient has valuation the sum of these slopes, the bound shows that
+every finite slope $`\sigma` of the Fredholm polygon satisfies $`b^{-\sigma} \le \|u\|`, that is,
+$`\sigma \ge -\log_b \|u\|`. Over an algebraically closed field, where the slopes are the valuations
+of the nonzero eigenvalues, this is the bound $`\|\lambda\| \le \|u\|` on the eigenvalues
+$`\lambda`. On a model space $`C_0(I, K)` the same bound also follows from the matrix coefficients
+({name (scope := "TauCeti.Analysis.Normed.Operator.Nonarchimedean.RowHodge")}`ContinuousLinearMap.isSupportingLine_newtonPolygon_charPowerSeries`),
+but the bound here depends only on the norm of $`M`, not on a presentation as a direct summand of a
+model space.
 
-**The unit-root part.** If `‖u‖ ≤ 1`, the Fredholm polygon has no negative slopes. Its finite-slope
-factor `Q_(≤0)` at the cutoff `0` is then pure of slope `0`, of degree the multiplicity of the
-slope `0`, and the finite-slope summand `M_(≤0) = ker Q_(≤0)*(u)` is the unit-root summand
-`M_(=0)`: the Riesz–Coleman summand of the slope-`0` factor of
-`ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection_pureSlope` is the same. In the
-theory of `p`-adic families this is the *ordinary part* of `u`. Without the norm bound the two
-summands can differ: `M_(≤0)` also contains the eigenvectors of negative slope, as for
-`diag(p^(-1), 1, p, …)`.
+*The unit-root part.* If $`\|u\| \le 1`, the Fredholm polygon has no negative slopes. Its
+finite-slope factor $`Q_{\le0}` at the cutoff $`0` is then pure of slope $`0`, of degree the
+multiplicity of the slope $`0`, and the finite-slope summand $`M_{\le0} = \ker Q_{\le0}\cdot(u)` is
+the unit-root summand $`M_{=0}`: the Riesz–Coleman summand of the slope-$`0` factor of
+{name}`ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection_pureSlope` is the same. In
+the theory of $`p`-adic families this is the _ordinary part_ of $`u`. Without the norm bound the two
+summands can differ: $`M_{\le0}` also contains the eigenvectors of negative slope, as for
+$`\operatorname{diag}(p^{-1}, 1, p, \ldots)`.
 
 ## Main results
 
-* `ContinuousLinearMap.IsPrCompact.norm_leadingCoeff_le_norm_pow`: the leading coefficient of a
-  coprime polynomial factor `Q` of `H_u` with `Q(0) = 1` has norm at most `‖u‖ ^ deg Q`.
-* `ContinuousLinearMap.IsPrCompact.rpow_neg_le_norm`: every finite slope `σ` of the Fredholm
-  polygon satisfies `b ^ (-σ) ≤ ‖u‖`.
-* `ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_eq_zero_of_norm_le_one`:
-  if `‖u‖ ≤ 1`, there are no negative slopes.
-* `ContinuousLinearMap.IsPrCompact.newtonSlopes_eq_replicate_of_norm_le_one`: if `‖u‖ ≤ 1`, the
-  finite-slope factor at the cutoff `0` has only the slope `0`, with the multiplicity of `0`.
-* `ContinuousLinearMap.IsPrCompact.eq_of_dvd_of_norm_le_one`: if `‖u‖ ≤ 1`, the unit-root
-  projection is the finite-slope projection at the cutoff `0`.
+* {forward}`ContinuousLinearMap.IsPrCompact.norm_leadingCoeff_le_norm_pow`: the leading coefficient
+  of a coprime polynomial factor $`Q` of $`H_u` with $`Q(0) = 1` has norm at most $`\|u\|^{\deg Q}`.
+* {forward}`ContinuousLinearMap.IsPrCompact.rpow_neg_le_norm`: every finite slope $`\sigma` of the
+  Fredholm polygon satisfies $`b^{-\sigma} \le \|u\|`.
+* {forward}`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_eq_zero_of_norm_le_one`:
+  if $`\|u\| \le 1`, there are no negative slopes.
+* {forward}`ContinuousLinearMap.IsPrCompact.newtonSlopes_eq_replicate_of_norm_le_one`: if
+  $`\|u\| \le 1`, the finite-slope factor at the cutoff $`0` has only the slope $`0`, with the
+  multiplicity of $`0`.
+* {forward}`ContinuousLinearMap.IsPrCompact.eq_of_dvd_of_norm_le_one`: if $`\|u\| \le 1`, the
+  unit-root projection is the finite-slope projection at the cutoff $`0`.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A.
 -/
 
@@ -73,10 +79,11 @@ namespace ContinuousLinearMap
 variable {K M : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [NormedAddCommGroup M] [NormedSpace K M] {u : M →L[K] M}
 
-/-- **The leading coefficient of a polynomial factor of the Fredholm series.** Let `u` be
-`(Pr)`-compact and `H_u = Q * S` a coprime factorisation into a polynomial `Q` with `Q(0) = 1` and
-an entire series `S`. Then `‖Q.leadingCoeff‖ ≤ ‖u‖ ^ deg Q`: up to sign, the leading coefficient
-of `Q` is the determinant of `u` on the finite-dimensional summand `ker Q*(u)`. -/
+/-- *The leading coefficient of a polynomial factor of the Fredholm series.* Let {lean}`u` be
+$`(\Pr)`-compact and $`H_u = Q \cdot S` a coprime factorisation into a polynomial {lean}`Q` with
+$`Q(0) = 1` and an entire series {lean}`S`. Then
+$`\|\operatorname{leadingCoeff}(Q)\| \le \|u\|^{\deg Q}`: up to sign, the leading coefficient of
+{lean}`Q` is the determinant of {lean}`u` on the finite-dimensional summand $`\ker Q\cdot(u)`. -/
 theorem IsPrCompact.norm_leadingCoeff_le_norm_pow (hu : u.IsPrCompact) {Q : K[X]} {S : K⟦X⟧}
     (hQ0 : Q.coeff 0 = 1) (hS : S.IsEntire) (hQS : u.charPowerSeries = (Q : K⟦X⟧) * S)
     (hcop : IsCoprime (IsEntire.polynomialHom Q) ⟨S, IsEntire.mem_subring.mpr hS⟩) :
@@ -107,9 +114,10 @@ variable (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
 
 include hb hv
 
-/-- **Slope bound by the operator norm.** Let `u` be `(Pr)`-compact over a complete ultrametric
-field whose norm comes from a real additive valuation `v` with base `b`. Every finite slope `σ` of
-the Fredholm polygon of `u` satisfies `b ^ (-σ) ≤ ‖u‖`, that is, `σ ≥ -logb b ‖u‖`. -/
+/-- *Slope bound by the operator norm.* Let {lean}`u` be $`(\Pr)`-compact over a complete
+ultrametric field whose norm comes from a real additive valuation {lean}`v` with base {lean}`b`.
+Every finite slope {lean}`σ` of the Fredholm polygon of {lean}`u` satisfies
+$`b^{-\sigma} \le \|u\|`, that is, $`\sigma \ge -\log_b \|u\|`. -/
 theorem IsPrCompact.rpow_neg_le_norm (hu : u.IsPrCompact) {σ : ℝ}
     (hσ : u.charPowerSeries.newtonSlopeMultiplicity v σ ≠ 0) : b ^ (-σ) ≤ ‖u‖ := by
   obtain ⟨Q, S, E, hQS, hQ, -, -, -⟩ := hu.exists_isRieszColemanProjection_finiteSlope v hb hv σ
@@ -138,16 +146,16 @@ theorem IsPrCompact.rpow_neg_le_norm (hu : u.IsPrCompact) {σ : ℝ}
   exact (pow_le_pow_iff_left₀ (by positivity) (norm_nonneg u) hd).mp <| hlead.trans <|
     hu.norm_leadingCoeff_le_norm_pow hQS.coeff_zero_eq_one hQS.isEntire hQS.eq_mul hcop
 
-/-- **No negative slopes for a contraction.** If `‖u‖ ≤ 1`, the Fredholm polygon of a
-`(Pr)`-compact `u` has no negative slopes. -/
+/-- *No negative slopes for a contraction.* If $`\|u\| \le 1`, the Fredholm polygon of a
+$`(\Pr)`-compact {lean}`u` has no negative slopes. -/
 theorem IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_eq_zero_of_norm_le_one
     (hu : u.IsPrCompact) (hu1 : ‖u‖ ≤ 1) {σ : ℝ} (hσ : σ < 0) :
     u.charPowerSeries.newtonSlopeMultiplicity v σ = 0 := by
   by_contra h
   linarith [hu.rpow_neg_le_norm v hb hv h, Real.one_lt_rpow hb (neg_pos.mpr hσ)]
 
-/-- If `‖u‖ ≤ 1`, the number of slopes of the Fredholm polygon at most `0`, counted with
-multiplicity, is the multiplicity of the slope `0`. -/
+/-- If $`\|u\| \le 1`, the number of slopes of the Fredholm polygon at most $`0`, counted with
+multiplicity, is the multiplicity of the slope $`0`. -/
 theorem IsPrCompact.finsum_newtonSlopeMultiplicity_Iic_zero_of_norm_le_one (hu : u.IsPrCompact)
     (hu1 : ‖u‖ ≤ 1) :
     ∑ᶠ s ∈ Set.Iic (0 : ℝ), u.charPowerSeries.newtonSlopeMultiplicity v s =
@@ -158,10 +166,12 @@ theorem IsPrCompact.finsum_newtonSlopeMultiplicity_Iic_zero_of_norm_le_one (hu :
   exact fun hs0 ↦ hu.newtonSlopeMultiplicity_charPowerSeries_eq_zero_of_norm_le_one v hb hv hu1
     (lt_of_le_of_ne hs0 hs)
 
-/-- **The finite-slope factor of a contraction at the cutoff `0` is unit-root.** Let `u` be
-`(Pr)`-compact with `‖u‖ ≤ 1`, and let `H_u = Q * S` be the normalised entire preparation at the
-radius `b ^ 0` in the degree `N_0 = ∑ᶠ s ∈ Set.Iic 0, H_u.newtonSlopeMultiplicity v s`. Then every
-finite slope of `Q` is `0`, and `Q` has as many slopes as the multiplicity of the slope `0`. -/
+/-- *The finite-slope factor of a contraction at the cutoff $`0` is unit-root.* Let {lean}`u` be
+$`(\Pr)`-compact with $`\|u\| \le 1`, and let $`H_u = Q \cdot S` be the normalised entire
+preparation at the radius $`b^0` in the degree
+$`N_0 = \sum_{s \in (-\infty, 0]} \operatorname{newtonSlopeMultiplicity}(H_u, v, s)`. Then every
+finite slope of {lean}`Q` is $`0`, and {lean}`Q` has as many slopes as the multiplicity of the slope
+$`0`. -/
 theorem IsPrCompact.newtonSlopes_eq_replicate_of_norm_le_one (hu : u.IsPrCompact) (hu1 : ‖u‖ ≤ 1)
     {Q : K[X]} {S : K⟦X⟧}
     (hQS : IsEntirePreparation (b ^ (0 : ℝ))
@@ -182,14 +192,16 @@ theorem IsPrCompact.newtonSlopes_eq_replicate_of_norm_le_one (hu : u.IsPrCompact
     Multiset.count_eq_zero] at hcount
   exact hcount hs
 
-/-- **The unit-root part of a contraction is its finite-slope part at `0`.** Let `u` be
-`(Pr)`-compact with `‖u‖ ≤ 1`, let `H_u = Q * S` be the normalised entire preparation at the
-radius `b ^ 0` in the degree `N_0 = ∑ᶠ s ∈ Set.Iic 0, H_u.newtonSlopeMultiplicity v s`, and let
-`E` be a Riesz–Coleman projection of `u` for `Q`, so that `range E = M_(≤0)`. If `g ∣ Q` has
-degree the multiplicity of the slope `0`, as the slope-`0` factor of
-`ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection_pureSlope` does, then every
-Riesz–Coleman projection of `u` for `g` is `E`. In particular the unit-root summand `M_(=0)` is
-`M_(≤0)`. -/
+/-- *The unit-root part of a contraction is its finite-slope part at $`0`.* Let {lean}`u` be
+$`(\Pr)`-compact with $`\|u\| \le 1`, let $`H_u = Q \cdot S` be the normalised entire preparation at
+the radius $`b^0` in the degree
+$`N_0 = \sum_{s \in (-\infty, 0]} \operatorname{newtonSlopeMultiplicity}(H_u, v, s)`, and let
+{lean}`E` be a Riesz–Coleman projection of {lean}`u` for {lean}`Q`, so that
+$`\operatorname{range} E = M_{\le 0}`. If $`g \mid Q` has degree the multiplicity of the slope $`0`,
+as the slope-$`0` factor of
+{name}`ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection_pureSlope` does, then every
+Riesz–Coleman projection of {lean}`u` for {lean}`g` is {lean}`E`. In particular the unit-root
+summand $`M_{=0}` is $`M_{\le0}`. -/
 theorem IsPrCompact.eq_of_dvd_of_norm_le_one (hu : u.IsPrCompact) (hu1 : ‖u‖ ≤ 1) {Q g : K[X]}
     {S : K⟦X⟧} {E E' : M →L[K] M}
     (hQS : IsEntirePreparation (b ^ (0 : ℝ))

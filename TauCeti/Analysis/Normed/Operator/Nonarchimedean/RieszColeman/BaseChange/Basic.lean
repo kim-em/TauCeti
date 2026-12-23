@@ -9,33 +9,39 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.BaseChange
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszColeman.Decomposition
 import TauCeti.RingTheory.PowerSeries.Dvd
 import TauCeti.RingTheory.PowerSeries.Entire.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficientwise base change of Riesz–Coleman projections
 
 This file records the behaviour of Riesz–Coleman projections, complementary inverses, explicit
-Riesz–Coleman projectors, and spectral-summand ranks and dimensions on model spaces `C₀(I, R)`
-under bounded coefficient-ring homomorphisms `mapCoeffs`.
+Riesz–Coleman projectors, and spectral-summand ranks and dimensions on model spaces $`C_0(I, R)`
+under bounded coefficient-ring homomorphisms
+{forward (full := ContinuousLinearMap.IsRieszColemanProjection.mapCoeffs)}`mapCoeffs`.
 
 ## Main results
 
-* `ContinuousLinearMap.IsRieszColemanProjection.mapCoeffs`,
-  `ContinuousLinearMap.IsRieszColemanProjection.inverse_mapCoeffs`, and
-  `ContinuousLinearMap.IsRowCompact.rieszColemanProjection_mapCoeffs`: compatibility of
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.mapCoeffs`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.inverse_mapCoeffs`, and
+  {forward}`ContinuousLinearMap.IsRowCompact.rieszColemanProjection_mapCoeffs`: compatibility of
   Riesz–Coleman projections, complementary inverses, and explicit Riesz–Coleman projectors with
-  bounded coefficientwise extension `mapCoeffs` on `C₀(I, R)`.
-* `ContinuousLinearMap.IsRieszColemanProjection.rankAtStalk_range_mapCoeffs` and
-  `ContinuousLinearMap.IsRowCompact.finrank_ker_aeval_reverse_mapCoeffs`: invariance of stalk rank
-  and field kernel dimension under bounded base change on `C₀(I, R)`.
+  bounded coefficientwise extension
+  {forward (full := ContinuousLinearMap.IsRieszColemanProjection.mapCoeffs)}`mapCoeffs` on
+  $`C_0(I, R)`.
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.rankAtStalk_range_mapCoeffs` and
+  {forward}`ContinuousLinearMap.IsRowCompact.finrank_ker_aeval_reverse_mapCoeffs`: invariance of
+  stalk rank and field kernel dimension under bounded base change on $`C_0(I, R)`.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A, A4.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.2.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7.
 -/
 
 public section
@@ -53,9 +59,10 @@ variable {I R S : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq 
   [NormedCommRing S] [IsUltrametricDist S] [CompleteSpace S]
   [TauCeti.NormedRing.IsTate S]
 
-/-- **Riesz–Coleman projections under bounded base change.** When `Q.leadingCoeff` is a unit, the
-coefficientwise extension of a Riesz–Coleman projection of `u` for `Q` is a Riesz–Coleman
-projection of `u.mapCoeffs f hf` for `Q.map f`. No compactness is needed. -/
+/-- *Riesz–Coleman projections under bounded base change.* When {lean}`Q.leadingCoeff` is a unit,
+the coefficientwise extension of a Riesz–Coleman projection of {lean}`u` for {lean}`Q` is a
+Riesz–Coleman projection of {lean}`u.mapCoeffs f hf` for {lean}`Q.map f`. No compactness is needed.
+-/
 theorem IsRieszColemanProjection.mapCoeffs {u E : C₀(I, R) →L[R] C₀(I, R)} {Q : R[X]}
     (hE : IsRieszColemanProjection u Q E) (hQ : IsUnit Q.leadingCoeff)
     (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖) :
@@ -69,7 +76,7 @@ theorem IsRieszColemanProjection.mapCoeffs {u E : C₀(I, R) →L[R] C₀(I, R)}
         simpa only [mapCoeffsRingHom_apply] using mapCoeffs_mem_closure_adjoin f hf hv)
 
 /-- The complementary inverse of a Riesz–Coleman projection commutes with bounded base change when
-`Q.leadingCoeff` is a unit. -/
+{lean}`Q.leadingCoeff` is a unit. -/
 @[simp]
 theorem IsRieszColemanProjection.inverse_mapCoeffs {u E : C₀(I, R) →L[R] C₀(I, R)}
     {Q : R[X]} (hE : IsRieszColemanProjection u Q E) (hQ : IsUnit Q.leadingCoeff)
@@ -84,10 +91,10 @@ theorem IsRieszColemanProjection.inverse_mapCoeffs {u E : C₀(I, R) →L[R] C�
     (mapCoeffsRingHom_apply f hf E).symm
   simpa only [mapCoeffsRingHom_apply] using hinv
 
-/-- **Bounded base change of the explicit Riesz–Coleman projector.** For a row-compact operator `u`
-with a coprime factorisation `H_u = Q * S'`, where `IsUnit Q.leadingCoeff` and `S'` is entire, the
-explicit Riesz–Coleman projector of `u.mapCoeffs f hf` for `Q.map f` is the coefficientwise
-extension of `u.rieszColemanProjection Q`. -/
+/-- *Bounded base change of the explicit Riesz–Coleman projector.* For a row-compact operator
+{lean}`u` with a coprime factorisation $`H_u = Q \cdot S'`, where {lean}`IsUnit Q.leadingCoeff` and
+{lean}`S'` is entire, the explicit Riesz–Coleman projector of {lean}`u.mapCoeffs f hf` for
+{lean}`Q.map f` is the coefficientwise extension of {lean}`u.rieszColemanProjection Q`. -/
 theorem IsRowCompact.rieszColemanProjection_mapCoeffs [IsUltrametricDist R]
     [CompleteSpace R] {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {Q : R[X]} {S' : R⟦X⟧}
     (hQ : IsUnit Q.leadingCoeff) (hS' : S'.IsEntire)
@@ -104,10 +111,11 @@ theorem IsRowCompact.rieszColemanProjection_mapCoeffs [IsUltrametricDist R]
   exact (((hu.isRieszColemanProjection_rieszColemanProjection hQ hS' hQS' hcop).mapCoeffs
     hQ f hf).eq_rieszColemanProjection (hu.mapCoeffs f hf) hQlc hFS hHS hcopS).symm
 
-/-- **Constant stalk rank after bounded base change.** For a row-compact operator `u` on
-`C₀(I, R)` with a Riesz–Coleman projection `E` for a coprime factorisation `H_u = Q * S'`, where
-`IsUnit Q.leadingCoeff` and `S'` is entire, the base-changed summand `(E.mapCoeffs f hf).range`
-has constant stalk rank `Q.natDegree` at every prime ideal of `S`. -/
+/-- *Constant stalk rank after bounded base change.* For a row-compact operator {lean}`u` on
+$`C_0(I, R)` with a Riesz–Coleman projection {lean}`E` for a coprime factorisation
+$`H_u = Q \cdot S'`, where {lean}`IsUnit Q.leadingCoeff` and {lean}`S'` is entire, the base-changed
+summand {lean}`(E.mapCoeffs f hf).range` has constant stalk rank {lean}`Q.natDegree` at every prime
+ideal of {lean}`S`. -/
 theorem IsRieszColemanProjection.rankAtStalk_range_mapCoeffs [IsUltrametricDist R] [CompleteSpace R]
     {u E : C₀(I, R) →L[R] C₀(I, R)} {Q : R[X]} {S' : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsRowCompact)
@@ -131,9 +139,10 @@ variable {I K L : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq 
   [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [NontriviallyNormedField L] [IsUltrametricDist L] [CompleteSpace L]
 
-/-- **Bounded field extension preserves `dim ker Q*(u)`.** For a coprime factorisation `H_u = Q * S`
-of the Fredholm series of a row-compact operator `u` on `C₀(I, K)`, bounded coefficient extension
-along `f : K →+* L` preserves the dimension of `ker Q*(u)`. -/
+/-- *Bounded field extension preserves $`\dim \ker Q\cdot(u)`.* For a coprime factorisation
+$`H_u = Q \cdot S` of the Fredholm series of a row-compact operator {lean}`u` on $`C_0(I, K)`,
+bounded coefficient extension along {lean}`f : K →+* L` preserves the dimension of
+$`\ker Q\cdot(u)`. -/
 theorem IsRowCompact.finrank_ker_aeval_reverse_mapCoeffs {u : C₀(I, K) →L[K] C₀(I, K)}
     (hu : u.IsRowCompact) (f : K →+* L) (hf : ∃ C : ℝ≥0, ∀ x, ‖f x‖ ≤ C * ‖x‖)
     {Q : K[X]} {S : K⟦X⟧} (hS : S.IsEntire)

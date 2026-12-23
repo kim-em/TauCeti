@@ -10,31 +10,37 @@ public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.Topology.LocallyConstant.Basic
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.IdempotentRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank of a continuous family of projections
 
-Let `p : B → F →L[𝕜] F` be a continuous family of idempotent operators on a Banach space `F`.
-Near any `x₀`, the intertwiner `TauCeti.intertwiner (p x₀) (p x)`, which is
-`p x * p x₀ + (1 - p x) * (1 - p x₀)`, is invertible, since it equals `1` at `x₀` and the units of
-`F →L[𝕜] F` form an open set. It then carries the range of `p x₀`
-isomorphically onto the range of `p x` (`ContinuousLinearMap.IsIdempotentElem.rangeEquiv`), so
-the ranges of nearby projections are isomorphic and the rank of the family is locally constant.
-No compactness, separation or finite-dimensionality is assumed of the base or the fibres.
+Let $`p`, a map from $`B` to the continuous $`\Bbbk`-linear maps from $`F` to $`F`, be a continuous
+family of idempotent operators on a Banach space $`F`. Near any $`x_0`, the intertwiner
+{name}`TauCeti.intertwiner` of $`p(x_0)` and $`p(x)`, which is
+$`p(x) \cdot p(x_0) + (1 - p(x)) \cdot (1 - p(x_0))`, is invertible, since it equals $`1` at
+$`x_0` and the units of the algebra of continuous $`\Bbbk`-linear maps from $`F` to $`F` form an
+open set. It then
+carries the range of $`p x_0` isomorphically onto the range of $`p(x)`
+({name}`ContinuousLinearMap.IsIdempotentElem.rangeEquiv`), so the ranges of nearby projections are
+isomorphic and the rank of the family is locally constant. No compactness, separation or
+finite-dimensionality is assumed of the base or the fibres.
 
 ## Main results
 
-* `TauCeti.isOpen_setOf_isUnit_intertwiner`: the intertwining operator of a continuous family is
-  invertible on an open set, and `TauCeti.continuousOn_inverse_intertwiner`: its inverse is
-  continuous there.
-* `TauCeti.eventually_nonempty_continuousLinearEquiv_range`: the ranges of nearby projections in
-  a continuous family are isomorphic.
-* `TauCeti.isLocallyConstant_finrank_range`: the rank of a continuous family of projections is
-  locally constant.
+* {forward}`TauCeti.isOpen_setOf_isUnit_intertwiner`: the intertwining operator of a continuous
+  family is invertible on an open set, and {forward}`TauCeti.continuousOn_inverse_intertwiner`: its
+  inverse is continuous there.
+* {forward}`TauCeti.eventually_nonempty_continuousLinearEquiv_range`: the ranges of nearby
+  projections in a continuous family are isomorphic.
+* {forward}`TauCeti.isLocallyConstant_finrank_range`: the rank of a continuous family of projections
+  is locally constant.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer, Chapter I, §4.6.
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer, Chapter I, §4.6.
 -/
 
 public section
@@ -47,8 +53,9 @@ namespace TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {B : Type*} [TopologicalSpace B]
   {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {p : B → F →L[𝕜] F}
 
-/-- The intertwiner `intertwiner (p x₀) (p x) = p x * p x₀ + (1 - p x) * (1 - p x₀)` of a
-continuous family of operators depends continuously on `x`. -/
+/-- The intertwiner
+$`\operatorname{intertwiner}(p(x_0), p(x)) = p(x) \cdot p(x_0) + (1 - p(x)) \cdot (1 - p(x_0))` of a
+continuous family of operators depends continuously on $`x`. -/
 theorem continuous_intertwiner (hp : Continuous p) (x₀ : B) :
     Continuous fun x ↦ intertwiner (p x₀) (p x) := by
   simp only [intertwiner_def]
@@ -56,14 +63,14 @@ theorem continuous_intertwiner (hp : Continuous p) (x₀ : B) :
 
 variable [CompleteSpace F]
 
-/-- The points at which the intertwiner `intertwiner (p x₀) (p x)` of a continuous family of
-operators is invertible form an open set. -/
+/-- The points at which the intertwiner $`\operatorname{intertwiner}(p(x_0), p(x))` of a continuous
+family of operators is invertible form an open set. -/
 theorem isOpen_setOf_isUnit_intertwiner (hp : Continuous p) (x₀ : B) :
     IsOpen {x | IsUnit (intertwiner (p x₀) (p x))} :=
   Units.isOpen.preimage (continuous_intertwiner hp x₀)
 
-/-- The inverse of the intertwiner `intertwiner (p x₀) (p x)` of a continuous family of operators
-depends continuously on `x` where the intertwiner is invertible. -/
+/-- The inverse of the intertwiner {lean}`intertwiner (p x₀) (p x)` of a continuous family of
+operators depends continuously on {lean}`x` where the intertwiner is invertible. -/
 theorem continuousOn_inverse_intertwiner (hp : Continuous p) (x₀ : B) :
     ContinuousOn (fun x ↦ (intertwiner (p x₀) (p x))⁻¹ʳ)
       {x | IsUnit (intertwiner (p x₀) (p x))} :=
@@ -78,7 +85,7 @@ theorem eventually_nonempty_continuousLinearEquiv_range (hp : Continuous p)
     (hidem x₀).isUnit_intertwiner_self] with x (hx : IsUnit (intertwiner (p x₀) (p x)))
   exact ⟨ContinuousLinearMap.IsIdempotentElem.rangeEquiv (hidem x₀) (hidem x) hx⟩
 
-/-- **The rank of a continuous family of projections is locally constant.** -/
+/-- *The rank of a continuous family of projections is locally constant.* -/
 theorem isLocallyConstant_finrank_range (hp : Continuous p)
     (hidem : ∀ x, IsIdempotentElem (p x)) :
     IsLocallyConstant fun x ↦ Module.finrank 𝕜 ((p x).range) :=

@@ -6,26 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unit-ball bounds of linear maps are homogeneous
 
-An operator norm defined as a supremum over a unit ball is often taken with respect to
-functionals other than the norms of the spaces the operator acts on, for instance `Lᵖ` seminorms
-on a space of `Lq` functions. This file records the rescaling argument showing that such a bound is
-still homogeneous: if `T` is a linear map over `𝕜 = ℝ` or `ℂ` and `N`, `N'` are absolutely
-homogeneous `ℝ≥0∞`-valued functionals, `N` definite, then a bound `N' (T x) ≤ S` on the unit ball
-of `N` gives `N' (T x) ≤ S * N x` whenever `N x` is finite (`LinearMap.le_mul_of_forall_le_one`).
+An operator norm defined as a supremum over a unit ball is often taken with respect to functionals
+other than the norms of the spaces the operator acts on, for instance $`L^p` seminorms on a space of
+$`L^q` functions. This file records the rescaling argument showing that such a bound is still
+homogeneous: if $`T` is a linear map over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` and $`N`,
+$`N'` are absolutely homogeneous $`\mathbb{R}\ge0\infty`-valued functionals, $`N` definite, then a
+bound $`N'(T(x)) \le S` on the unit ball of $`N` gives $`N'(T(x)) \le S \cdot N(x)` whenever $`N(x)`
+is finite ({forward}`LinearMap.le_mul_of_forall_le_one`).
 -/
 
 public section
 
 open scoped ENNReal
 
-/-- **Unit-ball bounds of linear maps are homogeneous.** Let `T : E → F` be a linear map over
-`𝕜 = ℝ` or `ℂ`, and measure `E` and `F` by absolutely homogeneous `ℝ≥0∞`-valued functionals `N`
-and `N'`, with `N` definite. If `N' (T x) ≤ S` whenever `N x ≤ 1`, then `N' (T x) ≤ S N x` for
-every `x` with `N x < ∞`. -/
+/-- *Unit-ball bounds of linear maps are homogeneous.* Let $`T : E \to F` be a linear map over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, and measure {lean}`E` and {lean}`F` by absolutely
+homogeneous $`\mathbb{R}\ge0\infty`-valued functionals {lean}`N` and {lean}`N'`, with {lean}`N`
+definite. If {lean}`N' (T x) ≤ S` whenever {lean}`N x ≤ 1`, then {lean}`N' (T x) ≤ S * N x` for
+every {lean}`x` with {lean}`N x < ∞`. -/
 theorem LinearMap.le_mul_of_forall_le_one {𝕜 E F : Type*} [RCLike 𝕜] [AddCommGroup E]
     [Module 𝕜 E] [AddCommGroup F] [Module 𝕜 F] (T : E →ₗ[𝕜] F) {N : E → ℝ≥0∞} {N' : F → ℝ≥0∞}
     (hN : ∀ (c : 𝕜) x, N (c • x) = ‖c‖ₑ * N x) (hN0 : ∀ x, N x = 0 → x = 0)

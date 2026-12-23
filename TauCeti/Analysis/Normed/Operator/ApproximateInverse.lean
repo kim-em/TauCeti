@@ -9,65 +9,74 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.FiniteDimensional
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximate inverses and residual bounds for continuous linear maps
 
-An *approximate inverse* `R` of an operator `A` has a small defect `1 - R ∘L A`.
-If `‖1 - R ∘L A‖ < 1`, every solution `y` of `A y = b` satisfies
-`‖y - x‖ ≤ ‖R (b - A x)‖ / (1 - ‖1 - R ∘L A‖)` for any approximate solution `x`.
+An _approximate inverse_ $`R` of an operator $`A` has a small defect $`1 - R \circ A`.
+If $`\|1 - R \circ A\| < 1`, every solution $`y` of $`A y = b` satisfies
+$`\|y - x\| \le \|R (b - A x)\| / (1 - \|1 - R \circ A\|)` for any approximate solution $`x`.
 No completeness or invertibility is needed for this residual bound.
 
-The same norm bound implies invertibility of `A` if `R` is a continuous linear equivalence
+The same norm bound implies invertibility of $`A` if $`R` is a continuous linear equivalence
 and geometric series of endomorphisms of norm less than one converge on the domain.
 
-On a finite-dimensional normed space, the norm condition also makes `A` and `R` invertible,
-so the bound applies to `y = A⁻¹ b`. For arbitrary `R`, finite dimension matters. On `ℓ²` the
-right shift `A` and the left shift `R` satisfy `R A = I` while `A` is not invertible.
-In infinite dimensions the defect must also be small on the other side: if both `1 - R ∘ A` and
-`1 - A ∘ R` have norm less than one, then `A` is invertible, with `‖A⁻¹‖` bounded by
-`‖R‖ / (1 - ‖1 - R ∘ A‖)`. This is how an operator is inverted from an explicit approximate
+On a finite-dimensional normed space, the norm condition also makes $`A` and $`R` invertible, so the
+bound applies to $`y = A^{-1} b`. For arbitrary $`R`, finite dimension matters. On $`\mathcal{l}^2`
+the right shift $`A` and the left shift $`R` satisfy $`R A = I` while $`A` is not invertible. In
+infinite dimensions the defect must also be small on the other side: if both $`1 - R \circ A` and
+$`1 - A \circ R` have norm less than one, then $`A` is invertible, with $`\|A^{-1}\|` bounded by
+$`\|R\| / (1 - \|1 - R \circ A\|)`. This is how an operator is inverted from an explicit approximate
 inverse, such as the compression of the inverse of an operator that nearly commutes with an
-idempotent (`ContinuousLinearMap.isInvertible_compress_self`).
+idempotent
+({name (scope := "TauCeti.Analysis.Fredholm.Compression")}`ContinuousLinearMap.isInvertible_compress_self`).
 
-Applied to a vector `x`, the defect is controlled by a bound on `A x` alone:
-`‖x - R (A x)‖ ≤ (1 + C b) ‖x‖` when `‖R‖ ≤ C` and `‖A x‖ ≤ b ‖x‖`. Gluing theorems use this
-for the component `ξ - Q (D ξ)` of `ξ` along the kernel of `D`, with `Q` a right inverse of `D`.
+Applied to a vector $`x`, the defect is controlled by a bound on $`A x` alone:
+$`\|x - R (A x)\| \le (1 + C b) \|x\|` when $`\|R\| \le C` and $`\|A x\| \le b \|x\|`. Gluing
+theorems use this for the component $`\xi - Q (D \xi)` of $`\xi` along the kernel of $`D`, with $`Q`
+a right inverse of $`D`.
 
 ## Main results
 
-* `ContinuousLinearMap.norm_sub_le_of_norm_one_sub_comp_lt_one`: the residual bound for any
+* {forward}`ContinuousLinearMap.norm_sub_le_of_norm_one_sub_comp_lt_one`: the residual bound for any
   solution, between seminormed spaces.
-* `ContinuousLinearMap.norm_sub_apply_le_of_opNorm_le_of_norm_le`: the bound on the defect at a
-  vector.
-* `ContinuousLinearMap.isInvertible_of_norm_symm_comp_sub_id_lt_one` gives invertibility
+* {forward}`ContinuousLinearMap.norm_sub_apply_le_of_opNorm_le_of_norm_le`: the bound on the defect
+  at a vector.
+* {forward}`ContinuousLinearMap.isInvertible_of_norm_symm_comp_sub_id_lt_one` gives invertibility
   when the approximate inverse is an equivalence and the Neumann series converges.
-* `ContinuousLinearMap.isInvertible_of_norm_one_sub_comp_lt_one` gives invertibility when the
-  approximate inverse is approximate on both sides, with
-  `ContinuousLinearMap.norm_inverse_le_of_norm_one_sub_comp_lt_one` and
-  `ContinuousLinearMap.norm_inverse_sub_le_of_norm_one_sub_comp_lt_one` bounding the inverse and
-  its distance to the approximate inverse.
-* `ContinuousLinearMap.isUnit_and_norm_inverse_sub_le`: invertibility and the residual bound
-  on a finite-dimensional normed space.
+* {forward}`ContinuousLinearMap.isInvertible_of_norm_one_sub_comp_lt_one` gives invertibility when
+  the approximate inverse is approximate on both sides, with
+  {forward}`ContinuousLinearMap.norm_inverse_le_of_norm_one_sub_comp_lt_one` and
+  {forward}`ContinuousLinearMap.norm_inverse_sub_le_of_norm_one_sub_comp_lt_one` bounding the
+  inverse and its distance to the approximate inverse.
+* {forward}`ContinuousLinearMap.isUnit_and_norm_inverse_sub_le`: invertibility and the residual
+  bound on a finite-dimensional normed space.
 
-The matrix forms are in `TauCeti.Analysis.Matrix.ApproximateInverse`.
+The matrix forms are in {module -checked}`TauCeti.Analysis.Matrix.ApproximateInverse`.
 
 ## References
 
-* S. M. Rump, *Verification methods: rigorous results using floating-point arithmetic*,
-  Acta Numerica **19** (2010), 287–449, Theorem 10.2, p. 339.
-* The residual bound is adapted from `NASC.norm_sub_le_of_norm_one_sub_comp_lt_one` in
-  `NASC/VerifiedComputation.lean` of https://github.com/bjbraams/lean-NASC at commit
-  `92a6dbabd2a62bc8ba107c8959ee0b90a54f70e0`.
+* S. M. Rump, _Verification methods: rigorous results using floating-point arithmetic_,
+  Acta Numerica *19* (2010), 287–449, Theorem 10.2, p. 339.
+* The residual bound is adapted from the corresponding residual-bound lemma of NASC in
+  [NASC/VerifiedComputation.lean][VerifiedComputation] of https://github.com/bjbraams/lean-NASC at
+  commit [92a6dbabd2a62bc8ba107c8959ee0b90a54f70e0][leanNASC-92a6dba].
+
+[VerifiedComputation]: https://github.com/bjbraams/lean-NASC/blob/92a6dbabd2a62bc8ba107c8959ee0b90a54f70e0/NASC/VerifiedComputation.lean
+[leanNASC-92a6dba]: https://github.com/bjbraams/lean-NASC/tree/92a6dbabd2a62bc8ba107c8959ee0b90a54f70e0
 -/
 
 public section
 
 namespace ContinuousLinearMap
 
-/-- **Residual bound for an approximate inverse.** If `R ∘ A` differs from the identity by an
-operator of norm less than `1`, then every solution `y` of `A y = b` lies within
-`‖R (b - A x)‖ / (1 - ‖1 - R ∘ A‖)` of any `x`. No completeness or invertibility is needed. -/
+/-- *Residual bound for an approximate inverse.* If $`R \circ A` differs from the identity by an
+operator of norm less than $`1`, then every solution {lean}`y` of {lean}`A y = b` lies within
+$`\|R (b - A x)\| / (1 - \|1 - R \circ A\|)` of any {lean}`x`. No completeness or invertibility is
+needed. -/
 theorem norm_sub_le_of_norm_one_sub_comp_lt_one {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     (A : E →L[𝕜] F) (R : F →L[𝕜] E) {b : F} {x y : E} (hy : A y = b)
@@ -83,10 +92,10 @@ theorem norm_sub_le_of_norm_one_sub_comp_lt_one {𝕜 E F : Type*} [Nontrivially
   rw [le_div_iff₀ (sub_pos.mpr h)]
   nlinarith only [htri, hbound]
 
-/-- **The defect at a vector.** If `‖R‖ ≤ C` and `‖y‖ ≤ b ‖x‖`, then
-`‖x - R y‖ ≤ (1 + C b) ‖x‖`. For `y = A x` this bounds `(1 - R ∘ A) x` through a bound on `A x`
-alone; for a right inverse `R` of `A`, `x - R (A x)` is the component of `x` along the kernel of
-`A`. -/
+/-- *The defect at a vector.* If $`\|R\| \le C` and $`\|y\| \le b \|x\|`, then
+$`\|x - R y\| \le (1 + C b) \|x\|`. For $`y = A x` this bounds $`(1 - R \circ A) x` through a bound
+on $`A x` alone; for a right inverse {lean}`R` of $`A`, $`x - R (A x)` is the component of {lean}`x`
+along the kernel of $`A`. -/
 theorem norm_sub_apply_le_of_opNorm_le_of_norm_le {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
@@ -96,9 +105,9 @@ theorem norm_sub_apply_le_of_opNorm_le_of_norm_le {𝕜 E F : Type*}
         (norm_sub_le _ _).trans (add_le_add_right (R.le_of_opNorm_le_of_le hR hy) _)
     _ = (1 + C * b) * ‖x‖ := by ring
 
-/-- Suppose geometric series of endomorphisms of norm less than one converge on `E`.
-If `A` is a continuous linear equivalence and `A⁻¹ ∘ T` differs from the identity by an
-operator of norm less than one, then `T` is invertible. The codomain needs no norm. -/
+/-- Suppose geometric series of endomorphisms of norm less than one converge on {lean}`E`. If
+{lean}`A` is a continuous linear equivalence and $`A^{-1} \circ T` differs from the identity by an
+operator of norm less than one, then {lean}`T` is invertible. The codomain needs no norm. -/
 theorem isInvertible_of_norm_symm_comp_sub_id_lt_one {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [HasSummableGeomSeries (E →L[𝕜] E)]
     [AddCommMonoid F] [Module 𝕜 F] [TopologicalSpace F] {A : E ≃L[𝕜] F} {T : E →L[𝕜] F}
@@ -107,10 +116,11 @@ theorem isInvertible_of_norm_symm_comp_sub_id_lt_one {𝕜 E F : Type*} [Nontriv
   rw [← ContinuousLinearMap.one_def, norm_sub_rev] at h
   simpa only [sub_sub_cancel] using isUnit_one_sub_of_norm_lt_one h
 
-/-- **Two-sided approximate inverses.** Suppose geometric series of endomorphisms of norm less
-than one converge on `E` and on `F`. If `R ∘ A` and `A ∘ R` both differ from the identity by
-operators of norm less than one, then `A` is invertible. Neither `A` nor `R` needs to be given
-as an equivalence (contrast `isInvertible_of_norm_symm_comp_sub_id_lt_one`). -/
+/-- *Two-sided approximate inverses.* Suppose geometric series of endomorphisms of norm less than
+one converge on {lean}`E` and on {lean}`F`. If $`R \circ A` and $`A \circ R` both differ from the
+identity by operators of norm less than one, then {lean}`A` is invertible. Neither {lean}`A` nor
+{lean}`R` needs to be given as an equivalence (contrast
+{name}`isInvertible_of_norm_symm_comp_sub_id_lt_one`). -/
 theorem isInvertible_of_norm_one_sub_comp_lt_one {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [HasSummableGeomSeries (E →L[𝕜] E)]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] [HasSummableGeomSeries (F →L[𝕜] F)]
@@ -131,8 +141,8 @@ theorem isInvertible_of_norm_one_sub_comp_lt_one {𝕜 E F : Type*} [Nontriviall
         simp only [comp_assoc]
     _ = .id 𝕜 E := by rw [hright, id_comp, hleft]
 
-/-- **The inverse of an operator with a left approximate inverse.** If `A` is invertible and
-`‖1 - R ∘ A‖ < 1`, then `‖A⁻¹‖ ≤ ‖R‖ / (1 - ‖1 - R ∘ A‖)`. -/
+/-- *The inverse of an operator with a left approximate inverse.* If {lean}`A` is invertible and
+$`\|1 - R \circ A\| < 1`, then $`\|A^{-1}\| \le \|R\| / (1 - \|1 - R \circ A\|)`. -/
 theorem norm_inverse_le_of_norm_one_sub_comp_lt_one {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     {A : E →L[𝕜] F} (hA : A.IsInvertible) (R : F →L[𝕜] E)
@@ -147,9 +157,10 @@ theorem norm_inverse_le_of_norm_one_sub_comp_lt_one {𝕜 E F : Type*} [Nontrivi
         div_le_div_of_nonneg_right (R.le_opNorm b) hpos.le
     _ = ‖R‖ / (1 - ‖(1 : E →L[𝕜] E) - R ∘L A‖) * ‖b‖ := by ring
 
-/-- **A left approximate inverse approximates the inverse.** If `A` is invertible and
-`‖1 - R ∘ A‖ < 1`, then `R` is within `‖1 - R ∘ A‖ ‖R‖ / (1 - ‖1 - R ∘ A‖)` of `A⁻¹`, since
-`A⁻¹ - R = (1 - R ∘ A) ∘ A⁻¹`. -/
+/-- *A left approximate inverse approximates the inverse.* If {lean}`A` is invertible and
+$`\|1 - R \circ A\| < 1`, then {lean}`R` is within
+$`\|1 - R \circ A\| \|R\| / (1 - \|1 - R \circ A\|)` of $`A^{-1}`, since
+$`A^{-1} - R = (1 - R \circ A) \circ A^{-1}`. -/
 theorem norm_inverse_sub_le_of_norm_one_sub_comp_lt_one {𝕜 E F : Type*}
     [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] {A : E →L[𝕜] F} (hA : A.IsInvertible)
@@ -162,9 +173,10 @@ theorem norm_inverse_sub_le_of_norm_one_sub_comp_lt_one {𝕜 E F : Type*}
   exact (opNorm_comp_le _ _).trans (mul_le_mul_of_nonneg_left
     (norm_inverse_le_of_norm_one_sub_comp_lt_one hA R h) (norm_nonneg _))
 
-/-- **Residual bound in an induced norm.** Let `A` and `R` be continuous linear maps on a
-finite-dimensional normed space with `‖1 - R A‖ < 1`. Then `A` and `R` are invertible, and for
-all `b` and `x`, `‖A⁻¹ b - x‖ ≤ ‖R (b - A x)‖ / (1 - ‖1 - R A‖)`. -/
+/-- *Residual bound in an induced norm.* Let {lean}`A` and {lean}`R` be continuous linear maps on a
+finite-dimensional normed space with $`\|1 - R A\| < 1`. Then {lean}`A` and {lean}`R` are
+invertible, and for all $`b` and $`x`, $`\|A^{-1} b - x\| \le \|R (b - A x)\| / (1 - \|1 - R A\|)`.
+-/
 theorem isUnit_and_norm_inverse_sub_le {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E] [FiniteDimensional 𝕜 E] (A R : E →L[𝕜] E)
     (h : ‖1 - R * A‖ < 1) :

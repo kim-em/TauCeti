@@ -14,66 +14,77 @@ import TauCeti.Analysis.Normed.Module.Compactoid
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Finite.Codimension
 import TauCeti.Topology.MetricSpace.CoveringNumbers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering estimates and compactness criteria for Gelfand and Kolmogorov numbers
 
-If the image `T(B_E)` of the closed unit ball under `T : E →L[𝕜] F` is covered by `k` closed
-`ε`-balls with centres `y₁, …, y_k`, then the Kolmogorov number satisfies `d_k(T) ≤ ε`: the
-quotient by `span {yᵢ}` moves every point of `T(B_E)` to within `ε` of the origin. Over `ℝ` or
-`ℂ` the Gelfand number satisfies `c_k(T) ≤ 2ε`: if `φᵢ` are norming functionals of the
-centres, then on the subspace `⋂ ker (φᵢ ∘ T)`, of codimension at most `k`, every `T x` with
-`‖x‖ ≤ 1` lies within `ε` of a centre `yᵢ` of norm `φᵢ (yᵢ - T x) ≤ ε`. The comparisons
-`d_{2^n}(T) ≤ eₙ(T)` and `c_{2^n}(T) ≤ 2 eₙ(T)` with entropy numbers, which follow from these
-estimates, are in `TauCeti.Analysis.Normed.Operator.SNumbers.Entropy.Comparison`.
+If the image $`T(B_E)` of the closed unit ball under a continuous $`\mathbb{k}`-linear map $`T` from
+$`E` to $`F` is covered by $`k` closed $`\varepsilon`-balls with centres $`y_1, \ldots, y_k`, then
+the Kolmogorov number satisfies $`d_k(T) \le \varepsilon`: the quotient by
+$`\operatorname{span}\{y_i\}` moves every point of $`T(B_E)` to within $`\varepsilon` of the origin.
+Over $`\mathbb{R}` or $`\mathbb{C}` the Gelfand number satisfies $`c_k(T) \le 2\varepsilon`: if
+$`\varphi_i` are norming functionals of the centres, then on the subspace
+$`\bigcap \ker (\varphi_i \circ T)`, of codimension at most $`k`, every $`T(x)` with $`\|x\| \le 1`
+lies within $`\varepsilon` of a centre $`y_i` of norm $`\varphi_i(y_i - T(x)) \le \varepsilon`. The
+comparisons $`d_{2^n}(T) \le e_n(T)` and $`c_{2^n}(T) \le 2 e_n(T)` with entropy numbers, which
+follow from these estimates, are in
+{module -checked}`TauCeti.Analysis.Normed.Operator.SNumbers.Entropy.Comparison`.
 
-As a consequence the Gelfand and the Kolmogorov numbers both detect compactness: `cₙ(T) → 0`
-and `dₙ(T) → 0` each hold exactly when `T(B_E)` is totally bounded. For the converse
-implications, a subspace `V` of finite dimension with `‖π_V ∘ T‖ < ε` puts `T(B_E)` within `ε` of
-a bounded piece of `V`, and a closed subspace `M` of finite codimension with `‖T|_M‖ < ε` lets a
-finite net of the image of `B_E` in `E ⧸ M` lift to a net of `T(B_E)`. No projection onto `M` is
-used, so the codimension of `M` does not enter the estimate. Both arguments use that bounded sets
-of finite-dimensional spaces are totally bounded, which requires a locally compact scalar field.
-When `F` is complete, `T` is a compact operator exactly when `cₙ(T) → 0`, and exactly when
-`dₙ(T) → 0`.
+As a consequence the Gelfand and the Kolmogorov numbers both detect compactness: $`c_n(T) \to 0` and
+$`d_n(T) \to 0` each hold exactly when $`T(B_E)` is totally bounded. For the converse implications,
+a subspace $`V` of finite dimension with $`\|\pi_V \circ T\| < \varepsilon` puts $`T(B_E)` within
+$`\varepsilon` of a bounded piece of $`V`, and a closed subspace $`M` of finite codimension with
+$`\|T|_M\| < \varepsilon` lets a finite net of the image of $`B_E` in $`E / M` lift to a net of
+$`T(B_E)`. No projection onto $`M` is used, so the codimension of $`M` does not enter the estimate.
+Both arguments use that bounded sets of finite-dimensional spaces are totally bounded, which
+requires a locally compact scalar field. When $`F` is complete, $`T` is a compact operator exactly
+when $`c_n(T) \to 0`, and exactly when $`d_n(T) \to 0`.
 
 ## Hypotheses
 
-* The quantitative Kolmogorov estimate `d_k(T) ≤ ‖c‖ ε` for a scalar `c` with `1 < ‖c‖`, and
-  therefore `dₙ(T) → 0` for every compact `T`, hold over any `NontriviallyNormedField 𝕜`. The
-  sharp estimate `d_k(T) ≤ ε` needs a `DenselyNormedField 𝕜`.
-* The Gelfand covering estimate uses the Hahn–Banach theorem and is stated over `RCLike 𝕜`.
-* The implications from `cₙ(T) → 0` or `dₙ(T) → 0` to total boundedness hold over any locally
-  compact nontrivially normed field. Over a complete field `𝕜` that is not locally compact, such
-  as `𝔽₂(u)((t))`, they fail: the identity of `𝕜` has `dₙ = cₙ = 0` for `n ≥ 1`, but its closed
-  unit ball is closed and not compact, hence not totally bounded.
-* Both converse implications hold for seminormed domains and codomains: for Kolmogorov numbers,
-  the separation quotient `SeparationQuotient V` of a finite-dimensional subspace `V` is normed
-  and proper, pulling total boundedness of closed balls back to `V`; for Gelfand numbers, the
-  quotient of a seminormed space by a closed subspace is already normed. In particular, for a
-  complete codomain over any locally compact nontrivially normed field, `cₙ(T) → 0` already
-  implies compactness (`ContinuousLinearMap.isCompactOperator_of_tendsto_gelfandNumber`) without
-  `RCLike 𝕜`.
+* The quantitative Kolmogorov estimate $`d_k(T) \le \|c\| \varepsilon` for a scalar $`c` with
+  $`1 < \|c\|`, and therefore $`d_n(T) \to 0` for every compact $`T`, hold over any
+  {forward_lean}`NontriviallyNormedField 𝕜`. The sharp estimate $`d_k(T) \le \varepsilon` needs a
+  {forward_lean}`DenselyNormedField 𝕜`.
+* The Gelfand covering estimate uses the Hahn–Banach theorem and is stated over
+  {forward_lean}`RCLike 𝕜`.
+* The implications from $`c_n(T) \to 0` or $`d_n(T) \to 0` to total boundedness hold over any
+  locally compact nontrivially normed field. Over a complete field $`\mathbb{k}` that is not locally
+  compact, such as $`\mathbb{F}_2(u)((t))`, they fail: the identity of $`\mathbb{k}` has
+  $`d_n = c_n = 0` for $`n \ge 1`, but its closed unit ball is closed and not compact, hence not
+  totally bounded.
+* Both converse implications hold for seminormed domains and codomains: for Kolmogorov numbers, the
+  separation quotient {name}`SeparationQuotient` applied to $`V` of a finite-dimensional subspace
+  $`V` is normed and proper, pulling total boundedness of closed balls back to $`V`; for Gelfand
+  numbers, the quotient of a seminormed space by a closed subspace is already normed. In particular,
+  for a complete codomain over any locally compact nontrivially normed field, $`c_n(T) \to 0`
+  already implies compactness
+  ({forward}`ContinuousLinearMap.isCompactOperator_of_tendsto_gelfandNumber`) without
+  {forward_lean}`RCLike 𝕜`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.kolmogorovNumber_le_of_isCover`,
-  `ContinuousLinearMap.gelfandNumber_le_two_mul_of_isCover`: the covering estimates
-  `d_k(T) ≤ ε` and `c_k(T) ≤ 2ε`.
-* `ContinuousLinearMap.tendsto_kolmogorovNumber_atTop_nhds_zero_iff_totallyBounded`,
-  `ContinuousLinearMap.tendsto_gelfandNumber_atTop_nhds_zero_iff_totallyBounded`: total
-  boundedness of `T(B_E)` via `dₙ(T) → 0` and via `cₙ(T) → 0`.
-* `ContinuousLinearMap.isCompactOperator_of_tendsto_gelfandNumber`,
-  `ContinuousLinearMap.isCompactOperator_iff_tendsto_kolmogorovNumber`,
-  `ContinuousLinearMap.isCompactOperator_iff_tendsto_gelfandNumber`: compactness for a complete
-  codomain.
+* {forward}`ContinuousLinearMap.kolmogorovNumber_le_of_isCover`,
+  {forward}`ContinuousLinearMap.gelfandNumber_le_two_mul_of_isCover`: the covering estimates
+  $`d_k(T) \le \varepsilon` and $`c_k(T) \le 2\varepsilon`.
+* {forward}`ContinuousLinearMap.tendsto_kolmogorovNumber_atTop_nhds_zero_iff_totallyBounded`,
+  {forward}`ContinuousLinearMap.tendsto_gelfandNumber_atTop_nhds_zero_iff_totallyBounded`: total
+  boundedness of $`T(B_E)` via $`d_n(T) \to 0` and via $`c_n(T) \to 0`.
+* {forward}`ContinuousLinearMap.isCompactOperator_of_tendsto_gelfandNumber`,
+  {forward}`ContinuousLinearMap.isCompactOperator_iff_tendsto_kolmogorovNumber`,
+  {forward}`ContinuousLinearMap.isCompactOperator_iff_tendsto_gelfandNumber`: compactness for a
+  complete codomain.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), Theorem 9.3,
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), Theorem 9.3,
   for the compactness criteria.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `AddOns/Compact.lean`: an earlier Lean formalization of the compactness criteria.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  [AddOns/Compact.lean](https://github.com/mario-ullrich/Lean-SNumbers/blob/HEAD/AddOns/Compact.lean):
+  an earlier Lean formalization of the compactness criteria.
 -/
 
 public section
@@ -92,8 +103,9 @@ section NontriviallyNormedField
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Covering estimate over a nontrivially normed field.** If `T(B_E)` is covered by at most
-`k` closed `ε`-balls, then `d_k(T) ≤ ‖c‖ ε` for every scalar `c` with `1 < ‖c‖`. -/
+/-- *Covering estimate over a nontrivially normed field.* If $`T(B_E)` is covered by at most
+{lean}`k` closed {lean}`ε`-balls, then $`d_k(T) \le \|c\| \varepsilon` for every scalar {lean}`c`
+with $`1 < \|c\|`. -/
 theorem kolmogorovNumber_le_nnnorm_mul_of_isCover (T : E →L[𝕜] F) {k : ℕ} {ε : ℝ≥0}
     {N : Finset F} (hcard : N.card ≤ k) (hN : IsCover ε ((T : E → F) '' closedBall 0 1) N)
     {c : 𝕜} (hc : 1 < ‖c‖) : T.kolmogorovNumber k ≤ ‖c‖₊ * ε := by
@@ -103,7 +115,7 @@ theorem kolmogorovNumber_le_nnnorm_mul_of_isCover (T : E →L[𝕜] F) {k : ℕ}
   refine (T.kolmogorovNumber_le hV).trans ?_
   exact_mod_cast T.norm_mkQL_span_comp_le_of_isCover hN hc
 
-/-- If `T(B_E)` is totally bounded, the Kolmogorov numbers of `T` tend to zero. -/
+/-- If $`T(B_E)` is totally bounded, the Kolmogorov numbers of {lean}`T` tend to zero. -/
 theorem tendsto_kolmogorovNumber_atTop_nhds_zero_of_totallyBounded {T : E →L[𝕜] F}
     (hT : TotallyBounded ((T : E → F) '' closedBall 0 1)) :
     Tendsto T.kolmogorovNumber atTop (𝓝 0) := by
@@ -124,8 +136,8 @@ section DenselyNormedField
 variable {𝕜 E F : Type*} [DenselyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Covering estimate.** Over a densely normed field, if `T(B_E)` is covered by at most `k`
-closed `ε`-balls, then `d_k(T) ≤ ε`. -/
+/-- *Covering estimate.* Over a densely normed field, if $`T(B_E)` is covered by at most {lean}`k`
+closed {lean}`ε`-balls, then $`d_k(T) \le \varepsilon`. -/
 theorem kolmogorovNumber_le_of_isCover (T : E →L[𝕜] F) {k : ℕ} {ε : ℝ≥0} {N : Finset F}
     (hcard : N.card ≤ k) (hN : IsCover ε ((T : E → F) '' closedBall 0 1) N) :
     T.kolmogorovNumber k ≤ ε := by
@@ -146,8 +158,8 @@ section LocallyCompactField
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [LocallyCompactSpace 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Over a locally compact field, if the Kolmogorov numbers of `T` tend to zero, then `T(B_E)`
-is totally bounded. -/
+/-- Over a locally compact field, if the Kolmogorov numbers of {lean}`T` tend to zero, then
+$`T(B_E)` is totally bounded. -/
 theorem totallyBounded_of_tendsto_kolmogorovNumber_atTop_nhds_zero {T : E →L[𝕜] F}
     (hT : Tendsto T.kolmogorovNumber atTop (𝓝 0)) :
     TotallyBounded ((T : E → F) '' closedBall 0 1) := by
@@ -191,15 +203,15 @@ theorem totallyBounded_of_tendsto_kolmogorovNumber_atTop_nhds_zero {T : E →L[�
       gcongr
       · exact T.unit_le_opNorm x (mem_closedBall_zero_iff.1 hx)
 
-/-- Over a locally compact field, the Kolmogorov numbers of `T` tend to zero if and only if
-`T(B_E)` is totally bounded. -/
+/-- Over a locally compact field, the Kolmogorov numbers of {lean}`T` tend to zero if and only if
+$`T(B_E)` is totally bounded. -/
 theorem tendsto_kolmogorovNumber_atTop_nhds_zero_iff_totallyBounded (T : E →L[𝕜] F) :
     Tendsto T.kolmogorovNumber atTop (𝓝 0) ↔ TotallyBounded ((T : E → F) '' closedBall 0 1) :=
   ⟨totallyBounded_of_tendsto_kolmogorovNumber_atTop_nhds_zero,
     tendsto_kolmogorovNumber_atTop_nhds_zero_of_totallyBounded⟩
 
-/-- Over a locally compact field and for a complete codomain, `T` is compact if and only if its
-Kolmogorov numbers tend to zero. -/
+/-- Over a locally compact field and for a complete codomain, {lean}`T` is compact if and only if
+its Kolmogorov numbers tend to zero. -/
 theorem isCompactOperator_iff_tendsto_kolmogorovNumber [CompleteSpace F] (T : E →L[𝕜] F) :
     IsCompactOperator T ↔ Tendsto T.kolmogorovNumber atTop (𝓝 0) :=
   (isCompactOperator_iff_totallyBounded_image_closedBall T.toLinearMap one_pos).trans
@@ -218,8 +230,8 @@ section RCLike
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Covering estimate.** If `T(B_E)` is covered by at most `k` closed `ε`-balls, then
-`c_k(T) ≤ 2ε`. -/
+/-- *Covering estimate.* If $`T(B_E)` is covered by at most {lean}`k` closed {lean}`ε`-balls, then
+$`c_k(T) \le 2\varepsilon`. -/
 theorem gelfandNumber_le_two_mul_of_isCover (T : E →L[𝕜] F) {k : ℕ} {ε : ℝ≥0} {N : Finset F}
     (hcard : N.card ≤ k) (hN : IsCover ε ((T : E → F) '' closedBall 0 1) N) :
     T.gelfandNumber k ≤ 2 * ε := by
@@ -227,7 +239,7 @@ theorem gelfandNumber_le_two_mul_of_isCover (T : E →L[𝕜] F) {k : ℕ} {ε :
   refine (T.gelfandNumber_le (hM.trans (by exact_mod_cast hcard))).trans ?_
   exact_mod_cast hTM
 
-/-- If `T(B_E)` is totally bounded, the Gelfand numbers of `T` tend to zero. -/
+/-- If $`T(B_E)` is totally bounded, the Gelfand numbers of {lean}`T` tend to zero. -/
 theorem tendsto_gelfandNumber_atTop_nhds_zero_of_totallyBounded {T : E →L[𝕜] F}
     (hT : TotallyBounded ((T : E → F) '' closedBall 0 1)) :
     Tendsto T.gelfandNumber atTop (𝓝 0) :=
@@ -246,8 +258,9 @@ section NontriviallyNormedField
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If `‖x‖, ‖v‖ ≤ 1` and the class of `x - v` modulo `M` has norm below `δ ≤ 1`, then `T x` and
-`T v` are within `3 ‖T|_M‖ + ‖T‖ δ` of each other. -/
+/-- If $`\|x\|, \|v\| \le 1` and the class of $`x - v` modulo {lean}`M` has norm below
+$`\delta \le 1`, then {lean}`T x` and {lean}`T v` are within $`3 \|T|_M\| + \|T\| \delta` of each
+other. -/
 private theorem dist_le_of_norm_mk_sub_lt (T : E →L[𝕜] F) (M : Submodule 𝕜 E) {x v : E}
     (hx : ‖x‖ ≤ 1) (hv : ‖v‖ ≤ 1) {δ : ℝ} (hδ : δ ≤ 1)
     (h : ‖(Submodule.Quotient.mk (x - v) : E ⧸ M)‖ < δ) :
@@ -271,8 +284,8 @@ section LocallyCompactField
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [LocallyCompactSpace 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Over a locally compact field, if the Gelfand numbers of `T` tend to zero, then `T(B_E)` is
-totally bounded. -/
+/-- Over a locally compact field, if the Gelfand numbers of {lean}`T` tend to zero, then $`T(B_E)`
+is totally bounded. -/
 theorem totallyBounded_of_tendsto_gelfandNumber_atTop_nhds_zero {T : E →L[𝕜] F}
     (hT : Tendsto T.gelfandNumber atTop (𝓝 0)) :
     TotallyBounded ((T : E → F) '' closedBall 0 1) := by
@@ -311,8 +324,8 @@ theorem totallyBounded_of_tendsto_gelfandNumber_atTop_nhds_zero {T : E →L[𝕜
     (mem_closedBall_zero_iff.1 (hu hv)) (min_le_left _ _) ?_).trans_lt (by linarith)
   simpa only [mem_ball, dist_eq_norm, Submodule.mkQ_apply, Submodule.Quotient.mk_sub] using hxv
 
-/-- Over a locally compact field and for a complete codomain, if the Gelfand numbers of `T` tend
-to zero, then `T` is compact. -/
+/-- Over a locally compact field and for a complete codomain, if the Gelfand numbers of {lean}`T`
+tend to zero, then {lean}`T` is compact. -/
 theorem isCompactOperator_of_tendsto_gelfandNumber [CompleteSpace F] {T : E →L[𝕜] F}
     (hT : Tendsto T.gelfandNumber atTop (𝓝 0)) : IsCompactOperator T :=
   (isCompactOperator_iff_totallyBounded_image_closedBall T.toLinearMap one_pos).2
@@ -325,13 +338,14 @@ section RCLike
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The Gelfand numbers of `T` tend to zero if and only if `T(B_E)` is totally bounded. -/
+/-- The Gelfand numbers of {lean}`T` tend to zero if and only if $`T(B_E)` is totally bounded. -/
 theorem tendsto_gelfandNumber_atTop_nhds_zero_iff_totallyBounded (T : E →L[𝕜] F) :
     Tendsto T.gelfandNumber atTop (𝓝 0) ↔ TotallyBounded ((T : E → F) '' closedBall 0 1) :=
   ⟨totallyBounded_of_tendsto_gelfandNumber_atTop_nhds_zero,
     tendsto_gelfandNumber_atTop_nhds_zero_of_totallyBounded⟩
 
-/-- For a complete codomain, `T` is compact if and only if its Gelfand numbers tend to zero. -/
+/-- For a complete codomain, {lean}`T` is compact if and only if its Gelfand numbers tend to zero.
+-/
 theorem isCompactOperator_iff_tendsto_gelfandNumber [CompleteSpace F] (T : E →L[𝕜] F) :
     IsCompactOperator T ↔ Tendsto T.gelfandNumber atTop (𝓝 0) :=
   ⟨IsCompactOperator.tendsto_gelfandNumber, isCompactOperator_of_tendsto_gelfandNumber⟩

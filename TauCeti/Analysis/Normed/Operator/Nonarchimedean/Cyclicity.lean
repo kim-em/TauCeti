@@ -7,51 +7,56 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.CharPowerSeries
 import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclicity of Fredholm determinants of row-compact operators
 
-Let `R` be a complete ultrametric normed commutative ring with `‖1‖ = 1` and Tate scalars, and
-`I`, `J` discrete index types. For an endomorphism `w` of the model space `C₀(I, R)`, the
-Fredholm determinant `det (1 - T w)` is the principal-minor series
-`w.matrixCoeff.charPowerSeries` of its matrix.
+Let $`R` be a complete ultrametric normed commutative ring with $`\|1\| = 1` and Tate scalars, and
+$`I`, $`J` discrete index types. For an endomorphism $`w` of the model space $`C_0(I, R)`, the
+Fredholm determinant $`\det(1 - T(w))` is the principal-minor series
+$`\operatorname{charPowerSeries}(\operatorname{matrixCoeff}(w))` of its matrix.
 
-This file proves that for continuous linear maps `u : C₀(J, R) →L[R] C₀(I, R)` and
-`v : C₀(I, R) →L[R] C₀(J, R)`, one of which is row compact, the determinants of the two
+This file proves that for continuous linear maps $`u` from $`C_0(J, R)` to $`C_0(I, R)` and
+$`v` from $`C_0(I, R)` to $`C_0(J, R)`, one of which is row compact, the determinants of the two
 composites agree:
 
-`det (1 - T (u ∘ v)) = det (1 - T (v ∘ u))`
-(`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_comp_comm`).
+$`\det (1 - T (u \circ v)) = \det (1 - T (v \circ u))`
+({forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_comp_comm`).
 
-Both composites are endomorphisms, of `C₀(I, R)` and of `C₀(J, R)` respectively, and both are
+Both composites are endomorphisms, of $`C_0(I, R)` and of $`C_0(J, R)` respectively, and both are
 row compact by the ideal property, so both series are entire
-(`Matrix.isRestricted_charPowerSeries`). Consequently the Fredholm
-determinant of a row-compact endomorphism is invariant under conjugation by any continuous linear
-equivalence of model spaces, possibly between different index types
-(`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_conj`); no isometry is assumed.
+({name}`Matrix.isRestricted_charPowerSeries`). Consequently the Fredholm determinant of a
+row-compact endomorphism is invariant under conjugation by any continuous linear equivalence of
+model spaces, possibly between different index types
+({forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_conj`); no isometry is
+assumed.
 
-The proof first treats an output truncation `π_S ∘ u` to a finite set `S` of coordinates. The
-determinant of `π_S ∘ u ∘ v` is the polynomial `det (1 - X (u ∘ v)_S)` of the finite block on
-`S`, while `v ∘ π_S ∘ u` factors through the finite free module `R ^ S`; its finite compressions
-are products of rectangular blocks, to which the finite identity `det (1 - X A B) = det (1 - X B A)`
-(`Matrix.charpolyRev_mul_comm`) applies. The general case follows by approximating `u` by its
-output truncations, since each Fredholm coefficient is continuous in operator norm on row-compact
-operators (`ContinuousLinearMap.tendsto_charCoeff_matrixCoeff_of_tendsto`).
+The proof first treats an output truncation $`\pi_S \circ u` to a finite set $`S` of coordinates.
+The determinant of $`\pi_S \circ u \circ v` is the polynomial $`\det (1 - X (u \circ v)_S)` of the
+finite block on $`S`, while $`v \circ \pi_S \circ u` factors through the finite free module $`R^S`;
+its finite compressions are products of rectangular blocks, to which the finite identity
+$`\det(1 - X(A, B)) = \det(1 - X(B, A))` ({name}`Matrix.charpolyRev_mul_comm`) applies. The general
+case follows by approximating $`u` by its output truncations, since each Fredholm coefficient is
+continuous in operator norm on row-compact operators
+({forward}`ContinuousLinearMap.tendsto_charCoeff_matrixCoeff_of_tendsto`).
 
 ## Main results
 
-* `ContinuousLinearMap.tendsto_charCoeff_matrixCoeff_of_tendsto`: the coefficients of the
+* {forward}`ContinuousLinearMap.tendsto_charCoeff_matrixCoeff_of_tendsto`: the coefficients of the
   Fredholm determinant are continuous in operator norm on row-compact endomorphisms.
-* `ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_comp_comm`: cyclicity
-  `det (1 - T (u ∘ v)) = det (1 - T (v ∘ u))` when `u` is row compact.
-* `ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_conj`: invariance under
+* {forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_comp_comm`: cyclicity
+  $`\det (1 - T (u \circ v)) = \det (1 - T (v \circ u))` when $`u` is row compact.
+* {forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_conj`: invariance under
   conjugation by a continuous linear equivalence.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§4–5.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§4–5.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A.
 -/
 
@@ -77,10 +82,10 @@ theorem IsRowCompact.summable_principalMinor {w : C₀(I, R) →L[R] C₀(I, R)}
 
 variable [TauCeti.NormedRing.IsTate R]
 
-/-- **Continuity of Fredholm coefficients in operator norm.** If row-compact endomorphisms
-`w a` of a model space converge in operator norm to a row-compact endomorphism `w₀`, then each
-coefficient of the Fredholm determinant of `w a` converges to the corresponding coefficient for
-`w₀`. -/
+/-- *Continuity of Fredholm coefficients in operator norm.* If row-compact endomorphisms $`w(a)` of
+a model space converge in operator norm to a row-compact endomorphism {lean}`w₀`, then each
+coefficient of the Fredholm determinant of $`w(a)` converges to the corresponding coefficient for
+{lean}`w₀`. -/
 theorem tendsto_charCoeff_matrixCoeff_of_tendsto {α : Type*} {l : Filter α}
     {w : α → C₀(I, R) →L[R] C₀(I, R)} {w₀ : C₀(I, R) →L[R] C₀(I, R)}
     (hw : ∀ᶠ a in l, (w a).IsRowCompact) (hw₀ : w₀.IsRowCompact)
@@ -90,9 +95,10 @@ theorem tendsto_charCoeff_matrixCoeff_of_tendsto {α : Type*} {l : Filter α}
     (hw.mono fun a ha ↦ ha.summable_principalMinor n) (hw₀.summable_principalMinor n)
     (tendstoUniformly_matrixCoeff_of_tendsto h)
 
-/-- **Cyclicity for an output truncation.** If `π_S` is the coordinate projection onto a finite
-set `S` of output coordinates of `u`, then `π_S ∘ u ∘ v` and `v ∘ π_S ∘ u` have the same Fredholm
-determinant, namely `det (1 - X (u ∘ v)_S)` for the finite block of `u ∘ v` on `S`. -/
+/-- *Cyclicity for an output truncation.* If $`\pi_S` is the coordinate projection onto a finite set
+{lean}`S` of output coordinates of {lean}`u`, then $`\pi_S \circ u \circ v` and
+$`v \circ \pi_S \circ u` have the same Fredholm determinant, namely $`\det (1 - X (u \circ v)_S)`
+for the finite block of $`u \circ v` on {lean}`S`. -/
 private theorem charPowerSeries_matrixCoeff_comp_indicatorCLM_comp (S : Finset I)
     (u : C₀(J, R) →L[R] C₀(I, R)) (v : C₀(I, R) →L[R] C₀(J, R)) :
     (v.comp ((indicatorCLM R (S : Set I)).comp u)).matrixCoeff.charPowerSeries =
@@ -130,10 +136,11 @@ private theorem charPowerSeries_matrixCoeff_comp_indicatorCLM_comp (S : Finset I
   · rw [hfactor, Matrix.charpolyRev_mul_comm, Function.comp_apply]
   rw [charPowerSeries_matrixCoeff_indicatorCLM_comp, Polynomial.coeff_coe]
 
-/-- **Cyclicity of Fredholm determinants.** If `u : C₀(J, R) →L[R] C₀(I, R)` is row compact and
-`v : C₀(I, R) →L[R] C₀(J, R)` is any continuous linear map, the endomorphisms `u ∘ v` of
-`C₀(I, R)` and `v ∘ u` of `C₀(J, R)` have the same Fredholm determinant:
-`det (1 - T (u ∘ v)) = det (1 - T (v ∘ u))`. If instead `v` is row compact, apply this to `v`. -/
+/-- *Cyclicity of Fredholm determinants.* If {lean}`u : C₀(J, R) →L[R] C₀(I, R)` is row compact and
+{lean}`v : C₀(I, R) →L[R] C₀(J, R)` is any continuous linear map, the endomorphisms $`u \circ v` of
+$`C_0(I, R)` and $`v \circ u` of $`C_0(J, R)` have the same Fredholm determinant:
+$`\det (1 - T (u \circ v)) = \det (1 - T (v \circ u))`. If instead {lean}`v` is row compact, apply
+this to {lean}`v`. -/
 theorem IsRowCompact.charPowerSeries_matrixCoeff_comp_comm {u : C₀(J, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) (v : C₀(I, R) →L[R] C₀(J, R)) :
     (u.comp v).matrixCoeff.charPowerSeries = (v.comp u).matrixCoeff.charPowerSeries := by
@@ -160,15 +167,15 @@ theorem IsRowCompact.charPowerSeries_matrixCoeff_comp_comm {u : C₀(J, R) →L[
     charPowerSeries_matrixCoeff_comp_indicatorCLM_comp]
 
 /-- Cyclicity of Fredholm determinants for endomorphisms of one model space:
-`det (1 - T (u * v)) = det (1 - T (v * u))` when `u` is row compact. -/
+$`\det(1 - T(u \cdot v)) = \det(1 - T(v \cdot u))` when {lean}`u` is row compact. -/
 theorem IsRowCompact.charPowerSeries_matrixCoeff_mul_comm {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) (v : C₀(I, R) →L[R] C₀(I, R)) :
     (u * v).matrixCoeff.charPowerSeries = (v * u).matrixCoeff.charPowerSeries :=
   hu.charPowerSeries_matrixCoeff_comp_comm v
 
-/-- **Invariance under conjugation.** The Fredholm determinant of a row-compact endomorphism `u`
-of `C₀(I, R)` is unchanged by conjugation `e ∘ u ∘ e⁻¹` by a continuous linear equivalence
-`e : C₀(I, R) ≃L[R] C₀(J, R)`, which need not be an isometry. -/
+/-- *Invariance under conjugation.* The Fredholm determinant of a row-compact endomorphism {lean}`u`
+of $`C_0(I, R)` is unchanged by conjugation $`e \circ u \circ e^{-1}` by a continuous linear
+equivalence {lean}`e : C₀(I, R) ≃L[R] C₀(J, R)`, which need not be an isometry. -/
 theorem IsRowCompact.charPowerSeries_matrixCoeff_conj {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) (e : C₀(I, R) ≃L[R] C₀(J, R)) :
     Matrix.charPowerSeries ((e : C₀(I, R) →L[R] C₀(J, R)).comp

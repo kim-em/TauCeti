@@ -12,19 +12,21 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Lp.PiLp.ModuleTopology
 import TauCeti.Topology.Algebra.Module.ModuleTopology
 
+set_option doc.verso true
+
 /-!
 # Kolmogorov numbers
 
-The zero-based Kolmogorov number `dₙ(T)` is the infimum of the norms of `T` followed by
-quotient projections by subspaces of dimension at most `n`. The quotient seminorm is used
+The zero-based Kolmogorov number $`d_n(T)` is the infimum of the norms of $`T` followed by
+quotient projections by subspaces of dimension at most $`n`. The quotient seminorm is used
 even when the subspace is not closed. This definition works over every nontrivially normed
 field; its closed-unit-ball interpretation requires a densely normed field.
 
 We prove the norm, monotonicity, perturbation, ideal and rank laws, invariance under
-precomposition with normed quotient maps (`NormedAddGroupHom.IsQuotient`), so that the
+precomposition with normed quotient maps ({name}`NormedAddGroupHom.IsQuotient`), so that the
 Kolmogorov numbers are surjective, the bound by approximation numbers, and the index laws: the
-Kolmogorov numbers are additive, `d_{m+n}(S + T) ≤ dₘ(S) + dₙ(T)`, and multiplicative,
-`d_{m+n}(S T) ≤ dₘ(S) dₙ(T)`; with one index zero these recover the perturbation and
+Kolmogorov numbers are additive, $`d_{m+n}(S + T) \le d_m(S) + d_n(T)`, and multiplicative,
+$`d_{m+n}(S T) \le d_m(S) d_n(T)`; with one index zero these recover the perturbation and
 postcomposition laws. The Kolmogorov numbers form an s-number sequence over every nontrivially
 normed field, since all subspaces of finite Euclidean coordinate spaces are closed. Over a complete
 scalar field, finite-dimensional subspaces of any normed space are closed, giving a strict
@@ -32,10 +34,10 @@ s-number sequence.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), §4, and
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), §4, and
   Theorem 9.5 for additivity.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), Chapter 2.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), Chapter 2.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
   blueprint Theorems 3.6 and 3.8, for the multiplicativity of Gelfand and Kolmogorov numbers.
 -/
 
@@ -51,8 +53,8 @@ variable {𝕜 E F G H : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
   [SeminormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- The `n`-th Kolmogorov number is the best quotient norm obtained by removing a subspace
-of dimension at most `n` from the codomain. Indexing starts at zero. -/
+/-- The {lean}`n`-th Kolmogorov number is the best quotient norm obtained by removing a subspace
+of dimension at most {lean}`n` from the codomain. Indexing starts at zero. -/
 noncomputable def kolmogorovNumber (T : E →L[𝕜] F) (n : ℕ) : ℝ≥0 :=
   ⨅ V : {V : Submodule 𝕜 F // Module.rank 𝕜 V ≤ n}, ‖V.val.mkQL ∘L T‖₊
 
@@ -115,7 +117,7 @@ theorem kolmogorovNumber_zero (T : E →L[𝕜] F) : T.kolmogorovNumber 0 = ‖T
 theorem zero_kolmogorovNumber (n : ℕ) : (0 : E →L[𝕜] F).kolmogorovNumber n = 0 := by
   simpa using (0 : E →L[𝕜] F).kolmogorovNumber_le_nnnorm n
 
-/-- Rank at most `n` forces the `n`-th Kolmogorov number to vanish. -/
+/-- Rank at most {lean}`n` forces the {lean}`n`-th Kolmogorov number to vanish. -/
 theorem kolmogorovNumber_eq_zero_of_rank_le {T : E →L[𝕜] F} {n : ℕ}
     (hT : T.rank ≤ n) : T.kolmogorovNumber n = 0 := by
   have hz : T.range.mkQL ∘L T = 0 := by
@@ -123,8 +125,8 @@ theorem kolmogorovNumber_eq_zero_of_rank_le {T : E →L[𝕜] F} {n : ℕ}
     exact (Submodule.Quotient.mk_eq_zero _).mpr (LinearMap.mem_range_self _ x)
   simpa [hz] using T.kolmogorovNumber_le hT
 
-/-- **Mixed-index additivity.** `d_{m+n}(S + T) ≤ dₘ(S) + dₙ(T)`: quotient by the sum of
-subspaces admissible for `S` and for `T`, of dimension at most `m + n`. -/
+/-- *Mixed-index additivity.* $`d_{m+n}(S + T) \le d_m(S) + d_n(T)`: quotient by the sum of
+subspaces admissible for {lean}`S` and for {lean}`T`, of dimension at most $`m + n`. -/
 theorem kolmogorovNumber_add_index_le (S T : E →L[𝕜] F) (m n : ℕ) :
     (S + T).kolmogorovNumber (m + n) ≤ S.kolmogorovNumber m + T.kolmogorovNumber n := by
   rw [kolmogorovNumber_def S, kolmogorovNumber_def T]
@@ -137,7 +139,7 @@ theorem kolmogorovNumber_add_index_le (S T : E →L[𝕜] F) (m n : ℕ) :
   exact (nnNorm_add_le _ _).trans (add_le_add (Submodule.nnnorm_mkQL_comp_le_of_le le_sup_left S)
     (Submodule.nnnorm_mkQL_comp_le_of_le le_sup_right T))
 
-/-- The Kolmogorov number of `S + T` exceeds that of `S` by at most `‖T‖₊`. -/
+/-- The Kolmogorov number of $`S + T` exceeds that of {lean}`S` by at most {lean}`‖T‖₊`. -/
 theorem kolmogorovNumber_add_le (S T : E →L[𝕜] F) (n : ℕ) :
     (S + T).kolmogorovNumber n ≤ S.kolmogorovNumber n + ‖T‖₊ := by
   simpa using S.kolmogorovNumber_add_index_le T n 0
@@ -149,8 +151,9 @@ theorem kolmogorovNumber_comp_le_right (T : F →L[𝕜] G) (A : E →L[𝕜] F)
   refine le_ciInf fun V ↦ ((T ∘L A).kolmogorovNumber_le V.property).trans ?_
   simpa only [comp_assoc] using opNNNorm_comp_le (V.val.mkQL ∘L T) A
 
-/-- **Mixed-index multiplicativity.** `d_{m+n}(S T) ≤ dₘ(S) dₙ(T)`: for `V` admissible for `T`
-and `W` admissible for `S`, quotient by `W + S(V)`, of dimension at most `m + n`. -/
+/-- *Mixed-index multiplicativity.* $`d_{m+n}(S T) \le d_m(S) d_n(T)`: for $`V` admissible for
+{lean}`T` and $`W` admissible for {lean}`S`, quotient by $`W + S(V)`, of dimension at most $`m + n`.
+-/
 theorem kolmogorovNumber_comp_add_le_mul (S : F →L[𝕜] G) (T : E →L[𝕜] F) (m n : ℕ) :
     (S ∘L T).kolmogorovNumber (m + n) ≤ S.kolmogorovNumber m * T.kolmogorovNumber n := by
   rw [kolmogorovNumber_def S, kolmogorovNumber_def T, NNReal.iInf_mul]
@@ -192,7 +195,7 @@ theorem kolmogorovNumber_comp_comp_le (B : G →L[𝕜] H) (T : F →L[𝕜] G)
   gcongr
   exact T.kolmogorovNumber_comp_le_right A n
 
-/-- **Quotient invariance of Kolmogorov numbers.** Precomposing with a continuous linear operator
+/-- *Quotient invariance of Kolmogorov numbers.* Precomposing with a continuous linear operator
 whose underlying bounded additive homomorphism is a normed quotient map leaves all Kolmogorov
 numbers unchanged, over every nontrivially normed field. -/
 theorem kolmogorovNumber_comp_of_isQuotient (T : F →L[𝕜] G) {Q : E →L[𝕜] F}
@@ -215,7 +218,7 @@ variable {𝕜 E F : Type*} [DenselyNormedField 𝕜]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- Over a densely normed field, Kolmogorov numbers are the best deviations of the image
-of the closed unit ball from subspaces of dimension at most `n`. -/
+of the closed unit ball from subspaces of dimension at most {lean}`n`. -/
 theorem kolmogorovNumber_eq_iInf_sSup_infNndist
     (T : E →L[𝕜] F) (n : ℕ) :
     T.kolmogorovNumber n =

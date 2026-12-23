@@ -16,25 +16,24 @@ set_option doc.verso true
 /-!
 # The projective seminorm on a binary tensor product
 
-
 For seminormed spaces $`E` and $`F` over a normed field $`\mathbb{k}`, the projective seminorm of
 $`u : E \otimes_{\mathbb{k}} F` is the infimum of $`\sum_i \|x(i)\| \cdot \|y(i)\|` over all finite
-decompositions $`u = \sum_i x(i) \otimes y(i)`. It is the largest seminorm on $`E
-\otimes_{\mathbb{k}} F` that is bounded on pure tensors by the product of the norms of the factors.
-Over a nontrivially normed field, every bounded bilinear map out of $`E \times F` induces a linear
-map on $`E \otimes_{\mathbb{k}} F` bounded by its operator norm for this seminorm. On
+decompositions $`u = \sum_i x(i) \otimes y(i)`. It is the largest seminorm on
+$`E \otimes_{\mathbb{k}} F` that is bounded on pure tensors by the product of the norms of the
+factors. Over a nontrivially normed field, every bounded bilinear map out of $`E \times F` induces a
+linear map on $`E \otimes_{\mathbb{k}} F` bounded by its operator norm for this seminorm. On
 {forward}`TauCeti.ProjectiveTensor` of $`\mathbb{k}`, $`E`, $`F` this gives the norm-preserving
-universal property on algebraic tensors: bounded bilinear maps $`\mathcal{L}_{\mathbb{k}}(E,
-\mathcal{L}_{\mathbb{k}}(F, G))` correspond isometrically to bounded operators (continuous
-$`\mathbb{k}`-linear maps from {forward}`TauCeti.ProjectiveTensor` of $`\mathbb{k}`, $`E`, $`F` to
-$`G`).
+universal property on algebraic tensors: bounded bilinear maps
+$`\mathcal{L}_{\mathbb{k}}(E, \mathcal{L}_{\mathbb{k}}(F, G))` correspond isometrically to bounded
+operators (continuous $`\mathbb{k}`-linear maps from {forward}`TauCeti.ProjectiveTensor` of
+$`\mathbb{k}`, $`E`, $`F` to $`G`).
 
 Mathlib's binary tensor product carries no norm of its own for general normed spaces, while for
 inner product spaces it carries the Hilbert-space norm. The type {forward}`TauCeti.ProjectiveTensor`
-of $`\mathbb{k}`, $`E`, $`F` is therefore a separate copy of $`E \otimes_{\mathbb{k}} F` carrying the
-projective seminorm; its completion is the completed projective tensor product. That the projective seminorm is a norm over
-$`\mathbb{R}` and $`\mathbb{C}` is proved with the injective seminorm in
-{module -checked}`TauCeti.Analysis.Normed.Module.TensorProduct.InjectiveSeminorm`.
+of $`\mathbb{k}`, $`E`, $`F` is therefore a separate copy of $`E \otimes_{\mathbb{k}} F` carrying
+the projective seminorm; its completion is the completed projective tensor product. That the
+projective seminorm is a norm over $`\mathbb{R}` and $`\mathbb{C}` is proved with the injective
+seminorm in {module -checked}`TauCeti.Analysis.Normed.Module.TensorProduct.InjectiveSeminorm`.
 
 The finite-family analogue is Mathlib's
 {name (scope := "Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm")}`PiTensorProduct.projectiveSeminorm`,

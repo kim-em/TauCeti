@@ -7,29 +7,32 @@ module
 
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of linear isometries
 
-The linear isometries into a finite-dimensional normed space over a locally compact,
-nontrivially normed field form a compact set of continuous linear maps. If an isometry exists,
-the domain is finite-dimensional too, and these maps lie in the compact closed unit ball of the
-operator norm. A limit of linear isometries preserves norms, hence is again a linear isometry.
-So every sequence of linear isometries has a subsequence
-converging in operator norm to a linear isometry (`TauCeti.LinearIsometry.exists_tendsto_subseq`).
-The same holds for linear isometry equivalences of a finite-dimensional space with itself.
+The linear isometries into a finite-dimensional normed space over a locally compact, nontrivially
+normed field form a compact set of continuous linear maps. If an isometry exists, the domain is
+finite-dimensional too, and these maps lie in the compact closed unit ball of the operator norm. A
+limit of linear isometries preserves norms, hence is again a linear isometry. So every sequence of
+linear isometries has a subsequence converging in operator norm to a linear isometry
+({forward}`TauCeti.LinearIsometry.exists_tendsto_subseq`). The same holds for linear isometry
+equivalences of a finite-dimensional space with itself.
 
 ## Main results
 
-* `TauCeti.LinearIsometry.range_toContinuousLinearMap_eq_setOf_norm_map`: linear isometries
+* {forward}`TauCeti.LinearIsometry.range_toContinuousLinearMap_eq_setOf_norm_map`: linear isometries
   correspond to norm-preserving continuous linear maps.
-* `TauCeti.LinearIsometry.isCompact_range_toContinuousLinearMap`: compactness of the set
+* {forward}`TauCeti.LinearIsometry.isCompact_range_toContinuousLinearMap`: compactness of the set
   of linear isometries into a finite-dimensional space, viewed as continuous linear maps.
-* `TauCeti.LinearIsometry.exists_tendsto_subseq`: subsequence convergence in operator norm
+* {forward}`TauCeti.LinearIsometry.exists_tendsto_subseq`: subsequence convergence in operator norm
   for sequences of linear isometries into a finite-dimensional space.
-* `TauCeti.LinearIsometryEquiv.isCompact_range_toContinuousLinearMap`: compactness of the set
-  of linear isometry equivalences, viewed as continuous linear maps.
-* `TauCeti.LinearIsometryEquiv.exists_tendsto_subseq`: every sequence of linear isometry
+* {forward}`TauCeti.LinearIsometryEquiv.isCompact_range_toContinuousLinearMap`: compactness of the
+  set of linear isometry equivalences, viewed as continuous linear maps.
+* {forward}`TauCeti.LinearIsometryEquiv.exists_tendsto_subseq`: every sequence of linear isometry
   equivalences has a subsequence converging in operator norm to a linear isometry equivalence.
 -/
 

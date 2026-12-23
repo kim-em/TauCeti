@@ -8,25 +8,28 @@ module
 public import Mathlib.Analysis.Normed.Module.WeakDual
 public import Mathlib.Topology.MetricSpace.PiNat
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Explicit metrics on weak-star compact sets
 
 A sequence dense in the predual closed unit ball separates continuous linear functionals.
 On a weak-star compact set, evaluation on that sequence is a topological embedding into a
-countable product of scalar fields. Pulling back Mathlib's `PiCountable.metricSpace` gives
+countable product of scalar fields. Pulling back Mathlib's {name}`PiCountable.metricSpace` gives
 the explicit distance
-`∑' n, min (2⁻¹ ^ n) ‖f (u n) - g (u n)‖`.
+$`\sum_{n} \min\left(2^{-n}, \lVert f(u(n)) - g(u(n)) \rVert\right)`.
 
-`WeakDual.metricSpaceOfDenseSeq` equips any weak-star compact set with this metric, keeping
+{forward}`WeakDual.metricSpaceOfDenseSeq` equips any weak-star compact set with this metric, keeping
 its existing topology. In particular, all choices of dense sequence induce the same topology.
-`StrongDual.weakStarClosedBallMetricSpace` uses `denseSeq` in the predual unit ball to supply
-a metric on every dual closed ball when the predual is separable. No completeness of the
-predual is needed. Convergence can be checked just on the chosen sequence, using
-`WeakDual.tendsto_iff_forall_eval_denseSeq`.
+{forward}`StrongDual.weakStarClosedBallMetricSpace` uses {name}`TopologicalSpace.denseSeq` in the
+predual unit ball to supply a metric on every dual closed ball when the predual is separable. No
+completeness of the predual is needed. Convergence can be checked just on the chosen sequence, using
+{forward}`WeakDual.tendsto_iff_forall_eval_denseSeq`.
 
 The construction follows the usual proof of weak-star metrizability; see Megginson,
-*An Introduction to Banach Space Theory*, §2.6. It uses Mathlib's countable-product metric
+_An Introduction to Banach Space Theory_, §2.6. It uses Mathlib's countable-product metric
 and Banach--Alaoglu theorem, rather than constructing another product metric.
 -/
 

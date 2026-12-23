@@ -7,22 +7,25 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lower bounds transferred by an approximate factorization
 
-Let `B : F →L[𝕜] E` and `π : E →L[𝕜] G` be continuous linear maps such that `π ∘ B` is bounded
-below, `‖v‖ ≤ m ‖π (B v)‖`. If a vector `w` of `E` agrees with `B v` up to an error `c ‖v‖` that
-is small, `m ‖π‖ c ≤ 1 / 2`, then `π` bounds `w` from below as well:
-`‖w‖ ≤ (‖B‖ + c) (2 m) ‖π w‖`.
+Let $`B : F \to E` and $`\pi : E \to G` be continuous linear maps such that $`\pi \circ B` is
+bounded below, $`\|v\| \le m \|\pi (B v)\|`. If a vector $`w` of $`E` agrees with $`B(v)` up to an
+error $`c \|v\|` that is small, $`m \|\pi\| c \le 1 / 2`, then $`\pi` bounds $`w` from below as
+well: $`\|w\| \le (\|B\| + c) (2 m) \|\pi w\|`.
 
-With `B` the derivative of an inverse chart and `w` a difference of two nearby points, this turns
-a lower bound for `π` on a tangent space into a Lipschitz bound for a set that is a graph over
-the target of `π`.
+With $`B` the derivative of an inverse chart and $`w` a difference of two nearby points, this turns
+a lower bound for $`\pi` on a tangent space into a Lipschitz bound for a set that is a graph over
+the target of $`\pi`.
 
 ## Main results
 
-* `TauCeti.norm_le_mul_norm_apply_of_norm_sub_le`: the transferred lower bound.
+* {forward}`TauCeti.norm_le_mul_norm_apply_of_norm_sub_le`: the transferred lower bound.
 -/
 
 public section
@@ -33,9 +36,10 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **A lower bound transferred by an approximate factorization.** If `w` is `B v` up to an error
-`c ‖v‖`, and `π` bounds `v` from below through `B`, `‖v‖ ≤ m ‖π (B v)‖`, with
-`m ‖π‖ c ≤ 1 / 2`, then `π` bounds `w` from below: `‖w‖ ≤ (‖B‖ + c) (2 m) ‖π w‖`. -/
+/-- *A lower bound transferred by an approximate factorization.* If {lean}`w` is {lean}`B v` up to
+an error $`c \|v\|`, and {lean}`π` bounds {lean}`v` from below through {lean}`B`,
+$`\|v\| \le m \|\pi (B v)\|`, with $`m \|\pi\| c \le 1 / 2`, then {lean}`π` bounds {lean}`w` from
+below: $`\|w\| \le (\|B\| + c) (2 m) \|\pi w\|`. -/
 theorem norm_le_mul_norm_apply_of_norm_sub_le {B : F →L[𝕜] E} {π : E →L[𝕜] G} {c m : ℝ}
     (hc : 0 ≤ c) (hm0 : 0 ≤ m) (hmc : m * ‖π‖ * c ≤ 1 / 2) {w : E} {v : F}
     (hr : ‖w - B v‖ ≤ c * ‖v‖) (hv : ‖v‖ ≤ m * ‖π (B v)‖) :

@@ -7,16 +7,20 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant along a scalar shift
 
-The determinant of a continuous endomorphism `A + t • id` of a normed space depends
-continuously on `t`.
+The determinant of a continuous endomorphism $`A + t \cdot id` of a normed space depends
+continuously on $`t`.
 
 ## Main results
 
-* `ContinuousLinearMap.tendsto_det_add_smul_id`: `det (A + t • id) → det A` as `t → 0`.
+* {forward}`ContinuousLinearMap.tendsto_det_add_smul_id`: $`\det (A + t \cdot id) \to \det A` as
+  $`t \to 0`.
 -/
 
 public section
@@ -28,7 +32,7 @@ namespace ContinuousLinearMap
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜] [NormedAddCommGroup E]
   [NormedSpace 𝕜 E]
 
-/-- `det (A + t • id) → det A` as `t → 0`. -/
+/-- $`\det (A + t \cdot id) \to \det A` as $`t \to 0`. -/
 theorem tendsto_det_add_smul_id (A : E →L[𝕜] E) :
     Tendsto (fun t : 𝕜 => (A + t • ContinuousLinearMap.id 𝕜 E).det) (𝓝 0) (𝓝 A.det) := by
   have : Continuous fun t : 𝕜 => (A + t • ContinuousLinearMap.id 𝕜 E).det :=

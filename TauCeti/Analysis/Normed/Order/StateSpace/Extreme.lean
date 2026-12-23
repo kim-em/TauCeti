@@ -12,6 +12,8 @@ public import TauCeti.Analysis.Normed.Order.StateSpace.Basic
 import TauCeti.Analysis.Normed.Order.PositiveLinearMap
 import TauCeti.Topology.Algebra.Module.Spaces.WeakDual
 
+set_option doc.verso true
+
 /-!
 # Extreme states of order-unit spaces
 
@@ -21,10 +23,10 @@ steps of Theorem 2.14.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Theorem 2.14.
 * P. van den Bosch, the corresponding Apache-2.0 Lean formalization.
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Kakutani.lean>
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Kakutani.lean`
 -/
 
 public section

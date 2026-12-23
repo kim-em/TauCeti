@@ -10,28 +10,32 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
 import TauCeti.Analysis.Normed.Operator.Compact.Finite.Rank
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.IdempotentRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncompact idempotent operators on Hilbert spaces
 
-On a separable Hilbert space `H` over `𝕜` (`ℝ` or `ℂ`), every noncompact continuous idempotent
-operator `p : H →L[𝕜] H` (`p * p = p`) dominates the identity via a linear isometry
-`v : H →ₗᵢ[𝕜] H` taking values in `p.range`, so that `p * v = v` and `star v * p * v = 1`.
+On a separable Hilbert space $`H` over $`\Bbbk` ({lean}`ℝ` or {lean}`ℂ`), every noncompact
+continuous idempotent operator $`p \colon H \to H` ($`p \cdot p = p`) dominates the identity via
+a linear isometry $`v \colon H \to H` taking values in the range of $`p`, so that $`p \cdot v = v`
+and $`v^* \cdot p \cdot v = 1`.
 
-In particular, any two-sided ideal of `H →L[𝕜] H` containing a noncompact idempotent operator
-contains `1` and therefore equals `⊤`.
+In particular, any two-sided ideal of the algebra of continuous linear operators on $`H` containing
+a noncompact idempotent operator contains $`1` and therefore equals $`\top`.
 
 ## Main results
 
-* `IsIdempotentElem.exists_linearIsometry_mul_eq_and_star_mul_mul_eq_one`: on a separable Hilbert
-  space, every noncompact idempotent operator `p` admits a linear isometry `v : H →ₗᵢ[𝕜] H`
-  satisfying `p * v = v` and `star v * p * v = 1`.
+* {forward}`IsIdempotentElem.exists_linearIsometry_mul_eq_and_star_mul_mul_eq_one`: on a
+  separable Hilbert space, every noncompact idempotent operator $`p` admits a linear isometry
+  $`v \colon H \to H` satisfying $`p \cdot v = v` and $`v^* \cdot p \cdot v = 1`.
 
 ## References
 
 * J. W. Calkin, *Two-sided ideals and congruences in the ring of bounded operators in Hilbert
   space*, Annals of Mathematics 42 (1941), 839–873, §1.
-* G. J. Murphy, *C*-Algebras and Operator Theory*, Academic Press (1990), Theorem 2.4.9.
+* G. J. Murphy, _C\*-Algebras and Operator Theory_, Academic Press (1990), Theorem 2.4.9.
 -/
 
 public noncomputable section
@@ -41,8 +45,9 @@ open TopologicalSpace
 variable {𝕜 H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- On a separable Hilbert space, every noncompact idempotent operator `p` admits a linear isometry
-`v : H →ₗᵢ[𝕜] H` satisfying `p * v = v` and `star v * p * v = 1`. -/
+/-- On a separable Hilbert space, every noncompact idempotent operator {lean}`p` admits a linear
+isometry $`v` : {lean}`H →ₗᵢ[𝕜] H` satisfying $`p \cdot v = v` and
+{forward_lean}`star v * p * v = 1`. -/
 theorem IsIdempotentElem.exists_linearIsometry_mul_eq_and_star_mul_mul_eq_one [SeparableSpace H]
     {p : H →L[𝕜] H} (hp : IsIdempotentElem p) (hnc : ¬ IsCompactOperator p) :
     ∃ v : H →ₗᵢ[𝕜] H,

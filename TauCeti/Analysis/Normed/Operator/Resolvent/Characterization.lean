@@ -8,34 +8,38 @@ module
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import TauCeti.Analysis.Normed.Operator.Resolvent.LowerBound
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Characterization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvent points of partial linear maps on normed spaces
 
-On a normed space, a scalar `z` lies in the resolvent set of a partial linear map `A` exactly
-when the shift `z • I - A : D(A) → X` has closed dense range and is bounded below: the lower
-bound `c ‖x‖ ≤ ‖z • x - A x‖` is the boundedness of the inverse on the range, and a closed
-dense range is all of `X`.
+On a normed space, a scalar $`z` lies in the resolvent set of a partial linear map $`A` exactly when
+the shift $`z \cdot I - A : D(A) \to X` has closed dense range and is bounded below: the lower bound
+$`c \|x\| \le \|z \cdot x - A x\|` is the boundedness of the inverse on the range, and a closed
+dense range is all of $`X`.
 
-On a Banach space the closed graph theorem removes the boundedness condition for closed
-operators: a closed `A` has `z` as a resolvent point exactly when the shift is a bijection
-`D(A) → X`. Since an operator with a resolvent point is closed
-(`LinearPMap.isClosed_of_mem_continuousResolventSet`), the resolvent set of an arbitrary `A` on a
-Banach space consists of the `z` with bijective shift if `A` is closed, and is empty otherwise.
+On a Banach space the closed graph theorem removes the boundedness condition for closed operators: a
+closed $`A` has $`z` as a resolvent point exactly when the shift is a bijection $`D(A) \to X`. Since
+an operator with a resolvent point is closed
+({name}`LinearPMap.isClosed_of_mem_continuousResolventSet`), the resolvent set of an arbitrary $`A`
+on a Banach space consists of the $`z` with bijective shift if $`A` is closed, and is empty
+otherwise.
 
 ## Main results
 
-* `LinearPMap.mem_continuousResolventSet_iff_isClosed_denseRange_norm_le`: the resolvent set through
-  closed dense range and a lower bound.
-* `LinearPMap.IsClosed.mem_continuousResolventSet_iff_bijective`: for a closed operator on a Banach
-  space, resolvent points are the points of bijectivity of the shift.
-* `LinearPMap.mem_continuousResolventSet_iff_isClosed_and_bijective`: on a Banach space, `z` is a
-  resolvent point exactly when `A` is closed and the shift is bijective.
+* {forward}`LinearPMap.mem_continuousResolventSet_iff_isClosed_denseRange_norm_le`: the resolvent
+  set through closed dense range and a lower bound.
+* {forward}`LinearPMap.IsClosed.mem_continuousResolventSet_iff_bijective`: for a closed operator on
+  a Banach space, resolvent points are the points of bijectivity of the shift.
+* {forward}`LinearPMap.mem_continuousResolventSet_iff_isClosed_and_bijective`: on a Banach space,
+  $`z` is a resolvent point exactly when $`A` is closed and the shift is bijective.
 
 ## References
 
-T. Kato, *Perturbation Theory for Linear Operators*, Section III.5.2;
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section IV.1.
+T. Kato, _Perturbation Theory for Linear Operators_, Section III.5.2;
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section IV.1.
 -/
 
 public section
@@ -45,9 +49,9 @@ namespace LinearPMap
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 variable {A : X →ₗ.[𝕜] X} {z : 𝕜}
 
-/-- **Resolvent characterization, normed form.** A scalar `z` lies in the resolvent set of `A`
-exactly when the shift `z • I - A : D(A) → X` has closed dense range and is bounded below by a
-positive multiple of `‖x‖` on `D(A)`. -/
+/-- *Resolvent characterization, normed form.* A scalar {lean}`z` lies in the resolvent set of
+{lean}`A` exactly when the shift $`z \cdot I - A : D(A) \to X` has closed dense range and is bounded
+below by a positive multiple of $`\|x\|` on $`D(A)`. -/
 theorem mem_continuousResolventSet_iff_isClosed_denseRange_norm_le :
     z ∈ continuousResolventSet A ↔
       _root_.IsClosed (Set.range fun x : A.domain => z • (x : X) - A x) ∧
@@ -67,10 +71,10 @@ theorem mem_continuousResolventSet_iff_isClosed_denseRange_norm_le :
 
 variable [CompleteSpace X]
 
-/-- **Resolvent points of a closed operator.** On a Banach space, a scalar `z` lies in the
-resolvent set of a closed partial linear map `A` exactly when the shift `z • I - A : D(A) → X`
-is bijective. By the closed graph theorem, the set-theoretic inverse of the shift is then
-automatically bounded. -/
+/-- *Resolvent points of a closed operator.* On a Banach space, a scalar {lean}`z` lies in the
+resolvent set of a closed partial linear map {lean}`A` exactly when the shift
+$`z \cdot I - A : D(A) \to X` is bijective. By the closed graph theorem, the set-theoretic inverse
+of the shift is then automatically bounded. -/
 theorem IsClosed.mem_continuousResolventSet_iff_bijective (hA : A.IsClosed) :
     z ∈ continuousResolventSet A ↔ Function.Bijective fun x : A.domain => z • (x : X) - A x := by
   refine ⟨smul_sub_bijective, fun hbij => ?_⟩
@@ -92,9 +96,9 @@ theorem IsClosed.mem_continuousResolventSet_iff_bijective (hA : A.IsClosed) :
     (isResolventAt_iff_surjective_and_apply_smul_sub.mpr ⟨hbij.surjective, fun x => ?_⟩)
   rw [ContinuousLinearMap.coeFn_ofIsClosedGraph, hleft]
 
-/-- **Resolvent characterization on a Banach space.** A scalar `z` lies in the resolvent set of
-a partial linear map `A` exactly when `A` is closed and the shift `z • I - A : D(A) → X` is
-bijective. -/
+/-- *Resolvent characterization on a Banach space.* A scalar {lean}`z` lies in the resolvent set of
+a partial linear map {lean}`A` exactly when {lean}`A` is closed and the shift
+$`z \cdot I - A : D(A) \to X` is bijective. -/
 theorem mem_continuousResolventSet_iff_isClosed_and_bijective :
     z ∈ continuousResolventSet A ↔
       A.IsClosed ∧ Function.Bijective fun x : A.domain => z • (x : X) - A x :=

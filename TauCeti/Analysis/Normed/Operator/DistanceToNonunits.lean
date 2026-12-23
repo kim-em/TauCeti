@@ -11,26 +11,30 @@ public import Mathlib.Analysis.RCLike.Lemmas
 public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import TauCeti.Analysis.Normed.Operator.Basic
 public import TauCeti.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distance from an invertible operator to the non-invertible ones
 
-Let `A` be an invertible bounded operator on a nonzero Banach space over `ℝ` or `ℂ`. The norms
-of the operators `Δ` for which `A + Δ` is not invertible have greatest lower bound `‖A⁻¹‖⁻¹`
-(`ContinuousLinearMap.isGLB_norm_of_not_isUnit_add`), a theorem of Gastinel and Kahan. In finite
-dimension this greatest lower bound is a minimum
-(`ContinuousLinearMap.isLeast_norm_of_not_isUnit_add`): some `Δ` of norm exactly `‖A⁻¹‖⁻¹`
-makes `A + Δ` singular.
+Let $`A` be an invertible bounded operator on a nonzero Banach space over $`\mathbb{R}` or
+$`\mathbb{C}`. The norms of the operators $`\Delta` for which $`A + \Delta` is not invertible have
+greatest lower bound $`\|A^{-1}\|^{-1}`
+({forward}`ContinuousLinearMap.isGLB_norm_of_not_isUnit_add`), a theorem of Gastinel and Kahan. In
+finite dimension this greatest lower bound is a minimum
+({forward}`ContinuousLinearMap.isLeast_norm_of_not_isUnit_add`): some $`\Delta` of norm exactly
+$`\|A^{-1}\|^{-1}` makes $`A + \Delta` singular.
 
-Perturbations `Δ` of norm below `‖A⁻¹‖⁻¹` keep `A + Δ` invertible
-(`NormedRing.inv_norm_inverse_le_norm_of_not_isUnit_add`). In the other direction, for every
-nonzero `x` some operator `Δ` of norm `‖A x‖ / ‖x‖` satisfies `(A + Δ) x = 0`
-(`ContinuousLinearMap.exists_norm_eq_and_add_apply_eq_zero`, from the Hahn–Banach theorem), and
-the quotients `‖A x‖ / ‖x‖` come arbitrarily close to `‖A⁻¹‖⁻¹`.
+Perturbations $`\Delta` of norm below $`\|A^{-1}\|^{-1}` keep $`A + \Delta` invertible
+({name}`NormedRing.inv_norm_inverse_le_norm_of_not_isUnit_add`). In the other direction, for every
+nonzero $`x` some operator $`\Delta` of norm $`\|A x\| / \|x\|` satisfies $`(A + \Delta) x = 0`
+({forward}`ContinuousLinearMap.exists_norm_eq_and_add_apply_eq_zero`, from the Hahn–Banach theorem),
+and the quotients $`\|A x\| / \|x\|` come arbitrarily close to $`\|A^{-1}\|^{-1}`.
 
 ## References
 
-* J. W. Demmel, *On condition numbers and the distance to the nearest ill-posed problem*,
+* J. W. Demmel, _On condition numbers and the distance to the nearest ill-posed problem_,
   Numer. Math. 51 (1987), 251–289, Theorem 1.
 -/
 
@@ -40,8 +44,8 @@ namespace ContinuousLinearMap
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- For every nonzero `x`, some operator `Δ` of norm `‖A x‖ / ‖x‖` makes `x` a zero of
-`A + Δ`. -/
+/-- For every nonzero {lean}`x`, some operator $`\Delta` of norm {lean}`‖A x‖ / ‖x‖` makes {lean}`x`
+a zero of $`A + \Delta`. -/
 theorem exists_norm_eq_and_add_apply_eq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace 𝕜 F] (A : E →L[𝕜] F) {x : E} (hx : x ≠ 0) :
     ∃ Δ : E →L[𝕜] F, ‖Δ‖ = ‖A x‖ / ‖x‖ ∧ (A + Δ) x = 0 := by
@@ -54,9 +58,9 @@ theorem exists_norm_eq_and_add_apply_eq_zero {F : Type*} [NormedAddCommGroup F]
 
 variable {A : E →L[𝕜] E}
 
-/-- A perturbation `Δ` of an invertible operator `A` that makes `A + Δ` non-invertible has norm
-at least `‖A⁻¹‖⁻¹`, and on a nonzero Banach space perturbations of norm arbitrarily close to
-`‖A⁻¹‖⁻¹` do so (Gastinel and Kahan). -/
+/-- A perturbation $`\Delta` of an invertible operator {lean}`A` that makes $`A + \Delta`
+non-invertible has norm at least $`\|A^{-1}\|^{-1}`, and on a nonzero Banach space perturbations of
+norm arbitrarily close to $`\|A^{-1}\|^{-1}` do so (Gastinel and Kahan). -/
 theorem isGLB_norm_of_not_isUnit_add [CompleteSpace E] [Nontrivial E] (hA : IsUnit A) :
     IsGLB ((‖·‖) '' {Δ : E →L[𝕜] E | ¬IsUnit (A + Δ)}) ‖Ring.inverse A‖⁻¹ := by
   refine ⟨?_, fun b hlb ↦ le_of_not_gt fun hlt ↦ ?_⟩
@@ -77,8 +81,9 @@ theorem isGLB_norm_of_not_isUnit_add [CompleteSpace E] [Nontrivial E] (hA : IsUn
   rw [inv_lt_iff_one_lt_mul₀ hb] at hby
   linarith
 
-/-- In finite dimension, the greatest lower bound `‖A⁻¹‖⁻¹` of the norms of the perturbations
-`Δ` of an invertible operator `A` that make `A + Δ` non-invertible is attained. -/
+/-- In finite dimension, the greatest lower bound $`\|A^{-1}\|^{-1}` of the norms of the
+perturbations $`\Delta` of an invertible operator {lean}`A` that make $`A + \Delta` non-invertible
+is attained. -/
 theorem isLeast_norm_of_not_isUnit_add [FiniteDimensional 𝕜 E] [Nontrivial E] (hA : IsUnit A) :
     IsLeast ((‖·‖) '' {Δ : E →L[𝕜] E | ¬IsUnit (A + Δ)}) ‖Ring.inverse A‖⁻¹ := by
   have := FiniteDimensional.completeSpace 𝕜 E

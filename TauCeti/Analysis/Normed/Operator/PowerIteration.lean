@@ -14,40 +14,46 @@ import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import TauCeti.Analysis.Normed.Operator.SpectralPower
 import TauCeti.LinearAlgebra.Eigenspace.Decomposition
 import TauCeti.Order.SupIndep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of power iteration
 
-Let `T` be an endomorphism of a finite-dimensional complex normed space and let `λ ≠ 0` be a
-semisimple eigenvalue of `T`, that is one whose generalized eigenspace is its eigenspace, such
-that every other eigenvalue `μ` satisfies `‖μ‖ < r ‖λ‖`. Power iteration forms the vectors
-`Tᵏ v`; scaled by `λ⁻ᵏ` they differ by `O(rᵏ)` from a vector `u` of the eigenspace of `λ`, so
-they converge to `u` when `r < 1`, and `u` is nonzero exactly when `v` has a nonzero component
-along that eigenspace in the decomposition of the space into generalized eigenspaces.
+Let $`T` be an endomorphism of a finite-dimensional complex normed space and let $`\lambda \ne 0` be
+a semisimple eigenvalue of $`T`, that is one whose generalized eigenspace is its eigenspace, such
+that every other eigenvalue $`\mu` satisfies $`\|\mu\| < r \|\lambda\|`. Power iteration forms the
+vectors $`T^k v`; scaled by $`\lambda^{-k}` they differ by $`O(r^k)` from a vector $`u` of the
+eigenspace of $`\lambda`, so they converge to $`u` when $`r < 1`, and $`u` is nonzero exactly when
+$`v` has a nonzero component along that eigenspace in the decomposition of the space into
+generalized eigenspaces.
 
-Write `v = u + w` with `u` in the eigenspace of `λ` and `w` in the sum `V` of the other
-generalized eigenspaces. Then `λ⁻ᵏ Tᵏ u = u`, while `Tᵏ w` is the `k`-th power of the restriction
-of `T` to `V` applied to `w`. The eigenvalues of that restriction have modulus less than `r ‖λ‖`,
-so its powers are `O((r ‖λ‖)ᵏ)` by Gelfand's formula
-(`LinearMap.exists_norm_pow_apply_le_of_hasEigenvalue`).
+Write $`v = u + w` with $`u` in the eigenspace of $`\lambda` and $`w` in the sum $`V` of the other
+generalized eigenspaces. Then $`\lambda^{-k} T^k u = u`, while $`T^k w` is the $`k`-th power of the
+restriction of $`T` to $`V` applied to $`w`. The eigenvalues of that restriction have modulus less
+than $`r \|\lambda\|`, so its powers are $`O((r \|\lambda\|)^k)` by Gelfand's formula
+({name}`LinearMap.exists_norm_pow_apply_le_of_hasEigenvalue`).
 
-The hypotheses cannot be dropped. For the Jordan block `[[1, 1], [0, 1]]`, `λ = 1` and `v = e₂`,
-the iterates `Tᵏ v = (k, 1)` are unbounded, as `λ` is not semisimple; for the rotation by a quarter
-turn, with eigenvalues `±i` of equal modulus, the iterates `Tᵏ e₁` cycle through four vectors; and
-for `T = 0` on `ℂ` and `λ = 0`, the iterates of `v = 1` vanish from `k = 1` on, although `v` has a
-nonzero component along the eigenspace of `0`.
+The hypotheses cannot be dropped. For the Jordan block $`[[1, 1], [0, 1]]`, $`\lambda = 1` and
+$`v = e_2`, the iterates $`T^k v = (k, 1)` are unbounded, as $`\lambda` is not semisimple; for the
+rotation by a quarter turn, with eigenvalues $`\pm i` of equal modulus, the iterates $`T^k e_1`
+cycle through four vectors; and for $`T = 0` on $`\mathbb{C}` and $`\lambda = 0`, the iterates of
+$`v = 1` vanish from $`k = 1` on, although $`v` has a nonzero component along the eigenspace of
+$`0`.
 
 ## Main results
 
-* `Module.End.exists_norm_inv_pow_smul_pow_apply_sub_le`: `‖λ⁻ᵏ Tᵏ v - u‖ ≤ C rᵏ` for a vector
-  `u` of the eigenspace of `λ`, nonzero exactly when `v` does not lie in the sum of the other
-  generalized eigenspaces.
-* `Module.End.exists_tendsto_inv_pow_smul_pow_apply`: when every other eigenvalue has modulus
-  less than `‖λ‖`, the scaled iterates `λ⁻ᵏ Tᵏ v` converge to such a vector `u`.
+* {forward}`Module.End.exists_norm_inv_pow_smul_pow_apply_sub_le`:
+  $`\|\lambda^{-k} T^k v - u\| \le C r^k` for a vector $`u` of the eigenspace of $`\lambda`, nonzero
+  exactly when $`v` does not lie in the sum of the other generalized eigenspaces.
+* {forward}`Module.End.exists_tendsto_inv_pow_smul_pow_apply`: when every other eigenvalue has
+  modulus less than $`\|\lambda\|`, the scaled iterates $`\lambda^{-k} T^k v` converge to such a
+  vector $`u`.
 
 ## References
 
-* Yousef Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
+* Yousef Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011),
   Theorem 4.1 and its proof, pp. 86–87.
 -/
 
@@ -59,12 +65,12 @@ namespace Module.End
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimensional ℂ E]
 
-/-- **Power iteration.** Let `λ ≠ 0` be a semisimple eigenvalue of `T` (its generalized
-eigenspace is its eigenspace) and let every other eigenvalue `μ` of `T` satisfy `‖μ‖ < r ‖λ‖`.
-For every starting vector `v` there is a vector `u` of the eigenspace of `λ` with
-`‖λ⁻ᵏ Tᵏ v - u‖ ≤ C rᵏ` for some constant `C` and every `k`, and `u ≠ 0` exactly when `v` does
-not lie in the sum of the generalized eigenspaces of the eigenvalues other than `λ` (Saad,
-Theorem 4.1). -/
+/-- *Power iteration.* Let $`\lambda \ne 0` be a semisimple eigenvalue of {lean}`T` (its generalized
+eigenspace is its eigenspace) and let every other eigenvalue $`\mu` of {lean}`T` satisfy
+$`\|\mu\| < r \|\lambda\|`. For every starting vector {lean}`v` there is a vector $`u` of the
+eigenspace of $`\lambda` with $`\|\lambda^{-k} T^k v - u\| \le C r^k` for some constant $`C` and
+every $`k`, and $`u \ne 0` exactly when {lean}`v` does not lie in the sum of the generalized
+eigenspaces of the eigenvalues other than $`\lambda` (Saad, Theorem 4.1). -/
 theorem exists_norm_inv_pow_smul_pow_apply_sub_le (T : End ℂ E) {lam : ℂ} {r : ℝ}
     (hlam : lam ≠ 0) (hss : T.maxGenEigenspace lam = T.eigenspace lam)
     (hr : ∀ μ, T.HasEigenvalue μ → μ ≠ lam → ‖μ‖ < r * ‖lam‖) (v : E) :
@@ -103,10 +109,11 @@ theorem exists_norm_inv_pow_smul_pow_apply_sub_le (T : End ℂ E) {lam : ℂ} {r
         rw [mul_pow, inv_pow]
         field_simp
 
-/-- **Convergence of power iteration.** Let `λ ≠ 0` be a semisimple eigenvalue of `T` and let
-every other eigenvalue `μ` of `T` satisfy `‖μ‖ < ‖λ‖`. For every starting vector `v` the scaled
-iterates `λ⁻ᵏ Tᵏ v` converge to a vector `u` of the eigenspace of `λ`, and `u ≠ 0` exactly when
-`v` does not lie in the sum of the generalized eigenspaces of the eigenvalues other than `λ`. -/
+/-- *Convergence of power iteration.* Let $`\lambda \ne 0` be a semisimple eigenvalue of {lean}`T`
+and let every other eigenvalue $`\mu` of {lean}`T` satisfy $`\|\mu\| < \|\lambda\|`. For every
+starting vector {lean}`v` the scaled iterates $`\lambda^{-k} T^k v` converge to a vector $`u` of the
+eigenspace of $`\lambda`, and $`u \ne 0` exactly when {lean}`v` does not lie in the sum of the
+generalized eigenspaces of the eigenvalues other than $`\lambda`. -/
 theorem exists_tendsto_inv_pow_smul_pow_apply (T : End ℂ E) {lam : ℂ} (hlam : lam ≠ 0)
     (hss : T.maxGenEigenspace lam = T.eigenspace lam)
     (hr : ∀ μ, T.HasEigenvalue μ → μ ≠ lam → ‖μ‖ < ‖lam‖) (v : E) :

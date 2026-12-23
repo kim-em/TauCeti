@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Module.UMD.Predictable.Martingale
 public import TauCeti.Probability.Martingale.Exchangeable
 
+set_option doc.verso true
+
 /-!
 # Terminal comparison for exchangeable martingale pairs
 
@@ -28,7 +30,7 @@ is infinite.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §4.4, Theorems 4.4.9–4.4.14, pp. 324–328.
 -/
 

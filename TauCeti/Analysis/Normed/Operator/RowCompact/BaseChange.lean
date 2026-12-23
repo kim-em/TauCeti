@@ -8,16 +8,18 @@ module
 public import TauCeti.Analysis.Normed.Operator.RowCompact
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Row compactness under coefficient extension
 
-Extending an operator on `C₀` along a bounded unital coefficient homomorphism multiplies each
+Extending an operator on $`C_0` along a bounded unital coefficient homomorphism multiplies each
 row norm by at most the homomorphism bound and preserves row compactness.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§2–3.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§2–3.
 -/
 
 public section

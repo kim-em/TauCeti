@@ -12,6 +12,9 @@ import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Algebra.Order.Group.Pointwise.Bounds
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice order on the strong dual
@@ -23,18 +26,23 @@ even when the domain is incomplete, and can be used for dual and bidual order es
 
 ## Main definitions and results
 
-* `LatticeDual`: the type carrying the cone order.
-* `LatticeDual.instLattice`: the Riesz–Kantorovich lattice operations.
-* `LatticeDual.sup_apply_of_nonneg` and `LatticeDual.inf_apply_of_nonneg`: evaluation formulas.
-* `LatticeDual.abs_apply_le_norm_mul_norm`: the operator-norm bound for the modulus.
-* `LatticeDual.instHasSolidNorm`: solidity of the dual norm.
+* {forward (full := TauCeti.LatticeDual)}`LatticeDual`: the type carrying the cone order.
+* {forward (full := TauCeti.LatticeDual.instLattice)}`LatticeDual.instLattice`: the
+  Riesz–Kantorovich lattice operations.
+* {forward (full := TauCeti.LatticeDual.sup_apply_of_nonneg)}`LatticeDual.sup_apply_of_nonneg` and
+  {forward (full := TauCeti.LatticeDual.inf_apply_of_nonneg)}`LatticeDual.inf_apply_of_nonneg`:
+  evaluation formulas.
+* {forward (full := TauCeti.LatticeDual.abs_apply_le_norm_mul_norm)}`LatticeDual.abs_apply_le_norm_mul_norm`:
+  the operator-norm bound for the modulus.
+* {forward (full := TauCeti.LatticeDual.instHasSolidNorm)}`LatticeDual.instHasSolidNorm`: solidity
+  of the dual norm.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   master's thesis, TU Delft, 2019, §2.1, Definition 2.2.
 * The author's Apache-2.0 Lean formalization:
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b>.
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b`.
 -/
 
 public section
@@ -46,8 +54,8 @@ namespace TauCeti
 
 variable (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A type synonym for the real strong dual. An ordered lattice `E` induces a cone order on this
-type. A solid norm on `E` gives the Riesz–Kantorovich lattice structure. -/
+/-- A type synonym for the real strong dual. An ordered lattice {lean}`E` induces a cone order on
+this type. A solid norm on {lean}`E` gives the Riesz–Kantorovich lattice structure. -/
 @[expose] def LatticeDual : Type _ := StrongDual ℝ E
 
 namespace LatticeDual
@@ -131,8 +139,8 @@ instance instIsOrderedAddMonoid : IsOrderedAddMonoid (LatticeDual E) where
 
 variable [HasSolidNorm E]
 
-/-- The Riesz–Kantorovich positive part. On a nonnegative vector `x` it is the supremum of
-`φ y` over `0 ≤ y ≤ x`. It computes the lattice positive part. -/
+/-- The Riesz–Kantorovich positive part. On a nonnegative vector $`x` it is the supremum of
+$`\varphi y` over $`0 \le y \le x`. It computes the lattice positive part. -/
 private noncomputable def rkPosPart (φ : LatticeDual E) : LatticeDual E :=
   toStrongDual.symm (toStrongDual φ).posPart.toContinuousLinearMap
 
@@ -173,8 +181,8 @@ private theorem rkPosPart_apply_le_of_le {f h : LatticeDual E}
   exact (toStrongDual f).posPart_apply_le_of_le p
     (fun y hy ↦ by simpa only [toStrongDual_apply, hp] using le_def.1 hfh y hy) hx
 
-/-- The Riesz–Kantorovich lattice operations. At `x ≥ 0` they take the supremum and infimum
-of `f y + g (x - y)` over `0 ≤ y ≤ x`. -/
+/-- The Riesz–Kantorovich lattice operations. At $`x \ge 0` they take the supremum and infimum
+of $`f(y) + g(x - y)` over $`0 \le y \le x`. -/
 noncomputable instance instLattice : Lattice (LatticeDual E) where
   -- Public instance data must use the public strong-dual construction. The proof fields
   -- fold it back to the private abbreviation to reuse the positive-part estimates.
@@ -242,7 +250,7 @@ theorem posPart_apply_le (f : LatticeDual E) {x : E} (hx : 0 ≤ x) {B : ℝ}
   rw [posPart_eq_rkPosPart]
   exact rkPosPart_apply_le f hx h
 
-/-- A nonnegative functional dominating `f` also dominates its positive part. -/
+/-- A nonnegative functional dominating {lean}`f` also dominates its positive part. -/
 theorem posPart_apply_le_of_le {f h : LatticeDual E}
     (hh : 0 ≤ h) (hfh : f ≤ h) {x : E} (hx : 0 ≤ x) : f⁺ x ≤ h x := by
   rw [posPart_eq_rkPosPart]
@@ -298,7 +306,7 @@ theorem abs_apply_of_nonneg (f : LatticeDual E) {x : E} (hx : 0 ≤ x) :
 
 /-! ### The solid norm -/
 
-/-- `|f y| ≤ |f|(|y|)`. -/
+/-- $`|f y| \le |f|(|y|)`. -/
 theorem abs_apply_le_abs_apply_abs (f : LatticeDual E) (y : E) : |f y| ≤ |f| |y| := by
   have hp : ∀ x, 0 ≤ x → f x ≤ |f| x := fun x hx ↦ le_def.1 (le_abs_self f) x hx
   have hn : ∀ x, 0 ≤ x → -f x ≤ |f| x := fun x hx ↦ by
@@ -319,7 +327,7 @@ private theorem apply_le_norm_mul_norm_of_abs_le (f : LatticeDual E) {x y : E}
   rw [Real.norm_eq_abs, LinearIsometryEquiv.norm_map, toStrongDual_apply] at hop
   exact (le_abs_self _).trans (hop.trans (mul_le_mul_of_nonneg_left hnorm (norm_nonneg _)))
 
-/-- `|f|(x) ≤ ‖f‖ ‖x‖` for `x ≥ 0`. -/
+/-- $`|f|(x) \le \|f\| \|x\|` for $`x \ge 0`. -/
 theorem abs_apply_le_norm_mul_norm (f : LatticeDual E) {x : E} (hx : 0 ≤ x) :
     |f| x ≤ ‖f‖ * ‖x‖ := by
   rw [abs_apply_of_nonneg f hx]

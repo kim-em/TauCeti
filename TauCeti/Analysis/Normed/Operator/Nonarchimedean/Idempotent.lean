@@ -12,75 +12,78 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Resolvent
 public import TauCeti.Analysis.Normed.Operator.RowCompact.Idempotent
 public import TauCeti.LinearAlgebra.Charpoly.Projective
 import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm series along idempotent decompositions
 
-Let `R` be a complete ultrametric normed commutative ring with Tate scalars and `I` a discrete
-index type. For an endomorphism `u` of the model space `C₀(I, R)`, the Fredholm series
-`H_u(T) = det (1 - T u)` is the principal-minor series `u.matrixCoeff.charPowerSeries` of its
-matrix.
+Let $`R` be a complete ultrametric normed commutative ring with Tate scalars and $`I` a discrete
+index type. For an endomorphism $`u` of the model space $`C_0(I, R)`, the Fredholm series
+$`H_u(T) = \det(1 - T(u))` is the principal-minor series
+$`\operatorname{charPowerSeries}(\operatorname{matrixCoeff}(u))` of its matrix.
 
-If `u` and `v` are row compact and `u v = 0`, then `(1 - T u) (1 - T v) = 1 - T (u + v)`, and
+If $`u` and $`v` are row compact and $`u v = 0`, then $`(1 - T u)(1 - T v) = 1 - T(u + v)`, and
 correspondingly
 
-`H_(u + v) = H_u H_v`
-(`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_add_of_mul_eq_zero`).
+$`H_{u + v} = H_u H_v`
+({forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_add_of_mul_eq_zero`).
 
-No commutativity is needed. The proof evaluates both sides at every scalar `a`, where the identity
-is the multiplicativity of the Fredholm determinant applied to `a • u` and `a • v`, and then uses
-that an entire series over Tate scalars is determined by its values
-(`PowerSeries.IsEntire.eq_of_forall_evalAt_eq`), since the powers of a pseudo-uniformiser are
-non-zero-divisors tending to `0`
-(`TauCeti.HasZeroSequenceOfUnits.frequently_mem_nonZeroDivisors_nhds_zero`).
+No commutativity is needed. The proof evaluates both sides at every scalar $`a`, where the identity
+is the multiplicativity of the Fredholm determinant applied to $`a \cdot u` and $`a \cdot v`, and
+then uses that an entire series over Tate scalars is determined by its values
+({name}`PowerSeries.IsEntire.eq_of_forall_evalAt_eq`), since the powers of a pseudo-uniformiser are
+non-zero-divisors tending to $`0`
+({name}`TauCeti.HasZeroSequenceOfUnits.frequently_mem_nonZeroDivisors_nhds_zero`).
 
-Consequently, if a row-compact `u` commutes with a bounded idempotent `e`, then
+Consequently, if a row-compact $`u` commutes with a bounded idempotent $`e`, then
 
-`H_u = H_(u e) H_(u (1 - e))`
-(`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_eq_mul_of_commute`),
+$`H_u = H_{u e} H_{u (1 - e)}`
+({forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_eq_mul_of_commute`),
 
-and more generally `H_u = ∏ᵢ H_(u eᵢ)` for a complete family of orthogonal idempotents `eᵢ`
-commuting with a row-compact `u`. Here `u e` and `u (1 - e)` are again endomorphisms of
-`C₀(I, R)`: they are the extensions of the restrictions of `u` to the invariant summands
-`range e` and `range (1 - e)` through the presentations of these summands as retracts of
-`C₀(I, R)`. This is a statement about a specified decomposition; it does not assert
-multiplicativity of `H` on arbitrary products.
+and more generally $`H_u = \prod_i H_{u e_i}` for a complete family of orthogonal idempotents $`e_i`
+commuting with a row-compact $`u`. Here $`u e` and $`u(1 - e)` are again endomorphisms of
+$`C_0(I, R)`: they are the extensions of the restrictions of $`u` to the invariant summands
+$`\operatorname{range}(e)` and $`\operatorname{range}(1 - e)` through the presentations of these
+summands as retracts of $`C_0(I, R)`. This is a statement about a specified decomposition; it does
+not assert multiplicativity of $`H` on arbitrary products.
 
-When the idempotent `e` is itself row compact, its range is finitely generated projective
-(`ContinuousLinearMap.IsRowCompact.projective_range_of_isIdempotentElem`), and the factor `H_(u e)`
-is a polynomial for every continuous `u`
-(`ContinuousLinearMap.IsRowCompact.exists_charPowerSeries_matrixCoeff_mul_eq_coe`). Indeed
-`e = e π_S e w` for a finite coordinate projection `π_S` and a continuous `w`, so by cyclicity
-`H_(u e)` is the Fredholm series of `π_S (e w u e)`, the polynomial determinant of a finite block.
-When `u` preserves `range e`, that polynomial is the reversed characteristic polynomial
-`det (1 - X (u|_{range e}))`
-(`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_mul_eq_projectiveCharpolyRev`).
-Thus, if a row-compact `u` commutes with a row-compact idempotent `e`, the finite projective
-invariant summand `range e` splits off a polynomial factor `H_(u e)` of `H_u`, and the
-complementary factor is the Fredholm series `H_(u (1 - e))` on the invariant complement
-`range (1 - e)`.
+When the idempotent $`e` is itself row compact, its range is finitely generated projective
+({name}`ContinuousLinearMap.IsRowCompact.projective_range_of_isIdempotentElem`), and the factor
+$`H_{u e}` is a polynomial for every continuous $`u`
+({forward}`ContinuousLinearMap.IsRowCompact.exists_charPowerSeries_matrixCoeff_mul_eq_coe`). Indeed
+$`e = e \pi_S e w` for a finite coordinate projection $`\pi_S` and a continuous $`w`, so by
+cyclicity $`H_{u e}` is the Fredholm series of $`\pi_S (e w u e)`, the polynomial determinant of a
+finite block. When $`u` preserves $`\operatorname{range}(e)`, that polynomial is the reversed
+characteristic polynomial $`\det(1 - X (u|_{\operatorname{range}(e)}))`
+({forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_mul_eq_projectiveCharpolyRev`).
+Thus, if a row-compact $`u` commutes with a row-compact idempotent $`e`, the finite projective
+invariant summand $`\operatorname{range}(e)` splits off a polynomial factor $`H_{u e}` of $`H_u`,
+and the complementary factor is the Fredholm series $`H_{u (1 - e)}` on the invariant complement
+$`\operatorname{range}(1 - e)`.
 
 ## Main results
 
-* `ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_add_of_mul_eq_zero`:
-  `H_(u + v) = H_u H_v` when `u v = 0`.
-* `ContinuousLinearMap.charPowerSeries_matrixCoeff_sum_of_mul_eq_zero`: the finite version for
-  pairwise annihilating row-compact operators.
-* `ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_eq_prod_of_commute`:
-  `H_u = ∏ᵢ H_(u eᵢ)` for a complete family of orthogonal idempotents commuting with `u`.
-* `ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_eq_mul_of_commute`:
-  `H_u = H_(u e) H_(u (1 - e))` for an idempotent `e` commuting with `u`.
-* `ContinuousLinearMap.IsRowCompact.exists_charPowerSeries_matrixCoeff_mul_eq_coe`: for a
-  row-compact idempotent `e`, the Fredholm series of `u e` is a polynomial.
-* `ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_mul_eq_projectiveCharpolyRev`:
-  when `u` preserves `range e`, `H_(u e)` is the reversed characteristic polynomial of `u` on
-  `range e`.
+* {forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_add_of_mul_eq_zero`:
+  $`H_{u + v} = H_u H_v` when $`u v = 0`.
+* {forward}`ContinuousLinearMap.charPowerSeries_matrixCoeff_sum_of_mul_eq_zero`: the finite version
+  for pairwise annihilating row-compact operators.
+* {forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_eq_prod_of_commute`:
+  $`H_u = \prod_i H_{u e_i}` for a complete family of orthogonal idempotents commuting with $`u`.
+* {forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_eq_mul_of_commute`:
+  $`H_u = H_{u e} H_{u (1 - e)}` for an idempotent $`e` commuting with $`u`.
+* {forward}`ContinuousLinearMap.IsRowCompact.exists_charPowerSeries_matrixCoeff_mul_eq_coe`: for a
+  row-compact idempotent $`e`, the Fredholm series of $`u e` is a polynomial.
+* {forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_mul_eq_projectiveCharpolyRev`:
+  when $`u` preserves $`\operatorname{range}(e)`, $`H_{u e}` is the reversed characteristic
+  polynomial of $`u` on $`\operatorname{range}(e)`.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§5–7.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§5–7.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A.
 -/
 
@@ -95,9 +98,9 @@ variable {I R : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq I]
 
 namespace ContinuousLinearMap
 
-/-- **Multiplicativity of Fredholm series for annihilating operators.** If `u` and `v` are
-row-compact endomorphisms of `C₀(I, R)` with `u v = 0`, then `det (1 - T (u + v))` is the product
-of `det (1 - T u)` and `det (1 - T v)`, reflecting `(1 - T u) (1 - T v) = 1 - T (u + v)`. -/
+/-- *Multiplicativity of Fredholm series for annihilating operators.* If {lean}`u` and {lean}`v` are
+row-compact endomorphisms of $`C_0(I, R)` with $`u v = 0`, then $`\det(1 - T(u + v))` is the product
+of $`\det(1 - T(u))` and $`\det(1 - T(v))`, reflecting $`(1 - T u)(1 - T v) = 1 - T(u + v)`. -/
 theorem IsRowCompact.charPowerSeries_matrixCoeff_add_of_mul_eq_zero
     {u v : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) (hv : v.IsRowCompact)
     (huv : u * v = 0) :
@@ -121,9 +124,9 @@ theorem IsRowCompact.charPowerSeries_matrixCoeff_add_of_mul_eq_zero
     hu.fredholmDet_smul, hv.fredholmDet_smul,
     hu.isEntire_charPowerSeries.evalAt_mul hv.isEntire_charPowerSeries]
 
-/-- **Multiplicativity of Fredholm series for a finite annihilating family.** If the
-endomorphisms `u i` of `C₀(I, R)`, for `i ∈ s`, are row compact and `u i * u j = 0` for `i ≠ j`,
-then `det (1 - T ∑ᵢ u i) = ∏ᵢ det (1 - T u i)`. -/
+/-- *Multiplicativity of Fredholm series for a finite annihilating family.* If the endomorphisms
+$`u(i)` of $`C_0(I, R)`, for $`i \in s`, are row compact and $`u(i) \cdot u(j) = 0` for $`i \ne j`,
+then $`\det(1 - T \sum_i u(i)) = \prod_i \det(1 - T u(i))`. -/
 theorem charPowerSeries_matrixCoeff_sum_of_mul_eq_zero {ι : Type*} {s : Finset ι}
     {u : ι → C₀(I, R) →L[R] C₀(I, R)} (hu : ∀ i ∈ s, (u i).IsRowCompact)
     (h : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → u i * u j = 0) :
@@ -143,10 +146,10 @@ theorem charPowerSeries_matrixCoeff_sum_of_mul_eq_zero {ι : Type*} {s : Finset 
       ih (fun j hj ↦ hu j (by simp [hj]))
         fun j hj k hk ↦ h j (by simp [hj]) k (by simp [hk])]
 
-/-- **The finite partition formula.** If a row-compact endomorphism `u` of `C₀(I, R)` commutes
-with a complete family of orthogonal idempotents `e i`, then its Fredholm series is the product
-`det (1 - T u) = ∏ᵢ det (1 - T u e i)` of the Fredholm series of its parts on the invariant
-summands `range (e i)`. -/
+/-- *The finite partition formula.* If a row-compact endomorphism {lean}`u` of $`C_0(I, R)` commutes
+with a complete family of orthogonal idempotents $`e(i)`, then its Fredholm series is the product
+$`\det(1 - T u) = \prod_i \det(1 - T u e(i))` of the Fredholm series of its parts on the invariant
+summands $`\operatorname{range}(e(i))`. -/
 theorem IsRowCompact.charPowerSeries_matrixCoeff_eq_prod_of_commute {ι : Type*} [Fintype ι]
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {e : ι → C₀(I, R) →L[R] C₀(I, R)}
     (he : CompleteOrthogonalIdempotents e) (hue : ∀ i, Commute u (e i)) :
@@ -158,10 +161,11 @@ theorem IsRowCompact.charPowerSeries_matrixCoeff_eq_prod_of_commute {ι : Type*}
   rw [mul_assoc, ← mul_assoc (e i), ← (hue i).eq, mul_assoc u (e i), he.ortho hij, mul_zero,
     mul_zero]
 
-/-- **Splitting along a commuting idempotent.** If a row-compact endomorphism `u` of `C₀(I, R)`
-commutes with an idempotent `e`, then `det (1 - T u) = det (1 - T u e) det (1 - T u (1 - e))`:
-the Fredholm series is the product of those of its parts on the invariant summands `range e` and
-`range (1 - e)`. -/
+/-- *Splitting along a commuting idempotent.* If a row-compact endomorphism {lean}`u` of
+$`C_0(I, R)` commutes with an idempotent {lean}`e`, then
+$`\det(1 - T u) = \det(1 - T u e) \det(1 - T u (1 - e))`: the Fredholm series is the product of
+those of its parts on the invariant summands $`\operatorname{range}(e)` and
+$`\operatorname{range}(1 - e)`. -/
 theorem IsRowCompact.charPowerSeries_matrixCoeff_eq_mul_of_commute
     {u e : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) (he : IsIdempotentElem e)
     (hue : Commute u e) :
@@ -174,9 +178,9 @@ theorem IsRowCompact.charPowerSeries_matrixCoeff_eq_mul_of_commute
         exacts [hue, (Commute.one_right u).sub_right (R := C₀(I, R) →L[R] C₀(I, R)) hue],
     Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_zero]
 
-/-- **Row-compact idempotents split off polynomial factors.** If `e` is a row-compact idempotent
-endomorphism of `C₀(I, R)`, whose range is then finitely generated projective, the Fredholm series
-`det (1 - T u e)` is a polynomial for every continuous endomorphism `u`. -/
+/-- *Row-compact idempotents split off polynomial factors.* If {lean}`e` is a row-compact idempotent
+endomorphism of $`C_0(I, R)`, whose range is then finitely generated projective, the Fredholm series
+$`\det(1 - T(u, e))` is a polynomial for every continuous endomorphism {lean}`u`. -/
 theorem IsRowCompact.exists_charPowerSeries_matrixCoeff_mul_eq_coe
     {e : C₀(I, R) →L[R] C₀(I, R)} (he : e.IsRowCompact) (he' : IsIdempotentElem e)
     (u : C₀(I, R) →L[R] C₀(I, R)) :
@@ -205,8 +209,9 @@ theorem IsRowCompact.exists_charPowerSeries_matrixCoeff_mul_eq_coe
         simp only [mul_assoc]
     _ = _ := charPowerSeries_matrixCoeff_indicatorCLM_comp S _
 
-/-- For a row-compact idempotent `e` whose range is preserved by `u`, the Fredholm series of
-`u * e` is the reversed characteristic polynomial of `u` restricted to `e.range`. -/
+/-- For a row-compact idempotent {lean}`e` whose range is preserved by {lean}`u`, the Fredholm
+series of $`u \cdot e` is the reversed characteristic polynomial of {lean}`u` restricted to
+{lean}`e.range`. -/
 theorem IsRowCompact.charPowerSeries_matrixCoeff_mul_eq_projectiveCharpolyRev
     {e u : C₀(I, R) →L[R] C₀(I, R)} (he : e.IsRowCompact) (he' : IsIdempotentElem e)
     (hu : ∀ x ∈ e.range, u x ∈ e.range) :

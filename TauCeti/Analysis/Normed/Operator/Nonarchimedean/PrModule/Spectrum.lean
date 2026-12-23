@@ -9,13 +9,15 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Basic
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.FredholmDet
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
+set_option doc.verso true
+
 /-!
 # Fredholm invertibility on modules with property (Pr)
 
 The Fredholm series of a row-compact endomorphism of a module with property (Pr) detects
-invertibility: `1 - a u` is a unit exactly when `H_u(a)` is a unit. This transports the
+invertibility: $`1 - a u` is a unit exactly when $`H_u(a)` is a unit. This transports the
 model-space criterion along an arbitrary continuous linear retract, without assuming a finite
-free complement. The rectangular Jacobson identity compares `1 - a u` with `1 - a i u r`.
+free complement. The rectangular Jacobson identity compares $`1 - a u` with $`1 - a i u r`.
 
 Over a complete ultrametric field, the nonzero spectrum is therefore the set of inverses of
 Fredholm zeros. Over coefficient rings, the criterion is about units, not vanishing; it applies
@@ -24,9 +26,9 @@ the spectral value zero is made.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§5–7.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§5–7.
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §§2.1–2.2.
 -/
 
@@ -43,8 +45,8 @@ variable {R M : Type*} [NormedCommRing R] [IsUltrametricDist R]
   [SeminormedAddCommGroup M] [Module R M] [ContinuousConstSMul R M]
   {u : M →L[R] M}
 
-/-- For a row-compact endomorphism of a module with property (Pr), `1 - a u` is invertible
-exactly when its Fredholm series evaluated at `a` is a unit. -/
+/-- For a row-compact endomorphism of a module with property (Pr), $`1 - a u` is invertible
+exactly when its Fredholm series evaluated at {lean}`a` is a unit. -/
 theorem IsPrCompact.isUnit_one_sub_smul_iff (hu : u.IsPrCompact) {a : R} :
     IsUnit (1 - a • u) ↔ IsUnit (u.charPowerSeries.evalAt a) := by
   classical
@@ -59,8 +61,8 @@ theorem IsPrCompact.isUnit_one_sub_smul_iff (hu : u.IsPrCompact) {a : R} :
     simp only [smul_comp, comp_smul]
   rw [hscale, isUnit_one_sub_comp_comm, comp_assoc, hri, comp_id]
 
-/-- For a unit `a` in the coefficient ring, `a⁻¹` is in the spectrum of a row-compact
-endomorphism of a (Pr) module exactly when `H_u(a)` is not a unit. -/
+/-- For a unit {lean}`a` in the coefficient ring, $`a^{-1}` is in the spectrum of a row-compact
+endomorphism of a (Pr) module exactly when $`H_u(a)` is not a unit. -/
 theorem IsPrCompact.inv_mem_spectrum_iff (hu : u.IsPrCompact) {a : Rˣ} :
     ((a⁻¹ : Rˣ) : R) ∈ spectrum R u ↔ ¬IsUnit (u.charPowerSeries.evalAt (a : R)) := by
   rw [← spectrum.smul_mem_smul_iff (r := a)]

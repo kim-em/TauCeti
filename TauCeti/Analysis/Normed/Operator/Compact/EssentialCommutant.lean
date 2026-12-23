@@ -10,30 +10,34 @@ public import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
 public import TauCeti.Analysis.Normed.Operator.Compact.Basic
 public import TauCeti.Analysis.Normed.Operator.Compact.HilbertAdjoint
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential commutant of a set of operators
 
-The *essential commutant* of a set `s` of bounded operators on a normed space `E` consists of the
-operators `T` that commute with every `x ∈ s` modulo compact operators: the commutator
-`T x - x T` is compact. Since the compact operators form a closed two-sided ideal, the essential
-commutant is a subalgebra (`ContinuousLinearMap.essentialCommutant`), closed when `E` is complete
-(`ContinuousLinearMap.isClosed_essentialCommutant`). On a Hilbert space it is closed under the
-adjoint as soon as `s` is (`ContinuousLinearMap.star_mem_essentialCommutant`), so it is then a
-C⋆-subalgebra of `E →L[ℂ] E`, and therefore closed under the continuous functional calculus
-(`ContinuousLinearMap.cfc_mem_essentialCommutant`).
+The _essential commutant_ of a set $`s` of bounded operators on a normed space $`E` consists of the
+operators $`T` that commute with every $`x \in s` modulo compact operators: the commutator
+$`T x - x T` is compact. Since the compact operators form a closed two-sided ideal, the essential
+commutant is a subalgebra ({forward}`ContinuousLinearMap.essentialCommutant`), closed when $`E` is
+complete ({forward}`ContinuousLinearMap.isClosed_essentialCommutant`). On a Hilbert space it is
+closed under the adjoint as soon as $`s` is
+({forward}`ContinuousLinearMap.star_mem_essentialCommutant`), so it is then a C⋆-subalgebra of
+$`E \to_{L[\mathbb{C}]} E`, and therefore closed under the continuous functional calculus
+({forward}`ContinuousLinearMap.cfc_mem_essentialCommutant`).
 
-For a Fredholm module `(H, π, F)` the operator `F` lies in the essential commutant of the range of
-`π`, so every continuous function of a self-adjoint `F` again has compact commutators with the
-representation. When `F` is replaced by a function of itself, such as the contraction
-`sin (π F / 2)`, this gives the compact-commutator axiom of a Fredholm module; the compactness of
-the defect `(f(F)² - 1) π(a)` needs a separate argument about the function `f`.
+For a Fredholm module $`(H, \pi, F)` the operator $`F` lies in the essential commutant of the range
+of $`\pi`, so every continuous function of a self-adjoint $`F` again has compact commutators with
+the representation. When $`F` is replaced by a function of itself, such as the contraction
+$`\sin(\pi(F) / 2)`, this gives the compact-commutator axiom of a Fredholm module; the compactness
+of the defect $`(f(F)^2 - 1) \pi(a)` needs a separate argument about the function $`f`.
 
 ## References
 
-* W. Arveson, *An Invitation to C⋆-Algebras*, Graduate Texts in Mathematics 39, Springer (1976),
+* W. Arveson, _An Invitation to C⋆-Algebras_, Graduate Texts in Mathematics 39, Springer (1976),
   §3.5.
-* N. Higson, J. Roe, *Analytic K-Homology*, Oxford Mathematical Monographs (2000), §8.2.
+* N. Higson, J. Roe, _Analytic K-Homology_, Oxford Mathematical Monographs (2000), §8.2.
 -/
 
 public section
@@ -44,8 +48,8 @@ section Normed
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The **essential commutant** of a set `s` of operators: the operators `T` whose commutator
-`T x - x T` with every `x ∈ s` is compact. -/
+/-- The *essential commutant* of a set {lean}`s` of operators: the operators $`T` whose commutator
+$`T x - x T` with every $`x \in s` is compact. -/
 def essentialCommutant (s : Set (E →L[𝕜] E)) : Subalgebra 𝕜 (E →L[𝕜] E) where
   carrier := {T | ∀ x ∈ s, IsCompactOperator ⇑(T * x - x * T)}
   mul_mem' {S T} hS hT x hx := by
@@ -99,10 +103,11 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteS
   [StarModule 𝕜 (H →L[ℂ] H)]
   {p : (H →L[ℂ] H) → Prop} [ContinuousFunctionalCalculus 𝕜 (H →L[ℂ] H) p]
 
-/-- **The essential commutant is closed under the continuous functional calculus.** If `s` is
-closed under the adjoint and `T` commutes with every element of `s` modulo compact operators, then
-so does `f(T)`, for every function `f`. This applies both to the real functional calculus of a
-self-adjoint `T` and to the complex functional calculus of a normal `T`. -/
+/-- *The essential commutant is closed under the continuous functional calculus.* If {lean}`s` is
+closed under the adjoint and {lean}`T` commutes with every element of {lean}`s` modulo compact
+operators, then so does $`f(T)`, for every function {lean}`f`. This applies both to the real
+functional calculus of a self-adjoint {lean}`T` and to the complex functional calculus of a normal
+{lean}`T`. -/
 theorem cfc_mem_essentialCommutant {s : Set (H →L[ℂ] H)} (hs : ∀ x ∈ s, star x ∈ s) (f : 𝕜 → 𝕜)
     {T : H →L[ℂ] H} (hT : T ∈ essentialCommutant s) : cfc f T ∈ essentialCommutant s := by
   let S : StarSubalgebra ℂ (H →L[ℂ] H) :=

@@ -11,16 +11,19 @@ public import Mathlib.Topology.MetricSpace.Cover
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact operators are small on subspaces of finite codimension
 
-Given a compact operator and a positive tolerance, there is a closed subspace of finite
-codimension on which the operator norm is at most that tolerance. Neither space needs to
-have the approximation property, and the operator need not be approximated by finite-rank
-operators. The proof takes a finite net of the image of the unit ball and intersects the
-kernels of norming functionals for the centres of the net: if the net is an `ε`-cover with `k`
-centres, the result has codimension at most `k` and the restricted operator has norm at most `2ε`.
+Given a compact operator and a positive tolerance, there is a closed subspace of finite codimension
+on which the operator norm is at most that tolerance. Neither space needs to have the approximation
+property, and the operator need not be approximated by finite-rank operators. The proof takes a
+finite net of the image of the unit ball and intersects the kernels of norming functionals for the
+centres of the net: if the net is an $`\varepsilon`-cover with $`k` centres, the result has
+codimension at most $`k` and the restricted operator has norm at most $`2\varepsilon`.
 
 This is a functional-analytic input to finite-cover finiteness arguments for analytic
 cohomology: compact restrictions can be made uniformly small after finitely many linear
@@ -29,16 +32,16 @@ with sheaf cohomology are separate inputs.
 
 ## Main declarations
 
-* `ContinuousLinearMap.exists_norm_comp_subtypeL_le_two_mul_of_isCover`: a finite `ε`-cover of
-  the image of the unit ball gives a closed subspace of codimension at most the size of the cover
-  on which the operator has norm at most `2ε`.
-* `IsCompactOperator.exists_finiteDimensional_quotient_norm_comp_subtype_le`: a compact operator
-  becomes arbitrarily small on a closed subspace of finite codimension.
+* {forward}`ContinuousLinearMap.exists_norm_comp_subtypeL_le_two_mul_of_isCover`: a finite
+  $`\varepsilon`-cover of the image of the unit ball gives a closed subspace of codimension at most
+  the size of the cover on which the operator has norm at most $`2\varepsilon`.
+* {forward}`IsCompactOperator.exists_finiteDimensional_quotient_norm_comp_subtype_le`: a compact
+  operator becomes arbitrarily small on a closed subspace of finite codimension.
 
 ## References
 
-* O. Forster, *Lectures on Riemann Surfaces*, GTM 81, §14.
-* J. B. Conway, *A Course in Functional Analysis*, Chapter VI, compact operators.
+* O. Forster, _Lectures on Riemann Surfaces_, GTM 81, §14.
+* J. B. Conway, _A Course in Functional Analysis_, Chapter VI, compact operators.
 -/
 
 public noncomputable section
@@ -52,11 +55,11 @@ namespace ContinuousLinearMap
 variable {𝕜 E F : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If the image of the closed unit ball under `T` is covered by the closed `ε`-balls centred at
-the points of `N`, then `T` has norm at most `2ε` on a closed subspace of codimension at most
-`|N|`. The subspace is the common kernel of the functionals `φ_y ∘ T`, where `φ_y` norms the
-centre `y`: every `T x` with `‖x‖ ≤ 1` in it lies within `ε` of a centre `y` of norm
-`φ_y (y - T x) ≤ ε`. -/
+/-- If the image of the closed unit ball under {lean}`T` is covered by the closed {lean}`ε`-balls
+centred at the points of {lean}`N`, then {lean}`T` has norm at most $`2\varepsilon` on a closed
+subspace of codimension at most $`|N|`. The subspace is the common kernel of the functionals
+$`\varphi_y \circ T`, where $`\varphi_y` norms the centre $`y`: every $`T(x)` with $`\|x\| \le 1` in
+it lies within {lean}`ε` of a centre $`y` of norm $`\varphi_y(y - T(x)) \le \varepsilon`. -/
 theorem exists_norm_comp_subtypeL_le_two_mul_of_isCover (T : E →L[𝕜] F) {ε : ℝ≥0}
     {N : Finset F} (hN : IsCover ε ((T : E → F) '' closedBall 0 1) N) :
     ∃ M : Submodule 𝕜 E, IsClosed (M : Set E) ∧ Module.rank 𝕜 (E ⧸ M) ≤ N.card ∧

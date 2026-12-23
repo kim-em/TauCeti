@@ -8,23 +8,27 @@ module
 public import TauCeti.Analysis.Normed.Operator.Compact.Interpolation
 public import TauCeti.Analysis.Normed.Operator.Compact.Pi
 public import Mathlib.Analysis.Normed.Group.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operators dominated by compact operators
 
-Let `T : X → Y` be a linear map into a Banach space and `K₁, …, Kₘ` finitely many
-compact operators out of `X`. If `‖T x‖ ≤ C (‖K₁ x‖ + ⋯ + ‖Kₘ x‖)` for every `x`, then `T` is
-compact. Indeed the image of the unit ball under `(K₁, …, Kₘ)` is totally bounded, and the
-domination transfers a finite net of it to a finite net of the image of the unit ball under `T`.
+Let $`T : X \to Y` be a linear map into a Banach space and $`K_1, \ldots, K_m` finitely many compact
+operators out of $`X`. If $`\|T x\| \le C (\|K_1 x\| + \cdots + \|K_m x\|)` for every $`x`, then
+$`T` is compact. Indeed the image of the unit ball under $`(K_1, \ldots, K_m)` is totally bounded,
+and the domination transfers a finite net of it to a finite net of the image of the unit ball under
+$`T`.
 
 This is the form in which compactness of a global embedding is reduced to compactness of local
 pieces, for instance for Sobolev spaces defined through finitely many charts.
 
 ## Main results
 
-* `IsCompactOperator.of_norm_le_mul_sum`: an operator dominated by finitely many compact operators
-  is compact.
-* `IsCompactOperator.of_enorm_le_mul_sum`: the same, with extended norms.
+* {forward}`IsCompactOperator.of_norm_le_mul_sum`: an operator dominated by finitely many compact
+  operators is compact.
+* {forward}`IsCompactOperator.of_enorm_le_mul_sum`: the same, with extended norms.
 -/
 
 public section
@@ -36,7 +40,7 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {ι : Type*} [Fintype ι]
   [CompleteSpace Y]
   {Z : ι → Type*} [∀ i, SeminormedAddCommGroup (Z i)] [∀ i, NormedSpace 𝕜 (Z i)]
 
-/-- **Domination by compact operators.** A linear map into a Banach space whose norm is
+/-- *Domination by compact operators.* A linear map into a Banach space whose norm is
 bounded by a multiple of the sum of the norms of finitely many compact operators is compact. -/
 theorem IsCompactOperator.of_norm_le_mul_sum (T : X →ₗ[𝕜] Y) (K : ∀ i, X →L[𝕜] Z i)
     (hK : ∀ i, IsCompactOperator (K i)) {C : ℝ} (h : ∀ x, ‖T x‖ ≤ C * ∑ i, ‖K i x‖) :
@@ -56,7 +60,7 @@ theorem IsCompactOperator.of_norm_le_mul_sum (T : X →ₗ[𝕜] Y) (K : ∀ i, 
   exact (IsCompactOperator.pi hK).of_norm_le_mul_norm (T₀ := P.toLinearMap) fun x ↦ by
     simpa only [ContinuousLinearMap.coe_coe] using hdom x
 
-/-- **Domination by compact operators, extended-norm form.** A linear map into a Banach
+/-- *Domination by compact operators, extended-norm form.* A linear map into a Banach
 space whose extended norm is bounded by a finite multiple of the sum of the extended norms of
 finitely many compact operators is compact. -/
 theorem IsCompactOperator.of_enorm_le_mul_sum (T : X →ₗ[𝕜] Y) (K : ∀ i, X →L[𝕜] Z i)

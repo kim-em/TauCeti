@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Operator.Extend
 public import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.Topology.Algebra.Module.Span
 
+set_option doc.verso true
+
 /-!
 # Equivalence of generating families
 
@@ -21,11 +23,12 @@ We first construct the equivalence for families with dense span, retaining the g
 for the operator and its inverse. We then characterize equivalence of arbitrary closed spans.
 The families need not be linearly independent, and their index set can be arbitrary.
 
-The construction uses Mathlib's `LinearEquiv.extend` on finitely supported coefficient families.
+The construction uses Mathlib's {name}`LinearEquiv.extend` on finitely supported coefficient
+families.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Chapter 1.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Chapter 1.
 -/
 
 public section

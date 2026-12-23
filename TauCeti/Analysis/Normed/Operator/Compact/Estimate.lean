@@ -12,72 +12,78 @@ public import Mathlib.Analysis.RCLike.Basic
 import Mathlib.Analysis.LocallyConvex.HahnBanach
 import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Analysis.Normed.Operator.ClosedRange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Peetre's compact-error estimate
 
-An estimate `‖x‖ ≤ C * ‖T x‖ + ‖K x‖`, with `K` compact, forces the kernel of `T` to be
-finite dimensional.
-The compact operator may be replaced by any map `f`, not necessarily linear, sending the closed unit
-ball into a compact set with `‖x - y‖ ≤ C * dist (f x) (f y)` on the ball
-(`FiniteDimensional.of_norm_sub_le_mul_dist`); this is how a space of functionals represented by
-chosen, compactly bounded fields is shown to be finite-dimensional. Likewise a vector space with
-no topology is finite-dimensional if an injective linear map `L` into a normed space sends every
-`x` with `‖L x‖ < c`, for some `c > 0`, into a totally bounded set
-(`FiniteDimensional.of_injective_of_totallyBounded`).
-If the domain is complete, the estimate also makes `T` bounded below on any closed subspace
-disjoint from its kernel, and the range of `T` is closed over any
-nontrivially normed field. The closed-range step needs no complement of the kernel: by the
-sequential criterion `ContinuousLinearMap.isClosed_range_of_exists_subseq_tendsto` from
-`TauCeti.Analysis.Normed.Operator.ClosedRange`, an operator has closed range as soon as every
-bounded sequence with convergent images has a convergent subsequence.
+An estimate $`\|x\| \le C \cdot \|T(x)\| + \|K(x)\|`, with $`K` compact, forces the kernel of $`T`
+to be finite dimensional. The compact operator may be replaced by any map $`f`, not necessarily
+linear, sending the closed unit ball into a compact set with
+$`\|x - y\| \le C \cdot \operatorname{dist}(f(x), f(y))` on the ball
+({forward}`FiniteDimensional.of_norm_sub_le_mul_dist`); this is how a space of functionals
+represented by chosen, compactly bounded fields is shown to be finite-dimensional. Likewise a vector
+space with no topology is finite-dimensional if an injective linear map $`L` into a normed space
+sends every $`x` with $`\|L x\| < c`, for some $`c > 0`, into a totally bounded set
+({forward}`FiniteDimensional.of_injective_of_totallyBounded`). If the domain is complete, the
+estimate also makes $`T` bounded below on any closed subspace disjoint from its kernel, and the
+range of $`T` is closed over any nontrivially normed field. The closed-range step needs no
+complement of the kernel: by the sequential criterion
+{name}`ContinuousLinearMap.isClosed_range_of_exists_subseq_tendsto` from
+{module}`TauCeti.Analysis.Normed.Operator.ClosedRange`, an operator has closed range as soon as
+every bounded sequence with convergent images has a convergent subsequence.
 
 This is the functional-analytic step that turns an elliptic estimate with a compact interior
 error into finite-dimensional kernel and closed range. It does not assert finite-dimensional
 cokernel: that requires a corresponding estimate for the adjoint or another argument.
 
-The sequential form says that a bounded sequence whose `T`-images converge has a convergent
+The sequential form says that a bounded sequence whose $`T`-images converge has a convergent
 subsequence. Its limit solves the limiting equation. No completeness of either target space
 is needed; the compact-error target may even be seminormed.
 
-On a complete domain the estimate also bounds the distance to the kernel: the quotient norm of
-`x` modulo `ker T` is at most `C' * ‖T x‖`, over any nontrivially normed field. Over `ℝ` or `ℂ`
-(more generally, a field with `IsRCLikeNormedField`) the finite-dimensional kernel moreover has a
-closed complement, and the bound is witnessed by a continuous projection `P` onto `ker T` with
-`‖x - P x‖ ≤ C' * ‖T x‖`. This is the abstract form of the Deny–Lions lemma: applied to the highest
-weak derivative of a Sobolev space with compact lower-order inclusion, it says that the quotient
-norm modulo the kernel of the top derivative is equivalent to the top seminorm.
-Conversely, over `ℝ` or `ℂ` an operator between Banach spaces with closed range and
-finite-dimensional kernel satisfies a compact-error estimate, with a projection onto its kernel as
-the compact error (`ContinuousLinearMap.exists_compact_estimate_of_isClosed_range`).
+On a complete domain the estimate also bounds the distance to the kernel: the quotient norm of $`x`
+modulo $`\ker T` is at most $`C' \cdot \|T(x)\|`, over any nontrivially normed field. Over
+$`\mathbb{R}` or $`\mathbb{C}` (more generally, a field with {name}`IsRCLikeNormedField`) the
+finite-dimensional kernel moreover has a closed complement, and the bound is witnessed by a
+continuous projection $`P` onto $`\ker T` with $`\|x - P(x)\| \le C' \cdot \|T(x)\|`. This is the
+abstract form of the Deny–Lions lemma: applied to the highest weak derivative of a Sobolev space
+with compact lower-order inclusion, it says that the quotient norm modulo the kernel of the top
+derivative is equivalent to the top seminorm. Conversely, over $`\mathbb{R}` or $`\mathbb{C}` an
+operator between Banach spaces with closed range and finite-dimensional kernel satisfies a
+compact-error estimate, with a projection onto its kernel as the compact error
+({forward}`ContinuousLinearMap.exists_compact_estimate_of_isClosed_range`).
 
-An estimate `‖x‖ ≤ C * (‖T x‖ + ‖K x‖)`, the usual shape of an elliptic estimate, has this form
-after rescaling `K` (`ContinuousLinearMap.exists_compact_estimate_of_norm_le_mul_add_norm`).
+An estimate $`\|x\| \le C \cdot (\|T(x)\| + \|K(x)\|)`, the usual shape of an elliptic estimate, has
+this form after rescaling $`K`
+({forward}`ContinuousLinearMap.exists_compact_estimate_of_norm_le_mul_add_norm`).
 
 Two consequences adapt such an estimate to a changed operator or a changed error term. A compact
-perturbation `S` of `T` satisfies an estimate of the same form
-(`ContinuousLinearMap.exists_compact_estimate_of_isCompactOperator_sub`), so the semi-Fredholm
-conclusions pass to `S`. And on a complete domain, over any nontrivially normed field, the compact
-error may be replaced by `‖j x‖` for any continuous linear `j` which is injective on `ker T`,
-compact or not (`ContinuousLinearMap.exists_norm_le_mul_norm_add_norm_of_compact_estimate`): the
-pair `(T, j)` is injective and satisfies the same compact-error estimate, so it is bounded below.
-For an elliptic operator with a compact lower-order perturbation, this recovers the elliptic
-estimate with an `Lᵖ` error term from one whose error contains the perturbation.
+perturbation $`S` of $`T` satisfies an estimate of the same form
+({forward}`ContinuousLinearMap.exists_compact_estimate_of_isCompactOperator_sub`), so the
+semi-Fredholm conclusions pass to $`S`. And on a complete domain, over any nontrivially normed
+field, the compact error may be replaced by $`\|j x\|` for any continuous linear $`j` which is
+injective on $`\ker T`, compact or not
+({forward}`ContinuousLinearMap.exists_norm_le_mul_norm_add_norm_of_compact_estimate`): the pair
+$`(T, j)` is injective and satisfies the same compact-error estimate, so it is bounded below. For an
+elliptic operator with a compact lower-order perturbation, this recovers the elliptic estimate with
+an $`L^p` error term from one whose error contains the perturbation.
 
 The argument uses Mathlib's Riesz lemma, uniform-inducing maps, the sequential closed-range
 criterion and quotient estimate, and the compact-operator subsequence API in
-`TauCeti.Analysis.Normed.Operator.Compact.Basic`.
-The normalization argument extends the one for `1 - K` in
-`IsCompactOperator.exists_pos_mul_norm_le_of_disjoint_ker` to operators with distinct targets
-for the principal term and the compact error.
+{module}`TauCeti.Analysis.Normed.Operator.Compact.Basic`. The normalization argument extends the one
+for $`1 - K` in
+{name (scope := "TauCeti.Analysis.Normed.Operator.Compact.RieszTheory")}`IsCompactOperator.exists_pos_mul_norm_le_of_disjoint_ker`
+to operators with distinct targets for the principal term and the compact error.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.1: estimates with a compact error in the Fredholm criterion.
-* J. Peetre, *Another approach to elliptic boundary problems*, Comm. Pure Appl. Math. 14 (1961),
+* J. Peetre, _Another approach to elliptic boundary problems_, Comm. Pure Appl. Math. 14 (1961),
   711–731.
-* L. Tartar, *An Introduction to Sobolev Spaces and Interpolation Spaces*, Springer (2007):
+* L. Tartar, _An Introduction to Sobolev Spaces and Interpolation Spaces_, Springer (2007):
   the Peetre–Tartar lemma, the quotient estimate modulo the kernel.
 -/
 
@@ -94,10 +100,10 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
 variable [SeminormedAddCommGroup E] [Module 𝕜 E] [SeminormedAddCommGroup F] [Module 𝕜 F]
 variable [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] {C : ℝ}
 
-/-- An estimate `‖x‖ ≤ C * (‖T x‖ + ‖K x‖)` with `K` compact has the compact-error form
-`‖x‖ ≤ C' * ‖T x‖ + ‖K' x‖`. The new compact error is `x ↦ a • K x` for a scalar `a` of large
-enough norm. The domain need only be seminormed, and the target of `T` only enters through its
-seminorm. -/
+/-- An estimate $`\|x\| \le C \cdot (\|T(x)\| + \|K(x)\|)` with {lean}`K` compact has the
+compact-error form $`\|x\| \le C' \cdot \|T(x)\| + \|K'(x)\|`. The new compact error is
+$`x \mapsto a \cdot K x` for a scalar $`a` of large enough norm. The domain need only be seminormed,
+and the target of {lean}`T` only enters through its seminorm. -/
 theorem exists_compact_estimate_of_norm_le_mul_add_norm {T : E →L[𝕜] F} {K : E →L[𝕜] G}
     (hK : IsCompactOperator K) (hbound : ∀ x, ‖x‖ ≤ C * (‖T x‖ + ‖K x‖)) :
     ∃ (C' : ℝ) (K' : E →L[𝕜] G), IsCompactOperator K' ∧ ∀ x, ‖x‖ ≤ C' * ‖T x‖ + ‖K' x‖ := by
@@ -135,10 +141,10 @@ theorem finiteDimensional_ker_of_compact_estimate [CompleteSpace 𝕜]
   have hsep : 1 ≤ ‖(v m : E) - (v n : E)‖ := hvsep hmn.ne
   exact (hsep.trans h).not_gt (by simpa [dist_eq_norm] using hclose)
 
-/-- **Compact perturbations preserve compact-error estimates.** If
-`‖x‖ ≤ C * ‖T x‖ + ‖K x‖` with `K` compact and `S - T` is compact, then `S` satisfies an estimate
-of the same form. The new compact error is `x ↦ a • ((S - T) x, K x)` for a scalar `a` of large
-enough norm. -/
+/-- *Compact perturbations preserve compact-error estimates.* If
+$`\|x\| \le C \cdot \|T(x)\| + \|K(x)\|` with {lean}`K` compact and $`S - T` is compact, then
+{lean}`S` satisfies an estimate of the same form. The new compact error is
+$`x \mapsto a \cdot ((S - T) x, K x)` for a scalar $`a` of large enough norm. -/
 theorem exists_compact_estimate_of_isCompactOperator_sub [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {T S : E →L[𝕜] F} {K : E →L[𝕜] G} (hK : IsCompactOperator K)
     (hbound : ∀ x, ‖x‖ ≤ C * ‖T x‖ + ‖K x‖) (hST : IsCompactOperator (S - T)) :
@@ -166,10 +172,11 @@ theorem exists_compact_estimate_of_isCompactOperator_sub [NormedAddCommGroup F] 
           exacts [le_abs_self C, hT.trans (by gcongr)]
       _ ≤ |C| * ‖S x‖ + ‖a‖ * N := by nlinarith
 
-/-- **A nonlinear compact estimate.** A normed space is finite-dimensional if some map `f`, not
+/-- *A nonlinear compact estimate.* A normed space is finite-dimensional if some map {lean}`f`, not
 necessarily linear, sends its closed unit ball into a compact set and satisfies
-`‖x - y‖ ≤ C * dist (f x) (f y)` there: points of the ball whose images lie in one small ball of a
-finite cover of the compact set are close, so the closed unit ball is totally bounded. -/
+$`\|x - y\| \le C \cdot \operatorname{dist}(f(x), f(y))` there: points of the ball whose images lie
+in one small ball of a finite cover of the compact set are close, so the closed unit ball is totally
+bounded. -/
 theorem _root_.FiniteDimensional.of_norm_sub_le_mul_dist [CompleteSpace 𝕜] {Y : Type*}
     [PseudoMetricSpace Y] {f : E → Y} {K : Set Y} (hK : IsCompact K)
     (hfK : ∀ x, ‖x‖ ≤ 1 → f x ∈ K)
@@ -198,10 +205,10 @@ theorem _root_.FiniteDimensional.of_norm_sub_le_mul_dist [CompleteSpace 𝕜] {Y
     _ < (|C| + 1) * (2 * δ) := by gcongr
     _ = ε := by rw [hδ]; field_simp
 
-/-- **Riesz's theorem through an injective linear map.** A vector space `X`, with no topology of
-its own, is finite-dimensional if an injective linear map `L` into a normed space sends every `x`
-with `‖L x‖ < c`, for some `c > 0`, into a fixed totally bounded set: the ball of radius `c` of the
-range of `L` is then a totally bounded neighbourhood of `0`. -/
+/-- *Riesz's theorem through an injective linear map.* A vector space {lean}`X`, with no topology of
+its own, is finite-dimensional if an injective linear map {lean}`L` into a normed space sends every
+$`x` with $`\|L x\| < c`, for some $`c > 0`, into a fixed totally bounded set: the ball of radius
+{lean}`c` of the range of {lean}`L` is then a totally bounded neighbourhood of $`0`. -/
 theorem _root_.FiniteDimensional.of_injective_of_totallyBounded [CompleteSpace 𝕜] {X Y : Type*}
     [AddCommGroup X] [Module 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] {L : X →ₗ[𝕜] Y}
     (hL : Function.Injective L) {K : Set Y} (hK : TotallyBounded K) {c : ℝ} (hc : 0 < c)
@@ -284,8 +291,8 @@ theorem exists_pos_mul_norm_le_of_compact_estimate
   rw [hxzero, norm_zero] at hxge
   exact hxge.not_gt (by positivity)
 
-/-- **Peetre's lemma**: a compact-error estimate gives closed range. Together with
-`finiteDimensional_ker_of_compact_estimate`, this proves the upper semi-Fredholm property. No
+/-- *Peetre's lemma*: a compact-error estimate gives closed range. Together with
+{name}`finiteDimensional_ker_of_compact_estimate`, this proves the upper semi-Fredholm property. No
 completeness of the codomain or of the scalar field is required. -/
 theorem isClosed_range_of_compact_estimate
     (hK : IsCompactOperator K)
@@ -294,11 +301,11 @@ theorem isClosed_range_of_compact_estimate
     let ⟨x, ψ, hψ, hx, _⟩ := T.exists_subseq_tendsto_of_compact_estimate hK hbound hv hTv
     ⟨x, ψ, hψ, hx⟩
 
-/-- **Abstract Deny–Lions lemma.** A compact-error estimate `‖x‖ ≤ C * ‖T x‖ + ‖K x‖` on a
-complete space bounds the quotient norm of `x` modulo `ker T`, that is the distance from `x` to
-`ker T`, by a constant multiple of `‖T x‖`. No completeness of the target spaces is needed. This
-is the sequential quotient estimate
-`ContinuousLinearMap.exists_norm_quotientMk_ker_le_of_exists_subseq_tendsto`, fed by the
+/-- *Abstract Deny–Lions lemma.* A compact-error estimate $`\|x\| \le C \cdot \|T(x)\| + \|K(x)\|`
+on a complete space bounds the quotient norm of $`x` modulo $`\ker T`, that is the distance from
+$`x` to $`\ker T`, by a constant multiple of $`\|T x\|`. No completeness of the target spaces is
+needed. This is the sequential quotient estimate
+{name}`ContinuousLinearMap.exists_norm_quotientMk_ker_le_of_exists_subseq_tendsto`, fed by the
 subsequence form of the compact-error estimate. -/
 theorem exists_norm_quotientMk_ker_le_of_compact_estimate
     (hK : IsCompactOperator K) (hbound : ∀ x, ‖x‖ ≤ C * ‖T x‖ + ‖K x‖) :
@@ -307,14 +314,16 @@ theorem exists_norm_quotientMk_ker_le_of_compact_estimate
     let ⟨x, ψ, hψ, hx, _⟩ := T.exists_subseq_tendsto_of_compact_estimate hK hbound hv hTv
     ⟨x, ψ, hψ, hx⟩
 
-/-- **Changing the error term of a compact-error estimate.** Let `‖x‖ ≤ C * ‖T x‖ + ‖K x‖` on a
-complete space, with `K` compact, and let `j` be a continuous linear map which is injective on the
-kernel of `T`. Then the compact error may be replaced by `j`: there is `C'` with
-`‖x‖ ≤ C' * (‖T x‖ + ‖j x‖)` for every `x`.
+/-- *Changing the error term of a compact-error estimate.* Let
+$`\|x\| \le C \cdot \|T(x)\| + \|K(x)\|` on a complete space, with {lean}`K` compact, and let
+{lean}`j` be a continuous linear map which is injective on the kernel of {lean}`T`. Then the compact
+error may be replaced by {lean}`j`: there is $`C'` with $`\|x\| \le C' \cdot (\|T(x)\| + \|j(x)\|)`
+for every $`x`.
 
-No compactness of `j` is needed, and `j` need not be injective off the kernel of `T`. For an
-elliptic operator `T` on a compact base whose estimate carries a compact lower-order perturbation
-in `K`, taking for `j` the inclusion into `Lᵖ` gives the elliptic estimate with an `Lᵖ` error. -/
+No compactness of {lean}`j` is needed, and {lean}`j` need not be injective off the kernel of
+{lean}`T`. For an elliptic operator {lean}`T` on a compact base whose estimate carries a compact
+lower-order perturbation in {lean}`K`, taking for {lean}`j` the inclusion into $`L^p` gives the
+elliptic estimate with an $`L^p` error. -/
 theorem exists_norm_le_mul_norm_add_norm_of_compact_estimate {Z : Type*}
     [NormedAddCommGroup Z] [NormedSpace 𝕜 Z] (hK : IsCompactOperator K)
     (hbound : ∀ x, ‖x‖ ≤ C * ‖T x‖ + ‖K x‖) {j : E →L[𝕜] Z}
@@ -341,9 +350,10 @@ section Projection
 
 variable [IsRCLikeNormedField 𝕜]
 
-/-- **Peetre's estimate modulo the kernel.** Over `ℝ` or `ℂ`, a compact-error estimate
-`‖x‖ ≤ C * ‖T x‖ + ‖K x‖` on a complete space yields a continuous projection `P` onto the
-(finite-dimensional) kernel of `T` such that `‖x - P x‖ ≤ C' * ‖T x‖` for every `x`. -/
+/-- *Peetre's estimate modulo the kernel.* Over $`\mathbb{R}` or $`\mathbb{C}`, a compact-error
+estimate $`\|x\| \le C \cdot \|T(x)\| + \|K(x)\|` on a complete space yields a continuous projection
+$`P` onto the (finite-dimensional) kernel of {lean}`T` such that
+$`\|x - P(x)\| \le C' \cdot \|T(x)\|` for every $`x`. -/
 theorem exists_projection_norm_sub_le_of_compact_estimate
     (hK : IsCompactOperator K) (hbound : ∀ x, ‖x‖ ≤ C * ‖T x‖ + ‖K x‖) :
     ∃ (P : E →L[𝕜] E) (C' : ℝ), 0 ≤ C' ∧ IsIdempotentElem P ∧ P.range = T.ker ∧
@@ -362,12 +372,12 @@ theorem exists_projection_norm_sub_le_of_compact_estimate
     ← T.apply_projectionL_ker h.symm x]
   exact hcX _ (Submodule.projectionL_apply_mem h.symm x)
 
-/-- **A closed-range operator with finite-dimensional kernel satisfies a compact-error estimate.**
-Over `ℝ` or `ℂ`, if `T` has closed range and finite-dimensional kernel between Banach spaces, then
-`‖x‖ ≤ C * ‖T x‖ + ‖P x‖` for a compact operator `P`: a continuous projection onto `ker T`, which
-is compact since it has finite rank. This is the converse of
-`ContinuousLinearMap.isClosed_range_of_compact_estimate` and
-`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`. -/
+/-- *A closed-range operator with finite-dimensional kernel satisfies a compact-error estimate.*
+Over $`\mathbb{R}` or $`\mathbb{C}`, if {lean}`T` has closed range and finite-dimensional kernel
+between Banach spaces, then $`\|x\| \le C \cdot \|T(x)\| + \|P(x)\|` for a compact operator $`P`: a
+continuous projection onto $`\ker T`, which is compact since it has finite rank. This is the
+converse of {name}`ContinuousLinearMap.isClosed_range_of_compact_estimate` and
+{name}`ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate`. -/
 theorem exists_compact_estimate_of_isClosed_range [CompleteSpace F] [FiniteDimensional 𝕜 T.ker]
     (hT : IsClosed (T.range : Set F)) :
     ∃ (C : ℝ) (P : E →L[𝕜] E), IsCompactOperator P ∧ ∀ x, ‖x‖ ≤ C * ‖T x‖ + ‖P x‖ := by

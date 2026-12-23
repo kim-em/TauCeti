@@ -9,27 +9,32 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Topology.UniformSpace.UniformConvergence
 import Mathlib.Analysis.Normed.Group.InfiniteSum
 import Mathlib.Analysis.Normed.Operator.Completeness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending bounded-operator convergence from dense subsets
 
-This file records standard density arguments for uniformly bounded families of continuous
-semilinear maps between seminormed spaces. Pointwise convergence on a dense subset extends to
-pointwise convergence everywhere (`ContinuousLinearMap.tendsto_apply_of_dense`) and hence transfers
+This file records standard density arguments for uniformly bounded families of continuous semilinear
+maps between seminormed spaces. Pointwise convergence on a dense subset extends to pointwise
+convergence everywhere ({forward}`ContinuousLinearMap.tendsto_apply_of_dense`) and hence transfers
 pointwise continuity from a dense subset or dense span
-(`ContinuousLinearMap.continuous_apply_of_dense`,
-`ContinuousLinearMap.continuous_apply_of_dense_span`). Uniform Cauchy convergence on a parameter
-set likewise extends from a dense subset (`ContinuousLinearMap.uniformCauchySeqOn_apply_of_dense`),
-so an eventually bounded family into a complete normed space that converges on a dense subset or
-dense span converges strongly everywhere to a continuous semilinear map
-(`ContinuousLinearMap.exists_tendsto_apply_of_dense`,
-`ContinuousLinearMap.exists_tendsto_apply_of_dense_span`). These rest on the estimate
-`ContinuousLinearMap.norm_sub_apply_le_of_norm_le`, which moves the point at which a difference of
-two bounded operators is evaluated to a nearby point of the dense subset.
+({forward}`ContinuousLinearMap.continuous_apply_of_dense`,
+{forward}`ContinuousLinearMap.continuous_apply_of_dense_span`). Uniform Cauchy convergence on a
+parameter set likewise extends from a dense subset
+({forward}`ContinuousLinearMap.uniformCauchySeqOn_apply_of_dense`), so an eventually bounded family
+into a complete normed space that converges on a dense subset or dense span converges strongly
+everywhere to a continuous semilinear map
+({forward}`ContinuousLinearMap.exists_tendsto_apply_of_dense`,
+{forward}`ContinuousLinearMap.exists_tendsto_apply_of_dense_span`). These rest on the estimate
+{forward}`ContinuousLinearMap.norm_sub_apply_le_of_norm_le`, which moves the point at which a
+difference of two bounded operators is evaluated to a nearby point of the dense subset.
 
-For series, the same kind of estimate shows that if the finite partial sums `∑ i ∈ s, T i` of a
-family of operators into a complete space are uniformly bounded, then the vectors `x` for which
-`∑ i, T i x` converges form a closed set (`ContinuousLinearMap.isClosed_setOf_summable_apply`).
+For series, the same kind of estimate shows that if the finite partial sums $`\sum_{i \in s} T(i)`
+of a family of operators into a complete space are uniformly bounded, then the vectors $`x` for
+which $`\sum_i T(i)(x)` converges form a closed set
+({forward}`ContinuousLinearMap.isClosed_setOf_summable_apply`).
 -/
 
 public section
@@ -44,9 +49,10 @@ variable {σ₁₂ : 𝕜 →+* 𝕜₂} [RingHomIsometric σ₁₂]
 variable [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 variable [SeminormedAddCommGroup Y] [NormedSpace 𝕜₂ Y]
 
-/-- Comparing continuous semilinear maps of norms at most `K` and `L` at `x` costs at most
-`(K + L) ‖x - y‖` more than comparing them at `y`. This is the shared estimate of the two density
-arguments below: `y` is chosen in the dense subset, close to the arbitrary vector `x`. -/
+/-- Comparing continuous semilinear maps of norms at most {lean}`K` and {lean}`L` at {lean}`x` costs
+at most $`(K + L) \|x - y\|` more than comparing them at {lean}`y`. This is the shared estimate of
+the two density arguments below: {lean}`y` is chosen in the dense subset, close to the arbitrary
+vector {lean}`x`. -/
 theorem norm_sub_apply_le_of_norm_le {T S : X →SL[σ₁₂] Y} {K L : ℝ}
     (hT : ‖T‖ ≤ K) (hS : ‖S‖ ≤ L)
     (x y : X) : ‖T x - S x‖ ≤ ‖T y - S y‖ + (K + L) * ‖x - y‖ := by
@@ -95,8 +101,8 @@ theorem uniformCauchySeqOn_apply_of_dense {ι Z : Type*} {p : Filter ι}
   have := norm_sub_apply_le_of_norm_le ((hi z hz).trans hC) ((hj z hz).trans hC) x y
   linarith
 
-/-- If the finite partial sums of a family of operators into a complete space are uniformly
-bounded, then the vectors `x` for which the series `∑ i, T i x` converges form a closed set. -/
+/-- If the finite partial sums of a family of operators into a complete space are uniformly bounded,
+then the vectors $`x` for which the series $`\sum_i T(i)(x)` converges form a closed set. -/
 theorem isClosed_setOf_summable_apply [CompleteSpace Y] {ι : Type*} {T : ι → X →SL[σ₁₂] Y}
     {A : ℝ} (hT : ∀ s : Finset ι, ‖∑ i ∈ s, T i‖ ≤ A) : IsClosed {x | Summable fun i ↦ T i x} := by
   refine isClosed_of_closure_subset fun x hx ↦ summable_iff_vanishing_norm.mpr fun ε hε ↦ ?_
@@ -120,7 +126,7 @@ theorem continuous_apply_of_dense {Z : Type*} [TopologicalSpace Z] {D : Set X}
     tendsto_apply_of_dense hD (.of_forall hbound) (fun y hy => (hcont y hy).continuousAt) x
 
 /-- A uniformly bounded family of continuous semilinear maps that is continuous at every vector of a
-set with dense `𝕜`-span is continuous at every vector. -/
+set with dense {lean}`𝕜`-span is continuous at every vector. -/
 theorem continuous_apply_of_dense_span {Z : Type*} [TopologicalSpace Z] {D : Set X}
     (hD : Dense (Submodule.span 𝕜 D : Set X)) {f : Z → X →SL[σ₁₂] Y} {C : ℝ}
     (hbound : ∀ z, ‖f z‖ ≤ C) (hcont : ∀ x ∈ D, Continuous fun z => f z x) (x : X) :
@@ -159,8 +165,8 @@ theorem exists_tendsto_apply_of_dense {Y' : Type*} [NormedAddCommGroup Y'] [Norm
     fun x => by simpa [ofMemClosureImageCoeBounded_apply] using hg x⟩
 
 /-- An eventually uniformly bounded family of continuous semilinear maps into a complete normed
-space that converges pointwise on a set with dense `𝕜`-span converges pointwise everywhere to a
-continuous semilinear map. -/
+space that converges pointwise on a set with dense {lean}`𝕜`-span converges pointwise everywhere to
+a continuous semilinear map. -/
 theorem exists_tendsto_apply_of_dense_span {Y' : Type*} [NormedAddCommGroup Y']
     [NormedSpace 𝕜₂ Y'] [CompleteSpace Y'] {ι : Type*} {l : Filter ι} {D : Set X}
     (hD : Dense (Submodule.span 𝕜 D : Set X)) {f : ι → X →SL[σ₁₂] Y'} {C : ℝ}

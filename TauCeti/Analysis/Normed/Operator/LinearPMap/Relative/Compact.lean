@@ -8,62 +8,71 @@ module
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.Relative.Bound
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively compact partial linear maps
 
-A partial linear map `V` is *relatively compact* with respect to a partial linear map `A`
-(*`A`-compact*) when the domain of `A` lies in the domain of `V` and `V` maps every set of the
-domain of `A` that is bounded for the graph norm `‖x‖ + ‖A x‖` into a compact set (Kato,
-§IV.1.3). At a point `z` of the resolvent set of `A` this says exactly that `dom A ⊆ dom V` and
-`V (z I - A)⁻¹` is a compact operator
-(`LinearPMap.isRelativelyCompact_iff_isCompactOperator_compResolvent`), which is the form used by
-Teschl.
+A partial linear map $`V` is _relatively compact_ with respect to a partial linear map $`A`
+(_$`A`-compact_) when the domain of $`A` lies in the domain of $`V` and $`V` maps every set of the
+domain of $`A` that is bounded for the graph norm $`\|x\| + \|A x\|` into a compact set (Kato,
+§IV.1.3). At a point $`z` of the resolvent set of $`A` this says exactly that
+$`\operatorname{dom}(A) \subseteq \operatorname{dom}(V)` and $`V (z I - A)^{-1}` is a compact
+operator ({forward}`LinearPMap.isRelativelyCompact_iff_isCompactOperator_compResolvent`), which is
+the form used by Teschl.
 
 The perturbation theory of this file is the part of Kato's relative-compactness theory that
 needs no Hilbert-space structure:
 
 * relative compactness is stable under sums, negation, differences and scalar multiplication,
-  passes to extensions of `V` and restrictions of `A`, and the restriction of a compact operator
-  to a subspace containing `dom A` is `A`-compact;
-* an `A`-compact map stays compact relative to every `B` for which `A` is `B`-bounded
-  (`LinearPMap.IsRelativelyCompact.of_isRelativelyBounded`), in particular relative to `A + V`
-  when `V` is `A`-bounded with `A`-bound less than one
-  (`LinearPMap.IsRelativelyCompact.add_right_of_isRelativelyBounded`);
-* for an `A`-compact `V` the resolvents of `A + V` and `A` differ by a compact operator at every
-  common resolvent point (`LinearPMap.IsRelativelyCompact.isCompactOperator_resolvent_add_sub`),
-  through the second resolvent identity `R_{A+V}(z) - R_A(z) = R_{A+V}(z) V R_A(z)`
-  (`LinearPMap.resolvent_add_sub_apply`, in
-  `TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic`).
+  passes to extensions of $`V` and restrictions of $`A`, and the restriction of a compact operator
+  to a subspace containing $`\operatorname{dom}(A)` is $`A`-compact;
+* an $`A`-compact map stays compact relative to every $`B` for which $`A` is $`B`-bounded
+  ({forward}`LinearPMap.IsRelativelyCompact.of_isRelativelyBounded`), in particular relative to
+  $`A + V` when $`V` is $`A`-bounded with $`A`-bound less than one
+  ({forward}`LinearPMap.IsRelativelyCompact.add_right_of_isRelativelyBounded`);
+* for an $`A`-compact $`V` the resolvents of $`A + V` and $`A` differ by a compact operator at every
+  common resolvent point
+  ({forward}`LinearPMap.IsRelativelyCompact.isCompactOperator_resolvent_add_sub`), through the
+  second resolvent identity $`R_{A+V}(z) - R_A(z) = R_{A+V}(z) V R_A(z)`
+  ({name}`LinearPMap.resolvent_add_sub_apply`, in
+  {module}`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic`).
 
-That an `A`-compact map has `A`-bound zero when `A` is closable on Hilbert spaces, so that
+That an $`A`-compact map has $`A`-bound zero when $`A` is closable on Hilbert spaces, so that
 symmetric relatively compact perturbations preserve self-adjointness, is in
-`TauCeti.Analysis.InnerProductSpace.LinearPMap.RelativeCompact`.
+{module -checked}`TauCeti.Analysis.InnerProductSpace.LinearPMap.RelativeCompact`.
 
 ## Main declarations
 
-* `LinearPMap.IsRelativelyCompact V A`: `V` is `A`-compact, and
-  `LinearPMap.isRelativelyCompact_iff_exists_isCompact_of_pos`: one radius suffices.
-* `LinearPMap.isRelativelyCompact_iff_isCompactOperator_compResolvent`: the resolvent
-  characterization, `LinearPMap.isRelativelyCompact_iff_exists_isCompactOperator`, its form with
-  a bundled compact operator, and
-  `LinearPMap.IsRelativelyCompact.exists_isCompactOperator_compResolvent`, that operator for a
-  given `A`-compact map.
-* `LinearPMap.IsRelativelyCompact.add`, `.neg`, `.sub`, `.smul`,
-  `LinearPMap.isRelativelyCompact_zero`, `LinearPMap.isRelativelyCompact_neg_iff`,
-  `LinearPMap.isRelativelyCompact_neg_right_iff` and
-  `IsCompactOperator.isRelativelyCompact_toPMap`: the linear calculus and bounded compact maps.
-* `LinearPMap.IsRelativelyCompact.mono_left`, `.mono_right`, `.of_isRelativelyBounded` and
-  `.add_right_of_isRelativelyBounded`: changing `V` and `A`.
-* `LinearPMap.IsRelativelyCompact.exists_isRelativelyBounded_const`: an `A`-compact map is
-  `A`-bounded.
-* `LinearPMap.IsRelativelyCompact.isCompactOperator_resolvent_add_sub`: compactness of the
+* {forward}`LinearPMap.IsRelativelyCompact` of $`V` and $`A`: $`V` is $`A`-compact, and
+  {forward}`LinearPMap.isRelativelyCompact_iff_exists_isCompact_of_pos`: one radius suffices.
+* {forward}`LinearPMap.isRelativelyCompact_iff_isCompactOperator_compResolvent`: the resolvent
+  characterization, {forward}`LinearPMap.isRelativelyCompact_iff_exists_isCompactOperator`, its form
+  with a bundled compact operator, and
+  {forward}`LinearPMap.IsRelativelyCompact.exists_isCompactOperator_compResolvent`, that operator
+  for a given $`A`-compact map.
+* {forward}`LinearPMap.IsRelativelyCompact.add`, {forward}`LinearPMap.IsRelativelyCompact.neg`,
+  {forward}`LinearPMap.IsRelativelyCompact.sub`, {forward}`LinearPMap.IsRelativelyCompact.smul`,
+  {forward}`LinearPMap.isRelativelyCompact_zero`, {forward}`LinearPMap.isRelativelyCompact_neg_iff`,
+  {forward}`LinearPMap.isRelativelyCompact_neg_right_iff` and
+  {forward}`IsCompactOperator.isRelativelyCompact_toPMap`: the linear calculus and bounded compact
+  maps.
+* {forward}`LinearPMap.IsRelativelyCompact.mono_left`,
+  {forward}`LinearPMap.IsRelativelyCompact.mono_right`,
+  {forward}`LinearPMap.IsRelativelyCompact.of_isRelativelyBounded` and
+  {forward}`LinearPMap.IsRelativelyCompact.add_right_of_isRelativelyBounded`: changing $`V` and
+  $`A`.
+* {forward}`LinearPMap.IsRelativelyCompact.exists_isRelativelyBounded_const`: an $`A`-compact map is
+  $`A`-bounded.
+* {forward}`LinearPMap.IsRelativelyCompact.isCompactOperator_resolvent_add_sub`: compactness of the
   resolvent difference.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, 2nd ed., Springer (1976), §IV.1.3.
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, AMS (2009), §6.5.
+* T. Kato, _Perturbation Theory for Linear Operators_, 2nd ed., Springer (1976), §IV.1.3.
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, AMS (2009), §6.5.
 -/
 
 public section
@@ -79,13 +88,15 @@ variable {R S T U E F G H : Type*} [Ring R] [Ring S] [Ring T] [Ring U] {σ : R �
   [SeminormedAddCommGroup E] [Module R E] [SeminormedAddCommGroup F] [Module T F]
   [AddCommGroup G] [TopologicalSpace G] [Module S G] [SeminormedAddCommGroup H] [Module U H]
 
-/-- A partial linear map `V` is *relatively compact* with respect to `A`, or *`A`-compact*, when
-`A.domain ≤ V.domain` and, for every `C`, the values of `V` on the vectors `x` of the domain of
-`A` with `‖x‖ + ‖A x‖ ≤ C` lie in a compact set. -/
+/-- A partial linear map {lean}`V` is _relatively compact_ with respect to {lean}`A`, or
+_{lean}`A`-compact_, when {lean}`A.domain ≤ V.domain` and, for every $`C`, the values of {lean}`V`
+on the vectors $`x` of the domain of {lean}`A` with $`\|x\| + \|A x\| \le C` lie in a compact set.
+-/
 structure IsRelativelyCompact (V : E →ₛₗ.[σ] G) (A : E →ₛₗ.[τ] F) : Prop where
-  /-- The domain of `A` lies in the domain of `V`. -/
+  /-- The domain of {lean}`A` lies in the domain of {lean}`V`. -/
   domain_le : A.domain ≤ V.domain
-  /-- `V` maps sets of `dom A` that are bounded in the graph norm into compact sets. -/
+  /-- {lean}`V` maps sets of $`\operatorname{dom}(A)` that are bounded in the graph norm into
+  compact sets. -/
   exists_isCompact (C : ℝ) : ∃ K : Set G, IsCompact K ∧
     ∀ x : A.domain, ‖(x : E)‖ + ‖A x‖ ≤ C → V ⟨x, domain_le x.property⟩ ∈ K
 
@@ -99,7 +110,7 @@ namespace IsRelativelyCompact
 
 variable {V W : E →ₛₗ.[σ] G} {A : E →ₛₗ.[τ] F}
 
-/-- If `V` is `A`-compact, then `A + V` has the same domain as `A`. -/
+/-- If {lean}`V` is {lean}`A`-compact, then $`A + V` has the same domain as {lean}`A`. -/
 theorem domain_add {V : E →ₛₗ.[τ] F} (hV : V.IsRelativelyCompact A) :
     (A + V).domain = A.domain :=
   inf_eq_left.2 hV.domain_le
@@ -140,7 +151,7 @@ theorem smul {M : Type*} [Monoid M] [DistribMulAction M G] [ContinuousConstSMul 
       rw [smul_apply]
       exact Set.smul_mem_smul_set (hKV x hx)⟩
 
-/-- An extension of an `A`-compact map is `A`-compact. -/
+/-- An extension of an {lean}`A`-compact map is {lean}`A`-compact. -/
 theorem mono_left {V' : E →ₛₗ.[σ] G} (hV : V.IsRelativelyCompact A) (h : V ≤ V') :
     V'.IsRelativelyCompact A where
   domain_le := hV.domain_le.trans h.1
@@ -150,8 +161,8 @@ theorem mono_left {V' : E →ₛₗ.[σ] G} (hV : V.IsRelativelyCompact A) (h : 
       rw [← h.2 (x := ⟨x, hV.domain_le x.property⟩) rfl]
       exact hKV x hx⟩
 
-/-- **Relative compactness passes along relative bounds.** If `W` is `A`-compact and `A` is
-`B`-bounded, then `W` is `B`-compact. -/
+/-- *Relative compactness passes along relative bounds.* If {lean}`W` is {lean}`A`-compact and
+{lean}`A` is {lean}`B`-bounded, then {lean}`W` is {lean}`B`-compact. -/
 theorem of_isRelativelyBounded (hW : W.IsRelativelyCompact A) {B : E →ₛₗ.[ρ] H} {a b : ℝ}
     (hA : A.IsRelativelyBounded B a b) : W.IsRelativelyCompact B where
   domain_le := hA.domain_le.trans hW.domain_le
@@ -167,7 +178,7 @@ theorem of_isRelativelyBounded (hW : W.IsRelativelyCompact A) {B : E →ₛₗ.[
     simp only at hAx ⊢
     nlinarith
 
-/-- A map compact relative to `A` is compact relative to every restriction of `A`. -/
+/-- A map compact relative to {lean}`A` is compact relative to every restriction of {lean}`A`. -/
 theorem mono_right (hV : V.IsRelativelyCompact A) {A' : E →ₛₗ.[τ] F} (h : A' ≤ A) :
     V.IsRelativelyCompact A' :=
   hV.of_isRelativelyBounded (a := 0) (b := 1)
@@ -176,9 +187,9 @@ theorem mono_right (hV : V.IsRelativelyCompact A) {A' : E →ₛₗ.[τ] F} (h :
         rw [← h.2 (x := x) (y := ⟨x, h.1 x.property⟩) rfl]
         simp }
 
-/-- **Relative compactness survives a perturbation of relative bound less than one.** If `W` is
-`A`-compact and `V` is `A`-bounded, `‖V x‖ ≤ a ‖x‖ + b ‖A x‖` with `b < 1`, then `W` is
-`(A + V)`-compact. -/
+/-- *Relative compactness survives a perturbation of relative bound less than one.* If {lean}`W` is
+{lean}`A`-compact and {lean}`V` is {lean}`A`-bounded, $`\|V x\| \le a \|x\| + b \|A x\|` with
+$`b < 1`, then {lean}`W` is $`(A + V)`-compact. -/
 theorem add_right_of_isRelativelyBounded (hW : W.IsRelativelyCompact A) {V : E →ₛₗ.[τ] F}
     {a b : ℝ} (hV : V.IsRelativelyBounded A a b) (hb : b < 1) : W.IsRelativelyCompact (A + V) :=
   hW.of_isRelativelyBounded (hV.isRelativelyBounded_self_add hb)
@@ -187,13 +198,13 @@ end IsRelativelyCompact
 
 variable {V : E →ₛₗ.[σ] G} {A : E →ₛₗ.[τ] F}
 
-/-- Negating `V` does not change relative compactness. -/
+/-- Negating {lean}`V` does not change relative compactness. -/
 @[simp]
 theorem isRelativelyCompact_neg_iff [ContinuousNeg G] :
     (-V).IsRelativelyCompact A ↔ V.IsRelativelyCompact A :=
   ⟨fun h ↦ neg_neg V ▸ h.neg, .neg⟩
 
-/-- Negating `A` does not change relative compactness. -/
+/-- Negating {lean}`A` does not change relative compactness. -/
 @[simp]
 theorem isRelativelyCompact_neg_right_iff :
     V.IsRelativelyCompact (-A) ↔ V.IsRelativelyCompact A := by
@@ -212,9 +223,9 @@ variable {𝕜 S T E F G : Type*} [NontriviallyNormedField 𝕜] [Ring S] [Semin
   [SeminormedAddCommGroup F] [Module T F] [IsBoundedSMul T F] [AddCommGroup G]
   [TopologicalSpace G] [Module S G] [ContinuousConstSMul S G] {V : E →ₛₗ.[σ] G} {A : E →ₛₗ.[τ] F}
 
-/-- **One radius suffices for relative compactness.** For any `r > 0`, the map `V` is `A`-compact
-exactly when `dom A ⊆ dom V` and `V` maps the vectors of graph norm at most `r` into a compact
-set. -/
+/-- *One radius suffices for relative compactness.* For any $`r > 0`, the map {lean}`V` is
+{lean}`A`-compact exactly when $`\operatorname{dom}(A) \subseteq \operatorname{dom}(V)` and
+{lean}`V` maps the vectors of graph norm at most {lean}`r` into a compact set. -/
 theorem isRelativelyCompact_iff_exists_isCompact_of_pos {r : ℝ} (hr : 0 < r) :
     V.IsRelativelyCompact A ↔ ∃ h : A.domain ≤ V.domain, ∃ K : Set G, IsCompact K ∧
       ∀ x : A.domain, ‖(x : E)‖ + ‖A x‖ ≤ r → V ⟨x, h x.property⟩ ∈ K := by
@@ -293,9 +304,10 @@ section Characterization
 variable [SeminormedRing 𝕜₂] {σ : 𝕜 →+* 𝕜₂} [AddCommGroup G] [TopologicalSpace G]
   [Module 𝕜₂ G] [ContinuousConstSMul 𝕜₂ G] {V : E →ₛₗ.[σ] G}
 
-/-- **The resolvent characterization of relative compactness.** At a point `z` of the resolvent
-set of `A`, the map `V` is `A`-compact exactly when `dom A ⊆ dom V` and `V (z I - A)⁻¹` is a
-compact operator. -/
+/-- *The resolvent characterization of relative compactness.* At a point {lean}`z` of the resolvent
+set of {lean}`A`, the map {lean}`V` is {lean}`A`-compact exactly when
+$`\operatorname{dom}(A) \subseteq \operatorname{dom}(V)` and $`V (z I - A)^{-1}` is a compact
+operator. -/
 theorem isRelativelyCompact_iff_isCompactOperator_compResolvent
     (hz : z ∈ A.continuousResolventSet) :
     V.IsRelativelyCompact A ↔
@@ -339,9 +351,10 @@ variable [NontriviallyNormedField 𝕜₂] {σ : 𝕜 →+* 𝕜₂} [RingHomIso
   [TopologicalSpace G] [Module 𝕜₂ G] [IsTopologicalAddGroup G] [ContinuousSMul 𝕜₂ G]
   {V : E →ₛₗ.[σ] G}
 
-/-- **The bundled resolvent characterization of relative compactness.** At a point `z` of the
-resolvent set of `A`, the map `V` is `A`-compact exactly when `dom A ⊆ dom V` and `V` composed
-with the resolvent `(z I - A)⁻¹` is a compact operator `K : E →SL[σ] G`. -/
+/-- *The bundled resolvent characterization of relative compactness.* At a point {lean}`z` of the
+resolvent set of {lean}`A`, the map {lean}`V` is {lean}`A`-compact exactly when
+$`\operatorname{dom}(A) \subseteq \operatorname{dom}(V)` and {lean}`V` composed with the resolvent
+$`(z I - A)^{-1}` is a compact operator $`K` of type {lean}`E →SL[σ] G`. -/
 theorem isRelativelyCompact_iff_exists_isCompactOperator (hz : z ∈ A.continuousResolventSet) :
     V.IsRelativelyCompact A ↔ ∃ h : A.domain ≤ V.domain, ∃ K : E →SL[σ] G, IsCompactOperator K ∧
       ∀ y, V ⟨A.resolvent z y, h (resolvent_mem_domain hz y)⟩ = K y := by
@@ -356,8 +369,9 @@ theorem isRelativelyCompact_iff_exists_isCompactOperator (hz : z ∈ A.continuou
     rw [hK']
     exact hK
 
-/-- At a point `z` of the resolvent set of `A`, an `A`-compact map `V` composed with the
-resolvent `(z I - A)⁻¹` is a compact operator `K : E →SL[σ] G`. -/
+/-- At a point {lean}`z` of the resolvent set of {lean}`A`, an {lean}`A`-compact map {lean}`V`
+composed with the resolvent $`(z I - A)^{-1}` is a compact operator $`K` of type {lean}`E →SL[σ] G`.
+-/
 theorem IsRelativelyCompact.exists_isCompactOperator_compResolvent
     (hV : V.IsRelativelyCompact A) (hz : z ∈ A.continuousResolventSet) :
     ∃ K : E →SL[σ] G, IsCompactOperator K ∧
@@ -367,9 +381,9 @@ theorem IsRelativelyCompact.exists_isCompactOperator_compResolvent
 
 end Bundled
 
-/-- **Compact resolvent difference.** If `V : E →ₗ.[𝕜] E` is `A`-compact, then at every point `z`
-of the resolvent sets of both `A` and `A + V` the difference `R_{A+V}(z) - R_A(z)` is a compact
-operator. -/
+/-- *Compact resolvent difference.* If {lean}`V : E →ₗ.[𝕜] E` is {lean}`A`-compact, then at every
+point {lean}`z` of the resolvent sets of both {lean}`A` and $`A + V` the difference
+$`R_{A+V}(z) - R_A(z)` is a compact operator. -/
 theorem IsRelativelyCompact.isCompactOperator_resolvent_add_sub {V : E →ₗ.[𝕜] E}
     (hV : V.IsRelativelyCompact A) (hz : z ∈ A.continuousResolventSet)
     (hz' : z ∈ (A + V).continuousResolventSet) :
@@ -392,8 +406,8 @@ variable {𝕜 𝕜₂ R E F G : Type*} [NontriviallyNormedField 𝕜] [Seminorm
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [Module R F]
   [AddCommGroup G] [TopologicalSpace G] [Module 𝕜₂ G] [ContinuousConstSMul 𝕜₂ G]
 
-/-- The restriction of a compact operator `T` to a subspace containing the domain of `A` is
-`A`-compact. -/
+/-- The restriction of a compact operator {lean}`T` to a subspace containing the domain of {lean}`A`
+is {lean}`A`-compact. -/
 theorem isRelativelyCompact_toPMap {T : E →ₛₗ[σ] G} (hT : IsCompactOperator T)
     {A : E →ₛₗ.[τ] F} {p : Submodule 𝕜 E} (hp : A.domain ≤ p) :
     (T.toPMap p).IsRelativelyCompact A where

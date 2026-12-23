@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Algebra.Group.End
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear isometries acting on the additive group
 
-`LinearIsometryEquiv.multiplicativeAutHom` bundles the evaluation action of linear
-isometries on the additive group. It uses `Multiplicative` to supply the action homomorphism
-required by `SemidirectProduct`, in particular for the affine isometry group decomposition.
-The construction reuses `AddEquiv.toMultiplicative` and forgets the scalar and norm structure
-of each linear isometry.
+{forward}`LinearIsometryEquiv.multiplicativeAutHom` bundles the evaluation action of linear
+isometries on the additive group. It uses {name}`Multiplicative` to supply the action homomorphism
+required by {name (scope := "Mathlib.GroupTheory.SemidirectProduct")}`SemidirectProduct`, in
+particular for the affine isometry group decomposition. The construction reuses
+{name}`AddEquiv.toMultiplicative` and forgets the scalar and norm structure of each linear isometry.
 -/
 
 public section

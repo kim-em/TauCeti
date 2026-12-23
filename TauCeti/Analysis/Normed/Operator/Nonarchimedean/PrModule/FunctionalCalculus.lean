@@ -9,14 +9,16 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Basic
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.FunctionalCalculus
 public import TauCeti.Analysis.Normed.Operator.RingOpNorm.Entire
 
+set_option doc.verso true
+
 /-!
 # Entire spectral mapping on modules with property (Pr)
 
-For a row-compact endomorphism `u` of a module with property (Pr), an entire series `B` with
-zero constant coefficient has row-compact value `B(u)`. Its presentation-independent Fredholm
-series is the entire Coleman transform of that of `u`:
+For a row-compact endomorphism $`u` of a module with property (Pr), an entire series $`B` with
+zero constant coefficient has row-compact value $`B(u)`. Its presentation-independent Fredholm
+series is the entire Coleman transform of that of $`u`:
 
-`(B.evalAt u).charPowerSeries = PowerSeries.colemanDEntire B u.charPowerSeries`.
+$`\operatorname{charPowerSeries}(\operatorname{evalAt}(B, u)) = \operatorname{colemanDEntire}(B, \operatorname{charPowerSeries}(u))`.
 
 Extension through any continuous linear retract commutes with this evaluation. Thus the
 model-space spectral mapping theorem transports to modules that need not admit an
@@ -25,9 +27,9 @@ Noetherian hypothesis on the coefficient ring is required.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A3.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -53,7 +55,7 @@ theorem IsPrCompact.evalAt [CompleteSpace R] (hu : u.IsPrCompact) (hB : B.IsEnti
       ((hB.tendsto_aeval_trunc u).comp (tendsto_add_atTop_nat 1))
   · exact Eventually.of_forall fun n ↦ hu.aeval (by simp [PowerSeries.coeff_trunc, hB₀])
 
-/-- **Entire spectral mapping on (Pr) modules.** Evaluating a zero-constant entire series at a
+/-- *Entire spectral mapping on (Pr) modules.* Evaluating a zero-constant entire series at a
 row-compact endomorphism transforms its intrinsic Fredholm series by Coleman's entire
 transform, independently of any retract presentation. -/
 theorem IsPrCompact.charPowerSeries_eq_colemanDEntire [CompleteSpace R] [NormOneClass R]

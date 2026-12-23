@@ -10,6 +10,9 @@ public import Mathlib.Topology.MetricSpace.PiNat
 import Mathlib.Analysis.RCLike.Lemmas
 import Mathlib.Topology.Sequences
 import TauCeti.Analysis.Normed.Module.Dual.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly compact sets are weakly sequentially compact
@@ -19,31 +22,32 @@ space, a weakly compact set is weakly sequentially compact, and every sequence i
 weakly compact set has a weakly convergent subsequence. No separability or completeness
 assumption is made on the space.
 
-The proof is a separable reduction. A norm-separable set is separated by countably many
-continuous linear functionals of norm at most one
-(`TopologicalSpace.IsSeparable.exists_seq_dual_injOn`). On a weakly compact, norm-separable set
-these functionals induce a continuous injection into a countable product of metric spaces, so the
-weak topology there is metrizable and compactness gives convergent subsequences. A sequence in an
-arbitrary weakly compact set `K` lies in the closed linear span of its terms, which is norm
-separable and, being convex and norm closed, weakly closed; its intersection with `K` is therefore
-a weakly compact, norm-separable set containing the sequence.
+The proof is a separable reduction. A norm-separable set is separated by countably many continuous
+linear functionals of norm at most one ({name}`TopologicalSpace.IsSeparable.exists_seq_dual_injOn`).
+On a weakly compact, norm-separable set these functionals induce a continuous injection into a
+countable product of metric spaces, so the weak topology there is metrizable and compactness gives
+convergent subsequences. A sequence in an arbitrary weakly compact set $`K` lies in the closed
+linear span of its terms, which is norm separable and, being convex and norm closed, weakly closed;
+its intersection with $`K` is therefore a weakly compact, norm-separable set containing the
+sequence.
 
-The metrizability step follows Mathlib's `WeakDual.metrizable_of_isCompact` for the weak-star
-topology.
+The metrizability step follows Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Module.WeakDual")}`WeakDual.metrizable_of_isCompact` for
+the weak-star topology.
 
 ## Main declarations
 
-* `TauCeti.metrizableSpace_toWeakSpace_of_isSeparable_of_isCompact`: a weakly compact,
+* {forward}`TauCeti.metrizableSpace_toWeakSpace_of_isSeparable_of_isCompact`: a weakly compact,
   norm-separable set is metrizable in the weak topology.
-* `TauCeti.isSeqCompact_toWeakSpace_of_isCompact`: weakly compact sets are weakly sequentially
-  compact.
-* `TauCeti.tendsto_subseq_toWeakSpace_of_isCompact_closure`: every sequence in a relatively
+* {forward}`TauCeti.isSeqCompact_toWeakSpace_of_isCompact`: weakly compact sets are weakly
+  sequentially compact.
+* {forward}`TauCeti.tendsto_subseq_toWeakSpace_of_isCompact_closure`: every sequence in a relatively
   weakly compact set has a subsequence converging weakly to a point of the space.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.8 (Theorem 2.8.6).
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §1.6.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.8 (Theorem 2.8.6).
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §1.6.
 -/
 
 public section
@@ -69,7 +73,7 @@ theorem metrizableSpace_toWeakSpace_of_isSeparable_of_isCompact {K : Set E} (hse
   exact hne <| Subtype.ext <| congrArg (toWeakSpace 𝕜 E) <|
     hf hx hy (funext fun n ↦ by simpa using h n)
 
-/-- **Šmulian's theorem**: in a real or complex normed space, a weakly compact set is weakly
+/-- *Šmulian's theorem*: in a real or complex normed space, a weakly compact set is weakly
 sequentially compact. Neither completeness nor separability of the space is assumed. -/
 theorem isSeqCompact_toWeakSpace_of_isCompact {K : Set E}
     (hK : IsCompact (toWeakSpace 𝕜 E '' K)) : IsSeqCompact (toWeakSpace 𝕜 E '' K) := by
@@ -99,7 +103,7 @@ theorem isSeqCompact_toWeakSpace_of_isCompact {K : Set E}
     (fun n ↦ (⟨u n, v n, ⟨hvK n, hvY n⟩, hv n⟩ : toWeakSpace 𝕜 E '' (K ∩ Y)))
   exact ⟨a, image_mono inter_subset_left ha, φ, hφ, (continuous_subtypeVal.tendsto _).comp hlim⟩
 
-/-- **Šmulian's theorem**, relative form: every sequence in a relatively weakly compact subset of
+/-- *Šmulian's theorem*, relative form: every sequence in a relatively weakly compact subset of
 a real or complex normed space has a subsequence converging weakly to some point of the space. -/
 theorem tendsto_subseq_toWeakSpace_of_isCompact_closure {K : Set E}
     (hK : IsCompact (closure (toWeakSpace 𝕜 E '' K))) {u : ℕ → E} (hu : ∀ n, u n ∈ K) :

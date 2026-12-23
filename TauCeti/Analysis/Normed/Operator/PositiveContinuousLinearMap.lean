@@ -10,38 +10,48 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval
 import Mathlib.Topology.Algebra.InfiniteSum.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator-norm series of positive continuous linear maps
 
-For an indexed family `f : ι → (E₁ →P[𝕜] E₂)` of positive continuous linear maps between
-seminormed ordered vector spaces whose codomain has a closed order compatible with addition,
-the operator-norm infinite sum `∑' i, (f i : E₁ →L[𝕜] E₂)` is again monotone and therefore defines
-a positive continuous linear map `PositiveContinuousLinearMap.tsum f : E₁ →P[𝕜] E₂`.
+For an indexed family $`f`, indexed by $`\iota`, with values in the positive continuous
+$`\Bbbk`-linear maps from $`E_1` to $`E_2` of positive continuous linear maps between seminormed
+ordered vector spaces whose codomain has a closed order compatible with addition, the operator-norm
+infinite sum $`\sum'_{i} f(i)`, taken in the continuous $`\Bbbk`-linear maps from $`E_1` to $`E_2`
+is again monotone and therefore defines a positive continuous $`\Bbbk`-linear map from $`E_1` to
+$`E_2`, written {forward}`PositiveContinuousLinearMap.tsum` $`f`.
 
 When the series converges in operator norm, it evaluates pointwise
-(`PositiveContinuousLinearMap.hasSum_tsum_apply`, `PositiveContinuousLinearMap.tsum_apply`),
-dominates every summand on nonnegative elements (`PositiveContinuousLinearMap.le_tsum_apply`), and
-vanishes at a nonnegative element if and only if every summand vanishes there
-(`PositiveContinuousLinearMap.tsum_apply_eq_zero_iff`). The bundled sum satisfies `tsum_zero`,
-`tsum_eq_zero_of_not_summable`, `tsum_eq_sum`, `tsum_add`, `tsum_comp`, and `comp_tsum`.
+({forward}`PositiveContinuousLinearMap.hasSum_tsum_apply`,
+{forward}`PositiveContinuousLinearMap.tsum_apply`), dominates every summand on nonnegative elements
+({forward}`PositiveContinuousLinearMap.le_tsum_apply`), and vanishes at a nonnegative element if and
+only if every summand vanishes there
+({forward}`PositiveContinuousLinearMap.tsum_apply_eq_zero_iff`). The bundled sum satisfies
+{name}`tsum_zero`, {name}`tsum_eq_zero_of_not_summable`, {name}`tsum_eq_sum`, {name}`tsum_add`,
+{forward (full := PositiveContinuousLinearMap.tsum_comp)}`tsum_comp`, and
+{forward (full := PositiveContinuousLinearMap.comp_tsum)}`comp_tsum`.
 
 ## Main declarations
 
-* `PositiveContinuousLinearMap.tsum`: the operator-norm `tsum` of an indexed family of positive
-  continuous linear maps.
-* `PositiveContinuousLinearMap.toContinuousLinearMap_tsum`: coercion to `E₁ →L[𝕜] E₂`.
-* `PositiveContinuousLinearMap.tsum_zero`,
-  `PositiveContinuousLinearMap.tsum_eq_zero_of_not_summable`,
-  `PositiveContinuousLinearMap.tsum_eq_sum`,
-  `PositiveContinuousLinearMap.tsum_add`,
-  `PositiveContinuousLinearMap.tsum_comp`,
-  `PositiveContinuousLinearMap.comp_tsum`: algebraic, composition, finite-support, and
+* {forward}`PositiveContinuousLinearMap.tsum`: the operator-norm {name}`tsum` of an indexed family
+  of positive continuous linear maps.
+* {forward}`PositiveContinuousLinearMap.toContinuousLinearMap_tsum`: coercion to the
+  continuous $`\Bbbk`-linear maps ({name}`ContinuousLinearMap`) from $`E_1` to $`E_2`.
+* {forward}`PositiveContinuousLinearMap.tsum_zero`,
+  {forward}`PositiveContinuousLinearMap.tsum_eq_zero_of_not_summable`,
+  {forward}`PositiveContinuousLinearMap.tsum_eq_sum`,
+  {forward}`PositiveContinuousLinearMap.tsum_add`,
+  {forward}`PositiveContinuousLinearMap.tsum_comp`,
+  {forward}`PositiveContinuousLinearMap.comp_tsum`: algebraic, composition, finite-support, and
   nonsummable simplification laws.
-* `PositiveContinuousLinearMap.hasSum_tsum_apply`, `PositiveContinuousLinearMap.tsum_apply`:
-  pointwise evaluation of a summable positive series.
-* `PositiveContinuousLinearMap.le_tsum_apply`,
-  `PositiveContinuousLinearMap.tsum_apply_eq_zero_iff`: termwise domination and kernel
+* {forward}`PositiveContinuousLinearMap.hasSum_tsum_apply`,
+  {forward}`PositiveContinuousLinearMap.tsum_apply`: pointwise evaluation of a summable positive
+  series.
+* {forward}`PositiveContinuousLinearMap.le_tsum_apply`,
+  {forward}`PositiveContinuousLinearMap.tsum_apply_eq_zero_iff`: termwise domination and kernel
   characterization on the positive cone.
 -/
 
@@ -68,32 +78,32 @@ private theorem tsum_monotone (f : ι → E₁ →P[𝕜] E₂) :
   · rw [tsum_eq_zero_of_not_summable hf, _root_.zero_apply, _root_.zero_apply]
 
 /-- The sum of an indexed family of positive continuous linear maps, formed as the operator-norm
-`tsum` in `E₁ →L[𝕜] E₂` (or `0` if the family is not summable). -/
+{name}`tsum` in {lean}`E₁ →L[𝕜] E₂` (or $`0` if the family is not summable). -/
 def tsum (f : ι → E₁ →P[𝕜] E₂) : E₁ →P[𝕜] E₂ :=
   { __ := ∑' i, (f i : E₁ →L[𝕜] E₂), monotone' := tsum_monotone f }
 
-/-- The underlying continuous linear map of `tsum f` is the operator-norm `tsum`. -/
+/-- The underlying continuous linear map of {lean}`tsum f` is the operator-norm {name}`tsum`. -/
 @[simp]
 theorem toContinuousLinearMap_tsum (f : ι → E₁ →P[𝕜] E₂) :
     (tsum f : E₁ →L[𝕜] E₂) = ∑' i, (f i : E₁ →L[𝕜] E₂) :=
   (rfl)
 
-/-- The `tsum` of the zero family is `0`. -/
+/-- The {name}`tsum` of the zero family is $`0`. -/
 @[simp]
 theorem tsum_zero : tsum (fun _ : ι => (0 : E₁ →P[𝕜] E₂)) = 0 :=
   toContinuousLinearMap_injective <| by
     rw [toContinuousLinearMap_tsum]
     exact _root_.tsum_zero
 
-/-- A nonsummable family has `tsum` equal to `0`. -/
+/-- A nonsummable family has {name}`tsum` equal to $`0`. -/
 @[simp]
 theorem tsum_eq_zero_of_not_summable {f : ι → E₁ →P[𝕜] E₂}
     (hf : ¬ Summable fun i => (f i : E₁ →L[𝕜] E₂)) : tsum f = 0 :=
   toContinuousLinearMap_injective <| by
     simpa [toContinuousLinearMap_tsum] using _root_.tsum_eq_zero_of_not_summable hf
 
-/-- The `tsum` of a family vanishing outside a `Finset` equals the finite sum over that
-`Finset`. -/
+/-- The {name}`tsum` of a family vanishing outside a {name}`Finset` equals the finite sum over that
+{name}`Finset`. -/
 theorem tsum_eq_sum {f : ι → E₁ →P[𝕜] E₂} {s : Finset ι} (hf : ∀ i ∉ s, f i = 0) :
     tsum f = ∑ i ∈ s, f i := by
   refine toContinuousLinearMap_injective ?_
@@ -101,7 +111,7 @@ theorem tsum_eq_sum {f : ι → E₁ →P[𝕜] E₂} {s : Finset ι} (hf : ∀ 
   exact (map_sum (AddMonoidHom.mk' (fun g : E₁ →P[𝕜] E₂ => (g : E₁ →L[𝕜] E₂))
     PositiveContinuousLinearMap.toContinuousLinearMap_add) f s).symm
 
-/-- The `tsum` of the sum of two summable families is the sum of their `tsum`s. -/
+/-- The {name}`tsum` of the sum of two summable families is the sum of their {name}`tsum`s. -/
 theorem tsum_add {f g : ι → E₁ →P[𝕜] E₂}
     (hf : Summable fun i => (f i : E₁ →L[𝕜] E₂))
     (hg : Summable fun i => (g i : E₁ →L[𝕜] E₂)) :
@@ -116,8 +126,8 @@ theorem hasSum_tsum_apply {f : ι → E₁ →P[𝕜] E₂} (hf : Summable fun i
     HasSum (fun i => f i a) (tsum f a) :=
   hasSum_apply hf.hasSum a
 
-/-- A summable family of positive continuous linear maps evaluates pointwise as the `tsum` of its
-values. -/
+/-- A summable family of positive continuous linear maps evaluates pointwise as the {name}`tsum` of
+its values. -/
 theorem tsum_apply {f : ι → E₁ →P[𝕜] E₂} (hf : Summable fun i => (f i : E₁ →L[𝕜] E₂)) (a : E₁) :
     tsum f a = ∑' i, f i a :=
   (hasSum_tsum_apply hf a).tsum_eq.symm
@@ -150,7 +160,7 @@ variable {ι 𝕜 E₁ E₂ E₃ : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E₃] [NormedSpace 𝕜 E₃] [PartialOrder E₃]
   [IsOrderedAddMonoid E₃] [OrderClosedTopology E₃]
 
-/-- Precomposition with a positive continuous linear map distributes over `tsum` of a summable
+/-- Precomposition with a positive continuous linear map distributes over {name}`tsum` of a summable
 family. -/
 theorem tsum_comp {g : ι → E₂ →P[𝕜] E₃} (hg : Summable fun i => (g i : E₂ →L[𝕜] E₃))
     (f : E₁ →P[𝕜] E₂) :
@@ -160,8 +170,8 @@ theorem tsum_comp {g : ι → E₂ →P[𝕜] E₃} (hg : Summable fun i => (g i
   simpa only [toContinuousLinearMap_comp, toContinuousLinearMap_tsum,
     ContinuousLinearMap.flip_apply, ContinuousLinearMap.compL_apply] using hL
 
-/-- Postcomposition with a positive continuous linear map distributes over `tsum` of a summable
-family. -/
+/-- Postcomposition with a positive continuous linear map distributes over {name}`tsum` of a
+summable family. -/
 theorem comp_tsum [IsOrderedAddMonoid E₂] [OrderClosedTopology E₂]
     (g : E₂ →P[𝕜] E₃) {f : ι → E₁ →P[𝕜] E₂}
     (hf : Summable fun i => (f i : E₁ →L[𝕜] E₂)) :

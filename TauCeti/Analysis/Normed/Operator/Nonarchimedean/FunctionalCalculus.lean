@@ -9,14 +9,16 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Coleman
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Entire
 public import TauCeti.Analysis.Polynomial.Coleman.Entire
 
+set_option doc.verso true
+
 /-!
 # Entire spectral mapping for Fredholm series
 
-For a row-compact endomorphism `u` of `C₀(I, R)` and an entire power series `B` with
-`B(0) = 0`, the Fredholm series of `B(u)` is the entire Coleman transform of the Fredholm
-series of `u`:
+For a row-compact endomorphism $`u` of $`C_0(I, R)` and an entire power series $`B` with
+$`B(0) = 0`, the Fredholm series of $`B(u)` is the entire Coleman transform of the Fredholm
+series of $`u`:
 
-`H_(B(u)) = colemanDEntire B H_u`.
+$`H_{B(u)} = \operatorname{colemanDEntire}(B, H_u)`.
 
 The coefficient ring may be any complete ultrametric norm-one Tate ring, including rings
 with nilpotents. The statement uses the existing entire evaluation in the bounded
@@ -27,7 +29,7 @@ without choosing eigenvalues or a splitting field.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A3.
 -/
 
@@ -42,7 +44,7 @@ variable {I R : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq I]
   [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R]
   [TauCeti.NormedRing.IsTate R] {u : C₀(I, R) →L[R] C₀(I, R)} {B : R⟦X⟧}
 
-/-- **Entire spectral mapping for Fredholm series.** Evaluating a zero-constant entire
+/-- *Entire spectral mapping for Fredholm series.* Evaluating a zero-constant entire
 function at a row-compact operator transforms its Fredholm series by Coleman's entire
 transform. This includes empty model spaces and coefficient rings with nilpotents. -/
 theorem IsRowCompact.charPowerSeries_eq_colemanDEntire (hu : u.IsRowCompact)

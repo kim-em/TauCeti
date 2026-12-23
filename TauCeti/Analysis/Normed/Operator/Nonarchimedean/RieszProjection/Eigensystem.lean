@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszProjection.Intertwining
 public import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Exists
 
+set_option doc.verso true
+
 /-!
 # Eigensystems on finite Riesz summands
 
@@ -22,12 +24,12 @@ Over an algebraically closed coefficient field the splitting hypothesis is autom
 The results apply to any nonzero Riesz projection, without choosing the order of a
 Fredholm zero, a basis, or generators for the commuting algebra.
 
-The finite-dimensional input is `TauCeti.exists_jointEigenvector_of_pairwise_commute`;
-`AlgHom.eigenvalueHomOfJointEigenvector` packages the resulting eigenvalue function.
+The finite-dimensional input is {name}`TauCeti.exists_jointEigenvector_of_pairwise_commute`;
+{name}`AlgHom.eigenvalueHomOfJointEigenvector` packages the resulting eigenvalue function.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A4.
 -/
 
@@ -84,7 +86,7 @@ theorem exists_jointEigenvector_of_isAlgClosed [IsAlgClosed K]
   exact hE.exists_jointEigenvector hu hE0 f hcomm hfu
     (fun _ ↦ Module.End.iSup_maxGenEigenspace_eq_top _)
 
-/-- A commutative algebra acting by endomorphisms commuting with `u` has an eigensystem
+/-- A commutative algebra acting by endomorphisms commuting with {lean}`u` has an eigensystem
 in every nonzero Riesz summand on which its action splits. The eigensystem is an algebra
 homomorphism, so it preserves all algebra relations, not just a chosen list of generators. -/
 theorem exists_eigenvalueHom (hE : IsRieszProjection u a h E) (hu : u.IsRowCompact)

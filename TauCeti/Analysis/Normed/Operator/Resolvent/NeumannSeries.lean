@@ -7,26 +7,28 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Resolvent.Unbounded
 
+set_option doc.verso true
+
 /-!
 # Neumann series for the resolvent of a partial operator
 
-Near a resolvent point `lambda`, the resolvent of a partial operator has the operator-norm
+Near a resolvent point $`\lambda`, the resolvent of a partial operator has the operator-norm
 convergent expansion
 
-`R(mu) = ∑' n, (lambda - mu)^n • R(lambda)^(n+1)`.
+$`R(\mu) = \sum_{n} (\lambda - \mu)^n \cdot R(\lambda)^{n+1}`.
 
-The sufficient convergence condition is `‖mu - lambda‖ * ‖R(lambda)‖ < 1`. The sign follows
-the convention that `R(lambda)` inverts `lambda • I - A`. The geometric truncation bound
-controls approximation of the resolvent by finite polynomials in `R(lambda)`.
+The sufficient convergence condition is $`\|\mu - \lambda\| \cdot \|R(\lambda)\| < 1`. The sign
+follows the convention that $`R(\lambda)` inverts $`\lambda \cdot I - A`. The geometric truncation
+bound controls approximation of the resolvent by finite polynomials in $`R(\lambda)`.
 
 No symmetry, density of the domain, or Hilbert-space structure is required: the results hold
 for partial linear operators over nontrivially normed fields when the continuous endomorphism
 algebra has summable geometric series, in particular on Banach spaces. The expansion uses
-Mathlib's `hasSum_geom_series_inverse` and the existing ring-inverse resolvent formula.
+Mathlib's {name}`hasSum_geom_series_inverse` and the existing ring-inverse resolvent formula.
 
 ## References
 
-* K. J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K. J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section IV.1.
 -/
 
@@ -38,7 +40,7 @@ variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X]
   [NormedSpace 𝕜 X] [HasSummableGeomSeries (X →L[𝕜] X)]
 variable {A : X →ₗ.[𝕜] X} {lambda mu : 𝕜}
 
-/-- The local Neumann series converges in operator norm to the resolvent at `mu`. -/
+/-- The local Neumann series converges in operator norm to the resolvent at {lean}`mu`. -/
 theorem hasSum_resolvent (h : lambda ∈ A.continuousResolventSet)
     (hmu : ‖mu - lambda‖ * ‖A.resolvent lambda‖ < 1) :
     HasSum (fun n : ℕ ↦ (lambda - mu) ^ n • A.resolvent lambda ^ (n + 1))
@@ -57,9 +59,9 @@ theorem resolvent_eq_tsum (h : lambda ∈ A.continuousResolventSet)
     A.resolvent mu = ∑' n : ℕ, (lambda - mu) ^ n • A.resolvent lambda ^ (n + 1) :=
   (hasSum_resolvent h hmu).tsum_eq.symm
 
-/-- Truncating the local resolvent series after `N` terms has the geometric error bound
-`‖R(lambda)‖ q^N / (1-q)`, where `q = ‖mu-lambda‖ ‖R(lambda)‖ < 1`. This includes the empty
-truncation `N = 0` and the unchanged-parameter case `mu = lambda`. -/
+/-- Truncating the local resolvent series after {lean}`N` terms has the geometric error bound
+$`\|R(\lambda)\| q^N / (1-q)`, where $`q = \|\mu-\lambda\| \|R(\lambda)\| < 1`. This includes the
+empty truncation $`N = 0` and the unchanged-parameter case {lean}`mu = lambda`. -/
 theorem norm_resolvent_sub_sum_le (h : lambda ∈ A.continuousResolventSet)
     (hmu : ‖mu - lambda‖ * ‖A.resolvent lambda‖ < 1) (N : ℕ) :
     ‖A.resolvent mu -

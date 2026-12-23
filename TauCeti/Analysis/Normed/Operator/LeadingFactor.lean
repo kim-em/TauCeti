@@ -7,36 +7,43 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading factors of linear maps out of a normed field
 
-Let `𝕜'` be a normed field that is a normed `𝕜`-algebra. A family `z ↦ L z` of `𝕜`-linear maps
-out of `𝕜'` factors near `a` through a power of `z - a` when `L z = F z ∘ (z - a) ^ k`,
-multiplication by `(z - a) ^ k` followed by `F z`, with `F` continuous and nonzero at `a`. For
-`𝕜 = ℝ` and `𝕜' = ℂ` this is the shape of the derivative of a pseudoholomorphic curve at a critical
-point of order `k`.
+Let $`\mathbb{k}'` be a normed field that is a normed $`\mathbb{k}`-algebra. A family
+$`z \mapsto L z` of $`\mathbb{k}`-linear maps out of $`\mathbb{k}'` factors near $`a` through a
+power of $`z - a` when $`L z = F z \circ (z - a)^k`, multiplication by $`(z - a)^k` followed by
+$`F(z)`, with $`F` continuous and nonzero at $`a`. For $`\mathbb{k} = \mathbb{R}` and
+$`\mathbb{k}' = \mathbb{C}` this is the shape of the derivative of a pseudoholomorphic curve at a
+critical point of order $`k`.
 
-Off `a`, the exponent `k` and the leading value `F a` of such a factorization are unique
-(`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`); this is the analogue for
-precomposition of `ContinuousAt.eq_and_eq_of_eventuallyEq_sub_zpow_smul`. The proof cancels
-nonzero multipliers (`ContinuousLinearMap.eq_comp_lsmul_of_comp_lsmul_eq`), and precomposing with a
-nonzero multiplier does not change the range (`ContinuousLinearMap.range_comp_lsmul`) or
-injectivity (`ContinuousLinearMap.injective_comp_lsmul_iff`). Off `a`,
-`F z ∘ (z - a) ^ k` is therefore injective exactly when `F z` is, with the range of `F z`
-(`ContinuousLinearMap.injective_iff_and_range_eq_of_eq_comp_lsmul_sub_pow`).
+Off $`a`, the exponent $`k` and the leading value $`F(a)` of such a factorization are unique
+({forward}`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`); this is the analogue for
+precomposition of
+{name (scope := "TauCeti.Topology.Algebra.Module.LocalFactorization")}`ContinuousAt.eq_and_eq_of_eventuallyEq_sub_zpow_smul`.
+The proof cancels nonzero multipliers
+({forward}`ContinuousLinearMap.eq_comp_lsmul_of_comp_lsmul_eq`), and precomposing with a nonzero
+multiplier does not change the range ({forward}`ContinuousLinearMap.range_comp_lsmul`) or
+injectivity ({forward}`ContinuousLinearMap.injective_comp_lsmul_iff`). Off $`a`,
+$`F z \circ (z - a)^k` is therefore injective exactly when $`F(z)` is, with the range of $`F(z)`
+({forward}`ContinuousLinearMap.injective_iff_and_range_eq_of_eq_comp_lsmul_sub_pow`).
 
-The range of the leading value is therefore an invariant of the family, its leading range at `a`
-(`TauCeti.leadingRange`, computed by `TauCeti.leadingRange_eq`). Where `L` is continuous and
-nonzero at `a`, it is the range of `L a` (`TauCeti.leadingRange_eq_range`); where `L` has no such
-factorization, it is `⊥` (`TauCeti.leadingRange_eq_bot`). For the derivative of a
-pseudoholomorphic curve it is the tangent line at a critical point.
+The range of the leading value is therefore an invariant of the family, its leading range at $`a`
+({forward}`TauCeti.leadingRange`, computed by {forward}`TauCeti.leadingRange_eq`). Where $`L` is
+continuous and nonzero at $`a`, it is the range of $`L(a)`
+({forward}`TauCeti.leadingRange_eq_range`); where $`L` has no such factorization, it is $`\bot`
+({forward}`TauCeti.leadingRange_eq_bot`). For the derivative of a pseudoholomorphic curve it is the
+tangent line at a critical point.
 
-Likewise the exponent is an invariant of the family, its leading order at `a`
-(`TauCeti.leadingOrder`, computed by `TauCeti.leadingOrder_eq`). Where `L` is continuous and
-nonzero at `a`, it is `0` (`TauCeti.leadingOrder_eq_zero`), and it is `0` where `L` has no such
-factorization (`TauCeti.leadingOrder_eq_zero_of_forall`), for example for the zero family
-(`TauCeti.leadingOrder_zero`). For the derivative of a
+Likewise the exponent is an invariant of the family, its leading order at $`a`
+({forward}`TauCeti.leadingOrder`, computed by {forward}`TauCeti.leadingOrder_eq`). Where $`L` is
+continuous and nonzero at $`a`, it is $`0` ({forward}`TauCeti.leadingOrder_eq_zero`), and it is $`0`
+where $`L` has no such factorization ({forward}`TauCeti.leadingOrder_eq_zero_of_forall`), for
+example for the zero family ({forward}`TauCeti.leadingOrder_zero`). For the derivative of a
 pseudoholomorphic curve it is the order of a critical point.
 
 ## References
@@ -56,31 +63,31 @@ variable {𝕜 𝕜' V : Type*} [NontriviallyNormedField 𝕜] [NormedField 𝕜
 
 namespace ContinuousLinearMap
 
-/-- Precomposing a linear map out of `𝕜'` with multiplication by a nonzero `c` does not change its
-range. -/
+/-- Precomposing a linear map out of {lean}`𝕜'` with multiplication by a nonzero {lean}`c` does not
+change its range. -/
 theorem range_comp_lsmul (F : 𝕜' →L[𝕜] V) {c : 𝕜'} (hc : c ≠ 0) :
     LinearMap.range (F ∘L lsmul 𝕜 𝕜' c : 𝕜' →ₗ[𝕜] V) = LinearMap.range (F : 𝕜' →ₗ[𝕜] V) := by
   rw [ContinuousLinearMap.toLinearMap_comp]
   refine LinearMap.range_comp_of_range_eq_top _ (LinearMap.range_eq_top.mpr fun w ↦ ⟨c⁻¹ * w, ?_⟩)
   simp [hc]
 
-/-- Precomposing a linear map out of `𝕜'` with multiplication by a nonzero `c` does not change
-whether it is injective. -/
+/-- Precomposing a linear map out of {lean}`𝕜'` with multiplication by a nonzero {lean}`c` does not
+change whether it is injective. -/
 theorem injective_comp_lsmul_iff (F : 𝕜' →L[𝕜] V) {c : 𝕜'} (hc : c ≠ 0) :
     Function.Injective (F ∘L lsmul 𝕜 𝕜' c) ↔ Function.Injective F := by
   rw [coe_comp]
   exact Function.Injective.of_comp_iff' F (MulAction.bijective (Units.mk0 _ hc))
 
-/-- Precomposing a linear map out of `𝕜'` with multiplication by a nonzero `c` gives zero exactly
-when the map is zero. -/
+/-- Precomposing a linear map out of {lean}`𝕜'` with multiplication by a nonzero {lean}`c` gives
+zero exactly when the map is zero. -/
 theorem comp_lsmul_eq_zero_iff (F : 𝕜' →L[𝕜] V) {c : 𝕜'} (hc : c ≠ 0) :
     F ∘L lsmul 𝕜 𝕜' c = 0 ↔ F = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, zero_comp]⟩
   ext w
   simpa [hc] using congr($h (c⁻¹ * w))
 
-/-- Off `a`, a linear map `L = F ∘ (z - a) ^ k` out of `𝕜'` is injective exactly when `F` is, and
-has the range of `F`. -/
+/-- Off {lean}`a`, a linear map $`L = F \circ (z - a)^k` out of {lean}`𝕜'` is injective exactly when
+{lean}`F` is, and has the range of {lean}`F`. -/
 theorem injective_iff_and_range_eq_of_eq_comp_lsmul_sub_pow {L F : 𝕜' →L[𝕜] V} {z a : 𝕜'}
     {k : ℕ} (h : L = F ∘L lsmul 𝕜 𝕜' ((z - a) ^ k)) (hz : z ≠ a) :
     (Function.Injective L ↔ Function.Injective F) ∧
@@ -89,8 +96,8 @@ theorem injective_iff_and_range_eq_of_eq_comp_lsmul_sub_pow {L F : 𝕜' →L[�
   subst h
   exact ⟨injective_comp_lsmul_iff F hc, range_comp_lsmul F hc⟩
 
-/-- Cancelling a nonzero multiplier `c` from `F ∘ c = G ∘ (c * d)`, for linear maps `F` and `G`
-out of `𝕜'`, leaves `F = G ∘ d`. -/
+/-- Cancelling a nonzero multiplier {lean}`c` from $`F \circ c = G \circ (c \cdot d)`, for linear
+maps {lean}`F` and {lean}`G` out of {lean}`𝕜'`, leaves $`F = G \circ d`. -/
 theorem eq_comp_lsmul_of_comp_lsmul_eq {F G : 𝕜' →L[𝕜] V} {c d : 𝕜'}
     (hc : c ≠ 0) (h : F ∘L lsmul 𝕜 𝕜' c = G ∘L lsmul 𝕜 𝕜' (c * d)) :
     F = G ∘L lsmul 𝕜 𝕜' d := by
@@ -103,9 +110,9 @@ theorem eq_comp_lsmul_of_comp_lsmul_eq {F G : 𝕜' →L[𝕜] V} {c d : 𝕜'}
 
 end ContinuousLinearMap
 
-/-- Two factorizations `F z ∘ (z - a) ^ m` and `G z ∘ (z - a) ^ n` off `a` of the same family of
-linear maps out of `𝕜'`, with `F` and `G` continuous and nonzero at `a`, have the same exponent
-and the same leading value. -/
+/-- Two factorizations $`F z \circ (z - a)^m` and $`G z \circ (z - a)^n` off {lean}`a` of the same
+family of linear maps out of {lean}`𝕜'`, with {lean}`F` and {lean}`G` continuous and nonzero at
+{lean}`a`, have the same exponent and the same leading value. -/
 theorem ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow {a : 𝕜'} [(𝓝[≠] a).NeBot]
     {L F G : 𝕜' → 𝕜' →L[𝕜] V} {m n : ℕ} (hF : ContinuousAt F a) (hG : ContinuousAt G a)
     (hF₀ : F a ≠ 0) (hG₀ : G a ≠ 0)
@@ -137,19 +144,20 @@ theorem ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow {a : 𝕜'} [(
 
 namespace TauCeti
 
-/-- The **leading range** of a family `L` of linear maps out of `𝕜'` at `a`: the range of the
-leading value `F a` of a factorization `L z = F z ∘ (z - a) ^ k` off `a`, with `F` continuous and
-nonzero at `a`. All such factorizations have the same leading value
-(`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`), so the leading range is the range of
-any one of them (`TauCeti.leadingRange_eq`); it is `⊥` when there is none
-(`TauCeti.leadingRange_eq_bot`). -/
+/-- The *leading range* of a family {lean}`L` of linear maps out of {lean}`𝕜'` at {lean}`a`: the
+range of the leading value $`F(a)` of a factorization $`L z = F z \circ (z - a)^k` off {lean}`a`,
+with $`F` continuous and nonzero at {lean}`a`. All such factorizations have the same leading value
+({name}`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`), so the leading range is the
+range of any one of them ({forward}`TauCeti.leadingRange_eq`); it is $`\bot` when there is none
+({forward}`TauCeti.leadingRange_eq_bot`). -/
 def leadingRange (L : 𝕜' → 𝕜' →L[𝕜] V) (a : 𝕜') : Submodule 𝕜 V :=
   ⨆ (p : ℕ × (𝕜' → 𝕜' →L[𝕜] V)) (_ : ContinuousAt p.2 a ∧ p.2 a ≠ 0 ∧
       L =ᶠ[𝓝[≠] a] fun z ↦ p.2 z ∘L lsmul 𝕜 𝕜' ((z - a) ^ p.1)),
     LinearMap.range (p.2 a : 𝕜' →ₗ[𝕜] V)
 
-/-- The leading range of `L` at `a` is the range of the leading value `F a` of any factorization
-`L z = F z ∘ (z - a) ^ k` off `a` with `F` continuous and nonzero at `a`. -/
+/-- The leading range of {lean}`L` at {lean}`a` is the range of the leading value {lean}`F a` of any
+factorization $`L z = F z \circ (z - a)^k` off {lean}`a` with {lean}`F` continuous and nonzero at
+{lean}`a`. -/
 theorem leadingRange_eq {a : 𝕜'} [(𝓝[≠] a).NeBot] {L F : 𝕜' → 𝕜' →L[𝕜] V} {k : ℕ}
     (hF : ContinuousAt F a) (hF₀ : F a ≠ 0)
     (hLF : L =ᶠ[𝓝[≠] a] fun z ↦ F z ∘L lsmul 𝕜 𝕜' ((z - a) ^ k)) :
@@ -157,30 +165,32 @@ theorem leadingRange_eq {a : 𝕜'} [(𝓝[≠] a).NeBot] {L F : 𝕜' → 𝕜'
   refine le_antisymm (iSup₂_le fun p hp ↦ ?_) (le_iSup₂_of_le (k, F) ⟨hF, hF₀, hLF⟩ le_rfl)
   rw [(hp.1.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow hF hp.2.1 hF₀ hp.2.2 hLF).2]
 
-/-- At a point where `L` is continuous and nonzero, its leading range is the range of `L a`. -/
+/-- At a point where {lean}`L` is continuous and nonzero, its leading range is the range of
+{lean}`L a`. -/
 theorem leadingRange_eq_range {a : 𝕜'} [(𝓝[≠] a).NeBot] {L : 𝕜' → 𝕜' →L[𝕜] V}
     (hL : ContinuousAt L a) (hL₀ : L a ≠ 0) :
     leadingRange L a = LinearMap.range (L a : 𝕜' →ₗ[𝕜] V) :=
   leadingRange_eq (k := 0) hL hL₀ (Eventually.of_forall fun z ↦ by ext; simp)
 
-/-- The leading range of `L` at `a` is `⊥` when `L` has no factorization `L z = F z ∘ (z - a) ^ k`
-off `a` with `F` continuous and nonzero at `a`. -/
+/-- The leading range of {lean}`L` at {lean}`a` is $`\bot` when {lean}`L` has no factorization
+$`L z = F z \circ (z - a)^k` off {lean}`a` with $`F` continuous and nonzero at {lean}`a`. -/
 theorem leadingRange_eq_bot {a : 𝕜'} {L : 𝕜' → 𝕜' →L[𝕜] V}
     (h : ∀ (k : ℕ) (F : 𝕜' → 𝕜' →L[𝕜] V), ContinuousAt F a → F a ≠ 0 →
       ¬ L =ᶠ[𝓝[≠] a] fun z ↦ F z ∘L lsmul 𝕜 𝕜' ((z - a) ^ k)) :
     leadingRange L a = ⊥ :=
   iSup₂_eq_bot.2 fun p hp ↦ (h p.1 p.2 hp.1 hp.2.1 hp.2.2).elim
 
-/-- The **leading order** of a family `L` of linear maps out of `𝕜'` at `a`: the exponent `k` of a
-factorization `L z = F z ∘ (z - a) ^ k` off `a`, with `F` continuous and nonzero at `a`. All such
-factorizations have the same exponent (`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`),
-so the leading order is the exponent of any one of them (`TauCeti.leadingOrder_eq`); it is `0`
-when there is none (`TauCeti.leadingOrder_eq_zero_of_forall`). -/
+/-- The *leading order* of a family {lean}`L` of linear maps out of {lean}`𝕜'` at {lean}`a`: the
+exponent $`k` of a factorization $`L z = F z \circ (z - a)^k` off {lean}`a`, with $`F` continuous
+and nonzero at {lean}`a`. All such factorizations have the same exponent
+({name}`ContinuousAt.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow`), so the leading order is the
+exponent of any one of them ({forward}`TauCeti.leadingOrder_eq`); it is $`0` when there is none
+({forward}`TauCeti.leadingOrder_eq_zero_of_forall`). -/
 noncomputable def leadingOrder (L : 𝕜' → 𝕜' →L[𝕜] V) (a : 𝕜') : ℕ :=
   sInf {k | ∃ F : 𝕜' → 𝕜' →L[𝕜] V, ContinuousAt F a ∧ F a ≠ 0 ∧
     L =ᶠ[𝓝[≠] a] fun z ↦ F z ∘L lsmul 𝕜 𝕜' ((z - a) ^ k)}
 
-/-- The leading order at `a` depends only on the family off `a`, near `a`. -/
+/-- The leading order at {lean}`a` depends only on the family off {lean}`a`, near {lean}`a`. -/
 theorem leadingOrder_congr {a : 𝕜'} {L L' : 𝕜' → 𝕜' →L[𝕜] V} (h : L =ᶠ[𝓝[≠] a] L') :
     leadingOrder L a = leadingOrder L' a := by
   have hset : ∀ k : ℕ, ∀ F : 𝕜' → 𝕜' →L[𝕜] V,
@@ -189,8 +199,8 @@ theorem leadingOrder_congr {a : 𝕜'} {L L' : 𝕜' → 𝕜' →L[𝕜] V} (h 
     fun _ _ ↦ ⟨h.symm.trans, h.trans⟩
   simp only [leadingOrder, hset]
 
-/-- The leading order of `L` at `a` is the exponent `k` of any factorization
-`L z = F z ∘ (z - a) ^ k` off `a` with `F` continuous and nonzero at `a`. -/
+/-- The leading order of {lean}`L` at {lean}`a` is the exponent {lean}`k` of any factorization
+$`L z = F z \circ (z - a)^k` off {lean}`a` with {lean}`F` continuous and nonzero at {lean}`a`. -/
 theorem leadingOrder_eq {a : 𝕜'} {L F : 𝕜' → 𝕜' →L[𝕜] V} {k : ℕ}
     (hF : ContinuousAt F a) (hF₀ : F a ≠ 0)
     (hLF : L =ᶠ[𝓝[≠] a] fun z ↦ F z ∘L lsmul 𝕜 𝕜' ((z - a) ^ k)) :
@@ -201,13 +211,13 @@ theorem leadingOrder_eq {a : 𝕜'} {L F : 𝕜' → 𝕜' →L[𝕜] V} {k : �
   rintro n ⟨G, hG, hG₀, hLG⟩
   exact (hF.eq_and_eq_of_eventuallyEq_comp_lsmul_sub_pow hG hF₀ hG₀ hLF hLG).1.le
 
-/-- At a point where `L` is continuous and nonzero, its leading order is `0`. -/
+/-- At a point where {lean}`L` is continuous and nonzero, its leading order is $`0`. -/
 theorem leadingOrder_eq_zero {a : 𝕜'} {L : 𝕜' → 𝕜' →L[𝕜] V}
     (hL : ContinuousAt L a) (hL₀ : L a ≠ 0) : leadingOrder L a = 0 :=
   Nat.eq_zero_of_le_zero (Nat.sInf_le ⟨L, hL, hL₀, Eventually.of_forall fun z ↦ by ext; simp⟩)
 
-/-- The leading order of `L` at `a` is `0` when `L` has no factorization
-`L z = F z ∘ (z - a) ^ k` off `a` with `F` continuous and nonzero at `a`. -/
+/-- The leading order of {lean}`L` at {lean}`a` is $`0` when {lean}`L` has no factorization
+$`L z = F z \circ (z - a)^k` off {lean}`a` with $`F` continuous and nonzero at {lean}`a`. -/
 theorem leadingOrder_eq_zero_of_forall {a : 𝕜'} {L : 𝕜' → 𝕜' →L[𝕜] V}
     (h : ∀ (k : ℕ) (F : 𝕜' → 𝕜' →L[𝕜] V), ContinuousAt F a → F a ≠ 0 →
       ¬ L =ᶠ[𝓝[≠] a] fun z ↦ F z ∘L lsmul 𝕜 𝕜' ((z - a) ^ k)) :
@@ -215,8 +225,8 @@ theorem leadingOrder_eq_zero_of_forall {a : 𝕜'} {L : 𝕜' → 𝕜' →L[�
   Nat.sInf_eq_zero.2 <| Or.inr <| Set.eq_empty_iff_forall_notMem.2 fun k ⟨F, hF, hF₀, hLF⟩ ↦
     h k F hF hF₀ hLF
 
-/-- The zero family has leading order `0`: a factorization `0 = F z ∘ (z - a) ^ k` off `a` forces
-`F` to vanish off `a`, hence at `a` by continuity. -/
+/-- The zero family has leading order $`0`: a factorization $`0 = F z \circ (z - a)^k` off {lean}`a`
+forces $`F` to vanish off {lean}`a`, hence at {lean}`a` by continuity. -/
 @[simp]
 theorem leadingOrder_zero {a : 𝕜'} : leadingOrder (0 : 𝕜' → 𝕜' →L[𝕜] V) a = 0 := by
   have := Module.punctured_nhds_neBot 𝕜 𝕜' a

@@ -11,25 +11,28 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.QuotientRange
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed complements to nearby operator ranges
 
 A continuous family of split injections with a complete ambient space has a single closed
 complement to its ranges near each parameter. The complement parametrizes all nearby
-quotients through `ContinuousLinearMap.quotientRangeEquiv`. This is the local
+quotients through {name}`ContinuousLinearMap.quotientRangeEquiv`. This is the local
 linear input for quotient bundles, such as the intrinsic normal bundle of an immersion.
 
-The proof uses Mathlib's `ContinuousLinearEquiv.equivOfRightInverse` and openness of
-invertibility. Completeness of the nearby complements — the complete model fibres above —
-follows from `ContinuousLinearMap.completeSpace_of_isInvertible`, which transfers completeness
-of the codomain back to the domain of an invertible operator.
-For complementary coordinate operators, `ContinuousAt.quotientRangeCoordinate` uses Mathlib's
-regularity of operator inversion and requires completeness of `E × G` when invertibility is
-assumed only at one parameter. `Continuous.quotientRangeCoordinate` needs no completeness when
-the family is invertible at every parameter.
+The proof uses Mathlib's {name}`ContinuousLinearEquiv.equivOfRightInverse` and openness of
+invertibility. Completeness of the nearby complements — the complete model fibres above — follows
+from {name}`ContinuousLinearMap.completeSpace_of_isInvertible`, which transfers completeness of the
+codomain back to the domain of an invertible operator. For complementary coordinate operators,
+{forward}`ContinuousAt.quotientRangeCoordinate` uses Mathlib's regularity of operator inversion and
+requires completeness of $`E \times G` when invertibility is assumed only at one parameter.
+{forward}`Continuous.quotientRangeCoordinate` needs no completeness when the family is invertible at
+every parameter.
 
-Reference: J. M. Lee, *Introduction to Smooth Manifolds*, second edition,
+Reference: J. M. Lee, _Introduction to Smooth Manifolds_, second edition,
 the normal-bundle construction preceding Theorem 6.24.
 -/
 

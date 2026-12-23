@@ -8,42 +8,50 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Normed.Operator.SNumbers.Bernstein
 import TauCeti.Analysis.Normed.Module.Submodule.FlatVector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bernstein numbers of the identities between `ℓ₂^N` and `ℓ∞^N`
+# Bernstein numbers of the identities between $`\mathcal{l}_2^N` and $`\ell_\infty^N`
 
-For a finite index type `ι` with `N` elements, over `ℝ` or `ℂ`, the Bernstein numbers of the
-coordinate identities between the Euclidean space `ℓ₂^N = EuclideanSpace 𝕜 ι` and the sup-normed
-space `ℓ∞^N = PiLp ∞ (fun _ : ι ↦ 𝕜)` satisfy
+For a finite index type $`\iota` with $`N` elements, over $`\mathbb{R}` or $`\mathbb{C}`, the
+Bernstein numbers of the coordinate identities between the Euclidean space $`\ell_2^N`, that is
+{name}`EuclideanSpace` over the scalars indexed by $`\iota` and the sup-normed space
+$`\ell_\infty^N`, that is {name}`PiLp` with exponent $`\infty` on the constant family of scalars
+indexed by $`\iota` satisfy
 
-* `bₙ(id : ℓ₂^N → ℓ∞^N) ≤ 1 / √(n + 1)`
-  (`ContinuousLinearMap.bernsteinNumber_id_piLp_two_top_le`), and
-* `bₙ(id : ℓ∞^N → ℓ₂^N) ≤ √(N / (n + 1))`
-  (`ContinuousLinearMap.bernsteinNumber_id_piLp_top_two_le`),
+* $`b_n(\operatorname{id} : \ell_2^N \to \ell_\infty^N) \le 1 / \sqrt{n + 1}`
+  ({forward}`ContinuousLinearMap.bernsteinNumber_id_piLp_two_top_le`), and
+* $`b_n(\operatorname{id} : \ell_\infty^N \to \ell_2^N) \le \sqrt{N / (n + 1)}`
+  ({forward}`ContinuousLinearMap.bernsteinNumber_id_piLp_top_two_le`),
 
-for every index `n`. For `n ≥ N` the Bernstein numbers vanish, since no subspace has dimension
-`n + 1`.
+for every index $`n`. For $`n \ge N` the Bernstein numbers vanish, since no subspace has dimension
+$`n + 1`.
 
-The two identities compose to the identity of `ℓ₂^N`, whose Bernstein numbers are `1` below `N`.
-The product of the two bounds is `√N / (n + 1)`, which is less than `1` for `N = 3` and `n = 1`.
-These estimates are what show that the Bernstein numbers are neither multiplicative nor additive.
+The two identities compose to the identity of $`\mathcal{l}_2^N`, whose Bernstein numbers are $`1`
+below $`N`. The product of the two bounds is $`\sqrt{N} / (n + 1)`, which is less than $`1` for
+$`N = 3` and $`n = 1`. These estimates are what show that the Bernstein numbers are neither
+multiplicative nor additive.
 
-For the first bound, every subspace `M` of dimension `n + 1` contains a vector `x` whose
-coordinates have modulus at most `1`, at least `n + 1` of them exactly `1`
-(`Submodule.exists_mem_forall_norm_le_one_and_finrank_le_card`), so that
-`‖x‖∞ = 1 ≤ ‖x‖₂ / √(n + 1)`. For the second, let `v₀, …, vₙ` be an orthonormal basis of `M` in
-`ℓ₂^N` and `c` a coercivity constant `c ‖x‖∞ ≤ ‖x‖₂` on `M`. For a coordinate `k`, the vector
-`x = ∑ᵢ conj (vᵢ k) • vᵢ ∈ M` has `x k = ‖x‖₂²`, so `c ‖x‖₂² ≤ ‖x‖₂` and
-`c² ∑ᵢ ‖vᵢ k‖² ≤ 1`. Summing over the `N` coordinates gives `c² (n + 1) ≤ N`.
+For the first bound, every subspace $`M` of dimension $`n + 1` contains a vector $`x` whose
+coordinates have modulus at most $`1`, at least $`n + 1` of them exactly $`1`
+({name}`Submodule.exists_mem_forall_norm_le_one_and_finrank_le_card`), so that
+$`\|x\|_\infty = 1 \le \|x\|_2 / \sqrt{n + 1}`. For the second, let $`v_0, \ldots, v_n` be an
+orthonormal basis of $`M` in $`\mathcal{l}_2^N` and $`c` a coercivity constant
+$`c \|x\|_\infty \le \|x\|_2` on $`M`. For a coordinate $`k`, the vector
+$`x = \sum_i \operatorname{conj}(v_i(k)) \cdot v_i \in M` has $`x(k) = \|x\|_2^2`, so
+$`c \|x\|_2^2 \le \|x\|_2` and $`c^2 \sum_i \|v_i(k)\|^2 \le 1`. Summing over the $`N` coordinates
+gives $`c^2 (n + 1) \le N`.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), Lemma 7.1.
-* A. Pietsch, *Bad properties of the Bernstein numbers*, Studia Math. 184 (2008), Theorem 3,
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), Lemma 7.1.
+* A. Pietsch, _Bad properties of the Bernstein numbers_, Studia Math. 184 (2008), Theorem 3,
   for the failure of additivity and multiplicativity.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `Examples/IdentityL2Linfty.lean` and its blueprint (proof of Theorem 3.4): an earlier Lean
-  formalization of these two estimates.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  [Examples/IdentityL2Linfty.lean](https://github.com/mario-ullrich/Lean-SNumbers/blob/HEAD/Examples/IdentityL2Linfty.lean)
+  and its blueprint (proof of Theorem 3.4): an earlier Lean formalization of these two estimates.
 -/
 
 public section
@@ -55,8 +63,8 @@ namespace ContinuousLinearMap
 
 variable {𝕜 ι : Type*} [RCLike 𝕜] [Fintype ι]
 
-/-- The `n`-th Bernstein number of the coordinate identity `ℓ₂^N → ℓ∞^N` is at most
-`1 / √(n + 1)`. -/
+/-- The {lean}`n`-th Bernstein number of the coordinate identity $`\ell_2^N \to \ell_\infty^N` is at
+most $`1 / \sqrt{n + 1}`. -/
 theorem bernsteinNumber_id_piLp_two_top_le (n : ℕ) :
     (((PiLp.continuousLinearEquiv 2 𝕜 (fun _ : ι ↦ 𝕜)).trans
       (PiLp.continuousLinearEquiv ∞ 𝕜 (fun _ : ι ↦ 𝕜)).symm).toContinuousLinearMap.bernsteinNumber
@@ -101,9 +109,10 @@ theorem bernsteinNumber_id_piLp_two_top_le (n : ℕ) :
       rw [div_mul_eq_mul_div, one_mul, le_div_iff₀ (by positivity), one_mul]
       exact hx
 
-/-- If `d ‖x k‖ ≤ ‖x‖` for every vector `x` of a subspace `M` of `ℓ₂^N` at the coordinate `k`,
-then `d² ∑ᵢ ‖bᵢ k‖² ≤ 1` for every orthonormal basis `b` of `M`. The vector
-`w = ∑ᵢ conj (bᵢ k) • bᵢ ∈ M` has `w k = ‖w‖²`. -/
+/-- If $`d \|x k\| \le \|x\|` for every vector $`x` of a subspace {lean}`M` of $`\mathcal{l}_2^N` at
+the coordinate {lean}`k`, then $`d^2 \sum_i \|b_i(k)\|^2 \le 1` for every orthonormal basis
+{lean}`b` of {lean}`M`. The vector $`w = \sum_i \operatorname{conj}(b_i(k)) \cdot b_i \in M` has
+$`w(k) = \|w\|^2`. -/
 private theorem sq_mul_sum_norm_apply_sq_le {κ : Type*} [Fintype κ]
     {M : Submodule 𝕜 (EuclideanSpace 𝕜 ι)} (b : OrthonormalBasis κ 𝕜 M) {d : ℝ} (hd0 : 0 ≤ d)
     {k : ι} (hd : ∀ x ∈ M, d * ‖x k‖ ≤ ‖x‖) :
@@ -124,8 +133,8 @@ private theorem sq_mul_sum_norm_apply_sq_le {κ : Type*} [Fintype κ]
   · have : d * ‖w‖ ≤ 1 := by nlinarith
     nlinarith
 
-/-- The `n`-th Bernstein number of the coordinate identity `ℓ∞^N → ℓ₂^N` is at most
-`√(N / (n + 1))`, where `N` is the number of coordinates. -/
+/-- The {lean}`n`-th Bernstein number of the coordinate identity $`\ell_\infty^N \to \ell_2^N` is at
+most {forward_lean}`√(N / (n + 1))`, where $`N` is the number of coordinates. -/
 theorem bernsteinNumber_id_piLp_top_two_le (n : ℕ) :
     (((PiLp.continuousLinearEquiv ∞ 𝕜 (fun _ : ι ↦ 𝕜)).trans
       (PiLp.continuousLinearEquiv 2 𝕜 (fun _ : ι ↦ 𝕜)).symm).toContinuousLinearMap.bernsteinNumber

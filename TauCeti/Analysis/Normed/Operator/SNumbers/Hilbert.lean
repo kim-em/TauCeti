@@ -11,44 +11,53 @@ public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import TauCeti.Analysis.InnerProductSpace.Orthonormal.Family
 public import TauCeti.Analysis.Normed.Operator.SNumbers.Basic
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert numbers
 
-The `n`-th Hilbert number of a bounded operator `T : E →L[𝕜] F` over `RCLike 𝕜` is
-`hₙ(T) = sup {aₙ(B ∘ T ∘ A) : A : ℓ₂ → E, B : F → ℓ₂, ‖A‖ ≤ 1, ‖B‖ ≤ 1}`,
-the supremum of the approximation numbers of compressions of `T` to the separable Hilbert space
-`ℓ₂ = ℓ²(ℕ, 𝕜)`. The indexing is zero-based, so `h₀(T) = ‖T‖`.
+The $`n`-th Hilbert number of a bounded operator $`T`, a continuous $`\mathbb{k}`-linear map from
+$`E` to $`F`, over {forward_lean}`RCLike 𝕜` is
+$`h_n(T) = \sup \{a_n(B \circ T \circ A) : A : \mathcal{l}_2 \to E,\ B : F \to \mathcal{l}_2,\ \|A\| \le 1,\ \|B\| \le 1\}`,
+the supremum of the approximation numbers of compressions of $`T` to the separable Hilbert space
+$`\mathcal{l}_2 = \mathcal{l}^2(\mathbb{N}, \mathbb{k})`. The indexing is zero-based, so
+$`h_0(T) = \|T\|`.
 
-Every compression scales: `aₙ(B T A) ≤ ‖B‖ hₙ(T) ‖A‖` for all bounded `A` and `B`
-(`ContinuousLinearMap.singularValue_comp_comp_le_hilbertNumber`), which gives the ratio form
-`hₙ(T) = sup {aₙ(B T A) / (‖B‖ ‖A‖) : A ≠ 0, B ≠ 0}`.
+Every compression scales: $`a_n(B T A) \le \|B\| h_n(T) \|A\|` for all bounded $`A` and $`B`
+({forward}`ContinuousLinearMap.singularValue_comp_comp_le_hilbertNumber`), which gives the ratio
+form $`h_n(T) = \sup \{a_n(B T A) / (\|B\| \|A\|) : A \ne 0,\ B \ne 0\}`.
 
-The Hilbert numbers satisfy Pietsch's s-number axioms. The zeroth term is the operator norm
-because every vector `x` and a norming functional of `T x` (Hahn–Banach) factor through a
-rank-one compression of `T`. The Euclidean normalization factors the identity of `ℓ₂^{n+1}` as
-`A ∘ (B ∘ id ∘ A) ∘ B`, with `B : ℓ₂^{n+1} → ℓ₂` an isometric embedding and `A` its adjoint.
-The remaining axioms are inherited from the approximation numbers through the supremum.
+The Hilbert numbers satisfy Pietsch's s-number axioms. The zeroth term is the operator norm because
+every vector $`x` and a norming functional of $`T(x)` (Hahn–Banach) factor through a rank-one
+compression of $`T`. The Euclidean normalization factors the identity of $`\mathcal{l}_2^{n+1}` as
+$`A \circ (B \circ id \circ A) \circ B`, with $`B : \mathcal{l}_2^{n+1} \to \mathcal{l}_2` an
+isometric embedding and $`A` its adjoint. The remaining axioms are inherited from the approximation
+numbers through the supremum.
 
 ## Main declarations
 
-* `ContinuousLinearMap.hilbertNumber`: the Hilbert numbers `hₙ(T)`.
-* `ContinuousLinearMap.isLUB_hilbertNumber`: `hₙ(T)` is the least upper bound of the
-  approximation numbers of compressions of `T` by contractions.
-* `ContinuousLinearMap.singularValue_comp_comp_le_hilbertNumber`: `aₙ(B T A) ≤ ‖B‖ hₙ(T) ‖A‖`.
-* `ContinuousLinearMap.hilbertNumber_eq_iSup_div`: the ratio form of `hₙ(T)`.
-* `ContinuousLinearMap.hilbertNumber_le_singularValue`: `hₙ(T) ≤ aₙ(T)`.
-* `ContinuousLinearMap.hilbertNumber_zero`: `h₀(T) = ‖T‖`.
-* `TauCeti.SNumbers.isSNumberSequence_hilbert`: the Hilbert numbers form an s-number sequence.
+* {forward}`ContinuousLinearMap.hilbertNumber`: the Hilbert numbers $`h_n(T)`.
+* {forward}`ContinuousLinearMap.isLUB_hilbertNumber`: $`h_n(T)` is the least upper bound of the
+  approximation numbers of compressions of $`T` by contractions.
+* {forward}`ContinuousLinearMap.singularValue_comp_comp_le_hilbertNumber`:
+  $`a_n(B T A) \le \|B\| h_n(T) \|A\|`.
+* {forward}`ContinuousLinearMap.hilbertNumber_eq_iSup_div`: the ratio form of $`h_n(T)`.
+* {forward}`ContinuousLinearMap.hilbertNumber_le_singularValue`: $`h_n(T) \le a_n(T)`.
+* {forward}`ContinuousLinearMap.hilbertNumber_zero`: $`h_0(T) = \|T\|`.
+* {forward}`TauCeti.SNumbers.isSNumberSequence_hilbert`: the Hilbert numbers form an s-number
+  sequence.
 
 ## References
 
-* W. Bauhardt, *Hilbert-Zahlen von Operatoren in Banachräumen*, Math. Nachr. 79 (1977),
+* W. Bauhardt, _Hilbert-Zahlen von Operatoren in Banachräumen_, Math. Nachr. 79 (1977),
   181–187.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), Chapter 2.
-* M. Ullrich, *Inequalities between s-numbers*, Adv. Oper. Theory 9 (2024), art. 82.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `SNumbers/Hilbert.lean`: an earlier Lean formalization of the Hilbert numbers.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), Chapter 2.
+* M. Ullrich, _Inequalities between s-numbers_, Adv. Oper. Theory 9 (2024), art. 82.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  {module}`TauCeti.Analysis.Normed.Operator.SNumbers.Hilbert`: an earlier Lean formalization of the
+  Hilbert numbers.
 -/
 
 public section
@@ -61,15 +70,16 @@ variable {𝕜 E F G H : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [SeminormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- The `n`-th Hilbert number `hₙ(T)` of a bounded linear map `T`: the supremum of the
-approximation numbers `aₙ(B ∘ T ∘ A)` over all contractions `A : ℓ₂ → E` and `B : F → ℓ₂`,
-where `ℓ₂ = ℓ²(ℕ, 𝕜)`. The indexing is zero-based, so `h₀(T) = ‖T‖` (`hilbertNumber_zero`). -/
+/-- The {lean}`n`-th Hilbert number $`h_n(T)` of a bounded linear map {lean}`T`: the supremum of the
+approximation numbers $`a_n(B \circ T \circ A)` over all contractions $`A : \mathcal{l}_2 \to E` and
+$`B : F \to \mathcal{l}_2`, where $`\mathcal{l}_2 = \mathcal{l}^2(\mathbb{N}, \mathbb{k})`. The
+indexing is zero-based, so $`h_0(T) = \|T\|` ({forward}`hilbertNumber_zero`). -/
 noncomputable def hilbertNumber (T : E →L[𝕜] F) (n : ℕ) : ℝ≥0 :=
   ⨆ p : {p : (ℓ²(ℕ, 𝕜) →L[𝕜] E) × (F →L[𝕜] ℓ²(ℕ, 𝕜)) // ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ 1},
     (p.val.2 ∘L T ∘L p.val.1).singularValue n
 
-/-- `hₙ(T)` is the supremum of `aₙ(B ∘ T ∘ A)` over the contractions `A : ℓ₂ → E` and
-`B : F → ℓ₂`. -/
+/-- $`h_n(T)` is the supremum of $`a_n(B \circ T \circ A)` over the contractions
+$`A : \mathcal{l}_2 \to E` and $`B : F \to \mathcal{l}_2`. -/
 theorem hilbertNumber_def (T : E →L[𝕜] F) (n : ℕ) :
     T.hilbertNumber n =
       ⨆ p : {p : (ℓ²(ℕ, 𝕜) →L[𝕜] E) × (F →L[𝕜] ℓ²(ℕ, 𝕜)) // ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ 1},
@@ -87,7 +97,7 @@ private theorem bddAbove_range_singularValue_comp_comp (T : E →L[𝕜] F) (n :
     (singularValue_comp_comp_le_of_norm_le_one p.property.2 p.property.1 T n).trans
         (T.singularValue_le_nnnorm n)⟩
 
-/-- Every compression of `T` by contractions bounds `hₙ(T)` from below. -/
+/-- Every compression of {lean}`T` by contractions bounds $`h_n(T)` from below. -/
 theorem singularValue_comp_comp_le_hilbertNumber_of_norm_le_one (T : E →L[𝕜] F)
     {A : ℓ²(ℕ, 𝕜) →L[𝕜] E} {B : F →L[𝕜] ℓ²(ℕ, 𝕜)} (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (n : ℕ) :
     (B ∘L T ∘L A).singularValue n ≤ T.hilbertNumber n :=
@@ -95,8 +105,8 @@ theorem singularValue_comp_comp_le_hilbertNumber_of_norm_le_one (T : E →L[𝕜
       ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ 1} ↦ (p.val.2 ∘L T ∘L p.val.1).singularValue n)
     (bddAbove_range_singularValue_comp_comp T n) ⟨(A, B), hA, hB⟩
 
-/-- **Upper-bound characterization.** `hₙ(T) ≤ c` exactly when `aₙ(B ∘ T ∘ A) ≤ c` for all
-contractions `A : ℓ₂ → E` and `B : F → ℓ₂`. -/
+/-- *Upper-bound characterization.* $`h_n(T) \le c` exactly when $`a_n(B \circ T \circ A) \le c` for
+all contractions $`A : \mathcal{l}_2 \to E` and $`B : F \to \mathcal{l}_2`. -/
 theorem hilbertNumber_le_iff {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0} :
     T.hilbertNumber n ≤ c ↔ ∀ (A : ℓ²(ℕ, 𝕜) →L[𝕜] E) (B : F →L[𝕜] ℓ²(ℕ, 𝕜)),
       ‖A‖ ≤ 1 → ‖B‖ ≤ 1 → (B ∘L T ∘L A).singularValue n ≤ c := by
@@ -104,8 +114,9 @@ theorem hilbertNumber_le_iff {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0} :
     Prod.forall]
   exact forall₂_congr fun A B ↦ ⟨fun h hA hB ↦ h ⟨hA, hB⟩, fun h hAB ↦ h hAB.1 hAB.2⟩
 
-/-- **Supremum characterization.** `hₙ(T)` is the least upper bound of the approximation numbers
-`aₙ(B ∘ T ∘ A)` over the contractions `A : ℓ₂ → E` and `B : F → ℓ₂`. -/
+/-- *Supremum characterization.* $`h_n(T)` is the least upper bound of the approximation numbers
+$`a_n(B \circ T \circ A)` over the contractions $`A : \mathcal{l}_2 \to E` and
+$`B : F \to \mathcal{l}_2`. -/
 theorem isLUB_hilbertNumber (T : E →L[𝕜] F) (n : ℕ) :
     IsLUB {c : ℝ≥0 | ∃ (A : ℓ²(ℕ, 𝕜) →L[𝕜] E) (B : F →L[𝕜] ℓ²(ℕ, 𝕜)),
       ‖A‖ ≤ 1 ∧ ‖B‖ ≤ 1 ∧ (B ∘L T ∘L A).singularValue n = c} (T.hilbertNumber n) := by
@@ -113,8 +124,8 @@ theorem isLUB_hilbertNumber (T : E →L[𝕜] F) (n : ℕ) :
   rintro c ⟨A, B, hA, hB, rfl⟩
   exact T.singularValue_comp_comp_le_hilbertNumber_of_norm_le_one hA hB n
 
-/-- **Near-optimal compressions.** If `c < hₙ(T)`, then some compression of `T` by contractions
-has `n`-th approximation number greater than `c`. -/
+/-- *Near-optimal compressions.* If $`c < h_n(T)`, then some compression of {lean}`T` by
+contractions has {lean}`n`-th approximation number greater than {lean}`c`. -/
 theorem exists_lt_singularValue_of_lt_hilbertNumber {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0}
     (h : c < T.hilbertNumber n) :
     ∃ (A : ℓ²(ℕ, 𝕜) →L[𝕜] E) (B : F →L[𝕜] ℓ²(ℕ, 𝕜)),
@@ -122,8 +133,8 @@ theorem exists_lt_singularValue_of_lt_hilbertNumber {T : E →L[𝕜] F} {n : �
   by_contra! hc
   exact h.not_ge (hilbertNumber_le_iff.mpr hc)
 
-/-- **Compressions.** `aₙ(B ∘ T ∘ A) ≤ ‖B‖ hₙ(T) ‖A‖` for all bounded `A : ℓ₂ → E` and
-`B : F → ℓ₂`. -/
+/-- *Compressions.* $`a_n(B \circ T \circ A) \le \|B\| h_n(T) \|A\|` for all bounded
+$`A : \mathcal{l}_2 \to E` and $`B : F \to \mathcal{l}_2`. -/
 theorem singularValue_comp_comp_le_hilbertNumber (B : F →L[𝕜] ℓ²(ℕ, 𝕜)) (T : E →L[𝕜] F)
     (A : ℓ²(ℕ, 𝕜) →L[𝕜] E) (n : ℕ) :
     (B ∘L T ∘L A).singularValue n ≤ ‖B‖₊ * T.hilbertNumber n * ‖A‖₊ := by
@@ -151,8 +162,8 @@ theorem singularValue_comp_comp_le_hilbertNumber (B : F →L[𝕜] ℓ²(ℕ, �
           (by simp [norm_smul, inv_mul_cancel₀ hA₀]) (by simp [norm_smul, inv_mul_cancel₀ hB₀]) n
     _ = ‖B‖₊ * T.hilbertNumber n * ‖A‖₊ := by ring
 
-/-- **Ratio form.** `hₙ(T)` is the supremum of `aₙ(B ∘ T ∘ A) / (‖B‖ ‖A‖)` over all nonzero
-bounded `A : ℓ₂ → E` and `B : F → ℓ₂`. -/
+/-- *Ratio form.* $`h_n(T)` is the supremum of $`a_n(B \circ T \circ A) / (\|B\| \|A\|)` over all
+nonzero bounded $`A : \mathcal{l}_2 \to E` and $`B : F \to \mathcal{l}_2`. -/
 theorem hilbertNumber_eq_iSup_div (T : E →L[𝕜] F) (n : ℕ) :
     T.hilbertNumber n =
       ⨆ p : {p : (ℓ²(ℕ, 𝕜) →L[𝕜] E) × (F →L[𝕜] ℓ²(ℕ, 𝕜)) // p.1 ≠ 0 ∧ p.2 ≠ 0},
@@ -190,7 +201,7 @@ theorem hilbertNumber_le_singularValue (T : E →L[𝕜] F) (n : ℕ) :
 theorem hilbertNumber_le_nnnorm (T : E →L[𝕜] F) (n : ℕ) : T.hilbertNumber n ≤ ‖T‖₊ :=
   (T.hilbertNumber_le_singularValue n).trans (T.singularValue_le_nnnorm n)
 
-/-- **Zeroth Hilbert number.** `h₀(T) = ‖T‖`. -/
+/-- *Zeroth Hilbert number.* $`h_0(T) = \|T\|`. -/
 @[simp]
 theorem hilbertNumber_zero (T : E →L[𝕜] F) : T.hilbertNumber 0 = ‖T‖₊ := by
   refine (T.hilbertNumber_le_nnnorm 0).antisymm (opNNNorm_le_bound _ _ fun x ↦ ?_)
@@ -230,13 +241,13 @@ theorem antitone_hilbertNumber (T : E →L[𝕜] F) : Antitone T.hilbertNumber :
 theorem zero_hilbertNumber (n : ℕ) : (0 : E →L[𝕜] F).hilbertNumber n = 0 :=
   le_antisymm (by simpa using (0 : E →L[𝕜] F).hilbertNumber_le_nnnorm n) bot_le
 
-/-- **Vanishing from rank.** A bounded map of rank at most `n` has `hₙ(T) = 0`. -/
+/-- *Vanishing from rank.* A bounded map of rank at most {lean}`n` has $`h_n(T) = 0`. -/
 theorem hilbertNumber_eq_zero_of_rank_le {T : E →L[𝕜] F} {n : ℕ} (hT : T.rank ≤ n) :
     T.hilbertNumber n = 0 :=
   le_antisymm ((T.hilbertNumber_le_singularValue n).trans_eq
     (singularValue_eq_zero_of_rank_le hT)) bot_le
 
-/-- **Perturbative triangle bound.** `hₙ(S + T) ≤ hₙ(S) + ‖T‖`. -/
+/-- *Perturbative triangle bound.* $`h_n(S + T) \le h_n(S) + \|T\|`. -/
 theorem hilbertNumber_add_le (S T : E →L[𝕜] F) (n : ℕ) :
     (S + T).hilbertNumber n ≤ S.hilbertNumber n + ‖T‖₊ :=
   hilbertNumber_le_iff.mpr fun A B hA hB ↦ by
@@ -246,7 +257,7 @@ theorem hilbertNumber_add_le (S T : E →L[𝕜] F) (n : ℕ) :
       (((B ∘L T ∘L A).singularValue_zero).symm.trans_le
         ((singularValue_comp_comp_le_of_norm_le_one hB hA T 0).trans (T.singularValue_le_nnnorm 0)))
 
-/-- **Two-sided ideal inequality.** `hₙ(B T A) ≤ ‖B‖ hₙ(T) ‖A‖`. -/
+/-- *Two-sided ideal inequality.* $`h_n(B T A) \le \|B\| h_n(T) \|A\|`. -/
 theorem hilbertNumber_comp_comp_le (B : G →L[𝕜] H) (T : F →L[𝕜] G) (A : E →L[𝕜] F) (n : ℕ) :
     (B ∘L T ∘L A).hilbertNumber n ≤ ‖B‖₊ * T.hilbertNumber n * ‖A‖₊ :=
   hilbertNumber_le_iff.mpr fun A' B' hA' hB' ↦ by
@@ -259,7 +270,8 @@ theorem hilbertNumber_comp_comp_le (B : G →L[𝕜] H) (T : F →L[𝕜] G) (A 
       _ ≤ (1 * ‖B‖₊) * T.hilbertNumber n * (‖A‖₊ * 1) := by gcongr <;> assumption_mod_cast
       _ = ‖B‖₊ * T.hilbertNumber n * ‖A‖₊ := by ring
 
-/-- For contractions `A : ℓ₂ᵐ → E` and `B : F → ℓ₂ᵐ`, `aₙ(B ∘L T ∘L A) ≤ hₙ(T)`. -/
+/-- For contractions $`A : \mathcal{l}_2^m \to E` and $`B : F \to \mathcal{l}_2^m`,
+$`a_n(B \circ T \circ A) \le h_n(T)`. -/
 theorem singularValue_comp_comp_euclideanSpace_le_hilbertNumber_of_norm_le_one {m : ℕ}
     (T : E →L[𝕜] F) {A : EuclideanSpace 𝕜 (Fin m) →L[𝕜] E}
     {B : F →L[𝕜] EuclideanSpace 𝕜 (Fin m)} (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (n : ℕ) :
@@ -289,7 +301,7 @@ theorem singularValue_comp_comp_euclideanSpace_le_hilbertNumber_of_norm_le_one {
       singularValue_comp_comp_le_of_norm_le_one hπ hι _ n
     _ ≤ T.hilbertNumber n := T.singularValue_comp_comp_le_hilbertNumber_of_norm_le_one hA' hB' n
 
-/-- **Euclidean normalization.** The identity of `ℓ₂^{n+1}` has `hₙ = 1`. -/
+/-- *Euclidean normalization.* The identity of $`\mathcal{l}_2^{n+1}` has $`h_n = 1`. -/
 theorem hilbertNumber_id_euclideanSpace (n : ℕ) :
     (ContinuousLinearMap.id 𝕜 (EuclideanSpace 𝕜 (Fin (n + 1)))).hilbertNumber n = 1 := by
   set I := ContinuousLinearMap.id 𝕜 (EuclideanSpace 𝕜 (Fin (n + 1)))
@@ -321,7 +333,7 @@ theorem hilbert_apply {X Y : Type u}
     [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
     (T : X →L[𝕜] Y) (n : ℕ) : hilbert T n = T.hilbertNumber n := (rfl)
 
-/-- Hilbert numbers form an s-number sequence over every `RCLike` field. -/
+/-- Hilbert numbers form an s-number sequence over every {name}`RCLike` field. -/
 theorem isSNumberSequence_hilbert : IsSNumberSequence (hilbert (𝕜 := 𝕜)) where
   norm T := T.hilbertNumber_zero
   antitone T := T.antitone_hilbertNumber

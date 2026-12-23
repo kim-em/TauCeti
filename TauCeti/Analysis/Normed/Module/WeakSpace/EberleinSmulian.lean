@@ -13,6 +13,8 @@ import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.LocallyConvex.Mazur
 import TauCeti.Topology.Sequences.Basic
 
+set_option doc.verso true
+
 /-!
 # The Eberlein–Šmulian theorem
 
@@ -25,17 +27,17 @@ point, recursively choose vectors and finite norming sets for their finite-dimen
 together with that point. Any weak subsequential limit of the resulting sequence represents
 the original bidual point. Banach–Alaoglu then supplies compactness.
 
-For any subset `A : Set E` with weakly compact closure (and any relatively compact subset
-`s : Set (WeakSpace 𝕜 E)`), the same norming-set construction yields the Kaplansky–Šmulian
-sequential-closure property: every point in the weak closure is the weak limit of a sequence in
-the set, so a relatively compact subset of `WeakSpace 𝕜 E` is closed if and only if it is
-sequentially closed. Consequently every relatively compact subset of `WeakSpace 𝕜 E` is
-Fréchet–Urysohn (hence a sequential space) in the subspace topology, and topological and
+For any subset $`A \subseteq E` with weakly compact closure (and any relatively compact subset $`s`,
+a {name}`Set` of {name}`WeakSpace` 𝕜 E), the same norming-set construction yields the
+Kaplansky–Šmulian sequential-closure property: every point in the weak closure is the weak limit of
+a sequence in the set, so a relatively compact subset of {name}`WeakSpace` 𝕜 E is closed if and only
+if it is sequentially closed. Consequently every relatively compact subset of {name}`WeakSpace` 𝕜 E
+is Fréchet–Urysohn (hence a sequential space) in the subspace topology, and topological and
 sequential lower semicontinuity into any preordered type agree there.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.8, Theorem 2.8.6.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.8, Theorem 2.8.6.
 -/
 
 public section
@@ -142,7 +144,7 @@ theorem exists_seq_inclusionInDoubleDualWeak_eq_of_mem_closure {K : Set E}
   simpa only [NormedSpace.inclusionInDoubleDualWeak_apply, LinearEquiv.symm_apply_apply,
     WeakDual.toWeakDual_toStrongDual] using congrArg StrongDual.toWeakDual hJ
 
-/-- **Eberlein–Šmulian, relative form.** A set in a real or complex normed space has
+/-- *Eberlein–Šmulian, relative form.* A set in a real or complex normed space has
 weakly compact closure exactly when every sequence in it has a weakly convergent subsequence
 with limit in the ambient space. -/
 theorem isCompact_closure_toWeakSpace_iff {K : Set E} :
@@ -159,10 +161,10 @@ theorem isCompact_closure_toWeakSpace_iff {K : Set E} :
     obtain ⟨x, σ, hσ, hlim⟩ := hK u hu
     exact ⟨toWeakSpace 𝕜 E x, huniq x σ hσ hlim⟩
 
-/-- **Eberlein–Šmulian, sequential-closure form.** For a relatively weakly compact subset `A`
-of a real or complex normed space, a point of `WeakSpace 𝕜 E` lies in the weak closure of `A`
-if and only if it is the weak limit of a sequence in `A`. Neither completeness nor separability
-is assumed. -/
+/-- *Eberlein–Šmulian, sequential-closure form.* For a relatively weakly compact subset {lean}`A` of
+a real or complex normed space, a point of {lean}`WeakSpace 𝕜 E` lies in the weak closure of
+{lean}`A` if and only if it is the weak limit of a sequence in {lean}`A`. Neither completeness nor
+separability is assumed. -/
 theorem mem_closure_toWeakSpace_iff_exists_seq_tendsto {A : Set E}
     (hA : IsCompact (closure (toWeakSpace 𝕜 E '' A))) {z : WeakSpace 𝕜 E} :
     z ∈ closure (toWeakSpace 𝕜 E '' A) ↔
@@ -178,8 +180,8 @@ theorem mem_closure_toWeakSpace_iff_exists_seq_tendsto {A : Set E}
     (NormedSpace.isEmbedding_inclusionInDoubleDualWeak 𝕜 E).injective (huniq x σ hσ hlim)
   exact ⟨u ∘ σ, fun n ↦ hu (σ n), hxz ▸ hlim⟩
 
-/-- If `A` is contained in a weakly compact set `K`, a point lies in the weak closure of `A`
-if and only if it is the weak limit of a sequence in `A`. -/
+/-- If {lean}`A` is contained in a weakly compact set {lean}`K`, a point lies in the weak closure of
+{lean}`A` if and only if it is the weak limit of a sequence in {lean}`A`. -/
 theorem mem_closure_toWeakSpace_iff_exists_seq_tendsto_of_subset_isCompact {A K : Set E}
     (hAK : A ⊆ K) (hK : IsCompact (toWeakSpace 𝕜 E '' K)) {z : WeakSpace 𝕜 E} :
     z ∈ closure (toWeakSpace 𝕜 E '' A) ↔
@@ -189,7 +191,7 @@ theorem mem_closure_toWeakSpace_iff_exists_seq_tendsto_of_subset_isCompact {A K 
     (hK.of_isClosed_subset isClosed_closure (closure_minimal (image_mono hAK) hK.isClosed))
 
 /-- In a real or complex normed space, the sequential closure of a relatively compact subset of
-`WeakSpace 𝕜 E` equals its closure. -/
+{lean}`WeakSpace 𝕜 E` equals its closure. -/
 theorem seqClosure_weakSpace_eq_closure {s : Set (WeakSpace 𝕜 E)}
     (hs : IsCompact (closure s)) : seqClosure s = closure s := by
   refine seqClosure_subset_closure.antisymm fun z hz ↦ ?_
@@ -200,13 +202,13 @@ theorem seqClosure_weakSpace_eq_closure {s : Set (WeakSpace 𝕜 E)}
   exact ⟨fun n ↦ toWeakSpace 𝕜 E (u n),
     fun n ↦ hseq ▸ mem_image_of_mem (toWeakSpace 𝕜 E) (hu n), hlim⟩
 
-/-- A relatively compact subset of `WeakSpace 𝕜 E` is closed if and only if it is sequentially
+/-- A relatively compact subset of {lean}`WeakSpace 𝕜 E` is closed if and only if it is sequentially
 closed. -/
 theorem isClosed_weakSpace_iff_isSeqClosed {s : Set (WeakSpace 𝕜 E)}
     (hs : IsCompact (closure s)) : IsClosed s ↔ IsSeqClosed s := by
   rw [← closure_eq_iff_isClosed, isSeqClosed_iff, seqClosure_weakSpace_eq_closure hs]
 
-/-- **Eberlein–Šmulian.** Weak compactness is equivalent to weak sequential compactness,
+/-- *Eberlein–Šmulian.* Weak compactness is equivalent to weak sequential compactness,
 without completeness or separability assumptions. -/
 theorem isCompact_toWeakSpace_iff_isSeqCompact {K : Set E} :
     IsCompact (toWeakSpace 𝕜 E '' K) ↔ IsSeqCompact (toWeakSpace 𝕜 E '' K) := by
@@ -224,7 +226,7 @@ theorem isCompact_toWeakSpace_iff_isSeqCompact {K : Set E} :
     (isClosed_weakSpace_iff_isSeqClosed hcomp_cl).mpr hK.isSeqClosed
   simpa only [hclosed.closure_eq] using hcomp_cl
 
-/-- Every relatively compact subset of `WeakSpace 𝕜 E` is Fréchet–Urysohn in the subspace
+/-- Every relatively compact subset of {lean}`WeakSpace 𝕜 E` is Fréchet–Urysohn in the subspace
 topology. -/
 theorem frechetUrysohnSpace_weakSpace_of_isCompact_closure {s : Set (WeakSpace 𝕜 E)}
     (hs : IsCompact (closure s)) : FrechetUrysohnSpace s where
@@ -238,24 +240,24 @@ theorem frechetUrysohnSpace_weakSpace_of_isCompact_closure {s : Set (WeakSpace �
     choose y hyt hyw using hwt
     exact ⟨y, hyt, tendsto_subtype_rng.2 (by simpa only [Function.comp_def, hyw] using hlim)⟩
 
-/-- Every compact subset of `WeakSpace 𝕜 E` is Fréchet–Urysohn in the subspace topology. -/
+/-- Every compact subset of {lean}`WeakSpace 𝕜 E` is Fréchet–Urysohn in the subspace topology. -/
 theorem frechetUrysohnSpace_weakSpace_of_isCompact {s : Set (WeakSpace 𝕜 E)}
     (hs : IsCompact s) : FrechetUrysohnSpace s :=
   frechetUrysohnSpace_weakSpace_of_isCompact_closure (hs.isClosed.closure_eq.symm ▸ hs)
 
-/-- Every relatively compact subset of `WeakSpace 𝕜 E` is a sequential space in the subspace
+/-- Every relatively compact subset of {lean}`WeakSpace 𝕜 E` is a sequential space in the subspace
 topology. -/
 theorem sequentialSpace_weakSpace_of_isCompact_closure {s : Set (WeakSpace 𝕜 E)}
     (hs : IsCompact (closure s)) : SequentialSpace s :=
   have := frechetUrysohnSpace_weakSpace_of_isCompact_closure hs
   inferInstance
 
-/-- Every compact subset of `WeakSpace 𝕜 E` is a sequential space in the subspace topology. -/
+/-- Every compact subset of {lean}`WeakSpace 𝕜 E` is a sequential space in the subspace topology. -/
 theorem sequentialSpace_weakSpace_of_isCompact {s : Set (WeakSpace 𝕜 E)}
     (hs : IsCompact s) : SequentialSpace s :=
   sequentialSpace_weakSpace_of_isCompact_closure (hs.isClosed.closure_eq.symm ▸ hs)
 
-/-- On a relatively compact subset of `WeakSpace 𝕜 E`, topological lower semicontinuity and
+/-- On a relatively compact subset of {lean}`WeakSpace 𝕜 E`, topological lower semicontinuity and
 sequential lower semicontinuity agree for any preordered codomain. -/
 theorem lowerSemicontinuousOn_weakSpace_iff_seqLowerSemicontinuousOn_of_isCompact_closure
     {β : Type*} [Preorder β] {s : Set (WeakSpace 𝕜 E)} (hs : IsCompact (closure s))
@@ -264,7 +266,7 @@ theorem lowerSemicontinuousOn_weakSpace_iff_seqLowerSemicontinuousOn_of_isCompac
   have := sequentialSpace_weakSpace_of_isCompact_closure hs
   exact seqLowerSemicontinuousOn_iff_lowerSemicontinuousOn.symm
 
-/-- On a compact subset of `WeakSpace 𝕜 E`, topological lower semicontinuity and sequential
+/-- On a compact subset of {lean}`WeakSpace 𝕜 E`, topological lower semicontinuity and sequential
 lower semicontinuity agree for any preordered codomain. -/
 theorem lowerSemicontinuousOn_weakSpace_iff_seqLowerSemicontinuousOn {β : Type*}
     [Preorder β] {s : Set (WeakSpace 𝕜 E)} (hs : IsCompact s) {f : WeakSpace 𝕜 E → β} :

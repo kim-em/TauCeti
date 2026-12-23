@@ -14,100 +14,113 @@ public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pairing
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous bilinear maps
 
 A family of continuous bilinear maps gives a continuous bilinear map into the product
-(`ContinuousLinearMap.piBilin`), with coordinatewise evaluation.
+({forward}`ContinuousLinearMap.piBilin`), with coordinatewise evaluation.
 
-Evaluating continuous linear maps at a fixed vector `v` (`ContinuousLinearMap.apply 𝕜 G v`) has
-operator norm at most `‖v‖` (`ContinuousLinearMap.opNorm_apply_apply_le`). Every continuous
-`R`-linear endomorphism of a commutative semiring `R` is its value at `1` times the identity
-(`ContinuousLinearMap.eq_apply_one_smul_id`), and every continuous `𝕜`-bilinear map
-`𝕜 →L[𝕜] 𝕜 →L[𝕜] 𝕜` on a nontrivially normed field `𝕜` is its value at `(1, 1)` times
-`ContinuousLinearMap.mul 𝕜 𝕜` (`ContinuousLinearMap.eq_apply_one_one_smul_mul`).
+Evaluating continuous linear maps at a fixed vector $`v` ({name}`ContinuousLinearMap.apply` at
+$`v`) has operator norm at most $`\|v\|` ({forward}`ContinuousLinearMap.opNorm_apply_apply_le`).
+Every continuous $`R`-linear endomorphism of a commutative semiring $`R` is its value at $`1` times
+the identity ({forward}`ContinuousLinearMap.eq_apply_one_smul_id`), and every continuous
+$`\mathbb{k}`-bilinear map $`\mathbb{k} \times \mathbb{k} \to \mathbb{k}` on a nontrivially normed
+field $`\mathbb{k}` is its value at $`(1, 1)` times {name}`ContinuousLinearMap.mul` on 𝕜 over 𝕜
+({forward}`ContinuousLinearMap.eq_apply_one_one_smul_mul`).
 
-A continuous linear map `u : W →L[𝕜] V` pulls a continuous bilinear map `B` on `V` back to the
-bilinear map `B (u ·) (u ·)` on `W`. This operation is itself continuous and linear in `B`
-(`ContinuousLinearMap.pullbackBilinL`), so that it commutes with derivatives of families of
-bilinear maps, such as the coordinate expressions of metrics. In particular, pulling back each
-value of a continuous family of multilinear maps valued in bilinear maps, along `u` in every
-argument, gives a continuous family
-(`Continuous.pullbackBilinL_compContinuousMultilinearMap`). Pulling back along a bijection preserves
-nondegeneracy (`ContinuousLinearMap.injective_bilinearComp`). Pulling back a continuous family
-of bilinear maps along two fixed maps is also a continuous linear operation
-(`ContinuousLinearMap.bilinearCompL`), giving `ContinuousOn.bilinearComp` and
-`Continuous.bilinearComp` even when all spaces are only seminormed.
+A continuous linear map $`u` from $`W` to $`V` pulls a continuous bilinear map $`B` on $`V` back to
+the bilinear map $`B (u \cdot) (u \cdot)` on $`W`. This operation is itself continuous and linear in
+$`B` ({forward}`ContinuousLinearMap.pullbackBilinL`), so that it commutes with derivatives of
+families of bilinear maps, such as the coordinate expressions of metrics. In particular, pulling
+back each value of a continuous family of multilinear maps valued in bilinear maps, along $`u` in
+every argument, gives a continuous family
+({forward}`Continuous.pullbackBilinL_compContinuousMultilinearMap`). Pulling back along a bijection
+preserves nondegeneracy ({forward}`ContinuousLinearMap.injective_bilinearComp`). Pulling back a
+continuous family of bilinear maps along two fixed maps is also a continuous linear operation
+({forward}`ContinuousLinearMap.bilinearCompL`), giving {forward}`ContinuousOn.bilinearComp` and
+{forward}`Continuous.bilinearComp` even when all spaces are only seminormed.
 
-If a target form bounded below on the diagonal by `a ‖w‖²` with `a > 0` pulls back to a
-source form bounded above on the diagonal by `C ‖v‖²`, the map has operator norm at most
-`√(C / a)` (`ContinuousLinearMap.opNorm_le_sqrt_of_pullback_quadratic_bounds`).
+If a target form bounded below on the diagonal by $`a \|w\|^2` with $`a > 0` pulls back to a
+source form bounded above on the diagonal by $`C \|v\|^2`, the map has operator norm at most
+$`\sqrt{C / a}` ({forward}`ContinuousLinearMap.opNorm_le_sqrt_of_pullback_quadratic_bounds`).
 
-The quadratic map `x ↦ B x x` of a continuous bilinear map is Lipschitz on every ball, with a
-constant proportional to the radius: `‖B x x - B y y‖ ≤ ‖B‖ (‖x‖ + ‖y‖) ‖x - y‖`
-(`ContinuousLinearMap.norm_apply_apply_sub_apply_apply_le`). This is the quadratic estimate on the
-nonlinear terms of an equation that is quadratic in its unknown.
+The quadratic map $`x \mapsto B x x` of a continuous bilinear map is Lipschitz on every ball, with a
+constant proportional to the radius: $`\|B x x - B y y\| \le \|B\| (\|x\| + \|y\|) \|x - y\|`
+({forward}`ContinuousLinearMap.norm_apply_apply_sub_apply_apply_le`). This is the quadratic estimate
+on the nonlinear terms of an equation that is quadratic in its unknown.
 
-For a continuous map of two variables, semilinear in each argument with respect to isometric
-scalar homomorphisms (for instance sesquilinear), the sum `∑ i ∈ s, A (u i) (v i)` is bounded by
-`‖A‖ * ∑ i ∈ s, ‖u i‖ * ‖v i‖` (`ContinuousLinearMap.norm_sum_apply_apply_le`); along a finite
-orthonormal basis taken twice, this is the dimension times `‖A‖`. Every value satisfies the
-Young-type bound `‖B u v‖ ≤ ‖B‖ * ((c⁻¹ * ‖u‖ ^ 2 + c * ‖v‖ ^ 2) / 2)` for `c > 0`
-(`ContinuousLinearMap.norm_apply_apply_le_mul_add_sq`), and an `RCLike`-valued sesquilinear (or
-bilinear) form `a` satisfies `|RCLike.re (a u u)| ≤ ‖a‖ * ‖u‖ ^ 2`
-(`ContinuousLinearMap.abs_re_apply_self_le`). For a real form nonpositive on the kernel of a
-functional, `ContinuousLinearMap.apply_self_le_of_nonpos_on_ker` bounds its diagonal by a
+For a continuous map of two variables, semilinear in each argument with respect to isometric scalar
+homomorphisms (for instance sesquilinear), the sum $`\sum_{i \in s} A(u(i), v(i))` is bounded by
+$`\|A\| \sum_{i \in s} \|u(i)\| \, \|v(i)\|`
+({forward}`ContinuousLinearMap.norm_sum_apply_apply_le`); along a finite orthonormal basis taken
+twice, this is the dimension times $`\|A\|`. Every value satisfies the Young-type bound
+$`\|B(u, v)\| \le \|B\| \cdot \frac{c^{-1} \|u\|^2 + c \|v\|^2}{2}` for $`c > 0`
+({forward}`ContinuousLinearMap.norm_apply_apply_le_mul_add_sq`), and an {name}`RCLike`-valued
+sesquilinear (or bilinear) form $`a` satisfies $`|\operatorname{re}(a(u, u))| \le \|a\| \, \|u\|^2`
+({forward}`ContinuousLinearMap.abs_re_apply_self_le`). For a real form nonpositive on the kernel of
+a functional, {forward}`ContinuousLinearMap.apply_self_le_of_nonpos_on_ker` bounds its diagonal by a
 multiple of the absolute value of the functional.
 
-For a continuous bilinear map `B : G × V → H`, the expression `B(A ∘ D, v)` is linear in each of
-`A`, `D` and `v`; `ContinuousLinearMap.compPrecompL E F B` is the continuous bilinear map
-`(D, v) ↦ (A ↦ B(A ∘ D, v))` that treats `A` as a separate factor
-(`ContinuousLinearMap.compPrecompL_apply`). The derivative of a convolution with a scalar kernel is
-computed along `precompR` of the scalar multiplication, which is the scalar multiplication of the
-space of continuous linear maps (`ContinuousLinearMap.precompR_lsmul`).
+For a continuous bilinear map $`B : G \times V \to H`, the expression $`B(A \circ D, v)` is linear
+in each of $`A`, $`D` and $`v`; {forward}`ContinuousLinearMap.compPrecompL`, applied to $`E`, $`F`
+and $`B`, is the continuous bilinear map $`(D, v) \mapsto (A \mapsto B(A \circ D, v))` that treats
+$`A` as a separate factor
+({forward}`ContinuousLinearMap.compPrecompL_apply`). The derivative of a convolution with a scalar
+kernel is computed along {forward_lean (ns := ContinuousLinearMap.IsInvertible)}`precompR` of the
+scalar multiplication, which is the scalar multiplication of the space of continuous linear maps
+({forward}`ContinuousLinearMap.precompR_lsmul`).
 
-Postcomposition with a continuous linear map `a` has norm at most `‖a‖`
-(`ContinuousLinearMap.norm_compL_apply_le`). Composing a bilinear map `f` with linear maps `g` and
-`h` gives a bilinear map of norm at most `‖f‖ ‖g‖ ‖h‖` (`ContinuousLinearMap.norm_bilinearComp_le`),
-and the bilinear map
-`(h, k) ↦ B h k • c` has norm at most `‖c‖ ‖B‖`
-(`ContinuousLinearMap.norm_smulRightL_flip_comp_le`).
+Postcomposition with a continuous linear map $`a` has norm at most $`\|a\|`
+({forward}`ContinuousLinearMap.norm_compL_apply_le`). Composing a bilinear map $`f` with linear maps
+$`g` and $`h` gives a bilinear map of norm at most $`\|f\| \|g\| \|h\|`
+({forward}`ContinuousLinearMap.norm_bilinearComp_le`), and the bilinear map
+$`(h, k) \mapsto B h k \cdot c` has norm at most $`\|c\| \|B\|`
+({forward}`ContinuousLinearMap.norm_smulRightL_flip_comp_le`).
 
-Pulling back along continuous linear equivalences keeps a bilinear map `B₀ : V →L V' →L G`
-invertible as a map to the dual (`ContinuousLinearMap.IsInvertible.bilinearComp`), and
-conversely (`ContinuousLinearMap.isInvertible_bilinearComp_iff`). It conjugates the comparison
-operator `B₀⁻¹ ∘ B` of two such maps by the equivalence in the first slot
-(`ContinuousLinearMap.inverse_bilinearComp_comp_bilinearComp`). This is how operators built from a
-pair of bilinear forms, such as the Morse congruence of a form with a reference form, transform
-under a linear change of coordinates.
+Pulling back along continuous linear equivalences keeps a bilinear map $`B_0 : V \to L V' \to L G`
+invertible as a map to the dual ({forward}`ContinuousLinearMap.IsInvertible.bilinearComp`), and
+conversely ({forward}`ContinuousLinearMap.isInvertible_bilinearComp_iff`). It conjugates the
+comparison operator $`B_0^{-1} \circ B` of two such maps by the equivalence in the first slot
+({forward}`ContinuousLinearMap.inverse_bilinearComp_comp_bilinearComp`). This is how operators built
+from a pair of bilinear forms, such as the Morse congruence of a form with a reference form,
+transform under a linear change of coordinates.
 
-An invertible bilinear map `B₀ : V →L V →L G` determines adjoints of operators on `V`: the
-adjoint `ContinuousLinearMap.pairingAdjoint B₀ X` is characterized by
-`B₀ (adj X w) w' = B₀ w (X w')` (`ContinuousLinearMap.IsInvertible.pairingAdjoint_apply`). It
-reverses products, fixes the identity, and tends to the identity as `B₀` stays near an
-invertible map and `X` tends to the identity. On Banach spaces the comparison operator
-`B₀⁻¹ ∘ B` also tends to the identity as both maps tend to the same invertible map
-(`ContinuousLinearMap.IsInvertible.tendsto_inverse_comp`).
+An invertible bilinear map $`B_0 : V \to L V \to L G` determines adjoints of operators on $`V`: the
+adjoint {forward}`ContinuousLinearMap.pairingAdjoint` applied to B₀ and $`X` is characterized by
+$`B_0(\operatorname{adj}(X, w), w') = B_0(w, X(w'))`
+({forward}`ContinuousLinearMap.IsInvertible.pairingAdjoint_apply`). It reverses products, fixes the
+identity, and tends to the identity as $`B_0` stays near an invertible map and $`X` tends to the
+identity. On Banach spaces the comparison operator $`B_0^{-1} \circ B` also tends to the identity as
+both maps tend to the same invertible map
+({forward}`ContinuousLinearMap.IsInvertible.tendsto_inverse_comp`).
 
-On normable spaces over nontrivially normed fields, with isometric scalar homomorphisms `σ₁₃`,
-`σ₂₃` and `σ₂₃` surjective, the flip of a continuous pairing `μ : E →SL[σ₁₃] F →SL[σ₂₃] H` is
-Mathlib's flip: `μ.toLinearMap.pairingFlip hμ = μ.flip`, where `hμ` is a proof of joint continuity
-of `μ`, that is, continuity of `Function.uncurry fun x y ↦ μ x y`, which callers supply
-explicitly (`ContinuousLinearMap.pairingFlip_eq_flip`). Forgetting continuity via
-`ContinuousLinearMap.toLinearMap₁₂` commutes with `flip` and `bilinearComp`
-(`ContinuousLinearMap.toLinearMap₁₂_flip`, `ContinuousLinearMap.toLinearMap₁₂_bilinearComp`).
-For a form `B : V →L[𝕜] V →L[𝕜] 𝕜`, the latter reads `ContinuousLinearMap.toBilinForm_bilinearComp`:
-the continuous pull-back of `B`, read as a bilinear form, is the pull-back of the bilinear form.
-Forgetting continuity also commutes with negation and scalar multiplication of forms
-(`ContinuousLinearMap.toBilinForm_neg`, `ContinuousLinearMap.toBilinForm_smul`).
+On normable spaces over nontrivially normed fields, with isometric scalar homomorphisms
+$`\sigma_{13}`, $`\sigma_{23}` and $`\sigma_{23}` surjective, the flip of a continuous pairing
+$`\mu`, a continuous $`\sigma_{13}`-semilinear map from $`E` to continuous $`\sigma_{23}`-semilinear
+maps from $`F` to $`H`, is Mathlib's flip: {name}`LinearMap.pairingFlip` applied to the underlying
+linear map of $`\mu` and to hμ equals {name}`ContinuousLinearMap.flip` of $`\mu`, where hμ is a
+proof of joint continuity of $`\mu`, that is, continuity of $`(x, y) \mapsto \mu(x, y)` (via
+{name}`Function.uncurry`), which callers supply explicitly
+({forward}`ContinuousLinearMap.pairingFlip_eq_flip`). Forgetting continuity via
+{name}`ContinuousLinearMap.toLinearMap₁₂` commutes with {name}`flip` and
+{name}`ContinuousLinearMap.bilinearComp` ({forward}`ContinuousLinearMap.toLinearMap₁₂_flip`,
+{forward}`ContinuousLinearMap.toLinearMap₁₂_bilinearComp`). For a form $`B`, a continuous
+$`\mathbb{k}`-bilinear map on $`V`,, the latter reads
+{forward}`ContinuousLinearMap.toBilinForm_bilinearComp`: the continuous pull-back of $`B`, read as a
+bilinear form, is the pull-back of the bilinear form. Forgetting continuity also commutes with
+negation and scalar multiplication of forms ({forward}`ContinuousLinearMap.toBilinForm_neg`,
+{forward}`ContinuousLinearMap.toBilinForm_smul`).
 
-Koszul's formula bounds a symmetric bilinear map `S` through a coercive symmetric pairing `B`: if
-`D a b c = B (S a b) (L c) + B (L b) (S a c)` is bounded by `κ ‖a‖ ‖b‖ ‖c‖` and `L` has right
-inverses of norm at most `k`, then `‖S‖ ≤ 3 k κ / (2 m)`
-(`TauCeti.opNorm_le_of_abs_le_of_coercive`). This is how the second derivative of an isometry
-between two metrics is bounded by the derivatives of the metrics, as the Christoffel symbols are
-recovered from the derivatives of a metric.
+Koszul's formula bounds a symmetric bilinear map $`S` through a coercive symmetric pairing $`B`: if
+$`D(a, b, c) = B(S(a, b), L(c)) + B(L(b), S(a, c))` is bounded by $`\kappa \|a\| \|b\| \|c\|` and
+$`L` has right inverses of norm at most $`k`, then $`\|S\| \le 3 k \kappa / (2 m)`
+({forward}`TauCeti.opNorm_le_of_abs_le_of_coercive`). This is how the second derivative of an
+isometry between two metrics is bounded by the derivatives of the metrics, as the Christoffel
+symbols are recovered from the derivatives of a metric.
 -/
 
 public section
@@ -136,8 +149,8 @@ theorem opNorm_le_sqrt_of_pullback_quadratic_bounds
 
 end QuadraticPullback
 
-/-- Every continuous `R`-linear endomorphism of a commutative semiring `R` with continuous scalar
-multiplication is its value at `1` times `ContinuousLinearMap.id R R`. -/
+/-- Every continuous {lean}`R`-linear endomorphism of a commutative semiring {lean}`R` with
+continuous scalar multiplication is its value at $`1` times {lean}`ContinuousLinearMap.id R R`. -/
 theorem eq_apply_one_smul_id {R : Type*} [CommSemiring R] [TopologicalSpace R]
     [ContinuousConstSMul R R] (D : R →L[R] R) :
     D = D 1 • ContinuousLinearMap.id R R :=
@@ -147,20 +160,20 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {V W G : Type*} [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [SeminormedAddCommGroup W] [NormedSpace 𝕜 W] [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- Every continuous `𝕜`-bilinear map `𝕜 →L[𝕜] 𝕜 →L[𝕜] 𝕜` on a nontrivially normed field `𝕜` is its
-value at `(1, 1)` times `ContinuousLinearMap.mul 𝕜 𝕜`. -/
+/-- Every continuous {lean}`𝕜`-bilinear map {lean}`𝕜 →L[𝕜] 𝕜 →L[𝕜] 𝕜` on a nontrivially normed field
+{lean}`𝕜` is its value at $`(1, 1)` times {lean}`ContinuousLinearMap.mul 𝕜 𝕜`. -/
 theorem eq_apply_one_one_smul_mul (H : 𝕜 →L[𝕜] 𝕜 →L[𝕜] 𝕜) :
     H = H 1 1 • ContinuousLinearMap.mul 𝕜 𝕜 :=
   ext_ring <| ext_ring <| by simp
 
-/-- Evaluating continuous linear maps at a fixed vector `v : V` has operator norm at most
-`‖v‖`. -/
+/-- Evaluating continuous linear maps at a fixed vector $`v : V` has operator norm at most
+$`\|v\|`. -/
 theorem opNorm_apply_apply_le (v : V) : ‖apply 𝕜 G v‖ ≤ ‖v‖ :=
   opNorm_le_bound _ (norm_nonneg v) fun L ↦ by
     simpa only [apply_apply, mul_comm] using L.le_opNorm v
 
-/-- Postcomposition `b ↦ a ∘ b` with a continuous linear map `a` has operator norm at most
-`‖a‖`. -/
+/-- Postcomposition $`b \mapsto a \circ b` with a continuous linear map {lean}`a` has operator norm
+at most $`\|a\|`. -/
 theorem norm_compL_apply_le (a : W →L[𝕜] G) : ‖compL 𝕜 V W G a‖ ≤ ‖a‖ :=
   (le_of_opNorm_le _ (norm_compL_le 𝕜 V W G) a).trans (by rw [one_mul])
 
@@ -182,8 +195,8 @@ section BilinearComp
 variable {V' W' : Type*} [SeminormedAddCommGroup V'] [NormedSpace 𝕜 V']
   [SeminormedAddCommGroup W'] [NormedSpace 𝕜 W']
 
-/-- Pull back a bilinear map along `e` in the first slot and `f` in the second slot, as a
-continuous linear map in the bilinear map. -/
+/-- Pull back a bilinear map along {lean}`e` in the first slot and {lean}`f` in the second slot, as
+a continuous linear map in the bilinear map. -/
 def bilinearCompL (e : V' →L[𝕜] V) (f : W' →L[𝕜] W) :
     (V →L[𝕜] W →L[𝕜] G) →L[𝕜] V' →L[𝕜] W' →L[𝕜] G :=
   (compL 𝕜 V' (W →L[𝕜] G) (W' →L[𝕜] G) ((compL 𝕜 W' W G).flip f)).comp
@@ -204,11 +217,13 @@ variable {E F H : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [SeminormedAddCommGroup H] [NormedSpace 𝕜 H]
 
 variable (E F) in
-/-- For a continuous bilinear map `B : G × V → H`, the continuous bilinear map
-`(D, v) ↦ (A ↦ B.precompL E (A ∘L D) v)`. It writes the expression `B(A ∘ D, v)`, which is linear
-in each of `A`, `D` and `v`, as `compPrecompL E F B D v` applied to `A`, so that `A` can be
-treated as one factor of a product and `(D, v)` as the other. In the chain rule
-`D B(g ∘ u, v) = B(Dg(u) ∘ Du, v) + B(g ∘ u, Dv)` this separates `Dg(u)` from `Du` and `v`. -/
+/-- For a continuous bilinear map $`B : G \times V \to H`, the continuous bilinear map
+{lean}`fun (D : E →L[𝕜] F) v (A : F →L[𝕜] G) ↦ B.precompL E (A ∘L D) v`. It writes the expression
+$`B(A \circ D, v)`, which is linear in each of $`A`, $`D` and $`v`, as
+$`\operatorname{compPrecompL}(E, F, B, D, v)` applied to $`A`, so that $`A` can be treated as one
+factor of a product and $`(D, v)` as the other. In the chain rule
+$`D B(g \circ u, v) = B(Dg(u) \circ Du, v) + B(g \circ u, Dv)` this separates $`Dg(u)` from $`Du`
+and $`v`. -/
 def compPrecompL (B : G →L[𝕜] V →L[𝕜] H) :
     (E →L[𝕜] F) →L[𝕜] V →L[𝕜] (F →L[𝕜] G) →L[𝕜] E →L[𝕜] H :=
   (((compL 𝕜 (F →L[𝕜] G) (E →L[𝕜] G) (E →L[𝕜] H)).comp (B.precompL E).flip).flip).comp
@@ -220,8 +235,9 @@ theorem compPrecompL_apply (B : G →L[𝕜] V →L[𝕜] H) (D : E →L[𝕜] F
   (rfl)
 
 variable (𝕜 E F) in
-/-- `precompR` of the scalar multiplication of `F`, the bilinear map along which derivatives of
-convolutions with a scalar kernel are computed, is the scalar multiplication of `E →L[𝕜] F`. -/
+/-- {name}`precompR` of the scalar multiplication of {lean}`F`, the bilinear map along which
+derivatives of convolutions with a scalar kernel are computed, is the scalar multiplication of
+{lean}`E →L[𝕜] F`. -/
 @[simp]
 theorem precompR_lsmul : (lsmul 𝕜 𝕜 : 𝕜 →L[𝕜] F →L[𝕜] F).precompR E = lsmul 𝕜 𝕜 := by
   ext g v
@@ -229,8 +245,8 @@ theorem precompR_lsmul : (lsmul 𝕜 𝕜 : 𝕜 →L[𝕜] F →L[𝕜] F).prec
 
 end CompPrecompL
 
-/-- Pulling a continuous bilinear map back along a continuous linear map `u`,
-`B ↦ B (u ·) (u ·)`, as a continuous linear map in `B`. -/
+/-- Pulling a continuous bilinear map back along a continuous linear map {lean}`u`,
+$`B \mapsto B (u \cdot) (u \cdot)`, as a continuous linear map in $`B`. -/
 def pullbackBilinL (u : W →L[𝕜] V) : (V →L[𝕜] V →L[𝕜] G) →L[𝕜] W →L[𝕜] W →L[𝕜] G :=
   bilinearCompL u u
 
@@ -239,17 +255,18 @@ theorem pullbackBilinL_apply (u : W →L[𝕜] V) (B : V →L[𝕜] V →L[𝕜]
     pullbackBilinL u B v w = B (u v) (u w) :=
   (rfl)
 
-/-- `pullbackBilinL u` precomposes a bilinear map with `u`, and then each of its values with `u`.
-In this form it is visibly built from `u` by continuous linear operations, so that, for instance,
-its regularity in `u` follows from that of the precomposition maps `compL`. -/
+/-- {lean}`pullbackBilinL (G := G) u` precomposes a bilinear map with {lean}`u`, and then each of
+its values with {lean}`u`. In this form it is visibly built from {lean}`u` by continuous linear
+operations, so that, for instance, its regularity in {lean}`u` follows from that of the
+precomposition maps {name}`compL`. -/
 theorem pullbackBilinL_eq_comp (u : W →L[𝕜] V) :
     pullbackBilinL (G := G) u =
       (compL 𝕜 W (V →L[𝕜] G) (W →L[𝕜] G) ((compL 𝕜 W V G).flip u)).comp
         ((compL 𝕜 W V (V →L[𝕜] G)).flip u) :=
   (rfl)
 
-/-- The quadratic map `x ↦ B x x` of a continuous bilinear map `B` satisfies
-`‖B x x - B y y‖ ≤ ‖B‖ (‖x‖ + ‖y‖) ‖x - y‖`. -/
+/-- The quadratic map $`x \mapsto B x x` of a continuous bilinear map {lean}`B` satisfies
+$`\|B x x - B y y\| \le \|B\| (\|x\| + \|y\|) \|x - y\|`. -/
 theorem norm_apply_apply_sub_apply_apply_le (B : V →L[𝕜] V →L[𝕜] G) (x y : V) :
     ‖B x x - B y y‖ ≤ ‖B‖ * (‖x‖ + ‖y‖) * ‖x - y‖ := by
   have h : B x x - B y y = B x (x - y) + B (x - y) y := by
@@ -306,9 +323,9 @@ theorem isInvertible_bilinearComp_iff {B₀ : V →L[𝕜] V' →L[𝕜] G} (e�
   rw [hB₀]
   exact h.bilinearComp e₁.symm e₂.symm
 
-/-- Pulling two bilinear maps back along continuous linear equivalences conjugates their
-comparison operator `B₀⁻¹ ∘ B` by the equivalence `e₁` in the first argument. If `B₀` is not
-invertible, both sides vanish. -/
+/-- Pulling two bilinear maps back along continuous linear equivalences conjugates their comparison
+operator $`B_0^{-1} \circ B` by the equivalence {lean}`e₁` in the first argument. If {lean}`B₀` is
+not invertible, both sides vanish. -/
 theorem inverse_bilinearComp_comp_bilinearComp (B₀ B : V →L[𝕜] V' →L[𝕜] G) (e₁ : W ≃L[𝕜] V)
     (e₂ : W' ≃L[𝕜] V') :
     (B₀.bilinearComp (e₁ : W →L[𝕜] V) (e₂ : W' →L[𝕜] V')).inverse ∘L
@@ -330,13 +347,14 @@ section PairingAdjoint
 
 open Filter Topology
 
-/-- The adjoint of an operator `X` on `V` for the pairing `B₀`, `B₀⁻¹ ∘ (· ∘ X) ∘ B₀`. When
-`B₀` is invertible it is characterized by `B₀ (adj X w) w' = B₀ w (X w')`
-(`ContinuousLinearMap.IsInvertible.pairingAdjoint_apply`). -/
+/-- The adjoint of an operator {lean}`X` on {lean}`V` for the pairing {lean}`B₀`,
+$`B_0^{-1} \circ (\cdot \circ X) \circ B_0`. When {lean}`B₀` is invertible it is characterized by
+$`B_0(\operatorname{adj}(X, w), w') = B_0(w, X(w'))`
+({forward}`ContinuousLinearMap.IsInvertible.pairingAdjoint_apply`). -/
 def pairingAdjoint (B₀ : V →L[𝕜] V →L[𝕜] G) (X : V →L[𝕜] V) : V →L[𝕜] V :=
   B₀.inverse ∘L ((compL 𝕜 V V G).flip X ∘L B₀)
 
-/-- The adjoint for the pairing `B₀` is `B₀⁻¹ ∘ (· ∘ X) ∘ B₀`. -/
+/-- The adjoint for the pairing {lean}`B₀` is $`B_0^{-1} \circ (\cdot \circ X) \circ B_0`. -/
 theorem pairingAdjoint_def (B₀ : V →L[𝕜] V →L[𝕜] G) (X : V →L[𝕜] V) :
     pairingAdjoint B₀ X = B₀.inverse ∘L ((compL 𝕜 V V G).flip X ∘L B₀) := by
   rw [pairingAdjoint]
@@ -374,7 +392,7 @@ open Filter Topology
 variable {E F H : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- The comparison operator `e₀⁻¹ ∘ e` tends to the identity as both maps tend to the same
+/-- The comparison operator $`e_0^{-1} \circ e` tends to the identity as both maps tend to the same
 invertible map. -/
 theorem IsInvertible.tendsto_inverse_comp {e : E →L[𝕜] F} (he : e.IsInvertible) :
     Tendsto (fun p : (E →L[𝕜] F) × (E →L[𝕜] F) ↦ p.1.inverse ∘L p.2) (𝓝 (e, e)) (𝓝 1) := by
@@ -384,8 +402,8 @@ theorem IsInvertible.tendsto_inverse_comp {e : E →L[𝕜] F} (he : e.IsInverti
   have h := h₁.clm_comp continuousAt_snd
   simpa only [he.inverse_comp_self, ← one_def] using h.tendsto
 
-/-- The adjoint of `X` for the pairing `B₀` tends to the identity as `B₀` tends to an
-invertible pairing and `X` tends to the identity. -/
+/-- The adjoint of $`X` for the pairing {lean}`B₀` tends to the identity as {lean}`B₀` tends to an
+invertible pairing and $`X` tends to the identity. -/
 theorem IsInvertible.tendsto_pairingAdjoint {B₀ : E →L[𝕜] E →L[𝕜] H} (hB₀ : B₀.IsInvertible) :
     Tendsto (fun q : (E →L[𝕜] E →L[𝕜] H) × (E →L[𝕜] E) ↦ pairingAdjoint q.1 q.2)
       (𝓝 (B₀, 1)) (𝓝 1) := by
@@ -411,13 +429,15 @@ variable {𝕜₂ 𝕜₃ E F H : Type*} [NontriviallyNormedField 𝕜₂] [Nont
   [AddCommGroup F] [Module 𝕜₂ F] [TopologicalSpace F] [IsNormableSpace 𝕜₂ F]
   [AddCommGroup H] [Module 𝕜₃ H] [TopologicalSpace H] [IsNormableSpace 𝕜₃ H]
 
-/-- On normable spaces, when both scalar homomorphisms are isometric and the second is
-surjective, the flip of a continuous pairing `μ` is Mathlib's flip:
-`μ.toLinearMap.pairingFlip hμ = μ.flip`, where the caller supplies `hμ`, a proof of joint
-continuity of `μ` (continuity of the uncurried pairing `Function.uncurry fun x y ↦ μ x y`). The
-topological additive group structures of `F` and `H` used by `LinearMap.pairingFlip`, by
-Mathlib's flip and by the topology of `F →SL[σ₂₃] H` come from their normability
-(`PolynormableSpace.isTopologicalAddGroup`). -/
+/-- On normable spaces, when both scalar homomorphisms are isometric and the second is surjective,
+the flip of a continuous pairing {lean}`μ` is Mathlib's flip: {name}`LinearMap.pairingFlip`
+applied to the underlying linear map of {lean}`μ` and to {lean}`hμ` equals
+{name}`ContinuousLinearMap.flip` of {lean}`μ`, where the caller supplies {lean}`hμ`, a proof of
+joint continuity of {lean}`μ` (continuity of the uncurried pairing
+{lean}`Function.uncurry fun x y ↦ μ x y`). The topological additive group structures of {lean}`F`
+and {lean}`H` used by {name}`LinearMap.pairingFlip`, by Mathlib's flip and by the topology of
+{lean}`F →SL[σ₂₃] H` come from their normability ({name}`PolynormableSpace.isTopologicalAddGroup`).
+-/
 @[simp]
 theorem pairingFlip_eq_flip
     (μ : haveI := PolynormableSpace.isTopologicalAddGroup 𝕜₃ H; E →SL[σ₁₃] F →SL[σ₂₃] H)
@@ -443,19 +463,19 @@ variable {𝕜 𝕜₂ 𝕜₃ E F G : Type*} [NontriviallyNormedField 𝕜] [No
   [SeminormedAddCommGroup F] [NormedSpace 𝕜₂ F] [SeminormedAddCommGroup G] [NormedSpace 𝕜₃ G]
   {σ₁₃ : 𝕜 →+* 𝕜₃} [RingHomIsometric σ₁₃]
 
-/-- The sum `∑ i ∈ s, A (u i) (v i)` of a continuous map `A`, semilinear in each argument with
-respect to isometric scalar homomorphisms (for instance sesquilinear), is bounded by
-`‖A‖ * ∑ i ∈ s, ‖u i‖ * ‖v i‖`. When `u = v` is a finite orthonormal basis and `s` indexes the
-whole basis, the bound is the dimension times `‖A‖`. -/
+/-- The sum {lean}`∑ i ∈ s, A (u i) (v i)` of a continuous map {lean}`A`, semilinear in each
+argument with respect to isometric scalar homomorphisms (for instance sesquilinear), is bounded by
+{lean}`‖A‖ * ∑ i ∈ s, ‖u i‖ * ‖v i‖`. When $`u = v` is a finite orthonormal basis and {lean}`s`
+indexes the whole basis, the bound is the dimension times $`\|A\|`. -/
 theorem norm_sum_apply_apply_le {σ₂₃ : 𝕜₂ →+* 𝕜₃} [RingHomIsometric σ₂₃] {ι : Type*}
     (s : Finset ι) (A : E →SL[σ₁₃] F →SL[σ₂₃] G) (u : ι → E) (v : ι → F) :
     ‖∑ i ∈ s, A (u i) (v i)‖ ≤ ‖A‖ * ∑ i ∈ s, ‖u i‖ * ‖v i‖ := by
   rw [Finset.mul_sum]
   exact norm_sum_le_of_le s fun i _ ↦ (A.le_opNorm₂ (u i) (v i)).trans_eq (mul_assoc _ _ _)
 
-/-- A Young-type bound for a continuous map `B` of two variables, semilinear in each argument with
-respect to isometric scalar homomorphisms: for every `c > 0`,
-`‖B u v‖ ≤ ‖B‖ * ((c⁻¹ * ‖u‖ ^ 2 + c * ‖v‖ ^ 2) / 2)`. -/
+/-- A Young-type bound for a continuous map {lean}`B` of two variables, semilinear in each argument
+with respect to isometric scalar homomorphisms: for every $`c > 0`,
+{lean}`‖B u v‖ ≤ ‖B‖ * ((c⁻¹ * ‖u‖ ^ 2 + c * ‖v‖ ^ 2) / 2)`. -/
 theorem norm_apply_apply_le_mul_add_sq {σ₂₃ : 𝕜₂ →+* 𝕜₃} [RingHomIsometric σ₂₃]
     (B : E →SL[σ₁₃] F →SL[σ₂₃] G) {c : ℝ} (hc : 0 < c) (u : E) (v : F) :
     ‖B u v‖ ≤ ‖B‖ * ((c⁻¹ * ‖u‖ ^ 2 + c * ‖v‖ ^ 2) / 2) := by
@@ -472,8 +492,8 @@ section SeminormedSesq
 
 variable {𝕜 V : Type*} [RCLike 𝕜] [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
 
-/-- The diagonal real part of a bounded sesquilinear (or bilinear) form `a` is bounded in absolute
-value by `‖a‖ * ‖u‖ ^ 2`. -/
+/-- The diagonal real part of a bounded sesquilinear (or bilinear) form {lean}`a` is bounded in
+absolute value by $`\|a\| \cdot \|u\|^2`. -/
 theorem abs_re_apply_self_le {σ₁ σ₂ : 𝕜 →+* 𝕜} [RingHomIsometric σ₁] [RingHomIsometric σ₂]
     (a : V →SL[σ₁] V →SL[σ₂] 𝕜) (u : V) :
     |RCLike.re (a u u)| ≤ ‖a‖ * ‖u‖ ^ 2 :=
@@ -481,8 +501,9 @@ theorem abs_re_apply_self_le {σ₁ σ₂ : 𝕜 →+* 𝕜} [RingHomIsometric �
 
 end SeminormedSesq
 
-/-- A continuous bilinear form `A` that is nonpositive on the diagonal of the kernel of `η`, with
-`‖A‖ ≤ N ‖η‖ ^ 2`, satisfies `A ξ ξ ≤ 8 N ‖η‖ ‖ξ‖ |η ξ|`. -/
+/-- A continuous bilinear form {lean}`A` that is nonpositive on the diagonal of the kernel of
+{lean}`η`, with $`\|A\| \le N \|\eta\|^2`, satisfies
+$`A \xi \xi \le 8 N \|\eta\| \|\xi\| |\eta \xi|`. -/
 theorem apply_self_le_of_nonpos_on_ker {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (A : E →L[ℝ] E →L[ℝ] ℝ) (η : StrongDual ℝ E) (hA : ∀ ξ, η ξ = 0 → A ξ ξ ≤ 0) {N : ℝ}
     (hN : ‖A‖ ≤ N * ‖η‖ ^ 2) (ξ : E) : A ξ ξ ≤ 8 * N * ‖η‖ * ‖ξ‖ * |η ξ| := by
@@ -552,7 +573,7 @@ theorem norm_bilinearComp_le (f : E →L[𝕜] F →L[𝕜] G) (g : E' →L[𝕜
         exacts [g.le_opNorm x, h.le_opNorm y]
       _ = ‖f‖ * ‖g‖ * ‖h‖ * ‖x‖ * ‖y‖ := by ring
 
-/-- The bilinear map `(h, k) ↦ B h k • c` has norm at most `‖c‖ ‖B‖`. -/
+/-- The bilinear map $`(h, k) \mapsto B h k \cdot c` has norm at most $`\|c\| \|B\|`. -/
 theorem norm_smulRightL_flip_comp_le (c : H) (B : E →L[𝕜] StrongDual 𝕜 E'') :
     ‖((StrongDual.smulRightL 𝕜 E'' H).flip c).comp B‖ ≤ ‖c‖ * ‖B‖ := by
   refine (opNorm_comp_le _ _).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
@@ -597,8 +618,10 @@ variable {𝕜 𝕜₂ 𝕜₃ 𝕜₁' 𝕜₂' : Type*} [NontriviallyNormedFie
   [AddCommGroup F'] [Module 𝕜₂' F'] [TopologicalSpace F'] [IsNormableSpace 𝕜₂' F']
 
 /-- Forgetting continuity commutes with precomposition in both arguments: the continuous pullback
-`L.bilinearComp f g` becomes the algebraic pullback `(L.comp f).compl₂ g`. For linear maps this is
-`L.compl₁₂ f g`, by definition of `LinearMap.compl₁₂`. -/
+{lean}`L.bilinearComp f g` becomes the algebraic pullback
+{lean}`((toLinearMap₁₂ L).comp (f : E' →ₛₗ[σ₁'] E)).compl₂ (g : F' →ₛₗ[σ₂'] F)`. For linear maps
+this is {name}`LinearMap.compl₁₂` applied to L, f and g, by definition of {name}`LinearMap.compl₁₂`.
+-/
 @[simp]
 theorem toLinearMap₁₂_bilinearComp (L : E →SL[σ₁₃] F →SL[σ₂₃] G) (f : E' →SL[σ₁'] E)
     (g : F' →SL[σ₂'] F) :
@@ -616,8 +639,8 @@ variable {𝕜 V W : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGro
   [SeminormedAddCommGroup W] [NormedSpace 𝕜 W]
 
 /-- Forgetting continuity commutes with pulling a form back: the continuous pull-back
-`B.bilinearComp f g` of a form `B`, read as a bilinear form, is the pull-back
-`B.toBilinForm.compl₁₂ f g` of the bilinear form of `B`. -/
+{lean}`B.bilinearComp f g` of a form {lean}`B`, read as a bilinear form, is the pull-back
+{lean}`B.toBilinForm.compl₁₂ (f : W →ₗ[𝕜] V) (g : W →ₗ[𝕜] V)` of the bilinear form of {lean}`B`. -/
 theorem toBilinForm_bilinearComp (B : V →L[𝕜] V →L[𝕜] 𝕜) (f g : W →L[𝕜] V) :
     (B.bilinearComp f g).toBilinForm = B.toBilinForm.compl₁₂ (f : W →ₗ[𝕜] V) (g : W →ₗ[𝕜] V) :=
   LinearMap.ext₂ fun _ _ ↦ by simp
@@ -669,10 +692,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {V W G : Type*} [SeminormedAddCommGroup V] [NormedSpace 𝕜 V]
   [SeminormedAddCommGroup W] [NormedSpace 𝕜 W] [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- Pulling back each value of a continuous family `f` of multilinear maps valued in bilinear
-maps, both in its arguments and in its values, along a continuous linear map `u` gives a
+/-- Pulling back each value of a continuous family {lean}`f` of multilinear maps valued in bilinear
+maps, both in its arguments and in its values, along a continuous linear map {lean}`u` gives a
 continuous family. Applied to iterated derivatives of a family of bilinear forms, this is the
-pullback of all their coordinate derivatives along `u`. -/
+pullback of all their coordinate derivatives along {lean}`u`. -/
 theorem Continuous.pullbackBilinL_compContinuousMultilinearMap {X ι : Type*} [TopologicalSpace X]
     {f : X → ContinuousMultilinearMap 𝕜 (fun _ : ι ↦ V) (V →L[𝕜] V →L[𝕜] G)} (hf : Continuous f)
     (u : W →L[𝕜] V) :
@@ -684,12 +707,13 @@ theorem Continuous.pullbackBilinL_compContinuousMultilinearMap {X ι : Type*} [T
 
 namespace TauCeti
 
-/-- **Koszul's formula as an estimate.** Let `S` be a symmetric bilinear map and `B` a symmetric
-function of two vectors, coercive with constant `m > 0`, and let `L` be a linear map with right
-inverses of norm at most `k`. If `D a b c = B (S a b) (L c) + B (L b) (S a c)` and
-`|D a b c| ≤ κ ‖a‖ ‖b‖ ‖c‖`, then `‖S‖ ≤ 3 k κ / (2 m)`. Indeed
-`2 B (S a b) (L c) = D a b c + D b a c - D c a b`, as for the Christoffel symbols of a metric in
-terms of its derivatives; take `c` with `L c = S a b`. -/
+/-- *Koszul's formula as an estimate.* Let {lean}`S` be a symmetric bilinear map and {lean}`B` a
+symmetric function of two vectors, coercive with constant $`m > 0`, and let {lean}`L` be a linear
+map with right inverses of norm at most {lean}`k`. If
+$`D(a, b, c) = B(S(a, b), L(c)) + B(L(b), S(a, c))` and $`|D a b c| \le \kappa \|a\| \|b\| \|c\|`,
+then $`\|S\| \le 3 k \kappa / (2 m)`. Indeed
+{lean}`∀ a b c, 2 * B (S a b) (L c) = D a b c + D b a c - D c a b`, as for the Christoffel symbols
+of a metric in terms of its derivatives; take $`c` with $`L(c) = S(a, b)`. -/
 theorem opNorm_le_of_abs_le_of_coercive {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     {L : E →L[ℝ] E} {S : E →L[ℝ] E →L[ℝ] E} {B : E → E → ℝ}
     {D : E → E → E → ℝ} {m k κ : ℝ} (hm : 0 < m) (hk : 0 ≤ k) (hκ : 0 ≤ κ)

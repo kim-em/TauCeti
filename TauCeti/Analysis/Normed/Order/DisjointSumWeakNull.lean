@@ -15,20 +15,22 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Weak nullity under a disjoint-sum norm bound
 
-Suppose the norm of the sum of a disjoint pair is at most `β` times the larger of the two norms,
-with `β < 2`. Then every norm-bounded disjoint sequence is weakly null. The estimate bounds
-sums over dyadic blocks, while a functional separated from zero on a subsequence would force
+Suppose the norm of the sum of a disjoint pair is at most $`\beta` times the larger of the two
+norms, with $`\beta < 2`. Then every norm-bounded disjoint sequence is weakly null. The estimate
+bounds sums over dyadic blocks, while a functional separated from zero on a subsequence would force
 linear growth in the block length.
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Lemma 2.8.
 * P. van den Bosch, the corresponding Apache-2.0 Lean formalization.
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/QuasiConvex.lean>
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/QuasiConvex.lean`
 -/
 
 public section

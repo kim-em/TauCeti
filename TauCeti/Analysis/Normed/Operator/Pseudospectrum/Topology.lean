@@ -13,33 +13,40 @@ import Mathlib.FieldTheory.IsAlgClosed.Spectrum
 import TauCeti.LinearAlgebra.Eigenspace.Finite
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.FiniteDimensional
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shape of pseudospectra
 
-For a bounded operator `T` on a Banach space and a real `ε`, the `ε`-pseudospectrum
-`T.pseudospectrum ε` is open, and it lies in the open ball of radius `‖T‖ + ε` about `0`, so it is
-bounded. For a complex finite-dimensional space that is nonzero and for `ε > 0` it is nonempty.
-Completeness enters through the spectrum: near a point of the spectrum the resolvent norm is
-large, and the spectrum lies in the closed ball of radius `‖T‖`.
+For a bounded operator $`T` on a Banach space and a real $`\varepsilon`, the
+$`\varepsilon`-pseudospectrum $`\operatorname{pseudospectrum}(T, \varepsilon)` is open, and it lies
+in the open ball of radius $`\|T\| + \varepsilon` about $`0`, so it is bounded. For a complex
+finite-dimensional space that is nonzero and for $`\varepsilon > 0` it is nonempty. Completeness
+enters through the spectrum: near a point of the spectrum the resolvent norm is large, and the
+spectrum lies in the closed ball of radius $`\|T\|`.
 
-On a finite-dimensional complex space, every connected component of the `ε`-pseudospectrum
-contains an eigenvalue, so the pseudospectrum has at most `dim E` components. The proof applies
-the maximum modulus principle to the resolvent `z ↦ (z - T)⁻¹` on a component free of
-eigenvalues: the component is bounded and open, its closure misses the spectrum, and on its
-frontier, which lies outside the pseudospectrum, the resolvent has norm at most `ε⁻¹`.
+On a finite-dimensional complex space, every connected component of the
+$`\varepsilon`-pseudospectrum contains an eigenvalue, so the pseudospectrum has at most $`\dim E`
+components. The proof applies the maximum modulus principle to the resolvent
+$`z \mapsto (z - T)^{-1}` on a component free of eigenvalues: the component is bounded and open, its
+closure misses the spectrum, and on its frontier, which lies outside the pseudospectrum, the
+resolvent has norm at most $`\varepsilon^{-1}`.
 
 ## Main results
 
-* `ContinuousLinearMap.isOpen_pseudospectrum`: on a Banach space, pseudospectra are open.
-* `ContinuousLinearMap.pseudospectrum_subset_ball`, `ContinuousLinearMap.isBounded_pseudospectrum`:
-  on a Banach space, the `ε`-pseudospectrum lies in the open ball of radius `‖T‖ + ε` about `0`.
-* `ContinuousLinearMap.pseudospectrum_nonempty_isOpen_isBounded`: on a nonzero finite-dimensional
-  complex space and for `ε > 0`, the pseudospectrum is nonempty, open and bounded.
-* `ContinuousLinearMap.connectedComponentIn_pseudospectrum_inter_spectrum_nonempty`,
-  `ContinuousLinearMap.connectedComponentIn_pseudospectrum`: on a finite-dimensional complex space
-  every connected component of the pseudospectrum meets the spectrum, and there are at most
-  `dim E` components.
+* {forward}`ContinuousLinearMap.isOpen_pseudospectrum`: on a Banach space, pseudospectra are open.
+* {forward}`ContinuousLinearMap.pseudospectrum_subset_ball`,
+  {forward}`ContinuousLinearMap.isBounded_pseudospectrum`: on a Banach space, the
+  $`\varepsilon`-pseudospectrum lies in the open ball of radius $`\|T\| + \varepsilon` about $`0`.
+* {forward}`ContinuousLinearMap.pseudospectrum_nonempty_isOpen_isBounded`: on a nonzero
+  finite-dimensional complex space and for $`\varepsilon > 0`, the pseudospectrum is nonempty, open
+  and bounded.
+* {forward}`ContinuousLinearMap.connectedComponentIn_pseudospectrum_inter_spectrum_nonempty`,
+  {forward}`ContinuousLinearMap.connectedComponentIn_pseudospectrum`: on a finite-dimensional
+  complex space every connected component of the pseudospectrum meets the spectrum, and there are at
+  most $`\dim E` components.
 
 ## References
 
@@ -54,9 +61,10 @@ open Set Metric Topology
 namespace ContinuousLinearMap
 
 /-- Every pseudospectrum of an operator on a Banach space is open. The scalars with a unit vector
-`v` of residual below `ε` form the union over `v` of the open sets `{z | ‖z • v - T v‖ < ε}`, and
-the open `ε`-disc about a point of the spectrum lies in the pseudospectrum
-(`ContinuousLinearMap.iUnion_ball_subset_pseudospectrum`). -/
+$`v` of residual below {lean}`ε` form the union over $`v` of the open sets
+$`\{z \mid \|z \cdot v - T(v)\| < \varepsilon\}`, and the open {lean}`ε`-disc about a point of the
+spectrum lies in the pseudospectrum ({name}`ContinuousLinearMap.iUnion_ball_subset_pseudospectrum`).
+-/
 theorem isOpen_pseudospectrum {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E]
     [NormedSpace 𝕜 E] [CompleteSpace E] (T : E →L[𝕜] E) (ε : ℝ) :
     IsOpen (T.pseudospectrum ε) := by
@@ -82,8 +90,8 @@ section Bounded
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [CompleteSpace E]
 
-/-- On a Banach space, the `ε`-pseudospectrum of `T` lies in the open ball of radius `‖T‖ + ε`
-about `0`: the spectrum lies in the closed ball of radius `‖T‖`. -/
+/-- On a Banach space, the {lean}`ε`-pseudospectrum of {lean}`T` lies in the open ball of radius
+$`\|T\| + \varepsilon` about $`0`: the spectrum lies in the closed ball of radius $`\|T\|`. -/
 theorem pseudospectrum_subset_ball (T : E →L[𝕜] E) (ε : ℝ) :
     T.pseudospectrum ε ⊆ ball 0 (‖T‖ + ε) := by
   intro z hz
@@ -115,16 +123,17 @@ theorem pseudospectrum_nonempty [Nontrivial E] (T : E →L[ℂ] E) {ε : ℝ} (h
   rw [← spectrum_eq_of_finiteDimensional] at hμ
   exact ⟨μ, T.spectrum_subset_pseudospectrum hε hμ⟩
 
-/-- **Shape of the pseudospectrum.** On a nonzero finite-dimensional complex space and for
-`ε > 0`, the `ε`-pseudospectrum is nonempty, open and bounded. -/
+/-- *Shape of the pseudospectrum.* On a nonzero finite-dimensional complex space and for
+$`\varepsilon > 0`, the {lean}`ε`-pseudospectrum is nonempty, open and bounded. -/
 theorem pseudospectrum_nonempty_isOpen_isBounded [Nontrivial E] (T : E →L[ℂ] E) {ε : ℝ}
     (hε : 0 < ε) :
     (T.pseudospectrum ε).Nonempty ∧ IsOpen (T.pseudospectrum ε) ∧
       Bornology.IsBounded (T.pseudospectrum ε) :=
   ⟨T.pseudospectrum_nonempty hε, T.isOpen_pseudospectrum ε, T.isBounded_pseudospectrum ε⟩
 
-/-- A connected component of the `ε`-pseudospectrum, with `ε > 0`, that contains no eigenvalue
-has a closure free of eigenvalues, and the resolvent has norm at most `ε⁻¹` on its frontier. -/
+/-- A connected component of the {lean}`ε`-pseudospectrum, with $`\varepsilon > 0`, that contains no
+eigenvalue has a closure free of eigenvalues, and the resolvent has norm at most $`\varepsilon^{-1}`
+on its frontier. -/
 private theorem resolvent_bounds_of_connectedComponentIn (T : E →L[ℂ] E) {ε : ℝ} (hε : 0 < ε)
     (z : ℂ) (hU : connectedComponentIn (T.pseudospectrum ε) z ∩ spectrum ℂ T = ∅) :
     closure (connectedComponentIn (T.pseudospectrum ε) z) ⊆ (spectrum ℂ T)ᶜ ∧
@@ -144,9 +153,9 @@ private theorem resolvent_bounds_of_connectedComponentIn (T : E →L[ℂ] E) {ε
   · have h := (T.mem_pseudospectrum_iff_inv_lt_norm_inverse hε (hσ w hw)).not.mp (hfr hw)
     exact not_lt.mp h
 
-/-- **Every component of the pseudospectrum contains an eigenvalue.** On a finite-dimensional
-complex space, the connected component in the `ε`-pseudospectrum of `T` of any of its points meets
-the spectrum of `T`. -/
+/-- *Every component of the pseudospectrum contains an eigenvalue.* On a finite-dimensional complex
+space, the connected component in the {lean}`ε`-pseudospectrum of {lean}`T` of any of its points
+meets the spectrum of {lean}`T`. -/
 theorem connectedComponentIn_pseudospectrum_inter_spectrum_nonempty (T : E →L[ℂ] E) {ε : ℝ}
     {z : ℂ} (hz : z ∈ T.pseudospectrum ε) :
     (connectedComponentIn (T.pseudospectrum ε) z ∩ spectrum ℂ T).Nonempty := by
@@ -174,10 +183,10 @@ theorem connectedComponentIn_pseudospectrum_inter_spectrum_nonempty (T : E →L[
   have hzσ : z ∉ spectrum ℂ T := fun h ↦ hcl (subset_closure (mem_connectedComponentIn hz)) h
   exact hle.not_gt ((T.mem_pseudospectrum_iff_inv_lt_norm_inverse hε hzσ).mp hz)
 
-/-- **At most `dim E` components.** On a finite-dimensional complex space, every connected
-component of the `ε`-pseudospectrum of `T` meets the spectrum of `T`, so the pseudospectrum has at
-most `dim E` connected components. For `ε ≤ 0` the pseudospectrum is empty and both statements are
-vacuous. -/
+/-- *At most $`\dim E` components.* On a finite-dimensional complex space, every connected component
+of the {lean}`ε`-pseudospectrum of {lean}`T` meets the spectrum of {lean}`T`, so the pseudospectrum
+has at most $`\dim E` connected components. For $`\varepsilon \le 0` the pseudospectrum is empty and
+both statements are vacuous. -/
 theorem connectedComponentIn_pseudospectrum (T : E →L[ℂ] E) (ε : ℝ) :
     (∀ z ∈ T.pseudospectrum ε,
       (connectedComponentIn (T.pseudospectrum ε) z ∩ spectrum ℂ T).Nonempty) ∧

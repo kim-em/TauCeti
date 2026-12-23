@@ -9,35 +9,41 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.BaseChang
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszColeman.PrModule
 import TauCeti.RingTheory.PowerSeries.Dvd
 import TauCeti.RingTheory.PowerSeries.Entire.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Completed-tensor base change of Riesz–Coleman projections on `(Pr)` modules
+# Completed-tensor base change of Riesz–Coleman projections on $`(\Pr)` modules
 
 This file records the behaviour of Riesz–Coleman projections, complementary inverses, and
-spectral-summand ranks and dimensions under bounded completed-tensor base change on `(Pr)`
+spectral-summand ranks and dimensions under bounded completed-tensor base change on $`(\Pr)`
 modules.
 
 ## Main results
 
-* `ContinuousLinearMap.IsRieszColemanProjection.completedBaseChange`,
-  `ContinuousLinearMap.IsRieszColemanProjection.inverse_completedBaseChange`,
-  `ContinuousLinearMap.IsRieszColemanProjection.rankAtStalk_range_completedBaseChange`, and
-  `ContinuousLinearMap.IsPrCompact.finrank_ker_aeval_reverse_completedBaseChange`: transport of
-  Riesz–Coleman projections, complementary inverses, stalk ranks, and field kernel dimensions along
-  completed-tensor base change on `(Pr)` modules for bounded scalar extensions.
-* `ContinuousLinearMap.IsRieszColemanProjection.eq_completedBaseChange`: the extended projection is
-  the unique Riesz–Coleman projection of `u.completedBaseChange α α` for `Q.map (algebraMap R S)`.
-* `ContinuousLinearMap.IsRieszColemanProjection.finrank_range_completedBaseChange`: over a bounded
-  field extension, the extended Riesz–Coleman summand has the same dimension as the original.
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.completedBaseChange`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.inverse_completedBaseChange`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.rankAtStalk_range_completedBaseChange`, and
+  {forward}`ContinuousLinearMap.IsPrCompact.finrank_ker_aeval_reverse_completedBaseChange`:
+  transport of Riesz–Coleman projections, complementary inverses, stalk ranks, and field kernel
+  dimensions along completed-tensor base change on $`(\Pr)` modules for bounded scalar extensions.
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.eq_completedBaseChange`: the extended
+  projection is the unique Riesz–Coleman projection of
+  $`\operatorname{completedBaseChange}(u, \alpha, \alpha)` for {name}`Polynomial.map` of $`Q` along
+  {name}`algebraMap` from $`R` to $`S`.
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.finrank_range_completedBaseChange`: over a
+  bounded field extension, the extended Riesz–Coleman summand has the same dimension as the
+  original.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A, A4.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.2.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7.
 -/
 
 public section
@@ -62,10 +68,11 @@ variable {R S : Type*} [NormedCommRing R] [TauCeti.NormedRing.IsTate R]
   (hS : ∃ C : ℝ≥0, ∀ (r : R) (s : S), ‖r • s‖ ≤ C * ‖r‖ * ‖s‖)
 
 include hS in
-/-- **Riesz–Coleman projections under bounded completed-tensor base change.** On a `(Pr)` module
-`M` over `R`, for a bounded scalar extension `S` satisfying `‖r • s‖ ≤ C * ‖r‖ * ‖s‖` and
-`IsUnit Q.leadingCoeff`, `completedBaseChange` transports a Riesz–Coleman projection of `u` for `Q`
-to one of `u.completedBaseChange α α` for `Q.map (algebraMap R S)` (no compactness needed). -/
+/-- *Riesz–Coleman projections under bounded completed-tensor base change.* On a $`(\Pr)` module
+{lean}`M` over {lean}`R`, for a bounded scalar extension {lean}`S` satisfying
+$`\|r \cdot s\| \le C \cdot \|r\| \cdot \|s\|` and {lean}`IsUnit Q.leadingCoeff`,
+{name}`completedBaseChange` transports a Riesz–Coleman projection of {lean}`u` for {lean}`Q` to one
+of {lean}`u.completedBaseChange α α` for {lean}`Q.map (algebraMap R S)` (no compactness needed). -/
 theorem IsRieszColemanProjection.completedBaseChange (hM : HasPr R M) (α : S ⊗̂[R] M ≃L[S] N)
     {u E : M →L[R] M} {Q : R[X]} (hE : IsRieszColemanProjection u Q E)
     (hQ : IsUnit Q.leadingCoeff) :
@@ -82,9 +89,9 @@ theorem IsRieszColemanProjection.completedBaseChange (hM : HasPr R M) (α : S �
           completedBaseChange_mem_closure_adjoin hS hM α hv)
 
 include hS in
-/-- The complementary inverse of a Riesz–Coleman projection on a `(Pr)` module commutes with
-completed-tensor base change for a bounded scalar extension `S` satisfying
-`‖r • s‖ ≤ C * ‖r‖ * ‖s‖` when `Q.leadingCoeff` is a unit. -/
+/-- The complementary inverse of a Riesz–Coleman projection on a $`(\Pr)` module commutes with
+completed-tensor base change for a bounded scalar extension {lean}`S` satisfying
+$`\|r \cdot s\| \le C \cdot \|r\| \cdot \|s\|` when {lean}`Q.leadingCoeff` is a unit. -/
 @[simp]
 theorem IsRieszColemanProjection.inverse_completedBaseChange (hM : HasPr R M)
     (α : S ⊗̂[R] M ≃L[S] N) {u E : M →L[R] M} {Q : R[X]}
@@ -100,10 +107,11 @@ theorem IsRieszColemanProjection.inverse_completedBaseChange (hM : HasPr R M)
   simpa only [completedBaseChangeRingHom_apply] using hinv
 
 include hS in
-/-- **Uniqueness of the extended Riesz–Coleman projection.** On a `(Pr)` module, for a bounded
-scalar extension `S` satisfying `‖r • s‖ ≤ C * ‖r‖ * ‖s‖` and `IsUnit Q.leadingCoeff`, every
-Riesz–Coleman projection of `u.completedBaseChange α α` for `Q.map (algebraMap R S)` is the
-extension `E.completedBaseChange α α` of a Riesz–Coleman projection `E` of `u` for `Q`. -/
+/-- *Uniqueness of the extended Riesz–Coleman projection.* On a $`(\Pr)` module, for a bounded
+scalar extension {lean}`S` satisfying $`\|r \cdot s\| \le C \cdot \|r\| \cdot \|s\|` and
+{lean}`IsUnit Q.leadingCoeff`, every Riesz–Coleman projection of {lean}`u.completedBaseChange α α`
+for {lean}`Q.map (algebraMap R S)` is the extension {lean}`E.completedBaseChange α α` of a
+Riesz–Coleman projection {lean}`E` of {lean}`u` for {lean}`Q`. -/
 theorem IsRieszColemanProjection.eq_completedBaseChange (hM : HasPr R M) (α : S ⊗̂[R] M ≃L[S] N)
     {u E : M →L[R] M} {Q : R[X]} (hE : IsRieszColemanProjection u Q E)
     (hQ : IsUnit Q.leadingCoeff) {E' : N →L[S] N}
@@ -113,12 +121,13 @@ theorem IsRieszColemanProjection.eq_completedBaseChange (hM : HasPr R M) (α : S
     (hE.completedBaseChange hS hM α hQ).toIsSpectralProjection
 
 include hS in
-/-- **Constant stalk rank after bounded completed-tensor base change.** For a `(Pr)`-compact
-operator `u` on a module `M` over a complete ultrametric Tate ring `R` with a Riesz–Coleman
-projection `E` for a coprime factorisation `H_u = Q * S'`, where `IsUnit Q.leadingCoeff` and `S'`
-is entire, completed-tensor base change along a bounded scalar extension `S` satisfying
-`‖r • s‖ ≤ C * ‖r‖ * ‖s‖` yields a summand `(E.completedBaseChange α α).range` of constant stalk
-rank `Q.natDegree` at every prime ideal of `S`. -/
+/-- *Constant stalk rank after bounded completed-tensor base change.* For a $`(\Pr)`-compact
+operator {lean}`u` on a module {lean}`M` over a complete ultrametric Tate ring {lean}`R` with a
+Riesz–Coleman projection {lean}`E` for a coprime factorisation $`H_u = Q \cdot S'`, where
+{lean}`IsUnit Q.leadingCoeff` and {lean}`S'` is entire, completed-tensor base change along a bounded
+scalar extension {lean}`S` satisfying $`\|r \cdot s\| \le C \cdot \|r\| \cdot \|s\|` yields a
+summand {lean}`(E.completedBaseChange α α).range` of constant stalk rank {lean}`Q.natDegree` at
+every prime ideal of {lean}`S`. -/
 theorem IsRieszColemanProjection.rankAtStalk_range_completedBaseChange
     [IsUltrametricDist R] [CompleteSpace R] (α : S ⊗̂[R] M ≃L[S] N)
     {u E : M →L[R] M} {Q : R[X]} {S' : R⟦X⟧}
@@ -148,10 +157,10 @@ variable {K L : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Comple
   {M N : Type u} [SeminormedAddCommGroup M] [Module K M] [ContinuousConstSMul K M]
   [SeminormedAddCommGroup N] [Module L N] [ContinuousConstSMul L N]
 
-/-- **Completed-tensor field extension preserves `dim ker Q*(u)`.** For a coprime factorisation
-`H_u = Q * S` of the Fredholm series of a `(Pr)`-compact operator `u` on `M` into a polynomial `Q`
-and an entire series `S`, completed-tensor base change along a bounded field extension `L / K`
-preserves the dimension of `ker Q*(u)`. -/
+/-- *Completed-tensor field extension preserves $`\dim \ker Q\cdot(u)`.* For a coprime factorisation
+$`H_u = Q \cdot S` of the Fredholm series of a $`(\Pr)`-compact operator {lean}`u` on {lean}`M` into
+a polynomial {lean}`Q` and an entire series {lean}`S`, completed-tensor base change along a bounded
+field extension $`L / K` preserves the dimension of $`\ker Q\cdot(u)`. -/
 theorem IsPrCompact.finrank_ker_aeval_reverse_completedBaseChange
     (hL : ∃ C : ℝ≥0, ∀ (k : K) (l : L), ‖k • l‖ ≤ C * ‖k‖ * ‖l‖) (α : L ⊗̂[K] M ≃L[L] N)
     {u : M →L[K] M} (hu : u.IsPrCompact) {Q : K[X]} {S : K⟦X⟧} (hS : S.IsEntire)
@@ -168,11 +177,11 @@ theorem IsPrCompact.finrank_ker_aeval_reverse_completedBaseChange
   rw [(hu.completedBaseChange hL α α).finrank_ker_aeval_reverse hLS hHS hcopL, hQdeg,
     hu.finrank_ker_aeval_reverse hS hQS hcop]
 
-/-- **Completed-tensor field extension preserves the Riesz–Coleman summand dimension.** For a
-coprime factorisation `H_u = Q * S` of the Fredholm series of a `(Pr)`-compact operator `u` on `M`
-into a polynomial `Q` and an entire series `S`, and a Riesz–Coleman projection `E` of `u` for `Q`,
-completed-tensor base change along a bounded field extension `L / K` preserves the dimension of
-`range E`. -/
+/-- *Completed-tensor field extension preserves the Riesz–Coleman summand dimension.* For a coprime
+factorisation $`H_u = Q \cdot S` of the Fredholm series of a $`(\Pr)`-compact operator {lean}`u` on
+{lean}`M` into a polynomial {lean}`Q` and an entire series {lean}`S`, and a Riesz–Coleman projection
+{lean}`E` of {lean}`u` for {lean}`Q`, completed-tensor base change along a bounded field extension
+$`L / K` preserves the dimension of {lean}`E.range`. -/
 theorem IsRieszColemanProjection.finrank_range_completedBaseChange [IsBoundedSMul K M]
     [IsBoundedSMul L N] (hL : ∃ C : ℝ≥0, ∀ (k : K) (l : L), ‖k • l‖ ≤ C * ‖k‖ * ‖l‖)
     (α : L ⊗̂[K] M ≃L[L] N) {u E : M →L[K] M} {Q : K[X]} {S : K⟦X⟧}

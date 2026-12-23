@@ -8,48 +8,54 @@ module
 public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact nonlinear maps
 
-A map `f : X → Y` is *compact* (`TauCeti.IsCompactMap`) if it is continuous and sends bounded
-sets to sets with compact closure. This is the compactness of the nonlinear maps of the
-Leray–Schauder theory, and of the nonlinear part `N` of an equation `L₀ u + N u = 0` with `L₀`
-invertible, as in the compact case of Plum's existence theorem. Mathlib's `IsCompactOperator` is
-stated for arbitrary maps but only asks that one neighbourhood of `0` has an image with compact
-closure; for a nonlinear map this says nothing about other bounded sets. For continuous linear
-maps between normed spaces the two notions agree
-(`ContinuousLinearMap.isCompactMap_iff_isCompactOperator`).
+A map $`f : X \to Y` is _compact_ ({forward}`TauCeti.IsCompactMap`) if it is continuous and sends
+bounded sets to sets with compact closure. This is the compactness of the nonlinear maps of the
+Leray–Schauder theory, and of the nonlinear part $`N` of an equation $`L_0 u + N u = 0` with $`L_0`
+invertible, as in the compact case of Plum's existence theorem. Mathlib's {name}`IsCompactOperator`
+is stated for arbitrary maps but only asks that one neighbourhood of $`0` has an image with compact
+closure; for a nonlinear map this says nothing about other bounded sets. For continuous linear maps
+between normed spaces the two notions agree
+({forward}`ContinuousLinearMap.isCompactMap_iff_isCompactOperator`).
 
-The derivative of a compact map into a Banach space is a compact operator. More precisely, if
-`N` has derivative `N'` at `x` and maps a neighbourhood of `x` into a compact set, then `N'` is a
-compact operator (`HasFDerivAt.isCompactOperator`): for every `ε > 0` and a small enough scalar
-`c ≠ 0`, the image of the unit ball under `N'` lies within `ε` of the compact set of difference
-quotients `c⁻¹ (N (x + c v) - N x)`, so it is totally bounded.
+The derivative of a compact map into a Banach space is a compact operator. More precisely, if $`N`
+has derivative $`N'` at $`x` and maps a neighbourhood of $`x` into a compact set, then $`N'` is a
+compact operator ({forward}`HasFDerivAt.isCompactOperator`): for every $`\varepsilon > 0` and a
+small enough scalar $`c \ne 0`, the image of the unit ball under $`N'` lies within $`\varepsilon` of
+the compact set of difference quotients $`c^{-1}(N(x + c v) - N(x))`, so it is totally bounded.
 
 ## Main definitions
 
-* `TauCeti.IsCompactMap`: continuous maps sending bounded sets to sets with compact closure.
+* {forward}`TauCeti.IsCompactMap`: continuous maps sending bounded sets to sets with compact
+  closure.
 
 ## Main results
 
-* `TauCeti.isCompactMap_const`, `TauCeti.IsCompactMap.add`, `TauCeti.IsCompactMap.neg`,
-  `TauCeti.IsCompactMap.sub`, `TauCeti.IsCompactMap.comp_add_left`,
-  `TauCeti.IsCompactMap.clm_comp`, `TauCeti.IsCompactMap.continuous_comp`: compact maps are
-  stable under constants, sums, negation, differences, translation of the argument and composition
-  on the left with continuous maps.
-* `ContinuousLinearMap.isCompactMap_iff_isCompactOperator`: a continuous linear map is a compact
-  map exactly when it is a compact operator (one direction is `IsCompactOperator.isCompactMap`).
-* `HasFDerivAt.isCompactOperator`: the derivative of a map sending a neighbourhood of a point
-  into a compact set is a compact operator.
-* `TauCeti.IsCompactMap.isCompactOperator_fderiv`: the derivative of a compact map into a Banach
-  space is a compact operator at every point.
+* {forward}`TauCeti.isCompactMap_const`, {forward}`TauCeti.IsCompactMap.add`,
+  {forward}`TauCeti.IsCompactMap.neg`, {forward}`TauCeti.IsCompactMap.sub`,
+  {forward}`TauCeti.IsCompactMap.comp_add_left`, {forward}`TauCeti.IsCompactMap.clm_comp`,
+  {forward}`TauCeti.IsCompactMap.continuous_comp`: compact maps are stable under constants, sums,
+  negation, differences, translation of the argument and composition on the left with continuous
+  maps.
+* {forward}`ContinuousLinearMap.isCompactMap_iff_isCompactOperator`: a continuous linear map is a
+  compact map exactly when it is a compact operator (one direction is
+  {forward}`IsCompactOperator.isCompactMap`).
+* {forward}`HasFDerivAt.isCompactOperator`: the derivative of a map sending a neighbourhood of a
+  point into a compact set is a compact operator.
+* {forward}`TauCeti.IsCompactMap.isCompactOperator_fderiv`: the derivative of a compact map into a
+  Banach space is a compact operator at every point.
 
 ## References
 
 * M. T. Nakao, M. Plum and Y. Watanabe, *Numerical Verification Methods and Computer-Assisted
   Proofs for Partial Differential Equations*, Springer, 2019, Definition 12.3, p. 425, and the
-  compactness of `N'(ω)`, p. 182.
+  compactness of $`N'(\omega)`, p. 182.
 -/
 
 public section
@@ -58,7 +64,7 @@ open Bornology Filter Metric Set Topology
 
 namespace TauCeti
 
-/-- A map `f : X → Y` is *compact* if it is continuous and the image of every bounded set has
+/-- A map $`f : X \to Y` is _compact_ if it is continuous and the image of every bounded set has
 compact closure. -/
 structure IsCompactMap {X Y : Type*} [TopologicalSpace X] [Bornology X] [TopologicalSpace Y]
     (f : X → Y) : Prop where
@@ -153,9 +159,9 @@ theorem TauCeti.IsCompactMap.clm_comp {X : Type*} [TopologicalSpace X] [Bornolog
     (hf : TauCeti.IsCompactMap f) (A : E →L[𝕜] F) : TauCeti.IsCompactMap fun x ↦ A (f x) :=
   hf.continuous_comp A.continuous
 
-/-- **Derivatives of maps that are compact near a point.** If `N` has derivative `N'` at `x` and
-maps a neighbourhood of `x` into a compact subset of a Banach space, then `N'` is a compact
-operator. -/
+/-- *Derivatives of maps that are compact near a point.* If {lean}`N` has derivative {lean}`N'` at
+{lean}`x` and maps a neighbourhood of {lean}`x` into a compact subset of a Banach space, then
+{lean}`N'` is a compact operator. -/
 theorem HasFDerivAt.isCompactOperator [CompleteSpace F] {N : E → F} {N' : E →L[𝕜] F} {x : E}
     (hN : HasFDerivAt N N' x) (hK : ∃ K, IsCompact K ∧ N ⁻¹' K ∈ 𝓝 x) :
     IsCompactOperator N' := by
@@ -193,9 +199,9 @@ theorem HasFDerivAt.isCompactOperator [CompleteSpace F] {N : E → F} {N' : E �
   exact mem_ball.2 ((dist_triangle (N' v) (c⁻¹ • (N (x + c • v) - N x)) y).trans_lt
     (by linarith [mem_ball.1 hy']))
 
-/-- **The derivative of a compact map is a compact operator.** At every point, the derivative of
+/-- *The derivative of a compact map is a compact operator.* At every point, the derivative of
 a compact map into a Banach space is a compact operator; where the map is not differentiable the
-derivative is `0`. -/
+derivative is $`0`. -/
 theorem TauCeti.IsCompactMap.isCompactOperator_fderiv [CompleteSpace F] {N : E → F}
     (hN : TauCeti.IsCompactMap N) (x : E) : IsCompactOperator (fderiv 𝕜 N x) := by
   by_cases hd : DifferentiableAt 𝕜 N x

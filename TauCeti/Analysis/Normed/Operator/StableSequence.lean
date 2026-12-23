@@ -10,25 +10,28 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import TauCeti.Analysis.Normed.Operator.Basic
 public import TauCeti.Analysis.Normed.Ring.StableSequence
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stable sequences of operators
 
-A sequence of bounded operators `Aₙ` is stable (`TauCeti.IsStableSequence`) when its members are
-eventually invertible with uniformly bounded inverse norms. A stable sequence of operators is
-eventually uniformly bounded below, `‖x‖ ≤ M ‖Aₙ x‖`, and when every space is finite-dimensional
-this lower bound is equivalent to stability.
+A sequence of bounded operators $`A_n` is stable ({name}`TauCeti.IsStableSequence`) when its members
+are eventually invertible with uniformly bounded inverse norms. A stable sequence of operators is
+eventually uniformly bounded below, $`\|x\| \le M \|A_n x\|`, and when every space is
+finite-dimensional this lower bound is equivalent to stability.
 
 ## Main results
 
-* `TauCeti.IsStableSequence.exists_forall_norm_le`: a stable sequence of operators is eventually
-  uniformly bounded below.
-* `TauCeti.isStableSequence_iff_exists_forall_norm_le`: for operators on finite-dimensional
+* {forward}`TauCeti.IsStableSequence.exists_forall_norm_le`: a stable sequence of operators is
+  eventually uniformly bounded below.
+* {forward}`TauCeti.isStableSequence_iff_exists_forall_norm_le`: for operators on finite-dimensional
   spaces, stability is an eventual uniform lower bound.
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   Section 1.4, for stability of approximating sequences.
 -/
 

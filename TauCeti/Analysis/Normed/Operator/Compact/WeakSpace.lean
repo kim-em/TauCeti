@@ -10,43 +10,46 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 import TauCeti.Analysis.Normed.Operator.DunfordPettis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact operators on bounded sets in the weak topology
 
-A compact operator `J : V →L[𝕜] F` maps every bounded set `B` into a compact set of `F`, on
-which the original topology of `F` agrees with its weak topology. Since `J` is continuous for
-the weak topologies, it is therefore continuous from the weak topology of `V`, restricted to
-`B`, to the original topology of `F`
-(`IsCompactOperator.continuousOn_comp_toWeakSpace_symm_of_isBounded`). Consequently, for a
-closed set `C` of `F` and a bounded weakly closed set `B`, the set `B ∩ J ⁻¹' C` is weakly
-closed, and without any boundedness the preimage `J ⁻¹' C` is weakly sequentially closed,
-because weakly convergent sequences are bounded.
+A compact operator $`J`, a continuous $`\Bbbk`-linear map from $`V` to $`F`, maps every bounded set
+$`B` into a compact set of $`F`, on which the original topology of $`F` agrees with its weak
+topology. Since $`J` is continuous for the weak topologies, it is therefore continuous from the weak
+topology of $`V`, restricted to $`B`, to the original topology of $`F`
+({forward}`IsCompactOperator.continuousOn_comp_toWeakSpace_symm_of_isBounded`). Consequently, for a
+closed set $`C` of $`F` and a bounded weakly closed set $`B`, the set {forward_lean}`B ∩ J ⁻¹' C` is
+weakly closed, and without any boundedness the preimage {forward_lean}`J ⁻¹' C` is weakly
+sequentially closed, because weakly convergent sequences are bounded.
 
 The restriction to bounded sets cannot be dropped: in an infinite-dimensional space an injective
 linear map into a normed space is never continuous from the weak topology to the norm topology
-(`TauCeti.not_continuous_comp_toWeakSpace_symm` in
-`TauCeti.Analysis.Normed.Module.WeakSpace.Sphere`). For a compact injective `j` the sphere
-`{u | ‖j u‖ = 1}` is weakly sequentially closed but not weakly closed: weak closures of unbounded
-sets are not described by sequences.
+({name (scope := "TauCeti.Analysis.Normed.Module.WeakSpace.Sphere")}`TauCeti.not_continuous_comp_toWeakSpace_symm`
+in {module -checked}`TauCeti.Analysis.Normed.Module.WeakSpace.Sphere`). For a compact injective $`j`
+the sphere $`\{u \mid \|j(u)\| = 1\}` is weakly sequentially closed but not weakly closed: weak
+closures of unbounded sets are not described by sequences.
 
 These facts are the compactness input of the direct method on constraint sets such as
-`{u | ‖j u‖ = 1}` for a compact form-domain inclusion `j`.
+$`\{u \mid \|j(u)\| = 1\}` for a compact form-domain inclusion $`j`.
 
 ## Main results
 
-* `IsCompactOperator.continuousOn_comp_toWeakSpace_symm_of_isBounded`: a compact operator is
-  continuous from the weak topology to the original topology on every bounded set, and
-  `IsCompactOperator.continuousOn_comp_toWeakSpace_symm_of_isVonNBounded` in topological vector
-  spaces.
-* `IsCompactOperator.isClosed_toWeakSpace_inter_preimage_of_isBounded`: on a bounded weakly closed
-  set, the preimage of a closed set under a compact operator is weakly closed.
-* `IsCompactOperator.isSeqClosed_toWeakSpace_preimage`: the preimage of a closed set under a
-  compact operator is weakly sequentially closed.
+* {forward}`IsCompactOperator.continuousOn_comp_toWeakSpace_symm_of_isBounded`: a compact operator
+  is continuous from the weak topology to the original topology on every bounded set, and
+  {forward}`IsCompactOperator.continuousOn_comp_toWeakSpace_symm_of_isVonNBounded` in topological
+  vector spaces.
+* {forward}`IsCompactOperator.isClosed_toWeakSpace_inter_preimage_of_isBounded`: on a bounded weakly
+  closed set, the preimage of a closed set under a compact operator is weakly closed.
+* {forward}`IsCompactOperator.isSeqClosed_toWeakSpace_preimage`: the preimage of a closed set under
+  a compact operator is weakly sequentially closed.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Springer, 2011, Chapter 6 (compact operators).
 -/
 
@@ -79,8 +82,8 @@ theorem continuousOn_comp_toWeakSpace_symm_of_isVonNBounded (hJ : IsCompactOpera
   obtain ⟨v, hv, rfl⟩ := hw
   simpa using hJK (mem_image_of_mem J hv)
 
-/-- On a von Neumann bounded weakly closed set `B`, the preimage of a closed set under a compact
-operator is weakly closed. -/
+/-- On a von Neumann bounded weakly closed set {lean}`B`, the preimage of a closed set under a
+compact operator is weakly closed. -/
 theorem isClosed_toWeakSpace_inter_preimage_of_isVonNBounded (hJ : IsCompactOperator J)
     {B : Set V} (hB : IsVonNBounded 𝕜 B) (hBc : IsClosed (toWeakSpace 𝕜 V '' B)) {C : Set F}
     (hC : IsClosed C) : IsClosed (toWeakSpace 𝕜 V '' (B ∩ J ⁻¹' C)) := by
@@ -109,8 +112,8 @@ theorem continuousOn_comp_toWeakSpace_symm_of_isBounded (hJ : IsCompactOperator 
   hJ.continuousOn_comp_toWeakSpace_symm_of_isVonNBounded <| by
     rwa [NormedSpace.isVonNBounded_iff]
 
-/-- On a bounded weakly closed set `B`, the preimage of a closed set under a compact operator is
-weakly closed. -/
+/-- On a bounded weakly closed set {lean}`B`, the preimage of a closed set under a compact operator
+is weakly closed. -/
 theorem isClosed_toWeakSpace_inter_preimage_of_isBounded (hJ : IsCompactOperator J) {B : Set V}
     (hB : IsBounded B) (hBc : IsClosed (toWeakSpace 𝕜 V '' B)) {C : Set F} (hC : IsClosed C) :
     IsClosed (toWeakSpace 𝕜 V '' (B ∩ J ⁻¹' C)) :=

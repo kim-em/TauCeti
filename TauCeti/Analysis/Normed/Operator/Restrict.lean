@@ -6,26 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting bounded operators to submodules
 
-The restriction of a bounded operator `T` to a submodule `M` is `T ∘L M.subtypeL`. Its norm
-decreases as the submodule shrinks, and passing to the topological closure of `M` does not
-change it, since the bound `‖T x‖ ≤ C ‖x‖` cuts out a closed set. Over a densely normed field,
-the norm of the restriction is the supremum of `‖T x‖` over the vectors `x ∈ M` with `‖x‖ ≤ 1`.
-An operator within distance `1` of one fixing `M` restricts to an injective map on `M`
-(`ContinuousLinearMap.injective_comp_subtypeL_of_norm_sub_lt_one`).
+The restriction of a bounded operator $`T` to a submodule $`M` is
+{lean}`fun {𝕜 E : Type} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] (T : E →L[𝕜] E) (M : Submodule 𝕜 E) => T ∘L M.subtypeL`.
+Its norm decreases as the submodule shrinks, and passing to the topological closure of $`M` does not
+change it, since the bound $`\|T x\| \le C \|x\|` cuts out a closed set. Over a densely normed
+field, the norm of the restriction is the supremum of $`\|T x\|` over the vectors $`x \in M` with
+$`\|x\| \le 1`. An operator within distance $`1` of one fixing $`M` restricts to an injective map on
+$`M` ({forward}`ContinuousLinearMap.injective_comp_subtypeL_of_norm_sub_lt_one`).
 
 Restricting an operator to submodules of its domain and codomain does not increase its norm
-(`ContinuousLinearMap.opNorm_restrict_le`), and restricting two operators to a submodule does not
-increase the distance between them
-(`ContinuousLinearMap.norm_comp_subtypeL_sub_comp_subtypeL_le`). The powers of the restriction of
-an operator to an invariant submodule are the restrictions of its powers
-(`ContinuousLinearMap.pow_restrict`).
+({forward}`ContinuousLinearMap.opNorm_restrict_le`), and restricting two operators to a submodule
+does not increase the distance between them
+({forward}`ContinuousLinearMap.norm_comp_subtypeL_sub_comp_subtypeL_le`). The powers of the
+restriction of an operator to an invariant submodule are the restrictions of its powers
+({forward}`ContinuousLinearMap.pow_restrict`).
 
 A bounded bilinear map whose values lie in a submodule is bounded into that submodule
-(`ContinuousLinearMap.codRestrictBilin`).
+({forward}`ContinuousLinearMap.codRestrictBilin`).
 
 A bounded bilinear action preserving a submodule restricts to a bounded action on that
 submodule, with operator norm at most that of the original action.
@@ -96,7 +100,8 @@ section Injective
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- An operator within distance `1` of an operator fixing a submodule `M` is injective on `M`. -/
+/-- An operator within distance $`1` of an operator fixing a submodule {lean}`M` is injective on
+{lean}`M`. -/
 theorem injective_comp_subtypeL_of_norm_sub_lt_one {P P₀ : E →L[𝕜] E} {M : Submodule 𝕜 E}
     (hP₀ : ∀ v : M, P₀ v = v) (h : ‖P₀ - P‖ < 1) : Function.Injective (P ∘L M.subtypeL) := by
   refine (injective_iff_map_eq_zero _).2 fun v hv ↦ ?_
@@ -136,9 +141,9 @@ variable {𝕜 E F : Type*} [DenselyNormedField 𝕜] [NormedAddCommGroup E] [No
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 open Metric in
-/-- **Closed-unit-ball form of the restricted norm.** Over a densely normed field, the norm of
-the restriction of `T` to a submodule `M` is the supremum of `‖T x‖` over the vectors `x ∈ M` with
-`‖x‖ ≤ 1`, read in the ambient space. -/
+/-- *Closed-unit-ball form of the restricted norm.* Over a densely normed field, the norm of the
+restriction of {lean}`T` to a submodule {lean}`M` is the supremum of $`\|T x\|` over the vectors
+$`x \in M` with $`\|x\| \le 1`, read in the ambient space. -/
 theorem sSup_image_inter_unitClosedBall_eq_nnNorm_comp_subtypeL (T : E →L[𝕜] F)
     (M : Submodule 𝕜 E) :
     sSup ((fun x ↦ ‖T x‖₊) '' ((M : Set E) ∩ closedBall 0 1)) = ‖T ∘L M.subtypeL‖₊ := by
@@ -200,8 +205,9 @@ theorem restrictAction_apply_comm {L R : B →L[𝕜] E →L[𝕜] E}
       R.restrictAction p hRp b (L.restrictAction p hLp a x) :=
   Subtype.ext (by simp only [coe_restrictAction_apply, hLR])
 
-/-- Lift an ambient intertwining identity `T (M₁ a x) = M₂ b (T x)` to restricted actions along a
-map `ι : p₁ → p₂` compatible with the subtype inclusions (`(ι x : E₂) = T (x : E₁)`). -/
+/-- Lift an ambient intertwining identity {lean}`T (M₁ a x) = M₂ b (T x)` to restricted actions
+along a map $`\iota : p_1 \to p_2` compatible with the subtype inclusions
+({lean}`(ι x : E₂) = T (x : E₁)`). -/
 theorem restrictAction_intertwine {B₁ B₂ E₁ E₂ : Type*}
     [SeminormedAddCommGroup B₁] [NormedSpace 𝕜 B₁]
     [SeminormedAddCommGroup B₂] [NormedSpace 𝕜 B₂]

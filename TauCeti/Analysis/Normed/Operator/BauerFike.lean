@@ -9,30 +9,38 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bauer–Fike theorem
 
-Let `A` be an operator on a normed space `E` that is diagonalized by a continuous linear
-equivalence `V : ℓ^p(ι) ≃L E` from the finite `ℓ^p` space, `1 ≤ p ≤ ∞`: `V` sends the `i`-th
-coordinate vector to an eigenvector of `A` with eigenvalue `lam i`. The Bauer–Fike theorem
-(`ContinuousLinearMap.exists_norm_sub_le_cond_mul_norm_of_mem_spectrum`) says that for every
-operator `Δ` each point `μ` of the spectrum of `A + Δ` lies within `‖V‖ ‖V⁻¹‖ ‖Δ‖` of some
-`lam i`. The factor `‖V‖ ‖V⁻¹‖` is the condition number of the eigenvector coordinates; the norm
-on `E` may differ from the `ℓ^p` norm, so it is a mixed condition number.
+Let $`A` be an operator on a normed space $`E` that is diagonalized by a continuous linear
+equivalence $`V : \mathcal{l}^p(\iota) \simeq L E` from the finite $`\mathcal{l}^p` space,
+$`1 \le p \le \infty`: $`V` sends the $`i`-th coordinate vector to an eigenvector of $`A` with
+eigenvalue $`\operatorname{lam}(i)`. The Bauer–Fike theorem
+({forward}`ContinuousLinearMap.exists_norm_sub_le_cond_mul_norm_of_mem_spectrum`) says that for
+every operator $`\Delta` each point $`\mu` of the spectrum of $`A + \Delta` lies within
+$`\|V\| \|V^{-1}\| \|\Delta\|` of some $`\operatorname{lam}(i)`. The factor $`\|V\| \|V^{-1}\|` is
+the condition number of the eigenvector coordinates; the norm on $`E` may differ from the
+$`\mathcal{l}^p` norm, so it is a mixed condition number.
 
-Its residual form (`ContinuousLinearMap.exists_norm_sub_mul_norm_le_cond_mul_norm_apply_sub_smul`)
-says that for every vector `u` and scalar `μ` some `lam i` satisfies
-`‖lam i - μ‖ ‖u‖ ≤ ‖V‖ ‖V⁻¹‖ ‖A u - μ u‖`: a small residual places `μ` near an eigenvalue of `A`.
-Both follow from one observation. In the coordinates `c = V⁻¹ u`, the vector `V⁻¹ (A u - μ u)`
-has coordinates `(lam i - μ) c i`, so its `ℓ^p` norm is at least `minᵢ ‖lam i - μ‖ ‖c‖`. The
-only property of the `ℓ^p` norm used is its monotonicity in the moduli of the coordinates.
+Its residual form
+({forward}`ContinuousLinearMap.exists_norm_sub_mul_norm_le_cond_mul_norm_apply_sub_smul`) says that
+for every vector $`u` and scalar $`\mu` some $`\operatorname{lam}(i)` satisfies
+$`\|\operatorname{lam}(i) - \mu\| \, \|u\| \le \|V\| \, \|V^{-1}\| \, \|A u - \mu u\|`: a small
+residual places $`\mu` near an eigenvalue of $`A`. Both follow from one observation. In the
+coordinates $`c = V^{-1} u`, the vector $`V^{-1}(A u - \mu u)` has coordinates
+$`(\operatorname{lam}(i) - \mu)(c, i)`, so its $`\mathcal{l}^p` norm is at least
+$`\min_i \|\operatorname{lam}(i) - \mu\| \, \|c\|`. The only property of the $`\mathcal{l}^p` norm
+used is its monotonicity in the moduli of the coordinates.
 
 ## References
 
-* F. L. Bauer and C. T. Fike, *Norms and exclusion theorems*, Numer. Math. 2 (1960), 137–141.
-* Y. Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
-  Theorem 3.6 (the residual form for the Euclidean norm and `p = 2`).
+* F. L. Bauer and C. T. Fike, _Norms and exclusion theorems_, Numer. Math. 2 (1960), 137–141.
+* Y. Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011),
+  Theorem 3.6 (the residual form for the Euclidean norm and $`p = 2`).
 -/
 
 public section
@@ -44,11 +52,12 @@ namespace ContinuousLinearMap
 variable {𝕜 ι E : Type*} [NontriviallyNormedField 𝕜] [Fintype ι] [DecidableEq ι]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Bauer–Fike theorem, residual form.** If `V : ℓ^p(ι) ≃L E` sends the `i`-th coordinate
-vector to an eigenvector of `A` with eigenvalue `lam i`, then for every vector `u` and scalar `μ`
-some `lam i` satisfies `‖lam i - μ‖ ‖u‖ ≤ ‖V‖ ‖V⁻¹‖ ‖A u - μ u‖`. For a unit vector `u` this
-bounds the distance from `μ` to the nearest `lam i` by the condition number of `V` times the
-residual `‖A u - μ u‖`. -/
+/-- *Bauer–Fike theorem, residual form.* If $`V : \mathcal{l}^p(\iota) \simeq L E` sends the $`i`-th
+coordinate vector to an eigenvector of {lean}`A` with eigenvalue $`\operatorname{lam}(i)`, then for
+every vector {lean}`u` and scalar {lean}`μ` some $`\operatorname{lam}(i)` satisfies
+$`\|\operatorname{lam}(i) - \mu\| \, \|u\| \le \|V\| \, \|V^{-1}\| \, \|A u - \mu u\|`. For a unit
+vector {lean}`u` this bounds the distance from {lean}`μ` to the nearest $`\operatorname{lam}(i)` by
+the condition number of {lean}`V` times the residual $`\|A u - \mu u\|`. -/
 theorem exists_norm_sub_mul_norm_le_cond_mul_norm_apply_sub_smul [Nonempty ι] (A : E →L[𝕜] E)
     (V : PiLp p (fun _ : ι ↦ 𝕜) ≃L[𝕜] E) {lam : ι → 𝕜}
     (hV : ∀ i, A (V (PiLp.single p i 1)) = lam i • V (PiLp.single p i 1)) (μ : 𝕜) (u : E) :
@@ -79,9 +88,10 @@ theorem exists_norm_sub_mul_norm_le_cond_mul_norm_apply_sub_smul [Nonempty ι] (
           (hlow.trans ((V.symm : E →L[𝕜] PiLp p (fun _ : ι ↦ 𝕜)).le_opNorm _)) (norm_nonneg _)
     _ = _ := by ring
 
-/-- **Bauer–Fike theorem.** If `V : ℓ^p(ι) ≃L E` sends the `i`-th coordinate vector to an
-eigenvector of `A` with eigenvalue `lam i`, then for every operator `Δ`, every point `μ` of the
-spectrum of `A + Δ` lies within `‖V‖ ‖V⁻¹‖ ‖Δ‖` of some `lam i`. -/
+/-- *Bauer–Fike theorem.* If $`V : \mathcal{l}^p(\iota) \simeq L E` sends the $`i`-th coordinate
+vector to an eigenvector of {lean}`A` with eigenvalue $`\operatorname{lam}(i)`, then for every
+operator {lean}`Δ`, every point {lean}`μ` of the spectrum of $`A + \Delta` lies within
+$`\|V\| \|V^{-1}\| \|\Delta\|` of some $`\operatorname{lam}(i)`. -/
 theorem exists_norm_sub_le_cond_mul_norm_of_mem_spectrum [CompleteSpace 𝕜] (A : E →L[𝕜] E)
     (V : PiLp p (fun _ : ι ↦ 𝕜) ≃L[𝕜] E) {lam : ι → 𝕜}
     (hV : ∀ i, A (V (PiLp.single p i 1)) = lam i • V (PiLp.single p i 1)) (Δ : E →L[𝕜] E)

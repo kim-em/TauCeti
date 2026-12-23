@@ -6,41 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Operator.Resolvent.Unbounded
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded perturbations of a resolvent point
 
-Adding a bounded operator `B` to an unbounded operator `A` does not change the domain, so the
-perturbed operator is Mathlib's `B +ᵥ A`. On `D(A)` the two operators are related by the
+Adding a bounded operator $`B` to an unbounded operator $`A` does not change the domain, so the
+perturbed operator is Mathlib's $`B +_{v} A`. On $`D(A)` the two operators are related by the
 factorisation
 
-`lambda • I - (B + A) = (I - B R(lambda, A)) (lambda • I - A)`,
+$`\lambda I - (B + A) = (I - B R(\lambda, A)) (\lambda I - A)`,
 
-whose first factor is invertible by the geometric series as soon as `‖B‖ ‖R(lambda, A)‖ < 1`.
+whose first factor is invertible by the geometric series as soon as $`\|B\| \|R(\lambda, A)\| < 1`.
 This file turns that observation into the three facts a perturbation theorem needs: the resolvent
-point survives, the perturbed resolvent is `R(lambda, A) (I - B R(lambda, A))⁻¹`, and it obeys
-the bound `r / (1 - ‖B‖ r)`.
+point survives, the perturbed resolvent is $`R(\lambda, A) (I - B R(\lambda, A))^{-1}`, and it obeys
+the bound $`r / (1 - \|B\| r)`.
 
 The scalar field may be any nontrivially normed field. The continuous endomorphism algebra
 is assumed to have summable geometric series, as it does on Banach spaces.
 
-All the statements take an upper bound `r` for `‖R(lambda, A)‖` rather than that norm itself,
+All the statements take an upper bound $`r` for $`\|R(\lambda, A)\|` rather than that norm itself,
 because that is the form in which callers have their information: a semigroup growth bound
-`(omega, M)` supplies `r = M / (lambda - omega)`, and the conclusion then reads
-`M / (lambda - omega - M ‖B‖)`.
+$`(\omega, M)` supplies $`r = M / (\lambda - \omega)`, and the conclusion then reads
+$`M / (\lambda - \omega - M \|B\|)`.
 
 ## Main results
 
-* `ContinuousLinearMap.isResolventAt_vadd`: the perturbed inverse, as an `IsResolventAt` witness.
-* `ContinuousLinearMap.mem_continuousResolventSet_vadd`: a resolvent point survives a bounded
-  perturbation small against the resolvent.
-* `ContinuousLinearMap.resolvent_vadd`: the perturbed resolvent in closed form.
-* `ContinuousLinearMap.norm_resolvent_vadd_le`: the norm bound for the perturbed resolvent.
+* {forward}`ContinuousLinearMap.isResolventAt_vadd`: the perturbed inverse, as an
+  {name}`LinearPMap.IsResolventAt` witness.
+* {forward}`ContinuousLinearMap.mem_continuousResolventSet_vadd`: a resolvent point survives a
+  bounded perturbation small against the resolvent.
+* {forward}`ContinuousLinearMap.resolvent_vadd`: the perturbed resolvent in closed form.
+* {forward}`ContinuousLinearMap.norm_resolvent_vadd_le`: the norm bound for the perturbed resolvent.
 
 ## References
 
-Engel--Nagel, *One-Parameter Semigroups for Linear Evolution Equations*, Section III.1;
-Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+Engel--Nagel, _One-Parameter Semigroups for Linear Evolution Equations_, Section III.1;
+Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
 Chapter 3, Theorem 1.1.
 -/
 
@@ -58,9 +62,10 @@ variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X]
   [NormedSpace 𝕜 X] [HasSummableGeomSeries (X →L[𝕜] X)]
   {A : X →ₗ.[𝕜] X} {lambda : 𝕜} {r : ℝ}
 
-/-- **The inverse of a small bounded perturbation.** If `lambda` lies in the resolvent set of `A`
-and the bounded operator `B` satisfies `‖B‖ * r < 1` for some bound `r` on `‖R(lambda, A)‖`, then
-`R(lambda, A) (I - B R(lambda, A))⁻¹` inverts `lambda • I - (B + A)`. -/
+/-- *The inverse of a small bounded perturbation.* If {lean}`lambda` lies in the resolvent set of
+{lean}`A` and the bounded operator {lean}`B` satisfies $`\|B\| \cdot r < 1` for some bound {lean}`r`
+on $`\|R(\lambda, A)\|`, then $`R(\lambda, A) (I - B R(\lambda, A))^{-1}` inverts
+$`\lambda I - (B + A)`. -/
 theorem _root_.ContinuousLinearMap.isResolventAt_vadd
     (B : X →L[𝕜] X) (h : lambda ∈ A.continuousResolventSet)
     (hr : ‖A.resolvent lambda‖ ≤ r) (hB : ‖B‖ * r < 1) :
@@ -70,18 +75,20 @@ theorem _root_.ContinuousLinearMap.isResolventAt_vadd
   exact lt_of_le_of_lt (norm_mul_le _ _)
     (lt_of_le_of_lt (mul_le_mul_of_nonneg_left hr (norm_nonneg B)) hB)
 
-/-- **A resolvent point survives a small bounded perturbation.** If `lambda` lies in the
-resolvent set of `A` and the bounded operator `B` satisfies `‖B‖ * r < 1` for some bound `r` on
-`‖R(lambda, A)‖`, then `lambda` lies in the resolvent set of `B +ᵥ A`. -/
+/-- *A resolvent point survives a small bounded perturbation.* If {lean}`lambda` lies in the
+resolvent set of {lean}`A` and the bounded operator {lean}`B` satisfies $`\|B\| \cdot r < 1` for
+some bound {lean}`r` on $`\|R(\lambda, A)\|`, then {lean}`lambda` lies in the resolvent set of
+$`B +_{v} A`.
+-/
 theorem _root_.ContinuousLinearMap.mem_continuousResolventSet_vadd
     (B : X →L[𝕜] X) (h : lambda ∈ A.continuousResolventSet)
     (hr : ‖A.resolvent lambda‖ ≤ r) (hB : ‖B‖ * r < 1) :
     lambda ∈ ((B : X →ₗ[𝕜] X) +ᵥ A).continuousResolventSet :=
   (B.isResolventAt_vadd h hr hB).mem_continuousResolventSet
 
-/-- **The perturbed resolvent in closed form.** Under the hypotheses of
-`ContinuousLinearMap.mem_continuousResolventSet_vadd`, the resolvent of `B +ᵥ A` is
-`R(lambda, A) (I - B R(lambda, A))⁻¹`. -/
+/-- *The perturbed resolvent in closed form.* Under the hypotheses of
+{name}`ContinuousLinearMap.mem_continuousResolventSet_vadd`, the resolvent of $`B +_{v} A` is
+$`R(\lambda, A) (I - B R(\lambda, A))^{-1}`. -/
 theorem _root_.ContinuousLinearMap.resolvent_vadd
     (B : X →L[𝕜] X) (h : lambda ∈ A.continuousResolventSet)
     (hr : ‖A.resolvent lambda‖ ≤ r) (hB : ‖B‖ * r < 1) :
@@ -89,9 +96,9 @@ theorem _root_.ContinuousLinearMap.resolvent_vadd
       A.resolvent lambda * Ring.inverse (1 - B * A.resolvent lambda) :=
   resolvent_eq_of_isResolventAt (B.isResolventAt_vadd h hr hB)
 
-/-- **The perturbed resolvent bound.** Under the hypotheses of
-`ContinuousLinearMap.mem_continuousResolventSet_vadd`, the resolvent of `B +ᵥ A` is bounded by
-`r / (1 - ‖B‖ r)`. -/
+/-- *The perturbed resolvent bound.* Under the hypotheses of
+{name}`ContinuousLinearMap.mem_continuousResolventSet_vadd`, the resolvent of $`B +_{v} A` is
+bounded by $`r / (1 - \|B\| r)`. -/
 theorem _root_.ContinuousLinearMap.norm_resolvent_vadd_le
     (B : X →L[𝕜] X) (h : lambda ∈ A.continuousResolventSet)
     (hr : ‖A.resolvent lambda‖ ≤ r) (hB : ‖B‖ * r < 1) :

@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import TauCeti.LinearAlgebra.End.RangePow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertibility on a stable range
 
 A bounded endomorphism of a Banach space restricts to an invertible bounded operator on
 a closed range of a power once both its kernel and range chains have stabilized. In terms of a
-commuting idempotent `P` projecting onto the stable kernel along the stable range, the operator
-`g (1 - P) + P` is invertible (`ContinuousLinearMap.isUnit_mul_one_sub_add_of_stable`).
+commuting idempotent $`P` projecting onto the stable kernel along the stable range, the operator
+$`g(1 - P) + P` is invertible ({forward}`ContinuousLinearMap.isUnit_mul_one_sub_add_of_stable`).
 -/
 
 public section
@@ -24,7 +27,7 @@ namespace ContinuousLinearMap
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]
 
-/-- If both power chains stabilize at `n` and the range of the `n`th power is closed,
+/-- If both power chains stabilize at {lean}`n` and the range of the {lean}`n`th power is closed,
 the restriction to that range has a bounded inverse. No compactness hypothesis is needed. -/
 theorem isUnit_restrict_range_pow_of_stable (A : X →L[𝕜] X) (n : ℕ)
     (hk : LinearMap.ker ((A : X →ₗ[𝕜] X) ^ (n + 1)) =
@@ -40,9 +43,9 @@ theorem isUnit_restrict_range_pow_of_stable (A : X →L[𝕜] X) (n : ℕ)
   rw [isUnit_iff_bijective]
   exact LinearMap.bijective_restrict_range_pow_of_stable A.toLinearMap n hk hr h
 
-/-- Let `P` be an idempotent commuting with `g` whose range is the kernel of `g ^ (p + 1)` and
-whose kernel is the range of `g ^ (p + 1)`. Then `g` is invertible on the kernel of `P`: the
-operator `g (1 - P) + P` is invertible. -/
+/-- Let {lean}`P` be an idempotent commuting with {lean}`g` whose range is the kernel of
+$`g^{p + 1}` and whose kernel is the range of $`g^{p + 1}`. Then {lean}`g` is invertible on the
+kernel of {lean}`P`: the operator $`g(1 - P) + P` is invertible. -/
 theorem isUnit_mul_one_sub_add_of_stable {g P : X →L[𝕜] X} {p : ℕ} (hP : IsIdempotentElem P)
     (hgP : Commute g P) (hr : LinearMap.range (P : X →ₗ[𝕜] X) =
       LinearMap.ker ((g : X →ₗ[𝕜] X) ^ (p + 1)))

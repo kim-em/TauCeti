@@ -10,22 +10,27 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Topology.UnitInterval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The full rotation of a complex normed space
 
-The **full rotation** `t ↦ e^{2πit}` of a complex normed space `E`, read as a loop of real-linear
-operators (`TauCeti.rotationLoop`), is a continuous closed loop
-(`TauCeti.continuous_rotationLoop`, `TauCeti.rotationLoop_zero_eq_one`). On a complex inner
-product space it preserves the inner product (`TauCeti.inner_rotationLoop_apply`), so it is a loop
-of linear symplectic maps for `Im ⟪·, ·⟫`; it normalizes the Maslov index of such loops.
+The *full rotation* $`t \mapsto e^{2\pi i t}` of a complex normed space $`E`, read as a loop of
+real-linear operators ({forward}`TauCeti.rotationLoop`), is a continuous closed loop
+({forward}`TauCeti.continuous_rotationLoop`, {forward}`TauCeti.rotationLoop_zero_eq_one`). On a
+complex inner product space it preserves the inner product
+({forward}`TauCeti.inner_rotationLoop_apply`), so it is a loop of linear symplectic maps for
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`; it normalizes the Maslov index of such loops.
 
-More generally, for `k ∈ ℤ` the rotations `t ↦ e^{2πikt}` of winding number `k`, parametrized by
-`t ∈ ℝ` (`TauCeti.windingRotationLoop`; the full rotation is the case `k = 1`,
-`TauCeti.rotationLoop_eq_windingRotationLoop_one`), form a smooth `1`-periodic loop of invertible
-operators (`TauCeti.contDiff_windingRotationLoop`, `TauCeti.periodic_windingRotationLoop`,
-`TauCeti.isInvertible_windingRotationLoop`), with derivative `2πik e^{2πikt}`
-(`TauCeti.hasDerivAt_windingRotationLoop`).
+More generally, for $`k \in \mathbb{Z}` the rotations $`t \mapsto e^{2\pi i k t}` of winding number
+$`k`, parametrized by $`t \in \mathbb{R}` ({forward}`TauCeti.windingRotationLoop`; the full rotation
+is the case $`k = 1`, {forward}`TauCeti.rotationLoop_eq_windingRotationLoop_one`), form a smooth
+$`1`-periodic loop of invertible operators ({forward}`TauCeti.contDiff_windingRotationLoop`,
+{forward}`TauCeti.periodic_windingRotationLoop`,
+{forward}`TauCeti.isInvertible_windingRotationLoop`), with derivative $`2\pi i k e^{2\pi i k t}`
+({forward}`TauCeti.hasDerivAt_windingRotationLoop`).
 -/
 
 public section
@@ -42,12 +47,12 @@ section Normed
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable (E) in
-/-- The **full rotation** `t ↦ e^{2πit}` of a complex normed space, as a loop of real-linear
-maps. -/
+/-- The *full rotation* $`t \mapsto e^{2\pi i t}` of a complex normed space, as a loop of
+real-linear maps. -/
 def rotationLoop (t : I) : E →L[ℝ] E :=
   (Complex.exp ((2 * π * t : ℝ) * Complex.I) • ContinuousLinearMap.id ℂ E).restrictScalars ℝ
 
-/-- The full rotation at time `t` is multiplication by `e^{2πit}`. -/
+/-- The full rotation at time {lean}`t` is multiplication by $`e^{2\pi i t}`. -/
 @[simp]
 theorem rotationLoop_apply (t : I) (z : E) :
     rotationLoop E t z = Complex.exp ((2 * π * t : ℝ) * Complex.I) • z :=
@@ -68,26 +73,27 @@ theorem rotationLoop_zero_eq_one : rotationLoop E 0 = rotationLoop E 1 := by
 
 end Normed
 
-/-! ### Rotations of winding number `k` -/
+/-! ## Rotations of winding number $`k` -/
 
 section Winding
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 variable (E) in
-/-- The loop of rotations `t ↦ e^{2π i k t}` of winding number `k` of a complex normed space,
-parametrized by `t ∈ ℝ`, as real-linear maps. -/
+/-- The loop of rotations $`t \mapsto e^{2\pi i k t}` of winding number {lean}`k` of a complex
+normed space, parametrized by $`t \in \mathbb{R}`, as real-linear maps. -/
 def windingRotationLoop (k : ℤ) (t : ℝ) : E →L[ℝ] E :=
   (ContinuousLinearMap.lsmul ℝ ℂ : ℂ →L[ℝ] E →L[ℝ] E) (Complex.exp (t * (k * (2 * π * Complex.I))))
 
-/-- The rotation of winding number `k` at time `t` is multiplication by `e^{2π i k t}`. -/
+/-- The rotation of winding number {lean}`k` at time {lean}`t` is multiplication by
+$`e^{2\pi i k t}`. -/
 @[simp]
 theorem windingRotationLoop_apply (k : ℤ) (t : ℝ) (z : E) :
     windingRotationLoop E k t z = Complex.exp (t * (k * (2 * π * Complex.I))) • z :=
   (rfl)
 
 variable (E) in
-/-- The rotation of winding number `k` at time `0` is the identity. -/
+/-- The rotation of winding number {lean}`k` at time $`0` is the identity. -/
 @[simp]
 theorem windingRotationLoop_zero_right (k : ℤ) :
     windingRotationLoop E k 0 = ContinuousLinearMap.id ℝ E := by
@@ -95,7 +101,7 @@ theorem windingRotationLoop_zero_right (k : ℤ) :
   simp
 
 variable (E) in
-/-- The full rotation is the rotation of winding number `1`, restricted to `[0, 1]`. -/
+/-- The full rotation is the rotation of winding number $`1`, restricted to $`[0, 1]`. -/
 theorem rotationLoop_eq_windingRotationLoop_one (t : I) :
     rotationLoop E t = windingRotationLoop E 1 t := by
   ext z
@@ -108,7 +114,8 @@ theorem windingRotationLoop_apply_smul (k : ℤ) (t : ℝ) (a : ℂ) (z : E) :
     windingRotationLoop E k t (a • z) = a • windingRotationLoop E k t z := by
   simp only [windingRotationLoop_apply, smul_comm a]
 
-/-- The derivative of the loop of rotations `t ↦ e^{2π i k t}` is `t ↦ 2π i k e^{2π i k t}`. -/
+/-- The derivative of the loop of rotations $`t \mapsto e^{2\pi i k t}` is
+$`t \mapsto 2\pi i k e^{2\pi i k t}`. -/
 theorem hasDerivAt_windingRotationLoop (k : ℤ) (t : ℝ) :
     HasDerivAt (windingRotationLoop E k) ((ContinuousLinearMap.lsmul ℝ ℂ : ℂ →L[ℝ] E →L[ℝ] E)
       (Complex.exp (t * (k * (2 * π * Complex.I))) * (k * (2 * π * Complex.I)))) t := by
@@ -118,25 +125,25 @@ theorem hasDerivAt_windingRotationLoop (k : ℤ) (t : ℝ) :
   exact (ContinuousLinearMap.lsmul ℝ ℂ : ℂ →L[ℝ] E →L[ℝ] E).hasFDerivAt.comp_hasDerivAt t hg
 
 variable (E) in
-/-- The loop of rotations of winding number `k` is smooth. -/
+/-- The loop of rotations of winding number {lean}`k` is smooth. -/
 theorem contDiff_windingRotationLoop (k : ℤ) {n : WithTop ℕ∞} :
     ContDiff ℝ n (windingRotationLoop E k) :=
   (ContinuousLinearMap.lsmul ℝ ℂ : ℂ →L[ℝ] E →L[ℝ] E).contDiff.comp
     ((Complex.ofRealCLM.contDiff.mul contDiff_const).cexp)
 
 variable (E) in
-/-- The loop of rotations of winding number `k` is `1`-periodic. -/
+/-- The loop of rotations of winding number {lean}`k` is $`1`-periodic. -/
 theorem periodic_windingRotationLoop (k : ℤ) : Function.Periodic (windingRotationLoop E k) 1 :=
   fun t ↦ by simp [windingRotationLoop, add_mul, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I]
 
-/-- The rotation by `e^{2π i k t}` is inverted by the rotation by `e^{-2π i k t}`. -/
+/-- The rotation by $`e^{2\pi i k t}` is inverted by the rotation by $`e^{-2\pi i k t}`. -/
 theorem windingRotationLoop_comp_neg (k : ℤ) (t : ℝ) :
     (windingRotationLoop E k t).comp (windingRotationLoop E (-k) t) =
       ContinuousLinearMap.id ℝ E := by
   ext v
   simp [windingRotationLoop, smul_smul, ← Complex.exp_add]
 
-/-- The rotation by `e^{-2π i k t}` is inverted by the rotation by `e^{2π i k t}`. -/
+/-- The rotation by $`e^{-2\pi i k t}` is inverted by the rotation by $`e^{2\pi i k t}`. -/
 theorem windingRotationLoop_neg_comp (k : ℤ) (t : ℝ) :
     (windingRotationLoop E (-k) t).comp (windingRotationLoop E k t) =
       ContinuousLinearMap.id ℝ E := by
@@ -152,7 +159,7 @@ end Winding
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 /-- The full rotation preserves the inner product, so in particular the symplectic form
-`Im ⟪·, ·⟫`. -/
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`. -/
 theorem inner_rotationLoop_apply (t : I) (x y : E) :
     ⟪rotationLoop E t x, rotationLoop E t y⟫_ℂ = ⟪x, y⟫_ℂ := by
   rw [rotationLoop_apply, rotationLoop_apply, inner_smul_left, inner_smul_right, ← mul_assoc,

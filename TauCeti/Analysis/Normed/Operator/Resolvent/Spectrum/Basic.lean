@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Resolvent.Unbounded
 
+set_option doc.verso true
+
 /-!
 # Spectrum of a partial linear map
 
-The spectrum `LinearPMap.spectrum`, defined in
-`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic`, is closed when the continuous
+The spectrum {name}`LinearPMap.spectrum`, defined in
+{module}`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Basic`, is closed when the continuous
 endomorphism algebra has summable geometric series, in particular on Banach spaces.
 The comparison with Mathlib's algebraic spectrum for continuous, everywhere-defined operators
 is developed in that topological module.

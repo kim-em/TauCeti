@@ -12,8 +12,9 @@ set_option doc.verso true
 /-!
 # Optimal randomized constants on finite probability filtrations
 
-`TauCeti.UMD.betaRandom E true p` and `TauCeti.UMD.betaRandom E false p` are the least
-upper and lower randomized martingale bounds, respectively. Their tests range over finite
+For a Banach space $`E` and an exponent $`p`, {forward}`TauCeti.UMD.betaRandom` with flag
+{lean}`true` and with flag {lean}`false` gives the least upper and lower randomized martingale
+bounds, respectively. Their tests range over finite
 probability spaces with arbitrary atom masses, rather than only binary filtrations. A finite
 optimal constant is attained. Each constant decreases under finite representability, so the
 two one-sided estimates can be transported independently.

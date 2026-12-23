@@ -10,12 +10,15 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import Mathlib.Topology.Algebra.Group.Basic
 
+set_option doc.verso true
+
 /-!
 # The operator norm topology on linear isometry equivalences
 
 Give linear isometry equivalences the topology induced by their underlying continuous linear
 maps. This topology permits comparisons between orthogonal groups and groups of geometric
-isometries. The instance is scoped as `TauCeti.LinearIsometryEquivOperatorNorm`.
+isometries. The instance is scoped; enable it with
+{lit}`open scoped TauCeti.LinearIsometryEquivOperatorNorm`.
 
 In finite dimension, continuity of a family is equivalent to continuity at each vector.
 The linear isometry group of any normed space is a topological group.

@@ -8,35 +8,41 @@ module
 public import TauCeti.Analysis.Normed.Operator.Splitting.Family
 
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and ranges in continuous families of constant rank
 
-Let `A x : E →L[𝕜] F` be a family of operators between finite-dimensional spaces over a complete
-field, continuous on an open set `s` of a topological space, whose rank is the same at every
-point of `s`. Near each point `x₀ ∈ s` the kernels and the ranges of the family then move
-continuously: there are continuous families of injective operators, defined on a fixed model
-space, whose ranges are exactly `ker (A x)` (`exists_continuousOn_ker_parametrization`), and
-exactly `range (A x)` (`exists_continuousOn_range_parametrization`). The model spaces are the
-kernel and the range of `A x₀`.
+Let $`A(x)`, a continuous $`\mathbb{k}`-linear map from $`E` to $`F`, be a family of operators
+between finite-dimensional spaces over a complete field, continuous on an open set $`s` of a
+topological space, whose rank is the same at every point of $`s`. Near each point $`x_0 \in s` the
+kernels and the ranges of the family then move continuously: there are continuous families of
+injective operators, defined on a fixed model space, whose ranges are exactly $`\ker(A(x))`
+({forward (full := ContinuousLinearMap.exists_continuousOn_ker_parametrization)}`exists_continuousOn_ker_parametrization`),
+and exactly $`\operatorname{range}(A(x))`
+({forward (full := ContinuousLinearMap.exists_continuousOn_range_parametrization)}`exists_continuousOn_range_parametrization`).
+The model spaces are the kernel and the range of $`A x_0`.
 
-Both parametrizations come from one splitting. Choose a continuous projection `p` of `F` onto
-`range (A x₀)` and a continuous projection `q` of `E` onto `ker (A x₀)`. The pair
-`(p ∘ A x, q) : E → range (A x₀) × ker (A x₀)` is invertible at `x₀`, hence near `x₀`, with an
-inverse depending continuously on `x`
-(`ContinuousLinearMap.exists_isOpen_continuousOn_inverse_prod_comp`). Its inverse
-restricted to the second factor is the kernel section `ContinuousLinearMap.kerSection`, which
-parametrizes `ker (p ∘ A x)`; restricted to the first factor and followed by `A x`, it
-parametrizes a subspace of `range (A x)`. Constancy of the rank says exactly that these
-subspaces are `ker (A x)` and `range (A x)`, by counting dimensions. Without it the kernels may
-jump: the scalar family `x ↦ x` on `𝕜` has rank one except at the origin.
+Both parametrizations come from one splitting. Choose a continuous projection $`p` of $`F` onto
+$`\operatorname{range}(A(x_0))` and a continuous projection $`q` of $`E` onto $`\ker(A(x_0))`. The
+pair $`(p \circ A(x), q) : E \to \operatorname{range}(A(x_0)) \times \ker(A(x_0))` is invertible at
+$`x_0`, hence near $`x_0`, with an inverse depending continuously on $`x`
+({name}`ContinuousLinearMap.exists_isOpen_continuousOn_inverse_prod_comp`). Its inverse restricted
+to the second factor is the kernel section {name}`ContinuousLinearMap.kerSection`, which
+parametrizes $`\ker(p \circ A(x))`; restricted to the first factor and followed by $`A(x)`, it
+parametrizes a subspace of $`\operatorname{range}(A(x))`. Constancy of the rank says exactly that
+these subspaces are $`\ker(A(x))` and $`\operatorname{range}(A(x))`, by counting dimensions. Without
+it the kernels may jump: the scalar family $`x \mapsto x` on $`\mathbb{k}` has rank one except at
+the origin.
 
 These local parametrizations are the matrix computations behind the kernel and image bundles of a
-bundle map of constant rank, `TauCeti/Topology/VectorBundle/ConstantRank.lean`.
+bundle map of constant rank, {module -checked}`TauCeti.Topology.VectorBundle.ConstantRank`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 10.34,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 10.34,
   for the corresponding statement on smooth bundle homomorphisms of constant rank.
 -/
 
@@ -51,9 +57,10 @@ variable {𝕜 E F X : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   [TopologicalSpace X] {A : X → E →L[𝕜] F} {s : Set X} {x₀ : X}
 
-/-- **Kernels of a constant-rank family move continuously.** If `A` is continuous on an open set
-`s` and has the same rank at every point of `s`, then near each `x₀ ∈ s` there is a family of
-injective operators `κ x : ker (A x₀) →L[𝕜] E`, continuous in `x`, whose range is `ker (A x)`. -/
+/-- *Kernels of a constant-rank family move continuously.* If {lean}`A` is continuous on an open set
+{lean}`s` and has the same rank at every point of {lean}`s`, then near each $`x_0 \in s` there is a
+family of injective operators $`\kappa(x)` in {lean}`(A x₀).ker →L[𝕜] E`, continuous in $`x`, whose
+range is $`\ker(A(x))`. -/
 theorem exists_continuousOn_ker_parametrization (hA : ContinuousOn A s) (hs : IsOpen s)
     (hx₀ : x₀ ∈ s) (hrank : ∀ x ∈ s, finrank 𝕜 (A x).range = finrank 𝕜 (A x₀).range) :
     ∃ U ⊆ s, IsOpen U ∧ x₀ ∈ U ∧ ∃ κ : X → (A x₀).ker →L[𝕜] E, ContinuousOn κ U ∧
@@ -75,10 +82,10 @@ theorem exists_continuousOn_ker_parametrization (hA : ContinuousOn A s) (hs : Is
     have h := hrank x (hUs hx)
     omega
 
-/-- **Ranges of a constant-rank family move continuously.** If `A` is continuous on an open set
-`s` and has the same rank at every point of `s`, then near each `x₀ ∈ s` there is a family of
-injective operators `ρ x : range (A x₀) →L[𝕜] F`, continuous in `x`, whose range is
-`range (A x)`. -/
+/-- *Ranges of a constant-rank family move continuously.* If {lean}`A` is continuous on an open set
+{lean}`s` and has the same rank at every point of {lean}`s`, then near each $`x_0 \in s` there is a
+family of injective operators $`\rho(x)` in {lean}`(A x₀).range →L[𝕜] F`, continuous in $`x`, whose
+range is $`\operatorname{range}(A(x))`. -/
 theorem exists_continuousOn_range_parametrization (hA : ContinuousOn A s) (hs : IsOpen s)
     (hx₀ : x₀ ∈ s) (hrank : ∀ x ∈ s, finrank 𝕜 (A x).range = finrank 𝕜 (A x₀).range) :
     ∃ U ⊆ s, IsOpen U ∧ x₀ ∈ U ∧ ∃ ρ : X → (A x₀).range →L[𝕜] F, ContinuousOn ρ U ∧

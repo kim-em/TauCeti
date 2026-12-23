@@ -9,30 +9,33 @@ public import TauCeti.Analysis.Normed.Operator.RowCompact.BaseChange
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.FredholmDet
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszProjection.Basic
 public import TauCeti.RingTheory.PowerSeries.Entire.GoodZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficientwise base change of Fredholm series, resolvents and Riesz projectors
 
-Let `f : R →+* S` be a bounded unital homomorphism of complete ultrametric normed commutative
-rings, with `R` Tate (`TauCeti.NormedRing.IsTate R`), and let `u_S = u.mapCoeffs f hf` be the
-coefficientwise extension of an endomorphism `u` of the model space `C₀(I, R)`. The Fredholm
-series of `u_S` is the coefficientwise image of that of `u`, by continuity of `f` on the
-convergent principal-minor sums
-(`ContinuousLinearMap.IsRowCompact.charPowerSeries_map`).
+Let $`f` (a ring homomorphism from $`R` to $`S`) be a bounded unital homomorphism of complete
+ultrametric normed commutative rings, with $`R` Tate ({name}`TauCeti.NormedRing.IsTate` of $`R`),
+and let $`u_S`, the map {name}`ContinuousLinearMap.mapCoeffs` applied to $`u`, $`f` and $`hf`, be
+the coefficientwise extension of an endomorphism $`u` of the model space $`C_0(I, R)`. The Fredholm
+series of $`u_S` is the coefficientwise image of that of $`u`, by continuity of $`f` on the
+convergent principal-minor sums ({forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_map`).
 
-For row-compact `u` the whole spectral calculus at a scalar `a` follows, at the scalar `f a`:
+For row-compact $`u` the whole spectral calculus at a scalar $`a` follows, at the scalar $`f(a)`:
 
 * the values of the Hasse derivatives of the Fredholm series, hence the Fredholm determinant and
-  good zeros (`ContinuousLinearMap.IsRowCompact.fredholmDet_mapCoeffs`,
-  `ContinuousLinearMap.IsRowCompact.isGoodZero_charPowerSeries_mapCoeffs`);
+  good zeros ({forward}`ContinuousLinearMap.IsRowCompact.fredholmDet_mapCoeffs`,
+  {forward}`ContinuousLinearMap.IsRowCompact.isGoodZero_charPowerSeries_mapCoeffs`);
 * the coefficients of the Fredholm resolvent
-  (`ContinuousLinearMap.IsRowCompact.resolventCoeff_mapCoeffs`) and, when `S` is also Tate
-  (`TauCeti.NormedRing.IsTate S`), the values of its Hasse derivatives
-  (`ContinuousLinearMap.IsRowCompact.resolventHasseDerivAt_mapCoeffs`), since coefficient
+  ({forward}`ContinuousLinearMap.IsRowCompact.resolventCoeff_mapCoeffs`) and, when $`S` is also Tate
+  ({name}`TauCeti.NormedRing.IsTate` of $`S`), the values of its Hasse derivatives
+  ({forward}`ContinuousLinearMap.IsRowCompact.resolventHasseDerivAt_mapCoeffs`), since coefficient
   extension is a continuous ring homomorphism on endomorphisms;
-* when `S` is Tate, Riesz projections, which need no compactness at all
-  (`ContinuousLinearMap.IsRieszProjection.mapCoeffs`), and the explicit Riesz projector
-  (`ContinuousLinearMap.IsRowCompact.rieszProjection_mapCoeffs`).
+* when $`S` is Tate, Riesz projections, which need no compactness at all
+  ({forward}`ContinuousLinearMap.IsRieszProjection.mapCoeffs`), and the explicit Riesz projector
+  ({forward}`ContinuousLinearMap.IsRowCompact.rieszProjection_mapCoeffs`).
 
 This comparison allows coefficient rings without a common ground field and does not require
 Noetherianity, flatness or a completed tensor product. Over rings with nilpotents it retains the
@@ -40,9 +43,9 @@ coefficient information that evaluation at field-valued points would lose.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§3–7.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§3–7.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A.
 -/
 
@@ -76,8 +79,8 @@ section Spectral
 variable [DecidableEq I] [IsUltrametricDist R] [CompleteSpace R]
   {u : C₀(I, R) →L[R] C₀(I, R)}
 
-/-- The values at `f a` of the Hasse derivatives of the Fredholm series of the extension are the
-images of their values at `a`. -/
+/-- The values at {lean}`f a` of the Hasse derivatives of the Fredholm series of the extension are
+the images of their values at {lean}`a`. -/
 theorem IsRowCompact.evalAt_hasseDeriv_charPowerSeries_mapCoeffs (hu : u.IsRowCompact)
     (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖) (k : ℕ) (a : R) :
     (PowerSeries.hasseDeriv k (u.mapCoeffs f hf).matrixCoeff.charPowerSeries).evalAt (f a) =
@@ -88,7 +91,7 @@ theorem IsRowCompact.evalAt_hasseDeriv_charPowerSeries_mapCoeffs (hu : u.IsRowCo
   rw [hu.charPowerSeries_map f hf, PowerSeries.hasseDeriv_map,
     (hu.isEntire_charPowerSeries.hasseDeriv k).evalAt_map f hcont]
 
-/-- The value `H_u(a)` of the Fredholm series at a scalar commutes with bounded coefficient
+/-- The value $`H_u(a)` of the Fredholm series at a scalar commutes with bounded coefficient
 extension. -/
 theorem IsRowCompact.evalAt_charPowerSeries_mapCoeffs (hu : u.IsRowCompact)
     (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖) (a : R) :
@@ -96,15 +99,15 @@ theorem IsRowCompact.evalAt_charPowerSeries_mapCoeffs (hu : u.IsRowCompact)
       f (u.matrixCoeff.charPowerSeries.evalAt a) := by
   simpa using hu.evalAt_hasseDeriv_charPowerSeries_mapCoeffs f hf 0 a
 
-/-- **Bounded base change of the Fredholm determinant.** For row-compact `u`,
-`det (1 - u_S) = f (det (1 - u))`. -/
+/-- *Bounded base change of the Fredholm determinant.* For row-compact {lean}`u`,
+$`\det (1 - u_S) = f (\det (1 - u))`. -/
 theorem IsRowCompact.fredholmDet_mapCoeffs (hu : u.IsRowCompact)
     (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖) :
     (u.mapCoeffs f hf).fredholmDet = f u.fredholmDet := by
   simpa [fredholmDet_def] using hu.evalAt_charPowerSeries_mapCoeffs f hf 1
 
-/-- A good zero `a` of order `h` of the Fredholm series of a row-compact `u` gives the good zero
-`f a` of the same order of the Fredholm series of its extension. -/
+/-- A good zero {lean}`a` of order {lean}`h` of the Fredholm series of a row-compact {lean}`u` gives
+the good zero {lean}`f a` of the same order of the Fredholm series of its extension. -/
 theorem IsRowCompact.isGoodZero_charPowerSeries_mapCoeffs (hu : u.IsRowCompact)
     (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖) {a : R} {h : ℕ}
     (ha : u.matrixCoeff.charPowerSeries.IsGoodZero a h) :
@@ -125,9 +128,9 @@ theorem IsRowCompact.resolventCoeff_mapCoeffs (hu : u.IsRowCompact)
 
 variable [TauCeti.NormedRing.IsTate S]
 
-/-- **Bounded base change of the Fredholm resolvent.** For row-compact `u`, the value at `f a` of
-the `k`-th Hasse derivative of the Fredholm resolvent of the extension is the extension of its
-value at `a`. -/
+/-- *Bounded base change of the Fredholm resolvent.* For row-compact {lean}`u`, the value at
+{lean}`f a` of the {lean}`k`-th Hasse derivative of the Fredholm resolvent of the extension is the
+extension of its value at {lean}`a`. -/
 theorem IsRowCompact.resolventHasseDerivAt_mapCoeffs (hu : u.IsRowCompact)
     (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖) (k : ℕ) (a : R) :
     (u.mapCoeffs f hf).resolventHasseDerivAt k (f a) =
@@ -136,16 +139,16 @@ theorem IsRowCompact.resolventHasseDerivAt_mapCoeffs (hu : u.IsRowCompact)
   simpa [hu.resolventCoeff_mapCoeffs] using
     (hu.hasSum_resolventHasseDerivAt k a).mapCoeffs f hf
 
-/-- The value `V(a)` of the Fredholm resolvent of a row-compact operator commutes with bounded
+/-- The value $`V(a)` of the Fredholm resolvent of a row-compact operator commutes with bounded
 coefficient extension. -/
 theorem IsRowCompact.resolventAt_mapCoeffs (hu : u.IsRowCompact)
     (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖) (a : R) :
     (u.mapCoeffs f hf).resolventAt (f a) = (u.resolventAt a).mapCoeffs f hf := by
   simpa using hu.resolventHasseDerivAt_mapCoeffs f hf 0 a
 
-/-- **Bounded base change of the Riesz projector.** If `ΔʰH_u(a)` is a unit, the Riesz projector
-of the extension of a row-compact `u` at `f a` is the extension of the Riesz projector of `u`
-at `a`. -/
+/-- *Bounded base change of the Riesz projector.* If $`\Delta^hH_u(a)` is a unit, the Riesz
+projector of the extension of a row-compact {lean}`u` at {lean}`f a` is the extension of the Riesz
+projector of {lean}`u` at {lean}`a`. -/
 theorem IsRowCompact.rieszProjection_mapCoeffs (hu : u.IsRowCompact)
     (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖) {a : R} {h : ℕ}
     (hc : IsUnit ((PowerSeries.hasseDeriv h u.matrixCoeff.charPowerSeries).evalAt a)) :
@@ -156,9 +159,9 @@ theorem IsRowCompact.rieszProjection_mapCoeffs (hu : u.IsRowCompact)
 
 end Spectral
 
-/-- **Riesz projections under bounded base change.** The coefficientwise extension of a Riesz
-projection of `u` at `a` of order `h` is a Riesz projection of the extension of `u` at `f a` of
-the same order. No compactness is needed. -/
+/-- *Riesz projections under bounded base change.* The coefficientwise extension of a Riesz
+projection of {lean}`u` at {lean}`a` of order {lean}`h` is a Riesz projection of the extension of
+{lean}`u` at {lean}`f a` of the same order. No compactness is needed. -/
 theorem IsRieszProjection.mapCoeffs [TauCeti.NormedRing.IsTate S]
     {u E : C₀(J, R) →L[R] C₀(J, R)} {a : R} {h : ℕ} (hE : IsRieszProjection u a h E)
     (f : R →+* S) (hf : ∃ C : ℝ≥0, ∀ r, ‖f r‖ ≤ C * ‖r‖) :

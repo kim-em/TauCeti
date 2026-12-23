@@ -16,37 +16,45 @@ import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Analysis.Normed.Lp.PiLp.Holder
 import TauCeti.Analysis.Normed.Order.Lattice.Supremum
 import TauCeti.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Lattice `ℓᵖ` sums of finitely many vectors
+# Lattice $`\mathcal{l}^p` sums of finitely many vectors
 
-For `1 ≤ p < ∞`, the expression `(∑ i, |xᵢ| ^ p) ^ (1 / p)` of finitely many vectors of a vector
-lattice has no pointwise meaning. It is defined instead through the duality between `ℓᵖ` and
-`ℓ^q` for the conjugate exponent `q = p.conjExponent`: `TauCeti.LatticePower p x y` says that `y`
-is the least upper bound of the combinations `∑ i, b i • x i` over real coefficients `b` in the
-unit ball of `ℓ^q`. In `ℝ`, or pointwise in a space of functions, this least upper bound is the
-`ℓᵖ` norm `‖(xᵢ)ᵢ‖ₚ` of the family `x` itself, by Hölder's inequality and its norming form.
+For $`1 \le p < \infty`, the expression $`\left(\sum_i |x_i|^p\right)^{1/p}` of finitely many
+vectors of a vector lattice has no pointwise meaning. It is defined instead through the duality
+between $`\mathcal{l}^p` and $`\mathcal{l}^q` for the conjugate exponent $`q` =
+{name}`ENNReal.conjExponent` of $`p`: {forward}`TauCeti.LatticePower` applied to $`p`, $`x`, $`y`
+says that $`y` is the least upper bound of the combinations $`\sum_i b_i x_i` over real coefficients
+$`b` in the unit ball of $`\mathcal{l}^q`. In $`\mathbb{R}`, or pointwise in a space of functions,
+this least upper bound is the $`\mathcal{l}^p` norm $`\|(x_i)_i\|_p` of the family $`x` itself, by
+Hölder's inequality and its norming form.
 
 ## Main results
 
-* `TauCeti.existsUnique_latticePower`: in a real Banach lattice every finite family has a unique
-  lattice `ℓᵖ` sum, for every exponent `p`. Finite nets in the compact coefficient ball give finite
-  suprema that differ by at most the mesh times `∑ i, |xᵢ|`, and these converge.
-* `TauCeti.continuousMap_latticePower`: for `1 ≤ p`, a linear lattice homomorphism `J` from
-  `C(S, ℝ)` sends the pointwise `ℓᵖ` norm `t ↦ ‖(fᵢ t)ᵢ‖ₚ` to the lattice `ℓᵖ` sum of the images
-  `J fᵢ`.
+* {forward}`TauCeti.existsUnique_latticePower`: in a real Banach lattice every finite family has a
+  unique lattice $`\mathcal{l}^p` sum, for every exponent $`p`. Finite nets in the compact
+  coefficient ball give finite suprema that differ by at most the mesh times $`\sum_i |x_i|`, and
+  these converge.
+* {forward}`TauCeti.continuousMap_latticePower`: for $`1 \le p`, a linear lattice homomorphism $`J`
+  from $`C(S, \mathbb{R})` sends the pointwise $`\mathcal{l}^p` norm $`t \mapsto \|(f_i(t))_i\|_p`
+  to the lattice $`\mathcal{l}^p` sum of the images $`J f_i`.
 
-The exponent enters only through the coefficient ball, so the predicate is defined for every `p`
-but is the power expression above only for `1 ≤ p < ∞`. For `p ≤ 1` the conjugate exponent is `∞`,
-so `LatticePower p` agrees with `LatticePower 1`: below one we use the `ℓ¹` sum `∑ i, |xᵢ|` as a
-convention, not the quasi-norm expression. At `p = ∞` the coefficient ball is the `ℓ¹` ball, and
-the lattice `ℓ^∞` sum is the finite supremum `⨆ i, |xᵢ|`.
+The exponent enters only through the coefficient ball, so the predicate is defined for every $`p`
+but is the power expression above only for $`1 \le p < \infty`. For $`p \le 1` the conjugate
+exponent is $`\infty`, so {forward}`TauCeti.LatticePower` at $`p` agrees with
+{forward}`TauCeti.LatticePower` at $`1`: below one we use the $`\mathcal{l}^1` sum $`\sum_i |x_i|`
+as a convention, not the quasi-norm expression. At $`p = \infty` the coefficient ball is the
+$`\mathcal{l}^1` ball, and the lattice $`\mathcal{l}^{\infty}` sum is the finite supremum
+$`\sup_i |x_i|`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume II,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume II,
   Appendix F.1.
-* J. Lindenstrauss and L. Tzafriri, *Classical Banach Spaces II*, Section 1.d.
+* J. Lindenstrauss and L. Tzafriri, _Classical Banach Spaces II_, Section 1.d.
 -/
 
 public section
@@ -63,49 +71,51 @@ section Defs
 
 variable [AddCommMonoid E] [Module ℝ E] [PartialOrder E]
 
-/-- `LatticePower p x y` says that `y` is the lattice `ℓᵖ` sum of the finite family `x`: the least
-upper bound of the combinations `∑ i, b i • x i` over real coefficients `b` in the closed unit ball
-of `ℓ^q`, for the conjugate exponent `q = p.conjExponent`. For `1 ≤ p < ∞` this is the lattice
-expression `(∑ i, |xᵢ| ^ p) ^ (1 / p)`; at `p = ∞` it is `⨆ i, |xᵢ|`, and for `p < 1` it is, by
-convention, the `ℓ¹` sum `∑ i, |xᵢ|`. -/
+/-- {lean}`LatticePower p x y` says that {lean}`y` is the lattice $`\mathcal{l}^p` sum of the finite
+family {lean}`x`: the least upper bound of the combinations $`\sum_i b_i x_i` over real coefficients
+$`b` in the closed unit ball of $`\mathcal{l}^q`, for the conjugate exponent $`q` =
+{name}`ENNReal.conjExponent` of $`p`. For $`1 \le p < \infty` this is the lattice expression
+$`\left(\sum_i |x_i|^p\right)^{1/p}`; at $`p = \infty` it is $`\sup_i |x_i|`, and for $`p < 1` it
+is, by convention, the $`\mathcal{l}^1` sum $`\sum_i |x_i|`. -/
 def LatticePower (p : ℝ≥0∞) (x : ι → E) (y : E) : Prop :=
   IsLUB ((fun b : ι → ℝ ↦ ∑ i, b i • x i) '' {b | ‖WithLp.toLp p.conjExponent b‖ ≤ 1}) y
 
 variable {p : ℝ≥0∞} {x : ι → E} {y : E}
 
-/-- The lattice `ℓᵖ` sum dominates every combination with coefficients in the unit ball of `ℓ^q`,
-and is below every vector that does. -/
+/-- The lattice $`\mathcal{l}^p` sum dominates every combination with coefficients in the unit ball
+of $`\mathcal{l}^q`, and is below every vector that does. -/
 theorem latticePower_iff : LatticePower p x y ↔
     (∀ b : ι → ℝ, ‖WithLp.toLp p.conjExponent b‖ ≤ 1 → ∑ i, b i • x i ≤ y) ∧
       ∀ u, (∀ b : ι → ℝ, ‖WithLp.toLp p.conjExponent b‖ ≤ 1 → ∑ i, b i • x i ≤ u) → y ≤ u := by
   simp only [LatticePower, IsLUB, IsLeast, mem_upperBounds, mem_lowerBounds, Set.forall_mem_image,
     Set.mem_ofPred_eq]
 
-/-- A lattice `ℓᵖ` sum dominates every combination with coefficients in the unit ball of `ℓ^q`. -/
+/-- A lattice $`\mathcal{l}^p` sum dominates every combination with coefficients in the unit ball of
+$`\mathcal{l}^q`. -/
 theorem LatticePower.sum_smul_le (h : LatticePower p x y) {b : ι → ℝ}
     (hb : ‖WithLp.toLp p.conjExponent b‖ ≤ 1) : ∑ i, b i • x i ≤ y :=
   (latticePower_iff.1 h).1 b hb
 
-/-- A lattice `ℓᵖ` sum is below every common upper bound of the combinations with coefficients in
-the unit ball of `ℓ^q`. -/
+/-- A lattice $`\mathcal{l}^p` sum is below every common upper bound of the combinations with
+coefficients in the unit ball of $`\mathcal{l}^q`. -/
 theorem LatticePower.le_of_forall_sum_smul_le (h : LatticePower p x y) {u : E}
     (hu : ∀ b : ι → ℝ, ‖WithLp.toLp p.conjExponent b‖ ≤ 1 → ∑ i, b i • x i ≤ u) : y ≤ u :=
   (latticePower_iff.1 h).2 u hu
 
-/-- A lattice `ℓᵖ` sum is nonnegative. -/
+/-- A lattice $`\mathcal{l}^p` sum is nonnegative. -/
 theorem LatticePower.nonneg (h : LatticePower p x y) : 0 ≤ y := by
   simpa using h.sum_smul_le (b := 0) (by simp)
 
-/-- A finite family has at most one lattice `ℓᵖ` sum. -/
+/-- A finite family has at most one lattice $`\mathcal{l}^p` sum. -/
 theorem LatticePower.unique {y' : E} (h : LatticePower p x y) (h' : LatticePower p x y') :
     y = y' :=
   IsLUB.unique h h'
 
 end Defs
 
-/-- **Existence of lattice `ℓᵖ` sums.** In a real Banach lattice every finite family `x` has a
-unique lattice `ℓᵖ` sum, for every exponent `p`; for `1 ≤ p < ∞` this is the lattice expression
-`(∑ i, |xᵢ| ^ p) ^ (1 / p)`. -/
+/-- *Existence of lattice $`\mathcal{l}^p` sums.* In a real Banach lattice every finite family
+{lean}`x` has a unique lattice $`\mathcal{l}^p` sum, for every exponent {lean}`p`; for
+$`1 \le p < \infty` this is the lattice expression $`\left(\sum_i |x_i|^p\right)^{1/p}`. -/
 theorem existsUnique_latticePower [NormedAddCommGroup E] [Lattice E] [IsOrderedAddMonoid E]
     [HasSolidNorm E] [NormedSpace ℝ E] [IsOrderedModule ℝ E] [CompleteSpace E]
     (p : ℝ≥0∞) (x : ι → E) : ∃! y, LatticePower p x y := by
@@ -132,9 +142,10 @@ variable {S : Type*} [TopologicalSpace S] [AddCommGroup E] [Lattice E] [IsOrdere
 variable [TopologicalSpace E] [SeparatelyContinuousAdd E] [ContinuousSMul ℝ E]
   [ClosedIciTopology E]
 
-/-- **Lattice `ℓᵖ` sums under lattice homomorphisms from `C(S, ℝ)`.** For `1 ≤ p`, a linear map
-`J` from `C(S, ℝ)` that commutes with absolute values sends the pointwise `ℓᵖ` norm
-`g t = ‖(fᵢ t)ᵢ‖ₚ` of finitely many continuous functions to the lattice `ℓᵖ` sum of the `J fᵢ`. -/
+/-- *Lattice $`\mathcal{l}^p` sums under lattice homomorphisms from $`C(S, \mathbb{R})`.* For
+$`1 \le p`, a linear map {lean}`J` from $`C(S, \mathbb{R})` that commutes with absolute values sends
+the pointwise $`\mathcal{l}^p` norm $`g(t) = \|(f_i(t))_i\|_p` of finitely many continuous functions
+to the lattice $`\mathcal{l}^p` sum of the $`J f_i`. -/
 theorem continuousMap_latticePower {p : ℝ≥0∞} (hp : 1 ≤ p) (J : C(S, ℝ) →ₗ[ℝ] E)
     (hJ : ∀ f, J |f| = |J f|) (f : ι → C(S, ℝ)) (g : C(S, ℝ))
     (hg : ∀ t, g t = ‖WithLp.toLp p fun i ↦ f i t‖) :

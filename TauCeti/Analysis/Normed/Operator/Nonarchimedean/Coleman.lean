@@ -12,56 +12,62 @@ public import TauCeti.RingTheory.Polynomial.Resultant.Coleman
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Resolvent
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral mapping for Fredholm determinants under polynomials and entire functions
 
-Let `R` be a complete ultrametric normed commutative ring with `‖1‖ = 1` and Tate scalars, and
-let `u` be a row-compact endomorphism of the model space `C₀(I, R)`. For a polynomial `B` with
-`B(0) = 0`, the operator `B(u)` is row compact, and its Fredholm determinant is obtained from that
-of `u` by Coleman's transform:
+Let $`R` be a complete ultrametric normed commutative ring with $`\|1\| = 1` and Tate scalars, and
+let $`u` be a row-compact endomorphism of the model space $`C_0(I, R)`. For a polynomial $`B` with
+$`B(0) = 0`, the operator $`B(u)` is row compact, and its Fredholm determinant is obtained from that
+of $`u` by Coleman's transform:
 
-`det (1 - T B(u)) = D(B, det (1 - T u))`
-(`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_aeval`).
+$`\det(1 - T\,B(u)) = D(B, \det(1 - T\,u))`
+({forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_aeval`).
 
-The right side `Polynomial.colemanDSeries B F` depends only on the power series `F`, not on `u`
-or its eigenvalues, so the Fredholm determinant of `B(u)` is determined by that of `u`. Over a
-field, if `det (1 - T u) = ∏ (1 - αᵢ T)` the identity reads `det (1 - T B(u)) = ∏ (1 - B(αᵢ) T)`:
-the nonzero eigenvalues `αᵢ` of `u` are replaced by the `B(αᵢ)`. The hypothesis `B(0) = 0` is
-needed: on an infinite model space `B(u)` is row compact only if `B(0) = 0`
-(`ContinuousLinearMap.IsRowCompact.isRowCompact_evalAt_iff_constantCoeff_eq_zero`).
+The right side {name}`Polynomial.colemanDSeries` applied to $`B` and $`F` depends only on the power
+series $`F`, not on $`u` or its eigenvalues, so the Fredholm determinant of $`B(u)` is determined by
+that of $`u`. Over a field, if $`\det(1 - T\,u) = \prod (1 - \alpha_i T)` the identity reads
+$`\det(1 - T\,B(u)) = \prod (1 - B(\alpha_i) T)`: the nonzero eigenvalues $`\alpha_i` of $`u` are
+replaced by the $`B(\alpha_i)`. The hypothesis $`B(0) = 0` is needed: on an infinite model space
+$`B(u)` is row compact only if $`B(0) = 0`
+({name}`ContinuousLinearMap.IsRowCompact.isRowCompact_evalAt_iff_constantCoeff_eq_zero`).
 
-The proof first treats an output truncation `π_S ∘ u` to a finite set `S` of coordinates. Since
-`B(0) = 0`, the rows of `B(π_S ∘ u)` outside `S` vanish, and its block on `S` is `B(A)` for the
-block `A` of `u` on `S` (`ContinuousLinearMap.submatrix_matrixCoeff_aeval_indicatorCLM_comp`).
-So its determinant is `det (1 - T B(A))`
-(`ContinuousLinearMap.charPowerSeries_matrixCoeff_aeval_indicatorCLM_comp`), which is the finite
-transform of `det (1 - T A)` (`Matrix.colemanDBounded_charpolyRev`). The general case follows by
-letting `S` grow: `B(π_S ∘ u)` converges to `B(u)` in operator norm, each Fredholm coefficient is
-continuous in operator norm on row-compact operators, and each coefficient of Coleman's transform
-is continuous for coefficientwise convergence (`Polynomial.continuous_coeff_colemanDSeries`).
+The proof first treats an output truncation $`\pi_S \circ u` to a finite set $`S` of coordinates.
+Since $`B(0) = 0`, the rows of $`B(\pi_S \circ u)` outside $`S` vanish, and its block on $`S` is
+$`B(A)` for the block $`A` of $`u` on $`S`
+({name}`ContinuousLinearMap.submatrix_matrixCoeff_aeval_indicatorCLM_comp`). So its determinant is
+$`\det(1 - T\,B(A))`
+({name}`ContinuousLinearMap.charPowerSeries_matrixCoeff_aeval_indicatorCLM_comp`), which is the
+finite transform of $`\det(1 - T(A))` ({name}`Matrix.colemanDBounded_charpolyRev`). The general case
+follows by letting $`S` grow: $`B(\pi_S \circ u)` converges to $`B(u)` in operator norm, each
+Fredholm coefficient is continuous in operator norm on row-compact operators, and each coefficient
+of Coleman's transform is continuous for coefficientwise convergence
+({name}`Polynomial.continuous_coeff_colemanDSeries`).
 
-The same identity holds for an entire series `B` with `B(0) = 0`, with `B(u) = Σ bₘ uᵐ` the
-norm-convergent evaluation `PowerSeries.evalAt` in the operator algebra and the entire transform
-`PowerSeries.colemanDEntire` on the right
-(`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_evalAt`). Here the polynomials are
-the truncations of `B`: their values at `u` converge to `B(u)` in operator norm
-(`PowerSeries.IsEntire.tendsto_aeval_trunc`), and their polynomial-input transforms converge
-coefficientwise to the entire transform (`PowerSeries.tendsto_coeff_colemanDSeries_trunc`).
+The same identity holds for an entire series $`B` with $`B(0) = 0`, with $`B(u) = \Sigma b_m u^m`
+the norm-convergent evaluation {name}`PowerSeries.evalAt` in the operator algebra and the entire
+transform {name}`PowerSeries.colemanDEntire` on the right
+({forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_evalAt`). Here the
+polynomials are the truncations of $`B`: their values at $`u` converge to $`B(u)` in operator norm
+({name}`PowerSeries.IsEntire.tendsto_aeval_trunc`), and their polynomial-input transforms converge
+coefficientwise to the entire transform ({name}`PowerSeries.tendsto_coeff_colemanDSeries_trunc`).
 
 ## Main results
 
-* `ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_aeval`: spectral mapping
-  `det (1 - T B(u)) = D(B, det (1 - T u))` for a polynomial `B`.
-* `ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_evalAt`: spectral mapping for an
-  entire series `B`.
+* {forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_aeval`: spectral mapping
+  $`\det(1 - T\,B(u)) = D(B, \det(1 - T\,u))` for a polynomial $`B`.
+* {forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_evalAt`: spectral mapping
+  for an entire series $`B`.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A3.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §5.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §5.
 -/
 
 public section
@@ -79,9 +85,9 @@ variable [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
   [TauCeti.NormedRing.IsTate R] {u : C₀(I, R) →L[R] C₀(I, R)}
 
 open scoped PowerSeries.WithPiTopology in
-/-- **Spectral mapping for Fredholm determinants.** If `u` is a row-compact endomorphism of a model
-space and `B` is a polynomial with `B(0) = 0`, the Fredholm determinant of `B(u)` is Coleman's
-transform of that of `u`: `det (1 - T B(u)) = D(B, det (1 - T u))`. -/
+/-- *Spectral mapping for Fredholm determinants.* If {lean}`u` is a row-compact endomorphism of a
+model space and {lean}`B` is a polynomial with $`B(0) = 0`, the Fredholm determinant of $`B(u)` is
+Coleman's transform of that of {lean}`u`: $`\det(1 - T\,B(u)) = D(B, \det(1 - T\,u))`. -/
 theorem IsRowCompact.charPowerSeries_matrixCoeff_aeval (hu : u.IsRowCompact) {B : R[X]}
     (hB0 : B.coeff 0 = 0) :
     (Polynomial.aeval u B).matrixCoeff.charPowerSeries =
@@ -114,9 +120,10 @@ theorem IsRowCompact.charPowerSeries_matrixCoeff_aeval (hu : u.IsRowCompact) {B 
     colemanDSeries_coe_of_natDegree_le hB0 (Matrix.natDegree_charpolyRev_le _),
     Matrix.colemanDBounded_charpolyRev _ le_rfl]
 
-/-- **Spectral mapping for Fredholm determinants under entire functions.** If `u` is a row-compact
-endomorphism of a model space and `B` is an entire series with `B(0) = 0`, the Fredholm determinant
-of `B(u)` is Coleman's entire transform of that of `u`: `det (1 - T B(u)) = D(B, det (1 - T u))`. -/
+/-- *Spectral mapping for Fredholm determinants under entire functions.* If {lean}`u` is a
+row-compact endomorphism of a model space and {lean}`B` is an entire series with $`B(0) = 0`, the
+Fredholm determinant of $`B(u)` is Coleman's entire transform of that of {lean}`u`:
+$`\det(1 - T\,B(u)) = D(B, \det(1 - T\,u))`. -/
 theorem IsRowCompact.charPowerSeries_matrixCoeff_evalAt (hu : u.IsRowCompact) {B : R⟦X⟧}
     (hB : B.IsEntire) (hB0 : PowerSeries.constantCoeff B = 0) :
     (B.evalAt u).matrixCoeff.charPowerSeries =

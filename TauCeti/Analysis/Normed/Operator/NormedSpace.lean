@@ -7,12 +7,14 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 
+set_option doc.verso true
+
 /-!
 # Operator norms for nested continuous linear maps
 
 The Gram operator involves several layers of continuous linear maps. Instance search for
 the topology and norm of these types may fail when each layer must independently recover
-its operator norm and scalar action. The `TauCeti.OperatorNorm` scope gives direct
+its operator norm and scalar action. The {forward}`TauCeti.OperatorNorm` scope gives direct
 instances whose definitions reduce to the canonical Mathlib constructions, including when
 used with lemmas about Fréchet derivatives in another module.
 -/

@@ -14,38 +14,41 @@ import TauCeti.Analysis.Normed.Module.Dual.Reflexive.James
 import TauCeti.Analysis.Normed.Module.WeakDual.SeqCompact
 import TauCeti.Analysis.Normed.Module.WeakSpace.Bounded
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # James's triangular obstruction to weak compactness
 
-A bounded set `A` in a Banach space which is not relatively weakly compact admits a sequence
-`x` in `A` and a sequence `f` in the dual unit ball with `f i (x j) = 0` for `j < i` and
-`θ ≤ re (f i (x j))` for `i ≤ j`, for some fixed `θ > 0`. The construction adapts the
-Hahn–Banach and Helly argument of
-`TauCeti.exists_seq_dual_triangular_of_not_surjective_inclusionInDoubleDual` for the unit ball.
-Here the vectors must lie in the prescribed set, so we approximate a weak-star bidual cluster
+A bounded set $`A` in a Banach space which is not relatively weakly compact admits a sequence $`x`
+in $`A` and a sequence $`f` in the dual unit ball with $`f_i(x_j) = 0` for $`j < i` and
+$`\theta \le \operatorname{re}(f_i(x_j))` for $`i \le j`, for some fixed $`\theta > 0`. The
+construction adapts the Hahn–Banach and Helly argument of
+{name}`TauCeti.exists_seq_dual_triangular_of_not_surjective_inclusionInDoubleDual` for the unit
+ball. Here the vectors must lie in the prescribed set, so we approximate a weak-star bidual cluster
 point rather than interpolate its values exactly.
 
-If all functionals attain their real-part suprema on `A`, **no subsequence** of these
-functionals can converge pointwise on `A` to a continuous linear functional. Attainment
+If all functionals attain their real-part suprema on $`A`, *no subsequence* of these
+functionals can converge pointwise on $`A` to a continuous linear functional. Attainment
 itself implies boundedness, by uniform boundedness on the dual. For the contradiction, subtract
-the putative limit, which vanishes on the vectors `x j`. The triangular bounds persist, so
-Simons's inequality gives a point of `A` where the real parts stay away from zero infinitely
+the putative limit, which vanishes on the vectors $`x_j`. The triangular bounds persist, so
+Simons's inequality gives a point of $`A` where the real parts stay away from zero infinitely
 often. This yields James's compactness theorem for norm-separable sets, without separability
-of the ambient space (`TauCeti.james_of_isSeparable`).
+of the ambient space ({forward}`TauCeti.james_of_isSeparable`).
 
 ## References
 
-* R. C. James, *Weakly compact sets*, Trans. Amer. Math. Soc. **113** (1964), 129–140.
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.9.
-* Warren B. Moors and Samuel J. White, *James' weak compactness theorem: an exposition*,
+* R. C. James, _Weakly compact sets_, Trans. Amer. Math. Soc. *113* (1964), 129–140.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.9.
+* Warren B. Moors and Samuel J. White, _James' weak compactness theorem: an exposition_,
   [arXiv:1705.06406](https://arxiv.org/abs/1705.06406), Theorem 3.9, Parts I–III
   (weak-star approximation, passage to a subsequence and subtraction of the limit).
-* Marianne Morillon, *A new proof of James' sup theorem*,
+* Marianne Morillon, _A new proof of James' sup theorem_,
   [arXiv:math/0505176](https://arxiv.org/abs/math/0505176), §2.1, Lemma 1 and Corollary 2
   (Simons's inequality for triangular sequences and the separable case; here we use
   subsequences rather than convex blocks and work on a bounded set rather than the unit ball).
-* S. Simons, *A convergence theorem with boundary*, Pacific J. Math. **40** (1972), 703–708.
+* S. Simons, _A convergence theorem with boundary_, Pacific J. Math. *40* (1972), 703–708.
 -/
 
 public section
@@ -56,7 +59,7 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] {A : Set E}
 
-/-- **James's triangular construction** for bounded sets. Failure of relative weak compactness
+/-- *James's triangular construction* for bounded sets. Failure of relative weak compactness
 produces a triangular array with a uniform positive lower bound on and above the diagonal.
 Neither convexity nor closedness of the set is required. -/
 theorem exists_seq_dual_triangular_of_not_isCompact_closure_toWeakSpace [CompleteSpace E]
@@ -102,8 +105,8 @@ theorem exists_seq_dual_triangular_of_not_isCompact_closure_toWeakSpace [Complet
   · exact (hr i j hij).1.le
 
 /-- On a set where every functional attains its real-part supremum, if uniformly bounded
-functionals have real parts at least `θ` on and above the diagonal, then at some point
-of the set their real parts exceed `r < θ` infinitely often. -/
+functionals have real parts at least {lean}`θ` on and above the diagonal, then at some point
+of the set their real parts exceed $`r < \theta` infinitely often. -/
 theorem exists_mem_frequently_lt_re_apply_of_dual_triangular
     (hmax : ∀ g : StrongDual 𝕜 E, ∃ a ∈ A, IsMaxOn (fun y ↦ re (g y)) A a)
     {x : ℕ → E} {f : ℕ → StrongDual 𝕜 E} {C θ r : ℝ} (hx : ∀ j, x j ∈ A)
@@ -158,7 +161,7 @@ theorem isCompact_closure_toWeakSpace_of_tendsto_subseq_of_forall_exists_isMaxOn
     simpa [comp_def] using (continuous_re.tendsto _).comp (tendsto_sub_nhds_zero_iff.mpr (hg a ha))
   exact hfreq <| (ht.eventually (ge_mem_nhds (half_pos hθ))).mono fun _ hi ↦ not_lt.mpr hi
 
-/-- **James's compactness theorem for separable sets.** A nonempty norm-closed
+/-- *James's compactness theorem for separable sets.* A nonempty norm-closed
 real-convex separable set in a real or complex Banach space is weakly compact exactly when
 every continuous linear functional attains its real-part supremum on the set. -/
 theorem james_of_isSeparable [CompleteSpace E] [Module ℝ E] [IsScalarTower ℝ 𝕜 E]

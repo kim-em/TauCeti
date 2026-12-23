@@ -9,6 +9,8 @@ public import TauCeti.Topology.Algebra.Module.LinearPMap.GraphCore
 public import Mathlib.Analysis.Normed.Group.Uniform
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
 
+set_option doc.verso true
+
 /-!
 # Norm comparison on a graph core
 

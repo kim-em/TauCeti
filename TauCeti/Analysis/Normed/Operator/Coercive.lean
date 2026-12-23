@@ -8,29 +8,34 @@ module
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of coercive bilinear forms
 
-`IsCoercive.apply_self_pos` extracts the strict diagonal positivity argument shared by
-`TauCeti.coerciveRiemannianMetric` and `IsCoercive.pos_of_forall_apply_eq_smul_inner`.
-It requires neither symmetry nor finite dimension. In particular a coercive form has trivial
-adjoint kernel (`IsCoercive.ker_flip_eq_bot`), so the compatibility condition of the Fredholm
-alternative for a coercive form is vacuous.
-Operator-norm convergence to a coercive form also gives eventual uniform multiplicative
-comparison of square roots of diagonal values along any filter. The varying forms need
-not be symmetric or coercive.
+{forward}`IsCoercive.apply_self_pos` extracts the strict diagonal positivity argument shared by
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Coercive")}`TauCeti.coerciveRiemannianMetric`
+and
+{name (scope := "TauCeti.Analysis.InnerProductSpace.Variational.Spectrum")}`IsCoercive.pos_of_forall_apply_eq_smul_inner`.
+It requires neither symmetry nor finite dimension. In particular a coercive form has trivial adjoint
+kernel ({forward}`IsCoercive.ker_flip_eq_bot`), so the compatibility condition of the Fredholm
+alternative for a coercive form is vacuous. Operator-norm convergence to a coercive form also gives
+eventual uniform multiplicative comparison of square roots of diagonal values along any filter. The
+varying forms need not be symmetric or coercive.
 
-The pointwise Céa estimate `LinearMap.norm_sub_le_div_mul_norm_sub` bounds the error of a
+The pointwise Céa estimate {forward}`LinearMap.norm_sub_le_div_mul_norm_sub` bounds the error of a
 Galerkin approximation for a coercive bilinear form on a seminormed space.
-`LinearMap.norm_map_sub_le_div_mul_norm_map_sub` measures the error through a map `T`, as in
-`‖T (u - w)‖ ≤ M / C * ‖T (u - v)‖`, for a form coercive and bounded in `‖T ·‖`.
+{forward}`LinearMap.norm_map_sub_le_div_mul_norm_map_sub` measures the error through a map $`T`, as
+in $`\|T (u - w)\| \le M / C \cdot \|T (u - v)\|`, for a form coercive and bounded in
+$`\|T \cdot\|`.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 7.22 and
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 7.22 and
   Corollary 7.24, for the metric comparison motivating the square-root bounds.
-* J. Céa, *Approximation variationnelle des problèmes aux limites*, Ann. Inst. Fourier 14 (1964),
+* J. Céa, _Approximation variationnelle des problèmes aux limites_, Ann. Inst. Fourier 14 (1964),
   345–444.
 -/
 
@@ -49,9 +54,9 @@ theorem apply_self_pos (hB : IsCoercive B) {v : E} (hv : v ≠ 0) : 0 < B v v :=
   obtain ⟨c, hc, h⟩ := hB
   exact (mul_pos (mul_pos hc (norm_pos_iff.mpr hv)) (norm_pos_iff.mpr hv)).trans_le (h v)
 
-/-- **A coercive form has trivial adjoint kernel**: the only `w` with `B(v, w) = 0` for every `v`
-is `w = 0`. Coercivity constrains only the diagonal values `B(w, w)`, which `B` shares with its
-transpose `B.flip`. -/
+/-- *A coercive form has trivial adjoint kernel*: the only $`w` with $`B(v, w) = 0` for every $`v`
+is $`w = 0`. Coercivity constrains only the diagonal values $`B(w, w)`, which {lean}`B` shares with
+its transpose {lean}`B.flip`. -/
 theorem ker_flip_eq_bot (hB : IsCoercive B) : B.flip.ker = ⊥ :=
   (Submodule.eq_bot_iff _).2 fun w hw => by_contra fun h => (hB.apply_self_pos h).ne' <| by
     rw [LinearMap.mem_ker, ContinuousLinearMap.coe_coe] at hw
@@ -103,13 +108,14 @@ end IsCoercive
 
 namespace LinearMap
 
-/-- **Céa's lemma, with the error measured through a map.** Let `B` be a bilinear form on `E` and
-`T : E → F` a map into a seminormed group, with `B x y ≤ M ‖T x‖ ‖T y‖` and
-`C ‖T x‖² ≤ B x x` for some `C > 0`. Let `w` be a Galerkin approximation of `u` in a subspace
-`S`: `w ∈ S` and `B (u - w) y = 0` for every `y ∈ S`. Then
-`‖T (u - w)‖ ≤ M / C * ‖T (u - v)‖` for every `v ∈ S`. For `T = id` this is
-`LinearMap.norm_sub_le_div_mul_norm_sub`; for `T` a gradient it measures the error in a seminorm
-in which `B` is coercive although it need not be coercive in the norm of `E`. -/
+/-- *Céa's lemma, with the error measured through a map.* Let {lean}`B` be a bilinear form on
+{lean}`E` and $`T : E \to F` a map into a seminormed group, with $`B x y \le M \|T x\| \|T y\|` and
+$`C \|T x\|^2 \le B x x` for some $`C > 0`. Let {lean}`w` be a Galerkin approximation of {lean}`u`
+in a subspace {lean}`S`: $`w \in S` and $`B (u - w) y = 0` for every $`y \in S`. Then
+{lean}`‖T (u - w)‖ ≤ M / C * ‖T (u - v)‖` for every $`v \in S`. For $`T = \operatorname{id}` this is
+{forward}`LinearMap.norm_sub_le_div_mul_norm_sub`; for {lean}`T` a gradient it measures the error in
+a seminorm in which {lean}`B` is coercive although it need not be coercive in the norm of {lean}`E`.
+-/
 theorem norm_map_sub_le_div_mul_norm_map_sub {E F : Type*} [AddCommGroup E] [Module ℝ E]
     [SeminormedAddCommGroup F] (B : E →ₗ[ℝ] E →ₗ[ℝ] ℝ) (T : E → F) {C M : ℝ} (hC : 0 < C)
     (hle : ∀ x, C * ‖T x‖ * ‖T x‖ ≤ B x x) (hM : ∀ x y, B x y ≤ M * ‖T x‖ * ‖T y‖)
@@ -136,11 +142,12 @@ theorem norm_map_sub_le_div_mul_norm_map_sub {E F : Type*} [AddCommGroup E] [Mod
 
 variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Céa's lemma.** Let `B` be a bilinear form with `B x y ≤ M ‖x‖ ‖y‖` and `C ‖x‖² ≤ B x x`
-for some `C > 0`, and let `w` be a Galerkin approximation of `u` in a subspace `S`: `w ∈ S` and
-`B (u - w) y = 0` for every `y ∈ S`. Then `w` is within the factor `M / C` of the best
-approximation of `u` in `S`: `‖u - w‖ ≤ M / C * ‖u - v‖` for every `v ∈ S`. This is the case
-`T = id` of `LinearMap.norm_map_sub_le_div_mul_norm_map_sub`. -/
+/-- *Céa's lemma.* Let {lean}`B` be a bilinear form with $`B x y \le M \|x\| \|y\|` and
+$`C \|x\|^2 \le B x x` for some $`C > 0`, and let {lean}`w` be a Galerkin approximation of {lean}`u`
+in a subspace {lean}`S`: $`w \in S` and $`B (u - w) y = 0` for every $`y \in S`. Then {lean}`w` is
+within the factor $`M / C` of the best approximation of {lean}`u` in {lean}`S`:
+$`\|u - w\| \le M / C \cdot \|u - v\|` for every $`v \in S`. This is the case
+$`T = \operatorname{id}` of {name}`LinearMap.norm_map_sub_le_div_mul_norm_map_sub`. -/
 theorem norm_sub_le_div_mul_norm_sub (B : V →ₗ[ℝ] V →ₗ[ℝ] ℝ) {C M : ℝ} (hC : 0 < C)
     (hle : ∀ x, C * ‖x‖ * ‖x‖ ≤ B x x) (hM : ∀ x y, B x y ≤ M * ‖x‖ * ‖y‖)
     {S : Submodule ℝ V} {u w v : V} (hw : w ∈ S) (hv : v ∈ S)

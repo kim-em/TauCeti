@@ -16,6 +16,8 @@ import Mathlib.Analysis.Normed.Operator.Bilinear
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # Order continuity of the dual norm
 
@@ -27,10 +29,10 @@ argument uses completeness for the sum of a norm-summable sequence in the domain
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   TU Delft master's thesis, 2019, Theorem 2.7.
 * P. van den Bosch, the corresponding Apache-2.0 Lean formalization.
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Theorem27.lean>
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/blob/d21e468561467f1c8944006c718fea52ce016e4b/GrothendieckMarcinkiewicz/Lattice/Theorem27.lean`
 -/
 
 public section
@@ -161,7 +163,7 @@ private theorem exists_disjoint_truncations [CompleteSpace E] (x : ℕ → E)
     ⟨fun i j h => by rw [inf_comm]; exact h⟩
   exact Pairwise.of_lt fun _ _ h => disjoint_truncations x hx0 hw0 hwx h
 
-/-- **Theorem 2.7, (ii) ⇒ (i).** Weak nullity of norm-bounded disjoint positive sequences
+/-- *Theorem 2.7, (ii) ⇒ (i).* Weak nullity of norm-bounded disjoint positive sequences
 implies sequential order continuity of the dual norm. -/
 theorem hasSequentiallyOrderContinuousDualNorm_of_hasWeaklyNullBoundedDisjointPositiveSequences
     [CompleteSpace E]

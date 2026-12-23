@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Operator.RowCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row compactness and bounded transposition
 
-If two continuous linear maps between discrete `C₀` model spaces have transposed matrices,
+If two continuous linear maps between discrete $`C_0` model spaces have transposed matrices,
 then one is row compact exactly when the other is. The existence of both maps matters:
-row compactness alone does not make the transposed matrix act on `C₀`, since a row of the
+row compactness alone does not make the transposed matrix act on $`C_0`, since a row of the
 original matrix need not tend to zero.
 
-For a row-compact map over a complete ultrametric normed ring, null rows are precisely the
-condition for a row-compact transposed realization to exist. The realization is supplied by
-`Matrix.toZeroAtInftyCLM`; no new transpose construction is needed. For endomorphisms,
-`Matrix.charPowerSeries_transpose` already gives equality of their principal-minor series.
+For a row-compact map over a complete ultrametric normed ring, null rows are precisely the condition
+for a row-compact transposed realization to exist. The realization is supplied by
+{name}`Matrix.toZeroAtInftyCLM`; no new transpose construction is needed. For endomorphisms,
+{name (scope := "TauCeti.Analysis.Matrix.CharPowerSeries.Basic")}`Matrix.charPowerSeries_transpose`
+already gives equality of their principal-minor series.
 
 ## Main results
 
-* `ContinuousLinearMap.IsRowCompact.of_matrixCoeff_transpose`: transfer row compactness to
+* {forward}`ContinuousLinearMap.IsRowCompact.of_matrixCoeff_transpose`: transfer row compactness to
   an existing transposed realization.
-* `ContinuousLinearMap.isRowCompact_iff_of_matrixCoeff_transpose`: the symmetric comparison.
-* `ContinuousLinearMap.IsRowCompact.exists_matrixCoeff_transpose_iff`: a row-compact transpose
-  exists exactly when every row tends to zero.
+* {forward}`ContinuousLinearMap.isRowCompact_iff_of_matrixCoeff_transpose`: the symmetric
+  comparison.
+* {forward}`ContinuousLinearMap.IsRowCompact.exists_matrixCoeff_transpose_iff`: a row-compact
+  transpose exists exactly when every row tends to zero.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§3–5.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§3–5.
 -/
 
 public section
@@ -49,7 +54,7 @@ section SeminormedRing
 variable [SeminormedRing R]
 
 /-- A bounded transposed realization of a row-compact map is row compact. Both maps must act
-on `C₀`: the transpose of a general row-compact matrix need not have null columns. -/
+on $`C_0`: the transpose of a general row-compact matrix need not have null columns. -/
 theorem IsRowCompact.of_matrixCoeff_transpose {u : C₀(J, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) {v : C₀(I, R) →L[R] C₀(J, R)}
     (hv : v.matrixCoeff = u.matrixCoeffᵀ) : v.IsRowCompact := by
@@ -75,7 +80,7 @@ theorem IsRowCompact.of_matrixCoeff_transpose {u : C₀(J, R) →L[R] C₀(I, R)
     simpa [hv] using (hu.norm_matrixCoeff_le_rowNorm i j).trans hi'.le
 
 /-- Two maps with transposed matrices are row compact simultaneously. This does not assert
-that an arbitrary row-compact map admits a transpose acting on `C₀`. -/
+that an arbitrary row-compact map admits a transpose acting on $`C_0`. -/
 theorem isRowCompact_iff_of_matrixCoeff_transpose {u : C₀(J, R) →L[R] C₀(I, R)}
     {v : C₀(I, R) →L[R] C₀(J, R)} (hv : v.matrixCoeff = u.matrixCoeffᵀ) :
     u.IsRowCompact ↔ v.IsRowCompact := by

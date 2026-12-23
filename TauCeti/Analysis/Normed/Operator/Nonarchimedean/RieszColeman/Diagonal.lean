@@ -14,46 +14,50 @@ import TauCeti.Analysis.Normed.Operator.RowCompact.Diagonal
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
 import TauCeti.NumberTheory.NewtonPolygon.Factorization
 import TauCeti.RingTheory.Valuation.NormNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-slope summands of diagonal operators
 
-Let `K` be a complete ultrametric field whose norm comes from a real additive valuation `v` with
-base `b > 1`, and let `u = diag (d i)` be the diagonal operator on `C₀(ι, K)` of a family `d`
-tending to zero along the cofinite filter. For a real cutoff `h`, the coordinates with
-`v (d i) ≤ h` form a finite set `T`, and `u` is block diagonal for the splitting of `C₀(ι, K)`
-into the finite block `K ^ T` and the coordinates outside `T`. On the block `u` is invertible with
-determinant `∏ i ∈ T, (1 - d i X)`, all of whose slopes are at most `h`, while on the complement
-`u` has operator norm less than `b ^ (-h)` and therefore no slopes at most `h`. Hence:
+Let $`K` be a complete ultrametric field whose norm comes from a real additive valuation $`v` with
+base $`b > 1`, and let $`u = \operatorname{diag}(d(i))` be the diagonal operator on $`C_0(\iota, K)`
+of a family $`d` tending to zero along the cofinite filter. For a real cutoff $`h`, the coordinates
+with $`v(d(i)) \le h` form a finite set $`T`, and $`u` is block diagonal for the splitting of
+$`C_0(\iota, K)` into the finite block $`K^T` and the coordinates outside $`T`. On the block $`u` is
+invertible with determinant $`\prod_{i \in T} (1 - d(i) X)`, all of whose slopes are at most $`h`,
+while on the complement $`u` has operator norm less than $`b^{-h}` and therefore no slopes at most
+$`h`. Hence:
 
-* the polynomial factor `Q_(≤h)` of the slope factorisation of the Fredholm series `H_u` at the
-  cutoff `h` is `∏ᶠ i with v (d i) ≤ h, (1 - d i X)`;
-* the multiplicity of a slope `σ` of `H_u` is the number of indices with `v (d i) = σ`;
-* the finite-slope projector at `h`, whose range is `M_(≤h)`, is the coordinate projection onto
-  the indices with `v (d i) ≤ h`;
-* the projector of a pure-slope factor of slope `σ`, whose range is the pure-slope summand
-  `M_(=σ)`, is the coordinate projection onto the indices with `v (d i) = σ`.
+* the polynomial factor $`Q_{\le h}` of the slope factorisation of the Fredholm series $`H_u` at the
+  cutoff $`h` is $`\prod_{i \,:\, v(d(i)) \le h} (1 - d(i) X)`;
+* the multiplicity of a slope $`\sigma` of $`H_u` is the number of indices with $`v(d(i)) = \sigma`;
+* the finite-slope projector at $`h`, whose range is $`M_{\le h}`, is the coordinate projection onto
+  the indices with $`v(d(i)) \le h`;
+* the projector of a pure-slope factor of slope $`\sigma`, whose range is the pure-slope summand
+  $`M_{=\sigma}`, is the coordinate projection onto the indices with $`v(d(i)) = \sigma`.
 
 No ordering of the entries is assumed, and slopes may have any finite multiplicity. These are the
-basic examples of finite-slope decompositions: for `diag (p ^ i)` on `C₀(ℕ, ℚ_p)` the summand
-`M_(≤h)` is spanned by the `e i` with `i ≤ h`.
+basic examples of finite-slope decompositions: for $`\operatorname{diag}(p^i)` on
+$`C_0(\mathbb{N}, \mathbb{Q}_p)` the summand $`M_{\le h}` is spanned by the $`e(i)` with $`i \le h`.
 
 ## Main results
 
-* `ZeroAtInftyContinuousMap.eq_finprod_of_isEntirePreparation_diagonalCLM`: the polynomial factor
-  of the slope factorisation at `h` is `∏ᶠ i with v (d i) ≤ h, (1 - d i X)`.
-* `ZeroAtInftyContinuousMap.newtonSlopeMultiplicity_charPowerSeries_diagonalCLM`: slope
+* {forward}`ZeroAtInftyContinuousMap.eq_finprod_of_isEntirePreparation_diagonalCLM`: the polynomial
+  factor of the slope factorisation at $`h` is $`\prod_{i \,:\, v(d(i)) \le h} (1 - d(i) X)`.
+* {forward}`ZeroAtInftyContinuousMap.newtonSlopeMultiplicity_charPowerSeries_diagonalCLM`: slope
   multiplicities count the entries of each valuation.
-* `ZeroAtInftyContinuousMap.eq_indicatorCLM_of_isEntirePreparation_diagonalCLM`: the finite-slope
-  projector at `h` is the coordinate projection onto `{i | v (d i) ≤ h}`.
-* `ZeroAtInftyContinuousMap.eq_indicatorCLM_of_dvd_diagonalCLM`: the pure-slope projector of
-  slope `σ` is the coordinate projection onto `{i | v (d i) = σ}`.
+* {forward}`ZeroAtInftyContinuousMap.eq_indicatorCLM_of_isEntirePreparation_diagonalCLM`: the
+  finite-slope projector at $`h` is the coordinate projection onto $`\{i \mid v(d(i)) \le h\}`.
+* {forward}`ZeroAtInftyContinuousMap.eq_indicatorCLM_of_dvd_diagonalCLM`: the pure-slope projector
+  of slope $`\sigma` is the coordinate projection onto $`\{i \mid v(d(i)) = \sigma\}`.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§5 and 7.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§5 and 7.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A.
 -/
 
@@ -74,12 +78,12 @@ section Block
 
 variable (K) [DecidableEq ι] (T : Finset ι)
 
-/-- The inclusion of the coordinates in `T` into `C₀(ι, K)`. -/
+/-- The inclusion of the coordinates in {lean}`T` into $`C_0(\iota, K)`. -/
 private noncomputable def blockIncl : (T → K) →L[K] C₀(ι, K) :=
   ⟨Fintype.linearCombination K fun t : T ↦ single (t : ι) (1 : K),
     (Fintype.linearCombination K _).continuous_on_pi⟩
 
-/-- The restriction of `C₀(ι, K)` to the coordinates in `T`. -/
+/-- The restriction of $`C_0(\iota, K)` to the coordinates in {lean}`T`. -/
 private noncomputable def blockRestr : C₀(ι, K) →L[K] (T → K) :=
   ContinuousLinearMap.pi fun t : T ↦ evalCLM K (t : ι)
 
@@ -103,7 +107,7 @@ private theorem blockRestr_comp_blockIncl :
   ext x t
   simp [blockIncl_apply, blockRestr]
 
-/-- The finite block and the complementary coordinates split `C₀(ι, K)`. -/
+/-- The finite block and the complementary coordinates split $`C_0(\iota, K)`. -/
 private theorem blockIncl_comp_blockRestr_add :
     (blockIncl K T).comp (blockRestr K T) +
       (indicatorCLM K (T : Set ι)ᶜ).comp (indicatorCLM K (T : Set ι)ᶜ) = .id K C₀(ι, K) := by
@@ -128,7 +132,7 @@ private theorem blockRestr_comp_diagonalCLM_comp_blockIncl_apply (x : T → K) (
     (blockRestr K T).comp ((diagonalCLM d).comp (blockIncl K T)) x t = x t * d t := by
   simp [blockRestr, blockIncl_apply]
 
-/-- On the finite block, `det (1 - X u) = ∏ i ∈ T, (1 - d i X)`. -/
+/-- On the finite block, $`\det(1 - X u) = \prod_{i \in T} (1 - d(i) X)`. -/
 private theorem projectiveCharpolyRev_block :
     ((blockRestr K T).comp ((diagonalCLM d).comp (blockIncl K T)) :
       (T → K) →ₗ[K] (T → K)).projectiveCharpolyRev = ∏ i ∈ T, (1 - C (d i) * X) := by
@@ -139,7 +143,7 @@ private theorem projectiveCharpolyRev_block :
   rw [Pi.basisFun_apply, coe_coe, blockRestr_comp_diagonalCLM_comp_blockIncl_apply]
   by_cases h : t' = t <;> simp [h]
 
-/-- On the finite block, `u` is invertible when its entries there are nonzero. -/
+/-- On the finite block, $`u` is invertible when its entries there are nonzero. -/
 private theorem isUnit_block (hd : ∀ i ∈ T, d i ≠ 0) :
     IsUnit ((blockRestr K T).comp ((diagonalCLM d).comp (blockIncl K T)) :
       (T → K) →ₗ[K] (T → K)) := by
@@ -152,7 +156,7 @@ private theorem isUnit_block (hd : ∀ i ∈ T, d i ≠ 0) :
   exact (Module.End.isUnit_iff _).2 ⟨hinj, LinearMap.injective_iff_surjective.1 hinj⟩
 
 omit [DecidableEq ι] in
-/-- Off the finite block, `u` has operator norm less than `c` when its entries there do. -/
+/-- Off the finite block, $`u` has operator norm less than {lean}`c` when its entries there do. -/
 private theorem norm_compl_lt (hd : Tendsto d cofinite (𝓝 0)) {c : ℝ} (hc : 0 < c)
     (hT : ∀ i ∉ T, ‖d i‖ < c) :
     ‖(indicatorCLM K (T : Set ι)ᶜ).comp ((diagonalCLM d).comp (indicatorCLM K (T : Set ι)ᶜ))‖ <
@@ -190,8 +194,8 @@ variable [IsUltrametricDist K] [CompleteSpace K] (v : AddValuation K (WithTop �
 include hb hv
 
 omit hb hv in
-/-- The Fredholm series of `diag (d i)` is the determinant of any finite block times the Fredholm
-series of the complementary block. -/
+/-- The Fredholm series of $`\operatorname{diag}(d(i))` is the determinant of any finite block times
+the Fredholm series of the complementary block. -/
 private theorem charPowerSeries_diagonalCLM_eq_mul (hd : Tendsto d cofinite (𝓝 0))
     (T : Finset ι) :
     (diagonalCLM d).charPowerSeries = (∏ i ∈ T, (1 - C (d i) * X) : K[X]) *
@@ -205,10 +209,10 @@ private theorem charPowerSeries_diagonalCLM_eq_mul (hd : Tendsto d cofinite (�
     (hC.of_retract _ _ blockRestr_comp_blockIncl) hC _ _ _ _ blockIncl_comp_blockRestr_add
     (indicatorCLM_compl_comp_diagonalCLM_comp_blockIncl (T := T) d)
 
-/-- The coordinate splitting at the finite set `T` of entries of valuation at most `h` gives the
-slope factorisation of the Fredholm series at `h`: its polynomial factor is the determinant
-`∏ i ∈ T, (1 - d i X)` of the finite block, and its entire factor is the Fredholm series of the
-complementary block. -/
+/-- The coordinate splitting at the finite set {lean}`T` of entries of valuation at most {lean}`h`
+gives the slope factorisation of the Fredholm series at {lean}`h`: its polynomial factor is the
+determinant $`\prod_{i \in T} (1 - d(i) X)` of the finite block, and its entire factor is the
+Fredholm series of the complementary block. -/
 private theorem isEntirePreparation_block (hd : Tendsto d cofinite (𝓝 0)) (h : ℝ) (T : Finset ι)
     (hT : ∀ i, i ∈ T ↔ v (d i) ≤ h) :
     IsEntirePreparation (b ^ h)
@@ -240,8 +244,8 @@ private theorem isEntirePreparation_block (hd : Tendsto d cofinite (𝓝 0)) (h 
     have := hcompl.rpow_neg_le_norm v hb hv hne
     linarith [Real.rpow_le_rpow_of_exponent_le hb.le (neg_le_neg hσ)]
 
-/-- Every normalised entire preparation of the Fredholm series at `b ^ h` is the coordinate
-splitting at the finite set `T` of entries of valuation at most `h`. -/
+/-- Every normalised entire preparation of the Fredholm series at $`b^h` is the coordinate
+splitting at the finite set {lean}`T` of entries of valuation at most {lean}`h`. -/
 private theorem eq_block_of_isEntirePreparation (hd : Tendsto d cofinite (𝓝 0)) {h : ℝ}
     {Q : K[X]} {S : K⟦X⟧}
     (hQS : IsEntirePreparation (b ^ h)
@@ -254,9 +258,10 @@ private theorem eq_block_of_isEntirePreparation (hd : Tendsto d cofinite (𝓝 0
     ((isPrCompact_diagonalCLM hd).isMulDistinguished_finsum_newtonSlopeMultiplicity v hb hv h)
     (Real.rpow_pos_of_pos (zero_lt_one.trans hb) h)
 
-/-- **The finite-slope factor of a diagonal operator.** Let `d` be a null family. The polynomial
-factor of the normalised entire preparation of the Fredholm series of `diag (d i)` at `b ^ h`, in
-the degree `N_h` of slopes at most `h`, is `∏ᶠ i with v (d i) ≤ h, (1 - d i X)`. -/
+/-- *The finite-slope factor of a diagonal operator.* Let {lean}`d` be a null family. The polynomial
+factor of the normalised entire preparation of the Fredholm series of $`\operatorname{diag}(d(i))`
+at $`b^h`, in the degree $`N_h` of slopes at most {lean}`h`, is
+$`\prod_{i \,:\, v(d(i)) \le h} (1 - d(i) X)`. -/
 theorem eq_finprod_of_isEntirePreparation_diagonalCLM (hd : Tendsto d cofinite (𝓝 0)) {h : ℝ}
     {Q : K[X]} {S : K⟦X⟧}
     (hQS : IsEntirePreparation (b ^ h)
@@ -268,8 +273,9 @@ theorem eq_finprod_of_isEntirePreparation_diagonalCLM (hd : Tendsto d cofinite (
   rw [finprod_mem_eq_finite_toFinset_prod _ hfin]
   exact (eq_block_of_isEntirePreparation v hb hv hd hQS hfin.toFinset fun i ↦ by simp).1
 
-/-- **Slopes of a diagonal operator.** For a null family `d`, the multiplicity of a slope `σ` of
-the Fredholm series of `diag (d i)` is the number of entries of valuation `σ`. -/
+/-- *Slopes of a diagonal operator.* For a null family {lean}`d`, the multiplicity of a slope
+{lean}`σ` of the Fredholm series of $`\operatorname{diag}(d(i))` is the number of entries of
+valuation {lean}`σ`. -/
 theorem newtonSlopeMultiplicity_charPowerSeries_diagonalCLM (hd : Tendsto d cofinite (𝓝 0))
     (σ : ℝ) :
     (diagonalCLM d).charPowerSeries.newtonSlopeMultiplicity v σ = {i | v (d i) = σ}.ncard := by
@@ -293,9 +299,9 @@ theorem newtonSlopeMultiplicity_charPowerSeries_diagonalCLM (hd : Tendsto d cofi
   exact Finset.sum_congr rfl fun i _ ↦ by simp [Multiset.count_singleton, eq_comm]
 
 omit hb hv in
-/-- If the determinant `∏ i ∈ T, (1 - d i X)` of a finite block of nonzero entries is coprime to
-the Fredholm series `S` of the complementary block, the Riesz–Coleman projection of `diag (d i)`
-for it is the coordinate projection onto `T`. -/
+/-- If the determinant $`\prod_{i \in T} (1 - d(i) X)` of a finite block of nonzero entries is
+coprime to the Fredholm series {lean}`S` of the complementary block, the Riesz–Coleman projection of
+$`\operatorname{diag}(d(i))` for it is the coordinate projection onto {lean}`T`. -/
 private theorem eq_indicatorCLM_of_isCoprime (hd : Tendsto d cofinite (𝓝 0)) (T : Finset ι)
     (hT0 : ∀ i ∈ T, d i ≠ 0) {S : K⟦X⟧} (hS : S.IsEntire)
     (hSeq : ((indicatorCLM K (T : Set ι)ᶜ).comp
@@ -314,11 +320,12 @@ private theorem eq_indicatorCLM_of_isCoprime (hd : Tendsto d cofinite (𝓝 0)) 
     blockIncl_comp_blockRestr_add (indicatorCLM_compl_comp_diagonalCLM_comp_blockIncl (T := T) d)
     (blockRestr_comp_diagonalCLM_comp_indicatorCLM_compl (T := T) d) (isUnit_block d hT0) hcop hE
 
-/-- **The finite-slope projector of a diagonal operator.** Let `d` be a null family, and let `E`
-be the Riesz–Coleman projection of `diag (d i)` for the polynomial factor of the normalised entire
-preparation of its Fredholm series at `b ^ h`, in the degree `N_h` of slopes at most `h`. Then `E`
-is the coordinate projection onto the indices with `v (d i) ≤ h`: the finite-slope summand
-`M_(≤h)` is spanned by the corresponding coordinate vectors. -/
+/-- *The finite-slope projector of a diagonal operator.* Let {lean}`d` be a null family, and let
+{lean}`E` be the Riesz–Coleman projection of $`\operatorname{diag}(d(i))` for the polynomial factor
+of the normalised entire preparation of its Fredholm series at $`b^h`, in the degree $`N_h` of
+slopes at most {lean}`h`. Then {lean}`E` is the coordinate projection onto the indices with
+$`v(d(i)) \le h`: the finite-slope summand $`M_{\le h}` is spanned by the corresponding coordinate
+vectors. -/
 theorem eq_indicatorCLM_of_isEntirePreparation_diagonalCLM (hd : Tendsto d cofinite (𝓝 0))
     {h : ℝ} {Q : K[X]} {S : K⟦X⟧} {E : C₀(ι, K) →L[K] C₀(ι, K)}
     (hQS : IsEntirePreparation (b ^ h)
@@ -337,8 +344,8 @@ theorem eq_indicatorCLM_of_isEntirePreparation_diagonalCLM (hd : Tendsto d cofin
       (Real.rpow_pos_of_pos (zero_lt_one.trans hb) h)) hE
 
 omit [DiscreteTopology ι] [IsUltrametricDist K] [CompleteSpace K] hb hv in
-/-- Every slope of the factor of `∏ i ∈ T, (1 - d i X)` over the entries of valuation `σ` is
-`σ`. -/
+/-- Every slope of the factor of $`\prod_{i \in T} (1 - d(i) X)` over the entries of valuation
+{lean}`σ` is {lean}`σ`. -/
 private theorem forall_mem_newtonSlopes_prod_filter_eq (T : Finset ι) (hT0 : ∀ i ∈ T, d i ≠ 0)
     (σ : ℝ) :
     ∀ s ∈ (∏ i ∈ T.filter (fun i ↦ v (d i) = σ), (1 - C (d i) * X)).newtonSlopes v, s = σ := by
@@ -348,8 +355,8 @@ private theorem forall_mem_newtonSlopes_prod_filter_eq (T : Finset ι) (hT0 : �
   rw [(Finset.mem_filter.1 hi).2, WithTop.untop₀_coe]
 
 omit [DiscreteTopology ι] [IsUltrametricDist K] [CompleteSpace K] hb hv in
-/-- No slope of the factor of `∏ i ∈ T, (1 - d i X)` over the entries of valuation other than `σ`
-is `σ`. -/
+/-- No slope of the factor of $`\prod_{i \in T} (1 - d(i) X)` over the entries of valuation other
+than {lean}`σ` is {lean}`σ`. -/
 private theorem forall_mem_newtonSlopes_prod_filter_ne (T : Finset ι) (hT0 : ∀ i ∈ T, d i ≠ 0)
     (σ : ℝ) :
     ∀ s ∈ (∏ i ∈ T.filter (fun i ↦ ¬v (d i) = σ), (1 - C (d i) * X)).newtonSlopes v, s ≠ σ := by
@@ -362,8 +369,8 @@ private theorem forall_mem_newtonSlopes_prod_filter_ne (T : Finset ι) (hT0 : �
   rw [← heq, WithTop.coe_untop₀_of_ne_top (v.ne_top_iff.mpr (hT0' i hi))]
 
 omit [DiscreteTopology ι] [IsUltrametricDist K] [CompleteSpace K] hb hv in
-/-- A nonzero polynomial `g` whose slopes all equal `σ` is coprime to the factor of
-`∏ i ∈ T, (1 - d i X)` over the entries of valuation other than `σ`. -/
+/-- A nonzero polynomial {lean}`g` whose slopes all equal {lean}`σ` is coprime to the factor of
+$`\prod_{i \in T} (1 - d(i) X)` over the entries of valuation other than {lean}`σ`. -/
 private theorem isCoprime_prod_filter_ne (T : Finset ι) (hT0 : ∀ i ∈ T, d i ≠ 0) {σ : ℝ}
     {g : K[X]} (hg0 : g ≠ 0) (hg : ∀ s ∈ g.newtonSlopes v, s = σ) :
     IsCoprime g (∏ i ∈ T.filter (fun i ↦ ¬v (d i) = σ), (1 - C (d i) * X)) :=
@@ -372,8 +379,8 @@ private theorem isCoprime_prod_filter_ne (T : Finset ι) (hT0 : ∀ i ∈ T, d i
       forall_mem_newtonSlopes_prod_filter_ne v T hT0 σ _ hs₂ (hg _ hs₁))
 
 omit [DiscreteTopology ι] [IsUltrametricDist K] [CompleteSpace K] hb hv in
-/-- A factor `g` of `∏ i ∈ T, (1 - d i X)` whose slopes all equal `σ` divides the factor over the
-entries of valuation `σ`, which is coprime to the remaining factor. -/
+/-- A factor {lean}`g` of $`\prod_{i \in T} (1 - d(i) X)` whose slopes all equal {lean}`σ` divides
+the factor over the entries of valuation {lean}`σ`, which is coprime to the remaining factor. -/
 private theorem dvd_prod_filter_of_dvd (T : Finset ι) (hT0 : ∀ i ∈ T, d i ≠ 0) {σ : ℝ}
     {g : K[X]} (hgT : g ∣ ∏ i ∈ T, (1 - C (d i) * X)) (hg : ∀ s ∈ g.newtonSlopes v, s = σ) :
     g ∣ ∏ i ∈ T.filter (fun i ↦ v (d i) = σ), (1 - C (d i) * X) := by
@@ -381,9 +388,10 @@ private theorem dvd_prod_filter_of_dvd (T : Finset ι) (hT0 : ∀ i ∈ T, d i �
   rw [← Finset.prod_filter_mul_prod_filter_not T (fun i ↦ v (d i) = σ)] at hgT
   exact (isCoprime_prod_filter_ne v T hT0 hgne hg).dvd_of_dvd_mul_right hgT
 
-/-- In the slope factorisation at `b ^ h`, with `T` the entries of valuation at most `h`, the
-factor of `∏ i ∈ T, (1 - d i X)` over the entries of valuation `σ` has a Riesz–Coleman projection,
-and every such projection is the coordinate projection onto those entries. -/
+/-- In the slope factorisation at $`b^h`, with {lean}`T` the entries of valuation at most {lean}`h`,
+the factor of $`\prod_{i \in T} (1 - d(i) X)` over the entries of valuation {lean}`σ` has a
+Riesz–Coleman projection, and every such projection is the coordinate projection onto those entries.
+-/
 private theorem exists_isRieszColemanProjection_prod_filter (hd : Tendsto d cofinite (𝓝 0))
     {h : ℝ} (T : Finset ι) (hT : ∀ i, i ∈ T ↔ v (d i) ≤ h) (σ : ℝ) :
     ∃ E, IsRieszColemanProjection (diagonalCLM d)
@@ -419,13 +427,15 @@ private theorem exists_isRieszColemanProjection_prod_filter (hd : Tendsto d cofi
     hS hH hcopσ
   exact ⟨E, hE, eq_indicatorCLM_of_isCoprime hd Tσ hσ0 hS hSσ hcopσ hE⟩
 
-/-- **Pure-slope projectors of a diagonal operator.** Let `d` be a null family, let
-`H = Q * S` be the normalised entire preparation of the Fredholm series of `diag (d i)` at `b ^ h`
-in the degree `N_h`, and let `σ ≤ h`. Suppose that `g ∣ Q` has only the slope `σ` and degree the
-multiplicity of `σ`, as for the slope-`σ` factor of
-`ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection_pureSlope`. Then the
-Riesz–Coleman projection of `diag (d i)` for `g` is the coordinate projection onto the indices with
-`v (d i) = σ`: the pure-slope summand `M_(=σ)` is spanned by the corresponding coordinate vectors.
+/-- *Pure-slope projectors of a diagonal operator.* Let {lean}`d` be a null family, let
+$`H = Q \cdot S` be the normalised entire preparation of the Fredholm series of
+$`\operatorname{diag}(d(i))` at $`b^h` in the degree $`N_h`, and let $`\sigma \le h`. Suppose that
+$`g \mid Q` has only the slope {lean}`σ` and degree the multiplicity of {lean}`σ`, as for the
+slope-{lean}`σ` factor of
+{name}`ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection_pureSlope`. Then the
+Riesz–Coleman projection of $`\operatorname{diag}(d(i))` for {lean}`g` is the coordinate projection
+onto the indices with $`v(d(i)) = \sigma`: the pure-slope summand $`M_{=\sigma}` is spanned by the
+corresponding coordinate vectors.
 -/
 theorem eq_indicatorCLM_of_dvd_diagonalCLM (hd : Tendsto d cofinite (𝓝 0)) {h σ : ℝ}
     (hσh : σ ≤ h) {Q g : K[X]} {S : K⟦X⟧} {E : C₀(ι, K) →L[K] C₀(ι, K)}

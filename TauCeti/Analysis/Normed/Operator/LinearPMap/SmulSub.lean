@@ -9,30 +9,35 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Normed.Operator.ContinuousLinearMap
 public import Mathlib.Topology.Algebra.Module.LinearPMap
 public import TauCeti.LinearAlgebra.LinearPMap.SmulSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifts of a partial linear map on a normed space
 
-For a partial linear map `A` on a normed space and a scalar `c`, this file studies the shift
-`x ↦ c • x - A x` (bundled as `LinearPMap.smulSub` in `TauCeti.LinearAlgebra.LinearPMap.SmulSub`)
-under a lower bound.  A shift bounded below by a multiple of `‖x‖` is injective; a shift bounded
-below by a multiple of the graph norm `max ‖x‖ ‖A x‖` of a closed `A` has closed range, because it
-is then an antilipschitz map on the complete graph of `A`.  A lower bound by a multiple of `‖x‖`
-alone already controls the graph norm, since `‖A x‖ ≤ ‖c‖ ‖x‖ + ‖c • x - A x‖`, so such a shift
-of a closed `A` has closed range too.  These are the common cores of the injectivity of `λ - A`
-for a dissipative `A` and of the closed-range property of the shifts of a closed symmetric `A`
-away from its spectrum.
+For a partial linear map $`A` on a normed space and a scalar $`c`, this file studies the shift
+$`x \mapsto c \cdot x - A x` (bundled as {name}`LinearPMap.smulSub` in
+{module}`TauCeti.LinearAlgebra.LinearPMap.SmulSub`) under a lower bound. A shift bounded below by a
+multiple of $`\|x\|` is injective; a shift bounded below by a multiple of the graph norm
+$`\max \|x\| \|A x\|` of a closed $`A` has closed range, because it is then an antilipschitz map on
+the complete graph of $`A`. A lower bound by a multiple of $`\|x\|` alone already controls the graph
+norm, since $`\|A x\| \le \|c\| \|x\| + \|c \cdot x - A x\|`, so such a shift of a closed $`A` has
+closed range too. These are the common cores of the injectivity of $`\lambda - A` for a dissipative
+$`A` and of the closed-range property of the shifts of a closed symmetric $`A` away from its
+spectrum.
 
 ## Main results
 
-* `LinearPMap.smul_sub_injective_of_norm_le`: a shift bounded below by a multiple of `‖x‖` is
-  injective.
-* `LinearPMap.graphSmulSub`: the shift as a continuous linear map on the graph of `A`, with
-  `graphSmulSub_apply` and `range_graphSmulSub`.
-* `LinearPMap.isClosed_range_smul_sub_of_graph_norm_le`: a shift of a closed partial linear map
-  that is bounded below by a multiple of the graph norm has closed range.
-* `LinearPMap.isClosed_range_smul_sub_of_norm_le`: a shift of a closed partial linear map that is
-  bounded below by a positive multiple of `‖x‖` has closed range.
+* {forward}`LinearPMap.smul_sub_injective_of_norm_le`: a shift bounded below by a multiple of
+  $`\|x\|` is injective.
+* {forward}`LinearPMap.graphSmulSub`: the shift as a continuous linear map on the graph of $`A`,
+  with {forward (full := LinearPMap.graphSmulSub_apply)}`graphSmulSub_apply` and
+  {forward (full := LinearPMap.range_graphSmulSub)}`range_graphSmulSub`.
+* {forward}`LinearPMap.isClosed_range_smul_sub_of_graph_norm_le`: a shift of a closed partial linear
+  map that is bounded below by a multiple of the graph norm has closed range.
+* {forward}`LinearPMap.isClosed_range_smul_sub_of_norm_le`: a shift of a closed partial linear map
+  that is bounded below by a positive multiple of $`\|x\|` has closed range.
 -/
 
 public section
@@ -45,8 +50,8 @@ section Injective
 
 variable {𝕜 E : Type*} [CommRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 E]
 
-/-- A shift `x ↦ c • x - A x` dominating `K * ‖x‖` for some `K > 0` is injective, being
-antilipschitz. -/
+/-- A shift $`x \mapsto c \cdot x - A x` dominating $`K \cdot \|x\|` for some $`K > 0` is injective,
+being antilipschitz. -/
 theorem smul_sub_injective_of_norm_le {A : E →ₗ.[𝕜] E} {c : 𝕜} {K : ℝ} (hK : 0 < K)
     (h : ∀ x : A.domain, K * ‖(x : E)‖ ≤ ‖c • (x : E) - A x‖) :
     Function.Injective fun x : A.domain => c • (x : E) - A x := fun x y hxy =>
@@ -60,7 +65,7 @@ section Graph
 
 variable {𝕜 E : Type*} [NormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The shift `x ↦ c • x - A x`, as a continuous linear map on the graph of `A`. -/
+/-- The shift $`x \mapsto c \cdot x - A x`, as a continuous linear map on the graph of {lean}`A`. -/
 def graphSmulSub (A : E →ₗ.[𝕜] E) (c : 𝕜) : A.graph →L[𝕜] E :=
   ((c • ContinuousLinearMap.fst 𝕜 E E) - ContinuousLinearMap.snd 𝕜 E E).domRestrict A.graph
 
@@ -80,8 +85,8 @@ theorem range_graphSmulSub (A : E →ₗ.[𝕜] E) (c : 𝕜) :
   · rintro ⟨x, rfl⟩
     exact ⟨⟨((x : E), A x), A.mem_graph_iff.mpr ⟨x, rfl, rfl⟩⟩, rfl⟩
 
-/-- A lower bound for the shift in terms of the graph norm `max ‖x‖ ‖A x‖` is a lower bound for the
-graph shift in terms of the norm of the graph. -/
+/-- A lower bound for the shift in terms of the graph norm $`\max \|x\| \|A x\|` is a lower bound
+for the graph shift in terms of the norm of the graph. -/
 theorem norm_le_mul_norm_graphSmulSub {A : E →ₗ.[𝕜] E} {c : 𝕜} {K : ℝ≥0}
     (hbound : ∀ x : A.domain, max ‖(x : E)‖ ‖A x‖ ≤ K * ‖c • (x : E) - A x‖) (z : A.graph) :
     ‖(z : E × E)‖ ≤ K * ‖A.graphSmulSub c z‖ := by
@@ -92,9 +97,10 @@ theorem norm_le_mul_norm_graphSmulSub {A : E →ₗ.[𝕜] E} {c : 𝕜} {K : �
     _ ≤ K * ‖c • (u : E) - A u‖ := hbound u
     _ = K * ‖A.graphSmulSub c z‖ := by rw [graphSmulSub_apply, ← hu1, ← hu2]
 
-/-- **A shift bounded below in the graph norm has closed range.** If `A` is closed and
-`max ‖x‖ ‖A x‖ ≤ K * ‖c • x - A x‖` on the domain, then the range of `x ↦ c • x - A x` is closed:
-the graph shift is an antilipschitz map on the complete graph of `A`. -/
+/-- *A shift bounded below in the graph norm has closed range.* If {lean}`A` is closed and
+{lean}`∀ x : A.domain, max ‖(x : E)‖ ‖A x‖ ≤ K * ‖c • (x : E) - A x‖` on the domain, then the range
+of $`x \mapsto c \cdot x - A x` is closed: the graph shift is an antilipschitz map on the complete
+graph of {lean}`A`. -/
 theorem isClosed_range_smul_sub_of_graph_norm_le [CompleteSpace E] {A : E →ₗ.[𝕜] E}
     (hcl : A.IsClosed) {c : 𝕜} {K : ℝ≥0}
     (hbound : ∀ x : A.domain, max ‖(x : E)‖ ‖A x‖ ≤ K * ‖c • (x : E) - A x‖) :
@@ -104,9 +110,10 @@ theorem isClosed_range_smul_sub_of_graph_norm_le [CompleteSpace E] {A : E →ₗ
   exact ((A.graphSmulSub c).antilipschitz_of_bound
     (norm_le_mul_norm_graphSmulSub hbound)).isClosed_range (A.graphSmulSub c).uniformContinuous
 
-/-- **A shift bounded below has closed range.** If `A` is closed and `K * ‖x‖ ≤ ‖c • x - A x‖` on
-the domain for some `K > 0`, then the range of `x ↦ c • x - A x` is closed: the lower bound
-controls the graph norm, because `‖A x‖ ≤ ‖c‖ ‖x‖ + ‖c • x - A x‖`. -/
+/-- *A shift bounded below has closed range.* If {lean}`A` is closed and
+{lean}`∀ x : A.domain, K * ‖(x : E)‖ ≤ ‖c • (x : E) - A x‖` on the domain for some $`K > 0`, then
+the range of $`x \mapsto c \cdot x - A x` is closed: the lower bound controls the graph norm,
+because $`\|A x\| \le \|c\| \|x\| + \|c \cdot x - A x\|`. -/
 theorem isClosed_range_smul_sub_of_norm_le [CompleteSpace E] {A : E →ₗ.[𝕜] E}
     (hcl : A.IsClosed) {c : 𝕜} {K : ℝ} (hK : 0 < K)
     (hbound : ∀ x : A.domain, K * ‖(x : E)‖ ≤ ‖c • (x : E) - A x‖) :

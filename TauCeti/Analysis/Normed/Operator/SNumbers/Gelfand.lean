@@ -10,20 +10,25 @@ public import TauCeti.Analysis.Normed.Operator.SNumbers.Basic
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
 public import Mathlib.LinearAlgebra.Dimension.RankNullity
 import TauCeti.LinearAlgebra.Dimension.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gelfand numbers
 
-The `n`-th Gelfand number of a bounded operator `T : E →L[𝕜] F` is
-`cₙ(T) = inf {‖T|_M‖ : M ≤ E closed, codim M ≤ n}`, the infimum of the norms of the
-restrictions of `T` to closed subspaces of codimension at most `n`. The codimension of `M` is
-the rank of the quotient `E ⧸ M`, and the restriction is `T ∘L M.subtypeL`. The indexing is
-zero-based, so `c₀(T) = ‖T‖`.
+The $`n`-th Gelfand number of a bounded operator $`T`, a continuous $`\mathbb{k}`-linear map from
+$`E` to $`F` is
+$`c_n(T) = \inf \{\|T|_M\| : M \le E \text{ closed}, \operatorname{codim} M \le n\}`, the infimum of
+the norms of the restrictions of $`T` to closed subspaces of codimension at most $`n`. The
+codimension of $`M` is the rank of the quotient $`E / M`, and the restriction is the composite of
+$`T` with the inclusion {name}`Submodule.subtypeL` of $`M`.
+The indexing is zero-based, so $`c_0(T) = \|T\|`.
 
 The closedness condition does not change the value: restricting to the closure of a subspace
 does not increase the norm of the restriction, and does not increase the codimension
-(`ContinuousLinearMap.gelfandNumber_le`). The upper bound therefore applies to arbitrary
-subspaces of codimension at most `n`.
+({forward}`ContinuousLinearMap.gelfandNumber_le`). The upper bound therefore applies to arbitrary
+subspaces of codimension at most $`n`.
 
 The Gelfand numbers form a strict s-number sequence over every nontrivially normed field,
 without completeness of the field or of the spaces. The two-sided ideal inequality pulls an
@@ -33,34 +38,35 @@ nonzero. Postcomposition with a linear isometry preserves the norm of every rest
 Gelfand numbers are injective.
 
 The Gelfand numbers are moreover additive and multiplicative in the index: intersecting
-admissible subspaces adds codimensions, and for a composite `S T` the subspace admissible for
-`S` is pulled back along `T` first. With `n = 0` additivity recovers the perturbation axiom.
+admissible subspaces adds codimensions, and for a composite $`S T` the subspace admissible for
+$`S` is pulled back along $`T` first. With $`n = 0` additivity recovers the perturbation axiom.
 
 ## Main declarations
 
-* `ContinuousLinearMap.gelfandNumber`: the Gelfand numbers `cₙ(T)`.
-* `ContinuousLinearMap.gelfandNumber_le`: every subspace of codimension at most `n` bounds
-  `cₙ(T)` by the norm of the restriction of `T` to it.
-* `ContinuousLinearMap.le_gelfandNumber_iff`: lower bounds for `cₙ(T)`.
-* `ContinuousLinearMap.gelfandNumber_comp_comp_le`: `cₙ(B T A) ≤ ‖B‖ cₙ(T) ‖A‖`.
-* `ContinuousLinearMap.gelfandNumber_add_index_le`: additivity,
-  `c_{m+n}(S + T) ≤ cₘ(S) + cₙ(T)`.
-* `ContinuousLinearMap.gelfandNumber_comp_add_le_mul`: multiplicativity,
-  `c_{m+n}(S T) ≤ cₘ(S) cₙ(T)`.
-* `ContinuousLinearMap.gelfandNumber_id`: `cₙ(id_E) = 1` when `n` is below the rank of `E`.
-* `ContinuousLinearMap.gelfandNumber_le_singularValue`: `cₙ(T) ≤ aₙ(T)`.
-* `TauCeti.SNumbers.isStrictSNumberSequence_gelfand`: the Gelfand numbers form a strict
+* {forward}`ContinuousLinearMap.gelfandNumber`: the Gelfand numbers $`c_n(T)`.
+* {forward}`ContinuousLinearMap.gelfandNumber_le`: every subspace of codimension at most $`n` bounds
+  $`c_n(T)` by the norm of the restriction of $`T` to it.
+* {forward}`ContinuousLinearMap.le_gelfandNumber_iff`: lower bounds for $`c_n(T)`.
+* {forward}`ContinuousLinearMap.gelfandNumber_comp_comp_le`: $`c_n(B T A) \le \|B\| c_n(T) \|A\|`.
+* {forward}`ContinuousLinearMap.gelfandNumber_add_index_le`: additivity,
+  $`c_{m+n}(S + T) \le c_m(S) + c_n(T)`.
+* {forward}`ContinuousLinearMap.gelfandNumber_comp_add_le_mul`: multiplicativity,
+  $`c_{m+n}(S T) \le c_m(S) c_n(T)`.
+* {forward}`ContinuousLinearMap.gelfandNumber_id`: $`c_n(id_E) = 1` when $`n` is below the rank of
+  $`E`.
+* {forward}`ContinuousLinearMap.gelfandNumber_le_singularValue`: $`c_n(T) \le a_n(T)`.
+* {forward}`TauCeti.SNumbers.isStrictSNumberSequence_gelfand`: the Gelfand numbers form a strict
   s-number sequence.
-* `LinearIsometry.gelfandNumber_toContinuousLinearMap_comp`,
-  `TauCeti.SNumbers.isInjective_gelfand`: the Gelfand numbers are injective, unchanged under
-  postcomposition with a linear isometry.
+* {forward}`LinearIsometry.gelfandNumber_toContinuousLinearMap_comp`,
+  {forward}`TauCeti.SNumbers.isInjective_gelfand`: the Gelfand numbers are injective, unchanged
+  under postcomposition with a linear isometry.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), §4, and
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), §4, and
   Theorem 9.5 for additivity.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), §2.4.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), §2.4.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
   blueprint Theorems 3.6 and 3.8, for the multiplicativity of Gelfand and Kolmogorov numbers.
 -/
 
@@ -74,16 +80,16 @@ variable {𝕜 E F G H : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [SeminormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- The `n`-th Gelfand number `cₙ(T)` of a bounded linear map `T`: the infimum of the norms
-`‖T|_M‖` of the restrictions of `T` to closed subspaces `M` of codimension at most `n`, the
-codimension being the rank of `E ⧸ M`. The indexing is zero-based, so `c₀(T) = ‖T‖`
-(`gelfandNumber_zero`). -/
+/-- The {lean}`n`-th Gelfand number $`c_n(T)` of a bounded linear map {lean}`T`: the infimum of the
+norms $`\|T|_M\|` of the restrictions of {lean}`T` to closed subspaces $`M` of codimension at most
+{lean}`n`, the codimension being the rank of $`E / M`. The indexing is zero-based, so
+$`c_0(T) = \|T\|` ({forward}`gelfandNumber_zero`). -/
 noncomputable def gelfandNumber (T : E →L[𝕜] F) (n : ℕ) : ℝ≥0 :=
   ⨅ M : {M : Submodule 𝕜 E // IsClosed (M : Set E) ∧ Module.rank 𝕜 (E ⧸ M) ≤ n},
     ‖T ∘L M.val.subtypeL‖₊
 
-/-- `cₙ(T)` is the infimum of `‖T|_M‖` over the closed subspaces `M` of codimension at most
-`n`. -/
+/-- $`c_n(T)` is the infimum of $`\|T|_M\|` over the closed subspaces $`M` of codimension at most
+{lean}`n`. -/
 theorem gelfandNumber_def (T : E →L[𝕜] F) (n : ℕ) :
     T.gelfandNumber n =
       ⨅ M : {M : Submodule 𝕜 E // IsClosed (M : Set E) ∧ Module.rank 𝕜 (E ⧸ M) ≤ n},
@@ -94,8 +100,8 @@ private instance (n : ℕ) :
     Nonempty {M : Submodule 𝕜 E // IsClosed (M : Set E) ∧ Module.rank 𝕜 (E ⧸ M) ≤ n} :=
   ⟨⟨⊤, Submodule.top_coe (R := 𝕜) (M := E) ▸ isClosed_univ, by simp⟩⟩
 
-/-- **Upper bound.** Every subspace `M` of codimension at most `n`, closed or not, bounds `cₙ(T)`
-by the norm of the restriction of `T` to `M`. -/
+/-- *Upper bound.* Every subspace {lean}`M` of codimension at most {lean}`n`, closed or not, bounds
+$`c_n(T)` by the norm of the restriction of {lean}`T` to {lean}`M`. -/
 theorem gelfandNumber_le (T : E →L[𝕜] F) {n : ℕ} {M : Submodule 𝕜 E}
     (hM : Module.rank 𝕜 (E ⧸ M) ≤ n) : T.gelfandNumber n ≤ ‖T ∘L M.subtypeL‖₊ := by
   rw [← T.nnnorm_comp_subtypeL_topologicalClosure M, gelfandNumber]
@@ -107,16 +113,16 @@ theorem gelfandNumber_le (T : E →L[𝕜] F) {n : ℕ} {M : Submodule 𝕜 E}
       Module.rank 𝕜 (E ⧸ M) ≤ n} ↦ ‖T ∘L M.val.subtypeL‖₊) (OrderBot.bddBelow _)
     ⟨M.topologicalClosure, M.isClosed_topologicalClosure, hrank⟩
 
-/-- **Lower-bound characterization.** `c ≤ cₙ(T)` exactly when `c ≤ ‖T|_M‖` for every closed
-subspace `M` of codimension at most `n`. -/
+/-- *Lower-bound characterization.* $`c \le c_n(T)` exactly when $`c \le \|T|_M\|` for every closed
+subspace $`M` of codimension at most {lean}`n`. -/
 theorem le_gelfandNumber_iff {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0} :
     c ≤ T.gelfandNumber n ↔ ∀ M : Submodule 𝕜 E, IsClosed (M : Set E) →
       Module.rank 𝕜 (E ⧸ M) ≤ n → c ≤ ‖T ∘L M.subtypeL‖₊ := by
   rw [gelfandNumber, le_ciInf_iff (OrderBot.bddBelow _), Subtype.forall]
   exact forall_congr' fun M ↦ ⟨fun h hc hr ↦ h ⟨hc, hr⟩, fun h hM ↦ h hM.1 hM.2⟩
 
-/-- **Near-optimal subspaces.** If `cₙ(T) < c`, some closed subspace of codimension at most `n`
-carries a restriction of `T` of norm below `c`. -/
+/-- *Near-optimal subspaces.* If $`c_n(T) < c`, some closed subspace of codimension at most
+{lean}`n` carries a restriction of {lean}`T` of norm below {lean}`c`. -/
 theorem exists_nnnorm_comp_subtypeL_lt {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0}
     (h : T.gelfandNumber n < c) : ∃ M : Submodule 𝕜 E, IsClosed (M : Set E) ∧
       Module.rank 𝕜 (E ⧸ M) ≤ n ∧ ‖T ∘L M.subtypeL‖₊ < c := by
@@ -129,7 +135,7 @@ theorem gelfandNumber_le_nnnorm (T : E →L[𝕜] F) (n : ℕ) : T.gelfandNumber
   (T.gelfandNumber_le (M := ⊤) (by simp)).trans <|
     opNNNorm_le_bound _ _ fun x ↦ T.le_opNNNorm x
 
-/-- **Zeroth Gelfand number.** `c₀(T) = ‖T‖`, since the only subspace of codimension `0` is the
+/-- *Zeroth Gelfand number.* $`c_0(T) = \|T\|`, since the only subspace of codimension $`0` is the
 whole space. -/
 @[simp]
 theorem gelfandNumber_zero (T : E →L[𝕜] F) : T.gelfandNumber 0 = ‖T‖₊ := by
@@ -150,8 +156,8 @@ theorem antitone_gelfandNumber (T : E →L[𝕜] F) : Antitone T.gelfandNumber :
 theorem zero_gelfandNumber (n : ℕ) : (0 : E →L[𝕜] F).gelfandNumber n = 0 :=
   le_antisymm (by simpa using (0 : E →L[𝕜] F).gelfandNumber_le_nnnorm n) bot_le
 
-/-- **Vanishing from rank.** A bounded map of rank at most `n` has `cₙ(T) = 0`: its kernel has
-codimension `rank T`, and `T` vanishes on it. -/
+/-- *Vanishing from rank.* A bounded map of rank at most {lean}`n` has $`c_n(T) = 0`: its kernel has
+codimension $`\operatorname{rank} T`, and {lean}`T` vanishes on it. -/
 theorem gelfandNumber_eq_zero_of_rank_le {T : E →L[𝕜] F} {n : ℕ} (hT : T.rank ≤ n) :
     T.gelfandNumber n = 0 := by
   have hrank : Module.rank 𝕜 (E ⧸ LinearMap.ker (T : E →ₗ[𝕜] F)) ≤ n := by
@@ -161,8 +167,8 @@ theorem gelfandNumber_eq_zero_of_rank_le {T : E →L[𝕜] F} {n : ℕ} (hT : T.
   have hx : T x = 0 := x.property
   simp [hx]
 
-/-- **Mixed-index additivity.** `c_{m+n}(S + T) ≤ cₘ(S) + cₙ(T)`: the intersection of subspaces
-admissible for `S` and for `T` has codimension at most `m + n`. -/
+/-- *Mixed-index additivity.* $`c_{m+n}(S + T) \le c_m(S) + c_n(T)`: the intersection of subspaces
+admissible for {lean}`S` and for {lean}`T` has codimension at most $`m + n`. -/
 theorem gelfandNumber_add_index_le (S T : E →L[𝕜] F) (m n : ℕ) :
     (S + T).gelfandNumber (m + n) ≤ S.gelfandNumber m + T.gelfandNumber n := by
   rw [gelfandNumber_def S, gelfandNumber_def T]
@@ -175,13 +181,13 @@ theorem gelfandNumber_add_index_le (S T : E →L[𝕜] F) (m n : ℕ) :
   exact (nnNorm_add_le _ _).trans (add_le_add (S.nnnorm_comp_subtypeL_mono inf_le_left)
     (T.nnnorm_comp_subtypeL_mono inf_le_right))
 
-/-- **Perturbative triangle bound.** `cₙ(S + T) ≤ cₙ(S) + ‖T‖`. -/
+/-- *Perturbative triangle bound.* $`c_n(S + T) \le c_n(S) + \|T\|`. -/
 theorem gelfandNumber_add_le (S T : E →L[𝕜] F) (n : ℕ) :
     (S + T).gelfandNumber n ≤ S.gelfandNumber n + ‖T‖₊ := by
   simpa using S.gelfandNumber_add_index_le T n 0
 
-/-- **Two-sided ideal inequality.** `cₙ(B T A) ≤ ‖B‖ cₙ(T) ‖A‖`: a subspace `M` admissible for
-`T` pulls back along `A` to a subspace of no larger codimension. -/
+/-- *Two-sided ideal inequality.* $`c_n(B T A) \le \|B\| c_n(T) \|A\|`: a subspace $`M` admissible
+for {lean}`T` pulls back along {lean}`A` to a subspace of no larger codimension. -/
 theorem gelfandNumber_comp_comp_le (B : G →L[𝕜] H) (T : F →L[𝕜] G) (A : E →L[𝕜] F) (n : ℕ) :
     (B ∘L T ∘L A).gelfandNumber n ≤ ‖B‖₊ * T.gelfandNumber n * ‖A‖₊ := by
   rw [gelfandNumber_def T, NNReal.mul_iInf, NNReal.iInf_mul]
@@ -197,8 +203,9 @@ theorem gelfandNumber_comp_comp_le (B : G →L[𝕜] H) (T : F →L[𝕜] G) (A 
     _ ≤ ‖B‖₊ * (‖T ∘L M.val.subtypeL‖₊ * (‖A‖₊ * ‖x‖₊)) := by gcongr; exact A.le_opNNNorm _
     _ = ‖B‖₊ * ‖T ∘L M.val.subtypeL‖₊ * ‖A‖₊ * ‖x‖₊ := by ring
 
-/-- **Mixed-index multiplicativity.** `c_{m+n}(S T) ≤ cₘ(S) cₙ(T)`: intersect a subspace
-admissible for `T` with the preimage under `T` of a subspace admissible for `S`. -/
+/-- *Mixed-index multiplicativity.* $`c_{m+n}(S T) \le c_m(S) c_n(T)`: intersect a subspace
+admissible for {lean}`T` with the preimage under {lean}`T` of a subspace admissible for {lean}`S`.
+-/
 theorem gelfandNumber_comp_add_le_mul (S : F →L[𝕜] G) (T : E →L[𝕜] F) (m n : ℕ) :
     (S ∘L T).gelfandNumber (m + n) ≤ S.gelfandNumber m * T.gelfandNumber n := by
   rw [gelfandNumber_def S, gelfandNumber_def T, NNReal.iInf_mul]
@@ -220,9 +227,9 @@ theorem gelfandNumber_comp_add_le_mul (S : F →L[𝕜] G) (T : E →L[𝕜] F) 
       exact (T ∘L M.val.subtypeL).le_opNNNorm ⟨x, hxM⟩
     _ = ‖S ∘L N.val.subtypeL‖₊ * ‖T ∘L M.val.subtypeL‖₊ * ‖x‖₊ := (mul_assoc _ _ _).symm
 
-/-- **Identity normalization.** If `n` is strictly below the rank of a normed space `E`, then
-`cₙ(id_E) = 1`: every subspace of codimension at most `n` is nonzero, so its inclusion has
-norm `1`. -/
+/-- *Identity normalization.* If {lean}`n` is strictly below the rank of a normed space {lean}`E`,
+then $`c_n(id_E) = 1`: every subspace of codimension at most {lean}`n` is nonzero, so its inclusion
+has norm $`1`. -/
 theorem gelfandNumber_id {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {n : ℕ}
     (hn : (n : Cardinal) < Module.rank 𝕜 E) : (ContinuousLinearMap.id 𝕜 E).gelfandNumber n = 1 := by
   refine le_antisymm ((gelfandNumber_le_nnnorm _ n).trans ?_)
@@ -250,8 +257,8 @@ variable {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **Injectivity.** Postcomposition with a linear isometry leaves the Gelfand numbers unchanged:
-`cₙ(J T) = cₙ(T)`, since `J` preserves the norm of every restriction of `T`. -/
+/-- *Injectivity.* Postcomposition with a linear isometry leaves the Gelfand numbers unchanged:
+$`c_n(J T) = c_n(T)`, since {lean}`J` preserves the norm of every restriction of {lean}`T`. -/
 @[simp]
 theorem gelfandNumber_toContinuousLinearMap_comp (J : F →ₗᵢ[𝕜] G) (T : E →L[𝕜] F) (n : ℕ) :
     (J.toContinuousLinearMap ∘L T).gelfandNumber n = T.gelfandNumber n := by

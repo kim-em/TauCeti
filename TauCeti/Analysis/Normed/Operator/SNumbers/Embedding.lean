@@ -10,22 +10,26 @@ public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
 public import TauCeti.Analysis.Normed.Module.Dual.Embedding
 public import TauCeti.Analysis.Normed.Module.HahnBanach.Basic
 
+set_option doc.verso true
+
 /-!
 # Pietsch's embedding identity
 
-The Gelfand numbers of `T : E →L[𝕜] F` are the approximation numbers of `J ∘L T`, where
-`J` is evaluation on the closed unit ball of the continuous dual of `F`. Thus Gelfand
-numbers become approximation numbers after placing the target in its canonical `ℓ∞` space.
+The Gelfand numbers of
+{forward_lean (ns := TauCeti)}`fun (𝕜 E F : Type) [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] (T : E →L[𝕜] F) => T`
+are the approximation numbers of $`J \circ T`, where $`J` is evaluation on the closed unit ball of
+the continuous dual of $`F`. Thus Gelfand numbers become approximation numbers after placing the
+target in its canonical $`\ell^\infty` space.
 
 The lower bound holds for every linear isometry into any target. For the reverse bound,
-extend the restriction of `J ∘L T` from an admissible subspace without increasing its norm.
+extend the restriction of $`J \circ T` from an admissible subspace without increasing its norm.
 Subtracting this extension leaves an operator factoring through the finite-dimensional
 quotient. Neither space needs to be complete.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), §4.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), Chapter 2.
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), §4.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), Chapter 2.
 -/
 
 public section
@@ -54,7 +58,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Pietsch's embedding identity.** Gelfand numbers are the approximation numbers after
+/-- *Pietsch's embedding identity.* Gelfand numbers are the approximation numbers after
 evaluation on the dual unit ball of the target. -/
 theorem singularValue_dualBallEmbedding_comp (T : E →L[𝕜] F) (n : ℕ) :
     ((TauCeti.dualBallEmbedding 𝕜 F).toContinuousLinearMap ∘L T).singularValue n =

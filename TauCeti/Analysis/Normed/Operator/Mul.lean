@@ -8,39 +8,49 @@ module
 public import Mathlib.Analysis.Normed.Algebra.Exponential
 public import Mathlib.Analysis.Normed.Operator.Mul
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication operators in seminormed algebras
 
-This file identifies the underlying linear maps of bounded left and right multiplication
-and evaluates their powers. These identities connect the bounded-operator API with the
-algebraic multiplication maps and allow power-series calculations on multiplication operators.
-Writing `L_x = mul 𝕜 R x` and `R_x = (mul 𝕜 R).flip x`, it records the composition rules
-`L_{xy} = L_x ∘ L_y` (`ContinuousLinearMap.mul_apply_mul`) and `R_{xy} = R_y ∘ R_x`
-(`ContinuousLinearMap.flip_mul_apply_mul`), the commutation of `L_x` with `R_y`
-(`ContinuousLinearMap.commute_mul_apply_flip_mul_apply`), the operator norm of `R_x`, which is
-at most `‖x‖` (`ContinuousLinearMap.opNorm_mul_flip_apply_le`) and equals `‖x‖` when `‖1‖ = 1`
-(`ContinuousLinearMap.opNorm_mul_flip_apply_of_normOneClass`), and the bound `2 * ‖x‖` on the
-commutator operator `L_x - R_x` (`ContinuousLinearMap.opNorm_mul_sub_flip_le`). Mathlib's
-`ContinuousLinearMap.opNorm_mul_apply` is the corresponding statement for `L_x`, and Mathlib's
-`ContinuousLinearMap.opNorm_mul_flip_apply` gives the same equality for C⋆-rings instead.
-It also records the norm of a difference of scalar-to-vector maps, notes that every subsingleton
-seminormed algebra is regular, and shows that left multiplication in a regular normed algebra is
-faithful (`RegularNormedAlgebra.faithfulSMul`). On the field itself, `c • mul 𝕜 𝕜` is invertible
-exactly when `c ≠ 0` (`ContinuousLinearMap.isInvertible_smul_mul_iff`), and in a normed division
-algebra multiplication by `z ≠ 0` has inverse multiplication by `z⁻¹`
-(`ContinuousLinearMap.isInvertible_mul_apply`, `ContinuousLinearMap.inverse_mul_apply`), and
-likewise for right multiplication (`ContinuousLinearMap.isInvertible_flip_mul_apply`,
-`ContinuousLinearMap.inverse_flip_mul_apply`).
-For unital algebras we also specialize bounded two-sided multiplication `mulLeftRight` when one
-factor is `1`, bundle the left regular representation as a unital algebra homomorphism, and give its
-inverse norm bound without assuming that the identity has norm one.
-In a seminormed algebra acting on itself, the scalar multiplication `lsmul 𝕜 R` is
-multiplication (`ContinuousLinearMap.lsmul_eq_mul`).
-A scalar map `T : 𝕜 →L[𝕜] 𝕜` acts on any normed space as multiplication by `T 1`
-(`ContinuousLinearMap.scalarSMulL`), with the same operator norm.
-Finally, exponentiating bounded left or right multiplication by `x` gives multiplication by
-`exp x`, over any nontrivially normed field of characteristic zero and without completeness.
+This file identifies the underlying linear maps of bounded left and right multiplication and
+evaluates their powers. These identities connect the bounded-operator API with the algebraic
+multiplication maps and allow power-series calculations on multiplication operators. Writing
+$`L_x = \operatorname{mul}(\mathbb{k}, R, x)` and
+$`R_x = \operatorname{flip}(\operatorname{mul}(\mathbb{k}, R))(x)`, it records the composition rules
+$`L_{xy} = L_x \circ L_y` ({forward}`ContinuousLinearMap.mul_apply_mul`) and
+$`R_{xy} = R_y \circ R_x` ({forward}`ContinuousLinearMap.flip_mul_apply_mul`), the commutation of
+$`L_x` with $`R_y` ({forward}`ContinuousLinearMap.commute_mul_apply_flip_mul_apply`), the operator
+norm of $`R_x`, which is at most $`\|x\|` ({forward}`ContinuousLinearMap.opNorm_mul_flip_apply_le`)
+and equals $`\|x\|` when $`\|1\| = 1`
+({forward}`ContinuousLinearMap.opNorm_mul_flip_apply_of_normOneClass`), and the bound
+$`2 \cdot \|x\|` on the commutator operator $`L_x - R_x`
+({forward}`ContinuousLinearMap.opNorm_mul_sub_flip_le`). Mathlib's
+{name}`ContinuousLinearMap.opNorm_mul_apply` is the corresponding statement for $`L_x`, and
+Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.Unitization")}`ContinuousLinearMap.opNorm_mul_flip_apply`
+gives the same equality for C⋆-rings instead. It also records the norm of a difference of
+scalar-to-vector maps, notes that every subsingleton seminormed algebra is regular, and shows that
+left multiplication in a regular normed algebra is faithful
+({forward}`RegularNormedAlgebra.faithfulSMul`). On the field itself,
+$`c \cdot \operatorname{mul}(\mathbb{k}, \mathbb{k})` is invertible exactly when $`c \ne 0`
+({forward}`ContinuousLinearMap.isInvertible_smul_mul_iff`), and in a normed division algebra
+multiplication by $`z \ne 0` has inverse multiplication by $`z^{-1}`
+({forward}`ContinuousLinearMap.isInvertible_mul_apply`,
+{forward}`ContinuousLinearMap.inverse_mul_apply`), and likewise for right multiplication
+({forward}`ContinuousLinearMap.isInvertible_flip_mul_apply`,
+{forward}`ContinuousLinearMap.inverse_flip_mul_apply`). For unital algebras we also specialize
+bounded two-sided multiplication {forward_lean (ns := ContinuousLinearMap)}`mulLeftRight` when one
+factor is $`1`, bundle the left regular representation as a unital algebra homomorphism, and give
+its inverse norm bound without assuming that the identity has norm one. In a seminormed algebra
+acting on itself, the scalar multiplication $`\operatorname{lsmul}(\mathbb{k}, R)` is multiplication
+({forward}`ContinuousLinearMap.lsmul_eq_mul`). A continuous linear scalar map
+$`T \colon \mathbb{k} \to \mathbb{k}` acts on any normed space as multiplication by
+$`T(1)` ({forward}`ContinuousLinearMap.scalarSMulL`), with the same operator norm. Finally,
+exponentiating bounded left or right multiplication by $`x` gives multiplication by $`\exp x`, over
+any nontrivially normed field of characteristic zero and without completeness.
 -/
 
 public section
@@ -77,33 +87,35 @@ theorem toLinearMap_flip_mul_eq_mulRight (x : R) :
   simp
 
 /-- Bounded left multiplication by a product is the composite of the left multiplications by the
-factors, in the same order: `L_{xy} = L_x ∘ L_y`. This is the bounded form of
-`LinearMap.mulLeft_mul`, and `map_mul` of `NonUnitalAlgHom.Lmul` stated as a composite. -/
+factors, in the same order: $`L_{xy} = L_x \circ L_y`. This is the bounded form of
+{name}`LinearMap.mulLeft_mul`, and {name}`map_mul` of {name}`NonUnitalAlgHom.Lmul` stated as a
+composite. -/
 theorem mul_apply_mul (x y : R) :
     mul 𝕜 R (x * y) = (mul 𝕜 R x).comp (mul 𝕜 R y) :=
   map_mul (NonUnitalAlgHom.Lmul 𝕜 R) x y
 
 /-- Bounded right multiplication by a product is the composite of the right multiplications by the
-factors, in the reverse order: `R_{xy} = R_y ∘ R_x`. This is the bounded form of
-`LinearMap.mulRight_mul`. -/
+factors, in the reverse order: $`R_{xy} = R_y \circ R_x`. This is the bounded form of
+{name}`LinearMap.mulRight_mul`. -/
 theorem flip_mul_apply_mul (x y : R) :
     (mul 𝕜 R).flip (x * y) = ((mul 𝕜 R).flip y).comp ((mul 𝕜 R).flip x) := by
   ext z
   simp [mul_assoc]
 
 /-- Bounded left and right multiplications commute, by associativity. This is the bounded form of
-`LinearMap.commute_mulLeft_right`. -/
+{name}`LinearMap.commute_mulLeft_right`. -/
 theorem commute_mul_apply_flip_mul_apply (x y : R) :
     Commute (mul 𝕜 R x) ((mul 𝕜 R).flip y) :=
   ContinuousLinearMap.ext fun z ↦ by simp [mul_assoc]
 
-/-- The operator norm of bounded right multiplication by `x` is at most `‖x‖`. This is the
-right-multiplication counterpart of Mathlib's `ContinuousLinearMap.opNorm_mul_apply_le`. -/
+/-- The operator norm of bounded right multiplication by {lean}`x` is at most $`\|x\|`. This is the
+right-multiplication counterpart of Mathlib's {name}`ContinuousLinearMap.opNorm_mul_apply_le`. -/
 @[simp]
 theorem opNorm_mul_flip_apply_le (x : R) : ‖(mul 𝕜 R).flip x‖ ≤ ‖x‖ :=
   opNorm_le_bound _ (norm_nonneg x) fun y ↦ by simpa [mul_comm ‖x‖] using norm_mul_le y x
 
-/-- The commutator operator `y ↦ x * y - y * x` has operator norm at most `2 * ‖x‖`. -/
+/-- The commutator operator $`y \mapsto x \cdot y - y \cdot x` has operator norm at most
+$`2 \cdot \|x\|`. -/
 theorem opNorm_mul_sub_flip_le (x : R) : ‖mul 𝕜 R x - (mul 𝕜 R).flip x‖ ≤ 2 * ‖x‖ :=
   (norm_sub_le _ _).trans <| by
     linarith [opNorm_mul_apply_le 𝕜 R x, opNorm_mul_flip_apply_le (𝕜 := 𝕜) x]
@@ -130,15 +142,15 @@ section Unital
 variable [SeminormedRing R] [NormedSpace 𝕜 R]
   [IsScalarTower 𝕜 R R] [SMulCommClass 𝕜 R R]
 
-/-- Specializing the left factor of bounded two-sided multiplication `mulLeftRight 𝕜 R` to `1`
-gives the flipped (right-multiplication) operator `(mul 𝕜 R).flip`. -/
+/-- Specializing the left factor of bounded two-sided multiplication {lean}`mulLeftRight 𝕜 R` to
+$`1` gives the flipped (right-multiplication) operator {lean}`(mul 𝕜 R).flip`. -/
 @[simp]
 theorem mulLeftRight_one : mulLeftRight 𝕜 R (1 : R) = (mul 𝕜 R).flip := by
   ext y x
   simp
 
-/-- Specializing the right factor of `mulLeftRight 𝕜 R` to `1` gives bounded left multiplication
-by `x`. -/
+/-- Specializing the right factor of {lean}`mulLeftRight 𝕜 R` to $`1` gives bounded left
+multiplication by {lean}`x`. -/
 @[simp]
 theorem mulLeftRight_one_right (x : R) : mulLeftRight 𝕜 R x 1 = mul 𝕜 R x := by
   ext z
@@ -168,8 +180,9 @@ theorem norm_le_opNorm_mul_apply_mul_norm_one (x : R) :
   simpa only [mul_apply', mul_one] using (mul 𝕜 R x).le_opNorm (1 : R)
 
 /-- In a seminormed algebra whose identity has norm one, the operator norm of bounded right
-multiplication by `x` is `‖x‖`. Mathlib's `ContinuousLinearMap.opNorm_mul_flip_apply` proves the
-same equality for C⋆-rings, which need not be unital. -/
+multiplication by {lean}`x` is $`\|x\|`. Mathlib's
+{name (scope := "Mathlib.Analysis.CStarAlgebra.Unitization")}`ContinuousLinearMap.opNorm_mul_flip_apply`
+proves the same equality for C⋆-rings, which need not be unital. -/
 @[simp]
 theorem opNorm_mul_flip_apply_of_normOneClass [NormOneClass R] (x : R) :
     ‖(mul 𝕜 R).flip x‖ = ‖x‖ :=
@@ -190,16 +203,16 @@ section ScalarSMul
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 variable (𝕜 E) in
-/-- A scalar map `T : 𝕜 →L[𝕜] 𝕜` acting on `E` as multiplication by `T 1`. -/
+/-- A scalar map $`T` in {lean}`𝕜 →L[𝕜] 𝕜` acting on {lean}`E` as multiplication by $`T(1)`. -/
 noncomputable def scalarSMulL : (𝕜 →L[𝕜] 𝕜) →L[𝕜] E →L[𝕜] E :=
   (lsmul 𝕜 𝕜).comp (apply 𝕜 𝕜 (1 : 𝕜))
 
-/-- Unfolding `ContinuousLinearMap.scalarSMulL`. -/
+/-- Unfolding {name}`ContinuousLinearMap.scalarSMulL`. -/
 @[simp]
 theorem scalarSMulL_apply_apply (T : 𝕜 →L[𝕜] 𝕜) (v : E) : scalarSMulL 𝕜 E T v = T 1 • v :=
   (rfl)
 
-/-- The scalar map `T` and its action on a nontrivial space have the same operator norm. -/
+/-- The scalar map {lean}`T` and its action on a nontrivial space have the same operator norm. -/
 @[simp]
 theorem norm_scalarSMulL_apply [NontrivialTopology E] (T : 𝕜 →L[𝕜] 𝕜) :
     ‖scalarSMulL 𝕜 E T‖ = ‖T‖ := by
@@ -213,8 +226,8 @@ theorem norm_scalarSMulL_apply [NontrivialTopology E] (T : 𝕜 →L[𝕜] 𝕜)
 
 end ScalarSMul
 
-/-- On the field itself, the bilinear map `(v, w) ↦ c v w`, viewed as a map into the dual, is
-invertible exactly when `c ≠ 0`. -/
+/-- On the field itself, the bilinear map $`(v, w) \mapsto c v w`, viewed as a map into the dual, is
+invertible exactly when $`c \ne 0`. -/
 @[simp]
 theorem isInvertible_smul_mul_iff {c : 𝕜} : (c • mul 𝕜 𝕜).IsInvertible ↔ c ≠ 0 := by
   refine ⟨fun h hc ↦ ?_, fun hc ↦ .of_inverse (g := c⁻¹ • apply 𝕜 𝕜 (1 : 𝕜)) ?_ ?_⟩
@@ -229,8 +242,8 @@ variable {R : Type*} [NormedDivisionRing R] [NormedAlgebra 𝕜 R]
 theorem isInvertible_mul_apply {z : R} (hz : z ≠ 0) : (mul 𝕜 R z).IsInvertible :=
   .of_inverse (g := mul 𝕜 R z⁻¹) (by ext; simp [hz]) (by ext; simp [hz])
 
-/-- The inverse of multiplication by `z` is multiplication by `z⁻¹`. This also holds for `z = 0`,
-where both sides vanish. -/
+/-- The inverse of multiplication by {lean}`z` is multiplication by $`z^{-1}`. This also holds for
+$`z = 0`, where both sides vanish. -/
 @[simp]
 theorem inverse_mul_apply (z : R) : (mul 𝕜 R z).inverse = mul 𝕜 R z⁻¹ := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -243,8 +256,8 @@ theorem isInvertible_flip_mul_apply {z : R} (hz : z ≠ 0) : ((mul 𝕜 R).flip 
   .of_inverse (g := (mul 𝕜 R).flip z⁻¹) (by ext; simp [hz])
     (by ext; simp [hz])
 
-/-- The inverse of right multiplication by `z` is right multiplication by `z⁻¹`. This also holds
-for `z = 0`, where both sides vanish. -/
+/-- The inverse of right multiplication by {lean}`z` is right multiplication by $`z^{-1}`. This also
+holds for $`z = 0`, where both sides vanish. -/
 @[simp]
 theorem inverse_flip_mul_apply (z : R) : ((mul 𝕜 R).flip z).inverse = (mul 𝕜 R).flip z⁻¹ := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -261,7 +274,7 @@ variable (𝕜 R : Type*) [NontriviallyNormedField 𝕜] [SeminormedRing R]
   [NormedAlgebra 𝕜 R]
 
 /-- The unital left regular representation by bounded operators. This is the unital
-version of `NonUnitalAlgHom.Lmul`. -/
+version of {name}`NonUnitalAlgHom.Lmul`. -/
 noncomputable def Lmul : R →ₐ[𝕜] R →L[𝕜] R :=
   { NonUnitalAlgHom.Lmul 𝕜 R with
     map_one' := by ext x; simp
@@ -287,10 +300,10 @@ variable {𝕜 R : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜] [Normed
   [NormedAlgebra 𝕜 R]
 
 /-- Exponentiating the bounded left-multiplication operator gives the operator of left
-multiplication by the algebra exponential. Completeness is not needed: evaluation at `1` is a
-continuous left inverse of `ContinuousLinearMap.mul 𝕜 R`, so the exponential series of `x` and of
-its left multiplication operator are summable together, and both sides are the junk value `0`
-otherwise. -/
+multiplication by the algebra exponential. Completeness is not needed: evaluation at $`1` is a
+continuous left inverse of {lean}`ContinuousLinearMap.mul 𝕜 R`, so the exponential series of
+{lean}`x` and of its left multiplication operator are summable together, and both sides are the junk
+value $`0` otherwise. -/
 theorem exp_mulLeft (x : R) :
     exp (ContinuousLinearMap.mul 𝕜 R x) = ContinuousLinearMap.mul 𝕜 R (exp x) := by
   have hinv : Function.LeftInverse (ContinuousLinearMap.apply 𝕜 R (1 : R))
@@ -303,7 +316,7 @@ theorem exp_mulLeft (x : R) :
   simp [ContinuousLinearMap.mul_pow_apply]
 
 /-- Exponentiating the bounded right-multiplication operator gives the operator of right
-multiplication by the algebra exponential. As for `TauCeti.exp_mulLeft`, completeness is not
+multiplication by the algebra exponential. As for {name}`TauCeti.exp_mulLeft`, completeness is not
 needed. -/
 theorem exp_mulRight (x : R) :
     exp ((ContinuousLinearMap.mul 𝕜 R).flip x) =

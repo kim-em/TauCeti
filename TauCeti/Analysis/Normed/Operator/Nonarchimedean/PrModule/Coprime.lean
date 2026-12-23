@@ -9,44 +9,49 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Basic
 import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Coleman
 import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Spectrum
 import TauCeti.Analysis.Polynomial.Coleman.Coprime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coprime polynomial factors of the Fredholm series and invertibility
 
-Let `u` be a row-compact endomorphism of a Banach module with property (Pr) over a complete
-ultrametric normed ring `R` with `‖1‖ = 1` and Tate scalars, and let `Q` be a polynomial whose
-leading coefficient is a unit. Write `Q* = Q.reverse` for its reversal. Then `Q*(u)` is invertible
-exactly when `Q` and the Fredholm series `det (1 - T u)` are coprime in the ring of entire series
-(`ContinuousLinearMap.IsPrCompact.isUnit_aeval_reverse_iff`).
+Let $`u` be a row-compact endomorphism of a Banach module with property (Pr) over a complete
+ultrametric normed ring $`R` with $`\|1\| = 1` and Tate scalars, and let $`Q` be a polynomial whose
+leading coefficient is a unit. Write $`Q^*`, that is {name}`Polynomial.reverse` applied to $`Q`, for
+its reversal. Then $`Q\cdot(u)` is invertible exactly when $`Q` and the Fredholm series
+$`\det(1 - T(u))` are coprime in the ring of entire series
+({forward}`ContinuousLinearMap.IsPrCompact.isUnit_aeval_reverse_iff`).
 
-If `c` inverts the leading coefficient of `Q`, the polynomial `B = 1 - c Q*` vanishes at `0`, and
-`1 - B(u) = c Q*(u)`. Since `B(u)` is row compact, `1 - B(u)` is invertible exactly when its
-Fredholm determinant `det (1 - B(u))` is a unit. By polynomial spectral mapping that determinant is
-the value at `T = 1` of Coleman's transform of `det (1 - T u)` along `B`, which is a unit exactly
-when `Q` and `det (1 - T u)` are coprime
-(`Polynomial.isUnit_evalAt_one_colemanDSeries_one_sub_C_mul_reverse_iff`).
+If $`c` inverts the leading coefficient of $`Q`, the polynomial $`B = 1 - c\,Q^*` vanishes at $`0`,
+and $`1 - B(u) = c(Q)\cdot(u)`. Since $`B(u)` is row compact, $`1 - B(u)` is invertible exactly when
+its Fredholm determinant $`\det (1 - B(u))` is a unit. By polynomial spectral mapping that
+determinant is the value at $`T = 1` of Coleman's transform of $`\det(1 - T(u))` along $`B`, which
+is a unit exactly when $`Q` and $`\det(1 - T(u))` are coprime
+({name}`Polynomial.isUnit_evalAt_one_colemanDSeries_one_sub_C_mul_reverse_iff`).
 
-For `Q = X - a` this recovers the invertibility of `1 - a u` exactly when `det (1 - T u)` takes a
-unit value at `a`. The criterion concerns coprimality with the whole Fredholm series, and hence
-invertibility on all of `M`: if `Q` divides `det (1 - T u)` and is not a unit of the ring of entire
-series, then `Q*(u)` is not invertible.
+For $`Q = X - a` this recovers the invertibility of $`1 - a\,u` exactly when $`\det(1 - T(u))` takes
+a unit value at $`a`. The criterion concerns coprimality with the whole Fredholm series, and hence
+invertibility on all of $`M`: if $`Q` divides $`\det(1 - T(u))` and is not a unit of the ring of
+entire series, then $`Q\cdot(u)` is not invertible.
 
 ## Main results
 
-* `ContinuousLinearMap.IsPrCompact.isUnit_aeval_reverse_iff`: `Q*(u)` is invertible exactly when
-  `Q` and `det (1 - T u)` are coprime entire series.
-* `ContinuousLinearMap.IsRowCompact.isUnit_aeval_reverse_iff`: the same criterion on a model space
-  `C₀(I, R)`, for the principal-minor series of the matrix of `u`.
-* `ContinuousLinearMap.IsPrCompact.isUnit_aeval_iff`,
-  `ContinuousLinearMap.IsRowCompact.isUnit_aeval_iff`: for a polynomial `P` whose constant
-  coefficient is a unit (in particular a monic polynomial with unit constant term), `P(u)` is
-  invertible exactly when `P.reverse` and `det (1 - T u)` are coprime entire series.
+* {forward}`ContinuousLinearMap.IsPrCompact.isUnit_aeval_reverse_iff`: $`Q\cdot(u)` is invertible
+  exactly when $`Q` and $`\det(1 - T(u))` are coprime entire series.
+* {forward}`ContinuousLinearMap.IsRowCompact.isUnit_aeval_reverse_iff`: the same criterion on a
+  model space $`C_0(I, R)`, for the principal-minor series of the matrix of $`u`.
+* {forward}`ContinuousLinearMap.IsPrCompact.isUnit_aeval_iff`,
+  {forward}`ContinuousLinearMap.IsRowCompact.isUnit_aeval_iff`: for a polynomial $`P` whose constant
+  coefficient is a unit (in particular a monic polynomial with unit constant term), $`P(u)` is
+  invertible exactly when {name}`Polynomial.reverse` of $`P` and $`\det(1 - T(u))` are coprime
+  entire series.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A4.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.2.
 -/
 
@@ -63,10 +68,10 @@ variable {R M : Type*} [NormedCommRing R] [IsUltrametricDist R]
   [CompleteSpace R] [TauCeti.NormedRing.IsTate R]
   [SeminormedAddCommGroup M] [Module R M] [ContinuousConstSMul R M]
 
-/-- **Coprime polynomial factors and invertibility.** Let `u` be a row-compact endomorphism of a
-module with property (Pr) and `Q` a polynomial with invertible leading coefficient. Then `Q*(u)`,
-for the reversal `Q* = Q.reverse`, is invertible exactly when `Q` and the Fredholm series
-`det (1 - T u)` are coprime in the ring of entire series. -/
+/-- *Coprime polynomial factors and invertibility.* Let {lean}`u` be a row-compact endomorphism of a
+module with property (Pr) and {lean}`Q` a polynomial with invertible leading coefficient. Then
+$`Q\cdot(u)`, for the reversal $`Q^* = \operatorname{reverse}(Q)`, is invertible exactly when
+{lean}`Q` and the Fredholm series $`\det(1 - T(u))` are coprime in the ring of entire series. -/
 theorem IsPrCompact.isUnit_aeval_reverse_iff {u : M →L[R] M} (hu : u.IsPrCompact) {Q : R[X]}
     (hQ : IsUnit Q.leadingCoeff) :
     IsUnit (Polynomial.aeval u Q.reverse) ↔
@@ -90,10 +95,10 @@ theorem IsPrCompact.isUnit_aeval_reverse_iff {u : M →L[R] M} (hu : u.IsPrCompa
     _ ↔ _ := isUnit_evalAt_one_colemanDSeries_one_sub_C_mul_reverse_iff hc
       hu.isEntire_charPowerSeries u.constantCoeff_charPowerSeries
 
-/-- **Coprime polynomial factors and invertibility on model spaces.** For a row-compact
-endomorphism `u` of `C₀(I, R)` and a polynomial `Q` with invertible leading coefficient, `Q*(u)` is
-invertible exactly when `Q` and the principal-minor series `det (1 - T u)` are coprime in the ring
-of entire series. -/
+/-- *Coprime polynomial factors and invertibility on model spaces.* For a row-compact endomorphism
+{lean}`u` of $`C_0(I, R)` and a polynomial {lean}`Q` with invertible leading coefficient,
+$`Q\cdot(u)` is invertible exactly when {lean}`Q` and the principal-minor series $`\det(1 - T(u))`
+are coprime in the ring of entire series. -/
 theorem IsRowCompact.isUnit_aeval_reverse_iff {I : Type*} [TopologicalSpace I] [DiscreteTopology I]
     [DecidableEq I] {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {Q : R[X]}
     (hQ : IsUnit Q.leadingCoeff) :
@@ -104,12 +109,13 @@ theorem IsRowCompact.isUnit_aeval_reverse_iff {I : Type*} [TopologicalSpace I] [
   convert hu'.isUnit_aeval_reverse_iff hQ using 3
   exact hu.charPowerSeries_eq_charPowerSeries_matrixCoeff.symm
 
-/-- **Invertibility of `P(u)` for a polynomial with unit constant term.** Let `u` be a row-compact
-endomorphism of a module with property (Pr) and `P` a polynomial whose constant coefficient `P(0)`
-is a unit (in particular a monic polynomial with unit constant term). Then `P(u)` is invertible
-exactly when `P.reverse` and the Fredholm series `det (1 - T u)` are coprime in the ring of entire
-series. The unit hypothesis on `P(0)` is essential: for `P = X` and `u = 0` on a nonzero module,
-`P.reverse = 1` is coprime to `det (1 - T u) = 1` while `P(u) = 0` is not invertible. -/
+/-- *Invertibility of $`P(u)` for a polynomial with unit constant term.* Let {lean}`u` be a
+row-compact endomorphism of a module with property (Pr) and {lean}`P` a polynomial whose constant
+coefficient $`P(0)` is a unit (in particular a monic polynomial with unit constant term). Then
+$`P(u)` is invertible exactly when {lean}`P.reverse` and the Fredholm series $`\det(1 - T(u))` are
+coprime in the ring of entire series. The unit hypothesis on $`P(0)` is essential: for $`P = X` and
+$`u = 0` on a nonzero module, {lean}`P.reverse = 1` is coprime to $`\det(1 - T(u)) = 1` while
+$`P(u) = 0` is not invertible. -/
 theorem IsPrCompact.isUnit_aeval_iff {u : M →L[R] M} (hu : u.IsPrCompact) {P : R[X]}
     (hP0 : IsUnit (P.coeff 0)) :
     IsUnit (Polynomial.aeval u P) ↔
@@ -124,10 +130,10 @@ theorem IsPrCompact.isUnit_aeval_iff {u : M →L[R] M} (hu : u.IsPrCompact) {P :
     rw [reverse, reverse_natDegree, htrail, Nat.sub_zero, reverse, reflect_reflect]
   simpa only [hrev] using hu.isUnit_aeval_reverse_iff hlead
 
-/-- **Invertibility of `P(u)` on model spaces.** For a row-compact endomorphism `u` of `C₀(I, R)`
-and a polynomial `P` whose constant coefficient is a unit, `P(u)` is invertible exactly when
-`P.reverse` and the principal-minor series `det (1 - T u)` are coprime in the ring of entire
-series. -/
+/-- *Invertibility of $`P(u)` on model spaces.* For a row-compact endomorphism {lean}`u` of
+$`C_0(I, R)` and a polynomial {lean}`P` whose constant coefficient is a unit, $`P(u)` is invertible
+exactly when {lean}`P.reverse` and the principal-minor series $`\det(1 - T(u))` are coprime in the
+ring of entire series. -/
 theorem IsRowCompact.isUnit_aeval_iff {I : Type*} [TopologicalSpace I] [DiscreteTopology I]
     [DecidableEq I] {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {P : R[X]}
     (hP0 : IsUnit (P.coeff 0)) :

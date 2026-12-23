@@ -9,73 +9,83 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszColeman.Decom
 import TauCeti.RingTheory.Polynomial.Resultant.Coleman
 import TauCeti.RingTheory.PowerSeries.Dvd
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz–Coleman projections on modules with property (Pr)
 
-Over a complete ultrametric norm-one Tate commutative ring `R`, a Banach module `M` with property
-`(Pr)` is a continuous linear retract `r ∘ i = id` of a model space `C₀(J, R)`. Both the Fredholm
-series `H_u = det (1 - T u)` of a `(Pr)`-compact operator `u : M →L[R] M`
-(`ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`) and Riesz–Coleman projections
-(`ContinuousLinearMap.IsRieszColemanProjection.comp_comp_of_retract`) transport along such a
+Over a complete ultrametric norm-one Tate commutative ring $`R`, a Banach module $`M` with property
+$`(\Pr)` is a continuous linear retract $`r \circ i = id` of a model space $`C_0(J, R)`. Both the
+Fredholm series $`H_u = \det(1 - T(u))` of a $`(\Pr)`-compact operator $`u`, a continuous
+$`R`-linear map from $`M` to itself ({name}`ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`) and
+Riesz–Coleman projections
+({name}`ContinuousLinearMap.IsRieszColemanProjection.comp_comp_of_retract`) transport along such a
 retract. Consequently, every coprime polynomial factorisation
 
-  `H_u = Q * S`
+  $`H_u = Q \cdot S`
 
-into a polynomial `Q : R[X]` with `IsUnit Q.leadingCoeff` and an entire power series `S` coprime to
-`Q` in `PowerSeries.IsEntire.subring R` yields a unique Riesz–Coleman projector `E` on `M`
-(`ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection`).
+into a polynomial $`Q : R[X]` with the leading coefficient of $`Q` a unit and an entire power series
+$`S` coprime to $`Q` in the subring {name}`PowerSeries.IsEntire.subring` of entire power series over
+$`R` yields a unique Riesz–Coleman projector $`E` on $`M`
+({forward}`ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection`).
 
-When `Q.leadingCoeff` is a unit, `E` factors through `u` and is therefore itself `(Pr)`-compact
-(`ContinuousLinearMap.IsRieszColemanProjection.isPrCompact`), so its range `ker Q*(u)` is a
-finitely generated projective `R`-module of constant stalk rank `Q.natDegree` on `Spec R` (and of
-dimension `Q.natDegree` over a complete ultrametric field). Moreover, extending `E` back to
-`C₀(J, R)` recovers the model-space Riesz–Coleman projector `E' = i ∘ E ∘ r`
-(`ContinuousLinearMap.IsRieszColemanProjection.comp_comp_eq_of_retract`), identifying `range E`
-topologically and linearly with `range E'`
-(`ContinuousLinearMap.IsRieszColemanProjection.rangeEquivOfRetract`) and transporting the Fredholm
-factors `H_(uE) = C (Ring.inverse (Q.coeff 0)) * Q`, `H_(u(1-E)) = C (Q.coeff 0) * S`, the
-restricted Fredholm series `H_(u|_{range E}) = C (Ring.inverse (Q.coeff 0)) * Q`,
-`H_(u|_{ker E}) = C (Q.coeff 0) * S`, and
-`det (1 - X (u|_{range E})) = C (Ring.inverse (Q.coeff 0)) * Q`
-to `M` (simplifying to `Q` and `S` when `Q(0) = 1`).
+When the leading coefficient of $`Q` is a unit, $`E` factors through $`u` and is therefore itself
+$`(\Pr)`-compact ({forward}`ContinuousLinearMap.IsRieszColemanProjection.isPrCompact`), so its range
+$`\ker Q\cdot(u)` is a finitely generated projective $`R`-module of constant stalk rank $`\deg Q` on
+$`\operatorname{Spec} R` (and of dimension $`\deg Q` over a complete ultrametric field). Moreover,
+extending $`E` back to $`C_0(J, R)` recovers the model-space Riesz–Coleman projector
+$`E' = i \circ E \circ r`
+({name}`ContinuousLinearMap.IsRieszColemanProjection.comp_comp_eq_of_retract`), identifying
+$`\operatorname{range} E` topologically and linearly with $`\operatorname{range} E'`
+({name}`ContinuousLinearMap.IsRieszColemanProjection.rangeEquivOfRetract`) and transporting the
+Fredholm factors $`H_{uE} = C(\operatorname{Ring.inverse}(Q(0))) \cdot Q`,
+$`H_{u(1-E)} = C(Q(0)) \cdot S`, the restricted Fredholm series
+$`H_{u|_{\operatorname{range} E}} = C(\operatorname{Ring.inverse}(Q(0))) \cdot Q`,
+$`H_{u|_{\ker E}} = C(Q(0)) \cdot S`, and
+$`\det(1 - X\,u|_{\operatorname{range} E}) = C(\operatorname{Ring.inverse}(Q(0))) \cdot Q` to $`M`
+(simplifying to $`Q` and $`S` when $`Q(0) = 1`).
 
 ## Main results
 
-* `ContinuousLinearMap.IsRieszColemanProjection.isPrCompact`: when `Q.leadingCoeff` is a unit,
-  Riesz–Coleman projections of `(Pr)`-compact operators are `(Pr)`-compact.
-* `ContinuousLinearMap.IsRieszColemanProjection.finite_range_of_isPrCompact`,
-  `ContinuousLinearMap.IsRieszColemanProjection.projective_range_of_isPrCompact`,
-  `ContinuousLinearMap.IsRieszColemanProjection.finite_ker_aeval_reverse_of_isPrCompact`, and
-  `ContinuousLinearMap.IsRieszColemanProjection.projective_ker_aeval_reverse_of_isPrCompact`:
-  when `Q.leadingCoeff` is a unit, `range E = ker Q*(u)` is finitely generated and projective over
-  `R`.
-* `ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection`: existence of the
-  Riesz–Coleman projection on modules with property `(Pr)` for a coprime factorisation
-  `H_u = Q * S`.
-* `ContinuousLinearMap.IsRieszColemanProjection.rankAtStalk_range_of_isPrCompact`,
-  `ContinuousLinearMap.IsPrCompact.rankAtStalk_ker_aeval_reverse`,
-  `ContinuousLinearMap.IsRieszColemanProjection.finrank_range_of_isPrCompact`, and
-  `ContinuousLinearMap.IsPrCompact.finrank_ker_aeval_reverse`: constant stalk rank `deg Q` on
-  `Spec R` and dimension `deg Q` over a field.
-* `ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_mul_of_isPrCompact`,
-  `ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_mul_one_sub_of_isPrCompact`,
-  `ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_restrict_range_of_isPrCompact`,
-  `ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_restrict_ker_of_isPrCompact`, and
-  `ContinuousLinearMap.IsRieszColemanProjection.projectiveCharpolyRev_restrict_range_of_isPrCompact`
-  give `H_(uE) = H_(u|_{range E}) = C (Ring.inverse (Q.coeff 0)) * Q`,
-  `H_(u(1-E)) = H_(u|_{ker E}) = C (Q.coeff 0) * S`, and
-  `det (1 - X (u|_{range E})) = C (Ring.inverse (Q.coeff 0)) * Q`
-  (simplifying to `Q` and `S` when `Q(0) = 1`).
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.isPrCompact`: when the leading coefficient
+  of $`Q` is a unit, Riesz–Coleman projections of $`(\Pr)`-compact operators are $`(\Pr)`-compact.
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.finite_range_of_isPrCompact`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.projective_range_of_isPrCompact`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.finite_ker_aeval_reverse_of_isPrCompact`,
+  and
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.projective_ker_aeval_reverse_of_isPrCompact`:
+  when the leading coefficient of $`Q` is a unit, $`\operatorname{range} E = \ker Q^{*}(u)` is
+  finitely generated and projective over $`R`.
+* {forward}`ContinuousLinearMap.IsPrCompact.exists_isRieszColemanProjection`: existence of the
+  Riesz–Coleman projection on modules with property $`(\Pr)` for a coprime factorisation
+  $`H_u = Q \cdot S`.
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.rankAtStalk_range_of_isPrCompact`,
+  {forward}`ContinuousLinearMap.IsPrCompact.rankAtStalk_ker_aeval_reverse`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.finrank_range_of_isPrCompact`, and
+  {forward}`ContinuousLinearMap.IsPrCompact.finrank_ker_aeval_reverse`: constant stalk rank
+  $`\deg Q` on $`\operatorname{Spec} R` and dimension $`\deg Q` over a field.
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_mul_of_isPrCompact`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_mul_one_sub_of_isPrCompact`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_restrict_range_of_isPrCompact`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_restrict_ker_of_isPrCompact`,
+  and
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.projectiveCharpolyRev_restrict_range_of_isPrCompact`
+  give
+  $`H_{uE} = H_{u|_{\operatorname{range} E}} = C(\operatorname{Ring.inverse}(Q(0))) \cdot Q`,
+  $`H_{u(1-E)} = H_{u|_{\ker E}} = C(Q(0)) \cdot S`, and
+  $`\det(1 - X\,u|_{\operatorname{range} E}) = C(\operatorname{Ring.inverse}(Q(0))) \cdot Q`
+  (simplifying to $`Q` and $`S` when $`Q(0) = 1`).
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A, A4.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.2.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7.
 -/
 
 public section
@@ -92,8 +102,8 @@ variable {R M : Type*} [NormedCommRing R] [IsUltrametricDist R] [TauCeti.NormedR
   [SeminormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
   {u E : M →L[R] M} {Q : R[X]}
 
-/-- A Riesz–Coleman projection of a `(Pr)`-compact endomorphism is `(Pr)`-compact whenever
-`Q.leadingCoeff` is a unit. -/
+/-- A Riesz–Coleman projection of a $`(\Pr)`-compact endomorphism is $`(\Pr)`-compact whenever
+{lean}`Q.leadingCoeff` is a unit. -/
 theorem IsRieszColemanProjection.isPrCompact (hE : IsRieszColemanProjection u Q E)
     (hQ : IsUnit Q.leadingCoeff) (hu : u.IsPrCompact) : E.IsPrCompact := by
   rw [← hE.mul_smul_aeval_divX_reverse_mul hQ]
@@ -101,32 +111,33 @@ theorem IsRieszColemanProjection.isPrCompact (hE : IsRieszColemanProjection u Q 
 
 variable [CompleteSpace R]
 
-/-- On a module with property `(Pr)`, when `Q.leadingCoeff` is a unit, the range of a Riesz–Coleman
-projection of a `(Pr)`-compact operator is finitely generated. -/
+/-- On a module with property $`(\Pr)`, when {lean}`Q.leadingCoeff` is a unit, the range of a
+Riesz–Coleman projection of a $`(\Pr)`-compact operator is finitely generated. -/
 theorem IsRieszColemanProjection.finite_range_of_isPrCompact
     (hE : IsRieszColemanProjection u Q E) (hQ : IsUnit Q.leadingCoeff) (hu : u.IsPrCompact) :
     Module.Finite R E.range :=
   (hE.isPrCompact hQ hu).finite_range_of_isIdempotentElem
     hE.toIsSpectralProjection.isIdempotentElem
 
-/-- On a module with property `(Pr)`, when `Q.leadingCoeff` is a unit, the range of a Riesz–Coleman
-projection of a `(Pr)`-compact operator is projective over the coefficient ring. -/
+/-- On a module with property $`(\Pr)`, when {lean}`Q.leadingCoeff` is a unit, the range of a
+Riesz–Coleman projection of a $`(\Pr)`-compact operator is projective over the coefficient ring. -/
 theorem IsRieszColemanProjection.projective_range_of_isPrCompact
     (hE : IsRieszColemanProjection u Q E) (hQ : IsUnit Q.leadingCoeff) (hu : u.IsPrCompact) :
     Module.Projective R E.range :=
   (hE.isPrCompact hQ hu).projective_range_of_isIdempotentElem
     hE.toIsSpectralProjection.isIdempotentElem
 
-/-- On a module with property `(Pr)`, when `Q.leadingCoeff` is a unit, `ker Q*(u)` for a
-Riesz–Coleman projection of a `(Pr)`-compact operator is finitely generated. -/
+/-- On a module with property $`(\Pr)`, when {lean}`Q.leadingCoeff` is a unit, $`\ker Q\cdot(u)` for
+a Riesz–Coleman projection of a $`(\Pr)`-compact operator is finitely generated. -/
 theorem IsRieszColemanProjection.finite_ker_aeval_reverse_of_isPrCompact
     (hE : IsRieszColemanProjection u Q E) (hQ : IsUnit Q.leadingCoeff) (hu : u.IsPrCompact) :
     Module.Finite R (Polynomial.aeval u Q.reverse : M →L[R] M).ker := by
   rw [← hE.toIsSpectralProjection.range_eq_ker_spectral]
   exact hE.finite_range_of_isPrCompact hQ hu
 
-/-- On a module with property `(Pr)`, when `Q.leadingCoeff` is a unit, `ker Q*(u)` for a
-Riesz–Coleman projection of a `(Pr)`-compact operator is projective over the coefficient ring. -/
+/-- On a module with property $`(\Pr)`, when {lean}`Q.leadingCoeff` is a unit, $`\ker Q\cdot(u)` for
+a Riesz–Coleman projection of a $`(\Pr)`-compact operator is projective over the coefficient ring.
+-/
 theorem IsRieszColemanProjection.projective_ker_aeval_reverse_of_isPrCompact
     (hE : IsRieszColemanProjection u Q E) (hQ : IsUnit Q.leadingCoeff) (hu : u.IsPrCompact) :
     Module.Projective R (Polynomial.aeval u Q.reverse : M →L[R] M).ker := by
@@ -143,9 +154,10 @@ variable {R : Type*} {M : Type u} [NormedCommRing R] [IsUltrametricDist R]
   [CompleteSpace R] [TauCeti.NormedRing.IsTate R]
   [SeminormedAddCommGroup M] [Module R M] [ContinuousConstSMul R M]
 
-/-- **Constant stalk rank of `ker Q*(u)` on a module with property `(Pr)`.** For a `(Pr)`-compact
-operator `u` with a coprime factorisation `H_u = Q * S`, where `IsUnit Q.leadingCoeff` and `S` is
-entire, the kernel `ker Q*(u)` has rank `Q.natDegree` at every prime ideal of `R`. -/
+/-- *Constant stalk rank of $`\ker Q\cdot(u)` on a module with property $`(\Pr)`.* For a
+$`(\Pr)`-compact operator {lean}`u` with a coprime factorisation $`H_u = Q \cdot S`, where
+{lean}`IsUnit Q.leadingCoeff` and {lean}`S` is entire, the kernel $`\ker Q\cdot(u)` has rank
+{lean}`Q.natDegree` at every prime ideal of {lean}`R`. -/
 theorem IsPrCompact.rankAtStalk_ker_aeval_reverse {u : M →L[R] M} (hu : u.IsPrCompact)
     {Q : R[X]} {S : R⟦X⟧} (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
     (hQS : u.charPowerSeries = (Q : R⟦X⟧) * S)
@@ -179,9 +191,9 @@ variable {R : Type*} {M : Type u} [NormedCommRing R] [IsUltrametricDist R]
   [CompleteSpace R] [TauCeti.NormedRing.IsTate R]
   [SeminormedAddCommGroup M] [Module R M]
 
-/-- Packages a `(Pr)` retract presentation `r ∘ i = id` of `M` into a model space `C₀(J, R)`
-together with the row-compact extension `i ∘ u ∘ r`, its Fredholm factorisation, and its explicit
-Riesz–Coleman projection. -/
+/-- Packages a $`(\Pr)` retract presentation $`r \circ i = id` of {lean}`M` into a model space
+$`C_0(J, R)` together with the row-compact extension $`i \circ u \circ r`, its Fredholm
+factorisation, and its explicit Riesz–Coleman projection. -/
 private theorem exists_retract_isRieszColemanProjection {u : M →L[R] M} (hu : u.IsPrCompact)
     {Q : R[X]} {S : R⟦X⟧} (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
     (hQS : u.charPowerSeries = (Q : R⟦X⟧) * S)
@@ -208,10 +220,10 @@ variable {R : Type*} {M : Type*} [NormedCommRing R] [IsUltrametricDist R]
   [CompleteSpace R] [TauCeti.NormedRing.IsTate R]
   [SeminormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
 
-/-- **The Riesz–Coleman projection at a coprime polynomial factor on `(Pr)` modules.** Let `u` be
-a `(Pr)`-compact endomorphism of `M`, and suppose `H_u = Q * S` where `Q.leadingCoeff` is a unit,
-`S` is entire, and `Q`, `S` are coprime entire series. Then `u` admits a Riesz–Coleman projection
-for `Q`. -/
+/-- *The Riesz–Coleman projection at a coprime polynomial factor on $`(\Pr)` modules.* Let {lean}`u`
+be a $`(\Pr)`-compact endomorphism of {lean}`M`, and suppose $`H_u = Q \cdot S` where
+{lean}`Q.leadingCoeff` is a unit, {lean}`S` is entire, and {lean}`Q`, {lean}`S` are coprime entire
+series. Then {lean}`u` admits a Riesz–Coleman projection for {lean}`Q`. -/
 theorem IsPrCompact.exists_isRieszColemanProjection {u : M →L[R] M} (hu : u.IsPrCompact)
     {Q : R[X]} {S : R⟦X⟧} (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
     (hQS : u.charPowerSeries = (Q : R⟦X⟧) * S)
@@ -223,10 +235,11 @@ theorem IsPrCompact.exists_isRieszColemanProjection {u : M →L[R] M} (hu : u.Is
 
 namespace IsRieszColemanProjection
 
-/-- **Constant stalk rank of the Riesz–Coleman summand on a module with property `(Pr)`.** For a
-`(Pr)`-compact operator `u` with a coprime factorisation `H_u = Q * S`, where
-`IsUnit Q.leadingCoeff` and `S` is entire, the finite projective summand `range E = ker Q*(u)` has
-rank `Q.natDegree` at every prime ideal of `R`. -/
+/-- *Constant stalk rank of the Riesz–Coleman summand on a module with property $`(\Pr)`.* For a
+$`(\Pr)`-compact operator {lean}`u` with a coprime factorisation $`H_u = Q \cdot S`, where
+{lean}`IsUnit Q.leadingCoeff` and {lean}`S` is entire, the finite projective summand
+$`\operatorname{range} E = \ker Q^{*}(u)` has rank {lean}`Q.natDegree` at every prime ideal of
+{lean}`R`. -/
 theorem rankAtStalk_range_of_isPrCompact {u E : M →L[R] M} {Q : R[X]} {S : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsPrCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -237,10 +250,11 @@ theorem rankAtStalk_range_of_isPrCompact {u E : M →L[R] M} {Q : R[X]} {S : R�
   rw [hE.toIsSpectralProjection.range_eq_ker_spectral]
   exact hu.rankAtStalk_ker_aeval_reverse hQ hS hQS hcop p
 
-/-- **Fredholm factor on the finite Riesz–Coleman summand on a module with property `(Pr)`.** For a
-`(Pr)`-compact operator `u` with a coprime factorisation `H_u = Q * S`, where
-`IsUnit Q.leadingCoeff` and `S` is entire, the Fredholm series of `u * E` is the normalised
-polynomial `C (Ring.inverse (Q.coeff 0)) * Q` (which simplifies to `Q` when `Q.coeff 0 = 1`). -/
+/-- *Fredholm factor on the finite Riesz–Coleman summand on a module with property $`(\Pr)`.* For a
+$`(\Pr)`-compact operator {lean}`u` with a coprime factorisation $`H_u = Q \cdot S`, where
+{lean}`IsUnit Q.leadingCoeff` and {lean}`S` is entire, the Fredholm series of $`u \cdot E` is the
+normalised polynomial {lean}`C (Ring.inverse (Q.coeff 0)) * Q` (which simplifies to {lean}`Q` when
+{lean}`Q.coeff 0 = 1`). -/
 theorem charPowerSeries_mul_of_isPrCompact {u E : M →L[R] M} {Q : R[X]} {S : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsPrCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -260,10 +274,10 @@ theorem charPowerSeries_mul_of_isPrCompact {u E : M →L[R] M} {Q : R[X]} {S : R
   rw [huE.charPowerSeries_eq hri, hext]
   exact hE'.charPowerSeries_matrixCoeff_mul hv hQ hS hQS' hcop
 
-/-- **Fredholm factor on the complementary Riesz–Coleman summand on a module with property `(Pr)`.**
-For a `(Pr)`-compact operator `u` with a coprime factorisation `H_u = Q * S`, where
-`IsUnit Q.leadingCoeff` and `S` is entire, the Fredholm series of `u * (1 - E)` is
-`C (Q.coeff 0) * S` (which simplifies to `S` when `Q.coeff 0 = 1`). -/
+/-- *Fredholm factor on the complementary Riesz–Coleman summand on a module with property $`(\Pr)`.*
+For a $`(\Pr)`-compact operator {lean}`u` with a coprime factorisation $`H_u = Q \cdot S`, where
+{lean}`IsUnit Q.leadingCoeff` and {lean}`S` is entire, the Fredholm series of $`u \cdot (1 - E)` is
+{lean}`C (Q.coeff 0) * S` (which simplifies to {lean}`S` when {lean}`Q.coeff 0 = 1`). -/
 theorem charPowerSeries_mul_one_sub_of_isPrCompact {u E : M →L[R] M} {Q : R[X]} {S : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsPrCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -284,10 +298,11 @@ theorem charPowerSeries_mul_one_sub_of_isPrCompact {u E : M →L[R] M} {Q : R[X]
   rw [huE.charPowerSeries_eq hri, hext]
   exact hE'.charPowerSeries_matrixCoeff_mul_one_sub hv hQ hS hQS' hcop
 
-/-- **Fredholm series of the restriction to `range E`.** For a `(Pr)`-compact operator `u` with a
-Riesz–Coleman projection `E` for a coprime factorisation `H_u = Q * S`, where
-`IsUnit Q.leadingCoeff` and `S` is entire, the restriction of `u` to `range E` has Fredholm series
-`C (Ring.inverse (Q.coeff 0)) * Q` (which simplifies to `Q` when `Q.coeff 0 = 1`). -/
+/-- *Fredholm series of the restriction to $`\operatorname{range} E`.* For a $`(\Pr)`-compact
+operator {lean}`u` with a Riesz–Coleman projection {lean}`E` for a coprime factorisation
+$`H_u = Q \cdot S`, where {lean}`IsUnit Q.leadingCoeff` and {lean}`S` is entire, the restriction of
+{lean}`u` to $`\operatorname{range} E` has Fredholm series {lean}`C (Ring.inverse (Q.coeff 0)) * Q`
+(which simplifies to {lean}`Q` when {lean}`Q.coeff 0 = 1`). -/
 theorem charPowerSeries_restrict_range_of_isPrCompact {u E : M →L[R] M} {Q : R[X]} {S : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsPrCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -301,10 +316,11 @@ theorem charPowerSeries_restrict_range_of_isPrCompact {u E : M →L[R] M} {Q : R
     ← ContinuousLinearMap.IsIdempotentElem.eq_projectionL hSp.isIdempotentElem]
   exact hE.charPowerSeries_mul_of_isPrCompact hu hQ hS hQS hcop
 
-/-- **Fredholm series of the restriction to `ker E`.** For a `(Pr)`-compact operator `u` with a
-Riesz–Coleman projection `E` for a coprime factorisation `H_u = Q * S`, where
-`IsUnit Q.leadingCoeff` and `S` is entire, the restriction of `u` to the complementary summand
-`ker E` has Fredholm series `C (Q.coeff 0) * S` (which simplifies to `S` when `Q.coeff 0 = 1`). -/
+/-- *Fredholm series of the restriction to $`\ker E`.* For a $`(\Pr)`-compact operator {lean}`u`
+with a Riesz–Coleman projection {lean}`E` for a coprime factorisation $`H_u = Q \cdot S`, where
+{lean}`IsUnit Q.leadingCoeff` and {lean}`S` is entire, the restriction of {lean}`u` to the
+complementary summand $`\ker E` has Fredholm series {lean}`C (Q.coeff 0) * S` (which simplifies to
+{lean}`S` when {lean}`Q.coeff 0 = 1`). -/
 theorem charPowerSeries_restrict_ker_of_isPrCompact {u E : M →L[R] M} {Q : R[X]} {S : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsPrCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -319,10 +335,11 @@ theorem charPowerSeries_restrict_ker_of_isPrCompact {u E : M →L[R] M} {Q : R[X
     ← ContinuousLinearMap.IsIdempotentElem.eq_projectionL hSp.isIdempotentElem, ← one_def]
   exact hE.charPowerSeries_mul_one_sub_of_isPrCompact hu hQ hS hQS hcop
 
-/-- **Characteristic polynomial of `u` on the finite Riesz–Coleman summand.** For a `(Pr)`-compact
-operator `u` with a coprime factorisation `H_u = Q * S`, where `IsUnit Q.leadingCoeff` and `S` is
-entire, the reversed characteristic polynomial `det (1 - X (u|_{range E}))` equals
-`C (Ring.inverse (Q.coeff 0)) * Q` (which simplifies to `Q` when `Q.coeff 0 = 1`). -/
+/-- *Characteristic polynomial of {lean}`u` on the finite Riesz–Coleman summand.* For a
+$`(\Pr)`-compact operator {lean}`u` with a coprime factorisation $`H_u = Q \cdot S`, where
+{lean}`IsUnit Q.leadingCoeff` and {lean}`S` is entire, the reversed characteristic polynomial
+$`\det(1 - X \cdot u|_{\operatorname{range} E})` equals {lean}`C (Ring.inverse (Q.coeff 0)) * Q`
+(which simplifies to {lean}`Q` when {lean}`Q.coeff 0 = 1`). -/
 theorem projectiveCharpolyRev_restrict_range_of_isPrCompact {u E : M →L[R] M} {Q : R[X]}
     {S : R⟦X⟧} (hE : IsRieszColemanProjection u Q E) (hu : u.IsPrCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -354,9 +371,9 @@ section FieldKer
 variable {K M : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [SeminormedAddCommGroup M] [Module K M] [ContinuousConstSMul K M]
 
-/-- Over a complete ultrametric field, `ker Q*(u)` on a module with property `(Pr)` has dimension
-`Q.natDegree` whenever `H_u = Q * S` is a coprime factorisation into a polynomial `Q` and an
-entire series `S`. -/
+/-- Over a complete ultrametric field, $`\ker Q\cdot(u)` on a module with property $`(\Pr)` has
+dimension {lean}`Q.natDegree` whenever $`H_u = Q \cdot S` is a coprime factorisation into a
+polynomial {lean}`Q` and an entire series {lean}`S`. -/
 theorem IsPrCompact.finrank_ker_aeval_reverse {u : M →L[K] M} (hu : u.IsPrCompact)
     {Q : K[X]} {S : K⟦X⟧} (hS : S.IsEntire)
     (hQS : u.charPowerSeries = (Q : K⟦X⟧) * S)
@@ -374,9 +391,10 @@ section FieldRange
 variable {K M : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [SeminormedAddCommGroup M] [Module K M] [IsBoundedSMul K M]
 
-/-- Over a complete ultrametric field, the finite Riesz–Coleman summand `range E = ker Q*(u)` of a
-`(Pr)`-compact operator `u` has dimension `Q.natDegree` under a coprime factorisation
-`H_u = Q * S` into a polynomial `Q` and an entire series `S`. -/
+/-- Over a complete ultrametric field, the finite Riesz–Coleman summand
+$`\operatorname{range} E = \ker Q^{*}(u)` of a $`(\Pr)`-compact operator {lean}`u` has dimension
+{lean}`Q.natDegree` under a coprime factorisation $`H_u = Q \cdot S` into a polynomial {lean}`Q` and
+an entire series {lean}`S`. -/
 theorem IsRieszColemanProjection.finrank_range_of_isPrCompact {u E : M →L[K] M} {Q : K[X]}
     {S : K⟦X⟧} (hE : IsRieszColemanProjection u Q E) (hu : u.IsPrCompact)
     (hS : S.IsEntire) (hQS : u.charPowerSeries = (Q : K⟦X⟧) * S)

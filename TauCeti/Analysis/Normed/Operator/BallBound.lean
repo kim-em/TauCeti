@@ -9,38 +9,42 @@ public import Mathlib.Analysis.Normed.Operator.Bilinear
 public import Mathlib.Analysis.Normed.Module.RCLike.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Real
 import Mathlib.Topology.Instances.ENNReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator norms from bounds on a ball
 
-A real continuous linear map `f` bounded by `A` on a closed ball `closedBall d ρ`, about any
-centre `d`, has operator norm at most `2 A / ρ`, since every vector of norm `ρ` is the difference
-of two points of the ball (`ContinuousLinearMap.opNorm_le_of_forall_mem_closedBall_norm_apply_le`).
+A real continuous linear map $`f` bounded by $`A` on a closed ball
+$`\operatorname{closedBall}(d, \rho)`, about any centre $`d`, has operator norm at most
+$`2 A / \rho`, since every vector of norm $`\rho` is the difference of two points of the ball
+({forward}`ContinuousLinearMap.opNorm_le_of_forall_mem_closedBall_norm_apply_le`).
 
-A symmetric real continuous bilinear map `B` whose quadratic map `w ↦ B w w` is bounded by `A` on
-such a ball has norm at most `4 A / ρ²`
-(`ContinuousLinearMap.opNorm_le_of_forall_mem_closedBall_norm_apply_self_le`). The quadratic map is
-first bounded by `2 A` on the ball of radius `ρ` about `0`, through
-`B z z = (B (d + z) (d + z) + B (d - z) (d - z)) / 2 - B d d`, and then `B` is bounded on pairs of
-vectors by the polarization identity `4 B v w = B (v + w) (v + w) - B (v - w) (v - w)`.
+A symmetric real continuous bilinear map $`B` whose quadratic map $`w \mapsto B w w` is bounded by
+$`A` on such a ball has norm at most $`4 A / \rho^2`
+({forward}`ContinuousLinearMap.opNorm_le_of_forall_mem_closedBall_norm_apply_self_le`). The
+quadratic map is first bounded by $`2 A` on the ball of radius $`\rho` about $`0`, through
+$`B(z, z) = (B(d + z, d + z) + B(d - z, d - z)) / 2 - B(d, d)`, and then $`B` is bounded on pairs of
+vectors by the polarization identity $`4 B(v, w) = B(v + w, v + w) - B(v - w, v - w)`.
 
 These bounds turn estimates of first and second derivatives in the directions of a cone, which is
 all that is available at a boundary point of a domain, into estimates of the full derivatives.
 
-An affine map `x ↦ f x + b` carrying an open ball of radius `r > 0` into a bounded set `s` has
-linear part of operator norm at most `diam s / (2 r)`
-(`ContinuousLinearMap.opNorm_le_diam_div_of_mapsTo_ball`): for a unit vector `v`, the images of
-the two antipodal points `y ± r v` of the closed ball lie in the closure of `s` and differ by
-`2 r f v`. Applied to the inverse, if the affine equivalence `F x = B x + b` and a set `s`
-containing an open ball of radius `r > 0` have a bounded preimage `F ⁻¹' s`, then
-`‖B⁻¹‖ ≤ diam (F ⁻¹' s) / (2 r)` (`ContinuousLinearEquiv.opNorm_symm_le_diam_preimage_div`).
-These are Ciarlet's bounds on the linear part of an affine map between two domains in terms of
-their diameters and of the radii of balls they contain, which control how Sobolev seminorms
-scale under the map.
+An affine map $`x \mapsto f x + b` carrying an open ball of radius $`r > 0` into a bounded set $`s`
+has linear part of operator norm at most $`\operatorname{diam}(s) / (2 r)`
+({forward}`ContinuousLinearMap.opNorm_le_diam_div_of_mapsTo_ball`): for a unit vector $`v`, the
+images of the two antipodal points $`y \pm r v` of the closed ball lie in the closure of $`s` and
+differ by $`2 r f(v)`. Applied to the inverse, if the affine equivalence $`F(x) = B(x) + b` and a
+set $`s` containing an open ball of radius $`r > 0` have a bounded preimage {forward_lean}`F ⁻¹' s`,
+then $`\|B^{-1}\| \le \operatorname{diam}(F^{-1}(s)) / (2 r)`
+({forward}`ContinuousLinearEquiv.opNorm_symm_le_diam_preimage_div`). These are Ciarlet's bounds on
+the linear part of an affine map between two domains in terms of their diameters and of the radii of
+balls they contain, which control how Sobolev seminorms scale under the map.
 
 ## References
 
-* P. G. Ciarlet, *The Finite Element Method for Elliptic Problems*, SIAM, 2002, Theorem 3.1.3.
+* P. G. Ciarlet, _The Finite Element Method for Elliptic Problems_, SIAM, 2002, Theorem 3.1.3.
 -/
 
 public section
@@ -50,9 +54,9 @@ namespace ContinuousLinearMap
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- A real continuous linear map bounded by `A` on a closed ball of radius `ρ > 0`, about any
-centre, has operator norm at most `2 A / ρ`: every vector of norm `ρ` is the difference of two
-points of the ball. -/
+/-- A real continuous linear map bounded by {lean}`A` on a closed ball of radius $`\rho > 0`, about
+any centre, has operator norm at most $`2 A / \rho`: every vector of norm {lean}`ρ` is the
+difference of two points of the ball. -/
 theorem opNorm_le_of_forall_mem_closedBall_norm_apply_le {f : E →L[ℝ] F} {d : E} {ρ A : ℝ}
     (hρ : 0 < ρ) (hf : ∀ w ∈ Metric.closedBall d ρ, ‖f w‖ ≤ A) : ‖f‖ ≤ 2 * A / ρ := by
   have hd := hf d (Metric.mem_closedBall_self hρ.le)
@@ -68,9 +72,9 @@ theorem opNorm_le_of_forall_mem_closedBall_norm_apply_le {f : E →L[ℝ] F} {d 
   rw [le_div_iff₀ hρ]
   linarith
 
-/-- **Polarization bound.** A symmetric real continuous bilinear map `B` whose quadratic map
-`w ↦ B w w` is bounded by `A` on a closed ball of radius `ρ > 0`, about any centre `d`, has norm at
-most `4 A / ρ²`. -/
+/-- *Polarization bound.* A symmetric real continuous bilinear map {lean}`B` whose quadratic map
+$`w \mapsto B w w` is bounded by {lean}`A` on a closed ball of radius $`\rho > 0`, about any centre
+{lean}`d`, has norm at most $`4 A / \rho^2`. -/
 theorem opNorm_le_of_forall_mem_closedBall_norm_apply_self_le {B : E →L[ℝ] E →L[ℝ] F}
     (hB : ∀ v w, B v w = B w v) {d : E} {ρ A : ℝ} (hρ : 0 < ρ)
     (hf : ∀ w ∈ Metric.closedBall d ρ, ‖B w w‖ ≤ A) : ‖B‖ ≤ 4 * A / ρ ^ 2 := by
@@ -112,8 +116,9 @@ theorem opNorm_le_of_forall_mem_closedBall_norm_apply_self_le {B : E →L[ℝ] E
   rw [le_div_iff₀ (by positivity)]
   linarith
 
-/-- **Ciarlet's bound on the linear part of an affine map.** If the affine map `x ↦ f x + b`
-carries an open ball of radius `r > 0` into a bounded set `s`, then `‖f‖ ≤ diam s / (2 r)`. -/
+/-- *Ciarlet's bound on the linear part of an affine map.* If the affine map $`x \mapsto f x + b`
+carries an open ball of radius $`r > 0` into a bounded set {lean}`s`, then
+$`\|f\| \le \operatorname{diam} s / (2 r)`. -/
 theorem opNorm_le_diam_div_of_mapsTo_ball {f : E →L[ℝ] F} {b : F} {s : Set F} {y : E} {r : ℝ}
     (hr : 0 < r) (hs : Bornology.IsBounded s)
     (h : Set.MapsTo (fun x ↦ f x + b) (Metric.ball y r) s) :
@@ -142,9 +147,10 @@ namespace ContinuousLinearEquiv
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **Ciarlet's bound on the inverse of the linear part of an affine equivalence.** If a set `s`
-contains an open ball of radius `r > 0` and its preimage under the affine equivalence
-`x ↦ B x + b` is bounded, then `‖B⁻¹‖ ≤ diam ((fun x ↦ B x + b) ⁻¹' s) / (2 r)`. -/
+/-- *Ciarlet's bound on the inverse of the linear part of an affine equivalence.* If a set {lean}`s`
+contains an open ball of radius $`r > 0` and its preimage under the affine equivalence
+$`x \mapsto B x + b` is bounded, then
+$`\|B^{-1}\| \le \operatorname{diam}((x \mapsto B x + b)^{-1}(s)) / (2 r)`. -/
 theorem opNorm_symm_le_diam_preimage_div {B : E ≃L[ℝ] F} {b : F} {s : Set F} {z : F} {r : ℝ}
     (hr : 0 < r) (hs : Bornology.IsBounded ((fun x ↦ B x + b) ⁻¹' s))
     (h : Metric.ball z r ⊆ s) :

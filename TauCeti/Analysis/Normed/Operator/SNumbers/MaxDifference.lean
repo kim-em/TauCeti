@@ -13,64 +13,76 @@ import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
 import TauCeti.LinearAlgebra.Matrix.CornerMinor
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant quantities and the maximal difference theorem
 
-For a bounded linear map `T : E →L[𝕜] F` between seminormed spaces over `ℝ` or `ℂ`, the `n`-th
-*determinant quantity* is
-`Δₙ(T) = sup {‖det(B ∘ T ∘ A)‖₊ : A : ℓ₂ⁿ → E, B : F → ℓ₂ⁿ, ‖A‖ ≤ 1, ‖B‖ ≤ 1}`,
-where `ℓ₂ⁿ = EuclideanSpace 𝕜 (Fin n)`. Unlike an s-number sequence, `Δ₀(T) = 1`, `Δ₁(T) = ‖T‖₊`,
-and `Δₙ(c • T) = ‖c‖₊ⁿ Δₙ(T)`: `Δₙ(T)` measures the largest `n`-dimensional Euclidean volume gain
-across compressions of `T`.
+For a bounded linear map $`T` from $`E` to $`F` (continuous and $`\Bbbk`-linear) between seminormed
+spaces over $`\mathbb{R}` or $`\mathbb{C}`, the $`n`-th _determinant quantity_ is
+$`\Delta_n(T) = \sup \{\|\det(B \circ T \circ A)\|_+ : A : \ell_2^n \to E,\ B : F \to \ell_2^n,\ \|A\| \le 1,\ \|B\| \le 1\}`,
+where $`\ell_2^n` = {name}`EuclideanSpace` $`\Bbbk` ({name}`Fin` $`n`). Unlike an s-number sequence,
+$`\Delta_0(T) = 1`, $`\Delta_1(T) = \|T\|_+`, and $`\Delta_n(c \cdot T) = \|c\|_+^n \Delta_n(T)`:
+$`\Delta_n(T)` measures the largest $`n`-dimensional Euclidean volume gain across compressions of
+$`T`.
 
 The determinant quantities satisfy two complementary recursions that bridge the largest s-number
-sequence (the approximation numbers `aₙ = singularValue`) and the Hilbert numbers `hₙ`:
+sequence (the approximation numbers $`a_n` = {name}`ContinuousLinearMap.singularValue`) and the
+Hilbert numbers $`h_n`:
 
-1. **Lower recursion** (`ContinuousLinearMap.pow_div_mul_singularValue_mul_detNumber_le`):
-   `(kᵏ / (k + 1)ᵏ⁺¹) aₖ(T) Δₖ(T) ≤ Δₖ₊₁(T)` (with `0⁰ = 1`).
-2. **Upper recursion** (`ContinuousLinearMap.detNumber_succ_le`):
-   `Δₙ₊₁(T) ≤ hₙ(T) Δₙ(T)`.
+1. *Lower recursion* ({forward}`ContinuousLinearMap.pow_div_mul_singularValue_mul_detNumber_le`):
+   $`(k^k / (k + 1)^{k+1}) a_k(T) \Delta_k(T) \le \Delta_{k+1}(T)` (with $`0^0 = 1`).
+2. *Upper recursion* ({forward}`ContinuousLinearMap.detNumber_succ_le`):
+   $`\Delta_{n+1}(T) \le h_n(T) \Delta_n(T)`.
 
-Together these recursions characterize positivity of `Δₙ₊₁(T)` by `0 < aₙ(T)`
-(`ContinuousLinearMap.detNumber_succ_pos_iff`) and yield the sharp maximal difference bound
-`aₙ(T) ≤ ((n + 1)ⁿ⁺¹ / nⁿ) hₙ(T)`
-(`ContinuousLinearMap.singularValue_le_pow_div_pow_mul_hilbertNumber`), the maximal difference
-bound `aₙ(T) ≤ e (n + 1) hₙ(T)` of Ullrich (arXiv:2608.05024, Theorem 1)
-(`ContinuousLinearMap.singularValue_le_exp_mul_hilbertNumber`), and the vanishing equivalence
-`hₙ(T) = 0 ↔ aₙ(T) = 0` (`ContinuousLinearMap.hilbertNumber_eq_zero_iff`).
+Together these recursions characterize positivity of $`\Delta_{n+1}(T)` by $`0 < a_n(T)`
+({forward}`ContinuousLinearMap.detNumber_succ_pos_iff`) and yield the sharp maximal difference bound
+$`a_n(T) \le ((n + 1)^{n+1} / n^n) h_n(T)`
+({forward}`ContinuousLinearMap.singularValue_le_pow_div_pow_mul_hilbertNumber`), the maximal
+difference bound $`a_n(T) \le e (n + 1) h_n(T)` of Ullrich (arXiv:2608.05024, Theorem 1)
+({forward}`ContinuousLinearMap.singularValue_le_exp_mul_hilbertNumber`), and the vanishing
+equivalence $`h_n(T) = 0 \leftrightarrow a_n(T) = 0`
+({forward}`ContinuousLinearMap.hilbertNumber_eq_zero_iff`).
 
 ## Main declarations
 
-* `ContinuousLinearMap.detNumber`: the determinant quantities `Δₙ(T)`.
-* `ContinuousLinearMap.isLUB_detNumber`: supremum characterization of `Δₙ(T)`.
-* `ContinuousLinearMap.nnnorm_det_comp_comp_le_detNumber`: `‖det(B T A)‖₊ ≤ ‖B‖₊ⁿ Δₙ(T) ‖A‖₊ⁿ`.
-* `ContinuousLinearMap.detNumber_zero`, `ContinuousLinearMap.detNumber_one`: `Δ₀(T) = 1` and
-  `Δ₁(T) = ‖T‖₊`.
-* `ContinuousLinearMap.pow_div_mul_singularValue_mul_detNumber_le`: the lower recursion
-  `(kᵏ / (k + 1)ᵏ⁺¹) aₖ(T) Δₖ(T) ≤ Δₖ₊₁(T)`.
-* `ContinuousLinearMap.detNumber_succ_le`: the upper recursion `Δₙ₊₁(T) ≤ hₙ(T) Δₙ(T)`.
-* `ContinuousLinearMap.detNumber_succ_pos_iff`, `ContinuousLinearMap.detNumber_succ_eq_zero_iff`:
-  `0 < Δₙ₊₁(T) ↔ 0 < aₙ(T)` and `Δₙ₊₁(T) = 0 ↔ aₙ(T) = 0`.
-* `ContinuousLinearMap.singularValue_le_pow_div_pow_mul_hilbertNumber`: sharp maximal difference
-  bound `aₙ(T) ≤ ((n + 1)ⁿ⁺¹ / nⁿ) hₙ(T)`.
-* `ContinuousLinearMap.singularValue_le_exp_mul_hilbertNumber`: maximal difference bound
-  `aₙ(T) ≤ e (n + 1) hₙ(T)`.
-* `ContinuousLinearMap.hilbertNumber_eq_zero_iff`: `hₙ(T) = 0 ↔ aₙ(T) = 0`.
+* {forward}`ContinuousLinearMap.detNumber`: the determinant quantities $`\Delta_n(T)`.
+* {forward}`ContinuousLinearMap.isLUB_detNumber`: supremum characterization of $`\Delta_n(T)`.
+* {forward}`ContinuousLinearMap.nnnorm_det_comp_comp_le_detNumber`:
+  $`\|\det(B T A)\|_+ \le \|B\|_+^n \Delta_n(T) \|A\|_+^n`.
+* {forward}`ContinuousLinearMap.detNumber_zero`, {forward}`ContinuousLinearMap.detNumber_one`:
+  $`\Delta_0(T) = 1` and $`\Delta_1(T) = \|T\|_+`.
+* {forward}`ContinuousLinearMap.pow_div_mul_singularValue_mul_detNumber_le`: the lower recursion
+  $`(k^k / (k + 1)^{k+1}) a_k(T) \Delta_k(T) \le \Delta_{k+1}(T)`.
+* {forward}`ContinuousLinearMap.detNumber_succ_le`: the upper recursion
+  $`\Delta_{n+1}(T) \le h_n(T) \Delta_n(T)`.
+* {forward}`ContinuousLinearMap.detNumber_succ_pos_iff`,
+  {forward}`ContinuousLinearMap.detNumber_succ_eq_zero_iff`:
+  $`0 < \Delta_{n+1}(T) \leftrightarrow 0 < a_n(T)` and
+  $`\Delta_{n+1}(T) = 0 \leftrightarrow a_n(T) = 0`.
+* {forward}`ContinuousLinearMap.singularValue_le_pow_div_pow_mul_hilbertNumber`: sharp maximal
+  difference bound $`a_n(T) \le ((n + 1)^{n+1} / n^n) h_n(T)`.
+* {forward}`ContinuousLinearMap.singularValue_le_exp_mul_hilbertNumber`: maximal difference bound
+  $`a_n(T) \le e (n + 1) h_n(T)`.
+* {forward}`ContinuousLinearMap.hilbertNumber_eq_zero_iff`:
+  $`h_n(T) = 0 \leftrightarrow a_n(T) = 0`.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), 201–223.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), 201–223.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), §2.10.
-* B. Carl, A. Hinrichs, *On s-numbers and Weyl inequalities of operators in Banach spaces*,
+* B. Carl, A. Hinrichs, _On s-numbers and Weyl inequalities of operators in Banach spaces_,
   Bull. Lond. Math. Soc. 41 (2009), 332–340.
-* M. Ullrich, *Inequalities between s-numbers*, Adv. Oper. Theory 9 (2024), art. 82.
-* M. Ullrich, *On bounds between all s-numbers and widths of convex sets*, arXiv:2608.05024
+* M. Ullrich, _Inequalities between s-numbers_, Adv. Oper. Theory 9 (2024), art. 82.
+* M. Ullrich, _On bounds between all s-numbers and widths of convex sets_, arXiv:2608.05024
   (2026), Theorem 1 and Lemmas 3–4.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `SNumbers/MaxDifference.lean` and `BasicResults/Determinant.lean`: an earlier Lean formalization
-  of the determinant quantities and maximal difference inequality.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  {module}`TauCeti.Analysis.Normed.Operator.SNumbers.MaxDifference` and
+  BasicResults/Determinant.lean: an earlier Lean formalization of the determinant quantities and
+  maximal difference inequality.
 -/
 
 public section
@@ -85,17 +97,18 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The `n`-th determinant quantity `Δₙ(T)` of a bounded linear map `T`: the supremum of
-`‖(B ∘L T ∘L A).det‖₊` over all contractions `A : EuclideanSpace 𝕜 (Fin n) →L[𝕜] E` and
-`B : F →L[𝕜] EuclideanSpace 𝕜 (Fin n)`. Notice `Δ₀(T) = 1` (`detNumber_zero`) and
-`Δ₁(T) = ‖T‖₊` (`detNumber_one`). -/
+/-- The {lean}`n`-th determinant quantity $`\Delta_n(T)` of a bounded linear map {lean}`T`: the
+supremum of $`\|\det(B \circ T \circ A)\|_+` over all contractions $`A` in
+{lean}`EuclideanSpace 𝕜 (Fin n) →L[𝕜] E` and $`B` in {lean}`F →L[𝕜] EuclideanSpace 𝕜 (Fin n)`.
+Notice $`\Delta_0(T) = 1` ({forward}`detNumber_zero`) and $`\Delta_1(T) = \|T\|_+`
+({forward}`detNumber_one`). -/
 noncomputable def detNumber (T : E →L[𝕜] F) (n : ℕ) : ℝ≥0 :=
   ⨆ p : {p : (EuclideanSpace 𝕜 (Fin n) →L[𝕜] E) × (F →L[𝕜] EuclideanSpace 𝕜 (Fin n)) //
       ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ 1},
     ‖(p.val.2 ∘L T ∘L p.val.1).det‖₊
 
-/-- `Δₙ(T)` is the supremum of `‖(B ∘L T ∘L A).det‖₊` over contractions `A : ℓ₂ⁿ → E` and
-`B : F → ℓ₂ⁿ`. -/
+/-- $`\Delta_n(T)` is the supremum of $`\|\det(B \circ T \circ A)\|_+` over contractions
+$`A : \mathcal{l}_2^n \to E` and $`B : F \to \mathcal{l}_2^n`. -/
 theorem detNumber_def (T : E →L[𝕜] F) (n : ℕ) :
     T.detNumber n =
       ⨆ p : {p : (EuclideanSpace 𝕜 (Fin n) →L[𝕜] E) × (F →L[𝕜] EuclideanSpace 𝕜 (Fin n)) //
@@ -125,7 +138,8 @@ private theorem mem_upperBounds_range_nnnorm_det_comp_comp (T : E →L[𝕜] F) 
       (B ∘L T ∘L A).norm_det_le_opNorm_pow
   exact hdet.trans (pow_le_pow_left hnorm n)
 
-/-- For contractions `A : ℓ₂ⁿ → E` and `B : F → ℓ₂ⁿ`, `‖(B ∘L T ∘L A).det‖₊ ≤ Δₙ(T)`. -/
+/-- For contractions $`A : \mathcal{l}_2^n \to E` and $`B : F \to \mathcal{l}_2^n`,
+$`\|\det(B \circ T \circ A)\|_+ \le \Delta_n(T)`. -/
 theorem nnnorm_det_comp_comp_le_detNumber_of_norm_le_one (T : E →L[𝕜] F) {n : ℕ}
     {A : EuclideanSpace 𝕜 (Fin n) →L[𝕜] E} {B : F →L[𝕜] EuclideanSpace 𝕜 (Fin n)}
     (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) :
@@ -135,8 +149,9 @@ theorem nnnorm_det_comp_comp_le_detNumber_of_norm_le_one (T : E →L[𝕜] F) {n
         ‖p.1‖ ≤ 1 ∧ ‖p.2‖ ≤ 1} ↦ ‖(p.val.2 ∘L T ∘L p.val.1).det‖₊)
     ⟨_, mem_upperBounds_range_nnnorm_det_comp_comp T n⟩ ⟨(A, B), hA, hB⟩
 
-/-- **Upper-bound characterization.** `Δₙ(T) ≤ c` if and only if `‖(B ∘L T ∘L A).det‖₊ ≤ c` for
-all contractions `A : ℓ₂ⁿ → E` and `B : F → ℓ₂ⁿ`. -/
+/-- *Upper-bound characterization.* $`\Delta_n(T) \le c` if and only if
+$`\|\det(B \circ T \circ A)\|_+ \le c` for all contractions $`A : \mathcal{l}_2^n \to E` and
+$`B : F \to \mathcal{l}_2^n`. -/
 theorem detNumber_le_iff {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0} :
     T.detNumber n ≤ c ↔
       ∀ (A : EuclideanSpace 𝕜 (Fin n) →L[𝕜] E) (B : F →L[𝕜] EuclideanSpace 𝕜 (Fin n)),
@@ -145,8 +160,9 @@ theorem detNumber_le_iff {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0} :
     Prod.forall]
   exact forall₂_congr fun A B ↦ ⟨fun h hA hB ↦ h ⟨hA, hB⟩, fun h hAB ↦ h hAB.1 hAB.2⟩
 
-/-- **Supremum characterization.** `Δₙ(T)` is the least upper bound of `‖(B ∘L T ∘L A).det‖₊` over
-contractions `A : ℓ₂ⁿ → E` and `B : F → ℓ₂ⁿ`. -/
+/-- *Supremum characterization.* $`\Delta_n(T)` is the least upper bound of
+$`\|\det(B \circ T \circ A)\|_+` over contractions $`A : \mathcal{l}_2^n \to E` and
+$`B : F \to \mathcal{l}_2^n`. -/
 theorem isLUB_detNumber (T : E →L[𝕜] F) (n : ℕ) :
     IsLUB {c : ℝ≥0 | ∃ (A : EuclideanSpace 𝕜 (Fin n) →L[𝕜] E)
       (B : F →L[𝕜] EuclideanSpace 𝕜 (Fin n)),
@@ -155,8 +171,8 @@ theorem isLUB_detNumber (T : E →L[𝕜] F) (n : ℕ) :
   rintro c ⟨A, B, hA, hB, rfl⟩
   exact T.nnnorm_det_comp_comp_le_detNumber_of_norm_le_one hA hB
 
-/-- **Near-optimal compressions.** If `c < Δₙ(T)`, some contraction compression of `T` through
-`ℓ₂ⁿ` has determinant norm greater than `c`. -/
+/-- *Near-optimal compressions.* If $`c < \Delta_n(T)`, some contraction compression of {lean}`T`
+through $`\mathcal{l}_2^n` has determinant norm greater than {lean}`c`. -/
 theorem exists_lt_nnnorm_det_of_lt_detNumber {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0}
     (h : c < T.detNumber n) :
     ∃ (A : EuclideanSpace 𝕜 (Fin n) →L[𝕜] E) (B : F →L[𝕜] EuclideanSpace 𝕜 (Fin n)),
@@ -164,11 +180,11 @@ theorem exists_lt_nnnorm_det_of_lt_detNumber {T : E →L[𝕜] F} {n : ℕ} {c :
   by_contra! hc
   exact h.not_ge (detNumber_le_iff.mpr hc)
 
-/-- The `n`-th determinant quantity is bounded by `‖T‖₊ ^ n`. -/
+/-- The {lean}`n`-th determinant quantity is bounded by {lean}`‖T‖₊ ^ n`. -/
 theorem detNumber_le_pow_nnnorm (T : E →L[𝕜] F) (n : ℕ) : T.detNumber n ≤ ‖T‖₊ ^ n :=
   ciSup_le fun p ↦ mem_upperBounds_range_nnnorm_det_comp_comp T n ⟨p, rfl⟩
 
-/-- **Zeroth determinant quantity.** `Δ₀(T) = 1`. -/
+/-- *Zeroth determinant quantity.* $`\Delta_0(T) = 1`. -/
 @[simp]
 theorem detNumber_zero (T : E →L[𝕜] F) : T.detNumber 0 = 1 := by
   refine le_antisymm (by simpa using T.detNumber_le_pow_nnnorm 0) ?_
@@ -176,8 +192,9 @@ theorem detNumber_zero (T : E →L[𝕜] F) : T.detNumber 0 = 1 := by
     T.nnnorm_det_comp_comp_le_detNumber_of_norm_le_one (n := 0) (A := 0) (B := 0)
       (by simp) (by simp)
 
-/-- **Homogeneous compression bound.** For all bounded `A : ℓ₂ⁿ → E` and `B : F → ℓ₂ⁿ`,
-`‖(B ∘L T ∘L A).det‖₊ ≤ ‖B‖₊ ^ n * Δₙ(T) * ‖A‖₊ ^ n`. -/
+/-- *Homogeneous compression bound.* For all bounded $`A : \mathcal{l}_2^n \to E` and
+$`B : F \to \mathcal{l}_2^n`,
+$`\|\det(B \circ T \circ A)\|_+ \le \|B\|_+^n \cdot \Delta_n(T) \cdot \|A\|_+^n`. -/
 theorem nnnorm_det_comp_comp_le_detNumber {n : ℕ}
     (B : F →L[𝕜] EuclideanSpace 𝕜 (Fin n)) (T : E →L[𝕜] F)
     (A : EuclideanSpace 𝕜 (Fin n) →L[𝕜] E) :
@@ -210,7 +227,8 @@ theorem nnnorm_det_comp_comp_le_detNumber {n : ℕ}
           (by simp [B', norm_smul, inv_mul_cancel₀ hB₀])
     _ = ‖B‖₊ ^ n * T.detNumber n * ‖A‖₊ ^ n := by ring
 
-/-- The determinant quantities of the zero operator are `0 ^ n` (`1` at `0`, `0` for `n ≥ 1`). -/
+/-- The determinant quantities of the zero operator are $`0^n` ($`1` at $`0`, $`0` for $`n \ge 1`).
+-/
 @[simp]
 theorem zero_detNumber (n : ℕ) : (0 : E →L[𝕜] F).detNumber n = 0 ^ n := by
   rcases n with _ | n
@@ -218,7 +236,7 @@ theorem zero_detNumber (n : ℕ) : (0 : E →L[𝕜] F).detNumber n = 0 ^ n := b
   · simp only [zero_pow (Nat.succ_ne_zero n)]
     exact le_antisymm (by simpa using (0 : E →L[𝕜] F).detNumber_le_pow_nnnorm (n + 1)) bot_le
 
-/-- **First determinant quantity.** `Δ₁(T) = ‖T‖₊`. -/
+/-- *First determinant quantity.* $`\Delta_1(T) = \|T\|_+`. -/
 @[simp]
 theorem detNumber_one (T : E →L[𝕜] F) : T.detNumber 1 = ‖T‖₊ := by
   refine le_antisymm (by simpa using T.detNumber_le_pow_nnnorm 1)
@@ -245,7 +263,7 @@ theorem detNumber_one (T : E →L[𝕜] F) : T.detNumber 1 = ‖T‖₊ := by
     _ ≤ 1 ^ 1 * T.detNumber 1 * ‖x‖₊ ^ 1 := by gcongr
     _ = T.detNumber 1 * ‖x‖₊ := by simp
 
-/-- **Homogeneity.** `Δₙ(c • T) = ‖c‖₊ ^ n * Δₙ(T)`. -/
+/-- *Homogeneity.* $`\Delta_n(c \cdot T) = \|c\|_+^n \cdot \Delta_n(T)`. -/
 @[simp]
 theorem detNumber_smul (c : 𝕜) (T : E →L[𝕜] F) (n : ℕ) :
     (c • T).detNumber n = ‖c‖₊ ^ n * T.detNumber n := by
@@ -275,7 +293,8 @@ variable {𝕜 E F G H : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
   [SeminormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- **Two-sided ideal inequality.** `Δₙ(B ∘ T ∘ A) ≤ ‖B‖₊ ^ n * Δₙ(T) * ‖A‖₊ ^ n`. -/
+/-- *Two-sided ideal inequality.*
+$`\Delta_n(B \circ T \circ A) \le \|B\|_+^n \cdot \Delta_n(T) \cdot \|A\|_+^n`. -/
 theorem detNumber_comp_comp_le (B : G →L[𝕜] H) (T : F →L[𝕜] G) (A : E →L[𝕜] F) (n : ℕ) :
     (B ∘L T ∘L A).detNumber n ≤ ‖B‖₊ ^ n * T.detNumber n * ‖A‖₊ ^ n :=
   detNumber_le_iff.mpr fun A' B' hA' hB' ↦ by
@@ -295,7 +314,8 @@ section Normalization
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Euclidean normalization.** The identity of `EuclideanSpace 𝕜 (Fin n)` has `Δₙ = 1`. -/
+/-- *Euclidean normalization.* The identity of {lean}`EuclideanSpace 𝕜 (Fin n)` has $`\Delta_n = 1`.
+-/
 theorem detNumber_id_euclideanSpace (n : ℕ) :
     (ContinuousLinearMap.id 𝕜 (EuclideanSpace 𝕜 (Fin n))).detNumber n = 1 := by
   set I := ContinuousLinearMap.id 𝕜 (EuclideanSpace 𝕜 (Fin n))
@@ -313,12 +333,14 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Isometric zero-extension `ℓ₂ᵏ → ℓ₂ᵏ⁺¹` onto the first `k` coordinates. -/
+/-- Isometric zero-extension $`\mathcal{l}_2^k \to \mathcal{l}_2^{k+1}` onto the first {lean}`k`
+coordinates. -/
 private noncomputable def inclInit (k : ℕ) :
     EuclideanSpace 𝕜 (Fin k) →L[𝕜] EuclideanSpace 𝕜 (Fin (k + 1)) :=
   (LinearIsometry.piLpExtendByZero 2 𝕜 𝕜 (Fin.castLEEmb (Nat.le_succ k))).toContinuousLinearMap
 
-/-- Orthogonal coordinate restriction `ℓ₂ᵏ⁺¹ → ℓ₂ᵏ` onto the first `k` coordinates. -/
+/-- Orthogonal coordinate restriction $`\mathcal{l}_2^{k+1} \to \mathcal{l}_2^k` onto the first
+{lean}`k` coordinates. -/
 private noncomputable def projInit (k : ℕ) :
     EuclideanSpace 𝕜 (Fin (k + 1)) →L[𝕜] EuclideanSpace 𝕜 (Fin k) :=
   (inclInit (𝕜 := 𝕜) k).adjoint
@@ -334,7 +356,8 @@ private theorem norm_projInit_sq_add_norm_last_sq {k : ℕ} (z : EuclideanSpace 
   rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, Fin.sum_univ_castSucc]
   simp only [projInit_apply]
 
-/-- Bordered right factor `z ↦ a • A (z_init) + (b * z_last) • x` on `ℓ₂ᵏ⁺¹`. -/
+/-- Bordered right factor $`z \mapsto a \cdot A(z_{\mathrm{init}}) + (b z_{\mathrm{last}}) \cdot x`
+on $`\mathcal{l}_2^{k+1}`. -/
 private noncomputable def extendRight {k : ℕ} (A : EuclideanSpace 𝕜 (Fin k) →L[𝕜] E) (x : E)
     (a b : ℝ) : EuclideanSpace 𝕜 (Fin (k + 1)) →L[𝕜] E :=
   (a : 𝕜) • (A ∘L projInit k) + (b : 𝕜) • (EuclideanSpace.proj (Fin.last k)).smulRight x
@@ -378,7 +401,8 @@ private theorem extendRight_single_last {k : ℕ} (A : EuclideanSpace 𝕜 (Fin 
   rw [extendRight, add_apply, smul_apply, comp_apply, hp]
   simp
 
-/-- Bordered left factor `y ↦ (a • B y, b * φ y)` into `ℓ₂ᵏ⁺¹`. -/
+/-- Bordered left factor $`y \mapsto (a \cdot B(y), b \cdot \varphi(y))` into
+$`\mathcal{l}_2^{k+1}`. -/
 private noncomputable def extendLeft {k : ℕ} (B : F →L[𝕜] EuclideanSpace 𝕜 (Fin k))
     (φ : StrongDual 𝕜 F) (a b : ℝ) : F →L[𝕜] EuclideanSpace 𝕜 (Fin (k + 1)) :=
   (a : 𝕜) • (inclInit k ∘L B) +
@@ -458,7 +482,7 @@ private theorem toMatrix_extendLeft_comp_extendRight_last_last {k : ℕ} (T : E 
     RCLike.real_smul_eq_coe_mul]
   ring
 
-/-- Schur-complement determinant identity for the bordered compression `B' ∘L T ∘L A'`. -/
+/-- Schur-complement determinant identity for the bordered compression $`B' \circ T \circ A'`. -/
 private theorem det_extendLeft_comp_extendRight {k : ℕ} (T : E →L[𝕜] F)
     (A : EuclideanSpace 𝕜 (Fin k) →L[𝕜] E) (B : F →L[𝕜] EuclideanSpace 𝕜 (Fin k))
     (x : E) (φ : StrongDual 𝕜 F) {u : EuclideanSpace 𝕜 (Fin k)}
@@ -510,8 +534,8 @@ private theorem det_extendLeft_comp_extendRight {k : ℕ} (T : E →L[𝕜] F)
     Fintype.card_fin, LinearMap.det_toMatrix, ContinuousLinearMap.det]
 
 omit [NormedSpace 𝕜 F] in
-/-- Scalar and `ℝ≥0`-norm normalization for the bordered Schur-complement determinant product with
-weights `a² = k / (k + 1)` and `b² = 1 / (k + 1)`. -/
+/-- Scalar and $`\mathbb{R}\ge0`-norm normalization for the bordered Schur-complement determinant
+product with weights $`a^2 = k / (k + 1)` and $`b^2 = 1 / (k + 1)`. -/
 private theorem nnnorm_ofReal_sq_mul_norm_mul_pow {k : ℕ} {a b : ℝ}
     (ha : a ^ 2 = (k : ℝ) / ((k : ℝ) + 1)) (hb : b ^ 2 = 1 / ((k : ℝ) + 1))
     (v : F) (d : 𝕜) :
@@ -524,7 +548,7 @@ private theorem nnnorm_ofReal_sq_mul_norm_mul_pow {k : ℕ} {a b : ℝ}
   field_simp
   ring
 
-/-- Single-compression step for the lower recursion when `k ≥ 1` and `det (B T A) ≠ 0`. -/
+/-- Single-compression step for the lower recursion when $`k \ge 1` and $`\det(B(T, A)) \ne 0`. -/
 private theorem le_detNumber_succ_of_det_ne_zero {k : ℕ} (hk : 0 < k) (T : E →L[𝕜] F)
     {A : EuclideanSpace 𝕜 (Fin k) →L[𝕜] E} {B : F →L[𝕜] EuclideanSpace 𝕜 (Fin k)}
     (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (hdet : (B ∘L T ∘L A).det ≠ 0) :
@@ -572,8 +596,9 @@ private theorem le_detNumber_succ_of_det_ne_zero {k : ℕ} (hk : 0 < k) (T : E �
     (norm_extendRight_le_one ha_pos.le (Real.sqrt_nonneg _) hab hA (NNReal.coe_le_coe.mpr hx.le))
     (norm_extendLeft_le_one hab hB hφ)
 
-/-- **Lower recursion for determinant quantities.** For every bounded linear map `T` and every
-`k : ℕ`, `(k ^ k / (k + 1) ^ (k + 1)) * aₖ(T) * Δₖ(T) ≤ Δₖ₊₁(T)` (with `0 ^ 0 = 1`). -/
+/-- *Lower recursion for determinant quantities.* For every bounded linear map {lean}`T` and every
+$`k : \mathbb{N}`, $`(k^k / (k + 1)^{k + 1}) \cdot a_k(T) \cdot \Delta_k(T) \le \Delta_{k+1}(T)`
+(with $`0^0 = 1`). -/
 theorem pow_div_mul_singularValue_mul_detNumber_le (T : E →L[𝕜] F) (k : ℕ) :
     ((k : ℝ≥0) ^ k / ((k : ℝ≥0) + 1) ^ (k + 1)) * T.singularValue k * T.detNumber k ≤
       T.detNumber (k + 1) := by
@@ -587,8 +612,9 @@ theorem pow_div_mul_singularValue_mul_detNumber_le (T : E →L[𝕜] F) (k : ℕ
 
 omit [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] in
-/-- Compressing a singular-value diagonalization `S = U ∘ D ∘ V` on `ℓ₂ⁿ⁺¹` to the first `n`
-coordinates yields the diagonal matrix of the first `n` singular values of `S`. -/
+/-- Compressing a singular-value diagonalization $`S = U \circ D \circ V` on $`\mathcal{l}_2^{n+1}`
+to the first {lean}`n` coordinates yields the diagonal matrix of the first {lean}`n` singular values
+of {lean}`S`. -/
 private theorem toMatrix_projInit_comp_inclInit_eq_diagonal {n : ℕ}
     (S : EuclideanSpace 𝕜 (Fin (n + 1)) →L[𝕜] EuclideanSpace 𝕜 (Fin (n + 1)))
     (U V : EuclideanSpace 𝕜 (Fin (n + 1)) ≃ₗᵢ[𝕜] EuclideanSpace 𝕜 (Fin (n + 1)))
@@ -615,8 +641,8 @@ private theorem toMatrix_projInit_comp_inclInit_eq_diagonal {n : ℕ}
   simp +contextual [LinearMap.toMatrix_apply, hJ_apply, hS_apply, projInit_apply,
     Matrix.diagonal_apply, PiLp.single_apply, RCLike.real_smul_eq_coe_mul]
 
-/-- The product of the first `n` singular values of an `ℓ₂ⁿ⁺¹` contraction compression of `T` is
-at most `Δₙ(T)`. -/
+/-- The product of the first {lean}`n` singular values of an $`\mathcal{l}_2^{n+1}` contraction
+compression of {lean}`T` is at most $`\Delta_n(T)`. -/
 private theorem prod_castSucc_singularValue_le_detNumber {n : ℕ} (T : E →L[𝕜] F)
     {A : EuclideanSpace 𝕜 (Fin (n + 1)) →L[𝕜] E}
     {B : F →L[𝕜] EuclideanSpace 𝕜 (Fin (n + 1))} (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) :
@@ -650,8 +676,8 @@ private theorem prod_castSucc_singularValue_le_detNumber {n : ℕ} (T : E →L[�
       S.singularValue_eq_linearMap_singularValues]
   exact hdet ▸ T.nnnorm_det_comp_comp_le_detNumber_of_norm_le_one hA₀ hB₀
 
-/-- **Upper recursion for determinant quantities.** For every bounded linear map `T` and every
-`n : ℕ`, `Δₙ₊₁(T) ≤ hₙ(T) Δₙ(T)`. -/
+/-- *Upper recursion for determinant quantities.* For every bounded linear map {lean}`T` and every
+$`n : \mathbb{N}`, $`\Delta_{n+1}(T) \le h_n(T) \Delta_n(T)`. -/
 theorem detNumber_succ_le (T : E →L[𝕜] F) (n : ℕ) :
     T.detNumber (n + 1) ≤ T.hilbertNumber n * T.detNumber n :=
   detNumber_le_iff.mpr fun A B hA hB ↦ by
@@ -669,8 +695,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Positivity characterization of determinant quantities.** For every `n : ℕ`,
-`0 < Δₙ₊₁(T) ↔ 0 < aₙ(T)`. -/
+/-- *Positivity characterization of determinant quantities.* For every $`n : \mathbb{N}`,
+$`0 < \Delta_{n+1}(T) \leftrightarrow 0 < a_n(T)`. -/
 theorem detNumber_succ_pos_iff (T : E →L[𝕜] F) (n : ℕ) :
     0 < T.detNumber (n + 1) ↔ 0 < T.singularValue n := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -689,14 +715,14 @@ theorem detNumber_succ_pos_iff (T : E →L[𝕜] F) (n : ℕ) :
       exact (mul_pos (mul_pos hc h) hm).trans_le
         (T.pow_div_mul_singularValue_mul_detNumber_le (m + 1))
 
-/-- **Vanishing characterization of determinant quantities.** For every `n : ℕ`,
-`Δₙ₊₁(T) = 0 ↔ aₙ(T) = 0`. -/
+/-- *Vanishing characterization of determinant quantities.* For every $`n : \mathbb{N}`,
+$`\Delta_{n+1}(T) = 0 \leftrightarrow a_n(T) = 0`. -/
 theorem detNumber_succ_eq_zero_iff (T : E →L[𝕜] F) (n : ℕ) :
     T.detNumber (n + 1) = 0 ↔ T.singularValue n = 0 := by
   simpa [pos_iff_ne_zero] using (T.detNumber_succ_pos_iff n).not
 
-/-- **The maximal difference theorem, sharp form.** For every bounded linear map `T` and every
-`n : ℕ`, `aₙ(T) ≤ ((n + 1) ^ (n + 1) / n ^ n) * hₙ(T)`, with `0 ^ 0 = 1`. -/
+/-- *The maximal difference theorem, sharp form.* For every bounded linear map {lean}`T` and every
+$`n : \mathbb{N}`, $`a_n(T) \le ((n + 1)^{n + 1} / n^n) \cdot h_n(T)`, with $`0^0 = 1`. -/
 theorem singularValue_le_pow_div_pow_mul_hilbertNumber (T : E →L[𝕜] F) (n : ℕ) :
     T.singularValue n ≤ ((n : ℝ≥0) + 1) ^ (n + 1) / (n : ℝ≥0) ^ n * T.hilbertNumber n := by
   rcases n with _ | m
@@ -718,8 +744,8 @@ theorem singularValue_le_pow_div_pow_mul_hilbertNumber (T : E →L[𝕜] F) (n :
           T.hilbertNumber (m + 1) := by
         gcongr
 
-/-- **The maximal difference theorem.** For every bounded linear map `T` and every `n : ℕ`,
-`aₙ(T) ≤ e (n + 1) hₙ(T)`. -/
+/-- *The maximal difference theorem.* For every bounded linear map {lean}`T` and every
+$`n : \mathbb{N}`, $`a_n(T) \le e (n + 1) h_n(T)`. -/
 theorem singularValue_le_exp_mul_hilbertNumber (T : E →L[𝕜] F) (n : ℕ) :
     (T.singularValue n : ℝ) ≤ Real.exp 1 * ((n : ℝ) + 1) * T.hilbertNumber n := by
   have hsharp : (T.singularValue n : ℝ) ≤
@@ -736,8 +762,8 @@ theorem singularValue_le_exp_mul_hilbertNumber (T : E →L[𝕜] F) (n : ℕ) :
         gcongr
         exact Real.one_add_inv_pow_le_exp
 
-/-- **Faithfulness of Hilbert numbers relative to approximation numbers.** For every bounded
-linear map `T` and every `n : ℕ`, `hₙ(T) = 0 ↔ aₙ(T) = 0`. -/
+/-- *Faithfulness of Hilbert numbers relative to approximation numbers.* For every bounded
+linear map {lean}`T` and every $`n : \mathbb{N}`, $`h_n(T) = 0 \leftrightarrow a_n(T) = 0`. -/
 theorem hilbertNumber_eq_zero_iff (T : E →L[𝕜] F) (n : ℕ) :
     T.hilbertNumber n = 0 ↔ T.singularValue n = 0 := by
   refine ⟨fun h ↦ le_antisymm ?_ bot_le, fun h ↦

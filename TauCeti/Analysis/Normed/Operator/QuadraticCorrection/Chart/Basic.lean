@@ -6,71 +6,76 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts of a Lyapunov–Schmidt reduction: uniqueness and overlaps
 
-A gluing construction describes the solutions of a nonlinear equation near an approximate
-solution in a *chart*. Over a parameter `p` in a set `U ⊆ P`, it writes a configuration as
-`Ψ p y`, where `y` is a small correction in the range of a right inverse `Q p` of the
-linearization `D p`, and it splits the equation into the *complementary equation*
-`e p + D p y + N p y = 0`, with a quadratic remainder `N p`, and the finite-dimensional
-*obstruction equation* `Φ p y = 0`. The **solutions seen by the chart**
-(`TauCeti.chartSolutions`) are the configurations `Ψ p y` with `p ∈ U`, `y` in the range of `Q p`
-of norm at most `r`, and `y` solving both equations.
+A gluing construction describes the solutions of a nonlinear equation near an approximate solution
+in a _chart_. Over a parameter $`p` in a set $`U \subseteq P`, it writes a configuration as
+$`\Psi p y`, where $`y` is a small correction in the range of a right inverse $`Q(p)` of the
+linearization $`D(p)`, and it splits the equation into the _complementary equation_
+$`e(p) + D(p, y) + N(p, y) = 0`, with a quadratic remainder $`N(p)`, and the finite-dimensional
+_obstruction equation_ $`\Phi p y = 0`. The *solutions seen by the chart*
+({forward}`TauCeti.chartSolutions`) are the configurations $`\Psi p y` with $`p \in U`, $`y` in the
+range of $`Q(p)` of norm at most $`r`, and $`y` solving both equations.
 
-When the radius `r` is in the uniqueness range of the quadratic correction, `C L r < 1`
-(`TauCeti.eq_of_add_add_eq_zero`), the complementary coordinate of such a solution is the
-correction `x p` constructed at the same parameter, and the obstruction equation becomes the zero
-condition of the **reduced section** `F p = Φ p (x p)`. So the chart sees exactly the
-configurations `Ψ p (x p)` over the zeros `p` of `F` in `U`
-(`TauCeti.chartSolutions_eq_image`): the uniqueness ball identifies the complementary coordinate,
-and the finite obstruction equation remains the zero condition. In particular the solutions seen
-by the chart do not depend on the choice of the corrections in that ball, nor on its radius
-(`TauCeti.chartSolutions_eq_of_le`).
+When the radius $`r` is in the uniqueness range of the quadratic correction, $`C L r < 1`
+({name}`TauCeti.eq_of_add_add_eq_zero`), the complementary coordinate of such a solution is the
+correction $`x(p)` constructed at the same parameter, and the obstruction equation becomes the zero
+condition of the *reduced section* $`F(p) = \Phi(p, x(p))`. So the chart sees exactly the
+configurations $`\Psi(p, x(p))` over the zeros $`p` of $`F` in $`U`
+({forward}`TauCeti.chartSolutions_eq_image`): the uniqueness ball identifies the complementary
+coordinate, and the finite obstruction equation remains the zero condition. In particular the
+solutions seen by the chart do not depend on the choice of the corrections in that ball, nor on its
+radius ({forward}`TauCeti.chartSolutions_eq_of_le`).
 
-**Refinement.** The solutions seen by a chart grow with the parameter set and the radius
-(`TauCeti.chartSolutions_mono`), and over a union of parameter sets they are the union of the
-solutions seen over each (`TauCeti.chartSolutions_iUnion`, `TauCeti.chartSolutions_union`).
+*Refinement.* The solutions seen by a chart grow with the parameter set and the radius
+({forward}`TauCeti.chartSolutions_mono`), and over a union of parameter sets they are the union of
+the solutions seen over each ({forward}`TauCeti.chartSolutions_iUnion`,
+{forward}`TauCeti.chartSolutions_union`).
 
-**Overlaps.** Suppose that the first of two charts parametrizes its solutions injectively, and
-that the second records the parameter of its solutions: a readout `π₂` of configurations with
-`π₂ (Ψ₂ q (x₂ q)) = q` at the zeros of `F₂`, as the zero divisor of a vortex records its centres.
-Then the change of parameters `φ = π₂ ∘ Ψ₁ (·, x₁ ·)` maps the zeros of `F₁` in `U₁` whose
-solutions the second chart sees bijectively onto the zeros of `F₂` in `U₂` whose solutions the
-first chart sees (`TauCeti.bijOn_sep_mem_chartSolutions`), with no assumption on the solutions that
-only one of the charts sees. When the two charts see the same solutions, `φ` maps all the zeros of
-`F₁` in `U₁` bijectively onto those of `F₂` in `U₂` (`TauCeti.bijOn_of_chartSolutions_eq`), and
-corresponding zeros describe the same solution
-(`TauCeti.apply_apply_eq_of_chartSolutions_subset`). The counts of solutions by local degrees built
-on these laws are in `TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Chart.Change`.
+*Overlaps.* Suppose that the first of two charts parametrizes its solutions injectively, and that
+the second records the parameter of its solutions: a readout $`\pi_2` of configurations with
+$`\pi_2(\Psi_2(q, x_2(q))) = q` at the zeros of $`F_2`, as the zero divisor of a vortex records its
+centres. Then the change of parameters $`\varphi = \pi_2 \circ \Psi_1 (\cdot, x_1 \cdot)` maps the
+zeros of $`F_1` in $`U_1` whose solutions the second chart sees bijectively onto the zeros of $`F_2`
+in $`U_2` whose solutions the first chart sees ({forward}`TauCeti.bijOn_sep_mem_chartSolutions`),
+with no assumption on the solutions that only one of the charts sees. When the two charts see the
+same solutions, $`\varphi` maps all the zeros of $`F_1` in $`U_1` bijectively onto those of $`F_2`
+in $`U_2` ({forward}`TauCeti.bijOn_of_chartSolutions_eq`), and corresponding zeros describe the same
+solution ({forward}`TauCeti.apply_apply_eq_of_chartSolutions_subset`). The counts of solutions by
+local degrees built on these laws are in
+{module -checked}`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Chart.Change`.
 
-The configurations form an arbitrary type `Z`, for instance a quotient by a gauge group, so the
+The configurations form an arbitrary type $`Z`, for instance a quotient by a gauge group, so the
 statements are compatible with gauge equivalence by construction: two configurations are the same
-solution when they are equal in `Z`.
+solution when they are equal in $`Z`.
 
 ## Main definitions
 
-* `TauCeti.chartSolutions`: the solutions seen by a chart of a Lyapunov–Schmidt reduction.
+* {forward}`TauCeti.chartSolutions`: the solutions seen by a chart of a Lyapunov–Schmidt reduction.
 
 ## Main results
 
-* `TauCeti.chartSolutions_eq_image`: in the uniqueness ball, the solutions seen by a chart are the
-  configurations at the zeros of its reduced section.
-* `TauCeti.chartSolutions_eq_of_le`: inside the uniqueness ball the radius of a chart does not
-  change the solutions it sees.
-* `TauCeti.bijOn_sep_mem_chartSolutions`: two charts, the second with a readout, have
+* {forward}`TauCeti.chartSolutions_eq_image`: in the uniqueness ball, the solutions seen by a chart
+  are the configurations at the zeros of its reduced section.
+* {forward}`TauCeti.chartSolutions_eq_of_le`: inside the uniqueness ball the radius of a chart does
+  not change the solutions it sees.
+* {forward}`TauCeti.bijOn_sep_mem_chartSolutions`: two charts, the second with a readout, have
   corresponding zeros over the solutions that both see.
-* `TauCeti.bijOn_of_chartSolutions_eq`: two charts that see the same solutions, the second with a
-  readout, have corresponding zero sets.
-* `TauCeti.apply_apply_eq_of_chartSolutions_subset`: corresponding zeros of two charts describe
-  the same solution.
+* {forward}`TauCeti.bijOn_of_chartSolutions_eq`: two charts that see the same solutions, the second
+  with a readout, have corresponding zero sets.
+* {forward}`TauCeti.apply_apply_eq_of_chartSolutions_subset`: corresponding zeros of two charts
+  describe the same solution.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -91,9 +96,10 @@ section Def
 
 variable [Norm X] [∀ p, Add (Y p)] [∀ p, Zero (Y p)]
 
-/-- The **solutions seen by a chart** of a Lyapunov–Schmidt reduction: the configurations `Ψ p y`
-with `p ∈ U` and `y` in the range of `Q p`, of norm at most `r`, solving the complementary
-equation `e p + D p y + N p y = 0` and the obstruction equation `Φ p y = 0`. -/
+/-- The *solutions seen by a chart* of a Lyapunov–Schmidt reduction: the configurations $`\Psi p y`
+with $`p \in U` and $`y` in the range of $`Q(p)`, of norm at most {lean}`r`, solving the
+complementary equation $`e(p) + D(p, y) + N(p, y) = 0` and the obstruction equation $`\Phi p y = 0`.
+-/
 def chartSolutions (Q : ∀ p, G p) (D N : ∀ p, X → Y p) (e : ∀ p, Y p) (Φ : P → X → V)
     (Ψ : P → X → Z) (U : Set P) (r : ℝ) : Set Z :=
   {z | ∃ p ∈ U, ∃ y ∈ range (Q p), ‖y‖ ≤ r ∧ e p + D p y + N p y = 0 ∧ Φ p y = 0 ∧ Ψ p y = z}
@@ -150,12 +156,13 @@ variable [NormedAddCommGroup X] [∀ p, SeminormedAddCommGroup (Y p)]
     ‖N p x - N p y‖ ≤ L / 2 * (‖x‖ + ‖y‖) * ‖x - y‖)
 
 include hDQ hQ hN in
-/-- **In the uniqueness ball, a chart sees the configurations at the zeros of its reduced
-section.** Let `x p` be a solution of the complementary equation `e p + D p x + N p x = 0` in the
-range of `Q p`, of norm at most `r ≤ δ`, for every `p ∈ U`, and let `F` agree on `U` with the
-reduced section `p ↦ Φ p (x p)`. If `C L r < 1`, the solutions seen by the chart are the
-configurations `Ψ p (x p)` over the zeros `p` of `F` in `U`: the complementary coordinate of a
-solution is the correction at its parameter, and the obstruction equation becomes `F p = 0`. -/
+/-- *In the uniqueness ball, a chart sees the configurations at the zeros of its reduced section.*
+Let $`x(p)` be a solution of the complementary equation $`e(p) + D(p, x) + N(p, x) = 0` in the range
+of $`Q(p)`, of norm at most $`r \le \delta`, for every $`p \in U`, and let {lean}`F` agree on
+{lean}`U` with the reduced section {lean}`fun p ↦ Φ p (x p)`. If $`C L r < 1`, the solutions seen by
+the chart are the configurations $`\Psi(p, x(p))` over the zeros $`p` of {lean}`F` in {lean}`U`: the
+complementary coordinate of a solution is the correction at its parameter, and the obstruction
+equation becomes $`F(p) = 0`. -/
 theorem chartSolutions_eq_image {e : ∀ p, Y p} {Φ : P → X → V} {Ψ : P → X → Z} {U : Set P}
     {r : ℝ} {x : P → X} {F : P → V} (hrδ : r ≤ δ) (hr : C * L * r < 1)
     (hx : ∀ p ∈ U, x p ∈ range (Q p) ∧ ‖x p‖ ≤ r ∧ e p + D p (x p) + N p (x p) = 0)
@@ -174,10 +181,10 @@ theorem chartSolutions_eq_image {e : ∀ p, Y p} {Φ : P → X → V} {Ψ : P �
     exact ⟨p, hp, x p, hxQ, hxr, hxe, (hF p hp).symm.trans hFp, rfl⟩
 
 include hDQ hQ hN in
-/-- **Inside the uniqueness ball the radius of a chart does not matter.** If the correction `x p`
-solves the complementary equation in the ball of radius `r` at every `p ∈ U`, and
-`r ≤ r' ≤ δ` with `C L r' < 1`, the chart sees the same solutions with radius `r` and with
-radius `r'`. -/
+/-- *Inside the uniqueness ball the radius of a chart does not matter.* If the correction $`x(p)`
+solves the complementary equation in the ball of radius {lean}`r` at every $`p \in U`, and
+$`r \le r' \le \delta` with $`C L r' < 1`, the chart sees the same solutions with radius {lean}`r`
+and with radius {lean}`r'`. -/
 theorem chartSolutions_eq_of_le {e : ∀ p, Y p} {Φ : P → X → V} {Ψ : P → X → Z} {U : Set P}
     {r r' : ℝ} (hrr' : r ≤ r') (hr'δ : r' ≤ δ) (hr' : C * L * r' < 1) {x : P → X}
     (hx : ∀ p ∈ U, x p ∈ range (Q p) ∧ ‖x p‖ ≤ r ∧ e p + D p (x p) + N p (x p) = 0) :
@@ -204,15 +211,16 @@ variable {P₁ P₂ Z X₁ X₂ V₁ V₂ : Type*} {Y₁ G₁ : P₁ → Type*} 
   {Ψ₂ : P₂ → X₂ → Z} {U₂ : Set P₂} {r₂ : ℝ} {x₂ : P₂ → X₂} {F₂ : P₂ → V₂}
   {π₂ : Z → P₂} {φ : P₁ → P₂}
 
-/-- **Two charts have corresponding zeros over the solutions they both see.** For `i = 1, 2`, let
-the corrections `xᵢ p` solve the complementary equations in the uniqueness balls of radius `rᵢ`,
-`Cᵢ Lᵢ rᵢ < 1`, over `Uᵢ`, and let `Fᵢ` agree on `Uᵢ` with the reduced sections. Suppose that
-`p ↦ Ψ₁ p (x₁ p)` is injective on the zeros of `F₁` in `U₁`, and that a readout `π₂` of
-configurations recovers the parameters of the solutions the second chart sees,
-`π₂ (Ψ₂ q (x₂ q)) = q` at the zeros of `F₂` in `U₂`. Then the change of parameters
-`φ = π₂ ∘ Ψ₁ (·, x₁ ·)` maps the zeros of `F₁` in `U₁` whose solutions the second chart sees
-bijectively onto the zeros of `F₂` in `U₂` whose solutions the first chart sees. The two charts may
-each see solutions that the other does not. -/
+/-- *Two charts have corresponding zeros over the solutions they both see.* For $`i = 1, 2`, let the
+corrections $`x_i p` solve the complementary equations in the uniqueness balls of radius $`r_i`,
+$`C_i L_i r_i < 1`, over $`U_i`, and let $`F_i` agree on $`U_i` with the reduced sections. Suppose
+that $`p \mapsto \Psi_1(p, x_1(p))` is injective on the zeros of {lean}`F₁` in {lean}`U₁`, and that
+a readout {lean}`π₂` of configurations recovers the parameters of the solutions the second chart
+sees, $`\pi_2(\Psi_2(q, x_2(q))) = q` at the zeros of {lean}`F₂` in {lean}`U₂`. Then the change of
+parameters $`\varphi = \pi_2 \circ \Psi_1 (\cdot, x_1 \cdot)` maps the zeros of {lean}`F₁` in
+{lean}`U₁` whose solutions the second chart sees bijectively onto the zeros of {lean}`F₂` in
+{lean}`U₂` whose solutions the first chart sees. The two charts may each see solutions that the
+other does not. -/
 theorem bijOn_sep_mem_chartSolutions {C₁ L₁ C₂ L₂ : ℝ≥0} {δ₁ δ₂ : ℝ}
     (hDQ₁ : ∀ p y, D₁ p (Q₁ p y) = y) (hQ₁ : ∀ p y, ‖Q₁ p y‖ ≤ C₁ * ‖y‖)
     (hN₁ : ∀ p, ∀ x ∈ closedBall (0 : X₁) δ₁, ∀ y ∈ closedBall (0 : X₁) δ₁,
@@ -247,14 +255,15 @@ theorem bijOn_sep_mem_chartSolutions {C₁ L₁ C₂ L₂ : ℝ≥0} {δ₁ δ�
     subst h
     exact hinj₁ hp hp' (hqp.symm.trans hqp')
 
-/-- **Two charts that see the same solutions have corresponding zero sets.** For `i = 1, 2`, let
-the corrections `xᵢ p` solve the complementary equations in the uniqueness balls of radius `rᵢ`,
-`Cᵢ Lᵢ rᵢ < 1`, over `Uᵢ`, and let `Fᵢ` agree on `Uᵢ` with the reduced sections. Suppose that the
-two charts see the same solutions, that `p ↦ Ψ₁ p (x₁ p)` is injective on the zeros of `F₁` in
-`U₁`, and that a readout `π₂` of configurations recovers the parameters of the solutions the second
-chart sees, `π₂ (Ψ₂ q (x₂ q)) = q` at the zeros of `F₂` in `U₂`. Then the change of
-parameters `φ = π₂ ∘ Ψ₁ (·, x₁ ·)` maps the zeros of `F₁` in `U₁` bijectively onto the zeros of
-`F₂` in `U₂`. -/
+/-- *Two charts that see the same solutions have corresponding zero sets.* For $`i = 1, 2`, let the
+corrections $`x_i p` solve the complementary equations in the uniqueness balls of radius $`r_i`,
+$`C_i L_i r_i < 1`, over $`U_i`, and let $`F_i` agree on $`U_i` with the reduced sections. Suppose
+that the two charts see the same solutions, that $`p \mapsto \Psi_1(p, x_1(p))` is injective on the
+zeros of {lean}`F₁` in {lean}`U₁`, and that a readout {lean}`π₂` of configurations recovers the
+parameters of the solutions the second chart sees, $`\pi_2(\Psi_2(q, x_2(q))) = q` at the zeros of
+{lean}`F₂` in {lean}`U₂`. Then the change of parameters
+$`\varphi = \pi_2 \circ \Psi_1 (\cdot, x_1 \cdot)` maps the zeros of {lean}`F₁` in {lean}`U₁`
+bijectively onto the zeros of {lean}`F₂` in {lean}`U₂`. -/
 theorem bijOn_of_chartSolutions_eq {C₁ L₁ C₂ L₂ : ℝ≥0} {δ₁ δ₂ : ℝ}
     (hDQ₁ : ∀ p y, D₁ p (Q₁ p y) = y) (hQ₁ : ∀ p y, ‖Q₁ p y‖ ≤ C₁ * ‖y‖)
     (hN₁ : ∀ p, ∀ x ∈ closedBall (0 : X₁) δ₁, ∀ y ∈ closedBall (0 : X₁) δ₁,
@@ -283,13 +292,14 @@ theorem bijOn_of_chartSolutions_eq {C₁ L₁ C₂ L₂ : ℝ≥0} {δ₁ δ₂ 
       exact mem_image_of_mem _ hq] at h
 
 omit [∀ p, AddMonoidHomClass (G₁ p) (Y₁ p) X₁] in
-/-- **Corresponding zeros of two charts describe the same solution.** Let the correction `x₁ p`
-solve the complementary equation of the first chart at every `p ∈ U₁`, in its ball of radius `r₁`,
-and let the solutions seen by the first chart be seen by the second, whose corrections `x₂ q` are
-taken in a uniqueness ball, `r₂ ≤ δ₂` and `C₂ L₂ r₂ < 1`. If a readout `π₂` recovers the
-parameters of the solutions seen by the second chart and `φ = π₂ ∘ Ψ₁ (·, x₁ ·)` at the zeros of
-`F₁`, then the configuration seen by the second chart at `φ p` is the configuration seen by the
-first chart at `p`, for every zero `p` of `F₁` in `U₁`. -/
+/-- *Corresponding zeros of two charts describe the same solution.* Let the correction {lean}`x₁ p`
+solve the complementary equation of the first chart at every $`p \in U_1`, in its ball of radius
+{lean}`r₁`, and let the solutions seen by the first chart be seen by the second, whose corrections
+$`x_2 q` are taken in a uniqueness ball, $`r_2 \le \delta_2` and $`C_2 L_2 r_2 < 1`. If a readout
+{lean}`π₂` recovers the parameters of the solutions seen by the second chart and
+$`\varphi = \pi_2 \circ \Psi_1 (\cdot, x_1 \cdot)` at the zeros of {lean}`F₁`, then the
+configuration seen by the second chart at {lean}`φ p` is the configuration seen by the first chart
+at {lean}`p`, for every zero {lean}`p` of {lean}`F₁` in {lean}`U₁`. -/
 theorem apply_apply_eq_of_chartSolutions_subset {C₂ L₂ : ℝ≥0} {δ₂ : ℝ}
     (hDQ₂ : ∀ p y, D₂ p (Q₂ p y) = y) (hQ₂ : ∀ p y, ‖Q₂ p y‖ ≤ C₂ * ‖y‖)
     (hN₂ : ∀ p, ∀ x ∈ closedBall (0 : X₂) δ₂, ∀ y ∈ closedBall (0 : X₂) δ₂,

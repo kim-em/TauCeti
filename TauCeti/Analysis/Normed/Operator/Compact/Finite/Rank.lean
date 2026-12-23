@@ -10,34 +10,37 @@ public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Dimension.LinearMap
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous operators of finite rank are compact
 
-A continuous linear map `T : E →L[𝕜] F` with finite-dimensional range is compact whenever
-`F` is a topological vector space over a locally compact nontrivially normed field. It factors
-through its range, which is locally compact. No norm or compatibility between the topology and
-module structure on `E` is needed.
+A continuous $`\Bbbk`-linear map $`T \colon E \to F` with finite-dimensional range is compact
+whenever $`F` is a topological vector space over a locally compact nontrivially normed field. It
+factors through its range, which is locally compact. No norm or compatibility between the topology
+and module structure on $`E` is needed.
 
 In particular, operator-norm limits of finite-rank maps into a Banach space are compact, by
-`isCompactOperator_of_tendsto`.
+{name}`isCompactOperator_of_tendsto`.
 
-Finiteness of the rank is spelled with Mathlib's `LinearMap.HasFiniteRange`, or as a bound
-`T.rank ≤ k` by a natural number.
+Finiteness of the rank is spelled with Mathlib's {name}`LinearMap.HasFiniteRange`, or as a bound
+$`\operatorname{rank}(T) \le k` by a natural number.
 
 ## Main declarations
 
-* `LinearMap.HasFiniteRange.isCompactOperator`: over a locally compact nontrivially normed field, a
-  continuous linear map of finite rank is a compact operator.
-* `ContinuousLinearMap.isCompactOperator_of_rank_le`: the same conclusion from a bound
-  `T.rank ≤ k` with `k : ℕ`.
+* {forward}`LinearMap.HasFiniteRange.isCompactOperator`: over a locally compact nontrivially normed
+  field, a continuous linear map of finite rank is a compact operator.
+* {forward}`ContinuousLinearMap.isCompactOperator_of_rank_le`: the same conclusion from a bound
+  $`\operatorname{rank}(T) \le k` with $`k : \mathbb{N}`.
 
 ## Mathlib sources
 
 Scalar completeness and finite-dimensional local compactness come from
-`IsLeftUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace` and
-`LocallyCompactSpace.of_finiteDimensional_of_complete`, respectively. Compactness of maps into
-the range is provided by `isCompactOperator_of_locallyCompactSpace_dom`.
+{name}`IsLeftUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace` and
+{name}`LocallyCompactSpace.of_finiteDimensional_of_complete`, respectively. Compactness of maps into
+the range is provided by {name}`isCompactOperator_of_locallyCompactSpace_dom`.
 -/
 
 public section

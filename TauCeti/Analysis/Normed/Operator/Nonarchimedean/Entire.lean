@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.RowCompact
 public import TauCeti.RingTheory.PowerSeries.Entire.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entire functions of row-compact operators
 
-A power series with zero constant coefficient takes row-compact operators to row-compact
-operators, over an ultrametric Tate ring (`ContinuousLinearMap.IsRowCompact.evalAt`; if the series
-of terms is not summable, the evaluation is `0`). For an entire series over a complete ring, the
-value differs from its constant scalar operator by a row-compact operator without any condition
-on the constant coefficient. On an infinite model space the constant coefficient must vanish:
-`B(u)` is row compact if and only if `B(0) = 0`. In particular, the constant function one
-cannot be used in compact spectral mapping on an infinite model space.
+A power series with zero constant coefficient takes row-compact operators to row-compact operators,
+over an ultrametric Tate ring ({forward}`ContinuousLinearMap.IsRowCompact.evalAt`; if the series of
+terms is not summable, the evaluation is $`0`). For an entire series over a complete ring, the value
+differs from its constant scalar operator by a row-compact operator without any condition on the
+constant coefficient. On an infinite model space the constant coefficient must vanish: $`B(u)` is
+row compact if and only if $`B(0) = 0`. In particular, the constant function one cannot be used in
+compact spectral mapping on an infinite model space.
 
-The evaluation is the existing `PowerSeries.evalAt` in the endomorphism algebra, with the
+The evaluation is the existing {name}`PowerSeries.evalAt` in the endomorphism algebra, with the
 ring-scalar operator norm; the entire statements use its complete form. No new operator
 functional calculus is introduced. The limit criterion
-`ContinuousLinearMap.IsRowCompact.of_tendsto_opNorm_sum_pow` is the underlying route.
+{name}`ContinuousLinearMap.IsRowCompact.of_tendsto_opNorm_sum_pow` is the underlying route.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A3–A4.
 -/
 
@@ -45,7 +48,7 @@ variable {B : R⟦X⟧}
 
 /-- Evaluating a power series with zero constant term at a row-compact operator preserves row
 compactness, over ultrametric Tate rings. If the series of terms is not summable, the evaluation
-is `0`. -/
+is $`0`. -/
 theorem IsRowCompact.evalAt (hu : u.IsRowCompact) (hB0 : PowerSeries.constantCoeff B = 0) :
     (B.evalAt u).IsRowCompact := by
   by_cases hs : Summable fun n ↦ PowerSeries.coeff n B • u ^ n

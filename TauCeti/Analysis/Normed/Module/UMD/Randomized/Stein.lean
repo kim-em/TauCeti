@@ -20,24 +20,24 @@ set_option doc.verso true
 # Stein's inequality for randomized conditional expectations
 
 Let $`F` be a σ-finite filtration on a measure space and, for $`i < n`, let $`g_i` be a relative
-conditional expectation of $`f_i \in L^p` given `F i`. *Stein's inequality* bounds the Lᵖ norm of
-`∑ rᵢ gᵢ`, randomized by independent fair real signs $`r_i`, by the Lᵖ norm of `∑ rᵢ fᵢ` times any
-upper randomized UMD bound of the target space at the same exponent $`1 \le p < \infty`
-({forward}`TauCeti.UMD.RandomBound.rademacherELpNorm_le_of_isRelativeCondExp`). The ambient measure
-may be infinite; only the filtration needs to be σ-finite.
+conditional expectation of $`f_i \in L^p` given $`F(i)`. *Stein's inequality* bounds the Lᵖ norm of
+$`\sum_i r_i g_i`, randomized by independent fair real signs $`r_i`, by the Lᵖ norm of
+$`\sum_i r_i f_i` times any upper randomized UMD bound of the target space at the same exponent
+$`1 \le p < \infty` ({forward}`TauCeti.UMD.RandomBound.rademacherELpNorm_le_of_isRelativeCondExp`).
+The ambient measure may be infinite; only the filtration needs to be σ-finite.
 
 ## Implementation notes
 
 On the product of the uniform sign cube with the original space, the pullback of $`F` along the
 second projection is interleaved ({name}`MeasureTheory.Filtration.interleave`) with the σ-algebras
 of the individual signs: at time $`2i` it knows level $`i` of $`F` and the signs of index below
-$`i`, and at time $`2i + 1` also the sign of index $`i`. Conditioning `∑ rᵢ fᵢ` along it, after
-ending $`F` at the full σ-algebra at time $`n` ({name}`MeasureTheory.Filtration.truncTop`), gives a
-zero-start Lᵖ path whose increments have zero integral over every finite-measure event of the
-preceding level, and whose increments at the sign steps are $`r_i g_i`. The upper randomized bound
-on general filtrations, {name}`TauCeti.UMD.RandomBound.le_of_lpDifferences`, controls the randomized
-sum of all increments by the terminal value; dropping the increments at the information steps
-decreases it.
+$`i`, and at time $`2i + 1` also the sign of index $`i`. Conditioning $`\sum_i r_i f_i` along it,
+after ending $`F` at the full σ-algebra at time $`n` ({name}`MeasureTheory.Filtration.truncTop`),
+gives a zero-start Lᵖ path whose increments have zero integral over every finite-measure event of
+the preceding level, and whose increments at the sign steps are $`r_i g_i`. The upper randomized
+bound on general filtrations, {name}`TauCeti.UMD.RandomBound.le_of_lpDifferences`, controls the
+randomized sum of all increments by the terminal value; dropping the increments at the information
+steps decreases it.
 
 ## References
 
@@ -117,9 +117,9 @@ private theorem measurableSet_preimage_prodMk {k j a : ℕ} (hj : k / 2 = j) (ha
 
 /-! ### The sign-revealing path -/
 
-/-- The path that conditions `∑ rⱼ fⱼ` along the sign-revealing filtration, given conditional
-expectations `G i j` of $`f_j` at level $`i`: at time {lean}`k` it keeps the signs of index below
-$`(k + 1) / 2` and conditions at level $`k / 2`. -/
+/-- The path that conditions $`\sum_j r_j f_j` along the sign-revealing filtration, given
+conditional expectations $`G(i, j)` of $`f_j` at level $`i`: at time {lean}`k` it keeps the signs of
+index below $`(k + 1) / 2` and conditions at level $`k / 2`. -/
 private def steinPath (G : ℕ → Fin n → Ω → E) (k : ℕ) (z : (Fin n → ℤˣ) × Ω) : E :=
   ∑ j : Fin n, if j.val < (k + 1) / 2 then z.1 j • G (k / 2) j z.2 else 0
 
@@ -345,11 +345,11 @@ private theorem exists_isRelativeCondExp_truncTop [SigmaFiniteFiltration μ F] (
 
 /-! ### Stein's inequality -/
 
-/-- *Stein's inequality.* Let {lean}`F` be a σ-finite filtration and, for $`i < n`, let `g i` be a
-relative conditional expectation of $`f i \in L^p` given `F i`. If {lean}`C` is an upper randomized
-UMD bound of the target space at the exponent $`1 \le p < \infty`, then randomizing the conditional
-expectations by independent fair real signs gives at most {lean}`C` times the randomized Lᵖ seminorm
-of the original family. The ambient measure may be infinite. -/
+/-- *Stein's inequality.* Let {lean}`F` be a σ-finite filtration and, for $`i < n`, let $`g(i)` be a
+relative conditional expectation of $`f i \in L^p` given $`F(i)`. If {lean}`C` is an upper
+randomized UMD bound of the target space at the exponent $`1 \le p < \infty`, then randomizing the
+conditional expectations by independent fair real signs gives at most {lean}`C` times the randomized
+Lᵖ seminorm of the original family. The ambient measure may be infinite. -/
 theorem RandomBound.rademacherELpNorm_le_of_isRelativeCondExp [SigmaFiniteFiltration μ F]
     {C : ℝ≥0} (h : RandomBound E true p C) (hp : 1 ≤ p) (hp_top : p ≠ ∞)
     {f g : Fin n → Ω → E} (hf : ∀ i, MemLp (f i) p μ)

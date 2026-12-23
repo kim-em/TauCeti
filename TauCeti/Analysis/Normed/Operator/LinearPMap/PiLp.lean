@@ -7,32 +7,40 @@ module
 
 public import Mathlib.Topology.Algebra.Module.LinearPMap
 public import TauCeti.Analysis.Normed.Lp.PiLp.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Direct sums of families of partial linear maps on `L^p` products
+# Direct sums of families of partial linear maps on $`L^p` products
 
-For a family of partial linear maps `f i : E i →ₗ.[R] F i`, the direct sum `⊕ i, f i` acts on the
-`L^p` product `PiLp p E` coordinatewise, `x ↦ (i ↦ f i (x i))`. Its domain `Submodule.piLp` is
-the product of the domains, transported through the identification `PiLp p E ≃ ∀ i, E i`. For
-`p = 2`, a finite index type and Hilbert spaces `E i`, this is the orthogonal direct sum of finitely
-many unbounded operators, acting on the Hilbert direct sum `PiLp 2 E`. It is the family version of
-`LinearPMap.withLpProdMap`.
+For a family of partial linear maps $`f(i)`, a partial $`R`-linear map from $`E(i)` to $`F(i)`, the
+direct sum $`\oplus i, f i` acts on the $`L^p` product {forward_lean}`PiLp p E` coordinatewise,
+$`x \mapsto (i \mapsto f(i)(x(i)))`. Its domain {name}`Submodule.piLp` is the product of the
+domains, transported through the identification {forward_lean}`PiLp p E ≃ ∀ i, E i`. For $`p = 2`, a
+finite index type and Hilbert spaces $`E(i)`, this is the orthogonal direct sum of finitely many
+unbounded operators, acting on the Hilbert direct sum {forward_lean}`PiLp 2 E`. It is the family
+version of
+{name (scope := "TauCeti.Analysis.Normed.Operator.LinearPMap.ProdLp")}`LinearPMap.withLpProdMap`.
 
 ## Main declarations
 
-* `LinearPMap.piLpMap p f`: the direct sum of the family `f` on `PiLp p E`.
-* `LinearPMap.mem_piLpMap_domain`: `x` lies in the domain exactly when each coordinate `x i` lies
-  in the domain of `f i`.
-* `LinearPMap.piLpMap_apply`, `LinearPMap.piLpMap_apply_toLp`: on the domain,
-  `(⊕ i, f i) x i = f i (x i)`.
-* `LinearPMap.mem_graph_piLpMap_iff`: the graph of the direct sum is the product of the graphs.
-* `LinearPMap.dense_piLpMap_domain_iff`: the direct sum is densely defined if and only if every
-  `f i` is.
-* `LinearPMap.isClosed_piLpMap_iff`: the direct sum is closed if and only if every `f i` is.
+* {forward}`LinearPMap.piLpMap` applied to $`p` and $`f`: the direct sum of the family $`f` on
+  {forward_lean}`PiLp p E`.
+* {forward}`LinearPMap.mem_piLpMap_domain`: $`x` lies in the domain exactly when each coordinate
+  $`x(i)` lies in the domain of $`f(i)`.
+* {forward}`LinearPMap.piLpMap_apply`, {forward}`LinearPMap.piLpMap_apply_toLp`: on the domain,
+  $`(\oplus i, f(i))(x)(i) = f(i)(x(i))`.
+* {forward}`LinearPMap.mem_graph_piLpMap_iff`: the graph of the direct sum is the product of the
+  graphs.
+* {forward}`LinearPMap.dense_piLpMap_domain_iff`: the direct sum is densely defined if and only if
+  every $`f(i)` is.
+* {forward}`LinearPMap.isClosed_piLpMap_iff`: the direct sum is closed if and only if every $`f(i)`
+  is.
 
 ## References
 
-* K. Schmüdgen, *Unbounded Self-adjoint Operators on Hilbert Space*, Graduate Texts in
+* K. Schmüdgen, _Unbounded Self-adjoint Operators on Hilbert Space_, Graduate Texts in
   Mathematics 265, Springer (2012), Chapter 1.
 -/
 
@@ -49,8 +57,10 @@ section Algebra
 variable [Ring R] [∀ i, AddCommGroup (E i)] [∀ i, Module R (E i)] [∀ i, AddCommGroup (F i)]
   [∀ i, Module R (F i)]
 
-/-- The direct sum of a family of partial linear maps on the `L^p` product: the partial linear map
-`x ↦ (i ↦ f i (x i))` on `PiLp p E`, whose domain is the product of the domains of the `f i`. -/
+/-- The direct sum of a family of partial linear maps on the $`L^p` product: the partial linear map
+$`x \mapsto (i \mapsto f(i)(x(i)))` on {lean}`PiLp p E`, whose domain is the product of the domains
+of the $`f(i)`.
+-/
 noncomputable def piLpMap (f : ∀ i, E i →ₗ.[R] F i) : PiLp p E →ₗ.[R] PiLp p F where
   domain := Submodule.piLp p fun i ↦ (f i).domain
   toFun := (WithLp.linearEquiv p R (∀ i, F i)).symm.toLinearMap.comp
@@ -58,7 +68,7 @@ noncomputable def piLpMap (f : ∀ i, E i →ₗ.[R] F i) : PiLp p E →ₗ.[R] 
 
 variable {p} {f : ∀ i, E i →ₗ.[R] F i}
 
-/-- The domain of the direct sum is the product of the domains, transported to the `L^p`
+/-- The domain of the direct sum is the product of the domains, transported to the $`L^p`
 product. -/
 theorem piLpMap_domain (f : ∀ i, E i →ₗ.[R] F i) :
     (piLpMap p f).domain = Submodule.piLp p fun i ↦ (f i).domain :=
@@ -70,26 +80,28 @@ of the corresponding map. -/
 theorem mem_piLpMap_domain {x : PiLp p E} : x ∈ (piLpMap p f).domain ↔ ∀ i, x i ∈ (f i).domain :=
   Submodule.mem_piLp
 
-/-- A family of vectors `x i` of the domains of the `f i` gives a vector of the domain of the
-direct sum. -/
+/-- A family of vectors {lean}`x i` of the domains of the {lean}`f i` gives a vector of the domain
+of the direct sum. -/
 theorem toLp_mem_piLpMap_domain (x : ∀ i, (f i).domain) :
     toLp p (fun i ↦ (x i : E i)) ∈ (piLpMap p f).domain :=
   Submodule.toLp_mem_piLp x
 
-/-- The `i`-th coordinate of the direct sum is `f i` applied to the `i`-th coordinate. -/
+/-- The {lean}`i`-th coordinate of the direct sum is {lean}`f i` applied to the {lean}`i`-th
+coordinate. -/
 @[simp]
 theorem piLpMap_apply (x : (piLpMap p f).domain) (i : ι) :
     piLpMap p f x i = f i ⟨(x : PiLp p E) i, mem_piLpMap_domain.mp x.property i⟩ :=
   congrArg (f i) (Subtype.ext (Submodule.coe_piLpProj i x))
 
-/-- On the domain, the direct sum acts by `(⊕ i, f i) (i ↦ x i) = (i ↦ f i (x i))`. -/
+/-- On the domain, the direct sum acts by
+$`(\oplus i, f(i))(i \mapsto x(i)) = (i \mapsto f(i)(x(i)))`. -/
 theorem piLpMap_apply_toLp (x : ∀ i, (f i).domain) :
     piLpMap p f ⟨toLp p fun i ↦ (x i : E i), toLp_mem_piLpMap_domain x⟩ =
       toLp p fun i ↦ f i (x i) :=
   PiLp.ext fun i ↦ piLpMap_apply _ i
 
-/-- The graph of the direct sum is the product of the graphs: `(u, v)` lies on the graph of
-`⊕ i, f i` exactly when `(u i, v i)` lies on the graph of `f i` for every `i`. -/
+/-- The graph of the direct sum is the product of the graphs: $`(u, v)` lies on the graph of
+$`\oplus i, f i` exactly when $`(u(i), v(i))` lies on the graph of $`f(i)` for every $`i`. -/
 theorem mem_graph_piLpMap_iff {z : PiLp p E × PiLp p F} :
     z ∈ (piLpMap p f).graph ↔ ∀ i, (z.1 i, z.2 i) ∈ (f i).graph := by
   obtain ⟨u, v⟩ := z
@@ -106,7 +118,7 @@ theorem mem_graph_piLpMap_iff {z : PiLp p E × PiLp p F} :
 
 variable [∀ i, TopologicalSpace (E i)]
 
-/-- The direct sum is densely defined if and only if every `f i` is densely defined. -/
+/-- The direct sum is densely defined if and only if every $`f(i)` is densely defined. -/
 theorem dense_piLpMap_domain_iff :
     Dense ((piLpMap p f).domain : Set (PiLp p E)) ↔ ∀ i, Dense ((f i).domain : Set (E i)) :=
   Submodule.dense_piLp_iff
@@ -124,7 +136,7 @@ variable {p} [CommRing R] [∀ i, AddCommGroup (E i)] [∀ i, Module R (E i)]
   [∀ i, AddCommGroup (F i)] [∀ i, Module R (F i)] [∀ i, TopologicalSpace (E i)]
   [∀ i, TopologicalSpace (F i)] {f : ∀ i, E i →ₗ.[R] F i}
 
-/-- The direct sum is closed if and only if every `f i` is closed. -/
+/-- The direct sum is closed if and only if every $`f(i)` is closed. -/
 theorem isClosed_piLpMap_iff : (LinearPMap.piLpMap p f).IsClosed ↔ ∀ i, (f i).IsClosed := by
   classical
   refine ⟨fun h i ↦ ?_, fun hf ↦ ?_⟩

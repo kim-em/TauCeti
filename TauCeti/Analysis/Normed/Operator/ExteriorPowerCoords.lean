@@ -10,28 +10,34 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.Analysis.Calculus.ContDiff.Matrix
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exterior powers of coordinate operators
 
-For a continuous linear operator `g` between coordinate spaces over a normed field,
-`g.exteriorPowerCoords j` is its `j`th exterior power read in the coordinates
-`exteriorPower.piEquiv`, that is, the `j`th compound matrix of `g`, as a continuous linear operator
-between the coordinate spaces of dimensions `m.choose j` and `n.choose j`. The construction
-preserves identities and composition, is homogeneous of degree `j` in the operator
-(`ContinuousLinearMap.exteriorPowerCoords_smul`), sends reindexings of coordinates to reindexings
-(`ContinuousLinearMap.exteriorPowerCoords_piCongrLeft_finCongr`), turns a Kronecker product
-`(c • id) ⊗ g` with one-dimensional first factor into `(c ^ j • id) ⊗ ⋀^j g` up to reindexing
-(`ContinuousLinearMap.piCongrLeft_comp_exteriorPowerCoords_kronecker`), and it depends continuously
-on the operator (`ContinuousLinearMap.continuous_exteriorPowerCoords`), even by a `C^k` or analytic
-map (`ContinuousLinearMap.contDiff_exteriorPowerCoords`), since its matrix entries are minors of the
-matrix of `g`. It can therefore be applied to continuous, smooth or holomorphic families of
-transition matrices. For an endomorphism of `Fin m → 𝕜` the compound matrix in the top degree `m` is
-multiplication by the determinant (`ContinuousLinearMap.exteriorPowerCoords_self`).
+For a continuous linear operator $`g` between coordinate spaces over a normed field,
+{forward}`ContinuousLinearMap.exteriorPowerCoords` of $`g` in degree $`j` is its $`j`th exterior
+power read in the coordinates {name}`exteriorPower.piEquiv`, that is, the $`j`th compound matrix of
+$`g`, as a continuous linear operator between the coordinate spaces of dimensions
+{forward_lean}`Nat.choose m j` and {forward_lean}`Nat.choose n j`. The construction preserves
+identities and composition, is homogeneous of degree $`j` in the operator
+({forward}`ContinuousLinearMap.exteriorPowerCoords_smul`), sends reindexings of coordinates to
+reindexings ({forward}`ContinuousLinearMap.exteriorPowerCoords_piCongrLeft_finCongr`), turns a
+Kronecker product $`(c \cdot id) \otimes g` with one-dimensional first factor into
+$`(c^j \cdot id) \otimes \bigwedge^j g` up to reindexing
+({forward}`ContinuousLinearMap.piCongrLeft_comp_exteriorPowerCoords_kronecker`), and it depends
+continuously on the operator ({forward}`ContinuousLinearMap.continuous_exteriorPowerCoords`), even
+by a $`C^k` or analytic map ({forward}`ContinuousLinearMap.contDiff_exteriorPowerCoords`), since its
+matrix entries are minors of the matrix of $`g`. It can therefore be applied to continuous, smooth
+or holomorphic families of transition matrices. For an endomorphism of {forward_lean}`Fin m → 𝕜` the
+compound matrix in the top degree $`m` is multiplication by the determinant
+({forward}`ContinuousLinearMap.exteriorPowerCoords_self`).
 
 In degrees zero and one the compound matrices are identified explicitly, through the continuous
-coordinate equivalences `exteriorPower.piZeroContinuousEquiv` with the coordinate line and
-`exteriorPower.piOneContinuousEquiv` with the original coordinate space.
+coordinate equivalences {forward}`exteriorPower.piZeroContinuousEquiv` with the coordinate line and
+{forward}`exteriorPower.piOneContinuousEquiv` with the original coordinate space.
 -/
 
 public section
@@ -40,8 +46,8 @@ namespace ContinuousLinearMap
 
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] {l m n : ℕ}
 
-/-- The `j`th exterior power of an operator between coordinate spaces, read in the coordinates
-`exteriorPower.piEquiv`: the `j`th compound matrix of the operator. -/
+/-- The {lean}`j`th exterior power of an operator between coordinate spaces, read in the coordinates
+{name}`exteriorPower.piEquiv`: the {lean}`j`th compound matrix of the operator. -/
 noncomputable def exteriorPowerCoords (j : ℕ) (g : (Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) :
     (Fin (m.choose j) → 𝕜) →L[𝕜] (Fin (n.choose j) → 𝕜) :=
   ⟨(g : (Fin m → 𝕜) →ₗ[𝕜] (Fin n → 𝕜)).exteriorPowerCoords j, LinearMap.continuous_on_pi _⟩
@@ -66,13 +72,14 @@ noncomputable def exteriorPowerCoords (j : ℕ) (g : (Fin m → 𝕜) →L[𝕜]
   coe_injective (LinearMap.exteriorPowerCoords_comp j (g : (Fin m → 𝕜) →ₗ[𝕜] (Fin n → 𝕜))
     (f : (Fin l → 𝕜) →ₗ[𝕜] (Fin m → 𝕜)))
 
-/-- The compound matrix of `c • g` in degree `j` is `c ^ j` times the compound matrix of `g`. -/
+/-- The compound matrix of $`c \cdot g` in degree {lean}`j` is $`c^j` times the compound matrix of
+{lean}`g`. -/
 @[simp] theorem exteriorPowerCoords_smul (j : ℕ) (c : 𝕜) (g : (Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) :
     (c • g).exteriorPowerCoords j = c ^ j • g.exteriorPowerCoords j :=
   coe_injective (LinearMap.exteriorPowerCoords_smul j c (g : (Fin m → 𝕜) →ₗ[𝕜] (Fin n → 𝕜)))
 
-/-- The compound matrix of the reindexing of coordinates along `a = b` is the reindexing of
-coordinates along `a.choose j = b.choose j`. -/
+/-- The compound matrix of the reindexing of coordinates along $`a = b` is the reindexing of
+coordinates along {lean}`a.choose j = b.choose j`. -/
 @[simp] theorem exteriorPowerCoords_piCongrLeft_finCongr (j : ℕ) {a b : ℕ} (h : a = b) :
     (ContinuousLinearEquiv.piCongrLeft 𝕜 (fun _ : Fin b ↦ 𝕜) (finCongr h) :
         (Fin a → 𝕜) →L[𝕜] (Fin b → 𝕜)).exteriorPowerCoords j =
@@ -83,9 +90,9 @@ coordinates along `a.choose j = b.choose j`. -/
   exact exteriorPowerCoords_id j a
 
 open ContinuousLinearEquiv in
-/-- For one-dimensional first factors, the `j`th compound matrix of the Kronecker product
-`(c • id) ⊗ g` is `(c ^ j • id) ⊗ ⋀^j g`, once the two coordinate spaces of equal dimension are
-identified by reindexing. -/
+/-- For one-dimensional first factors, the {lean}`j`th compound matrix of the Kronecker product
+$`(c \cdot id) \otimes g` is $`(c^j \cdot id) \otimes \bigwedge^j g`, once the two coordinate spaces
+of equal dimension are identified by reindexing. -/
 theorem piCongrLeft_comp_exteriorPowerCoords_kronecker {n N r r' : ℕ} (j : ℕ)
     (hn : n = 1) (hN : N = 1) (c : 𝕜) (g : (Fin r → 𝕜) →L[𝕜] (Fin r' → 𝕜))
     (hr : (n * r).choose j = N * r.choose j) (hr' : (n * r').choose j = N * r'.choose j) :
@@ -103,14 +110,14 @@ theorem piCongrLeft_comp_exteriorPowerCoords_kronecker {n N r r' : ℕ} (j : ℕ
   ext v i
   simp
 
-/-- In the top degree, the compound matrix of an endomorphism of `Fin m → 𝕜` is multiplication
-by its determinant on the coordinate line `Fin (m.choose m) → 𝕜`. -/
+/-- In the top degree, the compound matrix of an endomorphism of {lean}`Fin m → 𝕜` is multiplication
+by its determinant on the coordinate line {lean}`Fin (m.choose m) → 𝕜`. -/
 @[simp] theorem exteriorPowerCoords_self (g : (Fin m → 𝕜) →L[𝕜] (Fin m → 𝕜)) :
     g.exteriorPowerCoords m = g.det • ContinuousLinearMap.id 𝕜 (Fin (m.choose m) → 𝕜) :=
   coe_injective (LinearMap.exteriorPowerCoords_self (g : (Fin m → 𝕜) →ₗ[𝕜] (Fin m → 𝕜)))
 
-/-- The compound matrix as a sum of rank-one operators: its column at `t` is the vector of the
-`j × j` minors of `g` with columns selected by the subset enumerated by `t`. -/
+/-- The compound matrix as a sum of rank-one operators: its column at $`t` is the vector of the
+$`j \times j` minors of {lean}`g` with columns selected by the subset enumerated by $`t`. -/
 private theorem exteriorPowerCoords_eq_sum (j : ℕ) (g : (Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) :
     g.exteriorPowerCoords j =
       ∑ t, StrongDual.smulRightL 𝕜 _ _ (proj t : (Fin (m.choose j) → 𝕜) →L[𝕜] 𝕜)
@@ -137,8 +144,8 @@ theorem continuous_exteriorPowerCoords (j m n : ℕ) :
   exact (continuous_apply _).comp
     (continuous_eval_const (F := (Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) (Pi.single _ 1))
 
-/-- The compound matrix depends on the operator by a `C^k` map for every `k`, including analytic
-regularity, since its entries are minors of the matrix of the operator. -/
+/-- The compound matrix depends on the operator by a $`C^k` map for every {lean}`k`, including
+analytic regularity, since its entries are minors of the matrix of the operator. -/
 theorem contDiff_exteriorPowerCoords (j m n : ℕ) {k : WithTop ℕ∞} :
     ContDiff 𝕜 k (exteriorPowerCoords j : ((Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) → _) := by
   simp_rw [funext (exteriorPowerCoords_eq_sum j)]
@@ -155,7 +162,7 @@ namespace exteriorPower
 
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {m n : ℕ}
 
-/-- `exteriorPower.piZeroEquiv` as a continuous linear equivalence. -/
+/-- {name}`exteriorPower.piZeroEquiv` as a continuous linear equivalence. -/
 noncomputable def piZeroContinuousEquiv (m : ℕ) : (Fin (m.choose 0) → 𝕜) ≃L[𝕜] (Fin 1 → 𝕜) :=
   { toLinearEquiv := piZeroEquiv m
     continuous_toFun := (piZeroEquiv m).toLinearMap.continuous_on_pi
@@ -173,7 +180,7 @@ theorem piZeroContinuousEquiv_comp_exteriorPowerCoords (g : (Fin m → 𝕜) →
   ext v : 1
   exact piZeroEquiv_exteriorPowerCoords (g : (Fin m → 𝕜) →ₗ[𝕜] (Fin n → 𝕜)) v
 
-/-- `exteriorPower.piOneEquiv` as a continuous linear equivalence. -/
+/-- {name}`exteriorPower.piOneEquiv` as a continuous linear equivalence. -/
 noncomputable def piOneContinuousEquiv (m : ℕ) : (Fin (m.choose 1) → 𝕜) ≃L[𝕜] (Fin m → 𝕜) :=
   { toLinearEquiv := piOneEquiv m
     continuous_toFun := (piOneEquiv m).toLinearMap.continuous_on_pi
@@ -184,8 +191,8 @@ noncomputable def piOneContinuousEquiv (m : ℕ) : (Fin (m.choose 1) → 𝕜) �
   (rfl)
 
 variable {𝕜} in
-/-- In degree one, the compound matrix of `g` is `g`, read in
-`exteriorPower.piOneContinuousEquiv`. -/
+/-- In degree one, the compound matrix of {lean}`g` is {lean}`g`, read in
+{name}`exteriorPower.piOneContinuousEquiv`. -/
 theorem piOneContinuousEquiv_comp_exteriorPowerCoords (g : (Fin m → 𝕜) →L[𝕜] (Fin n → 𝕜)) :
     (piOneContinuousEquiv 𝕜 n : (Fin (n.choose 1) → 𝕜) →L[𝕜] (Fin n → 𝕜)).comp
       (g.exteriorPowerCoords 1) =

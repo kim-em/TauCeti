@@ -7,46 +7,55 @@ module
 
 public import TauCeti.Probability.Distributions.Rademacher.Realization
 public import TauCeti.Probability.RandomSums.UnitRandomization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite tests for R-bounds of operator families
 
-For a coefficient law `ν` on the scalar field and moments `p, q`, the bound
-`TauCeti.RBounded.familyBound ν p q S` of a set `S` of bounded operators `X →L[𝕜] Y` is the
-supremum of the ratios of the two sides of the finite tests
+For a coefficient law $`\nu` on the scalar field and moments $`p, q`, the bound
+{forward_lean}`TauCeti.RBounded.familyBound ν p q S` of a set $`S` of bounded operators (continuous
+$`\Bbbk`-linear maps from $`X` to $`Y`) is the supremum of the ratios of the two sides of the finite
+tests
 
-`‖∑ i, zᵢ • Tᵢ xᵢ‖_{Lᵖ} ≤ C * ‖∑ i, zᵢ • xᵢ‖_{L^q}`
+$`\left\| \sum_i z_i \cdot T_i(x_i) \right\|_{L^p} \le C \cdot \left\| \sum_i z_i \cdot x_i \right\|_{L^q}`
 
-over all finite tuples `Tᵢ ∈ S` and `xᵢ ∈ X`, where the `zᵢ` are independent with law `ν`.
-The random norms are `MeasureTheory.Measure.lawNorm`. Repetitions in the tuple of operators are
-allowed. When all input moments and `familyBound` are finite, `familyBound` is the least
-constant `C` passing these tests (`TauCeti.RBounded.familyBound_le_iff`). A test whose input
-moment is infinite contributes nothing (its ratio is `0`, even when the output moment is also
-infinite), so in general `familyBound` need not pass such tests. A test whose input and output
-both vanish contributes nothing (`0 / 0 = 0`), while a test with vanishing input and nonzero
-output forces `familyBound = ∞`.
-For finite positive `p, q`, uniform signs over ℝ or uniform phases over ℂ give two-moment
-R-bounds; standard real or circular complex Gaussians normalized by `E|g|² = 1` give two-moment
-γ-bounds. The usual equal-second-moment bounds correspond to `p = q = 2`, with the phase
-convention for the complex R-bound.
+over all finite tuples $`T_i \in S` and $`x_i \in X`, where the $`z_i` are independent with law
+$`\nu`. The random norms are {name}`MeasureTheory.Measure.lawNorm`. Repetitions in the tuple of
+operators are allowed. When all input moments and
+{forward (full := TauCeti.RBounded.familyBound)}`familyBound` are finite,
+{forward (full := TauCeti.RBounded.familyBound)}`familyBound` is the least constant $`C` passing
+these tests ({forward}`TauCeti.RBounded.familyBound_le_iff`). A test whose input moment is infinite
+contributes nothing (its ratio is $`0`, even when the output moment is also infinite), so in general
+{forward (full := TauCeti.RBounded.familyBound)}`familyBound` need not pass such tests. A test whose
+input and output both vanish contributes nothing ($`0 / 0 = 0`), while a test with vanishing input
+and nonzero output forces {forward (full := TauCeti.RBounded.familyBound)}`familyBound` $`= \infty`.
+For finite positive $`p, q`, uniform signs over ℝ or uniform phases over ℂ give two-moment R-bounds;
+standard real or circular complex Gaussians normalized by $`E|g|^2 = 1` give two-moment γ-bounds.
+The usual equal-second-moment bounds correspond to $`p = q = 2`, with the phase convention for the
+complex R-bound.
 
 The main statements are:
 
-* `TauCeti.RBounded.familyBound_le_iff`: a finite constant bounds `familyBound` exactly when it
-  passes every finite test, provided the input moments are finite.
-* `TauCeti.RBounded.eNorm_le_familyBound` and `TauCeti.RBounded.familyBound_singleton`: testing
-  one coefficient gives `‖T‖ₑ ≤ familyBound ν p p S` for `T ∈ S` whenever the scalar `p`-moment of
-  `ν` is finite and nonzero, and a single operator has equal-moment bound exactly `‖T‖ₑ`.
-* `TauCeti.RBounded.familyBound_le_familyBound_of_symmetricLaw`: for a field-symmetric law `g`
-  (such as a standard Gaussian law) and an almost surely unimodular law `u` (such as signs or
-  phases), the `g`-bound is at most the `u`-bound at every equal moment. Multiply the
-  `g`-coefficients by independent `u`-coefficients and condition on the former.
-* `TauCeti.RBounded.familyBound_rademacherMeasure_le_iff`: with real Rademacher coefficients the
-  finite tests are those for `TauCeti.rademacherMoment`.
+* {forward}`TauCeti.RBounded.familyBound_le_iff`: a finite constant bounds
+  {forward (full := TauCeti.RBounded.familyBound)}`familyBound` exactly when it passes every finite
+  test, provided the input moments are finite.
+* {forward}`TauCeti.RBounded.eNorm_le_familyBound` and
+  {forward}`TauCeti.RBounded.familyBound_singleton`: testing one coefficient gives
+  $`\|T\|_e \le \operatorname{familyBound}(\nu, p, p, S)` for $`T \in S` whenever the scalar
+  $`p`-moment of $`\nu` is finite and nonzero, and a single operator has equal-moment bound exactly
+  $`\|T\|_e`.
+* {forward}`TauCeti.RBounded.familyBound_le_familyBound_of_symmetricLaw`: for a field-symmetric law
+  $`g` (such as a standard Gaussian law) and an almost surely unimodular law $`u` (such as signs or
+  phases), the $`g`-bound is at most the $`u`-bound at every equal moment. Multiply the
+  $`g`-coefficients by independent $`u`-coefficients and condition on the former.
+* {forward}`TauCeti.RBounded.familyBound_rademacherMeasure_le_iff`: with real Rademacher
+  coefficients the finite tests are those for {name}`TauCeti.rademacherMoment`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §8.1.a, pp. 165–167.
 -/
 
@@ -65,28 +74,28 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [MeasurableSpace 𝕜]
   {ν : Measure 𝕜} {p p' q q' : ℝ≥0∞} {S S' : Set (X →L[𝕜] Y)}
 
 variable (ν p q) in
-/-- The supremum of the finite-test ratios of a family of operators, with output moment `p`
-and input moment `q` of random sums with independent coefficients of law `ν`. The supremum runs
-over all finite tuples of operators in `S`, repetitions allowed, and of input vectors. A test with
-infinite input moment has ratio `0`; when all input moments and this supremum are finite, this
-is the optimal constant in the finite tests (`familyBound_le_iff`). -/
+/-- The supremum of the finite-test ratios of a family of operators, with output moment {lean}`p`
+and input moment {lean}`q` of random sums with independent coefficients of law {lean}`ν`. The
+supremum runs over all finite tuples of operators in {lean}`S`, repetitions allowed, and of input
+vectors. A test with infinite input moment has ratio $`0`; when all input moments and this supremum
+are finite, this is the optimal constant in the finite tests ({forward}`familyBound_le_iff`). -/
 def familyBound (S : Set (X →L[𝕜] Y)) : ℝ≥0∞ :=
   ⨆ (k : ℕ) (T : Fin k → X →L[𝕜] Y) (_ : ∀ i, T i ∈ S) (x : Fin k → X),
     lawNorm ν p (fun i ↦ T i (x i)) / lawNorm ν q x
 
-/-- The supremum-of-ratios formula for `familyBound`. -/
+/-- The supremum-of-ratios formula for {name}`familyBound`. -/
 theorem familyBound_def : familyBound ν p q S =
     ⨆ (k : ℕ) (T : Fin k → X →L[𝕜] Y) (_ : ∀ i, T i ∈ S) (x : Fin k → X),
       lawNorm ν p (fun i ↦ T i (x i)) / lawNorm ν q x := (rfl)
 
-/-- Every finite test ratio is bounded by `familyBound`. -/
+/-- Every finite test ratio is bounded by {name}`familyBound`. -/
 theorem div_le_familyBound {k : ℕ} {T : Fin k → X →L[𝕜] Y} (hT : ∀ i, T i ∈ S)
     (x : Fin k → X) :
     lawNorm ν p (fun i ↦ T i (x i)) / lawNorm ν q x ≤ familyBound ν p q S := by
   rw [familyBound_def]
   exact le_iSup_of_le k <| le_iSup_of_le T <| le_iSup_of_le hT <| le_iSup_of_le x le_rfl
 
-/-- A constant passing every finite test bounds `familyBound`. Infinite constants and
+/-- A constant passing every finite test bounds {name}`familyBound`. Infinite constants and
 vanishing input norms are allowed. -/
 theorem familyBound_le_of_forall {C : ℝ≥0∞}
     (h : ∀ (k : ℕ) (T : Fin k → X →L[𝕜] Y), (∀ i, T i ∈ S) → ∀ x : Fin k → X,
@@ -96,14 +105,14 @@ theorem familyBound_le_of_forall {C : ℝ≥0∞}
   exact iSup_le fun k ↦ iSup_le fun T ↦ iSup_le fun hT ↦ iSup_le fun x ↦
     ENNReal.div_le_of_le_mul (h k T hT x)
 
-/-- A finite `familyBound` is an admissible constant in every finite test with finite input
+/-- A finite {name}`familyBound` is an admissible constant in every finite test with finite input
 moment. -/
 theorem lawNorm_le_familyBound_mul (hS : familyBound ν p q S ≠ ∞) {k : ℕ}
     {T : Fin k → X →L[𝕜] Y} (hT : ∀ i, T i ∈ S) {x : Fin k → X} (hx : lawNorm ν q x ≠ ∞) :
     lawNorm ν p (fun i ↦ T i (x i)) ≤ familyBound ν p q S * lawNorm ν q x :=
   (ENNReal.div_le_iff_le_mul (.inr hS) (.inl hx)).1 (div_le_familyBound hT x)
 
-/-- When all input moments are finite, a finite constant bounds `familyBound` exactly when it
+/-- When all input moments are finite, a finite constant bounds {name}`familyBound` exactly when it
 passes every finite test. -/
 theorem familyBound_le_iff {C : ℝ≥0∞} (hC : C ≠ ∞)
     (hq : ∀ (k : ℕ) (x : Fin k → X), lawNorm ν q x ≠ ∞) :
@@ -114,14 +123,14 @@ theorem familyBound_le_iff {C : ℝ≥0∞} (hC : C ≠ ∞)
   exact (lawNorm_le_familyBound_mul (ne_top_of_le_ne_top hC h) hT (hq k x)).trans
     (mul_le_mul_left h _)
 
-/-- Enlarging the family can only increase `familyBound`. -/
+/-- Enlarging the family can only increase {name}`familyBound`. -/
 @[gcongr]
 theorem familyBound_mono (h : S ⊆ S') : familyBound ν p q S ≤ familyBound ν p q S' := by
   rw [familyBound_def]
   exact iSup_le fun _ ↦ iSup_le fun _ ↦ iSup_le fun hT ↦ iSup_le fun x ↦
     div_le_familyBound (fun i ↦ h (hT i)) x
 
-/-- The empty family has `familyBound` zero: only the empty tuple can be tested. -/
+/-- The empty family has {name}`familyBound` zero: only the empty tuple can be tested. -/
 @[simp]
 theorem familyBound_empty : familyBound ν p q (∅ : Set (X →L[𝕜] Y)) = 0 := by
   refine le_antisymm (familyBound_le_of_forall fun k T hT x ↦ ?_) bot_le
@@ -129,7 +138,7 @@ theorem familyBound_empty : familyBound ν p q (∅ : Set (X →L[𝕜] Y)) = 0 
   | zero => simp
   | succ k => exact absurd (hT 0) (Set.notMem_empty _)
 
-/-- On a probability space, `familyBound` increases with the output moment and decreases with
+/-- On a probability space, {name}`familyBound` increases with the output moment and decreases with
 the input moment. -/
 @[gcongr]
 theorem familyBound_mono_exponent [IsProbabilityMeasure ν] (hp : p ≤ p') (hq : q' ≤ q) :
@@ -139,8 +148,8 @@ theorem familyBound_mono_exponent [IsProbabilityMeasure ν] (hp : p ≤ p') (hq 
     (ENNReal.div_le_div (lawNorm_mono_exponent hp _) (lawNorm_mono_exponent hq _)).trans
       (div_le_familyBound hT x)
 
-/-- A single operator has equal-moment `familyBound` at most its operator norm: the output sum is
-the operator applied to the input sum. This holds for every coefficient law and moment. -/
+/-- A single operator has equal-moment {name}`familyBound` at most its operator norm: the output sum
+is the operator applied to the input sum. This holds for every coefficient law and moment. -/
 theorem familyBound_singleton_le (T : X →L[𝕜] Y) : familyBound ν p p {T} ≤ ‖T‖ₑ := by
   refine familyBound_le_of_forall fun k F hF x ↦ ?_
   have hF' : F = fun _ ↦ T := funext hF
@@ -162,7 +171,7 @@ theorem familyBound_singleton_le (T : X →L[𝕜] Y) : familyBound ν p p {T} �
 variable [OpensMeasurableSpace 𝕜] [SecondCountableTopology 𝕜]
 
 /-- Testing a single coefficient bounds the operator norm of each member by the
-equal-moment `familyBound`, whenever the scalar moment of the law is finite and nonzero. -/
+equal-moment {name}`familyBound`, whenever the scalar moment of the law is finite and nonzero. -/
 theorem eNorm_le_familyBound (h0 : eLpNorm id p ν ≠ 0) (htop : eLpNorm id p ν ≠ ∞)
     {T : X →L[𝕜] Y} (hT : T ∈ S) : ‖T‖ₑ ≤ familyBound ν p p S := by
   refine T.opENorm_le_bound fun x ↦ ?_
@@ -174,13 +183,13 @@ theorem eNorm_le_familyBound (h0 : eLpNorm id p ν ≠ 0) (htop : eLpNorm id p �
     ENNReal.mul_div_mul_left _ _ h0 htop] at h
   exact (ENNReal.div_le_iff_le_mul (.inl (eNorm_ne_zero.2 hx)) (.inl eNorm_ne_top)).1 h
 
-/-- The uniform bound of a family is at most its equal-moment `familyBound`, whenever the scalar
-moment of the law is finite and nonzero. -/
+/-- The uniform bound of a family is at most its equal-moment {name}`familyBound`, whenever the
+scalar moment of the law is finite and nonzero. -/
 theorem iSup_eNorm_le_familyBound (h0 : eLpNorm id p ν ≠ 0) (htop : eLpNorm id p ν ≠ ∞) :
     ⨆ T ∈ S, ‖T‖ₑ ≤ familyBound ν p p S :=
   iSup₂_le fun _ hT ↦ eNorm_le_familyBound h0 htop hT
 
-/-- A single operator has equal-moment `familyBound` equal to its operator norm, whenever the
+/-- A single operator has equal-moment {name}`familyBound` equal to its operator norm, whenever the
 scalar moment of the law is finite and nonzero. -/
 theorem familyBound_singleton (h0 : eLpNorm id p ν ≠ 0) (htop : eLpNorm id p ν ≠ ∞)
     (T : X →L[𝕜] Y) : familyBound ν p p {T} = ‖T‖ₑ :=
@@ -218,8 +227,8 @@ theorem familyBound_le_familyBound_of_symmetricLaw (hg : SymmetricLaw 𝕜 id g)
 
 end RCLike
 
-/-- With real Rademacher coefficients, a finite constant bounds `familyBound` exactly when it
-bounds the finite tests for the Rademacher moments `TauCeti.rademacherMoment`. -/
+/-- With real Rademacher coefficients, a finite constant bounds {name}`familyBound` exactly when it
+bounds the finite tests for the Rademacher moments {name}`TauCeti.rademacherMoment`. -/
 theorem familyBound_rademacherMeasure_le_iff {X Y : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] {S : Set (X →L[ℝ] Y)}
     {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {A : ℝ≥0} :

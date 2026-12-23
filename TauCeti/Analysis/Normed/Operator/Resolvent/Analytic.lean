@@ -9,33 +9,36 @@ public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.SpectralMappi
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Analysis.Analytic.Basic
 import Mathlib.Analysis.Analytic.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analyticity of an unbounded operator's resolvent
 
-The resolvent of a `LinearPMap` on a normed space over a nontrivially normed field is
+The resolvent of a {name}`LinearPMap` on a normed space over a nontrivially normed field is
 analytic on its resolvent set when its algebra of continuous endomorphisms has summable
 geometric series. In particular, this holds on every complete normed space. Locally at a
-resolvent point `lambda`, the Neumann formula identifies it with
+resolvent point $`\lambda`, the Neumann formula identifies it with
 
-`R(mu) = R(lambda) * (1 - (lambda - mu) R(lambda))⁻¹`.
+$`R(\mu) = R(\lambda) (1 - (\lambda - \mu) R(\lambda))^{-1}`.
 
-The second factor is analytic near `lambda` because inversion in a normed algebra with summable
+The second factor is analytic near $`\lambda` because inversion in a normed algebra with summable
 geometric series is analytic at every unit. This gives analyticity in operator norm, rather than
 merely pointwise analyticity after applying the resolvent to a vector.
 
 ## Main results
 
-* `TauCeti.LinearPMap.analyticAt_resolvent`: the resolvent is analytic at each point of its
+* {forward}`TauCeti.LinearPMap.analyticAt_resolvent`: the resolvent is analytic at each point of its
   resolvent set.
-* `LinearPMap.analyticOnNhd_resolvent`: the resolvent is analytic throughout its
+* {forward}`LinearPMap.analyticOnNhd_resolvent`: the resolvent is analytic throughout its
   resolvent set.
 
 ## References
 
-* K.-J. Engel and R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel and R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Section IV.1.
-* A. Pazy, *Semigroups of Linear Operators and Applications to Partial Differential Equations*,
+* A. Pazy, _Semigroups of Linear Operators and Applications to Partial Differential Equations_,
   Chapter 1, Section 1.3.
 -/
 
@@ -54,7 +57,7 @@ variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜]
 
 variable {A : X →ₗ.[𝕜] X} {lambda : 𝕜}
 
-/-- The resolvent of a `LinearPMap` is analytic at every point of its resolvent set. -/
+/-- The resolvent of a {name}`LinearPMap` is analytic at every point of its resolvent set. -/
 theorem analyticAt_resolvent (h : lambda ∈ A.continuousResolventSet) :
     AnalyticAt 𝕜 (A.resolvent) lambda := by
   let R : X →L[𝕜] X := A.resolvent lambda
@@ -72,7 +75,7 @@ theorem analyticAt_resolvent (h : lambda ∈ A.continuousResolventSet) :
     (analyticAt_inverse_one_sub 𝕜 (X →L[𝕜] X)).comp_of_eq hinner (by simp)
   exact (analyticAt_const.mul hinv).congr heq.symm
 
-/-- The resolvent of a `LinearPMap` is analytic in operator norm on its resolvent set. -/
+/-- The resolvent of a {name}`LinearPMap` is analytic in operator norm on its resolvent set. -/
 theorem _root_.LinearPMap.analyticOnNhd_resolvent (A : X →ₗ.[𝕜] X) :
     AnalyticOnNhd 𝕜 (A.resolvent) (A.continuousResolventSet) :=
   fun _ h => analyticAt_resolvent h

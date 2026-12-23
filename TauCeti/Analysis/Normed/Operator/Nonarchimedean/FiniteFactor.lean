@@ -9,49 +9,52 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Splitting
 public import TauCeti.LinearAlgebra.Charpoly.Nilpotent
 public import TauCeti.NumberTheory.NewtonPolygon.InitialSegment
 public import TauCeti.NumberTheory.NewtonPolygon.Slopes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite factors and initial segments of the Fredholm polygon
 
-Let `w` be a row-compact endomorphism of a module `P` with property (Pr), and suppose `P` splits
-boundedly as `M ⊕ N` with `M` finite, such that `w` maps `M` into itself (the lower-left block
-vanishes). By `TauCeti.charPowerSeries_eq_projectiveCharpolyRev_mul_of_split`, the Fredholm
-series factors as
+Let $`w` be a row-compact endomorphism of a module $`P` with property (Pr), and suppose $`P` splits
+boundedly as $`M \oplus N` with $`M` finite, such that $`w` maps $`M` into itself (the lower-left
+block vanishes). By {name}`TauCeti.charPowerSeries_eq_projectiveCharpolyRev_mul_of_split`, the
+Fredholm series factors as
 
-`det (1 - T w) = Q · S`,
+$`\det(1 - T(w)) = Q \cdot S`,
 
-where `Q = det (1 - T w|_M)` is a polynomial and `S` is the Fredholm series of the complementary
-block. For a free `M` the degree of `Q` is at most the rank, with equality exactly when `w|_M`
+where $`Q = \det (1 - T w|_M)` is a polynomial and $`S` is the Fredholm series of the complementary
+block. For a free $`M` the degree of $`Q` is at most the rank, with equality exactly when $`w|_M`
 has nonzero determinant, in particular when it is invertible
-(`LinearMap.natDegree_projectiveCharpolyRev_eq_finrank_iff`).
+({name}`LinearMap.natDegree_projectiveCharpolyRev_eq_finrank_iff`).
 
-This file reads the Newton polygon of `det (1 - T w)` off such a splitting. Over a reduced
-coefficient ring a nilpotent block has `Q = 1`
-(`LinearMap.projectiveCharpolyRev_eq_one_of_isNilpotent`), so it contributes nothing to the
-Fredholm series (`TauCeti.charPowerSeries_eq_of_split_of_isNilpotent`), in accordance with zero
-eigenvalues being invisible to it.
+This file reads the Newton polygon of $`\det(1 - T(w))` off such a splitting. Over a reduced
+coefficient ring a nilpotent block has $`Q = 1`
+({name}`LinearMap.projectiveCharpolyRev_eq_one_of_isNilpotent`), so it contributes nothing to the
+Fredholm series ({forward}`TauCeti.charPowerSeries_eq_of_split_of_isNilpotent`), in accordance with
+zero eigenvalues being invisible to it.
 
-Over a complete nontrivially normed field `K` whose norm is `‖x‖ = B ^ (-v x)` for a real
-valuation `v` and a base `B > 1`, if every finite slope of the Newton polygon of `Q` is at most
-every finite slope of the Newton polygon of `S`, then the Newton polygon of `det (1 - T w)` agrees
-with that of `Q` on `[0, deg Q]`
-(`TauCeti.newtonPolygon_charPowerSeries_eq_of_split`). Thus the finite summand supplies the
-initial segment of the Fredholm polygon, and its slopes are the first `deg Q` slopes of `w`.
+Over a complete nontrivially normed field $`K` whose norm is $`\|x\| = B^{-v x}` for a real
+valuation $`v` and a base $`B > 1`, if every finite slope of the Newton polygon of $`Q` is at most
+every finite slope of the Newton polygon of $`S`, then the Newton polygon of $`\det(1 - T(w))`
+agrees with that of $`Q` on $`[0, \deg Q]`
+({forward}`TauCeti.newtonPolygon_charPowerSeries_eq_of_split`). Thus the finite summand supplies the
+initial segment of the Fredholm polygon, and its slopes are the first $`\deg Q` slopes of $`w`.
 
 ## Main results
 
-* `TauCeti.charPowerSeries_eq_of_split_of_isNilpotent`: a nilpotent finite summand does not
+* {forward}`TauCeti.charPowerSeries_eq_of_split_of_isNilpotent`: a nilpotent finite summand does not
   change the Fredholm series over a reduced ring.
-* `TauCeti.newtonPolygon_charPowerSeries_eq_of_split`: a finite invariant summand whose slopes
-  precede those of its complement supplies the initial segment of the Fredholm polygon.
+* {forward}`TauCeti.newtonPolygon_charPowerSeries_eq_of_split`: a finite invariant summand whose
+  slopes precede those of its complement supplies the initial segment of the Fredholm polygon.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§5–7.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§5–7.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.2.
 -/
 
@@ -69,11 +72,12 @@ variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R]
   [Module.Finite R M] [SeminormedAddCommGroup N] [Module R N]
   [SeminormedAddCommGroup P] [Module R P]
 
-/-- **A nilpotent finite summand is invisible to the Fredholm series.** Over a reduced
-coefficient ring, if `w` is upper triangular for a bounded splitting `i r + j s = id` through a
-finite `M` and a complement `N`, and its block `r w i` on `M` is nilpotent, then
-`det (1 - T w)` is the Fredholm series of the complementary block `s w j`. Reducedness is needed:
-over `K[ε]/(ε²)` the nilpotent scalar `ε` on a line has `det (1 - T ε) = 1 - ε T`. -/
+/-- *A nilpotent finite summand is invisible to the Fredholm series.* Over a reduced coefficient
+ring, if {lean}`w` is upper triangular for a bounded splitting $`i r + j s = \operatorname{id}`
+through a finite {lean}`M` and a complement {lean}`N`, and its block {lean}`r.comp (w.comp i)` on
+{lean}`M` is nilpotent, then $`\det(1 - T(w))` is the Fredholm series of the complementary block
+{lean}`s.comp (w.comp j)`. Reducedness is needed: over $`K[\varepsilon]/(\varepsilon^2)` the
+nilpotent scalar $`\varepsilon` on a line has $`\det(1 - T\varepsilon) = 1 - \varepsilon T`. -/
 theorem charPowerSeries_eq_of_split_of_isNilpotent {w : P →L[R] P} (hw : w.IsPrCompact)
     (hM : HasPr R M) (hN : HasPr R N)
     (i : M →L[R] P) (r : P →L[R] M) (j : N →L[R] P) (s : P →L[R] N)
@@ -98,12 +102,12 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [SeminormedAddCommGroup P] [Module K P]
 
 include hB hv in
-/-- **Initial segment of the Fredholm polygon.** Let `w` be a row-compact endomorphism of a
-module with property (Pr), upper triangular for a bounded splitting `i r + j s = id` through a
-finite-dimensional `M` and a complement `N`. If every finite slope of the Newton polygon of the
-finite factor `Q = det (1 - T (r w i))` is at most every finite slope of the Newton polygon of the
-complementary Fredholm series `det (1 - T (s w j))`, then the Newton polygon of `det (1 - T w)`
-agrees with that of `Q` at every index up to the degree of `Q`. -/
+/-- *Initial segment of the Fredholm polygon.* Let {lean}`w` be a row-compact endomorphism of a
+module with property (Pr), upper triangular for a bounded splitting $`i r + j s = \operatorname{id}`
+through a finite-dimensional {lean}`M` and a complement {lean}`N`. If every finite slope of the
+Newton polygon of the finite factor $`Q = \det(1 - T(r(w, i)))` is at most every finite slope of the
+Newton polygon of the complementary Fredholm series $`\det(1 - T(s(w, j)))`, then the Newton polygon
+of $`\det(1 - T(w))` agrees with that of $`Q` at every index up to the degree of $`Q`. -/
 theorem newtonPolygon_charPowerSeries_eq_of_split {w : P →L[K] P} (hw : w.IsPrCompact)
     (hM : HasPr K M) (hN : HasPr K N)
     (i : M →L[K] P) (r : P →L[K] M) (j : N →L[K] P) (s : P →L[K] N)

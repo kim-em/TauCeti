@@ -9,26 +9,27 @@ public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.Analysis.RCLike.Lemmas
 public import Mathlib.Topology.Order.IsLUB
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norming sets for continuous linear maps
 
-Finite-dimensional subspaces of continuous linear maps admit finite norming sets in the
-domain unit ball, with any prescribed loss greater than one. Every map has a sequence in
-that ball along which its values approach its norm
-(`ContinuousLinearMap.exists_seq_norm_apply_tendsto_opNorm`), and norm-separable sets
-of maps admit countable sets in that ball which recover their norms exactly.
-For a separable domain, a single sequence in its unit ball norms all continuous linear maps,
-even when their family is not norm-separable.
-Dually, on a separable normed space every norming set of functionals, and every set of
-functionals separating points, contains a countable subset with the same property
-(`TauCeti.exists_countable_norming_subset`, `TauCeti.exists_countable_separating_subset`).
-The same holds for functionals separating the points of a separable linear subspace of an
-arbitrary normed space (`Submodule.exists_countable_separating_subset`).
-Tests uniformly norming an increasing sequence of operator subspaces separate points
-in the closure of their union. Over a densely normed field, `ρ ‖f‖` is the supremum of `‖f h‖`
-over the closed ball of radius `ρ > 0`
-(`ContinuousLinearMap.exists_norm_le_mul_lt_apply_of_lt_opNorm`).
+Finite-dimensional subspaces of continuous linear maps admit finite norming sets in the domain unit
+ball, with any prescribed loss greater than one. Every map has a sequence in that ball along which
+its values approach its norm ({forward}`ContinuousLinearMap.exists_seq_norm_apply_tendsto_opNorm`),
+and norm-separable sets of maps admit countable sets in that ball which recover their norms exactly.
+For a separable domain, a single sequence in its unit ball norms all continuous linear maps, even
+when their family is not norm-separable. Dually, on a separable normed space every norming set of
+functionals, and every set of functionals separating points, contains a countable subset with the
+same property ({forward}`TauCeti.exists_countable_norming_subset`,
+{forward}`TauCeti.exists_countable_separating_subset`). The same holds for functionals separating
+the points of a separable linear subspace of an arbitrary normed space
+({forward}`Submodule.exists_countable_separating_subset`). Tests uniformly norming an increasing
+sequence of operator subspaces separate points in the closure of their union. Over a densely normed
+field, $`\rho \|f\|` is the supremum of $`\|f h\|` over the closed ball of radius $`\rho > 0`
+({forward}`ContinuousLinearMap.exists_norm_le_mul_lt_apply_of_lt_opNorm`).
 
 For scalar-valued maps these are predual norming sets. In particular, applying these
 results with a continuous dual as the domain gives
@@ -45,7 +46,7 @@ separable space.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.8.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.8.
 -/
 
 public section
@@ -58,7 +59,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace �
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- A finite-dimensional subspace of continuous linear maps has a finite norming set
-in the domain unit ball, with any loss `A > 1`. This also covers the zero subspace. -/
+in the domain unit ball, with any loss $`A > 1`. This also covers the zero subspace. -/
 theorem Submodule.exists_finset_norming (M : Submodule 𝕜 (E →L[𝕜] F))
     [FiniteDimensional 𝕜 M] {A : ℝ} (hA : 1 < A) :
     ∃ t : Finset E, (∀ x ∈ t, ‖x‖ ≤ 1) ∧
@@ -175,10 +176,10 @@ variable {𝕜 𝕜₂ E F : Type*} [DenselyNormedField 𝕜] [NontriviallyNorme
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜₂ F] {σ₁₂ : 𝕜 →+* 𝕜₂}
 
-/-- Over a densely normed field, `ρ ‖f‖` is the supremum of `‖f h‖` over the closed ball
-`‖h‖ ≤ ρ` of radius `ρ > 0`: every `a < ‖f‖` has some `h` with `‖h‖ ≤ ρ` and `a ρ < ‖f h‖`.
-No isometry assumption on `σ₁₂` is needed: when `0 < ‖f‖`, the bounded semilinear map `f` has a
-nonzero value, which forces `‖σ₁₂ c‖ = ‖c‖`. -/
+/-- Over a densely normed field, $`\rho \|f\|` is the supremum of $`\|f h\|` over the closed ball
+$`\|h\| \le \rho` of radius $`\rho > 0`: every $`a < \|f\|` has some $`h` with $`\|h\| \le \rho` and
+$`a \rho < \|f h\|`. No isometry assumption on {lean}`σ₁₂` is needed: when $`0 < \|f\|`, the bounded
+semilinear map {lean}`f` has a nonzero value, which forces $`\|\sigma_{12} c\| = \|c\|`. -/
 theorem ContinuousLinearMap.exists_norm_le_mul_lt_apply_of_lt_opNorm (f : E →SL[σ₁₂] F) {ρ a : ℝ}
     (hρ : 0 < ρ) (ha : a < ‖f‖) : ∃ h : E, ‖h‖ ≤ ρ ∧ a * ρ < ‖f h‖ := by
   rcases lt_or_ge a 0 with ha0 | ha0
@@ -244,9 +245,9 @@ theorem ContinuousLinearMap.exists_seq_norming [SeparableSpace E] :
 
 end SeparableDomain
 
-/-- A set `Y` of functionals separating the points of a separable linear subspace `E` contains a
-countable subset that still separates the points of `E`. Neither `E` nor the ambient space need
-be complete, and the ambient space need not be separable. -/
+/-- A set {lean}`Y` of functionals separating the points of a separable linear subspace {lean}`E`
+contains a countable subset that still separates the points of {lean}`E`. Neither {lean}`E` nor the
+ambient space need be complete, and the ambient space need not be separable. -/
 theorem Submodule.exists_countable_separating_subset {𝕜 X : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup X] [NormedSpace 𝕜 X] (E : Submodule 𝕜 X) [SeparableSpace E]
     {Y : Set (StrongDual 𝕜 X)} (hY : ∀ x ∈ E, (∀ x' ∈ Y, x' x = 0) → x = 0) :
@@ -270,9 +271,9 @@ section CountableDual
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [SeparableSpace X]
 
-/-- On a separable normed space, a norming set `T` of functionals, in the sense that `‖x‖` is the
-supremum of `‖x' x‖` over the members of `T` of norm at most one, contains a countable norming
-subset all of whose members have norm at most one. -/
+/-- On a separable normed space, a norming set {lean}`T` of functionals, in the sense that $`\|x\|`
+is the supremum of $`\|x' x\|` over the members of {lean}`T` of norm at most one, contains a
+countable norming subset all of whose members have norm at most one. -/
 theorem exists_countable_norming_subset {T : Set (StrongDual 𝕜 X)}
     (hT : ∀ x : X, ∀ r < ‖x‖, ∃ x' ∈ T, ‖x'‖ ≤ 1 ∧ r < ‖x' x‖) :
     ∃ T₀ ⊆ T, T₀.Countable ∧ (∀ x' ∈ T₀, ‖x'‖ ≤ 1) ∧ ∀ x : X, ∀ r < ‖x‖, ∃ x' ∈ T₀, r < ‖x' x‖ := by
@@ -296,8 +297,8 @@ theorem exists_countable_norming_subset {T : Set (StrongDual 𝕜 X)}
   rw [dist_eq_norm] at hn
   linarith [hgd (n, k)]
 
-/-- On a separable normed space, a set `T` of functionals separating points contains a countable
-subset that still separates points. -/
+/-- On a separable normed space, a set {lean}`T` of functionals separating points contains a
+countable subset that still separates points. -/
 theorem exists_countable_separating_subset {T : Set (StrongDual 𝕜 X)}
     (hT : ∀ x : X, (∀ x' ∈ T, x' x = 0) → x = 0) :
     ∃ T₀ ⊆ T, T₀.Countable ∧ ∀ x : X, (∀ x' ∈ T₀, x' x = 0) → x = 0 := by

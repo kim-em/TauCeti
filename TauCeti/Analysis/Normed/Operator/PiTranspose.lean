@@ -8,29 +8,37 @@ module
 public import TauCeti.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Kronecker
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposes of continuous linear maps between coordinate spaces
 
-For finite index types `ι` and `κ`, the coordinate space `ι → 𝕜` is identified with its
-continuous dual by Mathlib's `ContinuousLinearEquiv.piRing`, under which `w : ι → 𝕜` is the
-functional `v ↦ ∑ i, v i • w i`. Reading precomposition with `T : (ι → 𝕜) →L[𝕜] (κ → 𝕜)`
-through these identifications gives the transpose `T.piTranspose : (κ → 𝕜) →L[𝕜] (ι → 𝕜)`.
+For finite index types $`\iota` and $`\kappa`, the coordinate space $`\iota \to \mathbb{k}` is
+identified with its continuous dual by Mathlib's {name}`ContinuousLinearEquiv.piRing`, under which
+$`w : \iota \to \mathbb{k}` is the functional $`v \mapsto \sum_i v(i) \cdot w(i)`. Reading
+precomposition with $`T`, a continuous $`\mathbb{k}`-linear map from $`\iota \to \mathbb{k}` to
+$`\kappa \to \mathbb{k}` through these identifications gives the transpose
+{forward}`ContinuousLinearMap.piTranspose` of $`T`, a continuous $`\mathbb{k}`-linear map from
+$`\kappa \to \mathbb{k}` to $`\iota \to \mathbb{k}`.
 
-Since precomposition is itself a continuous bilinear operation, transposition is a continuous
-linear map `ContinuousLinearMap.piTransposeL` of operator spaces; in particular a continuous
-family of matrices has a continuous family of transposes. The defining adjunction for the
-standard pairing is `ContinuousLinearMap.sum_mul_piTranspose`, the matrix of the transpose is
-the transposed matrix (`ContinuousLinearMap.toMatrix'_piTranspose`), and transposition is an
+Since precomposition is itself a continuous bilinear operation, transposition is a continuous linear
+map {forward}`ContinuousLinearMap.piTransposeL` of operator spaces; in particular a continuous
+family of matrices has a continuous family of transposes. The defining adjunction for the standard
+pairing is {forward}`ContinuousLinearMap.sum_mul_piTranspose`, the matrix of the transpose is the
+transposed matrix ({forward}`ContinuousLinearMap.toMatrix'_piTranspose`), and transposition is an
 involution reversing composition.
 
 These are the coordinate transition maps of a dual vector bundle presented by finite-matrix
 charts.
 
-On `Fin`-indexed Kronecker coordinates, transposition commutes with Kronecker products
-(`ContinuousLinearMap.piTranspose_kronecker`), and
-`ContinuousLinearMap.piTranspose_kronecker_eq_homCoordConj` identifies `S.piTranspose.kronecker R`
-with operator conjugation `ContinuousLinearMap.homCoordConj S R`.
+On {name}`Fin`-indexed Kronecker coordinates, transposition commutes with Kronecker products
+({forward}`ContinuousLinearMap.piTranspose_kronecker`), and
+{forward}`ContinuousLinearMap.piTranspose_kronecker_eq_homCoordConj` identifies the
+Kronecker product ({name}`ContinuousLinearMap.kronecker`) of the transpose of $`S` with $`R`
+with operator conjugation {name}`ContinuousLinearMap.homCoordConj` of
+$`S` and $`R`.
 -/
 
 public section
@@ -44,14 +52,14 @@ variable {𝕜 ι κ μ : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace �
 
 variable (𝕜 ι κ) in
 /-- Transposition of continuous linear maps between coordinate spaces, as a continuous linear
-map. It is precomposition on continuous duals, read through `ContinuousLinearEquiv.piRing`. -/
+map. It is precomposition on continuous duals, read through {name}`ContinuousLinearEquiv.piRing`. -/
 noncomputable def piTransposeL : ((ι → 𝕜) →L[𝕜] (κ → 𝕜)) →L[𝕜] ((κ → 𝕜) →L[𝕜] (ι → 𝕜)) :=
   ((ContinuousLinearEquiv.piRing (𝕜 := 𝕜) (E := 𝕜) κ).arrowCongr
     (ContinuousLinearEquiv.piRing (𝕜 := 𝕜) (E := 𝕜) ι)).toContinuousLinearMap.comp
       (compL 𝕜 (ι → 𝕜) (κ → 𝕜) 𝕜).flip
 
 /-- The transpose of a continuous linear map between coordinate spaces, with respect to the
-standard pairings `∑ i, v i * w i`. -/
+standard pairings {lean}`fun (v w : ι → 𝕜) => ∑ i, v i * w i`. -/
 noncomputable def piTranspose (T : (ι → 𝕜) →L[𝕜] (κ → 𝕜)) : (κ → 𝕜) →L[𝕜] (ι → 𝕜) :=
   piTransposeL 𝕜 ι κ T
 
@@ -72,20 +80,20 @@ theorem _root_.ContinuousOn.piTranspose {X : Type*} [TopologicalSpace X]
     ContinuousOn (fun x => (T x).piTranspose) s :=
   (piTransposeL 𝕜 ι κ).continuous.comp_continuousOn hT
 
-/-- Read as a functional, the transpose of `T` applied to `w` is the functional `w`
-precomposed with `T`. -/
+/-- Read as a functional, the transpose of {lean}`T` applied to {lean}`w` is the functional
+{lean}`w` precomposed with {lean}`T`. -/
 theorem piRing_symm_piTranspose (T : (ι → 𝕜) →L[𝕜] (κ → 𝕜)) (w : κ → 𝕜) :
     (ContinuousLinearEquiv.piRing (𝕜 := 𝕜) (E := 𝕜) ι).symm (T.piTranspose w) =
       ((ContinuousLinearEquiv.piRing (𝕜 := 𝕜) (E := 𝕜) κ).symm w).comp T := by
   simp [piTranspose, piTransposeL]
 
-/-- The transpose is adjoint to `T` for the standard pairings of coordinate spaces. -/
+/-- The transpose is adjoint to {lean}`T` for the standard pairings of coordinate spaces. -/
 theorem sum_mul_piTranspose (T : (ι → 𝕜) →L[𝕜] (κ → 𝕜)) (v : ι → 𝕜) (w : κ → 𝕜) :
     ∑ i, v i * T.piTranspose w i = ∑ j, T v j * w j := by
   simpa using congrArg (fun f : (ι → 𝕜) →L[𝕜] 𝕜 => f v) (piRing_symm_piTranspose T w)
 
-/-- The coordinates of the transpose: its `i`-th entry pairs `w` with the `i`-th column of
-`T`. -/
+/-- The coordinates of the transpose: its {lean}`i`-th entry pairs {lean}`w` with the {lean}`i`-th
+column of {lean}`T`. -/
 theorem piTranspose_apply (T : (ι → 𝕜) →L[𝕜] (κ → 𝕜)) (w : κ → 𝕜) (i : ι) :
     T.piTranspose w i = ∑ j, T (Pi.single i 1) j * w j := by
   simpa [Pi.single_apply] using sum_mul_piTranspose T (Pi.single i 1) w
@@ -156,8 +164,8 @@ variable {m m' n n' : ℕ}
   rw [toMatrix'_piTranspose, toMatrix'_kronecker, toMatrix'_kronecker, toMatrix'_piTranspose,
     toMatrix'_piTranspose, transpose_reindex, kroneckerMap_transpose]
 
-/-- On `Fin (_ * _) → 𝕜`, `S.piTranspose.kronecker R` equals operator conjugation
-`homCoordConj S R`. -/
+/-- On {lean}`Fin (_ * _) → 𝕜`, {lean}`S.piTranspose.kronecker R` equals operator conjugation
+{lean}`homCoordConj S R`. -/
 theorem piTranspose_kronecker_eq_homCoordConj (S : (Fin m' → 𝕜) →L[𝕜] (Fin m → 𝕜))
     (R : (Fin n → 𝕜) →L[𝕜] (Fin n' → 𝕜)) :
     S.piTranspose.kronecker R = homCoordConj S R := by

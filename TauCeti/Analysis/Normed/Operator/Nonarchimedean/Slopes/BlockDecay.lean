@@ -8,66 +8,74 @@ module
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Slopes
 import TauCeti.Algebra.Order.Floor.Semifield
 import TauCeti.Analysis.Matrix.CharPowerSeries.RowHodge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slope counts from block row decay
 
-Let `K` be a complete ultrametric field with a real additive valuation `v` and a base `b > 1`
-such that `‖x‖ = b ^ (-v x)` for `x ≠ 0`. Consider an endomorphism `u` of the model space
-`C₀(J × ℕ, K)`, for a finite nonempty type `J` with `H` elements, whose matrix decays along the
-blocks `J × {k}`: for some `0 < s < 1`,
+Let $`K` be a complete ultrametric field with a real additive valuation $`v` and a base $`b > 1`
+such that $`\|x\| = b^{-v x}` for $`x \ne 0`. Consider an endomorphism $`u` of the model space
+$`C_0(J \times \mathbb{N}, K)`, for a finite nonempty type $`J` with $`H` elements, whose matrix
+decays along the blocks $`J \times \{k\}`: for some $`0 < s < 1`,
 
-`‖u.matrixCoeff (j, k) x‖ ≤ s ^ k`.
+$`\|\operatorname{matrixCoeff}(u)((j, k), x)\| \le s^k`.
 
-This is the shape of a compact Hecke operator on `H` copies of the Tate algebra `K⟨z⟩` in the
-monomial basis, when every row of degree `k` is divisible by `s ^ k`. Put `c = -logb b s > 0`.
-Such an operator is row compact
-(`ContinuousLinearMap.isRowCompact_of_norm_matrixCoeff_le_pow_snd`), and the counting of its
+This is the shape of a compact Hecke operator on $`H` copies of the Tate algebra
+$`K\langle z\rangle` in the monomial basis, when every row of degree $`k` is divisible by $`s^k`.
+Put $`c = -\operatorname{logb}(b, s) > 0`. Such an operator is row compact
+({name}`ContinuousLinearMap.isRowCompact_of_norm_matrixCoeff_le_pow_snd`), and the counting of its
 slopes reduces to the following steps.
 
-* **Lower polygon.** The `n`-th coefficient of the principal-minor series has valuation at least
-  `c ∑ i < n, ⌊i / H⌋` (`Matrix.norm_charCoeff_le_pow_sum_range_div`), and these heights form a
-  convex sequence with slopes `c ⌊n / H⌋`: the slopes `0, …, 0, c, …, c, 2 c, …`, each repeated
-  `H` times. So they lie below the Newton polygon
-  (`Matrix.mul_sum_range_div_le_newtonPolygon_charPowerSeries`).
-* **Slopes at most `σ`.** If the Fredholm polygon of a row-compact operator has `N` finite unit
-  edges of slope at most `σ`, it lies at or below `σ N` at `N`
-  (`ContinuousLinearMap.IsPrCompact.newtonPolygon_charPowerSeries_ncard_setOf_unitSlope_le_le`).
-  With block decay, `c ∑ i < N, ⌊i / H⌋ ≤ N σ`
-  (`ContinuousLinearMap.mul_sum_range_div_ncard_setOf_unitSlope_le_le`).
-* **Explicit count.** The block sum is `H q (q - 1) / 2 + ρ q` for `N = H q + ρ`
-  (`Finset.sum_range_div`), so the inequality forces `N < H (⌊2 σ / c⌋₊ + 2)`
-  (`TauCeti.lt_mul_floor_add_two_of_mul_sum_range_div_le`,
-  `ContinuousLinearMap.ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le_lt`). Over an
-  algebraically closed `K` the edge count is the sum of the algebraic multiplicities of the
-  eigenvalues of valuation at most `σ`, which is therefore bounded by the same number
-  (`ContinuousLinearMap.finsum_finrank_maxGenEigenspace_lt`).
+* *Lower polygon.* The $`n`-th coefficient of the principal-minor series has valuation at least
+  $`c \sum_{i < n} \lfloor i / H \rfloor`
+  ({name (scope := "TauCeti.Analysis.Matrix.CharPowerSeries.Weight")}`Matrix.norm_charCoeff_le_pow_sum_range_div`),
+  and these heights form a convex sequence with slopes $`c \lfloor n / H\rfloor`: the slopes
+  $`0, \ldots, 0, c, \ldots, c, 2 c, \ldots`, each repeated $`H` times. So they lie below the Newton
+  polygon ({name}`Matrix.mul_sum_range_div_le_newtonPolygon_charPowerSeries`).
+* *Slopes at most $`\sigma`.* If the Fredholm polygon of a row-compact operator has $`N` finite unit
+  edges of slope at most $`\sigma`, it lies at or below $`\sigma N` at $`N`
+  ({name}`ContinuousLinearMap.IsPrCompact.newtonPolygon_charPowerSeries_ncard_setOf_unitSlope_le_le`).
+  With block decay, $`c \sum_{i < N} \lfloor i / H \rfloor \le N \sigma`
+  ({forward}`ContinuousLinearMap.mul_sum_range_div_ncard_setOf_unitSlope_le_le`).
+* *Explicit count.* The block sum is $`H q (q - 1) / 2 + \rho q` for $`N = H q + \rho`
+  ({name (scope := "TauCeti.Algebra.BigOperators.Intervals")}`Finset.sum_range_div`), so the
+  inequality forces $`N < H (\lfloor2 \sigma / c\rfloor_+ + 2)`
+  ({name}`TauCeti.lt_mul_floor_add_two_of_mul_sum_range_div_le`,
+  {forward}`ContinuousLinearMap.ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le_lt`). Over an
+  algebraically closed $`K` the edge count is the sum of the algebraic multiplicities of the
+  eigenvalues of valuation at most $`\sigma`, which is therefore bounded by the same number
+  ({forward}`ContinuousLinearMap.finsum_finrank_maxGenEigenspace_lt`).
 
-For `H = 1` and `s = |p|` over `ℚ_p` the lower polygon is `n (n - 1) / 2`, attained by
-`diag (pⁱ)`, whose slopes `0, 1, 2, …` meet the count: exactly `⌊σ⌋₊ + 1` of them are at most
-`σ ≥ 0`, fewer than `⌊2 σ⌋₊ + 2`. The bound controls the number of small slopes, not any single
+For $`H = 1` and $`s = |p|` over $`\mathbb{Q}_p` the lower polygon is $`n(n - 1) / 2`, attained by
+$`\operatorname{diag}(p^i)`, whose slopes $`0, 1, 2, \ldots` meet the count: exactly
+$`\lfloor\sigma\rfloor_+ + 1` of them are at most $`\sigma \ge 0`, fewer than
+$`\lfloor2 \sigma\rfloor_+ + 2`. The bound controls the number of small slopes, not any single
 slope.
 
-The lower polygon, the bound at `N` and the explicit count hold in general and are proved in
-`TauCeti.Analysis.Matrix.CharPowerSeries.RowHodge`,
-`TauCeti.Analysis.Normed.Operator.Nonarchimedean.Slopes` and
-`TauCeti.Algebra.Order.Floor.Semifield`; this file combines them under block row decay.
+The lower polygon, the bound at $`N` and the explicit count hold in general and are proved in
+{module}`TauCeti.Analysis.Matrix.CharPowerSeries.RowHodge`,
+{module}`TauCeti.Analysis.Normed.Operator.Nonarchimedean.Slopes` and
+{module}`TauCeti.Algebra.Order.Floor.Semifield`; this file combines them under block row decay.
 
 ## Main results
 
-* `ContinuousLinearMap.mul_sum_range_div_ncard_setOf_unitSlope_le_le`: under block row decay
-  the block lower polygon at the number `N` of slopes at most `σ` is at most `σ N`.
-* `ContinuousLinearMap.ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le_lt`: under block
-  row decay fewer than `H (⌊2 σ / c⌋₊ + 2)` finite slopes are at most `σ`.
-* `ContinuousLinearMap.finsum_finrank_maxGenEigenspace_lt`: the same bound for the total algebraic
-  multiplicity of the eigenvalues of valuation at most `σ`.
+* {forward}`ContinuousLinearMap.mul_sum_range_div_ncard_setOf_unitSlope_le_le`: under block row
+  decay the block lower polygon at the number $`N` of slopes at most $`\sigma` is at most
+  $`\sigma N`.
+* {forward}`ContinuousLinearMap.ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le_lt`: under
+  block row decay fewer than $`H (\lfloor2 \sigma / c\rfloor_+ + 2)` finite slopes are at most
+  $`\sigma`.
+* {forward}`ContinuousLinearMap.finsum_finrank_maxGenEigenspace_lt`: the same bound for the total
+  algebraic multiplicity of the eigenvalues of valuation at most $`\sigma`.
 
 ## References
 
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois Representations*, LMS Lecture Note
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois Representations_, LMS Lecture Note
   Series 320 (2007), §§11–12.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§5–7.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§5–7.
 -/
 
 public section
@@ -86,10 +94,11 @@ variable {J K : Type*} [TopologicalSpace J] [DiscreteTopology J] [DecidableEq J]
 
 include hb hv
 
-/-- **Slope counts under block row decay.** Let `0 < s < 1`, and let `u` be an endomorphism of
-`C₀(J × ℕ, K)`, for a finite `J`, whose entries in a row indexed by `(j, k)` have norm at most
-`s ^ k`. If `N` finite unit edges of the Fredholm polygon of `u` have slope at most `σ`, then
-`-logb b s * ∑ i < N, ⌊i / #J⌋ ≤ N σ`. -/
+/-- *Slope counts under block row decay.* Let $`0 < s < 1`, and let {lean}`u` be an endomorphism of
+$`C_0(J \times \mathbb{N}, K)`, for a finite {lean}`J`, whose entries in a row indexed by $`(j, k)`
+have norm at most $`s^k`. If $`N` finite unit edges of the Fredholm polygon of {lean}`u` have slope
+at most {lean}`σ`, then
+$`-\operatorname{logb}(b, s) \cdot \sum_{i < N} \lfloor i / \# J \rfloor \le N \sigma`. -/
 theorem mul_sum_range_div_ncard_setOf_unitSlope_le_le (hs₀ : 0 < s) (hs₁ : s < 1)
     (hA : ∀ i j, ‖u.matrixCoeff i j‖ ≤ s ^ i.2) (σ : ℝ) :
     -Real.logb b s * (∑ i ∈ range {n | n ∈ finiteEdges (u.charPowerSeries.newtonPolygon v) ∧
@@ -104,10 +113,11 @@ theorem mul_sum_range_div_ncard_setOf_unitSlope_le_le (hs₀ : 0 < s) (hs₁ : s
   rw [WithTop.coe_le_coe, mul_comm σ] at h
   exact h
 
-/-- **Explicit slope count under block row decay.** Let `0 < s < 1`, and let `u` be an
-endomorphism of `C₀(J × ℕ, K)`, for a finite nonempty `J`, whose entries in a row indexed by
-`(j, k)` have norm at most `s ^ k`. Fewer than `#J * (⌊2 σ / c⌋₊ + 2)` finite unit edges of the
-Fredholm polygon of `u` have slope at most `σ`, where `c = -logb b s > 0`. -/
+/-- *Explicit slope count under block row decay.* Let $`0 < s < 1`, and let {lean}`u` be an
+endomorphism of $`C_0(J \times \mathbb{N}, K)`, for a finite nonempty {lean}`J`, whose entries in a
+row indexed by $`(j, k)` have norm at most $`s^k`. Fewer than
+$`\# J \cdot (\lfloor 2 \sigma / c \rfloor_+ + 2)` finite unit edges of the Fredholm polygon of
+{lean}`u` have slope at most {lean}`σ`, where $`c = -\operatorname{logb}(b, s) > 0`. -/
 theorem ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le_lt [Nonempty J] (hs₀ : 0 < s)
     (hs₁ : s < 1) (hA : ∀ i j, ‖u.matrixCoeff i j‖ ≤ s ^ i.2) (σ : ℝ) :
     {n | n ∈ finiteEdges (u.charPowerSeries.newtonPolygon v) ∧
@@ -117,11 +127,12 @@ theorem ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le_lt [Nonempty J] (
     (neg_pos.mpr (Real.logb_neg hb hs₀ hs₁))
     (mul_sum_range_div_ncard_setOf_unitSlope_le_le v hb hv hs₀ hs₁ hA σ)
 
-/-- **Slope summands under block row decay.** Over a complete algebraically closed ultrametric
-field, let `0 < s < 1`, and let `u` be an endomorphism of `C₀(J × ℕ, K)`, for a finite nonempty
-`J`, whose entries in a row indexed by `(j, k)` have norm at most `s ^ k`. The algebraic
-multiplicities of the eigenvalues of `u` of valuation at most `σ` sum to less than
-`#J * (⌊2 σ / c⌋₊ + 2)`, where `c = -logb b s > 0`. -/
+/-- *Slope summands under block row decay.* Over a complete algebraically closed ultrametric field,
+let $`0 < s < 1`, and let {lean}`u` be an endomorphism of $`C_0(J \times \mathbb{N}, K)`, for a
+finite nonempty {lean}`J`, whose entries in a row indexed by $`(j, k)` have norm at most $`s^k`. The
+algebraic multiplicities of the eigenvalues of {lean}`u` of valuation at most {lean}`σ` sum to less
+than $`\# J \cdot (\lfloor 2 \sigma / c \rfloor_+ + 2)`, where
+$`c = -\operatorname{logb}(b, s) > 0`. -/
 theorem finsum_finrank_maxGenEigenspace_lt [IsAlgClosed K] [Nonempty J] (hs₀ : 0 < s)
     (hs₁ : s < 1) (hA : ∀ i j, ‖u.matrixCoeff i j‖ ≤ s ^ i.2) (σ : ℝ) :
     ∑ᶠ μ ∈ {μ : K | v μ ≤ σ}, Module.finrank K

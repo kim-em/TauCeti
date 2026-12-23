@@ -10,56 +10,60 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszProjection.Mu
 public import TauCeti.RingTheory.PowerSeries.Entire.GoodZero
 import TauCeti.Algebra.Polynomial.AlgebraMap
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riesz projections on modules with property (Pr)
 
 Over a complete ultrametric norm-one Tate ring, a module with property (Pr) is a continuous linear
-retract `r ∘ i = id` of a model space `C₀(J, R)`. Riesz projections compress along such retracts
-(`ContinuousLinearMap.IsRieszProjection.comp_comp_of_retract`), and the Fredholm series `H_u` of
-a row-compact `u` is that of its extension
-(`ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`). Hence a good zero `a` of order
-`h` of `H_u` gives a Riesz projection of `u` at `a` of order `h`
-(`ContinuousLinearMap.IsPrCompact.exists_isRieszProjection`), and it is unique
-(`ContinuousLinearMap.IsSpectralProjection.unique`). Its range is the generalised eigenspace
-`ker (1 - a • u) ^ h` (`ContinuousLinearMap.IsSpectralProjection.range_eq_ker_pow`). A Riesz
-projection of a row-compact operator is row compact
-(`ContinuousLinearMap.IsRieszProjection.isPrCompact`), so the generalised eigenspace is finitely
-generated and projective (`ContinuousLinearMap.IsRieszProjection.finite_ker_pow_of_isPrCompact`,
-`ContinuousLinearMap.IsRieszProjection.projective_ker_pow_of_isPrCompact`). As on model spaces, the
-coefficient ring may have nilpotents and the eigenspace need not be free. Its rank at every
-prime is the order of the good zero; over a field this is its dimension. The rank comparison
-uses only the inclusion and retraction of a (Pr) presentation, not a finite free complement.
-Order zero, exponent zero, and the zero module are included.
+retract $`r \circ i = id` of a model space $`C_0(J, R)`. Riesz projections compress along such
+retracts ({name}`ContinuousLinearMap.IsRieszProjection.comp_comp_of_retract`), and the Fredholm
+series $`H_u` of a row-compact $`u` is that of its extension
+({name}`ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`). Hence a good zero $`a` of order $`h`
+of $`H_u` gives a Riesz projection of $`u` at $`a` of order $`h`
+({forward}`ContinuousLinearMap.IsPrCompact.exists_isRieszProjection`), and it is unique
+({name}`ContinuousLinearMap.IsSpectralProjection.unique`). Its range is the generalised eigenspace
+$`\ker (1 - a \cdot u)^h` ({name}`ContinuousLinearMap.IsSpectralProjection.range_eq_ker_pow`). A
+Riesz projection of a row-compact operator is row compact
+({forward}`ContinuousLinearMap.IsRieszProjection.isPrCompact`), so the generalised eigenspace is
+finitely generated and projective
+({forward}`ContinuousLinearMap.IsRieszProjection.finite_ker_pow_of_isPrCompact`,
+{forward}`ContinuousLinearMap.IsRieszProjection.projective_ker_pow_of_isPrCompact`). As on model
+spaces, the coefficient ring may have nilpotents and the eigenspace need not be free. Its rank at
+every prime is the order of the good zero; over a field this is its dimension. The rank comparison
+uses only the inclusion and retraction of a (Pr) presentation, not a finite free complement. Order
+zero, exponent zero, and the zero module are included.
 
 ## Main results
 
-* `ContinuousLinearMap.IsPrCompact.exists_isRieszProjection`: the Riesz projection of a row-compact
-  operator on a module with property (Pr) at a good zero of its Fredholm series.
-* `ContinuousLinearMap.IsRieszProjection.isPrCompact`: Riesz projections of row-compact operators
-  are row compact.
-* `ContinuousLinearMap.IsRieszProjection.finite_ker_pow_of_isPrCompact`,
-  `ContinuousLinearMap.IsRieszProjection.projective_ker_pow_of_isPrCompact`: the generalised
-  eigenspace is a finitely generated projective module.
-* `ContinuousLinearMap.IsPrCompact.rankAtStalk_ker_pow`,
-  `ContinuousLinearMap.IsRieszProjection.rankAtStalk_range_of_isPrCompact`: the rank at every
-  prime ideal equals the order of the good zero.
-* `ContinuousLinearMap.IsPrCompact.finrank_ker_pow`,
-  `ContinuousLinearMap.IsRieszProjection.finrank_range_of_isPrCompact`: over a field, the
+* {forward}`ContinuousLinearMap.IsPrCompact.exists_isRieszProjection`: the Riesz projection of a
+  row-compact operator on a module with property (Pr) at a good zero of its Fredholm series.
+* {forward}`ContinuousLinearMap.IsRieszProjection.isPrCompact`: Riesz projections of row-compact
+  operators are row compact.
+* {forward}`ContinuousLinearMap.IsRieszProjection.finite_ker_pow_of_isPrCompact`,
+  {forward}`ContinuousLinearMap.IsRieszProjection.projective_ker_pow_of_isPrCompact`: the
+  generalised eigenspace is a finitely generated projective module.
+* {forward}`ContinuousLinearMap.IsPrCompact.rankAtStalk_ker_pow`,
+  {forward}`ContinuousLinearMap.IsRieszProjection.rankAtStalk_range_of_isPrCompact`: the rank at
+  every prime ideal equals the order of the good zero.
+* {forward}`ContinuousLinearMap.IsPrCompact.finrank_ker_pow`,
+  {forward}`ContinuousLinearMap.IsRieszProjection.finrank_range_of_isPrCompact`: over a field, the
   dimension equals the order of the good zero.
-* `ContinuousLinearMap.IsPrCompact.finrank_maxGenEigenspace`: over a field, the algebraic
-  multiplicity of a nonzero eigenvalue `μ` is the order of the zero of the Fredholm series at
-  `μ⁻¹`.
-* `ContinuousLinearMap.IsPrCompact.finrank_maxGenEigenspace_eq_order_taylor`: the same, stated
-  with the order of the Taylor translate of the Fredholm series at `μ⁻¹`.
+* {forward}`ContinuousLinearMap.IsPrCompact.finrank_maxGenEigenspace`: over a field, the algebraic
+  multiplicity of a nonzero eigenvalue $`\mu` is the order of the zero of the Fredholm series at
+  $`\mu^{-1}`.
+* {forward}`ContinuousLinearMap.IsPrCompact.finrank_maxGenEigenspace_eq_order_taylor`: the same,
+  stated with the order of the Taylor translate of the Fredholm series at $`\mu^{-1}`.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A, A4.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.2.
 -/
 
@@ -75,10 +79,10 @@ variable {R : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
   [TauCeti.NormedRing.IsTate R] {M : Type*} [SeminormedAddCommGroup M] [Module R M]
   [IsBoundedSMul R M] {u E : M →L[R] M} {a : R} {h : ℕ}
 
-/-- **The Riesz projection at a good zero on a module with property (Pr).** Let `u` be a
-row-compact endomorphism of a module with property (Pr), and `a` a good zero of order `h` of its
-Fredholm series `H_u`: `ΔʲH_u(a) = 0` for `j < h` and `ΔʰH_u(a)` is a unit. Then `u` has a Riesz
-projection at `a` of order `h`. -/
+/-- *The Riesz projection at a good zero on a module with property (Pr).* Let {lean}`u` be a
+row-compact endomorphism of a module with property (Pr), and {lean}`a` a good zero of order
+{lean}`h` of its Fredholm series $`H_u`: $`\Delta^jH_u(a) = 0` for $`j < h` and $`\Delta^hH_u(a)` is
+a unit. Then {lean}`u` has a Riesz projection at {lean}`a` of order {lean}`h`. -/
 theorem IsPrCompact.exists_isRieszProjection
     (hu : u.IsPrCompact) (ha : u.charPowerSeries.IsGoodZero a h) :
     ∃ E, IsRieszProjection u a h E := by
@@ -106,7 +110,7 @@ theorem IsRieszProjection.isPrCompact (hE : IsRieszProjection u a h E) (hu : u.I
   simpa only [mul_def] using
     ((hc.comp_clm _ hu.hasPr_source).comp_clm E hu.hasPr_source)
 
-/-- The stabilised generalised eigenspace `ker (1 - a • u) ^ n`, `n ≥ h`, of a row-compact
+/-- The stabilised generalised eigenspace $`\ker (1 - a \cdot u)^n`, $`n \ge h`, of a row-compact
 endomorphism of a module with property (Pr) is finitely generated. -/
 theorem IsRieszProjection.finite_ker_pow_of_isPrCompact (hE : IsRieszProjection u a h E)
     (hu : u.IsPrCompact) {n : ℕ} (hn : h ≤ n) :
@@ -115,7 +119,7 @@ theorem IsRieszProjection.finite_ker_pow_of_isPrCompact (hE : IsRieszProjection 
   exact (hE.isPrCompact hu).finite_range_of_isIdempotentElem
     hE.toIsSpectralProjection.isIdempotentElem
 
-/-- The stabilised generalised eigenspace `ker (1 - a • u) ^ n`, `n ≥ h`, of a row-compact
+/-- The stabilised generalised eigenspace $`\ker (1 - a \cdot u)^n`, $`n \ge h`, of a row-compact
 endomorphism of a module with property (Pr) is projective over the coefficient ring. -/
 theorem IsRieszProjection.projective_ker_pow_of_isPrCompact (hE : IsRieszProjection u a h E)
     (hu : u.IsPrCompact) {n : ℕ} (hn : h ≤ n) :
@@ -133,8 +137,8 @@ variable {R M : Type*} [NormedCommRing R] [IsUltrametricDist R]
   [SeminormedAddCommGroup M] [Module R M] [ContinuousConstSMul R M]
   {u E : M →L[R] M} {a : R} {h n : ℕ}
 
-/-- At a good Fredholm zero of order `h`, every stabilized generalized eigenspace on a
-module with property (Pr) has rank `h` at every prime ideal of the coefficient ring.
+/-- At a good Fredholm zero of order {lean}`h`, every stabilized generalized eigenspace on a
+module with property (Pr) has rank {lean}`h` at every prime ideal of the coefficient ring.
 No Noetherianity or reducedness hypothesis is imposed. -/
 theorem IsPrCompact.rankAtStalk_ker_pow (hu : u.IsPrCompact)
     (hH : u.charPowerSeries.IsGoodZero a h) (hn : h ≤ n) (p : PrimeSpectrum R) :
@@ -183,8 +187,8 @@ variable {K M : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Comple
   [SeminormedAddCommGroup M] [Module K M] [ContinuousConstSMul K M]
   {u E : M →L[K] M} {a : K} {h n : ℕ}
 
-/-- Over a complete ultrametric field, a good Fredholm zero of order `h` on a module
-with property (Pr) has stabilized generalized eigenspaces of dimension `h`. -/
+/-- Over a complete ultrametric field, a good Fredholm zero of order {lean}`h` on a module
+with property (Pr) has stabilized generalized eigenspaces of dimension {lean}`h`. -/
 theorem IsPrCompact.finrank_ker_pow (hu : u.IsPrCompact)
     (hH : u.charPowerSeries.IsGoodZero a h) (hn : h ≤ n) :
     Module.finrank K (LinearMap.ker (((1 - a • u) ^ n : M →L[K] M) : M →ₗ[K] M)) = h := by
@@ -200,10 +204,11 @@ theorem IsRieszProjection.finrank_range_of_isPrCompact [IsBoundedSMul K M]
   rw [hE.toIsSpectralProjection.range_eq_ker_pow]
   exact hu.finrank_ker_pow hH le_rfl
 
-/-- **Algebraic multiplicities are orders of Fredholm zeros.** Over a complete ultrametric field,
-if the Fredholm series of a row-compact endomorphism `u` of a module with property (Pr) has a good
-zero of order `h` at `μ⁻¹`, then the maximal generalised eigenspace of `u` at the nonzero scalar
-`μ` has dimension `h`. In particular `μ` is an eigenvalue when `h` is positive. -/
+/-- *Algebraic multiplicities are orders of Fredholm zeros.* Over a complete ultrametric field, if
+the Fredholm series of a row-compact endomorphism {lean}`u` of a module with property (Pr) has a
+good zero of order {lean}`h` at $`\mu^{-1}`, then the maximal generalised eigenspace of {lean}`u` at
+the nonzero scalar {lean}`μ` has dimension {lean}`h`. In particular {lean}`μ` is an eigenvalue when
+{lean}`h` is positive. -/
 theorem IsPrCompact.finrank_maxGenEigenspace [IsBoundedSMul K M] (hu : u.IsPrCompact) {μ : K}
     (hμ : μ ≠ 0) (hH : u.charPowerSeries.IsGoodZero μ⁻¹ h) :
     Module.finrank K (Module.End.maxGenEigenspace (u : Module.End K M) μ) = h := by
@@ -211,9 +216,10 @@ theorem IsPrCompact.finrank_maxGenEigenspace [IsBoundedSMul K M] (hu : u.IsPrCom
   rw [hE.maxGenEigenspace_eq_range (inv_mul_cancel₀ hμ)]
   exact hE.finrank_range_of_isPrCompact hu hH
 
-/-- Over a complete ultrametric field, the algebraic multiplicity of a nonzero scalar `μ` for a
-row-compact endomorphism `u` of a module with property (Pr) is the order of the zero of the
-Fredholm series at `μ⁻¹`, that is, the order of the Taylor translate `taylor μ⁻¹ H_u`. -/
+/-- Over a complete ultrametric field, the algebraic multiplicity of a nonzero scalar {lean}`μ` for
+a row-compact endomorphism {lean}`u` of a module with property (Pr) is the order of the zero of the
+Fredholm series at $`\mu^{-1}`, that is, the order of the Taylor translate
+$`\operatorname{taylor}(\mu^{-1}, H_u)`. -/
 theorem IsPrCompact.finrank_maxGenEigenspace_eq_order_taylor [IsBoundedSMul K M]
     (hu : u.IsPrCompact) {μ : K} (hμ : μ ≠ 0) :
     (Module.finrank K (Module.End.maxGenEigenspace (u : Module.End K M) μ) : ℕ∞) =

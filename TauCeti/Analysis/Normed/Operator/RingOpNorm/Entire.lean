@@ -9,15 +9,17 @@ public import TauCeti.Analysis.Normed.Operator.RingOpNorm.Banach
 public import TauCeti.RingTheory.PowerSeries.Entire.Eval
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Entire evaluation along a continuous linear retract
 
-If `r ∘ i = id`, extending an endomorphism `u` along the retract gives `i ∘ u ∘ r`.
+If $`r \circ i = id`, extending an endomorphism $`u` along the retract gives $`i \circ u \circ r`.
 Evaluating an entire function with zero constant coefficient commutes with this extension.
-The constant coefficient condition is essential: the extension of the identity is `i ∘ r`,
+The constant coefficient condition is essential: the extension of the identity is $`i \circ r`,
 not necessarily the identity of the larger module.
 
-This is the analytic counterpart of `ContinuousLinearMap.aeval_comp_comp_of_retract`.
+This is the analytic counterpart of {name}`ContinuousLinearMap.aeval_comp_comp_of_retract`.
 It uses the ring-scalar operator norm and applies without a norm-one or ultrametric assumption.
 -/
 

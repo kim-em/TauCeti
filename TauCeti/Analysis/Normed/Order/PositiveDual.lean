@@ -11,26 +11,32 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive
 public import TauCeti.Algebra.Order.Group.PositivePartHom
 import Mathlib.Topology.Instances.RealVectorSpace
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive parts of functionals relative to hereditary additive submonoids
 
-For a continuous linear functional `φ` on a real normed vector lattice, the
-Riesz–Kantorovich formula takes the supremum of `φ y` over `0 ≤ y ≤ x` in a hereditary
+For a continuous linear functional $`\varphi` on a real normed vector lattice, the
+Riesz–Kantorovich formula takes the supremum of $`\varphi y` over $`0 \le y \le x` in a hereditary
 additive submonoid. It is additive on the positive cone and extends continuously.
-Taking the whole space gives the positive part of `φ`, and every functional
+Taking the whole space gives the positive part of $`\varphi`, and every functional
 is a difference of two positive ones.
 
 ## Main declarations
 
-* `StrongDual.posPartOn`: the positive part relative to a hereditary additive submonoid.
-* `StrongDual.exists_eq_sub_positive`: positive decomposition of a real continuous functional.
+* {forward}`StrongDual.posPartOn`: the positive part relative to a hereditary additive submonoid.
+* {forward}`StrongDual.exists_eq_sub_positive`: positive decomposition of a real continuous
+  functional.
 
 ## References
 
-* P. van den Bosch, *GrothendieckMarcinkiewicz*, `GM.idealFun` and `GM.exists_pos_sub` (Apache-2.0).
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b>
-* P. Meyer-Nieberg, *Banach Lattices*, Springer, 1991, §1.4.
+* P. van den Bosch, _GrothendieckMarcinkiewicz_, the source's ideal-function definition
+  (GM.idealFun) and the source's lemma on the existence of a positive part below a difference
+  (Apache-2.0).
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b`
+* P. Meyer-Nieberg, _Banach Lattices_, Springer, 1991, §1.4.
 -/
 
 public noncomputable section
@@ -44,7 +50,7 @@ open scoped Pointwise
 variable {E : Type*} [NormedAddCommGroup E] [Lattice E] [IsOrderedAddMonoid E] [HasSolidNorm E]
   [NormedSpace ℝ E]
 
-/-- The supremum of evaluations of `φ` on `I ∩ Icc 0 x`. -/
+/-- The supremum of evaluations of {lean}`φ` on {forward_lean}`I ∩ Icc 0 x`. -/
 abbrev posPartSupOn (φ : StrongDual ℝ E) (I : AddSubmonoid E) (x : E) : ℝ :=
   φ.toAddMonoidHom.posPartSupOn I x
 
@@ -104,8 +110,8 @@ private theorem norm_posPartAddOn_le (φ : StrongDual ℝ E) {I : AddSubmonoid E
   rw [abs_le]
   constructor <;> linarith
 
-/-- The Riesz–Kantorovich positive part of `φ` relative to `I`. For `I = univ`
-this is the positive part of `φ`. -/
+/-- The Riesz–Kantorovich positive part of {lean}`φ` relative to {lean}`I`. For
+{forward_lean}`I = univ` this is the positive part of {lean}`φ`. -/
 def posPartOn (φ : StrongDual ℝ E) {I : AddSubmonoid E}
     (hI : TauCeti.IsHereditary I) : E →P[ℝ] ℝ :=
   PositiveContinuousLinearMap.mk₀
@@ -128,15 +134,15 @@ theorem posPartOn_apply_of_nonneg (φ : StrongDual ℝ E) {I : AddSubmonoid E}
   rw [posPartOn, PositiveContinuousLinearMap.mk₀_apply, AddMonoidHom.coe_toRealLinearMap,
     AddMonoidHom.posPartAddOn_apply_of_nonneg _ _ _ hx]
 
-/-- The positive part dominates `φ` on nonnegative elements of the hereditary submonoid. -/
+/-- The positive part dominates {lean}`φ` on nonnegative elements of the hereditary submonoid. -/
 theorem le_posPartOn_apply (φ : StrongDual ℝ E) {I : AddSubmonoid E}
     (hI : TauCeti.IsHereditary I)
     {x : E} (hx : 0 ≤ x) (hxI : x ∈ I) : φ x ≤ φ.posPartOn hI x := by
   rw [posPartOn_apply_of_nonneg φ hI hx]
   exact le_posPartSupOn hx le_rfl hxI
 
-/-- A positive functional dominating `φ` on nonnegative elements of `I` dominates
-the positive part relative to `I`. -/
+/-- A positive functional dominating {lean}`φ` on nonnegative elements of {lean}`I` dominates
+the positive part relative to {lean}`I`. -/
 theorem posPartOn_apply_le_of_le (φ : StrongDual ℝ E) {I : AddSubmonoid E}
     (hI : TauCeti.IsHereditary I) (g : E →P[ℝ] ℝ)
     (hg : ∀ x, 0 ≤ x → x ∈ I → φ x ≤ g x) {x : E} (hx : 0 ≤ x) :
@@ -172,7 +178,8 @@ theorem le_posPart_apply (φ : StrongDual ℝ E) {x : E} (hx : 0 ≤ x) :
     φ x ≤ φ.posPart x :=
   φ.le_posPartOn_apply AddSubmonoid.isHereditary_top hx (AddSubmonoid.mem_top x)
 
-/-- A positive functional dominating `φ` on nonnegative vectors also dominates its positive part. -/
+/-- A positive functional dominating {lean}`φ` on nonnegative vectors also dominates its positive
+part. -/
 theorem posPart_apply_le_of_le (φ : StrongDual ℝ E) (g : E →P[ℝ] ℝ)
     (hg : ∀ x, 0 ≤ x → φ x ≤ g x) {x : E} (hx : 0 ≤ x) : φ.posPart x ≤ g x :=
   φ.posPartOn_apply_le_of_le AddSubmonoid.isHereditary_top g (fun y hy _ => hg y hy) hx

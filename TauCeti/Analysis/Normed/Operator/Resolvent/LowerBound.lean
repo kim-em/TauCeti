@@ -8,18 +8,20 @@ module
 public import Mathlib.Analysis.Normed.Operator.Basic
 public import TauCeti.Analysis.Normed.Operator.LinearPMap.SmulSub
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Characterization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolvents from lower bounds
 
-A surjective shift of a partial linear map that is bounded below has a bounded two-sided
-inverse. The inverse bound does not require completeness or closedness of the operator.
-This criterion turns domainwise estimates into resolvent existence and operator-norm bounds,
-in particular for nonreal shifts of self-adjoint operators. Conversely, a resolvent bound
-`‖R‖ ≤ c⁻¹` is the same as the lower bound `c * ‖x‖ ≤ ‖z • x - A x‖` on the domain, and every
-resolvent satisfies `‖x‖ ≤ ‖R‖ * ‖z • x - A x‖`. In particular approximate eigenvectors of `A`
-for `mu` force `‖z - mu‖⁻¹ ≤ ‖R‖`
-(`LinearPMap.IsResolventAt.inv_norm_sub_le_norm_of_tendsto`).
+A surjective shift of a partial linear map that is bounded below has a bounded two-sided inverse.
+The inverse bound does not require completeness or closedness of the operator. This criterion turns
+domainwise estimates into resolvent existence and operator-norm bounds, in particular for nonreal
+shifts of self-adjoint operators. Conversely, a resolvent bound $`\|R\| \le c^{-1}` is the same as
+the lower bound $`c \|x\| \le \|z x - A x\|` on the domain, and every resolvent satisfies
+$`\|x\| \le \|R\| \|z x - A x\|`. In particular approximate eigenvectors of $`A` for $`\mu` force
+$`\|z - \mu\|^{-1} \le \|R\|` ({forward}`LinearPMap.IsResolventAt.inv_norm_sub_le_norm_of_tendsto`).
 
 The norm estimates hold on seminormed spaces. The inverse-existence criterion only needs a
 normed additive group with a module structure over a commutative ring; it requires no norm on
@@ -36,8 +38,8 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   {A : E →ₗ.[𝕜] E} {z : 𝕜} {c : ℝ}
 
-/-- The left-inverse identity `R (z • x - A x) = x` bounds every `x ∈ D(A)` through the
-resolvent: `‖x‖ ≤ ‖R‖ * ‖z • x - A x‖`. -/
+/-- The left-inverse identity {lean}`R (z • x - A x) = x` bounds every $`x \in D(A)` through the
+resolvent: {lean}`‖x‖ ≤ ‖R‖ * ‖z • x - A x‖`. -/
 theorem IsResolventAt.norm_le_norm_mul_norm_smul_sub {R : E →L[𝕜] E}
     (hR : IsResolventAt A z R) (x : A.domain) : ‖(x : E)‖ ≤ ‖R‖ * ‖z • (x : E) - A x‖ := by
   simpa only [hR.apply_smul_sub] using R.le_opNorm (z • (x : E) - A x)
@@ -51,8 +53,8 @@ theorem IsResolventAt.norm_le_inv {R : E →L[𝕜] E} (hR : IsResolventAt A z R
   rw [hR.smul_sub_apply] at h
   exact (le_inv_mul_iff₀ hc).mpr h
 
-/-- A resolvent of a shift is bounded by `c⁻¹` exactly when the shift is bounded below by `c` on
-the domain: `‖R‖ ≤ c⁻¹ ↔ ∀ x ∈ D(A), c * ‖x‖ ≤ ‖z • x - A x‖`. -/
+/-- A resolvent of a shift is bounded by $`c^{-1}` exactly when the shift is bounded below by
+{lean}`c` on the domain: $`\|R\| \le c^{-1} \iff \forall x \in D(A),\ c \|x\| \le \|z x - A x\|`. -/
 theorem IsResolventAt.norm_le_inv_iff {R : E →L[𝕜] E}
     (hR : IsResolventAt A z R) (hc : 0 < c) :
     ‖R‖ ≤ c⁻¹ ↔ ∀ x : A.domain, c * ‖(x : E)‖ ≤ ‖z • (x : E) - A x‖ := by
@@ -61,10 +63,10 @@ theorem IsResolventAt.norm_le_inv_iff {R : E →L[𝕜] E}
   exact (hR.norm_le_norm_mul_norm_smul_sub x).trans (by gcongr)
 
 open Filter Topology in
-/-- **Resolvent norm from approximate eigenvectors.** If `x i ∈ D(A)` with `‖x i‖ ≠ 0` are
-approximate eigenvectors of `A` for `mu`, in the sense that `‖A (x i) - mu • x i‖ / ‖x i‖ → 0`
-along a nontrivial filter, then every resolvent `R` of `A` at `z` satisfies
-`‖z - mu‖⁻¹ ≤ ‖R‖`. -/
+/-- *Resolvent norm from approximate eigenvectors.* If $`x i \in D(A)` with $`\|x i\| \ne 0` are
+approximate eigenvectors of {lean}`A` for {lean}`mu`, in the sense that
+$`\|A (x i) - mu \cdot x i\| / \|x i\| \to 0` along a nontrivial filter, then every resolvent
+{lean}`R` of {lean}`A` at {lean}`z` satisfies {lean}`‖z - mu‖⁻¹ ≤ ‖R‖`. -/
 theorem IsResolventAt.inv_norm_sub_le_norm_of_tendsto {R : E →L[𝕜] E}
     (hR : IsResolventAt A z R) {mu : 𝕜} {ι : Type*} {l : Filter ι} [l.NeBot]
     (x : ι → A.domain) (hx : ∀ᶠ i in l, ‖(x i : E)‖ ≠ 0)

@@ -9,27 +9,31 @@ public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Star.LinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and norm preservation of intrinsic conjugation of operators
 
-Mathlib's intrinsic star on `WithConv (E →L[𝕜] F)` sends `f` to
-`x ↦ star (f (star x))`, unlike the Hilbert-space adjoint. When the source and target are
-`NormedStarGroup` normed spaces, this operation preserves operator norms
-(`ContinuousLinearMap.norm_ofConv_star_toConv`), and over `ℂ` the real and imaginary parts under
-intrinsic conjugation satisfy `‖(realPart (toConv f)).ofConv‖ ≤ ‖f‖` and
-`‖(imaginaryPart (toConv f)).ofConv‖ ≤ ‖f‖`
-(`ContinuousLinearMap.norm_ofConv_realPart_toConv_le`,
-`ContinuousLinearMap.norm_ofConv_imaginaryPart_toConv_le`). Over a complete nontrivially normed
-field, for finite-dimensional source spaces this operation is continuous in the operator topology
-(`ContinuousLinearMap.continuous_intrinsicStar`). In particular, entrywise conjugation
-preserves continuous families of finite matrices. Over `ℂ` it is a real continuous linear map,
-`ContinuousLinearMap.intrinsicStarL`. Since `star` is a bijection, the intrinsic star of an
-operator is bijective exactly when the operator is
-(`ContinuousLinearMap.bijective_intrinsicStar_iff`).
+Mathlib's intrinsic star on {name}`WithConv` $`(E \to_{L}[𝕜] F)` sends $`f` to
+$`x \mapsto \operatorname{star}(f(\operatorname{star}(x)))`, unlike the Hilbert-space adjoint. When
+the source and target are {name}`NormedStarGroup` normed spaces, this operation preserves operator
+norms ({forward}`ContinuousLinearMap.norm_ofConv_star_toConv`), and over $`\mathbb{C}` the real and
+imaginary parts under intrinsic conjugation satisfy
+$`\|\operatorname{ofConv}(\operatorname{realPart}(\operatorname{toConv}(f)))\| \le \|f\|` and
+$`\|\operatorname{ofConv}(\operatorname{imaginaryPart}(\operatorname{toConv}(f)))\| \le \|f\|`
+({forward}`ContinuousLinearMap.norm_ofConv_realPart_toConv_le`,
+{forward}`ContinuousLinearMap.norm_ofConv_imaginaryPart_toConv_le`). Over a complete nontrivially
+normed field, for finite-dimensional source spaces this operation is continuous in the operator
+topology ({forward}`ContinuousLinearMap.continuous_intrinsicStar`). In particular, entrywise
+conjugation preserves continuous families of finite matrices. Over $`\mathbb{C}` it is a real
+continuous linear map, {forward}`ContinuousLinearMap.intrinsicStarL`. Since {name}`star` is a
+bijection, the intrinsic star of an operator is bijective exactly when the operator is
+({forward}`ContinuousLinearMap.bijective_intrinsicStar_iff`).
 
 The operator and its algebraic laws are those of
-`Mathlib.Topology.Algebra.Star.LinearMap` (Monica Omar).
+{module}`Mathlib.Topology.Algebra.Star.LinearMap` (Monica Omar).
 -/
 
 public section
@@ -39,7 +43,7 @@ open WithConv
 namespace ContinuousLinearMap
 
 /-- Intrinsic conjugation preserves the operator norm of continuous linear maps between
-`NormedStarGroup` seminormed spaces. -/
+{name}`NormedStarGroup` seminormed spaces. -/
 @[simp]
 theorem norm_ofConv_star_toConv {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [InvolutiveStar 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [StarAddMonoid E] [StarModule 𝕜 E]
@@ -53,7 +57,7 @@ theorem norm_ofConv_star_toConv {𝕜 E F : Type*} [NontriviallyNormedField 𝕜
       exact (g.le_opNorm (star x)).trans_eq (by rw [norm_star])
   exact le_antisymm (hle f) (by simpa using hle (star (toConv f)).ofConv)
 
-/-- The real part under intrinsic conjugation has operator norm at most `‖f‖`. -/
+/-- The real part under intrinsic conjugation has operator norm at most $`\|f\|`. -/
 theorem norm_ofConv_realPart_toConv_le {E F : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℂ E] [StarAddMonoid E] [StarModule ℂ E]
     [NormedStarGroup E]
@@ -71,7 +75,7 @@ theorem norm_ofConv_realPart_toConv_le {E F : Type*}
         gcongr; exact norm_add_le _ _
     _ = ‖f‖ := by rw [norm_ofConv_star_toConv]; ring
 
-/-- The imaginary part under intrinsic conjugation has operator norm at most `‖f‖`. -/
+/-- The imaginary part under intrinsic conjugation has operator norm at most $`\|f\|`. -/
 theorem norm_ofConv_imaginaryPart_toConv_le {E F : Type*}
     [SeminormedAddCommGroup E] [NormedSpace ℂ E] [StarAddMonoid E] [StarModule ℂ E]
     [NormedStarGroup E]
@@ -92,11 +96,12 @@ variable {R E F : Type*} [Semiring R] [InvolutiveStar R]
   [AddCommMonoid F] [Module R F] [StarAddMonoid F] [StarModule R F]
   [TopologicalSpace E] [TopologicalSpace F] [ContinuousStar E] [ContinuousStar F]
 
-/-- The intrinsic star of `f` is the function `star ∘ f ∘ star`. -/
+/-- The intrinsic star of {lean}`f` is the function {lean}`star ∘ f ∘ star`. -/
 theorem coe_intrinsicStar (f : E →L[R] F) : ⇑(star (toConv f)).ofConv = star ∘ f ∘ star :=
   (rfl)
 
-/-- The intrinsic star `star ∘ f ∘ star` of `f` is bijective exactly when `f` is. -/
+/-- The intrinsic star {lean}`star ∘ f ∘ star` of {lean}`f` is bijective exactly when {lean}`f` is.
+-/
 @[simp]
 theorem bijective_intrinsicStar_iff (f : E →L[R] F) :
     Function.Bijective (star (toConv f)).ofConv ↔ Function.Bijective f := by

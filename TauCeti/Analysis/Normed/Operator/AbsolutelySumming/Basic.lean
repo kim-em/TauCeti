@@ -10,69 +10,80 @@ public import TauCeti.Analysis.OperatorIdeal.Carrier
 public import Mathlib.Topology.Algebra.SeparationQuotient.Basic
 public import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolutely summing operators
 
-Let `1 ≤ p ≤ ∞`. A bounded operator `T : E →L[𝕜] F` is *absolutely `p`-summing* if there is a
-constant `C` such that the `Lᵖ` norm of `(T xᵢ)ᵢ`, which is `(∑ ‖T xᵢ‖ᵖ)^(1/p)` for finite `p`,
-is at most `C * weakLpNorm p x` for every finite family `x` in `E`; the least such constant is
-the `p`-summing norm `πₚ(T)`. We record `πₚ(T)` as the extended gauge
-`ContinuousLinearMap.summingENorm p T ∈ [0, ∞]`, the supremum over finite families of the ratio
-of the two sides. It is finite exactly on the absolutely `p`-summing operators, which form the
-submodule `TauCeti.absolutelySummingOperators 𝕜 p E F` of `E →L[𝕜] F`.
+Let $`1 \le p \le \infty`. A bounded operator $`T`, a continuous $`𝕜`-linear map from $`E` to $`F`,
+is _absolutely $`p`-summing_ if there is a constant $`C` such that the $`L^p` norm of $`(T x_i)_i`,
+which is $`(\sum_i \|T x_i\|^p)^{1/p}` for finite $`p`, is at most
+$`C \cdot \operatorname{weakLpNorm}(p, x)` for every finite family $`x` in $`E`; the least such
+constant is the $`p`-summing norm $`\pi_p(T)`. We record $`\pi_p(T)` as the extended gauge
+{forward}`ContinuousLinearMap.summingENorm` of $`p` and $`T`, valued in $`[0, \infty]`, the supremum
+over finite families of the ratio of the two sides. It is finite exactly on the absolutely
+$`p`-summing operators, which form the submodule {forward}`TauCeti.absolutelySummingOperators`
+(of $`𝕜`, $`p`, $`E` and $`F`) of the space {name}`ContinuousLinearMap` of continuous
+$`𝕜`-linear maps from $`E` to $`F`.
 
 The gauge is absolutely homogeneous and subadditive, satisfies the two-sided ideal inequality
-`πₚ(A ∘ T ∘ B) ≤ ‖A‖ πₚ(T) ‖B‖`, dominates the operator norm, takes the value `‖f‖ ‖y‖` on the
-rank-one operator `x ↦ f x • y`, and is lower semicontinuous for the operator-norm topology, which
-is the input for completeness of the summing-norm ideal; all of this holds over any nontrivially
-normed field. Over real or complex scalars, at exponent `∞` it is the operator norm, and it
-decreases as the exponent grows: `π_q(T) ≤ π_p(T)` for `p ≤ q`, so absolutely `p`-summing
-operators are absolutely `q`-summing.
+$`\pi_p(A \circ T \circ B) \le \|A\| \pi_p(T) \|B\|`, dominates the operator norm, takes the value
+$`\|f\| \|y\|` on the rank-one operator $`x \mapsto f x \cdot y`, and is lower semicontinuous for
+the operator-norm topology, which is the input for completeness of the summing-norm ideal; all of
+this holds over any nontrivially normed field. Over real or complex scalars, at exponent $`\infty`
+it is the operator norm, and it decreases as the exponent grows: $`\pi_q(T) \le \pi_p(T)` for
+$`p \le q`, so absolutely $`p`-summing operators are absolutely $`q`-summing.
 
-Over real or complex scalars, at exponent `1`, an operator is absolutely summing exactly when it
+Over real or complex scalars, at exponent $`1`, an operator is absolutely summing exactly when it
 sends unconditionally convergent series to absolutely convergent series, with no completeness
-assumption. One direction bounds the weak `L¹` norms of the partial families of a summable family;
-the other concatenates finite families of small weak norm whose images have `L¹` norm one.
+assumption. One direction bounds the weak $`L^1` norms of the partial families of a summable family;
+the other concatenates finite families of small weak norm whose images have $`L^1` norm one.
 
-Packaged as an operator gauge, `πₚ` gives the normed operator ideal
-`TauCeti.AbsolutelySumming 𝕜 p E F`, written `Πₚ(E, F)`. Its norm is `πₚ`, it is a Banach space
-whenever `F` is complete, and it contains the rank-one operators with norm `‖f‖ ‖y‖`.
-Composition with bounded operators on either side and, over real or complex scalars, the
-inclusion `Πₚ(E, F) → Π_q(E, F)` for `p ≤ q` are bounded linear maps between these ideals, of
-norm at most `‖A‖`, `‖B‖` and `1`.
+Packaged as an operator gauge, $`\pi_p` gives the normed operator ideal
+{forward}`TauCeti.AbsolutelySumming` of $`𝕜`, $`p`, $`E` and $`F`, written $`\Pi_p(E, F)`. Its norm
+is $`\pi_p`, it is a Banach space whenever $`F` is complete, and it contains the rank-one operators
+with norm $`\|f\| \|y\|`. Composition with bounded operators on either side and, over real or
+complex scalars, the inclusion $`\Pi_p(E, F) \to \Pi_q(E, F)` for $`p \le q` are bounded linear maps
+between these ideals, of norm at most $`\|A\|`, $`\|B\|` and $`1`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.summingENorm`: the extended `p`-summing gauge `πₚ(T)`.
-* `ContinuousLinearMap.summingENorm_le_ofReal_iff`: `πₚ(T) ≤ C` iff the defining inequality
-  holds with constant `C`.
-* `ContinuousLinearMap.enorm_toLp_le_summingENorm_mul`: the defining inequality with the
-  constant `πₚ(T)`, for families indexed by any finite type.
-* `ContinuousLinearMap.summingENorm_comp_comp_le`: the ideal inequality.
-* `ContinuousLinearMap.summingENorm_comp_separationQuotient`: invariance under postcomposing with
-  `SeparationQuotient.mkCLM`.
-* `ContinuousLinearMap.enorm_le_summingENorm`: `‖T‖ ≤ πₚ(T)`.
-* `ContinuousLinearMap.summingENorm_smulRight`: the rank-one value.
-* `ContinuousLinearMap.lowerSemicontinuous_summingENorm`: lower semicontinuity.
-* `ContinuousLinearMap.summingENorm_top`: `π_∞(T) = ‖T‖`.
-* `ContinuousLinearMap.summingENorm_le_summingENorm_of_exponent_le`: `π_q(T) ≤ π_p(T)` for
-  `p ≤ q`.
-* `TauCeti.absolutelySummingOperators`: the submodule of absolutely `p`-summing operators.
-* `TauCeti.absolutelySummingOperators_le_of_exponent_le`: the inclusion of these submodules.
-* `TauCeti.mem_absolutelySummingOperators_one_iff`: absolutely `1`-summing operators are those
-  sending unconditionally summable series to absolutely summable series.
-* `TauCeti.summingGauge`: the `p`-summing gauge as an operator gauge.
-* `TauCeti.AbsolutelySumming`: the normed operator ideal `Πₚ(E, F)`, complete when `F` is.
-* `TauCeti.AbsolutelySumming.norm_smulRight`: the rank-one norm in `Πₚ(E, F)`.
-* `TauCeti.AbsolutelySumming.postcomp`, `TauCeti.AbsolutelySumming.precomp`: composition with
-  bounded operators, with the ideal inequalities `norm_postcomp_le` and `norm_precomp_le`.
-* `TauCeti.AbsolutelySumming.inclusion`: the contraction `Πₚ(E, F) → Π_q(E, F)` for `p ≤ q`.
+* {forward}`ContinuousLinearMap.summingENorm`: the extended $`p`-summing gauge $`\pi_p(T)`.
+* {forward}`ContinuousLinearMap.summingENorm_le_ofReal_iff`: $`\pi_p(T) \le C` iff the defining
+  inequality holds with constant $`C`.
+* {forward}`ContinuousLinearMap.enorm_toLp_le_summingENorm_mul`: the defining inequality with the
+  constant $`\pi_p(T)`, for families indexed by any finite type.
+* {forward}`ContinuousLinearMap.summingENorm_comp_comp_le`: the ideal inequality.
+* {forward}`ContinuousLinearMap.summingENorm_comp_separationQuotient`: invariance under
+  postcomposing with {name}`SeparationQuotient.mkCLM`.
+* {forward}`ContinuousLinearMap.enorm_le_summingENorm`: $`\|T\| \le \pi_p(T)`.
+* {forward}`ContinuousLinearMap.summingENorm_smulRight`: the rank-one value.
+* {forward}`ContinuousLinearMap.lowerSemicontinuous_summingENorm`: lower semicontinuity.
+* {forward}`ContinuousLinearMap.summingENorm_top`: $`\pi_{\infty}(T) = \|T\|`.
+* {forward}`ContinuousLinearMap.summingENorm_le_summingENorm_of_exponent_le`:
+  $`\pi_q(T) \le \pi_p(T)` for $`p \le q`.
+* {forward}`TauCeti.absolutelySummingOperators`: the submodule of absolutely $`p`-summing operators.
+* {forward}`TauCeti.absolutelySummingOperators_le_of_exponent_le`: the inclusion of these
+  submodules.
+* {forward}`TauCeti.mem_absolutelySummingOperators_one_iff`: absolutely $`1`-summing operators are
+  those sending unconditionally summable series to absolutely summable series.
+* {forward}`TauCeti.summingGauge`: the $`p`-summing gauge as an operator gauge.
+* {forward}`TauCeti.AbsolutelySumming`: the normed operator ideal $`\Pi_p(E, F)`, complete when $`F`
+  is.
+* {forward}`TauCeti.AbsolutelySumming.norm_smulRight`: the rank-one norm in $`\Pi_p(E, F)`.
+* {forward}`TauCeti.AbsolutelySumming.postcomp`, {forward}`TauCeti.AbsolutelySumming.precomp`:
+  composition with bounded operators, with the ideal inequalities
+  {forward (full := TauCeti.AbsolutelySumming.norm_postcomp_le)}`norm_postcomp_le` and
+  {forward (full := TauCeti.AbsolutelySumming.norm_precomp_le)}`norm_precomp_le`.
+* {forward}`TauCeti.AbsolutelySumming.inclusion`: the contraction $`\Pi_p(E, F) \to \Pi_q(E, F)` for
+  $`p \le q`.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §8.2.
-* J. Diestel, H. Jarchow and A. Tonge, *Absolutely Summing Operators*, Chapter 2.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §8.2.
+* J. Diestel, H. Jarchow and A. Tonge, _Absolutely Summing Operators_, Chapter 2.
 -/
 
 public section
@@ -93,15 +104,17 @@ variable {𝕜 E F G H : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup H] [NormedSpace 𝕜 H]
   (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
-/-- The extended absolutely `p`-summing gauge `πₚ(T) ∈ [0, ∞]`: the supremum over finite families
-`x` of the `Lᵖ` norm of `(T xᵢ)ᵢ` divided by the weak `Lᵖ` norm of `x`. A family of zero weak norm
-whose image is not null contributes `∞`. It is the least constant in the defining inequality of
-absolutely `p`-summing operators (`summingENorm_le_ofReal_iff`). -/
+/-- The extended absolutely {lean}`p`-summing gauge $`\pi_p(T) \in [0, \infty]`: the supremum over
+finite families $`x` of the $`L^p` norm of $`(T x_i)_i` divided by the weak $`L^p` norm of $`x`. A
+family of zero weak norm whose image is not null contributes $`\infty`. It is the least constant in
+the defining inequality of absolutely {lean}`p`-summing operators
+({forward}`summingENorm_le_ofReal_iff`). -/
 def summingENorm (T : E →L[𝕜] F) : ℝ≥0∞ :=
   ⨆ (n : ℕ) (x : Fin n → E),
     ‖WithLp.toLp p (fun i ↦ T (x i))‖ₑ / ENNReal.ofReal (weakLpNorm (𝕜 := 𝕜) p x)
 
-/-- The `p`-summing gauge as a supremum of ratios over families indexed by `Fin n`. -/
+/-- The {lean}`p`-summing gauge as a supremum of ratios over families indexed by
+{forward_lean}`Fin n`. -/
 theorem summingENorm_def (T : E →L[𝕜] F) :
     T.summingENorm p = ⨆ (n : ℕ) (x : Fin n → E),
       ‖WithLp.toLp p (fun i ↦ T (x i))‖ₑ / ENNReal.ofReal (weakLpNorm (𝕜 := 𝕜) p x) := (rfl)
@@ -123,8 +136,8 @@ theorem summingENorm_le_iff {T : E →L[𝕜] F} {C : ℝ≥0∞} (hC : C ≠ �
   exact forall₂_congr fun n x ↦
     ENNReal.div_le_iff_le_mul (Or.inr hC) (Or.inl ENNReal.ofReal_ne_top)
 
-/-- The gauge is at most `C` exactly when the `Lᵖ` norm of `(T xᵢ)ᵢ` is at most
-`C * weakLpNorm p x` for every finite family `x`. -/
+/-- The gauge is at most {lean}`C` exactly when the $`L^p` norm of $`(T x_i)_i` is at most
+$`C \cdot \operatorname{weakLpNorm}(p, x)` for every finite family $`x`. -/
 theorem summingENorm_le_ofReal_iff {T : E →L[𝕜] F} {C : ℝ} (hC : 0 ≤ C) :
     T.summingENorm p ≤ ENNReal.ofReal C ↔ ∀ (n : ℕ) (x : Fin n → E),
       ‖WithLp.toLp p (fun i ↦ T (x i))‖ ≤ C * weakLpNorm (𝕜 := 𝕜) p x := by
@@ -146,7 +159,7 @@ theorem enorm_toLp_le_summingENorm_mul_of_ne_top {T : E →L[𝕜] F}
     exact congrArg _ (PiLp.norm_toLp_comp_equiv e.symm fun i ↦ T (x i))
   rwa [weakLpNorm_comp_equiv, hn] at h
 
-/-- The real form of the defining inequality with constant `πₚ(T)`, for an operator of finite
+/-- The real form of the defining inequality with constant $`\pi_p(T)`, for an operator of finite
 gauge. -/
 theorem norm_toLp_le_toReal_summingENorm_mul {T : E →L[𝕜] F}
     (hT : T.summingENorm p ≠ ∞) {ι : Type*} [Fintype ι] (x : ι → E) :
@@ -241,7 +254,7 @@ theorem summingENorm_comp_right_le (T : F →L[𝕜] G) (B : E →L[𝕜] F) :
         exact weakLpNorm_comp_le p B x
       _ = _ := (mul_assoc _ _ _).symm
 
-/-- The two-sided ideal inequality `πₚ(A ∘ T ∘ B) ≤ ‖A‖ πₚ(T) ‖B‖`. -/
+/-- The two-sided ideal inequality $`\pi_p(A \circ T \circ B) \le \|A\| \pi_p(T) \|B\|`. -/
 theorem summingENorm_comp_comp_le (A : G →L[𝕜] H) (T : F →L[𝕜] G) (B : E →L[𝕜] F) :
     (A ∘L T ∘L B).summingENorm p ≤ ‖A‖ₑ * T.summingENorm p * ‖B‖ₑ :=
   calc
@@ -249,14 +262,15 @@ theorem summingENorm_comp_comp_le (A : G →L[𝕜] H) (T : F →L[𝕜] G) (B :
     _ ≤ ‖A‖ₑ * (T.summingENorm p * ‖B‖ₑ) := by gcongr; exact summingENorm_comp_right_le T B
     _ = _ := (mul_assoc _ _ _).symm
 
-/-- Composing an operator with `SeparationQuotient.mkCLM` preserves its `p`-summing gauge. -/
+/-- Composing an operator with {name}`SeparationQuotient.mkCLM` preserves its {lean}`p`-summing
+gauge. -/
 @[simp]
 theorem summingENorm_comp_separationQuotient (T : E →L[𝕜] F) :
     ((SeparationQuotient.mkCLM 𝕜 F).comp T).summingENorm p = T.summingENorm p := by
   simp only [summingENorm_def, ContinuousLinearMap.comp_apply, SeparationQuotient.mkCLM_apply,
     ← ofReal_norm, PiLp.norm_toLp_comp_separationQuotient]
 
-/-- The rank-one operator `x ↦ f x • y` has gauge at most `‖f‖ ‖y‖`. -/
+/-- The rank-one operator $`x \mapsto f x \cdot y` has gauge at most $`\|f\| \|y\|`. -/
 theorem summingENorm_smulRight_le (f : StrongDual 𝕜 E) (y : F) :
     (f.smulRight y).summingENorm p ≤ ‖f‖ₑ * ‖y‖ₑ := by
   rw [← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_mul (norm_nonneg _),
@@ -270,7 +284,7 @@ theorem summingENorm_smulRight_le (f : StrongDual 𝕜 E) (y : F) :
       exact norm_eval_le_weakLpNorm p x f
     _ = _ := by ring
 
-/-- The `p`-summing gauge dominates the operator norm. -/
+/-- The {lean}`p`-summing gauge dominates the operator norm. -/
 theorem enorm_le_summingENorm (T : E →L[𝕜] F) : ‖T‖ₑ ≤ T.summingENorm p := by
   refine T.opENorm_le_bound fun v ↦ ?_
   rcases eq_or_ne ‖v‖ₑ 0 with hv | hv
@@ -293,7 +307,7 @@ theorem summingENorm_eq_zero_iff {F : Type*} [NormedAddCommGroup F] [NormedSpace
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ summingENorm_zero⟩
   exact T.opENorm_eq_zero_iff.mp (le_antisymm (h ▸ enorm_le_summingENorm T) bot_le)
 
-/-- The rank-one operator `x ↦ f x • y` has gauge `‖f‖ ‖y‖`. -/
+/-- The rank-one operator $`x \mapsto f x \cdot y` has gauge $`\|f\| \|y\|`. -/
 @[simp]
 theorem summingENorm_smulRight (f : StrongDual 𝕜 E) (y : F) :
     (f.smulRight y).summingENorm p = ‖f‖ₑ * ‖y‖ₑ := by
@@ -304,7 +318,7 @@ theorem summingENorm_smulRight (f : StrongDual 𝕜 E) (y : F) :
         ENNReal.ofReal_mul (norm_nonneg _)]
     _ ≤ _ := enorm_le_summingENorm _
 
-/-- The `p`-summing gauge is lower semicontinuous for the operator-norm topology. -/
+/-- The {lean}`p`-summing gauge is lower semicontinuous for the operator-norm topology. -/
 theorem lowerSemicontinuous_summingENorm :
     LowerSemicontinuous (summingENorm p : (E →L[𝕜] F) → ℝ≥0∞) := by
   refine lowerSemicontinuous_iSup fun n ↦ lowerSemicontinuous_iSup fun x ↦ ?_
@@ -332,7 +346,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- A bounded operator maps a family of zero weak norm to a family of zero `Lᵖ` norm. -/
+/-- A bounded operator maps a family of zero weak norm to a family of zero $`L^p` norm. -/
 theorem norm_toLp_eq_zero_of_weakLpNorm_eq_zero (T : E →L[𝕜] F) {ι : Type*} [Fintype ι]
     {x : ι → E} (hx : weakLpNorm (𝕜 := 𝕜) p x = 0) :
     ‖WithLp.toLp p (fun i ↦ T (x i))‖ = 0 := by
@@ -341,7 +355,7 @@ theorem norm_toLp_eq_zero_of_weakLpNorm_eq_zero (T : E →L[𝕜] F) {ι : Type*
   have hxi : ‖x i‖ = 0 := le_antisymm (hx ▸ norm_le_weakLpNorm p x i) (norm_nonneg _)
   simpa [hxi] using T.le_opNorm (x i)
 
-/-- The defining inequality with the constant `πₚ(T)`, for families indexed by any finite type.
+/-- The defining inequality with the constant $`\pi_p(T)`, for families indexed by any finite type.
 Over real or complex scalars no finiteness assumption is needed. -/
 theorem enorm_toLp_le_summingENorm_mul (T : E →L[𝕜] F) {ι : Type*} [Fintype ι] (x : ι → E) :
     ‖WithLp.toLp p (fun i ↦ T (x i))‖ₑ ≤
@@ -353,7 +367,7 @@ theorem enorm_toLp_le_summingENorm_mul (T : E →L[𝕜] F) {ι : Type*} [Fintyp
       exact le_top
   · exact enorm_toLp_le_summingENorm_mul_of_ne_top hT x
 
-/-- At exponent `∞` the summing gauge is the operator norm. -/
+/-- At exponent $`\infty` the summing gauge is the operator norm. -/
 @[simp]
 theorem summingENorm_top (T : E →L[𝕜] F) : T.summingENorm ∞ = ‖T‖ₑ := by
   refine le_antisymm ?_ (enorm_le_summingENorm T)
@@ -362,8 +376,8 @@ theorem summingENorm_top (T : E →L[𝕜] F) : T.summingENorm ∞ = ‖T‖ₑ 
   rw [weakLpNorm_top]
   exact PiLp.norm_toLp_comp_le T.le_opNorm x
 
-/-- **Inclusion of summing operators.** The summing gauge decreases as the exponent grows:
-`π_q(T) ≤ π_p(T)` for `p ≤ q`. -/
+/-- *Inclusion of summing operators.* The summing gauge decreases as the exponent grows:
+$`\pi_q(T) \le \pi_p(T)` for $`p \le q`. -/
 theorem summingENorm_le_summingENorm_of_exponent_le {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q)
     (T : E →L[𝕜] F) : T.summingENorm q ≤ T.summingENorm p := by
   rcases eq_or_ne q ∞ with rfl | hq
@@ -428,8 +442,8 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] (p : ℝ≥0∞) [Fact (1
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
 variable (E F) in
-/-- The absolutely `p`-summing operators from `E` to `F`: the bounded operators of finite
-`p`-summing gauge. -/
+/-- The absolutely {lean}`p`-summing operators from {lean}`E` to {lean}`F`: the bounded operators of
+finite {lean}`p`-summing gauge. -/
 def absolutelySummingOperators : Submodule 𝕜 (E →L[𝕜] F) where
   carrier := {T | T.summingENorm p < ∞}
   add_mem' {S T} hS hT :=
@@ -445,8 +459,8 @@ variable {𝕜 p}
 theorem mem_absolutelySummingOperators {T : E →L[𝕜] F} :
     T ∈ absolutelySummingOperators 𝕜 p E F ↔ T.summingENorm p < ∞ := Iff.rfl
 
-/-- An operator is absolutely `p`-summing iff for some constant `C` the `Lᵖ` norm of `(T xᵢ)ᵢ` is
-at most `C * weakLpNorm p x` for every finite family `x`. -/
+/-- An operator is absolutely {lean}`p`-summing iff for some constant $`C` the $`L^p` norm of
+$`(T x_i)_i` is at most $`C \cdot \operatorname{weakLpNorm}(p, x)` for every finite family $`x`. -/
 theorem mem_absolutelySummingOperators_iff {T : E →L[𝕜] F} :
     T ∈ absolutelySummingOperators 𝕜 p E F ↔ ∃ C, 0 ≤ C ∧ ∀ (n : ℕ) (x : Fin n → E),
       ‖WithLp.toLp p (fun i ↦ T (x i))‖ ≤ C * weakLpNorm (𝕜 := 𝕜) p x := by
@@ -486,15 +500,15 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Absolutely `p`-summing operators are absolutely `q`-summing for `p ≤ q`. -/
+/-- Absolutely {lean}`p`-summing operators are absolutely {lean}`q`-summing for $`p \le q`. -/
 theorem absolutelySummingOperators_le_of_exponent_le {p q : ℝ≥0∞} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] (hpq : p ≤ q) :
     absolutelySummingOperators 𝕜 p E F ≤ absolutelySummingOperators 𝕜 q E F :=
   fun T hT ↦ (T.summingENorm_le_summingENorm_of_exponent_le hpq).trans_lt hT
 
-/-! ### Absolutely `1`-summing operators and unconditional summability -/
+/-! ### Absolutely $`1`-summing operators and unconditional summability -/
 
-/-- An absolutely `1`-summing operator sends unconditionally summable families to absolutely
+/-- An absolutely $`1`-summing operator sends unconditionally summable families to absolutely
 summable families. -/
 theorem summable_norm_apply_of_mem_absolutelySummingOperators_one {T : E →L[𝕜] F}
     (hT : T ∈ absolutelySummingOperators 𝕜 1 E F) {ι : Type*} {x : ι → E} (hx : Summable x) :
@@ -510,8 +524,8 @@ theorem summable_norm_apply_of_mem_absolutelySummingOperators_one {T : E →L[�
       T.norm_toLp_le_toReal_summingENorm_mul hT.ne _
     _ ≤ (T.summingENorm 1).toReal * C := by gcongr; exact hC s
 
-/-- An operator that is not absolutely `1`-summing admits, for every `k`, a finite family whose
-image has `L¹` norm one while its weak `L¹` norm is at most `2⁻ᵏ`. -/
+/-- An operator that is not absolutely $`1`-summing admits, for every {lean}`k`, a finite family
+whose image has $`L^1` norm one while its weak $`L^1` norm is at most $`2^{-k}`. -/
 private theorem exists_norm_toLp_eq_one_weakLpNorm_le {T : E →L[𝕜] F}
     (hT : T ∉ absolutelySummingOperators 𝕜 1 E F) (k : ℕ) :
     ∃ (n : ℕ) (y : Fin n → E), ‖WithLp.toLp 1 (fun i ↦ T (y i))‖ = 1 ∧
@@ -537,7 +551,7 @@ private theorem exists_norm_toLp_eq_one_weakLpNorm_le {T : E →L[𝕜] F}
         norm_num
       _ ≤ a * (1 / 2) ^ k := by gcongr
 
-/-- **Absolutely `1`-summing operators and series.** An operator is absolutely `1`-summing exactly
+/-- *Absolutely $`1`-summing operators and series.* An operator is absolutely $`1`-summing exactly
 when it sends unconditionally convergent series to absolutely convergent series. This is usually
 stated on Banach spaces, but it holds without completeness. -/
 theorem mem_absolutelySummingOperators_one_iff {T : E →L[𝕜] F} :
@@ -579,7 +593,7 @@ variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] (p : ℝ≥0∞) [Fact (1
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The `p`-summing gauge `πₚ` as an operator gauge. -/
+/-- The {lean}`p`-summing gauge $`\pi_p` as an operator gauge. -/
 def summingGauge : OperatorGauge 𝕜 E F where
   toFun T := T.summingENorm p
   map_add_le' := ContinuousLinearMap.summingENorm_add_le
@@ -588,87 +602,89 @@ def summingGauge : OperatorGauge 𝕜 E F where
 
 variable {𝕜 p E F}
 
-/-- The `p`-summing gauge evaluated at an operator is its `p`-summing norm `πₚ`. -/
+/-- The {lean}`p`-summing gauge evaluated at an operator is its {lean}`p`-summing norm $`\pi_p`. -/
 @[simp]
 theorem summingGauge_apply (T : E →L[𝕜] F) : summingGauge 𝕜 p E F T = T.summingENorm p := (rfl)
 
-/-- The operators of finite `p`-summing gauge are the absolutely `p`-summing operators. -/
+/-- The operators of finite {lean}`p`-summing gauge are the absolutely {lean}`p`-summing operators.
+-/
 @[simp]
 theorem finiteSubmodule_summingGauge :
     (summingGauge 𝕜 p E F).finiteSubmodule = absolutelySummingOperators 𝕜 p E F := by
   ext T
   rw [OperatorGauge.mem_finiteSubmodule, mem_absolutelySummingOperators, summingGauge_apply]
 
-/-- The `p`-summing gauge is lower semicontinuous for the operator-norm topology. -/
+/-- The {lean}`p`-summing gauge is lower semicontinuous for the operator-norm topology. -/
 theorem lowerSemicontinuous_summingGauge : LowerSemicontinuous (summingGauge 𝕜 p E F) :=
   ContinuousLinearMap.lowerSemicontinuous_summingENorm
 
 variable (𝕜 p E F) in
-/-- The operator ideal `Πₚ(E, F)` of absolutely `p`-summing operators. When `F` is a normed
-space it is normed by the `p`-summing norm `πₚ`; it is then a Banach space when `F` is complete,
-and its inclusion `OperatorGauge.Carrier.toContinuousLinearMapL` into the bounded operators is a
-contraction. -/
+/-- The operator ideal $`\Pi_p(E, F)` of absolutely {lean}`p`-summing operators. When {lean}`F` is a
+normed space it is normed by the {lean}`p`-summing norm $`\pi_p`; it is then a Banach space when
+{lean}`F` is complete, and its inclusion {name}`OperatorGauge.Carrier.toContinuousLinearMapL` into
+the bounded operators is a contraction. -/
 abbrev AbsolutelySumming := (summingGauge 𝕜 p E F).Carrier
 
 namespace AbsolutelySumming
 
-/-- The underlying operators of `Πₚ(E, F)` are the absolutely `p`-summing operators. -/
+/-- The underlying operators of $`\Pi_p(E, F)` are the absolutely {lean}`p`-summing operators. -/
 theorem toContinuousLinearMap_mem (T : AbsolutelySumming 𝕜 p E F) :
     T.toContinuousLinearMap ∈ absolutelySummingOperators 𝕜 p E F :=
   mem_absolutelySummingOperators.2 (by simpa using T.gauge_lt_top)
 
-/-- An absolutely `p`-summing operator as an element of `Πₚ(E, F)`. -/
+/-- An absolutely {lean}`p`-summing operator as an element of $`\Pi_p(E, F)`. -/
 def mk' {T : E →L[𝕜] F} (hT : T ∈ absolutelySummingOperators 𝕜 p E F) :
     AbsolutelySumming 𝕜 p E F :=
   ⟨T, by simpa using hT⟩
 
-/-- The operator underlying `mk' hT` is the operator `T` it was built from. -/
+/-- The operator underlying {lean}`mk' hT` is the operator {lean}`T` it was built from. -/
 @[simp]
 theorem toContinuousLinearMap_mk' {T : E →L[𝕜] F}
     (hT : T ∈ absolutelySummingOperators 𝕜 p E F) : (mk' hT).toContinuousLinearMap = T := (rfl)
 
 variable (p) in
-/-- The rank-one operator `x ↦ f x • y` in `Πₚ(E, F)`. -/
+/-- The rank-one operator $`x \mapsto f x \cdot y` in $`\Pi_p(E, F)`. -/
 def smulRight (f : StrongDual 𝕜 E) (y : F) : AbsolutelySumming 𝕜 p E F :=
   mk' (smulRight_mem_absolutelySummingOperators f y)
 
-/-- The operator underlying `smulRight f y` is the rank-one operator `f.smulRight y`. -/
+/-- The operator underlying {name}`smulRight` of $`f` and $`y` is the rank-one operator
+{lean}`f.smulRight y`. -/
 @[simp]
 theorem toContinuousLinearMap_smulRight (f : StrongDual 𝕜 E) (y : F) :
     (smulRight p f y).toContinuousLinearMap = f.smulRight y := (rfl)
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- `Πₚ(E, F)` is a Banach space when `F` is complete. -/
+/-- $`\Pi_p(E, F)` is a Banach space when {lean}`F` is complete. -/
 instance [CompleteSpace F] : CompleteSpace (AbsolutelySumming 𝕜 p E F) :=
   OperatorGauge.completeSpace_carrier_of_lowerSemicontinuous lowerSemicontinuous_summingGauge
 
-/-- The norm of `Πₚ(E, F)` is the `p`-summing norm. -/
+/-- The norm of $`\Pi_p(E, F)` is the {lean}`p`-summing norm. -/
 theorem norm_def (T : AbsolutelySumming 𝕜 p E F) :
     ‖T‖ = (T.toContinuousLinearMap.summingENorm p).toReal := by
   rw [OperatorGauge.Carrier.norm_def, summingGauge_apply]
 
-/-- The extended norm of `Πₚ(E, F)` is the `p`-summing gauge. -/
+/-- The extended norm of $`\Pi_p(E, F)` is the {lean}`p`-summing gauge. -/
 theorem enorm_eq_summingENorm (T : AbsolutelySumming 𝕜 p E F) :
     ‖T‖ₑ = T.toContinuousLinearMap.summingENorm p :=
   OperatorGauge.Carrier.enorm_eq_gauge T
 
-/-- The defining inequality of absolutely `p`-summing operators holds with constant the norm
-of `Πₚ(E, F)`. -/
+/-- The defining inequality of absolutely {lean}`p`-summing operators holds with constant the norm
+of $`\Pi_p(E, F)`. -/
 theorem norm_toLp_le (T : AbsolutelySumming 𝕜 p E F) {ι : Type*} [Fintype ι] (x : ι → E) :
     ‖WithLp.toLp p (fun i ↦ T.toContinuousLinearMap (x i))‖ ≤ ‖T‖ * weakLpNorm (𝕜 := 𝕜) p x := by
   rw [norm_def]
   exact ContinuousLinearMap.norm_toLp_le_toReal_summingENorm_mul
     (T.toContinuousLinearMap_mem).ne x
 
-/-- The norm of `Πₚ(E, F)` is the least constant in the defining inequality. -/
+/-- The norm of $`\Pi_p(E, F)` is the least constant in the defining inequality. -/
 theorem norm_le_iff {T : AbsolutelySumming 𝕜 p E F} {C : ℝ} (hC : 0 ≤ C) :
     ‖T‖ ≤ C ↔ ∀ (n : ℕ) (x : Fin n → E),
       ‖WithLp.toLp p (fun i ↦ T.toContinuousLinearMap (x i))‖ ≤ C * weakLpNorm (𝕜 := 𝕜) p x := by
   rw [← ContinuousLinearMap.summingENorm_le_ofReal_iff hC, ← enorm_eq_summingENorm,
     ← ofReal_norm, ENNReal.ofReal_le_ofReal_iff hC]
 
-/-- The rank-one operator `x ↦ f x • y` has `p`-summing norm `‖f‖ ‖y‖`. -/
+/-- The rank-one operator $`x \mapsto f x \cdot y` has {lean}`p`-summing norm $`\|f\| \|y\|`. -/
 @[simp]
 theorem norm_smulRight (f : StrongDual 𝕜 E) (y : F) :
     ‖smulRight p f y‖ = ‖f‖ * ‖y‖ := by
@@ -679,7 +695,7 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace 𝕜 G]
 
 variable (E p) in
 /-- Composition on the left with a bounded operator, as a bounded linear map
-`Πₚ(E, F) → Πₚ(E, G)` of norm at most `‖A‖`. -/
+$`\Pi_p(E, F) \to \Pi_p(E, G)` of norm at most $`\|A\|`. -/
 def postcomp (A : F →L[𝕜] G) : AbsolutelySumming 𝕜 p E F →L[𝕜] AbsolutelySumming 𝕜 p E G :=
   LinearMap.mkContinuous
     { toFun T := mk' (comp_left_mem_absolutelySummingOperators A T.toContinuousLinearMap_mem)
@@ -689,12 +705,13 @@ def postcomp (A : F →L[𝕜] G) : AbsolutelySumming 𝕜 p E F →L[𝕜] Abso
       ofReal_norm, ofReal_norm, ofReal_norm, enorm_eq_summingENorm, enorm_eq_summingENorm]
     exact A.summingENorm_comp_left_le _
 
-/-- The operator underlying `postcomp p E A T` is the composite `A ∘L T`. -/
+/-- The operator underlying {lean}`postcomp p E A T` is the composite
+{lean}`A ∘L T.toContinuousLinearMap`. -/
 @[simp]
 theorem toContinuousLinearMap_postcomp (A : F →L[𝕜] G) (T : AbsolutelySumming 𝕜 p E F) :
     (postcomp p E A T).toContinuousLinearMap = A ∘L T.toContinuousLinearMap := (rfl)
 
-/-- Composition on the left multiplies the `p`-summing norm by at most `‖A‖`. -/
+/-- Composition on the left multiplies the {lean}`p`-summing norm by at most $`\|A\|`. -/
 theorem norm_postcomp_le (A : F →L[𝕜] G) : ‖postcomp p E A‖ ≤ ‖A‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg A) _
 
@@ -702,7 +719,7 @@ variable {D : Type*} [SeminormedAddCommGroup D] [NormedSpace 𝕜 D]
 
 variable (F p) in
 /-- Composition on the right with a bounded operator, as a bounded linear map
-`Πₚ(E, F) → Πₚ(D, F)` of norm at most `‖B‖`. -/
+$`\Pi_p(E, F) \to \Pi_p(D, F)` of norm at most $`\|B\|`. -/
 def precomp (B : D →L[𝕜] E) : AbsolutelySumming 𝕜 p E F →L[𝕜] AbsolutelySumming 𝕜 p D F :=
   LinearMap.mkContinuous
     { toFun T := mk' (comp_right_mem_absolutelySummingOperators T.toContinuousLinearMap_mem B)
@@ -714,12 +731,13 @@ def precomp (B : D →L[𝕜] E) : AbsolutelySumming 𝕜 p E F →L[𝕜] Absol
       mul_comm]
     exact ContinuousLinearMap.summingENorm_comp_right_le _ B
 
-/-- The operator underlying `precomp p F B T` is the composite `T ∘L B`. -/
+/-- The operator underlying {lean}`precomp p F B T` is the composite
+{lean}`T.toContinuousLinearMap ∘L B`. -/
 @[simp]
 theorem toContinuousLinearMap_precomp (B : D →L[𝕜] E) (T : AbsolutelySumming 𝕜 p E F) :
     (precomp p F B T).toContinuousLinearMap = T.toContinuousLinearMap ∘L B := (rfl)
 
-/-- Composition on the right multiplies the `p`-summing norm by at most `‖B‖`. -/
+/-- Composition on the right multiplies the {lean}`p`-summing norm by at most $`\|B\|`. -/
 theorem norm_precomp_le (B : D →L[𝕜] E) : ‖precomp p F B‖ ≤ ‖B‖ :=
   LinearMap.mkContinuous_norm_le _ (norm_nonneg B) _
 
@@ -735,7 +753,7 @@ variable {𝕜 : Type*} [RCLike 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)] {E F : T
 namespace AbsolutelySumming
 
 variable (𝕜 E F) in
-/-- The inclusion `Πₚ(E, F) → Π_q(E, F)` for `p ≤ q`, as a contraction. -/
+/-- The inclusion $`\Pi_p(E, F) \to \Pi_q(E, F)` for $`p \le q`, as a contraction. -/
 def inclusion {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q) :
     AbsolutelySumming 𝕜 p E F →L[𝕜] AbsolutelySumming 𝕜 q E F :=
   LinearMap.mkContinuous
@@ -748,7 +766,7 @@ def inclusion {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q) :
     exact ENNReal.toReal_mono T.toContinuousLinearMap_mem.ne
       (ContinuousLinearMap.summingENorm_le_summingENorm_of_exponent_le hpq _)
 
-/-- The operator underlying `inclusion 𝕜 E F hpq T` is the operator underlying `T`. -/
+/-- The operator underlying {lean}`inclusion 𝕜 E F hpq T` is the operator underlying {lean}`T`. -/
 @[simp]
 theorem toContinuousLinearMap_inclusion {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q)
     (T : AbsolutelySumming 𝕜 p E F) :
@@ -756,7 +774,7 @@ theorem toContinuousLinearMap_inclusion {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq :
   toContinuousLinearMap_mk' (absolutelySummingOperators_le_of_exponent_le hpq
     T.toContinuousLinearMap_mem)
 
-/-- The inclusion `Πₚ(E, F) → Π_q(E, F)` is a contraction. -/
+/-- The inclusion $`\Pi_p(E, F) \to \Pi_q(E, F)` is a contraction. -/
 theorem norm_inclusion_le {q : ℝ≥0∞} [Fact (1 ≤ q)] (hpq : p ≤ q) :
     ‖inclusion 𝕜 E F hpq‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _

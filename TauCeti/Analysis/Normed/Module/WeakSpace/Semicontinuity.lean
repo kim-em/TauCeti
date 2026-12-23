@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.Module.Spaces.WeakDual
 import TauCeti.Analysis.Normed.Module.WeakSpace.Bounded
 import TauCeti.Topology.Algebra.Module.WeakSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak lower comparison for quadratic forms
 

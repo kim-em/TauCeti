@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Module.Unitization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitizing bounded bimodule actions
 
-A bounded bilinear action `M : A →L[𝕜] E →L[𝕜] E` extends uniquely to a bounded
-bilinear action of the external ℓ¹ unitization, with `(λ,a)` acting as `λ • id + M a`.
-This construction does not require an associativity law. It therefore applies to both
-left and right actions, with the algebra argument first in both cases.
+A bounded bilinear action $`M`, a continuous $`\Bbbk`-linear map from $`A` to the continuous
+$`\Bbbk`-linear maps from $`E` to $`E`, extends uniquely to a bounded bilinear action of the
+external ℓ¹ unitization, with $`(\lambda, a)` acting as $`\lambda \cdot \operatorname{id} + M(a)`.
+This construction does not require an associativity law. It therefore applies to both left and right
+actions, with the algebra argument first in both cases.
 
-The left associativity, reversed right associativity (`unitizationActionL_mul_rev_iff`),
-and commuting-action laws hold for the extensions exactly when they hold for the original
-actions. Thus a bounded bimodule
-over a possibly nonunital algebra is equivalently a compatible unital bounded bimodule
-over its unitization. No contractivity or completeness assumption is needed. The
+The left associativity, reversed right associativity
+({forward (full := ContinuousLinearMap.unitizationActionL_mul_rev_iff)}`unitizationActionL_mul_rev_iff`),
+and commuting-action laws hold for the extensions exactly when they hold for the original actions.
+Thus a bounded bimodule over a possibly nonunital algebra is equivalently a compatible unital
+bounded bimodule over its unitization. No contractivity or completeness assumption is needed. The
 uniqueness and intertwining results allow module maps to pass between these descriptions.
 
 The single-action extension, uniqueness, left associativity, and intertwining results live in
-`TauCeti.Analysis.Normed.Module.Unitization.Basic`. Its
-`ContinuousLinearMap.unitizationAction` is the algebra-homomorphism form of the same extension
+{module}`TauCeti.Analysis.Normed.Module.Unitization.Basic`. Its
+{name}`ContinuousLinearMap.unitizationAction` is the algebra-homomorphism form of the same extension
 for associative left actions.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §§1.3 and 2.8.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §§1.3 and 2.8.
 -/
 
 public section
@@ -43,8 +47,8 @@ variable {𝕜 A E : Type*} [NontriviallyNormedField 𝕜]
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- Right associativity is preserved and reflected by unitization. Here `R a x`
-means `x · a`, so the order of the nested actions is reversed. -/
+/-- Right associativity is preserved and reflected by unitization. Here $`R(a, x)`
+means $`x \cdot a`, so the order of the nested actions is reversed. -/
 theorem unitizationActionL_mul_rev_iff (R : A →L[𝕜] E →L[𝕜] E) :
     (∀ u v x, R.unitizationActionL (u * v) x =
       R.unitizationActionL v (R.unitizationActionL u x)) ↔

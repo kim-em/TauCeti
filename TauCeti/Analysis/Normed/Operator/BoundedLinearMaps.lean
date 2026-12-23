@@ -6,25 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded bilinear maps and bounded scalar actions over a normed ring
 
-Over a seminormed commutative ring `R`, which need not be a field, an `R`-bilinear map `β` with
-`‖β x y‖ ≤ C * ‖x‖ * ‖y‖` is jointly continuous (`LinearMap.continuous₂_of_bound`), and so is a
-scalar action with `‖r • m‖ ≤ C * ‖r‖ * ‖m‖` (`TauCeti.continuousSMul_of_norm_smul_le`).
-For an `R`-algebra `S`, a bound on the action makes the structure map bounded
-(`TauCeti.exists_norm_algebraMap_le_of_norm_smul_le`), and conversely a bound on the structure map
-makes the action bounded (`TauCeti.exists_norm_smul_le_of_norm_algebraMap_le`).
-The evaluation action of bounded operators on a seminormed space is bounded
-(`ContinuousLinearMap.isBoundedSMul_apply`) and hence jointly continuous
-(`IsBoundedSMul.continuousSMul`), as is every submonoid such as the unitary group.
+Over a seminormed commutative ring $`R`, which need not be a field, an $`R`-bilinear map $`\beta`
+with $`\|\beta(x, y)\| \le C \cdot \|x\| \cdot \|y\|` is jointly continuous
+({forward}`LinearMap.continuous₂_of_bound`), and so is a scalar action with
+$`\|r \cdot m\| \le C \cdot \|r\| \cdot \|m\|` ({forward}`TauCeti.continuousSMul_of_norm_smul_le`).
+For an $`R`-algebra $`S`, a bound on the action makes the structure map bounded
+({forward}`TauCeti.exists_norm_algebraMap_le_of_norm_smul_le`), and conversely a bound on the
+structure map makes the action bounded
+({forward}`TauCeti.exists_norm_smul_le_of_norm_algebraMap_le`). The evaluation action of bounded
+operators on a seminormed space is bounded ({forward}`ContinuousLinearMap.isBoundedSMul_apply`) and
+hence jointly continuous ({name}`IsBoundedSMul.continuousSMul`), as is every submonoid such as the
+unitary group.
 
-A fibrewise linear change of coordinates `(x, v) ↦ (x, e x v)`, with `e` continuous at `a`, tends
-to `(a, 0)` at `(a, 0)` (`ContinuousAt.tendsto_prodMk_clm_apply`).
+A fibrewise linear change of coordinates $`(x, v) \mapsto (x, e x v)`, with $`e` continuous at $`a`,
+tends to $`(a, 0)` at $`(a, 0)` ({forward}`ContinuousAt.tendsto_prodMk_clm_apply`).
 
 Bounded operators act jointly continuously on their domain for the operator norm topology
-(`IsBoundedSMul.continuousSMul`), and so does every submonoid of them, such as a
+({name}`IsBoundedSMul.continuousSMul`), and so does every submonoid of them, such as a
 unitary group.
 -/
 
@@ -35,7 +40,7 @@ open scoped NNReal
 
 variable {R : Type*} [SeminormedCommRing R]
 
-/-- An `R`-bilinear map bounded by `C * ‖x‖ * ‖y‖` is jointly continuous. -/
+/-- An {lean}`R`-bilinear map bounded by $`C \cdot \|x\| \cdot \|y\|` is jointly continuous. -/
 theorem LinearMap.continuous₂_of_bound {X Y Z : Type*} [SeminormedAddCommGroup X]
     [Module R X] [SeminormedAddCommGroup Y] [Module R Y] [SeminormedAddCommGroup Z] [Module R Z]
     (β : X →ₗ[R] Y →ₗ[R] Z) (C : ℝ) (hβ : ∀ x y, ‖β x y‖ ≤ C * ‖x‖ * ‖y‖) :
@@ -48,29 +53,31 @@ theorem LinearMap.continuous₂_of_bound {X Y Z : Type*} [SeminormedAddCommGroup
       bound := ⟨max C 1, by positivity, fun x y ↦
         (hβ x y).trans (by gcongr; exact le_max_left _ _)⟩ }
 
-/-- A scalar action bounded by `C * ‖r‖ * ‖m‖` is continuous. -/
+/-- A scalar action bounded by $`C \cdot \|r\| \cdot \|m\|` is continuous. -/
 theorem TauCeti.continuousSMul_of_norm_smul_le {M : Type*} [SeminormedAddCommGroup M]
     [Module R M]
     (h : ∃ C : ℝ≥0, ∀ (r : R) (m : M), ‖r • m‖ ≤ C * ‖r‖ * ‖m‖) : ContinuousSMul R M :=
   h.elim fun C hC ↦ ⟨(LinearMap.lsmul R M).continuous₂_of_bound C hC⟩
 
 /-- The action of bounded operators on a seminormed space by evaluation is bounded:
-`‖f v‖ ≤ ‖f‖ * ‖v‖`. In particular it is jointly continuous, and so are the actions of the units
-and of submonoids such as the unitary group. -/
+{lean}`∀ (f : V →L[𝕜] V) (v : V), ‖f v‖ ≤ ‖f‖ * ‖v‖`. In particular it is jointly continuous, and so
+are the actions of the units and of submonoids such as the unitary group. -/
 instance ContinuousLinearMap.isBoundedSMul_apply {𝕜 V : Type*} [NontriviallyNormedField 𝕜]
     [SeminormedAddCommGroup V] [NormedSpace 𝕜 V] : IsBoundedSMul (V →L[𝕜] V) V :=
   .of_norm_smul_le ContinuousLinearMap.le_opNorm
 
-/-- If the action of `R` on an `R`-algebra `S` is bounded, `‖r • s‖ ≤ C * ‖r‖ * ‖s‖`, then so is
-the structure map: `‖algebraMap R S r‖ ≤ C * ‖1‖ * ‖r‖`. -/
+/-- If the action of {lean}`R` on an {lean}`R`-algebra {lean}`S` is bounded,
+$`\|r \cdot s\| \le C \cdot \|r\| \cdot \|s\|`, then so is the structure map:
+$`\|\operatorname{algebraMap}(R, S, r)\| \le C \cdot \|1\| \cdot \|r\|`. -/
 theorem TauCeti.exists_norm_algebraMap_le_of_norm_smul_le {S : Type*} [SeminormedRing S]
     [Algebra R S] (h : ∃ C : ℝ≥0, ∀ (r : R) (s : S), ‖r • s‖ ≤ C * ‖r‖ * ‖s‖) :
     ∃ C : ℝ≥0, ∀ r : R, ‖algebraMap R S r‖ ≤ C * ‖r‖ :=
   h.elim fun C hC ↦ ⟨C * ‖(1 : S)‖₊, fun r ↦ by
     simpa [Algebra.algebraMap_eq_smul_one, mul_right_comm] using hC r 1⟩
 
-/-- If the structure map of an `R`-algebra `S` is bounded, `‖algebraMap R S r‖ ≤ C * ‖r‖`, then
-so is the scalar action: `‖r • s‖ ≤ C * ‖r‖ * ‖s‖`. -/
+/-- If the structure map of an {lean}`R`-algebra {lean}`S` is bounded,
+$`\|\operatorname{algebraMap}(R, S, r)\| \le C \cdot \|r\|`, then so is the scalar action:
+$`\|r \cdot s\| \le C \cdot \|r\| \cdot \|s\|`. -/
 theorem TauCeti.exists_norm_smul_le_of_norm_algebraMap_le {S : Type*} [SeminormedRing S]
     [Algebra R S] (h : ∃ C : ℝ≥0, ∀ r : R, ‖algebraMap R S r‖ ≤ C * ‖r‖) :
     ∃ C : ℝ≥0, ∀ (r : R) (s : S), ‖r • s‖ ≤ C * ‖r‖ * ‖s‖ :=
@@ -78,8 +85,8 @@ theorem TauCeti.exists_norm_smul_le_of_norm_algebraMap_le {S : Type*} [Seminorme
     rw [Algebra.smul_def]
     exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right (hC r) (norm_nonneg s))
 
-/-- A fibrewise linear change of coordinates `(x, v) ↦ (x, e x v)`, with `e` continuous at `a`,
-tends to `(a, 0)` at `(a, 0)`. -/
+/-- A fibrewise linear change of coordinates $`(x, v) \mapsto (x, e x v)`, with {lean}`e` continuous
+at {lean}`a`, tends to $`(a, 0)` at $`(a, 0)`. -/
 theorem ContinuousAt.tendsto_prodMk_clm_apply {𝕜 X E F : Type*} [NontriviallyNormedField 𝕜]
     [TopologicalSpace X] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F]
     [NormedSpace 𝕜 F] {e : X → E →L[𝕜] F} {a : X} (he : ContinuousAt e a) :

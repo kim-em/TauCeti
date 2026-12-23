@@ -12,23 +12,26 @@ public import Mathlib.Order.Bounds.Defs
 public import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suprema approximated by finite suprema in Banach lattices
 
-A set `S` in a real Banach lattice has a least upper bound as soon as, for every `δ > 0`, some
-finite nonempty subset `F ⊆ S` dominates `S` up to `δ • z` for one fixed vector `z`
-(`TauCeti.exists_isLUB_of_forall_exists_finset_le_add_smul`). The suprema of finite subsets for
-`δ = 1 / (n + 1)` then form a Cauchy sequence, whose limit is the least upper bound because the
-order is closed.
+A set $`S` in a real Banach lattice has a least upper bound as soon as, for every $`\delta > 0`,
+some finite nonempty subset $`F \subseteq S` dominates $`S` up to $`\delta \cdot z` for one fixed
+vector $`z` ({forward}`TauCeti.exists_isLUB_of_forall_exists_finset_le_add_smul`). The suprema of
+finite subsets for $`\delta = 1 / (n + 1)` then form a Cauchy sequence, whose limit is the least
+upper bound because the order is closed.
 
-This produces the lattice `ℓᵖ` sums of finitely many vectors (for `1 ≤ p < ∞` the expressions
-`(∑ i, |xᵢ| ^ p) ^ (1 / p)`) as suprema of their combinations with coefficients in a compact ball,
-which finite nets of coefficients approximate in this sense.
+This produces the lattice $`\mathcal{l}^p` sums of finitely many vectors (for $`1 \le p < \infty`
+the expressions $`\left(\sum_i |x_i|^p\right)^{1/p}`) as suprema of their combinations with
+coefficients in a compact ball, which finite nets of coefficients approximate in this sense.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume II,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume II,
   Appendix F.1.
 -/
 
@@ -42,7 +45,7 @@ variable {E : Type*} [NormedAddCommGroup E] [Lattice E] [IsOrderedAddMonoid E] [
   [NormedSpace ℝ E] [IsOrderedModule ℝ E]
 
 /-- In a real Banach lattice, a set that nonempty finite subsets dominate up to arbitrarily small
-multiples `δ • z` of one vector has a least upper bound. -/
+multiples $`\delta \cdot z` of one vector has a least upper bound. -/
 theorem exists_isLUB_of_forall_exists_finset_le_add_smul [CompleteSpace E] {S : Set E} (z : E)
     (hS : ∀ δ : ℝ, 0 < δ → ∃ F : Finset E, F.Nonempty ∧ (F : Set E) ⊆ S ∧
       ∀ v ∈ S, ∃ w ∈ F, v ≤ w + δ • z) :

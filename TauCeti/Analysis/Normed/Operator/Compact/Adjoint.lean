@@ -8,49 +8,56 @@ module
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schauder's theorem: compactness of the adjoint
 
-The adjoint of a bounded operator `T : E →L[𝕜] F` between normed spaces is precomposition
-`ContinuousLinearMap.precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E`, `f ↦ f ∘ T`.
-**Schauder's theorem** says that an operator into a Banach space is compact if and only if its
-adjoint is compact (`ContinuousLinearMap.isCompactOperator_precomp_iff`).
+The adjoint of a bounded operator $`T`, a continuous $`𝕜`-linear map from $`E` to $`F`, between
+normed spaces is precomposition {name}`ContinuousLinearMap.precomp` applied to $`𝕜` and $`T`, a
+continuous $`𝕜`-linear map from the dual {name}`StrongDual` of $`F` to that of $`E`,
+$`f \mapsto f \circ T`.
+*Schauder's theorem* says that an operator into a Banach space is compact if and only if its adjoint
+is compact ({forward}`ContinuousLinearMap.isCompactOperator_precomp_iff`).
 
 The theorem is first proved for total boundedness of the image of the closed unit ball, where no
-completeness is needed (`ContinuousLinearMap.totallyBounded_precomp_image_closedBall_iff`).
+completeness is needed ({forward}`ContinuousLinearMap.totallyBounded_precomp_image_closedBall_iff`).
 
-* If `T` maps the unit ball to a totally bounded set, cover that image by finitely many balls
-  `ball yᵢ δ`. Functionals of norm at most `1` that are close at the finitely many centres `yᵢ`
-  are uniformly close on the image of the unit ball. The values at the centres range over a
-  bounded subset of the finite-dimensional space `𝕜ⁿ`, which is totally bounded because `𝕜` is
-  proper. Hence the adjoint maps the dual unit ball to a totally bounded set. This direction holds
-  over every proper nontrivially normed field.
+* If $`T` maps the unit ball to a totally bounded set, cover that image by finitely many balls
+  $`\operatorname{ball}(y_i, \delta)`. Functionals of norm at most $`1` that are close at the
+  finitely many centres $`y_i` are uniformly close on the image of the unit ball. The values at the
+  centres range over a bounded subset of the finite-dimensional space $`\mathbb{k}^n`, which is
+  totally bounded because $`\mathbb{k}` is proper. Hence the adjoint maps the dual unit ball to a
+  totally bounded set. This direction holds over every proper nontrivially normed field.
 * Conversely, applying this to the adjoint shows that the bidual operator maps the unit ball of the
-  bidual to a totally bounded set. The canonical maps into the biduals intertwine `T` with its
-  bidual operator, send the unit ball into the unit ball, and over `ℝ` or `ℂ` the map into the
-  bidual of `F` is an isometry by Hahn–Banach, so `T` maps the unit ball to a totally bounded set.
+  bidual to a totally bounded set. The canonical maps into the biduals intertwine $`T` with its
+  bidual operator, send the unit ball into the unit ball, and over $`\mathbb{R}` or $`\mathbb{C}`
+  the map into the bidual of $`F` is an isometry by Hahn–Banach, so $`T` maps the unit ball to a
+  totally bounded set.
 
 The dual of a normed space is complete, so the forward implication of Schauder's theorem,
-`IsCompactOperator.precomp`, needs no completeness hypothesis. The reverse implication
-`IsCompactOperator.of_precomp` needs `F` to be complete.
+{forward}`IsCompactOperator.precomp`, needs no completeness hypothesis. The reverse implication
+{forward}`IsCompactOperator.of_precomp` needs $`F` to be complete.
 
 ## Main declarations
 
-* `ContinuousLinearMap.totallyBounded_precomp_image_closedBall`: if `T` maps the unit ball to a
-  totally bounded set, so does its adjoint.
-* `ContinuousLinearMap.totallyBounded_precomp_image_closedBall_iff`: over `ℝ` or `ℂ`, the converse
-  also holds.
-* `IsCompactOperator.precomp`: the adjoint of a compact operator is compact.
-* `IsCompactOperator.of_precomp`: an operator into a Banach space with compact adjoint is compact.
-* `ContinuousLinearMap.isCompactOperator_precomp_iff`: Schauder's theorem.
+* {forward}`ContinuousLinearMap.totallyBounded_precomp_image_closedBall`: if $`T` maps the unit ball
+  to a totally bounded set, so does its adjoint.
+* {forward}`ContinuousLinearMap.totallyBounded_precomp_image_closedBall_iff`: over $`\mathbb{R}` or
+  $`\mathbb{C}`, the converse also holds.
+* {forward}`IsCompactOperator.precomp`: the adjoint of a compact operator is compact.
+* {forward}`IsCompactOperator.of_precomp`: an operator into a Banach space with compact adjoint is
+  compact.
+* {forward}`ContinuousLinearMap.isCompactOperator_precomp_iff`: Schauder's theorem.
 
 ## References
 
-* J. Schauder, *Über lineare, vollstetige Funktionaloperationen*, Studia Math. **2** (1930),
+* J. Schauder, _Über lineare, vollstetige Funktionaloperationen_, Studia Math. *2* (1930),
   183–196.
-* W. Rudin, *Functional Analysis*, 2nd ed., Theorem 4.19.
-* R. E. Megginson, *An Introduction to Banach Space Theory*, Theorem 3.4.15.
+* W. Rudin, _Functional Analysis_, 2nd ed., Theorem 4.19.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, Theorem 3.4.15.
 -/
 
 public section
@@ -66,8 +73,8 @@ section Proper
 variable [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Two functionals of norm at most one that are `δ`-close at the points of a `δ`-net `t` of a set
-`s` are `3 δ`-close on `s`. -/
+/-- Two functionals of norm at most one that are {lean}`δ`-close at the points of a {lean}`δ`-net
+{lean}`t` of a set {lean}`s` are $`3 \delta`-close on {lean}`s`. -/
 private theorem norm_apply_sub_apply_lt_of_subset_iUnion_ball {f g : StrongDual 𝕜 F}
     (hf : ‖f‖ ≤ 1) (hg : ‖g‖ ≤ 1) {s t : Set F} {δ : ℝ} (hst : s ⊆ ⋃ y ∈ t, ball y δ)
     (hfg : ∀ y ∈ t, ‖f y - g y‖ < δ) {z : F} (hz : z ∈ s) : ‖f z - g z‖ < 3 * δ := by
@@ -143,8 +150,8 @@ section RCLike
 variable [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Over `ℝ` or `ℂ`, a bounded operator maps the closed unit ball to a totally bounded set if and
-only if its adjoint does. -/
+/-- Over $`\mathbb{R}` or $`\mathbb{C}`, a bounded operator maps the closed unit ball to a totally
+bounded set if and only if its adjoint does. -/
 theorem totallyBounded_precomp_image_closedBall_iff {T : E →L[𝕜] F} :
     TotallyBounded
         ((precomp 𝕜 T : StrongDual 𝕜 F →L[𝕜] StrongDual 𝕜 E) '' closedBall 0 1) ↔
@@ -173,7 +180,7 @@ open ContinuousLinearMap
 
 variable {𝕜 E F : Type*}
 
-/-- **Schauder's theorem**, forward direction: the adjoint of a compact operator is compact. It
+/-- *Schauder's theorem*, forward direction: the adjoint of a compact operator is compact. It
 holds over every proper nontrivially normed field, without completeness hypotheses, because the
 dual of a normed space is complete. -/
 theorem IsCompactOperator.precomp [NontriviallyNormedField 𝕜] [ProperSpace 𝕜]
@@ -184,8 +191,8 @@ theorem IsCompactOperator.precomp [NontriviallyNormedField 𝕜] [ProperSpace �
     totallyBounded_precomp_image_closedBall <|
       hT.totallyBounded_image_closedBall (σ₁₂ := RingHom.id 𝕜) 1
 
-/-- **Schauder's theorem**, reverse direction: an operator into a Banach space over `ℝ` or `ℂ`
-whose adjoint is compact is itself compact. -/
+/-- *Schauder's theorem*, reverse direction: an operator into a Banach space over $`\mathbb{R}` or
+$`\mathbb{C}` whose adjoint is compact is itself compact. -/
 theorem IsCompactOperator.of_precomp [RCLike 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [CompleteSpace F] {T : E →L[𝕜] F}
@@ -198,8 +205,8 @@ theorem IsCompactOperator.of_precomp [RCLike 𝕜]
 
 namespace ContinuousLinearMap
 
-/-- **Schauder's theorem**: an operator into a Banach space over `ℝ` or `ℂ` is compact if and only
-if its adjoint is compact. -/
+/-- *Schauder's theorem*: an operator into a Banach space over $`\mathbb{R}` or $`\mathbb{C}` is
+compact if and only if its adjoint is compact. -/
 theorem isCompactOperator_precomp_iff [RCLike 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     [CompleteSpace F] {T : E →L[𝕜] F} :

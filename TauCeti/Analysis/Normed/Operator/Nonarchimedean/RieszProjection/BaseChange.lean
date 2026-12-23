@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.BaseChange
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszProjection.Multiplicity
 
+set_option doc.verso true
+
 /-!
 # Algebraic multiplicities under bounded field extension
 
@@ -22,8 +24,8 @@ and no identification of an infinite-dimensional completed tensor product.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7, Proposition 12.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7, Proposition 12.
 -/
 
 public section

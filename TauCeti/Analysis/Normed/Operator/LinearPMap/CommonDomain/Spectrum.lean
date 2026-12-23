@@ -14,94 +14,105 @@ import Mathlib.Topology.MetricSpace.Pseudo.Lemmas
 import TauCeti.Analysis.Normed.Operator.Compact.Eigenspace
 import TauCeti.Analysis.Normed.Operator.Compact.Spectrum
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discreteness of the spectrum over a compactly embedded common domain
 
-Let `ι : D →L H` be a compact operator from a Banach space `D` to a normed space `H` and
-`A : D →L H` a bounded operator, and suppose that one shift `c₀ • ι - A` is invertible. In the
-analysis of Floer trajectories `ι` is the compact inclusion `H¹ → L²` of a common domain and `A`
-the asymptotic operator `J₀ ∂ₜ + S`. This file shows that the scalars `c` at which the shift
-`c • ι - A` fails to be invertible form a discrete set, consisting of eigenvalues of the pencil.
+Let $`\iota : D \to L H` be a compact operator from a Banach space $`D` to a normed space $`H` and
+$`A : D \to L H` a bounded operator, and suppose that one shift $`c_0 \cdot \iota - A` is
+invertible. In the analysis of Floer trajectories $`\iota` is the compact inclusion $`H^1 \to L^2`
+of a common domain and $`A` the asymptotic operator $`J_0 \partial_t + S`. This file shows that the
+scalars $`c` at which the shift $`c \cdot \iota - A` fails to be invertible form a discrete set,
+consisting of eigenvalues of the pencil.
 
-Write `K = (c₀ • ι - A)⁻¹ ∘ ι`, a compact operator on `D`. For `c ≠ c₀`, a vector `x` solves
-`A x = c • ι x` exactly when `K x = (c₀ - c)⁻¹ • x`, and `c • ι - A` is `c₀ • ι - A` composed with
-`(c₀ - c) • ((c₀ - c)⁻¹ - K)`. So the Fredholm alternative for `K` and the finiteness of its
-eigenvalues away from `0` transfer to the shifts:
+Write $`K = (c_0 \cdot \iota - A)^{-1} \circ \iota`, a compact operator on $`D`. For $`c \ne c_0`, a
+vector $`x` solves $`A x = c \cdot \iota x` exactly when $`K x = (c_0 - c)^{-1} \cdot x`, and
+$`c \cdot \iota - A` is $`c_0 \cdot \iota - A` composed with
+$`(c_0 - c) \cdot ((c_0 - c)^{-1} - K)`. So the Fredholm alternative for $`K` and the finiteness of
+its eigenvalues away from $`0` transfer to the shifts:
 
-* `c • ι - A` is invertible exactly when it is injective
-  (`ContinuousLinearMap.isInvertible_smul_sub_iff_injective`), and so is `A` itself, the shift at
-  `0` (`ContinuousLinearMap.isInvertible_iff_injective_of_isInvertible_smul_sub`);
+* $`c \cdot \iota - A` is invertible exactly when it is injective
+  ({forward}`ContinuousLinearMap.isInvertible_smul_sub_iff_injective`), and so is $`A` itself, the
+  shift at $`0`
+  ({forward}`ContinuousLinearMap.isInvertible_iff_injective_of_isInvertible_smul_sub`);
 * only finitely many shifts in a bounded set fail to be invertible
-  (`ContinuousLinearMap.finite_inter_setOf_not_isInvertible_smul_sub`), so near every scalar all
-  other shifts are invertible (`ContinuousLinearMap.eventually_isInvertible_smul_sub`);
+  ({forward}`ContinuousLinearMap.finite_inter_setOf_not_isInvertible_smul_sub`), so near every
+  scalar all other shifts are invertible
+  ({forward}`ContinuousLinearMap.eventually_isInvertible_smul_sub`);
 * the kernel of every shift, the eigenspace of the pencil, is finite dimensional
-  (`ContinuousLinearMap.finiteDimensional_ker_smul_sub`).
+  ({forward}`ContinuousLinearMap.finiteDimensional_ker_smul_sub`).
 
-Neither injectivity of `ι` nor completeness of `H` is assumed. When `ι` is injective and `H` is
-complete these are statements about the partial operator
-`LinearMap.domainOperator ι A hι` with domain `range ι`: its spectrum meets every bounded
-set in finitely many points (`ContinuousLinearMap.finite_inter_spectrum_domainOperator`), and it
-consists of eigenvalues (`ContinuousLinearMap.mem_spectrum_domainOperator_iff`). An
-injective shift makes `ι` injective on the kernel of `A`, where the shift agrees with `c • ι`
-(`ContinuousLinearMap.injective_comp_subtype_ker_of_injective_smul_sub`).
+Neither injectivity of $`\iota` nor completeness of $`H` is assumed. When $`\iota` is injective and
+$`H` is complete these are statements about the partial operator {name}`LinearMap.domainOperator`
+applied to ι, A and hι with domain $`\operatorname{range}(\iota)`: its spectrum meets every bounded
+set in finitely many points ({forward}`ContinuousLinearMap.finite_inter_spectrum_domainOperator`),
+and it consists of eigenvalues ({forward}`ContinuousLinearMap.mem_spectrum_domainOperator_iff`). An
+injective shift makes $`\iota` injective on the kernel of $`A`, where the shift agrees with
+$`c \cdot \iota` ({forward}`ContinuousLinearMap.injective_comp_subtype_ker_of_injective_smul_sub`).
 
-Over `ℝ` or `ℂ`, the admissible real shifts, the real `c` at which `(c : 𝕜) • ι - A` is
-invertible, are dense (`ContinuousLinearMap.eventually_isInvertible_ofReal_smul_sub`,
-`ContinuousLinearMap.exists_mem_Ioo_isInvertible_ofReal_smul_sub`). For a continuous family
-`A t`, an admissible shift at one time stays admissible nearby
-(`ContinuousLinearMap.exists_mem_Ioo_eventually_isInvertible_ofReal_smul_sub`), and over a compact
-set `s` of times, given a nonempty open interval, there is a radius `δ > 0` such that every
-`δ`-ball of times in `s` carries a common admissible shift from that interval
-(`ContinuousLinearMap.exists_pos_forall_exists_mem_Ioo_isInvertible_ofReal_smul_sub`; over `ℝ`,
-with the shift chosen for every time and written `A - c • ι`,
-`ContinuousLinearMap.exists_pos_exists_forall_mem_Ioo_isInvertible_sub_smul`). These are
-the local choices from which constructions along a path of unbounded self-adjoint operators,
-such as the spectral flow of the bounded transforms `c A (c ι - A)⁻¹`, are glued.
+Over $`\mathbb{R}` or $`\mathbb{C}`, the admissible real shifts, the real $`c` at which
+$`(c : \mathbb{k}) \cdot \iota - A` is invertible, are dense
+({forward}`ContinuousLinearMap.eventually_isInvertible_ofReal_smul_sub`,
+{forward}`ContinuousLinearMap.exists_mem_Ioo_isInvertible_ofReal_smul_sub`). For a continuous family
+$`A(t)`, an admissible shift at one time stays admissible nearby
+({forward}`ContinuousLinearMap.exists_mem_Ioo_eventually_isInvertible_ofReal_smul_sub`), and over a
+compact set $`s` of times, given a nonempty open interval, there is a radius $`\delta > 0` such that
+every $`\delta`-ball of times in $`s` carries a common admissible shift from that interval
+({forward}`ContinuousLinearMap.exists_pos_forall_exists_mem_Ioo_isInvertible_ofReal_smul_sub`; over
+$`\mathbb{R}`, with the shift chosen for every time and written $`A - c \cdot \iota`,
+{forward}`ContinuousLinearMap.exists_pos_exists_forall_mem_Ioo_isInvertible_sub_smul`). These are
+the local choices from which constructions along a path of unbounded self-adjoint operators, such as
+the spectral flow of the bounded transforms $`c A (c \iota - A)^{-1}`, are glued.
 
-Over `ℝ`, the eigenvalues of the pencil `B x = c ι x`, the `c` at which `B - c ι` has a nonzero
-kernel, are finitely many in a bounded set
-(`ContinuousLinearMap.finite_inter_support_finrank_ker_sub_smul`), so the number of eigenvalues in
-a bounded open interval, counted with multiplicity, is a finite sum. It vanishes on an interval
-without eigenvalues (`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_zero`, and in
-either order between two points joined by invertible shifts,
-`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_zero_and_eq_zero`), is the
+Over $`\mathbb{R}`, the eigenvalues of the pencil $`B x = c \iota x`, the $`c` at which
+$`B - c \iota` has a nonzero kernel, are finitely many in a bounded set
+({forward}`ContinuousLinearMap.finite_inter_support_finrank_ker_sub_smul`), so the number of
+eigenvalues in a bounded open interval, counted with multiplicity, is a finite sum. It vanishes on
+an interval without eigenvalues
+({forward}`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_zero`, and in either order
+between two points joined by invertible shifts,
+{forward}`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_zero_and_eq_zero`), is the
 multiplicity of the only eigenvalue on an interval with one
-(`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_finrank`), and is
-additive at a point that is not an eigenvalue
-(`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_add`), and so is the signed count
-from one point to another
-(`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_sub_finsum_eq_add`).
+({forward}`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_finrank`), and is additive at
+a point that is not an eigenvalue
+({forward}`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_add`), and so is the signed
+count from one point to another
+({forward}`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_sub_finsum_eq_add`).
 
 ## Main results
 
-* `ContinuousLinearMap.isInvertible_smul_sub_iff_injective`: a shift is invertible exactly when
-  it is injective.
-* `ContinuousLinearMap.isInvertible_iff_injective_of_isInvertible_smul_sub`: `A` is invertible
-  exactly when it is injective.
-* `ContinuousLinearMap.finite_inter_setOf_not_isInvertible_smul_sub`: the non-invertible shifts
-  in a bounded set are finitely many.
-* `ContinuousLinearMap.eventually_isInvertible_smul_sub`: the non-invertible shifts are isolated.
-* `ContinuousLinearMap.finiteDimensional_ker_smul_sub`: the kernels of the shifts are finite
-  dimensional.
-* `ContinuousLinearMap.finite_inter_spectrum_domainOperator`: the spectrum of the partial operator
-  meets every bounded set in a finite set.
-* `ContinuousLinearMap.mem_spectrum_domainOperator_iff`: its spectrum consists of its eigenvalues.
-* `ContinuousLinearMap.exists_mem_Ioo_isInvertible_ofReal_smul_sub`: every open interval contains
-  an admissible real shift.
-* `ContinuousLinearMap.exists_pos_forall_exists_mem_Ioo_isInvertible_ofReal_smul_sub`: uniformly
-  local admissible real shifts along a compact family.
-* `ContinuousLinearMap.exists_pos_exists_forall_mem_Ioo_isInvertible_sub_smul`: the same over `ℝ`,
-  as a choice of shift at every time.
-* `ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_add`: the number of eigenvalues of a
-  real pencil in an open interval is additive.
+* {forward}`ContinuousLinearMap.isInvertible_smul_sub_iff_injective`: a shift is invertible exactly
+  when it is injective.
+* {forward}`ContinuousLinearMap.isInvertible_iff_injective_of_isInvertible_smul_sub`: $`A` is
+  invertible exactly when it is injective.
+* {forward}`ContinuousLinearMap.finite_inter_setOf_not_isInvertible_smul_sub`: the non-invertible
+  shifts in a bounded set are finitely many.
+* {forward}`ContinuousLinearMap.eventually_isInvertible_smul_sub`: the non-invertible shifts are
+  isolated.
+* {forward}`ContinuousLinearMap.finiteDimensional_ker_smul_sub`: the kernels of the shifts are
+  finite dimensional.
+* {forward}`ContinuousLinearMap.finite_inter_spectrum_domainOperator`: the spectrum of the partial
+  operator meets every bounded set in a finite set.
+* {forward}`ContinuousLinearMap.mem_spectrum_domainOperator_iff`: its spectrum consists of its
+  eigenvalues.
+* {forward}`ContinuousLinearMap.exists_mem_Ioo_isInvertible_ofReal_smul_sub`: every open interval
+  contains an admissible real shift.
+* {forward}`ContinuousLinearMap.exists_pos_forall_exists_mem_Ioo_isInvertible_ofReal_smul_sub`:
+  uniformly local admissible real shifts along a compact family.
+* {forward}`ContinuousLinearMap.exists_pos_exists_forall_mem_Ioo_isInvertible_sub_smul`: the same
+  over $`\mathbb{R}`, as a choice of shift at every time.
+* {forward}`ContinuousLinearMap.finsum_mem_Ioo_finrank_ker_sub_smul_eq_add`: the number of
+  eigenvalues of a real pencil in an open interval is additive.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Theorem III.6.29 (operators with compact
+* T. Kato, _Perturbation Theory for Linear Operators_, Theorem III.6.29 (operators with compact
   resolvent have discrete spectrum).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, Section 4 (paths of self-adjoint operators on a compactly embedded common
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, Section 4 (paths of self-adjoint operators on a compactly embedded common
   domain).
 -/
 
@@ -117,14 +128,16 @@ variable {𝕜 D H : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup D] [NormedSpace 𝕜 D] [NormedAddCommGroup H] [NormedSpace 𝕜 H]
   {ι A : D →L[𝕜] H} {c₀ c : 𝕜}
 
-/-- A shift `c • ι - A` differs from the shift `c₀ • ι - A` by `(c₀ - c) • ι`. -/
+/-- A shift $`c \cdot \iota - A` differs from the shift $`c_0 \cdot \iota - A` by
+$`(c_0 - c) \cdot \iota`. -/
 private theorem smul_sub_eq_smul_sub_sub (c₀ c : 𝕜) (ι A : D →L[𝕜] H) :
     c • ι - A = (c₀ • ι - A) - (c₀ - c) • ι := by
   rw [sub_smul]
   abel
 
-/-- Away from an invertible shift `c₀ • ι - A`, a vector is killed by the shift `c • ι - A` exactly
-when it is an eigenvector of `(c₀ • ι - A)⁻¹ ∘ ι` with eigenvalue `(c₀ - c)⁻¹`. -/
+/-- Away from an invertible shift $`c_0 \cdot \iota - A`, a vector is killed by the shift
+$`c \cdot \iota - A` exactly when it is an eigenvector of $`(c_0 \cdot \iota - A)^{-1} \circ \iota`
+with eigenvalue $`(c_0 - c)^{-1}`. -/
 private theorem smul_sub_apply_eq_zero_iff (h₀ : (c₀ • ι - A).IsInvertible) (hc : c ≠ c₀)
     (x : D) :
     (c • ι - A) x = 0 ↔ ((c₀ • ι - A).inverse ∘L ι) x = (c₀ - c)⁻¹ • x := by
@@ -134,8 +147,8 @@ private theorem smul_sub_apply_eq_zero_iff (h₀ : (c₀ • ι - A).IsInvertibl
     _ ↔ (c₀ • ι - A).inverse ((c₀ - c) • ι x) = x := eq_comm.trans h₀.inverse_apply_eq.symm
     _ ↔ _ := by simp [eq_inv_smul_iff₀ hc']
 
-/-- **Fredholm alternative for shifts.** If `ι` is compact and one shift `c₀ • ι - A` is
-invertible, a shift `c • ι - A` is invertible exactly when it is injective. -/
+/-- *Fredholm alternative for shifts.* If {lean}`ι` is compact and one shift $`c_0 \cdot \iota - A`
+is invertible, a shift $`c \cdot \iota - A` is invertible exactly when it is injective. -/
 theorem isInvertible_smul_sub_iff_injective [CompleteSpace D] (hcpt : IsCompactOperator ι)
     (h₀ : (c₀ • ι - A).IsInvertible) :
     (c • ι - A).IsInvertible ↔ Injective (c • ι - A) := by
@@ -167,8 +180,9 @@ theorem isInvertible_smul_sub_iff_injective [CompleteSpace D] (hcpt : IsCompactO
   rw [hfac]
   exact h₀.comp (isInvertible_iff_isUnit.2 ((isUnit_iff_ne_zero.2 hc').map _ |>.mul hres))
 
-/-- **Fredholm alternative over a compactly embedded domain.** If `ι` is compact and one shift
-`c₀ • ι - A` is invertible, `A` itself is invertible exactly when it is injective. -/
+/-- *Fredholm alternative over a compactly embedded domain.* If {lean}`ι` is compact and one shift
+$`c_0 \cdot \iota - A` is invertible, {lean}`A` itself is invertible exactly when it is injective.
+-/
 theorem isInvertible_iff_injective_of_isInvertible_smul_sub [CompleteSpace D]
     (hcpt : IsCompactOperator ι) (h₀ : (c₀ • ι - A).IsInvertible) :
     A.IsInvertible ↔ Injective A := by
@@ -177,8 +191,8 @@ theorem isInvertible_iff_injective_of_isInvertible_smul_sub [CompleteSpace D]
     hinj (by simpa using hxy)
   rwa [zero_smul, zero_sub, isInvertible_neg_iff] at h
 
-/-- If a shift `c • ι - A` is injective, `ι` is injective on the kernel of `A`: a vector killed by
-both `A` and `ι` is killed by `c • ι - A`. -/
+/-- If a shift $`c \cdot \iota - A` is injective, {lean}`ι` is injective on the kernel of {lean}`A`:
+a vector killed by both {lean}`A` and {lean}`ι` is killed by $`c \cdot \iota - A`. -/
 theorem injective_comp_subtype_ker_of_injective_smul_sub (h : Injective (c • ι - A)) :
     Injective ((ι : D →ₗ[𝕜] H) ∘ₗ A.ker.subtype) := by
   rw [← LinearMap.ker_eq_bot, eq_bot_iff]
@@ -188,9 +202,9 @@ theorem injective_comp_subtype_ker_of_injective_smul_sub (h : Injective (c • �
   simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype, coe_coe] at hιx
   simpa using h (a₁ := x) (a₂ := 0) (by simp [hAx, hιx])
 
-/-- **Discreteness of the spectrum over a compactly embedded domain.** If `ι` is compact and one
-shift `c₀ • ι - A` is invertible, only finitely many shifts `c • ι - A` with `c` in a bounded set
-fail to be invertible. -/
+/-- *Discreteness of the spectrum over a compactly embedded domain.* If {lean}`ι` is compact and one
+shift $`c_0 \cdot \iota - A` is invertible, only finitely many shifts $`c \cdot \iota - A` with $`c`
+in a bounded set fail to be invertible. -/
 theorem finite_inter_setOf_not_isInvertible_smul_sub [CompleteSpace D]
     (hcpt : IsCompactOperator ι) (h₀ : (c₀ • ι - A).IsInvertible) {s : Set 𝕜}
     (hs : Bornology.IsBounded s) :
@@ -218,8 +232,9 @@ theorem finite_inter_setOf_not_isInvertible_smul_sub [CompleteSpace D]
   rw [norm_sub_rev, ← dist_eq_norm]
   exact (mem_closedBall.1 (hr hcs)).trans (le_max_left _ _)
 
-/-- **Isolation of the non-invertible shifts.** If `ι` is compact and one shift `c₀ • ι - A` is
-invertible, then near every scalar `c₁`, every other shift `c • ι - A` is invertible. -/
+/-- *Isolation of the non-invertible shifts.* If {lean}`ι` is compact and one shift
+$`c_0 \cdot \iota - A` is invertible, then near every scalar {lean}`c₁`, every other shift
+$`c \cdot \iota - A` is invertible. -/
 theorem eventually_isInvertible_smul_sub [CompleteSpace D] (hcpt : IsCompactOperator ι)
     (h₀ : (c₀ • ι - A).IsInvertible) (c₁ : 𝕜) :
     ∀ᶠ c in 𝓝[≠] c₁, (c • ι - A).IsInvertible := by
@@ -232,10 +247,10 @@ theorem eventually_isInvertible_smul_sub [CompleteSpace D] (hcpt : IsCompactOper
   by_contra h
   exact hc ⟨⟨hball, h⟩, hne⟩
 
-/-- **Finite multiplicity.** If `ι` is compact and one shift `c₀ • ι - A` is invertible, the
-kernel of every shift `c • ι - A`, the space of solutions of `A x = c • ι x`, is finite
-dimensional: on it, `x` is `(c₀ - c) • (c₀ • ι - A)⁻¹ (ι x)`, an eigenvector of a compact
-operator. -/
+/-- *Finite multiplicity.* If {lean}`ι` is compact and one shift $`c_0 \cdot \iota - A` is
+invertible, the kernel of every shift $`c \cdot \iota - A`, the space of solutions of
+$`A x = c \cdot \iota x`, is finite dimensional: on it, $`x` is
+$`(c_0 - c) \cdot (c_0 \cdot \iota - A)^{-1} (\iota x)`, an eigenvector of a compact operator. -/
 theorem finiteDimensional_ker_smul_sub [CompleteSpace 𝕜] (hcpt : IsCompactOperator ι)
     (h₀ : (c₀ • ι - A).IsInvertible) (c : 𝕜) : FiniteDimensional 𝕜 (c • ι - A).ker := by
   rcases eq_or_ne c c₀ with rfl | hc
@@ -248,9 +263,9 @@ theorem finiteDimensional_ker_smul_sub [CompleteSpace 𝕜] (hcpt : IsCompactOpe
     fun x hx ↦ ?_
   exact Module.End.mem_eigenspace_iff.2 ((smul_sub_apply_eq_zero_iff h₀ hc x).1 hx)
 
-/-- **Discreteness of the spectrum of an operator on a compactly embedded domain.** If `ι` is
-compact and injective and `LinearMap.domainOperator ι A hι` has a resolvent point, its spectrum
-meets every bounded set in finitely many points. -/
+/-- *Discreteness of the spectrum of an operator on a compactly embedded domain.* If {lean}`ι` is
+compact and injective and $`\operatorname{domainOperator}(\iota, A, h_\iota)` has a resolvent point,
+its spectrum meets every bounded set in finitely many points. -/
 theorem finite_inter_spectrum_domainOperator [CompleteSpace D] [CompleteSpace H]
     (hcpt : IsCompactOperator ι) {hι : Injective ι}
     (h₀ : (ι.toLinearMap.domainOperator A.toLinearMap hι).continuousResolventSet.Nonempty)
@@ -262,9 +277,10 @@ theorem finite_inter_spectrum_domainOperator [CompleteSpace D] [CompleteSpace H]
       fun c ⟨hcs, hc⟩ ↦ ⟨hcs, fun h ↦ ?_⟩
   exact (LinearPMap.mem_spectrum_iff _ c).1 hc (mem_continuousResolventSet_domainOperator_iff.2 h)
 
-/-- **The spectrum of an operator on a compactly embedded domain consists of eigenvalues.** If `ι`
-is compact and injective and `LinearMap.domainOperator ι A hι` has a resolvent point, then `c` lies
-in its spectrum exactly when it is an eigenvalue: the kernel of the shift by `c` is nonzero. -/
+/-- *The spectrum of an operator on a compactly embedded domain consists of eigenvalues.* If
+{lean}`ι` is compact and injective and $`\operatorname{domainOperator}(\iota, A, h_\iota)` has a
+resolvent point, then {lean}`c` lies in its spectrum exactly when it is an eigenvalue: the kernel of
+the shift by {lean}`c` is nonzero. -/
 theorem mem_spectrum_domainOperator_iff [CompleteSpace D] [CompleteSpace H]
     (hcpt : IsCompactOperator ι) {hι : Injective ι}
     (h₀ : (ι.toLinearMap.domainOperator A.toLinearMap hι).continuousResolventSet.Nonempty) :
@@ -298,8 +314,9 @@ variable {𝕜 D H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup D] [NormedSpace 𝕜 D] [CompleteSpace D] [NormedAddCommGroup H]
   [NormedSpace 𝕜 H] {ι A : D →L[𝕜] H} {c₀ : 𝕜}
 
-/-- **Density of the admissible real shifts.** If `ι` is compact and one shift `c₀ • ι - A` is
-invertible, then near every real `c₁`, every other real shift `(c : 𝕜) • ι - A` is invertible. -/
+/-- *Density of the admissible real shifts.* If {lean}`ι` is compact and one shift
+$`c_0 \cdot \iota - A` is invertible, then near every real {lean}`c₁`, every other real shift
+$`(c : \mathbb{k}) \cdot \iota - A` is invertible. -/
 theorem eventually_isInvertible_ofReal_smul_sub (hcpt : IsCompactOperator ι)
     (h₀ : (c₀ • ι - A).IsInvertible) (c₁ : ℝ) :
     ∀ᶠ c : ℝ in 𝓝[≠] c₁, ((c : 𝕜) • ι - A).IsInvertible :=
@@ -307,8 +324,9 @@ theorem eventually_isInvertible_ofReal_smul_sub (hcpt : IsCompactOperator ι)
     (RCLike.ofReal_injective (K := 𝕜)).ne hc).eventually
     (eventually_isInvertible_smul_sub hcpt h₀ (c₁ : 𝕜))
 
-/-- If `ι` is compact and one shift `c₀ • ι - A` is invertible, every nonempty open interval
-contains a real `c` at which the shift `(c : 𝕜) • ι - A` is invertible. -/
+/-- If {lean}`ι` is compact and one shift $`c_0 \cdot \iota - A` is invertible, every nonempty open
+interval contains a real $`c` at which the shift $`(c : \mathbb{k}) \cdot \iota - A` is invertible.
+-/
 theorem exists_mem_Ioo_isInvertible_ofReal_smul_sub (hcpt : IsCompactOperator ι)
     (h₀ : (c₀ • ι - A).IsInvertible) {p q : ℝ} (hpq : p < q) :
     ∃ c ∈ Ioo p q, ((c : 𝕜) • ι - A).IsInvertible := by
@@ -318,9 +336,10 @@ theorem exists_mem_Ioo_isInvertible_ofReal_smul_sub (hcpt : IsCompactOperator ι
     hmem).exists
   exact ⟨c, hcq, hc⟩
 
-/-- **Locally admissible real shifts.** Let `ι` be compact and `A` a family of operators continuous
-within `s` at `t`, such that some shift `c₀ • ι - A t` is invertible. Every nonempty open interval
-contains a real `c` such that `(c : 𝕜) • ι - A u` is invertible for all `u` in `s` near `t`. -/
+/-- *Locally admissible real shifts.* Let {lean}`ι` be compact and {lean}`A` a family of operators
+continuous within {lean}`s` at {lean}`t`, such that some shift {lean}`c₀ • ι - A t` is invertible.
+Every nonempty open interval contains a real $`c` such that $`(c : \mathbb{k}) \cdot \iota - A u` is
+invertible for all $`u` in {lean}`s` near {lean}`t`. -/
 theorem exists_mem_Ioo_eventually_isInvertible_ofReal_smul_sub {X : Type*} [TopologicalSpace X]
     (hcpt : IsCompactOperator ι) {A : X → D →L[𝕜] H} {s : Set X} {t : X}
     (hA : ContinuousWithinAt A s t) (h₀ : (c₀ • ι - A t).IsInvertible) {p q : ℝ} (hpq : p < q) :
@@ -328,11 +347,11 @@ theorem exists_mem_Ioo_eventually_isInvertible_ofReal_smul_sub {X : Type*} [Topo
   obtain ⟨c, hc, hinv⟩ := exists_mem_Ioo_isInvertible_ofReal_smul_sub hcpt h₀ hpq
   exact ⟨c, hc, (continuousWithinAt_const.sub hA).eventually hinv.eventually_nhds⟩
 
-/-- **Uniformly local admissible real shifts.** Let `ι` be compact and `A` a family of operators
-continuous on a compact set `s`, such that every `A t` with `t ∈ s` has some invertible shift
-`c₀ • ι - A t`. Given a nonempty open interval, there is a radius `δ > 0` such that for every
-`t ∈ s` some real `c` in the interval makes `(c : 𝕜) • ι - A u` invertible for all `u ∈ s` within
-`δ` of `t`. -/
+/-- *Uniformly local admissible real shifts.* Let {lean}`ι` be compact and {lean}`A` a family of
+operators continuous on a compact set {lean}`s`, such that every $`A(t)` with $`t \in s` has some
+invertible shift $`c_0 \cdot \iota - A t`. Given a nonempty open interval, there is a radius
+$`\delta > 0` such that for every $`t \in s` some real $`c` in the interval makes
+$`(c : \mathbb{k}) \cdot \iota - A u` invertible for all $`u \in s` within $`\delta` of $`t`. -/
 theorem exists_pos_forall_exists_mem_Ioo_isInvertible_ofReal_smul_sub {X : Type*}
     [PseudoMetricSpace X] (hcpt : IsCompactOperator ι) {A : X → D →L[𝕜] H} {s : Set X}
     (hs : IsCompact s) (hA : ContinuousOn A s)
@@ -361,11 +380,11 @@ section Real
 variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]
   [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : D →L[ℝ] H}
 
-/-- **Uniformly local admissible shifts, chosen.** Let `ι` be compact and `A` a family of real
-operators continuous on a compact set `s`, such that every `A t` with `t ∈ s` has some invertible
-shift `c₀ • ι - A t`. Given a nonempty open interval `(p, q)`, there are a radius `δ > 0` and a
-choice `c t ∈ (p, q)` for every `t ∈ s` such that `A u - c t • ι` is invertible for all `u ∈ s`
-within `δ` of `t`. -/
+/-- *Uniformly local admissible shifts, chosen.* Let {lean}`ι` be compact and {lean}`A` a family of
+real operators continuous on a compact set {lean}`s`, such that every $`A(t)` with $`t \in s` has
+some invertible shift $`c_0 \cdot \iota - A t`. Given a nonempty open interval $`(p, q)`, there are
+a radius $`\delta > 0` and a choice $`c t \in (p, q)` for every $`t \in s` such that
+$`A u - c t \cdot \iota` is invertible for all $`u \in s` within $`\delta` of $`t`. -/
 theorem exists_pos_exists_forall_mem_Ioo_isInvertible_sub_smul {X : Type*} [PseudoMetricSpace X]
     (hcpt : IsCompactOperator ι) {A : X → D →L[ℝ] H} {s : Set X} (hs : IsCompact s)
     (hA : ContinuousOn A s) (h₀ : ∀ t ∈ s, ∃ c₀ : ℝ, (c₀ • ι - A t).IsInvertible) {p q : ℝ}
@@ -389,20 +408,21 @@ open Module
 variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup H]
   [NormedSpace ℝ H] {ι B : D →L[ℝ] H} {c₀ : ℝ}
 
-/-- `c` contributes nothing to the eigenvalue count when `B - c ι` has trivial kernel. -/
+/-- {lean}`c` contributes nothing to the eigenvalue count when $`B - c \iota` has trivial kernel. -/
 private theorem finrank_ker_sub_smul_eq_zero {c : ℝ} (h : (B - c • ι).ker = ⊥) :
     (finrank ℝ (B - c • ι).ker : ℤ) = 0 := by
   rw [h, finrank_bot, Nat.cast_zero]
 
-/-- There are no eigenvalues of the pencil `B x = c ι x` in `(x, y)` if every shift `B - c ι` with
-`c` in `(x, y)` has trivial kernel. -/
+/-- There are no eigenvalues of the pencil $`B x = c \iota x` in $`(x, y)` if every shift
+$`B - c \iota` with $`c` in $`(x, y)` has trivial kernel. -/
 theorem finsum_mem_Ioo_finrank_ker_sub_smul_eq_zero {x y : ℝ}
     (h : ∀ c ∈ Ioo x y, (B - c • ι).ker = ⊥) :
     ∑ᶠ c ∈ Ioo x y, (finrank ℝ (B - c • ι).ker : ℤ) = 0 :=
   finsum_mem_eq_zero_of_forall_eq_zero fun c hc ↦ finrank_ker_sub_smul_eq_zero (h c hc)
 
-/-- There are no eigenvalues of the pencil `B x = c ι x` strictly between `x` and `y`, in either
-order, if every shift `B - c ι` with `c` between `x` and `y` is invertible. -/
+/-- There are no eigenvalues of the pencil $`B x = c \iota x` strictly between {lean}`x` and
+{lean}`y`, in either order, if every shift $`B - c \iota` with $`c` between {lean}`x` and {lean}`y`
+is invertible. -/
 theorem finsum_mem_Ioo_finrank_ker_sub_smul_eq_zero_and_eq_zero {x y : ℝ}
     (h : ∀ c ∈ uIcc x y, (B - c • ι).IsInvertible) :
     ∑ᶠ c ∈ Ioo x y, (finrank ℝ (B - c • ι).ker : ℤ) = 0 ∧
@@ -412,9 +432,9 @@ theorem finsum_mem_Ioo_finrank_ker_sub_smul_eq_zero_and_eq_zero {x y : ℝ}
     finsum_mem_Ioo_finrank_ker_sub_smul_eq_zero fun c hc ↦
       LinearMap.ker_eq_bot.2 (h c (Ioo_subset_Icc_self.trans Icc_subset_uIcc' hc)).injective⟩
 
-/-- **A single eigenvalue in an interval.** If `c ∈ (x, y)` is the only possible eigenvalue of the
-pencil `B x = c ι x` in `(x, y)`, the number of eigenvalues in `(x, y)`, counted with multiplicity,
-is the multiplicity of `c`. -/
+/-- *A single eigenvalue in an interval.* If $`c \in (x, y)` is the only possible eigenvalue of the
+pencil $`B x = c \iota x` in $`(x, y)`, the number of eigenvalues in $`(x, y)`, counted with
+multiplicity, is the multiplicity of {lean}`c`. -/
 theorem finsum_mem_Ioo_finrank_ker_sub_smul_eq_finrank {x y c : ℝ} (hc : c ∈ Ioo x y)
     (h : ∀ c' ∈ Ioo x y, c' ≠ c → (B - c' • ι).ker = ⊥) :
     ∑ᶠ c' ∈ Ioo x y, (finrank ℝ (B - c' • ι).ker : ℤ) = finrank ℝ (B - c • ι).ker := by
@@ -426,8 +446,8 @@ theorem finsum_mem_Ioo_finrank_ker_sub_smul_eq_finrank {x y c : ℝ} (hc : c ∈
 
 variable [CompleteSpace D]
 
-/-- The eigenvalues of the pencil `B x = c ι x`, the `c` at which `B - c ι` has a nonzero kernel,
-are finitely many in a bounded set. -/
+/-- The eigenvalues of the pencil $`B x = c \iota x`, the $`c` at which $`B - c \iota` has a nonzero
+kernel, are finitely many in a bounded set. -/
 theorem finite_inter_support_finrank_ker_sub_smul (hι : IsCompactOperator ι)
     (h₀ : (B - c₀ • ι).IsInvertible) {s : Set ℝ} (hs : Bornology.IsBounded s) :
     (s ∩ support fun c ↦ (finrank ℝ (B - c • ι).ker : ℤ)).Finite :=
@@ -436,9 +456,9 @@ theorem finite_inter_support_finrank_ker_sub_smul (hι : IsCompactOperator ι)
       hc (finrank_ker_sub_smul_eq_zero (LinearMap.ker_eq_bot.2
         (isInvertible_sub_comm.1 hinv).injective)))
 
-/-- **The eigenvalue count is additive.** For `x ≤ y ≤ z` with `y` not an eigenvalue of the
-pencil `B x = c ι x`, the number of eigenvalues in `(x, z)`, counted with multiplicity, is the
-number in `(x, y)` plus the number in `(y, z)`. -/
+/-- *The eigenvalue count is additive.* For $`x \le y \le z` with {lean}`y` not an eigenvalue of the
+pencil $`B x = c \iota x`, the number of eigenvalues in $`(x, z)`, counted with multiplicity, is the
+number in $`(x, y)` plus the number in $`(y, z)`. -/
 theorem finsum_mem_Ioo_finrank_ker_sub_smul_eq_add (hι : IsCompactOperator ι)
     (h₀ : (B - c₀ • ι).IsInvertible) {x y z : ℝ} (hxy : x ≤ y) (hyz : y ≤ z)
     (hy : (B - y • ι).ker = ⊥) :
@@ -466,10 +486,10 @@ theorem finsum_mem_Ioo_finrank_ker_sub_smul_eq_add (hι : IsCompactOperator ι)
       (hfin _ (isBounded_Ioo _ _)) (hfin _ (isBounded_Ioo _ _)),
     finsum_mem_inter_support, finsum_mem_inter_support]
 
-/-- **The signed eigenvalue count is additive.** Writing `N(x, y)` for the number of eigenvalues of
-the pencil `B x = c ι x` in `(x, y)`, counted with multiplicity, the signed count
-`N(y, x) - N(x, y)` from `x` to `y` is additive over `x`, `y`, `z` when none of them is an
-eigenvalue. -/
+/-- *The signed eigenvalue count is additive.* Writing $`N(x, y)` for the number of eigenvalues of
+the pencil $`B x = c \iota x` in $`(x, y)`, counted with multiplicity, the signed count
+$`N(y, x) - N(x, y)` from {lean}`x` to {lean}`y` is additive over {lean}`x`, {lean}`y`, {lean}`z`
+when none of them is an eigenvalue. -/
 theorem finsum_mem_Ioo_finrank_ker_sub_smul_sub_finsum_eq_add (hι : IsCompactOperator ι)
     (h₀ : (B - c₀ • ι).IsInvertible) {x y z : ℝ} (hx : (B - x • ι).ker = ⊥)
     (hy : (B - y • ι).ker = ⊥) (hz : (B - z • ι).ker = ⊥) :

@@ -8,16 +8,18 @@ module
 public import TauCeti.Analysis.Matrix.PositiveDeterminant
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 
+set_option doc.verso true
+
 /-!
 # Smooth paths of orientation-preserving linear maps
 
 In finite dimension, transport the smooth positive-determinant matrix path through a finite
 basis. The resulting family of continuous linear maps starts at the identity, ends at the given
 map, and remains invertible for every real parameter. It supplies linear isotopies fixing the
-origin. In infinite dimensions every determinant is `1` by convention, so the positive-determinant
+origin. In infinite dimensions every determinant is $`1` by convention, so the positive-determinant
 conclusion is trivial there and the maps of the path need not be invertible.
 
-Reference: M. Hirsch, *Differential Topology*, Chapter 4, §6, Theorem 6.6.
+Reference: M. Hirsch, _Differential Topology_, Chapter 4, §6, Theorem 6.6.
 -/
 
 public section
@@ -30,8 +32,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- A real continuous linear map of positive determinant admits a smooth path from the identity
 through linear maps of positive determinant, on the whole real parameter line. In an
-infinite-dimensional space every determinant is `1` by convention, so the conclusion is trivial
-there and the maps `γ t` need not be invertible. -/
+infinite-dimensional space every determinant is $`1` by convention, so the conclusion is trivial
+there and the maps $`\gamma t` need not be invertible. -/
 theorem exists_contDiff_det_pos (L : E →L[ℝ] E) (hL : 0 < L.det) :
     ∃ γ : ℝ → E →L[ℝ] E, ContDiff ℝ ∞ γ ∧ γ 0 = ContinuousLinearMap.id ℝ E ∧
       γ 1 = L ∧ ∀ t, 0 < (γ t).det := by

@@ -8,26 +8,30 @@ module
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 public import TauCeti.Analysis.Calculus.DSlope.Polynomial
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Quasicommutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity and Schur form of the quasicommutator expansion
 
-Between normed spaces, the quasicommutator expansion `T ↦ ∑ₙ cₙ ∑_{k < n} Aᵏ T Bⁿ⁻¹⁻ᵏ` of a
-polynomial (`Polynomial.quasicommutatorExpansion`) at a fixed `T` depends continuously on `(A, B)`
-in operator norm, since it is a finite sum of products of powers. Combined with lower
-semicontinuity of an operator gauge, this passes a bound on the expansion at approximating
-operators to the limit.
+Between normed spaces, the quasicommutator expansion
+$`T \mapsto \sum_n c_n \sum_{k < n} A^k T B^{n-1-k}` of a polynomial
+({name}`Polynomial.quasicommutatorExpansion`) at a fixed $`T` depends continuously on $`(A, B)` in
+operator norm, since it is a finite sum of products of powers. Combined with lower semicontinuity of
+an operator gauge, this passes a bound on the expansion at approximating operators to the limit.
 
 Over a nontrivially normed field, the symbol of the finite spectral (Schur-multiplier) form of the
-expansion is Mathlib's `dslope` of the evaluation map, whose diagonal value is the derivative `q'`.
+expansion is Mathlib's {name}`dslope` of the evaluation map, whose diagonal value is the derivative
+$`q'`.
 
 ## Main results
 
-* `Polynomial.continuous_quasicommutatorExpansion`: `(A, B) ↦ q.quasicommutatorExpansion A B T`
-  is continuous.
-* `Polynomial.quasicommutatorExpansion_sum_smul_sum_smul_eq_dslope`: on combinations
-  `∑ᵢ aᵢ Pᵢ`, `∑ⱼ bⱼ Qⱼ` of complete orthogonal families of idempotents, the expansion is
-  `T ↦ ∑ᵢⱼ dslope q(aᵢ, bⱼ) Pᵢ T Qⱼ`.
+* {forward}`Polynomial.continuous_quasicommutatorExpansion`:
+  $`(A, B) \mapsto \operatorname{quasicommutatorExpansion}(q, A, B, T)` is continuous.
+* {forward}`Polynomial.quasicommutatorExpansion_sum_smul_sum_smul_eq_dslope`: on combinations
+  $`\sum_i a_i P_i`, $`\sum_j b_j Q_j` of complete orthogonal families of idempotents, the expansion
+  is $`T \mapsto \sum_{i,j} \operatorname{dslope} q(a_i, b_j) P_i T Q_j`.
 -/
 
 public section
@@ -38,7 +42,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- The quasicommutator expansion of a polynomial at a fixed operator depends continuously on the
-pair `(A, B)` in operator norm. -/
+pair $`(A, B)` in operator norm. -/
 theorem continuous_quasicommutatorExpansion (q : 𝕜[X]) (T : E →L[𝕜] F) :
     Continuous fun AB : (F →L[𝕜] F) × (E →L[𝕜] E) ↦ q.quasicommutatorExpansion AB.1 AB.2 T := by
   simp only [quasicommutatorExpansion_apply, Polynomial.sum_def]
@@ -50,10 +54,11 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [AddCommGroup E] [Mod
   [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousConstSMul 𝕜 E] [AddCommGroup F]
   [Module 𝕜 F] [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousConstSMul 𝕜 F]
 
-/-- **Schur form of the quasicommutator expansion with `dslope` symbol.** If `A = ∑ᵢ aᵢ Pᵢ` and
-`B = ∑ⱼ bⱼ Qⱼ` for complete orthogonal families of idempotents `P` and `Q`, the expansion of `q`
-is the Schur multiplier `T ↦ ∑ᵢⱼ dslope q(aᵢ, bⱼ) Pᵢ T Qⱼ`: the divided difference off the diagonal
-and the derivative `q'(aᵢ)` on it. -/
+/-- *Schur form of the quasicommutator expansion with {name}`dslope` symbol.* If
+$`A = \sum_i a_i P_i` and $`B = \sum_j b_j Q_j` for complete orthogonal families of idempotents
+{lean}`P` and {lean}`Q`, the expansion of {lean}`q` is the Schur multiplier
+$`T \mapsto \sum_{i,j} \operatorname{dslope} q(a_i, b_j) P_i T Q_j`: the divided difference off the
+diagonal and the derivative $`q'(a_i)` on it. -/
 theorem quasicommutatorExpansion_sum_smul_sum_smul_eq_dslope {ι κ : Type*} [Fintype ι]
     [Fintype κ] {P : ι → F →L[𝕜] F} {Q : κ → E →L[𝕜] E} (hP : CompleteOrthogonalIdempotents P)
     (hQ : CompleteOrthogonalIdempotents Q) (a : ι → 𝕜) (b : κ → 𝕜) (q : 𝕜[X])

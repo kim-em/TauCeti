@@ -22,49 +22,60 @@ import TauCeti.Analysis.Normed.Algebra.Exponential
 import TauCeti.Analysis.Normed.Algebra.OneSubExpNegDivSelf.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentials of bounded operators
 
 This file records facts about the exponential of a continuous linear endomorphism of a normed
 space. The norm bounds for exponentials in a general normed algebra live in
-`TauCeti/Analysis/Normed/Algebra/Exponential.lean`.
+{module}`TauCeti.Analysis.Normed.Algebra.Exponential`.
 
 ## Main results
 
-* `ContinuousLinearMap.restrictScalars_exp`: scalar restriction commutes with the exponential.
+* {forward}`ContinuousLinearMap.restrictScalars_exp`: scalar restriction commutes with the
+  exponential.
 
-* `ContinuousLinearMap.exp_add_smul`, `ContinuousLinearMap.exp_add_smul_apply`: exponentials of
-  scalar multiples of a bounded operator compose additively.
-* `ContinuousLinearMap.hasDerivAt_exp_smul_apply`, `ContinuousLinearMap.apply_exp_smul_apply`: the
-  orbit `t ↦ exp (t • A) z` has derivative `exp (t • A) (A z)`, and `A` commutes with `exp (t • A)`.
-* `ContinuousLinearMap.comp_exp_of_comp_eq`: a bounded operator intertwining `A` with `B`
-  intertwines `exp A` with `exp B`.
-* `ContinuousLinearMap.expEquiv`: the exponential of a bounded operator as a continuous linear
-  automorphism with inverse `exp (-B)`, with `ContinuousLinearMap.coe_expEquiv` and
-  `ContinuousLinearMap.coe_expEquiv_symm` identifying it and its inverse with `exp B` and
-  `exp (-B)`.
-* `ContinuousLinearMap.exp_apply_of_apply_eq_smul`: the exponential of an operator acts on an
-  eigenvector by the scalar exponential of the eigenvalue.
-* `ContinuousLinearMap.exp_apply_eq_cos_smul_add_sin_smul`: the exponential of a real operator
-  acting on a pair of vectors `x, y` by `x ↦ a y`, `y ↦ -a x` rotates `x` by the angle `a`.
-* `ContinuousLinearMap.exp_apply_of_apply_eq_zero`: the exponential of an operator fixes its kernel.
-* `ContinuousLinearMap.exp_apply_eq_self_iff`: if `‖B‖ < log 2`, the fixed vectors of `exp B` are
-  the kernel of `B`.
-* `ContinuousLinearMap.toMatrix_exp`: in a basis of a finite-dimensional space, the matrix of
-  `exp L` is the matrix exponential of the matrix of `L`.
-* `ContinuousLinearMap.exp_smul_apply_sub_eq_intervalIntegral`: the Duhamel identity
-  `exp (t • B) x - x = ∫₀ᵗ exp (u • B) (B x) du` for the orbits of a real bounded operator.
-* `ContinuousLinearMap.eq_exp_smul_apply_of_hasDerivWithinAt`: a continuous function on `[0, ∞)`
-  with right derivative `A (z t)` is the linear flow `t ↦ exp (t • A) (z 0)` of its initial value.
-* `ContinuousLinearMap.eq_exp_smul_apply_of_hasDerivWithinAt_Iic`: the same for a continuous
-  function on `(-∞, 0]` with left derivative `A (z t)`.
-* `ContinuousLinearMap.apply_eq_zero_of_comp_exp_smul_eq`: at a critical point `φ` of a functional
-  invariant under `exp (s • J)`, the second derivative vanishes in the direction `J φ`.
-* `ContinuousLinearMap.norm_apply_exp_smul_apply`: if `J` is skew for the form `⟪ι ·, ι ·⟫`, then
-  `exp (s • J)` preserves `‖ι ·‖`.
-* `ContinuousLinearMap.norm_exp_smul_apply`: the exponential of a skew operator on a real inner
-  product space is an isometry.
+* {forward}`ContinuousLinearMap.exp_add_smul`, {forward}`ContinuousLinearMap.exp_add_smul_apply`:
+  exponentials of scalar multiples of a bounded operator compose additively.
+* {forward}`ContinuousLinearMap.hasDerivAt_exp_smul_apply`,
+  {forward}`ContinuousLinearMap.apply_exp_smul_apply`: the orbit $`t \mapsto \exp (t \cdot A) z` has
+  derivative $`\exp (t \cdot A) (A z)`, and $`A` commutes with $`\exp (t \cdot A)`.
+* {forward}`ContinuousLinearMap.comp_exp_of_comp_eq`: a bounded operator intertwining $`A` with $`B`
+  intertwines $`\exp A` with $`\exp B`.
+* {forward}`ContinuousLinearMap.expEquiv`: the exponential of a bounded operator as a continuous
+  linear automorphism with inverse $`\exp (-B)`, with {forward}`ContinuousLinearMap.coe_expEquiv`
+  and {forward}`ContinuousLinearMap.coe_expEquiv_symm` identifying it and its inverse with $`\exp B`
+  and $`\exp (-B)`.
+* {forward}`ContinuousLinearMap.exp_apply_of_apply_eq_smul`: the exponential of an operator acts on
+  an eigenvector by the scalar exponential of the eigenvalue.
+* {forward}`ContinuousLinearMap.exp_apply_eq_cos_smul_add_sin_smul`: the exponential of a real
+  operator acting on a pair of vectors $`x, y` by $`x \mapsto a y`, $`y \mapsto -a x` rotates $`x`
+  by the angle $`a`.
+* {forward}`ContinuousLinearMap.exp_apply_of_apply_eq_zero`: the exponential of an operator fixes
+  its kernel.
+* {forward}`ContinuousLinearMap.exp_apply_eq_self_iff`: if $`\|B\| < \log 2`, the fixed vectors of
+  $`\exp B` are the kernel of $`B`.
+* {forward}`ContinuousLinearMap.toMatrix_exp`: in a basis of a finite-dimensional space, the matrix
+  of $`\exp L` is the matrix exponential of the matrix of $`L`.
+* {forward}`ContinuousLinearMap.exp_smul_apply_sub_eq_intervalIntegral`: the Duhamel identity
+  $`\exp (t \cdot B)(x) - x = \int_0^t \exp (u \cdot B)(B(x)) \, du` for the orbits of a real
+  bounded operator.
+* {forward}`ContinuousLinearMap.eq_exp_smul_apply_of_hasDerivWithinAt`: a continuous function on
+  $`[0, \infty)` with right derivative $`A(z(t))` is the linear flow
+  $`t \mapsto \exp (t \cdot A) (z 0)` of its initial value.
+* {forward}`ContinuousLinearMap.eq_exp_smul_apply_of_hasDerivWithinAt_Iic`: the same for a
+  continuous function on $`(-\infty, 0]` with left derivative $`A(z(t))`.
+* {forward}`ContinuousLinearMap.apply_eq_zero_of_comp_exp_smul_eq`: at a critical point $`\varphi`
+  of a functional invariant under $`\exp (s \cdot J)`, the second derivative vanishes in the
+  direction $`J \varphi`.
+* {forward}`ContinuousLinearMap.norm_apply_exp_smul_apply`: if $`J` is skew for the form
+  $`\langle \iota \cdot, \iota \cdot \rangle`, then $`\exp (s \cdot J)` preserves
+  $`\|\iota \cdot\|`.
+* {forward}`ContinuousLinearMap.norm_exp_smul_apply`: the exponential of a skew operator on a real
+  inner product space is an isometry.
 -/
 
 public section
@@ -106,13 +117,14 @@ theorem exp_add_smul (A : X →L[𝕜] X) (s t : 𝕜) :
     exp ((s + t) • A) = (exp (s • A)).comp (exp (t • A)) := by
   exact (NormedSpace.exp_add_smul A s t).trans (ContinuousLinearMap.mul_def _ _)
 
-/-- Pointwise form of `ContinuousLinearMap.exp_add_smul`:
-`exp ((s + t) • A) x = exp (s • A) (exp (t • A) x)`. -/
+/-- Pointwise form of {name}`ContinuousLinearMap.exp_add_smul`:
+{lean}`exp ((s + t) • A) x = exp (s • A) (exp (t • A) x)`. -/
 theorem exp_add_smul_apply (A : X →L[𝕜] X) (s t : 𝕜) (x : X) :
     exp ((s + t) • A) x = exp (s • A) (exp (t • A) x) := by
   rw [ContinuousLinearMap.exp_add_smul, ContinuousLinearMap.comp_apply]
 
-/-- The orbit `t ↦ exp (t • A) z` of a bounded operator has derivative `exp (t • A) (A z)`. -/
+/-- The orbit $`t \mapsto \exp (t \cdot A) z` of a bounded operator has derivative
+{lean}`exp (t • A) (A z)`. -/
 theorem hasDerivAt_exp_smul_apply (A : X →L[𝕜] X) (t : 𝕜) (z : X) :
     HasDerivAt (fun s : 𝕜 ↦ exp (s • A) z) (exp (t • A) (A z)) t := by
   simpa [mul_apply_eq_comp] using
@@ -120,15 +132,15 @@ theorem hasDerivAt_exp_smul_apply (A : X →L[𝕜] X) (t : 𝕜) (z : X) :
 
 omit [CompleteSpace X] in
 /-- A bounded operator commutes with the exponentials of its scalar multiples:
-`A (exp (t • A) z) = exp (t • A) (A z)`. -/
+{lean}`A (exp (t • A) z) = exp (t • A) (A z)`. -/
 theorem apply_exp_smul_apply (A : X →L[𝕜] X) (t : 𝕜) (z : X) :
     A (exp (t • A) z) = exp (t • A) (A z) := by
   simpa [mul_apply_eq_comp] using congr($(((Commute.refl A).smul_right t).exp_right) z)
 
-/-- **Intertwiners intertwine exponentials.** If a bounded operator `ι : X → Y` intertwines `A`
-with `B`, `ι ∘ A = B ∘ ι`, then it intertwines their exponentials: `ι ∘ exp A = exp B ∘ ι`. For
-instance, the inclusion of an invariant subspace intertwines the restriction of an operator with
-the operator itself. -/
+/-- *Intertwiners intertwine exponentials.* If a bounded operator $`\iota : X \to Y` intertwines
+{lean}`A` with {lean}`B`, $`\iota \circ A = B \circ \iota`, then it intertwines their exponentials:
+$`\iota \circ \exp A = \exp B \circ \iota`. For instance, the inclusion of an invariant subspace
+intertwines the restriction of an operator with the operator itself. -/
 theorem comp_exp_of_comp_eq {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
     [CompleteSpace Y] (ι : X →L[𝕜] Y) {A : X →L[𝕜] X} {B : Y →L[𝕜] Y}
     (h : ι.comp A = B.comp ι) : ι.comp (exp A) = (exp B).comp ι := by
@@ -143,8 +155,8 @@ theorem comp_exp_of_comp_eq {Y : Type*} [NormedAddCommGroup Y] [NormedSpace 𝕜
   simp only [compL_apply, flip_apply, comp_smul, smul_comp, hpow] at hA hB
   exact hA.unique hB
 
-/-- The exponential `exp B` of a continuous endomorphism of a Banach space, as a continuous linear
-automorphism with inverse `exp (-B)`. -/
+/-- The exponential {lean}`exp B` of a continuous endomorphism of a Banach space, as a continuous
+linear automorphism with inverse {lean}`exp (-B)`. -/
 noncomputable def expEquiv (B : X →L[𝕜] X) : X ≃L[𝕜] X :=
   .ofContinuousLinearMap (exp B) (exp (-B))
     (by
@@ -176,9 +188,9 @@ theorem coe_expEquiv_symm (B : X →L[𝕜] X) :
     (B.expEquiv.symm : X →L[𝕜] X) = exp (-B) :=
   ContinuousLinearMap.ext B.expEquiv_symm_apply
 
-/-- **The exponential of an operator acts exponentially on an eigenvector.** If `B x = μ • x`,
-then `exp B x = exp μ • x`. The statement also covers `x = 0`, without requiring a bundled
-`Module.End.HasEigenvector` witness. -/
+/-- *The exponential of an operator acts exponentially on an eigenvector.* If {lean}`B x = μ • x`,
+then {lean}`exp B x = exp μ • x`. The statement also covers $`x = 0`, without requiring a bundled
+{name}`Module.End.HasEigenvector` witness. -/
 theorem exp_apply_of_apply_eq_smul (B : X →L[𝕜] X) {x : X} {μ : 𝕜}
     (hx : B x = μ • x) : exp B x = exp μ • x := by
   have hpow (n : ℕ) : (B ^ n) x = μ ^ n • x := by
@@ -191,15 +203,16 @@ theorem exp_apply_of_apply_eq_smul (B : X →L[𝕜] X) {x : X} {μ : 𝕜}
   simp only [smul_eq_mul] at hscalar
   exact hop.unique hscalar
 
-/-- The exponential of an operator fixes every vector in its kernel: if `B x = 0`, then
-`exp B x = x`. -/
+/-- The exponential of an operator fixes every vector in its kernel: if {lean}`B x = 0`, then
+{lean}`exp B x = x`. -/
 theorem _root_.ContinuousLinearMap.exp_apply_of_apply_eq_zero {B : X →L[𝕜] X} {x : X}
     (hx : B x = 0) : exp B x = x := by
   simpa using B.exp_apply_of_apply_eq_smul (μ := 0) (by rw [hx, zero_smul])
 
-/-- **The fixed vectors of a small exponential are the kernel.** If `‖B‖ < log 2`, then `exp B`
-fixes `x` exactly when `B x = 0`. The bound is needed: for `B = 2π J`, the generator of the
-rotations of the plane, `exp B = 1` fixes every vector while `B` has trivial kernel. -/
+/-- *The fixed vectors of a small exponential are the kernel.* If $`\|B\| < \log 2`, then
+{lean}`exp B` fixes {lean}`x` exactly when {lean}`B x = 0`. The bound is needed: for $`B = 2\pi J`,
+the generator of the rotations of the plane, {lean}`exp B = 1` fixes every vector while {lean}`B`
+has trivial kernel. -/
 theorem _root_.ContinuousLinearMap.exp_apply_eq_self_iff {B : X →L[𝕜] X} (hB : ‖B‖ < Real.log 2)
     {x : X} : exp B x = x ↔ B x = 0 := by
   refine ⟨fun h ↦ ?_, ContinuousLinearMap.exp_apply_of_apply_eq_zero⟩
@@ -244,9 +257,9 @@ section Real
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
-/-- **The exponential of an operator rotating a pair of vectors.** If `B x = a • y` and
-`B y = -(a • x)`, so that `B` acts on the span of `x` and `y` as `a` times a quarter turn, then
-`exp B x = cos a • x + sin a • y`. -/
+/-- *The exponential of an operator rotating a pair of vectors.* If {lean}`B x = a • y` and
+{lean}`B y = -(a • x)`, so that {lean}`B` acts on the span of {lean}`x` and {lean}`y` as {lean}`a`
+times a quarter turn, then $`\exp B x = \cos a \cdot x + \sin a \cdot y`. -/
 theorem exp_apply_eq_cos_smul_add_sin_smul (B : X →L[ℝ] X) {x y : X} {a : ℝ}
     (hx : B x = a • y) (hy : B y = -(a • x)) :
     exp B x = Real.cos a • x + Real.sin a • y := by
@@ -268,11 +281,12 @@ theorem exp_apply_eq_cos_smul_add_sin_smul (B : X →L[ℝ] X) {x y : X} {a : �
   rw [hop.unique hscalar, ← Complex.exp_eq_exp_ℂ]
   simp [Φ, Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
 
-/-- **The Duhamel identity for the exponential of a bounded operator.** For `B : X →L[ℝ] X`,
-`exp (t B) x - x = ∫₀ᵗ exp (u B) (B x) du`.
+/-- *The Duhamel identity for the exponential of a bounded operator.* For {lean}`B : X →L[ℝ] X`,
+$`\exp (t B)(x) - x = \int_0^t \exp (u B)(B(x)) \, du`.
 
 This is the fundamental theorem of calculus applied to the differentiable orbit
-`u ↦ exp (u B) x`, whose derivative is the continuous function `u ↦ exp (u B) (B x)`. -/
+$`u \mapsto \exp (u B)(x)`, whose derivative is the continuous function
+$`u \mapsto \exp (u B)(B(x))`. -/
 theorem exp_smul_apply_sub_eq_intervalIntegral
     (B : X →L[ℝ] X) (t : ℝ) (x : X) :
     exp (t • B) x - x = ∫ u in (0 : ℝ)..t, exp (u • B) (B x) := by
@@ -286,8 +300,9 @@ theorem exp_smul_apply_sub_eq_intervalIntegral
     (hcont.intervalIntegrable 0 t)]
   simp
 
-/-- A continuous function on `[0, ∞)` with right derivative `A (z t)` at every `t ≥ 0` is the linear
-flow `t ↦ exp (t • A) (z 0)` of its initial value, by uniqueness for the linear equation. -/
+/-- A continuous function on $`[0, \infty)` with right derivative {lean}`A (z t)` at every
+$`t \ge 0` is the linear flow $`t \mapsto \exp (t \cdot A) (z 0)` of its initial value, by
+uniqueness for the linear equation. -/
 theorem eq_exp_smul_apply_of_hasDerivWithinAt {A : X →L[ℝ] X}
     {z : ℝ → X} (hz_cont : ContinuousOn z (Set.Ici 0))
     (hz : ∀ t ∈ Set.Ici (0 : ℝ), HasDerivWithinAt z (A (z t)) (Set.Ici t) t)
@@ -301,9 +316,9 @@ theorem eq_exp_smul_apply_of_hasDerivWithinAt {A : X →L[ℝ] X}
       (hasDerivAt_const t (z 0))).hasDerivWithinAt.congr_deriv (by simp [mul_apply_eq_comp]))
     (fun _ _ ↦ Set.mem_univ _) (by simp) ⟨ht, le_rfl⟩
 
-/-- A continuous function on `(-∞, 0]` with left derivative `A (z t)` at every `t ≤ 0` is the linear
-flow `t ↦ exp (t • A) (z 0)` of its value at `0`: reversing time turns it into a forward solution
-for `-A`. -/
+/-- A continuous function on $`(-\infty, 0]` with left derivative {lean}`A (z t)` at every
+$`t \le 0` is the linear flow $`t \mapsto \exp (t \cdot A) (z 0)` of its value at $`0`: reversing
+time turns it into a forward solution for $`-A`. -/
 theorem eq_exp_smul_apply_of_hasDerivWithinAt_Iic {A : X →L[ℝ] X}
     {z : ℝ → X} (hz_cont : ContinuousOn z (Set.Iic 0))
     (hz : ∀ t ∈ Set.Iic (0 : ℝ), HasDerivWithinAt z (A (z t)) (Set.Iic t) t)
@@ -317,9 +332,10 @@ theorem eq_exp_smul_apply_of_hasDerivWithinAt_Iic {A : X →L[ℝ] X}
     (neg_nonneg.2 ht)
   simpa using h
 
-/-- **Invariance kills the second variation in the symmetry direction.** Let `𝓢` be invariant
-under `exp (s • J)`, have derivative `𝓢' u` at every `u` near `φ`, and let `𝓢'` have derivative
-`S` at `φ`. If `φ` is a critical point, `𝓢' φ = 0`, then `S (J φ) = 0`. -/
+/-- *Invariance kills the second variation in the symmetry direction.* Let {lean}`𝓢` be invariant
+under $`\exp (s \cdot J)`, have derivative $`\mathcal{S}' u` at every $`u` near {lean}`φ`, and let
+{lean}`𝓢'` have derivative {lean}`S` at {lean}`φ`. If {lean}`φ` is a critical point,
+{lean}`𝓢' φ = 0`, then {lean}`S (J φ) = 0`. -/
 theorem apply_eq_zero_of_comp_exp_smul_eq (J : X →L[ℝ] X) {𝓢 : X → ℝ}
     {𝓢' : X → X →L[ℝ] ℝ} {S : X →L[ℝ] X →L[ℝ] ℝ} {φ : X}
     (hinv : ∀ (s : ℝ) u, 𝓢 (exp (s • J) u) = 𝓢 u)
@@ -350,7 +366,8 @@ open scoped RealInnerProductSpace
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- If `J` is skew for the form `⟪ι ·, ι ·⟫`, then `exp (s • J)` preserves `‖ι ·‖`. -/
+/-- If {lean}`J` is skew for the form $`\langle \iota \cdot, \iota \cdot \rangle`, then
+{lean}`exp (s • J)` preserves $`\|\iota \cdot\|`. -/
 theorem norm_apply_exp_smul_apply (J : X →L[ℝ] X) {ι : X →L[ℝ] H}
     (hJ : ∀ x, ⟪ι (J x), ι x⟫ = 0) (s : ℝ) (u : X) : ‖ι (exp (s • J) u)‖ = ‖ι u‖ := by
   have hd (t : ℝ) : HasDerivAt (fun t : ℝ ↦ ‖ι (exp (t • J) u)‖ ^ 2) 0 t := by
@@ -362,7 +379,7 @@ theorem norm_apply_exp_smul_apply (J : X →L[ℝ] X) {ι : X →L[ℝ] H}
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 h
 
 /-- The exponential of a skew operator on a real inner product space is an isometry:
-if `⟪J x, x⟫ = 0` for every `x`, then `‖exp (s • J) u‖ = ‖u‖`. -/
+if $`\langle J(x), x \rangle = 0` for every $`x`, then {lean}`‖exp (s • J) u‖ = ‖u‖`. -/
 theorem norm_exp_smul_apply [CompleteSpace H] (J : H →L[ℝ] H) (hJ : ∀ x, ⟪J x, x⟫ = 0) (s : ℝ)
     (u : H) : ‖exp (s • J) u‖ = ‖u‖ := by
   simpa using J.norm_apply_exp_smul_apply (ι := ContinuousLinearMap.id ℝ H)

@@ -9,62 +9,66 @@ public import TauCeti.Analysis.Normed.Operator.Compact.Basic
 public import TauCeti.MeasureTheory.Function.LpSeminorm.TriangleInequality
 import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ehrling's inequality
 
-Let `i : X → Y` be a compact linear operator and `j : Y → Z` an injective continuous linear map.
-Ehrling's inequality says that the `Y`-norm of `i x` is bounded by an arbitrarily small multiple
-of the `X`-norm of `x` plus a multiple of the weaker `Z`-norm of `j (i x)`: for every `ε > 0`
-there is `C` with
+Let $`i : X \to Y` be a compact linear operator and $`j : Y \to Z` an injective continuous linear
+map. Ehrling's inequality says that the $`Y`-norm of $`i(x)` is bounded by an arbitrarily small
+multiple of the $`X`-norm of $`x` plus a multiple of the weaker $`Z`-norm of $`j(i(x))`: for every
+$`\varepsilon > 0` there is $`C` with
 
-`‖i x‖ ≤ ε * ‖x‖ + C * ‖j (i x)‖` for all `x`.
+$`\|i(x)\| \le \varepsilon \|x\| + C \|j(i(x))\|` for all $`x`.
 
-The typical instance is a chain of Sobolev spaces `W^{k,p} ⊆ W^{l,p} ⊆ Lᵖ` on a compact base with
-`k > l`, where the first inclusion is compact by Rellich's theorem. The inequality is then the
-interpolation bound `‖u‖_{W^{l,p}} ≤ ε ‖u‖_{W^{k,p}} + C_ε ‖u‖_{Lᵖ}`.
+The typical instance is a chain of Sobolev spaces $`W^{k,p} \subseteq W^{l,p} \subseteq L^p` on a
+compact base with $`k > l`, where the first inclusion is compact by Rellich's theorem. The
+inequality is then the interpolation bound
+$`\|u\|_{W^{l,p}} \le \varepsilon \|u\|_{W^{k,p}} + C_\varepsilon \|u\|_{L^p}`.
 
-Its main use is in a priori estimates. An estimate `‖x‖ ≤ C * ‖T x‖ + ‖i x‖` whose error term
-is measured in an intermediate norm can be rewritten with the error term in any weaker norm
-(`IsCompactOperator.exists_norm_le_of_compact_estimate`). For elliptic estimates on a compact
-base this replaces the lower-order Sobolev norm by any weaker norm of the Sobolev scale.
+Its main use is in a priori estimates. An estimate $`\|x\| \le C \|T(x)\| + \|i(x)\|` whose error
+term is measured in an intermediate norm can be rewritten with the error term in any weaker norm
+({forward}`IsCompactOperator.exists_norm_le_of_compact_estimate`). For elliptic estimates on a
+compact base this replaces the lower-order Sobolev norm by any weaker norm of the Sobolev scale.
 
-Integrating the inequality in a parameter gives its `Lᵖ` form
-`‖i ∘ f‖_{Lᵖ} ≤ ε ‖f‖_{Lᵖ} + C ‖j ∘ i ∘ f‖_{Lᵖ}` for continuous `i`
-(`IsCompactOperator.exists_eLpNorm_le_mul_eLpNorm_add_mul_eLpNorm`), the form used in the
-Aubin–Lions compactness theorem.
+Integrating the inequality in a parameter gives its $`L^p` form
+$`\|i \circ f\|_{L^p} \le \varepsilon \|f\|_{L^p} + C \|j \circ i \circ f\|_{L^p}` for continuous
+$`i` ({forward}`IsCompactOperator.exists_eLpNorm_le_mul_eLpNorm_add_mul_eLpNorm`), the form used in
+the Aubin–Lions compactness theorem.
 
-A family `f a : E → X` of continuous linear maps, bounded in operator norm on a set `s` of
-parameters, whose composites `j ∘ i ∘ f a` depend continuously on `a ∈ s` in operator norm, has
-composites `i ∘ f a` that already depend continuously on `a ∈ s` in operator norm
-(`IsCompactOperator.continuousOn_comp_of_continuousOn_comp`). For a family of operators into a
-Sobolev space `H^t` on a compact base that depends continuously on the parameter only as operators
-into a weaker `H^r`, this gives continuity, and hence measurability, as operators into every
-intermediate `H^s`, as needed to integrate approximate resolvents in a spectral parameter.
+A family $`f a : E \to X` of continuous linear maps, bounded in operator norm on a set $`s` of
+parameters, whose composites $`j \circ i \circ f a` depend continuously on $`a \in s` in operator
+norm, has composites $`i \circ f a` that already depend continuously on $`a \in s` in operator norm
+({forward}`IsCompactOperator.continuousOn_comp_of_continuousOn_comp`). For a family of operators
+into a Sobolev space $`H^t` on a compact base that depends continuously on the parameter only as
+operators into a weaker $`H^r`, this gives continuity, and hence measurability, as operators into
+every intermediate $`H^s`, as needed to integrate approximate resolvents in a spectral parameter.
 
 No completeness is assumed, the domain and the intermediate space may be seminormed, and the
 scalar field is any nontrivially normed field.
 
 The proof adapts the shell normalization of
-`ContinuousLinearMap.exists_pos_mul_norm_le_of_compact_estimate` in
-`TauCeti.Analysis.Normed.Operator.Compact.Estimate`: a failing sequence is rescaled so that its
-images under the compact operator lie in a fixed shell.
+{name (scope := "TauCeti.Analysis.Normed.Operator.Compact.Estimate")}`ContinuousLinearMap.exists_pos_mul_norm_le_of_compact_estimate`
+in {module -checked}`TauCeti.Analysis.Normed.Operator.Compact.Estimate`: a failing sequence is
+rescaled so that its images under the compact operator lie in a fixed shell.
 
 ## Main declarations
 
-* `IsCompactOperator.exists_norm_le_mul_norm_add_mul_norm`: Ehrling's inequality.
-* `IsCompactOperator.exists_norm_le_of_compact_estimate`: weakening the norm of the error term
-  in an a priori estimate.
-* `IsCompactOperator.exists_eLpNorm_le_mul_eLpNorm_add_mul_eLpNorm`: Ehrling's inequality in
-  `Lᵖ`.
-* `IsCompactOperator.continuousOn_comp_of_continuousOn_comp`: continuity of operator families
-  through a compact operator.
+* {forward}`IsCompactOperator.exists_norm_le_mul_norm_add_mul_norm`: Ehrling's inequality.
+* {forward}`IsCompactOperator.exists_norm_le_of_compact_estimate`: weakening the norm of the error
+  term in an a priori estimate.
+* {forward}`IsCompactOperator.exists_eLpNorm_le_mul_eLpNorm_add_mul_eLpNorm`: Ehrling's inequality
+  in $`L^p`.
+* {forward}`IsCompactOperator.continuousOn_comp_of_continuousOn_comp`: continuity of operator
+  families through a compact operator.
 
 ## References
 
-* G. Ehrling, *On a type of eigenvalue problem for certain elliptic differential operators*,
-  Math. Scand. **2** (1954), 267–285.
-* J.-L. Lions, *Quelques méthodes de résolution des problèmes aux limites non linéaires*,
+* G. Ehrling, _On a type of eigenvalue problem for certain elliptic differential operators_,
+  Math. Scand. *2* (1954), 267–285.
+* J.-L. Lions, _Quelques méthodes de résolution des problèmes aux limites non linéaires_,
   Dunod, 1969, Chapitre 1, Lemme 5.1.
 -/
 
@@ -81,9 +85,9 @@ variable [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 variable [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
 variable {i : X →ₗ[𝕜] Y} {j : Y →L[𝕜] Z}
 
-/-- **Ehrling's inequality.** If `i : X → Y` is a compact operator and `j : Y → Z` is an injective
-continuous linear map, then for every `ε > 0` there is `C ≥ 0` with
-`‖i x‖ ≤ ε * ‖x‖ + C * ‖j (i x)‖` for all `x`. -/
+/-- *Ehrling's inequality.* If $`i : X \to Y` is a compact operator and $`j : Y \to Z` is an
+injective continuous linear map, then for every $`\varepsilon > 0` there is $`C \ge 0` with
+$`\|i(x)\| \le \varepsilon \|x\| + C \|j(i(x))\|` for all $`x`. -/
 theorem exists_norm_le_mul_norm_add_mul_norm (hi : IsCompactOperator i)
     (hj : Function.Injective j) {ε : ℝ} (hε : 0 < ε) :
     ∃ C, 0 ≤ C ∧ ∀ x, ‖i x‖ ≤ ε * ‖x‖ + C * ‖j (i x)‖ := by
@@ -116,10 +120,10 @@ theorem exists_norm_le_mul_norm_add_mul_norm (hi : IsCompactOperator i)
   rw [hy0, norm_zero] at hyge
   exact hyge.not_gt (by positivity)
 
-/-- **Weakening the error term of an a priori estimate.** If `i : X → Y` is compact,
-`j : Y → Z` is injective and `‖x‖ ≤ C * ‖T x‖ + ‖i x‖` for all `x`, then the error term may be
-measured in the weaker norm of `Z`: there is `D ≥ 0` with `‖x‖ ≤ 2 * C * ‖T x‖ + D * ‖j (i x)‖`
-for all `x`. -/
+/-- *Weakening the error term of an a priori estimate.* If $`i : X \to Y` is compact, $`j : Y \to Z`
+is injective and $`\|x\| \le C \|T(x)\| + \|i(x)\|` for all $`x`, then the error term may be
+measured in the weaker norm of {lean}`Z`: there is $`D \ge 0` with
+$`\|x\| \le 2 C \|T(x)\| + D \|j(i(x))\|` for all $`x`. -/
 theorem exists_norm_le_of_compact_estimate {F : Type*} [SeminormedAddCommGroup F]
     (hi : IsCompactOperator i) (hj : Function.Injective j) {T : X → F} {C : ℝ}
     (hbound : ∀ x, ‖x‖ ≤ C * ‖T x‖ + ‖i x‖) :
@@ -140,9 +144,10 @@ variable [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 variable [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
 variable [MeasurableSpace α] {μ : Measure α} {i : X →L[𝕜] Y} {j : Y →L[𝕜] Z}
 
-/-- **Ehrling's inequality in `Lᵖ`.** If `i : X → Y` is a compact operator and `j : Y → Z` is an
-injective continuous linear map, then for every `ε > 0` there is `C ≥ 0` with
-`‖i ∘ f‖_p ≤ ε ‖f‖_p + C ‖j ∘ i ∘ f‖_p` for every `1 ≤ p ≤ ∞` and every `f : α → X`. -/
+/-- *Ehrling's inequality in $`L^p`.* If $`i : X \to Y` is a compact operator and $`j : Y \to Z` is
+an injective continuous linear map, then for every $`\varepsilon > 0` there is $`C \ge 0` with
+$`\|i \circ f\|_p \le \varepsilon \|f\|_p + C \|j \circ i \circ f\|_p` for every
+$`1 \le p \le \infty` and every $`f : \alpha \to X`. -/
 theorem exists_eLpNorm_le_mul_eLpNorm_add_mul_eLpNorm (hi : IsCompactOperator i)
     (hj : Function.Injective j) {ε : ℝ} (hε : 0 < ε) :
     ∃ C, 0 ≤ C ∧ ∀ {p : ℝ≥0∞}, 1 ≤ p → ∀ f : α → X,
@@ -169,9 +174,10 @@ variable [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 variable [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 variable [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
 
-/-- **Continuity through a compact operator.** Let `i : X → Y` be compact and `j : Y → Z`
-injective, and let `f a : E → X` be continuous linear maps with operator norms at most `C` for
-`a ∈ s`. If `a ↦ j ∘ i ∘ f a` is continuous on `s` in operator norm, so is `a ↦ i ∘ f a`. -/
+/-- *Continuity through a compact operator.* Let $`i : X \to Y` be compact and $`j : Y \to Z`
+injective, and let $`f a : E \to X` be continuous linear maps with operator norms at most {lean}`C`
+for $`a \in s`. If $`a \mapsto j \circ i \circ f a` is continuous on {lean}`s` in operator norm, so
+is $`a \mapsto i \circ f a`. -/
 theorem continuousOn_comp_of_continuousOn_comp {E α : Type*} [SeminormedAddCommGroup E]
     [NormedSpace 𝕜 E] [TopologicalSpace α] {i : X →L[𝕜] Y} (hi : IsCompactOperator i)
     {j : Y →L[𝕜] Z} (hj : Function.Injective j) {f : α → E →L[𝕜] X} {s : Set α} {C : ℝ}

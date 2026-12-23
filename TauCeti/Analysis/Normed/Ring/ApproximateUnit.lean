@@ -11,39 +11,43 @@ public import TauCeti.Topology.ApproximateUnit
 public import TauCeti.Topology.MetricSpace.SimultaneousApproximation
 import Mathlib.Analysis.Normed.Ring.Lemmas
 import Mathlib.Topology.MetricSpace.Equicontinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded approximate identities in normed rings
 
-An approximate identity of a (possibly nonunital) normed ring `A` is recorded as a proper
-filter `l` on `A`: it is a *left* approximate identity when `e * a → a` along `l` for every `a`,
-a *right* one when `a * e → a`, and a two-sided one when `l.IsApproximateUnit`. It is
-*bounded by* `C` when `‖e‖ ≤ C` eventually along `l`.
+An approximate identity of a (possibly nonunital) normed ring $`A` is recorded as a proper filter
+$`l` on $`A`: it is a _left_ approximate identity when $`e \cdot a \to a` along $`l` for every $`a`,
+a _right_ one when $`a \cdot e \to a`, and a two-sided one when {name}`Filter.IsApproximateUnit`
+holds for $`l`. It is _bounded by_ $`C` when $`\|e\| \le C` eventually along $`l`.
 
 We prove:
 
-* the finite-set criteria: `A` has a left, right or two-sided approximate identity bounded by
-  `C` iff every finite subset of `A` is approximately fixed, to any accuracy, by a single
-  element of norm at most `C`; equivalently, iff there is such an approximate identity in the
-  form of a net indexed by `Finset A × ℕ`, all of whose terms have norm at most `C`;
-* Dixon's combination: if `(e)` is a left approximate identity bounded by `C` and `(f)` a right
-  one bounded by `D`, then `e + f - f * e` is a two-sided approximate identity bounded by
-  `C + D + C * D`. In the unitization, `1 - (e + f - f * e) = (1 - f) * (1 - e)`;
+* the finite-set criteria: $`A` has a left, right or two-sided approximate identity bounded by
+  $`C` iff every finite subset of $`A` is approximately fixed, to any accuracy, by a single
+  element of norm at most $`C`; equivalently, iff there is such an approximate identity in the
+  form of a net indexed by {forward_lean}`Finset A × ℕ`, all of whose terms have norm at most $`C`;
+* Dixon's combination: if $`(e)` is a left approximate identity bounded by $`C` and $`(f)` a right
+  one bounded by $`D`, then $`e + f - f \cdot e` is a two-sided approximate identity bounded by
+  $`C + D + C \cdot D`. In the unitization, $`1 - (e + f - f \cdot e) = (1 - f) \cdot (1 - e)`;
 * transfer under continuous multiplicative maps with dense range, provided the image of the
   approximate unit is eventually norm bounded. This allows a bounded approximate unit of a
   dense subalgebra to serve in its completion;
 * squaring an eventually bounded two-sided approximate identity gives another two-sided
-  approximate identity (`Filter.IsApproximateUnit.map_mul_self`);
-* `TauCeti.tendsto_mul_of_mem_closure`: if `y * c i → L y` for every `y` in `s`, the `c i` are
-  eventually norm bounded and `L` is continuous, then the same holds on the closure of `s`;
-* `IsClosed.mem_of_tendsto_mul`: if an eventually norm-bounded filter of elements `e` is a
-  two-sided approximate unit for `x` and `e * x * e` eventually lies in a closed set `s`, then
-  `x ∈ s`.
+  approximate identity ({forward}`Filter.IsApproximateUnit.map_mul_self`);
+* {forward}`TauCeti.tendsto_mul_of_mem_closure`: if $`y \cdot c(i) \to L(y)` for every $`y` in $`s`,
+  the $`c(i)` are eventually norm bounded and $`L` is continuous, then the same holds on the closure
+  of $`s`;
+* {forward}`IsClosed.mem_of_tendsto_mul`: if an eventually norm-bounded filter of elements $`e` is a
+  two-sided approximate unit for $`x` and $`e \cdot x \cdot e` eventually lies in a closed set $`s`,
+  then $`x \in s`.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §2.9.
-* P. G. Dixon, *Approximate identities in normed algebras*,
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §2.9.
+* P. G. Dixon, _Approximate identities in normed algebras_,
   Proc. London Math. Soc. (3) 26 (1973), 485–496.
 -/
 
@@ -57,9 +61,9 @@ variable {A : Type*} [NonUnitalSeminormedRing A] {C D : ℝ}
 
 /-! ### Finite-set and net criteria -/
 
-/-- A normed ring has a left approximate identity bounded by `C` iff every finite set of
+/-- A normed ring has a left approximate identity bounded by {lean}`C` iff every finite set of
 elements is approximately fixed under left multiplication, to any accuracy, by a single element
-of norm at most `C`. -/
+of norm at most {lean}`C`. -/
 theorem exists_tendsto_mul_right_iff_forall_finset :
     (∃ l : Filter A, l.NeBot ∧ (∀ᶠ e in l, ‖e‖ ≤ C) ∧ ∀ a, Tendsto (· * a) l (𝓝 a)) ↔
       ∀ s : Finset A, ∀ ε > 0, ∃ e, ‖e‖ ≤ C ∧ ∀ a ∈ s, ‖e * a - a‖ < ε := by
@@ -67,9 +71,9 @@ theorem exists_tendsto_mul_right_iff_forall_finset :
     exists_neBot_tendsto_iff_forall_finset_dist_lt (p := fun e : A ↦ ‖e‖ ≤ C)
       (F := fun a e ↦ e * a) (x := id)
 
-/-- A normed ring has a right approximate identity bounded by `C` iff every finite set of
+/-- A normed ring has a right approximate identity bounded by {lean}`C` iff every finite set of
 elements is approximately fixed under right multiplication, to any accuracy, by a single
-element of norm at most `C`. -/
+element of norm at most {lean}`C`. -/
 theorem exists_tendsto_mul_left_iff_forall_finset :
     (∃ l : Filter A, l.NeBot ∧ (∀ᶠ e in l, ‖e‖ ≤ C) ∧ ∀ a, Tendsto (a * ·) l (𝓝 a)) ↔
       ∀ s : Finset A, ∀ ε > 0, ∃ e, ‖e‖ ≤ C ∧ ∀ a ∈ s, ‖a * e - a‖ < ε := by
@@ -77,9 +81,9 @@ theorem exists_tendsto_mul_left_iff_forall_finset :
     exists_neBot_tendsto_iff_forall_finset_dist_lt (p := fun e : A ↦ ‖e‖ ≤ C)
       (F := fun a e ↦ a * e) (x := id)
 
-/-- A normed ring has a two-sided approximate identity bounded by `C` iff every finite set of
+/-- A normed ring has a two-sided approximate identity bounded by {lean}`C` iff every finite set of
 elements is approximately fixed under both left and right multiplication, to any accuracy, by a
-single element of norm at most `C`. -/
+single element of norm at most {lean}`C`. -/
 theorem exists_isApproximateUnit_iff_forall_finset :
     (∃ l : Filter A, l.IsApproximateUnit ∧ ∀ᶠ e in l, ‖e‖ ≤ C) ↔
       ∀ s : Finset A, ∀ ε > 0, ∃ e, ‖e‖ ≤ C ∧ ∀ a ∈ s, ‖e * a - a‖ < ε ∧ ‖a * e - a‖ < ε := by
@@ -89,8 +93,8 @@ theorem exists_isApproximateUnit_iff_forall_finset :
     exists_neBot_tendsto_iff_forall_finset_dist_lt (p := fun e : A ↦ ‖e‖ ≤ C)
       (F := fun a e ↦ (e * a, a * e)) (x := fun a ↦ (a, a))
 
-/-- A normed ring has a left approximate identity bounded by `C` iff it has one in the form of
-a net, indexed by `Finset A × ℕ`, all of whose terms have norm at most `C`. -/
+/-- A normed ring has a left approximate identity bounded by {lean}`C` iff it has one in the form of
+a net, indexed by {lean}`Finset A × ℕ`, all of whose terms have norm at most {lean}`C`. -/
 theorem exists_tendsto_mul_right_iff_exists_net :
     (∃ l : Filter A, l.NeBot ∧ (∀ᶠ e in l, ‖e‖ ≤ C) ∧ ∀ a, Tendsto (· * a) l (𝓝 a)) ↔
       ∃ e : Finset A × ℕ → A, (∀ i, ‖e i‖ ≤ C) ∧
@@ -98,8 +102,8 @@ theorem exists_tendsto_mul_right_iff_exists_net :
   exists_neBot_tendsto_iff_exists_net (p := fun e : A ↦ ‖e‖ ≤ C)
     (F := fun a e ↦ e * a) (x := id)
 
-/-- A normed ring has a right approximate identity bounded by `C` iff it has one in the form of
-a net, indexed by `Finset A × ℕ`, all of whose terms have norm at most `C`. -/
+/-- A normed ring has a right approximate identity bounded by {lean}`C` iff it has one in the form
+of a net, indexed by {lean}`Finset A × ℕ`, all of whose terms have norm at most {lean}`C`. -/
 theorem exists_tendsto_mul_left_iff_exists_net :
     (∃ l : Filter A, l.NeBot ∧ (∀ᶠ e in l, ‖e‖ ≤ C) ∧ ∀ a, Tendsto (a * ·) l (𝓝 a)) ↔
       ∃ e : Finset A × ℕ → A, (∀ i, ‖e i‖ ≤ C) ∧
@@ -107,8 +111,8 @@ theorem exists_tendsto_mul_left_iff_exists_net :
   exists_neBot_tendsto_iff_exists_net (p := fun e : A ↦ ‖e‖ ≤ C)
     (F := fun a e ↦ a * e) (x := id)
 
-/-- A normed ring has a two-sided approximate identity bounded by `C` iff it has one in the form
-of a net, indexed by `Finset A × ℕ`, all of whose terms have norm at most `C`. -/
+/-- A normed ring has a two-sided approximate identity bounded by {lean}`C` iff it has one in the
+form of a net, indexed by {lean}`Finset A × ℕ`, all of whose terms have norm at most {lean}`C`. -/
 theorem exists_isApproximateUnit_iff_exists_net :
     (∃ l : Filter A, l.IsApproximateUnit ∧ ∀ᶠ e in l, ‖e‖ ≤ C) ↔
       ∃ e : Finset A × ℕ → A, (∀ i, ‖e i‖ ≤ C) ∧ (map e atTop).IsApproximateUnit := by
@@ -122,14 +126,14 @@ theorem exists_isApproximateUnit_iff_exists_net :
 
 /-! ### Combining one-sided approximate identities -/
 
-/-- The norm of Dixon's combination `e + f - f * e` of two elements. -/
+/-- The norm of Dixon's combination $`e + f - f \cdot e` of two elements. -/
 theorem norm_add_sub_mul_le (e f : A) : ‖e + f - f * e‖ ≤ ‖e‖ + ‖f‖ + ‖e‖ * ‖f‖ :=
   (norm_sub_le _ _).trans <| add_le_add (norm_add_le _ _) <|
     (norm_mul_le f e).trans_eq (mul_comm _ _)
 
-/-- How far Dixon's combination `u = e + f - f * e` is from fixing `a` under left
-multiplication: it is at most `1 + ‖f‖` times the left error `‖e * a - a‖`, since
-`u * a - a = (e * a - a) - f * (e * a - a)`. -/
+/-- How far Dixon's combination $`u = e + f - f \cdot e` is from fixing {lean}`a` under left
+multiplication: it is at most $`1 + \|f\|` times the left error $`\|e \cdot a - a\|`, since
+$`u \cdot a - a = (e \cdot a - a) - f \cdot (e \cdot a - a)`. -/
 theorem norm_add_sub_mul_mul_sub_le (e f a : A) :
     ‖(e + f - f * e) * a - a‖ ≤ (1 + ‖f‖) * ‖e * a - a‖ := by
   have : (e + f - f * e) * a - a = (e * a - a) - f * (e * a - a) := by
@@ -138,9 +142,9 @@ theorem norm_add_sub_mul_mul_sub_le (e f a : A) :
   rw [this, add_mul, one_mul]
   exact (norm_sub_le _ _).trans (by gcongr; exact norm_mul_le _ _)
 
-/-- How far Dixon's combination `u = e + f - f * e` is from fixing `a` under right
-multiplication: it is at most `1 + ‖e‖` times the right error `‖a * f - a‖`, since
-`a * u - a = (a * f - a) - (a * f - a) * e`. -/
+/-- How far Dixon's combination $`u = e + f - f \cdot e` is from fixing {lean}`a` under right
+multiplication: it is at most $`1 + \|e\|` times the right error $`\|a \cdot f - a\|`, since
+$`a \cdot u - a = (a \cdot f - a) - (a \cdot f - a) \cdot e`. -/
 theorem norm_mul_add_sub_mul_sub_le (e f a : A) :
     ‖a * (e + f - f * e) - a‖ ≤ (1 + ‖e‖) * ‖a * f - a‖ := by
   have : a * (e + f - f * e) - a = (a * f - a) - (a * f - a) * e := by
@@ -151,16 +155,17 @@ theorem norm_mul_add_sub_mul_sub_le (e f a : A) :
 
 variable {l₁ l₂ : Filter A}
 
-/-- If `e` is eventually bounded by `C` along `l₁` and `f` by `D` along `l₂`, then Dixon's
-combination `e + f - f * e` is eventually bounded by `C + D + C * D`. -/
+/-- If $`e` is eventually bounded by {lean}`C` along {lean}`l₁` and $`f` by {lean}`D` along
+{lean}`l₂`, then Dixon's combination $`e + f - f \cdot e` is eventually bounded by
+$`C + D + C \cdot D`. -/
 theorem eventually_norm_add_sub_mul_le (hC : ∀ᶠ e in l₁, ‖e‖ ≤ C) (hD : ∀ᶠ f in l₂, ‖f‖ ≤ D) :
     ∀ᶠ p in l₁ ×ˢ l₂, ‖p.1 + p.2 - p.2 * p.1‖ ≤ C + D + C * D := by
   filter_upwards [hC.prod_mk hD] with ⟨e, f⟩ ⟨he, hf⟩
   exact (norm_add_sub_mul_le e f).trans <| add_le_add (add_le_add he hf) <|
     mul_le_mul he hf (norm_nonneg f) ((norm_nonneg e).trans he)
 
-/-- If `e * a → a` along `l₁` and `l₂` is eventually bounded, then Dixon's combination
-`u = e + f - f * e` satisfies `u * a → a` along `l₁ ×ˢ l₂`. -/
+/-- If $`e \cdot a \to a` along {lean}`l₁` and {lean}`l₂` is eventually bounded, then Dixon's
+combination $`u = e + f - f \cdot e` satisfies $`u \cdot a \to a` along {lean}`l₁ ×ˢ l₂`. -/
 theorem tendsto_add_sub_mul_mul {a : A} (h₁ : Tendsto (· * a) l₁ (𝓝 a))
     (hD : ∀ᶠ f in l₂, ‖f‖ ≤ D) :
     Tendsto (fun p : A × A ↦ (p.1 + p.2 - p.2 * p.1) * a) (l₁ ×ˢ l₂) (𝓝 a) := by
@@ -171,8 +176,8 @@ theorem tendsto_add_sub_mul_mul {a : A} (h₁ : Tendsto (· * a) l₁ (𝓝 a))
   filter_upwards [tendsto_snd.eventually hD] with ⟨e, f⟩ hf
   exact (norm_add_sub_mul_mul_sub_le e f a).trans (by gcongr)
 
-/-- If `a * f → a` along `l₂` and `l₁` is eventually bounded, then Dixon's combination
-`u = e + f - f * e` satisfies `a * u → a` along `l₁ ×ˢ l₂`. -/
+/-- If $`a \cdot f \to a` along {lean}`l₂` and {lean}`l₁` is eventually bounded, then Dixon's
+combination $`u = e + f - f \cdot e` satisfies $`a \cdot u \to a` along {lean}`l₁ ×ˢ l₂`. -/
 theorem tendsto_mul_add_sub_mul {a : A} (h₂ : Tendsto (a * ·) l₂ (𝓝 a))
     (hC : ∀ᶠ e in l₁, ‖e‖ ≤ C) :
     Tendsto (fun p : A × A ↦ a * (p.1 + p.2 - p.2 * p.1)) (l₁ ×ˢ l₂) (𝓝 a) := by
@@ -183,9 +188,9 @@ theorem tendsto_mul_add_sub_mul {a : A} (h₂ : Tendsto (a * ·) l₂ (𝓝 a))
   filter_upwards [tendsto_fst.eventually hC] with ⟨e, f⟩ he
   exact (norm_mul_add_sub_mul_sub_le e f a).trans (by gcongr)
 
-/-- **Dixon's combination.** If `l₁` is a left approximate identity and `l₂` a right
-approximate identity, both eventually bounded, then the image of `l₁ ×ˢ l₂` under
-`(e, f) ↦ e + f - f * e` is a two-sided approximate identity. -/
+/-- *Dixon's combination.* If {lean}`l₁` is a left approximate identity and {lean}`l₂` a right
+approximate identity, both eventually bounded, then the image of {lean}`l₁ ×ˢ l₂` under
+$`(e, f) \mapsto e + f - f \cdot e` is a two-sided approximate identity. -/
 theorem isApproximateUnit_map_add_sub_mul [l₁.NeBot] [l₂.NeBot]
     (h₁ : ∀ a, Tendsto (· * a) l₁ (𝓝 a)) (hC : ∀ᶠ e in l₁, ‖e‖ ≤ C)
     (h₂ : ∀ a, Tendsto (a * ·) l₂ (𝓝 a)) (hD : ∀ᶠ f in l₂, ‖f‖ ≤ D) :
@@ -193,8 +198,9 @@ theorem isApproximateUnit_map_add_sub_mul [l₁.NeBot] [l₂.NeBot]
   tendsto_mul_left a := tendsto_map'_iff.2 (tendsto_mul_add_sub_mul (h₂ a) hC)
   tendsto_mul_right a := tendsto_map'_iff.2 (tendsto_add_sub_mul_mul (h₁ a) hD)
 
-/-- A normed ring with a left approximate identity bounded by `C` and a right approximate
-identity bounded by `D` has a two-sided approximate identity bounded by `C + D + C * D`. -/
+/-- A normed ring with a left approximate identity bounded by {lean}`C` and a right approximate
+identity bounded by {lean}`D` has a two-sided approximate identity bounded by $`C + D + C \cdot D`.
+-/
 theorem exists_isApproximateUnit_of_left_of_right
     (h₁ : ∃ l : Filter A, l.NeBot ∧ (∀ᶠ e in l, ‖e‖ ≤ C) ∧ ∀ a, Tendsto (· * a) l (𝓝 a))
     (h₂ : ∃ l : Filter A, l.NeBot ∧ (∀ᶠ f in l, ‖f‖ ≤ D) ∧ ∀ a, Tendsto (a * ·) l (𝓝 a)) :
@@ -204,8 +210,8 @@ theorem exists_isApproximateUnit_of_left_of_right
   exact ⟨_, isApproximateUnit_map_add_sub_mul h₁ hC h₂ hD,
     eventually_map.2 (eventually_norm_add_sub_mul_le hC hD)⟩
 
-/-- If `u` is eventually norm bounded along `l`, `u i * a → a`, and `a * v i → a`, then the
-two-sided products `u i * a * v i` tend to `a`. -/
+/-- If {lean}`u` is eventually norm bounded along {lean}`l`, $`u(i) \cdot a \to a`, and
+$`a \cdot v(i) \to a`, then the two-sided products $`u(i) \cdot a \cdot v(i)` tend to {lean}`a`. -/
 theorem tendsto_mul_mul_of_isBoundedUnder {ι : Type*} {l : Filter ι} {u v : ι → A} {a : A}
     (hu : l.IsBoundedUnder (· ≤ ·) (norm ∘ u))
     (hleft : Tendsto (fun i => u i * a) l (𝓝 a))
@@ -216,7 +222,8 @@ theorem tendsto_mul_mul_of_isBoundedUnder {ι : Type*} {l : Filter ι} {u v : ι
   simpa only [mul_sub, ← mul_assoc, sub_add_cancel, zero_add] using hzero.add hleft
 
 /-- Right multiplication by an eventually norm-bounded family is equicontinuous, so convergence
-`y * c i → L y` for all `y` in `s` extends to the closure of `s`, for continuous `L`. -/
+$`y \cdot c(i) \to L(y)` for all {lean}`y` in {lean}`s` extends to the closure of {lean}`s`, for
+continuous {lean}`L`. -/
 theorem tendsto_mul_of_mem_closure {ι : Type*} {l : Filter ι} {c : ι → A}
     (hc : ∀ᶠ i in l, ‖c i‖ ≤ C) {L : A → A} (hL : Continuous L) {s : Set A}
     (hs : ∀ y ∈ s, Tendsto (fun i ↦ y * c i) l (𝓝 (L y))) {y : A} (hy : y ∈ closure s) :
@@ -341,8 +348,8 @@ namespace IsClosed
 
 variable {A : Type*} [NonUnitalSeminormedRing A]
 
-/-- If `x * e → x` and `e * x → x` along a proper filter of eventually norm-bounded `e` with
-`e * x * e` eventually in a closed set `s`, then `x ∈ s`. -/
+/-- If $`x \cdot e \to x` and $`e \cdot x \to x` along a proper filter of eventually norm-bounded
+$`e` with $`e \cdot x \cdot e` eventually in a closed set {lean}`s`, then $`x \in s`. -/
 theorem mem_of_tendsto_mul {s : Set A} {x : A} (hs : IsClosed s) {l : Filter A} [l.NeBot]
     (hmem : ∀ᶠ e in l, e * x * e ∈ s) (hbdd : IsBoundedUnder (· ≤ ·) l (‖·‖))
     (hr : Tendsto (x * ·) l (𝓝 x)) (hl : Tendsto (· * x) l (𝓝 x)) : x ∈ s :=

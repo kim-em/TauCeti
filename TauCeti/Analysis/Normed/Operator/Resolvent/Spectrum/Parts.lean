@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Resolvent.Characterization
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.SpectrumParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parts of the spectrum of a closed operator
 
 The point, continuous and residual spectra of a partial linear map are defined in
-`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.SpectrumParts`. For a closed operator on a
-Banach space they cover the spectrum (`LinearPMap.IsClosed.spectrum_eq_union`): by the closed
-graph theorem a bijective shift has a bounded inverse
-(`LinearPMap.IsClosed.mem_continuousResolventSet_iff_bijective`), so a point of the spectrum whose
-shift is injective has a shift that is not surjective. Together with the resolvent set they cover
-the scalars (`LinearPMap.IsClosed.continuousResolventSet_union_eq_univ`).
+{module}`TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.SpectrumParts`. For a closed operator
+on a Banach space they cover the spectrum ({forward}`LinearPMap.IsClosed.spectrum_eq_union`): by the
+closed graph theorem a bijective shift has a bounded inverse
+({name}`LinearPMap.IsClosed.mem_continuousResolventSet_iff_bijective`), so a point of the spectrum
+whose shift is injective has a shift that is not surjective. Together with the resolvent set they
+cover the scalars ({forward}`LinearPMap.IsClosed.continuousResolventSet_union_eq_univ`).
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, 2009, Chapter 2.
-* T. Kato, *Perturbation Theory for Linear Operators*, Section III.6.
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, 2009, Chapter 2.
+* T. Kato, _Perturbation Theory for Linear Operators_, Section III.6.
 -/
 
 public section
@@ -34,7 +37,7 @@ namespace LinearPMap
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [CompleteSpace X] {A : X →ₗ.[𝕜] X}
 
-/-- **The parts of the spectrum of a closed operator.** For a closed partial linear map on a
+/-- *The parts of the spectrum of a closed operator.* For a closed partial linear map on a
 Banach space, the spectrum is the union of the point, continuous and residual spectra. -/
 theorem IsClosed.spectrum_eq_union (hA : A.IsClosed) :
     A.spectrum = A.pointSpectrum ∪ A.continuousSpectrum ∪ A.residualSpectrum := by

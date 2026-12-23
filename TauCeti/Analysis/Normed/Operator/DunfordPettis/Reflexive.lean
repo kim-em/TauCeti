@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Normed.Operator.DunfordPettis.Basic
 import Mathlib.Analysis.InnerProductSpace.OfNorm
 import TauCeti.Analysis.Convex.Uniform.Basic
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.WeakCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dunford–Pettis property of reflexive spaces
@@ -18,23 +21,24 @@ A reflexive space has the Dunford–Pettis property only when it is finite-dimen
 reflexive space the identity is weakly compact, so under the Dunford–Pettis property it maps the
 weakly compact closed unit ball to a norm-compact set, and Riesz's theorem applies. Conversely,
 a finite-dimensional space has the Dunford–Pettis property
-(`TauCeti.hasDunfordPettisProperty_of_finiteDimensional`).
+({name}`TauCeti.hasDunfordPettisProperty_of_finiteDimensional`).
 
 Since Hilbert spaces are uniformly convex, and hence reflexive by the Milman–Pettis theorem, an
-infinite-dimensional Hilbert space does not have the Dunford–Pettis property. Together with `c₀`
-(`ZeroAtInftyContinuousMap.hasDunfordPettisProperty`) and `ℓ¹`
-(`lp.hasDunfordPettisProperty_one`), which do, this separates the property from reflexivity.
+infinite-dimensional Hilbert space does not have the Dunford–Pettis property. Together with $`c_0`
+({name (scope := "TauCeti.Analysis.Normed.Operator.DunfordPettis.Dual")}`ZeroAtInftyContinuousMap.hasDunfordPettisProperty`)
+and $`\mathcal{l}^1` ({name}`lp.hasDunfordPettisProperty_one`), which do, this separates the
+property from reflexivity.
 
 ## Main results
 
-* `TauCeti.hasDunfordPettisProperty_iff_finiteDimensional`: a reflexive space has the
+* {forward}`TauCeti.hasDunfordPettisProperty_iff_finiteDimensional`: a reflexive space has the
   Dunford–Pettis property iff it is finite-dimensional.
-* `TauCeti.hasDunfordPettisProperty_iff_finiteDimensional_of_innerProductSpace`: a Hilbert space
-  has the Dunford–Pettis property iff it is finite-dimensional.
+* {forward}`TauCeti.hasDunfordPettisProperty_iff_finiteDimensional_of_innerProductSpace`: a Hilbert
+  space has the Dunford–Pettis property iff it is finite-dimensional.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §5.4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §5.4.
 -/
 
 public section

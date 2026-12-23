@@ -8,41 +8,47 @@ module
 public import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Analysis.Normed.Operator.NormedSpace
 import TauCeti.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projection methods for second-kind equations
 
-Let `K` be a bounded operator on a normed space `X`, let `λ • 1 - K` be invertible, and let `P`
-be a bounded projection. The projection method replaces the second-kind equation
-`(λ • 1 - K) x = y` by `(λ • 1 - P K) xₙ = P y`. When `λ • 1 - P K` is invertible, the projection
-solution `xₙ` lies in the range of `P`, the error satisfies
-`x - xₙ = λ (λ • 1 - P K)⁻¹ (x - P x)`, and hence
+Let $`K` be a bounded operator on a normed space $`X`, let $`\lambda \cdot 1 - K` be invertible, and
+let $`P` be a bounded projection. The projection method replaces the second-kind equation
+$`(\lambda \cdot 1 - K) x = y` by $`(\lambda \cdot 1 - P K) x_n = P y`. When
+$`\lambda \cdot 1 - P K` is invertible, the projection solution $`x_n` lies in the range of $`P`,
+the error satisfies $`x - x_n = \lambda (\lambda \cdot 1 - P K)^{-1} (x - P x)`, and hence
 
-`‖λ‖ / ‖λ • 1 - P K‖ * ‖x - P x‖ ≤ ‖x - xₙ‖ ≤ ‖λ‖ * ‖(λ • 1 - P K)⁻¹‖ * ‖x - P x‖`,
+$`\|\lambda\| / \|\lambda \cdot 1 - P K\| \cdot \|x - P x\| \le \|x - x_n\| \le \|\lambda\| \cdot \|(\lambda \cdot 1 - P K)^{-1}\| \cdot \|x - P x\|`,
 
-so that the projection solution converges exactly as fast as the projection `P x` of the true
-solution. On a Banach space, for projections `Pₙ` with `‖K - Pₙ K‖ → 0`, the operators
-`λ • 1 - Pₙ K` are eventually invertible with uniformly bounded inverses, so these bounds hold
-for all large `n`. Compactness of `K` is not needed, only the norm convergence.
+so that the projection solution converges exactly as fast as the projection $`P x` of the true
+solution. On a Banach space, for projections $`P_n` with $`\|K - P_n K\| \to 0`, the operators
+$`\lambda \cdot 1 - P_n K` are eventually invertible with uniformly bounded inverses, so these
+bounds hold for all large $`n`. Compactness of $`K` is not needed, only the norm convergence.
 
 ## Main results
 
-* `TauCeti.projection_apply_inverse_eq`: for a bounded projection `P`, the operator
-  `Ring.inverse (λ • 1 - P K)` maps the range of `P` into itself.
-* `TauCeti.projection_secondKind_bounds_of_isUnit`: for one projection with
-  `λ • 1 - P K` invertible, the range property, the error identity and the two-sided bound.
-* `TauCeti.exists_projection_secondKind_bounds`: for projections `Pₙ` with `‖K - Pₙ K‖ → 0`
-  on a Banach space, eventual invertibility with a uniform bound on the inverses, and the
-  conclusions above.
+* {forward}`TauCeti.projection_apply_inverse_eq`: for a bounded projection $`P`, the operator
+  {name}`Ring.inverse` of $`\lambda \cdot 1 - P K` maps the range of $`P` into itself.
+* {forward}`TauCeti.projection_secondKind_bounds_of_isUnit`: for one projection with
+  $`\lambda \cdot 1 - P K` invertible, the range property, the error identity and the two-sided
+  bound.
+* {forward}`TauCeti.exists_projection_secondKind_bounds`: for projections $`P_n` with
+  $`\|K - P_n K\| \to 0` on a Banach space, eventual invertibility with a uniform bound on the
+  inverses, and the conclusions above.
 
 ## References
 
-* K. E. Atkinson, *The Numerical Solution of Integral Equations of the Second Kind*, Cambridge
+* K. E. Atkinson, _The Numerical Solution of Integral Equations of the Second Kind_, Cambridge
   University Press, 1997, Theorem 3.1.1, p. 55.
-* K. Atkinson and W. Han, *Theoretical Numerical Analysis*, 3rd ed., Springer, 2009,
+* K. Atkinson and W. Han, _Theoretical Numerical Analysis_, 3rd ed., Springer, 2009,
   Theorem 12.1.2, p. 479.
-* Adapted from `exists_projection_secondKind_bounds` and `projection_fixed_of_secondKind` in
-  `NASC/IntegralEquations/Fredholm.lean` of https://github.com/bjbraams/lean-NASC.
+* Adapted from
+  {forward (full := TauCeti.exists_projection_secondKind_bounds)}`exists_projection_secondKind_bounds`
+  and the source's auxiliary lemma on projection-fixed solutions in the file
+  NASC/IntegralEquations/Fredholm.lean of https://github.com/bjbraams/lean-NASC.
 -/
 
 public section
@@ -61,9 +67,10 @@ section NormedField
 
 variable [NormedField 𝕜] [NormedSpace 𝕜 X]
 
-/-- If `P` is a bounded projection, then `Ring.inverse (λ • 1 - P K)` maps the range of `P` into
-itself. When `λ • 1 - P K` is invertible and `λ = 0`, the invertibility of `-P K` forces `P = 1`;
-when it is not invertible, `Ring.inverse` is `0`. -/
+/-- If {lean}`P` is a bounded projection, then {lean}`Ring.inverse (lam • 1 - P * K)` maps the
+range of {lean}`P` into itself. When $`\lambda \cdot 1 - P K` is invertible and $`\lambda = 0`, the
+invertibility of $`-P K` forces $`P = 1`; when it is not invertible, {name}`Ring.inverse` is $`0`.
+-/
 theorem projection_apply_inverse_eq {K P : X →L[𝕜] X} (hP : P ∘L P = P) (lam : 𝕜) {z : X}
     (hz : P z = z) :
     P (Ring.inverse (lam • 1 - P ∘L K) z) = Ring.inverse (lam • 1 - P ∘L K) z := by
@@ -94,11 +101,12 @@ end NormedField
 
 variable [NontriviallyNormedField 𝕜] [NormedSpace 𝕜 X]
 
-/-- **Projection method, one projection.** Let `P` be a bounded projection and let
-`λ • 1 - P K` be invertible. If `(λ • 1 - K) x = y`, the projection solution
-`xₙ = (λ • 1 - P K)⁻¹ (P y)` lies in the range of `P`, satisfies
-`x - xₙ = λ (λ • 1 - P K)⁻¹ (x - P x)`, and
-`‖λ‖ / ‖λ • 1 - P K‖ * ‖x - P x‖ ≤ ‖x - xₙ‖ ≤ ‖λ‖ * ‖(λ • 1 - P K)⁻¹‖ * ‖x - P x‖`. -/
+/-- *Projection method, one projection.* Let {lean}`P` be a bounded projection and let
+$`\lambda \cdot 1 - P K` be invertible. If $`(\lambda \cdot 1 - K) x = y`, the projection solution
+$`x_n = (\lambda \cdot 1 - P K)^{-1} (P y)` lies in the range of {lean}`P`, satisfies
+$`x - x_n = \lambda (\lambda \cdot 1 - P K)^{-1} (x - P x)`, and
+$`\|\lambda\| / \|\lambda \cdot 1 - P K\| \cdot \|x - P x\| \le \|x - x_n\| \le \|\lambda\| \cdot \|(\lambda \cdot 1 - P K)^{-1}\| \cdot \|x - P x\|`.
+-/
 theorem projection_secondKind_bounds_of_isUnit {K P : X →L[𝕜] X} (hP : P ∘L P = P) {lam : 𝕜}
     (hu : IsUnit (lam • 1 - P ∘L K)) {x y : X} (hxy : (lam • 1 - K) x = y) :
     P (Ring.inverse (lam • 1 - P ∘L K) (P y)) = Ring.inverse (lam • 1 - P ∘L K) (P y) ∧
@@ -139,12 +147,14 @@ end Seminormed
 
 variable [NontriviallyNormedField 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- **Projection methods for second-kind equations.** On a Banach space, let `Pₙ` be bounded
-projections with `‖K - Pₙ K‖ → 0` along a filter, and let `λ • 1 - K` be invertible. Then
-eventually `λ • 1 - Pₙ K` is invertible with uniformly bounded inverses, and for every solution
-of `(λ • 1 - K) x = y` the projection solution `xₙ = (λ • 1 - Pₙ K)⁻¹ (Pₙ y)` lies in the range
-of `Pₙ`, satisfies `x - xₙ = λ (λ • 1 - Pₙ K)⁻¹ (x - Pₙ x)`, and
-`‖λ‖ / ‖λ • 1 - Pₙ K‖ * ‖x - Pₙ x‖ ≤ ‖x - xₙ‖ ≤ ‖λ‖ * ‖(λ • 1 - Pₙ K)⁻¹‖ * ‖x - Pₙ x‖`. -/
+/-- *Projection methods for second-kind equations.* On a Banach space, let $`P_n` be bounded
+projections with $`\|K - P_n K\| \to 0` along a filter, and let $`\lambda \cdot 1 - K` be
+invertible. Then eventually $`\lambda \cdot 1 - P_n K` is invertible with uniformly bounded
+inverses, and for every solution of $`(\lambda \cdot 1 - K) x = y` the projection solution
+$`x_n = (\lambda \cdot 1 - P_n K)^{-1} (P_n y)` lies in the range of $`P_n`, satisfies
+$`x - x_n = \lambda (\lambda \cdot 1 - P_n K)^{-1} (x - P_n x)`, and
+$`\|\lambda\| / \|\lambda \cdot 1 - P_n K\| \cdot \|x - P_n x\| \le \|x - x_n\| \le \|\lambda\| \cdot \|(\lambda \cdot 1 - P_n K)^{-1}\| \cdot \|x - P_n x\|`.
+-/
 theorem exists_projection_secondKind_bounds [CompleteSpace X] {ι : Type*} {l : Filter ι}
     {K : X →L[𝕜] X} {P : ι → X →L[𝕜] X} (hproj : ∀ n, P n ∘L P n = P n)
     (hconv : Tendsto (fun n ↦ ‖K - P n ∘L K‖) l (𝓝 0)) {lam : 𝕜}

@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.SNumbers.IndexLaws
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers as s-numbers
 
-The approximation numbers form a strict s-number sequence. They also dominate every
-s-number sequence: perturbation by a rank-at-most-`n` operator bounds the `n`-th term by
-the approximation error.
-The approximation numbers are additive and multiplicative
-(`TauCeti.SNumbers.isAdditive_approximation`, `TauCeti.SNumbers.isMultiplicative_approximation`).
+The approximation numbers form a strict s-number sequence. They also dominate every s-number
+sequence: perturbation by a rank-at-most-$`n` operator bounds the $`n`-th term by the approximation
+error. The approximation numbers are additive and multiplicative
+({forward}`TauCeti.SNumbers.isAdditive_approximation`,
+{forward}`TauCeti.SNumbers.isMultiplicative_approximation`).
 
-The approximation family uses the existing `ContinuousLinearMap.singularValue` directly,
+The approximation family uses the existing {name}`ContinuousLinearMap.singularValue` directly,
 without a second name, infimum or parallel calculus. The strict normalization is supplied by
-`ContinuousLinearMap.singularValue_id`, whose rank-nullity proof does not require
+{name}`ContinuousLinearMap.singularValue_id`, whose rank-nullity proof does not require
 completeness of the scalar field.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), §§1–2.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), Chapter 2.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `SNumbers/Approximation.lean`: an earlier Lean formalization of approximation numbers as
-  an s-number sequence.
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), §§1–2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), Chapter 2.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  {module}`TauCeti.Analysis.Normed.Operator.SNumbers.Approximation`: an earlier Lean formalization
+  of approximation numbers as an s-number sequence.
 -/
 
 public section
@@ -74,12 +77,12 @@ theorem IsSNumberSequence.le_singularValue {s : SNumberFamily 𝕜}
   have h := hs.add_le R (T - R) n
   simpa [hs.eq_zero_of_rank_le hR] using h
 
-/-- The approximation numbers are additive: `a_{m+n}(S + T) ≤ aₘ(S) + aₙ(T)`. -/
+/-- The approximation numbers are additive: $`a_{m+n}(S + T) \le a_m(S) + a_n(T)`. -/
 theorem isAdditive_approximation : IsAdditive (approximation (𝕜 := 𝕜)) :=
   ⟨fun S T m n ↦ by
     simpa only [approximation_apply] using S.singularValue_add_index_le T m n⟩
 
-/-- The approximation numbers are multiplicative: `a_{m+n}(S ∘ T) ≤ aₘ(S) aₙ(T)`. -/
+/-- The approximation numbers are multiplicative: $`a_{m+n}(S \circ T) \le a_m(S) a_n(T)`. -/
 theorem isMultiplicative_approximation : IsMultiplicative (approximation (𝕜 := 𝕜)) :=
   ⟨fun S T m n ↦ by
     simpa only [approximation_apply] using S.singularValue_comp_add_le_mul T m n⟩

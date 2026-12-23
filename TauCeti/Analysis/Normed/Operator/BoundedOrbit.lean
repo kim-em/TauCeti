@@ -12,32 +12,36 @@ import Mathlib.LinearAlgebra.Projection
 import TauCeti.Algebra.Group.Semiconj
 import TauCeti.Analysis.Normed.Operator.SpectralPower
 import TauCeti.LinearAlgebra.Charpoly.SpectralSplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded two-sided orbits of hyperbolic linear maps
 
-Let `f` be an invertible endomorphism of a finite-dimensional real normed space, with inverse `g`,
-none of whose complex characteristic roots has modulus `1`. If both the forward orbit `fᵏ v` and
-the backward orbit `gᵏ v` of a vector `v` are bounded, then `v = 0`
-(`LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_hyperbolic`).
+Let $`f` be an invertible endomorphism of a finite-dimensional real normed space, with inverse $`g`,
+none of whose complex characteristic roots has modulus $`1`. If both the forward orbit $`f^k v` and
+the backward orbit $`g^k v` of a vector $`v` are bounded, then $`v = 0`
+({forward}`LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_hyperbolic`).
 
-Split the space into the `f`-invariant subspaces `U` and `W` on which the characteristic roots have
-modulus `≤ 1` (hence `< 1`) and `> 1` (`LinearMap.exists_isCompl_restrict_aroots_norm_le_one`).
-The projections onto them commute with `f`, so the component of `v` in `W` has a bounded forward
-orbit, while some power of `f` at least doubles every norm on `W`; that component vanishes. The
-component of `v` in `U` is `fᵏ` of the `U`-component of `gᵏ v`, which is bounded, while the powers
-of `f` decay geometrically on `U`; that component vanishes too.
+Split the space into the $`f`-invariant subspaces $`U` and $`W` on which the characteristic roots
+have modulus $`\le 1` (hence $`< 1`) and $`> 1`
+({name}`LinearMap.exists_isCompl_restrict_aroots_norm_le_one`). The projections onto them commute
+with $`f`, so the component of $`v` in $`W` has a bounded forward orbit, while some power of $`f` at
+least doubles every norm on $`W`; that component vanishes. The component of $`v` in $`U` is $`f^k`
+of the $`U`-component of $`g^k v`, which is bounded, while the powers of $`f` decay geometrically on
+$`U`; that component vanishes too.
 
 ## Main results
 
-* `LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_two_mul_le`: a map that at least doubles every
-  norm has no nonzero bounded forward orbits.
-* `LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_one_lt_aroots`: an expanding map has no
+* {forward}`LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_two_mul_le`: a map that at least
+  doubles every norm has no nonzero bounded forward orbits.
+* {forward}`LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_one_lt_aroots`: an expanding map has no
   nonzero bounded forward orbits.
-* `LinearMap.eq_zero_of_forall_exists_norm_le_pow_apply_eq_of_aroots_lt_one`: a contracting map
-  has no nonzero bounded backward orbits.
-* `LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_hyperbolic`: a hyperbolic invertible map has
-  no nonzero bounded two-sided orbits.
+* {forward}`LinearMap.eq_zero_of_forall_exists_norm_le_pow_apply_eq_of_aroots_lt_one`: a contracting
+  map has no nonzero bounded backward orbits.
+* {forward}`LinearMap.eq_zero_of_forall_norm_pow_apply_le_of_hyperbolic`: a hyperbolic invertible
+  map has no nonzero bounded two-sided orbits.
 -/
 
 public section
@@ -49,8 +53,8 @@ namespace LinearMap
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
 omit [FiniteDimensional ℝ E] in
-/-- **Bounded orbits of a doubling linear map are trivial.** If `B` at least doubles every norm
-and the orbit `Bᵏ v` stays bounded, then `v = 0`. -/
+/-- *Bounded orbits of a doubling linear map are trivial.* If {lean}`B` at least doubles every norm
+and the orbit $`B^k v` stays bounded, then $`v = 0`. -/
 theorem eq_zero_of_forall_norm_pow_apply_le_of_two_mul_le (B : End ℝ E)
     (hB : ∀ x, 2 * ‖x‖ ≤ ‖B x‖) {v : E} {M : ℝ} (hv : ∀ k : ℕ, ‖(B ^ k) v‖ ≤ M) : v = 0 := by
   have hgrow (k : ℕ) : 2 ^ k * ‖v‖ ≤ ‖(B ^ k) v‖ := by
@@ -64,8 +68,8 @@ theorem eq_zero_of_forall_norm_pow_apply_le_of_two_mul_le (B : End ℝ E)
   rw [div_lt_iff₀ (norm_pos_iff.2 hne)] at hk
   linarith [(hgrow k).trans (hv k)]
 
-/-- **Bounded forward orbits of an expanding linear map are trivial.** If every complex
-characteristic root of `f` has modulus `> 1` and the orbit `fᵏ v` stays bounded, then `v = 0`. -/
+/-- *Bounded forward orbits of an expanding linear map are trivial.* If every complex characteristic
+root of {lean}`f` has modulus $`> 1` and the orbit $`f^k v` stays bounded, then $`v = 0`. -/
 theorem eq_zero_of_forall_norm_pow_apply_le_of_one_lt_aroots (f : End ℝ E)
     (hf : ∀ z ∈ f.charpoly.aroots ℂ, 1 < ‖z‖) {v : E} {M : ℝ} (hv : ∀ k : ℕ, ‖(f ^ k) v‖ ≤ M) :
     v = 0 := by
@@ -74,9 +78,9 @@ theorem eq_zero_of_forall_norm_pow_apply_le_of_one_lt_aroots (f : End ℝ E)
     rw [← pow_mul]
     exact hv _
 
-/-- **A contracting linear map has no nonzero bounded backward orbits.** If every complex
-characteristic root of `f` has modulus `< 1` and, for every `k`, `v = fᵏ aₖ` for some `aₖ` of norm
-at most `M`, then `v = 0`. -/
+/-- *A contracting linear map has no nonzero bounded backward orbits.* If every complex
+characteristic root of {lean}`f` has modulus $`< 1` and, for every $`k`, $`v = f^k a_k` for some
+$`a_k` of norm at most {lean}`M`, then $`v = 0`. -/
 theorem eq_zero_of_forall_exists_norm_le_pow_apply_eq_of_aroots_lt_one (f : End ℝ E)
     (hf : ∀ z ∈ f.charpoly.aroots ℂ, ‖z‖ < 1) {v : E} {M : ℝ}
     (hv : ∀ k : ℕ, ∃ a : E, ‖a‖ ≤ M ∧ (f ^ k) a = v) : v = 0 := by
@@ -93,9 +97,9 @@ theorem eq_zero_of_forall_exists_norm_le_pow_apply_eq_of_aroots_lt_one (f : End 
   rw [lt_div_iff₀ (by positivity)] at hk
   nlinarith [hbound k, pow_pos hr0 k, mul_nonneg hC.le (pow_pos hr0 k).le]
 
-/-- **Bounded two-sided orbits of a hyperbolic linear map are trivial.** If no complex
-characteristic root of `f` has modulus `1`, `f * g = 1`, and both orbits `fᵏ v` and `gᵏ v` stay
-bounded, then `v = 0`. -/
+/-- *Bounded two-sided orbits of a hyperbolic linear map are trivial.* If no complex characteristic
+root of {lean}`f` has modulus $`1`, $`f \cdot g = 1`, and both orbits $`f^k v` and $`g^k v` stay
+bounded, then $`v = 0`. -/
 theorem eq_zero_of_forall_norm_pow_apply_le_of_hyperbolic {f g : End ℝ E} (hfg : f * g = 1)
     (hf : ∀ z ∈ f.charpoly.aroots ℂ, ‖z‖ ≠ 1) {v : E} {M : ℝ}
     (hfv : ∀ k : ℕ, ‖(f ^ k) v‖ ≤ M) (hgv : ∀ k : ℕ, ‖(g ^ k) v‖ ≤ M) : v = 0 := by

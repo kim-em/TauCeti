@@ -8,21 +8,25 @@ module
 public import Mathlib.Analysis.Normed.Operator.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Algebra.Ring.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the iterates of two operators along an orbit
 
-Let `c` and `e` be bounded operators on a seminormed space and `x` a vector. If the powers
-`c ^ k`, `k < n`, are bounded by `K` and the one-step error `c y - e y` is at most `δ` at every
-point `y = e ^ k x`, `k < n`, of the `e`-orbit of `x`, then
-`‖c ^ n x - e ^ n x‖ ≤ n K δ` (`ContinuousLinearMap.norm_pow_apply_sub_pow_apply_le`).
+Let $`c` and $`e` be bounded operators on a seminormed space and $`x` a vector. If the powers
+$`c^k`, $`k < n`, are bounded by $`K` and the one-step error $`c(y) - e(y)` is at most $`\delta` at
+every point $`y = e^k x`, $`k < n`, of the $`e`-orbit of $`x`, then
+$`\|c^n x - e^n x\| \le n K \delta`
+({forward}`ContinuousLinearMap.norm_pow_apply_sub_pow_apply_le`).
 
 The proof applies each term of the telescoping identity
-`c ^ n - e ^ n = ∑_{k < n} c ^ (n - 1 - k) * (c - e) * e ^ k`
-(`TauCeti.sum_range_pow_mul_sub_mul_pow`) to `x`. Only the errors along the single orbit of `x`
-enter, not the operator norm of `c - e`. For a time-stepping scheme `c = C τ` approximating the
-exact step `e = S τ` of an evolution, this is the estimate that turns a bound on the local
-(one-step) error into a bound on the global error after `n` steps.
+$`c^n - e^n = \sum_{k < n} c^{n - 1 - k} \cdot (c - e) \cdot e^k`
+({name}`TauCeti.sum_range_pow_mul_sub_mul_pow`) to $`x`. Only the errors along the single orbit of
+$`x` enter, not the operator norm of $`c - e`. For a time-stepping scheme $`c = C \tau`
+approximating the exact step $`e = S \tau` of an evolution, this is the estimate that turns a bound
+on the local (one-step) error into a bound on the global error after $`n` steps.
 
 ## References
 
@@ -38,8 +42,9 @@ open Finset
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- **Accumulation of one-step errors.** If `‖c ^ k‖ ≤ K` for `k < n` and
-`‖c (e ^ k x) - e (e ^ k x)‖ ≤ δ` for `k < n`, then `‖c ^ n x - e ^ n x‖ ≤ n * (K * δ)`. -/
+/-- *Accumulation of one-step errors.* If $`\|c^k\| \le K` for $`k < n` and
+$`\|c (e^k x) - e (e^k x)\| \le \delta` for $`k < n`, then
+{lean}`‖(c ^ n) x - (e ^ n) x‖ ≤ n * (K * δ)`. -/
 theorem norm_pow_apply_sub_pow_apply_le (c e : E →L[𝕜] E) (x : E) (n : ℕ) {K δ : ℝ}
     (hc : ∀ k < n, ‖c ^ k‖ ≤ K) (he : ∀ k < n, ‖c ((e ^ k) x) - e ((e ^ k) x)‖ ≤ δ) :
     ‖(c ^ n) x - (e ^ n) x‖ ≤ n * (K * δ) := by

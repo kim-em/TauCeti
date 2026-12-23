@@ -10,11 +10,14 @@ public import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Topology.MetricSpace.Contracting
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import TauCeti.Analysis.Normed.Ring.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of surjectivity under small perturbations
 
-An additive endomorphism of a complete normed group that is uniformly closer than `1` to the
+An additive endomorphism of a complete normed group that is uniformly closer than $`1` to the
 identity is surjective, by the contraction mapping principle; the next two results reduce to it.
 
 Surjectivity onto a finite-dimensional space is stable under small perturbations in the operator
@@ -23,64 +26,66 @@ is an arbitrary seminormed space over a complete nontrivially normed field. Betw
 the surjective maps form an open subset as well, since a surjection has a bounded nonlinear right
 inverse by the open mapping theorem.
 
-Surjectivity onto a complete normed group is stable under perturbations that are small relative
-to the map itself. If `Q` is a surjective linear map from a module `D` over any semiring into a
-complete normed group and `‖K z‖ ≤ θ * ‖Q z‖` for every `z` with `θ < 1`, then `Q + K` is
-surjective: `K` factors as `S ∘ Q` with `S` additive and `‖S y‖ ≤ θ * ‖y‖`, and
-`Q + K = (id + S) ∘ Q` with `id + S` within `θ` of the identity. No topology on `D` is needed,
-which is what makes the statement usable for operators defined on the domain of an unbounded
-operator.
+Surjectivity onto a complete normed group is stable under perturbations that are small relative to
+the map itself. If $`Q` is a surjective linear map from a module $`D` over any semiring into a
+complete normed group and $`\|K(z)\| \le \theta \|Q(z)\|` for every $`z` with $`\theta < 1`, then
+$`Q + K` is surjective: $`K` factors as $`S \circ Q` with $`S` additive and
+$`\|S(y)\| \le \theta \|y\|`, and $`Q + K = (id + S) \circ Q` with $`\operatorname{id} + S` within
+$`\theta` of the identity. No topology on $`D` is needed, which is what makes the statement usable
+for operators defined on the domain of an unbounded operator.
 
-Mathlib records the companion fact that a surjective continuous linear map between Banach spaces
-is an open map, in `ContinuousLinearMap.isOpenMap`; the openness proved here is openness of the
-locus of such maps inside `E →L[𝕜] F`, not of any one of them.
+Mathlib records the companion fact that a surjective continuous linear map between Banach spaces is
+an open map, in {name}`ContinuousLinearMap.isOpenMap`; the openness proved here is openness of the
+locus of such maps inside the space of continuous $`\Bbbk`-linear maps from $`E` to $`F`, not of any
+one of them.
 
 ## Main results
 
-* `TauCeti.surjective_of_norm_sub_apply_le`: an additive endomorphism of a complete normed
-  group (for instance a linear map over any ring) uniformly closer than `1` to the identity is
+* {forward}`TauCeti.surjective_of_norm_sub_apply_le`: an additive endomorphism of a complete normed
+  group (for instance a linear map over any ring) uniformly closer than $`1` to the identity is
   surjective.
-* `TauCeti.isOpen_setOf_surjective`: surjectivity onto a finite-dimensional space is an open
-  condition on continuous linear maps.
-* `TauCeti.isOpen_setOf_surjective_of_completeSpace`: surjectivity between Banach spaces is an
+* {forward}`TauCeti.isOpen_setOf_surjective`: surjectivity onto a finite-dimensional space is an
   open condition on continuous linear maps.
-* `LinearMap.surjective_add_of_norm_le`: a surjective linear map into a complete normed group
-  stays surjective under a perturbation bounded by `θ < 1` times the map.
-* `ContinuousLinearMap.surjective_of_comp_eq_id`: a continuous linear map with a continuous linear
-  right inverse is onto.
-* `ContinuousLinearMap.surjective_of_norm_sub_lt_inv_rightInverse`: a perturbation smaller than
-  the reciprocal bound of a given bounded nonlinear right inverse stays surjective.
-* `ContinuousLinearMap.projKerOfRightInverse_comp_ker_subtypeL_injective`: if `A` has a bounded
-  linear right inverse `Q`, the projection `ξ ↦ ξ - Q (A ξ)` onto the kernel of `A` is injective
-  on the kernel of every `A'` with `‖Q‖ ‖A' - A‖ < 1`.
-* `ContinuousLinearMap.projKerOfRightInverse_comp_ker_subtypeL_bijective`: if moreover `A'` has a
-  bounded linear right inverse `Q'` with `‖Q'‖ ‖A' - A‖ < 1` and the kernel of `A'` is
-  finite-dimensional, this projection is a linear isomorphism between the two kernels.
-* `ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_lt` and its special case
-  `ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_le_half`: an approximate bounded
-  linear right inverse, with `‖T ∘ Q₀ - id‖ < 1`, corrects to an exact one.
-* `ContinuousLinearMap.exists_rightInverse_of_norm_sub_mul_le_half`: a perturbation `T` of an
-  operator `T₀` with a right inverse `Q₀`, with `‖T - T₀‖ ‖Q₀‖ ≤ 1 / 2`, has a right inverse of
-  norm at most `2 ‖Q₀‖`; in particular
-  (`ContinuousLinearMap.exists_rightInverse_norm_le_of_norm_sub_le`), if `‖Q₀‖ ≤ 4 K` and
-  `‖T - T₀‖ ≤ 1 / (8 (K + 1))`, it has one of norm at most `8 K`.
-* `ContinuousLinearMap.eventually_exists_rightInverse_norm_le` and
-  `ContinuousLinearMap.exists_eventually_nhdsSet_rightInverse_norm_le`: along a continuous family
-  of operators, right inverses persist near a point with twice the norm, and over a compact set of
-  parameters they can be chosen with norms bounded by one constant.
-* `ContinuousLinearMap.exists_tendsto_mem_ker_of_comp_eq_id` and
-  `ContinuousLinearMap.exists_tendsto_mem_ker_of_surjective`: near an operator with a bounded
-  linear right inverse, for instance a surjection onto a finite-dimensional space, every vector of
-  its kernel is a limit of vectors of the kernels of nearby operators.
-* `ContinuousLinearMap.exists_basis_tendsto_mem_ker_of_surjective`: near a surjection onto a
-  finite-dimensional space with a one-dimensional kernel, a basis vector of that kernel and its
+* {forward}`TauCeti.isOpen_setOf_surjective_of_completeSpace`: surjectivity between Banach spaces is
+  an open condition on continuous linear maps.
+* {forward}`LinearMap.surjective_add_of_norm_le`: a surjective linear map into a complete normed
+  group stays surjective under a perturbation bounded by $`\theta < 1` times the map.
+* {forward}`ContinuousLinearMap.surjective_of_comp_eq_id`: a continuous linear map with a continuous
+  linear right inverse is onto.
+* {forward}`ContinuousLinearMap.surjective_of_norm_sub_lt_inv_rightInverse`: a perturbation smaller
+  than the reciprocal bound of a given bounded nonlinear right inverse stays surjective.
+* {forward}`ContinuousLinearMap.projKerOfRightInverse_comp_ker_subtypeL_injective`: if $`A` has a
+  bounded linear right inverse $`Q`, the projection $`\xi \mapsto \xi - Q(A(\xi))` onto the kernel
+  of $`A` is injective on the kernel of every $`A'` with $`\|Q\| \|A' - A\| < 1`.
+* {forward}`ContinuousLinearMap.projKerOfRightInverse_comp_ker_subtypeL_bijective`: if moreover
+  $`A'` has a bounded linear right inverse $`Q'` with $`\|Q'\| \|A' - A\| < 1` and the kernel of
+  $`A'` is finite-dimensional, this projection is a linear isomorphism between the two kernels.
+* {forward}`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_lt` and its special case
+  {forward}`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_le_half`: an approximate
+  bounded linear right inverse, with $`\|T \circ Q_0 - id\| < 1`, corrects to an exact one.
+* {forward}`ContinuousLinearMap.exists_rightInverse_of_norm_sub_mul_le_half`: a perturbation $`T` of
+  an operator $`T_0` with a right inverse $`Q_0`, with $`\|T - T_0\| \|Q_0\| \le 1 / 2`, has a right
+  inverse of norm at most $`2 \|Q_0\|`; in particular
+  ({forward}`ContinuousLinearMap.exists_rightInverse_norm_le_of_norm_sub_le`), if $`\|Q_0\| \le 4 K`
+  and $`\|T - T_0\| \le 1 / (8 (K + 1))`, it has one of norm at most $`8 K`.
+* {forward}`ContinuousLinearMap.eventually_exists_rightInverse_norm_le` and
+  {forward}`ContinuousLinearMap.exists_eventually_nhdsSet_rightInverse_norm_le`: along a continuous
+  family of operators, right inverses persist near a point with twice the norm, and over a compact
+  set of parameters they can be chosen with norms bounded by one constant.
+* {forward}`ContinuousLinearMap.exists_tendsto_mem_ker_of_comp_eq_id` and
+  {forward}`ContinuousLinearMap.exists_tendsto_mem_ker_of_surjective`: near an operator with a
+  bounded linear right inverse, for instance a surjection onto a finite-dimensional space, every
+  vector of its kernel is a limit of vectors of the kernels of nearby operators.
+* {forward}`ContinuousLinearMap.exists_basis_tendsto_mem_ker_of_surjective`: near a surjection onto
+  a finite-dimensional space with a one-dimensional kernel, a basis vector of that kernel and its
   negative are limits of nonzero vectors of the kernels of nearby operators.
-* `ContinuousLinearMap.surjective_coprod_toSpanSingleton_iff`: a continuous linear map extended
-  by the line through a vector is surjective exactly when its range and the vector span the
+* {forward}`ContinuousLinearMap.surjective_coprod_toSpanSingleton_iff`: a continuous linear map
+  extended by the line through a vector is surjective exactly when its range and the vector span the
   target.
-* `ContinuousLinearMap.range_comp_sub_smulRight_sup_span_eq_top`: for a surjective `L`, the range
-  of `L ∘ (1 - ℓ.smulRight u)` (the restriction of `L` to `ker ℓ` when `ℓ u = 1`) together with
-  `L u` spans the target.
+* {forward}`ContinuousLinearMap.range_comp_sub_smulRight_sup_span_eq_top`: for a surjective $`L`,
+  the range of $`L \circ (1 - P)`, where $`P` is {name}`ContinuousLinearMap.smulRight` applied to
+  $`\mathcal{l}` and $`u` (the restriction of $`L` to $`\ker \mathcal{l}` when $`\mathcal{l} u = 1`)
+  together with $`L(u)` spans the target.
 -/
 
 public section
@@ -94,9 +99,10 @@ section ContractingPerturbation
 variable {M F : Type*} [NormedAddCommGroup M] [CompleteSpace M] [FunLike F M M]
   [AddMonoidHomClass F M M]
 
-/-- On a complete normed group, an additive endomorphism `v` with `‖x - v x‖ ≤ c * ‖x‖` for some
-`c < 1` is surjective: `v s = y` for the fixed point `s` of the contraction `x ↦ x - v x + y`.
-This applies in particular to linear and continuous linear endomorphisms over any ring. -/
+/-- On a complete normed group, an additive endomorphism {lean}`v` with
+{lean}`∀ x, ‖x - v x‖ ≤ c * ‖x‖` for some $`c < 1` is surjective: $`v(s) = y` for the fixed point
+$`s` of the contraction $`x \mapsto x - v x + y`. This applies in particular to linear and
+continuous linear endomorphisms over any ring. -/
 theorem surjective_of_norm_sub_apply_le {v : F} {c : ℝ} (hc : c < 1)
     (h : ∀ x, ‖x - v x‖ ≤ c * ‖x‖) : Surjective v := by
   intro y
@@ -144,10 +150,11 @@ namespace LinearMap
 variable {R D Y : Type*} [Semiring R] [AddCommGroup D] [Module R D]
   [NormedAddCommGroup Y] [Module R Y] [CompleteSpace Y]
 
-/-- **Surjectivity is stable under relatively small perturbations.** If `Q : D →ₗ[R] Y` is a
-surjective linear map into a complete normed group and `‖K z‖ ≤ θ * ‖Q z‖` for every `z`, with
-`θ < 1`, then `Q + K` is surjective. Only additivity is used: the scalars `R` are an arbitrary
-semiring, unrelated to the norm of `Y`, and `R = ℕ` covers additive homomorphisms. -/
+/-- *Surjectivity is stable under relatively small perturbations.* If {lean}`Q : D →ₗ[R] Y` is a
+surjective linear map into a complete normed group and $`\|K(z)\| \le \theta \|Q(z)\|` for every
+$`z`, with $`\theta < 1`, then $`Q + K` is surjective. Only additivity is used: the scalars
+{lean}`R` are an arbitrary semiring, unrelated to the norm of {lean}`Y`, and $`R = \mathbb{N}`
+covers additive homomorphisms. -/
 theorem surjective_add_of_norm_le (Q K : D →ₗ[R] Y) (hQ : Surjective Q) {θ : ℝ} (hθ : θ < 1)
     (hK : ∀ z, ‖K z‖ ≤ θ * ‖Q z‖) : Surjective (Q + K) := by
   have hker : Q.toAddMonoidHom.ker ≤ K.toAddMonoidHom.ker := fun z hz ↦ by
@@ -176,7 +183,7 @@ namespace ContinuousLinearMap
 open Filter Set Topology
 
 /-- A continuous linear map with a continuous linear right inverse is onto. This is Mathlib's
-`LinearMap.surjective_of_comp_eq_id` for continuous linear maps. -/
+{name}`LinearMap.surjective_of_comp_eq_id` for continuous linear maps. -/
 theorem surjective_of_comp_eq_id {R M₁ M₂ : Type*} [Semiring R] [TopologicalSpace M₁]
     [AddCommMonoid M₁] [Module R M₁] [TopologicalSpace M₂] [AddCommMonoid M₂] [Module R M₂]
     {f : M₁ →L[R] M₂} {g : M₂ →L[R] M₁} (h : f.comp g = ContinuousLinearMap.id R M₂) :
@@ -207,9 +214,10 @@ theorem surjective_of_norm_sub_lt_inv_rightInverse [CompleteSpace E]
   rw [LinearMap.coe_range, ContinuousLinearMap.coe_coe, hopen.interior_eq]
   exact ⟨0, 0, map_zero S⟩
 
-/-- **Kernels of operators near a surjection.** If `A` has a bounded linear right inverse `Q` and
-`‖Q‖ ‖A' - A‖ < 1`, then the projection `ξ ↦ ξ - Q (A ξ)` onto the kernel of `A` along the range of
-`Q` (`ContinuousLinearMap.projKerOfRightInverse`) is injective on the kernel of `A'`. -/
+/-- *Kernels of operators near a surjection.* If {lean}`A` has a bounded linear right inverse
+{lean}`Q` and $`\|Q\| \|A' - A\| < 1`, then the projection $`\xi \mapsto \xi - Q(A(\xi))` onto the
+kernel of {lean}`A` along the range of {lean}`Q` ({name}`ContinuousLinearMap.projKerOfRightInverse`)
+is injective on the kernel of {lean}`A'`. -/
 theorem projKerOfRightInverse_comp_ker_subtypeL_injective {A A' : E →L[𝕜] F} {Q : F →L[𝕜] E}
     (hQ : Function.RightInverse Q A) (h : ‖Q‖ * ‖A' - A‖ < 1) :
     Function.Injective ((A.projKerOfRightInverse Q hQ).comp A'.ker.subtypeL) := by
@@ -232,10 +240,11 @@ theorem projKerOfRightInverse_comp_ker_subtypeL_injective {A A' : E →L[𝕜] F
     exact lt_irrefl _ (hle.trans_lt (mul_lt_of_lt_one_left hpos h))
   exact Subtype.ext (norm_eq_zero.1 hz)
 
-/-- **Kernels of two nearby surjections.** If `A` and `A'` have bounded linear right inverses `Q`
-and `Q'` with `‖Q‖ ‖A' - A‖ < 1` and `‖Q'‖ ‖A' - A‖ < 1`, and the kernel of `A'` is
-finite-dimensional, then the projection `ξ ↦ ξ - Q (A ξ)` onto the kernel of `A` along the range
-of `Q` restricts to a linear isomorphism from the kernel of `A'` onto that of `A`. -/
+/-- *Kernels of two nearby surjections.* If {lean}`A` and {lean}`A'` have bounded linear right
+inverses {lean}`Q` and {lean}`Q'` with $`\|Q\| \|A' - A\| < 1` and $`\|Q'\| \|A' - A\| < 1`, and the
+kernel of {lean}`A'` is finite-dimensional, then the projection $`\xi \mapsto \xi - Q(A(\xi))` onto
+the kernel of {lean}`A` along the range of {lean}`Q` restricts to a linear isomorphism from the
+kernel of {lean}`A'` onto that of {lean}`A`. -/
 theorem projKerOfRightInverse_comp_ker_subtypeL_bijective {A A' : E →L[𝕜] F} {Q Q' : F →L[𝕜] E}
     (hQ : Function.RightInverse Q A) (hQ' : Function.RightInverse Q' A')
     (h : ‖Q‖ * ‖A' - A‖ < 1) (h' : ‖Q'‖ * ‖A' - A‖ < 1) [FiniteDimensional 𝕜 A'.ker] :
@@ -248,10 +257,10 @@ theorem projKerOfRightInverse_comp_ker_subtypeL_bijective {A A' : E →L[𝕜] F
     (le_antisymm (LinearMap.finrank_le_finrank_of_injective hf)
       (LinearMap.finrank_le_finrank_of_injective hg))).1 hf⟩
 
-/-- **Approximate right inverses can be corrected.** If `Q₀` is an approximate bounded linear
-right inverse of `T`, with `‖T ∘ Q₀ - id‖ < 1`, then `T` has a bounded linear right inverse `Q`
-with `‖Q‖ ≤ ‖Q₀‖ / (1 - ‖T ∘ Q₀ - id‖)`, namely `Q₀ ∘ (T ∘ Q₀)⁻¹`, where `T ∘ Q₀` is inverted by
-its Neumann series. -/
+/-- *Approximate right inverses can be corrected.* If {lean}`Q₀` is an approximate bounded linear
+right inverse of {lean}`T`, with $`\|T \circ Q_0 - id\| < 1`, then {lean}`T` has a bounded linear
+right inverse $`Q` with $`\|Q\| \le \|Q_0\| / (1 - \|T \circ Q_0 - id\|)`, namely
+$`Q_0 \circ (T \circ Q_0)^{-1}`, where $`T \circ Q_0` is inverted by its Neumann series. -/
 theorem exists_rightInverse_of_norm_comp_sub_id_lt [CompleteSpace F] (T : E →L[𝕜] F)
     (Q₀ : F →L[𝕜] E) (h : ‖T.comp Q₀ - ContinuousLinearMap.id 𝕜 F‖ < 1) :
     ∃ Q : F →L[𝕜] E, T.comp Q = ContinuousLinearMap.id 𝕜 F ∧
@@ -272,8 +281,8 @@ theorem exists_rightInverse_of_norm_comp_sub_id_lt [CompleteSpace F] (T : E →L
       exact norm_id_le
     linarith
 
-/-- **Approximate right inverses within `1 / 2`.** If `‖T ∘ Q₀ - id‖ ≤ 1 / 2`, then `T` has a
-bounded linear right inverse of norm at most `2 ‖Q₀‖`. -/
+/-- *Approximate right inverses within $`1 / 2`.* If $`\|T \circ Q_0 - id\| \le 1 / 2`, then
+{lean}`T` has a bounded linear right inverse of norm at most $`2 \|Q_0\|`. -/
 theorem exists_rightInverse_of_norm_comp_sub_id_le_half [CompleteSpace F] (T : E →L[𝕜] F)
     (Q₀ : F →L[𝕜] E) (h : ‖T.comp Q₀ - ContinuousLinearMap.id 𝕜 F‖ ≤ 1 / 2) :
     ∃ Q : F →L[𝕜] E, T.comp Q = ContinuousLinearMap.id 𝕜 F ∧ ‖Q‖ ≤ 2 * ‖Q₀‖ := by
@@ -285,9 +294,9 @@ theorem exists_rightInverse_of_norm_comp_sub_id_le_half [CompleteSpace F] (T : E
   rw [mul_comm]
   exact mul_le_mul_of_nonneg_right hinv (norm_nonneg Q₀)
 
-/-- **Right inverses under small perturbations.** If `Q₀` is a bounded linear right inverse of
-`T₀` and `‖T - T₀‖ ‖Q₀‖ ≤ 1 / 2`, then `T` has a bounded linear right inverse of norm at most
-`2 ‖Q₀‖`. -/
+/-- *Right inverses under small perturbations.* If {lean}`Q₀` is a bounded linear right inverse of
+{lean}`T₀` and $`\|T - T_0\| \|Q_0\| \le 1 / 2`, then {lean}`T` has a bounded linear right inverse
+of norm at most $`2 \|Q_0\|`. -/
 theorem exists_rightInverse_of_norm_sub_mul_le_half [CompleteSpace F] {T₀ : E →L[𝕜] F}
     {Q₀ : F →L[𝕜] E} (hQ₀ : T₀.comp Q₀ = ContinuousLinearMap.id 𝕜 F) (T : E →L[𝕜] F)
     (h : ‖T - T₀‖ * ‖Q₀‖ ≤ 1 / 2) :
@@ -296,10 +305,11 @@ theorem exists_rightInverse_of_norm_sub_mul_le_half [CompleteSpace F] {T₀ : E 
     rw [← hQ₀, ← sub_comp]
     exact (opNorm_comp_le _ _).trans h
 
-/-- **Right inverses under perturbations of size `1 / (8 (K + 1))`.** If `Q₀` is a bounded linear
-right inverse of `T₀` of norm at most `4 K` and `‖T - T₀‖ ≤ 1 / (8 (K + 1))`, then `T` has a
-bounded linear right inverse of norm at most `8 K`. The perturbation bound does not degenerate as
-`K → 0`, which suits a family of perturbations controlled by a bound `K` fixed in advance. -/
+/-- *Right inverses under perturbations of size $`1 / (8 (K + 1))`.* If {lean}`Q₀` is a bounded
+linear right inverse of {lean}`T₀` of norm at most $`4 K` and $`\|T - T_0\| \le 1 / (8 (K + 1))`,
+then {lean}`T` has a bounded linear right inverse of norm at most $`8 K`. The perturbation bound
+does not degenerate as $`K \to 0`, which suits a family of perturbations controlled by a bound
+{lean}`K` fixed in advance. -/
 theorem exists_rightInverse_norm_le_of_norm_sub_le [CompleteSpace F] {T₀ T : E →L[𝕜] F}
     {Q₀ : F →L[𝕜] E} (hQ₀ : T₀.comp Q₀ = ContinuousLinearMap.id 𝕜 F) {K : ℝ} (hQ₀K : ‖Q₀‖ ≤ 4 * K)
     (hT : ‖T - T₀‖ ≤ 1 / (8 * (K + 1))) :
@@ -313,9 +323,9 @@ theorem exists_rightInverse_norm_le_of_norm_sub_le [CompleteSpace F] {T₀ T : E
         linarith)
   exact ⟨Q, hQ, hQn.trans (by linarith)⟩
 
-/-- **Right inverses along a family.** If a family of operators `A` is continuous at `x` and `A x`
-has a bounded linear right inverse `Q₀`, then near `x` every `A y` has a bounded linear right
-inverse of norm at most `2 ‖Q₀‖`. -/
+/-- *Right inverses along a family.* If a family of operators {lean}`A` is continuous at {lean}`x`
+and {lean}`A x` has a bounded linear right inverse {lean}`Q₀`, then near {lean}`x` every $`A(y)` has
+a bounded linear right inverse of norm at most $`2 \|Q_0\|`. -/
 theorem eventually_exists_rightInverse_norm_le [CompleteSpace F] {X : Type*} [TopologicalSpace X]
     {A : X → E →L[𝕜] F} {x : X} (hA : ContinuousAt A x) {Q₀ : F →L[𝕜] E}
     (hQ₀ : (A x).comp Q₀ = ContinuousLinearMap.id 𝕜 F) :
@@ -325,10 +335,10 @@ theorem eventually_exists_rightInverse_norm_le [CompleteSpace F] {X : Type*} [To
   filter_upwards [h.eventually (ge_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2))] with y hy
   exact exists_rightInverse_of_norm_sub_mul_le_half hQ₀ (A y) hy
 
-/-- **Uniformly bounded right inverses over a compact set.** If a family of operators `A` is
-continuous at each point of a compact set `K`, and `A x` has a bounded linear right inverse for
-every `x ∈ K`, then on a neighbourhood of `K` every `A x` has a bounded linear right inverse of norm
-at most a single constant `C`. -/
+/-- *Uniformly bounded right inverses over a compact set.* If a family of operators {lean}`A` is
+continuous at each point of a compact set {lean}`K`, and $`A(x)` has a bounded linear right inverse
+for every $`x \in K`, then on a neighbourhood of {lean}`K` every $`A(x)` has a bounded linear right
+inverse of norm at most a single constant $`C`. -/
 theorem exists_eventually_nhdsSet_rightInverse_norm_le [CompleteSpace F] {X : Type*}
     [TopologicalSpace X] {A : X → E →L[𝕜] F} {K : Set X} (hK : IsCompact K)
     (hA : ∀ x ∈ K, ContinuousAt A x)
@@ -344,9 +354,9 @@ theorem exists_eventually_nhdsSet_rightInverse_norm_le [CompleteSpace F] {X : Ty
   exact ⟨Q', hQ', hQ'n.trans (Finset.single_le_sum (f := fun x : K ↦ 2 * ‖Q x x.property‖)
     (fun _ _ ↦ by positivity) hxt)⟩
 
-/-- **Kernel vectors of nearby operators.** If operators `A a` tend along a filter to an operator
-`A₀` with a bounded linear right inverse, then every vector of the kernel of `A₀` is the limit of
-vectors `v a` with, eventually, `A a (v a) = 0`. -/
+/-- *Kernel vectors of nearby operators.* If operators $`A(a)` tend along a filter to an operator
+{lean}`A₀` with a bounded linear right inverse, then every vector of the kernel of {lean}`A₀` is the
+limit of vectors $`v(a)` with, eventually, $`A(a)(v(a)) = 0`. -/
 theorem exists_tendsto_mem_ker_of_comp_eq_id [CompleteSpace F] {α : Type*}
     {l : Filter α} {A : α → E →L[𝕜] F} {A₀ : E →L[𝕜] F} (hA : Filter.Tendsto A l (𝓝 A₀))
     {Q₀ : F →L[𝕜] E} (hQ₀ : A₀.comp Q₀ = ContinuousLinearMap.id 𝕜 F) {x₀ : E} (hx₀ : A₀ x₀ = 0) :
@@ -372,9 +382,10 @@ theorem exists_tendsto_mem_ker_of_comp_eq_id [CompleteSpace F] {α : Type*}
   simp only [comp_apply, id_apply] at h
   rw [map_sub, h, sub_self]
 
-/-- **Kernel vectors of operators near a surjection onto a finite-dimensional space.** If operators
-`A a` tend along a filter to a surjective operator `A₀` onto a finite-dimensional space, then every
-vector of the kernel of `A₀` is the limit of vectors `v a` with, eventually, `A a (v a) = 0`. -/
+/-- *Kernel vectors of operators near a surjection onto a finite-dimensional space.* If operators
+$`A(a)` tend along a filter to a surjective operator {lean}`A₀` onto a finite-dimensional space,
+then every vector of the kernel of {lean}`A₀` is the limit of vectors $`v(a)` with, eventually,
+$`A(a)(v(a)) = 0`. -/
 theorem exists_tendsto_mem_ker_of_surjective [CompleteSpace 𝕜]
     [FiniteDimensional 𝕜 F] {α : Type*} {l : Filter α} {A : α → E →L[𝕜] F} {A₀ : E →L[𝕜] F}
     (hA : Filter.Tendsto A l (𝓝 A₀)) (hA₀ : Surjective A₀) {x₀ : E} (hx₀ : A₀ x₀ = 0) :
@@ -383,11 +394,11 @@ theorem exists_tendsto_mem_ker_of_surjective [CompleteSpace 𝕜]
   obtain ⟨Q₀, hQ₀⟩ := A₀.exists_rightInverse_of_surjective (LinearMap.range_eq_top.2 hA₀)
   exact exists_tendsto_mem_ker_of_comp_eq_id hA hQ₀ hx₀
 
-/-- **Kernel lines of operators near a surjection.** If operators `A a` tend along a filter to a
-surjective operator `A₀` onto a finite-dimensional space whose kernel is a line, there are a basis
-`b₀` of that line, the basis `b₀'` made of the negative of its vector, and vectors `v a`, eventually
-nonzero and in the kernel of `A a`, converging to the vector of `b₀`, so that `-v a` converges to
-that of `b₀'`. -/
+/-- *Kernel lines of operators near a surjection.* If operators $`A(a)` tend along a filter to a
+surjective operator {lean}`A₀` onto a finite-dimensional space whose kernel is a line, there are a
+basis $`b_0` of that line, the basis $`b_0'` made of the negative of its vector, and vectors
+$`v(a)`, eventually nonzero and in the kernel of $`A(a)`, converging to the vector of $`b_0`, so
+that $`-v(a)` converges to that of $`b_0'`. -/
 theorem exists_basis_tendsto_mem_ker_of_surjective [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
     {α : Type*} {l : Filter α} {A : α → E →L[𝕜] F} {A₀ : E →L[𝕜] F}
     (hA : Filter.Tendsto A l (𝓝 A₀)) (hA₀ : Surjective A₀)
@@ -414,9 +425,11 @@ theorem surjective_coprod_toSpanSingleton_iff {V : Type*} [NormedAddCommGroup V]
   rw [← coe_coe, ← LinearMap.range_eq_top, range_coprod, toLinearMap_toSpanSingleton,
     LinearMap.range_toSpanSingleton]
 
-/-- If `L` is onto, then the range of `L ∘ (1 - ℓ.smulRight u)`, the restriction of `L` to the
-hyperplane `ker ℓ` when `ℓ u = 1`, together with `L u` spans the codomain: every `η` is
-`(η - ℓ η • u) + ℓ η • u`. The codomain need not be normed. -/
+/-- If {lean}`L` is onto, then the range of $`L \circ (1 - P)`, where $`P` is
+{name}`ContinuousLinearMap.smulRight` applied to $`\mathcal{l}` and $`u`, the restriction of
+{lean}`L` to the hyperplane $`\ker \mathcal{l}` when {lean}`ℓ u = 1`, together with {lean}`L u`
+spans the codomain: every $`\eta` is
+$`(\eta - \mathcal{l} \eta \cdot u) + \mathcal{l} \eta \cdot u`. The codomain need not be normed. -/
 theorem range_comp_sub_smulRight_sup_span_eq_top {G : Type*} [AddCommGroup G] [Module 𝕜 G]
     [TopologicalSpace G] (L : E →L[𝕜] G) (hL : Function.Surjective L) (ℓ : StrongDual 𝕜 E)
     (u : E) :
@@ -435,10 +448,10 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Surjectivity between Banach spaces is an open condition** on continuous linear maps: an
-operator within the reciprocal bound of a nonlinear right inverse of a surjection `A`
-(`ContinuousLinearMap.nonlinearRightInverseOfSurjective`) is onto. No complement to the kernel
-of `A` is needed. Unlike `TauCeti.isOpen_setOf_surjective`, the target need not be
+/-- *Surjectivity between Banach spaces is an open condition* on continuous linear maps: an
+operator within the reciprocal bound of a nonlinear right inverse of a surjection $`A`
+({name}`ContinuousLinearMap.nonlinearRightInverseOfSurjective`) is onto. No complement to the kernel
+of $`A` is needed. Unlike {name}`TauCeti.isOpen_setOf_surjective`, the target need not be
 finite-dimensional, but both spaces must be complete. -/
 theorem isOpen_setOf_surjective_of_completeSpace :
     IsOpen {A : E →L[𝕜] F | Surjective A} := by

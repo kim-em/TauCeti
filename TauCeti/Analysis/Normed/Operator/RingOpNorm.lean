@@ -8,62 +8,70 @@ module
 public import Mathlib.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Normed.Group.Basic
 public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator norm over ring scalars
 
-Mathlib's operator norm `ContinuousLinearMap.opNorm` is the infimum of the uniform Lipschitz
-bounds `{c | 0 ≤ c ∧ ∀ x, ‖f x‖ ≤ c * ‖x‖}`, but it is only available when the scalars form a
-nontrivially normed field. This file uses the same formula for continuous semilinear maps between
-seminormed modules over arbitrary semirings, as a scoped `Norm` instance in the scope
-`TauCeti.RingOpNorm`, and develops its basic theory.
+Mathlib's operator norm {name}`ContinuousLinearMap.opNorm` is the infimum of the uniform Lipschitz
+bounds $`\{c \mid 0 \le c \wedge \forall x,\ \|f(x)\| \le c \cdot \|x\|\}`, but it is only available
+when the scalars form a nontrivially normed field. This file uses the same formula for continuous
+semilinear maps between seminormed modules over arbitrary semirings, as the {name}`Norm` instance
+{forward}`TauCeti.RingOpNorm.hasOpNorm`, scoped to its namespace, and develops its basic theory.
 
-Over an arbitrary normed ring a continuous linear map need not admit any uniform bound, and then
-the infimum is the junk value `0`. The bound is guaranteed over *Tate* scalars, those whose norm
-admits a multiplicative pseudo-uniformiser `ϖ` (`TauCeti.NormedRing.IsTate`): exact scaling by
-the powers of `ϖ` moves every vector of nonzero norm into a fixed shell around the origin, where
-continuity at zero gives the estimate (`TauCeti.NormedRing.IsTate.bound_of_continuous`). Over Tate
-scalars the operator norm is therefore the least uniform bound, and the usual norm, triangle,
-ultrametric, composition and scalar laws follow.
+Over an arbitrary normed ring a continuous linear map need not admit any uniform bound, and then the
+infimum is the junk value $`0`. The bound is guaranteed over _Tate_ scalars, those whose norm admits
+a multiplicative pseudo-uniformiser $`\varpi` ({name}`TauCeti.NormedRing.IsTate`): exact scaling by
+the powers of $`\varpi` moves every vector of nonzero norm into a fixed shell around the origin,
+where continuity at zero gives the estimate
+({forward}`TauCeti.NormedRing.IsTate.bound_of_continuous`). Over Tate scalars the operator norm is
+therefore the least uniform bound, and the usual norm, triangle, ultrametric, composition and scalar
+laws follow.
 
 Over a nontrivially normed field the scoped norm is definitionally Mathlib's operator norm
-(`ContinuousLinearMap.ringOpNorm_eq_opNorm`). The scope should not be opened over a field, where it
-would duplicate Mathlib's instance.
+({forward}`ContinuousLinearMap.ringOpNorm_eq_opNorm`). The scope should not be opened over a field,
+where it would duplicate Mathlib's instance.
 
 ## Main definitions
 
-* `ContinuousLinearMap.ringOpNorm`: the infimum of the uniform bounds of a continuous semilinear
-  map, installed as the scoped instance `TauCeti.RingOpNorm.hasOpNorm`.
+* {forward}`ContinuousLinearMap.ringOpNorm`: the infimum of the uniform bounds of a continuous
+  semilinear map, installed as the scoped instance {forward}`TauCeti.RingOpNorm.hasOpNorm`.
 
 ## Main results
 
-* `ContinuousLinearMap.isLeast_ringOpNorm`: if a uniform bound exists, the operator norm is the
-  least one.
-* `ContinuousLinearMap.ringOpNorm_le_iff_lipschitzWith`: for a map with a uniform bound, an
-  operator-norm bound `K` is the same as being `K`-Lipschitz.
-* `TauCeti.NormedRing.IsTate.bound_of_continuous`: over Tate scalars every continuous linear map
-  between seminormed modules with contractive scalar actions has a uniform bound.
-* `ContinuousLinearMap.le_ringOpNorm`: `‖f x‖ ≤ ‖f‖ * ‖x‖` over Tate scalars.
-* `ContinuousLinearMap.ringOpNorm_le_of_ball`, `ContinuousLinearMap.ringOpNorm_le_of_nhds_zero`:
-  a linear bound near zero over Tate scalars bounds the operator norm.
-* `TauCeti.NormedRing.PseudoUniformizer.ringOpNorm_le_of_forall_norm_lt`: a constant bound on a
-  ball gives a quantitative global operator-norm bound by shell rescaling.
-* `LinearMap.norm_pi_apply_le_sum`, `LinearMap.norm_pi_apply_le_sup`,
-  `ContinuousLinearMap.ringOpNorm_pi_eq_sup`: finite-free coordinate bounds.
-* `ContinuousLinearMap.ringOpNorm_add_le`, `ContinuousLinearMap.ringOpNorm_add_le_max`,
-  `ContinuousLinearMap.ringOpNorm_comp_le`, `ContinuousLinearMap.ringOpNorm_smul_le`: the norm laws.
-* `ContinuousLinearMap.ringOpNorm_toSpanSingleton`: right multiplication by `v` has norm `‖v‖`
-  over a norm-one ring; in particular multiplication by `a` on a norm-one commutative ring has norm
-  `‖a‖`.
+* {forward}`ContinuousLinearMap.isLeast_ringOpNorm`: if a uniform bound exists, the operator norm is
+  the least one.
+* {forward}`ContinuousLinearMap.ringOpNorm_le_iff_lipschitzWith`: for a map with a uniform bound, an
+  operator-norm bound $`K` is the same as being $`K`-Lipschitz.
+* {forward}`TauCeti.NormedRing.IsTate.bound_of_continuous`: over Tate scalars every continuous
+  linear map between seminormed modules with contractive scalar actions has a uniform bound.
+* {forward}`ContinuousLinearMap.le_ringOpNorm`: $`\|f(x)\| \le \|f\| \cdot \|x\|` over Tate scalars.
+* {forward}`ContinuousLinearMap.ringOpNorm_le_of_ball`,
+  {forward}`ContinuousLinearMap.ringOpNorm_le_of_nhds_zero`: a linear bound near zero over Tate
+  scalars bounds the operator norm.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.ringOpNorm_le_of_forall_norm_lt`: a constant bound
+  on a ball gives a quantitative global operator-norm bound by shell rescaling.
+* {forward}`LinearMap.norm_pi_apply_le_sum`, {forward}`LinearMap.norm_pi_apply_le_sup`,
+  {forward}`ContinuousLinearMap.ringOpNorm_pi_eq_sup`: finite-free coordinate bounds.
+* {forward}`ContinuousLinearMap.ringOpNorm_add_le`,
+  {forward}`ContinuousLinearMap.ringOpNorm_add_le_max`,
+  {forward}`ContinuousLinearMap.ringOpNorm_comp_le`,
+  {forward}`ContinuousLinearMap.ringOpNorm_smul_le`: the norm laws.
+* {forward}`ContinuousLinearMap.ringOpNorm_toSpanSingleton`: right multiplication by $`v` has norm
+  $`\|v\|` over a norm-one ring; in particular multiplication by $`a` on a norm-one commutative ring
+  has norm $`\|a\|`.
 
 ## References
 
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, §3.
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, §3.
 
-The formula and API shape follow Mathlib's `Mathlib/Analysis/Normed/Operator/Basic.lean`; the
-`ringOpNorm` prefix distinguishes this scoped ring-scalar API from Mathlib's field-scalar API.
+The formula and API shape follow Mathlib's {module}`Mathlib.Analysis.Normed.Operator.Basic`; the
+{forward (full := ContinuousLinearMap.ringOpNorm)}`ringOpNorm` prefix distinguishes this scoped
+ring-scalar API from Mathlib's field-scalar API.
 -/
 
 public section
@@ -119,9 +127,9 @@ variable {R E F 𝓕 : Type*} [SeminormedRing R] [IsTate R]
   [FunLike 𝓕 E F] [LinearMapClass 𝓕 R E F]
 
 include R in
-/-- **Continuity implies a uniform bound over Tate scalars.** A continuous linear map between
+/-- *Continuity implies a uniform bound over Tate scalars.* A continuous linear map between
 seminormed modules with contractive scalar actions over a ring admitting a multiplicative
-pseudo-uniformiser satisfies `‖f x‖ ≤ C * ‖x‖` for some `C > 0`. -/
+pseudo-uniformiser satisfies $`\|f(x)\| \le C \cdot \|x\|` for some $`C > 0`. -/
 theorem bound_of_continuous (f : 𝓕) (hf : Continuous f) :
     ∃ C, 0 < C ∧ ∀ x, ‖f x‖ ≤ C * ‖x‖ := by
   obtain ⟨ϖ⟩ := nonempty_pseudoUniformizer (R := R)
@@ -147,9 +155,9 @@ variable {R S T E F G : Type*} [Semiring R] [Semiring S] [Semiring T]
   [SeminormedAddCommGroup E] [Module R E] [SeminormedAddCommGroup F] [Module S F]
   [SeminormedAddCommGroup G] [Module T G]
 
-/-- The **operator norm** of a continuous semilinear map between seminormed modules over
+/-- The *operator norm* of a continuous semilinear map between seminormed modules over
 semirings: the infimum of its uniform bounds. It is the formula of Mathlib's
-`ContinuousLinearMap.opNorm` without the assumption that the scalars form a field. -/
+{name}`ContinuousLinearMap.opNorm` without the assumption that the scalars form a field. -/
 noncomputable def ringOpNorm (f : E →SL[σ] F) : ℝ :=
   sInf {c | 0 ≤ c ∧ ∀ x, ‖f x‖ ≤ c * ‖x‖}
 
@@ -193,19 +201,19 @@ theorem ringOpNorm_bounds_bddBelow {f : E →SL[σ] F} :
 theorem ringOpNorm_nonneg (f : E →SL[σ] F) : 0 ≤ ‖f‖ :=
   Real.sInf_nonneg fun _ ↦ And.left
 
-/-- If one controls the norm of every `f x`, then one controls the norm of `f`. -/
+/-- If one controls the norm of every $`f(x)`, then one controls the norm of {lean}`f`. -/
 theorem ringOpNorm_le_bound (f : E →SL[σ] F) {M : ℝ} (hMp : 0 ≤ M)
     (hM : ∀ x, ‖f x‖ ≤ M * ‖x‖) : ‖f‖ ≤ M :=
   csInf_le ringOpNorm_bounds_bddBelow ⟨hMp, hM⟩
 
-/-- If `f` has no uniform bound, its ring-scalar operator norm is zero. -/
+/-- If {lean}`f` has no uniform bound, its ring-scalar operator norm is zero. -/
 theorem ringOpNorm_eq_zero_of_not_exists_bound (f : E →SL[σ] F)
     (h : ¬ ∃ C, ∀ x, ‖f x‖ ≤ C * ‖x‖) : ‖f‖ = 0 := by
   have hempty : {c : ℝ | 0 ≤ c ∧ ∀ x, ‖f x‖ ≤ c * ‖x‖} = ∅ :=
     Set.eq_empty_iff_forall_notMem.mpr fun c hc ↦ h ⟨c, hc.2⟩
   rw [ringOpNorm_def, hempty, Real.sInf_empty]
 
-/-- **The bound at the infimum**: if `f` has some uniform bound, then its operator norm is its
+/-- *The bound at the infimum*: if {lean}`f` has some uniform bound, then its operator norm is its
 least nonnegative uniform bound. -/
 theorem isLeast_ringOpNorm (f : E →SL[σ] F) (h : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖x‖) :
     IsLeast {c | 0 ≤ c ∧ ∀ x, ‖f x‖ ≤ c * ‖x‖} ‖f‖ := by
@@ -216,7 +224,7 @@ theorem isLeast_ringOpNorm (f : E →SL[σ] F) (h : ∃ C, ∀ x, ‖f x‖ ≤ 
     exact isClosed_Ici.inter <| isClosed_iInter fun _ ↦ isClosed_le (by fun_prop) (by fun_prop)
   · exact (hC x).trans (by gcongr; exact le_max_left _ _)
 
-/-- If `f` has some uniform bound, then `‖f x‖ ≤ ‖f‖ * ‖x‖`. -/
+/-- If {lean}`f` has some uniform bound, then {lean}`‖f x‖ ≤ ‖f‖ * ‖x‖`. -/
 theorem le_ringOpNorm_of_exists_bound (f : E →SL[σ] F)
     (h : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖x‖) (x : E) : ‖f x‖ ≤ ‖f‖ * ‖x‖ :=
   (isLeast_ringOpNorm f h).1.2 x
@@ -229,13 +237,13 @@ theorem ringOpNorm_eq_of_bounds {f : E →SL[σ] F} {M : ℝ} (hM₀ : 0 ≤ M)
     ((le_csInf_iff ringOpNorm_bounds_bddBelow ⟨M, hM₀, h_above⟩).mpr
       fun N ⟨hN₀, hN⟩ ↦ h_below N hN₀ hN)
 
-/-- A `K`-Lipschitz map has operator norm at most `K`. -/
+/-- A {lean}`K`-Lipschitz map has operator norm at most {lean}`K`. -/
 theorem ringOpNorm_le_of_lipschitzWith (f : E →SL[σ] F) {K : NNReal} (hf : LipschitzWith K f) :
     ‖f‖ ≤ K :=
   ringOpNorm_le_bound f K.val_nonneg fun x ↦ hf.norm_le_mul (map_zero f) x
 
-/-- A map with some uniform bound has operator norm at most `K` exactly when it is
-`K`-Lipschitz. -/
+/-- A map with some uniform bound has operator norm at most {lean}`K` exactly when it is
+{lean}`K`-Lipschitz. -/
 theorem ringOpNorm_le_iff_lipschitzWith (f : E →SL[σ] F) (h : ∃ C, ∀ x, ‖f x‖ ≤ C * ‖x‖)
     {K : NNReal} : ‖f‖ ≤ K ↔ LipschitzWith K f :=
   ⟨fun hK ↦ by
@@ -243,16 +251,16 @@ theorem ringOpNorm_le_iff_lipschitzWith (f : E →SL[σ] F) (h : ∃ C, ∀ x, �
         (le_ringOpNorm_of_exists_bound f h x).trans (mul_le_mul_of_nonneg_right hK (norm_nonneg x)),
     ringOpNorm_le_of_lipschitzWith f⟩
 
-/-- The norm of the `0` operator is `0`. -/
+/-- The norm of the $`0` operator is $`0`. -/
 @[simp]
 theorem ringOpNorm_zero : ‖(0 : E →SL[σ] F)‖ = 0 :=
   le_antisymm (ringOpNorm_le_bound _ le_rfl fun _ ↦ by simp) (ringOpNorm_nonneg _)
 
-/-- The norm of the identity is at most `1`. -/
+/-- The norm of the identity is at most $`1`. -/
 theorem ringOpNorm_id_le : ‖ContinuousLinearMap.id R E‖ ≤ 1 :=
   ringOpNorm_le_bound _ zero_le_one fun x ↦ by simp
 
-/-- If some vector has nonzero norm, then the identity has norm `1`. -/
+/-- If some vector has nonzero norm, then the identity has norm $`1`. -/
 @[simp]
 theorem ringOpNorm_id [NontrivialTopology E] : ‖ContinuousLinearMap.id R E‖ = 1 := by
   refine le_antisymm ringOpNorm_id_le ?_
@@ -278,8 +286,8 @@ variable {R E F : Type*} [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
   [SeminormedAddCommGroup E] [Module R E] [IsBoundedSMul R E]
   [SeminormedAddCommGroup F] [Module R F] [IsBoundedSMul R F]
 
-/-- Over a Tate ring, a linear norm bound `‖f x‖ ≤ C * ‖x‖` on a ball around `0` extends to all of
-`E` and bounds the operator norm `‖f‖` by `C`. -/
+/-- Over a Tate ring, a linear norm bound $`\|f(x)\| \le C \cdot \|x\|` on a ball around $`0`
+extends to all of {lean}`E` and bounds the operator norm $`\|f\|` by {lean}`C`. -/
 theorem ringOpNorm_le_of_ball (f : E →L[R] F) {ε C : ℝ} (hε : 0 < ε) (hC : 0 ≤ C)
     (hf : ∀ x ∈ ball (0 : E) ε, ‖f x‖ ≤ C * ‖x‖) :
     ‖f‖ ≤ C := by
@@ -301,7 +309,8 @@ theorem ringOpNorm_le_of_ball (f : E →L[R] F) {ε C : ℝ} (hε : 0 < ε) (hC 
     hfk.trans_eq (by ring)
   exact le_of_mul_le_mul_left hbound hrk
 
-/-- Over a Tate ring, if `‖f x‖ ≤ C * ‖x‖` holds in a neighbourhood of `0`, then `‖f‖ ≤ C`. -/
+/-- Over a Tate ring, if $`\|f(x)\| \le C \cdot \|x\|` holds in a neighbourhood of $`0`, then
+$`\|f\| \le C`. -/
 theorem ringOpNorm_le_of_nhds_zero (f : E →L[R] F) {C : ℝ} (hC : 0 ≤ C)
     (hf : ∀ᶠ x in 𝓝 (0 : E), ‖f x‖ ≤ C * ‖x‖) :
     ‖f‖ ≤ C := by
@@ -320,9 +329,9 @@ variable {R E F : Type*} [SeminormedRing R]
   [SeminormedAddCommGroup E] [Module R E] [IsBoundedSMul R E]
   [SeminormedAddCommGroup F] [Module R F] [IsBoundedSMul R F]
 
-/-- **Quantitative local-to-global operator-norm bound.** If `ϖ` is a multiplicative
-pseudo-uniformiser on `R`, `‖(ϖ.unit : R)‖ ^ k < δ`, and `‖f x‖ ≤ B` for every `x` of norm `< δ`,
-then `‖f‖ ≤ B * (‖(ϖ.unit : R)‖ ^ (k + 1))⁻¹`. -/
+/-- *Quantitative local-to-global operator-norm bound.* If {lean}`ϖ` is a multiplicative
+pseudo-uniformiser on {lean}`R`, {lean}`‖(ϖ.unit : R)‖ ^ k < δ`, and $`\|f x\| \le B` for every $`x`
+of norm $`< \delta`, then {lean}`‖f‖ ≤ B * (‖(ϖ.unit : R)‖ ^ (k + 1))⁻¹`. -/
 theorem ringOpNorm_le_of_forall_norm_lt (ϖ : PseudoUniformizer R) (f : E →L[R] F)
     {δ B : ℝ} (k : ℤ) (hδ : ‖(ϖ.unit : R)‖ ^ k < δ)
     (hf : ∀ x : E, ‖x‖ < δ → ‖f x‖ ≤ B) :
@@ -361,8 +370,8 @@ variable {R E F G : Type*} [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
 theorem ringOpNorm_bound (f : E →L[R] F) : ∃ C, 0 < C ∧ ∀ x, ‖f x‖ ≤ C * ‖x‖ :=
   TauCeti.NormedRing.IsTate.bound_of_continuous f f.continuous
 
-/-- **The fundamental property of the operator norm** over Tate scalars:
-`‖f x‖ ≤ ‖f‖ * ‖x‖`. -/
+/-- *The fundamental property of the operator norm* over Tate scalars:
+{lean}`‖f x‖ ≤ ‖f‖ * ‖x‖`. -/
 theorem le_ringOpNorm (f : E →L[R] F) (x : E) : ‖f x‖ ≤ ‖f‖ * ‖x‖ :=
   le_ringOpNorm_of_exists_bound f ((ringOpNorm_bound f).imp fun _ h ↦ h.2) x
 
@@ -371,12 +380,12 @@ theorem le_of_ringOpNorm_le (f : E →L[R] F) {c : ℝ} (h : ‖f‖ ≤ c) (x :
     ‖f x‖ ≤ c * ‖x‖ :=
   (le_ringOpNorm f x).trans (by gcongr)
 
-/-- Over Tate scalars, `‖f‖ ≤ M` exactly when `M` is a uniform bound for `f`. -/
+/-- Over Tate scalars, $`\|f\| \le M` exactly when {lean}`M` is a uniform bound for {lean}`f`. -/
 theorem ringOpNorm_le_iff {f : E →L[R] F} {M : ℝ} (hMp : 0 ≤ M) :
     ‖f‖ ≤ M ↔ ∀ x, ‖f x‖ ≤ M * ‖x‖ :=
   ⟨le_of_ringOpNorm_le f, ringOpNorm_le_bound f hMp⟩
 
-/-- The operator norm is an upper bound for the ratios `‖f x‖ / ‖x‖`. -/
+/-- The operator norm is an upper bound for the ratios {lean}`‖f x‖ / ‖x‖`. -/
 theorem ratio_le_ringOpNorm (f : E →L[R] F) (x : E) : ‖f x‖ / ‖x‖ ≤ ‖f‖ :=
   div_le_of_le_mul₀ (norm_nonneg _) (ringOpNorm_nonneg f) (le_ringOpNorm f x)
 
@@ -413,8 +422,9 @@ section SpanSingleton
 variable {R E : Type*} [SeminormedRing R] [NormOneClass R]
   [SeminormedAddCommGroup E] [Module R E] [IsBoundedSMul R E]
 
-/-- **Right multiplication by `v` has norm `‖v‖`** over a norm-one ring: the map `a ↦ a • v`
-from `R` to `E`. For `E = R` commutative, this is multiplication by `v`. -/
+/-- *Right multiplication by {lean}`v` has norm $`\|v\|`* over a norm-one ring: the map
+$`a \mapsto a \cdot v` from {lean}`R` to {lean}`E`. For $`E = R` commutative, this is multiplication
+by {lean}`v`. -/
 @[simp]
 theorem ringOpNorm_toSpanSingleton (v : E) : ‖ContinuousLinearMap.toSpanSingleton R v‖ = ‖v‖ := by
   refine ringOpNorm_eq_of_bounds (norm_nonneg v) (fun a ↦ ?_) fun N _ hN ↦ ?_
@@ -424,7 +434,7 @@ theorem ringOpNorm_toSpanSingleton (v : E) : ‖ContinuousLinearMap.toSpanSingle
 end SpanSingleton
 
 /-- Over a nontrivially normed field, the operator norm over ring scalars is Mathlib's operator
-norm `ContinuousLinearMap.opNorm`. -/
+norm {name}`ContinuousLinearMap.opNorm`. -/
 theorem ringOpNorm_eq_opNorm {K L E F : Type*} [NontriviallyNormedField K]
     [NontriviallyNormedField L] {σ : K →+* L} [SeminormedAddCommGroup E] [NormedSpace K E]
     [SeminormedAddCommGroup F] [NormedSpace L F] (f : E →SL[σ] F) :
@@ -440,8 +450,8 @@ namespace LinearMap
 variable {R N ι : Type*} [Fintype ι] [DecidableEq ι] [SeminormedRing R]
   [SeminormedAddCommGroup N] [Module R N] [IsBoundedSMul R N]
 
-/-- Any linear map `f : (ι → R) →ₗ[R] N` on a finite product satisfies the coordinate bound
-`‖f x‖ ≤ (∑ i, ‖f (Pi.single i 1)‖) * ‖x‖`. -/
+/-- Any linear map {lean}`f : (ι → R) →ₗ[R] N` on a finite product satisfies the coordinate bound
+{lean}`‖f x‖ ≤ (∑ i, ‖f (Pi.single i 1)‖) * ‖x‖`. -/
 theorem norm_pi_apply_le_sum (f : (ι → R) →ₗ[R] N) (x : ι → R) :
     ‖f x‖ ≤ (∑ i : ι, ‖f (Pi.single i 1)‖) * ‖x‖ := by
   calc ‖f x‖ = ‖∑ i : ι, x i • f (Pi.single i 1)‖ := by
@@ -457,9 +467,9 @@ theorem norm_pi_apply_le_sum (f : (ι → R) →ₗ[R] N) (x : ι → R) :
     _ = (∑ i : ι, ‖f (Pi.single i 1)‖) * ‖x‖ := by
         rw [← Finset.mul_sum, mul_comm]
 
-/-- When the target module `N` is ultrametric, any linear map `f : (ι → R) →ₗ[R] N` on a finite
-product is bounded by the supremum of the norms of the images of the standard basis vectors:
-`‖f x‖ ≤ (Finset.univ.sup fun i ↦ ‖f (Pi.single i 1)‖₊) * ‖x‖`. -/
+/-- When the target module {lean}`N` is ultrametric, any linear map {lean}`f : (ι → R) →ₗ[R] N` on a
+finite product is bounded by the supremum of the norms of the images of the standard basis vectors:
+{lean}`‖f x‖ ≤ (Finset.univ.sup fun i ↦ ‖f (Pi.single i 1)‖₊) * ‖x‖`. -/
 theorem norm_pi_apply_le_sup [IsUltrametricDist N] (f : (ι → R) →ₗ[R] N)
     (x : ι → R) :
     ‖f x‖ ≤ ↑(Finset.univ.sup fun i : ι ↦ ‖f (Pi.single i 1)‖₊) * ‖x‖ := by
@@ -481,14 +491,15 @@ namespace ContinuousLinearMap
 variable {R N ι : Type*} [Fintype ι] [DecidableEq ι] [SeminormedRing R]
   [SeminormedAddCommGroup N] [IsUltrametricDist N] [Module R N] [IsBoundedSMul R N]
 
-/-- The operator norm of `f : (ι → R) →L[R] N` into an ultrametric module is bounded by the
+/-- The operator norm of {lean}`f : (ι → R) →L[R] N` into an ultrametric module is bounded by the
 supremum of the norms of the images of the standard basis vectors. -/
 theorem ringOpNorm_pi_le_sup (f : (ι → R) →L[R] N) :
     ‖f‖ ≤ ↑(Finset.univ.sup fun i : ι ↦ ‖f (Pi.single i 1)‖₊) :=
   f.ringOpNorm_le_bound (by positivity) f.toLinearMap.norm_pi_apply_le_sup
 
-/-- Over a Tate ring, the operator norm of `f : (ι → R) →L[R] N` into an ultrametric module is
-the supremum of the norms of the images of the standard basis vectors `Pi.single i 1`. -/
+/-- Over a Tate ring, the operator norm of {lean}`f : (ι → R) →L[R] N` into an ultrametric module is
+the supremum of the norms of the images of the standard basis vectors {name}`Pi.single` applied to
+$`i` and $`1`. -/
 theorem ringOpNorm_pi_eq_sup [TauCeti.NormedRing.IsTate R] (f : (ι → R) →L[R] N) :
     ‖f‖ = ↑(Finset.univ.sup fun i : ι ↦ ‖f (Pi.single i 1)‖₊) := by
   refine le_antisymm f.ringOpNorm_pi_le_sup ?_

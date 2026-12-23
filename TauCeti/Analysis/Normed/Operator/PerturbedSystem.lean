@@ -8,19 +8,21 @@ module
 public import TauCeti.Analysis.Normed.Operator.Basic
 public import TauCeti.Analysis.Normed.Ring.StableSequence
 
+set_option doc.verso true
+
 /-!
 # Forward error in perturbed linear systems
 
-Let `A` be invertible and suppose that `A x = b` and `(A + ΔA) x' = b + Δb`. When
-`‖A⁻¹‖ ‖ΔA‖ < 1`, the perturbations of the operator and right-hand side bound the distance
-between the two solutions.
-In relative terms, the amplification factor is the condition number of `A` divided by
-`1 - ‖A⁻¹‖ ‖ΔA‖`. Both estimates apply to bounded operators on a normed space.
+Let $`A` be invertible and suppose that $`A x = b` and $`(A + \Delta A) x' = b + \Delta b`. When
+$`\|A^{-1}\| \, \|\Delta A\| < 1`, the perturbations of the operator and right-hand side bound the
+distance between the two solutions. In relative terms, the amplification factor is the condition
+number of $`A` divided by $`1 - \|A^{-1}\| \, \|\Delta A\|`. Both estimates apply to bounded
+operators on a normed space.
 
 ## References
 
-* J. Demmel, *Math 221, Lecture 3* (2024), perturbation of linear systems.
-* Y. Saad, *Iterative Methods for Sparse Linear Systems*, second edition, §1.13.2.
+* J. Demmel, _Math 221, Lecture 3_ (2024), perturbation of linear systems.
+* Y. Saad, _Iterative Methods for Sparse Linear Systems_, second edition, §1.13.2.
 -/
 
 public section
@@ -50,7 +52,7 @@ theorem norm_sub_le_of_perturbed_system (hA : IsUnit A) (h : ‖Ring.inverse A�
   linarith only [hest]
 
 /-- Relative forward error bounded by the condition number and the relative perturbations of
-the operator and right-hand side. Division is totalized, so the left side is zero at `x = 0`. -/
+the operator and right-hand side. Division is totalized, so the left side is zero at $`x = 0`. -/
 theorem norm_sub_div_norm_le_of_perturbed_system (hA : IsUnit A) (h : ‖Ring.inverse A‖ * ‖ΔA‖ < 1)
     (hx : A x = b) (hx' : (A + ΔA) x' = b + Δb) :
     ‖x' - x‖ / ‖x‖ ≤ conditionNumber A / (1 - conditionNumber A * (‖ΔA‖ / ‖A‖)) *

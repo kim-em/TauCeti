@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.Normed.Module.WeakDual.Basic
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability on weak-star dual balls
 
-On the weak-star closed dual ball of radius `r`, every functional `φ` satisfies
-`‖φ x‖ ≤ r * ‖x‖`, so the continuous function `φ ↦ ‖φ x‖ ^ p` is bounded. It is therefore
-integrable against every finite measure on the ball for an opens-measurable structure on the weak
-dual. These are the integrands of Pietsch domination.
+On the weak-star closed dual ball of radius $`r`, every functional $`\varphi` satisfies
+$`\|\varphi x\| \le r \|x\|`, so the continuous function $`\varphi \mapsto \|\varphi x\|^p` is
+bounded. It is therefore integrable against every finite measure on the ball for an opens-measurable
+structure on the weak dual. These are the integrands of Pietsch domination.
 
 ## Main results
 
-* `MeasureTheory.Measure.integrable_norm_apply_rpow`: for a finite measure `ν` on a weak-star
-  closed dual ball, `φ ↦ ‖φ x‖ ^ p` is `ν`-integrable.
+* {forward}`MeasureTheory.Measure.integrable_norm_apply_rpow`: for a finite measure $`\nu` on a
+  weak-star closed dual ball, $`\varphi \mapsto \|\varphi x\|^p` is $`\nu`-integrable.
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace MeasureTheory.Measure
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- For a finite measure on a weak-star closed dual ball, each function `φ ↦ ‖φ x‖ ^ p` is
-integrable. -/
+/-- For a finite measure on a weak-star closed dual ball, each function
+$`\varphi \mapsto \|\varphi x\|^p` is integrable. -/
 theorem integrable_norm_apply_rpow [MeasurableSpace (WeakDual 𝕜 E)]
     [OpensMeasurableSpace (WeakDual 𝕜 E)] {r : ℝ}
     (ν : Measure (WeakDual.toStrongDual ⁻¹' closedBall (0 : StrongDual 𝕜 E) r))

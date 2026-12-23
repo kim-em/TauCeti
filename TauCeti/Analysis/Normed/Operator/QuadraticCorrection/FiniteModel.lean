@@ -7,82 +7,90 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Isolating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite model of a quadratic correction under a small forcing
 
 A gluing construction reduces a nonlinear elliptic equation to a finite-dimensional one. Over a
-manifold `M` of finite parameters `p`, the infinite-dimensional part of the equation is the
+manifold $`M` of finite parameters $`p`, the infinite-dimensional part of the equation is the
 complementary equation
 
-`e p + D p x + N p x = 0`
+$`e(p) + D(p)(x) + N(p)(x) = 0`
 
-of `TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic`: `D p` has a right inverse `Q p`
-of norm at most `C`, the remainder `N p` is quadratic with constant `L` on the ball of radius `δ`,
-and the residual satisfies `‖e p‖ ≤ ε`, `2 C² L ε < 1 / 4` and `2 C ε < δ / 4`. Its unique small
-solution `x₀ p` in the range of `Q p` is inserted into a section `φ₀ p : X → F` with values in a
-finite-dimensional space of the dimension of `M`, and the solutions of the full equation are the
-zeros of the reduced section `p ↦ φ₀ p (x₀ p)`. They are counted by its local degree on an
-isolating open set `U ⊆ M`, which needs a boundary margin `b ≤ ‖φ₀ p (x₀ p)‖` on the frontier
-of `U` (`TauCeti.HomologicalOrientation.exists_pos_forall_localDegree_restrict_eq`).
+of {module}`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Basic`: $`D(p)` has a right inverse
+$`Q(p)` of norm at most $`C`, the remainder $`N(p)` is quadratic with constant $`L` on the ball of
+radius $`\delta`, and the residual satisfies $`\|e p\| \le \varepsilon`,
+$`2 C^2 L \varepsilon < 1 / 4` and $`2 C \varepsilon < \delta / 4`. Its unique small solution
+$`x_0 p` in the range of $`Q(p)` is inserted into a section $`\varphi_0 p : X \to F` with values in
+a finite-dimensional space of the dimension of $`M`, and the solutions of the full equation are the
+zeros of the reduced section $`p \mapsto \varphi_0(p)(x_0(p))`. They are counted by its local degree
+on an isolating open set $`U \subseteq M`, which needs a boundary margin
+$`b \le \|\varphi_0 p (x_0 p)\|` on the frontier of $`U`
+({name}`TauCeti.HomologicalOrientation.exists_pos_forall_localDegree_restrict_eq`).
 
-A small forcing then perturbs everything at once (Taubes adds a curvature perturbation `ρ` of
-size `t = ‖ρ‖`): it adds `g p` with `‖g p‖ ≤ B_c t` to the complementary equation, whose solution
-becomes `x p`, it changes the section directly by at most `B_φ t`, and a second parameter (the
-coefficients of the point sections) moves the section by at most `H`. This file shows that the
-count survives, under an explicit tolerance on `t` that depends on the constants `C, L, δ, b` of
-the unforced problem and on a constant `B` dominating the forcing budgets `B_c` and
-`B_φ + 2 C K B_c`.
+A small forcing then perturbs everything at once (Taubes adds a curvature perturbation $`\rho` of
+size $`t = \|\rho\|`): it adds $`g(p)` with $`\|g p\| \le B_c t` to the complementary equation,
+whose solution becomes $`x(p)`, it changes the section directly by at most $`B_{\varphi} t`, and a
+second parameter (the coefficients of the point sections) moves the section by at most $`H`. This
+file shows that the count survives, under an explicit tolerance on $`t` that depends on the
+constants $`C, L, \delta, b` of the unforced problem and on a constant $`B` dominating the forcing
+budgets $`B_c` and $`B_{\varphi} + 2 C K B_c`.
 
-**The tolerance.** `TauCeti.IsForcingTolerance C L B δ b τ` records the three budgets
+*The tolerance.* {forward_lean}`TauCeti.IsForcingTolerance C L B δ b τ` records the three budgets
 
-`16 C² L (1 + B) τ ≤ 1`,  `8 C (1 + B) τ ≤ δ`,  `4 (1 + B) τ ≤ b`,
+$`16 C^2 L (1 + B) \tau \le 1`,  $`8 C (1 + B) \tau \le \delta`,  $`4 (1 + B) \tau \le b`,
 
-for a constant `B` dominating the forcing of the complementary equation and of the section. For
-`0 ≤ t < τ` the forced residual `ε + B τ` keeps the contraction constant below `3 / 8`
-(`TauCeti.IsForcingTolerance.two_mul_sq_mul_mul_add_mul_lt`), the radius `2 C (ε + B τ)` of the
-forced correction inside the uniqueness ball `min (δ / 2) (2 C L)⁻¹`
-(`TauCeti.IsForcingTolerance.two_mul_mul_add_mul_lt_min`), and the forcing of the section below a
-quarter of the margin, `B t < b / 4` (`TauCeti.IsForcingTolerance.mul_lt_div_four`). The
-minimum of the three bounds is a tolerance (`TauCeti.isForcingTolerance_min`), and every smaller
-nonnegative number is again one (`TauCeti.IsForcingTolerance.mono`). The factor `1 + B`
-is what controls the forcing when `B` is large; the existence of the forced correction itself is
-`TauCeti.exists_continuousOn_forall_add_add_add_eq_zero`.
+for a constant $`B` dominating the forcing of the complementary equation and of the section. For
+$`0 \le t < \tau` the forced residual $`\varepsilon + B \tau` keeps the contraction constant below
+$`3 / 8` ({forward}`TauCeti.IsForcingTolerance.two_mul_sq_mul_mul_add_mul_lt`), the radius
+$`2 C (\varepsilon + B \tau)` of the forced correction inside the uniqueness ball
+$`\min (\delta / 2) (2 C L)^{-1}`
+({forward}`TauCeti.IsForcingTolerance.two_mul_mul_add_mul_lt_min`), and the forcing of the section
+below a quarter of the margin, $`B t < b / 4`
+({forward}`TauCeti.IsForcingTolerance.mul_lt_div_four`). The minimum of the three bounds is a
+tolerance ({forward}`TauCeti.isForcingTolerance_min`), and every smaller nonnegative number is again
+one ({forward}`TauCeti.IsForcingTolerance.mono`). The factor $`1 + B` is what controls the forcing
+when $`B` is large; the existence of the forced correction itself is
+{name}`TauCeti.exists_continuousOn_forall_add_add_add_eq_zero`.
 
-**The forcing budget.** The forced correction moves by at most `2 C ‖g p‖`, so if the unforced
-section `ψ p` with the new coefficients is `K`-Lipschitz on the ball of radius `δ` and
-`B_φ + 2 C K B_c ≤ B`, the forced section differs from the reference section by less than
-`B t + H < b / 2` (`TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance`), so it keeps the
-margin `b / 2` (`TauCeti.div_two_lt_norm_apply_of_isForcingTolerance`). Inside the
+*The forcing budget.* The forced correction moves by at most $`2 C \|g p\|`, so if the unforced
+section $`\psi p` with the new coefficients is $`K`-Lipschitz on the ball of radius $`\delta` and
+$`B_{\varphi} + 2 C K B_c \le B`, the forced section differs from the reference section by less than
+$`B t + H < b / 2` ({forward}`TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance`), so it keeps
+the margin $`b / 2` ({forward}`TauCeti.div_two_lt_norm_apply_of_isForcingTolerance`). Inside the
 uniqueness ball, the solutions of the forced full equation are exactly the zeros of the forced
 reduced section, at the forced correction
-(`TauCeti.add_add_add_eq_zero_and_apply_eq_zero_iff_of_isForcingTolerance`).
+({forward}`TauCeti.add_add_add_eq_zero_and_apply_eq_zero_iff_of_isForcingTolerance`).
 
-**The count.** Since these estimates hold on the frontier of an isolating `U`, the local degree on
-`U` of the forced reduced section is that of the reference section
-(`TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_isForcingTolerance`); for this, the
-hypotheses are only needed on the frontier of `U`. When this count is nonzero and the continuous
-map agrees with the forced reduced section on all of `U`, the forced reduced section has a zero
-in `U` (`TauCeti.HomologicalOrientation.exists_mem_apply_eq_zero_of_isForcingTolerance`).
+*The count.* Since these estimates hold on the frontier of an isolating $`U`, the local degree on
+$`U` of the forced reduced section is that of the reference section
+({forward}`TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_isForcingTolerance`); for this,
+the hypotheses are only needed on the frontier of $`U`. When this count is nonzero and the
+continuous map agrees with the forced reduced section on all of $`U`, the forced reduced section has
+a zero in $`U`
+({forward}`TauCeti.HomologicalOrientation.exists_mem_apply_eq_zero_of_isForcingTolerance`).
 
 ## Main declarations
 
-* `TauCeti.IsForcingTolerance`: the three budgets of a forcing tolerance.
-* `TauCeti.isForcingTolerance_min`: the explicit tolerance.
-* `TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance`: the forced section stays within half
-  the margin of the reference section.
-* `TauCeti.add_add_add_eq_zero_and_apply_eq_zero_iff_of_isForcingTolerance`: solutions of the
-  forced equation near the origin are zeros of the forced reduced section.
-* `TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_isForcingTolerance`: the count of
-  the forced finite model is the unforced count.
+* {forward}`TauCeti.IsForcingTolerance`: the three budgets of a forcing tolerance.
+* {forward}`TauCeti.isForcingTolerance_min`: the explicit tolerance.
+* {forward}`TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance`: the forced section stays within
+  half the margin of the reference section.
+* {forward}`TauCeti.add_add_add_eq_zero_and_apply_eq_zero_iff_of_isForcingTolerance`: solutions of
+  the forced equation near the origin are zeros of the forced reduced section.
+* {forward}`TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_isForcingTolerance`: the count
+  of the forced finite model is the unforced count.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
-* K. Deimling, *Nonlinear Functional Analysis*, Springer, 1985, Chapter 1, Theorem 3.1 (the
+* K. Deimling, _Nonlinear Functional Analysis_, Springer, 1985, Chapter 1, Theorem 3.1 (the
   degree on bounded open sets under small perturbations).
 -/
 
@@ -95,28 +103,30 @@ namespace TauCeti
 
 /-! ### The forcing tolerance -/
 
-/-- A **forcing tolerance** `τ` for a quadratic correction with right-inverse bound `C`, quadratic
-constant `L` and radius `δ`, a forcing constant `B` and a boundary margin `b`: a nonnegative `τ`
-with `16 C² L (1 + B) τ ≤ 1`, `8 C (1 + B) τ ≤ δ` and `4 (1 + B) τ ≤ b`. Forcings of size `t < τ`
-then keep the forced correction in the contraction and uniqueness regions of the unforced
-problem and keep the forcing term `B t` below `b / 4`, so that under the budgets of
-`TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance` the reduced section moves by less than
-`b / 2`. -/
+/-- A *forcing tolerance* {lean}`τ` for a quadratic correction with right-inverse bound {lean}`C`,
+quadratic constant {lean}`L` and radius {lean}`δ`, a forcing constant {lean}`B` and a boundary
+margin {lean}`b`: a nonnegative {lean}`τ` with $`16 C^2 L (1 + B) \tau \le 1`,
+$`8 C (1 + B) \tau \le \delta` and $`4 (1 + B) \tau \le b`. Forcings of size $`t < \tau` then keep
+the forced correction in the contraction and uniqueness regions of the unforced problem and keep the
+forcing term $`B t` below $`b / 4`, so that under the budgets of
+{forward}`TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance` the reduced section moves by less
+than $`b / 2`. -/
 structure IsForcingTolerance (C L B : ℝ≥0) (δ b τ : ℝ) : Prop where
   /-- The tolerance is nonnegative. -/
   nonneg : 0 ≤ τ
-  /-- The contraction budget `16 C² L (1 + B) τ ≤ 1`. -/
+  /-- The contraction budget $`16 C^2 L (1 + B) \tau \le 1`. -/
   sixteen_mul_sq_mul_mul_one_add_mul_le_one : 16 * (C : ℝ) ^ 2 * L * (1 + B) * τ ≤ 1
-  /-- The radius budget `8 C (1 + B) τ ≤ δ`. -/
+  /-- The radius budget $`8 C (1 + B) \tau \le \delta`. -/
   eight_mul_mul_one_add_mul_le : 8 * (C : ℝ) * (1 + B) * τ ≤ δ
-  /-- The boundary budget `4 (1 + B) τ ≤ b`. -/
+  /-- The boundary budget $`4 (1 + B) \tau \le b`. -/
   four_mul_one_add_mul_le : 4 * (1 + (B : ℝ)) * τ ≤ b
 
 variable {C L B : ℝ≥0} {δ b τ ε : ℝ}
 
-/-- **The explicit forcing tolerance.** For `δ, b ≥ 0`, the minimum of `(16 C² L (1 + B))⁻¹`,
-`δ / (8 C (1 + B))` and `b / (4 (1 + B))` is a forcing tolerance; by
-`TauCeti.IsForcingTolerance.mono`, so is every smaller nonnegative number. -/
+/-- *The explicit forcing tolerance.* For $`\delta, b \ge 0`, the minimum of
+$`(16 C^2 L (1 + B))^{-1}`, $`\delta / (8 C (1 + B))` and {lean}`b / (4 * (1 + (B : ℝ)))` is a
+forcing tolerance; by {forward}`TauCeti.IsForcingTolerance.mono`, so is every smaller nonnegative
+number. -/
 theorem isForcingTolerance_min (hδ : 0 ≤ δ) (hb : 0 ≤ b) :
     IsForcingTolerance C L B δ b
       (min (min (16 * (C : ℝ) ^ 2 * L * (1 + B))⁻¹ (δ / (8 * C * (1 + B))))
@@ -157,26 +167,27 @@ theorem mono (h : IsForcingTolerance C L B δ b τ) {τ' : ℝ} (h₀ : 0 ≤ τ
   four_mul_one_add_mul_le := (mul_le_mul_of_nonneg_left hτ' (by positivity)).trans
     h.four_mul_one_add_mul_le
 
-/-- **The forced contraction constant.** If the unforced residual satisfies `2 C² L ε < 1 / 4`,
-the forced residual `ε + B τ` satisfies `2 C² L (ε + B τ) < 3 / 8`: the budget
-`16 C² L (1 + B) τ ≤ 1` gives `2 C² L B τ ≤ 1 / 8`. -/
+/-- *The forced contraction constant.* If the unforced residual satisfies
+$`2 C^2 L \varepsilon < 1 / 4`, the forced residual $`\varepsilon + B \tau` satisfies
+$`2 C^2 L (\varepsilon + B \tau) < 3 / 8`: the budget $`16 C^2 L (1 + B) \tau \le 1` gives
+$`2 C^2 L B \tau \le 1 / 8`. -/
 theorem two_mul_sq_mul_mul_add_mul_lt (h : IsForcingTolerance C L B δ b τ)
     (hε : 2 * (C : ℝ) ^ 2 * L * ε < 1 / 4) : 2 * (C : ℝ) ^ 2 * L * (ε + B * τ) < 3 / 8 := by
   have h₁ := h.sixteen_mul_sq_mul_mul_one_add_mul_le_one
   have : (0 : ℝ) ≤ (C : ℝ) ^ 2 * L * τ := mul_nonneg (by positivity) h.nonneg
   nlinarith
 
-/-- **The forced radius.** If the unforced residual satisfies `2 C ε < δ / 4`, the radius of the
-forced correction satisfies `2 C (ε + B τ) < δ / 2`. -/
+/-- *The forced radius.* If the unforced residual satisfies $`2 C \varepsilon < \delta / 4`, the
+radius of the forced correction satisfies {lean}`2 * (C : ℝ) * (ε + B * τ) < δ / 2`. -/
 theorem two_mul_mul_add_mul_lt_div_two (h : IsForcingTolerance C L B δ b τ)
     (hεδ : 2 * (C : ℝ) * ε < δ / 4) : 2 * (C : ℝ) * (ε + B * τ) < δ / 2 := by
   have h₁ := h.eight_mul_mul_one_add_mul_le
   have : (0 : ℝ) ≤ C * τ := mul_nonneg C.coe_nonneg h.nonneg
   nlinarith
 
-/-- **The forced correction lies in the uniqueness ball.** If `C, L > 0` and the unforced residual
-satisfies `2 C² L ε < 1 / 4` and `2 C ε < δ / 4`, the radius of the forced correction satisfies
-`2 C (ε + B τ) < min (δ / 2) (2 C L)⁻¹`. -/
+/-- *The forced correction lies in the uniqueness ball.* If $`C, L > 0` and the unforced residual
+satisfies $`2 C^2 L \varepsilon < 1 / 4` and $`2 C \varepsilon < \delta / 4`, the radius of the
+forced correction satisfies $`2 C (\varepsilon + B \tau) < \min (\delta / 2) (2 C L)^{-1}`. -/
 theorem two_mul_mul_add_mul_lt_min (h : IsForcingTolerance C L B δ b τ) (hC : 0 < C) (hL : 0 < L)
     (hε : 2 * (C : ℝ) ^ 2 * L * ε < 1 / 4) (hεδ : 2 * (C : ℝ) * ε < δ / 4) :
     2 * (C : ℝ) * (ε + B * τ) < min (δ / 2) (2 * C * L)⁻¹ := by
@@ -190,8 +201,8 @@ theorem two_mul_mul_add_mul_lt_min (h : IsForcingTolerance C L B δ b τ) (hC : 
   · calc 8 * (C : ℝ) * (B * τ) ≤ 8 * (C : ℝ) * ((1 + B) * τ) := mul_le_mul_of_nonneg_left hBτ hC8
       _ ≤ δ := by rw [← mul_assoc]; exact h.eight_mul_mul_one_add_mul_le
 
-/-- **The forcing of the section stays below a quarter of the margin.** For `0 ≤ t < τ`,
-`B t < b / 4`. -/
+/-- *The forcing of the section stays below a quarter of the margin.* For $`0 \le t < \tau`,
+$`B t < b / 4`. -/
 theorem mul_lt_div_four (h : IsForcingTolerance C L B δ b τ) {t : ℝ} (ht₀ : 0 ≤ t)
     (ht : t < τ) : (B : ℝ) * t < b / 4 := by
   have h₁ := h.four_mul_one_add_mul_le
@@ -215,7 +226,7 @@ variable {X Y G : Type*} [NormedAddCommGroup X] [SeminormedAddCommGroup Y] [FunL
   (hxe : e + g + D x + N x = 0)
 include he ht₀ ht hg hBc hx
 
-/-- The forced correction has norm at most `2 C (ε + B τ)`. -/
+/-- The forced correction has norm at most $`2 C (\varepsilon + B \tau)`. -/
 private theorem norm_le_two_mul_mul_add_mul : ‖x‖ ≤ 2 * C * (ε + B * τ) := by
   have hgB : ‖g‖ ≤ B * τ := hg.trans (mul_le_mul (by exact_mod_cast hBc) ht.le ht₀ B.coe_nonneg)
   exact hx.trans (mul_le_mul_of_nonneg_left ((norm_add_le e g).trans (add_le_add he hgB))
@@ -223,13 +234,15 @@ private theorem norm_le_two_mul_mul_add_mul : ‖x‖ ≤ 2 * C * (ε + B * τ) 
 
 include hDQ hQ hN hε hεδ hτ hxQ hxe
 
-/-- **The forcing budget of the reduced section.** Let `x` be the forced correction, of norm at
-most `2 C ‖e + g‖` in the range of `Q`, and `x₀` the unforced one, of norm at most `2 C ‖e‖`, for a
-forcing `‖g‖ ≤ B_c t` with `0 ≤ t < τ` below a forcing tolerance `τ`. Compare the forced section
-`φ` with a reference section `φ₀` through the unforced section `ψ` with the same coefficients:
-suppose `‖φ x - ψ x‖ ≤ B_φ t`, that `ψ` is `K`-Lipschitz on the ball of radius `δ`, that
-`‖ψ x₀ - φ₀ x₀‖ ≤ H < b / 4`, and that `B_c ≤ B` and `B_φ + 2 C K B_c ≤ B`. Then the reduced
-sections are within half the margin: `‖φ x - φ₀ x₀‖ < b / 2`. -/
+/-- *The forcing budget of the reduced section.* Let {lean}`x` be the forced correction, of norm at
+most $`2 C \|e + g\|` in the range of {lean}`Q`, and {lean}`x₀` the unforced one, of norm at most
+$`2 C \|e\|`, for a forcing $`\|g\| \le B_c t` with $`0 \le t < \tau` below a forcing tolerance
+{lean}`τ`. Compare the forced section {lean}`φ` with a reference section {lean}`φ₀` through the
+unforced section {lean}`ψ` with the same coefficients: suppose
+$`\|\varphi x - \psi x\| \le B_{\varphi} t`, that {lean}`ψ` is {lean}`K`-Lipschitz on the ball of
+radius {lean}`δ`, that $`\|\psi x_0 - \varphi_0 x_0\| \le H < b / 4`, and that $`B_c \le B` and
+$`B_{\varphi} + 2 C K B_c \le B`. Then the reduced sections are within half the margin:
+{lean}`‖φ x - φ₀ x₀‖ < b / 2`. -/
 theorem norm_apply_sub_apply_lt_of_isForcingTolerance {x₀ : X} (hx₀Q : x₀ ∈ range Q)
     (hx₀ : ‖x₀‖ ≤ 2 * C * ‖e‖) (hx₀e : e + D x₀ + N x₀ = 0) {F : Type*}
     [SeminormedAddCommGroup F] {φ ψ φ₀ : X → F} {Bφ K : ℝ≥0} {H : ℝ} (hφ : ‖φ x - ψ x‖ ≤ Bφ * t)
@@ -273,9 +286,9 @@ theorem norm_apply_sub_apply_lt_of_isForcingTolerance {x₀ : X} (hx₀Q : x₀ 
         exact hψx.trans hKt
     _ < b / 2 := by linarith
 
-/-- **Boundary separation under a forcing.** Under the hypotheses of
-`TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance`, if the reference reduced section has
-margin `b ≤ ‖φ₀ x₀‖`, the forced reduced section keeps the margin `b / 2 < ‖φ x‖`. -/
+/-- *Boundary separation under a forcing.* Under the hypotheses of
+{name}`TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance`, if the reference reduced section has
+margin {lean}`b ≤ ‖φ₀ x₀‖`, the forced reduced section keeps the margin {lean}`b / 2 < ‖φ x‖`. -/
 theorem div_two_lt_norm_apply_of_isForcingTolerance {x₀ : X} (hx₀Q : x₀ ∈ range Q)
     (hx₀ : ‖x₀‖ ≤ 2 * C * ‖e‖) (hx₀e : e + D x₀ + N x₀ = 0) {F : Type*}
     [SeminormedAddCommGroup F] {φ ψ φ₀ : X → F} {Bφ K : ℝ≥0} {H : ℝ} (hφ : ‖φ x - ψ x‖ ≤ Bφ * t)
@@ -287,11 +300,12 @@ theorem div_two_lt_norm_apply_of_isForcingTolerance {x₀ : X} (hx₀Q : x₀ �
   rw [norm_sub_rev] at h
   linarith
 
-/-- **Lyapunov–Schmidt reduction under a forcing.** Let `x` be the forced correction, of norm at
-most `2 C ‖e + g‖` in the range of `Q`, for a forcing `‖g‖ ≤ B_c t` with `0 ≤ t < τ` below a
-forcing tolerance `τ`. A point `y` in the range of `Q` of norm less than `min (δ / 2) (2 C L)⁻¹`
-solves the forced equation `e + g + D y + N y = 0` together with the finite equation `φ y = 0`
-exactly when it is the forced correction and the reduced section `φ x` vanishes. -/
+/-- *Lyapunov–Schmidt reduction under a forcing.* Let {lean}`x` be the forced correction, of norm at
+most $`2 C \|e + g\|` in the range of {lean}`Q`, for a forcing $`\|g\| \le B_c t` with
+$`0 \le t < \tau` below a forcing tolerance {lean}`τ`. A point {lean}`y` in the range of {lean}`Q`
+of norm less than $`\min (\delta / 2) (2 C L)^{-1}` solves the forced equation
+{lean}`e + g + D y + N y = 0` together with the finite equation {lean}`φ y = 0` exactly when it is
+the forced correction and the reduced section {lean}`φ x` vanishes. -/
 theorem add_add_add_eq_zero_and_apply_eq_zero_iff_of_isForcingTolerance {F : Type*} [Zero F]
     {φ : X → F} {y : X} (hyQ : y ∈ range Q) (hy : ‖y‖ < min (δ / 2) (2 * C * L)⁻¹) :
     e + g + D y + N y = 0 ∧ φ y = 0 ↔ y = x ∧ φ x = 0 := by
@@ -351,8 +365,8 @@ variable {M E : Type} [TopologicalSpace M] [T2Space M]
 include hDQ hQ hN he hε hεδ hτ ht₀ ht hg hBc hxQ hx hxe hx₀Q hx₀ hx₀e hφ hψ hH hHb hB hf hf₀
 
 omit [T2Space M] [NormedSpace ℝ F] [FiniteDimensional ℝ F] in
-/-- On the frontier of `U`, the forced reduced section is within half the margin of the reference
-section. -/
+/-- On the frontier of {lean}`U`, the forced reduced section is within half the margin of the
+reference section. -/
 private theorem norm_sub_lt_of_isForcingTolerance :
     ∀ p ∈ frontier (U : Set M), ‖f p - f₀ p‖ < b / 2 := fun p hp ↦ by
   rw [hf p hp, hf₀ p hp]
@@ -361,13 +375,15 @@ private theorem norm_sub_lt_of_isForcingTolerance :
     (hx₀e p hp) (hφ p hp) (hψ p hp) (hH p hp) hHb hB
 
 include hF in
-/-- **The count of the forced finite model.** Let `U` have compact closure, and let `f` and `f₀`
-be continuous maps equal on the frontier of `U` to the forced reduced section `p ↦ φ p (x p)` and
-the reference reduced section `p ↦ φ₀ p (x₀ p)`, where `x` and `x₀` are the forced and unforced
-corrections. Suppose `f₀` has margin `b ≤ ‖f₀ p‖` on the frontier of `U`. For a forcing of size
-`0 ≤ t < τ` below a forcing tolerance `τ`, within the budgets `B_c ≤ B`, `B_φ + 2 C K B_c ≤ B` and
-`H < b / 4` of `TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance`, `f` has the same local
-degree on `U` at `0` as `f₀`. -/
+/-- *The count of the forced finite model.* Let {lean}`U` have compact closure, and let {lean}`f`
+and {lean}`f₀` be continuous maps equal on the frontier of {lean}`U` to the forced reduced section
+$`p \mapsto \varphi(p)(x(p))` and the reference reduced section $`p \mapsto \varphi_0(p)(x_0(p))`,
+where {lean}`x` and {lean}`x₀` are the forced and unforced corrections. Suppose {lean}`f₀` has
+margin $`b \le \|f_0 p\|` on the frontier of {lean}`U`. For a forcing of size $`0 \le t < \tau`
+below a forcing tolerance {lean}`τ`, within the budgets $`B_c \le B`,
+$`B_{\varphi} + 2 C K B_c \le B` and $`H < b / 4` of
+{name}`TauCeti.norm_apply_sub_apply_lt_of_isForcingTolerance`, {lean}`f` has the same local degree
+on {lean}`U` at $`0` as {lean}`f₀`. -/
 theorem localDegree_restrict_eq_of_isForcingTolerance (hU : IsCompact (closure (U : Set M)))
     (hb : ∀ p ∈ frontier (U : Set M), b ≤ ‖f₀ p‖) :
     (o.comap U.isOpenEmbedding').localDegree o' hE (f.restrict U) 0 =
@@ -379,10 +395,11 @@ theorem localDegree_restrict_eq_of_isForcingTolerance (hU : IsCompact (closure (
   linarith [hb p hp, norm_nonneg (f p), norm_nonneg (f p - f₀ p)]
 
 include hF in
-/-- **A nonzero count has a forced solution.** Under the hypotheses of
-`TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_isForcingTolerance`, if `f` also agrees
-with the forced reduced section `p ↦ φ p (x p)` on `U` and `f₀` has nonzero local degree on `U` at
-`0`, then the forced reduced section vanishes at some point of `U`. -/
+/-- *A nonzero count has a forced solution.* Under the hypotheses of
+{name}`TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_isForcingTolerance`, if {lean}`f`
+also agrees with the forced reduced section $`p \mapsto \varphi(p)(x(p))` on {lean}`U` and
+{lean}`f₀` has nonzero local degree on {lean}`U` at $`0`, then the forced reduced section vanishes
+at some point of {lean}`U`. -/
 theorem exists_mem_apply_eq_zero_of_isForcingTolerance (hU : IsCompact (closure (U : Set M)))
     (hb : ∀ p ∈ frontier (U : Set M), b ≤ ‖f₀ p‖) (hfU : ∀ p ∈ (U : Set M), f p = φ p (x p))
     (hdeg : (o.comap U.isOpenEmbedding').localDegree o' hE (f₀.restrict U) 0 ≠ 0) :

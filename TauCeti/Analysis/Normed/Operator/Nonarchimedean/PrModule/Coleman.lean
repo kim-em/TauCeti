@@ -9,23 +9,25 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Basic
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Coleman
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Polynomial spectral mapping on modules with property (Pr)
 
-For a row-compact endomorphism `u` of a module with property (Pr), and a polynomial `B` with
-zero constant coefficient, the Fredholm series of `B(u)` is Coleman's transform of that of `u`:
+For a row-compact endomorphism $`u` of a module with property (Pr), and a polynomial $`B` with
+zero constant coefficient, the Fredholm series of $`B(u)` is Coleman's transform of that of $`u`:
 
-`(Polynomial.aeval u B).charPowerSeries = B.colemanDSeries u.charPowerSeries`.
+$`\operatorname{charPowerSeries}(\operatorname{aeval}(u, B)) = \operatorname{colemanDSeries}(B, \operatorname{charPowerSeries}(u))`.
 
-This transports `ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_aeval` from model
-spaces through an arbitrary continuous linear retract presentation. The zero constant
-coefficient ensures that evaluating `B` commutes with extending the operator along the retract.
-Presentation independence then gives the intrinsic identity, without choosing a complement or
-an orthonormal basis of the module. The result applies over coefficient rings with nilpotents.
+This transports {name}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_aeval` from
+model spaces through an arbitrary continuous linear retract presentation. The zero constant
+coefficient ensures that evaluating $`B` commutes with extending the operator along the retract.
+Presentation independence then gives the intrinsic identity, without choosing a complement or an
+orthonormal basis of the module. The result applies over coefficient rings with nilpotents.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A3.
 -/
 
@@ -40,9 +42,9 @@ variable {R M : Type*} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R]
   [CompleteSpace R] [TauCeti.NormedRing.IsTate R]
   [SeminormedAddCommGroup M] [Module R M] [ContinuousConstSMul R M]
 
-/-- **Polynomial spectral mapping on (Pr) modules.** For a row-compact endomorphism `u` and a
-polynomial `B` with `B(0) = 0`, the Fredholm series of `B(u)` is Coleman's transform of the
-Fredholm series of `u`. -/
+/-- *Polynomial spectral mapping on (Pr) modules.* For a row-compact endomorphism {lean}`u` and a
+polynomial {lean}`B` with $`B(0) = 0`, the Fredholm series of $`B(u)` is Coleman's transform of the
+Fredholm series of {lean}`u`. -/
 theorem IsPrCompact.charPowerSeries_aeval {u : M →L[R] M} (hu : u.IsPrCompact) {B : Polynomial R}
     (hB0 : B.coeff 0 = 0) :
     (Polynomial.aeval u B).charPowerSeries = B.colemanDSeries u.charPowerSeries := by

@@ -11,45 +11,50 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 import TauCeti.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Analysis.Normed.Module.Dual.TriangularSystem
 import TauCeti.Analysis.RCLike.SemilinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear maps preserving closed hyperplanes
 
-The closed hyperplanes of a normed space `X` are the kernels of its nonzero continuous linear
+The closed hyperplanes of a normed space $`X` are the kernels of its nonzero continuous linear
 functionals. This file proves the automatic continuity of semilinear bijections of
 infinite-dimensional complex Banach spaces that carry closed hyperplanes onto closed hyperplanes:
-for such an `E : X ≃ₛₗ[σ] Y`, the ring endomorphism `σ` of `ℂ` is the identity or complex
-conjugation, and `E` and `E.symm` are continuous
-(`LinearEquiv.ringHom_eq_id_or_conj_and_continuous_and_continuous_symm`). Infinite dimension is
-essential: a discontinuous automorphism `τ` of `ℂ` applied to the coordinates of `ℂⁿ` maps
-hyperplanes onto hyperplanes.
+for such an semilinear equivalence $`E` from $`X` to $`Y` over $`\sigma`, the ring endomorphism
+$`\sigma` of $`\mathbb{C}` is the identity or complex conjugation, and $`E` and
+{name}`LinearEquiv.symm` of $`E` are continuous
+({forward}`LinearEquiv.ringHom_eq_id_or_conj_and_continuous_and_continuous_symm`). Infinite
+dimension is essential: a discontinuous automorphism $`\tau` of $`\mathbb{C}` applied to the
+coordinates of $`\mathbb{C}^n` maps hyperplanes onto hyperplanes.
 
-The hypothesis is used through an equivalent form: for a continuous functional `f` on `X`, some
-continuous functional `g` on `Y` has `g (E x) = 0 ↔ f x = 0` for all `x` exactly when some
-continuous functional `g'` has `g' (E x) = σ (f x)` for all `x`
-(`LinearMap.exists_strongDual_apply_eq_iff_exists_apply_eq_zero_iff`). Under this transport of
-functionals,
+The hypothesis is used through an equivalent form: for a continuous functional $`f` on $`X`, some
+continuous functional $`g` on $`Y` has $`g(E(x)) = 0 \iff f(x) = 0` for all $`x` exactly when some
+continuous functional $`g'` has $`g'(E(x)) = \sigma(f(x))` for all $`x`
+({forward}`LinearMap.exists_strongDual_apply_eq_iff_exists_apply_eq_zero_iff`). Under this transport
+of functionals,
 
-* `σ` is continuous as soon as `X` is complete and infinite-dimensional
-  (`LinearMap.continuous_ringHom_of_forall_exists_strongDual_apply_eq`). The proof uses a
-  triangular system of functionals and vectors (`TauCeti.exists_strongDual_apply_eq_ite_of_le`),
-  along which a discontinuous `σ` would produce a vector `x` with `‖σ (fₙ x)‖ > n * (‖gₙ‖ + 1)`
-  for all `n` (`AddMonoidHom.exists_forall_lt_norm_apply_of_not_continuous`), contradicting
-  `‖gₙ (E x)‖ ≤ ‖gₙ‖ * ‖E x‖`;
-* for Banach spaces over `RCLike` fields and continuous `σ`, a surjective `E` is continuous and
-  open (`LinearMap.continuous_of_forall_exists_strongDual_apply_eq`,
-  `LinearMap.isOpenMap_of_forall_exists_strongDual_apply_eq`): `E` is real-linear
-  (`LinearMap.toRealLinearMap`), so the closed graph and open mapping theorems apply.
+* $`\sigma` is continuous as soon as $`X` is complete and infinite-dimensional
+  ({forward}`LinearMap.continuous_ringHom_of_forall_exists_strongDual_apply_eq`). The proof uses a
+  triangular system of functionals and vectors
+  ({name}`TauCeti.exists_strongDual_apply_eq_ite_of_le`), along which a discontinuous $`\sigma`
+  would produce a vector $`x` with $`\|\sigma(f_n(x))\| > n (\|g_n\| + 1)` for all $`n`
+  ({name}`AddMonoidHom.exists_forall_lt_norm_apply_of_not_continuous`), contradicting
+  $`\|g_n(E(x))\| \le \|g_n\| \cdot \|E(x)\|`;
+* for Banach spaces over {name}`RCLike` fields and continuous $`\sigma`, a surjective $`E` is
+  continuous and open ({forward}`LinearMap.continuous_of_forall_exists_strongDual_apply_eq`,
+  {forward}`LinearMap.isOpenMap_of_forall_exists_strongDual_apply_eq`): $`E` is real-linear
+  ({name}`LinearMap.toRealLinearMap`), so the closed graph and open mapping theorems apply.
 
-These continuity statements turn a semilinear bijection `B → B*` that induces an
-orthocomplementation of the closed subspaces of a Banach space `B` into a bounded sesquilinear
+These continuity statements turn a semilinear bijection $`B \to B^*` that induces an
+orthocomplementation of the closed subspaces of a Banach space $`B` into a bounded sesquilinear
 form, as in the Kakutani–Mackey characterization of Hilbert spaces.
 
 ## References
 
-* S. Kakutani, G. W. Mackey, *Ring and lattice characterizations of complex Hilbert space*,
+* S. Kakutani, G. W. Mackey, _Ring and lattice characterizations of complex Hilbert space_,
   Bull. Amer. Math. Soc. 52 (1946), 727–733.
-* M. Pankov, *Wigner-type theorems for Hilbert Grassmannians*, London Mathematical Society
+* M. Pankov, _Wigner-type theorems for Hilbert Grassmannians_, London Mathematical Society
   Lecture Note Series 460, Cambridge University Press, 2020 (the Kakutani–Mackey theorem,
   Theorem 3.16).
 -/
@@ -66,9 +71,10 @@ variable {𝕜 𝕜₂ X Y : Type*} [Field 𝕜] [TopologicalSpace 𝕜] [Field 
   [IsTopologicalRing 𝕜₂] [AddCommGroup X] [TopologicalSpace X] [Module 𝕜 X] [AddCommGroup Y]
   [TopologicalSpace Y] [Module 𝕜₂ Y] {σ : 𝕜 →+* 𝕜₂}
 
-/-- For a semilinear map `E` and a continuous functional `f`, some continuous functional `g`
-pulls back along `E` to a functional with the kernel of `f` (`g (E x) = 0 ↔ f x = 0`) exactly
-when some continuous functional transports `f` along `E`: `g (E x) = σ (f x)` for all `x`. -/
+/-- For a semilinear map {lean}`E` and a continuous functional {lean}`f`, some continuous functional
+$`g` pulls back along {lean}`E` to a functional with the kernel of {lean}`f`
+($`g(E(x)) = 0 \iff f(x) = 0`) exactly when some continuous functional transports {lean}`f` along
+{lean}`E`: $`g(E(x)) = \sigma(f(x))` for all $`x`. -/
 theorem exists_strongDual_apply_eq_iff_exists_apply_eq_zero_iff (E : X →ₛₗ[σ] Y)
     (f : StrongDual 𝕜 X) :
     (∃ g : StrongDual 𝕜₂ Y, ∀ x, g (E x) = σ (f x)) ↔
@@ -94,10 +100,10 @@ variable {𝕜 𝕜₂ X Y : Type*} [RCLike 𝕜] [RCLike 𝕜₂]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜₂ Y]
   {σ : 𝕜 →+* 𝕜₂}
 
-/-- **Automatic continuity of the scalar map.** Let `E : X →ₛₗ[σ] Y` be semilinear from an
-infinite-dimensional Banach space, and suppose every continuous functional `f` on `X` is
-transported to a continuous functional `g` on `Y` with `g (E x) = σ (f x)`. Then `σ` is
-continuous. -/
+/-- *Automatic continuity of the scalar map.* Let {lean}`E : X →ₛₗ[σ] Y` be semilinear from an
+infinite-dimensional Banach space, and suppose every continuous functional $`f` on {lean}`X` is
+transported to a continuous functional $`g` on {lean}`Y` with $`g(E(x)) = \sigma(f(x))`. Then
+{lean}`σ` is continuous. -/
 theorem continuous_ringHom_of_forall_exists_strongDual_apply_eq [CompleteSpace X]
     (E : X →ₛₗ[σ] Y) (hX : ¬FiniteDimensional 𝕜 X)
     (hE : ∀ f : StrongDual 𝕜 X, ∃ g : StrongDual 𝕜₂ Y, ∀ x, g (E x) = σ (f x)) :
@@ -124,10 +130,10 @@ variable {𝕜 𝕜₂ X Y : Type*} [RCLike 𝕜] [RCLike 𝕜₂]
   [NormedAddCommGroup Y] [NormedSpace 𝕜₂ Y]
   {σ : 𝕜 →+* 𝕜₂} [CompleteSpace X] [CompleteSpace Y]
 
-/-- **Automatic continuity.** Let `E : X →ₛₗ[σ] Y` be a surjective semilinear map of Banach
-spaces over `RCLike` fields, with `σ` continuous, such that every continuous functional `f` on
-`X` is transported to a continuous functional `g` on `Y` with `g (E x) = σ (f x)`. Then `E` is
-continuous. -/
+/-- *Automatic continuity.* Let {lean}`E : X →ₛₗ[σ] Y` be a surjective semilinear map of Banach
+spaces over {name}`RCLike` fields, with {lean}`σ` continuous, such that every continuous functional
+$`f` on {lean}`X` is transported to a continuous functional $`g` on {lean}`Y` with
+$`g(E(x)) = \sigma(f(x))`. Then {lean}`E` is continuous. -/
 theorem continuous_of_forall_exists_strongDual_apply_eq (E : X →ₛₗ[σ] Y) (hσ : Continuous σ)
     (hsurj : Function.Surjective E)
     (hE : ∀ f : StrongDual 𝕜 X, ∃ g : StrongDual 𝕜₂ Y, ∀ x, g (E x) = σ (f x)) :
@@ -152,8 +158,8 @@ theorem continuous_of_forall_exists_strongDual_apply_eq (E : X →ₛₗ[σ] Y) 
       ((hσ.tendsto _).comp ((f.continuous.tendsto x).comp hux))
   rw [← map_eq_zero σ, ← hg, hz, map_sub, hgy, sub_self]
 
-/-- **Automatic openness.** Under the hypotheses of
-`LinearMap.continuous_of_forall_exists_strongDual_apply_eq`, `E` is an open map. -/
+/-- *Automatic openness.* Under the hypotheses of
+{name}`LinearMap.continuous_of_forall_exists_strongDual_apply_eq`, {lean}`E` is an open map. -/
 theorem isOpenMap_of_forall_exists_strongDual_apply_eq (E : X →ₛₗ[σ] Y) (hσ : Continuous σ)
     (hsurj : Function.Surjective E)
     (hE : ∀ f : StrongDual 𝕜 X, ∃ g : StrongDual 𝕜₂ Y, ∀ x, g (E x) = σ (f x)) :
@@ -176,10 +182,11 @@ variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [CompleteSpace
   [NormedAddCommGroup Y] [NormedSpace ℂ Y] [CompleteSpace Y]
   {σ σ' : ℂ →+* ℂ} [RingHomInvPair σ σ'] [RingHomInvPair σ' σ]
 
-/-- **Closed hyperplanes force continuity.** Let `E : X ≃ₛₗ[σ] Y` be a semilinear bijection
-of complex Banach spaces with `X` infinite-dimensional, carrying every closed hyperplane
-`ker f` of `X` (for `f ≠ 0` a continuous functional) onto a closed hyperplane `ker g` of `Y`.
-Then `σ` is the identity or complex conjugation, and `E` and its inverse are continuous. -/
+/-- *Closed hyperplanes force continuity.* Let {lean}`E : X ≃ₛₗ[σ] Y` be a semilinear bijection of
+complex Banach spaces with {lean}`X` infinite-dimensional, carrying every closed hyperplane
+$`\ker f` of {lean}`X` (for $`f \ne 0` a continuous functional) onto a closed hyperplane $`\ker g`
+of {lean}`Y`. Then {lean}`σ` is the identity or complex conjugation, and {lean}`E` and its inverse
+are continuous. -/
 theorem ringHom_eq_id_or_conj_and_continuous_and_continuous_symm (E : X ≃ₛₗ[σ] Y)
     (hX : ¬FiniteDimensional ℂ X)
     (hE : ∀ f : StrongDual ℂ X, f ≠ 0 →

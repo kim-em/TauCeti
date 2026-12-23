@@ -18,47 +18,52 @@ import TauCeti.Analysis.Normed.Module.WeakDual.Integral
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Compact
 import TauCeti.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pietsch domination
 
-Let `1 ≤ p < ∞` and let `B` be the closed unit ball of the dual of `E`, carrying the weak-star
-topology, in which it is compact (Banach–Alaoglu). The **Pietsch domination theorem** says that
-an operator `T : E →L[𝕜] F` satisfies `πₚ(T) ≤ C` exactly when there is a regular Borel
-probability measure `ν` on `B` with
-`‖T x‖ ≤ C (∫ |f x|ᵖ dν(f))^(1/p)` for all `x : E`.
+Let $`1 \le p < \infty` and let $`B` be the closed unit ball of the dual of $`E`, carrying the
+weak-star topology, in which it is compact (Banach–Alaoglu). The *Pietsch domination theorem* says
+that an operator a continuous $`\Bbbk`-linear map $`T` from $`E` to $`F` satisfies $`\pi_p(T) \le C`
+exactly when there is a regular Borel probability measure $`\nu` on $`B` with
+$`\|T(x)\| \le C \left(\int |f(x)|^p \, d\nu(f)\right)^{1/p}` for all $`x : E`.
 
-The dominated estimate gives the bound on `πₚ(T)` by integrating the pointwise inequality
-`∑ᵢ |f (xᵢ)|ᵖ ≤ (weak p-norm of x)ᵖ` against `ν`. Conversely, the functions
-`f ↦ ∑ᵢ (‖T xᵢ‖ᵖ - Cᵖ |f (xᵢ)|ᵖ)` form a convex cone in `C(B, ℝ)` that the summing inequality
-keeps disjoint from the open cone of functions bounded below by a positive constant. A
-Hahn–Banach separation of these two cones produces a positive linear functional on `C(B, ℝ)`,
-and the Riesz–Markov–Kakutani theorem represents it, after normalization, by the measure `ν`.
+The dominated estimate gives the bound on $`\pi_p(T)` by integrating the pointwise inequality
+$`\sum_i |f(x_i)|^p \le (\text{weak } p\text{-norm of } x)^p` against $`\nu`. Conversely, the
+functions $`f \mapsto \sum_i \left(\|T(x_i)\|^p - C^p |f(x_i)|^p\right)` form a convex cone in
+$`C(B, \mathbb{R})` that the summing inequality keeps disjoint from the open cone of functions
+bounded below by a positive constant. A Hahn–Banach separation of these two cones produces a
+positive linear functional on $`C(B, \mathbb{R})`, and the Riesz–Markov–Kakutani theorem represents
+it, after normalization, by the measure $`\nu`.
 
-The measurable structure on `B` is the subtype structure of a Borel structure on the weak dual,
-so `ν` is a Borel measure for the weak-star topology.
+The measurable structure on $`B` is the subtype structure of a Borel structure on the weak dual,
+so $`\nu` is a Borel measure for the weak-star topology.
 
-Integrating the dominated estimate against the law of a random vector `X` in `E` and exchanging
+Integrating the dominated estimate against the law of a random vector $`X` in $`E` and exchanging
 the order of integration extends the summing inequality from finite families to distributions:
-`∫ ‖T X‖ᵖ ≤ Cᵖ sup_{‖f‖ ≤ 1} ∫ |f X|ᵖ`.
+$`\int \|T(X)\|^p \le C^p \sup_{\|f\| \le 1} \int |f(X)|^p`.
 
 ## Main results
 
-* `ContinuousLinearMap.summingENorm_le_ofReal_of_norm_le_integral`: a dominating probability
-  measure bounds the `p`-summing gauge.
-* `ContinuousLinearMap.exists_isProbabilityMeasure_of_summingENorm_le_ofReal`: an operator with
-  `πₚ(T) ≤ C` has a regular dominating probability measure.
-* `ContinuousLinearMap.exists_isProbabilityMeasure_of_summingENorm_ne_top`: an absolutely
-  `p`-summing operator is dominated with the constant `πₚ(T)`.
-* `ContinuousLinearMap.summingENorm_le_ofReal_iff_exists_isProbabilityMeasure`: the Pietsch
+* {forward}`ContinuousLinearMap.summingENorm_le_ofReal_of_norm_le_integral`: a dominating
+  probability measure bounds the $`p`-summing gauge.
+* {forward}`ContinuousLinearMap.exists_isProbabilityMeasure_of_summingENorm_le_ofReal`: an operator
+  with $`\pi_p(T) \le C` has a regular dominating probability measure.
+* {forward}`ContinuousLinearMap.exists_isProbabilityMeasure_of_summingENorm_ne_top`: an absolutely
+  $`p`-summing operator is dominated with the constant $`\pi_p(T)`.
+* {forward}`ContinuousLinearMap.summingENorm_le_ofReal_iff_exists_isProbabilityMeasure`: the Pietsch
   domination theorem.
-* `ContinuousLinearMap.integral_norm_apply_rpow_le_of_summingENorm_le`: the integrated form
-  `∫ ‖U X‖ᵖ ≤ πₚ(U)ᵖ sup_{‖f‖ ≤ 1} ∫ |f X|ᵖ` of the summing inequality for a random vector `X`.
+* {forward}`ContinuousLinearMap.integral_norm_apply_rpow_le_of_summingENorm_le`: the integrated form
+  $`\int \|U(X)\|^p \le \pi_p(U)^p \sup_{\|f\| \le 1} \int |f(X)|^p` of the summing inequality for a
+  random vector $`X`.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Theorem 8.2.8.
-* J. Diestel, H. Jarchow and A. Tonge, *Absolutely Summing Operators*, Theorem 2.12.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Theorem 8.2.8.
+* J. Diestel, H. Jarchow and A. Tonge, _Absolutely Summing Operators_, Theorem 2.12.
 -/
 
 public section
@@ -86,8 +91,9 @@ private theorem norm_le_one_of_mem_dualBall (f : dualBall 𝕜 E) :
     ‖WeakDual.toStrongDual (f : WeakDual 𝕜 E)‖ ≤ 1 :=
   mem_closedBall_zero_iff.mp f.property
 
-/-- **Pietsch domination**, the easy direction: if `‖T x‖ ≤ C (∫ |f x|ᵖ dν(f))^(1/p)` for a
-probability measure `ν` on the dual unit ball, then `πₚ(T) ≤ C`. -/
+/-- *Pietsch domination*, the easy direction: if
+$`\|T(x)\| \le C \left(\int |f(x)|^p \, d\nu(f)\right)^{1/p}` for a probability measure {lean}`ν` on
+the dual unit ball, then $`\pi_p(T) \le C`. -/
 theorem summingENorm_le_ofReal_of_norm_le_integral [MeasurableSpace (WeakDual 𝕜 E)]
     [OpensMeasurableSpace (WeakDual 𝕜 E)]
     (hp : p ≠ ∞) {T : E →L[𝕜] F} {C : ℝ} (hC : 0 ≤ C)
@@ -132,7 +138,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
 /-- The summing inequality rules out a nonnegative combination of the functions
-`f ↦ ‖T x‖ ^ p - C ^ p * ‖f x‖ ^ p` that is bounded below on the dual ball by some `δ > 0`. -/
+$`f \mapsto \|T(x)\|^p - C^p \|f(x)\|^p` that is bounded below on the dual ball by some
+$`\delta > 0`. -/
 private theorem exists_sum_lt_of_summingENorm_le (hp : p ≠ ∞) {T : E →L[𝕜] F} {C : ℝ}
     (hC : 0 ≤ C) (hT : T.summingENorm p ≤ ENNReal.ofReal C) (w : E →₀ ℝ) (hw : ∀ x, 0 ≤ w x)
     {δ : ℝ} (hδ : 0 < δ) :
@@ -191,9 +198,9 @@ private theorem exists_sum_lt_of_summingENorm_le (hp : p ≠ ∞) {T : E →L[�
   rw [Real.rpow_le_rpow_iff (hAδ.trans (by linarith)) hAδ (by positivity)] at hsum
   linarith
 
-/-- A Hahn–Banach separation in `C(B, ℝ)` gives a continuous linear functional `L` on the
-continuous functions on the dual ball that is negative on the constant `1`, nonpositive on
-nonnegative functions, and satisfies `‖T x‖ ^ p * L 1 ≥ C ^ p * L (f ↦ ‖f x‖ ^ p)`. -/
+/-- A Hahn–Banach separation in $`C(B, \mathbb{R})` gives a continuous linear functional $`L` on the
+continuous functions on the dual ball that is negative on the constant $`1`, nonpositive on
+nonnegative functions, and satisfies $`\|T(x)\|^p L(1) \ge C^p L(f \mapsto \|f(x)\|^p)`. -/
 private theorem exists_separating_functional (hp : p ≠ ∞) {T : E →L[𝕜] F} {C : ℝ} (hC : 0 ≤ C)
     (hT : T.summingENorm p ≤ ENNReal.ofReal C) :
     ∃ L : StrongDual ℝ C(dualBall 𝕜 E, ℝ), L 1 < 0 ∧ (∀ h, 0 ≤ h → L h ≤ 0) ∧
@@ -227,9 +234,9 @@ private theorem exists_separating_functional (hp : p ≠ ∞) {T : E →L[𝕜] 
     Finsupp.linearCombination_single, one_smul, map_sub, map_smul, smul_eq_mul,
     sub_nonneg] using hgx
 
-/-- **Pietsch domination**, the main direction: if `πₚ(T) ≤ C` with `1 ≤ p < ∞`, there is a
-regular Borel probability measure `ν` on the weak-star compact dual unit ball such that
-`‖T x‖ ≤ C (∫ |f x|ᵖ dν(f))^(1/p)` for all `x`. -/
+/-- *Pietsch domination*, the main direction: if $`\pi_p(T) \le C` with $`1 \le p < \infty`, there
+is a regular Borel probability measure $`\nu` on the weak-star compact dual unit ball such that
+$`\|T(x)\| \le C \left(\int |f(x)|^p \, d\nu(f)\right)^{1/p}` for all $`x`. -/
 theorem exists_isProbabilityMeasure_of_summingENorm_le_ofReal [MeasurableSpace (WeakDual 𝕜 E)]
     [BorelSpace (WeakDual 𝕜 E)]
     (hp : p ≠ ∞) {T : E →L[𝕜] F} {C : ℝ} (hC : 0 ≤ C)
@@ -249,8 +256,8 @@ theorem exists_isProbabilityMeasure_of_summingENorm_le_ofReal [MeasurableSpace (
     hI, mul_div_assoc', le_div_iff_of_neg hL1]
   exact hLx x
 
-/-- An absolutely `p`-summing operator, `1 ≤ p < ∞`, is dominated by a regular Borel probability
-measure on the dual unit ball with the constant `πₚ(T)`. -/
+/-- An absolutely {lean}`p`-summing operator, $`1 \le p < \infty`, is dominated by a regular Borel
+probability measure on the dual unit ball with the constant $`\pi_p(T)`. -/
 theorem exists_isProbabilityMeasure_of_summingENorm_ne_top [MeasurableSpace (WeakDual 𝕜 E)]
     [BorelSpace (WeakDual 𝕜 E)] (hp : p ≠ ∞) {T : E →L[𝕜] F} (hT : T.summingENorm p ≠ ∞) :
     ∃ ν : Measure (WeakDual.toStrongDual ⁻¹' closedBall (0 : StrongDual 𝕜 E) 1),
@@ -259,9 +266,10 @@ theorem exists_isProbabilityMeasure_of_summingENorm_ne_top [MeasurableSpace (Wea
   exists_isProbabilityMeasure_of_summingENorm_le_ofReal hp ENNReal.toReal_nonneg
     (ENNReal.ofReal_toReal hT).ge
 
-/-- **Pietsch domination theorem.** For `1 ≤ p < ∞` and `C ≥ 0`, an operator satisfies
-`πₚ(T) ≤ C` if and only if there is a regular Borel probability measure `ν` on the weak-star
-compact dual unit ball with `‖T x‖ ≤ C (∫ |f x|ᵖ dν(f))^(1/p)` for all `x`. -/
+/-- *Pietsch domination theorem.* For $`1 \le p < \infty` and $`C \ge 0`, an operator satisfies
+$`\pi_p(T) \le C` if and only if there is a regular Borel probability measure $`\nu` on the
+weak-star compact dual unit ball with $`\|T(x)\| \le C \left(\int |f(x)|^p \, d\nu(f)\right)^{1/p}`
+for all $`x`. -/
 theorem summingENorm_le_ofReal_iff_exists_isProbabilityMeasure
     [MeasurableSpace (WeakDual 𝕜 E)] [BorelSpace (WeakDual 𝕜 E)]
     (hp : p ≠ ∞) {T : E →L[𝕜] F} {C : ℝ} (hC : 0 ≤ C) :
@@ -297,10 +305,11 @@ private theorem measurable_apply_dualBall [MeasurableSpace (WeakDual 𝕜 E)]
       (fun x ↦ (WeakDual.continuous_eval continuous_subtypeVal (x : E)).measurable)
   exact hev.comp ((hX.measurable.subtype_mk (h := Set.mem_range_self)).prodMap measurable_id)
 
-/-- **Pietsch domination, integrated form.** If `πₚ(U) ≤ C` with `1 ≤ p < ∞`, then for every
-`p`-integrable random vector `X` in `E` whose scalar observables satisfy
-`∫ |f (X ω)|ᵖ dμ ≤ M` for all functionals `‖f‖ ≤ 1`, one has `∫ ‖U (X ω)‖ᵖ dμ ≤ Cᵖ M`. This
-extends the defining inequality of `πₚ` from finite families to arbitrary distributions. -/
+/-- *Pietsch domination, integrated form.* If $`\pi_p(U) \le C` with $`1 \le p < \infty`, then for
+every {lean}`p`-integrable random vector {lean}`X` in {lean}`E` whose scalar observables satisfy
+$`\int |f(X(\omega))|^p \, d\mu \le M` for all functionals $`\|f\| \le 1`, one has
+$`\int \|U(X(\omega))\|^p \, d\mu \le C^p M`. This extends the defining inequality of $`\pi_p` from
+finite families to arbitrary distributions. -/
 theorem integral_norm_apply_rpow_le_of_summingENorm_le (hp : p ≠ ∞) {U : E →L[𝕜] F} {C : ℝ}
     (hC : 0 ≤ C) (hU : U.summingENorm p ≤ ENNReal.ofReal C) {X : Ω → E} (hX : MemLp X p μ)
     {M : ℝ} (hM : ∀ f : StrongDual 𝕜 E, ‖f‖ ≤ 1 → ∫ ω, ‖f (X ω)‖ ^ p.toReal ∂μ ≤ M) :

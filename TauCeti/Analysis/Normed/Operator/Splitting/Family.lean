@@ -10,29 +10,32 @@ public import TauCeti.Analysis.Normed.Operator.Splitting.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates for families of split kernels
 
-If `A x` paired with a fixed coordinate `q` is invertible, then `q` identifies
-`ker (A x)` with a fixed space `G`. These identifications are continuous on the
-actual kernel locus in `X × E`, not just fibrewise. The inverse parametrization
-is `ContinuousLinearMap.kerSection`; it has the regularity of the operator family.
+If $`A(x)` paired with a fixed coordinate $`q` is invertible, then $`q` identifies
+$`\ker(A(x))` with a fixed space $`G`. These identifications are continuous on the
+actual kernel locus in $`X \times E`, not just fibrewise. The inverse parametrization
+is {name}`ContinuousLinearMap.kerSection`; it has the regularity of the operator family.
 
 This gives local product charts for kernels of surjective operator families. Between
-finite-dimensional spaces, projections onto the range and the kernel of `A x₀` always give such
-coordinates near `x₀` (`ContinuousLinearMap.exists_isOpen_isInvertible_prod_comp`), with an
-inverse depending continuously on `x` for a continuous family
-(`ContinuousLinearMap.exists_isOpen_continuousOn_inverse_prod_comp`).
-For stabilized Fredholm operators the model `G` is finite dimensional, so these
-charts are the local input for the determinant bundle construction. For a stabilizer `V` of the
-target, the normalized right inverse of `A x + inclusion_V` likewise has the regularity of the
-family (`ContinuousLinearMap.contDiffAt_kerSection_coprod`), and so does its `V`-component
-(`ContinuousLinearMap.contDiffAt_snd_comp_kerSection_coprod`); where `V` is complementary to the
-range, that component is the projection onto `V` along the range.
+finite-dimensional spaces, projections onto the range and the kernel of $`A x_0` always give such
+coordinates near $`x_0` ({forward}`ContinuousLinearMap.exists_isOpen_isInvertible_prod_comp`), with
+an inverse depending continuously on $`x` for a continuous family
+({forward}`ContinuousLinearMap.exists_isOpen_continuousOn_inverse_prod_comp`). For stabilized
+Fredholm operators the model $`G` is finite dimensional, so these charts are the local input for the
+determinant bundle construction. For a stabilizer $`V` of the target, the normalized right inverse
+of $`A(x) + \operatorname{inclusion}_V` likewise has the regularity of the family
+({forward}`ContinuousLinearMap.contDiffAt_kerSection_coprod`), and so does its $`V`-component
+({forward}`ContinuousLinearMap.contDiffAt_snd_comp_kerSection_coprod`); where $`V` is complementary
+to the range, that component is the projection onto $`V` along the range.
 
 The construction uses Mathlib's smooth inversion of bounded operators and the
-fixed-operator kernel section from `Splitting.Basic`.
+fixed-operator kernel section from {module}`TauCeti.Analysis.Normed.Operator.Splitting.Basic`.
 -/
 
 public section
@@ -79,8 +82,8 @@ section Stabilizer
 
 variable {V : Submodule 𝕜 F} [CompleteSpace V] {q : (E × V) →L[𝕜] G}
 
-/-- The normalized right inverse of `T x + inclusion_V` is continuous at every parameter where
-the family is continuous and the pairing with `q` is invertible. -/
+/-- The normalized right inverse of $`T(x) + \operatorname{inclusion}_V` is continuous at every
+parameter where the family is continuous and the pairing with {lean}`q` is invertible. -/
 theorem continuousAt_kerSection_coprod {X : Type*} [TopologicalSpace X]
     {T : X → E →L[𝕜] F} {x : X} (hT : ContinuousAt T x)
     (hinv : (((T x).coprod V.subtypeL).prod q).IsInvertible) :
@@ -88,16 +91,17 @@ theorem continuousAt_kerSection_coprod {X : Type*} [TopologicalSpace X]
   continuousAt_const.kerSection (hT.continuousLinearMapCoprod continuousAt_const)
     (isInvertible_prod_comm.mp hinv)
 
-/-- The stabilizer component of the normalized right inverse of `T x + inclusion_V` is continuous
-at every parameter where the family is continuous and the pairing with `q` is invertible. -/
+/-- The stabilizer component of the normalized right inverse of $`T(x) + \operatorname{inclusion}_V`
+is continuous at every parameter where the family is continuous and the pairing with {lean}`q` is
+invertible. -/
 theorem continuousAt_snd_comp_kerSection_coprod {X : Type*} [TopologicalSpace X]
     {T : X → E →L[𝕜] F} {x : X} (hT : ContinuousAt T x)
     (hinv : (((T x).coprod V.subtypeL).prod q).IsInvertible) :
     ContinuousAt (fun y ↦ snd 𝕜 E V ∘L q.kerSection ((T y).coprod V.subtypeL)) x :=
   continuousAt_const.clm_comp (continuousAt_kerSection_coprod hT hinv)
 
-/-- The normalized right inverse of `T x + inclusion_V` has the regularity of the operator family,
-at every parameter where the pairing with `q` is invertible. -/
+/-- The normalized right inverse of $`T(x) + \operatorname{inclusion}_V` has the regularity of the
+operator family, at every parameter where the pairing with {lean}`q` is invertible. -/
 theorem contDiffAt_kerSection_coprod {X : Type*} [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] {T : X → E →L[𝕜] F} {x : X} {n : ℕ∞ω} (hT : ContDiffAt 𝕜 n T x)
     (hinv : (((T x).coprod V.subtypeL).prod q).IsInvertible) :
@@ -105,8 +109,9 @@ theorem contDiffAt_kerSection_coprod {X : Type*} [NormedAddCommGroup X]
   contDiffAt_const.kerSection (hT.continuousLinearMapCoprod contDiffAt_const)
     (isInvertible_prod_comm.mp hinv)
 
-/-- The stabilizer component of the normalized right inverse of `T x + inclusion_V` has the
-regularity of the operator family, at every parameter where the pairing with `q` is invertible. -/
+/-- The stabilizer component of the normalized right inverse of $`T(x) + \operatorname{inclusion}_V`
+has the regularity of the operator family, at every parameter where the pairing with {lean}`q` is
+invertible. -/
 theorem contDiffAt_snd_comp_kerSection_coprod {X : Type*} [NormedAddCommGroup X]
     [NormedSpace 𝕜 X] {T : X → E →L[𝕜] F} {x : X} {n : ℕ∞ω} (hT : ContDiffAt 𝕜 n T x)
     (hinv : (((T x).coprod V.subtypeL).prod q).IsInvertible) :
@@ -131,7 +136,7 @@ theorem continuous_kerSection (hA : Continuous A) (h : ∀ x, ((A x).prod q).IsI
   hA.kerSection continuous_const h
 
 /-- Product coordinates on the actual kernel locus, with its subspace topology.
-The base coordinate is unchanged, and the fibre coordinate is the fixed map `q`. -/
+The base coordinate is unchanged, and the fibre coordinate is the fixed map {lean}`q`. -/
 noncomputable def kernelHomeomorph (A : X → E →L[𝕜] F) (q : E →L[𝕜] G)
     (hA : Continuous A) (h : ∀ x, ((A x).prod q).IsInvertible) :
     {p : X × E | A p.1 p.2 = 0} ≃ₜ X × G where
@@ -158,7 +163,7 @@ theorem coe_kernelHomeomorph_symm_apply (hA : Continuous A)
   (rfl)
 
 /-- On an overlap, changing the complementary coordinate acts by the bounded linear map
-`q' ∘ kerSection (A x) q` on the fibre, with no change of base point. -/
+$`q' \circ \operatorname{kerSection}(A(x), q)` on the fibre, with no change of base point. -/
 theorem kernelHomeomorph_change_apply {G' : Type*}
     [NormedAddCommGroup G'] [NormedSpace 𝕜 G'] {q' : E →L[𝕜] G'}
     (hA : Continuous A) (h : ∀ x, ((A x).prod q).IsInvertible)
@@ -188,9 +193,9 @@ variable {𝕜 E F X : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [FiniteDimensional 𝕜 F]
   [TopologicalSpace X] {A : X → E →L[𝕜] F}
 
-/-- Splitting coordinates for a family of operators between finite-dimensional spaces: a
-continuous projection `p` onto `range (A x₀)` and a continuous projection `q` onto
-`ker (A x₀)` such that the pair `(p ∘ A x, q)` is invertible on an open neighbourhood of `x₀`. -/
+/-- Splitting coordinates for a family of operators between finite-dimensional spaces: a continuous
+projection $`p` onto {lean}`range (A x₀)` and a continuous projection $`q` onto $`\ker(A(x_0))` such
+that the pair $`(p \circ A x, q)` is invertible on an open neighbourhood of {lean}`x₀`. -/
 theorem exists_isOpen_isInvertible_prod_comp {x₀ : X} (hA : ContinuousAt A x₀) :
     ∃ p : F →L[𝕜] (A x₀).range, (∀ y : (A x₀).range, p y = y) ∧
       ∃ q : E →L[𝕜] (A x₀).ker, (∀ v : (A x₀).ker, q v = v) ∧
@@ -212,10 +217,11 @@ theorem exists_isOpen_isInvertible_prod_comp {x₀ : X} (hA : ContinuousAt A x�
       simp [e, LinearEquiv.coe_toContinuousLinearEquiv', LinearEquiv.ofBijective_apply]
   exact ⟨p, hp, q, hq, exists_isOpen_isInvertible_prod (continuousAt_const.clm_comp hA) ⟨e, he⟩⟩
 
-/-- Splitting coordinates for a continuous family of operators between finite-dimensional
-spaces, with a continuous inverse: a continuous projection `p` onto `range (A x₀)` and a
-continuous projection `q` onto `ker (A x₀)` such that, on an open neighbourhood `U ⊆ s` of `x₀`,
-the pair `(p ∘ A x, q)` is invertible and its inverse depends continuously on `x`. -/
+/-- Splitting coordinates for a continuous family of operators between finite-dimensional spaces,
+with a continuous inverse: a continuous projection $`p` onto {lean}`range (A x₀)` and a continuous
+projection $`q` onto $`\ker(A(x_0))` such that, on an open neighbourhood $`U \subseteq s` of
+{lean}`x₀`, the pair $`(p \circ A x, q)` is invertible and its inverse depends continuously on $`x`.
+-/
 theorem exists_isOpen_continuousOn_inverse_prod_comp {s : Set X} {x₀ : X}
     (hA : ContinuousOn A s) (hs : IsOpen s) (hx₀ : x₀ ∈ s) :
     ∃ p : F →L[𝕜] (A x₀).range, (∀ y : (A x₀).range, p y = y) ∧

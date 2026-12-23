@@ -10,42 +10,50 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.SchurComplement
 import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative bounds for block operators and their Schur complements
 
-Let `M = ((A.coprod B).prod (C.coprod D)) : E₁ × E₂ → F₁ × F₂` be a `2 × 2` block operator
-between normed spaces whose upper left block `A : E₁ ≃L[𝕜] F₁` is invertible, with Schur complement
-`S = D - C A⁻¹ B` (`ContinuousLinearEquiv.schurComplement`). Bounds for `S` and bounds for `M` are
-equivalent, with explicit constants depending only on `‖A⁻¹‖`, `‖B‖` and `‖C‖`. With
-`a = ‖A⁻¹‖`, `b = ‖B‖`, `c = ‖C‖`, and the norm `‖(x₁, x₂)‖ = max ‖x₁‖ ‖x₂‖` on products:
+Let
+$`M = \operatorname{prod}(\operatorname{coprod}(A, B), \operatorname{coprod}(C, D)) : E_1 \times E_2 \to F_1 \times F_2`
+be a $`2 \times 2` block operator between normed spaces whose upper left block $`A`, a continuous
+$`\Bbbk`-linear equivalence from $`E_1` to $`F_1`, is invertible, with Schur complement
+$`S = D - C A^{-1} B` ({name}`ContinuousLinearEquiv.schurComplement`). Bounds for $`S` and bounds
+for $`M` are equivalent, with explicit constants depending only on $`\|A^{-1}\|`, $`\|B\|` and
+$`\|C\|`. With $`a = \|A^{-1}\|`, $`b = \|B\|`, $`c = \|C\|`, and the norm
+$`\|(x_1, x_2)\| = \max \|x_1\| \|x_2\|` on products:
 
-* **A priori estimates.** If `‖z‖ ≤ s ‖S z‖` for all `z`, then
-  `‖x‖ ≤ (a + s) (1 + a b) (1 + a c) ‖M x‖` for all `x`
-  (`ContinuousLinearEquiv.antilipschitzWith_coprod_prod_coprod`). Conversely an estimate
-  `‖x‖ ≤ k ‖M x‖` restricts to `‖z‖ ≤ k ‖S z‖`
-  (`ContinuousLinearEquiv.antilipschitzWith_schurComplement`), by testing it on the graph
-  `(-A⁻¹ B z, z)`, which `M` sends to `(0, S z)`.
-* **Right inverses.** A right inverse `Q` of `S` yields the right inverse
-  `y ↦ (A⁻¹ (y₁ - B Q z), Q z)`, `z = y₂ - C A⁻¹ y₁`, of `M`, of norm at most
-  `(a + ‖Q‖) (1 + a b) (1 + a c)` (`ContinuousLinearEquiv.exists_rightInverse_coprod_prod_coprod`).
-  Conversely a right inverse `R` of `M` yields the right inverse `z ↦ (R (0, z)).2` of `S`, of norm
-  at most `‖R‖` (`ContinuousLinearEquiv.exists_rightInverse_schurComplement`).
+* *A priori estimates.* If $`\|z\| \le s \|S z\|` for all $`z`, then
+  $`\|x\| \le (a + s) (1 + a b) (1 + a c) \|M x\|` for all $`x`
+  ({forward}`ContinuousLinearEquiv.antilipschitzWith_coprod_prod_coprod`). Conversely an estimate
+  $`\|x\| \le k \|M x\|` restricts to $`\|z\| \le k \|S z\|`
+  ({forward}`ContinuousLinearEquiv.antilipschitzWith_schurComplement`), by testing it on the graph
+  $`(-A^{-1} B z, z)`, which $`M` sends to $`(0, S z)`.
+* *Right inverses.* A right inverse $`Q` of $`S` yields the right inverse
+  $`y \mapsto (A^{-1}(y_1 - B Q z), Q z)`, $`z = y_2 - C A^{-1} y_1`, of $`M`, of norm at most
+  $`(a + \|Q\|) (1 + a b) (1 + a c)`
+  ({forward}`ContinuousLinearEquiv.exists_rightInverse_coprod_prod_coprod`). Conversely a right
+  inverse $`R` of $`M` yields the right inverse $`z \mapsto (R(0, z))_2` of $`S`, of norm at most
+  $`\|R\|` ({forward}`ContinuousLinearEquiv.exists_rightInverse_schurComplement`).
 
-* **Variation.** Two Schur complements differ by at most
-  `‖D - D'‖ + ‖C - C'‖ a b + ‖C'‖ a' ‖A - A'‖ a b + ‖C'‖ a' ‖B - B'‖`, with `a' = ‖A'⁻¹‖`
-  (`ContinuousLinearEquiv.norm_schurComplement_sub_schurComplement_le`). This bounds the variation
-  of the Schur complement of a family of block operators by the variation of its blocks, as long
-  as the inverses of the upper left blocks stay bounded.
+* *Variation.* Two Schur complements differ by at most
+  $`\|D - D'\| + \|C - C'\| a b + \|C'\| a' \|A - A'\| a b + \|C'\| a' \|B - B'\|`, with
+  $`a' = \|A'^{-1}\|`
+  ({forward}`ContinuousLinearEquiv.norm_schurComplement_sub_schurComplement_le`). This bounds the
+  variation of the Schur complement of a family of block operators by the variation of its blocks,
+  as long as the inverses of the upper left blocks stay bounded.
 
-* **Continuity.** For families of blocks continuous on a set of parameters, the block operators
-  (`ContinuousOn.clm_coprod_prod_coprod`) and, when the upper left blocks are invertible, the
-  Schur complements (`ContinuousOn.continuousLinearEquiv_schurComplement`) are continuous on that
-  set.
+* *Continuity.* For families of blocks continuous on a set of parameters, the block operators
+  ({forward}`ContinuousOn.clm_coprod_prod_coprod`) and, when the upper left blocks are invertible,
+  the Schur complements ({forward}`ContinuousOn.continuousLinearEquiv_schurComplement`) are
+  continuous on that set.
 
-In an adiabatic or Lyapunov–Schmidt reduction, where `A` is a uniformly invertible fast block and
-`S` the slow operator, these transfer uniform estimates for the slow operator to the full
-operator and back, with constants that stay bounded whenever `‖A⁻¹‖`, `‖B‖` and `‖C‖` do.
+In an adiabatic or Lyapunov–Schmidt reduction, where $`A` is a uniformly invertible fast block and
+$`S` the slow operator, these transfer uniform estimates for the slow operator to the full operator
+and back, with constants that stay bounded whenever $`\|A^{-1}\|`, $`\|B\|` and $`\|C\|` do.
 -/
 
 public section
@@ -61,8 +69,8 @@ variable {𝕜 E₁ E₂ F₁ F₂ : Type*} [NontriviallyNormedField 𝕜]
 
 variable (A : E₁ ≃L[𝕜] F₁) (B : E₂ →L[𝕜] F₁) (C : E₁ →L[𝕜] F₂) (D : E₂ →L[𝕜] F₂)
 
-/-- The remaining right-hand side `y₂ - C A⁻¹ y₁` of the Schur complement equation `M x = y` is
-bounded by `(1 + ‖A⁻¹‖ ‖C‖) ‖y‖`. -/
+/-- The remaining right-hand side $`y_2 - C A^{-1} y_1` of the Schur complement equation $`M x = y`
+is bounded by $`(1 + \|A^{-1}\| \|C\|) \|y\|`. -/
 theorem norm_snd_sub_apply_symm_fst_le (y : F₁ × F₂) :
     ‖y.2 - C (A.symm y.1)‖ ≤ (1 + ‖(A.symm : F₁ →L[𝕜] E₁)‖ * ‖C‖) * ‖y‖ := by
   calc ‖y.2 - C (A.symm y.1)‖ ≤ ‖y‖ + ‖C‖ * (‖(A.symm : F₁ →L[𝕜] E₁)‖ * ‖y‖) :=
@@ -71,14 +79,15 @@ theorem norm_snd_sub_apply_symm_fst_le (y : F₁ × F₂) :
     _ = (1 + ‖(A.symm : F₁ →L[𝕜] E₁)‖ * ‖C‖) * ‖y‖ := by ring
 
 omit [NormedSpace 𝕜 F₂] in
-/-- The fast component `A⁻¹ (y₁ - B v)` of a solution of `M x = y` with slow component `v` is
-bounded by `‖A⁻¹‖ (‖y‖ + ‖B‖ ‖v‖)`. -/
+/-- The fast component $`A^{-1}(y_1 - B v)` of a solution of $`M x = y` with slow component
+{lean}`v` is bounded by $`\|A^{-1}\| (\|y\| + \|B\| \|v\|)`. -/
 theorem norm_symm_fst_sub_apply_le (y : F₁ × F₂) (v : E₂) :
     ‖A.symm (y.1 - B v)‖ ≤ ‖(A.symm : F₁ →L[𝕜] E₁)‖ * (‖y‖ + ‖B‖ * ‖v‖) :=
   (A.symm : F₁ →L[𝕜] E₁).le_opNorm_of_le (norm_sub_le_of_le (norm_fst_le y) (B.le_opNorm v))
 
-/-- The common estimate behind the a priori bound and the right inverse: if `x₁ = A⁻¹ (y₁ - B x₂)`
-and `‖x₂‖ ≤ s ‖y₂ - C A⁻¹ y₁‖`, then `‖x‖ ≤ (a + s) (1 + a b) (1 + a c) ‖y‖`. -/
+/-- The common estimate behind the a priori bound and the right inverse: if
+$`x_1 = A^{-1}(y_1 - B x_2)` and $`\|x_2\| \le s \|y_2 - C A^{-1} y_1\|`, then
+$`\|x\| \le (a + s) (1 + a b) (1 + a c) \|y\|`. -/
 private theorem norm_le_of_eq_of_norm_snd_le {s : ℝ} (hs : 0 ≤ s) {x : E₁ × E₂} {y : F₁ × F₂}
     (h₁ : x.1 = A.symm (y.1 - B x.2)) (h₂ : ‖x.2‖ ≤ s * ‖y.2 - C (A.symm y.1)‖) :
     ‖x‖ ≤ (‖(A.symm : F₁ →L[𝕜] E₁)‖ + s) * (1 + ‖(A.symm : F₁ →L[𝕜] E₁)‖ * ‖B‖) *
@@ -96,9 +105,9 @@ private theorem norm_le_of_eq_of_norm_snd_le {s : ℝ} (hs : 0 ≤ s) {x : E₁ 
   · have : 0 ≤ (a * (1 + a * ‖B‖) + s * (a * ‖B‖)) * (1 + a * ‖C‖) * ‖y‖ := by positivity
     nlinarith
 
-/-- **A priori estimate from the Schur complement.** If the Schur complement `S = D - C A⁻¹ B`
-satisfies `‖z‖ ≤ s ‖S z‖`, then the block operator satisfies
-`‖x‖ ≤ (‖A⁻¹‖ + s) (1 + ‖A⁻¹‖ ‖B‖) (1 + ‖A⁻¹‖ ‖C‖) ‖M x‖`. -/
+/-- *A priori estimate from the Schur complement.* If the Schur complement $`S = D - C A^{-1} B`
+satisfies $`\|z\| \le s \|S z\|`, then the block operator satisfies
+$`\|x\| \le (\|A^{-1}\| + s) (1 + \|A^{-1}\| \|B\|) (1 + \|A^{-1}\| \|C\|) \|M x\|`. -/
 theorem antilipschitzWith_coprod_prod_coprod {s : ℝ≥0}
     (hS : AntilipschitzWith s (A.schurComplement B C D)) :
     AntilipschitzWith ((‖(A.symm : F₁ →L[𝕜] E₁)‖₊ + s) *
@@ -110,8 +119,9 @@ theorem antilipschitzWith_coprod_prod_coprod {s : ℝ≥0}
   rw [h₂] at h
   simpa using norm_le_of_eq_of_norm_snd_le A B C s.val_nonneg h₁ h
 
-/-- **A priori estimate for the Schur complement.** An estimate `‖x‖ ≤ k ‖M x‖` for the block
-operator restricts to the estimate `‖z‖ ≤ k ‖S z‖` for its Schur complement `S = D - C A⁻¹ B`. -/
+/-- *A priori estimate for the Schur complement.* An estimate $`\|x\| \le k \|M x\|` for the block
+operator restricts to the estimate $`\|z\| \le k \|S z\|` for its Schur complement
+$`S = D - C A^{-1} B`. -/
 theorem antilipschitzWith_schurComplement {k : ℝ≥0}
     (hM : AntilipschitzWith k (((A : E₁ →L[𝕜] F₁).coprod B).prod (C.coprod D))) :
     AntilipschitzWith k (A.schurComplement B C D) := by
@@ -124,9 +134,9 @@ theorem antilipschitzWith_schurComplement {k : ℝ≥0}
       hM.le_mul_norm (_root_.map_zero _) _
     _ = k * ‖A.schurComplement B C D z‖ := by simp [hx]
 
-/-- **Right inverse from the Schur complement.** A right inverse `Q` of the Schur complement
-`S = D - C A⁻¹ B` yields a right inverse of the block operator, of norm at most
-`(‖A⁻¹‖ + ‖Q‖) (1 + ‖A⁻¹‖ ‖B‖) (1 + ‖A⁻¹‖ ‖C‖)`. -/
+/-- *Right inverse from the Schur complement.* A right inverse {lean}`Q` of the Schur complement
+$`S = D - C A^{-1} B` yields a right inverse of the block operator, of norm at most
+$`(\|A^{-1}\| + \|Q\|) (1 + \|A^{-1}\| \|B\|) (1 + \|A^{-1}\| \|C\|)`. -/
 theorem exists_rightInverse_coprod_prod_coprod {Q : F₂ →L[𝕜] E₂}
     (hQ : A.schurComplement B C D ∘L Q = .id 𝕜 F₂) :
     ∃ R : F₁ × F₂ →L[𝕜] E₁ × E₂,
@@ -144,9 +154,9 @@ theorem exists_rightInverse_coprod_prod_coprod {Q : F₂ →L[𝕜] E₂}
   · refine norm_le_of_eq_of_norm_snd_le A B C (norm_nonneg Q) (by simp) ?_
     simpa [hz] using Q.le_opNorm (z y)
 
-/-- **Right inverse of the Schur complement.** A right inverse `R` of the block operator yields
-the right inverse `z ↦ (R (0, z)).2` of its Schur complement `S = D - C A⁻¹ B`, of norm at most
-`‖R‖`. -/
+/-- *Right inverse of the Schur complement.* A right inverse {lean}`R` of the block operator yields
+the right inverse $`z \mapsto (R(0, z))_2` of its Schur complement $`S = D - C A^{-1} B`, of norm at
+most $`\|R\|`. -/
 theorem exists_rightInverse_schurComplement {R : F₁ × F₂ →L[𝕜] E₁ × E₂}
     (hR : ((A : E₁ →L[𝕜] F₁).coprod B).prod (C.coprod D) ∘L R = .id 𝕜 (F₁ × F₂)) :
     ∃ Q : F₂ →L[𝕜] E₂, A.schurComplement B C D ∘L Q = .id 𝕜 F₂ ∧ ‖Q‖ ≤ ‖R‖ := by
@@ -158,11 +168,13 @@ theorem exists_rightInverse_schurComplement {R : F₁ × F₂ →L[𝕜] E₁ ×
       _ ≤ ‖R‖ * ‖((0, v) : F₁ × F₂)‖ := R.le_opNorm _
       _ = ‖R‖ * ‖v‖ := by simp
 
-/-- **Variation of the Schur complement.** For block operators `(A B; C D)` and `(A' B'; C' D')`
-with invertible upper left blocks, the Schur complements `S` and `S'` satisfy
+/-- *Variation of the Schur complement.* For block operators
+$`\begin{pmatrix} A & B \\ C & D \end{pmatrix}` and
+$`\begin{pmatrix} A' & B' \\ C' & D' \end{pmatrix}` with invertible upper left blocks, the Schur
+complements $`S` and $`S'` satisfy
 
-`‖S - S'‖ ≤
-  ‖D - D'‖ + ‖C - C'‖ ‖A⁻¹‖ ‖B‖ + ‖C'‖ ‖A'⁻¹‖ ‖A - A'‖ ‖A⁻¹‖ ‖B‖ + ‖C'‖ ‖A'⁻¹‖ ‖B - B'‖`. -/
+$`\|S - S'\| \le \|D - D'\| + \|C - C'\| \|A^{-1}\| \|B\| + \|C'\| \|A'^{-1}\| \|A - A'\| \|A^{-1}\| \|B\| + \|C'\| \|A'^{-1}\| \|B - B'\|`.
+-/
 theorem norm_schurComplement_sub_schurComplement_le (A' : E₁ ≃L[𝕜] F₁) (B' : E₂ →L[𝕜] F₁)
     (C' : E₁ →L[𝕜] F₂) (D' : E₂ →L[𝕜] F₂) :
     ‖A.schurComplement B C D - A'.schurComplement B' C' D'‖ ≤
@@ -195,8 +207,8 @@ variable {𝕜 E₁ E₂ F₁ F₂ X : Type*} [NontriviallyNormedField 𝕜]
   [TopologicalSpace X] {s : Set X} {B : X → E₂ →L[𝕜] F₁} {C : X → E₁ →L[𝕜] F₂}
   {D : X → E₂ →L[𝕜] F₂}
 
-/-- The block operators `(A x B x; C x D x)` of families of blocks continuous on `s` form a family
-continuous on `s`. -/
+/-- The block operators $`\begin{pmatrix} A(x) & B(x) \\ C(x) & D(x) \end{pmatrix}` of families of
+blocks continuous on {lean}`s` form a family continuous on {lean}`s`. -/
 theorem ContinuousOn.clm_coprod_prod_coprod {A : X → E₁ →L[𝕜] F₁} (hA : ContinuousOn A s)
     (hB : ContinuousOn B s) (hC : ContinuousOn C s) (hD : ContinuousOn D s) :
     ContinuousOn (fun x ↦ ((A x).coprod (B x)).prod ((C x).coprod (D x))) s :=
@@ -204,8 +216,8 @@ theorem ContinuousOn.clm_coprod_prod_coprod {A : X → E₁ →L[𝕜] F₁} (hA
     (((coprodEquivL 𝕜).continuous.comp_continuousOn (hA.prodMk hB)).prodMk
       ((coprodEquivL 𝕜).continuous.comp_continuousOn (hC.prodMk hD)))
 
-/-- The Schur complements `D x - C x (A x)⁻¹ B x` of families of blocks continuous on `s`, with
-invertible upper left blocks `A x`, form a family continuous on `s`. -/
+/-- The Schur complements $`D x - C x (A x)^{-1} B x` of families of blocks continuous on {lean}`s`,
+with invertible upper left blocks {lean}`A x`, form a family continuous on {lean}`s`. -/
 theorem ContinuousOn.continuousLinearEquiv_schurComplement {A : X → E₁ ≃L[𝕜] F₁}
     (hA : ContinuousOn (fun x ↦ (A x : E₁ →L[𝕜] F₁)) s) (hB : ContinuousOn B s)
     (hC : ContinuousOn C s) (hD : ContinuousOn D s) :

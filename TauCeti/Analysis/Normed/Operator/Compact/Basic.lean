@@ -11,6 +11,9 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Topology.MetricSpace.Cover
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compact operators on quotients and bounded sequences
@@ -23,44 +26,46 @@ quotient by a submodule of its kernel, and characterizes compact operators into 
 total boundedness of the image of a closed ball; in particular the range of a compact operator is
 separable.
 
-The ideal property also controls perturbations that are compact only relative to an operator `T`:
-if `K T` is compact, then replacing `F` by `F + K` keeps `(F² - 1) T` compact, provided `[F, T]`
-is compact, and keeps `[F, T]` compact when `T K` is compact as well. These are the rules behind
-the compact perturbations of Fredholm modules.
+The ideal property also controls perturbations that are compact only relative to an operator $`T`:
+if $`K T` is compact, then replacing $`F` by $`F + K` keeps $`(F^2 - 1) T` compact, provided
+$`[F, T]` is compact, and keeps $`[F, T]` compact when $`T K` is compact as well. These are the
+rules behind the compact perturbations of Fredholm modules.
 
 ## Main declarations
 
-* `IsCompactOperator.mul_left`, `IsCompactOperator.mul_right`: products of a compact operator
-  with a bounded operator, on either side, are compact.
-* `ContinuousLinearMap.isCompactOperator_sub_comm`: `f - g` is compact exactly when `g - f` is.
-* `ContinuousLinearMap.isCompactOperator_add_commutator`,
-  `ContinuousLinearMap.isCompactOperator_add_mul_self_sub_one_mul`: the conditions `[F, T]` and
-  `(F² - 1) T` compact survive perturbing `F` by an operator `K` compact relative to `T`.
-* `IsCompactOperator.exists_subseq_tendsto`: a compact operator sends a bounded sequence
+* {forward}`IsCompactOperator.mul_left`, {forward}`IsCompactOperator.mul_right`: products of a
+  compact operator with a bounded operator, on either side, are compact.
+* {forward}`ContinuousLinearMap.isCompactOperator_sub_comm`: $`f - g` is compact exactly when
+  $`g - f` is.
+* {forward}`ContinuousLinearMap.isCompactOperator_add_commutator`,
+  {forward}`ContinuousLinearMap.isCompactOperator_add_mul_self_sub_one_mul`: the conditions
+  $`[F, T]` and $`(F^2 - 1) T` compact survive perturbing $`F` by an operator $`K` compact relative
+  to $`T`.
+* {forward}`IsCompactOperator.exists_subseq_tendsto`: a compact operator sends a bounded sequence
   to a sequence with a convergent subsequence.
-* `IsCompactOperator.exists_dist_lt_of_norm_le`: a compact operator cannot keep the
+* {forward}`IsCompactOperator.exists_dist_lt_of_norm_le`: a compact operator cannot keep the
   images of a bounded sequence pairwise separated.
-* `IsCompactOperator.liftQL`: the operator induced by a compact operator on a quotient by a
+* {forward}`IsCompactOperator.liftQL`: the operator induced by a compact operator on a quotient by a
   submodule of its kernel is compact.
-* `IsCompactOperator.totallyBounded_image_closedBall`: a compact operator maps closed balls to
-  totally bounded sets.
-* `IsCompactOperator.isSeparable_range`: the range of a compact operator is separable.
-* `ContinuousLinearMap.norm_mkQL_span_comp_le_of_isCover`: quotienting the target by the span of
-  the centres of an `ε`-cover of the image of the unit ball leaves an operator of norm at most
-  `‖c‖ ε`, for any scalar `c` with `1 < ‖c‖`.
-* `ContinuousLinearMap.exists_finiteDimensional_quotient_norm_le`: a compact operator becomes
-  arbitrarily small after quotienting its target by a finite-dimensional subspace.
-* `IsCompactOperator.finiteDimensional_of_norm_le_mul_norm`: a compact additive map bounded below
-  has finite-dimensional domain over a complete nontrivially normed field.
-* `isCompactOperator_iff_totallyBounded_image_closedBall`: a linear map into a complete space is
-  compact exactly when it maps a closed ball of positive radius to a totally bounded set.
-* `isCompactOperator_of_denseRange_of_forall_exists_dist_le`: an operator into a complete space
-  is compact when, for every `ε > 0`, its values on the points of norm less than `1` of a dense
-  family lie within `ε` of a totally bounded set.
+* {forward}`IsCompactOperator.totallyBounded_image_closedBall`: a compact operator maps closed balls
+  to totally bounded sets.
+* {forward}`IsCompactOperator.isSeparable_range`: the range of a compact operator is separable.
+* {forward}`ContinuousLinearMap.norm_mkQL_span_comp_le_of_isCover`: quotienting the target by the
+  span of the centres of an $`\varepsilon`-cover of the image of the unit ball leaves an operator of
+  norm at most $`\|c\| \varepsilon`, for any scalar $`c` with $`1 < \|c\|`.
+* {forward}`ContinuousLinearMap.exists_finiteDimensional_quotient_norm_le`: a compact operator
+  becomes arbitrarily small after quotienting its target by a finite-dimensional subspace.
+* {forward}`IsCompactOperator.finiteDimensional_of_norm_le_mul_norm`: a compact additive map bounded
+  below has finite-dimensional domain over a complete nontrivially normed field.
+* {forward}`isCompactOperator_iff_totallyBounded_image_closedBall`: a linear map into a complete
+  space is compact exactly when it maps a closed ball of positive radius to a totally bounded set.
+* {forward}`isCompactOperator_of_denseRange_of_forall_exists_dist_le`: an operator into a complete
+  space is compact when, for every $`\varepsilon > 0`, its values on the points of norm less than
+  $`1` of a dense family lie within $`\varepsilon` of a totally bounded set.
 
 ## References
 
-* R. Kress, *Linear Integral Equations*, Theorem 2.26.
+* R. Kress, _Linear Integral Equations_, Theorem 2.26.
 -/
 
 public section
@@ -101,7 +106,7 @@ theorem exists_subseq_tendsto [TopologicalSpace Y] [ContinuousConstSMul 𝕜₂ 
   exact ⟨y, ψ, hψ, hψy⟩
 
 /-- A compact operator cannot keep the images of a bounded sequence pairwise separated: some
-two indices `m < n` always have images within any prescribed positive distance. -/
+two indices $`m < n` always have images within any prescribed positive distance. -/
 theorem exists_dist_lt_of_norm_le [PseudoMetricSpace Y] [ContinuousConstSMul 𝕜₂ Y]
     (hK : IsCompactOperator K) (hu : ∀ n, ‖u n‖ ≤ R) {ε : ℝ} (hε : 0 < ε) :
     ∃ m n, m < n ∧ dist (K (u m)) (K (u n)) < ε := by
@@ -154,7 +159,7 @@ section Perturbation
 variable {R : Type*} [Ring R] {M : Type*} [TopologicalSpace M] [AddCommGroup M]
   [IsTopologicalAddGroup M] [Module R M]
 
-/-- If `[F, T]` is compact and so are `K T` and `T K`, then `[F + K, T]` is compact. -/
+/-- If $`[F, T]` is compact and so are $`K T` and $`T K`, then $`[F + K, T]` is compact. -/
 theorem isCompactOperator_add_commutator {F K T : M →L[R] M}
     (hc : IsCompactOperator ⇑(F * T - T * F)) (hK : IsCompactOperator ⇑(K * T))
     (hK' : IsCompactOperator ⇑(T * K)) : IsCompactOperator ⇑((F + K) * T - T * (F + K)) := by
@@ -163,7 +168,7 @@ theorem isCompactOperator_add_commutator {F K T : M →L[R] M}
   rw [e, FunLike.coe_sub, FunLike.coe_add]
   exact (hc.add hK).sub hK'
 
-/-- If `[F, T]`, `(F² - 1) T` and `K T` are compact, then `((F + K)² - 1) T` is compact. -/
+/-- If $`[F, T]`, $`(F^2 - 1) T` and $`K T` are compact, then $`((F + K)^2 - 1) T` is compact. -/
 theorem isCompactOperator_add_mul_self_sub_one_mul {F K T : M →L[R] M}
     (hc : IsCompactOperator ⇑(F * T - T * F)) (hs : IsCompactOperator ⇑((F * F - 1) * T))
     (hK : IsCompactOperator ⇑(K * T)) : IsCompactOperator ⇑(((F + K) * (F + K) - 1) * T) := by
@@ -211,7 +216,7 @@ end TotallyBounded
 
 /-- A compact additive map on a normed additive group with continuous scalar multiplication over
 a complete nontrivially normed field has finite-dimensional domain if it is bounded below by
-`‖x‖ ≤ C * ‖K x‖` (Kress, Theorem 2.26). -/
+{lean}`∀ x : E, ‖x‖ ≤ C * ‖K x‖` (Kress, Theorem 2.26). -/
 theorem IsCompactOperator.finiteDimensional_of_norm_le_mul_norm
     {𝕜 E F G : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [NormedAddCommGroup E] [Module 𝕜 E] [ContinuousSMul 𝕜 E] [SeminormedAddCommGroup F]
@@ -243,9 +248,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 open scoped NNReal in
-/-- If `N` is an `ε`-cover of the image of the closed unit ball under `T`, then quotienting the
-target by the span of `N` leaves an operator of norm at most `‖c‖ ε`, for every scalar `c` with
-`1 < ‖c‖`. -/
+/-- If {lean}`N` is an {lean}`ε`-cover of the image of the closed unit ball under {lean}`T`, then
+quotienting the target by the span of {lean}`N` leaves an operator of norm at most
+$`\|c\| \varepsilon`, for every scalar {lean}`c` with $`1 < \|c\|`. -/
 theorem norm_mkQL_span_comp_le_of_isCover (T : E →L[𝕜] F) {ε : ℝ≥0} {N : Set F}
     (hN : IsCover ε ((T : E → F) '' closedBall 0 1) N) {c : 𝕜} (hc : 1 < ‖c‖) :
     ‖(Submodule.span 𝕜 N).mkQL ∘L T‖ ≤ ‖c‖ * ε := by
@@ -288,12 +293,12 @@ open Metric Set
 variable {𝕜 E F α : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E]
   [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Compactness from approximation on a dense family.** Let `j` have dense range in `E`. If, for
-every `ε > 0`, the values `T (j a)` at the points `j a` of norm less than `1` all lie within `ε` of
-one totally bounded set, then `T` is a compact operator. This is the shape of Rellich-type
-arguments: classical functions are dense, and their values are approximated, up to an error
-controlled by the norm, by a family that is totally bounded by an Arzelà–Ascoli or
-Fréchet–Kolmogorov criterion. -/
+/-- *Compactness from approximation on a dense family.* Let {lean}`j` have dense range in {lean}`E`.
+If, for every $`\varepsilon > 0`, the values $`T(j(a))` at the points $`j(a)` of norm less than $`1`
+all lie within $`\varepsilon` of one totally bounded set, then {lean}`T` is a compact operator. This
+is the shape of Rellich-type arguments: classical functions are dense, and their values are
+approximated, up to an error controlled by the norm, by a family that is totally bounded by an
+Arzelà–Ascoli or Fréchet–Kolmogorov criterion. -/
 theorem isCompactOperator_of_denseRange_of_forall_exists_dist_le (T : E →L[𝕜] F) {j : α → E}
     (hj : DenseRange j)
     (h : ∀ ε > 0, ∃ t : Set F, TotallyBounded t ∧ ∀ a, ‖j a‖ < 1 → ∃ y ∈ t, dist (T (j a)) y ≤ ε) :

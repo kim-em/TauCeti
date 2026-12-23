@@ -9,16 +9,19 @@ public import Mathlib.Analysis.Normed.Operator.Basic
 public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting families of bounded operators to eigenspaces
 
-An operator `T` intertwining continuous linear endomorphisms `σE` and `σF` of normed spaces
-restricts to an operator `ContinuousLinearMap.restrictEigenspace` between their `μ`-eigenspaces.
-The restriction does not increase the operator norm, so restricting a continuous family of
-intertwining operators gives a continuous family (`ContinuousOn.restrictEigenspace`).
-Eigenspaces of continuous endomorphisms are closed, so the restriction of a compact operator is
-compact (`IsCompactOperator.restrictEigenspace`).
+An operator $`T` intertwining continuous linear endomorphisms $`\sigma_E` and $`\sigma_F` of normed
+spaces restricts to an operator {name}`ContinuousLinearMap.restrictEigenspace` between their
+$`\mu`-eigenspaces. The restriction does not increase the operator norm, so restricting a continuous
+family of intertwining operators gives a continuous family
+({forward}`ContinuousOn.restrictEigenspace`). Eigenspaces of continuous endomorphisms are closed, so
+the restriction of a compact operator is compact ({forward}`IsCompactOperator.restrictEigenspace`).
 -/
 
 public section
@@ -27,8 +30,9 @@ variable {𝕜 E F X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace X] {σE : E →L[𝕜] E}
   {σF : F →L[𝕜] F} {T : X → E →L[𝕜] F} {s : Set X}
 
-/-- Restricting a family of operators intertwining `σE` and `σF` to `μ`-eigenspaces preserves
-continuity: restriction does not increase the operator norm of differences. -/
+/-- Restricting a family of operators intertwining {lean}`σE` and {lean}`σF` to
+{lean}`μ`-eigenspaces preserves continuity: restriction does not increase the operator norm of
+differences. -/
 theorem ContinuousOn.restrictEigenspace (hT : ContinuousOn T s)
     (hTσ : ∀ x, (T x).comp σE = σF.comp (T x)) (μ : 𝕜) :
     ContinuousOn (fun x ↦ (T x).restrictEigenspace (hTσ x) μ) s := by
@@ -41,8 +45,8 @@ theorem ContinuousOn.restrictEigenspace (hT : ContinuousOn T s)
   rw [ContinuousWithinAt, tendsto_iff_norm_sub_tendsto_zero] at hTx ⊢
   exact squeeze_zero (fun _ ↦ norm_nonneg _) (fun y ↦ hle y x) hTx
 
-/-- The restriction of a compact operator intertwining `σE` and `σF` to `μ`-eigenspaces is
-compact, since the eigenspace of `σF` is closed. -/
+/-- The restriction of a compact operator intertwining {lean}`σE` and {lean}`σF` to
+{lean}`μ`-eigenspaces is compact, since the eigenspace of {lean}`σF` is closed. -/
 theorem IsCompactOperator.restrictEigenspace {K : E →L[𝕜] F} (hK : IsCompactOperator K)
     (hKσ : K.comp σE = σF.comp K) (μ : 𝕜) : IsCompactOperator (K.restrictEigenspace hKσ μ) := by
   -- The restriction is `K` on the eigenspace of `σE`, with values in the closed eigenspace of `σF`.
@@ -54,8 +58,8 @@ theorem IsCompactOperator.restrictEigenspace {K : E →L[𝕜] F} (hK : IsCompac
   convert hcod using 1
   exact funext fun x ↦ Subtype.ext (K.coe_restrictEigenspace_apply hKσ μ x)
 
-/-- If `B - A` is compact and `A` and `B` intertwine `σE` and `σF`, the difference of their
-restrictions to `μ`-eigenspaces is compact. -/
+/-- If $`B - A` is compact and {lean}`A` and {lean}`B` intertwine {lean}`σE` and {lean}`σF`, the
+difference of their restrictions to {lean}`μ`-eigenspaces is compact. -/
 theorem IsCompactOperator.restrictEigenspace_sub {A B : E →L[𝕜] F}
     (hK : IsCompactOperator ⇑(B - A)) (hAσ : A.comp σE = σF.comp A)
     (hBσ : B.comp σE = σF.comp B) (μ : 𝕜) :

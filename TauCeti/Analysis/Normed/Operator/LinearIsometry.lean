@@ -7,36 +7,42 @@ module
 
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import TauCeti.Topology.Algebra.SeparationQuotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence, postcomposition, and separation-quotient lifts of linear isometries
 
 A linear isometry is injective, so composing an indexed family or a pair of vectors with a linear
-isometry preserves linear independence (`LinearIsometry.linearIndependent_iff` and
-`LinearIsometry.linearIndependent_pair_iff`).
+isometry preserves linear independence ({forward}`LinearIsometry.linearIndependent_iff` and
+{forward}`LinearIsometry.linearIndependent_pair_iff`).
 
-Postcomposition by a (semilinear) isometry `i` acts pointwise on continuous linear maps, and
-its image consists precisely of the operators whose values lie in the range of `i`
-(`LinearIsometry.range_postcomp`). Consequently, if the range of `i` is closed, the
-postcomposition operator also has closed range (`LinearIsometry.isClosed_range_postcomp`).
-This lets regularity of an operator-valued map be checked after a closed isometric embedding
-of the codomain, for instance of alternating maps into multilinear maps. We also record
-submodule codomain restriction (`LinearIsometry.codRestrict`) and dense-range surjectivity for
-complete domains (`LinearIsometry.surjective_of_denseRange`, `LinearIsometry.equivOfDenseRange`).
-Precomposition with a linear isometry transfers two-sided norm bounds with the same distortion
-and positive lower scale (`LinearIsometry.exists_continuousLinearMap_of_exists`).
+Postcomposition by a (semilinear) isometry $`i` acts pointwise on continuous linear maps, and its
+image consists precisely of the operators whose values lie in the range of $`i`
+({forward}`LinearIsometry.range_postcomp`). Consequently, if the range of $`i` is closed, the
+postcomposition operator also has closed range ({forward}`LinearIsometry.isClosed_range_postcomp`).
+This lets regularity of an operator-valued map be checked after a closed isometric embedding of the
+codomain, for instance of alternating maps into multilinear maps. We also record submodule codomain
+restriction ({forward}`LinearIsometry.codRestrict`) and dense-range surjectivity for complete
+domains ({forward}`LinearIsometry.surjective_of_denseRange`,
+{forward}`LinearIsometry.equivOfDenseRange`). Precomposition with a linear isometry transfers
+two-sided norm bounds with the same distortion and positive lower scale
+({forward}`LinearIsometry.exists_continuousLinearMap_of_exists`).
 
-Dually, precomposition with a linear isometric equivalence `e : E ≃ₗᵢ[𝕜] F` is a linear isometric
-equivalence `LinearIsometryEquiv.precomp G e : (F →L[𝕜] G) ≃ₗᵢ[𝕜] (E →L[𝕜] G)` for any seminormed
-target `G`. Taking `G = 𝕜` gives contravariant functoriality of the continuous dual on linear
-isometric equivalences, used to pass between duals and biduals of submodules and quotients.
-Conjugating an operator by a linear isometric equivalence preserves its norm
-(`LinearIsometryEquiv.norm_conjContinuousAlgEquiv_apply`) and its distance to the identity
-(`LinearIsometryEquiv.norm_comp_comp_symm_sub_id`).
+Dually, precomposition with a linear isometric equivalence $`e` from $`E` to $`F` over $`\mathbb{k}`
+is a linear isometric equivalence {forward}`LinearIsometryEquiv.precomp` from the continuous
+$`\mathbb{k}`-linear maps from $`F` to $`G` to those from $`E` to $`G`, for any seminormed target
+$`G`. Taking $`G = \mathbb{k}` gives contravariant functoriality of the
+continuous dual on linear isometric equivalences, used to pass between duals and biduals of
+submodules and quotients. Conjugating an operator by a linear isometric equivalence preserves its
+norm ({forward}`LinearIsometryEquiv.norm_conjContinuousAlgEquiv_apply`) and its distance to the
+identity ({forward}`LinearIsometryEquiv.norm_comp_comp_symm_sub_id`).
 
-Also defines `SeparationQuotient.liftₗᵢ`, descending any semilinear isometry `E →ₛₗᵢ[σ₁₂] F`
-into a separated normed module `F` to `SeparationQuotient E →ₛₗᵢ[σ₁₂] F`, together with its
-characteristic, uniqueness, and auxiliary scalar-equivariance lemmas.
+Also defines {forward}`SeparationQuotient.liftₗᵢ`, descending any semilinear isometry from $`E` to
+$`F` with respect to $`\sigma_{12}` into a separated normed module $`F` to a semilinear
+isometry from {name}`SeparationQuotient` $`E` to $`F`, together with its characteristic,
+uniqueness, and auxiliary scalar-equivariance lemmas.
 -/
 
 public section
@@ -196,21 +202,22 @@ def precomp (e : E ≃ₗᵢ[𝕜] F) : (F →L[𝕜] G) ≃ₗᵢ[𝕜] (E →L
       exact (congrArg norm h).le.trans <| ((f.comp _).opNorm_comp_le _).trans <|
         mul_le_of_le_one_right (norm_nonneg _) e.symm.toLinearIsometry.norm_toContinuousLinearMap_le
 
-/-- Precomposing an operator with `e` composes it on the right with `e` as a continuous linear
-map. -/
+/-- Precomposing an operator with {lean}`e` composes it on the right with {lean}`e` as a continuous
+linear map. -/
 @[simp]
 theorem precomp_apply (e : E ≃ₗᵢ[𝕜] F) (f : F →L[𝕜] G) :
     e.precomp G f = f.comp e.toLinearIsometry.toContinuousLinearMap :=
   (rfl)
 
-/-- As a continuous linear map, `e.precomp G` agrees with `ContinuousLinearMap.precomp G`. -/
+/-- As a continuous linear map, {lean}`e.precomp G` agrees with {name}`ContinuousLinearMap.precomp`
+applied to $`G`. -/
 theorem toContinuousLinearMap_precomp (e : E ≃ₗᵢ[𝕜] F) :
     (e.precomp G).toLinearIsometry.toContinuousLinearMap =
       ContinuousLinearMap.precomp G e.toLinearIsometry.toContinuousLinearMap := by
   ext f x
   simp
 
-/-- The inverse of `LinearIsometryEquiv.precomp` is precomposition with `e.symm`. -/
+/-- The inverse of {name}`LinearIsometryEquiv.precomp` is precomposition with {lean}`e.symm`. -/
 @[simp]
 theorem precomp_symm (e : E ≃ₗᵢ[𝕜] F) : (e.precomp G).symm = e.symm.precomp G :=
   (rfl)
@@ -239,7 +246,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- Conjugating an operator by a linear isometric equivalence preserves its distance to the
-identity: `‖e ∘ B ∘ e⁻¹ - 1‖ = ‖B - 1‖`. -/
+identity: $`\|e \circ B \circ e^{-1} - 1\| = \|B - 1\|`. -/
 theorem norm_comp_comp_symm_sub_id (e : E ≃ₗᵢ[𝕜] F) (B : E →L[𝕜] E) :
     ‖(e : E →L[𝕜] F) ∘L B ∘L (e.symm : F →L[𝕜] E) - ContinuousLinearMap.id 𝕜 F‖ =
       ‖B - ContinuousLinearMap.id 𝕜 E‖ := by
@@ -250,7 +257,7 @@ theorem norm_comp_comp_symm_sub_id (e : E ≃ₗᵢ[𝕜] F) (B : E →L[𝕜] E
     ContinuousLinearMap.opNorm_comp_linearIsometryEquiv]
 
 /-- Conjugating an operator by a linear isometric equivalence preserves its norm:
-`‖e ∘ M ∘ e⁻¹‖ = ‖M‖`. -/
+$`\|e \circ M \circ e^{-1}\| = \|M\|`. -/
 @[simp]
 theorem norm_conjContinuousAlgEquiv_apply (e : E ≃ₗᵢ[𝕜] F) (M : E →L[𝕜] E) :
     ‖e.toContinuousLinearEquiv.conjContinuousAlgEquiv M‖ = ‖M‖ := by
@@ -266,8 +273,8 @@ variable {R R₂ E F : Type*} [Semiring R] [Semiring R₂] {σ₁₂ : R →+* R
   [SeminormedAddCommGroup E] [Module R E] [ContinuousConstSMul R E]
   [NormedAddCommGroup F] [Module R₂ F]
 
-/-- Descend a semilinear isometry `f : E →ₛₗᵢ[σ₁₂] F` into a separated normed module `F` to
-`SeparationQuotient E →ₛₗᵢ[σ₁₂] F`. -/
+/-- Descend a semilinear isometry {lean}`f : E →ₛₗᵢ[σ₁₂] F` into a separated normed module {lean}`F`
+to {lean}`SeparationQuotient E →ₛₗᵢ[σ₁₂] F`. -/
 noncomputable def liftₗᵢ (f : E →ₛₗᵢ[σ₁₂] F) : SeparationQuotient E →ₛₗᵢ[σ₁₂] F :=
   { liftCLM f.toContinuousLinearMap fun _ _ h ↦ (h.map f.toContinuousLinearMap.continuous).eq with
     norm_map' := surjective_mk.forall.2 fun x ↦ by simp [norm_mk] }

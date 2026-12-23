@@ -8,6 +8,9 @@ module
 public import Mathlib.Analysis.Normed.Operator.Banach
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import Mathlib.Analysis.Normed.Group.InfiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact preimages from approximate preimages
@@ -16,7 +19,7 @@ Banach's open mapping theorem is proved in two steps. Baire's theorem first show
 point of the target is approximately the image of a point of controlled norm; a geometric
 series then upgrades these approximate preimages to exact ones, using completeness of the
 domain. Mathlib only states the composite theorem
-`ContinuousLinearMap.exists_preimage_norm_le`, whose hypothesis is surjectivity.
+{name}`ContinuousLinearMap.exists_preimage_norm_le`, whose hypothesis is surjectivity.
 
 This file isolates the second step, so that other sources of approximate preimages can be fed
 into it. The main application is the case where the closure of the image of every ball contains a
@@ -24,47 +27,49 @@ ball, as happens when the adjoint is bounded below; this is how surjectivity is 
 closed-range theorem. The scalar actions need no compatibility with the norms; only additivity
 and continuity of the map enter the argument.
 
-The file also records the form of the open mapping theorem used to invert operators pointwise:
-a bijective continuous linear map between Banach spaces is invertible. It also identifies
-Mathlib's equivalence `ContinuousLinearMap.coprodSubtypeLEquivOfIsCompl`, which the open mapping
-theorem builds from an injective map and a complement of its range, with the underlying
-coproduct map. Finally, it records the consequence of the closed graph theorem used to turn
-regularity statements into estimates: a map between Banach spaces whose values all lie in the
-range of an injective bounded map `g` is bounded after composing with `g⁻¹`. For instance, if
-every solution of an elliptic equation with data in one Banach space lies in a smaller Banach space
-of more regular functions, then the solution is bounded in the smaller space by the data.
+The file also records the form of the open mapping theorem used to invert operators pointwise: a
+bijective continuous linear map between Banach spaces is invertible. It also identifies Mathlib's
+equivalence {name}`ContinuousLinearMap.coprodSubtypeLEquivOfIsCompl`, which the open mapping theorem
+builds from an injective map and a complement of its range, with the underlying coproduct map.
+Finally, it records the consequence of the closed graph theorem used to turn regularity statements
+into estimates: a map between Banach spaces whose values all lie in the range of an injective
+bounded map $`g` is bounded after composing with $`g^{-1}`. For instance, if every solution of an
+elliptic equation with data in one Banach space lies in a smaller Banach space of more regular
+functions, then the solution is bounded in the smaller space by the data.
 
 ## Main declarations
 
-* `ContinuousLinearMap.exists_preimage_norm_le_of_approx`: approximate preimages of norm at most
-  `C * ‖y‖` with relative error `r < 1` give exact preimages of norm at most `C / (1 - r) * ‖y‖`.
-* `ContinuousLinearMap.exists_preimage_norm_le_of_mem_closure`: if every `y` lies in the closure of
-  the image of the closed ball of radius `C * ‖y‖`, then for every `C' > C`, every `y` has a
-  preimage of norm at most `C' * ‖y‖`.
-* `ContinuousLinearMap.coe_coprodSubtypeLEquivOfIsCompl`: Mathlib's equivalence
-  `f.coprodSubtypeLEquivOfIsCompl` of `E × G` with `F`, for an injective `f` whose range has
-  the complement `G`, is `f.coprod G.subtypeL` as a continuous linear map.
-* `ContinuousLinearMap.isInvertible_iff_bijective`: by the open mapping theorem, a continuous
-  linear map between Banach spaces is invertible exactly when it is bijective.
-* `ContinuousLinearMap.exists_comp_eq_of_range_le_range`: by the closed graph theorem, if the
-  range of `f` lies in the range of an injective `g`, then `f` factors as `g ∘ h` with `h` a
-  continuous linear map.
-* `ContinuousLinearMap.exists_norm_le_of_range_le_range`: under the same hypotheses, the solutions
-  `y` of `g y = f x` are bounded by a constant multiple of `‖x‖`.
-* `ContinuousLinearMap.exists_continuousLinearEquiv_comp_eq_of_range_eq`: if moreover `f` is
-  injective and the two ranges are equal, `g⁻¹ ∘ f` is a continuous linear equivalence.
-* `LinearMap.continuous_of_injective_comp_eq`: by the closed graph theorem, a linear map `e`
-  between Banach spaces is continuous when `g ∘ e = f` for continuous maps `f` and `g` into a
-  Hausdorff space with `g` injective.
-* `ContinuousLinearMap.spectrum_restrictScalars`: realification preserves the spectrum of an
-  operator on a Banach space.
+* {forward}`ContinuousLinearMap.exists_preimage_norm_le_of_approx`: approximate preimages of norm at
+  most $`C \cdot \|y\|` with relative error $`r < 1` give exact preimages of norm at most
+  $`C / (1 - r) \cdot \|y\|`.
+* {forward}`ContinuousLinearMap.exists_preimage_norm_le_of_mem_closure`: if every $`y` lies in the
+  closure of the image of the closed ball of radius $`C \cdot \|y\|`, then for every $`C' > C`,
+  every $`y` has a preimage of norm at most $`C' \cdot \|y\|`.
+* {forward}`ContinuousLinearMap.coe_coprodSubtypeLEquivOfIsCompl`: Mathlib's equivalence
+  {name}`ContinuousLinearMap.coprodSubtypeLEquivOfIsCompl` of $`E \times G` with $`F`, for an
+  injective $`f` whose range has the complement $`G`, is {name}`ContinuousLinearMap.coprod` of $`f`
+  and {name}`Submodule.subtypeL` of $`G` as a continuous linear map.
+* {forward}`ContinuousLinearMap.isInvertible_iff_bijective`: by the open mapping theorem, a
+  continuous linear map between Banach spaces is invertible exactly when it is bijective.
+* {forward}`ContinuousLinearMap.exists_comp_eq_of_range_le_range`: by the closed graph theorem, if
+  the range of $`f` lies in the range of an injective $`g`, then $`f` factors as $`g \circ h` with
+  $`h` a continuous linear map.
+* {forward}`ContinuousLinearMap.exists_norm_le_of_range_le_range`: under the same hypotheses, the
+  solutions $`y` of $`g(y) = f(x)` are bounded by a constant multiple of $`\|x\|`.
+* {forward}`ContinuousLinearMap.exists_continuousLinearEquiv_comp_eq_of_range_eq`: if moreover $`f`
+  is injective and the two ranges are equal, $`g^{-1} \circ f` is a continuous linear equivalence.
+* {forward}`LinearMap.continuous_of_injective_comp_eq`: by the closed graph theorem, a linear map
+  $`e` between Banach spaces is continuous when $`g \circ e = f` for continuous maps $`f` and $`g`
+  into a Hausdorff space with $`g` injective.
+* {forward}`ContinuousLinearMap.spectrum_restrictScalars`: realification preserves the spectrum of
+  an operator on a Banach space.
 
 ## References
 
-* W. Rudin, *Functional Analysis*, 2nd ed., Lemma 4.13.
+* W. Rudin, _Functional Analysis_, 2nd ed., Lemma 4.13.
 
 The series argument follows the second half of the proof of Mathlib's
-`ContinuousLinearMap.exists_preimage_norm_le`.
+{name}`ContinuousLinearMap.exists_preimage_norm_le`.
 -/
 
 public section
@@ -77,9 +82,9 @@ variable {𝕜 𝕜' : Type*} [Semiring 𝕜] [Semiring 𝕜'] {σ : 𝕜 →+* 
 variable {E : Type*} [SeminormedAddCommGroup E] [Module 𝕜 E] [CompleteSpace E]
 variable {F : Type*} [NormedAddCommGroup F] [Module 𝕜' F]
 
-/-- **Approximate preimages give exact preimages.** Let `r < 1`. If every `y` is within
-`r * ‖y‖` of the image of a point of norm at most `C * ‖y‖`, then every `y` is the image of a point
-of norm at most `C / (1 - r) * ‖y‖`. -/
+/-- *Approximate preimages give exact preimages.* Let $`r < 1`. If every {lean}`y` is within
+$`r \cdot \|y\|` of the image of a point of norm at most $`C \cdot \|y\|`, then every {lean}`y` is
+the image of a point of norm at most $`C / (1 - r) \cdot \|y\|`. -/
 theorem exists_preimage_norm_le_of_approx (f : E →SL[σ] F) {r C : ℝ} (hr : r < 1)
     (hC : ∀ y, ∃ x, dist (f x) y ≤ r * ‖y‖ ∧ ‖x‖ ≤ C * ‖y‖) (y : F) :
     ∃ x, f x = y ∧ ‖x‖ ≤ C / (1 - r) * ‖y‖ := by
@@ -135,9 +140,9 @@ theorem exists_preimage_norm_le_of_approx (f : E →SL[σ] F) {r C : ℝ} (hr : 
       simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one hr0 hr).mul_const ‖y‖
   exact ⟨x, by simpa using tendsto_nhds_unique L₁ (tendsto_const_nhds.sub L₂), x_ineq⟩
 
-/-- **Banach's lemma.** If every `y` lies in the closure of the image of the closed ball of radius
-`C * ‖y‖`, then for every `C' > C`, every `y` has a preimage of norm at most `C' * ‖y‖`. In
-particular, the map is surjective. -/
+/-- *Banach's lemma.* If every {lean}`y` lies in the closure of the image of the closed ball of
+radius $`C \cdot \|y\|`, then for every $`C' > C`, every {lean}`y` has a preimage of norm at most
+$`C' \cdot \|y\|`. In particular, the map is surjective. -/
 theorem exists_preimage_norm_le_of_mem_closure (f : E →SL[σ] F) {C : ℝ}
     (hC : ∀ y, y ∈ closure (f '' closedBall 0 (C * ‖y‖))) {C' : ℝ} (hC' : C < C') (y : F) :
     ∃ x, f x = y ∧ ‖x‖ ≤ C' * ‖y‖ := by
@@ -172,9 +177,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- The equivalence `f.coprodSubtypeLEquivOfIsCompl h hker` of `E × G` with `F`, given by an
-injective `f` whose range has the complement `G`, is `f.coprod G.subtypeL` as a continuous linear
-map. -/
+/-- The equivalence {lean}`f.coprodSubtypeLEquivOfIsCompl h hker` of $`E \times G` with {lean}`F`,
+given by an injective {lean}`f` whose range has the complement {lean}`G`, is
+{lean}`f.coprod G.subtypeL` as a continuous linear map. -/
 @[simp]
 theorem coe_coprodSubtypeLEquivOfIsCompl (f : E →L[𝕜] F) {G : Submodule 𝕜 F}
     (h : IsCompl f.range G) [CompleteSpace G] (hker : f.ker = ⊥) :
@@ -195,10 +200,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E G X : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G] [TopologicalSpace X] [T2Space X]
 
-/-- **Continuity through an injective continuous map.** Let `e : E →ₗ[𝕜] G` be a linear map
-between Banach spaces, and let `f : E → X` and `g : G → X` be continuous maps into a Hausdorff
-space with `g` injective and `g ∘ e = f`. Then `e` is continuous: its graph is the closed set of
-pairs `(x, y)` with `g y = f x`, so the closed graph theorem applies. -/
+/-- *Continuity through an injective continuous map.* Let {lean}`e : E →ₗ[𝕜] G` be a linear map
+between Banach spaces, and let $`f : E \to X` and $`g : G \to X` be continuous maps into a Hausdorff
+space with {lean}`g` injective and $`g \circ e = f`. Then {lean}`e` is continuous: its graph is the
+closed set of pairs $`(x, y)` with $`g(y) = f(x)`, so the closed graph theorem applies. -/
 theorem continuous_of_injective_comp_eq (e : E →ₗ[𝕜] G) {f : E → X} {g : G → X}
     (hf : Continuous f) (hg : Continuous g) (hg_inj : Injective g) (h : ∀ x, g (e x) = f x) :
     Continuous e := by
@@ -218,11 +223,11 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [T2Space F]
   [NormedAddCommGroup G] [NormedSpace 𝕜 G] [CompleteSpace G]
 
-/-- **Bounded lift through an injective map.** Let `f : E →L[𝕜] F` and `g : G →L[𝕜] F` be
-continuous linear maps from Banach spaces into a Hausdorff topological vector space, with `g`
-injective and the range of `f` contained in the range of `g`. Then the induced linear map
-`g⁻¹ ∘ f : E → G` is bounded, by the closed graph theorem: there is a continuous linear map
-`h : E →L[𝕜] G` with `g ∘ h = f`. -/
+/-- *Bounded lift through an injective map.* Let {lean}`f : E →L[𝕜] F` and {lean}`g : G →L[𝕜] F` be
+continuous linear maps from Banach spaces into a Hausdorff topological vector space, with {lean}`g`
+injective and the range of {lean}`f` contained in the range of {lean}`g`. Then the induced linear
+map $`g^{-1} \circ f : E \to G` is bounded, by the closed graph theorem: there is a continuous
+linear map $`h` of type {lean}`E →L[𝕜] G` with $`g \circ h = f`. -/
 theorem exists_comp_eq_of_range_le_range (f : E →L[𝕜] F) (g : G →L[𝕜] F) (hg : Injective g)
     (hfg : f.range ≤ g.range) : ∃ h : E →L[𝕜] G, g.comp h = f := by
   let h : E →ₗ[𝕜] G := (LinearEquiv.ofInjective (g : G →ₗ[𝕜] F) hg).symm.toLinearMap ∘ₗ
@@ -236,11 +241,12 @@ theorem exists_comp_eq_of_range_le_range (f : E →L[𝕜] F) (g : G →L[𝕜] 
     h.continuous_of_injective_comp_eq f.continuous g.continuous hg hgh
   exact ⟨⟨h, hcont⟩, ext hgh⟩
 
-/-- **Bounded factorization through an injective map.** Let `f : E →L[𝕜] F` and `g : G →L[𝕜] F` be
-continuous linear maps from Banach spaces into a Hausdorff topological vector space, with `g`
-injective and the range of `f` contained in the range of `g`. Then the solutions `y` of
-`g y = f x` are bounded: there is a constant `C ≥ 0` with `‖y‖ ≤ C * ‖x‖` whenever `g y = f x`
-(`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). -/
+/-- *Bounded factorization through an injective map.* Let {lean}`f : E →L[𝕜] F` and
+{lean}`g : G →L[𝕜] F` be continuous linear maps from Banach spaces into a Hausdorff topological
+vector space, with {lean}`g` injective and the range of {lean}`f` contained in the range of
+{lean}`g`. Then the solutions $`y` of $`g(y) = f(x)` are bounded: there is a constant $`C \ge 0`
+with $`\|y\| \le C \cdot \|x\|` whenever $`g(y) = f(x)`
+({name}`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). -/
 theorem exists_norm_le_of_range_le_range (f : E →L[𝕜] F) (g : G →L[𝕜] F) (hg : Injective g)
     (hfg : f.range ≤ g.range) : ∃ C ≥ 0, ∀ x y, g y = f x → ‖y‖ ≤ C * ‖x‖ := by
   obtain ⟨h, hgh⟩ := exists_comp_eq_of_range_le_range f g hg hfg
@@ -248,11 +254,11 @@ theorem exists_norm_le_of_range_le_range (f : E →L[𝕜] F) (g : G →L[𝕜] 
   obtain rfl : y = h x := hg (hxy.trans (DFunLike.congr_fun hgh x).symm)
   exact h.le_opNorm x
 
-/-- **Continuous linear equivalence from equal ranges.** Let `f : E →L[𝕜] F` and `g : G →L[𝕜] F`
-be injective continuous linear maps from Banach spaces into a Hausdorff topological vector space
-with the same range. Then `g⁻¹ ∘ f` is a continuous linear equivalence `e : E ≃L[𝕜] G` with
-`g ∘ e = f`, by the closed graph theorem applied in both directions
-(`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). -/
+/-- *Continuous linear equivalence from equal ranges.* Let {lean}`f : E →L[𝕜] F` and
+{lean}`g : G →L[𝕜] F` be injective continuous linear maps from Banach spaces into a Hausdorff
+topological vector space with the same range. Then $`g^{-1} \circ f` is a continuous linear
+equivalence $`e` of type {lean}`E ≃L[𝕜] G` with $`g \circ e = f`, by the closed graph theorem
+applied in both directions ({name}`ContinuousLinearMap.exists_comp_eq_of_range_le_range`). -/
 theorem exists_continuousLinearEquiv_comp_eq_of_range_eq (f : E →L[𝕜] F) (g : G →L[𝕜] F)
     (hf : Injective f) (hg : Injective g) (hfg : f.range = g.range) :
     ∃ e : E ≃L[𝕜] G, g.comp (e : E →L[𝕜] G) = f := by
@@ -270,10 +276,10 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜
   [NormedSpace 𝕜 E] [CompleteSpace E] [Algebra ℝ (E →L[𝕜] E)] [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)]
   [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
 
-/-- **Realification preserves the spectrum** of a bounded operator on a Banach space over a normed
-`ℝ`-algebra `𝕜`, for any real algebra structure on the operators compatible with the `𝕜`-action:
-by Banach's inverse mapping theorem an operator is invertible exactly when it is bijective, and the
-realification has the same underlying function. -/
+/-- *Realification preserves the spectrum* of a bounded operator on a Banach space over a normed
+$`\mathbb{R}`-algebra {lean}`𝕜`, for any real algebra structure on the operators compatible with the
+{lean}`𝕜`-action: by Banach's inverse mapping theorem an operator is invertible exactly when it is
+bijective, and the realification has the same underlying function. -/
 theorem spectrum_restrictScalars (T : E →L[𝕜] E) :
     spectrum ℝ (T.restrictScalars ℝ) = spectrum ℝ T := by
   have h (r : ℝ) : ⇑(algebraMap ℝ (E →L[ℝ] E) r - T.restrictScalars ℝ) =

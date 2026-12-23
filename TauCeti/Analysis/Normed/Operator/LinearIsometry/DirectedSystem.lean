@@ -8,15 +8,18 @@ module
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Order.DirectedInverseSystem
 
+set_option doc.verso true
+
 /-!
 # Sequential systems of linear isometries
 
 Iterating the step maps of a sequence of normed spaces gives isometric transition maps and a
-`DirectedSystem`. These allow the algebraic direct-limit construction to apply to an isometric
+{name}`DirectedSystem`. These allow the algebraic direct-limit construction to apply to an isometric
 sequence, in particular to tensor prefixes with unit reference vectors.
 
-The iteration uses `Nat.leRecOn`, following the sequential star-homomorphism construction
-`TauCeti.seqTransHom` in `TauCeti.Algebra.Star.DirectedSystem`.
+The iteration uses {name}`Nat.leRecOn`, following the sequential star-homomorphism construction
+{name (scope := "TauCeti.Algebra.Star.DirectedSystem")}`TauCeti.seqTransHom` in
+{module -checked}`TauCeti.Algebra.Star.DirectedSystem`.
 -/
 
 public section
@@ -27,7 +30,8 @@ variable {𝕜 : Type*} [Semiring 𝕜] {E : ℕ → Type*}
   [∀ n, SeminormedAddCommGroup (E n)] [∀ n, Module 𝕜 (E n)]
   (α : ∀ n, E n →ₗᵢ[𝕜] E (n + 1))
 
-/-- The composite transition isometry along a sequential system, from stage `m` to stage `n`. -/
+/-- The composite transition isometry along a sequential system, from stage {lean}`m` to stage
+{lean}`n`. -/
 def seqTransIsometry {m n : ℕ} (h : m ≤ n) : E m →ₗᵢ[𝕜] E n :=
   Nat.leRecOn (motive := fun k ↦ E m →ₗᵢ[𝕜] E k) h
     (fun {k} g ↦ (α k).comp g) (LinearIsometry.id : E m →ₗᵢ[𝕜] E m)

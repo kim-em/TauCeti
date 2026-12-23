@@ -8,79 +8,87 @@ module
 public import TauCeti.Analysis.Normed.Operator.SchurComplement
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Normed.Operator.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Block operators with a slow block of size `h`
+# Block operators with a slow block of size $`h`
 
-Let `M = ((A.coprod B).prod (C.coprod D)) : E₁ × E₂ → F₁ × F₂` be a `2 × 2` block operator whose
-fast block `A : E₁ ≃L[𝕜] F₁` is invertible, with Schur complement `D - C A⁻¹ B`
-(`ContinuousLinearEquiv.schurComplement`). This file treats the regime of a small parameter `h`
-in which the slow block is of size `h` and the coupling blocks vanish to first order:
+Let $`M = \begin{pmatrix} A & B \\ C & D \end{pmatrix} : E_1 \times E_2 \to F_1 \times F_2`, built
+with {name}`ContinuousLinearMap.prod` of the {name}`ContinuousLinearMap.coprod` maps of $`A`, $`B`
+and of $`C`, $`D`, be a $`2 \times 2` block operator whose fast block $`A`, a continuous
+$`\Bbbk`-linear equivalence from $`E_1` to $`F_1`, is invertible, with Schur complement
+$`D - C A^{-1} B` ({name}`ContinuousLinearEquiv.schurComplement`). This file treats the regime of a
+small parameter $`h` in which the slow block is of size $`h` and the coupling blocks vanish to first
+order:
 
-`‖B‖ ≤ β ‖h‖`,  `‖C‖ ≤ γ ‖h‖`,  `‖D - h S‖ ≤ δ ‖h‖²`
+$`\|B\| \le \beta \|h\|`,  $`\|C\| \le \gamma \|h\|`,  $`\|D - h S\| \le \delta \|h\|^2`
 
-for a fixed operator `S : E₂ →L[𝕜] F₂`, the *normalized slow operator*. This is the shape of a
-first-order perturbation `L₀ + h L₁ + O(h²)` of an operator `L₀` that is invertible from a
-complement of its kernel `E₂` onto a complement of its cokernel `F₂`, written in these splittings:
-`S` is the compression of `L₁` from the kernel to the cokernel. The Schur complement is then
-of size `h`, and the full operator can only be inverted with a loss of `h⁻¹`, all of it carried by
-the slow component. With `a = ‖A⁻¹‖`:
+for a fixed operator $`S`, a continuous $`\Bbbk`-linear map from $`E_2` to $`F_2`, the _normalized
+slow operator_. This is the shape of a first-order perturbation $`L_0 + h L_1 + O(h^2)` of an
+operator $`L_0` that is invertible from a complement of its kernel $`E_2` onto a complement of its
+cokernel $`F_2`, written in these splittings: $`S` is the compression of $`L_1` from the kernel to
+the cokernel. The Schur complement is then of size $`h`, and the full operator can only be inverted
+with a loss of $`h^{-1}`, all of it carried by the slow component. With $`a = \|A^{-1}\|`:
 
-* **The normalized Schur complement.** `h⁻¹ (D - C A⁻¹ B)` differs from `S` by at most
-  `(δ + a β γ) ‖h‖` (`ContinuousLinearEquiv.norm_inv_smul_schurComplement_sub_le_mul`), from the
-  general bound `‖h⁻¹ (D - C A⁻¹ B) - S‖ ≤ ‖h‖⁻¹ (‖D - h S‖ + ‖C‖ a ‖B‖)`
-  (`ContinuousLinearEquiv.norm_inv_smul_schurComplement_sub_le`).
+* *The normalized Schur complement.* $`h^{-1} (D - C A^{-1} B)` differs from $`S` by at most
+  $`(\delta + a \beta \gamma) \|h\|`
+  ({forward}`ContinuousLinearEquiv.norm_inv_smul_schurComplement_sub_le_mul`), from the general
+  bound $`\|h^{-1} (D - C A^{-1} B) - S\| \le \|h\|^{-1} (\|D - h S\| + \|C\| a \|B\|)`
+  ({forward}`ContinuousLinearEquiv.norm_inv_smul_schurComplement_sub_le`).
 
-The other results only use the distance `η = ‖h⁻¹ (D - C A⁻¹ B) - S‖`, and the bounds on `B` and
-`C` where they enter the full operator.
+The other results only use the distance $`\eta = \|h^{-1} (D - C A^{-1} B) - S\|`, and the bounds on
+$`B` and $`C` where they enter the full operator.
 
-* **A priori estimate.** If `‖z‖ ≤ s ‖S z‖` and `η s ≤ 1 / 2`, then
-  `‖z‖ ≤ (2 s / ‖h‖) ‖(D - C A⁻¹ B) z‖`
-  (`ContinuousLinearEquiv.antilipschitzWith_schurComplement_of_antilipschitzWith`).
-* **Right inverses.** If `S` has a right inverse `Q`, `F₂` is complete and `η ‖Q‖ ≤ 1 / 2`, then
-  the Schur complement has a right inverse `Q'` with `‖h‖ ‖Q'‖ ≤ 2 ‖Q‖`, obtained from `Q` by a
-  Neumann series (`ContinuousLinearEquiv.exists_rightInverse_schurComplement_of_rightInverse`),
-  and the block operator has a right inverse `R` with
-  `‖h‖ ‖R‖ ≤ (a ‖h‖ + 2 ‖Q‖) (1 + a β ‖h‖) (1 + a γ ‖h‖)`
-  (`ContinuousLinearEquiv.exists_rightInverse_coprod_prod_coprod_of_rightInverse`).
-* **The leading term of the inverse.** If `S` has a left inverse `Q`, `η ≤ ε ‖h‖` and
-  `ε ‖h‖ ‖Q‖ ≤ 1 / 2`, then every solution of `M x = y` has
-  `‖x₁‖ ≤ a (1 + 2 β ‖Q‖ (1 + a γ ‖h‖)) ‖y‖` and
-  `‖x₂ - h⁻¹ Q y₂‖ ≤ ‖Q‖ (a γ + 2 ‖Q‖ ε (1 + a γ ‖h‖)) ‖y‖`
-  (`ContinuousLinearEquiv.norm_fst_le_and_norm_snd_sub_inv_smul_le_of_coprod_prod_coprod_apply_eq`):
-  up to terms bounded uniformly in `h`, the solution is `(0, h⁻¹ Q y₂)`, the inverse of the slow
-  block applied to the slow component of `y`.
-* **Invertibility.** If `S` is invertible, with inverse `Q`, `E₂` and `F₂` are normed, `F₂` is
-  complete and `η ‖Q‖ ≤ 1 / 2`, then the block operator is invertible
-  (`ContinuousLinearEquiv.isInvertible_coprod_prod_coprod_of_leftInverse_of_rightInverse`).
+* *A priori estimate.* If $`\|z\| \le s \|S z\|` and $`\eta s \le 1 / 2`, then
+  $`\|z\| \le (2 s / \|h\|) \|(D - C A^{-1} B) z\|`
+  ({forward}`ContinuousLinearEquiv.antilipschitzWith_schurComplement_of_antilipschitzWith`).
+* *Right inverses.* If $`S` has a right inverse $`Q`, $`F_2` is complete and
+  $`\eta \|Q\| \le 1 / 2`, then the Schur complement has a right inverse $`Q'` with
+  $`\|h\| \|Q'\| \le 2 \|Q\|`, obtained from $`Q` by a Neumann series
+  ({forward}`ContinuousLinearEquiv.exists_rightInverse_schurComplement_of_rightInverse`), and the
+  block operator has a right inverse $`R` with
+  $`\|h\| \|R\| \le (a \|h\| + 2 \|Q\|) (1 + a \beta \|h\|) (1 + a \gamma \|h\|)`
+  ({forward}`ContinuousLinearEquiv.exists_rightInverse_coprod_prod_coprod_of_rightInverse`).
+* *The leading term of the inverse.* If $`S` has a left inverse $`Q`, $`\eta \le \varepsilon \|h\|`
+  and $`\varepsilon \|h\| \|Q\| \le 1 / 2`, then every solution of $`M x = y` has
+  $`\|x_1\| \le a (1 + 2 \beta \|Q\| (1 + a \gamma \|h\|)) \|y\|` and
+  $`\|x_2 - h^{-1} Q y_2\| \le \|Q\| (a \gamma + 2 \|Q\| \varepsilon (1 + a \gamma \|h\|)) \|y\|`
+  ({forward}`ContinuousLinearEquiv.norm_fst_le_and_norm_snd_sub_inv_smul_le_of_coprod_prod_coprod_apply_eq`):
+  up to terms bounded uniformly in $`h`, the solution is $`(0, h^{-1} Q y_2)`, the inverse of the
+  slow block applied to the slow component of $`y`.
+* *Invertibility.* If $`S` is invertible, with inverse $`Q`, $`E_2` and $`F_2` are normed, $`F_2` is
+  complete and $`\eta \|Q\| \le 1 / 2`, then the block operator is invertible
+  ({forward}`ContinuousLinearEquiv.isInvertible_coprod_prod_coprod_of_leftInverse_of_rightInverse`).
 
-All constants depend only on `a`, `β`, `γ`, `ε` and the bound on the inverse of `S`, so the
-estimates are uniform along a family of block operators with uniformly invertible fast blocks and
-uniformly bounded pencil coefficients. The case `B = C = 0`, `D = h S` is the block-diagonal
-operator `A ⊕ h S`, whose inverse is exactly `A⁻¹ ⊕ h⁻¹ S⁻¹`.
+All constants depend only on $`a`, $`\beta`, $`\gamma`, $`\varepsilon` and the bound on the inverse
+of $`S`, so the estimates are uniform along a family of block operators with uniformly invertible
+fast blocks and uniformly bounded pencil coefficients. The case $`B = C = 0`, $`D = h S` is the
+block-diagonal operator $`A \oplus h S`, whose inverse is exactly $`A^{-1} \oplus h^{-1} S^{-1}`.
 
 In Taubes's construction of Seiberg–Witten solutions from pseudoholomorphic curves, the linearized
-equations at scale `h = (2r)^(-1/2)` have this form: the fast block is the vortex operator off its
-kernel, the slow block is `h` times the normalized slow operator on the bundle of vortex kernels
+equations at scale $`h = (2r)^{-1/2}` have this form: the fast block is the vortex operator off its
+kernel, the slow block is $`h` times the normalized slow operator on the bundle of vortex kernels
 over the curve, and the couplings come from the motion of the vortices along the curve. Its
-inverse grows like `h⁻¹`, through the normalized Schur complement `h⁻¹ (D - C A⁻¹ B)`.
+inverse grows like $`h^{-1}`, through the normalized Schur complement $`h^{-1} (D - C A^{-1} B)`.
 
 ## Main results
 
-* `ContinuousLinearEquiv.norm_inv_smul_schurComplement_sub_le_mul`: the normalized Schur
-  complement is `S + O(h)`.
-* `ContinuousLinearEquiv.antilipschitzWith_schurComplement_of_antilipschitzWith`: the a priori
-  estimate with loss `h⁻¹`.
-* `ContinuousLinearEquiv.exists_rightInverse_coprod_prod_coprod_of_rightInverse`: a right inverse
-  of norm `O(h⁻¹)` from a right inverse of `S`.
-* `ContinuousLinearEquiv.norm_fst_le_and_norm_snd_sub_inv_smul_le_of_coprod_prod_coprod_apply_eq`:
-  the leading term `(0, h⁻¹ Q y₂)` of the solutions.
-* `ContinuousLinearEquiv.isInvertible_coprod_prod_coprod_of_leftInverse_of_rightInverse`: the
-  block operator is invertible for small `h` when `S` is.
+* {forward}`ContinuousLinearEquiv.norm_inv_smul_schurComplement_sub_le_mul`: the normalized Schur
+  complement is $`S + O(h)`.
+* {forward}`ContinuousLinearEquiv.antilipschitzWith_schurComplement_of_antilipschitzWith`: the a
+  priori estimate with loss $`h^{-1}`.
+* {forward}`ContinuousLinearEquiv.exists_rightInverse_coprod_prod_coprod_of_rightInverse`: a right
+  inverse of norm $`O(h^{-1})` from a right inverse of $`S`.
+* {forward}`ContinuousLinearEquiv.norm_fst_le_and_norm_snd_sub_inv_smul_le_of_coprod_prod_coprod_apply_eq`:
+  the leading term $`(0, h^{-1} Q y_2)` of the solutions.
+* {forward}`ContinuousLinearEquiv.isInvertible_coprod_prod_coprod_of_leftInverse_of_rightInverse`:
+  the block operator is invertible for small $`h` when $`S` is.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -100,8 +108,9 @@ variable {𝕜 E₁ E₂ F₁ F₂ : Type*} [NontriviallyNormedField 𝕜]
 variable (A : E₁ ≃L[𝕜] F₁) (B : E₂ →L[𝕜] F₁) (C : E₁ →L[𝕜] F₂) (D : E₂ →L[𝕜] F₂)
   (S : E₂ →L[𝕜] F₂) {h : 𝕜}
 
-/-- **The normalized Schur complement.** For `h ≠ 0` and any `S`, the normalized Schur complement
-`h⁻¹ (D - C A⁻¹ B)` differs from `S` by at most `‖h‖⁻¹ (‖D - h S‖ + ‖C‖ ‖A⁻¹‖ ‖B‖)`. -/
+/-- *The normalized Schur complement.* For $`h \ne 0` and any {lean}`S`, the normalized Schur
+complement $`h^{-1} (D - C A^{-1} B)` differs from {lean}`S` by at most
+$`\|h\|^{-1} (\|D - h S\| + \|C\| \|A^{-1}\| \|B\|)`. -/
 theorem norm_inv_smul_schurComplement_sub_le (hh : h ≠ 0) :
     ‖h⁻¹ • A.schurComplement B C D - S‖ ≤
       ‖h‖⁻¹ * (‖D - h • S‖ + ‖C‖ * ‖(A.symm : F₁ →L[𝕜] E₁)‖ * ‖B‖) := by
@@ -115,9 +124,9 @@ theorem norm_inv_smul_schurComplement_sub_le (hh : h ≠ 0) :
 
 variable {B C D S} {β γ δ : ℝ}
 
-/-- **The normalized Schur complement of a pencil is `S + O(h)`.** If `‖B‖ ≤ β ‖h‖`,
-`‖C‖ ≤ γ ‖h‖` and `‖D - h S‖ ≤ δ ‖h‖²` with `h ≠ 0`, then
-`‖h⁻¹ (D - C A⁻¹ B) - S‖ ≤ (δ + ‖A⁻¹‖ β γ) ‖h‖`. -/
+/-- *The normalized Schur complement of a pencil is $`S + O(h)`.* If $`\|B\| \le \beta \|h\|`,
+$`\|C\| \le \gamma \|h\|` and $`\|D - h S\| \le \delta \|h\|^2` with $`h \ne 0`, then
+$`\|h^{-1} (D - C A^{-1} B) - S\| \le (\delta + \|A^{-1}\| \beta \gamma) \|h\|`. -/
 theorem norm_inv_smul_schurComplement_sub_le_mul (hh : h ≠ 0) (hB : ‖B‖ ≤ β * ‖h‖)
     (hC : ‖C‖ ≤ γ * ‖h‖) (hD : ‖D - h • S‖ ≤ δ * ‖h‖ ^ 2) :
     ‖h⁻¹ • A.schurComplement B C D - S‖ ≤
@@ -135,11 +144,13 @@ theorem norm_inv_smul_schurComplement_sub_le_mul (hh : h ≠ 0) (hB : ‖B‖ �
 
 variable {A}
 
-/-- **A priori estimate for a slow block of size `h`.** An estimate `‖z‖ ≤ s ‖S z‖`
-for an operator `S` within `1 / (2 s)` of the normalized Schur complement `h⁻¹ (D - C A⁻¹ B)` gives
-`‖z‖ ≤ (2 s / ‖h‖) ‖(D - C A⁻¹ B) z‖`. For a pencil, `norm_inv_smul_schurComplement_sub_le_mul`
-bounds the distance by `(δ + ‖A⁻¹‖ β γ) ‖h‖`. Combined with `antilipschitzWith_coprod_prod_coprod`
-this is an a priori estimate for the block operator with loss `h⁻¹`. -/
+/-- *A priori estimate for a slow block of size {lean}`h`.* An estimate $`\|z\| \le s \|S z\|` for
+an operator {lean}`S` within $`1 / (2 s)` of the normalized Schur complement
+$`h^{-1} (D - C A^{-1} B)` gives $`\|z\| \le (2 s / \|h\|) \|(D - C A^{-1} B) z\|`. For a pencil,
+{name}`norm_inv_smul_schurComplement_sub_le_mul` bounds the distance by
+$`(\delta + \|A^{-1}\| \beta \gamma) \|h\|`. Combined with
+{name}`antilipschitzWith_coprod_prod_coprod` this is an a priori estimate for the block operator
+with loss $`h^{-1}`. -/
 theorem antilipschitzWith_schurComplement_of_antilipschitzWith {s : ℝ≥0}
     (hS : AntilipschitzWith s S) (hsmall : ‖h⁻¹ • A.schurComplement B C D - S‖ * s ≤ 1 / 2) :
     AntilipschitzWith (2 * s / ‖h‖₊) (A.schurComplement B C D) := by
@@ -164,8 +175,9 @@ theorem antilipschitzWith_schurComplement_of_antilipschitzWith {s : ℝ≥0}
   rw [this]
   nlinarith [mul_le_mul_of_nonneg_left hSz hs]
 
-/-- The slow component of a solution of `M x = y` is `O(h⁻¹)`: `‖h‖ ‖x₂‖ ≤ 2 ‖Q‖ ‖y₂ - C A⁻¹ y₁‖`,
-from the a priori estimate for the Schur complement. -/
+/-- The slow component of a solution of $`M x = y` is $`O(h^{-1})`:
+$`\|h\| \|x_2\| \le 2 \|Q\| \|y_2 - C A^{-1} y_1\|`, from the a priori estimate for the Schur
+complement. -/
 private theorem norm_mul_norm_snd_le_of_coprod_prod_coprod_apply_eq (hh : h ≠ 0)
     (hC : ‖C‖ ≤ γ * ‖h‖) {ε : ℝ} (hE : ‖h⁻¹ • A.schurComplement B C D - S‖ ≤ ε * ‖h‖)
     {Q : F₂ →L[𝕜] E₂} (hQ : Q ∘L S = .id 𝕜 E₂) (hsmall : ε * ‖h‖ * ‖Q‖ ≤ 1 / 2)
@@ -188,8 +200,9 @@ private theorem norm_mul_norm_snd_le_of_coprod_prod_coprod_apply_eq (hh : h ≠ 
   have := mul_le_mul_of_nonneg_left hx₂ hpos.le
   rwa [← mul_assoc, mul_div_cancel₀ _ hpos.ne'] at this
 
-/-- The slow component of a solution of `M x = y`, for a left inverse `Q` of `S`:
-`x₂ - h⁻¹ Q y₂ = -h⁻¹ Q C A⁻¹ y₁ - Q E x₂`, with `E = h⁻¹ (D - C A⁻¹ B) - S`. -/
+/-- The slow component of a solution of $`M x = y`, for a left inverse {lean}`Q` of {lean}`S`:
+$`x_2 - h^{-1} Q y_2 = -h^{-1} Q C A^{-1} y_1 - Q E x_2`, with $`E = h^{-1} (D - C A^{-1} B) - S`.
+-/
 private theorem snd_sub_inv_smul_eq_of_coprod_prod_coprod_apply_eq {Q : F₂ →L[𝕜] E₂}
     (hQ : Q ∘L S = .id 𝕜 E₂) {x : E₁ × E₂} {y : F₁ × F₂}
     (hxy : ((A : E₁ →L[𝕜] F₁).coprod B).prod (C.coprod D) x = y) :
@@ -208,19 +221,21 @@ private theorem snd_sub_inv_smul_eq_of_coprod_prod_coprod_apply_eq {Q : F₂ →
       rw [Q.map_sub, Q.map_smul, Q.map_sub, smul_sub]
       abel
 
-/-- **The leading term of the inverse of a block operator with a slow block of size `h`.** Let
-`h ≠ 0`, `‖B‖ ≤ β ‖h‖` and `‖C‖ ≤ γ ‖h‖`, and let `Q` be a left inverse of an operator `S` with
-`‖h⁻¹ (D - C A⁻¹ B) - S‖ ≤ ε ‖h‖` and `ε ‖h‖ ‖Q‖ ≤ 1 / 2`; for a pencil,
-`norm_inv_smul_schurComplement_sub_le_mul` gives `ε = δ + ‖A⁻¹‖ β γ`. Then every solution of
-`M x = y` for the block operator `M = (A B; C D)` has a fast component bounded uniformly in `h`,
+/-- *The leading term of the inverse of a block operator with a slow block of size {lean}`h`.* Let
+$`h \ne 0`, $`\|B\| \le \beta \|h\|` and $`\|C\| \le \gamma \|h\|`, and let {lean}`Q` be a left
+inverse of an operator {lean}`S` with $`\|h^{-1} (D - C A^{-1} B) - S\| \le \varepsilon \|h\|` and
+$`\varepsilon \|h\| \|Q\| \le 1 / 2`; for a pencil, {name}`norm_inv_smul_schurComplement_sub_le_mul`
+gives $`\varepsilon = \delta + \|A^{-1}\| \beta \gamma`. Then every solution of $`M x = y` for the
+block operator $`M = \begin{pmatrix} A & B \\ C & D \end{pmatrix}` has a fast component bounded
+uniformly in {lean}`h`,
 
-`‖x₁‖ ≤ a (1 + 2 β ‖Q‖ (1 + a γ ‖h‖)) ‖y‖`,
+$`\|x_1\| \le a (1 + 2 \beta \|Q\| (1 + a \gamma \|h\|)) \|y\|`,
 
-and a slow component equal to `h⁻¹ Q y₂` up to a term bounded uniformly in `h`,
+and a slow component equal to $`h^{-1} Q y_2` up to a term bounded uniformly in {lean}`h`,
 
-`‖x₂ - h⁻¹ Q y₂‖ ≤ ‖Q‖ (a γ + 2 ‖Q‖ ε (1 + a γ ‖h‖)) ‖y‖`,
+$`\|x_2 - h^{-1} Q y_2\| \le \|Q\| (a \gamma + 2 \|Q\| \varepsilon (1 + a \gamma \|h\|)) \|y\|`,
 
-where `a = ‖A⁻¹‖`. -/
+where $`a = \|A^{-1}\|`. -/
 theorem norm_fst_le_and_norm_snd_sub_inv_smul_le_of_coprod_prod_coprod_apply_eq (hh : h ≠ 0)
     (hB : ‖B‖ ≤ β * ‖h‖) (hC : ‖C‖ ≤ γ * ‖h‖) {ε : ℝ}
     (hE : ‖h⁻¹ • A.schurComplement B C D - S‖ ≤ ε * ‖h‖) {Q : F₂ →L[𝕜] E₂}
@@ -279,11 +294,11 @@ variable {𝕜 E₁ E₂ F₁ F₂ : Type*} [NontriviallyNormedField 𝕜]
   {A : E₁ ≃L[𝕜] F₁} {B : E₂ →L[𝕜] F₁} {C : E₁ →L[𝕜] F₂} {D : E₂ →L[𝕜] F₂} {S : E₂ →L[𝕜] F₂}
   {h : 𝕜}
 
-/-- **Right inverse of the Schur complement of a slow block of size `h`.** Let `F₂` be complete
-and `Q` a right inverse of an operator `S` with
-`‖h⁻¹ (D - C A⁻¹ B) - S‖ ‖Q‖ ≤ 1 / 2`. Then the Schur complement `D - C A⁻¹ B` has a right
-inverse `Q'` with `‖h‖ ‖Q'‖ ≤ 2 ‖Q‖`: `h⁻¹` times a right inverse of the normalized Schur
-complement obtained from `Q` by a Neumann series. -/
+/-- *Right inverse of the Schur complement of a slow block of size {lean}`h`.* Let {lean}`F₂` be
+complete and {lean}`Q` a right inverse of an operator {lean}`S` with
+$`\|h^{-1} (D - C A^{-1} B) - S\| \|Q\| \le 1 / 2`. Then the Schur complement $`D - C A^{-1} B` has
+a right inverse $`Q'` with $`\|h\| \|Q'\| \le 2 \|Q\|`: $`h^{-1}` times a right inverse of the
+normalized Schur complement obtained from {lean}`Q` by a Neumann series. -/
 theorem exists_rightInverse_schurComplement_of_rightInverse {Q : F₂ →L[𝕜] E₂}
     (hQ : S ∘L Q = .id 𝕜 F₂)
     (hsmall : ‖h⁻¹ • A.schurComplement B C D - S‖ * ‖Q‖ ≤ 1 / 2) :
@@ -296,11 +311,12 @@ theorem exists_rightInverse_schurComplement_of_rightInverse {Q : F₂ →L[𝕜]
   · rw [norm_smul, norm_inv, ← mul_assoc]
     exact (mul_le_of_le_one_left (norm_nonneg Q₁) mul_inv_le_one).trans hn
 
-/-- **Right inverse of a block operator with a slow block of size `h`.** Let `‖B‖ ≤ β ‖h‖`,
-`‖C‖ ≤ γ ‖h‖`, `F₂` complete, and `Q` a right inverse of an operator `S` with
-`‖h⁻¹ (D - C A⁻¹ B) - S‖ ‖Q‖ ≤ 1 / 2`. Then the block operator `(A B; C D)` has a right inverse
-`R` with `‖h‖ ‖R‖ ≤ (a ‖h‖ + 2 ‖Q‖) (1 + a β ‖h‖) (1 + a γ ‖h‖)`, where `a = ‖A⁻¹‖`: its norm
-grows at most like `h⁻¹`. -/
+/-- *Right inverse of a block operator with a slow block of size {lean}`h`.* Let
+$`\|B\| \le \beta \|h\|`, $`\|C\| \le \gamma \|h\|`, {lean}`F₂` complete, and {lean}`Q` a right
+inverse of an operator {lean}`S` with $`\|h^{-1} (D - C A^{-1} B) - S\| \|Q\| \le 1 / 2`. Then the
+block operator $`\begin{pmatrix} A & B \\ C & D \end{pmatrix}` has a right inverse $`R` with
+$`\|h\| \|R\| \le (a \|h\| + 2 \|Q\|) (1 + a \beta \|h\|) (1 + a \gamma \|h\|)`, where
+$`a = \|A^{-1}\|`: its norm grows at most like $`h^{-1}`. -/
 theorem exists_rightInverse_coprod_prod_coprod_of_rightInverse {β γ : ℝ}
     (hB : ‖B‖ ≤ β * ‖h‖) (hC : ‖C‖ ≤ γ * ‖h‖) {Q : F₂ →L[𝕜] E₂} (hQ : S ∘L Q = .id 𝕜 F₂)
     (hsmall : ‖h⁻¹ • A.schurComplement B C D - S‖ * ‖Q‖ ≤ 1 / 2) :
@@ -326,12 +342,14 @@ theorem exists_rightInverse_coprod_prod_coprod_of_rightInverse {β γ : ℝ}
         mul_le_mul (mul_le_mul h₁ hb hb₀ (by positivity)) hc hc₀
           (mul_nonneg (by positivity) (hb₀.trans hb))
 
-/-- **Invertibility of a block operator with a slow block of size `h`.** Let `F₂` be complete,
-and let `S` be invertible with inverse `Q` and `‖h⁻¹ (D - C A⁻¹ B) - S‖ ‖Q‖ ≤ 1 / 2`.
-Then the block operator `(A B; C D)` is invertible. When `‖B‖ ≤ β ‖h‖`, `‖C‖ ≤ γ ‖h‖` and the
-distance `‖h⁻¹ (D - C A⁻¹ B) - S‖` is `O(h)` (for a pencil, by
-`norm_inv_smul_schurComplement_sub_le_mul`), its inverse is described, up to terms bounded
-uniformly in `h`, by `norm_fst_le_and_norm_snd_sub_inv_smul_le_of_coprod_prod_coprod_apply_eq`. -/
+/-- *Invertibility of a block operator with a slow block of size {lean}`h`.* Let {lean}`F₂` be
+complete, and let {lean}`S` be invertible with inverse {lean}`Q` and
+$`\|h^{-1} (D - C A^{-1} B) - S\| \|Q\| \le 1 / 2`. Then the block operator
+$`\begin{pmatrix} A & B \\ C & D \end{pmatrix}` is invertible. When $`\|B\| \le \beta \|h\|`,
+$`\|C\| \le \gamma \|h\|` and the distance $`\|h^{-1} (D - C A^{-1} B) - S\|` is $`O(h)` (for a
+pencil, by {name}`norm_inv_smul_schurComplement_sub_le_mul`), its inverse is described, up to terms
+bounded uniformly in {lean}`h`, by
+{name}`norm_fst_le_and_norm_snd_sub_inv_smul_le_of_coprod_prod_coprod_apply_eq`. -/
 theorem isInvertible_coprod_prod_coprod_of_leftInverse_of_rightInverse {Q : F₂ →L[𝕜] E₂}
     (hQS : Q ∘L S = .id 𝕜 E₂) (hSQ : S ∘L Q = .id 𝕜 F₂)
     (hsmall : ‖h⁻¹ • A.schurComplement B C D - S‖ * ‖Q‖ ≤ 1 / 2) :

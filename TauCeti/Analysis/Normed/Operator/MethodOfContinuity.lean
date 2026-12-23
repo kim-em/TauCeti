@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 public import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The method of continuity
 
-Let `E` be a Banach space, `F` a normed space, and `t ↦ L t` a family of continuous linear maps
-`E →L[𝕜] F`, continuous in operator norm on a preconnected parameter set `S`. Suppose the family
-satisfies an a priori estimate that is uniform in the parameter:
+Let $`E` be a Banach space, $`F` a normed space, and $`t \mapsto L t` a family of continuous linear
+maps from $`E` to $`F`, $`\Bbbk`-linear, continuous in operator norm on a preconnected parameter set
+$`S`. Suppose the family satisfies an a priori estimate that is uniform in the parameter:
 
-`‖x‖ ≤ C * ‖L t x‖` for every `t ∈ S` and every `x ∈ E`.
+$`\|x\| \le C \|L t x\|` for every $`t \in S` and every $`x \in E`.
 
-Then either every `L t`, `t ∈ S`, is surjective, or none is. So solvability of a single, simpler
-problem (for instance one with constant coefficients) gives solvability along the whole family,
-and the uniform estimate then makes every `L t` invertible with `‖(L t)⁻¹ y‖ ≤ C * ‖y‖`, the
-inverse depending continuously on `t` in operator norm.
+Then either every $`L t`, $`t \in S`, is surjective, or none is. So solvability of a single, simpler
+problem (for instance one with constant coefficients) gives solvability along the whole family, and
+the uniform estimate then makes every $`L t` invertible with $`\|(L t)^{-1} y\| \le C \|y\|`, the
+inverse depending continuously on $`t` in operator norm.
 
-The proof is the classical one. If `L s` is surjective, the estimate makes it invertible with
-inverse of norm at most `C`, and a Neumann series shows that every `M` with `C * ‖M - L s‖ < 1` is
-invertible too (`ContinuousLinearMap.isInvertible_of_mul_norm_sub_lt`). The radius `1 / C` does
-not depend on `s`, so the set of parameters where `L t` is surjective is both
-open and closed in `S`; preconnectedness concludes.
+The proof is the classical one. If $`L s` is surjective, the estimate makes it invertible with
+inverse of norm at most $`C`, and a Neumann series shows that every $`M` with $`C \|M - L s\| < 1`
+is invertible too ({name}`ContinuousLinearMap.isInvertible_of_mul_norm_sub_lt`). The radius $`1 / C`
+does not depend on $`s`, so the set of parameters where $`L t` is surjective is both open and closed
+in $`S`; preconnectedness concludes.
 
 This is the abstract step behind existence theorems for linear elliptic and parabolic equations
 with variable coefficients: the a priori Schauder estimate along the path from the Laplacian or
@@ -35,27 +38,27 @@ solvability at the end point.
 
 ## Main declarations
 
-* `IsCompact.exists_forall_norm_le_mul_norm_apply`: on a compact parameter set, a priori estimates
-  for each member of the family give one that is uniform in the parameter.
-* `IsPreconnected.surjective_iff_of_forall_norm_le`: the method of continuity for a family on a
-  preconnected parameter set.
-* `IsPreconnected.isInvertible_of_forall_norm_le` and
-  `IsPreconnected.continuousOn_inverse_of_forall_norm_le`: once one member is surjective, every
-  member is invertible and the inverses depend continuously on the parameter.
-* `ContinuousLinearMap.surjective_iff_of_forall_norm_le_lineMap`: the classical statement for the
-  segment `t ↦ (1 - t) L₀ + t L₁`, `t ∈ [0, 1]`.
-* `ContinuousLinearMap.existsUnique_mem_apply_eq_of_forall_norm_le_lineMap`: its form on a complete
-  subspace, with estimates depending on `t`: if `L₀` maps the subspace onto `F`, then `L₁` maps it
-  bijectively onto `F`.
-* `ContinuousLinearMap.lineMap_apply_sub_lineMap_apply`: two points of the segment differ by a
-  multiple of `L₁ - L₀`.
-* `TauCeti.exists_forall_mem_Icc_le_two_mul_of_forall_mem_Icc`: estimates with a zero-order shift
-  `μ`, valid along `[0, 1]` above thresholds depending on the parameter, hold above one threshold
-  for the whole segment.
+* {forward}`IsCompact.exists_forall_norm_le_mul_norm_apply`: on a compact parameter set, a priori
+  estimates for each member of the family give one that is uniform in the parameter.
+* {forward}`IsPreconnected.surjective_iff_of_forall_norm_le`: the method of continuity for a family
+  on a preconnected parameter set.
+* {forward}`IsPreconnected.isInvertible_of_forall_norm_le` and
+  {forward}`IsPreconnected.continuousOn_inverse_of_forall_norm_le`: once one member is surjective,
+  every member is invertible and the inverses depend continuously on the parameter.
+* {forward}`ContinuousLinearMap.surjective_iff_of_forall_norm_le_lineMap`: the classical statement
+  for the segment $`t \mapsto (1 - t) L_0 + t L_1`, $`t \in [0, 1]`.
+* {forward}`ContinuousLinearMap.existsUnique_mem_apply_eq_of_forall_norm_le_lineMap`: its form on a
+  complete subspace, with estimates depending on $`t`: if $`L_0` maps the subspace onto $`F`, then
+  $`L_1` maps it bijectively onto $`F`.
+* {forward}`ContinuousLinearMap.lineMap_apply_sub_lineMap_apply`: two points of the segment differ
+  by a multiple of $`L_1 - L_0`.
+* {forward}`TauCeti.exists_forall_mem_Icc_le_two_mul_of_forall_mem_Icc`: estimates with a zero-order
+  shift $`\mu`, valid along $`[0, 1]` above thresholds depending on the parameter, hold above one
+  threshold for the whole segment.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.2 (the method of continuity) and its use in Theorem 6.8.
 -/
 
@@ -70,11 +73,12 @@ variable {𝕜 E F X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup
 namespace IsCompact
 
 omit [CompleteSpace E] in
-/-- **A priori estimates are uniform on a compact parameter set.** Let `L` be a family of continuous
-linear maps `E →L[𝕜] F`, continuous in operator norm on a compact set `S`, each of which satisfies
-an a priori estimate `‖x‖ ≤ C t * ‖L t x‖`. Then one constant `C` serves for every `t ∈ S`. Near
-each `t` the perturbation `L s - L t` is small compared with `1 / C t`, so `L s` satisfies the
-estimate with constant `2 C t`, and finitely many such neighbourhoods cover `S`. -/
+/-- *A priori estimates are uniform on a compact parameter set.* Let {lean}`L` be a family of
+continuous linear maps {lean}`E →L[𝕜] F`, continuous in operator norm on a compact set {lean}`S`,
+each of which satisfies an a priori estimate $`\|x\| \le C t \|L t x\|`. Then one constant $`C`
+serves for every $`t \in S`. Near each $`t` the perturbation $`L s - L t` is small compared with
+$`1 / C t`, so $`L s` satisfies the estimate with constant $`2 C t`, and finitely many such
+neighbourhoods cover {lean}`S`. -/
 theorem exists_forall_norm_le_mul_norm_apply (hS : IsCompact S) (hL : ContinuousOn L S)
     (hC : ∀ t ∈ S, ∃ C : ℝ, ∀ x, ‖x‖ ≤ C * ‖L t x‖) :
     ∃ C : ℝ, ∀ t ∈ S, ∀ x, ‖x‖ ≤ C * ‖L t x‖ := by
@@ -108,10 +112,10 @@ end IsCompact
 
 namespace IsPreconnected
 
-/-- **The method of continuity.** Let `E` be a Banach space and `L` a family of continuous linear
-maps `E →L[𝕜] F`, continuous in operator norm on a preconnected set `S`, satisfying the uniform
-a priori estimate `‖x‖ ≤ C * ‖L t x‖` for `t ∈ S`. Then for `s, t ∈ S`, `L s` is surjective if
-and only if `L t` is. -/
+/-- *The method of continuity.* Let {lean}`E` be a Banach space and {lean}`L` a family of continuous
+linear maps {lean}`E →L[𝕜] F`, continuous in operator norm on a preconnected set {lean}`S`,
+satisfying the uniform a priori estimate $`\|x\| \le C \|L t x\|` for $`t \in S`. Then for
+$`s, t \in S`, {lean}`L s` is surjective if and only if {lean}`L t` is. -/
 theorem surjective_iff_of_forall_norm_le (hS : IsPreconnected S) (hL : ContinuousOn L S)
     (hC : ∀ t ∈ S, ∀ x, ‖x‖ ≤ C * ‖L t x‖) (hs : s ∈ S) (ht : t ∈ S) :
     Surjective (L s) ↔ Surjective (L t) := by
@@ -125,19 +129,20 @@ theorem surjective_iff_of_forall_norm_le (hS : IsPreconnected S) (hL : Continuou
     fun h' ↦ (ContinuousLinearMap.isInvertible_of_mul_norm_sub_lt h' (hC t ht)
       (by rwa [norm_sub_rev])).surjective⟩
 
-/-- **The method of continuity, invertible form.** Under the hypotheses of
-`IsPreconnected.surjective_iff_of_forall_norm_le`, if one `L s`, `s ∈ S`, is surjective, then
-every `L t`, `t ∈ S`, is invertible. Its inverse satisfies `‖(L t)⁻¹ y‖ ≤ C * ‖y‖` by
-`ContinuousLinearMap.norm_inverse_apply_le_of_forall_norm_le`. -/
+/-- *The method of continuity, invertible form.* Under the hypotheses of
+{name}`IsPreconnected.surjective_iff_of_forall_norm_le`, if one {lean}`L s`, $`s \in S`, is
+surjective, then every {lean}`L t`, $`t \in S`, is invertible. Its inverse satisfies
+$`\|(L t)^{-1} y\| \le C \|y\|` by
+{name}`ContinuousLinearMap.norm_inverse_apply_le_of_forall_norm_le`. -/
 theorem isInvertible_of_forall_norm_le (hS : IsPreconnected S) (hL : ContinuousOn L S)
     (hC : ∀ t ∈ S, ∀ x, ‖x‖ ≤ C * ‖L t x‖) (hs : s ∈ S) (ht : t ∈ S) (h : Surjective (L s)) :
     (L t).IsInvertible :=
   ContinuousLinearMap.isInvertible_of_surjective_of_forall_norm_le
     ((hS.surjective_iff_of_forall_norm_le hL hC hs ht).1 h) (hC t ht)
 
-/-- Under the hypotheses of `IsPreconnected.surjective_iff_of_forall_norm_le`, if one `L s`,
-`s ∈ S`, is surjective, then the inverses `(L t)⁻¹` depend continuously on `t ∈ S` in operator
-norm. -/
+/-- Under the hypotheses of {name}`IsPreconnected.surjective_iff_of_forall_norm_le`, if one
+{lean}`L s`, $`s \in S`, is surjective, then the inverses $`(L t)^{-1}` depend continuously on
+$`t \in S` in operator norm. -/
 theorem continuousOn_inverse_of_forall_norm_le (hS : IsPreconnected S) (hL : ContinuousOn L S)
     (hC : ∀ t ∈ S, ∀ x, ‖x‖ ≤ C * ‖L t x‖) (hs : s ∈ S) (h : Surjective (L s)) :
     ContinuousOn (fun t ↦ (L t).inverse) S := fun t ht ↦
@@ -148,9 +153,10 @@ end IsPreconnected
 
 namespace ContinuousLinearMap
 
-/-- **The method of continuity** (Gilbarg–Trudinger, Theorem 5.2). Let `E` be a Banach space and
-`L₀, L₁ : E →L[𝕜] F`. If the operators `L t = (1 - t) L₀ + t L₁` satisfy the a priori estimate
-`‖x‖ ≤ C * ‖L t x‖` for every `t ∈ [0, 1]`, then `L₀` is surjective if and only if `L₁` is. -/
+/-- *The method of continuity* (Gilbarg–Trudinger, Theorem 5.2). Let {lean}`E` be a Banach space and
+{lean}`L₀`, {lean}`L₁` of type {lean}`E →L[𝕜] F`. If the operators $`L t = (1 - t) L_0 + t L_1`
+satisfy the a priori estimate $`\|x\| \le C \|L t x\|` for every $`t \in [0, 1]`, then {lean}`L₀` is
+surjective if and only if {lean}`L₁` is. -/
 theorem surjective_iff_of_forall_norm_le_lineMap [NormedSpace ℝ F] [SMulCommClass 𝕜 ℝ F]
     {L₀ L₁ : E →L[𝕜] F}
     (hC : ∀ t ∈ Icc (0 : ℝ) 1, ∀ x, ‖x‖ ≤ C * ‖AffineMap.lineMap L₀ L₁ t x‖) :
@@ -160,11 +166,12 @@ theorem surjective_iff_of_forall_norm_le_lineMap [NormedSpace ℝ F] [SMulCommCl
     (right_mem_Icc.2 zero_le_one)
 
 omit [CompleteSpace E] in
-/-- **The method of continuity on a complete subspace.** Let `M` be a complete subspace of `E` and
-`L₀, L₁ : E →L[𝕜] F`. If for each `t ∈ [0, 1]` the operator `L t = (1 - t) L₀ + t L₁` satisfies an
-a priori estimate `‖x‖ ≤ C * ‖L t x‖` on `M`, with `C` depending on `t`, and `L₀` maps `M` onto
-`F`, then for every `f ∈ F` there is exactly one `x ∈ M` with `L₁ x = f`. This is how boundary
-value problems are solved: `M` is the space of functions satisfying the boundary condition. -/
+/-- *The method of continuity on a complete subspace.* Let {lean}`M` be a complete subspace of
+{lean}`E` and {lean}`L₀`, {lean}`L₁` of type {lean}`E →L[𝕜] F`. If for each $`t \in [0, 1]` the
+operator $`L t = (1 - t) L_0 + t L_1` satisfies an a priori estimate $`\|x\| \le C \|L t x\|` on
+{lean}`M`, with $`C` depending on $`t`, and {lean}`L₀` maps {lean}`M` onto {lean}`F`, then for every
+$`f \in F` there is exactly one $`x \in M` with $`L_1 x = f`. This is how boundary value problems
+are solved: {lean}`M` is the space of functions satisfying the boundary condition. -/
 theorem existsUnique_mem_apply_eq_of_forall_norm_le_lineMap [NormedSpace ℝ F]
     [SMulCommClass 𝕜 ℝ F] {L₀ L₁ : E →L[𝕜] F} (M : Submodule 𝕜 E) [CompleteSpace M]
     (hC : ∀ t ∈ Icc (0 : ℝ) 1, ∃ C : ℝ, ∀ x ∈ M, ‖x‖ ≤ C * ‖AffineMap.lineMap L₀ L₁ t x‖)
@@ -189,8 +196,8 @@ theorem existsUnique_mem_apply_eq_of_forall_norm_le_lineMap [NormedSpace ℝ F]
     hx, sub_self, norm_zero, mul_zero] at h
   exact sub_eq_zero.1 (Subtype.ext_iff.1 (norm_le_zero_iff.1 h))
 
-/-- Two points of the segment `t ↦ (1 - t) L₀ + t L₁` of operators differ by a multiple of
-`L₁ - L₀`: `L t x - L s x = (t - s) • (L₁ x - L₀ x)`. -/
+/-- Two points of the segment $`t \mapsto (1 - t) L_0 + t L_1` of operators differ by a multiple of
+$`L_1 - L_0`: $`L t x - L s x = (t - s) \cdot (L_1 x - L_0 x)`. -/
 theorem lineMap_apply_sub_lineMap_apply {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] (L₀ L₁ : X →L[ℝ] Y) (t s : ℝ) (x : X) :
     AffineMap.lineMap L₀ L₁ t x - AffineMap.lineMap L₀ L₁ s x = (t - s) • (L₁ x - L₀ x) := by
@@ -201,16 +208,17 @@ end ContinuousLinearMap
 
 namespace TauCeti
 
-/-- **One threshold for a segment of shifted estimates.** Let `X μ i`, `D i` and `F t μ i` be real
-numbers depending on a shift `μ`, a parameter `t` and an index `i` from an arbitrary type, with
-`0 ≤ D i ≤ X μ i` for `μ ≥ 0` and `F t μ i ≤ F s μ i + K |t - s| D i`. If for each `t ∈ [0, 1]`
-the estimate `X μ i ≤ C F t μ i` holds for every `i` once `μ` is above a threshold depending on
-`t`, then one threshold serves every `t ∈ [0, 1]`, with the constant `2 C`.
+/-- *One threshold for a segment of shifted estimates.* Let $`X \mu i`, $`D i` and $`F t \mu i` be
+real numbers depending on a shift $`\mu`, a parameter $`t` and an index $`i` from an arbitrary type,
+with $`0 \le D i \le X \mu i` for $`\mu \ge 0` and $`F t \mu i \le F s \mu i + K |t - s| D i`. If
+for each $`t \in [0, 1]` the estimate $`X \mu i \le C F t \mu i` holds for every $`i` once $`\mu` is
+above a threshold depending on $`t`, then one threshold serves every $`t \in [0, 1]`, with the
+constant $`2 C`.
 
 This makes a priori estimates with a large zero-order shift, such as
-`μ ‖u‖ + ‖D²u‖ ≤ C ‖L u - μ u‖`, uniform along the segment of operators of the method of
-continuity: the threshold depends on the operator, but near each `t` the change of operator is
-absorbed by the highest-order term `D i`, uniformly in `μ`. -/
+$`\mu \|u\| + \|D^2u\| \le C \|L u - \mu u\|`, uniform along the segment of operators of the method
+of continuity: the threshold depends on the operator, but near each $`t` the change of operator is
+absorbed by the highest-order term $`D i`, uniformly in $`\mu`. -/
 theorem exists_forall_mem_Icc_le_two_mul_of_forall_mem_Icc {ι : Type*} {X : ℝ → ι → ℝ}
     {D : ι → ℝ} {F : ℝ → ℝ → ι → ℝ} {C K : ℝ} (hC : 0 ≤ C) (hK : 0 ≤ K) (hD : ∀ i, 0 ≤ D i)
     (hDX : ∀ μ, 0 ≤ μ → ∀ i, D i ≤ X μ i)

@@ -10,6 +10,8 @@ public import Mathlib.LinearAlgebra.Eigenspace.Basic
 public import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
+set_option doc.verso true
+
 /-!
 # Approximate-point spectrum of bounded operators
 
@@ -24,7 +26,7 @@ Completeness is used for the inclusion of the boundary of the spectrum.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, second edition, Chapter VII,
+* J. B. Conway, _A Course in Functional Analysis_, second edition, Chapter VII,
   approximate-point spectrum.
 -/
 
@@ -84,7 +86,7 @@ theorem notMem_approximatePointSpectrum_iff (T : E →L[𝕜] E) (z : 𝕜) :
   · rintro ⟨c, hc, hbound⟩
     exact ⟨c, hc, fun x hx ↦ by simpa only [hx, mul_one] using hbound x⟩
 
-/-- Every eigenvalue of `T` lies in its approximate-point spectrum. -/
+/-- Every eigenvalue of {lean}`T` lies in its approximate-point spectrum. -/
 theorem mem_approximatePointSpectrum_of_hasEigenvalue (T : E →L[𝕜] E) {z : 𝕜}
     (hz : Module.End.HasEigenvalue T.toLinearMap z) : z ∈ T.approximatePointSpectrum := by
   obtain ⟨x, hx, hx0⟩ := hz.exists_hasEigenvector

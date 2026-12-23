@@ -10,25 +10,28 @@ public import TauCeti.Analysis.Normed.Operator.Compact.Eigenspace
 public import TauCeti.Analysis.Normed.Operator.RangePow
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 
+set_option doc.verso true
+
 /-!
 # Nilpotent and invertible parts of a compact operator
 
-At every nonzero scalar `μ`, a compact operator `K` on a Banach space over a complete
+At every nonzero scalar $`\mu`, a compact operator $`K` on a Banach space over a complete
 nontrivially normed field splits into a finite-dimensional generalized eigenspace and a closed
-complementary range. On the first summand `K - μ • 1` is nilpotent, and on the second it has a
-bounded inverse. The restrictions use the inherited subspace norms. In particular, invertibility
+complementary range. On the first summand $`K - \mu \cdot 1` is nilpotent, and on the second it has
+a bounded inverse. The restrictions use the inherited subspace norms. In particular, invertibility
 here is in the algebra of continuous linear maps, not merely algebraic bijectivity.
 
 The stable subspaces and bounded coordinate projections are constructed in
-`Compact.Decomposition`. This file supplies the restrictions needed to use that splitting
-as an operator decomposition, including when `μ` is in the resolvent or the space is zero.
-For a previously chosen exponent, use `LinearMap.pow_restrict_ker_pow_eq_zero` and
-`ContinuousLinearMap.isUnit_restrict_range_pow_of_stable` directly; the bundled theorem
-below is a corollary of these compactness-free restriction lemmas.
+{module}`TauCeti.Analysis.Normed.Operator.Compact.Decomposition`. This file supplies the
+restrictions needed to use that splitting as an operator decomposition, including when $`\mu` is in
+the resolvent or the space is zero. For a previously chosen exponent, use
+{name}`LinearMap.pow_restrict_ker_pow_eq_zero` and
+{name}`ContinuousLinearMap.isUnit_restrict_range_pow_of_stable` directly; the bundled theorem below
+is a corollary of these compactness-free restriction lemmas.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, Chapter VI, Section 5.
+* J. B. Conway, _A Course in Functional Analysis_, Chapter VI, Section 5.
 -/
 
 public section
@@ -38,7 +41,7 @@ namespace IsCompactOperator
 variable {𝕜 X : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X] {K : X →L[𝕜] X}
 
-/-- **The nilpotent/invertible Riesz decomposition.** For a compact operator and a nonzero
+/-- *The nilpotent/invertible Riesz decomposition.* For a compact operator and a nonzero
 scalar, the stable kernel and range of the shifted operator are topological complements.
 The kernel is finite dimensional and the shifted restriction to it is nilpotent; the
 restriction to the range is invertible as a bounded operator. The stable exponent also

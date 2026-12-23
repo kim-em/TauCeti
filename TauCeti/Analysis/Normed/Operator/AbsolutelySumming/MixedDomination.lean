@@ -8,24 +8,27 @@ module
 public import TauCeti.Topology.ContinuousMap.WeakLpNorm
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
+set_option doc.verso true
+
 /-!
 # Mixed domination implies a summing bound
 
-Let `T : C(K, 𝕜) →L[𝕜] E`, where `K` is compact and `𝕜` is a nontrivially normed field. Suppose a
-probability measure `μ` and a constant `C ≥ 0` give the mixed estimate
-`‖T f‖ ≤ C (∫ x, ‖f x‖ ∂μ) ^ (1 / q) ‖f‖ ^ (1 - 1 / q)` for every continuous `f`.
-Then the `ℓ^q` norm of any finite image family is at most `C` times the family's weak
-`ℓ¹` norm. Thus mixed domination controls the `(q, 1)`-summing constant without increasing
-the multiplier. This is the lower bound on the best possible domination multiplier in
-Pisier's factorization theorem.
+Let a continuous $`\mathbb{k}`-linear map $`T` from $`C(K, \mathbb{k})` to $`E`, where $`K` is
+compact and $`\mathbb{k}` is a nontrivially normed field. Suppose a probability measure $`\mu` and a
+constant $`C \ge 0` give the mixed estimate
+$`\|T(f)\| \le C \left(\int \|f(x)\| \, d\mu(x)\right)^{1 / q} \|f\|^{1 - 1 / q}` for every
+continuous $`f`. Then the $`\mathcal{l}^q` norm of any finite image family is at most $`C` times the
+family's weak $`\mathcal{l}^1` norm. Thus mixed domination controls the $`(q, 1)`-summing constant
+without increasing the multiplier. This is the lower bound on the best possible domination
+multiplier in Pisier's factorization theorem.
 
-The exponent `q` can be any finite exponent at least one, including one. Neither the
+The exponent $`q` can be any finite exponent at least one, including one. Neither the
 range nor the domain needs a completeness assumption, and the compact space need not
 be Hausdorff. The finite-family statement includes empty families.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.2, pp. 74–79.
 -/
 
@@ -85,9 +88,9 @@ private theorem sum_norm_rpow_le_of_mixed_bound (T : C(K, 𝕜) →L[𝕜] E)
       rw [Real.mul_rpow hC hW, hWpow]
       ring
 
-/-- A mixed domination estimate on `C(K, 𝕜)` by a probability measure implies the
-`(q, 1)`-summing inequality with the same constant. This is the finite-tuple form,
-valid for every finite index type and every finite exponent `1 ≤ q`. -/
+/-- A mixed domination estimate on $`C(K, \mathbb{k})` by a probability measure implies the
+$`(q, 1)`-summing inequality with the same constant. This is the finite-tuple form,
+valid for every finite index type and every finite exponent $`1 \le q`. -/
 theorem norm_toLp_le_mul_weakLpNorm_one_of_mixed_bound (T : C(K, 𝕜) →L[𝕜] E)
     (μ : Measure K) [IsProbabilityMeasure μ] {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : q ≠ ∞)
     {C : ℝ} (hC : 0 ≤ C)

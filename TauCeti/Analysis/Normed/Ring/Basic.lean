@@ -7,72 +7,84 @@ module
 
 public import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.Algebra.Ring.Idempotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary inequalities in seminormed rings
 
 This file records elementary consequences of the submultiplicativity of the norm (for instance, an
-idempotent has norm at least `1` exactly when it is nonzero: `IsIdempotentElem.one_le_norm_iff`,
-so an idempotent has norm `< 1` exactly when it is `0` and lies within `< 1` of `1` exactly when it
-is `1`), including its form
-`‖a * b‖ₑ ≤ ‖a‖ₑ * ‖b‖ₑ` for the extended norm (`TauCeti.eNorm_mul_le`), `‖1‖ ≤ 1`
-(`TauCeti.norm_one_le_one`) and, for a multiplicative norm, `‖1‖ ∈ {0, 1}`
-(`TauCeti.norm_one_eq_zero_or_eq_one`), so that a bound `‖x‖ ≤ 1` may assume `NormOneClass`
-(`TauCeti.norm_le_one_of_normOneClass`), exact positive-power norms for multiplicative norms without
-`NormOneClass` (so `‖qⁿ‖ < 1 ↔ ‖q‖ < 1` for `n ≠ 0`, `TauCeti.norm_pow_lt_one_iff`),
-an estimate for `‖w - 1‖` with `‖w‖ ≤ 1` when the norm is multiplicative
-(`TauCeti.norm_sub_one_le_norm_sub_one_mul_add`), convergence to `0` of finite partial products
-when factors tend to `0` cofinitely (`TauCeti.tendsto_finsetProd_cofinite_zero`), and norm bounds
-for powers of units — such as `‖uⁿ‖ ≤ rⁿ` for `n ≠ 0` when `‖u‖ ≤ r` and `‖u⁻¹‖ ≤ r⁻¹`
-(`Units.norm_zpow_le`), and the shell lemma `Units.exists_lt_norm_zpow_lt` showing that the
-norms of integer powers of a unit `u` with `‖u‖ < 1` in a nontrivial normed ring visit every open
-interval `(a, b)` with `0 ≤ a` and `a * ‖u⁻¹‖ < b`.
+idempotent has norm at least $`1` exactly when it is nonzero:
+{forward}`IsIdempotentElem.one_le_norm_iff`, so an idempotent has norm $`< 1` exactly when it is
+$`0` and lies within $`< 1` of $`1` exactly when it is $`1`), including its form
+`‖a * b‖ₑ ≤ ‖a‖ₑ * ‖b‖ₑ` for the extended norm ({forward}`TauCeti.eNorm_mul_le`), $`\|1\| \le 1`
+({forward}`TauCeti.norm_one_le_one`) and, for a multiplicative norm, `‖1‖ ∈ {0, 1}`
+({forward}`TauCeti.norm_one_eq_zero_or_eq_one`), so that a bound $`\|x\| \le 1` may assume
+{name}`NormOneClass` ({forward}`TauCeti.norm_le_one_of_normOneClass`), exact positive-power norms
+for multiplicative norms without {name}`NormOneClass` (so $`\|q^n\| < 1 \leftrightarrow \|q\| < 1`
+for $`n \ne 0`, {forward}`TauCeti.norm_pow_lt_one_iff`), an estimate for $`\|w - 1\|` with
+$`\|w\| \le 1` when the norm is multiplicative
+({forward}`TauCeti.norm_sub_one_le_norm_sub_one_mul_add`), convergence to $`0` of finite partial
+products when factors tend to $`0` cofinitely ({forward}`TauCeti.tendsto_finsetProd_cofinite_zero`),
+and norm bounds for powers of units — such as $`\|u^n\| \le r^n` for $`n \ne 0` when $`\|u\| \le r`
+and $`\|u^{-1}\| \le r^{-1}` ({forward}`Units.norm_zpow_le`), and the shell lemma
+{forward}`Units.exists_lt_norm_zpow_lt` showing that the norms of integer powers of a unit $`u` with
+$`\|u\| < 1` in a nontrivial normed ring visit every open interval $`(a, b)` with $`0 \le a` and
+$`a \cdot \|u^{-1}\| < b`.
 
-Likewise, under a multiplicative norm an equality `‖x‖ = ‖y‖` may assume `NormOneClass`
-(`TauCeti.norm_eq_norm_of_normOneClass`), and when moreover `‖1‖ = 1`, a root of unity has norm one
-(`TauCeti.norm_eq_one_of_pow_eq_one`). An element `c` with `0 < ‖c‖` and `‖c‖ ≠ 1`
-satisfies `c ^ n = c` only for `n = 1` (`TauCeti.pow_eq_self_iff_of_norm_ne_one`).
+Likewise, under a multiplicative norm an equality $`\|x\| = \|y\|` may assume {name}`NormOneClass`
+({forward}`TauCeti.norm_eq_norm_of_normOneClass`), and when moreover $`\|1\| = 1`, a root of unity
+has norm one ({forward}`TauCeti.norm_eq_one_of_pow_eq_one`). An element $`c` with $`0 < \|c\|` and
+$`\|c\| \ne 1` satisfies $`c^n = c` only for $`n = 1`
+({forward}`TauCeti.pow_eq_self_iff_of_norm_ne_one`).
 
-The affine estimate `TauCeti.sub_mul_mem_closedBall_of_norm_le` bounds the distance of
-`w₀ - w₁ * u` from `w₀` using a bound on the norm of `u`. For `‖w‖ ≤ 1` and `‖c‖ ≤ 1`,
-`‖w - z * c‖ ^ 2 ≤ 2 + 2 * ‖z‖ ^ 2` (`TauCeti.sq_norm_sub_mul_le`). When `‖1‖ = 1` the powers of
-`w` in the closed ball of radius `r` about `0` satisfy `‖wᵏ‖ ≤ rᵏ`
-(`TauCeti.norm_pow_le_of_mem_closedBall`).
+The affine estimate {forward}`TauCeti.sub_mul_mem_closedBall_of_norm_le` bounds the distance of
+$`w_0 - w_1 \cdot u` from $`w_0` using a bound on the norm of $`u`. For $`\|w\| \le 1` and
+$`\|c\| \le 1`, $`\|w - z \cdot c\|^2 \le 2 + 2 \cdot \|z\|^2`
+({forward}`TauCeti.sq_norm_sub_mul_le`). When $`\|1\| = 1` the powers of $`w` in the closed ball of
+radius $`r` about $`0` satisfy $`\|w^k\| \le r^k`
+({forward}`TauCeti.norm_pow_le_of_mem_closedBall`).
 
-Among the former are the estimates `‖e * a - c‖ ≤ ‖e‖ ‖a - b‖ + ‖e * b - c‖`
-(`TauCeti.norm_mul_sub_le_left`) and `‖a * e - c‖ ≤ ‖a - b‖ ‖e‖ + ‖b * e - c‖`
-(`TauCeti.norm_mul_sub_le_right`), which compare a product with `c` through the product with `b`,
-the nonvanishing `1 - x ≠ 0` and `x - 1 ≠ 0` for `‖x‖ < 1`
-(`TauCeti.one_sub_ne_zero_of_norm_lt_one`, `TauCeti.sub_one_ne_zero_of_norm_lt_one`),
-the equivalence of `w₁ = w₁ * w₂` with `w₁ = 0` when `‖w₂‖ < 1`
-(`TauCeti.left_eq_mul_iff_of_norm_lt_one`, and `TauCeti.mul_eq_left_iff_of_norm_lt_one` for the
-form `w₁ * w₂ = w₁`),
-the lower bound `1 - ‖q‖ ≤ ‖1 - qⁿ‖` for `‖q‖ ≤ 1` and `n ≠ 0`
-(`TauCeti.one_sub_norm_le_norm_one_sub_pow`),
-and `‖a * c - b * d‖ₑ ≤ ‖a - b‖ₑ + ‖c - d‖ₑ` for `‖b‖ ≤ 1` and `‖c‖ ≤ 1`
-(`TauCeti.eNorm_mul_sub_mul_le`), which bounds the change of a product of two factors.
+Among the former are the estimates $`\|e \cdot a - c\| \le \|e\| \|a - b\| + \|e \cdot b - c\|`
+({forward}`TauCeti.norm_mul_sub_le_left`) and
+$`\|a \cdot e - c\| \le \|a - b\| \|e\| + \|b \cdot e - c\|`
+({forward}`TauCeti.norm_mul_sub_le_right`), which compare a product with $`c` through the product
+with $`b`, the nonvanishing $`1 - x \ne 0` and $`x - 1 \ne 0` for $`\|x\| < 1`
+({forward}`TauCeti.one_sub_ne_zero_of_norm_lt_one`,
+{forward}`TauCeti.sub_one_ne_zero_of_norm_lt_one`), the equivalence of $`w_1 = w_1 \cdot w_2` with
+$`w_1 = 0` when $`\|w_2\| < 1` ({forward}`TauCeti.left_eq_mul_iff_of_norm_lt_one`, and
+{forward}`TauCeti.mul_eq_left_iff_of_norm_lt_one` for the form $`w_1 \cdot w_2 = w_1`), the lower
+bound $`1 - \|q\| \le \|1 - q^n\|` for $`\|q\| \le 1` and $`n \ne 0`
+({forward}`TauCeti.one_sub_norm_le_norm_one_sub_pow`), and `‖a * c - b * d‖ₑ ≤ ‖a - b‖ₑ + ‖c - d‖ₑ`
+for $`\|b\| \le 1` and $`\|c\| \le 1` ({forward}`TauCeti.eNorm_mul_sub_mul_le`), which bounds the
+change of a product of two factors.
 
 Multiplying by elements of norm at most one on the left, on the right or on both sides does not
-increase the norm (`TauCeti.norm_mul_le_of_norm_le_one_left`,
-`TauCeti.norm_mul_le_of_norm_le_one_right`, `TauCeti.norm_mul_mul_le_of_norm_le_one`).
+increase the norm ({forward}`TauCeti.norm_mul_le_of_norm_le_one_left`,
+{forward}`TauCeti.norm_mul_le_of_norm_le_one_right`,
+{forward}`TauCeti.norm_mul_mul_le_of_norm_le_one`).
 
-Powers of two elements of norm at most `M` differ by at most `n * M ^ (n - 1)` times their
-distance: `‖xⁿ - yⁿ‖ ≤ n * M ^ (n - 1) * ‖x - y‖` (`TauCeti.norm_pow_sub_pow_le`), which bounds the
-error of evaluating a polynomial at an approximation of its argument.
+Powers of two elements of norm at most $`M` differ by at most $`n \cdot M^{n - 1}` times their
+distance: $`\|x^n - y^n\| \le n \cdot M^{n - 1} \cdot \|x - y\|`
+({forward}`TauCeti.norm_pow_sub_pow_le`), which bounds the error of evaluating a polynomial at an
+approximation of its argument.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `‖u‖ ≤ ρ`, then `w₀ - w₁ * u` lies in the closed ball of radius `‖w₁‖ * ρ` about `w₀`. -/
+/-- If $`\|u\| \le \rho`, then $`w_0 - w_1 \cdot u` lies in the closed ball of radius
+$`\|w_1\| \cdot \rho` about {lean}`w₀`. -/
 theorem sub_mul_mem_closedBall_of_norm_le {R : Type*} [NonUnitalSeminormedRing R]
     (w₀ w₁ : R) {u : R} {ρ : ℝ} (hu : ‖u‖ ≤ ρ) :
     w₀ - w₁ * u ∈ Metric.closedBall w₀ (‖w₁‖ * ρ) := by
   rw [mem_closedBall_iff_norm, sub_sub_cancel_left, norm_neg]
   exact norm_mul_le_of_le le_rfl hu
 
-/-- If `‖w‖ ≤ 1` and `‖c‖ ≤ 1`, the squared norm of `w - z * c` is at most `2 + 2 * ‖z‖ ^ 2`. -/
+/-- If $`\|w\| \le 1` and $`\|c\| \le 1`, the squared norm of $`w - z \cdot c` is at most
+$`2 + 2 \cdot \|z\|^2`. -/
 theorem sq_norm_sub_mul_le {R : Type*} [NonUnitalSeminormedRing R] {w c : R} (hw : ‖w‖ ≤ 1)
     (z : R) (hc : ‖c‖ ≤ 1) : ‖w - z * c‖ ^ 2 ≤ 2 + 2 * ‖z‖ ^ 2 := by
   have h := (norm_sub_le w (z * c)).trans
@@ -85,7 +97,7 @@ theorem norm_mul_lt_one {K : Type*} [NonUnitalSeminormedRing K] (u v : K) (hu : 
     (hv : ‖v‖ ≤ 1) : ‖u * v‖ < 1 :=
   (norm_mul_le u v).trans_lt <| (mul_le_of_le_one_right (norm_nonneg u) hv).trans_lt hu
 
-/-- In a normed ring with `‖w₂‖ < 1`, `w₁ = w₁ * w₂` holds exactly when `w₁ = 0`. -/
+/-- In a normed ring with $`\|w_2\| < 1`, $`w_1 = w_1 \cdot w_2` holds exactly when $`w_1 = 0`. -/
 @[simp]
 theorem left_eq_mul_iff_of_norm_lt_one {R : Type*} [NonUnitalNormedRing R] {w₁ w₂ : R}
     (h2 : ‖w₂‖ < 1) : w₁ = w₁ * w₂ ↔ w₁ = 0 := by
@@ -94,35 +106,36 @@ theorem left_eq_mul_iff_of_norm_lt_one {R : Type*} [NonUnitalNormedRing R] {w₁
   have h1 : ‖w₁‖ ≤ ‖w₁‖ * ‖w₂‖ := (congrArg norm h).le.trans (norm_mul_le _ _)
   exact h1.not_gt (mul_lt_of_lt_one_right (norm_pos_iff.2 h0) h2)
 
-/-- In a normed ring with `‖w₂‖ < 1`, `w₁ * w₂ = w₁` holds exactly when `w₁ = 0`. -/
+/-- In a normed ring with $`\|w_2\| < 1`, $`w_1 \cdot w_2 = w_1` holds exactly when $`w_1 = 0`. -/
 @[simp]
 theorem mul_eq_left_iff_of_norm_lt_one {R : Type*} [NonUnitalNormedRing R] {w₁ w₂ : R}
     (h2 : ‖w₂‖ < 1) : w₁ * w₂ = w₁ ↔ w₁ = 0 :=
   eq_comm.trans (left_eq_mul_iff_of_norm_lt_one h2)
 
-/-- The extended norm is submultiplicative: `‖a * b‖ₑ ≤ ‖a‖ₑ * ‖b‖ₑ`. -/
+/-- The extended norm is submultiplicative: {lean}`‖a * b‖ₑ ≤ ‖a‖ₑ * ‖b‖ₑ`. -/
 theorem eNorm_mul_le {R : Type*} [NonUnitalSeminormedRing R] (a b : R) :
     ‖a * b‖ₑ ≤ ‖a‖ₑ * ‖b‖ₑ := by
   simpa only [eNorm_eq_nnNorm, ← ENNReal.coe_mul, ENNReal.coe_le_coe] using nnNorm_mul_le a b
 
-/-- The distance from `e * a` to `c` exceeds the distance from `e * b` to `c` by at most
-`‖e‖ ‖a - b‖`: `‖e * a - c‖ ≤ ‖e‖ ‖a - b‖ + ‖e * b - c‖`. -/
+/-- The distance from $`e \cdot a` to {lean}`c` exceeds the distance from $`e \cdot b` to {lean}`c`
+by at most $`\|e\| \|a - b\|`: $`\|e \cdot a - c\| \le \|e\| \|a - b\| + \|e \cdot b - c\|`. -/
 theorem norm_mul_sub_le_left {R : Type*} [NonUnitalSeminormedRing R] (e a b c : R) :
     ‖e * a - c‖ ≤ ‖e‖ * ‖a - b‖ + ‖e * b - c‖ := by
   rw [← sub_add_sub_cancel (e * a) (e * b) c, ← mul_sub]
   exact (norm_add_le _ _).trans (add_le_add (norm_mul_le _ _) le_rfl)
 
-/-- The distance from `a * e` to `c` exceeds the distance from `b * e` to `c` by at most
-`‖a - b‖ ‖e‖`: `‖a * e - c‖ ≤ ‖a - b‖ ‖e‖ + ‖b * e - c‖`. This is the right-multiplication
-version of `TauCeti.norm_mul_sub_le_left`. -/
+/-- The distance from $`a \cdot e` to {lean}`c` exceeds the distance from $`b \cdot e` to {lean}`c`
+by at most $`\|a - b\| \|e\|`: $`\|a \cdot e - c\| \le \|a - b\| \|e\| + \|b \cdot e - c\|`. This is
+the right-multiplication version of {name}`TauCeti.norm_mul_sub_le_left`. -/
 theorem norm_mul_sub_le_right {R : Type*} [NonUnitalSeminormedRing R] (e a b c : R) :
     ‖a * e - c‖ ≤ ‖a - b‖ * ‖e‖ + ‖b * e - c‖ := by
   rw [← sub_add_sub_cancel (a * e) (b * e) c, ← sub_mul]
   exact (norm_add_le _ _).trans (add_le_add (norm_mul_le _ _) le_rfl)
 
-/-- Replacing the factors `b` and `d` of `b * d` by `a` and `c` changes the product by at most the
-sum of the two changes, `‖a * c - b * d‖ₑ ≤ ‖a - b‖ₑ + ‖c - d‖ₑ`, when `‖b‖ ≤ 1` and `‖c‖ ≤ 1`.
-This is the normed counterpart of `TauCeti.abs_mul_sub_mul_le`. -/
+/-- Replacing the factors {lean}`b` and {lean}`d` of $`b \cdot d` by {lean}`a` and {lean}`c` changes
+the product by at most the sum of the two changes, {lean}`‖a * c - b * d‖ₑ ≤ ‖a - b‖ₑ + ‖c - d‖ₑ`,
+when $`\|b\| \le 1` and $`\|c\| \le 1`. This is the normed counterpart of
+`TauCeti.abs_mul_sub_mul_le`. -/
 theorem eNorm_mul_sub_mul_le {R : Type*} [NonUnitalSeminormedRing R] {a b c d : R}
     (hb : ‖b‖ ≤ 1) (hc : ‖c‖ ≤ 1) : ‖a * c - b * d‖ₑ ≤ ‖a - b‖ₑ + ‖c - d‖ₑ := by
   have h : ‖a * c - b * d‖ ≤ ‖a - b‖ + ‖c - d‖ := by
@@ -153,18 +166,18 @@ theorem norm_mul_mul_le_of_norm_le_one (hp : ‖p‖ ≤ 1) (hq : ‖q‖ ≤ 1)
 
 end NormLeOne
 
-/-- For `‖q‖ < 1` also `‖qⁿ‖ < 1` for every `n ≠ 0`. -/
+/-- For $`\|q\| < 1` also $`\|q^n\| < 1` for every $`n \ne 0`. -/
 theorem norm_pow_lt_one {R : Type*} [SeminormedRing R] {q : R} (hq : ‖q‖ < 1) {n : ℕ}
     (hn : n ≠ 0) : ‖q ^ n‖ < 1 :=
   (norm_pow_le' q (Nat.pos_of_ne_zero hn)).trans_lt (pow_lt_one₀ (norm_nonneg q) hq hn)
 
-/-- On the closed ball of radius `r` about `0`, the powers `wᵏ` are bounded by `rᵏ`. -/
+/-- On the closed ball of radius {lean}`r` about $`0`, the powers $`w^k` are bounded by $`r^k`. -/
 theorem norm_pow_le_of_mem_closedBall {R : Type*} [SeminormedRing R] [NormOneClass R] {r : ℝ}
     {w : R} (hw : w ∈ Metric.closedBall (0 : R) r) (k : ℕ) : ‖w ^ k‖ ≤ r ^ k :=
   (norm_pow_le w k).trans (pow_le_pow_left₀ (norm_nonneg w) (mem_closedBall_zero_iff.1 hw) k)
 
 /-- Multiplying by further powers of an element of norm at most one does not increase the norm:
-`‖qⁿ w‖ ≤ ‖qᵐ w‖` when `‖q‖ ≤ 1` and `m ≤ n`. -/
+$`\|q^n w\| \le \|q^m w\|` when $`\|q\| \le 1` and $`m \le n`. -/
 theorem norm_pow_mul_le_norm_pow_mul {R : Type*} [SeminormedRing R] {q : R} (hq : ‖q‖ ≤ 1)
     (w : R) {m n : ℕ} (hmn : m ≤ n) : ‖q ^ n * w‖ ≤ ‖q ^ m * w‖ := by
   induction n, hmn using Nat.le_induction with
@@ -173,8 +186,8 @@ theorem norm_pow_mul_le_norm_pow_mul {R : Type*} [SeminormedRing R] {q : R} (hq 
     calc ‖q ^ (n + 1) * w‖ = ‖q * (q ^ n * w)‖ := by rw [pow_succ', mul_assoc]
       _ ≤ ‖q ^ m * w‖ := (norm_mul_le_of_norm_le_one_left hq _).trans ih
 
-/-- Without the normalisation `‖1‖ = 1`, powers are still bounded by `‖xⁿ‖ ≤ max ‖1‖ 1 * ‖x‖ⁿ`,
-including the power `x⁰ = 1`. -/
+/-- Without the normalisation $`\|1\| = 1`, powers are still bounded by `‖xⁿ‖ ≤ max ‖1‖ 1 * ‖x‖ⁿ`,
+including the power $`x^0 = 1`. -/
 theorem norm_pow_le_max_mul {R : Type*} [SeminormedRing R] (x : R) (n : ℕ) :
     ‖x ^ n‖ ≤ max ‖(1 : R)‖ 1 * ‖x‖ ^ n := by
   rcases n with _ | n
@@ -182,8 +195,8 @@ theorem norm_pow_le_max_mul {R : Type*} [SeminormedRing R] (x : R) (n : ℕ) :
   · exact (norm_pow_le' x n.succ_pos).trans
       (le_mul_of_one_le_left (by positivity) (le_max_right _ _))
 
-/-- Without the normalisation `‖1‖ = 1`, a product with a power still satisfies
-`‖x * yⁿ‖ ≤ ‖x‖ * ‖y‖ⁿ`, including the case `n = 0`, where `x * y⁰ = x`. -/
+/-- Without the normalisation $`\|1\| = 1`, a product with a power still satisfies
+`‖x * yⁿ‖ ≤ ‖x‖ * ‖y‖ⁿ`, including the case $`n = 0`, where $`x \cdot y^0 = x`. -/
 theorem norm_mul_pow_le {R : Type*} [SeminormedRing R] (x y : R) (n : ℕ) :
     ‖x * y ^ n‖ ≤ ‖x‖ * ‖y‖ ^ n := by
   rcases n with _ | n
@@ -191,23 +204,24 @@ theorem norm_mul_pow_le {R : Type*} [SeminormedRing R] (x y : R) (n : ℕ) :
   · exact (norm_mul_le _ _).trans
       (mul_le_mul_of_nonneg_left (norm_pow_le' y n.succ_pos) (norm_nonneg x))
 
-/-- Without the normalisation `‖1‖ = 1`, multiplying on the right by a power of an element of norm
-at most `1` does not increase the norm. -/
+/-- Without the normalisation $`\|1\| = 1`, multiplying on the right by a power of an element of
+norm at most $`1` does not increase the norm. -/
 theorem norm_mul_pow_le_of_norm_le_one {R : Type*} [SeminormedRing R] {y : R} (x : R)
     (hy : ‖y‖ ≤ 1) (n : ℕ) : ‖x * y ^ n‖ ≤ ‖x‖ :=
   (norm_mul_pow_le x y n).trans
     (mul_le_of_le_one_right (norm_nonneg x) (pow_le_one₀ (norm_nonneg y) hy))
 
 /-- A product of a nonzero power of an element of the open unit ball with any power of an element
-of the closed unit ball stays in the open unit ball: `‖uᵐ vⁿ‖ < 1` for `m ≠ 0`. -/
+of the closed unit ball stays in the open unit ball: $`\|u^m v^n\| < 1` for $`m \ne 0`. -/
 theorem norm_pow_mul_pow_lt_one {K : Type*} [SeminormedRing K] (u v : K) (hu : ‖u‖ < 1)
     (hv : ‖v‖ ≤ 1) {m : ℕ} (hm : m ≠ 0) (n : ℕ) : ‖u ^ m * v ^ n‖ < 1 :=
   calc ‖u ^ m * v ^ n‖ ≤ ‖u ^ m‖ * ‖v‖ ^ n := norm_mul_pow_le _ _ _
     _ ≤ ‖u ^ m‖ := mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hv)
     _ < 1 := norm_pow_lt_one hu hm
 
-/-- **Difference of powers.** If `‖x‖ ≤ M` and `‖y‖ ≤ M`, then
-`‖xⁿ - yⁿ‖ ≤ n * M ^ (n - 1) * ‖x - y‖`. Neither commutativity nor `‖1‖ = 1` is needed. -/
+/-- *Difference of powers.* If $`\|x\| \le M` and $`\|y\| \le M`, then
+$`\|x^n - y^n\| \le n \cdot M^{n - 1} \cdot \|x - y\|`. Neither commutativity nor $`\|1\| = 1` is
+needed. -/
 theorem norm_pow_sub_pow_le {R : Type*} [SeminormedRing R] {x y : R} {M : ℝ} (hx : ‖x‖ ≤ M)
     (hy : ‖y‖ ≤ M) (n : ℕ) : ‖x ^ n - y ^ n‖ ≤ n * M ^ (n - 1) * ‖x - y‖ := by
   have hM : 0 ≤ M := (norm_nonneg x).trans hx
@@ -225,7 +239,8 @@ theorem norm_pow_sub_pow_le {R : Type*} [SeminormedRing R] {x y : R} {M : ℝ} (
           · push_cast
             ring
 
-/-- Left-multiplying by `uⁿ` decreases the norm by at most `‖u⁻¹‖ⁿ`, including the case `n = 0`. -/
+/-- Left-multiplying by $`u^n` decreases the norm by at most `‖u⁻¹‖ⁿ`, including the case $`n = 0`.
+-/
 theorem _root_.Units.norm_le_norm_inv_pow_mul_norm_pow_mul {R : Type*} [SeminormedRing R] (u : Rˣ)
     (n : ℕ) (x : R) :
     ‖x‖ ≤ ‖((u⁻¹ : Rˣ) : R)‖ ^ n * ‖(u : R) ^ n * x‖ := by
@@ -238,9 +253,9 @@ theorem _root_.Units.norm_le_norm_inv_pow_mul_norm_pow_mul {R : Type*} [Seminorm
       _ ≤ ‖((u⁻¹ : Rˣ) : R)‖ ^ (n + 1) * ‖(u : R) ^ (n + 1) * x‖ :=
           mul_le_mul_of_nonneg_right (norm_pow_le' _ n.succ_pos) (norm_nonneg _)
 
-/-- A unit `u` with `‖u‖ ≤ r` and `‖u⁻¹‖ ≤ r⁻¹` satisfies `‖uⁿ‖ ≤ rⁿ` for every nonzero integer
-`n`, by submultiplicativity of the norm applied to `u` or to `u⁻¹`. The case `n = 0` is excluded
-because `‖1‖` may exceed `1`. -/
+/-- A unit {lean}`u` with $`\|u\| \le r` and $`\|u^{-1}\| \le r^{-1}` satisfies $`\|u^n\| \le r^n`
+for every nonzero integer {lean}`n`, by submultiplicativity of the norm applied to {lean}`u` or to
+$`u^{-1}`. The case $`n = 0` is excluded because $`\|1\|` may exceed $`1`. -/
 theorem _root_.Units.norm_zpow_le {R : Type*} [SeminormedRing R] {u : Rˣ} {r : ℝ}
     (hu : ‖(u : R)‖ ≤ r) (hu' : ‖((u⁻¹ : Rˣ) : R)‖ ≤ r⁻¹) {n : ℤ} (hn : n ≠ 0) :
     ‖((u ^ n : Rˣ) : R)‖ ≤ r ^ n := by
@@ -251,18 +266,19 @@ theorem _root_.Units.norm_zpow_le {R : Type*} [SeminormedRing R] {u : Rˣ} {r : 
   · simp only [zpow_negSucc, ← inv_pow, Units.val_pow_eq_pow_val]
     exact (norm_pow_le' _ k.succ_pos).trans (pow_le_pow_left₀ (norm_nonneg _) hu' _)
 
-/-- In a nontrivial normed ring, `1 ≤ ‖u‖ⁿ * ‖u⁻ⁿ‖` for every unit `u` and every `n : ℕ`. -/
+/-- In a nontrivial normed ring, `1 ≤ ‖u‖ⁿ * ‖u⁻ⁿ‖` for every unit {lean}`u` and every
+$`n : \mathbb{N}`. -/
 theorem _root_.Units.one_le_norm_pow_mul_norm_zpow_neg {R : Type*} [NormedRing R] [Nontrivial R]
     (u : Rˣ) (n : ℕ) :
     1 ≤ ‖(u : R)‖ ^ n * ‖((u ^ (-(n : ℤ)) : Rˣ) : R)‖ :=
   (one_le_norm_one R).trans <| by
     simpa [zpow_neg, ← inv_pow] using (u⁻¹).norm_le_norm_inv_pow_mul_norm_pow_mul n 1
 
-/-- **Shells for submultiplicative unit powers.** In a nontrivial normed ring, the norms of integer
-powers of a unit `u` with `‖u‖ < 1` visit every open interval `(a, b)` with `0 ≤ a` and
-`a * ‖u⁻¹‖ < b`. Unlike `rescale_to_shell_zpow` (which applies `exists_mem_Ico_zpow` using
-multiplicativity `‖u ^ z‖ = ‖u‖ ^ z`) or `TauCeti.NormedRing.PseudoUniformizer`, the norm need
-not be multiplicative on `u`. -/
+/-- *Shells for submultiplicative unit powers.* In a nontrivial normed ring, the norms of integer
+powers of a unit {lean}`u` with $`\|u\| < 1` visit every open interval $`(a, b)` with $`0 \le a` and
+$`a \cdot \|u^{-1}\| < b`. Unlike `rescale_to_shell_zpow` (which applies {name}`exists_mem_Ico_zpow`
+using multiplicativity $`\|u^z\| = \|u\|^z`) or `TauCeti.NormedRing.PseudoUniformizer`, the norm
+need not be multiplicative on {lean}`u`. -/
 theorem _root_.Units.exists_lt_norm_zpow_lt {R : Type*} [NormedRing R] [Nontrivial R]
     (u : Rˣ) (hu : ‖(u : R)‖ < 1) {a b : ℝ} (ha : 0 ≤ a)
     (hab : a * ‖((u⁻¹ : Rˣ) : R)‖ < b) :
@@ -309,10 +325,11 @@ theorem _root_.Units.exists_lt_norm_zpow_lt {R : Type*} [NormedRing R] [Nontrivi
       rwa [heq]
     · exact ⟨w, haw, ((hstep w).trans (mul_le_mul_of_nonneg_right hle hM.le)).trans_lt hab⟩
 
-/-- Without the normalisation `‖1‖ = 1`, a product with a finite product of powers still
-satisfies `‖b * ∏_{s ∈ S} (a s) ^ (e s)‖ ≤ ‖b‖ * ∏_{s ∈ S} ‖a s‖ ^ (e s)`, including empty `S`
-and zero exponents. The product bounds `Finset.norm_prod_le`, `TauCeti.norm_prod_le_prod_norm`
-and `Finsupp.norm_prod_pow_le` assume `NormOneClass`. -/
+/-- Without the normalisation $`\|1\| = 1`, a product with a finite product of powers still
+satisfies `‖b * ∏_{s ∈ S} (a s) ^ (e s)‖ ≤ ‖b‖ * ∏_{s ∈ S} ‖a s‖ ^ (e s)`, including empty {lean}`S`
+and zero exponents. The product bounds {name}`Finset.norm_prod_le`,
+{forward}`TauCeti.norm_prod_le_prod_norm` and `Finsupp.norm_prod_pow_le` assume
+{name}`NormOneClass`. -/
 theorem _root_.Finset.norm_mul_prod_pow_le {ι R : Type*} [SeminormedCommRing R] (S : Finset ι)
     (a : ι → R) (e : ι → ℕ) (b : R) : ‖b * ∏ s ∈ S, a s ^ e s‖ ≤ ‖b‖ * ∏ s ∈ S, ‖a s‖ ^ e s := by
   classical
@@ -322,21 +339,22 @@ theorem _root_.Finset.norm_mul_prod_pow_le {ι R : Type*} [SeminormedCommRing R]
     rw [Finset.prod_insert ht, Finset.prod_insert ht, ← mul_assoc, ← mul_assoc]
     exact (ih _).trans (by gcongr; exact norm_mul_pow_le _ _ _)
 
-/-- Without the normalisation `‖1‖ = 1`, a multiplicative norm has `‖(1 : M)‖ = 0` or
-`‖(1 : M)‖ = 1`, since `‖1‖ * ‖1‖ = ‖1‖`. -/
+/-- Without the normalisation $`\|1\| = 1`, a multiplicative norm has $`\|(1 : M)\| = 0` or
+$`\|(1 : M)\| = 1`, since $`\|1\| \cdot \|1\| = \|1\|`. -/
 theorem norm_one_eq_zero_or_eq_one {M : Type*} [Norm M] [MulOneClass M] [NormMulClass M] :
     ‖(1 : M)‖ = 0 ∨ ‖(1 : M)‖ = 1 := by
   have hmul : ‖(1 : M)‖ * ‖(1 : M)‖ = ‖(1 : M)‖ := by simpa using (norm_mul (1 : M) 1).symm
   exact (eq_or_ne ‖(1 : M)‖ 0).imp_right fun h0 ↦ (mul_eq_right₀ h0).mp hmul
 
-/-- Without the normalisation `‖1‖ = 1`, a multiplicative norm still satisfies `‖(1 : M)‖ ≤ 1`. -/
+/-- Without the normalisation $`\|1\| = 1`, a multiplicative norm still satisfies
+$`\|(1 : M)\| \le 1`. -/
 @[simp]
 theorem norm_one_le_one {M : Type*} [Norm M] [MulOneClass M] [NormMulClass M] :
     ‖(1 : M)‖ ≤ 1 :=
   norm_one_eq_zero_or_eq_one.elim (fun h0 ↦ h0.trans_le zero_le_one) le_of_eq
 
-/-- Under a multiplicative norm, a bound `‖x‖ ≤ 1` may be proved assuming `‖1‖ = 1`: otherwise
-`‖1‖ = 0`, and then `‖x‖ = ‖x‖ ‖1‖ = 0`. -/
+/-- Under a multiplicative norm, a bound $`\|x\| \le 1` may be proved assuming $`\|1\| = 1`:
+otherwise $`\|1\| = 0`, and then $`\|x\| = \|x\| \|1\| = 0`. -/
 theorem norm_le_one_of_normOneClass {M : Type*} [Norm M] [MulOneClass M] [NormMulClass M] {x : M}
     (h : NormOneClass M → ‖x‖ ≤ 1) : ‖x‖ ≤ 1 := by
   rcases norm_one_eq_zero_or_eq_one (M := M) with h₀ | h₁
@@ -344,30 +362,30 @@ theorem norm_le_one_of_normOneClass {M : Type*} [Norm M] [MulOneClass M] [NormMu
     exact zero_le_one
   · exact h ⟨h₁⟩
 
-/-- Under a multiplicative norm, an equality `‖x‖ = ‖y‖` may be proved assuming `‖1‖ = 1`:
-otherwise `‖1‖ = 0`, and then `‖x‖ = ‖x‖ ‖1‖ = 0` and likewise `‖y‖ = 0`. -/
+/-- Under a multiplicative norm, an equality $`\|x\| = \|y\|` may be proved assuming $`\|1\| = 1`:
+otherwise $`\|1\| = 0`, and then $`\|x\| = \|x\| \|1\| = 0` and likewise $`\|y\| = 0`. -/
 theorem norm_eq_norm_of_normOneClass {M : Type*} [Norm M] [MulOneClass M] [NormMulClass M]
     {x y : M} (h : NormOneClass M → ‖x‖ = ‖y‖) : ‖x‖ = ‖y‖ := by
   rcases norm_one_eq_zero_or_eq_one (M := M) with h₀ | h₁
   · rw [← mul_one x, ← mul_one y, norm_mul, norm_mul, h₀, mul_zero, mul_zero]
   · exact h ⟨h₁⟩
 
-/-- In a seminormed ring with multiplicative norm and `‖1‖ = 1`, a root of unity has norm one:
-if `x ^ n = 1` with `n ≠ 0`, then `‖x‖ = 1`. -/
+/-- In a seminormed ring with multiplicative norm and $`\|1\| = 1`, a root of unity has norm one:
+if $`x^n = 1` with $`n \ne 0`, then $`\|x\| = 1`. -/
 theorem norm_eq_one_of_pow_eq_one {R : Type*} [SeminormedRing R] [NormOneClass R]
     [NormMulClass R] {x : R} {n : ℕ} (h : x ^ n = 1) (hn : n ≠ 0) : ‖x‖ = 1 :=
   (pow_eq_one_iff_of_nonneg (norm_nonneg x) hn).mp (by rw [← norm_pow, h, norm_one])
 
-/-- Without the normalisation `‖1‖ = 1`, positive powers under a multiplicative norm satisfy
-`‖x ^ (n + 1)‖ = ‖x‖ ^ (n + 1)`. -/
+/-- Without the normalisation $`\|1\| = 1`, positive powers under a multiplicative norm satisfy
+$`\|x^{n + 1}\| = \|x\|^{n + 1}`. -/
 theorem norm_pow_succ {M : Type*} [Norm M] [Monoid M] [NormMulClass M] (x : M) (n : ℕ) :
     ‖x ^ (n + 1)‖ = ‖x‖ ^ (n + 1) := by
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ x (n + 1), norm_mul, ih, pow_succ ‖x‖ (n + 1)]
 
-/-- Under a multiplicative norm, the powers of an element `c` with `0 < ‖c‖` and `‖c‖ ≠ 1` are
-distinct: `c ^ m = c ^ n` if and only if `m = n`. -/
+/-- Under a multiplicative norm, the powers of an element {lean}`c` with $`0 < \|c\|` and
+$`\|c\| \ne 1` are distinct: $`c^m = c^n` if and only if $`m = n`. -/
 theorem pow_right_inj_of_norm_ne_one {M : Type*} [Norm M] [Monoid M] [NormMulClass M] {c : M}
     (h0 : 0 < ‖c‖) (h1 : ‖c‖ ≠ 1) {m n : ℕ} : c ^ m = c ^ n ↔ m = n := by
   have hone : ‖(1 : M)‖ = 1 := (mul_eq_left₀ h0.ne').1 (by rw [← norm_mul, mul_one])
@@ -377,23 +395,24 @@ theorem pow_right_inj_of_norm_ne_one {M : Type*} [Norm M] [Monoid M] [NormMulCla
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h]⟩
   exact (pow_right_inj₀ h0 h1).1 (by rw [← hpow, ← hpow, h])
 
-/-- Under a multiplicative norm, an element `c` with `0 < ‖c‖` and `‖c‖ ≠ 1` satisfies `c ^ n = c`
-if and only if `n = 1`. -/
+/-- Under a multiplicative norm, an element {lean}`c` with $`0 < \|c\|` and $`\|c\| \ne 1` satisfies
+$`c^n = c` if and only if $`n = 1`. -/
 theorem pow_eq_self_iff_of_norm_ne_one {M : Type*} [Norm M] [Monoid M] [NormMulClass M] {c : M}
     (h0 : 0 < ‖c‖) (h1 : ‖c‖ ≠ 1) {n : ℕ} : c ^ n = c ↔ n = 1 := by
   simpa using pow_right_inj_of_norm_ne_one h0 h1 (m := n) (n := 1)
 
-/-- For a multiplicative norm and `n ≠ 0`, `‖qⁿ‖ < 1` exactly when `‖q‖ < 1`. -/
+/-- For a multiplicative norm and $`n \ne 0`, $`\|q^n\| < 1` exactly when $`\|q\| < 1`. -/
 theorem norm_pow_lt_one_iff {R : Type*} [SeminormedRing R] [NormMulClass R] {q : R} {n : ℕ}
     (hn : n ≠ 0) : ‖q ^ n‖ < 1 ↔ ‖q‖ < 1 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
   rw [norm_pow_succ]
   exact pow_lt_one_iff_of_nonneg (norm_nonneg q) hn
 
-/-- For a multiplicative norm and elements `w` and `r` of norm at most one,
-`‖w - 1‖ ≤ ‖(w - 1) a‖ + 2 ‖a - r‖ + 2 (1 - ‖r‖)` for every `a`. So `w - 1` is controlled by
-`(w - 1) a` wherever `a` is close to some `r` of norm close to one. The normalisation `‖1‖ = 1` is
-not needed, since a multiplicative norm has `‖1‖ ≤ 1` (`TauCeti.norm_one_le_one`). -/
+/-- For a multiplicative norm and elements {lean}`w` and {lean}`r` of norm at most one,
+$`\|w - 1\| \le \|(w - 1) a\| + 2 \|a - r\| + 2 (1 - \|r\|)` for every {lean}`a`. So $`w - 1` is
+controlled by `(w - 1) a` wherever {lean}`a` is close to some {lean}`r` of norm close to one. The
+normalisation $`\|1\| = 1` is not needed, since a multiplicative norm has $`\|1\| \le 1`
+({name}`TauCeti.norm_one_le_one`). -/
 theorem norm_sub_one_le_norm_sub_one_mul_add {R : Type*} [SeminormedRing R] [NormMulClass R]
     {w a r : R} (hw : ‖w‖ ≤ 1) (hr : ‖r‖ ≤ 1) :
     ‖w - 1‖ ≤ ‖(w - 1) * a‖ + 2 * ‖a - r‖ + 2 * (1 - ‖r‖) := by
@@ -408,10 +427,10 @@ theorem norm_sub_one_le_norm_sub_one_mul_add {R : Type*} [SeminormedRing R] [Nor
       _ ≤ _ := by gcongr
   nlinarith [mul_nonneg (sub_nonneg.2 hw₂) (sub_nonneg.2 hr), norm_nonneg (w - 1)]
 
-/-- A nonempty finite product is bounded by the product of the norms, in any seminormed
-commutative ring. This is Mathlib's `Finset.norm_prod_le'`, which assumes `NormedCommRing`,
-proved by induction on the finite set; it is the nonempty counterpart of
-`TauCeti.norm_prod_le_prod_norm`. -/
+/-- A nonempty finite product is bounded by the product of the norms, in any seminormed commutative
+ring. This is Mathlib's {name}`Finset.norm_prod_le'`, which assumes {name}`NormedCommRing`, proved
+by induction on the finite set; it is the nonempty counterpart of
+{forward}`TauCeti.norm_prod_le_prod_norm`. -/
 theorem norm_prod_le_prod_norm_of_nonempty {ι R : Type*} [SeminormedCommRing R]
     {s : Finset ι} (hs : s.Nonempty) (f : ι → R) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
   induction hs using Finset.Nonempty.cons_induction with
@@ -421,8 +440,8 @@ theorem norm_prod_le_prod_norm_of_nonempty {ι R : Type*} [SeminormedCommRing R]
     exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left ih (norm_nonneg _))
 
 /-- The norm of a finite product is bounded by the product of the norms, over a seminormed
-commutative ring with `‖1‖ = 1`; that normalisation is used only for the empty product. Mathlib's
-`Finset.norm_prod_le` states this only for a `NormedCommRing`. -/
+commutative ring with $`\|1\| = 1`; that normalisation is used only for the empty product. Mathlib's
+{name}`Finset.norm_prod_le` states this only for a {name}`NormedCommRing`. -/
 theorem norm_prod_le_prod_norm {ι R : Type*} [SeminormedCommRing R] [NormOneClass R]
     (s : Finset ι) (f : ι → R) : ‖∏ i ∈ s, f i‖ ≤ ∏ i ∈ s, ‖f i‖ := by
   rcases s.eq_empty_or_nonempty with rfl | hs
@@ -438,37 +457,37 @@ theorem _root_.Finset.norm_prod_mul_le_prod_of_norm_le_one {ι R : Type*} [Semin
   (norm_prod_le_prod_norm s _).trans (Finset.prod_le_prod₀ (fun _ _ ↦ norm_nonneg _) fun i hi ↦
     (norm_mul_le_of_norm_le_one_right (hu i hi) (a i)).trans (ha i hi))
 
-/-- **A finite product of unit-ball elements lies in the unit ball**, over a seminormed
-commutative ring with `‖1‖ = 1`. -/
+/-- *A finite product of unit-ball elements lies in the unit ball*, over a seminormed
+commutative ring with $`\|1\| = 1`. -/
 theorem norm_prod_le_one {ι R : Type*} [SeminormedCommRing R] [NormOneClass R] {s : Finset ι}
     {b : ι → R} (hb : ∀ i ∈ s, ‖b i‖ ≤ 1) : ‖∏ i ∈ s, b i‖ ≤ 1 :=
   (norm_prod_le_prod_norm s b).trans (Finset.prod_le_one₀ (fun _ _ ↦ norm_nonneg _) hb)
 
-/-- **A finite product over a nonempty set of unit-ball elements lies in the unit ball**, over a
-seminormed commutative ring, without assuming `‖1‖ = 1`. For the empty product, which is `1`, see
-`TauCeti.norm_prod_le_one`. -/
+/-- *A finite product over a nonempty set of unit-ball elements lies in the unit ball*, over a
+seminormed commutative ring, without assuming $`\|1\| = 1`. For the empty product, which is $`1`,
+see {name}`TauCeti.norm_prod_le_one`. -/
 theorem norm_prod_le_one_of_nonempty {ι R : Type*} [SeminormedCommRing R] {s : Finset ι}
     (hs : s.Nonempty) {b : ι → R} (hb : ∀ i ∈ s, ‖b i‖ ≤ 1) : ‖∏ i ∈ s, b i‖ ≤ 1 :=
   (norm_prod_le_prod_norm_of_nonempty hs b).trans
     (Finset.prod_le_one₀ (fun _ _ ↦ norm_nonneg _) hb)
 
-/-- A point within distance `1` of `1` is not `0`. -/
+/-- A point within distance $`1` of $`1` is not $`0`. -/
 theorem ne_zero_of_norm_sub_one_lt {R : Type*} [SeminormedRing R] [NormOneClass R] {z : R}
     (hz : ‖z - 1‖ < 1) : z ≠ 0 := by
   rintro rfl
   simp at hz
 
-/-- An element of norm less than `1` is not `1`, that is, `1 - x ≠ 0`. -/
+/-- An element of norm less than $`1` is not $`1`, that is, $`1 - x \ne 0`. -/
 theorem one_sub_ne_zero_of_norm_lt_one {R : Type*} [SeminormedRing R] [NormOneClass R] {x : R}
     (hx : ‖x‖ < 1) : 1 - x ≠ 0 :=
   sub_ne_zero.2 fun h ↦ by simp [← h] at hx
 
-/-- An element of norm less than `1` is not `1`, in the form `x - 1 ≠ 0`. -/
+/-- An element of norm less than $`1` is not $`1`, in the form $`x - 1 \ne 0`. -/
 theorem sub_one_ne_zero_of_norm_lt_one {R : Type*} [SeminormedRing R] [NormOneClass R] {x : R}
     (hx : ‖x‖ < 1) : x - 1 ≠ 0 :=
   sub_ne_zero.2 fun h ↦ by simp [h] at hx
 
-/-- For `‖q‖ ≤ 1` and `n ≠ 0`, `1 - qⁿ` has norm at least `1 - ‖q‖`. -/
+/-- For $`\|q\| \le 1` and $`n \ne 0`, $`1 - q^n` has norm at least $`1 - \|q\|`. -/
 theorem one_sub_norm_le_norm_one_sub_pow {R : Type*} [SeminormedRing R] [NormOneClass R] {q : R}
     (hq : ‖q‖ ≤ 1) {n : ℕ} (hn : n ≠ 0) : 1 - ‖q‖ ≤ ‖1 - q ^ n‖ := by
   have h := norm_sub_norm_le (1 : R) (q ^ n)
@@ -477,14 +496,14 @@ theorem one_sub_norm_le_norm_one_sub_pow {R : Type*} [SeminormedRing R] [NormOne
   rw [norm_one] at h
   linarith
 
-/-- For `‖q‖ < 1` and `n ≠ 0`, `qⁿ ≠ 1`, that is, `1 - qⁿ ≠ 0`. For integer powers in a normed
-division ring with `‖q‖ ≠ 1`, see `TauCeti.one_sub_zpow_ne_zero`. -/
+/-- For $`\|q\| < 1` and $`n \ne 0`, $`q^n \ne 1`, that is, $`1 - q^n \ne 0`. For integer powers in
+a normed division ring with $`\|q\| \ne 1`, see `TauCeti.one_sub_zpow_ne_zero`. -/
 theorem one_sub_pow_ne_zero {R : Type*} [SeminormedRing R] [NormOneClass R] {q : R}
     (hq : ‖q‖ < 1) {n : ℕ} (hn : n ≠ 0) : 1 - q ^ n ≠ 0 :=
   one_sub_ne_zero_of_norm_lt_one (norm_pow_lt_one hq hn)
 
-/-- If `f` tends to `0` along the cofinite filter in a seminormed commutative ring, then so do its
-finite partial products `s ↦ ∏ i ∈ s, f i`. -/
+/-- If {lean}`f` tends to $`0` along the cofinite filter in a seminormed commutative ring, then so
+do its finite partial products `s ↦ ∏ i ∈ s, f i`. -/
 theorem tendsto_finsetProd_cofinite_zero {ι R : Type*} [SeminormedCommRing R] {f : ι → R}
     (hf : Filter.Tendsto f Filter.cofinite (nhds 0)) :
     Filter.Tendsto (fun s : Finset ι ↦ ∏ i ∈ s, f i) Filter.cofinite (nhds 0) := by
@@ -521,8 +540,8 @@ theorem tendsto_finsetProd_cofinite_zero {ι R : Type*} [SeminormedCommRing R] {
       _ = ε := div_mul_cancel₀ ε (zero_lt_one.trans_le hM1).ne'
   exact hs.not_gt hprod
 
-/-- In a space with `Norm` whose nonzero norms are integer powers of `b > 1`, every element has
-norm either at most `b ^ k` or at least `b ^ (k + 1)`, so the open interval `(b ^ k, b ^ (k + 1))`
+/-- In a space with {name}`Norm` whose nonzero norms are integer powers of $`b > 1`, every element
+has norm either at most $`b^k` or at least $`b^{k + 1}`, so the open interval $`(b^k, b^{k + 1})`
 contains no norms. -/
 theorem norm_le_zpow_or_zpow_succ_le_of_disc {A : Type*} [Norm A] {b : ℝ} (hb : 1 < b)
     (hdisc : ∀ y : A, ‖y‖ ≠ 0 → ∃ m : ℤ, ‖y‖ = b ^ m) (k : ℤ) (y : A) :
@@ -539,7 +558,7 @@ end TauCeti
 
 namespace IsIdempotentElem
 
-/-- An idempotent in a normed ring has norm at least `1` exactly when it is nonzero. -/
+/-- An idempotent in a normed ring has norm at least $`1` exactly when it is nonzero. -/
 @[simp]
 theorem one_le_norm_iff {R : Type*} [NonUnitalNormedRing R] {p : R} (hp : IsIdempotentElem p) :
     1 ≤ ‖p‖ ↔ p ≠ 0 := by
@@ -554,8 +573,8 @@ theorem norm_lt_one_iff {R : Type*} [NonUnitalNormedRing R] {e : R} (he : IsIdem
     ‖e‖ < 1 ↔ e = 0 := by
   rw [← not_le, he.one_le_norm_iff, not_not]
 
-/-- An idempotent in a normed ring is within norm distance `1` of `1` exactly when it is `1`,
-since `1 - e` is an idempotent, of norm strictly less than `1` exactly when it is zero. -/
+/-- An idempotent in a normed ring is within norm distance $`1` of $`1` exactly when it is $`1`,
+since $`1 - e` is an idempotent, of norm strictly less than $`1` exactly when it is zero. -/
 @[simp]
 theorem norm_sub_one_lt_one_iff {R : Type*} [NormedRing R] {e : R} (he : IsIdempotentElem e) :
     ‖e - 1‖ < 1 ↔ e = 1 := by

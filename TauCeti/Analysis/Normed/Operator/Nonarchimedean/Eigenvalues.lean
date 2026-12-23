@@ -8,25 +8,27 @@ module
 public import TauCeti.Analysis.Fredholm.CompletelyContinuous
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Spectrum
 
+set_option doc.verso true
+
 /-!
 # The Fredholm alternative and eigenvalues of row-compact operators
 
-Let `u` be row compact on `C₀(I, K)` over a complete nontrivially normed ultrametric field.
-Every operator `1 - a • u` is Fredholm in Mathlib's sense and has index zero. Thus its range is
+Let $`u` be row compact on $`C_0(I, K)` over a complete nontrivially normed ultrametric field.
+Every operator $`1 - a \cdot u` is Fredholm in Mathlib's sense and has index zero. Thus its range is
 closed, its kernel and cokernel are finite dimensional, and its kernel has a continuous
 complement. The field need not be locally compact, discretely valued or spherically complete.
 
 The general Fredholm alternative for completely continuous operators supplies these results.
-Combining it with the Fredholm-series description of the spectrum shows that every zero `a` of
-`H_u` gives the eigenvalue `a⁻¹`. The condition `a ≠ 0` is automatic because `H_u(0) = 1`.
+Combining it with the Fredholm-series description of the spectrum shows that every zero $`a` of
+$`H_u` gives the eigenvalue $`a^{-1}`. The condition $`a \ne 0` is automatic because $`H_u(0) = 1`.
 This identifies actual eigenvalues, without asserting an algebraic multiplicity or a dimension
 formula for a generalised eigenspace. Nonzero eigenvalues in the original field are preserved
 and reflected by bounded field extension.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7.
 -/
 
 public section
@@ -45,7 +47,7 @@ theorem IsRowCompact.isFredholm_one_sub_smul (hu : u.IsRowCompact) (a : K) :
     IsFredholm (1 - a • u) :=
   (hu.isCompletelyContinuous.smul a).isFredholm_one_sub
 
-/-- The Fredholm operator `1 - a • u` has index zero for every scalar `a`. -/
+/-- The Fredholm operator $`1 - a \cdot u` has index zero for every scalar {lean}`a`. -/
 @[simp]
 theorem IsRowCompact.index_one_sub_smul_eq_zero (hu : u.IsRowCompact) (a : K) :
     (1 - a • u).index = 0 :=

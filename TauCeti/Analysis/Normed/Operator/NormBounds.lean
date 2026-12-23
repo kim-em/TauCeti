@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Analysis.Normed.Module.RCLike.Basic
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Norm bounds from squared-norm comparison
 
@@ -28,8 +30,8 @@ namespace LinearMap
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [SeminormedAddCommGroup W] [NormedSpace ℝ W]
 
-/-- If the squared-norm error of a real linear map on unit vectors is at most `(c - 1) / c`
-for `1 ≤ c`, then it stretches all norms by factors between `1 / c` and `c`. -/
+/-- If the squared-norm error of a real linear map on unit vectors is at most $`(c - 1) / c`
+for $`1 \le c`, then it stretches all norms by factors between $`1 / c` and {lean}`c`. -/
 theorem norm_bounds_of_unit_sq_error (L : V →ₗ[ℝ] W) {c : ℝ} (hc : 1 ≤ c)
     (h : ∀ u : V, ‖u‖ = 1 → |‖L u‖ ^ 2 - ‖u‖ ^ 2| ≤ (c - 1) / c) (v : V) :
     ‖L v‖ ≤ c * ‖v‖ ∧ ‖v‖ ≤ c * ‖L v‖ := by

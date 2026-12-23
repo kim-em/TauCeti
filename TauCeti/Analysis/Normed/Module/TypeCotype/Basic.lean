@@ -14,8 +14,10 @@ set_option doc.verso true
 /-!
 # Optimal type and cotype constants at a prescribed moment
 
-For a coefficient law $`\nu`, `TypeCotype.typeAt E ν p s n` and `TypeCotype.cotypeAt E ν q s n` are
-the best constants in the type and cotype inequalities for $`n` vectors. Their suprema over lengths
+For a coefficient law $`\nu`, {forward (full := TauCeti.TypeCotype.typeAt)}`TypeCotype.typeAt` and
+{forward (full := TauCeti.TypeCotype.cotypeAt)}`TypeCotype.cotypeAt`, applied to $`E`, $`\nu`, a
+sequence exponent $`p` (resp. $`q`), a moment $`s` and a length $`n`, are the best constants in the
+type and cotype inequalities for $`n` vectors. Their suprema over lengths
 are {forward (full := TauCeti.TypeCotype.tau)}`TypeCotype.tau` and
 {forward (full := TauCeti.TypeCotype.cot)}`TypeCotype.cot`. The sequence exponent and the
 probability moment are independent; in particular the moment may be infinity.

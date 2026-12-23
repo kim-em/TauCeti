@@ -9,33 +9,47 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.BaseChange
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Coprime
 public import TauCeti.RingTheory.Huber.BanachModule.ZeroAtInfty
 import TauCeti.Algebra.Polynomial.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Completed-tensor base change of `(Pr)` modules, Fredholm series and Riesz projections
+# Completed-tensor base change of $`(\Pr)` modules, Fredholm series and Riesz projections
 
-Let `R` be a complete ultrametric Tate normed commutative ring (`TauCeti.NormedRing.IsTate R`), and
-`S` a complete ultrametric normed commutative `R`-algebra with bounded scalar action
-(`∃ C : ℝ≥0, ∀ r s, ‖r • s‖ ≤ C * ‖r‖ * ‖s‖`). No ground field, Noetherianity or flatness is
-assumed.
+Let $`R` be a complete ultrametric Tate normed commutative ring ({name}`TauCeti.NormedRing.IsTate`
+$`R`), and $`S` a complete ultrametric normed commutative $`R`-algebra with bounded scalar action
+($`\exists C \in \mathbb{R}_{\ge 0}, \forall r\, s, \|r \cdot s\| \le C \|r\| \|s\|`). No ground
+field, Noetherianity or flatness is assumed.
 
-* `CompletedTensor.retractIncl` / `retractProj` transport a retract `M →ⁱ C₀(J, R) →ʳ M` to a
-  retract of `S ⊗̂_R M` through `C₀(J, S)` whose composite is `(i ∘ r).mapCoeffs`, exact with
-  `1 - (i ∘ r).mapCoeffs` (`exact_retractIncl_sub_idempotent`), transporting Fredholm series
-  (`charPowerSeries_retract_baseChange`).
-* Along realisations `αᵢ : S ⊗̂_R Mᵢ ≃L[S] Nᵢ`, `ContinuousLinearMap.completedBaseChange` preserves
-  ring/polynomial operations, recovers `u` for `S = R` (`completedBaseChange_self`) and
-  `u.mapCoeffs` on `C₀` (`completedBaseChange_zeroAtInfty`), respects changing realisations
-  (`completedBaseChange_trans`), and transports `TauCeti.HasPr`, `IsPrCompact`, Fredholm series,
+* {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.retractIncl)}`CompletedTensor.retractIncl`
+  / {forward (full := TauCeti.Huber.BanachModule.CompletedTensor.retractProj)}`retractProj`
+  transport a retract $`M \xrightarrow{i} C_0(J, R) \xrightarrow{r} M` to a retract of
+  $`S \hat{\otimes}_R M` through $`C_0(J, S)` whose composite is
+  {name}`ContinuousLinearMap.mapCoeffs` of $`i \circ r`, exact with $`1` minus
+  {name}`ContinuousLinearMap.mapCoeffs` of $`i \circ r`
+  ({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.exact_retractIncl_sub_idempotent)}`exact_retractIncl_sub_idempotent`),
+  transporting Fredholm series
+  ({forward (full := TauCeti.Huber.BanachModule.CompletedTensor.charPowerSeries_retract_baseChange)}`charPowerSeries_retract_baseChange`).
+* Along realisations $`\alpha_i`, continuous $`S`-linear equivalences from $`S \hat{\otimes}_R M_i`
+  to $`N_i`, {forward}`ContinuousLinearMap.completedBaseChange` preserves ring/polynomial
+  operations, recovers $`u` for $`S = R`
+  ({forward (full := ContinuousLinearMap.completedBaseChange_self)}`completedBaseChange_self`) and
+  {name}`ContinuousLinearMap.mapCoeffs` of $`u` on $`C_0`
+  ({forward (full := ContinuousLinearMap.completedBaseChange_zeroAtInfty)}`completedBaseChange_zeroAtInfty`),
+  respects changing realisations
+  ({forward (full := ContinuousLinearMap.completedBaseChange_trans)}`completedBaseChange_trans`),
+  and transports {name}`TauCeti.HasPr`, {name}`ContinuousLinearMap.IsPrCompact`, Fredholm series,
   Hasse derivatives, good zeros, coprime reverse-polynomial invertibility, operator-norm continuity,
-  and Riesz projections (`IsRieszProjection.completedBaseChange`).
+  and Riesz projections
+  ({forward (full := ContinuousLinearMap.IsRieszProjection.completedBaseChange)}`IsRieszProjection.completedBaseChange`).
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§5, 7.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§5, 7.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §§2.1–2.2.
 -/
 
@@ -63,39 +77,42 @@ variable [HasZeroSequenceOfUnits R]
   (hS : ∃ C : ℝ≥0, ∀ (r : R) (s : S), ‖r • s‖ ≤ C * ‖r‖ * ‖s‖)
 
 variable (J) in
-/-- Extension of a model-space inclusion `i : M →L[R] C₀(J, R)` to
-`S ⊗̂_R M →L[S] C₀(J, S)` via `zeroAtInftyBaseChange`. -/
+/-- Extension of a model-space inclusion {lean}`i : M →L[R] C₀(J, R)` to
+{lean}`(S ⊗̂[R] M) →L[S] C₀(J, S)` via {name}`zeroAtInftyBaseChange`. -/
 noncomputable def retractIncl (i : M →L[R] C₀(J, R)) : (S ⊗̂[R] M) →L[S] C₀(J, S) :=
   (zeroAtInftyBaseChange J hS).toContinuousLinearMap.comp (baseChange S i)
 
-/-- Explicit formula for `retractIncl`. -/
+/-- Explicit formula for {name}`retractIncl`. -/
 theorem retractIncl_def (i : M →L[R] C₀(J, R)) :
     retractIncl J hS i = (zeroAtInftyBaseChange J hS).toContinuousLinearMap.comp (baseChange S i) :=
   (rfl)
 
-/-- `retractIncl` sends `s ⊗ m` to `(s * algebraMap R S (i m j))ⱼ`. -/
+/-- {name}`retractIncl` sends $`s \otimes m` to
+$`(s \cdot \operatorname{algebraMap}(R, S, i(m, j)))_j`. -/
 @[simp]
 theorem retractIncl_tmul_apply (i : M →L[R] C₀(J, R)) (s : S) (m : M) (j : J) :
     retractIncl J hS i (tmul R S M s m) j = s * algebraMap R S (i m j) := by simp [retractIncl]
 
 variable (J) in
-/-- Extension of a model-space retraction `r : C₀(J, R) →L[R] M` to
-`C₀(J, S) →L[S] S ⊗̂_R M` via `zeroAtInftyBaseChange`. -/
+/-- Extension of a model-space retraction {lean}`r : C₀(J, R) →L[R] M` to
+{lean}`C₀(J, S) →L[S] (S ⊗̂[R] M)` via {name}`zeroAtInftyBaseChange`. -/
 noncomputable def retractProj (r : C₀(J, R) →L[R] M) : C₀(J, S) →L[S] (S ⊗̂[R] M) :=
   (baseChange S r).comp (zeroAtInftyBaseChange J hS).symm.toContinuousLinearMap
 
-/-- Explicit formula for `retractProj`. -/
+/-- Explicit formula for {name}`retractProj`. -/
 theorem retractProj_def (r : C₀(J, R) →L[R] M) :
     retractProj J hS r =
       (baseChange S r).comp (zeroAtInftyBaseChange J hS).symm.toContinuousLinearMap := (rfl)
 
-/-- `retractProj` sends a coordinate vector `single j s` to `s ⊗ r (single j 1)`. -/
+/-- {name}`retractProj` sends a coordinate vector {lean}`single j s` to
+{lean}`tmul R S M s (r (single j 1))`. -/
 @[simp]
 theorem retractProj_single [DecidableEq J] (r : C₀(J, R) →L[R] M) (j : J) (s : S) :
     retractProj J hS r (single j s) = tmul R S M s (r (single j 1)) := by simp [retractProj]
 
-/-- **Retract preservation.** A continuous `R`-linear retract `r ∘ i = id` of `M` through `C₀(J, R)`
-extends to a continuous `S`-linear retract of `S ⊗̂_R M` through `C₀(J, S)`. -/
+/-- *Retract preservation.* A continuous {lean}`R`-linear retract $`r \circ i = id` of {lean}`M`
+through $`C_0(J, R)` extends to a continuous {lean}`S`-linear retract of $`S \hat{\otimes}_R M`
+through $`C_0(J, S)`. -/
 theorem retractProj_comp_retractIncl {i : M →L[R] C₀(J, R)} {r : C₀(J, R) →L[R] M}
     (hri : r.comp i = .id R M) :
     (retractProj J hS r).comp (retractIncl J hS i) = .id S (S ⊗̂[R] M) := by
@@ -111,8 +128,9 @@ section Tate
 variable [TauCeti.NormedRing.IsTate R] [DecidableEq J]
   (hS : ∃ C : ℝ≥0, ∀ (r : R) (s : S), ‖r • s‖ ≤ C * ‖r‖ * ‖s‖)
 
-/-- **Commuting idempotent diagram.** For any `i : M →L[R] C₀(J, R)` and `r : C₀(J, R) →L[R] M`,
-`retractIncl ∘ retractProj` on `C₀(J, S)` is the coefficientwise extension `(i ∘ r).mapCoeffs`. -/
+/-- *Commuting idempotent diagram.* For any {lean}`i : M →L[R] C₀(J, R)` and
+{lean}`r : C₀(J, R) →L[R] M`, {lean}`(retractIncl J hS i).comp (retractProj J hS r)` on $`C_0(J, S)`
+is the coefficientwise extension {name}`ContinuousLinearMap.mapCoeffs` of $`i \circ r`. -/
 theorem retractIncl_comp_retractProj (i : M →L[R] C₀(J, R)) (r : C₀(J, R) →L[R] M) :
     (retractIncl J hS i).comp (retractProj J hS r) =
       (i.comp r).mapCoeffs (algebraMap R S) (exists_norm_algebraMap_le_of_norm_smul_le hS) := by
@@ -120,8 +138,9 @@ theorem retractIncl_comp_retractProj (i : M →L[R] C₀(J, R)) (r : C₀(J, R) 
     ← ContinuousLinearMap.comp_assoc (baseChange S i), ← baseChange_comp]
   exact zeroAtInftyBaseChange_comp_baseChange_comp_symm J hS (i.comp r)
 
-/-- **Operator extension through a retract.** Conjugating `baseChange S u` by `(retractIncl,
-retractProj)` yields the coefficientwise extension of `i ∘ u ∘ r`. -/
+/-- *Operator extension through a retract.* Conjugating {lean}`baseChange S u` by
+({name}`retractIncl`, {name}`retractProj`) yields the coefficientwise extension of
+$`i \circ u \circ r`. -/
 theorem retractIncl_comp_baseChange_comp_retractProj
     {N : Type*} [SeminormedAddCommGroup N] [Module R N]
     {I : Type*} [TopologicalSpace I] [DiscreteTopology I]
@@ -134,9 +153,10 @@ theorem retractIncl_comp_baseChange_comp_retractProj
     ← ContinuousLinearMap.comp_assoc (baseChange S i), ← baseChange_comp]
   exact zeroAtInftyBaseChange_comp_baseChange_comp_symm I hS (i.comp (u.comp r))
 
-/-- **Split exactness on `(Pr)` retracts.** Without assuming flatness of `S` over `R`, the extended
-inclusion `retractIncl J hS i : S ⊗̂_R M →L[S] C₀(J, S)` of a retract `r ∘ i = id` is exact with
-`1 - (i ∘ r).mapCoeffs`. -/
+/-- *Split exactness on $`(\Pr)` retracts.* Without assuming flatness of {lean}`S` over {lean}`R`,
+the extended inclusion {lean}`(retractIncl J hS i : (S ⊗̂[R] M) →L[S] C₀(J, S))`
+of a retract $`r \circ i = id` is exact with $`1` minus
+{name}`ContinuousLinearMap.mapCoeffs` of $`i \circ r`. -/
 theorem exact_retractIncl_sub_idempotent {i : M →L[R] C₀(J, R)} {r : C₀(J, R) →L[R] M}
     (hri : r.comp i = .id R M) :
     Function.Exact (retractIncl J hS i)
@@ -164,9 +184,10 @@ theorem exact_retractIncl_sub_idempotent {i : M →L[R] C₀(J, R)} {r : C₀(J,
   simp only [retractIncl, e, ContinuousLinearMap.comp_apply, ContinuousLinearEquiv.coe_coe,
     ContinuousLinearEquiv.symm_apply_apply, (hex _).mpr ⟨z, rfl⟩, map_zero]
 
-/-- **Topological determinant transport along any `(Pr)` retract.** For row-compact `u : M →L[R] M`
-and any retract `r ∘ i = id` through `C₀(J, R)`, the Fredholm series of the extended operator on
-`C₀(J, S)` equals `PowerSeries.map (algebraMap R S) u.charPowerSeries`. -/
+/-- *Topological determinant transport along any $`(\Pr)` retract.* For row-compact
+{lean}`u : M →L[R] M` and any retract $`r \circ i = id` through $`C_0(J, R)`, the Fredholm series of
+the extended operator on $`C_0(J, S)` equals
+{lean}`PowerSeries.map (algebraMap R S) u.charPowerSeries`. -/
 theorem charPowerSeries_retract_baseChange [IsUltrametricDist R] [CompleteSpace R]
     {u : M →L[R] M} (hu : u.IsPrCompact) {i : M →L[R] C₀(J, R)} {r : C₀(J, R) →L[R] M}
     (hri : r.comp i = .id R M) :
@@ -199,56 +220,57 @@ variable {R S : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
   [AddCommGroup N₂] [Module S N₂] [TopologicalSpace N₂]
   [AddCommGroup N₃] [Module S N₃] [TopologicalSpace N₃]
 
-/-- **Completed-tensor base change of a continuous linear map** along module realisations
-`α₁ : S ⊗̂_R M₁ ≃L[S] N₁` and `α₂ : S ⊗̂_R M₂ ≃L[S] N₂`. -/
+/-- *Completed-tensor base change of a continuous linear map* along module realisations $`\alpha_1`,
+a continuous $`S`-linear equivalence from $`S \hat{\otimes}_R M_1` to $`N_1`, and $`\alpha_2`, a
+continuous $`S`-linear equivalence from $`S \hat{\otimes}_R M_2` to $`N_2`. -/
 noncomputable def completedBaseChange (u : M₁ →L[R] M₂)
     (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) : N₁ →L[S] N₂ :=
   α₂.toContinuousLinearMap.comp ((baseChange S u).comp α₁.symm.toContinuousLinearMap)
 
-/-- Pointwise evaluation of `u.completedBaseChange α₁ α₂`. -/
+/-- Pointwise evaluation of {lean}`u.completedBaseChange α₁ α₂`. -/
 @[simp]
 theorem completedBaseChange_apply (u : M₁ →L[R] M₂)
     (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) (x : N₁) :
     u.completedBaseChange α₁ α₂ x = α₂ (baseChange S u (α₁.symm x)) := (rfl)
 
-/-- `completedBaseChange` preserves the identity operator. -/
+/-- {name}`completedBaseChange` preserves the identity operator. -/
 @[simp]
 theorem completedBaseChange_id (α : S ⊗̂[R] M₁ ≃L[S] N₁) :
     (ContinuousLinearMap.id R M₁).completedBaseChange α α = .id S N₁ := by ext x; simp
 
-/-- `completedBaseChange` preserves operator composition. -/
+/-- {name}`completedBaseChange` preserves operator composition. -/
 theorem completedBaseChange_comp (v : M₂ →L[R] M₃) (u : M₁ →L[R] M₂)
     (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) (α₃ : S ⊗̂[R] M₃ ≃L[S] N₃) :
     (v.comp u).completedBaseChange α₁ α₃ =
       (v.completedBaseChange α₂ α₃).comp (u.completedBaseChange α₁ α₂) := by
   ext x; simp [baseChange_comp]
 
-/-- `completedBaseChange` sends `0` to `0`. -/
+/-- {name}`completedBaseChange` sends $`0` to $`0`. -/
 @[simp]
 theorem completedBaseChange_zero (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) :
     (0 : M₁ →L[R] M₂).completedBaseChange α₁ α₂ = 0 := by ext x; simp
 
-/-- `completedBaseChange` is additive. -/
+/-- {name}`completedBaseChange` is additive. -/
 @[simp]
 theorem completedBaseChange_add [ContinuousAdd M₂] [ContinuousAdd N₂] (u v : M₁ →L[R] M₂)
     (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) :
     (u + v).completedBaseChange α₁ α₂ =
       u.completedBaseChange α₁ α₂ + v.completedBaseChange α₁ α₂ := by ext x; simp [baseChange_add]
 
-/-- `completedBaseChange` commutes with negation. -/
+/-- {name}`completedBaseChange` commutes with negation. -/
 @[simp]
 theorem completedBaseChange_neg [IsTopologicalAddGroup M₂] [IsTopologicalAddGroup N₂]
     (u : M₁ →L[R] M₂) (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) :
     (-u).completedBaseChange α₁ α₂ = -u.completedBaseChange α₁ α₂ := by ext x; simp [baseChange_neg]
 
-/-- `completedBaseChange` commutes with subtraction. -/
+/-- {name}`completedBaseChange` commutes with subtraction. -/
 @[simp]
 theorem completedBaseChange_sub [IsTopologicalAddGroup M₂] [IsTopologicalAddGroup N₂]
     (u v : M₁ →L[R] M₂) (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) :
     (u - v).completedBaseChange α₁ α₂ =
       u.completedBaseChange α₁ α₂ - v.completedBaseChange α₁ α₂ := by ext x; simp [baseChange_sub]
 
-/-- `completedBaseChange` is `R`-semilinear along `algebraMap R S`. -/
+/-- {name}`completedBaseChange` is {lean}`R`-semilinear along {lean}`algebraMap R S`. -/
 @[simp]
 theorem completedBaseChange_smul [ContinuousConstSMul R M₂] [ContinuousConstSMul S N₂]
     (r : R) (u : M₁ →L[R] M₂) (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) :
@@ -256,18 +278,18 @@ theorem completedBaseChange_smul [ContinuousConstSMul R M₂] [ContinuousConstSM
       algebraMap R S r • u.completedBaseChange α₁ α₂ := by
   ext x; simp only [completedBaseChange_apply, _root_.smul_apply, baseChange_smul, map_smul]
 
-/-- `completedBaseChange` preserves `1` in the endomorphism ring. -/
+/-- {name}`completedBaseChange` preserves $`1` in the endomorphism ring. -/
 @[simp]
 theorem completedBaseChange_one (α : S ⊗̂[R] M₁ ≃L[S] N₁) :
     (1 : M₁ →L[R] M₁).completedBaseChange α α = 1 := completedBaseChange_id α
 
-/-- `completedBaseChange` is multiplicative on endomorphisms. -/
+/-- {name}`completedBaseChange` is multiplicative on endomorphisms. -/
 @[simp]
 theorem completedBaseChange_mul (u v : M₁ →L[R] M₁) (α : S ⊗̂[R] M₁ ≃L[S] N₁) :
     (u * v).completedBaseChange α α = u.completedBaseChange α α * v.completedBaseChange α α :=
   completedBaseChange_comp u v α α α
 
-/-- `completedBaseChange` preserves natural powers on endomorphisms. -/
+/-- {name}`completedBaseChange` preserves natural powers on endomorphisms. -/
 @[simp]
 theorem completedBaseChange_pow (u : M₁ →L[R] M₁) (α : S ⊗̂[R] M₁ ≃L[S] N₁) (n : ℕ) :
     (u ^ n).completedBaseChange α α = u.completedBaseChange α α ^ n :=
@@ -275,8 +297,9 @@ theorem completedBaseChange_pow (u : M₁ →L[R] M₁) (α : S ⊗̂[R] M₁ �
     ⟨⟨(·.completedBaseChange α α), completedBaseChange_one α⟩, (completedBaseChange_mul · · α)⟩
     u n
 
-/-- **Endomorphism ring homomorphism.** Along `α : S ⊗̂_R M₁ ≃L[S] N₁`,
-`completedBaseChange · α α` is a unital ring homomorphism `(M₁ →L[R] M₁) →+* (N₁ →L[S] N₁)`. -/
+/-- *Endomorphism ring homomorphism.* Along $`\alpha`, a continuous $`S`-linear equivalence from
+$`S \hat{\otimes}_R M_1` to $`N_1`,, {lean}`fun u : M₁ →L[R] M₁ => u.completedBaseChange α α` is a
+unital ring homomorphism {lean}`(M₁ →L[R] M₁) →+* (N₁ →L[S] N₁)`. -/
 noncomputable def completedBaseChangeRingHom [ContinuousAdd M₁] [ContinuousAdd N₁]
     (α : S ⊗̂[R] M₁ ≃L[S] N₁) : (M₁ →L[R] M₁) →+* (N₁ →L[S] N₁) :=
   ⟨⟨⟨(·.completedBaseChange α α), completedBaseChange_one α⟩, (completedBaseChange_mul · · α)⟩,
@@ -287,8 +310,8 @@ theorem completedBaseChangeRingHom_apply [ContinuousAdd M₁] [ContinuousAdd N�
     (α : S ⊗̂[R] M₁ ≃L[S] N₁) (u : M₁ →L[R] M₁) :
     completedBaseChangeRingHom α u = u.completedBaseChange α α := (rfl)
 
-/-- **Polynomial compatibility.** `completedBaseChange` intertwines polynomial evaluation along
-`algebraMap R S`. -/
+/-- *Polynomial compatibility.* {name}`completedBaseChange` intertwines polynomial evaluation along
+{lean}`algebraMap R S`. -/
 theorem aeval_completedBaseChange [IsTopologicalAddGroup M₁] [ContinuousConstSMul R M₁]
     [IsTopologicalAddGroup N₁] [ContinuousConstSMul S N₁]
     (u : M₁ →L[R] M₁) (α : S ⊗̂[R] M₁ ≃L[S] N₁) (P : R[X]) :
@@ -298,8 +321,9 @@ theorem aeval_completedBaseChange [IsTopologicalAddGroup M₁] [ContinuousConstS
     (Polynomial.map_aeval_eq_aeval_map (ψ := completedBaseChangeRingHom α) (φ := algebraMap R S)
       (by ext1 r; simp [Algebra.algebraMap_eq_smul_one]) P u).symm
 
-/-- **Compatibility with changing module realisations and equivalent norms.** Post-composing
-`α₁`, `α₂` with equivalences `e₁`, `e₂` conjugates `completedBaseChange` by `e₁` and `e₂`. -/
+/-- *Compatibility with changing module realisations and equivalent norms.* Post-composing
+{lean}`α₁`, {lean}`α₂` with equivalences {lean}`e₁`, {lean}`e₂` conjugates
+{name}`completedBaseChange` by {lean}`e₁` and {lean}`e₂`. -/
 theorem completedBaseChange_trans {N₁' N₂' : Type*}
     [AddCommGroup N₁'] [Module S N₁'] [TopologicalSpace N₁']
     [AddCommGroup N₂'] [Module S N₂'] [TopologicalSpace N₂']
@@ -309,8 +333,9 @@ theorem completedBaseChange_trans {N₁' N₂' : Type*}
       e₂.toContinuousLinearMap.comp
         ((u.completedBaseChange α₁ α₂).comp e₁.symm.toContinuousLinearMap) := by ext x; simp
 
-/-- **Identity base change.** When `S = R` and `M₁`, `M₂` are complete Hausdorff nonarchimedean
-`R`-modules, `completedBaseChange` along the unit equivalences `lid R M₁` and `lid R M₂` is `u`. -/
+/-- *Identity base change.* When $`S = R` and {lean}`M₁`, {lean}`M₂` are complete Hausdorff
+nonarchimedean {lean}`R`-modules, {name}`completedBaseChange` along the unit equivalences
+{lean}`lid R M₁` and {lean}`lid R M₂` is {lean}`u`. -/
 theorem completedBaseChange_self {R M₁ M₂ : Type*} [CommRing R] [TopologicalSpace R]
     [IsTopologicalRing R] [AddCommGroup M₁] [Module R M₁] [UniformSpace M₁] [IsUniformAddGroup M₁]
     [NonarchimedeanAddGroup M₁] [ContinuousSMul R M₁] [CompleteSpace M₁] [T0Space M₁]
@@ -330,9 +355,9 @@ variable {R S : Type*} [NormedCommRing R] [TauCeti.NormedRing.IsTate R]
   {J I : Type*} [TopologicalSpace J] [DiscreteTopology J] [DecidableEq J]
   [TopologicalSpace I] [DiscreteTopology I]
 
-/-- **Model-space identification.** Under `zeroAtInftyBaseChange`, `completedBaseChange` of a
-model-space operator `u : C₀(J, R) →L[R] C₀(I, R)` is its coefficientwise extension
-`u.mapCoeffs`. -/
+/-- *Model-space identification.* Under {name}`zeroAtInftyBaseChange`, {name}`completedBaseChange`
+of a model-space operator {lean}`u : C₀(J, R) →L[R] C₀(I, R)` is its coefficientwise extension
+{name}`ContinuousLinearMap.mapCoeffs` of $`u`. -/
 theorem completedBaseChange_zeroAtInfty
     (hS : ∃ C : ℝ≥0, ∀ (r : R) (s : S), ‖r • s‖ ≤ C * ‖r‖ * ‖s‖)
     (u : C₀(J, R) →L[R] C₀(I, R)) :
@@ -361,9 +386,10 @@ namespace TauCeti.HasPr
 
 open CompletedTensor
 
-/-- **Property `(Pr)` transports along completed-tensor base change.** If `M` has property `(Pr)`
-over `R` and `α : S ⊗̂_R M ≃L[S] N` realises its completed scalar extension as a seminormed
-`S`-module in the same universe, then `N` has property `(Pr)` over `S`. -/
+/-- *Property $`(\Pr)` transports along completed-tensor base change.* If {lean}`M` has property
+$`(\Pr)` over {lean}`R` and $`\alpha`, a continuous $`S`-linear equivalence from
+$`S \hat{\otimes}_R M` to $`N`, realises its completed scalar extension as a seminormed
+{lean}`S`-module in the same universe, then {lean}`N` has property $`(\Pr)` over {lean}`S`. -/
 theorem completedBaseChange {R S : Type*} [NormedCommRing R] [HasZeroSequenceOfUnits R]
     [NormedCommRing S] [IsUltrametricDist S] [CompleteSpace S] [Algebra R S]
     {M N : Type u₁} [SeminormedAddCommGroup M] [Module R M]
@@ -421,7 +447,7 @@ private theorem completedBaseChange_eq_retract_mapCoeffs
 
 include hS
 
-/-- **Row-compactness transports along completed-tensor base change.** -/
+/-- *Row-compactness transports along completed-tensor base change.* -/
 theorem IsPrCompact.completedBaseChange {u : M₁ →L[R] M₂} (hu : u.IsPrCompact)
     (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) :
     (u.completedBaseChange α₁ α₂).IsPrCompact := by
@@ -436,9 +462,10 @@ section Fredholm
 
 variable [IsUltrametricDist R] [CompleteSpace R] [TauCeti.NormedRing.IsTate S]
 
-/-- **Completed-tensor base change of Fredholm series on `(Pr)` modules.** For row-compact
-`u : M₁ →L[R] M₁` and any realisation `α : S ⊗̂_R M₁ ≃L[S] N₁`, the Fredholm series of
-`u.completedBaseChange α α` is `PowerSeries.map (algebraMap R S) u.charPowerSeries`. -/
+/-- *Completed-tensor base change of Fredholm series on $`(\Pr)` modules.* For row-compact
+{lean}`u : M₁ →L[R] M₁` and any realisation $`\alpha`, a continuous $`S`-linear equivalence from
+$`S \hat{\otimes}_R M_1` to $`N_1`,, the Fredholm series of {lean}`u.completedBaseChange α α` is
+{lean}`PowerSeries.map (algebraMap R S) u.charPowerSeries`. -/
 theorem IsPrCompact.charPowerSeries_completedBaseChange {u : M₁ →L[R] M₁} (hu : u.IsPrCompact)
     (α : S ⊗̂[R] M₁ ≃L[S] N₁) :
     (u.completedBaseChange α α).charPowerSeries =
@@ -450,7 +477,7 @@ theorem IsPrCompact.charPowerSeries_completedBaseChange {u : M₁ →L[R] M₁} 
     retractIncl_comp_completedBaseChange_comp_retractProj]
   exact charPowerSeries_retract_baseChange hS hu hri
 
-/-- Values of Hasse derivatives of the Fredholm series commute with `completedBaseChange`. -/
+/-- Values of Hasse derivatives of the Fredholm series commute with {name}`completedBaseChange`. -/
 theorem IsPrCompact.evalAt_hasseDeriv_charPowerSeries_completedBaseChange
     {u : M₁ →L[R] M₁} (hu : u.IsPrCompact) (α : S ⊗̂[R] M₁ ≃L[S] N₁) (k : ℕ) (a : R) :
     (PowerSeries.hasseDeriv k (u.completedBaseChange α α).charPowerSeries).evalAt
@@ -461,14 +488,15 @@ theorem IsPrCompact.evalAt_hasseDeriv_charPowerSeries_completedBaseChange
     (hu.isEntire_charPowerSeries.hasseDeriv k).evalAt_map (algebraMap R S)
       (AddMonoidHomClass.continuous_of_bound (algebraMap R S) C hC)]
 
-/-- Evaluation `H_u(a)` of the Fredholm series commutes with `completedBaseChange`. -/
+/-- Evaluation $`H_u(a)` of the Fredholm series commutes with {name}`completedBaseChange`. -/
 theorem IsPrCompact.evalAt_charPowerSeries_completedBaseChange
     {u : M₁ →L[R] M₁} (hu : u.IsPrCompact) (α : S ⊗̂[R] M₁ ≃L[S] N₁) (a : R) :
     (u.completedBaseChange α α).charPowerSeries.evalAt (algebraMap R S a) =
       algebraMap R S (u.charPowerSeries.evalAt a) := by
   simpa using hu.evalAt_hasseDeriv_charPowerSeries_completedBaseChange hS α 0 a
 
-/-- Good zeros of the Fredholm series transport along `completedBaseChange` with the same order. -/
+/-- Good zeros of the Fredholm series transport along {name}`completedBaseChange` with the same
+order. -/
 theorem IsPrCompact.isGoodZero_charPowerSeries_completedBaseChange
     {u : M₁ →L[R] M₁} (hu : u.IsPrCompact) (α : S ⊗̂[R] M₁ ≃L[S] N₁)
     {a : R} {h : ℕ} (ha : u.charPowerSeries.IsGoodZero a h) :
@@ -481,9 +509,10 @@ theorem IsPrCompact.isGoodZero_charPowerSeries_completedBaseChange
 end Fredholm
 
 omit [CompleteSpace S] hS in
-/-- **Coprime polynomial factors under completed-tensor base change.** If `Q : R[X]` has unit
-leading coefficient and is coprime to `u.charPowerSeries` in `IsEntire.subring R`, then
-`(Polynomial.map (algebraMap R S) Q).reverse` evaluates at `u.completedBaseChange α α` to a unit. -/
+/-- *Coprime polynomial factors under completed-tensor base change.* If $`Q : R[X]` has unit leading
+coefficient and is coprime to {lean}`u.charPowerSeries` in {lean}`PowerSeries.IsEntire.subring R`,
+then {lean}`(Polynomial.map (algebraMap R S) Q).reverse` evaluates at
+{lean}`u.completedBaseChange α α` to a unit. -/
 theorem IsPrCompact.isUnit_aeval_reverse_completedBaseChange
     [IsUltrametricDist R] [CompleteSpace R] [ContinuousConstSMul R M₁] [ContinuousConstSMul S N₁]
     {u : M₁ →L[R] M₁} (hu : u.IsPrCompact) (α : S ⊗̂[R] M₁ ≃L[S] N₁)
@@ -496,7 +525,8 @@ theorem IsPrCompact.isUnit_aeval_reverse_completedBaseChange
   rw [Polynomial.reverse_map_of_isUnit_leadingCoeff hQ (algebraMap R S), aeval_completedBaseChange]
   exact huQ.map (completedBaseChangeRingHom α)
 
-/-- **Operator-norm continuity of `completedBaseChange`** between `(Pr)` modules over Tate rings. -/
+/-- *Operator-norm continuity of {name}`completedBaseChange`* between $`(\Pr)` modules over Tate
+rings. -/
 theorem continuous_completedBaseChange [TauCeti.NormedRing.IsTate S]
     [IsBoundedSMul R M₁] [IsBoundedSMul R M₂] [IsBoundedSMul S N₁] [IsBoundedSMul S N₂]
     (hM₁ : HasPr R M₁) (hM₂ : HasPr R M₂) (α₁ : S ⊗̂[R] M₁ ≃L[S] N₁) (α₂ : S ⊗̂[R] M₂ ≃L[S] N₂) :
@@ -512,8 +542,8 @@ theorem continuous_completedBaseChange [TauCeti.NormedRing.IsTate S]
       (lipschitzWith_comp_comp i₂ r₁).continuous
   exact hcont.congr fun u ↦ (completedBaseChange_eq_retract_mapCoeffs hS h₁ h₂ u α₁ α₂).symm
 
-/-- `completedBaseChange` sends the operator-norm closure of `R[u]` into the closure of
-`S[u.completedBaseChange α α]`. -/
+/-- {name}`completedBaseChange` sends the operator-norm closure of $`R[u]` into the closure of
+{lean}`Algebra.adjoin S ({u.completedBaseChange α α} : Set (N₁ →L[S] N₁))`. -/
 theorem completedBaseChange_mem_closure_adjoin [TauCeti.NormedRing.IsTate S]
     [IsBoundedSMul R M₁] [IsBoundedSMul S N₁] (hM : HasPr R M₁) (α : S ⊗̂[R] M₁ ≃L[S] N₁)
     {u v : M₁ →L[R] M₁} (hv : v ∈ closure (Algebra.adjoin R {u} : Set (M₁ →L[R] M₁))) :
@@ -530,9 +560,10 @@ theorem completedBaseChange_mem_closure_adjoin [TauCeti.NormedRing.IsTate S]
   | add _ _ _ _ hx hy => rw [completedBaseChange_add]; exact Subalgebra.add_mem _ hx hy
   | mul _ _ _ _ hx hy => rw [completedBaseChange_mul]; exact Subalgebra.mul_mem _ hx hy
 
-/-- **Riesz projections under completed-tensor base change.** On a `(Pr)` module `M₁` over `R`,
-`completedBaseChange` transports a Riesz projection of `u` at `a` of order `h` to one of
-`u.completedBaseChange α α` at `algebraMap R S a` of order `h` (no compactness needed). -/
+/-- *Riesz projections under completed-tensor base change.* On a $`(\Pr)` module {lean}`M₁` over
+{lean}`R`, {name}`completedBaseChange` transports a Riesz projection of {lean}`u` at {lean}`a` of
+order {lean}`h` to one of {lean}`u.completedBaseChange α α` at {lean}`algebraMap R S a` of order
+{lean}`h` (no compactness needed). -/
 theorem IsRieszProjection.completedBaseChange [TauCeti.NormedRing.IsTate S]
     [IsBoundedSMul R M₁] [IsBoundedSMul S N₁] (hM : HasPr R M₁) (α : S ⊗̂[R] M₁ ≃L[S] N₁)
     {u E : M₁ →L[R] M₁} {a : R} {h : ℕ} (hE : IsRieszProjection u a h E) :

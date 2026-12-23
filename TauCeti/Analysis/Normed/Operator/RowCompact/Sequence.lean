@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.RowCompact
 
+set_option doc.verso true
+
 /-!
 # Common row majorants for convergent sequences
 

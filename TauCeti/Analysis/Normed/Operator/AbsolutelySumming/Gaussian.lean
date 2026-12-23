@@ -11,36 +11,43 @@ public import TauCeti.Analysis.Normed.Operator.AbsolutelySumming.Basic
 import TauCeti.Analysis.Normed.Module.GaussianSum.Comparison
 import TauCeti.Analysis.Normed.Module.GaussianSum.WeakTwo
 import TauCeti.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian cotype-2 summing bounds
 
-Let `Y` be a normed space of Gaussian cotype `2` (or Rademacher cotype `2`) with constant `C`, and
-let `U : E →L[𝕜] Y` be a bounded operator from a finite-dimensional inner product space `E` with
-orthonormal basis `b` over `𝕜 = ℝ` or `ℂ` (or any `RCLike` field).
+Let $`Y` be a normed space of Gaussian cotype $`2` (or Rademacher cotype $`2`) with constant $`C`,
+and let $`U`, a continuous $`\mathbb{k}`-linear map from $`E` to $`Y`, be a bounded operator from a
+finite-dimensional inner product space $`E` with orthonormal basis $`b` over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` (or any {name}`RCLike` field).
 
-Every finite family in `E` of weak `ℓ²` norm `W` is weakly square-dominated by `(W • bᵢ)ᵢ` over `ℝ`
-(and by `(W • bᵢ, W • (I • bᵢ))ᵢ` over any `RCLike` field via
-`ContinuousLinearMap.weakTwo_dom_of_orthonormalBasis`).
-Gaussian comparison (`TauCeti.gaussianSecondMoment_le_of_weakTwo_le`) then gives the unified
-`2`-summing bound `π₂(U) ≤ (1 + ‖(RCLike.I : 𝕜)‖) * C * G₂(U ∘ b)` over any `RCLike` field,
-specializing to `π₂(U) ≤ C * G₂(U ∘ b)` over `ℝ` and `π₂(U) ≤ 2 * C * G₂(U ∘ b)` in general
-(Pisier, Proposition 3.7).
+Every finite family in $`E` of weak $`\mathcal{l}^2` norm $`W` is weakly square-dominated by
+$`(W \cdot b_i)_i` over $`\mathbb{R}` (and by $`(W \cdot b_i, W \cdot (I \cdot b_i))_i` over any
+{name}`RCLike` field via {name}`ContinuousLinearMap.weakTwo_dom_of_orthonormalBasis`). Gaussian
+comparison ({name}`TauCeti.gaussianSecondMoment_le_of_weakTwo_le`) then gives the unified
+$`2`-summing bound $`\pi_2(U) \le (1 + \|I\|) \cdot C \cdot G_2(U \circ b)`, where $`I` is
+{name}`RCLike.I` in $`\mathbb{k}`, over any {name}`RCLike` field, specializing to
+$`\pi_2(U) \le C \cdot G_2(U \circ b)` over $`\mathbb{R}` and
+$`\pi_2(U) \le 2 \cdot C \cdot G_2(U \circ b)` in general (Pisier, Proposition 3.7).
 
 ## Main declarations
 
-* `ContinuousLinearMap.summingENorm_two_le_ofReal_one_add_norm_I_mul_gaussianSecondMoment`:
-  `π₂(U) ≤ (1 + ‖(RCLike.I : 𝕜)‖) * C * G₂(U ∘ b)` over any `RCLike` field under Gaussian
-  cotype `2`.
-* `ContinuousLinearMap.summingENorm_two_le_ofReal_two_mul_gaussianSecondMoment`:
-  `π₂(U) ≤ 2 * C * G₂(U ∘ b)` over any `RCLike` field under Gaussian cotype `2`.
-* `ContinuousLinearMap.summingENorm_two_le_of_hasGaussianCotype`,
-  `ContinuousLinearMap.summingENorm_two_le_of_hasCotype`: `π₂(U) ≤ C * G₂(U ∘ b)` for a real
-  operator out of an inner product space with a finite orthonormal basis.
+* {forward}`ContinuousLinearMap.summingENorm_two_le_ofReal_one_add_norm_I_mul_gaussianSecondMoment`:
+  $`\pi_2(U) \le (1 + \|I\|) \cdot C \cdot G_2(U \circ b)`, where $`I` is {name}`RCLike.I` in
+  $`\mathbb{k}`, over any {name}`RCLike` field under Gaussian cotype $`2`.
+* {forward}`ContinuousLinearMap.summingENorm_two_le_ofReal_two_mul_gaussianSecondMoment`:
+  $`\pi_2(U) \le 2 \cdot C \cdot G_2(U \circ b)` over any {name}`RCLike` field under Gaussian cotype
+  $`2`.
+* {forward}`ContinuousLinearMap.summingENorm_two_le_of_hasGaussianCotype`,
+  {forward}`ContinuousLinearMap.summingENorm_two_le_of_hasCotype`:
+  $`\pi_2(U) \le C \cdot G_2(U \circ b)` for a real operator out of an inner product space with a
+  finite orthonormal basis.
 
 ## References
 
-* G. Pisier, *Factorization of Linear Operators and Geometry of Banach Spaces*,
+* G. Pisier, _Factorization of Linear Operators and Geometry of Banach Spaces_,
   §3, Proposition 3.7, pp. 33–34.
 -/
 
@@ -53,10 +60,11 @@ open scoped BigOperators ENNReal NNReal
 
 namespace ContinuousLinearMap
 
-/-- **Pisier's Gaussian summing bound (unified `RCLike` form).** If `Y` has Gaussian cotype `2`
-with constant `C`, then every bounded `𝕜`-linear operator `U : E →L[𝕜] Y` from an inner product
-space with a finite orthonormal basis `b` satisfies
-`π₂(U) ≤ (1 + ‖(RCLike.I : 𝕜)‖) * C * G₂(U ∘ b)`. -/
+/-- *Pisier's Gaussian summing bound (unified {name}`RCLike` form).* If {lean}`Y` has Gaussian
+cotype $`2` with constant {lean}`C`, then every bounded {lean}`𝕜`-linear operator
+{lean}`U : E →L[𝕜] Y` from an inner product space with a finite orthonormal basis {lean}`b`
+satisfies $`\pi_2(U) \le (1 + \|I\|) \cdot C \cdot G_2(U \circ b)`, where $`I` is {name}`RCLike.I`
+in $`\mathbb{k}`,. -/
 theorem summingENorm_two_le_ofReal_one_add_norm_I_mul_gaussianSecondMoment
     {𝕜 ι E Y : Type*} [RCLike 𝕜] [Fintype ι]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
@@ -95,9 +103,10 @@ theorem summingENorm_two_le_ofReal_one_add_norm_I_mul_gaussianSecondMoment
     _ ≤ C * ((1 + ‖(RCLike.I : 𝕜)‖) * gaussianSecondMoment (U ∘ b) * W) := by gcongr
     _ = (1 + ‖(RCLike.I : 𝕜)‖) * C * gaussianSecondMoment (U ∘ b) * W := by ring
 
-/-- **Pisier's Gaussian summing bound (`RCLike` case).** If `Y` has Gaussian cotype `2` with
-constant `C`, then every bounded `𝕜`-linear operator `U : E →L[𝕜] Y` from an inner product space
-with a finite orthonormal basis `b` satisfies `π₂(U) ≤ 2 * C * G₂(U ∘ b)`. -/
+/-- *Pisier's Gaussian summing bound ({name}`RCLike` case).* If {lean}`Y` has Gaussian cotype $`2`
+with constant {lean}`C`, then every bounded {lean}`𝕜`-linear operator {lean}`U : E →L[𝕜] Y` from an
+inner product space with a finite orthonormal basis {lean}`b` satisfies
+$`\pi_2(U) \le 2 \cdot C \cdot G_2(U \circ b)`. -/
 theorem summingENorm_two_le_ofReal_two_mul_gaussianSecondMoment
     {𝕜 ι E Y : Type*} [RCLike 𝕜] [Fintype ι]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
@@ -112,9 +121,9 @@ theorem summingENorm_two_le_ofReal_two_mul_gaussianSecondMoment
     mul_nonneg C.val_nonneg (gaussianSecondMoment_nonneg _)
   nlinarith
 
-/-- **The `2`-summing norm under Gaussian cotype.** If `Y` has Gaussian cotype `2` with constant
-`C`, then every operator `U` from a real inner product space with orthonormal basis `(eᵢ)` into
-`Y` satisfies `π₂(U) ≤ C G₂(U eᵢ)`. -/
+/-- *The $`2`-summing norm under Gaussian cotype.* If {lean}`Y` has Gaussian cotype $`2` with
+constant {lean}`C`, then every operator {lean}`U` from a real inner product space with orthonormal
+basis $`(e_i)` into {lean}`Y` satisfies $`\pi_2(U) \le C G_2(U e_i)`. -/
 theorem summingENorm_two_le_of_hasGaussianCotype
     {ι E Y : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {C : ℝ≥0}
@@ -123,9 +132,9 @@ theorem summingENorm_two_le_of_hasGaussianCotype
   simpa [RCLike.norm_I, Function.comp_def] using
     summingENorm_two_le_ofReal_one_add_norm_I_mul_gaussianSecondMoment h b U
 
-/-- **The `2`-summing norm under cotype `2`.** If `Y` has Rademacher cotype `2` with constant
-`C`, then every operator `U` from a real inner product space with orthonormal basis `(eᵢ)` into
-`Y` satisfies `π₂(U) ≤ C G₂(U eᵢ)`. -/
+/-- *The $`2`-summing norm under cotype $`2`.* If {lean}`Y` has Rademacher cotype $`2` with constant
+{lean}`C`, then every operator {lean}`U` from a real inner product space with orthonormal basis
+$`(e_i)` into {lean}`Y` satisfies $`\pi_2(U) \le C G_2(U e_i)`. -/
 theorem summingENorm_two_le_of_hasCotype
     {ι E Y : Type*} [Fintype ι] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [NormedAddCommGroup Y] [NormedSpace ℝ Y] {C : ℝ≥0}

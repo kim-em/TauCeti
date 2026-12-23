@@ -19,14 +19,18 @@ import Mathlib.LinearAlgebra.Eigenspace.Zero
 import TauCeti.Analysis.Matrix.SpectralPower
 import TauCeti.LinearAlgebra.Charpoly.Roots
 import TauCeti.LinearAlgebra.Eigenspace.GeneralLinearGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric power bounds for endomorphisms
 
 A bound on the complex characteristic roots yields geometric control of powers in any
 finite-dimensional real normed space. In finite-dimensional complex normed spaces, an eigenvalue
-bound controls powers in operator norm (`Module.End.exists_norm_pow_le_of_hasEigenvalue`) and
-pointwise (`LinearMap.exists_norm_pow_apply_le_of_hasEigenvalue`), by Gelfand’s formula.
+bound controls powers in operator norm ({forward}`Module.End.exists_norm_pow_le_of_hasEigenvalue`)
+and pointwise ({forward}`LinearMap.exists_norm_pow_apply_le_of_hasEigenvalue`), by Gelfand’s
+formula.
 -/
 
 public section
@@ -70,7 +74,7 @@ theorem exists_norm_pow_apply_le_of_aroots (f : End ℝ E) {r : ℝ} (hr : 0 < r
     _ = _ := by ring
 
 /-- If all the complex characteristic roots are contracting, the powers decay geometrically:
-`‖fᵏ x‖ ≤ C rᵏ ‖x‖` for some `r < 1`. -/
+$`\|f^k x\| \le C r^k \|x\|` for some $`r < 1`. -/
 theorem exists_norm_pow_apply_le_mul_pow_of_aroots_lt_one (f : End ℝ E)
     (hf : ∀ z ∈ f.charpoly.aroots ℂ, ‖z‖ < 1) :
     ∃ C r : ℝ, 0 < C ∧ 0 < r ∧ r < 1 ∧ ∀ (k : ℕ) (x : E), ‖(f ^ k) x‖ ≤ C * r ^ k * ‖x‖ := by
@@ -86,7 +90,7 @@ theorem exists_norm_pow_apply_le_mul_pow_of_aroots_lt_one (f : End ℝ E)
   exact ⟨C, r, hC, hr0, hr1, h⟩
 
 /-- If all the complex characteristic roots are expanding, the map is invertible and its inverse
-powers decay geometrically: `‖f⁻ᵏ x‖ ≤ C rᵏ ‖x‖` for some `r < 1`. -/
+powers decay geometrically: $`\|f^{-k} x\| \le C r^k \|x\|` for some $`r < 1`. -/
 theorem exists_equiv_norm_inv_pow_apply_le_mul_pow_of_one_lt_aroots (f : End ℝ E)
     (hf : ∀ z ∈ f.charpoly.aroots ℂ, 1 < ‖z‖) :
     ∃ (e : E ≃ₗ[ℝ] E), (e : End ℝ E) = f ∧ ∃ C r : ℝ, 0 < C ∧ 0 < r ∧ r < 1 ∧
@@ -142,8 +146,9 @@ theorem exists_equiv_norm_inv_pow_apply_le_of_one_lt_aroots (f : End ℝ E)
   exact mul_le_mul_of_nonneg_right (mul_le_of_le_one_right hC.le (pow_le_one₀ hr0.le hr1.le))
     (norm_nonneg x)
 
-/-- **Uniform expansion of a power.** If all the complex characteristic roots of `f` are
-expanding, then for every `c`, some positive power of `f` multiplies every norm by at least `c`. -/
+/-- *Uniform expansion of a power.* If all the complex characteristic roots of {lean}`f` are
+expanding, then for every {lean}`c`, some positive power of {lean}`f` multiplies every norm by at
+least {lean}`c`. -/
 theorem exists_mul_norm_le_norm_pow_apply_of_one_lt_aroots (f : End ℝ E)
     (hf : ∀ z ∈ f.charpoly.aroots ℂ, 1 < ‖z‖) (c : ℝ) :
     ∃ N : ℕ, 0 < N ∧ ∀ x : E, c * ‖x‖ ≤ ‖(f ^ N) x‖ := by
@@ -190,8 +195,9 @@ theorem _root_.Module.End.exists_norm_pow_le_of_hasEigenvalue (f : End ℂ E) {r
     ENNReal.ofReal_lt_coe_iff (gelfandRadius_nonneg g)] at hρ
   exact norm_pow_le_mul_pow_of_gelfandRadius_lt g hρ
 
-/-- If every eigenvalue of an endomorphism `f` of a finite-dimensional complex normed space has
-modulus less than `r`, the powers of `f` grow at most like `rᵏ`: `‖fᵏ x‖ ≤ C rᵏ ‖x‖`. -/
+/-- If every eigenvalue of an endomorphism {lean}`f` of a finite-dimensional complex normed space
+has modulus less than {lean}`r`, the powers of {lean}`f` grow at most like $`r^k`:
+$`\|f^k x\| \le C r^k \|x\|`. -/
 theorem exists_norm_pow_apply_le_of_hasEigenvalue (f : End ℂ E) {r : ℝ}
     (hf : ∀ μ, f.HasEigenvalue μ → ‖μ‖ < r) :
     ∃ C : ℝ, 0 < C ∧ ∀ (k : ℕ) (x : E), ‖(f ^ k) x‖ ≤ C * r ^ k * ‖x‖ := by

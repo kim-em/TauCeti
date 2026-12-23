@@ -19,97 +19,120 @@ public import TauCeti.Topology.Algebra.LinearMapCompletion
 public import TauCeti.Topology.Algebra.SeparationQuotient.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator norms, finite rank, coercivity, and linear isometries on completions
 
-A bounded semilinear map `f : E →SL[σ₁₂] F` between seminormed spaces extends to `f.completion`
-between the completions and, when `F` is complete and Hausdorff, to `f.fromCompletion` from
-`Completion E` to `F`. Because `E` has dense norm-preserving image in `Completion E`, neither
-extension changes the operator norm (the continuous semilinear analogues of
-`NormedAddGroupHom.norm_completion`). Likewise, a linear isometric equivalence extends to
-`e.completion` between the completions, and a linear isometry with dense range into a complete
-normed module extends surjectively (`LinearIsometry.fromCompletion_surjective_of_denseRange`).
+A bounded semilinear map $`f` from $`E` to $`F`, semilinear with respect to $`\sigma_{12}`, between
+seminormed spaces extends to {name}`ContinuousLinearMap.completion` of $`f` between the completions
+and, when $`F` is complete and Hausdorff, to {name}`ContinuousLinearMap.fromCompletion` of $`f` from
+$`\operatorname{Completion}(E)` to $`F`. Because $`E` has dense norm-preserving image in
+$`\operatorname{Completion}(E)`, neither extension changes the operator norm (the continuous
+semilinear analogues of {name}`NormedAddGroupHom.norm_completion`). Likewise, a linear isometric
+equivalence extends to {forward}`LinearIsometryEquiv.completion` of $`e` between the completions,
+and a linear isometry with dense range into a complete normed module extends surjectively
+({forward}`LinearIsometry.fromCompletion_surjective_of_denseRange`).
 
 This makes extension to completions an isometric operation, as needed for the norm-preserving
 universal properties of completed normed constructions. More generally, a linear isometry whose
 range is dense extends to a linear isometric equivalence of the completions
-(`LinearIsometry.completionEquivOfDenseRange`): the extension is an isometry of complete spaces,
-so its range is closed as well as dense.
+({forward}`LinearIsometry.completionEquivOfDenseRange`): the extension is an isometry of complete
+spaces, so its range is closed as well as dense.
 
-Completing the norm-preserving quotient map `E →ₗᵢ[𝕜] SeparationQuotient E` yields the canonical
-`SMul`-equivariant linear isometric equivalence
-`UniformSpace.Completion.completionSeparationQuotientₗᵢ` between `Completion (SeparationQuotient E)`
-and `Completion E`, upgrading `UniformSpace.Completion.completionSeparationQuotientEquiv`.
+Completing the norm-preserving quotient map $`E \to \operatorname{SeparationQuotient}(E)`, a
+$`\mathbb{k}`-linear isometry, yields the canonical {name}`SMul`-equivariant linear isometric
+equivalence {forward}`UniformSpace.Completion.completionSeparationQuotientₗᵢ` between
+$`\operatorname{Completion}(\operatorname{SeparationQuotient}(E))` and
+$`\operatorname{Completion}(E)`, upgrading
+{name}`UniformSpace.Completion.completionSeparationQuotientEquiv`.
 
-Extension to completions also preserves metric quotient maps. If `f` lifts every vector of norm
-less than `r` to a vector of norm less than `r`, so does `f.completion`; the lifts in the
-completion come from Mathlib's `controlled_closure_range_of_complete`. An operator of norm at most
-one with this lifting property maps each open ball about `0` onto the open ball of the same radius
-(`ContinuousLinearMap.image_ball_eq_ball`), so by `ContinuousLinearMap.norm_completion` its
-extension to the completions has the same property.
+Extension to completions also preserves metric quotient maps. If $`f` lifts every vector of norm
+less than $`r` to a vector of norm less than $`r`, so does {name}`ContinuousLinearMap.completion` of
+$`f`; the lifts in the completion come from Mathlib's {name}`controlled_closure_range_of_complete`.
+An operator of norm at most one with this lifting property maps each open ball about $`0` onto the
+open ball of the same radius ({name}`ContinuousLinearMap.image_ball_eq_ball`), so by
+{forward}`ContinuousLinearMap.norm_completion` its extension to the completions has the same
+property.
 
-Over a complete scalar field `𝕜`, finite-rank bounds and finite-rank approximants also transfer
-between `(E →L[𝕜] F)` and `(Completion E →L[𝕜] Completion F)`: if `R.rank ≤ n`, the image of
-`LinearMap.range R` in `Completion F` is finite-dimensional and hence closed, giving
-`R.completion.rank ≤ n`; conversely, applying `ContinuousLinearMap.denseRange_comp` to the
-inclusion of the finite-dimensional range of `R'` approximates `R'` arbitrarily closely in operator
-norm by `R.completion` with `R.rank ≤ n`.
+Over a complete scalar field $`\mathbb{k}`, finite-rank bounds and finite-rank approximants also
+transfer between continuous $`\mathbb{k}`-linear maps from $`E` to $`F` and continuous
+$`\mathbb{k}`-linear maps from $`\operatorname{Completion}(E)` to $`\operatorname{Completion}(F)`:
+if $`\operatorname{rank}(R) \le n`, the image of $`\operatorname{range}(R)` in
+$`\operatorname{Completion}(F)` is finite-dimensional and hence closed, giving
+$`\operatorname{rank}(\operatorname{completion}(R)) \le n`; conversely, applying
+{name}`ContinuousLinearMap.denseRange_comp` to the inclusion of the finite-dimensional range of
+$`R'` approximates $`R'` arbitrarily closely in operator norm by $`\operatorname{completion}(R)`
+with $`\operatorname{rank}(R) \le n`.
 
-The rank bound also passes to `T.fromCompletion` when `F` is complete and Hausdorff, since
-it factors through `T.completion`. Completeness of `𝕜` cannot be omitted (`id : ℚ →L[ℚ] ℚ` has
-`ℚ`-rank `1`, whereas its completion `ℝ →L[ℚ] ℝ` has infinite `ℚ`-rank).
+The rank bound also passes to {name}`ContinuousLinearMap.fromCompletion` of $`T` when $`F` is
+complete and Hausdorff, since it factors through {name}`ContinuousLinearMap.completion` of $`T`.
+Completeness of $`\mathbb{k}` cannot be omitted ({lean}`id : ℚ →L[ℚ] ℚ` has $`\mathbb{Q}`-rank $`1`,
+whereas its completion {lean}`ℝ →L[ℚ] ℝ` has infinite $`\mathbb{Q}`-rank).
 
-Over `ℝ` or `ℂ`, coercivity bounds for `T.completion` on finite-dimensional domains also pull back
-into the uncompleted space `E` without increasing the norm bound, at an arbitrarily small loss in
-the coercivity constant: if `T.completion ∘L A'` is `s`-coercive on a finite-dimensional normed
-space `V` and `c < s`, then `ContinuousLinearMap.denseRange_comp` and rescaling produce
-`A : V →L[𝕜] E` with `‖A‖ ≤ ‖A'‖` such that `T ∘L A` is `c`-coercive.
+Over $`\mathbb{R}` or $`\mathbb{C}`, coercivity bounds for {name}`ContinuousLinearMap.completion` of
+$`T` on finite-dimensional domains also pull back into the uncompleted space $`E` without increasing
+the norm bound, at an arbitrarily small loss in the coercivity constant: if
+$`\operatorname{completion}(T) \circ A'` is $`s`-coercive on a finite-dimensional normed space $`V`
+and $`c < s`, then {name}`ContinuousLinearMap.denseRange_comp` and rescaling produce a continuous
+$`\mathbb{k}`-linear map $`A` from $`V` to $`E` with $`\|A\| \le \|A'\|` such that $`T \circ A` is
+$`c`-coercive.
 
 ## Main results
 
-* `ContinuousLinearMap.norm_completion`: `‖f.completion‖ = ‖f‖`.
-* `ContinuousLinearMap.norm_completion_apply_le`: pointwise norm bounds pass to the completions.
-* `ContinuousLinearMap.norm_fromCompletion`: `‖f.fromCompletion‖ = ‖f‖`.
-* `ContinuousLinearMap.pow_completion_apply_coe`, `ContinuousLinearMap.aeval_completion_apply_coe`:
-  on `E`, powers of and polynomials in `f.completion` act as those of `f`.
-* `ContinuousLinearMap.kerToCompletion`: the linear isometry induced by completion coercion
-  on `ker f`; it is injective when the source is separated, and has dense range when `f` has
-  uniformly bounded lifts on its range.
-* `ContinuousLinearMap.kerToCompletionOfEquiv`: the embedding obtained by transporting
-  `kerToCompletion` along an isometric equivalence with the kernel.
-* `ContinuousLinearMap.kerCompletionEquiv`: under uniformly bounded lifts, the completion of
-  an isometric copy of `ker f` is isometrically equivalent to the kernel of `f.fromCompletion`.
-* `ContinuousLinearEquiv.norm_completion_symm_apply_le`: pointwise bounds on the inverse of
-  a continuous linear equivalence pass to the inverse of its completion.
-* `ContinuousLinearMap.norm_toComplL_comp` and `ContinuousLinearMap.eNorm_toComplL_comp`:
-  composing with the embedding of the codomain into its completion preserves the operator norm.
-* `ContinuousLinearMap.ball_subset_image_completion_ball` and
-  `ContinuousLinearMap.image_completion_ball`: the extension of a metric quotient map to the
-  completions is a metric quotient map.
-* `ContinuousLinearMap.rank_completion_le_of_le`: over a complete scalar field,
-  `R.rank ≤ n → R.completion.rank ≤ n`.
-* `ContinuousLinearMap.exists_rank_le_norm_completion_sub_lt`: over a complete scalar field,
-  operators `R.completion` with `R.rank ≤ n` are operator-norm dense in operators of rank at most
-  `n` between the completions.
-* `ContinuousLinearMap.rank_fromCompletion_le_of_le`: over a complete scalar field, for complete
-  Hausdorff `F`, `R.rank ≤ n → R.fromCompletion.rank ≤ n`.
-* `ContinuousLinearMap.exists_norm_le_and_mul_norm_le_norm_apply_of_completion`: over `ℝ` or `ℂ`,
-  a finite-dimensional map into `Completion E` making `T.completion` strictly more than
-  `c`-coercive can be pulled back to `E` with norm at most `‖A'‖` and `T` still `c`-coercive.
-* `LinearIsometry.fromCompletion_surjective_of_denseRange`: extending a linear isometry with dense
-  range from a completion is surjective.
-* `LinearIsometryEquiv.completion`: the extension of a linear isometric equivalence to the
+* {forward}`ContinuousLinearMap.norm_completion`: $`\|\operatorname{completion}(f)\| = \|f\|`.
+* {forward}`ContinuousLinearMap.norm_completion_apply_le`: pointwise norm bounds pass to the
   completions.
-* `LinearIsometryEquiv.toLinearIsometry_completion`: as a linear isometry, it is
-  `LinearIsometry.completion`.
-* `LinearIsometry.completionEquivOfDenseRange`: a linear isometry with dense range extends to a
-  linear isometric equivalence between the completions.
-* `LinearIsometryEquiv.completion_symm`, `LinearIsometryEquiv.completion_refl`,
-  `LinearIsometryEquiv.completion_trans`: extension to completions is compatible with inverses,
-  identities and composites.
-* `UniformSpace.Completion.completionSeparationQuotientₗᵢ`: the canonical linear isometric
-  equivalence `Completion (SeparationQuotient E) ≃ₗᵢ[𝕜] Completion E` for a seminormed `𝕜`-module.
+* {forward}`ContinuousLinearMap.norm_fromCompletion`:
+  $`\|\operatorname{fromCompletion}(f)\| = \|f\|`.
+* {forward}`ContinuousLinearMap.pow_completion_apply_coe`,
+  {forward}`ContinuousLinearMap.aeval_completion_apply_coe`: on $`E`, powers of and polynomials in
+  {name}`ContinuousLinearMap.completion` of $`f` act as those of $`f`.
+* {forward}`ContinuousLinearMap.kerToCompletion`: the linear isometry induced by completion coercion
+  on $`\ker f`; it is injective when the source is separated, and has dense range when $`f` has
+  uniformly bounded lifts on its range.
+* {forward}`ContinuousLinearMap.kerToCompletionOfEquiv`: the embedding obtained by transporting
+  {forward (full := ContinuousLinearMap.kerToCompletion)}`kerToCompletion` along an isometric
+  equivalence with the kernel.
+* {forward}`ContinuousLinearMap.kerCompletionEquiv`: under uniformly bounded lifts, the completion
+  of an isometric copy of $`\ker f` is isometrically equivalent to the kernel of
+  $`\operatorname{fromCompletion}(f)`.
+* {forward}`ContinuousLinearEquiv.norm_completion_symm_apply_le`: pointwise bounds on the inverse of
+  a continuous linear equivalence pass to the inverse of its completion.
+* {forward}`ContinuousLinearMap.norm_toComplL_comp` and
+  {forward}`ContinuousLinearMap.eNorm_toComplL_comp`: composing with the embedding of the codomain
+  into its completion preserves the operator norm.
+* {forward}`ContinuousLinearMap.ball_subset_image_completion_ball` and
+  {forward}`ContinuousLinearMap.image_completion_ball`: the extension of a metric quotient map to
+  the completions is a metric quotient map.
+* {forward}`ContinuousLinearMap.rank_completion_le_of_le`: over a complete scalar field,
+  $`\operatorname{rank}(R) \le n \to \operatorname{rank}(\operatorname{completion}(R)) \le n`.
+* {forward}`ContinuousLinearMap.exists_rank_le_norm_completion_sub_lt`: over a complete scalar
+  field, operators $`\operatorname{completion}(R)` with $`\operatorname{rank}(R) \le n` are
+  operator-norm dense in operators of rank at most $`n` between the completions.
+* {forward}`ContinuousLinearMap.rank_fromCompletion_le_of_le`: over a complete scalar field, for
+  complete Hausdorff $`F`,
+  $`\operatorname{rank}(R) \le n \to \operatorname{rank}(\operatorname{fromCompletion}(R)) \le n`.
+* {forward}`ContinuousLinearMap.exists_norm_le_and_mul_norm_le_norm_apply_of_completion`: over
+  $`\mathbb{R}` or $`\mathbb{C}`, a finite-dimensional map into $`\operatorname{Completion}(E)`
+  making {name}`ContinuousLinearMap.completion` of $`T` strictly more than $`c`-coercive can be
+  pulled back to $`E` with norm at most $`\|A'\|` and $`T` still $`c`-coercive.
+* {forward}`LinearIsometry.fromCompletion_surjective_of_denseRange`: extending a linear isometry
+  with dense range from a completion is surjective.
+* {forward}`LinearIsometryEquiv.completion`: the extension of a linear isometric equivalence to the
+  completions.
+* {forward}`LinearIsometryEquiv.toLinearIsometry_completion`: as a linear isometry, it is
+  {name}`LinearIsometry.completion`.
+* {forward}`LinearIsometry.completionEquivOfDenseRange`: a linear isometry with dense range extends
+  to a linear isometric equivalence between the completions.
+* {forward}`LinearIsometryEquiv.completion_symm`, {forward}`LinearIsometryEquiv.completion_refl`,
+  {forward}`LinearIsometryEquiv.completion_trans`: extension to completions is compatible with
+  inverses, identities and composites.
+* {forward}`UniformSpace.Completion.completionSeparationQuotientₗᵢ`: the canonical linear isometric
+  equivalence between $`\operatorname{Completion}(\operatorname{SeparationQuotient}(E))` and
+  $`\operatorname{Completion}(E)` for a seminormed $`\mathbb{k}`-module.
 -/
 
 public section
@@ -162,8 +185,8 @@ theorem norm_fromCompletion [T0Space F] [CompleteSpace F] (f : E →SL[σ₁₂]
     | hp => exact isClosed_le (by fun_prop) (by fun_prop)
     | ih x => simpa only [fromCompletion_apply_coe, Completion.norm_coe] using h x
 
-/-- If `f` lifts every vector of norm less than `r` to a vector of norm less than `r`, then so
-does its extension `f.completion` to the completions. -/
+/-- If {lean}`f` lifts every vector of norm less than {lean}`r` to a vector of norm less than
+{lean}`r`, then so does its extension {lean}`f.completion` to the completions. -/
 theorem ball_subset_image_completion_ball {f : E →SL[σ₁₂] F}
     (hf : ∀ r, Metric.ball (0 : F) r ⊆ f '' Metric.ball 0 r) (r : ℝ) :
     Metric.ball (0 : Completion F) r ⊆ f.completion '' Metric.ball 0 r := by
@@ -188,9 +211,10 @@ theorem ball_subset_image_completion_ball {f : E →SL[σ₁₂] F}
     (by positivity) hδ hyp w (NormedAddCommGroup.denseRange_toCompl w)
   exact ⟨x, mem_ball_zero_iff.2 (hxw.trans_lt hδr), hx⟩
 
-/-- The extension to the completions of a **metric quotient map** is a metric quotient map: if
-`‖f‖ ≤ 1` and `f` lifts every vector of norm less than `r` to a vector of norm less than `r`,
-then `f.completion` maps each open ball about `0` onto the open ball of the same radius. -/
+/-- The extension to the completions of a *metric quotient map* is a metric quotient map: if
+$`\|f\| \le 1` and {lean}`f` lifts every vector of norm less than {lean}`r` to a vector of norm less
+than {lean}`r`, then {lean}`f.completion` maps each open ball about $`0` onto the open ball of the
+same radius. -/
 theorem image_completion_ball {f : E →SL[σ₁₂] F} (hf₁ : ‖f‖ ≤ 1)
     (hf : ∀ r, Metric.ball (0 : F) r ⊆ f '' Metric.ball 0 r) (r : ℝ) :
     f.completion '' Metric.ball 0 r = Metric.ball 0 r :=
@@ -205,7 +229,7 @@ theorem norm_toComplL_comp (f : E →SL[σ₁₂] F) :
   simp only [norm_def, comp_apply, Completion.coe_toComplL, Completion.norm_coe]
 
 /-- Composing a bounded semilinear map with the embedding of its codomain into the completion does
-not change its operator `ℝ≥0∞`-norm. -/
+not change its operator $`\mathbb{R}\ge0\infty`-norm. -/
 @[simp]
 theorem eNorm_toComplL_comp (f : E →SL[σ₁₂] F) :
     ‖(Completion.toComplL : F →L[𝕜₂] Completion F) ∘SL f‖ₑ = ‖f‖ₑ := by
@@ -220,9 +244,9 @@ variable {𝕜 V E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- If `s * ‖u‖ ≤ ‖T.completion (A' u)‖` for all `u` in a finite-dimensional normed space `V` and
-`c < s`, then there exists `A : V →L[𝕜] E` with `‖A‖ ≤ ‖A'‖` such that `c * ‖u‖ ≤ ‖T (A u)‖` for
-all `u`. -/
+/-- If {lean}`∀ u : V, s * ‖u‖ ≤ ‖T.completion (A' u)‖` for all $`u` in a finite-dimensional normed
+space {lean}`V` and $`c < s`, then there exists a continuous $`\mathbb{k}`-linear map $`A` from $`V`
+to $`E` with $`\|A\| \le \|A'\|` such that $`c \|u\| \le \|T(A(u))\|` for all $`u`. -/
 theorem exists_norm_le_and_mul_norm_le_norm_apply_of_completion
     (T : E →L[𝕜] F) {A' : V →L[𝕜] Completion E} {c s : ℝ} (hcs : c < s)
     (hs : ∀ u : V, s * ‖u‖ ≤ ‖T.completion (A' u)‖) :
@@ -283,7 +307,7 @@ section Polynomial
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- On `E`, the powers of the extension of an operator to the completion act as those of the
+/-- On {lean}`E`, the powers of the extension of an operator to the completion act as those of the
 operator. -/
 @[simp]
 theorem pow_completion_apply_coe (f : E →L[𝕜] E) (n : ℕ) (x : E) :
@@ -293,7 +317,7 @@ theorem pow_completion_apply_coe (f : E →L[𝕜] E) (n : ℕ) (x : E) :
   | succ n ih =>
     rw [pow_succ', mul_apply_eq_comp, ih, completion_apply_coe, pow_succ', mul_apply_eq_comp]
 
-/-- On `E`, a polynomial in the extension of an operator to the completion acts as the same
+/-- On {lean}`E`, a polynomial in the extension of an operator to the completion acts as the same
 polynomial in the operator. -/
 @[simp]
 theorem aeval_completion_apply_coe (f : E →L[𝕜] E) (p : Polynomial 𝕜) (x : E) :
@@ -312,8 +336,8 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- Over a complete scalar field, extending a bounded linear map of rank at most `n` to the
-completions preserves the rank bound `n`: the image of its range in `Completion F` is
+/-- Over a complete scalar field, extending a bounded linear map of rank at most {lean}`n` to the
+completions preserves the rank bound {lean}`n`: the image of its range in {lean}`Completion F` is
 finite-dimensional, hence closed. -/
 theorem rank_completion_le_of_le {R : E →L[𝕜] F} {n : ℕ} (hR : R.rank ≤ n) :
     R.completion.rank ≤ n := by
@@ -330,17 +354,17 @@ theorem rank_completion_le_of_le {R : E →L[𝕜] F} {n : ℕ} (hR : R.rank ≤
       exact Submodule.mem_map_of_mem (LinearMap.mem_range_self _ x)
   exact (Submodule.rank_mono hrange).trans ((rank_map_le _ _).trans hR)
 
-/-- Over a complete scalar field, extending a bounded linear map of rank at most `n` into a
-complete Hausdorff space to `Completion E` preserves the rank bound `n`. -/
+/-- Over a complete scalar field, extending a bounded linear map of rank at most {lean}`n` into a
+complete Hausdorff space to {lean}`Completion E` preserves the rank bound {lean}`n`. -/
 theorem rank_fromCompletion_le_of_le [T0Space F] [CompleteSpace F] {R : E →L[𝕜] F} {n : ℕ}
     (hR : R.rank ≤ n) : R.fromCompletion.rank ≤ n := by
   rw [R.fromCompletion_unique ((ContinuousLinearMap.id 𝕜 F).fromCompletion ∘L R.completion)
     fun _ ↦ by simp]
   exact (LinearMap.rank_comp_le_right _ _).trans (rank_completion_le_of_le hR)
 
-/-- Over a complete scalar field, every bounded linear map `R'` of rank at most `n` between the
-completions can be approximated within any `ε > 0` in operator norm by the completion of a bounded
-linear map `R : E →L[𝕜] F` of rank at most `n`. -/
+/-- Over a complete scalar field, every bounded linear map {lean}`R'` of rank at most {lean}`n`
+between the completions can be approximated within any $`\varepsilon > 0` in operator norm by the
+completion of a bounded linear map $`R` from $`E` to $`F` of rank at most {lean}`n`. -/
 theorem exists_rank_le_norm_completion_sub_lt
     {R' : Completion E →L[𝕜] Completion F} {n : ℕ} (hR' : R'.rank ≤ n) {ε : ℝ} (hε : 0 < ε) :
     ∃ R : E →L[𝕜] F, R.rank ≤ n ∧ ‖R.completion - R'‖ < ε := by
@@ -380,8 +404,8 @@ end ContinuousLinearMap
 
 namespace LinearIsometry
 
-/-- If a linear isometry `f : E →ₛₗᵢ[σ₁₂] F` into a complete normed module has dense range, then its
-extension `f.fromCompletion : Completion E →ₛₗᵢ[σ₁₂] F` is surjective. -/
+/-- If a linear isometry {lean}`f : E →ₛₗᵢ[σ₁₂] F` into a complete normed module has dense range,
+then its extension {lean}`f.fromCompletion : Completion E →ₛₗᵢ[σ₁₂] F` is surjective. -/
 theorem fromCompletion_surjective_of_denseRange {R R₂ E F : Type*}
     [Semiring R] [Semiring R₂] [SeminormedAddCommGroup E] [Module R E]
     [UniformContinuousConstSMul R E] [NormedAddCommGroup F] [Module R₂ F]
@@ -403,30 +427,31 @@ section SeminormedAddCommGroup
 
 variable [SeminormedAddCommGroup F] [NormedSpace 𝕜₂ F]
 
-/-- Extend a linear isometric equivalence `e : E ≃ₛₗᵢ[σ₁₂] F` to a linear isometric equivalence
-between the completions of `E` and `F`. -/
+/-- Extend a linear isometric equivalence {lean}`e : E ≃ₛₗᵢ[σ₁₂] F` to a linear isometric
+equivalence between the completions of {lean}`E` and {lean}`F`. -/
 noncomputable def completion (e : E ≃ₛₗᵢ[σ₁₂] F) : Completion E ≃ₛₗᵢ[σ₁₂] Completion F :=
   e.toLinearEquiv.extendOfIsometry Completion.toComplₗᵢ.toLinearMap
     Completion.toComplₗᵢ.toLinearMap Completion.denseRange_coe Completion.denseRange_coe
     fun x ↦ by simp
 
-/-- On `E`, the extension of `e` to the completions is `e`. -/
+/-- On {lean}`E`, the extension of {lean}`e` to the completions is {lean}`e`. -/
 @[simp]
 theorem completion_apply_coe (e : E ≃ₛₗᵢ[σ₁₂] F) (x : E) : e.completion x = e x :=
   LinearEquiv.extendOfIsometry_eq _ _ _ _ _ _ x
 
-/-- On `F`, the inverse of the extension of `e` to the completions is `e.symm`. -/
+/-- On {lean}`F`, the inverse of the extension of {lean}`e` to the completions is {lean}`e.symm`. -/
 theorem completion_symm_apply_coe (e : E ≃ₛₗᵢ[σ₁₂] F) (y : F) :
     e.completion.symm y = e.symm y :=
   LinearEquiv.extendOfIsometry_symm_eq _ _ _ _ _ _ y
 
-/-- The extension of `e` to the completions is `UniformSpace.Completion.map e`. -/
+/-- The extension of {lean}`e` to the completions is {lean}`UniformSpace.Completion.map e`. -/
 @[simp low]
 theorem coe_completion (e : E ≃ₛₗᵢ[σ₁₂] F) : ⇑e.completion = Completion.map e :=
   Completion.ext e.completion.continuous Completion.continuous_map fun x ↦ by
     rw [completion_apply_coe, Completion.map_coe e.isometry.uniformContinuous]
 
-/-- The inverse of the extension of `e` to the completions is the extension of `e.symm`. -/
+/-- The inverse of the extension of {lean}`e` to the completions is the extension of {lean}`e.symm`.
+-/
 @[simp]
 theorem completion_symm (e : E ≃ₛₗᵢ[σ₁₂] F) : e.completion.symm = e.symm.completion := by
   ext y
@@ -466,8 +491,8 @@ section NormedAddCommGroup
 
 variable [NormedAddCommGroup F] [NormedSpace 𝕜₂ F]
 
-/-- As a linear isometry, the extension of `e` to the completions is the extension
-`LinearIsometry.completion` of `e` viewed as a linear isometry. -/
+/-- As a linear isometry, the extension of {lean}`e` to the completions is the extension
+{name}`LinearIsometry.completion` of {lean}`e` viewed as a linear isometry. -/
 @[simp]
 theorem toLinearIsometry_completion (e : E ≃ₛₗᵢ[σ₁₂] F) :
     e.completion.toLinearIsometry = e.toLinearIsometry.completion := by
@@ -486,8 +511,8 @@ variable {𝕜 𝕜₂ E F : Type*} [NormedField 𝕜] [NormedField 𝕜₂] {σ
   {σ₂₁ : 𝕜₂ →+* 𝕜} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] [SeminormedAddCommGroup E]
   [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜₂ F]
 
-/-- A semilinear isometry `f : E →ₛₗᵢ[σ₁₂] F` with dense range extends to a semilinear isometric
-equivalence between the completions of `E` and `F`. -/
+/-- A semilinear isometry {lean}`f : E →ₛₗᵢ[σ₁₂] F` with dense range extends to a semilinear
+isometric equivalence between the completions of {lean}`E` and {lean}`F`. -/
 noncomputable def completionEquivOfDenseRange (f : E →ₛₗᵢ[σ₁₂] F) (hf : DenseRange f) :
     Completion E ≃ₛₗᵢ[σ₁₂] Completion F :=
   LinearIsometryEquiv.ofSurjective f.completion <| by
@@ -499,14 +524,14 @@ noncomputable def completionEquivOfDenseRange (f : E →ₛₗᵢ[σ₁₂] F) (
       (f.completion.isometry.antilipschitzWith.isClosed_range
         f.completion.isometry.uniformContinuous).closure_eq]
 
-/-- On `E`, the extension of a linear isometry with dense range is the isometry itself. -/
+/-- On {lean}`E`, the extension of a linear isometry with dense range is the isometry itself. -/
 @[simp]
 theorem completionEquivOfDenseRange_coe (f : E →ₛₗᵢ[σ₁₂] F) (hf : DenseRange f) (x : E) :
     f.completionEquivOfDenseRange hf x = f x :=
   f.completion_apply_coe x
 
 /-- As a linear isometry, the extension of a linear isometry with dense range is
-`LinearIsometry.completion`. -/
+{name}`LinearIsometry.completion`. -/
 @[simp]
 theorem toLinearIsometry_completionEquivOfDenseRange (f : E →ₛₗᵢ[σ₁₂] F) (hf : DenseRange f) :
     (f.completionEquivOfDenseRange hf).toLinearIsometry = f.completion :=
@@ -521,7 +546,7 @@ variable (𝕜 E : Type*) [Semiring 𝕜] [SeminormedAddCommGroup E] [Module �
 
 /-- The canonical linear isometric equivalence between the completion of the separation quotient
 of a seminormed module and the completion of the module itself, upgrading
-`UniformSpace.Completion.completionSeparationQuotientEquiv`. -/
+{name}`UniformSpace.Completion.completionSeparationQuotientEquiv`. -/
 noncomputable def completionSeparationQuotientₗᵢ :
     Completion (SeparationQuotient E) ≃ₗᵢ[𝕜] Completion E :=
   -- `LinearIsometry.fromCompletion` assumes `[PseudoMetricSpace 𝕜]`; complete `mkCLM` instead.
@@ -641,8 +666,8 @@ section KernelEquiv
 
 variable {X : Type*} [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- The embedding of `X` into the kernel of `f.fromCompletion` obtained by composing `e`
-with `kerToCompletion`. -/
+/-- The embedding of {lean}`X` into the kernel of {lean}`f.fromCompletion` obtained by composing
+{lean}`e` with {name}`kerToCompletion`. -/
 noncomputable def kerToCompletionOfEquiv (f : E →SL[σ] F) (e : X ≃ₗᵢ[𝕜] f.ker) :
     X →ₗᵢ[𝕜] f.fromCompletion.ker := f.kerToCompletion.comp e.toLinearIsometry
 

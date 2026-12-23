@@ -10,37 +10,41 @@ public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Idempotent
 public import TauCeti.Algebra.Ring.SpectralIdempotent
 public import TauCeti.LinearAlgebra.Charpoly.Nilpotent
 public import TauCeti.RingTheory.PowerSeries.Entire.GoodZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicity of a Fredholm zero and the Riesz summand
 
-The complementary Fredholm factor of a Riesz splitting is a unit at its chosen scalar, so the
-finite factor carries the whole good zero of the Fredholm series. Over a coefficient ring, a good
-zero of order `h` therefore forces the finite projective range of the Riesz projector to have
-constant rank `h` on `Spec R`, and its Fredholm factor to be exactly `(1 - a⁻¹ X) ^ h`. Ranks are
-computed at the points of `Spec R` algebraically, so nilpotent coefficient information is not
-discarded. Over a complete ultrametric field, the finite factor is a power of `1 - a⁻¹ X` whose
-exponent is the dimension of the projector's range even without a good-zero hypothesis, and a good
-zero of order `h` has a generalised eigenspace of dimension `h`.
+The complementary Fredholm factor of a Riesz splitting is a unit at its chosen scalar, so the finite
+factor carries the whole good zero of the Fredholm series. Over a coefficient ring, a good zero of
+order $`h` therefore forces the finite projective range of the Riesz projector to have constant rank
+$`h` on $`\operatorname{Spec} R`, and its Fredholm factor to be exactly $`(1 - a^{-1} X)^h`. Ranks
+are computed at the points of $`\operatorname{Spec} R` algebraically, so nilpotent coefficient
+information is not discarded. Over a complete ultrametric field, the finite factor is a power of
+$`1 - a^{-1} X` whose exponent is the dimension of the projector's range even without a good-zero
+hypothesis, and a good zero of order $`h` has a generalised eigenspace of dimension $`h`.
 
 ## Main results
 
-* `ContinuousLinearMap.IsRieszProjection.isGoodZero_charPowerSeries_matrixCoeff_mul`: the finite
-  Fredholm factor has a good zero of the same order.
-* `ContinuousLinearMap.IsRieszProjection.rankAtStalk_range`: the range has constant rank `h`.
-* `ContinuousLinearMap.IsRieszProjection.charPowerSeries_matrixCoeff_mul_eq_pow`,
-  `ContinuousLinearMap.IsRieszProjection.charPowerSeries_matrixCoeff_eq_pow_mul`: the finite
-  factor is `(1 - a⁻¹ X) ^ h`, and the Fredholm series splits off this factor.
-* `ContinuousLinearMap.IsRieszProjection.finrank_range`: over a field, the generalised eigenspace
-  has dimension `h`.
-* `ContinuousLinearMap.IsRowCompact.exists_isGoodZero_finrank_ker_pow`: over a field, the Fredholm
-  series has a good zero of finite order `h` at every scalar, and the generalised eigenspace there
-  has dimension `h`.
+* {forward}`ContinuousLinearMap.IsRieszProjection.isGoodZero_charPowerSeries_matrixCoeff_mul`: the
+  finite Fredholm factor has a good zero of the same order.
+* {forward}`ContinuousLinearMap.IsRieszProjection.rankAtStalk_range`: the range has constant rank
+  $`h`.
+* {forward}`ContinuousLinearMap.IsRieszProjection.charPowerSeries_matrixCoeff_mul_eq_pow`,
+  {forward}`ContinuousLinearMap.IsRieszProjection.charPowerSeries_matrixCoeff_eq_pow_mul`: the
+  finite factor is $`(1 - a^{-1} X)^h`, and the Fredholm series splits off this factor.
+* {forward}`ContinuousLinearMap.IsRieszProjection.finrank_range`: over a field, the generalised
+  eigenspace has dimension $`h`.
+* {forward}`ContinuousLinearMap.IsRowCompact.exists_isGoodZero_finrank_ker_pow`: over a field, the
+  Fredholm series has a good zero of finite order $`h` at every scalar, and the generalised
+  eigenspace there has dimension $`h`.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7, Proposition 12.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7, Proposition 12.
 -/
 
 public section
@@ -84,10 +88,10 @@ theorem isGoodZero_charPowerSeries_matrixCoeff_mul (hE : IsRieszProjection u a h
     (hu.comp_clm (1 - E)).isEntire_charPowerSeries
     (hE.isUnit_evalAt_charPowerSeries_complement hu)).mp hH
 
-/-- On the finite projective range of a Riesz projection at `a`, the restriction `f` of `u`
-differs from `μ = a⁻¹` by a nilpotent endomorphism, and the Fredholm factor `H_(uE)` is the
-reversed characteristic polynomial `det (1 - X f)`. The additive group of the range is fixed
-first, so that its endomorphisms form a ring. -/
+/-- On the finite projective range of a Riesz projection at {lean}`a`, the restriction $`f` of
+{lean}`u` differs from $`\mu = a^{-1}` by a nilpotent endomorphism, and the Fredholm factor
+$`H_{(uE)}` is the reversed characteristic polynomial $`\det(1 - X(f))`. The additive group of the
+range is fixed first, so that its endomorphisms form a ring. -/
 private theorem exists_charPowerSeries_eq_projectiveCharpolyRev (hE : IsRieszProjection u a h E)
     (hu : u.IsRowCompact) {μ : R} (hμa : μ * a = 1) :
     letI : AddCommGroup E.range := inferInstance
@@ -129,10 +133,10 @@ private theorem exists_charPowerSeries_eq_projectiveCharpolyRev (hE : IsRieszPro
   rw [hscale]
   exact hC.smul _
 
-/-- **Constant rank of the Riesz summand.** At a good zero of order `h` the range of a Riesz
-projection, a finitely generated projective module, has rank `h` at every point of `Spec R`.
-Ranks are computed algebraically, so nilpotent coefficients are retained; at order zero the range
-is zero. -/
+/-- *Constant rank of the Riesz summand.* At a good zero of order {lean}`h` the range of a Riesz
+projection, a finitely generated projective module, has rank {lean}`h` at every point of
+$`\operatorname{Spec} R`. Ranks are computed algebraically, so nilpotent coefficients are retained;
+at order zero the range is zero. -/
 theorem rankAtStalk_range (hE : IsRieszProjection u a h E) (hu : u.IsRowCompact)
     (hH : u.matrixCoeff.charPowerSeries.IsGoodZero a h) (p : PrimeSpectrum R) :
     Module.rankAtStalk (R := R) E.range p = h := by
@@ -149,9 +153,10 @@ theorem rankAtStalk_range (hE : IsRieszProjection u a h E) (hu : u.IsRowCompact)
   rw [hchar, PowerSeries.evalAt_hasseDeriv_coe] at hP
   exact f.rankAtStalk_eq_of_isNilpotent_sub_smul (Ring.inverse_mul_cancel a ha) hf hP p
 
-/-- **The determinant of the Riesz summand.** At a good zero of order `h`, the Fredholm factor on
-the finite Riesz summand is exactly `(1 - a⁻¹ X) ^ h`, with `a⁻¹ = Ring.inverse a`, over any
-coefficient ring. At order zero the factor is one, even when the scalar is not a unit. -/
+/-- *The determinant of the Riesz summand.* At a good zero of order {lean}`h`, the Fredholm factor
+on the finite Riesz summand is exactly $`(1 - a^{-1} X)^h`, with $`a^{-1}` standing for
+{lean}`Ring.inverse a`, over any coefficient ring. At order zero the factor is one, even when the
+scalar is not a unit. -/
 theorem charPowerSeries_matrixCoeff_mul_eq_pow (hE : IsRieszProjection u a h E)
     (hu : u.IsRowCompact) (hH : u.matrixCoeff.charPowerSeries.IsGoodZero a h) :
     (u * E).matrixCoeff.charPowerSeries =
@@ -168,10 +173,10 @@ theorem charPowerSeries_matrixCoeff_mul_eq_pow (hE : IsRieszProjection u a h E)
     (Ring.inverse_mul_cancel a ha) hf hP.1 hP.2]
   simp
 
-/-- **Factorisation along a Riesz splitting.** At a good zero of order `h`, the Fredholm series
-factors as `(1 - a⁻¹ X) ^ h`, with `a⁻¹ = Ring.inverse a`, times the Fredholm factor of the
-complementary summand, which is a unit at `a`
-(`ContinuousLinearMap.IsRieszProjection.isUnit_evalAt_charPowerSeries_complement`). -/
+/-- *Factorisation along a Riesz splitting.* At a good zero of order {lean}`h`, the Fredholm series
+factors as $`(1 - a^{-1} X)^h`, with $`a^{-1}` standing for {lean}`Ring.inverse a`, times the
+Fredholm factor of the complementary summand, which is a unit at {lean}`a`
+({name}`ContinuousLinearMap.IsRieszProjection.isUnit_evalAt_charPowerSeries_complement`). -/
 theorem charPowerSeries_matrixCoeff_eq_pow_mul (hE : IsRieszProjection u a h E)
     (hu : u.IsRowCompact) (hH : u.matrixCoeff.charPowerSeries.IsGoodZero a h) :
     u.matrixCoeff.charPowerSeries =
@@ -237,11 +242,11 @@ variable {I K : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq I]
   [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {u : C₀(I, K) →L[K] C₀(I, K)}
 
-/-- **Every zero of the Fredholm series has a finite order.** Over a complete ultrametric field,
-the Fredholm series of a row-compact `u` has a good zero of some order `h` at every scalar `a`,
-and the generalised eigenspace `ker (1 - a u)ⁿ` has dimension `h` for every `n ≥ h`. The order is
-positive exactly when `H_u(a) = 0`, so `h` is the algebraic multiplicity of the eigenvalue `a⁻¹`
-at each zero `a` of `H_u`. -/
+/-- *Every zero of the Fredholm series has a finite order.* Over a complete ultrametric field, the
+Fredholm series of a row-compact {lean}`u` has a good zero of some order $`h` at every scalar
+{lean}`a`, and the generalised eigenspace $`\ker (1 - a u)^n` has dimension $`h` for every
+$`n \ge h`. The order is positive exactly when $`H_u(a) = 0`, so $`h` is the algebraic multiplicity
+of the eigenvalue $`a^{-1}` at each zero {lean}`a` of $`H_u`. -/
 theorem IsRowCompact.exists_isGoodZero_finrank_ker_pow (hu : u.IsRowCompact) (a : K) :
     ∃ h, u.matrixCoeff.charPowerSeries.IsGoodZero a h ∧ ∀ n, h ≤ n →
       Module.finrank K (LinearMap.ker (((1 - a • u) ^ n : C₀(I, K) →L[K] C₀(I, K)) :

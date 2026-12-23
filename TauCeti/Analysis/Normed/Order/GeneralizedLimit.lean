@@ -12,57 +12,64 @@ import Mathlib.Algebra.Order.BigOperators.Expect
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Basic.Real.Pointwise
 import TauCeti.Analysis.Convex.Cone.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dilation-invariant generalized limits
 
-A *generalized limit* on bounded real sequences is a positive linear functional `ω` on `ℕ →ᵇ ℝ`
-which agrees with the ordinary limit on every convergent sequence. It is *dilation invariant*
-when `ω (n ↦ f (n / k)) = ω f` for every `k ≥ 1`, with natural-number division. For `k = 2`
-this is invariance under duplicating every entry, `(f₀, f₁, f₂, …) ↦ (f₀, f₀, f₁, f₁, …)`.
-Dixmier traces `Tr_ω` are generalized limits of logarithmic means of singular values, and
-dilation invariance of `ω` is the hypothesis making them additive.
+A _generalized limit_ on bounded real sequences is a positive linear functional $`\omega` on the
+bounded continuous functions from $`\mathbb{N}` to $`\mathbb{R}` which agrees with the ordinary
+limit on every convergent sequence. It is _dilation invariant_ when
+$`\omega (n \mapsto f (n / k)) = \omega f` for every $`k \ge 1`, with natural-number division. For
+$`k = 2` this is invariance under duplicating every entry,
+$`(f_0, f_1, f_2, \ldots) \mapsto (f_0, f_0, f_1, f_1, \ldots)`. Dixmier traces
+$`\operatorname{Tr}_{\omega}` are generalized limits of logarithmic means of singular values, and
+dilation invariance of $`\omega` is the hypothesis making them additive.
 
-Every generalized limit lies between `liminf` and `limsup`, ignores finitely many entries, and
+Every generalized limit lies between $`\liminf` and $`\limsup`, ignores finitely many entries, and
 is bounded by the supremum norm. Dilation-invariant generalized limits exist: the Hahn–Banach
-theorem extends `0` from the zero subspace to a linear functional dominated by the sublinear
+theorem extends $`0` from the zero subspace to a linear functional dominated by the sublinear
 functional
 
-`p f = inf_s limsup_n 𝔼 i, f (n / s i)`,
+$`p(f) = \inf_s \limsup_n \mathbb{E}_i\, f(n / s_i)`,
 
-where `s` ranges over nonempty finite families of positive integers. Dilations commute,
-`n / k / l = n / (k * l)`, so averaging over a product of two families shows that `p` is
-subadditive, and the telescoping average over `1, k, …, k ^ (N - 1)` shows
-`p (f - f.dilate k) ≤ 2 ‖f‖ / N` for every `N ≥ 1`. This is the Agnew–Morse argument for
-extensions invariant under a commuting family of operators.
+where $`s` ranges over nonempty finite families of positive integers. Dilations commute,
+$`n / k / l = n / (k \cdot l)`, so averaging over a product of two families shows that $`p` is
+subadditive, and the telescoping average over $`1, k, \ldots, k^{N - 1}` shows
+$`p(f - \operatorname{dilate}(f, k)) \le 2 \|f\| / N` for every $`N \ge 1`. This is the Agnew–Morse
+argument for extensions invariant under a commuting family of operators.
 
 ## Main definitions
 
-* `TauCeti.GeneralizedLimit`: positive linear functionals on `ℕ →ᵇ ℝ` extending the limit.
-* `TauCeti.GeneralizedLimit.IsDilationInvariant`: invariance under every dilation by `k ≥ 1`.
+* {forward}`TauCeti.GeneralizedLimit`: positive linear functionals on the bounded continuous
+  functions from $`\mathbb{N}` to $`\mathbb{R}` extending the limit.
+* {forward}`TauCeti.GeneralizedLimit.IsDilationInvariant`: invariance under every dilation by
+  $`k \ge 1`.
 
 ## Main results
 
-* `TauCeti.GeneralizedLimit.map_of_tendsto`: a generalized limit of a convergent sequence is its
-  limit.
-* `TauCeti.GeneralizedLimit.liminf_le_apply`, `TauCeti.GeneralizedLimit.apply_le_limsup`:
-  `liminf f ≤ ω f ≤ limsup f`.
-* `TauCeti.GeneralizedLimit.map_eq_of_eventuallyEq`: eventually equal sequences have the same
-  generalized limit.
-* `TauCeti.GeneralizedLimit.abs_apply_le_norm`: `|ω f| ≤ ‖f‖`.
-* `TauCeti.GeneralizedLimit.exists_isDilationInvariant`: a dilation-invariant generalized limit
-  exists.
-* `TauCeti.GeneralizedLimit.exists_isDilationInvariant_le_apply`,
-  `TauCeti.GeneralizedLimit.exists_isDilationInvariant_apply_le`: dilation-uniform frequent bounds
-  are realized by dilation-invariant generalized limits.
+* {forward}`TauCeti.GeneralizedLimit.map_of_tendsto`: a generalized limit of a convergent sequence
+  is its limit.
+* {forward}`TauCeti.GeneralizedLimit.liminf_le_apply`,
+  {forward}`TauCeti.GeneralizedLimit.apply_le_limsup`: $`\liminf f \le \omega f \le \limsup f`.
+* {forward}`TauCeti.GeneralizedLimit.map_eq_of_eventuallyEq`: eventually equal sequences have the
+  same generalized limit.
+* {forward}`TauCeti.GeneralizedLimit.abs_apply_le_norm`: $`|\omega f| \le \|f\|`.
+* {forward}`TauCeti.GeneralizedLimit.exists_isDilationInvariant`: a dilation-invariant generalized
+  limit exists.
+* {forward}`TauCeti.GeneralizedLimit.exists_isDilationInvariant_le_apply`,
+  {forward}`TauCeti.GeneralizedLimit.exists_isDilationInvariant_apply_le`: dilation-uniform frequent
+  bounds are realized by dilation-invariant generalized limits.
 
 ## References
 
 * R. P. Agnew, A. P. Morse, *Extensions of linear functionals, with applications to limits,
   integrals, measures, and densities*, Ann. of Math. 39 (1938), 20–30.
-* J. Dixmier, *Existence de traces non normales*, C. R. Acad. Sci. Paris Sér. A-B 262 (1966),
+* J. Dixmier, _Existence de traces non normales_, C. R. Acad. Sci. Paris Sér. A-B 262 (1966),
   A1107–A1108.
-* A. Connes, *Noncommutative Geometry*, Chapter IV, §2.β.
+* A. Connes, _Noncommutative Geometry_, Chapter IV, §2.β.
 -/
 
 public section
@@ -74,7 +81,7 @@ open scoped BigOperators BoundedContinuousFunction
 
 namespace TauCeti
 
-/-- A generalized limit on bounded real sequences: a positive linear functional on `ℕ →ᵇ ℝ`
+/-- A generalized limit on bounded real sequences: a positive linear functional on {lean}`ℕ →ᵇ ℝ`
 which agrees with the ordinary limit on every convergent sequence. -/
 structure GeneralizedLimit extends (ℕ →ᵇ ℝ) →ₚ[ℝ] ℝ where
   /-- A generalized limit of a convergent sequence is its limit. -/
@@ -128,12 +135,12 @@ theorem map_of_tendsto {f : ℕ →ᵇ ℝ} {c : ℝ} (h : Tendsto f atTop (𝓝
 theorem map_const (c : ℝ) : ω (BoundedContinuousFunction.const ℕ c) = c :=
   ω.map_of_tendsto tendsto_const_nhds
 
-/-- A generalized limit takes the value `1` at the constant sequence `1`. -/
+/-- A generalized limit takes the value $`1` at the constant sequence $`1`. -/
 @[simp]
 theorem map_one : ω 1 = 1 :=
   ω.map_of_tendsto tendsto_const_nhds
 
-/-- A generalized limit of a sequence which is eventually at most `c` is at most `c`. -/
+/-- A generalized limit of a sequence which is eventually at most {lean}`c` is at most {lean}`c`. -/
 theorem apply_le_of_eventually_le {f : ℕ →ᵇ ℝ} {c : ℝ} (h : ∀ᶠ n in atTop, f n ≤ c) :
     ω f ≤ c := by
   -- Truncating `f` at `c` changes it only at finitely many places.
@@ -145,7 +152,8 @@ theorem apply_le_of_eventually_le {f : ℕ →ᵇ ℝ} {c : ℝ} (h : ∀ᶠ n i
     simpa using OrderHomClass.mono ω (inf_le_right : g ≤ BoundedContinuousFunction.const ℕ c)
   linarith
 
-/-- A generalized limit of a sequence which is eventually at least `c` is at least `c`. -/
+/-- A generalized limit of a sequence which is eventually at least {lean}`c` is at least {lean}`c`.
+-/
 theorem le_apply_of_eventually_le {f : ℕ →ᵇ ℝ} {c : ℝ} (h : ∀ᶠ n in atTop, c ≤ f n) :
     c ≤ ω f := by
   have := ω.apply_le_of_eventually_le (f := -f) (c := -c) (h.mono fun n hn ↦ by simpa using hn)
@@ -156,13 +164,13 @@ theorem map_eq_of_eventuallyEq {f g : ℕ →ᵇ ℝ} (h : ⇑f =ᶠ[atTop] ⇑g
   rw [← sub_eq_zero, ← map_sub]
   exact ω.map_of_tendsto <| tendsto_const_nhds.congr' <| h.mono fun n hn ↦ by simp [hn]
 
-/-- A generalized limit is at most the `limsup`. -/
+/-- A generalized limit is at most the {name}`limsup`. -/
 theorem apply_le_limsup (f : ℕ →ᵇ ℝ) : ω f ≤ limsup f atTop := by
   refine le_of_forall_pos_le_add fun ε hε ↦ ω.apply_le_of_eventually_le ?_
   exact (eventually_lt_of_limsup_lt (lt_add_of_pos_right _ hε)
     (isBoundedUnder_of ⟨‖f‖, f.apply_le_norm⟩)).mono fun _ ↦ le_of_lt
 
-/-- A generalized limit is at least the `liminf`. -/
+/-- A generalized limit is at least the {name}`liminf`. -/
 theorem liminf_le_apply (f : ℕ →ᵇ ℝ) : liminf f atTop ≤ ω f := by
   refine le_of_forall_pos_le_add fun ε hε ↦ ?_
   rw [← sub_le_iff_le_add]
@@ -175,20 +183,21 @@ theorem abs_apply_le_norm (f : ℕ →ᵇ ℝ) : |ω f| ≤ ‖f‖ := by
   simpa using PositiveLinearMap.abs_apply_le_mul_norm ω (OrderHomClass.mono ω) (u := 1)
     (fun g n ↦ by simpa using g.apply_le_norm n) f
 
-/-- A generalized limit is *dilation invariant* when `ω (f.dilate k) = ω f` for every bounded
-sequence `f` and every `k ≥ 1`. -/
+/-- A generalized limit is _dilation invariant_ when
+{lean}`∀ (f : ℕ →ᵇ ℝ) (k : ℕ), ω (f.dilate k) = ω f` for every bounded sequence $`f` and every
+$`k \ge 1`. -/
 def IsDilationInvariant : Prop :=
   ∀ (f : ℕ →ᵇ ℝ) (k : ℕ), 0 < k → ω (f.dilate k) = ω f
 
 variable {ω} in
-/-- Unfolding lemma for `IsDilationInvariant`, used to prove that a generalized limit is dilation
-invariant. -/
+/-- Unfolding lemma for {name}`IsDilationInvariant`, used to prove that a generalized limit is
+dilation invariant. -/
 theorem isDilationInvariant_iff :
     ω.IsDilationInvariant ↔ ∀ (f : ℕ →ᵇ ℝ) (k : ℕ), 0 < k → ω (f.dilate k) = ω f :=
   Iff.rfl
 
 variable {ω} in
-/-- A dilation-invariant generalized limit is unchanged by the dilation by any `k ≥ 1`. -/
+/-- A dilation-invariant generalized limit is unchanged by the dilation by any $`k \ge 1`. -/
 theorem IsDilationInvariant.map_dilate (hω : ω.IsDilationInvariant) (f : ℕ →ᵇ ℝ) {k : ℕ}
     (hk : 0 < k) : ω (f.dilate k) = ω f :=
   hω f k hk
@@ -197,7 +206,7 @@ section Existence
 
 /-! ### Existence of dilation-invariant generalized limits -/
 
-/-- The constants `c` bounding, eventually from above, the average of `f` over the dilations
+/-- The constants $`c` bounding, eventually from above, the average of {lean}`f` over the dilations
 by some nonempty finite family of positive integers. -/
 private def dilationUpperBounds (f : ℕ → ℝ) : Set ℝ :=
   {c | ∃ (ι : Type) (_ : Fintype ι) (_ : Nonempty ι) (s : ι → ℕ), (∀ i, 0 < s i) ∧
@@ -238,8 +247,8 @@ private theorem smul_mem_dilationUpperBounds {f : ℕ → ℝ} {c r : ℝ} (hr :
   refine ⟨ι, inferInstance, inferInstance, s, hs, hc.mono fun n hn ↦ ?_⟩
   simpa [← Finset.mul_expect] using mul_le_mul_of_nonneg_left hn hr
 
-/-- The average of `f - f.dilate k` over the dilations by `1, k, …, k ^ (N - 1)` telescopes to
-`(f n - f (n / k ^ N)) / N`, so it is at most `2 ‖f‖ / N`. -/
+/-- The average of {lean}`f - f.dilate k` over the dilations by $`1, k, \ldots, k^{N - 1}`
+telescopes to $`(f n - f (n / k^N)) / N`, so it is at most $`2 \|f\| / N`. -/
 private theorem two_mul_norm_div_mem_dilationUpperBounds (f : ℕ →ᵇ ℝ) (k N : ℕ) (hk : 0 < k)
     (hN : 0 < N) : 2 * ‖f‖ / N ∈ dilationUpperBounds ⇑(f - f.dilate k) := by
   have : Nonempty (Fin N) := ⟨⟨0, hN⟩⟩
@@ -256,7 +265,7 @@ private theorem two_mul_norm_div_mem_dilationUpperBounds (f : ℕ →ᵇ ℝ) (k
   linarith [f.apply_le_norm n, f.neg_norm_le_apply (n / k ^ N)]
 
 /-- The sublinear functional dominating the extension: the infimum of the eventual upper bounds
-of the averages of `f` over finitely many dilations. -/
+of the averages of {lean}`f` over finitely many dilations. -/
 private def dilationUpperBound (f : ℕ →ᵇ ℝ) : ℝ :=
   sInf (dilationUpperBounds f)
 
@@ -332,14 +341,14 @@ private theorem exists_isDilationInvariant_apply_eq_dilationUpperBound (g : ℕ 
     linarith
   · rw [mk₀_apply, hφg]
 
-/-- **Existence of dilation-invariant generalized limits.** -/
+/-- *Existence of dilation-invariant generalized limits.* -/
 theorem exists_isDilationInvariant : ∃ ω : GeneralizedLimit, ω.IsDilationInvariant :=
   let ⟨ω, hω, _⟩ := exists_isDilationInvariant_apply_eq_dilationUpperBound 0
   ⟨ω, hω⟩
 
-/-- If for every dilation bound `S ≥ 1` there are arbitrarily large `n` such that `c ≤ g (n / k)`
-for all `1 ≤ k ≤ S`, then some dilation-invariant generalized limit assigns `g` a value at least
-`c`. -/
+/-- If for every dilation bound $`S \ge 1` there are arbitrarily large $`n` such that
+$`c \le g (n / k)` for all $`1 \le k \le S`, then some dilation-invariant generalized limit assigns
+{lean}`g` a value at least {lean}`c`. -/
 theorem exists_isDilationInvariant_le_apply {g : ℕ →ᵇ ℝ} {c : ℝ}
     (h : ∀ S > 0, ∃ᶠ n in atTop, ∀ k, 0 < k → k ≤ S → c ≤ g (n / k)) :
     ∃ ω : GeneralizedLimit, ω.IsDilationInvariant ∧ c ≤ ω g := by
@@ -353,9 +362,9 @@ theorem exists_isDilationInvariant_le_apply {g : ℕ →ᵇ ℝ} {c : ℝ}
   exact (Finset.le_expect Finset.univ_nonempty fun i _ ↦
     hn (s i) (hs i) (Finset.le_sup (Finset.mem_univ i))).trans hdn
 
-/-- If for every dilation bound `S ≥ 1` there are arbitrarily large `n` such that `g (n / k) ≤ c`
-for all `1 ≤ k ≤ S`, then some dilation-invariant generalized limit assigns `g` a value at most
-`c`. -/
+/-- If for every dilation bound $`S \ge 1` there are arbitrarily large $`n` such that
+$`g (n / k) \le c` for all $`1 \le k \le S`, then some dilation-invariant generalized limit assigns
+{lean}`g` a value at most {lean}`c`. -/
 theorem exists_isDilationInvariant_apply_le {g : ℕ →ᵇ ℝ} {c : ℝ}
     (h : ∀ S > 0, ∃ᶠ n in atTop, ∀ k, 0 < k → k ≤ S → g (n / k) ≤ c) :
     ∃ ω : GeneralizedLimit, ω.IsDilationInvariant ∧ ω g ≤ c := by

@@ -7,119 +7,130 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.MetricSpace.Contracting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solving a nonlinear equation with a bounded right inverse and a quadratic remainder
 
-Let `D : E → F` have a right inverse `Q`, an additive map with `‖Q y‖ ≤ C ‖y‖`, and consider the
-equation
+Let $`D : E \to F` have a right inverse $`Q`, an additive map with $`\|Q y\| \le C \|y\|`, and
+consider the equation
 
-`e + D x + N x = 0`
+$`e + D(x) + N(x) = 0`
 
-for an unknown `x : E`, where `e : F` is a small residual and the nonlinear remainder `N`
-vanishes at `0` and is quadratic on the ball of radius `δ`:
+for an unknown $`x : E`, where $`e : F` is a small residual and the nonlinear remainder $`N`
+vanishes at $`0` and is quadratic on the ball of radius $`\delta`:
 
-`‖N x - N y‖ ≤ (L / 2) (‖x‖ + ‖y‖) ‖x - y‖`  for `‖x‖, ‖y‖ ≤ δ`.
+$`\|N x - N y\| \le (L / 2) (\|x\| + \|y\|) \|x - y\|`  for $`\|x\|, \|y\| \le \delta`.
 
-This is the form taken by an elliptic equation `S(x) = 0` expanded around an approximate solution,
-`S(x) = S(0) + dS(0) x + N x`, once a right inverse `Q` of the linearization `D = dS(0)` with an
-operator-norm bound `C` has been constructed. The quadratic estimate holds, for instance, for a
-remainder `N x = B x x` built from a bounded bilinear map `B` with `‖B‖ ≤ L / 2`
-(`ContinuousLinearMap.norm_apply_apply_sub_apply_apply_le`), such as the quadratic terms of the
-Seiberg–Witten and vortex equations. This file gives the quantitative fixed-point argument used in
-gluing constructions, with explicit radii.
+This is the form taken by an elliptic equation $`S(x) = 0` expanded around an approximate solution,
+$`S(x) = S(0) + \operatorname{dS}(0)(x) + N(x)`, once a right inverse $`Q` of the linearization
+$`D = \operatorname{dS}(0)` with an operator-norm bound $`C` has been constructed. The quadratic
+estimate holds, for instance, for a remainder $`N(x) = B(x, x)` built from a bounded bilinear map
+$`B` with $`\|B\| \le L / 2`
+({name (scope := "TauCeti.Analysis.Normed.Operator.Bilinear")}`ContinuousLinearMap.norm_apply_apply_sub_apply_apply_le`),
+such as the quadratic terms of the Seiberg–Witten and vortex equations. This file gives the
+quantitative fixed-point argument used in gluing constructions, with explicit radii.
 
-* The solutions in the range of `Q` are the fixed points of `x ↦ -Q (e + N x)`
-  (`TauCeti.mem_range_and_add_add_eq_zero_iff`).
-* **A priori estimate.** A solution `x` in the range of `Q` satisfies a weighted comparison
-  estimate with every other point `y` of the range:
-  `(1 - C L (‖x‖ + ‖y‖) / 2) ‖x - y‖ ≤ C ‖e + D y + N y‖`
-  (`TauCeti.one_sub_mul_norm_sub_le_mul_norm_add_add`). The analogous weighted estimate compares
-  solutions for two residuals `e` and `e'` (`TauCeti.one_sub_mul_norm_sub_le_mul_norm_sub`). The
-  weight only controls the distance when it is positive: if `x` and `y` lie in a common ball of
-  radius `r ≤ δ` with `C L r < 1`, then `‖x - y‖ ≤ C / (1 - C L r)` times the residual of `y`, resp.
-  `‖e - e'‖`, so on such a ball solutions depend Lipschitz-continuously on the residual. More
-  generally, a solution is compared with an arbitrary point `y` through its defect
-  `y + Q (e + N y)` as a fixed point of `z ↦ -Q (e + N z)`
-  (`TauCeti.one_sub_mul_norm_sub_le_norm_add_apply`), and
-  solutions of two different equations through the difference of the maps `z ↦ Q (e + N z)` and
-  `z ↦ Q' (e' + N' z)` (`TauCeti.one_sub_mul_norm_sub_le_norm_apply_sub_apply`).
-  On a common ball of radius `r ≤ δ` with `C L r ≤ 1 / 2` the weight is at least `1 / 2`, so a
-  point `y` of the range lies within `2 C ‖e + D y + N y‖` of the solution
-  (`TauCeti.norm_sub_le_two_mul_mul_norm_add_add`), and solutions of two equations lie within
-  `2 ‖Q (e + N y) - Q' (e' + N' y)‖` of each other
-  (`TauCeti.norm_sub_le_two_mul_norm_apply_sub_apply`). These are the fast stability and graph
-  Lipschitz constants of a fast–slow recovery estimate
-  (`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Recovery`).
-* **Uniqueness.** Two solutions in the range of `Q` of norm at most `r ≤ δ` coincide as soon as
-  `C L r < 1` (`TauCeti.eq_of_add_add_eq_zero`). The radius `r` may be much larger than the
-  radius `2 C ‖e‖` where the solution is constructed.
-* **Existence.** On the closed ball of radius `R ≤ δ`, the map `z ↦ Q (e + N z)` is Lipschitz with
-  constant `C L R` (`TauCeti.lipschitzOnWith_apply_add_apply`). If `E` is complete,
-  `2 C ‖e‖ ≤ δ` and `2 C² L ‖e‖ < 1`, it follows that the map
-  `x ↦ -Q (e + N x)` contracts the closed ball of radius `2 C ‖e‖`, and its fixed point is a
-  solution `x` in the range of `Q` with `‖x‖ ≤ 2 C ‖e‖`
-  (`TauCeti.exists_mem_range_norm_le_add_add_eq_zero`).
-* **Dependence on a parameter.** For a family of equations `e p + D p x + N p x = 0` with
-  constants `C` and `L` uniform in `p`, and targets `F p` that may depend on `p`, solutions `x p`
-  in the range of `Q p` of norm at most `r ≤ δ`, with `C L r < 1`, depend continuously on `p` as
-  soon as each map `p ↦ Q p (e p + N p z)` with `‖z‖ ≤ r` does
-  (`TauCeti.continuousAt_of_eventually_add_add_eq_zero`, which only needs the hypotheses near the
-  base point, and `TauCeti.continuous_of_forall_add_add_eq_zero`). In particular, when moreover
-  `E` is complete, `N p 0 = 0` and `2 C ‖e p‖ ≤ r` for all `p`, the solutions constructed above
-  form a continuous family (`TauCeti.exists_continuous_forall_add_add_eq_zero`). Smooth
-  dependence is in `TauCeti.Analysis.Calculus.QuadraticCorrection`.
-* **Forcing.** On a common ball of radius `r ≤ δ` with `C L r ≤ 1 / 2`, solutions depend on the
-  residual with Lipschitz constant `2 C` (`TauCeti.norm_sub_le_two_mul_mul_norm_sub`). So if an
-  obstruction map `Φ₀` is `K`-Lipschitz along the solutions and is changed to `Φ₁` by at most `β`,
-  the reduced values move by at most `β + 2 C K ‖e - e'‖`
-  (`TauCeti.norm_sub_le_add_two_mul_mul_mul_norm_sub`), and stay away from zero when they started
-  with a larger margin (`TauCeti.sub_le_norm_of_add_add_eq_zero`). Suppose
-  the residuals satisfy `‖e p‖ ≤ ε`, and add a forcing term `g p ρ` of size at most `β`,
-  depending on a second parameter `ρ`, such that `2 C (ε + β) < δ / 2` and
-  `4 C² L (ε + β) < 1`. If moreover `E` is complete and `N p 0 = 0`, the forced equations
-  `e p + g p ρ + D p x + N p x = 0` have solutions `x p ρ` in the range of `Q p`. They are
-  `2 C`-Lipschitz in the forcing, unique in the range of `Q p` among solutions of norm less than
-  `min (δ / 2) (2 C L)⁻¹`, and continuous in `(p, ρ)` as soon as each map
-  `(p, ρ) ↦ Q p (e p + g p ρ + N p z)` with `‖z‖ ≤ 2 C (ε + β)` is
-  (`TauCeti.exists_continuousOn_forall_add_add_add_eq_zero`). For residuals with
-  `2 C² L ε < 1 / 4` and `2 C ε < δ / 4`, the tolerance `16 C² L β ≤ 1` and `8 C β ≤ δ` on the
-  forcing implies both conditions and, when `C` and `L` are positive, puts the radius
-  `2 C (ε + β)` below `min (δ / 2) (2 C L)⁻¹` (`TauCeti.two_mul_mul_add_lt_min`). This is how a
-  small curvature perturbation `ρ`, added after the unforced correction has been constructed, is
+* The solutions in the range of $`Q` are the fixed points of $`x \mapsto -Q(e + N(x))`
+  ({forward}`TauCeti.mem_range_and_add_add_eq_zero_iff`).
+* *A priori estimate.* A solution $`x` in the range of $`Q` satisfies a weighted comparison estimate
+  with every other point $`y` of the range:
+  $`(1 - C L (\|x\| + \|y\|) / 2) \|x - y\| \le C \|e + D y + N y\|`
+  ({forward}`TauCeti.one_sub_mul_norm_sub_le_mul_norm_add_add`). The analogous weighted estimate
+  compares solutions for two residuals $`e` and $`e'`
+  ({forward}`TauCeti.one_sub_mul_norm_sub_le_mul_norm_sub`). The weight only controls the distance
+  when it is positive: if $`x` and $`y` lie in a common ball of radius $`r \le \delta` with
+  $`C L r < 1`, then $`\|x - y\| \le C / (1 - C L r)` times the residual of $`y`, resp.
+  $`\|e - e'\|`, so on such a ball solutions depend Lipschitz-continuously on the residual. More
+  generally, a solution is compared with an arbitrary point $`y` through its defect
+  $`y + Q(e + N(y))` as a fixed point of $`z \mapsto -Q(e + N(z))`
+  ({forward}`TauCeti.one_sub_mul_norm_sub_le_norm_add_apply`), and solutions of two different
+  equations through the difference of the maps $`z \mapsto Q(e + N(z))` and
+  $`z \mapsto Q' (e' + N' z)` ({forward}`TauCeti.one_sub_mul_norm_sub_le_norm_apply_sub_apply`). On
+  a common ball of radius $`r \le \delta` with $`C L r \le 1 / 2` the weight is at least $`1 / 2`,
+  so a point $`y` of the range lies within $`2 C \|e + D y + N y\|` of the solution
+  ({forward}`TauCeti.norm_sub_le_two_mul_mul_norm_add_add`), and solutions of two equations lie
+  within $`2 \|Q (e + N y) - Q' (e' + N' y)\|` of each other
+  ({forward}`TauCeti.norm_sub_le_two_mul_norm_apply_sub_apply`). These are the fast stability and
+  graph Lipschitz constants of a fast–slow recovery estimate
+  ({module -checked}`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Recovery`).
+* *Uniqueness.* Two solutions in the range of $`Q` of norm at most $`r \le \delta` coincide as soon
+  as $`C L r < 1` ({forward}`TauCeti.eq_of_add_add_eq_zero`). The radius $`r` may be much larger
+  than the radius $`2 C \|e\|` where the solution is constructed.
+* *Existence.* On the closed ball of radius $`R \le \delta`, the map $`z \mapsto Q(e + N(z))` is
+  Lipschitz with constant $`C L R` ({forward}`TauCeti.lipschitzOnWith_apply_add_apply`). If $`E` is
+  complete, $`2 C \|e\| \le \delta` and $`2 C^2 L \|e\| < 1`, it follows that the map
+  $`x \mapsto -Q(e + N(x))` contracts the closed ball of radius $`2 C \|e\|`, and its fixed point is
+  a solution $`x` in the range of $`Q` with $`\|x\| \le 2 C \|e\|`
+  ({forward}`TauCeti.exists_mem_range_norm_le_add_add_eq_zero`).
+* *Dependence on a parameter.* For a family of equations $`e(p) + D(p)(x) + N(p)(x) = 0` with
+  constants $`C` and $`L` uniform in $`p`, and targets $`F(p)` that may depend on $`p`, solutions
+  $`x(p)` in the range of $`Q(p)` of norm at most $`r \le \delta`, with $`C L r < 1`, depend
+  continuously on $`p` as soon as each map $`p \mapsto Q(p)(e(p) + N(p)(z))` with $`\|z\| \le r`
+  does ({forward}`TauCeti.continuousAt_of_eventually_add_add_eq_zero`, which only needs the
+  hypotheses near the base point, and {forward}`TauCeti.continuous_of_forall_add_add_eq_zero`). In
+  particular, when moreover $`E` is complete, $`N(p)(0) = 0` and $`2 C \|e p\| \le r` for all $`p`,
+  the solutions constructed above form a continuous family
+  ({forward}`TauCeti.exists_continuous_forall_add_add_eq_zero`). Smooth dependence is in
+  {module -checked}`TauCeti.Analysis.Calculus.QuadraticCorrection`.
+* *Forcing.* On a common ball of radius $`r \le \delta` with $`C L r \le 1 / 2`, solutions depend on
+  the residual with Lipschitz constant $`2 C` ({forward}`TauCeti.norm_sub_le_two_mul_mul_norm_sub`).
+  So if an obstruction map $`\Phi_0` is $`K`-Lipschitz along the solutions and is changed to
+  $`\Phi_1` by at most $`\beta`, the reduced values move by at most $`\beta + 2 C K \|e - e'\|`
+  ({forward}`TauCeti.norm_sub_le_add_two_mul_mul_mul_norm_sub`), and stay away from zero when they
+  started with a larger margin ({forward}`TauCeti.sub_le_norm_of_add_add_eq_zero`). Suppose the
+  residuals satisfy $`\|e p\| \le \varepsilon`, and add a forcing term $`g p \rho` of size at most
+  $`\beta`, depending on a second parameter $`\rho`, such that
+  $`2 C (\varepsilon + \beta) < \delta / 2` and $`4 C^2 L (\varepsilon + \beta) < 1`. If moreover
+  $`E` is complete and $`N(p)(0) = 0`, the forced equations $`e p + g p \rho + D p x + N p x = 0`
+  have solutions $`x p \rho` in the range of $`Q(p)`. They are $`2 C`-Lipschitz in the forcing,
+  unique in the range of $`Q(p)` among solutions of norm less than
+  $`\min (\delta / 2) (2 C L)^{-1}`, and continuous in $`(p, \rho)` as soon as each map
+  $`(p, \rho) \mapsto Q(p)(e(p) + g(p)(\rho) + N(p)(z))` with $`\|z\| \le 2 C (\varepsilon + \beta)`
+  is ({forward}`TauCeti.exists_continuousOn_forall_add_add_add_eq_zero`). For residuals with
+  $`2 C^2 L \varepsilon < 1 / 4` and $`2 C \varepsilon < \delta / 4`, the tolerance
+  $`16 C^2 L \beta \le 1` and $`8 C \beta \le \delta` on the forcing implies both conditions and,
+  when $`C` and $`L` are positive, puts the radius $`2 C (\varepsilon + \beta)` below
+  $`\min (\delta / 2) (2 C L)^{-1}` ({forward}`TauCeti.two_mul_mul_add_lt_min`). This is how a small
+  curvature perturbation $`\rho`, added after the unforced correction has been constructed, is
   absorbed: its admissible size is fixed by the constants of the unforced problem alone.
-* **All small solutions, parametrized by the kernel.** When `D` is not injective, the solutions
-  outside the range of `Q` are described by their **kernel component** `x - Q (D x)`, which lies in
-  the kernel of `D` for additive `D`. Two solutions `x` and `y` in the closed ball of radius `δ`
-  satisfy `(1 - C L (‖x‖ + ‖y‖) / 2) ‖x - y‖ ≤ ‖(x - Q (D x)) - (y - Q (D y))‖`
-  (`TauCeti.one_sub_mul_norm_sub_le_norm_sub_sub_of_add_add_eq_zero`), so on a ball of radius
-  `r ≤ δ` with `C L r < 1` a solution is determined by its kernel component, Lipschitz in it.
-  Conversely, if `E` is complete, `N 0 = 0` and `D` is additive, every `k` in the kernel of `D`
-  with `‖k‖ ≤ κ` is the kernel component of a solution `x` with `‖x - k‖ ≤ ρ`, as soon as
-  `κ + ρ ≤ δ`, `2 C L (κ + ρ) ≤ 1` and `2 C ‖e‖ + C L κ² ≤ ρ`
-  (`TauCeti.exists_norm_sub_le_add_add_eq_zero_and_sub_apply_eq`): it is `k` plus the fixed point
-  of `z ↦ -Q (e + N (k + z))`. Together, the solutions near `0` form a Lipschitz graph over a ball
-  in the kernel of `D`, with radii depending only on `C`, `L`, `δ` and `‖e‖`. This is the local
-  surjectivity statement of a gluing construction: every solution close to the approximate one is
-  among those constructed, once its kernel component is fixed.
+* *All small solutions, parametrized by the kernel.* When $`D` is not injective, the solutions
+  outside the range of $`Q` are described by their *kernel component* $`x - Q(D(x))`, which lies in
+  the kernel of $`D` for additive $`D`. Two solutions $`x` and $`y` in the closed ball of radius
+  $`\delta` satisfy $`(1 - C L (\|x\| + \|y\|) / 2) \|x - y\| \le \|(x - Q (D x)) - (y - Q (D y))\|`
+  ({forward}`TauCeti.one_sub_mul_norm_sub_le_norm_sub_sub_of_add_add_eq_zero`), so on a ball of
+  radius $`r \le \delta` with $`C L r < 1` a solution is determined by its kernel component,
+  Lipschitz in it. Conversely, if $`E` is complete, $`N(0) = 0` and $`D` is additive, every $`k` in
+  the kernel of $`D` with $`\|k\| \le \kappa` is the kernel component of a solution $`x` with
+  $`\|x - k\| \le \rho`, as soon as $`\kappa + \rho \le \delta`, $`2 C L (\kappa + \rho) \le 1` and
+  $`2 C \|e\| + C L \kappa^2 \le \rho`
+  ({forward}`TauCeti.exists_norm_sub_le_add_add_eq_zero_and_sub_apply_eq`): it is $`k` plus the
+  fixed point of $`z \mapsto -Q (e + N (k + z))`. Together, the solutions near $`0` form a Lipschitz
+  graph over a ball in the kernel of $`D`, with radii depending only on $`C`, $`L`, $`\delta` and
+  $`\|e\|`. This is the local surjectivity statement of a gluing construction: every solution close
+  to the approximate one is among those constructed, once its kernel component is fixed.
 
-No linearity of `D` and no completeness of `F` is needed; the fixed-point characterization needs
-no norms at all, and the estimates only need seminorms on `E` and `F`. The right inverse `Q` is
+No linearity of $`D` and no completeness of $`F` is needed; the fixed-point characterization needs
+no norms at all, and the estimates only need seminorms on $`E` and $`F`. The right inverse $`Q` is
 only assumed additive, so that it applies to bounded linear maps over any normed field.
 
-Mathlib's `ApproximatesLinearOn.surjOn_closedBall_of_nonlinearRightInverse` gives existence of
-some zero in a ball, and `ApproximatesLinearOn.exists_eq_zero_of_two_mul_norm_le` (in
-`TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic`) a unique zero when the linearization is an
-equivalence. Here the linearization only has a right inverse, and the
-solution is singled out by lying in the range of `Q`; for linear `D` this range is a complement of
-the kernel of `D`, chosen by the construction. The a priori estimate compares the solution with
+Mathlib's
+{name (scope := "Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn")}`ApproximatesLinearOn.surjOn_closedBall_of_nonlinearRightInverse`
+gives existence of some zero in a ball, and
+{name (scope := "TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic")}`ApproximatesLinearOn.exists_eq_zero_of_two_mul_norm_le`
+(in {module -checked}`TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic`) a unique zero when the
+linearization is an equivalence. Here the linearization only has a right inverse, and the solution
+is singled out by lying in the range of $`Q`; for linear $`D` this range is a complement of the
+kernel of $`D`, chosen by the construction. The a priori estimate compares the solution with
 arbitrary approximate solutions in that range.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52 (2012), Proposition A.3.4.
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
 -/
 
@@ -136,8 +147,8 @@ section AddCommGroup
 
 variable [AddCommGroup E] [AddCommGroup F] [AddMonoidHomClass G F E]
 
-/-- A point of the range of a right inverse `Q` of `D` solves `e + D x + N x = 0` exactly when it
-is a fixed point of `x ↦ -Q (e + N x)`. -/
+/-- A point of the range of a right inverse {lean}`Q` of {lean}`D` solves {lean}`e + D x + N x = 0`
+exactly when it is a fixed point of $`x \mapsto -Q(e + N(x))`. -/
 theorem mem_range_and_add_add_eq_zero_iff (hDQ : ∀ y, D (Q y) = y) {x : E} :
     (x ∈ range Q ∧ e + D x + N x = 0) ↔ x = -Q (e + N x) := by
   constructor
@@ -156,8 +167,8 @@ theorem mem_range_and_add_add_eq_zero_iff (hDQ : ∀ y, D (Q y) = y) {x : E} :
 
 end AddCommGroup
 
-/-- On a ball of radius `r` with `C L r ≤ 1 / 2`, the weight `1 - C L (a + b) / 2` of the
-comparison estimates below is at least `1 / 2`. -/
+/-- On a ball of radius {lean}`r` with $`C L r \le 1 / 2`, the weight $`1 - C L (a + b) / 2` of the
+comparison estimates below is at least $`1 / 2`. -/
 private lemma one_half_le_one_sub_mul {r : ℝ} (hr : C * L * r ≤ 1 / 2) {a b : ℝ} (ha : a ≤ r)
     (hb : b ≤ r) : 1 / 2 ≤ 1 - C * (L / 2 * (a + b)) := by
   have hCL : (0 : ℝ) ≤ C * L := mul_nonneg C.val_nonneg L.val_nonneg
@@ -172,10 +183,10 @@ variable [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [AddMonoidHomClas
     ‖N x - N y‖ ≤ L / 2 * (‖x‖ + ‖y‖) * ‖x - y‖)
 include hDQ hQ hN
 
-/-- **Defect estimate.** A solution `x` of `e + D x + N x = 0` in the range of `Q` is compared with
-an arbitrary point `y` of the closed ball of radius `δ` through the defect `y + Q (e + N y)` of `y`
-as a fixed point of `z ↦ -Q (e + N z)`: the distance, weighted by `1 - C L (‖x‖ + ‖y‖) / 2`, is at
-most the norm of the defect. -/
+/-- *Defect estimate.* A solution {lean}`x` of {lean}`e + D x + N x = 0` in the range of {lean}`Q`
+is compared with an arbitrary point {lean}`y` of the closed ball of radius {lean}`δ` through the
+defect {lean}`y + Q (e + N y)` of {lean}`y` as a fixed point of $`z \mapsto -Q(e + N(z))`: the
+distance, weighted by $`1 - C L (\|x\| + \|y\|) / 2`, is at most the norm of the defect. -/
 theorem one_sub_mul_norm_sub_le_norm_add_apply {x y : E} (hx : x ∈ closedBall 0 δ)
     (hy : y ∈ closedBall 0 δ) (hxQ : x ∈ range Q) (hxe : e + D x + N x = 0) :
     (1 - C * (L / 2 * (‖x‖ + ‖y‖))) * ‖x - y‖ ≤ ‖y + Q (e + N y)‖ := by
@@ -194,10 +205,10 @@ theorem one_sub_mul_norm_sub_le_norm_add_apply {x y : E} (hx : x ∈ closedBall 
       _ = _ := by ring
   linarith
 
-/-- **A priori estimate.** A solution `x` of `e + D x + N x = 0` in the range of the right inverse
-`Q` satisfies a weighted comparison estimate with every point `y` of the range: the distance,
-weighted by `1 - C L (‖x‖ + ‖y‖) / 2`, is at most `C` times the residual of `y`. When the weight is
-positive, this bounds the distance by a multiple of the residual. -/
+/-- *A priori estimate.* A solution {lean}`x` of {lean}`e + D x + N x = 0` in the range of the right
+inverse {lean}`Q` satisfies a weighted comparison estimate with every point {lean}`y` of the range:
+the distance, weighted by $`1 - C L (\|x\| + \|y\|) / 2`, is at most {lean}`C` times the residual of
+{lean}`y`. When the weight is positive, this bounds the distance by a multiple of the residual. -/
 theorem one_sub_mul_norm_sub_le_mul_norm_add_add {x y : E} (hx : x ∈ closedBall 0 δ)
     (hy : y ∈ closedBall 0 δ) (hxQ : x ∈ range Q) (hxe : e + D x + N x = 0)
     (hyQ : y ∈ range Q) :
@@ -209,13 +220,13 @@ theorem one_sub_mul_norm_sub_le_mul_norm_add_add {x y : E} (hx : x ∈ closedBal
         rw [hDQ]; simp only [map_add]; abel_nf
     _ ≤ C * ‖e + D (Q z) + N (Q z)‖ := hQ _
 
-/-- **Comparison of two equations.** Let `x` solve `e + D x + N x = 0` in the range of `Q`, and let
-`y` solve a second equation `e' + D' y + N' y = 0` in the range of an additive right inverse `Q'` of
-`D'`, whose target `F'` may differ from `F`. If `x` and `y` lie in the closed ball of radius `δ`,
-the distance, weighted by `1 - C L (‖x‖ + ‖y‖) / 2`, is at most the norm
-`‖Q (e + N y) - Q' (e' + N' y)‖` of the difference of the maps `z ↦ Q (e + N z)` and
-`z ↦ Q' (e' + N' z)` at `y`. Only the first equation needs the bound on `Q` and the quadratic
-estimate on `N`. -/
+/-- *Comparison of two equations.* Let {lean}`x` solve {lean}`e + D x + N x = 0` in the range of
+{lean}`Q`, and let {lean}`y` solve a second equation {lean}`e' + D' y + N' y = 0` in the range of an
+additive right inverse {lean}`Q'` of {lean}`D'`, whose target {lean}`F'` may differ from {lean}`F`.
+If {lean}`x` and {lean}`y` lie in the closed ball of radius {lean}`δ`, the distance, weighted by
+$`1 - C L (\|x\| + \|y\|) / 2`, is at most the norm {lean}`‖Q (e + N y) - Q' (e' + N' y)‖` of the
+difference of the maps $`z \mapsto Q(e + N(z))` and $`z \mapsto Q' (e' + N' z)` at {lean}`y`. Only
+the first equation needs the bound on {lean}`Q` and the quadratic estimate on {lean}`N`. -/
 theorem one_sub_mul_norm_sub_le_norm_apply_sub_apply {F' G' : Type*} [AddCommGroup F']
     [FunLike G' F' E] [AddMonoidHomClass G' F' E] {Q' : G'} {D' N' : E → F'} {e' : F'}
     (hDQ' : ∀ y, D' (Q' y) = y) {x y : E} (hx : x ∈ closedBall 0 δ) (hy : y ∈ closedBall 0 δ)
@@ -226,10 +237,11 @@ theorem one_sub_mul_norm_sub_le_norm_apply_sub_apply {F' G' : Type*} [AddCommGro
   refine (one_sub_mul_norm_sub_le_norm_add_apply hDQ hQ hN hx hy hxQ hxe).trans_eq ?_
   rw [sub_eq_add_neg, ← hy', add_comm y]
 
-/-- Solutions `x` of `e + D x + N x = 0` and `y` of `e' + D y + N y = 0` in the range of `Q`
-satisfy a weighted comparison estimate: the distance, weighted by `1 - C L (‖x‖ + ‖y‖) / 2`, is at
-most `C ‖e - e'‖`. On a common ball of radius `r ≤ δ` with `C L r < 1`, solutions thus depend
-Lipschitz-continuously on the residual, with constant `C / (1 - C L r)`. -/
+/-- Solutions {lean}`x` of {lean}`e + D x + N x = 0` and {lean}`y` of {lean}`e' + D y + N y = 0` in
+the range of {lean}`Q` satisfy a weighted comparison estimate: the distance, weighted by
+$`1 - C L (\|x\| + \|y\|) / 2`, is at most $`C \|e - e'\|`. On a common ball of radius
+$`r \le \delta` with $`C L r < 1`, solutions thus depend Lipschitz-continuously on the residual,
+with constant $`C / (1 - C L r)`. -/
 theorem one_sub_mul_norm_sub_le_mul_norm_sub {e' : F} {x y : E} (hx : x ∈ closedBall 0 δ)
     (hy : y ∈ closedBall 0 δ) (hxQ : x ∈ range Q) (hxe : e + D x + N x = 0)
     (hyQ : y ∈ range Q) (hye : e' + D y + N y = 0) :
@@ -238,9 +250,9 @@ theorem one_sub_mul_norm_sub_le_mul_norm_sub {e' : F} {x y : E} (hx : x ∈ clos
   rw [← map_sub, add_sub_add_right_eq_sub]
   exact hQ _
 
-/-- **Lipschitz dependence on the residual.** Solutions `x` of `e + D x + N x = 0` and `y` of
-`e' + D y + N y = 0` in the range of `Q`, both of norm at most `r ≤ δ` with `C L r ≤ 1 / 2`, satisfy
-`‖x - y‖ ≤ 2 C ‖e - e'‖`. -/
+/-- *Lipschitz dependence on the residual.* Solutions {lean}`x` of {lean}`e + D x + N x = 0` and
+{lean}`y` of {lean}`e' + D y + N y = 0` in the range of {lean}`Q`, both of norm at most
+$`r \le \delta` with $`C L r \le 1 / 2`, satisfy $`\|x - y\| \le 2 C \|e - e'\|`. -/
 theorem norm_sub_le_two_mul_mul_norm_sub {e' : F} {r : ℝ} (hrδ : r ≤ δ) (hr : C * L * r ≤ 1 / 2)
     {x y : E} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) (hxQ : x ∈ range Q) (hxe : e + D x + N x = 0)
     (hyQ : y ∈ range Q) (hye : e' + D y + N y = 0) : ‖x - y‖ ≤ 2 * C * ‖e - e'‖ := by
@@ -249,11 +261,12 @@ theorem norm_sub_le_two_mul_mul_norm_sub {e' : F} {r : ℝ} (hrδ : r ≤ δ) (h
     hyQ hye
   nlinarith [mul_le_mul_of_nonneg_right (one_half_le_one_sub_mul hr hx hy) (norm_nonneg (x - y))]
 
-/-- **The forcing budget of a reduced section.** Let `x` solve the unforced equation
-`e + D x + N x = 0` and `y` the forced equation `e' + D y + N y = 0`, both in the range of `Q` and
-of norm at most `r ≤ δ` with `C L r ≤ 1 / 2`. If the forced obstruction map `Φ₁` differs from the
-unforced one `Φ₀` by at most `β` at `y`, and `Φ₀` is `K`-Lipschitz between `x` and `y`, then the
-reduced sections satisfy `‖Φ₁ y - Φ₀ x‖ ≤ β + 2 C K ‖e - e'‖`. -/
+/-- *The forcing budget of a reduced section.* Let {lean}`x` solve the unforced equation
+{lean}`e + D x + N x = 0` and {lean}`y` the forced equation {lean}`e' + D y + N y = 0`, both in the
+range of {lean}`Q` and of norm at most $`r \le \delta` with $`C L r \le 1 / 2`. If the forced
+obstruction map {lean}`Φ₁` differs from the unforced one {lean}`Φ₀` by at most {lean}`β` at
+{lean}`y`, and {lean}`Φ₀` is {lean}`K`-Lipschitz between {lean}`x` and {lean}`y`, then the reduced
+sections satisfy $`\|\Phi_1 y - \Phi_0 x\| \le \beta + 2 C K \|e - e'\|`. -/
 theorem norm_sub_le_add_two_mul_mul_mul_norm_sub {H : Type*} [SeminormedAddCommGroup H]
     {Φ₀ Φ₁ : E → H} {e' : F} {r β K : ℝ} (hrδ : r ≤ δ) (hr : C * L * r ≤ 1 / 2) (hK : 0 ≤ K)
     {x y : E} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) (hxQ : x ∈ range Q) (hxe : e + D x + N x = 0)
@@ -269,10 +282,11 @@ theorem norm_sub_le_add_two_mul_mul_mul_norm_sub {H : Type*} [SeminormedAddCommG
         add_le_add hΦ (hΦ₀.trans (mul_le_mul_of_nonneg_left hxy hK))
     _ = β + 2 * C * K * ‖e - e'‖ := by ring
 
-/-- **Boundary separation.** In the situation of
-`TauCeti.norm_sub_le_add_two_mul_mul_mul_norm_sub`, if the unforced reduced section has norm at
-least `b` at `x`, then the forced reduced section has norm at least `b - (β + 2 C K ‖e - e'‖)` at
-`y`. In particular it does not vanish when `β + 2 C K ‖e - e'‖ < b`. -/
+/-- *Boundary separation.* In the situation of
+{name}`TauCeti.norm_sub_le_add_two_mul_mul_mul_norm_sub`, if the unforced reduced section has norm
+at least {lean}`b` at {lean}`x`, then the forced reduced section has norm at least
+$`b - (\beta + 2 C K \|e - e'\|)` at {lean}`y`. In particular it does not vanish when
+$`\beta + 2 C K \|e - e'\| < b`. -/
 theorem sub_le_norm_of_add_add_eq_zero {H : Type*} [SeminormedAddCommGroup H]
     {Φ₀ Φ₁ : E → H} {e' : F} {r b β K : ℝ} (hrδ : r ≤ δ) (hr : C * L * r ≤ 1 / 2) (hK : 0 ≤ K)
     {x y : E} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) (hxQ : x ∈ range Q) (hxe : e + D x + N x = 0)
@@ -285,10 +299,10 @@ theorem sub_le_norm_of_add_add_eq_zero {H : Type*} [SeminormedAddCommGroup H]
   rw [norm_sub_rev] at h'
   linarith
 
-/-- **Stability on a small ball.** A solution `x` of `e + D x + N x = 0` in the range of `Q` and a
-point `y` of the range, both of norm at most `r ≤ δ` with `C L r ≤ 1 / 2`, satisfy
-`‖x - y‖ ≤ 2 C ‖e + D y + N y‖`: the distance of `y` to the solution is controlled by its
-residual. -/
+/-- *Stability on a small ball.* A solution {lean}`x` of {lean}`e + D x + N x = 0` in the range of
+{lean}`Q` and a point {lean}`y` of the range, both of norm at most $`r \le \delta` with
+$`C L r \le 1 / 2`, satisfy $`\|x - y\| \le 2 C \|e + D y + N y\|`: the distance of {lean}`y` to the
+solution is controlled by its residual. -/
 theorem norm_sub_le_two_mul_mul_norm_add_add {r : ℝ} (hrδ : r ≤ δ) (hr : C * L * r ≤ 1 / 2)
     {x y : E} (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) (hxQ : x ∈ range Q) (hxe : e + D x + N x = 0)
     (hyQ : y ∈ range Q) : ‖x - y‖ ≤ 2 * C * ‖e + D y + N y‖ := by
@@ -297,12 +311,12 @@ theorem norm_sub_le_two_mul_mul_norm_add_add {r : ℝ} (hrδ : r ≤ δ) (hr : C
     hyQ
   nlinarith [mul_le_mul_of_nonneg_right (one_half_le_one_sub_mul hr hx hy) (norm_nonneg (x - y))]
 
-/-- **Comparison of two equations on a small ball.** Let `x` solve `e + D x + N x = 0` in the range
-of `Q`, and `y` solve `e' + D' y + N' y = 0` in the range of an additive right inverse `Q'` of
-`D'`. If both have norm at most `r ≤ δ` with `C L r ≤ 1 / 2`, then
-`‖x - y‖ ≤ 2 ‖Q (e + N y) - Q' (e' + N' y)‖`. For a family of equations whose maps
-`z ↦ Q (e + N z)` depend Lipschitz-continuously on a parameter, uniformly on the ball, the
-solutions therefore do too, with twice the constant. -/
+/-- *Comparison of two equations on a small ball.* Let {lean}`x` solve {lean}`e + D x + N x = 0` in
+the range of {lean}`Q`, and {lean}`y` solve {lean}`e' + D' y + N' y = 0` in the range of an additive
+right inverse {lean}`Q'` of {lean}`D'`. If both have norm at most $`r \le \delta` with
+$`C L r \le 1 / 2`, then $`\|x - y\| \le 2 \|Q (e + N y) - Q' (e' + N' y)\|`. For a family of
+equations whose maps $`z \mapsto Q(e + N(z))` depend Lipschitz-continuously on a parameter,
+uniformly on the ball, the solutions therefore do too, with twice the constant. -/
 theorem norm_sub_le_two_mul_norm_apply_sub_apply {F' G' : Type*} [AddCommGroup F']
     [FunLike G' F' E] [AddMonoidHomClass G' F' E] {Q' : G'} {D' N' : E → F'} {e' : F'}
     (hDQ' : ∀ y, D' (Q' y) = y) {r : ℝ} (hrδ : r ≤ δ) (hr : C * L * r ≤ 1 / 2) {x y : E}
@@ -315,12 +329,12 @@ theorem norm_sub_le_two_mul_norm_apply_sub_apply {F' G' : Type*} [AddCommGroup F
   nlinarith [mul_le_mul_of_nonneg_right (one_half_le_one_sub_mul hr hx hy) (norm_nonneg (x - y))]
 
 omit hDQ in
-/-- **Solutions are determined by their kernel components.** Two solutions `x` and `y` of
-`e + D x + N x = 0` in the closed ball of radius `δ`, not necessarily in the range of `Q`, satisfy a
-weighted comparison estimate with their kernel components `x - Q (D x)` and `y - Q (D y)`: the
-distance, weighted by `1 - C L (‖x‖ + ‖y‖) / 2`, is at most the distance of the kernel
-components. When `Q` is a right inverse of an additive `D`, these components lie in the kernel of
-`D`. -/
+/-- *Solutions are determined by their kernel components.* Two solutions {lean}`x` and {lean}`y` of
+{lean}`e + D x + N x = 0` in the closed ball of radius {lean}`δ`, not necessarily in the range of
+{lean}`Q`, satisfy a weighted comparison estimate with their kernel components {lean}`x - Q (D x)`
+and {lean}`y - Q (D y)`: the distance, weighted by $`1 - C L (\|x\| + \|y\|) / 2`, is at most the
+distance of the kernel components. When {lean}`Q` is a right inverse of an additive {lean}`D`, these
+components lie in the kernel of {lean}`D`. -/
 theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_add_add_eq_zero {x y : E}
     (hx : x ∈ closedBall 0 δ) (hy : y ∈ closedBall 0 δ) (hxe : e + D x + N x = 0)
     (hye : e + D y + N y = 0) :
@@ -346,8 +360,9 @@ theorem one_sub_mul_norm_sub_le_norm_sub_sub_of_add_add_eq_zero {x y : E}
   linarith
 
 omit hDQ in
-/-- On the closed ball of radius `R` around `0`, the map `z ↦ Q (e + N (k + z))` is Lipschitz with
-constant `C L (κ + R)`, for a centre `k` with `‖k‖ ≤ κ` and `κ + R ≤ δ`. -/
+/-- On the closed ball of radius {lean}`R` around $`0`, the map $`z \mapsto Q (e + N (k + z))` is
+Lipschitz with constant $`C L (\kappa + R)`, for a centre {lean}`k` with $`\|k\| \le \kappa` and
+$`\kappa + R \le \delta`. -/
 theorem lipschitzOnWith_apply_add_apply_add {k : E} {κ R : ℝ} (hk : ‖k‖ ≤ κ) (hκR : κ + R ≤ δ) :
     LipschitzOnWith (C * L * (κ + R)).toNNReal (fun z ↦ Q (e + N (k + z))) (closedBall 0 R) := by
   refine LipschitzOnWith.of_dist_le_mul fun z hz w hw ↦ ?_
@@ -368,8 +383,8 @@ theorem lipschitzOnWith_apply_add_apply_add {k : E} {κ R : ℝ} (hk : ‖k‖ �
     _ = C * L * (κ + R) * ‖z - w‖ := by ring
 
 omit hDQ in
-/-- On the closed ball of radius `R ≤ δ`, the map `z ↦ Q (e + N z)` is Lipschitz with
-constant `C L R`. -/
+/-- On the closed ball of radius $`R \le \delta`, the map $`z \mapsto Q(e + N(z))` is Lipschitz with
+constant $`C L R`. -/
 theorem lipschitzOnWith_apply_add_apply {R : ℝ} (hRδ : R ≤ δ) :
     LipschitzOnWith (C * L * R).toNNReal (fun z ↦ Q (e + N z)) (closedBall 0 R) := by
   simpa using lipschitzOnWith_apply_add_apply_add (e := e) hQ hN (k := 0) (κ := 0) (by simp)
@@ -385,8 +400,8 @@ variable [NormedAddCommGroup E] [SeminormedAddCommGroup F] [AddMonoidHomClass G 
     ‖N x - N y‖ ≤ L / 2 * (‖x‖ + ‖y‖) * ‖x - y‖)
 include hDQ hQ hN
 
-/-- **Uniqueness.** Two solutions of `e + D x + N x = 0` in the range of `Q`, both of norm at most
-`r ≤ δ`, coincide when `C L r < 1`. -/
+/-- *Uniqueness.* Two solutions of {lean}`e + D x + N x = 0` in the range of {lean}`Q`, both of norm
+at most $`r \le \delta`, coincide when $`C L r < 1`. -/
 theorem eq_of_add_add_eq_zero {r : ℝ} (hrδ : r ≤ δ) (hr : C * L * r < 1) {x y : E}
     (hx : ‖x‖ ≤ r) (hy : ‖y‖ ≤ r) (hxQ : x ∈ range Q) (hxe : e + D x + N x = 0)
     (hyQ : y ∈ range Q) (hye : e + D y + N y = 0) : x = y := by
@@ -406,9 +421,10 @@ theorem eq_of_add_add_eq_zero {r : ℝ} (hrδ : r ≤ δ) (hr : C * L * r < 1) {
     linarith [mul_pos hpos (not_le.1 hxy)]
   exact sub_eq_zero.1 (norm_le_zero_iff.1 hxy)
 
-/-- **Uniqueness in the ball of radius `min (δ / 2) (2 C L)⁻¹`.** Two solutions of
-`e + D x + N x = 0` in the range of `Q`, both of norm less than `min (δ / 2) (2 C L)⁻¹`, coincide:
-on this ball `C L ‖x‖ < 1 / 2`. When `C L = 0` the ball is empty. -/
+/-- *Uniqueness in the ball of radius $`\min (\delta / 2) (2 C L)^{-1}`.* Two solutions of
+{lean}`e + D x + N x = 0` in the range of {lean}`Q`, both of norm less than
+$`\min (\delta / 2) (2 C L)^{-1}`, coincide: on this ball $`C L \|x\| < 1 / 2`. When
+{lean}`C * L = 0` the ball is empty. -/
 theorem eq_of_add_add_eq_zero_of_lt_min {x y : E} (hx : ‖x‖ < min (δ / 2) (2 * C * L)⁻¹)
     (hy : ‖y‖ < min (δ / 2) (2 * C * L)⁻¹) (hxQ : x ∈ range Q) (hxe : e + D x + N x = 0)
     (hyQ : y ∈ range Q) (hye : e + D y + N y = 0) : x = y := by
@@ -427,9 +443,10 @@ theorem eq_of_add_add_eq_zero_of_lt_min {x y : E} (hx : ‖x‖ < min (δ / 2) (
     hxe hyQ hye
 
 omit hDQ in
-/-- The contraction step shared by the existence theorems: for a centre `k` with `‖k‖ ≤ κ`, if
-`κ + R ≤ δ`, `C L (κ + R) < 1` and `z ↦ -Q (e + N (k + z))` sends the closed ball of radius `R`
-into itself, this map has a fixed point in that ball. -/
+/-- The contraction step shared by the existence theorems: for a centre {lean}`k` with
+$`\|k\| \le \kappa`, if $`\kappa + R \le \delta`, $`C L (\kappa + R) < 1` and
+$`z \mapsto -Q (e + N (k + z))` sends the closed ball of radius {lean}`R` into itself, this map has
+a fixed point in that ball. -/
 private theorem exists_norm_le_neg_apply_add_apply_add_eq [CompleteSpace E] {k : E} {κ R : ℝ}
     (hk : ‖k‖ ≤ κ) (hκR : κ + R ≤ δ) (hR0 : 0 ≤ R) (hCL : C * L * (κ + R) < 1)
     (hmaps : ∀ z : E, ‖z‖ ≤ R → ‖Q (e + N (k + z))‖ ≤ R) :
@@ -448,11 +465,12 @@ private theorem exists_norm_le_neg_apply_add_apply_add_eq [CompleteSpace E] {k :
     (mem_closedBall_self hR0) (edist_ne_top _ _)
   exact ⟨z, mem_closedBall_zero_iff.1 hzs, hfix⟩
 
-/-- **Existence.** If `E` is complete, `2 C ‖e‖ ≤ δ` and `2 C² L ‖e‖ < 1`, the equation
-`e + D x + N x = 0` has a solution `x` in the range of `Q` with `‖x‖ ≤ 2 C ‖e‖`. It is the fixed
-point of the contraction `x ↦ -Q (e + N x)` of the closed ball of radius `2 C ‖e‖`, and by
-`TauCeti.eq_of_add_add_eq_zero` the only solution in the range of `Q` of norm at most `r`, for every
-`r` with `2 C ‖e‖ ≤ r ≤ δ` and `C L r < 1`. -/
+/-- *Existence.* If {lean}`E` is complete, $`2 C \|e\| \le \delta` and $`2 C^2 L \|e\| < 1`, the
+equation $`e + D(x) + N(x) = 0` has a solution $`x` in the range of {lean}`Q` with
+$`\|x\| \le 2 C \|e\|`. It is the fixed point of the contraction $`x \mapsto -Q(e + N(x))` of the
+closed ball of radius $`2 C \|e\|`, and by {name}`TauCeti.eq_of_add_add_eq_zero` the only solution
+in the range of {lean}`Q` of norm at most $`r`, for every $`r` with $`2 C \|e\| \le r \le \delta`
+and $`C L r < 1`. -/
 theorem exists_mem_range_norm_le_add_add_eq_zero [CompleteSpace E] (hN0 : N 0 = 0)
     (hδ : 2 * C * ‖e‖ ≤ δ) (he : 2 * C ^ 2 * L * ‖e‖ < 1) :
     ∃ x ∈ range Q, ‖x‖ ≤ 2 * C * ‖e‖ ∧ e + D x + N x = 0 := by
@@ -479,11 +497,13 @@ theorem exists_mem_range_norm_le_add_add_eq_zero [CompleteSpace E] (hN0 : N 0 = 
   obtain ⟨hxQ, hxe⟩ := (mem_range_and_add_add_eq_zero_iff hDQ).2 hfix.symm
   exact ⟨x, hxQ, hx, hxe⟩
 
-/-- **Existence with a prescribed kernel component.** Let `E` be complete, `N 0 = 0` and `D`
-additive, and let `k` lie in the kernel of `D` with `‖k‖ ≤ κ`. If `κ + ρ ≤ δ`,
-`2 C L (κ + ρ) ≤ 1` and `2 C ‖e‖ + C L κ² ≤ ρ`, the equation `e + D x + N x = 0` has a solution `x`
-with `‖x - k‖ ≤ ρ` whose kernel component `x - Q (D x)` is `k`. It is `k` plus the fixed point of
-the contraction `z ↦ -Q (e + N (k + z))` of the closed ball of radius `ρ`. -/
+/-- *Existence with a prescribed kernel component.* Let {lean}`E` be complete, {lean}`N 0 = 0` and
+{lean}`D` additive, and let {lean}`k` lie in the kernel of {lean}`D` with $`\|k\| \le \kappa`. If
+$`\kappa + \rho \le \delta`, $`2 C L (\kappa + \rho) \le 1` and
+$`2 C \|e\| + C L \kappa^2 \le \rho`, the equation $`e + D(x) + N(x) = 0` has a solution $`x` with
+$`\|x - k\| \le \rho` whose kernel component $`x - Q(D(x))` is {lean}`k`. It is {lean}`k` plus the
+fixed point of the contraction $`z \mapsto -Q (e + N (k + z))` of the closed ball of radius
+{lean}`ρ`. -/
 theorem exists_norm_sub_le_add_add_eq_zero_and_sub_apply_eq [CompleteSpace E] (hN0 : N 0 = 0)
     (hD : ∀ x y, D (x + y) = D x + D y) {k : E} (hk : D k = 0) {κ ρ : ℝ} (hkκ : ‖k‖ ≤ κ)
     (hδ : κ + ρ ≤ δ) (hκρ : 2 * C * L * (κ + ρ) ≤ 1) (hρ : 2 * C * ‖e‖ + C * L * κ ^ 2 ≤ ρ) :
@@ -522,10 +542,11 @@ theorem exists_norm_sub_le_add_add_eq_zero_and_sub_apply_eq [CompleteSpace E] (h
 
 end Normed
 
-/-- **The forcing tolerance.** If the residual `ε` satisfies the contraction and radius conditions
-`2 C² L ε < 1 / 4` and `2 C ε < δ / 4`, and a forcing of size `β` stays within the tolerance
-`16 C² L β ≤ 1` and `8 C β ≤ δ`, then the radius `2 C (ε + β)` of the forced solution lies in the
-uniqueness ball: `2 C (ε + β) < min (δ / 2) (2 C L)⁻¹`. -/
+/-- *The forcing tolerance.* If the residual {lean}`ε` satisfies the contraction and radius
+conditions $`2 C^2 L \varepsilon < 1 / 4` and $`2 C \varepsilon < \delta / 4`, and a forcing of size
+{lean}`β` stays within the tolerance $`16 C^2 L \beta \le 1` and $`8 C \beta \le \delta`, then the
+radius $`2 C (\varepsilon + \beta)` of the forced solution lies in the uniqueness ball:
+$`2 C (\varepsilon + \beta) < \min (\delta / 2) (2 C L)^{-1}`. -/
 theorem two_mul_mul_add_lt_min {C L δ ε β : ℝ} (hC : 0 < C) (hL : 0 < L)
     (hε : 2 * C ^ 2 * L * ε < 1 / 4) (hεδ : 2 * C * ε < δ / 4) (hβ : 16 * C ^ 2 * L * β ≤ 1)
     (hβδ : 8 * C * β ≤ δ) : 2 * C * (ε + β) < min (δ / 2) (2 * C * L)⁻¹ := by
@@ -545,12 +566,13 @@ section Seminormed
 variable [SeminormedAddCommGroup E] [∀ p, SeminormedAddCommGroup (F p)]
   [∀ p, AddMonoidHomClass (G p) (F p) E]
 
-/-- **Continuous dependence on a parameter.** Let `e p + D p x + N p x = 0` be a family of
-equations, with right inverses `Q p` of `D p` and remainders `N p` satisfying the bounds with
-constants `C` and `L` uniform in `p` near `p₀`; the target `F p` of `D p` may depend on `p`. A
-family of solutions `x p` in the range of `Q p`, of norm at most `r ≤ δ` with `C L r < 1` for `p`
-near `p₀`, is continuous at `p₀` as soon as the map `p ↦ Q p (e p + N p z)` is continuous at `p₀`
-for the single point `z = x p₀`. -/
+/-- *Continuous dependence on a parameter.* Let $`e(p) + D(p)(x) + N(p)(x) = 0` be a family of
+equations, with right inverses $`Q(p)` of $`D(p)` and remainders $`N(p)` satisfying the bounds with
+constants {lean}`C` and {lean}`L` uniform in $`p` near {lean}`p₀`; the target $`F(p)` of $`D(p)` may
+depend on $`p`. A family of solutions $`x(p)` in the range of $`Q(p)`, of norm at most
+$`r \le \delta` with $`C L r < 1` for $`p` near {lean}`p₀`, is continuous at {lean}`p₀` as soon as
+the map $`p \mapsto Q(p)(e(p) + N(p)(z))` is continuous at {lean}`p₀` for the single point
+$`z = x p_0`. -/
 theorem continuousAt_of_eventually_add_add_eq_zero {p₀ : P}
     (hDQ : ∀ᶠ p in 𝓝 p₀, ∀ y, D p (Q p y) = y) (hQ : ∀ᶠ p in 𝓝 p₀, ∀ y, ‖Q p y‖ ≤ C * ‖y‖)
     (hN : ∀ᶠ p in 𝓝 p₀, ∀ x ∈ closedBall (0 : E) δ, ∀ y ∈ closedBall (0 : E) δ,
@@ -583,9 +605,10 @@ variable (hDQ : ∀ p y, D p (Q p y) = y) (hQ : ∀ p y, ‖Q p y‖ ≤ C * ‖
     ‖N p x - N p y‖ ≤ L / 2 * (‖x‖ + ‖y‖) * ‖x - y‖)
 include hDQ hQ hN
 
-/-- **Continuous dependence on a parameter**, global form: a family of solutions `x p` in the
-range of `Q p`, of norm at most `r ≤ δ` with `C L r < 1`, is continuous when the map
-`p ↦ Q p (e p + N p z)` is continuous for every `z` in the closed ball of radius `r`. -/
+/-- *Continuous dependence on a parameter*, global form: a family of solutions $`x(p)` in the range
+of $`Q(p)`, of norm at most $`r \le \delta` with $`C L r < 1`, is continuous when the map
+$`p \mapsto Q(p)(e(p) + N(p)(z))` is continuous for every $`z` in the closed ball of radius
+{lean}`r`. -/
 theorem continuous_of_forall_add_add_eq_zero {x : P → E} {r : ℝ} (hrδ : r ≤ δ)
     (hr : C * L * r < 1) (hx : ∀ p, ‖x p‖ ≤ r) (hxQ : ∀ p, x p ∈ range (Q p))
     (hxe : ∀ p, e p + D p (x p) + N p (x p) = 0)
@@ -604,14 +627,13 @@ variable [NormedAddCommGroup E] [∀ p, SeminormedAddCommGroup (F p)]
     ‖N p x - N p y‖ ≤ L / 2 * (‖x‖ + ‖y‖) * ‖x - y‖)
 include hDQ hQ hN
 
-/-- **Existence of a continuous family of solutions.** If `E` is complete, the remainders vanish
-at the origin, `N p 0 = 0`, and the residuals satisfy `2 C ‖e p‖ ≤ r` for one `r ≤ δ` with
-`C L r < 1`, the solutions `x p` of
-`e p + D p x + N p x = 0` constructed by `TauCeti.exists_mem_range_norm_le_add_add_eq_zero` depend
-continuously on `p`, provided the map `p ↦ Q p (e p + N p z)` is continuous for every `z` in the
-closed ball of radius `r`. By
-`TauCeti.eq_of_add_add_eq_zero`, `x p` is the only solution in the range of `Q p` of norm at
-most `r`. -/
+/-- *Existence of a continuous family of solutions.* If {lean}`E` is complete, the remainders vanish
+at the origin, $`N(p)(0) = 0`, and the residuals satisfy $`2 C \|e p\| \le r` for one
+$`r \le \delta` with $`C L r < 1`, the solutions $`x(p)` of $`e(p) + D(p)(x) + N(p)(x) = 0`
+constructed by {name}`TauCeti.exists_mem_range_norm_le_add_add_eq_zero` depend continuously on $`p`,
+provided the map $`p \mapsto Q(p)(e(p) + N(p)(z))` is continuous for every $`z` in the closed ball
+of radius {lean}`r`. By {name}`TauCeti.eq_of_add_add_eq_zero`, $`x(p)` is the only solution in the
+range of $`Q(p)` of norm at most {lean}`r`. -/
 theorem exists_continuous_forall_add_add_eq_zero [CompleteSpace E] (hN0 : ∀ p, N p 0 = 0)
     {r : ℝ} (hrδ : r ≤ δ) (hr : C * L * r < 1) (he : ∀ p, 2 * C * ‖e p‖ ≤ r)
     (hT : ∀ z ∈ closedBall (0 : E) r, Continuous fun p ↦ Q p (e p + N p z)) :
@@ -629,24 +651,27 @@ theorem exists_continuous_forall_add_add_eq_zero [CompleteSpace E] (hN0 : ∀ p,
   exact ⟨x, continuous_of_forall_add_add_eq_zero hDQ hQ hN hrδ hr (fun p ↦ (hxn p).trans (he p))
     hxQ hxe hT, fun p ↦ ⟨hxQ p, hxn p, hxe p⟩⟩
 
-/-- **The forced correction.** Let the residuals satisfy `‖e p‖ ≤ ε`, and add a forcing term
-`g p ρ`, depending on a second parameter `ρ ∈ s`, of size `‖g p ρ‖ ≤ β`, such that
-`2 C (ε + β) < δ / 2` and `4 C² L (ε + β) < 1`. If `E` is complete and `N p 0 = 0`, the forced
-equations
+/-- *The forced correction.* Let the residuals satisfy $`\|e p\| \le \varepsilon`, and add a forcing
+term $`g p \rho`, depending on a second parameter $`\rho \in s`, of size $`\|g p \rho\| \le \beta`,
+such that $`2 C (\varepsilon + \beta) < \delta / 2` and $`4 C^2 L (\varepsilon + \beta) < 1`. If
+{lean}`E` is complete and $`N(p)(0) = 0`, the forced equations
 
-`e p + g p ρ + D p x + N p x = 0`
+$`e p + g p \rho + D p x + N p x = 0`
 
-have solutions `x p ρ` in the range of `Q p` with `‖x p ρ‖ ≤ 2 C ‖e p + g p ρ‖`, depending
-continuously on `(p, ρ)` as soon as the maps `(p, ρ) ↦ Q p (e p + g p ρ + N p z)` do for `z` in the
-closed ball of radius `2 C (ε + β)`, and depending on the forcing with Lipschitz constant `2 C`:
-`‖x p ρ - x p ρ'‖ ≤ 2 C ‖g p ρ - g p ρ'‖`. Moreover `x p ρ` is the only solution in the range
-of `Q p` of norm less than `min (δ / 2) (2 C L)⁻¹`.
+have solutions $`x p \rho` in the range of $`Q(p)` with $`\|x p \rho\| \le 2 C \|e p + g p \rho\|`,
+depending continuously on $`(p, \rho)` as soon as the maps
+$`(p, \rho) \mapsto Q(p)(e(p) + g(p)(\rho) + N(p)(z))` do for $`z` in the closed ball of radius
+$`2 C (\varepsilon + \beta)`, and depending on the forcing with Lipschitz constant $`2 C`:
+$`\|x p \rho - x p \rho'\| \le 2 C \|g p \rho - g p \rho'\|`. Moreover $`x p \rho` is the only
+solution in the range of $`Q(p)` of norm less than $`\min (\delta / 2) (2 C L)^{-1}`.
 
-Both conditions hold when the unforced residuals satisfy `2 C² L ε < 1 / 4` and
-`2 C ε < δ / 4` and the forcing stays within the tolerance `16 C² L β ≤ 1` and `8 C β ≤ δ`: then
-`2 C² L (ε + β) < 3 / 8` and `2 C (ε + β) < δ / 2`, see also `TauCeti.two_mul_mul_add_lt_min`.
-For a forcing `‖g p ρ‖ ≤ B ‖ρ‖` over the ball `‖ρ‖ ≤ τ`, take `β = B τ`: the tolerance holds as
-soon as `τ ≤ (16 C² L (1 + B))⁻¹` and `τ ≤ δ / (8 C (1 + B))`. -/
+Both conditions hold when the unforced residuals satisfy $`2 C^2 L \varepsilon < 1 / 4` and
+$`2 C \varepsilon < \delta / 4` and the forcing stays within the tolerance $`16 C^2 L \beta \le 1`
+and $`8 C \beta \le \delta`: then $`2 C^2 L (\varepsilon + \beta) < 3 / 8` and
+$`2 C (\varepsilon + \beta) < \delta / 2`, see also {name}`TauCeti.two_mul_mul_add_lt_min`. For a
+forcing $`\|g p \rho\| \le B \|\rho\|` over the ball $`\|\rho\| \le \tau`, take $`\beta = B \tau`:
+the tolerance holds as soon as $`\tau \le (16 C^2 L (1 + B))^{-1}` and
+$`\tau \le \delta / (8 C (1 + B))`. -/
 theorem exists_continuousOn_forall_add_add_add_eq_zero [CompleteSpace E] (hN0 : ∀ p, N p 0 = 0)
     {V : Type*} [TopologicalSpace V] {s : Set V} {g : ∀ p, V → F p} {ε β : ℝ}
     (he : ∀ p, ‖e p‖ ≤ ε) (hg : ∀ p, ∀ ρ ∈ s, ‖g p ρ‖ ≤ β) (hRδ : 2 * C * (ε + β) < δ / 2)

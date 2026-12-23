@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Analysis.Normed.Operator.NNNorm
 import TauCeti.Algebra.Order.Group.Lattice
 
+set_option doc.verso true
+
 /-!
 # Norm inequalities in normed lattices
 

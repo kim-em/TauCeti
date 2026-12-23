@@ -7,38 +7,48 @@ module
 
 public import TauCeti.Analysis.Normed.Algebra.Unitization.Basic
 public import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unitized bounded actions and Banach left modules
 
-A bounded bilinear action `M : A →L[𝕜] E →L[𝕜] E` of a possibly nonunital normed algebra
-extends to the ℓ¹ unitization `A⁺ = WithLp 1 (Unitization 𝕜 A)` without an associativity
-assumption via `ContinuousLinearMap.unitizationActionL`, sending `(λ, a)` to `λ • id + M a`.
-This file records its apply formula, identity action, norm bound `1 + ‖M‖`, and uniqueness,
-and characterizes intertwining maps and left associativity by iff statements. For associative
-left actions, `ContinuousLinearMap.unitizationAction` is the algebra-homomorphism form of the
-same extension, with an explicit comparison lemma. The approximate-identity lemmas show that
-the points where a left approximate identity converges are invariant under `A⁺`, and that
-each unitized orbit lies in the closure of the original orbit at such a point. Composing a
-bounded derivation with the nonunital coordinate projection extends its Leibniz rule to
-unital bimodule actions.
+A bounded bilinear action $`M` (continuous $`\Bbbk`-linear from $`A` into continuous $`\Bbbk`-linear
+maps from $`E` to $`E`) of a possibly nonunital normed algebra extends to the ℓ¹ unitization $`A^+`
+= {forward_lean (ns := ContinuousLinearMap)}`WithLp 1 (Unitization 𝕜 A)` without an associativity
+assumption via {forward}`ContinuousLinearMap.unitizationActionL`, sending $`(\lambda, a)` to
+$`\lambda \cdot \operatorname{id} + M(a)`. This file records its apply formula, identity action,
+norm bound $`1 + \|M\|`, and uniqueness, and characterizes intertwining maps and left associativity
+by iff statements. For associative left actions, {forward}`ContinuousLinearMap.unitizationAction` is
+the algebra-homomorphism form of the same extension, with an explicit comparison lemma. The
+approximate-identity lemmas show that the points where a left approximate identity converges are
+invariant under $`A^+`, and that each unitized orbit lies in the closure of the original orbit at
+such a point. Composing a bounded derivation with the nonunital coordinate projection extends its
+Leibniz rule to unital bimodule actions.
 
 ## Main declarations
 
-* `ContinuousLinearMap.unitizationActionL`: the bounded unital extension of a bilinear action.
-* `ContinuousLinearMap.eq_unitizationActionL`: uniqueness of the unital extension.
-* `ContinuousLinearMap.unitizationActionL_mul_iff`: preservation and reflection of associativity.
-* `ContinuousLinearMap.intertwines_unitizationActionL_iff`: characterization of intertwining maps.
-* `ContinuousLinearMap.unitizationAction`: the unital action of `A⁺` extending `L`.
-* `ContinuousLinearMap.unitizationAction_apply`: `(λ, a) · z = λ • z + L a z`.
-* `ContinuousLinearMap.norm_unitizationAction_apply_le`: `‖u · z‖ ≤ (1 + ‖L‖) * ‖u‖ * ‖z‖`.
-* `ContinuousLinearMap.tendsto_apply_unitizationAction`,
-  `ContinuousLinearMap.unitizationAction_apply_mem_closure`: if a left approximate identity
-  converges at `x`, it converges at every `u · x`, and `u · x` lies in the closure of `A · x`.
+* {forward}`ContinuousLinearMap.unitizationActionL`: the bounded unital extension of a bilinear
+  action.
+* {forward}`ContinuousLinearMap.eq_unitizationActionL`: uniqueness of the unital extension.
+* {forward}`ContinuousLinearMap.unitizationActionL_mul_iff`: preservation and reflection of
+  associativity.
+* {forward}`ContinuousLinearMap.intertwines_unitizationActionL_iff`: characterization of
+  intertwining maps.
+* {forward}`ContinuousLinearMap.unitizationAction`: the unital action of $`A^+` extending $`L`.
+* {forward}`ContinuousLinearMap.unitizationAction_apply`:
+  $`(\lambda, a) \cdot z = \lambda \cdot z + L(a, z)`.
+* {forward}`ContinuousLinearMap.norm_unitizationAction_apply_le`:
+  $`\|u \cdot z\| \le (1 + \|L\|) \cdot \|u\| \cdot \|z\|`.
+* {forward}`ContinuousLinearMap.tendsto_apply_unitizationAction`,
+  {forward}`ContinuousLinearMap.unitizationAction_apply_mem_closure`: if a left approximate identity
+  converges at $`x`, it converges at every $`u \cdot x`, and $`u \cdot x` lies in the closure of
+  $`A \cdot x`.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §§1.3 and 2.8.
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §§1.3 and 2.8.
 -/
 
 public section
@@ -51,7 +61,7 @@ variable {𝕜 A E : Type*} [NontriviallyNormedField 𝕜] [NonUnitalNormedRing 
   [IsScalarTower 𝕜 A A] [SMulCommClass 𝕜 A A] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 /-- Extend a bounded bilinear action to the ℓ¹ unitization by letting its new identity
-act as the identity on `E`. The algebra argument comes first, also for right actions. -/
+act as the identity on {lean}`E`. The algebra argument comes first, also for right actions. -/
 noncomputable def unitizationActionL (M : A →L[𝕜] E →L[𝕜] E) :
     WithLp 1 (Unitization 𝕜 A) →L[𝕜] E →L[𝕜] E :=
   let f : WithLp 1 (Unitization 𝕜 A) →ₗ[𝕜] E →L[𝕜] E :=
@@ -92,14 +102,14 @@ theorem unitizationActionL_one (M : A →L[𝕜] E →L[𝕜] E) :
   ext x
   simp
 
-/-- The bounded extension need not be contractive; its norm is at most `1 + ‖M‖`. -/
+/-- The bounded extension need not be contractive; its norm is at most $`1 + \|M\|`. -/
 theorem norm_unitizationActionL_le (M : A →L[𝕜] E →L[𝕜] E) :
     ‖M.unitizationActionL‖ ≤ 1 + ‖M‖ := by
   unfold unitizationActionL
   apply LinearMap.mkContinuous_norm_le
   positivity
 
-/-- A unital bounded action is uniquely determined by its restriction to `A`. -/
+/-- A unital bounded action is uniquely determined by its restriction to {lean}`A`. -/
 theorem eq_unitizationActionL (Φ : WithLp 1 (Unitization 𝕜 A) →L[𝕜] E →L[𝕜] E)
     (M : A →L[𝕜] E →L[𝕜] E) (h1 : Φ 1 = ContinuousLinearMap.id 𝕜 E)
     (hM : ∀ a : A, Φ (toLp 1 (a : Unitization 𝕜 A)) = M a) :
@@ -120,7 +130,8 @@ theorem intertwines_unitizationActionL_iff {F : Type*} [NormedAddCommGroup F] [N
   · intro h u x
     simp [h]
 
-/-- The unital action on `E` of the `ℓ¹` unitization of `A` extending the left action `L`. -/
+/-- The unital action on {lean}`E` of the $`\mathcal{l}^1` unitization of {lean}`A` extending the
+left action {lean}`L`. -/
 noncomputable def unitizationAction (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) :
     WithLp 1 (Unitization 𝕜 A) →ₐ[𝕜] (E →L[𝕜] E) :=
@@ -129,13 +140,13 @@ noncomputable def unitizationAction (L : A →L[𝕜] E →L[𝕜] E)
     simp [snd_mul, map_add, map_smul, smul_add, smul_smul, hL,
       mul_comm, add_assoc, add_comm, add_left_comm]
 
-/-- The unitized action of `(λ, a)` is `λ • id + L a`. -/
+/-- The unitized action of $`(\lambda, a)` is $`\lambda \cdot \operatorname{id} + L(a)`. -/
 @[simp]
 lemma unitizationAction_apply (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) (u : WithLp 1 (Unitization 𝕜 A)) (z : E) :
     unitizationAction L hL u z = (ofLp u).fst • z + L (ofLp u).snd z := (rfl)
 
-/-- The unitized action agrees with `L` on `A`. -/
+/-- The unitized action agrees with {lean}`L` on {lean}`A`. -/
 @[simp]
 lemma unitizationAction_toLp_inr (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) (a : A) :
@@ -162,7 +173,7 @@ theorem unitizationActionL_mul_iff (L : A →L[𝕜] E →L[𝕜] E) :
       unitizationActionL_eq_unitizationAction L h,
       unitizationActionL_eq_unitizationAction L h]
 
-/-- The unitized action is bounded: `‖u · z‖ ≤ (1 + ‖L‖) * ‖u‖ * ‖z‖`. -/
+/-- The unitized action is bounded: $`\|u \cdot z\| \le (1 + \|L\|) \cdot \|u\| \cdot \|z\|`. -/
 lemma norm_unitizationAction_apply_le (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) (u : WithLp 1 (Unitization 𝕜 A)) (z : E) :
     ‖unitizationAction L hL u z‖ ≤ (1 + ‖L‖) * ‖u‖ * ‖z‖ := by
@@ -172,8 +183,8 @@ lemma norm_unitizationAction_apply_le (L : A →L[𝕜] E →L[𝕜] E)
       (mul_le_mul_of_nonneg_right L.norm_unitizationActionL_le (norm_nonneg u))
       (norm_nonneg z))
 
-/-- If a left approximate identity converges at `x`, it converges at every `u · x` with `u` in the
-unitization. -/
+/-- If a left approximate identity converges at {lean}`x`, it converges at every $`u \cdot x` with
+{lean}`u` in the unitization. -/
 lemma tendsto_apply_unitizationAction (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) {l : Filter A}
     (hl : ∀ a, Tendsto (· * a) l (𝓝 a)) {x : E} (hlx : Tendsto (fun e ↦ L e x) l (𝓝 x))
@@ -182,8 +193,8 @@ lemma tendsto_apply_unitizationAction (L : A →L[𝕜] E →L[𝕜] E)
   simp only [unitizationAction_apply, map_add, map_smul, ← hL]
   exact (hlx.const_smul _).add (((L.flip x).continuous.tendsto _).comp (hl _))
 
-/-- If a left approximate identity converges at `x`, then every `u · x` with `u` in the
-unitization lies in the closure of `A · x`. -/
+/-- If a left approximate identity converges at {lean}`x`, then every $`u \cdot x` with {lean}`u` in
+the unitization lies in the closure of $`A \cdot x`. -/
 lemma unitizationAction_apply_mem_closure (L : A →L[𝕜] E →L[𝕜] E)
     (hL : ∀ a b z, L (a * b) z = L a (L b z)) {l : Filter A} [l.NeBot] {x : E}
     (hlx : Tendsto (fun e ↦ L e x) l (𝓝 x)) (u : WithLp 1 (Unitization 𝕜 A)) :

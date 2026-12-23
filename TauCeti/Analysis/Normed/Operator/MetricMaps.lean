@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Analysis.Normed.Group.Quotient
 public import Mathlib.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metric injections and surjections
 
-For continuous semilinear maps, `ContinuousLinearMap.IsMetricInjection` expresses norm
-preservation, and `ContinuousLinearMap.IsMetricSurjection` expresses contractivity with
+For continuous semilinear maps, {forward}`ContinuousLinearMap.IsMetricInjection` expresses norm
+preservation, and {forward}`ContinuousLinearMap.IsMetricSurjection` expresses contractivity with
 arbitrarily close norm lifts. Metric injections are exactly the linear isometries
-(`ContinuousLinearMap.isMetricInjection_iff_exists_linearIsometry`).
+({forward}`ContinuousLinearMap.isMetricInjection_iff_exists_linearIsometry`).
 Postcomposition with a metric injection and precomposition with a metric surjection preserve
 the operator norm.
 
-See A. Pietsch, *Operator Ideals*, North-Holland (1980), Chapter 11.
+See A. Pietsch, _Operator Ideals_, North-Holland (1980), Chapter 11.
 -/
 
 public section
@@ -30,9 +33,10 @@ section Predicates
 variable {R S E F : Type*} [Semiring R] [Semiring S] {σ : R →+* S}
   [SeminormedAddCommGroup E] [SeminormedAddCommGroup F] [Module R E] [Module S F]
 
-/-- A continuous semilinear map `f` is a metric injection if it preserves every vector norm. -/
+/-- A continuous semilinear map {lean}`f` is a metric injection if it preserves every vector norm.
+-/
 structure IsMetricInjection (f : E →SL[σ] F) : Prop where
-  /-- The map `f` preserves vector norms. -/
+  /-- The map {lean}`f` preserves vector norms. -/
   norm_map (x : E) : ‖f x‖ = ‖x‖
 
 /-- A continuous semilinear map is a metric injection exactly when it preserves vector norms.
@@ -56,7 +60,7 @@ theorem IsMetricInjection.toLinearIsometry_toContinuousLinearMap {f : E →SL[σ
   ext x
   exact congrFun (LinearIsometry.coe_toContinuousLinearMap hf.toLinearIsometry) x |>.trans rfl
 
-/-- A metric injection is precisely the continuous semilinear map of a `LinearIsometry`. -/
+/-- A metric injection is precisely the continuous semilinear map of a {name}`LinearIsometry`. -/
 theorem isMetricInjection_iff_exists_linearIsometry (f : E →SL[σ] F) :
     f.IsMetricInjection ↔ ∃ j : E →ₛₗᵢ[σ] F, j.toContinuousLinearMap = f :=
   ⟨fun hf ↦ ⟨hf.toLinearIsometry, hf.toLinearIsometry_toContinuousLinearMap⟩,
@@ -67,12 +71,12 @@ theorem isMetricInjection_iff_exists_linearIsometry (f : E →SL[σ] F) :
 theorem isMetricInjection_id : (ContinuousLinearMap.id R E).IsMetricInjection :=
   ⟨fun _ ↦ rfl⟩
 
-/-- A metric surjection is a contractive continuous semilinear map `q` for which each `y`
-has a preimage of norm less than `‖y‖ + ε` for every `ε > 0`. -/
+/-- A metric surjection is a contractive continuous semilinear map {lean}`q` for which each $`y`
+has a preimage of norm less than $`\|y\| + \varepsilon` for every $`\varepsilon > 0`. -/
 structure IsMetricSurjection (q : E →SL[σ] F) : Prop where
-  /-- The map `q` does not increase vector norms. -/
+  /-- The map {lean}`q` does not increase vector norms. -/
   norm_le (x : E) : ‖q x‖ ≤ ‖x‖
-  /-- Each vector has lifts through `q` whose norms approach its own norm. -/
+  /-- Each vector has lifts through {lean}`q` whose norms approach its own norm. -/
   norm_lift (y : F) {ε : ℝ} (hε : 0 < ε) : ∃ x, q x = y ∧ ‖x‖ < ‖y‖ + ε
 
 /-- A continuous semilinear map is a metric surjection exactly when it is contractive and has
@@ -119,13 +123,13 @@ variable {𝕜₁ 𝕜₂ 𝕜₃ E F G : Type*}
   [NormedSpace 𝕜₁ E] [NormedSpace 𝕜₂ F] [NormedSpace 𝕜₃ G]
   {σ₁₂ : 𝕜₁ →+* 𝕜₂} {σ₂₃ : 𝕜₂ →+* 𝕜₃} {σ₁₃ : 𝕜₁ →+* 𝕜₃}
 
-/-- Postcomposing `T` with a metric injection preserves its operator norm. -/
+/-- Postcomposing {lean}`T` with a metric injection preserves its operator norm. -/
 theorem opNorm_comp_of_isMetricInjection [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃]
     (T : E →SL[σ₁₂] F) {j : F →SL[σ₂₃] G} (hj : j.IsMetricInjection) :
     ‖j.comp T‖ = ‖T‖ := by
   simp only [norm_def, comp_apply, hj.norm_map]
 
-/-- Precomposing `T` with a metric surjection preserves its operator norm. -/
+/-- Precomposing {lean}`T` with a metric surjection preserves its operator norm. -/
 theorem opNorm_comp_of_isMetricSurjection [RingHomCompTriple σ₁₂ σ₂₃ σ₁₃]
     (T : F →SL[σ₂₃] G) {q : E →SL[σ₁₂] F} (hq : q.IsMetricSurjection) :
     ‖T.comp q‖ = ‖T‖ := by

@@ -10,45 +10,51 @@ public import TauCeti.Topology.Algebra.Module.Complement
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Topology.MetricSpace.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed-range operators and their a priori estimate
 
-A continuous linear map `T : E →L[𝕜] F` between normed spaces has closed range as soon as every
-bounded sequence whose `T`-images converge has a convergent subsequence. This sequential criterion
-needs no completeness and no complement of the kernel. Applied only to sequences whose images tend
-to zero, the same hypothesis bounds the quotient norm modulo `ker T` by a multiple of `‖T x‖`; the
-closed-range criterion follows by choosing preimages of almost minimal norm.
+A continuous $`\Bbbk`-linear map $`T \colon E \to F` between normed spaces has closed range as
+soon as every bounded sequence whose $`T`-images converge has a convergent subsequence. This
+sequential criterion needs no completeness and no complement of the kernel. Applied only to
+sequences whose images tend to zero, the same hypothesis bounds the quotient norm modulo $`\ker T`
+by a multiple of $`\|T x\|`; the closed-range criterion follows by choosing preimages of almost
+minimal norm.
 
-Conversely, a closed-range operator `T` between Banach spaces fails to be bounded below only in
+Conversely, a closed-range operator $`T` between Banach spaces fails to be bounded below only in
 the direction of its kernel. When that kernel is complemented, this file makes the failure
 quantitative, in the classical form
 
-`‖x‖ ≤ C * ‖T x‖ + ‖P x‖`,
+$`\|x\| \le C \cdot \|T x\| + \|P x\|`,
 
-where `P` is a continuous projection of `E` onto `ker T`. When `ker T` is finite-dimensional, as
-for a Fredholm operator, `P x` lies in a finite-dimensional space, and over a proper normed field,
-such as `ℝ` or `ℂ`, the finite-rank projection `P` is a compact operator.
+where $`P` is a continuous projection of $`E` onto $`\ker T`. When $`\ker T` is finite-dimensional,
+as for a Fredholm operator, $`P x` lies in a finite-dimensional space, and over a proper normed
+field, such as $`\mathbb{R}` or $`\mathbb{C}`, the finite-rank projection $`P` is a compact
+operator.
 
 ## Main declarations
 
-* `ContinuousLinearMap.exists_norm_quotientMk_ker_le_of_exists_subseq_tendsto`: the quotient
-  estimate `‖[x]‖ ≤ C * ‖T x‖` modulo `ker T` from the sequential criterion.
-* `ContinuousLinearMap.isClosed_range_of_exists_subseq_tendsto`: the sequential closed-range
-  criterion, over any nontrivially normed field and without completeness.
-* `ContinuousLinearMap.exists_norm_le_mul_norm_of_mem`: a closed-range operator is bounded below
-  on any topological complement of its kernel.
-* `ContinuousLinearMap.exists_norm_le_mul_norm_add_norm_projectionL`: the a priori estimate
+* {forward}`ContinuousLinearMap.exists_norm_quotientMk_ker_le_of_exists_subseq_tendsto`: the
+  quotient estimate $`\|[x]\| \le C \cdot \|T x\|` modulo $`\ker T` from the sequential criterion.
+* {forward}`ContinuousLinearMap.isClosed_range_of_exists_subseq_tendsto`: the sequential
+  closed-range criterion, over any nontrivially normed field and without completeness.
+* {forward}`ContinuousLinearMap.exists_norm_le_mul_norm_of_mem`: a closed-range operator is bounded
+  below on any topological complement of its kernel.
+* {forward}`ContinuousLinearMap.exists_norm_le_mul_norm_add_norm_projectionL`: the a priori estimate
   against the projection onto the kernel determined by a chosen complement.
-* `ContinuousLinearMap.exists_projection_norm_le`: the same estimate with the
+* {forward}`ContinuousLinearMap.exists_projection_norm_le`: the same estimate with the
   complement discharged, so that the only data left is a continuous projection with range the
   kernel.
-* `ContinuousLinearMap.tendsto_subseq_of_cauchySeq_comp`: when the kernel is moreover
+* {forward}`ContinuousLinearMap.tendsto_subseq_of_cauchySeq_comp`: when the kernel is moreover
   finite-dimensional, a bounded sequence whose image is Cauchy has a convergent subsequence.
-* `ContinuousLinearMap.not_cauchySeq_comp_of_le_dist`: consequently, such an operator is not
-  Cauchy along a bounded sequence whose terms stay a fixed distance apart under a continuous map.
+* {forward}`ContinuousLinearMap.not_cauchySeq_comp_of_le_dist`: consequently, such an operator is
+  not Cauchy along a bounded sequence whose terms stay a fixed distance apart under a continuous
+  map.
 
-`TauCeti.Analysis.Fredholm.Proper` uses the estimate below to prove
+{module -checked}`TauCeti.Analysis.Fredholm.Proper` uses the estimate below to prove
 that a map with Fredholm derivative is proper near a point (Smale, *An infinite dimensional version
 of Sard's theorem*, Amer. J. Math. 87 (1965)); local properness is in turn what makes the critical
 values of such a map locally closed, and hence what upgrades Sard--Smale from a density statement
@@ -67,10 +73,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 variable {X₁ : Submodule 𝕜 E}
 
 open Filter Topology in
-/-- **Quotient estimate from the sequential criterion.** If every bounded sequence whose `T`-images
-tend to zero has a convergent subsequence, then the quotient norm of `x` modulo `ker T`, that is
-the distance from `x` to `ker T`, is at most a constant multiple of `‖T x‖`. Neither space needs
-to be complete. -/
+/-- *Quotient estimate from the sequential criterion.* If every bounded sequence whose
+{lean}`T`-images tend to zero has a convergent subsequence, then the quotient norm of $`x` modulo
+$`\ker T`, that is the distance from $`x` to $`\ker T`, is at most a constant multiple of
+$`\|T x\|`. Neither space needs to be complete. -/
 theorem exists_norm_quotientMk_ker_le_of_exists_subseq_tendsto (T : E →L[𝕜] F)
     (hT : ∀ {R : ℝ} {v : ℕ → E}, (∀ n, ‖v n‖ ≤ R) → Tendsto (fun n ↦ T (v n)) atTop (𝓝 0) →
       ∃ (x : E) (ψ : ℕ → ℕ), StrictMono ψ ∧ Tendsto (fun n ↦ v (ψ n)) atTop (𝓝 x)) :
@@ -114,8 +120,9 @@ theorem exists_norm_quotientMk_ker_le_of_exists_subseq_tendsto (T : E →L[𝕜]
   exact hge.not_gt (by positivity)
 
 open Filter Topology in
-/-- **Sequential closed-range criterion.** If every bounded sequence whose `T`-images converge
-has a convergent subsequence, then `T` has closed range. Neither space needs to be complete. -/
+/-- *Sequential closed-range criterion.* If every bounded sequence whose {lean}`T`-images converge
+has a convergent subsequence, then {lean}`T` has closed range. Neither space needs to be complete.
+-/
 theorem isClosed_range_of_exists_subseq_tendsto (T : E →L[𝕜] F)
     (hT : ∀ {R : ℝ} {v : ℕ → E} {y : F}, (∀ n, ‖v n‖ ≤ R) →
       Tendsto (fun n ↦ T (v n)) atTop (𝓝 y) →
@@ -145,8 +152,10 @@ theorem isClosed_range_of_exists_subseq_tendsto (T : E →L[𝕜] F)
 
 variable [CompleteSpace E] [CompleteSpace F]
 
-/-- **A closed-range operator is bounded below off its kernel.** On any topological complement
-`X₁` of `ker T` there is a constant `C > 0` with `‖x‖ ≤ C * ‖T x‖` for every `x ∈ X₁`. -/
+/-- *A closed-range operator is bounded below off its kernel.* On any topological complement
+{lean}`X₁` of $`\ker T` there is a constant $`C > 0` with $`\|x\| \le C \cdot \|T x\|` for every
+$`x \in X_1`.
+-/
 theorem exists_norm_le_mul_norm_of_mem (T : E →L[𝕜] F)
     (hclosed : IsClosed (T.range : Set F)) (h : IsTopCompl (T.ker) X₁) :
     ∃ C > 0, ∀ x ∈ X₁, ‖x‖ ≤ C * ‖T x‖ := by
@@ -166,9 +175,9 @@ theorem exists_norm_le_mul_norm_of_mem (T : E →L[𝕜] F)
   simp only [comp_apply, coe_subtypeL, coe_subtype, ← norm_coe] at hx'
   exact hx'.trans (by gcongr; linarith)
 
-/-- **The a priori estimate of a closed-range operator**, stated against the projection onto the
-kernel along a chosen topological complement: there is a `C > 0` with
-`‖x‖ ≤ C * ‖T x‖ + ‖P x‖` for all `x`, where `P` is that projection. -/
+/-- *The a priori estimate of a closed-range operator*, stated against the projection onto the
+kernel along a chosen topological complement: there is a $`C > 0` with
+$`\|x\| \le C \cdot \|T x\| + \|P x\|` for all $`x`, where $`P` is that projection. -/
 theorem exists_norm_le_mul_norm_add_norm_projectionL
     (T : E →L[𝕜] F) (hclosed : IsClosed (T.range : Set F)) (h : IsTopCompl (T.ker) X₁) :
     ∃ C > 0, ∀ x, ‖x‖ ≤ C * ‖T x‖ + ‖(T.ker).projectionL X₁ h x‖ := by
@@ -180,13 +189,12 @@ theorem exists_norm_le_mul_norm_add_norm_projectionL
     _ ≤ C * ‖T x‖ + ‖T.ker.projectionL X₁ h x‖ := by
         grw [hbound _ (projectionL_apply_mem h.symm x), T.apply_projectionL_ker h.symm x]
 
-/-- **The a priori estimate of a closed-range operator with complemented kernel**, with the
-complement discharged: there is a continuous projection `P` of `E` onto `ker T` and a constant
-`C > 0` with
-`‖x‖ ≤ C * ‖T x‖ + ‖P x‖`.
+/-- *The a priori estimate of a closed-range operator with complemented kernel*, with the complement
+discharged: there is a continuous projection $`P` of {lean}`E` onto $`\ker T` and a constant
+$`C > 0` with $`\|x\| \le C \cdot \|T x\| + \|P x\|`.
 
-When `ker T` is finite-dimensional, `P x` lies in the finite-dimensional space `ker T`, and over
-a proper normed field the finite-rank projection `P` is compact. This says that a Fredholm
+When $`\ker T` is finite-dimensional, $`P x` lies in the finite-dimensional space $`\ker T`, and
+over a proper normed field the finite-rank projection $`P` is compact. This says that a Fredholm
 operator is bounded below "up to a compact error". -/
 theorem exists_projection_norm_le (T : E →L[𝕜] F)
     (hclosed : IsClosed (T.range : Set F)) (hcompl : T.ker.ClosedComplemented) :
@@ -198,10 +206,10 @@ theorem exists_projection_norm_le (T : E →L[𝕜] F)
     range_projectionL h, hbound⟩
 
 open Filter Topology in
-/-- **A closed-range operator with finite-dimensional complemented kernel is proper on bounded
-sets.** If `x` is a bounded sequence and `T ∘ x` is Cauchy, then `x` has a convergent
-subsequence. In particular a Fredholm operator admits no bounded sequence `x` with `T (x n) → 0`
-whose terms stay a fixed distance apart. -/
+/-- *A closed-range operator with finite-dimensional complemented kernel is proper on bounded sets.*
+If {lean}`x` is a bounded sequence and $`T \circ x` is Cauchy, then {lean}`x` has a convergent
+subsequence. In particular a Fredholm operator admits no bounded sequence {lean}`x` with
+$`T(x(n)) \to 0` whose terms stay a fixed distance apart. -/
 theorem tendsto_subseq_of_cauchySeq_comp [ProperSpace 𝕜] (T : E →L[𝕜] F)
     (hclosed : IsClosed (T.range : Set F)) (hfinite : FiniteDimensional 𝕜 T.ker)
     (hcompl : T.ker.ClosedComplemented) {x : ℕ → E} (hx : Bornology.IsBounded (Set.range x))
@@ -233,9 +241,10 @@ theorem tendsto_subseq_of_cauchySeq_comp [ProperSpace 𝕜] (T : E →L[𝕜] F)
     _ = ε := by field_simp
 
 open Filter in
-/-- **A closed-range operator with finite-dimensional complemented kernel has no separated
-approximate kernel.** If `x` is a bounded sequence whose images under a continuous map `P` stay at
-least `δ > 0` apart, then `T ∘ x` is not Cauchy; in particular `T (x n)` does not tend to `0`. -/
+/-- *A closed-range operator with finite-dimensional complemented kernel has no separated
+approximate kernel.* If {lean}`x` is a bounded sequence whose images under a continuous map
+{lean}`P` stay at least $`\delta > 0` apart, then $`T \circ x` is not Cauchy; in particular
+{lean}`fun n => T (x n)` does not tend to $`0`. -/
 theorem not_cauchySeq_comp_of_le_dist [ProperSpace 𝕜] (T : E →L[𝕜] F)
     (hclosed : IsClosed (T.range : Set F)) (hfinite : FiniteDimensional 𝕜 T.ker)
     (hcompl : T.ker.ClosedComplemented) {G : Type*} [PseudoMetricSpace G] {P : E → G}

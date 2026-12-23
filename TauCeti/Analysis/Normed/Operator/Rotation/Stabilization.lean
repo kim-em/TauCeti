@@ -7,25 +7,29 @@ module
 
 public import Mathlib.Probability.Distributions.Fernique
 import TauCeti.Analysis.Normed.Operator.Rotation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The stabilization map of `V × V`
+# The stabilization map of $`V \times V`
 
-The linear map `TauCeti.stabilizationMap θ : V × V → V × V`,
-`(u, v) ↦ (cos² θ • u + sin² θ • v, (sin θ * cos θ) • (v - u))`, is the scaling
-`(u, v) ↦ (cos θ • u, sin θ • v)` followed by Mathlib's rotation `ContinuousLinearMap.rotation θ`.
-Applied to `(e₀ x, e₁ x)` it gives the stabilization track between two embeddings
-(`TauCeti.Geometry.Manifold.Immersion.Stabilization`).
+The linear map {forward}`TauCeti.stabilizationMap` by an angle $`\theta` of $`V \times V`,
+$`(u, v) \mapsto (\cos^2 \theta \cdot u + \sin^2 \theta \cdot v, (\sin \theta \cdot \cos \theta) \cdot (v - u))`,
+is the scaling $`(u, v) \mapsto (\cos \theta \cdot u, \sin \theta \cdot v)` followed by Mathlib's
+rotation {name}`ContinuousLinearMap.rotation` by $`\theta`. Applied to $`(e_0 x, e_1 x)` it gives
+the stabilization track between two embeddings
+({module -checked}`TauCeti.Geometry.Manifold.Immersion.Stabilization`).
 
 ## Main definitions
 
-* `TauCeti.stabilizationMap θ`: the stabilization map.
+* {forward}`TauCeti.stabilizationMap`: the stabilization map by an angle $`\theta`.
 
 ## Main results
 
-* `TauCeti.stabilizationMap_apply`: the map in coordinates.
-* `TauCeti.fst_eq_or_snd_eq_of_stabilizationMap_apply_eq`: two pairs with the same image agree in
-  one component.
+* {forward}`TauCeti.stabilizationMap_apply`: the map in coordinates.
+* {forward}`TauCeti.fst_eq_or_snd_eq_of_stabilizationMap_apply_eq`: two pairs with the same image
+  agree in one component.
 -/
 
 public section
@@ -40,9 +44,12 @@ variable {V : Type*} [SeminormedAddCommGroup V] [NormedSpace ℝ V]
 
 /-! ### The linear map -/
 
-/-- The linear map `(u, v) ↦ (cos² θ • u + sin² θ • v, (sin θ * cos θ) • (v - u))` of `V × V`:
-the map `(u, v) ↦ (cos θ • u, sin θ • v)` followed by Mathlib's rotation
-`ContinuousLinearMap.rotation θ`, `(u, v) ↦ (cos θ • u + sin θ • v, -sin θ • u + cos θ • v)`. -/
+/-- The linear map
+$`(u, v) \mapsto (\cos^2 \theta \cdot u + \sin^2 \theta \cdot v, (\sin \theta \cdot \cos \theta) \cdot (v - u))`
+of $`V \times V`: the map $`(u, v) \mapsto (\cos \theta \cdot u, \sin \theta \cdot v)` followed by
+Mathlib's rotation {lean}`(ContinuousLinearMap.rotation θ : V × V →L[ℝ] V × V)`,
+$`(u, v) \mapsto (\cos \theta \cdot u + \sin \theta \cdot v, -\sin \theta \cdot u + \cos \theta \cdot v)`.
+-/
 def stabilizationMap (θ : ℝ) : (V × V) →L[ℝ] (V × V) :=
   (ContinuousLinearMap.rotation θ).comp
     ((cos θ • ContinuousLinearMap.id ℝ V).prodMap (sin θ • ContinuousLinearMap.id ℝ V))
@@ -59,8 +66,8 @@ theorem stabilizationMap_apply (θ : ℝ) (p : V × V) :
   ext <;> simp [stabilizationMap_def, ContinuousLinearMap.rotation_apply, smul_smul] <;> module
 
 /-- The stabilization map determines at least one input component: two pairs with the same image
-agree in their first or in their second component (the first when `cos θ ≠ 0`, the second when
-`sin θ ≠ 0`). -/
+agree in their first or in their second component (the first when {lean}`cos θ ≠ 0`, the second when
+{lean}`sin θ ≠ 0`). -/
 theorem fst_eq_or_snd_eq_of_stabilizationMap_apply_eq {θ : ℝ} {p q : V × V}
     (h : stabilizationMap θ p = stabilizationMap θ q) : p.1 = q.1 ∨ p.2 = q.2 := by
   -- Undo the rotation: what remains is `(cos θ • u, sin θ • v)`.

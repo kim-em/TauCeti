@@ -7,57 +7,61 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.CharPowerSeries
 public import TauCeti.RingTheory.PowerSeries.Entire.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Fredholm determinant of a row-compact operator
 
-Let `R` be a complete ultrametric normed commutative ring with `‖1‖ = 1`, and `I` a discrete
-index type. For an endomorphism `u` of the model space `C₀(I, R)`, the Fredholm series
-`H_u(T) = det (1 - T u)` is the principal-minor series `u.matrixCoeff.charPowerSeries` of its
-matrix, and the **Fredholm determinant** `det (1 - u)` is its value `H_u(1)` at `T = 1`
-(`ContinuousLinearMap.fredholmDet`). For row-compact `u` the series is entire, so this value is
-a genuine convergent sum, and the value of `H_u` at any scalar `a` is the Fredholm determinant
-of `a • u` (`ContinuousLinearMap.IsRowCompact.fredholmDet_smul`).
+Let $`R` be a complete ultrametric normed commutative ring with $`\|1\| = 1`, and $`I` a discrete
+index type. For an endomorphism $`u` of the model space $`C_0(I, R)`, the Fredholm series
+$`H_u(T) = \det(1 - T(u))` is the principal-minor series
+$`\operatorname{charPowerSeries}(\operatorname{matrixCoeff}(u))` of its matrix, and the *Fredholm
+determinant* $`\det (1 - u)` is its value $`H_u(1)` at $`T = 1`
+({forward}`ContinuousLinearMap.fredholmDet`). For row-compact $`u` the series is entire, so this
+value is a genuine convergent sum, and the value of $`H_u` at any scalar $`a` is the Fredholm
+determinant of $`a \cdot u` ({forward}`ContinuousLinearMap.IsRowCompact.fredholmDet_smul`).
 
 The main result is the multiplicativity of the Fredholm determinant over ultrametric Tate
-scalars: for row-compact `u` and `v`, which need not commute,
+scalars: for row-compact $`u` and $`v`, which need not commute,
 
-`det (1 - (u + v - u v)) = det (1 - u) det (1 - v)`
-(`ContinuousLinearMap.IsRowCompact.fredholmDet_add_sub_mul`),
+$`\det (1 - (u + v - u v)) = \det (1 - u) \det (1 - v)`
+({forward}`ContinuousLinearMap.IsRowCompact.fredholmDet_add_sub_mul`),
 
-since `1 - (u + v - u v) = (1 - u) (1 - v)`. The proof truncates `u` and `v` to a finite set `S`
+since $`1 - (u + v - u v) = (1 - u) (1 - v)`. The proof truncates $`u` and $`v` to a finite set $`S`
 of output coordinates. The truncated identity is the finite determinant identity
-`det ((1 - A) (1 - B)) = det (1 - A) det (1 - B)` for the blocks of `u` and `v` on `S`
-(`ContinuousLinearMap.fredholmDet_indicatorCLM_comp`). The truncations converge in operator norm
-and share a null row majorant, so their Fredholm determinants converge
-(`ContinuousLinearMap.tendsto_fredholmDet_of_tendsto`).
+$`\det ((1 - A) (1 - B)) = \det (1 - A) \det (1 - B)` for the blocks of $`u` and $`v` on $`S`
+({forward}`ContinuousLinearMap.fredholmDet_indicatorCLM_comp`). The truncations converge in operator
+norm and share a null row majorant, so their Fredholm determinants converge
+({forward}`ContinuousLinearMap.tendsto_fredholmDet_of_tendsto`).
 
-Consequently, if `1 - a • u` is invertible in the algebra of continuous endomorphisms then
-`H_u(a)` is a unit of `R`
-(`ContinuousLinearMap.IsRowCompact.isUnit_evalAt_charPowerSeries_of_isUnit_one_sub_smul`): the
-inverse is `1 - w` for a row-compact `w`, and `det (1 - a u) det (1 - w) = det 1 = 1`. Over
-coefficient rings with nilpotents this is a statement about units, not only about nonvanishing.
+Consequently, if $`1 - a \cdot u` is invertible in the algebra of continuous endomorphisms then
+$`H_u(a)` is a unit of $`R`
+({forward}`ContinuousLinearMap.IsRowCompact.isUnit_evalAt_charPowerSeries_of_isUnit_one_sub_smul`):
+the inverse is $`1 - w` for a row-compact $`w`, and $`\det (1 - a u) \det (1 - w) = \det 1 = 1`.
+Over coefficient rings with nilpotents this is a statement about units, not only about nonvanishing.
 
 ## Main definitions
 
-* `ContinuousLinearMap.fredholmDet`: the Fredholm determinant `det (1 - u) = H_u(1)`.
+* {forward}`ContinuousLinearMap.fredholmDet`: the Fredholm determinant $`\det (1 - u) = H_u(1)`.
 
 ## Main results
 
-* `ContinuousLinearMap.fredholmDet_eq_det`: on a finite index type, `det (1 - u)` is the
-  determinant of `1` minus the matrix of `u`.
-* `ContinuousLinearMap.tendsto_fredholmDet_of_tendsto`: continuity of the Fredholm determinant
-  in operator norm along families with a common null row majorant.
-* `ContinuousLinearMap.IsRowCompact.fredholmDet_add_sub_mul`: multiplicativity.
-* `ContinuousLinearMap.IsRowCompact.isUnit_fredholmDet_of_isUnit_one_sub` and
-  `ContinuousLinearMap.IsRowCompact.isUnit_evalAt_charPowerSeries_of_isUnit_one_sub_smul`: an
-  invertible `1 - a • u` has a unit Fredholm determinant.
+* {forward}`ContinuousLinearMap.fredholmDet_eq_det`: on a finite index type, $`\det (1 - u)` is the
+  determinant of $`1` minus the matrix of $`u`.
+* {forward}`ContinuousLinearMap.tendsto_fredholmDet_of_tendsto`: continuity of the Fredholm
+  determinant in operator norm along families with a common null row majorant.
+* {forward}`ContinuousLinearMap.IsRowCompact.fredholmDet_add_sub_mul`: multiplicativity.
+* {forward}`ContinuousLinearMap.IsRowCompact.isUnit_fredholmDet_of_isUnit_one_sub` and
+  {forward}`ContinuousLinearMap.IsRowCompact.isUnit_evalAt_charPowerSeries_of_isUnit_one_sub_smul`:
+  an invertible $`1 - a \cdot u` has a unit Fredholm determinant.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§5–6.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§5–6.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A.
 -/
 
@@ -76,11 +80,11 @@ section Defs
 
 variable [NormedCommRing R]
 
-/-- The **Fredholm determinant** `det (1 - u)` of an endomorphism `u` of the model space
-`C₀(I, R)`: the value at `T = 1` of its Fredholm series `det (1 - T u)`, the principal-minor
-series of its matrix. When `u` is row compact over a complete ultrametric ring with `‖1‖ = 1`
-the series is entire (`Matrix.isRestricted_charPowerSeries`), so this value is a convergent
-sum. -/
+/-- The *Fredholm determinant* {lean}`det (1 - u)` of an endomorphism {lean}`u` of the model space
+$`C_0(I, R)`: the value at $`T = 1` of its Fredholm series $`\det(1 - T(u))`, the principal-minor
+series of its matrix. When {lean}`u` is row compact over a complete ultrametric ring with
+$`\|1\| = 1` the series is entire ({name}`Matrix.isRestricted_charPowerSeries`), so this value is a
+convergent sum. -/
 noncomputable def fredholmDet (u : C₀(I, R) →L[R] C₀(I, R)) : R :=
   u.matrixCoeff.charPowerSeries.evalAt (1 : R)
 
@@ -88,20 +92,20 @@ theorem fredholmDet_def (u : C₀(I, R) →L[R] C₀(I, R)) :
     u.fredholmDet = u.matrixCoeff.charPowerSeries.evalAt (1 : R) :=
   (rfl)
 
-/-- The Fredholm determinant of the zero operator is `det 1 = 1`. -/
+/-- The Fredholm determinant of the zero operator is $`\det 1 = 1`. -/
 @[simp]
 theorem fredholmDet_zero : (0 : C₀(I, R) →L[R] C₀(I, R)).fredholmDet = 1 := by
   simp [fredholmDet_def]
 
-/-- **Finite matrix comparison.** On a finite index type, the Fredholm determinant is the
-determinant of `1` minus the matrix. -/
+/-- *Finite matrix comparison.* On a finite index type, the Fredholm determinant is the
+determinant of $`1` minus the matrix. -/
 theorem fredholmDet_eq_det [Fintype I] (u : C₀(I, R) →L[R] C₀(I, R)) :
     u.fredholmDet = (1 - u.matrixCoeff).det := by
   rw [fredholmDet_def, Matrix.charPowerSeries_eq_charpolyRev, PowerSeries.evalAt_coe,
     Polynomial.coe_aeval_eq_eval, Matrix.eval_one_charpolyRev]
 
-/-- The Fredholm determinant of the output truncation `π_S ∘ u` to a finite set `S` is
-`det (1 - A)` for the finite block `A` of the matrix of `u` on `S`. -/
+/-- The Fredholm determinant of the output truncation $`\pi_S \circ u` to a finite set {lean}`S` is
+$`\det (1 - A)` for the finite block $`A` of the matrix of {lean}`u` on {lean}`S`. -/
 theorem fredholmDet_indicatorCLM_comp (S : Finset I) (u : C₀(I, R) →L[R] C₀(I, R)) :
     ((indicatorCLM R (S : Set I)).comp u).fredholmDet =
       (1 - u.matrixCoeff.submatrix (Subtype.val : S → I) Subtype.val).det := by
@@ -113,8 +117,8 @@ end Defs
 variable [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
 
 variable [NormOneClass R] in
-/-- **The Fredholm series at a scalar.** For row-compact `u` and any `a : R`, the value
-`H_u(a)` of the Fredholm series of `u` is the Fredholm determinant of `a • u`. -/
+/-- *The Fredholm series at a scalar.* For row-compact {lean}`u` and any $`a : R`, the value
+$`H_u(a)` of the Fredholm series of {lean}`u` is the Fredholm determinant of $`a \cdot u`. -/
 theorem IsRowCompact.fredholmDet_smul {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact)
     (a : R) : (a • u).fredholmDet = u.matrixCoeff.charPowerSeries.evalAt a := by
   rw [fredholmDet_def, matrixCoeff_smul, Matrix.charPowerSeries_smul a fun n ↦
@@ -123,9 +127,9 @@ theorem IsRowCompact.fredholmDet_smul {u : C₀(I, R) →L[R] C₀(I, R)} (hu : 
 
 variable [TauCeti.NormedRing.IsTate R]
 
-/-- **Continuity of the Fredholm determinant.** If endomorphisms `w a` of `C₀(I, R)` converge
-in operator norm to `w₀`, and all of them have entries bounded by a common null row majorant
-`r`, then their Fredholm determinants converge to that of `w₀`. -/
+/-- *Continuity of the Fredholm determinant.* If endomorphisms $`w(a)` of $`C_0(I, R)` converge
+in operator norm to {lean}`w₀`, and all of them have entries bounded by a common null row majorant
+{lean}`r`, then their Fredholm determinants converge to that of {lean}`w₀`. -/
 theorem tendsto_fredholmDet_of_tendsto {α : Type*} {l : Filter α}
     {w : α → C₀(I, R) →L[R] C₀(I, R)} {w₀ : C₀(I, R) →L[R] C₀(I, R)} {r : I → ℝ}
     (hr : Tendsto r cofinite (𝓝 0)) (hw : ∀ a i j, ‖(w a).matrixCoeff i j‖ ≤ r i)
@@ -151,8 +155,9 @@ theorem tendsto_fredholmDet_of_tendsto {α : Type*} {l : Filter α}
     (TauCeti.PowerSeries.hasGaussNorm_of_isRestricted ((hent.sub hent₀).isRestricted 1)) (by simp)
 
 omit [CompleteSpace R] in
-/-- The entries of `u + v - u x` in row `i` are bounded by
-`max (max (rᵢ(u)) (rᵢ(v))) (rᵢ(u) ‖v‖)` whenever the entries of `x` are bounded by `‖v‖`. -/
+/-- The entries of {lean}`u + v - u * x` in row {lean}`i` are bounded by
+$`\max (\max (r_i(u)) (r_i(v))) (r_i(u) \|v\|)` whenever the entries of {lean}`x` are bounded by
+$`\|v\|`. -/
 private theorem norm_matrixCoeff_add_sub_mul_le (u v x : C₀(I, R) →L[R] C₀(I, R))
     (hx : ∀ k j, ‖x.matrixCoeff k j‖ ≤ ‖v‖) (i j : I) :
     ‖(u + v - u * x).matrixCoeff i j‖ ≤
@@ -169,8 +174,8 @@ private theorem norm_matrixCoeff_add_sub_mul_le (u v x : C₀(I, R) →L[R] C₀
     (norm_nonneg _) (u.rowNorm_nonneg i))
 
 omit [DecidableEq I] [CompleteSpace R] [TauCeti.NormedRing.IsTate R] in
-/-- The output truncation of `u + v - u v` built from the truncations `u_S = π_S ∘ u` and
-`v_S = π_S ∘ v` is `π_S ∘ (u + v - u v_S)`. -/
+/-- The output truncation of {lean}`u + v - u * v` built from the truncations $`u_S = \pi_S \circ u`
+and $`v_S = \pi_S \circ v` is $`\pi_S \circ (u + v - u v_S)`. -/
 private theorem indicatorCLM_comp_add_sub_mul (S : Set I) (u v : C₀(I, R) →L[R] C₀(I, R)) :
     (indicatorCLM R S).comp u + (indicatorCLM R S).comp v -
         (indicatorCLM R S).comp u * (indicatorCLM R S).comp v =
@@ -178,10 +183,10 @@ private theorem indicatorCLM_comp_add_sub_mul (S : Set I) (u v : C₀(I, R) →L
   simp [mul_def, comp_add, comp_sub, comp_assoc]
 
 omit [CompleteSpace R] [TauCeti.NormedRing.IsTate R] in
-/-- **Multiplicativity for output truncations.** For a finite set `S`, the identity
-`det (1 - (u_S + v_S - u_S v_S)) = det (1 - u_S) det (1 - v_S)` for `u_S = π_S ∘ u` and
-`v_S = π_S ∘ v` is the finite identity `det ((1 - A) (1 - B)) = det (1 - A) det (1 - B)` for the
-blocks `A`, `B` of `u`, `v` on `S`. -/
+/-- *Multiplicativity for output truncations.* For a finite set {lean}`S`, the identity
+$`\det (1 - (u_S + v_S - u_S v_S)) = \det (1 - u_S) \det (1 - v_S)` for $`u_S = \pi_S \circ u` and
+$`v_S = \pi_S \circ v` is the finite identity $`\det ((1 - A) (1 - B)) = \det (1 - A) \det (1 - B)`
+for the blocks $`A`, $`B` of {lean}`u`, {lean}`v` on {lean}`S`. -/
 private theorem fredholmDet_indicatorCLM_comp_add_sub_mul (S : Finset I)
     (u v : C₀(I, R) →L[R] C₀(I, R)) :
     ((indicatorCLM R (S : Set I)).comp u + (indicatorCLM R (S : Set I)).comp v -
@@ -202,10 +207,10 @@ private theorem fredholmDet_indicatorCLM_comp_add_sub_mul (S : Finset I)
   congr 1
   noncomm_ring
 
-/-- **Multiplicativity of the Fredholm determinant.** For row-compact endomorphisms `u` and `v`
-of `C₀(I, R)`, which need not commute,
-`det (1 - (u + v - u v)) = det (1 - u) det (1 - v)`, reflecting
-`1 - (u + v - u v) = (1 - u) (1 - v)`. -/
+/-- *Multiplicativity of the Fredholm determinant.* For row-compact endomorphisms {lean}`u` and
+{lean}`v` of $`C_0(I, R)`, which need not commute,
+$`\det (1 - (u + v - u v)) = \det (1 - u) \det (1 - v)`, reflecting
+$`1 - (u + v - u v) = (1 - u) (1 - v)`. -/
 theorem IsRowCompact.fredholmDet_add_sub_mul {u v : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) (hv : v.IsRowCompact) :
     (u + v - u * v).fredholmDet = u.fredholmDet * v.fredholmDet := by
@@ -240,8 +245,8 @@ theorem IsRowCompact.fredholmDet_add_sub_mul {u v : C₀(I, R) →L[R] C₀(I, R
     exact (hP S _ i j).trans (norm_matrixCoeff_add_sub_mul_le u v _
       (fun k j ↦ (hP S v k j).trans (v.norm_matrixCoeff_le k j)) i j)
 
-/-- If `1 - u` is invertible in the algebra of continuous endomorphisms of `C₀(I, R)` for a
-row-compact `u`, the Fredholm determinant `det (1 - u)` is a unit of `R`. -/
+/-- If $`1 - u` is invertible in the algebra of continuous endomorphisms of $`C_0(I, R)` for a
+row-compact {lean}`u`, the Fredholm determinant {lean}`det (1 - u)` is a unit of {lean}`R`. -/
 theorem IsRowCompact.isUnit_fredholmDet_of_isUnit_one_sub {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) (h : IsUnit (1 - u)) : IsUnit u.fredholmDet := by
   obtain ⟨g, hg⟩ := h
@@ -259,9 +264,9 @@ theorem IsRowCompact.isUnit_fredholmDet_of_isUnit_one_sub {u : C₀(I, R) →L[R
   rw [hzero, fredholmDet_zero] at this
   exact IsUnit.of_mul_eq_one _ this.symm
 
-/-- **Invertibility forces a unit determinant.** If `u` is row compact and `1 - a • u` is
-invertible in the algebra of continuous endomorphisms of `C₀(I, R)`, then the value `H_u(a)` of
-the Fredholm series of `u` is a unit of `R`. -/
+/-- *Invertibility forces a unit determinant.* If {lean}`u` is row compact and $`1 - a \cdot u` is
+invertible in the algebra of continuous endomorphisms of $`C_0(I, R)`, then the value $`H_u(a)` of
+the Fredholm series of {lean}`u` is a unit of {lean}`R`. -/
 theorem IsRowCompact.isUnit_evalAt_charPowerSeries_of_isUnit_one_sub_smul
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {a : R} (h : IsUnit (1 - a • u)) :
     IsUnit (u.matrixCoeff.charPowerSeries.evalAt a) :=

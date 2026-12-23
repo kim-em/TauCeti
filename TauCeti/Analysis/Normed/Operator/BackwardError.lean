@@ -10,28 +10,33 @@ public import Mathlib.Analysis.RCLike.Basic
 import TauCeti.Analysis.Normed.Operator.Basic
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Normed.Operator.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normwise backward error
 
-Let `X` and `Y` be seminormed spaces over `𝕜 = ℝ` or `ℂ`, let `A : X →L[𝕜] Y`,
-`y ∈ X`, `b ∈ Y`, and let `α, β ≥ 0` be tolerances with `α ‖y‖ + β = 0` only when `A y = b`.
-The least `ε ≥ 0` for which some `ΔA` and `Δb` with `‖ΔA‖ ≤ ε α` and `‖Δb‖ ≤ ε β` satisfy
-`(A + ΔA) y = b + Δb` is `‖b - A y‖ / (α ‖y‖ + β)`, read as `0` when `α ‖y‖ + β = 0`. This is
-the formula of Rigal and Gaches. With `α = ‖A‖` and `β = ‖b‖` it is the relative normwise backward
-error.
+Let $`X` and $`Y` be seminormed spaces over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, let $`A` be
+a continuous $`\mathbb{k}`-linear map from $`X` to $`Y`, $`y \in X`, $`b \in Y`, and let
+$`\alpha, \beta \ge 0` be tolerances with $`\alpha \|y\| + \beta = 0` only when $`A y = b`. The
+least $`\varepsilon \ge 0` for which some $`\Delta A` and $`\Delta b` with
+$`\|\Delta A\| \le \varepsilon \alpha` and $`\|\Delta b\| \le \varepsilon \beta` satisfy
+$`(A + \Delta A) y = b + \Delta b` is $`\|b - A y\| / (\alpha \|y\| + \beta)`, read as $`0` when
+$`\alpha \|y\| + \beta = 0`. This is the formula of Rigal and Gaches. With $`\alpha = \|A\|` and
+$`\beta = \|b\|` it is the relative normwise backward error.
 
 ## Main statements
 
-* `ContinuousLinearMap.isLeast_normwise_backwardError`: the formula of Rigal and Gaches.
+* {forward}`ContinuousLinearMap.isLeast_normwise_backwardError`: the formula of Rigal and Gaches.
 
 ## References
 
 Attributed to J. L. Rigal and J. Gaches. Two special cases are classical:
 
 * J. W. Demmel, notes for Math 221, Lecture 3, dated 10 September 2024, the theorem on the
-  smallest `E` with `(A + E) x' = b`: the case `β = 0` with the Euclidean norm.
-* Y. Saad, *Numerical Methods for Large Eigenvalue Problems*, 2nd edition, SIAM (2011),
+  smallest $`E` with $`(A + E) x' = b`: the case $`\beta = 0` with the Euclidean norm.
+* Y. Saad, _Numerical Methods for Large Eigenvalue Problems_, 2nd edition, SIAM (2011),
   Proposition 3.4 (p. 66): the eigenpair case.
 -/
 
@@ -39,10 +44,12 @@ public section
 
 namespace ContinuousLinearMap
 
-/-- The normwise backward error (Rigal and Gaches): for tolerances `α, β ≥ 0` with
-`α ‖y‖ + β = 0` only when `A y = b`, the least `ε ≥ 0` for which perturbations
-`ΔA` and `Δb` with `‖ΔA‖ ≤ ε α` and `‖Δb‖ ≤ ε β` make `y` an exact solution of
-`(A + ΔA) y = b + Δb` is `‖b - A y‖ / (α ‖y‖ + β)`, read as `0` when `α ‖y‖ + β = 0`. -/
+/-- The normwise backward error (Rigal and Gaches): for tolerances $`\alpha, \beta \ge 0` with
+$`\alpha \|y\| + \beta = 0` only when {lean}`A y = b`, the least $`\varepsilon \ge 0` for which
+perturbations $`\Delta A` and $`\Delta b` with $`\|\Delta A\| \le \varepsilon \alpha` and
+$`\|\Delta b\| \le \varepsilon \beta` make {lean}`y` an exact solution of
+$`(A + \Delta A) y = b + \Delta b` is $`\|b - A y\| / (\alpha \|y\| + \beta)`, read as $`0` when
+$`\alpha \|y\| + \beta = 0`. -/
 theorem isLeast_normwise_backwardError {𝕜 X Y : Type*} [RCLike 𝕜] [SeminormedAddCommGroup X]
     [NormedSpace 𝕜 X] [SeminormedAddCommGroup Y] [NormedSpace 𝕜 Y] (A : X →L[𝕜] Y) (y : X)
     (b : Y) {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hzero : α * ‖y‖ + β = 0 → A y = b) :

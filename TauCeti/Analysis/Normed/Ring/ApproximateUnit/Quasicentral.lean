@@ -16,12 +16,14 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Normed.Ring.Lipschitz
 import TauCeti.Topology.MetricSpace.Equicontinuity
 
+set_option doc.verso true
+
 /-!
 # Quasicentral approximate units in seminormed rings
 
 Let `A` be a (possibly nonunital) seminormed ring equipped with a partial order and
 `I : TwoSidedIdeal A` a two-sided ideal. A proper filter `l : Filter A` eventually supported in
-`{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}` is a *quasicentral approximate unit* of `I` in `A`
+`{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}` is a _quasicentral approximate unit_ of `I` in `A`
 (`TwoSidedIdeal.IsQuasicentralApproximateUnit`) if `e * x → x` and `x * e → x` for every `x ∈ I`,
 and ambient commutators `e * a - a * e → 0` for every `a : A`.
 
@@ -59,8 +61,8 @@ and ambient commutators `e * a - a * e → 0` for every `a : A`.
 
 ## References
 
-* William Arveson, *Notes on extensions of C*-algebras*, Duke Math. J. 44 (1977), 329–355.
-* Bruce Blackadar, *Operator Algebras: Theory of C*-Algebras and von Neumann Algebras*,
+* William Arveson, _Notes on extensions of $`C^*`-algebras_, Duke Math. J. 44 (1977), 329–355.
+* Bruce Blackadar, _Operator Algebras: Theory of $`C^*`-Algebras and von Neumann Algebras_,
   Section II.4.3.
 -/
 
@@ -76,27 +78,27 @@ section Basic
 
 variable {A : Type*} [NonUnitalSeminormedRing A] [PartialOrder A]
 
-/-- A *quasicentral approximate unit* for a two-sided ideal `I` of a seminormed ring `A` with a
-partial order is a proper filter `l` on `A` eventually supported in `{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}`
-such that `e * x → x` and `x * e → x` for every `x ∈ I`, and `e * a - a * e → 0` for every
-`a : A`. -/
+/-- A _quasicentral approximate unit_ for a two-sided ideal {lean}`I` of a seminormed ring {lean}`A`
+with a partial order is a proper filter {lean}`l` on {lean}`A` eventually supported in
+{lean}`{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}` such that $`e \cdot x \to x` and $`x \cdot e \to x` for every
+$`x \in I`, and $`e \cdot a - a \cdot e \to 0` for every $`a : A`. -/
 structure IsQuasicentralApproximateUnit (I : TwoSidedIdeal A) (l : Filter A) : Prop where
-  /-- The filter is proper (`l ≠ ⊥`). -/
+  /-- The filter is proper ($`l \ne \bot`). -/
   protected [neBot : l.NeBot]
-  /-- Elements along `l` eventually lie in `I`. -/
+  /-- Elements along {lean}`l` eventually lie in {lean}`I`. -/
   eventually_mem : ∀ᶠ e in l, e ∈ I
-  /-- Elements along `l` are eventually nonnegative. -/
+  /-- Elements along {lean}`l` are eventually nonnegative. -/
   eventually_nonneg : ∀ᶠ e in l, 0 ≤ e
-  /-- Elements along `l` are eventually contractions (`‖e‖ ≤ 1`). -/
+  /-- Elements along {lean}`l` are eventually contractions ($`\|e\| \le 1`). -/
   eventually_norm : ∀ᶠ e in l, ‖e‖ ≤ 1
-  /-- Left multiplication along `l` approximates every element of `I`. -/
+  /-- Left multiplication along {lean}`l` approximates every element of {lean}`I`. -/
   tendsto_mul_right {x : A} (hx : x ∈ I) : Tendsto (· * x) l (𝓝 x)
-  /-- Right multiplication along `l` approximates every element of `I`. -/
+  /-- Right multiplication along {lean}`l` approximates every element of {lean}`I`. -/
   tendsto_mul_left {x : A} (hx : x ∈ I) : Tendsto (x * ·) l (𝓝 x)
-  /-- Commutators with every element of the ambient ring `A` tend to `0` along `l`. -/
+  /-- Commutators with every element of the ambient ring {lean}`A` tend to $`0` along {lean}`l`. -/
   tendsto_commutator (a : A) : Tendsto (fun e => e * a - a * e) l (𝓝 0)
 
-/-- Explicit conjunction characterization of `TwoSidedIdeal.IsQuasicentralApproximateUnit`. -/
+/-- Explicit conjunction characterization of {name}`TwoSidedIdeal.IsQuasicentralApproximateUnit`. -/
 theorem isQuasicentralApproximateUnit_iff {I : TwoSidedIdeal A} {l : Filter A} :
     I.IsQuasicentralApproximateUnit l ↔
       l.NeBot ∧ (∀ᶠ e in l, e ∈ I ∧ 0 ≤ e ∧ ‖e‖ ≤ 1) ∧
@@ -115,9 +117,9 @@ namespace IsQuasicentralApproximateUnit
 
 variable {I : TwoSidedIdeal A} {l : Filter A}
 
-/-- For a proper filter `l` eventually supported on nonnegative contractions in `I`, commutator
-convergence upgrades left approximation `e * x → x` (`x ∈ I`) to a two-sided quasicentral
-approximate unit, since `x * e = e * x - (e * x - x * e)`. -/
+/-- For a proper filter {lean}`l` eventually supported on nonnegative contractions in {lean}`I`,
+commutator convergence upgrades left approximation $`e \cdot x \to x` ($`x \in I`) to a two-sided
+quasicentral approximate unit, since $`x \cdot e = e \cdot x - (e \cdot x - x \cdot e)`. -/
 theorem of_tendsto_mul_right [l.NeBot] (hmem : ∀ᶠ e in l, e ∈ I)
     (hnonneg : ∀ᶠ e in l, 0 ≤ e) (hnorm : ∀ᶠ e in l, ‖e‖ ≤ 1)
     (hmul : ∀ x ∈ I, Tendsto (· * x) l (𝓝 x))
@@ -131,9 +133,9 @@ theorem of_tendsto_mul_right [l.NeBot] (hmem : ∀ᶠ e in l, e ∈ I)
     simpa only [sub_zero, sub_sub_cancel] using (hmul x hx).sub (hcomm x)
   tendsto_commutator := hcomm
 
-/-- For a proper filter `l` eventually supported on nonnegative contractions in `I`, commutator
-convergence upgrades right approximation `x * e → x` (`x ∈ I`) to a two-sided quasicentral
-approximate unit, since `e * x = (e * x - x * e) + x * e`. -/
+/-- For a proper filter {lean}`l` eventually supported on nonnegative contractions in {lean}`I`,
+commutator convergence upgrades right approximation $`x \cdot e \to x` ($`x \in I`) to a two-sided
+quasicentral approximate unit, since $`e \cdot x = (e \cdot x - x \cdot e) + x \cdot e`. -/
 theorem of_tendsto_mul_left [l.NeBot] (hmem : ∀ᶠ e in l, e ∈ I)
     (hnonneg : ∀ᶠ e in l, 0 ≤ e) (hnorm : ∀ᶠ e in l, ‖e‖ ≤ 1)
     (hmul : ∀ x ∈ I, Tendsto (x * ·) l (𝓝 x))
@@ -147,10 +149,10 @@ theorem of_tendsto_mul_left [l.NeBot] (hmem : ∀ᶠ e in l, e ∈ I)
   tendsto_mul_left hx := hmul _ hx
   tendsto_commutator := hcomm
 
-/-- Dense-subset criterion for `IsQuasicentralApproximateUnit`: for a proper filter `l` eventually
-in `{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}`, checking `e * x → x` on a subset `sI` with
-`(I : Set A) ⊆ closure sI` and `e * a - a * e → 0` on a dense subset `sA` of `A` suffices for
-`I.IsQuasicentralApproximateUnit l`. -/
+/-- Dense-subset criterion for {name}`IsQuasicentralApproximateUnit`: for a proper filter {lean}`l`
+eventually in {lean}`{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}`, checking $`e \cdot x \to x` on a subset {lean}`sI`
+with {lean}`(I : Set A) ⊆ closure sI` and $`e \cdot a - a \cdot e \to 0` on a dense subset
+{lean}`sA` of {lean}`A` suffices for {lean}`I.IsQuasicentralApproximateUnit l`. -/
 theorem of_tendsto_mul_right_of_dense [l.NeBot] (hmem : ∀ᶠ e in l, e ∈ I)
     (hnonneg : ∀ᶠ e in l, 0 ≤ e) (hnorm : ∀ᶠ e in l, ‖e‖ ≤ 1)
     {sI sA : Set A} (hsI : (I : Set A) ⊆ closure sI) (hsA : Dense sA)
@@ -163,10 +165,10 @@ theorem of_tendsto_mul_right_of_dense [l.NeBot] (hmem : ∀ᶠ e in l, e ∈ I)
     (fun a => TauCeti.tendsto_commutator_of_mem_closure (K := 1)
       (hnorm.mono fun _ he => by exact_mod_cast he) hcomm (hsA a))
 
-/-- Dense-subset criterion for `IsQuasicentralApproximateUnit`: for a proper filter `l` eventually
-in `{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}`, checking `x * e → x` on a subset `sI` with
-`(I : Set A) ⊆ closure sI` and `e * a - a * e → 0` on a dense subset `sA` of `A` suffices for
-`I.IsQuasicentralApproximateUnit l`. -/
+/-- Dense-subset criterion for {name}`IsQuasicentralApproximateUnit`: for a proper filter {lean}`l`
+eventually in {lean}`{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}`, checking $`x \cdot e \to x` on a subset {lean}`sI`
+with {lean}`(I : Set A) ⊆ closure sI` and $`e \cdot a - a \cdot e \to 0` on a dense subset
+{lean}`sA` of {lean}`A` suffices for {lean}`I.IsQuasicentralApproximateUnit l`. -/
 theorem of_tendsto_mul_left_of_dense [l.NeBot] (hmem : ∀ᶠ e in l, e ∈ I)
     (hnonneg : ∀ᶠ e in l, 0 ≤ e) (hnorm : ∀ᶠ e in l, ‖e‖ ≤ 1)
     {sI sA : Set A} (hsI : (I : Set A) ⊆ closure sI) (hsA : Dense sA)
@@ -179,11 +181,12 @@ theorem of_tendsto_mul_left_of_dense [l.NeBot] (hmem : ∀ᶠ e in l, e ∈ I)
     (fun a => TauCeti.tendsto_commutator_of_mem_closure (K := 1)
       (hnorm.mono fun _ he => by exact_mod_cast he) hcomm (hsA a))
 
-/-- Quantitative dense-subset criterion for `IsQuasicentralApproximateUnit`: along a proper filter
-`l` on `ι`, if `u : ι → A` is eventually in `{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}` and both
-`‖u i * x - x‖` on a subset `sI` with `(I : Set A) ⊆ closure sI` and `‖u i * a - a * u i‖` on a
-dense subset `sA` are eventually bounded by a function `r : ι → ℝ` tending to `0`, then `l.map u`
-is a quasicentral approximate unit for `I`. -/
+/-- Quantitative dense-subset criterion for {name}`IsQuasicentralApproximateUnit`: along a proper
+filter {lean}`l` on {lean}`ι`, if $`u : \iota \to A` is eventually in
+{lean}`{e ∈ I | 0 ≤ e ∧ ‖e‖ ≤ 1}` and both $`\|u(i) x - x\|` on a subset {lean}`sI` with
+{lean}`(I : Set A) ⊆ closure sI` and $`\|u(i) a - a u(i)\|` on a dense subset {lean}`sA` are
+eventually bounded by a function $`r : \iota \to \mathbb{R}` tending to $`0`, then {lean}`l.map u`
+is a quasicentral approximate unit for {lean}`I`. -/
 theorem of_norm_mul_sub_le_of_dense {ι : Type*} {l : Filter ι} [l.NeBot] {u : ι → A}
     (hmem : ∀ᶠ i in l, u i ∈ I) (hnonneg : ∀ᶠ i in l, 0 ≤ u i) (hnorm : ∀ᶠ i in l, ‖u i‖ ≤ 1)
     {sI sA : Set A} (hsI : (I : Set A) ⊆ closure sI) (hsA : Dense sA)
@@ -201,7 +204,7 @@ theorem of_norm_mul_sub_le_of_dense {ι : Type*} {l : Filter ι} [l.NeBot] {u : 
     rw [tendsto_map'_iff]
     exact squeeze_zero_norm' (hcomm a ha) hr
 
-/-- Elements along a quasicentral approximate unit are eventually contractions in `nnNorm`. -/
+/-- Elements along a quasicentral approximate unit are eventually contractions in {name}`nnNorm`. -/
 theorem eventually_nnNorm (hl : I.IsQuasicentralApproximateUnit l) : ∀ᶠ e in l, ‖e‖₊ ≤ 1 :=
   hl.eventually_norm.mono fun _ he => by exact_mod_cast he
 
@@ -209,7 +212,8 @@ theorem eventually_nnNorm (hl : I.IsQuasicentralApproximateUnit l) : ∀ᶠ e in
 theorem closedBall_mem (hl : I.IsQuasicentralApproximateUnit l) : Metric.closedBall 0 1 ∈ l :=
   hl.eventually_norm.mono fun _ h => mem_closedBall_zero_iff.mpr h
 
-/-- Reversed commutators `a * e - e * a` also tend to `0` along a quasicentral approximate unit. -/
+/-- Reversed commutators $`a \cdot e - e \cdot a` also tend to $`0` along a quasicentral approximate
+unit. -/
 theorem tendsto_commutator_rev (hl : I.IsQuasicentralApproximateUnit l) (a : A) :
     Tendsto (fun e => a * e - e * a) l (𝓝 0) := by
   simpa only [neg_sub, neg_zero] using (hl.tendsto_commutator a).neg
@@ -225,8 +229,8 @@ theorem mono (hl : I.IsQuasicentralApproximateUnit l) {l' : Filter A} (hle : l' 
   tendsto_mul_left hx := (hl.tendsto_mul_left hx).mono_left hle
   tendsto_commutator a := (hl.tendsto_commutator a).mono_left hle
 
-/-- A quasicentral approximate unit for `I` is also a quasicentral approximate unit for its
-topological closure `I.topologicalClosure`. -/
+/-- A quasicentral approximate unit for {lean}`I` is also a quasicentral approximate unit for its
+topological closure {lean}`I.topologicalClosure`. -/
 theorem topologicalClosure (hl : I.IsQuasicentralApproximateUnit l) :
     I.topologicalClosure.IsQuasicentralApproximateUnit l := by
   have := hl.neBot
@@ -236,8 +240,8 @@ theorem topologicalClosure (hl : I.IsQuasicentralApproximateUnit l) :
     (fun _ hx => I.mem_topologicalClosure.mp hx) dense_univ
     (fun _ hx => hl.tendsto_mul_right hx) (fun a _ => hl.tendsto_commutator a)
 
-/-- Along a quasicentral approximate unit of `I`, `e * x → x` uniformly on totally bounded
-subsets of `I.topologicalClosure`. -/
+/-- Along a quasicentral approximate unit of {lean}`I`, $`e \cdot x \to x` uniformly on totally
+bounded subsets of {lean}`I.topologicalClosure`. -/
 theorem tendstoUniformlyOn_mul_right (hl : I.IsQuasicentralApproximateUnit l) {K : Set A}
     (hK : TotallyBounded K) (hKI : K ⊆ I.topologicalClosure) :
     TendstoUniformlyOn (fun e x => e * x) id l K :=
@@ -245,24 +249,24 @@ theorem tendstoUniformlyOn_mul_right (hl : I.IsQuasicentralApproximateUnit l) {K
     (TauCeti.eventually_lipschitzWith_mul_left hl.eventually_nnNorm)
     hK fun _ hx => hl.topologicalClosure.tendsto_mul_right (hKI hx)
 
-/-- Along a quasicentral approximate unit, commutators `e * a - a * e` tend to `0` uniformly on
-every totally bounded subset `K` of `A`. -/
+/-- Along a quasicentral approximate unit, commutators $`e \cdot a - a \cdot e` tend to $`0`
+uniformly on every totally bounded subset {lean}`K` of {lean}`A`. -/
 theorem tendstoUniformlyOn_commutator (hl : I.IsQuasicentralApproximateUnit l) {K : Set A}
     (hK : TotallyBounded K) : TendstoUniformlyOn (fun e a => e * a - a * e) 0 l K :=
   TauCeti.tendstoUniformlyOn_of_lipschitzWith
     (TauCeti.eventually_lipschitzWith_commutator_left hl.eventually_nnNorm)
     hK fun a _ => hl.tendsto_commutator a
 
-/-- Along a quasicentral approximate unit of `I`, `x * e → x` uniformly on totally bounded
-subsets of `I.topologicalClosure`. -/
+/-- Along a quasicentral approximate unit of {lean}`I`, $`x \cdot e \to x` uniformly on totally
+bounded subsets of {lean}`I.topologicalClosure`. -/
 theorem tendstoUniformlyOn_mul_left (hl : I.IsQuasicentralApproximateUnit l) {K : Set A}
     (hK : TotallyBounded K) (hKI : K ⊆ I.topologicalClosure) :
     TendstoUniformlyOn (fun e x => x * e) id l K := by
   simpa only [Pi.sub_def, id_eq, Pi.zero_apply, sub_zero, sub_sub_cancel] using
     (hl.tendstoUniformlyOn_mul_right hK hKI).sub (hl.tendstoUniformlyOn_commutator hK)
 
-/-- Pulling a quasicentral approximate unit of `I` back along `Subtype.val : I → A` produces an
-approximate unit of `I`. -/
+/-- Pulling a quasicentral approximate unit of {lean}`I` back along {lean}`Subtype.val : I → A`
+produces an approximate unit of {lean}`I`. -/
 theorem isApproximateUnit_comap_subtypeVal (hl : I.IsQuasicentralApproximateUnit l) :
     (l.comap (Subtype.val : I → A)).IsApproximateUnit where
   neBot := hl.neBot.comap_of_range_mem (by rw [Subtype.range_coe]; exact hl.eventually_mem)
@@ -275,19 +279,19 @@ theorem isApproximateUnit_comap_subtypeVal (hl : I.IsQuasicentralApproximateUnit
     simpa only [Function.comp_def, MulMemClass.coe_mul] using
       (hl.tendsto_mul_right x.property).comp tendsto_comap
 
-/-- Pulling a quasicentral approximate unit of `I` back along `Subtype.val : I → A` preserves
-eventual nonnegativity. -/
+/-- Pulling a quasicentral approximate unit of {lean}`I` back along {lean}`Subtype.val : I → A`
+preserves eventual nonnegativity. -/
 theorem eventually_nonneg_comap_subtypeVal (hl : I.IsQuasicentralApproximateUnit l) :
     ∀ᶠ e : I in l.comap Subtype.val, 0 ≤ e :=
   (hl.eventually_nonneg.comap _).mono fun _ h => Subtype.coe_le_coe.mp h
 
-/-- Pulling a quasicentral approximate unit of `I` back along `Subtype.val : I → A` preserves
-eventual contractivity (`‖e‖ ≤ 1`). -/
+/-- Pulling a quasicentral approximate unit of {lean}`I` back along {lean}`Subtype.val : I → A`
+preserves eventual contractivity ($`\|e\| \le 1`). -/
 theorem eventually_norm_comap_subtypeVal (hl : I.IsQuasicentralApproximateUnit l) :
     ∀ᶠ e : I in l.comap Subtype.val, ‖e‖ ≤ 1 :=
   (hl.eventually_norm.comap _).mono fun _ h => by rwa [AddSubgroupClass.coe_norm]
 
-/-- Pushing `l.comap (Subtype.val : I → A)` forward to `A` recovers `l`. -/
+/-- Pushing {lean}`l.comap (Subtype.val : I → A)` forward to {lean}`A` recovers {lean}`l`. -/
 theorem map_subtypeVal_comap_subtypeVal (hl : I.IsQuasicentralApproximateUnit l) :
     (l.comap (Subtype.val : I → A)).map Subtype.val = l :=
   map_comap_of_mem (by rw [Subtype.range_coe]; exact hl.eventually_mem)
@@ -299,14 +303,15 @@ theorem eventually_isSelfAdjoint [StarRing A] [StarOrderedRing A]
   hl.eventually_nonneg.mono fun _ => IsSelfAdjoint.of_nonneg
 
 /-- Elements along a quasicentral approximate unit in a star-ordered ring are eventually
-fixed by `star`. -/
+fixed by {name}`star`. -/
 theorem eventually_star_eq [StarRing A] [StarOrderedRing A]
     (hl : I.IsQuasicentralApproximateUnit l) : ∀ᶠ e in l, star e = e :=
   hl.eventually_isSelfAdjoint.mono fun _ => IsSelfAdjoint.star_eq
 
 end IsQuasicentralApproximateUnit
 
-/-- `pure 0` is a quasicentral approximate unit for the zero ideal `⊥`. -/
+/-- {lean}`(pure 0 : Filter A)` is a quasicentral approximate unit for the zero ideal
+{lean}`(⊥ : TwoSidedIdeal A)`. -/
 theorem IsQuasicentralApproximateUnit.bot_pure_zero :
     (⊥ : TwoSidedIdeal A).IsQuasicentralApproximateUnit (pure 0) where
   eventually_mem := by simp
@@ -326,16 +331,18 @@ theorem IsQuasicentralApproximateUnit.bot_pure_zero :
     simpa only [zero_mul, mul_zero, sub_self] using
       tendsto_pure_nhds (fun e : A => e * a - a * e) 0
 
-/-- The only quasicentral approximate unit for the zero ideal `⊥` is `pure 0`. -/
+/-- The only quasicentral approximate unit for the zero ideal {lean}`(⊥ : TwoSidedIdeal A)` is
+{lean}`(pure 0 : Filter A)`. -/
 @[simp]
 theorem isQuasicentralApproximateUnit_bot_iff {l : Filter A} :
     (⊥ : TwoSidedIdeal A).IsQuasicentralApproximateUnit l ↔ l = pure 0 :=
   ⟨fun hl => hl.neBot.eq_pure_iff.mpr (hl.eventually_mem.mono fun _ h => by simpa using h),
    fun h => h ▸ IsQuasicentralApproximateUnit.bot_pure_zero⟩
 
-/-- Pushing a filter `l : Filter I` on a two-sided ideal `I` forward along `Subtype.val` yields a
-quasicentral approximate unit of `I` if and only if `l` is an eventually nonnegative contractive
-approximate unit of `I` along which ambient commutators tend to `0`. -/
+/-- Pushing a filter {lean}`l : Filter I` on a two-sided ideal {lean}`I` forward along
+{name}`Subtype.val` yields a quasicentral approximate unit of {lean}`I` if and only if {lean}`l` is
+an eventually nonnegative contractive approximate unit of {lean}`I` along which ambient commutators
+tend to $`0`. -/
 theorem isQuasicentralApproximateUnit_map_subtypeVal_iff {I : TwoSidedIdeal A} {l : Filter I} :
     I.IsQuasicentralApproximateUnit (l.map (Subtype.val : I → A)) ↔
       l.IsApproximateUnit ∧ (∀ᶠ e : I in l, 0 ≤ e) ∧ (∀ᶠ e : I in l, ‖e‖ ≤ 1) ∧
@@ -357,8 +364,8 @@ theorem isQuasicentralApproximateUnit_map_subtypeVal_iff {I : TwoSidedIdeal A} {
       (fun a => tendsto_map'_iff.mpr (hc a))
 
 /-- In a commutative seminormed ring, pushing an eventually nonnegative contractive approximate unit
-of a two-sided ideal forward along `Subtype.val` automatically yields a quasicentral approximate
-unit. -/
+of a two-sided ideal forward along {name}`Subtype.val` automatically yields a quasicentral
+approximate unit. -/
 theorem _root_.Filter.IsApproximateUnit.isQuasicentralApproximateUnit_map_subtypeVal
     {A : Type*} [NonUnitalSeminormedCommRing A] [PartialOrder A] {I : TwoSidedIdeal A}
     {l : Filter I} (hl : l.IsApproximateUnit) (hnonneg : ∀ᶠ e : I in l, 0 ≤ e)
@@ -368,9 +375,9 @@ theorem _root_.Filter.IsApproximateUnit.isQuasicentralApproximateUnit_map_subtyp
     simp only [mul_comm _ a, sub_self]
     exact tendsto_const_nhds⟩
 
-/-- The image of a quasicentral approximate unit of `I` under a continuous,
-nonnegativity-preserving, unit-ball-contractive dense-range nonunital ring homomorphism `f`
-between partially ordered seminormed rings is a quasicentral approximate unit of `I.map f`. -/
+/-- The image of a quasicentral approximate unit of {lean}`I` under a continuous,
+nonnegativity-preserving, unit-ball-contractive dense-range nonunital ring homomorphism {lean}`f`
+between partially ordered seminormed rings is a quasicentral approximate unit of {lean}`I.map f`. -/
 theorem IsQuasicentralApproximateUnit.map_of_continuous {B F : Type*} [NonUnitalSeminormedRing B]
     [PartialOrder B] [FunLike F A B] [NonUnitalRingHomClass F A B] {I : TwoSidedIdeal A}
     {l : Filter A} (hl : I.IsQuasicentralApproximateUnit l) (f : F) (hfc : Continuous f)
@@ -396,8 +403,8 @@ theorem IsQuasicentralApproximateUnit.map_of_continuous {B F : Type*} [NonUnital
 
 end Basic
 
-/-- In a unital seminormed ring with `0 ≤ 1` and `‖1‖ ≤ 1`, `pure 1` is a quasicentral
-approximate unit for `⊤`. -/
+/-- In a unital seminormed ring with $`0 \le 1` and $`\|1\| \le 1`, {lean}`(pure 1 : Filter A)` is a
+quasicentral approximate unit for {lean}`(⊤ : TwoSidedIdeal A)`. -/
 theorem IsQuasicentralApproximateUnit.top_pure_one {A : Type*} [SeminormedRing A] [PartialOrder A]
     [ZeroLEOneClass A] (hnorm : ‖(1 : A)‖ ≤ 1 := by nontriviality A; simp) :
     (⊤ : TwoSidedIdeal A).IsQuasicentralApproximateUnit (pure 1) where
@@ -414,15 +421,15 @@ section QuasicentralSet
 
 variable {A : Type*} [NonUnitalSeminormedRing A] [PartialOrder A]
 
-/-- Finite-set quasicentral approximation neighborhood of a two-sided ideal `I`: the set of
-contractions `e ∈ I` satisfying `0 ≤ e` in the supplied order that fix `G ⊆ I` on both sides
-within `ε` and commute with `F ⊆ A` within `ε`. -/
+/-- Finite-set quasicentral approximation neighborhood of a two-sided ideal {lean}`I`: the set of
+contractions $`e \in I` satisfying $`0 \le e` in the supplied order that fix $`G \subseteq I` on
+both sides within {lean}`ε` and commute with $`F \subseteq A` within {lean}`ε`. -/
 def quasicentralSet (I : TwoSidedIdeal A) (G : Finset I) (F : Finset A) (ε : ℝ) : Set A :=
   {e : A | e ∈ I ∧ 0 ≤ e ∧ ‖e‖ ≤ 1 ∧
     (∀ x ∈ G, ‖e * (x : A) - x‖ < ε ∧ ‖(x : A) * e - x‖ < ε) ∧
     (∀ a ∈ F, ‖e * a - a * e‖ < ε)}
 
-/-- Explicit membership characterization of `TwoSidedIdeal.quasicentralSet`. -/
+/-- Explicit membership characterization of {name}`TwoSidedIdeal.quasicentralSet`. -/
 @[simp]
 theorem mem_quasicentralSet_iff {I : TwoSidedIdeal A} {G : Finset I} {F : Finset A}
     {ε : ℝ} {e : A} :
@@ -432,7 +439,8 @@ theorem mem_quasicentralSet_iff {I : TwoSidedIdeal A} {G : Finset I} {F : Finset
         (∀ a ∈ F, ‖e * a - a * e‖ < ε) :=
   Iff.rfl
 
-/-- `I.quasicentralSet G F ε` is antitone in `(G, F)` and monotone in `ε`. -/
+/-- {lean}`fun (G : Finset I) (F : Finset A) (ε : ℝ) => I.quasicentralSet G F ε` is antitone in
+$`(G, F)` and monotone in $`\varepsilon`. -/
 theorem quasicentralSet_subset_quasicentralSet (I : TwoSidedIdeal A) {G₁ G₂ : Finset I}
     (hG : G₁ ⊆ G₂) {F₁ F₂ : Finset A} (hF : F₁ ⊆ F₂) {ε₁ ε₂ : ℝ} (hε : ε₂ ≤ ε₁) :
     I.quasicentralSet G₂ F₂ ε₂ ⊆ I.quasicentralSet G₁ F₁ ε₁ := by
@@ -442,8 +450,9 @@ theorem quasicentralSet_subset_quasicentralSet (I : TwoSidedIdeal A) {G₁ G₂ 
     fun x hx => ⟨(h4 x (hG hx)).1.trans_le hε, (h4 x (hG hx)).2.trans_le hε⟩,
     fun a ha => (h5 a (hF ha)).trans_le hε⟩
 
-/-- Filter basis for the intersection of principal filters of finite-set quasicentral
-approximation neighborhoods `I.quasicentralSet G F ε` (`ε > 0`). -/
+/-- Filter basis for the intersection of principal filters of finite-set quasicentral approximation
+neighborhoods {lean}`fun (G : Finset I) (F : Finset A) (ε : ℝ) => I.quasicentralSet G F ε`
+($`\varepsilon > 0`). -/
 theorem hasBasis_iInf_quasicentralSet (I : TwoSidedIdeal A) :
     (⨅ (p : Finset I × Finset A × ℝ) (_ : 0 < p.2.2),
         𝓟 (I.quasicentralSet p.1 p.2.1 p.2.2)).HasBasis
@@ -458,8 +467,9 @@ theorem hasBasis_iInf_quasicentralSet (I : TwoSidedIdeal A) :
     quasicentralSet_subset_quasicentralSet I Finset.subset_union_right
       Finset.subset_union_right (min_le_right _ _)⟩
 
-/-- If every finite-set quasicentral approximation neighborhood `I.quasicentralSet G F ε`
-(`ε > 0`) is nonempty, then their infimum filter is a quasicentral approximate unit of `I`. -/
+/-- If every finite-set quasicentral approximation neighborhood
+{lean}`fun (G : Finset I) (F : Finset A) (ε : ℝ) => I.quasicentralSet G F ε` ($`\varepsilon > 0`) is
+nonempty, then their infimum filter is a quasicentral approximate unit of {lean}`I`. -/
 theorem isQuasicentralApproximateUnit_iInf_quasicentralSet (I : TwoSidedIdeal A)
     (h : ∀ (G : Finset I) (F : Finset A), ∀ ε > 0, (I.quasicentralSet G F ε).Nonempty) :
     I.IsQuasicentralApproximateUnit
@@ -494,11 +504,12 @@ theorem isQuasicentralApproximateUnit_iInf_quasicentralSet (I : TwoSidedIdeal A)
           simpa only [dist_zero_right] using
             (mem_quasicentralSet_iff.mp he).2.2.2.2 a (Finset.mem_singleton_self a) }
 
-/-- Finite-set criterion: `I` admits a quasicentral approximate unit iff for every finite subset
-`G` of `I`, every finite subset `F` of `A`, and every `ε > 0`, the finite-set quasicentral
-approximation neighborhood `I.quasicentralSet G F ε` is nonempty (there exists `e ∈ I` with
-`0 ≤ e` and `‖e‖ ≤ 1` fixing `G` on both sides and commuting with `F` with errors strictly less
-than `ε`). -/
+/-- Finite-set criterion: {lean}`I` admits a quasicentral approximate unit iff for every finite
+subset $`G` of {lean}`I`, every finite subset $`F` of {lean}`A`, and every $`\varepsilon > 0`, the
+finite-set quasicentral approximation neighborhood
+{lean}`fun (G : Finset I) (F : Finset A) (ε : ℝ) => I.quasicentralSet G F ε` is nonempty (there
+exists $`e \in I` with $`0 \le e` and $`\|e\| \le 1` fixing $`G` on both sides and commuting with
+$`F` with errors strictly less than $`\varepsilon`). -/
 theorem exists_isQuasicentralApproximateUnit_iff_forall_finset (I : TwoSidedIdeal A) :
     (∃ l : Filter A, I.IsQuasicentralApproximateUnit l) ↔
       ∀ (G : Finset I) (F : Finset A), ∀ ε > 0, (I.quasicentralSet G F ε).Nonempty := by
@@ -525,9 +536,10 @@ end QuasicentralSet
 
 section Sequential
 
-/-- On a separable seminormed ring `A` with a partial order, a two-sided ideal `I` admits a
-quasicentral approximate unit filter if and only if it admits a sequential quasicentral approximate
-unit `u : ℕ → A` with `u n ∈ I`, `0 ≤ u n`, and `‖u n‖ ≤ 1` for every `n`. -/
+/-- On a separable seminormed ring {lean}`A` with a partial order, a two-sided ideal {lean}`I`
+admits a quasicentral approximate unit filter if and only if it admits a sequential quasicentral
+approximate unit $`u : \mathbb{N} \to A` with $`u n \in I`, $`0 \le u n`, and $`\|u n\| \le 1` for
+every $`n`. -/
 theorem exists_isQuasicentralApproximateUnit_iff_exists_seq {A : Type*} [NonUnitalSeminormedRing A]
     [PartialOrder A] [TopologicalSpace.SeparableSpace A] (I : TwoSidedIdeal A) :
     (∃ l : Filter A, I.IsQuasicentralApproximateUnit l) ↔

@@ -13,68 +13,77 @@ public import TauCeti.Analysis.Normed.Operator.SNumbers.MaxDifference
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Analysis.Normed.Operator.SNumbers.Compact
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # s-numbers against entropy numbers
 
-Over `ℝ` or `ℂ`, the entropy numbers of a bounded operator `T : E →L[𝕜] F` bound its Gelfand,
-Kolmogorov, approximation and Hilbert numbers from above, up to an explicit factor:
+Over $`\mathbb{R}` or $`\mathbb{C}`, the entropy numbers of a bounded operator $`T`, a continuous
+$`\Bbbk`-linear map from $`E` to $`F`, bound its Gelfand, Kolmogorov, approximation and Hilbert
+numbers from above, up to an explicit factor:
 
-* `cₙ(T) ≤ (n + 1) eₙ(T)` and `dₙ(T) ≤ (n + 1) eₙ(T)` on all seminormed spaces;
-* `c_{2^n}(T) ≤ 2 eₙ(T)` and `d_{2^n}(T) ≤ eₙ(T)` on all seminormed spaces, the latter over any
-  densely normed field;
-* `aₙ(T) ≤ 2 eₙ(T)` between inner product spaces;
-* `hₙ(T) ≤ 2 eₙ(T)` on all seminormed spaces;
-* `aₙ(T) ≤ 2e (n + 1) eₙ(T)` on all seminormed spaces, and hence `sₙ(T) ≤ 2e (n + 1) eₙ(T)` for
-  every s-number sequence `s`.
+* $`c_n(T) \le (n + 1) e_n(T)` and $`d_n(T) \le (n + 1) e_n(T)` on all seminormed spaces;
+* $`c_{2^n}(T) \le 2 e_n(T)` and $`d_{2^n}(T) \le e_n(T)` on all seminormed spaces, the latter over
+  any densely normed field;
+* $`a_n(T) \le 2 e_n(T)` between inner product spaces;
+* $`h_n(T) \le 2 e_n(T)` on all seminormed spaces;
+* $`a_n(T) \le 2e (n + 1) e_n(T)` on all seminormed spaces, and hence
+  $`s_n(T) \le 2e (n + 1) e_n(T)` for every s-number sequence $`s`.
 
-The first pair rests on *triangular families*. If `γ < dₙ(T)`, there are `x₀, …, xₙ` in the closed
-unit ball such that each `T xⱼ` keeps distance more than `γ` from the span of the earlier images
-`T xₖ`, `k < j`; if `γ < cₙ(T)`, there are moreover functionals `ρ₀, …, ρₙ` of norm at most one with
-`|ρⱼ (T xⱼ)| > γ` and `ρᵢ (T xⱼ) = 0` for `i < j`. For any such family, the `2 ^ (n + 1)` sign
-averages `(n + 1)⁻¹ ∑ₖ ±xₖ` lie in the unit ball and their images are `2γ / (n + 1)`-separated, so
-no `2 ^ n` balls of radius below `γ / (n + 1)` cover `T(B_E)`.
+The first pair rests on _triangular families_. If $`\gamma < d_n(T)`, there are $`x_0, \ldots, x_n`
+in the closed unit ball such that each $`T x_j` keeps distance more than $`\gamma` from the span of
+the earlier images $`T x_k`, $`k < j`; if $`\gamma < c_n(T)`, there are moreover functionals
+$`\rho_0, \ldots, \rho_n` of norm at most one with $`|\rho_j (T x_j)| > \gamma` and
+$`\rho_i (T x_j) = 0` for $`i < j`. For any such family, the $`2^{n + 1}` sign averages
+$`(n + 1)^{-1} \sum_k \pm x_k` lie in the unit ball and their images are
+$`2\gamma / (n + 1)`-separated, so no $`2^n` balls of radius below $`\gamma / (n + 1)` cover
+$`T(B_E)`.
 
-The dyadic pair applies the covering estimates `c_k(T) ≤ 2ε` and `d_k(T) ≤ ε` of
-`TauCeti.Analysis.Normed.Operator.SNumbers.Compact` to the covers of `T(B_E)` by `2 ^ n` balls
-that define the entropy numbers.
+The dyadic pair applies the covering estimates $`c_k(T) \le 2\varepsilon` and
+$`d_k(T) \le \varepsilon` of {module}`TauCeti.Analysis.Normed.Operator.SNumbers.Compact` to the
+covers of $`T(B_E)` by $`2^n` balls that define the entropy numbers.
 
 The bounds for approximation and Hilbert numbers are proved in
-`TauCeti.Analysis.Normed.Operator.SNumbers.Entropy.Hilbert`, which this file re-exports: below
-`aₙ(T)`, the scalar factorization `B ∘L T ∘L A = c • id` through contractions combines with the
-ideal inequality for entropy numbers and the lower bound `1 / 2 ≤ eₙ(id)`. The Hilbert numbers
-inherit the bound from their compressions. Chaining `hₙ(T) ≤ 2 eₙ(T)` with the maximal difference
-theorem `aₙ(T) ≤ e (n + 1) hₙ(T)` and the bound `sₙ(T) ≤ aₙ(T)` gives the last pair.
+{module}`TauCeti.Analysis.Normed.Operator.SNumbers.Entropy.Hilbert`, which this file re-exports:
+below $`a_n(T)`, the scalar factorization $`B \circ T \circ A = c \cdot \operatorname{id}` through
+contractions combines with the ideal inequality for entropy numbers and the lower bound
+$`1 / 2 \le e_n(id)`. The Hilbert numbers inherit the bound from their compressions. Chaining
+$`h_n(T) \le 2 e_n(T)` with the maximal difference theorem $`a_n(T) \le e (n + 1) h_n(T)` and the
+bound $`s_n(T) \le a_n(T)` gives the last pair.
 
 ## Main declarations
 
-* `ContinuousLinearMap.le_mul_entropyNumber_of_forall_le_norm_add`: a triangular family in the
-  unit ball with gap `γ` gives `γ ≤ (n + 1) eₙ(T)`.
-* `ContinuousLinearMap.exists_flag_of_lt_kolmogorovNumber`,
-  `ContinuousLinearMap.exists_flag_of_lt_gelfandNumber`: triangular families below `dₙ(T)` and
-  `cₙ(T)`.
-* `ContinuousLinearMap.kolmogorovNumber_le_mul_entropyNumber`,
-  `ContinuousLinearMap.gelfandNumber_le_mul_entropyNumber`: `dₙ(T), cₙ(T) ≤ (n + 1) eₙ(T)`.
-* `ContinuousLinearMap.kolmogorovNumber_two_pow_le_entropyNumber`,
-  `ContinuousLinearMap.gelfandNumber_two_pow_le_two_mul_entropyNumber`: `d_{2^n}(T) ≤ eₙ(T)` and
-  `c_{2^n}(T) ≤ 2 eₙ(T)`.
-* `ContinuousLinearMap.singularValue_le_two_mul_entropyNumber`: `aₙ(T) ≤ 2 eₙ(T)` between inner
-  product spaces, and `ContinuousLinearMap.hilbertNumber_le_two_mul_entropyNumber`:
-  `hₙ(T) ≤ 2 eₙ(T)`, from `Entropy.Hilbert`.
-* `ContinuousLinearMap.singularValue_le_two_exp_mul_entropyNumber`: `aₙ(T) ≤ 2e (n + 1) eₙ(T)`.
-* `TauCeti.SNumbers.IsSNumberSequence.le_two_exp_mul_entropyNumber`: every s-number sequence
-  satisfies `sₙ(T) ≤ 2e (n + 1) eₙ(T)`.
+* {forward}`ContinuousLinearMap.le_mul_entropyNumber_of_forall_le_norm_add`: a triangular family in
+  the unit ball with gap $`\gamma` gives $`\gamma \le (n + 1) e_n(T)`.
+* {forward}`ContinuousLinearMap.exists_flag_of_lt_kolmogorovNumber`,
+  {forward}`ContinuousLinearMap.exists_flag_of_lt_gelfandNumber`: triangular families below
+  $`d_n(T)` and $`c_n(T)`.
+* {forward}`ContinuousLinearMap.kolmogorovNumber_le_mul_entropyNumber`,
+  {forward}`ContinuousLinearMap.gelfandNumber_le_mul_entropyNumber`:
+  $`d_n(T), c_n(T) \le (n + 1) e_n(T)`.
+* {forward}`ContinuousLinearMap.kolmogorovNumber_two_pow_le_entropyNumber`,
+  {forward}`ContinuousLinearMap.gelfandNumber_two_pow_le_two_mul_entropyNumber`:
+  $`d_{2^n}(T) \le e_n(T)` and $`c_{2^n}(T) \le 2 e_n(T)`.
+* {name}`ContinuousLinearMap.singularValue_le_two_mul_entropyNumber`: $`a_n(T) \le 2 e_n(T)` between
+  inner product spaces, and {name}`ContinuousLinearMap.hilbertNumber_le_two_mul_entropyNumber`:
+  $`h_n(T) \le 2 e_n(T)`, from {module}`TauCeti.Analysis.Normed.Operator.SNumbers.Entropy.Hilbert`.
+* {forward}`ContinuousLinearMap.singularValue_le_two_exp_mul_entropyNumber`:
+  $`a_n(T) \le 2e (n + 1) e_n(T)`.
+* {forward}`TauCeti.SNumbers.IsSNumberSequence.le_two_exp_mul_entropyNumber`: every s-number
+  sequence satisfies $`s_n(T) \le 2e (n + 1) e_n(T)`.
 
 ## References
 
-* A. Pietsch, *Operator Ideals*, North-Holland Mathematical Library 20, North-Holland (1980),
+* A. Pietsch, _Operator Ideals_, North-Holland Mathematical Library 20, North-Holland (1980),
   12.3.2 for the Gelfand and Kolmogorov bounds, and Chapter 12 for the dyadic comparisons.
-* B. Carl and I. Stephani, *Entropy, Compactness and the Approximation of Operators*, Cambridge
+* B. Carl and I. Stephani, _Entropy, Compactness and the Approximation of Operators_, Cambridge
   Tracts in Mathematics 98, Cambridge University Press (1990), Chapter 2.
-* M. Ullrich, *On bounds between all s-numbers and widths of convex sets*, arXiv:2608.05024
+* M. Ullrich, _On bounds between all s-numbers and widths of convex sets_, arXiv:2608.05024
   (2026), for the bound of every s-number sequence by the entropy numbers.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `SNumbers/EntropyBounds.lean`: an earlier Lean formalization of these comparisons.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  file SNumbers/EntropyBounds.lean: an earlier Lean formalization of these comparisons.
 -/
 
 public section
@@ -90,7 +99,7 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- The separation step for sign averages of a triangular family: for two distinct sign vectors,
-the coefficient at the last index where they differ has norm `2`, and the earlier terms lie in the
+the coefficient at the last index where they differ has norm $`2`, and the earlier terms lie in the
 span of the earlier images. -/
 private theorem two_mul_le_norm_sum_smul_sub {ι : Type*} [Fintype ι] [LinearOrder ι]
     {T : E →L[𝕜] F} {x : ι → E} {γ : ℝ}
@@ -122,10 +131,10 @@ private theorem two_mul_le_norm_sum_smul_sub {ι : Type*} [Fintype ι] [LinearOr
   gcongr
   exact hγ j _ (S.smul_mem _ hr)
 
-/-- **Triangular families bound entropy numbers.** Let `x` be a family in the closed unit ball,
-indexed by a finite linear order with `n + 1` elements, such that each `T (x j)` keeps norm at least
-`γ` after adding any vector of the span of the earlier images `T (x k)`, `k < j`. Then
-`γ ≤ (n + 1) eₙ(T)`. -/
+/-- *Triangular families bound entropy numbers.* Let {lean}`x` be a family in the closed unit ball,
+indexed by a finite linear order with $`n + 1` elements, such that each $`T(x(j))` keeps norm at
+least {lean}`γ` after adding any vector of the span of the earlier images $`T(x(k))`, $`k < j`. Then
+$`\gamma \le (n + 1) e_n(T)`. -/
 theorem le_mul_entropyNumber_of_forall_le_norm_add {ι : Type*} [Fintype ι] [LinearOrder ι]
     {T : E →L[𝕜] F} {n : ℕ} (hι : Fintype.card ι = n + 1) {x : ι → E} (hx : ∀ i, ‖x i‖ ≤ 1)
     {γ : ℝ} (hγ : ∀ j, ∀ w ∈ Submodule.span 𝕜 ((T ∘ x) '' Iio j), γ ≤ ‖T (x j) + w‖) :
@@ -164,9 +173,9 @@ theorem le_mul_entropyNumber_of_forall_le_norm_add {ι : Type*} [Fintype ι] [Li
   rw [mul_div_assoc, mul_div_cancel_left₀ _ two_ne_zero, div_le_iff₀ hn] at hbound
   linarith
 
-/-- **Triangular families below Kolmogorov numbers.** If `γ < dₙ(T)`, there are vectors
-`x 0, …, x n` in the closed unit ball such that each `T (x j)` keeps norm more than `γ` after adding
-any vector of the span of the earlier images `T (x k)`, `k < j`. -/
+/-- *Triangular families below Kolmogorov numbers.* If $`\gamma < d_n(T)`, there are vectors
+$`x 0, \ldots, x n` in the closed unit ball such that each $`T(x(j))` keeps norm more than {lean}`γ`
+after adding any vector of the span of the earlier images $`T(x(k))`, $`k < j`. -/
 theorem exists_flag_of_lt_kolmogorovNumber {T : E →L[𝕜] F} {n : ℕ} {γ : ℝ}
     (hγ : γ < T.kolmogorovNumber n) :
     ∃ x : Fin (n + 1) → E, (∀ j, ‖x j‖ ≤ 1) ∧
@@ -194,9 +203,10 @@ theorem exists_flag_of_lt_kolmogorovNumber {T : E →L[𝕜] F} {n : ℕ} {γ : 
       exact Submodule.Quotient.norm_mk_le V _
   exact ⟨x, fun j ↦ (hx j).1, fun j ↦ by simpa only [image_comp] using (hx j).2⟩
 
-/-- **Triangular families below Gelfand numbers.** If `γ < cₙ(T)`, there are vectors
-`x 0, …, x n` in the closed unit ball and functionals `ρ 0, …, ρ n` on `F` of norm at most one
-with `γ < ‖ρ j (T (x j))‖` and `ρ i (T (x j)) = 0` for `i < j`. -/
+/-- *Triangular families below Gelfand numbers.* If $`\gamma < c_n(T)`, there are vectors
+$`x 0, \ldots, x n` in the closed unit ball and functionals $`\rho 0, \ldots, \rho n` on {lean}`F`
+of norm at most one with $`\gamma < \|\rho j (T (x j))\|` and $`\rho(i)(T(x(j))) = 0` for $`i < j`.
+-/
 theorem exists_flag_of_lt_gelfandNumber {T : E →L[𝕜] F} {n : ℕ} {γ : ℝ}
     (hγ : γ < T.gelfandNumber n) :
     ∃ (x : Fin (n + 1) → E) (ρ : Fin (n + 1) → StrongDual 𝕜 F), (∀ j, ‖x j‖ ≤ 1) ∧
@@ -229,7 +239,7 @@ theorem exists_flag_of_lt_gelfandNumber {T : E →L[𝕜] F} {n : ℕ} {γ : ℝ
   refine ⟨fun j ↦ (p j).1, fun j ↦ (p j).2, fun j ↦ (hp j).1, fun j ↦ (hp j).2.1,
     fun j ↦ (hp j).2.2.1, fun i j hij ↦ (hp j).2.2.2 (p i) ⟨i, hij, rfl⟩⟩
 
-/-- **Kolmogorov numbers against entropy numbers.** `dₙ(T) ≤ (n + 1) eₙ(T)`. -/
+/-- *Kolmogorov numbers against entropy numbers.* $`d_n(T) \le (n + 1) e_n(T)`. -/
 theorem kolmogorovNumber_le_mul_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
     T.kolmogorovNumber n ≤ (n + 1) * T.entropyNumber n := by
   rw [← NNReal.coe_le_coe]
@@ -238,7 +248,7 @@ theorem kolmogorovNumber_le_mul_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
   exact_mod_cast le_mul_entropyNumber_of_forall_le_norm_add (Fintype.card_fin _) hx
     fun j w hw ↦ (hγx j w hw).le
 
-/-- **Gelfand numbers against entropy numbers.** `cₙ(T) ≤ (n + 1) eₙ(T)`. -/
+/-- *Gelfand numbers against entropy numbers.* $`c_n(T) \le (n + 1) e_n(T)`. -/
 theorem gelfandNumber_le_mul_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
     T.gelfandNumber n ≤ (n + 1) * T.entropyNumber n := by
   rw [← NNReal.coe_le_coe]
@@ -257,7 +267,7 @@ theorem gelfandNumber_le_mul_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
     _ = ‖ρ j (T (x j) + w)‖ := by rw [map_add, hρw, add_zero]
     _ ≤ ‖T (x j) + w‖ := (ρ j).le_of_opNorm_le (hρ j) _ |>.trans_eq (one_mul _)
 
-/-- **Gelfand numbers below entropy numbers.** `c_{2^n}(T) ≤ 2 eₙ(T)`. -/
+/-- *Gelfand numbers below entropy numbers.* $`c_{2^n}(T) \le 2 e_n(T)`. -/
 theorem gelfandNumber_two_pow_le_two_mul_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
     T.gelfandNumber (2 ^ n) ≤ 2 * T.entropyNumber n := by
   refine le_of_forall_gt_imp_ge_of_dense fun a ha ↦ ?_
@@ -266,8 +276,8 @@ theorem gelfandNumber_two_pow_le_two_mul_entropyNumber (T : E →L[𝕜] F) (n :
   obtain ⟨N, hcard, hN⟩ := exists_isCover_of_entropyNumber_lt ha'
   exact (T.gelfandNumber_le_two_mul_of_isCover hcard hN).trans_eq (mul_div_cancel₀ _ two_ne_zero)
 
-/-- **Approximation numbers against entropy numbers.** `aₙ(T) ≤ 2e (n + 1) eₙ(T)` for every
-bounded operator `T` between seminormed spaces over `ℝ` or `ℂ`. -/
+/-- *Approximation numbers against entropy numbers.* $`a_n(T) \le 2e (n + 1) e_n(T)` for every
+bounded operator {lean}`T` between seminormed spaces over $`\mathbb{R}` or $`\mathbb{C}`. -/
 theorem singularValue_le_two_exp_mul_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
     (T.singularValue n : ℝ) ≤ 2 * Real.exp 1 * ((n : ℝ) + 1) * T.entropyNumber n := by
   calc (T.singularValue n : ℝ) ≤ Real.exp 1 * ((n : ℝ) + 1) * T.hilbertNumber n :=
@@ -284,8 +294,8 @@ namespace ContinuousLinearMap
 variable {𝕜 E F : Type*} [DenselyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Kolmogorov numbers below entropy numbers.** Over a densely normed field,
-`d_{2^n}(T) ≤ eₙ(T)`. -/
+/-- *Kolmogorov numbers below entropy numbers.* Over a densely normed field,
+$`d_{2^n}(T) \le e_n(T)`. -/
 theorem kolmogorovNumber_two_pow_le_entropyNumber (T : E →L[𝕜] F) (n : ℕ) :
     T.kolmogorovNumber (2 ^ n) ≤ T.entropyNumber n :=
   le_of_forall_gt_imp_ge_of_dense fun _ ha ↦
@@ -299,8 +309,9 @@ namespace TauCeti.SNumbers.IsSNumberSequence
 variable {𝕜 : Type u} [RCLike 𝕜] {s : SNumberFamily 𝕜} {X Y : Type u}
   [NormedAddCommGroup X] [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- **Entropy numbers bound every s-number sequence.** Over `ℝ` or `ℂ`, every s-number sequence
-`s` satisfies `sₙ(T) ≤ 2e (n + 1) eₙ(T)` for every bounded operator `T` and every `n`. -/
+/-- *Entropy numbers bound every s-number sequence.* Over $`\mathbb{R}` or $`\mathbb{C}`, every
+s-number sequence $`s` satisfies $`s_n(T) \le 2e (n + 1) e_n(T)` for every bounded operator
+{lean}`T` and every {lean}`n`. -/
 theorem le_two_exp_mul_entropyNumber (hs : IsSNumberSequence s) (T : X →L[𝕜] Y) (n : ℕ) :
     (s T n : ℝ) ≤ 2 * Real.exp 1 * ((n : ℝ) + 1) * T.entropyNumber n :=
   (NNReal.coe_le_coe.mpr (hs.le_singularValue T n)).trans

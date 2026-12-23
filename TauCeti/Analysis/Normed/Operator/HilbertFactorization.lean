@@ -14,45 +14,53 @@ import TauCeti.Analysis.InnerProductSpace.Parseval
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.RCLike.Finsupp
 import TauCeti.Analysis.RCLike.SesquilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorization through a Hilbert space
 
-A bounded operator `T : X → Y` between normed spaces *factors through a Hilbert space with cost
-at most `C`* (`ContinuousLinearMap.FactorsThroughHilbert T C`) if `T = S ∘ R` for bounded
-operators `R : X → H` and `S : H → Y` through some Hilbert space `H` with `‖S‖ ‖R‖ ≤ C`.
+A bounded operator $`T : X \to Y` between normed spaces *factors through a Hilbert space with cost
+at most $`C`* ({forward}`ContinuousLinearMap.FactorsThroughHilbert` of $`T` and $`C`) if
+$`T = S \circ R` for bounded operators $`R : X \to H` and $`S : H \to Y` through some Hilbert space
+$`H` with $`\|S\| \|R\| \le C`.
 
-For a Banach target `Y` and a finite cost `C : ℝ≥0` this is decided by a quadratic test on pairs
-of finite families (`ContinuousLinearMap.factorsThroughHilbert_iff`): `T` factors with cost at
-most `C` exactly when `∑ⱼ |f yⱼ|² ≤ ∑ᵢ |f xᵢ|²` for every functional `f` implies
-`∑ⱼ ‖T yⱼ‖² ≤ C² ∑ᵢ ‖xᵢ‖²`. In particular the universe of the Hilbert space does not matter there
-(`ContinuousLinearMap.FactorsThroughHilbert.of_comp_eq`).
+For a Banach target $`Y` and a finite cost $`C : \mathbb{R}\ge0` this is decided by a quadratic test
+on pairs of finite families ({forward}`ContinuousLinearMap.factorsThroughHilbert_iff`): $`T` factors
+with cost at most $`C` exactly when $`\sum_j |f(y_j)|^2 \le \sum_i |f(x_i)|^2` for every functional
+$`f` implies $`\sum_j \|T(y_j)\|^2 \le C^2 \sum_i \|x_i\|^2`. In particular the universe of the
+Hilbert space does not matter there
+({forward}`ContinuousLinearMap.FactorsThroughHilbert.of_comp_eq`).
 
-Necessity (`ContinuousLinearMap.FactorsThroughHilbert.sum_norm_sq_le`) tests the hypothesis on
-the functionals `⟪e, R ·⟫` for an orthonormal basis `e` of the span of the `R yⱼ`
-(`TauCeti.sum_norm_sq_le_of_forall_sum_norm_inner_sq_le`). For sufficiency, the sandwich theorem
-`TauCeti.exists_linearMap_sandwich_iff` gives a linear functional `L` on the span of the
-functions `f ↦ |f x|²` on the dual with `‖T x‖² ≤ L |· x|² ≤ C² ‖x‖²`. Polarization turns `L` into
-a positive semidefinite Hermitian form on `X`, the Hilbert space `H` is the completion of `X` for
-this form, and `S` is the extension of `T` from the dense image of `X`.
+Necessity ({forward}`ContinuousLinearMap.FactorsThroughHilbert.sum_norm_sq_le`) tests the hypothesis
+on the functionals $`\langle e, R(\cdot)\rangle` for an orthonormal basis $`e` of the span of the
+$`R y_j` ({name}`TauCeti.sum_norm_sq_le_of_forall_sum_norm_inner_sq_le`). For sufficiency, the
+sandwich theorem {name}`TauCeti.exists_linearMap_sandwich_iff` gives a linear functional $`L` on the
+span of the functions $`f \mapsto |f(x)|^2` on the dual with
+$`\|T(x)\|^2 \le L(|\cdot\,(x)|^2) \le C^2 \|x\|^2`. Polarization turns $`L` into a positive
+semidefinite Hermitian form on $`X`, the Hilbert space $`H` is the completion of $`X` for this form,
+and $`S` is the extension of $`T` from the dense image of $`X`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.FactorsThroughHilbert`: factorization through a Hilbert space with
-  cost at most `C`.
-* `ContinuousLinearMap.factorsThroughHilbert_def`, `ContinuousLinearMap.FactorsThroughHilbert.intro`
-  and `ContinuousLinearMap.FactorsThroughHilbert.mono`: unfolding, introduction and monotonicity in
-  the cost.
-* `ContinuousLinearMap.FactorsThroughHilbert.sum_norm_sq_le`: for a finite cost the quadratic test
-  is necessary.
-* `ContinuousLinearMap.factorsThroughHilbert_iff`: for a Banach target and a finite cost it is
-  also sufficient.
-* `ContinuousLinearMap.FactorsThroughHilbert.of_comp_eq`: for a Banach target and a finite cost, a
-  factorization through a Hilbert space in any universe gives `FactorsThroughHilbert`.
+* {forward}`ContinuousLinearMap.FactorsThroughHilbert`: factorization through a Hilbert space with
+  cost at most $`C`.
+* {forward}`ContinuousLinearMap.factorsThroughHilbert_def`,
+  {forward}`ContinuousLinearMap.FactorsThroughHilbert.intro` and
+  {forward}`ContinuousLinearMap.FactorsThroughHilbert.mono`: unfolding, introduction and
+  monotonicity in the cost.
+* {forward}`ContinuousLinearMap.FactorsThroughHilbert.sum_norm_sq_le`: for a finite cost the
+  quadratic test is necessary.
+* {forward}`ContinuousLinearMap.factorsThroughHilbert_iff`: for a Banach target and a finite cost it
+  is also sufficient.
+* {forward}`ContinuousLinearMap.FactorsThroughHilbert.of_comp_eq`: for a Banach target and a finite
+  cost, a factorization through a Hilbert space in any universe gives
+  {forward (full := ContinuousLinearMap.FactorsThroughHilbert)}`FactorsThroughHilbert`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Vol. II,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. II,
   Section 7.3.a, pp. 89–94.
 * S. Kwapień, *Isomorphic characterizations of inner product spaces by orthogonal series with
   vector valued coefficients*, Studia Math. 44 (1972).
@@ -72,39 +80,39 @@ namespace ContinuousLinearMap
 variable {𝕜 : Type*} [RCLike 𝕜] {X : Type v} {Y : Type*} [SeminormedAddCommGroup X]
   [NormedSpace 𝕜 X] [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- `T` factors through a Hilbert space with cost at most `C`: `T = S ∘ R` for bounded operators
-`R : X → H` and `S : H → Y` through a Hilbert space `H` with `‖S‖ ‖R‖ ≤ C`. The Hilbert space is
-taken in the universe of `X` for definiteness. For a Banach target `Y` and a finite cost, a
-factorization through a Hilbert space in any universe also gives this predicate
-(`ContinuousLinearMap.FactorsThroughHilbert.of_comp_eq`). -/
+/-- {lean}`T` factors through a Hilbert space with cost at most {lean}`C`: $`T = S \circ R` for
+bounded operators $`R : X \to H` and $`S : H \to Y` through a Hilbert space $`H` with
+$`\|S\| \|R\| \le C`. The Hilbert space is taken in the universe of {lean}`X` for definiteness. For
+a Banach target {lean}`Y` and a finite cost, a factorization through a Hilbert space in any universe
+also gives this predicate ({forward}`ContinuousLinearMap.FactorsThroughHilbert.of_comp_eq`). -/
 def FactorsThroughHilbert (T : X →L[𝕜] Y) (C : ℝ≥0∞) : Prop :=
   ∃ (H : Type v) (_ : NormedAddCommGroup H) (_ : InnerProductSpace 𝕜 H) (_ : CompleteSpace H)
     (R : X →L[𝕜] H) (S : H →L[𝕜] Y), S.comp R = T ∧ ‖S‖ₑ * ‖R‖ₑ ≤ C
 
-/-- Unfolding `ContinuousLinearMap.FactorsThroughHilbert`, for any cost `C : ℝ≥0∞` and any
-normed target. -/
+/-- Unfolding {name}`ContinuousLinearMap.FactorsThroughHilbert`, for any cost
+$`C : \mathbb{R}\ge0\infty` and any normed target. -/
 theorem factorsThroughHilbert_def {T : X →L[𝕜] Y} {C : ℝ≥0∞} :
     T.FactorsThroughHilbert C ↔ ∃ (H : Type v) (_ : NormedAddCommGroup H)
       (_ : InnerProductSpace 𝕜 H) (_ : CompleteSpace H) (R : X →L[𝕜] H) (S : H →L[𝕜] Y),
       S.comp R = T ∧ ‖S‖ₑ * ‖R‖ₑ ≤ C :=
   Iff.rfl
 
-/-- A factorization `T = S ∘ R` through a Hilbert space `H` in the universe of `X` with
-`‖S‖ ‖R‖ ≤ C` witnesses `T.FactorsThroughHilbert C`. -/
+/-- A factorization $`T = S \circ R` through a Hilbert space {lean}`H` in the universe of {lean}`X`
+with $`\|S\| \|R\| \le C` witnesses {lean}`T.FactorsThroughHilbert C`. -/
 theorem FactorsThroughHilbert.intro {H : Type v} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     [CompleteSpace H] {T : X →L[𝕜] Y} {C : ℝ≥0∞} (R : X →L[𝕜] H) (S : H →L[𝕜] Y)
     (hT : S.comp R = T) (hC : ‖S‖ₑ * ‖R‖ₑ ≤ C) : T.FactorsThroughHilbert C :=
   ⟨H, inferInstance, inferInstance, inferInstance, R, S, hT, hC⟩
 
-/-- Hilbert factorization with cost at most `C` gives Hilbert factorization with any larger
+/-- Hilbert factorization with cost at most {lean}`C` gives Hilbert factorization with any larger
 cost. -/
 theorem FactorsThroughHilbert.mono {T : X →L[𝕜] Y} {C C' : ℝ≥0∞}
     (hT : T.FactorsThroughHilbert C) (hC : C ≤ C') : T.FactorsThroughHilbert C' := by
   obtain ⟨H, _, _, _, R, S, hSR, hcost⟩ := hT
   exact .intro R S hSR (hcost.trans hC)
 
-/-- The quadratic test for an explicit factorization `S ∘ R` through a Hilbert space `H` in any
-universe. -/
+/-- The quadratic test for an explicit factorization $`S \circ R` through a Hilbert space {lean}`H`
+in any universe. -/
 private lemma sum_norm_sq_comp_le {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
     (R : X →L[𝕜] H) (S : H →L[𝕜] Y) {C : ℝ≥0} (hSR : ‖S‖ₑ * ‖R‖ₑ ≤ C) {ι κ : Type*}
     [Fintype ι] [Fintype κ] (x : ι → X) (y : κ → X)
@@ -128,9 +136,10 @@ private lemma sum_norm_sq_comp_le {H : Type*} [NormedAddCommGroup H] [InnerProdu
         mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (by positivity) hSR' 2)
           (Finset.sum_nonneg fun i _ ↦ by positivity)
 
-/-- **The quadratic test is necessary for Hilbert factorization.** If `T` factors through a
-Hilbert space with finite cost at most `C : ℝ≥0` and `∑ⱼ |f yⱼ|² ≤ ∑ᵢ |f xᵢ|²` for every
-functional `f`, then `∑ⱼ ‖T yⱼ‖² ≤ C² ∑ᵢ ‖xᵢ‖²`. -/
+/-- *The quadratic test is necessary for Hilbert factorization.* If {lean}`T` factors through a
+Hilbert space with finite cost at most $`C : \mathbb{R}\ge0` and
+$`\sum_j |f(y_j)|^2 \le \sum_i |f(x_i)|^2` for every functional $`f`, then
+$`\sum_j \|T(y_j)\|^2 \le C^2 \sum_i \|x_i\|^2`. -/
 theorem FactorsThroughHilbert.sum_norm_sq_le {T : X →L[𝕜] Y} {C : ℝ≥0}
     (hT : T.FactorsThroughHilbert C) {ι κ : Type*} [Fintype ι] [Fintype κ] (x : ι → X)
     (y : κ → X) (hxy : ∀ f : StrongDual 𝕜 X, ∑ j, ‖f (y j)‖ ^ 2 ≤ ∑ i, ‖f (x i)‖ ^ 2) :
@@ -138,8 +147,9 @@ theorem FactorsThroughHilbert.sum_norm_sq_le {T : X →L[𝕜] Y} {C : ℝ≥0}
   obtain ⟨H, _, _, _, R, S, rfl, hSR⟩ := hT
   exact sum_norm_sq_comp_le R S hSR x y hxy
 
-/-- A copy of `X` on which the proof of `ContinuousLinearMap.factorsThroughHilbert_iff` places the
-Hilbert seminorm of the interpolating form. -/
+/-- A copy of {lean}`X` on which the proof of
+{forward}`ContinuousLinearMap.factorsThroughHilbert_iff` places the Hilbert seminorm of the
+interpolating form. -/
 private def Carrier (X : Type v) : Type v := X
 
 /-- The quadratic test for finite tuples gives the same inequality for nonnegative combinations
@@ -168,8 +178,9 @@ private lemma sum_le_of_test {T : X →L[𝕜] Y} {C : ℝ≥0}
   rw [Finsupp.mul_sum]
   exact Finsupp.sum_congr fun z _ ↦ by ring
 
-/-- **The interpolating functional.** Under the quadratic test, some linear functional `L` on the
-real span of the functions `f ↦ ‖f z‖²` on the dual satisfies `‖T z‖² ≤ L ‖· z‖² ≤ C² ‖z‖²`. -/
+/-- *The interpolating functional.* Under the quadratic test, some linear functional $`L` on the
+real span of the functions $`f \mapsto \|f(z)\|^2` on the dual satisfies
+$`\|T(z)\|^2 \le L(\|\cdot\,(z)\|^2) \le C^2 \|z\|^2`. -/
 private lemma exists_linearMap_sq_le {T : X →L[𝕜] Y} {C : ℝ≥0}
     (htest : ∀ (k l : ℕ) (x : Fin k → X) (y : Fin l → X),
       (∀ f : StrongDual 𝕜 X, ∑ j, ‖f (y j)‖ ^ 2 ≤ ∑ i, ‖f (x i)‖ ^ 2) →
@@ -193,9 +204,11 @@ private lemma exists_linearMap_sq_le {T : X →L[𝕜] Y} {C : ℝ≥0}
       simpa [Finsupp.sum, qv, q] using congrArg (fun v : V ↦ (v : StrongDual 𝕜 X → ℝ) f) hab
   exact ⟨L, fun z ↦ ⟨hLlow z, hLup z⟩⟩
 
-/-- **Completion of a dominating form.** For an operator `T` into a Banach space, if a Hermitian
-sesquilinear form `a` on `X` satisfies `‖T x‖² ≤ re (a x x) ≤ C² ‖x‖²`, then `T` factors through
-the completion of `X` for the seminorm `√(re (a x x))` with cost at most `C`. -/
+/-- *Completion of a dominating form.* For an operator {lean}`T` into a Banach space, if a Hermitian
+sesquilinear form {lean}`a` on {lean}`X` satisfies
+$`\|T(x)\|^2 \le \operatorname{re}(a(x, x)) \le C^2 \|x\|^2`, then {lean}`T` factors through the
+completion of {lean}`X` for the seminorm $`\sqrt{\operatorname{re}(a(x, x))}` with cost at most
+{lean}`C`. -/
 private lemma factorsThroughHilbert_of_isSymm [CompleteSpace Y] (T : X →L[𝕜] Y) (C : ℝ≥0)
     (a : X →ₗ⋆[𝕜] X →ₗ[𝕜] 𝕜) (ha : a.IsSymm)
     (hlow : ∀ x, ‖T x‖ ^ 2 ≤ re (a x x)) (hup : ∀ x, re (a x x) ≤ (C : ℝ) ^ 2 * ‖x‖ ^ 2) :
@@ -242,10 +255,10 @@ private lemma factorsThroughHilbert_of_isSymm [CompleteSpace Y] (T : X →L[𝕜
     exact TauCeti.enorm_mul_enorm_le_coe_iff.2 <| by
       simpa using mul_le_mul hS hR (norm_nonneg _) zero_le_one
 
-/-- **Hilbert factorization by a quadratic test.** A bounded operator into a Banach space factors
-through a Hilbert space with finite cost at most `C : ℝ≥0` exactly when, for all finite families
-`x` and `y`,
-`∑ⱼ |f yⱼ|² ≤ ∑ᵢ |f xᵢ|²` for every functional `f` implies `∑ⱼ ‖T yⱼ‖² ≤ C² ∑ᵢ ‖xᵢ‖²`. -/
+/-- *Hilbert factorization by a quadratic test.* A bounded operator into a Banach space factors
+through a Hilbert space with finite cost at most $`C : \mathbb{R}\ge0` exactly when, for all finite
+families $`x` and $`y`, $`\sum_j |f(y_j)|^2 \le \sum_i |f(x_i)|^2` for every functional $`f` implies
+$`\sum_j \|T(y_j)\|^2 \le C^2 \sum_i \|x_i\|^2`. -/
 theorem factorsThroughHilbert_iff [CompleteSpace Y] (T : X →L[𝕜] Y) (C : ℝ≥0) :
     T.FactorsThroughHilbert C ↔ ∀ (k l : ℕ) (x : Fin k → X) (y : Fin l → X),
       (∀ f : StrongDual 𝕜 X, ∑ j, ‖f (y j)‖ ^ 2 ≤ ∑ i, ‖f (x i)‖ ^ 2) →
@@ -257,9 +270,9 @@ theorem factorsThroughHilbert_iff [CompleteSpace Y] (T : X →L[𝕜] Y) (C : �
     exact factorsThroughHilbert_of_isSymm T C a ha
       (fun x ↦ (h_re x).symm ▸ (hL x).1) fun x ↦ (h_re x).symm ▸ (hL x).2⟩
 
-/-- **Hilbert factorization in any universe.** For a Banach target and a finite cost `C : ℝ≥0`,
-a factorization `T = S ∘ R` through a Hilbert space `H` in any universe with `‖S‖ ‖R‖ ≤ C`
-witnesses `T.FactorsThroughHilbert C`. -/
+/-- *Hilbert factorization in any universe.* For a Banach target and a finite cost
+$`C : \mathbb{R}\ge0`, a factorization $`T = S \circ R` through a Hilbert space {lean}`H` in any
+universe with $`\|S\| \|R\| \le C` witnesses {lean}`T.FactorsThroughHilbert C`. -/
 theorem FactorsThroughHilbert.of_comp_eq [CompleteSpace Y] {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace 𝕜 H] {T : X →L[𝕜] Y} {C : ℝ≥0} (R : X →L[𝕜] H) (S : H →L[𝕜] Y)
     (hT : S.comp R = T) (hC : ‖S‖ₑ * ‖R‖ₑ ≤ C) : T.FactorsThroughHilbert C :=

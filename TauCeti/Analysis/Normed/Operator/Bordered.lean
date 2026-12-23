@@ -11,23 +11,29 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.Normed.Operator.Splitting.Family
 import TauCeti.LinearAlgebra.LinearMap.Bordered
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block borderings of a family of operators
 
-Let `T x : E →L[𝕜] F` be a family of operators between normed spaces, and border each `T x` by a
-fixed vector `c : F` and a fixed functional `ℓ : E →L[𝕜] 𝕜` to the block map
-`(e, w) ↦ (T x e + w • c, ℓ e)` from `E × 𝕜` to `F × 𝕜`. The bordered family is continuous
-wherever `T` is. When `T x₀` is an operator between Banach spaces with kernel the line through
-`v` and range the kernel of a functional `φ`, and `ℓ v = 1` and `φ c = 1`, the block map of `T x₀`
-is bijective (`LinearMap.bijective_coprod_smulRight_prod`), hence invertible by the open mapping
-theorem, and so the block map of `T x` stays invertible for `x` near `x₀`. For a family of
-Fredholm operators this is a kernel chart of the determinant line valid near `x₀`.
+Let $`T(x)`, continuous $`\mathbb{k}`-linear maps from $`E` to $`F`, be a family of operators
+between normed spaces, and border each $`T(x)` by a fixed vector $`c : F` and a fixed continuous
+linear functional $`\mathcal{l} : E \to \mathbb{k}` to the block map
+$`(e, w) \mapsto (T x e + w \cdot c, \mathcal{l} e)` from $`E \times \mathbb{k}` to
+$`F \times \mathbb{k}`. The bordered family is continuous wherever $`T`
+is. When $`T x_0` is an operator between Banach spaces with kernel the line through $`v` and range
+the kernel of a functional $`\varphi`, and $`\mathcal{l} v = 1` and $`\varphi c = 1`, the block map
+of $`T x_0` is bijective ({name}`LinearMap.bijective_coprod_smulRight_prod`), hence invertible by
+the open mapping theorem, and so the block map of $`T(x)` stays invertible for $`x` near $`x_0`. For
+a family of Fredholm operators this is a kernel chart of the determinant line valid near $`x_0`.
 
 ## Main results
 
-* `ContinuousAt.coprod_smulRight_prod`: the bordered family is continuous at `x₀` when `T` is.
-* `ContinuousAt.eventually_isInvertible_coprod_smulRight_prod`: near an operator with
+* {forward}`ContinuousAt.coprod_smulRight_prod`: the bordered family is continuous at $`x_0` when
+  $`T` is.
+* {forward}`ContinuousAt.eventually_isInvertible_coprod_smulRight_prod`: near an operator with
   one-dimensional kernel and cokernel, the block bordering is invertible.
 -/
 
@@ -38,8 +44,9 @@ open LinearMap (ker range)
 variable {𝕜 E F X : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace X] {T : X → E →L[𝕜] F} {x₀ : X}
 
-/-- **Continuity of a block bordering.** If `T` is continuous at `x₀`, then so is the block
-bordering `x ↦ ((e, w) ↦ (T x e + w • c, ℓ e))` by a fixed vector `c` and functional `ℓ`. -/
+/-- *Continuity of a block bordering.* If {lean}`T` is continuous at {lean}`x₀`, then so is the
+block bordering $`x \mapsto ((e, w) \mapsto (T x e + w \cdot c, \mathcal{l} e))` by a fixed vector
+{lean}`c` and functional {lean}`ℓ`. -/
 theorem ContinuousAt.coprod_smulRight_prod (hT : ContinuousAt T x₀) (c : F)
     (ℓ : StrongDual 𝕜 E) :
     ContinuousAt (fun x ↦ ((T x).coprod ((ContinuousLinearMap.id 𝕜 𝕜).smulRight c)).prod
@@ -49,10 +56,11 @@ theorem ContinuousAt.coprod_smulRight_prod (hT : ContinuousAt T x₀) (c : F)
       (continuousAt_const (y := (ContinuousLinearMap.id 𝕜 𝕜).smulRight c))).prodMk
       (continuousAt_const (y := ℓ ∘L ContinuousLinearMap.fst 𝕜 E 𝕜)))
 
-/-- **Bordered kernel charts near an operator with one-dimensional kernel and cokernel.** Let
-`T x₀` be an operator between Banach spaces with kernel the line through `v` and range the kernel
-of `φ`, and let `ℓ v = 1` and `φ c = 1`. For a family `T` continuous at `x₀`, the block bordering
-`(e, w) ↦ (T x e + w • c, ℓ e)` is invertible for every `x` near `x₀`. -/
+/-- *Bordered kernel charts near an operator with one-dimensional kernel and cokernel.* Let
+{lean}`T x₀` be an operator between Banach spaces with kernel the line through {lean}`v` and range
+the kernel of {lean}`φ`, and let {lean}`ℓ v = 1` and {lean}`φ c = 1`. For a family {lean}`T`
+continuous at {lean}`x₀`, the block bordering $`(e, w) \mapsto (T x e + w \cdot c, \mathcal{l} e)`
+is invertible for every $`x` near {lean}`x₀`. -/
 theorem ContinuousAt.eventually_isInvertible_coprod_smulRight_prod [CompleteSpace 𝕜]
     [CompleteSpace E] [CompleteSpace F] (hT : ContinuousAt T x₀) {v : E}
     (hker : ker (T x₀ : E →ₗ[𝕜] F) = 𝕜 ∙ v) {φ : StrongDual 𝕜 F}

@@ -7,52 +7,59 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.RingOpNorm
 import Mathlib.Topology.Baire.CompleteMetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform boundedness over Tate rings
 
-Mathlib proves the Banach–Steinhaus theorem (`banach_steinhaus`) for continuous semilinear maps
-over a nontrivially normed field via barrelled locally convex spaces. For modules over a general
-Tate normed ring (`TauCeti.NormedRing.IsTate`), the locally convex machinery does not apply,
-because the scalar ring need not be a field. Instead, the Baire category theorem on the complete
-pseudometrizable domain produces an open ball on which the family is uniformly bounded by an
-integer constant, and rescaling into that ball by powers of a multiplicative pseudo-uniformiser
-converts that local constant bound into a global operator-norm bound.
+Mathlib proves the Banach–Steinhaus theorem
+({forward (full := TauCeti.NormedRing.IsTate.banach_steinhaus)}`banach_steinhaus`) for continuous
+semilinear maps over a nontrivially normed field via barrelled locally convex spaces. For modules
+over a general Tate normed ring ({name}`TauCeti.NormedRing.IsTate`), the locally convex machinery
+does not apply, because the scalar ring need not be a field. Instead, the Baire category theorem on
+the complete pseudometrizable domain produces an open ball on which the family is uniformly bounded
+by an integer constant, and rescaling into that ball by powers of a multiplicative
+pseudo-uniformiser converts that local constant bound into a global operator-norm bound.
 
 This file establishes:
-* the **Banach–Steinhaus theorem** (`TauCeti.NormedRing.IsTate.banach_steinhaus`) for pointwise
-  bounded families of continuous linear maps from a complete seminormed module over a Tate ring;
+* the *Banach–Steinhaus theorem* ({forward}`TauCeti.NormedRing.IsTate.banach_steinhaus`) for
+  pointwise bounded families of continuous linear maps from a complete seminormed module over a Tate
+  ring;
 * continuity and operator-norm bounds for pointwise limits of continuous linear maps along a
-  filter (`LinearMap.continuous_of_tendsto_of_pointwise_bounded`,
-  `LinearMap.continuous_of_tendsto_of_isCountablyGenerated`,
-  `ContinuousLinearMap.ofTendstoOfPointwiseBounded`,
-  `ContinuousLinearMap.ofTendstoOfIsCountablyGenerated`, and
-  `ContinuousLinearMap.ringOpNorm_le_of_tendsto`).
+  filter ({forward}`LinearMap.continuous_of_tendsto_of_pointwise_bounded`,
+  {forward}`LinearMap.continuous_of_tendsto_of_isCountablyGenerated`,
+  {forward}`ContinuousLinearMap.ofTendstoOfPointwiseBounded`,
+  {forward}`ContinuousLinearMap.ofTendstoOfIsCountablyGenerated`, and
+  {forward}`ContinuousLinearMap.ringOpNorm_le_of_tendsto`).
 
 No commutativity or ultrametric hypothesis on the Tate ring is required in this file.
 
 ## Main results
 
-* `TauCeti.NormedRing.IsTate.banach_steinhaus`: a pointwise bounded family of continuous linear
-  maps from a complete seminormed module over a Tate ring is uniformly bounded in operator norm.
-* `ContinuousLinearMap.ofTendstoOfPointwiseBounded`,
-  `ContinuousLinearMap.ofTendstoOfIsCountablyGenerated`:
+* {forward}`TauCeti.NormedRing.IsTate.banach_steinhaus`: a pointwise bounded family of continuous
+  linear maps from a complete seminormed module over a Tate ring is uniformly bounded in operator
+  norm.
+* {forward}`ContinuousLinearMap.ofTendstoOfPointwiseBounded`,
+  {forward}`ContinuousLinearMap.ofTendstoOfIsCountablyGenerated`:
   pointwise limits of continuous linear maps from a complete seminormed module over a Tate ring
   are continuous linear maps when the family is pointwise bounded or the filter is countably
   generated (in particular, for sequences).
 
-The pointwise-limit constructors follow `continuousLinearMapOfTendsto` in
-`Mathlib/Analysis/LocallyConvex/Barrelled.lean` and
-`ContinuousLinearMap.ofTendstoOfBoundedRange` in
-`Mathlib/Analysis/Normed/Operator/Completeness.lean`, using `linearMapOfTendsto` and a
-uniform-boundedness continuity proof.
+The pointwise-limit constructors follow
+{name (scope := "Mathlib.Analysis.LocallyConvex.Barrelled")}`continuousLinearMapOfTendsto` in
+{module -checked}`Mathlib.Analysis.LocallyConvex.Barrelled` and
+{name (scope := "Mathlib.Analysis.Normed.Operator.Completeness")}`ContinuousLinearMap.ofTendstoOfBoundedRange`
+in {module -checked}`Mathlib.Analysis.Normed.Operator.Completeness`, using
+{name}`linearMapOfTendsto` and a uniform-boundedness continuity proof.
 
 ## References
 
-* K. Buzzard, *The Analytic Continuation of p-adic Modular Forms* (eigenbook), §2.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* K. Buzzard, _The Analytic Continuation of p-adic Modular Forms_ (eigenbook), §2.
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
-* P. Schneider, *Nonarchimedean Functional Analysis*, Springer, 2002, Proposition 6.2.
+* P. Schneider, _Nonarchimedean Functional Analysis_, Springer, 2002, Proposition 6.2.
 -/
 
 public section
@@ -68,9 +75,9 @@ variable {R E F : Type*} [SeminormedRing R] [IsTate R]
   [SeminormedAddCommGroup E] [Module R E] [IsBoundedSMul R E]
   [SeminormedAddCommGroup F] [Module R F] [IsBoundedSMul R F]
 
-/-- **Banach–Steinhaus theorem (Uniform Boundedness Principle) over a Tate ring.**
-If a family `g : ι → E →L[R] F` of continuous linear maps from a complete seminormed module `E`
-over a Tate ring `R` is pointwise bounded, then the operator norms `‖g i‖` are uniformly
+/-- *Banach–Steinhaus theorem (Uniform Boundedness Principle) over a Tate ring.* If a family
+{lean}`g : ι → E →L[R] F` of continuous linear maps from a complete seminormed module {lean}`E` over
+a Tate ring {lean}`R` is pointwise bounded, then the operator norms $`\|g i\|` are uniformly
 bounded. -/
 theorem banach_steinhaus [CompleteSpace E] {ι : Type*} (g : ι → E →L[R] F)
     (h : ∀ x : E, ∃ C : ℝ, ∀ i : ι, ‖g i x‖ ≤ C) :
@@ -99,9 +106,9 @@ theorem banach_steinhaus [CompleteSpace E] {ι : Type*} (g : ι → E →L[R] F)
     _ ≤ n + n := add_le_add hx1 hx0
     _ = 2 * n := by ring
 
-/-- Pointwise form of `TauCeti.NormedRing.IsTate.banach_steinhaus`: a pointwise bounded family of
-continuous linear maps from a complete seminormed module over a Tate ring satisfies a uniform
-linear bound `‖g i x‖ ≤ C * ‖x‖` with `C > 0`. -/
+/-- Pointwise form of {name}`TauCeti.NormedRing.IsTate.banach_steinhaus`: a pointwise bounded family
+of continuous linear maps from a complete seminormed module over a Tate ring satisfies a uniform
+linear bound $`\|g(i)(x)\| \le C \cdot \|x\|` with $`C > 0`. -/
 theorem banach_steinhaus_bound [CompleteSpace E] {ι : Type*} (g : ι → E →L[R] F)
     (h : ∀ x : E, ∃ C : ℝ, ∀ i : ι, ‖g i x‖ ≤ C) :
     ∃ C > 0, ∀ (i : ι) (x : E), ‖g i x‖ ≤ C * ‖x‖ := by
@@ -119,9 +126,9 @@ variable {R E F : Type*} [SeminormedRing R] [TauCeti.NormedRing.IsTate R]
   [SeminormedAddCommGroup E] [Module R E] [IsBoundedSMul R E]
   [SeminormedAddCommGroup F] [Module R F] [IsBoundedSMul R F]
 
-/-- If a family `g : α → E →L[R] F` of continuous linear maps on a complete seminormed module over
-a Tate ring is pointwise bounded and converges pointwise along a nontrivial filter `l` to a linear
-map `f`, then `f` is continuous. -/
+/-- If a family {lean}`g : α → E →L[R] F` of continuous linear maps on a complete seminormed module
+over a Tate ring is pointwise bounded and converges pointwise along a nontrivial filter {lean}`l` to
+a linear map {lean}`f`, then {lean}`f` is continuous. -/
 theorem continuous_of_tendsto_of_pointwise_bounded [CompleteSpace E] {α : Type*} {l : Filter α}
     [l.NeBot] (f : E →ₗ[R] F) (g : α → E →L[R] F)
     (hf : ∀ x : E, Tendsto (fun a ↦ g a x) l (𝓝 (f x)))
@@ -131,9 +138,10 @@ theorem continuous_of_tendsto_of_pointwise_bounded [CompleteSpace E] {α : Type*
   refine AddMonoidHomClass.continuous_of_bound f C fun x ↦ ?_
   exact le_of_tendsto (hf x).norm (Eventually.of_forall fun a ↦ hC a x)
 
-/-- If a family `g : α → E →L[R] F` of continuous linear maps on a complete seminormed module over
-a Tate ring converges pointwise along a countably generated nontrivial filter `l` (for instance, a
-sequence along `atTop`) to a linear map `f`, then `f` is continuous. -/
+/-- If a family {lean}`g : α → E →L[R] F` of continuous linear maps on a complete seminormed module
+over a Tate ring converges pointwise along a countably generated nontrivial filter {lean}`l` (for
+instance, a sequence along {name}`atTop`) to a linear map {lean}`f`, then {lean}`f` is continuous.
+-/
 theorem continuous_of_tendsto_of_isCountablyGenerated [CompleteSpace E] {α : Type*} {l : Filter α}
     [l.IsCountablyGenerated] [l.NeBot] (f : E →ₗ[R] F) (g : α → E →L[R] F)
     (hf : ∀ x : E, Tendsto (fun a ↦ g a x) l (𝓝 (f x))) :
@@ -154,8 +162,8 @@ section Seminormed
 
 variable [SeminormedAddCommGroup F] [Module R F] [IsBoundedSMul R F]
 
-/-- If a family `g : α → E →L[R] F` converges pointwise to `f : E →L[R] F` along a nontrivial
-filter `l` and eventually satisfies `‖g a‖ ≤ C`, then `‖f‖ ≤ C`. -/
+/-- If a family {lean}`g : α → E →L[R] F` converges pointwise to {lean}`f : E →L[R] F` along a
+nontrivial filter {lean}`l` and eventually satisfies $`\|g a\| \le C`, then $`\|f\| \le C`. -/
 theorem ringOpNorm_le_of_tendsto {α : Type*} {l : Filter α} [l.NeBot]
     (f : E →L[R] F) (g : α → E →L[R] F) {C : ℝ}
     (hf : ∀ x : E, Tendsto (fun a ↦ g a x) l (𝓝 (f x)))

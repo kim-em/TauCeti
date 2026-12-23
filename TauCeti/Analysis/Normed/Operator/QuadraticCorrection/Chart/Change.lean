@@ -7,61 +7,67 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Chart.Basic
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.FrameChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Charts of a Lyapunov–Schmidt reduction: the count of overlapping charts and the total count
 
-The solutions seen by a chart of a Lyapunov–Schmidt reduction (`TauCeti.chartSolutions`) are, in
-the uniqueness ball, the configurations at the zeros of its reduced section, and two charts that
-see the same solutions, the first parametrizing them injectively and the second with a readout,
-have corresponding zero sets (`TauCeti.chartSolutions_eq_image`,
-`TauCeti.bijOn_of_chartSolutions_eq`, in
-`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Chart.Basic`). This file turns these laws into
-statements about the oriented counts of solutions, the local degrees of the reduced sections.
+The solutions seen by a chart of a Lyapunov–Schmidt reduction ({name}`TauCeti.chartSolutions`) are,
+in the uniqueness ball, the configurations at the zeros of its reduced section, and two charts that
+see the same solutions, the first parametrizing them injectively and the second with a readout, have
+corresponding zero sets ({name}`TauCeti.chartSolutions_eq_image`,
+{name}`TauCeti.bijOn_of_chartSolutions_eq`, in
+{module}`TauCeti.Analysis.Normed.Operator.QuadraticCorrection.Chart.Basic`). This file turns these
+laws into statements about the oriented counts of solutions, the local degrees of the reduced
+sections.
 
-**Overlaps.** If the two reduced sections of charts that see the same solutions are related near
-the zeros by `F₂ (φ p) = T p (F₁ p)` for a change of frame `T` of the obstruction space, where
-`φ = π₂ ∘ Ψ₁ (·, x₁ ·)` is the change of parameters, the two charts count their solutions with
-local degrees differing by the common orientation sign of `det φ' · det T`
-(`TauCeti.HomologicalOrientation.localDegree_restrict_eq_sign_mul_of_chartSolutions_eq`), and with
-the same local degree when the change preserves orientations
-(`TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_chartSolutions_eq`): different chart
-images of one solution are neither omitted nor counted twice.
+*Overlaps.* If the two reduced sections of charts that see the same solutions are related near the
+zeros by $`F_2(\varphi(p)) = T(p, F_1(p))` for a change of frame $`T` of the obstruction space,
+where $`\varphi = \pi_2 \circ \Psi_1 (\cdot, x_1 \cdot)` is the change of parameters, the two charts
+count their solutions with local degrees differing by the common orientation sign of
+$`\det \varphi' \cdot \det T`
+({forward}`TauCeti.HomologicalOrientation.localDegree_restrict_eq_sign_mul_of_chartSolutions_eq`),
+and with the same local degree when the change preserves orientations
+({forward}`TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_chartSolutions_eq`): different
+chart images of one solution are neither omitted nor counted twice.
 
-**The total count.** If finitely many charts that parametrize their solutions injectively see
-pairwise disjoint sets of solutions whose union is a finite set `S`, and the local index of each
-zero is the value of a sign function `σ` at its solution, then the local degrees of the charts
-add up to `∑_{z ∈ S} σ z`
-(`TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_of_chartSolutions`). This is the
-form in which the oriented count of the solutions of the full equation is assembled from inverse
-charts.
+*The total count.* If finitely many charts that parametrize their solutions injectively see pairwise
+disjoint sets of solutions whose union is a finite set $`S`, and the local index of each zero is the
+value of a sign function $`\sigma` at its solution, then the local degrees of the charts add up to
+$`\sum_{z \in S} \sigma z`
+({forward}`TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_of_chartSolutions`). This
+is the form in which the oriented count of the solutions of the full equation is assembled from
+inverse charts.
 
-**Overlapping charts.** Inverse charts built around different approximate solutions may see the
-same solution. Without disjointness, the local degrees of finitely many charts add up to the sum
-over `S` of `σ`, each solution weighted by the number of charts that see it
-(`TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_ncard_mul_of_chartSolutions`), so
-the plain sum counts a solution seen by two charts twice. Shrinking the parameter sets to open
+*Overlapping charts.* Inverse charts built around different approximate solutions may see the same
+solution. Without disjointness, the local degrees of finitely many charts add up to the sum over
+$`S` of $`\sigma`, each solution weighted by the number of charts that see it
+({forward}`TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_ncard_mul_of_chartSolutions`),
+so the plain sum counts a solution seen by two charts twice. Shrinking the parameter sets to open
 subsets over which every solution is seen by exactly one chart removes the overcount: the local
-degrees over the shrunk parameter sets add up to `∑_{z ∈ S} σ z`
-(`TauCeti.HomologicalOrientation.exists_le_sum_localDegree_restrict_eq_sum_of_chartSolutions`).
+degrees over the shrunk parameter sets add up to $`\sum_{z \in S} \sigma z`
+({forward}`TauCeti.HomologicalOrientation.exists_le_sum_localDegree_restrict_eq_sum_of_chartSolutions`).
 
 ## Main results
 
-* `TauCeti.HomologicalOrientation.localDegree_restrict_eq_sign_mul_of_chartSolutions_eq`,
-  `TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_chartSolutions_eq`: two charts that
-  see the same solutions give the same count, up to the orientation sign of the change of chart.
-* `TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_of_chartSolutions`: the total
-  count of finitely many charts that see disjoint sets of solutions.
-* `TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_ncard_mul_of_chartSolutions`:
+* {forward}`TauCeti.HomologicalOrientation.localDegree_restrict_eq_sign_mul_of_chartSolutions_eq`,
+  {forward}`TauCeti.HomologicalOrientation.localDegree_restrict_eq_of_chartSolutions_eq`: two charts
+  that see the same solutions give the same count, up to the orientation sign of the change of
+  chart.
+* {forward}`TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_of_chartSolutions`: the
+  total count of finitely many charts that see disjoint sets of solutions.
+* {forward}`TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_ncard_mul_of_chartSolutions`:
   the total count of finitely many overlapping charts, with multiplicities.
-* `TauCeti.HomologicalOrientation.exists_le_sum_localDegree_restrict_eq_sum_of_chartSolutions`:
+* {forward}`TauCeti.HomologicalOrientation.exists_le_sum_localDegree_restrict_eq_sum_of_chartSolutions`:
   overlapping charts shrink to charts that count every solution once.
 
 ## References
 
-* C. H. Taubes, *Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions*,
+* C. H. Taubes, _Gr ⇒ SW: From pseudo-holomorphic curves to Seiberg–Witten solutions_,
   J. Differential Geom. 51 (1999), 203–334.
-* C. H. Taubes, *GR = SW: counting curves and connections*, J. Differential Geom. 52 (1999),
+* C. H. Taubes, _GR = SW: counting curves and connections_, J. Differential Geom. 52 (1999),
   453–609.
 -/
 
@@ -94,13 +100,14 @@ variable {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {π₂ : Z → E} {φ : C(E, E)} {φ' : E → E →L[ℝ] E} {T : E → V →L[ℝ] V}
 
 include hV hE in
-/-- **Two charts that see the same solutions give the same count, up to the orientation sign of
-the change of chart.** In the situation of `TauCeti.bijOn_of_chartSolutions_eq`, with parameters in
-a finite-dimensional space `E` and obstructions in a space `V` of the same dimension, suppose that
-`F₁` has finitely many zeros in `U₁` and that near each of them `F₂ (φ p) = T p (F₁ p)` for a change
-of frame `T` continuous there, with `φ` strictly differentiable with derivative `φ' p` and
-`sign (det (φ' p) · det (T p)) = s ≠ 0`. Then the local degree of `F₂` on `U₂` at `0` is `s` times
-that of `F₁` on `U₁`. -/
+/-- *Two charts that see the same solutions give the same count, up to the orientation sign of the
+change of chart.* In the situation of {name}`TauCeti.bijOn_of_chartSolutions_eq`, with parameters in
+a finite-dimensional space {lean}`E` and obstructions in a space {lean}`V` of the same dimension,
+suppose that {lean}`F₁` has finitely many zeros in {lean}`U₁` and that near each of them
+$`F_2(\varphi(p)) = T(p, F_1(p))` for a change of frame {lean}`T` continuous there, with {lean}`φ`
+strictly differentiable with derivative $`\varphi' p` and
+$`\operatorname{sign}(\det(\varphi'(p)) \cdot \det(T(p))) = s \ne 0`. Then the local degree of
+{lean}`F₂` on {lean}`U₂` at $`0` is {lean}`s` times that of {lean}`F₁` on {lean}`U₁`. -/
 theorem localDegree_restrict_eq_sign_mul_of_chartSolutions_eq {C₁ L₁ C₂ L₂ : ℝ≥0} {δ₁ δ₂ : ℝ}
     {s : SignType}
     (hDQ₁ : ∀ p y, D₁ p (Q₁ p y) = y) (hQ₁ : ∀ p y, ‖Q₁ p y‖ ≤ C₁ * ‖y‖)
@@ -129,10 +136,10 @@ theorem localDegree_restrict_eq_sign_mul_of_chartSolutions_eq {C₁ L₁ C₂ L�
       hinj₁ hπ₂ hφ) hφ' hrel hT hs hsign
 
 include hV hE in
-/-- **Two charts that see the same solutions give the same count.** In the situation of
-`TauCeti.HomologicalOrientation.localDegree_restrict_eq_sign_mul_of_chartSolutions_eq`, if the
-change of chart preserves orientations at every zero, `det (φ' p) · det (T p) > 0`, then `F₁` on
-`U₁` and `F₂` on `U₂` have the same local degree at `0`. -/
+/-- *Two charts that see the same solutions give the same count.* In the situation of
+{name}`TauCeti.HomologicalOrientation.localDegree_restrict_eq_sign_mul_of_chartSolutions_eq`, if the
+change of chart preserves orientations at every zero, $`\det(\varphi'(p)) \cdot \det(T(p)) > 0`,
+then {lean}`F₁` on {lean}`U₁` and {lean}`F₂` on {lean}`U₂` have the same local degree at $`0`. -/
 theorem localDegree_restrict_eq_of_chartSolutions_eq {C₁ L₁ C₂ L₂ : ℝ≥0} {δ₁ δ₂ : ℝ}
     (hDQ₁ : ∀ p y, D₁ p (Q₁ p y) = y) (hQ₁ : ∀ p y, ‖Q₁ p y‖ ≤ C₁ * ‖y‖)
     (hN₁ : ∀ p, ∀ x ∈ closedBall (0 : X₁) δ₁, ∀ y ∈ closedBall (0 : X₁) δ₁,
@@ -175,13 +182,13 @@ variable {E V : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensio
   {S : Finset Z} {σ : Z → ℤ}
 
 include hV hE in
-/-- **The total count of finitely many charts.** Let finitely many charts `i` of Lyapunov–Schmidt
-reductions, with corrections `x i p` in uniqueness balls of radius `r i ≤ δ i`,
-`C i L i r i < 1`, and reduced sections `F i`, see pairwise disjoint sets of solutions whose union
-is the finite set `S`. Let each chart parametrize its solutions injectively,
-`p ↦ Ψ i p (x i p)` on the zeros of `F i` in `U i`, and let the local index of each zero be the
-value at its solution of a sign function `σ`. Then the local degrees of
-the charts add up to `∑_{z ∈ S} σ z`: no solution is omitted or counted twice. -/
+/-- *The total count of finitely many charts.* Let finitely many charts $`i` of Lyapunov–Schmidt
+reductions, with corrections $`x(i, p)` in uniqueness balls of radius $`r i \le \delta i`,
+$`C_i L_i r_i < 1`, and reduced sections $`F(i)`, see pairwise disjoint sets of solutions whose
+union is the finite set {lean}`S`. Let each chart parametrize its solutions injectively,
+$`p \mapsto \Psi(i, p, x(i, p))` on the zeros of $`F(i)` in $`U(i)`, and let the local index
+of each zero be the value at its solution of a sign function {lean}`σ`. Then the local degrees of
+the charts add up to $`\sum_{z \in S} \sigma z`: no solution is omitted or counted twice. -/
 theorem sum_localDegree_restrict_eq_sum_of_chartSolutions {C L : ι → ℝ≥0} {δ : ι → ℝ}
     (hDQ : ∀ i p y, D i p (Q i p y) = y) (hQ : ∀ i p y, ‖Q i p y‖ ≤ C i * ‖y‖)
     (hN : ∀ i p, ∀ x ∈ closedBall (0 : X i) (δ i), ∀ y ∈ closedBall (0 : X i) (δ i),
@@ -203,13 +210,14 @@ theorem sum_localDegree_restrict_eq_sum_of_chartSolutions {C L : ι → ℝ≥0}
   exact o.sum_localDegree_restrict_eq_sum o' hE hV hinj hdisj hS hσ
 
 include hV hE in
-/-- **The total count of finitely many overlapping charts.** Let finitely many charts `i` of
-Lyapunov–Schmidt reductions, with corrections `x i p` in uniqueness balls of radius `r i ≤ δ i`,
-`C i L i r i < 1`, and reduced sections `F i`, see solutions in the finite set `S`, several charts
-possibly the same solution. Let each chart parametrize its solutions injectively and let the local
-index of each zero be the value at its solution of a sign function `σ`. Then the local degrees of
-the charts add up to the sum over `S` of `σ`, each solution weighted by the number of charts that
-see it: a solution seen by several charts is counted as often. -/
+/-- *The total count of finitely many overlapping charts.* Let finitely many charts $`i` of
+Lyapunov–Schmidt reductions, with corrections $`x(i, p)` in uniqueness balls of radius
+$`r i \le \delta i`, $`C_i L_i r_i < 1`, and reduced sections $`F(i)`, see solutions in the finite
+set {lean}`S`, several charts possibly the same solution. Let each chart parametrize its solutions
+injectively and let the local index of each zero be the value at its solution of a sign function
+{lean}`σ`. Then the local degrees of the charts add up to the sum over {lean}`S` of {lean}`σ`, each
+solution weighted by the number of charts that see it: a solution seen by several charts is counted
+as often. -/
 theorem sum_localDegree_restrict_eq_sum_ncard_mul_of_chartSolutions {C L : ι → ℝ≥0} {δ : ι → ℝ}
     (hDQ : ∀ i p y, D i p (Q i p y) = y) (hQ : ∀ i p y, ‖Q i p y‖ ≤ C i * ‖y‖)
     (hN : ∀ i p, ∀ x ∈ closedBall (0 : X i) (δ i), ∀ y ∈ closedBall (0 : X i) (δ i),
@@ -231,12 +239,12 @@ theorem sum_localDegree_restrict_eq_sum_ncard_mul_of_chartSolutions {C L : ι �
   exact o.sum_localDegree_restrict_eq_sum_ncard_mul o' hE hV hinj hS hσ
 
 include hV hE in
-/-- **Choosing one chart for each solution.** In the situation of
-`TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_ncard_mul_of_chartSolutions`,
+/-- *Choosing one chart for each solution.* In the situation of
+{name}`TauCeti.HomologicalOrientation.sum_localDegree_restrict_eq_sum_ncard_mul_of_chartSolutions`,
 where several charts may see the same solution, the parameter sets can be shrunk to open sets
-`W i ⊆ U i` over which the charts see pairwise disjoint sets of solutions, still together all of
-`S`, and the local degrees on them add up to `∑_{z ∈ S} σ z`: each solution is counted once, by
-one chart chosen for it. -/
+$`W i \subseteq U i` over which the charts see pairwise disjoint sets of solutions, still together
+all of {lean}`S`, and the local degrees on them add up to $`\sum_{z \in S} \sigma z`: each solution
+is counted once, by one chart chosen for it. -/
 theorem exists_le_sum_localDegree_restrict_eq_sum_of_chartSolutions {C L : ι → ℝ≥0}
     {δ : ι → ℝ} (hDQ : ∀ i p y, D i p (Q i p y) = y) (hQ : ∀ i p y, ‖Q i p y‖ ≤ C i * ‖y‖)
     (hN : ∀ i p, ∀ x ∈ closedBall (0 : X i) (δ i), ∀ y ∈ closedBall (0 : X i) (δ i),

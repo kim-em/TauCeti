@@ -13,68 +13,71 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.InfiniteSum.Module
 import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The separating space of a linear map
 
-For a linear map `T : E →ₗ[R] F` between topological modules, the *separating space*
-`T.separatingSpace` is the set of `y : F` such that `(0, y)` lies in the closure of the graph
-of `T`. When `E` and `F` are first countable these are exactly the limits of `T xₙ` along
-sequences `xₙ → 0`. The separating space measures the failure of continuity of `T`, and it is
-the basic object of automatic continuity theory for Banach algebras.
+For an $`R`-linear map $`T : E \to F` between topological modules, the _separating space_
+{forward}`LinearMap.separatingSpace` of $`T` is the set of $`y : F` such that $`(0, y)` lies in the
+closure of the graph of $`T`. When $`E` and $`F` are first countable these are exactly the limits of
+$`T x_n` along sequences $`x_n \to 0`. The separating space measures the failure of continuity of
+$`T`, and it is the basic object of automatic continuity theory for Banach algebras.
 
-The separating space is a closed submodule, and the closure of the graph of `T` is described
-fibrewise by it: `(x, y)` lies in the closure exactly when `y - T x ∈ T.separatingSpace`. Hence
-the graph of `T` is closed exactly when the separating space vanishes. Between Banach spaces the
-closed graph theorem turns this into the criterion `Continuous T ↔ T.separatingSpace = ⊥`, and
-more precisely the separating space is the smallest closed subspace modulo which `T` becomes
-continuous.
+The separating space is a closed submodule, and the closure of the graph of $`T` is described
+fibrewise by it: $`(x, y)` lies in the closure exactly when
+$`y - T(x) \in \operatorname{separatingSpace}(T)`. Hence the graph of $`T` is closed exactly when
+the separating space vanishes. Between Banach spaces the closed graph theorem turns this into the
+criterion $`\operatorname{Continuous}(T) \iff \operatorname{separatingSpace}(T) = \bot`, and more
+precisely the separating space is the smallest closed subspace modulo which $`T` becomes continuous.
 
-Sinclair's stability lemma controls separating spaces along a sequence of composites. Given
-Banach spaces `E n` and `F`, continuous linear maps `R n : E (n + 1) → E n`, and linear maps
-`T n : E n → F` with `T (n + 1) = T n ∘ R n`, the separating spaces of the `T n` form a decreasing
-sequence that is eventually constant. This is the analytic input to the theory of separating
-ideals in automatic continuity. Applied to continuous linear maps that intertwine `T` up to
-continuous errors, it shows that the closures of the images of the separating space under the
+Sinclair's stability lemma controls separating spaces along a sequence of composites. Given Banach
+spaces $`E n` and $`F`, continuous linear maps $`R n : E (n + 1) \to E n`, and linear maps
+$`T n : E n \to F` with $`T (n + 1) = T n \circ R n`, the separating spaces of the $`T n` form a
+decreasing sequence that is eventually constant. This is the analytic input to the theory of
+separating ideals in automatic continuity. Applied to continuous linear maps that intertwine $`T` up
+to continuous errors, it shows that the closures of the images of the separating space under the
 successive products stabilize.
 
 ## Main definitions
 
-* `LinearMap.separatingSpace`: the separating space of a linear map, as a submodule.
+* {forward}`LinearMap.separatingSpace`: the separating space of a linear map, as a submodule.
 
 ## Main results
 
-* `LinearMap.isClosed_separatingSpace`: the separating space is closed.
-* `LinearMap.mem_separatingSpace_iff_mapClusterPt`,
-  `LinearMap.mem_separatingSpace_iff_exists_seq`: the filter and sequential descriptions.
-* `LinearMap.mem_closure_graph_iff`: the closure of the graph, fibre by fibre.
-* `LinearMap.isClosed_graph_iff_separatingSpace_eq_bot`.
-* `LinearMap.separatingSpace_add`: invariance under continuous perturbations.
-* `LinearMap.map_separatingSpace_le`, `LinearMap.separatingSpace_comp_le`: behaviour under
-  composition with continuous linear maps.
-* `LinearMap.continuous_iff_separatingSpace_eq_bot`: a linear map between Banach spaces is
+* {forward}`LinearMap.isClosed_separatingSpace`: the separating space is closed.
+* {forward}`LinearMap.mem_separatingSpace_iff_mapClusterPt`,
+  {forward}`LinearMap.mem_separatingSpace_iff_exists_seq`: the filter and sequential descriptions.
+* {forward}`LinearMap.mem_closure_graph_iff`: the closure of the graph, fibre by fibre.
+* {forward}`LinearMap.isClosed_graph_iff_separatingSpace_eq_bot`.
+* {forward}`LinearMap.separatingSpace_add`: invariance under continuous perturbations.
+* {forward}`LinearMap.map_separatingSpace_le`, {forward}`LinearMap.separatingSpace_comp_le`:
+  behaviour under composition with continuous linear maps.
+* {forward}`LinearMap.continuous_iff_separatingSpace_eq_bot`: a linear map between Banach spaces is
   continuous if and only if its separating space is trivial.
-* `LinearMap.continuous_mkQ_comp`: a linear map between Banach spaces becomes continuous
+* {forward}`LinearMap.continuous_mkQ_comp`: a linear map between Banach spaces becomes continuous
   modulo its separating space.
-* `LinearMap.continuous_comp_iff_separatingSpace_le_ker`: for a continuous linear map `W`,
-  the composite `W ∘ T` is continuous exactly when `W` kills the separating space of `T`.
-* `LinearMap.separatingSpace_comp`: the separating space of `U ∘ T` is the closure of the
-  image under `U` of the separating space of `T`.
-* `LinearMap.map_separatingSpace_le_of_continuous_sub`: a continuous linear map `U` with
-  `U ∘ T - T' ∘ V` continuous for a continuous linear map `V` sends the separating space of
-  `T` into that of `T'`.
-* `LinearMap.exists_norm_le_le_norm_mkQ_apply`: modulo a closed subspace not containing the
-  separating space, `T` sends arbitrarily small vectors to arbitrarily large ones.
-* `TauCeti.antitone_separatingSpace`, `TauCeti.eventuallyConst_separatingSpace`: Sinclair's
-  stability lemma.
-* `LinearMap.eventuallyConst_topologicalClosure_map_separatingSpace`: stabilization of the
+* {forward}`LinearMap.continuous_comp_iff_separatingSpace_le_ker`: for a continuous linear map $`W`,
+  the composite $`W \circ T` is continuous exactly when $`W` kills the separating space of $`T`.
+* {forward}`LinearMap.separatingSpace_comp`: the separating space of $`U \circ T` is the closure of
+  the image under $`U` of the separating space of $`T`.
+* {forward}`LinearMap.map_separatingSpace_le_of_continuous_sub`: a continuous linear map $`U` with
+  $`U \circ T - T' \circ V` continuous for a continuous linear map $`V` sends the separating space
+  of $`T` into that of $`T'`.
+* {forward}`LinearMap.exists_norm_le_le_norm_mkQ_apply`: modulo a closed subspace not containing the
+  separating space, $`T` sends arbitrarily small vectors to arbitrarily large ones.
+* {forward}`TauCeti.antitone_separatingSpace`, {forward}`TauCeti.eventuallyConst_separatingSpace`:
+  Sinclair's stability lemma.
+* {forward}`LinearMap.eventuallyConst_topologicalClosure_map_separatingSpace`: stabilization of the
   closed images of the separating space under successive intertwining products.
 
 ## References
 
-* H. G. Dales, *Banach Algebras and Automatic Continuity*, §5.2, in particular the
+* H. G. Dales, _Banach Algebras and Automatic Continuity_, §5.2, in particular the
   stability lemma 5.2.5.
-* A. M. Sinclair, *Automatic Continuity of Linear Operators*, London Math. Soc. Lecture Note
+* A. M. Sinclair, _Automatic Continuity of Linear Operators_, London Math. Soc. Lecture Note
   Series 21.
 -/
 
@@ -97,14 +100,14 @@ variable {R D E F G : Type*} [Ring R]
   [ContinuousConstSMul R G]
   (T : E →ₗ[R] F)
 
-/-- The *separating space* of a linear map `T : E →ₗ[R] F` between topological modules: the
-vertical fibre over `0` of the closure of the graph of `T`. For first countable spaces it
-consists of the limits of `T xₙ` along sequences `xₙ → 0`
-(`LinearMap.mem_separatingSpace_iff_exists_seq`). -/
+/-- The _separating space_ of a linear map {lean}`T : E →ₗ[R] F` between topological modules: the
+vertical fibre over $`0` of the closure of the graph of {lean}`T`. For first countable spaces it
+consists of the limits of $`T x_n` along sequences $`x_n \to 0`
+({forward}`LinearMap.mem_separatingSpace_iff_exists_seq`). -/
 def separatingSpace : Submodule R F :=
   T.graph.topologicalClosure.comap (LinearMap.inr R E F)
 
-/-- The separating space is the vertical fibre over `0` of the closure of the graph. -/
+/-- The separating space is the vertical fibre over $`0` of the closure of the graph. -/
 theorem mem_separatingSpace_iff_mem_closure {y : F} :
     y ∈ T.separatingSpace ↔ ((0 : E), y) ∈ closure (T.graph : Set (E × F)) := by
   rw [separatingSpace, Submodule.mem_comap, inr_apply, ← SetLike.mem_coe,
@@ -115,7 +118,8 @@ theorem isClosed_separatingSpace : IsClosed (T.separatingSpace : Set F) := by
   rw [separatingSpace, Submodule.comap_coe, Submodule.topologicalClosure_coe]
   exact isClosed_closure.preimage (continuous_const.prodMk continuous_id)
 
-/-- `y` lies in the separating space of `T` exactly when it is a cluster point of `T` at `0`. -/
+/-- {lean}`y` lies in the separating space of {lean}`T` exactly when it is a cluster point of
+{lean}`T` at $`0`. -/
 theorem mem_separatingSpace_iff_mapClusterPt {y : F} :
     y ∈ T.separatingSpace ↔ MapClusterPt y (𝓝 0) T := by
   rw [mem_separatingSpace_iff_mem_closure,
@@ -130,8 +134,8 @@ theorem mem_separatingSpace_iff_mapClusterPt {y : F} :
     obtain ⟨x, hx, hTx⟩ := h V hV hU
     exact ⟨(x, T x), rfl, hx, hTx⟩
 
-/-- For first countable spaces, `y` lies in the separating space of `T` exactly when
-`T xₙ → y` for some sequence `xₙ → 0`. -/
+/-- For first countable spaces, {lean}`y` lies in the separating space of {lean}`T` exactly when
+$`T x_n \to y` for some sequence $`x_n \to 0`. -/
 theorem mem_separatingSpace_iff_exists_seq [FirstCountableTopology E] [FirstCountableTopology F]
     {y : F} : y ∈ T.separatingSpace ↔
       ∃ x : ℕ → E, Tendsto x atTop (𝓝 0) ∧ Tendsto (T ∘ x) atTop (𝓝 y) := by
@@ -145,7 +149,8 @@ theorem mem_separatingSpace_iff_exists_seq [FirstCountableTopology E] [FirstCoun
   · rintro ⟨x, hx, hTx⟩
     exact ⟨fun n ↦ (x n, T (x n)), fun n ↦ rfl, hx.prodMk_nhds hTx⟩
 
-/-- The closure of the graph of `T` is the graph of `T` thickened by the separating space. -/
+/-- The closure of the graph of {lean}`T` is the graph of {lean}`T` thickened by the separating
+space. -/
 theorem mem_closure_graph_iff {x : E} {y : F} :
     (x, y) ∈ closure (T.graph : Set (E × F)) ↔ y - T x ∈ T.separatingSpace := by
   have hx : (x, T x) ∈ T.graph.topologicalClosure :=
@@ -171,7 +176,8 @@ theorem separatingSpace_eq_bot_of_continuous [T2Space F] (hT : Continuous T) :
   have hT0 : Tendsto T (𝓝 0) (𝓝 0) := by simpa using hT.tendsto 0
   exact eq_of_nhds_neBot (((T.mem_separatingSpace_iff_mapClusterPt).1 hy).clusterPt.mono hT0).neBot
 
-/-- A continuous linear map `U` sends the separating space of `T` into that of `U ∘ T`. -/
+/-- A continuous linear map {lean}`U` sends the separating space of {lean}`T` into that of
+$`U \circ T`. -/
 theorem map_separatingSpace_le (U : F →L[R] G) :
     T.separatingSpace.map (U : F →ₗ[R] G) ≤ ((U : F →ₗ[R] G) ∘ₗ T).separatingSpace := by
   rintro _ ⟨y, hy, rfl⟩
@@ -180,8 +186,8 @@ theorem map_separatingSpace_le (U : F →L[R] G) :
   exact hy.continuousAt_comp U.continuous.continuousAt
 
 omit [IsTopologicalAddGroup G] [ContinuousConstSMul R G] in
-/-- If `U ∘ T` is continuous for a continuous linear map `U` into a Hausdorff space, then `U`
-vanishes on the separating space of `T`. -/
+/-- If $`U \circ T` is continuous for a continuous linear map {lean}`U` into a Hausdorff space, then
+{lean}`U` vanishes on the separating space of {lean}`T`. -/
 theorem separatingSpace_le_ker_of_continuous_comp [T2Space G] (U : F →L[R] G)
     (hU : Continuous ((U : F →ₗ[R] G) ∘ₗ T)) :
     T.separatingSpace ≤ ker (U : F →ₗ[R] G) := by
@@ -217,17 +223,18 @@ theorem separatingSpace_eq_of_continuous_sub {T₁ T₂ : E →ₗ[R] F} (h : Co
     T₁.separatingSpace = T₂.separatingSpace := by
   simpa using T₂.separatingSpace_add ⟨T₁ - T₂, h⟩
 
-/-- If `U ∘ T - T' ∘ V` is continuous for continuous linear maps `U` and `V`, then `U` maps the
-separating space of `T` into that of `T'`. Taking `T' = T` and `U`, `V` the left or right
-actions of an algebra on `F` and `E`, this says that the separating space of a map whose
-commutators with the actions are continuous is a submodule. -/
+/-- If $`U \circ T - T' \circ V` is continuous for continuous linear maps {lean}`U` and {lean}`V`,
+then {lean}`U` maps the separating space of {lean}`T` into that of {lean}`T'`. Taking $`T' = T` and
+{lean}`U`, {lean}`V` the left or right actions of an algebra on {lean}`F` and {lean}`E`, this says
+that the separating space of a map whose commutators with the actions are continuous is a submodule.
+-/
 theorem map_separatingSpace_le_of_continuous_sub (T' : D →ₗ[R] G) (U : F →L[R] G)
     (V : E →L[R] D) (h : Continuous ((U : F →ₗ[R] G) ∘ₗ T - T' ∘ₗ (V : E →ₗ[R] D))) :
     T.separatingSpace.map (U : F →ₗ[R] G) ≤ T'.separatingSpace :=
   (T.map_separatingSpace_le U).trans
     ((separatingSpace_eq_of_continuous_sub h).trans_le (T'.separatingSpace_comp_le V))
 
-/-- The graph of `T` becomes closed after passing to the quotient by its separating space. -/
+/-- The graph of {lean}`T` becomes closed after passing to the quotient by its separating space. -/
 theorem isClosed_graph_mkQ_comp :
     IsClosed ((T.separatingSpace.mkQ ∘ₗ T).graph : Set (E × (F ⧸ T.separatingSpace))) := by
   have hq : IsOpenQuotientMap (Prod.map (_root_.id : E → E) T.separatingSpace.mkQ) :=
@@ -262,9 +269,9 @@ theorem continuous_mkQ_comp : Continuous (T.separatingSpace.mkQ ∘ₗ T) := by
   have := T.isClosed_separatingSpace
   exact (T.separatingSpace.mkQ ∘ₗ T).continuous_of_isClosed_graph T.isClosed_graph_mkQ_comp
 
-/-- For a linear map `T` between Banach spaces and a continuous linear map `W` into a
-Hausdorff space, `W ∘ T` is continuous if and only if `W` vanishes on the separating space
-of `T`. -/
+/-- For a linear map {lean}`T` between Banach spaces and a continuous linear map {lean}`W` into a
+Hausdorff space, $`W \circ T` is continuous if and only if {lean}`W` vanishes on the separating
+space of {lean}`T`. -/
 theorem continuous_comp_iff_separatingSpace_le_ker [AddCommGroup G] [Module 𝕜 G]
     [TopologicalSpace G] [T2Space G]
     (W : F →L[𝕜] G) :
@@ -278,9 +285,9 @@ theorem continuous_comp_iff_separatingSpace_le_ker [AddCommGroup G] [Module 𝕜
   rw [hW, coe_comp]
   exact (T.separatingSpace.liftQL W h).continuous.comp T.continuous_mkQ_comp
 
-/-- For a linear map `T` between Banach spaces and a continuous linear map `U` into a
-topological vector space, the separating space of `U ∘ T` is the closure of the image under `U`
-of the separating space of `T`. -/
+/-- For a linear map {lean}`T` between Banach spaces and a continuous linear map {lean}`U` into a
+topological vector space, the separating space of $`U \circ T` is the closure of the image under
+{lean}`U` of the separating space of {lean}`T`. -/
 theorem separatingSpace_comp [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace G]
     [IsTopologicalAddGroup G] [ContinuousSMul 𝕜 G] (U : F →L[𝕜] G) :
     ((U : F →ₗ[𝕜] G) ∘ₗ T).separatingSpace =
@@ -299,9 +306,9 @@ theorem separatingSpace_comp [AddCommGroup G] [Module 𝕜 G] [TopologicalSpace 
 
 end Banach
 
-/-- If the separating space of a linear map `T` between normed spaces is not contained in a
-closed subspace `N`, then modulo `N` the map `T` sends arbitrarily small vectors to arbitrarily
-large ones. -/
+/-- If the separating space of a linear map {lean}`T` between normed spaces is not contained in a
+closed subspace {lean}`N`, then modulo {lean}`N` the map {lean}`T` sends arbitrarily small vectors
+to arbitrarily large ones. -/
 theorem exists_norm_le_le_norm_mkQ_apply {N : Submodule 𝕜 F} [IsClosed (N : Set F)]
     (hT : ¬T.separatingSpace ≤ N) {δ : ℝ} (hδ : 0 < δ) (c : ℝ) :
     ∃ x, ‖x‖ ≤ δ ∧ c ≤ ‖N.mkQ (T x)‖ := by
@@ -331,8 +338,8 @@ variable {𝕜 F : Type*} [Ring 𝕜]
   [∀ n, TopologicalSpace (E n)] [∀ n, IsTopologicalAddGroup (E n)]
   [∀ n, ContinuousConstSMul 𝕜 (E n)]
 
-/-- For linear maps `T n : E n →ₗ F` with `T (n + 1) = T n ∘ R n` for continuous linear maps
-`R n : E (n + 1) → E n`, the separating spaces of the `T n` decrease. -/
+/-- For linear maps $`T n` from $`E n` to $`F` with $`T (n + 1) = T n \circ R n` for continuous
+linear maps $`R n : E (n + 1) \to E n`, the separating spaces of the $`T n` decrease. -/
 theorem antitone_separatingSpace {T : ∀ n, E n →ₗ[𝕜] F} {R : ∀ n, E (n + 1) →L[𝕜] E n}
     (hT : ∀ n, T (n + 1) = T n ∘ₗ (R n : E (n + 1) →ₗ[𝕜] E n)) :
     Antitone fun n ↦ (T n).separatingSpace :=
@@ -347,12 +354,12 @@ variable {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
   {E : ℕ → Type*} [∀ n, NormedAddCommGroup (E n)] [∀ n, NormedSpace 𝕜 (E n)]
   (R : ∀ n, E (n + 1) →L[𝕜] E n)
 
-/-- The composite `R m ∘ R (m + 1) ∘ ⋯ ∘ R (m + k - 1) : E (m + k) → E m`. -/
+/-- The composite $`R m \circ R (m + 1) \circ \cdots \circ R (m + k - 1) : E (m + k) \to E m`. -/
 private noncomputable def descend (m : ℕ) : ∀ k, E (m + k) →L[𝕜] E m
   | 0 => ContinuousLinearMap.id 𝕜 (E m)
   | k + 1 => (descend m k).comp (R (m + k))
 
-/-- The composite `R 0 ∘ R 1 ∘ ⋯ ∘ R (n - 1) : E n → E 0`. -/
+/-- The composite $`R 0 \circ R 1 \circ \cdots \circ R (n - 1) : E n \to E 0`. -/
 private noncomputable def toBase : ∀ n, E n →L[𝕜] E 0
   | 0 => ContinuousLinearMap.id 𝕜 (E 0)
   | n + 1 => (toBase n).comp (R n)
@@ -377,8 +384,8 @@ private theorem apply_toBase {T : ∀ n, E n →ₗ[𝕜] F}
     rw [hT, LinearMap.comp_apply, ← apply_toBase hT n, toBase_succ,
       ContinuousLinearMap.comp_apply, ContinuousLinearMap.coe_coe]
 
-/-- Splitting off the first `m` terms of `∑ⱼ R 0 ⋯ R (j - 1) (x j)`: the tail lies in the image
-of `R 0 ⋯ R (m - 1)`. -/
+/-- Splitting off the first {lean}`m` terms of $`\sum_j R 0 \cdots R (j - 1) (x j)`: the tail lies
+in the image of $`R 0 \cdots R (m - 1)`. -/
 private theorem tsum_toBase_eq (x : ∀ n, E n) (m : ℕ)
     (hx : Summable fun j ↦ toBase R j (x j))
     (hxm : Summable fun k ↦ descend R m k (x (m + k))) :
@@ -390,8 +397,9 @@ private theorem tsum_toBase_eq (x : ∀ n, E n) (m : ℕ)
   rw [(toBase R m).map_tsum hxm, tsum_congr htail]
   exact (hx.sum_add_tsum_nat_add m).symm
 
-/-- Positive weights `ε j` for the gliding hump: `ε j` is small against `toBase R j` and against
-every composite `descend R (n + 1) k` ending at index `j = n + 1 + k`, scaled by `a n ≥ 0`. -/
+/-- Positive weights $`\varepsilon j` for the gliding hump: $`\varepsilon j` is small against
+$`\operatorname{toBase}(R, j)` and against every composite {name}`descend` applied to $`R`, $`n + 1`
+and $`k` ending at index $`j = n + 1 + k`, scaled by $`a n \ge 0`. -/
 private theorem exists_pos_weights_toBase_descend (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n) :
     ∃ ε : ℕ → ℝ, (∀ j, 0 < ε j) ∧ (∀ j, ‖toBase R j‖ * ε j ≤ (1 / 2) ^ j) ∧
       ∀ n k, a n * ‖descend R (n + 1) k‖ * ε (n + 1 + k) ≤ (1 / 2) ^ (n + 1 + k) := by
@@ -410,9 +418,10 @@ private theorem exists_pos_weights_toBase_descend (a : ℕ → ℝ) (ha : ∀ n,
     exact h.trans (le_add_of_nonneg_left (norm_nonneg _))
 
 variable {R} in
-/-- The gliding-hump estimate at step `n`. Let `L` agree with `N.mkQ ∘ T (n + 1)`, and let the
-summands of `y = ∑ⱼ R 0 ⋯ R (j - 1) (x j)` beyond `n` be small against `‖L‖ + 1`. Then modulo `N`
-the image of the `n`-th summand is bounded by `‖T 0 y‖`, the partial sum before `n`, and `1`. -/
+/-- The gliding-hump estimate at step {lean}`n`. Let {lean}`L` agree with {lean}`N.mkQ ∘ T (n + 1)`,
+and let the summands of $`y = \sum_j R 0 \cdots R (j - 1) (x j)` beyond {lean}`n` be small against
+$`\|L\| + 1`. Then modulo {lean}`N` the image of the {lean}`n`-th summand is bounded by
+$`\|T 0 y\|`, the partial sum before {lean}`n`, and $`1`. -/
 private theorem norm_mkQ_apply_le [∀ n, CompleteSpace (E n)] {T : ∀ n, E n →ₗ[𝕜] F}
     (hT : ∀ n, T (n + 1) = T n ∘ₗ (R n : E (n + 1) →ₗ[𝕜] E n)) {N : Submodule 𝕜 F} (n : ℕ)
     (L : E (n + 1) →L[𝕜] F ⧸ N) (hL : ∀ w, L w = N.mkQ (T (n + 1) w))
@@ -456,10 +465,11 @@ private theorem norm_mkQ_apply_le [∀ n, CompleteSpace (E n)] {T : ∀ n, E n �
     norm_sub_le (Q (T 0 y)) (Q (T 0 s))]
 
 variable {R} in
-/-- **Sinclair's stability lemma.** Let `E n` and `F` be Banach spaces, let
-`R n : E (n + 1) → E n` be continuous linear maps, and let `T n : E n →ₗ F` be linear maps, not
-assumed continuous, with `T (n + 1) = T n ∘ R n`, so that `T n = T 0 ∘ R 0 ∘ ⋯ ∘ R (n - 1)`.
-Then the decreasing sequence of separating spaces of the `T n` is eventually constant. -/
+/-- *Sinclair's stability lemma.* Let $`E n` and {lean}`F` be Banach spaces, let
+$`R n : E (n + 1) \to E n` be continuous linear maps, and let $`T n` from $`E n` to $`F` be linear
+maps, not assumed continuous, with $`T (n + 1) = T n \circ R n`, so that
+$`T n = T 0 \circ R 0 \circ \cdots \circ R (n - 1)`. Then the decreasing sequence of separating
+spaces of the $`T n` is eventually constant. -/
 theorem eventuallyConst_separatingSpace [CompleteSpace F] [∀ n, CompleteSpace (E n)]
     {T : ∀ n, E n →ₗ[𝕜] F} (hT : ∀ n, T (n + 1) = T n ∘ₗ (R n : E (n + 1) →ₗ[𝕜] E n)) :
     Filter.EventuallyConst (fun n ↦ (T n).separatingSpace) Filter.atTop := by
@@ -528,10 +538,12 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Stability of the images of the separating space.** Let `T : E → F` be a linear map
-between Banach spaces, and let `R n` on `E` and `S n` on `F` be continuous linear maps such that
-each `S n ∘ T - T ∘ R n` is continuous. If `V n = S 0 ∘ ⋯ ∘ S (n - 1)`, then the closures of the
-images of the separating space of `T` under `V n` are eventually constant. -/
+/-- *Stability of the images of the separating space.* Let $`T : E \to F` be a linear map between
+Banach spaces, and let $`R n` on {lean}`E` and $`S n` on {lean}`F` be continuous linear maps such
+that each $`S n \circ T - T \circ R n` is continuous. If $`V n = S 0 \circ \cdots \circ S (n - 1)`,
+then the closures of the images of the separating space of {lean}`T` under $`V n` are eventually
+constant.
+-/
 theorem eventuallyConst_topologicalClosure_map_separatingSpace (T : E →ₗ[𝕜] F)
     (R : ℕ → E →L[𝕜] E) (S : ℕ → F →L[𝕜] F)
     (hRS : ∀ n, Continuous ((S n : F →ₗ[𝕜] F) ∘ₗ T - T ∘ₗ (R n : E →ₗ[𝕜] E)))

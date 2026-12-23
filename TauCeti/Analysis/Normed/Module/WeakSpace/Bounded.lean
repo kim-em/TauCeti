@@ -8,30 +8,33 @@ module
 public import Mathlib.Analysis.Normed.Module.DoubleDual
 public import Mathlib.Analysis.Normed.Operator.BanachSteinhaus
 public import TauCeti.Analysis.Normed.Module.Seminorm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak boundedness and norm boundedness
 
 In a real or complex seminormed space, a set is norm bounded if and only if every
 continuous linear functional has bounded image on it. Equivalently, its image in
-`WeakSpace` is von Neumann bounded. In particular, weakly compact sets, weakly
+{name}`WeakSpace` is von Neumann bounded. In particular, weakly compact sets, weakly
 convergent and weakly Cauchy sequences, and sets in which every sequence has a weakly
 convergent subsequence are norm bounded. No completeness or separability assumption
 on the original space is needed.
 
-Applied to the seminormed structure a seminorm `p` puts on a vector space, the first
-criterion becomes `Seminorm.bddAbove_image_iff_forall_dual`: `p` is bounded above on a
-set exactly when every linear functional dominated by a multiple of `p` is bounded on
+Applied to the seminormed structure a seminorm $`p` puts on a vector space, the first
+criterion becomes {forward}`Seminorm.bddAbove_image_iff_forall_dual`: $`p` is bounded above on a
+set exactly when every linear functional dominated by a multiple of $`p` is bounded on
 it. No topology on the space is involved.
 
-The proof applies Mathlib's `banach_steinhaus` to the evaluation functionals on the
-complete continuous dual, then uses `NormedSpace.inclusionInDoubleDualLi` to recover
-the original norms. Weak boundedness uses `Bornology.IsVonNBounded`, rather than a
+The proof applies Mathlib's {name}`banach_steinhaus` to the evaluation functionals on the
+complete continuous dual, then uses {name}`NormedSpace.inclusionInDoubleDualLi` to recover
+the original norms. Weak boundedness uses {name}`Bornology.IsVonNBounded`, rather than a
 metric bornology on the weak topology.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §2.5 (weak topologies).
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §2.5 (weak topologies).
 -/
 
 public section
@@ -83,8 +86,9 @@ namespace Seminorm
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [AddCommGroup E] [Module 𝕜 E]
 
-/-- A seminorm `p` is bounded above on a set `s` if and only if every linear functional `f` with
-`‖f x‖ ≤ C * p x` for some constant `C` is bounded on `s`. No topology on `E` is involved. -/
+/-- A seminorm {lean}`p` is bounded above on a set {lean}`s` if and only if every linear functional
+$`f` with $`\|f(x)\| \le C \cdot p(x)` for some constant $`C` is bounded on {lean}`s`. No topology
+on {lean}`E` is involved. -/
 theorem bddAbove_image_iff_forall_dual (p : Seminorm 𝕜 E) {s : Set E} :
     BddAbove (p '' s) ↔ ∀ f : Module.Dual 𝕜 E, (∃ C, ∀ x, ‖f x‖ ≤ C * p x) →
       BddAbove ((fun x ↦ ‖f x‖) '' s) := by

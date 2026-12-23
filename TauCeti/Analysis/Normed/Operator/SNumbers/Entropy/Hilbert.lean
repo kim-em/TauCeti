@@ -8,35 +8,40 @@ module
 public import TauCeti.Analysis.Normed.Operator.SNumbers.Entropy.Basic
 public import TauCeti.Analysis.Normed.Operator.SNumbers.Hilbert
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Factorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation and Hilbert numbers against entropy numbers
 
-Over `ℝ` or `ℂ`, the entropy numbers dominate the approximation numbers between inner product
-spaces, and the Hilbert numbers between arbitrary normed spaces, up to the factor `2`:
+Over $`\mathbb{R}` or $`\mathbb{C}`, the entropy numbers dominate the approximation numbers between
+inner product spaces, and the Hilbert numbers between arbitrary normed spaces, up to the factor
+$`2`:
 
-* `ContinuousLinearMap.singularValue_le_two_mul_entropyNumber`: `aₙ(T) ≤ 2 eₙ(T)` for a bounded
-  operator `T` between inner product spaces;
-* `ContinuousLinearMap.hilbertNumber_le_two_mul_entropyNumber`: `hₙ(T) ≤ 2 eₙ(T)` for a bounded
-  operator `T` between normed spaces.
+* {forward}`ContinuousLinearMap.singularValue_le_two_mul_entropyNumber`: $`a_n(T) \le 2 e_n(T)` for
+  a bounded operator $`T` between inner product spaces;
+* {forward}`ContinuousLinearMap.hilbertNumber_le_two_mul_entropyNumber`: $`h_n(T) \le 2 e_n(T)` for
+  a bounded operator $`T` between normed spaces.
 
-For `0 < c < aₙ(T)`, the scalar factorization theorem
-(`ContinuousLinearMap.exists_comp_comp_eq_smul_id`) writes `c • id` on `ℓ₂^{n+1}` as a compression
-`B ∘ T ∘ A` of `T` by contractions. Entropy numbers are homogeneous and do not increase under such
-compressions, and the identity of a space of dimension `n + 1` has `eₙ ≥ 1 / 2`
-(`ContinuousLinearMap.one_half_le_entropyNumber_id`), so `c / 2 ≤ eₙ(T)`. Neither space needs to be
-complete. Since the Hilbert numbers are the supremum of the approximation numbers of compressions
-of `T` to `ℓ₂` by contractions, the first bound passes to them.
+For $`0 < c < a_n(T)`, the scalar factorization theorem
+({name}`ContinuousLinearMap.exists_comp_comp_eq_smul_id`) writes $`c \cdot id` on
+$`\mathcal{l}_2^{n+1}` as a compression $`B \circ T \circ A` of $`T` by contractions. Entropy
+numbers are homogeneous and do not increase under such compressions, and the identity of a space of
+dimension $`n + 1` has $`e_n \ge 1 / 2` ({name}`ContinuousLinearMap.one_half_le_entropyNumber_id`),
+so $`c / 2 \le e_n(T)`. Neither space needs to be complete. Since the Hilbert numbers are the
+supremum of the approximation numbers of compressions of $`T` to $`\mathcal{l}_2` by contractions,
+the first bound passes to them.
 
 Unlike the s-numbers, the entropy numbers do not vanish on nonzero operators of finite rank
-(`ContinuousLinearMap.entropyNumber_pos`), so neither inequality can be reversed by a constant:
-`e₁(id_ℝ) > 0` while `a₁(id_ℝ) = h₁(id_ℝ) = 0`.
+({name}`ContinuousLinearMap.entropyNumber_pos`), so neither inequality can be reversed by a
+constant: $`e_1(id_{\mathbb{R}}) > 0` while $`a_1(id_{\mathbb{R}}) = h_1(id_{\mathbb{R}}) = 0`.
 
 ## References
 
-* A. Pietsch, *Operator Ideals*, North-Holland Mathematical Library 20, North-Holland (1980),
+* A. Pietsch, _Operator Ideals_, North-Holland Mathematical Library 20, North-Holland (1980),
   12.3.1.
-* B. Carl and I. Stephani, *Entropy, Compactness and the Approximation of Operators*, Cambridge
+* B. Carl and I. Stephani, _Entropy, Compactness and the Approximation of Operators_, Cambridge
   Tracts in Mathematics 98, Cambridge University Press (1990), Chapters 1–2.
 -/
 
@@ -48,8 +53,8 @@ namespace ContinuousLinearMap
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Approximation numbers against entropy numbers.** Between inner product spaces over `ℝ` or
-`ℂ`, `aₙ(T) ≤ 2 eₙ(T)`. Neither space needs to be complete. -/
+/-- *Approximation numbers against entropy numbers.* Between inner product spaces over $`\mathbb{R}`
+or $`\mathbb{C}`, $`a_n(T) \le 2 e_n(T)`. Neither space needs to be complete. -/
 theorem singularValue_le_two_mul_entropyNumber {H₁ H₂ : Type*}
     [SeminormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁]
     [SeminormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂]
@@ -74,8 +79,8 @@ theorem singularValue_le_two_mul_entropyNumber {H₁ H₂ : Type*}
   push_cast
   nlinarith
 
-/-- **Hilbert numbers against entropy numbers.** Between normed spaces over `ℝ` or `ℂ`,
-`hₙ(T) ≤ 2 eₙ(T)`. -/
+/-- *Hilbert numbers against entropy numbers.* Between normed spaces over $`\mathbb{R}` or
+$`\mathbb{C}`, $`h_n(T) \le 2 e_n(T)`. -/
 theorem hilbertNumber_le_two_mul_entropyNumber {E F : Type*}
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     (T : E →L[𝕜] F) (n : ℕ) :

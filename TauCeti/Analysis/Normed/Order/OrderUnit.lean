@@ -11,85 +11,96 @@ public import Mathlib.Analysis.Normed.Order.Lattice
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.Ordered
 import TauCeti.Algebra.Order.Group.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order units and the order-unit norm
 
-Let `E` be a real ordered vector space. An element `e : E` is an *order unit* when every vector
-`a` lies in some order interval `-r • e ≤ a ≤ r • e`, and the order unit is *Archimedean* when
-`a ≤ ε • e` for every `ε > 0` forces `a ≤ 0`. The *order-unit norm* of `a` is
+Let $`E` be a real ordered vector space. An element $`e : E` is an _order unit_ when every vector
+$`a` lies in some order interval $`-r \cdot e \le a \le r \cdot e`, and the order unit is
+_Archimedean_ when $`a \le \varepsilon \cdot e` for every $`\varepsilon > 0` forces $`a \le 0`. The
+_order-unit norm_ of $`a` is
 
-```text
+```
 ‖a‖ = inf {r ≥ 0 : -r • e ≤ a ≤ r • e},
 ```
 
-the Minkowski gauge of the order interval `[-e, e]`. Kadison's representation of an Archimedean
+the Minkowski gauge of the order interval $`[-e, e]`. Kadison's representation of an Archimedean
 order-unit space as a space of continuous affine functions on its state space, and the metric
 geometry of states built on it by Rieffel, start from this norm.
 
-The first part of the file constructs it. For any order unit the gauge of `[-e, e]` is a real
-seminorm, `TauCeti.orderUnitSeminorm`, with `‖e‖ = 1` as soon as `e ≠ 0`; for an Archimedean
-order unit it is a norm, and its closed balls are exactly the order intervals:
+The first part of the file constructs it. For any order unit the gauge of $`[-e, e]` is a real
+seminorm, {forward}`TauCeti.orderUnitSeminorm`, with $`\|e\| = 1` as soon as $`e \ne 0`; for an
+Archimedean order unit it is a norm, and its closed balls are exactly the order intervals:
 
-```text
+```
 ‖a‖ ≤ r ↔ -r • e ≤ a ≤ r • e    (0 ≤ r).
 ```
 
-The second part takes the opposite point of view, needed to state theorems about spaces that
-already carry a norm, such as `C(K, ℝ)`: `TauCeti.IsOrderUnitNorm e` records that a given norm
-satisfies `‖e‖ = 1` and the interval formula above. The constructed norm satisfies it
-(`TauCeti.IsArchimedeanOrderUnit.isOrderUnitNorm`), and conversely the interval formula forces
-`e` to be an Archimedean order unit (`TauCeti.IsOrderUnitNorm.isArchimedeanOrderUnit`). For
-such a norm the positive cone is closed, `e` is an interior point of it, and the order is
-recovered from the norm and `e`: `0 ≤ a ↔ ‖‖a‖ • e - a‖ ≤ ‖a‖`; for a homogeneous norm the
-order is then compatible with nonnegative scalars. A unital linear order embedding
-between two such spaces is isometric, and every positive linear map `T` between them is
-automatically bounded, with operator norm `‖T e‖`. The predicate is stable under restriction to a
-subspace containing `e` and under finite nonempty products with the coordinatewise order and the
-supremum norm, and `ℝ` and `C(K, ℝ)` for nonempty compact `K`, with `e = 1`, satisfy it. The
-self-adjoint part of a unital C⋆-algebra is treated in `TauCeti.Analysis.CStarAlgebra.OrderUnit`.
+The second part takes the opposite point of view, needed to state theorems about spaces that already
+carry a norm, such as $`C(K, \mathbb{R})`: {forward}`TauCeti.IsOrderUnitNorm` $`e` records that a
+given norm satisfies $`\|e\| = 1` and the interval formula above. The constructed norm satisfies it
+({forward}`TauCeti.IsArchimedeanOrderUnit.isOrderUnitNorm`), and conversely the interval formula
+forces $`e` to be an Archimedean order unit
+({forward}`TauCeti.IsOrderUnitNorm.isArchimedeanOrderUnit`). For such a norm the positive cone is
+closed, $`e` is an interior point of it, and the order is recovered from the norm and $`e`:
+$`0 \le a \leftrightarrow \|\|a\| \cdot e - a\| \le \|a\|`; for a homogeneous norm the order is then
+compatible with nonnegative scalars. A unital linear order embedding between two such spaces is
+isometric, and every positive linear map $`T` between them is automatically bounded, with operator
+norm $`\|T e\|`. The predicate is stable under restriction to a subspace containing $`e` and under
+finite nonempty products with the coordinatewise order and the supremum norm, and $`\mathbb{R}` and
+$`C(K, \mathbb{R})` for nonempty compact $`K`, with $`e = 1`, satisfy it. The self-adjoint part of a
+unital C⋆-algebra is treated in {module -checked}`TauCeti.Analysis.CStarAlgebra.OrderUnit`.
 
 ## Main definitions
 
-* `TauCeti.IsOrderUnit e`: every vector lies in an order interval `[-r • e, r • e]`, `r > 0`.
-* `TauCeti.IsArchimedeanOrderUnit e`: an order unit with the Archimedean property.
-* `TauCeti.orderUnitSeminorm`: the gauge of `[-e, e]`, as a `Seminorm ℝ E`.
-* `TauCeti.IsArchimedeanOrderUnit.normedAddCommGroup`,
-  `TauCeti.IsArchimedeanOrderUnit.normedSpace`: the normed space structure of the order-unit
-  norm.
-* `TauCeti.IsOrderUnitNorm e`: a given norm is the order-unit norm of `e`.
+* {forward}`TauCeti.IsOrderUnit` $`e`: every vector lies in an order interval
+  $`[-r \cdot e, r \cdot e]`, $`r > 0`.
+* {forward}`TauCeti.IsArchimedeanOrderUnit` $`e`: an order unit with the Archimedean property.
+* {forward}`TauCeti.orderUnitSeminorm`: the gauge of $`[-e, e]`, as a real {name}`Seminorm` on $`E`.
+* {forward}`TauCeti.IsArchimedeanOrderUnit.normedAddCommGroup`,
+  {forward}`TauCeti.IsArchimedeanOrderUnit.normedSpace`: the normed space structure of the
+  order-unit norm.
+* {forward}`TauCeti.IsOrderUnitNorm` $`e`: a given norm is the order-unit norm of $`e`.
 
 ## Main results
 
-* `TauCeti.IsArchimedeanOrderUnit.orderUnitSeminorm_le_iff`: the interval formula.
-* `TauCeti.IsArchimedeanOrderUnit.orderUnitSeminorm_eq_zero_iff`: definiteness.
-* `TauCeti.IsOrderUnit.orderUnitSeminorm_self`: `‖e‖ = 1` for `e ≠ 0`.
-* `TauCeti.IsArchimedeanOrderUnit.isOrderUnitNorm`: the constructed norm is an order-unit norm.
-* `TauCeti.IsOrderUnitNorm.isArchimedeanOrderUnit`: the interval formula excludes
+* {forward}`TauCeti.IsArchimedeanOrderUnit.orderUnitSeminorm_le_iff`: the interval formula.
+* {forward}`TauCeti.IsArchimedeanOrderUnit.orderUnitSeminorm_eq_zero_iff`: definiteness.
+* {forward}`TauCeti.IsOrderUnit.orderUnitSeminorm_self`: $`\|e\| = 1` for $`e \ne 0`.
+* {forward}`TauCeti.IsArchimedeanOrderUnit.isOrderUnitNorm`: the constructed norm is an order-unit
+  norm.
+* {forward}`TauCeti.IsOrderUnitNorm.isArchimedeanOrderUnit`: the interval formula excludes
   non-Archimedean cones.
-* `TauCeti.IsOrderUnitNorm.norm_eq_orderUnitSeminorm`: an order-unit norm is the order-unit
+* {forward}`TauCeti.IsOrderUnitNorm.norm_eq_orderUnitSeminorm`: an order-unit norm is the order-unit
   seminorm of its unit.
-* `TauCeti.IsOrderUnitNorm.nonneg_iff_norm_smul_sub_le`: recovery of the order from the norm.
-* `TauCeti.IsOrderUnitNorm.norm_map`: unital linear order embeddings are isometric.
-* `TauCeti.IsOrderUnitNorm.isClosed_nonneg`, `TauCeti.IsOrderUnitNorm.orderClosedTopology`,
-  `TauCeti.IsOrderUnitNorm.mem_interior_Ici_zero`: the positive cone is closed and has `e` as an
-  interior point.
-* `TauCeti.IsOrderUnitNorm.posSMulMono`: for a homogeneous norm, the cone is stable under
+* {forward}`TauCeti.IsOrderUnitNorm.nonneg_iff_norm_smul_sub_le`: recovery of the order from the
+  norm.
+* {forward}`TauCeti.IsOrderUnitNorm.norm_map`: unital linear order embeddings are isometric.
+* {forward}`TauCeti.IsOrderUnitNorm.isClosed_nonneg`,
+  {forward}`TauCeti.IsOrderUnitNorm.orderClosedTopology`,
+  {forward}`TauCeti.IsOrderUnitNorm.mem_interior_Ici_zero`: the positive cone is closed and has $`e`
+  as an interior point.
+* {forward}`TauCeti.IsOrderUnitNorm.posSMulMono`: for a homogeneous norm, the cone is stable under
   nonnegative scaling.
-* `TauCeti.IsOrderUnitNorm.norm_map_le`, `TauCeti.IsOrderUnitNorm.continuous_of_monotone`,
-  `TauCeti.IsOrderUnitNorm.opNorm_eq_norm_apply`, `TauCeti.IsOrderUnitNorm.opNorm_eq_one`: a
-  positive linear map `T` between order-unit spaces satisfies `‖T a‖ ≤ ‖T e‖ ‖a‖`, so it is
-  continuous with operator norm `‖T e‖`, and it has norm one when unital.
-* `TauCeti.IsOrderUnitNorm.submodule`, `TauCeti.IsOrderUnitNorm.prod`,
-  `TauCeti.IsOrderUnitNorm.pi`, `TauCeti.isOrderUnitNorm_real_one`,
-  `TauCeti.isOrderUnitNorm_continuousMap_one`: subspaces, finite nonempty products and
+* {forward}`TauCeti.IsOrderUnitNorm.norm_map_le`,
+  {forward}`TauCeti.IsOrderUnitNorm.continuous_of_monotone`,
+  {forward}`TauCeti.IsOrderUnitNorm.opNorm_eq_norm_apply`,
+  {forward}`TauCeti.IsOrderUnitNorm.opNorm_eq_one`: a positive linear map $`T` between order-unit
+  spaces satisfies $`\|T a\| \le \|T e\| \|a\|`, so it is continuous with operator norm $`\|T e\|`,
+  and it has norm one when unital.
+* {forward}`TauCeti.IsOrderUnitNorm.submodule`, {forward}`TauCeti.IsOrderUnitNorm.prod`,
+  {forward}`TauCeti.IsOrderUnitNorm.pi`, {forward}`TauCeti.isOrderUnitNorm_real_one`,
+  {forward}`TauCeti.isOrderUnitNorm_continuousMap_one`: subspaces, finite nonempty products and
   examples.
 
 ## References
 
-* R. V. Kadison, *A representation theory for commutative topological algebra*, Mem. Amer.
+* R. V. Kadison, _A representation theory for commutative topological algebra_, Mem. Amer.
   Math. Soc. 7 (1951).
-* M. A. Rieffel, *Metrics on state spaces*, Doc. Math. 4 (1999), 559–600, §1.
+* M. A. Rieffel, _Metrics on state spaces_, Doc. Math. 4 (1999), 559–600, §1.
 -/
 
 public section
@@ -103,24 +114,25 @@ section OrderedModule
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [PartialOrder E]
 
-/-- An element `e` of a real ordered vector space is an *order unit* when every vector lies in
-some order interval `[-r • e, r • e]` with `r > 0`. -/
+/-- An element {lean}`e` of a real ordered vector space is an _order unit_ when every vector lies in
+some order interval $`[-r \cdot e, r \cdot e]` with $`r > 0`. -/
 structure IsOrderUnit (e : E) : Prop where
   exists_neg_smul_le_le_smul (a : E) : ∃ r : ℝ, 0 < r ∧ -(r • e) ≤ a ∧ a ≤ r • e
 
-/-- An order unit `e` is *Archimedean* when `a ≤ ε • e` for every `ε > 0` forces `a ≤ 0`. -/
+/-- An order unit {lean}`e` is _Archimedean_ when $`a \le \varepsilon \cdot e` for every
+$`\varepsilon > 0` forces $`a \le 0`. -/
 structure IsArchimedeanOrderUnit (e : E) : Prop extends IsOrderUnit e where
   le_zero_of_forall_le_smul {a : E} : (∀ ε : ℝ, 0 < ε → a ≤ ε • e) → a ≤ 0
 
 variable [IsOrderedAddMonoid E] [PosSMulMono ℝ E] {e a b : E} {r : ℝ}
 
-/-- An order interval `[-e, e]` of a real ordered vector space is balanced. -/
+/-- An order interval $`[-e, e]` of a real ordered vector space is balanced. -/
 theorem balanced_Icc_neg (e : E) : Balanced ℝ (Icc (-e) e) :=
   (balanced_iff_neg_mem (convex_Icc _ _)).2 fun _ hx => ⟨neg_le_neg hx.2, neg_le.1 hx.1⟩
 
 omit [IsOrderedAddMonoid E] in
-/-- For `r > 0`, the dilation `r • [-e, e]` of an order interval is the order interval
-`[-r • e, r • e]`. -/
+/-- For $`r > 0`, the dilation $`r \cdot [-e, e]` of an order interval is the order interval
+$`[-r \cdot e, r \cdot e]`. -/
 theorem mem_smul_Icc_neg_iff (hr : 0 < r) :
     a ∈ r • Icc (-e) e ↔ -(r • e) ≤ a ∧ a ≤ r • e := by
   rw [mem_smul_set_iff_inv_smul_mem₀ hr.ne', mem_Icc, le_inv_smul_iff_of_pos hr,
@@ -137,32 +149,33 @@ theorem nonneg (he : IsOrderUnit e) : 0 ≤ e := by
   have := smul_nonneg (inv_nonneg.2 (by positivity : (0 : ℝ) ≤ r + r)) h
   rwa [inv_smul_smul₀ (by positivity)] at this
 
-/-- The order interval `[-e, e]` of an order unit is absorbent. -/
+/-- The order interval $`[-e, e]` of an order unit is absorbent. -/
 theorem absorbent_Icc_neg (he : IsOrderUnit e) : Absorbent ℝ (Icc (-e) e) := by
   refine absorbent_iff_forall_absorbs_singleton.2 fun a => ?_
   obtain ⟨r, hr, h⟩ := he.exists_neg_smul_le_le_smul a
   exact .of_norm ⟨‖r‖, fun c hc => singleton_subset_iff.2 <|
     (balanced_Icc_neg e).smul_mono hc ((mem_smul_Icc_neg_iff hr).2 h)⟩
 
-/-- The order interval `[-e, e]` of an order unit contains `0`. -/
+/-- The order interval $`[-e, e]` of an order unit contains $`0`. -/
 theorem zero_mem_Icc_neg (he : IsOrderUnit e) : (0 : E) ∈ Icc (-e) e :=
   ⟨neg_nonpos.2 he.nonneg, he.nonneg⟩
 
 end IsOrderUnit
 
-/-- The *order-unit seminorm* of an order unit `e`: the gauge `inf {r > 0 : -r • e ≤ a ≤ r • e}`
-of the order interval `[-e, e]`. It is a norm when `e` is Archimedean
-(`TauCeti.IsArchimedeanOrderUnit.orderUnitSeminorm_eq_zero_iff`). -/
+/-- The _order-unit seminorm_ of an order unit {lean}`e`: the gauge
+$`\inf \{r > 0 : -r \cdot e \le a \le r \cdot e\}` of the order interval $`[-e, e]`. It is a norm
+when {lean}`e` is Archimedean
+({forward}`TauCeti.IsArchimedeanOrderUnit.orderUnitSeminorm_eq_zero_iff`). -/
 noncomputable def orderUnitSeminorm (he : IsOrderUnit e) : Seminorm ℝ E :=
   gaugeSeminorm (balanced_Icc_neg e) (convex_Icc _ _) he.absorbent_Icc_neg
 
-/-- The order-unit seminorm is the gauge of the order interval `[-e, e]`. -/
+/-- The order-unit seminorm is the gauge of the order interval $`[-e, e]`. -/
 theorem orderUnitSeminorm_apply (he : IsOrderUnit e) (a : E) :
     orderUnitSeminorm he a = gauge (Icc (-e) e) a :=
   (rfl)
 
-/-- The order-unit seminorm of `a` is at most `r ≥ 0` exactly when `a` lies in every order
-interval `[-s • e, s • e]` with `s > r`. -/
+/-- The order-unit seminorm of {lean}`a` is at most $`r \ge 0` exactly when {lean}`a` lies in every
+order interval $`[-s \cdot e, s \cdot e]` with $`s > r`. -/
 theorem IsOrderUnit.orderUnitSeminorm_le_iff_forall_lt (he : IsOrderUnit e) (hr : 0 ≤ r) :
     orderUnitSeminorm he a ≤ r ↔ ∀ s, r < s → -(s • e) ≤ a ∧ a ≤ s • e := by
   have := congrArg (a ∈ ·) <|
@@ -171,7 +184,8 @@ theorem IsOrderUnit.orderUnitSeminorm_le_iff_forall_lt (he : IsOrderUnit e) (hr 
   rw [orderUnitSeminorm_apply, this]
   exact forall₂_congr fun s hs => mem_smul_Icc_neg_iff (hr.trans_lt hs)
 
-/-- A vector in the order interval `[-r • e, r • e]` has order-unit seminorm at most `r`. -/
+/-- A vector in the order interval $`[-r \cdot e, r \cdot e]` has order-unit seminorm at most
+{lean}`r`. -/
 theorem IsOrderUnit.orderUnitSeminorm_le (he : IsOrderUnit e) (hr : 0 ≤ r)
     (h₁ : -(r • e) ≤ a) (h₂ : a ≤ r • e) : orderUnitSeminorm he a ≤ r :=
   (he.orderUnitSeminorm_le_iff_forall_lt hr).2 fun _s hs =>
@@ -195,15 +209,16 @@ theorem IsOrderUnit.orderUnitSeminorm_self (he : IsOrderUnit e) (he₀ : e ≠ 0
 namespace IsArchimedeanOrderUnit
 
 omit [PosSMulMono ℝ E] in
-/-- For an Archimedean order unit, a vector below every `s • e` with `s > r` is below `r • e`. -/
+/-- For an Archimedean order unit, a vector below every $`s \cdot e` with $`s > r` is below
+$`r \cdot e`. -/
 theorem le_smul_of_forall_lt (he : IsArchimedeanOrderUnit e) (h : ∀ s, r < s → a ≤ s • e) :
     a ≤ r • e :=
   sub_nonpos.1 <| he.le_zero_of_forall_le_smul fun ε hε => by
     rw [sub_le_iff_le_add, ← add_smul]
     exact h _ (lt_add_of_pos_left r hε)
 
-/-- The interval formula: for an Archimedean order unit, the order-unit seminorm of `a` is at
-most `r ≥ 0` exactly when `-r • e ≤ a ≤ r • e`. -/
+/-- The interval formula: for an Archimedean order unit, the order-unit seminorm of {lean}`a` is at
+most $`r \ge 0` exactly when $`-r \cdot e \le a \le r \cdot e`. -/
 theorem orderUnitSeminorm_le_iff (he : IsArchimedeanOrderUnit e) (hr : 0 ≤ r) :
     orderUnitSeminorm he.toIsOrderUnit a ≤ r ↔ -(r • e) ≤ a ∧ a ≤ r • e := by
   refine ⟨fun h => ?_, fun h => he.orderUnitSeminorm_le hr h.1 h.2⟩
@@ -220,7 +235,7 @@ theorem orderUnitSeminorm_eq_zero_iff (he : IsArchimedeanOrderUnit e) :
   exact le_antisymm h₂ h₁
 
 /-- The normed group structure given by the order-unit norm of an Archimedean order unit. It is
-not an instance, since the order unit `e` is not determined by `E`. -/
+not an instance, since the order unit {lean}`e` is not determined by {lean}`E`. -/
 noncomputable abbrev normedAddCommGroup (he : IsArchimedeanOrderUnit e) : NormedAddCommGroup E :=
   letI : Norm E := ⟨orderUnitSeminorm he.toIsOrderUnit⟩
   NormedAddCommGroup.ofCore (𝕜 := ℝ)
@@ -230,14 +245,15 @@ noncomputable abbrev normedAddCommGroup (he : IsArchimedeanOrderUnit e) : Normed
       norm_eq_zero_iff := fun _ => he.orderUnitSeminorm_eq_zero_iff }
 
 /-- The real normed space structure given by the order-unit norm of an Archimedean order unit,
-compatible with `TauCeti.IsArchimedeanOrderUnit.normedAddCommGroup`. -/
+compatible with {name}`TauCeti.IsArchimedeanOrderUnit.normedAddCommGroup`. -/
 noncomputable abbrev normedSpace (he : IsArchimedeanOrderUnit e) :
     letI := he.normedAddCommGroup
     NormedSpace ℝ E :=
   letI := he.normedAddCommGroup
   { norm_smul_le := fun c a => (map_smul_eq_mul (orderUnitSeminorm he.toIsOrderUnit) c a).le }
 
-/-- The norm of `TauCeti.IsArchimedeanOrderUnit.normedAddCommGroup` is the order-unit seminorm. -/
+/-- The norm of {name}`TauCeti.IsArchimedeanOrderUnit.normedAddCommGroup` is the order-unit
+seminorm. -/
 theorem norm_eq_orderUnitSeminorm (he : IsArchimedeanOrderUnit e) (a : E) :
     letI := he.normedAddCommGroup
     ‖a‖ = orderUnitSeminorm he.toIsOrderUnit a :=
@@ -251,18 +267,19 @@ section Norm
 
 variable {E : Type*} [Norm E] [AddCommGroup E] [Module ℝ E] [PartialOrder E]
 
-/-- A norm on a real ordered vector space is the *order-unit norm* of `e` when `‖e‖ = 1` and the
-closed balls about `0` are the order intervals: `‖a‖ ≤ r ↔ -r • e ≤ a ≤ r • e` for `r ≥ 0`. This
-is the hypothesis under which theorems about order-unit spaces carrying a given norm, such as
-`C(K, ℝ)` or the self-adjoint part of a unital C⋆-algebra, are stated. -/
+/-- A norm on a real ordered vector space is the _order-unit norm_ of {lean}`e` when $`\|e\| = 1`
+and the closed balls about $`0` are the order intervals:
+$`\|a\| \le r \leftrightarrow -r \cdot e \le a \le r \cdot e` for $`r \ge 0`. This is the hypothesis
+under which theorems about order-unit spaces carrying a given norm, such as $`C(K, \mathbb{R})` or
+the self-adjoint part of a unital C⋆-algebra, are stated. -/
 structure IsOrderUnitNorm (e : E) : Prop where
   norm_eq_one : ‖e‖ = 1
   norm_le_iff {a : E} {r : ℝ} (hr : 0 ≤ r) : ‖a‖ ≤ r ↔ -(r • e) ≤ a ∧ a ≤ r • e
 
 end Norm
 
-/-- The order-unit norm constructed from a nonzero Archimedean order unit `e` is an order-unit
-norm for `e`. -/
+/-- The order-unit norm constructed from a nonzero Archimedean order unit {lean}`e` is an order-unit
+norm for {lean}`e`. -/
 theorem IsArchimedeanOrderUnit.isOrderUnitNorm {E : Type*} [AddCommGroup E] [Module ℝ E]
     [PartialOrder E] [IsOrderedAddMonoid E] [PosSMulMono ℝ E] {e : E}
     (he : IsArchimedeanOrderUnit e) (he₀ : e ≠ 0) :
@@ -278,15 +295,15 @@ namespace IsOrderUnitNorm
 variable {E : Type*} [SeminormedAddCommGroup E] [Module ℝ E] [PartialOrder E] {e a b : E}
   {r : ℝ}
 
-/-- Every vector `a` is bounded below by `-‖a‖ • e`. -/
+/-- Every vector {lean}`a` is bounded below by $`-\|a\| \cdot e`. -/
 theorem neg_norm_smul_le (h : IsOrderUnitNorm e) (a : E) : -(‖a‖ • e) ≤ a :=
   ((h.norm_le_iff (norm_nonneg a)).1 le_rfl).1
 
-/-- Every vector `a` is bounded above by `‖a‖ • e`. -/
+/-- Every vector {lean}`a` is bounded above by $`\|a\| \cdot e`. -/
 theorem le_norm_smul (h : IsOrderUnitNorm e) (a : E) : a ≤ ‖a‖ • e :=
   ((h.norm_le_iff (norm_nonneg a)).1 le_rfl).2
 
-/-- The closed balls about `0` of an order-unit norm are the order intervals. -/
+/-- The closed balls about $`0` of an order-unit norm are the order intervals. -/
 theorem closedBall_zero_eq_Icc (h : IsOrderUnitNorm e) (hr : 0 ≤ r) :
     closedBall (0 : E) r = Icc (-(r • e)) (r • e) := by
   ext a
@@ -380,8 +397,8 @@ theorem norm_sup (h : IsOrderUnitNorm v) (hx : 0 ≤ x) (hy : 0 ≤ y) :
 
 end Lattice
 
-/-- The order is recovered from an order-unit norm and its unit: `a` is nonnegative exactly when
-`‖‖a‖ • e - a‖ ≤ ‖a‖`. -/
+/-- The order is recovered from an order-unit norm and its unit: {lean}`a` is nonnegative exactly
+when $`\|\|a\| \cdot e - a\| \le \|a\|`. -/
 theorem nonneg_iff_norm_smul_sub_le (h : IsOrderUnitNorm e) : 0 ≤ a ↔ ‖‖a‖ • e - a‖ ≤ ‖a‖ := by
   rw [h.norm_le_iff (norm_nonneg a), neg_le_sub_iff_le_add, sub_le_self_iff]
   exact ⟨fun ha => ⟨(h.le_norm_smul a).trans
@@ -398,12 +415,13 @@ theorem isClosed_nonneg (h : IsOrderUnitNorm e) : IsClosed {a : E | 0 ≤ a} := 
     _ ≤ ‖b - a‖ • e := h.le_norm_smul _
     _ ≤ ε • e := h.monotone_smul_right (by rw [← dist_eq_norm']; exact hab.le)
 
-/-- An order-unit norm makes `E` an ordered topological group: the order relation is closed. -/
+/-- An order-unit norm makes {lean}`E` an ordered topological group: the order relation is closed.
+-/
 theorem orderClosedTopology (h : IsOrderUnitNorm e) : OrderClosedTopology E :=
   ⟨isClosed_le_of_isClosed_nonneg h.isClosed_nonneg⟩
 
 /-- For a homogeneous order-unit norm, the order is compatible with multiplication by nonnegative
-scalars: the cone, read off from the norm by `nonneg_iff_norm_smul_sub_le`, is stable under
+scalars: the cone, read off from the norm by {name}`nonneg_iff_norm_smul_sub_le`, is stable under
 nonnegative scaling. -/
 theorem posSMulMono [NormSMulClass ℝ E] (h : IsOrderUnitNorm e) : PosSMulMono ℝ E :=
   PosSMulMono.of_smul_nonneg fun r hr b hb => by
@@ -413,13 +431,13 @@ theorem posSMulMono [NormSMulClass ℝ E] (h : IsOrderUnitNorm e) : PosSMulMono 
 
 end IsOrderUnitNorm
 
-/-- The absolute value on `ℝ` is the order-unit norm of `1`. -/
+/-- The absolute value on $`\mathbb{R}` is the order-unit norm of $`1`. -/
 theorem isOrderUnitNorm_real_one : IsOrderUnitNorm (1 : ℝ) where
   norm_eq_one := norm_one
   norm_le_iff _ := by simp [Real.norm_eq_abs, abs_le]
 
-/-- For a nonempty compact space `K`, the supremum norm on `C(K, ℝ)` is the order-unit norm of
-the constant function `1`. -/
+/-- For a nonempty compact space {lean}`K`, the supremum norm on $`C(K, \mathbb{R})` is the
+order-unit norm of the constant function $`1`. -/
 theorem isOrderUnitNorm_continuousMap_one {K : Type*} [TopologicalSpace K] [CompactSpace K]
     [Nonempty K] : IsOrderUnitNorm (1 : C(K, ℝ)) where
   norm_eq_one := norm_one
@@ -483,12 +501,14 @@ section Module
 
 variable [Module ℝ E] [FunLike G E F] [LinearMapClass G ℝ E F]
 
-/-- **Positive maps are bounded.** An order-preserving linear map `T` into a space with the
-order-unit norm of `f`, from a space whose norm dominates in the sense `a ≤ ‖a‖ • e` (for instance
-the order-unit norm of `e`), satisfies `‖T a‖ ≤ ‖T e‖ * ‖a‖`. No continuity is assumed. Order
-preservation is an explicit hypothesis, so that the domain only needs a relation `≤`; a proof of
-`Monotone T` can be passed for it. The real-valued case `f = 1` is
-`PositiveLinearMap.abs_apply_le_mul_norm`. -/
+/-- *Positive maps are bounded.* An order-preserving linear map {lean}`T` into a space with the
+order-unit norm of {lean}`f`, from a space whose norm dominates in the sense $`a \le \|a\| \cdot e`
+(for instance the order-unit norm of {lean}`e`), satisfies {lean}`‖T a‖ ≤ ‖T e‖ * ‖a‖`. No
+continuity is assumed. Order preservation is an explicit hypothesis, so that the domain only needs a
+relation $`\le`; a proof of {name}`Monotone` $`T` can be passed for it. The real-valued case
+$`f = 1` is
+{name (scope := "TauCeti.Analysis.Normed.Order.PositiveLinearMap")}`TauCeti.PositiveLinearMap.abs_apply_le_mul_norm`.
+-/
 theorem norm_map_le [LE E] (hf : IsOrderUnitNorm f) (hu : ∀ a : E, a ≤ ‖a‖ • e) (T : G)
     (hT : ∀ ⦃a b : E⦄, a ≤ b → T a ≤ T b) (a : E) : ‖T a‖ ≤ ‖T e‖ * ‖a‖ := by
   have key (b : E) : T b ≤ (‖T e‖ * ‖b‖) • f :=
@@ -499,15 +519,15 @@ theorem norm_map_le [LE E] (hf : IsOrderUnitNorm f) (hu : ∀ a : E, a ≤ ‖a�
   refine (hf.norm_le_iff (by positivity)).2 ⟨neg_le.1 ?_, key a⟩
   simpa using key (-a)
 
-/-- A monotone linear map into a space with the order-unit norm of `f`, from a space whose norm
-dominates in the sense `a ≤ ‖a‖ • e`, is Lipschitz with constant `‖T e‖`. -/
+/-- A monotone linear map into a space with the order-unit norm of {lean}`f`, from a space whose
+norm dominates in the sense $`a \le \|a\| \cdot e`, is Lipschitz with constant {lean}`‖T e‖`. -/
 theorem lipschitzWith_of_monotone [Preorder E] (hf : IsOrderUnitNorm f)
     (hu : ∀ a : E, a ≤ ‖a‖ • e) (T : G) (hT : Monotone T) : LipschitzWith ‖T e‖₊ T :=
   AddMonoidHomClass.lipschitz_of_bound_nnNorm T _ fun a => by
     exact_mod_cast hf.norm_map_le hu T hT a
 
-/-- **Automatic continuity.** A monotone linear map into a space with the order-unit norm of `f`,
-from a space whose norm dominates in the sense `a ≤ ‖a‖ • e`, is continuous. -/
+/-- *Automatic continuity.* A monotone linear map into a space with the order-unit norm of
+{lean}`f`, from a space whose norm dominates in the sense $`a \le \|a\| \cdot e`, is continuous. -/
 theorem continuous_of_monotone [Preorder E] (hf : IsOrderUnitNorm f)
     (hu : ∀ a : E, a ≤ ‖a‖ • e) (T : G) (hT : Monotone T) : Continuous T :=
   (hf.lipschitzWith_of_monotone hu T hT).continuous
@@ -518,9 +538,9 @@ section NormedSpace
 
 variable [NormedSpace ℝ E]
 
-/-- A monotone continuous linear map `T` into a space with the order-unit norm of `f`, from a
-normed space whose norm dominates in the sense `a ≤ ‖a‖ • e` with `‖e‖ ≤ 1`, has operator norm
-`‖T e‖`. -/
+/-- A monotone continuous linear map {lean}`T` into a space with the order-unit norm of {lean}`f`,
+from a normed space whose norm dominates in the sense $`a \le \|a\| \cdot e` with $`\|e\| \le 1`,
+has operator norm {lean}`‖T e‖`. -/
 theorem opNorm_eq_norm_apply [Preorder E] (hf : IsOrderUnitNorm f)
     (hu : ∀ a : E, a ≤ ‖a‖ • e) (he₁ : ‖e‖ ≤ 1) (T : E →L[ℝ] F) (hT : Monotone T) :
     ‖T‖ = ‖T e‖ :=

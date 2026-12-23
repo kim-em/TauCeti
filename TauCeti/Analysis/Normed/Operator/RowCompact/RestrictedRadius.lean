@@ -11,60 +11,65 @@ import Mathlib.RingTheory.MvPowerSeries.Trunc
 import Mathlib.Topology.WithTopology
 import TauCeti.Analysis.SpecificLimits.MonomialWeight
 import TauCeti.Order.Filter.Cofinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Improvement of radius is compact
 
-Let `R` be an ultrametric normed commutative ring and `σ` a finite set of variables. Restricting
-a series converging on the closed polydisc of polyradii `s` to a strictly smaller polydisc of
-polyradii `r` (so `rᵢ < sᵢ` for every `i`) is a completely continuous `R`-linear map
-(`TauCeti.MvPowerSeries.isCompletelyContinuous_restrictedRadiusCLM`). Its approximants are
-truncations to finitely many monomials: outside a finite set of exponents `t` the weight ratio
-`∏ (rᵢ / sᵢ) ^ tᵢ` is small, and the coefficient `aₜ` of a series `f` satisfies
-`‖aₜ‖ rᵗ = ‖aₜ‖ sᵗ ∏ (rᵢ / sᵢ) ^ tᵢ ≤ ‖f‖ₛ ∏ (rᵢ / sᵢ) ^ tᵢ`.
-No completeness of `R`, no discreteness of its value group and no assumption that the radii are
-norms of scalars is needed: the weights are real numbers throughout.
+Let $`R` be an ultrametric normed commutative ring and $`\sigma` a finite set of variables.
+Restricting a series converging on the closed polydisc of polyradii $`s` to a strictly smaller
+polydisc of polyradii $`r` (so $`r_i < s_i` for every $`i`) is a completely continuous $`R`-linear
+map ({forward}`TauCeti.MvPowerSeries.isCompletelyContinuous_restrictedRadiusCLM`). Its approximants
+are truncations to finitely many monomials: outside a finite set of exponents $`t` the weight ratio
+$`\prod_i (r_i / s_i)^{t_i}` is small, and the coefficient $`a_t` of a series $`f` satisfies
+$`\|a_t\| r^t = \|a_t\| s^t \prod_i (r_i / s_i)^{t_i} \le \|f\|_s \prod_i (r_i / s_i)^{t_i}`. No
+completeness of $`R`, no discreteness of its value group and no assumption that the radii are norms
+of scalars is needed: the weights are real numbers throughout.
 
 Strictness is essential. Over a complete nontrivial ring, the identity of a restricted-series
 algebra in at least one variable is not completely continuous
-(`TauCeti.MvPowerSeries.not_isCompletelyContinuous_id_isRestrictedSubring`), because the
+({forward}`TauCeti.MvPowerSeries.not_isCompletelyContinuous_id_isRestrictedSubring`), because the
 monomials are linearly independent, so the algebra is not a finitely generated module
-(`TauCeti.MvPowerSeries.not_finite_isRestrictedSubring`).
+({name}`TauCeti.MvPowerSeries.not_finite_isRestrictedSubring`).
 
 The matrix form of the same phenomenon is the row criterion for maps into the unit-radius
-coefficient model `C₀(σ →₀ ℕ, R)`. If the image of `x` under `u : C₀(J, R) →L[R] C₀(σ →₀ ℕ, R)`
-is the coefficient family of a series `v x` restricted at polyradii `c` with `‖v x‖ ≤ C ‖x‖`,
-then row `t` of the matrix of `u` is bounded by `C ‖1‖ c⁻ᵗ`
-(`TauCeti.MvPowerSeries.norm_matrixCoeff_le_of_apply_eq_coeff`, stated for a single row of an
-arbitrary target). When every `cᵢ > 1` this row majorant tends to zero, so `u` is row compact
-(`TauCeti.MvPowerSeries.isRowCompact_of_apply_eq_coeff`). This applies to `u` the coefficient
-isometry composed with restriction to unit radius and any bounded map into series restricted
-at `c`. Equal polyradii `cᵢ = c` give the total-degree bound `C ‖1‖ c ^ (-|t|)`.
+coefficient model $`C_0(\sigma \to_0 \mathbb{N}, R)`. If the image of $`x` under $`u`, a continuous
+$`R`-linear map from $`C_0(J, R)` to $`C_0(\sigma \to_0 \mathbb{N}, R)`, is the coefficient family
+of a series $`v(x)` restricted at polyradii $`c` with $`\|v x\| \le C \|x\|`, then row $`t` of the
+matrix of $`u` is bounded by $`C \|1\| c^{-t}`
+({forward}`TauCeti.MvPowerSeries.norm_matrixCoeff_le_of_apply_eq_coeff`, stated for a single row of
+an arbitrary target). When every $`c_i > 1` this row majorant tends to zero, so $`u` is row compact
+({forward}`TauCeti.MvPowerSeries.isRowCompact_of_apply_eq_coeff`). This applies to $`u` the
+coefficient isometry composed with restriction to unit radius and any bounded map into series
+restricted at $`c`. Equal polyradii $`c_i = c` give the total-degree bound $`C \|1\| c^{-|t|}`.
 
-The same holds on finitely many charts: for a target `C₀(Σ k, τₖ →₀ ℕ, R)` whose summand `k`
-is the coefficient model of a chart in finitely many variables `τₖ`, a map that factors on each
-chart through series restricted at polyradii `cₖ > 1` is row compact
-(`TauCeti.MvPowerSeries.isRowCompact_of_apply_sigma_eq_coeff`). Its row majorants decay chart by
-chart, and there are only finitely many charts. Charts without variables contribute a single
-row each, so a finite set of such charts gives a finite coefficient model.
+The same holds on finitely many charts: for a target $`C_0(\Sigma_k\, \tau_k \to_0 \mathbb{N}, R)`
+whose summand $`k` is the coefficient model of a chart in finitely many variables $`\tau_k`, a map
+that factors on each chart through series restricted at polyradii $`c_k > 1` is row compact
+({forward}`TauCeti.MvPowerSeries.isRowCompact_of_apply_sigma_eq_coeff`). Its row majorants decay
+chart by chart, and there are only finitely many charts. Charts without variables contribute a
+single row each, so a finite set of such charts gives a finite coefficient model.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.isCompletelyContinuous_restrictedRadiusCLM`: strict radius restriction
-  is completely continuous.
-* `TauCeti.MvPowerSeries.not_isCompletelyContinuous_id_isRestrictedSubring`: equal radii give no
-  compactness.
-* `TauCeti.MvPowerSeries.isRowCompact_of_apply_eq_coeff`: maps into the unit-radius coefficient
-  model that factor through a strictly larger radius are row compact.
-* `TauCeti.MvPowerSeries.isRowCompact_of_apply_sigma_eq_coeff`: the same on finitely many charts.
+* {forward}`TauCeti.MvPowerSeries.isCompletelyContinuous_restrictedRadiusCLM`: strict radius
+  restriction is completely continuous.
+* {forward}`TauCeti.MvPowerSeries.not_isCompletelyContinuous_id_isRestrictedSubring`: equal radii
+  give no compactness.
+* {forward}`TauCeti.MvPowerSeries.isRowCompact_of_apply_eq_coeff`: maps into the unit-radius
+  coefficient model that factor through a strictly larger radius are row compact.
+* {forward}`TauCeti.MvPowerSeries.isRowCompact_of_apply_sigma_eq_coeff`: the same on finitely many
+  charts.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §§2–3.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §§2–3.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A.
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, §5.1.1.
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, §5.1.1.
 -/
 
 public section
@@ -95,8 +100,8 @@ section Truncation
 
 variable {r : σ → ℝ}
 
-/-- Truncation of a restricted series to the monomials with exponents in a finite set `S`, as a
-linear map. -/
+/-- Truncation of a restricted series to the monomials with exponents in a finite set {lean}`S`, as
+a linear map. -/
 private noncomputable def truncLinearMap (S : Finset (σ →₀ ℕ)) :
     IsRestricted.subring (R := R) r →ₗ[R] IsRestricted.subring (R := R) r :=
   (polynomialToRestricted r).toLinearMap ∘ₗ truncFinset R S ∘ₗ
@@ -112,8 +117,8 @@ private theorem coeff_truncLinearMap [DecidableEq σ] (S : Finset (σ →₀ ℕ
 
 variable [∀ i, Fact (0 < r i)]
 
-/-- Truncation of a restricted series to the monomials with exponents in a finite set `S`, as a
-contractive continuous linear map. -/
+/-- Truncation of a restricted series to the monomials with exponents in a finite set {lean}`S`, as
+a contractive continuous linear map. -/
 private noncomputable def truncCLM (S : Finset (σ →₀ ℕ)) :
     IsRestricted.subring (R := R) r →L[R] IsRestricted.subring (R := R) r where
   toLinearMap := truncLinearMap S
@@ -132,7 +137,8 @@ private theorem coeff_truncCLM [DecidableEq σ] (S : Finset (σ →₀ ℕ))
       if t ∈ S then coeff t (f : MvPowerSeries σ R) else 0 :=
   coeff_truncLinearMap S f t
 
-/-- A truncation has finite rank: its values are combinations of the monomials indexed by `S`. -/
+/-- A truncation has finite rank: its values are combinations of the monomials indexed by {lean}`S`.
+-/
 private theorem isFiniteRank_truncCLM (S : Finset (σ →₀ ℕ)) :
     ((truncCLM S : IsRestricted.subring (R := R) r →L[R] IsRestricted.subring (R := R) r) :
       IsRestricted.subring (R := R) r →ₗ[R] IsRestricted.subring (R := R) r).IsFiniteRank := by
@@ -152,9 +158,9 @@ section RadiusRestriction
 
 variable {r s : σ → ℝ} [∀ i, Fact (0 < r i)] [∀ i, Fact (0 < s i)]
 
-/-- **Improvement of radius is completely continuous.** Over finitely many variables, restricting
-series from polyradii `s` to polyradii `r` with `rᵢ < sᵢ` for every `i` is a uniform limit of
-continuous linear maps of finite rank, namely truncations to finitely many monomials. -/
+/-- *Improvement of radius is completely continuous.* Over finitely many variables, restricting
+series from polyradii {lean}`s` to polyradii {lean}`r` with $`r_i < s_i` for every $`i` is a uniform
+limit of continuous linear maps of finite rank, namely truncations to finitely many monomials. -/
 theorem isCompletelyContinuous_restrictedRadiusCLM [Finite σ] (hrs : ∀ i, r i < s i) :
     (restrictedRadiusCLM (R := R) fun i ↦ (hrs i).le).IsCompletelyContinuous := by
   classical
@@ -191,10 +197,10 @@ section RowCompact
 variable {J : Type*} [TopologicalSpace J] [DiscreteTopology J] [DecidableEq J]
   {c : σ → ℝ} [∀ i, Fact (0 < c i)]
 
-/-- **Row bound from a larger radius.** Let `u : C₀(J, R) →L[R] C₀(I, R)` and let `i` be an
-output index at which `u x` is the coefficient of `Xᵗ` in a series `v x` restricted at polyradii
-`c`, with `‖v x‖ ≤ C ‖x‖`. Then the entries of row `i` of the matrix of `u` are bounded by
-`C ‖1‖ c⁻ᵗ`. -/
+/-- *Row bound from a larger radius.* Let {lean}`u : C₀(J, R) →L[R] C₀(I, R)` and let {lean}`i` be
+an output index at which $`u(x)` is the coefficient of $`X^t` in a series $`v(x)` restricted at
+polyradii {lean}`c`, with $`\|v x\| \le C \|x\|`. Then the entries of row {lean}`i` of the matrix of
+{lean}`u` are bounded by $`C \|1\| c^{-t}`. -/
 theorem norm_matrixCoeff_le_of_apply_eq_coeff {I : Type*} [TopologicalSpace I]
     {u : C₀(J, R) →L[R] C₀(I, R)} {i : I} {t : σ →₀ ℕ}
     (v : C₀(J, R) → IsRestricted.subring (R := R) c)
@@ -207,8 +213,8 @@ theorem norm_matrixCoeff_le_of_apply_eq_coeff {I : Type*} [TopologicalSpace I]
       simpa [ZeroAtInftyContinuousMap.norm_single] using hv (ZeroAtInftyContinuousMap.single j 1)
 
 omit [IsUltrametricDist R] in
-/-- Over finitely many variables and polyradii `cᵢ > 1`, the row majorants `C ‖1‖ c⁻ᵗ` tend to
-zero along the cofinite filter of the exponents `t`. -/
+/-- Over finitely many variables and polyradii $`c_i > 1`, the row majorants $`C \|1\| c^{-t}` tend
+to zero along the cofinite filter of the exponents $`t`. -/
 private theorem tendsto_mul_inv_prod_pow [Finite σ] (hc : ∀ i, 1 < c i) (C : ℝ) :
     Tendsto (fun t : WithDiscreteTopology (σ →₀ ℕ) ↦
       C * ‖(1 : R)‖ * (t.ofTopology.prod (c · ^ ·))⁻¹) cofinite (𝓝 0) := by
@@ -221,11 +227,12 @@ private theorem tendsto_mul_inv_prod_pow [Finite σ] (hc : ∀ i, 1 < c i) (C : 
   refine h.congr fun t ↦ ?_
   simp only [Function.comp_apply, Finsupp.prod, inv_pow, Finset.prod_inv_distrib]
 
-/-- **Maps factoring through a larger radius are row compact.** Over finitely many variables, let
-`u : C₀(J, R) →L[R] C₀(σ →₀ ℕ, R)` send each `x` to the coefficient family of a series `v x`
-restricted at polyradii `c` with every `cᵢ > 1`, where `‖v x‖ ≤ C ‖x‖`. Then `u` is row compact.
-In other words, a bounded map into series restricted at `c`, followed by restriction to unit
-radius and the coefficient isometry, is row compact. -/
+/-- *Maps factoring through a larger radius are row compact.* Over finitely many variables, let
+$`u`, a continuous $`R`-linear map from $`C_0(J, R)` to $`C_0(\sigma \to_0 \mathbb{N}, R)`, send
+each $`x` to the coefficient family of a series $`v(x)` restricted at polyradii {lean}`c` with every
+$`c_i > 1`, where $`\|v x\| \le C \|x\|`. Then {lean}`u` is row compact. In other words, a bounded
+map into series restricted at {lean}`c`, followed by restriction to unit radius and the coefficient
+isometry, is row compact. -/
 theorem isRowCompact_of_apply_eq_coeff [Finite σ] (hc : ∀ i, 1 < c i)
     {u : C₀(J, R) →L[R] C₀(WithDiscreteTopology (σ →₀ ℕ), R)}
     (v : C₀(J, R) → IsRestricted.subring (R := R) c)
@@ -236,12 +243,13 @@ theorem isRowCompact_of_apply_eq_coeff [Finite σ] (hc : ∀ i, 1 < c i)
       rcases i with ⟨t⟩
       exact norm_matrixCoeff_le_of_apply_eq_coeff v (hu · t) hv j
 
-/-- **Maps factoring through a larger radius on finitely many charts are row compact.** Let
-`u : C₀(J, R) →L[R] C₀(Σ k, τₖ →₀ ℕ, R)` map into the coefficient models of finitely many charts,
-each in finitely many variables `τₖ`. Suppose that on chart `k` each `u x` is the coefficient
-family of a series `vₖ x` restricted at polyradii `cₖ` with every `cₖᵢ > 1`, where
-`‖vₖ x‖ ≤ Cₖ ‖x‖`. Then `u` is row compact: row `(k, t)` is bounded by `Cₖ ‖1‖ cₖ⁻ᵗ`
-(`TauCeti.MvPowerSeries.norm_matrixCoeff_le_of_apply_eq_coeff`). -/
+/-- *Maps factoring through a larger radius on finitely many charts are row compact.* Let
+$`u \colon C_0(J, R) \to_{L[R]} C_0(\Sigma_k\, (\tau_k \to_0 \mathbb{N}), R)` be a continuous
+$`R`-linear map into the coefficient models of finitely many charts, each in
+finitely many variables $`\tau_k`. Suppose that on chart $`k` each $`u(x)` is the
+coefficient family of a series $`v_k x` restricted at polyradii $`c_k` with every $`c_{ki} > 1`,
+where $`\|v_k x\| \le C_k \|x\|`. Then {lean}`u` is row compact: row $`(k, t)` is bounded by
+$`C_k \|1\| c_k^{-t}` ({name}`TauCeti.MvPowerSeries.norm_matrixCoeff_le_of_apply_eq_coeff`). -/
 theorem isRowCompact_of_apply_sigma_eq_coeff {ι : Type*} [Finite ι] {τ : ι → Type*}
     [∀ k, Finite (τ k)] {c : (k : ι) → τ k → ℝ} [∀ k i, Fact (0 < c k i)]
     (hc : ∀ k i, 1 < c k i)

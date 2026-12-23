@@ -13,55 +13,63 @@ import TauCeti.Analysis.Fredholm.CompactPerturbation
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Interpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively compact symmetric perturbations over a compactly embedded domain
 
-Let `ι : D →L H` be a compact operator from a Banach space `D` into a Hilbert space `H`. A bounded
-operator `A : D →L H` with an invertible shift `c₀ • ι - A` is how an unbounded operator on `H`
-with domain `range ι` and compact resolvent is given by a bounded operator on its domain, such as
-the asymptotic operator `J₀ ∂ₜ + S` of the Floer equation with `D = H¹` and `H = L²`. This file
-shows that this property survives perturbations which are *bounded through `ι`* and keep the
-operator symmetric: if `B : D →L H` is symmetric through `ι`, `⟪B x, ι y⟫ = ⟪ι x, B y⟫`, and
-`‖(B - A) x‖ ≤ C ‖ι x‖` for all `x`, then some real shift `c • ι - B` is invertible
-(`ContinuousLinearMap.exists_isInvertible_ofReal_smul_sub_of_norm_sub_apply_le`). In the Floer
-setting, changing the zeroth-order term `S` is such a perturbation. By
-`ContinuousLinearMap.eventually_isInvertible_ofReal_smul_sub` the admissible real shifts of `B`
-are then dense.
+Let $`\iota : D \to L H` be a compact operator from a Banach space $`D` into a Hilbert space $`H`. A
+bounded operator $`A : D \to L H` with an invertible shift $`c_0 \cdot \iota - A` is how an
+unbounded operator on $`H` with domain $`\operatorname{range} \iota` and compact resolvent is given
+by a bounded operator on its domain, such as the asymptotic operator $`J_0 \partial_t + S` of the
+Floer equation with $`D = H^1` and $`H = L^2`. This file shows that this property survives
+perturbations which are _bounded through $`\iota`_ and keep the operator symmetric: if
+$`B : D \to L H` is symmetric through $`\iota`,
+$`\langle B x, \iota y \rangle = \langle \iota x, B y \rangle`, and
+$`\|(B - A) x\| \le C \|\iota x\|` for all $`x`, then some real shift $`c \cdot \iota - B` is
+invertible
+({forward}`ContinuousLinearMap.exists_isInvertible_ofReal_smul_sub_of_norm_sub_apply_le`). In the
+Floer setting, changing the zeroth-order term $`S` is such a perturbation. By
+{name (scope := "TauCeti.Analysis.Normed.Operator.LinearPMap.CommonDomain.Spectrum")}`ContinuousLinearMap.eventually_isInvertible_ofReal_smul_sub`
+the admissible real shifts of $`B` are then dense.
 
 The proof has two steps.
 
-* **The Fredholm alternative.** `B - A` is dominated by the compact operator `ι`, hence compact,
-  so every shift `c • ι - B = (c₀ • ι - A) + ((c - c₀) • ι - (B - A))` is a compact perturbation
-  of an invertible operator. It is therefore Fredholm of index zero, and invertible as soon as it
-  is injective.
-* **Countably many real eigenvalues.** A real `c` at which `c • ι - B` is not injective is a real
-  eigenvalue of the pencil, `B x = c • ι x` for some `x ≠ 0`
-  (`ContinuousLinearMap.countable_setOf_exists_ne_zero_apply_eq_ofReal_smul`). Since `B` is
-  symmetric through `ι`, eigenvectors for distinct real eigenvalues have orthogonal images under
-  `ι`, and these images are nonzero when `ι` is injective on the kernel of `B`. Normalized, they
-  form an orthonormal family in the range of `ι`, which is separable since `ι` is compact
-  (`IsCompactOperator.isSeparable_range`), so the family is countable
-  (`Orthonormal.countable_of_separableSpace`). So there are only countably many real eigenvalues,
-  and some real `c` is not one of them.
+* *The Fredholm alternative.* $`B - A` is dominated by the compact operator $`\iota`, hence compact,
+  so every shift $`c \cdot \iota - B = (c_0 \cdot \iota - A) + ((c - c_0) \cdot \iota - (B - A))` is
+  a compact perturbation of an invertible operator. It is therefore Fredholm of index zero, and
+  invertible as soon as it is injective.
+* *Countably many real eigenvalues.* A real $`c` at which $`c \cdot \iota - B` is not injective is a
+  real eigenvalue of the pencil, $`B x = c \cdot \iota x` for some $`x \ne 0`
+  ({forward}`ContinuousLinearMap.countable_setOf_exists_ne_zero_apply_eq_ofReal_smul`). Since $`B`
+  is symmetric through $`\iota`, eigenvectors for distinct real eigenvalues have orthogonal images
+  under $`\iota`, and these images are nonzero when $`\iota` is injective on the kernel of $`B`.
+  Normalized, they form an orthonormal family in the range of $`\iota`, which is separable since
+  $`\iota` is compact ({name}`IsCompactOperator.isSeparable_range`), so the family is countable
+  ({name}`Orthonormal.countable_of_separableSpace`). So there are only countably many real
+  eigenvalues, and some real $`c` is not one of them.
 
-No symmetry of `A` and no injectivity of `ι` are needed: a vector `x ≠ 0` with `ι x = 0` is not
-killed by `c₀ • ι - A`, so `A x ≠ 0`, and `(B - A) x = 0`, so `B x ≠ 0`.
+No symmetry of $`A` and no injectivity of $`\iota` are needed: a vector $`x \ne 0` with
+$`\iota x = 0` is not killed by $`c_0 \cdot \iota - A`, so $`A x \ne 0`, and $`(B - A) x = 0`, so
+$`B x \ne 0`.
 
 ## Main results
 
-* `ContinuousLinearMap.countable_setOf_exists_ne_zero_apply_eq_ofReal_smul`: an operator symmetric
-  through a compact `ι` has countably many real eigenvalues, when `ι` is injective on its kernel.
-* `ContinuousLinearMap.exists_isInvertible_ofReal_smul_sub_of_norm_sub_apply_le`: a symmetric
-  perturbation bounded through `ι` of an operator with an invertible shift has an invertible real
-  shift.
+* {forward}`ContinuousLinearMap.countable_setOf_exists_ne_zero_apply_eq_ofReal_smul`: an operator
+  symmetric through a compact $`\iota` has countably many real eigenvalues, when $`\iota` is
+  injective on its kernel.
+* {forward}`ContinuousLinearMap.exists_isInvertible_ofReal_smul_sub_of_norm_sub_apply_le`: a
+  symmetric perturbation bounded through $`\iota` of an operator with an invertible shift has an
+  invertible real shift.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Springer, 1995, Chapter IV (relatively
+* T. Kato, _Perturbation Theory for Linear Operators_, Springer, 1995, Chapter IV (relatively
   compact perturbations and operators with compact resolvent).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, Section 4 (paths of self-adjoint operators on a compactly embedded common
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, Section 4 (paths of self-adjoint operators on a compactly embedded common
   domain).
 -/
 
@@ -76,8 +84,8 @@ variable {𝕜 D H : Type*} [RCLike 𝕜] [NormedAddCommGroup D] [NormedSpace �
 
 local notation "⟪" x ", " y "⟫" => inner 𝕜 x y
 
-/-- Eigenvectors of an operator symmetric through `ι` for distinct real eigenvalues have orthogonal
-images under `ι`. -/
+/-- Eigenvectors of an operator symmetric through {lean}`ι` for distinct real eigenvalues have
+orthogonal images under {lean}`ι`. -/
 private theorem inner_eq_zero_of_apply_eq_ofReal_smul
     (hsymm : ∀ x y, ⟪B x, ι y⟫ = ⟪ι x, B y⟫) {c d : ℝ} (hcd : c ≠ d) {x y : D}
     (hx : B x = (c : 𝕜) • ι x) (hy : B y = (d : 𝕜) • ι y) : ⟪ι x, ι y⟫ = 0 := by
@@ -86,9 +94,10 @@ private theorem inner_eq_zero_of_apply_eq_ofReal_smul
   have hne : (c : 𝕜) - d ≠ 0 := sub_ne_zero.2 (RCLike.ofReal_injective.ne hcd)
   exact (mul_eq_zero.1 (by rw [sub_mul]; exact sub_eq_zero.2 h)).resolve_left hne
 
-/-- **Countably many real eigenvalues.** Let `ι` be compact and `B` symmetric through `ι`,
-`⟪B x, ι y⟫ = ⟪ι x, B y⟫`, with `ι` injective on the kernel of `B`. Then the real `c` for which
-`B x = c • ι x` has a solution `x ≠ 0` form a countable set. -/
+/-- *Countably many real eigenvalues.* Let {lean}`ι` be compact and {lean}`B` symmetric through
+{lean}`ι`, $`\langle B x, \iota y \rangle = \langle \iota x, B y \rangle`, with {lean}`ι` injective
+on the kernel of {lean}`B`. Then the real $`c` for which $`B x = c \cdot \iota x` has a solution
+$`x \ne 0` form a countable set. -/
 theorem countable_setOf_exists_ne_zero_apply_eq_ofReal_smul (hι : IsCompactOperator ι)
     (hsymm : ∀ x y, ⟪B x, ι y⟫ = ⟪ι x, B y⟫)
     (hker : Injective ((ι : D →ₗ[𝕜] H) ∘ₗ B.ker.subtype)) :
@@ -120,10 +129,11 @@ theorem countable_setOf_exists_ne_zero_apply_eq_ofReal_smul (hι : IsCompactOper
 
 variable [CompleteSpace D] [CompleteSpace H] {c₀ : 𝕜}
 
-/-- **Relatively compact symmetric perturbations keep an invertible real shift.** Let `ι` be
-compact and `A` an operator with an invertible shift `c₀ • ι - A`. If `B` is symmetric through `ι`,
-`⟪B x, ι y⟫ = ⟪ι x, B y⟫`, and `B - A` is bounded through `ι`, `‖(B - A) x‖ ≤ C ‖ι x‖`, then some
-real shift `c • ι - B` is invertible. -/
+/-- *Relatively compact symmetric perturbations keep an invertible real shift.* Let {lean}`ι` be
+compact and {lean}`A` an operator with an invertible shift $`c_0 \cdot \iota - A`. If {lean}`B` is
+symmetric through {lean}`ι`, $`\langle B x, \iota y \rangle = \langle \iota x, B y \rangle`, and
+$`B - A` is bounded through {lean}`ι`, $`\|(B - A) x\| \le C \|\iota x\|`, then some real shift
+$`c \cdot \iota - B` is invertible. -/
 theorem exists_isInvertible_ofReal_smul_sub_of_norm_sub_apply_le (hι : IsCompactOperator ι)
     (h₀ : (c₀ • ι - A).IsInvertible) (hsymm : ∀ x y, ⟪B x, ι y⟫ = ⟪ι x, B y⟫) {C : ℝ}
     (hBA : ∀ x, ‖(B - A) x‖ ≤ C * ‖ι x‖) : ∃ c : ℝ, ((c : 𝕜) • ι - B).IsInvertible := by

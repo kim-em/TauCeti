@@ -13,38 +13,42 @@ import TauCeti.Analysis.Normed.Lp.Schur
 import TauCeti.Analysis.Normed.Module.WeakSpace.Bounded
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Dual
 import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Reflexive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dunford–Pettis property through the dual, and `c₀`
+# The Dunford–Pettis property through the dual, and $`c_0`
 
-This file derives the Dunford–Pettis property of a normed space from properties of its dual,
-using the sequence criterion `TauCeti.hasDunfordPettisProperty_iff`, and applies this to `c₀`.
+This file derives the Dunford–Pettis property of a normed space from properties of its dual, using
+the sequence criterion {name}`TauCeti.hasDunfordPettisProperty_iff`, and applies this to $`c_0`.
 
-* If every weakly null sequence in the dual of `E` is norm null, then `E` has the Dunford–Pettis
-  property: a weakly null sequence in `E` is bounded.
-* If the dual of `E` has the Dunford–Pettis property, so does `E`: the canonical embedding into
-  the bidual carries weakly null sequences in `E` to weakly null sequences in the dual of
-  `StrongDual 𝕜 E`.
-* By the duality `C₀(ι, 𝕜)* = ℓ¹` and Schur's theorem for `ℓ¹`, the space `C₀(ι, 𝕜)` has the
-  Dunford–Pettis property.
+* If every weakly null sequence in the dual of $`E` is norm null, then $`E` has the Dunford–Pettis
+  property: a weakly null sequence in $`E` is bounded.
+* If the dual of $`E` has the Dunford–Pettis property, so does $`E`: the canonical embedding into
+  the bidual carries weakly null sequences in $`E` to weakly null sequences in the dual of
+  $`\operatorname{StrongDual}(\mathbb{k}, E)`.
+* By the duality $`C_0(\iota, \mathbb{k})^* = \mathcal{l}^1` and Schur's theorem for
+  $`\mathcal{l}^1`, the space $`C_0(\iota, \mathbb{k})` has the Dunford–Pettis property.
 
-The space `c₀` also shows that weakly null sequences of functionals cannot be replaced by weak-star
-null ones in the sequence criterion: the unit vectors are weakly null, the coordinate functionals
-are weak-star null, and they pair to `1`.
+The space $`c_0` also shows that weakly null sequences of functionals cannot be replaced by
+weak-star null ones in the sequence criterion: the unit vectors are weakly null, the coordinate
+functionals are weak-star null, and they pair to $`1`.
 
 ## Main results
 
-* `TauCeti.hasDunfordPettisProperty_of_tendsto_dual`: weakly null sequences in the dual being norm
-  null implies the Dunford–Pettis property.
-* `TauCeti.HasDunfordPettisProperty.of_dual`: the Dunford–Pettis property passes from the dual to
-  the space.
-* `ZeroAtInftyContinuousMap.hasDunfordPettisProperty`: `c₀` has the Dunford–Pettis property.
-* `ZeroAtInftyContinuousMap.not_forall_tendsto_apply_of_tendsto_toWeakDual`: the sequence
-  criterion fails for weak-star null sequences of functionals on `c₀`.
+* {forward}`TauCeti.hasDunfordPettisProperty_of_tendsto_dual`: weakly null sequences in the dual
+  being norm null implies the Dunford–Pettis property.
+* {forward}`TauCeti.HasDunfordPettisProperty.of_dual`: the Dunford–Pettis property passes from the
+  dual to the space.
+* {forward}`ZeroAtInftyContinuousMap.hasDunfordPettisProperty`: $`c_0` has the Dunford–Pettis
+  property.
+* {forward}`ZeroAtInftyContinuousMap.not_forall_tendsto_apply_of_tendsto_toWeakDual`: the sequence
+  criterion fails for weak-star null sequences of functionals on $`c_0`.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §5.4.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §5.4.
 -/
 
 public section
@@ -56,8 +60,8 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- If every weakly null sequence in the dual of `E` is norm null (the dual has the Schur
-property), then `E` has the Dunford–Pettis property. -/
+/-- If every weakly null sequence in the dual of {lean}`E` is norm null (the dual has the Schur
+property), then {lean}`E` has the Dunford–Pettis property. -/
 theorem hasDunfordPettisProperty_of_tendsto_dual
     (h : ∀ ⦃f : ℕ → StrongDual 𝕜 E⦄,
       Tendsto (fun n ↦ toWeakSpace 𝕜 (StrongDual 𝕜 E) (f n)) atTop (𝓝 0) →
@@ -71,7 +75,7 @@ theorem hasDunfordPettisProperty_of_tendsto_dual
     (by simpa using (h hf).norm.mul_const C)
   exact mul_le_mul_of_nonneg_left (hC _ ⟨n, rfl⟩) (norm_nonneg _)
 
-/-- If the dual of `E` has the Dunford–Pettis property, then so does `E`. -/
+/-- If the dual of {lean}`E` has the Dunford–Pettis property, then so does {lean}`E`. -/
 theorem HasDunfordPettisProperty.of_dual (h : HasDunfordPettisProperty 𝕜 (StrongDual 𝕜 E)) :
     HasDunfordPettisProperty 𝕜 E := by
   refine hasDunfordPettisProperty_iff.2 fun x f hx hf ↦ ?_
@@ -92,8 +96,8 @@ namespace ZeroAtInftyContinuousMap
 variable {𝕜 ι : Type*} [RCLike 𝕜] [TopologicalSpace ι] [DiscreteTopology ι]
 
 variable (𝕜 ι) in
-/-- **The Dunford–Pettis property of `c₀`.** On a discrete index type, `C₀(ι, 𝕜)` has the
-Dunford–Pettis property. -/
+/-- *The Dunford–Pettis property of $`c_0`.* On a discrete index type, $`C_0(\iota, \mathbb{k})` has
+the Dunford–Pettis property. -/
 theorem hasDunfordPettisProperty : TauCeti.HasDunfordPettisProperty 𝕜 C₀(ι, 𝕜) := by
   refine TauCeti.hasDunfordPettisProperty_of_tendsto_dual fun f hf ↦ ?_
   -- Under `C₀(ι, 𝕜)* = ℓ¹` the sequence is weakly null in `ℓ¹`, hence norm null by Schur;
@@ -109,9 +113,10 @@ theorem hasDunfordPettisProperty : TauCeti.HasDunfordPettisProperty 𝕜 C₀(ι
 
 variable (𝕜 ι) in
 /-- Weak-star null sequences of functionals cannot replace weakly null ones in the sequence
-criterion for the Dunford–Pettis property (`TauCeti.hasDunfordPettisProperty_iff`): on an infinite
-discrete index type, a sequence of distinct unit vectors of `C₀(ι, 𝕜)` is weakly null, the
-corresponding coordinate functionals are weak-star null, and every pairing equals `1`. -/
+criterion for the Dunford–Pettis property ({name}`TauCeti.hasDunfordPettisProperty_iff`): on an
+infinite discrete index type, a sequence of distinct unit vectors of $`C_0(\iota, \mathbb{k})` is
+weakly null, the corresponding coordinate functionals are weak-star null, and every pairing equals
+$`1`. -/
 theorem not_forall_tendsto_apply_of_tendsto_toWeakDual [Infinite ι] :
     ¬ ∀ ⦃x : ℕ → C₀(ι, 𝕜)⦄ ⦃f : ℕ → StrongDual 𝕜 C₀(ι, 𝕜)⦄,
         Tendsto (fun n ↦ toWeakSpace 𝕜 C₀(ι, 𝕜) (x n)) atTop (𝓝 0) →

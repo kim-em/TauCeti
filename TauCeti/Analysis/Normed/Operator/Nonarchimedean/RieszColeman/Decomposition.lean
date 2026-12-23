@@ -16,83 +16,95 @@ import TauCeti.RingTheory.PowerSeries.Entire.Coprime
 import TauCeti.RingTheory.PowerSeries.Entire.Division
 import TauCeti.Topology.Algebra.Algebra.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riesz–Coleman decomposition on model spaces
 
-Let `R` be a complete ultrametric normed commutative ring with Tate scalars, let
-`u : C₀(I, R) →L[R] C₀(I, R)` be a row-compact operator, and suppose its Fredholm series
-`H_u = det (1 - T u)` admits a factorisation
+Let $`R` be a complete ultrametric normed commutative ring with Tate scalars, let $`u`, a continuous
+$`R`-linear map from $`C_0(I, R)` to itself, be a row-compact operator, and suppose its Fredholm
+series $`H_u = \det(1 - T(u))` admits a factorisation
 
-  `H_u = Q * S`
+  $`H_u = Q \cdot S`
 
-where `Q : R[X]` has `IsUnit Q.leadingCoeff`, `S` is an entire power series, and `Q` and `S` are
-coprime in the subring `PowerSeries.IsEntire.subring R` of entire series (note that `H_u(0) = 1`
-forces `Q(0)` to be a unit, so rescaling `Q` by `Q(0)⁻¹` reduces to the normalised case
-`Q(0) = 1`).
+where $`Q : R[X]` has {name}`IsUnit` of {name}`Polynomial.leadingCoeff` of $`Q`, $`S` is an entire
+power series, and $`Q` and $`S` are coprime in the subring {name}`PowerSeries.IsEntire.subring` over
+$`R` of entire series (note that $`H_u(0) = 1` forces $`Q(0)` to be a unit, so rescaling $`Q` by
+$`Q(0)^{-1}` reduces to the normalised case $`Q(0) = 1`).
 
-Following Coleman (Appendix A4), set `c = Ring.inverse Q.leadingCoeff` and consider the polynomial
-`B = 1 - c Q*`, where `Q* = Q.reverse`. Since `IsUnit Q.leadingCoeff` gives `B(0) = 0`, the
-operator `v = B(u)` is row compact before any normalisation. Note also that
-`u.rieszColemanProjection (C b * Q) = u.rieszColemanProjection Q` for any unit `b`
-(`ContinuousLinearMap.rieszColemanProjection_C_mul`).
+Following Coleman (Appendix A4), set $`c` = {name}`Ring.inverse` of {name}`Polynomial.leadingCoeff`
+of $`Q` and consider the polynomial $`B = 1 - c Q^*`, where $`Q^*` = {name}`Polynomial.reverse` of
+$`Q`. Since {name}`IsUnit` of {name}`Polynomial.leadingCoeff` of $`Q` gives $`B(0) = 0`, the
+operator $`v = B(u)` is row compact before any normalisation. Note also that
+$`\operatorname{rieszColemanProjection}(u, C(b) \cdot Q) = \operatorname{rieszColemanProjection}(u, Q)`
+for any unit $`b` ({forward}`ContinuousLinearMap.rieszColemanProjection_C_mul`).
 
-Working with the normalised pair `(Q₁, S₁) = (Q(0)⁻¹ Q, Q(0) S)` satisfying `Q₁(0) = 1` (which
-leaves `B`, `v`, and the projector unchanged), polynomial spectral mapping gives
+Working with the normalised pair $`(Q_1, S_1) = (Q(0)^{-1} Q, Q(0) S)` satisfying $`Q_1(0) = 1`
+(which leaves $`B`, $`v`, and the projector unchanged), polynomial spectral mapping gives
 
-  `H_v(T) = D(B, H_u)(T) = D(B, Q₁)(T) * D(B, S₁)(T) = (1 - T) ^ (deg Q₁) * D(B, S₁)(T)`.
+  $`H_v(T) = D(B, H_u)(T) = D(B, Q_1)(T) \cdot D(B, S_1)(T) = (1 - T)^{\deg Q_1} \cdot D(B, S_1)(T)`.
 
-Because `Q₁` and `S₁` are coprime entire series, `D(B, S₁)(1)` is a unit in `R`, so `H_v` has a
-good zero of order `d = deg Q₁ = deg Q` at `T = 1`. The Riesz projector
+Because $`Q_1` and $`S_1` are coprime entire series, $`D(B, S_1)(1)` is a unit in $`R`, so $`H_v`
+has a good zero of order $`d = \deg Q_1 = \deg Q` at $`T = 1`. The Riesz projector
 
-  `u.rieszColemanProjection Q = v.rieszProjection 1 (deg Q)`
+  $`\operatorname{rieszColemanProjection}(u, Q) = \operatorname{rieszProjection}(v, 1, \deg Q)`
 
-therefore cuts out a finite projective `u`-stable summand `range E` of constant rank `deg Q` on
-`Spec R` on whose complement `1 - v = c Q*(u)` is invertible. Both `B` and
-`IsRieszColemanProjection` are invariant under scaling `Q` by a unit of `R`.
+therefore cuts out a finite projective $`u`-stable summand $`\operatorname{range} E` of constant
+rank $`\deg Q` on $`\operatorname{Spec} R` on whose complement $`1 - v = c(Q)\cdot(u)` is
+invertible. Both $`B` and {forward}`ContinuousLinearMap.IsRieszColemanProjection` are invariant
+under scaling $`Q` by a unit of $`R`.
 
-Comparing `H_u = Q₁ * S₁` with the multiplicative splitting `H_u = H_(uE) * H_(u(1-E))`, where
-`H_(uE)` is the reversed characteristic polynomial `P = det (1 - X (u|_{range E}))` of degree at
-most `deg Q₁` and `Q₁*(u * (1 - E))` is invertible on `C₀(I, R)`, coprimality of `Q₁` and
-`H_(u(1-E))` forces `Q₁ ∣ P` in entire series; monic division by `lc(Q₁)⁻¹ Q₁` (using `Q₁(0) = 1`)
-and degree comparison yield `P = Q₁` and `H_(u(1-E)) = S₁`. Constant-rank Cayley–Hamilton on the
-finite projective module `range E` then yields exact annihilation `Q₁*(u) * E = 0` directly from
-`P = Q₁` and the rank bound `rankAtStalk E.range p ≤ deg Q₁`, establishing
-`IsRieszColemanProjection u Q (u.rieszColemanProjection Q)` together with the Fredholm factor
-identities `H_(uE) = Q(0)⁻¹ Q` and `H_(u(1-E)) = Q(0) S` (which simplify to `Q` and `S` when
-`Q(0) = 1`).
+Comparing $`H_u = Q_1 \cdot S_1` with the multiplicative splitting $`H_u = H_{uE} \cdot H_{u(1-E)}`,
+where $`H_{uE}` is the reversed characteristic polynomial
+$`P = \det(1 - X (u|_{\operatorname{range} E}))` of degree at most $`\deg Q_1` and
+$`Q_1\cdot(u \cdot (1 - E))` is invertible on $`C_0(I, R)`, coprimality of $`Q_1` and $`H_{u(1-E)}`
+forces $`Q_1 \mid P` in entire series; monic division by $`lc(Q_1)^{-1} Q_1` (using $`Q_1(0) = 1`)
+and degree comparison yield $`P = Q_1` and $`H_{u(1-E)} = S_1`. Constant-rank Cayley–Hamilton on the
+finite projective module $`\operatorname{range} E` then yields exact annihilation
+$`Q_1\cdot(u) \cdot E = 0` directly from $`P = Q_1` and the rank bound
+$`\operatorname{rankAtStalk}(\operatorname{range} E, p) \le \deg Q_1`, establishing
+{forward}`ContinuousLinearMap.IsRieszColemanProjection` for $`u`, $`Q` and the projector
+{forward}`ContinuousLinearMap.rieszColemanProjection` of $`u` and $`Q` together with the Fredholm
+factor identities $`H_{uE} = Q(0)^{-1} Q` and $`H_{u(1-E)} = Q(0) S` (which simplify to $`Q` and
+$`S` when $`Q(0) = 1`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.rieszColemanProjection`: the explicit Riesz–Coleman projector
-  `(B(u)).rieszProjection 1 Q.natDegree` for `B = 1 - lc(Q)⁻¹ Q*`.
+* {forward}`ContinuousLinearMap.rieszColemanProjection`: the explicit Riesz–Coleman projector
+  $`\operatorname{rieszProjection}(B(u), 1, \operatorname{natDegree}(Q))` for
+  $`B = 1 - lc(Q)^{-1} Q^*`.
 
 ## Main results
 
-* `ContinuousLinearMap.IsRowCompact.isRieszColemanProjection_rieszColemanProjection` and
-  `ContinuousLinearMap.IsRowCompact.exists_isRieszColemanProjection`: existence of the
-  Riesz–Coleman projection for a coprime polynomial factorisation `H_u = Q * S` on `C₀(I, R)`.
-* `ContinuousLinearMap.IsRieszColemanProjection.rankAtStalk_range`,
-  `ContinuousLinearMap.IsRowCompact.rankAtStalk_ker_aeval_reverse`,
-  `ContinuousLinearMap.IsRieszColemanProjection.finrank_range`, and
-  `ContinuousLinearMap.IsRowCompact.finrank_ker_aeval_reverse`: `range E = ker Q*(u)` has constant
-  stalk rank `deg Q` on `Spec R` (and dimension `deg Q` over a field).
-* `ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_matrixCoeff_mul`,
-  `ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_matrixCoeff_mul_one_sub`, and
-  `ContinuousLinearMap.IsRieszColemanProjection.projectiveCharpolyRev_restrict_range`: the Fredholm
-  factors on the two summands are `H_(uE) = C (Ring.inverse (Q.coeff 0)) * Q` and
-  `H_(u(1-E)) = C (Q.coeff 0) * S`, and
-  `det (1 - X (u|_{range E})) = C (Ring.inverse (Q.coeff 0)) * Q`
-  (simplifying to `Q` and `S` when `Q(0) = 1`).
+* {forward}`ContinuousLinearMap.IsRowCompact.isRieszColemanProjection_rieszColemanProjection` and
+  {forward}`ContinuousLinearMap.IsRowCompact.exists_isRieszColemanProjection`: existence of the
+  Riesz–Coleman projection for a coprime polynomial factorisation $`H_u = Q \cdot S` on
+  $`C_0(I, R)`.
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.rankAtStalk_range`,
+  {forward}`ContinuousLinearMap.IsRowCompact.rankAtStalk_ker_aeval_reverse`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.finrank_range`, and
+  {forward}`ContinuousLinearMap.IsRowCompact.finrank_ker_aeval_reverse`:
+  $`\operatorname{range} E = \ker Q^*(u)` has constant stalk rank $`\deg Q` on
+  $`\operatorname{Spec} R` (and dimension $`\deg Q` over a field).
+* {forward}`ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_matrixCoeff_mul`,
+  {forward}`ContinuousLinearMap.IsRieszColemanProjection.charPowerSeries_matrixCoeff_mul_one_sub`,
+  and {forward}`ContinuousLinearMap.IsRieszColemanProjection.projectiveCharpolyRev_restrict_range`:
+  the Fredholm factors on the two summands are
+  $`H_{uE} = C(\operatorname{Ring.inverse}(\operatorname{coeff}(Q, 0))) \cdot Q` and
+  $`H_{u(1-E)} = C(\operatorname{coeff}(Q, 0)) \cdot S`, and
+  $`\det(1 - X \cdot u|_{\operatorname{range} E}) = C(\operatorname{Ring.inverse}(\operatorname{coeff}(Q, 0))) \cdot Q`
+  (simplifying to $`Q` and $`S` when $`Q(0) = 1`).
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A, A4.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.2.
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7.
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7.
 -/
 
 public section
@@ -108,15 +120,15 @@ section Defs
 variable {I R : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq I]
   [NormedCommRing R] [TauCeti.NormedRing.IsTate R]
 
-/-- The **Riesz–Coleman projector** of an endomorphism `u : C₀(I, R) →L[R] C₀(I, R)` attached to a
-polynomial `Q : R[X]`: the Riesz projector at `1` of order `Q.natDegree` of the operator `B(u)`,
-where `B = 1 - lc(Q)⁻¹ Q*` and `Q* = Q.reverse`. -/
+/-- The *Riesz–Coleman projector* of an endomorphism {lean}`u : C₀(I, R) →L[R] C₀(I, R)` attached to
+a polynomial $`Q : R[X]`: the Riesz projector at $`1` of order {lean}`Q.natDegree` of the operator
+$`B(u)`, where $`B = 1 - lc(Q)^{-1} Q^*` and $`Q^*` = {name}`Polynomial.reverse` of $`Q`. -/
 noncomputable def rieszColemanProjection (u : C₀(I, R) →L[R] C₀(I, R)) (Q : R[X]) :
     C₀(I, R) →L[R] C₀(I, R) :=
   (Polynomial.aeval u (1 - Polynomial.C (Ring.inverse Q.leadingCoeff) * Q.reverse)).rieszProjection
     1 Q.natDegree
 
-/-- Unfolding of `ContinuousLinearMap.rieszColemanProjection`. -/
+/-- Unfolding of {name}`ContinuousLinearMap.rieszColemanProjection`. -/
 theorem rieszColemanProjection_def (u : C₀(I, R) →L[R] C₀(I, R)) (Q : R[X]) :
     u.rieszColemanProjection Q =
       (Polynomial.aeval u
@@ -124,13 +136,13 @@ theorem rieszColemanProjection_def (u : C₀(I, R) →L[R] C₀(I, R)) (Q : R[X]
         1 Q.natDegree :=
   (rfl)
 
-/-- For `Q = 1`, the explicit Riesz–Coleman projector is `0`. -/
+/-- For $`Q = 1`, the explicit Riesz–Coleman projector is $`0`. -/
 @[simp]
 theorem rieszColemanProjection_one (u : C₀(I, R) →L[R] C₀(I, R)) :
     u.rieszColemanProjection 1 = 0 := by
   simp [rieszColemanProjection_def]
 
-/-- Scaling `Q` by a unit scalar does not change `u.rieszColemanProjection Q`. -/
+/-- Scaling {lean}`Q` by a unit scalar does not change {lean}`u.rieszColemanProjection Q`. -/
 @[simp]
 theorem rieszColemanProjection_C_mul (u : C₀(I, R) →L[R] C₀(I, R)) {Q : R[X]}
     {b : R} (hb : IsUnit b) :
@@ -147,8 +159,8 @@ variable {I R : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq I]
   [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
   [TauCeti.NormedRing.IsTate R]
 
-/-- Under a coprime factorisation `H_u = Q * S`, the operator `B(u)` for `B = 1 - lc(Q)⁻¹ Q*` has a
-good Fredholm zero at `1` of order `Q.natDegree`. -/
+/-- Under a coprime factorisation $`H_u = Q \cdot S`, the operator $`B(u)` for
+$`B = 1 - lc(Q)^{-1} Q^*` has a good Fredholm zero at $`1` of order {lean}`Q.natDegree`. -/
 private theorem isGoodZero_charPowerSeries_aeval_one_sub_C_mul_reverse
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {Q : R[X]} {S : R⟦X⟧}
     (hQ0 : Q.coeff 0 = 1) (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -188,8 +200,9 @@ private theorem isGoodZero_charPowerSeries_aeval_one_sub_C_mul_reverse
   exact hg.isGoodZero_X_sub_C_pow_mul_iff.mpr hgu
 
 omit [IsUltrametricDist R] [CompleteSpace R] in
-/-- For a Riesz projection `E` of `1 - lc(Q)⁻¹ Q*(u)` at `1`, scaling `hEv.inverse` by
-`lc(Q)⁻¹` provides a complementary inverse of `Q*(u)` on `ker E` lying in the closure of `R[u]`.
+/-- For a Riesz projection {lean}`E` of $`1 - lc(Q)^{-1} Q^*(u)` at $`1`, scaling
+{lean}`hEv.inverse` by $`lc(Q)^{-1}` provides a complementary inverse of $`Q\cdot(u)` on $`\ker E`
+lying in the closure of $`R[u]`.
 -/
 private theorem exists_inverse_aeval_reverse_of_isRieszProjection
     {M : Type*} [SeminormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
@@ -214,8 +227,8 @@ private theorem exists_inverse_aeval_reverse_of_isRieszProjection
   obtain ⟨w, hw₁, hw₂, hw₃, hw₄, hw⟩ := hS.exists_inverse
   exact ⟨w, hw₁, hw₂, hw₃, hw₄, hsub hw⟩
 
-/-- Core determinant and Cayley–Hamilton step: for `E = u.rieszColemanProjection Q`, the Fredholm
-factors satisfy `H_(uE) = Q` and `H_(u(1-E)) = S`, and `Q*(u) * E = 0`. -/
+/-- Core determinant and Cayley–Hamilton step: for $`E` = {lean}`u.rieszColemanProjection Q`, the
+Fredholm factors satisfy $`H_{uE} = Q` and $`H_{u(1-E)} = S`, and $`Q\cdot(u) \cdot E = 0`. -/
 private theorem charPowerSeries_and_aeval_reverse_rieszColemanProjection
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {Q : R[X]} {S : R⟦X⟧}
     (hQ0 : Q.coeff 0 = 1) (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -270,8 +283,9 @@ private theorem charPowerSeries_and_aeval_reverse_rieszColemanProjection
   simpa only [LinearMap.comp_apply, Submodule.coe_subtype, ← toLinearMap_aeval, coe_coe,
     mul_apply_eq_comp, LinearMap.zero_apply, zero_apply] using hx
 
-/-- Normalised-case construction of `E = u.rieszColemanProjection Q`: returns the Riesz–Coleman
-projection certificate, constant stalk rank, and both Fredholm factor identities when `Q(0) = 1`.
+/-- Normalised-case construction of $`E` = {lean}`u.rieszColemanProjection Q`: returns the
+Riesz–Coleman projection certificate, constant stalk rank, and both Fredholm factor identities when
+$`Q(0) = 1`.
 -/
 private theorem rieszColemanProjection_aux {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact)
     {Q : R[X]} {S : R⟦X⟧} (hQ0 : Q.coeff 0 = 1) (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -322,9 +336,9 @@ private theorem rieszColemanProjection_aux {u : C₀(I, R) →L[R] C₀(I, R)} (
         by simpa only [pow_one] using hzero, hex⟩,
     hrank, hcharE, hcharCompl⟩
 
-/-- Wraps `rieszColemanProjection_aux` by normalising `Q` once and returning the Riesz–Coleman
-projection certificate, the constant stalk rank, and both Fredholm factor identities for the
-original factorisation `H_u = Q * S`. -/
+/-- Wraps {name}`rieszColemanProjection_aux` by normalising {lean}`Q` once and returning the
+Riesz–Coleman projection certificate, the constant stalk rank, and both Fredholm factor identities
+for the original factorisation $`H_u = Q \cdot S`. -/
 private theorem rieszColemanProjection_spec
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {Q : R[X]} {S : R⟦X⟧}
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -344,11 +358,11 @@ private theorem rieszColemanProjection_spec
   exact ⟨(isRieszColemanProjection_C_mul_iff hb).mp hE₁,
     fun p ↦ (hrank₁ p).trans hQ₁deg, hcharE, hcharCompl⟩
 
-/-- **The Riesz–Coleman projector at a coprime polynomial factor.** Let `u` be row compact on
-`C₀(I, R)`, and suppose `H_u = Q * S` where `Q.leadingCoeff` is a unit, `S` is entire, and `Q`,
-`S` are coprime entire series. Then `u.rieszColemanProjection Q` is a Riesz–Coleman projection of
-`u` for `Q`. The factorisation forces `Q(0)` to be a unit, covering both normalised (`Q(0) = 1`)
-and monic polynomial factors. -/
+/-- *The Riesz–Coleman projector at a coprime polynomial factor.* Let {lean}`u` be row compact on
+$`C_0(I, R)`, and suppose $`H_u = Q \cdot S` where {lean}`Q.leadingCoeff` is a unit, {lean}`S` is
+entire, and {lean}`Q`, {lean}`S` are coprime entire series. Then {lean}`u.rieszColemanProjection Q`
+is a Riesz–Coleman projection of {lean}`u` for {lean}`Q`. The factorisation forces $`Q(0)` to be a
+unit, covering both normalised ($`Q(0) = 1`) and monic polynomial factors. -/
 theorem IsRowCompact.isRieszColemanProjection_rieszColemanProjection
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {Q : R[X]} {S : R⟦X⟧}
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -357,9 +371,10 @@ theorem IsRowCompact.isRieszColemanProjection_rieszColemanProjection
     IsRieszColemanProjection u Q (u.rieszColemanProjection Q) :=
   (rieszColemanProjection_spec hu hQ hS hQS hcop).1
 
-/-- **Existence of the Riesz–Coleman projection on model spaces.** Let `u` be row compact on
-`C₀(I, R)`, and suppose `H_u = Q * S` where `Q.leadingCoeff` is a unit, `S` is entire, and `Q`,
-`S` are coprime entire series. Then `u` admits a Riesz–Coleman projection for `Q`. -/
+/-- *Existence of the Riesz–Coleman projection on model spaces.* Let {lean}`u` be row compact on
+$`C_0(I, R)`, and suppose $`H_u = Q \cdot S` where {lean}`Q.leadingCoeff` is a unit, {lean}`S` is
+entire, and {lean}`Q`, {lean}`S` are coprime entire series. Then {lean}`u` admits a Riesz–Coleman
+projection for {lean}`Q`. -/
 theorem IsRowCompact.exists_isRieszColemanProjection
     {u : C₀(I, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact) {Q : R[X]} {S : R⟦X⟧}
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -370,9 +385,9 @@ theorem IsRowCompact.exists_isRieszColemanProjection
 
 namespace IsRieszColemanProjection
 
-/-- Any Riesz–Coleman projection of a row-compact operator `u` at a coprime factorisation
-`H_u = Q * S`, with `IsUnit Q.leadingCoeff` and `S` entire, agrees with the explicit
-Riesz–Coleman projector `u.rieszColemanProjection Q`. -/
+/-- Any Riesz–Coleman projection of a row-compact operator {lean}`u` at a coprime factorisation
+$`H_u = Q \cdot S`, with {lean}`IsUnit Q.leadingCoeff` and {lean}`S` entire, agrees with the
+explicit Riesz–Coleman projector {lean}`u.rieszColemanProjection Q`. -/
 theorem eq_rieszColemanProjection {u E : C₀(I, R) →L[R] C₀(I, R)} {Q : R[X]} {S : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsRowCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -382,9 +397,10 @@ theorem eq_rieszColemanProjection {u E : C₀(I, R) →L[R] C₀(I, R)} {Q : R[X
   hE.toIsSpectralProjection.unique
     (hu.isRieszColemanProjection_rieszColemanProjection hQ hS hQS hcop).toIsSpectralProjection
 
-/-- **Constant stalk rank of the Riesz–Coleman summand.** For a row-compact operator `u` with a
-coprime factorisation `H_u = Q * S`, where `IsUnit Q.leadingCoeff` and `S` is entire, the finite
-projective summand `range E = ker Q*(u)` has rank `Q.natDegree` at every prime ideal of `R`. -/
+/-- *Constant stalk rank of the Riesz–Coleman summand.* For a row-compact operator {lean}`u` with a
+coprime factorisation $`H_u = Q \cdot S`, where {lean}`IsUnit Q.leadingCoeff` and {lean}`S` is
+entire, the finite projective summand $`\operatorname{range} E = \ker Q^*(u)` has rank
+{lean}`Q.natDegree` at every prime ideal of {lean}`R`. -/
 theorem rankAtStalk_range {u E : C₀(I, R) →L[R] C₀(I, R)} {Q : R[X]} {S : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsRowCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -396,10 +412,11 @@ theorem rankAtStalk_range {u E : C₀(I, R) →L[R] C₀(I, R)} {Q : R[X]} {S : 
   rw [hE.toIsSpectralProjection.unique hE'.toIsSpectralProjection]
   exact hrank p
 
-/-- **Fredholm factor on the finite Riesz–Coleman summand.** For a row-compact operator `u` with a
-coprime factorisation `H_u = Q * S`, where `IsUnit Q.leadingCoeff` and `S` is entire, the
-Fredholm series of `u * E` is the normalised polynomial `C (Ring.inverse (Q.coeff 0)) * Q`
-(which simplifies to `Q` when `Q.coeff 0 = 1`). -/
+/-- *Fredholm factor on the finite Riesz–Coleman summand.* For a row-compact operator {lean}`u` with
+a coprime factorisation $`H_u = Q \cdot S`, where {lean}`IsUnit Q.leadingCoeff` and {lean}`S` is
+entire, the Fredholm series of $`u \cdot E` is the normalised polynomial
+{lean}`C (Ring.inverse (Q.coeff 0)) * Q` (which simplifies to {lean}`Q` when {lean}`Q.coeff 0 = 1`).
+-/
 theorem charPowerSeries_matrixCoeff_mul {u E : C₀(I, R) →L[R] C₀(I, R)} {Q : R[X]} {S : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsRowCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -411,10 +428,10 @@ theorem charPowerSeries_matrixCoeff_mul {u E : C₀(I, R) →L[R] C₀(I, R)} {Q
   rw [hE.toIsSpectralProjection.unique hE'.toIsSpectralProjection]
   exact hchar
 
-/-- **Fredholm factor on the complementary Riesz–Coleman summand.** For a row-compact operator `u`
-with a coprime factorisation `H_u = Q * S`, where `IsUnit Q.leadingCoeff` and `S` is entire, the
-Fredholm series of `u * (1 - E)` is `C (Q.coeff 0) * S` (which simplifies to `S` when
-`Q.coeff 0 = 1`). -/
+/-- *Fredholm factor on the complementary Riesz–Coleman summand.* For a row-compact operator
+{lean}`u` with a coprime factorisation $`H_u = Q \cdot S`, where {lean}`IsUnit Q.leadingCoeff` and
+{lean}`S` is entire, the Fredholm series of $`u \cdot (1 - E)` is {lean}`C (Q.coeff 0) * S` (which
+simplifies to {lean}`S` when {lean}`Q.coeff 0 = 1`). -/
 theorem charPowerSeries_matrixCoeff_mul_one_sub {u E : C₀(I, R) →L[R] C₀(I, R)} {Q : R[X]}
     {S : R⟦X⟧} (hE : IsRieszColemanProjection u Q E) (hu : u.IsRowCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -425,10 +442,11 @@ theorem charPowerSeries_matrixCoeff_mul_one_sub {u E : C₀(I, R) →L[R] C₀(I
   rw [hE.toIsSpectralProjection.unique hE'.toIsSpectralProjection]
   exact hchar
 
-/-- **Characteristic polynomial of `u` on the finite Riesz–Coleman summand.** For a row-compact
-operator `u` with a coprime factorisation `H_u = Q * S`, where `IsUnit Q.leadingCoeff` and `S` is
-entire, the reversed characteristic polynomial `det (1 - X (u|_{range E}))` equals
-`C (Ring.inverse (Q.coeff 0)) * Q` (which simplifies to `Q` when `Q.coeff 0 = 1`). -/
+/-- *Characteristic polynomial of {lean}`u` on the finite Riesz–Coleman summand.* For a row-compact
+operator {lean}`u` with a coprime factorisation $`H_u = Q \cdot S`, where
+{lean}`IsUnit Q.leadingCoeff` and {lean}`S` is entire, the reversed characteristic polynomial
+$`\det(1 - X (u|_{\operatorname{range} E}))` equals {lean}`C (Ring.inverse (Q.coeff 0)) * Q` (which
+simplifies to {lean}`Q` when {lean}`Q.coeff 0 = 1`). -/
 theorem projectiveCharpolyRev_restrict_range {u E : C₀(I, R) →L[R] C₀(I, R)} {Q : R[X]} {S : R⟦X⟧}
     (hE : IsRieszColemanProjection u Q E) (hu : u.IsRowCompact)
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -451,9 +469,9 @@ theorem projectiveCharpolyRev_restrict_range {u E : C₀(I, R) →L[R] C₀(I, R
 
 end IsRieszColemanProjection
 
-/-- **Constant stalk rank of `ker Q*(u)`.** For a row-compact operator `u` with a coprime
-factorisation `H_u = Q * S`, where `IsUnit Q.leadingCoeff` and `S` is entire, the kernel
-`ker Q*(u)` has rank `Q.natDegree` at every prime ideal of `R`. -/
+/-- *Constant stalk rank of $`\ker Q\cdot(u)`.* For a row-compact operator {lean}`u` with a coprime
+factorisation $`H_u = Q \cdot S`, where {lean}`IsUnit Q.leadingCoeff` and {lean}`S` is entire, the
+kernel $`\ker Q\cdot(u)` has rank {lean}`Q.natDegree` at every prime ideal of {lean}`R`. -/
 theorem IsRowCompact.rankAtStalk_ker_aeval_reverse {u : C₀(I, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) {Q : R[X]} {S : R⟦X⟧}
     (hQ : IsUnit Q.leadingCoeff) (hS : S.IsEntire)
@@ -473,9 +491,10 @@ section Field
 variable {I K : Type*} [TopologicalSpace I] [DiscreteTopology I] [DecidableEq I]
   [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-/-- Over a complete ultrametric field, the finite Riesz–Coleman summand `range E = ker Q*(u)` of a
-row-compact operator `u` has dimension `Q.natDegree` whenever `H_u = Q * S` is a coprime
-factorisation into a polynomial `Q` and an entire series `S`. -/
+/-- Over a complete ultrametric field, the finite Riesz–Coleman summand
+$`\operatorname{range} E = \ker Q^*(u)` of a row-compact operator {lean}`u` has dimension
+{lean}`Q.natDegree` whenever $`H_u = Q \cdot S` is a coprime factorisation into a polynomial
+{lean}`Q` and an entire series {lean}`S`. -/
 theorem IsRieszColemanProjection.finrank_range {u E : C₀(I, K) →L[K] C₀(I, K)} {Q : K[X]}
     {S : K⟦X⟧} (hE : IsRieszColemanProjection u Q E) (hu : u.IsRowCompact)
     (hS : S.IsEntire) (hQS : u.matrixCoeff.charPowerSeries = (Q : K⟦X⟧) * S)
@@ -487,8 +506,9 @@ theorem IsRieszColemanProjection.finrank_range {u E : C₀(I, K) →L[K] C₀(I,
   let : AddCommGroup E.range := inferInstance
   rwa [Module.rankAtStalk_eq_finrank_of_free] at hr
 
-/-- Over a complete ultrametric field, `ker Q*(u)` has dimension `Q.natDegree` whenever
-`H_u = Q * S` is a coprime factorisation into a polynomial `Q` and an entire series `S`. -/
+/-- Over a complete ultrametric field, $`\ker Q\cdot(u)` has dimension {lean}`Q.natDegree` whenever
+$`H_u = Q \cdot S` is a coprime factorisation into a polynomial {lean}`Q` and an entire series
+{lean}`S`. -/
 theorem IsRowCompact.finrank_ker_aeval_reverse {u : C₀(I, K) →L[K] C₀(I, K)}
     (hu : u.IsRowCompact) {Q : K[X]} {S : K⟦X⟧}
     (hS : S.IsEntire) (hQS : u.matrixCoeff.charPowerSeries = (Q : K⟦X⟧) * S)

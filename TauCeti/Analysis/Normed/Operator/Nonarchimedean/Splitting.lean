@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Idempotent
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.PrModule.Basic
 
+set_option doc.verso true
+
 /-!
 # Fredholm series on split Banach modules
 
@@ -17,15 +19,15 @@ series of the operators on the actual summands, independently of their retract
 presentations. A finite summand contributes its finite projective characteristic
 determinant; neither freeness nor constant rank is required.
 
-The basic identity is `H_(u + v) = H_u H_v` for row-compact operators with
-`u ∘ v = 0`. It descends from the model-space identity by extending both operators
+The basic identity is $`H_{u + v} = H_u H_v` for row-compact operators with
+$`u \circ v = 0`. It descends from the model-space identity by extending both operators
 through one common retract. Cyclicity then identifies each extended factor with
 the series on its summand.
 
 ## References
 
 * J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach
-  p-adiques*, Publ. Math. IHÉS **12** (1962), 69–85, §§5–7.
+  p-adiques*, Publ. Math. IHÉS *12* (1962), 69–85, §§5–7.
 * C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent
   cohomology*, arXiv:1604.07739, §2.1.
 -/
@@ -136,10 +138,10 @@ theorem charPowerSeries_prodMap {M N : Type u} [SeminormedAddCommGroup M] [Modul
     (hu.hasPr_source.prod hv.hasPr_source) _ _ _ _
     fst_comp_inl snd_comp_inr fst_comp_inr
 
-/-- An upper triangular operator with respect to a bounded splitting has the product
-of the Fredholm series of its diagonal blocks. More generally, an identity
-decomposition `i r + j s = id` and the vanishing lower block `s w i = 0` suffice;
-the summands need only have property (Pr). -/
+/-- An upper triangular operator with respect to a bounded splitting has the product of the Fredholm
+series of its diagonal blocks. More generally, an identity decomposition
+{lean}`i.comp r + j.comp s = ContinuousLinearMap.id R P` and the vanishing lower block
+{lean}`s.comp (w.comp i) = 0` suffice; the summands need only have property (Pr). -/
 theorem charPowerSeries_eq_mul_of_split {w : P →L[R] P} (hw : w.IsPrCompact)
     (hM : HasPr R M) (hN : HasPr R N)
     (i : M →L[R] P) (r : P →L[R] M) (j : N →L[R] P) (s : P →L[R] N)

@@ -12,57 +12,61 @@ import Mathlib.Analysis.Normed.Operator.Banach
 import Mathlib.Analysis.Normed.Operator.BoundedLinearMaps
 import Mathlib.Analysis.Normed.Ring.Units
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded operators on a finite-dimensional space
 
-Bounded operators out of a finite-dimensional space are determined by the images of a basis,
-with operator norm controlled by the norms of those images. Hence such operators into `E` are
-approximated in operator norm by operators factoring through any operator `g : F →L[𝕜] E` of
-dense range. On a finite-dimensional domain over a locally compact field, such as `ℝ`, `ℂ` or a
-`p`-adic field, strict pointwise norm bounds are equivalent to strict operator-norm bounds.
+Bounded operators out of a finite-dimensional space are determined by the images of a basis, with
+operator norm controlled by the norms of those images. Hence such operators into $`E` are
+approximated in operator norm by operators factoring through any operator $`g`, a continuous
+$`\Bbbk`-linear map from $`F` to $`E`, of dense range. On a finite-dimensional domain over a locally
+compact field, such as $`\mathbb{R}`, $`\mathbb{C}` or a $`p`-adic field, strict pointwise norm
+bounds are equivalent to strict operator-norm bounds.
 
 ## Main results
 
-* `Finset.exists_norm_apply_le_of_mem_span`: a bound `M` at finitely many generators gives a
-  uniform bound `‖T x‖ ≤ C * M * ‖x‖` on their span, without completeness of the field.
-* `ContinuousLinearMap.denseRange_comp`: on operators out of a finite-dimensional space,
+* {forward}`Finset.exists_norm_apply_le_of_mem_span`: a bound $`M` at finitely many generators gives
+  a uniform bound $`\|T(x)\| \le C \cdot M \cdot \|x\|` on their span, without completeness of the
+  field.
+* {forward}`ContinuousLinearMap.denseRange_comp`: on operators out of a finite-dimensional space,
   postcomposition with an operator of dense range has dense range.
-* `ContinuousLinearMap.tendsto_opNorm_zero_of_forall_tendsto_zero`: on a finite-dimensional
+* {forward}`ContinuousLinearMap.tendsto_opNorm_zero_of_forall_tendsto_zero`: on a finite-dimensional
   domain, pointwise convergence to zero gives operator-norm convergence to zero.
-* `ContinuousLinearMap.tendsto_pointwise_iff_tendsto_of_finiteDimensional`: on a
-  finite-dimensional domain, pointwise convergence is equivalent to convergence in the
-  operator-norm topology, and `ContinuousLinearMap.tendsto_comp_of_tendsto_apply`: pointwise
-  convergence becomes operator-norm convergence after composing with an operator of
-  finite-dimensional range.
-* `ContinuousLinearMap.IsInvertible.det_ne_zero`,
-  `ContinuousLinearMap.isInvertible_iff_det_ne_zero`: an invertible endomorphism of a
+* {forward}`ContinuousLinearMap.tendsto_pointwise_iff_tendsto_of_finiteDimensional`: on a
+  finite-dimensional domain, pointwise convergence is equivalent to convergence in the operator-norm
+  topology, and {forward}`ContinuousLinearMap.tendsto_comp_of_tendsto_apply`: pointwise convergence
+  becomes operator-norm convergence after composing with an operator of finite-dimensional range.
+* {forward}`ContinuousLinearMap.IsInvertible.det_ne_zero`,
+  {forward}`ContinuousLinearMap.isInvertible_iff_det_ne_zero`: an invertible endomorphism of a
   finite-dimensional space has nonzero determinant, and over a complete field the converse holds.
-* `ContinuousLinearMap.opNorm_eq_norm_apply_of_finrank_eq_one`: on a space of dimension one, the
-  operator norm is the norm of the value at a unit vector.
-* `ContinuousLinearMap.opNorm_lt_iff`: a strict norm bound can be checked on
+* {forward}`ContinuousLinearMap.opNorm_eq_norm_apply_of_finrank_eq_one`: on a space of dimension
+  one, the operator norm is the norm of the value at a unit vector.
+* {forward}`ContinuousLinearMap.opNorm_lt_iff`: a strict norm bound can be checked on
   every nonzero vector of a finite-dimensional domain over a locally compact field.
-* `IsCompact.isCompact_setOfPred_mapsTo`: out of a finite-dimensional space over a complete field,
-  the operators sending a neighbourhood of `0` into a compact set form a compact set.
-* `IsCompact.exists_pos_forall_mul_norm_le`: a continuous compact family of injective operators
-  on a finite-dimensional real space has a uniform positive lower norm bound.
-* `LinearMap.norm_toContinuousLinearMap_pos`: a nonzero linear map out of a finite-dimensional
-  space has positive operator norm.
-* `LinearMap.norm_toContinuousLinearMap_linearIsometry_comp`,
-  `LinearMap.norm_toContinuousLinearMap_comp_linearIsometryEquiv`: the operator norm of a linear
-  map out of a finite-dimensional space is unchanged by a linear isometry on the left and an
+* {forward}`IsCompact.isCompact_setOfPred_mapsTo`: out of a finite-dimensional space over a complete
+  field, the operators sending a neighbourhood of $`0` into a compact set form a compact set.
+* {forward}`IsCompact.exists_pos_forall_mul_norm_le`: a continuous compact family of injective
+  operators on a finite-dimensional real space has a uniform positive lower norm bound.
+* {forward}`LinearMap.norm_toContinuousLinearMap_pos`: a nonzero linear map out of a
+  finite-dimensional space has positive operator norm.
+* {forward}`LinearMap.norm_toContinuousLinearMap_linearIsometry_comp`,
+  {forward}`LinearMap.norm_toContinuousLinearMap_comp_linearIsometryEquiv`: the operator norm of a
+  linear map out of a finite-dimensional space is unchanged by a linear isometry on the left and an
   isometric isomorphism on the right.
-* `LinearMap.rank_le_of_tendsto`: a finite rank bound passes to pointwise limits of linear maps, on
-  a domain of any dimension.
-* `TauCeti.exists_tendsto_and_eventually_apply_eq_zero`: every vector of the kernel of the limit
-  of convergent maps onto a finite-dimensional space is a limit of vectors of their kernels.
+* {forward}`LinearMap.rank_le_of_tendsto`: a finite rank bound passes to pointwise limits of linear
+  maps, on a domain of any dimension.
+* {forward}`TauCeti.exists_tendsto_and_eventually_apply_eq_zero`: every vector of the kernel of the
+  limit of convergent maps onto a finite-dimensional space is a limit of vectors of their kernels.
 -/
 
 public section
 
-/-- There is a constant `C > 0` such that if a `ContinuousLinearMap` satisfies `‖T x‖ ≤ M`
-for every generator `x ∈ s`, then `‖T x‖ ≤ C * M * ‖x‖` for every `x` in the span of `s`.
-No completeness of the field is needed. -/
+/-- There is a constant $`C > 0` such that if a {name}`ContinuousLinearMap` satisfies
+$`\|T x\| \le M` for every generator $`x \in s`, then $`\|T(x)\| \le C \cdot M \cdot \|x\|` for
+every $`x` in the span of {lean}`s`. No completeness of the field is needed. -/
 theorem Finset.exists_norm_apply_le_of_mem_span {𝕜 E F : Type*} [NormedField 𝕜]
     [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
     (s : Finset E) :
@@ -141,7 +145,7 @@ theorem tendsto_opNorm_zero_of_forall_tendsto_zero {𝕜 V : Type*} [Nontriviall
   exact squeeze_zero (fun _ ↦ norm_nonneg _) hle hsum
 
 open Filter Topology in
-/-- For a finite-dimensional domain, pointwise convergence of `ContinuousLinearMap`s is
+/-- For a finite-dimensional domain, pointwise convergence of {name}`ContinuousLinearMap`s is
 equivalent to convergence in the operator-norm topology. -/
 theorem tendsto_pointwise_iff_tendsto_of_finiteDimensional {𝕜 E F ι : Type*}
     [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -204,9 +208,9 @@ theorem isInvertible_iff_det_ne_zero {A : V →L[𝕜] V} : A.IsInvertible ↔ A
   exact isInvertible_iff_isUnit.2 <| isUnit_iff_isUnit_toLinearMap.2 <|
     (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 h)
 
-/-- On continuous linear maps out of a finite-dimensional space, postcomposition with a
-continuous linear map of dense range has dense range: each `T : V →L[𝕜] E` is approximated in
-operator norm by maps `g.comp U` with `U : V →L[𝕜] F`. -/
+/-- On continuous linear maps out of a finite-dimensional space, postcomposition with a continuous
+linear map of dense range has dense range: each $`T` in {lean}`V →L[𝕜] E` is approximated in
+operator norm by maps $`g \circ U` with $`U` in {lean}`V →L[𝕜] F`. -/
 theorem denseRange_comp {E F : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] {g : F →L[𝕜] E} (hg : DenseRange g) :
     DenseRange (g.comp : (V →L[𝕜] F) → V →L[𝕜] E) := by
@@ -235,8 +239,9 @@ variable {𝕜 𝕜₂ E F : Type*} [NontriviallyNormedField 𝕜] [LocallyCompa
   [SeminormedAddCommGroup F] [NormedSpace 𝕜₂ F]
 
 /-- On a finite-dimensional domain over a locally compact field, the operator norm is less than
-`c > 0` exactly when `‖A x‖ < c * ‖x‖` for every nonzero vector `x`: the supremum defining the
-operator norm is attained. The positivity of `c` is needed for the zero-dimensional domain. -/
+$`c > 0` exactly when $`\|A(x)\| < c \cdot \|x\|` for every nonzero vector $`x`: the supremum
+defining the operator norm is attained. The positivity of {lean}`c` is needed for the
+zero-dimensional domain. -/
 theorem opNorm_lt_iff (A : E →SL[σ₁₂] F) {c : ℝ} (hc : 0 < c) :
     ‖A‖ < c ↔ ∀ x ≠ 0, ‖A x‖ < c * ‖x‖ := by
   refine ⟨fun h x hx ↦ (A.le_opNorm x).trans_lt ?_, fun h ↦ ?_⟩
@@ -303,7 +308,7 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
 /-- Out of a finite-dimensional normed space over a complete field, the operators sending a
-neighbourhood `s` of `0` into a compact set `K` form a compact set. -/
+neighbourhood {lean}`s` of $`0` into a compact set {lean}`K` form a compact set. -/
 theorem IsCompact.isCompact_setOfPred_mapsTo {K : Set F} (hK : IsCompact K) {s : Set E}
     (hs : s ∈ 𝓝 (0 : E)) : IsCompact {T : E →L[𝕜] F | MapsTo T s K} := by
   -- An operator is determined by its values on a basis contained in `s`, and these values lie
@@ -364,7 +369,7 @@ theorem norm_toContinuousLinearMap_comp_linearIsometryEquiv [FiniteDimensional �
 
 open Filter Topology in
 /-- An eventual finite rank bound passes to the pointwise limit of linear maps, since
-any independent family of `n + 1` images would stay independent along the filter. -/
+any independent family of $`n + 1` images would stay independent along the filter. -/
 theorem rank_le_of_tendsto {𝕜 E F ι : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [AddCommGroup E] [Module 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
     {l : Filter ι} [l.NeBot] {A : ι → E →ₗ[𝕜] F} (R : E →ₗ[𝕜] F) {n : ℕ}
@@ -388,9 +393,9 @@ namespace TauCeti
 
 open Filter Topology
 
-/-- **Kernel vectors of convergent maps.** If continuous linear maps `C n` into a
-finite-dimensional space tend to a surjection `L`, then every vector `k` of the kernel of `L` is
-a limit of vectors `v n` of the kernels of the `C n`. -/
+/-- *Kernel vectors of convergent maps.* If continuous linear maps $`C(n)` into a finite-dimensional
+space tend to a surjection {lean}`L`, then every vector {lean}`k` of the kernel of {lean}`L` is a
+limit of vectors $`v(n)` of the kernels of the $`C(n)`. -/
 theorem exists_tendsto_and_eventually_apply_eq_zero {𝕜 V W : Type*} [NontriviallyNormedField 𝕜]
     [CompleteSpace 𝕜] [NormedAddCommGroup V] [NormedSpace 𝕜 V] [NormedAddCommGroup W]
     [NormedSpace 𝕜 W] [FiniteDimensional 𝕜 W] {ι : Type*} {l : Filter ι}

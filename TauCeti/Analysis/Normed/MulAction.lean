@@ -9,40 +9,51 @@ public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Analysis.Normed.Group.Defs
 public import Mathlib.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm scaling under scalar actions
 
 A bounded scalar action by an element of norm at most one does not increase norms
-(`TauCeti.norm_smul_le_of_norm_le_one`), and one by an element of norm at most `Δ / ‖x‖` sends
-`x` into the closed ball of radius `Δ ≥ 0` (`TauCeti.norm_smul_le_of_norm_le_div`). Scaling a unit
-vector by a nonnegative real `r` gives a vector of norm `r` (`TauCeti.norm_smul_of_mem_sphere`):
-this is the norm of the point at radius `r` on a ray from the origin, as used in polar
-coordinates. Scaling a vector of norm `s > 0` by a real `t > 1` gives a vector of norm greater than
-`s` (`TauCeti.lt_norm_smul_of_norm_eq`).
+({forward}`TauCeti.norm_smul_le_of_norm_le_one`), and one by an element of norm at most
+$`\Delta / \|x\|` sends $`x` into the closed ball of radius $`\Delta \ge 0`
+({forward}`TauCeti.norm_smul_le_of_norm_le_div`). Scaling a unit vector by a nonnegative real $`r`
+gives a vector of norm $`r` ({forward}`TauCeti.norm_smul_of_mem_sphere`): this is the norm of the
+point at radius $`r` on a ray from the origin, as used in polar coordinates. Scaling a vector of
+norm $`s > 0` by a real $`t > 1` gives a vector of norm greater than $`s`
+({forward}`TauCeti.lt_norm_smul_of_norm_eq`).
 
-If acting by `u` turns the weighted norm `‖e‖ * r` into `‖u • e‖ * s` for every `e`, then
-acting by `u ^ n` turns `‖e‖ * r ^ n` into `‖u ^ n • e‖ * s ^ n`. Only a monoid action and a
-real-valued norm are needed. With `s = 1` and `r = ‖u‖` this is the scaling law
-`‖u ^ n • e‖ = ‖e‖ * ‖u‖ ^ n` for an element `u` by which acting scales every norm by `‖u‖`;
-the weighted form also covers `s = 0`. For a family `u i` in a commutative monoid with weights
-`s i` and `r i`, the monomial `uᵗ = ∏ᵢ u i ^ t i` scales weighted norms in the same way. The
-one-step hypothesis holds for left multiplication by `u` whenever `‖u * x‖ = ‖u‖ * ‖x‖` for
-every `x` and `‖u‖ * s = r`.
+If acting by $`u` turns the weighted norm $`\|e\| \cdot r` into $`\|u \cdot e\| \cdot s` for every
+$`e`, then acting by $`u^n` turns $`\|e\| \cdot r^n` into $`\|u^n \cdot e\| \cdot s^n`. Only a
+monoid action and a real-valued norm are needed. With $`s = 1` and $`r = \|u\|` this is the scaling
+law $`\|u^n \cdot e\| = \|e\| \cdot \|u\|^n` for an element $`u` by which acting scales every norm
+by $`\|u\|`; the weighted form also covers $`s = 0`. For a family $`u(i)` in a commutative monoid
+with weights $`s(i)` and $`r(i)`, the monomial $`u^t = \prod_i u(i)^{t(i)}` scales weighted norms in
+the same way. The one-step hypothesis holds for left multiplication by $`u` whenever
+$`\|u \cdot x\| = \|u\| \cdot \|x\|` for every $`x` and $`\|u\| \cdot s = r`.
 
 ## Main results
 
-* `TauCeti.norm_smul_le_of_norm_le_one`: `‖r • x‖ ≤ ‖x‖` whenever `‖r‖ ≤ 1`.
-* `TauCeti.norm_smul_le_of_norm_le_mul`: `‖r • x‖ ≤ p * (q * ‖x‖)` whenever `‖r‖ ≤ p * q`.
-* `TauCeti.norm_smul_le_of_norm_le_div`: `‖r • x‖ ≤ Δ` whenever `0 ≤ Δ` and `‖r‖ ≤ Δ / ‖x‖`.
-* `TauCeti.norm_smul_of_mem_sphere`: `‖r • u‖ = r` for `0 ≤ r` and `u` on the unit sphere.
-* `TauCeti.lt_norm_smul_of_norm_eq`: `s < ‖t • x‖` for `‖x‖ = s > 0` and `1 < t`.
-* `TauCeti.norm_smul_mul_of_norm_mul`: `‖u • e‖ * s = ‖e‖ * r` for left multiplication by `u`
-  whenever `‖u * x‖ = ‖u‖ * ‖x‖` for every `x` and `‖u‖ * s = r`.
-* `TauCeti.norm_pow_smul_mul_pow`: `‖u ^ n • e‖ * s ^ n = ‖e‖ * r ^ n` whenever
-  `‖u • e‖ * s = ‖e‖ * r` for every `e`.
-* `TauCeti.norm_finsuppProd_pow_smul_mul_finsuppProd`: `‖uᵗ • e‖ * sᵗ = ‖e‖ * rᵗ` whenever
-  `‖u i • e‖ * s i = ‖e‖ * r i` for every `i` and `e`.
+* {forward}`TauCeti.norm_smul_le_of_norm_le_one`: $`\|r \cdot x\| \le \|x\|` whenever
+  $`\|r\| \le 1`.
+* {forward}`TauCeti.norm_smul_le_of_norm_le_mul`: $`\|r \cdot x\| \le p \cdot (q \cdot \|x\|)`
+  whenever $`\|r\| \le p \cdot q`.
+* {forward}`TauCeti.norm_smul_le_of_norm_le_div`: $`\|r \cdot x\| \le \Delta` whenever
+  $`0 \le \Delta` and $`\|r\| \le \Delta / \|x\|`.
+* {forward}`TauCeti.norm_smul_of_mem_sphere`: $`\|r \cdot u\| = r` for $`0 \le r` and $`u` on the
+  unit sphere.
+* {forward}`TauCeti.lt_norm_smul_of_norm_eq`: $`s < \|t \cdot x\|` for $`\|x\| = s > 0` and
+  $`1 < t`.
+* {forward}`TauCeti.norm_smul_mul_of_norm_mul`: $`\|u \cdot e\| \cdot s = \|e\| \cdot r` for left
+  multiplication by $`u` whenever $`\|u \cdot x\| = \|u\| \cdot \|x\|` for every $`x` and
+  $`\|u\| \cdot s = r`.
+* {forward}`TauCeti.norm_pow_smul_mul_pow`: $`\|u^n \cdot e\| \cdot s^n = \|e\| \cdot r^n` whenever
+  $`\|u \cdot e\| \cdot s = \|e\| \cdot r` for every $`e`.
+* {forward}`TauCeti.norm_finsuppProd_pow_smul_mul_finsuppProd`:
+  $`\|u^t \cdot e\| \cdot s^t = \|e\| \cdot r^t` whenever
+  $`\|u(i) \cdot e\| \cdot s(i) = \|e\| \cdot r(i)` for every $`i` and $`e`.
 -/
 
 public section
@@ -62,9 +73,9 @@ theorem norm_smul_le_of_norm_le_mul {α β : Type*} [SeminormedAddGroup α] [Sem
   rw [← mul_assoc]
   exact (norm_smul_le r x).trans (mul_le_mul_of_nonneg_right hr (norm_nonneg _))
 
-/-- A bounded scalar action by an element of norm at most `Δ / ‖x‖`, for `0 ≤ Δ`, sends `x` to a
-vector of norm at most `Δ`. When `‖x‖ = 0` the conclusion holds for every `r`; with the
-convention `Δ / 0 = 0` the hypothesis then reads `‖r‖ ≤ 0`. -/
+/-- A bounded scalar action by an element of norm at most $`\Delta / \|x\|`, for $`0 \le \Delta`,
+sends {lean}`x` to a vector of norm at most {lean}`Δ`. When $`\|x\| = 0` the conclusion holds for
+every {lean}`r`; with the convention $`\Delta / 0 = 0` the hypothesis then reads $`\|r\| \le 0`. -/
 theorem norm_smul_le_of_norm_le_div {α β : Type*} [SeminormedRing α] [SeminormedAddGroup β]
     [SMulZeroClass α β] [IsBoundedSMul α β] {r : α} {x : β} {Δ : ℝ} (hΔ : 0 ≤ Δ)
     (hr : ‖r‖ ≤ Δ / ‖x‖) : ‖r • x‖ ≤ Δ := by
@@ -73,29 +84,32 @@ theorem norm_smul_le_of_norm_le_div {α β : Type*} [SeminormedRing α] [Seminor
   · rwa [← hx, mul_zero]
   · exact (le_div_iff₀ hx).1 hr
 
-/-- Scaling a unit vector by a nonnegative real `r` gives a vector of norm `r`. -/
+/-- Scaling a unit vector by a nonnegative real {lean}`r` gives a vector of norm {lean}`r`. -/
 theorem norm_smul_of_mem_sphere {E : Type*} [SeminormedAddGroup E] [SMul ℝ E]
     [NormSMulClass ℝ E] {r : ℝ} (hr : 0 ≤ r) (u : Metric.sphere (0 : E) 1) :
     ‖r • (u : E)‖ = r := by
   rw [norm_smul, norm_eq_of_mem_sphere u, mul_one, Real.norm_of_nonneg hr]
 
-/-- For `‖x‖ = s > 0` and a real `t > 1`, the vector `t • x` has norm greater than `s`. -/
+/-- For $`\|x\| = s > 0` and a real $`t > 1`, the vector $`t \cdot x` has norm greater than
+{lean}`s`. -/
 theorem lt_norm_smul_of_norm_eq {E : Type*} [SeminormedAddGroup E] [SMul ℝ E]
     [NormSMulClass ℝ E] {x : E} {s t : ℝ} (hs : 0 < s) (hxs : ‖x‖ = s) (ht : 1 < t) :
     s < ‖t • x‖ := by
   rw [norm_smul, Real.norm_of_nonneg (zero_le_one.trans ht.le), hxs]
   exact lt_mul_left hs ht
 
-/-- If left multiplication by `u` scales every norm by `‖u‖` and `‖u‖ * s = r`, then acting by `u`
-on its own type changes the weighted norm `‖e‖ * r` into `‖u • e‖ * s`. This is the one-step
-hypothesis of `TauCeti.norm_pow_smul_mul_pow`; `u` need not be a unit. -/
+/-- If left multiplication by {lean}`u` scales every norm by $`\|u\|` and $`\|u\| \cdot s = r`, then
+acting by {lean}`u` on its own type changes the weighted norm $`\|e\| \cdot r` into
+$`\|u \cdot e\| \cdot s`. This is the one-step hypothesis of
+{forward}`TauCeti.norm_pow_smul_mul_pow`; {lean}`u` need not be a unit. -/
 theorem norm_smul_mul_of_norm_mul {R : Type*} [Mul R] [Norm R] {u : R} {r s : ℝ}
     (hu : ∀ x : R, ‖u * x‖ = ‖u‖ * ‖x‖) (hrs : ‖u‖ * s = r) (e : R) :
     ‖u • e‖ * s = ‖e‖ * r := by
   rw [smul_eq_mul, hu, mul_right_comm, hrs, mul_comm]
 
-/-- If acting by `u` changes the weighted norm `‖e‖ * r` into `‖u • e‖ * s` for every `e`, then
-acting by `u ^ n` changes `‖e‖ * r ^ n` into `‖u ^ n • e‖ * s ^ n`. -/
+/-- If acting by {lean}`u` changes the weighted norm $`\|e\| \cdot r` into $`\|u \cdot e\| \cdot s`
+for every {lean}`e`, then acting by $`u^n` changes $`\|e\| \cdot r^n` into
+$`\|u^n \cdot e\| \cdot s^n`. -/
 theorem norm_pow_smul_mul_pow {M E : Type*} [Monoid M] [MulAction M E] [Norm E] {u : M}
     {r s : ℝ} (hu : ∀ e : E, ‖u • e‖ * s = ‖e‖ * r) (n : ℕ) (e : E) :
     ‖u ^ n • e‖ * s ^ n = ‖e‖ * r ^ n := by
@@ -107,9 +121,9 @@ theorem norm_pow_smul_mul_pow {M E : Type*} [Monoid M] [MulAction M E] [Norm E] 
       _ = ‖u ^ n • e‖ * s ^ n * r := by rw [hu]; ac_rfl
       _ = ‖e‖ * (r * r ^ n) := by rw [ih]; ac_rfl
 
-/-- If each `u i` scales norms by `r i / s i`, in the weighted form
-`‖u i • e‖ * s i = ‖e‖ * r i`, then the monomial `uᵗ = ∏ᵢ u i ^ t i` scales the weighted norms:
-`‖uᵗ • e‖ * sᵗ = ‖e‖ * rᵗ`. -/
+/-- If each $`u(i)` scales norms by $`r(i) / s(i)`, in the weighted form
+$`\|u(i) \cdot e\| \cdot s(i) = \|e\| \cdot r(i)`, then the monomial $`u^t = \prod_i u(i)^{t(i)}`
+scales the weighted norms: $`\|u^t \cdot e\| \cdot s^t = \|e\| \cdot r^t`. -/
 theorem norm_finsuppProd_pow_smul_mul_finsuppProd {σ M E : Type*} [CommMonoid M] [MulAction M E]
     [Norm E] {r s : σ → ℝ} (u : σ → M) (hu : ∀ i (e : E), ‖u i • e‖ * s i = ‖e‖ * r i)
     (t : σ →₀ ℕ) (e : E) :

@@ -12,89 +12,96 @@ public import TauCeti.NumberTheory.NewtonPolygon.Zeros
 import TauCeti.Algebra.BigOperators.Finprod
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Strassmann
 import TauCeti.RingTheory.Valuation.NormNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slopes of the Fredholm series of a compact operator
 
-Let `K` be a complete ultrametric nontrivially normed field with a real additive valuation `v`
-and a base `b > 1` such that `‖x‖ = b ^ (-(v x).untop₀)` for nonzero `x`. The Fredholm series
-`H_u(T) = det (1 - T u)` of a row-compact endomorphism `u` of a module with property (Pr) is
-entire with constant coefficient one. Its Newton polygon therefore has a finite face of every
-real slope, so its finite slopes are locally finite: only finitely many
-finite unit edges have slope at most any real cutoff
-(`ContinuousLinearMap.IsPrCompact.finite_setOf_unitSlope_newtonPolygon_charPowerSeries_le`), and
-if there are infinitely many finite edges their slopes tend to infinity
-(`ContinuousLinearMap.IsPrCompact.tendsto_unitSlope_newtonPolygon_charPowerSeries`). Since the
-polygon starts at or below the origin, its height at the number `N` of unit edges of slope at most
-`σ` is at most `σ N`
-(`ContinuousLinearMap.IsPrCompact.newtonPolygon_charPowerSeries_ncard_setOf_unitSlope_le_le`). The
-multiplicity of a slope `σ` is `PowerSeries.newtonSlopeMultiplicity`, the number of finite unit
-edges of slope `σ`. A slope `σ` corresponds to zeros of `H_u` of valuation `-σ`, and a zero `α`
-gives the eigenvalue `α⁻¹` of `u`, so the slopes describe the valuations of the eigenvalues.
+Let $`K` be a complete ultrametric nontrivially normed field with a real additive valuation $`v` and
+a base $`b > 1` such that $`\|x\| = b^{-v(x)}` (with $`v(x)` read in $`\mathbb{R}` through
+{name}`WithTop.untop₀`) for nonzero $`x`. The Fredholm series $`H_u(T) = \det(1 - T(u))` of a
+row-compact endomorphism $`u` of a module with property (Pr) is entire with constant coefficient
+one. Its Newton polygon therefore has a finite face of every real slope, so its finite slopes are
+locally finite: only finitely many finite unit edges have slope at most any real cutoff
+({forward}`ContinuousLinearMap.IsPrCompact.finite_setOf_unitSlope_newtonPolygon_charPowerSeries_le`),
+and if there are infinitely many finite edges their slopes tend to infinity
+({forward}`ContinuousLinearMap.IsPrCompact.tendsto_unitSlope_newtonPolygon_charPowerSeries`). Since
+the polygon starts at or below the origin, its height at the number $`N` of unit edges of slope at
+most $`\sigma` is at most $`\sigma N`
+({forward}`ContinuousLinearMap.IsPrCompact.newtonPolygon_charPowerSeries_ncard_setOf_unitSlope_le_le`).
+The multiplicity of a slope $`\sigma` is {name}`PowerSeries.newtonSlopeMultiplicity`, the number of
+finite unit edges of slope $`\sigma`. A slope $`\sigma` corresponds to zeros of $`H_u` of valuation
+$`-\sigma`, and a zero $`\alpha` gives the eigenvalue $`\alpha^{-1}` of $`u`, so the slopes describe
+the valuations of the eigenvalues.
 
 The slopes behave as eigenvalue valuations should:
 
-* scaling `u` by a scalar `a` of finite valuation shifts every slope by `v a`, since
-  `H_{a u}(T) = H_u(a T)`
-  (`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_smul`);
+* scaling $`u` by a scalar $`a` of finite valuation shifts every slope by $`v(a)`, since
+  $`H_{a u}(T) = H_u(a T)`
+  ({forward}`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_smul`);
 * on a block diagonal operator the multiplicities of the two blocks add, since the Fredholm series
-  multiply (`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_prodMap`);
-* on a finitely generated module the multiplicities are those of the finite slope multiset of
-  the polynomial `det (1 - X u)`
-  (`ContinuousLinearMap.newtonSlopeMultiplicity_charPowerSeries_of_finite`). Zero eigenvalues
-  lower the degree of this polynomial and contribute no finite slope.
+  multiply
+  ({forward}`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_prodMap`);
+* on a finitely generated module the multiplicities are those of the finite slope multiset of the
+  polynomial $`\det(1 - X(u))`
+  ({forward}`ContinuousLinearMap.newtonSlopeMultiplicity_charPowerSeries_of_finite`). Zero
+  eigenvalues lower the degree of this polynomial and contribute no finite slope.
 
 The scaling and finite comparisons hold over every complete ultrametric coefficient ring with
 Tate scalars.
 
-Over an algebraically closed `K` the slopes are exactly the valuations of the nonzero eigenvalues,
-counted with algebraic multiplicity: the multiplicity of `σ` is the sum, over the eigenvalues `μ`
-with `v μ = σ`, of the dimensions of the maximal generalised eigenspaces of `u` at `μ`
-(`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_eq_finsum_finrank`).
-Summing over the slopes up to a cutoff, the number of finite unit edges of slope at most `c` is
-the sum of the algebraic multiplicities of the eigenvalues of valuation at most `c`
-(`ContinuousLinearMap.IsPrCompact.ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le`); only
-finitely many eigenvalues of norm bounded below have nonzero algebraic multiplicity
-(`ContinuousLinearMap.IsPrCompact.finite_setOf_le_norm_and_finrank_maxGenEigenspace_ne_zero`).
+Over an algebraically closed $`K` the slopes are exactly the valuations of the nonzero eigenvalues,
+counted with algebraic multiplicity: the multiplicity of $`\sigma` is the sum, over the eigenvalues
+$`\mu` with $`v \mu = \sigma`, of the dimensions of the maximal generalised eigenspaces of $`u` at
+$`\mu`
+({forward}`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_eq_finsum_finrank`).
+Summing over the slopes up to a cutoff, the number of finite unit edges of slope at most $`c` is the
+sum of the algebraic multiplicities of the eigenvalues of valuation at most $`c`
+({forward}`ContinuousLinearMap.IsPrCompact.ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le`);
+only finitely many eigenvalues of norm bounded below have nonzero algebraic multiplicity
+({forward}`ContinuousLinearMap.IsPrCompact.finite_setOf_le_norm_and_finrank_maxGenEigenspace_ne_zero`).
 Thus every finite slope is the valuation of an eigenvalue
-(`ContinuousLinearMap.IsPrCompact.exists_hasEigenvalue_of_newtonSlopeMultiplicity_ne_zero`).
-The zeros of `H_u` of norm `b ^ σ`, counted with the orders of the zeros, number the multiplicity
-of `σ` (`PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_finsum_order_taylor`), and the order of
-the zero at `μ⁻¹` is the algebraic multiplicity of `μ`
-(`ContinuousLinearMap.IsPrCompact.finrank_maxGenEigenspace_eq_order_taylor`). Over a field that is
-not algebraically closed a slope need not be the valuation of an eigenvalue: the Fredholm series
-`1 - p T ^ 2` over `ℚ_p` has the slope `1 / 2` twice, while its eigenvalues `±√p` are not in
-`ℚ_p`.
+({forward}`ContinuousLinearMap.IsPrCompact.exists_hasEigenvalue_of_newtonSlopeMultiplicity_ne_zero`).
+The zeros of $`H_u` of norm $`b^{\sigma}`, counted with the orders of the zeros, number the
+multiplicity of $`\sigma`
+({name}`PowerSeries.IsEntire.newtonSlopeMultiplicity_eq_finsum_order_taylor`), and the order of the
+zero at $`\mu^{-1}` is the algebraic multiplicity of $`\mu`
+({name}`ContinuousLinearMap.IsPrCompact.finrank_maxGenEigenspace_eq_order_taylor`). Over a field
+that is not algebraically closed a slope need not be the valuation of an eigenvalue: the Fredholm
+series $`1 - p T^2` over $`\mathbb{Q}_p` has the slope $`1 / 2` twice, while its eigenvalues
+$`\pm\sqrt{p}` are not in $`\mathbb{Q}_p`.
 
 ## Main results
 
-* `ContinuousLinearMap.IsPrCompact.exists_isFiniteFace_newtonPolygon_charPowerSeries`: the
+* {forward}`ContinuousLinearMap.IsPrCompact.exists_isFiniteFace_newtonPolygon_charPowerSeries`: the
   Fredholm polygon has a finite face of every slope.
-* `ContinuousLinearMap.IsPrCompact.newtonPolygon_charPowerSeries_ncard_setOf_unitSlope_le_le`:
-  the Fredholm polygon at the number `N` of slopes at most `σ` is at most `σ N`.
-* `ContinuousLinearMap.IsPrCompact.finite_setOf_unitSlope_newtonPolygon_charPowerSeries_le`,
-  `ContinuousLinearMap.IsPrCompact.tendsto_unitSlope_newtonPolygon_charPowerSeries`: local
+* {forward}`ContinuousLinearMap.IsPrCompact.newtonPolygon_charPowerSeries_ncard_setOf_unitSlope_le_le`:
+  the Fredholm polygon at the number $`N` of slopes at most $`\sigma` is at most $`\sigma N`.
+* {forward}`ContinuousLinearMap.IsPrCompact.finite_setOf_unitSlope_newtonPolygon_charPowerSeries_le`,
+  {forward}`ContinuousLinearMap.IsPrCompact.tendsto_unitSlope_newtonPolygon_charPowerSeries`: local
   finiteness of the slopes.
-* `ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_smul`: scaling shifts
-  the slopes by the valuation of the scalar.
-* `ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_prodMap`: block sums
-  add multiplicities.
-* `ContinuousLinearMap.newtonSlopeMultiplicity_charPowerSeries_of_finite`: comparison with the
-  finite slope multiset on a finitely generated module.
-* `ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_eq_finsum_finrank`:
+* {forward}`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_smul`: scaling
+  shifts the slopes by the valuation of the scalar.
+* {forward}`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_prodMap`: block
+  sums add multiplicities.
+* {forward}`ContinuousLinearMap.newtonSlopeMultiplicity_charPowerSeries_of_finite`: comparison with
+  the finite slope multiset on a finitely generated module.
+* {forward}`ContinuousLinearMap.IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_eq_finsum_finrank`:
   over an algebraically closed field, the multiplicity of a slope is the sum of the algebraic
   multiplicities of the eigenvalues of that valuation.
-* `ContinuousLinearMap.IsPrCompact.ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le`: over
-  an algebraically closed field, the number of finite unit edges of slope at most `c` is the sum
-  of the algebraic multiplicities of the eigenvalues of valuation at most `c`.
-* `ContinuousLinearMap.IsPrCompact.exists_hasEigenvalue_of_newtonSlopeMultiplicity_ne_zero`: over
-  an algebraically closed field, every finite slope is the valuation of an eigenvalue.
+* {forward}`ContinuousLinearMap.IsPrCompact.ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le`:
+  over an algebraically closed field, the number of finite unit edges of slope at most $`c` is the
+  sum of the algebraic multiplicities of the eigenvalues of valuation at most $`c`.
+* {forward}`ContinuousLinearMap.IsPrCompact.exists_hasEigenvalue_of_newtonSlopeMultiplicity_ne_zero`:
+  over an algebraically closed field, every finite slope is the valuation of an eigenvalue.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §7.
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127**
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §7.
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127*
   (1997), 417–479, Appendix A.
 -/
 
@@ -111,8 +118,8 @@ section Ring
 variable {R : Type w} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
   [TauCeti.NormedRing.IsTate R] (v : AddValuation R (WithTop ℝ))
 
-/-- Scaling a row-compact endomorphism by a scalar `a` of finite valuation shifts every slope of
-its Fredholm polygon by `v a`, preserving multiplicities. -/
+/-- Scaling a row-compact endomorphism by a scalar {lean}`a` of finite valuation shifts every slope
+of its Fredholm polygon by {lean}`v a`, preserving multiplicities. -/
 theorem IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_smul {M : Type u}
     [SeminormedAddCommGroup M] [Module R M] [ContinuousConstSMul R M] {u : M →L[R] M}
     (hu : u.IsPrCompact) {a : R} (ha : v a ≠ ⊤) (σ : ℝ) :
@@ -122,7 +129,7 @@ theorem IsPrCompact.newtonSlopeMultiplicity_charPowerSeries_smul {M : Type u}
 
 /-- On a finitely generated module with property (Pr), the multiplicity of a slope in the
 Fredholm polygon is its multiplicity in the finite slope multiset of the finite projective
-determinant `det (1 - X u)`. -/
+determinant $`\det(1 - X(u))`. -/
 theorem newtonSlopeMultiplicity_charPowerSeries_of_finite {M : Type u} [NormedAddCommGroup M]
     [Module R M] [IsBoundedSMul R M] [Module.Finite R M] (hM : HasPr R M) (u : M →L[R] M)
     (σ : ℝ) :
@@ -139,9 +146,9 @@ variable {K : Type w} [NontriviallyNormedField K] [IsUltrametricDist K] [Complet
   (v : AddValuation K (WithTop ℝ)) {M N : Type u} [SeminormedAddCommGroup M] [Module K M]
   [SeminormedAddCommGroup N] [Module K N] {u : M →L[K] M} {w : N →L[K] N}
 
-/-- A row-compact endomorphism of a module with property (Pr) has only finitely many eigenvalues
-of norm at least `ε > 0` with nonzero algebraic multiplicity: their inverses are zeros of the
-Fredholm series in the closed disc of radius `ε⁻¹`. -/
+/-- A row-compact endomorphism of a module with property (Pr) has only finitely many eigenvalues of
+norm at least $`\varepsilon > 0` with nonzero algebraic multiplicity: their inverses are zeros of
+the Fredholm series in the closed disc of radius $`\varepsilon^{-1}`. -/
 theorem IsPrCompact.finite_setOf_le_norm_and_finrank_maxGenEigenspace_ne_zero
     [IsBoundedSMul K M] (hu : u.IsPrCompact) {ε : ℝ} (hε : 0 < ε) :
     {μ : K | ε ≤ ‖μ‖ ∧
@@ -167,10 +174,10 @@ theorem exists_isFiniteFace_newtonPolygon_charPowerSeries (hu : u.IsPrCompact) (
   hu.isEntire_charPowerSeries.exists_isFiniteFace_newtonPolygon v hb hv
     u.charPowerSeries_ne_zero σ
 
-/-- **Slopes at most `σ` lie under the line of slope `σ`.** If the Fredholm polygon of a
-row-compact endomorphism `u` of a module with property (Pr) has `N` finite unit edges of slope
-at most `σ`, its height at `N` is at most `σ N`. Hence every lower bound of the polygon is at
-most `σ N` at `N`. -/
+/-- *Slopes at most {lean}`σ` lie under the line of slope {lean}`σ`.* If the Fredholm polygon of a
+row-compact endomorphism {lean}`u` of a module with property (Pr) has $`N` finite unit edges of
+slope at most {lean}`σ`, its height at $`N` is at most $`\sigma N`. Hence every lower bound of the
+polygon is at most $`\sigma N` at $`N`. -/
 theorem newtonPolygon_charPowerSeries_ncard_setOf_unitSlope_le_le (hu : u.IsPrCompact) (σ : ℝ) :
     u.charPowerSeries.newtonPolygon v {n | n ∈ finiteEdges (u.charPowerSeries.newtonPolygon v) ∧
       unitSlope (u.charPowerSeries.newtonPolygon v) n ≤ σ}.ncard ≤
@@ -183,7 +190,7 @@ theorem newtonPolygon_charPowerSeries_ncard_setOf_unitSlope_le_le (hu : u.IsPrCo
     hu.isEntire_charPowerSeries.newtonPolygon_ncard_setOf_unitSlope_le_le v hb hv σ (a := 0) <| by
       simpa using PowerSeries.newtonPolygon_le hadm 0
 
-/-- **Local finiteness of Fredholm slopes.** Only finitely many finite unit edges of the
+/-- *Local finiteness of Fredholm slopes.* Only finitely many finite unit edges of the
 Fredholm polygon of a row-compact endomorphism have slope at most a given real number. -/
 theorem finite_setOf_unitSlope_newtonPolygon_charPowerSeries_le (hu : u.IsPrCompact) (c : ℝ) :
     {n | n ∈ finiteEdges (u.charPowerSeries.newtonPolygon v) ∧
@@ -197,7 +204,7 @@ theorem tendsto_unitSlope_newtonPolygon_charPowerSeries (hu : u.IsPrCompact)
     Tendsto (unitSlope (u.charPowerSeries.newtonPolygon v)) atTop atTop :=
   hu.isEntire_charPowerSeries.tendsto_unitSlope_newtonPolygon v hb hv hinf
 
-/-- **Block sums add multiplicities.** The multiplicity of every slope of the Fredholm polygon of
+/-- *Block sums add multiplicities.* The multiplicity of every slope of the Fredholm polygon of
 a block diagonal operator is the sum of its multiplicities for the two blocks. -/
 theorem newtonSlopeMultiplicity_charPowerSeries_prodMap (hu : u.IsPrCompact)
     (hw : w.IsPrCompact) (σ : ℝ) :
@@ -208,10 +215,11 @@ theorem newtonSlopeMultiplicity_charPowerSeries_prodMap (hu : u.IsPrCompact)
   exact hu.isEntire_charPowerSeries.newtonSlopeMultiplicity_mul v hb hv
     hw.isEntire_charPowerSeries u.charPowerSeries_ne_zero w.charPowerSeries_ne_zero σ
 
-/-- **Slopes are the valuations of the eigenvalues, with multiplicity.** Over a complete
-algebraically closed ultrametric field, the multiplicity of the slope `σ` in the Fredholm polygon
-of a row-compact endomorphism `u` of a module with property (Pr) is the sum of the algebraic
-multiplicities `dim (maxGenEigenspace u μ)` over the eigenvalues `μ` of valuation `σ`. -/
+/-- *Slopes are the valuations of the eigenvalues, with multiplicity.* Over a complete algebraically
+closed ultrametric field, the multiplicity of the slope {lean}`σ` in the Fredholm polygon of a
+row-compact endomorphism {lean}`u` of a module with property (Pr) is the sum of the algebraic
+multiplicities $`\dim(\operatorname{maxGenEigenspace}(u, \mu))` over the eigenvalues $`\mu` of
+valuation {lean}`σ`. -/
 theorem newtonSlopeMultiplicity_charPowerSeries_eq_finsum_finrank [IsAlgClosed K]
     [IsBoundedSMul K M] (hu : u.IsPrCompact) (σ : ℝ) :
     u.charPowerSeries.newtonSlopeMultiplicity v σ =
@@ -247,10 +255,11 @@ theorem newtonSlopeMultiplicity_charPowerSeries_eq_finsum_finrank [IsAlgClosed K
     exact (finsum_mem_eq_of_bijOn _ hbij fun μ hμ ↦ hord hμ).symm
   exact_mod_cast key
 
-/-- **Cutoff counts.** Over a complete algebraically closed ultrametric field, the number of finite
-unit edges of slope at most `c` of the Fredholm polygon of a row-compact endomorphism `u` of a
-module with property (Pr) is the sum of the algebraic multiplicities
-`dim (maxGenEigenspace u μ)` over the eigenvalues `μ` of valuation at most `c`. -/
+/-- *Cutoff counts.* Over a complete algebraically closed ultrametric field, the number of finite
+unit edges of slope at most {lean}`c` of the Fredholm polygon of a row-compact endomorphism
+{lean}`u` of a module with property (Pr) is the sum of the algebraic multiplicities
+$`\dim(\operatorname{maxGenEigenspace}(u, \mu))` over the eigenvalues $`\mu` of valuation at most
+{lean}`c`. -/
 theorem ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le [IsAlgClosed K]
     [IsBoundedSMul K M] (hu : u.IsPrCompact) (c : ℝ) :
     {n | n ∈ finiteEdges (u.charPowerSeries.newtonPolygon v) ∧
@@ -285,9 +294,9 @@ theorem ncard_setOf_unitSlope_newtonPolygon_charPowerSeries_le [IsAlgClosed K]
   -- The fibre `v ⁻¹' {σ}` is the set `{μ | v μ = σ}` by definition of the preimage.
   rfl
 
-/-- **Eigenvalues at every slope.** Over a complete algebraically closed ultrametric field, every
-finite slope `σ` of the Fredholm polygon of a row-compact endomorphism `u` of a module with
-property (Pr) is the valuation of an eigenvalue of `u`. -/
+/-- *Eigenvalues at every slope.* Over a complete algebraically closed ultrametric field, every
+finite slope {lean}`σ` of the Fredholm polygon of a row-compact endomorphism {lean}`u` of a module
+with property (Pr) is the valuation of an eigenvalue of {lean}`u`. -/
 theorem exists_hasEigenvalue_of_newtonSlopeMultiplicity_ne_zero [IsAlgClosed K]
     [IsBoundedSMul K M] (hu : u.IsPrCompact) {σ : ℝ}
     (hσ : u.charPowerSeries.newtonSlopeMultiplicity v σ ≠ 0) :

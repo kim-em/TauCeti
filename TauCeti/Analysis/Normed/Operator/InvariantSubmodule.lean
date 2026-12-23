@@ -9,21 +9,24 @@ public import Mathlib.Algebra.Module.Submodule.Invariant
 public import TauCeti.Analysis.Normed.Operator.Exponential
 import TauCeti.Analysis.Calculus.FDeriv.Submodule
 import Mathlib.Analysis.Calculus.Deriv.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant submodules of operator exponentials
 
 This file characterizes the closed submodules preserved by every operator in the one-parameter
-family `exp (t A)`. Over a characteristic-zero nontrivially normed field, a closed submodule is
-preserved by this entire family exactly when it is preserved by its infinitesimal generator `A`.
+family $`\exp(t(A))`. Over a characteristic-zero nontrivially normed field, a closed submodule is
+preserved by this entire family exactly when it is preserved by its infinitesimal generator $`A`.
 
 This equivalence lets consumers replace preservation by the full exponential family with the single
-infinitesimal condition that `A` preserves the submodule.
+infinitesimal condition that $`A` preserves the submodule.
 
 ## Main results
 
-* `ContinuousLinearMap.forall_exp_smul_mem_invtSubmodule_iff`: a closed submodule is invariant
-  under every `exp (t A)` if and only if it is invariant under `A`.
+* {forward}`ContinuousLinearMap.forall_exp_smul_mem_invtSubmodule_iff`: a closed submodule is
+  invariant under every $`\exp(t(A))` if and only if it is invariant under $`A`.
 -/
 
 public section
@@ -35,8 +38,8 @@ namespace ContinuousLinearMap
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CharZero 𝕜] [ContinuousSMul ℚ 𝕜]
   {X : Type*} [NormedAddCommGroup X] [NormedSpace 𝕜 X] [CompleteSpace X]
 
-/-- A closed submodule is invariant under every exponential `exp (t A)` if and only if it is
-invariant under the bounded operator `A`. -/
+/-- A closed submodule is invariant under every exponential $`\exp(t(A))` if and only if it is
+invariant under the bounded operator {lean}`A`. -/
 theorem forall_exp_smul_mem_invtSubmodule_iff (A : X →L[𝕜] X)
     {S : Submodule 𝕜 X} (hS : IsClosed (S : Set X)) :
     (∀ t : 𝕜, S ∈ Module.End.invtSubmodule (exp (t • A)).toLinearMap) ↔

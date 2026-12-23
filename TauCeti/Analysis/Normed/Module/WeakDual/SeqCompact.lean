@@ -8,25 +8,28 @@ module
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 public import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Analysis.Normed.Module.WeakDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak-star convergent subsequences on separable subspaces
 
 The dual unit ball of a nonseparable normed space need not be weak-star sequentially compact. Yet
 every bounded sequence of continuous linear functionals on a real or complex normed space has a
-subsequence that converges pointwise on any prescribed separable set `s`, and even on its closed
+subsequence that converges pointwise on any prescribed separable set $`s`, and even on its closed
 linear span, to a continuous linear functional obeying the same norm bound
-(`TauCeti.exists_strictMono_tendsto_apply_of_isSeparable`).
+({forward}`TauCeti.exists_strictMono_tendsto_apply_of_isSeparable`).
 
-The proof restricts the functionals to the closed linear span of `s`, which is separable, applies
-the sequential Banach–Alaoglu theorem `WeakDual.isSeqCompact_closedBall` there, and extends the
-limit back to the whole space by the Hahn–Banach theorem `exists_extension_norm_eq`.
+The proof restricts the functionals to the closed linear span of $`s`, which is separable, applies
+the sequential Banach–Alaoglu theorem {name}`WeakDual.isSeqCompact_closedBall` there, and extends
+the limit back to the whole space by the Hahn–Banach theorem {name}`exists_extension_norm_eq`.
 
 This separable reduction is the compactness step in the Orlicz–Pettis theorem.
 
 ## References
 
-* J. Diestel, *Sequences and Series in Banach Spaces*, Graduate Texts in Mathematics 92,
+* J. Diestel, _Sequences and Series in Banach Spaces_, Graduate Texts in Mathematics 92,
   Springer, 1984, Chapter II.
 -/
 
@@ -38,9 +41,9 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- A sequence of continuous linear functionals bounded by `C` has a subsequence that converges
-pointwise on the closed linear span of a given separable set `s` to a continuous linear functional
-of norm at most `C`. -/
+/-- A sequence of continuous linear functionals bounded by {lean}`C` has a subsequence that
+converges pointwise on the closed linear span of a given separable set {lean}`s` to a continuous
+linear functional of norm at most {lean}`C`. -/
 theorem exists_strictMono_tendsto_apply_of_isSeparable {g : ℕ → StrongDual 𝕜 E} {C : ℝ}
     (hg : ∀ k, ‖g k‖ ≤ C) {s : Set E} (hs : IsSeparable s) :
     ∃ ψ : ℕ → ℕ, StrictMono ψ ∧ ∃ W : StrongDual 𝕜 E, ‖W‖ ≤ C ∧

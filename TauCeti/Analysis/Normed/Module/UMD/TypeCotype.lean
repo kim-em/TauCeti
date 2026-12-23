@@ -14,6 +14,9 @@ import TauCeti.Analysis.Normed.Module.RademacherSum.Duality
 import TauCeti.Analysis.Normed.Module.RademacherSum.FiniteTest
 import TauCeti.Analysis.Normed.Module.RademacherSum.L1
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Type and cotype of UMD spaces
@@ -23,9 +26,9 @@ through infinity has Rademacher type strictly above one. If it is complete, it a
 Rademacher cotype. Under the randomized martingale bounds these give martingale type above one
 and finite martingale cotype, at every outer moment for which the moment comparison applies.
 
-For type, the finite cube constant excludes almost isometric copies of real `ℓ¹` of some
-dimension `m ≥ 2`, because the UMD constants of these spaces grow logarithmically. The finite
-type-two constant of length `m` is then strictly below `√m`, which gives nontrivial type by
+For type, the finite cube constant excludes almost isometric copies of real $`\mathcal{l}^1` of some
+dimension $`m \ge 2`, because the UMD constants of these spaces grow logarithmically. The finite
+type-two constant of length $`m` is then strictly below $`\sqrt{m}`, which gives nontrivial type by
 submultiplicativity. For cotype, the real continuous dual has a finite cube constant at the
 conjugate exponent, hence nontrivial type, and type of the dual gives cotype of the space at
 the conjugate exponent. A complex space is treated through its underlying real space: real
@@ -33,16 +36,18 @@ signs and norms do not see the complex structure.
 
 ## Main results
 
-* `TauCeti.UMD.exists_nontrivialType_of_beta_ne_top`: Rademacher type `s` for some `1 < s ≤ 2`.
-* `TauCeti.UMD.exists_hasCotype_of_beta_ne_top`: Rademacher cotype `q` for some `2 ≤ q < ∞`.
-* `TauCeti.UMD.exists_martingaleTypeBound_of_beta_ne_top` and
-  `TauCeti.UMD.exists_martingaleCotypeBound_of_beta_ne_top`: the martingale forms.
+* {forward}`TauCeti.UMD.exists_nontrivialType_of_beta_ne_top`: Rademacher type $`s` for some
+  $`1 < s \le 2`.
+* {forward}`TauCeti.UMD.exists_hasCotype_of_beta_ne_top`: Rademacher cotype $`q` for some
+  $`2 \le q < \infty`.
+* {forward}`TauCeti.UMD.exists_martingaleTypeBound_of_beta_ne_top` and
+  {forward}`TauCeti.UMD.exists_martingaleCotypeBound_of_beta_ne_top`: the martingale forms.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Theorems 4.3.12–4.3.13, pp. 311–313.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 7.3.8.
 * B. Maurey and G. Pisier, *Séries de variables aléatoires vectorielles indépendantes et
   propriétés géométriques des espaces de Banach*, Studia Math. 58 (1976), 45–90.
@@ -58,7 +63,7 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜
   [IsScalarTower ℝ 𝕜 E]
 
 /-- A real or complex normed space with a finite UMD cube constant at an exponent from one
-through infinity has Rademacher type `s` for some `1 < s ≤ 2`. Completeness is not needed. -/
+through infinity has Rademacher type $`s` for some $`1 < s \le 2`. Completeness is not needed. -/
 theorem exists_nontrivialType_of_beta_ne_top {p : ℝ≥0∞} (hp : 1 ≤ p) (h : beta 𝕜 E p ≠ ∞) :
     ∃ s : ℝ, 1 < s ∧ s ≤ 2 ∧ ∃ T : ℝ≥0, HasType E (.ofReal s) T := by
   obtain ⟨n, hn, hF⟩ :=
@@ -67,7 +72,7 @@ theorem exists_nontrivialType_of_beta_ne_top {p : ℝ≥0∞} (hp : 1 ≤ p) (h 
     (rademacherTypeConstant_lt_sqrt_of_not_finitelyRepresentable hF)
 
 /-- A real or complex Banach space with a finite UMD cube constant at an exponent from one
-through infinity has Rademacher cotype `q` for some finite `q ≥ 2`. -/
+through infinity has Rademacher cotype $`q` for some finite $`q \ge 2`. -/
 theorem exists_hasCotype_of_beta_ne_top [CompleteSpace E] {p : ℝ≥0∞} (hp : 1 ≤ p)
     (h : beta 𝕜 E p ≠ ∞) :
     ∃ q : ℝ, 2 ≤ q ∧ ∃ K : ℝ≥0, HasCotype E (.ofReal q) K := by
@@ -85,8 +90,8 @@ theorem exists_hasCotype_of_beta_ne_top [CompleteSpace E] {p : ℝ≥0∞} (hp :
     (by simpa using ENNReal.ofReal_le_ofReal hs2)
   exact ⟨s.conjExponent, by simpa using h2, T, hT.hasCotype_of_dual⟩
 
-/-- A real or complex Banach space with a finite UMD cube constant at an exponent `p ≥ 1` has
-martingale type `s` for some `1 < s ≤ 2`, at every outer moment `r` with `1 < r ≤ 2`. -/
+/-- A real or complex Banach space with a finite UMD cube constant at an exponent $`p \ge 1` has
+martingale type $`s` for some $`1 < s \le 2`, at every outer moment $`r` with $`1 < r \le 2`. -/
 theorem exists_martingaleTypeBound_of_beta_ne_top [CompleteSpace E] {p : ℝ} (hp : 1 ≤ p)
     (h : beta 𝕜 E (.ofReal p) ≠ ∞) :
     ∃ s : ℝ, 1 < s ∧ s ≤ 2 ∧
@@ -98,8 +103,8 @@ theorem exists_martingaleTypeBound_of_beta_ne_top [CompleteSpace E] {p : ℝ} (h
   exact ⟨C * T, (hC.randomBound (ENNReal.one_le_ofReal.mpr hr.le) ENNReal.ofReal_ne_top
     false).martingaleTypeBound (zero_lt_one.trans hs) hr.le hr2 hT⟩
 
-/-- A real or complex Banach space with a finite UMD cube constant at an exponent `p ≥ 1` has
-martingale cotype `q` for some finite `q ≥ 2`, at every outer moment `r ≥ 2`. -/
+/-- A real or complex Banach space with a finite UMD cube constant at an exponent $`p \ge 1` has
+martingale cotype $`q` for some finite $`q \ge 2`, at every outer moment $`r \ge 2`. -/
 theorem exists_martingaleCotypeBound_of_beta_ne_top [CompleteSpace E] {p : ℝ} (hp : 1 ≤ p)
     (h : beta 𝕜 E (.ofReal p) ≠ ∞) :
     ∃ q : ℝ, 2 ≤ q ∧ ∀ r : ℝ, 2 ≤ r → ∃ A : ℝ≥0, MartingaleCotypeBound E q r A := by

@@ -9,17 +9,20 @@ public import Mathlib.Analysis.Normed.Operator.Compact.Basic
 import Mathlib.Topology.UniformSpace.Ascoli
 public import Mathlib.Analysis.Normed.Operator.NormedSpace
 import Mathlib.Topology.MetricSpace.UniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong convergence after a compact operator
 
 A uniformly norm-bounded family of operators converging strongly converges uniformly on every
-compact set (`ContinuousLinearMap.tendstoUniformlyOn_of_isCompact`): the family is equicontinuous,
-and Arzelà–Ascoli upgrades pointwise to uniform convergence on compact sets. For a strongly null
-family an eventual bound suffices, and then the norms tend to zero uniformly on compact sets
-(`ContinuousLinearMap.tendstoUniformlyOn_norm_apply_of_isCompact`). Consequently a
-uniformly norm-bounded family converging strongly to zero converges in operator norm after
-precomposition with a compact operator. This is the compact-set uniformity principle used to
+compact set ({forward}`ContinuousLinearMap.tendstoUniformlyOn_of_isCompact`): the family is
+equicontinuous, and Arzelà–Ascoli upgrades pointwise to uniform convergence on compact sets. For a
+strongly null family an eventual bound suffices, and then the norms tend to zero uniformly on
+compact sets ({forward}`ContinuousLinearMap.tendstoUniformlyOn_norm_apply_of_isCompact`).
+Consequently a uniformly norm-bounded family converging strongly to zero converges in operator norm
+after precomposition with a compact operator. This is the compact-set uniformity principle used to
 control compact remainders in finite-section methods.
 -/
 
@@ -54,8 +57,8 @@ theorem tendstoUniformlyOn_of_isCompact {l : Filter ι} {A : ι → F →L[𝕜]
   rw [tendstoUniformlyOn_iff_tendstoUniformly_comp_coe]
   exact UniformFun.tendsto_iff_tendstoUniformly.mp hu
 
-/-- Operators that are eventually norm-bounded and strongly null, `‖A i x‖ → 0` for every `x`,
-are null uniformly on every compact set: `‖A i x‖ → 0` uniformly for `x` in the set. -/
+/-- Operators that are eventually norm-bounded and strongly null, $`\|A i x\| \to 0` for every $`x`,
+are null uniformly on every compact set: $`\|A i x\| \to 0` uniformly for $`x` in the set. -/
 theorem tendstoUniformlyOn_norm_apply_of_isCompact {l : Filter ι} {A : ι → F →L[𝕜] G} {C : ℝ}
     (hA : ∀ᶠ i in l, ‖A i‖ ≤ C) (hlim : ∀ x, Tendsto (fun i ↦ ‖A i x‖) l (𝓝 0))
     {s : Set F} (hs : IsCompact s) :

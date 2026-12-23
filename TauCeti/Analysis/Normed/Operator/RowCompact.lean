@@ -9,70 +9,76 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import TauCeti.Analysis.Normed.Operator.CompletelyContinuous
 public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Matrix.InputFirst
 import Mathlib.Algebra.Polynomial.Div
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row-compact operators between model spaces
 
-Let `R` be a normed ring and `I`, `J` discrete index types. A continuous linear map
-`u : C₀(J, R) →L[R] C₀(I, R)` has the matrix `aᵢⱼ = u.matrixCoeff i j`, whose rows are indexed by
-output coordinates. Its **row norms** are the suprema `rᵢ(u) = ⨆ j, ‖aᵢⱼ‖`
-(`ContinuousLinearMap.rowNorm`), and `u` is **row compact** (`ContinuousLinearMap.IsRowCompact`)
-if its entries are uniformly bounded and its row norms tend to zero along the cofinite filter.
-The bound on the entries keeps the real suprema meaningful; it is automatic over Tate scalars.
-Row compactness is the matrix condition of Serre's criterion for complete continuity. For an
-endomorphism `u` of `C₀(I, R)` over a complete commutative ultrametric normed field, it is also
-the condition under which Serre's Fredholm determinant `det (1 - T u)` is an entire power series;
-that determinant is not developed here.
+Let $`R` be a normed ring and $`I`, $`J` discrete index types. A continuous linear map
+$`u \colon C_0(J, R) \to C_0(I, R)` over $`R` has the matrix $`a_{ij}`, the entry
+{name}`ContinuousLinearMap.matrixCoeff` of $`u` at $`i, j`, whose rows are indexed by output
+coordinates. Its *row norms* are the suprema $`r_i(u) = \sup_j \|a_{ij}\|`
+({forward}`ContinuousLinearMap.rowNorm`), and $`u` is *row compact*
+({forward}`ContinuousLinearMap.IsRowCompact`) if its entries are uniformly bounded and its row norms
+tend to zero along the cofinite filter. The bound on the entries keeps the real suprema meaningful;
+it is automatic over Tate scalars. Row compactness is the matrix condition of Serre's criterion for
+complete continuity. For an endomorphism $`u` of $`C_0(I, R)` over a complete commutative
+ultrametric normed field, it is also the condition under which Serre's Fredholm determinant
+$`\det(1 - T(u))` is an entire power series; that determinant is not developed here.
 
 Every column of the matrix of a continuous linear map tends to zero, but its rows need not: the
-identity of `C₀(I, R)` has all row norms one, so it is not row compact on an infinite index type
-(`ContinuousLinearMap.not_isRowCompact_id`).
+identity of $`C_0(I, R)` has all row norms one, so it is not row compact on an infinite index type
+({forward}`ContinuousLinearMap.not_isRowCompact_id`).
 
 Over ultrametric Tate scalars the operator norm is the supremum of the row norms
-(`ContinuousLinearMap.ringOpNorm_eq_iSup_rowNorm`), and row compactness says exactly that the
-*output truncations* `π_S ∘ u` approximate `u` in operator norm as the finite set `S` of output
-coordinates grows (`ContinuousLinearMap.isRowCompact_iff_tendsto_ringOpNorm_sub_indicatorCLM_comp`).
-Here `π_S = ZeroAtInftyContinuousMap.indicatorCLM R S` is the coordinate projection. These
-truncations have finite rank, so every row-compact map is completely continuous
-(`ContinuousLinearMap.IsRowCompact.isCompletelyContinuous`), over any ultrametric normed ring and
-with no Noetherian hypothesis. The *input* truncations `u ∘ π_S` need not converge, because a
-row-compact map of rank one can have a row of entries of norm one.
+({forward}`ContinuousLinearMap.ringOpNorm_eq_iSup_rowNorm`), and row compactness says exactly that
+the _output truncations_ $`\pi_S \circ u` approximate $`u` in operator norm as the finite set $`S`
+of output coordinates grows
+({forward}`ContinuousLinearMap.isRowCompact_iff_tendsto_ringOpNorm_sub_indicatorCLM_comp`). Here
+$`\pi_S`, given by {name}`ZeroAtInftyContinuousMap.indicatorCLM` applied to $`R` and $`S`, is the
+coordinate projection. These truncations have finite rank, so every row-compact map is completely
+continuous ({forward}`ContinuousLinearMap.IsRowCompact.isCompletelyContinuous`), over any
+ultrametric normed ring and with no Noetherian hypothesis. The _input_ truncations $`u \circ \pi_S`
+need not converge, because a row-compact map of rank one can have a row of entries of norm one.
 
 Row-compact maps form a closed two-sided operator ideal over ultrametric Tate scalars: they are
-stable under sums and scalar multiples, under composition on either side with continuous linear
-maps (`ContinuousLinearMap.IsRowCompact.comp_clm`, `ContinuousLinearMap.IsRowCompact.clm_comp`),
-and under limits in operator norm (`ContinuousLinearMap.isRowCompact_of_tendsto`). In particular
-a polynomial with zero constant coefficient takes row-compact endomorphisms to row-compact
-endomorphisms (`ContinuousLinearMap.IsRowCompact.aeval`).
+stable under sums and scalar multiples, under composition on either side with continuous linear maps
+({forward}`ContinuousLinearMap.IsRowCompact.comp_clm`,
+{forward}`ContinuousLinearMap.IsRowCompact.clm_comp`), and under limits in operator norm
+({forward}`ContinuousLinearMap.isRowCompact_of_tendsto`). In particular a polynomial with zero
+constant coefficient takes row-compact endomorphisms to row-compact endomorphisms
+({forward}`ContinuousLinearMap.IsRowCompact.aeval`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.rowNorm`: the row norms of the matrix of a map between model spaces.
-* `ContinuousLinearMap.IsRowCompact`: bounded entries and row norms tending to zero.
+* {forward}`ContinuousLinearMap.rowNorm`: the row norms of the matrix of a map between model spaces.
+* {forward}`ContinuousLinearMap.IsRowCompact`: bounded entries and row norms tending to zero.
 
 ## Main results
 
-* `ContinuousLinearMap.isRowCompact_of_norm_matrixCoeff_le`: a null row majorant of the entries
-  gives row compactness.
-* `ContinuousLinearMap.isRowCompact_of_norm_matrixCoeff_le_pow_snd`: entries of norm at most
-  `s ^ k` in the rows `(i, k)` of a matrix with rows indexed by `I × ℕ`, with `I` finite and
-  `s < 1`, give row compactness.
-* `ContinuousLinearMap.isRowCompact_of_apply_single_eq_sum`: columns that are uniformly bounded
-  combinations of finitely many vectors give a row-compact map.
-* `ContinuousLinearMap.ringOpNorm_eq_iSup_rowNorm`: `‖u‖ = ⨆ i, rᵢ(u)` over ultrametric Tate
-  scalars.
-* `ContinuousLinearMap.isRowCompact_iff_tendsto_ringOpNorm_sub_indicatorCLM_comp`: row compactness
-  is norm convergence of the output truncations.
-* `ContinuousLinearMap.IsRowCompact.tendsto_ringOpNorm_indicatorCLM_comp_sub`: the output
+* {forward}`ContinuousLinearMap.isRowCompact_of_norm_matrixCoeff_le`: a null row majorant of the
+  entries gives row compactness.
+* {forward}`ContinuousLinearMap.isRowCompact_of_norm_matrixCoeff_le_pow_snd`: entries of norm at
+  most $`s^k` in the rows $`(i, k)` of a matrix with rows indexed by $`I \times \mathbb{N}`, with
+  $`I` finite and $`s < 1`, give row compactness.
+* {forward}`ContinuousLinearMap.isRowCompact_of_apply_single_eq_sum`: columns that are uniformly
+  bounded combinations of finitely many vectors give a row-compact map.
+* {forward}`ContinuousLinearMap.ringOpNorm_eq_iSup_rowNorm`: $`\|u\| = \sup_i r_i(u)` over
+  ultrametric Tate scalars.
+* {forward}`ContinuousLinearMap.isRowCompact_iff_tendsto_ringOpNorm_sub_indicatorCLM_comp`: row
+  compactness is norm convergence of the output truncations.
+* {forward}`ContinuousLinearMap.IsRowCompact.tendsto_ringOpNorm_indicatorCLM_comp_sub`: the output
   truncations of a row-compact map converge to it in operator norm.
-* `ContinuousLinearMap.IsRowCompact.isCompletelyContinuous`: row-compact maps are completely
-  continuous.
+* {forward}`ContinuousLinearMap.IsRowCompact.isCompletelyContinuous`: row-compact maps are
+  completely continuous.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §3.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §3.
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -92,9 +98,10 @@ section SeminormedRing
 
 variable [SeminormedRing R]
 
-/-- The **row norms** of a continuous linear map `u : C₀(J, R) →L[R] C₀(I, R)`: the norm of row
-`i` of its matrix is `⨆ j, ‖u.matrixCoeff i j‖`. As a real supremum this is only meaningful for a
-bounded row, which is automatic over Tate scalars (`ContinuousLinearMap.rowNorm_le_ringOpNorm`). -/
+/-- The *row norms* of a continuous linear map {lean}`u : C₀(J, R) →L[R] C₀(I, R)`: the norm of row
+{lean}`i` of its matrix is {lean}`⨆ j, ‖u.matrixCoeff i j‖`. As a real supremum this is only
+meaningful for a bounded row, which is automatic over Tate scalars
+({forward}`ContinuousLinearMap.rowNorm_le_ringOpNorm`). -/
 noncomputable def rowNorm (u : C₀(J, R) →L[R] C₀(I, R)) (i : I) : ℝ :=
   ⨆ j, ‖u.matrixCoeff i j‖
 
@@ -121,10 +128,11 @@ theorem norm_matrixCoeff_le_rowNorm_of_le {u : C₀(J, R) →L[R] C₀(I, R)} {i
     (h : ∀ j, ‖u.matrixCoeff i j‖ ≤ C) (j : J) : ‖u.matrixCoeff i j‖ ≤ u.rowNorm i :=
   le_ciSup ⟨C, by rintro _ ⟨j, rfl⟩; exact h j⟩ j
 
-/-- A continuous linear map between model spaces is **row compact** if the entries of its matrix
-are uniformly bounded and its row norms tend to zero along the cofinite filter of output indices.
-The bound is automatic over Tate scalars (`ContinuousLinearMap.isRowCompact_iff_tendsto_rowNorm`);
-it is part of the definition so that the real suprema defining the row norms are meaningful. -/
+/-- A continuous linear map between model spaces is *row compact* if the entries of its matrix are
+uniformly bounded and its row norms tend to zero along the cofinite filter of output indices. The
+bound is automatic over Tate scalars
+({forward}`ContinuousLinearMap.isRowCompact_iff_tendsto_rowNorm`); it is part of the definition so
+that the real suprema defining the row norms are meaningful. -/
 def IsRowCompact (u : C₀(J, R) →L[R] C₀(I, R)) : Prop :=
   (∃ C, ∀ i j, ‖u.matrixCoeff i j‖ ≤ C) ∧ Tendsto u.rowNorm cofinite (𝓝 0)
 
@@ -160,8 +168,8 @@ theorem IsRowCompact.norm_matrixCoeff_le_rowNorm {u : C₀(J, R) →L[R] C₀(I,
   have ⟨_, hC⟩ := hu.1
   norm_matrixCoeff_le_rowNorm_of_le (hC i) j
 
-/-- **Row majorants**: if every entry of row `i` is bounded by `r i`, where `r` tends to zero
-along the cofinite filter, then `u` is row compact. -/
+/-- *Row majorants*: if every entry of row $`i` is bounded by $`r(i)`, where {lean}`r` tends to zero
+along the cofinite filter, then {lean}`u` is row compact. -/
 theorem isRowCompact_of_norm_matrixCoeff_le {u : C₀(J, R) →L[R] C₀(I, R)} {r : I → ℝ}
     (hr : Tendsto r cofinite (𝓝 0)) (h : ∀ i j, ‖u.matrixCoeff i j‖ ≤ r i) : u.IsRowCompact := by
   obtain ⟨C, hC⟩ := hr.bddAbove_range_of_cofinite
@@ -169,9 +177,9 @@ theorem isRowCompact_of_norm_matrixCoeff_le {u : C₀(J, R) →L[R] C₀(I, R)} 
     (fun i ↦ rowNorm_le_of_forall_le (le_max_right (r i) 0) fun j ↦ (h i j).trans
       (le_max_left _ _)) (by simpa using hr.max (tendsto_const_nhds (x := (0 : ℝ))))⟩
 
-/-- **Block row decay gives row compactness.** If `s < 1` and every entry in a row indexed by
-`(i, k)` of a map `C₀(J, R) →L[R] C₀(I × ℕ, R)`, for a finite `I`, has norm at most `s ^ k`, then
-the map is row compact, since each block `I × {k}` of rows is finite. -/
+/-- *Block row decay gives row compactness.* If $`s < 1` and every entry in a row indexed by
+$`(i, k)` of a map {lean}`C₀(J, R) →L[R] C₀(I × ℕ, R)`, for a finite {lean}`I`, has norm at most
+$`s^k`, then the map is row compact, since each block $`I \times \{k\}` of rows is finite. -/
 theorem isRowCompact_of_norm_matrixCoeff_le_pow_snd [Finite I] {s : ℝ}
     {u : C₀(J, R) →L[R] C₀(I × ℕ, R)} (hs₀ : 0 ≤ s) (hs₁ : s < 1)
     (hA : ∀ i j, ‖u.matrixCoeff i j‖ ≤ s ^ i.2) : u.IsRowCompact := by
@@ -181,10 +189,10 @@ theorem isRowCompact_of_norm_matrixCoeff_le_pow_snd [Finite I] {s : ℝ}
   exact Tendsto.cofinite_of_finite_preimage_singleton fun k ↦
     (Set.finite_range fun i : I ↦ (i, k)).subset fun i hi ↦ ⟨i.1, Prod.ext rfl hi.symm⟩
 
-/-- **Bounded finite expansions of the columns give row decay.** If every column
-`u (single j 1)` of `u` is a combination `∑ k, a k • w k` of a fixed finite family `w` with
-coefficients of norm at most `B`, then `u` is row compact: row `i` is bounded by
-`∑ k, B * ‖w k i‖`. -/
+/-- *Bounded finite expansions of the columns give row decay.* If every column
+$`u(\operatorname{single}(j, 1))` of {lean}`u` is a combination $`\sum_k a(k) \cdot w(k)` of a fixed
+finite family {lean}`w` with coefficients of norm at most {lean}`B`, then {lean}`u` is row compact:
+row $`i` is bounded by $`\sum_k B \cdot \|w(k)(i)\|`. -/
 theorem isRowCompact_of_apply_single_eq_sum [DiscreteTopology I] {ι : Type*} [Fintype ι]
     {u : C₀(J, R) →L[R] C₀(I, R)} (w : ι → C₀(I, R)) {B : ℝ}
     (h : ∀ j, ∃ a : ι → R, (∀ k, ‖a k‖ ≤ B) ∧
@@ -272,7 +280,7 @@ theorem rowNorm_le_ringOpNorm_sub_add (u v : C₀(J, R) →L[R] C₀(I, R)) (i :
       (norm_add_le _ _).trans (add_le_add ((u - v).norm_matrixCoeff_le i j)
         (v.norm_matrixCoeff_le_rowNorm i j))
 
-/-- Over Tate scalars, a row norm is at most `C ≥ 0` exactly when every entry of the row is. -/
+/-- Over Tate scalars, a row norm is at most $`C \ge 0` exactly when every entry of the row is. -/
 theorem rowNorm_le_iff {u : C₀(J, R) →L[R] C₀(I, R)} {i : I} {C : ℝ} (hC : 0 ≤ C) :
     u.rowNorm i ≤ C ↔ ∀ j, ‖u.matrixCoeff i j‖ ≤ C :=
   ⟨fun h j ↦ (u.norm_matrixCoeff_le_rowNorm i j).trans h, rowNorm_le_of_forall_le hC⟩
@@ -288,7 +296,7 @@ theorem isRowCompact_of_finite [Finite I] (u : C₀(J, R) →L[R] C₀(I, R)) : 
   rw [isRowCompact_iff_tendsto_rowNorm, cofinite_eq_bot]
   exact tendsto_bot
 
-/-- **Closedness**: over Tate scalars, a limit in operator norm of row-compact maps
+/-- *Closedness*: over Tate scalars, a limit in operator norm of row-compact maps
 is row compact. -/
 theorem isRowCompact_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
     {u : C₀(J, R) →L[R] C₀(I, R)} {v : ι → C₀(J, R) →L[R] C₀(I, R)}
@@ -303,7 +311,7 @@ theorem isRowCompact_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot]
 
 end Tate
 
-/-- **The identity is not row compact** on an infinite index type over a nonzero norm-one ring:
+/-- *The identity is not row compact* on an infinite index type over a nonzero norm-one ring:
 every row of its matrix has norm one. -/
 theorem not_isRowCompact_id [SeminormedRing R] [NormOneClass R] [Infinite J] :
     ¬(ContinuousLinearMap.id R C₀(J, R)).IsRowCompact := by
@@ -335,7 +343,7 @@ section Ultrametric
 
 variable [NormedRing R] [IsUltrametricDist R] [TauCeti.NormedRing.IsTate R]
 
-/-- **The sup-row norm**: over ultrametric Tate scalars, the operator norm of a map between
+/-- *The sup-row norm*: over ultrametric Tate scalars, the operator norm of a map between
 model spaces is the supremum of its row norms. -/
 theorem ringOpNorm_eq_iSup_rowNorm (u : C₀(J, R) →L[R] C₀(I, R)) : ‖u‖ = ⨆ i, u.rowNorm i := by
   have hbdd : BddAbove (Set.range u.rowNorm) :=
@@ -345,8 +353,8 @@ theorem ringOpNorm_eq_iSup_rowNorm (u : C₀(J, R) →L[R] C₀(I, R)) : ‖u‖
   · exact (u.norm_matrixCoeff_le_rowNorm i j).trans (le_ciSup hbdd i)
   · exact Real.iSup_le u.rowNorm_le_ringOpNorm (ringOpNorm_nonneg u)
 
-/-- Over ultrametric Tate scalars, the `i`-th coordinate of `u x` is bounded by the row norm
-`rᵢ(u)` times `‖x‖`. -/
+/-- Over ultrametric Tate scalars, the {lean}`i`-th coordinate of {lean}`u x` is bounded by the row
+norm $`r_i(u)` times $`\|x\|`. -/
 theorem norm_apply_apply_le_rowNorm_mul (u : C₀(J, R) →L[R] C₀(I, R)) (x : C₀(J, R)) (i : I) :
     ‖u x i‖ ≤ u.rowNorm i * ‖x‖ := by
   rw [← (u.hasSum_mul_matrixCoeff x i).tsum_eq, mul_comm]
@@ -365,15 +373,15 @@ section SeminormedRing
 
 variable [SeminormedRing R]
 
-/-- The output truncation `π_S ∘ u` keeps the rows of the matrix of `u` indexed by `S` and
-replaces the others by zero. -/
+/-- The output truncation $`\pi_S \circ u` keeps the rows of the matrix of {lean}`u` indexed by
+{lean}`S` and replaces the others by zero. -/
 @[simp]
 theorem matrixCoeff_indicatorCLM_comp (S : Set I) (u : C₀(J, R) →L[R] C₀(I, R)) (i : I) (j : J) :
     ((indicatorCLM R S).comp u).matrixCoeff i j = S.indicator (u.matrixCoeff · j) i := by
   simp [matrixCoeff_apply]
 
-/-- The row norms of the output truncation `π_S ∘ u` are those of `u` on `S` and zero
-elsewhere. -/
+/-- The row norms of the output truncation $`\pi_S \circ u` are those of {lean}`u` on {lean}`S` and
+zero elsewhere. -/
 @[simp]
 theorem rowNorm_indicatorCLM_comp (S : Set I) (u : C₀(J, R) →L[R] C₀(I, R)) :
     ((indicatorCLM R S).comp u).rowNorm = S.indicator u.rowNorm := by
@@ -381,15 +389,15 @@ theorem rowNorm_indicatorCLM_comp (S : Set I) (u : C₀(J, R) →L[R] C₀(I, R)
   by_cases hi : i ∈ S <;> simp [rowNorm_def, hi]
 
 omit [DiscreteTopology J] [DecidableEq J] in
-/-- Removing the output truncation `π_S ∘ u` from `u` leaves the truncation to the complement
-of `S`. -/
+/-- Removing the output truncation $`\pi_S \circ u` from {lean}`u` leaves the truncation to the
+complement of {lean}`S`. -/
 theorem sub_indicatorCLM_comp (S : Set I) (u : C₀(J, R) →L[R] C₀(I, R)) :
     u - (indicatorCLM R S).comp u = (indicatorCLM R Sᶜ).comp u := by
   ext x i
   by_cases hi : i ∈ S <;> simp [hi]
 
-/-- Over Tate scalars, the output truncation `π_S ∘ u` to a finite set `S` is row compact: its
-rows outside `S` vanish. -/
+/-- Over Tate scalars, the output truncation $`\pi_S \circ u` to a finite set {lean}`S` is row
+compact: its rows outside {lean}`S` vanish. -/
 theorem isRowCompact_indicatorCLM_comp [TauCeti.NormedRing.IsTate R] (S : Finset I)
     (u : C₀(J, R) →L[R] C₀(I, R)) : ((indicatorCLM R (S : Set I)).comp u).IsRowCompact := by
   refine isRowCompact_iff_tendsto_rowNorm.2 (tendsto_const_nhds.congr' ?_)
@@ -400,9 +408,9 @@ end SeminormedRing
 
 variable [NormedRing R] [IsUltrametricDist R]
 
-/-- Over an ultrametric ring, if the entries of `u` in the rows outside `S` have norm at most
-`C`, the remainder `u - π_S ∘ u` of the output truncation satisfies
-`‖(u - π_S ∘ u) x‖ ≤ C * ‖x‖`. -/
+/-- Over an ultrametric ring, if the entries of {lean}`u` in the rows outside {lean}`S` have norm at
+most {name}`C`, the remainder $`u - \pi_S \circ u` of the output truncation satisfies
+$`\|(u - \pi_S \circ u)(x)\| \le C \cdot \|x\|`. -/
 theorem norm_sub_indicatorCLM_comp_apply_le {u : C₀(J, R) →L[R] C₀(I, R)} {S : Set I} {C : ℝ}
     (hC : 0 ≤ C) (h : ∀ i ∉ S, ∀ j, ‖u.matrixCoeff i j‖ ≤ C) (x : C₀(J, R)) :
     ‖(u - (indicatorCLM R S).comp u) x‖ ≤ C * ‖x‖ := by
@@ -412,7 +420,7 @@ theorem norm_sub_indicatorCLM_comp_apply_le {u : C₀(J, R) →L[R] C₀(I, R)} 
   · simpa [hi] using hC
   · simpa [hi] using h i hi j
 
-/-- **Row-compact maps are completely continuous**, over any ultrametric normed ring: they are
+/-- *Row-compact maps are completely continuous*, over any ultrametric normed ring: they are
 uniformly approximated by their output truncations onto finite sets, which have finite rank. -/
 theorem IsRowCompact.isCompletelyContinuous {u : C₀(J, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) : u.IsCompletelyContinuous := by
@@ -424,7 +432,8 @@ theorem IsRowCompact.isCompletelyContinuous {u : C₀(J, R) →L[R] C₀(I, R)}
   simpa using norm_sub_indicatorCLM_comp_apply_le hε.le (fun i hi j ↦
     (hu.norm_matrixCoeff_le_rowNorm i j).trans (not_le.1 (by simpa using hi)).le) x
 
-/-- Row-compact operators have output truncations `π_S ∘ u` converging to `u` in operator norm. -/
+/-- Row-compact operators have output truncations $`\pi_S \circ u` converging to {lean}`u` in
+operator norm. -/
 theorem IsRowCompact.tendsto_ringOpNorm_sub_indicatorCLM_comp {u : C₀(J, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) :
     Tendsto (fun S : Finset I ↦ ‖u - (indicatorCLM R (S : Set I)).comp u‖) atTop (𝓝 0) := by
@@ -439,8 +448,8 @@ theorem IsRowCompact.tendsto_ringOpNorm_sub_indicatorCLM_comp {u : C₀(J, R) �
   exact (hu.norm_matrixCoeff_le_rowNorm i j).trans
     (not_le.1 fun h ↦ hi (hS (by simpa using h))).le
 
-/-- The output truncations `π_S ∘ u` of a row-compact `u` converge to `u` in operator norm as the
-finite set `S` grows. -/
+/-- The output truncations $`\pi_S \circ u` of a row-compact {lean}`u` converge to {lean}`u` in
+operator norm as the finite set $`S` grows. -/
 theorem IsRowCompact.tendsto_ringOpNorm_indicatorCLM_comp_sub {u : C₀(J, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) :
     Tendsto (fun S : Finset I ↦ ‖(indicatorCLM R (S : Set I)).comp u - u‖) atTop (𝓝 0) := by
@@ -448,9 +457,9 @@ theorem IsRowCompact.tendsto_ringOpNorm_indicatorCLM_comp_sub {u : C₀(J, R) �
 
 variable [TauCeti.NormedRing.IsTate R]
 
-/-- **Row compactness is norm convergence of output truncations**: over ultrametric Tate scalars,
-`u` is row compact exactly when `‖u - π_S ∘ u‖ → 0` as the finite set `S` of output coordinates
-grows. -/
+/-- *Row compactness is norm convergence of output truncations*: over ultrametric Tate scalars,
+{lean}`u` is row compact exactly when $`\|u - \pi_S \circ u\| \to 0` as the finite set $`S` of
+output coordinates grows. -/
 theorem isRowCompact_iff_tendsto_ringOpNorm_sub_indicatorCLM_comp
     {u : C₀(J, R) →L[R] C₀(I, R)} :
     u.IsRowCompact ↔
@@ -476,7 +485,7 @@ variable [NormedCommRing R] [IsUltrametricDist R] [TauCeti.NormedRing.IsTate R]
   [DiscreteTopology L]
 
 /-- Over ultrametric Tate scalars, precomposing a row-compact map with a continuous linear map
-gives a row-compact map: row `i` of `u ∘ w` has norm at most `rᵢ(u) * ‖w‖`. -/
+gives a row-compact map: row $`i` of $`u \circ w` has norm at most $`r_i(u) \cdot \|w\|`. -/
 theorem IsRowCompact.comp_clm {u : C₀(J, R) →L[R] C₀(I, R)} (hu : u.IsRowCompact)
     (w : C₀(K, R) →L[R] C₀(J, R)) : (u.comp w).IsRowCompact := by
   refine isRowCompact_of_norm_matrixCoeff_le
@@ -488,8 +497,8 @@ theorem IsRowCompact.comp_clm {u : C₀(J, R) →L[R] C₀(I, R)} (hu : u.IsRowC
     (w.norm_matrixCoeff_le j k) (norm_nonneg _) (u.rowNorm_nonneg i))
 
 /-- Over ultrametric Tate scalars, postcomposing a row-compact map with a continuous linear map
-gives a row-compact map. The finitely many large rows of `u` are absorbed by the null columns of
-the matrix of `w`. -/
+gives a row-compact map. The finitely many large rows of {lean}`u` are absorbed by the null columns
+of the matrix of {lean}`w`. -/
 theorem IsRowCompact.clm_comp [DiscreteTopology I] {u : C₀(J, R) →L[R] C₀(I, R)}
     (hu : u.IsRowCompact) (w : C₀(I, R) →L[R] C₀(L, R)) : (w.comp u).IsRowCompact := by
   classical

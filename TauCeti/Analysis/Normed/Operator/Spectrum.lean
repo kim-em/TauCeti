@@ -10,17 +10,20 @@ public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Normed.Ring.Units
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large shifts of bounded operators
 
-A bounded operator `A` on a normed space whose endomorphism algebra has summable geometric series,
-for instance a Banach space, has its spectrum in the closed ball of radius `‖A‖`. So every shift
-`c • 1 - A` by a scalar with `‖A‖ < ‖c‖` is invertible
-(`ContinuousLinearMap.isInvertible_smul_one_sub_of_norm_lt`), a restatement of Mathlib's
-`mem_resolventSet_of_norm_lt` for operators. At the shift `1`, the inverse has norm at most
-`1 / (1 - q)` for any upper bound `q < 1` on `‖A‖`
-(`ContinuousLinearMap.norm_inverse_one_sub_le`).
+A bounded operator $`A` on a normed space whose endomorphism algebra has summable geometric series,
+for instance a Banach space, has its spectrum in the closed ball of radius $`\|A\|`. So every shift
+$`c \cdot 1 - A` by a scalar with $`\|A\| < \|c\|` is invertible
+({forward}`ContinuousLinearMap.isInvertible_smul_one_sub_of_norm_lt`), a restatement of Mathlib's
+{name}`mem_resolventSet_of_norm_lt` for operators. At the shift $`1`, the inverse has norm at most
+$`1 / (1 - q)` for any upper bound $`q < 1` on $`\|A\|`
+({forward}`ContinuousLinearMap.norm_inverse_one_sub_le`).
 -/
 
 public section
@@ -38,8 +41,8 @@ theorem isInvertible_smul_one_sub_of_norm_lt {A : E →L[𝕜] E} {c : 𝕜} (h 
       spectrum.mem_resolventSet_iff.1 (mem_resolventSet_of_norm_lt h)
 
 omit [HasSummableGeomSeries (E →L[𝕜] E)] in
-/-- The inverse of the identity minus a linear contraction of norm at most `q` has norm at
-most `1 / (1 - q)`. The estimate also holds on incomplete spaces, where the inverse may
+/-- The inverse of the identity minus a linear contraction of norm at most {lean}`q` has norm at
+most $`1 / (1 - q)`. The estimate also holds on incomplete spaces, where the inverse may
 take its default value zero. -/
 theorem norm_inverse_one_sub_le {A : E →L[𝕜] E} {q : ℝ} (hA : ‖A‖ ≤ q) (hq : q < 1) :
     ‖(1 - A).inverse‖ ≤ (1 - q)⁻¹ := by

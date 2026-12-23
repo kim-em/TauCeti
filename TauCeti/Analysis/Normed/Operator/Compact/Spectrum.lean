@@ -11,29 +11,33 @@ import Mathlib.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.Normed.Operator.Compact.RieszTheory
 import TauCeti.LinearAlgebra.Eigenspace.KernelChain
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalue thresholds for compact operators
 
-Let `K` be a compact operator on a normed space over a nontrivially normed field `𝕜`. Then `K` has
-only finitely many eigenvalues outside any ball of positive radius about zero. Neither `𝕜` nor the
-ambient normed space needs to be complete; only the nontrivial norm on `𝕜` is used. For
-eigenvectors `v n` with distinct eigenvalues `μ n`, the kernels of the operators
-`∏ i < n, (K - μ i • 1)` form a strictly increasing chain of closed subspaces that
-`K - μ n • 1` steps down, which the ascending-chain criterion
-`IsCompactOperator.exists_succ_eq_of_ascending_chain` rules out when the `μ n` are bounded away
-from zero. On a complete ambient space, the Fredholm alternative then shows that the spectrum is
-countable and can accumulate only at zero, still without completeness of `𝕜`. In particular,
-each nonzero point `μ` forms a clopen part `{μ}` of the spectrum. The same alternative makes
-`1 - K` invertible as soon as it is injective (`IsCompactOperator.isUnit_one_sub_iff_injective`).
-On an infinite-dimensional space over a complete field, `IsCompactOperator.zero_mem_spectrum`
-uses `IsCompactOperator.finiteDimensional_of_norm_le_mul_norm` to put zero in the spectrum without
+Let $`K` be a compact operator on a normed space over a nontrivially normed field $`\mathbb{k}`.
+Then $`K` has only finitely many eigenvalues outside any ball of positive radius about zero. Neither
+$`\mathbb{k}` nor the ambient normed space needs to be complete; only the nontrivial norm on
+$`\mathbb{k}` is used. For eigenvectors $`v n` with distinct eigenvalues $`\mu n`, the kernels of
+the operators $`\prod_{i < n} (K - \mu i \cdot 1)` form a strictly increasing chain of closed
+subspaces that $`K - \mu n \cdot 1` steps down, which the ascending-chain criterion
+{name}`IsCompactOperator.exists_succ_eq_of_ascending_chain` rules out when the $`\mu n` are bounded
+away from zero. On a complete ambient space, the Fredholm alternative then shows that the spectrum
+is countable and can accumulate only at zero, still without completeness of $`\mathbb{k}`. In
+particular, each nonzero point $`\mu` forms a clopen part $`\{\mu\}` of the spectrum. The same
+alternative makes $`1 - K` invertible as soon as it is injective
+({forward}`IsCompactOperator.isUnit_one_sub_iff_injective`). On an infinite-dimensional space over a
+complete field, {forward}`IsCompactOperator.zero_mem_spectrum` uses
+{name}`IsCompactOperator.finiteDimensional_of_norm_le_mul_norm` to put zero in the spectrum without
 requiring completeness of the space.
 
 ## References
 
-* J. B. Conway, *A Course in Functional Analysis*, Chapter VI, Section 5.
-* R. Kress, *Linear Integral Equations*, Theorem 3.9.
+* J. B. Conway, _A Course in Functional Analysis_, Chapter VI, Section 5.
+* R. Kress, _Linear Integral Equations_, Theorem 3.9.
 -/
 
 public section
@@ -120,8 +124,8 @@ theorem countable_spectrum (hK : IsCompactOperator K) : (spectrum 𝕜 K).Counta
   · exact Or.inl hzero
   · exact Or.inr ((hK.hasEigenvalue_iff_mem_spectrum hzero).mpr hμ)
 
-/-- For a compact operator `K` on a Banach space over a nontrivially normed field, `1 - K` is
-invertible as soon as it is injective (Kress, *Linear Integral Equations*, Theorem 3.4). -/
+/-- For a compact operator {lean}`K` on a Banach space over a nontrivially normed field, $`1 - K` is
+invertible as soon as it is injective (Kress, _Linear Integral Equations_, Theorem 3.4). -/
 theorem isUnit_one_sub_iff_injective (hK : IsCompactOperator K) :
     IsUnit (1 - K) ↔ Function.Injective (1 - K : E →L[𝕜] E) := by
   refine ⟨fun h ↦ (ContinuousLinearMap.isUnit_iff_bijective.1 h).1, fun h ↦ ?_⟩
@@ -153,8 +157,8 @@ theorem eq_zero_of_accPt_spectrum (hK : IsCompactOperator K) {μ : 𝕜}
 
 open Filter Topology in
 /-- For a compact operator on a Banach space over a nontrivially normed field and a nonzero scalar
-`μ`, the points of the spectrum equal to `μ` form a clopen part of the spectrum, empty when `μ` is
-not a spectral value. -/
+{lean}`μ`, the points of the spectrum equal to {lean}`μ` form a clopen part of the spectrum, empty
+when {lean}`μ` is not a spectral value. -/
 theorem isClopen_setOf_coe_eq (hK : IsCompactOperator K) {μ : 𝕜} (hμ : μ ≠ 0) :
     IsClopen {x : spectrum 𝕜 K | (x : 𝕜) = μ} := by
   refine ⟨isClosed_eq continuous_subtypeVal continuous_const,

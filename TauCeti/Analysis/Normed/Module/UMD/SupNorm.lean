@@ -18,21 +18,23 @@ set_option doc.verso true
 # Upper UMD bounds for finite supremum-norm products
 
 At a finite exponent $`p \ge 1`, common cube bounds on the coordinate spaces give a cube
-bound on their supremum-norm product with loss at most `N ^ (1 / p.toReal)`, where $`N`
+bound on their supremum-norm product with loss at most $`N^{1 / p_{\mathrm{toReal}}}`, where $`N`
 is the number of coordinates. The estimate follows by changing the fibre norm to the
 matching ℓᵖ norm and applying the direct-sum theorem. It includes the empty product and
 zero coordinate spaces, and requires no completeness.
 
 For real or complex scalar coordinates and $`p > 1`, the sharp scalar Hilbert bound gives
-`βₚ(ℓ∞ᴺ) ≤ N ^ (1 / p) * (max p (Real.conjExponent p) - 1)`.
+$`\beta_p(\ell_\infty^N) \le N^{1/p} \cdot (\max(p, p') - 1)` with $`p'` the conjugate exponent
+{name}`Real.conjExponent` of $`p`.
 
 The constant also grows at most logarithmically: with $`M = \lceil\log_2 N\rceil` and
-`p★ = max p (Real.conjExponent p)`, `βₚ(ℓ∞ᴺ) ≤ 200 p★ max(1, M)`. For $`M \ge 2` the identity into
-`ℓᴹ` on the same coordinates has distortion at most two, the scalar constant at the exponent $`M` is
+$`p^\star = \max(p, p')` with $`p'` the conjugate exponent {name}`Real.conjExponent` of $`p`,
+$`\beta_p(\ell_\infty^N) \le 200\, p^\star \max(1, M)`. For $`M \ge 2` the identity into $`\ell^M`
+on the same coordinates has distortion at most two, the scalar constant at the exponent $`M` is
 $`M - 1`, and the comparison of UMD constants at the exponents $`M` and $`p` has a factor linear in
 $`M`. Together with the lower estimates in
 {module -checked}`TauCeti.Analysis.Normed.Module.UMD.NonUMD`, this determines the growth of the UMD
-constants of `ℓ∞ᴺ`, and by duality of `ℓ¹ᴺ`, up to a factor depending only on $`p`.
+constants of $`\ell_\infty^N`, and by duality of $`\ell_1^N`, up to a factor depending only on $`p`.
 
 ## References
 
@@ -77,7 +79,7 @@ theorem CubeBound.pi {C : ℝ≥0} (h : ∀ i, CubeBound 𝕜 (E i) p C) (hp : p
       (A := 1) (B := (Fintype.card ι : ℝ≥0) ^ (1 / p.toReal)) T hlo hhi
 
 /-- The optimal cube constant of a finite supremum-norm product is at most
-`N ^ (1 / p.toReal)` times the largest coordinate constant, at the matching finite
+$`N^{1 / p_{\mathrm{toReal}}}` times the largest coordinate constant, at the matching finite
 exponent. Infinite coordinate constants and the empty product are included. -/
 theorem beta_pi_le_card_rpow_mul (hp : p ≠ ∞) :
     beta 𝕜 (∀ i, E i) p ≤
@@ -116,7 +118,7 @@ theorem beta_pi_scalar_le {𝕜 : Type*} [RCLike 𝕜] (ι : Type*) [Fintype ι]
       exact iSup_le fun _ ↦ beta_hilbert_le hp
 
 /-- The factor of the exponent comparison from $`m \ge 2` to $`p > 1`, applied to the bound
-`2 (m - 1)` at the exponent {lean}`m`, is at most `200 p★ m`. -/
+$`2 (m - 1)` at the exponent {lean}`m`, is at most $`200\, p^\star m`. -/
 private theorem exponent_ratio_mul_le {p m : ℝ} (hp : 1 < p) (hm : 2 ≤ m) :
     8 * (3 * Real.exp 1 + 1) * (p / m + p / (p - 1) / (m / (m - 1))) * (2 * (m - 1)) ≤
       200 * max p (Real.conjExponent p) * m := by
@@ -144,9 +146,9 @@ private theorem exponent_ratio_mul_le {p m : ℝ} (hp : 1 < p) (hm : 2 ≤ m) :
 
 /-- The logarithmic upper bound for the UMD constant of a finite real or complex scalar
 supremum-norm space: with $`N` coordinates and $`M = \lceil\log_2 N\rceil`, at every real exponent
-$`p > 1`, `βₚ(ℓ∞ᴺ) ≤ 200 p★ max(1, M)`, where `p★ = max p (Real.conjExponent p)`.
-For large $`N` this improves the bound `N ^ (1 / p) (p★ - 1)` of
-{name}`TauCeti.UMD.beta_pi_scalar_le`. -/
+$`p > 1`, $`\beta_p(\ell_\infty^N) \le 200\, p^\star \max(1, M)`, where $`p^\star = \max(p, p')`
+with $`p'` the conjugate exponent {name}`Real.conjExponent` of $`p`. For large $`N` this improves
+the bound $`N^{1/p} (p^\star - 1)` of {name}`TauCeti.UMD.beta_pi_scalar_le`. -/
 theorem beta_pi_scalar_le_clog {𝕜 : Type*} [RCLike 𝕜] (ι : Type*) [Fintype ι]
     {p : ℝ} (hp : 1 < p) :
     beta 𝕜 (ι → 𝕜) (.ofReal p) ≤ .ofReal (200 * max p (Real.conjExponent p) *

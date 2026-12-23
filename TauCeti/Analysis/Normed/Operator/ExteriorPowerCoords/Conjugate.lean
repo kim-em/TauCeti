@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Normed.Operator.ExteriorPowerCoords
 public import TauCeti.Analysis.Normed.Operator.IntrinsicStar
 
+set_option doc.verso true
+
 /-!
 # Conjugation of exterior powers of coordinate operators
 

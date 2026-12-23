@@ -7,27 +7,29 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.WeaklyCompact.Basic
 
+set_option doc.verso true
+
 /-!
 # Norm-controlled bidual factorization
 
-For a weakly compact operator `T : E →L[𝕜] F`, Gantmacher's criterion places `T**` in the
-canonical image of `F`. Here we obtain the unique representing vector in `F` and its uniform
-norm bound `‖y‖ ≤ ‖T‖ * ‖Φ‖`, retaining the actual transpose pairing. Neither space needs to
-be complete or reflexive.
+For a weakly compact operator $`T`, a continuous $`\Bbbk`-linear map from $`E` to $`F`, Gantmacher's
+criterion places $`T\cdot\cdot` in the canonical image of $`F`. Here we obtain the unique
+representing vector in $`F` and its uniform norm bound $`\|y\| \le \|T\| \cdot \|\Phi\|`, retaining
+the actual transpose pairing. Neither space needs to be complete or reflexive.
 
-Hahn–Banach then represents a functional on a subspace of `E*`, after composition with `T*`,
-by evaluation at a vector of `F`. Its norm is controlled by the same constant that bounds the
+Hahn–Banach then represents a functional on a subspace of $`E^*`, after composition with $`T^*`,
+by evaluation at a vector of $`F`. Its norm is controlled by the same constant that bounds the
 original functional. For compact bonding maps this is the factorization used to represent
 functionals on projective limits of dual Banach spaces in the next original Banach stage.
 The statement allows arbitrary subspaces, not only closed ones.
 
-The proofs use dual separation `SeparatingDual.eq_iff_forall_dual_eq`,
-`ContinuousLinearMap.isWeaklyCompact_iff_range_subset`, and
-`Module.Dual.exists_continuous_extension_of_le_seminorm`.
+The proofs use dual separation {name}`SeparatingDual.eq_iff_forall_dual_eq`,
+{name}`ContinuousLinearMap.isWeaklyCompact_iff_range_subset`, and
+{name}`Module.Dual.exists_continuous_extension_of_le_seminorm`.
 
 ## References
 
-* R. E. Megginson, *An Introduction to Banach Space Theory*, §3.5.
+* R. E. Megginson, _An Introduction to Banach Space Theory_, §3.5.
 * H. Komatsu, *Projective and injective limits of weakly compact sequences of locally convex
   spaces*, J. Math. Soc. Japan 19 (1967), 366–383.
 -/
@@ -63,8 +65,8 @@ theorem existsUnique_norm_le_forall_apply_eq (hT : T.IsWeaklyCompact)
     exact (SeparatingDual.eq_iff_forall_dual_eq (R := 𝕜)).2 fun f ↦
       (hz.2 f).trans (hpair f).symm
 
-/-- Hahn–Banach and weak compactness represent a dominated functional on a subspace of `E*`,
-after composition with `T*`, by evaluation at a vector in `F`. The bound is uniform in the
+/-- Hahn–Banach and weak compactness represent a dominated functional on a subspace of $`E^*`,
+after composition with $`T^*`, by evaluation at a vector in {lean}`F`. The bound is uniform in the
 functional and requires no closedness of the subspace. -/
 theorem exists_norm_le_forall_apply_eq (hT : T.IsWeaklyCompact)
     (p : Submodule 𝕜 (StrongDual 𝕜 E)) (φ : p →ₗ[𝕜] 𝕜) (C : ℝ≥0)

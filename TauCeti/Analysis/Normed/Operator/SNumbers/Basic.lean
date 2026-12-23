@@ -10,6 +10,9 @@ public import Mathlib.Analysis.Normed.Group.Quotient
 public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.LinearAlgebra.Dimension.LinearMap
 public import TauCeti.Analysis.Normed.Operator.NormedAddGroupHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Axioms for s-number sequences
@@ -17,29 +20,30 @@ public import TauCeti.Analysis.Normed.Operator.NormedAddGroupHom
 An s-number family assigns a nonnegative sequence to every bounded operator between normed
 spaces over a fixed field. Pietsch's axioms abstract the common calculus of approximation,
 Gelfand, Kolmogorov, Bernstein and Hilbert numbers. The indexing is zero-based: the first
-term is the operator norm, and the term at index `n` vanishes on operators of rank at most `n`.
+term is the operator norm, and the term at index $`n` vanishes on operators of rank at most $`n`.
 
-This file defines the ordinary and strict axioms and derives the norm bound, Lipschitz
-continuity and scalar homogeneity. Strictness means normalization on every identity below
-the dimension, not merely on the finite Euclidean identities. For a strict sequence, factoring
-the identity of a space of rank greater than `n` through an operator `T` therefore bounds
-`sₙ(T)` from below (`TauCeti.SNumbers.IsStrictSNumberSequence.le_of_comp_eq_id`). An injective
-family is one that does not change under postcomposition with linear isometries, and a surjective
-family is one that does not change under precomposition with normed quotient maps.
+This file defines the ordinary and strict axioms and derives the norm bound, Lipschitz continuity
+and scalar homogeneity. Strictness means normalization on every identity below the dimension, not
+merely on the finite Euclidean identities. For a strict sequence, factoring the identity of a space
+of rank greater than $`n` through an operator $`T` therefore bounds $`s_n(T)` from below
+({forward}`TauCeti.SNumbers.IsStrictSNumberSequence.le_of_comp_eq_id`). An injective family is one
+that does not change under postcomposition with linear isometries, and a surjective family is one
+that does not change under precomposition with normed quotient maps.
 
-`IsStrictSNumberSequence.apply_id_piLp` gives the strict identity value on finite scalar
-`PiLp` spaces.
+{forward (full := TauCeti.SNumbers.IsStrictSNumberSequence.apply_id_piLp)}`IsStrictSNumberSequence.apply_id_piLp`
+gives the strict identity value on finite scalar {name}`PiLp` spaces.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), §1.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), Chapter 2.
-* M. Ullrich, *Inequalities between s-numbers*, Adv. Oper. Theory 9 (2024), art. 82,
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), §1.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), Chapter 2.
+* M. Ullrich, _Inequalities between s-numbers_, Adv. Oper. Theory 9 (2024), art. 82,
   Remark 1, for the strict normalization (S5′) and its implication of (S5).
-* A. Pietsch, *Operator Ideals*, North-Holland (1980), Chapter 11, for injective and surjective
+* A. Pietsch, _Operator Ideals_, North-Holland (1980), Chapter 11, for injective and surjective
   s-number sequences.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `SNumbers/Basic.lean`: an earlier Lean formalization of the same axiom API.
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  {module}`TauCeti.Analysis.Normed.Operator.SNumbers.Basic`: an earlier Lean formalization of the
+  same axiom API.
 -/
 
 public section
@@ -77,11 +81,11 @@ structure IsSNumberSequence (s : SNumberFamily 𝕜) : Prop where
     [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] [NormedAddCommGroup Z] [NormedSpace 𝕜 Z]
     (B : Y →L[𝕜] Z) (T : X →L[𝕜] Y) (A : W →L[𝕜] X) (n : ℕ),
     s (B ∘L T ∘L A) n ≤ ‖B‖₊ * s T n * ‖A‖₊
-  /-- Rank at most `n` forces vanishing at index `n`. -/
+  /-- Rank at most {lean}`n` forces vanishing at index {lean}`n`. -/
   eq_zero_of_rank_le : ∀ {X Y : Type u} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
     [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] {T : X →L[𝕜] Y} {n : ℕ},
     T.rank ≤ n → s T n = 0
-  /-- The identity on Euclidean space of dimension `n + 1` has term `1` at index `n`. -/
+  /-- The identity on Euclidean space of dimension $`n + 1` has term $`1` at index {lean}`n`. -/
   normalize : ∀ n : ℕ, s (ContinuousLinearMap.id 𝕜 (EuclideanSpace 𝕜 (Fin (n + 1)))) n = 1
 
 /-- A strict s-number sequence is normalized on the identity of every normed space at
@@ -95,7 +99,7 @@ structure IsStrictSNumberSequence (s : SNumberFamily 𝕜) : Prop
 
 /-- Build a strict s-number sequence from the first four axioms and identity normalization
 below the dimension. The Euclidean normalization follows, since the Euclidean space of
-dimension `n + 1` has rank `n + 1 > n`. -/
+dimension $`n + 1` has rank $`n + 1 > n`. -/
 theorem IsStrictSNumberSequence.of_normalize_of_lt_rank {s : SNumberFamily 𝕜}
     (norm : ∀ {X Y : Type u} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
       [NormedAddCommGroup Y] [NormedSpace 𝕜 Y] (T : X →L[𝕜] Y), s T 0 = ‖T‖₊)
@@ -126,7 +130,7 @@ theorem IsStrictSNumberSequence.of_normalize_of_lt_rank {s : SNumberFamily 𝕜}
   normalize_of_lt_rank := normalize_of_lt_rank
 
 /-- An s-number family is injective when postcomposition with a metric injection, that is, a
-linear isometry `J`, leaves every term unchanged: `s (J ∘L T) n = s T n`. -/
+linear isometry $`J`, leaves every term unchanged: $`s(J \circ_L T, n) = s(T, n)`. -/
 structure IsInjective (s : SNumberFamily 𝕜) : Prop where
   /-- Postcomposition with a linear isometry leaves every term unchanged. -/
   linearIsometry_comp : ∀ {X Y Z : Type u} [NormedAddCommGroup X] [NormedSpace 𝕜 X]
@@ -134,8 +138,8 @@ structure IsInjective (s : SNumberFamily 𝕜) : Prop where
     (J : Y →ₗᵢ[𝕜] Z) (T : X →L[𝕜] Y) (n : ℕ), s (J.toContinuousLinearMap ∘L T) n = s T n
 
 /-- An s-number family is surjective when precomposition with a metric surjection, that is, an
-operator `Q` whose underlying bounded additive homomorphism is a normed quotient map, leaves every
-term unchanged: `s (T ∘L Q) n = s T n`. -/
+operator $`Q` whose underlying bounded additive homomorphism is a normed quotient map, leaves every
+term unchanged: $`s(T \circ_L Q, n) = s(T, n)`. -/
 structure IsSurjective (s : SNumberFamily 𝕜) : Prop where
   /-- Precomposition with a normed quotient map leaves every term unchanged. -/
   comp_of_isQuotient : ∀ {W X Y : Type u} [NormedAddCommGroup W] [NormedSpace 𝕜 W]
@@ -160,7 +164,7 @@ theorem le_nnnorm (T : X →L[𝕜] Y) (n : ℕ) : s T n ≤ ‖T‖₊ :=
 theorem zero (n : ℕ) : s (0 : X →L[𝕜] Y) n = 0 := by
   simpa using hs.le_nnnorm (0 : X →L[𝕜] Y) n
 
-/-- Each term is `1`-Lipschitz with respect to the operator norm. -/
+/-- Each term is $`1`-Lipschitz with respect to the operator norm. -/
 theorem abs_sub_le (S T : X →L[𝕜] Y) (n : ℕ) :
     |(s S n : ℝ) - s T n| ≤ ‖S - T‖ := by
   have key (S T : X →L[𝕜] Y) : (s S n : ℝ) ≤ s T n + ‖S - T‖ := by
@@ -171,7 +175,7 @@ theorem abs_sub_le (S T : X →L[𝕜] Y) (n : ℕ) :
   exact ⟨sub_le_iff_le_add'.mpr (key S T),
     sub_le_iff_le_add'.mpr (norm_sub_rev T S ▸ key T S)⟩
 
-/-- At each index an s-number sequence is `1`-Lipschitz. -/
+/-- At each index an s-number sequence is $`1`-Lipschitz. -/
 theorem lipschitzWith (n : ℕ) : LipschitzWith 1 (fun T : X →L[𝕜] Y ↦ s T n) :=
   LipschitzWith.of_dist_le_mul fun S T ↦ by
     simpa [NNReal.dist_eq, dist_eq_norm] using hs.abs_sub_le S T n
@@ -243,8 +247,9 @@ variable {s : SNumberFamily 𝕜} (hs : IsStrictSNumberSequence s)
 
 include hs
 
-/-- For `1 ≤ p`, a strict s-number sequence takes the value `1` on the identity of
-`PiLp p (fun _ : ι ↦ 𝕜)` at every index below the cardinality of the finite index type `ι`. -/
+/-- For $`1 \le p`, a strict s-number sequence takes the value $`1` on the identity of
+{lean}`PiLp p (fun _ : ι ↦ 𝕜)` at every index below the cardinality of the finite index type
+{lean}`ι`. -/
 theorem apply_id_piLp {ι : Type u} [Fintype ι]
     {p : ℝ≥0∞} [Fact (1 ≤ p)] {n : ℕ} (hn : n < Fintype.card ι) :
     s (ContinuousLinearMap.id 𝕜 (PiLp p (fun _ : ι ↦ 𝕜))) n = 1 := by
@@ -256,8 +261,8 @@ variable {M X Y : Type u}
   [NormedAddCommGroup M] [NormedSpace 𝕜 M] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
   [NormedAddCommGroup Y] [NormedSpace 𝕜 Y]
 
-/-- **Lower bound by factorization.** If the identity of a space of rank greater than `n`
-factors as `B ∘ T ∘ A` with `c ‖B‖ ‖A‖ ≤ 1`, then `c ≤ sₙ(T)`. -/
+/-- *Lower bound by factorization.* If the identity of a space of rank greater than {lean}`n`
+factors as $`B \circ T \circ A` with $`c \|B\| \|A\| \le 1`, then $`c \le s_n(T)`. -/
 theorem le_of_comp_eq_id {c : ℝ≥0} (B : Y →L[𝕜] M) (T : X →L[𝕜] Y) (A : M →L[𝕜] X)
     (hBTA : B ∘L T ∘L A = ContinuousLinearMap.id 𝕜 M) {n : ℕ}
     (hn : (n : Cardinal) < Module.rank 𝕜 M) (hc : c * ‖B‖₊ * ‖A‖₊ ≤ 1) : c ≤ s T n := by

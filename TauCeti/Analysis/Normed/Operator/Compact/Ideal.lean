@@ -14,61 +14,74 @@ import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Dimension
 import TauCeti.Analysis.Normed.Operator.Compact.Orthonormal
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Schmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compact-operator and separable-range ideals of bounded operators
 
-For a topological module `M` over a ring `R`, the continuous linear endomorphisms whose range is
-contained in the closure of a countable subset of `M` (`IsSeparable (Set.range f)`) form a
-two-sided ideal `TauCeti.separableRangeIdeal R M`, with `separableRangeIdeal R M = ⊤` if
-and only if `M` is separable. On a seminormed space `E` over a nontrivially normed field `𝕜`,
-membership in `separableRangeIdeal 𝕜 E` is equivalent to intrinsic separability
-`SeparableSpace (Set.range f)` of the range subtype
-(`TauCeti.mem_separableRangeIdeal_iff_separableSpace`), and `separableRangeIdeal 𝕜 E`
-is closed in the operator-norm topology; on a normed space `E`, `separableRangeIdeal 𝕜 E` contains
-the compact-operator ideal `TauCeti.compactOperatorIdeal 𝕜 E`. Over a locally compact nontrivially
-normed field `𝕜`, a normed space `E` satisfies `compactOperatorIdeal 𝕜 E = ⊤` if and only if `E` is
-finite-dimensional, and over `ℝ` or `ℂ` it satisfies `compactOperatorIdeal 𝕜 E = ⊥` if and only if
-`E` is a subsingleton.
+For a topological module $`M` over a ring $`R`, the continuous linear endomorphisms whose range is
+contained in the closure of a countable subset of $`M`
+($`\operatorname{IsSeparable}(\operatorname{range}(f))`) form a two-sided ideal
+{forward}`TauCeti.separableRangeIdeal` of $`R` and $`M`, with
+$`\operatorname{separableRangeIdeal}(R, M) = \top` if and only if $`M` is separable. On a seminormed
+space $`E` over a nontrivially normed field $`\mathbb{k}`, membership in
+$`\operatorname{separableRangeIdeal}(\mathbb{k}, E)` is equivalent to intrinsic separability
+$`\operatorname{SeparableSpace}(\operatorname{range}(f))` of the range subtype
+({forward}`TauCeti.mem_separableRangeIdeal_iff_separableSpace`), and
+$`\operatorname{separableRangeIdeal}(\mathbb{k}, E)` is closed in the operator-norm topology; on a
+normed space $`E`, $`\operatorname{separableRangeIdeal}(\mathbb{k}, E)` contains the
+compact-operator ideal $`\operatorname{compactOperatorIdeal}(\mathbb{k}, E)`. Over a locally compact
+nontrivially normed field $`\mathbb{k}`, a normed space $`E` satisfies
+$`\operatorname{compactOperatorIdeal}(\mathbb{k}, E) = \top` if and only if $`E` is
+finite-dimensional, and over $`\mathbb{R}` or $`\mathbb{C}` it satisfies
+$`\operatorname{compactOperatorIdeal}(\mathbb{k}, E) = \bot` if and only if $`E` is a subsingleton.
 
-On a Hilbert space `H` over `𝕜` (`ℝ` or `ℂ`), every nonzero bounded operator `T` with `T x ≠ 0`
-gives all rank-one operators by the two-sided product
-`rankOneDivNormSq 𝕜 u (T x) * T * rankOne 𝕜 x v = rankOne 𝕜 u v`. Combining this algebraic
-extraction with the norm-convergent singular value expansion of compact operators yields:
-* The nonunital ring `↥(TauCeti.compactOperatorIdeal 𝕜 H)` is topologically simple: its only closed
-  two-sided ideals are `⊥` and `⊤`, with `⊥ ≠ ⊤` whenever `H` is nontrivial.
-* Every nonzero closed two-sided ideal of `H →L[𝕜] H` contains `TauCeti.compactOperatorIdeal 𝕜 H`.
-* When `H` is nonseparable,
-  `TauCeti.compactOperatorIdeal 𝕜 H < TauCeti.separableRangeIdeal 𝕜 H < ⊤`, where the first
-  strict inclusion is witnessed by the orthogonal projection onto the closed span of a countably
-  infinite orthonormal sequence and the second holds because `1` has separable range if and only if
-  `H` is separable (`TauCeti.separableRangeIdeal_eq_top_iff`).
+On a Hilbert space $`H` over $`\mathbb{k}` ($`\mathbb{R}` or $`\mathbb{C}`), every nonzero bounded
+operator $`T` with $`T x \ne 0` gives all rank-one operators by the two-sided product
+$`\operatorname{rankOneDivNormSq}(\mathbb{k}, u, T(x)) \cdot T \cdot \operatorname{rankOne}(\mathbb{k}, x, v) = \operatorname{rankOne}(\mathbb{k}, u, v)`.
+Combining this algebraic extraction with the norm-convergent singular value expansion of compact
+operators yields:
+* The nonunital ring $`\uparrow\operatorname{compactOperatorIdeal}(\mathbb{k}, H)` is topologically
+  simple: its only closed two-sided ideals are $`\bot` and $`\top`, with $`\bot \ne \top` whenever
+  $`H` is nontrivial.
+* Every nonzero closed two-sided ideal of $`H \to_{L[\mathbb{k}]} H` contains
+  $`\operatorname{compactOperatorIdeal}(\mathbb{k}, H)`.
+* When $`H` is nonseparable,
+  $`\operatorname{compactOperatorIdeal}(\mathbb{k}, H) < \operatorname{separableRangeIdeal}(\mathbb{k}, H) < \top`,
+  where the first strict inclusion is witnessed by the orthogonal projection onto the closed span of
+  a countably infinite orthonormal sequence and the second holds because $`1` has separable range if
+  and only if $`H` is separable ({forward}`TauCeti.separableRangeIdeal_eq_top_iff`).
 
 ## Main declarations
 
-* `TauCeti.separableRangeIdeal`: the two-sided ideal of continuous linear endomorphisms
-  of `M` whose range lies in the closure of a countable subset of `M`, characterized by
-  `SeparableSpace (Set.range f)` (`TauCeti.mem_separableRangeIdeal_iff_separableSpace`)
-  and closed (`TauCeti.isClosed_separableRangeIdeal`) on seminormed spaces over a
-  nontrivially normed field, and containing `TauCeti.compactOperatorIdeal`
-  (`TauCeti.compactOperatorIdeal_le_separableRangeIdeal`) on normed spaces.
-* `TauCeti.compactOperatorIdeal_eq_top_iff_finiteDimensional` and
-  `TauCeti.compactOperatorIdeal_eq_bot_iff`: characterizations of when
-  `TauCeti.compactOperatorIdeal 𝕜 E` is `⊤` or `⊥`.
-* `TauCeti.twoSidedIdeal_compactOperatorIdeal_eq_bot_or_eq_top_of_isClosed`:
-  `↥(TauCeti.compactOperatorIdeal 𝕜 H)` has no proper nonzero closed two-sided ideals.
-* `TauCeti.compactOperatorIdeal_le_of_isClosed_of_ne_bot`: every nonzero closed two-sided ideal of
-  `H →L[𝕜] H` contains `TauCeti.compactOperatorIdeal 𝕜 H`.
-* `TauCeti.compactOperatorIdeal_lt_separableRangeIdeal`: on a nonseparable Hilbert space,
-  `TauCeti.compactOperatorIdeal 𝕜 H < TauCeti.separableRangeIdeal 𝕜 H`.
+* {forward}`TauCeti.separableRangeIdeal`: the two-sided ideal of continuous linear endomorphisms of
+  $`M` whose range lies in the closure of a countable subset of $`M`, characterized by
+  $`\operatorname{SeparableSpace}(\operatorname{range}(f))`
+  ({forward}`TauCeti.mem_separableRangeIdeal_iff_separableSpace`) and closed
+  ({forward}`TauCeti.isClosed_separableRangeIdeal`) on seminormed spaces over a nontrivially normed
+  field, and containing {name}`TauCeti.compactOperatorIdeal`
+  ({forward}`TauCeti.compactOperatorIdeal_le_separableRangeIdeal`) on normed spaces.
+* {forward}`TauCeti.compactOperatorIdeal_eq_top_iff_finiteDimensional` and
+  {forward}`TauCeti.compactOperatorIdeal_eq_bot_iff`: characterizations of when
+  $`\operatorname{compactOperatorIdeal}(\mathbb{k}, E)` is $`\top` or $`\bot`.
+* {forward}`TauCeti.twoSidedIdeal_compactOperatorIdeal_eq_bot_or_eq_top_of_isClosed`:
+  $`\uparrow\operatorname{compactOperatorIdeal}(\mathbb{k}, H)` has no proper nonzero closed
+  two-sided ideals.
+* {forward}`TauCeti.compactOperatorIdeal_le_of_isClosed_of_ne_bot`: every nonzero closed
+  two-sided ideal of $`H \to_{L[\mathbb{k}]} H` contains
+  $`\operatorname{compactOperatorIdeal}(\mathbb{k}, H)`.
+* {forward}`TauCeti.compactOperatorIdeal_lt_separableRangeIdeal`: on a nonseparable Hilbert space,
+  $`\operatorname{compactOperatorIdeal}(\mathbb{k}, H) < \operatorname{separableRangeIdeal}(\mathbb{k}, H)`.
 
 ## References
 
 * J. W. Calkin, *Two-sided ideals and congruences in the ring of bounded operators in Hilbert
   space*, Annals of Mathematics 42 (1941), 839–873, §1.
-* B. Blackadar, *Operator Algebras*, Encyclopaedia of Mathematical Sciences 122, Springer (2006),
+* B. Blackadar, _Operator Algebras_, Encyclopaedia of Mathematical Sciences 122, Springer (2006),
   II.5.1.4 and II.5.3.10.
-* J. B. Conway, *A Course in Functional Analysis*, 2nd ed., Springer (1990), Chapter IX, §4.
+* J. B. Conway, _A Course in Functional Analysis_, 2nd ed., Springer (1990), Chapter IX, §4.
 -/
 
 public noncomputable section
@@ -83,8 +96,8 @@ section FiniteDimensional
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [LocallyCompactSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- Over a locally compact field, every continuous linear endomorphism of a normed space `E` is
-compact if and only if `E` is finite-dimensional. -/
+/-- Over a locally compact field, every continuous linear endomorphism of a normed space {lean}`E`
+is compact if and only if {lean}`E` is finite-dimensional. -/
 @[simp]
 theorem compactOperatorIdeal_eq_top_iff_finiteDimensional :
     compactOperatorIdeal 𝕜 E = ⊤ ↔ FiniteDimensional 𝕜 E := by
@@ -92,19 +105,19 @@ theorem compactOperatorIdeal_eq_top_iff_finiteDimensional :
   rw [← TwoSidedIdeal.one_mem_iff, mem_compactOperatorIdeal, ContinuousLinearMap.one_def,
     ContinuousLinearMap.coe_id', isCompactOperator_id_iff_finiteDimensional (𝕜 := 𝕜)]
 
-/-- On a finite-dimensional normed space over a locally compact field, `compactOperatorIdeal` is
-the whole endomorphism algebra. -/
+/-- On a finite-dimensional normed space over a locally compact field, {name}`compactOperatorIdeal`
+is the whole endomorphism algebra. -/
 theorem compactOperatorIdeal_eq_top [FiniteDimensional 𝕜 E] : compactOperatorIdeal 𝕜 E = ⊤ :=
   compactOperatorIdeal_eq_top_iff_finiteDimensional.mpr ‹_›
 
-/-- On an infinite-dimensional normed space over a locally compact field, `compactOperatorIdeal` is
-a proper two-sided ideal. -/
+/-- On an infinite-dimensional normed space over a locally compact field,
+{name}`compactOperatorIdeal` is a proper two-sided ideal. -/
 theorem compactOperatorIdeal_ne_top (hE : ¬ FiniteDimensional 𝕜 E) :
     compactOperatorIdeal 𝕜 E ≠ ⊤ :=
   mt compactOperatorIdeal_eq_top_iff_finiteDimensional.mp hE
 
-/-- On an infinite-dimensional normed space over a locally compact field, `compactOperatorIdeal` is
-strictly below `⊤`. -/
+/-- On an infinite-dimensional normed space over a locally compact field,
+{name}`compactOperatorIdeal` is strictly below $`\top`. -/
 theorem compactOperatorIdeal_lt_top (hE : ¬ FiniteDimensional 𝕜 E) :
     compactOperatorIdeal 𝕜 E < ⊤ :=
   lt_top_iff_ne_top.mpr (compactOperatorIdeal_ne_top hE)
@@ -115,8 +128,8 @@ section NormedNontrivial
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- On a normed space over `ℝ` or `ℂ`, `compactOperatorIdeal 𝕜 E` is trivial if and only if `E`
-is a subsingleton. -/
+/-- On a normed space over $`\mathbb{R}` or $`\mathbb{C}`, {lean}`compactOperatorIdeal 𝕜 E` is
+trivial if and only if {lean}`E` is a subsingleton. -/
 @[simp]
 theorem compactOperatorIdeal_eq_bot_iff : compactOperatorIdeal 𝕜 E = ⊥ ↔ Subsingleton E := by
   refine ⟨fun h ↦ subsingleton_iff_forall_eq 0 |>.mpr fun x ↦ ?_,
@@ -133,12 +146,13 @@ theorem compactOperatorIdeal_eq_bot_iff : compactOperatorIdeal 𝕜 E = ⊥ ↔ 
   · rw [TwoSidedIdeal.mem_bot]
     exact Subsingleton.elim T 0
 
-/-- On a nontrivial normed space over `ℝ` or `ℂ`, `compactOperatorIdeal` is nonzero. -/
+/-- On a nontrivial normed space over $`\mathbb{R}` or $`\mathbb{C}`, {name}`compactOperatorIdeal`
+is nonzero. -/
 theorem compactOperatorIdeal_ne_bot [Nontrivial E] : compactOperatorIdeal 𝕜 E ≠ ⊥ :=
   mt compactOperatorIdeal_eq_bot_iff.mp (not_subsingleton E)
 
-/-- On a nontrivial normed space over `ℝ` or `ℂ`, the nonunital ring
-`↥(compactOperatorIdeal 𝕜 E)` is nontrivial. -/
+/-- On a nontrivial normed space over $`\mathbb{R}` or $`\mathbb{C}`, the nonunital ring
+{lean}`↥(compactOperatorIdeal 𝕜 E)` is nontrivial. -/
 instance instNontrivialCompactOperatorIdeal [Nontrivial E] :
     Nontrivial ↥(compactOperatorIdeal 𝕜 E) := by
   obtain ⟨T, hT, hT0⟩ := exists_mem_notMem_of_lt
@@ -155,9 +169,10 @@ section Topological
 variable (R M : Type*) [Ring R] [TopologicalSpace M] [AddCommGroup M] [Module R M]
   [IsTopologicalAddGroup M]
 
-/-- The two-sided ideal of continuous linear endomorphisms of `M` whose range lies in the closure
-of a countable subset of `M` (`IsSeparable (Set.range f)`). On a seminormed space, this coincides
-with intrinsic separability of the range subtype (`mem_separableRangeIdeal_iff_separableSpace`). -/
+/-- The two-sided ideal of continuous linear endomorphisms of {lean}`M` whose range lies in the
+closure of a countable subset of {lean}`M` ($`\operatorname{IsSeparable}(\operatorname{range}(f))`).
+On a seminormed space, this coincides with intrinsic separability of the range subtype
+({forward}`mem_separableRangeIdeal_iff_separableSpace`). -/
 def separableRangeIdeal : TwoSidedIdeal (M →L[R] M) :=
   TwoSidedIdeal.mk' {f : M →L[R] M | IsSeparable (Set.range f)}
     ((Set.finite_singleton (0 : M)).isSeparable.mono <| by
@@ -178,36 +193,36 @@ def separableRangeIdeal : TwoSidedIdeal (M →L[R] M) :=
 
 variable {R M}
 
-/-- An endomorphism belongs to `separableRangeIdeal` precisely when its range lies in the closure
-of a countable subset of `M`. -/
+/-- An endomorphism belongs to {name}`separableRangeIdeal` precisely when its range lies in the
+closure of a countable subset of {lean}`M`. -/
 @[simp]
 theorem mem_separableRangeIdeal {f : M →L[R] M} :
     f ∈ separableRangeIdeal R M ↔ IsSeparable (Set.range f) :=
   TwoSidedIdeal.mem_mk' _ _ _ _ _ _ f
 
-/-- The underlying set of `separableRangeIdeal` consists of endomorphisms whose range lies in the
-closure of a countable subset of `M`. -/
+/-- The underlying set of {name}`separableRangeIdeal` consists of endomorphisms whose range lies in
+the closure of a countable subset of {lean}`M`. -/
 @[simp]
 theorem coe_separableRangeIdeal :
     (separableRangeIdeal R M : Set (M →L[R] M)) = {f : M →L[R] M | IsSeparable (Set.range f)} :=
   Set.ext fun _ ↦ mem_separableRangeIdeal
 
-/-- Every continuous linear endomorphism of `M` has range contained in the closure of a countable
-subset of `M` if and only if `M` itself is a separable space. -/
+/-- Every continuous linear endomorphism of {lean}`M` has range contained in the closure of a
+countable subset of {lean}`M` if and only if {lean}`M` itself is a separable space. -/
 @[simp]
 theorem separableRangeIdeal_eq_top_iff : separableRangeIdeal R M = ⊤ ↔ SeparableSpace M := by
   rw [← TwoSidedIdeal.one_mem_iff, mem_separableRangeIdeal, ContinuousLinearMap.one_def,
     ContinuousLinearMap.coe_id', Set.range_id, isSeparable_univ_iff]
 
-/-- On a separable space, `separableRangeIdeal` is the whole endomorphism ring. -/
+/-- On a separable space, {name}`separableRangeIdeal` is the whole endomorphism ring. -/
 theorem separableRangeIdeal_eq_top [SeparableSpace M] : separableRangeIdeal R M = ⊤ :=
   separableRangeIdeal_eq_top_iff.mpr ‹_›
 
-/-- On a nonseparable space, `separableRangeIdeal` is a proper two-sided ideal. -/
+/-- On a nonseparable space, {name}`separableRangeIdeal` is a proper two-sided ideal. -/
 theorem separableRangeIdeal_ne_top (hM : ¬ SeparableSpace M) : separableRangeIdeal R M ≠ ⊤ :=
   mt separableRangeIdeal_eq_top_iff.mp hM
 
-/-- On a nonseparable space, `separableRangeIdeal` is strictly below `⊤`. -/
+/-- On a nonseparable space, {name}`separableRangeIdeal` is strictly below $`\top`. -/
 theorem separableRangeIdeal_lt_top (hM : ¬ SeparableSpace M) : separableRangeIdeal R M < ⊤ :=
   lt_top_iff_ne_top.mpr (separableRangeIdeal_ne_top hM)
 
@@ -217,14 +232,14 @@ section Normed
 
 variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- On a seminormed space, an endomorphism belongs to `separableRangeIdeal` if and only if its
+/-- On a seminormed space, an endomorphism belongs to {name}`separableRangeIdeal` if and only if its
 range subtype is a separable space. -/
 theorem mem_separableRangeIdeal_iff_separableSpace {f : E →L[𝕜] E} :
     f ∈ separableRangeIdeal 𝕜 E ↔ SeparableSpace (Set.range f) :=
   mem_separableRangeIdeal.trans
     ⟨fun h ↦ h.separableSpace, fun _ ↦ IsSeparable.of_subtype (Set.range f)⟩
 
-/-- On a seminormed space, `separableRangeIdeal` is closed in the operator-norm topology. -/
+/-- On a seminormed space, {name}`separableRangeIdeal` is closed in the operator-norm topology. -/
 instance isClosed_separableRangeIdeal :
     IsClosed (separableRangeIdeal 𝕜 E : Set (E →L[𝕜] E)) := by
   refine isClosed_of_closure_subset fun f hf ↦ mem_separableRangeIdeal.mpr ?_
@@ -257,15 +272,15 @@ section RankOneAndSimplicity
 
 variable {𝕜 H : Type*} [RCLike 𝕜] [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- Every nonzero two-sided ideal of `H →L[𝕜] H` contains every rank-one operator. -/
+/-- Every nonzero two-sided ideal of {lean}`H →L[𝕜] H` contains every rank-one operator. -/
 theorem rankOne_mem_of_ne_zero {I : TwoSidedIdeal (H →L[𝕜] H)} {T : H →L[𝕜] H}
     (hTI : T ∈ I) (hT0 : T ≠ 0) (u v : H) : rankOne 𝕜 u v ∈ I := by
   obtain ⟨x, hx⟩ := DFunLike.ne_iff.mp hT0
   rw [← rankOneDivNormSq_mul_mul_rankOne hx u v]
   exact I.mul_mem_right _ _ (I.mul_mem_left _ _ hTI)
 
-/-- Any closed additive submonoid of `H →L[𝕜] H` containing every rank-one operator contains every
-compact operator. -/
+/-- Any closed additive submonoid of {lean}`H →L[𝕜] H` containing every rank-one operator contains
+every compact operator. -/
 theorem mem_of_isCompactOperator_of_forall_rankOne_mem [CompleteSpace H] {S : Type*}
     [SetLike S (H →L[𝕜] H)] [AddSubmonoidClass S (H →L[𝕜] H)] {s : S}
     (hs : IsClosed (s : Set (H →L[𝕜] H))) (hrank : ∀ u v : H, rankOne 𝕜 u v ∈ s)
@@ -279,9 +294,9 @@ section Complete
 
 variable [CompleteSpace H]
 
-/-- **Topological simplicity of `K(H)`.** Every closed two-sided ideal of
-`↥(compactOperatorIdeal 𝕜 H)` is either `⊥` or `⊤`. When `H` is nontrivial, `⊥ ≠ ⊤` by
-`instNontrivialCompactOperatorIdeal`. -/
+/-- *Topological simplicity of $`K(H)`.* Every closed two-sided ideal of
+{lean}`↥(compactOperatorIdeal 𝕜 H)` is either $`\bot` or $`\top`. When {lean}`H` is nontrivial,
+$`\bot \ne \top` by {name}`instNontrivialCompactOperatorIdeal`. -/
 theorem twoSidedIdeal_compactOperatorIdeal_eq_bot_or_eq_top_of_isClosed
     (J : TwoSidedIdeal ↥(compactOperatorIdeal 𝕜 H))
     (hJ : IsClosed (J : Set ↥(compactOperatorIdeal 𝕜 H))) :
@@ -313,8 +328,8 @@ theorem twoSidedIdeal_compactOperatorIdeal_eq_bot_or_eq_top_of_isClosed
   have hK' : K' = K := Subtype.ext hK'eq
   exact hK' ▸ hK'J
 
-/-- Every nonzero closed two-sided ideal of `H →L[𝕜] H` on a Hilbert space contains all compact
-operators. -/
+/-- Every nonzero closed two-sided ideal of {lean}`H →L[𝕜] H` on a Hilbert space contains all
+compact operators. -/
 theorem compactOperatorIdeal_le_of_isClosed_of_ne_bot {I : TwoSidedIdeal (H →L[𝕜] H)}
     (hI : IsClosed (I : Set (H →L[𝕜] H))) (hne : I ≠ ⊥) :
     compactOperatorIdeal 𝕜 H ≤ I := by
@@ -324,8 +339,8 @@ theorem compactOperatorIdeal_le_of_isClosed_of_ne_bot {I : TwoSidedIdeal (H →L
     mem_of_isCompactOperator_of_forall_rankOne_mem hI
       (rankOne_mem_of_ne_zero hTI hT0) (mem_compactOperatorIdeal.mp hK)
 
-/-- Every closed two-sided ideal of `H →L[𝕜] H` is either `⊥` or contains
-`compactOperatorIdeal 𝕜 H`. -/
+/-- Every closed two-sided ideal of {lean}`H →L[𝕜] H` is either $`\bot` or contains
+{lean}`compactOperatorIdeal 𝕜 H`. -/
 theorem eq_bot_or_compactOperatorIdeal_le_of_isClosed {I : TwoSidedIdeal (H →L[𝕜] H)}
     (hI : IsClosed (I : Set (H →L[𝕜] H))) :
     I = ⊥ ∨ compactOperatorIdeal 𝕜 H ≤ I :=
@@ -340,8 +355,8 @@ section Nonseparable
 variable {𝕜 H : Type*} [RCLike 𝕜]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- On a nonseparable Hilbert space, `compactOperatorIdeal` is strictly contained in
-`separableRangeIdeal`. -/
+/-- On a nonseparable Hilbert space, {name}`compactOperatorIdeal` is strictly contained in
+{name}`separableRangeIdeal`. -/
 theorem compactOperatorIdeal_lt_separableRangeIdeal (hH : ¬ SeparableSpace H) :
     compactOperatorIdeal 𝕜 H < separableRangeIdeal 𝕜 H := by
   refine lt_of_le_of_ne compactOperatorIdeal_le_separableRangeIdeal fun heq ↦ ?_

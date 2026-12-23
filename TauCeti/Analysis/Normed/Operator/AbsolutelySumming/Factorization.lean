@@ -8,39 +8,47 @@ module
 public import TauCeti.Analysis.Normed.Operator.AbsolutelySumming.Pietsch
 public import TauCeti.Analysis.Normed.Operator.Extend
 public import Mathlib.MeasureTheory.Function.LpSpace.ContinuousFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pietsch factorization
 
-Let `1 ≤ p < ∞` and let `B` be the closed unit ball of the dual of `E`, with its weak-star
-topology. For a finite Borel measure `ν` on `B`, evaluation gives the canonical operator
-`jₚ : E →L[𝕜] Lᵖ(ν)`, `x ↦ (f ↦ f x)`, written `WeakDual.evalLp p ν`; its norm at `x` is
-`(∫ |f x|ᵖ dν(f))^(1/p)`, and it is a contraction when `ν` is a probability measure.
+Let $`1 \le p < \infty` and let $`B` be the closed unit ball of the dual of $`E`, with its weak-star
+topology. For a finite Borel measure $`\nu` on $`B`, evaluation gives the canonical operator $`j_p`,
+a continuous $`\Bbbk`-linear map from $`E` to $`L^p(\nu)`,, $`x \mapsto (f \mapsto f x)`, written
+{forward}`WeakDual.evalLp` applied to $`p` and $`\nu`; its norm at $`x` is
+$`\left(\int |f(x)|^p \, d\nu(f)\right)^{1/p}`, and it is a contraction
+when $`\nu` is a probability measure.
 
-In these terms, Pietsch domination says that `πₚ(T) ≤ C` exactly when `‖T x‖ ≤ C ‖jₚ x‖` for
-some regular Borel probability measure `ν` on `B`. Such a bound is the same as a factorization of
-`T` through `jₚ`:
+In these terms, Pietsch domination says that $`\pi_p(T) \le C` exactly when
+$`\|T x\| \le C \|j_p x\|` for some regular Borel probability measure $`\nu` on $`B`. Such a bound
+is the same as a factorization of $`T` through $`j_p`:
 
-* for any normed target `F`, `πₚ(T) ≤ C` iff `T = S ∘ jₚ` for some `ν` and some operator `S` of
-  norm at most `C` on the canonical image `range jₚ ⊆ Lᵖ(ν)`;
-* for a Banach target `F`, `πₚ(T) ≤ C` iff the same holds with `S` defined on the closure of
-  `range jₚ` in `Lᵖ(ν)`.
+* for any normed target $`F`, $`\pi_p(T) \le C` iff $`T = S \circ j_p` for some $`\nu` and some
+  operator $`S` of norm at most $`C` on the canonical image
+  $`\operatorname{range} j_p \subseteq L^p(\nu)`;
+* for a Banach target $`F`, $`\pi_p(T) \le C` iff the same holds with $`S` defined on the closure of
+  $`\operatorname{range} j_p` in $`L^p(\nu)`.
 
 ## Main declarations
 
-* `WeakDual.evalLp`: the canonical operator `jₚ : E →L[𝕜] Lᵖ(ν)`.
-* `WeakDual.norm_evalLp_apply`: `‖jₚ x‖ = (∫ |f x|ᵖ dν(f))^(1/p)`.
-* `ContinuousLinearMap.summingENorm_le_ofReal_iff_exists_norm_le_mul_norm_evalLp`: Pietsch
-  domination stated with `jₚ`.
-* `ContinuousLinearMap.summingENorm_le_ofReal_iff_exists_eq_comp_rangeRestrict`: Pietsch
+* {forward}`WeakDual.evalLp`: the canonical operator $`j_p`, a continuous $`\Bbbk`-linear map from
+  $`E` to $`L^p(\nu)`,.
+* {forward}`WeakDual.norm_evalLp_apply`:
+  $`\|j_p(x)\| = \left(\int |f(x)|^p \, d\nu(f)\right)^{1/p}`.
+* {forward}`ContinuousLinearMap.summingENorm_le_ofReal_iff_exists_norm_le_mul_norm_evalLp`: Pietsch
+  domination stated with $`j_p`.
+* {forward}`ContinuousLinearMap.summingENorm_le_ofReal_iff_exists_eq_comp_rangeRestrict`: Pietsch
   factorization through the canonical image.
-* `ContinuousLinearMap.summingENorm_le_ofReal_iff_exists_eq_comp_codRestrict_topologicalClosure`:
+* {forward}`ContinuousLinearMap.summingENorm_le_ofReal_iff_exists_eq_comp_codRestrict_topologicalClosure`:
   Pietsch factorization through the closure of the canonical image, for a Banach target.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Theorem 8.2.8.
-* J. Diestel, H. Jarchow and A. Tonge, *Absolutely Summing Operators*, Theorem 2.13.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Theorem 8.2.8.
+* J. Diestel, H. Jarchow and A. Tonge, _Absolutely Summing Operators_, Theorem 2.13.
 -/
 
 public section
@@ -62,18 +70,20 @@ section evalLp
 variable (ν : Measure (toStrongDual ⁻¹' closedBall (0 : StrongDual 𝕜 E) 1)) [IsFiniteMeasure ν]
 
 variable (p) in
-/-- The canonical operator `jₚ : E →L[𝕜] Lᵖ(ν)` sending `x` to the class of `f ↦ f x`, for a
-finite measure `ν` on the weak-star closed unit ball of the dual. -/
+/-- The canonical operator $`j_p`, a continuous $`\Bbbk`-linear map from $`E` to $`L^p(\nu)`,
+sending $`x` to the class of $`f \mapsto f x`, for a finite measure {lean}`ν` on the weak-star
+closed unit ball of the dual. -/
 def evalLp : E →L[𝕜] Lp 𝕜 p ν :=
   (ContinuousMap.toLp p ν 𝕜).comp (evalClosedBall 1)
 
-/-- The canonical operator `jₚ` sends `x` to the class of the evaluation `f ↦ f x`. -/
+/-- The canonical operator $`j_p` sends {lean}`x` to the class of the evaluation $`f \mapsto f x`.
+-/
 theorem coeFn_evalLp (x : E) : evalLp p ν x =ᵐ[ν] fun f ↦ (f : WeakDual 𝕜 E) x := by
   rw [evalLp, ContinuousLinearMap.comp_apply]
   exact (ContinuousMap.coeFn_toLp ν _).trans
     (.of_eq (funext fun f ↦ evalClosedBall_apply_apply 1 x f))
 
-/-- The `Lᵖ` norm of `jₚ x` is `(∫ |f x|ᵖ dν(f))^(1/p)`. -/
+/-- The $`L^p` norm of $`j_p x` is $`\left(\int |f(x)|^p \, d\nu(f)\right)^{1/p}`. -/
 theorem norm_evalLp_apply (hp : p ≠ ∞) (x : E) :
     ‖evalLp p ν x‖ = (∫ f, ‖(f : WeakDual 𝕜 E) x‖ ^ p.toReal ∂ν) ^ (1 / p.toReal) := by
   have hp0 : p ≠ 0 := (one_pos.trans_le Fact.out).ne'
@@ -85,7 +95,7 @@ theorem norm_evalLp_apply (hp : p ≠ ∞) (x : E) :
 
 end evalLp
 
-/-- For a probability measure `ν`, the canonical operator `jₚ` is a contraction. -/
+/-- For a probability measure {lean}`ν`, the canonical operator $`j_p` is a contraction. -/
 theorem norm_evalLp_le
     (ν : Measure (toStrongDual ⁻¹' closedBall (0 : StrongDual 𝕜 E) 1)) [IsProbabilityMeasure ν] :
     ‖(evalLp p ν : E →L[𝕜] Lp 𝕜 p ν)‖ ≤ 1 := by
@@ -106,9 +116,10 @@ section Domination
 
 variable [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Pietsch domination** in terms of the canonical operator `jₚ : E →L[𝕜] Lᵖ(ν)`: for
-`1 ≤ p < ∞` and `C ≥ 0`, `πₚ(T) ≤ C` iff `‖T x‖ ≤ C ‖jₚ x‖` for all `x`, for some regular Borel
-probability measure `ν` on the weak-star compact dual unit ball. -/
+/-- *Pietsch domination* in terms of the canonical operator $`j_p`, a continuous $`\Bbbk`-linear map
+from $`E` to $`L^p(\nu)`,: for $`1 \le p < \infty` and $`C \ge 0`, $`\pi_p(T) \le C` iff
+$`\|T x\| \le C \|j_p x\|` for all $`x`, for some regular Borel probability measure $`\nu` on the
+weak-star compact dual unit ball. -/
 theorem summingENorm_le_ofReal_iff_exists_norm_le_mul_norm_evalLp (hp : p ≠ ∞)
     {T : E →L[𝕜] F} {C : ℝ} (hC : 0 ≤ C) :
     T.summingENorm p ≤ ENNReal.ofReal C ↔
@@ -124,10 +135,10 @@ section Factorization
 
 variable [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Pietsch factorization** through the canonical image: for `1 ≤ p < ∞` and `C ≥ 0`,
-`πₚ(T) ≤ C` iff there are a regular Borel probability measure `ν` on the weak-star compact dual
-unit ball and an operator `S` of norm at most `C` on the canonical image `range jₚ ⊆ Lᵖ(ν)` such
-that `T = S ∘ jₚ`. -/
+/-- *Pietsch factorization* through the canonical image: for $`1 \le p < \infty` and $`C \ge 0`,
+$`\pi_p(T) \le C` iff there are a regular Borel probability measure $`\nu` on the weak-star compact
+dual unit ball and an operator $`S` of norm at most {lean}`C` on the canonical image
+$`\operatorname{range} j_p \subseteq L^p(\nu)` such that $`T = S \circ j_p`. -/
 theorem summingENorm_le_ofReal_iff_exists_eq_comp_rangeRestrict (hp : p ≠ ∞)
     {T : E →L[𝕜] F} {C : ℝ} (hC : 0 ≤ C) :
     T.summingENorm p ≤ ENNReal.ofReal C ↔
@@ -138,10 +149,11 @@ theorem summingENorm_le_ofReal_iff_exists_eq_comp_rangeRestrict (hp : p ≠ ∞)
   simp only [summingENorm_le_ofReal_iff_exists_norm_le_mul_norm_evalLp hp hC,
     exists_eq_comp_rangeRestrict_iff hC]
 
-/-- **Pietsch factorization** through the closure of the canonical image: for a Banach space `F`,
-`1 ≤ p < ∞` and `C ≥ 0`, `πₚ(T) ≤ C` iff there are a regular Borel probability measure `ν` on the
-weak-star compact dual unit ball and an operator `S` of norm at most `C` on the closure of
-`range jₚ` in `Lᵖ(ν)` such that `T = S ∘ jₚ`. -/
+/-- *Pietsch factorization* through the closure of the canonical image: for a Banach space
+{lean}`F`, $`1 \le p < \infty` and $`C \ge 0`, $`\pi_p(T) \le C` iff there are a regular Borel
+probability measure $`\nu` on the weak-star compact dual unit ball and an operator $`S` of norm at
+most {lean}`C` on the closure of $`\operatorname{range} j_p` in $`L^p(\nu)` such that
+$`T = S \circ j_p`. -/
 theorem summingENorm_le_ofReal_iff_exists_eq_comp_codRestrict_topologicalClosure
     [CompleteSpace F] (hp : p ≠ ∞) {T : E →L[𝕜] F} {C : ℝ} (hC : 0 ≤ C) :
     T.summingENorm p ≤ ENNReal.ofReal C ↔

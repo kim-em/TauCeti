@@ -6,15 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of linear isometries
 
-Two linear isometries `f : E →ₗᵢ[R] E'` and `g : F →ₗᵢ[R] F'` act componentwise on the products
-`E × F → E' × F'`, which carry the supremum norm; this is again a linear isometry
-(`LinearIsometry.prodMap`). It is the linear-isometry counterpart of `LinearMap.prodMap` and of
-`LinearIsometryEquiv.prodCongr`, and as a continuous linear map it is the product
-`ContinuousLinearMap.prodMap` (`LinearIsometry.toContinuousLinearMap_prodMap`).
+Two linear isometries $`f` (an $`R`-linear isometry from $`E` to $`E'`) and $`g` (an $`R`-linear
+isometry from $`F` to $`F'`) act componentwise on the products $`E \times F \to E' \times F'`, which
+carry the supremum norm; this is again a linear isometry ({forward}`LinearIsometry.prodMap`). It is
+the linear-isometry counterpart of {name}`LinearMap.prodMap` and of
+{name (scope := "TauCeti.Analysis.Normed.Operator.LinearIsometryEquiv.Prod")}`LinearIsometryEquiv.prodCongr`,
+and as a continuous linear map it is the product {name}`ContinuousLinearMap.prodMap`
+({forward}`LinearIsometry.toContinuousLinearMap_prodMap`).
 -/
 
 public section
@@ -26,8 +31,8 @@ variable {R E F E' F' : Type*} [Semiring R]
   [SeminormedAddCommGroup E'] [SeminormedAddCommGroup F']
   [Module R E] [Module R F] [Module R E'] [Module R F']
 
-/-- The componentwise product `(x, y) ↦ (f x, g y)` of two linear isometries, a linear isometry
-for the supremum norms of the products. -/
+/-- The componentwise product $`(x, y) \mapsto (f x, g y)` of two linear isometries, a linear
+isometry for the supremum norms of the products. -/
 def prodMap (f : E →ₗᵢ[R] E') (g : F →ₗᵢ[R] F') : E × F →ₗᵢ[R] E' × F' where
   toLinearMap := f.toLinearMap.prodMap g.toLinearMap
   norm_map' x := by simp [Prod.norm_def]

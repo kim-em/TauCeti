@@ -11,46 +11,52 @@ public import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.MeasureTheory.Measure.RadonProbability.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The optimal mixed domination of an operator on `C(K)`
+# The optimal mixed domination of an operator on $`C(K)`
 
-Let `T : C(K, 𝕜) →L[𝕜] E`, where `K` is compact Hausdorff, and fix an exponent `q`. A probability
-measure `μ` on `K` and a constant `C` give a *mixed domination* of `T` if
-`‖T g‖ ≤ C (∫ ‖g‖ dμ) ^ (1 / q) ‖g‖ ^ (1 - 1 / q)` for every continuous `g`.
+Let $`T` be a continuous $`\Bbbk`-linear map from $`C(K, \Bbbk)` to $`E`, where $`K` is compact
+Hausdorff, and fix an exponent $`q`. A probability measure $`\mu` on $`K` and a constant $`C` give a
+_mixed domination_ of $`T` if
+$`\|T(g)\| \le C \left(\int \|g\| \, d\mu\right)^{1 / q} \|g\|^{1 - 1 / q}` for every continuous
+$`g`.
 
-Each such inequality involves `μ` only through the integral of a continuous function, so the
+Each such inequality involves $`\mu` only through the integral of a continuous function, so the
 probability measures satisfying it form a closed set for the topology of weak convergence. The
 probability measures on a compact space form a compact space, by Prokhorov's theorem. If mixed
-dominations exist with constants arbitrarily close to `C` from above, the corresponding closed
-sets are nested and nonempty, so they have a common point, which dominates `T` with the constant
-`C` itself. Replacing that measure by the regular measure with the same integrals of continuous
+dominations exist with constants arbitrarily close to $`C` from above, the corresponding closed
+sets are nested and nonempty, so they have a common point, which dominates $`T` with the constant
+$`C` itself. Replacing that measure by the regular measure with the same integrals of continuous
 functions, given by the Riesz–Markov–Kakutani theorem, makes it regular.
 
-Consequently, once some probability measure gives a mixed domination of `T`, the least constant
-over all Borel probability measures exists and is attained by a regular one. For `1 ≤ q < ∞`,
-`ContinuousLinearMap.norm_toLp_le_mul_weakLpNorm_one_of_mixed_bound` shows that this nonnegative
-least constant is bounded below by the `(q, 1)`-summing constant of `T`. Regularity of the optimal
-measure is what the factorization of `T` through the Lorentz space `L^{q,1}(μ)` uses, since
-continuous functions are dense there.
+Consequently, once some probability measure gives a mixed domination of $`T`, the least constant
+over all Borel probability measures exists and is attained by a regular one. For
+$`1 \le q < \infty`,
+{name (scope := "TauCeti.Analysis.Normed.Operator.AbsolutelySumming.MixedDomination")}`ContinuousLinearMap.norm_toLp_le_mul_weakLpNorm_one_of_mixed_bound`
+shows that this nonnegative least constant is bounded below by the $`(q, 1)`-summing constant of
+$`T`. Regularity of the optimal measure is what the factorization of $`T` through the Lorentz space
+$`L^{q,1}(\mu)` uses, since continuous functions are dense there.
 
-The attainment results of this file need no restriction on `q : ℝ≥0∞`:
-`q = ∞` gives the exponents `0` and `1`.
+The attainment results of this file need no restriction on $`q : \mathbb{R}\ge0\infty`:
+$`q = \infty` gives the exponents $`0` and $`1`.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_isProbabilityMeasure_mixed_bound_of_forall_gt`: if mixed
-  dominations of `T` hold with every constant above `C`, a regular probability measure dominates
-  `T` with the constant `C`.
-* `ContinuousLinearMap.exists_isLeast_mixed_bound`: if some probability measure gives a mixed
-  domination of `T`, the set of constants of mixed dominations has a least element, attained by a
-  regular probability measure.
+* {forward}`ContinuousLinearMap.exists_isProbabilityMeasure_mixed_bound_of_forall_gt`: if mixed
+  dominations of $`T` hold with every constant above $`C`, a regular probability measure dominates
+  $`T` with the constant $`C`.
+* {forward}`ContinuousLinearMap.exists_isLeast_mixed_bound`: if some probability measure gives a
+  mixed domination of $`T`, the set of constants of mixed dominations has a least element, attained
+  by a regular probability measure.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.2, pp. 74–79.
-* G. Pisier, *Factorization of operators through `L_{p∞}` or `L_{p1}` and non-commutative
+* G. Pisier, *Factorization of operators through $`L_{p\infty}` or $`L_{p_1}` and non-commutative
   generalizations*, Math. Ann. 276 (1986), 105–136.
 -/
 
@@ -68,8 +74,8 @@ variable {K 𝕜 E : Type*} [TopologicalSpace K] [CompactSpace K] [T2Space K]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
 omit [T2Space K] in
-/-- The probability measures giving a mixed domination of `T` with a fixed constant form a closed
-set for the topology of weak convergence. -/
+/-- The probability measures giving a mixed domination of {lean}`T` with a fixed constant form a
+closed set for the topology of weak convergence. -/
 private theorem isClosed_setOf_mixed_bound (T : C(K, 𝕜) →L[𝕜] E) (q : ℝ≥0∞) (C : ℝ) :
     IsClosed {μ : ProbabilityMeasure K | ∀ g : C(K, 𝕜),
       ‖T g‖ ≤ C * (∫ t, ‖g t‖ ∂(μ : Measure K)) ^ (1 / q.toReal) * ‖g‖ ^ (1 - 1 / q.toReal)} := by
@@ -79,10 +85,10 @@ private theorem isClosed_setOf_mixed_bound (T : C(K, 𝕜) →L[𝕜] E) (q : �
   exact (ProbabilityMeasure.continuous_integral_of_continuous_of_compactSpace
     (by fun_prop)).rpow_const fun _ ↦ Or.inr (by positivity)
 
-/-- **Attainment of the infimal mixed domination constant.** If for every `C' > C` some Borel
-probability measure `μ` on `K` satisfies
-`‖T g‖ ≤ C' (∫ ‖g‖ dμ) ^ (1 / q) ‖g‖ ^ (1 - 1 / q)` for every continuous `g`, then a regular
-probability measure satisfies the same estimate with the constant `C`. -/
+/-- *Attainment of the infimal mixed domination constant.* If for every $`C' > C` some Borel
+probability measure $`\mu` on {lean}`K` satisfies
+$`\|T(g)\| \le C' \left(\int \|g\| \, d\mu\right)^{1 / q} \|g\|^{1 - 1 / q}` for every continuous
+$`g`, then a regular probability measure satisfies the same estimate with the constant {lean}`C`. -/
 theorem exists_isProbabilityMeasure_mixed_bound_of_forall_gt (T : C(K, 𝕜) →L[𝕜] E)
     (q : ℝ≥0∞) {C : ℝ}
     (h : ∀ C' > C, ∃ μ : Measure K, IsProbabilityMeasure μ ∧ ∀ g : C(K, 𝕜),
@@ -114,10 +120,10 @@ theorem exists_isProbabilityMeasure_mixed_bound_of_forall_gt (T : C(K, 𝕜) →
   rw [add_zero] at hlim
   exact ge_of_tendsto' hlim fun n ↦ hμ n g
 
-/-- **Optimal mixed domination.** If some Borel probability measure gives a mixed domination
-`‖T g‖ ≤ C (∫ ‖g‖ dμ) ^ (1 / q) ‖g‖ ^ (1 - 1 / q)` of `T`, then among all such constants `C`,
-over all Borel probability measures `μ` on `K`, there is a least one, and it is attained by a
-regular probability measure. -/
+/-- *Optimal mixed domination.* If some Borel probability measure gives a mixed domination
+$`\|T(g)\| \le C \left(\int \|g\| \, d\mu\right)^{1 / q} \|g\|^{1 - 1 / q}` of {lean}`T`, then among
+all such constants $`C`, over all Borel probability measures $`\mu` on {lean}`K`, there is a least
+one, and it is attained by a regular probability measure. -/
 theorem exists_isLeast_mixed_bound (T : C(K, 𝕜) →L[𝕜] E) (q : ℝ≥0∞) {μ₀ : Measure K}
     [IsProbabilityMeasure μ₀] {C₀ : ℝ}
     (h₀ : ∀ g : C(K, 𝕜),

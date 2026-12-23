@@ -8,14 +8,18 @@ module
 public import Mathlib.Analysis.Normed.Operator.LinearIsometry
 public import Mathlib.Analysis.Normed.MulAction
 public import TauCeti.LinearAlgebra.Eigenspace.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenspaces of linear isometries
 
-An eigenspace of a linear isometry `U` of a complete normed space, stated for the underlying linear
-map `U.toLinearMap`, is complete (`LinearIsometry.completeSpace_eigenspace`). On a Hilbert space it
-therefore has an orthogonal projection. An eigenvalue of a linear isometry of a normed space has
-norm one (`LinearIsometry.norm_eq_one_of_hasEigenvalue`), since `U` preserves the norm of a nonzero
+An eigenspace of a linear isometry $`U` of a complete normed space, stated for the underlying linear
+map {name}`LinearIsometry.toLinearMap` of $`U`, is complete
+({forward}`LinearIsometry.completeSpace_eigenspace`). On a Hilbert space it therefore has an
+orthogonal projection. An eigenvalue of a linear isometry of a normed space has norm one
+({forward}`LinearIsometry.norm_eq_one_of_hasEigenvalue`), since $`U` preserves the norm of a nonzero
 eigenvector.
 -/
 

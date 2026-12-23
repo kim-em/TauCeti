@@ -8,31 +8,34 @@ module
 public import TauCeti.Analysis.Normed.Unbundled.Slope
 public import Mathlib.Algebra.Module.Submodule.Invariant
 public import Mathlib.Topology.Algebra.Module.Complement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slope decompositions
 
-A *slope decomposition* of a continuous `A`-linear operator `U` on a topological `A`-module `M` is
-a pair of topological complements `M₁, M₂` stable under `U`, such that `M₁` is finite projective
-and is annihilated by `Q(U)` for a monic `Q` of slope at most `r` with unit constant term, while
-every such polynomial acts bijectively on `M₂`. The continuous projection onto `M₁` along `M₂`
-then commutes with `U`. Polynomial annihilation cannot be replaced by a pointwise condition on
-eigenvalues: over a nonreduced base, or on a nilpotent operator, only the polynomial detects the
-action.
+A _slope decomposition_ of a continuous $`A`-linear operator $`U` on a topological $`A`-module $`M`
+is a pair of topological complements $`M_1, M_2` stable under $`U`, such that $`M_1` is finite
+projective and is annihilated by $`Q(U)` for a monic $`Q` of slope at most $`r` with unit constant
+term, while every such polynomial acts bijectively on $`M_2`. The continuous projection onto $`M_1`
+along $`M_2` then commutes with $`U`. Polynomial annihilation cannot be replaced by a pointwise
+condition on eigenvalues: over a nonreduced base, or on a nilpotent operator, only the polynomial
+detects the action.
 
 ## Main definitions
 
-* `ContinuousLinearMap.IsSlopeDecomposition K U r M₁ M₂`: `M = M₁ ⊕ M₂` is a slope `≤ r`
-  decomposition for `U`.
+* {forward}`ContinuousLinearMap.IsSlopeDecomposition` K U r M₁ M₂ (applied to $`K`, $`U`, $`r`,
+  $`M_1` and $`M_2`): $`M = M_1 \oplus M_2` is a slope $`\le r` decomposition for $`U`.
 
 ## Main results
 
-* `ContinuousLinearMap.IsSlopeDecomposition.exists_projection`: a slope decomposition has a
-  continuous idempotent projector with image `M₁` and kernel `M₂`, commuting with `U`.
+* {forward}`ContinuousLinearMap.IsSlopeDecomposition.exists_projection`: a slope decomposition has a
+  continuous idempotent projector with image $`M_1` and kernel $`M_2`, commuting with $`U`.
 
 ## References
 
-* E. Urban, *Eigenvarieties for reductive groups*, Ann. of Math. 174 (2011), 1685–1784, §2.3.
+* E. Urban, _Eigenvarieties for reductive groups_, Ann. of Math. 174 (2011), 1685–1784, §2.3.
 -/
 
 public section
@@ -44,26 +47,27 @@ namespace ContinuousLinearMap
 variable (K : Type*) [NormedField K] {A : Type*} [CommRing A] [Algebra K A]
   {M : Type*} [AddCommGroup M] [Module A M] [TopologicalSpace M]
 
-/-- A slope `≤ r` decomposition `M = M₁ ⊕ M₂` of a continuous operator `U`: the submodules are
-topological complements stable under `U`, the first summand is finite projective and annihilated
-by `Q(U)` for some monic `Q` of slope at most `r` with unit constant term, and every such
-polynomial acts bijectively on the second summand. -/
+/-- A slope $`\le r` decomposition $`M = M_1 \oplus M_2` of a continuous operator {lean}`U`: the
+submodules are topological complements stable under {lean}`U`, the first summand is finite
+projective and annihilated by $`Q(U)` for some monic $`Q` of slope at most {lean}`r` with unit
+constant term, and every such polynomial acts bijectively on the second summand. -/
 structure IsSlopeDecomposition (U : M →L[A] M) (r : ℝ) (M₁ M₂ : Submodule A M) : Prop where
-  /-- The summands are complements, with continuous projection onto `M₁` along `M₂`. -/
+  /-- The summands are complements, with continuous projection onto {lean}`M₁` along {lean}`M₂`. -/
   isTopCompl : M₁.IsTopCompl M₂
-  /-- The first summand is stable under `U`. -/
+  /-- The first summand is stable under {lean}`U`. -/
   mem_invtSubmodule_left : M₁ ∈ Module.End.invtSubmodule (U : M →ₗ[A] M)
-  /-- The second summand is stable under `U`. -/
+  /-- The second summand is stable under {lean}`U`. -/
   mem_invtSubmodule_right : M₂ ∈ Module.End.invtSubmodule (U : M →ₗ[A] M)
-  /-- The first summand is a finite `A`-module. -/
+  /-- The first summand is a finite {lean}`A`-module. -/
   finite : Module.Finite A M₁
-  /-- The first summand is a projective `A`-module. -/
+  /-- The first summand is a projective {lean}`A`-module. -/
   projective : Module.Projective A M₁
-  /-- A monic polynomial of slope at most `r`, with unit constant term, kills `M₁` at `U`. -/
+  /-- A monic polynomial of slope at most {lean}`r`, with unit constant term, kills {lean}`M₁` at
+  {lean}`U`. -/
   exists_annihilator : ∃ Q : A[X], Q.Monic ∧ IsUnit (Q.coeff 0) ∧ Q.IsSlopeLE K r ∧
     M₁ ≤ LinearMap.ker (aeval (U : M →ₗ[A] M) Q)
-  /-- Every monic polynomial of slope at most `r` with unit constant term is bijective on `M₂`
-  at `U`. -/
+  /-- Every monic polynomial of slope at most {lean}`r` with unit constant term is bijective on
+  {lean}`M₂` at {lean}`U`. -/
   bijOn : ∀ P : A[X], P.Monic → IsUnit (P.coeff 0) → P.IsSlopeLE K r →
     Set.BijOn (aeval (U : M →ₗ[A] M) P) M₂ M₂
 
@@ -76,7 +80,7 @@ theorem pos (h : U.IsSlopeDecomposition K r M₁ M₂) : 0 < r :=
   let ⟨_, _, _, hQ, _⟩ := h.exists_annihilator
   hQ.pos
 
-/-- The continuous projection onto the first summand along the second commutes with `U`. -/
+/-- The continuous projection onto the first summand along the second commutes with {lean}`U`. -/
 theorem commute_projectionL (h : U.IsSlopeDecomposition K r M₁ M₂) :
     Commute (M₁.projectionL M₂ h.isTopCompl) U := by
   rw [ContinuousLinearMap.IsIdempotentElem.commute_iff
@@ -84,8 +88,8 @@ theorem commute_projectionL (h : U.IsSlopeDecomposition K r M₁ M₂) :
     Submodule.ker_projectionL]
   exact ⟨h.mem_invtSubmodule_left, h.mem_invtSubmodule_right⟩
 
-/-- **The slope projector.** A slope decomposition has a continuous idempotent projector with
-image `M₁` and kernel `M₂` that commutes with `U`. -/
+/-- *The slope projector.* A slope decomposition has a continuous idempotent projector with
+image {lean}`M₁` and kernel {lean}`M₂` that commutes with {lean}`U`. -/
 theorem exists_projection (h : U.IsSlopeDecomposition K r M₁ M₂) :
     ∃ P : M →L[A] M, IsIdempotentElem P ∧ P.range = M₁ ∧ P.ker = M₂ ∧ Commute P U :=
   ⟨_, Submodule.isIdempotentElem_projectionL h.isTopCompl,
@@ -96,7 +100,7 @@ end IsSlopeDecomposition
 
 variable (K M)
 
-/-- The zero operator has the slope decomposition `0 ⊕ M` at every positive cutoff. -/
+/-- The zero operator has the slope decomposition $`0 \oplus M` at every positive cutoff. -/
 theorem isSlopeDecomposition_zero_bot_top (hr : 0 < r) :
     (0 : M →L[A] M).IsSlopeDecomposition K r ⊥ ⊤ where
   isTopCompl := Submodule.isTopCompl_bot_top
@@ -110,8 +114,8 @@ theorem isSlopeDecomposition_zero_bot_top (hr : 0 < r) :
       ContinuousLinearMap.toLinearMap_zero, ← coeff_zero_eq_aeval_zero']
     exact hP.map _
 
-/-- On a finite projective module, the scalar operator `c` with `0 < r ≤ |c|` has the slope
-decomposition `M ⊕ 0`. -/
+/-- On a finite projective module, the scalar operator {lean}`c` with $`0 < r \le |c|` has the slope
+decomposition $`M \oplus 0`. -/
 theorem isSlopeDecomposition_algebraMap_smul_id_top_bot [ContinuousConstSMul A M]
     [Module.Finite A M] [Module.Projective A M] {c : K} (hr : 0 < r) (hrc : r ≤ ‖c‖) :
     (algebraMap K A c • ContinuousLinearMap.id A M).IsSlopeDecomposition K r ⊤ ⊥ where

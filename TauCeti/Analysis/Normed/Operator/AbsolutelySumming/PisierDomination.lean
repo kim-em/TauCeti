@@ -18,43 +18,50 @@ import TauCeti.Analysis.Normed.Order.OrderUnit
 import TauCeti.Analysis.Normed.Order.PositiveLinearMap
 import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Compact
 import TauCeti.Topology.ContinuousMap.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pisier's domination theorem on `C(K)`
+# Pisier's domination theorem on $`C(K)`
 
-Let `K` be a nonempty compact Hausdorff space, `𝕜` be `ℝ` or `ℂ`, `1 ≤ q < ∞` and
-`T : C(K, 𝕜) →L[𝕜] E`. Suppose `T` is `(q, 1)`-summing with constant `π`: the `ℓ^q` norm of
-every finite image family `(T fᵢ)` is at most `π` times the weak `ℓ¹` norm of `(fᵢ)`. Then
-there is a regular Borel probability measure `μ` on `K` with the mixed domination estimate
-`‖T g‖ ≤ q ^ (1 / q) π (∫ ‖g‖ dμ) ^ (1 / q) ‖g‖ ^ (1 - 1 / q)` for every continuous `g`.
+Let $`K` be a nonempty compact Hausdorff space, $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}`,
+$`1 \le q < \infty` and $`T` a continuous $`\mathbb{k}`-linear map from $`C(K, \mathbb{k})` to $`E`.
+Suppose $`T` is $`(q, 1)`-summing with constant $`\pi`: the $`\mathcal{l}^q` norm of every finite
+image family $`(T f_i)` is at most $`\pi` times the weak $`\mathcal{l}^1` norm of $`(f_i)`. Then
+there is a regular Borel probability measure $`\mu` on $`K` with the mixed domination estimate
+$`\|T(g)\| \le q^{1 / q} \pi \left(\int \|g\| \, d\mu\right)^{1 / q} \|g\|^{1 - 1 / q}` for every
+continuous $`g`.
 
-Together with `ContinuousLinearMap.norm_toLp_le_mul_weakLpNorm_one_of_mixed_bound`, which proves
-the converse with the same constant, this shows that the best mixed domination constant lies
-between the `(q, 1)`-summing constant and `q ^ (1 / q)` times it. It is the first step of
-Pisier's factorization of `(q, 1)`-summing operators on `C(K)` through the Lorentz space
-`L^{q,1}(μ)`.
+Together with
+{name (scope := "TauCeti.Analysis.Normed.Operator.AbsolutelySumming.MixedDomination")}`ContinuousLinearMap.norm_toLp_le_mul_weakLpNorm_one_of_mixed_bound`,
+which proves the converse with the same constant, this shows that the best mixed domination constant
+lies between the $`(q, 1)`-summing constant and $`q^{1 / q}` times it. It is the first step of
+Pisier's factorization of $`(q, 1)`-summing operators on $`C(K)` through the Lorentz space
+$`L^{q,1}(\mu)`.
 
-The measure arises as a weak-star limit. Write `A` for the supremum of `∑ ‖T fᵢ‖ ^ q` over finite
-families with `∑ |fᵢ| ≤ 1` pointwise, so `A ≤ π ^ q`. Take near maximizers `(fᵢ)` and norming
-functionals `yᵢ` of their images. The real functionals
-`g ↦ (∑ ‖T fᵢ‖ ^ q)⁻¹ ∑ ‖T fᵢ‖ ^ (q - 1) re yᵢ (T (g fᵢ))` on `C(K, ℝ)` take the value one at
-`1` and have norms tending to one. By the Banach–Alaoglu theorem they have a weak-star limit point,
-which is a positive normalized functional, hence integration against a regular probability measure
-`μ` by the Riesz–Markov–Kakutani theorem. For `‖h‖ ≤ 1` the families `(h, (1 - |h|) fᵢ)` are
-admissible, and Hölder's inequality in the limit gives
-`‖T h‖ ^ q ≤ A (1 - (1 - ∫ |h| dμ) ^ q) ≤ q A ∫ |h| dμ`.
+The measure arises as a weak-star limit. Write $`A` for the supremum of $`\sum_i \|T(f_i)\|^q` over
+finite families with $`\sum_i |f_i| \le 1` pointwise, so $`A \le \pi^q`. Take near maximizers
+$`(f_i)` and norming functionals $`y_i` of their images. The real functionals
+$`g \mapsto \left(\sum_i \|T(f_i)\|^q\right)^{-1} \sum_i \|T(f_i)\|^{q - 1} \operatorname{re} y_i(T(g f_i))`
+on $`C(K, \mathbb{R})` take the value one at $`1` and have norms tending to one. By the
+Banach–Alaoglu theorem they have a weak-star limit point, which is a positive normalized functional,
+hence integration against a regular probability measure $`\mu` by the Riesz–Markov–Kakutani theorem.
+For $`\|h\| \le 1` the families $`(h, (1 - |h|) f_i)` are admissible, and Hölder's inequality in the
+limit gives
+$`\|T(h)\|^q \le A\left(1 - \left(1 - \int |h| \, d\mu\right)^q\right) \le q A \int |h| \, d\mu`.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_isProbabilityMeasure_mixed_bound_of_summing`: a `(q, 1)`-summing
-  operator on `C(K, 𝕜)` with constant `π` satisfies the mixed domination estimate with constant
-  `q ^ (1 / q) π` for some regular probability measure on `K`.
+* {forward}`ContinuousLinearMap.exists_isProbabilityMeasure_mixed_bound_of_summing`: a
+  $`(q, 1)`-summing operator on $`C(K, \mathbb{k})` with constant $`\pi` satisfies the mixed
+  domination estimate with constant $`q^{1 / q} \pi` for some regular probability measure on $`K`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.2, pp. 74–79.
-* G. Pisier, *Factorization of operators through `L_{p∞}` or `L_{p1}` and non-commutative
+* G. Pisier, *Factorization of operators through $`L_{p\infty}` or $`L_{p_1}` and non-commutative
   generalizations*, Math. Ann. 276 (1986), 105–136.
 -/
 
@@ -74,12 +81,13 @@ variable {K 𝕜 E : Type*} [TopologicalSpace K] [CompactSpace K] [RCLike 𝕜]
 private abbrev normCM (h : C(K, 𝕜)) : C(K, ℝ) :=
   ⟨fun t ↦ ‖h t‖, h.continuous.norm⟩
 
-/-- The `r`-th power sums `∑ ‖T fᵢ‖ ^ r` over finite families whose pointwise sum of moduli is
-at most one. Their supremum is the `r`-th power of the `(r, 1)`-summing constant of `T`. -/
+/-- The {lean}`r`-th power sums $`\sum_i \|T(f_i)\|^r` over finite families whose pointwise sum of
+moduli is at most one. Their supremum is the {lean}`r`-th power of the $`(r, 1)`-summing constant of
+{lean}`T`. -/
 private def powerSums (T : C(K, 𝕜) →L[𝕜] E) (r : ℝ) : Set ℝ :=
   {s | ∃ (n : ℕ) (f : Fin n → C(K, 𝕜)), (∀ t, ∑ i, ‖f i t‖ ≤ 1) ∧ ∑ i, ‖T (f i)‖ ^ r = s}
 
-/-- A finite `(q, 1)`-summing bound `π` bounds every power sum by `π ^ q`. -/
+/-- A finite $`(q, 1)`-summing bound {lean}`π` bounds every power sum by $`\pi^q`. -/
 private theorem le_rpow_of_mem_powerSums {T : C(K, 𝕜) →L[𝕜] E} {q : ℝ≥0∞} [Fact (1 ≤ q)]
     (hq : q ≠ ∞) {π : ℝ} (hπ : 0 ≤ π)
     (hT : ∀ (n : ℕ) (f : Fin n → C(K, 𝕜)),
@@ -97,8 +105,8 @@ private theorem le_rpow_of_mem_powerSums {T : C(K, 𝕜) →L[𝕜] E} {q : ℝ�
   simpa using h
 
 omit [CompactSpace K] in
-/-- An upper bound `A` for the power sums controls `∑ ‖T fᵢ‖ ^ r` by `A w ^ r` for every family
-whose pointwise sum of moduli is at most `w`. -/
+/-- An upper bound {lean}`A` for the power sums controls $`\sum_i \|T(f_i)\|^r` by $`A w^r` for
+every family whose pointwise sum of moduli is at most {lean}`w`. -/
 private theorem sum_rpow_le_of_forall_sum_le {T : C(K, 𝕜) →L[𝕜] E} {r A : ℝ} (hr : 0 < r)
     (hA : ∀ s ∈ powerSums T r, s ≤ A) {n : ℕ} (f : Fin n → C(K, 𝕜)) {w : ℝ}
     (hw : ∀ t, ∑ i, ‖f i t‖ ≤ w) (hw0 : 0 ≤ w) :
@@ -121,9 +129,10 @@ private theorem sum_rpow_le_of_forall_sum_le {T : C(K, 𝕜) →L[𝕜] E} {r A 
       ← Finset.mul_sum, Real.inv_rpow hw0.le] at h
     rwa [inv_mul_le_iff₀ (by positivity), mul_comm] at h
 
-/-- The real functional `g ↦ S⁻¹ ∑ ‖T fᵢ‖ ^ (r - 1) re yᵢ (T (g fᵢ))` on `C(K, ℝ)`, with
-`S = ∑ ‖T fᵢ‖ ^ r`. For near maximizers `f` and norming functionals `y` it nearly attains the
-`(r, 1)`-summing constant. -/
+/-- The real functional
+$`g \mapsto S^{-1} \sum_i \|T(f_i)\|^{r - 1} \operatorname{re} y_i(T(g f_i))` on
+$`C(K, \mathbb{R})`, with $`S = \sum_i \|T(f_i)\|^r`. For near maximizers {lean}`f` and norming
+functionals {lean}`y` it nearly attains the $`(r, 1)`-summing constant. -/
 private def testFunctional (T : C(K, 𝕜) →L[𝕜] E) (r : ℝ) {n : ℕ} (f : Fin n → C(K, 𝕜))
     (y : Fin n → StrongDual 𝕜 E) : C(K, ℝ) →ₗ[ℝ] ℝ where
   toFun g := (∑ i, ‖T (f i)‖ ^ r)⁻¹ *
@@ -147,8 +156,8 @@ private theorem testFunctional_apply (g : C(K, ℝ)) :
       ∑ i, ‖T (f i)‖ ^ r / ‖T (f i)‖ *
         RCLike.re (y i (T (g.realToRCLike 𝕜 * f i))) := (rfl)
 
-/-- The test functional is bounded by the normalized `r`-th power sum of the images of the
-products `g fᵢ`. -/
+/-- The test functional is bounded by the normalized {lean}`r`-th power sum of the images of the
+products $`g f_i`. -/
 private theorem testFunctional_le (hr : 1 ≤ r) (hy : ∀ i, ‖y i‖ ≤ 1)
     (hS : 0 < ∑ i, ‖T (f i)‖ ^ r) (g : C(K, ℝ)) :
     testFunctional T r f y g ≤
@@ -201,8 +210,8 @@ private theorem testFunctional_one (hr : 0 < r) (hy : ∀ i, y i (T (f i)) = ‖
     · exact div_mul_cancel₀ _ hpos.ne'
   rw [testFunctional_apply, Finset.sum_congr rfl fun i _ ↦ h i, inv_mul_cancel₀ hS.ne']
 
-/-- The test functional is bounded by `(A / S) ^ (1 / r)` in the uniform norm, where `A` bounds the
-power sums and `S = ∑ ‖T fᵢ‖ ^ r`. -/
+/-- The test functional is bounded by $`(A / S)^{1 / r}` in the uniform norm, where {lean}`A` bounds
+the power sums and $`S = \sum_i \|T(f_i)\|^r`. -/
 private theorem testFunctional_le_mul_norm (hr : 1 ≤ r) {A : ℝ}
     (hA : ∀ s ∈ powerSums T r, s ≤ A) (hf : ∀ t, ∑ i, ‖f i t‖ ≤ 1) (hy : ∀ i, ‖y i‖ ≤ 1)
     (hS : 0 < ∑ i, ‖T (f i)‖ ^ r) (g : C(K, ℝ)) :
@@ -224,7 +233,7 @@ private theorem testFunctional_le_mul_norm (hr : 1 ≤ r) {A : ℝ}
       rw [mul_div_right_comm, Real.mul_rpow (by positivity) (by positivity),
         Real.rpow_rpow_inv (norm_nonneg _) hr0.ne']
 
-/-- The two-sided form of `testFunctional_le_mul_norm`. -/
+/-- The two-sided form of {name}`testFunctional_le_mul_norm`. -/
 private theorem abs_testFunctional_le_mul_norm (hr : 1 ≤ r) {A : ℝ}
     (hA : ∀ s ∈ powerSums T r, s ≤ A) (hf : ∀ t, ∑ i, ‖f i t‖ ≤ 1) (hy : ∀ i, ‖y i‖ ≤ 1)
     (hS : 0 < ∑ i, ‖T (f i)‖ ^ r) (g : C(K, ℝ)) :
@@ -233,8 +242,9 @@ private theorem abs_testFunctional_le_mul_norm (hr : 1 ≤ r) {A : ℝ}
   rw [map_neg, norm_neg] at hneg
   exact abs_le.2 ⟨by linarith, testFunctional_le_mul_norm hr hA hf hy hS g⟩
 
-/-- The key estimate: for `‖h‖ ≤ 1` the admissible family `(h, (1 - |h|) fᵢ)` and Hölder's
-inequality give `‖T h‖ ^ r + S max(0, φ(1 - |h|)) ^ r ≤ A` for the test functional `φ`. -/
+/-- The key estimate: for $`\|h\| \le 1` the admissible family $`(h, (1 - |h|) f_i)` and Hölder's
+inequality give $`\|T h\|^r + S \max(0, \varphi(1 - |h|))^r \le A` for the test functional
+$`\varphi`. -/
 private theorem rpow_add_mul_max_testFunctional_le (hr : 1 ≤ r) {A : ℝ}
     (hA : ∀ s ∈ powerSums T r, s ≤ A) (hf : ∀ t, ∑ i, ‖f i t‖ ≤ 1) (hy : ∀ i, ‖y i‖ ≤ 1)
     (hS : 0 < ∑ i, ‖T (f i)‖ ^ r) {h : C(K, 𝕜)} (hh : ‖h‖ ≤ 1) :
@@ -275,8 +285,8 @@ private theorem powerSums_nonempty (T : C(K, 𝕜) →L[𝕜] E) (r : ℝ) : (po
   ⟨0, 0, Fin.elim0, by simp, by simp⟩
 
 omit [CompactSpace K] in
-/-- Near maximizers of the power sums: admissible families `f n` with norming functionals `y n`
-whose power sums `S n` lie in `[A / 2, A]` and tend to the supremum `A > 0`. -/
+/-- Near maximizers of the power sums: admissible families $`f(n)` with norming functionals $`y(n)`
+whose power sums $`S(n)` lie in $`[A / 2, A]` and tend to the supremum $`A > 0`. -/
 private theorem exists_nearMaximizers {T : C(K, 𝕜) →L[𝕜] E} {r : ℝ}
     (hbdd : BddAbove (powerSums T r)) (hA : 0 < sSup (powerSums T r)) :
     ∃ (m : ℕ → ℕ) (f : ∀ n, Fin (m n) → C(K, 𝕜)) (y : ∀ n, Fin (m n) → StrongDual 𝕜 E),
@@ -303,9 +313,9 @@ private theorem exists_nearMaximizers {T : C(K, 𝕜) →L[𝕜] E} {r : ℝ}
       simpa using tendsto_const_nhds.sub this
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le h0 tendsto_const_nhds (fun n ↦ (hS n).le) hSA
 
-/-- For `A > 0` a weak-star limit point of the test functionals of near maximizers is a
-functional `L` of norm at most one with `L 1 = 1` and
-`‖T h‖ ^ r + A max(0, L(1 - |h|)) ^ r ≤ A` whenever `‖h‖ ≤ 1`. -/
+/-- For $`A > 0` a weak-star limit point of the test functionals of near maximizers is a
+functional $`L` of norm at most one with $`L(1) = 1` and
+$`\|T h\|^r + A \max(0, L(1 - |h|))^r \le A` whenever $`\|h\| \le 1`. -/
 private theorem exists_normalized_functional {T : C(K, 𝕜) →L[𝕜] E} {r : ℝ} (hr : 1 ≤ r)
     (hbdd : BddAbove (powerSums T r)) (hA : 0 < sSup (powerSums T r)) :
     ∃ L : StrongDual ℝ C(K, ℝ), (∀ g, |L g| ≤ ‖g‖) ∧ L 1 = 1 ∧
@@ -363,8 +373,9 @@ section Measure
 
 variable [T2Space K] [MeasurableSpace K] [BorelSpace K]
 
-/-- There is a regular probability measure `ν` on `K` with `‖T h‖ ^ r ≤ r A ∫ ‖h‖ dν` whenever
-`‖h‖ ≤ 1`, where `A` is the supremum of the power sums. -/
+/-- There is a regular probability measure $`\nu` on {lean}`K` with
+$`\|T(h)\|^r \le r A \int \|h\| \, d\nu` whenever $`\|h\| \le 1`, where $`A` is the supremum of the
+power sums. -/
 private theorem exists_isProbabilityMeasure_rpow_le [Nonempty K] {T : C(K, 𝕜) →L[𝕜] E} {r : ℝ}
     (hr : 1 ≤ r) (hbdd : BddAbove (powerSums T r)) :
     ∃ ν : Measure K, IsProbabilityMeasure ν ∧ ν.Regular ∧ ∀ h : C(K, 𝕜), ‖h‖ ≤ 1 →
@@ -402,11 +413,12 @@ private theorem exists_isProbabilityMeasure_rpow_le [Nonempty K] {T : C(K, 𝕜)
       rw [← sub_eq_add_neg] at hb
       nlinarith [mul_le_mul_of_nonneg_left hb hA.le]
 
-/-- **Pisier's domination theorem.** Let `K` be a nonempty compact Hausdorff space and
-`1 ≤ q < ∞`. If `T : C(K, 𝕜) →L[𝕜] E` is `(q, 1)`-summing with constant `π`, that is
-`‖(T fᵢ)ᵢ‖_{ℓ^q} ≤ π ‖(fᵢ)ᵢ‖_{weak ℓ¹}` for every finite family, then some regular Borel
-probability measure `μ` on `K` satisfies
-`‖T g‖ ≤ q ^ (1 / q) π (∫ ‖g‖ dμ) ^ (1 / q) ‖g‖ ^ (1 - 1 / q)` for every `g`. -/
+/-- *Pisier's domination theorem.* Let {lean}`K` be a nonempty compact Hausdorff space and
+$`1 \le q < \infty`. If {lean}`T : C(K, 𝕜) →L[𝕜] E` is $`(q, 1)`-summing with constant {lean}`π`,
+that is $`\|(T f_i)_i\|_{\mathcal{l}^q} \le \pi \|(f_i)_i\|_{\operatorname{weak}(\mathcal{l}^1)}`
+for every finite family, then some regular Borel probability measure $`\mu` on {lean}`K` satisfies
+$`\|T(g)\| \le q^{1 / q} \pi \left(\int \|g\| \, d\mu\right)^{1 / q} \|g\|^{1 - 1 / q}` for every
+$`g`. -/
 theorem exists_isProbabilityMeasure_mixed_bound_of_summing [Nonempty K] (T : C(K, 𝕜) →L[𝕜] E)
     {q : ℝ≥0∞} [Fact (1 ≤ q)] (hq : q ≠ ∞) {π : ℝ}
     (hT : ∀ (n : ℕ) (f : Fin n → C(K, 𝕜)),

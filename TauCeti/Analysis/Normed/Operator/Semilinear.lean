@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Charpoly
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset
 
+set_option doc.verso true
+
 /-!
 # Determinant bounds using semilinear maps
 
@@ -18,19 +20,20 @@ characteristic polynomial splits. The source need not have a norm. In particular
 applies to a norm measured after applying a field automorphism to coordinates, without
 requiring that automorphism to be continuous or to preserve absolute values.
 
-This is the determinant estimate in `New.Data.norm_map_det_le_pow` from
-[lsernau/grh-lean, `New/OneLift/LiftVolumeHeight.lean`][short-proof].
+This is the determinant estimate in [`New.Data.norm_map_det_le_pow`][Lift-73] from
+[lsernau/grh-lean, {lit}`New/OneLift/LiftVolumeHeight.lean`][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean
+[Lift-73]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/LiftVolumeHeight.lean#L73
 -/
 
 public section
 
 namespace LinearMap
 
-/-- If `T` has split characteristic polynomial and expands the norm measured after an
-injective semilinear map `f` by at most `r`, then the image of `det T` under the scalar
-homomorphism has norm at most `r ^ dim V`. -/
+/-- If {lean}`T` has split characteristic polynomial and expands the norm measured after an
+injective semilinear map {lean}`f` by at most {lean}`r`, then the image of $`\det T` under the
+scalar homomorphism has norm at most $`r^{\dim V}`. -/
 theorem norm_map_det_le_pow_of_norm_apply_le
     {K L V W : Type*} [Field K] [NormedField L] [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] [NormedAddCommGroup W] [NormedSpace L W]

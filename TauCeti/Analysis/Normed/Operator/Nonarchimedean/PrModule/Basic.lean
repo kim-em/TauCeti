@@ -8,65 +8,69 @@ module
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.Resolvent
 public import TauCeti.Analysis.Normed.Operator.RowCompact.PrModule
 public import TauCeti.LinearAlgebra.Charpoly.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm series of row-compact operators on modules with property (Pr)
 
-Let `R` be a complete ultrametric normed commutative ring with `‖1‖ = 1` and Tate scalars, and
-`M` a module with property (Pr) (`TauCeti.HasPr R M`): a continuous linear retract
-`M →ⁱ C₀(J, R) →ʳ M`, `r ∘ i = id`, of a model space. The **Fredholm series**
-`H_u(T) = det (1 - T u)` of an endomorphism `u` of `M` (`ContinuousLinearMap.charPowerSeries`)
-is the principal-minor series of the extension `i ∘ u ∘ r` of `u` to `C₀(J, R)`, for a retract
-presentation of `M` fixed by choice.
+Let $`R` be a complete ultrametric normed commutative ring with $`\|1\| = 1` and Tate scalars, and
+$`M` a module with property (Pr) ({name}`TauCeti.HasPr` of $`R` and $`M`): a continuous linear
+retract $`M \xrightarrow{i} C_0(J, R) \xrightarrow{r} M`, $`r \circ i = id`, of a model space. The
+*Fredholm series* $`H_u(T) = \det(1 - T(u))` of an endomorphism $`u` of $`M`
+({forward}`ContinuousLinearMap.charPowerSeries`) is the principal-minor series of the extension
+$`i \circ u \circ r` of $`u` to $`C_0(J, R)`, for a retract presentation of $`M` fixed by choice.
 
-For a row-compact `u` (`ContinuousLinearMap.IsPrCompact`) the series does not depend on the
-presentation: for every retract `r ∘ i = id` of `M` through a model space, in any universe,
+For a row-compact $`u` ({name}`ContinuousLinearMap.IsPrCompact`) the series does not depend on the
+presentation: for every retract $`r \circ i = id` of $`M` through a model space, in any universe,
 
-`H_u = det (1 - T (i ∘ u ∘ r))`
-(`ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`).
+$`H_u = \det (1 - T (i \circ u \circ r))`
+({forward}`ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`).
 
-Given two presentations `(i, r)` and `(i', r')`, the extensions factor as
-`i ∘ u ∘ r = (i ∘ r') ∘ (i' ∘ u ∘ r)` and `i' ∘ u ∘ r' = (i' ∘ u ∘ r) ∘ (i ∘ r')`, and the
-cyclicity of Fredholm determinants of model-space operators
-(`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_comp_comm`) applies to the
-row-compact factor `i' ∘ u ∘ r`. No finite-dimensional complement of the range of `i` is
+Given two presentations $`(i, r)` and $`(i', r')`, the extensions factor as
+$`i \circ u \circ r = (i \circ r') \circ (i' \circ u \circ r)` and
+$`i' \circ u \circ r' = (i' \circ u \circ r) \circ (i \circ r')`, and the cyclicity of Fredholm
+determinants of model-space operators
+({name}`ContinuousLinearMap.IsRowCompact.charPowerSeries_matrixCoeff_comp_comm`) applies to the
+row-compact factor $`i' \circ u \circ r`. No finite-dimensional complement of the range of $`i` is
 presumed.
 
-Consequently `H_u` is entire, satisfies `H_{u ∘ v} = H_{v ∘ u}` for maps between two (Pr) modules
-when `u` is row compact, is invariant under conjugation by continuous linear equivalences, and
-rescales as `H_{c u}(T) = H_u(c T)`. On a model space it is the principal-minor series of the
-matrix of `u`. On a finitely generated module with (Pr), which is projective, it is the
-reversed characteristic polynomial `det (1 - X u)` of finite projective modules
-(`ContinuousLinearMap.charPowerSeries_eq_projectiveCharpolyRev`). This polynomial need not have
-degree equal to a rank of `M`, and its leading coefficient need not be a unit: the rank of a
-finite projective module may vary over `Spec R`.
+Consequently $`H_u` is entire, satisfies $`H_{u \circ v} = H_{v \circ u}` for maps between two (Pr)
+modules when $`u` is row compact, is invariant under conjugation by continuous linear equivalences,
+and rescales as $`H_{c u}(T) = H_u(c T)`. On a model space it is the principal-minor series of the
+matrix of $`u`. On a finitely generated module with (Pr), which is projective, it is the reversed
+characteristic polynomial $`\det(1 - X(u))` of finite projective modules
+({forward}`ContinuousLinearMap.charPowerSeries_eq_projectiveCharpolyRev`). This polynomial need not
+have degree equal to a rank of $`M`, and its leading coefficient need not be a unit: the rank of a
+finite projective module may vary over $`\operatorname{Spec} R`.
 
 ## Main definitions
 
-* `ContinuousLinearMap.charPowerSeries`: the Fredholm series `det (1 - T u)` of an endomorphism
-  of a module with property (Pr).
+* {forward}`ContinuousLinearMap.charPowerSeries`: the Fredholm series $`\det(1 - T(u))` of an
+  endomorphism of a module with property (Pr).
 
 ## Main results
 
-* `ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`: independence of the presentation.
-* `ContinuousLinearMap.IsRowCompact.charPowerSeries_eq_charPowerSeries_matrixCoeff`: on a model
-  space it is the principal-minor series of the matrix.
-* `ContinuousLinearMap.IsPrCompact.charPowerSeries_comp_comm`: cyclicity
-  `det (1 - T (u ∘ v)) = det (1 - T (v ∘ u))`.
-* `ContinuousLinearMap.IsPrCompact.charPowerSeries_restrict_of_isTopCompl`: Fredholm series of
-  the restriction to an invariant topologically complemented submodule.
-* `ContinuousLinearMap.IsPrCompact.charPowerSeries_conj`: invariance under conjugation.
-* `ContinuousLinearMap.IsPrCompact.isEntire_charPowerSeries`: the series is entire.
-* `ContinuousLinearMap.charPowerSeries_eq_projectiveCharpolyRev`: comparison with the finite
-  projective determinant.
+* {forward}`ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`: independence of the presentation.
+* {forward}`ContinuousLinearMap.IsRowCompact.charPowerSeries_eq_charPowerSeries_matrixCoeff`: on a
+  model space it is the principal-minor series of the matrix.
+* {forward}`ContinuousLinearMap.IsPrCompact.charPowerSeries_comp_comm`: cyclicity
+  $`\det (1 - T (u \circ v)) = \det (1 - T (v \circ u))`.
+* {forward}`ContinuousLinearMap.IsPrCompact.charPowerSeries_restrict_of_isTopCompl`: Fredholm series
+  of the restriction to an invariant topologically complemented submodule.
+* {forward}`ContinuousLinearMap.IsPrCompact.charPowerSeries_conj`: invariance under conjugation.
+* {forward}`ContinuousLinearMap.IsPrCompact.isEntire_charPowerSeries`: the series is entire.
+* {forward}`ContinuousLinearMap.charPowerSeries_eq_projectiveCharpolyRev`: comparison with the
+  finite projective determinant.
 
 ## References
 
-* J.-P. Serre, *Endomorphismes complètement continus des espaces de Banach p-adiques*,
-  Publ. Math. IHÉS **12** (1962), 69–85, §5.
-* K. Buzzard, *Eigenvarieties*, in *L-functions and Galois Representations*, LMS Lecture Note
+* J.-P. Serre, _Endomorphismes complètement continus des espaces de Banach p-adiques_,
+  Publ. Math. IHÉS *12* (1962), 69–85, §5.
+* K. Buzzard, _Eigenvarieties_, in _L-functions and Galois Representations_, LMS Lecture Note
   Series 320 (2007), §2.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -84,12 +88,12 @@ section Defs
 variable {R : Type w} [SeminormedCommRing R] {M : Type u} [SeminormedAddCommGroup M] [Module R M]
 
 open Classical in
-/-- The **Fredholm series** `det (1 - T u)` of an endomorphism `u` of a module `M` with property
-(Pr): the principal-minor series of the extension `i ∘ u ∘ r` of `u` through a retract
-presentation `r ∘ i = id` of `M` by a model space `C₀(J, R)`, fixed by choice. If `u` is row
-compact, it does not depend on the presentation
-(`ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`). If `M` does not have property (Pr) the
-series is `1`. -/
+/-- The *Fredholm series* $`\det(1 - T(u))` of an endomorphism {lean}`u` of a module {lean}`M` with
+property (Pr): the principal-minor series of the extension $`i \circ u \circ r` of {lean}`u` through
+a retract presentation $`r \circ i = id` of {lean}`M` by a model space $`C_0(J, R)`, fixed by
+choice. If {lean}`u` is row compact, it does not depend on the presentation
+({forward}`ContinuousLinearMap.IsPrCompact.charPowerSeries_eq`). If {lean}`M` does not have property
+(Pr) the series is $`1`. -/
 noncomputable def charPowerSeries (u : M →L[R] M) : PowerSeries R :=
   if h : HasPr R M then
     let p := (hasPr_def R M).1 h
@@ -99,7 +103,7 @@ noncomputable def charPowerSeries (u : M →L[R] M) : PowerSeries R :=
       (u.comp p.choose_spec.choose_spec.choose_spec.choose_spec.choose)).matrixCoeff.charPowerSeries
   else 1
 
-/-- The constant coefficient of the Fredholm series is `1`. -/
+/-- The constant coefficient of the Fredholm series is $`1`. -/
 @[simp]
 theorem constantCoeff_charPowerSeries (u : M →L[R] M) :
     PowerSeries.constantCoeff u.charPowerSeries = 1 := by
@@ -107,11 +111,11 @@ theorem constantCoeff_charPowerSeries (u : M →L[R] M) :
   split_ifs <;> simp
 
 /-- Over a nontrivial ring the Fredholm series is nonzero, since its constant coefficient is
-`1`. -/
+$`1`. -/
 theorem charPowerSeries_ne_zero [Nontrivial R] (u : M →L[R] M) : u.charPowerSeries ≠ 0 :=
   fun h ↦ (one_ne_zero : (1 : R) ≠ 0) (by simpa [h] using u.constantCoeff_charPowerSeries)
 
-/-- The Fredholm series of the zero endomorphism is `1`. -/
+/-- The Fredholm series of the zero endomorphism is $`1`. -/
 @[simp]
 theorem charPowerSeries_zero : (0 : M →L[R] M).charPowerSeries = 1 := by
   rw [charPowerSeries]
@@ -125,8 +129,8 @@ variable {R : Type w} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R] 
   [TauCeti.NormedRing.IsTate R] {M : Type u} {N : Type v} [SeminormedAddCommGroup M] [Module R M]
   [SeminormedAddCommGroup N] [Module R N]
 
-/-- The extensions of a row-compact `u` through two retract presentations of `M` have the same
-principal-minor series. -/
+/-- The extensions of a row-compact {lean}`u` through two retract presentations of {lean}`M` have
+the same principal-minor series. -/
 private theorem charPowerSeries_matrixCoeff_comp_comp_eq {u : M →L[R] M} (hu : u.IsPrCompact)
     {J J' : Type*} [TopologicalSpace J] [DiscreteTopology J] [DecidableEq J]
     [TopologicalSpace J'] [DiscreteTopology J'] [DecidableEq J'] {i : M →L[R] C₀(J, R)}
@@ -144,9 +148,9 @@ private theorem charPowerSeries_matrixCoeff_comp_comp_eq {u : M →L[R] M} (hu :
   rw [h₁, h₂]
   exact ((hu.isRowCompact_comp i' r).charPowerSeries_matrixCoeff_comp_comm _).symm
 
-/-- **Independence of the presentation.** The Fredholm series of a row-compact endomorphism `u`
-of a module with property (Pr) is the principal-minor series of its extension `i ∘ u ∘ r`
-through any retract presentation `r ∘ i = id` of the module by a model space. -/
+/-- *Independence of the presentation.* The Fredholm series of a row-compact endomorphism {lean}`u`
+of a module with property (Pr) is the principal-minor series of its extension $`i \circ u \circ r`
+through any retract presentation $`r \circ i = id` of the module by a model space. -/
 theorem IsPrCompact.charPowerSeries_eq {u : M →L[R] M} (hu : u.IsPrCompact) {J : Type*}
     [TopologicalSpace J] [DiscreteTopology J] [DecidableEq J] {i : M →L[R] C₀(J, R)}
     {r : C₀(J, R) →L[R] M} (hri : r.comp i = .id R M) :
@@ -177,9 +181,10 @@ theorem IsPrCompact.isEntire_charPowerSeries {u : M →L[R] M} (hu : u.IsPrCompa
   exact (hu.isRowCompact_comp iM rM).isEntire_charPowerSeries
 
 omit [NormOneClass R] in
-/-- **Cyclicity of Fredholm series on (Pr) modules.** If `u : M →L[R] N` is row compact and
-`v : N →L[R] M` is any continuous linear map, the endomorphisms `u ∘ v` of `N` and `v ∘ u` of `M`
-have the same Fredholm series: `det (1 - T (u ∘ v)) = det (1 - T (v ∘ u))`. -/
+/-- *Cyclicity of Fredholm series on (Pr) modules.* If {lean}`u : M →L[R] N` is row compact and
+{lean}`v : N →L[R] M` is any continuous linear map, the endomorphisms $`u \circ v` of {lean}`N` and
+$`v \circ u` of {lean}`M` have the same Fredholm series:
+$`\det (1 - T (u \circ v)) = \det (1 - T (v \circ u))`. -/
 theorem IsPrCompact.charPowerSeries_comp_comm {u : M →L[R] N} (hu : u.IsPrCompact)
     (v : N →L[R] M) : (u.comp v).charPowerSeries = (v.comp u).charPowerSeries := by
   classical
@@ -196,9 +201,9 @@ theorem IsPrCompact.charPowerSeries_comp_comm {u : M →L[R] N} (hu : u.IsPrComp
   rw [h₁, h₂, h.charPowerSeries_matrixCoeff_comp_comm]
 
 omit [NormOneClass R] in
-/-- For a `(Pr)`-compact operator `u` preserving a submodule `p` with topological complement `q`
-(not necessarily `u`-invariant), the Fredholm series of the restriction `u|_{p}` equals that of
-`u * p.projectionL q h`. -/
+/-- For a $`(\Pr)`-compact operator {lean}`u` preserving a submodule {lean}`p` with topological
+complement {lean}`q` (not necessarily {lean}`u`-invariant), the Fredholm series of the restriction
+$`u|_p` equals that of {lean}`u * p.projectionL q h`. -/
 theorem IsPrCompact.charPowerSeries_restrict_of_isTopCompl {u : M →L[R] M} (hu : u.IsPrCompact)
     {p q : Submodule R M} (h : p.IsTopCompl q) (hu_maps : ∀ x ∈ p, u x ∈ p) :
     (u.restrict hu_maps).charPowerSeries = (u * p.projectionL q h).charPowerSeries := by
@@ -209,9 +214,9 @@ theorem IsPrCompact.charPowerSeries_restrict_of_isTopCompl {u : M →L[R] M} (hu
     ← (hu.comp_clm p.subtypeL hPr).charPowerSeries_comp_comm, hop]
 
 omit [NormOneClass R] in
-/-- **Invariance under conjugation.** The Fredholm series of a row-compact endomorphism `u` of a
-module with property (Pr) is unchanged by conjugation `e ∘ u ∘ e⁻¹` by a continuous linear
-equivalence `e`, which need not be an isometry. -/
+/-- *Invariance under conjugation.* The Fredholm series of a row-compact endomorphism {lean}`u` of a
+module with property (Pr) is unchanged by conjugation $`e \circ u \circ e^{-1}` by a continuous
+linear equivalence {lean}`e`, which need not be an isometry. -/
 theorem IsPrCompact.charPowerSeries_conj {N : Type u} [SeminormedAddCommGroup N] [Module R N]
     {u : M →L[R] M} (hu : u.IsPrCompact) (e : M ≃L[R] N) :
     ((e : M →L[R] N).comp (u.comp (e.symm : N →L[R] M))).charPowerSeries =
@@ -220,8 +225,9 @@ theorem IsPrCompact.charPowerSeries_conj {N : Type u} [SeminormedAddCommGroup N]
     (hu.clm_comp (e : M →L[R] N) (hu.hasPr_source.of_equiv e.symm)).charPowerSeries_comp_comm,
     ← comp_assoc, ContinuousLinearEquiv.coe_symm_comp_coe, id_comp]
 
-/-- **Scaling.** For a row-compact endomorphism `u` of a module with property (Pr), the Fredholm
-series of `c • u` is that of `u` with the variable rescaled by `c`: `H_{c u}(T) = H_u(c T)`. -/
+/-- *Scaling.* For a row-compact endomorphism {lean}`u` of a module with property (Pr), the Fredholm
+series of $`c \cdot u` is that of {lean}`u` with the variable rescaled by {lean}`c`:
+$`H_{c u}(T) = H_u(c T)`. -/
 theorem IsPrCompact.charPowerSeries_smul [ContinuousConstSMul R M] {u : M →L[R] M}
     (hu : u.IsPrCompact) (c : R) :
     (c • u).charPowerSeries = PowerSeries.rescale c u.charPowerSeries := by
@@ -239,10 +245,10 @@ variable {R : Type w} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
   [TauCeti.NormedRing.IsTate R] {M : Type u} [SeminormedAddCommGroup M] [Module R M]
   [IsBoundedSMul R M]
 
-/-- **Comparison with the finite projective determinant.** On a finitely generated module with
-property (Pr), which is projective (`TauCeti.HasPr.projective`), the Fredholm series of every
-endomorphism `u` is the reversed characteristic polynomial `det (1 - X u)` of `u` as an
-endomorphism of a finite projective module. -/
+/-- *Comparison with the finite projective determinant.* On a finitely generated module with
+property (Pr), which is projective ({name}`TauCeti.HasPr.projective`), the Fredholm series of every
+endomorphism {lean}`u` is the reversed characteristic polynomial $`\det(1 - X(u))` of {lean}`u` as
+an endomorphism of a finite projective module. -/
 theorem charPowerSeries_eq_projectiveCharpolyRev [Module.Finite R M] (hM : HasPr R M)
     (u : M →L[R] M) :
     haveI := hM.projective

@@ -13,21 +13,26 @@ import Mathlib.Analysis.Normed.Operator.Mul
 import Mathlib.Analysis.RCLike.Lemmas
 import TauCeti.Analysis.Normed.Lp.Diagonal.Basic
 import TauCeti.Analysis.Normed.Module.RCLike.TendstoZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Null families as images of null families in `ℓ¹` under compact operators
+# Null families as images of null families in $`\mathcal{l}^1` under compact operators
 
-A family `x` tending to zero along the cofinite filter in a Banach space over `𝕜 = ℝ` or `ℂ` is
-the image of a family in `ℓ¹` tending to zero under a compact operator `ℓ¹ →L[𝕜] E`. Writing
-`x i = r i • s i • v i` with three null factors, the operator is `a ↦ ∑ aᵢ sᵢ vᵢ`, the
-composite of the compact diagonal operator with multiplier `s` and the synthesis operator of
-the bounded family `v`, and it sends the null family `r i • eᵢ` to `x`. This is the
-compact-disk construction in Grothendieck's characterization of the approximation property.
+A family $`x` tending to zero along the cofinite filter in a Banach space over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` is the image of a family in $`\mathcal{l}^1` tending to
+zero under a compact operator a continuous $`\mathbb{k}`-linear map from $`\mathcal{l}^1` to $`E`.
+Writing $`x i = r i \cdot s i \cdot v i` with three null factors, the operator is
+$`a \mapsto \sum_i a_i s_i v_i`, the composite of the compact diagonal operator with multiplier $`s`
+and the synthesis operator of the bounded family $`v`, and it sends the null family $`r i \cdot e_i`
+to $`x`. This is the compact-disk construction in Grothendieck's characterization of the
+approximation property.
 
 ## Main statements
 
-* `TauCeti.exists_isCompactOperator_apply_eq`: a family tending to zero in a Banach space is the
-  image of a family tending to zero in `ℓ¹` under a compact operator.
+* {forward}`TauCeti.exists_isCompactOperator_apply_eq`: a family tending to zero in a Banach space
+  is the image of a family tending to zero in $`\mathcal{l}^1` under a compact operator.
 -/
 
 public section
@@ -39,9 +44,9 @@ namespace TauCeti
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- A family `x` in a Banach space tending to zero along the cofinite filter is the image, under a
-compact operator `T : ℓ¹ →L[𝕜] E`, of a family in `ℓ¹` tending to zero along the cofinite
-filter. -/
+/-- A family {lean}`x` in a Banach space tending to zero along the cofinite filter is the image,
+under a compact operator $`T`, a continuous $`\mathbb{k}`-linear map from $`\mathcal{l}^1` to $`E`,
+of a family in $`\mathcal{l}^1` tending to zero along the cofinite filter. -/
 theorem exists_isCompactOperator_apply_eq [CompleteSpace E] {ι : Type*} {x : ι → E}
     (hx : Tendsto x cofinite (𝓝 0)) :
     ∃ T : ℓ^1(ι, 𝕜) →L[𝕜] E, IsCompactOperator T ∧

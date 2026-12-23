@@ -16,6 +16,8 @@ import TauCeti.Analysis.Normed.Operator.Extend
 import TauCeti.Analysis.Normed.Operator.WeaklyCompact.Basic
 import TauCeti.MeasureTheory.Integral.RieszMarkovKakutani.Compact
 
+set_option doc.verso true
+
 /-!
 # Weak compactness of order intervals in the dual of continuous functions
 
@@ -25,10 +27,10 @@ This supplies the order-interval step for the weak compactness criteria in the t
 
 ## References
 
-* P. van den Bosch, *The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces*,
+* P. van den Bosch, _The Grothendieck property of Weak Lp spaces and Marcinkiewicz spaces_,
   master's thesis, TU Delft, 2019, Theorems 2.24 and 2.26.
 * The author's Apache-2.0 Lean formalization:
-  <https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b>.
+  {url}`https://github.com/pascalvdbosch/GrothendieckMarcinkiewicz/tree/d21e468561467f1c8944006c718fea52ce016e4b`.
 -/
 
 public section
@@ -39,9 +41,9 @@ namespace PositiveContinuousLinearMap
 
 universe u
 
-/-- For a positive functional `μ` on `C(K, ℝ)`, there is a real Hilbert space `H` and a
-continuous linear map `T : C(K, ℝ) →L[ℝ] H` with `⟪T f, T g⟫ = μ (f * g)` and
-`μ |f| ≤ ‖T 1‖ * ‖T f‖`. -/
+/-- For a positive functional {lean}`μ` on $`C(K, \mathbb{R})`, there is a real Hilbert space $`H`
+and a continuous linear map $`T` from $`C(K, \mathbb{R})` to $`H` with
+$`\langle T(f), T(g) \rangle = \mu(f \cdot g)` and $`\mu(|f|) \le \|T(1)\| \cdot \|T(f)\|`. -/
 theorem exists_innerProductSpace_factorization
     {K : Type u} [TopologicalSpace K] [CompactSpace K] [T2Space K]
     (μ : C(K, ℝ) →P[ℝ] ℝ) :
@@ -75,8 +77,8 @@ theorem exists_innerProductSpace_factorization
     rwa [hinner, one_mul, habs] at h
   exact ⟨Lp ℝ 2 m, inferInstance, inferInstance, inferInstance, T, hinner, hCS⟩
 
-/-- The interval of real continuous functionals between `-μ` and `μ`, expressed by domination
-on the modulus of each test function, is relatively compact in the weak topology. -/
+/-- The interval of real continuous functionals between $`-\mu` and {lean}`μ`, expressed by
+domination on the modulus of each test function, is relatively compact in the weak topology. -/
 theorem isCompact_closure_toWeakSpace_image_setOf_abs_le
     {K : Type u} [TopologicalSpace K] [CompactSpace K] [T2Space K]
     (μ : C(K, ℝ) →P[ℝ] ℝ) :

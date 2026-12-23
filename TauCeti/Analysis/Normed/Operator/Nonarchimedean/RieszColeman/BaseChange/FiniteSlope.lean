@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszColeman.BaseChange.PrModule
 public import TauCeti.Analysis.Normed.Operator.Nonarchimedean.RieszColeman.FiniteSlope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of finite-slope projections
 
-The normalised preparation of the Fredholm series at a positive radius determines the
-Riesz–Coleman projection onto the corresponding spectral summand. Under bounded completed
-scalar extension, if the Fredholm series remains multiplicatively distinguished of the same
-degree at that radius, both prepared factors and the projection are the extensions of their
-original values (`ContinuousLinearMap.IsPrCompact.eq_of_isEntirePreparation_completedBaseChange`).
+The normalised preparation of the Fredholm series at a positive radius determines the Riesz–Coleman
+projection onto the corresponding spectral summand. Under bounded completed scalar extension, if the
+Fredholm series remains multiplicatively distinguished of the same degree at that radius, both
+prepared factors and the projection are the extensions of their original values
+({forward}`ContinuousLinearMap.IsPrCompact.eq_of_isEntirePreparation_completedBaseChange`).
 
 For an isometric extension of complete ultrametric fields, the two Fredholm series have the
 same distinguished degree at each radius. With their norms expressed using real additive
 valuations and the same base, this identifies the factors and projection at every real slope
-cutoff (`ContinuousLinearMap.IsPrCompact.eq_finiteSlope_completedBaseChange`).
+cutoff ({forward}`ContinuousLinearMap.IsPrCompact.eq_finiteSlope_completedBaseChange`).
 -/
 
 public section
@@ -43,9 +46,9 @@ variable {R S : Type*} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R
   {M N : Type u} [SeminormedAddCommGroup M] [Module R M] [IsBoundedSMul R M]
   [SeminormedAddCommGroup N] [Module S N] [IsBoundedSMul S N]
 
-/-- If the extended Fredholm series is multiplicatively distinguished of degree `d` at
-the radius `c > 0`, its normalised preparation in degree `d` and the associated Riesz–Coleman
-projection are the extensions of the original factors and projection in degree `d`. -/
+/-- If the extended Fredholm series is multiplicatively distinguished of degree {lean}`d` at
+the radius $`c > 0`, its normalised preparation in degree {lean}`d` and the associated Riesz–Coleman
+projection are the extensions of the original factors and projection in degree {lean}`d`. -/
 theorem IsPrCompact.eq_of_isEntirePreparation_completedBaseChange {u E : M →L[R] M}
     (hu : u.IsPrCompact) (hS : ∃ C : ℝ≥0, ∀ (r : R) (s : S), ‖r • s‖ ≤ C * ‖r‖ * ‖s‖)
     (α : S ⊗̂[R] M ≃L[S] N) {c : ℝ} (hc : 0 < c) {d : ℕ}
