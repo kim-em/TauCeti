@@ -16,80 +16,94 @@ import TauCeti.AlgebraicGeometry.Scheme.AdjoinRoot
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.RootsOfUnity.PowFiber
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer covers and their geometric fibres
 
-Let `R` be a commutative ring, `t` a unit of `R` and `n` a natural number invertible in `R`.
-The *Kummer cover* `Spec R[x]/(x ^ n - t) ⟶ Spec R` extracts an `n`-th root of `t`; it is finite
-étale (`TauCeti.standardTameCover_etale`). For `R = K[T, T⁻¹]` and `t = T` it is the power map
-`z ↦ z ^ n` of the multiplicative group `𝔾_m` over `K`, whose fibre over `1` is the group
-`μ_n` of `n`-th roots of unity. The fibres over `1` of the covers of all degrees `n` invertible
-in `R` form the inverse system of the `μ_n` under the power maps. For `R = K[T, T⁻¹]` with `K` a
-field of characteristic zero, every `n ≠ 0` is invertible and the limit of this system is the
-Tate module of `𝔾_m` over `K`; for `K` of characteristic `p > 0` only the prime-to-`p` part is
-reached, since `𝔾_m` then also has covers, such as Artin–Schreier covers, which are not Kummer
-covers.
+Let $`R` be a commutative ring, $`t` a unit of $`R` and $`n` a natural number invertible in $`R`.
+The _Kummer cover_ $`\operatorname{Spec} R[x]/(x^n - t) \longrightarrow \operatorname{Spec} R`
+extracts an $`n`-th root of $`t`; it is finite étale ({name}`TauCeti.standardTameCover_etale`). For
+$`R = K[T, T^{-1}]` and $`t = T` it is the power map $`z \mapsto z^n` of the multiplicative group
+$`\mathbb{G}_m` over $`K`, whose fibre over $`1` is the group $`\mu_n` of $`n`-th roots of unity.
+The fibres over $`1` of the covers of all degrees $`n` invertible in $`R` form the inverse system of
+the $`\mu_n` under the power maps. For $`R = K[T, T^{-1}]` with $`K` a field of characteristic zero,
+every $`n \ne 0` is invertible and the limit of this system is the Tate module of $`\mathbb{G}_m`
+over $`K`; for $`K` of characteristic $`p > 0` only the prime-to-$`p` part is reached, since
+$`\mathbb{G}_m` then also has covers, such as Artin–Schreier covers, which are not Kummer covers.
 
-This file constructs the Kummer covers as finite étale `Spec R`-schemes, surjective onto
-`Spec R`, on which `t` acquires an `n`-th root, together with the maps between them and their deck
-transformations, and computes them on geometric fibres:
+This file constructs the Kummer covers as finite étale $`\operatorname{Spec} R`-schemes, surjective
+onto $`\operatorname{Spec} R`, on which $`t` acquires an $`n`-th root, together with the maps
+between them and their deck transformations, and computes them on geometric fibres:
 
-* for `n ∣ m`, the map `kummerCoverMap` from the cover of degree `m` to the cover of degree `n`
-  sends the root `x_n` to `x_m ^ (m / n)`; these maps are compatible with composition;
-* the `n`-th roots of unity `ζ` of `R` act on `R[x]/(x ^ n - t)` by `x ↦ ζ x`
-  (`TauCeti.standardTameCoverAut`), hence on the cover of degree `n` by deck transformations
-  (`kummerCoverDeck`), compatibly with the maps `kummerCoverMap`;
-* at a geometric point `Spec Ω ⟶ Spec R`, given by an `R`-algebra structure on a separably closed
-  field `Ω`, the fibre of the cover of degree `n` is the set of `n`-th roots of the image of `t`
-  in `Ω` (`kummerCoverFiberEquiv`), a set with `n` elements (`card_kummerCoverFiber`). The map
-  `kummerCoverMap` acts on fibres by `ω ↦ ω ^ (m / n)`
-  and the deck transformation of `ζ` by multiplication by the image of `ζ`. When `t` maps to `1`
-  the fibre is the group `μ_n(Ω)` of `n`-th roots of unity of `Ω`
-  (`kummerCoverFiberEquivRootsOfUnity`).
+* for $`n \mid m`, the map
+  {forward (full := TauCeti.FiniteEtaleScheme.kummerCoverMap)}`kummerCoverMap` from the cover of
+  degree $`m` to the cover of degree $`n` sends the root $`x_n` to $`x_m^{m / n}`; these maps are
+  compatible with composition;
+* the $`n`-th roots of unity $`\zeta` of $`R` act on $`R[x]/(x^n - t)` by $`x \mapsto \zeta x`
+  ({name}`TauCeti.standardTameCoverAut`), hence on the cover of degree $`n` by deck transformations
+  ({forward (full := TauCeti.FiniteEtaleScheme.kummerCoverDeck)}`kummerCoverDeck`), compatibly with
+  the maps {forward (full := TauCeti.FiniteEtaleScheme.kummerCoverMap)}`kummerCoverMap`;
+* at a geometric point $`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} R`, given by
+  an $`R`-algebra structure on a separably closed field $`\Omega`, the fibre of the cover of degree
+  $`n` is the set of $`n`-th roots of the image of $`t` in $`\Omega`
+  ({forward (full := TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv)}`kummerCoverFiberEquiv`), a
+  set with $`n` elements
+  ({forward (full := TauCeti.FiniteEtaleScheme.card_kummerCoverFiber)}`card_kummerCoverFiber`). The
+  map {forward (full := TauCeti.FiniteEtaleScheme.kummerCoverMap)}`kummerCoverMap` acts on fibres by
+  $`\omega \mapsto \omega^{m / n}` and the deck transformation of $`\zeta` by multiplication by the
+  image of $`\zeta`. When $`t` maps to $`1` the fibre is the group $`\mu_n(\Omega)` of $`n`-th roots
+  of unity of $`\Omega`
+  ({forward (full := TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity)}`kummerCoverFiberEquivRootsOfUnity`).
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleScheme.kummerAlgebra t n hn`: the finite étale `R`-algebra `R[x]/(x ^ n - t)`.
-* `TauCeti.FiniteEtaleScheme.kummerCover t n hn`: its spectrum, a finite étale `Spec R`-scheme.
-* `TauCeti.FiniteEtaleScheme.kummerCoverMap`: for `n ∣ m`, the map from the Kummer cover of degree
-  `m` to that of degree `n`.
-* `TauCeti.FiniteEtaleScheme.kummerCoverDeck`: the automorphism `x ↦ ζ x` of the Kummer cover of
-  degree `n`, for an `n`-th root of unity `ζ` of `R`.
-* `TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv`: the geometric fibre of the Kummer cover of
-  degree `n` is the set of `n`-th roots of `t` in `Ω`.
-* `TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity`: when `t` maps to `1` in `Ω`,
-  that fibre is `μ_n(Ω)`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerAlgebra` applied to $`t`, $`n` and $`hn`: the finite
+  étale $`R`-algebra $`R[x]/(x^n - t)`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCover` applied to $`t`, $`n` and $`hn`: its spectrum, a
+  finite étale $`\operatorname{Spec} R`-scheme.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverMap`: for $`n \mid m`, the map from the Kummer
+  cover of degree $`m` to that of degree $`n`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverDeck`: the automorphism $`x \mapsto \zeta x` of the
+  Kummer cover of degree $`n`, for an $`n`-th root of unity $`\zeta` of $`R`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv`: the geometric fibre of the Kummer
+  cover of degree $`n` is the set of $`n`-th roots of $`t` in $`\Omega`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity`: when $`t` maps to $`1` in
+  $`\Omega`, that fibre is $`\mu_n(\Omega)`.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.surjective_kummerCover_hom`: the Kummer cover is surjective, so it is
-  a finite étale covering of `Spec R`.
-* `TauCeti.FiniteEtaleScheme.exists_pow_eq_kummerCover_appTop`: on the Kummer cover, `t` becomes
-  the `n`-th power of a unit.
-* `TauCeti.FiniteEtaleScheme.kummerCoverMap_comp`: the maps between Kummer covers are compatible
-  with composition.
-* `TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv_map_kummerCoverMap`: on fibres, the map from
-  degree `m` to degree `n` is `ω ↦ ω ^ (m / n)`.
-* `TauCeti.FiniteEtaleScheme.kummerCoverDeck_one`, `TauCeti.FiniteEtaleScheme.kummerCoverDeck_mul`:
-  the deck transformations form an action of the `n`-th roots of unity.
-* `TauCeti.FiniteEtaleScheme.kummerCoverDeck_hom_comp_kummerCoverMap`: the maps between Kummer
-  covers intertwine the deck transformations of `ζ` and of `ζ ^ (m / n)`.
-* `TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv_map_kummerCoverDeck`: on fibres, the deck
-  transformation of `ζ` is multiplication by the image of `ζ`.
-* `TauCeti.FiniteEtaleScheme.card_kummerCoverFiber`: the geometric fibre of the Kummer cover of
-  degree `n` has cardinality `n`.
-* `TauCeti.FiniteEtaleScheme.exists_fiber_map_kummerCoverDeck_eq`: when every `n`-th root of unity
-  of `Ω` comes from `R`, the deck transformations act transitively on the geometric fibre.
-* `TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity_map_kummerCoverMap`,
-  `TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity_map_kummerCoverDeck`: on the
-  fibres `μ_n(Ω)` over `1`, the maps between covers are the power maps and the deck
+* {forward}`TauCeti.FiniteEtaleScheme.surjective_kummerCover_hom`: the Kummer cover is surjective,
+  so it is a finite étale covering of $`\operatorname{Spec} R`.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_pow_eq_kummerCover_appTop`: on the Kummer cover, $`t`
+  becomes the $`n`-th power of a unit.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverMap_comp`: the maps between Kummer covers are
+  compatible with composition.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv_map_kummerCoverMap`: on fibres, the map
+  from degree $`m` to degree $`n` is $`\omega \mapsto \omega^{m / n}`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverDeck_one`,
+  {forward}`TauCeti.FiniteEtaleScheme.kummerCoverDeck_mul`: the deck transformations form an action
+  of the $`n`-th roots of unity.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverDeck_hom_comp_kummerCoverMap`: the maps between
+  Kummer covers intertwine the deck transformations of $`\zeta` and of $`\zeta^{m / n}`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv_map_kummerCoverDeck`: on fibres, the
+  deck transformation of $`\zeta` is multiplication by the image of $`\zeta`.
+* {forward}`TauCeti.FiniteEtaleScheme.card_kummerCoverFiber`: the geometric fibre of the Kummer
+  cover of degree $`n` has cardinality $`n`.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_fiber_map_kummerCoverDeck_eq`: when every $`n`-th root
+  of unity of $`\Omega` comes from $`R`, the deck transformations act transitively on the geometric
+  fibre.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity_map_kummerCoverMap`,
+  {forward}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity_map_kummerCoverDeck`: on the
+  fibres $`\mu_n(\Omega)` over $`1`, the maps between covers are the power maps and the deck
   transformations are multiplications.
 
 ## References
 
-* A. Grothendieck, *SGA 1*, Exposé XIII, §2.
-* T. Szamuely, *Galois groups and fundamental groups*, Example 4.6.12 (2).
+* A. Grothendieck, _SGA 1_, Exposé XIII, §2.
+* T. Szamuely, _Galois groups and fundamental groups_, Example 4.6.12 (2).
 -/
 
 public section
@@ -108,8 +122,8 @@ variable (n : ℕ) (hn : IsUnit (n : R))
 
 -- An `abbrev`, so that maps out of the underlying algebra, such as points of geometric fibres,
 -- are `R`-algebra maps out of `R[x]/(x ^ n - t)`.
-/-- The Kummer algebra `R[x]/(x ^ n - t)` for a unit `t` of `R` and an exponent `n` invertible
-in `R`, as a finite étale `R`-algebra. -/
+/-- The Kummer algebra $`R[x]/(x^n - t)` for a unit {lean}`t` of {lean}`R` and an exponent {lean}`n`
+invertible in {lean}`R`, as a finite étale {lean}`R`-algebra. -/
 noncomputable abbrev kummerAlgebra : CommAlgCat.FiniteEtale.{u} R :=
   haveI := standardTameCover_etale (A := R) t.isUnit hn
   haveI : Module.Finite R (standardTameCover R (t : R) n) := by
@@ -121,8 +135,9 @@ noncomputable abbrev kummerAlgebra : CommAlgCat.FiniteEtale.{u} R :=
       infer_instance
   CommAlgCat.FiniteEtale.of R (standardTameCover R (t : R) n)
 
-/-- **The Kummer cover** `Spec R[x]/(x ^ n - t) ⟶ Spec R` of degree `n` along a unit `t`, as a
-finite étale `Spec R`-scheme. It is étale because `n` and `t` are invertible in `R`. -/
+/-- *The Kummer cover* $`\operatorname{Spec} R[x]/(x^n - t) \longrightarrow \operatorname{Spec} R`
+of degree {lean}`n` along a unit {lean}`t`, as a finite étale {lean}`Spec R`-scheme. It is étale
+because {lean}`n` and {lean}`t` are invertible in {lean}`R`. -/
 -- The body is exposed: the fibre equivalences below are built from `specFiberEquiv`, whose domain
 -- is the fibre of `(spec R).obj (op (kummerAlgebra t n hn))`, so their statements need to unfold
 -- `kummerCover` by definition.
@@ -133,13 +148,13 @@ finite étale `Spec R`-scheme. It is étale because `n` and `t` are invertible i
 theorem kummerCover_def : kummerCover t n hn = (spec R).obj (op (kummerAlgebra t n hn)) :=
   (rfl)
 
-/-- The Kummer cover over `Spec R` is Mathlib's algebraic spectrum of the Kummer algebra. -/
+/-- The Kummer cover over {lean}`Spec R` is Mathlib's algebraic spectrum of the Kummer algebra. -/
 theorem kummerCover_obj :
     (kummerCover t n hn).obj = (algSpec R).obj (op (kummerAlgebra t n hn).obj) :=
   spec_obj_obj R (op (kummerAlgebra t n hn))
 
-/-- The Kummer cover is surjective. For `R ≠ 0` its coordinate algebra is free of rank `n ≥ 1`,
-hence faithfully flat; for `R = 0` the base `Spec R` is empty. -/
+/-- The Kummer cover is surjective. For $`R \ne 0` its coordinate algebra is free of rank
+$`n \ge 1`, hence faithfully flat; for $`R = 0` the base {lean}`Spec R` is empty. -/
 instance surjective_kummerCover_hom : Surjective (kummerCover t n hn).obj.hom := by
   rw [kummerCover_obj, algSpec_obj_hom]
   rcases eq_or_ne n 0 with rfl | hn₀
@@ -149,9 +164,9 @@ instance surjective_kummerCover_hom : Surjective (kummerCover t n hn).obj.hom :=
     exact ⟨fun x ↦ isEmptyElim x⟩
   · exact Scheme.surjective_specMap_standardTameCover R (t : R) hn₀
 
-/-- **The Kummer cover extracts an `n`-th root of `t`.** On the Kummer cover, the pullback of `t`,
-viewed as a global section of `Spec R`, is the `n`-th power of a unit: the root `x` of
-`x ^ n - t`. -/
+/-- *The Kummer cover extracts an {lean}`n`-th root of {lean}`t`.* On the Kummer cover, the pullback
+of {lean}`t`, viewed as a global section of {lean}`Spec R`, is the {lean}`n`-th power of a unit: the
+root $`x` of $`x^n - t`. -/
 theorem exists_pow_eq_kummerCover_appTop :
     ∃ v : Γ((kummerCover t n hn).obj.left, ⊤)ˣ,
       v ^ n = Units.map (kummerCover t n hn).obj.hom.appTop.hom.toMonoidHom
@@ -165,7 +180,7 @@ section SpecMap
 
 variable {n m k : ℕ} {hn : IsUnit (n : R)} {hm : IsUnit (m : R)} {hk : IsUnit (k : R)}
 
-/-- The morphism of Kummer covers that `spec R` attaches to a morphism of Kummer algebras. -/
+/-- The morphism of Kummer covers that {lean}`spec R` attaches to a morphism of Kummer algebras. -/
 private noncomputable def kummerSpecMap (f : kummerAlgebra t n hn ⟶ kummerAlgebra t m hm) :
     kummerCover t m hm ⟶ kummerCover t n hn :=
   (spec R).map f.op
@@ -184,7 +199,7 @@ section Map
 
 variable {n m : ℕ} (hn : IsUnit (n : R)) (hm : IsUnit (m : R))
 
-/-- The morphism of finite étale algebras underlying `kummerCoverMap`. -/
+/-- The morphism of finite étale algebras underlying {forward}`kummerCoverMap`. -/
 private noncomputable def kummerAlgebraMap (h : n ∣ m) :
     kummerAlgebra t n hn ⟶ kummerAlgebra t m hm :=
   ObjectProperty.homMk (CommAlgCat.ofHom (rootChartTransition R (t : R) h))
@@ -193,13 +208,13 @@ private theorem kummerAlgebraMap_hom_hom (h : n ∣ m) :
     (kummerAlgebraMap t hn hm h).hom.hom = rootChartTransition R (t : R) h :=
   (rfl)
 
-/-- For `n ∣ m`, the map of Kummer covers from degree `m` to degree `n`, given on coordinate
-algebras by `x_n ↦ x_m ^ (m / n)`; on points, it raises an `m`-th root of `t` to the power
-`m / n`. -/
+/-- For $`n \mid m`, the map of Kummer covers from degree {lean}`m` to degree {lean}`n`, given on
+coordinate algebras by $`x_n \mapsto x_m^{m / n}`; on points, it raises an {lean}`m`-th root of
+{lean}`t` to the power $`m / n`. -/
 noncomputable def kummerCoverMap (h : n ∣ m) : kummerCover t m hm ⟶ kummerCover t n hn :=
   kummerSpecMap t (kummerAlgebraMap t hn hm h)
 
-/-- The map of Kummer covers of `n ∣ n` is the identity. -/
+/-- The map of Kummer covers of $`n \mid n` is the identity. -/
 @[simp]
 theorem kummerCoverMap_refl : kummerCoverMap t hn hn (dvd_refl n) = 𝟙 _ := by
   have : kummerAlgebraMap t hn hn (dvd_refl n) = 𝟙 _ := by
@@ -231,7 +246,7 @@ section Deck
 
 variable {n : ℕ} (hn : IsUnit (n : R))
 
-/-- The automorphism of the Kummer algebra underlying `kummerCoverDeck`. -/
+/-- The automorphism of the Kummer algebra underlying {forward}`kummerCoverDeck`. -/
 private noncomputable def kummerAlgebraDeck (ζ : rootsOfUnity n R) :
     kummerAlgebra t n hn ≅ kummerAlgebra t n hn :=
   CommAlgCat.FiniteEtale.isoMk (standardTameCoverAut (t : R) ζ)
@@ -240,8 +255,9 @@ private theorem kummerAlgebraDeck_hom_hom_hom (ζ : rootsOfUnity n R) :
     (kummerAlgebraDeck t hn ζ).hom.hom.hom = (standardTameCoverAut (t : R) ζ : _ →ₐ[R] _) :=
   (rfl)
 
-/-- The deck transformation of the Kummer cover of degree `n` attached to an `n`-th root of unity
-`ζ` of `R`, given on coordinate algebras by `x ↦ ζ x` (`TauCeti.standardTameCoverAut`). -/
+/-- The deck transformation of the Kummer cover of degree {lean}`n` attached to an {lean}`n`-th root
+of unity {lean}`ζ` of {lean}`R`, given on coordinate algebras by $`x \mapsto \zeta x`
+({name}`TauCeti.standardTameCoverAut`). -/
 noncomputable def kummerCoverDeck (ζ : rootsOfUnity n R) :
     kummerCover t n hn ≅ kummerCover t n hn :=
   (spec R).mapIso (kummerAlgebraDeck t hn ζ).op
@@ -250,7 +266,7 @@ private theorem kummerCoverDeck_hom (ζ : rootsOfUnity n R) :
     (kummerCoverDeck t hn ζ).hom = kummerSpecMap t (kummerAlgebraDeck t hn ζ).hom :=
   (rfl)
 
-/-- The deck transformation of the root of unity `1` is the identity. -/
+/-- The deck transformation of the root of unity $`1` is the identity. -/
 @[simp]
 theorem kummerCoverDeck_one : kummerCoverDeck t hn 1 = Iso.refl _ := by
   have : kummerAlgebraDeck t hn 1 = Iso.refl _ := by
@@ -269,9 +285,9 @@ theorem kummerCoverDeck_mul (ζ ξ : rootsOfUnity n R) :
   rw [Iso.trans_hom, kummerCoverDeck_hom, kummerCoverDeck_hom, kummerCoverDeck_hom,
     kummerSpecMap_comp, this, Iso.trans_hom]
 
-/-- For `n ∣ m`, the map of Kummer covers from degree `m` to degree `n` intertwines the deck
-transformation of an `m`-th root of unity `ζ` with that of the `n`-th root of unity
-`ζ ^ (m / n)`. -/
+/-- For $`n \mid m`, the map of Kummer covers from degree {lean}`m` to degree {lean}`n` intertwines
+the deck transformation of an {lean}`m`-th root of unity {lean}`ζ` with that of the {lean}`n`-th
+root of unity $`\zeta^{m / n}`. -/
 @[reassoc]
 theorem kummerCoverDeck_hom_comp_kummerCoverMap {m : ℕ} (hm : IsUnit (m : R)) (h : n ∣ m)
     (ζ : rootsOfUnity m R) (ξ : rootsOfUnity n R) (hξ : (ξ : Rˣ) = ζ ^ (m / n)) :
@@ -292,11 +308,12 @@ section Fiber
 variable (Ω : Type u) [Field Ω] [IsSepClosed Ω] [Algebra R Ω]
 variable (n : ℕ) (hn : IsUnit (n : R))
 
-/-- **The geometric fibre of a Kummer cover.** At the geometric point `Spec Ω ⟶ Spec R` given by
-an `R`-algebra structure on a separably closed field `Ω`, the fibre of the Kummer cover of degree
-`n` along `t` is the set of `n`-th roots of the image of `t` in `Ω`. A point of the fibre goes to
-the value at the root `x` of the corresponding `R`-algebra map `R[x]/(x ^ n - t) → Ω`
-(`coe_kummerCoverFiberEquiv_apply`). -/
+/-- *The geometric fibre of a Kummer cover.* At the geometric point
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} R` given by an {lean}`R`-algebra
+structure on a separably closed field {lean}`Ω`, the fibre of the Kummer cover of degree {lean}`n`
+along {lean}`t` is the set of {lean}`n`-th roots of the image of {lean}`t` in {lean}`Ω`. A point of
+the fibre goes to the value at the root $`x` of the corresponding {lean}`R`-algebra map
+$`R[x]/(x^n - t) \to \Omega` ({forward}`coe_kummerCoverFiberEquiv_apply`). -/
 noncomputable def kummerCoverFiberEquiv :
     (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj (kummerCover t n hn) ≃
       {ω : Ω // ω ^ n = algebraMap R Ω t} :=
@@ -305,8 +322,9 @@ noncomputable def kummerCoverFiberEquiv :
       Equiv.subtypeEquivRight fun ω ↦ by
         rw [map_sub, map_pow, aeval_X, aeval_C, sub_eq_zero]
 
-/-- The `n`-th root of `t` attached to a point of the fibre of the Kummer cover is the value at
-the root of the corresponding `R`-algebra map `R[x]/(x ^ n - t) → Ω` (`specFiberEquiv`). -/
+/-- The {lean}`n`-th root of {lean}`t` attached to a point of the fibre of the Kummer cover is the
+value at the root of the corresponding {lean}`R`-algebra map $`R[x]/(x^n - t) \to \Omega`
+({name}`specFiberEquiv`). -/
 theorem coe_kummerCoverFiberEquiv_apply
     (y : (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj (kummerCover t n hn)) :
     (kummerCoverFiberEquiv t Ω n hn y : Ω) =
@@ -316,8 +334,8 @@ theorem coe_kummerCoverFiberEquiv_apply
 
 variable {Ω n} {m : ℕ} (hm : IsUnit (m : R))
 
-/-- On geometric fibres, the map of Kummer covers from degree `m` to degree `n ∣ m` raises an
-`m`-th root of `t` to the power `m / n`. -/
+/-- On geometric fibres, the map of Kummer covers from degree {lean}`m` to degree $`n \mid m` raises
+an {lean}`m`-th root of {lean}`t` to the power $`m / n`. -/
 @[simp]
 theorem kummerCoverFiberEquiv_map_kummerCoverMap (h : n ∣ m)
     (y : (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj (kummerCover t m hm)) :
@@ -331,8 +349,8 @@ theorem kummerCoverFiberEquiv_map_kummerCoverMap (h : n ∣ m)
     (AdjoinRoot.root _)).trans ?_
   rw [AlgHom.comp_apply, kummerAlgebraMap_hom_hom, rootChartTransition_root, map_pow]
 
-/-- On geometric fibres, the deck transformation of an `n`-th root of unity `ζ` of `R` multiplies
-an `n`-th root of `t` by the image of `ζ`. -/
+/-- On geometric fibres, the deck transformation of an {lean}`n`-th root of unity {lean}`ζ` of
+{lean}`R` multiplies an {lean}`n`-th root of {lean}`t` by the image of {lean}`ζ`. -/
 @[simp]
 theorem kummerCoverFiberEquiv_map_kummerCoverDeck (ζ : rootsOfUnity n R)
     (y : (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj (kummerCover t n hn)) :
@@ -353,7 +371,8 @@ theorem nonempty_fiber_kummerCover :
   (nonempty_fiber_obj_iff_range_subset_range _ _).mpr
     ((kummerCover t n hn).obj.hom.surjective.range_eq ▸ Set.subset_univ _)
 
-/-- The `n`-th roots of `t` in `Ω` attached to points of the geometric fibre are nonzero. -/
+/-- The {lean}`n`-th roots of {lean}`t` in {lean}`Ω` attached to points of the geometric fibre are
+nonzero. -/
 @[simp]
 theorem kummerCoverFiberEquiv_ne_zero
     (y : (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj (kummerCover t n hn)) :
@@ -363,9 +382,10 @@ theorem kummerCoverFiberEquiv_ne_zero
   rw [(kummerCoverFiberEquiv t Ω n hn y).property]
   exact (t.isUnit.map (algebraMap R Ω)).ne_zero
 
-/-- If every `n`-th root of unity of `Ω` comes from an `n`-th root of unity of `R`, the deck
-transformations of the Kummer cover act transitively on its geometric fibre: any two `n`-th roots
-of `t` in `Ω` differ by an `n`-th root of unity of `R`. -/
+/-- If every {lean}`n`-th root of unity of {lean}`Ω` comes from an {lean}`n`-th root of unity of
+{lean}`R`, the deck transformations of the Kummer cover act transitively on its geometric fibre: any
+two {lean}`n`-th roots of {lean}`t` in {lean}`Ω` differ by an {lean}`n`-th root of unity of
+{lean}`R`. -/
 theorem exists_fiber_map_kummerCoverDeck_eq
     (hμ : Function.Surjective (restrictRootsOfUnity (algebraMap R Ω) n))
     (y y' : (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj (kummerCover t n hn)) :
@@ -382,9 +402,9 @@ theorem exists_fiber_map_kummerCoverDeck_eq
 
 variable (Ω n)
 
-/-- Over a separably closed field `Ω`, the geometric fibre of the degree-`n` Kummer cover has
-cardinality `n`: since `n` is invertible in `R`, hence in `Ω`, the nonzero element
-`algebraMap R Ω t` has exactly `n` distinct `n`-th roots. -/
+/-- Over a separably closed field {lean}`Ω`, the geometric fibre of the degree-{lean}`n` Kummer
+cover has cardinality {lean}`n`: since {lean}`n` is invertible in {lean}`R`, hence in {lean}`Ω`, the
+nonzero element {lean}`algebraMap R Ω t` has exactly {lean}`n` distinct {lean}`n`-th roots. -/
 theorem card_kummerCoverFiber :
     Nat.card ((fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj
       (kummerCover t n hn)) = n := by
@@ -397,10 +417,10 @@ theorem card_kummerCoverFiber :
   exact hζ.card_nthRootsFinset_of_pow_eq (kummerCoverFiberEquiv t Ω n hn y).property
     (t.isUnit.map (algebraMap R Ω)).ne_zero
 
-/-- **The fibre over `1` of a Kummer cover is `μ_n`.** When `t` maps to `1` in the separably
-closed field `Ω`, for instance for the power map `z ↦ z ^ n` of `𝔾_m` at a geometric point over
-`1`, the geometric fibre of the Kummer cover of degree `n` is the group of `n`-th roots of unity
-of `Ω`. -/
+/-- *The fibre over $`1` of a Kummer cover is $`\mu_n`.* When {lean}`t` maps to $`1` in the
+separably closed field {lean}`Ω`, for instance for the power map $`z \mapsto z^n` of $`\mathbb{G}_m`
+at a geometric point over $`1`, the geometric fibre of the Kummer cover of degree {lean}`n` is the
+group of {lean}`n`-th roots of unity of {lean}`Ω`. -/
 noncomputable def kummerCoverFiberEquivRootsOfUnity (h : algebraMap R Ω t = 1) :
     (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj (kummerCover t n hn) ≃
       rootsOfUnity n Ω :=
@@ -409,8 +429,8 @@ noncomputable def kummerCoverFiberEquivRootsOfUnity (h : algebraMap R Ω t = 1) 
     (Equiv.subtypeEquivRight fun ω ↦ by rw [mem_nthRoots (NeZero.pos n), h]).trans
       (rootsOfUnityEquivNthRoots Ω n).symm
 
-/-- The root of unity attached to a point of the fibre over `1` of the Kummer cover is the
-corresponding `n`-th root of `t`. -/
+/-- The root of unity attached to a point of the fibre over $`1` of the Kummer cover is the
+corresponding {lean}`n`-th root of {lean}`t`. -/
 @[simp]
 theorem coe_kummerCoverFiberEquivRootsOfUnity_apply (h : algebraMap R Ω t = 1)
     (y : (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj (kummerCover t n hn)) :
@@ -420,8 +440,8 @@ theorem coe_kummerCoverFiberEquivRootsOfUnity_apply (h : algebraMap R Ω t = 1)
 
 variable {Ω n}
 
-/-- On the fibres `μ_n(Ω)` over `1`, the map of Kummer covers from degree `m` to degree `n ∣ m`
-is the power map `ζ ↦ ζ ^ (m / n)`. -/
+/-- On the fibres $`\mu_n(\Omega)` over $`1`, the map of Kummer covers from degree {lean}`m` to
+degree $`n \mid m` is the power map $`\zeta \mapsto \zeta^{m / n}`. -/
 @[simp]
 theorem kummerCoverFiberEquivRootsOfUnity_map_kummerCoverMap (h : algebraMap R Ω t = 1)
     (hd : n ∣ m)
@@ -432,8 +452,8 @@ theorem kummerCoverFiberEquivRootsOfUnity_map_kummerCoverMap (h : algebraMap R �
       (kummerCoverFiberEquivRootsOfUnity t Ω m hm h y : Ωˣ) ^ (m / n) :=
   Units.ext (by simp)
 
-/-- On the fibre `μ_n(Ω)` over `1`, the deck transformation of an `n`-th root of unity `ζ` of `R`
-is multiplication by the image of `ζ` in `μ_n(Ω)`. -/
+/-- On the fibre $`\mu_n(\Omega)` over $`1`, the deck transformation of an {lean}`n`-th root of
+unity {lean}`ζ` of {lean}`R` is multiplication by the image of {lean}`ζ` in $`\mu_n(\Omega)`. -/
 @[simp]
 theorem kummerCoverFiberEquivRootsOfUnity_map_kummerCoverDeck (h : algebraMap R Ω t = 1)
     (ζ : rootsOfUnity n R)

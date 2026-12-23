@@ -9,21 +9,26 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Basic
 public import Mathlib.AlgebraicGeometry.RelativeGluing
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Cover.Open
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properties of relatively glued schemes
 
-Let `d` be a relative gluing datum (`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`) over a
-locally directed open cover `𝒰` of a scheme `S`: schemes `Xᵢ` over the members `Uᵢ` of `𝒰`, with
-transition maps exhibiting `Xᵢ` as the part of `Xⱼ` over `Uᵢ`. The glued scheme `X` lies over `S`,
-and its part over `Uᵢ` is `Xᵢ`
-(`AlgebraicGeometry.Scheme.Cover.RelativeGluingData.isPullback_natTrans_ι_toBase`). Hence the
-structure morphism `X ⟶ S` has every property local on the target which all the
-morphisms `Xᵢ ⟶ Uᵢ` have (`AlgebraicGeometry.Scheme.Cover.RelativeGluingData.toBase_mem`).
+Let $`d` be a relative gluing datum ({name}`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`) over
+a locally directed open cover $`\mathcal{U}` of a scheme $`S`: schemes $`X_i` over the members
+$`U_i` of $`\mathcal{U}`, with transition maps exhibiting $`X_i` as the part of $`X_j` over $`U_i`.
+The glued scheme $`X` lies over $`S`, and its part over $`U_i` is $`X_i`
+({name}`AlgebraicGeometry.Scheme.Cover.RelativeGluingData.isPullback_natTrans_ι_toBase`). Hence the
+structure morphism $`X \longrightarrow S` has every property local on the target which all the
+morphisms $`X_i \longrightarrow U_i` have
+({forward}`AlgebraicGeometry.Scheme.Cover.RelativeGluingData.toBase_mem`).
 
-For a gluing over the directed affine cover of `Y` and a morphism `f : Y ⟶ X`, the charts over
-affine opens of `Y` mapping into affine opens of `X` suffice to test equality of morphisms out of
-the glued scheme (`AlgebraicGeometry.Scheme.Cover.RelativeGluingData.hom_ext_of_affinePairs`).
+For a gluing over the directed affine cover of $`Y` and a morphism $`f : Y \longrightarrow X`, the
+charts over affine opens of $`Y` mapping into affine opens of $`X` suffice to test equality of
+morphisms out of the glued scheme
+({forward}`AlgebraicGeometry.Scheme.Cover.RelativeGluingData.hom_ext_of_affinePairs`).
 
 ## References
 
@@ -52,8 +57,8 @@ theorem toBase_mem (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P]
   rw [Iso.refl_hom, Category.comp_id]
   exact H.isoPullback_hom_snd
 
-/-- Test equality of maps out of a relatively glued scheme over `Y` on charts whose
-base opens map into affine opens of `X`. These base opens form a basis of `Y`. -/
+/-- Test equality of maps out of a relatively glued scheme over {lean}`Y` on charts whose
+base opens map into affine opens of {lean}`X`. These base opens form a basis of {lean}`Y`. -/
 theorem hom_ext_of_affinePairs {X Y : Scheme.{u}} (d : Y.directedAffineCover.RelativeGluingData)
     (f : Y ⟶ X) {Z : Scheme.{u}} {a b : d.glued ⟶ Z}
     (h : ∀ (V : Y.affineOpens) (U : X.affineOpens), V.val ≤ f ⁻¹ᵁ U.val →

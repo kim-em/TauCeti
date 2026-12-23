@@ -8,57 +8,65 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Parameter
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norms of the Tate coordinates and the reduction strata
 
-Let `K` be a complete non-archimedean normed field and `q ∈ Kˣ` with `‖q‖ < 1`. Modulo `q`, the
-Tate equation `y² + xy = x³ + a₄(q) x + a₆(q)` is the nodal cubic `y² + xy = x³`, whose singular
-point is the origin and whose nonsingular points are parametrised by
-`u ↦ (u / (1 - u)², u² / (1 - u)³)` for `u ≠ 0, 1`. This file shows that the Tate coordinates
-`X(u)` and `Y(u)` are this parametrisation up to an error of norm at most
-`max (‖q‖ ‖u‖) (‖q‖ / ‖u‖)` throughout the annulus `‖q‖ < ‖u‖ < ‖q‖⁻¹`; on the unit circle the
-error has norm at most `‖q‖` and is Lipschitz with constant `‖q‖`.
+Let $`K` be a complete non-archimedean normed field and $`q \in K^x` with $`\|q\| < 1`. Modulo $`q`,
+the Tate equation $`y^2 + xy = x^3 + a_4(q) x + a_6(q)` is the nodal cubic $`y^2 + xy = x^3`, whose
+singular point is the origin and whose nonsingular points are parametrised by
+$`u \mapsto (u / (1 - u)^2, u^2 / (1 - u)^3)` for $`u \ne 0, 1`. This file shows that the Tate
+coordinates $`X(u)` and $`Y(u)` are this parametrisation up to an error of norm at most
+$`\max (\|q\| \|u\|) (\|q\| / \|u\|)` throughout the annulus $`\|q\| < \|u\| < \|q\|^{-1}`; on the
+unit circle the error has norm at most $`\|q\|` and is Lipschitz with constant $`\|q\|`.
 
-Consequently the representative `u` of a class in `Kˣ ⧸ q^ℤ` in the fundamental annulus
-`‖q‖ < ‖u‖ ≤ 1` determines the reduction behaviour of its Tate coordinates:
+Consequently the representative $`u` of a class in $`K^x / q^{\mathbb{Z}}` in the fundamental
+annulus $`\|q\| < \|u\| \le 1` determines the reduction behaviour of its Tate coordinates:
 
-* if `‖1 - u‖ < 1` and `u ≠ 1`, then `‖X(u)‖ = ‖1 - u‖⁻² > 1`, so `X(u)` has a pole modulo the
-  maximal ideal and the corresponding point lies in the kernel of reduction;
-* if `‖u‖ = ‖1 - u‖ = 1`, then `X(u)` and `Y(u)` are integral and `‖X(u) + Y(u)‖ = 1`, so the
-  point reduces to a nonsingular point of the nodal cubic;
-* if `‖u‖ < 1`, then `‖X(u)‖ < 1` and `‖Y(u)‖ < 1`, so the point reduces to the node.
+* if $`\|1 - u\| < 1` and $`u \ne 1`, then $`\|X(u)\| = \|1 - u\|^{-2} > 1`, so $`X(u)` has a pole
+  modulo the maximal ideal and the corresponding point lies in the kernel of reduction;
+* if $`\|u\| = \|1 - u\| = 1`, then $`X(u)` and $`Y(u)` are integral and $`\|X(u) + Y(u)\| = 1`, so
+  the point reduces to a nonsingular point of the nodal cubic;
+* if $`\|u\| < 1`, then $`\|X(u)\| < 1` and $`\|Y(u)\| < 1`, so the point reduces to the node.
 
 For a nonidentity class this gives the characterisations
-`one_lt_norm_tateQuotientCoordinates_fst_iff` and
-`norm_tateQuotientCoordinates_fst_lt_one_and_snd_lt_one_iff`; the middle stratum is the
-complement of the other two. The statements are in terms of norms, so neither a discrete value
-group nor any restriction on the characteristic is needed.
+{forward (full := TauCeti.one_lt_norm_tateQuotientCoordinates_fst_iff)}`one_lt_norm_tateQuotientCoordinates_fst_iff`
+and
+{forward (full := TauCeti.norm_tateQuotientCoordinates_fst_lt_one_and_snd_lt_one_iff)}`norm_tateQuotientCoordinates_fst_lt_one_and_snd_lt_one_iff`;
+the middle stratum is the complement of the other two. The statements are in terms of norms, so
+neither a discrete value group nor any restriction on the characteristic is needed.
 
 ## Main results
 
-* `TauCeti.norm_tateUniformizationX_sub_le`, `TauCeti.norm_tateUniformizationY_sub_le`: the
-  Tate coordinates are the nodal parametrisation up to `max (‖q‖ ‖u‖) (‖q‖ / ‖u‖)`.
-* `TauCeti.norm_tateUniformizationX_sub_sub_le`, `TauCeti.norm_tateUniformizationY_sub_sub_le`:
-  on the unit circle the differences between the Tate coordinates and the nodal parametrisation
-  are Lipschitz with constant `‖q‖`.
-* `TauCeti.norm_tateUniformizationX_of_norm_one_sub_lt_one`: `‖X(u)‖ = ‖1 - u‖⁻²` near `u = 1`.
-* `TauCeti.norm_tateUniformizationX_eq_one`, `TauCeti.norm_tateUniformizationY_eq_one`:
-  `‖X(u)‖ = ‖Y(u)‖ = 1` when `‖u‖ = ‖1 - u‖ = 1`.
-* `TauCeti.norm_tateUniformizationX_add_tateUniformizationY`: `‖X(u) + Y(u)‖ = 1` when
-  `‖u‖ = ‖1 - u‖ = 1`.
-* `TauCeti.norm_tateUniformizationX_le_max`, `TauCeti.norm_tateUniformizationY_le_max`: both
-  coordinates are small on the strict annulus `‖q‖ < ‖u‖ < 1`.
-* `TauCeti.one_lt_norm_tateQuotientCoordinates_fst_iff`: a nonidentity class has first coordinate
-  of norm above one exactly when it has a representative in `1 + 𝔪`.
-* `TauCeti.norm_tateQuotientCoordinates_fst_lt_one_and_snd_lt_one_iff`: a nonidentity class has
-  both coordinates in the maximal ideal exactly when it has a representative in the strict
+* {forward}`TauCeti.norm_tateUniformizationX_sub_le`,
+  {forward}`TauCeti.norm_tateUniformizationY_sub_le`: the Tate coordinates are the nodal
+  parametrisation up to $`\max (\|q\| \|u\|) (\|q\| / \|u\|)`.
+* {forward}`TauCeti.norm_tateUniformizationX_sub_sub_le`,
+  {forward}`TauCeti.norm_tateUniformizationY_sub_sub_le`: on the unit circle the differences between
+  the Tate coordinates and the nodal parametrisation are Lipschitz with constant $`\|q\|`.
+* {forward}`TauCeti.norm_tateUniformizationX_of_norm_one_sub_lt_one`: $`\|X(u)\| = \|1 - u\|^{-2}`
+  near $`u = 1`.
+* {forward}`TauCeti.norm_tateUniformizationX_eq_one`,
+  {forward}`TauCeti.norm_tateUniformizationY_eq_one`: $`\|X(u)\| = \|Y(u)\| = 1` when
+  $`\|u\| = \|1 - u\| = 1`.
+* {forward}`TauCeti.norm_tateUniformizationX_add_tateUniformizationY`: $`\|X(u) + Y(u)\| = 1` when
+  $`\|u\| = \|1 - u\| = 1`.
+* {forward}`TauCeti.norm_tateUniformizationX_le_max`,
+  {forward}`TauCeti.norm_tateUniformizationY_le_max`: both coordinates are small on the strict
+  annulus $`\|q\| < \|u\| < 1`.
+* {forward}`TauCeti.one_lt_norm_tateQuotientCoordinates_fst_iff`: a nonidentity class has first
+  coordinate of norm above one exactly when it has a representative in $`1 + \mathfrak{m}`.
+* {forward}`TauCeti.norm_tateQuotientCoordinates_fst_lt_one_and_snd_lt_one_iff`: a nonidentity class
+  has both coordinates in the maximal ideal exactly when it has a representative in the strict
   annulus.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3–V.4.
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3–V.4.
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
 -/
 
 public section
@@ -67,8 +75,9 @@ namespace TauCeti
 
 variable {K : Type*} [NormedField K]
 
-/-- The hypotheses `‖q‖ < ‖u‖ < ‖q‖⁻¹` of the annulus estimates, unpacked: both one-sided series
-are evaluated inside the open unit disc, `‖q‖ < 1`, and `‖q‖` is at most the error bound. -/
+/-- The hypotheses $`\|q\| < \|u\| < \|q\|^{-1}` of the annulus estimates, unpacked: both one-sided
+series are evaluated inside the open unit disc, $`\|q\| < 1`, and $`\|q\|` is at most the error
+bound. -/
 private theorem annulus_bounds {q u : Kˣ} (hqu : ‖(q : K)‖ < ‖(u : K)‖)
     (huq : ‖(u : K)‖ < ‖(q : K)‖⁻¹) :
     ‖(q : K) * u‖ < 1 ∧ ‖(q : K) * (u : K)⁻¹‖ < 1 ∧ ‖(q : K)‖ < 1 ∧
@@ -86,10 +95,10 @@ private theorem annulus_bounds {q u : Kˣ} (hqu : ‖(q : K)‖ < ‖(u : K)‖)
 
 variable [CompleteSpace K] [IsUltrametricDist K]
 
-/-- **The first Tate coordinate is the nodal parametrisation up to a small error.** On the
-annulus `‖q‖ < ‖u‖ < ‖q‖⁻¹`, `X(u)` differs from `u / (1 - u)²` by at most
-`max (‖q‖ ‖u‖) (‖q‖ / ‖u‖)`. At `u = 1` the central term `u / (1 - u)²` is the totalised value
-zero. -/
+/-- *The first Tate coordinate is the nodal parametrisation up to a small error.* On the annulus
+$`\|q\| < \|u\| < \|q\|^{-1}`, $`X(u)` differs from $`u / (1 - u)^2` by at most
+$`\max (\|q\| \|u\|) (\|q\| / \|u\|)`. At $`u = 1` the central term $`u / (1 - u)^2` is the
+totalised value zero. -/
 theorem norm_tateUniformizationX_sub_le (q u : Kˣ) (hqu : ‖(q : K)‖ < ‖(u : K)‖)
     (huq : ‖(u : K)‖ < ‖(q : K)‖⁻¹) :
     ‖tateUniformizationX q u - u / (1 - u) ^ 2‖ ≤
@@ -111,9 +120,9 @@ theorem norm_tateUniformizationX_sub_le (q u : Kˣ) (hqu : ‖(q : K)‖ < ‖(u
     rw [max_self]
     exact (norm_divisorSumAt_le 1 hq).trans hqB
 
-/-- **The second Tate coordinate is the nodal parametrisation up to a small error.** On the
-annulus `‖q‖ < ‖u‖ < ‖q‖⁻¹`, `Y(u)` differs from `u² / (1 - u)³` by at most
-`max (‖q‖ ‖u‖) (‖q‖ / ‖u‖)`. -/
+/-- *The second Tate coordinate is the nodal parametrisation up to a small error.* On the
+annulus $`\|q\| < \|u\| < \|q\|^{-1}`, $`Y(u)` differs from $`u^2 / (1 - u)^3` by at most
+$`\max (\|q\| \|u\|) (\|q\| / \|u\|)`. -/
 theorem norm_tateUniformizationY_sub_le (q u : Kˣ) (hqu : ‖(q : K)‖ < ‖(u : K)‖)
     (huq : ‖(u : K)‖ < ‖(q : K)‖⁻¹) :
     ‖tateUniformizationY q u - (u : K) ^ 2 / (1 - u) ^ 3‖ ≤
@@ -136,8 +145,8 @@ theorem norm_tateUniformizationY_sub_le (q u : Kˣ) (hqu : ‖(q : K)‖ < ‖(u
     exact le_max_right _ _
   · exact (norm_divisorSumAt_le 1 hq).trans hqB
 
-/-- On the unit circle the first Tate coordinate is `u / (1 - u)²` up to an error of norm at
-most `‖q‖`. -/
+/-- On the unit circle the first Tate coordinate is $`u / (1 - u)^2` up to an error of norm at
+most $`\|q\|`. -/
 theorem norm_tateUniformizationX_sub_le_of_norm_eq_one (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hu : ‖(u : K)‖ = 1) : ‖tateUniformizationX q u - u / (1 - u) ^ 2‖ ≤ ‖(q : K)‖ := by
   have huq : ‖(u : K)‖ < ‖(q : K)‖⁻¹ := by
@@ -145,8 +154,8 @@ theorem norm_tateUniformizationX_sub_le_of_norm_eq_one (q u : Kˣ) (hq : ‖(q :
     exact (one_lt_inv₀ (norm_pos_iff.mpr q.ne_zero)).mpr hq
   simpa [hu] using norm_tateUniformizationX_sub_le q u (by rwa [hu]) huq
 
-/-- On the unit circle the second Tate coordinate is `u² / (1 - u)³` up to an error of norm at
-most `‖q‖`. -/
+/-- On the unit circle the second Tate coordinate is $`u^2 / (1 - u)^3` up to an error of norm at
+most $`\|q\|`. -/
 theorem norm_tateUniformizationY_sub_le_of_norm_eq_one (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hu : ‖(u : K)‖ = 1) :
     ‖tateUniformizationY q u - (u : K) ^ 2 / (1 - u) ^ 3‖ ≤ ‖(q : K)‖ := by
@@ -155,8 +164,8 @@ theorem norm_tateUniformizationY_sub_le_of_norm_eq_one (q u : Kˣ) (hq : ‖(q :
     exact (one_lt_inv₀ (norm_pos_iff.mpr q.ne_zero)).mpr hq
   simpa [hu] using norm_tateUniformizationY_sub_le q u (by rwa [hu]) huq
 
-/-- **The first Tate coordinate is the nodal parametrisation up to a `‖q‖`-Lipschitz error.** On
-the unit circle, `u ↦ X(u) - u / (1 - u)²` is Lipschitz with constant `‖q‖`. -/
+/-- *The first Tate coordinate is the nodal parametrisation up to a $`\|q\|`-Lipschitz error.* On
+the unit circle, $`u \mapsto X(u) - u / (1 - u)^2` is Lipschitz with constant $`\|q\|`. -/
 theorem norm_tateUniformizationX_sub_sub_le (q u u' : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hu : ‖(u : K)‖ = 1) (hu' : ‖(u' : K)‖ = 1) :
     ‖(tateUniformizationX q u - u / (1 - u) ^ 2) -
@@ -170,8 +179,8 @@ theorem norm_tateUniformizationX_sub_sub_le (q u u' : Kˣ) (hq : ‖(q : K)‖ <
     (summable_tateUniformizationX_nat _ hq _) (summable_tateUniformizationX_nat _ hq _)
     (summable_tateUniformizationX_nat _ hq _) (summable_tateUniformizationX_nat _ hq _)
 
-/-- **The second Tate coordinate is the nodal parametrisation up to a `‖q‖`-Lipschitz error.** On
-the unit circle, `u ↦ Y(u) - u² / (1 - u)³` is Lipschitz with constant `‖q‖`. -/
+/-- *The second Tate coordinate is the nodal parametrisation up to a $`\|q\|`-Lipschitz error.* On
+the unit circle, $`u \mapsto Y(u) - u^2 / (1 - u)^3` is Lipschitz with constant $`\|q\|`. -/
 theorem norm_tateUniformizationY_sub_sub_le (q u u' : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hu : ‖(u : K)‖ = 1) (hu' : ‖(u' : K)‖ = 1) :
     ‖(tateUniformizationY q u - (u : K) ^ 2 / (1 - u) ^ 3) -
@@ -190,8 +199,8 @@ theorem norm_tateUniformizationY_sub_sub_le (q u u' : Kˣ) (hq : ‖(q : K)‖ <
     (summable_tateUniformizationY_nat _ hq _) (summable_tateUniformizationY_nat _ hq _)
     (summable_tateUniformizationY_nat_neg _ hq _) (summable_tateUniformizationY_nat_neg _ hq _)
 
-/-- **Points near the identity: the kernel of reduction.** If `‖1 - u‖ < 1` and `u ≠ 1`, then
-`‖X(u)‖ = ‖1 - u‖⁻²`, which exceeds one. -/
+/-- *Points near the identity: the kernel of reduction.* If $`\|1 - u\| < 1` and $`u \ne 1`, then
+$`\|X(u)\| = \|1 - u\|^{-2}`, which exceeds one. -/
 theorem norm_tateUniformizationX_of_norm_one_sub_lt_one (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hu : (u : K) ≠ 1) (h : ‖1 - (u : K)‖ < 1) :
     ‖tateUniformizationX q u‖ = (‖1 - (u : K)‖ ^ 2)⁻¹ := by
@@ -209,8 +218,8 @@ theorem norm_tateUniformizationX_of_norm_one_sub_lt_one (q u : Kˣ) (hq : ‖(q 
       (one_le_inv₀ (by positivity)).mpr (pow_le_one₀ hd.le h.le)
     _ = _ := hmain.symm
 
-/-- **Points with nonsingular reduction have a unit first coordinate.** If `‖u‖ = ‖1 - u‖ = 1`,
-then `‖X(u)‖ = 1`. -/
+/-- *Points with nonsingular reduction have a unit first coordinate.* If $`\|u\| = \|1 - u\| = 1`,
+then $`\|X(u)\| = 1`. -/
 theorem norm_tateUniformizationX_eq_one (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hu : ‖(u : K)‖ = 1) (h : ‖1 - (u : K)‖ = 1) : ‖tateUniformizationX q u‖ = 1 := by
   have hmain : ‖(u : K) / (1 - u) ^ 2‖ = 1 := by rw [norm_div, norm_pow, hu, h, one_pow, div_one]
@@ -219,8 +228,8 @@ theorem norm_tateUniformizationX_eq_one (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
   rw [norm_sub_rev, hmain]
   exact (norm_tateUniformizationX_sub_le_of_norm_eq_one q u hq hu).trans_lt hq
 
-/-- **Points with nonsingular reduction have a unit second coordinate.** If `‖u‖ = ‖1 - u‖ = 1`,
-then `‖Y(u)‖ = 1`. -/
+/-- *Points with nonsingular reduction have a unit second coordinate.* If $`\|u\| = \|1 - u\| = 1`,
+then $`\|Y(u)\| = 1`. -/
 theorem norm_tateUniformizationY_eq_one (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hu : ‖(u : K)‖ = 1) (h : ‖1 - (u : K)‖ = 1) : ‖tateUniformizationY q u‖ = 1 := by
   have hmain : ‖(u : K) ^ 2 / (1 - u) ^ 3‖ = 1 := by
@@ -230,8 +239,8 @@ theorem norm_tateUniformizationY_eq_one (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
   rw [norm_sub_rev, hmain]
   exact (norm_tateUniformizationY_sub_le_of_norm_eq_one q u hq hu).trans_lt hq
 
-/-- **Points with nonsingular reduction avoid the node.** If `‖u‖ = ‖1 - u‖ = 1`, then
-`‖X(u) + Y(u)‖ = 1`, so the coordinates do not both lie in the maximal ideal. -/
+/-- *Points with nonsingular reduction avoid the node.* If $`\|u\| = \|1 - u\| = 1`, then
+$`\|X(u) + Y(u)\| = 1`, so the coordinates do not both lie in the maximal ideal. -/
 theorem norm_tateUniformizationX_add_tateUniformizationY (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hu : ‖(u : K)‖ = 1) (h : ‖1 - (u : K)‖ = 1) :
     ‖tateUniformizationX q u + tateUniformizationY q u‖ = 1 := by
@@ -243,8 +252,8 @@ theorem norm_tateUniformizationX_add_tateUniformizationY (q u : Kˣ) (hq : ‖(q
     (norm_tateUniformizationX_sub_le_of_norm_eq_one q u hq hu)
     (norm_tateUniformizationY_sub_le_of_norm_eq_one q u hq hu))).trans_lt hq
 
-/-- **Points reducing to the node: the first coordinate.** On the strict annulus
-`‖q‖ < ‖u‖ < 1`, `‖X(u)‖ ≤ max ‖u‖ (‖q‖ / ‖u‖) < 1`. -/
+/-- *Points reducing to the node: the first coordinate.* On the strict annulus
+$`\|q\| < \|u\| < 1`, $`\|X(u)\| \le \max \|u\| (\|q\| / \|u\|) < 1`. -/
 theorem norm_tateUniformizationX_le_max (q u : Kˣ) (hqu : ‖(q : K)‖ < ‖(u : K)‖)
     (hu : ‖(u : K)‖ < 1) :
     ‖tateUniformizationX q u‖ ≤ max ‖(u : K)‖ (‖(q : K)‖ / ‖(u : K)‖) := by
@@ -256,8 +265,8 @@ theorem norm_tateUniformizationX_le_max (q u : Kˣ) (hqu : ‖(q : K)‖ < ‖(u
     ((norm_tateUniformizationX_sub_le q u hqu huq).trans (max_le_max_right _ ?_))
   exact mul_le_of_le_one_left (norm_nonneg _) hq.le
 
-/-- **Points reducing to the node: the second coordinate.** On the strict annulus
-`‖q‖ < ‖u‖ < 1`, `‖Y(u)‖ ≤ max ‖u‖ (‖q‖ / ‖u‖) < 1`. -/
+/-- *Points reducing to the node: the second coordinate.* On the strict annulus
+$`\|q\| < \|u\| < 1`, $`\|Y(u)\| \le \max \|u\| (\|q\| / \|u\|) < 1`. -/
 theorem norm_tateUniformizationY_le_max (q u : Kˣ) (hqu : ‖(q : K)‖ < ‖(u : K)‖)
     (hu : ‖(u : K)‖ < 1) :
     ‖tateUniformizationY q u‖ ≤ max ‖(u : K)‖ (‖(q : K)‖ / ‖(u : K)‖) := by
@@ -270,8 +279,9 @@ theorem norm_tateUniformizationY_le_max (q u : Kˣ) (hqu : ‖(q : K)‖ < ‖(u
     exact pow_le_of_le_one (norm_nonneg _) hu.le two_ne_zero
   · exact mul_le_of_le_one_left (norm_nonneg _) hq.le
 
-/-- **The kernel-of-reduction stratum.** The first Tate coordinate of a nonidentity class in
-`Kˣ ⧸ q^ℤ` has norm above one exactly when the class has a representative in `1 + 𝔪`. -/
+/-- *The kernel-of-reduction stratum.* The first Tate coordinate of a nonidentity class in
+$`K^x / q^{\mathbb{Z}}` has norm above one exactly when the class has a representative in
+$`1 + \mathfrak{m}`. -/
 theorem one_lt_norm_tateQuotientCoordinates_fst_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {x : Kˣ ⧸ Subgroup.zpowers q} (hx : x ≠ 1) :
     1 < ‖(tateQuotientCoordinates q x).1‖ ↔
@@ -294,9 +304,9 @@ theorem one_lt_norm_tateQuotientCoordinates_fst_iff (q : Kˣ) (hq : ‖(q : K)�
     have hd : 0 < ‖1 - (u : K)‖ := norm_pos_iff.mpr (sub_ne_zero.mpr hu1.symm)
     exact (one_lt_inv₀ (by positivity)).mpr (pow_lt_one₀ hd.le hu two_ne_zero)
 
-/-- **The node stratum.** Both Tate coordinates of a nonidentity class in `Kˣ ⧸ q^ℤ` lie in the
-maximal ideal exactly when the class has a representative in the strict annulus
-`‖q‖ < ‖u‖ < 1`. -/
+/-- *The node stratum.* Both Tate coordinates of a nonidentity class in $`K^x / q^{\mathbb{Z}}` lie
+in the maximal ideal exactly when the class has a representative in the strict annulus
+$`\|q\| < \|u\| < 1`. -/
 theorem norm_tateQuotientCoordinates_fst_lt_one_and_snd_lt_one_iff (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) {x : Kˣ ⧸ Subgroup.zpowers q} (hx : x ≠ 1) :
     ‖(tateQuotientCoordinates q x).1‖ < 1 ∧ ‖(tateQuotientCoordinates q x).2‖ < 1 ↔

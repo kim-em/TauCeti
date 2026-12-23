@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.FiniteEtale.Fiber
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Limits
 public import TauCeti.AlgebraicGeometry.Pullback.SpecMap
 public import TauCeti.RingTheory.Etale.LocallySplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale morphisms split étale locally
@@ -20,21 +23,22 @@ coordinate ring. Thus it includes the scheme structures, not just the underlying
 The empty cover is allowed, and no Noetherian hypothesis is needed.
 
 The proof uses the affine comparison for finite étale schemes and the affine neighbourhood
-splitting theorem `TauCeti.Algebra.Etale.exists_isFiniteSplit_etaleNeighborhood`.
+splitting theorem {name}`TauCeti.Algebra.Etale.exists_isFiniteSplit_etaleNeighborhood`.
 
-Over an affine scheme `Spec A`, the spectrum of the product `ι → A` of finitely many copies of
-`A` is the trivial cover with fibre `ι` (`TauCeti.FiniteEtaleScheme.ofHomSpecAlgebraMapPiIso`,
-in `TauCeti.AlgebraicGeometry.FiniteEtale.Limits`). In these terms the splitting says that
-every finite étale `S`-scheme becomes a trivial cover after base change to an affine étale
-neighbourhood of any point (`TauCeti.FiniteEtaleScheme.exists_pullback_iso_trivialCover`).
+Over an affine scheme $`\operatorname{Spec} A`, the spectrum of the product $`\iota \to A` of
+finitely many copies of $`A` is the trivial cover with fibre $`\iota`
+({name}`TauCeti.FiniteEtaleScheme.ofHomSpecAlgebraMapPiIso`, in
+{module}`TauCeti.AlgebraicGeometry.FiniteEtale.Limits`). In these terms the splitting says that
+every finite étale $`S`-scheme becomes a trivial cover after base change to an affine étale
+neighbourhood of any point ({forward}`TauCeti.FiniteEtaleScheme.exists_pullback_iso_trivialCover`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_split_etaleLocally`: a finite étale morphism is, over an
-  affine étale neighbourhood of any point, the spectrum of a finite product of copies of the
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_split_etaleLocally`: a finite étale morphism is,
+  over an affine étale neighbourhood of any point, the spectrum of a finite product of copies of the
   neighbourhood's coordinate ring.
-* `TauCeti.FiniteEtaleScheme.exists_pullback_iso_trivialCover`: every finite étale `S`-scheme is
-  étale locally a trivial cover.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_pullback_iso_trivialCover`: every finite étale
+  $`S`-scheme is étale locally a trivial cover.
 
 ## References
 
@@ -52,7 +56,7 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 /-- A finite étale morphism is a finite disjoint union of copies of the base after passage to
 an affine étale neighbourhood of any given base point. The splitting is over that neighbourhood,
-and `g a = s` guarantees that the neighbourhood contains a point over the prescribed point. -/
+and $`g(a) = s` guarantees that the neighbourhood contains a point over the prescribed point. -/
 @[stacks 04HN]
 theorem exists_split_etaleLocally {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f] [Etale f]
     (s : S) :
@@ -93,8 +97,8 @@ end AlgebraicGeometry.Scheme.Hom
 
 namespace TauCeti.FiniteEtaleScheme
 
-/-- **Finite étale schemes are étale locally trivial.** Every finite étale `S`-scheme becomes a
-trivial cover after base change to an affine étale neighbourhood of any given point of `S`. -/
+/-- *Finite étale schemes are étale locally trivial.* Every finite étale {lean}`S`-scheme becomes a
+trivial cover after base change to an affine étale neighbourhood of any given point of {lean}`S`. -/
 @[stacks 04HN]
 theorem exists_pullback_iso_trivialCover {S : Scheme.{u}} (X : FiniteEtaleScheme S) (s : S) :
     ∃ (A : CommRingCat.{u}) (g : Spec A ⟶ S), Etale g ∧ ∃ a : Spec A, g a = s ∧

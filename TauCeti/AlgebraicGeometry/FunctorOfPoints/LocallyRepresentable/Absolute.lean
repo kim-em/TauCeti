@@ -8,21 +8,26 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Equivalence
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.LocallyRepresentable.Basic
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Zariski.Absolute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute FOP schemes
 
-Transporting the relative FOP schemes over `ULift ℤ` along the absolute Zariski site
-(`TauCeti.CommAlgCat.zariskiTopologyAbsolute`, `TauCeti.CommAlgCat.sheafEquivalenceAbsolute`)
-gives the absolute FOP schemes. No locally ringed space or terminal scheme is involved.
+Transporting the relative FOP schemes over {lean}`ULift ℤ` along the absolute Zariski site
+({name}`TauCeti.CommAlgCat.zariskiTopologyAbsolute`,
+{name}`TauCeti.CommAlgCat.sheafEquivalenceAbsolute`) gives the absolute FOP schemes. No locally
+ringed space or terminal scheme is involved.
 
 ## Main definitions
 
-* `TauCeti.FunctorOfPoints.IsLocallyRepresentableAbsolute`: a Zariski sheaf on
-  `CommRingCat.{u}ᵒᵖ` whose transport to `ULift ℤ`-algebras is a FOP scheme.
-* `TauCeti.FunctorOfPoints.LocallyRepresentableAbsolute`: the category of absolute FOP schemes.
-* `TauCeti.FunctorOfPoints.locallyRepresentableEquivalenceAbsolute`: FOP schemes over `ULift ℤ`
-  are equivalent to absolute FOP schemes.
+* {forward}`TauCeti.FunctorOfPoints.IsLocallyRepresentableAbsolute`: a Zariski sheaf on
+  {forward_lean}`CommRingCat.{u}ᵒᵖ` whose transport to {lean}`ULift ℤ`-algebras is a FOP scheme.
+* {forward}`TauCeti.FunctorOfPoints.LocallyRepresentableAbsolute`: the category of absolute FOP
+  schemes.
+* {forward}`TauCeti.FunctorOfPoints.locallyRepresentableEquivalenceAbsolute`: FOP schemes over
+  {lean}`ULift ℤ` are equivalent to absolute FOP schemes.
 -/
 
 public section
@@ -36,15 +41,15 @@ namespace TauCeti.FunctorOfPoints
 
 open TauCeti.CommAlgCat
 
-/-- A Zariski sheaf on `CommRingCat.{u}ᵒᵖ` is an absolute FOP scheme when its transport to
-`ULift ℤ`-algebras is a FOP scheme. -/
+/-- A Zariski sheaf on {lean}`CommRingCat.{u}ᵒᵖ` is an absolute FOP scheme when its transport to
+{lean}`ULift ℤ`-algebras is a FOP scheme. -/
 def IsLocallyRepresentableAbsolute : ObjectProperty (Sheaf zariskiTopologyAbsolute.{u} (Type u)) :=
   ObjectProperty.inverseImage
     (fun F : Sheaf (zariskiTopology (ULift.{u} ℤ)) (Type u) ↦ IsLocallyRepresentable F.obj)
     sheafEquivalenceAbsolute.inverse
 
 /-- An absolute Zariski sheaf is a FOP scheme when its precomposition with
-`CommAlgCat (ULift ℤ) ≌ CommRingCat` is a FOP scheme over `ULift ℤ`. -/
+{lean}`CommAlgCat (ULift ℤ) ≌ CommRingCat` is a FOP scheme over {lean}`ULift ℤ`. -/
 lemma isLocallyRepresentableAbsolute_iff (F : Sheaf zariskiTopologyAbsolute.{u} (Type u)) :
     IsLocallyRepresentableAbsolute F ↔
       IsLocallyRepresentable (intEquivalence.op.functor.op ⋙ F.obj) := by
@@ -58,7 +63,7 @@ abbrev LocallyRepresentableAbsolute :=
 instance : IsLocallyRepresentableAbsolute.{u}.IsClosedUnderIsomorphisms :=
   inferInstanceAs (ObjectProperty.inverseImage _ _).IsClosedUnderIsomorphisms
 
-/-- FOP schemes over `ULift ℤ` are equivalent to absolute FOP schemes. -/
+/-- FOP schemes over {lean}`ULift ℤ` are equivalent to absolute FOP schemes. -/
 noncomputable def locallyRepresentableEquivalenceAbsolute :
     LocallyRepresentable (ULift.{u} ℤ) ≌ LocallyRepresentableAbsolute.{u} :=
   sheafEquivalenceAbsolute.congrFullSubcategory <| by
@@ -67,7 +72,7 @@ noncomputable def locallyRepresentableEquivalenceAbsolute :
       (fun F : Sheaf (zariskiTopology (ULift.{u} ℤ)) (Type u) ↦ IsLocallyRepresentable F.obj)
       (sheafEquivalenceAbsolute.unitIso.app F)).symm
 
-/-- The transport of a FOP scheme over `ULift ℤ` has the transported underlying sheaf. -/
+/-- The transport of a FOP scheme over {lean}`ULift ℤ` has the transported underlying sheaf. -/
 @[simp]
 lemma locallyRepresentableEquivalenceAbsolute_functor_obj_obj
     (X : LocallyRepresentable (ULift.{u} ℤ)) :
@@ -75,7 +80,8 @@ lemma locallyRepresentableEquivalenceAbsolute_functor_obj_obj
       sheafEquivalenceAbsolute.functor.obj X.obj :=
   (rfl)
 
-/-- The transport of an absolute FOP scheme to `ULift ℤ` has the transported underlying sheaf. -/
+/-- The transport of an absolute FOP scheme to {lean}`ULift ℤ` has the transported underlying sheaf.
+-/
 @[simp]
 lemma locallyRepresentableEquivalenceAbsolute_inverse_obj_obj
     (X : LocallyRepresentableAbsolute.{u}) :

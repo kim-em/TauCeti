@@ -15,53 +15,61 @@ import TauCeti.Analysis.SpecificLimits.Normed
 import TauCeti.Data.Int.MulPred
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lines through three points of the Tate curve
 
-Let `K` be a complete non-archimedean field and `q ∈ Kˣ` with `‖q‖ < 1`. Multiplied by the cube
-of the theta function `θ` of the Tate curve, the second Tate coordinate becomes an entire
-Laurent series: `θ(u)³ (Y(u) - s₁(q))` is a convergent Laurent series on all of `Kˣ ∖ q^ℤ`, whose
-coefficients satisfy the degree-three quasi-periodicity recurrence `a(n + 3) = -qⁿ a(n)`
-(`TauCeti.exists_hasSum_tateTheta_pow_three_mul_tateUniformizationY`). So do the coefficients of
-`θ(u)³`, of `θ(u)³ (X(u) + 2 s₁(q))`, and of `θ(a⁻¹ u) θ(b⁻¹ u) θ(a b u)` for all units `a, b`.
-The first three are linearly independent, because `X` and `Y` have poles of orders two and
-three at `u = 1`, so they span the three-dimensional space of solutions. This gives the classical
-identity
+Let $`K` be a complete non-archimedean field and $`q \in K^x` with $`\|q\| < 1`. Multiplied by the
+cube of the theta function $`\theta` of the Tate curve, the second Tate coordinate becomes an entire
+Laurent series: $`\theta(u)^3 (Y(u) - s_1(q))` is a convergent Laurent series on all of
+$`K^x \setminus q^{\mathbb{Z}}`, whose coefficients satisfy the degree-three quasi-periodicity
+recurrence $`a(n + 3) = -q^n a(n)`
+({forward}`TauCeti.exists_hasSum_tateTheta_pow_three_mul_tateUniformizationY`). So do the
+coefficients of $`\theta(u)^3`, of $`\theta(u)^3 (X(u) + 2 s_1(q))`, and of
+$`\theta(a^{-1} u) \theta(b^{-1} u) \theta(a b u)` for all units $`a, b`. The first three are
+linearly independent, because $`X` and $`Y` have poles of orders two and three at $`u = 1`, so they
+span the three-dimensional space of solutions. This gives the classical identity
 
-`θ(a⁻¹ u) θ(b⁻¹ u) θ(a b u) = θ(u)³ (α + β X(u) + γ Y(u))`,  `γ ≠ 0`,
+$`\theta(a^{-1} u) \theta(b^{-1} u) \theta(a b u) = \theta(u)^3 (\alpha + \beta X(u) + \gamma Y(u))`,
+$`\gamma \ne 0`,
 
-for `a, b, a b ∉ q^ℤ` (`TauCeti.exists_tateTheta_mul_tateTheta_mul_tateTheta_eq`). Since the
-zeros of `θ` are the powers of `q`, the line `α + β x + γ y = 0` meets the image of `Kˣ ∖ q^ℤ`
-under the Tate coordinates exactly in the images of `a q^ℤ`, `b q^ℤ` and `(a b)⁻¹ q^ℤ`
-(`TauCeti.exists_tateUniformizationY_eq_iff`). These are the three points whose sum in the group
-law of the Tate curve is zero.
+for $`a, b, a b \notin q^{\mathbb{Z}}`
+({forward}`TauCeti.exists_tateTheta_mul_tateTheta_mul_tateTheta_eq`). Since the zeros of $`\theta`
+are the powers of $`q`, the line $`\alpha + \beta x + \gamma y = 0` meets the image of
+$`K^x \setminus q^{\mathbb{Z}}` under the Tate coordinates exactly in the images of
+$`a q^{\mathbb{Z}}`, $`b q^{\mathbb{Z}}` and $`(a b)^{-1} q^{\mathbb{Z}}`
+({forward}`TauCeti.exists_tateUniformizationY_eq_iff`). These are the three points whose sum in the
+group law of the Tate curve is zero.
 
 As for the first coordinate, the argument works at the level of Laurent coefficients, with no
 uniqueness theorem for Laurent expansions, and it applies to every complete non-archimedean
-absolute value, discrete or not, in every characteristic. The coefficients of `Y - s₁` are
-`(k (k - 1) / 2) / (1 - qᵏ)`, and the halved product `k (k - 1) / 2` is an integer, so no
-division by `2` takes place in `K`. The expansion on the unit circle is made for
-`(1 - u)³ (Y(u) - s₁(q))`.
+absolute value, discrete or not, in every characteristic. The coefficients of $`Y - s_1` are
+$`(k (k - 1) / 2) / (1 - q^k)`, and the halved product $`k(k - 1) / 2` is an integer, so no
+division by $`2` takes place in $`K`. The expansion on the unit circle is made for
+$`(1 - u)^3 (Y(u) - s_1(q))`.
 
 ## Main results
 
-* `TauCeti.exists_hasSum_tateTheta_pow_three_mul_tateUniformizationY`: the Laurent coefficients
-  of `θ(u)³ (Y(u) - s₁(q))` are quasi-periodic of degree three.
-* `TauCeti.exists_tateTheta_mul_tateTheta_mul_tateTheta_eq`:
-  `θ(a⁻¹ u) θ(b⁻¹ u) θ(a b u) = θ(u)³ (α + β X(u) + γ Y(u))` with `γ ≠ 0`.
-* `TauCeti.exists_tateUniformizationY_eq_iff`: the line through the images of `a`, `b` and
-  `(a b)⁻¹` meets the image of `Kˣ ∖ q^ℤ` only there.
-* `TauCeti.exists_tateQuotientCoordinates_snd_eq_iff`: the same on `Kˣ / q^ℤ`, for classes `x`,
-  `y` and `(x y)⁻¹`.
+* {forward}`TauCeti.exists_hasSum_tateTheta_pow_three_mul_tateUniformizationY`: the Laurent
+  coefficients of $`\theta(u)^3 (Y(u) - s_1(q))` are quasi-periodic of degree three.
+* {forward}`TauCeti.exists_tateTheta_mul_tateTheta_mul_tateTheta_eq`:
+  $`\theta(a^{-1} u) \theta(b^{-1} u) \theta(a b u) = \theta(u)^3 (\alpha + \beta X(u) + \gamma Y(u))`
+  with $`\gamma \ne 0`.
+* {forward}`TauCeti.exists_tateUniformizationY_eq_iff`: the line through the images of $`a`, $`b`
+  and $`(a b)^{-1}` meets the image of $`K^x \setminus q^{\mathbb{Z}}` only there.
+* {forward}`TauCeti.exists_tateQuotientCoordinates_snd_eq_iff`: the same on $`K^x / q^{\mathbb{Z}}`,
+  for classes $`x`, $`y` and $`(x y)^{-1}`.
 
 ## References
 
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
-* P. Roquette, *Analytic theory of elliptic functions over local fields*, Hamburger
+* P. Roquette, _Analytic theory of elliptic functions over local fields_, Hamburger
   Mathematische Einzelschriften (N.F.) 1, Vandenhoeck & Ruprecht (1970).
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, §V.3.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, §V.3.
 -/
 
 public section
@@ -70,11 +78,11 @@ namespace TauCeti
 
 variable {K : Type*} [NormedField K]
 
-/-! ### The Laurent coefficients of `θ³` -/
+/-! ### The Laurent coefficients of $`\theta^3` -/
 
 section Cube
 
-/-- The Laurent coefficients of `θ(a u) θ(b u) θ(c u)`. -/
+/-- The Laurent coefficients of $`\theta(a u) \theta(b u) \theta(c u)`. -/
 private noncomputable def tripleCoeff (q a b c : Kˣ) (n : ℤ) : K :=
   ∑' m, tateThetaCoeff q m * (a : K) ^ m * ∑' k, tateThetaCoeff q k * (b : K) ^ k *
     (tateThetaCoeff q (n - m - k) * (c : K) ^ (n - m - k))
@@ -85,7 +93,7 @@ private theorem tripleCoeff_mem (q a b c : Kˣ) :
     (tsum_mul_sub_mem_tateThetaCoefficients (tateThetaCoeff_mul_zpow_mem q b)
       (tateThetaCoeff_mul_zpow_mem q c))
 
-/-- The Laurent coefficients `s` of `θ³` satisfy `s(n + 3) = -qⁿ s(n)`. -/
+/-- The Laurent coefficients $`s` of $`\theta^3` satisfy $`s(n + 3) = -q^n s(n)`. -/
 private theorem tripleCoeff_one_mem (q : Kˣ) :
     tripleCoeff q 1 1 1 ∈ tateThetaCoefficients q (-1) 3 := by
   have h := tripleCoeff_mem q 1 1 1
@@ -117,8 +125,8 @@ private theorem hasSum_tripleCoeff_one (q u : Kˣ) (hq : ‖(q : K)‖ < 1) :
   simp only [one_mul]
   ring
 
-/-- `θ³` vanishes to order three at `u = 1`: the moments `∑ s(n)`, `∑ n s(n)` and
-`∑ (n (n - 1) / 2) s(n)` of its Laurent coefficients vanish. -/
+/-- $`\theta^3` vanishes to order three at $`u = 1`: the moments $`\sum s(n)`, $`\sum n s(n)` and
+$`\sum (n (n - 1) / 2) s(n)` of its Laurent coefficients vanish. -/
 private theorem tripleCoeff_one_moments (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     HasSum (tripleCoeff q 1 1 1) 0 ∧
       HasSum (fun n : ℤ ↦ (n : K) * tripleCoeff q 1 1 1 n) 0 ∧
@@ -141,29 +149,29 @@ private theorem tripleCoeff_one_moments (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
 
 end Cube
 
-/-! ### The Laurent coefficients of `θ³ (Y - s₁)` -/
+/-! ### The Laurent coefficients of $`\theta^3 (Y - s_1)` -/
 
 section YCoeff
 
-/-- The Laurent coefficient `(k (k - 1) / 2) / (1 - qᵏ)` of `Y - s₁` on the annulus
-`‖q‖ < ‖u‖ < 1`. -/
+/-- The Laurent coefficient $`(k (k - 1) / 2) / (1 - q^k)` of $`Y - s_1` on the annulus
+$`\|q\| < \|u\| < 1`. -/
 private noncomputable def yCoeff (q : Kˣ) (k : ℤ) : K :=
   ((k * (k - 1) / 2 : ℤ) : K) / (1 - (q : K) ^ k)
 
-/-- The Laurent coefficients of `u² / (1 - u)³` on the open unit disc. -/
+/-- The Laurent coefficients of $`u^2 / (1 - u)^3` on the open unit disc. -/
 private def nodeCoeff (k : ℤ) : ℤ := if 0 < k then k * (k - 1) / 2 else 0
 
-/-- The Laurent coefficients of `Y(u) - s₁(q) - u² / (1 - u)³` on the annulus
-`‖q‖ < ‖u‖ < ‖q‖⁻¹`. -/
+/-- The Laurent coefficients of $`Y(u) - s_1(q) - u^2 / (1 - u)^3` on the annulus
+$`\|q\| < \|u\| < \|q\|^{-1}`. -/
 private noncomputable def yTildeCoeff (q : Kˣ) (k : ℤ) : K := yCoeff q k - nodeCoeff k
 
-/-- The third difference of the Laurent coefficients of `Y - s₁`, which are the Laurent
-coefficients of `(1 - u)³ (Y(u) - s₁)`. -/
+/-- The third difference of the Laurent coefficients of $`Y - s_1`, which are the Laurent
+coefficients of $`(1 - u)^3 (Y(u) - s_1)`. -/
 private noncomputable def y3Coeff (q : Kˣ) (k : ℤ) : K :=
   yCoeff q k - 3 * yCoeff q (k - 1) + 3 * yCoeff q (k - 2) - yCoeff q (k - 3)
 
-/-- The third difference of the coefficients of `u² / (1 - u)³` is the coefficient sequence
-of `u²`. -/
+/-- The third difference of the coefficients of $`u^2 / (1 - u)^3` is the coefficient sequence
+of $`u^2`. -/
 private theorem nodeCoeff_third_difference (k : ℤ) :
     nodeCoeff k - 3 * nodeCoeff (k - 1) + 3 * nodeCoeff (k - 2) - nodeCoeff (k - 3) =
       if k = 2 then 1 else 0 := by
@@ -199,7 +207,8 @@ private theorem norm_yCoeff_le_one {q : Kˣ} (hq : ‖(q : K)‖ < 1) (k : ℤ) 
 
 variable [CompleteSpace K]
 
-/-- The expansion of `Y(u) - s₁(q) - u² / (1 - u)³` on the annulus `‖q‖ < ‖u‖ < ‖q‖⁻¹`. -/
+/-- The expansion of $`Y(u) - s_1(q) - u^2 / (1 - u)^3` on the annulus
+$`\|q\| < \|u\| < \|q\|^{-1}`. -/
 private theorem hasSum_yTildeCoeff (q u : Kˣ) (hq : ‖(q : K)‖ < 1) (hu₁ : ‖(q : K) * u‖ < 1)
     (hu₂ : ‖(q : K) * (u : K)⁻¹‖ < 1) :
     HasSum (fun k ↦ yTildeCoeff q k * (u : K) ^ k)
@@ -255,8 +264,8 @@ private theorem hasSum_yTildeCoeff (q u : Kˣ) (hq : ‖(q : K)‖ < 1) (hu₁ :
   convert h using 1
   ring
 
-/-- The expansion of `(1 - u)³ (Y(u) - s₁(q))` on `‖q‖ < ‖u‖ < ‖q‖⁻¹`, which includes the unit
-circle. -/
+/-- The expansion of $`(1 - u)^3 (Y(u) - s_1(q))` on $`\|q\| < \|u\| < \|q\|^{-1}`, which includes
+the unit circle. -/
 private theorem hasSum_y3Coeff (q u : Kˣ) (hq : ‖(q : K)‖ < 1) (hu₁ : ‖(q : K) * u‖ < 1)
     (hu₂ : ‖(q : K) * (u : K)⁻¹‖ < 1) (hu : (u : K) ≠ 1) :
     HasSum (fun k ↦ y3Coeff q k * (u : K) ^ k)
@@ -278,8 +287,8 @@ private theorem hasSum_y3Coeff (q u : Kˣ) (hq : ‖(q : K)‖ < 1) (hu₁ : ‖
     field_simp
     ring
 
-/-- The coefficients of `θ³ (Y - s₁)`: the Cauchy product of `(k (k - 1) / 2) / (1 - qᵏ)` with
-the coefficients of `θ³`. -/
+/-- The coefficients of $`\theta^3 (Y - s_1)`: the Cauchy product of $`(k (k - 1) / 2) / (1 - q^k)`
+with the coefficients of $`\theta^3`. -/
 private noncomputable def tateYCoeff (q : Kˣ) (n : ℤ) : K :=
   ∑' k, yCoeff q k * tripleCoeff q 1 1 1 (n - k)
 
@@ -288,8 +297,8 @@ private theorem hasSum_yCoeff_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1) (n : ℤ) :
   refine (summable_mul_of_norm_le_one ?_ (norm_yCoeff_le_one hq)).hasSum
   exact (Equiv.subLeft n).summable_iff.mpr (tripleCoeff_one_moments q hq).1.summable
 
-/-- `∑ₖ (k (k - 1) / 2) q⁻ᵏ s(n - k) = 0` for the coefficients `s` of `θ³`, by the recurrence of
-`s` and the vanishing of its first three moments. -/
+/-- $`\sum_k (k (k - 1) / 2) q^{-k} s(n - k) = 0` for the coefficients $`s` of $`\theta^3`, by the
+recurrence of $`s` and the vanishing of its first three moments. -/
 private theorem hasSum_ediv_two_mul_zpow_neg_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1) (n : ℤ) :
     HasSum (fun k : ℤ ↦
       ((k * (k - 1) / 2 : ℤ) : K) * (q : K) ^ (-k) * tripleCoeff q 1 1 1 (n - k)) 0 := by
@@ -332,8 +341,8 @@ private theorem tateYCoeff_mem (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
   intro n
   simp [tateYCoeff_add_three q hq]
 
-/-- The third difference of the coefficients of `θ³ (Y - s₁)` is the Cauchy product of the third
-difference of the coefficients of `Y - s₁` with the coefficients of `θ³`. -/
+/-- The third difference of the coefficients of $`\theta^3 (Y - s_1)` is the Cauchy product of the
+third difference of the coefficients of $`Y - s_1` with the coefficients of $`\theta^3`. -/
 private theorem tsum_y3Coeff_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1) (n : ℤ) :
     ∑' k, y3Coeff q k * tripleCoeff q 1 1 1 (n - k) =
       tateYCoeff q n - 3 * tateYCoeff q (n - 1) + 3 * tateYCoeff q (n - 2) -
@@ -350,7 +359,7 @@ private theorem tsum_y3Coeff_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1) (n : ℤ) :
   simp only [y3Coeff]
   ring
 
-/-- The Laurent expansion of `θ(u)³ (Y(u) - s₁)` on the fundamental annulus. -/
+/-- The Laurent expansion of $`\theta(u)^3 (Y(u) - s_1)` on the fundamental annulus. -/
 private theorem hasSum_tateYCoeff_of_norm (q u : Kˣ) (hu₁ : ‖(q : K)‖ < ‖(u : K)‖)
     (hu₂ : ‖(u : K)‖ ≤ 1) (hu : (u : K) ≠ 1) :
     HasSum (fun n ↦ tateYCoeff q n * (u : K) ^ n)
@@ -394,9 +403,9 @@ private theorem hasSum_tateYCoeff (q : Kˣ) (hq : ‖(q : K)‖ < 1) {u : Kˣ}
     field_simp
   · exact fun h ↦ hv (Units.val_eq_one.mp h)
 
-/-- **The Laurent expansion of `θ(u)³ (Y(u) - s₁(q))`.** Its coefficients are quasi-periodic
-of degree three, and the Laurent series converges to `θ(u)³ (Y(u) - s₁(q))` at every unit
-`u ∉ q^ℤ`. -/
+/-- *The Laurent expansion of $`\theta(u)^3 (Y(u) - s_1(q))`.* Its coefficients are quasi-periodic
+of degree three, and the Laurent series converges to $`\theta(u)^3 (Y(u) - s_1(q))` at every unit
+$`u \notin q^{\mathbb{Z}}`. -/
 theorem exists_hasSum_tateTheta_pow_three_mul_tateUniformizationY (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) :
     ∃ a ∈ tateThetaCoefficients q (-1) 3, ∀ u : Kˣ, u ∉ Subgroup.zpowers q →
@@ -412,9 +421,9 @@ section Line
 
 variable [IsUltrametricDist K] [CompleteSpace K]
 
-/-- Near `u = 1` on the unit circle the Tate coordinates have poles of orders two and three:
-for every `ε > 0` there are `u ∉ q^ℤ` and `0 < r < min ε 1` with `‖X(u) + 2 s₁‖ r² = 1` and
-`‖Y(u) - s₁‖ r³ = 1`. -/
+/-- Near $`u = 1` on the unit circle the Tate coordinates have poles of orders two and three: for
+every $`\varepsilon > 0` there are $`u \notin q^{\mathbb{Z}}` and $`0 < r < \min \varepsilon 1` with
+$`\|X(u) + 2 s_1\| r^2 = 1` and $`\|Y(u) - s_1\| r^3 = 1`. -/
 private theorem exists_norm_tateUniformization_mul_eq_one (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ u : Kˣ, u ∉ Subgroup.zpowers q ∧ ∃ r : ℝ, 0 < r ∧ r < ε ∧ r < 1 ∧
@@ -461,9 +470,10 @@ private theorem exists_norm_tateUniformization_mul_eq_one (q : Kˣ) (hq : ‖(q 
     rw [← IsUltrametricDist.norm_eq_of_norm_sub_lt_left (by rwa [norm_sub_rev]), hmain,
       inv_mul_cancel₀ (pow_pos hzr 3).ne']
 
-/-- The pole-order argument: a coefficient `δ` with `‖δ‖ ≤ a rᵏ + b r` at every point `u ∉ q^ℤ`
-and radius `0 < r < 1` as in `exists_norm_tateUniformization_mul_eq_one` vanishes, since `r` can
-be taken arbitrarily small. -/
+/-- The pole-order argument: a coefficient {lean}`δ` with $`\|\delta\| \le a r^k + b r` at every
+point $`u \notin q^{\mathbb{Z}}` and radius $`0 < r < 1` as in
+{name}`exists_norm_tateUniformization_mul_eq_one` vanishes, since $`r` can be taken arbitrarily
+small. -/
 private theorem eq_zero_of_norm_le_pow_add_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1) {δ : K} {a b : ℝ}
     {k : ℕ} (hk : k ≠ 0) (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : ∀ u : Kˣ, u ∉ Subgroup.zpowers q → ∀ r : ℝ, 0 < r → r < 1 →
@@ -477,7 +487,8 @@ private theorem eq_zero_of_norm_le_pow_add_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1
   have hrk : a * r ^ k ≤ a * r := mul_le_mul_of_nonneg_left (pow_le_of_le_one hr₀.le hr₁.le hk) ha
   linarith [h u hu r hr₀ hr₁ hX hY]
 
-/-- The functions `1`, `X + 2 s₁` and `Y - s₁` are linearly independent on `Kˣ ∖ q^ℤ`. -/
+/-- The functions $`1`, $`X + 2 s_1` and $`Y - s_1` are linearly independent on
+$`K^x \setminus q^{\mathbb{Z}}`. -/
 private theorem eq_zero_of_forall_add_mul_add_mul_eq_zero (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {α β γ : K} (h : ∀ u : Kˣ, u ∉ Subgroup.zpowers q →
       α + β * (tateUniformizationX q u + 2 * divisorSumAt 1 (q : K)) +
@@ -511,8 +522,8 @@ private theorem eq_zero_of_forall_add_mul_add_mul_eq_zero (q : Kˣ) (hq : ‖(q 
   obtain ⟨u, hu, -⟩ := exists_norm_tateUniformization_mul_eq_one q hq one_pos
   exact ⟨by simpa using h u hu, rfl, rfl⟩
 
-/-- Laurent series converging to `θ³`, `θ³ (X + 2 s₁)` and `θ³ (Y - s₁)` off `q^ℤ` have linearly
-independent coefficient sequences. -/
+/-- Laurent series converging to $`\theta^3`, $`\theta^3 (X + 2 s_1)` and $`\theta^3 (Y - s_1)` off
+$`q^{\mathbb{Z}}` have linearly independent coefficient sequences. -/
 private theorem linearIndependent_of_hasSum (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {s x y : tateThetaCoefficients q (-1) 3}
     (hs : ∀ u : Kˣ, u ∉ Subgroup.zpowers q →
@@ -539,9 +550,10 @@ private theorem linearIndependent_of_hasSum (q : Kˣ) (hq : ‖(q : K)‖ < 1)
   fin_cases i
   exacts [h₀, h₁, h₂]
 
-/-- **The degree-three coefficient space.** Every solution `a` of the recurrence
-`a(n + 3) = -qⁿ a(n)` is the coefficient sequence of `θ(u)³ (α + β (X(u) + 2 s₁) + γ (Y(u) - s₁))`
-off `q^ℤ`, and if `γ = 0` its Laurent series vanishes at `u = 1`. -/
+/-- *The degree-three coefficient space.* Every solution {lean}`a` of the recurrence
+$`a(n + 3) = -q^n a(n)` is the coefficient sequence of
+$`\theta(u)^3 (\alpha + \beta (X(u) + 2 s_1) + \gamma (Y(u) - s_1))` off $`q^{\mathbb{Z}}`, and if
+$`\gamma = 0` its Laurent series vanishes at $`u = 1`. -/
 private theorem exists_hasSum_tateTheta_pow_three_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {a : ℤ → K} (ha : a ∈ tateThetaCoefficients q (-1) 3) :
     ∃ α β γ : K, (∀ u : Kˣ, u ∉ Subgroup.zpowers q → HasSum (fun n ↦ a n * (u : K) ^ n)
@@ -591,9 +603,11 @@ private theorem exists_hasSum_tateTheta_pow_three_mul (q : Kˣ) (hq : ‖(q : K)
       ring
     · ring
 
-/-- **Three translated theta functions and a line.** For units `a, b` with `a, b, a b ∉ q^ℤ`
-there are `α, β, γ ∈ K` with `γ ≠ 0` such that
-`θ(a⁻¹ u) θ(b⁻¹ u) θ(a b u) = θ(u)³ (α + β X(u) + γ Y(u))` for every `u ∉ q^ℤ`. -/
+/-- *Three translated theta functions and a line.* For units $`a, b` with
+$`a, b, a b \notin q^{\mathbb{Z}}` there are $`\alpha, \beta, \gamma \in K` with $`\gamma \ne 0`
+such that
+$`\theta(a^{-1} u) \theta(b^{-1} u) \theta(a b u) = \theta(u)^3 (\alpha + \beta X(u) + \gamma Y(u))`
+for every $`u \notin q^{\mathbb{Z}}`. -/
 theorem exists_tateTheta_mul_tateTheta_mul_tateTheta_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {a b : Kˣ} (ha : a ∉ Subgroup.zpowers q) (hb : b ∉ Subgroup.zpowers q)
     (hab : a * b ∉ Subgroup.zpowers q) :
@@ -619,9 +633,10 @@ theorem exists_tateTheta_mul_tateTheta_mul_tateTheta_eq (q : Kˣ) (hq : ‖(q : 
   · rw [(hasSum_tripleCoeff q a⁻¹ b⁻¹ (a * b) u hq).unique (hid u hu)]
     ring
 
-/-- **The line through three points of the Tate curve.** For units `a, b` with `a, b, a b ∉ q^ℤ`
-there is a line `y = μ x + ν` that passes through the point `(X(u), Y(u))`, for a unit
-`u ∉ q^ℤ`, exactly when `u` lies in `a q^ℤ`, in `b q^ℤ` or in `(a b)⁻¹ q^ℤ`. -/
+/-- *The line through three points of the Tate curve.* For units $`a, b` with
+$`a, b, a b \notin q^{\mathbb{Z}}` there is a line $`y = \mu x + \nu` that passes through the point
+$`(X(u), Y(u))`, for a unit $`u \notin q^{\mathbb{Z}}`, exactly when $`u` lies in
+$`a q^{\mathbb{Z}}`, in $`b q^{\mathbb{Z}}` or in $`(a b)^{-1} q^{\mathbb{Z}}`. -/
 theorem exists_tateUniformizationY_eq_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1) {a b : Kˣ}
     (ha : a ∉ Subgroup.zpowers q) (hb : b ∉ Subgroup.zpowers q)
     (hab : a * b ∉ Subgroup.zpowers q) :
@@ -644,9 +659,10 @@ theorem exists_tateUniformizationY_eq_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1) {a 
     field_simp
     linear_combination h'
 
-/-- **The line through three points of the Tate curve, on the quotient.** For classes `x, y` in
-`Kˣ / q^ℤ` with `x, y, x y ≠ 1` there is a line `Y = μ X + ν` that passes through the Tate
-coordinates `(X, Y)` of a nonidentity class `w` exactly when `w` is `x`, `y` or `(x y)⁻¹`. -/
+/-- *The line through three points of the Tate curve, on the quotient.* For classes $`x, y` in
+$`K^x / q^{\mathbb{Z}}` with $`x, y, x y \ne 1` there is a line $`Y = \mu X + \nu` that passes
+through the Tate coordinates $`(X, Y)` of a nonidentity class $`w` exactly when $`w` is {lean}`x`,
+{lean}`y` or $`(x y)^{-1}`. -/
 theorem exists_tateQuotientCoordinates_snd_eq_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {x y : Kˣ ⧸ Subgroup.zpowers q} (hx : x ≠ 1) (hy : y ≠ 1) (hxy : x * y ≠ 1) :
     ∃ μ ν : K, ∀ w : Kˣ ⧸ Subgroup.zpowers q, w ≠ 1 →

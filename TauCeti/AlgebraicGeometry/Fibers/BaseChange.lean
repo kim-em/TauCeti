@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps between scheme-theoretic fibres under base change
@@ -17,15 +20,15 @@ import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
 A commutative square of families induces a map between the fibres over corresponding points.
 It commutes with the inclusions into the total spaces and with the induced residue-field map.
 For a cartesian square of families, the square over residue fields is the pullback square of
-`AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback`.
+{name}`AlgebraicGeometry.isPullback_fiberToSpecResidueField_of_isPullback`.
 For an affine scalar extension, the fibre at a prime of the extended base can also be
 read directly as scalar extension of the original scheme to that prime's residue field.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.isPullback_fiber_pullback_fst`: the fibre of a base change
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_fiber_pullback_fst`: the fibre of a base change
   is the base change of the original morphism to the residue field of the chosen point.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_fiber_pullback_fst_over_spec`: the same square
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_fiber_pullback_fst_over_spec`: the same square
   over the spectrum of a commutative ring, with the bottom map induced by the algebra map.
 -/
 
@@ -48,16 +51,18 @@ instance quasiSeparatedSpace_fiber {X S : Scheme.{u}} (f : X ⟶ S)
     inferInstanceAs (QuasiSeparated (pullback.snd f (S.fromSpecResidueField s)))
   exact quasiSeparatedSpace_of_quasiSeparated (f.fiberToSpecResidueField s)
 
-/-- The fibre of a base change of `f : X ⟶ S` over a point `y` of the new base `Y`
-is the base change of `f` along `Spec κ(y) ⟶ Y ⟶ S`. -/
+/-- The fibre of a base change of $`f : X \longrightarrow S` over a point {lean}`y` of the new base
+{lean}`Y` is the base change of {lean}`f` along
+$`\operatorname{Spec} \kappa(y) \longrightarrow Y \longrightarrow S`. -/
 theorem isPullback_fiber_pullback_fst (p : Y ⟶ S) (f : X ⟶ S) (y : Y) :
     IsPullback ((pullback.fst p f).fiberι y ≫ pullback.snd p f)
       ((pullback.fst p f).fiberToSpecResidueField y) f (Y.fromSpecResidueField y ≫ p) :=
   (IsPullback.of_hasPullback (pullback.fst p f) (Y.fromSpecResidueField y)).paste_horiz
     (IsPullback.of_hasPullback p f).flip
 
-/-- Over an affine base `Spec R`, the fibre of a base change at `y` is the base change of `f`
-along the spectrum map of the canonical `R`-algebra structure on the residue field. -/
+/-- Over an affine base $`\operatorname{Spec} R`, the fibre of a base change at {lean}`y` is the
+base change of {lean}`f` along the spectrum map of the canonical {lean}`R`-algebra structure on the
+residue field. -/
 theorem isPullback_fiber_pullback_fst_over_spec {R : Type u} [CommRing R]
     [Y.Over (Spec (CommRingCat.of R))] (f : X ⟶ Spec (CommRingCat.of R)) (y : Y) :
     IsPullback ((pullback.fst (Y ↘ Spec (CommRingCat.of R)) f).fiberι y ≫

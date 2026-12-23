@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.CompletedAtPrime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noetherianity of the completed localisations at an open prime
 
-Let `A` be a noetherian adic ring with ideal of definition `I`, and let `p` be an open prime of
-`A`, corresponding to a prime ideal `𝔭 ⊇ I`. This file proves that the colimit
-`colim_{f ∉ 𝔭} A_{f}` of the completed localisations of `A` over the basic open neighbourhoods
-`D(f)` of `p` in `Spf A` is a noetherian ring (EGA I, Ch. 0, 7.6.17). This colimit is the algebraic
-model of the stalk of `Spf A` at `p` (EGA I, Ch. I, 10.1.6).
+Let $`A` be a noetherian adic ring with ideal of definition $`I`, and let $`p` be an open prime of
+$`A`, corresponding to a prime ideal $`\mathfrak{p} \supseteq I`. This file proves that the colimit
+$`\operatorname{colim}_{f \notin \mathfrak{p}} A_{f}` of the completed localisations of $`A` over
+the basic open neighbourhoods $`D(f)` of $`p` in $`\operatorname{Spf} A` is a noetherian ring (EGA
+I, Ch. 0, 7.6.17). This colimit is the algebraic model of the stalk of $`\operatorname{Spf} A` at
+$`p` (EGA I, Ch. I, 10.1.6).
 
-A filtered colimit of noetherian rings need not be noetherian. Here noetherianity descends from
-the completed localisation `Â_𝔭`, the completion of the local ring `A_𝔭` along `I A_𝔭`, which is
-noetherian and faithfully flat over the colimit
-(`TauCeti.FormalScheme.Spf.faithfullyFlat_colimitToCompletedAtPrime`). A ring with a faithfully flat
-noetherian algebra is noetherian.
+A filtered colimit of noetherian rings need not be noetherian. Here noetherianity descends from the
+completed localisation $`\hat{A}_{\mathfrak{p}}`, the completion of the local ring
+$`A_{\mathfrak{p}}` along $`I A_{\mathfrak{p}}`, which is noetherian and faithfully flat over the
+colimit ({name}`TauCeti.FormalScheme.Spf.faithfullyFlat_colimitToCompletedAtPrime`). A ring with a
+faithfully flat noetherian algebra is noetherian.
 
 ## Main results
 
-* `TauCeti.FormalScheme.Spf.completedNeighbourhood_noetherian`: for noetherian `A`, the colimit
-  `colim_{f ∉ 𝔭} A_{f}` is a noetherian ring.
+* {forward}`TauCeti.FormalScheme.Spf.completedNeighbourhood_noetherian`: for noetherian $`A`, the
+  colimit $`\operatorname{colim}_{f \notin \mathfrak{p}} A_{f}` is a noetherian ring.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.6.17, and
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.6.17, and
   Ch. I, 10.1.6.
 -/
 
@@ -46,9 +50,9 @@ open AdicRing
 variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A]
   (p : carrier A)
 
-/-- The colimit `colim_{f ∉ p} A_{f}` of the completed localisations of a noetherian adic ring `A`
-over the basic open neighbourhoods of an open prime `p` is a noetherian ring (EGA I, Ch. 0,
-7.6.17). -/
+/-- The colimit $`\operatorname{colim}_{f \notin p} A_{f}` of the completed localisations of a
+noetherian adic ring {lean}`A` over the basic open neighbourhoods of an open prime {lean}`p` is a
+noetherian ring (EGA I, Ch. 0, 7.6.17). -/
 instance completedNeighbourhood_noetherian [IsNoetherianRing A] :
     IsNoetherianRing (colimit (completedNeighbourhoodDiagram p) : CommRingCat) := by
   -- noetherianity descends along the faithfully flat map to the noetherian ring `Â_𝔭`

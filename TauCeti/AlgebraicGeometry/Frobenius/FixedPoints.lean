@@ -9,10 +9,12 @@ public import TauCeti.AlgebraicGeometry.Frobenius.Iterate
 import Mathlib.AlgebraicGeometry.ResidueField
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
 
+set_option doc.verso true
+
 /-!
 # Rational points of schemes with trivial Frobenius
 
-If the `q`-power Frobenius of an `𝔽_q`-scheme is the identity, its residue fields are
+If the $`q`-power Frobenius of an $`\mathbb{F}_q`-scheme is the identity, its residue fields are
 all equal to the base field. In particular every point is in the image of a rational point.
 -/
 

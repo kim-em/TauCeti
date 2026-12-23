@@ -10,32 +10,38 @@ public import TauCeti.RingTheory.RootsOfUnity.PadicTateTwist
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Basic
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Compatibility
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.WeilPairing.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ℓ-adic Weil pairing
 
-Over a separably closed field in which the prime `ℓ` is invertible, the finite Weil pairings
-assemble into a continuous, alternating, nondegenerate `ℤ_ℓ`-bilinear pairing
+Over a separably closed field in which the prime $`\mathcal{l}` is invertible, the finite Weil
+pairings assemble into a continuous, alternating, nondegenerate $`\mathbb{Z}_{\mathcal{l}}`-bilinear
+pairing
 
-`T_ℓ E × T_ℓ E → ℤ_ℓ(1)`.
+$`T_{\mathcal{l}} E \times T_{\mathcal{l}} E \to \mathbb{Z}_{\mathcal{l}}(1)`.
 
-The codomain is `TauCeti.PadicTateTwist`, not a chosen copy of `ℤ_ℓ`: keeping the roots of unity
-makes the Galois equivariance canonical. The pairing is characterized by its projections to
-`μ_{ℓ^n}`. Its Galois equivariance is the input for identifying the determinant of the Tate-module
-representation with the cyclotomic character.
+The codomain is {name}`TauCeti.PadicTateTwist`, not a chosen copy of $`\mathbb{Z}_{\mathcal{l}}`:
+keeping the roots of unity makes the Galois equivariance canonical. The pairing is characterized by
+its projections to $`\mu_{\mathcal{l}^n}`. Its Galois equivariance is the input for identifying the
+determinant of the Tate-module representation with the cyclotomic character.
 
 ## Main results
 
-* `WeierstrassCurve.tateModuleWeilPairing`: the `ℤ_ℓ`-bilinear pairing.
-* `WeierstrassCurve.proj_tateModuleWeilPairing`: its finite components are the Weil pairings.
-* `WeierstrassCurve.tateModuleWeilPairing_self`: alternation.
-* `WeierstrassCurve.tateModuleWeilPairing_nondegenerate`: nondegeneracy.
-* `WeierstrassCurve.continuous_tateModuleWeilPairing`: joint continuity.
-* `WeierstrassCurve.tateModuleWeilPairing_galoisRepresentation`: Galois equivariance.
+* {forward}`WeierstrassCurve.tateModuleWeilPairing`: the $`\mathbb{Z}_{\mathcal{l}}`-bilinear
+  pairing.
+* {forward}`WeierstrassCurve.proj_tateModuleWeilPairing`: its finite components are the Weil
+  pairings.
+* {forward}`WeierstrassCurve.tateModuleWeilPairing_self`: alternation.
+* {forward}`WeierstrassCurve.tateModuleWeilPairing_nondegenerate`: nondegeneracy.
+* {forward}`WeierstrassCurve.continuous_tateModuleWeilPairing`: joint continuity.
+* {forward}`WeierstrassCurve.tateModuleWeilPairing_galoisRepresentation`: Galois equivariance.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.7–8.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.7–8.
 -/
 
 public section
@@ -111,8 +117,9 @@ private theorem proj_tateWeilAdd (x y : TateModule ℓ W.toAffine.Point) (n : �
   DFunLike.congr_fun (TateModule.proj_lift _ _ n) y
 
 open scoped Classical in
-/-- **The ℓ-adic Weil pairing**, with values in the Tate twist `ℤ_ℓ(1)`, obtained from the
-compatible finite Weil pairings over a separably closed field in which `ℓ` is invertible. -/
+/-- *The ℓ-adic Weil pairing*, with values in the Tate twist $`\mathbb{Z}_{\mathcal{l}}(1)`,
+obtained from the compatible finite Weil pairings over a separably closed field in which {lean}`ℓ`
+is invertible. -/
 def tateModuleWeilPairing : TateModule ℓ W.toAffine.Point →ₗ[ℤ_[ℓ]]
     TateModule ℓ W.toAffine.Point →ₗ[ℤ_[ℓ]] PadicTateTwist ℓ K where
   toFun x :=
@@ -215,7 +222,8 @@ variable {F : Type*} [Field F] [Algebra F K] (E : WeierstrassCurve F) [E.IsEllip
 
 open scoped Classical in
 /-- The ℓ-adic Weil pairing intertwines the elliptic Galois representation with the action on
-`ℤ_ℓ(1)`. Thus its equivariance does not require choosing a generator of the Tate twist. -/
+$`\mathbb{Z}_{\mathcal{l}}(1)`. Thus its equivariance does not require choosing a generator of the
+Tate twist. -/
 theorem tateModuleWeilPairing_galoisRepresentation (σ : K ≃ₐ[F] K)
     (x y : TateModule ℓ (E⁄K).toAffine.Point) :
     (E⁄K).tateModuleWeilPairing hℓ (E.tateModuleGaloisRepresentation ℓ σ x)

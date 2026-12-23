@@ -10,20 +10,34 @@ public import TauCeti.AlgebraicGeometry.FormalScheme.SectionsTopology
 
 import TauCeti.CategoryTheory.Thin
 import TauCeti.Topology.Algebra.Group.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morphisms into `Spf A` and automatic continuity for formal schemes
+# Morphisms into $`\operatorname{Spf}(A)` and automatic continuity for formal schemes
 
-For a formal scheme `X` of finite ideal type and a complete separated adic ring `A` of finite ideal
-type, every `f : X ⟶ ofSpf A` induces `sectionsHom f : A →+* Γ(X, ⊤)` satisfying
-`ContinuousOnAffines X A` (`continuousOnAffines_sectionsHom`). Conversely, any `φ : A →+* Γ(X, ⊤)`
-satisfying `ContinuousOnAffines X A φ` glues across affine formal opens via `IsAffineOpen.isoSpf`,
-`ofSpfMap`, and `glueMorphisms` into a unique `X ⟶ ofSpf A` (`homSpfEquiv`; EGA I, Ch. I, 10.4.6;
-Stacks Tag 0AHY). By `continuousOnAffines_iff_residue`, `ContinuousOnAffines X A φ` holds iff `φ`
-maps an ideal of definition of `A` into the kernel of residue evaluation at every `x : X`. It also
-holds whenever the kernel of `φ` is open, as `φ` is then locally constant
-(`continuousOnAffines_of_isOpen_ker`). Out of an empty formal scheme `X`, there is a unique morphism
-`X ⟶ ofSpf A` (`nonempty_unique_hom_of_isEmpty`).
+For a formal scheme $`X` of finite ideal type and a complete separated adic ring $`A` of finite
+ideal type, every $`f : X \longrightarrow \operatorname{ofSpf}(A)` induces the ring homomorphism
+{forward_lean (ns := TauCeti.FormalScheme)}`sectionsHom f` from $`A` to $`\Gamma(X, \top)`
+satisfying {forward}`TauCeti.FormalScheme.ContinuousOnAffines` for $`X` and $`A`
+({forward (full := TauCeti.FormalScheme.continuousOnAffines_sectionsHom)}`continuousOnAffines_sectionsHom`).
+Conversely, any a ring homomorphism $`\varphi` from $`A` to $`\Gamma(X, \top)` satisfying
+{forward}`TauCeti.FormalScheme.ContinuousOnAffines` for $`X`, $`A` and φ glues across affine formal
+opens via {name (full := TauCeti.FormalScheme.IsAffineOpen.isoSpf)}`IsAffineOpen.isoSpf`,
+{name (full := TauCeti.FormalScheme.ofSpfMap)}`ofSpfMap`, and
+{forward_lean (ns := TauCeti.FormalScheme.ContinuousOnAffines)}`glueMorphisms` into a unique
+$`X \longrightarrow \operatorname{ofSpf}(A)`
+({forward (full := TauCeti.FormalScheme.homSpfEquiv)}`homSpfEquiv`; EGA I, Ch. I, 10.4.6; Stacks Tag
+0AHY). By
+{forward (full := TauCeti.FormalScheme.continuousOnAffines_iff_residue)}`continuousOnAffines_iff_residue`,
+{forward}`TauCeti.FormalScheme.ContinuousOnAffines` for $`X`, $`A` and φ holds iff $`\varphi` maps
+an ideal of definition of $`A` into the kernel of residue evaluation at every $`x : X`. It also
+holds whenever the kernel of $`\varphi` is open, as $`\varphi` is then locally constant
+({forward (full := TauCeti.FormalScheme.continuousOnAffines_of_isOpen_ker)}`continuousOnAffines_of_isOpen_ker`).
+Out of an empty formal scheme $`X`, there is a unique morphism
+$`X \longrightarrow \operatorname{ofSpf}(A)`
+({forward (full := TauCeti.FormalScheme.nonempty_unique_hom_of_isEmpty)}`nonempty_unique_hom_of_isEmpty`).
 -/
 
 public section
@@ -38,7 +52,8 @@ variable {X Y : FormalScheme.{u}} {A B : Type u} [CommRing A] [TopologicalSpace 
   [IsTopologicalRing A] [IsAdicRing A] [CommRing B] [TopologicalSpace B] [IsTopologicalRing B]
   [IsAdicRing B]
 
-/-- Ring homomorphism `A →+* Γ(X, ⊤)` induced on global sections by `f : X ⟶ ofSpf A`. -/
+/-- Ring homomorphism from $`A` to $`\Gamma(X, \top)` induced on global sections by
+{lean}`f : X ⟶ ofSpf A`. -/
 noncomputable def sectionsHom (f : X ⟶ ofSpf A) : A →+* X.presheaf.obj (op ⊤) :=
   ((Spf.topSectionsIso A).inv ≫ ((forgetToLocallyRingedSpace.map f).c.app (op ⊤) :
     (Spf A).presheaf.obj (op ⊤) ⟶ X.presheaf.obj (op ⊤))).hom
@@ -46,7 +61,7 @@ noncomputable def sectionsHom (f : X ⟶ ofSpf A) : A →+* X.presheaf.obj (op �
 theorem sectionsHom_apply (f : X ⟶ ofSpf A) (a : A) : sectionsHom f a =
     (forgetToLocallyRingedSpace.map f).c.app (op ⊤) ((Spf.topSectionsIso A).inv a) := (rfl)
 
-/-- Functoriality of `sectionsHom` under precomposition with `g : X ⟶ Y`. -/
+/-- Functoriality of {name}`sectionsHom` under precomposition with $`g : X \longrightarrow Y`. -/
 theorem sectionsHom_comp (g : X ⟶ Y) (f : Y ⟶ ofSpf A) :
     sectionsHom (g ≫ f) = ((forgetToLocallyRingedSpace.map g).c.app (op ⊤) :
         _ ⟶ X.presheaf.obj (op ⊤)).hom.comp (sectionsHom f) :=
@@ -69,13 +84,14 @@ theorem topSectionsIso_hom_sectionsHom_ofSpfMap (φ : A →+* B) (hφ : Continuo
   (ConcreteCategory.congr_hom (Spf.topSectionsIso B).hom_inv_id _).symm.trans <|
     congrArg _ (topSectionsIso_hom_sectionsHom_ofSpfMap φ hφ a)
 
-/-- Naturality of `sectionsHom` under postcomposition with `ofSpfMap ψ hψ`. -/
+/-- Naturality of {name}`sectionsHom` under postcomposition with {lean}`ofSpfMap ψ hψ`. -/
 @[simp] theorem sectionsHom_comp_ofSpfMap {C : Type u} [CommRing C] [TopologicalSpace C]
     [IsTopologicalRing C] [IsAdicRing C] (f : X ⟶ ofSpf B) (ψ : C →+* B) (hψ : Continuous ψ) :
     sectionsHom (f ≫ ofSpfMap ψ hψ) = (sectionsHom f).comp ψ := RingHom.ext fun _ ↦ by
   rw [RingHom.comp_apply, sectionsHom_comp_apply, sectionsHom_ofSpfMap_apply, sectionsHom_apply]
 
-/-- Precomposing `f : X ⟶ ofSpf A` with `X.ofRestrict U` restricts `sectionsHom f` to `U`. -/
+/-- Precomposing {lean}`f : X ⟶ ofSpf A` with {lean}`X.ofRestrict U` restricts {lean}`sectionsHom f`
+to {lean}`U`. -/
 theorem sectionsHom_ofRestrict_comp_apply (f : X ⟶ ofSpf A) (U : Opens X) (a : A) :
     sectionsHom (X.ofRestrict U ≫ f) a = (X.toPresheafedSpace.restrictTopSectionsIso U).hom
       (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op (sectionsHom f a)) :=
@@ -88,20 +104,23 @@ end SectionsHom
 
 variable (X : FormalScheme.{u}) (A : Type u) [CommRing A] [TopologicalSpace A]
 
-/-- `φ : A →+* Γ(X, ⊤)` is continuous on affine opens if `A →+* Γ(X, U)` is continuous into
-`X.sectionsTopology U hU` for every affine formal open `U ⊆ X` (EGA I, Ch. I, 10.4.6). -/
+/-- a ring homomorphism $`\varphi` from $`A` to $`\Gamma(X, \top)` is continuous on affine opens if
+the induced ring homomorphism from $`A` to $`\Gamma(X, U)` is continuous into the topology
+{name}`TauCeti.FormalScheme.sectionsTopology` of $`X` on sections over $`U` (with affineness proof
+hU) for every affine formal open $`U \subseteq X` (EGA I, Ch. I, 10.4.6). -/
 def ContinuousOnAffines (φ : A →+* X.presheaf.obj (op ⊤)) : Prop :=
   ∀ (U : Opens X) (hU : X.IsAffineOpen U),
     @Continuous _ _ ‹TopologicalSpace A› (X.sectionsTopology U hU)
       ((X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op).hom.comp φ)
 
-/-- Defining characterization of `ContinuousOnAffines`. -/
+/-- Defining characterization of {name}`ContinuousOnAffines`. -/
 theorem continuousOnAffines_iff (φ : A →+* X.presheaf.obj (op ⊤)) :
     ContinuousOnAffines X A φ ↔ ∀ (U : Opens X) (hU : X.IsAffineOpen U), @Continuous _ _
       ‹TopologicalSpace A› (X.sectionsTopology U hU)
       ((X.presheaf.map (homOfLE le_top).op).hom.comp φ) := Iff.rfl
 
-/-- `ContinuousOnAffines X A φ` is equivalent to continuity into `X.openSectionsTopology ⊤`. -/
+/-- {lean}`ContinuousOnAffines X A φ` is equivalent to continuity into
+{lean}`X.openSectionsTopology ⊤`. -/
 theorem continuousOnAffines_iff_continuous (φ : A →+* X.presheaf.obj (op ⊤)) :
     ContinuousOnAffines X A φ ↔
       @Continuous _ _ ‹TopologicalSpace A› (X.openSectionsTopology ⊤) φ := by
@@ -111,16 +130,17 @@ end SectionsHomAndContinuity
 
 section HomSpfCorrespondence
 variable {X : FormalScheme.{u}} {A : Type u} [CommRing A] [TopologicalSpace A]
-/-- Eliminator extracting continuity on an affine formal open `U` from `ContinuousOnAffines`. -/
+/-- Eliminator extracting continuity on an affine formal open {lean}`U` from
+{name}`ContinuousOnAffines`. -/
 theorem ContinuousOnAffines.continuous_comp {φ : A →+* X.presheaf.obj (op ⊤)}
     (hφ : ContinuousOnAffines X A φ) (U : Opens X) (hU : X.IsAffineOpen U) : @Continuous _ _
       ‹TopologicalSpace A› (X.sectionsTopology U hU)
       ((X.presheaf.map (homOfLE le_top).op).hom.comp φ) := hφ U hU
 
-/-- A ring map from `A` to the global functions of a formal scheme is continuous on affine formal
-opens as soon as its kernel is open, since it is then locally constant
-(`AddMonoidHom.isLocallyConstant_of_isOpen_ker`). If `A` is an adic ring, it therefore comes from a
-morphism to `Spf A` (`homOfContinuousOnAffines`). -/
+/-- A ring map from {lean}`A` to the global functions of a formal scheme is continuous on affine
+formal opens as soon as its kernel is open, since it is then locally constant
+({name}`AddMonoidHom.isLocallyConstant_of_isOpen_ker`). If {lean}`A` is an adic ring, it therefore
+comes from a morphism to $`\operatorname{Spf}(A)` ({forward}`homOfContinuousOnAffines`). -/
 theorem continuousOnAffines_of_isOpen_ker [SeparatelyContinuousAdd A]
     {φ : A →+* X.presheaf.obj (op ⊤)} (h : IsOpen (RingHom.ker φ : Set A)) :
     ContinuousOnAffines X A φ := fun U hU ↦
@@ -130,8 +150,8 @@ theorem continuousOnAffines_of_isOpen_ker [SeparatelyContinuousAdd A]
 
 variable [IsTopologicalRing A] [IsAdicRing A]
 
-/-- For every morphism `f : X ⟶ ofSpf A`, `sectionsHom f` is continuous on affine formal opens of
-`X` (EGA I, Ch. I, 10.4.6). -/
+/-- For every morphism {lean}`f : X ⟶ ofSpf A`, {lean}`sectionsHom f` is continuous on affine formal
+opens of {lean}`X` (EGA I, Ch. I, 10.4.6). -/
 theorem continuousOnAffines_sectionsHom (f : X ⟶ ofSpf A) :
     ContinuousOnAffines X A (sectionsHom f) := fun U hU ↦ by
   let tTop : TopologicalSpace ((Spf A).presheaf.obj (op ⊤)) :=
@@ -146,9 +166,9 @@ theorem continuousOnAffines_sectionsHom (f : X ⟶ ofSpf A) :
       (PresheafedSpace.Hom.appLE_def (forgetToLocallyRingedSpace.map f).toHom ⊤ U hUV)
       ((Spf.topSectionsIso A).inv a)).trans (ConcreteCategory.comp_apply _ _ _)
 
-/-- **Residue-field criterion for `ContinuousOnAffines`** (EGA I, Ch. I, 10.4.6): for any ideal of
-definition `I` of `A`, `ContinuousOnAffines X A φ` holds if and only if `φ a` vanishes in the
-residue field of `X` at every `x : X` for all `a ∈ I`. -/
+/-- *Residue-field criterion for {name}`ContinuousOnAffines`* (EGA I, Ch. I, 10.4.6): for any ideal
+of definition {lean}`I` of {lean}`A`, {lean}`ContinuousOnAffines X A φ` holds if and only if
+$`\varphi a` vanishes in the residue field of {lean}`X` at every $`x : X` for all $`a \in I`. -/
 theorem continuousOnAffines_iff_residue {I : Ideal A} (hI : IsAdic I)
     (φ : A →+* X.presheaf.obj (op ⊤)) : ContinuousOnAffines X A φ ↔
       ∀ a ∈ I, ∀ x : X, X.toLocallyRingedSpace.Γevaluation x (φ a) = 0 := by
@@ -237,7 +257,8 @@ private theorem chartHom_overlap (U V : {U : Opens X // X.IsAffineOpen U}) :
     restrictHomOfLE_chartHom φ hφ w.property.1 U.property,
     restrictHomOfLE_chartHom φ hφ w.property.1 V.property]
 
-/-- Morphism `X ⟶ ofSpf A` glued from `φ : A →+* Γ(X, ⊤)` satisfying `ContinuousOnAffines X A φ`. -/
+/-- Morphism {lean}`X ⟶ ofSpf A` glued from the ring homomorphism {lean}`φ` from $`A` to
+$`\Gamma(X, \top)` satisfying {lean}`ContinuousOnAffines X A φ`. -/
 noncomputable def homOfContinuousOnAffines : X ⟶ ofSpf A :=
   glueMorphisms (fun U : {U : Opens X // X.IsAffineOpen U} ↦ U.val) (iSup_affineOpens_eq_top X)
     (fun U ↦ chartHom φ hφ U.val U.property) (chartHom_overlap φ hφ)
@@ -266,8 +287,9 @@ noncomputable def homOfContinuousOnAffines : X ⟶ ofSpf A :=
   exact sectionsHom_chartHom φ hφ U hU a
 end Construction
 
-/-- **Universal property of `ofSpf A`** (EGA I, Ch. I, 10.4.6; Stacks Tag 0AHY): morphisms
-`X ⟶ ofSpf A` correspond bijectively to `φ : A →+* Γ(X, ⊤)` satisfying `ContinuousOnAffines`. -/
+/-- *Universal property of {lean}`ofSpf A`* (EGA I, Ch. I, 10.4.6; Stacks Tag 0AHY): morphisms
+{lean}`X ⟶ ofSpf A` correspond bijectively to ring homomorphisms $`\varphi : A \to \Gamma(X, \top)`
+satisfying {name}`ContinuousOnAffines`. -/
 noncomputable def homSpfEquiv (X : FormalScheme.{u}) (A : Type u) [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsAdicRing A] :
     (X ⟶ ofSpf A) ≃ {φ : A →+* X.presheaf.obj (op ⊤) // ContinuousOnAffines X A φ} where
@@ -282,11 +304,12 @@ noncomputable def homSpfEquiv (X : FormalScheme.{u}) (A : Type u) [CommRing A] [
     (φ : {φ : A →+* X.presheaf.obj (op ⊤) // ContinuousOnAffines X A φ}) :
     (homSpfEquiv X A).symm φ = homOfContinuousOnAffines φ.val φ.property := (rfl)
 
-/-- Two morphisms `X ⟶ ofSpf A` with the same induced global-section homomorphism are equal. -/
+/-- Two morphisms {lean}`X ⟶ ofSpf A` with the same induced global-section homomorphism are equal.
+-/
 theorem sectionsHom_injective : Function.Injective (sectionsHom (X := X) (A := A)) := fun _ _ h ↦
   (homSpfEquiv X A).injective (Subtype.ext h)
 
-/-- Out of any empty formal scheme `X`, there is a unique morphism `X ⟶ ofSpf A`. -/
+/-- Out of any empty formal scheme {lean}`X`, there is a unique morphism {lean}`X ⟶ ofSpf A`. -/
 theorem nonempty_unique_hom_of_isEmpty (X : FormalScheme.{u}) (hX : IsEmpty X) (A : Type u)
     [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A] :
     Nonempty (Unique (X ⟶ ofSpf A)) :=

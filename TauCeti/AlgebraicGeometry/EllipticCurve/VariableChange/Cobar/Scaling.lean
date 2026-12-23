@@ -12,71 +12,103 @@ public import TauCeti.GroupTheory.GroupAction.Hom
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
 import TauCeti.Algebra.Polynomial.Laurent.Polynomial
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scaling grading of the Weierstrass cobar complex
 
-Let `Γ^{⊗_A n}` be the ring of strings `W → C₀ • W → ⋯` of `n` composable changes of variables
-(`TauCeti.WeierstrassHopfAlgebroid.cobarRing`). Over a ring `R` with a unit `μ`, conjugating such a
-string by the pure scaling `(μ, 0, 0, 0)` replaces the curve `W` by `(μ, 0, 0, 0) • W` and each
-change of variables `C` by its conjugate. This is an automorphism of the groupoid of Weierstrass
-curves over `R`, natural in `R`. The universal case, for the unit `μ = T⁻¹` of the Laurent
-polynomial ring `B[T, T⁻¹]` over `B = Γ^{⊗_A n}`, is a ring homomorphism
+Let $`\Gamma^{\otimes_A n}` be the ring of strings $`W \to C_0 \cdot W \to \cdots` of $`n`
+composable changes of variables ({name}`TauCeti.WeierstrassHopfAlgebroid.cobarRing`). Over a ring
+$`R` with a unit $`\mu`, conjugating such a string by the pure scaling $`(\mu, 0, 0, 0)` replaces
+the curve $`W` by $`(\mu, 0, 0, 0) \cdot W` and each change of variables $`C` by its conjugate. This
+is an automorphism of the groupoid of Weierstrass curves over $`R`, natural in $`R`. The universal
+case, for the unit $`\mu = T^{-1}` of the Laurent polynomial ring $`B[T, T^{-1}]` over
+$`B = \Gamma^{\otimes_A n}`, is a ring homomorphism
 
-`cobarScaling n : Γ^{⊗_A n} →+* Γ^{⊗_A n}[T, T⁻¹]`,
+$`\operatorname{cobarScaling}(n)`, a ring homomorphism from $`\Gamma^{\otimes_A n}` to
+$`\Gamma^{\otimes_A n}[T, T^{-1}]`,
 
-a coaction of the multiplicative group, which grades `Γ^{⊗_A n}`. In coordinates it multiplies
-`aᵢ` by `Tⁱ` (`cobarScaling_zero_apply`) and, in each arrow `(u, r, s, t)`, fixes `u` and multiplies
-`r`, `s`, `t` by `T²`, `T`, `T³` (`cobarScaling_universalChange_u` and its siblings). These are the
-weights of Bauer's grading of the Weierstrass Hopf algebroid (`aᵢ` in degree `2i`, `r, s, t` in
-degrees `4, 2, 6`), here halved and carried by the scaling coordinate `u`.
+a coaction of the multiplicative group, which grades $`\Gamma^{\otimes_A n}`. In coordinates it
+multiplies $`a_i` by $`T^i`
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScaling_zero_apply)}`cobarScaling_zero_apply`)
+and, in each arrow $`(u, r, s, t)`, fixes $`u` and multiplies $`r`, $`s`, $`t` by $`T^2`, $`T`,
+$`T^3`
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScaling_universalChange_u)}`cobarScaling_universalChange_u`
+and its siblings). These are the weights of Bauer's grading of the Weierstrass Hopf algebroid
+($`a_i` in degree $`2i`, $`r, s, t` in degrees $`4, 2, 6`), here halved and carried by the scaling
+coordinate $`u`.
 
-Conjugation commutes with the simplicial operators of the nerve, so `cobarScaling` commutes with the
-structure maps `cobarMap` of the cobar construction (`cobarScaling_comp_cobarMap`). It fixes the
-weight characters `u⁻ᵏ` (`cobarScaling_cobarWeight`), so it also commutes with the structure maps
-of the weight-`k` cobar construction. Taking the coefficient of `Tʷ` gives the weight-`w` component
-`cobarScalingComponent n w`. Every cochain is the sum of its components
-(`sum_cobarScalingComponent`), the weight-`w` component is homogeneous of weight `w`
-(`cobarScaling_cobarScalingComponent`), and the components are orthogonal idempotents
-(`cobarScalingComponent_cobarScalingComponent`). They commute with every weighted structure map
-(`cobarScalingComponent_weightedCobarMap`), so they are endomorphisms of the weight-`k` cobar
-construction (`weightedCobarObjectComponent`) and cochain maps of the weight-`k` cobar complex
-(`weightedCobarComplexComponent`): the cobar complex computing the cohomology of the stack of cubic
-curves with coefficients in `ω^k` splits as a direct sum of subcomplexes by scaling weight. All
-weights are nonnegative: the cobar complex has no terms of negative weight
-(`cobarScalingComponent_eq_zero_of_neg`). In degree `0`, a polynomial in the coefficients that is
-weighted homogeneous of weight `k` for the weights `1, 2, 3, 4, 6` has scaling weight `k`
-(`cobarScaling_zero_eq_C_mul_T_of_isWeightedHomogeneous`); by
-`WeierstrassCurve.IsIntegralModularForm.isWeightedHomogeneous`, so has an integral modular form of
-weight `k`.
+Conjugation commutes with the simplicial operators of the nerve, so
+{forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScaling)}`cobarScaling` commutes with the
+structure maps {forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarMap` of the cobar
+construction
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScaling_comp_cobarMap)}`cobarScaling_comp_cobarMap`).
+It fixes the weight characters $`u^{-k}`
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScaling_cobarWeight)}`cobarScaling_cobarWeight`),
+so it also commutes with the structure maps of the weight-$`k` cobar construction. Taking the
+coefficient of $`T^w` gives the weight-$`w` component
+{forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarScalingComponent n w`. Every cochain is
+the sum of its components
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.sum_cobarScalingComponent)}`sum_cobarScalingComponent`),
+the weight-$`w` component is homogeneous of weight $`w`
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScaling_cobarScalingComponent)}`cobarScaling_cobarScalingComponent`),
+and the components are orthogonal idempotents
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScalingComponent_cobarScalingComponent)}`cobarScalingComponent_cobarScalingComponent`).
+They commute with every weighted structure map
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScalingComponent_weightedCobarMap)}`cobarScalingComponent_weightedCobarMap`),
+so they are endomorphisms of the weight-$`k` cobar construction
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.weightedCobarObjectComponent)}`weightedCobarObjectComponent`)
+and cochain maps of the weight-$`k` cobar complex
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.weightedCobarComplexComponent)}`weightedCobarComplexComponent`):
+the cobar complex computing the cohomology of the stack of cubic curves with coefficients in
+$`\omega^k` splits as a direct sum of subcomplexes by scaling weight. All weights are nonnegative:
+the cobar complex has no terms of negative weight
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScalingComponent_eq_zero_of_neg)}`cobarScalingComponent_eq_zero_of_neg`).
+In degree $`0`, a polynomial in the coefficients that is weighted homogeneous of weight $`k` for the
+weights $`1, 2, 3, 4, 6` has scaling weight $`k`
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScaling_zero_eq_C_mul_T_of_isWeightedHomogeneous)}`cobarScaling_zero_eq_C_mul_T_of_isWeightedHomogeneous`);
+by {name}`WeierstrassCurve.IsIntegralModularForm.isWeightedHomogeneous`, so has an integral modular
+form of weight $`k`.
 
 ## Main definitions
 
-* `TauCeti.WeierstrassHopfAlgebroid.scalingConj`: conjugation by a pure scaling, as an
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.scalingConj`: conjugation by a pure scaling, as an
   automorphism of the groupoid of Weierstrass curves.
-* `TauCeti.WeierstrassHopfAlgebroid.cobarScaling`: the scaling coaction on `Γ^{⊗_A n}`.
-* `TauCeti.WeierstrassHopfAlgebroid.cobarScalingComponent`: the weight-`w` component.
-* `TauCeti.WeierstrassHopfAlgebroid.weightedCobarObjectComponent`,
-  `TauCeti.WeierstrassHopfAlgebroid.weightedCobarComplexComponent`: the weight-`w` component as an
-  endomorphism of the weight-`k` cobar construction and of its cobar complex.
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.cobarScaling`: the scaling coaction on
+  $`\Gamma^{\otimes_A n}`.
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.cobarScalingComponent`: the weight-$`w` component.
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.weightedCobarObjectComponent`,
+  {forward}`TauCeti.WeierstrassHopfAlgebroid.weightedCobarComplexComponent`: the weight-$`w`
+  component as an endomorphism of the weight-$`k` cobar construction and of its cobar complex.
 
 ## Main results
 
-* `cobarRingEquiv_cobarScaling`: `cobarScaling n` classifies the conjugate of the universal string.
-* `cobarScaling_comp_cobarMap`: the coaction commutes with the structure maps.
-* `eval₂_one_comp_cobarScaling`: at `T = 1` the coaction is the identity.
-* `mapRingHom_cobarScaling_comp_cobarScaling`: the coaction is coassociative.
-* `cobarScaling_cobarScalingComponent`, `sum_cobarScalingComponent`,
-  `cobarScalingComponent_cobarScalingComponent`: the components grade `Γ^{⊗_A n}`.
-* `cobarScalingComponent_eq_zero_of_neg`: there are no negative weights.
-* `cobarScalingComponent_weightedCobarMap`: the components commute with the weighted structure maps.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarRingEquiv_cobarScaling)}`cobarRingEquiv_cobarScaling`:
+  {forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarScaling n` classifies the conjugate
+  of the universal string.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScaling_comp_cobarMap)}`cobarScaling_comp_cobarMap`:
+  the coaction commutes with the structure maps.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.eval₂_one_comp_cobarScaling)}`eval₂_one_comp_cobarScaling`:
+  at $`T = 1` the coaction is the identity.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.mapRingHom_cobarScaling_comp_cobarScaling)}`mapRingHom_cobarScaling_comp_cobarScaling`:
+  the coaction is coassociative.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScaling_cobarScalingComponent)}`cobarScaling_cobarScalingComponent`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.sum_cobarScalingComponent)}`sum_cobarScalingComponent`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScalingComponent_cobarScalingComponent)}`cobarScalingComponent_cobarScalingComponent`:
+  the components grade $`\Gamma^{\otimes_A n}`.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScalingComponent_eq_zero_of_neg)}`cobarScalingComponent_eq_zero_of_neg`:
+  there are no negative weights.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarScalingComponent_weightedCobarMap)}`cobarScalingComponent_weightedCobarMap`:
+  the components commute with the weighted structure maps.
 
 ## References
 
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, in *Groups, homotopy and
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, in *Groups, homotopy and
   configuration spaces*, Geom. Topol. Monogr. 13 (2008), §3 (the grading of the Weierstrass Hopf
   algebroid).
-* P. G. Goerss, *Topological modular forms [after Hopkins, Miller and Lurie]*, Séminaire Bourbaki
+* P. G. Goerss, _Topological modular forms \[after Hopkins, Miller and Lurie\]_, Séminaire Bourbaki
   1005 (2009), §3.1.
 -/
 
@@ -94,15 +126,15 @@ open _root_.WeierstrassCurve.VariableChange (scaling conj_scaling_apply)
 
 /-! ### The coaction -/
 
-/-- Conjugation by the pure scaling `(μ, 0, 0, 0)`, as an automorphism of the groupoid of
-Weierstrass curves over `R`: the curve `W` goes to `(μ, 0, 0, 0) • W` and the change of variables
-`C` to its conjugate. -/
+/-- Conjugation by the pure scaling $`(\mu, 0, 0, 0)`, as an automorphism of the groupoid of
+Weierstrass curves over {lean}`R`: the curve $`W` goes to $`(\mu, 0, 0, 0) \cdot W` and the change
+of variables {name}`C` to its conjugate. -/
 def scalingConj (R : Type*) [CommRing R] (μ : Rˣ) :
     ActionCategory (VariableChange R) (WeierstrassCurve R) ⥤
       ActionCategory (VariableChange R) (WeierstrassCurve R) :=
   ActionCategory.map _ (MulActionHom.conjSMul (scaling R μ))
 
-/-- Conjugation by a pure scaling sends the curve `W` to `(μ, 0, 0, 0) • W`. -/
+/-- Conjugation by a pure scaling sends the curve {lean}`W` to $`(\mu, 0, 0, 0) \cdot W`. -/
 @[simp]
 theorem scalingConj_obj (R : Type*) [CommRing R] (μ : Rˣ) (W : WeierstrassCurve R) :
     (scalingConj R μ).obj (ActionCategory.objEquiv _ _ W) =
@@ -110,22 +142,22 @@ theorem scalingConj_obj (R : Type*) [CommRing R] (μ : Rˣ) (W : WeierstrassCurv
   rw [scalingConj, ActionCategory.map_obj, MulActionHom.conjSMul_apply]
 
 /-- The curve underlying the image of an object under conjugation by a pure scaling is
-`(μ, 0, 0, 0) • W`. -/
+$`(\mu, 0, 0, 0) \cdot W`. -/
 @[simp]
 theorem back_scalingConj_obj (R : Type*) [CommRing R] (μ : Rˣ)
     (a : ActionCategory (VariableChange R) (WeierstrassCurve R)) :
     ((scalingConj R μ).obj a).back = scaling R μ • a.back := by
   rw [scalingConj, ActionCategory.back_map_obj, MulActionHom.conjSMul_apply]
 
-/-- Conjugation by a pure scaling sends the change of variables `C` to its conjugate. -/
+/-- Conjugation by a pure scaling sends the change of variables {name}`C` to its conjugate. -/
 @[simp]
 theorem scalingConj_map_hom (R : Type*) [CommRing R] (μ : Rˣ)
     {a b : ActionCategory (VariableChange R) (WeierstrassCurve R)} (g : a ⟶ b) :
     ((scalingConj R μ).map g).hom = MulAut.conj (scaling R μ) g.hom := by
   rw [scalingConj, ActionCategory.map_map_hom, MulEquiv.coe_toMonoidHom]
 
-/-- Base change along `φ` commutes with conjugation by a pure scaling, whose scaling factor is
-mapped by `φ` as well. -/
+/-- Base change along {lean}`φ` commutes with conjugation by a pure scaling, whose scaling factor is
+mapped by {lean}`φ` as well. -/
 theorem mapComposableArrows_scalingConj {R S : Type*} [CommRing R] [CommRing S]
     (φ : R →+* S) (μ : Rˣ) {n : ℕ}
     (x : ComposableArrows (ActionCategory (VariableChange R) (WeierstrassCurve R)) n) :
@@ -143,18 +175,19 @@ theorem mapComposableArrows_scalingConj {R S : Type*} [CommRing R] [CommRing S]
   · simp only [MulAut.conj_apply, map_mul, map_inv, VariableChange.mapHom_apply,
       VariableChange.map_scaling]
 
-/-- **The scaling coaction** on `Γ^{⊗_A n}`. It classifies, over `Γ^{⊗_A n}[T, T⁻¹]`, the
-conjugate of the universal string of `n` composable arrows by the pure scaling `(T⁻¹, 0, 0, 0)`.
-It multiplies `aᵢ` by `Tⁱ`, fixes the scaling coordinates `u`, and multiplies the coordinates
-`r`, `s`, `t` of each arrow by `T²`, `T`, `T³`. -/
+/-- *The scaling coaction* on $`\Gamma^{\otimes_A n}`. It classifies, over
+$`\Gamma^{\otimes_A n}[T, T^{-1}]`, the conjugate of the universal string of {lean}`n` composable
+arrows by the pure scaling $`(T^{-1}, 0, 0, 0)`. It multiplies $`a_i` by $`T^i`, fixes the scaling
+coordinates $`u`, and multiplies the coordinates $`r`, $`s`, $`t` of each arrow by $`T^2`,
+{name}`T`, $`T^3`. -/
 def cobarScaling (n : ℕ) : cobarRing n →+* LaurentPolynomial (cobarRing n) :=
   (cobarNerveEquiv _ n).symm
     (((scalingConj _ (genericUnit (cobarRing n))⁻¹).mapComposableArrows n).obj
       (cobarNerveEquiv _ n C))
 
-/-- **The coaction in coordinates.** `cobarScaling n` classifies the string whose first curve and
-changes of variables are those of the universal string over `Γ^{⊗_A n}[T, T⁻¹]`, acted on and
-conjugated by the pure scaling `(T⁻¹, 0, 0, 0)`. -/
+/-- *The coaction in coordinates.* {lean}`cobarScaling n` classifies the string whose first curve
+and changes of variables are those of the universal string over $`\Gamma^{\otimes_A n}[T, T^{-1}]`,
+acted on and conjugated by the pure scaling $`(T^{-1}, 0, 0, 0)`. -/
 theorem cobarRingEquiv_cobarScaling (n : ℕ) :
     cobarRingEquiv _ n (cobarScaling n) =
       (scaling _ (genericUnit (cobarRing n))⁻¹ • (cobarRingEquiv _ n C).1,
@@ -165,9 +198,9 @@ theorem cobarRingEquiv_cobarScaling (n : ℕ) :
   simp only [nerveEquiv_apply, Functor.mapComposableArrows_obj_obj,
     Functor.mapComposableArrows_obj_map, back_scalingConj_obj, scalingConj_map_hom]
 
-/-- Composing the coaction with `k : Γ^{⊗_A n}[T, T⁻¹] →+* R` classifies the conjugate, by the
-pure scaling `(k T⁻¹, 0, 0, 0)`, of the string classified by the restriction of `k` to
-`Γ^{⊗_A n}`. -/
+/-- Composing the coaction with a ring homomorphism $`k` from $`\Gamma^{\otimes_A n}[T, T^{-1}]` to
+$`R` classifies the conjugate, by the pure scaling $`(k T^{-1}, 0, 0, 0)`, of the string classified
+by the restriction of {lean}`k` to $`\Gamma^{\otimes_A n}`. -/
 theorem cobarRingEquiv_comp_cobarScaling (n : ℕ) {R : Type*} [CommRing R]
     (k : LaurentPolynomial (cobarRing n) →+* R) :
     cobarRingEquiv R n (k.comp (cobarScaling n)) =
@@ -183,7 +216,7 @@ theorem cobarRingEquiv_comp_cobarScaling (n : ℕ) {R : Type*} [CommRing R]
   · simp only [MulAut.conj_apply, VariableChange.map_mul, VariableChange.map_inv,
       VariableChange.map_scaling]
 
-/-- **The coaction commutes with the structure maps** of the cobar construction: conjugation by a
+/-- *The coaction commutes with the structure maps* of the cobar construction: conjugation by a
 pure scaling commutes with the simplicial operators of the nerve. -/
 theorem cobarScaling_comp_cobarMap {m n : SimplexCategory} (f : m ⟶ n) :
     (cobarScaling n.len).comp (cobarMap f) =
@@ -197,7 +230,8 @@ theorem cobarScaling_comp_cobarMap {m n : SimplexCategory} (f : m ⟶ n) :
   exact (NatTrans.naturality_apply (nerveMap (scalingConj _ (genericUnit (cobarRing n.len))⁻¹))
     f.op _).symm
 
-/-- The coaction on `Γ^{⊗_A (n + 1)}` extends the coaction on the first `n` factors. -/
+/-- The coaction on $`\Gamma^{\otimes_A (n + 1)}` extends the coaction on the first {lean}`n`
+factors. -/
 theorem cobarScaling_comp_algebraMap (n : ℕ) :
     (cobarScaling (n + 1)).comp (algebraMap (cobarRing n) (cobarRing (n + 1))) =
       (AddMonoidAlgebra.mapRingHom ℤ (algebraMap (cobarRing n) (cobarRing (n + 1)))).comp
@@ -205,7 +239,7 @@ theorem cobarScaling_comp_algebraMap (n : ℕ) :
   have h := cobarScaling_comp_cobarMap (SimplexCategory.δ (Fin.last (n + 1)) : ⦋n⦌ ⟶ ⦋n + 1⦌)
   rwa [cobarMap_δ_last] at h
 
-/-- At `T = 1` the coaction is the identity: conjugation by the identity is the identity. -/
+/-- At $`T = 1` the coaction is the identity: conjugation by the identity is the identity. -/
 theorem eval₂_one_comp_cobarScaling (n : ℕ) :
     (eval₂ (RingHom.id _) 1).comp (cobarScaling n) = RingHom.id (cobarRing n) := by
   apply (cobarRingEquiv _ n).injective
@@ -220,8 +254,8 @@ theorem eval₂_one_comp_cobarScaling (n : ℕ) :
 
 /-! ### Values on generators -/
 
-/-- **The coaction on the coefficients** `A = ℤ[a₁, ⋯, a₆]`: it multiplies `aᵢ` by `Tⁱ`, where
-`i` is the weight `coefficientWeight` of `aᵢ`. -/
+/-- *The coaction on the coefficients* $`A = \mathbb{Z}[a_1, \cdots, a_6]`: it multiplies $`a_i` by
+$`T^i`, where $`i` is the weight {name}`coefficientWeight` of $`a_i`. -/
 theorem cobarScaling_zero_apply (f : MvPolynomial Coeff ℤ) :
     cobarScaling 0 f =
       MvPolynomial.aeval (fun i ↦ T 1 ^ coefficientWeight i * C (MvPolynomial.X i)) f := by
@@ -235,8 +269,8 @@ theorem cobarScaling_zero_apply (f : MvPolynomial Coeff ℤ) :
   -- Both sides evaluate the same polynomial; they differ only in spelling `A` as `cobarRing 0`.
   rfl
 
-/-- A polynomial in the coefficients that is weighted homogeneous of weight `k` for the weights
-`coefficientWeight` is homogeneous of weight `k` for the coaction. -/
+/-- A polynomial in the coefficients that is weighted homogeneous of weight {lean}`k` for the
+weights {name}`coefficientWeight` is homogeneous of weight {lean}`k` for the coaction. -/
 theorem cobarScaling_zero_eq_C_mul_T_of_isWeightedHomogeneous {f : MvPolynomial Coeff ℤ} {k : ℕ}
     (hf : f.IsWeightedHomogeneous coefficientWeight k) : cobarScaling 0 f = C f * T k := by
   have hC : (MvPolynomial.aeval fun i ↦ C (MvPolynomial.X i)).toRingHom =
@@ -245,8 +279,8 @@ theorem cobarScaling_zero_eq_C_mul_T_of_isWeightedHomogeneous {f : MvPolynomial 
   rw [cobarScaling_zero_apply, hf.aeval_pow_mul, T_pow, mul_one, mul_comm]
   exact congrArg (· * T k) (RingHom.congr_fun hC f)
 
-/-- The coaction conjugates the change of variables `(u, r, s, t)` of the last arrow of
-`Γ^{⊗_A (n + 1)}` by the pure scaling `(T⁻¹, 0, 0, 0)`. -/
+/-- The coaction conjugates the change of variables $`(u, r, s, t)` of the last arrow of
+$`\Gamma^{\otimes_A (n + 1)}` by the pure scaling $`(T^{-1}, 0, 0, 0)`. -/
 theorem map_cobarScaling_universalChange (n : ℕ) :
     (universalChange (cobarRing n)).map (cobarScaling (n + 1)) =
       MulAut.conj (scaling _ (genericUnit _)⁻¹) ((universalChange (cobarRing n)).map C) := by
@@ -256,7 +290,7 @@ theorem map_cobarScaling_universalChange (n : ℕ) :
   dsimp only
   rw [cobarRingEquiv_succ_apply_snd_last]
 
-/-- The coaction fixes the scaling coordinate `u` of the last arrow, as a unit. -/
+/-- The coaction fixes the scaling coordinate $`u` of the last arrow, as a unit. -/
 theorem units_map_cobarScaling_universalChange_u (n : ℕ) :
     Units.map (cobarScaling (n + 1)).toMonoidHom (universalChange (cobarRing n)).u =
       Units.map (C (R := cobarRing (n + 1))).toMonoidHom (universalChange (cobarRing n)).u := by
@@ -265,13 +299,13 @@ theorem units_map_cobarScaling_universalChange_u (n : ℕ) :
   rw [RingHom.toMonoidHom_eq_coe, RingHom.toMonoidHom_eq_coe]
   exact h
 
-/-- The coaction fixes the scaling coordinate `u` of the last arrow. -/
+/-- The coaction fixes the scaling coordinate $`u` of the last arrow. -/
 theorem cobarScaling_universalChange_u (n : ℕ) :
     cobarScaling (n + 1) ((universalChange (cobarRing n)).u : cobarRing (n + 1)) =
       C ((universalChange (cobarRing n)).u : cobarRing (n + 1)) :=
   congrArg Units.val (units_map_cobarScaling_universalChange_u n)
 
-/-- The coaction multiplies the coordinate `r` of the last arrow by `T²`. -/
+/-- The coaction multiplies the coordinate $`r` of the last arrow by $`T^2`. -/
 theorem cobarScaling_universalChange_r (n : ℕ) :
     cobarScaling (n + 1) (universalChange (cobarRing n)).r =
       C (universalChange (cobarRing n)).r * T 2 := by
@@ -281,7 +315,7 @@ theorem cobarScaling_universalChange_r (n : ℕ) :
   rw [h, T_pow, mul_comm]
   norm_num
 
-/-- The coaction multiplies the coordinate `s` of the last arrow by `T`. -/
+/-- The coaction multiplies the coordinate $`s` of the last arrow by {name}`T`. -/
 theorem cobarScaling_universalChange_s (n : ℕ) :
     cobarScaling (n + 1) (universalChange (cobarRing n)).s =
       C (universalChange (cobarRing n)).s * T 1 := by
@@ -291,7 +325,7 @@ theorem cobarScaling_universalChange_s (n : ℕ) :
   rw [h]
   exact mul_comm _ _
 
-/-- The coaction multiplies the coordinate `t` of the last arrow by `T³`. -/
+/-- The coaction multiplies the coordinate $`t` of the last arrow by $`T^3`. -/
 theorem cobarScaling_universalChange_t (n : ℕ) :
     cobarScaling (n + 1) (universalChange (cobarRing n)).t =
       C (universalChange (cobarRing n)).t * T 3 := by
@@ -303,7 +337,7 @@ theorem cobarScaling_universalChange_t (n : ℕ) :
 
 /-! ### The weight characters -/
 
-/-- The coaction fixes every integer power of the scaling coordinate `u` of the last arrow. -/
+/-- The coaction fixes every integer power of the scaling coordinate $`u` of the last arrow. -/
 @[simp]
 theorem cobarScaling_universalChange_u_zpow (n : ℕ) (k : ℤ) :
     cobarScaling (n + 1) ((universalChange (cobarRing n)).u ^ k : (ChangeRing (cobarRing n))ˣ) =
@@ -315,16 +349,18 @@ theorem cobarScaling_universalChange_u_zpow (n : ℕ) (k : ℤ) :
     rw [map_zpow, map_zpow, units_map_cobarScaling_universalChange_u]
   exact congrArg Units.val h
 
-/-- The weight character `u⁻ᵏ` is fixed by the coaction. The ring `Γ` is spelled
-`cobarRing ⦋1⦌.len`, the source of the edges `SimplexCategory.mkOfLe` in `cobarWeight`. -/
+/-- The weight character $`u^{-k}` is fixed by the coaction. The ring $`\Gamma` is spelled
+{lean}`cobarRing ⦋1⦌.len`, the source of the edges {name}`SimplexCategory.mkOfLe` in
+{name}`cobarWeight`. -/
 private theorem cobarScaling_weightCharacter (k : ℤ) :
     cobarScaling ⦋1⦌.len (weightCharacter k : ArrowRing) =
       C (R := cobarRing ⦋1⦌.len) (weightCharacter k : ArrowRing) := by
   rw [weightCharacter_def]
   exact cobarScaling_universalChange_u_zpow 0 (-k)
 
-/-- **The weights of the weighted structure maps are fixed by the coaction**: the twist
-`cobarWeight k f` is a power of the scaling coordinates, which conjugation by a scaling fixes. -/
+/-- *The weights of the weighted structure maps are fixed by the coaction*: the twist
+{lean}`cobarWeight k f` is a power of the scaling coordinates, which conjugation by a scaling fixes.
+-/
 @[simp]
 theorem cobarScaling_cobarWeight (k : ℤ) {m n : SimplexCategory} (f : m ⟶ n) :
     cobarScaling n.len (cobarWeight k f) = C (cobarWeight k f) := by
@@ -333,10 +369,10 @@ theorem cobarScaling_cobarWeight (k : ℤ) {m n : SimplexCategory} (f : m ⟶ n)
 
 /-! ### Coassociativity -/
 
-/-- **The coaction is coassociative**: conjugating by two pure scalings in succession is
-conjugating by their product. The right side applies the comultiplication `T ↦ T ⊗ T` of
-`B[T, T⁻¹]` (`LaurentPolynomial.comulRingHom`), which sends `b Tⁿ` to `(b Tⁿ) Tⁿ` in
-`B[T, T⁻¹][T, T⁻¹]` (inner variable first). -/
+/-- *The coaction is coassociative*: conjugating by two pure scalings in succession is conjugating
+by their product. The right side applies the comultiplication $`T \mapsto T \otimes T` of
+$`B[T, T^{-1}]` ({name}`LaurentPolynomial.comulRingHom`), which sends $`b T^n` to $`(b T^n) T^n` in
+$`B[T, T^{-1}][T, T^{-1}]` (inner variable first). -/
 theorem mapRingHom_cobarScaling_comp_cobarScaling (n : ℕ) :
     (AddMonoidAlgebra.mapRingHom ℤ (cobarScaling n)).comp (cobarScaling n) =
       (comulRingHom (cobarRing n)).comp (cobarScaling n) := by
@@ -361,7 +397,7 @@ theorem mapRingHom_cobarScaling_comp_cobarScaling (n : ℕ) :
 
 /-! ### The weight components -/
 
-/-- The **weight-`w` component** of a cochain: the coefficient of `Tʷ` in its image under the
+/-- The *weight-{lean}`w` component* of a cochain: the coefficient of $`T^w` in its image under the
 coaction. -/
 def cobarScalingComponent (n : ℕ) (w : ℤ) : cobarRing n →+ cobarRing n where
   toFun x := (cobarScaling n x).coeff w
@@ -372,7 +408,7 @@ theorem cobarScalingComponent_apply (n : ℕ) (w : ℤ) (x : cobarRing n) :
     cobarScalingComponent n w x = (cobarScaling n x).coeff w :=
   (rfl)
 
-/-- **The weight-`w` component is homogeneous of weight `w`.** -/
+/-- *The weight-{lean}`w` component is homogeneous of weight {lean}`w`.* -/
 @[simp]
 theorem cobarScaling_cobarScalingComponent (n : ℕ) (w : ℤ) (x : cobarRing n) :
     cobarScaling n (cobarScalingComponent n w x) = C (cobarScalingComponent n w x) * T w := by
@@ -381,7 +417,7 @@ theorem cobarScaling_cobarScalingComponent (n : ℕ) (w : ℤ) (x : cobarRing n)
   simp only [RingHom.comp_apply, AddMonoidAlgebra.coeff_mapRingHom, coeff_comulRingHom] at h
   rw [cobarScalingComponent_apply, h, mul_comm]
 
-/-- **A cochain is the sum of its weight components.** -/
+/-- *A cochain is the sum of its weight components.* -/
 theorem sum_cobarScalingComponent (n : ℕ) (x : cobarRing n) :
     ∑ w ∈ (cobarScaling n x).coeff.support, cobarScalingComponent n w x = x := by
   have h := RingHom.congr_fun (eval₂_one_comp_cobarScaling n) x
@@ -395,7 +431,7 @@ theorem cobarScalingComponent_cobarScalingComponent (n : ℕ) (v w : ℤ) (x : c
       if w = v then cobarScalingComponent n w x else 0 := by
   rw [cobarScalingComponent_apply (w := v), cobarScaling_cobarScalingComponent, coeff_C_mul_T]
 
-/-- **The coaction takes values in polynomials in `T`.** -/
+/-- *The coaction takes values in polynomials in {name}`T`.* -/
 theorem exists_toLaurent_comp_eq_cobarScaling : ∀ n : ℕ,
     ∃ ψ : cobarRing n →+* Polynomial (cobarRing n), Polynomial.toLaurent.comp ψ = cobarScaling n
   | 0 => by
@@ -425,7 +461,7 @@ theorem exists_toLaurent_comp_eq_cobarScaling : ∀ n : ℕ,
       · simp [Polynomial.toLaurent_X]
       · simp [Polynomial.toLaurent_X_pow, T_pow]
 
-/-- **The cobar complex has no terms of negative weight**: every weight component of negative
+/-- *The cobar complex has no terms of negative weight*: every weight component of negative
 weight vanishes. -/
 theorem cobarScalingComponent_eq_zero_of_neg (n : ℕ) {w : ℤ} (hw : w < 0) (x : cobarRing n) :
     cobarScalingComponent n w x = 0 := by
@@ -434,7 +470,7 @@ theorem cobarScalingComponent_eq_zero_of_neg (n : ℕ) {w : ℤ} (hw : w < 0) (x
 
 /-! ### The weighted cobar complex -/
 
-/-- **The weight components commute with the weighted structure maps.** -/
+/-- *The weight components commute with the weighted structure maps.* -/
 theorem cobarScalingComponent_weightedCobarMap (k w : ℤ) {m n : SimplexCategory} (f : m ⟶ n)
     (x : cobarRing m.len) :
     cobarScalingComponent n.len w (weightedCobarMap k f x) =
@@ -443,7 +479,8 @@ theorem cobarScalingComponent_weightedCobarMap (k w : ℤ) {m n : SimplexCategor
     ← RingHom.comp_apply, cobarScaling_comp_cobarMap]
   simp [coeff_C_mul]
 
-/-- The weight-`w` component, as an endomorphism of the weight-`k` cobar construction. -/
+/-- The weight-{lean}`w` component, as an endomorphism of the weight-{lean}`k` cobar construction.
+-/
 def weightedCobarObjectComponent (k w : ℤ) : weightedCobarObject k ⟶ weightedCobarObject k where
   app n := AddCommGrpCat.ofHom (cobarScalingComponent n.len w)
   naturality _ _ f := by
@@ -455,7 +492,7 @@ theorem weightedCobarObjectComponent_app_hom (k w : ℤ) (n : SimplexCategory) :
     ((weightedCobarObjectComponent k w).app n).hom = cobarScalingComponent n.len w :=
   (rfl)
 
-/-- The weight-`w` component, as a cochain map of the weight-`k` cobar complex. -/
+/-- The weight-{lean}`w` component, as a cochain map of the weight-{lean}`k` cobar complex. -/
 def weightedCobarComplexComponent (k w : ℤ) : weightedCobarComplex k ⟶ weightedCobarComplex k :=
   (AlgebraicTopology.alternatingCofaceMapComplex AddCommGrpCat).map
     (weightedCobarObjectComponent k w)

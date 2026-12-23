@@ -7,38 +7,41 @@ module
 
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Category
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of finite étale schemes to a nonempty scheme over a connected base
 
-Let `f : T ⟶ S` be a morphism of schemes with `S` connected and `T` nonempty. Base change of
-finite étale schemes along `f` is then faithful and reflects isomorphisms. Indeed, for a
-geometric point `x` of `T`, base change along `f` followed by the geometric fibre at `x` is the
-geometric fibre at `x ≫ f` (`TauCeti.FiniteEtaleScheme.pullbackCompFiberIso`), which is a fibre
-functor of the Galois category of finite étale `S`-schemes, hence faithful and conservative.
+Let $`f : T \longrightarrow S` be a morphism of schemes with $`S` connected and $`T` nonempty. Base
+change of finite étale schemes along $`f` is then faithful and reflects isomorphisms. Indeed, for a
+geometric point $`x` of $`T`, base change along $`f` followed by the geometric fibre at $`x` is the
+geometric fibre at $`x \gg f` ({name}`TauCeti.FiniteEtaleScheme.pullbackCompFiberIso`), which is a
+fibre functor of the Galois category of finite étale $`S`-schemes, hence faithful and conservative.
 
-Neither hypothesis can be dropped. If `T` is empty and `S` is not, base change identifies the
-two morphisms `S ⊔ S ⟶ S ⊔ S` over `S` that fold both summands onto the first, respectively the
-second, summand. If `S` is the disjoint union of two points and `T` is one of them, base change
-identifies the identity of `S ⊔ S` with the automorphism that swaps the two summands over the
-other point.
+Neither hypothesis can be dropped. If $`T` is empty and $`S` is not, base change identifies the two
+morphisms $`S \sqcup S \longrightarrow S \sqcup S` over $`S` that fold both summands onto the first,
+respectively the second, summand. If $`S` is the disjoint union of two points and $`T` is one of
+them, base change identifies the identity of $`S \sqcup S` with the automorphism that swaps the two
+summands over the other point.
 
-The morphism `f` need not be dominant, in contrast with
-`TauCeti.FiniteEtaleScheme.faithful_pullback`. The main example is a closed immersion into a
-connected scheme, such as the inclusion of the punctured spectrum of a hypersurface section into
-a connected punctured spectrum.
+The morphism $`f` need not be dominant, in contrast with
+{name (scope := "TauCeti.AlgebraicGeometry.FiniteEtale.MorphismProperty")}`TauCeti.FiniteEtaleScheme.faithful_pullback`.
+The main example is a closed immersion into a connected scheme, such as the inclusion of the
+punctured spectrum of a hypersurface section into a connected punctured spectrum.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.faithful_pullback_of_preconnectedSpace`: base change to a nonempty
-  scheme over a connected base is faithful.
-* `TauCeti.FiniteEtaleScheme.reflectsIsomorphisms_pullback_of_preconnectedSpace`: base change to a
-  nonempty scheme over a connected base reflects isomorphisms.
+* {forward}`TauCeti.FiniteEtaleScheme.faithful_pullback_of_preconnectedSpace`: base change to a
+  nonempty scheme over a connected base is faithful.
+* {forward}`TauCeti.FiniteEtaleScheme.reflectsIsomorphisms_pullback_of_preconnectedSpace`: base
+  change to a nonempty scheme over a connected base reflects isomorphisms.
 
 ## References
 
-* A. Grothendieck, *SGA 1*, Exposé V, §4.
-* H. W. Lenstra, *Galois theory for schemes*, Section 3.
+* A. Grothendieck, _SGA 1_, Exposé V, §4.
+* H. W. Lenstra, _Galois theory for schemes_, Section 3.
 -/
 
 public section

@@ -12,25 +12,29 @@ public import Mathlib.CategoryTheory.Sites.InducedTopology
 public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.Algebra.Category.CommAlgCat.Fppf
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Zariski.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic Zariski topology is induced from LRS-schemes
 
-The algebraic Zariski topology on `(CommAlgCat R)ᵒᵖ` is defined without schemes, by finite
-principal-localization families whose denominators generate the unit ideal. This comparison
-module shows that it agrees with the topology induced along Mathlib's relative spectrum functor
-`algSpec` from the Zariski topology on LRS-schemes over `Spec R`. The comparison is not an input
-to the native theory.
+The algebraic Zariski topology on $`(\operatorname{CommAlgCat} R)^{\mathrm{op}}` is defined without
+schemes, by finite principal-localization families whose denominators generate the unit ideal. This
+comparison module shows that it agrees with the topology induced along Mathlib's relative spectrum
+functor {name (full := AlgebraicGeometry.algSpec)}`algSpec` from the Zariski topology on LRS-schemes
+over $`\operatorname{Spec} R`. The comparison is not an input to the native theory.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.isCoverDense_algSpec_zariskiTopology`: relative spectra are cover-dense
-  among LRS-schemes over `Spec R` for the Zariski topology.
-* `TauCeti.CommAlgCat.zariskiTopology_eq_induced`: the algebraic Zariski topology is the topology
-  induced along `algSpec`.
-* `TauCeti.CommAlgCat.isContinuous_algSpec_zariskiTopology`,
-  `TauCeti.CommAlgCat.isDenseSubsite_algSpec_zariskiTopology`: `algSpec` is continuous, and the
-  algebraic Zariski site is a dense subsite of LRS-schemes over `Spec R`.
+* {forward}`TauCeti.CommAlgCat.isCoverDense_algSpec_zariskiTopology`: relative spectra are
+  cover-dense among LRS-schemes over $`\operatorname{Spec} R` for the Zariski topology.
+* {forward}`TauCeti.CommAlgCat.zariskiTopology_eq_induced`: the algebraic Zariski topology is the
+  topology induced along {name (full := AlgebraicGeometry.algSpec)}`algSpec`.
+* {forward}`TauCeti.CommAlgCat.isContinuous_algSpec_zariskiTopology`,
+  {forward}`TauCeti.CommAlgCat.isDenseSubsite_algSpec_zariskiTopology`:
+  {name (full := AlgebraicGeometry.algSpec)}`algSpec` is continuous, and the algebraic Zariski site
+  is a dense subsite of LRS-schemes over $`\operatorname{Spec} R`.
 
 ## References
 
@@ -47,8 +51,8 @@ namespace CommAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- The relative spectrum of the principal localization `A ⟶ A[1/g]` is the morphism
-`Spec A[1/g] ⟶ Spec A` induced by the algebra map. -/
+/-- The relative spectrum of the principal localization $`A \longrightarrow A[1/g]` is the morphism
+$`\operatorname{Spec} A[1/g] \longrightarrow \operatorname{Spec} A` induced by the algebra map. -/
 theorem algSpec_map_principalLocalizationMap_op_left (A : CommAlgCat.{u} R) (g : A) :
     ((algSpec (CommRingCat.of R)).map (principalLocalizationMap A g).op).left =
       Spec.map (CommRingCat.ofHom (algebraMap A (Localization.Away g))) := by
@@ -65,7 +69,8 @@ open _root_.CommAlgCat
 
 variable (R : Type u) [CommRing R]
 
-/-- Relative spectra are cover-dense among schemes over `Spec R` for the Zariski topology. -/
+/-- Relative spectra are cover-dense among schemes over $`\operatorname{Spec} R` for the Zariski
+topology. -/
 instance isCoverDense_algSpec_zariskiTopology :
     (algSpec (CommRingCat.of R)).IsCoverDense
       (Scheme.zariskiTopology.over (Spec (CommRingCat.of R))) :=
@@ -73,8 +78,9 @@ instance isCoverDense_algSpec_zariskiTopology :
 
 variable {R}
 
-/-- A sieve `S` on `A` contains `f : Y ⟶ op A` iff the sieve on `Spec A` underlying its image
-along `algSpec` contains the underlying scheme morphism of `algSpec.map f`. -/
+/-- A sieve {lean}`S` on {lean}`A` contains {lean}`f : Y ⟶ op A` iff the sieve on
+$`\operatorname{Spec} A` underlying its image along {name}`algSpec` contains the underlying scheme
+morphism of {lean}`(algSpec (CommRingCat.of R)).map f`. -/
 theorem mem_iff_overEquiv_functorPushforward_algSpec {A : CommAlgCat.{u} R} (S : Sieve (op A))
     {Y : (CommAlgCat.{u} R)ᵒᵖ} (f : Y ⟶ op A) :
     S f ↔ Sieve.overEquiv _ (S.functorPushforward (algSpec (CommRingCat.of R)))
@@ -88,8 +94,8 @@ theorem mem_iff_overEquiv_functorPushforward_algSpec {A : CommAlgCat.{u} R} (S :
     (algSpec (CommRingCat.of R)) (op A)).u_l_eq S]
   rw [Sieve.functorPullback_apply, Presieve.functorPullback_mem]
 
-/-- The image along `algSpec` of an algebraic Zariski covering sieve covers in the Zariski topology
-on LRS-schemes over `Spec R`. -/
+/-- The image along {name}`algSpec` of an algebraic Zariski covering sieve covers in the Zariski
+topology on LRS-schemes over $`\operatorname{Spec} R`. -/
 theorem functorPushforward_algSpec_mem_of_mem_zariskiTopology {A : CommAlgCat.{u} R}
     {S : Sieve (op A)} (hS : S ∈ zariskiTopology R (op A)) :
     S.functorPushforward (algSpec (CommRingCat.of R)) ∈
@@ -105,8 +111,8 @@ theorem functorPushforward_algSpec_mem_of_mem_zariskiTopology {A : CommAlgCat.{u
       (hS i)) g
   rwa [algSpec_map_principalLocalizationMap_op_left] at this
 
-/-- A sieve on `A` whose image along `algSpec` covers in the Zariski topology on LRS-schemes over
-`Spec R` is an algebraic Zariski covering sieve. -/
+/-- A sieve on {lean}`A` whose image along {name}`algSpec` covers in the Zariski topology on
+LRS-schemes over $`\operatorname{Spec} R` is an algebraic Zariski covering sieve. -/
 theorem mem_zariskiTopology_of_functorPushforward_algSpec_mem {A : CommAlgCat.{u} R}
     {S : Sieve (op A)}
     (hS : S.functorPushforward (algSpec (CommRingCat.of R)) ∈
@@ -133,9 +139,9 @@ theorem mem_zariskiTopology_of_functorPushforward_algSpec_mem {A : CommAlgCat.{u
   exact Sieve.downward_closed _ (by apply h𝒰; exact Presieve.ofArrows.mk _) _
 
 variable (R) in
-/-- **The algebraic Zariski topology is induced from LRS-schemes.** A sieve on `A` covers in the
-algebraic Zariski topology of `(CommAlgCat R)ᵒᵖ` iff its image along `algSpec` covers `Spec A` in
-the Zariski topology on LRS-schemes over `Spec R`. -/
+/-- *The algebraic Zariski topology is induced from LRS-schemes.* A sieve on $`A` covers in the
+algebraic Zariski topology of {lean}`(CommAlgCat R)ᵒᵖ` iff its image along {name}`algSpec` covers
+$`\operatorname{Spec} A` in the Zariski topology on LRS-schemes over $`\operatorname{Spec} R`. -/
 theorem zariskiTopology_eq_induced :
     zariskiTopology R = (algSpec (CommRingCat.of R)).inducedTopology
       (Scheme.zariskiTopology.over (Spec (CommRingCat.of R))) := by
@@ -151,15 +157,16 @@ theorem zariskiTopology_eq_induced :
 variable (R)
 
 /-- The relative spectrum functor is continuous for the algebraic Zariski topology: restricting a
-Zariski sheaf on LRS-schemes over `Spec R` along `algSpec` gives an algebraic Zariski sheaf. -/
+Zariski sheaf on LRS-schemes over $`\operatorname{Spec} R` along {name}`algSpec` gives an algebraic
+Zariski sheaf. -/
 instance isContinuous_algSpec_zariskiTopology :
     (algSpec (CommRingCat.of R)).IsContinuous (zariskiTopology R)
       (Scheme.zariskiTopology.over (Spec (CommRingCat.of R))) := by
   rw [zariskiTopology_eq_induced]
   infer_instance
 
-/-- The algebraic Zariski site `(CommAlgCat R)ᵒᵖ` is a dense subsite of LRS-schemes over `Spec R`
-with the Zariski topology. -/
+/-- The algebraic Zariski site {lean}`(CommAlgCat R)ᵒᵖ` is a dense subsite of LRS-schemes over
+$`\operatorname{Spec} R` with the Zariski topology. -/
 instance isDenseSubsite_algSpec_zariskiTopology :
     (algSpec (CommRingCat.of R)).IsDenseSubsite (zariskiTopology R)
       (Scheme.zariskiTopology.over (Spec (CommRingCat.of R))) := by

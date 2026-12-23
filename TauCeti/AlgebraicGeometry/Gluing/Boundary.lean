@@ -8,16 +8,18 @@ module
 public import TauCeti.AlgebraicGeometry.Gluing.Separated
 import TauCeti.Topology.Frontier
 
+set_option doc.verso true
+
 /-!
 # Separated gluing away from the boundary
 
-Suppose a map from an open subscheme `V ⊆ Y` to `X` is universally closed and restricts to
-an open immersion on `U ⊆ V`, all over a common base `S`. For an open `W ⊆ Y` containing `U`,
-we can glue `X` to `W` along `U`. When `X` and `Y` are separated over `S`, the gluing is
-separated exactly when `V ∩ W` misses the frontier of `U` in `Y`.
+Suppose a map from an open subscheme $`V \subseteq Y` to $`X` is universally closed and restricts to
+an open immersion on $`U \subseteq V`, all over a common base $`S`. For an open $`W \subseteq Y`
+containing $`U`, we can glue $`X` to $`W` along $`U`. When $`X` and $`Y` are separated over $`S`,
+the gluing is separated exactly when $`V \cap W` misses the frontier of $`U` in $`Y`.
 
-In particular one can take `W` to be the complement of the closure of `V ∖ U`. In the two-open
-construction of a compactification this removes the unwanted boundary of a proper extension
+In particular one can take $`W` to be the complement of the closure of $`V \setminus U`. In the
+two-open construction of a compactification this removes the unwanted boundary of a proper extension
 while retaining the whole open along which the pieces are glued.
 
 ## References
@@ -35,9 +37,9 @@ namespace AlgebraicGeometry
 
 variable {X Y S : Scheme.{u}} {U V W : Y.Opens}
 
-/-- The gluing of `X` and `W` along `U` is separated exactly when no point of the frontier
-of `U` lies in both `V` and `W`, provided the overlap map to `X` extends to a universally
-closed map on `V`. -/
+/-- The gluing of {lean}`X` and {lean}`W` along {lean}`U` is separated exactly when no point of the
+frontier of {lean}`U` lies in both {lean}`V` and {lean}`W`, provided the overlap map to {lean}`X`
+extends to a universally closed map on {lean}`V`. -/
 theorem IsSeparated.pushout_desc_iff_disjoint_frontier (hUV : U ≤ V) (hUW : U ≤ W)
     (p : V.toScheme ⟶ X) [UniversallyClosed p] [IsOpenImmersion (Y.homOfLE hUV ≫ p)]
     (f : X ⟶ S) (g : Y ⟶ S) [IsSeparated f] [IsSeparated g] (hp : p ≫ f = V.ι ≫ g) :
@@ -58,8 +60,9 @@ theorem IsSeparated.pushout_desc_iff_disjoint_frontier (hUV : U ≤ V) (hUW : U 
     (V ⊓ W).ι.isOpenEmbedding.isOpenMap.isClosed_preimage_iff_disjoint_frontier
       (V ⊓ W).ι.continuous U.isOpen
 
-/-- Gluing to the complement of the closure of `V ∖ U` gives a separated scheme over the
-base. This complement is the open `V ⇨ U`, the largest open meeting `V` only in `U`. -/
+/-- Gluing to the complement of the closure of $`V \setminus U` gives a separated scheme over the
+base. This complement is the open {lean}`V ⇨ U`, the largest open meeting {lean}`V` only in
+{lean}`U`. -/
 theorem IsSeparated.pushout_desc_himp (hUV : U ≤ V) (p : V.toScheme ⟶ X)
     [UniversallyClosed p] [IsOpenImmersion (Y.homOfLE hUV ≫ p)]
     (f : X ⟶ S) (g : Y ⟶ S) [IsSeparated f] [IsSeparated g] (hp : p ≫ f = V.ι ≫ g) :

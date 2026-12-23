@@ -11,44 +11,55 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Strata
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Ring.Ultra
 import Mathlib.Topology.MetricSpace.Contracting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the Tate uniformisation onto the nonsingular stratum
 
-Let `K` be a complete non-archimedean normed field and `q ∈ Kˣ` with `‖q‖ < 1`. Modulo the maximal
-ideal, the Tate curve `E_q : y² + xy = x³ + a₄(q) x + a₆(q)` is the nodal cubic `y² + xy = x³`,
-and its points with `‖x‖ = 1` are the points whose reduction is a nonsingular point other than the
-point at infinity. This file shows that every such point is the image of a parameter `u` on the
-unit circle with `‖1 - u‖ = 1`. Together with the converse `norm_tateUniformizationX_eq_one` from
-`TateCurve.Strata`, a point of `E_q(K)` with first coordinate `x` is the image of such a parameter
-exactly when `‖x‖ = 1` (`exists_tateUniformization_eq_some_iff_norm_eq_one`).
+Let $`K` be a complete non-archimedean normed field and $`q \in K^x` with $`\|q\| < 1`. Modulo the
+maximal ideal, the Tate curve $`E_q : y^2 + xy = x^3 + a_4(q) x + a_6(q)` is the nodal cubic
+$`y^2 + xy = x^3`, and its points with $`\|x\| = 1` are the points whose reduction is a nonsingular
+point other than the point at infinity. This file shows that every such point is the image of a
+parameter $`u` on the unit circle with $`\|1 - u\| = 1`. Together with the converse
+{name (full := TauCeti.norm_tateUniformizationX_eq_one)}`norm_tateUniformizationX_eq_one` from
+{module}`TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Strata`, a point of $`E_q(K)` with first
+coordinate $`x` is the image of such a parameter exactly when $`\|x\| = 1`
+({forward (full := TauCeti.exists_tateUniformization_eq_some_iff_norm_eq_one)}`exists_tateUniformization_eq_some_iff_norm_eq_one`).
 Nothing here assumes a discrete value group or restricts the characteristic.
 
-On the nodal cubic the parametrisation `u ↦ (u / (1 - u)², u² / (1 - u)³)` is inverted by
-`(x, y) ↦ y / (x + y)`. For a point `(x, y)` of `E_q(K)` with `‖x‖ = 1` put `c = y / (x + y)`; then
-`‖c‖ = ‖1 - c‖ = 1`. The parameter is the fixed point of
+On the nodal cubic the parametrisation $`u \mapsto (u / (1 - u)^2, u^2 / (1 - u)^3)` is inverted by
+$`(x, y) \mapsto y / (x + y)`. For a point $`(x, y)` of $`E_q(K)` with $`\|x\| = 1` put
+$`c = y / (x + y)`; then $`\|c\| = \|1 - c\| = 1`. The parameter is the fixed point of
 
-`u ↦ c - (1 - u)³ / u · ((1 - c) (Y(u) - u² / (1 - u)³) - c (X(u) - u / (1 - u)²))`
+$`u \mapsto c - (1 - u)^3 / u \cdot ((1 - c) (Y(u) - u^2 / (1 - u)^3) - c (X(u) - u / (1 - u)^2))`
 
-on the closed set `{u : ‖u‖ = ‖1 - u‖ = 1}`. This map is a contraction with constant `‖q‖`, because
-the differences between the Tate coordinates and the nodal parametrisation are `‖q‖`-Lipschitz on
-the unit circle (`norm_tateUniformizationX_sub_sub_le`, `norm_tateUniformizationY_sub_sub_le`
-from `TateCurve.Strata`).
-At the fixed point `x Y(u) = y X(u)`, so `(x, y)` and `(X(u), Y(u))` lie on a common line through
-the origin. Such a line meets `E_q(K)` in at most one point with first coordinate of norm one
-(`eq_and_eq_of_mul_eq_mul_of_equation` from `TateCurve.NodalReduction`), so the two points agree.
+on the closed set $`\{u : \|u\| = \|1 - u\| = 1\}`. This map is a contraction with constant
+$`\|q\|`, because the differences between the Tate coordinates and the nodal parametrisation are
+$`\|q\|`-Lipschitz on the unit circle
+({name (full := TauCeti.norm_tateUniformizationX_sub_sub_le)}`norm_tateUniformizationX_sub_sub_le`,
+{name (full := TauCeti.norm_tateUniformizationY_sub_sub_le)}`norm_tateUniformizationY_sub_sub_le`
+from {module}`TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Strata`). At the fixed point
+$`x Y(u) = y X(u)`, so $`(x, y)` and $`(X(u), Y(u))` lie on a common line through the origin. Such a
+line meets $`E_q(K)` in at most one point with first coordinate of norm one
+({name (full := TauCeti.eq_and_eq_of_mul_eq_mul_of_equation)}`eq_and_eq_of_mul_eq_mul_of_equation`
+from {module}`TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.NodalReduction`), so the two points
+agree.
 
 ## Main results
 
-* `TauCeti.exists_tateUniformizationX_eq_and_tateUniformizationY_eq`: every solution `(x, y)` of
-  the Tate equation with `‖x‖ = 1` is `(X(u), Y(u))` for some `u` with `‖u‖ = ‖1 - u‖ = 1`.
-* `TauCeti.exists_tateUniformization_eq_some_iff_norm_eq_one`: an affine point of `E_q(K)` is the
-  image of a parameter with `‖u‖ = ‖1 - u‖ = 1` exactly when its first coordinate has norm one.
+* {forward}`TauCeti.exists_tateUniformizationX_eq_and_tateUniformizationY_eq`: every solution
+  $`(x, y)` of the Tate equation with $`\|x\| = 1` is $`(X(u), Y(u))` for some $`u` with
+  $`\|u\| = \|1 - u\| = 1`.
+* {forward}`TauCeti.exists_tateUniformization_eq_some_iff_norm_eq_one`: an affine point of $`E_q(K)`
+  is the image of a parameter with $`\|u\| = \|1 - u\| = 1` exactly when its first coordinate has
+  norm one.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, V.3–V.4.
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, V.3–V.4.
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
 -/
 
@@ -62,7 +73,7 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
 /-! ### Solving for the parameter by a contraction -/
 
-/-- The error term of the contraction: the combination `(1 - c) Y(u) - c X(u)` with the nodal
+/-- The error term of the contraction: the combination $`(1 - c) Y(u) - c X(u)` with the nodal
 parametrisation subtracted from each coordinate. -/
 private noncomputable def tateErr (q u : Kˣ) (c : K) : K :=
   (1 - c) * (tateUniformizationY q u - (u : K) ^ 2 / (1 - u) ^ 3) -
@@ -93,11 +104,12 @@ private theorem norm_tateErr_sub_le (q u u' : Kˣ) (hq : ‖(q : K)‖ < 1) {c :
   · exact mul_le_of_le_one_left (norm_nonneg _) hc
       |>.trans (norm_tateUniformizationX_sub_sub_le q u u' hq hu hu')
 
-/-- One step of the contraction, `u ↦ c - (1 - u)³ / u · tateErr q u c`. -/
+/-- One step of the contraction,
+$`u \mapsto c - (1 - u)^3 / u \cdot \operatorname{tateErr}(q, u, c)`. -/
 private noncomputable def tateStep (q u : Kˣ) (c : K) : K :=
   c - (1 - (u : K)) ^ 3 / u * tateErr q u c
 
-/-- The contraction moves every parameter of the stratum to within `‖q‖` of `c`. -/
+/-- The contraction moves every parameter of the stratum to within $`\|q\|` of {lean}`c`. -/
 private theorem norm_tateStep_sub_le (q u : Kˣ) (hq : ‖(q : K)‖ < 1) {c : K} (hc : ‖c‖ ≤ 1)
     (hc' : ‖1 - c‖ ≤ 1) (hu : ‖(u : K)‖ = 1) (h : ‖1 - (u : K)‖ = 1) :
     ‖tateStep q u c - c‖ ≤ ‖(q : K)‖ := by
@@ -105,7 +117,7 @@ private theorem norm_tateStep_sub_le (q u : Kˣ) (hq : ‖(q : K)‖ < 1) {c : K
     div_one, one_mul]
   exact norm_tateErr_le q u hq hc hc' hu
 
-/-- The contraction is `‖q‖`-Lipschitz on the stratum. -/
+/-- The contraction is $`\|q\|`-Lipschitz on the stratum. -/
 private theorem norm_tateStep_sub_tateStep_le (q u u' : Kˣ) (hq : ‖(q : K)‖ < 1) {c : K}
     (hc : ‖c‖ ≤ 1) (hc' : ‖1 - c‖ ≤ 1) (hu : ‖(u : K)‖ = 1) (hu' : ‖(u' : K)‖ = 1)
     (h' : ‖1 - (u' : K)‖ = 1) :
@@ -125,7 +137,7 @@ private theorem norm_tateStep_sub_tateStep_le (q u u' : Kˣ) (hq : ‖(q : K)‖
       (norm_one_sub_cube_div_sub_one_sub_cube_div_le hu' hu) (norm_nonneg _) (norm_nonneg _)
 
 omit [IsUltrametricDist K] [CompleteSpace K] in
-/-- At a fixed point of the contraction, `(1 - c) Y(u) = c X(u)`. -/
+/-- At a fixed point of the contraction, $`(1 - c) Y(u) = c X(u)`. -/
 private theorem one_sub_mul_tateUniformizationY_eq_of_tateStep_eq (q u : Kˣ) {c : K}
     (h : 1 - (u : K) ≠ 0) (hu : tateStep q u c = u) :
     (1 - c) * tateUniformizationY q u = c * tateUniformizationX q u := by
@@ -140,9 +152,9 @@ private theorem one_sub_mul_tateUniformizationY_eq_of_tateStep_eq (q u : Kˣ) {c
   have hm : (1 - (u : K)) ^ 3 / u ≠ 0 := div_ne_zero (pow_ne_zero _ h) u.ne_zero
   exact sub_eq_zero.mp ((mul_eq_zero.mp (key.trans (by ring))).resolve_left hm)
 
-/-- **Solving for the parameter.** For `‖c‖ = ‖1 - c‖ = 1` there is a parameter `u` with
-`‖u‖ = ‖1 - u‖ = 1` and `(1 - c) Y(u) = c X(u)`. It is the fixed point of the contraction
-`tateStep q · c` of the complete set `{u : ‖u‖ = ‖1 - u‖ = 1}`. -/
+/-- *Solving for the parameter.* For $`\|c\| = \|1 - c\| = 1` there is a parameter $`u` with
+$`\|u\| = \|1 - u\| = 1` and $`(1 - c) Y(u) = c X(u)`. It is the fixed point of the contraction
+{lean}`(tateStep q · c)` of the complete set $`\{u : \|u\| = \|1 - u\| = 1\}`. -/
 private theorem exists_one_sub_mul_tateUniformizationY_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1) {c : K}
     (hc : ‖c‖ = 1) (hc' : ‖1 - c‖ = 1) :
     ∃ u : Kˣ, ‖(u : K)‖ = 1 ∧ ‖1 - (u : K)‖ = 1 ∧
@@ -176,9 +188,9 @@ private theorem exists_one_sub_mul_tateUniformizationY_eq (q : Kˣ) (hq : ‖(q 
 
 /-! ### Surjectivity onto the nonsingular stratum -/
 
-/-- **Every solution of the Tate equation with `‖x‖ = 1` comes from the unit circle.** If `(x, y)`
-satisfies `y² + xy = x³ + a₄(q) x + a₆(q)` and `‖x‖ = 1`, then `(x, y) = (X(u), Y(u))` for a
-parameter `u` with `‖u‖ = ‖1 - u‖ = 1`. -/
+/-- *Every solution of the Tate equation with $`\|x\| = 1` comes from the unit circle.* If $`(x, y)`
+satisfies $`y^2 + xy = x^3 + a_4(q) x + a_6(q)` and $`\|x\| = 1`, then $`(x, y) = (X(u), Y(u))` for
+a parameter $`u` with $`\|u\| = \|1 - u\| = 1`. -/
 theorem exists_tateUniformizationX_eq_and_tateUniformizationY_eq (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) {x y : K} (h : (tateCurveAt q hq).toAffine.Equation x y)
     (hx : ‖x‖ = 1) :
@@ -215,9 +227,9 @@ theorem exists_tateUniformizationX_eq_and_tateUniformizationY_eq (q : Kˣ)
       (notMem_zpowers_of_norm_eq_one hq.ne hu (by rintro rfl; simp at hu₁)))) hcross
   exact ⟨u, hu, hu₁, hX, hY⟩
 
-/-- **The Tate uniformisation is onto the nonsingular stratum.** An affine point `(x, y)` of
-`E_q(K)` is the image of the class of a parameter `u` with `‖u‖ = ‖1 - u‖ = 1` exactly when
-`‖x‖ = 1`. -/
+/-- *The Tate uniformisation is onto the nonsingular stratum.* An affine point $`(x, y)` of
+$`E_q(K)` is the image of the class of a parameter $`u` with $`\|u\| = \|1 - u\| = 1` exactly when
+$`\|x\| = 1`. -/
 theorem exists_tateUniformization_eq_some_iff_norm_eq_one (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {x y : K} (h : (tateCurveAt q hq).toAffine.Nonsingular x y) :
     (∃ u : Kˣ, ‖(u : K)‖ = 1 ∧ ‖1 - (u : K)‖ = 1 ∧

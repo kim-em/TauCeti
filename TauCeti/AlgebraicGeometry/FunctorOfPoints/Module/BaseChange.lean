@@ -10,25 +10,33 @@ public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Pushout
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.Family
 public import TauCeti.CategoryTheory.Category.Cat
 public import TauCeti.CategoryTheory.Sites.Descent.DescentToCoalgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change for the module pseudofunctor
 
-For a pullback square `p ≫ f = q ≫ g` in the affine test category `(CommAlgCat R)ᵒᵖ`, that is a
-pushout square of algebras `S → X, S → Y, X → P, Y → P`, the base change map
-`f^* g_* M ⟶ p_* q^* M` of `moduleAdjFamily R` is the map `X ⊗_S M ⟶ P ⊗_Y M`,
-`x ⊗ m ↦ p(x) ⊗ m`. Since `P` is the tensor product `X ⊗_S Y`, this map is an isomorphism
-(Mathlib's `Algebra.IsPushout.cancelBaseChange`), so `moduleAdjFamily R` satisfies
-`Pseudofunctor.HasPullbackBaseChange` (`TauCeti.CommAlgCat.moduleAdjFamily_hasPullbackBaseChange`).
-This is the input needed to read descent data for modules as coalgebras.
+For a pullback square $`p \gg f = q \gg g` in the affine test category
+$`(\operatorname{CommAlgCat}(R))^{\mathrm{op}}`, that is a pushout square of algebras
+$`S \to X, S \to Y, X \to P, Y \to P`, the base change map $`f^* g_* M \longrightarrow p_* q^* M` of
+$`\operatorname{moduleAdjFamily}(R)` is the map $`X \otimes_S M \longrightarrow P \otimes_Y M`,
+$`x \otimes m \mapsto p(x) \otimes m`. Since $`P` is the tensor product $`X \otimes_S Y`, this map
+is an isomorphism (Mathlib's {name}`Algebra.IsPushout.cancelBaseChange`), so
+$`\operatorname{moduleAdjFamily}(R)` satisfies
+{name (full := CategoryTheory.Pseudofunctor.HasPullbackBaseChange)}`Pseudofunctor.HasPullbackBaseChange`
+({forward}`TauCeti.CommAlgCat.moduleAdjFamily_hasPullbackBaseChange`). This is the input needed to
+read descent data for modules as coalgebras.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.moduleAdjFamily_descentBaseChangeApp_eq`: the base change map written with
-  the unit and counit of extension and restriction of scalars and `ModuleCat.extendScalarsComp'`.
-* `TauCeti.CommAlgCat.moduleAdjFamily_descentBaseChangeApp_one_tmul`: it sends `1 ⊗ m` to `1 ⊗ m`.
-* `TauCeti.CommAlgCat.moduleAdjFamily_hasPullbackBaseChange`, using
-  `ModuleCat.isIso_of_isPushout_of_one_tmul`.
+* {forward}`TauCeti.CommAlgCat.moduleAdjFamily_descentBaseChangeApp_eq`: the base change map written
+  with the unit and counit of extension and restriction of scalars and
+  {name}`ModuleCat.extendScalarsComp'`.
+* {forward}`TauCeti.CommAlgCat.moduleAdjFamily_descentBaseChangeApp_one_tmul`: it sends
+  $`1 \otimes m` to $`1 \otimes m`.
+* {forward}`TauCeti.CommAlgCat.moduleAdjFamily_hasPullbackBaseChange`, using
+  {name}`ModuleCat.isIso_of_isPushout_of_one_tmul`.
 -/
 
 public section
@@ -48,9 +56,10 @@ section
 variable {P X Y S : (CommAlgCat.{v} R)ᵒᵖ} (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ S) (g : Y ⟶ S)
     (hw : p ≫ f = q ≫ g) (M : ModuleCat.{v} Y.unop)
 
-/-- The base change map of `moduleAdjFamily R` at a commutative square `p ≫ f = q ≫ g`, written
-with modules: the unit of extension and restriction along `p`, the two composition isomorphisms
-`ModuleCat.extendScalarsComp'` and the counit of extension and restriction along `g`. -/
+/-- The base change map of {lean}`moduleAdjFamily R` at a commutative square $`p \gg f = q \gg g`,
+written with modules: the unit of extension and restriction along {lean}`p`, the two composition
+isomorphisms {name}`ModuleCat.extendScalarsComp'` and the counit of extension and restriction along
+{lean}`g`. -/
 lemma moduleAdjFamily_descentBaseChangeApp_eq :
     (moduleAdjFamily R).descentBaseChangeApp p q f g hw M =
       (extendRestrictScalarsAdj p.unop.hom.toRingHom).unit.app
@@ -73,7 +82,7 @@ lemma moduleAdjFamily_descentBaseChangeApp_eq :
     moduleAdjFamily_comp_forget₁_mapComp'_inv_app] at e
   exact e
 
-/-- The base change map of `moduleAdjFamily R` sends `1 ⊗ m` to `1 ⊗ m`. -/
+/-- The base change map of {lean}`moduleAdjFamily R` sends $`1 \otimes m` to $`1 \otimes m`. -/
 -- The `show` fixes the source and target as modules: as fibres of `moduleAdjFamily R` they carry
 -- no `ModuleCat` coercion to functions.
 lemma moduleAdjFamily_descentBaseChangeApp_one_tmul (m : M) :
@@ -111,8 +120,8 @@ lemma moduleAdjFamily_descentBaseChangeApp_one_tmul (m : M) :
 
 end
 
-/-- The module pseudofunctor `moduleAdjFamily R` satisfies base change along pullback squares of
-the affine test category, that is, along pushouts of commutative `R`-algebras. -/
+/-- The module pseudofunctor {lean}`moduleAdjFamily R` satisfies base change along pullback squares
+of the affine test category, that is, along pushouts of commutative {lean}`R`-algebras. -/
 theorem moduleAdjFamily_hasPullbackBaseChange : (moduleAdjFamily R).HasPullbackBaseChange := by
   intro P X Y S p q f g h
   have hP := CommAlgCat.isPushout_forget₂ h.unop

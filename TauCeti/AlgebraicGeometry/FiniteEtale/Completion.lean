@@ -16,51 +16,58 @@ import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.RingTheory.Etale.FiniteDescent
 import TauCeti.RingTheory.FormalGlueing.Algebras
 import TauCeti.RingTheory.Localization.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending finite étale covers after a flat local base change
 
-Let `A → A'` be a flat local homomorphism of Noetherian local rings such that the closed point is
-the only point of `Spec A'` over the closed point of `Spec A`, for instance the completion of `A`
-at its maximal ideal. Then the punctured spectrum `U'` of `A'` is the preimage of the punctured
-spectrum `U` of `A` (`TauCeti.IsLocalRing.preimage_puncturedSpectrum`). If `A` has depth at
-least two, a finite étale cover `V` of `U` extends to a finite étale cover of `Spec A` if and only
-if its base change to `U'` extends to a finite étale cover of `Spec A'`.
+Let $`A \to A'` be a flat local homomorphism of Noetherian local rings such that the closed point is
+the only point of $`\operatorname{Spec} A'` over the closed point of $`\operatorname{Spec} A`, for
+instance the completion of $`A` at its maximal ideal. Then the punctured spectrum $`U'` of $`A'` is
+the preimage of the punctured spectrum $`U` of $`A`
+({name}`TauCeti.IsLocalRing.preimage_puncturedSpectrum`). If $`A` has depth at least two, a finite
+étale cover $`V` of $`U` extends to a finite étale cover of $`\operatorname{Spec} A` if and only if
+its base change to $`U'` extends to a finite étale cover of $`\operatorname{Spec} A'`.
 
-By the criterion `TauCeti.IsLocalRing.extends_iff_sections_finiteEtale` (Stacks 0BLK), applied to
-`A` and to `A'` (whose depth is at least that of `A`, by the depth formula for flat local
+By the criterion {name}`TauCeti.IsLocalRing.extends_iff_sections_finiteEtale` (Stacks 0BLK), applied
+to $`A` and to $`A'` (whose depth is at least that of $`A`, by the depth formula for flat local
 homomorphisms), both conditions say that the ring of global sections is finite étale. Flat base
-change for sections of the structure sheaf identifies the global sections of the base change of `V`
-with `A' ⊗[A] Γ(V, 𝒪_V)`, and finite étale algebras are stable under base change and descend along
-the faithfully flat map `A → A'`
-(`CommRingCat.finite_and_etale_iff_of_isPushout_of_faithfullyFlat`).
+change for sections of the structure sheaf identifies the global sections of the base change of $`V`
+with $`A' \otimes_{A} \Gamma(V, \mathcal{O}_V)`, and finite étale algebras are stable under base
+change and descend along the faithfully flat map $`A \to A'`
+({name}`CommRingCat.finite_and_etale_iff_of_isPushout_of_faithfullyFlat`).
 
-For the `𝔪`-adic completion `Â` of `A` no depth hypothesis is needed (Stacks 0BLL). Suppose the
-base change of `V` to `U'` is the restriction of a finite étale `Y'` over `Spec Â`, and let `C`
-and `N` be the rings of functions of `V` and of `Y'`, and `P` that of the restriction `W'` of `Y'`
-to `U'`. Flat base change gives `P = Â ⊗[A] C`. Restriction `N → P` becomes bijective after
-inverting any `r` in the maximal ideal of `A`, as both sides are then the functions on the part of
-`Y'` over the basic open `D(r) ⊆ U'`. Formal glueing along `A → Â` then applies to the algebra
-`B ⊆ C × N` of pairs with the same image in `P`: its base change to `Â` is `N`
-(`AlgHom.isBaseChange_snd_equalizer_of_adicCompletion`), so `B` is finite étale over `A` by
-faithfully flat descent, and the projection `B → C` becomes bijective after inverting any element
-of the maximal ideal (`AlgHom.bijective_localizedMap_fst_equalizer`). As the basic opens of these
-elements cover `U`, `V` is the restriction of `Spec B`
-(`TauCeti.AlgebraicGeometry.Spec.isPullback_toSpecΓ_of_bijective_awayMap`).
+For the $`\mathfrak{m}`-adic completion {forward_lean}`Â` of $`A` no depth hypothesis is needed
+(Stacks 0BLL). Suppose the base change of $`V` to $`U'` is the restriction of a finite étale $`Y'`
+over $`\operatorname{Spec} \hat{A}`, and let $`C` and $`N` be the rings of functions of $`V` and of
+$`Y'`, and $`P` that of the restriction $`W'` of $`Y'` to $`U'`. Flat base change gives
+$`P = \hat{A} \otimes_{A} C`. Restriction $`N \to P` becomes bijective after inverting any $`r` in
+the maximal ideal of $`A`, as both sides are then the functions on the part of $`Y'` over the basic
+open $`D(r) \subseteq U'`. Formal glueing along {forward_lean}`A → Â` then applies to the algebra
+$`B \subseteq C \times N` of pairs with the same image in $`P`: its base change to {forward_lean}`Â`
+is $`N` ({name}`AlgHom.isBaseChange_snd_equalizer_of_adicCompletion`), so $`B` is finite étale over
+$`A` by faithfully flat descent, and the projection $`B \to C` becomes bijective after inverting any
+element of the maximal ideal ({name}`AlgHom.bijective_localizedMap_fst_equalizer`). As the basic
+opens of these elements cover $`U`, $`V` is the restriction of $`\operatorname{Spec} B`
+({name}`TauCeti.AlgebraicGeometry.Spec.isPullback_toSpecΓ_of_bijective_awayMap`).
 
 ## Main results
 
-* `TauCeti.IsLocalRing.isPushout_appTop_pullback_of_flat`: the global sections of the base change
-  of a finite étale cover `V` of `U` to `U'` are `A' ⊗[A] Γ(V, 𝒪_V)`.
-* `TauCeti.IsLocalRing.extends_iff_extends_pullback_of_flat`: for `A` of depth at least two, a
-  finite étale cover of `U` extends to `Spec A` if and only if its base change to `U'` extends to
-  `Spec A'`.
-* `TauCeti.IsLocalRing.extends_of_bijective_awayMap`: a finite étale cover of `U` whose ring of
-  functions agrees with a finite étale `A`-algebra `B` after inverting each element of the
-  maximal ideal is the restriction of `Spec B`.
-* `TauCeti.IsLocalRing.extends_iff_completion_extends`: a finite étale cover of `U` extends to
-  `Spec A` if and only if its base change to the punctured spectrum of the completion `Â` extends
-  to `Spec Â`. This is Stacks, Lemma 58.20.4 (0BLL).
+* {forward}`TauCeti.IsLocalRing.isPushout_appTop_pullback_of_flat`: the global sections of the base
+  change of a finite étale cover $`V` of $`U` to $`U'` are
+  $`A' \otimes_{A} \Gamma(V, \mathcal{O}_V)`.
+* {forward}`TauCeti.IsLocalRing.extends_iff_extends_pullback_of_flat`: for $`A` of depth at least
+  two, a finite étale cover of $`U` extends to $`\operatorname{Spec} A` if and only if its base
+  change to $`U'` extends to $`\operatorname{Spec} A'`.
+* {forward}`TauCeti.IsLocalRing.extends_of_bijective_awayMap`: a finite étale cover of $`U` whose
+  ring of functions agrees with a finite étale $`A`-algebra $`B` after inverting each element of the
+  maximal ideal is the restriction of $`\operatorname{Spec} B`.
+* {forward}`TauCeti.IsLocalRing.extends_iff_completion_extends`: a finite étale cover of $`U`
+  extends to $`\operatorname{Spec} A` if and only if its base change to the punctured spectrum of
+  the completion {forward_lean}`Â` extends to $`\operatorname{Spec} \hat{A}`. This is Stacks, Lemma
+  58.20.4 (0BLL).
 
 ## References
 
@@ -84,11 +91,12 @@ namespace TauCeti.IsLocalRing
 variable {A A' : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
   [CommRing A'] [IsLocalRing A'] [Algebra A A'] [Module.Flat A A']
 
-/-- **Flat base change for the sections of a finite étale cover of the punctured spectrum.** Let
-`A → A'` be a flat homomorphism of local rings, with `A` Noetherian, such that the closed point is
-the only point of `Spec A'` over the closed point of `Spec A`. For a finite étale cover `V` of the
-punctured spectrum of `A`, with base change `V'` to the punctured spectrum of `A'`, the square of
-global sections exhibits `Γ(V', 𝒪)` as `A' ⊗[A] Γ(V, 𝒪)`. -/
+/-- *Flat base change for the sections of a finite étale cover of the punctured spectrum.* Let
+$`A \to A'` be a flat homomorphism of local rings, with {lean}`A` Noetherian, such that the closed
+point is the only point of $`\operatorname{Spec} A'` over the closed point of
+$`\operatorname{Spec} A`. For a finite étale cover {lean}`V` of the punctured spectrum of {lean}`A`,
+with base change $`V'` to the punctured spectrum of {lean}`A'`, the square of global sections
+exhibits $`\Gamma(V', \mathcal{O})` as $`A' \otimes_{A} \Gamma(V, \mathcal{O})`. -/
 theorem isPushout_appTop_pullback_of_flat
     (h : ((maximalIdeal A).map (algebraMap A A')).radical = maximalIdeal A')
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
@@ -124,10 +132,11 @@ theorem isPushout_appTop_pullback_of_flat
   rwa [Scheme.baseRingToStructurePresheaf_app_eq_appLE,
     Scheme.baseRingToStructurePresheaf_app_eq_appLE, happ, happ, happ] at hpush
 
-/-- Let `A → A'` be a flat homomorphism of Noetherian local rings such that the closed point is
-the only point of `Spec A'` over the closed point of `Spec A`. If `A` has depth at least two, a
-finite étale cover of the punctured spectrum of `A` extends across the closed point if and only if
-its base change to the punctured spectrum of `A'` extends across the closed point. -/
+/-- Let $`A \to A'` be a flat homomorphism of Noetherian local rings such that the closed point is
+the only point of $`\operatorname{Spec} A'` over the closed point of $`\operatorname{Spec} A`. If
+{lean}`A` has depth at least two, a finite étale cover of the punctured spectrum of {lean}`A`
+extends across the closed point if and only if its base change to the punctured spectrum of
+{lean}`A'` extends across the closed point. -/
 theorem extends_iff_extends_pullback_of_flat [IsNoetherianRing A']
     (h : ((maximalIdeal A).map (algebraMap A A')).radical = maximalIdeal A')
     (hdepth : 2 ≤ depth (ModuleCat.of A A))
@@ -150,10 +159,11 @@ theorem extends_iff_extends_pullback_of_flat [IsNoetherianRing A']
     (RingHom.faithfullyFlat_algebraMap_iff.mpr inferInstance)
 
 omit [CommRing A'] [IsLocalRing A'] [Algebra A A'] [Module.Flat A A'] in
-/-- Let `V` be a finite étale cover of the punctured spectrum of a Noetherian local ring `A`, and
-`B` a finite étale `A`-algebra with a map `h : B → Γ(V, 𝒪)` of `A`-algebras that becomes bijective
-after inverting each element of the maximal ideal. Then `V` is the restriction of `Spec B`, and in
-particular extends across the closed point. -/
+/-- Let {lean}`V` be a finite étale cover of the punctured spectrum of a Noetherian local ring
+{lean}`A`, and {lean}`B` a finite étale {lean}`A`-algebra with a map
+$`h : B \to \Gamma(V, \mathcal{O})` of {lean}`A`-algebras that becomes bijective after inverting
+each element of the maximal ideal. Then {lean}`V` is the restriction of $`\operatorname{Spec} B`,
+and in particular extends across the closed point. -/
 theorem extends_of_bijective_awayMap (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme)
     {B : Type u} [CommRing B] [Algebra A B]
     (hB : (algebraMap A B).Finite ∧ (algebraMap A B).Etale) (h : B →+* Γ(V.obj.left, ⊤))
@@ -175,9 +185,9 @@ theorem extends_of_bijective_awayMap (V : FiniteEtaleScheme (puncturedSpectrum A
   simp only [restrictPunctured, FiniteEtaleScheme.pullback_obj_obj, FiniteEtaleScheme.ofHom_obj]
   exact Over.isoMk hpb.flip.isoPullback.symm hpb.flip.isoPullback_inv_snd
 
-/-- If a finite étale cover of the punctured spectrum of `A'` is identified with the base change of
-a finite étale cover `V` of the punctured spectrum of `A`, its ring of functions is
-`A' ⊗[A] Γ(V, 𝒪)`, through that identification. -/
+/-- If a finite étale cover of the punctured spectrum of {lean}`A'` is identified with the base
+change of a finite étale cover {lean}`V` of the punctured spectrum of {lean}`A`, its ring of
+functions is $`A' \otimes_{A} \Gamma(V, \mathcal{O})`, through that identification. -/
 private theorem isPushout_appTop_of_iso_pullbackPunctured
     (h : ((maximalIdeal A).map (algebraMap A A')).radical = maximalIdeal A')
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme)
@@ -207,10 +217,10 @@ private theorem isPushout_appTop_of_iso_pullbackPunctured
         (congrArg (· ≫ (puncturedSpectrum A').ι) hε)))))).trans (Category.id_comp _).symm
 
 omit [CommRing A'] [IsLocalRing A'] [Algebra A A'] [Module.Flat A A'] in
-/-- **Extension across the closed point is detected on the completion.** For a Noetherian local
-ring `A`, a finite étale cover of the punctured spectrum of `A` extends across the closed point if
-and only if its base change to the punctured spectrum of the `𝔪`-adic completion `Â` extends
-across the closed point of `Spec Â`. -/
+/-- *Extension across the closed point is detected on the completion.* For a Noetherian local ring
+{lean}`A`, a finite étale cover of the punctured spectrum of {lean}`A` extends across the closed
+point if and only if its base change to the punctured spectrum of the $`\mathfrak{m}`-adic
+completion {forward_lean}`Â` extends across the closed point of {forward_lean}`Spec Â`. -/
 @[stacks 0BLL]
 theorem extends_iff_completion_extends (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
     (∃ Y : FiniteEtaleScheme (Spec (.of A)), Nonempty ((restrictPunctured A).obj Y ≅ V)) ↔

@@ -7,46 +7,51 @@ module
 
 public import TauCeti.AlgebraicGeometry.Frobenius.Twist
 public import TauCeti.AlgebraicGeometry.Morphisms.UniversalHomeomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius morphisms are integral universal homeomorphisms
 
-Let `p` be a prime. The absolute Frobenius `F_X : X ⟶ X` of a scheme `X` in which `p` vanishes is
-the identity on points, but it is in general not an isomorphism of schemes. This file proves that
-it is nevertheless a *universal homeomorphism*: every base change of `F_X` is a homeomorphism of
-underlying spaces. The same holds for the relative Frobenius `F_{X/S} : X ⟶ X^{(p)}` of a scheme
-`X` over `S`, for their iterates, and so for every morphism `f` admitting a morphism `g` in the
-other direction such that both `f ≫ g` and `g ≫ f` are iterated absolute Frobenii.
+Let $`p` be a prime. The absolute Frobenius $`F_X : X \longrightarrow X` of a scheme $`X` in which
+$`p` vanishes is the identity on points, but it is in general not an isomorphism of schemes. This
+file proves that it is nevertheless a _universal homeomorphism_: every base change of $`F_X` is a
+homeomorphism of underlying spaces. The same holds for the relative Frobenius
+$`F_{X/S} : X \longrightarrow X^{(p)}` of a scheme $`X` over $`S`, for their iterates, and so for
+every morphism $`f` admitting a morphism $`g` in the other direction such that both $`f \gg g` and
+$`g \gg f` are iterated absolute Frobenii.
 
 Universal homeomorphisms are expressed both in Mathlib's form
-`(topologically @IsHomeomorph).universally f` and as instances of
-`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism`. The generic instances for this class imply
-that the absolute and relative Frobenius and their iterates are surjective, universally injective
-(radicial), universally closed and integral.
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`(topologically @IsHomeomorph).universally f` and
+as instances of {name}`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism`. The generic instances
+for this class imply that the absolute and relative Frobenius and their iterates are surjective,
+universally injective (radicial), universally closed and integral.
 
-The key input is `AlgebraicGeometry.Scheme.universally_isHomeomorph_of_comp_eq_iterateFrobenius`:
-if `f ≫ g` and `g ≫ f` are the `n`-fold absolute Frobenius of `X` and of `Y`, then on every base
-change `X' ⟶ Y'` of `f`, the morphism `Y' ⟶ X'` induced by `F^n_{Y'}` and `g` is inverse to it
-up to Frobenius on both sides; since Frobenius is the identity on points, the two maps are mutually
-inverse continuous maps of underlying spaces.
+The key input is
+{forward}`AlgebraicGeometry.Scheme.universally_isHomeomorph_of_comp_eq_iterateFrobenius`: if
+$`f \gg g` and $`g \gg f` are the $`n`-fold absolute Frobenius of $`X` and of $`Y`, then on every
+base change $`X' \longrightarrow Y'` of $`f`, the morphism $`Y' \longrightarrow X'` induced by
+$`F^n_{Y'}` and $`g` is inverse to it up to Frobenius on both sides; since Frobenius is the identity
+on points, the two maps are mutually inverse continuous maps of underlying spaces.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.universally_isHomeomorph_of_comp_eq_iterateFrobenius`: a morphism
-  that is invertible up to an iterated absolute Frobenius is a universal homeomorphism.
-* `AlgebraicGeometry.Scheme.universally_isHomeomorph_frobenius` and
-  `AlgebraicGeometry.Scheme.universally_isHomeomorph_iterateFrobenius`: the absolute Frobenius and
-  its iterates are universal homeomorphisms.
-* `AlgebraicGeometry.Scheme.Hom.universally_isHomeomorph_relativeFrobenius` and
-  `AlgebraicGeometry.Scheme.Hom.universally_isHomeomorph_iterateRelativeFrobenius`: the relative
+* {forward}`AlgebraicGeometry.Scheme.universally_isHomeomorph_of_comp_eq_iterateFrobenius`: a
+  morphism that is invertible up to an iterated absolute Frobenius is a universal homeomorphism.
+* {forward}`AlgebraicGeometry.Scheme.universally_isHomeomorph_frobenius` and
+  {forward}`AlgebraicGeometry.Scheme.universally_isHomeomorph_iterateFrobenius`: the absolute
   Frobenius and its iterates are universal homeomorphisms.
-* `AlgebraicGeometry.Scheme.isUniversalHomeomorphism_of_comp_eq_iterateFrobenius`: the
+* {forward}`AlgebraicGeometry.Scheme.Hom.universally_isHomeomorph_relativeFrobenius` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.universally_isHomeomorph_iterateRelativeFrobenius`: the
+  relative Frobenius and its iterates are universal homeomorphisms.
+* {forward}`AlgebraicGeometry.Scheme.isUniversalHomeomorphism_of_comp_eq_iterateFrobenius`: the
   class-valued criterion for morphisms invertible up to Frobenius.
-* `AlgebraicGeometry.Scheme.isUniversalHomeomorphism_frobenius` and
-  `AlgebraicGeometry.Scheme.isUniversalHomeomorphism_iterateFrobenius`: class instances for
+* {forward}`AlgebraicGeometry.Scheme.isUniversalHomeomorphism_frobenius` and
+  {forward}`AlgebraicGeometry.Scheme.isUniversalHomeomorphism_iterateFrobenius`: class instances for
   absolute Frobenius and its iterates.
-* `AlgebraicGeometry.Scheme.Hom.isUniversalHomeomorphism_relativeFrobenius` and
-  `AlgebraicGeometry.Scheme.Hom.isUniversalHomeomorphism_iterateRelativeFrobenius`: class
+* {forward}`AlgebraicGeometry.Scheme.Hom.isUniversalHomeomorphism_relativeFrobenius` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.isUniversalHomeomorphism_iterateRelativeFrobenius`: class
   instances for relative Frobenius and its iterates.
 
 ## References
@@ -69,9 +74,10 @@ section Absolute
 
 variable {X Y : Scheme.{u}} {p : ℕ} [Fact p.Prime]
 
-/-- **A morphism invertible up to Frobenius is a universal homeomorphism.** If `f : X ⟶ Y` and
-`g : Y ⟶ X` compose, in either order, to the `n`-fold absolute Frobenius of `X` and of `Y`, then
-every base change of `f` is a homeomorphism of underlying spaces. -/
+/-- *A morphism invertible up to Frobenius is a universal homeomorphism.* If
+$`f : X \longrightarrow Y` and $`g : Y \longrightarrow X` compose, in either order, to the
+{lean}`n`-fold absolute Frobenius of {lean}`X` and of {lean}`Y`, then every base change of {lean}`f`
+is a homeomorphism of underlying spaces. -/
 theorem universally_isHomeomorph_of_comp_eq_iterateFrobenius {f : X ⟶ Y} (g : Y ⟶ X)
     (hY : (p : Γ(Y, ⊤)) = 0) (n : ℕ)
     (hfg : f ≫ g = X.iterateFrobenius p (natCast_eq_zero_of_hom f hY) n)
@@ -94,13 +100,13 @@ theorem universally_isHomeomorph_of_comp_eq_iterateFrobenius {f : X ⟶ Y} (g : 
   · rw [← Scheme.Hom.comp_apply, hfs, iterateFrobenius_apply]
   · rw [← Scheme.Hom.comp_apply, hsf, iterateFrobenius_apply]
 
-/-- **The iterated absolute Frobenius is a universal homeomorphism.** -/
+/-- *The iterated absolute Frobenius is a universal homeomorphism.* -/
 theorem universally_isHomeomorph_iterateFrobenius (hX : (p : Γ(X, ⊤)) = 0) (n : ℕ) :
     (topologically @IsHomeomorph).universally (X.iterateFrobenius p hX n) :=
   universally_isHomeomorph_of_comp_eq_iterateFrobenius (𝟙 X) hX n
     (Category.comp_id _) (Category.id_comp _)
 
-/-- **The absolute Frobenius is a universal homeomorphism**: every base change of `F_X` is a
+/-- *The absolute Frobenius is a universal homeomorphism*: every base change of $`F_X` is a
 homeomorphism of underlying spaces. -/
 theorem universally_isHomeomorph_frobenius (hX : (p : Γ(X, ⊤)) = 0) :
     (topologically @IsHomeomorph).universally (X.frobenius p hX) := by
@@ -129,15 +135,15 @@ namespace Hom
 
 variable {X S : Scheme.{u}} (π : X ⟶ S) (p : ℕ) [Fact p.Prime] (hS : (p : Γ(S, ⊤)) = 0)
 
-/-- **The iterated relative Frobenius is a universal homeomorphism.** -/
+/-- *The iterated relative Frobenius is a universal homeomorphism.* -/
 theorem universally_isHomeomorph_iterateRelativeFrobenius (n : ℕ) :
     (topologically @IsHomeomorph).universally (π.iterateRelativeFrobenius p hS n) :=
   universally_isHomeomorph_of_comp_eq_iterateFrobenius (pullback.fst _ _)
     (natCast_eq_zero_of_hom (pullback.snd _ _) hS) n
     (iterateRelativeFrobenius_fst π p hS n) (fst_iterateRelativeFrobenius π p hS n)
 
-/-- **The relative Frobenius is a universal homeomorphism**: every base change of
-`F_{X/S} : X ⟶ X^{(p)}` is a homeomorphism of underlying spaces. -/
+/-- *The relative Frobenius is a universal homeomorphism*: every base change of
+$`F_{X/S} : X \longrightarrow X^{(p)}` is a homeomorphism of underlying spaces. -/
 theorem universally_isHomeomorph_relativeFrobenius :
     (topologically @IsHomeomorph).universally (π.relativeFrobenius p hS) :=
   universally_isHomeomorph_of_comp_eq_iterateFrobenius (pullback.fst _ _)

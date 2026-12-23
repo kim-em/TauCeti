@@ -16,120 +16,136 @@ public import TauCeti.RingTheory.AdicRing.CompletedAway
 import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.Topology.Sheaves.SheafCondition.Sites
 import TauCeti.RingTheory.Localization.Away.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure sheaf of the formal spectrum
 
-Let `A` be a topological ring whose topology is defined by an ideal `I`. The underlying space of
-the formal spectrum `Spf A` is the set `TauCeti.FormalScheme.Spf.carrier A` of open primes, and
-for every ideal of definition `J` it is identified with `Spec (A ⧸ J)`
-(`TauCeti.FormalScheme.Spf.homeomorphSpecQuotient`). Transporting the structure sheaf of
-`Spec (A ⧸ J)` along this identification gives a sheaf of rings `O_J` on `Spf A`, and for
-ideals of definition `J ≤ K` the closed immersion `Spec (A ⧸ K) → Spec (A ⧸ J)` gives a
-reduction map `O_J → O_K`. The structure sheaf of `Spf A` is the limit
-`O_{Spf A} = lim_n O_{I ^ (n + 1)}` of the sheaves of the thickenings `Spec (A ⧸ I ^ (n + 1))`,
-taken in sheaves of commutative rings (EGA I, Ch. I, 10.1.2).
+Let $`A` be a topological ring whose topology is defined by an ideal $`I`. The underlying space of
+the formal spectrum $`\operatorname{Spf} A` is the set {name}`TauCeti.FormalScheme.Spf.carrier` $`A`
+of open primes, and for every ideal of definition $`J` it is identified with
+$`\operatorname{Spec} (A / J)` ({name}`TauCeti.FormalScheme.Spf.homeomorphSpecQuotient`).
+Transporting the structure sheaf of $`\operatorname{Spec} (A / J)` along this identification gives a
+sheaf of rings $`O_J` on $`\operatorname{Spf} A`, and for ideals of definition $`J \le K` the closed
+immersion $`\operatorname{Spec} (A / K) \to \operatorname{Spec} (A / J)` gives a reduction map
+$`O_J \to O_K`. The structure sheaf of $`\operatorname{Spf} A` is the limit
+$`O_{\operatorname{Spf} A} = \lim_n O_{I^{n + 1}}` of the sheaves of the thickenings
+$`\operatorname{Spec} (A / I^{n + 1})`, taken in sheaves of commutative rings (EGA I, Ch. I,
+10.1.2).
 
-If `A` is `I`-adically complete, the global sections of `O_{Spf A}` are `A` itself
-(EGA I, Ch. I, 10.1.3): taking sections commutes with limits of sheaves, the global sections
-of `O_{I ^ (n + 1)}` are `A ⧸ I ^ (n + 1)`, and `A` is the limit of these rings
-(`IsAdicComplete.isLimitQuotientPowSuccCone`).
+If $`A` is $`I`-adically complete, the global sections of $`O_{\operatorname{Spf} A}` are $`A`
+itself (EGA I, Ch. I, 10.1.3): taking sections commutes with limits of sheaves, the global sections
+of $`O_{I^{n + 1}}` are $`A / I^{n + 1}`, and $`A` is the limit of these rings
+({name}`IsAdicComplete.isLimitQuotientPowSuccCone`).
 
-Over a basic open set `D(f)` the sections of `O_{Spf A}` are the completed localisation of `A`
-at `f` (EGA I, Ch. I, 10.1.4). At a finite level nothing is completed: `D(f)` corresponds to the
-basic open set `D(f mod J)` of `Spec (A ⧸ J)`, so the sections of `O_J` over `D(f)` are
-`A_f ⧸ J A_f`, the localisation of `A ⧸ J` away from `f`. Taking the limit over the powers of `I`
-gives `Γ(D(f), O_{Spf A}) ≅ AdicCompletion (I A_f) A_f`, because the adic completion is the limit
-of the rings `A_f ⧸ I ^ (n + 1) A_f` (`AdicCompletion.isLimitQuotientPowSuccCone`). For an adic
-ring `A` of finite ideal type these are the completed localisations
-`TauCeti.AdicRing.CompletedAway A f`, the global section corresponding to `a ∈ A` restricts to the
-image of `a`, and the restriction maps of `O_{Spf A}` between basic open sets are the restriction
-maps `TauCeti.AdicRing.CompletedAway.restrict` of completed localisations.
+Over a basic open set $`D(f)` the sections of $`O_{\operatorname{Spf} A}` are the completed
+localisation of $`A` at $`f` (EGA I, Ch. I, 10.1.4). At a finite level nothing is completed: $`D(f)`
+corresponds to the basic open set $`D(f \bmod J)` of $`\operatorname{Spec} (A / J)`, so the sections
+of $`O_J` over $`D(f)` are $`A_f / J A_f`, the localisation of $`A / J` away from $`f`. Taking the
+limit over the powers of $`I` gives
+$`\Gamma(D(f), O_{\operatorname{Spf} A}) \cong \operatorname{AdicCompletion}(I A_f, A_f)`, because
+the adic completion is the limit of the rings $`A_f / I^{n + 1} A_f`
+({name}`AdicCompletion.isLimitQuotientPowSuccCone`). For an adic ring $`A` of finite ideal type
+these are the completed localisations {name}`TauCeti.AdicRing.CompletedAway` of $`A` and $`f`, the
+global section corresponding to $`a \in A` restricts to the image of $`a`, and the restriction maps
+of $`O_{\operatorname{Spf} A}` between basic open sets are the restriction maps
+{name}`TauCeti.AdicRing.CompletedAway.restrict` of completed localisations.
 
-For any ideal of definition `K`, some power `I ^ (n + 1)` lies in `K`, and composing the
-projection `O_{Spf A} → O_{I ^ (n + 1)}` with the reduction map `O_{I ^ (n + 1)} → O_K` gives a
-projection `O_{Spf A} → O_K`, independent of `n`. This is the sheaf map of the closed immersion
-`Spec (A ⧸ K) → Spf A` (EGA I, Ch. I, 10.3.2). These projections are surjective on
-basic opens, and hence locally surjective as morphisms of presheaves.
+For any ideal of definition $`K`, some power $`I^{n + 1}` lies in $`K`, and composing the projection
+$`O_{\operatorname{Spf} A} \to O_{I^{n + 1}}` with the reduction map $`O_{I^{n + 1}} \to O_K` gives
+a projection $`O_{\operatorname{Spf} A} \to O_K`, independent of $`n`. This is the sheaf map of the
+closed immersion $`\operatorname{Spec} (A / K) \to \operatorname{Spf} A` (EGA I, Ch. I, 10.3.2).
+These projections are surjective on basic opens, and hence locally surjective as morphisms of
+presheaves.
 
-The construction is made with a chosen ideal of definition `I`; another ideal of definition gives a
+The construction is made with a chosen ideal of definition $`I`; another ideal of definition gives a
 canonically isomorphic sheaf (EGA I, Ch. I, 10.1.1).
 
 ## Main definitions
 
-* `TauCeti.FormalScheme.Spf.quotientInclusion`: for an ideal of definition `J`, the continuous
-  map `Spec (A ⧸ J) → Spf A`, inverse to `homeomorphSpecQuotient`.
-* `TauCeti.FormalScheme.Spf.quotientSheaf`: the structure sheaf of `Spec (A ⧸ J)` transported to
-  the underlying space of `Spf A`.
-* `TauCeti.FormalScheme.Spf.quotientTransition`: the reduction map `O_J → O_K` for ideals of
-  definition `J ≤ K`.
-* `TauCeti.FormalScheme.Spf.quotientDiagram`: the diagram `n ↦ O_{I ^ (n + 1)}`.
-* `TauCeti.FormalScheme.Spf.structureSheaf`: its limit, the structure sheaf of `Spf A`.
-* `TauCeti.FormalScheme.Spf.quotientProjection`: the projection `O_{Spf A} → O_{I ^ (n + 1)}`.
-* `TauCeti.FormalScheme.Spf.structureSheaf.lift`: the morphism into `O_{Spf A}` induced by
-  morphisms to the thickenings compatible with the reduction maps.
-* `TauCeti.FormalScheme.Spf.structureSheaf.mkSection`: the section of `O_{Spf A}` over an open `U`
-  assembled from a compatible sequence of sections of `O_{I ^ (n + 1)}` over `U`.
-* `TauCeti.FormalScheme.Spf.toQuotientSheaf`: for ideals of definition `I` and `K`, the
-  projection `O_{Spf A} → O_K` from the structure sheaf built from `I`.
-* `TauCeti.FormalScheme.Spf.globalSectionsIso`: for `I`-adically complete `A`, the isomorphism
-  of the global sections of `O_{Spf A}` with `A`.
-* `TauCeti.FormalScheme.Spf.quotientSheafBasicOpenIso`: the isomorphism of the sections of `O_J`
-  over `D(f)` with `A_f ⧸ J A_f`.
-* `TauCeti.FormalScheme.Spf.basicOpenSectionsAdicCompletionIso`: the isomorphism of the sections
-  of `O_{Spf A}` over `D(f)` with `AdicCompletion (I A_f) A_f`.
-* `TauCeti.FormalScheme.Spf.basicOpenSectionsIso`: for an adic ring of finite ideal type and a
-  finitely generated ideal of definition, the isomorphism of the sections of `O_{Spf A}` over
-  `D(f)` with the completed localisation `TauCeti.AdicRing.CompletedAway A f`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientInclusion`: for an ideal of definition $`J`, the
+  continuous map $`\operatorname{Spec} (A / J) \to \operatorname{Spf} A`, inverse to
+  {name (full := TauCeti.FormalScheme.Spf.homeomorphSpecQuotient)}`homeomorphSpecQuotient`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientSheaf`: the structure sheaf of
+  $`\operatorname{Spec} (A / J)` transported to the underlying space of $`\operatorname{Spf} A`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientTransition`: the reduction map $`O_J \to O_K` for
+  ideals of definition $`J \le K`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientDiagram`: the diagram $`n \mapsto O_{I^{n + 1}}`.
+* {forward}`TauCeti.FormalScheme.Spf.structureSheaf`: its limit, the structure sheaf of
+  $`\operatorname{Spf} A`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientProjection`: the projection
+  $`O_{\operatorname{Spf} A} \to O_{I^{n + 1}}`.
+* {forward}`TauCeti.FormalScheme.Spf.structureSheaf.lift`: the morphism into
+  $`O_{\operatorname{Spf} A}` induced by morphisms to the thickenings compatible with the reduction
+  maps.
+* {forward}`TauCeti.FormalScheme.Spf.structureSheaf.mkSection`: the section of
+  $`O_{\operatorname{Spf} A}` over an open $`U` assembled from a compatible sequence of sections of
+  $`O_{I^{n + 1}}` over $`U`.
+* {forward}`TauCeti.FormalScheme.Spf.toQuotientSheaf`: for ideals of definition $`I` and $`K`, the
+  projection $`O_{\operatorname{Spf} A} \to O_K` from the structure sheaf built from $`I`.
+* {forward}`TauCeti.FormalScheme.Spf.globalSectionsIso`: for $`I`-adically complete $`A`, the
+  isomorphism of the global sections of $`O_{\operatorname{Spf} A}` with $`A`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientSheafBasicOpenIso`: the isomorphism of the sections of
+  $`O_J` over $`D(f)` with $`A_f / J A_f`.
+* {forward}`TauCeti.FormalScheme.Spf.basicOpenSectionsAdicCompletionIso`: the isomorphism of the
+  sections of $`O_{\operatorname{Spf} A}` over $`D(f)` with {name}`AdicCompletion` of $`A_f` along
+  $`I A_f`.
+* {forward}`TauCeti.FormalScheme.Spf.basicOpenSectionsIso`: for an adic ring of finite ideal type
+  and a finitely generated ideal of definition, the isomorphism of the sections of
+  $`O_{\operatorname{Spf} A}` over $`D(f)` with the completed localisation
+  {name}`TauCeti.AdicRing.CompletedAway` of $`A` and $`f`.
 
 ## Main results
 
-* `TauCeti.FormalScheme.Spf.quotientSheaf_obj_obj`,
-  `TauCeti.FormalScheme.Spf.quotientSheaf_obj_map`,
-  `TauCeti.FormalScheme.Spf.quotientTransition_hom_app`: the sections, restriction maps and
+* {forward}`TauCeti.FormalScheme.Spf.quotientSheaf_obj_obj`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientSheaf_obj_map`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientTransition_hom_app`: the sections, restriction maps and
   reduction maps over an arbitrary open, in terms of the structure sheaves of the quotients.
-* `TauCeti.FormalScheme.Spf.quotientTransition_self`,
-  `TauCeti.FormalScheme.Spf.quotientTransition_comp`: the reduction maps are functorial.
-* `TauCeti.FormalScheme.Spf.quotientSheafGlobalSectionsIso_inv_comp_quotientTransition`: on
-  global sections the reduction map `O_J → O_K` is the quotient map `A ⧸ J → A ⧸ K`.
-* `TauCeti.FormalScheme.Spf.quotientProjection_comp_quotientTransition`: the projections are
-  compatible with the reduction maps.
-* `TauCeti.FormalScheme.Spf.structureSheaf.lift_quotientProjection`,
-  `TauCeti.FormalScheme.Spf.structureSheaf.hom_ext`,
-  `TauCeti.FormalScheme.Spf.structureSheaf.quotientProjection_mkSection`,
-  `TauCeti.FormalScheme.Spf.structureSheaf.sections_ext`,
-  `TauCeti.FormalScheme.Spf.subsingleton_sections_bot`: morphisms and sections of the structure
-  sheaf correspond to compatible families over the thickenings, and sections over `⊥` are a
-  subsingleton.
-* `TauCeti.FormalScheme.Spf.toQuotientSheaf_eq`: the projection to `O_K` factors through the
-  projection to `O_{I ^ (n + 1)}` for every `n` with `I ^ (n + 1) ≤ K`.
-* `TauCeti.FormalScheme.Spf.toQuotientSheaf_comp_quotientTransition`: the projections to
+* {forward}`TauCeti.FormalScheme.Spf.quotientTransition_self`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientTransition_comp`: the reduction maps are functorial.
+* {forward}`TauCeti.FormalScheme.Spf.quotientSheafGlobalSectionsIso_inv_comp_quotientTransition`: on
+  global sections the reduction map $`O_J \to O_K` is the quotient map $`A / J \to A / K`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientProjection_comp_quotientTransition`: the projections
+  are compatible with the reduction maps.
+* {forward}`TauCeti.FormalScheme.Spf.structureSheaf.lift_quotientProjection`,
+  {forward}`TauCeti.FormalScheme.Spf.structureSheaf.hom_ext`,
+  {forward}`TauCeti.FormalScheme.Spf.structureSheaf.quotientProjection_mkSection`,
+  {forward}`TauCeti.FormalScheme.Spf.structureSheaf.sections_ext`,
+  {forward}`TauCeti.FormalScheme.Spf.subsingleton_sections_bot`: morphisms and sections of the
+  structure sheaf correspond to compatible families over the thickenings, and sections over $`\bot`
+  are a subsingleton.
+* {forward}`TauCeti.FormalScheme.Spf.toQuotientSheaf_eq`: the projection to $`O_K` factors through
+  the projection to $`O_{I^{n + 1}}` for every $`n` with $`I^{n + 1} \le K`.
+* {forward}`TauCeti.FormalScheme.Spf.toQuotientSheaf_comp_quotientTransition`: the projections to
   arbitrary thickenings are compatible with the reduction maps.
-* `TauCeti.FormalScheme.Spf.globalSectionsIso_inv_comp_quotientProjection`: the global section
-  corresponding to `a ∈ A` projects to the class of `a` in every `A ⧸ I ^ (n + 1)`.
-* `TauCeti.FormalScheme.Spf.globalSectionsIso_inv_comp_toQuotientSheaf`: the global section
-  corresponding to `a ∈ A` projects to the class of `a` in `A ⧸ K`.
-* `TauCeti.FormalScheme.Spf.quotientTransition_app_basicOpen_comp_quotientSheafBasicOpenIso_hom`:
-  on `D(f)` the reduction map `O_J → O_K` is the quotient map `A_f ⧸ J A_f → A_f ⧸ K A_f`.
-* `TauCeti.FormalScheme.Spf.basicOpenSectionsAdicCompletionIso_hom_comp_evalₐ`: a section over
-  `D(f)` evaluates in `A_f ⧸ I ^ (n + 1) A_f` to its projection to the `n`-th thickening.
-* `TauCeti.FormalScheme.Spf.toQuotientSheaf_app_basicOpen_comp_quotientSheafBasicOpenIso_hom`:
-  projection to an arbitrary thickening on `D(f)` is `AdicCompletion.toQuotient`.
-* `TauCeti.FormalScheme.Spf.quotientProjection_app_basicOpen_surjective`,
-  `TauCeti.FormalScheme.Spf.quotientTransition_app_basicOpen_surjective`,
-  `TauCeti.FormalScheme.Spf.toQuotientSheaf_app_basicOpen_surjective`: the projections and
+* {forward}`TauCeti.FormalScheme.Spf.globalSectionsIso_inv_comp_quotientProjection`: the global
+  section corresponding to $`a \in A` projects to the class of $`a` in every $`A / I^{n + 1}`.
+* {forward}`TauCeti.FormalScheme.Spf.globalSectionsIso_inv_comp_toQuotientSheaf`: the global section
+  corresponding to $`a \in A` projects to the class of $`a` in $`A / K`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientTransition_app_basicOpen_comp_quotientSheafBasicOpenIso_hom`:
+  on $`D(f)` the reduction map $`O_J \to O_K` is the quotient map $`A_f / J A_f \to A_f / K A_f`.
+* {forward}`TauCeti.FormalScheme.Spf.basicOpenSectionsAdicCompletionIso_hom_comp_evalₐ`: a section
+  over $`D(f)` evaluates in $`A_f / I^{n + 1} A_f` to its projection to the $`n`-th thickening.
+* {forward}`TauCeti.FormalScheme.Spf.toQuotientSheaf_app_basicOpen_comp_quotientSheafBasicOpenIso_hom`:
+  projection to an arbitrary thickening on $`D(f)` is {name}`AdicCompletion.toQuotient`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientProjection_app_basicOpen_surjective`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientTransition_app_basicOpen_surjective`,
+  {forward}`TauCeti.FormalScheme.Spf.toQuotientSheaf_app_basicOpen_surjective`: the projections and
   reduction maps are surjective on basic opens.
-* `TauCeti.FormalScheme.Spf.toQuotientSheaf_isLocallySurjective`: projection to an
+* {forward}`TauCeti.FormalScheme.Spf.toQuotientSheaf_isLocallySurjective`: projection to an
   ideal-of-definition quotient is locally surjective.
-* `TauCeti.FormalScheme.Spf.globalSectionsIso_inv_comp_basicOpenSectionsAdicCompletionIso_hom`,
-  `TauCeti.FormalScheme.Spf.globalSectionsIso_inv_comp_basicOpenSectionsIso_hom`: the global
-  section corresponding to `a ∈ A` restricts on `D(f)` to the image of `a`.
-* `TauCeti.FormalScheme.Spf.map_comp_basicOpenSectionsIso_hom`: for an adic ring, the restriction
-  maps of `O_{Spf A}` between basic open sets are the restriction maps of completed localisations.
+* {forward}`TauCeti.FormalScheme.Spf.globalSectionsIso_inv_comp_basicOpenSectionsAdicCompletionIso_hom`,
+  {forward}`TauCeti.FormalScheme.Spf.globalSectionsIso_inv_comp_basicOpenSectionsIso_hom`: the
+  global section corresponding to $`a \in A` restricts on $`D(f)` to the image of $`a`.
+* {forward}`TauCeti.FormalScheme.Spf.map_comp_basicOpenSectionsIso_hom`: for an adic ring, the
+  restriction maps of $`O_{\operatorname{Spf} A}` between basic open sets are the restriction maps
+  of completed localisations.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. I, §10.1
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. I, §10.1
   (10.1.2, 10.1.3, 10.1.4) and §10.3 (10.3.2); Ch. 0, §7.6 (7.6.15).
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY).
 -/
@@ -146,45 +162,49 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] {J K L : Ideal A}
 
 section QuotientSheaf
 
-/-- For an ideal of definition `J`, the continuous map `Spec (A ⧸ J) → Spf A` sending a prime of
-`A ⧸ J` to its preimage in `A`; it is the inverse of `homeomorphSpecQuotient`. -/
+/-- For an ideal of definition {lean}`J`, the continuous map
+$`\operatorname{Spec} (A / J) \to \operatorname{Spf} A` sending a prime of $`A / J` to its preimage
+in {lean}`A`; it is the inverse of {name}`homeomorphSpecQuotient`. -/
 noncomputable def quotientInclusion (hJ : IsAdic J) :
     PrimeSpectrum.Top (A ⧸ J) ⟶ TopCat.of (carrier A) :=
   TopCat.ofHom ⟨_, (homeomorphSpecQuotient hJ).symm.continuous⟩
 
-/-- `quotientInclusion` sends a prime of `A ⧸ J` to its image under the inverse of
-`homeomorphSpecQuotient`. -/
+/-- {name}`quotientInclusion` sends a prime of $`A / J` to its image under the inverse of
+{name}`homeomorphSpecQuotient`. -/
 @[simp]
 theorem quotientInclusion_apply (hJ : IsAdic J) (q : PrimeSpectrum (A ⧸ J)) :
     quotientInclusion hJ q = (homeomorphSpecQuotient hJ).symm q := by
   simp [quotientInclusion]
 
-/-- The structure sheaf of `Spec (A ⧸ J)`, for an ideal of definition `J`, transported to the
-underlying space of `Spf A` along `quotientInclusion`. Its sections over an open `U` of `Spf A`
-are the sections of the structure sheaf of `Spec (A ⧸ J)` over the corresponding open. It is
-exposed so that its sections and restriction maps can be stated as those of `Spec (A ⧸ J)`. -/
+/-- The structure sheaf of $`\operatorname{Spec} (A / J)`, for an ideal of definition {lean}`J`,
+transported to the underlying space of $`\operatorname{Spf} A` along {name}`quotientInclusion`. Its
+sections over an open $`U` of $`\operatorname{Spf} A` are the sections of the structure sheaf of
+$`\operatorname{Spec} (A / J)` over the corresponding open. It is exposed so that its sections and
+restriction maps can be stated as those of $`\operatorname{Spec} (A / J)`. -/
 @[expose] noncomputable def quotientSheaf (hJ : IsAdic J) :
     Sheaf (Opens.grothendieckTopology (TopCat.of (carrier A))) CommRingCat :=
   (TopCat.Sheaf.pushforward CommRingCat (quotientInclusion hJ)).obj (Spec.structureSheaf (A ⧸ J))
 
-/-- The sections of `O_J` over an open `U` of `Spf A` are the sections of the structure sheaf of
-`Spec (A ⧸ J)` over the preimage of `U` under `quotientInclusion`. This rewrites a type, so it is
-not `@[simp]`. -/
+/-- The sections of $`O_J` over an open {lean}`U` of $`\operatorname{Spf} A` are the sections of the
+structure sheaf of $`\operatorname{Spec} (A / J)` over the preimage of {lean}`U` under
+{name}`quotientInclusion`. This rewrites a type, so it is not {attr}`@[simp]`. -/
 theorem quotientSheaf_obj_obj (hJ : IsAdic J) (U : (Opens (carrier A))ᵒᵖ) :
     (quotientSheaf hJ).obj.obj U =
       (Spec.structureSheaf (A ⧸ J)).obj.obj ((Opens.map (quotientInclusion hJ)).op.obj U) :=
   rfl
 
-/-- The restriction maps of `O_J` are those of the structure sheaf of `Spec (A ⧸ J)` along
-`quotientInclusion`. -/
+/-- The restriction maps of $`O_J` are those of the structure sheaf of
+$`\operatorname{Spec} (A / J)` along {name}`quotientInclusion`. -/
 @[simp]
 theorem quotientSheaf_obj_map (hJ : IsAdic J) {U V : (Opens (carrier A))ᵒᵖ} (i : U ⟶ V) :
     (quotientSheaf hJ).obj.map i =
       (Spec.structureSheaf (A ⧸ J)).obj.map ((Opens.map (quotientInclusion hJ)).op.map i) :=
   rfl
 
-/-- For ideals of definition `J ≤ K`, the preimage of an open `U` of `Spf A` in `Spec (A ⧸ K)` lies
-over its preimage in `Spec (A ⧸ J)` under the closed immersion `Spec (A ⧸ K) → Spec (A ⧸ J)`. -/
+/-- For ideals of definition $`J \le K`, the preimage of an open {lean}`U` of
+$`\operatorname{Spf} A` in $`\operatorname{Spec} (A / K)` lies over its preimage in
+$`\operatorname{Spec} (A / J)` under the closed immersion
+$`\operatorname{Spec} (A / K) \to \operatorname{Spec} (A / J)`. -/
 theorem map_quotientInclusion_subset (hJ : IsAdic J) (hK : IsAdic K) (hJK : J ≤ K)
     (U : Opens (carrier A)) :
     ((Opens.map (quotientInclusion hK)).obj U).carrier ⊆
@@ -193,8 +213,8 @@ theorem map_quotientInclusion_subset (hJ : IsAdic J) (hK : IsAdic K) (hJK : J �
   intro q hq
   simpa [quotientInclusion, homeomorphSpecQuotient_symm_comap_factor hJ hK hJK] using hq
 
-/-- For ideals of definition `J ≤ K`, the reduction map `O_J → O_K` between the transported
-structure sheaves, induced on sections by the quotient map `A ⧸ J → A ⧸ K`. -/
+/-- For ideals of definition $`J \le K`, the reduction map $`O_J \to O_K` between the transported
+structure sheaves, induced on sections by the quotient map $`A / J \to A / K`. -/
 noncomputable def quotientTransition (hJ : IsAdic J) (hK : IsAdic K) (hJK : J ≤ K) :
     quotientSheaf hJ ⟶ quotientSheaf hK :=
   ObjectProperty.homMk
@@ -203,8 +223,8 @@ noncomputable def quotientTransition (hJ : IsAdic J) (hK : IsAdic K) (hJK : J �
       naturality _ _ _ := CommRingCat.hom_ext <|
         (StructureSheaf.comap_comp_map _ _ _ _).trans (StructureSheaf.map_comp_comap _ _ _ _).symm }
 
-/-- On sections over an open `U`, the reduction map `O_J → O_K` is the map of structure sheaves
-induced by the quotient map `A ⧸ J → A ⧸ K`. -/
+/-- On sections over an open {lean}`U`, the reduction map $`O_J \to O_K` is the map of structure
+sheaves induced by the quotient map $`A / J \to A / K`. -/
 @[simp]
 theorem quotientTransition_hom_app (hJ : IsAdic J) (hK : IsAdic K) (hJK : J ≤ K)
     (U : (Opens (carrier A))ᵒᵖ) :
@@ -214,7 +234,7 @@ theorem quotientTransition_hom_app (hJ : IsAdic J) (hK : IsAdic K) (hJK : J ≤ 
   unfold quotientTransition
   rfl
 
-/-- The reduction map `O_J → O_J` is the identity. -/
+/-- The reduction map $`O_J \to O_J` is the identity. -/
 @[simp]
 theorem quotientTransition_self (hJ : IsAdic J) : quotientTransition hJ hJ le_rfl = 𝟙 _ := by
   apply Sheaf.hom_ext
@@ -223,7 +243,7 @@ theorem quotientTransition_self (hJ : IsAdic J) : quotientTransition hJ hJ le_rf
     (StructureSheaf.comap_congr Ideal.Quotient.factor_eq _ _ _ _).trans
       (StructureSheaf.comap_id' _)
 
-/-- The reduction maps compose: `O_J → O_K → O_L` is `O_J → O_L`. -/
+/-- The reduction maps compose: $`O_J \to O_K \to O_L` is $`O_J \to O_L`. -/
 @[reassoc (attr := simp)]
 theorem quotientTransition_comp (hJ : IsAdic J) (hK : IsAdic K) (hL : IsAdic L) (hJK : J ≤ K)
     (hKL : K ≤ L) :
@@ -234,18 +254,19 @@ theorem quotientTransition_comp (hJ : IsAdic J) (hK : IsAdic K) (hL : IsAdic L) 
   exact CommRingCat.hom_ext <| (StructureSheaf.comap_comp _ _ _ _ _ _ _).symm.trans
     (StructureSheaf.comap_congr (Ideal.Quotient.factor_comp hJK hKL) _ _ _ _)
 
-/-- The global sections of the transported structure sheaf `O_J` are `A ⧸ J`. -/
+/-- The global sections of the transported structure sheaf $`O_J` are $`A / J`. -/
 noncomputable def quotientSheafGlobalSectionsIso (hJ : IsAdic J) :
     (quotientSheaf hJ).obj.obj (op ⊤) ≅ CommRingCat.of (A ⧸ J) :=
   (StructureSheaf.globalSectionsIso (A ⧸ J)).symm
 
-/-- The inverse of the identification of the global sections of `O_J` with `A ⧸ J` is the
-canonical map from `A ⧸ J` to the global sections of the structure sheaf of `Spec (A ⧸ J)`. -/
+/-- The inverse of the identification of the global sections of $`O_J` with $`A / J` is the
+canonical map from $`A / J` to the global sections of the structure sheaf of
+$`\operatorname{Spec} (A / J)`. -/
 theorem quotientSheafGlobalSectionsIso_inv (hJ : IsAdic J) :
     (quotientSheafGlobalSectionsIso hJ).inv = CommRingCat.ofHom (algebraMap _ _) :=
   (rfl)
 
-/-- On global sections, the reduction map `O_J → O_K` is the quotient map `A ⧸ J → A ⧸ K`. -/
+/-- On global sections, the reduction map $`O_J \to O_K` is the quotient map $`A / J \to A / K`. -/
 @[reassoc]
 theorem quotientSheafGlobalSectionsIso_inv_comp_quotientTransition (hJ : IsAdic J) (hK : IsAdic K)
     (hJK : J ≤ K) :
@@ -253,8 +274,8 @@ theorem quotientSheafGlobalSectionsIso_inv_comp_quotientTransition (hJ : IsAdic 
       CommRingCat.ofHom (Ideal.Quotient.factor hJK) ≫ (quotientSheafGlobalSectionsIso hK).inv :=
   StructureSheaf.toOpen_comp_comap _ _
 
-/-- On global sections, the reduction map `O_J → O_K` is the quotient map `A ⧸ J → A ⧸ K`, in
-the form transporting sections of `O_J` to `A ⧸ K`. -/
+/-- On global sections, the reduction map $`O_J \to O_K` is the quotient map $`A / J \to A / K`, in
+the form transporting sections of $`O_J` to $`A / K`. -/
 @[reassoc]
 theorem quotientTransition_comp_quotientSheafGlobalSectionsIso_hom (hJ : IsAdic J) (hK : IsAdic K)
     (hJK : J ≤ K) :
@@ -270,9 +291,9 @@ section StructureSheaf
 
 variable [IsTopologicalRing A] {I : Ideal A}
 
-/-- The diagram `O_I ← O_{I ^ 2} ← O_{I ^ 3} ← ⋯` of the structure sheaves of the thickenings
-`Spec (A ⧸ I ^ (n + 1))`, transported to the underlying space of `Spf A`, with the reduction maps
-as transitions. -/
+/-- The diagram $`O_I \leftarrow O_{I^2} \leftarrow O_{I^3} \leftarrow \cdots` of the structure
+sheaves of the thickenings $`\operatorname{Spec} (A / I^{n + 1})`, transported to the underlying
+space of $`\operatorname{Spf} A`, with the reduction maps as transitions. -/
 noncomputable def quotientDiagram (hI : IsAdic I) :
     ℕᵒᵖ ⥤ Sheaf (Opens.grothendieckTopology (TopCat.of (carrier A))) CommRingCat where
   obj n := quotientSheaf (is_ideal_adic_pow hI n.unop.succ_pos)
@@ -280,15 +301,15 @@ noncomputable def quotientDiagram (hI : IsAdic I) :
   map_id _ := quotientTransition_self _
   map_comp _ _ := (quotientTransition_comp _ _ _ _ _).symm
 
-/-- The **structure sheaf** `O_{Spf A} = lim_n O_{I ^ (n + 1)}` of the formal spectrum, the limit
-in sheaves of commutative rings of the structure sheaves of the thickenings
-`Spec (A ⧸ I ^ (n + 1))` (EGA I, Ch. I, 10.1.2). -/
+/-- The *structure sheaf* $`O_{\operatorname{Spf} A} = \lim_n O_{I^{n + 1}}` of the formal spectrum,
+the limit in sheaves of commutative rings of the structure sheaves of the thickenings
+$`\operatorname{Spec} (A / I^{n + 1})` (EGA I, Ch. I, 10.1.2). -/
 noncomputable def structureSheaf (hI : IsAdic I) :
     Sheaf (Opens.grothendieckTopology (TopCat.of (carrier A))) CommRingCat :=
   limit (quotientDiagram hI)
 
-/-- The projection `O_{Spf A} → O_{I ^ (n + 1)}` from the structure sheaf to the structure sheaf of
-the `n`-th thickening. -/
+/-- The projection $`O_{\operatorname{Spf} A} \to O_{I^{n + 1}}` from the structure sheaf to the
+structure sheaf of the {lean}`n`-th thickening. -/
 noncomputable def quotientProjection (hI : IsAdic I) (n : ℕ) :
     structureSheaf hI ⟶ quotientSheaf (is_ideal_adic_pow hI n.succ_pos) :=
   limit.π (quotientDiagram hI) (op n)
@@ -301,8 +322,8 @@ theorem quotientProjection_comp_quotientTransition (hI : IsAdic I) {m n : ℕ} (
       quotientProjection hI m :=
   limit.w (quotientDiagram hI) (homOfLE h).op
 
-/-- The morphism into the structure sheaf of `Spf A` induced by a family of morphisms to the
-thickenings that is compatible with the reduction maps. -/
+/-- The morphism into the structure sheaf of $`\operatorname{Spf} A` induced by a family of
+morphisms to the thickenings that is compatible with the reduction maps. -/
 noncomputable def structureSheaf.lift (hI : IsAdic I)
     {F : Sheaf (Opens.grothendieckTopology (TopCat.of (carrier A))) CommRingCat}
     (f : ∀ n : ℕ, F ⟶ quotientSheaf (is_ideal_adic_pow hI n.succ_pos))
@@ -315,7 +336,7 @@ noncomputable def structureSheaf.lift (hI : IsAdic I)
         { app n := f n.unop
           naturality _ _ g := (Category.id_comp _).trans (hf (leOfHom g.unop)).symm } }
 
-/-- The morphism `structureSheaf.lift` projects to the given morphisms to the thickenings. -/
+/-- The morphism {name}`structureSheaf.lift` projects to the given morphisms to the thickenings. -/
 @[reassoc (attr := simp)]
 theorem structureSheaf.lift_quotientProjection (hI : IsAdic I)
     {F : Sheaf (Opens.grothendieckTopology (TopCat.of (carrier A))) CommRingCat}
@@ -326,24 +347,24 @@ theorem structureSheaf.lift_quotientProjection (hI : IsAdic I)
     structureSheaf.lift hI f hf ≫ quotientProjection hI n = f n :=
   limit.lift_π _ _
 
-/-- Morphisms into the structure sheaf of `Spf A` are determined by their projections to the
-thickenings. -/
+/-- Morphisms into the structure sheaf of $`\operatorname{Spf} A` are determined by their
+projections to the thickenings. -/
 theorem structureSheaf.hom_ext (hI : IsAdic I)
     {F : Sheaf (Opens.grothendieckTopology (TopCat.of (carrier A))) CommRingCat}
     {f g : F ⟶ structureSheaf hI}
     (h : ∀ n, f ≫ quotientProjection hI n = g ≫ quotientProjection hI n) : f = g :=
   limit.hom_ext fun n ↦ h n.unop
 
-/-- Evaluating sections of `O_{Spf A}` over `U` in `Type u` preserves the limit cone of the
-thickenings `O_{I ^ (n + 1)}`. -/
+/-- Evaluating sections of $`O_{\operatorname{Spf} A}` over {lean}`U` in {lean}`Type u` preserves
+the limit cone of the thickenings $`O_{I^{n + 1}}`. -/
 private noncomputable def structureSheaf.isLimitSections (hI : IsAdic I) (U : Opens (carrier A)) :
     IsLimit ((sheafToPresheaf (Opens.grothendieckTopology (TopCat.of (carrier A))) CommRingCat ⋙
       (evaluation _ CommRingCat).obj (op U) ⋙ CategoryTheory.forget CommRingCat).mapCone
         (limit.cone (quotientDiagram hI))) :=
   isLimitOfPreserves _ (limit.isLimit (quotientDiagram hI))
 
-/-- Sections of `O_{Spf A}` over an open `U` are determined by their projections to the
-thickenings `O_{I ^ (n + 1)}`. -/
+/-- Sections of $`O_{\operatorname{Spf} A}` over an open {lean}`U` are determined by their
+projections to the thickenings $`O_{I^{n + 1}}`. -/
 theorem structureSheaf.sections_ext (hI : IsAdic I) {U : Opens (carrier A)}
     {s t : (structureSheaf hI).obj.obj (op U)}
     (h : ∀ n : ℕ, (quotientProjection hI n).hom.app (op U) s =
@@ -353,8 +374,8 @@ theorem structureSheaf.sections_ext (hI : IsAdic I) {U : Opens (carrier A)}
   ext ⟨n⟩
   exact h n
 
-/-- A compatible sequence of sections `y n ∈ Γ(U, O_{I ^ (n + 1)})` assembles to a section of
-`O_{Spf A}` over `U`. -/
+/-- A compatible sequence of sections $`y n \in \Gamma(U, O_{I^{n + 1}})` assembles to a section of
+$`O_{\operatorname{Spf} A}` over {lean}`U`. -/
 noncomputable def structureSheaf.mkSection (hI : IsAdic I) (U : Opens (carrier A))
     (y : ∀ n : ℕ, (quotientSheaf (is_ideal_adic_pow hI n.succ_pos)).obj.obj (op U))
     (hy : ∀ {m n : ℕ} (h : m ≤ n),
@@ -364,8 +385,8 @@ noncomputable def structureSheaf.mkSection (hI : IsAdic I) (U : Opens (carrier A
   (Types.isLimitEquivSections (structureSheaf.isLimitSections hI U)).symm
     ⟨fun j ↦ y j.unop, fun f ↦ hy (leOfHom f.unop)⟩
 
-/-- The section `structureSheaf.mkSection` projects to `y n` in `Γ(U, O_{I ^ (n + 1)})` for every
-`n`. -/
+/-- The section {name}`structureSheaf.mkSection` projects to {lean}`y n` in
+$`\Gamma(U, O_{I^{n + 1}})` for every {lean}`n`. -/
 @[simp]
 theorem structureSheaf.quotientProjection_mkSection (hI : IsAdic I) (U : Opens (carrier A))
     (y : ∀ n : ℕ, (quotientSheaf (is_ideal_adic_pow hI n.succ_pos)).obj.obj (op U))
@@ -377,21 +398,24 @@ theorem structureSheaf.quotientProjection_mkSection (hI : IsAdic I) (U : Opens (
   Types.isLimitEquivSections_symm_apply (structureSheaf.isLimitSections hI U)
     ⟨fun j ↦ y j.unop, fun f ↦ hy (leOfHom f.unop)⟩ (op n)
 
-/-- Sections of `O_{Spf A}` over the empty open `⊥` form a subsingleton. -/
+/-- Sections of $`O_{\operatorname{Spf} A}` over the empty open $`\bot` form a subsingleton. -/
 instance subsingleton_sections_bot (hI : IsAdic I) :
     Subsingleton ((structureSheaf hI).obj.obj (op (⊥ : Opens (carrier A)))) :=
   CommRingCat.subsingleton_of_isTerminal (TopCat.Sheaf.isTerminalOfEmpty (structureSheaf hI))
 
-/-- For ideals of definition `I` and `K`, the projection `O_{Spf A} → O_K` from the structure
-sheaf built from `I` to the structure sheaf of the thickening `Spec (A ⧸ K)`: the projection to
-`O_{I ^ (n + 1)}` followed by the reduction map, for any `n` with `I ^ (n + 1) ≤ K`
-(`toQuotientSheaf_eq`). It is the sheaf map of the closed immersion `Spec (A ⧸ K) → Spf A`. -/
+/-- For ideals of definition {lean}`I` and {lean}`K`, the projection
+$`O_{\operatorname{Spf} A} \to O_K` from the structure sheaf built from {lean}`I` to the structure
+sheaf of the thickening $`\operatorname{Spec} (A / K)`: the projection to $`O_{I^{n + 1}}` followed
+by the reduction map, for any $`n` with $`I^{n + 1} \le K` ({forward}`toQuotientSheaf_eq`). It is
+the sheaf map of the closed immersion $`\operatorname{Spec} (A / K) \to \operatorname{Spf} A`. -/
 noncomputable def toQuotientSheaf (hI : IsAdic I) (hK : IsAdic K) :
     structureSheaf hI ⟶ quotientSheaf hK :=
   quotientProjection hI (hI.exists_pow_succ_le (by simpa using hK.isOpen_pow 1)).choose ≫
     quotientTransition _ hK (hI.exists_pow_succ_le (by simpa using hK.isOpen_pow 1)).choose_spec
 
-/-- The two-step composites `O_{Spf A} → O_{I ^ (n + 1)} → O_K` agree for all admissible `n`. -/
+/-- The two-step composites $`O_{\operatorname{Spf} A} \to O_{I^{n + 1}} \to O_K` agree for all
+admissible {lean}`n`.
+-/
 private theorem quotientProjection_comp_quotientTransition_eq (hI : IsAdic I) (hK : IsAdic K)
     {m n : ℕ} (hm : I ^ (m + 1) ≤ K) (hn : I ^ (n + 1) ≤ K) :
     quotientProjection hI m ≫ quotientTransition _ hK hm =
@@ -401,19 +425,19 @@ private theorem quotientProjection_comp_quotientTransition_eq (hI : IsAdic I) (h
   rw [← quotientProjection_comp_quotientTransition hI hmn, Category.assoc,
     quotientTransition_comp]
 
-/-- The projection to `O_K` is the projection to `O_{I ^ (n + 1)}` followed by the reduction map,
-for every `n` with `I ^ (n + 1) ≤ K`. -/
+/-- The projection to $`O_K` is the projection to $`O_{I^{n + 1}}` followed by the reduction map,
+for every {lean}`n` with $`I^{n + 1} \le K`. -/
 theorem toQuotientSheaf_eq (hI : IsAdic I) (hK : IsAdic K) {n : ℕ} (hn : I ^ (n + 1) ≤ K) :
     toQuotientSheaf hI hK = quotientProjection hI n ≫ quotientTransition _ hK hn :=
   quotientProjection_comp_quotientTransition_eq hI hK _ hn
 
-/-- The projection to the thickening `O_{I ^ (n + 1)}` is `quotientProjection`. -/
+/-- The projection to the thickening $`O_{I^{n + 1}}` is {name}`quotientProjection`. -/
 @[simp]
 theorem toQuotientSheaf_pow_succ (hI : IsAdic I) (n : ℕ) :
     toQuotientSheaf hI (is_ideal_adic_pow hI n.succ_pos) = quotientProjection hI n := by
   rw [toQuotientSheaf_eq hI _ le_rfl, quotientTransition_self, Category.comp_id]
 
-/-- The projections to the thickenings are compatible with the reduction maps `O_K → O_L`. -/
+/-- The projections to the thickenings are compatible with the reduction maps $`O_K \to O_L`. -/
 @[reassoc (attr := simp)]
 theorem toQuotientSheaf_comp_quotientTransition (hI : IsAdic I) (hK : IsAdic K) (hL : IsAdic L)
     (hKL : K ≤ L) :
@@ -422,8 +446,8 @@ theorem toQuotientSheaf_comp_quotientTransition (hI : IsAdic I) (hK : IsAdic K) 
   rw [toQuotientSheaf_eq hI hK hn, toQuotientSheaf_eq hI hL (hn.trans hKL), Category.assoc,
     quotientTransition_comp]
 
-/-- The morphism `structureSheaf.lift` projects to every thickening `O_K` through the given
-morphism to a thickening `O_{I ^ (n + 1)}` with `I ^ (n + 1) ≤ K`. -/
+/-- The morphism {name}`structureSheaf.lift` projects to every thickening $`O_K` through the given
+morphism to a thickening $`O_{I^{n + 1}}` with $`I^{n + 1} \le K`. -/
 @[reassoc]
 theorem structureSheaf.lift_toQuotientSheaf (hI : IsAdic I) (hK : IsAdic K)
     {F : Sheaf (Opens.grothendieckTopology (TopCat.of (carrier A))) CommRingCat}
@@ -453,7 +477,7 @@ instance toQuotientSheaf_bot_isIso (hI : IsAdic I) (h0 : IsAdic (⊥ : Ideal A))
       ((quotientTransition_comp _ _ _ _ _).trans (quotientTransition_self _))
 
 /-- On global sections, the diagram of the thickenings is the diagram of the quotients
-`A ⧸ I ^ (n + 1)`. -/
+$`A / I^{n + 1}`. -/
 private noncomputable def quotientDiagramGlobalSectionsIso (hI : IsAdic I) :
     quotientDiagram hI ⋙ sheafToPresheaf _ CommRingCat ⋙ (evaluation _ CommRingCat).obj (op ⊤) ≅
       Ideal.quotientPowSuccDiagram I :=
@@ -463,8 +487,8 @@ private noncomputable def quotientDiagramGlobalSectionsIso (hI : IsAdic I) :
 
 variable [IsAdicComplete I A]
 
-/-- If `A` is `I`-adically complete, the global sections of the structure sheaf of `Spf A` are
-`A` (EGA I, Ch. I, 10.1.3). -/
+/-- If {lean}`A` is {lean}`I`-adically complete, the global sections of the structure sheaf of
+$`\operatorname{Spf} A` are {lean}`A` (EGA I, Ch. I, 10.1.3). -/
 noncomputable def globalSectionsIso (hI : IsAdic I) :
     (structureSheaf hI).obj.obj (op ⊤) ≅ CommRingCat.of A :=
   preservesLimitIso (sheafToPresheaf _ CommRingCat ⋙ (evaluation _ CommRingCat).obj (op ⊤))
@@ -472,8 +496,9 @@ noncomputable def globalSectionsIso (hI : IsAdic I) :
     HasLimit.isoOfNatIso (quotientDiagramGlobalSectionsIso hI) ≪≫
     (limit.isLimit _).conePointUniqueUpToIso (IsAdicComplete.isLimitQuotientPowSuccCone I)
 
-/-- The global section of the structure sheaf of `Spf A` corresponding to `a ∈ A` projects to the
-class of `a` in the global sections `A ⧸ I ^ (n + 1)` of the `n`-th thickening. -/
+/-- The global section of the structure sheaf of $`\operatorname{Spf} A` corresponding to $`a \in A`
+projects to the class of $`a` in the global sections $`A / I^{n + 1}` of the {lean}`n`-th
+thickening. -/
 @[reassoc (attr := simp)]
 theorem globalSectionsIso_inv_comp_quotientProjection (hI : IsAdic I) (n : ℕ) :
     (globalSectionsIso hI).inv ≫ (quotientProjection hI n).hom.app (op ⊤) =
@@ -495,8 +520,8 @@ theorem globalSectionsIso_inv_comp_quotientProjection (hI : IsAdic I) (n : ℕ) 
   refine (Category.assoc _ _ _).symm.trans ?_
   exact congrArg (· ≫ _) hc
 
-/-- The global section of the structure sheaf of `Spf A` corresponding to `a ∈ A` projects to the
-class of `a` in the global sections `A ⧸ K` of the thickening `O_K`. -/
+/-- The global section of the structure sheaf of $`\operatorname{Spf} A` corresponding to $`a \in A`
+projects to the class of $`a` in the global sections $`A / K` of the thickening $`O_K`. -/
 @[reassoc (attr := simp)]
 theorem globalSectionsIso_inv_comp_toQuotientSheaf (hI : IsAdic I) (hK : IsAdic K) :
     (globalSectionsIso hI).inv ≫ (toQuotientSheaf hI hK).hom.app (op ⊤) =
@@ -511,8 +536,8 @@ end StructureSheaf
 
 section QuotientSheafBasicOpen
 
-/-- For an ideal of definition `J`, the basic open set `D(f)` of `Spf A` corresponds to the basic
-open set `D(f mod J)` of `Spec (A ⧸ J)`. -/
+/-- For an ideal of definition {lean}`J`, the basic open set $`D(f)` of $`\operatorname{Spf} A`
+corresponds to the basic open set $`D(f \bmod J)` of $`\operatorname{Spec} (A / J)`. -/
 theorem map_quotientInclusion_basicOpen (hJ : IsAdic J) (f : A) :
     (Opens.map (quotientInclusion hJ)).obj (basicOpen f) =
       PrimeSpectrum.basicOpen (Ideal.Quotient.mk J f) := by
@@ -521,16 +546,17 @@ theorem map_quotientInclusion_basicOpen (hJ : IsAdic J) (f : A) :
   -- membership in `PrimeSpectrum.basicOpen` is non-membership in the prime, by definition
   rfl
 
-/-- The sections of the structure sheaf of `Spec (A ⧸ J)` over the open corresponding to `D(f)`
-are a localisation of `A ⧸ J` away from the image of `f`. -/
+/-- The sections of the structure sheaf of $`\operatorname{Spec} (A / J)` over the open
+corresponding to $`D(f)` are a localisation of $`A / J` away from the image of {lean}`f`. -/
 private theorem isLocalization_quotientSheaf_basicOpen (hJ : IsAdic J) (f : A) :
     IsLocalization.Away (Ideal.Quotient.mk J f) ((Spec.structureSheaf (A ⧸ J)).obj.obj
       (op ((Opens.map (quotientInclusion hJ)).obj (basicOpen f)))) := by
   rw [map_quotientInclusion_basicOpen]
   infer_instance
 
-/-- For an ideal of definition `J`, the sections over `D(f)` of the structure sheaf `O_J` of the
-thickening `Spec (A ⧸ J)` are `A_f ⧸ J A_f`, the localisation of `A ⧸ J` away from `f`. -/
+/-- For an ideal of definition {lean}`J`, the sections over $`D(f)` of the structure sheaf $`O_J` of
+the thickening $`\operatorname{Spec} (A / J)` are $`A_f / J A_f`, the localisation of $`A / J` away
+from {lean}`f`. -/
 noncomputable def quotientSheafBasicOpenIso (hJ : IsAdic J) (f : A) :
     (quotientSheaf hJ).obj.obj (op (basicOpen f)) ≅
       CommRingCat.of (Localization.Away f ⧸ J.map (algebraMap A (Localization.Away f))) :=
@@ -540,8 +566,8 @@ noncomputable def quotientSheafBasicOpenIso (hJ : IsAdic J) (f : A) :
       (op ((Opens.map (quotientInclusion hJ)).obj (basicOpen f))))
     (Localization.Away f ⧸ J.map (algebraMap A (Localization.Away f)))).toRingEquiv.toCommRingCatIso
 
-/-- The global section of `O_J` corresponding to `a ∈ A ⧸ J` restricts on `D(f)` to the image of
-`a` in `A_f ⧸ J A_f`. -/
+/-- The global section of $`O_J` corresponding to $`a \in A / J` restricts on $`D(f)` to the image
+of $`a` in $`A_f / J A_f`. -/
 @[reassoc]
 theorem quotientSheafGlobalSectionsIso_inv_comp_quotientSheafBasicOpenIso_hom (hJ : IsAdic J)
     (f : A) :
@@ -559,8 +585,8 @@ theorem quotientSheafGlobalSectionsIso_inv_comp_quotientSheafBasicOpenIso_hom (h
       (op ((Opens.map (quotientInclusion hJ)).obj (basicOpen f))))
     (Localization.Away f ⧸ J.map (algebraMap A (Localization.Away f)))).commutes x
 
-/-- Restriction of global sections of `O_J` to `D(f)` is an epimorphism of rings: up to
-isomorphism it is the localisation map `A ⧸ J → A_f ⧸ J A_f`. -/
+/-- Restriction of global sections of $`O_J` to $`D(f)` is an epimorphism of rings: up to
+isomorphism it is the localisation map $`A / J \to A_f / J A_f`. -/
 private theorem epi_quotientSheafGlobalSectionsIso_inv_comp_map (hJ : IsAdic J) (f : A) :
     Epi ((quotientSheafGlobalSectionsIso hJ).inv ≫
       (quotientSheaf hJ).obj.map (homOfLE (le_top : basicOpen f ≤ ⊤)).op) := by
@@ -571,8 +597,8 @@ private theorem epi_quotientSheafGlobalSectionsIso_inv_comp_map (hJ : IsAdic J) 
     (Localization.Away f ⧸ J.map (algebraMap A (Localization.Away f)))
   exact epi_comp _ _
 
-/-- On `D(f)`, the reduction map `O_J → O_K` for ideals of definition `J ≤ K` is the quotient map
-`A_f ⧸ J A_f → A_f ⧸ K A_f`. -/
+/-- On $`D(f)`, the reduction map $`O_J \to O_K` for ideals of definition $`J \le K` is the quotient
+map $`A_f / J A_f \to A_f / K A_f`. -/
 @[reassoc]
 theorem quotientTransition_app_basicOpen_comp_quotientSheafBasicOpenIso_hom
     (hJ : IsAdic J) (hK : IsAdic K) (hJK : J ≤ K) (f : A) :
@@ -609,8 +635,8 @@ section BasicOpenSections
 
 variable [IsTopologicalRing A] {I : Ideal A}
 
-/-- On `D(f)`, the diagram of the thickenings is the diagram of the quotients
-`A_f ⧸ I ^ (n + 1) A_f`. -/
+/-- On $`D(f)`, the diagram of the thickenings is the diagram of the quotients
+$`A_f / I^{n + 1} A_f`. -/
 private noncomputable def quotientDiagramBasicOpenIso (hI : IsAdic I) (f : A) :
     quotientDiagram hI ⋙ sheafToPresheaf _ CommRingCat ⋙
         (evaluation _ CommRingCat).obj (op (basicOpen f)) ≅
@@ -622,9 +648,9 @@ private noncomputable def quotientDiagramBasicOpenIso (hI : IsAdic I) (f : A) :
       _).trans (congrArg (_ ≫ ·)
         (Ideal.factor_comp_quotEquivOfEq_map_pow I _ (leOfHom g.unop)))
 
-/-- The sections over `D(f)` of the structure sheaf of `Spf A` are the completion
-`AdicCompletion (I A_f) A_f` of the localisation `A_f` of `A` away from `f` (EGA I, Ch. I,
-10.1.4). -/
+/-- The sections over $`D(f)` of the structure sheaf of $`\operatorname{Spf} A` are the completion
+$`\operatorname{AdicCompletion}(I A_f, A_f)` of the localisation $`A_f` of {lean}`A` away from
+{lean}`f` (EGA I, Ch. I, 10.1.4). -/
 noncomputable def basicOpenSectionsAdicCompletionIso (hI : IsAdic I) (f : A) :
     (structureSheaf hI).obj.obj (op (basicOpen f)) ≅
       CommRingCat.of (AdicCompletion (I.map (algebraMap A (Localization.Away f)))
@@ -634,8 +660,9 @@ noncomputable def basicOpenSectionsAdicCompletionIso (hI : IsAdic I) (f : A) :
     HasLimit.isoOfNatIso (quotientDiagramBasicOpenIso hI f) ≪≫
     (limit.isLimit _).conePointUniqueUpToIso (AdicCompletion.isLimitQuotientPowSuccCone _)
 
-/-- A section of the structure sheaf of `Spf A` over `D(f)` evaluates in `A_f ⧸ I ^ (n + 1) A_f`
-to its projection to the `n`-th thickening, read in `A_f ⧸ I ^ (n + 1) A_f`. -/
+/-- A section of the structure sheaf of $`\operatorname{Spf} A` over $`D(f)` evaluates in
+$`A_f / I^{n + 1} A_f` to its projection to the {lean}`n`-th thickening, read in
+$`A_f / I^{n + 1} A_f`. -/
 @[reassoc (attr := simp)]
 theorem basicOpenSectionsAdicCompletionIso_hom_comp_evalₐ (hI : IsAdic I) (f : A) (n : ℕ) :
     (basicOpenSectionsAdicCompletionIso hI f).hom ≫
@@ -656,8 +683,8 @@ theorem basicOpenSectionsAdicCompletionIso_hom_comp_evalₐ (hI : IsAdic I) (f :
         congrArg (_ ≫ _ ≫ ·) hc
     _ = _ := (congrArg (_ ≫ ·) hb).trans ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) ha))
 
-/-- On `D(f)`, projection to the thickening defined by `J` is the canonical projection
-from the completed localization to `A_f ⧸ J A_f`. -/
+/-- On $`D(f)`, projection to the thickening defined by {lean}`J` is the canonical projection
+from the completed localization to $`A_f / J A_f`. -/
 @[reassoc]
 theorem toQuotientSheaf_app_basicOpen_comp_quotientSheafBasicOpenIso_hom {I : Ideal A}
     (hI : IsAdic I) (hJ : IsAdic J) (f : A) :
@@ -735,8 +762,9 @@ theorem toQuotientSheaf_isLocallySurjective (hI : IsAdic I) (hJ : IsAdic J) :
 
 variable [IsAdicComplete I A]
 
-/-- If `A` is `I`-adically complete, the global section of the structure sheaf of `Spf A`
-corresponding to `a ∈ A` restricts on `D(f)` to the image of `a` in `AdicCompletion (I A_f) A_f`. -/
+/-- If {lean}`A` is {lean}`I`-adically complete, the global section of the structure sheaf of
+$`\operatorname{Spf} A` corresponding to $`a \in A` restricts on $`D(f)` to the image of $`a` in
+{name}`AdicCompletion` of $`A_f` along $`I A_f`. -/
 @[reassoc (attr := simp)]
 theorem globalSectionsIso_inv_comp_basicOpenSectionsAdicCompletionIso_hom (hI : IsAdic I) (f : A) :
     (globalSectionsIso hI).inv ≫
@@ -763,20 +791,21 @@ section AdicRing
 
 variable [IsTopologicalRing A] [IsAdicRing A] {I : Ideal A}
 
-/-- For an adic ring `A` of finite ideal type and a finitely generated ideal of definition `I`,
-the sections over `D(f)` of the structure sheaf of `Spf A` formed with `I` are the completed
-localisation `A_{f} = TauCeti.AdicRing.CompletedAway A f` (EGA I, Ch. I, 10.1.4). It is
-`basicOpenSectionsAdicCompletionIso` followed by the comparison
-`TauCeti.AdicRing.CompletedAway.idealEquiv` of the completions along `I` and along the chosen
-ideal of definition. -/
+/-- For an adic ring {lean}`A` of finite ideal type and a finitely generated ideal of definition
+{lean}`I`, the sections over $`D(f)` of the structure sheaf of $`\operatorname{Spf} A` formed with
+{lean}`I` are the completed localisation $`A_{f}`, that is
+{lean}`TauCeti.AdicRing.CompletedAway A f` (EGA I, Ch. I, 10.1.4). It is
+{name}`basicOpenSectionsAdicCompletionIso` followed by the comparison
+{name}`TauCeti.AdicRing.CompletedAway.idealEquiv` of the completions along {lean}`I` and along the
+chosen ideal of definition. -/
 noncomputable def basicOpenSectionsIso (hI : IsAdic I) (hIfg : I.FG) (f : A) :
     (structureSheaf hI).obj.obj (op (basicOpen f)) ≅ CommRingCat.of (AdicRing.CompletedAway A f) :=
   basicOpenSectionsAdicCompletionIso hI f ≪≫
     (AdicRing.CompletedAway.idealEquiv f I hI hIfg).symm.toRingEquiv.toCommRingCatIso
 
-/-- Followed by the comparison `TauCeti.AdicRing.CompletedAway.idealEquiv`, the identification
-`basicOpenSectionsIso` of the sections over `D(f)` with `A_{f}` is
-`basicOpenSectionsAdicCompletionIso`. -/
+/-- Followed by the comparison {name}`TauCeti.AdicRing.CompletedAway.idealEquiv`, the identification
+{name}`basicOpenSectionsIso` of the sections over $`D(f)` with $`A_f` is
+{name}`basicOpenSectionsAdicCompletionIso`. -/
 @[reassoc]
 theorem basicOpenSectionsIso_hom_comp_idealEquiv (hI : IsAdic I) (hIfg : I.FG) (f : A) :
     (basicOpenSectionsIso hI hIfg f).hom ≫
@@ -786,8 +815,9 @@ theorem basicOpenSectionsIso_hom_comp_idealEquiv (hI : IsAdic I) (hIfg : I.FG) (
   refine CommRingCat.hom_ext (RingHom.ext fun x ↦ ?_)
   exact (AdicRing.CompletedAway.idealEquiv f I hI hIfg).apply_symm_apply _
 
-/-- For an adic ring `A`, the global section of the structure sheaf of `Spf A` corresponding to
-`a ∈ A` restricts on `D(f)` to the image of `a` in the completed localisation `A_{f}`. -/
+/-- For an adic ring {lean}`A`, the global section of the structure sheaf of $`\operatorname{Spf} A`
+corresponding to $`a \in A` restricts on $`D(f)` to the image of $`a` in the completed localisation
+$`A_f`. -/
 @[reassoc (attr := simp)]
 theorem globalSectionsIso_inv_comp_basicOpenSectionsIso_hom (hI : IsAdic I) (hIfg : I.FG)
     (f : A) :
@@ -802,8 +832,9 @@ theorem globalSectionsIso_inv_comp_basicOpenSectionsIso_hom (hI : IsAdic I) (hIf
   ext a
   exact (AdicRing.CompletedAway.idealEquiv f I hI hIfg).symm.commutes a
 
-/-- For an adic ring `A` and `D(g) ⊆ D(f)`, the restriction map of the structure sheaf of `Spf A`
-from `D(f)` to `D(g)` is the restriction map `A_{f} → A_{g}` of completed localisations. -/
+/-- For an adic ring {lean}`A` and $`D(g) \subseteq D(f)`, the restriction map of the structure
+sheaf of $`\operatorname{Spf} A` from $`D(f)` to $`D(g)` is the restriction map $`A_f \to A_g` of
+completed localisations. -/
 @[reassoc]
 theorem map_comp_basicOpenSectionsIso_hom (hI : IsAdic I) (hIfg : I.FG) {f g : A}
     (h : basicOpen g ≤ basicOpen f) :

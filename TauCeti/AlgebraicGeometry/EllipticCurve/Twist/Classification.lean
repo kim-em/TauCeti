@@ -7,38 +7,44 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Twist.Descent
 import TauCeti.Algebra.GroupAction.OrbitRelQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed twists and nonabelian Galois cohomology
 
-Let `W` be a Weierstrass curve over a field `K` and let `L/K` be a Galois extension. A pointed
-twist of `W` split by `L` is a Weierstrass curve `V` over `K` together with a change of variables
-identifying `V_L` with `W_L`, modulo change of variables over `K`. This file constructs the type
-`WeierstrassCurve.PointedTwist W L` of these isomorphism classes and proves the classification
+Let $`W` be a Weierstrass curve over a field $`K` and let $`L/K` be a Galois extension. A pointed
+twist of $`W` split by $`L` is a Weierstrass curve $`V` over $`K` together with a change of
+variables identifying $`V_L` with $`W_L`, modulo change of variables over $`K`. This file constructs
+the type {forward}`WeierstrassCurve.PointedTwist` $`W` $`L` of these isomorphism classes and proves
+the classification
 
-`PointedTwist W L ≃ H¹(Gal(L/K), Aut(W_L))`.
+$`\operatorname{PointedTwist}(W, L) \simeq H^1(\operatorname{Gal}(L/K), \operatorname{Aut}(W_L))`.
 
-The equivalence sends a trivialisation `C : V_L ≅ W_L` to the class of the cocycle
-`σ ↦ C (σ C)⁻¹`. Its injectivity is Galois descent for changes of variables; its surjectivity is
-effective descent for Weierstrass equations. The distinguished class of `W` corresponds to the
-base point of nonabelian cohomology.
+The equivalence sends a trivialisation $`C : V_L \cong W_L` to the class of the cocycle
+$`\sigma \mapsto C (\sigma C)^{-1}`. Its injectivity is Galois descent for changes of variables; its
+surjectivity is effective descent for Weierstrass equations. The distinguished class of $`W`
+corresponds to the base point of nonabelian cohomology.
 
 The construction does not require ellipticity. It classifies pointed Weierstrass forms, and hence
-specializes to pointed elliptic twists when `W` is elliptic.
+specializes to pointed elliptic twists when $`W` is elliptic.
 
 ## Main definitions
 
-* `WeierstrassCurve.PointedTwist`: pointed twists split by a fixed extension.
-* `WeierstrassCurve.PointedTwist.mk`: the class represented by a curve and a trivialisation.
-* `WeierstrassCurve.PointedTwist.lift`: descend a representative-invariant function to pointed
-  twists.
-* `WeierstrassCurve.PointedTwist.toCohomologyClass`: the associated nonabelian cohomology class.
-* `WeierstrassCurve.pointedTwistEquivNonabelianH1`: the classification equivalence.
+* {forward}`WeierstrassCurve.PointedTwist`: pointed twists split by a fixed extension.
+* {forward}`WeierstrassCurve.PointedTwist.mk`: the class represented by a curve and a
+  trivialisation.
+* {forward}`WeierstrassCurve.PointedTwist.lift`: descend a representative-invariant function to
+  pointed twists.
+* {forward}`WeierstrassCurve.PointedTwist.toCohomologyClass`: the associated nonabelian cohomology
+  class.
+* {forward}`WeierstrassCurve.pointedTwistEquivNonabelianH1`: the classification equivalence.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.2 and X.5.
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, III.1.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], X.2 and X.5.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, III.1.
 -/
 
 public section
@@ -51,9 +57,10 @@ open TauCeti
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-/-- A representative of a pointed twist of `W` split by `L`: a curve over `K` and a pointed
-change of variables from its base change to `W_L`. Representatives are auxiliary; the public
-type `PointedTwist W L` quotients out both the chosen equation and the trivialisation. -/
+/-- A representative of a pointed twist of {lean}`W` split by {lean}`L`: a curve over {lean}`K` and
+a pointed change of variables from its base change to $`W_L`. Representatives are auxiliary; the
+public type {lean}`PointedTwist W L` quotients out both the chosen equation and the trivialisation.
+-/
 private structure PointedTwistPresentation (W : WeierstrassCurve K) (L : Type*) [Field L]
     [Algebra K L] where
   curve : WeierstrassCurve K
@@ -75,11 +82,13 @@ private theorem pointedTwistSetoid_iff {W : WeierstrassCurve K}
   (Setoid.comap_rel _ _ _ _).trans
     (Quotient.eq.symm.trans TauCeti.MulAction.quotientMk_eq_quotientMk_iff_exists_smul_eq)
 
-/-- The pointed twists of `W` over `K` which split over `L`, up to pointed isomorphism over `K`.
+/-- The pointed twists of {lean}`W` over {lean}`K` which split over {lean}`L`, up to pointed
+isomorphism over {lean}`K`.
 
-A representative is a curve `V/K` together with a change of variables `C` carrying `V_L` to
-`W_L`. Two representatives are identified exactly when their curves are related by a change of
-variables over `K`; the chosen trivialisations over `L` do not form part of the resulting class. -/
+A representative is a curve $`V/K` together with a change of variables $`C` carrying $`V_L` to
+$`W_L`. Two representatives are identified exactly when their curves are related by a change of
+variables over {lean}`K`; the chosen trivialisations over {lean}`L` do not form part of the
+resulting class. -/
 def PointedTwist (W : WeierstrassCurve K) (L : Type*) [Field L] [Algebra K L] : Type _ :=
   Quotient (pointedTwistSetoid W L)
 
@@ -87,7 +96,7 @@ namespace PointedTwist
 
 variable (W : WeierstrassCurve K) (L : Type*) [Field L] [Algebra K L]
 
-/-- The pointed-twist class represented by `V` and a trivialisation `C : V_L ≅ W_L`. -/
+/-- The pointed-twist class represented by {lean}`V` and a trivialisation $`C : V_L \cong W_L`. -/
 def mk (V : WeierstrassCurve K) (C : VariableChange L)
     (hC : C • V.baseChange L = W.baseChange L) : PointedTwist W L :=
   Quotient.mk _ ⟨V, C, hC⟩
@@ -116,7 +125,8 @@ section lift
 variable {β : Sort*}
 
 /-- Descend a function of a representing curve and trivialisation to pointed twists, provided it
-takes equal values on representatives whose curves differ by a change of variables over `K`. -/
+takes equal values on representatives whose curves differ by a change of variables over {lean}`K`.
+-/
 def lift (f : ∀ (V : WeierstrassCurve K) (C : VariableChange L),
       C • V.baseChange L = W.baseChange L → β)
     (hf : ∀ (V : WeierstrassCurve K) (C : VariableChange L)
@@ -139,7 +149,8 @@ theorem lift_mk (f : ∀ (V : WeierstrassCurve K) (C : VariableChange L),
     lift f hf (mk W L V C hC) = f V C hC :=
   (rfl)
 
-/-- A function on pointed twists that agrees with `f` on every representative is `lift f hf`. -/
+/-- A function on pointed twists that agrees with {lean}`f` on every representative is
+{lean}`lift f hf`. -/
 theorem lift_unique (f : ∀ (V : WeierstrassCurve K) (C : VariableChange L),
       C • V.baseChange L = W.baseChange L → β)
     (hf : ∀ (V : WeierstrassCurve K) (C : VariableChange L)
@@ -156,18 +167,18 @@ theorem lift_unique (f : ∀ (V : WeierstrassCurve K) (C : VariableChange L),
 
 end lift
 
-/-- The distinguished pointed twist, represented by `W` with the identity trivialisation. -/
+/-- The distinguished pointed twist, represented by {lean}`W` with the identity trivialisation. -/
 instance : One (PointedTwist W L) :=
   ⟨mk W L W 1 (one_smul _ _)⟩
 
-/-- The distinguished pointed twist is represented by `W` with the identity trivialisation. -/
+/-- The distinguished pointed twist is represented by {lean}`W` with the identity trivialisation. -/
 theorem one_def : (1 : PointedTwist W L) = mk W L W 1 (one_smul _ _) :=
   (rfl)
 
 variable [IsGalois K L]
 
 /-- The nonabelian Galois cohomology class of a pointed twist. It is represented by
-`σ ↦ C (σ C)⁻¹` for any trivialisation `C : V_L ≅ W_L`. -/
+$`\sigma \mapsto C (\sigma C)^{-1}` for any trivialisation $`C : V_L \cong W_L`. -/
 def toCohomologyClass : PointedTwist W L → NonabelianH1 Gal(L/K) (W.AutCoeff L) :=
   lift (fun _ C hC ↦ C.twistCohomologyClass hC)
     fun _ C hC _ D hD h ↦ (C.twistCohomologyClass_eq_iff hC D hD).2 h
@@ -206,10 +217,10 @@ theorem toCohomologyClass_one :
 
 end PointedTwist
 
-/-- **Pointed twists are classified by nonabelian Galois cohomology.** For a Galois extension
-`L/K`, the pointed twists of `W` split by `L` are in bijection with
-`H¹(Gal(L/K), Aut(W_L))`. The equivalence sends a trivialisation `C` to the class of the cocycle
-`σ ↦ C (σ C)⁻¹`. -/
+/-- *Pointed twists are classified by nonabelian Galois cohomology.* For a Galois extension $`L/K`,
+the pointed twists of {lean}`W` split by {lean}`L` are in bijection with
+$`H^1(\operatorname{Gal}(L/K), \operatorname{Aut}(W_L))`. The equivalence sends a trivialisation
+$`C` to the class of the cocycle $`\sigma \mapsto C (\sigma C)^{-1}`. -/
 def pointedTwistEquivNonabelianH1 (W : WeierstrassCurve K) (L : Type*) [Field L] [Algebra K L]
     [IsGalois K L] : PointedTwist W L ≃ NonabelianH1 Gal(L/K) (W.AutCoeff L) :=
   Equiv.ofBijective PointedTwist.toCohomologyClass

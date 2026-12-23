@@ -9,28 +9,38 @@ public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ChangeOfRings
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.ExtendScalars
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.Basic
 public import TauCeti.CategoryTheory.Monoidal.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of modules over a functor
 
-The tensor product of two modules `M` and `N` over a presheaf `F` on the algebraic affine site is
-computed pointwise: its value at a point `x ∈ F(A)` is `M_x ⊗_A N_x`. Its base change
-isomorphisms are those of `M` and `N`, through the comonoidal structure of extension of scalars
-`B ⊗_A (M_x ⊗_A N_x) ≅ (B ⊗_A M_x) ⊗_B (B ⊗_A N_x)`; the unit and cocycle conditions follow from
-the monoidality of the unitor and compositor of extension of scalars. With the structure sheaf as
-unit and the pointwise associator, unitors and symmetry, this makes `Module F` a symmetric
-monoidal category.
+The tensor product of two modules $`M` and $`N` over a presheaf $`F` on the algebraic affine site is
+computed pointwise: its value at a point $`x \in F(A)` is $`M_x \otimes_A N_x`. Its base change
+isomorphisms are those of $`M` and $`N`, through the comonoidal structure of extension of scalars
+$`B \otimes_A (M_x \otimes_A N_x) \cong (B \otimes_A M_x) \otimes_B (B \otimes_A N_x)`; the unit and
+cocycle conditions follow from the monoidality of the unitor and compositor of extension of scalars.
+With the structure sheaf as unit and the pointwise associator, unitors and symmetry, this makes
+{forward_lean}`Module F` a symmetric monoidal category.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.Module.tensorObj M N`, `TauCeti.FunctorOfPoints.Module.tensorHom`:
-  the pointwise tensor product of modules and of morphisms.
-* `TauCeti.FunctorOfPoints.Module.associator`, `TauCeti.FunctorOfPoints.Module.leftUnitor`,
-  `TauCeti.FunctorOfPoints.Module.rightUnitor`, `TauCeti.FunctorOfPoints.Module.braiding`: the
-  pointwise structure isomorphisms, the unit being `Module.structureSheaf F`.
-* The `MonoidalCategory` and `SymmetricCategory` instances on `Module F`.
-* Evaluation and pullback are braided monoidal functors. The identity and composition
-  isomorphisms `pullbackId` and `pullbackComp` are monoidal.
+* {forward}`TauCeti.FunctorOfPoints.Module.tensorObj` of $`M` and $`N`,
+  {forward}`TauCeti.FunctorOfPoints.Module.tensorHom`: the pointwise tensor product of modules and
+  of morphisms.
+* {forward}`TauCeti.FunctorOfPoints.Module.associator`,
+  {forward}`TauCeti.FunctorOfPoints.Module.leftUnitor`,
+  {forward}`TauCeti.FunctorOfPoints.Module.rightUnitor`,
+  {forward}`TauCeti.FunctorOfPoints.Module.braiding`: the pointwise structure isomorphisms, the unit
+  being {name (full := TauCeti.FunctorOfPoints.Module.structureSheaf)}`Module.structureSheaf` of
+  $`F`.
+* The {name (full := CategoryTheory.MonoidalCategory)}`MonoidalCategory` and
+  {name (full := CategoryTheory.SymmetricCategory)}`SymmetricCategory` instances on
+  {forward_lean}`Module F`.
+* Evaluation and pullback are braided monoidal functors. The identity and composition isomorphisms
+  {forward}`TauCeti.FunctorOfPoints.Module.pullbackId` and
+  {forward}`TauCeti.FunctorOfPoints.Module.pullbackComp` are monoidal.
 -/
 
 @[expose] public section
@@ -47,7 +57,7 @@ namespace Module
 
 variable {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
 
-/-- The pointwise tensor product of two modules over `F`. -/
+/-- The pointwise tensor product of two modules over {lean}`F`. -/
 @[simps obj, implicit_reducible]
 noncomputable def tensorObj (M N : Module F) : Module F where
   obj x := M.obj x ⊗ N.obj x
@@ -82,7 +92,7 @@ lemma tensorObj_baseChange_hom {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (x : F.ob
         ((M.baseChange φ x).hom ⊗ₘ (N.baseChange φ x).hom) :=
   rfl
 
-/-- The pointwise tensor product of two morphisms of modules over `F`. -/
+/-- The pointwise tensor product of two morphisms of modules over {lean}`F`. -/
 noncomputable def tensorHom (f : M ⟶ M') (g : N ⟶ N') : tensorObj M N ⟶ tensorObj M' N' where
   app x := f.app x ⊗ₘ g.app x
   naturality φ x := by

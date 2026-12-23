@@ -14,24 +14,46 @@ import TauCeti.Topology.Algebra.LinearTopology
 import TauCeti.Topology.Algebra.Ring.Basic
 import TauCeti.Topology.Discrete
 import TauCeti.CategoryTheory.Thin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical section topologies on formal schemes
 
-For an affine formal open `U` of a formal scheme `X`, any chart `e : X|_U ≅ Spf B` identifies
-`Γ(X, U) ≅ B` (`chartSectionsIso`), inducing a chart-independent complete separated adic topology
-`X.sectionsTopology U hU` (packaged on `hU.Sections`, with `hU.isoSpf : X.restrict U ≅ ofSpf _`;
-EGA I, Ch. I, 10.4.5). Topologically nilpotent sections are cut out by residue vanishing on `U`,
-affine section maps are continuous (`continuous_appLE_sectionsTopology`), and for arbitrary
-opens `W ⊆ X`, `X.openSectionsTopology W` makes `Γ(X, W)` a topological ring
-(`openSectionsTopology_isTopologicalRing`), is tested on open covers
-(`isEmbedding_pi_restrict_openSectionsTopology`), agrees with `Spf.quotientSectionsTopology` on
-formal spectra (`openSectionsTopology_ofSpf`, `sectionsTopology_ofSpf`), and makes every morphism
-continuous on sections (`continuous_c_app_openSectionsTopology`; EGA I, Ch. I, 10.4.6).
-For this topology `Γ(X, W)` is linearly topologised (`openSectionsTopology_isLinearTopology`),
-Hausdorff (`openSectionsTopology_t2Space`) and complete (`openSectionsTopology_completeSpace`), as
-a closed subring of the product of the adic rings of sections over the affine formal opens in `W`.
-These are the hypotheses under which universal properties of completions, such as that of the
+For an affine formal open $`U` of a formal scheme $`X`, any chart
+$`e : X|_U \cong \operatorname{Spf} B` identifies $`\Gamma(X, U) \cong B`
+({forward (full := TauCeti.FormalScheme.chartSectionsIso)}`chartSectionsIso`), inducing a
+chart-independent complete separated adic topology
+{name (full := TauCeti.FormalScheme.sectionsTopology)}`sectionsTopology` of $`X` at $`U` (with
+affineness proof hU) (packaged on
+{name (full := TauCeti.FormalScheme.IsAffineOpen.Sections)}`Sections` of hU, with
+{forward (full := TauCeti.FormalScheme.IsAffineOpen.isoSpf)}`isoSpf` of hU, an isomorphism
+$`\operatorname{restrict}(X, U) \cong \operatorname{ofSpf}(\_)`; EGA I, Ch. I, 10.4.5).
+Topologically nilpotent sections are cut out by residue vanishing on $`U`, affine section maps are
+continuous
+({forward (full := TauCeti.FormalScheme.continuous_appLE_sectionsTopology)}`continuous_appLE_sectionsTopology`),
+and for arbitrary opens $`W \subseteq X`,
+{forward (full := TauCeti.FormalScheme.openSectionsTopology)}`openSectionsTopology` of $`X` at $`W`
+makes $`\Gamma(X, W)` a topological ring
+({forward (full := TauCeti.FormalScheme.openSectionsTopology_isTopologicalRing)}`openSectionsTopology_isTopologicalRing`),
+is tested on open covers
+({forward (full := TauCeti.FormalScheme.isEmbedding_pi_restrict_openSectionsTopology)}`isEmbedding_pi_restrict_openSectionsTopology`),
+agrees with
+{name (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology)}`Spf.quotientSectionsTopology` on
+formal spectra
+({forward (full := TauCeti.FormalScheme.openSectionsTopology_ofSpf)}`openSectionsTopology_ofSpf`,
+{forward (full := TauCeti.FormalScheme.sectionsTopology_ofSpf)}`sectionsTopology_ofSpf`), and makes
+every morphism continuous on sections
+({forward (full := TauCeti.FormalScheme.continuous_c_app_openSectionsTopology)}`continuous_c_app_openSectionsTopology`;
+EGA I, Ch. I, 10.4.6). For this topology $`\Gamma(X, W)` is linearly topologised
+({forward (full := TauCeti.FormalScheme.openSectionsTopology_isLinearTopology)}`openSectionsTopology_isLinearTopology`),
+Hausdorff
+({forward (full := TauCeti.FormalScheme.openSectionsTopology_t2Space)}`openSectionsTopology_t2Space`)
+and complete
+({forward (full := TauCeti.FormalScheme.openSectionsTopology_completeSpace)}`openSectionsTopology_completeSpace`),
+as a closed subring of the product of the adic rings of sections over the affine formal opens in
+$`W`. These are the hypotheses under which universal properties of completions, such as that of the
 completed tensor product, apply to rings of sections.
 -/
 
@@ -61,14 +83,16 @@ section ChartSections
 variable {B : Type u} [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsAdicRing B]
   (e : X.toLocallyRingedSpace.restrict U.isOpenEmbedding ≅ Spf B)
 
-/-- For any affine formal chart `e : X|_U ≅ Spf B`, the induced ring isomorphism `Γ(X, U) ≅ B`. -/
+/-- For any affine formal chart {lean}`e : X|_U ≅ Spf B`, the induced ring isomorphism
+$`\Gamma(X, U) \cong B`. -/
 noncomputable def chartSectionsIso : X.presheaf.obj (op U) ≅ CommRingCat.of B :=
   X.toPresheafedSpace.restrictTopSectionsIso U ≪≫
     (LocallyRingedSpace.Γ.mapIso e.symm.op : _ ≅ (Spf B).presheaf.obj (op ⊤)) ≪≫
     Spf.topSectionsIso B
 
-/-- The forward map of `chartSectionsIso` factors through `restrictTopSectionsIso`, `e.inv`, and
-`Spf.topSectionsIso`. -/
+/-- The forward map of {name}`chartSectionsIso` factors through
+{name (full := AlgebraicGeometry.PresheafedSpace.restrictTopSectionsIso)}`restrictTopSectionsIso`,
+{lean}`e.inv`, and {name}`Spf.topSectionsIso`. -/
 theorem chartSectionsIso_hom : (chartSectionsIso X U e).hom =
     (X.toPresheafedSpace.restrictTopSectionsIso U).hom ≫
       (e.inv.c.app (op ⊤) :
@@ -84,8 +108,9 @@ theorem chartSectionsIso_inv_apply (b : B) : (chartSectionsIso X U e).inv b =
       (e.hom.c.app (op ⊤) ((Spf.topSectionsIso B).inv b)) := (rfl)
 end ChartSections
 
-/-- Changing the affine formal chart `X|_U ≅ Spf B` composes `chartSectionsIso` with the topological
-ring isomorphism `Spf.isoToRingEquiv` of the transition isomorphism. -/
+/-- Changing the affine formal chart $`X|_U \cong \operatorname{Spf} B` composes
+{name}`chartSectionsIso` with the topological ring isomorphism {name}`Spf.isoToRingEquiv` of the
+transition isomorphism. -/
 theorem chartSectionsIso_hom_comp_isoToRingEquiv {B₁ B₂ : Type u} [CommRing B₁]
     [TopologicalSpace B₁] [IsTopologicalRing B₁] [IsAdicRing B₁] [CommRing B₂]
     [TopologicalSpace B₂] [IsTopologicalRing B₂] [IsAdicRing B₂]
@@ -138,20 +163,21 @@ private theorem induced_chartSectionsIso_eq {B₁ B₂ : Type u} [CommRing B₁]
 
 variable (hU : X.IsAffineOpen U)
 
-/-- The canonical chart-independent adic topology on `Γ(X, U)` over an affine formal open `U ⊆ X`
-(EGA I, Ch. I, 10.4.5). -/
+/-- The canonical chart-independent adic topology on $`\Gamma(X, U)` over an affine formal open
+$`U \subseteq X` (EGA I, Ch. I, 10.4.5). -/
 @[instance_reducible] noncomputable def sectionsTopology :
     TopologicalSpace (X.presheaf.obj (op U)) :=
   TopologicalSpace.induced (chartSectionsIso X U (chosenChart hU).iso).hom inferInstance
 
-/-- `X.sectionsTopology U hU` is induced along `chartSectionsIso X U e` for every chart `e`. -/
+/-- {lean}`X.sectionsTopology U hU` is induced along {lean}`chartSectionsIso X U e` for every chart
+{lean}`e`. -/
 theorem sectionsTopology_eq_induced {B : Type u} [CommRing B] [tB : TopologicalSpace B]
     [IsTopologicalRing B] [IsAdicRing B]
     (e : X.toLocallyRingedSpace.restrict U.isOpenEmbedding ≅ Spf B) :
     X.sectionsTopology U hU = TopologicalSpace.induced (chartSectionsIso X U e).hom tB :=
   induced_chartSectionsIso_eq X U (chosenChart hU).iso e
 
-/-- For every chart `e : X|_U ≅ Spf B`, `chartSectionsIso X U e` is a homeomorphism. -/
+/-- For every chart {lean}`e : X|_U ≅ Spf B`, {lean}`chartSectionsIso X U e` is a homeomorphism. -/
 theorem isHomeomorph_chartSectionsIso {B : Type u} [CommRing B] [TopologicalSpace B]
     [IsTopologicalRing B] [IsAdicRing B]
     (e : X.toLocallyRingedSpace.restrict U.isOpenEmbedding ≅ Spf B) :
@@ -161,15 +187,15 @@ theorem isHomeomorph_chartSectionsIso {B : Type u} [CommRing B] [TopologicalSpac
   exact ((chartSectionsIso X U e).commRingCatIsoToRingEquiv.toEquiv.toHomeomorphOfIsInducing
     ⟨sectionsTopology_eq_induced X U hU e⟩).isHomeomorph
 
-/-- Equipped with `X.sectionsTopology U hU`, `Γ(X, U)` is a topological ring. -/
+/-- Equipped with {lean}`X.sectionsTopology U hU`, $`\Gamma(X, U)` is a topological ring. -/
 theorem sectionsTopology_isTopologicalRing :
     @IsTopologicalRing (X.presheaf.obj (op U)) (X.sectionsTopology U hU) _ := by
   obtain ⟨B, _, _, _, _, ⟨e⟩⟩ := (X.isAffineOpen_iff U).mp hU
   exact sectionsTopology_eq_induced X U hU e ▸
     TauCeti.isTopologicalRing_induced (chartSectionsIso X U e).hom.hom
 
-/-- Equipped with `X.sectionsTopology U hU`, `Γ(X, U)` is a complete separated adic ring of finite
-ideal type (EGA I, Ch. I, 10.4.5). -/
+/-- Equipped with {lean}`X.sectionsTopology U hU`, $`\Gamma(X, U)` is a complete separated adic ring
+of finite ideal type (EGA I, Ch. I, 10.4.5). -/
 theorem sectionsTopology_isAdicRing :
     @IsAdicRing (X.presheaf.obj (op U)) _ (X.sectionsTopology U hU)
       (X.sectionsTopology_isTopologicalRing U hU) := by
@@ -181,8 +207,8 @@ theorem sectionsTopology_isAdicRing :
     hIadic.comap φ ⟨sectionsTopology_eq_induced X U hU e⟩,
     (IsAdicComplete.congr_ringEquiv I φ.symm).mpr hIcomp⟩⟩
 
-/-- `s ∈ Γ(X, U)` is topologically nilpotent for `X.sectionsTopology U hU` iff its residue vanishes
-at every point of `U` (EGA I, Ch. I, 10.4.5). -/
+/-- $`s \in \Gamma(X, U)` is topologically nilpotent for {lean}`X.sectionsTopology U hU` iff its
+residue vanishes at every point of {lean}`U` (EGA I, Ch. I, 10.4.5). -/
 theorem isTopologicallyNilpotent_iff_forall_evaluation_eq_zero (s : X.presheaf.obj (op U)) :
     @IsTopologicallyNilpotent _ _ (X.sectionsTopology U hU) s ↔
       ∀ x : U, X.toLocallyRingedSpace.evaluation x s = 0 := by
@@ -226,9 +252,9 @@ end ChartTopology
 section CanonicalChart
 variable {X : FormalScheme.{u}} {U : Opens X}
 
-/-- A finitely generated ideal `J` of `Γ(X, U)` over an affine formal open `U` defines
-`X.sectionsTopology U hU` whenever its radical consists of the sections vanishing in every residue
-field on `U` (EGA I, Ch. I, 10.4.5). -/
+/-- A finitely generated ideal {lean}`J` of $`\Gamma(X, U)` over an affine formal open {lean}`U`
+defines {lean}`X.sectionsTopology U hU` whenever its radical consists of the sections vanishing in
+every residue field on {lean}`U` (EGA I, Ch. I, 10.4.5). -/
 theorem sectionsTopology_eq_adic (hU : X.IsAffineOpen U) {J : Ideal (X.presheaf.obj (op U))}
     (hJfg : J.FG) (hJrad : ∀ s : X.presheaf.obj (op U),
       s ∈ J.radical ↔ ∀ x : U, X.toLocallyRingedSpace.evaluation x s = 0) :
@@ -241,9 +267,10 @@ theorem sectionsTopology_eq_adic (hU : X.IsAffineOpen U) {J : Ideal (X.presheaf.
       (isTopologicallyNilpotent_iff_forall_evaluation_eq_zero X U hU s).trans (hJrad s).symm
 
 namespace IsAffineOpen
-/-- Type synonym for `Γ(X, U)` over an affine formal open `U ⊆ X`, carrying its canonical
-chart-independent adic ring structure (`FormalScheme.sectionsTopology`). The body is exposed so
-ring homomorphisms and sections over `U` apply directly to `hU.Sections`. -/
+/-- Type synonym for $`\Gamma(X, U)` over an affine formal open $`U \subseteq X`, carrying its
+canonical chart-independent adic ring structure ({name}`FormalScheme.sectionsTopology`). The body is
+exposed so ring homomorphisms and sections over {lean}`U` apply directly to
+{name (full := TauCeti.FormalScheme.IsAffineOpen.Sections)}`Sections` of hU. -/
 @[expose] def Sections (_ : X.IsAffineOpen U) : Type u := X.presheaf.obj (op U)
 
 instance (hU : X.IsAffineOpen U) : CommRing hU.Sections :=
@@ -254,8 +281,8 @@ instance (hU : X.IsAffineOpen U) : IsTopologicalRing hU.Sections :=
   X.sectionsTopology_isTopologicalRing U hU
 instance (hU : X.IsAffineOpen U) : IsAdicRing hU.Sections := X.sectionsTopology_isAdicRing U hU
 
-/-- Every affine formal open `U ⊆ X` is canonically isomorphic as a formal scheme to the formal
-spectrum of `hU.Sections` (EGA I, Ch. I, 10.4.5). -/
+/-- Every affine formal open $`U \subseteq X` is canonically isomorphic as a formal scheme to the
+formal spectrum of {lean}`hU.Sections` (EGA I, Ch. I, 10.4.5). -/
 noncomputable def isoSpf (hU : X.IsAffineOpen U) : X.restrict U ≅ ofSpf hU.Sections :=
   let φ : hU.Sections ≃+* (chosenChart hU).B :=
     (chartSectionsIso X U (chosenChart hU).iso).commRingCatIsoToRingEquiv
@@ -271,8 +298,8 @@ private theorem forgetToLocallyRingedSpace_map_isoSpf_hom (hU : X.IsAffineOpen U
       (chosenChart hU).iso.hom ≫ Spf.map φ.toRingHom hφ.1 :=
   congrArg ((chosenChart hU).iso.hom ≫ ·) (Spf.mapIso_hom _ _ _)
 
-/-- On global sections, `hU.isoSpf.hom` identifies `Spf.topSectionsIso` with
-`X.toPresheafedSpace.restrictTopSectionsIso U`, independently of any chosen chart. -/
+/-- On global sections, {lean}`hU.isoSpf.hom` identifies {name}`Spf.topSectionsIso` with
+{lean}`X.toPresheafedSpace.restrictTopSectionsIso U`, independently of any chosen chart. -/
 @[reassoc (attr := simp)] theorem topSectionsIso_inv_isoSpf_hom_c_app_top (hU : X.IsAffineOpen U) :
     (Spf.topSectionsIso hU.Sections).inv ≫
       ((forgetToLocallyRingedSpace.map hU.isoSpf.hom).c.app (op ⊤) :
@@ -325,7 +352,8 @@ private theorem forgetToLocallyRingedSpace_map_isoSpf_hom (hU : X.IsAffineOpen U
     (congrArg (· ≫ (e.hom.c.app (op ⊤) : (Spf (chosenChart hU).B).presheaf.obj (op ⊤) ⟶ _))
       h1).trans h2
 
-/-- Chart-inclusion form of `topSectionsIso_inv_isoSpf_hom_c_app_top` for `hU.isoSpf.inv`. -/
+/-- Chart-inclusion form of {name}`topSectionsIso_inv_isoSpf_hom_c_app_top` for
+{lean}`hU.isoSpf.inv`. -/
 @[reassoc (attr := simp)]
 theorem restrictTopSectionsIso_hom_isoSpf_inv_c_app_top (hU : X.IsAffineOpen U) :
     (X.toPresheafedSpace.restrictTopSectionsIso U).hom ≫
@@ -340,7 +368,7 @@ theorem restrictTopSectionsIso_hom_isoSpf_inv_c_app_top (hU : X.IsAffineOpen U) 
     (LocallyRingedSpace.iso_hom_c_app_top_comp_inv (forgetToLocallyRingedSpace.mapIso hU.isoSpf))
   exact h1.trans <| (Category.assoc _ _ _).trans <| h2.trans (Category.comp_id _)
 
-/-- Dual form of `topSectionsIso_inv_isoSpf_hom_c_app_top` for `hU.isoSpf.inv`. -/
+/-- Dual form of {name}`topSectionsIso_inv_isoSpf_hom_c_app_top` for {lean}`hU.isoSpf.inv`. -/
 @[reassoc (attr := simp)]
 theorem isoSpf_inv_c_app_top_comp_topSectionsIso_hom (hU : X.IsAffineOpen U) :
     ((forgetToLocallyRingedSpace.map hU.isoSpf.inv).c.app (op ⊤) :
@@ -375,8 +403,8 @@ private instance isOpenImmersion_basicOpenImmersion (hU : X.IsAffineOpen U) (a :
       (f := forgetToLocallyRingedSpace.map hU.isoSpf.inv) (H := h1) jU
   LocallyRingedSpace.IsOpenImmersion.comp (f := Spf.basicOpenι a) (H := inferInstance) j2
 
-/-- Pulling back the ringed-space basic open `D(a) ⊆ X` along the chart inclusion
-`Spf hU.Sections ⟶ X` gives `Spf.basicOpen a`. -/
+/-- Pulling back the ringed-space basic open $`D(a) \subseteq X` along the chart inclusion
+from $`\operatorname{Spf}` {lean}`hU.Sections` to $`X` gives {lean}`Spf.basicOpen a`. -/
 theorem preimage_basicOpen (hU : X.IsAffineOpen U) (a : hU.Sections) :
     (Opens.map (forgetToLocallyRingedSpace.map hU.isoSpf.inv ≫
       X.toLocallyRingedSpace.ofRestrict U.isOpenEmbedding).base).obj
@@ -425,8 +453,9 @@ private theorem range_basicOpenImmersion (hU : X.IsAffineOpen U) (a : hU.Section
     obtain ⟨p, hp⟩ := (Spf.range_basicOpenι a).ge hqmem
     exact ⟨p, (congrArg (e.inv ≫ jU).base hp).trans hqx⟩
 
-/-- For an affine formal open `U ⊆ X` and a section `a ∈ Γ(X, U)`, the ringed-space basic open
-`X.toLocallyRingedSpace.toRingedSpace.basicOpen a` is an affine formal open of `X`. -/
+/-- For an affine formal open $`U \subseteq X` and a section $`a \in \Gamma(X, U)`, the ringed-space
+basic open {lean}`X.toLocallyRingedSpace.toRingedSpace.basicOpen a` is an affine formal open of
+{lean}`X`. -/
 theorem basicOpen (hU : X.IsAffineOpen U) (a : hU.Sections) :
     X.IsAffineOpen (X.toLocallyRingedSpace.toRingedSpace.basicOpen a) := by
   let V := X.toLocallyRingedSpace.toRingedSpace.basicOpen a
@@ -441,8 +470,8 @@ theorem basicOpen (hU : X.IsAffineOpen U) (a : hU.Sections) :
           (X.toLocallyRingedSpace.ofRestrict V.isOpenEmbedding).toHom
           ((range_basicOpenImmersion hU a).trans Subtype.range_coe.symm)).symm⟩⟩
 
-/-- `X.toLocallyRingedSpace.toRingedSpace.basicOpen a ≤ W'` iff `Spf.basicOpen a` maps into `W'`
-under `hU.isoSpf.inv`. -/
+/-- {lean}`X.toLocallyRingedSpace.toRingedSpace.basicOpen a ≤ W'` iff {lean}`Spf.basicOpen a` maps
+into {lean}`W'` under {lean}`hU.isoSpf.inv`. -/
 theorem basicOpen_le_iff (hU : X.IsAffineOpen U) (a : hU.Sections) (W' : Opens X) :
     X.toLocallyRingedSpace.toRingedSpace.basicOpen a ≤ W' ↔
       Spf.basicOpen a ≤ (Opens.map (forgetToLocallyRingedSpace.map hU.isoSpf.inv ≫
@@ -498,8 +527,9 @@ private theorem sectionsHom_isoSpf_inv_comp_hom_of_fac {X Y : FormalScheme.{u}} 
   exact h1.trans <| (Category.assoc _ _ T).symm.trans <| (Category.assoc _ _ _).trans <|
     h2.trans <| (Category.assoc _ _ _).symm.trans <| h3.trans <| (Category.assoc _ _ _).trans h5
 
-/-- **Automatic continuity on affine opens** (EGA I, Ch. I, 10.4.6): for `f : X ⟶ Y` and affine
-opens `U ⊆ X`, `V ⊆ Y` with `U ≤ f ⁻¹' V`, `Γ(Y, V) →+* Γ(X, U)` is continuous. -/
+/-- *Automatic continuity on affine opens* (EGA I, Ch. I, 10.4.6): for $`f : X \longrightarrow Y`
+and affine opens $`U \subseteq X`, $`V \subseteq Y` with {forward_lean}`U ≤ f ⁻¹' V`,
+{forward_lean}`Γ(Y, V) →+* Γ(X, U)` is continuous. -/
 theorem continuous_appLE_sectionsTopology {X Y : FormalScheme.{u}} (f : X ⟶ Y)
     {V : Opens Y} (hV : Y.IsAffineOpen V) {U : Opens X} (hU : X.IsAffineOpen U)
     (hUV : U ≤ (Opens.map (forgetToLocallyRingedSpace.map f).base).obj V) :
@@ -515,9 +545,10 @@ theorem continuous_appLE_sectionsTopology {X Y : FormalScheme.{u}} (f : X ⟶ Y)
     sectionsHom_isoSpf_inv_comp_hom_of_fac f hV hU hUV _
       (LocallyRingedSpace.IsOpenImmersion.lift_fac jV _ hsub)
 
-/-- Transporting a restricted morphism `fUV : X.restrict U ⟶ Y.restrict V` (satisfying
-`fUV ≫ Y.ofRestrict V = X.ofRestrict U ≫ f`) through the canonical charts `hU.isoSpf` and
-`hV.isoSpf` gives `ofSpfMap` of the restricted section homomorphism `Γ(Y, V) →+* Γ(X, U)`. -/
+/-- Transporting a restricted morphism {lean}`fUV : X.restrict U ⟶ Y.restrict V` (satisfying
+{lean}`fUV ≫ Y.ofRestrict V = X.ofRestrict U ≫ f`) through the canonical charts {lean}`hU.isoSpf`
+and {lean}`hV.isoSpf` gives {name}`ofSpfMap` of the restricted section homomorphism
+{forward_lean}`Γ(Y, V) →+* Γ(X, U)`. -/
 @[reassoc]
 theorem isoSpf_inv_comp_hom_of_fac {X Y : FormalScheme.{u}} (f : X ⟶ Y) {V : Opens Y}
     (hV : Y.IsAffineOpen V) {U : Opens X} (hU : X.IsAffineOpen U)
@@ -547,8 +578,8 @@ theorem isoSpf_inv_comp_hom_of_fac {X Y : FormalScheme.{u}} (f : X ⟶ Y) {V : O
   exact (Spf.map_sectionsHom g).symm.trans <| hmap.symm.trans
     (forgetToLocallyRingedSpace_map_ofSpfMap _ _).symm
 
-/-- Commuting square for a restricted morphism `fUV : X.restrict U ⟶ Y.restrict V` and the
-canonical affine charts `hU.isoSpf` and `hV.isoSpf`. -/
+/-- Commuting square for a restricted morphism {lean}`fUV : X.restrict U ⟶ Y.restrict V` and the
+canonical affine charts {lean}`hU.isoSpf` and {lean}`hV.isoSpf`. -/
 @[reassoc]
 theorem comp_isoSpf_hom_of_fac {X Y : FormalScheme.{u}} (f : X ⟶ Y) {V : Opens Y}
     (hV : Y.IsAffineOpen V) {U : Opens X} (hU : X.IsAffineOpen U)
@@ -564,7 +595,8 @@ end CanonicalChart
 
 section SpecialCasesAndOpenTopology
 
-/-- Over an affine open `U` of a scheme `X`, `X.toFormalScheme.sectionsTopology U _` is discrete. -/
+/-- Over an affine open {lean}`U` of a scheme {lean}`X`,
+{lean}`X.toFormalScheme.sectionsTopology U _` is discrete. -/
 theorem _root_.AlgebraicGeometry.IsAffineOpen.sectionsTopology_toFormalScheme
     {X : Scheme.{u}} {U : X.Opens}
     (hU : AlgebraicGeometry.IsAffineOpen U) :
@@ -577,22 +609,23 @@ theorem _root_.AlgebraicGeometry.IsAffineOpen.sectionsTopology_toFormalScheme
     (TauCeti.induced_bot_of_injective
       (ConcreteCategory.bijective_of_isIso (chartSectionsIso X.toFormalScheme U e).hom).injective)
 
-/-- Projective-limit topology on `Γ(X, W)` for an open `W ⊆ X`, induced from `sectionsTopology` on
-affine formal opens `U ≤ W` (EGA I, Ch. I, 10.4.5). -/
+/-- Projective-limit topology on $`\Gamma(X, W)` for an open $`W \subseteq X`, induced from
+{name}`sectionsTopology` on affine formal opens $`U \le W` (EGA I, Ch. I, 10.4.5). -/
 @[instance_reducible] noncomputable def openSectionsTopology (X : FormalScheme.{u}) (W : Opens X) :
     TopologicalSpace (X.presheaf.obj (op W)) :=
   ⨅ (U : Opens X) (hU : X.IsAffineOpen U) (hUW : U ≤ W),
     TopologicalSpace.induced (X.presheaf.map (homOfLE hUW).op) (X.sectionsTopology U hU)
 
-/-- `X.openSectionsTopology W` is the infimum over affine formal opens `U ≤ W` of the topologies
-induced from `X.sectionsTopology U hU` along restriction. -/
+/-- {lean}`X.openSectionsTopology W` is the infimum over affine formal opens $`U \le W` of the
+topologies induced from {name (full := TauCeti.FormalScheme.sectionsTopology)}`sectionsTopology` of
+$`X` at $`U` (with affineness proof hU) along restriction. -/
 theorem openSectionsTopology_def (X : FormalScheme.{u}) (W : Opens X) :
     X.openSectionsTopology W =
       ⨅ (U : Opens X) (hU : X.IsAffineOpen U) (hUW : U ≤ W),
         TopologicalSpace.induced (X.presheaf.map (homOfLE hUW).op) (X.sectionsTopology U hU) := by
   rfl
 
-/-- Continuity into `X.openSectionsTopology W` is tested on affine formal opens `U ≤ W`. -/
+/-- Continuity into {lean}`X.openSectionsTopology W` is tested on affine formal opens $`U \le W`. -/
 theorem continuous_iff_openSectionsTopology {T : Type*} [TopologicalSpace T] (X : FormalScheme.{u})
     (W : Opens X) (g : T → X.presheaf.obj (op W)) :
     @Continuous _ _ ‹TopologicalSpace T› (X.openSectionsTopology W) g ↔
@@ -610,7 +643,8 @@ private theorem appLE_forgetToLocallyRingedSpace_id (X : FormalScheme.{u})
       (congrArg LocallyRingedSpace.Hom.toHom (forgetToLocallyRingedSpace.map_id X)) hUV _).trans
     (PresheafedSpace.Hom.id_appLE X.toPresheafedSpace _)
 
-/-- On an affine formal open `W ⊆ X`, `X.openSectionsTopology W = X.sectionsTopology W hW`. -/
+/-- On an affine formal open $`W \subseteq X`,
+{lean}`X.openSectionsTopology W = X.sectionsTopology W hW`. -/
 theorem openSectionsTopology_eq_sectionsTopology (X : FormalScheme.{u}) (W : Opens X)
     (hW : X.IsAffineOpen W) : X.openSectionsTopology W = X.sectionsTopology W hW := by
   refine le_antisymm (iInf_le_of_le W <| iInf_le_of_le hW <| iInf_le_of_le (le_refl W) ?_)
@@ -621,7 +655,8 @@ theorem openSectionsTopology_eq_sectionsTopology (X : FormalScheme.{u}) (W : Ope
       (continuous_appLE_sectionsTopology (𝟙 X) hW hU hUW).congr <|
         ConcreteCategory.congr_hom (appLE_forgetToLocallyRingedSpace_id X hUW)
 
-/-- Restriction maps `Γ(X, W₂) → Γ(X, W₁)` are continuous for `openSectionsTopology`. -/
+/-- Restriction maps $`\Gamma(X, W_2) \to \Gamma(X, W_1)` are continuous for
+{name}`openSectionsTopology`. -/
 theorem continuous_restrict_openSectionsTopology (X : FormalScheme.{u}) {W₁ W₂ : Opens X}
     (h : W₁ ≤ W₂) : @Continuous _ _ (X.openSectionsTopology W₂) (X.openSectionsTopology W₁)
       (X.presheaf.map (homOfLE h).op) := by
@@ -630,7 +665,7 @@ theorem continuous_restrict_openSectionsTopology (X : FormalScheme.{u}) {W₁ W�
   exact ((continuous_iff_openSectionsTopology X W₂ id).mp continuous_id U hU
     (hUW₁.trans h)).congr fun s ↦ ConcreteCategory.congr_hom (X.presheaf.map_comp _ _) s
 
-/-- Equipped with `X.openSectionsTopology W`, `Γ(X, W)` is a topological ring. -/
+/-- Equipped with {lean}`X.openSectionsTopology W`, $`\Gamma(X, W)` is a topological ring. -/
 theorem openSectionsTopology_isTopologicalRing (X : FormalScheme.{u}) (W : Opens X) :
     @IsTopologicalRing (X.presheaf.obj (op W)) (X.openSectionsTopology W) _ :=
   TauCeti.isTopologicalRing_iInf fun U ↦ TauCeti.isTopologicalRing_iInf fun hU ↦
@@ -800,8 +835,8 @@ private theorem sectionsTopology_basicOpen_le (f : A) :
       (isHomeomorph_chartSectionsIso (ofSpf A) U (isAffineOpen_basicOpen A f) e).continuous).congr
       (ConcreteCategory.congr_hom (chartSectionsIso_basicOpen_comp_iterateEquiv A f)))
 
-/-- On an affine formal spectrum `ofSpf A`, the general `openSectionsTopology` agrees with
-`Spf.quotientSectionsTopology` on every open `W` (EGA I, Ch. I, 10.4.5). -/
+/-- On an affine formal spectrum {lean}`ofSpf A`, the general {name}`openSectionsTopology` agrees
+with {name}`Spf.quotientSectionsTopology` on every open {lean}`W` (EGA I, Ch. I, 10.4.5). -/
 theorem openSectionsTopology_ofSpf (W : Opens (ofSpf A)) : (ofSpf A).openSectionsTopology W =
     Spf.quotientSectionsTopology (IsAdicRing.ideal_spec A).2.1 W := by
   refine le_antisymm ?_ (quotientSectionsTopology_le_openSectionsTopology A W)
@@ -811,14 +846,15 @@ theorem openSectionsTopology_ofSpf (W : Opens (ofSpf A)) : (ofSpf A).openSection
   exact iInf_le_of_le (Spf.basicOpen f) <| iInf_le_of_le (isAffineOpen_basicOpen A f) <|
     iInf_le_of_le hf (induced_mono (sectionsTopology_basicOpen_le A f))
 
-/-- On an affine formal open `U` of `ofSpf A`, `sectionsTopology` agrees with
-`Spf.quotientSectionsTopology` (EGA I, Ch. I, 10.4.5). -/
+/-- On an affine formal open {lean}`U` of {lean}`ofSpf A`, {name}`sectionsTopology` agrees with
+{name}`Spf.quotientSectionsTopology` (EGA I, Ch. I, 10.4.5). -/
 theorem sectionsTopology_ofSpf {U : Opens (ofSpf A)} (hU : (ofSpf A).IsAffineOpen U) :
     (ofSpf A).sectionsTopology U hU =
       Spf.quotientSectionsTopology (IsAdicRing.ideal_spec A).2.1 U := by
   rw [← openSectionsTopology_eq_sectionsTopology (ofSpf A) U hU, openSectionsTopology_ofSpf]
 
-/-- `Spf.topSectionsIso A` is a homeomorphism from `(Γ(ofSpf A, ⊤), sectionsTopology ⊤)` to `A`. -/
+/-- {lean}`Spf.topSectionsIso A` is a homeomorphism from $`\Gamma(\operatorname{ofSpf}(A), \top)`
+with {name}`sectionsTopology` at $`\top` to {lean}`A`. -/
 theorem isHomeomorph_topSectionsIso_sectionsTopology :
     @IsHomeomorph _ _ ((ofSpf A).sectionsTopology ⊤ (isAffineOpen_top_ofSpf A))
       ‹TopologicalSpace A› (Spf.topSectionsIso A).hom :=
@@ -826,8 +862,10 @@ theorem isHomeomorph_topSectionsIso_sectionsTopology :
 
 end OfSpf
 
-/-- When `D(a) ⊆ Spf hU.Sections` maps into an affine open `V ≤ W`, the section map
-`Γ(Y, W) → Γ(X, U) → CompletedAway _ a` factors through `Γ(Y, V)` via `Spf.sectionsHom`. -/
+/-- When $`D(a) \subseteq` {lean}`Spf hU.Sections` maps into an affine open $`V \le W`, the section
+map $`\Gamma(Y, W) \to \Gamma(X, U) \to` {lean}`AdicRing.CompletedAway _ a` factors through
+$`\Gamma(Y, V)` via {name}`Spf.sectionsHom`.
+-/
 private theorem exists_sectionsHom_eq_basicOpen_res {X Y : FormalScheme.{u}} (f : X ⟶ Y)
     {W : Opens Y} {U : Opens X} (hU : X.IsAffineOpen U)
     (hUW : U ≤ (Opens.map (forgetToLocallyRingedSpace.map f).base).obj W)
@@ -911,9 +949,9 @@ private theorem continuous_appLE_of_cover {X Y : FormalScheme.{u}} (f : X ⟶ Y)
     ((hU.basicOpen_le_iff a ((Opens.map fL.base).obj V)).mpr ha_le)
   exact ⟨a, ha_mem, ((Spf.continuous_sectionsHom g).comp hcontV).congr fun s ↦ hg s⟩
 
-/-- **Automatic continuity on all opens** (EGA I, Ch. I, 10.4.6): every morphism of formal schemes
-`f : X ⟶ Y` is continuous on rings of sections over arbitrary opens `W ⊆ Y`, equipped with
-`openSectionsTopology`. -/
+/-- *Automatic continuity on all opens* (EGA I, Ch. I, 10.4.6): every morphism of formal schemes
+$`f : X \longrightarrow Y` is continuous on rings of sections over arbitrary opens $`W \subseteq Y`,
+equipped with {name}`openSectionsTopology`. -/
 theorem continuous_c_app_openSectionsTopology {X Y : FormalScheme.{u}} (f : X ⟶ Y) (W : Opens Y) :
     @Continuous _ _ (Y.openSectionsTopology W)
       (X.openSectionsTopology ((Opens.map (forgetToLocallyRingedSpace.map f).base).obj W))
@@ -927,9 +965,10 @@ theorem continuous_c_app_openSectionsTopology {X Y : FormalScheme.{u}} (f : X �
   obtain ⟨V, hV, hxV, hVW⟩ := Y.exists_isAffineOpen_mem_le (hUW hx)
   exact ⟨V, hV, hVW, hxV, (continuous_iff_openSectionsTopology Y W id).mp continuous_id V hV hVW⟩
 
-/-- For any open cover `W ≤ ⨆ i, V i` by opens `V i ≤ W`, the restriction map from
-`Γ(X, W)` (with `X.openSectionsTopology W`) into `∏ i, Γ(X, V i)` (with
-`X.openSectionsTopology (V i)`) is a topological embedding (`Topology.IsEmbedding`). -/
+/-- For any open cover {lean}`W ≤ ⨆ i, V i` by opens $`V i \le W`, the restriction map from
+$`\Gamma(X, W)` (with {lean}`X.openSectionsTopology W`) into $`\prod_i \Gamma(X, V(i))` (with
+{lean}`fun i ↦ X.openSectionsTopology (V i)`) is a topological embedding
+({name}`Topology.IsEmbedding`). -/
 theorem isEmbedding_pi_restrict_openSectionsTopology {ι : Type*} (X : FormalScheme.{u})
     {W : Opens X} {V : ι → Opens X} (hV : ∀ i, V i ≤ W) (hcov : W ≤ ⨆ i, V i) :
     @Topology.IsEmbedding (X.presheaf.obj (op W)) (∀ i : ι, X.presheaf.obj (op (V i)))
@@ -967,28 +1006,31 @@ end SpecialCasesAndOpenTopology
 section Completeness
 variable (X : FormalScheme.{u}) (W : Opens X)
 
-/-- The affine formal opens contained in an open `W`, indexing the restriction maps out of
-`Γ(X, W)` used below. -/
+/-- The affine formal opens contained in an open {lean}`W`, indexing the restriction maps out of
+$`\Gamma(X, W)` used below. -/
 private abbrev AffineOpensLE : Type u := {U : Opens X // X.IsAffineOpen U ∧ U ≤ W}
 
-/-- The affine formal opens contained in an open `W` cover it. -/
+/-- The affine formal opens contained in an open {lean}`W` cover it. -/
 private theorem le_iSup_isAffineOpen_le : W ≤ ⨆ U : AffineOpensLE X W, U.val := fun _ hx ↦
   let ⟨U, hU, hxU, hUW⟩ := X.exists_isAffineOpen_mem_le hx
   Opens.mem_iSup.mpr ⟨⟨U, hU, hUW⟩, hxU⟩
 
-/-- `X.openSectionsTopology W` is a linear topology on `Γ(X, W)`: it is the infimum of the
-topologies induced along restriction maps from the adic topologies of the affine formal opens
-`U ≤ W`, each of which is linear. -/
+/-- {lean}`X.openSectionsTopology W` is a linear topology on $`\Gamma(X, W)`: it is the infimum of
+the topologies induced along restriction maps from the adic topologies of the affine formal opens
+$`U \le W`, each of which is linear. -/
 theorem openSectionsTopology_isLinearTopology :
     @IsLinearTopology (X.presheaf.obj (op W)) (X.presheaf.obj (op W)) _ _ _
       (X.openSectionsTopology W) :=
   IsLinearTopology.iInf fun _ ↦ IsLinearTopology.iInf fun hU ↦ IsLinearTopology.iInf fun hUW ↦
     IsLinearTopology.induced (A := hU.Sections) (X.presheaf.map (homOfLE hUW).op).hom
 
-/-- Restricting a section over `W` to every affine formal open `U ≤ W` embeds `Γ(X, W)`, with
-`X.openSectionsTopology W`, into the product of the adic rings `hU.Sections`. Here `hU.Sections`
-is by definition `Γ(X, U)` with `X.sectionsTopology U hU`, which is `X.openSectionsTopology U`
-(`openSectionsTopology_eq_sectionsTopology`). -/
+/-- Restricting a section over {lean}`W` to every affine formal open $`U \le W` embeds
+$`\Gamma(X, W)`, with {lean}`X.openSectionsTopology W`, into the product of the adic rings
+{name (full := TauCeti.FormalScheme.IsAffineOpen.Sections)}`Sections` of hU. Here
+{name (full := TauCeti.FormalScheme.IsAffineOpen.Sections)}`Sections` of hU is by definition
+$`\Gamma(X, U)` with {name (full := TauCeti.FormalScheme.sectionsTopology)}`sectionsTopology` at
+$`U`, which is {lean}`X.openSectionsTopology` at $`U`
+({name}`openSectionsTopology_eq_sectionsTopology`). -/
 private theorem isEmbedding_pi_restrict_sections :
     @Topology.IsEmbedding (X.presheaf.obj (op W)) (∀ i : AffineOpensLE X W, i.property.1.Sections)
       (X.openSectionsTopology W) _ (fun s i ↦ X.presheaf.map (homOfLE i.property.2).op s) := by
@@ -999,15 +1041,15 @@ private theorem isEmbedding_pi_restrict_sections :
   exact hpi ▸ X.isEmbedding_pi_restrict_openSectionsTopology
     (V := fun i : AffineOpensLE X W ↦ i.val) (fun i ↦ i.property.2) (le_iSup_isAffineOpen_le X W)
 
-/-- `X.openSectionsTopology W` is Hausdorff: `Γ(X, W)` embeds into the product of the rings of
-sections over the affine formal opens `U ≤ W`, which are adic rings. -/
+/-- {lean}`X.openSectionsTopology W` is Hausdorff: $`\Gamma(X, W)` embeds into the product of the
+rings of sections over the affine formal opens $`U \le W`, which are adic rings. -/
 theorem openSectionsTopology_t2Space :
     @T2Space (X.presheaf.obj (op W)) (X.openSectionsTopology W) :=
   @Topology.IsEmbedding.t2Space _ _ (X.openSectionsTopology W) _ _ _
     (isEmbedding_pi_restrict_sections X W)
 
-/-- A family of sections over the affine formal opens `U ≤ W` that is compatible with restriction
-between them is the family of restrictions of a section over `W`. -/
+/-- A family of sections over the affine formal opens $`U \le W` that is compatible with restriction
+between them is the family of restrictions of a section over {lean}`W`. -/
 private theorem range_pi_restrict :
     Set.range (fun (s : X.presheaf.obj (op W)) (i : AffineOpensLE X W) ↦
       (X.presheaf.map (homOfLE i.property.2).op s : i.property.1.Sections)) =
@@ -1035,7 +1077,7 @@ private theorem range_pi_restrict :
       exact hi.symm.trans hj
   exact ⟨s, funext hs⟩
 
-/-- Restriction between affine formal opens `V ≤ U` is continuous for their adic topologies. -/
+/-- Restriction between affine formal opens $`V \le U` is continuous for their adic topologies. -/
 private theorem continuous_restrict_sections {U V : Opens X} (hU : X.IsAffineOpen U)
     (hV : X.IsAffineOpen V) (h : V ≤ U) :
     Continuous (X := hU.Sections) (Y := hV.Sections) (X.presheaf.map (homOfLE h).op) := by
@@ -1043,9 +1085,9 @@ private theorem continuous_restrict_sections {U V : Opens X} (hU : X.IsAffineOpe
   rwa [X.openSectionsTopology_eq_sectionsTopology _ hU,
     X.openSectionsTopology_eq_sectionsTopology _ hV] at this
 
-/-- `Γ(X, W)` is complete for every additive uniformity inducing `X.openSectionsTopology W`: it is
-a closed subspace of the product of the complete adic rings of sections over the affine formal
-opens `U ≤ W`. -/
+/-- $`\Gamma(X, W)` is complete for every additive uniformity inducing
+{lean}`X.openSectionsTopology W`: it is a closed subspace of the product of the complete adic rings
+of sections over the affine formal opens $`U \le W`. -/
 theorem openSectionsTopology_completeSpace [u : UniformSpace (X.presheaf.obj (op W))]
     [IsUniformAddGroup (X.presheaf.obj (op W))]
     (hu : u.toTopologicalSpace = X.openSectionsTopology W) :

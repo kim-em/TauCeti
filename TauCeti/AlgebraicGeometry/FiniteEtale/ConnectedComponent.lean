@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Scheme.Connected.Component
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 
+set_option doc.verso true
+
 /-!
 # Connected components of finite étale schemes
 

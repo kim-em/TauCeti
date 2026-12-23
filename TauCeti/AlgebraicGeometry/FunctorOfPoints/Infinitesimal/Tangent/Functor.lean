@@ -7,26 +7,39 @@ module
 
 public import TauCeti.Algebra.DualNumber.MvPolynomial
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Infinitesimal.Tangent.Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent-bundle functor
 
-For a presheaf `F` on the algebraic affine site, the tangent-bundle functor is
-`tangentFunctor F : A ↦ F(A[ε])`, obtained by precomposing `F` with the dual-number functor
-`A ↦ A[ε]` on test algebras. The projections `π_A : A[ε] → A` give a natural transformation
-`tangentFunctorπ F : tangentFunctor F ⟶ F`, whose fibre over `x : F(A)` is the tangent space
-`tangentSpace F x`.
+For a presheaf $`F` on the algebraic affine site, the tangent-bundle functor is
+$`\operatorname{tangentFunctor}(F) : A \mapsto F(A[\varepsilon])`, obtained by precomposing $`F`
+with the dual-number functor $`A \mapsto A[\varepsilon]` on test algebras. The projections
+$`\pi_A : A[\varepsilon] \to A` give a natural transformation
+{forward}`TauCeti.FunctorOfPoints.tangentFunctorπ`
+$`F : \operatorname{tangentFunctor}(F) \longrightarrow F`, whose fibre over $`x : F(A)` is the
+tangent space $`\operatorname{tangentSpace}(F, x)`.
 
-For affine space, `tangentFunctor 𝔸^σ ≅ 𝔸^(σ ⊕ σ)`: an `A[ε]`-point `X_i ↦ a_i + b_i ε` of `𝔸^σ` is
-the `A`-point `(a, b)` of `𝔸^(σ ⊕ σ)`, and the projection to `𝔸^σ` forgets `b`.
+For affine space,
+$`\operatorname{tangentFunctor}(\mathbb{A}^{\sigma}) \cong \mathbb{A}^{\sigma \oplus \sigma}`: an
+$`A[\varepsilon]`-point $`X_i \mapsto a_i + b_i \varepsilon` of $`\mathbb{A}^{\sigma}` is the
+$`A`-point $`(a, b)` of $`\mathbb{A}^{\sigma \oplus \sigma}`, and the projection to
+$`\mathbb{A}^{\sigma}` forgets $`b`.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.tangentFunctor F` and `TauCeti.FunctorOfPoints.tangentFunctorπ F`.
-* `TauCeti.FunctorOfPoints.tangentFunctorFiberEquiv`: the fibre of `tangentFunctorπ F` over `x`
-  is `tangentSpace F x`.
-* `TauCeti.FunctorOfPoints.tangentFunctorAffineSpaceIso`: `tangentFunctor 𝔸^σ ≅ 𝔸^(σ ⊕ σ)`, with
-  `tangentFunctorAffineSpaceIso_inv_comp_π` identifying the projection.
+* {forward}`TauCeti.FunctorOfPoints.tangentFunctor` $`F` and
+  {forward}`TauCeti.FunctorOfPoints.tangentFunctorπ` $`F`.
+* {forward}`TauCeti.FunctorOfPoints.tangentFunctorFiberEquiv`: the fibre of
+  {forward (full := TauCeti.FunctorOfPoints.tangentFunctorπ)}`tangentFunctorπ` $`F` over $`x` is
+  $`\operatorname{tangentSpace}(F, x)`.
+* {forward}`TauCeti.FunctorOfPoints.tangentFunctorAffineSpaceIso`:
+  $`\operatorname{tangentFunctor}(\mathbb{A}^{\sigma}) \cong \mathbb{A}^{\sigma \oplus \sigma}`,
+  with
+  {forward (full := TauCeti.FunctorOfPoints.tangentFunctorAffineSpaceIso_inv_comp_π)}`tangentFunctorAffineSpaceIso_inv_comp_π`
+  identifying the projection.
 -/
 
 public section
@@ -39,8 +52,8 @@ variable {R : Type u} [CommRing R]
 
 namespace TauCeti.FunctorOfPoints
 
-/-- The tangent-bundle functor `A ↦ F(A[ε])` of a presheaf `F` on the algebraic affine site.
-Exposed so that its values are `F(A[ε])` definitionally. -/
+/-- The tangent-bundle functor $`A \mapsto F(A[\varepsilon])` of a presheaf {lean}`F` on the
+algebraic affine site. Exposed so that its values are $`F(A[\varepsilon])` definitionally. -/
 @[expose] noncomputable def tangentFunctor (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) :
     (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u :=
   (dualNumberFunctor R).op.op ⋙ F
@@ -54,8 +67,8 @@ lemma tangentFunctor_map (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) {A A' :
     (φ : A ⟶ A') : (tangentFunctor F).map φ.op.op = F.map (dualNumberBaseChange φ).op.op :=
   (rfl)
 
-/-- The projection `tangentFunctor F ⟶ F` induced by `π_A : A[ε] → A`: the image under `F` of the
-natural projection `CommAlgCat.dualNumberFunctorFst`. -/
+/-- The projection {lean}`tangentFunctor F ⟶ F` induced by $`\pi_A : A[\varepsilon] \to A`: the
+image under {lean}`F` of the natural projection {name}`CommAlgCat.dualNumberFunctorFst`. -/
 noncomputable def tangentFunctorπ (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) :
     tangentFunctor F ⟶ F :=
   Functor.whiskerRight (NatTrans.op (NatTrans.op (dualNumberFunctorFst R))) F
@@ -93,7 +106,8 @@ lemma tangentFunctorMap_π {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (α
   ext X : 2
   exact (α.naturality _).symm
 
-/-- The fiber of `tangentFunctorπ F` over `x : F(A)` is the tangent space of `F` at `x`. -/
+/-- The fiber of {lean}`tangentFunctorπ F` over $`x : F(A)` is the tangent space of {lean}`F` at
+{lean}`x`. -/
 noncomputable def tangentFunctorFiberEquiv (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u)
     {A : CommAlgCat.{u} R} (x : F.obj (op (op A))) :
     {v : (tangentFunctor F).obj (op (op A)) // (tangentFunctorπ F).app _ v = x} ≃
@@ -120,7 +134,8 @@ section AffineSpace
 
 variable {σ : Type u}
 
-/-- An `A[ε]`-point `X_i ↦ a_i + b_i ε` of `𝔸^σ` is the `A`-point `(a, b)` of `𝔸^(σ ⊕ σ)`. -/
+/-- An $`A[\varepsilon]`-point $`X_i \mapsto a_i + b_i \varepsilon` of $`\mathbb{A}^{\sigma}` is the
+{lean}`A`-point $`(a, b)` of $`\mathbb{A}^{\sigma \oplus \sigma}`. -/
 private noncomputable def tangentFunctorAffineSpaceEquiv (A : CommAlgCat.{u} R) :
     (tangentFunctor (yoneda.obj (op (CommAlgCat.of R (MvPolynomial σ R))))).obj (op (op A)) ≃
       (yoneda.obj (op (CommAlgCat.of R (MvPolynomial (σ ⊕ σ) R)))).obj (op (op A)) :=
@@ -128,8 +143,10 @@ private noncomputable def tangentFunctorAffineSpaceEquiv (A : CommAlgCat.{u} R) 
     (dualNumberAlgHomEquiv.trans (corepresentablePointEquiv
       (B := CommAlgCat.of R (MvPolynomial (σ ⊕ σ) R)) (A := A)).symm)
 
-/-- **The tangent bundle of affine space.** `tangentFunctor 𝔸^σ ≅ 𝔸^(σ ⊕ σ)`: an `A[ε]`-point
-`X_i ↦ a_i + b_i ε` of `𝔸^σ` corresponds to the `A`-point `(a, b)`. -/
+/-- *The tangent bundle of affine space.*
+$`\operatorname{tangentFunctor}(\mathbb{A}^{\sigma}) \cong \mathbb{A}^{\sigma \oplus \sigma}`: an
+$`A[\varepsilon]`-point $`X_i \mapsto a_i + b_i \varepsilon` of $`\mathbb{A}^{\sigma}` corresponds
+to the $`A`-point $`(a, b)`. -/
 noncomputable def tangentFunctorAffineSpaceIso :
     tangentFunctor (yoneda.obj (op (CommAlgCat.of R (MvPolynomial σ R)))) ≅
       yoneda.obj (op (CommAlgCat.of R (MvPolynomial (σ ⊕ σ) R))) :=
@@ -147,8 +164,9 @@ noncomputable def tangentFunctorAffineSpaceIso :
       exact Quiver.Hom.unop_inj <| CommAlgCat.hom_ext <|
         dualNumberAlgHomEquiv_dualNumberMap φ.hom ψ.unop.hom
 
-/-- The `A`-point of `𝔸^(σ ⊕ σ)` attached to an `A[ε]`-point `ψ` of `𝔸^σ` has coordinates
-`fst (ψ (X i))` on the first copy of the variables. -/
+/-- The {lean}`A`-point of $`\mathbb{A}^{\sigma \oplus \sigma}` attached to an
+$`A[\varepsilon]`-point {lean}`ψ` of $`\mathbb{A}^{\sigma}` has coordinates
+$`\operatorname{fst}(\psi(X(i)))` on the first copy of the variables. -/
 @[simp]
 lemma tangentFunctorAffineSpaceIso_hom_app_X_inl (A : CommAlgCat.{u} R)
     (ψ : (tangentFunctor (yoneda.obj (op (CommAlgCat.of R (MvPolynomial σ R))))).obj (op (op A)))
@@ -157,8 +175,9 @@ lemma tangentFunctorAffineSpaceIso_hom_app_X_inl (A : CommAlgCat.{u} R)
       fst (ψ.unop.hom (X i)) :=
   dualNumberAlgHomEquiv_apply_X_inl _ i
 
-/-- The `A`-point of `𝔸^(σ ⊕ σ)` attached to an `A[ε]`-point `ψ` of `𝔸^σ` has coordinates
-`snd (ψ (X i))` on the second copy of the variables. -/
+/-- The {lean}`A`-point of $`\mathbb{A}^{\sigma \oplus \sigma}` attached to an
+$`A[\varepsilon]`-point {lean}`ψ` of $`\mathbb{A}^{\sigma}` has coordinates
+$`\operatorname{snd}(\psi(X(i)))` on the second copy of the variables. -/
 @[simp]
 lemma tangentFunctorAffineSpaceIso_hom_app_X_inr (A : CommAlgCat.{u} R)
     (ψ : (tangentFunctor (yoneda.obj (op (CommAlgCat.of R (MvPolynomial σ R))))).obj (op (op A)))
@@ -167,8 +186,9 @@ lemma tangentFunctorAffineSpaceIso_hom_app_X_inr (A : CommAlgCat.{u} R)
       snd (ψ.unop.hom (X i)) :=
   dualNumberAlgHomEquiv_apply_X_inr _ i
 
-/-- The `A[ε]`-point of `𝔸^σ` attached to an `A`-point `ψ` of `𝔸^(σ ⊕ σ)` is
-`X_i ↦ ψ (X (inl i)) + ψ (X (inr i)) ε`. -/
+/-- The $`A[\varepsilon]`-point of $`\mathbb{A}^{\sigma}` attached to an {lean}`A`-point {lean}`ψ`
+of $`\mathbb{A}^{\sigma \oplus \sigma}` is
+$`X_i \mapsto \psi(X(\operatorname{inl}(i))) + \psi(X(\operatorname{inr}(i)))\,\varepsilon`. -/
 -- Not a simp lemma: its left-hand side is not in simp normal form, because the codomain of the
 -- algebra map is `(dualNumberFunctor R).op.op.obj _`, which `simp` reduces first.
 lemma tangentFunctorAffineSpaceIso_inv_app_X (A : CommAlgCat.{u} R)
@@ -177,8 +197,8 @@ lemma tangentFunctorAffineSpaceIso_inv_app_X (A : CommAlgCat.{u} R)
       inl (ψ.unop.hom (X (Sum.inl i))) + inr (ψ.unop.hom (X (Sum.inr i))) :=
   dualNumberAlgHomEquiv_symm_apply_X _ i
 
-/-- Under `tangentFunctorAffineSpaceIso`, the projection to `𝔸^σ` is renaming along
-`Sum.inl`. -/
+/-- Under {name}`tangentFunctorAffineSpaceIso`, the projection to $`\mathbb{A}^{\sigma}` is renaming
+along {name}`Sum.inl`. -/
 @[reassoc (attr := simp)]
 lemma tangentFunctorAffineSpaceIso_inv_comp_π :
     (tangentFunctorAffineSpaceIso (R := R) (σ := σ)).inv ≫

@@ -14,45 +14,49 @@ import TauCeti.Analysis.SpecificLimits.Normed
 import TauCeti.Analysis.Normed.Field.ZPowers
 import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficients of quasi-periodic Tate theta series
 
-Comparing Laurent coefficients in `f(qw) = c⁻¹ w⁻ᵈ f(w)` gives
-`a(n + d) = c qⁿ a(n)`. For positive `d` and units `q, c`, restriction to the
-indices `0, …, d - 1` is a linear equivalence from the solutions of this recurrence to `Rᵈ`.
-The inverse is explicit: along the residue class `r` it multiplies the initial coefficient
-by `cᵏ q^(rk + d k(k-1)/2)`. In particular, the coefficient space has rank `d`
+Comparing Laurent coefficients in $`f(qw) = c^{-1} w^{-d} f(w)` gives
+$`a(n + d) = c q^n a(n)`. For positive $`d` and units $`q, c`, restriction to the
+indices $`0, \ldots, d - 1` is a linear equivalence from the solutions of this recurrence to $`R^d`.
+The inverse is explicit: along the residue class $`r` it multiplies the initial coefficient
+by $`c^k q^{rk + d k(k-1)/2}`. In particular, the coefficient space has rank $`d`
 over any nontrivial commutative ring, including in positive characteristic.
 
 The degree-two case compares products of two translated theta functions with the first Tate
-coordinate, and the degree-three case compares products of three translated theta functions
-with lines in Tate coordinates. The Cauchy product of two solutions solves the recurrence whose
-degree and multiplier are the sums and products of theirs. Over a complete normed field with
-`‖q‖ < 1`, the Laurent series of every solution of positive degree converges at every unit, by
-the ratio test along each residue class; a function transforming like such a series agrees with
-it off `q^ℤ` as soon as it does on the fundamental annulus. Uniqueness of analytic Laurent
+coordinate, and the degree-three case compares products of three translated theta functions with
+lines in Tate coordinates. The Cauchy product of two solutions solves the recurrence whose degree
+and multiplier are the sums and products of theirs. Over a complete normed field with $`\|q\| < 1`,
+the Laurent series of every solution of positive degree converges at every unit, by the ratio test
+along each residue class; a function transforming like such a series agrees with it off
+$`q^{\mathbb{Z}}` as soon as it does on the fundamental annulus. Uniqueness of analytic Laurent
 expansions is not asserted.
 
 ## Main declarations
 
-* `TauCeti.tateThetaCoefficients`: the submodule of bilateral coefficient sequences
+* {forward}`TauCeti.tateThetaCoefficients`: the submodule of bilateral coefficient sequences
   satisfying the recurrence.
-* `TauCeti.tateThetaCoefficientsEquiv`: restriction to the first `d` coefficients,
+* {forward}`TauCeti.tateThetaCoefficientsEquiv`: restriction to the first $`d` coefficients,
   with an explicit inverse.
-* `TauCeti.finrank_tateThetaCoefficients`: its rank over a nontrivial commutative ring.
-* `TauCeti.hasSum_tateThetaCoefficients_mul`: transport of a convergent Laurent sum
-  from `u` to `qu`.
-* `TauCeti.tsum_mul_sub_mem_tateThetaCoefficients`: Cauchy products of solutions are solutions.
-* `TauCeti.summable_tateThetaCoefficients`: the Laurent series of a solution converges at
+* {forward}`TauCeti.finrank_tateThetaCoefficients`: its rank over a nontrivial commutative ring.
+* {forward}`TauCeti.hasSum_tateThetaCoefficients_mul`: transport of a convergent Laurent sum
+  from $`u` to $`qu`.
+* {forward}`TauCeti.tsum_mul_sub_mem_tateThetaCoefficients`: Cauchy products of solutions are
+  solutions.
+* {forward}`TauCeti.summable_tateThetaCoefficients`: the Laurent series of a solution converges at
   every unit.
-* `TauCeti.hasSum_tateThetaCoefficients_of_forall_norm`: extension of a Laurent expansion from
-  the fundamental annulus to every unit off `q^ℤ`.
+* {forward}`TauCeti.hasSum_tateThetaCoefficients_of_forall_norm`: extension of a Laurent expansion
+  from the fundamental annulus to every unit off $`q^{\mathbb{Z}}`.
 
 ## References
 
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
-* P. Roquette, *Analytic theory of elliptic functions over local fields* (1970).
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
+* P. Roquette, _Analytic theory of elliptic functions over local fields_ (1970).
 -/
 
 public section
@@ -61,8 +65,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The Laurent coefficient recurrence for `f(qw) = c⁻¹ w⁻ᵈ f(w)`.
-The parameter `d` is allowed to vanish here; the finite-coordinate equivalence requires
+/-- The Laurent coefficient recurrence for $`f(qw) = c^{-1} w^{-d} f(w)`.
+The parameter {lean}`d` is allowed to vanish here; the finite-coordinate equivalence requires
 it to be positive. -/
 def tateThetaCoefficients (q c : Rˣ) (d : ℕ) : Submodule R (ℤ → R) where
   carrier := {a | ∀ n, a (n + d) = ↑(c * q ^ n) * a n}
@@ -144,7 +148,7 @@ private theorem thetaExtend_mem (q c : Rˣ) (d : ℕ) (hd : 0 < d) (v : Fin d �
   rw [Int.emod_add_mul_ediv n (d : ℤ)]
   simp [mul_assoc]
 
-/-- Restriction of a quasi-periodic coefficient sequence to `0, …, d - 1`.
+/-- Restriction of a quasi-periodic coefficient sequence to $`0, \ldots, d - 1`.
 Every initial vector has a unique extension to all integer indices. -/
 def tateThetaCoefficientsEquiv (q c : Rˣ) (d : ℕ) (hd : 0 < d) :
     tateThetaCoefficients q c d ≃ₗ[R] (Fin d → R) where
@@ -204,7 +208,7 @@ theorem finrank_tateThetaCoefficients [Nontrivial R] (q c : Rˣ)
   simp
 
 /-- A convergent bilateral Laurent series with the coefficient recurrence satisfies
-`f(qu) = c⁻¹ u⁻ᵈ f(u)`. Convergence at `qu` follows from convergence at `u`.
+$`f(qu) = c^{-1} u^{-d} f(u)`. Convergence at $`qu` follows from convergence at {lean}`u`.
 No completeness or separation hypothesis is needed for this identity of sums. -/
 theorem hasSum_tateThetaCoefficients_mul [TopologicalSpace R] [IsTopologicalRing R]
     (q c : Rˣ) (d : ℕ) (a : tateThetaCoefficients q c d) (u : Rˣ) {s : R}
@@ -224,10 +228,10 @@ theorem hasSum_tateThetaCoefficients_mul [TopologicalSpace R] [IsTopologicalRing
         (a.val n * (↑(q ^ n) * ↑(u ^ n))) := by simp only [Units.val_mul]; ring
     _ = _ := by simp
 
-/-- **Products of quasi-periodic coefficient sequences.** The Cauchy product of solutions of the
-recurrences of degrees `d₁` and `d₂` with multipliers `c₁` and `c₂` solves the recurrence of
-degree `d₁ + d₂` with multiplier `c₁ c₂`: it is the coefficient sequence of the product of two
-Laurent series transforming like `f(qw) = c⁻¹ w⁻ᵈ f(w)`. -/
+/-- *Products of quasi-periodic coefficient sequences.* The Cauchy product of solutions of the
+recurrences of degrees {lean}`d₁` and {lean}`d₂` with multipliers {lean}`c₁` and {lean}`c₂` solves
+the recurrence of degree $`d_1 + d_2` with multiplier $`c_1 c_2`: it is the coefficient sequence of
+the product of two Laurent series transforming like $`f(qw) = c^{-1} w^{-d} f(w)`. -/
 theorem tsum_mul_sub_mem_tateThetaCoefficients {K : Type*} [Field K] [TopologicalSpace K]
     [IsTopologicalSemiring K] [T2Space K] {q c₁ c₂ : Kˣ} {d₁ d₂ : ℕ} {a b : ℤ → K}
     (ha : a ∈ tateThetaCoefficients q c₁ d₁) (hb : b ∈ tateThetaCoefficients q c₂ d₂) :
@@ -248,7 +252,7 @@ section Convergence
 variable {K : Type*} [NormedField K]
 
 /-- Along a residue class, the coefficient recurrence multiplies consecutive terms of the
-Laurent series by `c q^(r + d k) uᵈ`. -/
+Laurent series by $`c q^{r + d k} u^d`. -/
 private theorem tateThetaCoefficients_term_add_one (q c : Kˣ) (d : ℕ)
     (a : tateThetaCoefficients q c d) (u : Kˣ) (r k : ℤ) :
     a.val (r + d * (k + 1)) * ↑(u ^ (r + d * (k + 1))) =
@@ -266,8 +270,8 @@ private theorem norm_tateThetaCoefficients_factor (q c : Kˣ) (d : ℕ) (u : Kˣ
     zpow_add₀ hq, zpow_mul, Units.val_pow_eq_pow_val, norm_pow]
   ring
 
-/-- Along a residue class `r + dℤ`, the Laurent series of a solution of the coefficient recurrence
-is summable, by the ratio test in both directions. -/
+/-- Along a residue class $`r + d\mathbb{Z}`, the Laurent series of a solution of the coefficient
+recurrence is summable, by the ratio test in both directions. -/
 private theorem summable_tateThetaCoefficients_residueClass [CompleteSpace K] (q c : Kˣ)
     (hq : ‖(q : K)‖ < 1) {d : ℕ} (hd : 0 < d) (a : tateThetaCoefficients q c d) (u : Kˣ) (r : ℤ) :
     Summable (fun k : ℤ ↦ a.val (r + d * k) * ↑(u ^ (r + d * k))) := by
@@ -293,8 +297,8 @@ private theorem summable_tateThetaCoefficients_residueClass [CompleteSpace K] (q
     rw [hstep, zpow_neg, ← hk2, zpow_natCast, pow_add]
     field_simp
 
-/-- **Quasi-periodic coefficient sequences are entire.** Over a complete normed field, for
-`‖q‖ < 1` and positive degree, the Laurent series of a solution of the coefficient recurrence
+/-- *Quasi-periodic coefficient sequences are entire.* Over a complete normed field, for
+$`\|q\| < 1` and positive degree, the Laurent series of a solution of the coefficient recurrence
 converges at every unit. -/
 theorem summable_tateThetaCoefficients [CompleteSpace K] (q c : Kˣ) (hq : ‖(q : K)‖ < 1)
     {d : ℕ} (hd : 0 < d) (a : tateThetaCoefficients q c d) (u : Kˣ) :
@@ -330,10 +334,10 @@ theorem summable_tateThetaCoefficients [CompleteSpace K] (q c : Kˣ) (hq : ‖(q
       exact Int.emod_eq_of_lt (by omega) (by exact_mod_cast hr')
     simp [this]
 
-/-- **Extension from the fundamental annulus.** Let `f` transform like the Laurent series of a
-solution `a` of the coefficient recurrence, `f(qu) = c⁻¹ u⁻ᵈ f(u)`. If the Laurent series of `a`
-converges to `f(u)` at every `u ≠ 1` of the half-open annulus `‖q‖ < ‖u‖ ≤ 1`, then it converges
-to `f(u)` at every unit `u ∉ q^ℤ`. -/
+/-- *Extension from the fundamental annulus.* Let {lean}`f` transform like the Laurent series of a
+solution {lean}`a` of the coefficient recurrence, $`f(qu) = c^{-1} u^{-d} f(u)`. If the Laurent
+series of {lean}`a` converges to $`f(u)` at every $`u \ne 1` of the half-open annulus
+$`\|q\| < \|u\| \le 1`, then it converges to $`f(u)` at every unit $`u \notin q^{\mathbb{Z}}`. -/
 theorem hasSum_tateThetaCoefficients_of_forall_norm [CompleteSpace K] (q c : Kˣ)
     (hq : ‖(q : K)‖ < 1) {d : ℕ} (hd : 0 < d) (a : tateThetaCoefficients q c d) {f : Kˣ → K}
     (hf : ∀ u, f (q * u) = ↑(c⁻¹ * u ^ (-(d : ℤ))) * f u)

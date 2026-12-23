@@ -12,54 +12,57 @@ public import Mathlib.AlgebraicGeometry.RelativeGluing
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.TargetLocal
 import TauCeti.AlgebraicGeometry.Gluing.Relative
 import TauCeti.AlgebraicGeometry.Sites.Etale.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite locally constant étale sheaves are representable
 
-A sheaf of sets on the small étale site of a scheme `S` which is locally constant with finite
-values is the sheaf of sections of a finite étale `S`-scheme
-(`CategoryTheory.Sheaf.IsLocallyConstantIn.exists_toSheaf_iso`). This is the direction of
+A sheaf of sets on the small étale site of a scheme $`S` which is locally constant with finite
+values is the sheaf of sections of a finite étale $`S`-scheme
+({forward}`CategoryTheory.Sheaf.IsLocallyConstantIn.exists_toSheaf_iso`). This is the direction of
 SGA 4 IX, Proposition 2.2 (Stacks, Tag 03RV) which constructs a finite étale cover from a finite
-locally constant sheaf. Since `TauCeti.FiniteEtaleScheme.toSheaf` is
+locally constant sheaf. Since {name}`TauCeti.FiniteEtaleScheme.toSheaf` is
 fully faithful, the representing finite étale scheme is unique up to unique isomorphism. This is
 the step which turns finite locally constant sheaves into finite étale covers, and hence into
 finite continuous sets under the étale fundamental group.
 
 The proof has two steps.
 
-* **Local representability.** Around every point of `S` there is an affine open `A` of an étale
-  `S`-scheme over which `F` is constant with a finite value `M`, and `A` maps into an affine open of
-  `S`. Its image `W` is then an open of `S` admitting the quasi-compact surjective étale morphism
-  `A ⟶ W`, along which the restriction of `F` to `W` becomes the sheaf of sections of the trivial
-  cover with fibre `M`. By effective descent along such morphisms
-  (`AlgebraicGeometry.Scheme.Hom.exists_toSheaf_iso_of_smallEtalePullback_iso`), the restriction
-  of `F` to `W` is the sheaf of sections of a finite étale `W`-scheme.
-* **Zariski gluing.** Representability by a finite étale scheme is local on `S`
-  (`TauCeti.FiniteEtaleScheme.exists_toSheaf_iso_of_iSup_eq_top`). The opens of `S` over which `F`
-  is represented are stable under shrinking, so they form a locally directed open cover of `S`.
-  For `V ≤ W` among them, the Yoneda lemma gives a morphism from the scheme representing `F` over
-  `V` to the one over `W`, identifying the former with the part of the latter over `V`. These
-  schemes therefore form a relative gluing datum
-  (`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`), and their universal sections glue, by the
-  sheaf property, to a section of `F` over the glued finite étale `S`-scheme, which represents
-  `F`. This is the argument of
-  `AlgebraicGeometry.Scheme.OpenCover.exists_hom_mem_nonempty_representableBy`, which applies to
-  presheaves on all schemes over `S`; here `F` is only defined on étale `S`-schemes and the
-  representing schemes are finite étale.
+* *Local representability.* Around every point of $`S` there is an affine open $`A` of an étale
+  $`S`-scheme over which $`F` is constant with a finite value $`M`, and $`A` maps into an affine
+  open of $`S`. Its image $`W` is then an open of $`S` admitting the quasi-compact surjective étale
+  morphism $`A \longrightarrow W`, along which the restriction of $`F` to $`W` becomes the sheaf of
+  sections of the trivial cover with fibre $`M`. By effective descent along such morphisms
+  ({name}`AlgebraicGeometry.Scheme.Hom.exists_toSheaf_iso_of_smallEtalePullback_iso`), the
+  restriction of $`F` to $`W` is the sheaf of sections of a finite étale $`W`-scheme.
+* *Zariski gluing.* Representability by a finite étale scheme is local on $`S`
+  ({forward}`TauCeti.FiniteEtaleScheme.exists_toSheaf_iso_of_iSup_eq_top`). The opens of $`S` over
+  which $`F` is represented are stable under shrinking, so they form a locally directed open cover
+  of $`S`. For $`V \le W` among them, the Yoneda lemma gives a morphism from the scheme representing
+  $`F` over $`V` to the one over $`W`, identifying the former with the part of the latter over $`V`.
+  These schemes therefore form a relative gluing datum
+  ({name}`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`), and their universal sections glue, by
+  the sheaf property, to a section of $`F` over the glued finite étale $`S`-scheme, which represents
+  $`F`. This is the argument of
+  {name (scope := "TauCeti.AlgebraicGeometry.Sites.Big.Representability")}`AlgebraicGeometry.Scheme.OpenCover.exists_hom_mem_nonempty_representableBy`,
+  which applies to presheaves on all schemes over $`S`; here $`F` is only defined on étale
+  $`S`-schemes and the representing schemes are finite étale.
 
-No hypothesis on `S` is needed: the cover need not be quasi-compact, which is why the local
-descents are glued rather than performed along a single étale cover of `S`.
+No hypothesis on $`S` is needed: the cover need not be quasi-compact, which is why the local
+descents are glued rather than performed along a single étale cover of $`S`.
 
 ## Main results
 
-* `CategoryTheory.Sheaf.IsLocallyConstantIn.exists_toSheaf_iso`: a finite locally constant étale
-  sheaf of sets is the sheaf of sections of a finite étale scheme.
-* `TauCeti.FiniteEtaleScheme.exists_toSheaf_iso_of_iSup_eq_top`: representability of an étale
-  sheaf of sets by a finite étale scheme may be checked on an open cover.
+* {forward}`CategoryTheory.Sheaf.IsLocallyConstantIn.exists_toSheaf_iso`: a finite locally constant
+  étale sheaf of sets is the sheaf of sections of a finite étale scheme.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_toSheaf_iso_of_iSup_eq_top`: representability of an
+  étale sheaf of sets by a finite étale scheme may be checked on an open cover.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, Proposition 2.2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, Proposition 2.2.
 * The Stacks Project, [Tag 03RV](https://stacks.math.columbia.edu/tag/03RV),
   [Tag 01LH](https://stacks.math.columbia.edu/tag/01LH) (relative gluing) and
   [Tag 0245](https://stacks.math.columbia.edu/tag/0245) (descent of finite étale schemes).
@@ -79,14 +82,15 @@ open Scheme
 
 variable {S : Scheme.{u}} (F : Sheaf (smallEtaleTopology S) (Type u))
 
-/-- `F` is represented over the open `V` of `S` by a finite étale `V`-scheme. -/
+/-- {lean}`F` is represented over the open {lean}`V` of {lean}`S` by a finite étale
+{lean}`V`-scheme. -/
 private def IsRepresentedOver (V : S.Opens) : Prop :=
   ∃ X : FiniteEtaleScheme V,
     Nonempty ((toSheaf V).obj X ≅ (V.ι.smallEtalePullback (Type u)).obj F)
 
 variable {F}
 
-/-- Representability of `F` over an open passes to smaller opens, by base change of the
+/-- Representability of {lean}`F` over an open passes to smaller opens, by base change of the
 representing scheme. -/
 private theorem IsRepresentedOver.mono {V W : S.Opens} (hW : IsRepresentedOver F W)
     (h : V ≤ W) : IsRepresentedOver F V := by
@@ -98,36 +102,36 @@ private theorem IsRepresentedOver.mono {V W : S.Opens} (hW : IsRepresentedOver F
       (Hom.smallEtalePullbackCongr (S.homOfLE_ι h) (Type u)).app F⟩⟩
 
 variable (F) in
-/-- The opens of `S` over which `F` is represented by a finite étale scheme. -/
+/-- The opens of {lean}`S` over which {lean}`F` is represented by a finite étale scheme. -/
 private abbrev ReprOpens := {V : S.Opens // IsRepresentedOver F V}
 
-/-- The finite étale scheme representing `F` over `V`, as an object of the slice of the small
-étale site over `V`. -/
+/-- The finite étale scheme representing {lean}`F` over {lean}`V`, as an object of the slice of the
+small étale site over {lean}`V`. -/
 private noncomputable def repOver (V : ReprOpens F) :
     CategoryTheory.Over ((opensToEtale S).obj V.val) :=
   ((opensToEtale S).obj V.val).iteratedSliceEquiv.inverse.obj
     ((toEtale V.val).obj V.property.choose)
 
-/-- The representation of `F` over `V` by `repOver V`. -/
+/-- The representation of {lean}`F` over {lean}`V` by {lean}`repOver V`. -/
 private noncomputable def repRepresentableBy (V : ReprOpens F) :
     (F.over ((opensToEtale S).obj V.val)).obj.RepresentableBy (repOver V) :=
   V.val.ι.representableByOver V.property.choose F V.property.choose_spec.some
 
-/-- The étale `S`-scheme representing `F` over `V`. -/
+/-- The étale {lean}`S`-scheme representing {lean}`F` over {lean}`V`. -/
 private noncomputable abbrev repObj (V : ReprOpens F) : S.Etale := (repOver V).left
 
-/-- The universal section of `F` over the scheme representing `F` over `V`. -/
+/-- The universal section of {lean}`F` over the scheme representing {lean}`F` over {lean}`V`. -/
 private noncomputable def univ (V : ReprOpens F) : F.obj.obj (op (repObj V)) :=
   (repRepresentableBy V).homEquiv (𝟙 (repOver V))
 
-/-- The representation of `F` over `V` pulls back the universal section. -/
+/-- The representation of {lean}`F` over {lean}`V` pulls back the universal section. -/
 private theorem repRepresentableBy_homEquiv (V : ReprOpens F)
     {Z : CategoryTheory.Over ((opensToEtale S).obj V.val)} (a : Z ⟶ repOver V) :
     (repRepresentableBy V).homEquiv a = F.obj.map a.left.op (univ V) :=
   (repRepresentableBy V).homEquiv_eq a
 
-/-- A section of `F` over an étale `S`-scheme lying over `V` is pulled back from the universal
-section. -/
+/-- A section of {lean}`F` over an étale {lean}`S`-scheme lying over {lean}`V` is pulled back from
+the universal section. -/
 private theorem exists_map_univ {V : ReprOpens F} {T : S.Etale}
     (t : T ⟶ (opensToEtale S).obj V.val) (ζ : F.obj.obj (op T)) :
     ∃ a : T ⟶ repObj V, F.obj.map a.op (univ V) = ζ :=
@@ -135,8 +139,8 @@ private theorem exists_map_univ {V : ReprOpens F} {T : S.Etale}
     (repRepresentableBy_homEquiv V _).symm.trans
       (((repRepresentableBy V).homEquiv (X := CategoryTheory.Over.mk t)).apply_symm_apply ζ)⟩
 
-/-- Morphisms to the scheme representing `F` over `V` are determined by the pullback of the
-universal section. -/
+/-- Morphisms to the scheme representing {lean}`F` over {lean}`V` are determined by the pullback of
+the universal section. -/
 private theorem map_univ_injective {V : ReprOpens F} {T : S.Etale} {a b : T ⟶ repObj V}
     (h : F.obj.map a.op (univ V) = F.obj.map b.op (univ V)) : a = b := by
   let a' : CategoryTheory.Over.mk (a ≫ (repOver V).hom) ⟶ repOver V :=
@@ -148,30 +152,32 @@ private theorem map_univ_injective {V : ReprOpens F} {T : S.Etale} {a b : T ⟶ 
     exact h)
   exact congrArg CommaMorphism.left this
 
-/-- For `V ≤ W`, the scheme representing `F` over `V` maps to the one over `W` by the morphism
-pulling back the universal section over `W` to the one over `V`. -/
+/-- For $`V \le W`, the scheme representing {lean}`F` over {lean}`V` maps to the one over {lean}`W`
+by the morphism pulling back the universal section over {lean}`W` to the one over {lean}`V`. -/
 private theorem exists_transition {V W : ReprOpens F} (h : V.val ≤ W.val) :
     ∃ a : repObj V ⟶ repObj W, F.obj.map a.op (univ W) = univ V :=
   exists_map_univ ((repOver V).hom ≫ (opensToEtale S).map (homOfLE h)) (univ V)
 
-/-- The transition morphism between the schemes representing `F` over `V ≤ W`. -/
+/-- The transition morphism between the schemes representing {lean}`F` over $`V \le W`. -/
 private noncomputable def transition {V W : ReprOpens F} (h : V.val ≤ W.val) :
     repObj V ⟶ repObj W :=
   (exists_transition h).choose
 
-/-- The transition morphism pulls back the universal section over `W` to the one over `V`. -/
+/-- The transition morphism pulls back the universal section over {lean}`W` to the one over
+{lean}`V`. -/
 private theorem map_transition_univ {V W : ReprOpens F} (h : V.val ≤ W.val) :
     F.obj.map (transition h).op (univ W) = univ V :=
   (exists_transition h).choose_spec
 
-/-- For `V ≤ W`, morphisms to the schemes representing `F` over `V` and over `W` which pull back
-the universal sections to the same section differ by the transition morphism. -/
+/-- For $`V \le W`, morphisms to the schemes representing {lean}`F` over {lean}`V` and over
+{lean}`W` which pull back the universal sections to the same section differ by the transition
+morphism. -/
 private theorem comp_transition_eq {V W : ReprOpens F} (h : V.val ≤ W.val) {T : S.Etale}
     {w : T ⟶ repObj V} {z : T ⟶ repObj W}
     (hw : F.obj.map w.op (univ V) = F.obj.map z.op (univ W)) : w ≫ transition h = z :=
   map_univ_injective (by rw [op_comp, F.obj.map_comp_apply, map_transition_univ, hw])
 
-/-- The transition morphism of `V ≤ V` is the identity. -/
+/-- The transition morphism of $`V \le V` is the identity. -/
 private theorem transition_refl (V : ReprOpens F) : transition (le_refl V.val) = 𝟙 _ :=
   map_univ_injective (by rw [map_transition_univ, op_id, F.obj.map_id_apply])
 
@@ -189,7 +195,8 @@ private theorem transition_left_comp {V W : ReprOpens F} (h : V.val ≤ W.val) :
   congrArg (fun f ↦ f.left) (Subsingleton.elim (transition h ≫ (repOver W).hom)
     ((repOver V).hom ≫ (opensToEtale S).map (homOfLE h)))
 
-/-- For `V ≤ W`, the scheme representing `F` over `V` is the part over `V` of the one over `W`. -/
+/-- For $`V \le W`, the scheme representing {lean}`F` over {lean}`V` is the part over {lean}`V` of
+the one over {lean}`W`. -/
 private theorem isPullback_transition {V W : ReprOpens F} (h : V.val ≤ W.val) :
     IsPullback (transition h).left (repOver V).hom.left (repOver W).hom.left (S.homOfLE h) := by
   -- The part `P` of the scheme over `W` lying over `V` is étale over `S` and lies over `V`, so it
@@ -227,7 +234,7 @@ private theorem isPullback_transition {V W : ReprOpens F} (h : V.val ≤ W.val) 
   exact IsPullback.of_iso_pullback ⟨transition_left_comp h⟩
     ⟨k, m.left, congrArg (fun f ↦ f.left) hkm, hmk⟩ hk₁ hk₂
 
-/-- The scheme representing `F` over `V` lies over `V`. -/
+/-- The scheme representing {lean}`F` over {lean}`V` lies over {lean}`V`. -/
 private theorem etaleToOpens_obj_le {V : ReprOpens F} {T : S.Etale} (a : T ⟶ repObj V) :
     (etaleToOpens S).obj T ≤ V.val :=
   leOfHom (((etaleToOpensAdjunction S).homEquiv _ _).symm (a ≫ (repOver V).hom))
@@ -237,7 +244,7 @@ section Cover
 variable (hF : ∀ s : S, ∃ V : S.Opens, s ∈ V ∧ ∃ X : FiniteEtaleScheme V,
   Nonempty ((toSheaf V).obj X ≅ (V.ι.smallEtalePullback (Type u)).obj F))
 
-/-- The open cover of `S` by the opens over which `F` is represented. -/
+/-- The open cover of {lean}`S` by the opens over which {lean}`F` is represented. -/
 private noncomputable def reprCover : S.OpenCover where
   I₀ := ReprOpens F
   X V := V.val
@@ -250,8 +257,8 @@ private noncomputable def reprCover : S.OpenCover where
 
 private instance : Preorder (reprCover hF).I₀ := inferInstanceAs (Preorder (ReprOpens F))
 
-/-- The opens over which `F` is represented are stable under shrinking, so they form a basis of
-the topology of `S`, and the cover by them is locally directed by inclusion. -/
+/-- The opens over which {lean}`F` is represented are stable under shrinking, so they form a basis
+of the topology of {lean}`S`, and the cover by them is locally directed by inclusion. -/
 private noncomputable instance : (reprCover hF).LocallyDirected :=
   .ofIsBasisOpensRange (fun {V W} ↦ by
       simp only [reprCover, Scheme.Opens.opensRange_ι]
@@ -263,19 +270,21 @@ private noncomputable instance : (reprCover hF).LocallyDirected :=
     all_goals simp only [reprCover, Scheme.Opens.opensRange_ι]
     exacts [⟨hx, hxV⟩, inf_le_left]
 
-/-- The transition morphisms of `reprCover` are the inclusions of opens. -/
+/-- The transition morphisms of {name}`reprCover` are the inclusions of opens. -/
 private theorem reprCover_trans {V W : (reprCover hF).I₀} (f : V ⟶ W) :
     (reprCover hF).trans f = S.homOfLE (leOfHom f) :=
   (cancel_mono W.val.ι).mp (((reprCover hF).trans_map f).trans (S.homOfLE_ι _).symm)
 
-/-- The schemes representing `F` over the opens of `reprCover`, with the transition morphisms. -/
+/-- The schemes representing {lean}`F` over the opens of {name}`reprCover`, with the transition
+morphisms. -/
 private noncomputable def gluingFunctor : (reprCover hF).I₀ ⥤ Scheme.{u} where
   obj V := (repObj V).left
   map f := (transition (leOfHom f)).left
   map_id V := congrArg (fun f ↦ f.left) (transition_refl V)
   map_comp f g := congrArg (fun f ↦ f.left) (transition_trans (leOfHom f) (leOfHom g))
 
-/-- The structure morphisms of the schemes representing `F` over the opens of `reprCover`. -/
+/-- The structure morphisms of the schemes representing {lean}`F` over the opens of
+{name}`reprCover`. -/
 private noncomputable def gluingNatTrans :
     gluingFunctor hF ⟶ (reprCover hF).functorOfLocallyDirected where
   app V := (repOver V).hom.left
@@ -283,7 +292,8 @@ private noncomputable def gluingNatTrans :
     rw [Scheme.Cover.functorOfLocallyDirected_map, reprCover_trans]
     exact transition_left_comp (leOfHom f)
 
-/-- The relative gluing datum of the schemes representing `F` over the opens of `reprCover`. -/
+/-- The relative gluing datum of the schemes representing {lean}`F` over the opens of
+{name}`reprCover`. -/
 private noncomputable def gluingData : (reprCover hF).RelativeGluingData where
   functor := gluingFunctor hF
   natTrans := gluingNatTrans hF
@@ -292,14 +302,14 @@ private noncomputable def gluingData : (reprCover hF).RelativeGluingData where
     exact isPullback_transition (leOfHom f)
 
 /-- The structure morphisms of the glued pieces are those of the finite étale schemes chosen to
-represent `F`; this holds by unfolding `gluingNatTrans`, `repOver`, the inverse of
-`Over.iteratedSliceEquiv` and `toEtale`. -/
+represent {lean}`F`; this holds by unfolding {name}`gluingNatTrans`, {name}`repOver`, the inverse of
+{name}`Over.iteratedSliceEquiv` and {name}`toEtale`. -/
 private theorem gluingData_natTrans_app (V : (reprCover hF).I₀) :
     (gluingData hF).natTrans.app V = V.property.choose.obj.hom :=
   rfl
 
-/-- The finite étale `S`-scheme glued from the schemes representing `F` over the opens of
-`reprCover`. -/
+/-- The finite étale {lean}`S`-scheme glued from the schemes representing {lean}`F` over the opens
+of {name}`reprCover`. -/
 private noncomputable def glued : FiniteEtaleScheme S :=
   ⟨CategoryTheory.Over.mk (gluingData hF).toBase, (finiteEtaleSchemeProperty_iff _).mpr
     ⟨(gluingData hF).toBase_mem @IsFinite fun V ↦ by
@@ -309,7 +319,7 @@ private noncomputable def glued : FiniteEtaleScheme S :=
         rw [gluingData_natTrans_app]
         exact ((finiteEtaleSchemeProperty_iff _).mp V.property.choose.property).right⟩⟩
 
-/-- The inclusion of the scheme representing `F` over `V` into the glued scheme. -/
+/-- The inclusion of the scheme representing {lean}`F` over {lean}`V` into the glued scheme. -/
 private noncomputable def ιGlued (V : ReprOpens F) :
     repObj V ⟶ (toEtale S).obj (glued hF) :=
   MorphismProperty.Over.homMk (colimit.ι (gluingData hF).functor V)
@@ -327,8 +337,8 @@ private theorem cancel_ιGlued {V : ReprOpens F} {T : S.Etale} {a b : T ⟶ repO
   exact MorphismProperty.Over.Hom.ext ((cancel_mono (ιGlued hF V).left).mp
     (congrArg (fun f ↦ f.left) h))
 
-/-- A morphism to the glued scheme from an étale `S`-scheme lying over `V` factors through the
-scheme representing `F` over `V`. -/
+/-- A morphism to the glued scheme from an étale {lean}`S`-scheme lying over {lean}`V` factors
+through the scheme representing {lean}`F` over {lean}`V`. -/
 private theorem exists_comp_ιGlued {V : ReprOpens F} {T : S.Etale}
     (t : T ⟶ (opensToEtale S).obj V.val)
     (g : T ⟶ (toEtale S).obj (glued hF)) : ∃ b : T ⟶ repObj V, b ≫ ιGlued hF V = g := by
@@ -341,8 +351,8 @@ private theorem exists_comp_ιGlued {V : ReprOpens F} {T : S.Etale}
   rw [← MorphismProperty.Over.w (repOver V).hom]
   exact ((reassoc_of% hl) _).trans (MorphismProperty.Over.w t)
 
-/-- Two morphisms to the schemes representing `F` over `V` and `W` which agree in the glued
-scheme pull back the universal sections to the same section. -/
+/-- Two morphisms to the schemes representing {lean}`F` over {lean}`V` and {lean}`W` which agree in
+the glued scheme pull back the universal sections to the same section. -/
 private theorem map_univ_eq_of_comp_ιGlued_eq {Z : S.Etale} {V W : ReprOpens F}
     {z₁ : Z ⟶ repObj V} {z₂ : Z ⟶ repObj W} (h : z₁ ≫ ιGlued hF V = z₂ ≫ ιGlued hF W) :
     F.obj.map z₁.op (univ V) = F.obj.map z₂.op (univ W) := by
@@ -363,8 +373,8 @@ private theorem map_univ_eq_of_comp_ιGlued_eq {Z : S.Etale} {V W : ReprOpens F}
       _ = w₂ ≫ ιGlued hF K := by rw [Category.assoc, transition_ιGlued])
   rw [← hw₁, ← hw₂, this]
 
-/-- The universal sections over the schemes representing `F` over the opens of `reprCover` glue
-to a section over the glued scheme. -/
+/-- The universal sections over the schemes representing {lean}`F` over the opens of
+{name}`reprCover` glue to a section over the glued scheme. -/
 private theorem exists_univGlued :
     ∃ ξ : F.obj.obj (op ((toEtale S).obj (glued hF))),
       ∀ V, F.obj.map (ιGlued hF V).op ξ = univ V := by
@@ -376,29 +386,29 @@ private theorem exists_univGlued :
   exact ⟨ξ, hξ⟩
 
 /-- Pulling the glued section back along a morphism which factors through the scheme representing
-`F` over `V` gives the pullback of the universal section over `V`. -/
+{lean}`F` over {lean}`V` gives the pullback of the universal section over {lean}`V`. -/
 private theorem map_univGlued_eq {V : ReprOpens F} {T : S.Etale} {b : T ⟶ repObj V}
     {g : T ⟶ (toEtale S).obj (glued hF)} (hb : b ≫ ιGlued hF V = g) :
     F.obj.map g.op (exists_univGlued hF).choose = F.obj.map b.op (univ V) := by
   rw [← hb, op_comp, F.obj.map_comp_apply, (exists_univGlued hF).choose_spec]
 
-/-- The part of an étale `S`-scheme `T` lying over the open `V`. -/
+/-- The part of an étale {lean}`S`-scheme {lean}`T` lying over the open {lean}`V`. -/
 private noncomputable abbrev piece (T : S.Etale) (V : ReprOpens F) : S.Etale :=
   Scheme.Etale.mk (pullback.fst (T.hom : T.left ⟶ S) V.val.ι ≫ T.hom)
 
-/-- The inclusion of the part of `T` lying over `V`. -/
+/-- The inclusion of the part of {lean}`T` lying over {lean}`V`. -/
 private noncomputable def pieceHom (T : S.Etale) (V : ReprOpens F) : piece T V ⟶ T :=
   MorphismProperty.Over.homMk (pullback.fst (T.hom : T.left ⟶ S) V.val.ι)
 
-/-- The part of `T` lying over `V` lies over `V`. -/
+/-- The part of {lean}`T` lying over {lean}`V` lies over {lean}`V`. -/
 private noncomputable def pieceOver (T : S.Etale) (V : ReprOpens F) :
     piece T V ⟶ (opensToEtale S).obj V.val :=
   MorphismProperty.Over.homMk (pullback.snd (T.hom : T.left ⟶ S) V.val.ι)
     pullback.condition.symm
 
 include hF in
-/-- Sections of `F` over `T` are determined by their restrictions to the parts of `T` lying over
-the opens of `reprCover`. -/
+/-- Sections of {lean}`F` over {lean}`T` are determined by their restrictions to the parts of
+{lean}`T` lying over the opens of {name}`reprCover`. -/
 private theorem eq_of_forall_map_pieceHom {T : S.Etale} {ζ ζ' : F.obj.obj (op T)}
     (h : ∀ V : ReprOpens F, F.obj.map (pieceHom T V).op ζ = F.obj.map (pieceHom T V).op ζ') :
     ζ = ζ' := by
@@ -422,8 +432,9 @@ private theorem map_univGlued_injective {T : S.Etale} {g g' : T ⟶ (toEtale S).
   exact MorphismProperty.Over.Hom.ext (Scheme.Cover.hom_ext ((reprCover hF).pullback₁ T.hom)
     _ _ fun V ↦ congrArg (fun f ↦ f.left) (key V))
 
-/-- Restricting the morphisms given by the restrictions of a section `ζ` from the part of `T` over
-`W` to the part over `V ≤ W` gives the morphism over `V`, followed by the transition morphism. -/
+/-- Restricting the morphisms given by the restrictions of a section {lean}`ζ` from the part of
+{lean}`T` over {lean}`W` to the part over $`V \le W` gives the morphism over {lean}`V`, followed by
+the transition morphism. -/
 private theorem comp_eq_comp_transition {T : S.Etale} {ζ : F.obj.obj (op T)}
     {V W : ReprOpens F} (h : V.val ≤ W.val) {a : piece T V ⟶ repObj V} {b : piece T W ⟶ repObj W}
     (ha : F.obj.map a.op (univ V) = F.obj.map (pieceHom T V).op ζ)
@@ -431,9 +442,9 @@ private theorem comp_eq_comp_transition {T : S.Etale} {ζ : F.obj.obj (op T)}
     (hτ : τ ≫ pieceHom T W = pieceHom T V) : τ ≫ b = a ≫ transition h :=
   (comp_transition_eq h (by simp only [ha, ← hτ, op_comp, F.obj.map_comp_apply, hb])).symm
 
-/-- Every section of `F` over `T` is the pullback of the glued section along a morphism to the
-glued scheme: glue the morphisms to the schemes representing `F` over the opens of `reprCover`
-given by the restrictions of the section. -/
+/-- Every section of {lean}`F` over {lean}`T` is the pullback of the glued section along a morphism
+to the glued scheme: glue the morphisms to the schemes representing {lean}`F` over the opens of
+{name}`reprCover` given by the restrictions of the section. -/
 private theorem exists_map_univGlued {T : S.Etale} (ζ : F.obj.obj (op T)) :
     ∃ g : T ⟶ (toEtale S).obj (glued hF),
       F.obj.map g.op (exists_univGlued hF).choose = ζ := by
@@ -471,7 +482,7 @@ private theorem exists_map_univGlued {T : S.Etale} (ζ : F.obj.obj (op T)) :
   refine ⟨g, eq_of_forall_map_pieceHom hF fun V ↦ ?_⟩
   rw [← F.obj.map_comp_apply, ← op_comp, map_univGlued_eq hF (hg V).symm, ha V]
 
-/-- The glued scheme represents `F`. -/
+/-- The glued scheme represents {lean}`F`. -/
 private noncomputable def representableByGlued :
     F.obj.RepresentableBy ((toEtale S).obj (glued hF)) where
   homEquiv := Equiv.ofBijective (fun g ↦ F.obj.map g.op (exists_univGlued hF).choose)
@@ -482,10 +493,10 @@ end Cover
 
 end Gluing
 
-/-- **Representability by a finite étale scheme is Zariski local.** Let `F` be an étale sheaf of
-sets on `S` and `V i` opens covering `S`. If the restriction of `F` to each `V i` is the sheaf of
-sections of a finite étale `V i`-scheme, then `F` is the sheaf of sections of a finite étale
-`S`-scheme. -/
+/-- *Representability by a finite étale scheme is Zariski local.* Let {lean}`F` be an étale sheaf of
+sets on {lean}`S` and $`V(i)` opens covering {lean}`S`. If the restriction of {lean}`F` to each
+$`V(i)` is the sheaf of sections of a finite étale $`V(i)`-scheme, then {lean}`F` is the sheaf of
+sections of a finite étale {lean}`S`-scheme. -/
 theorem exists_toSheaf_iso_of_iSup_eq_top {S : Scheme.{u}}
     {F : Sheaf (Scheme.smallEtaleTopology S) (Type u)} {ι : Type*} (V : ι → S.Opens)
     (hV : ⨆ i, V i = ⊤) (h : ∀ i, ∃ X : FiniteEtaleScheme (V i),
@@ -551,9 +562,9 @@ end LocallyConstant
 
 end TauCeti.FiniteEtaleScheme
 
-/-- **Finite locally constant étale sheaves are representable.** A sheaf of sets on the small étale
-site of a scheme `S` which is locally constant with finite values is the sheaf of sections of a
-finite étale `S`-scheme. -/
+/-- *Finite locally constant étale sheaves are representable.* A sheaf of sets on the small étale
+site of a scheme {lean}`S` which is locally constant with finite values is the sheaf of sections of
+a finite étale {lean}`S`-scheme. -/
 theorem CategoryTheory.Sheaf.IsLocallyConstantIn.exists_toSheaf_iso {S : Scheme.{u}}
     {F : Sheaf (Scheme.smallEtaleTopology S) (Type u)}
     (hF : F.IsLocallyConstantIn (Scheme.smallEtaleTopology S) (Finite : ObjectProperty (Type u))) :

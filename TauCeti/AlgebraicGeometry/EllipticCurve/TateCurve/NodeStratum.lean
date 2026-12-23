@@ -10,55 +10,61 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Strata
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Ring.Ultra
 import Mathlib.Topology.MetricSpace.Contracting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjectivity of the Tate uniformisation onto the node stratum
 
-Let `K` be a complete non-archimedean normed field and `q ∈ Kˣ` with `‖q‖ < 1`. Modulo the maximal
-ideal, the Tate curve `E_q : y² + xy = x³ + a₄(q) x + a₆(q)` is the nodal cubic `y² + xy = x³`,
-whose node is the origin. The points of `E_q(K)` reducing to the node are the solutions `(x, y)`
-with `‖x‖ < 1` and `‖y‖ < 1`. This file shows that every such point is the image of a parameter
-`u` in the strict annulus `‖q‖ < ‖u‖ < 1`. Together with the converse
-`norm_tateQuotientCoordinates_fst_lt_one_and_snd_lt_one_iff` from `TateCurve.Strata`, an affine
-point of `E_q(K)` is the image of such a parameter exactly when both of its coordinates lie in the
-maximal ideal (`exists_tateUniformization_eq_some_iff_norm_lt_one_and_norm_lt_one`). Nothing here
-assumes a discrete value group or restricts the characteristic. When `‖q‖` generates the value
-group, as for `v(q) = 1` over a discretely valued field, there are no such points and no such
-parameters.
+Let $`K` be a complete non-archimedean normed field and $`q \in K^x` with $`\|q\| < 1`. Modulo the
+maximal ideal, the Tate curve $`E_q : y^2 + xy = x^3 + a_4(q) x + a_6(q)` is the nodal cubic
+$`y^2 + xy = x^3`, whose node is the origin. The points of $`E_q(K)` reducing to the node are the
+solutions $`(x, y)` with $`\|x\| < 1` and $`\|y\| < 1`. This file shows that every such point is the
+image of a parameter $`u` in the strict annulus $`\|q\| < \|u\| < 1`. Together with the converse
+{name (full := TauCeti.norm_tateQuotientCoordinates_fst_lt_one_and_snd_lt_one_iff)}`norm_tateQuotientCoordinates_fst_lt_one_and_snd_lt_one_iff`
+from {module}`TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Strata`, an affine point of
+$`E_q(K)` is the image of such a parameter exactly when both of its coordinates lie in the maximal
+ideal
+({forward (full := TauCeti.exists_tateUniformization_eq_some_iff_norm_lt_one_and_norm_lt_one)}`exists_tateUniformization_eq_some_iff_norm_lt_one_and_norm_lt_one`).
+Nothing here assumes a discrete value group or restricts the characteristic. When $`\|q\|` generates
+the value group, as for $`v(q) = 1` over a discretely valued field, there are no such points and no
+such parameters.
 
-On the annulus, the Tate coordinates are dominated by the terms of index `0` and `-1` of their
-defining series: with `v = q / u`,
+On the annulus, the Tate coordinates are dominated by the terms of index $`0` and $`-1` of their
+defining series: with $`v = q / u`,
 
-`X(u) + Y(u) = u / (1 - u)³ - v² / (1 - v)³ + O(‖q‖)`.
+$`X(u) + Y(u) = u / (1 - u)^3 - v^2 / (1 - v)^3 + O(\|q\|)`.
 
-Since the negative of `(x, y)` is `(x, -x - y)`, we may assume `‖y‖ ≤ ‖x + y‖`. Put `s = x + y`.
-The equation `y s = x³ + a₄ x + a₆` and `‖a₆‖ = ‖q‖` force `‖q‖ ≤ ‖s‖²`. The parameter is the
-fixed point of
+Since the negative of $`(x, y)` is $`(x, -x - y)`, we may assume $`\|y\| \le \|x + y\|`. Put
+$`s = x + y`. The equation $`y s = x^3 + a_4 x + a_6` and $`\|a_6\| = \|q\|` force
+$`\|q\| \le \|s\|^2`. The parameter is the fixed point of
 
-`u ↦ (1 - u)³ (s - (X(u) + Y(u) - u / (1 - u)³))`
+$`u \mapsto (1 - u)^3 (s - (X(u) + Y(u) - u / (1 - u)^3))`
 
-on the circle `‖u‖ = ‖s‖`, a contraction with constant `‖s‖`: the error `X(u) + Y(u) - u / (1 - u)³`
-has norm at most `‖q‖` there, and it is Lipschitz with constant `‖q‖ / ‖s‖ ≤ ‖s‖` because the
-terms of index `-1` of the two coordinates combine into `-v² / (1 - v)³`, which is flat at `v = 0`.
-At the fixed point `X(u) + Y(u) = s`. A line `x + y = s` meets the curve in at most one point whose
-first coordinate has norm at most `‖s‖`, so `(X(u), Y(u)) = (x, y)`.
+on the circle $`\|u\| = \|s\|`, a contraction with constant $`\|s\|`: the error
+$`X(u) + Y(u) - u / (1 - u)^3` has norm at most $`\|q\|` there, and it is Lipschitz with constant
+$`\|q\| / \|s\| \le \|s\|` because the terms of index $`-1` of the two coordinates combine into
+$`-v^2 / (1 - v)^3`, which is flat at $`v = 0`. At the fixed point $`X(u) + Y(u) = s`. A line
+$`x + y = s` meets the curve in at most one point whose first coordinate has norm at most $`\|s\|`,
+so $`(X(u), Y(u)) = (x, y)`.
 
 ## Main results
 
-* `TauCeti.eq_and_eq_of_add_eq_of_add_eq_of_norm_le`: over an ultrametric field, a line
-  `x + y = s` with `‖s‖ < 1` meets `y² + xy = x³ + A₄x + A₆`, `‖A₄‖ < ‖s‖`, in at most one point
-  whose first coordinate has norm at most `‖s‖`.
-* `TauCeti.exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_norm_lt_one`: every solution
-  `(x, y)` of the Tate equation with `‖x‖ < 1` and `‖y‖ < 1` is `(X(u), Y(u))` for some `u` with
-  `‖q‖ < ‖u‖ < 1`.
-* `TauCeti.exists_tateUniformization_eq_some_iff_norm_lt_one_and_norm_lt_one`: an affine point of
-  `E_q(K)` is the image of a parameter with `‖q‖ < ‖u‖ < 1` exactly when both of its coordinates
-  have norm less than one.
+* {forward}`TauCeti.eq_and_eq_of_add_eq_of_add_eq_of_norm_le`: over an ultrametric field, a line
+  $`x + y = s` with $`\|s\| < 1` meets $`y^2 + xy = x^3 + A_4x + A_6`, $`\|A_4\| < \|s\|`, in at
+  most one point whose first coordinate has norm at most $`\|s\|`.
+* {forward}`TauCeti.exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_norm_lt_one`: every
+  solution $`(x, y)` of the Tate equation with $`\|x\| < 1` and $`\|y\| < 1` is $`(X(u), Y(u))` for
+  some $`u` with $`\|q\| < \|u\| < 1`.
+* {forward}`TauCeti.exists_tateUniformization_eq_some_iff_norm_lt_one_and_norm_lt_one`: an affine
+  point of $`E_q(K)` is the image of a parameter with $`\|q\| < \|u\| < 1` exactly when both of its
+  coordinates have norm less than one.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, V.3–V.4.
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, V.3–V.4.
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
 -/
 
@@ -70,12 +76,12 @@ open WeierstrassCurve.Affine
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-! ### Points on a line of slope `-1` -/
+/-! ### Points on a line of slope $`-1` -/
 
-/-- **A line `x + y = s` meets the curve in at most one point with `‖x‖ ≤ ‖s‖`.** Over an
-ultrametric normed field, let `A₄, A₆` be arbitrary coefficients. If `(x, y)` and `(X, Y)` solve
-`y² + xy = x³ + A₄x + A₆` with `‖A₄‖ < ‖s‖ < 1`, both lie on the line `x + y = s` and both first
-coordinates have norm at most `‖s‖`, then the two points are equal. -/
+/-- *A line $`x + y = s` meets the curve in at most one point with $`\|x\| \le \|s\|`.* Over an
+ultrametric normed field, let $`A_4, A_6` be arbitrary coefficients. If $`(x, y)` and $`(X, Y)`
+solve $`y^2 + xy = x^3 + A_4x + A_6` with $`\|A_4\| < \|s\| < 1`, both lie on the line $`x + y = s`
+and both first coordinates have norm at most $`\|s\|`, then the two points are equal. -/
 theorem eq_and_eq_of_add_eq_of_add_eq_of_norm_le {A₄ A₆ s x y X Y : K} (hA₄ : ‖A₄‖ < ‖s‖)
     (hs : ‖s‖ < 1) (hx : ‖x‖ ≤ ‖s‖) (hX : ‖X‖ ≤ ‖s‖) (h₁ : y ^ 2 + x * y = x ^ 3 + A₄ * x + A₆)
     (h₂ : Y ^ 2 + X * Y = X ^ 3 + A₄ * X + A₆) (hxy : x + y = s) (hXY : X + Y = s) :
@@ -103,9 +109,9 @@ theorem eq_and_eq_of_add_eq_of_add_eq_of_norm_le {A₄ A₆ s x y X Y : K} (hA�
 
 variable [CompleteSpace K]
 
-/-- **A point reducing to the node is not too close to it.** If `(x, y)` solves the Tate equation,
-`‖y‖ ≤ ‖x + y‖` and `‖x + y‖ < 1`, then `‖q‖ ≤ ‖x + y‖²`. The equation reads
-`y (x + y) = x³ + a₄ x + a₆`, and `‖a₆‖ = ‖q‖`. -/
+/-- *A point reducing to the node is not too close to it.* If $`(x, y)` solves the Tate equation,
+$`\|y\| \le \|x + y\|` and $`\|x + y\| < 1`, then $`\|q\| \le \|x + y\|^2`. The equation reads
+$`y (x + y) = x^3 + a_4 x + a_6`, and $`\|a_6\| = \|q\|`. -/
 private theorem norm_le_norm_add_sq_of_equation (q : Kˣ) (hq : ‖(q : K)‖ < 1) {x y : K}
     (h : (tateCurveAt q hq).toAffine.Equation x y) (hy : ‖y‖ ≤ ‖x + y‖) (hs : ‖x + y‖ < 1) :
     ‖(q : K)‖ ≤ ‖x + y‖ ^ 2 := by
@@ -130,7 +136,7 @@ private theorem norm_le_norm_add_sq_of_equation (q : Kˣ) (hq : ‖(q : K)‖ < 
 
 /-! ### The Tate coordinates near the node -/
 
-/-- The difference between `X(u) + Y(u)` and its central term `u / (1 - u)³`. -/
+/-- The difference between $`X(u) + Y(u)` and its central term $`u / (1 - u)^3`. -/
 private noncomputable def tateNodeErr (q u : Kˣ) : K :=
   tateUniformizationX q u + tateUniformizationY q u - u / (1 - u) ^ 3
 
@@ -157,9 +163,9 @@ private theorem summable_tateTerms (q : Kˣ) (hq : ‖(q : K)‖ < 1) (u : Kˣ) 
     rw [← inv_sq_div_one_sub_inv_cube, mul_inv, inv_inv]
 
 omit [IsUltrametricDist K] in
-/-- **The series of the error near the node.** The terms of positive index of `X + Y` combine
-into `t / (1 - t)³` at `t = qⁿu`, and those of negative index into `-t² / (1 - t)³` at
-`t = qⁿu⁻¹`. -/
+/-- *The series of the error near the node.* The terms of positive index of $`X + Y` combine
+into $`t / (1 - t)^3` at $`t = q^nu`, and those of negative index into $`-t^2 / (1 - t)^3` at
+$`t = q^nu^{-1}`. -/
 private theorem tateNodeErr_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1) (u : Kˣ) :
     tateNodeErr q u =
       ∑' n : ℕ, (q : K) ^ (n + 1) * u / (1 - (q : K) ^ (n + 1) * u) ^ 3 +
@@ -186,8 +192,8 @@ private theorem summable_tateNodeErr (q : Kˣ) (hq : ‖(q : K)‖ < 1) (u : Kˣ
     (h₃.add h₄).congr fun n ↦ by
       linear_combination div_one_sub_sq_add_sq_div_one_sub_cube ((q : K) ^ (n + 1) * (u : K)⁻¹)⟩
 
-/-- **The error near the node is small.** If `‖q‖ ≤ ‖u‖² < 1`, then `X(u) + Y(u)` differs from
-`u / (1 - u)³` by at most `‖q‖`. -/
+/-- *The error near the node is small.* If $`\|q\| \le \|u\|^2 < 1`, then $`X(u) + Y(u)` differs
+from $`u / (1 - u)^3` by at most $`\|q\|`. -/
 private theorem norm_tateNodeErr_le (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hqu : ‖(q : K)‖ ≤ ‖(u : K)‖ ^ 2) (hu : ‖(u : K)‖ < 1) :
     ‖tateNodeErr q u‖ ≤ ‖(q : K)‖ := by
@@ -215,8 +221,8 @@ private theorem norm_tateNodeErr_le (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
       _ ≤ ‖(q : K)‖ := mul_le_of_le_one_right (norm_nonneg _)
           (div_le_one_of_le₀ hqu (sq_nonneg _))
 
-/-- **The error near the node is Lipschitz.** On the circle `‖u‖ = r` with `‖q‖ ≤ r² < 1`, the
-difference between `X(u) + Y(u)` and `u / (1 - u)³` is Lipschitz with constant `r`. -/
+/-- *The error near the node is Lipschitz.* On the circle $`\|u\| = r` with $`\|q\| \le r^2 < 1`,
+the difference between $`X(u) + Y(u)` and $`u / (1 - u)^3` is Lipschitz with constant $`r`. -/
 private theorem norm_tateNodeErr_sub_le (q u u' : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hqu : ‖(q : K)‖ ≤ ‖(u : K)‖ ^ 2) (hu : ‖(u : K)‖ < 1) (hu' : ‖(u' : K)‖ = ‖(u : K)‖) :
     ‖tateNodeErr q u - tateNodeErr q u'‖ ≤ ‖(u : K)‖ * ‖(u : K) - u'‖ := by
@@ -269,12 +275,12 @@ private theorem norm_tateNodeErr_sub_le (q u u' : Kˣ) (hq : ‖(q : K)‖ < 1)
 
 /-! ### Solving for the parameter by a contraction -/
 
-/-- One step of the contraction, `u ↦ (1 - u)³ (s - (X(u) + Y(u) - u / (1 - u)³))`. -/
+/-- One step of the contraction, $`u \mapsto (1 - u)^3 (s - (X(u) + Y(u) - u / (1 - u)^3))`. -/
 private noncomputable def tateNodeStep (q u : Kˣ) (s : K) : K :=
   (1 - (u : K)) ^ 3 * (s - tateNodeErr q u)
 
 omit [IsUltrametricDist K] [CompleteSpace K] in
-/-- At a fixed point of the contraction, `X(u) + Y(u) = s`. -/
+/-- At a fixed point of the contraction, $`X(u) + Y(u) = s`. -/
 private theorem tateUniformizationX_add_tateUniformizationY_of_tateNodeStep_eq (q u : Kˣ) {s : K}
     (h : 1 - (u : K) ≠ 0) (hu : tateNodeStep q u s = u) :
     tateUniformizationX q u + tateUniformizationY q u = s := by
@@ -285,9 +291,10 @@ private theorem tateUniformizationX_add_tateUniformizationY_of_tateNodeStep_eq (
     linear_combination hu
   exact (sub_eq_zero.mp ((mul_eq_zero.mp h0).resolve_left hc)).symm
 
-/-- **Solving for the parameter.** For `‖q‖ ≤ ‖s‖² < 1` there is a parameter `u` with `‖u‖ = ‖s‖`
-and `X(u) + Y(u) = s`. It is the fixed point of the contraction `tateNodeStep q · s` of the
-complete circle `{u : ‖u‖ = ‖s‖}`, with constant `‖s‖`. -/
+/-- *Solving for the parameter.* For $`\|q\| \le \|s\|^2 < 1` there is a parameter $`u` with
+$`\|u\| = \|s\|` and $`X(u) + Y(u) = s`. It is the fixed point of the contraction
+{lean}`(tateNodeStep q · s)` of the complete circle $`\{u : \|u\| = \|s\|\}`, with constant
+$`\|s\|`. -/
 private theorem exists_tateUniformizationX_add_tateUniformizationY_eq (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) {s : K} (hqs : ‖(q : K)‖ ≤ ‖s‖ ^ 2) (hs : ‖s‖ < 1) :
     ∃ u : Kˣ, ‖(u : K)‖ = ‖s‖ ∧ tateUniformizationX q u + tateUniformizationY q u = s := by
@@ -348,9 +355,9 @@ private theorem exists_tateUniformizationX_add_tateUniformizationY_eq (q : Kˣ)
 
 /-! ### Surjectivity onto the node stratum -/
 
-/-- The case `‖y‖ ≤ ‖x + y‖` of
-`exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_norm_lt_one`: the parameter lies on
-the circle `‖u‖ = ‖x + y‖`. -/
+/-- The case $`\|y\| \le \|x + y\|` of
+{forward}`exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_norm_lt_one`: the parameter
+lies on the circle $`\|u\| = \|x + y\|`. -/
 private theorem exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_norm_le (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) {x y : K} (h : (tateCurveAt q hq).toAffine.Equation x y)
     (hy : ‖y‖ ≤ ‖x + y‖) (hs : ‖x + y‖ < 1) :
@@ -374,9 +381,9 @@ private theorem exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_norm
         (notMem_zpowers_of_norm_lt_of_norm_lt_one hqu hu1))) rfl hXY
   exact ⟨u, hqu, hu1, hXe, hYe⟩
 
-/-- **Every solution of the Tate equation reducing to the node comes from the strict annulus.** If
-`(x, y)` satisfies `y² + xy = x³ + a₄(q) x + a₆(q)` with `‖x‖ < 1` and `‖y‖ < 1`, then
-`(x, y) = (X(u), Y(u))` for a parameter `u` with `‖q‖ < ‖u‖ < 1`. -/
+/-- *Every solution of the Tate equation reducing to the node comes from the strict annulus.* If
+$`(x, y)` satisfies $`y^2 + xy = x^3 + a_4(q) x + a_6(q)` with $`\|x\| < 1` and $`\|y\| < 1`, then
+$`(x, y) = (X(u), Y(u))` for a parameter $`u` with $`\|q\| < \|u\| < 1`. -/
 theorem exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_norm_lt_one (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) {x y : K} (h : (tateCurveAt q hq).toAffine.Equation x y)
     (hx : ‖x‖ < 1) (hy : ‖y‖ < 1) :
@@ -406,9 +413,9 @@ theorem exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_norm_lt_one 
   · rw [tateUniformizationY_self_mul, tateUniformizationY_inv q hq, hX, hY]
     ring
 
-/-- **The Tate uniformisation is onto the node stratum.** An affine point `(x, y)` of `E_q(K)` is
-the image of the class of a parameter `u` with `‖q‖ < ‖u‖ < 1` exactly when `‖x‖ < 1` and
-`‖y‖ < 1`. -/
+/-- *The Tate uniformisation is onto the node stratum.* An affine point $`(x, y)` of $`E_q(K)` is
+the image of the class of a parameter $`u` with $`\|q\| < \|u\| < 1` exactly when $`\|x\| < 1` and
+$`\|y\| < 1`. -/
 theorem exists_tateUniformization_eq_some_iff_norm_lt_one_and_norm_lt_one (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) {x y : K} (h : (tateCurveAt q hq).toAffine.Nonsingular x y) :
     (∃ u : Kˣ, ‖(q : K)‖ < ‖(u : K)‖ ∧ ‖(u : K)‖ < 1 ∧

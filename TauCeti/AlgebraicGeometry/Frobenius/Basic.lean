@@ -7,52 +7,59 @@ module
 
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import TauCeti.Algebra.CharP.Frobenius.PowRingHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The absolute Frobenius of a scheme
 
-Let `p` be a prime and `X` a scheme over `𝔽_p`, that is, a scheme with `p = 0` in `Γ(X, ⊤)`. The
-*absolute Frobenius* `F_X : X ⟶ X` is the identity on the underlying topological space and the
-`p`-th power map `s ↦ s ^ p` on every ring of sections. It is a morphism of locally ringed spaces
-because `s ^ p` is a unit of a local ring only when `s` is.
+Let $`p` be a prime and $`X` a scheme over $`\mathbb{F}_p`, that is, a scheme with $`p = 0` in
+$`\Gamma(X, \top)`. The _absolute Frobenius_ $`F_X : X \longrightarrow X` is the identity on the
+underlying topological space and the $`p`-th power map $`s \mapsto s^p` on every ring of sections.
+It is a morphism of locally ringed spaces because $`s^p` is a unit of a local ring only when $`s`
+is.
 
-Every morphism of schemes over `𝔽_p` commutes with the absolute Frobenius
-(`AlgebraicGeometry.Scheme.frobenius_naturality`): unlike the relative Frobenius, it is not a
-morphism over the base, and it is the input from which the relative Frobenius
-`F_{X/S} : X ⟶ X ×_{S, F_S} S` of a scheme over `S` is built in
-`TauCeti.AlgebraicGeometry.Frobenius.Relative`. On an affine scheme `Spec R` it is induced by the
-`p`-th power map of `R` (`AlgebraicGeometry.Scheme.Spec_map_powRingHom`).
+Every morphism of schemes over $`\mathbb{F}_p` commutes with the absolute Frobenius
+({forward}`AlgebraicGeometry.Scheme.frobenius_naturality`): unlike the relative Frobenius, it is not
+a morphism over the base, and it is the input from which the relative Frobenius
+$`F_{X/S} : X \longrightarrow X \times_{S, F_S} S` of a scheme over $`S` is built in
+{module -checked}`TauCeti.AlgebraicGeometry.Frobenius.Relative`. On an affine scheme
+$`\operatorname{Spec} R` it is induced by the $`p`-th power map of $`R`
+({forward}`AlgebraicGeometry.Scheme.Spec_map_powRingHom`).
 
-The hypothesis is stated on global sections, as `(p : Γ(X, ⊤)) = 0`, rather than through an
-`ExpChar` instance: the ring of sections over the empty open is the zero ring, which has no
-exponential characteristic `p`, so the `p`-th power map on sections is `TauCeti.powRingHom`.
+The hypothesis is stated on global sections, as $`(p : \Gamma(X, \top)) = 0`, rather than through an
+{name}`ExpChar` instance: the ring of sections over the empty open is the zero ring, which has no
+exponential characteristic $`p`, so the $`p`-th power map on sections is {name}`TauCeti.powRingHom`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.frobenius X p hX`: the absolute Frobenius `F_X : X ⟶ X` of a scheme
-  `X` with `hX : (p : Γ(X, ⊤)) = 0`.
+* {forward}`AlgebraicGeometry.Scheme.frobenius` applied to $`X`, $`p` and hX: the absolute Frobenius
+  $`F_X : X \longrightarrow X` of a scheme $`X` with hX, a proof that $`p = 0` in
+  $`\Gamma(X, \top)`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.frobenius_base` and
-  `AlgebraicGeometry.Scheme.frobenius_appLE_apply`: `F_X` is the identity on points and the
-  `p`-th power map on sections.
-* `AlgebraicGeometry.Scheme.isIso_frobenius_app_iff` and
-  `AlgebraicGeometry.Scheme.bijective_frobenius_stalkMap_iff`: `F_X` is an isomorphism on the
-  sections over an open, or bijective on a stalk, exactly when the `p`-th power map there is
+* {forward}`AlgebraicGeometry.Scheme.frobenius_base` and
+  {forward}`AlgebraicGeometry.Scheme.frobenius_appLE_apply`: $`F_X` is the identity on points and
+  the $`p`-th power map on sections.
+* {forward}`AlgebraicGeometry.Scheme.isIso_frobenius_app_iff` and
+  {forward}`AlgebraicGeometry.Scheme.bijective_frobenius_stalkMap_iff`: $`F_X` is an isomorphism on
+  the sections over an open, or bijective on a stalk, exactly when the $`p`-th power map there is
   bijective.
-* `AlgebraicGeometry.Scheme.subsingleton_or_charP`: if `p` vanishes on `X`, each ring of
-  sections of `X` is zero or of characteristic `p`.
-* `AlgebraicGeometry.Scheme.natCast_eq_zero_of_hom`: a scheme over a scheme over `𝔽_p` is a
-  scheme over `𝔽_p`.
-* `AlgebraicGeometry.Scheme.frobenius_naturality`: `F_X ≫ f = f ≫ F_Y` for every `f : X ⟶ Y`.
-* `AlgebraicGeometry.Scheme.Spec_map_powRingHom`: the absolute Frobenius of `Spec R` is
-  `Spec` of the `p`-th power map of `R`.
+* {forward}`AlgebraicGeometry.Scheme.subsingleton_or_charP`: if $`p` vanishes on $`X`, each ring of
+  sections of $`X` is zero or of characteristic $`p`.
+* {forward}`AlgebraicGeometry.Scheme.natCast_eq_zero_of_hom`: a scheme over a scheme over
+  $`\mathbb{F}_p` is a scheme over $`\mathbb{F}_p`.
+* {forward}`AlgebraicGeometry.Scheme.frobenius_naturality`: $`F_X \gg f = f \gg F_Y` for every
+  $`f : X \longrightarrow Y`.
+* {forward}`AlgebraicGeometry.Scheme.Spec_map_powRingHom`: the absolute Frobenius of
+  $`\operatorname{Spec} R` is $`\operatorname{Spec}` of the $`p`-th power map of $`R`.
 
 ## References
 
 * The Stacks Project, chapter Varieties, section Frobenii, for the absolute Frobenius of a scheme
-  over `𝔽_p` and its naturality.
+  over $`\mathbb{F}_p` and its naturality.
 -/
 
 public section
@@ -66,12 +73,13 @@ namespace AlgebraicGeometry.Scheme
 variable {X Y : Scheme.{u}} {p : ℕ} [hp : Fact p.Prime]
 
 omit hp in
-/-- The prime `p` vanishes on every open of a scheme on which it vanishes globally. -/
+/-- The prime {lean}`p` vanishes on every open of a scheme on which it vanishes globally. -/
 theorem natCast_app_eq_zero (hX : (p : Γ(X, ⊤)) = 0) (U : X.Opens) :
     (p : Γ(X, U)) = 0 := by
   simpa using congr(X.presheaf.map (homOfLE le_top).op $hX)
 
-/-- If `p` vanishes on `X`, each ring of sections of `X` is zero or of characteristic `p`. -/
+/-- If {lean}`p` vanishes on {lean}`X`, each ring of sections of {lean}`X` is zero or of
+characteristic {lean}`p`. -/
 theorem subsingleton_or_charP (hX : (p : Γ(X, ⊤)) = 0) (U : X.Opens) :
     Subsingleton Γ(X, U) ∨ CharP Γ(X, U) p := by
   refine (subsingleton_or_nontrivial Γ(X, U)).imp_right fun h ↦ ?_
@@ -79,8 +87,8 @@ theorem subsingleton_or_charP (hX : (p : Γ(X, ⊤)) = 0) (U : X.Opens) :
   exact (CharP.charP_iff_prime_eq_zero hp.out).2 (natCast_app_eq_zero hX U)
 
 variable (X p) in
-/-- The absolute Frobenius of `X` as a morphism of presheafed spaces: the identity on the
-underlying space and the `p`-th power map on sections. -/
+/-- The absolute Frobenius of {lean}`X` as a morphism of presheafed spaces: the identity on the
+underlying space and the {lean}`p`-th power map on sections. -/
 private noncomputable def frobeniusHom (hX : (p : Γ(X, ⊤)) = 0) :
     X.toPresheafedSpace ⟶ X.toPresheafedSpace where
   base := 𝟙 _
@@ -102,8 +110,9 @@ private theorem frobeniusHom_stalkMap_apply (hX : (p : Γ(X, ⊤)) = 0) (x : X)
     (map_pow (X.presheaf.germ U x hxU).hom s p)
 
 variable (X p) in
-/-- The **absolute Frobenius** `F_X : X ⟶ X` of a scheme `X` in which the prime `p` vanishes: the
-identity on the underlying topological space and the `p`-th power map `s ↦ s ^ p` on sections. -/
+/-- The *absolute Frobenius* $`F_X : X \longrightarrow X` of a scheme {lean}`X` in which the prime
+{lean}`p` vanishes: the identity on the underlying topological space and the {lean}`p`-th power map
+$`s \mapsto s^p` on sections. -/
 noncomputable def frobenius (hX : (p : Γ(X, ⊤)) = 0) : X ⟶ X where
   toHom := frobeniusHom X p hX
   prop x := ⟨fun y hy ↦ by
@@ -129,14 +138,15 @@ private theorem frobenius_app_apply (hX : (p : Γ(X, ⊤)) = 0) (U : X.Opens) (s
   TauCeti.powRingHom_apply _ s
 
 -- `Γ(X, F_X ⁻¹ᵁ ⊤)` is `Γ(X, ⊤)` by definition.
-/-- The absolute Frobenius is the `p`-th power map on global sections. -/
+/-- The absolute Frobenius is the {lean}`p`-th power map on global sections. -/
 @[simp]
 theorem frobenius_appTop_apply (hX : (p : Γ(X, ⊤)) = 0) (s : Γ(X, ⊤)) :
     (X.frobenius p hX).appTop s = (s ^ p : Γ(X, ⊤)) :=
   frobenius_app_apply hX ⊤ s
 
-/-- The absolute Frobenius is the `p`-th power map on sections: the section of `X` over `V`
-induced by a section `s` over `U ⊇ V` is the `p`-th power of the restriction of `s`. -/
+/-- The absolute Frobenius is the {lean}`p`-th power map on sections: the section of {lean}`X` over
+{lean}`V` induced by a section {lean}`s` over $`U \supseteq V` is the {lean}`p`-th power of the
+restriction of {lean}`s`. -/
 @[simp]
 theorem frobenius_appLE_apply (hX : (p : Γ(X, ⊤)) = 0) (U V : X.Opens)
     (e : V ≤ X.frobenius p hX ⁻¹ᵁ U) (s : Γ(X, U)) :
@@ -147,8 +157,8 @@ theorem frobenius_appLE_apply (hX : (p : Γ(X, ⊤)) = 0) (U V : X.Opens)
   -- since `F_X ⁻¹ᵁ U` is `U` by definition
   exact map_pow (X.presheaf.map (homOfLE e).op).hom s p
 
-/-- The absolute Frobenius is an isomorphism on the sections over `U` exactly when the `p`-th power
-map of `Γ(X, U)` is bijective. -/
+/-- The absolute Frobenius is an isomorphism on the sections over {lean}`U` exactly when the
+{lean}`p`-th power map of $`\Gamma(X, U)` is bijective. -/
 theorem isIso_frobenius_app_iff (hX : (p : Γ(X, ⊤)) = 0) (U : X.Opens) :
     IsIso ((X.frobenius p hX).app U) ↔ Function.Bijective fun s : Γ(X, U) ↦ s ^ p := by
   rw [ConcreteCategory.isIso_iff_bijective]
@@ -158,8 +168,8 @@ theorem isIso_frobenius_app_iff (hX : (p : Γ(X, ⊤)) = 0) (U : X.Opens) :
   rw [h]
   exact Iff.rfl
 
-/-- The absolute Frobenius is bijective on the stalk at `x` exactly when the `p`-th power map of
-the local ring at `x` is bijective. -/
+/-- The absolute Frobenius is bijective on the stalk at {lean}`x` exactly when the {lean}`p`-th
+power map of the local ring at {lean}`x` is bijective. -/
 theorem bijective_frobenius_stalkMap_iff (hX : (p : Γ(X, ⊤)) = 0) (x : X) :
     Function.Bijective ((X.frobenius p hX).stalkMap x).hom ↔
       Function.Bijective fun y : X.presheaf.stalk x ↦ y ^ p := by
@@ -170,11 +180,11 @@ theorem bijective_frobenius_stalkMap_iff (hX : (p : Γ(X, ⊤)) = 0) (x : X) :
   exact Iff.rfl
 
 omit hp in
-/-- A scheme over a scheme in which `p` vanishes is a scheme in which `p` vanishes. -/
+/-- A scheme over a scheme in which {lean}`p` vanishes is a scheme in which {lean}`p` vanishes. -/
 theorem natCast_eq_zero_of_hom (f : X ⟶ Y) (hY : (p : Γ(Y, ⊤)) = 0) : (p : Γ(X, ⊤)) = 0 := by
   simpa using congr(f.appTop $hY)
 
-/-- **Every morphism of schemes over `𝔽_p` commutes with the absolute Frobenius.** -/
+/-- *Every morphism of schemes over $`\mathbb{F}_p` commutes with the absolute Frobenius.* -/
 @[reassoc]
 theorem frobenius_naturality (hX : (p : Γ(X, ⊤)) = 0) (hY : (p : Γ(Y, ⊤)) = 0) (f : X ⟶ Y) :
     X.frobenius p hX ≫ f = f ≫ Y.frobenius p hY := by
@@ -189,8 +199,8 @@ theorem frobenius_naturality (hX : (p : Γ(X, ⊤)) = 0) (hY : (p : Γ(Y, ⊤)) 
   refine (frobenius_appLE_apply hX _ _ _ _).trans (congrArg (· ^ p) ?_)
   exact congr(($(f.map_appLE _ _)).hom s).symm
 
-/-- On an affine scheme `Spec R`, the absolute Frobenius is induced by the `p`-th power map of
-`R`. -/
+/-- On an affine scheme {lean}`Spec R`, the absolute Frobenius is induced by the {lean}`p`-th power
+map of {lean}`R`. -/
 theorem Spec_map_powRingHom (R : CommRingCat.{u}) (hR : (p : R) = 0) :
     Spec.map (CommRingCat.ofHom (TauCeti.powRingHom R p hR)) =
       (Spec R).frobenius p (by simpa using congr((ΓSpecIso R).inv $hR)) := by

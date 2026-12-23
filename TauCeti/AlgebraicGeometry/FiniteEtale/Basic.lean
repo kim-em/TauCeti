@@ -12,29 +12,36 @@ public import Mathlib.RingTheory.Etale.Finite
 public import Mathlib.CategoryTheory.Limits.FintypeCat
 public import TauCeti.CategoryTheory.ObjectProperty.FullSubcategory
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale schemes and their coordinate algebras
 
-Finite étale schemes over an affine base are anti-equivalent to finite étale algebras over
-its coordinate ring. In particular, over a separably closed field they are equivalent to
-finite sets. These comparisons allow finite étale geometry to be expressed in terms of
-coordinate algebras without replacing a scheme by a chosen affine presentation.
-`FiniteEtaleScheme.ofOver` bundles a finite étale object of `Over S` while retaining
-its underlying object and any monoid structure on it.
+Finite étale schemes over an affine base are anti-equivalent to finite étale algebras over its
+coordinate ring. In particular, over a separably closed field they are equivalent to finite sets.
+These comparisons allow finite étale geometry to be expressed in terms of coordinate algebras
+without replacing a scheme by a chosen affine presentation.
+{forward (full := TauCeti.FiniteEtaleScheme.ofOver)}`FiniteEtaleScheme.ofOver` bundles a finite
+étale object of $`\operatorname{Over}(S)` while retaining its underlying object and any monoid
+structure on it.
 
-The construction restricts Mathlib's fully faithful `AlgebraicGeometry.algSpec`; essential
+The construction restricts Mathlib's fully faithful {name}`AlgebraicGeometry.algSpec`; essential
 surjectivity uses affineness of finite morphisms. The inverse is naturally identified with
-`AlgebraicGeometry.algΓ` using `AlgebraicGeometry.algΓAlgSpecAdjunction`. The classification
-over a separably closed field uses `CommAlgCat.FiniteEtale.equivOfIsSepClosed`, and
-`equivOfIsSepClosedFunctorCompInclIso` identifies the finite set it attaches to a finite étale
-scheme with the set of sections of that scheme. Thus the sections functor is fully faithful
-(`fullyFaithfulSections`), and every function on sections comes from a unique morphism
-(`postcomp_bijective`).
+{name}`AlgebraicGeometry.algΓ` using {name}`AlgebraicGeometry.algΓAlgSpecAdjunction`. The
+classification over a separably closed field uses {name}`CommAlgCat.FiniteEtale.equivOfIsSepClosed`,
+and
+{forward (full := TauCeti.FiniteEtaleScheme.equivOfIsSepClosedFunctorCompInclIso)}`equivOfIsSepClosedFunctorCompInclIso`
+identifies the finite set it attaches to a finite étale scheme with the set of sections of that
+scheme. Thus the sections functor is fully faithful
+({forward (full := TauCeti.FiniteEtaleScheme.fullyFaithfulSections)}`fullyFaithfulSections`), and
+every function on sections comes from a unique morphism
+({forward (full := TauCeti.FiniteEtaleScheme.postcomp_bijective)}`postcomp_bijective`).
 
 ## References
 
-* The Stacks Project, *Étale morphisms*, Sections 29.36 and 58.2.
+* The Stacks Project, _Étale morphisms_, Sections 29.36 and 58.2.
 -/
 
 public section
@@ -45,29 +52,30 @@ universe u
 
 namespace TauCeti
 
-/-- The property of a scheme over `S` being finite and étale over `S`. -/
+/-- The property of a scheme over {lean}`S` being finite and étale over {lean}`S`. -/
 def finiteEtaleSchemeProperty (S : Scheme.{u}) : ObjectProperty (Over S) :=
   (@IsFinite ⊓ @Etale : MorphismProperty Scheme).overObj
 
-/-- A scheme over `S` is finite étale exactly when its structure morphism is finite and étale. -/
+/-- A scheme over {lean}`S` is finite étale exactly when its structure morphism is finite and étale.
+-/
 @[simp]
 theorem finiteEtaleSchemeProperty_iff {S : Scheme.{u}} (X : Over S) :
     finiteEtaleSchemeProperty S X ↔ IsFinite X.hom ∧ Etale X.hom :=
   (Iff.rfl)
 
-/-- The finite étale property of schemes over `S` is the object property of `Over S` induced by
-the morphism property `IsFinite ⊓ Etale`. Use it to apply Mathlib's closure results for
-`MorphismProperty.overObj`. -/
+/-- The finite étale property of schemes over {lean}`S` is the object property of {lean}`Over S`
+induced by the morphism property {lean}`IsFinite ⊓ Etale`. Use it to apply Mathlib's closure results
+for {name}`MorphismProperty.overObj`. -/
 theorem finiteEtaleSchemeProperty_eq_overObj (S : Scheme.{u}) :
     finiteEtaleSchemeProperty S = (@IsFinite ⊓ @Etale : MorphismProperty Scheme).overObj :=
   (rfl)
 
-/-- If `f ≫ g` and `g` are finite étale, then so is `f`. -/
+/-- If $`f \gg g` and $`g` are finite étale, then so is $`f`. -/
 instance : (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}).HasOfPostcompProperty
     (@IsFinite ⊓ @Etale) :=
   ⟨fun f g ⟨_, _⟩ ⟨_, _⟩ ↦ ⟨IsFinite.of_comp f g, Etale.of_comp f g⟩⟩
 
-/-- Finite étale schemes over `S`, with all morphisms over `S`. -/
+/-- Finite étale schemes over {lean}`S`, with all morphisms over {lean}`S`. -/
 abbrev FiniteEtaleScheme (S : Scheme.{u}) :=
   (finiteEtaleSchemeProperty S).FullSubcategory
 
@@ -77,7 +85,7 @@ instance {S : Scheme.{u}} (X : FiniteEtaleScheme S) : IsFinite X.obj.hom := X.pr
 
 instance {S : Scheme.{u}} (X : FiniteEtaleScheme S) : Etale X.obj.hom := X.property.2
 
-/-- A morphism of finite étale schemes over `S` is finite. -/
+/-- A morphism of finite étale schemes over {lean}`S` is finite. -/
 instance isFinite_hom_left {S : Scheme.{u}} {X Y : FiniteEtaleScheme S} (f : X ⟶ Y) :
     IsFinite f.hom.left := by
   have : IsFinite (f.hom.left ≫ Y.obj.hom) := by
@@ -85,7 +93,7 @@ instance isFinite_hom_left {S : Scheme.{u}} {X Y : FiniteEtaleScheme S} (f : X �
     infer_instance
   exact IsFinite.of_comp f.hom.left Y.obj.hom
 
-/-- A morphism of finite étale schemes over `S` is étale. -/
+/-- A morphism of finite étale schemes over {lean}`S` is étale. -/
 instance etale_hom_left {S : Scheme.{u}} {X Y : FiniteEtaleScheme S} (f : X ⟶ Y) :
     Etale f.hom.left := by
   have : Etale (f.hom.left ≫ Y.obj.hom) := by
@@ -93,13 +101,13 @@ instance etale_hom_left {S : Scheme.{u}} {X Y : FiniteEtaleScheme S} (f : X ⟶ 
     infer_instance
   exact Etale.of_comp f.hom.left Y.obj.hom
 
-/-- Bundle a finite étale object over `S`. Keeping `X` itself as the underlying object lets
-instance synthesis recover structures such as `MonObj X`. -/
+/-- Bundle a finite étale object over {lean}`S`. Keeping {lean}`X` itself as the underlying object
+lets instance synthesis recover structures such as {lean}`MonObj X`. -/
 abbrev ofOver {S : Scheme.{u}} (X : Over S) [IsFinite X.hom] [Etale X.hom] :
     FiniteEtaleScheme S :=
   ⟨X, (finiteEtaleSchemeProperty_iff X).mpr ⟨inferInstance, inferInstance⟩⟩
 
-/-- Bundling an object over `S` leaves the object unchanged. -/
+/-- Bundling an object over {lean}`S` leaves the object unchanged. -/
 @[simp]
 theorem ofOver_obj {S : Scheme.{u}} (X : Over S) [IsFinite X.hom] [Etale X.hom] :
     (ofOver X).obj = X :=
@@ -112,7 +120,7 @@ theorem ofOver_obj {S : Scheme.{u}} (X : Over S) [IsFinite X.hom] [Etale X.hom] 
     · exact ‹IsFinite f›
     · exact ‹Etale f›⟩
 
-/-- The underlying object over `S` of `ofHom f` is `Over.mk f`. -/
+/-- The underlying object over {lean}`S` of {lean}`ofHom f` is {lean}`Over.mk f`. -/
 @[simp]
 theorem ofHom_obj {S X : Scheme.{u}} (f : X ⟶ S) [IsFinite f] [Etale f] :
     (ofHom f).obj = Over.mk f :=
@@ -138,7 +146,7 @@ noncomputable def spec : (CommAlgCat.FiniteEtale.{u} R)ᵒᵖ ⥤ FiniteEtaleSch
           (RingHom.etale_algebraMap.mpr inferInstance)
       exact ⟨hf, he⟩
 
-/-- Forgetting the finite étale properties of `spec` gives Mathlib's algebraic spectrum
+/-- Forgetting the finite étale properties of {name}`spec` gives Mathlib's algebraic spectrum
 functor, on both objects and morphisms. -/
 @[simp]
 theorem spec_comp_ι :
@@ -153,16 +161,18 @@ theorem spec_obj_obj (A : (CommAlgCat.FiniteEtale.{u} R)ᵒᵖ) :
     ((spec R).obj A).obj = (algSpec R).obj (op A.unop.obj) :=
   (rfl)
 
-/-- The scheme over `Spec R` underlying the finite étale spectrum of `A` is `Spec A`, with the
-spectrum of the algebra map as structure morphism: `TauCeti.AlgebraicGeometry.algSpecObjIsoOverMk`
-transported along `spec_obj_obj`. Since `spec` is not exposed, that transport is not definitional
-outside this file, so later files use this isomorphism instead. -/
+/-- The scheme over {lean}`Spec R` underlying the finite étale spectrum of {lean}`A` is
+$`\operatorname{Spec} A`, with the spectrum of the algebra map as structure morphism:
+{name}`TauCeti.AlgebraicGeometry.algSpecObjIsoOverMk` transported along {name}`spec_obj_obj`. Since
+{name}`spec` is not exposed, that transport is not definitional outside this file, so later files
+use this isomorphism instead. -/
 noncomputable def specObjObjIso (A : CommAlgCat.FiniteEtale.{u} R) :
     ((spec R).obj (op A)).obj ≅ Over.mk (Spec.algebraMap R A.obj) :=
   eqToIso (spec_obj_obj R (op A)) ≪≫ TauCeti.AlgebraicGeometry.algSpecObjIsoOverMk A.obj
 
-/-- The underlying scheme morphism of `specObjObjIso R A` is the identity of `Spec A`, stated as
-the `eqToHom` of `spec_obj_obj` since `spec` is not exposed to statements. -/
+/-- The underlying scheme morphism of {lean}`specObjObjIso R A` is the identity of
+$`\operatorname{Spec} A`, stated as the {name}`eqToHom` of {name}`spec_obj_obj` since {name}`spec`
+is not exposed to statements. -/
 @[simp]
 theorem specObjObjIso_hom_left (A : CommAlgCat.FiniteEtale.{u} R) :
     (specObjObjIso R A).hom.left = eqToHom (congrArg Comma.left (spec_obj_obj R (op A))) := by
@@ -172,8 +182,9 @@ theorem specObjObjIso_hom_left (A : CommAlgCat.FiniteEtale.{u} R) :
   -- the target of the `eqToHom`.
   exact Category.comp_id _
 
-/-- The underlying scheme morphism of the inverse of `specObjObjIso R A` is the identity of
-`Spec A`, stated as the `eqToHom` of `spec_obj_obj` since `spec` is not exposed to statements. -/
+/-- The underlying scheme morphism of the inverse of {lean}`specObjObjIso R A` is the identity of
+$`\operatorname{Spec} A`, stated as the {name}`eqToHom` of {name}`spec_obj_obj` since {name}`spec`
+is not exposed to statements. -/
 @[simp]
 theorem specObjObjIso_inv_left (A : CommAlgCat.FiniteEtale.{u} R) :
     (specObjObjIso R A).inv.left = eqToHom (congrArg Comma.left (spec_obj_obj R (op A))).symm := by
@@ -183,8 +194,8 @@ theorem specObjObjIso_inv_left (A : CommAlgCat.FiniteEtale.{u} R) :
   -- the source of the `eqToHom`.
   exact Category.id_comp _
 
-/-- Under `specObjObjIso`, the finite étale spectrum of a morphism `f : A ⟶ B` of finite étale
-`R`-algebras is `Spec f`. -/
+/-- Under {name}`specObjObjIso`, the finite étale spectrum of a morphism $`f : A \longrightarrow B`
+of finite étale {lean}`R`-algebras is $`\operatorname{Spec} f`. -/
 @[reassoc]
 theorem spec_map_hom_comp_specObjObjIso_hom {A B : CommAlgCat.FiniteEtale.{u} R} (f : A ⟶ B) :
     ((spec R).map f.op).hom ≫ (specObjObjIso R A).hom =
@@ -230,7 +241,7 @@ instance : (spec R).IsEquivalence where
   full := ObjectProperty.instFullFullSubcategoryLift _ _ _
 
 /-- Finite étale algebras over a commutative ring are anti-equivalent to finite étale schemes
-over its spectrum. The forward functor is `spec`. -/
+over its spectrum. The forward functor is {name}`spec`. -/
 noncomputable def finiteEtaleCommAlgCatOpEquivFiniteEtaleScheme :
     (CommAlgCat.FiniteEtale.{u} R)ᵒᵖ ≌ FiniteEtaleScheme (Spec R) :=
   (spec R).asEquivalence
@@ -241,9 +252,11 @@ theorem finiteEtaleCommAlgCatOpEquivFiniteEtaleScheme_functor :
     (finiteEtaleCommAlgCatOpEquivFiniteEtaleScheme R).functor = spec R :=
   (rfl)
 
-/-- After forgetting finiteness and étaleness, the inverse coordinate-algebra functor is
-naturally isomorphic to Mathlib's global-sections functor `algΓ`. The components identify
-coordinate algebras, and `.hom.naturality` identifies pullback on every morphism. -/
+/-- After forgetting finiteness and étaleness, the inverse coordinate-algebra functor is naturally
+isomorphic to Mathlib's global-sections functor {name}`algΓ`. The components identify coordinate
+algebras, and
+{forward_lean}`(TauCeti.FiniteEtaleScheme.finiteEtaleCommAlgCatOpEquivFiniteEtaleSchemeInverseCompInclusionIso R).hom.naturality`
+identifies pullback on every morphism. -/
 noncomputable def finiteEtaleCommAlgCatOpEquivFiniteEtaleSchemeInverseCompInclusionIso :
     (finiteEtaleCommAlgCatOpEquivFiniteEtaleScheme R).inverse ⋙ (CommAlgCat.finiteEtale R).ι.op ≅
       (finiteEtaleSchemeProperty (Spec R)).ι ⋙ algΓ R :=
@@ -262,10 +275,11 @@ noncomputable def equivOfIsSepClosed (K : Type u) [Field K] [IsSepClosed K] :
   (finiteEtaleCommAlgCatOpEquivFiniteEtaleScheme (.of K)).symm.trans
     (CommAlgCat.FiniteEtale.equivOfIsSepClosed K)
 
-/-- The finite-set classification takes the finite prime spectrum of the coordinate algebra.
-Its object and map computations are those of Mathlib's `finiteSpec`; the coordinate algebra
-and its pullback are identified with global sections by
-`finiteEtaleCommAlgCatOpEquivFiniteEtaleSchemeInverseCompInclusionIso`. -/
+/-- The finite-set classification takes the finite prime spectrum of the coordinate algebra. Its
+object and map computations are those of Mathlib's
+{name (full := CommAlgCat.FiniteEtale.finiteSpec)}`finiteSpec`; the coordinate algebra and its
+pullback are identified with global sections by
+{name}`finiteEtaleCommAlgCatOpEquivFiniteEtaleSchemeInverseCompInclusionIso`. -/
 @[simp]
 theorem equivOfIsSepClosed_functor (K : Type u) [Field K] [IsSepClosed K] :
     (equivOfIsSepClosed K).functor =
@@ -293,17 +307,18 @@ noncomputable def equivOfIsSepClosedFunctorIsoFiber (K : Type u) [Field K] [IsSe
   eqToIso (equivOfIsSepClosed_functor K) ≪≫
     Functor.isoWhiskerLeft _ (CommAlgCat.FiniteEtale.fiberIsoFiniteSpec K).symm
 
-/-- Over a separably closed field `K`, the finite set that `equivOfIsSepClosed` attaches to the
-terminal finite étale scheme `Spec K` is a single point, since the equivalence preserves
-terminal objects. -/
+/-- Over a separably closed field {lean}`K`, the finite set that {name}`equivOfIsSepClosed` attaches
+to the terminal finite étale scheme $`\operatorname{Spec} K` is a single point, since the
+equivalence preserves terminal objects. -/
 noncomputable instance uniqueEquivOfIsSepClosedFunctorObjOfHomId (K : Type u) [Field K]
     [IsSepClosed K] :
     Unique ((equivOfIsSepClosed K).functor.obj (ofHom (𝟙 (Spec (.of K))))) :=
   Limits.Concrete.uniqueOfTerminalOfPreserves _
     ((isTerminalOfHomId _).isTerminalObj (equivOfIsSepClosed K).functor _)
 
-/-- Over a separably closed field `K`, the finite set attached to a finite étale scheme by
-`equivOfIsSepClosed` is naturally its set of sections, that is, of its `K`-rational points. -/
+/-- Over a separably closed field {lean}`K`, the finite set attached to a finite étale scheme by
+{name}`equivOfIsSepClosed` is naturally its set of sections, that is, of its {lean}`K`-rational
+points. -/
 noncomputable def equivOfIsSepClosedFunctorCompInclIso (K : Type u) [Field K] [IsSepClosed K] :
     (equivOfIsSepClosed K).functor ⋙ FintypeCat.incl ≅
       (finiteEtaleSchemeProperty (Spec (.of K))).ι ⋙ coyoneda.obj (op (Over.mk (𝟙 _))) :=
@@ -333,9 +348,10 @@ noncomputable def equivOfIsSepClosedFunctorCompInclIso (K : Type u) [Field K] [I
     rw [← FintypeCat.comp_apply, ← Functor.map_comp, ← Category.assoc, ObjectProperty.homMk_comp,
       ObjectProperty.homMk_eta])
 
-/-- A section `g` of a finite étale scheme `Y` over a separably closed field `K` corresponds to
-the image under `(equivOfIsSepClosed K).functor` of `g` of the unique point attached to `Spec K`.
-The point `a` is arbitrary, since that finite set has exactly one element. -/
+/-- A section {lean}`g` of a finite étale scheme {lean}`Y` over a separably closed field {lean}`K`
+corresponds to the image under {lean}`(equivOfIsSepClosed K).functor` of {lean}`g` of the unique
+point attached to $`\operatorname{Spec} K`. The point {lean}`a` is arbitrary, since that finite set
+has exactly one element. -/
 theorem equivOfIsSepClosedFunctorCompInclIso_inv_app_apply (K : Type u) [Field K]
     [IsSepClosed K] (Y : FiniteEtaleScheme (Spec (.of K))) (g : Over.mk (𝟙 _) ⟶ Y.obj)
     (a : (equivOfIsSepClosed K).functor.obj (ofHom (𝟙 (Spec (.of K))))) :
@@ -346,8 +362,9 @@ theorem equivOfIsSepClosedFunctorCompInclIso_inv_app_apply (K : Type u) [Field K
   rw [Subsingleton.elim a default]
   rfl
 
-/-- A point `y` of the finite set attached to a finite étale scheme `Y` over a separably closed
-field `K` corresponds to the section preimage of the map from the one-point set picking `y`. -/
+/-- A point {lean}`y` of the finite set attached to a finite étale scheme {lean}`Y` over a separably
+closed field {lean}`K` corresponds to the section preimage of the map from the one-point set picking
+{lean}`y`. -/
 theorem equivOfIsSepClosedFunctorCompInclIso_hom_app_apply (K : Type u) [Field K]
     [IsSepClosed K] (Y : FiniteEtaleScheme (Spec (.of K)))
     (y : (equivOfIsSepClosed K).functor.obj Y) :

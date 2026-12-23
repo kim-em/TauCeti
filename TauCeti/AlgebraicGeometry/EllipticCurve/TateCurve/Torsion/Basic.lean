@@ -10,29 +10,31 @@ public import TauCeti.Algebra.Module.Torsion.Snake
 public import TauCeti.RingTheory.RootsOfUnity.Basic
 import Mathlib.Analysis.Normed.Ring.Finite
 
+set_option doc.verso true
+
 /-!
 # The torsion exact sequence of a Tate curve
 
-The uniformization of `E_q` gives the exact sequence
-`0 → ℤ → Lˣ → E_q(L) → 0`, with the first map sending `a` to `q^a`.
-For `n ≠ 0`, applying multiplication by `n` gives
+The uniformization of $`E_q` gives the exact sequence
+$`0 \to \mathbb{Z} \to L^x \to E_q(L) \to 0`, with the first map sending $`a` to $`q^a`.
+For $`n \ne 0`, applying multiplication by $`n` gives
 
-`0 → μ_n(L) → E_q(L)[n] → ℤ/nℤ → Lˣ/(Lˣ)^n`.
+$`0 \to \mu_n(L) \to E_q(L)[n] \to \mathbb{Z}/n\mathbb{Z} \to L^\times/(L^\times)^n`.
 
-Here `ℤ/nℤ` and the power-class group use Mathlib's `QuotSMulTop`.
-The exponent map sends the point represented by `u`, with `u^n = q^a`, to the class of `a`.
-Its kernel is precisely the image of the roots of unity. It is surjective when `q` has an
-`n`-th root in `L`; no closure or characteristic hypothesis is needed for these statements.
+Here $`\mathbb{Z}/n\mathbb{Z}` and the power-class group use Mathlib's {name}`QuotSMulTop`.
+The exponent map sends the point represented by $`u`, with $`u^n = q^a`, to the class of $`a`.
+Its kernel is precisely the image of the roots of unity. It is surjective when $`q` has an
+$`n`-th root in $`L`; no closure or characteristic hypothesis is needed for these statements.
 A chosen root gives a division point which, together with the roots of unity, generates all
-`n`-torsion, with the division-point coefficient prescribed by any exponent representative.
-The exponent map is compatible with continuous `K`-algebra maps between complete normed
-extensions, so continuous `K`-automorphisms of such extensions preserve exponent classes.
+$`n`-torsion, with the division-point coefficient prescribed by any exponent representative.
+The exponent map is compatible with continuous $`K`-algebra maps between complete normed
+extensions, so continuous $`K`-automorphisms of such extensions preserve exponent classes.
 This is the finite-level description used to compute the Tate-module action at multiplicative
 reduction.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3 and V.6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3 and V.6.
 -/
 
 public section
@@ -45,7 +47,7 @@ section Algebraic
 
 variable {K : Type*} [CommRing K] (L : Type*) [CommRing L] [Algebra K L] (q : Kˣ)
 
-/-- The period homomorphism sends an integer exponent `a` to the unit `q^a`. -/
+/-- The period homomorphism sends an integer exponent $`a` to the unit $`q^a`. -/
 def tatePeriodHom : ℤ →ₗ[ℤ] Additive Lˣ :=
   (zmultiplesHom (Additive Lˣ)
     (Additive.ofMul (Units.map (algebraMap K L : K →* L) q))).toIntLinearMap
@@ -57,7 +59,7 @@ theorem tatePeriodHom_apply (a : ℤ) :
       Additive.ofMul (Units.map (algebraMap K L : K →* L) q ^ a) := by
   simp [tatePeriodHom, ← ofMul_zpow]
 
-/-- The map from exponent classes to power classes sends `[a]` to `[q^a]`. -/
+/-- The map from exponent classes to power classes sends $`[a]` to $`[q^a]`. -/
 noncomputable def tatePeriodClass (n : ℕ) : QuotSMulTop (n : ℤ) ℤ →ₗ[ℤ]
     QuotSMulTop (n : ℤ) (Additive Lˣ) :=
   QuotSMulTop.map (n : ℤ) (tatePeriodHom L q)
@@ -126,8 +128,8 @@ theorem tateUnitHom_surjective : Surjective (tateUnitHom L q hq) := by
 
 variable (n : ℕ)
 
-/-- The exponent of a Tate-curve torsion point, modulo `n`: if `u^n = q^a`, the point
-represented by `u` maps to `[a] ∈ ℤ/nℤ`. -/
+/-- The exponent of a Tate-curve torsion point, modulo {lean}`n`: if $`u^n = q^a`, the point
+represented by $`u` maps to $`[a] \in \mathbb{Z}/n\mathbb{Z}`. -/
 noncomputable def tateTorsionExponent :
     Submodule.torsionBy ℤ (((tateCurveAt q hq)⁄L).toAffine.Point) (n : ℤ) →ₗ[ℤ]
       QuotSMulTop (n : ℤ) ℤ :=
@@ -150,8 +152,8 @@ open scoped AddSubgroup
 
 variable {L}
 
-/-- A chosen `n`-th root of the Tate parameter gives an `n`-torsion point whose exponent class
-is one. The root is part of the data; no splitting of the torsion sequence is chosen. -/
+/-- A chosen {lean}`n`-th root of the Tate parameter gives an {lean}`n`-torsion point whose exponent
+class is one. The root is part of the data; no splitting of the torsion sequence is chosen. -/
 noncomputable def tateDivisionPoint (u : Lˣ)
     (hu : u ^ n = Units.map (algebraMap K L : K →* L) q) :
     (((tateCurveAt q hq)⁄L).toAffine.Point)[(n : ℤ)] :=
@@ -184,14 +186,14 @@ noncomputable def tateRootsOfUnityHom : Additive (rootsOfUnity n L) →+
   (torsionByMap (n : ℤ) (tateUnitHom L q hq).toIntLinearMap).toAddMonoidHom.comp
     (torsionByUnitsEquivRootsOfUnity n).symm.toAddMonoidHom
 
-/-- The roots-of-unity inclusion sends `ζ` to the point with parameter `ζ`. -/
+/-- The roots-of-unity inclusion sends {lean}`ζ` to the point with parameter {lean}`ζ`. -/
 @[simp]
 theorem coe_tateRootsOfUnityHom (ζ : Additive (rootsOfUnity n L)) :
     (tateRootsOfUnityHom L q hq n ζ : ((tateCurveAt q hq)⁄L).toAffine.Point) =
       tateUnitHom L q hq (.ofMul (ζ.toMul : Lˣ)) := by
   simp [tateRootsOfUnityHom]
 
-/-- For `n ≠ 0`, roots of unity inject into the `n`-torsion of the Tate curve. -/
+/-- For $`n \ne 0`, roots of unity inject into the {lean}`n`-torsion of the Tate curve. -/
 theorem tateRootsOfUnityHom_injective (hn : n ≠ 0) :
     Injective (tateRootsOfUnityHom L q hq n) := by
   apply (injective_iff_map_eq_zero _).mpr
@@ -226,8 +228,8 @@ theorem tateTorsionExponent_tateRootsOfUnityHom (ζ : Additive (rootsOfUnity n L
   (exact_tateRootsOfUnityHom_tateTorsionExponent L q hq n).apply_apply_eq_zero ζ
 
 open scoped AddSubgroup in
-/-- Two torsion points whose exponents differ by a factor `a` differ by a root-of-unity
-point after subtracting `a` times the second point. -/
+/-- Two torsion points whose exponents differ by a factor {lean}`a` differ by a root-of-unity
+point after subtracting {lean}`a` times the second point. -/
 theorem exists_tateRootsOfUnityHom_add_zsmul
     (P Q : (((tateCurveAt q hq)⁄L).toAffine.Point)[(n : ℤ)])
     (a : ℤ) (ha : tateTorsionExponent L q hq n P = a • tateTorsionExponent L q hq n Q) :
@@ -238,8 +240,8 @@ theorem exists_tateRootsOfUnityHom_add_zsmul
   exact ⟨ζ, sub_eq_iff_eq_add.mp hζ.symm⟩
 
 open scoped AddSubgroup in
-/-- For any representative `a` of its exponent, a Tate torsion point is a root-of-unity
-point plus `a` times the chosen division point. -/
+/-- For any representative {lean}`a` of its exponent, a Tate torsion point is a root-of-unity
+point plus {lean}`a` times the chosen division point. -/
 theorem exists_tateRootsOfUnityHom_add_zsmul_tateDivisionPoint
     (u : Lˣ) (hu : u ^ n = Units.map (algebraMap K L : K →* L) q)
     (P : (((tateCurveAt q hq)⁄L).toAffine.Point)[(n : ℤ)])
@@ -250,13 +252,14 @@ theorem exists_tateRootsOfUnityHom_add_zsmul_tateDivisionPoint
     (by simpa using ha)
 
 /-- Exponent classes arising from Tate torsion are exactly those whose period power is an
-`n`-th power. This retains the rational obstruction when the field lacks a root of `q`. -/
+{lean}`n`-th power. This retains the rational obstruction when the field lacks a root of {lean}`q`.
+-/
 theorem exact_tateTorsionExponent_tatePeriodClass :
     Exact (tateTorsionExponent L q hq n) (tatePeriodClass L q n) :=
   exact_torsionByδ_quotSMulTop_map (exact_tatePeriodHom_tateUnitHom L q hq)
     (tatePeriodHom_injective L q hq) (tateUnitHom_surjective L q hq)
 
-/-- If `q` has an `n`-th root in the extension, every exponent class occurs. -/
+/-- If {lean}`q` has an {lean}`n`-th root in the extension, every exponent class occurs. -/
 theorem tateTorsionExponent_surjective
     (u : Lˣ) (hu : u ^ n = Units.map (algebraMap K L : K →* L) q) :
     Surjective (tateTorsionExponent L q hq n) := by
@@ -270,7 +273,7 @@ theorem tateTorsionExponent_surjective
   simpa using Submodule.smul_mem_pointwise_smul
     (Additive.ofMul (u ^ a)) (n : ℤ) (⊤ : Submodule ℤ (Additive Lˣ)) trivial
 
-/-- The exponent map is onto exactly when the period has an `n`-th root in the extension. -/
+/-- The exponent map is onto exactly when the period has an {lean}`n`-th root in the extension. -/
 theorem tateTorsionExponent_surjective_iff :
     Surjective (tateTorsionExponent L q hq n) ↔
       ∃ u : Lˣ, u ^ n = Units.map (algebraMap K L : K →* L) q := by
@@ -312,7 +315,7 @@ theorem torsionByMap_tateRootsOfUnityHom (ζ : rootsOfUnity n L) :
   simp only [Units.coe_map, restrictRootsOfUnity_coe_apply, AlgHom.coe_toMonoidHom]
 
 /-- The exponent class is unchanged by a continuous map of complete normed extensions.
-In particular, continuous `K`-automorphisms of a complete normed extension preserve exponent
+In particular, continuous {lean}`K`-automorphisms of a complete normed extension preserve exponent
 classes. -/
 theorem tateTorsionExponent_torsionByMap
     (P : Submodule.torsionBy ℤ (((tateCurveAt q hq)⁄L).toAffine.Point) (n : ℤ)) :

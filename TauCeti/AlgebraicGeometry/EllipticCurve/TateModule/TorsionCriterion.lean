@@ -9,47 +9,53 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.GoodReduction
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.PotentialGoodReduction
 -- Proof-only: a natural number nonzero in `𝓀[K]` is nonzero in `K`.
 import TauCeti.NumberTheory.LocalField.NatCastValuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good reduction from unramified torsion at potential good reduction
 
-Let `K` be a nonarchimedean local field with residue field `k`, and let `W` be an elliptic curve
-over `K` given by a minimal equation, with potential good reduction. This file proves the
-finite-level form of the criterion of Néron, Ogg and Shafarevich (Serre–Tate; compare Silverman
-AEC VII.7.1 and VII.7.3): for an integer `N ≥ 3` prime to the characteristic of `k`, the curve has
-good reduction exactly when the inertia subgroup `I_K` of `Gal(K^{alg}/K)` fixes every point of
-`E(K^{alg})[N]`, equivalently when the division field `K(E[N])` is unramified over `K`.
+Let $`K` be a nonarchimedean local field with residue field $`k`, and let $`W` be an elliptic curve
+over $`K` given by a minimal equation, with potential good reduction. This file proves the
+finite-level form of the criterion of Néron, Ogg and Shafarevich (Serre–Tate; compare Silverman AEC
+VII.7.1 and VII.7.3): for an integer $`N \ge 3` prime to the characteristic of $`k`, the curve has
+good reduction exactly when the inertia subgroup $`I_K` of $`\operatorname{Gal}(K^{alg}/K)` fixes
+every point of $`E(K^{alg})[N]`, equivalently when the division field $`K(E[N])` is unramified over
+$`K`.
 
-Good reduction fixes the division points prime to `char k`
-(`WeierstrassCurve.Affine.Point.map_eq_self_of_mem_inertiaSubgroup_algebraicClosure`). For the
-converse, write `ℓ ^ k` for a divisor of `N` equal to `4` or to an odd prime, so that `ℓ ^ k ≥ 3`.
+Good reduction fixes the division points prime to $`\operatorname{char} k`
+({name}`WeierstrassCurve.Affine.Point.map_eq_self_of_mem_inertiaSubgroup_algebraicClosure`). For the
+converse, write $`\mathcal{l}^k` for a divisor of $`N` equal to $`4` or to an odd prime, so that
+$`\mathcal{l}^k \ge 3`.
 
-* At potential good reduction, `I_K` acts on `T_ℓ E` through a finite quotient
-  (`WeierstrassCurve.HasPotentialGoodReduction.finite_image_tateModuleGaloisRepresentation`).
-* An element of `I_K` fixes `E[ℓ ^ k] ⊆ E[N]`, so by Serre's lemma it acts trivially on `T_ℓ E`
-  (`WeierstrassCurve.tateModuleGaloisRepresentation_eq_one_of_finite_image`).
+* At potential good reduction, $`I_K` acts on $`T_{\mathcal{l}} E` through a finite quotient
+  ({name}`WeierstrassCurve.HasPotentialGoodReduction.finite_image_tateModuleGaloisRepresentation`).
+* An element of $`I_K` fixes $`E[\mathcal{l}^k] \subseteq E[N]`, so by Serre's lemma it acts
+  trivially on $`T_{\mathcal{l}} E`
+  ({name}`WeierstrassCurve.tateModuleGaloisRepresentation_eq_one_of_finite_image`).
 * An unramified Tate module forces good reduction
-  (`hasGoodReduction_of_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one`).
+  ({name (full := WeierstrassCurve.hasGoodReduction_of_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one)}`hasGoodReduction_of_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one`).
 
 The hypothesis of potential good reduction cannot be dropped, since a curve with multiplicative
-reduction can have unramified `N`-torsion. For instance the curve 11a1 has split multiplicative
-reduction at `11` with minimal discriminant of valuation `5`, so its Tate parameter is a fifth
-power up to an unramified unit and its `5`-torsion is unramified at `11`.
+reduction can have unramified $`N`-torsion. For instance the curve 11a1 has split multiplicative
+reduction at $`11` with minimal discriminant of valuation $`5`, so its Tate parameter is a fifth
+power up to an unramified unit and its $`5`-torsion is unramified at $`11`.
 
 ## Main results
 
-* `WeierstrassCurve.HasPotentialGoodReduction.hasGoodReduction_of_forall_mem_inertiaSubgroup`: at
-  potential good reduction, if `I_K` fixes `E(K^{alg})[N]` for some `N ≥ 3` prime to `char k`,
-  then `W` has good reduction.
-* `WeierstrassCurve.HasPotentialGoodReduction.hasGoodReduction_iff_forall_mem_inertiaSubgroup`:
-  at potential good reduction, `W` has good reduction exactly when `I_K` fixes `E(K^{alg})[N]`.
-* `WeierstrassCurve.HasPotentialGoodReduction.hasGoodReduction_iff_isUnramified_divisionField`:
-  at potential good reduction, `W` has good reduction exactly when `K(E[N])/K` is unramified.
+* {forward}`WeierstrassCurve.HasPotentialGoodReduction.hasGoodReduction_of_forall_mem_inertiaSubgroup`:
+  at potential good reduction, if $`I_K` fixes $`E(K^{alg})[N]` for some $`N \ge 3` prime to
+  $`\operatorname{char} k`, then $`W` has good reduction.
+* {forward}`WeierstrassCurve.HasPotentialGoodReduction.hasGoodReduction_iff_forall_mem_inertiaSubgroup`:
+  at potential good reduction, $`W` has good reduction exactly when $`I_K` fixes $`E(K^{alg})[N]`.
+* {forward}`WeierstrassCurve.HasPotentialGoodReduction.hasGoodReduction_iff_isUnramified_divisionField`:
+  at potential good reduction, $`W` has good reduction exactly when $`K(E[N])/K` is unramified.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.7.1 and VII.7.3.
-* J.-P. Serre and J. Tate, *Good reduction of abelian varieties*, Ann. of Math. 88 (1968),
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.7.1 and VII.7.3.
+* J.-P. Serre and J. Tate, _Good reduction of abelian varieties_, Ann. of Math. 88 (1968),
   492–517.
 -/
 
@@ -65,11 +71,11 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 namespace HasPotentialGoodReduction
 
 open scoped Classical in
-/-- **Unramified torsion forces good reduction at potential good reduction** (Néron, Ogg,
-Shafarevich; Serre–Tate). Let `W` be an elliptic curve over a nonarchimedean local field `K`,
-given by a minimal equation, with potential good reduction. If the inertia subgroup of
-`Gal(K^{alg}/K)` fixes every point of `E(K^{alg})[N]`, for an integer `N ≥ 3` that is nonzero in
-the residue field of `K`, then `W` has good reduction. -/
+/-- *Unramified torsion forces good reduction at potential good reduction* (Néron, Ogg, Shafarevich;
+Serre–Tate). Let {lean}`W` be an elliptic curve over a nonarchimedean local field {lean}`K`, given
+by a minimal equation, with potential good reduction. If the inertia subgroup of
+$`\operatorname{Gal}(K^{alg}/K)` fixes every point of $`E(K^{alg})[N]`, for an integer $`N \ge 3`
+that is nonzero in the residue field of {lean}`K`, then {lean}`W` has good reduction. -/
 theorem hasGoodReduction_of_forall_mem_inertiaSubgroup (h : W.HasPotentialGoodReduction 𝒪[K])
     {N : ℕ} (hN : 3 ≤ N) (hNk : (N : 𝓀[K]) ≠ 0)
     (hfix : ∀ σ ∈ inertiaSubgroup K, ∀ P : (W⁄(AlgebraicClosure K)).toAffine.Point,
@@ -101,11 +107,11 @@ theorem hasGoodReduction_of_forall_mem_inertiaSubgroup (h : W.HasPotentialGoodRe
   rw [mul_comm, mul_nsmul', hP, nsmul_zero]
 
 open scoped Classical in
-/-- **The criterion of Néron, Ogg and Shafarevich with finite coefficients** (Serre–Tate). Let
-`W` be an elliptic curve over a nonarchimedean local field `K`, given by a minimal equation, with
-potential good reduction, and let `N ≥ 3` be an integer that is nonzero in the residue field of
-`K`. Then `W` has good reduction exactly when the inertia subgroup of `Gal(K^{alg}/K)` fixes every
-point of `E(K^{alg})[N]`. -/
+/-- *The criterion of Néron, Ogg and Shafarevich with finite coefficients* (Serre–Tate). Let
+{lean}`W` be an elliptic curve over a nonarchimedean local field {lean}`K`, given by a minimal
+equation, with potential good reduction, and let $`N \ge 3` be an integer that is nonzero in the
+residue field of {lean}`K`. Then {lean}`W` has good reduction exactly when the inertia subgroup of
+$`\operatorname{Gal}(K^{alg}/K)` fixes every point of $`E(K^{alg})[N]`. -/
 theorem hasGoodReduction_iff_forall_mem_inertiaSubgroup (h : W.HasPotentialGoodReduction 𝒪[K])
     {N : ℕ} (hN : 3 ≤ N) (hNk : (N : 𝓀[K]) ≠ 0) :
     W.HasGoodReduction 𝒪[K] ↔
@@ -117,12 +123,12 @@ theorem hasGoodReduction_iff_forall_mem_inertiaSubgroup (h : W.HasPotentialGoodR
   exact Affine.Point.map_eq_self_of_mem_inertiaSubgroup_algebraicClosure hNk hσ
     (by rw [hP, map_zero])
 
-/-- **Good reduction is an unramified `N`-division field** at potential good reduction
-(Serre–Tate). Let `W` be an elliptic curve over a nonarchimedean local field `K`, given by a
-minimal equation, with potential good reduction, and let `N ≥ 3` be an integer that is nonzero in
-the residue field of `K`. Then `W` has good reduction exactly when the `N`-division field
-`K(E[N])` is unramified over `K`, for every structure of nonarchimedean local field on it
-compatible with `K`. -/
+/-- *Good reduction is an unramified {lean}`N`-division field* at potential good reduction
+(Serre–Tate). Let {lean}`W` be an elliptic curve over a nonarchimedean local field {lean}`K`, given
+by a minimal equation, with potential good reduction, and let $`N \ge 3` be an integer that is
+nonzero in the residue field of {lean}`K`. Then {lean}`W` has good reduction exactly when the
+{lean}`N`-division field $`K(E[N])` is unramified over {lean}`K`, for every structure of
+nonarchimedean local field on it compatible with {lean}`K`. -/
 theorem hasGoodReduction_iff_isUnramified_divisionField (h : W.HasPotentialGoodReduction 𝒪[K])
     {N : ℕ} (hN : 3 ≤ N) (hNk : (N : 𝓀[K]) ≠ 0) [ValuativeRel (W.divisionField N)]
     [TopologicalSpace (W.divisionField N)] [IsNonarchimedeanLocalField (W.divisionField N)]

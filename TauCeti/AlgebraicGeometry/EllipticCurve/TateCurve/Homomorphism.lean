@@ -10,39 +10,45 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Line
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Line
 import TauCeti.Analysis.Normed.Field.ZPowers
 import TauCeti.Algebra.Group.MapMulMulEqOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate uniformisation is a group homomorphism
 
-Let `K` be a complete non-archimedean normed field and `q ∈ Kˣ` with `‖q‖ < 1`. This file proves
-that the Tate uniformisation `Kˣ / q^ℤ → E_q(K)` sends products of parameters to sums of points
-(`TauCeti.tateUniformization_mul`), and bundles it as an injective homomorphism out of
-`Additive (Kˣ / q^ℤ)`. The same holds over every complete normed extension `L` of `K`, for the
-map `Lˣ / q^ℤ → E_q(L)`.
+Let $`K` be a complete non-archimedean normed field and $`q \in K^x` with $`\|q\| < 1`. This file
+proves that the Tate uniformisation $`K^x / q^{\mathbb{Z}} \to E_q(K)` sends products of parameters
+to sums of points ({forward}`TauCeti.tateUniformization_mul`), and bundles it as an injective
+homomorphism out of $`\operatorname{Additive}(K^x / q^{\mathbb{Z}})`. The same holds over every
+complete normed extension $`L` of $`K`, for the map $`L^x / q^{\mathbb{Z}} \to E_q(L)`.
 
-Let `P` denote the uniformisation. For classes `x, y` such that `x`, `y` and `(x y)⁻¹` are
-pairwise distinct and different from `1`, there is a line `Y = μ X + ν` through `P x`, `P y` and
-`P (x y)⁻¹` (`TauCeti.exists_tateQuotientCoordinates_snd_eq_iff`), and the three points have
-pairwise distinct first coordinates (`TauCeti.tateQuotientCoordinates_fst_eq_iff`). So the three
-points sum to zero (`WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero`).
+Let $`P` denote the uniformisation. For classes $`x, y` such that $`x`, $`y` and $`(x y)^{-1}` are
+pairwise distinct and different from $`1`, there is a line $`Y = \mu X + \nu` through $`P(x)`,
+$`P(y)` and $`P (x y)^{-1}` ({name}`TauCeti.exists_tateQuotientCoordinates_snd_eq_iff`), and the
+three points have pairwise distinct first coordinates
+({name}`TauCeti.tateQuotientCoordinates_fst_eq_iff`). So the three points sum to zero
+({name}`WeierstrassCurve.Affine.Point.some_add_some_add_some_eq_zero`).
 
-The remaining triples with product `1`, including the tangent case `x = y`, follow from this
-secant case by `TauCeti.map_mul_mul_eq_one_of_pairwise_ne`, which moves a pair into general
-position with an auxiliary parameter. This needs infinitely many squares in `Kˣ / q^ℤ`
-(`TauCeti.infinite_range_sq_quotient_zpowers`). Neither a discrete value group nor any restriction
-on the characteristic is needed.
+The remaining triples with product $`1`, including the tangent case $`x = y`, follow from this
+secant case by {name}`TauCeti.map_mul_mul_eq_one_of_pairwise_ne`, which moves a pair into general
+position with an auxiliary parameter. This needs infinitely many squares in $`K^x / q^{\mathbb{Z}}`
+({name}`TauCeti.infinite_range_sq_quotient_zpowers`). Neither a discrete value group nor any
+restriction on the characteristic is needed.
 
 ## Main results
 
-* `TauCeti.tateUniformization_mul`: the Tate uniformisation is additive.
-* `TauCeti.tateUniformizationHom`: the injective homomorphism `Additive (Kˣ / q^ℤ) →+ E_q(K)`.
-* `TauCeti.tateUniformizationBaseChange_mul`, `TauCeti.tateUniformizationBaseChangeHom`: the
-  same over a complete normed extension `L`.
+* {forward}`TauCeti.tateUniformization_mul`: the Tate uniformisation is additive.
+* {forward}`TauCeti.tateUniformizationHom`: the injective homomorphism
+  from $`\operatorname{Additive}(K^x / q^{\mathbb{Z}})` to $`E_q(K)`.
+* {forward}`TauCeti.tateUniformizationBaseChange_mul`,
+  {forward}`TauCeti.tateUniformizationBaseChangeHom`: the same over a complete normed extension
+  $`L`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
 -/
 
 public section
@@ -53,9 +59,9 @@ open WeierstrassCurve WeierstrassCurve.Affine
 
 variable {K : Type*} [NormedField K] [CompleteSpace K] [IsUltrametricDist K]
 
-/-- **The secant case.** If `x`, `y` and `z` are pairwise distinct, different from `1`, and
-`x y z = 1`, then `P x + P y + P z = 0`: the three points lie on the line through `P x` and
-`P y`. -/
+/-- *The secant case.* If {lean}`x`, {lean}`y` and {lean}`z` are pairwise distinct, different from
+$`1`, and {lean}`x * y * z = 1`, then $`P(x) + P(y) + P(z) = 0`: the three points lie on the line
+through $`P(x)` and $`P(y)`. -/
 private theorem tateUniformization_add_add_eq_zero [DecidableEq K] (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) {x y z : Kˣ ⧸ Subgroup.zpowers q} (hx : x ≠ 1) (hy : y ≠ 1)
     (hz : z ≠ 1) (hne : x ≠ y) (hxz : x ≠ z) (hyz : y ≠ z) (hxyz : x * y * z = 1) :
@@ -87,9 +93,9 @@ private theorem tateUniformization_add_add_eq_zero [DecidableEq K] (q : Kˣ)
     ((hline x hx).mpr (.inl rfl)) ((hline y hy).mpr (.inr (.inl rfl)))
     ((hline _ hz).mpr (.inr (.inr rfl)))
 
-/-- **The Tate uniformisation is additive.** For a complete non-archimedean normed field `K` and
-`q ∈ Kˣ` with `‖q‖ < 1`, the map `Kˣ / q^ℤ → E_q(K)` sends products of parameters to sums of
-points. -/
+/-- *The Tate uniformisation is additive.* For a complete non-archimedean normed field {lean}`K` and
+$`q \in K^x` with $`\|q\| < 1`, the map $`K^x / q^{\mathbb{Z}} \to E_q(K)` sends products of
+parameters to sums of points. -/
 @[simp]
 theorem tateUniformization_mul [DecidableEq K] (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     (x y : Kˣ ⧸ Subgroup.zpowers q) :
@@ -108,8 +114,8 @@ theorem tateUniformization_mul [DecidableEq K] (q : Kˣ) (hq : ‖(q : K)‖ < 1
   rw [tateUniformization_inv, ← sub_eq_add_neg, sub_eq_zero] at h
   exact h.symm
 
-/-- **The Tate uniformisation as a group homomorphism** `Kˣ / q^ℤ → E_q(K)`, written additively on
-the source. It is injective (`tateUniformizationHom_injective`). -/
+/-- *The Tate uniformisation as a group homomorphism* $`K^x / q^{\mathbb{Z}} \to E_q(K)`, written
+additively on the source. It is injective ({forward}`tateUniformizationHom_injective`). -/
 noncomputable def tateUniformizationHom [DecidableEq K] (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     Additive (Kˣ ⧸ Subgroup.zpowers q) →+ (tateCurveAt q hq).toAffine.Point where
   toFun x := tateUniformization q hq x.toMul
@@ -122,7 +128,7 @@ theorem tateUniformizationHom_apply [DecidableEq K] (q : Kˣ) (hq : ‖(q : K)�
     tateUniformizationHom q hq x = tateUniformization q hq x.toMul :=
   (rfl)
 
-/-- **The Tate uniformisation homomorphism is injective.** -/
+/-- *The Tate uniformisation homomorphism is injective.* -/
 theorem tateUniformizationHom_injective [DecidableEq K] (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     Function.Injective (tateUniformizationHom q hq) :=
   (tateUniformization_injective q hq).comp Additive.toMul.injective
@@ -134,8 +140,9 @@ section Extension
 variable (L : Type*) [NormedField L] [NormedAlgebra K L] [CompleteSpace L] [IsUltrametricDist L]
   [DecidableEq L]
 
-/-- **The Tate uniformisation over an extension is additive.** For a complete normed extension `L`
-of `K`, the map `Lˣ / q^ℤ → E_q(L)` sends products of parameters to sums of points. -/
+/-- *The Tate uniformisation over an extension is additive.* For a complete normed extension
+{lean}`L` of {lean}`K`, the map $`L^x / q^{\mathbb{Z}} \to E_q(L)` sends products of parameters to
+sums of points. -/
 @[simp]
 theorem tateUniformizationBaseChange_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     (x y : Lˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K L : K →* L) q)) :
@@ -146,9 +153,9 @@ theorem tateUniformizationBaseChange_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1)
   exact map_add (AddEquiv.cast (M := fun W : WeierstrassCurve L ↦ W.toAffine.Point)
     (baseChange_tateCurveAt L q hq).symm) _ _
 
-/-- **The Tate uniformisation over an extension as a group homomorphism** `Lˣ / q^ℤ → E_q(L)`,
-written additively on the source. It is injective
-(`tateUniformizationBaseChangeHom_injective`). -/
+/-- *The Tate uniformisation over an extension as a group homomorphism*
+$`L^x / q^{\mathbb{Z}} \to E_q(L)`, written additively on the source. It is injective
+({forward}`tateUniformizationBaseChangeHom_injective`). -/
 noncomputable def tateUniformizationBaseChangeHom (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     Additive (Lˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K L : K →* L) q)) →+
       ((tateCurveAt q hq)⁄L).toAffine.Point where
@@ -162,7 +169,7 @@ theorem tateUniformizationBaseChangeHom_apply (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     tateUniformizationBaseChangeHom L q hq x = tateUniformizationBaseChange L q hq x.toMul :=
   (rfl)
 
-/-- **The Tate uniformisation homomorphism over an extension is injective.** -/
+/-- *The Tate uniformisation homomorphism over an extension is injective.* -/
 theorem tateUniformizationBaseChangeHom_injective (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     Function.Injective (tateUniformizationBaseChangeHom L q hq) :=
   (tateUniformizationBaseChange_injective L q hq).comp Additive.toMul.injective

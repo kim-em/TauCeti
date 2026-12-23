@@ -8,32 +8,42 @@ module
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Comp
 public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Pseudofunctor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The module pseudofunctor on the affine test category
 
-The affine test category of the algebraic sites is `(CommAlgCat R)ᵒᵖ`: an algebra map `A ⟶ B` is
-the map of test objects `Spec B ⟶ Spec A`, so pseudofunctorial pullback goes from the fibre at `A`
-to the fibre at `B`. Restricting Mathlib's `CommRingCat.moduleCatExtendScalarsPseudofunctor`
-along `(CommAlgCat R)ᵒᵖᵒᵖ ⥤ CommRingCat` gives the module pseudofunctor `moduleFamily R` on this
-category. Its fibre at `A` is `ModuleCat A`, pullback along `φ : A ⟶ B` is extension of scalars
-`B ⊗_A -`, and its composition isomorphism for `A ⟶ B ⟶ D` is
-`ModuleCat.extendScalarsComp : D ⊗_A M ≅ D ⊗_B (B ⊗_A M)`, which sends `1 ⊗ m` to
-`1 ⊗ (1 ⊗ m)` (`ModuleCat.extendScalarsComp_hom_app_one_tmul`).
+The affine test category of the algebraic sites is $`(\operatorname{CommAlgCat} R)^{\mathrm{op}}`:
+an algebra map $`A \longrightarrow B` is the map of test objects
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A`, so pseudofunctorial pullback goes
+from the fibre at $`A` to the fibre at $`B`. Restricting Mathlib's
+{name}`CommRingCat.moduleCatExtendScalarsPseudofunctor` along the functor from
+$`(\operatorname{CommAlgCat} R)^{\mathrm{op}\,\mathrm{op}}` to $`\operatorname{CommRingCat}` gives
+the module pseudofunctor {forward}`TauCeti.CommAlgCat.moduleFamily` applied to $`R` on this
+category. Its fibre at $`A` is {name}`ModuleCat` of $`A`, pullback along
+$`\varphi : A \longrightarrow B` is extension of scalars $`B \otimes_A -`, and its composition
+isomorphism for $`A \longrightarrow B \longrightarrow D` is {name}`ModuleCat.extendScalarsComp`,
+$`D \otimes_A M \cong D \otimes_B (B \otimes_A M)`, which sends $`1 \otimes m` to
+$`1 \otimes (1 \otimes m)` ({name}`ModuleCat.extendScalarsComp_hom_app_one_tmul`).
 
-Restricting `TauCeti.CommRingCat.moduleCatAdjPseudofunctor` in the same way gives `moduleAdjFamily
-R`, with values in `Adj Cat`: pullback along `φ` is the adjunction between extension and restriction
-of scalars. Its left adjoints, identity and composition isomorphisms are those of `moduleFamily R`.
-This is the form used to compare descent data with coalgebras.
+Restricting {name}`TauCeti.CommRingCat.moduleCatAdjPseudofunctor` in the same way gives
+{forward}`TauCeti.CommAlgCat.moduleAdjFamily` applied to $`R`, with values in
+{forward_lean (ns := CategoryTheory.Bicategory)}`Adj Cat`: pullback along $`\varphi` is the
+adjunction between extension and restriction of scalars. Its left adjoints, identity and composition
+isomorphisms are those of {forward}`TauCeti.CommAlgCat.moduleFamily` applied to $`R`. This is the
+form used to compare descent data with coalgebras.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.moduleFamily`: the module pseudofunctor on `(CommAlgCat R)ᵒᵖ`.
-* `TauCeti.CommAlgCat.moduleAdjFamily`: its lift to adjunctions between extension and restriction
-  of scalars.
-* `TauCeti.CommAlgCat.moduleAdjFamily_comp_forget₁_mapComp'_hom_app` and its `inv` version: the
-  composition isomorphisms of `moduleAdjFamily R` at arbitrary factorizations `f ≫ g = fg` are
-  `ModuleCat.extendScalarsComp'`.
+* {forward}`TauCeti.CommAlgCat.moduleFamily`: the module pseudofunctor on
+  $`(\operatorname{CommAlgCat} R)^{\mathrm{op}}`.
+* {forward}`TauCeti.CommAlgCat.moduleAdjFamily`: its lift to adjunctions between extension and
+  restriction of scalars.
+* {forward}`TauCeti.CommAlgCat.moduleAdjFamily_comp_forget₁_mapComp'_hom_app` and its inverse
+  version: the composition isomorphisms of {forward}`TauCeti.CommAlgCat.moduleAdjFamily` applied to
+  $`R` at arbitrary factorizations $`f \gg g = fg` are {name}`ModuleCat.extendScalarsComp'`.
 -/
 
 public section
@@ -46,9 +56,9 @@ namespace TauCeti.CommAlgCat
 
 variable (R : Type u) [CommRing R]
 
-/-- The module pseudofunctor on the affine test category `(CommAlgCat R)ᵒᵖ`: the restriction of
-`CommRingCat.moduleCatExtendScalarsPseudofunctor`. Its fibre at `A` is `ModuleCat A` and pullback
-along an algebra map is extension of scalars. -/
+/-- The module pseudofunctor on the affine test category {lean}`(CommAlgCat R)ᵒᵖ`: the restriction
+of {name}`CommRingCat.moduleCatExtendScalarsPseudofunctor`. Its fibre at $`A` is {name}`ModuleCat`
+of $`A` and pullback along an algebra map is extension of scalars. -/
 -- The body is exposed so that the fibres and pullback functors are definitionally `ModuleCat A`
 -- and extension of scalars, as needed to state the lemmas below.
 @[expose]
@@ -56,9 +66,9 @@ noncomputable def moduleFamily : LocallyDiscrete ((CommAlgCat.{v} R)ᵒᵖ)ᵒ�
   ((unopUnop (CommAlgCat.{v} R) ⋙ forget₂ (CommAlgCat.{v} R) CommRingCat.{v}).toPseudofunctor).comp
     CommRingCat.moduleCatExtendScalarsPseudofunctor
 
-/-- The module pseudofunctor on `(CommAlgCat R)ᵒᵖ` with values in `Adj Cat`: the restriction of
-`TauCeti.CommRingCat.moduleCatAdjPseudofunctor`. Pullback along an algebra map is the adjunction
-between extension and restriction of scalars. -/
+/-- The module pseudofunctor on {lean}`(CommAlgCat R)ᵒᵖ` with values in {lean}`Adj Cat`: the
+restriction of {name}`TauCeti.CommRingCat.moduleCatAdjPseudofunctor`. Pullback along an algebra map
+is the adjunction between extension and restriction of scalars. -/
 -- The body is exposed for the same reason as that of `moduleFamily`.
 @[expose]
 noncomputable def moduleAdjFamily : LocallyDiscrete ((CommAlgCat.{v} R)ᵒᵖ)ᵒᵖ ⥤ᵖ Adj Cat :=
@@ -145,8 +155,8 @@ lemma moduleAdjFamily_mapComp_inv_τr {S T U : LocallyDiscrete ((CommAlgCat.{v} 
       (restrictScalarsComp f.as.unop.unop.hom.toRingHom g.as.unop.unop.hom.toRingHom)).hom :=
   rfl
 
-/-- The composition isomorphisms of `moduleAdjFamily R` at an arbitrary factorization
-`f ≫ g = fg` are `ModuleCat.extendScalarsComp'` (hom part). -/
+/-- The composition isomorphisms of {lean}`moduleAdjFamily R` at an arbitrary factorization
+$`f \gg g = fg` are {name}`ModuleCat.extendScalarsComp'` (hom part). -/
 @[simp]
 lemma moduleAdjFamily_comp_forget₁_mapComp'_hom_app
     {S T U : LocallyDiscrete ((CommAlgCat.{v} R)ᵒᵖ)ᵒᵖ} (f : S ⟶ T) (g : T ⟶ U) (fg : S ⟶ U)
@@ -159,8 +169,8 @@ lemma moduleAdjFamily_comp_forget₁_mapComp'_hom_app
   exact (congrArg (fun e ↦ e.hom.app N)
     (extendScalarsComp'_rfl f.as.unop.unop.hom.toRingHom g.as.unop.unop.hom.toRingHom)).symm
 
-/-- The composition isomorphisms of `moduleAdjFamily R` at an arbitrary factorization
-`f ≫ g = fg` are `ModuleCat.extendScalarsComp'` (inv part). -/
+/-- The composition isomorphisms of {lean}`moduleAdjFamily R` at an arbitrary factorization
+$`f \gg g = fg` are {name}`ModuleCat.extendScalarsComp'` (inv part). -/
 @[simp]
 lemma moduleAdjFamily_comp_forget₁_mapComp'_inv_app
     {S T U : LocallyDiscrete ((CommAlgCat.{v} R)ᵒᵖ)ᵒᵖ} (f : S ⟶ T) (g : T ⟶ U) (fg : S ⟶ U)

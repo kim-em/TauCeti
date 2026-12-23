@@ -9,24 +9,26 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Groupoid
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Invariants.Hartogs
 public import TauCeti.AlgebraicGeometry.Restrict
 
+set_option doc.verso true
+
 /-!
 # The smooth-or-nodal open of the Weierstrass groupoid
 
-The open `U = D(c₄) ∪ D(Δ)` of the universal cubic atlas is invariant under changes of
+The open $`U = D(c_4) \cup D(\Delta)` of the universal cubic atlas is invariant under changes of
 variables. Its inverse images under the source and target projections coincide, so both
-projections restrict to smooth surjections onto `U`. Identity arrows and inversion restrict
-as well. The boundary `Δ = 0, c₄ ≠ 0` is retained; this is not the discriminant-open atlas.
+projections restrict to smooth surjections onto $`U`. Identity arrows and inversion restrict
+as well. The boundary $`\Delta = 0, c_4 \ne 0` is retained; this is not the discriminant-open atlas.
 
 Hartogs extension also applies to this open in the arrow scheme. Thus regular functions on
 the restricted arrow scheme extend uniquely to the full arrow ring. In particular, a
-polynomial's weight-`k` transformation law can be checked after restriction to this open.
+polynomial's weight-$`k` transformation law can be checked after restriction to this open.
 This is the equivariance comparison needed when extending invariant functions across the
 cuspidal locus. No quotient stack or descent of the Hodge line is constructed here.
 
 ## References
 
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, §3.
-* P. Goerss, *Topological modular forms [after Hopkins, Miller, and Lurie]*, §3.1.
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, §3.
+* P. Goerss, _Topological modular forms \[after Hopkins, Miller, and Lurie\]_, §3.1.
 -/
 
 public noncomputable section
@@ -234,7 +236,7 @@ namespace WeierstrassCurve
 
 open TauCeti.WeierstrassHopfAlgebroid TauCeti.WeierstrassChange.ChangeRing
 
-/-- A polynomial satisfies the weight-`k` transformation law on the full cubic groupoid
+/-- A polynomial satisfies the weight-{lean}`k` transformation law on the full cubic groupoid
 if and only if its regular sections satisfy that law on the smooth-or-nodal arrow open.
 Thus Hartogs extension does not introduce extra polynomial invariants at the cusp. -/
 theorem isIntegralModularForm_iff_compactifiedArrowSections {k : ℕ}

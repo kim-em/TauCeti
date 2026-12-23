@@ -20,55 +20,60 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.MinimalModel.PotentialGoodReducti
 import TauCeti.AlgebraicGeometry.EllipticCurve.QuadraticTwist.SplitMultiplicative
 import TauCeti.RingTheory.Henselian.Basic
 import TauCeti.Topology.Algebra.Valued.NormedValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction of the Tate curve
 
-Let `K` be a complete nonarchimedean normed field whose valuation ring `𝒪[K]` is a discrete
-valuation ring, and let `q ∈ Kˣ` with `|q| < 1`. The specialized Tate equation
+Let $`K` be a complete nonarchimedean normed field whose valuation ring $`\mathcal{O}[K]` is a
+discrete valuation ring, and let $`q \in K^x` with $`|q| < 1`. The specialized Tate equation
 
-`E_q : y² + xy = x³ + a₄(q) x + a₆(q)`
+$`E_q : y^2 + xy = x^3 + a_4(q) x + a_6(q)`
 
-has its coefficients in `𝒪[K]`, and `a₄(q)` and `a₆(q)` lie in the maximal ideal, since the formal
-series `a₄` and `a₆` have no constant term. So `E_q` reduces to the nodal cubic `y² + xy = x³`,
-whose two tangent lines `y = 0` and `y = -x` at the node are defined over the residue field.
-Its invariant `c₄(q) = 1 + 240 s₃(q)` is a unit of `𝒪[K]`, which makes the equation minimal, and
-so `E_q` has **split multiplicative reduction**. Its discriminant is `q` times the evaluation of a
-unit of `ℤ⟦q⟧`, so `v(Δ) = v(q)`.
+has its coefficients in $`\mathcal{O}[K]`, and $`a_4(q)` and $`a_6(q)` lie in the maximal ideal,
+since the formal series $`a_4` and $`a_6` have no constant term. So $`E_q` reduces to the nodal
+cubic $`y^2 + xy = x^3`, whose two tangent lines $`y = 0` and $`y = -x` at the node are defined over
+the residue field. Its invariant $`c_4(q) = 1 + 240 s_3(q)` is a unit of $`\mathcal{O}[K]`, which
+makes the equation minimal, and so $`E_q` has *split multiplicative reduction*. Its discriminant is
+$`q` times the evaluation of a unit of $`\mathbb{Z}[[q]]`, so $`v(\Delta) = v(q)`.
 
-In particular `E_q` never has potential good reduction
-(`WeierstrassCurve.HasMultiplicativeReduction.not_hasPotentialGoodReduction`), matching
-`|j(E_q)| = 1 / |q| > 1` (`TauCeti.norm_tateCurveAt_j`).
+In particular $`E_q` never has potential good reduction
+({name}`WeierstrassCurve.HasMultiplicativeReduction.not_hasPotentialGoodReduction`), matching
+$`|j(E_q)| = 1 / |q| > 1` ({name}`TauCeti.norm_tateCurveAt_j`).
 
-Conversely, every elliptic curve `E` over `K` with split multiplicative reduction is isomorphic
-over `K` to `E_q` for exactly one `q` with `|q| < 1`, namely the parameter with `j(E_q) = j(E)`.
-Multiplicative reduction makes `|j(E)| > 1`, so this parameter exists; `E` and `E_q` then have
-split multiplicative reduction and the same `j`-invariant, and such curves are isomorphic over the
-fraction field of the Henselian ring `𝒪[K]`
-(`WeierstrassCurve.exists_smul_eq_of_j_eq_of_hasSplitMultiplicativeReduction`). This holds in
-every residue characteristic, including `2`. When the reduction of `E` is multiplicative but
-possibly nonsplit, `E` is the twist of `E_q` by its node quadratic `T² + a₁ T + n`, whose roots
+Conversely, every elliptic curve $`E` over $`K` with split multiplicative reduction is isomorphic
+over $`K` to $`E_q` for exactly one $`q` with $`|q| < 1`, namely the parameter with
+$`j(E_q) = j(E)`. Multiplicative reduction makes $`|j(E)| > 1`, so this parameter exists; $`E` and
+$`E_q` then have split multiplicative reduction and the same $`j`-invariant, and such curves are
+isomorphic over the fraction field of the Henselian ring $`\mathcal{O}[K]`
+({name}`WeierstrassCurve.exists_smul_eq_of_j_eq_of_hasSplitMultiplicativeReduction`). This holds in
+every residue characteristic, including $`2`. When the reduction of $`E` is multiplicative but
+possibly nonsplit, $`E` is the twist of $`E_q` by its node quadratic $`T^2 + a_1 T + n`, whose roots
 reduce to the slopes of the tangent lines at the node; it has integral coefficients and unit
 discriminant, so the twist is unramified.
 
 ## Main results
 
-* `TauCeti.isIntegral_tateCurveAt`: the specialized Tate equation is integral over `𝒪[K]`.
-* `TauCeti.valuation_tateCurveAt_Δ`: `v(Δ(q)) = v(q)`.
-* `TauCeti.hasSplitMultiplicativeReduction_tateCurveAt`: the specialized Tate equation is minimal
-  and has split multiplicative reduction.
-* `WeierstrassCurve.HasMultiplicativeReduction.one_lt_norm_j`: multiplicative reduction gives
-  `|j| > 1`.
-* `TauCeti.existsUnique_smul_eq_tateCurveAt`: a curve with split multiplicative reduction is
-  isomorphic over `K` to `E_q` for exactly one `q` with `|q| < 1`.
-* `TauCeti.exists_smul_eq_quadraticTwistOf_tateCurveAt`: a curve with multiplicative reduction is
-  isomorphic over `K` to the twist of `E_q` by its node quadratic, an unramified quadratic.
+* {forward}`TauCeti.isIntegral_tateCurveAt`: the specialized Tate equation is integral over
+  $`\mathcal{O}[K]`.
+* {forward}`TauCeti.valuation_tateCurveAt_Δ`: $`v(\Delta(q)) = v(q)`.
+* {forward}`TauCeti.hasSplitMultiplicativeReduction_tateCurveAt`: the specialized Tate equation is
+  minimal and has split multiplicative reduction.
+* {forward}`WeierstrassCurve.HasMultiplicativeReduction.one_lt_norm_j`: multiplicative reduction
+  gives $`|j| > 1`.
+* {forward}`TauCeti.existsUnique_smul_eq_tateCurveAt`: a curve with split multiplicative reduction
+  is isomorphic over $`K` to $`E_q` for exactly one $`q` with $`|q| < 1`.
+* {forward}`TauCeti.exists_smul_eq_quadraticTwistOf_tateCurveAt`: a curve with multiplicative
+  reduction is isomorphic over $`K` to the twist of $`E_q` by its node quadratic, an unramified
+  quadratic.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, V.3 and V.5
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, V.3 and V.5
   (Theorem V.5.3 for the converse).
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
 -/
 
@@ -82,7 +87,7 @@ open scoped _root_.NormedField Valued
 
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametricDist K]
 
-/-- The specialized Tate equation has its coefficients in the valuation ring `𝒪[K]`. -/
+/-- The specialized Tate equation has its coefficients in the valuation ring $`\mathcal{O}[K]`. -/
 instance isIntegral_tateCurveAt (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     IsIntegral 𝒪[K] (tateCurveAt q hq) := by
   refine ⟨⟨⟨1, 0, 0, ⟨tateCurveA₄ (q : K) hq, ?_⟩, ⟨tateCurveA₆ (q : K) hq, ?_⟩⟩, ?_⟩⟩
@@ -92,8 +97,8 @@ instance isIntegral_tateCurveAt (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
 
 variable [IsDiscreteValuationRing 𝒪[K]]
 
-/-- **`v(Δ) = v(q)`**: the discriminant of the specialized Tate equation is `q` times a unit of
-`𝒪[K]`, so it has the same valuation as the parameter. -/
+/-- *$`v(\Delta) = v(q)`*: the discriminant of the specialized Tate equation is {lean}`q` times a
+unit of $`\mathcal{O}[K]`, so it has the same valuation as the parameter. -/
 theorem valuation_tateCurveAt_Δ (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     valuation K (maximalIdeal 𝒪[K]) (tateCurveAt q hq).Δ =
       valuation K (maximalIdeal 𝒪[K]) (q : K) := by
@@ -107,9 +112,9 @@ theorem valuation_tateCurveAt_Δ (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
   rw [Algebra.algebraMap_ofSubsemiring_apply] at hr
   rw [tateCurveAt_Δ, hΔ, map_mul, evalIntSeries_X, map_mul, hr, mul_one]
 
-/-- **The Tate curve has split multiplicative reduction.** Over a complete field whose valuation
-ring is a discrete valuation ring, the specialized Tate equation `E_q` is minimal, and it reduces
-to the nodal cubic `y² + xy = x³`, whose tangent lines `y = 0` and `y = -x` at the node are
+/-- *The Tate curve has split multiplicative reduction.* Over a complete field whose valuation
+ring is a discrete valuation ring, the specialized Tate equation $`E_q` is minimal, and it reduces
+to the nodal cubic $`y^2 + xy = x^3`, whose tangent lines $`y = 0` and $`y = -x` at the node are
 defined over the residue field. -/
 instance hasSplitMultiplicativeReduction_tateCurveAt (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     HasSplitMultiplicativeReduction 𝒪[K] (tateCurveAt q hq) := by
@@ -148,16 +153,17 @@ instance hasSplitMultiplicativeReduction_tateCurveAt (q : Kˣ) (hq : ‖(q : K)�
   ring
 
 omit [CompleteSpace K] in
-/-- **Multiplicative reduction gives `|j| > 1`**: the `j`-invariant of a curve with multiplicative
-reduction does not lie in `𝒪[K]`. -/
+/-- *Multiplicative reduction gives $`|j| > 1`*: the {name}`j`-invariant of a curve with
+multiplicative reduction does not lie in $`\mathcal{O}[K]`. -/
 theorem _root_.WeierstrassCurve.HasMultiplicativeReduction.one_lt_norm_j {E : WeierstrassCurve K}
     [E.IsElliptic] (h : E.HasMultiplicativeReduction 𝒪[K]) : 1 < ‖E.j‖ := by
   by_contra! hj
   exact h.not_isInteger_j (R := 𝒪[K]) ⟨⟨E.j, Valued.integer.mem_iff.mpr hj⟩, rfl⟩
 
-/-- **A curve with split multiplicative reduction is a Tate curve** (Tate). An elliptic curve over
-`K` with split multiplicative reduction is isomorphic over `K` to the specialized Tate curve `E_q`
-for exactly one `q ∈ Kˣ` with `|q| < 1`. This holds in every residue characteristic. -/
+/-- *A curve with split multiplicative reduction is a Tate curve* (Tate). An elliptic curve over
+{lean}`K` with split multiplicative reduction is isomorphic over {lean}`K` to the specialized Tate
+curve $`E_q` for exactly one $`q \in K^x` with $`|q| < 1`. This holds in every residue
+characteristic. -/
 theorem existsUnique_smul_eq_tateCurveAt (E : WeierstrassCurve K) [E.IsElliptic]
     [hE : E.HasSplitMultiplicativeReduction 𝒪[K]] :
     ∃! q : {q : Kˣ // ‖(q : K)‖ < 1},
@@ -172,12 +178,12 @@ theorem existsUnique_smul_eq_tateCurveAt (E : WeierstrassCurve K) [E.IsElliptic]
   refine ⟨q, ?_, fun q' hq'' ↦ hq' q' (hjC hq'')⟩
   exact exists_smul_eq_of_j_eq_of_hasSplitMultiplicativeReduction 𝒪[K] hq.symm
 
-/-- **A curve with multiplicative reduction is a twisted Tate curve** (Tate). An elliptic curve
-`E` over `K` with multiplicative reduction, given by a minimal equation, is isomorphic over `K`
-to the twist of `E_q`, for the parameter `q` with `j(E_q) = j(E)`, by the trace `-a₁` and norm
-`n = coeff₀ / c₄` of a root of the node quadratic `T² + a₁ T + n` of `E`. This quadratic has
-integral coefficients and unit discriminant, and it has a root in `K` exactly when the reduction
-is split. -/
+/-- *A curve with multiplicative reduction is a twisted Tate curve* (Tate). An elliptic curve
+{lean}`E` over {lean}`K` with multiplicative reduction, given by a minimal equation, is isomorphic
+over {lean}`K` to the twist of $`E_q`, for the parameter $`q` with $`j(E_q) = j(E)`, by the trace
+$`-a_1` and norm $`n = \operatorname{coeff}_0 / c_4` of a root of the node quadratic
+$`T^2 + a_1 T + n` of {lean}`E`. This quadratic has integral coefficients and unit discriminant, and
+it has a root in {lean}`K` exactly when the reduction is split. -/
 theorem exists_smul_eq_quadraticTwistOf_tateCurveAt (E : WeierstrassCurve K) [E.IsElliptic]
     [hE : E.HasMultiplicativeReduction 𝒪[K]] :
     ∃ C : VariableChange K, C • E =

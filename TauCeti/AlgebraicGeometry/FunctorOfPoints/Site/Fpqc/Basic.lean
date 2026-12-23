@@ -14,37 +14,44 @@ import TauCeti.Algebra.Category.CommAlgCat.ConnectedColimits
 import TauCeti.Algebra.Category.CommAlgCat.Basic
 import TauCeti.Algebra.Category.Ring.Pushout
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The algebraic fpqc topology on affine test objects
 
-For a commutative ring `R`, the affine site is `(CommAlgCat R)ᵒᵖ`. This file defines its fpqc
-topology algebraically, without reference to schemes. A presieve on `op A` is an fpqc covering
-family when all of its arrows `A → B` are flat and finitely many of them, `A → Bᵢ`, have
-faithfully flat product `A → ∏ Bᵢ`. This is the algebraic affine form of the fpqc coverings of
-[Stacks 022A](https://stacks.math.columbia.edu/tag/022A).
+For a commutative ring $`R`, the affine site is $`(\operatorname{CommAlgCat} R)^{\mathrm{op}}`. This
+file defines its fpqc topology algebraically, without reference to schemes. A presieve on
+$`\operatorname{op} A` is an fpqc covering family when all of its arrows $`A \to B` are flat and
+finitely many of them, $`A \to B_i`, have faithfully flat product $`A \to \prod_i B_i`. This is the
+algebraic affine form of the fpqc coverings of [Stacks
+022A](https://stacks.math.columbia.edu/tag/022A).
 
 Allowing flat arrows beyond the finite faithfully flat subfamily does not change the generated
-topology (`TauCeti.CommAlgCat.mem_fpqcTopology_iff`), but it makes the covering families stable
-under arbitrary base change and composition in the sense of Mathlib's `Precoverage` classes.
+topology ({forward}`TauCeti.CommAlgCat.mem_fpqcTopology_iff`), but it makes the covering families
+stable under arbitrary base change and composition in the sense of Mathlib's
+{name (full := CategoryTheory.Precoverage)}`Precoverage` classes.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.fpqcPrecoverage`, `TauCeti.CommAlgCat.fpqcTopology`: the fpqc covering
-  families and the topology they generate.
+* {forward}`TauCeti.CommAlgCat.fpqcPrecoverage`, {forward}`TauCeti.CommAlgCat.fpqcTopology`: the
+  fpqc covering families and the topology they generate.
 * The precoverage contains isomorphisms and is stable under base change (computed by tensor
-  products, `RingHom.FaithfullyFlat.pi_of_isPushout`) and composition.
-* `TauCeti.CommAlgCat.ofArrows_mem_fpqcPrecoverage_iff_singleton`: a finite family covers iff
-  the single map to the product does.
-* `TauCeti.CommAlgCat.mem_fpqcTopology_iff`: a sieve covers iff it contains a finite family of
-  flat maps with faithfully flat product.
-* `TauCeti.CommAlgCat.generate_singleton_op_mem_fpqcTopology`: a faithfully flat map covers;
-  conversely `TauCeti.CommAlgCat.comap_surjective_of_generate_singleton_mem_fpqcTopology`: a
-  single map that covers is surjective on prime spectra.
+  products, {name}`RingHom.FaithfullyFlat.pi_of_isPushout`) and composition.
+* {forward}`TauCeti.CommAlgCat.ofArrows_mem_fpqcPrecoverage_iff_singleton`: a finite family covers
+  iff the single map to the product does.
+* {forward}`TauCeti.CommAlgCat.mem_fpqcTopology_iff`: a sieve covers iff it contains a finite family
+  of flat maps with faithfully flat product.
+* {forward}`TauCeti.CommAlgCat.generate_singleton_op_mem_fpqcTopology`: a faithfully flat map
+  covers; conversely
+  {forward}`TauCeti.CommAlgCat.comap_surjective_of_generate_singleton_mem_fpqcTopology`: a single
+  map that covers is surjective on prime spectra.
 
-The algebraic fppf topology is in `TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Fppf`, and the
-check that `ℤ → ℚ` is flat but not an fpqc cover in
-`TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Fpqc.Examples`.
+The algebraic fppf topology is in
+{module -checked}`TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Fppf`, and the check that
+$`\mathbb{Z} \to \mathbb{Q}` is flat but not an fpqc cover in
+{module -checked}`TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Fpqc.Examples`.
 -/
 
 public section
@@ -58,9 +65,10 @@ namespace TauCeti.CommAlgCat
 variable {R : Type u} [CommRing R]
 
 variable (R) in
-/-- The algebraic fpqc covering families on `(CommAlgCat R)ᵒᵖ`: presieves on `op A` all of whose
-arrows `A → B` are flat, and containing finitely many arrows `A → Bᵢ` with `A → ∏ Bᵢ` faithfully
-flat. The algebra structures are those of the specified maps. -/
+/-- The algebraic fpqc covering families on {lean}`(CommAlgCat R)ᵒᵖ`: presieves on
+$`\operatorname{op} A` all of whose arrows $`A \to B` are flat, and containing finitely many arrows
+$`A \to B_i` with $`A \to \prod_i B_i` faithfully flat. The algebra structures are those of the
+specified maps. -/
 def fpqcPrecoverage : Precoverage (CommAlgCat.{u} R)ᵒᵖ where
   coverings X := {S | (∀ ⦃Y : (CommAlgCat.{u} R)ᵒᵖ⦄ ⦃f : Y ⟶ X⦄, S f →
       f.unop.hom.toRingHom.Flat) ∧
@@ -68,7 +76,8 @@ def fpqcPrecoverage : Precoverage (CommAlgCat.{u} R)ᵒᵖ where
       (∀ i, S (f i).op) ∧ (RingHom.pi fun i ↦ (f i).hom.toRingHom).FaithfullyFlat}
 
 variable (R) in
-/-- The fpqc topology on `(CommAlgCat R)ᵒᵖ`, generated by the algebraic fpqc covering families. -/
+/-- The fpqc topology on {lean}`(CommAlgCat R)ᵒᵖ`, generated by the algebraic fpqc covering
+families. -/
 def fpqcTopology : GrothendieckTopology (CommAlgCat.{u} R)ᵒᵖ :=
   (fpqcPrecoverage R).toGrothendieck
 
@@ -86,7 +95,7 @@ theorem mem_fpqcPrecoverage_iff {X : (CommAlgCat.{u} R)ᵒᵖ} {S : Presieve X} 
       (∀ i, S (f i).op) ∧ (RingHom.pi fun i ↦ (f i).hom.toRingHom).FaithfullyFlat :=
   Iff.rfl
 
-/-- **Covering families of the fpqc precoverage.** A family covers iff all its maps are flat and
+/-- *Covering families of the fpqc precoverage.* A family covers iff all its maps are flat and
 the maps on prime spectra of some finite subfamily are jointly surjective. -/
 theorem ofArrows_mem_fpqcPrecoverage_iff {ι : Type*} {S : (CommAlgCat.{u} R)ᵒᵖ}
     {X : ι → (CommAlgCat.{u} R)ᵒᵖ} (f : ∀ i, X i ⟶ S) :
@@ -144,8 +153,8 @@ theorem singleton_mem_fpqcPrecoverage_iff {S X : (CommAlgCat.{u} R)ᵒᵖ} (f : 
     TauCeti.faithfullyFlat_pi_iff, RingHom.FaithfullyFlat.iff_flat_and_comap_surjective]
   simp [Function.Surjective]
 
-/-- **Replacing a finite family by its product.** A finite family `A ⟶ Bᵢ` is an fpqc covering
-family iff the single map `A ⟶ ∏ Bᵢ` is. -/
+/-- *Replacing a finite family by its product.* A finite family $`A \longrightarrow B_i` is an fpqc
+covering family iff the single map $`A \longrightarrow \prod_i B_i` is. -/
 theorem ofArrows_mem_fpqcPrecoverage_iff_singleton {ι : Type u} [_root_.Finite ι]
     {A : CommAlgCat.{u} R} {B : ι → CommAlgCat.{u} R} (f : ∀ i, A ⟶ B i) :
     Presieve.ofArrows (fun i ↦ op (B i)) (fun i ↦ (f i).op) ∈ fpqcPrecoverage R (op A) ↔
@@ -192,8 +201,8 @@ instance : (fpqcPrecoverage R).IsStableUnderComposition where
     refine ⟨⟨i, j⟩, Finset.mem_sigma.mpr ⟨hi, hj⟩, r, ?_⟩
     rw [unop_comp, _root_.CommAlgCat.Hom.toRingHom_comp, PrimeSpectrum.comap_comp_apply]
 
-/-- **Covering sieves of the fpqc topology.** A sieve on `op A` covers iff it contains a finite
-family of flat maps `A ⟶ Bᵢ` with `A → ∏ Bᵢ` faithfully flat. -/
+/-- *Covering sieves of the fpqc topology.* A sieve on {lean}`op A` covers iff it contains a finite
+family of flat maps $`A \longrightarrow B_i` with $`A \to \prod_i B_i` faithfully flat. -/
 theorem mem_fpqcTopology_iff {A : CommAlgCat.{u} R} {S : Sieve (op A)} :
     S ∈ fpqcTopology R (op A) ↔ ∃ (n : ℕ) (B : Fin n → CommAlgCat.{u} R) (f : ∀ i, A ⟶ B i),
       (RingHom.pi fun i ↦ (f i).hom.toRingHom).FaithfullyFlat ∧ ∀ i, S (f i).op := by
@@ -215,13 +224,13 @@ theorem generate_ofArrows_mem_fpqcTopology {ι : Type*} [_root_.Finite ι] {A : 
   Precoverage.generate_mem_toGrothendieck
     ((ofArrows_mem_fpqcPrecoverage_iff_faithfullyFlat _).mpr hf)
 
-/-- **A faithfully flat algebra map is an fpqc cover.** -/
+/-- *A faithfully flat algebra map is an fpqc cover.* -/
 theorem generate_singleton_op_mem_fpqcTopology {A B : CommAlgCat.{u} R} (φ : A ⟶ B)
     (hφ : φ.hom.toRingHom.FaithfullyFlat) :
     Sieve.generate (Presieve.singleton φ.op) ∈ fpqcTopology R (op A) :=
   Precoverage.generate_mem_toGrothendieck ((singleton_mem_fpqcPrecoverage_iff φ.op).mpr hφ)
 
-/-- **A single map that is an fpqc cover is surjective on prime spectra.** -/
+/-- *A single map that is an fpqc cover is surjective on prime spectra.* -/
 theorem comap_surjective_of_generate_singleton_mem_fpqcTopology {A B : CommAlgCat.{u} R}
     (φ : A ⟶ B) (hφ : Sieve.generate (Presieve.singleton φ.op) ∈ fpqcTopology R (op A)) :
     Function.Surjective (PrimeSpectrum.comap φ.hom.toRingHom) := by

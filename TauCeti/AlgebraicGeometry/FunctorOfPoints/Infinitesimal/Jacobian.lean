@@ -10,30 +10,34 @@ public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Infinitesimal.Infinitesi
 public import TauCeti.RingTheory.Derivation.Ideal
 public import TauCeti.RingTheory.Derivation.Quotient
 public import TauCeti.RingTheory.MvPolynomial.Jacobian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent spaces of closed subfunctors of affine space and the Jacobian
 
-Let `S` be a set of polynomials in finitely many variables `σ` over `R`, and let `V(S) ⊆ 𝔸^σ`
-be the affine functor represented by `MvPolynomial σ R ⧸ Ideal.span S`. Its `A`-points are the
-points `a : σ → A` of `𝔸^σ` at which every `p ∈ S` vanishes. The tangent space of `V(S)` at such
-a point is the kernel of the Jacobian matrix `(∂p/∂X_i (a))_{p ∈ S, i ∈ σ}` of the generators
-(Tau Ceti's `jacobiMatrixAt` of the generators with coefficients in `A`), `A`-linearly for the
-intrinsic module structure.
+Let $`S` be a set of polynomials in finitely many variables $`\sigma` over $`R`, and let
+$`V(S) \subseteq \mathbb{A}^{\sigma}` be the affine functor represented by
+$`R[X_i]_{i \in \sigma} / (S)`. Its $`A`-points are the points $`a : \sigma \to A` of
+$`\mathbb{A}^{\sigma}` at which every $`p \in S` vanishes. The tangent space of $`V(S)` at such a
+point is the kernel of the Jacobian matrix $`(\partial p/\partial X_i (a))_{p \in S, i \in \sigma}`
+of the generators (Tau Ceti's {name (full := TauCeti.jacobiMatrixAt)}`jacobiMatrixAt` of the
+generators with coefficients in $`A`), $`A`-linearly for the intrinsic module structure.
 
-At the origin of the cusp `V(y² − x³)` the Jacobian vanishes, so the tangent space is `A²`; over
-a field `k` this is `k²`, bigger than the dimension of the cusp.
+At the origin of the cusp $`V(y^2 - x^3)` the Jacobian vanishes, so the tangent space is $`A^2`;
+over a field $`k` this is $`k^2`, bigger than the dimension of the cusp.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.closedAffineCoords x`: the coordinates `σ → A` of an `A`-point of
-  `V(S)`.
-* `TauCeti.FunctorOfPoints.derivation_quotientMk_eq_sum_pderiv`: the chain rule for derivations
-  of the coordinate algebra of `V(S)` into a point algebra.
-* `TauCeti.FunctorOfPoints.tangentSpaceClosedAffineLinearEquiv`: the tangent space of `V(S)` at
-  an `A`-point is the kernel of the Jacobian of `S` at its coordinates.
-* `TauCeti.FunctorOfPoints.tangentSpaceCuspLinearEquiv`: at the origin of the cusp
-  `V(y² − x³)`, the tangent space is `A²`.
+* {forward}`TauCeti.FunctorOfPoints.closedAffineCoords` of $`x`: the coordinates $`\sigma \to A` of
+  an $`A`-point of $`V(S)`.
+* {forward}`TauCeti.FunctorOfPoints.derivation_quotientMk_eq_sum_pderiv`: the chain rule for
+  derivations of the coordinate algebra of $`V(S)` into a point algebra.
+* {forward}`TauCeti.FunctorOfPoints.tangentSpaceClosedAffineLinearEquiv`: the tangent space of
+  $`V(S)` at an $`A`-point is the kernel of the Jacobian of $`S` at its coordinates.
+* {forward}`TauCeti.FunctorOfPoints.tangentSpaceCuspLinearEquiv`: at the origin of the cusp
+  $`V(y^2 - x^3)`, the tangent space is $`A^2`.
 -/
 
 public section
@@ -47,17 +51,18 @@ universe u
 variable {R : Type u} [CommRing R] {σ : Type u} (S : Set (MvPolynomial σ R))
   {A : CommAlgCat.{u} R}
 
-/-- The coordinate algebra `R[X_i | i ∈ σ] ⧸ (S)` of the closed subfunctor `V(S) ⊆ 𝔸^σ`. -/
+/-- The coordinate algebra $`R[X_i | i \in \sigma] / (S)` of the closed subfunctor
+$`V(S) \subseteq \mathbb{A}^{\sigma}`. -/
 noncomputable abbrev closedAffineAlgebra : CommAlgCat.{u} R :=
   CommAlgCat.of R (MvPolynomial σ R ⧸ Ideal.span S)
 
-/-- The generators `S`, with coefficients extended to `A`, indexed by `S`. -/
+/-- The generators {lean}`S`, with coefficients extended to {lean}`A`, indexed by {lean}`S`. -/
 noncomputable abbrev closedAffineEquations (A : CommAlgCat.{u} R) : S → MvPolynomial σ A :=
   fun p ↦ map (algebraMap R A) p.val
 
 variable {S}
 
-/-- The coordinates `σ → A` of an `A`-point of `V(S)`. -/
+/-- The coordinates $`\sigma \to A` of an {lean}`A`-point of $`V(S)`. -/
 noncomputable def closedAffineCoords
     (x : (yoneda.obj (op (closedAffineAlgebra S))).obj (op (op A))) : σ → A :=
   fun i ↦ x.unop.hom (Ideal.Quotient.mk _ (X i))
@@ -67,8 +72,8 @@ lemma closedAffineCoords_apply (x : (yoneda.obj (op (closedAffineAlgebra S))).ob
     (i : σ) : closedAffineCoords x i = x.unop.hom (Ideal.Quotient.mk _ (X i)) :=
   (rfl)
 
-/-- An `A`-point of `V(S)` evaluates a polynomial at its coordinates. Not a simp lemma: together
-with `closedAffineCoords_apply` and `aeval_X` it would loop. -/
+/-- An {lean}`A`-point of $`V(S)` evaluates a polynomial at its coordinates. Not a simp lemma:
+together with {name}`closedAffineCoords_apply` and {name}`aeval_X` it would loop. -/
 lemma quotientMk_eq_aeval_closedAffineCoords
     (x : (yoneda.obj (op (closedAffineAlgebra S))).obj (op (op A))) (q : MvPolynomial σ R) :
     x.unop.hom (Ideal.Quotient.mk _ q) = aeval (closedAffineCoords x) q := by
@@ -78,8 +83,8 @@ lemma quotientMk_eq_aeval_closedAffineCoords
 
 variable [Fintype σ]
 
-/-- The Jacobian matrix of the generators at `a`, applied to `d`, has entries
-`∑ i, ∂p/∂X_i (a) d_i`. -/
+/-- The Jacobian matrix of the generators at {lean}`a`, applied to {lean}`d`, has entries
+$`\sum_i \partial p/\partial X_i(a)\, d_i`. -/
 lemma jacobiMatrixAt_closedAffineEquations_mulVec (a d : σ → A) (p : S) :
     (jacobiMatrixAt (closedAffineEquations S A) a *ᵥ d) p =
       ∑ i, aeval a (pderiv i p.val) * d i := by
@@ -89,13 +94,13 @@ section Derivation
 
 variable (x : (yoneda.obj (op (closedAffineAlgebra S))).obj (op (op A)))
 
-/-- `A` as an algebra over the polynomial ring through the point `x` of `V(S)`. -/
+/-- {lean}`A` as an algebra over the polynomial ring through the point {lean}`x` of $`V(S)`. -/
 private noncomputable abbrev polynomialAlgebra : Algebra (MvPolynomial σ R) A :=
   (x.unop.hom.comp (Ideal.Quotient.mkₐ R (Ideal.span S))).toRingHom.toAlgebra
 
 omit [Fintype σ] in
-/-- Through the point `x`, a polynomial acts on `A` by multiplication with its value at the
-coordinates of `x`. -/
+/-- Through the point {lean}`x`, a polynomial acts on {lean}`A` by multiplication with its value at
+the coordinates of {lean}`x`. -/
 private lemma polynomialAlgebra_smul (q : MvPolynomial σ R) (m : A) :
     letI := polynomialAlgebra x
     q • m = aeval (closedAffineCoords x) q * m := by
@@ -104,9 +109,10 @@ private lemma polynomialAlgebra_smul (q : MvPolynomial σ R) (m : A) :
   exact congrArg (· * m) (quotientMk_eq_aeval_closedAffineCoords x q)
 
 omit [Fintype σ] in
-/-- The scalar tower `R[X] → R[X] ⧸ (S) → A` through the point `x`. Both actions of a polynomial
-`q` on `A` are multiplication by `x (mk q)`, by definition of `polynomialAlgebra` and of
-`corepresentablePointAlgebra`; the final `rfl` identifies these two unfoldings. -/
+/-- The scalar tower $`R[X] \to R[X] / (S) \to A` through the point {lean}`x`. Both actions of a
+polynomial $`q` on {lean}`A` are multiplication by $`x(\operatorname{mk}(q))`, by definition of
+{name}`polynomialAlgebra` and of {name}`corepresentablePointAlgebra`; the final {name}`rfl`
+identifies these two unfoldings. -/
 private lemma polynomialAlgebra_isScalarTower :
     letI := corepresentablePointAlgebra x
     letI := polynomialAlgebra x
@@ -119,14 +125,14 @@ private lemma polynomialAlgebra_isScalarTower :
     rfl⟩
 
 omit [Fintype σ] in
-/-- The scalar tower `R → R[X] → A` through the point `x`. -/
+/-- The scalar tower $`R \to R[X] \to A` through the point {lean}`x`. -/
 private lemma polynomialAlgebra_isScalarTower_base :
     letI := polynomialAlgebra x
     IsScalarTower R (MvPolynomial σ R) A :=
   letI := polynomialAlgebra x
   IsScalarTower.of_algHom (x.unop.hom.comp (Ideal.Quotient.mkₐ R (Ideal.span S)))
 
-/-- **Chain rule.** A derivation of the coordinate algebra of `V(S)` into a point algebra is
+/-- *Chain rule.* A derivation of the coordinate algebra of $`V(S)` into a point algebra is
 determined by its values on the variables through the partial derivatives at the coordinates. -/
 lemma derivation_quotientMk_eq_sum_pderiv
     (D : letI := corepresentablePointAlgebra x; Derivation R (closedAffineAlgebra S) A)
@@ -141,8 +147,9 @@ lemma derivation_quotientMk_eq_sum_pderiv
   simpa only [Derivation.compAlgebraMap_apply, polynomialAlgebra_smul,
     Ideal.Quotient.algebraMap_eq] using h
 
-/-- For an `A`-point `x` of `V(S)`, derivations of its coordinate algebra into `A` are the
-vectors in the kernel of the Jacobian of `S` at the coordinates of `x`. -/
+/-- For an {lean}`A`-point {lean}`x` of $`V(S)`, derivations of its coordinate algebra into
+{lean}`A` are the vectors in the kernel of the Jacobian of {lean}`S` at the coordinates of
+{lean}`x`. -/
 noncomputable def closedAffineDerivationLinearEquiv :
     letI := corepresentablePointAlgebra x
     Derivation R (closedAffineAlgebra S) A ≃ₗ[A]
@@ -196,9 +203,9 @@ lemma closedAffineDerivationLinearEquiv_symm_apply
 
 end Derivation
 
-/-- **The Jacobian criterion for tangent spaces.** At an `A`-point `x` of `V(S) ⊆ 𝔸^σ`, the
-tangent space with its intrinsic module structure is the kernel of the Jacobian matrix of the
-generators `S` at the coordinates of `x`. -/
+/-- *The Jacobian criterion for tangent spaces.* At an {lean}`A`-point {lean}`x` of
+$`V(S) \subseteq \mathbb{A}^{\sigma}`, the tangent space with its intrinsic module structure is the
+kernel of the Jacobian matrix of the generators {lean}`S` at the coordinates of {lean}`x`. -/
 noncomputable def tangentSpaceClosedAffineLinearEquiv
     (x : (yoneda.obj (op (closedAffineAlgebra S))).obj (op (op A))) :
     tangentSpace (yoneda.obj (op (closedAffineAlgebra S))) x ≃ₗ[A]
@@ -218,8 +225,8 @@ lemma tangentSpaceClosedAffineLinearEquiv_apply
     closedAffineDerivationLinearEquiv_apply,
     tangentSpaceCorepresentableLinearEquivIntrinsic_apply, tangentSpaceCorepresentableEquiv_apply]
 
-/-- The tangent vector with Jacobian-kernel coordinates `d` has infinitesimal part `d i` at the
-variable `X i`. -/
+/-- The tangent vector with Jacobian-kernel coordinates {lean}`d` has infinitesimal part
+{lean}`d.val i` at the variable {lean}`(X i : MvPolynomial σ R)`. -/
 @[simp]
 lemma tangentSpaceClosedAffineLinearEquiv_symm_apply
     (x : (yoneda.obj (op (closedAffineAlgebra S))).obj (op (op A)))
@@ -232,8 +239,8 @@ lemma tangentSpaceClosedAffineLinearEquiv_symm_apply
 
 section Cusp
 
-/-- The cusp `y² = x³`, as the set of generators `{X 1 ^ 2 - X 0 ^ 3}` in the two variables
-`ULift (Fin 2)`. -/
+/-- The cusp $`y^2 = x^3`, as the set of generators $`\{X(1)^2 - X(0)^3\}` in the two variables
+{lean}`ULift (Fin 2)`. -/
 noncomputable abbrev cuspEquation (R : Type u) [CommRing R] :
     Set (MvPolynomial (ULift.{u} (Fin 2)) R) :=
   {X ⟨1⟩ ^ 2 - X ⟨0⟩ ^ 3}
@@ -245,8 +252,8 @@ lemma jacobiMatrixAt_cuspEquation_zero :
   obtain rfl := Set.mem_singleton_iff.mp hp
   simp [closedAffineEquations, pderiv_X]
 
-/-- **The tangent space of the cusp at the origin.** At the origin of the cusp `V(y² − x³)`, the
-tangent space is `A²`; over a field `k` it is `k²`, bigger than the dimension of the cusp. -/
+/-- *The tangent space of the cusp at the origin.* At the origin of the cusp $`V(y^2 - x^3)`, the
+tangent space is $`A^2`; over a field $`k` it is $`k^2`, bigger than the dimension of the cusp. -/
 noncomputable def tangentSpaceCuspLinearEquiv
     (x : (yoneda.obj (op (closedAffineAlgebra (cuspEquation R)))).obj (op (op A)))
     (hx : closedAffineCoords x = 0) :

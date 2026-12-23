@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Map
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
 
 import TauCeti.Topology.Sheaves.Functors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the formal-spectrum sheaf maps
@@ -20,18 +23,19 @@ noetherianity are not needed for these sheaf identities.
 
 ## Main results
 
-* `TauCeti.FormalScheme.Spf.pushforward_comap_id`,
-  `TauCeti.FormalScheme.Spf.pushforward_comap_comp`: sheaf pushforward along `comap` respects
+* {forward}`TauCeti.FormalScheme.Spf.pushforward_comap_id`,
+  {forward}`TauCeti.FormalScheme.Spf.pushforward_comap_comp`: sheaf pushforward along
+  {name}`TauCeti.FormalScheme.Spf.comap` respects identities and composition.
+* {forward}`TauCeti.FormalScheme.Spf.quotientMap_id`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientMap_comp`: the maps on quotient thickenings respect
   identities and composition.
-* `TauCeti.FormalScheme.Spf.quotientMap_id`, `TauCeti.FormalScheme.Spf.quotientMap_comp`:
-  the maps on quotient thickenings respect identities and composition.
-* `TauCeti.FormalScheme.Spf.structureSheafMap_id`,
-  `TauCeti.FormalScheme.Spf.structureSheafMap_comp`: the inverse-limit structure-sheaf maps
+* {forward}`TauCeti.FormalScheme.Spf.structureSheafMap_id`,
+  {forward}`TauCeti.FormalScheme.Spf.structureSheafMap_comp`: the inverse-limit structure-sheaf maps
   respect identities and composition.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. I, §10.2.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. I, §10.2.
 -/
 
 public section
@@ -56,14 +60,14 @@ private theorem ofHom_comap_comp :
       TopCat.ofHom (comap φ hφ) ≫ TopCat.ofHom (comap ψ hψ) := by
   rw [comap_comp, TopCat.ofHom_comp]
 
-/-- Pushforward of a sheaf along `comap (RingHom.id A)` agrees with the sheaf itself. -/
+/-- Pushforward of a sheaf along {lean}`comap (RingHom.id A)` agrees with the sheaf itself. -/
 theorem pushforward_comap_id {D : Type*} [Category* D]
     (F : (TopCat.of (carrier A)).Sheaf D) :
     (TopCat.Sheaf.pushforward D (TopCat.ofHom (comap (RingHom.id A) continuous_id))).obj F = F :=
   TopCat.Sheaf.pushforward_obj_of_eq_id ofHom_comap_id F
 
-/-- Pushforward of a sheaf along `comap (φ.comp ψ)` agrees with iterated pushforward along
-`comap φ` and `comap ψ`. -/
+/-- Pushforward of a sheaf along {lean}`comap (φ.comp ψ)` agrees with iterated pushforward along
+{lean}`comap φ` and {lean}`comap ψ`. -/
 theorem pushforward_comap_comp {D : Type*} [Category* D]
     (F : (TopCat.of (carrier A)).Sheaf D) :
     (TopCat.Sheaf.pushforward D (TopCat.ofHom (comap (φ.comp ψ) (hφ.comp hψ)))).obj F =

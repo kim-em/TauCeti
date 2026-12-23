@@ -8,33 +8,39 @@ module
 public import Mathlib.AlgebraicGeometry.Geometrically.Reduced
 public import Mathlib.FieldTheory.Perfect
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometrically reduced morphisms and schemes over perfect fields
 
-Mathlib's `AlgebraicGeometry.GeometricallyReduced` is stable under base change. This file records
-its compatibility with isomorphisms and Zariski-local descent on the target, reducedness of base
-changes along morphisms from integral subsingleton schemes (such as spectra of fields, without a
-flatness or Noetherian hypothesis), and shows that every reduced scheme over a perfect field is
+Mathlib's {name}`AlgebraicGeometry.GeometricallyReduced` is stable under base change. This file
+records its compatibility with isomorphisms and Zariski-local descent on the target, reducedness of
+base changes along morphisms from integral subsingleton schemes (such as spectra of fields, without
+a flatness or Noetherian hypothesis), and shows that every reduced scheme over a perfect field is
 geometrically reduced over that field, without any finiteness hypothesis. In particular, typeclass
-search supplies `GeometricallyReduced` for reduced schemes over algebraically closed, finite, and
-characteristic-zero fields. Likewise the fibre product of two reduced schemes over a perfect field
-is reduced, with no finiteness hypothesis on either factor.
+search supplies {name (full := AlgebraicGeometry.GeometricallyReduced)}`GeometricallyReduced` for
+reduced schemes over algebraically closed, finite, and characteristic-zero fields. Likewise the
+fibre product of two reduced schemes over a perfect field is reduced, with no finiteness hypothesis
+on either factor.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.respectsIso_geometricallyReduced`: `GeometricallyReduced` respects
+* {forward}`TauCeti.AlgebraicGeometry.respectsIso_geometricallyReduced`:
+  {name (full := AlgebraicGeometry.GeometricallyReduced)}`GeometricallyReduced` respects
   isomorphisms on both source and target.
-* `TauCeti.AlgebraicGeometry.isZariskiLocalAtTarget_geometricallyReduced`: `GeometricallyReduced`
-  is Zariski-local on the target.
-* `TauCeti.AlgebraicGeometry.isReduced_pullback_of_geometricallyReduced` and
-  `TauCeti.AlgebraicGeometry.isReduced_over_pullback_obj_left`: pulling back a geometrically
-  reduced morphism along a morphism from an integral subsingleton scheme (such as `Spec K` for a
-  field `K`) yields a reduced scheme.
-* `TauCeti.AlgebraicGeometry.geometricallyReduced_of_perfectField`: a reduced scheme over a
+* {forward}`TauCeti.AlgebraicGeometry.isZariskiLocalAtTarget_geometricallyReduced`:
+  {name (full := AlgebraicGeometry.GeometricallyReduced)}`GeometricallyReduced` is Zariski-local on
+  the target.
+* {forward}`TauCeti.AlgebraicGeometry.isReduced_pullback_of_geometricallyReduced` and
+  {forward}`TauCeti.AlgebraicGeometry.isReduced_over_pullback_obj_left`: pulling back a
+  geometrically reduced morphism along a morphism from an integral subsingleton scheme (such as
+  $`\operatorname{Spec} K` for a field $`K`) yields a reduced scheme.
+* {forward}`TauCeti.AlgebraicGeometry.geometricallyReduced_of_perfectField`: a reduced scheme over a
   perfect field is geometrically reduced over that field.
-* `TauCeti.AlgebraicGeometry.isReduced_pullback_of_perfectField`: the fibre product of two reduced
-  schemes over a perfect field is reduced.
+* {forward}`TauCeti.AlgebraicGeometry.isReduced_pullback_of_perfectField`: the fibre product of two
+  reduced schemes over a perfect field is reduced.
 
 ## References
 
@@ -53,27 +59,27 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- `GeometricallyReduced` respects isomorphisms on both source and target. -/
+/-- {name}`GeometricallyReduced` respects isomorphisms on both source and target. -/
 instance respectsIso_geometricallyReduced : MorphismProperty.RespectsIso @GeometricallyReduced :=
   GeometricallyReduced.eq_geometrically ▸ inferInstance
 
-/-- `GeometricallyReduced` is Zariski-local on the target. -/
+/-- {name}`GeometricallyReduced` is Zariski-local on the target. -/
 instance isZariskiLocalAtTarget_geometricallyReduced :
     IsZariskiLocalAtTarget @GeometricallyReduced :=
   GeometricallyReduced.eq_geometrically ▸ inferInstance
 
 /-- Pulling back a geometrically reduced morphism along a morphism from an integral subsingleton
-scheme (in particular, `Spec K` for a field `K`) gives a reduced scheme, without any flatness or
-Noetherian hypothesis. -/
+scheme (in particular, $`\operatorname{Spec} K` for a field $`K`) gives a reduced scheme, without
+any flatness or Noetherian hypothesis. -/
 instance isReduced_pullback_of_geometricallyReduced {X Y S : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ S)
     [GeometricallyReduced f] [IsIntegral Y] [Subsingleton Y] :
     IsReduced (pullback f g) :=
   self_of_isIntegral_of_geometrically
     (inferInstance : GeometricallyReduced (pullback.snd f g)).geometrically_isReduced
 
-/-- Base change of an object in `Over S` with geometrically reduced structure morphism along a
-morphism from an integral subsingleton scheme (such as `Spec K` for a field `K`) has a reduced
-underlying scheme. -/
+/-- Base change of an object in {lean}`Over S` with geometrically reduced structure morphism along a
+morphism from an integral subsingleton scheme (such as $`\operatorname{Spec} K` for a field $`K`)
+has a reduced underlying scheme. -/
 instance isReduced_over_pullback_obj_left {S S' : Scheme.{u}} (f : S' ⟶ S)
     [IsIntegral S'] [Subsingleton S'] (Y : Over S) [GeometricallyReduced Y.hom] :
     IsReduced ((Over.pullback f).obj Y).left := by

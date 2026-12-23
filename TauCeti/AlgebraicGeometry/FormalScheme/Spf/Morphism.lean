@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Functoriality
 public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Quotient
 
 import TauCeti.Topology.Sheaves.Functors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of formal spectra
@@ -18,15 +21,17 @@ in the opposite direction. The underlying continuous map pulls back open primes 
 structure-sheaf map is obtained from the maps of quotient thickenings.
 
 This file proves that the resulting stalk maps are local: after composing with an
-ideal-of-definition quotient, they agree with the stalk maps of morphisms of ordinary
-schemes. It also records the compatibility with every quotient thickening and the induced
-map on global sections. The identities `map_id` and `map_comp` make this construction
-contravariantly functorial, and `mapIso` sends bicontinuous ring isomorphisms to isomorphisms
-of formal spectra. No noetherian hypothesis is needed.
+ideal-of-definition quotient, they agree with the stalk maps of morphisms of ordinary schemes. It
+also records the compatibility with every quotient thickening and the induced map on global
+sections. The identities {forward (full := TauCeti.FormalScheme.Spf.map_id)}`map_id` and
+{forward (full := TauCeti.FormalScheme.Spf.map_comp)}`map_comp` make this construction
+contravariantly functorial, and {forward (full := TauCeti.FormalScheme.Spf.mapIso)}`mapIso` sends
+bicontinuous ring isomorphisms to isomorphisms of formal spectra. No noetherian hypothesis is
+needed.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_,
   Ch. I, 10.2.1–10.2.2.
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY).
 -/
@@ -158,35 +163,37 @@ noncomputable def map : Spf A ⟶ Spf B where
   toHom := mapPresheafedSpace φ hφ
   prop := mapPresheafedSpace_isLocalHom φ hφ
 
-/-- The underlying map of `Spf.map` pulls back open prime ideals. -/
+/-- The underlying map of {name}`Spf.map` pulls back open prime ideals. -/
 @[simp]
 theorem map_base : (map φ hφ).base = TopCat.ofHom (comap φ hφ) :=
   (rfl)
 
-/-- On points, `Spf.map φ` pulls open primes back along `φ`. -/
+/-- On points, {lean}`Spf.map φ` pulls open primes back along {lean}`φ`. -/
 theorem map_base_apply (p : carrier A) : (map φ hφ).base p = comap φ hφ p :=
   (rfl)
 
-/-- The preimage of the basic open set `D(b)` of `Spf B` under `Spf.map φ` is the basic open set
-`D(φ b)` of `Spf A`. -/
+/-- The preimage of the basic open set $`D(b)` of {lean}`Spf B` under {lean}`Spf.map φ` is the basic
+open set $`D(\varphi b)` of {lean}`Spf A`. -/
 theorem map_preimage_basicOpen (b : B) :
     (Opens.map (map φ hφ).base).obj (basicOpen b) = basicOpen (φ b) :=
   comap_basicOpen φ hφ b
 
-/-- The image of `p` under `Spf.map φ` lies in `D(b)` exactly when `p` lies in `D(φ b)`. -/
+/-- The image of {lean}`p` under {lean}`Spf.map φ` lies in $`D(b)` exactly when {lean}`p` lies in
+$`D(\varphi b)`. -/
 theorem map_base_mem_basicOpen_iff {p : carrier A} {b : B} :
     (map φ hφ).base p ∈ basicOpen b ↔ φ b ∉ (p : PrimeSpectrum A).asIdeal := by
   rw [← mem_basicOpen, ← map_preimage_basicOpen φ hφ b]
   exact (Opens.mem_map (f := (map φ hφ).base)).symm
 
-/-- The underlying presheafed-space morphism of `Spf.map`, including its sheaf component. -/
+/-- The underlying presheafed-space morphism of {name}`Spf.map`, including its sheaf component. -/
 theorem map_toHom : (map φ hφ).toHom =
     { base := TopCat.ofHom (comap φ hφ)
       c := (structureSheafMap φ hφ (IsAdicRing.ideal_spec B).2.1
         (IsAdicRing.ideal_spec A).2.1).hom } :=
   (rfl)
 
-/-- `Spf.map` commutes with every compatible pair of ideal-of-definition quotient inclusions. -/
+/-- {name}`Spf.map` commutes with every compatible pair of ideal-of-definition quotient inclusions.
+-/
 @[reassoc]
 theorem fromSpecQuotient_comp_map (hK : IsAdic K) (hL : IsAdic L)
     (hKL : K ≤ L.comap φ) :
@@ -196,7 +203,7 @@ theorem fromSpecQuotient_comp_map (hK : IsAdic K) (hL : IsAdic L)
   apply LocallyRingedSpace.Hom.ext'
   exact fromSpecQuotient_comp_mapPresheafedSpace φ hφ hK hL hKL
 
-/-- Under the global-section comparisons, the map induced by `Spf.map φ` is `φ`
+/-- Under the global-section comparisons, the map induced by {lean}`Spf.map φ` is {lean}`φ`
 (EGA I, Ch. I, 10.2.2). -/
 @[reassoc]
 theorem map_globalSections :
@@ -256,8 +263,8 @@ section MapIso
 variable {A B : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A]
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsAdicRing B]
 
-/-- A ring isomorphism `e : A ≃+* B` that is continuous in both directions induces an isomorphism
-of formal spectra `Spf B ≅ Spf A`. -/
+/-- A ring isomorphism {lean}`e : A ≃+* B` that is continuous in both directions induces an
+isomorphism of formal spectra {lean}`Spf B ≅ Spf A`. -/
 noncomputable def mapIso (e : A ≃+* B) (h₁ : Continuous e) (h₂ : Continuous e.symm) :
     Spf B ≅ Spf A where
   hom := map e.toRingHom h₁

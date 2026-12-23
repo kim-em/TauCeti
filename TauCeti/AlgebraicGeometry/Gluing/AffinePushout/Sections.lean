@@ -12,6 +12,9 @@ import TauCeti.Algebra.Category.Ring.Pullback
 import TauCeti.AlgebraicGeometry.Gluing.AffinePushout.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.RingTheory.Localization.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the affine Ferrand square
@@ -19,17 +22,19 @@ import TauCeti.RingTheory.Localization.Pullback
 The two public results describe the actual section maps induced by the projections from a
 ring fiber product and the maps to their common target:
 
-* `RingHom.isPullback_SpecMap_pullback_sections_basicOpen` gives the pullback square on each
-  principal open, using `Scheme.Hom.appLE` for its four section maps.
-* `RingHom.isPullback_SpecMap_pullback_sections` gives the pullback square on every open and
-  its inverse images. Its right overlap map uses `Scheme.Hom.appLE` to identify the two
-  equal inverse-image opens over the common ring.
+* {forward}`RingHom.isPullback_SpecMap_pullback_sections_basicOpen` gives the pullback square on
+  each principal open, using {name (full := AlgebraicGeometry.Scheme.Hom.appLE)}`Scheme.Hom.appLE`
+  for its four section maps.
+* {forward}`RingHom.isPullback_SpecMap_pullback_sections` gives the pullback square on every open
+  and its inverse images. Its right overlap map uses
+  {name (full := AlgebraicGeometry.Scheme.Hom.appLE)}`Scheme.Hom.appLE` to identify the two equal
+  inverse-image opens over the common ring.
 
 Both statements apply to arbitrary ring maps. The principal-open result describes sections
 on the standard affine basis. The arbitrary-open result identifies sections over any open
-with pairs of sections whose restrictions agree on its inverse image in `Spec C`.
+with pairs of sections whose restrictions agree on its inverse image in $`\operatorname{Spec} C`.
 
-See [Ferrand, *Conducteur, descente et pincement*][ferrand], Theorem 5.1, and the
+See [Ferrand, _Conducteur, descente et pincement_][ferrand], Theorem 5.1, and the
 localization argument in the Stacks Project, [Lemma 15.5.3][stacks-01Z8].
 
 [ferrand]: https://www.numdam.org/articles/10.24033/bsmf.2455/
@@ -111,8 +116,9 @@ private theorem isPullback_sections_basicOpen_preimage (x : p.pullback q) :
   rw [Scheme.Hom.app_eq_appLE f, Scheme.Hom.app_eq_appLE g, Scheme.Hom.app_eq_appLE i]
   exact h le_rfl le_rfl le_rfl ((p.commSq_SpecMap_pullback q).preimage_preimage_eq V).le
 
-/-- For every open `U` of `Spec (B ×_C D)`, the section square on `U` and its inverse
-images in `Spec B`, `Spec D`, and `Spec C` is a pullback. No surjectivity assumption is needed. -/
+/-- For every open {lean}`U` of $`\operatorname{Spec}(B \times_C D)`, the section square on
+{lean}`U` and its inverse images in $`\operatorname{Spec} B`, $`\operatorname{Spec} D`, and
+$`\operatorname{Spec} C` is a pullback. No surjectivity assumption is needed. -/
 theorem isPullback_SpecMap_pullback_sections
     (U : (Spec (CommRingCat.of (p.pullback q))).Opens) :
     IsPullback

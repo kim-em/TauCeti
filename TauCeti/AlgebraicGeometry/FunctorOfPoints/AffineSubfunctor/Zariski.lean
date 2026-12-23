@@ -13,29 +13,37 @@ import TauCeti.Algebra.MvPolynomial.Division
 import TauCeti.RingTheory.Regular.PrimePair
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.RingTheory.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The affine subfunctors `V(I)` and `D(I)` and the Zariski topology
+# The affine subfunctors $`V(I)` and $`D(I)` and the Zariski topology
 
-This file proves the statements about the affine subfunctors `V(I)` and `D(I)` of `h_A` that
-involve the algebraic Zariski topology on `(CommAlgCat R)ᵒᵖ`.
+This file proves the statements about the affine subfunctors $`V(I)` and $`D(I)` of $`h_A` that
+involve the algebraic Zariski topology on the opposite category of {name}`CommAlgCat` $`R`.
 
 ## Main results
 
-* `sieveOfSection_iSup_openSubfunctor_mem_zariskiTopology`: `D(I)` is covered by the principal
-  opens `D(f)`, `f ∈ I`: for a point of `D(I)`, the sieve of arrows along which it lands in some
-  `D(f)` is a Zariski covering sieve. Hence `D(I)` lies in the Zariski sheafification of the
-  presheaf union of the `D(f)` (`openSubfunctor_le_sheafify_iSup`).
-* `eq_top_of_isRepresentable_openSubfunctor_pair`: if `[f, g]` is a weakly `A`-regular sequence,
-  so that `A` glues along the cover of `D(f, g)` by `D(f)` and `D(g)`
-  (`RingTheory.Sequence.IsWeaklyRegular.existsUnique_algebraMap_eq`), and `D(f, g)` is
-  representable, then `(f, g)` is the unit ideal.
-* `not_isRepresentable_openSubfunctor_two_X`: `D(2, x) ⊆ h_{ℤ[x]}` is not representable.
-* `not_exists_closedSubfunctor_eq_sheafify_sup_x_y`: on `k[x, y]` for a nontrivial ring `k`, the
-  Zariski sheafification of the presheaf union `V(x) ⊔ V(y)` is not a closed subfunctor: after
-  localizing at the origin neither `x` nor `y` becomes zero on `k[x, y] ⧸ ((x) ⊓ (y))`.
+* {forward (full := TauCeti.FunctorOfPoints.sieveOfSection_iSup_openSubfunctor_mem_zariskiTopology)}`sieveOfSection_iSup_openSubfunctor_mem_zariskiTopology`:
+  $`D(I)` is covered by the principal opens $`D(f)`, $`f \in I`: for a point of $`D(I)`, the sieve
+  of arrows along which it lands in some $`D(f)` is a Zariski covering sieve. Hence $`D(I)` lies in
+  the Zariski sheafification of the presheaf union of the $`D(f)`
+  ({forward (full := TauCeti.FunctorOfPoints.openSubfunctor_le_sheafify_iSup)}`openSubfunctor_le_sheafify_iSup`).
+* {forward (full := TauCeti.FunctorOfPoints.eq_top_of_isRepresentable_openSubfunctor_pair)}`eq_top_of_isRepresentable_openSubfunctor_pair`:
+  if $`[f, g]` is a weakly $`A`-regular sequence, so that $`A` glues along the cover of $`D(f, g)`
+  by $`D(f)` and $`D(g)`
+  ({name (scope := "TauCeti.RingTheory.Regular.RegularSequence")}`RingTheory.Sequence.IsWeaklyRegular.existsUnique_algebraMap_eq`),
+  and $`D(f, g)` is representable, then $`(f, g)` is the unit ideal.
+* {forward (full := TauCeti.FunctorOfPoints.not_isRepresentable_openSubfunctor_two_X)}`not_isRepresentable_openSubfunctor_two_X`:
+  $`D(2, x) \subseteq h_{\mathbb{Z}[x]}` is not representable.
+* {forward (full := TauCeti.FunctorOfPoints.not_exists_closedSubfunctor_eq_sheafify_sup_x_y)}`not_exists_closedSubfunctor_eq_sheafify_sup_x_y`:
+  on $`k[x, y]` for a nontrivial ring $`k`, the Zariski sheafification of the presheaf union
+  $`V(x) \sqcup V(y)` is not a closed subfunctor: after localizing at the origin neither $`x` nor
+  $`y` becomes zero on $`k[x, y] / ((x) \sqcap (y))`.
 
-The statement that `D(I ⊔ J)` is the Zariski-sheaf union of `D(I)` and `D(J)` is not treated here.
+The statement that $`D(I \sqcup J)` is the Zariski-sheaf union of $`D(I)` and $`D(J)` is not treated
+here.
 -/
 
 public section
@@ -48,14 +56,15 @@ namespace TauCeti.FunctorOfPoints
 
 variable {R : Type u} [CommRing R]
 
-/-! ### The cover of `D(I)` by principal opens -/
+/-! ### The cover of $`D(I)` by principal opens -/
 
 section Cover
 
 variable {A : CommAlgCat.{u} R}
 
-/-- `D(I)` is covered by the principal opens `D(f)`, `f ∈ I`: for a point `φ` of `D(I)`, the
-sieve of arrows `B ⟶ C` along which `φ` lands in some `D(f)` is a Zariski covering sieve. -/
+/-- $`D(I)` is covered by the principal opens $`D(f)`, $`f \in I`: for a point {lean}`φ` of $`D(I)`,
+the sieve of arrows $`B \longrightarrow C` along which {lean}`φ` lands in some $`D(f)` is a Zariski
+covering sieve. -/
 theorem sieveOfSection_iSup_openSubfunctor_mem_zariskiTopology {I : Ideal A}
     {B : CommAlgCat.{u} R} {φ : A ⟶ B} (hφ : φ.op ∈ (openSubfunctor A I).obj (op (op B))) :
     (⨆ f : I, openSubfunctor A (Ideal.span {(f : A)})).sieveOfSection
@@ -75,8 +84,8 @@ theorem sieveOfSection_iSup_openSubfunctor_mem_zariskiTopology {I : Ideal A}
     rw [CommAlgCat.hom_comp, AlgHom.comp_apply]
     exact isUnit_principalLocalizationMap_comp_apply (φ.hom (s.equivFin.symm i)) (𝟙 _)
 
-/-- `D(I)` lies in the Zariski sheafification of the presheaf union of the principal opens
-`D(f)`, `f ∈ I`. -/
+/-- $`D(I)` lies in the Zariski sheafification of the presheaf union of the principal opens
+$`D(f)`, $`f \in I`. -/
 theorem openSubfunctor_le_sheafify_iSup (I : Ideal A) :
     openSubfunctor A I ≤
       (⨆ f : I, openSubfunctor A (Ideal.span {(f : A)})).sheafify (zariskiTopology R) :=
@@ -84,14 +93,14 @@ theorem openSubfunctor_le_sheafify_iSup (I : Ideal A) :
 
 end Cover
 
-/-! ### Non-representability of `D(f, g)` -/
+/-! ### Non-representability of $`D(f, g)` -/
 
 section Representable
 
 variable {A : CommAlgCat.{u} R}
 
-/-- If `[f, g]` is a weakly `A`-regular sequence, then `D(f, g)` is representable only if `(f, g)`
-is the unit ideal. -/
+/-- If $`[f, g]` is a weakly {lean}`A`-regular sequence, then $`D(f, g)` is representable only if
+$`(f, g)` is the unit ideal. -/
 theorem eq_top_of_isRepresentable_openSubfunctor_pair {f g : A}
     (hfg : RingTheory.Sequence.IsWeaklyRegular A [f, g])
     (h : (openSubfunctor A (Ideal.span {f, g})).toFunctor.IsRepresentable) :
@@ -126,7 +135,8 @@ theorem eq_top_of_isRepresentable_openSubfunctor_pair {f g : A}
   rw [hid, mem_openSubfunctor_iff, CommAlgCat.hom_id] at hmem
   simpa using hmem
 
-/-- The ideal `(2, x)` of `ℤ[x]` is proper: it is killed by `ℤ[x] → 𝔽₂`, `x ↦ 0`. -/
+/-- The ideal $`(2, x)` of $`\mathbb{Z}[x]` is proper: it is killed by
+$`\mathbb{Z}[x] \to \mathbb{F}_2`, $`x \mapsto 0`. -/
 private theorem span_two_X_ne_top : Ideal.span {(2 : Polynomial ℤ), Polynomial.X} ≠ ⊤ := by
   let ε : Polynomial ℤ →+* ZMod 2 := Polynomial.eval₂RingHom (Int.castRingHom (ZMod 2)) 0
   have hle : Ideal.span {(2 : Polynomial ℤ), Polynomial.X} ≤ RingHom.ker ε := by
@@ -139,8 +149,9 @@ private theorem span_two_X_ne_top : Ideal.span {(2 : Polynomial ℤ), Polynomial
   have h1 : (1 : Polynomial ℤ) ∈ RingHom.ker ε := hle (h ▸ Submodule.mem_top)
   simp [ε] at h1
 
-/-- `D(2, x) ⊆ h_{ℤ[x]}` is not representable: `[2, x]` is a weakly regular sequence on `ℤ[x]`, so
-`ℤ[x]` glues along the cover of `D(2, x)` by `D(2)` and `D(x)`, but `(2, x)` is a proper ideal. -/
+/-- $`D(2, x) \subseteq h_{\mathbb{Z}[x]}` is not representable: $`[2, x]` is a weakly regular
+sequence on $`\mathbb{Z}[x]`, so $`\mathbb{Z}[x]` glues along the cover of $`D(2, x)` by $`D(2)` and
+$`D(x)`, but $`(2, x)` is a proper ideal. -/
 theorem not_isRepresentable_openSubfunctor_two_X :
     ¬ (openSubfunctor (of ℤ (Polynomial ℤ))
       (Ideal.span {(2 : Polynomial ℤ), Polynomial.X})).toFunctor.IsRepresentable := fun h ↦ by
@@ -156,14 +167,14 @@ theorem not_isRepresentable_openSubfunctor_two_X :
 
 end Representable
 
-/-! ### `V(x) ⊔ V(y)` is not closed after Zariski sheafification -/
+/-! ### $`V(x) \sqcup V(y)` is not closed after Zariski sheafification -/
 
 section Union
 
 variable {k : Type u} [CommRing k] [Nontrivial k]
 
-/-- On `k[x, y]` for a nontrivial ring `k`, the Zariski sheafification of the presheaf union
-`V(x) ⊔ V(y)` is not a closed subfunctor. -/
+/-- On $`k[x, y]` for a nontrivial ring {lean}`k`, the Zariski sheafification of the presheaf union
+$`V(x) \sqcup V(y)` is not a closed subfunctor. -/
 theorem not_exists_closedSubfunctor_eq_sheafify_sup_x_y :
     let A := of k (MvPolynomial (Fin 2) k)
     ¬ ∃ K : Ideal A, closedSubfunctor A K =

@@ -7,14 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Coordinates
 public import TauCeti.Analysis.Normed.Field.ZPowers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative parameters for Tate uniformisation
 
-The two Tate coordinate series descend to `Kˣ ⧸ Subgroup.zpowers q` by their established
-periodicity. `tateQuotientCoordinates` records the pair of descended coordinates, and
-`tateQuotientCoordinates_eq_normalized` evaluates them at the unique representative in the
-fundamental annulus `‖q‖ < ‖u‖ ≤ 1`.
+The two Tate coordinate series descend to $`K^\times` modulo {name}`Subgroup.zpowers` of $`q` by
+their established periodicity.
+{forward (full := TauCeti.tateQuotientCoordinates)}`tateQuotientCoordinates` records the pair of
+descended coordinates, and
+{forward (full := TauCeti.tateQuotientCoordinates_eq_normalized)}`tateQuotientCoordinates_eq_normalized`
+evaluates them at the unique representative in the fundamental annulus $`\|q\| < \|u\| \le 1`.
 
 The identity coset is the exceptional parameter intended to map to the point at infinity.
 The descended coordinates at the identity retain the totalised values of the series; they are
@@ -23,8 +28,8 @@ group homomorphism property of uniformisation is asserted in this file.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
 -/
 
 public section

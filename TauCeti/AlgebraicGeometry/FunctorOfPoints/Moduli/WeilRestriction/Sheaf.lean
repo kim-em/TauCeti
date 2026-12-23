@@ -10,26 +10,31 @@ public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Moduli.WeilRestriction.B
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Zariski.Basic
 
 import TauCeti.RingTheory.Ideal.Maps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil restriction preserves Zariski sheaves
 
-For an `A`-algebra `B`, base change `T ↦ B ⊗[A] T` sends a Zariski covering family
-`T → T[1/fᵢ]` of `A`-algebras to a family refined by the Zariski covering family
-`B ⊗[A] T → (B ⊗[A] T)[1/(1 ⊗ fᵢ)]` of `B`-algebras. So the functor of affine sites
-`(CommAlgCat A)ᵒᵖ ⥤ (CommAlgCat B)ᵒᵖ` induced by base change preserves covers; it is a right
-adjoint, hence representably flat, so it is continuous. The Weil restriction of a presheaf is
-precomposition with this functor, so it sends Zariski sheaves to Zariski sheaves.
+For an $`A`-algebra $`B`, base change $`T \mapsto B \otimes_{A} T` sends a Zariski covering family
+$`T \to T[1/f_i]` of $`A`-algebras to a family refined by the Zariski covering family
+$`B \otimes_{A} T \to (B \otimes_{A} T)[1/(1 \otimes f_i)]` of $`B`-algebras. So the functor of
+affine sites
+$`\operatorname{CommAlgCat}(A)^{\mathrm{op}} \to \operatorname{CommAlgCat}(B)^{\mathrm{op}}` induced
+by base change preserves covers; it is a right adjoint, hence representably flat, so it is
+continuous. The Weil restriction of a presheaf is precomposition with this functor, so it sends
+Zariski sheaves to Zariski sheaves.
 
-No finiteness of `B` over `A` is needed.
+No finiteness of $`B` over $`A` is needed.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.coverPreserving_extendScalars_op`: base change preserves Zariski
+* {forward}`TauCeti.FunctorOfPoints.coverPreserving_extendScalars_op`: base change preserves Zariski
   covers.
-* `TauCeti.FunctorOfPoints.isSheaf_weilRestriction`: the Weil restriction of a Zariski sheaf is a
-  Zariski sheaf.
-* `TauCeti.FunctorOfPoints.weilRestrictionSheafFunctor`: Weil restriction as a functor of
+* {forward}`TauCeti.FunctorOfPoints.isSheaf_weilRestriction`: the Weil restriction of a Zariski
+  sheaf is a Zariski sheaf.
+* {forward}`TauCeti.FunctorOfPoints.weilRestrictionSheafFunctor`: Weil restriction as a functor of
   Zariski sheaves.
 
 ## References
@@ -49,8 +54,8 @@ namespace TauCeti.FunctorOfPoints
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 
 variable {A B} in
-/-- The base change of a principal localization `T → T[1/f]` is refined by the principal
-localization `B ⊗[A] T → (B ⊗[A] T)[1/(1 ⊗ f)]`. -/
+/-- The base change of a principal localization $`T \to T[1/f]` is refined by the principal
+localization $`B \otimes_{A} T \to (B \otimes_{A} T)[1/(1 \otimes f)]`. -/
 private theorem exists_extendScalars_map_principalLocalizationMap_comp_eq (T : CommAlgCat.{u} A)
     (f : T) :
     ∃ v : (CommAlgCat.extendScalars.{u, u, u} A B).obj
@@ -70,7 +75,7 @@ private theorem exists_extendScalars_map_principalLocalizationMap_comp_eq (T : C
   rw [← adj.homEquiv_naturality_left_symm, CommAlgCat.principalLocalizationMap_awayLift,
     Equiv.symm_apply_apply]
 
-/-- Base change `T ↦ B ⊗[A] T` preserves Zariski covers of affine test objects. -/
+/-- Base change $`T \mapsto B \otimes_{A} T` preserves Zariski covers of affine test objects. -/
 theorem coverPreserving_extendScalars_op :
     CoverPreserving (zariskiTopology A) (zariskiTopology B)
       (CommAlgCat.extendScalars.{u, u, u} A B).op where
@@ -101,10 +106,10 @@ theorem isSheaf_weilRestriction {F : (CommAlgCat.{u} B)ᵒᵖᵒᵖ ⥤ Type u}
     Presieve.IsSheaf (zariskiTopology A) (weilRestriction A B F) := by
   exact (CommAlgCat.extendScalars.{u, u, u} A B).op.op_comp_isSheaf_of_isSheaf_type _ hF
 
-/-- Weil restriction as a functor from Zariski sheaves on `(CommAlgCat B)ᵒᵖ` to Zariski sheaves
-on `(CommAlgCat A)ᵒᵖ`. Its body is exposed, like that of `weilRestrictionFunctor`, so that its
-values and morphisms are, definitionally, Weil restrictions of presheaves and of their
-morphisms. -/
+/-- Weil restriction as a functor from Zariski sheaves on {lean}`(CommAlgCat B)ᵒᵖ` to Zariski
+sheaves on {lean}`(CommAlgCat A)ᵒᵖ`. Its body is exposed, like that of
+{name}`weilRestrictionFunctor`, so that its values and morphisms are, definitionally, Weil
+restrictions of presheaves and of their morphisms. -/
 @[expose] noncomputable def weilRestrictionSheafFunctor :
     Sheaf (zariskiTopology B) (Type u) ⥤ Sheaf (zariskiTopology A) (Type u) :=
   (CommAlgCat.extendScalars.{u, u, u} A B).op.sheafPushforwardContinuous (Type u)

@@ -10,123 +10,188 @@ public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.HopfAlgebroid
 public import TauCeti.AlgebraicTopology.AlternatingCofaceMapComplex
 public import TauCeti.CategoryTheory.Groupoid.ActionCategory.Nerve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cobar construction of the Weierstrass Hopf algebroid
 
-Let `A = ℤ[a₁, a₂, a₃, a₄, a₆]` and `Γ = A[u, u⁻¹, r, s, t]` be the rings of objects and arrows
-of the Weierstrass Hopf algebroid. Its cobar construction is the cosimplicial commutative ring
-`[n] ↦ Γ^{⊗_A n}`, whose alternating coface complex is the cobar complex computing
-`Ext_Γ(A, A)`. This file constructs it and compares it with the groupoid of Weierstrass curves.
+Let $`A = \mathbb{Z}[a_1, a_2, a_3, a_4, a_6]` and $`\Gamma = A[u, u^{-1}, r, s, t]` be the rings of
+objects and arrows of the Weierstrass Hopf algebroid. Its cobar construction is the cosimplicial
+commutative ring $`[n] \mapsto \Gamma^{\otimes_A n}`, whose alternating coface complex is the cobar
+complex computing $`\operatorname{Ext}_{\Gamma}(A, A)`. This file constructs it and compares it with
+the groupoid of Weierstrass curves.
 
-The `n`-fold tensor power `Γ ⊗_A ⋯ ⊗_A Γ` is the ring `cobarRing n`, obtained from `A` by
-adjoining `n` times the coordinates `u, u⁻¹, r, s, t` of a change of variables
-(`TauCeti.WeierstrassChange.ChangeRing`). A homomorphism `cobarRing n →+* R` is therefore a
-Weierstrass curve `W` over `R` together with `n` changes of variables `C₀, …, Cₙ₋₁` over `R`
-(`cobarRingEquiv`), that is, a string `W → C₀ • W → C₁ • C₀ • W → ⋯` of `n` composable arrows
-of the action groupoid of `VariableChange R` on `WeierstrassCurve R` (`cobarNerveEquiv`). These
-are the `n`-simplices of the nerve of that groupoid. The structure maps `cobarMap` of the
-cosimplicial ring `cobarObject` are defined so that this identification is natural in `[n]`
-(`cobarNerveEquiv_comp_cobarMap`) and in `R` (`cobarNerveEquiv_comp`): the cobar construction
-corepresents the nerve of the Weierstrass groupoid, as a functor of the coefficient ring. Every
-coefficient ring is allowed, including rings with nilpotents and the zero ring.
+The $`n`-fold tensor power $`\Gamma \otimes_A \cdots \otimes_A \Gamma` is the ring
+{forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarRing n`, obtained from $`A` by
+adjoining $`n` times the coordinates $`u, u^{-1}, r, s, t` of a change of variables
+({name}`TauCeti.WeierstrassChange.ChangeRing`). A homomorphism from
+{forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarRing n` to $`R` is therefore a
+Weierstrass curve $`W` over $`R` together with $`n` changes of variables $`C_0, \ldots, C_{n-1}`
+over $`R` ({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarRingEquiv)}`cobarRingEquiv`),
+that is, a string $`W \to C_0 \cdot W \to C_1 \cdot C_0 \cdot W \to \cdots` of $`n` composable
+arrows of the action groupoid of {name (full := WeierstrassCurve.VariableChange)}`VariableChange`
+over $`R` on {forward_lean}`WeierstrassCurve R`
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarNerveEquiv)}`cobarNerveEquiv`). These are
+the $`n`-simplices of the nerve of that groupoid. The structure maps
+{forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap)}`cobarMap` of the cosimplicial ring
+{forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarObject)}`cobarObject` are defined so that
+this identification is natural in $`[n]`
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarNerveEquiv_comp_cobarMap)}`cobarNerveEquiv_comp_cobarMap`)
+and in $`R`
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarNerveEquiv_comp)}`cobarNerveEquiv_comp`):
+the cobar construction corepresents the nerve of the Weierstrass groupoid, as a functor of the
+coefficient ring. Every coefficient ring is allowed, including rings with nilpotents and the zero
+ring.
 
-In every degree the structure maps are given by explicit formulas: the last coface is the
-inclusion `algebraMap` of the first factors, the last codegeneracy is the counit on the last
-factor, the coface merging the last two arrows is a coproduct on the last two factors, and the
-other cofaces and codegeneracies are `ChangeRing.map` of those one degree lower. In low degrees
-these are the structure maps of the Hopf algebroid: the two cofaces `A → Γ` are
-the right unit `η_R` and the left unit `η_L`, the codegeneracy `Γ → A` is the counit `ε`, and the
-three cofaces `Γ → Γ ⊗_A Γ` are the inclusion `ChangeRing.map η_R` of the second factor, the
-coproduct `Δ` and the inclusion `algebraMap` of the first factor. These are the cofaces of the
-unnormalised cobar complex of `(A, Γ)` with coefficients in `A`, whose `n`-cochains are
-`Γ^{⊗_A n}`; here every coface is the one dual to the corresponding face of the nerve. The
-alternating coface complex is `cobarComplex`, with differential `∑ᵢ (-1)ⁱ δⁱ`. Its differential
-in degree `0` is `η_R - η_L`, and its degree `0` cocycles are the integral modular forms of
-weight `0`.
+In every degree the structure maps are given by explicit formulas: the last coface is the inclusion
+{name}`algebraMap` of the first factors, the last codegeneracy is the counit on the last factor, the
+coface merging the last two arrows is a coproduct on the last two factors, and the other cofaces and
+codegeneracies are {name (full := TauCeti.WeierstrassChange.ChangeRing.map)}`ChangeRing.map` of
+those one degree lower. In low degrees these are the structure maps of the Hopf algebroid: the two
+cofaces $`A \to \Gamma` are the right unit $`\eta_R` and the left unit $`\eta_L`, the codegeneracy
+$`\Gamma \to A` is the counit $`\varepsilon`, and the three cofaces
+$`\Gamma \to \Gamma \otimes_A \Gamma` are the inclusion
+{lean}`TauCeti.WeierstrassChange.ChangeRing.map TauCeti.WeierstrassHopfAlgebroid.rightUnit` of the
+second factor, the coproduct $`\Delta` and the inclusion {name}`algebraMap` of the first factor.
+These are the cofaces of the unnormalised cobar complex of $`(A, \Gamma)` with coefficients in
+$`A`, whose $`n`-cochains are $`\Gamma^{\otimes_A n}`; here every coface is the one dual to the
+corresponding face of the nerve. The alternating coface complex is
+{forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarComplex)}`cobarComplex`, with differential
+$`\sum_i (-1)^i \delta^i`. Its differential in degree $`0` is $`\eta_R - \eta_L`, and its degree
+$`0` cocycles are the integral modular forms of weight $`0`.
 
 The file also constructs the first two weighted cobar differentials, with coefficients in the
-weight-`k` character `χ = u⁻ᵏ` for every integer `k`, including negative tensor powers of the
-Hodge line. An arrow goes from `W` to `C • W`; in the ring of composable pairs the left factor is
-the first arrow and the right factor is the second. With this order,
+weight-$`k` character $`\chi = u^{-k}` for every integer $`k`, including negative tensor powers of
+the Hodge line. An arrow goes from $`W` to $`C \cdot W`; in the ring of composable pairs the left
+factor is the first arrow and the right factor is the second. With this order,
 
-* `d₀(f) = η_R(f) - χ η_L(f)`;
-* `d₁(a) = right(a) - Δ(a) + right(χ) left(a)`.
+* $`d_0(f) = \eta_R(f) - \chi \eta_L(f)`;
+* $`d_1(a) = \operatorname{right}(a) - \Delta(a) + \operatorname{right}(\chi) \operatorname{left}(a)`.
 
-We prove `d₁ d₀ = 0` and package these maps as a short complex of abelian groups. Its
-degree-zero kernel, in nonnegative weight, is exactly the module of integral modular forms. Every
-degree-one cocycle vanishes on identity arrows, so the unnormalized and normalized degree-one
-cocycle conditions agree. At weight `0` these are the formulas of the differentials of
-`cobarComplex` in degrees `0` and `1`.
+We prove $`d_1 d_0 = 0` and package these maps as a short complex of abelian groups. Its degree-zero
+kernel, in nonnegative weight, is exactly the module of integral modular forms. Every degree-one
+cocycle vanishes on identity arrows, so the unnormalized and normalized degree-one cocycle
+conditions agree. At weight $`0` these are the formulas of the differentials of
+{forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarComplex)}`cobarComplex` in degrees $`0` and
+$`1`.
 
-These differentials extend to the cobar complex of weight `k` in every degree. A cochain is read
-as a section of `ω^k` trivialized at the last curve of a string, so the weight-`k` structure map
-of `f : [m] ⟶ [n]` is `cobarMap f` followed by multiplication with the character `u⁻ᵏ` of the
-change of variables from the curve `W_{f m}` to the last curve `W_n` (`cobarWeight`). These
+These differentials extend to the cobar complex of weight $`k` in every degree. A cochain is read as
+a section of $`\omega^k` trivialized at the last curve of a string, so the weight-$`k` structure map
+of $`f : [m] \longrightarrow [n]` is
+{forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarMap f` followed by multiplication with
+the character $`u^{-k}` of the change of variables from the curve $`W_{f m}` to the last curve
+$`W_n` ({forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarWeight)}`cobarWeight`). These
 weights form a cocycle because the character is multiplicative under the coproduct, so the
-weight-`k` structure maps form a cosimplicial abelian group `weightedCobarObject k`, with
-alternating coface complex `weightedCobarComplex k`. Its differentials in degrees `0` and `1` are
-`cobarD₀ k` and `cobarD₁ k`. In weight `0` its structure maps are those of `cobarObject`, so
-`weightedCobarComplex 0` is `cobarComplex`, and the differentials and degree `0` cocycles of
-`cobarComplex` in low degrees are the weight-`0` cases of those of `weightedCobarComplex k`.
+weight-$`k` structure maps form a cosimplicial abelian group
+{forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`weightedCobarObject k`, with alternating
+coface complex {forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`weightedCobarComplex k`. Its
+differentials in degrees $`0` and $`1` are
+{forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarD₀ k` and
+{forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarD₁ k`. In weight $`0` its structure
+maps are those of {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarObject)}`cobarObject`, so
+{forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`weightedCobarComplex 0` is
+{forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarComplex)}`cobarComplex`, and the
+differentials and degree $`0` cocycles of
+{forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarComplex)}`cobarComplex` in low degrees are
+the weight-$`0` cases of those of
+{forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`weightedCobarComplex k`.
 
 ## Main definitions
 
-* `TauCeti.WeierstrassHopfAlgebroid.cobarRing`: the ring `Γ^{⊗_A n}`.
-* `TauCeti.WeierstrassHopfAlgebroid.cobarNerveEquiv`: homomorphisms `Γ^{⊗_A n} →+* R` classify
-  strings of `n` composable arrows of Weierstrass curves over `R`.
-* `TauCeti.WeierstrassHopfAlgebroid.cobarObject`: the cosimplicial commutative ring
-  `[n] ↦ Γ^{⊗_A n}`, with structure maps `cobarMap`.
-* `TauCeti.WeierstrassHopfAlgebroid.cobarComplex`: its alternating coface complex.
-* `TauCeti.WeierstrassHopfAlgebroid.weightCharacter`: the weight-`k` character `u⁻ᵏ` on arrows.
-* `TauCeti.WeierstrassHopfAlgebroid.cobarD₀`, `TauCeti.WeierstrassHopfAlgebroid.cobarD₁`,
-  `TauCeti.WeierstrassHopfAlgebroid.cobarShortComplex`: the first two weighted cobar
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.cobarRing`: the ring $`\Gamma^{\otimes_A n}`.
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.cobarNerveEquiv`: homomorphisms of rings
+  $`\Gamma^{\otimes_A n} \to R` classify strings of $`n` composable arrows of Weierstrass curves
+  over $`R`.
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.cobarObject`: the cosimplicial commutative ring
+  $`[n] \mapsto \Gamma^{\otimes_A n}`, with structure maps
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap)}`cobarMap`.
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.cobarComplex`: its alternating coface complex.
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.weightCharacter`: the weight-$`k` character $`u^{-k}`
+  on arrows.
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.cobarD₀`,
+  {forward}`TauCeti.WeierstrassHopfAlgebroid.cobarD₁`,
+  {forward}`TauCeti.WeierstrassHopfAlgebroid.cobarShortComplex`: the first two weighted cobar
   differentials and their short complex.
-* `TauCeti.WeierstrassHopfAlgebroid.weightedCobarObject`,
-  `TauCeti.WeierstrassHopfAlgebroid.weightedCobarComplex`: the weight-`k` cosimplicial abelian
-  group `[n] ↦ Γ^{⊗_A n}`, with structure maps `weightedCobarMap k`, and its cobar complex.
+* {forward}`TauCeti.WeierstrassHopfAlgebroid.weightedCobarObject`,
+  {forward}`TauCeti.WeierstrassHopfAlgebroid.weightedCobarComplex`: the weight-$`k` cosimplicial
+  abelian group $`[n] \mapsto \Gamma^{\otimes_A n}`, with structure maps
+  {forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`weightedCobarMap k`, and its cobar
+  complex.
 
 ## Main results
 
-* `cobarNerveEquiv_comp_cobarMap`: precomposition with the structure map of `f : [m] ⟶ [n]` is
-  the simplicial operator of `f` on the nerve of the Weierstrass groupoid;
-  `cobarRingEquiv_comp_cobarMap` is the same statement in coordinates.
-* `cobarMap_δ_last`, `cobarMap_δ_castSucc_castSucc`, `cobarMap_δ_castSucc_last`,
-  `cobarMap_σ_last`, `cobarMap_σ_castSucc`: the cofaces and codegeneracies in every degree.
-* `cobarMap_δ_zero_eq_rightUnit`, `cobarMap_δ_one_eq_algebraMap`, `cobarMap_σ_zero_eq_counit`:
-  the cofaces `A → Γ` are `η_R` and `η_L`, and the codegeneracy `Γ → A` is `ε`.
-* `cobarMap_δ_zero_eq_map_rightUnit`, `cobarMap_δ_one_eq_coproduct`,
-  `cobarMap_δ_two_eq_algebraMap`: the cofaces `Γ → Γ ⊗_A Γ` are the inclusion of the second
-  factor, the coproduct `Δ` and the inclusion of the first factor.
-* `cobarComplex_d_hom_apply`: the differential of the cobar complex is `∑ᵢ (-1)ⁱ δⁱ`;
-  `cobarComplex_d_zero_one_hom_apply` and `cobarComplex_d_one_two_hom_apply` make it explicit in
-  degrees `0` and `1`, where it is `η_R - η_L` and `x ↦ 1 ⊗ x - Δ x + x ⊗ 1`.
-* `WeierstrassCurve.isIntegralModularForm_zero_iff_cobarComplex_d_zero_one_hom_apply_eq_zero`:
-  the degree `0` cocycles of the cobar complex are the integral modular forms of weight `0`.
-* `cobarD₁_cobarD₀`: the two weighted cobar differentials compose to zero;
-  `cobarD₀_specialize` and `cobarD₁_specialize` evaluate them on curves and changes of variables.
-* `ker_cobarD₀_natCast`: in weight `k ≥ 0`, the degree-zero weighted cocycles are the integral
-  modular forms of weight `k`.
-* `counit_eq_zero_of_cobarD₁_eq_zero`: every degree-one weighted cocycle is normalized.
-* `cobarWeight_comp`: the weights of the structure maps are a cocycle, so `weightedCobarMap_comp`
-  holds and `weightedCobarObject k` is a cosimplicial object.
-* `cobarWeight_δ_one_eq_weightCharacter`, `cobarWeight_δ_two_eq_map_weightCharacter`: the
-  nontrivial weights of the cofaces in degrees `0` and `1`.
-* `weightedCobarComplex_d_hom_apply`: the differential of the weight-`k` cobar complex is
-  `∑ᵢ (-1)ⁱ δⁱ`; `weightedCobarComplex_d_zero_one_hom_apply` and
-  `weightedCobarComplex_d_one_two_hom_apply` identify it in degrees `0` and `1` with `cobarD₀ k`
-  and `cobarD₁ k`.
-* `WeierstrassCurve.isIntegralModularForm_iff_weightedCobarComplex_d_zero_one_hom_apply_eq_zero`:
-  for `k ≥ 0`, the degree `0` cocycles of the weight-`k` cobar complex are the integral modular
-  forms of weight `k`.
-* `weightedCobarObject_zero`, `weightedCobarComplex_zero`: in weight `0` the weighted cobar
-  construction and its complex are `cobarObject` and `cobarComplex`.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarNerveEquiv_comp_cobarMap)}`cobarNerveEquiv_comp_cobarMap`:
+  precomposition with the structure map of $`f : [m] \longrightarrow [n]` is the simplicial operator
+  of $`f` on the nerve of the Weierstrass groupoid;
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarRingEquiv_comp_cobarMap)}`cobarRingEquiv_comp_cobarMap`
+  is the same statement in coordinates.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_δ_last)}`cobarMap_δ_last`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_δ_castSucc_castSucc)}`cobarMap_δ_castSucc_castSucc`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_δ_castSucc_last)}`cobarMap_δ_castSucc_last`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_σ_last)}`cobarMap_σ_last`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_σ_castSucc)}`cobarMap_σ_castSucc`: the
+  cofaces and codegeneracies in every degree.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_δ_zero_eq_rightUnit)}`cobarMap_δ_zero_eq_rightUnit`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_δ_one_eq_algebraMap)}`cobarMap_δ_one_eq_algebraMap`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_σ_zero_eq_counit)}`cobarMap_σ_zero_eq_counit`:
+  the cofaces $`A \to \Gamma` are $`\eta_R` and $`\eta_L`, and the codegeneracy $`\Gamma \to A` is
+  $`\varepsilon`.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_δ_zero_eq_map_rightUnit)}`cobarMap_δ_zero_eq_map_rightUnit`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_δ_one_eq_coproduct)}`cobarMap_δ_one_eq_coproduct`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarMap_δ_two_eq_algebraMap)}`cobarMap_δ_two_eq_algebraMap`:
+  the cofaces $`\Gamma \to \Gamma \otimes_A \Gamma` are the inclusion of the second factor, the
+  coproduct $`\Delta` and the inclusion of the first factor.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarComplex_d_hom_apply)}`cobarComplex_d_hom_apply`:
+  the differential of the cobar complex is $`\sum_i (-1)^i \delta^i`;
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarComplex_d_zero_one_hom_apply)}`cobarComplex_d_zero_one_hom_apply`
+  and
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarComplex_d_one_two_hom_apply)}`cobarComplex_d_one_two_hom_apply`
+  make it explicit in degrees $`0` and $`1`, where it is $`\eta_R - \eta_L` and
+  $`x \mapsto 1 \otimes x - \Delta x + x \otimes 1`.
+* {forward}`WeierstrassCurve.isIntegralModularForm_zero_iff_cobarComplex_d_zero_one_hom_apply_eq_zero`:
+  the degree $`0` cocycles of the cobar complex are the integral modular forms of weight $`0`.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarD₁_cobarD₀)}`cobarD₁_cobarD₀`: the two
+  weighted cobar differentials compose to zero;
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarD₀_specialize)}`cobarD₀_specialize` and
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarD₁_specialize)}`cobarD₁_specialize`
+  evaluate them on curves and changes of variables.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.ker_cobarD₀_natCast)}`ker_cobarD₀_natCast`: in
+  weight $`k \ge 0`, the degree-zero weighted cocycles are the integral modular forms of weight
+  $`k`.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.counit_eq_zero_of_cobarD₁_eq_zero)}`counit_eq_zero_of_cobarD₁_eq_zero`:
+  every degree-one weighted cocycle is normalized.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarWeight_comp)}`cobarWeight_comp`: the
+  weights of the structure maps are a cocycle, so
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.weightedCobarMap_comp)}`weightedCobarMap_comp`
+  holds and {forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`weightedCobarObject k` is a
+  cosimplicial object.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarWeight_δ_one_eq_weightCharacter)}`cobarWeight_δ_one_eq_weightCharacter`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarWeight_δ_two_eq_map_weightCharacter)}`cobarWeight_δ_two_eq_map_weightCharacter`:
+  the nontrivial weights of the cofaces in degrees $`0` and $`1`.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.weightedCobarComplex_d_hom_apply)}`weightedCobarComplex_d_hom_apply`:
+  the differential of the weight-$`k` cobar complex is $`\sum_i (-1)^i \delta^i`;
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.weightedCobarComplex_d_zero_one_hom_apply)}`weightedCobarComplex_d_zero_one_hom_apply`
+  and
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.weightedCobarComplex_d_one_two_hom_apply)}`weightedCobarComplex_d_one_two_hom_apply`
+  identify it in degrees $`0` and $`1` with
+  {forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarD₀ k` and
+  {forward_lean (ns := TauCeti.WeierstrassHopfAlgebroid)}`cobarD₁ k`.
+* {forward}`WeierstrassCurve.isIntegralModularForm_iff_weightedCobarComplex_d_zero_one_hom_apply_eq_zero`:
+  for $`k \ge 0`, the degree $`0` cocycles of the weight-$`k` cobar complex are the integral modular
+  forms of weight $`k`.
+* {forward (full := TauCeti.WeierstrassHopfAlgebroid.weightedCobarObject_zero)}`weightedCobarObject_zero`,
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.weightedCobarComplex_zero)}`weightedCobarComplex_zero`:
+  in weight $`0` the weighted cobar construction and its complex are
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarObject)}`cobarObject` and
+  {forward (full := TauCeti.WeierstrassHopfAlgebroid.cobarComplex)}`cobarComplex`.
 
 ## References
 
-* D. C. Ravenel, *Complex Cobordism and Stable Homotopy Groups of Spheres*, Appendix A1.2
+* D. C. Ravenel, _Complex Cobordism and Stable Homotopy Groups of Spheres_, Appendix A1.2
   (the cobar complex of a Hopf algebroid, Definition A1.2.11).
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, in *Groups, homotopy and
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, in *Groups, homotopy and
   configuration spaces*, Geom. Topol. Monogr. 13 (2008), §3 (the Weierstrass Hopf algebroid and
   its cobar complex).
 -/
@@ -143,7 +208,7 @@ namespace TauCeti.WeierstrassHopfAlgebroid
 
 open MvPolynomial _root_.WeierstrassCurve WeierstrassChange WeierstrassChange.ChangeRing
 
-/-- The weight-`k` character on arrows, with the inverse-power convention `u⁻ᵏ`. -/
+/-- The weight-{lean}`k` character on arrows, with the inverse-power convention $`u^{-k}`. -/
 def weightCharacter (k : ℤ) : ArrowRingˣ :=
   (universalChange (MvPolynomial Coeff ℤ)).u ^ (-k)
 
@@ -203,7 +268,7 @@ theorem weightCharacter_specialize (k : ℤ) {R : Type*} [CommRing R]
       C.u ^ (-k) := by rw [weightCharacter, map_zpow, h]
   exact congrArg Units.val h'
 
-/-- The first cobar differential for the weight-`k` coefficient line. -/
+/-- The first cobar differential for the weight-{lean}`k` coefficient line. -/
 def cobarD₀ (k : ℤ) : MvPolynomial Coeff ℤ →ₗ[ℤ] ArrowRing :=
   rightUnit.toAddMonoidHom.toIntLinearMap -
     (LinearMap.mulLeft ℤ (weightCharacter k : ArrowRing)).comp
@@ -316,22 +381,23 @@ namespace TauCeti.WeierstrassHopfAlgebroid
 open _root_.WeierstrassCurve TauCeti.WeierstrassChange TauCeti.WeierstrassChange.ChangeRing
   TauCeti.ActionGroupoid
 
-/-! ### The rings `Γ^{⊗_A n}` -/
+/-! ### The rings $`\Gamma^{\otimes_A n}` -/
 
-/-- The ring `Γ^{⊗_A n} = Γ ⊗_A ⋯ ⊗_A Γ` of strings of `n` composable arrows of the Weierstrass
-Hopf algebroid: `A = ℤ[a₁, ⋯, a₆]` for `n = 0`, and `cobarRing n` with the coordinates
-`u, u⁻¹, r, s, t` of one more change of variables adjoined for `n + 1`. The adjoined coordinates
-are those of the last arrow. So `cobarRing 1` is `ArrowRing` and `cobarRing 2` is
-`ChangeRing ArrowRing`, the ring `Γ ⊗_A Γ` of the coproduct. -/
+/-- The ring $`\Gamma^{\otimes_A n} = \Gamma \otimes_A \cdots \otimes_A \Gamma` of strings of $`n`
+composable arrows of the Weierstrass Hopf algebroid: $`A = \mathbb{Z}[a_1, \cdots, a_6]` for
+$`n = 0`, and {forward_lean}`cobarRing n` with the coordinates $`u, u^{-1}, r, s, t` of one more
+change of variables adjoined for $`n + 1`. The adjoined coordinates are those of the last arrow. So
+{lean}`cobarRing 1` is {name}`ArrowRing` and {lean}`cobarRing 2` is {lean}`ChangeRing ArrowRing`,
+the ring $`\Gamma \otimes_A \Gamma` of the coproduct. -/
 abbrev cobarRing : ℕ → CommRingCat.{0}
   | 0 => CommRingCat.of (MvPolynomial Coeff ℤ)
   | n + 1 => CommRingCat.of (ChangeRing (cobarRing n))
 
 variable (R : Type u) [CommRing R]
 
-/-- Homomorphisms `Γ^{⊗_A n} →+* R` classify a Weierstrass curve `W` over `R` with `n` changes of
-variables `C₀, …, Cₙ₋₁` over `R`: the string of composable arrows
-`W → C₀ • W → C₁ • C₀ • W → ⋯`. -/
+/-- Homomorphisms of rings $`\Gamma^{\otimes_A n} \to R` classify a Weierstrass curve $`W` over
+{lean}`R` with {lean}`n` changes of variables $`C_0, \ldots, C_{n-1}` over {lean}`R`: the string of
+composable arrows $`W \to C_0 \cdot W \to C_1 \cdot C_0 \cdot W \to \cdots`. -/
 def cobarRingEquiv : (n : ℕ) → (cobarRing n →+* R) ≃ WeierstrassCurve R × (Fin n → VariableChange R)
   | 0 =>
     { toFun k := (WeierstrassCurve.map Universal.curve k, Fin.elim0)
@@ -345,20 +411,21 @@ def cobarRingEquiv : (n : ℕ) → (cobarRing n →+* R) ≃ WeierstrassCurve R 
       (Equiv.prodAssoc _ _ _).trans <| Equiv.prodCongr (Equiv.refl _) <|
         (Equiv.prodComm _ _).trans (Fin.snocEquiv fun _ ↦ VariableChange R)
 
-/-- A homomorphism `k : A →+* R` classifies the specialization of the universal curve along `k`,
-with no arrows. -/
+/-- A homomorphism {lean}`k` from $`A` to {lean}`R` classifies the specialization of the universal
+curve along {lean}`k`, with no arrows. -/
 theorem cobarRingEquiv_zero_apply (k : cobarRing 0 →+* R) :
     cobarRingEquiv R 0 k = (WeierstrassCurve.map Universal.curve k, Fin.elim0) :=
   (rfl)
 
-/-- The homomorphism `A →+* R` classifying a curve `W` is the specialization `W.specialize`. -/
+/-- The homomorphism from $`A` to {lean}`R` classifying a curve $`W` is the specialization
+{name}`WeierstrassCurve.specialize` of $`W`. -/
 theorem cobarRingEquiv_zero_symm_apply (p : WeierstrassCurve R × (Fin 0 → VariableChange R)) :
     (cobarRingEquiv R 0).symm p = p.1.specialize :=
   (rfl)
 
-/-- The string classified by `k : Γ^{⊗_A (n + 1)} →+* R` consists of the string classified by the
-restriction of `k` to the first `n` factors, followed by the change of variables classified by `k`
-on the last factor. -/
+/-- The string classified by {lean}`(k : cobarRing (n + 1) →+* R)` consists of the string
+classified by the restriction of {lean}`k` to the first {lean}`n` factors, followed by the change
+of variables classified by {lean}`k` on the last factor. -/
 theorem cobarRingEquiv_succ_apply (n : ℕ) (k : cobarRing (n + 1) →+* R) :
     cobarRingEquiv R (n + 1) k =
       ((cobarRingEquiv R n (k.comp (algebraMap (cobarRing n) (cobarRing (n + 1))))).1,
@@ -366,9 +433,9 @@ theorem cobarRingEquiv_succ_apply (n : ℕ) (k : cobarRing (n + 1) →+* R) :
           ((universalChange (cobarRing n)).map k)) := by
   simp [cobarRingEquiv]
 
-/-- The homomorphism `Γ^{⊗_A (n + 1)} →+* R` classifying a string of `n + 1` arrows restricts on the
-first `n` factors to the homomorphism classifying its first `n` arrows, and classifies its last
-change of variables on the last factor. -/
+/-- The homomorphism from $`\Gamma^{\otimes_A (n + 1)}` to {lean}`R` classifying a string of
+$`n + 1` arrows restricts on the first {lean}`n` factors to the homomorphism classifying its first
+{lean}`n` arrows, and classifies its last change of variables on the last factor. -/
 theorem cobarRingEquiv_succ_symm_apply (n : ℕ)
     (p : WeierstrassCurve R × (Fin (n + 1) → VariableChange R)) :
     (cobarRingEquiv R (n + 1)).symm p =
@@ -376,8 +443,8 @@ theorem cobarRingEquiv_succ_symm_apply (n : ℕ)
   (rfl)
 
 variable {R} in
-/-- The classification of `cobarRingEquiv` is natural in the coefficient ring: composing with
-`φ : R →+* S` base changes the curve and every change of variables along `φ`. -/
+/-- The classification of {name}`cobarRingEquiv` is natural in the coefficient ring: composing with
+{lean}`φ : R →+* S` base changes the curve and every change of variables along {lean}`φ`. -/
 theorem cobarRingEquiv_comp {S : Type*} [CommRing S] (φ : R →+* S) :
     ∀ (n : ℕ) (k : cobarRing n →+* R), cobarRingEquiv S n (φ.comp k) =
       ((cobarRingEquiv R n k).1.map φ, fun i ↦ ((cobarRingEquiv R n k).2 i).map φ)
@@ -387,16 +454,16 @@ theorem cobarRingEquiv_comp {S : Type*} [CommRing S] (φ : R →+* S) :
       cobarRingEquiv_comp φ n, ← VariableChange.map_map]
     exact Prod.ext rfl (Fin.comp_snoc (fun C : VariableChange R ↦ C.map φ) _ _).symm
 
-/-- The curve classified by `k : Γ^{⊗_A (n + 1)} →+* R` is the curve classified by the restriction
-of `k` to the first `n` factors. -/
+/-- The curve classified by {lean}`(k : cobarRing (n + 1) →+* R)` is the curve classified by the
+restriction of {lean}`k` to the first {lean}`n` factors. -/
 @[simp]
 theorem cobarRingEquiv_succ_apply_fst (n : ℕ) (k : cobarRing (n + 1) →+* R) :
     (cobarRingEquiv R (n + 1) k).1 =
       (cobarRingEquiv R n (k.comp (algebraMap (cobarRing n) (cobarRing (n + 1))))).1 := by
   rw [cobarRingEquiv_succ_apply]
 
-/-- The first `n` changes of variables classified by `k : Γ^{⊗_A (n + 1)} →+* R` are those
-classified by the restriction of `k` to the first `n` factors. -/
+/-- The first {lean}`n` changes of variables classified by {lean}`(k : cobarRing (n + 1) →+* R)`
+are those classified by the restriction of {lean}`k` to the first {lean}`n` factors. -/
 @[simp]
 theorem cobarRingEquiv_succ_apply_snd_castSucc (n : ℕ) (k : cobarRing (n + 1) →+* R)
     (i : Fin n) :
@@ -405,8 +472,8 @@ theorem cobarRingEquiv_succ_apply_snd_castSucc (n : ℕ) (k : cobarRing (n + 1) 
   rw [cobarRingEquiv_succ_apply]
   exact Fin.snoc_castSucc (α := fun _ ↦ VariableChange R) _ _ _
 
-/-- The last change of variables classified by `k : Γ^{⊗_A (n + 1)} →+* R` is the image of the
-universal change of variables of the last factor. -/
+/-- The last change of variables classified by {lean}`(k : cobarRing (n + 1) →+* R)` is the image
+of the universal change of variables of the last factor. -/
 @[simp]
 theorem cobarRingEquiv_succ_apply_snd_last (n : ℕ) (k : cobarRing (n + 1) →+* R) :
     (cobarRingEquiv R (n + 1) k).2 (Fin.last n) = (universalChange (cobarRing n)).map k := by
@@ -415,35 +482,37 @@ theorem cobarRingEquiv_succ_apply_snd_last (n : ℕ) (k : cobarRing (n + 1) →+
 
 /-! ### Strings of composable arrows -/
 
-/-- **The cobar rings corepresent the nerve of the Weierstrass groupoid**: homomorphisms
-`Γ^{⊗_A n} →+* R` classify strings of `n` composable arrows of the action groupoid of the changes
-of variables over `R` on the Weierstrass curves over `R`, the `n`-simplices of its nerve. -/
+/-- *The cobar rings corepresent the nerve of the Weierstrass groupoid*: homomorphisms of rings
+$`\Gamma^{\otimes_A n} \to R` classify strings of {lean}`n` composable arrows of the action groupoid
+of the changes of variables over {lean}`R` on the Weierstrass curves over {lean}`R`, the
+{lean}`n`-simplices of its nerve. -/
 def cobarNerveEquiv (n : ℕ) : (cobarRing n →+* R) ≃
     ComposableArrows (ActionCategory (VariableChange R) (WeierstrassCurve R)) n :=
   (cobarRingEquiv R n).trans (nerveEquiv _ _ n).symm
 
-/-- The string classified by `k` is the string with the curve and the changes of variables
-classified by `k` under `cobarRingEquiv`. -/
+/-- The string classified by {lean}`k` is the string with the curve and the changes of variables
+classified by {lean}`k` under {name}`cobarRingEquiv`. -/
 theorem cobarNerveEquiv_apply (n : ℕ) (k : cobarRing n →+* R) :
     cobarNerveEquiv R n k = (nerveEquiv _ _ n).symm (cobarRingEquiv R n k) :=
   (rfl)
 
 /-- The homomorphism classifying a string is the one classifying its first curve and its
-consecutive changes of variables under `cobarRingEquiv`. -/
+consecutive changes of variables under {name}`cobarRingEquiv`. -/
 theorem cobarNerveEquiv_symm_apply (n : ℕ)
     (F : ComposableArrows (ActionCategory (VariableChange R) (WeierstrassCurve R)) n) :
     (cobarNerveEquiv R n).symm F = (cobarRingEquiv R n).symm (nerveEquiv _ _ n F) :=
   (rfl)
 
-/-- In the coordinates of `TauCeti.ActionGroupoid.nerveEquiv`, the string classified by `k` has
-the curve and the changes of variables classified by `k` under `cobarRingEquiv`. -/
+/-- In the coordinates of {name}`TauCeti.ActionGroupoid.nerveEquiv`, the string classified by
+{lean}`k` has the curve and the changes of variables classified by {lean}`k` under
+{name}`cobarRingEquiv`. -/
 theorem nerveEquiv_cobarNerveEquiv (n : ℕ) (k : cobarRing n →+* R) :
     nerveEquiv _ _ n (cobarNerveEquiv R n k) = cobarRingEquiv R n k :=
   (nerveEquiv _ _ n).apply_symm_apply _
 
 variable {R} in
-/-- The classification of `cobarNerveEquiv` is natural in the coefficient ring: composing with
-`φ : R →+* S` applies the functor induced by base change along `φ`. -/
+/-- The classification of {name}`cobarNerveEquiv` is natural in the coefficient ring: composing with
+{lean}`φ : R →+* S` applies the functor induced by base change along {lean}`φ`. -/
 theorem cobarNerveEquiv_comp {S : Type*} [CommRing S] (φ : R →+* S) (n : ℕ)
     (k : cobarRing n →+* R) :
     cobarNerveEquiv S n (φ.comp k) =
@@ -454,8 +523,8 @@ theorem cobarNerveEquiv_comp {S : Type*} [CommRing S] (φ : R →+* S) (n : ℕ)
     mapMulActionHom_apply, VariableChange.mapHom_apply]
 
 variable {R} in
-/-- The homomorphism classifying the base change of a string along `φ : R →+* S` is the
-composite of `φ` with the homomorphism classifying the string. -/
+/-- The homomorphism classifying the base change of a string along {lean}`φ : R →+* S` is the
+composite of {lean}`φ` with the homomorphism classifying the string. -/
 theorem cobarNerveEquiv_symm_mapComposableArrows_obj {S : Type*} [CommRing S] (φ : R →+* S)
     (n : ℕ) (F : ComposableArrows (ActionCategory (VariableChange R) (WeierstrassCurve R)) n) :
     (cobarNerveEquiv S n).symm
@@ -466,22 +535,23 @@ theorem cobarNerveEquiv_symm_mapComposableArrows_obj {S : Type*} [CommRing S] (�
 
 /-! ### The cosimplicial ring -/
 
-/-- The structure map `Γ^{⊗_A m} →+* Γ^{⊗_A n}` of `f : [m] ⟶ [n]` of the cobar construction. It
-classifies the image of the universal string of `n` composable arrows under the simplicial
-operator of `f` on the nerve (`cobarNerveEquiv_cobarMap`). -/
+/-- The structure map $`\Gamma^{\otimes_A m} \to \Gamma^{\otimes_A n}` (a ring homomorphism) of
+$`f : [m] \longrightarrow [n]` of the cobar construction. It classifies the image of the universal
+string of {lean}`n` composable arrows under the simplicial operator of {lean}`f` on the nerve
+({forward}`cobarNerveEquiv_cobarMap`). -/
 def cobarMap {m n : SimplexCategory} (f : m ⟶ n) : cobarRing m.len →+* cobarRing n.len :=
   (cobarNerveEquiv _ m.len).symm
     ((nerve _).map f.op (cobarNerveEquiv _ n.len (RingHom.id (cobarRing n.len))))
 
-/-- The structure map `cobarMap f` classifies the image of the universal string under the
-simplicial operator of `f : [m] ⟶ [n]` on the nerve of the Weierstrass groupoid. -/
+/-- The structure map {lean}`cobarMap f` classifies the image of the universal string under the
+simplicial operator of $`f : [m] \longrightarrow [n]` on the nerve of the Weierstrass groupoid. -/
 theorem cobarNerveEquiv_cobarMap {m n : SimplexCategory} (f : m ⟶ n) :
     cobarNerveEquiv _ m.len (cobarMap f) =
       (nerve _).map f.op (cobarNerveEquiv _ n.len (RingHom.id (cobarRing n.len))) :=
   Equiv.apply_symm_apply _ _
 
-/-- Precomposing with `cobarMap f` acts on strings of composable arrows by the simplicial operator
-of `f : [m] ⟶ [n]` on the nerve of the Weierstrass groupoid. -/
+/-- Precomposing with {lean}`cobarMap f` acts on strings of composable arrows by the simplicial
+operator of $`f : [m] \longrightarrow [n]` on the nerve of the Weierstrass groupoid. -/
 theorem cobarNerveEquiv_comp_cobarMap {m n : SimplexCategory} (f : m ⟶ n)
     (k : cobarRing n.len →+* R) :
     cobarNerveEquiv R m.len (k.comp (cobarMap f)) =
@@ -495,7 +565,8 @@ theorem cobarNerveEquiv_comp_cobarMap {m n : SimplexCategory} (f : m ⟶ n)
   exact Functor.assoc _ _ _
 
 /-- The homomorphism classifying the image of a string under the simplicial operator of
-`f : [m] ⟶ [n]` is the composite of `cobarMap f` with the homomorphism classifying the string. -/
+$`f : [m] \longrightarrow [n]` is the composite of {lean}`cobarMap f` with the homomorphism
+classifying the string. -/
 theorem cobarNerveEquiv_symm_nerve_map {m n : SimplexCategory} (f : m ⟶ n)
     (F : ComposableArrows (ActionCategory (VariableChange R) (WeierstrassCurve R)) n.len) :
     (cobarNerveEquiv R m.len).symm ((nerve _).map f.op F) =
@@ -517,8 +588,8 @@ theorem cobarMap_comp {l m n : SimplexCategory} (f : l ⟶ m) (g : m ⟶ n) :
   rw [cobarNerveEquiv_comp_cobarMap, cobarNerveEquiv_cobarMap, cobarNerveEquiv_cobarMap, op_comp]
   exact (nerve _).map_comp_apply _ _ _
 
-/-- **The cobar construction of the Weierstrass Hopf algebroid**: the cosimplicial commutative
-ring `[n] ↦ Γ^{⊗_A n}`, with structure maps `cobarMap`. -/
+/-- *The cobar construction of the Weierstrass Hopf algebroid*: the cosimplicial commutative
+ring $`[n] \mapsto \Gamma^{\otimes_A n}`, with structure maps {name}`cobarMap`. -/
 @[expose]
 def cobarObject : CosimplicialObject CommRingCat.{0} where
   obj n := cobarRing n.len
@@ -531,32 +602,35 @@ def cobarObject : CosimplicialObject CommRingCat.{0} where
     rw [CommRingCat.hom_ofHom, cobarMap_comp, CommRingCat.hom_comp, CommRingCat.hom_ofHom,
       CommRingCat.hom_ofHom]
 
-/-- The objects of `cobarObject` are the rings `Γ^{⊗_A n}`. -/
+/-- The objects of {name}`cobarObject` are the rings $`\Gamma^{\otimes_A n}`. -/
 theorem cobarObject_obj (n : SimplexCategory) : cobarObject.obj n = cobarRing n.len :=
   (rfl)
 
-/-- The structure maps of `cobarObject` are the homomorphisms `cobarMap`. -/
+/-- The structure maps of {name}`cobarObject` are the homomorphisms {name}`cobarMap`. -/
 @[simp]
 theorem cobarObject_map_hom {m n : SimplexCategory} (f : m ⟶ n) :
     (cobarObject.map f).hom = cobarMap f :=
   (rfl)
 
-/-- The cofaces of `cobarObject` are the homomorphisms `cobarMap (δ i)`. -/
+/-- The cofaces of {name}`cobarObject` are the homomorphisms {lean}`cobarMap (SimplexCategory.δ i)`.
+-/
 @[simp]
 theorem cobarObject_δ_hom {n : ℕ} (i : Fin (n + 2)) :
     (cobarObject.δ i).hom = cobarMap (SimplexCategory.δ i) :=
   (rfl)
 
-/-- The codegeneracies of `cobarObject` are the homomorphisms `cobarMap (σ i)`. -/
+/-- The codegeneracies of {name}`cobarObject` are the homomorphisms
+{lean}`cobarMap (SimplexCategory.σ i)`. -/
 @[simp]
 theorem cobarObject_σ_hom {n : ℕ} (i : Fin (n + 1)) :
     (cobarObject.σ i).hom = cobarMap (SimplexCategory.σ i) :=
   (rfl)
 
-/-- **The structure maps in coordinates.** Let `k : Γ^{⊗_A n} →+* R` classify the string
-`W → C₀ • W → C₁ • C₀ • W → ⋯` and write `Dⱼ = Cⱼ₋₁ ⋯ C₀` for the composite change of variables
-from the first to the `j`-th curve. Then `k ∘ cobarMap f` classifies the string with first curve
-`D_{f 0} • W` and changes of variables `D_{f (i + 1)} D_{f i}⁻¹`. -/
+/-- *The structure maps in coordinates.* Let {lean}`(k : cobarRing n.len →+* R)` classify the string
+$`W \to C_0 \cdot W \to C_1 \cdot C_0 \cdot W \to \cdots` and write $`D_j = C_{j-1} \cdots C_0` for
+the composite change of variables from the first to the {name}`j`-th curve. Then
+{lean}`k ∘ cobarMap f` classifies the string with first curve $`D_{f 0} \cdot W` and changes of
+variables $`D_{f (i + 1)} D_{f i}^{-1}`. -/
 theorem cobarRingEquiv_comp_cobarMap {m n : SimplexCategory} (f : m ⟶ n)
     (k : cobarRing n.len →+* R) :
     cobarRingEquiv R m.len (k.comp (cobarMap f)) =
@@ -569,9 +643,11 @@ theorem cobarRingEquiv_comp_cobarMap {m n : SimplexCategory} (f : m ⟶ n)
   rw [← nerveEquiv_cobarNerveEquiv, cobarNerveEquiv_comp_cobarMap, cobarNerveEquiv_apply,
     nerveEquiv_nerve_map_nerveEquiv_symm]
 
-/-- `cobarRingEquiv_comp_cobarMap` for the universal string: `cobarMap f` classifies the string
-with first curve `D_{f 0} • W` and changes of variables `D_{f (i + 1)} D_{f i}⁻¹`, where `W` and
-`Dⱼ` are the universal curve and composite changes of variables over `Γ^{⊗_A n}`. -/
+/-- {name}`cobarRingEquiv_comp_cobarMap` for the universal string: {lean}`cobarMap f` classifies the
+string with first curve $`D_{f 0} \cdot W` and changes of variables $`D_{f (i + 1)} D_{f i}^{-1}`,
+where $`W` and $`D_j` are the universal curve and composite changes of variables over
+$`\Gamma^{\otimes_A n}`.
+-/
 theorem cobarRingEquiv_cobarMap {m n : SimplexCategory} (f : m ⟶ n) :
     cobarRingEquiv _ m.len (cobarMap f) =
       ((Fin.partialProd (fun i ↦ MulOpposite.op ((cobarRingEquiv _ n.len (RingHom.id _)).2 i))
@@ -585,8 +661,9 @@ theorem cobarRingEquiv_cobarMap {m n : SimplexCategory} (f : m ⟶ n) :
 
 /-! ### The cofaces and codegeneracies -/
 
-/-- The last coface `δⁿ⁺¹ : Γ^{⊗_A n} → Γ^{⊗_A (n + 1)}` is the inclusion `algebraMap` of the first
-`n` factors, classifying the first `n` arrows of a string of `n + 1` composable arrows. -/
+/-- The last coface $`\delta^{n+1} : \Gamma^{\otimes_A n} \to \Gamma^{\otimes_A (n + 1)}` is the
+inclusion {name}`algebraMap` of the first {lean}`n` factors, classifying the first {lean}`n` arrows
+of a string of $`n + 1` composable arrows. -/
 @[simp]
 theorem cobarMap_δ_last (n : ℕ) :
     cobarMap (SimplexCategory.δ (Fin.last (n + 1))) =
@@ -604,8 +681,10 @@ theorem cobarMap_δ_last (n : ℕ) :
       mul_inv_cancel_right]
     exact cobarRingEquiv_succ_apply_snd_castSucc _ n (RingHom.id _) i
 
-/-- A coface `δⁱ : Γ^{⊗_A (n + 1)} → Γ^{⊗_A (n + 2)}` with `i ≤ n` is `ChangeRing.map` of the
-coface `δⁱ : Γ^{⊗_A n} → Γ^{⊗_A (n + 1)}`: it does not involve the last arrow. -/
+/-- A coface $`\delta^i : \Gamma^{\otimes_A (n + 1)} \to \Gamma^{\otimes_A (n + 2)}` with $`i \le n`
+is {name}`ChangeRing.map` of the coface
+$`\delta^i : \Gamma^{\otimes_A n} \to \Gamma^{\otimes_A (n + 1)}`: it does not involve the last
+arrow. -/
 @[simp]
 theorem cobarMap_δ_castSucc_castSucc (n : ℕ) (i : Fin (n + 1)) :
     cobarMap (SimplexCategory.δ i.castSucc.castSucc) =
@@ -622,9 +701,9 @@ theorem cobarMap_δ_castSucc_castSucc (n : ℕ) (i : Fin (n + 1)) :
     rw [← Fin.succ_last (n + 1), Fin.partialProd_succ, MulOpposite.unop_mul, MulOpposite.unop_op,
       mul_inv_cancel_right, cobarRingEquiv_succ_apply_snd_last, VariableChange.map_id]
 
-/-- The coface `δⁿ⁺¹ : Γ^{⊗_A (n + 1)} → Γ^{⊗_A (n + 2)}` multiplies the last two arrows: it
-classifies the string whose first `n` arrows come from the first `n` factors and whose last
-change of variables is the composite of the last two. -/
+/-- The coface $`\delta^{n+1} : \Gamma^{\otimes_A (n + 1)} \to \Gamma^{\otimes_A (n + 2)}`
+multiplies the last two arrows: it classifies the string whose first {lean}`n` arrows come from the
+first {lean}`n` factors and whose last change of variables is the composite of the last two. -/
 @[simp]
 theorem cobarMap_δ_castSucc_last (n : ℕ) :
     cobarMap (SimplexCategory.δ (Fin.last (n + 1)).castSucc) =
@@ -649,8 +728,9 @@ theorem cobarMap_δ_castSucc_last (n : ℕ) :
       cobarRingEquiv_succ_apply_snd_last, cobarRingEquiv_succ_apply_snd_castSucc,
       cobarRingEquiv_succ_apply_snd_last, VariableChange.map_id, RingHom.id_comp]
 
-/-- The last codegeneracy `σⁿ : Γ^{⊗_A (n + 1)} → Γ^{⊗_A n}` is the identity on the first `n`
-factors and the counit on the last: it classifies the string extended by an identity arrow. -/
+/-- The last codegeneracy $`\sigma^n : \Gamma^{\otimes_A (n + 1)} \to \Gamma^{\otimes_A n}` is the
+identity on the first {lean}`n` factors and the counit on the last: it classifies the string
+extended by an identity arrow. -/
 @[simp]
 theorem cobarMap_σ_last (n : ℕ) :
     cobarMap (SimplexCategory.σ (Fin.last n)) = lift (RingHom.id (cobarRing n), 1) := by
@@ -662,8 +742,10 @@ theorem cobarMap_σ_last (n : ℕ) :
   · rw [map_lift, ← cobarRingEquiv_succ_apply_snd_last, cobarRingEquiv_cobarMap]
     simp [SimplexCategory.σ]
 
-/-- A codegeneracy `σⁱ : Γ^{⊗_A (n + 2)} → Γ^{⊗_A (n + 1)}` with `i ≤ n` is `ChangeRing.map` of
-the codegeneracy `σⁱ : Γ^{⊗_A (n + 1)} → Γ^{⊗_A n}`: it does not involve the last arrow. -/
+/-- A codegeneracy $`\sigma^i : \Gamma^{\otimes_A (n + 2)} \to \Gamma^{\otimes_A (n + 1)}` with
+$`i \le n` is {name}`ChangeRing.map` of the codegeneracy
+$`\sigma^i : \Gamma^{\otimes_A (n + 1)} \to \Gamma^{\otimes_A n}`: it does not involve the last
+arrow. -/
 @[simp]
 theorem cobarMap_σ_castSucc (n : ℕ) (i : Fin (n + 1)) :
     cobarMap (SimplexCategory.σ i.castSucc) = ChangeRing.map (cobarMap (SimplexCategory.σ i)) := by
@@ -681,15 +763,15 @@ theorem cobarMap_σ_castSucc (n : ℕ) (i : Fin (n + 1)) :
 
 /-! ### Comparison with the Hopf algebroid structure maps -/
 
-/-- A homomorphism `k : Γ →+* R` classifies the string consisting of the single arrow
-`arrowEquiv R k`. -/
+/-- A homomorphism {lean}`(k : ArrowRing →+* R)` classifies the string consisting of the single
+arrow {lean}`arrowEquiv R k`. -/
 theorem cobarRingEquiv_one_apply (k : ArrowRing →+* R) :
     cobarRingEquiv R 1 k = ((arrowEquiv R k).1, fun _ ↦ (arrowEquiv R k).2) := by
   rw [cobarRingEquiv_succ_apply, cobarRingEquiv_zero_apply, arrowEquiv_apply]
   exact Prod.ext rfl (funext fun i ↦ by rw [Fin.fin_one_eq_zero i]; rfl)
 
-/-- The coface `δ⁰ : A → Γ` of the cobar construction is the right unit `η_R`, classifying the
-target of an arrow. -/
+/-- The coface $`\delta^0 : A \to \Gamma` of the cobar construction is the right unit $`\eta_R`,
+classifying the target of an arrow. -/
 @[simp]
 theorem cobarMap_δ_zero_eq_rightUnit : cobarMap (SimplexCategory.δ (n := 0) 0) = rightUnit := by
   apply (cobarRingEquiv _ 0).injective
@@ -697,38 +779,40 @@ theorem cobarMap_δ_zero_eq_rightUnit : cobarMap (SimplexCategory.δ (n := 0) 0)
   refine Prod.ext ?_ (funext fun i ↦ i.elim0)
   simp [SimplexCategory.δ, Fin.partialProd, List.ofFn_succ, map_rightUnit]
 
-/-- The coface `δ¹ : A → Γ` of the cobar construction is the left unit `η_L = algebraMap`,
-classifying the source of an arrow. -/
+/-- The coface $`\delta^1 : A \to \Gamma` of the cobar construction is the left unit
+$`\eta_L` = {name}`algebraMap`, classifying the source of an arrow. -/
 @[simp]
 theorem cobarMap_δ_one_eq_algebraMap :
     cobarMap (SimplexCategory.δ (n := 0) 1) = algebraMap (MvPolynomial Coeff ℤ) ArrowRing :=
   cobarMap_δ_last 0
 
-/-- The codegeneracy `σ⁰ : Γ → A` of the cobar construction is the counit `ε`, classifying the
-identity arrows. -/
+/-- The codegeneracy $`\sigma^0 : \Gamma \to A` of the cobar construction is the counit
+$`\varepsilon`, classifying the identity arrows. -/
 @[simp]
 theorem cobarMap_σ_zero_eq_counit : cobarMap (SimplexCategory.σ (n := 0) 0) = counit := by
   refine (cobarMap_σ_last 0).trans (ringHom_ext ?_ ?_)
   · rw [lift_comp_algebraMap, counit_comp_algebraMap]
   · rw [map_lift, universalChange_map_counit]
 
-/-- The coface `δ⁰ : Γ → Γ ⊗_A Γ` of the cobar construction is the inclusion `ChangeRing.map η_R`
-of the second factor, classifying the second arrow of a composable pair. -/
+/-- The coface $`\delta^0 : \Gamma \to \Gamma \otimes_A \Gamma` of the cobar construction is the
+inclusion {lean}`ChangeRing.map rightUnit` of the second factor, classifying the second arrow of a
+composable pair. -/
 @[simp]
 theorem cobarMap_δ_zero_eq_map_rightUnit :
     cobarMap (SimplexCategory.δ (n := 1) 0) = ChangeRing.map rightUnit :=
   (cobarMap_δ_castSucc_castSucc 0 0).trans (congrArg ChangeRing.map cobarMap_δ_zero_eq_rightUnit)
 
-/-- The coface `δ¹ : Γ → Γ ⊗_A Γ` of the cobar construction is the coproduct `Δ`, classifying the
-composite of a composable pair. -/
+/-- The coface $`\delta^1 : \Gamma \to \Gamma \otimes_A \Gamma` of the cobar construction is the
+coproduct {name}`Δ`, classifying the composite of a composable pair. -/
 @[simp]
 theorem cobarMap_δ_one_eq_coproduct : cobarMap (SimplexCategory.δ (n := 1) 1) = coproduct := by
   refine (cobarMap_δ_castSucc_last 0).trans (ringHom_ext ?_ ?_)
   · rw [lift_comp_algebraMap, coproduct_comp_algebraMap]
   · rw [map_lift, universalChange_map_coproduct]
 
-/-- The coface `δ² : Γ → Γ ⊗_A Γ` of the cobar construction is the inclusion `algebraMap` of the
-first factor, classifying the first arrow of a composable pair. -/
+/-- The coface $`\delta^2 : \Gamma \to \Gamma \otimes_A \Gamma` of the cobar construction is the
+inclusion {name}`algebraMap` of the first factor, classifying the first arrow of a composable pair.
+-/
 @[simp]
 theorem cobarMap_δ_two_eq_algebraMap :
     cobarMap (SimplexCategory.δ (n := 1) 2) = algebraMap ArrowRing (ChangeRing ArrowRing) :=
@@ -736,20 +820,21 @@ theorem cobarMap_δ_two_eq_algebraMap :
 
 /-! ### The cobar complex -/
 
-/-- **The cobar complex** of the Weierstrass Hopf algebroid with coefficients in
-`A = ℤ[a₁, ⋯, a₆]`: the alternating coface complex of `cobarObject`, with `n`-cochains
-`Γ^{⊗_A n}` and differential `∑ᵢ (-1)ⁱ δⁱ`. -/
+/-- *The cobar complex* of the Weierstrass Hopf algebroid with coefficients in
+$`A = \mathbb{Z}[a_1, \cdots, a_6]`: the alternating coface complex of {name}`cobarObject`, with
+$`n`-cochains $`\Gamma^{\otimes_A n}` and differential $`\sum_i (-1)^i \delta^i`. -/
 @[expose]
 def cobarComplex : CochainComplex AddCommGrpCat.{0} ℕ :=
   (AlgebraicTopology.alternatingCofaceMapComplex AddCommGrpCat).obj
     (cobarObject ⋙ forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddCommGrpCat)
 
-/-- The `n`-cochains of the cobar complex are the additive group of `Γ^{⊗_A n}`. -/
+/-- The {lean}`n`-cochains of the cobar complex are the additive group of $`\Gamma^{\otimes_A n}`.
+-/
 theorem cobarComplex_X (n : ℕ) : cobarComplex.X n = AddCommGrpCat.of (cobarRing n) :=
   (rfl)
 
-/-- The differential `Γ^{⊗_A n} → Γ^{⊗_A (n + 1)}` of the cobar complex is the alternating sum
-`∑ᵢ (-1)ⁱ δⁱ` of the cofaces. -/
+/-- The differential $`\Gamma^{\otimes_A n} \to \Gamma^{\otimes_A (n + 1)}` of the cobar complex is
+the alternating sum $`\sum_i (-1)^i \delta^i` of the cofaces. -/
 theorem cobarComplex_d_hom_apply (n : ℕ) (x : cobarRing n) :
     (cobarComplex.d n (n + 1)).hom x =
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • cobarMap (SimplexCategory.δ i) x :=
@@ -759,22 +844,23 @@ theorem cobarComplex_d_hom_apply (n : ℕ) (x : cobarRing n) :
 
 /-! ### The weighted cobar complex -/
 
-/-- The twist of the weight-`k` structure map of `f : [m] ⟶ [n]`: the weight-`k` character `u⁻ᵏ`
-of the composite change of variables from the curve `W_{f m}` to the last curve `W_n` of the
-universal string over `Γ^{⊗_A n}`. A cochain is read as a section of `ω^k` trivialized at the last
-curve of a string, and this factor transports it from `W_{f m}` to `W_n`. -/
+/-- The twist of the weight-{lean}`k` structure map of $`f : [m] \longrightarrow [n]`: the
+weight-{lean}`k` character $`u^{-k}` of the composite change of variables from the curve $`W_{f m}`
+to the last curve $`W_n` of the universal string over $`\Gamma^{\otimes_A n}`. A cochain is read as
+a section of $`\omega^k` trivialized at the last curve of a string, and this factor transports it
+from $`W_{f m}` to $`W_n`. -/
 def cobarWeight (k : ℤ) {m n : SimplexCategory} (f : m ⟶ n) : cobarRing n.len :=
   cobarMap (SimplexCategory.mkOfLe (f.toOrderHom (Fin.last m.len)) (Fin.last n.len)
     (Fin.le_last _)) (weightCharacter k : ArrowRing)
 
-/-- The weight of `f : [m] ⟶ [n]` is the structure map of the edge from `f m` to `n` applied to
-the weight-`k` character. -/
+/-- The weight of $`f : [m] \longrightarrow [n]` is the structure map of the edge from $`f(m)` to
+{lean}`n` applied to the weight-{lean}`k` character. -/
 theorem cobarWeight_def (k : ℤ) {m n : SimplexCategory} (f : m ⟶ n) :
     cobarWeight k f = cobarMap (SimplexCategory.mkOfLe (f.toOrderHom (Fin.last m.len))
       (Fin.last n.len) (Fin.le_last _)) (weightCharacter k : ArrowRing) :=
   (rfl)
 
-/-- A map `f : [m] ⟶ [n]` keeping the last vertex has trivial weight. -/
+/-- A map $`f : [m] \longrightarrow [n]` keeping the last vertex has trivial weight. -/
 theorem cobarWeight_eq_one (k : ℤ) {m n : SimplexCategory} {f : m ⟶ n}
     (hf : f.toOrderHom (Fin.last m.len) = Fin.last n.len) : cobarWeight k f = 1 := by
   -- The edge from the last vertex to itself factors through `[0]` by the codegeneracy `σ⁰`.
@@ -789,21 +875,21 @@ theorem cobarWeight_eq_one (k : ℤ) {m n : SimplexCategory} {f : m ⟶ n}
 theorem cobarWeight_id (k : ℤ) (n : SimplexCategory) : cobarWeight k (𝟙 n) = 1 :=
   cobarWeight_eq_one k rfl
 
-/-- In weight `0` every weight is trivial. -/
+/-- In weight $`0` every weight is trivial. -/
 @[simp]
 theorem cobarWeight_zero {m n : SimplexCategory} (f : m ⟶ n) : cobarWeight 0 f = 1 := by
   rw [cobarWeight_def, weightCharacter_zero, Units.val_one, map_one]
 
-/-- The coface `δ¹ : [0] ⟶ [1]` keeps the first vertex, so its weight is the weight-`k` character
-of the universal arrow. -/
+/-- The coface $`\delta^1 : [0] \longrightarrow [1]` keeps the first vertex, so its weight is the
+weight-{lean}`k` character of the universal arrow. -/
 @[simp]
 theorem cobarWeight_δ_one_eq_weightCharacter (k : ℤ) :
     cobarWeight k (SimplexCategory.δ (n := 0) 1) = weightCharacter k := by
   rw [cobarWeight_def, show SimplexCategory.mkOfLe _ _ _ = 𝟙 ⦋1⦌ from
     SimplexCategory.Hom.ext_one_left _ _, cobarMap_id, RingHom.id_apply]
 
-/-- The coface `δ² : [1] ⟶ [2]` forgets the second arrow, so its weight is the weight-`k`
-character of the second arrow. -/
+/-- The coface $`\delta^2 : [1] \longrightarrow [2]` forgets the second arrow, so its weight is the
+weight-{lean}`k` character of the second arrow. -/
 @[simp]
 theorem cobarWeight_δ_two_eq_map_weightCharacter (k : ℤ) :
     cobarWeight k (SimplexCategory.δ (n := 1) 2) =
@@ -811,9 +897,9 @@ theorem cobarWeight_δ_two_eq_map_weightCharacter (k : ℤ) :
   rw [cobarWeight_def, show SimplexCategory.mkOfLe _ _ _ = SimplexCategory.δ (n := 1) 0 from
     SimplexCategory.Hom.ext_one_left _ _, cobarMap_δ_zero_eq_map_rightUnit]
 
-/-- **The weights are a cocycle**: transporting from `W_{g (f l)}` to `W_{g m}` and then to `W_n` is
-transporting from `W_{g (f l)}` to `W_n`. This is the multiplicativity of the weight character
-under the coproduct, `coproduct_weightCharacter`. -/
+/-- *The weights are a cocycle*: transporting from $`W_{g(f(l))}` to $`W_{g m}` and then to $`W_n`
+is transporting from $`W_{g(f(l))}` to $`W_n`. This is the multiplicativity of the weight character
+under the coproduct, {name}`coproduct_weightCharacter`. -/
 theorem cobarWeight_comp (k : ℤ) {l m n : SimplexCategory} (f : l ⟶ m) (g : m ⟶ n) :
     cobarWeight k (f ≫ g) = cobarMap g (cobarWeight k f) * cobarWeight k g := by
   -- The three edges between `g (f l)`, `g m` and `n` are the faces of one `2`-simplex `T`.
@@ -835,8 +921,9 @@ theorem cobarWeight_comp (k : ℤ) {l m n : SimplexCategory} (f : l ⟶ m) (g : 
     cobarMap_δ_one_eq_coproduct, cobarMap_δ_two_eq_algebraMap, coproduct_weightCharacter, map_mul]
   exact mul_comm _ _
 
-/-- The weight-`k` structure map `Γ^{⊗_A m} → Γ^{⊗_A n}` of `f : [m] ⟶ [n]`: the structure map
-`cobarMap f` followed by multiplication with the weight `cobarWeight k f`. -/
+/-- The weight-{lean}`k` structure map $`\Gamma^{\otimes_A m} \to \Gamma^{\otimes_A n}` of
+$`f : [m] \longrightarrow [n]`: the structure map {lean}`cobarMap f` followed by multiplication with
+the weight {lean}`cobarWeight k f`. -/
 def weightedCobarMap (k : ℤ) {m n : SimplexCategory} (f : m ⟶ n) :
     cobarRing m.len →+ cobarRing n.len :=
   (AddMonoidHom.mulLeft (cobarWeight k f)).comp (cobarMap f).toAddMonoidHom
@@ -853,7 +940,7 @@ theorem weightedCobarMap_id (k : ℤ) (n : SimplexCategory) :
   rw [weightedCobarMap_apply, cobarWeight_id, cobarMap_id, one_mul, RingHom.id_apply,
     AddMonoidHom.id_apply]
 
-/-- The weight-`k` structure maps compose contravariantly to the simplicial operators. -/
+/-- The weight-{lean}`k` structure maps compose contravariantly to the simplicial operators. -/
 @[simp]
 theorem weightedCobarMap_comp (k : ℤ) {l m n : SimplexCategory} (f : l ⟶ m) (g : m ⟶ n) :
     weightedCobarMap k (f ≫ g) = (weightedCobarMap k g).comp (weightedCobarMap k f) := by
@@ -862,16 +949,17 @@ theorem weightedCobarMap_comp (k : ℤ) {l m n : SimplexCategory} (f : l ⟶ m) 
     weightedCobarMap_apply, cobarWeight_comp, cobarMap_comp, RingHom.comp_apply, map_mul]
   ring
 
-/-- In weight `0` the weighted structure maps are the structure maps `cobarMap`. -/
+/-- In weight $`0` the weighted structure maps are the structure maps {name}`cobarMap`. -/
 theorem weightedCobarMap_zero {m n : SimplexCategory} (f : m ⟶ n) :
     weightedCobarMap 0 f = (cobarMap f).toAddMonoidHom := by
   ext x
   rw [weightedCobarMap_apply, cobarWeight_zero, one_mul, RingHom.toAddMonoidHom_eq_coe,
     AddMonoidHom.coe_ofClass]
 
-/-- **The weight-`k` cobar construction** of the Weierstrass Hopf algebroid: the cosimplicial
-abelian group `[n] ↦ Γ^{⊗_A n}` of cochains with coefficients in `ω^k`, with structure maps
-`weightedCobarMap k`. In weight `0` these are the structure maps of `cobarObject`. -/
+/-- *The weight-{lean}`k` cobar construction* of the Weierstrass Hopf algebroid: the cosimplicial
+abelian group $`[n] \mapsto \Gamma^{\otimes_A n}` of cochains with coefficients in $`\omega^k`, with
+structure maps {lean}`weightedCobarMap k`. In weight $`0` these are the structure maps of
+{name}`cobarObject`. -/
 @[expose]
 def weightedCobarObject (k : ℤ) : CosimplicialObject AddCommGrpCat.{0} where
   obj n := AddCommGrpCat.of (cobarRing n.len)
@@ -884,53 +972,58 @@ def weightedCobarObject (k : ℤ) : CosimplicialObject AddCommGrpCat.{0} where
     rw [AddCommGrpCat.hom_ofHom, weightedCobarMap_comp, AddCommGrpCat.hom_comp,
       AddCommGrpCat.hom_ofHom, AddCommGrpCat.hom_ofHom]
 
-/-- The objects of `weightedCobarObject k` are the additive groups of the rings `Γ^{⊗_A n}`. -/
+/-- The objects of {lean}`weightedCobarObject k` are the additive groups of the rings
+$`\Gamma^{\otimes_A n}`.
+-/
 theorem weightedCobarObject_obj (k : ℤ) (n : SimplexCategory) :
     (weightedCobarObject k).obj n = AddCommGrpCat.of (cobarRing n.len) :=
   (rfl)
 
-/-- The structure maps of `weightedCobarObject k` are the weight-`k` structure maps. -/
+/-- The structure maps of {lean}`weightedCobarObject k` are the weight-{lean}`k` structure maps. -/
 @[simp]
 theorem weightedCobarObject_map_hom (k : ℤ) {m n : SimplexCategory} (f : m ⟶ n) :
     ((weightedCobarObject k).map f).hom = weightedCobarMap k f :=
   (rfl)
 
-/-- The cofaces of `weightedCobarObject k` are the weight-`k` structure maps of the `δ i`. -/
+/-- The cofaces of {lean}`weightedCobarObject k` are the weight-{lean}`k` structure maps of the
+$`\delta i`. -/
 @[simp]
 theorem weightedCobarObject_δ_hom (k : ℤ) {n : ℕ} (i : Fin (n + 2)) :
     ((weightedCobarObject k).δ i).hom = weightedCobarMap k (SimplexCategory.δ i) :=
   (rfl)
 
-/-- The codegeneracies of `weightedCobarObject k` are the weight-`k` structure maps of the
-`σ i`. -/
+/-- The codegeneracies of {lean}`weightedCobarObject k` are the weight-{lean}`k` structure maps of
+the $`\sigma i`. -/
 @[simp]
 theorem weightedCobarObject_σ_hom (k : ℤ) {n : ℕ} (i : Fin (n + 1)) :
     ((weightedCobarObject k).σ i).hom = weightedCobarMap k (SimplexCategory.σ i) :=
   (rfl)
 
-/-- **The cobar complex of weight `k`** of the Weierstrass Hopf algebroid, with coefficients in the
-`k`-th power `ω^k` of the Hodge line: the alternating coface complex of `weightedCobarObject k`,
-with `n`-cochains `Γ^{⊗_A n}` and differential `∑ᵢ (-1)ⁱ δⁱ` of the weight-`k` cofaces. In degrees
-`0` and `1` its differentials are `cobarD₀ k` and `cobarD₁ k`. -/
+/-- *The cobar complex of weight {lean}`k`* of the Weierstrass Hopf algebroid, with coefficients in
+the {lean}`k`-th power $`\omega^k` of the Hodge line: the alternating coface complex of
+{lean}`weightedCobarObject k`, with $`n`-cochains $`\Gamma^{\otimes_A n}` and differential
+$`\sum_i (-1)^i \delta^i` of the weight-{lean}`k` cofaces. In degrees $`0` and $`1` its
+differentials are {lean}`cobarD₀ k` and {lean}`cobarD₁ k`. -/
 @[expose]
 def weightedCobarComplex (k : ℤ) : CochainComplex AddCommGrpCat.{0} ℕ :=
   (AlgebraicTopology.alternatingCofaceMapComplex AddCommGrpCat).obj (weightedCobarObject k)
 
-/-- The `n`-cochains of the weight-`k` cobar complex are the additive group of `Γ^{⊗_A n}`. -/
+/-- The {lean}`n`-cochains of the weight-{lean}`k` cobar complex are the additive group of
+$`\Gamma^{\otimes_A n}`. -/
 theorem weightedCobarComplex_X (k : ℤ) (n : ℕ) :
     (weightedCobarComplex k).X n = AddCommGrpCat.of (cobarRing n) :=
   (rfl)
 
-/-- The differential `Γ^{⊗_A n} → Γ^{⊗_A (n + 1)}` of the weight-`k` cobar complex is the
-alternating sum `∑ᵢ (-1)ⁱ δⁱ` of the weight-`k` cofaces. -/
+/-- The differential $`\Gamma^{\otimes_A n} \to \Gamma^{\otimes_A (n + 1)}` of the weight-{lean}`k`
+cobar complex is the alternating sum $`\sum_i (-1)^i \delta^i` of the weight-{lean}`k` cofaces. -/
 theorem weightedCobarComplex_d_hom_apply (k : ℤ) (n : ℕ) (x : cobarRing n) :
     ((weightedCobarComplex k).d n (n + 1)).hom x =
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • weightedCobarMap k (SimplexCategory.δ i) x :=
   -- The cofaces of `weightedCobarObject k` are the maps `weightedCobarMap k (δ i)`.
   AlgebraicTopology.AlternatingCofaceMapComplex.obj_d_hom_apply (weightedCobarObject k) n x
 
-/-- The differential `A → Γ` of the weight-`k` cobar complex in degree `0` is the first weighted
-cobar differential `f ↦ η_R(f) - u⁻ᵏ η_L(f)`. -/
+/-- The differential $`A \to \Gamma` of the weight-{lean}`k` cobar complex in degree $`0` is the
+first weighted cobar differential $`f \mapsto \eta_R(f) - u^{-k} \eta_L(f)`. -/
 theorem weightedCobarComplex_d_zero_one_hom_apply (k : ℤ) (x : MvPolynomial Coeff ℤ) :
     ((weightedCobarComplex k).d 0 1).hom x = cobarD₀ k x := by
   have h₀ : cobarWeight k (SimplexCategory.δ (n := 0) 0) = 1 := cobarWeight_eq_one k rfl
@@ -942,8 +1035,9 @@ theorem weightedCobarComplex_d_zero_one_hom_apply (k : ℤ) (x : MvPolynomial Co
   -- The two sides differ only in spelling `Γ` as `cobarRing 1` or `ArrowRing`.
   rfl
 
-/-- The differential `Γ → Γ ⊗_A Γ` of the weight-`k` cobar complex in degree `1` is the second
-weighted cobar differential `a ↦ 1 ⊗ a - Δ a + (1 ⊗ u⁻ᵏ)(a ⊗ 1)`. -/
+/-- The differential $`\Gamma \to \Gamma \otimes_A \Gamma` of the weight-{lean}`k` cobar complex in
+degree $`1` is the second weighted cobar differential
+$`a \mapsto 1 \otimes a - \Delta a + (1 \otimes u^{-k})(a \otimes 1)`. -/
 theorem weightedCobarComplex_d_one_two_hom_apply (k : ℤ) (x : ArrowRing) :
     ((weightedCobarComplex k).d 1 2).hom x = cobarD₁ k x := by
   have h₀ : cobarWeight k (SimplexCategory.δ (n := 1) 0) = 1 := cobarWeight_eq_one k rfl
@@ -957,9 +1051,9 @@ theorem weightedCobarComplex_d_one_two_hom_apply (k : ℤ) (x : ArrowRing) :
   -- The two sides differ only in spelling `Γ ⊗_A Γ` as `cobarRing 2` or `ChangeRing ArrowRing`.
   rfl
 
-/-! ### The cobar complex as the cobar complex of weight `0` -/
+/-! ### The cobar complex as the cobar complex of weight $`0` -/
 
-/-- In weight `0` the weight-`k` cobar construction is the cobar construction `cobarObject`,
+/-- In weight $`0` the weight-$`k` cobar construction is the cobar construction {name}`cobarObject`,
 viewed as a cosimplicial abelian group. -/
 theorem weightedCobarObject_zero :
     weightedCobarObject 0 =
@@ -970,12 +1064,12 @@ theorem weightedCobarObject_zero :
     -- functors to additive groups keep the underlying function of `cobarMap f`.
     exact DFunLike.congr_fun (weightedCobarMap_zero f) x
 
-/-- In weight `0` the weight-`k` cobar complex is the cobar complex. -/
+/-- In weight $`0` the weight-$`k` cobar complex is the cobar complex. -/
 theorem weightedCobarComplex_zero : weightedCobarComplex 0 = cobarComplex :=
   congrArg (AlgebraicTopology.alternatingCofaceMapComplex AddCommGrpCat).obj
     weightedCobarObject_zero
 
-/-- The differentials of the weight-`0` cobar complex are those of the cobar complex. -/
+/-- The differentials of the weight-$`0` cobar complex are those of the cobar complex. -/
 theorem weightedCobarComplex_zero_d (i j : ℕ) :
     (weightedCobarComplex 0).d i j = cobarComplex.d i j := by
   have h := (eqToHom weightedCobarComplex_zero).comm i j
@@ -984,16 +1078,17 @@ theorem weightedCobarComplex_zero_d (i j : ℕ) :
   rw [HomologicalComplex.eqToHom_f, HomologicalComplex.eqToHom_f, h₁, h₁] at h
   exact (Category.comp_id _).symm.trans (h.symm.trans (Category.id_comp _))
 
-/-- The differential `A → Γ` of the cobar complex in degree `0` is `η_R - η_L`, the first
-weighted cobar differential `cobarD₀ 0`. -/
+/-- The differential $`A \to \Gamma` of the cobar complex in degree $`0` is $`\eta_R - \eta_L`, the
+first weighted cobar differential {lean}`cobarD₀ 0`. -/
 theorem cobarComplex_d_zero_one_hom_apply (x : MvPolynomial Coeff ℤ) :
     (cobarComplex.d 0 1).hom x = rightUnit x - algebraMap (MvPolynomial Coeff ℤ) ArrowRing x := by
   refine (congrArg (·.hom x) (weightedCobarComplex_zero_d 0 1)).symm.trans ?_
   rw [weightedCobarComplex_d_zero_one_hom_apply, cobarD₀_apply, weightCharacter_zero,
     Units.val_one, one_mul]
 
-/-- The differential `Γ → Γ ⊗_A Γ` of the cobar complex in degree `1` is
-`x ↦ 1 ⊗ x - Δ x + x ⊗ 1`, the second weighted cobar differential `cobarD₁ 0`. -/
+/-- The differential $`\Gamma \to \Gamma \otimes_A \Gamma` of the cobar complex in degree $`1` is
+$`x \mapsto 1 \otimes x - \Delta x + x \otimes 1`, the second weighted cobar differential
+{lean}`cobarD₁ 0`. -/
 theorem cobarComplex_d_one_two_hom_apply (x : ArrowRing) :
     (cobarComplex.d 1 2).hom x =
       ChangeRing.map rightUnit x - coproduct x + algebraMap ArrowRing (ChangeRing ArrowRing) x := by
@@ -1007,16 +1102,16 @@ namespace WeierstrassCurve
 
 open TauCeti.WeierstrassHopfAlgebroid
 
-/-- **The degree `0` cocycles of the weight-`k` cobar complex are the integral modular forms of
-weight `k`**, for `k ≥ 0`. -/
+/-- *The degree $`0` cocycles of the weight-{lean}`k` cobar complex are the integral modular forms
+of weight {lean}`k`*, for $`k \ge 0`. -/
 theorem isIntegralModularForm_iff_weightedCobarComplex_d_zero_one_hom_apply_eq_zero (k : ℕ)
     (f : MvPolynomial Coeff ℤ) :
     IsIntegralModularForm k f ↔ ((weightedCobarComplex k).d 0 1).hom f = 0 := by
   rw [weightedCobarComplex_d_zero_one_hom_apply]
   exact (cobarD₀_natCast_eq_zero_iff k f).symm
 
-/-- The degree `0` cocycles of the cobar complex of the Weierstrass Hopf algebroid are the
-integral modular forms of weight `0`. -/
+/-- The degree $`0` cocycles of the cobar complex of the Weierstrass Hopf algebroid are the
+integral modular forms of weight $`0`. -/
 theorem isIntegralModularForm_zero_iff_cobarComplex_d_zero_one_hom_apply_eq_zero
     (f : MvPolynomial Coeff ℤ) :
     IsIntegralModularForm 0 f ↔ (cobarComplex.d 0 1).hom f = 0 := by

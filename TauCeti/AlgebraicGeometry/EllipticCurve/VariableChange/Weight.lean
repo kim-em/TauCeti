@@ -7,19 +7,23 @@ module
 
 public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 
+set_option doc.verso true
+
 /-!
 # Weight under Weierstrass changes of variables
 
-For a commutative ring `R` and any type with scalar multiplication by `VariableChange R`,
-a rule of weight `k` transforms by the factor `C.u ^ (-k)` under a change of variables `C`.
-The integer power is taken in the group of units of `R`. Rules of a fixed weight are closed
-under addition and scalar multiplication. Weights add under multiplication, so the `n`-th
-power of a rule of weight `k` has weight `k * n`.
+For a commutative ring $`R` and any type with scalar multiplication by
+{name}`WeierstrassCurve.VariableChange` $`R`, a rule of weight $`k` transforms by the factor
+$`u^{-k}`, with $`u` the unit of $`C`, under a change of variables $`C`. The integer power is taken
+in the group of units of $`R`. Rules of a fixed weight are closed under addition and scalar
+multiplication. Weights add under multiplication, so the $`n`-th power of a rule of weight $`k` has
+weight $`k \cdot n`.
 
 Precomposition with an equivariant map preserves weight. With
-`TauCeti.PointedWeierstrassCurve` open, a weight law `h` on Weierstrass curves gives
-`h.comp curveMulActionHom` on pointed curves and, over a field `F`,
-`h.comp (curveMulActionHom.comp (exactOrder F N).subtype)` at level `N`.
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Pointed.Basic")}`TauCeti.PointedWeierstrassCurve`
+open, a weight law $`h` on Weierstrass curves gives $`h \circ \operatorname{curveMulActionHom}` on
+pointed curves and, over a field $`F`, $`h \circ \operatorname{curveMulActionHom} \circ \iota`, with
+$`\iota` the inclusion of $`\operatorname{exactOrder}(F, N)`, at level $`N`.
 -/
 
 public section
@@ -30,18 +34,19 @@ open _root_.WeierstrassCurve
 
 variable {R α : Type*} [CommRing R] [SMul (VariableChange R) α]
 
-/-- The transformation law of a weight-`k` rule under Weierstrass changes of variables. -/
+/-- The transformation law of a weight-{lean}`k` rule under Weierstrass changes of variables. -/
 def HasWeight (k : ℤ) (s : α → R) : Prop :=
   ∀ (C : VariableChange R) (X : α), s (C • X) = ↑(C.u ^ (-k)) * s X
 
 variable {k l : ℤ} {s t : α → R}
 
-/-- A rule has weight `k` precisely when it scales by `u^(-k)` under every change of variables. -/
+/-- A rule has weight {lean}`k` precisely when it scales by $`u^{-k}` under every change of
+variables. -/
 theorem hasWeight_iff :
     HasWeight k s ↔ ∀ (C : VariableChange R) (X : α), s (C • X) = ↑(C.u ^ (-k)) * s X :=
   Iff.rfl
 
-/-- Evaluate a rule of weight `k` after a change of variables. -/
+/-- Evaluate a rule of weight {lean}`k` after a change of variables. -/
 theorem HasWeight.apply_smul (hs : HasWeight k s) (C : VariableChange R) (X : α) :
     s (C • X) = ↑(C.u ^ (-k)) * s X :=
   hasWeight_iff.mp hs C X
@@ -51,7 +56,7 @@ theorem HasWeight.apply_of_smul_eq (hs : HasWeight k s) {C : VariableChange R} {
     (h : C • X = Y) : s X = ↑(C.u ^ k) * s Y := by
   simp [← h, hs.apply_smul, ← mul_assoc]
 
-/-- Evaluate a rule of weight `k` after the inverse change of variables. -/
+/-- Evaluate a rule of weight {lean}`k` after the inverse change of variables. -/
 theorem HasWeight.apply_inv_smul (hs : HasWeight k s) (C : VariableChange R) (X : α) :
     s (C⁻¹ • X) = ↑(C.u ^ k) * s X := by
   simp [hs.apply_smul, VariableChange.inv_def]
@@ -94,7 +99,7 @@ theorem HasWeight.mul (hs : HasWeight k s) (ht : HasWeight l t) : HasWeight (k +
     simp only [Pi.mul_apply, hs.apply_smul, ht.apply_smul, neg_add, zpow_add, Units.val_mul]
     exact mul_mul_mul_comm _ _ _ _
 
-/-- Taking the `n`-th power multiplies the weight by `n`. -/
+/-- Taking the {lean}`n`-th power multiplies the weight by {lean}`n`. -/
 theorem HasWeight.pow (hs : HasWeight k s) (n : ℕ) : HasWeight (k * n) (s ^ n) :=
   fun C X ↦ by simp [hs.apply_smul, mul_pow, ← neg_mul, zpow_mul]
 

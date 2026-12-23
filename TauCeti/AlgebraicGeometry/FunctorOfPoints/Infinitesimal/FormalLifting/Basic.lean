@@ -13,51 +13,71 @@ public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import Mathlib.RingTheory.Etale.Basic
 public import TauCeti.Algebra.Category.CommAlgCat.Quotient
 public import TauCeti.Algebra.Category.CommAlgCat.Under
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal lifting properties of presheaves on the affine site
 
-Let `R` be a commutative ring. For a morphism `α : F ⟶ G` of presheaves on the affine site
-`(CommAlgCat R)ᵒᵖ`, a test algebra `A` and an ideal `I` of `A`, the lifting map
-`F(A) → F(A ⧸ I) ×_{G(A ⧸ I)} G(A)` sends a point to its reduction and its image. The morphism
-`α` is formally smooth, formally unramified or formally étale when these lifting maps are
-surjective, injective or bijective for every square-zero ideal. These are the affine forms of
-[Stacks 02H0] (formally smooth), [Stacks 02H8] (formally unramified) and [Stacks 02HG] (formally
-étale), stated directly on presheaves without reference to
-locally ringed spaces.
+Let $`R` be a commutative ring. For a morphism $`\alpha : F \longrightarrow G` of presheaves on the
+affine site $`(\operatorname{CommAlgCat}(R))^{\mathrm{op}}`, a test algebra $`A` and an ideal $`I`
+of $`A`, the lifting map $`F(A) \to F(A / I) \times_{G(A / I)} G(A)` sends a point to its reduction
+and its image. The morphism $`\alpha` is formally smooth, formally unramified or formally étale when
+these lifting maps are surjective, injective or bijective for every square-zero ideal. These are the
+affine forms of \[Stacks 02H0\] (formally smooth), \[Stacks 02H8\] (formally unramified) and
+\[Stacks 02HG\] (formally étale), stated directly on presheaves without reference to locally ringed
+spaces.
 
 ## Main definitions
 
-* `TauCeti.FunctorOfPoints.liftingMapAlong α π`: the lifting map along any arrow `π : A ⟶ A'`.
-* `TauCeti.FunctorOfPoints.liftingMap α A I`: the lifting map along the quotient arrow
-  `CommAlgCat.quotientMk I : A ⟶ A ⧸ I`.
-* `TauCeti.FunctorOfPoints.FormallySmooth`, `FormallyUnramified`, `FormallyEtale`.
-* `TauCeti.FunctorOfPoints.formallySmooth R`, `formallyUnramified R`, `formallyEtale R`: the same
-  predicates as `MorphismProperty`s, stable under composition and base change, containing
-  identities and respecting isomorphisms.
+* {forward}`TauCeti.FunctorOfPoints.liftingMapAlong` (with arguments α and π): the lifting map along
+  any arrow $`\pi : A \longrightarrow A'`.
+* {forward}`TauCeti.FunctorOfPoints.liftingMap` (with arguments α, A and I): the lifting map along
+  the quotient arrow {name}`CommAlgCat.quotientMk` $`I` : $`A \longrightarrow A / I`.
+* {forward}`TauCeti.FunctorOfPoints.FormallySmooth`,
+  {forward (full := TauCeti.FunctorOfPoints.FormallyUnramified)}`FormallyUnramified`,
+  {forward (full := TauCeti.FunctorOfPoints.FormallyEtale)}`FormallyEtale`.
+* {forward}`TauCeti.FunctorOfPoints.formallySmooth` $`R`,
+  {forward (full := TauCeti.FunctorOfPoints.formallyUnramified)}`formallyUnramified` $`R`,
+  {forward (full := TauCeti.FunctorOfPoints.formallyEtale)}`formallyEtale` $`R`: the same predicates
+  as {name (full := CategoryTheory.MorphismProperty)}`MorphismProperty`s, stable under composition
+  and base change, containing identities and respecting isomorphisms.
 
 ## Main statements
 
-* `formallyEtale_iff`: formally étale is formally smooth and formally unramified.
-* `FormallySmooth.comp`, `FormallyUnramified.comp`, `FormallyEtale.comp`: stability under
-  composition; `FormallySmooth.of_isPullback` and its companions: stability under base change
-  along pullback squares of presheaves.
-* `formallySmooth_iff_isNilpotent` and its companions: square-zero ideals may be replaced by
-  nilpotent ideals, by Mathlib's `Ideal.IsNilpotent.induction_on`.
-* `formallySmooth_yoneda_map_iff` and its companions: for an `A`-algebra `B`, the morphism
-  `h_B ⟶ h_A` of representable presheaves has a formal property exactly when Mathlib's
-  `Algebra.FormallySmooth A B` (respectively `FormallyUnramified`, `FormallyEtale`) holds.
-* `formallyUnramified_of_mono`: monomorphisms of presheaves are formally unramified, so
-  `formallyUnramified_yoneda_map_of_epi`: for an epimorphism `A ⟶ B` of algebras, `h_B ⟶ h_A` is
-  formally unramified.
+* {forward (full := TauCeti.FunctorOfPoints.formallyEtale_iff)}`formallyEtale_iff`: formally étale
+  is formally smooth and formally unramified.
+* {forward (full := TauCeti.FunctorOfPoints.FormallySmooth.comp)}`FormallySmooth.comp`,
+  {forward (full := TauCeti.FunctorOfPoints.FormallyUnramified.comp)}`FormallyUnramified.comp`,
+  {forward (full := TauCeti.FunctorOfPoints.FormallyEtale.comp)}`FormallyEtale.comp`: stability
+  under composition;
+  {forward (full := TauCeti.FunctorOfPoints.FormallySmooth.of_isPullback)}`FormallySmooth.of_isPullback`
+  and its companions: stability under base change along pullback squares of presheaves.
+* {forward (full := TauCeti.FunctorOfPoints.formallySmooth_iff_isNilpotent)}`formallySmooth_iff_isNilpotent`
+  and its companions: square-zero ideals may be replaced by nilpotent ideals, by Mathlib's
+  {name}`Ideal.IsNilpotent.induction_on`.
+* {forward (full := TauCeti.FunctorOfPoints.formallySmooth_yoneda_map_iff)}`formallySmooth_yoneda_map_iff`
+  and its companions: for an $`A`-algebra $`B`, the morphism $`h_B \longrightarrow h_A` of
+  representable presheaves has a formal property exactly when Mathlib's
+  {name}`Algebra.FormallySmooth` for $`A` and $`B` (respectively
+  {forward (full := TauCeti.FunctorOfPoints.FormallyUnramified)}`FormallyUnramified`,
+  {forward (full := TauCeti.FunctorOfPoints.FormallyEtale)}`FormallyEtale`) holds.
+* {forward (full := TauCeti.FunctorOfPoints.formallyUnramified_of_mono)}`formallyUnramified_of_mono`:
+  monomorphisms of presheaves are formally unramified, so
+  {forward (full := TauCeti.FunctorOfPoints.formallyUnramified_yoneda_map_of_epi)}`formallyUnramified_yoneda_map_of_epi`:
+  for an epimorphism $`A \longrightarrow B` of algebras, $`h_B \longrightarrow h_A` is formally
+  unramified.
 
 ## Checks
 
-* `formallySmooth_yoneda_map_mvPolynomial`: affine space over `R` is formally smooth.
-* `formallyUnramified_yoneda_map_quotientMk`: the closed embedding `h_{A ⧸ I} ⟶ h_A` is formally
-  unramified.
-* `not_formallyUnramified_yoneda_map_dualNumber`: `h_{R[ε]} ⟶ h_R` is not formally unramified,
-  since the identity and `ε ↦ 0` agree modulo `ε`.
+* {forward (full := TauCeti.FunctorOfPoints.formallySmooth_yoneda_map_mvPolynomial)}`formallySmooth_yoneda_map_mvPolynomial`:
+  affine space over $`R` is formally smooth.
+* {forward (full := TauCeti.FunctorOfPoints.formallyUnramified_yoneda_map_quotientMk)}`formallyUnramified_yoneda_map_quotientMk`:
+  the closed embedding $`h_{A / I} \longrightarrow h_A` is formally unramified.
+* {forward (full := TauCeti.FunctorOfPoints.not_formallyUnramified_yoneda_map_dualNumber)}`not_formallyUnramified_yoneda_map_dualNumber`:
+  $`h_{R[\varepsilon]} \longrightarrow h_R` is not formally unramified, since the identity and
+  $`\varepsilon \mapsto 0` agree modulo $`\varepsilon`.
 -/
 
 public section
@@ -76,15 +96,16 @@ section LiftingMap
 
 variable {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
 
-/-- The lifting map `F(A) → F(A') ×_{G(A')} G(A)` of `α : F ⟶ G` along an arrow `π : A ⟶ A'` of
-test algebras. -/
+/-- The lifting map $`F(A) \to F(A') \times_{G(A')} G(A)` of $`\alpha : F \longrightarrow G` along
+an arrow $`\pi : A \longrightarrow A'` of test algebras. -/
 def liftingMapAlong (α : F ⟶ G) {A A' : CommAlgCat.{u} R} (π : A ⟶ A') :
     F.obj (op (op A)) →
       {p : F.obj (op (op A')) × G.obj (op (op A)) // α.app _ p.1 = G.map π.op.op p.2} :=
   fun x ↦ ⟨(F.map π.op.op x, α.app _ x), NatTrans.naturality_apply α π.op.op x⟩
 
-/-- The lifting map `F(A) → F(A ⧸ I) ×_{G(A ⧸ I)} G(A)` of `α : F ⟶ G` along the quotient arrow
-`A ⟶ A ⧸ I`. It is an abbreviation, so lemmas about `liftingMapAlong` apply to it directly. -/
+/-- The lifting map $`F(A) \to F(A / I) \times_{G(A / I)} G(A)` of $`\alpha : F \longrightarrow G`
+along the quotient arrow $`A \longrightarrow A / I`. It is an abbreviation, so lemmas about
+{name}`liftingMapAlong` apply to it directly. -/
 abbrev liftingMap (α : F ⟶ G) (A : CommAlgCat.{u} R) (I : Ideal A) :
     F.obj (op (op A)) →
       {p : F.obj (op (op (CommAlgCat.of R (A ⧸ I)))) × G.obj (op (op A)) //
@@ -126,7 +147,8 @@ lemma liftingMapAlong_injective_iff (π : A ⟶ A') :
 
 variable {α}
 
-/-- Lifting along `π₁ ≫ π₂` reduces to lifting along `π₂` and then along `π₁`. -/
+/-- Lifting along $`\pi_1 \gg \pi_2` reduces to lifting along {lean}`π₂` and then along {lean}`π₁`.
+-/
 lemma liftingMapAlong_comp_surjective {π₁ : A ⟶ A'} {π₂ : A' ⟶ A''}
     (h₁ : Function.Surjective (liftingMapAlong α π₁))
     (h₂ : Function.Surjective (liftingMapAlong α π₂)) :
@@ -137,7 +159,8 @@ lemma liftingMapAlong_comp_surjective {π₁ : A ⟶ A'} {π₂ : A' ⟶ A''}
   obtain ⟨x, rfl, rfl⟩ := h₁ w z hw
   exact ⟨x, by simp, rfl⟩
 
-/-- Uniqueness of lifts along `π₁ ≫ π₂` follows from uniqueness along `π₁` and along `π₂`. -/
+/-- Uniqueness of lifts along $`\pi_1 \gg \pi_2` follows from uniqueness along {lean}`π₁` and along
+{lean}`π₂`. -/
 lemma liftingMapAlong_comp_injective {π₁ : A ⟶ A'} {π₂ : A' ⟶ A''}
     (h₁ : Function.Injective (liftingMapAlong α π₁))
     (h₂ : Function.Injective (liftingMapAlong α π₂)) :
@@ -209,16 +232,16 @@ theorem FormallyEtale.liftingMap_bijective {α : F ⟶ G} (h : FormallyEtale α)
     Function.Bijective (liftingMap α A I) :=
   h A I hI
 
-/-- Formal smoothness, element-wise: every point of `G(A)` together with a compatible point of
-`F(A ⧸ I)` lifts to `F(A)`, for every square-zero ideal `I`. -/
+/-- Formal smoothness, element-wise: every point of $`G(A)` together with a compatible point of
+$`F(A / I)` lifts to $`F(A)`, for every square-zero ideal $`I`. -/
 theorem formallySmooth_iff (α : F ⟶ G) :
     FormallySmooth α ↔ ∀ (A : CommAlgCat.{u} R) (I : Ideal A), I ^ 2 = ⊥ →
       ∀ y z, α.app _ y = G.map (quotientMk I).op.op z →
         ∃ x, F.map (quotientMk I).op.op x = y ∧ α.app _ x = z :=
   forall₃_congr fun _ _ _ ↦ liftingMapAlong_surjective_iff α _
 
-/-- Formal unramifiedness, element-wise: a point of `F(A)` is determined by its image in `G(A)`
-and its reduction in `F(A ⧸ I)`, for every square-zero ideal `I`. -/
+/-- Formal unramifiedness, element-wise: a point of $`F(A)` is determined by its image in $`G(A)`
+and its reduction in $`F(A / I)`, for every square-zero ideal $`I`. -/
 theorem formallyUnramified_iff (α : F ⟶ G) :
     FormallyUnramified α ↔ ∀ (A : CommAlgCat.{u} R) (I : Ideal A), I ^ 2 = ⊥ →
       ∀ x₁ x₂, F.map (quotientMk I).op.op x₁ = F.map (quotientMk I).op.op x₂ →
@@ -405,7 +428,7 @@ variable {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} {α : F ⟶ G}
 
 /-- A property of lifting maps that is stable under composition of arrows, holds along
 isomorphisms and holds for square-zero ideals holds for nilpotent ideals, by Mathlib's
-`Ideal.IsNilpotent.induction_on`. -/
+{name}`Ideal.IsNilpotent.induction_on`. -/
 private lemma liftingMap_of_isNilpotent (P : ∀ {X Y : Type u}, (X → Y) → Prop)
     (hcomp : ∀ {A A' A'' : CommAlgCat.{u} R} (π₁ : A ⟶ A') (π₂ : A' ⟶ A''),
       P (liftingMapAlong α π₁) → P (liftingMapAlong α π₂) → P (liftingMapAlong α (π₁ ≫ π₂)))
@@ -465,7 +488,8 @@ theorem formallyUnramified_of_mono {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Typ
   refine (liftingMapAlong_injective_iff _ _).2 fun x₁ x₂ _ h ↦ ?_
   exact (mono_iff_injective (α.app (op (op A)))).1 inferInstance h
 
-/-- For an epimorphism `φ : A ⟶ B` of algebras, `h_B ⟶ h_A` is formally unramified. -/
+/-- For an epimorphism $`\varphi : A \longrightarrow B` of algebras, $`h_B \longrightarrow h_A` is
+formally unramified. -/
 theorem formallyUnramified_yoneda_map_of_epi {A B : CommAlgCat.{u} R} (φ : A ⟶ B) [Epi φ] :
     FormallyUnramified (yoneda.map φ.op) :=
   formallyUnramified_of_mono _
@@ -474,8 +498,9 @@ section Affine
 
 variable {A B : CommAlgCat.{u} R}
 
-/-- For `φ : A ⟶ B`, the lifting maps of `h_B ⟶ h_A` are surjective exactly when every
-commutative square of algebra maps from `A → B` to `C → C ⧸ I` has a diagonal filler. -/
+/-- For $`\varphi : A \longrightarrow B`, the lifting maps of $`h_B \longrightarrow h_A` are
+surjective exactly when every commutative square of algebra maps from $`A \to B` to $`C \to C / I`
+has a diagonal filler. -/
 lemma liftingMap_yoneda_map_surjective_iff (φ : A ⟶ B) (C : CommAlgCat.{u} R) (I : Ideal C) :
     Function.Surjective (liftingMap (yoneda.map φ.op) C I) ↔
       ∀ (f : A ⟶ C) (g : B ⟶ CommAlgCat.of R (C ⧸ I)), f ≫ quotientMk I = φ ≫ g →
@@ -486,8 +511,9 @@ lemma liftingMap_yoneda_map_surjective_iff (φ : A ⟶ B) (C : CommAlgCat.{u} R)
   · obtain ⟨h, h₁, h₂⟩ := H z.unop y.unop (congr_arg Quiver.Hom.unop hyz).symm
     exact ⟨h.op, congr_arg Quiver.Hom.op h₂, congr_arg Quiver.Hom.op h₁⟩
 
-/-- For `φ : A ⟶ B`, the lifting maps of `h_B ⟶ h_A` are injective exactly when two algebra
-maps out of `B` agreeing on `A` and modulo `I` are equal. -/
+/-- For $`\varphi : A \longrightarrow B`, the lifting maps of $`h_B \longrightarrow h_A` are
+injective exactly when two algebra maps out of {lean}`B` agreeing on {lean}`A` and modulo {lean}`I`
+are equal. -/
 lemma liftingMap_yoneda_map_injective_iff (φ : A ⟶ B) (C : CommAlgCat.{u} R) (I : Ideal C) :
     Function.Injective (liftingMap (yoneda.map φ.op) C I) ↔
       ∀ h₁ h₂ : B ⟶ C, φ ≫ h₁ = φ ≫ h₂ →
@@ -506,8 +532,9 @@ variable {C : Type u} [CommRing C] [Algebra R C] [Algebra A C] [IsScalarTower R 
   (I : Ideal C) (hI : I ^ 2 = ⊥)
 
 include hI in
-/-- If `h_B ⟶ h_A` is formally smooth, then `A`-algebra maps `B → C ⧸ I` lift to `C`, for every
-`A`-algebra `C` (over `R`) and square-zero ideal `I`. -/
+/-- If $`h_B \longrightarrow h_A` is formally smooth, then {lean}`A`-algebra maps $`B \to C / I`
+lift to {lean}`C`, for every {lean}`A`-algebra {lean}`C` (over {lean}`R`) and square-zero ideal
+{lean}`I`. -/
 private lemma comp_surjective_of_formallySmooth
     (H : FormallySmooth (yoneda.map (ofHom (IsScalarTower.toAlgHom R A B)).op)) :
     Function.Surjective ((Ideal.Quotient.mkₐ A I).comp : (B →ₐ[A] C) → B →ₐ[A] C ⧸ I) := by
@@ -520,8 +547,9 @@ private lemma comp_surjective_of_formallySmooth
   simpa using congr_arg (fun k ↦ k.hom b) h₂
 
 include hI in
-/-- If `h_B ⟶ h_A` is formally unramified, then `A`-algebra maps `B → C` agreeing modulo `I` are
-equal, for every `A`-algebra `C` (over `R`) and square-zero ideal `I`. -/
+/-- If $`h_B \longrightarrow h_A` is formally unramified, then {lean}`A`-algebra maps $`B \to C`
+agreeing modulo {lean}`I` are equal, for every {lean}`A`-algebra {lean}`C` (over {lean}`R`) and
+square-zero ideal {lean}`I`. -/
 private lemma comp_injective_of_formallyUnramified
     (H : FormallyUnramified (yoneda.map (ofHom (IsScalarTower.toAlgHom R A B)).op)) :
     Function.Injective ((Ideal.Quotient.mkₐ A I).comp : (B →ₐ[A] C) → B →ₐ[A] C ⧸ I) := by
@@ -535,8 +563,8 @@ private lemma comp_injective_of_formallyUnramified
 
 end Tower
 
-/-- For an `A`-algebra `B`, the morphism `h_B ⟶ h_A` is formally smooth exactly when `B` is
-formally smooth over `A`. -/
+/-- For an {lean}`A`-algebra {lean}`B`, the morphism $`h_B \longrightarrow h_A` is formally smooth
+exactly when {lean}`B` is formally smooth over {lean}`A`. -/
 theorem formallySmooth_yoneda_map_iff :
     FormallySmooth (yoneda.map (ofHom (IsScalarTower.toAlgHom R A B)).op) ↔
       Algebra.FormallySmooth A B := by
@@ -561,8 +589,8 @@ theorem formallySmooth_yoneda_map_iff :
     ext b
     simpa using (AlgHom.congr_fun hh b).trans (algHomOfComp_apply _ _ b)
 
-/-- For an `A`-algebra `B`, the morphism `h_B ⟶ h_A` is formally unramified exactly when `B`
-is formally unramified over `A`. -/
+/-- For an {lean}`A`-algebra {lean}`B`, the morphism $`h_B \longrightarrow h_A` is formally
+unramified exactly when {lean}`B` is formally unramified over {lean}`A`. -/
 theorem formallyUnramified_yoneda_map_iff :
     FormallyUnramified (yoneda.map (ofHom (IsScalarTower.toAlgHom R A B)).op) ↔
       Algebra.FormallyUnramified A B := by
@@ -586,8 +614,8 @@ theorem formallyUnramified_yoneda_map_iff :
     ext b
     simpa using AlgHom.congr_fun (Algebra.FormallyUnramified.comp_injective I hI e) b
 
-/-- For an `A`-algebra `B`, the morphism `h_B ⟶ h_A` is formally étale exactly when `B` is
-formally étale over `A`. -/
+/-- For an {lean}`A`-algebra {lean}`B`, the morphism $`h_B \longrightarrow h_A` is formally étale
+exactly when {lean}`B` is formally étale over {lean}`A`. -/
 theorem formallyEtale_yoneda_map_iff :
     FormallyEtale (yoneda.map (CommAlgCat.ofHom (IsScalarTower.toAlgHom R A B)).op) ↔
       Algebra.FormallyEtale A B := by
@@ -598,28 +626,29 @@ end Affine
 
 section Absolute
 
-/-! The absolute forms specialize the relative ones to `A := CommAlgCat.of R R`. This is
-definitional: `Algebra.ofId R B` is `IsScalarTower.toAlgHom R R B`, and the `R`-algebra `B` over
-`CommAlgCat.of R R` is the `R`-algebra `B`. -/
+/-! The absolute forms specialize the relative ones by taking the argument $`A` to be
+{lean}`CommAlgCat.of R R`. This is definitional: {name}`Algebra.ofId` for $`R` and $`B` is
+{name}`IsScalarTower.toAlgHom` for the tower $`R`, $`R`, $`B`, and the $`R`-algebra $`B` over
+{lean}`CommAlgCat.of R R` is the $`R`-algebra $`B`. -/
 
 variable (B : CommAlgCat.{u} R)
 
-/-- The structure morphism `h_B ⟶ h_R` is formally smooth exactly when `B` is formally smooth
-over `R`. -/
+/-- The structure morphism $`h_B \longrightarrow h_R` is formally smooth exactly when {lean}`B` is
+formally smooth over {lean}`R`. -/
 theorem formallySmooth_yoneda_map_ofId_iff :
     FormallySmooth (yoneda.map (CommAlgCat.ofHom (Algebra.ofId R B)).op) ↔
       Algebra.FormallySmooth R B :=
   formallySmooth_yoneda_map_iff (A := CommAlgCat.of R R)
 
-/-- The structure morphism `h_B ⟶ h_R` is formally unramified exactly when `B` is formally
-unramified over `R`. -/
+/-- The structure morphism $`h_B \longrightarrow h_R` is formally unramified exactly when {lean}`B`
+is formally unramified over {lean}`R`. -/
 theorem formallyUnramified_yoneda_map_ofId_iff :
     FormallyUnramified (yoneda.map (CommAlgCat.ofHom (Algebra.ofId R B)).op) ↔
       Algebra.FormallyUnramified R B :=
   formallyUnramified_yoneda_map_iff (A := CommAlgCat.of R R)
 
-/-- The structure morphism `h_B ⟶ h_R` is formally étale exactly when `B` is formally étale
-over `R`. -/
+/-- The structure morphism $`h_B \longrightarrow h_R` is formally étale exactly when {lean}`B` is
+formally étale over {lean}`R`. -/
 theorem formallyEtale_yoneda_map_ofId_iff :
     FormallyEtale (yoneda.map (CommAlgCat.ofHom (Algebra.ofId R B)).op) ↔
       Algebra.FormallyEtale R B :=
@@ -629,18 +658,19 @@ end Absolute
 
 section Checks
 
-/-- Affine space over `R` is formally smooth: coordinates lift through `A → A ⧸ I`. -/
+/-- Affine space over {lean}`R` is formally smooth: coordinates lift through $`A \to A / I`. -/
 theorem formallySmooth_yoneda_map_mvPolynomial (σ : Type u) :
     FormallySmooth (yoneda.map (ofHom (Algebra.ofId R (MvPolynomial σ R))).op) :=
   (formallySmooth_yoneda_map_ofId_iff (CommAlgCat.of R (MvPolynomial σ R))).2 inferInstance
 
-/-- The closed embedding `h_{A ⧸ I} ⟶ h_A` is formally unramified. -/
+/-- The closed embedding $`h_{A / I} \longrightarrow h_A` is formally unramified. -/
 theorem formallyUnramified_yoneda_map_quotientMk {A : CommAlgCat.{u} R} (I : Ideal A) :
     FormallyUnramified (yoneda.map (quotientMk I).op) :=
   formallyUnramified_yoneda_map_of_epi _
 
-/-- `h_{R[ε]} ⟶ h_R` is not formally unramified: the identity of `R[ε]` and the map `ε ↦ 0`
-agree modulo the square-zero ideal `(ε)` but differ. -/
+/-- $`h_{R[\varepsilon]} \longrightarrow h_R` is not formally unramified: the identity of
+$`R[\varepsilon]` and the map $`\varepsilon \mapsto 0` agree modulo the square-zero ideal
+$`(\varepsilon)` but differ. -/
 theorem not_formallyUnramified_yoneda_map_dualNumber [Nontrivial R] :
     ¬ FormallyUnramified (yoneda.map (CommAlgCat.ofHom (Algebra.ofId R (DualNumber R))).op) := by
   intro H

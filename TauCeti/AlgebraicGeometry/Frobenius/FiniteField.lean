@@ -7,17 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.Frobenius.Twist
 
+set_option doc.verso true
+
 /-!
 # Relative q-power Frobenius over finite fields
 
-Let `k` have cardinality `q = p ^ a`. The `a`-th Frobenius twist of a `k`-scheme is
-canonically the original scheme, since the `a`-th absolute Frobenius of `Spec k` is
+Let $`k` have cardinality $`q = p^a`. The $`a`-th Frobenius twist of a $`k`-scheme is
+canonically the original scheme, since the $`a`-th absolute Frobenius of $`\operatorname{Spec} k` is
 identity. Under this identification, iterated relative Frobenius is q-power Frobenius.
 
-After arbitrary base change `T → Spec k`, the corresponding twist over `T` is again
-canonically the base-changed scheme. Its relative Frobenius is the base change of the
-original q-power map. It need not be the absolute q-power map: the base-changed map
-fixes `T`, whereas absolute Frobenius also acts on its scalars.
+After arbitrary base change $`T \to \operatorname{Spec} k`, the corresponding twist over $`T` is
+again canonically the base-changed scheme. Its relative Frobenius is the base change of the original
+q-power map. It need not be the absolute q-power map: the base-changed map fixes $`T`, whereas
+absolute Frobenius also acts on its scalars.
 
 The comparisons below specify both projections, so the base-change formula can be
 used without unfolding the isomorphisms.
@@ -39,7 +41,7 @@ variable {k : Type u} [Field k] {X T : Scheme.{u}}
   (f : X ⟶ Spec (CommRingCat.of k)) (p : ℕ) [Fact p.Prime] [CharP k p]
   (a : ℕ) (ha : Nat.card k = p ^ a)
 
-/-- Over a field with `p ^ a` elements, the `a`-th Frobenius twist is the original
+/-- Over a field with $`p^a` elements, the {lean}`a`-th Frobenius twist is the original
 scheme. The identification is its first projection. -/
 noncomputable def qPowerFrobeniusTwistIso :
     pullback f ((Spec (CommRingCat.of k)).iterateFrobenius p
@@ -89,7 +91,7 @@ theorem iterateRelativeFrobenius_qPowerFrobeniusTwistIso_hom :
         (f.qPowerFrobeniusTwistIso p a ha).hom = qPowerFrobenius k f a ha := by
   simp [qPowerFrobenius_eq_iterated]
 
-/-- After any base change from a finite field, the `a`-th relative Frobenius twist
+/-- After any base change from a finite field, the {lean}`a`-th relative Frobenius twist
 is canonically the base-changed scheme. No perfectness of the new base is required. -/
 noncomputable def qPowerFrobeniusTwistBaseChangeIso (g : T ⟶ Spec (CommRingCat.of k)) :
     pullback (pullback.snd f g)

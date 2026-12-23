@@ -8,58 +8,66 @@ module
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 public import TauCeti.RingTheory.Grassmannian.Chart.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Grassmannian scheme
 
-Let `M` be a module over a commutative ring `R` and `k` a natural number. This file glues the
+Let $`M` be a module over a commutative ring $`R` and $`k` a natural number. This file glues the
 standard affine charts of the Grassmannian functor `A ↦ G(k, A ⊗[R] M; A)` into a scheme
-`Module.Grassmannian.scheme R M k` over `Spec R`. The module `M` lies in the universe of `R`, so
-that the glued scheme and `Spec R` lie in the same category of schemes.
+`Module.Grassmannian.scheme R M k` over $`\operatorname{Spec} R`. The module $`M` lies in the
+universe of $`R`, so that the glued scheme and $`\operatorname{Spec} R` lie in the same category of
+schemes.
 
-For `x : Fin k → M`, the chart at `x` is `Spec (ChartAlgebra R x)`, whose points over `A` are the
+For `x : Fin k → M`, the chart at $`x` is `Spec (ChartAlgebra R x)`, whose points over $`A` are the
 points of `G(k, A ⊗[R] M; A)` for which the images of the `1 ⊗ₜ x i` form a basis of the quotient
-(`Module.Grassmannian.chartHomEquiv`). Inside the chart at `x`, the overlap with the chart at `y`
-is the basic open set `Spec (OverlapAlgebra R x y)` of the determinant of the universal transition
-matrix, and the transition isomorphism `transitionAlgEquiv R x y` identifies the overlaps read in
-the two charts (`TauCeti.RingTheory.Grassmannian.Chart.Transition`). The fibre product of the
-overlaps with the charts at `y` and at `z` inside the chart at `x` is `Spec` of the triple overlap
-algebra `TripleAlgebra R x y z` (`Module.Grassmannian.pullbackTripleIso`), and the cyclic
-isomorphisms `TripleAlgebra.cycle` between the triple overlaps satisfy the cocycle condition
-(`TauCeti.RingTheory.Grassmannian.Chart.Triple`). These are the gluing data
-`Module.Grassmannian.glueData`.
+({name}`Module.Grassmannian.chartHomEquiv`). Inside the chart at $`x`, the overlap with the chart at
+$`y` is the basic open set `Spec (OverlapAlgebra R x y)` of the determinant of the universal
+transition matrix, and the transition isomorphism $`\operatorname{transitionAlgEquiv}(R, x, y)`
+identifies the overlaps read in the two charts
+({module}`TauCeti.RingTheory.Grassmannian.Chart.Transition`). The fibre product of the overlaps with
+the charts at $`y` and at $`z` inside the chart at $`x` is $`\operatorname{Spec}` of the triple
+overlap algebra `TripleAlgebra R x y z` ({forward}`Module.Grassmannian.pullbackTripleIso`), and the
+cyclic isomorphisms {name (full := Module.Grassmannian.TripleAlgebra.cycle)}`TripleAlgebra.cycle`
+between the triple overlaps satisfy the cocycle condition
+({module}`TauCeti.RingTheory.Grassmannian.Chart.Triple`). These are the gluing data
+{forward}`Module.Grassmannian.glueData`.
 
-The gluing data are exposed, so the general API of `AlgebraicGeometry.Scheme.GlueData` applies to
-the Grassmannian. The chart at `x` is the open immersion
+The gluing data are exposed, so the general API of {name}`AlgebraicGeometry.Scheme.GlueData` applies
+to the Grassmannian. The chart at $`x` is the open immersion
 `Module.Grassmannian.chartι R x : Spec (ChartAlgebra R x) ⟶ G(k, M)`, the morphism
 `(glueData R M k).ι x` of the gluing data. The charts cover the Grassmannian
-(`Module.Grassmannian.chartι_jointly_surjective`), and the charts at `x` and `y` intersect in their
-overlap `Spec (OverlapAlgebra R x y)` (`Module.Grassmannian.isPullback_chartι`), where they are
-identified by the transition isomorphism (`Module.Grassmannian.transition_chartι`). The structure
-morphisms `Spec (ChartAlgebra R x) ⟶ Spec R` of the charts glue to the structure morphism
-`Module.Grassmannian.toSpec` of the Grassmannian.
+({forward}`Module.Grassmannian.chartι_jointly_surjective`), and the charts at $`x` and $`y`
+intersect in their overlap `Spec (OverlapAlgebra R x y)`
+({forward}`Module.Grassmannian.isPullback_chartι`), where they are identified by the transition
+isomorphism ({forward}`Module.Grassmannian.transition_chartι`). The structure morphisms
+`Spec (ChartAlgebra R x) ⟶ Spec R` of the charts glue to the structure morphism
+{forward}`Module.Grassmannian.toSpec` of the Grassmannian.
 
 ## Main definitions
 
 * `Module.Grassmannian.pullbackTripleIso R M k x y z`: the fibre product of two overlaps inside a
-  chart is `Spec` of the triple overlap algebra.
+  chart is $`\operatorname{Spec}` of the triple overlap algebra.
 * `Module.Grassmannian.glueData R M k`: the gluing data of the standard charts.
 * `Module.Grassmannian.scheme R M k`: the scheme glued from the standard charts.
-* `Module.Grassmannian.toSpec R M k`: its structure morphism to `Spec R`.
-* `Module.Grassmannian.chartι R x`: the open immersion of the chart at `x`.
-* `Module.Grassmannian.chartOpenCover R M k`: the open cover of `G(k, M)` by its standard charts.
+* `Module.Grassmannian.toSpec R M k`: its structure morphism to $`\operatorname{Spec} R`.
+* `Module.Grassmannian.chartι R x`: the open immersion of the chart at $`x`.
+* `Module.Grassmannian.chartOpenCover R M k`: the open cover of $`G(k, M)` by its standard charts.
 
 ## Main results
 
-* `Module.Grassmannian.chartι_toSpec`: the structure morphism restricts on each chart to the
-  structure morphism of the chart.
-* `Module.Grassmannian.isPullback_chartι`: the charts at `x` and `y` intersect in their overlap.
-* `Module.Grassmannian.chartι_preimage_opensRange_chartι`: inside the chart at `x`, the chart at
-  `y` is the basic open set of the transition determinant.
+* {forward}`Module.Grassmannian.chartι_toSpec`: the structure morphism restricts on each chart to
+  the structure morphism of the chart.
+* {forward}`Module.Grassmannian.isPullback_chartι`: the charts at $`x` and $`y` intersect in their
+  overlap.
+* {forward}`Module.Grassmannian.chartι_preimage_opensRange_chartι`: inside the chart at $`x`, the
+  chart at $`y` is the basic open set of the transition determinant.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor.
 -/
@@ -76,8 +84,8 @@ variable (R : Type u) [CommRing R] (M : Type u) [AddCommGroup M] [Module R M] (k
 
 open ChartAlgebra TripleAlgebra
 
-/-- Inside the chart at `x`, the fibre product of the overlaps with the charts at `y` and at `z` is
-`Spec` of the triple overlap algebra `TripleAlgebra R x y z`. -/
+/-- Inside the chart at {lean}`x`, the fibre product of the overlaps with the charts at {lean}`y`
+and at {lean}`z` is {name}`Spec` of the triple overlap algebra {lean}`TripleAlgebra R x y z`. -/
 noncomputable def pullbackTripleIso (x y z : Fin k → M) :
     pullback (Spec.map (CommRingCat.ofHom (algebraMap (ChartAlgebra R x) (OverlapAlgebra R x y))))
       (Spec.map (CommRingCat.ofHom (algebraMap (ChartAlgebra R x) (OverlapAlgebra R x z)))) ≅
@@ -113,11 +121,11 @@ theorem pullbackTripleIso_hom_snd (x y z : Fin k → M) :
 
 variable (R M k)
 
-/-- The **gluing data of the Grassmannian**: the standard charts `Spec (ChartAlgebra R x)`, glued
+/-- The *gluing data of the Grassmannian*: the standard charts `Spec (ChartAlgebra R x)`, glued
 along the overlaps `Spec (OverlapAlgebra R x y)` by the transition isomorphisms
-`transitionAlgEquiv R x y`. The cocycle condition is `TripleAlgebra.cycle_cycle`. The body is
-exposed so that the charts, overlaps and transition maps of the gluing data unfold to these
-explicit schemes and morphisms. -/
+$`\operatorname{transitionAlgEquiv}(R, x, y)`. The cocycle condition is
+{name}`TripleAlgebra.cycle_cycle`. The body is exposed so that the charts, overlaps and transition
+maps of the gluing data unfold to these explicit schemes and morphisms. -/
 @[expose] noncomputable def glueData : Scheme.GlueData.{u} where
   J := Fin k → M
   U x := Spec (.of (ChartAlgebra R x))
@@ -157,16 +165,16 @@ explicit schemes and morphisms. -/
     simp
   f_open _ _ := inferInstance
 
-/-- The **Grassmannian scheme** `G(k, M)` over `Spec R`: the scheme glued from the standard charts
-`Spec (ChartAlgebra R x)` along their overlaps. The chart at `x` is the open subscheme
-`(glueData R M k).ι x`, these charts cover the Grassmannian (`(glueData R M k).openCover`), and the
-charts at `x` and `y` intersect in their overlap `Spec (OverlapAlgebra R x y)`
-(`(glueData R M k).vPullbackConeIsLimit x y`). -/
+/-- The *Grassmannian scheme* $`G(k, M)` over $`\operatorname{Spec} R`: the scheme glued from the
+standard charts `Spec (ChartAlgebra R x)` along their overlaps. The chart at $`x` is the open
+subscheme `(glueData R M k).ι x`, these charts cover the Grassmannian
+({lean}`(glueData R M k).openCover`), and the charts at $`x` and $`y` intersect in their overlap
+`Spec (OverlapAlgebra R x y)` (`(glueData R M k).vPullbackConeIsLimit x y`). -/
 @[expose] noncomputable def scheme : Scheme.{u} :=
   (glueData R M k).glued
 
-/-- The **structure morphism** of the Grassmannian to `Spec R`, glued from the structure morphisms
-`Spec (ChartAlgebra R x) ⟶ Spec R` of the charts. -/
+/-- The *structure morphism* of the Grassmannian to $`\operatorname{Spec} R`, glued from the
+structure morphisms `Spec (ChartAlgebra R x) ⟶ Spec R` of the charts. -/
 noncomputable def toSpec : scheme R M k ⟶ Spec (.of R) :=
   Multicoequalizer.desc _ _ (fun x ↦ Spec.map (CommRingCat.ofHom (algebraMap R (ChartAlgebra R x))))
     fun p ↦ by
@@ -190,13 +198,13 @@ noncomputable def toSpec : scheme R M k ⟶ Spec (.of R) :=
 noncomputable instance instOverScheme : (scheme R M k).Over (Spec (.of R)) :=
   ⟨toSpec R M k⟩
 
-/-- The specified structure morphism of the Grassmannian is `toSpec`. -/
+/-- The specified structure morphism of the Grassmannian is {name}`toSpec`. -/
 theorem over_scheme : scheme R M k ↘ Spec (.of R) = toSpec R M k := (rfl)
 
 variable {M k} in
-/-- The **chart at `x`** of the Grassmannian: the open immersion
-`Spec (ChartAlgebra R x) ⟶ G(k, M)` of the standard chart at `x`, that is, the morphism
-`(glueData R M k).ι x` of the gluing data. -/
+/-- The *chart at {lean}`x`* of the Grassmannian: the open immersion
+`Spec (ChartAlgebra R x) ⟶ G(k, M)` of the standard chart at {lean}`x`, that is, the morphism
+{lean}`(glueData R M k).ι x` of the gluing data. -/
 noncomputable def chartι (x : Fin k → M) : Spec (.of (ChartAlgebra R x)) ⟶ scheme R M k :=
   (glueData R M k).ι x
 
@@ -205,7 +213,7 @@ variable {R M k}
 instance (x : Fin k → M) : IsOpenImmersion (chartι R x) :=
   Scheme.GlueData.ι_isOpenImmersion (glueData R M k) x
 
-/-- On the chart at `x`, the structure morphism of the Grassmannian is the structure morphism
+/-- On the chart at {lean}`x`, the structure morphism of the Grassmannian is the structure morphism
 `Spec (ChartAlgebra R x) ⟶ Spec R` of the chart. -/
 @[reassoc, simp]
 theorem chartι_toSpec (x : Fin k → M) :
@@ -225,13 +233,13 @@ theorem specMap_quotient_mk_chartι_toSpec {x : Fin k → M} (I : Ideal (ChartAl
     IsScalarTower.algebraMap_eq R (ChartAlgebra R x) (ChartAlgebra R x ⧸ I),
     Ideal.Quotient.algebraMap_eq]
 
-/-- **The charts cover the Grassmannian.** -/
+/-- *The charts cover the Grassmannian.* -/
 theorem chartι_jointly_surjective (z : scheme R M k) :
     ∃ (x : Fin k → M) (y : Spec (.of (ChartAlgebra R x))), chartι R x y = z :=
   (glueData R M k).ι_jointly_surjective z
 
 variable (R M k) in
-/-- **The standard affine open cover of the Grassmannian.** -/
+/-- *The standard affine open cover of the Grassmannian.* -/
 noncomputable abbrev chartOpenCover : (scheme R M k).OpenCover where
   I₀ := Fin k → M
   X x := Spec (.of (ChartAlgebra R x))
@@ -240,9 +248,9 @@ noncomputable abbrev chartOpenCover : (scheme R M k).OpenCover where
     rw [Scheme.presieve₀_mem_precoverage_iff]
     exact ⟨chartι_jointly_surjective, inferInstance⟩
 
-/-- **The charts at `x` and at `y` intersect in their overlap.** The square formed by the inclusions
-of `Spec (OverlapAlgebra R x y)` into the chart at `x` and, through the transition isomorphism, into
-the chart at `y` is a pullback square over the Grassmannian. -/
+/-- *The charts at {lean}`x` and at {lean}`y` intersect in their overlap.* The square formed by the
+inclusions of `Spec (OverlapAlgebra R x y)` into the chart at {lean}`x` and, through the transition
+isomorphism, into the chart at {lean}`y` is a pullback square over the Grassmannian. -/
 theorem isPullback_chartι (x y : Fin k → M) :
     IsPullback (Spec.map (CommRingCat.ofHom (algebraMap (ChartAlgebra R x) (OverlapAlgebra R x y))))
       (Spec.map (CommRingCat.ofHom
@@ -251,15 +259,15 @@ theorem isPullback_chartι (x y : Fin k → M) :
       (chartι R x) (chartι R y) :=
   IsPullback.of_isLimit ((glueData R M k).vPullbackConeIsLimit x y)
 
-/-- Inside the chart of the Grassmannian at `x`, the chart at `y` is the basic open set of the
-determinant `transitionDet R x y` of the universal transition matrix. -/
+/-- Inside the chart of the Grassmannian at {lean}`x`, the chart at {lean}`y` is the basic open set
+of the determinant {lean}`transitionDet R x y` of the universal transition matrix. -/
 theorem chartι_preimage_opensRange_chartι (x y : Fin k → M) :
     chartι R x ⁻¹ᵁ (chartι R y).opensRange = PrimeSpectrum.basicOpen (transitionDet R x y) := by
   rw [Scheme.preimage_opensRange_of_isPullback (isPullback_chartι x y).flip]
   exact Scheme.Hom.opensRange_localizationAway (R := .of (ChartAlgebra R x)) _
 
-/-- **The charts agree on their overlap.** On the overlap of the charts at `x` and `y`, the chart at
-`x` is the chart at `y` composed with the transition isomorphism. -/
+/-- *The charts agree on their overlap.* On the overlap of the charts at {lean}`x` and {lean}`y`,
+the chart at {lean}`x` is the chart at {lean}`y` composed with the transition isomorphism. -/
 @[reassoc]
 theorem transition_chartι (x y : Fin k → M) :
     Spec.map (CommRingCat.ofHom

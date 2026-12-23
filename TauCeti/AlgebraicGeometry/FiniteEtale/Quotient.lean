@@ -13,59 +13,69 @@ public import TauCeti.AlgebraicGeometry.RelativeSpec.MorphismProperties
 public import TauCeti.RingTheory.Etale.Equalizer
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of finite étale schemes by finite groups
 
-Let `S` be an arbitrary scheme and let a finite group `G` act on a finite étale `S`-scheme
-`p : Y ⟶ S` by automorphisms over `S`, given as a functor `F : SingleObj G ⥤ FiniteEtaleScheme S`.
-The quotient `Y / G` exists in `FiniteEtaleScheme S`. This is the quotient half of Lenstra's axiom
-(G2) for a Galois category, over any base; over an affine base it was obtained from finite étale
-algebras in `TauCeti.AlgebraicGeometry.FiniteEtale.Colimits`.
+Let $`S` be an arbitrary scheme and let a finite group $`G` act on a finite étale $`S`-scheme
+$`p : Y \longrightarrow S` by automorphisms over $`S`, given as a functor
+$`F : \operatorname{SingleObj}(G) \rightsquigarrow \operatorname{FiniteEtaleScheme}(S)`. The
+quotient $`Y / G` exists in {forward_lean (ns := TauCeti.FiniteEtaleScheme)}`FiniteEtaleScheme S`.
+This is the quotient half of Lenstra's axiom (G2) for a Galois category, over any base; over an
+affine base it was obtained from finite étale algebras in
+{module -checked}`TauCeti.AlgebraicGeometry.FiniteEtale.Colimits`.
 
 The quotient is the relative invariant quotient of
-`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Basic`. The finite morphism `p` is affine,
-so `Y` is the relative spectrum of its function algebra `A = p_* 𝒪_Y`
-(`AlgebraicGeometry.Scheme.Hom.relativeSpecFunctionsIso`), and `G` acts on `A` by pullback of
-functions (`TauCeti.FiniteEtaleScheme.functionAlgebraAction`). The quotient is the relative
-spectrum `Spec_S(A)/G` of the presheaf of invariant sections
-(`CategoryTheory.CommMon.invariantSubalgebraPresheaf`).
-Over an affine open `U` of `S`, its coordinate ring is the ring of invariants of the finite étale
-`Γ(S, U)`-algebra `Γ(Y, p⁻¹ U)`, which is again finite étale
-(`TauCeti.FixedPoints.etale_subalgebra`, `TauCeti.FixedPoints.finite_subalgebra`). Hence
-`Spec_S(A)/G` is finite étale over `S`. The quotient projection is a categorical quotient among
-all schemes (`CategoryTheory.CommMon.existsUnique_relativeSpecπ_comp_eq`), and in particular
-among finite étale `S`-schemes.
+{module}`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Basic`. The finite morphism $`p` is
+affine, so $`Y` is the relative spectrum of its function algebra $`A = p_* \mathcal{O}_Y`
+({name}`AlgebraicGeometry.Scheme.Hom.relativeSpecFunctionsIso`), and $`G` acts on $`A` by pullback
+of functions ({forward}`TauCeti.FiniteEtaleScheme.functionAlgebraAction`). The quotient is the
+relative spectrum $`\operatorname{Spec}_S(A)/G` of the presheaf of invariant sections
+({name}`CategoryTheory.CommMon.invariantSubalgebraPresheaf`). Over an affine open $`U` of $`S`, its
+coordinate ring is the ring of invariants of the finite étale $`\Gamma(S, U)`-algebra
+$`\Gamma(Y, p^{-1} U)`, which is again finite étale ({name}`TauCeti.FixedPoints.etale_subalgebra`,
+{name}`TauCeti.FixedPoints.finite_subalgebra`). Hence $`\operatorname{Spec}_S(A)/G` is finite étale
+over $`S`. The quotient projection is a categorical quotient among all schemes
+({name}`CategoryTheory.CommMon.existsUnique_relativeSpecπ_comp_eq`), and in particular among finite
+étale $`S`-schemes.
 
 With the finite limits, finite coproducts and direct summands of
-`TauCeti.AlgebraicGeometry.FiniteEtale.Limits`, finite étale schemes over every scheme form a
-`CategoryTheory.PreGaloisCategory`.
+{module}`TauCeti.AlgebraicGeometry.FiniteEtale.Limits`, finite étale schemes over every scheme form
+a {name}`CategoryTheory.PreGaloisCategory`.
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleScheme.functionAlgebraAction F`: the action of `G` on the function algebra
-  of `Y` by pullback of functions along the inverse action.
-* `TauCeti.FiniteEtaleScheme.quotient F`: the relative invariant quotient `Y / G`, as a finite
-  étale `S`-scheme.
-* `TauCeti.FiniteEtaleScheme.quotientπ F`: the quotient map `Y ⟶ Y / G`, invariant under `G`
-  (`TauCeti.FiniteEtaleScheme.map_quotientπ`).
-* `TauCeti.FiniteEtaleScheme.quotientCocone F`: the quotient map as a cocone over `F`.
+* {forward}`TauCeti.FiniteEtaleScheme.functionAlgebraAction` of $`F`: the action of $`G` on the
+  function algebra of $`Y` by pullback of functions along the inverse action.
+* {forward}`TauCeti.FiniteEtaleScheme.quotient` of $`F`: the relative invariant quotient $`Y / G`,
+  as a finite étale $`S`-scheme.
+* {forward}`TauCeti.FiniteEtaleScheme.quotientπ` of $`F`: the quotient map
+  $`Y \longrightarrow Y / G`, invariant under $`G`
+  ({forward}`TauCeti.FiniteEtaleScheme.map_quotientπ`).
+* {forward}`TauCeti.FiniteEtaleScheme.quotientCocone` of $`F`: the quotient map as a cocone over
+  $`F`.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.isColimitQuotientCocone F`: the relative invariant quotient is the
-  quotient of `Y` by `G` in finite étale `S`-schemes.
-* `TauCeti.FiniteEtaleScheme.exists_comp_map_eq_of_comp_quotientπ_eq F`: two points of `Y` with
-  values in a field and the same image in `Y / G` differ by the action of an element of `G`
-  (`CommMon.exists_comp_relativeSpecMap_eq`).
-* `HasColimitsOfShape (SingleObj G) (FiniteEtaleScheme S)` for a finite group `G`.
-* `PreGaloisCategory (FiniteEtaleScheme S)` for every scheme `S`.
+* {forward}`TauCeti.FiniteEtaleScheme.isColimitQuotientCocone` of $`F`: the relative invariant
+  quotient is the quotient of $`Y` by $`G` in finite étale $`S`-schemes.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_comp_map_eq_of_comp_quotientπ_eq` of $`F`: two points
+  of $`Y` with values in a field and the same image in $`Y / G` differ by the action of an element
+  of $`G`
+  ({name (full := CategoryTheory.CommMon.exists_comp_relativeSpecMap_eq)}`CommMon.exists_comp_relativeSpecMap_eq`).
+* $`\operatorname{HasColimitsOfShape}(\operatorname{SingleObj}(G), \operatorname{FiniteEtaleScheme}(S))`
+  for a finite group $`G`.
+* {forward_lean (ns := TauCeti.FiniteEtaleScheme)}`CategoryTheory.PreGaloisCategory (FiniteEtaleScheme S)`
+  for every scheme $`S`.
 
 ## References
 
-* A. Grothendieck, *SGA 1*, Exposé V, §1 and §§4–5.
-* H. W. Lenstra, *Galois theory for schemes*, Definition 3.1 and Section 5.
-* The Stacks Project, Section 58.5 (tag 0BL8), *Finite étale covers of schemes*.
+* A. Grothendieck, _SGA 1_, Exposé V, §1 and §§4–5.
+* H. W. Lenstra, _Galois theory for schemes_, Definition 3.1 and Section 5.
+* The Stacks Project, Section 58.5 (tag 0BL8), _Finite étale covers of schemes_.
 -/
 
 public section
@@ -78,7 +88,7 @@ namespace TauCeti.FiniteEtaleScheme
 
 variable {S : Scheme.{u}} {G : Type v} [Group G] (F : SingleObj G ⥤ FiniteEtaleScheme S)
 
-/-- The action map of `g ∈ G` on `F.obj (SingleObj.star G)`. -/
+/-- The action map of $`g \in G` on {lean}`F.obj (SingleObj.star G)`. -/
 private abbrev act (g : G) : F.obj (SingleObj.star G) ⟶ F.obj (SingleObj.star G) := F.map g
 
 private lemma act_comp (g h : G) : act F g ≫ act F h = act F (h * g) := by
@@ -88,7 +98,7 @@ private lemma act_one : act F 1 = 𝟙 _ :=
   -- In `SingleObj G`, the unit `1` is the identity of the single object.
   F.map_id _
 
-/-- Pullback of functions along the action map of `g ∈ G`. -/
+/-- Pullback of functions along the action map of $`g \in G`. -/
 private noncomputable abbrev pullbackFunctions (g : G) :
     (F.obj (SingleObj.star G)).obj.hom.pushforwardStructureAlgebra ⟶
       (F.obj (SingleObj.star G)).obj.hom.pushforwardStructureAlgebra :=
@@ -105,10 +115,11 @@ private lemma pullbackFunctions_one : pullbackFunctions F 1 = 𝟙 _ := by
     rw [act_one, ObjectProperty.FullSubcategory.id_hom, Over.id_left]
   simp only [pullbackFunctions, h, Scheme.Hom.pushforwardStructureAlgebraMap_id]
 
-/-- **The action of `G` on the function algebra.** For `F : SingleObj G ⥤ FiniteEtaleScheme S`,
-an element `g` acts on the function algebra `p_* 𝒪_Y` of `p : Y ⟶ S`, where
-`Y = F.obj (SingleObj.star G)`, by pullback of functions along the action map of `g⁻¹`, so that
-the action is by algebra automorphisms on the left. -/
+/-- *The action of {lean}`G` on the function algebra.* For
+{lean}`F : SingleObj G ⥤ FiniteEtaleScheme S`, an element $`g` acts on the function algebra
+$`p_* \mathcal{O}_Y` of $`p : Y \longrightarrow S`, where $`Y` is {lean}`F.obj (SingleObj.star G)`,
+by pullback of functions along the action map of $`g^{-1}`, so that the action is by algebra
+automorphisms on the left. -/
 noncomputable def functionAlgebraAction :
     G →* Aut (F.obj (SingleObj.star G)).obj.hom.pushforwardStructureAlgebra where
   toFun g := .of
@@ -120,7 +131,8 @@ noncomputable def functionAlgebraAction :
   map_mul' g h := Aut.ext (Iso.ext (by
     simp only [Aut.mul_asIso, Iso.trans_hom, mul_inv_rev, pullbackFunctions_comp]))
 
-/-- `g` acts on the function algebra by pullback of functions along the action map of `g⁻¹`. -/
+/-- {lean}`g` acts on the function algebra by pullback of functions along the action map of
+$`g^{-1}`. -/
 @[simp]
 lemma functionAlgebraAction_apply_asIso_hom (g : G) :
     (functionAlgebraAction F g).asIso.hom =
@@ -143,8 +155,8 @@ private lemma finite_and_etale_sections {U : S.Opens} (hU : IsAffineOpen U) :
   exact ⟨(CommMon.relativeSpec_finite_iff _).mp hf U hU,
     (CommMon.relativeSpec_etale_iff _).mp he U hU⟩
 
-/-- The identification of `Y` with the relative spectrum of its function algebra intertwines the
-action of `g⁻¹` on `Y` with the action of `g` on the function algebra. -/
+/-- The identification of $`Y` with the relative spectrum of its function algebra intertwines the
+action of $`g^{-1}` on $`Y` with the action of {lean}`g` on the function algebra. -/
 private lemma relativeSpecMap_relativeSpecFunctionsToScheme (g : G) :
     CommMon.relativeSpecMap (functionAlgebraAction F g).asIso.hom ≫
         (F.obj (SingleObj.star G)).obj.hom.relativeSpecFunctionsToScheme =
@@ -186,10 +198,11 @@ instance etale_relativeSpecToBase :
     CommMon.invariantSubalgebraPresheaf_sections]
   exact (finite_and_etale_invariantSections F U.property).2
 
-/-- **The quotient of a finite étale scheme by a finite group.** For a finite group `G` acting on
-a finite étale `S`-scheme `p : Y ⟶ S` through `F : SingleObj G ⥤ FiniteEtaleScheme S`, this is the
-relative invariant quotient `Spec_S(p_* 𝒪_Y)/G`, finite étale over `S`. It is the colimit of `F`
-(`isColimitQuotientCocone`). -/
+/-- *The quotient of a finite étale scheme by a finite group.* For a finite group {lean}`G` acting
+on a finite étale {lean}`S`-scheme $`p : Y \longrightarrow S` through
+{lean}`F : SingleObj G ⥤ FiniteEtaleScheme S`, this is the relative invariant quotient
+$`\operatorname{Spec}_S(p_* \mathcal{O}_Y)/G`, finite étale over {lean}`S`. It is the colimit of
+{lean}`F` ({forward}`isColimitQuotientCocone`). -/
 @[expose]
 noncomputable def quotient : FiniteEtaleScheme S :=
   ⟨Over.mk (CommMon.invariantSubalgebraPresheaf (functionAlgebraAction F)).relativeSpecToBase,
@@ -203,7 +216,7 @@ lemma quotient_obj : (quotient F).obj =
     Over.mk (CommMon.invariantSubalgebraPresheaf (functionAlgebraAction F)).relativeSpecToBase :=
   (rfl)
 
-/-- The relative invariant quotient projection, precomposed with the identification of `Y` with
+/-- The relative invariant quotient projection, precomposed with the identification of $`Y` with
 the relative spectrum of its function algebra. -/
 private noncomputable abbrev quotientMap : (F.obj (SingleObj.star G)).obj.left ⟶
     (CommMon.invariantSubalgebraPresheaf (functionAlgebraAction F)).relativeSpec :=
@@ -228,13 +241,13 @@ private lemma act_quotientMap (g : G) : (act F g).hom.left ≫ quotientMap F = q
   rw [quotientMap, reassoc_of% h',
     CommMon.relativeSpecMap_invariantSubalgebraPresheaf_relativeSpecπ]
 
-/-- The quotient map `Y ⟶ Y / G` of finite étale `S`-schemes. On underlying schemes it is the
-relative invariant quotient projection, after identifying `Y` with the relative spectrum of its
-function algebra (`quotientπ_hom_left`). -/
+/-- The quotient map $`Y \longrightarrow Y / G` of finite étale {lean}`S`-schemes. On underlying
+schemes it is the relative invariant quotient projection, after identifying $`Y` with the relative
+spectrum of its function algebra ({forward}`quotientπ_hom_left`). -/
 noncomputable def quotientπ : F.obj (SingleObj.star G) ⟶ quotient F :=
   ObjectProperty.homMk (Over.homMk (quotientMap F) (quotientMap_relativeSpecToBase F))
 
-/-- On underlying schemes, the quotient map is the inverse of the identification of `Y` with the
+/-- On underlying schemes, the quotient map is the inverse of the identification of $`Y` with the
 relative spectrum of its function algebra, followed by the relative invariant quotient
 projection. -/
 @[simp]
@@ -243,14 +256,14 @@ lemma quotientπ_hom_left : (quotientπ F).hom.left =
       (CommMon.invariantSubalgebraPresheaf (functionAlgebraAction F)).relativeSpecπ :=
   (rfl)
 
-/-- The quotient map is invariant under the action of `G`. -/
+/-- The quotient map is invariant under the action of {lean}`G`. -/
 @[reassoc (attr := simp)]
 lemma map_quotientπ (g : G) :
     F.map (X := SingleObj.star G) (Y := SingleObj.star G) g ≫ quotientπ F = quotientπ F :=
   ObjectProperty.hom_ext _ (Over.OverMorphism.ext (act_quotientMap F g))
 
-/-- **Points of the quotient are orbits.** Two morphisms from the spectrum of a field to `Y` with
-the same image in `Y / G` differ by the action of an element of `G`. -/
+/-- *Points of the quotient are orbits.* Two morphisms from the spectrum of a field to $`Y` with
+the same image in $`Y / G` differ by the action of an element of {lean}`G`. -/
 theorem exists_comp_map_eq_of_comp_quotientπ_eq {K : Type u} [Field K]
     {x₁ x₂ : Spec (CommRingCat.of K) ⟶ (F.obj (SingleObj.star G)).obj.left}
     (h : x₁ ≫ (quotientπ F).hom.left = x₂ ≫ (quotientπ F).hom.left) :
@@ -270,7 +283,7 @@ theorem exists_comp_map_eq_of_comp_quotientπ_eq {K : Type u} [Field K]
     IsIso.inv_hom_id_assoc, Category.assoc, IsIso.inv_hom_id, Category.comp_id] at h'
 
 /-- The quotient of a finite étale scheme by a finite group, as a cocone over the action. It is a
-colimit (`isColimitQuotientCocone`). -/
+colimit ({forward}`isColimitQuotientCocone`). -/
 @[expose, simps]
 noncomputable def quotientCocone : Cocone F where
   pt := quotient F
@@ -278,7 +291,7 @@ noncomputable def quotientCocone : Cocone F where
     { app _ := quotientπ F
       naturality _ _ g := (map_quotientπ F g).trans (Category.comp_id _).symm }
 
-/-- A cocone over `F` induces a morphism out of the relative invariant quotient, on underlying
+/-- A cocone over {lean}`F` induces a morphism out of the relative invariant quotient, on underlying
 schemes. -/
 private noncomputable abbrev descLeft (s : Cocone F) :
     (CommMon.invariantSubalgebraPresheaf (functionAlgebraAction F)).relativeSpec ⟶
@@ -308,9 +321,9 @@ private lemma descLeft_comp_hom (s : Cocone F) :
     rw [← Category.assoc, quotientMap_descLeft, quotientMap_relativeSpecToBase]
     exact Over.w (s.ι.app (SingleObj.star G)).hom)
 
-/-- **The relative invariant quotient is the quotient in finite étale schemes.** Every
-`G`-invariant morphism from `Y` to a finite étale `S`-scheme factors uniquely through the quotient
-map `Y ⟶ Y / G`. -/
+/-- *The relative invariant quotient is the quotient in finite étale schemes.* Every
+{lean}`G`-invariant morphism from $`Y` to a finite étale {lean}`S`-scheme factors uniquely through
+the quotient map $`Y \longrightarrow Y / G`. -/
 noncomputable def isColimitQuotientCocone : IsColimit (quotientCocone F) where
   desc s := ObjectProperty.homMk (Over.homMk (descLeft F s) (descLeft_comp_hom F s))
   fac s _ := ObjectProperty.hom_ext _ (Over.OverMorphism.ext (quotientMap_descLeft F s))
@@ -323,7 +336,7 @@ instance hasColimit : HasColimit F :=
   ⟨⟨⟨quotientCocone F, isColimitQuotientCocone F⟩⟩⟩
 
 variable (G) in
-/-- **Finite étale schemes over any scheme have quotients by finite groups.** -/
+/-- *Finite étale schemes over any scheme have quotients by finite groups.* -/
 instance : HasColimitsOfShape (SingleObj G) (FiniteEtaleScheme S) where
   has_colimit _ := inferInstance
 
@@ -331,7 +344,7 @@ end TauCeti.FiniteEtaleScheme
 
 namespace TauCeti.FiniteEtaleScheme
 
-/-- **Finite étale schemes over any scheme form a pre-Galois category.** -/
+/-- *Finite étale schemes over any scheme form a pre-Galois category.* -/
 instance {S : Scheme.{u}} : PreGaloisCategory (FiniteEtaleScheme S) where
   hasQuotientsByFiniteGroups _ := inferInstance
   monoInducesIsoOnDirectSummand i _ := exists_isColimit_binaryCofanMk_of_mono i

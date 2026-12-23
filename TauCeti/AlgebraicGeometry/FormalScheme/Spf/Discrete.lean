@@ -7,21 +7,24 @@ module
 
 public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Quotient
 
+set_option doc.verso true
+
 /-!
 # The formal spectrum of a discrete ring
 
-For a discrete adic ring, the canonical inclusion of the zero-ideal thickening is an
-isomorphism. Composing it with `Spec (A / 0) ≅ Spec A` identifies the formal spectrum with the
-ordinary spectrum as a locally ringed space, not just on points. This comparison allows
-ordinary affine schemes to be regarded as affine formal schemes.
+For a discrete adic ring, the canonical inclusion of the zero-ideal thickening is an isomorphism.
+Composing it with $`\operatorname{Spec} (A / 0) \cong \operatorname{Spec} A` identifies the formal
+spectrum with the ordinary spectrum as a locally ringed space, not just on points. This comparison
+allows ordinary affine schemes to be regarded as affine formal schemes.
 
-More generally, an ideal-of-definition thickening `Spec (A / J) → Spf A` is an isomorphism
-exactly when `J = 0`. In particular, a nonzero nilpotent ideal cannot be discarded merely
-because its quotient has the same prime spectrum.
+More generally, an ideal-of-definition thickening
+$`\operatorname{Spec}(A / J) \to \operatorname{Spf}(A)` is an isomorphism exactly when $`J = 0`. In
+particular, a nonzero nilpotent ideal cannot be discarded merely because its quotient has the same
+prime spectrum.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. I, 10.1.2.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. I, 10.1.2.
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY).
 -/
 
@@ -36,8 +39,8 @@ namespace TauCeti.FormalScheme.Spf
 variable (A : Type u) [CommRing A] [TopologicalSpace A] [DiscreteTopology A]
 
 /-- The canonical identification of the formal spectrum of a discrete ring with its ordinary
-spectrum. Its inverse is the zero-ideal quotient inclusion, after identifying `A / 0` with
-`A`. -/
+spectrum. Its inverse is the zero-ideal quotient inclusion, after identifying $`A / 0` with
+{lean}`A`. -/
 noncomputable def discreteIsoSpec :
     Spf A ≅ Spec.locallyRingedSpaceObj (CommRingCat.of A) :=
   (asIso (fromSpecQuotient (is_bot_adic_iff.mpr inferInstance))).symm ≪≫
@@ -79,7 +82,7 @@ theorem discreteIsoSpec_hom_base_apply (p : carrier A) :
   exact h.symm.trans (congrArg Subtype.val hinv)
 
 /-- The discrete comparison preserves global coefficients: the inverse induces the usual
-map `A → Γ(Spec A)` on global sections. -/
+map $`A \to \Gamma(\operatorname{Spec} A)` on global sections. -/
 @[reassoc (attr := simp)]
 theorem discreteIsoSpec_inv_globalSections :
     have := (IsAdicRing.ideal_spec A).2.2

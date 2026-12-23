@@ -9,29 +9,32 @@ public import Mathlib.CategoryTheory.Sites.Subsheaf
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.OpenClosed.Subfunctor
 import TauCeti.CategoryTheory.Sites.Subsheaf
 import TauCeti.RingTheory.Localization.Away.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open and closed subfunctors of Zariski sheaves
 
-Let `F` be a presheaf on the algebraic affine site `(CommAlgCat R)ᵒᵖ`. Membership of a point in an
-open or a closed subfunctor of `F` is local for the algebraic Zariski topology: if a point lands
-in the subfunctor after restriction to every member of a principal-localization cover, it already
-lies in the subfunctor. Hence open and closed subfunctors of a Zariski sheaf are Zariski sheaves.
-The Zariski-sheaf union of a family of open subfunctors, the sheafification of its presheaf
-union, is again open: at a point it is `D(∑ Iᵢ)`.
+Let $`F` be a presheaf on the algebraic affine site $`\operatorname{CommAlgCat}(R)^{\mathrm{op}}`.
+Membership of a point in an open or a closed subfunctor of $`F` is local for the algebraic Zariski
+topology: if a point lands in the subfunctor after restriction to every member of a
+principal-localization cover, it already lies in the subfunctor. Hence open and closed subfunctors
+of a Zariski sheaf are Zariski sheaves. The Zariski-sheaf union of a family of open subfunctors, the
+sheafification of its presheaf union, is again open: at a point it is $`D(\sum I_i)`.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.IsOpenSubfunctor.isSheaf`,
-  `TauCeti.FunctorOfPoints.IsClosedSubfunctor.isSheaf`: open and closed subfunctors of a Zariski
-  sheaf are Zariski sheaves.
-* `TauCeti.FunctorOfPoints.isOpenSubfunctor_sheafify_iSup`: the Zariski-sheaf union of open
+* {forward}`TauCeti.FunctorOfPoints.IsOpenSubfunctor.isSheaf`,
+  {forward}`TauCeti.FunctorOfPoints.IsClosedSubfunctor.isSheaf`: open and closed subfunctors of a
+  Zariski sheaf are Zariski sheaves.
+* {forward}`TauCeti.FunctorOfPoints.isOpenSubfunctor_sheafify_iSup`: the Zariski-sheaf union of open
   subfunctors is open.
 
 ## References
 
-* M. Demazure, P. Gabriel, *Groupes algébriques I*, I.1.3.6 and I.2.4.1.
-* J. C. Jantzen, *Representations of algebraic groups*, I.1.7 and I.1.12.
+* M. Demazure, P. Gabriel, _Groupes algébriques I_, I.1.3.6 and I.2.4.1.
+* J. C. Jantzen, _Representations of algebraic groups_, I.1.7 and I.1.12.
 -/
 
 public section
@@ -86,7 +89,7 @@ theorem IsClosedSubfunctor.isSheaf {G : Subfunctor F} (hG : IsClosedSubfunctor G
 /-! ### Zariski-sheaf unions of open subfunctors -/
 
 /-- The Zariski-sheaf union of a family of open subfunctors is open: at a point where the members
-are `D(Iᵢ)`, it is `D(⨆ Iᵢ)`. -/
+are $`D(I_i)`, it is $`D(\bigsqcup I_i)`. -/
 theorem isOpenSubfunctor_sheafify_iSup {ι : Type*} {U : ι → Subfunctor F}
     (hU : ∀ i, IsOpenSubfunctor (U i)) :
     IsOpenSubfunctor ((⨆ i, U i).sheafify (zariskiTopology R)) := by

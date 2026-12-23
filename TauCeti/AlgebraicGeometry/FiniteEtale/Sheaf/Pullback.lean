@@ -8,33 +8,40 @@ module
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Sheaf.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback
 import TauCeti.CategoryTheory.Sites.Subcanonical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of sheaves of sections of finite étale schemes
 
-This file relates the sheaf of sections functor `TauCeti.FiniteEtaleScheme.toSheaf` to inverse
-image on the small étale site (`TauCeti.AlgebraicGeometry.Sites.Etale.Pullback`).
+This file relates the sheaf of sections functor {name}`TauCeti.FiniteEtaleScheme.toSheaf` to inverse
+image on the small étale site ({module}`TauCeti.AlgebraicGeometry.Sites.Etale.Pullback`).
 
-For any morphism of schemes `p : T ⟶ S`, pulling back the sheaf of sections of a finite étale
-`S`-scheme `X` along `p` yields the sheaf of sections of its base change
-`(FiniteEtaleScheme.pullback p).obj X`
-(`AlgebraicGeometry.Scheme.Hom.toSheafCompSmallEtalePullbackIso`). When `p` is étale, the same
-holds for sheaf restriction along `p.smallEtaleMap`
-(`AlgebraicGeometry.Scheme.Hom.toSheafCompSmallEtaleMapPushforwardIso`), with explicit component
-formulas via `p.smallEtaleMapBaseChangeAdj`.
+For any morphism of schemes $`p : T \longrightarrow S`, pulling back the sheaf of sections of a
+finite étale $`S`-scheme $`X` along $`p` yields the sheaf of sections of its base change
+{forward_lean (ns := TauCeti)}`(FiniteEtaleScheme.pullback p).obj X`
+({forward}`AlgebraicGeometry.Scheme.Hom.toSheafCompSmallEtalePullbackIso`). When $`p` is étale, the
+same holds for sheaf restriction along
+{name (scope := "TauCeti.AlgebraicGeometry.Sites.Etale.Over.Basic")}`AlgebraicGeometry.Scheme.Hom.smallEtaleMap`
+of $`p` ({forward}`AlgebraicGeometry.Scheme.Hom.toSheafCompSmallEtaleMapPushforwardIso`), with
+explicit component formulas via
+{name (scope := "TauCeti.AlgebraicGeometry.Sites.Etale.Over.Basic")}`AlgebraicGeometry.Scheme.Hom.smallEtaleMapBaseChangeAdj`
+of $`p`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.toSheafCompSmallEtalePullbackIso`: natural isomorphism
-  `toSheaf S ⋙ p.smallEtalePullback (Type u) ≅ FiniteEtaleScheme.pullback p ⋙ toSheaf T` for
-  any morphism of schemes `p : T ⟶ S`.
-* `AlgebraicGeometry.Scheme.Hom.toSheafCompSmallEtaleMapPushforwardIso`: natural isomorphism
-  `toSheaf S ⋙ p.smallEtaleMap.sheafPushforwardContinuous (Type u) _ _ ≅`
-  `FiniteEtaleScheme.pullback p ⋙ toSheaf T` when `p` is étale.
+* {forward}`AlgebraicGeometry.Scheme.Hom.toSheafCompSmallEtalePullbackIso`: natural isomorphism
+  $`\operatorname{toSheaf}(S) \ggg \operatorname{smallEtalePullback}(p, \mathrm{Type}\ u) \cong \operatorname{FiniteEtaleScheme.pullback}(p) \ggg \operatorname{toSheaf}(T)`
+  for any morphism of schemes $`p : T \longrightarrow S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.toSheafCompSmallEtaleMapPushforwardIso`: natural
+  isomorphism
+  $`\operatorname{toSheaf}(S) \ggg \operatorname{sheafPushforwardContinuous}(\operatorname{smallEtaleMap}(p), \mathrm{Type}\ u) \cong`
+  $`\operatorname{FiniteEtaleScheme.pullback}(p) \ggg \operatorname{toSheaf}(T)` when $`p` is étale.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.
 * The Stacks Project, [Tag 03Q4](https://stacks.math.columbia.edu/tag/03Q4).
 -/
 
@@ -63,16 +70,17 @@ private noncomputable def toEtaleCompSmallEtaleBaseChangeForgetIso (p : T ⟶ S)
         forget_map_toEtale_map, pullback_map_hom]
       rfl
 
-/-- Compatibility of `toEtale` and base change `smallEtaleBaseChange` with `pullback p`, lifted
-from `Over T` along the fully faithful forgetful functor `Etale.forget T`. -/
+/-- Compatibility of {name}`toEtale` and base change {name}`smallEtaleBaseChange` with
+{forward_lean}`pullback p`, lifted from {lean}`Over T` along the fully faithful forgetful functor
+{lean}`Etale.forget T`. -/
 noncomputable def toEtaleCompSmallEtaleBaseChangeIso (p : T ⟶ S) :
     toEtale S ⋙ p.smallEtaleBaseChange ≅
       TauCeti.FiniteEtaleScheme.pullback p ⋙ toEtale T :=
   ((Functor.FullyFaithful.ofFullyFaithful (Etale.forget T)).whiskeringRight _).preimageIso
     (toEtaleCompSmallEtaleBaseChangeForgetIso p)
 
-/-- On underlying schemes, the forward component of `toEtaleCompSmallEtaleBaseChangeIso` is the
-identity on `Limits.pullback X.obj.hom p`. -/
+/-- On underlying schemes, the forward component of {name}`toEtaleCompSmallEtaleBaseChangeIso` is
+the identity on {lean}`Limits.pullback X.obj.hom p`. -/
 @[simp]
 lemma toEtaleCompSmallEtaleBaseChangeIso_hom_app_left (p : T ⟶ S)
     (X : TauCeti.FiniteEtaleScheme S) :
@@ -83,8 +91,8 @@ lemma toEtaleCompSmallEtaleBaseChangeIso_hom_app_left (p : T ⟶ S)
     ((Functor.FullyFaithful.ofFullyFaithful (Etale.forget T)).whiskeringRight _).map_preimage _
   exact congrArg (fun η ↦ (η.app X).left) h
 
-/-- On underlying schemes, the inverse component of `toEtaleCompSmallEtaleBaseChangeIso` is the
-identity on `Limits.pullback X.obj.hom p`. -/
+/-- On underlying schemes, the inverse component of {name}`toEtaleCompSmallEtaleBaseChangeIso` is
+the identity on {lean}`Limits.pullback X.obj.hom p`. -/
 @[simp]
 lemma toEtaleCompSmallEtaleBaseChangeIso_inv_app_left (p : T ⟶ S)
     (X : TauCeti.FiniteEtaleScheme S) :
@@ -98,8 +106,9 @@ lemma toEtaleCompSmallEtaleBaseChangeIso_inv_app_left (p : T ⟶ S)
     ((congrArg (· ≫ _) (toEtaleCompSmallEtaleBaseChangeIso_hom_app_left p X).symm).trans
       ((MorphismProperty.Comma.comp_left _ _).symm.trans hid))
 
-/-- Pulling back the sheaf of sections of a finite étale `S`-scheme along any morphism of schemes
-`p : T ⟶ S` gives the sheaf of sections of its base change to `T`, naturally in `X`. -/
+/-- Pulling back the sheaf of sections of a finite étale {lean}`S`-scheme along any morphism of
+schemes $`p : T \longrightarrow S` gives the sheaf of sections of its base change to {lean}`T`,
+naturally in $`X`. -/
 noncomputable def toSheafCompSmallEtalePullbackIso (p : T ⟶ S) :
     toSheaf S ⋙ p.smallEtalePullback (Type u) ≅
       TauCeti.FiniteEtaleScheme.pullback p ⋙ toSheaf T :=
@@ -110,9 +119,9 @@ noncomputable def toSheafCompSmallEtalePullbackIso (p : T ⟶ S) :
       (smallEtaleTopology T).yoneda ≪≫
     Functor.associator _ _ _
 
-/-- Restricting the sheaf of sections of a finite étale `S`-scheme along an étale morphism
-`p : T ⟶ S` via `p.smallEtaleMap` gives the sheaf of sections of its base change to `T`,
-naturally in `X`. -/
+/-- Restricting the sheaf of sections of a finite étale {lean}`S`-scheme along an étale morphism
+$`p : T \longrightarrow S` via {lean}`p.smallEtaleMap` gives the sheaf of sections of its base
+change to {lean}`T`, naturally in $`X`. -/
 noncomputable def toSheafCompSmallEtaleMapPushforwardIso (p : T ⟶ S) [Etale p] :
     toSheaf S ⋙ p.smallEtaleMap.sheafPushforwardContinuous (Type u)
         (smallEtaleTopology T) (smallEtaleTopology S) ≅
@@ -120,8 +129,8 @@ noncomputable def toSheafCompSmallEtaleMapPushforwardIso (p : T ⟶ S) [Etale p]
   Functor.isoWhiskerLeft (toSheaf S) (p.smallEtalePullbackIsoMapPushforward (Type u)).symm ≪≫
     p.toSheafCompSmallEtalePullbackIso
 
-/-- On components, `(p.toSheafCompSmallEtaleMapPushforwardIso).hom.app X` factors through
-`p.yonedaCompSmallEtaleMapPushforwardIso` and `toEtaleCompSmallEtaleBaseChangeIso`. -/
+/-- On components, {lean}`(p.toSheafCompSmallEtaleMapPushforwardIso).hom.app X` factors through
+{lean}`p.yonedaCompSmallEtaleMapPushforwardIso` and {name}`toEtaleCompSmallEtaleBaseChangeIso`. -/
 @[reassoc]
 lemma toSheafCompSmallEtaleMapPushforwardIso_hom_app (p : T ⟶ S) [Etale p]
     (X : TauCeti.FiniteEtaleScheme S) :
@@ -131,8 +140,8 @@ lemma toSheafCompSmallEtaleMapPushforwardIso_hom_app (p : T ⟶ S) [Etale p]
   simp [toSheafCompSmallEtaleMapPushforwardIso, toSheafCompSmallEtalePullbackIso, toSheaf,
     yonedaCompSmallEtalePullbackIso_hom_app_of_etale]
 
-/-- On components, `(p.toSheafCompSmallEtaleMapPushforwardIso).inv.app X` factors through
-`toEtaleCompSmallEtaleBaseChangeIso` and `p.yonedaCompSmallEtaleMapPushforwardIso`. -/
+/-- On components, {lean}`(p.toSheafCompSmallEtaleMapPushforwardIso).inv.app X` factors through
+{name}`toEtaleCompSmallEtaleBaseChangeIso` and {lean}`p.yonedaCompSmallEtaleMapPushforwardIso`. -/
 @[reassoc]
 lemma toSheafCompSmallEtaleMapPushforwardIso_inv_app (p : T ⟶ S) [Etale p]
     (X : TauCeti.FiniteEtaleScheme S) :
@@ -142,9 +151,9 @@ lemma toSheafCompSmallEtaleMapPushforwardIso_inv_app (p : T ⟶ S) [Etale p]
   simp [toSheafCompSmallEtaleMapPushforwardIso, toSheafCompSmallEtalePullbackIso, toSheaf,
     yonedaCompSmallEtalePullbackIso_inv_app_of_etale]
 
-/-- Transporting a section of `(toSheaf S).obj X` along
-`p.toSheafCompSmallEtaleMapPushforwardIso` applies the base-change adjunction
-`p.smallEtaleMapBaseChangeAdj`. -/
+/-- Transporting a section of {lean}`(toSheaf S).obj X` along
+{lean}`p.toSheafCompSmallEtaleMapPushforwardIso` applies the base-change adjunction
+{lean}`p.smallEtaleMapBaseChangeAdj`. -/
 @[simp]
 lemma toSheafCompSmallEtaleMapPushforwardIso_hom_app_hom_app_apply (p : T ⟶ S) [Etale p]
     (X : TauCeti.FiniteEtaleScheme S) (W : T.Etale)
@@ -170,9 +179,9 @@ lemma toSheafCompSmallEtaleMapPushforwardIso_hom_app_hom_app_apply (p : T ⟶ S)
   rw [Etale.comp_left, toEtaleCompSmallEtaleBaseChangeIso_hom_app_left]
   exact Category.comp_id _
 
-/-- Transporting a section of `(toSheaf T).obj ((FiniteEtaleScheme.pullback p).obj X)` along the
-inverse of `p.toSheafCompSmallEtaleMapPushforwardIso` applies the inverse of
-`p.smallEtaleMapBaseChangeAdj`. -/
+/-- Transporting a section of {lean}`(toSheaf T).obj ((TauCeti.FiniteEtaleScheme.pullback p).obj X)`
+along the inverse of {lean}`p.toSheafCompSmallEtaleMapPushforwardIso` applies the inverse of
+{lean}`p.smallEtaleMapBaseChangeAdj`. -/
 @[simp]
 lemma toSheafCompSmallEtaleMapPushforwardIso_inv_app_hom_app_apply (p : T ⟶ S) [Etale p]
     (X : TauCeti.FiniteEtaleScheme S) (W : T.Etale)
@@ -197,8 +206,9 @@ lemma toSheafCompSmallEtaleMapPushforwardIso_inv_app_hom_app_apply (p : T ⟶ S)
   rw [Etale.comp_left, toEtaleCompSmallEtaleBaseChangeIso_inv_app_left]
   exact Category.comp_id _
 
-/-- When `p` is étale, `p.toSheafCompSmallEtalePullbackIso.hom.app X` factors through
-`p.smallEtalePullbackIsoMapPushforward` and `p.toSheafCompSmallEtaleMapPushforwardIso`. -/
+/-- When {lean}`p` is étale, {lean}`p.toSheafCompSmallEtalePullbackIso.hom.app X` factors through
+{lean}`p.smallEtalePullbackIsoMapPushforward` and {lean}`p.toSheafCompSmallEtaleMapPushforwardIso`.
+-/
 lemma toSheafCompSmallEtalePullbackIso_hom_app_of_etale (p : T ⟶ S) [Etale p]
     (X : TauCeti.FiniteEtaleScheme S) :
     p.toSheafCompSmallEtalePullbackIso.hom.app X =
@@ -206,8 +216,9 @@ lemma toSheafCompSmallEtalePullbackIso_hom_app_of_etale (p : T ⟶ S) [Etale p]
         p.toSheafCompSmallEtaleMapPushforwardIso.hom.app X := by
   simp [toSheafCompSmallEtaleMapPushforwardIso]
 
-/-- When `p` is étale, `p.toSheafCompSmallEtalePullbackIso.inv.app X` factors through
-`p.toSheafCompSmallEtaleMapPushforwardIso` and `p.smallEtalePullbackIsoMapPushforward`. -/
+/-- When {lean}`p` is étale, {lean}`p.toSheafCompSmallEtalePullbackIso.inv.app X` factors through
+{lean}`p.toSheafCompSmallEtaleMapPushforwardIso` and {lean}`p.smallEtalePullbackIsoMapPushforward`.
+-/
 lemma toSheafCompSmallEtalePullbackIso_inv_app_of_etale (p : T ⟶ S) [Etale p]
     (X : TauCeti.FiniteEtaleScheme S) :
     p.toSheafCompSmallEtalePullbackIso.inv.app X =

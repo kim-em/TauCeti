@@ -10,20 +10,22 @@ public import TauCeti.AlgebraicGeometry.Frobenius.GroupScheme
 import TauCeti.AlgebraicGeometry.RationalPoint.FixedField
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
 
+set_option doc.verso true
+
 /-!
 # Frobenius on field-valued points
 
-For a scheme over a finite field `k` of cardinality `q`, the points over `k` can be recovered
-inside the points over any extension field `E` as the fixed points of the `q`-power Frobenius.
-We use descent of scheme points along a fixed field (`AlgHom.fromSpecOverEquivOfRangeEq`)
-and the fixed-element criterion `TauCeti.FiniteField.pow_natCard_eq_self_iff_mem_range_algebraMap`.
+For a scheme over a finite field $`k` of cardinality $`q`, the points over $`k` can be recovered
+inside the points over any extension field $`E` as the fixed points of the $`q`-power Frobenius. We
+use descent of scheme points along a fixed field ({name}`AlgHom.fromSpecOverEquivOfRangeEq`) and the
+fixed-element criterion {name}`TauCeti.FiniteField.pow_natCard_eq_self_iff_mem_range_algebraMap`.
 
 Over an algebraic extension, the same scheme endomorphism and its iterates are induced by
 Mathlib's arithmetic Frobenius automorphism. This identifies its inverse on geometric points.
 
-More generally, for a finite extension `E` of `k` of degree `n` embedded in a field `Ω`, the
-points over `E` are recovered inside the points over `Ω` as the fixed points of the `n`-th power
-of the `q`-power Frobenius.
+More generally, for a finite extension $`E` of $`k` of degree $`n` embedded in a field $`\Omega`,
+the points over $`E` are recovered inside the points over $`\Omega` as the fixed points of the
+$`n`-th power of the $`q`-power Frobenius.
 -/
 
 public section
@@ -55,10 +57,11 @@ theorem qPowerFrobeniusOver_pow_left_eq_SpecMap [Fintype k] [Algebra.IsAlgebraic
     _ = (FiniteField.frobeniusAlgEquivOfAlgebraic k E ^ n) z := by
       rw [AlgEquiv.coe_pow, FiniteField.coe_frobeniusAlgEquivOfAlgebraic_iterate]
 
-/-- **Points over a finite extension inside points over a larger field.** Let `E` be a finite
-extension of `k` of degree `n` and `e : E → Ω` an embedding over `k` into a field `Ω`. An
-`Ω`-point `x` of a `k`-scheme comes from an `E`-point through `e` exactly when it is fixed by the
-`n`-th power of the `q`-power Frobenius of `Spec Ω`. -/
+/-- *Points over a finite extension inside points over a larger field.* Let {lean}`E` be a finite
+extension of {lean}`k` of degree $`n` and $`e : E \to \Omega` an embedding over {lean}`k` into a
+field {lean}`Ω`. An {lean}`Ω`-point {lean}`x` of a {lean}`k`-scheme comes from an {lean}`E`-point
+through {lean}`e` exactly when it is fixed by the $`n`-th power of the $`q`-power Frobenius of
+$`\operatorname{Spec} \Omega`. -/
 theorem exists_SpecMap_comp_eq_iff_qPowerFrobeniusOver_pow_comp_eq [Module.Finite k E]
     (Ω : Type u) [Field Ω] [Algebra k Ω] (e : E →ₐ[k] Ω) {X : Over (Spec (.of k))}
     (x : Over.mk (Spec.algebraMap k Ω) ⟶ X) :
@@ -99,8 +102,8 @@ theorem exists_SpecMap_comp_eq_iff_qPowerFrobeniusOver_pow_comp_eq [Module.Finit
     exact ⟨Over.homMk y.val (by simpa using y.property),
       e.SpecMap_comp_fromSpecOverEquivOfRangeEq_symm_apply {σ} hσ X.hom ⟨x.left, Over.w x, hσx⟩⟩
 
-/-- An `E`-point of a `k`-scheme is defined over the finite field `k` exactly when
-precomposition with the `q`-power Frobenius of `Spec E` fixes it. -/
+/-- An {lean}`E`-point of a {lean}`k`-scheme is defined over the finite field {lean}`k` exactly when
+precomposition with the $`q`-power Frobenius of $`\operatorname{Spec} E` fixes it. -/
 theorem exists_toUnit_comp_eq_iff_qPowerFrobeniusOver_comp_eq
     {X : Over (Spec (.of k))} (x : Over.mk (Spec.algebraMap k E) ⟶ X) :
     (∃ y : 𝟙_ (Over (Spec (.of k))) ⟶ X, toUnit _ ≫ y = x) ↔

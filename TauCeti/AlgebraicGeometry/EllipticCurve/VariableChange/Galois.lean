@@ -8,13 +8,15 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Basic
 public import TauCeti.FieldTheory.KrullTopology
 
+set_option doc.verso true
+
 /-!
 # Galois conjugation of changes of variables
 
 An admissible change of variables with algebraic coefficients has a locally constant orbit
 under the Krull topology. This gives continuity for the cocycles attached to pointed twists
 of Weierstrass curves. Descent is developed in
-`TauCeti/AlgebraicGeometry/EllipticCurve/GaloisDescent.lean`.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent`.
 
 -/
 

@@ -9,30 +9,37 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Comparison.PointsFunctor.Charted
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Separated
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of a separated scheme form a separated functor
 
-Let `k` be an algebra over a commutative ring `R` and `Y` a scheme over `Spec R`. The points of `Y`
-with values in `k`-algebras (`TauCeti.CommAlgCat.algPointsFunctor R k`) form a separated functor
-(`CategoryTheory.Functor.IsSeparated`) as soon as `Y` is separated over `Spec R`: two points
-`x, y : Spec A ⟶ Y` over `Spec R` agree after a map `φ : A ⟶ B` of `k`-algebras exactly when `φ`
-kills an ideal of `A`, the ideal cutting out the preimage of the closed diagonal of `Y` over
-`Spec R`.
+Let $`k` be an algebra over a commutative ring $`R` and $`Y` a scheme over $`\operatorname{Spec} R`.
+The points of $`Y` with values in $`k`-algebras ({name}`TauCeti.CommAlgCat.algPointsFunctor` applied
+to $`R` and $`k`) form a separated functor ({name}`CategoryTheory.Functor.IsSeparated`) as soon as
+$`Y` is separated over $`\operatorname{Spec} R`: two points
+$`x, y : \operatorname{Spec} A \longrightarrow Y` over $`\operatorname{Spec} R` agree after a map
+$`\varphi : A \longrightarrow B` of $`k`-algebras exactly when $`\varphi` kills an ideal of $`A`,
+the ideal cutting out the preimage of the closed diagonal of $`Y` over $`\operatorname{Spec} R`.
 
 ## Main results
 
-* `TauCeti.CommAlgCat.isSeparated_opOp_comp_pointsFunctor_obj`: the points of a scheme separated
-  over `Spec R`, with values in `R`-algebras, form a separated functor.
-* `TauCeti.CommAlgCat.isSeparated_opOp_comp_algPointsFunctor_obj`: the same with values in
-  `k`-algebras.
+* {forward}`TauCeti.CommAlgCat.isSeparated_opOp_comp_pointsFunctor_obj`: the points of a scheme
+  separated over $`\operatorname{Spec} R`, with values in $`R`-algebras, form a separated functor.
+* {forward}`TauCeti.CommAlgCat.isSeparated_opOp_comp_algPointsFunctor_obj`: the same with values in
+  $`k`-algebras.
 
 ## References
 
-* `grh-lean`, https://github.com/lsernau/grh-lean (revision `72fead1`), file
-  `src/Lib/General/Geometry/PointsOfProperSchemes.lean` (declaration
-  `New.Variety.isSeparatedFunctor_algPointsOf`); Apache 2.0, Copyright 2026 Anthropic, PBC. There
-  the scheme is assumed proper; separatedness suffices.
+* grh-lean, https://github.com/lsernau/grh-lean (revision [72fead1][grhlean-72fead1]), file
+  [src/Lib/General/Geometry/PointsOfProperSchemes.lean][PointsOfProperSchemes] (declaration stating
+  that the points of a proper variety with values in algebras form a separated functor); Apache 2.0,
+  Copyright 2026 Anthropic, PBC. There the scheme is assumed proper; separatedness suffices.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PointsOfProperSchemes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Geometry/PointsOfProperSchemes.lean
 -/
 
 public section
@@ -45,10 +52,11 @@ namespace TauCeti.CommAlgCat
 
 variable {R k : Type u} [CommRing R] [CommRing k] [Algebra R k]
 
-/-- **Points of a separated scheme form a separated functor.** If `Y` is separated over `Spec R`,
-its points with values in `R`-algebras form a separated functor: points `x, y : Spec A ⟶ Y` over
-`Spec R` agree after `φ : A ⟶ B` exactly when `φ` kills the ideal cutting out the pullback of the
-diagonal of `Y` over `Spec R` along `(x, y)`. -/
+/-- *Points of a separated scheme form a separated functor.* If {lean}`Y` is separated over
+$`\operatorname{Spec} R`, its points with values in {lean}`R`-algebras form a separated functor:
+points $`x, y : \operatorname{Spec} A \longrightarrow Y` over $`\operatorname{Spec} R` agree after
+$`\varphi : A \longrightarrow B` exactly when $`\varphi` kills the ideal cutting out the pullback of
+the diagonal of {lean}`Y` over $`\operatorname{Spec} R` along $`(x, y)`. -/
 theorem isSeparated_opOp_comp_pointsFunctor_obj (Y : Over (Spec (CommRingCat.of R)))
     [IsSeparated Y.hom] :
     (opOp (_root_.CommAlgCat.{u} R) ⋙ (pointsFunctor R).obj Y).IsSeparated
@@ -62,9 +70,10 @@ theorem isSeparated_opOp_comp_pointsFunctor_obj (Y : Over (Spec (CommRingCat.of 
   -- underlying `algSpec R` of `φ` is `Spec.map` of `φ` as a ring map.
   exact Over.OverMorphism.ext_iff
 
-/-- **Points of a separated scheme on `k`-algebras form a separated functor.** If `Y` is separated
-over `Spec R`, its points with values in `k`-algebras form a separated functor. This is
-`isSeparated_opOp_comp_pointsFunctor_obj` restricted along `k`-algebras regarded as `R`-algebras. -/
+/-- *Points of a separated scheme on {lean}`k`-algebras form a separated functor.* If {lean}`Y` is
+separated over $`\operatorname{Spec} R`, its points with values in {lean}`k`-algebras form a
+separated functor. This is {name}`isSeparated_opOp_comp_pointsFunctor_obj` restricted along
+{lean}`k`-algebras regarded as {lean}`R`-algebras. -/
 theorem isSeparated_opOp_comp_algPointsFunctor_obj (Y : Over (Spec (CommRingCat.of R)))
     [IsSeparated Y.hom] :
     (opOp (_root_.CommAlgCat.{u} k) ⋙ (algPointsFunctor R k).obj Y).IsSeparated

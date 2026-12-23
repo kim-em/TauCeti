@@ -14,30 +14,36 @@ import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.FaithfullyFlatDescent
 import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.ProductDescent
 import TauCeti.CategoryTheory.Sites.Descent.IsStack
 import TauCeti.CategoryTheory.Sites.Descent.Precoverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fpqc descent of modules on the affine test category
 
-The module pseudofunctor `moduleFamily R` on `(CommAlgCat R)ᵒᵖ` is a stack for the algebraic fpqc
-topology (`TauCeti.CommAlgCat.moduleFamily_isStack_fpqcTopology`): for every finite family of
-flat algebra maps `A ⟶ Bᵢ` with `A → ∏ Bᵢ` faithfully flat, `A`-modules are equivalent to
-descent data along the family, and likewise for every fpqc covering sieve.
+The module pseudofunctor $`\operatorname{moduleFamily}(R)` on
+$`(\operatorname{CommAlgCat}(R))^{\mathrm{op}}` is a stack for the algebraic fpqc topology
+({forward}`TauCeti.CommAlgCat.moduleFamily_isStack_fpqcTopology`): for every finite family of flat
+algebra maps $`A \longrightarrow B_i` with $`A \to \prod_i B_i` faithfully flat, $`A`-modules are
+equivalent to descent data along the family, and likewise for every fpqc covering sieve.
 
-A finite family `fᵢ : A ⟶ Bᵢ` with `A → ∏ Bᵢ` faithfully flat factors as the single faithfully
-flat map `A ⟶ ∏ Bᵢ` followed by the projections `∏ Bᵢ ⟶ Bᵢ`, which decompose `∏ Bᵢ` as a finite
-product. The module pseudofunctor has effective descent along both kinds of families
-(`TauCeti.CommAlgCat.moduleFamily_isEquivalence_toDescentData_of_faithfullyFlat` and
-`TauCeti.CommAlgCat.moduleFamily_isStackFor_ofArrows_of_bijective`). Both kinds are stable under
-base change (`RingHom.FaithfullyFlat.pi_of_isPushout`, `CommRingCat.bijective_pi_of_isPushout`),
-so they generate a Grothendieck topology for which the pseudofunctor is a stack, by the
-precoverage criterion `CategoryTheory.Pseudofunctor.IsStack.of_precoverage_of_small`. Every fpqc
-covering sieve covers for this topology, being refined by a faithfully flat map followed by a
-finite product decomposition, so the pseudofunctor is a stack for the fpqc topology too.
+A finite family $`f_i : A \longrightarrow B_i` with $`A \to \prod_i B_i` faithfully flat factors as
+the single faithfully flat map $`A \longrightarrow \prod_i B_i` followed by the projections
+$`\prod_i B_i \longrightarrow B_i`, which decompose $`\prod_i B_i` as a finite product. The module
+pseudofunctor has effective descent along both kinds of families
+({name}`TauCeti.CommAlgCat.moduleFamily_isEquivalence_toDescentData_of_faithfullyFlat` and
+{name}`TauCeti.CommAlgCat.moduleFamily_isStackFor_ofArrows_of_bijective`). Both kinds are stable
+under base change ({name}`RingHom.FaithfullyFlat.pi_of_isPushout`,
+{name}`CommRingCat.bijective_pi_of_isPushout`), so they generate a Grothendieck topology for which
+the pseudofunctor is a stack, by the precoverage criterion
+{name}`CategoryTheory.Pseudofunctor.IsStack.of_precoverage_of_small`. Every fpqc covering sieve
+covers for this topology, being refined by a faithfully flat map followed by a finite product
+decomposition, so the pseudofunctor is a stack for the fpqc topology too.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.moduleFamily_isStack_fpqcTopology`: the module pseudofunctor is a stack for
-  the algebraic fpqc topology.
+* {forward}`TauCeti.CommAlgCat.moduleFamily_isStack_fpqcTopology`: the module pseudofunctor is a
+  stack for the algebraic fpqc topology.
 
 ## References
 
@@ -55,15 +61,15 @@ namespace TauCeti.CommAlgCat
 
 variable {R : Type u} [CommRing R]
 
-/-- The basic covering families: a single faithfully flat map, or a finite family `A ⟶ Bᵢ`
-exhibiting `A` as the product of the `Bᵢ`. -/
+/-- The basic covering families: a single faithfully flat map, or a finite family
+$`A \longrightarrow B_i` exhibiting {lean}`A` as the product of the $`B_i`. -/
 private def IsBasicFamily {A : CommAlgCat.{u} R} {n : ℕ} {B : Fin n → CommAlgCat.{u} R}
     (f : ∀ i, A ⟶ B i) : Prop :=
   (n = 1 ∧ (RingHom.pi fun i ↦ (f i).hom.toRingHom).FaithfullyFlat) ∨
     Function.Bijective (RingHom.pi fun i ↦ (f i).hom.toRingHom)
 
-/-- The presieves on `op A` which, up to isomorphisms over `op A`, consist of the arrows of a basic
-covering family. -/
+/-- The presieves on $`\operatorname{op} A` which, up to isomorphisms over $`\operatorname{op} A`,
+consist of the arrows of a basic covering family. -/
 private def basicPrecoverage : Precoverage (CommAlgCat.{u} R)ᵒᵖ where
   coverings S := {P | ∃ (n : ℕ) (B : Fin n → CommAlgCat.{u} R) (f : ∀ i, S.unop ⟶ B i),
     IsBasicFamily f ∧
@@ -89,8 +95,8 @@ private lemma generate_eq_of_mem_basicPrecoverage {S : (CommAlgCat.{u} R)ᵒᵖ}
     obtain ⟨Y, g, hg, e, he⟩ := h₁ i
     exact ⟨Y, e.inv, g, hg, by rw [← he, Iso.inv_hom_id_assoc]⟩
 
-/-- A pullback square along `f' : X ⟶ S` is one along any `f : op B ⟶ S` isomorphic to it
-over `S`. -/
+/-- A pullback square along $`f' : X \longrightarrow S` is one along any {lean}`f : op B ⟶ S`
+isomorphic to it over {lean}`S`. -/
 private lemma isPullback_of_iso {S Y X P : (CommAlgCat.{u} R)ᵒᵖ} {B : CommAlgCat.{u} R}
     {g : Y ⟶ S} {f' : X ⟶ S} {p₁ : P ⟶ Y} {p₂ : P ⟶ X} (h : IsPullback p₁ p₂ g f')
     (f : op B ⟶ S) (e : X ≅ op B) (he : e.hom ≫ f = f') :
@@ -154,9 +160,9 @@ private lemma generate_ofArrows_mem_basicPrecoverage {A : CommAlgCat.{u} R} {n :
     fun i ↦ ⟨_, _, ⟨i⟩, Iso.refl _, Category.id_comp _⟩,
     fun _ _ ⟨i⟩ ↦ ⟨i, Iso.refl _, Category.id_comp _⟩⟩
 
-/-- Every fpqc covering sieve covers for the topology generated by the basic covering families:
-a finite family `A ⟶ Bᵢ` with `A → ∏ Bᵢ` faithfully flat is the faithfully flat map
-`A ⟶ ∏ Bᵢ` followed by the projections. -/
+/-- Every fpqc covering sieve covers for the topology generated by the basic covering families: a
+finite family $`A \longrightarrow B_i` with $`A \to \prod_i B_i` faithfully flat is the faithfully
+flat map $`A \longrightarrow \prod_i B_i` followed by the projections. -/
 private lemma fpqcTopology_le_basicPrecoverage :
     fpqcTopology R ≤ (basicPrecoverage (R := R)).toGrothendieck := by
   intro X S hS
@@ -190,9 +196,9 @@ private lemma fpqcTopology_le_basicPrecoverage :
     -- definition of `RingHom.pi`.
     exact Function.bijective_id
 
-/-- **Fpqc descent of modules.** The module pseudofunctor on the affine test category
-`(CommAlgCat R)ᵒᵖ` is a stack for the algebraic fpqc topology: along every fpqc covering, modules
-are equivalent to descent data. -/
+/-- *Fpqc descent of modules.* The module pseudofunctor on the affine test category
+{lean}`(CommAlgCat R)ᵒᵖ` is a stack for the algebraic fpqc topology: along every fpqc covering,
+modules are equivalent to descent data. -/
 instance moduleFamily_isStack_fpqcTopology : (moduleFamily R).IsStack (fpqcTopology R) :=
   have := moduleFamily_isStack_basicPrecoverage (R := R)
   Pseudofunctor.IsStack.of_le fpqcTopology_le_basicPrecoverage

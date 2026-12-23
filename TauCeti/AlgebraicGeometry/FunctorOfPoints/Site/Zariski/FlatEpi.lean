@@ -12,17 +12,22 @@ import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 import TauCeti.Algebra.Category.CommAlgCat.ConnectedColimits
 import TauCeti.RingTheory.Localization.FlatEpi
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flat epimorphism description of the algebraic Zariski topology
 
-A family of finitely presented flat ring epimorphisms covers precisely when the maps on
-prime spectra are jointly surjective (`ofArrows_mem_zariskiTopology_iff_of_flat_epi`).
-For finite families this amounts to faithful flatness of the map to the product.
-The resulting basis is stable under base change and composition and generates the same
-topology as principal localizations (`flatEpiPrecoverage_toGrothendieck`).
+A family of finitely presented flat ring epimorphisms covers precisely when the maps on prime
+spectra are jointly surjective
+({forward (full := TauCeti.CommAlgCat.ofArrows_mem_zariskiTopology_iff_of_flat_epi)}`ofArrows_mem_zariskiTopology_iff_of_flat_epi`).
+For finite families this amounts to faithful flatness of the map to the product. The resulting basis
+is stable under base change and composition and generates the same topology as principal
+localizations
+({forward (full := TauCeti.CommAlgCat.flatEpiPrecoverage_toGrothendieck)}`flatEpiPrecoverage_toGrothendieck`).
 
-The key refinement uses `RingHom.exists_bijective_awayMap_of_flat_epi`. Each prime lies under
+The key refinement uses {name}`RingHom.exists_bijective_awayMap_of_flat_epi`. Each prime lies under
 a prime of some member, so on a principal neighbourhood of it that member becomes an
 isomorphism. Finitely many such neighbourhoods suffice. This is the algebraic content of the
 open immersion criterion of [Stacks, Tag 025G](https://stacks.math.columbia.edu/tag/025G).
@@ -42,7 +47,7 @@ variable {R : Type u} [CommRing R]
 
 variable (R) in
 /-- The precoverage of finitely presented flat epimorphisms. As for
-`fppfPrecoverageAlgebraic`, we allow extra arrows of the same kind alongside a finite
+{name}`fppfPrecoverageAlgebraic`, we allow extra arrows of the same kind alongside a finite
 subfamily with faithfully flat product. -/
 def flatEpiPrecoverage : Precoverage (CommAlgCat.{u} R)ᵒᵖ :=
   fppfPrecoverageAlgebraic R ⊓ (MorphismProperty.monomorphisms _).precoverage

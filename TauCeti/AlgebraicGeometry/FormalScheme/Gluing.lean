@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.FormalScheme.Basic
 public import Mathlib.AlgebraicGeometry.Gluing
 
+set_option doc.verso true
+
 /-!
 # Gluing formal schemes
 
@@ -19,12 +21,12 @@ uniquely, using the same multicoequalizer as for locally ringed spaces.
 Gluing ordinary schemes and then regarding the result as a formal scheme agrees with gluing
 their formal schemes. No noetherian hypothesis is needed.
 
-The construction follows Mathlib's `AlgebraicGeometry.Scheme.GlueData.gluedScheme` and reuses
-`AlgebraicGeometry.LocallyRingedSpace.GlueData` and its gluing colimit.
+The construction follows Mathlib's {name}`AlgebraicGeometry.Scheme.GlueData.gluedScheme` and reuses
+{name}`AlgebraicGeometry.LocallyRingedSpace.GlueData` and its gluing colimit.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_,
   Ch. 0, 4.1.7 and Ch. I, 10.4.2.
 -/
 

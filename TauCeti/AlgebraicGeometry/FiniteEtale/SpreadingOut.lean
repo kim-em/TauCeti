@@ -13,50 +13,59 @@ public import TauCeti.AlgebraicGeometry.FiniteEtale.PuncturedSpectrum
 import TauCeti.Topology.Sober
 import TauCeti.AlgebraicGeometry.Pullback.SpecMap
 import TauCeti.RingTheory.Etale.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spreading out finite étale covers, and extension across points where purity holds
 
-Let `W` be a retrocompact open of a scheme `X` and `x` a point of `X`. A finite étale cover of `W`
-and a finite étale cover of the local scheme `Spec 𝒪_{X,x}` that agree over
-`W ×_X Spec 𝒪_{X,x}` glue to a finite étale cover of an open neighbourhood of `x` containing `W`
-(`TauCeti.FiniteEtaleScheme.exists_pullback_iso_of_isPullback_fromSpecStalk`; Stacks, Lemma
+Let $`W` be a retrocompact open of a scheme $`X` and $`x` a point of $`X`. A finite étale cover of
+$`W` and a finite étale cover of the local scheme $`\operatorname{Spec} \mathcal{O}_{X,x}` that
+agree over $`W \times_X \operatorname{Spec} \mathcal{O}_{X,x}` glue to a finite étale cover of an
+open neighbourhood of $`x` containing $`W`
+({forward}`TauCeti.FiniteEtaleScheme.exists_pullback_iso_of_isPullback_fromSpecStalk`; Stacks, Lemma
 32.20.3 (0BQ5), existence, for finite étale covers).
 
-The proof presents `Spec 𝒪_{X,x}` as the cofiltered limit of the spectra of the principal
-localizations `Γ(A)[1/f]`, `f(x) ≠ 0`, of an affine open neighbourhood `A` of `x`
-(`Submonoid.localizationAwaySpecConeIsLimit`), since `𝒪_{X,x}` is the filtered colimit of these
-rings. A finite étale cover of `Spec 𝒪_{X,x}` descends to one of these principal opens `D(f)`, as
-finite étale algebras descend through filtered colimits of rings
-(`TauCeti.Algebra.exists_etale_finite_algEquiv_tensorProduct_localizationAwayRingCocone`).
+The proof presents $`\operatorname{Spec} \mathcal{O}_{X,x}` as the cofiltered limit of the spectra
+of the principal localizations $`\Gamma(A)[1/f]`, $`f(x) \ne 0`, of an affine open neighbourhood
+$`A` of $`x` ({name}`Submonoid.localizationAwaySpecConeIsLimit`), since $`\mathcal{O}_{X,x}` is the
+filtered colimit of these rings. A finite étale cover of $`\operatorname{Spec} \mathcal{O}_{X,x}`
+descends to one of these principal opens $`D(f)`, as finite étale algebras descend through filtered
+colimits of rings
+({name}`TauCeti.Algebra.exists_etale_finite_algEquiv_tensorProduct_localizationAwayRingCocone`).
 Isomorphisms of finite étale covers descend along such limits
-(`TauCeti.FiniteEtaleScheme.exists_nonempty_iso_pullback_of_isLimit`, from the descent of
+({forward}`TauCeti.FiniteEtaleScheme.exists_nonempty_iso_pullback_of_isLimit`, from the descent of
 isomorphisms of finitely presented schemes,
-`CategoryTheory.Limits.IsLimit.exists_iso_pullback_of_iso`, Stacks 01ZM and 081E), which applies
-to the base change of the limit to the quasi-compact open `W` (`IsLimit.pullbackOver`). So the two
-covers agree over `W ∩ D(f')` for a smaller principal open `D(f')` of `x`, and they glue along it
-(`TauCeti.FiniteEtaleScheme.exists_pullback_iso_of_isPullback`).
+{name}`CategoryTheory.Limits.IsLimit.exists_iso_pullback_of_iso`, Stacks 01ZM and 081E), which
+applies to the base change of the limit to the quasi-compact open $`W`
+({name (full := CategoryTheory.Limits.IsLimit.pullbackOver)}`IsLimit.pullbackOver`). So the two
+covers agree over $`W \cap D(f')` for a smaller principal open $`D(f')` of $`x`, and they glue along
+it ({name}`TauCeti.FiniteEtaleScheme.exists_pullback_iso_of_isPullback`).
 
-With purity, this extends finite étale covers across points of a scheme whose underlying
-topological space is Noetherian (`TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds`;
-Stacks, Lemma 58.21.6 (0EY7)). Among the opens containing `U` to which a cover of `U` extends,
-choose a maximal one `W`. If `W ≠ X`, the generic point `x` of an irreducible component of `X ∖ W`
-has all its proper generizations in `W`, so the preimage of `W` in `Spec 𝒪_{X,x}` is the
-punctured spectrum. Purity for `𝒪_{X,x}` extends the cover over `Spec 𝒪_{X,x}`, and spreading out
-extends it to an open strictly larger than `W`, a contradiction.
+With purity, this extends finite étale covers across points of a scheme whose underlying topological
+space is Noetherian ({forward}`TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds`; Stacks,
+Lemma 58.21.6 (0EY7)). Among the opens containing $`U` to which a cover of $`U` extends, choose a
+maximal one $`W`. If $`W \ne X`, the generic point $`x` of an irreducible component of
+$`X \setminus W` has all its proper generizations in $`W`, so the preimage of $`W` in
+$`\operatorname{Spec} \mathcal{O}_{X,x}` is the punctured spectrum. Purity for $`\mathcal{O}_{X,x}`
+extends the cover over $`\operatorname{Spec} \mathcal{O}_{X,x}`, and spreading out extends it to an
+open strictly larger than $`W`, a contradiction.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.exists_nonempty_iso_pullback_of_isLimit`: finite étale covers of a
-  member of a cofiltered diagram of qcqs schemes with affine transition maps that are isomorphic
-  over the limit are isomorphic at a finite stage.
-* `TauCeti.FiniteEtaleScheme.exists_pullback_localizationAwaySpecCone_iso`: a finite étale cover
-  of `Spec (M⁻¹R)` is the base change of one over some principal localization `Spec R[1/∏ s]`.
-* `TauCeti.FiniteEtaleScheme.exists_pullback_iso_of_isPullback_fromSpecStalk`: spreading out a
-  finite étale cover from `Spec 𝒪_{X,x}` to an open neighbourhood of `x`.
-* `TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds`: on a scheme with Noetherian
-  underlying topological space, if purity holds for the local rings at all points outside an open
-  `U`, every finite étale cover of `U` extends to `X`.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_nonempty_iso_pullback_of_isLimit`: finite étale covers
+  of a member of a cofiltered diagram of qcqs schemes with affine transition maps that are
+  isomorphic over the limit are isomorphic at a finite stage.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_pullback_localizationAwaySpecCone_iso`: a finite étale
+  cover of $`\operatorname{Spec} (M^{-1}R)` is the base change of one over some principal
+  localization $`\operatorname{Spec} R[1/\prod s]`.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_pullback_iso_of_isPullback_fromSpecStalk`: spreading
+  out a finite étale cover from $`\operatorname{Spec} \mathcal{O}_{X,x}` to an open neighbourhood of
+  $`x`.
+* {forward}`TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds`: on a scheme with
+  Noetherian underlying topological space, if purity holds for the local rings at all points outside
+  an open $`U`, every finite étale cover of $`U` extends to $`X`.
 
 ## References
 
@@ -82,10 +91,10 @@ section Limit
 
 variable {I : Type u} [Category.{u} I] {D : I ⥤ Scheme.{u}}
 
-/-- **Isomorphisms of finite étale covers descend along cofiltered limits.** Let `S = lim Dⱼ` be
-a cofiltered limit of quasi-compact quasi-separated schemes with affine transition maps. If two
-finite étale covers `E` and `F` of a member `Dᵢ` become isomorphic after base change to `S`, they
-are already isomorphic after base change to `Dⱼ` for some `j ⟶ i`. -/
+/-- *Isomorphisms of finite étale covers descend along cofiltered limits.* Let $`S = \lim D_j` be a
+cofiltered limit of quasi-compact quasi-separated schemes with affine transition maps. If two finite
+étale covers {lean}`E` and {lean}`F` of a member $`D_i` become isomorphic after base change to $`S`,
+they are already isomorphic after base change to $`D_j` for some $`j \longrightarrow i`. -/
 theorem exists_nonempty_iso_pullback_of_isLimit [IsCofiltered I]
     [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)] [∀ i, CompactSpace (D.obj i)]
     [∀ i, QuasiSeparatedSpace (D.obj i)] {c : Cone D} (hc : IsLimit c) {i : I}
@@ -116,10 +125,10 @@ section Localization
 variable {R : Type u} [CommRing R] (M : Submonoid R) (S : Type u) [CommRing S] [Algebra R S]
   [IsLocalization M S]
 
-/-- **Finite étale covers descend to a principal localization.** Every finite étale scheme over
-`Spec (M⁻¹R)` is the base change of a finite étale scheme over the spectrum of a principal
-localization `R[1/∏ s]`, a member of the limit presentation
-`Submonoid.localizationAwaySpecConeIsLimit`. -/
+/-- *Finite étale covers descend to a principal localization.* Every finite étale scheme over
+$`\operatorname{Spec} (M^{-1}R)` is the base change of a finite étale scheme over the spectrum of a
+principal localization $`R[1/\prod s]`, a member of the limit presentation
+{name}`Submonoid.localizationAwaySpecConeIsLimit`. -/
 theorem exists_pullback_localizationAwaySpecCone_iso
     (Y : FiniteEtaleScheme (Spec (.of S))) :
     ∃ (s : (Finset M)ᵒᵖ) (Y₀ : FiniteEtaleScheme (M.localizationAwaySpecDiagram.obj s)),
@@ -149,8 +158,9 @@ end Localization
 
 section Glue
 
-/-- Finite étale covers of an open `W` of `X` and of an open subscheme `G : Z ⟶ X` which agree
-over their intersection glue to a finite étale cover of `W ∪ G(Z)`. -/
+/-- Finite étale covers of an open {lean}`W` of {lean}`X` and of an open subscheme
+$`G : Z \longrightarrow X` which agree over their intersection glue to a finite étale cover of
+$`W \cup G(Z)`. -/
 private lemma exists_glue {X Z P : Scheme.{u}} {W : X.Opens} (G : Z ⟶ X) [IsOpenImmersion G]
     {i₁ : P ⟶ W} {i₂ : P ⟶ Z} (h : IsPullback i₁ i₂ W.ι G) (V : FiniteEtaleScheme W)
     (Y : FiniteEtaleScheme Z) (e : (pullback i₁).obj V ≅ (pullback i₂).obj Y) :
@@ -181,10 +191,11 @@ private lemma exists_glue {X Z P : Scheme.{u}} {W : X.Opens} (G : Z ⟶ X) [IsOp
   obtain ⟨V', e₁, e₂, -⟩ := exists_pullback_iso_of_isPullback hsq hcover e
   exact ⟨V', ⟨e₁⟩, ⟨e₂⟩⟩
 
-/-- Let `S = lim Dⱼ` be a cofiltered limit as in `exists_nonempty_iso_pullback_of_isLimit`, with
-a morphism `g : Dᵢ ⟶ X`. If a finite étale cover `V` of a retrocompact open `W` of `X` and a
-finite étale cover `Y₀` of `Dᵢ` agree over `W ×_X S`, they already agree over
-`Dₖ ×_{Dᵢ} (W ×_X Dᵢ)` for some `k ⟶ i`. -/
+/-- Let $`S = \lim D_j` be a cofiltered limit as in {name}`exists_nonempty_iso_pullback_of_isLimit`,
+with a morphism $`g : D_i \longrightarrow X`. If a finite étale cover {lean}`V` of a retrocompact
+open {lean}`W` of {lean}`X` and a finite étale cover {lean}`Y₀` of $`D_i` agree over
+$`W \times_X S`, they already agree over $`D_k \times_{D_i} (W \times_X D_i)` for some
+$`k \longrightarrow i`. -/
 private lemma exists_iso_stage {I : Type u} [Category.{u} I] [IsCofiltered I]
     {D : I ⥤ Scheme.{u}} [∀ {i j : I} (f : i ⟶ j), IsAffineHom (D.map f)]
     [∀ i, CompactSpace (D.obj i)] [∀ i, QuasiSeparatedSpace (D.obj i)] {c : Cone D}
@@ -235,11 +246,13 @@ private lemma exists_iso_stage {I : Type u} [Category.{u} I] [IsCofiltered I]
 
 end Glue
 
-/-- **Spreading out a finite étale cover from the local scheme at a point.** Let `W` be a
-retrocompact open of a scheme `X`, `x` a point of `X`, and `T = W ×_X Spec 𝒪_{X,x}`. If a finite
-étale cover `V` of `W` and a finite étale cover `Y` of `Spec 𝒪_{X,x}` agree over `T`, they glue
-to a finite étale cover `V'` of an open `W' ⊇ W` containing `x`: the restriction of `V'` to `W`
-is `V`, and its pullback to `Spec 𝒪_{X,x}` is `Y`.
+/-- *Spreading out a finite étale cover from the local scheme at a point.* Let {lean}`W` be a
+retrocompact open of a scheme {lean}`X`, {lean}`x` a point of {lean}`X`, and
+$`T = W \times_X \operatorname{Spec} \mathcal{O}_{X,x}`. If a finite étale cover {lean}`V` of
+{lean}`W` and a finite étale cover {lean}`Y` of $`\operatorname{Spec} \mathcal{O}_{X,x}` agree over
+{lean}`T`, they glue to a finite étale cover $`V'` of an open $`W' \supseteq W` containing
+{lean}`x`: the restriction of $`V'` to {lean}`W` is {lean}`V`, and its pullback to
+$`\operatorname{Spec} \mathcal{O}_{X,x}` is {lean}`Y`.
 
 This is the existence part of Stacks, Lemma 32.20.3 (0BQ5), for finite étale covers; that the
 glued scheme is again finite étale is the corresponding case of Lemma 32.20.4 (0EY3). -/
@@ -293,9 +306,9 @@ theorem exists_pullback_iso_of_isPullback_fromSpecStalk {X : Scheme.{u}} {W : X.
 
 section Purity
 
-/-- Let `x ∉ W` be a point whose proper generizations all lie in the retrocompact open `W`, and
-suppose that purity holds for `𝒪_{X,x}`. Then every finite étale cover of `W` extends to a
-finite étale cover of an open `W' ⊇ W` containing `x`. -/
+/-- Let $`x \notin W` be a point whose proper generizations all lie in the retrocompact open
+{lean}`W`, and suppose that purity holds for $`\mathcal{O}_{X,x}`. Then every finite étale cover of
+{lean}`W` extends to a finite étale cover of an open $`W' \supseteq W` containing {lean}`x`. -/
 private lemma exists_extension_of_purityHolds {X : Scheme.{u}} {W : X.Opens}
     [QuasiCompact W.ι] {x : X} (hxW : x ∉ W) (hgen : ∀ y : X, y ∉ W → y ⤳ x → y = x)
     (hx : IsLocalRing.PurityHolds (X.presheaf.stalk x)) (V : FiniteEtaleScheme W) :
@@ -329,10 +342,10 @@ private lemma exists_extension_of_purityHolds {X : Scheme.{u}} {W : X.Opens}
     exists_pullback_iso_of_isPullback_fromSpecStalk hsq V Y eY
   exact ⟨W', hW, hxW', V', e₁⟩
 
-/-- **Extension of finite étale covers across points where purity holds.** Let `U` be an open of
-a scheme `X` whose underlying topological space is Noetherian, such that purity holds for the
-local ring of `X` at every point outside `U`. Then every finite étale cover of `U` is the
-restriction of a finite étale cover of `X`. -/
+/-- *Extension of finite étale covers across points where purity holds.* Let {lean}`U` be an open of
+a scheme {lean}`X` whose underlying topological space is Noetherian, such that purity holds for the
+local ring of {lean}`X` at every point outside {lean}`U`. Then every finite étale cover of {lean}`U`
+is the restriction of a finite étale cover of {lean}`X`. -/
 @[stacks 0EY7]
 theorem essSurj_pullback_ι_of_purityHolds {X : Scheme.{u}} [TopologicalSpace.NoetherianSpace X]
     (U : X.Opens) (h : ∀ x : X, x ∉ U → IsLocalRing.PurityHolds (X.presheaf.stalk x)) :

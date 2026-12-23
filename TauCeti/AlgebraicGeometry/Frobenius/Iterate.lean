@@ -7,34 +7,42 @@ module
 
 public import Mathlib.FieldTheory.Finite.Basic
 public import TauCeti.AlgebraicGeometry.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterated absolute Frobenius
 
-The `n`-fold absolute Frobenius of a scheme in characteristic `p` is the endomorphism obtained by
-composing its absolute Frobenius `n` times.  It fixes the underlying topological space and raises
-sections to their `p ^ n`-th powers.  These iterates are the absolute maps underlying relative
+The $`n`-fold absolute Frobenius of a scheme in characteristic $`p` is the endomorphism obtained by
+composing its absolute Frobenius $`n` times.  It fixes the underlying topological space and raises
+sections to their $`p^n`-th powers.  These iterates are the absolute maps underlying relative
 Frobenius twists and finite-field Frobenius morphisms.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.iterateFrobenius`: the `n`-fold absolute Frobenius of a scheme.
+* {forward}`AlgebraicGeometry.Scheme.iterateFrobenius`: the $`n`-fold absolute Frobenius of a
+  scheme.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.iterateFrobenius_zero`, `_succ`, and `_add`: the iteration laws.
-* `AlgebraicGeometry.Scheme.iterateFrobenius_naturality`: every morphism of characteristic-`p`
-  schemes commutes with every iterate.
-* `AlgebraicGeometry.Scheme.iterateFrobenius_appTop_apply`: the iterate raises global sections to
-  their `p ^ n`-th powers.
-* `AlgebraicGeometry.Scheme.frobenius_spec_zmod`: the absolute Frobenius of `Spec 𝔽_p` is the
-  identity.
-* `AlgebraicGeometry.Scheme.qPowerFrobenius`: the absolute `q`-power map of a scheme over a finite
-  field of cardinality `q`.
-* `AlgebraicGeometry.Scheme.Spec_map_comp_iterateFrobenius`,
-  `AlgebraicGeometry.Scheme.Spec_map_comp_iterateFrobenius_comp`: `Spec.map` of a ring homomorphism
-  between rings of exponential characteristic `p` commutes with `Spec.map` of `iterateFrobenius`
-  (and with a precomposed ring homomorphism).
+* {forward}`AlgebraicGeometry.Scheme.iterateFrobenius_zero`,
+  {forward}`AlgebraicGeometry.Scheme.iterateFrobenius_succ`, and
+  {forward}`AlgebraicGeometry.Scheme.iterateFrobenius_add`: the iteration laws.
+* {forward}`AlgebraicGeometry.Scheme.iterateFrobenius_naturality`: every morphism of
+  characteristic-$`p` schemes commutes with every iterate.
+* {forward}`AlgebraicGeometry.Scheme.iterateFrobenius_appTop_apply`: the iterate raises global
+  sections to their $`p^n`-th powers.
+* {forward}`AlgebraicGeometry.Scheme.frobenius_spec_zmod`: the absolute Frobenius of
+  $`\operatorname{Spec} \mathbb{F}_p` is the identity.
+* {forward}`AlgebraicGeometry.Scheme.qPowerFrobenius`: the absolute $`q`-power map of a scheme over
+  a finite field of cardinality $`q`.
+* {forward}`AlgebraicGeometry.Scheme.Spec_map_comp_iterateFrobenius`,
+  {forward}`AlgebraicGeometry.Scheme.Spec_map_comp_iterateFrobenius_comp`:
+  {forward_lean (ns := AlgebraicGeometry.Scheme)}`Spec.map` of a ring homomorphism between rings of
+  exponential characteristic $`p` commutes with
+  {forward_lean (ns := AlgebraicGeometry.Scheme)}`Spec.map` of {name}`iterateFrobenius` (and with a
+  precomposed ring homomorphism).
 
 ## References
 
@@ -51,7 +59,7 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y : Scheme.{u}} {p : ℕ} [Fact p.Prime]
 
-/-- The `n`-fold absolute Frobenius of a scheme in which the prime `p` vanishes. -/
+/-- The $`n`-fold absolute Frobenius of a scheme in which the prime {lean}`p` vanishes. -/
 noncomputable def iterateFrobenius (X : Scheme.{u}) (p : ℕ) [Fact p.Prime]
     (hX : (p : Γ(X, ⊤)) = 0) : ℕ → (X ⟶ X)
   | 0 => 𝟙 X
@@ -99,7 +107,7 @@ theorem iterateFrobenius_base (hX : (p : Γ(X, ⊤)) = 0) (n : ℕ) :
   | zero => rfl
   | succ n ih => simp [iterateFrobenius_succ, ih]
 
-/-- The `n`-fold absolute Frobenius raises global sections to their `p ^ n`-th powers. -/
+/-- The {lean}`n`-fold absolute Frobenius raises global sections to their $`p^n`-th powers. -/
 @[simp]
 theorem iterateFrobenius_appTop_apply (hX : (p : Γ(X, ⊤)) = 0) (n : ℕ)
     (s : Γ(X, ⊤)) :
@@ -111,8 +119,8 @@ theorem iterateFrobenius_appTop_apply (hX : (p : Γ(X, ⊤)) = 0) (n : ℕ)
       frobenius_appTop_apply, ih, Nat.pow_succ', pow_mul]
 
 omit [Fact p.Prime] in
-/-- The prime `p` vanishes on the global sections of the spectrum of a ring of
-characteristic `p`. -/
+/-- The prime {lean}`p` vanishes on the global sections of the spectrum of a ring of
+characteristic {lean}`p`. -/
 theorem natCast_spec_eq_zero (R : CommRingCat.{u}) [CharP R p] :
     (p : Γ(Spec R, ⊤)) = 0 := by
   have hR : (p : R) = 0 := CharP.cast_eq_zero R p
@@ -138,7 +146,8 @@ theorem Spec_map_iterateFrobenius (R : Type u) [CommRing R] [CharP R p] (n : ℕ
     simpa only [_root_.iterateFrobenius_one] using
       congrArg CommRingCat.ofHom (_root_.iterateFrobenius_add R p n 1)
 
-/-- The absolute Frobenius of `Spec 𝔽_p` is the identity, since `a ^ p = a` for every `a ∈ 𝔽_p`. -/
+/-- The absolute Frobenius of $`\operatorname{Spec} \mathbb{F}_p` is the identity, since $`a^p = a`
+for every $`a \in \mathbb{F}_p`. -/
 theorem frobenius_spec_zmod :
     (Spec (.of (ULift.{u} (ZMod p)))).frobenius p (natCast_spec_eq_zero (p := p) _) = 𝟙 _ := by
   rw [← Spec_map_powRingHom _ (CharP.cast_eq_zero (ULift.{u} (ZMod p)) p)]
@@ -146,7 +155,7 @@ theorem frobenius_spec_zmod :
   ext x
   simp [TauCeti.powRingHom_apply, ZMod.pow_card]
 
-/-- Every morphism of schemes in characteristic `p` commutes with every absolute Frobenius
+/-- Every morphism of schemes in characteristic {lean}`p` commutes with every absolute Frobenius
 iterate. -/
 @[reassoc]
 theorem iterateFrobenius_naturality (hX : (p : Γ(X, ⊤)) = 0)
@@ -158,15 +167,15 @@ theorem iterateFrobenius_naturality (hX : (p : Γ(X, ⊤)) = 0)
     rw [iterateFrobenius_succ, iterateFrobenius_succ, Category.assoc,
       frobenius_naturality hX hY f, ← Category.assoc, ih, Category.assoc]
 
-/-- The absolute `q`-power Frobenius of a scheme over a finite field `k`, where
-`q = Nat.card k = p ^ a`. -/
+/-- The absolute $`q`-power Frobenius of a scheme over a finite field {lean}`k`, where
+$`q =` {lean}`Nat.card k` $`= p^a`. -/
 noncomputable def qPowerFrobenius (k : Type u) [Field k] [CharP k p]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (a : ℕ) (_ha : Nat.card k = p ^ a) :
     X ⟶ X :=
   X.iterateFrobenius p
     (natCast_eq_zero_of_hom f (natCast_spec_eq_zero (CommRingCat.of k))) a
 
-/-- The finite-field `q`-power Frobenius is the specified absolute Frobenius iterate. -/
+/-- The finite-field $`q`-power Frobenius is the specified absolute Frobenius iterate. -/
 theorem qPowerFrobenius_eq_iterated (k : Type u) [Field k] [CharP k p]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (a : ℕ)
     (ha : Nat.card k = p ^ a) :
@@ -175,7 +184,7 @@ theorem qPowerFrobenius_eq_iterated (k : Type u) [Field k] [CharP k p]
         (natCast_eq_zero_of_hom f (natCast_spec_eq_zero (CommRingCat.of k))) a :=
   (rfl)
 
-/-- The finite-field `q`-power Frobenius raises global sections to their `q`-th powers. -/
+/-- The finite-field $`q`-power Frobenius raises global sections to their $`q`-th powers. -/
 @[simp]
 theorem qPowerFrobenius_appTop_apply (k : Type u) [Field k] [CharP k p]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (a : ℕ)
@@ -183,7 +192,7 @@ theorem qPowerFrobenius_appTop_apply (k : Type u) [Field k] [CharP k p]
     (qPowerFrobenius k f a ha).appTop s = s ^ Nat.card k := by
   rw [qPowerFrobenius_eq_iterated, iterateFrobenius_appTop_apply, ha]
 
-/-- Every morphism between schemes over the same finite field commutes with their `q`-power
+/-- Every morphism between schemes over the same finite field commutes with their $`q`-power
 Frobenius maps. -/
 @[reassoc]
 theorem qPowerFrobenius_naturality (k : Type u) [Field k] [CharP k p]
@@ -195,7 +204,7 @@ theorem qPowerFrobenius_naturality (k : Type u) [Field k] [CharP k p]
     (natCast_eq_zero_of_hom fX (natCast_spec_eq_zero (CommRingCat.of k)))
     (natCast_eq_zero_of_hom fY (natCast_spec_eq_zero (CommRingCat.of k))) g a
 
-/-- The `a`-fold absolute Frobenius of the spectrum of a field with `p ^ a` elements
+/-- The {lean}`a`-fold absolute Frobenius of the spectrum of a field with $`p^a` elements
 is the identity. -/
 theorem iterateFrobenius_spec_eq_id (k : Type u) [Field k] [CharP k p]
     (a : ℕ) (ha : Nat.card k = p ^ a) :
@@ -209,7 +218,7 @@ theorem iterateFrobenius_spec_eq_id (k : Type u) [Field k] [CharP k p]
   rw [_root_.iterateFrobenius_eq_pow, FiniteField.frobenius_pow ha']
   exact Spec.map_id _
 
-/-- The finite-field `q`-power Frobenius is a morphism over the given finite field. -/
+/-- The finite-field $`q`-power Frobenius is a morphism over the given finite field. -/
 @[reassoc (attr := simp)]
 theorem qPowerFrobenius_over (k : Type u) [Field k] [CharP k p]
     {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of k)) (a : ℕ)
@@ -225,8 +234,8 @@ end AlgebraicGeometry.Scheme
 
 namespace AlgebraicGeometry.Scheme
 
-/-- `Spec.map` of a ring homomorphism `f : A →+* B` between rings of exponential characteristic `p`
-commutes with `Spec.map` of `iterateFrobenius`. -/
+/-- {name}`Spec.map` of a ring homomorphism {lean}`f : A →+* B` between rings of exponential
+characteristic {lean}`p` commutes with {name}`Spec.map` of {name}`iterateFrobenius`. -/
 @[reassoc]
 theorem Spec_map_comp_iterateFrobenius {A B : CommRingCat.{u}} (p : ℕ)
     [ExpChar A p] [ExpChar B p] (n : ℕ) (f : A →+* B) :
@@ -237,8 +246,8 @@ theorem Spec_map_comp_iterateFrobenius {A B : CommRingCat.{u}} (p : ℕ)
   rw [← Spec.map_comp, ← Spec.map_comp]
   exact congrArg Spec.map (CommRingCat.hom_ext (f.iterateFrobenius_comm p n))
 
-/-- Companion to `Spec_map_comp_iterateFrobenius` with a precomposed ring homomorphism
-`φ : C →+* A`. -/
+/-- Companion to {name}`Spec_map_comp_iterateFrobenius` with a precomposed ring homomorphism
+{lean}`φ : C →+* A`. -/
 @[reassoc]
 theorem Spec_map_comp_iterateFrobenius_comp {A B C : CommRingCat.{u}} (p : ℕ)
     [ExpChar A p] [ExpChar B p] (n : ℕ) (f : A →+* B) (φ : C →+* A) :

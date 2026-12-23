@@ -9,20 +9,27 @@ public import TauCeti.AlgebraicGeometry.FiniteEtale.Fiber
 public import TauCeti.CategoryTheory.MorphismProperty.Over
 public import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 import TauCeti.AlgebraicGeometry.FiniteEtale.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing the finite étale over categories
 
-`TauCeti.FiniteEtaleScheme S` uses an object-property full subcategory of `Over S`, whereas
-Mathlib's `(@IsFinite ⊓ @Etale).Over ⊤ S` uses a morphism-property over category. Their canonical
-equivalence preserves the underlying schemes and morphisms and commutes with pullback along
-every base morphism. In particular it commutes with restriction to any open subscheme.
+{forward_lean}`TauCeti.FiniteEtaleScheme S` uses an object-property full subcategory of
+{forward_lean}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`, whereas Mathlib's
+{name}`CategoryTheory.MorphismProperty.Over` for the property {name}`AlgebraicGeometry.IsFinite` ⊓
+{name}`AlgebraicGeometry.Etale`, with $`\top` and $`S` uses a morphism-property over category. Their
+canonical equivalence preserves the underlying schemes and morphisms and commutes with pullback
+along every base morphism. In particular it commutes with restriction to any open subscheme.
 
 This comparison transports base-change results between the two presentations. As an application,
-faithfulness of dominant base change holds for `TauCeti.FiniteEtaleScheme.pullback` itself, and
-faithfulness and fullness of `TauCeti.FiniteEtaleScheme.pullback` along any base morphism pass to
-`MorphismProperty.Over.pullback (@IsFinite ⊓ @Etale) ⊤`.
-The base-change comparison lifts Mathlib's `MorphismProperty.Over.pullbackCompForgetIso`
+faithfulness of dominant base change holds for {name}`TauCeti.FiniteEtaleScheme.pullback` itself,
+and faithfulness and fullness of {name}`TauCeti.FiniteEtaleScheme.pullback` along any base morphism
+pass to
+{lean}`CategoryTheory.MorphismProperty.Over.pullback (@AlgebraicGeometry.IsFinite ⊓ @AlgebraicGeometry.Etale) ⊤`.
+The base-change comparison lifts Mathlib's
+{name (full := CategoryTheory.MorphismProperty.Over.pullbackCompForgetIso)}`MorphismProperty.Over.pullbackCompForgetIso`
 through the fully faithful forgetful functor.
 -/
 
@@ -66,7 +73,7 @@ noncomputable def pullbackCompEquivOver (f : T ⟶ S) :
     _ = _ := by rw [← Functor.assoc]; simp
 
 /-- The forward base-change comparison is the identity on the pullback scheme.
-The `eqToHom` identifies the propositionally equal carrier presentations. -/
+The {name}`eqToHom` identifies the propositionally equal carrier presentations. -/
 @[simp]
 theorem pullbackCompEquivOver_hom_app_left (f : T ⟶ S) (X : FiniteEtaleScheme S) :
     ((pullbackCompEquivOver f).hom.app X).left = eqToHom (by
@@ -89,7 +96,7 @@ theorem pullbackCompEquivOver_hom_app_left (f : T ⟶ S) (X : FiniteEtaleScheme 
   exact Category.comp_id _
 
 /-- The inverse base-change comparison is the identity on the pullback scheme.
-The `eqToHom` identifies the propositionally equal carrier presentations. -/
+The {name}`eqToHom` identifies the propositionally equal carrier presentations. -/
 @[simp]
 theorem pullbackCompEquivOver_inv_app_left (f : T ⟶ S) (X : FiniteEtaleScheme S) :
     ((pullbackCompEquivOver f).inv.app X).left = eqToHom (by
@@ -120,8 +127,8 @@ instance faithful_pullback (f : T ⟶ S) [IsDominant f] : (pullback f).Faithful 
     Functor.Faithful.of_iso (pullbackCompEquivOver f).symm
   exact Functor.Faithful.of_comp (pullback f) (equivOver T).functor
 
-/-- Faithfulness of `FiniteEtaleScheme.pullback f` transports across `equivOver` to
-`MorphismProperty.Over.pullback (@IsFinite ⊓ @Etale) ⊤ f`. -/
+/-- Faithfulness of {lean}`FiniteEtaleScheme.pullback f` transports across {name}`equivOver` to
+{lean}`MorphismProperty.Over.pullback (@IsFinite ⊓ @Etale) ⊤ f`. -/
 instance faithful_overPullback (f : T ⟶ S)
     [(@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}).IsStableUnderBaseChangeAlong f]
     [(pullback f).Faithful] :
@@ -129,8 +136,8 @@ instance faithful_overPullback (f : T ⟶ S)
   let : (@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}).IsStableUnderBaseChange := .inf
   Functor.Faithful.of_iso (Iso.inverseCompIso (G := equivOver S) (pullbackCompEquivOver f))
 
-/-- Fullness of `FiniteEtaleScheme.pullback f` transports across `equivOver` to
-`MorphismProperty.Over.pullback (@IsFinite ⊓ @Etale) ⊤ f`. -/
+/-- Fullness of {lean}`FiniteEtaleScheme.pullback f` transports across {name}`equivOver` to
+{lean}`MorphismProperty.Over.pullback (@IsFinite ⊓ @Etale) ⊤ f`. -/
 instance full_overPullback (f : T ⟶ S)
     [(@IsFinite ⊓ @Etale : MorphismProperty Scheme.{u}).IsStableUnderBaseChangeAlong f]
     [(pullback f).Full] :

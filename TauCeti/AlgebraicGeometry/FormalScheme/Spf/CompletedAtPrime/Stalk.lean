@@ -13,53 +13,64 @@ public import TauCeti.RingTheory.CohenMacaulay.Basic
 import TauCeti.RingTheory.CohenMacaulay.Flat
 import TauCeti.RingTheory.KrullDimension.Fiber
 import TauCeti.RingTheory.RegularLocalRing.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stalks of a formal spectrum and the completed localisations of its ring
 
-Let `A` be an adic ring with ideal of definition `I` and `p` a point of `Spf A`, an open prime `𝔭`
-of `A`. The completed localisation `Â_𝔭 = lim_n (A ⧸ Iⁿ)_𝔭`
-(`TauCeti.FormalScheme.Spf.CompletedAtPrime`) is the completion of the local ring `A_𝔭` along
-`I A_𝔭`. Since `I ⊆ 𝔭`, it is a local ring with maximal ideal `𝔭 Â_𝔭`. The stalk `O_{Spf A, p}` is
-the colimit of the completed localisations `A_{f}` over the basic open neighbourhoods `D(f)` of `p`,
-and the maps `A_{f} → Â_𝔭` induce a canonical map `O_{Spf A, p} → Â_𝔭` (EGA I, Ch. 0, 7.6.15–7.6.18;
-Ch. I, 10.1.5–10.1.6).
+Let $`A` be an adic ring with ideal of definition $`I` and $`p` a point of $`\operatorname{Spf} A`,
+an open prime $`\mathfrak{p}` of $`A`. The completed localisation
+$`\hat{A}_{\mathfrak{p}} = \lim_n (A / I^n)_{\mathfrak{p}}`
+({name}`TauCeti.FormalScheme.Spf.CompletedAtPrime`) is the completion of the local ring
+$`A_{\mathfrak{p}}` along $`I A_{\mathfrak{p}}`. Since $`I \subseteq \mathfrak{p}`, it is a local
+ring with maximal ideal $`\mathfrak{p} \hat{A}_{\mathfrak{p}}`. The stalk
+$`O_{\operatorname{Spf} A, p}` is the colimit of the completed localisations $`A_f` over the basic
+open neighbourhoods $`D(f)` of $`p`, and the maps $`A_{f} \to \hat{A}_{\mathfrak{p}}` induce a
+canonical map $`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` (EGA I, Ch. 0,
+7.6.15–7.6.18; Ch. I, 10.1.5–10.1.6).
 
-This file shows that `O_{Spf A, p} → Â_𝔭` is a local homomorphism under which the maximal ideal of
-the stalk generates the maximal ideal of `Â_𝔭`, and that for noetherian `A` it is faithfully flat.
-Its closed fibre is then the residue field of `Â_𝔭`, so the stalk and `Â_𝔭` have the same Krull
-dimension, and one is regular, respectively Cohen–Macaulay, exactly when the other is. Completion
-of the noetherian local ring `A_𝔭` along `I A_𝔭 ⊆ 𝔭 A_𝔭` likewise preserves the dimension,
+This file shows that $`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` is a local
+homomorphism under which the maximal ideal of the stalk generates the maximal ideal of
+$`\hat{A}_{\mathfrak{p}}`, and that for noetherian $`A` it is faithfully flat. Its closed fibre is
+then the residue field of $`\hat{A}_{\mathfrak{p}}`, so the stalk and $`\hat{A}_{\mathfrak{p}}` have
+the same Krull dimension, and one is regular, respectively Cohen–Macaulay, exactly when the other
+is. Completion of the noetherian local ring $`A_{\mathfrak{p}}` along
+$`I A_{\mathfrak{p}} \subseteq \mathfrak{p} A_{\mathfrak{p}}` likewise preserves the dimension,
 regularity and the Cohen–Macaulay property
-(`TauCeti.FormalScheme.Spf.ringKrullDim_completedAtPrime`,
-`TauCeti.FormalScheme.Spf.isRegularLocalRing_completedAtPrime_iff`,
-`TauCeti.FormalScheme.Spf.isCohenMacaulay_completedAtPrime_iff`), so `A_𝔭`, the stalk and `Â_𝔭`
-share these invariants. This is how the local dimension, regularity and the Cohen–Macaulay
-condition at a point of a formal spectrum are computed from its ring.
+({name}`TauCeti.FormalScheme.Spf.ringKrullDim_completedAtPrime`,
+{name}`TauCeti.FormalScheme.Spf.isRegularLocalRing_completedAtPrime_iff`,
+{name}`TauCeti.FormalScheme.Spf.isCohenMacaulay_completedAtPrime_iff`), so $`A_{\mathfrak{p}}`, the
+stalk and $`\hat{A}_{\mathfrak{p}}` share these invariants. This is how the local dimension,
+regularity and the Cohen–Macaulay condition at a point of a formal spectrum are computed from its
+ring.
 
 ## Main definitions
 
-* `TauCeti.FormalScheme.Spf.stalkToCompletedAtPrime p`: the canonical map `O_{Spf A, p} → Â_𝔭`.
+* {forward}`TauCeti.FormalScheme.Spf.stalkToCompletedAtPrime` at $`p`: the canonical map
+  $`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}`.
 
 ## Main results
 
-* `TauCeti.FormalScheme.Spf.stalkToCompletedAtPrime_germ`: on the germ of a section over `D(f)`,
-  the map `O_{Spf A, p} → Â_𝔭` is the map `A_{f} → Â_𝔭`.
-* `TauCeti.FormalScheme.Spf.map_maximalIdeal_stalkToCompletedAtPrime`: the maximal ideal of the
-  stalk generates the maximal ideal of `Â_𝔭`.
-* `TauCeti.FormalScheme.Spf.faithfullyFlat_stalkToCompletedAtPrime`: for noetherian `A`, the map
-  `O_{Spf A, p} → Â_𝔭` is faithfully flat.
-* `TauCeti.FormalScheme.Spf.ringKrullDim_completedAtPrime_eq_stalk`,
-  `TauCeti.FormalScheme.Spf.isRegularLocalRing_completedAtPrime_iff_stalk`,
-  `TauCeti.FormalScheme.Spf.isCohenMacaulay_completedAtPrime_iff_stalk`: for noetherian `A`, the
-  rings `Â_𝔭` and `O_{Spf A, p}` have the same Krull dimension, and one is regular, respectively
-  Cohen–Macaulay, if and only if the other is.
+* {forward}`TauCeti.FormalScheme.Spf.stalkToCompletedAtPrime_germ`: on the germ of a section over
+  $`D(f)`, the map $`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` is the map
+  $`A_{f} \to \hat{A}_{\mathfrak{p}}`.
+* {forward}`TauCeti.FormalScheme.Spf.map_maximalIdeal_stalkToCompletedAtPrime`: the maximal ideal of
+  the stalk generates the maximal ideal of $`\hat{A}_{\mathfrak{p}}`.
+* {forward}`TauCeti.FormalScheme.Spf.faithfullyFlat_stalkToCompletedAtPrime`: for noetherian $`A`,
+  the map $`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` is faithfully flat.
+* {forward}`TauCeti.FormalScheme.Spf.ringKrullDim_completedAtPrime_eq_stalk`,
+  {forward}`TauCeti.FormalScheme.Spf.isRegularLocalRing_completedAtPrime_iff_stalk`,
+  {forward}`TauCeti.FormalScheme.Spf.isCohenMacaulay_completedAtPrime_iff_stalk`: for noetherian
+  $`A`, the rings $`\hat{A}_{\mathfrak{p}}` and $`O_{\operatorname{Spf} A, p}` have the same Krull
+  dimension, and one is regular, respectively Cohen–Macaulay, if and only if the other is.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.6.15–7.6.18,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.6.15–7.6.18,
   and Ch. I, 10.1.5–10.1.6.
-* H. Matsumura, *Commutative Ring Theory*, Theorems 15.1 and 23.7 and the Corollary of
+* H. Matsumura, _Commutative Ring Theory_, Theorems 15.1 and 23.7 and the Corollary of
   Theorem 23.3, for the invariance of the dimension, of regularity and of the Cohen–Macaulay
   property along a flat local homomorphism whose closed fibre is a field.
 -/
@@ -79,21 +90,24 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [I
 
 /-! ### The map from the stalk to the completed localisation -/
 
-/-- The identification of `colim_{f ∉ 𝔭} A_{f}` with the stalk of `Spf A` at `p`. -/
+/-- The identification of $`\operatorname{colim}_{f \notin \mathfrak{p}} A_{f}` with the stalk of
+{lean}`Spf A` at {lean}`p`. -/
 private noncomputable abbrev colimitIso :
     colimit (completedNeighbourhoodDiagram p) ≅ (Spf A).presheaf.stalk p :=
   completedNeighbourhoodColimitIso p (IsAdicRing.ideal_spec A).2.1 (IsAdicRing.ideal_spec A).1
 
-/-- The canonical map `O_{Spf A, p} → Â_𝔭` from the stalk of `Spf A` at `p` to the completed
-localisation of `A` at the corresponding open prime `𝔭`. On the germ of a section over a basic open
-neighbourhood `D(f)` of `p` it is the map `A_{f} → Â_𝔭`, see
-`TauCeti.FormalScheme.Spf.stalkToCompletedAtPrime_germ`. -/
+/-- The canonical map $`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` from the stalk of
+{lean}`Spf A` at {lean}`p` to the completed localisation of {lean}`A` at the corresponding open
+prime $`\mathfrak{p}`. On the germ of a section over a basic open neighbourhood $`D(f)` of {lean}`p`
+it is the map $`A_{f} \to \hat{A}_{\mathfrak{p}}`, see
+{forward}`TauCeti.FormalScheme.Spf.stalkToCompletedAtPrime_germ`. -/
 noncomputable def stalkToCompletedAtPrime : (Spf A).presheaf.stalk p →+* CompletedAtPrime p :=
   (colimitToCompletedAtPrime p).comp (colimitIso p).inv.hom
 
-/-- The map `O_{Spf A, p} → Â_𝔭` sends the germ at `p` of the section over a basic open
-neighbourhood `D(f)` given by `x ∈ A_{f}` to the image of `x` under `A_{f} → Â_𝔭`. Since every
-element of the stalk is such a germ, this determines the map. -/
+/-- The map $`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` sends the germ at {lean}`p` of
+the section over a basic open neighbourhood $`D(f)` given by $`x \in A_f` to the image of {lean}`x`
+under $`A_{f} \to \hat{A}_{\mathfrak{p}}`. Since every element of the stalk is such a germ, this
+determines the map. -/
 @[simp]
 theorem stalkToCompletedAtPrime_germ (f : BasicNeighbourhood p) (x : CompletedAway A f.elem) :
     stalkToCompletedAtPrime p ((Spf A).presheaf.germ (basicOpen f.elem) p
@@ -111,12 +125,14 @@ theorem stalkToCompletedAtPrime_germ (f : BasicNeighbourhood p) (x : CompletedAw
   rw [stalkToCompletedAtPrime, RingHom.comp_apply]
   exact (congrArg (colimitToCompletedAtPrime p) h).trans (colimitToCompletedAtPrime_ι p f x)
 
-/-- The map `O_{Spf A, p} → Â_𝔭` is a local homomorphism. -/
+/-- The map $`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` is a local homomorphism. -/
 instance isLocalHom_stalkToCompletedAtPrime : IsLocalHom (stalkToCompletedAtPrime p) :=
   inferInstanceAs (IsLocalHom ((colimitToCompletedAtPrime p).comp (colimitIso p).inv.hom))
 
-/-- The maximal ideal of the stalk `O_{Spf A, p}` generates the maximal ideal of the completed
-localisation `Â_𝔭`: the closed fibre of `O_{Spf A, p} → Â_𝔭` is the residue field of `Â_𝔭`. -/
+/-- The maximal ideal of the stalk $`O_{\operatorname{Spf} A, p}` generates the maximal ideal of the
+completed localisation $`\hat{A}_{\mathfrak{p}}`: the closed fibre of
+$`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` is the residue field of
+$`\hat{A}_{\mathfrak{p}}`. -/
 theorem map_maximalIdeal_stalkToCompletedAtPrime :
     haveI := (Spf A).isLocalRing p
     (maximalIdeal ((Spf A).presheaf.stalk p)).map (stalkToCompletedAtPrime p) =
@@ -140,7 +156,8 @@ theorem map_maximalIdeal_stalkToCompletedAtPrime :
   have := Ideal.mem_map_of_mem (stalkToCompletedAtPrime p) hx
   rwa [stalkToCompletedAtPrime_germ, AlgHom.commutes] at this
 
-/-- For a noetherian adic ring `A`, the map `O_{Spf A, p} → Â_𝔭` is faithfully flat. -/
+/-- For a noetherian adic ring {lean}`A`, the map
+$`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` is faithfully flat. -/
 theorem faithfullyFlat_stalkToCompletedAtPrime [IsNoetherianRing A] :
     (stalkToCompletedAtPrime p).FaithfullyFlat := by
   rw [stalkToCompletedAtPrime]
@@ -151,8 +168,8 @@ theorem faithfullyFlat_stalkToCompletedAtPrime [IsNoetherianRing A] :
 
 /-! ### Dimension, regularity and the Cohen–Macaulay property of the stalk -/
 
-/-- The map `O_{Spf A, p} → Â_𝔭` as an algebra structure, used to apply results about flat local
-algebras to it. -/
+/-- The map $`O_{\operatorname{Spf} A, p} \to \hat{A}_{\mathfrak{p}}` as an algebra structure, used
+to apply results about flat local algebras to it. -/
 private noncomputable abbrev stalkAlgebra :
     Algebra ((Spf A).presheaf.stalk p) (CompletedAtPrime p) :=
   (stalkToCompletedAtPrime p).toAlgebra
@@ -168,8 +185,8 @@ private theorem flat_stalkAlgebra [IsNoetherianRing A] :
     Module.Flat ((Spf A).presheaf.stalk p) (CompletedAtPrime p) :=
   (faithfullyFlat_stalkToCompletedAtPrime p).flat
 
-/-- For a noetherian adic ring `A`, the completed localisation `Â_𝔭` has the Krull dimension of the
-stalk `O_{Spf A, p}`. -/
+/-- For a noetherian adic ring {lean}`A`, the completed localisation $`\hat{A}_{\mathfrak{p}}` has
+the Krull dimension of the stalk $`O_{\operatorname{Spf} A, p}`. -/
 theorem ringKrullDim_completedAtPrime_eq_stalk [IsNoetherianRing A] :
     ringKrullDim (CompletedAtPrime p) = ringKrullDim ((Spf A).presheaf.stalk p) :=
   haveI := (Spf A).isLocalRing p
@@ -178,8 +195,8 @@ theorem ringKrullDim_completedAtPrime_eq_stalk [IsNoetherianRing A] :
   ringKrullDim_eq_of_hasGoingDown_of_map_maximalIdeal_eq
     (map_maximalIdeal_stalkToCompletedAtPrime p)
 
-/-- For a noetherian adic ring `A`, the completed localisation `Â_𝔭` is a regular local ring if and
-only if the stalk `O_{Spf A, p}` is. -/
+/-- For a noetherian adic ring {lean}`A`, the completed localisation $`\hat{A}_{\mathfrak{p}}` is a
+regular local ring if and only if the stalk $`O_{\operatorname{Spf} A, p}` is. -/
 theorem isRegularLocalRing_completedAtPrime_iff_stalk [IsNoetherianRing A] :
     IsRegularLocalRing (CompletedAtPrime p) ↔ IsRegularLocalRing ((Spf A).presheaf.stalk p) :=
   haveI := (Spf A).isLocalRing p
@@ -187,8 +204,8 @@ theorem isRegularLocalRing_completedAtPrime_iff_stalk [IsNoetherianRing A] :
   isRegularLocalRing_iff_of_flat_of_map_maximalIdeal_eq
     (map_maximalIdeal_stalkToCompletedAtPrime p)
 
-/-- For a noetherian adic ring `A`, the completed localisation `Â_𝔭` is a Cohen–Macaulay local ring
-if and only if the stalk `O_{Spf A, p}` is. -/
+/-- For a noetherian adic ring {lean}`A`, the completed localisation $`\hat{A}_{\mathfrak{p}}` is a
+Cohen–Macaulay local ring if and only if the stalk $`O_{\operatorname{Spf} A, p}` is. -/
 theorem isCohenMacaulay_completedAtPrime_iff_stalk [IsNoetherianRing A] :
     Module.IsCohenMacaulay (CompletedAtPrime p) (CompletedAtPrime p) ↔
       Module.IsCohenMacaulay ((Spf A).presheaf.stalk p) ((Spf A).presheaf.stalk p) :=

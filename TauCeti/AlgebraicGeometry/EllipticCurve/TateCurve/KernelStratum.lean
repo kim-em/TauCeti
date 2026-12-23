@@ -10,45 +10,50 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Uniformization
 import Mathlib.Topology.MetricSpace.Contracting
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Tate uniformisation is onto the kernel of reduction
 
-Let `K` be a complete non-archimedean normed field and `q ∈ Kˣ` with `‖q‖ < 1`. The points of the
-Tate curve `E_q : y² + xy = x³ + a₄(q) x + a₆(q)` whose first coordinate has norm above one are
-the points with a pole modulo the maximal ideal, that is, the kernel of reduction. This file shows
-that the Tate uniformisation `Kˣ / q^ℤ → E_q(K)` is onto them: every solution `(x, y)` of the Tate
-equation with `‖x‖ > 1` is `(X(u), Y(u))` for a parameter `u ≠ 1` with `‖1 - u‖ < 1`. Together
-with `TauCeti.one_lt_norm_tateQuotientCoordinates_fst_iff`, an affine point of `E_q(K)` is the
-image of the class of a parameter in `1 + 𝔪` exactly when its first coordinate has norm above
-one. Nothing assumes a discrete value group or restricts the characteristic.
+Let $`K` be a complete non-archimedean normed field and $`q \in K^x` with $`\|q\| < 1`. The points
+of the Tate curve $`E_q : y^2 + xy = x^3 + a_4(q) x + a_6(q)` whose first coordinate has norm above
+one are the points with a pole modulo the maximal ideal, that is, the kernel of reduction. This file
+shows that the Tate uniformisation $`K^x / q^{\mathbb{Z}} \to E_q(K)` is onto them: every solution
+$`(x, y)` of the Tate equation with $`\|x\| > 1` is $`(X(u), Y(u))` for a parameter $`u \ne 1` with
+$`\|1 - u\| < 1`. Together with {name}`TauCeti.one_lt_norm_tateQuotientCoordinates_fst_iff`, an
+affine point of $`E_q(K)` is the image of the class of a parameter in $`1 + \mathfrak{m}` exactly
+when its first coordinate has norm above one. Nothing assumes a discrete value group or restricts
+the characteristic.
 
 ## Main results
 
-* `TauCeti.exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_one_lt_norm`: a solution
-  `(x, y)` of the Tate equation with `‖x‖ > 1` is `(X(u), Y(u))` for some `u ≠ 1` with
-  `‖1 - u‖ < 1`.
-* `TauCeti.exists_tateUniformization_eq_some_iff_one_lt_norm`: an affine point of `E_q(K)` is the
-  image of a parameter in `1 + 𝔪` exactly when its first coordinate has norm above one.
+* {forward}`TauCeti.exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_one_lt_norm`: a
+  solution $`(x, y)` of the Tate equation with $`\|x\| > 1` is $`(X(u), Y(u))` for some $`u \ne 1`
+  with $`\|1 - u\| < 1`.
+* {forward}`TauCeti.exists_tateUniformization_eq_some_iff_one_lt_norm`: an affine point of $`E_q(K)`
+  is the image of a parameter in $`1 + \mathfrak{m}` exactly when its first coordinate has norm
+  above one.
 
 ## Implementation notes
 
-The nodal cubic `y² + xy = x³`, the reduction of `E_q`, is parametrised by
-`u ↦ (u / (1 - u)², u² / (1 - u)³)`, with inverse `(x, y) ↦ y / (x + y)`. For a solution `(x, y)`
-with `‖x‖ > 1`, the element `c = y / (x + y)` satisfies `‖1 - c‖ < 1`, and the parameter is the
-fixed point of
-`u ↦ c - (1 - u)³ / u · ((1 - c)(Y(u) - u² / (1 - u)³) - c (X(u) - u / (1 - u)²))`
-on the ball `‖1 - u‖ < 1`, which is closed because the norm is ultrametric. This map is a
-contraction with constant `‖q‖`, by the Lipschitz estimates
-`TauCeti.norm_tateUniformizationX_sub_sub_le` and `TauCeti.norm_tateUniformizationY_sub_sub_le`.
-At its fixed point `x Y(u) = y X(u)`, and a line through the origin meets the curve in at most
-one point whose first coordinate has norm above one
-(`TauCeti.eq_of_mul_eq_mul_of_one_lt_norm`).
+The nodal cubic $`y^2 + xy = x^3`, the reduction of $`E_q`, is parametrised by
+$`u \mapsto (u / (1 - u)^2, u^2 / (1 - u)^3)`, with inverse $`(x, y) \mapsto y / (x + y)`. For a
+solution $`(x, y)` with $`\|x\| > 1`, the element $`c = y / (x + y)` satisfies $`\|1 - c\| < 1`, and
+the parameter is the fixed point of
+$`u \mapsto c - (1 - u)^3 / u \cdot ((1 - c)(Y(u) - u^2 / (1 - u)^3) - c (X(u) - u / (1 - u)^2))` on
+the ball $`\|1 - u\| < 1`, which is closed because the norm is ultrametric. This map is a
+contraction with constant $`\|q\|`, by the Lipschitz estimates
+{name}`TauCeti.norm_tateUniformizationX_sub_sub_le` and
+{name}`TauCeti.norm_tateUniformizationY_sub_sub_le`. At its fixed point $`x Y(u) = y X(u)`, and a
+line through the origin meets the curve in at most one point whose first coordinate has norm above
+one ({name}`TauCeti.eq_of_mul_eq_mul_of_one_lt_norm`).
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3–V.4.
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3–V.4.
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
 -/
 
@@ -60,7 +65,7 @@ variable {K : Type*} [NormedField K] [CompleteSpace K] [IsUltrametricDist K]
 
 /-! ### Solving for the parameter by a contraction -/
 
-/-- The error term of the contraction: the combination `(1 - c) Y(u) - c X(u)` with the nodal
+/-- The error term of the contraction: the combination $`(1 - c) Y(u) - c X(u)` with the nodal
 parametrisation subtracted from each coordinate. -/
 private noncomputable def kernelErr (q u : Kˣ) (c : K) : K :=
   (1 - c) * (tateUniformizationY q u - (u : K) ^ 2 / (1 - u) ^ 3) -
@@ -91,11 +96,13 @@ private theorem norm_kernelErr_sub_le (q u u' : Kˣ) (hq : ‖(q : K)‖ < 1) {c
   · exact mul_le_of_le_one_left (norm_nonneg _) hc
       |>.trans (norm_tateUniformizationX_sub_sub_le q u u' hq hu hu')
 
-/-- One step of the contraction, `u ↦ c - (1 - u)³ / u · kernelErr q u c`. -/
+/-- One step of the contraction, $`u \mapsto c - (1 - u)^3 / u \cdot e`, where $`e` is
+{lean}`kernelErr q u c`. -/
 private noncomputable def kernelStep (q u : Kˣ) (c : K) : K :=
   c - (1 - (u : K)) ^ 3 / u * kernelErr q u c
 
-/-- The contraction moves every parameter of the ball `‖1 - u‖ < 1` by less than one from `c`. -/
+/-- The contraction moves every parameter of the ball $`\|1 - u\| < 1` by less than one from
+{lean}`c`. -/
 private theorem norm_kernelStep_sub_lt (q u : Kˣ) (hq : ‖(q : K)‖ < 1) {c : K}
     (hc : ‖1 - c‖ < 1) (hu : ‖1 - (u : K)‖ < 1) : ‖kernelStep q u c - c‖ < 1 := by
   have hu₁ : ‖(u : K)‖ = 1 := norm_eq_one_of_norm_one_sub_lt_one hu
@@ -104,7 +111,7 @@ private theorem norm_kernelStep_sub_lt (q u : Kˣ) (hq : ‖(q : K)‖ < 1) {c :
     (mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hu.le)).trans_lt
       ((norm_kernelErr_le q u hq hc₁.le hc.le hu₁).trans_lt hq)
 
-/-- The contraction is `‖q‖`-Lipschitz on the ball `‖1 - u‖ < 1`. -/
+/-- The contraction is $`\|q\|`-Lipschitz on the ball $`\|1 - u\| < 1`. -/
 private theorem norm_kernelStep_sub_kernelStep_le (q u u' : Kˣ) (hq : ‖(q : K)‖ < 1) {c : K}
     (hc : ‖1 - c‖ < 1) (hu : ‖1 - (u : K)‖ < 1) (hu' : ‖1 - (u' : K)‖ < 1) :
     ‖kernelStep q u c - kernelStep q u' c‖ ≤ ‖(q : K)‖ * ‖(u : K) - u'‖ := by
@@ -130,7 +137,7 @@ private theorem norm_kernelStep_sub_kernelStep_le (q u u' : Kˣ) (hq : ‖(q : K
       (norm_nonneg _)
 
 omit [IsUltrametricDist K] [CompleteSpace K] in
-/-- At a fixed point `u ≠ 1` of the contraction, `(1 - c) Y(u) = c X(u)`. -/
+/-- At a fixed point $`u \ne 1` of the contraction, $`(1 - c) Y(u) = c X(u)`. -/
 private theorem one_sub_mul_tateUniformizationY_eq_of_kernelStep_eq (q u : Kˣ) {c : K}
     (h : 1 - (u : K) ≠ 0) (hu : kernelStep q u c = u) :
     (1 - c) * tateUniformizationY q u = c * tateUniformizationX q u := by
@@ -145,9 +152,10 @@ private theorem one_sub_mul_tateUniformizationY_eq_of_kernelStep_eq (q u : Kˣ) 
   have hm : (1 - (u : K)) ^ 3 / u ≠ 0 := div_ne_zero (pow_ne_zero _ h) u.ne_zero
   exact sub_eq_zero.mp ((mul_eq_zero.mp (key.trans (by ring))).resolve_left hm)
 
-/-- **Solving for the parameter.** For `c ≠ 1` with `‖1 - c‖ < 1` there is a parameter `u ≠ 1`
-with `‖1 - u‖ < 1` and `(1 - c) Y(u) = c X(u)`. It is the fixed point of the contraction
-`kernelStep q · c` of the ball `‖1 - u‖ < 1`, which is closed since the norm is ultrametric. -/
+/-- *Solving for the parameter.* For $`c \ne 1` with $`\|1 - c\| < 1` there is a parameter
+$`u \ne 1` with $`\|1 - u\| < 1` and $`(1 - c) Y(u) = c X(u)`. It is the fixed point of the
+contraction {lean}`fun u => kernelStep q u c` of the ball $`\|1 - u\| < 1`, which is closed since
+the norm is ultrametric. -/
 private theorem exists_one_sub_mul_tateUniformizationY_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1) {c : K}
     (hc : ‖1 - c‖ < 1) (hc₁ : c ≠ 1) :
     ∃ u : Kˣ, (u : K) ≠ 1 ∧ ‖1 - (u : K)‖ < 1 ∧
@@ -187,9 +195,9 @@ private theorem exists_one_sub_mul_tateUniformizationY_eq (q : Kˣ) (hq : ‖(q 
 
 /-! ### Surjectivity onto the kernel of reduction -/
 
-/-- **Every solution of the Tate equation with a pole comes from `1 + 𝔪`.** If `(x, y)` satisfies
-`y² + xy = x³ + a₄(q) x + a₆(q)` and `‖x‖ > 1`, then `(x, y) = (X(u), Y(u))` for a parameter
-`u ≠ 1` with `‖1 - u‖ < 1`. -/
+/-- *Every solution of the Tate equation with a pole comes from $`1 + \mathfrak{m}`.* If $`(x, y)`
+satisfies $`y^2 + xy = x^3 + a_4(q) x + a_6(q)` and $`\|x\| > 1`, then $`(x, y) = (X(u), Y(u))` for
+a parameter $`u \ne 1` with $`\|1 - u\| < 1`. -/
 theorem exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_one_lt_norm (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) {x y : K} (h : (tateCurveAt q hq).toAffine.Equation x y)
     (hx : 1 < ‖x‖) :
@@ -228,9 +236,9 @@ theorem exists_tateUniformizationX_eq_and_tateUniformizationY_eq_of_one_lt_norm 
       (equation_tateUniformizationX_tateUniformizationY_of_notMem_zpowers q u hq hnot)) hcross
   exact ⟨u, fun h ↦ hu1 (by rw [h, Units.val_one]), hu, hX, hY⟩
 
-/-- **The Tate uniformisation is onto the kernel of reduction.** An affine point `(x, y)` of
-`E_q(K)` is the image of the class of a parameter `u` with `‖1 - u‖ < 1` exactly when
-`‖x‖ > 1`. -/
+/-- *The Tate uniformisation is onto the kernel of reduction.* An affine point $`(x, y)` of
+$`E_q(K)` is the image of the class of a parameter $`u` with $`\|1 - u\| < 1` exactly when
+$`\|x\| > 1`. -/
 theorem exists_tateUniformization_eq_some_iff_one_lt_norm (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {x y : K} (h : (tateCurveAt q hq).toAffine.Nonsingular x y) :
     (∃ u : Kˣ, ‖1 - (u : K)‖ < 1 ∧

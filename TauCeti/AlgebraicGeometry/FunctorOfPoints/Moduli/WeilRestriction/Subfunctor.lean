@@ -9,26 +9,34 @@ public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Moduli.WeilRestriction.B
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.OpenClosed.Subfunctor
 public import TauCeti.CategoryTheory.Subfunctor.Basic
 public import TauCeti.RingTheory.FittingIdeal.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weil restriction of subfunctors
 
-The Weil restriction along `A → B` of a subfunctor `G` of a presheaf `F` on `(CommAlgCat B)ᵒᵖ`
-is the subfunctor `T ↦ G(B ⊗[A] T)` of the Weil restriction of `F`, its restriction
-`CategoryTheory.Subfunctor.whiskerLeft` along base change.
+The Weil restriction along $`A \to B` of a subfunctor $`G` of a presheaf $`F` on the opposite
+category of {name}`CommAlgCat` $`B` is the subfunctor $`T \mapsto G(B \otimes_{A} T)` of the Weil
+restriction of $`F`, its restriction {name}`CategoryTheory.Subfunctor.whiskerLeft` along base
+change.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.weilRestrictionSubfunctor`: the Weil restriction of a subfunctor.
-* `TauCeti.FunctorOfPoints.IsClosedSubfunctor.weilRestrictionSubfunctor`: for `B` projective
-  over `A`, the Weil restriction of a closed subfunctor is closed. The proof describes it, where
-  `G` is `V(I)` at a point of `F(B ⊗[A] T)`, by an ideal of `T` obtained from
-  `Ideal.exists_forall_tensorProduct_map_eq_zero_iff` (the content of `I`).
-* `TauCeti.FunctorOfPoints.weilRestrictionUnitsBasePointsEquiv`: the `A`-points of the Weil
-  restriction of `𝔾_m = unitsSubfunctor B` are `Bˣ`. Along `ℝ → ℂ` these are `ℂˣ`.
-* `TauCeti.FunctorOfPoints.weilRestrictionSubfunctor_openSubfunctor_X`: along `A → A[ε]`, the
-  Weil restriction of `D(t) ⊆ 𝔸¹` is `D(t₀) ⊆ 𝔸²` under
-  `weilRestrictionDualNumberAffineLineIso`, since `t₀ + t₁ε` is a unit exactly when `t₀` is.
+* {forward}`TauCeti.FunctorOfPoints.weilRestrictionSubfunctor`: the Weil restriction of a
+  subfunctor.
+* {forward}`TauCeti.FunctorOfPoints.IsClosedSubfunctor.weilRestrictionSubfunctor`: for $`B`
+  projective over $`A`, the Weil restriction of a closed subfunctor is closed. The proof describes
+  it, where $`G` is $`V(I)` at a point of $`F(B \otimes_{A} T)`, by an ideal of $`T` obtained from
+  {name}`Ideal.exists_forall_tensorProduct_map_eq_zero_iff` (the content of $`I`).
+* {forward}`TauCeti.FunctorOfPoints.weilRestrictionUnitsBasePointsEquiv`: the $`A`-points of the
+  Weil restriction of $`\mathbb{G}_m = \operatorname{unitsSubfunctor}(B)` are $`B^x`. Along
+  $`\mathbb{R} \to \mathbb{C}` these are $`\mathbb{C}^x`.
+* {forward}`TauCeti.FunctorOfPoints.weilRestrictionSubfunctor_openSubfunctor_X`: along
+  $`A \to A[\varepsilon]`, the Weil restriction of $`D(t) \subseteq \mathbb{A}^1` is
+  $`D(t_0) \subseteq \mathbb{A}^2` under
+  {forward_lean (ns := TauCeti.FunctorOfPoints.IsClosedSubfunctor)}`weilRestrictionDualNumberAffineLineIso`,
+  since $`t_0 + t_1\varepsilon` is a unit exactly when $`t_0` is.
 
 ## References
 
@@ -48,15 +56,15 @@ section Basic
 
 variable (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 
-/-- The **Weil restriction** of a subfunctor `G` of `F` along `A → B`: the subfunctor
-`T ↦ G(B ⊗[A] T)` of the Weil restriction of `F`. -/
+/-- The *Weil restriction* of a subfunctor {lean}`G` of {lean}`F` along $`A \to B`: the subfunctor
+$`T \mapsto G(B \otimes_{A} T)` of the Weil restriction of {lean}`F`. -/
 noncomputable def weilRestrictionSubfunctor {F : (CommAlgCat.{u} B)ᵒᵖᵒᵖ ⥤ Type u}
     (G : Subfunctor F) : Subfunctor (weilRestriction A B F) :=
   G.whiskerLeft (CommAlgCat.extendScalars.{u, u, u} A B).op.op
 
 variable {A B} in
-/-- A point of the Weil restriction of `F` at `T` lies in the Weil restriction of `G` exactly
-when, as a point of `F` at `B ⊗[A] T`, it lies in `G`. -/
+/-- A point of the Weil restriction of {lean}`F` at {lean}`T` lies in the Weil restriction of
+{lean}`G` exactly when, as a point of {lean}`F` at $`B \otimes_{A} T`, it lies in {lean}`G`. -/
 @[simp]
 lemma mem_weilRestrictionSubfunctor_obj_iff {F : (CommAlgCat.{u} B)ᵒᵖᵒᵖ ⥤ Type u}
     (G : Subfunctor F) {T : CommAlgCat.{u} A} (x : (weilRestriction A B F).obj (op (op T))) :
@@ -64,7 +72,7 @@ lemma mem_weilRestrictionSubfunctor_obj_iff {F : (CommAlgCat.{u} B)ᵒᵖᵒᵖ 
       x ∈ G.obj (op (op ((CommAlgCat.extendScalars.{u, u, u} A B).obj T))) :=
   Subfunctor.mem_whiskerLeft_obj_iff _ _ x
 
-/-- The units of `B ⊗[A] A` are those of `B`, through `B ⊗[A] A ≅ B`. -/
+/-- The units of $`B \otimes_{A} A` are those of {lean}`B`, through $`B \otimes_{A} A \cong B`. -/
 noncomputable def weilRestrictionUnitsBasePointsEquiv :
     (weilRestrictionSubfunctor A B (unitsSubfunctor B)).obj
         (op (op (CommAlgCat.of A A))) ≃ Bˣ where
@@ -79,8 +87,8 @@ noncomputable def weilRestrictionUnitsBasePointsEquiv :
   left_inv x := Subtype.ext ((Algebra.TensorProduct.rid A B B).symm_apply_apply x.val)
   right_inv b := Units.ext ((Algebra.TensorProduct.rid A B B).apply_symm_apply b)
 
-/-- The unit of `B` attached to an `A`-point `x` of the Weil restriction of `𝔾_m` is the image
-of `x` under `B ⊗[A] A ≅ B`. -/
+/-- The unit of {lean}`B` attached to an {lean}`A`-point {lean}`x` of the Weil restriction of
+$`\mathbb{G}_m` is the image of {lean}`x` under $`B \otimes_{A} A \cong B`. -/
 @[simp]
 lemma coe_weilRestrictionUnitsBasePointsEquiv_apply
     (x : (weilRestrictionSubfunctor A B (unitsSubfunctor B)).obj
@@ -88,8 +96,8 @@ lemma coe_weilRestrictionUnitsBasePointsEquiv_apply
     (weilRestrictionUnitsBasePointsEquiv A B x : B) = Algebra.TensorProduct.rid A B B x.val :=
   IsUnit.unit_spec _
 
-/-- The `A`-point of the Weil restriction of `𝔾_m` attached to a unit `b` of `B` is the image
-of `b` under `B ≅ B ⊗[A] A`. -/
+/-- The {lean}`A`-point of the Weil restriction of $`\mathbb{G}_m` attached to a unit {lean}`b` of
+{lean}`B` is the image of {lean}`b` under $`B \cong B \otimes_{A} A`. -/
 @[simp]
 lemma weilRestrictionUnitsBasePointsEquiv_symm_apply_coe (b : Bˣ) :
     ((weilRestrictionUnitsBasePointsEquiv A B).symm b).val =
@@ -99,9 +107,9 @@ lemma weilRestrictionUnitsBasePointsEquiv_symm_apply_coe (b : Bˣ) :
 section Closed
 
 variable {A B} in
-/-- For `B` projective over `A`, the Weil restriction of a closed subfunctor is closed: where
-`G` is `V(I)` at a point of `F(B ⊗[A] T)`, the Weil restriction is `V(J)` for an ideal `J` of
-`T` as in `Ideal.exists_forall_tensorProduct_map_eq_zero_iff`. -/
+/-- For {lean}`B` projective over {lean}`A`, the Weil restriction of a closed subfunctor is closed:
+where {lean}`G` is $`V(I)` at a point of $`F(B \otimes_{A} T)`, the Weil restriction is $`V(J)` for
+an ideal $`J` of $`T` as in {name}`Ideal.exists_forall_tensorProduct_map_eq_zero_iff`. -/
 theorem IsClosedSubfunctor.weilRestrictionSubfunctor [Module.Projective A B]
     {F : (CommAlgCat.{u} B)ᵒᵖᵒᵖ ⥤ Type u} {G : Subfunctor F} (hG : IsClosedSubfunctor G) :
     IsClosedSubfunctor (weilRestrictionSubfunctor A B G) := by
@@ -124,9 +132,9 @@ section DualNumber
 
 variable (A : Type u) [CommRing A]
 
-/-- Along `A → A[ε]`, the Weil restriction of the open subfunctor `D(t)` of the affine line
-`h_{A[ε][X]}` is the open subfunctor `D(t₀)` of the affine plane `h_{A[X₀, X₁]}`, pulled back
-along `weilRestrictionDualNumberAffineLineIso`. -/
+/-- Along $`A \to A[\varepsilon]`, the Weil restriction of the open subfunctor $`D(t)` of the affine
+line $`h_{A[\varepsilon][X]}` is the open subfunctor $`D(t_0)` of the affine plane
+$`h_{A[X_0, X_1]}`, pulled back along {name}`weilRestrictionDualNumberAffineLineIso`. -/
 theorem weilRestrictionSubfunctor_openSubfunctor_X :
     weilRestrictionSubfunctor A A[ε]
         (openSubfunctor (CommAlgCat.of A[ε] A[ε][X]) (Ideal.span {Polynomial.X})) =

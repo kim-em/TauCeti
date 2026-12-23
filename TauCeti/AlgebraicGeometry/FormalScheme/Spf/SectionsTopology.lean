@@ -16,85 +16,118 @@ import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 import TauCeti.Topology.Algebra.Ring.Basic
 import TauCeti.Topology.Discrete
 import TauCeti.CategoryTheory.Thin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology on rings of sections of the formal spectrum
 
-Let `A` be a topological commutative ring whose topology is defined by an ideal `I`. The structure
-sheaf `O_{Spf A}` (`TauCeti.FormalScheme.Spf.structureSheaf`) is the limit in sheaves of
-commutative rings of the structure sheaves `O_{I ^ (n + 1)}` of the thickenings
-`Spec (A ⧸ I ^ (n + 1))`. Its rings of sections carry a natural linear ring topology making `Spf A`
-a topologically ringed space (EGA I, Ch. 0, §3.8.1 and Ch. I, §10.1.1–10.1.4):
+Let $`A` be a topological commutative ring whose topology is defined by an ideal $`I`. The structure
+sheaf $`O_{\operatorname{Spf} A}` ({name}`TauCeti.FormalScheme.Spf.structureSheaf`) is the limit in
+sheaves of commutative rings of the structure sheaves $`O_{I^{n + 1}}` of the thickenings
+$`\operatorname{Spec} (A / I^{n + 1})`. Its rings of sections carry a natural linear ring topology
+making $`\operatorname{Spf} A` a topologically ringed space (EGA I, Ch. 0, §3.8.1 and Ch. I,
+§10.1.1–10.1.4):
 
-* On a quasi-compact open `U`, `Γ(U, O_{Spf A})` carries the inverse-limit topology
-  `TauCeti.FormalScheme.Spf.sectionsTopology` induced by the projections
-  `Γ(U, O_{Spf A}) → Γ(U, O_{I ^ (n + 1)})` into the discrete rings `Γ(U, O_{I ^ (n + 1)})`.
-* On an arbitrary open `U`, giving `Γ(U, O_{I ^ (n + 1)})` the discrete topology can produce a
+* On a quasi-compact open $`U`, $`\Gamma(U, O_{\operatorname{Spf} A})` carries the inverse-limit
+  topology {forward}`TauCeti.FormalScheme.Spf.sectionsTopology` induced by the projections
+  $`\Gamma(U, O_{\operatorname{Spf} A}) \to \Gamma(U, O_{I^{n + 1}})` into the discrete rings
+  $`\Gamma(U, O_{I^{n + 1}})`.
+* On an arbitrary open $`U`, giving $`\Gamma(U, O_{I^{n + 1}})` the discrete topology can produce a
   strictly finer topology that fails the topological sheaf gluing condition (for instance on a
   countably infinite disjoint union of points of a discrete product of fields; Stacks Tag 0AHY).
-  Instead, `Γ(U, O_{Spf A})` carries the sheaf topology
-  `TauCeti.FormalScheme.Spf.quotientSectionsTopology` (the limit of the pseudo-discrete sheaves
-  attached to `O_{I ^ (n + 1)}`, EGA I, Ch. 0, 3.8.1): the initial topology for the restriction
-  maps `Γ(U, O_{Spf A}) → Γ(D(f), O_{Spf A})` to the basic open subsets `D(f) ⊆ U`, each carrying
-  `sectionsTopology`.
+  Instead, $`\Gamma(U, O_{\operatorname{Spf} A})` carries the sheaf topology
+  {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology` (the limit of the pseudo-discrete
+  sheaves attached to $`O_{I^{n + 1}}`, EGA I, Ch. 0, 3.8.1): the initial topology for the
+  restriction maps $`\Gamma(U, O_{\operatorname{Spf} A}) \to \Gamma(D(f), O_{\operatorname{Spf} A})`
+  to the basic open subsets $`D(f) \subseteq U`, each carrying
+  {forward (full := TauCeti.FormalScheme.Spf.sectionsTopology)}`sectionsTopology`.
 
-When `U` is quasi-compact, a finite cover by basic opens and the sheaf separatedness of each
-thickening `O_{I ^ (n + 1)}` identify `quotientSectionsTopology` with `sectionsTopology`
-(`quotientSectionsTopology_qc`). For every open `U`, `quotientSectionsTopology` makes
-`Γ(U, O_{Spf A})` a complete Hausdorff linearly topologised ring, makes restriction maps
-continuous (`quotientSectionsTopology_restrict`), embeds `Γ(U, O_{Spf A})` as a closed topological
-subring of `∏ i, Γ(V i, O_{Spf A})` for every open cover `U = ⋃ i, V i`
-(`quotientSectionsTopology_glue`), and does not depend on the chosen ideal of definition
-(`quotientSectionsTopology_independent`). Moreover, it recovers the topology of `A` on global
-sections when `A` is `I`-adically complete (`isHomeomorph_globalSectionsIso`,
-`isHomeomorph_topSectionsIso`), and of the completed localisation `CompletedAway A f` on `D(f)` when
-`IsAdicRing A` holds and `I` is finitely generated (`quotientSectionsTopology_basic`).
+When $`U` is quasi-compact, a finite cover by basic opens and the sheaf separatedness of each
+thickening $`O_{I^{n + 1}}` identify
+{forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology)}`quotientSectionsTopology` with
+{forward (full := TauCeti.FormalScheme.Spf.sectionsTopology)}`sectionsTopology`
+({forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology_qc)}`quotientSectionsTopology_qc`).
+For every open $`U`,
+{forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology)}`quotientSectionsTopology`
+makes $`\Gamma(U, O_{\operatorname{Spf} A})` a complete Hausdorff linearly topologised ring, makes
+restriction maps continuous
+({forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology_restrict)}`quotientSectionsTopology_restrict`),
+embeds $`\Gamma(U, O_{\operatorname{Spf} A})` as a closed topological subring of
+$`\prod_i \Gamma(V_i, O_{\operatorname{Spf} A})` for every open cover $`U = \bigcup i, V i`
+({forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology_glue)}`quotientSectionsTopology_glue`),
+and does not depend on the chosen ideal of definition
+({forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology_independent)}`quotientSectionsTopology_independent`).
+Moreover, it recovers the topology of $`A` on global sections when $`A` is $`I`-adically complete
+({forward (full := TauCeti.FormalScheme.Spf.isHomeomorph_globalSectionsIso)}`isHomeomorph_globalSectionsIso`,
+{forward (full := TauCeti.FormalScheme.Spf.isHomeomorph_topSectionsIso)}`isHomeomorph_topSectionsIso`),
+and of the completed localisation $`\operatorname{CompletedAway}(A, f)` on $`D(f)` when $`A` is an
+adic ring holds and $`I` is finitely generated
+({forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology_basic)}`quotientSectionsTopology_basic`).
 
 ## Main definitions
 
-* `TauCeti.FormalScheme.Spf.sectionsTopology`: the initial topology on `Γ(U, O_{Spf A})` induced
-  by the projections to the discrete rings `Γ(U, O_{I ^ (n + 1)})`.
-* `TauCeti.FormalScheme.Spf.quotientSectionsTopology`: the sheaf topology on `Γ(U, O_{Spf A})`
-  induced by the restrictions to basic opens `D(f) ⊆ U` carrying `sectionsTopology`.
+* {forward}`TauCeti.FormalScheme.Spf.sectionsTopology`: the initial topology on
+  $`\Gamma(U, O_{\operatorname{Spf} A})` induced by the projections to the discrete rings
+  $`\Gamma(U, O_{I^{n + 1}})`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology`: the sheaf topology on
+  $`\Gamma(U, O_{\operatorname{Spf} A})` induced by the restrictions to basic opens
+  $`D(f) \subseteq U` carrying
+  {forward (full := TauCeti.FormalScheme.Spf.sectionsTopology)}`sectionsTopology`.
 
 ## Main results
 
-* `TauCeti.FormalScheme.Spf.sectionsTopology_isTopologicalRing`,
-  `TauCeti.FormalScheme.Spf.sectionsTopology_isLinearTopology`,
-  `TauCeti.FormalScheme.Spf.sectionsTopology_t2Space`,
-  `TauCeti.FormalScheme.Spf.sectionsTopology_completeSpace`: `sectionsTopology` is a complete
+* {forward}`TauCeti.FormalScheme.Spf.sectionsTopology_isTopologicalRing`,
+  {forward}`TauCeti.FormalScheme.Spf.sectionsTopology_isLinearTopology`,
+  {forward}`TauCeti.FormalScheme.Spf.sectionsTopology_t2Space`,
+  {forward}`TauCeti.FormalScheme.Spf.sectionsTopology_completeSpace`:
+  {forward (full := TauCeti.FormalScheme.Spf.sectionsTopology)}`sectionsTopology` is a complete
   Hausdorff linear ring topology.
-* `TauCeti.FormalScheme.Spf.quotientSectionsTopology_qc`: on a quasi-compact open `U`,
-  `quotientSectionsTopology` agrees with `sectionsTopology`.
-* `TauCeti.FormalScheme.Spf.quotientSectionsTopology_restrict`: every restriction map of
-  `O_{Spf A}` is continuous for `quotientSectionsTopology`.
-* `TauCeti.FormalScheme.Spf.quotientSectionsTopology_isTopologicalRing`,
-  `TauCeti.FormalScheme.Spf.quotientSectionsTopology_isLinearTopology`,
-  `TauCeti.FormalScheme.Spf.quotientSectionsTopology_t2Space`,
-  `TauCeti.FormalScheme.Spf.quotientSectionsTopology_completeSpace`: `quotientSectionsTopology` is
+* {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology_qc`: on a quasi-compact open $`U`,
+  {forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology)}`quotientSectionsTopology`
+  agrees with {forward (full := TauCeti.FormalScheme.Spf.sectionsTopology)}`sectionsTopology`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology_restrict`: every restriction map of
+  $`O_{\operatorname{Spf} A}` is continuous for
+  {forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology)}`quotientSectionsTopology`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology_isTopologicalRing`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology_isLinearTopology`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology_t2Space`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology_completeSpace`:
+  {forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology)}`quotientSectionsTopology` is
   a complete Hausdorff linear ring topology on every open.
-* `TauCeti.FormalScheme.Spf.quotientSectionsTopology_glue`: for every open cover `U = ⋃ i, V i`,
-  the product of restrictions `Γ(U, O_{Spf A}) → ∏ i, Γ(V i, O_{Spf A})` is a closed embedding.
-* `TauCeti.FormalScheme.Spf.isHomeomorph_globalSectionsIso`,
-  `TauCeti.FormalScheme.Spf.isHomeomorph_topSectionsIso`,
-  `TauCeti.FormalScheme.Spf.quotientSectionsTopology_basic`: `globalSectionsIso` and
-  `topSectionsIso` are homeomorphisms onto `A` when `A` is `I`-adically complete (resp.
-  `IsAdicRing A`), and `basicOpenSectionsIso` is a homeomorphism onto `CompletedAway A f` when
-  `IsAdicRing A` holds and `I` is finitely generated.
-* `TauCeti.FormalScheme.Spf.quotientSectionsTopology_independent`,
-  `TauCeti.FormalScheme.Spf.isHomeomorph_structureSheafIso`: `structureSheafIso hI hJ` is a
-  homeomorphism on sections over every open `U`, and when `IsAdicRing A` holds and `I`, `J` are
-  finitely generated it commutes on `D(f)` with `basicOpenSectionsIso`
-  (`TauCeti.FormalScheme.Spf.structureSheafIso_hom_app_basicOpen_comp_basicOpenSectionsIso_hom`).
-* `TauCeti.FormalScheme.Spf.continuous_structureSheafMap_sectionsTopology`,
-  `TauCeti.FormalScheme.Spf.continuous_structureSheafMap_quotientSectionsTopology`: for any
-  continuous ring homomorphism `φ : A →+* B` and arbitrary ideals of definition `I` of `A` and
-  `J` of `B`, the structure-sheaf map `structureSheafMap φ hφ hI hJ` is continuous on every open
-  for both `sectionsTopology` and `quotientSectionsTopology`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology_glue`: for every open cover
+  $`U = \bigcup i, V i`, the product of restrictions
+  $`\Gamma(U, O_{\operatorname{Spf} A}) \to \prod_i \Gamma(V_i, O_{\operatorname{Spf} A})` is a
+  closed embedding.
+* {forward}`TauCeti.FormalScheme.Spf.isHomeomorph_globalSectionsIso`,
+  {forward}`TauCeti.FormalScheme.Spf.isHomeomorph_topSectionsIso`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology_basic`:
+  {name (full := TauCeti.FormalScheme.Spf.globalSectionsIso)}`globalSectionsIso` and
+  {forward_lean (ns := TauCeti.FormalScheme.Spf)}`topSectionsIso` are homeomorphisms onto $`A` when
+  $`A` is $`I`-adically complete (resp. $`A` is an adic ring), and
+  {name (full := TauCeti.FormalScheme.Spf.basicOpenSectionsIso)}`basicOpenSectionsIso` is a
+  homeomorphism onto $`\operatorname{CompletedAway}(A, f)` when $`A` is an adic ring holds and $`I`
+  is finitely generated.
+* {forward}`TauCeti.FormalScheme.Spf.quotientSectionsTopology_independent`,
+  {forward}`TauCeti.FormalScheme.Spf.isHomeomorph_structureSheafIso`:
+  {name (full := TauCeti.FormalScheme.Spf.structureSheafIso)}`structureSheafIso` applied to hI and
+  hJ is a homeomorphism on sections over every open $`U`, and when $`A` is an adic ring holds and
+  $`I`, $`J` are finitely generated it commutes on $`D(f)` with
+  {name (full := TauCeti.FormalScheme.Spf.basicOpenSectionsIso)}`basicOpenSectionsIso`
+  ({forward}`TauCeti.FormalScheme.Spf.structureSheafIso_hom_app_basicOpen_comp_basicOpenSectionsIso_hom`).
+* {forward}`TauCeti.FormalScheme.Spf.continuous_structureSheafMap_sectionsTopology`,
+  {forward}`TauCeti.FormalScheme.Spf.continuous_structureSheafMap_quotientSectionsTopology`: for any
+  continuous ring homomorphism $`\varphi : A \to B` and arbitrary ideals of definition $`I` of $`A`
+  and $`J` of $`B`, the structure-sheaf map
+  {name (full := TauCeti.FormalScheme.Spf.structureSheafMap)}`structureSheafMap` applied to φ, hφ,
+  hI and hJ is continuous on every open for both
+  {forward (full := TauCeti.FormalScheme.Spf.sectionsTopology)}`sectionsTopology` and
+  {forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology)}`quotientSectionsTopology`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, §3.8 (3.8.1–3.8.2)
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, §3.8 (3.8.1–3.8.2)
   and Ch. I, §10.1 (10.1.1–10.1.4).
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY).
 -/
@@ -112,30 +145,33 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 section SectionsTopology
 
-/-- On an open `U` of `Spf A`, `sectionsTopology hI U` is the initial topology on
-`Γ(U, O_{Spf A})` induced by the projections `Γ(U, O_{Spf A}) → Γ(U, O_{I ^ (n + 1)})` into the
-discrete section rings of the thickenings. On quasi-compact opens this agrees with the sheaf
-topology `quotientSectionsTopology` (`quotientSectionsTopology_qc`; EGA I, Ch. I, 10.1.2). -/
+/-- On an open {lean}`U` of $`\operatorname{Spf} A`, {lean}`sectionsTopology hI U` is the initial
+topology on $`\Gamma(U, O_{\operatorname{Spf} A})` induced by the projections
+$`\Gamma(U, O_{\operatorname{Spf} A}) \to \Gamma(U, O_{I^{n + 1}})` into the discrete section rings
+of the thickenings. On quasi-compact opens this agrees with the sheaf topology
+{forward}`quotientSectionsTopology` ({forward}`quotientSectionsTopology_qc`; EGA I, Ch. I, 10.1.2).
+-/
 @[instance_reducible]
 noncomputable def sectionsTopology (hI : IsAdic I) (U : Opens (carrier A)) :
     TopologicalSpace ((structureSheaf hI).obj.obj (op U)) :=
   ⨅ n : ℕ, TopologicalSpace.induced ((quotientProjection hI n).hom.app (op U)) ⊥
 
-/-- `sectionsTopology hI U` is the infimum of the pullbacks of the discrete topology `⊥` along the
-projections to the thickenings `O_{I ^ (n + 1)}`. -/
+/-- {lean}`sectionsTopology hI U` is the infimum of the pullbacks of the discrete topology $`\bot`
+along the projections to the thickenings $`O_{I^{n + 1}}`. -/
 theorem sectionsTopology_def (hI : IsAdic I) (U : Opens (carrier A)) :
     sectionsTopology hI U =
       ⨅ n : ℕ, TopologicalSpace.induced ((quotientProjection hI n).hom.app (op U)) ⊥ := by
   rfl
 
-/-- Each projection `Γ(U, O_{Spf A}) → Γ(U, O_{I ^ (n + 1)})` is continuous from
-`sectionsTopology hI U` to the discrete topology. -/
+/-- Each projection $`\Gamma(U, O_{\operatorname{Spf} A}) \to \Gamma(U, O_{I^{n + 1}})` is
+continuous from {lean}`sectionsTopology hI U` to the discrete topology. -/
 theorem continuous_quotientProjection_app (hI : IsAdic I) (U : Opens (carrier A)) (n : ℕ) :
     @Continuous _ _ (sectionsTopology hI U) ⊥ ((quotientProjection hI n).hom.app (op U)) :=
   continuous_iInf_dom (i := n) (continuous_induced_dom (t := ⊥))
 
-/-- For any ideal of definition `K`, the projection `Γ(U, O_{Spf A}) → Γ(U, O_K)` is continuous
-from `sectionsTopology hI U` to the discrete topology. -/
+/-- For any ideal of definition {lean}`K`, the projection
+$`\Gamma(U, O_{\operatorname{Spf} A}) \to \Gamma(U, O_K)` is continuous from
+{lean}`sectionsTopology hI U` to the discrete topology. -/
 theorem continuous_toQuotientSheaf_app (hI : IsAdic I) (hK : IsAdic K) (U : Opens (carrier A)) :
     @Continuous _ _ (sectionsTopology hI U) ⊥ ((toQuotientSheaf hI hK).hom.app (op U)) := by
   obtain ⟨n, hn⟩ := hI.exists_pow_succ_le (by simpa using hK.isOpen_pow 1)
@@ -148,9 +184,10 @@ theorem continuous_toQuotientSheaf_app (hI : IsAdic I) (hK : IsAdic K) (U : Open
   exact @Continuous.comp _ _ _ (sectionsTopology hI U) ⊥ ⊥ _ _ continuous_bot
     (continuous_quotientProjection_app hI U n)
 
-/-- Universal property of `sectionsTopology`: a map into `(Γ(U, O_{Spf A}), sectionsTopology hI U)`
-is continuous if and only if its composites with all thickening projections are continuous into the
-discrete topology. -/
+/-- Universal property of {name}`sectionsTopology`: a map into
+$`\Gamma(U, O_{\operatorname{Spf} A})` equipped with {lean}`sectionsTopology hI U` is continuous if
+and only if its composites with all thickening projections are continuous into the discrete
+topology. -/
 theorem continuous_iff_sectionsTopology {X : Type*} [TopologicalSpace X] (hI : IsAdic I)
     (U : Opens (carrier A)) {g : X → (structureSheaf hI).obj.obj (op U)} :
     @Continuous _ _ _ (sectionsTopology hI U) g ↔
@@ -158,8 +195,9 @@ theorem continuous_iff_sectionsTopology {X : Type*} [TopologicalSpace X] (hI : I
   rw [sectionsTopology, continuous_iInf_rng]
   exact forall_congr' fun _ ↦ continuous_induced_rng (t₂ := ⊥)
 
-/-- The kernels of the projections `Γ(U, O_{Spf A}) → Γ(U, O_{I ^ (n + 1)})` form an antitone
-sequence of ideals of `Γ(U, O_{Spf A})`. -/
+/-- The kernels of the projections
+$`\Gamma(U, O_{\operatorname{Spf} A}) \to \Gamma(U, O_{I^{n + 1}})` form an antitone sequence of
+ideals of $`\Gamma(U, O_{\operatorname{Spf} A})`. -/
 private theorem antitone_ker_quotientProjection (hI : IsAdic I) (U : Opens (carrier A)) :
     Antitone fun n : ℕ ↦ RingHom.ker (((quotientProjection hI n).hom.app (op U)).hom) := by
   intro m n hmn x hx
@@ -171,8 +209,9 @@ private theorem antitone_ker_quotientProjection (hI : IsAdic I) (U : Opens (carr
     (((quotientProjection hI n).hom.app (op U)).hom x) at hcomp
   rw [hcomp, hx, map_zero]
 
-/-- The kernels of the projections `Γ(U, O_{Spf A}) → Γ(U, O_{I ^ (n + 1)})` form a neighbourhood
-basis of `0` in `sectionsTopology hI U`. -/
+/-- The kernels of the projections
+$`\Gamma(U, O_{\operatorname{Spf} A}) \to \Gamma(U, O_{I^{n + 1}})` form a neighbourhood basis of
+$`0` in {lean}`sectionsTopology hI U`. -/
 theorem sectionsTopology_hasBasis_nhds_zero (hI : IsAdic I) (U : Opens (carrier A)) :
     (@nhds _ (sectionsTopology hI U) 0).HasBasis (fun _ : ℕ ↦ True) fun n ↦
       (RingHom.ker (((quotientProjection hI n).hom.app (op U)).hom) : Set _) := by
@@ -192,7 +231,8 @@ theorem sectionsTopology_hasBasis_nhds_zero (hI : IsAdic I) (U : Opens (carrier 
     exact SetLike.coe_subset_coe.mpr (antitone_ker_quotientProjection hI U h)
   exact Filter.hasBasis_iInf_principal hant.directed_ge
 
-/-- On every open `U`, `sectionsTopology hI U` makes `Γ(U, O_{Spf A})` a topological ring. -/
+/-- On every open {lean}`U`, {lean}`sectionsTopology hI U` makes
+$`\Gamma(U, O_{\operatorname{Spf} A})` a topological ring. -/
 theorem sectionsTopology_isTopologicalRing (hI : IsAdic I) (U : Opens (carrier A)) :
     @IsTopologicalRing ((structureSheaf hI).obj.obj (op U)) (sectionsTopology hI U) _ := by
   refine TauCeti.isTopologicalRing_iInf fun n ↦ ?_
@@ -200,7 +240,8 @@ theorem sectionsTopology_isTopologicalRing (hI : IsAdic I) (U : Opens (carrier A
   have := discreteTopology_bot ((quotientSheaf (is_ideal_adic_pow hI n.succ_pos)).obj.obj (op U))
   exact TauCeti.isTopologicalRing_induced (((quotientProjection hI n).hom.app (op U)).hom)
 
-/-- On every open `U`, `sectionsTopology hI U` is a linear topology on `Γ(U, O_{Spf A})`. -/
+/-- On every open {lean}`U`, {lean}`sectionsTopology hI U` is a linear topology on
+$`\Gamma(U, O_{\operatorname{Spf} A})`. -/
 theorem sectionsTopology_isLinearTopology (hI : IsAdic I) (U : Opens (carrier A)) :
     @IsLinearTopology ((structureSheaf hI).obj.obj (op U))
       ((structureSheaf hI).obj.obj (op U)) _ _ _ (sectionsTopology hI U) := by
@@ -208,7 +249,7 @@ theorem sectionsTopology_isLinearTopology (hI : IsAdic I) (U : Opens (carrier A)
   have := sectionsTopology_isTopologicalRing hI U
   exact IsLinearTopology.mk_of_hasBasis _ (sectionsTopology_hasBasis_nhds_zero hI U)
 
-/-- On every open `U`, `sectionsTopology hI U` is Hausdorff. -/
+/-- On every open {lean}`U`, {lean}`sectionsTopology hI U` is Hausdorff. -/
 theorem sectionsTopology_t2Space (hI : IsAdic I) (U : Opens (carrier A)) :
     @T2Space ((structureSheaf hI).obj.obj (op U)) (sectionsTopology hI U) := by
   let _ := sectionsTopology hI U
@@ -222,8 +263,8 @@ theorem sectionsTopology_t2Space (hI : IsAdic I) (U : Opens (carrier A)) :
   have := discreteTopology_bot ((quotientSheaf (is_ideal_adic_pow hI n.succ_pos)).obj.obj (op U))
   exact separated_by_continuous (continuous_quotientProjection_app hI U n) hn
 
-/-- On every open `U`, `Γ(U, O_{Spf A})` is complete for every additive uniformity inducing
-`sectionsTopology hI U`. -/
+/-- On every open {lean}`U`, $`\Gamma(U, O_{\operatorname{Spf} A})` is complete for every additive
+uniformity inducing {lean}`sectionsTopology hI U`. -/
 theorem sectionsTopology_completeSpace (hI : IsAdic I) (U : Opens (carrier A))
     [u : UniformSpace ((structureSheaf hI).obj.obj (op U))]
     [@IsUniformAddGroup ((structureSheaf hI).obj.obj (op U)) u _]
@@ -260,7 +301,7 @@ theorem sectionsTopology_completeSpace (hI : IsAdic I) (U : Opens (carrier A))
     continuous_of_discreteTopology.comp (continuous_apply n)
   exact isClosed_eq hc1 (continuous_apply m)
 
-/-- Restriction maps of `O_{Spf A}` are continuous for `sectionsTopology`. -/
+/-- Restriction maps of $`O_{\operatorname{Spf} A}` are continuous for {name}`sectionsTopology`. -/
 theorem sectionsTopology_restrict (hI : IsAdic I) {U V : Opens (carrier A)} (h : V ≤ U) :
     @Continuous _ _ (sectionsTopology hI U) (sectionsTopology hI V)
       ((structureSheaf hI).obj.map (homOfLE h).op) := by
@@ -277,8 +318,9 @@ theorem sectionsTopology_restrict (hI : IsAdic I) {U V : Opens (carrier A)} (h :
   exact @Continuous.comp _ _ _ (sectionsTopology hI U) ⊥ ⊥ _ _ continuous_bot
     (continuous_quotientProjection_app hI U n)
 
-/-- For two ideals of definition `I` and `J`, the comparison map `(structureSheafIso hI hJ).hom`
-is continuous for `sectionsTopology` over every open `U`. -/
+/-- For two ideals of definition {lean}`I` and {lean}`J`, the comparison map
+{lean}`(structureSheafIso hI hJ).hom` is continuous for {name}`sectionsTopology` over every open
+{lean}`U`. -/
 theorem continuous_structureSheafIso_sectionsTopology (hI : IsAdic I) (hJ : IsAdic J)
     (U : Opens (carrier A)) :
     @Continuous _ _ (sectionsTopology hI U) (sectionsTopology hJ U)
@@ -310,8 +352,8 @@ private theorem isHomeomorph_structureSheafIso_of_continuous (hI : IsAdic I) (hJ
       structureSheafIso_inv] using hJI
   exact (Homeomorph.mk isoU.commRingCatIsoToRingEquiv.toEquiv hIJ hJI').isHomeomorph
 
-/-- For two ideals of definition `I` and `J`, `(structureSheafIso hI hJ).hom` is a homeomorphism
-on sections over every open `U` equipped with `sectionsTopology`. -/
+/-- For two ideals of definition {lean}`I` and {lean}`J`, {lean}`(structureSheafIso hI hJ).hom` is a
+homeomorphism on sections over every open {lean}`U` equipped with {name}`sectionsTopology`. -/
 theorem isHomeomorph_structureSheafIso_sectionsTopology (hI : IsAdic I) (hJ : IsAdic J)
     (U : Opens (carrier A)) :
     @IsHomeomorph _ _ (sectionsTopology hI U) (sectionsTopology hJ U)
@@ -320,8 +362,8 @@ theorem isHomeomorph_structureSheafIso_sectionsTopology (hI : IsAdic I) (hJ : Is
     (continuous_structureSheafIso_sectionsTopology hI hJ U)
     (continuous_structureSheafIso_sectionsTopology hJ hI U)
 
-/-- `sectionsTopology` is independent of the choice of ideal of definition: it pulls back across
-`structureSheafIso hI hJ` on every open `U`. -/
+/-- {name}`sectionsTopology` is independent of the choice of ideal of definition: it pulls back
+across {lean}`structureSheafIso hI hJ` on every open {lean}`U`. -/
 theorem sectionsTopology_independent (hI : IsAdic I) (hJ : IsAdic J) (U : Opens (carrier A)) :
     sectionsTopology hI U =
       TopologicalSpace.induced ((structureSheafIso hI hJ).hom.hom.app (op U))
@@ -330,8 +372,8 @@ theorem sectionsTopology_independent (hI : IsAdic I) (hJ : IsAdic J) (U : Opens 
   let _ := sectionsTopology hJ U
   exact (isHomeomorph_structureSheafIso_sectionsTopology hI hJ U).isInducing.eq_induced
 
-/-- When the zero ideal defines the topology of `A` (that is, `A` is discrete),
-`sectionsTopology` is the discrete topology on every open `U`. -/
+/-- When the zero ideal defines the topology of {lean}`A` (that is, {lean}`A` is discrete),
+{name}`sectionsTopology` is the discrete topology on every open {lean}`U`. -/
 theorem sectionsTopology_eq_bot_of_isAdic_bot (hI : IsAdic (⊥ : Ideal A)) (U : Opens (carrier A)) :
     sectionsTopology hI U = ⊥ := by
   refine eq_bot_iff.mpr ((iInf_le _ 0).trans ?_)
@@ -351,14 +393,14 @@ theorem sectionsTopology_eq_bot_of_isAdic_bot (hI : IsAdic (⊥ : Ideal A)) (U :
     exact congrArg ((quotientTransition _ _ heq.ge).hom.app (op U)) hst
   exact (TauCeti.induced_bot_of_injective hinj).le
 
-/-- When the zero ideal defines the topology of `A`, `sectionsTopology` is discrete on every open
-`U`. -/
+/-- When the zero ideal defines the topology of {lean}`A`, {name}`sectionsTopology` is discrete on
+every open {lean}`U`. -/
 theorem discreteTopology_sectionsTopology_of_isAdic_bot (hI : IsAdic (⊥ : Ideal A))
     (U : Opens (carrier A)) :
     @DiscreteTopology ((structureSheaf hI).obj.obj (op U)) (sectionsTopology hI U) :=
   @DiscreteTopology.mk _ (sectionsTopology hI U) (sectionsTopology_eq_bot_of_isAdic_bot hI U)
 
-/-- Over the empty open `⊥`, `sectionsTopology` is `⊥` (discrete). -/
+/-- Over the empty open $`\bot`, {name}`sectionsTopology` is $`\bot` (discrete). -/
 @[simp]
 theorem sectionsTopology_bot (hI : IsAdic I) :
     sectionsTopology hI (⊥ : Opens (carrier A)) = ⊥ := by
@@ -369,10 +411,12 @@ end SectionsTopology
 
 section QuotientSectionsTopology
 
-/-- On an arbitrary open `U` of `Spf A`, `quotientSectionsTopology hI U` is the sheaf topology on
-`Γ(U, O_{Spf A})` (EGA I, Ch. 0, 3.8.1; Ch. I, 10.1.1): the initial topology for the restriction
-maps `Γ(U, O_{Spf A}) → Γ(D(f), O_{Spf A})` over all basic open sets `D(f) ⊆ U`, where each
-`Γ(D(f), O_{Spf A})` carries `sectionsTopology`. -/
+/-- On an arbitrary open {lean}`U` of $`\operatorname{Spf} A`, {lean}`quotientSectionsTopology hI U`
+is the sheaf topology on $`\Gamma(U, O_{\operatorname{Spf} A})` (EGA I, Ch. 0, 3.8.1; Ch. I,
+10.1.1): the initial topology for the restriction maps
+$`\Gamma(U, O_{\operatorname{Spf} A}) \to \Gamma(D(f), O_{\operatorname{Spf} A})` over all basic
+open sets $`D(f) \subseteq U`, where each $`\Gamma(D(f), O_{\operatorname{Spf} A})` carries
+{name}`sectionsTopology`. -/
 @[instance_reducible]
 noncomputable def quotientSectionsTopology (hI : IsAdic I) (U : Opens (carrier A)) :
     TopologicalSpace ((structureSheaf hI).obj.obj (op U)) :=
@@ -380,8 +424,8 @@ noncomputable def quotientSectionsTopology (hI : IsAdic I) (U : Opens (carrier A
     TopologicalSpace.induced ((structureSheaf hI).obj.map (homOfLE hf).op)
       (sectionsTopology hI (basicOpen f))
 
-/-- `quotientSectionsTopology hI U` is the infimum over all basic opens `D(f) ⊆ U` of the pullbacks
-of `sectionsTopology hI (basicOpen f)` along restriction. -/
+/-- {lean}`quotientSectionsTopology hI U` is the infimum over all basic opens $`D(f) \subseteq U` of
+the pullbacks of {lean}`sectionsTopology hI` on {name}`basicOpen` $`f` along restriction. -/
 theorem quotientSectionsTopology_def (hI : IsAdic I) (U : Opens (carrier A)) :
     quotientSectionsTopology hI U =
       ⨅ (f : A) (hf : basicOpen f ≤ U),
@@ -389,17 +433,17 @@ theorem quotientSectionsTopology_def (hI : IsAdic I) (U : Opens (carrier A)) :
           (sectionsTopology hI (basicOpen f)) := by
   rfl
 
-/-- On every open `U`, `sectionsTopology hI U` is finer than or equal to
-`quotientSectionsTopology hI U`. -/
+/-- On every open {lean}`U`, the topology {name}`sectionsTopology` on its sections is finer
+than or equal to {name}`quotientSectionsTopology`. -/
 theorem sectionsTopology_le_quotientSectionsTopology (hI : IsAdic I) (U : Opens (carrier A)) :
     sectionsTopology hI U ≤ quotientSectionsTopology hI U :=
   le_iInf₂ fun f hf ↦
     (continuous_iff_le_induced (t₁ := sectionsTopology hI U)
       (t₂ := sectionsTopology hI (basicOpen f))).mp (sectionsTopology_restrict hI hf)
 
-/-- Core compactness lemma: if a quasi-compact open `U` of `Spf A` is covered by basic opens
-`D(g) ⊆ U` with `g ∈ S`, then `sectionsTopology hI U` is the initial topology induced by the
-restrictions to those `D(g)`. -/
+/-- Core compactness lemma: if a quasi-compact open {lean}`U` of $`\operatorname{Spf} A` is covered
+by basic opens $`D(g) \subseteq U` with $`g \in S`, then {lean}`sectionsTopology hI U` is the
+initial topology induced by the restrictions to those $`D(g)`. -/
 private theorem sectionsTopology_eq_iInf_of_isCompact_cover (hI : IsAdic I)
     {U : Opens (carrier A)} (hU : IsCompact (U : Set (carrier A))) {S : Set A}
     (hS_le : ∀ g ∈ S, basicOpen g ≤ U)
@@ -456,8 +500,8 @@ private theorem sectionsTopology_eq_iInf_of_isCompact_cover (hI : IsAdic I)
   obtain ⟨g, hgF, hpg⟩ := Set.mem_iUnion₂.mp (hFcov hp)
   exact Opens.mem_iSup.mpr ⟨⟨g, hgF⟩, hpg⟩
 
-/-- On a quasi-compact open `U` of `Spf A`, `quotientSectionsTopology` agrees with
-`sectionsTopology`. -/
+/-- On a quasi-compact open {lean}`U` of $`\operatorname{Spf} A`, {name}`quotientSectionsTopology`
+agrees with {name}`sectionsTopology`. -/
 theorem quotientSectionsTopology_eq_of_isCompact (hI : IsAdic I) {U : Opens (carrier A)}
     (hU : IsCompact (U : Set (carrier A))) :
     quotientSectionsTopology hI U = sectionsTopology hI U := by
@@ -467,33 +511,37 @@ theorem quotientSectionsTopology_eq_of_isCompact (hI : IsAdic I) {U : Opens (car
   obtain ⟨f, hpf, hfU⟩ := exists_basicOpen_le hp
   exact Set.mem_iUnion₂.mpr ⟨f, hfU, hpf⟩
 
-/-- On a quasi-compact open `U` of `Spf A` (`[CompactSpace U]`), `quotientSectionsTopology` agrees
-with `sectionsTopology` (EGA I, Ch. 0, 3.8.1; Ch. I, 10.1.2). -/
+/-- On a quasi-compact open {lean}`U` of $`\operatorname{Spf} A` ({lean}`[CompactSpace U]`),
+{name}`quotientSectionsTopology` agrees with {name}`sectionsTopology` (EGA I, Ch. 0, 3.8.1; Ch. I,
+10.1.2). -/
 theorem quotientSectionsTopology_qc (hI : IsAdic I) (U : Opens (carrier A)) [CompactSpace U] :
     quotientSectionsTopology hI U = sectionsTopology hI U :=
   quotientSectionsTopology_eq_of_isCompact hI (isCompact_iff_compactSpace.mpr inferInstance)
 
-/-- On every basic open `D(f)`, `quotientSectionsTopology` equals `sectionsTopology`. -/
+/-- On every basic open $`D(f)`, {name}`quotientSectionsTopology` equals {name}`sectionsTopology`.
+-/
 @[simp]
 theorem quotientSectionsTopology_basicOpen (hI : IsAdic I) (f : A) :
     quotientSectionsTopology hI (basicOpen f) = sectionsTopology hI (basicOpen f) :=
   quotientSectionsTopology_eq_of_isCompact hI (isCompact_basicOpen hI f)
 
-/-- On `⊤ : Opens (carrier A)`, `quotientSectionsTopology` equals `sectionsTopology`. -/
+/-- On {lean}`⊤ : Opens (carrier A)`, {name}`quotientSectionsTopology` equals
+{name}`sectionsTopology`. -/
 @[simp]
 theorem quotientSectionsTopology_top (hI : IsAdic I) :
     quotientSectionsTopology hI ⊤ = sectionsTopology hI ⊤ := by
   rw [← basicOpen_one, quotientSectionsTopology_basicOpen]
 
-/-- Over the empty open `⊥`, `quotientSectionsTopology` is `⊥` (discrete). -/
+/-- Over the empty open $`\bot`, {name}`quotientSectionsTopology` is $`\bot` (discrete). -/
 @[simp]
 theorem quotientSectionsTopology_bot (hI : IsAdic I) :
     quotientSectionsTopology hI (⊥ : Opens (carrier A)) = ⊥ := by
   rw [← basicOpen_zero, quotientSectionsTopology_basicOpen, basicOpen_zero, sectionsTopology_bot]
 
-/-- Universal property of `quotientSectionsTopology`: a map into `Γ(U, O_{Spf A})` is continuous
-for `quotientSectionsTopology hI U` if and only if its composites with the restrictions to all
-basic opens `D(f) ⊆ U` are continuous into `sectionsTopology hI (basicOpen f)`. -/
+/-- Universal property of {name}`quotientSectionsTopology`: a map into
+$`\Gamma(U, O_{\operatorname{Spf} A})` is continuous for {lean}`quotientSectionsTopology hI U` if
+and only if its composites with the restrictions to all basic opens $`D(f) \subseteq U` are
+continuous into {lean}`sectionsTopology hI` on {name}`basicOpen` $`f`. -/
 theorem continuous_iff_quotientSectionsTopology {X : Type*} [TopologicalSpace X] (hI : IsAdic I)
     (U : Opens (carrier A)) {g : X → (structureSheaf hI).obj.obj (op U)} :
     @Continuous _ _ _ (quotientSectionsTopology hI U) g ↔
@@ -506,8 +554,8 @@ theorem continuous_iff_quotientSectionsTopology {X : Type*} [TopologicalSpace X]
   exact forall_congr' fun hf ↦
     continuous_induced_rng (t₂ := sectionsTopology hI (basicOpen f))
 
-/-- Restriction maps of `O_{Spf A}` between arbitrary opens are continuous for
-`quotientSectionsTopology`. -/
+/-- Restriction maps of $`O_{\operatorname{Spf} A}` between arbitrary opens are continuous for
+{name}`quotientSectionsTopology`. -/
 theorem quotientSectionsTopology_restrict (hI : IsAdic I) {U V : Opens (carrier A)} (h : V ≤ U) :
     @Continuous _ _ (quotientSectionsTopology hI U) (quotientSectionsTopology hI V)
       ((structureSheaf hI).obj.map (homOfLE h).op) := by
@@ -524,16 +572,16 @@ theorem quotientSectionsTopology_restrict (hI : IsAdic I) {U V : Opens (carrier 
   exact continuous_iInf_dom (i := f) <| continuous_iInf_dom (i := hf.trans h) <|
     continuous_induced_dom (t := sectionsTopology hI (basicOpen f))
 
-/-- Restriction from an open `U` equipped with `quotientSectionsTopology` to a basic open
-`D(f) ⊆ U` equipped with `sectionsTopology` is continuous. -/
+/-- Restriction from an open {lean}`U` equipped with {name}`quotientSectionsTopology` to a basic
+open $`D(f) \subseteq U` equipped with {name}`sectionsTopology` is continuous. -/
 theorem continuous_restrict_basicOpen_sectionsTopology (hI : IsAdic I) {U : Opens (carrier A)}
     {f : A} (hf : basicOpen f ≤ U) :
     @Continuous _ _ (quotientSectionsTopology hI U) (sectionsTopology hI (basicOpen f))
       ((structureSheaf hI).obj.map (homOfLE hf).op) :=
   quotientSectionsTopology_basicOpen hI f ▸ quotientSectionsTopology_restrict hI hf
 
-/-- On every open `U`, `quotientSectionsTopology hI U` makes `Γ(U, O_{Spf A})` a topological
-ring. -/
+/-- On every open {lean}`U`, {lean}`quotientSectionsTopology hI U` makes
+$`\Gamma(U, O_{\operatorname{Spf} A})` a topological ring. -/
 theorem quotientSectionsTopology_isTopologicalRing (hI : IsAdic I) (U : Opens (carrier A)) :
     @IsTopologicalRing ((structureSheaf hI).obj.obj (op U)) (quotientSectionsTopology hI U) _ := by
   refine TauCeti.isTopologicalRing_iInf fun f ↦ TauCeti.isTopologicalRing_iInf fun hf ↦ ?_
@@ -541,9 +589,9 @@ theorem quotientSectionsTopology_isTopologicalRing (hI : IsAdic I) (U : Opens (c
   have := sectionsTopology_isTopologicalRing hI (basicOpen f)
   exact TauCeti.isTopologicalRing_induced (((structureSheaf hI).obj.map (homOfLE hf).op).hom)
 
-/-- On every open `U`, `quotientSectionsTopology hI U` is a linear topology on
-`Γ(U, O_{Spf A})`: finite intersections of preimages of thickening kernels on basic opens form a
-neighbourhood basis of `0` consisting of ideals. -/
+/-- On every open {lean}`U`, {lean}`quotientSectionsTopology hI U` is a linear topology on
+$`\Gamma(U, O_{\operatorname{Spf} A})`: finite intersections of preimages of thickening kernels on
+basic opens form a neighbourhood basis of $`0` consisting of ideals. -/
 theorem quotientSectionsTopology_isLinearTopology (hI : IsAdic I) (U : Opens (carrier A)) :
     @IsLinearTopology ((structureSheaf hI).obj.obj (op U))
       ((structureSheaf hI).obj.obj (op U)) _ _ _ (quotientSectionsTopology hI U) := by
@@ -581,7 +629,7 @@ theorem quotientSectionsTopology_isLinearTopology (hI : IsAdic I) (U : Opens (ca
     simp
   exact IsLinearTopology.mk_of_hasBasis _ hnhds
 
-/-- On every open `U`, `quotientSectionsTopology hI U` is Hausdorff. -/
+/-- On every open {lean}`U`, {lean}`quotientSectionsTopology hI U` is Hausdorff. -/
 theorem quotientSectionsTopology_t2Space (hI : IsAdic I) (U : Opens (carrier A)) :
     @T2Space ((structureSheaf hI).obj.obj (op U)) (quotientSectionsTopology hI U) := by
   let _ := quotientSectionsTopology hI U
@@ -674,9 +722,10 @@ private theorem quotientSectionsTopology_isClosed_range_pi {ι : Type*} (hI : Is
       (continuous_apply j)
   exact isClosed_eq hc1 hc2
 
-/-- For any open cover `U = ⋃ i, V i` of an open `U` of `Spf A`, the product of restriction maps
-`Γ(U, O_{Spf A}) → ∏ i, Γ(V i, O_{Spf A})` is a closed topological embedding for
-`quotientSectionsTopology` (EGA I, Ch. 0, 3.8.1). -/
+/-- For any open cover $`U = \bigcup i, V i` of an open {lean}`U` of $`\operatorname{Spf} A`, the
+product of restriction maps
+$`\Gamma(U, O_{\operatorname{Spf} A}) \to \prod_i \Gamma(V_i, O_{\operatorname{Spf} A})` is a closed
+topological embedding for {name}`quotientSectionsTopology` (EGA I, Ch. 0, 3.8.1). -/
 theorem quotientSectionsTopology_glue {ι : Type*} (hI : IsAdic I) {U : Opens (carrier A)}
     {V : ι → Opens (carrier A)} (hV : ∀ i, V i ≤ U) (hcov : U ≤ ⨆ i, V i) :
     @Topology.IsClosedEmbedding ((structureSheaf hI).obj.obj (op U))
@@ -692,8 +741,8 @@ theorem quotientSectionsTopology_glue {ι : Type*} (hI : IsAdic I) {U : Opens (c
       (congrFun hst)⟩,
     quotientSectionsTopology_isClosed_range_pi hI hV hcov⟩
 
-/-- On every open `U`, `Γ(U, O_{Spf A})` is complete for every additive uniformity inducing
-`quotientSectionsTopology hI U`. -/
+/-- On every open {lean}`U`, $`\Gamma(U, O_{\operatorname{Spf} A})` is complete for every additive
+uniformity inducing {lean}`quotientSectionsTopology hI U`. -/
 theorem quotientSectionsTopology_completeSpace (hI : IsAdic I) (U : Opens (carrier A))
     [u : UniformSpace ((structureSheaf hI).obj.obj (op U))]
     [@IsUniformAddGroup ((structureSheaf hI).obj.obj (op U)) u _]
@@ -722,8 +771,8 @@ theorem quotientSectionsTopology_completeSpace (hI : IsAdic I) (U : Opens (carri
   have huind : IsUniformInducing Φ := AddMonoidHom.isUniformInducing_of_isInducing hind
   exact huind.completeSpace hcl.isComplete
 
-/-- For two ideals of definition `I` and `J`, `(structureSheafIso hI hJ).hom` is continuous on
-sections over every open `U` equipped with `quotientSectionsTopology`. -/
+/-- For two ideals of definition {lean}`I` and {lean}`J`, {lean}`(structureSheafIso hI hJ).hom` is
+continuous on sections over every open {lean}`U` equipped with {name}`quotientSectionsTopology`. -/
 theorem continuous_structureSheafIso (hI : IsAdic I) (hJ : IsAdic J) (U : Opens (carrier A)) :
     @Continuous _ _ (quotientSectionsTopology hI U) (quotientSectionsTopology hJ U)
       ((structureSheafIso hI hJ).hom.hom.app (op U)) := by
@@ -744,16 +793,17 @@ theorem continuous_structureSheafIso (hI : IsAdic I) (hJ : IsAdic J) (U : Opens 
   exact (continuous_structureSheafIso_sectionsTopology hI hJ (basicOpen f)).comp
     (continuous_restrict_basicOpen_sectionsTopology hI hf)
 
-/-- For two ideals of definition `I` and `J`, `(structureSheafIso hI hJ).hom` is a homeomorphism
-on sections over every open `U` equipped with `quotientSectionsTopology`. -/
+/-- For two ideals of definition {lean}`I` and {lean}`J`, {lean}`(structureSheafIso hI hJ).hom` is a
+homeomorphism on sections over every open {lean}`U` equipped with {name}`quotientSectionsTopology`.
+-/
 theorem isHomeomorph_structureSheafIso (hI : IsAdic I) (hJ : IsAdic J) (U : Opens (carrier A)) :
     @IsHomeomorph _ _ (quotientSectionsTopology hI U) (quotientSectionsTopology hJ U)
       ((structureSheafIso hI hJ).hom.hom.app (op U)) :=
   isHomeomorph_structureSheafIso_of_continuous hI hJ U
     (continuous_structureSheafIso hI hJ U) (continuous_structureSheafIso hJ hI U)
 
-/-- `quotientSectionsTopology` is independent of the choice of ideal of definition: it pulls back
-across `structureSheafIso hI hJ` on every open `U`. -/
+/-- {name}`quotientSectionsTopology` is independent of the choice of ideal of definition: it pulls
+back across {lean}`structureSheafIso hI hJ` on every open {lean}`U`. -/
 theorem quotientSectionsTopology_independent (hI : IsAdic I) (hJ : IsAdic J)
     (U : Opens (carrier A)) :
     quotientSectionsTopology hI U =
@@ -763,9 +813,10 @@ theorem quotientSectionsTopology_independent (hI : IsAdic I) (hJ : IsAdic J)
   let _ := quotientSectionsTopology hJ U
   exact (isHomeomorph_structureSheafIso hI hJ U).isInducing.eq_induced
 
-/-- For a continuous ring homomorphism `φ : A →+* B` and arbitrary ideals of definition `I` of `A`
-and `J` of `B`, the structure-sheaf map `(structureSheafMap φ hφ hI hJ).hom.app (op U)` is
-continuous for `sectionsTopology` over every open `U`. -/
+/-- For a continuous ring homomorphism {lean}`φ : A →+* B` and arbitrary ideals of definition
+{lean}`I` of {lean}`A` and {lean}`J` of {lean}`B`, the structure-sheaf map
+{lean}`(structureSheafMap φ hφ hI hJ).hom.app (op U)` is continuous for {name}`sectionsTopology`
+over every open {lean}`U`. -/
 theorem continuous_structureSheafMap_sectionsTopology {B : Type u} [CommRing B]
     [TopologicalSpace B] [IsTopologicalRing B] {J : Ideal B}
     (φ : A →+* B) (hφ : Continuous φ) (hI : IsAdic I) (hJ : IsAdic J)
@@ -784,9 +835,10 @@ theorem continuous_structureSheafMap_sectionsTopology {B : Type u} [CommRing B]
       (ConcreteCategory.congr_hom (congrArg (·.hom.app (op U))
         (structureSheafMap_comp_quotientProjection φ hφ hI hJ _ n hm)) x).symm
 
-/-- For a continuous ring homomorphism `φ : A →+* B` and arbitrary ideals of definition `I` of `A`
-and `J` of `B`, the structure-sheaf map `(structureSheafMap φ hφ hI hJ).hom.app (op U)` is
-continuous for `quotientSectionsTopology` over every open `U` (EGA I, Ch. I, 10.2.2). -/
+/-- For a continuous ring homomorphism {lean}`φ : A →+* B` and arbitrary ideals of definition
+{lean}`I` of {lean}`A` and {lean}`J` of {lean}`B`, the structure-sheaf map
+{lean}`(structureSheafMap φ hφ hI hJ).hom.app (op U)` is continuous for
+{name}`quotientSectionsTopology` over every open {lean}`U` (EGA I, Ch. I, 10.2.2). -/
 theorem continuous_structureSheafMap_quotientSectionsTopology {B : Type u} [CommRing B]
     [TopologicalSpace B] [IsTopologicalRing B] {J : Ideal B}
     (φ : A →+* B) (hφ : Continuous φ) (hI : IsAdic I) (hJ : IsAdic J)
@@ -835,10 +887,11 @@ end QuotientSectionsTopology
 
 section Identifications
 
-/-- If a `CommRingCat` isomorphism `iso : Γ(U, O_{Spf A}) ≅ R` intertwines each thickening
-projection with a map `q n : R → Q n` via an injection `ψ n` into a discrete quotient, and `tR` is
-the initial topology of the `q n`, then `iso.hom` is a homeomorphism from `sectionsTopology hI U`
-onto `tR`. -/
+/-- If a {name}`CommRingCat` isomorphism
+$`\mathrm{iso} : \Gamma(U, O_{\operatorname{Spf} A}) \cong R` intertwines each thickening projection
+with a map $`q n : R \to Q n` via an injection $`\psi n` into a discrete quotient, and {lean}`tR` is
+the initial topology of the $`q n`, then {lean}`iso.hom` is a homeomorphism from
+{lean}`sectionsTopology hI U` onto {lean}`tR`. -/
 private theorem isHomeomorph_sectionsTopology_of_eq_iInf_induced {R : Type u} [CommRing R]
     (hI : IsAdic I) (U : Opens (carrier A))
     (iso : (structureSheaf hI).obj.obj (op U) ≅ CommRingCat.of R)
@@ -858,8 +911,9 @@ private theorem isHomeomorph_sectionsTopology_of_eq_iInf_induced {R : Type u} [C
   let _ : TopologicalSpace R := tR
   exact (e.toHomeomorphOfIsInducing ⟨htop⟩).isHomeomorph
 
-/-- If `A` is `I`-adically complete, `globalSectionsIso hI` is a homeomorphism from
-`(Γ(⊤, O_{Spf A}), quotientSectionsTopology hI ⊤)` onto `A` (EGA I, Ch. I, 10.1.3). -/
+/-- If {lean}`A` is {lean}`I`-adically complete, {lean}`globalSectionsIso hI` is a homeomorphism
+from $`\Gamma(\top, O_{\operatorname{Spf} A})` with {lean}`quotientSectionsTopology hI ⊤` onto
+{lean}`A` (EGA I, Ch. I, 10.1.3). -/
 theorem isHomeomorph_globalSectionsIso [IsAdicComplete I A] (hI : IsAdic I) :
     @IsHomeomorph _ _ (quotientSectionsTopology hI ⊤) ‹TopologicalSpace A›
       ((globalSectionsIso hI).hom) := by
@@ -876,8 +930,9 @@ theorem isHomeomorph_globalSectionsIso [IsAdicComplete I A] (hI : IsAdic I) :
   ext s
   exact congrArg (fun φ ↦ φ s) hhom
 
-/-- `topSectionsIso A` is a homeomorphism from `(Γ(⊤, O_{Spf A}), quotientSectionsTopology _ ⊤)`
-onto `A` (EGA I, Ch. I, 10.1.3). -/
+/-- {lean}`topSectionsIso A` is a homeomorphism from $`\Gamma(\top, O_{\operatorname{Spf} A})` with
+{lean}`quotientSectionsTopology (IsAdicRing.ideal_spec A).2.1 ⊤` onto {lean}`A` (EGA I, Ch. I,
+10.1.3). -/
 theorem isHomeomorph_topSectionsIso (A : Type u) [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsAdicRing A] :
     @IsHomeomorph _ _ (quotientSectionsTopology (IsAdicRing.ideal_spec A).2.1 ⊤)
@@ -886,9 +941,11 @@ theorem isHomeomorph_topSectionsIso (A : Type u) [CommRing A] [TopologicalSpace 
   rw [topSectionsIso_def A]
   exact isHomeomorph_globalSectionsIso (IsAdicRing.ideal_spec A).2.1
 
-/-- For a finitely generated ideal of definition `I`, `basicOpenSectionsAdicCompletionIso hI f` is
-a homeomorphism from `(Γ(D(f), O_{Spf A}), quotientSectionsTopology hI (basicOpen f))` onto
-`AdicCompletion (I A_f) A_f` equipped with the adic topology of the extended ideal. -/
+/-- For a finitely generated ideal of definition {lean}`I`,
+{lean}`basicOpenSectionsAdicCompletionIso hI f` is a homeomorphism from
+$`\Gamma(D(f), O_{\operatorname{Spf} A})` with {lean}`quotientSectionsTopology hI (basicOpen f)`
+onto {name}`AdicCompletion` of $`A_f` at the ideal $`I A_f` equipped with the adic topology of the
+extended ideal. -/
 theorem isHomeomorph_basicOpenSectionsAdicCompletionIso (hI : IsAdic I) (hIfg : I.FG) (f : A) :
     @IsHomeomorph _ _ (quotientSectionsTopology hI (basicOpen f))
       (((I.map (algebraMap A (Localization.Away f))).map
@@ -909,10 +966,11 @@ theorem isHomeomorph_basicOpenSectionsAdicCompletionIso (hI : IsAdic I) (hIfg : 
   ext s
   exact congrArg (fun φ ↦ φ s) (basicOpenSectionsAdicCompletionIso_hom_comp_evalₐ hI f n)
 
-/-- For an adic ring `A` of finite ideal type and a finitely generated ideal of definition `I`,
-`basicOpenSectionsIso hI hIfg f` is a homeomorphism from
-`(Γ(D(f), O_{Spf A}), quotientSectionsTopology hI (basicOpen f))` onto the completed localisation
-`CompletedAway A f` with its canonical adic topology (EGA I, Ch. I, 10.1.4). -/
+/-- For an adic ring {lean}`A` of finite ideal type and a finitely generated ideal of definition
+{lean}`I`, {lean}`basicOpenSectionsIso hI hIfg f` is a homeomorphism from
+$`\Gamma(D(f), O_{\operatorname{Spf} A})` with {lean}`quotientSectionsTopology hI (basicOpen f)`
+onto the completed localisation $`\operatorname{CompletedAway}(A, f)` with its canonical adic
+topology (EGA I, Ch. I, 10.1.4). -/
 theorem quotientSectionsTopology_basic [IsAdicRing A] (hI : IsAdic I) (hIfg : I.FG) (f : A) :
     @IsHomeomorph _ _ (quotientSectionsTopology hI (basicOpen f)) inferInstance
       ((basicOpenSectionsIso hI hIfg f).hom) := by
@@ -938,9 +996,10 @@ theorem quotientSectionsTopology_basic [IsAdicRing A] (hI : IsAdic I) (hIfg : I.
   rw [hfun]
   exact hsymm.comp h1
 
-/-- For an adic ring `A` and two finitely generated ideals of definition `I` and `J`, the
-ideal-independence isomorphism `structureSheafIso hI hJ` commutes on every basic open `D(f)` with
-the identifications `basicOpenSectionsIso` of sections with `CompletedAway A f`. -/
+/-- For an adic ring {lean}`A` and two finitely generated ideals of definition {lean}`I` and
+{lean}`J`, the ideal-independence isomorphism {lean}`structureSheafIso hI hJ` commutes on every
+basic open $`D(f)` with the identifications {name}`basicOpenSectionsIso` of sections with
+$`\operatorname{CompletedAway}(A, f)`. -/
 @[reassoc (attr := simp)]
 theorem structureSheafIso_hom_app_basicOpen_comp_basicOpenSectionsIso_hom [IsAdicRing A]
     (hI : IsAdic I) (hIfg : I.FG) (hJ : IsAdic J) (hJfg : J.FG) (f : A) :

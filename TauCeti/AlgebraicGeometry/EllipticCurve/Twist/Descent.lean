@@ -10,46 +10,53 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.Twist.Cocycle
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Galois
 import TauCeti.FieldTheory.GaloisCohomology.AdditiveHilbert90
 import TauCeti.FieldTheory.GaloisCohomology.Hilbert90
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective descent for Weierstrass equations
 
-Let `L/K` be a Galois extension, finite or infinite, with group `G = Gal(L/K)` acting on the
-changes of variables `(u, r, s, t)` over `L` coefficientwise, `C ↦ σ C`. A **cocycle** of changes
-of variables is a locally constant map `f : G → VariableChange L` with
+Let $`L/K` be a Galois extension, finite or infinite, with group $`G = \operatorname{Gal}(L/K)`
+acting on the changes of variables $`(u, r, s, t)` over $`L` coefficientwise, $`C \mapsto \sigma C`.
+A *cocycle* of changes of variables is a locally constant map
+$`f : G \to \operatorname{VariableChange}(L)` with
 
-`f (σ τ) = f σ * σ (f τ)`.
+$`f(\sigma(\tau)) = f(\sigma) \cdot \sigma(f(\tau))`.
 
-This file proves that every such cocycle is a coboundary: `f σ = C * (σ C)⁻¹` for some change of
-variables `C` over `L`. In the language of nonabelian Galois cohomology, `H¹(G, VariableChange L)`
-is trivial. The proof is a dévissage along the coordinates. The scaling `u` of a cocycle is a
-cocycle with values in `Lˣ`, which is a coboundary by Hilbert 90: writing `u σ = σ x / x`,
-twisting `f` by `(x⁻¹, 0, 0, 0)` makes `u ≡ 1`. On the changes with `u = 1` the coordinate `r` is
-additive, so it is a cocycle with values in `L`, a coboundary by the additive Hilbert 90: writing
-`r σ = σ x - x`, a twist by `(1, -x, 0, 0)` makes it vanish. Then `s` and finally `t` are dealt
-with in the same way.
+This file proves that every such cocycle is a coboundary: $`f(\sigma) = C \cdot (\sigma(C))^{-1}`
+for some change of variables $`C` over $`L`. In the language of nonabelian Galois cohomology,
+$`H^1(G, \operatorname{VariableChange}(L))` is trivial. The proof is a dévissage along the
+coordinates. The scaling $`u` of a cocycle is a cocycle with values in $`L^x`, which is a coboundary
+by Hilbert 90: writing $`u \sigma = \sigma x / x`, twisting $`f` by $`(x^{-1}, 0, 0, 0)` makes
+$`u \equiv 1`. On the changes with $`u = 1` the coordinate $`r` is additive, so it is a cocycle with
+values in $`L`, a coboundary by the additive Hilbert 90: writing $`r \sigma = \sigma x - x`, a twist
+by $`(1, -x, 0, 0)` makes it vanish. Then $`s` and finally $`t` are dealt with in the same way.
 
-The consequence is **effective descent** for pointed twists. If `W` is a Weierstrass curve over
-`K` and the cocycle `f` takes values in the automorphisms of `W` over `L`, that is
-`f σ • W = W` over `L`, then writing `f σ = C * (σ C)⁻¹`, the curve `C⁻¹ • W` over `L` is fixed by
-`G`, so it is the base change of a curve `V` over `K`. Thus every continuous cocycle with values
-in `W.AutCoeff L` is the cocycle `σ ↦ C * (σ C)⁻¹` of a trivialisation `C • V = W` of a
-curve `V` over `K` that becomes isomorphic to `W` over `L`. This is the half of the classification
-of pointed twists by `H¹(G, Aut W)` that constructs a twist from a cohomology class.
+The consequence is *effective descent* for pointed twists. If $`W` is a Weierstrass curve over $`K`
+and the cocycle $`f` takes values in the automorphisms of $`W` over $`L`, that is
+$`f \sigma \cdot W = W` over $`L`, then writing $`f(\sigma) = C \cdot (\sigma(C))^{-1}`, the curve
+$`C^{-1} \cdot W` over $`L` is fixed by $`G`, so it is the base change of a curve $`V` over $`K`.
+Thus every continuous cocycle with values in {name}`WeierstrassCurve.AutCoeff` of $`W` over $`L` is
+the cocycle $`\sigma \mapsto C \cdot (\sigma(C))^{-1}` of a trivialisation $`C \cdot V = W` of a
+curve $`V` over $`K` that becomes isomorphic to $`W` over $`L`. This is the half of the
+classification of pointed twists by $`H^1(G, \operatorname{Aut} W)` that constructs a twist from a
+cohomology class.
 
 ## Main results
 
-* `WeierstrassCurve.VariableChange.exists_eq_mul_map_inv`: a locally constant cocycle of changes
-  of variables is a coboundary.
-* `WeierstrassCurve.VariableChange.exists_twistCocycle_eq`: every continuous cocycle of
-  automorphisms of `W` over `L` is the cocycle of a curve over `K` isomorphic to `W` over `L`.
-* `WeierstrassCurve.VariableChange.exists_twistCohomologyClass_eq`: the corresponding statement
-  for every class in `H¹(Gal(L/K), W.AutCoeff L)`.
+* {forward}`WeierstrassCurve.VariableChange.exists_eq_mul_map_inv`: a locally constant cocycle of
+  changes of variables is a coboundary.
+* {forward}`WeierstrassCurve.VariableChange.exists_twistCocycle_eq`: every continuous cocycle of
+  automorphisms of $`W` over $`L` is the cocycle of a curve over $`K` isomorphic to $`W` over $`L`.
+* {forward}`WeierstrassCurve.VariableChange.exists_twistCohomologyClass_eq`: the corresponding
+  statement for every class in $`H^1(\operatorname{Gal}(L/K), \operatorname{AutCoeff}(W, L))`, with
+  coefficients {name}`WeierstrassCurve.AutCoeff` of $`W` over $`L`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], X.2.2 and X.5.
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, III.1.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], X.2.2 and X.5.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, III.1.
 -/
 
 public section
@@ -64,7 +71,8 @@ namespace VariableChange
 
 variable {f : Gal(L/K) → VariableChange L}
 
-/-- Twisting a cocycle `f` by `A`, that is `σ ↦ A⁻¹ * f σ * σ A`, gives a cocycle. -/
+/-- Twisting a cocycle {lean}`f` by {lean}`A`, that is
+{lean}`fun σ => A⁻¹ * f σ * A.map (σ : L →+* L)`, gives a cocycle. -/
 private theorem twist_cocycle (hf : ∀ σ τ, f (σ * τ) = f σ * (f τ).map (σ : L →+* L))
     (A : VariableChange L) (σ τ : Gal(L/K)) :
     A⁻¹ * f (σ * τ) * A.map ((σ * τ : Gal(L/K)) : L →+* L) =
@@ -79,7 +87,8 @@ private theorem isLocallyConstant_twist [Algebra.IsAlgebraic K L] (hc : IsLocall
     IsLocallyConstant fun σ : Gal(L/K) ↦ A⁻¹ * f σ * A.map (σ : L →+* L) :=
   hc.comp₂ A.isLocallyConstant_map_of_isAlgebraic fun X Y ↦ A⁻¹ * X * Y
 
-/-- If the twist of `f` by `A` is the coboundary of `C`, then `f` is the coboundary of `A * C`. -/
+/-- If the twist of {lean}`f` by {lean}`A` is the coboundary of $`C`, then {lean}`f` is the
+coboundary of $`A \cdot C`. -/
 private theorem exists_eq_mul_map_inv_of_twist (A : VariableChange L)
     (h : ∃ C : VariableChange L, ∀ σ : Gal(L/K),
       A⁻¹ * f σ * A.map (σ : L →+* L) = C * (C.map (σ : L →+* L))⁻¹) :
@@ -91,8 +100,8 @@ private theorem exists_eq_mul_map_inv_of_twist (A : VariableChange L)
 
 variable [IsGalois K L]
 
-/-- The last step of the dévissage: a cocycle with `u = 1`, `r = 0` and `s = 0` is a coboundary,
-its coordinate `t` being an additive cocycle. -/
+/-- The last step of the dévissage: a cocycle with $`u = 1`, $`r = 0` and $`s = 0` is a coboundary,
+its coordinate {name}`t` being an additive cocycle. -/
 private theorem exists_eq_mul_map_inv_of_u_r_s
     (hc : IsLocallyConstant f) (hf : ∀ σ τ, f (σ * τ) = f σ * (f τ).map (σ : L →+* L))
     (hu : ∀ σ, (f σ).u = 1) (hr : ∀ σ, (f σ).r = 0) (hs : ∀ σ, (f σ).s = 0) :
@@ -105,8 +114,9 @@ private theorem exists_eq_mul_map_inv_of_u_r_s
   · simp [hs]
   · simp [← hx σ, AlgEquiv.smul_def, neg_add_eq_sub]
 
-/-- The third step of the dévissage: a cocycle with `u = 1` and `r = 0` is a coboundary. Its
-coordinate `s` is an additive cocycle, and twisting by its coboundary makes `s` vanish. -/
+/-- The third step of the dévissage: a cocycle with $`u = 1` and $`r = 0` is a coboundary. Its
+coordinate {name}`s` is an additive cocycle, and twisting by its coboundary makes {name}`s` vanish.
+-/
 private theorem exists_eq_mul_map_inv_of_u_r
     (hc : IsLocallyConstant f) (hf : ∀ σ τ, f (σ * τ) = f σ * (f τ).map (σ : L →+* L))
     (hu : ∀ σ, (f σ).u = 1) (hr : ∀ σ, (f σ).r = 0) :
@@ -121,8 +131,8 @@ private theorem exists_eq_mul_map_inv_of_u_r
   · simp only [mul_def, inv_def, hu, hr, map_u, map_r, map_s, map_t]
     simp [← hx σ, AlgEquiv.smul_def]
 
-/-- The second step of the dévissage: a cocycle with `u = 1` is a coboundary. Its coordinate `r`
-is an additive cocycle, and twisting by its coboundary makes `r` vanish. -/
+/-- The second step of the dévissage: a cocycle with $`u = 1` is a coboundary. Its coordinate
+{name}`r` is an additive cocycle, and twisting by its coboundary makes {name}`r` vanish. -/
 private theorem exists_eq_mul_map_inv_of_u
     (hc : IsLocallyConstant f) (hf : ∀ σ τ, f (σ * τ) = f σ * (f τ).map (σ : L →+* L))
     (hu : ∀ σ, (f σ).u = 1) :
@@ -136,11 +146,12 @@ private theorem exists_eq_mul_map_inv_of_u
   · simp only [mul_def, inv_def, hu, map_u, map_r, map_s, map_t]
     simp [← hx σ, AlgEquiv.smul_def]
 
-/-- **Hilbert 90 for changes of variables.** For a Galois extension `L/K`, finite or infinite,
-every locally constant cocycle `f : Gal(L/K) → VariableChange L`, that is
-`f (σ τ) = f σ * σ (f τ)` with `σ` acting coefficientwise, is a coboundary:
-`f σ = C * (σ C)⁻¹` for some change of variables `C` over `L`. Equivalently, the first nonabelian
-Galois cohomology of the changes of variables over `L` is trivial. -/
+/-- *Hilbert 90 for changes of variables.* For a Galois extension $`L/K`, finite or infinite, every
+locally constant cocycle {lean}`f : Gal(L/K) → VariableChange L`, that is
+$`f(\sigma(\tau)) = f(\sigma) \cdot \sigma(f(\tau))` with $`\sigma` acting coefficientwise, is a
+coboundary: $`f(\sigma) = C \cdot (\sigma(C))^{-1}` for some change of variables $`C` over
+{lean}`L`. Equivalently, the first nonabelian Galois cohomology of the changes of variables over
+{lean}`L` is trivial. -/
 theorem exists_eq_mul_map_inv
     (hc : IsLocallyConstant f) (hf : ∀ σ τ, f (σ * τ) = f σ * (f τ).map (σ : L →+* L)) :
     ∃ C : VariableChange L, ∀ σ : Gal(L/K), f σ = C * (C.map (σ : L →+* L))⁻¹ := by
@@ -182,9 +193,9 @@ private theorem exists_smul_baseChange_eq_and_eq_mul_map_inv (W : WeierstrassCur
 
 namespace VariableChange
 
-/-- **Effective descent for pointed twists.** Every continuous Galois cocycle with values in the
-automorphisms of `W` over `L` is the cocycle of a trivialisation of a curve over `K` that becomes
-isomorphic to `W` over `L`. -/
+/-- *Effective descent for pointed twists.* Every continuous Galois cocycle with values in the
+automorphisms of {lean}`W` over {lean}`L` is the cocycle of a trivialisation of a curve over
+{lean}`K` that becomes isomorphic to {lean}`W` over {lean}`L`. -/
 theorem exists_twistCocycle_eq (W : WeierstrassCurve K)
     (c : NonabelianH1.Cocycle Gal(L/K) (W.AutCoeff L)) :
     ∃ (V : WeierstrassCurve K) (C : VariableChange L)
@@ -204,8 +215,9 @@ theorem exists_twistCocycle_eq (W : WeierstrassCurve K)
   apply AutCoeff.ext
   simpa only [autCoeffEquiv_symm_twistCocycle] using (h σ).symm
 
-/-- Every nonabelian Galois cohomology class of automorphisms of `W` is represented by the
-cocycle of a trivialisation of a curve over `K` that becomes isomorphic to `W` over `L`. -/
+/-- Every nonabelian Galois cohomology class of automorphisms of {lean}`W` is represented by the
+cocycle of a trivialisation of a curve over {lean}`K` that becomes isomorphic to {lean}`W` over
+{lean}`L`. -/
 theorem exists_twistCohomologyClass_eq (W : WeierstrassCurve K)
     (x : NonabelianH1 Gal(L/K) (W.AutCoeff L)) :
     ∃ (V : WeierstrassCurve K) (C : VariableChange L)

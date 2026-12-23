@@ -14,52 +14,59 @@ import TauCeti.RingTheory.Localization.Normal
 import TauCeti.RingTheory.RegularLocalRing.Normal
 import TauCeti.RingTheory.Unramified.Localization
 import TauCeti.RingTheory.Unramified.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Purity of the branch locus from purity of local rings
 
-Let `A` be a Noetherian integrally closed domain which is not a field, and `B` a finite
-torsion-free `A`-algebra whose localizations at maximal ideals are normal domains. Suppose that
-purity holds (`TauCeti.IsLocalRing.PurityHolds`) for the local ring `A_𝔭` at every prime `𝔭` of
-height at least two: every finite étale cover of the punctured spectrum of `A_𝔭` extends across
-the closed point. Then `B` is étale over `A` as soon as it is unramified over `A` at every prime of
-height one. This is the finite algebraic form of purity of the branch locus (Stacks, Lemma
-58.21.4 (0BMB)), deduced from purity of the local rings of the base; for a regular base, the
-latter is purity for regular local rings (Stacks, Lemma 58.21.3 (0BMA)).
+Let $`A` be a Noetherian integrally closed domain which is not a field, and $`B` a finite
+torsion-free $`A`-algebra whose localizations at maximal ideals are normal domains. Suppose that
+purity holds ({name}`TauCeti.IsLocalRing.PurityHolds`) for the local ring $`A_{\mathfrak{p}}` at
+every prime $`\mathfrak{p}` of height at least two: every finite étale cover of the punctured
+spectrum of $`A_{\mathfrak{p}}` extends across the closed point. Then $`B` is étale over $`A` as
+soon as it is unramified over $`A` at every prime of height one. This is the finite algebraic form
+of purity of the branch locus (Stacks, Lemma 58.21.4 (0BMB)), deduced from purity of the local rings
+of the base; for a regular base, the latter is purity for regular local rings (Stacks, Lemma 58.21.3
+(0BMA)).
 
-The proof is the induction on the dimension in Stacks' proof of 0BMB, run over the primes `𝔭`
-of `A` ordered by height. If `𝔭` has height at most one, unramifiedness at the primes of `B`
-over `𝔭` is the hypothesis, extended to height zero by going up and going down
-(`Algebra.IsUnramifiedAt.of_forall_height_eq_one`). If `𝔭` has height at least two, localize
-at `𝔭`: the algebra `B_𝔭` is finite, torsion free and normal over the normal local domain `A_𝔭`.
-Its primes not over the closed point lie over primes of `A` strictly contained in `𝔭`, where
-`B` is unramified by induction, hence étale since heights agree by going down
-(`Algebra.IsEtaleAt.of_isUnramifiedAt_of_hasGoingDown`). Purity for `A_𝔭`, in its algebraic form
-`TauCeti.Algebra.etale_of_finiteNormal_of_purityHolds`, makes `B_𝔭` étale over `A_𝔭`, so `B` is
-unramified at the primes over `𝔭` (`Algebra.isUnramifiedAt_localization_iff`). Finally, a
-prime of `B` unramified over `A` is étale over `A`, again because heights agree.
+The proof is the induction on the dimension in Stacks' proof of 0BMB, run over the primes
+$`\mathfrak{p}` of $`A` ordered by height. If $`\mathfrak{p}` has height at most one, unramifiedness
+at the primes of $`B` over $`\mathfrak{p}` is the hypothesis, extended to height zero by going up
+and going down ({name}`Algebra.IsUnramifiedAt.of_forall_height_eq_one`). If $`\mathfrak{p}` has
+height at least two, localize at $`\mathfrak{p}`: the algebra $`B_{\mathfrak{p}}` is finite, torsion
+free and normal over the normal local domain $`A_{\mathfrak{p}}`. Its primes not over the closed
+point lie over primes of $`A` strictly contained in $`\mathfrak{p}`, where $`B` is unramified by
+induction, hence étale since heights agree by going down
+({name}`Algebra.IsEtaleAt.of_isUnramifiedAt_of_hasGoingDown`). Purity for $`A_{\mathfrak{p}}`, in
+its algebraic form {name}`TauCeti.Algebra.etale_of_finiteNormal_of_purityHolds`, makes
+$`B_{\mathfrak{p}}` étale over $`A_{\mathfrak{p}}`, so $`B` is unramified at the primes over
+$`\mathfrak{p}` ({name}`Algebra.isUnramifiedAt_localization_iff`). Finally, a prime of $`B`
+unramified over $`A` is étale over $`A`, again because heights agree.
 
-The hypothesis that `A` is not a field cannot be dropped: a purely inseparable field extension
+The hypothesis that $`A` is not a field cannot be dropped: a purely inseparable field extension
 has no prime of height one and is not étale.
 
-When `A` is a regular domain (`IsRegularRing A`), every localization `A_𝔭` is a regular local ring
-of dimension `𝔭.height`, so `TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing` discharges the
-purity hypothesis unconditionally, giving `TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one`.
+When $`A` is a regular domain ($`\operatorname{IsRegularRing}(A)`), every localization
+$`A_{\mathfrak{p}}` is a regular local ring of dimension $`\operatorname{height}(\mathfrak{p})`, so
+{name}`TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing` discharges the purity hypothesis
+unconditionally, giving {forward}`TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one`.
 
 ## Main results
 
-* `TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one_of_purityHolds`: if purity holds for
-  the local rings of `A` at primes of height at least two, then a finite torsion-free algebra
+* {forward}`TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one_of_purityHolds`: if purity holds
+  for the local rings of $`A` at primes of height at least two, then a finite torsion-free algebra
   with normal localizations, unramified at every prime of height one, is étale.
-* `TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one`: unconditional form over any regular
-  domain which is not a field.
+* {forward}`TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one`: unconditional form over any
+  regular domain which is not a field.
 
 ## References
 
 * [The Stacks Project, Lemma 58.21.4](https://stacks.math.columbia.edu/tag/0BMB), purity of the
   branch locus, whose proof is this induction on the dimension.
 * [The Stacks Project, Lemma 58.21.3](https://stacks.math.columbia.edu/tag/0BMA), purity for
-  regular local rings, whose part (2) needs `B` torsion free over `A`.
+  regular local rings, whose part (2) needs $`B` torsion free over $`A`.
 -/
 
 public section
@@ -77,9 +84,10 @@ section PurityHolds
 
 variable [IsIntegrallyClosed A] [IsNoetherianRing A]
 
-/-- The inductive step: let `𝔭` be a prime of `A` of height at least two for which purity holds
-for `A_𝔭`. If `B` is unramified over `A` at every prime lying over a prime strictly contained in
-`𝔭`, then `B` is unramified over `A` at every prime lying over `𝔭`. -/
+/-- The inductive step: let {lean}`𝔭` be a prime of {lean}`A` of height at least two for which
+purity holds for $`A_{\mathfrak{p}}`. If {lean}`B` is unramified over {lean}`A` at every prime lying
+over a prime strictly contained in {lean}`𝔭`, then {lean}`B` is unramified over {lean}`A` at every
+prime lying over {lean}`𝔭`. -/
 private theorem isUnramifiedAt_of_purityHolds_localization (𝔭 : Ideal A) [𝔭.IsPrime]
     (hpurity : IsLocalRing.PurityHolds (Localization.AtPrime 𝔭)) (h𝔭 : 2 ≤ 𝔭.height)
     (hnormal : ∀ (q : Ideal B) [q.IsPrime],
@@ -127,11 +135,12 @@ private theorem isUnramifiedAt_of_purityHolds_localization (𝔭 : Ideal A) [�
     Algebra.FormallyUnramified.comp A𝔭 B𝔭 (Localization.AtPrime q')
   exact (Algebra.isUnramifiedAt_localization_iff 𝔭.primeCompl q').mp this
 
-/-- **Purity of the branch locus from purity of local rings.** Let `A` be a Noetherian integrally
-closed domain which is not a field, such that purity holds for the local ring `A_𝔭` at every
-prime `𝔭` of height at least two. Let `B` be a finite torsion-free `A`-algebra whose
-localizations at maximal ideals are normal domains. If `B` is unramified over `A` at every prime
-of height one, then `B` is étale over `A`. -/
+/-- *Purity of the branch locus from purity of local rings.* Let {lean}`A` be a Noetherian
+integrally closed domain which is not a field, such that purity holds for the local ring
+$`A_{\mathfrak{p}}` at every prime $`\mathfrak{p}` of height at least two. Let {lean}`B` be a finite
+torsion-free {lean}`A`-algebra whose localizations at maximal ideals are normal domains. If
+{lean}`B` is unramified over {lean}`A` at every prime of height one, then {lean}`B` is étale over
+{lean}`A`. -/
 @[stacks 0BMB "finite algebras, from purity for the local rings of the base"]
 theorem etale_of_isUnramifiedAt_height_eq_one_of_purityHolds (hA : ¬IsField A)
     (hpurity : ∀ (𝔭 : Ideal A) [𝔭.IsPrime], 2 ≤ 𝔭.height →
@@ -172,10 +181,10 @@ theorem etale_of_isUnramifiedAt_height_eq_one_of_purityHolds (hA : ¬IsField A)
 
 end PurityHolds
 
-/-- **Purity of the branch locus for finite algebras over a regular domain.** Let `A` be a regular
-domain which is not a field, and `B` a finite torsion-free `A`-algebra whose localizations at
-maximal ideals are normal domains. If `B` is unramified over `A` at every prime of height one,
-then `B` is étale over `A`. -/
+/-- *Purity of the branch locus for finite algebras over a regular domain.* Let {lean}`A` be a
+regular domain which is not a field, and {lean}`B` a finite torsion-free {lean}`A`-algebra whose
+localizations at maximal ideals are normal domains. If {lean}`B` is unramified over {lean}`A` at
+every prime of height one, then {lean}`B` is étale over {lean}`A`. -/
 @[stacks 0BMB "finite algebras over a regular domain"]
 theorem etale_of_isUnramifiedAt_height_eq_one [IsRegularRing A] (hA : ¬IsField A)
     (hnormal : ∀ (𝔮 : Ideal B) [𝔮.IsMaximal],

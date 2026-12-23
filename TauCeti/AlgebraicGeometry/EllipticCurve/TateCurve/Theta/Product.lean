@@ -9,43 +9,50 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Theta.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Theta.Coefficients
 import TauCeti.Analysis.Normed.Module.InfiniteSum
 import TauCeti.Data.Int.MulPred
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of two translated theta functions
 
-For a unit `q` with `‖q‖ < 1` in a complete normed field and a unit `a`, the product
-`θ(a u) θ(a⁻¹ u)` of two translates of the theta function of the Tate curve is a Laurent series
-in `u` converging at every unit. Its coefficients are the Cauchy product of the coefficients of
-`θ(a u)` and `θ(a⁻¹ u)`, and they satisfy the degree-two quasi-periodicity recurrence
-`t(n + 2) = qⁿ t(n)`, so they lie in the two-dimensional coefficient space
-`TauCeti.tateThetaCoefficients q 1 2`. This holds over every complete normed field, archimedean
-or not.
+For a unit $`q` with $`\|q\| < 1` in a complete normed field and a unit $`a`, the product
+$`\theta(a u) \theta(a^{-1} u)` of two translates of the theta function of the Tate curve is a
+Laurent series in $`u` converging at every unit. Its coefficients are the Cauchy product of the
+coefficients of $`\theta(a u)` and $`\theta(a^{-1} u)`, and they satisfy the degree-two
+quasi-periodicity recurrence $`t(n + 2) = q^n t(n)`, so they lie in the two-dimensional coefficient
+space {name}`TauCeti.tateThetaCoefficients` at $`q`, $`1` and $`2`. This holds over every complete
+normed field, archimedean or not.
 
 ## Main definitions
 
-* `TauCeti.tateThetaCoeff q n`: the Laurent coefficient `(-1)ⁿ q^(n (n - 1) / 2)` of `θ`.
-* `TauCeti.tateThetaProductCoeff q a n`: the Laurent coefficient of `θ(a u) θ(a⁻¹ u)`.
+* {name}`TauCeti.tateThetaCoeff` at $`q` and $`n`: the Laurent coefficient
+  $`(-1)^n q^{n (n - 1) / 2}` of $`\theta`.
+* {forward}`TauCeti.tateThetaProductCoeff` at $`q`, $`a` and $`n`: the Laurent coefficient of
+  $`\theta(a u) \theta(a^{-1} u)`.
 
 ## Main results
 
-* `TauCeti.tateThetaCoeff_add_one`: the recurrence `c(n + 1) = -qⁿ c(n)` of the theta
+* {forward}`TauCeti.tateThetaCoeff_add_one`: the recurrence $`c(n + 1) = -q^n c(n)` of the theta
   coefficients.
-* `TauCeti.tateThetaCoeff_mem`, `TauCeti.hasSum_tateThetaCoeff`: the Laurent coefficients of `θ`
-  are quasi-periodic of degree one, and their Laurent series converges to `θ(u)`.
-* `TauCeti.hasSum_tateThetaCoeff_one`: the coefficients of `θ` sum to `θ(1) = 0`.
-* `TauCeti.tateThetaCoeff_mul_zpow_mem`, `TauCeti.hasSum_tateThetaCoeff_mul_zpow`: the Laurent
-  coefficients of a translate `θ(b u)` are quasi-periodic of degree one.
-* `TauCeti.tateThetaProductCoeff_mem`: the coefficients are quasi-periodic of degree two.
-* `TauCeti.hasSum_tateThetaProductCoeff`: the Laurent series converges to
-  `θ(a u) θ(a⁻¹ u)` at every unit `u`.
-* `TauCeti.exists_hasSum_tateTheta_mul_tateTheta`: the Laurent coefficients of
-  `θ(a u) θ(a⁻¹ u)` are quasi-periodic of degree two.
+* {forward}`TauCeti.tateThetaCoeff_mem`, {forward}`TauCeti.hasSum_tateThetaCoeff`: the Laurent
+  coefficients of $`\theta` are quasi-periodic of degree one, and their Laurent series converges to
+  $`\theta(u)`.
+* {forward}`TauCeti.hasSum_tateThetaCoeff_one`: the coefficients of $`\theta` sum to
+  $`\theta(1) = 0`.
+* {forward}`TauCeti.tateThetaCoeff_mul_zpow_mem`, {forward}`TauCeti.hasSum_tateThetaCoeff_mul_zpow`:
+  the Laurent coefficients of a translate $`\theta(b u)` are quasi-periodic of degree one.
+* {forward}`TauCeti.tateThetaProductCoeff_mem`: the coefficients are quasi-periodic of degree two.
+* {forward}`TauCeti.hasSum_tateThetaProductCoeff`: the Laurent series converges to
+  $`\theta(a u) \theta(a^{-1} u)` at every unit $`u`.
+* {forward}`TauCeti.exists_hasSum_tateTheta_mul_tateTheta`: the Laurent coefficients of
+  $`\theta(a u) \theta(a^{-1} u)` are quasi-periodic of degree two.
 
 ## References
 
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, §V.3.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, §V.3.
 -/
 
 public section
@@ -54,7 +61,7 @@ namespace TauCeti
 
 variable {K : Type*} [NormedField K]
 
-/-- The Laurent coefficient `(-1)ⁿ q^(n (n - 1) / 2)` of the theta function of the Tate curve. -/
+/-- The Laurent coefficient $`(-1)^n q^{n (n - 1) / 2}` of the theta function of the Tate curve. -/
 noncomputable def tateThetaCoeff (q : Kˣ) (n : ℤ) : K :=
   (-1) ^ n * (q : K) ^ (n * (n - 1) / 2)
 
@@ -62,7 +69,7 @@ noncomputable def tateThetaCoeff (q : Kˣ) (n : ℤ) : K :=
 theorem tateThetaCoeff_def (q : Kˣ) (n : ℤ) :
     tateThetaCoeff q n = (-1) ^ n * (q : K) ^ (n * (n - 1) / 2) := (rfl)
 
-/-- The Laurent coefficients of the theta function satisfy `c(n + 1) = -qⁿ c(n)`. -/
+/-- The Laurent coefficients of the theta function satisfy $`c(n + 1) = -q^n c(n)`. -/
 theorem tateThetaCoeff_add_one (q : Kˣ) (n : ℤ) :
     tateThetaCoeff q (n + 1) = -(q : K) ^ n * tateThetaCoeff q n := by
   rw [tateThetaCoeff_def, tateThetaCoeff_def, Int.add_mul_add_sub_one_ediv_two n 1]
@@ -70,15 +77,16 @@ theorem tateThetaCoeff_add_one (q : Kˣ) (n : ℤ) :
   rw [zpow_add₀ (neg_ne_zero.mpr one_ne_zero), zpow_add₀ q.ne_zero, zpow_one]
   ring
 
-/-- The term of index `n` of the theta series at `b u`, written with the coefficient
-`tateThetaCoeff q n * bⁿ`. -/
+/-- The term of index {lean}`n` of the theta series at $`b u`, written with the coefficient
+$`\operatorname{tateThetaCoeff}(q, n) \cdot b^n`. -/
 private theorem tateThetaCoeff_mul_zpow_mul_zpow (q b u : Kˣ) (n : ℤ) :
     tateThetaCoeff q n * (b : K) ^ n * (u : K) ^ n =
       (-1) ^ n * (q : K) ^ (n * (n - 1) / 2) * ((b * u : Kˣ) : K) ^ n := by
   rw [Units.val_mul, mul_zpow, mul_assoc, tateThetaCoeff_def]
 
-/-- The Laurent coefficients `tateThetaCoeff q n * bⁿ` of `θ(b u)` are quasi-periodic of degree
-one with multiplier `-b`, reflecting `θ(b q u) = -(b u)⁻¹ θ(b u)`. -/
+/-- The Laurent coefficients $`\operatorname{tateThetaCoeff}(q, n) \cdot b^n` of $`\theta(b u)` are
+quasi-periodic of degree one with multiplier $`-b`, reflecting
+$`\theta(b q u) = -(b u)^{-1} \theta(b u)`. -/
 theorem tateThetaCoeff_mul_zpow_mem (q b : Kˣ) :
     (fun n ↦ tateThetaCoeff q n * (b : K) ^ n) ∈ tateThetaCoefficients q (-b) 1 := by
   rw [mem_tateThetaCoefficients_iff]
@@ -87,22 +95,23 @@ theorem tateThetaCoeff_mul_zpow_mem (q b : Kˣ) :
   simp only [Units.val_mul, Units.val_neg, Units.val_zpow_eq_zpow_val]
   ring
 
-/-- The Laurent coefficients of `θ` are quasi-periodic of degree one with multiplier `-1`. -/
+/-- The Laurent coefficients of $`\theta` are quasi-periodic of degree one with multiplier $`-1`. -/
 theorem tateThetaCoeff_mem (q : Kˣ) : tateThetaCoeff q ∈ tateThetaCoefficients q (-1) 1 := by
   simpa using tateThetaCoeff_mul_zpow_mem q 1
 
-/-- The Laurent coefficients of `θ(a u) θ(a⁻¹ u)`: the Cauchy product of the coefficients
-`tateThetaCoeff q n * aⁿ` of `θ(a u)` and `tateThetaCoeff q n * a⁻ⁿ` of `θ(a⁻¹ u)`. -/
+/-- The Laurent coefficients of $`\theta(a u) \theta(a^{-1} u)`: the Cauchy product of the
+coefficients $`\operatorname{tateThetaCoeff}(q, n) \cdot a^n` of $`\theta(a u)` and
+$`\operatorname{tateThetaCoeff}(q, n) \cdot a^{-n}` of $`\theta(a^{-1} u)`. -/
 noncomputable def tateThetaProductCoeff (q a : Kˣ) (n : ℤ) : K :=
   ∑' m, tateThetaCoeff q m * (a : K) ^ m *
     (tateThetaCoeff q (n - m) * ((a⁻¹ : Kˣ) : K) ^ (n - m))
 
-/-- The Cauchy-product formula for the Laurent coefficients of `θ(a u) θ(a⁻¹ u)`. -/
+/-- The Cauchy-product formula for the Laurent coefficients of $`\theta(a u) \theta(a^{-1} u)`. -/
 theorem tateThetaProductCoeff_def (q a : Kˣ) (n : ℤ) :
     tateThetaProductCoeff q a n = ∑' m, tateThetaCoeff q m * (a : K) ^ m *
       (tateThetaCoeff q (n - m) * ((a⁻¹ : Kˣ) : K) ^ (n - m)) := (rfl)
 
-/-- The Laurent coefficients of `θ(a u) θ(a⁻¹ u)` satisfy `t(n + 2) = qⁿ t(n)`. -/
+/-- The Laurent coefficients of $`\theta(a u) \theta(a^{-1} u)` satisfy $`t(n + 2) = q^n t(n)`. -/
 theorem tateThetaProductCoeff_add_two (q a : Kˣ) (n : ℤ) :
     tateThetaProductCoeff q a (n + 2) = (q : K) ^ n * tateThetaProductCoeff q a n := by
   rw [tateThetaProductCoeff_def, tateThetaProductCoeff_def,
@@ -113,7 +122,7 @@ theorem tateThetaProductCoeff_add_two (q a : Kˣ) (n : ℤ) :
     inv_zpow', zpow_add₀ a.ne_zero, zpow_one, zpow_sub₀ q.ne_zero, neg_add, zpow_neg]
   field_simp
 
-/-- The Laurent coefficients of `θ(a u) θ(a⁻¹ u)` are quasi-periodic of degree two. -/
+/-- The Laurent coefficients of $`\theta(a u) \theta(a^{-1} u)` are quasi-periodic of degree two. -/
 theorem tateThetaProductCoeff_mem (q a : Kˣ) :
     tateThetaProductCoeff q a ∈ tateThetaCoefficients q 1 2 := by
   rw [mem_tateThetaCoefficients_iff]
@@ -122,23 +131,24 @@ theorem tateThetaProductCoeff_mem (q a : Kˣ) :
 
 variable [CompleteSpace K]
 
-/-- The Laurent expansion `θ(b u) = ∑ₙ (tateThetaCoeff q n * bⁿ) uⁿ`. -/
+/-- The Laurent expansion
+$`\theta(b u) = \sum_n (\operatorname{tateThetaCoeff}(q, n) \cdot b^n) u^n`. -/
 theorem hasSum_tateThetaCoeff_mul_zpow (q b u : Kˣ) (hq : ‖(q : K)‖ < 1) :
     HasSum (fun n ↦ tateThetaCoeff q n * (b : K) ^ n * (u : K) ^ n) (tateTheta q (b * u)) := by
   simpa only [tateThetaCoeff_mul_zpow_mul_zpow] using hasSum_tateTheta q (b * u) hq
 
-/-- The Laurent expansion `θ(u) = ∑ₙ tateThetaCoeff q n * uⁿ`. -/
+/-- The Laurent expansion $`\theta(u) = \sum_n \operatorname{tateThetaCoeff}(q, n) \cdot u^n`. -/
 theorem hasSum_tateThetaCoeff (q u : Kˣ) (hq : ‖(q : K)‖ < 1) :
     HasSum (fun n ↦ tateThetaCoeff q n * (u : K) ^ n) (tateTheta q u) := by
   simpa using hasSum_tateThetaCoeff_mul_zpow q 1 u hq
 
-/-- The Laurent coefficients of `θ` sum to `θ(1) = 0`. -/
+/-- The Laurent coefficients of $`\theta` sum to $`\theta(1) = 0`. -/
 theorem hasSum_tateThetaCoeff_one (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     HasSum (tateThetaCoeff q) 0 := by
   simpa [tateTheta_one] using hasSum_tateThetaCoeff q 1 hq
 
-/-- **The Laurent expansion of `θ(a u) θ(a⁻¹ u)`** converges at every unit `u`, over every
-complete normed field. -/
+/-- *The Laurent expansion of $`\theta(a u) \theta(a^{-1} u)`* converges at every unit {lean}`u`,
+over every complete normed field. -/
 theorem hasSum_tateThetaProductCoeff (q a u : Kˣ) (hq : ‖(q : K)‖ < 1) :
     HasSum (fun n ↦ tateThetaProductCoeff q a n * (u : K) ^ n)
       (tateTheta q (a * u) * tateTheta q (a⁻¹ * u)) := by
@@ -152,9 +162,9 @@ theorem hasSum_tateThetaProductCoeff (q a u : Kˣ) (hq : ‖(q : K)‖ < 1) :
   simp only [tateThetaCoeff_mul_zpow_mul_zpow, (hasSum_tateTheta q _ hq).tsum_eq] at h
   exact h
 
-/-- **The Laurent expansion of `θ(a u) θ(a⁻¹ u)`.** Its coefficients are quasi-periodic of
-degree two, and the Laurent series converges at every unit. This holds over every complete
-normed field, archimedean or not. -/
+/-- *The Laurent expansion of $`\theta(a u) \theta(a^{-1} u)`.* Its coefficients are quasi-periodic
+of degree two, and the Laurent series converges at every unit. This holds over every complete normed
+field, archimedean or not. -/
 theorem exists_hasSum_tateTheta_mul_tateTheta (q : Kˣ) (hq : ‖(q : K)‖ < 1) (a : Kˣ) :
     ∃ b ∈ tateThetaCoefficients q 1 2, ∀ u : Kˣ,
       HasSum (fun n ↦ b n * (u : K) ^ n) (tateTheta q (a * u) * tateTheta q (a⁻¹ * u)) :=

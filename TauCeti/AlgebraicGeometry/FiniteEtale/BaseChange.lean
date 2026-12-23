@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Fiber
 public import TauCeti.AlgebraicGeometry.Pullback.SpecMap
 
+set_option doc.verso true
+
 /-!
 # Lifting finite étale schemes by lifting their coordinate algebras
 
@@ -15,8 +17,8 @@ Essential surjectivity of scalar extension on finite étale algebras implies ess
 surjectivity of actual scheme pullback over the corresponding affine bases. This allows
 algebraic lifting results to be used for geometric restriction functors.
 
-The proof uses the affine anti-equivalence `TauCeti.FiniteEtaleScheme.spec` and the
-existing comparison `TauCeti.AlgebraicGeometry.pullbackSpecIsoOfAlgEquiv`; it does not
+The proof uses the affine anti-equivalence {name}`TauCeti.FiniteEtaleScheme.spec` and the
+existing comparison {name}`TauCeti.AlgebraicGeometry.pullbackSpecIsoOfAlgEquiv`; it does not
 introduce a second pullback functor or a choice of affine presentation in its statement.
 -/
 

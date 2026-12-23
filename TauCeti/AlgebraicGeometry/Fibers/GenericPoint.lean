@@ -10,38 +10,41 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Sober
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic points of fibres
 
-A point `x` of a scheme `X` is a *generic point of its fibre* under `f : X ⟶ Y`
-(`AlgebraicGeometry.Scheme.Hom.IsFiberGenericPoint f x`) when it is the generic point of an
-irreducible component of the fibre `f⁻¹(f x)`, as a subspace of `X`. The pullback of algebraic
-cycles along `f` is supported on these points, and its local finiteness comes from there being
-finitely many of them in each fibre over a Noetherian open. For a morphism over a field `k`, of
-pure relative dimension `n`, between schemes locally of finite type over `k`, the closure of such
-a point has dimension that of the closure of its image plus `n`
-(`TauCeti.AlgebraicGeometry.height_eq_height_add_of_isFiberGenericPoint`). These are the uses in
-`TauCeti.AlgebraicGeometry.Fibers.Dimension.Basic` and
-`TauCeti.AlgebraicGeometry.AlgebraicCycle.Pullback`.
+A point $`x` of a scheme $`X` is a _generic point of its fibre_ under $`f : X \longrightarrow Y`
+({forward_lean}`AlgebraicGeometry.Scheme.Hom.IsFiberGenericPoint f x`) when it is the generic point
+of an irreducible component of the fibre $`f^{-1}(f x)`, as a subspace of $`X`. The pullback of
+algebraic cycles along $`f` is supported on these points, and its local finiteness comes from there
+being finitely many of them in each fibre over a Noetherian open. For a morphism over a field $`k`,
+of pure relative dimension $`n`, between schemes locally of finite type over $`k`, the closure of
+such a point has dimension that of the closure of its image plus $`n`
+({name (scope := "TauCeti.AlgebraicGeometry.Fibers.Dimension.Basic")}`TauCeti.AlgebraicGeometry.height_eq_height_add_of_isFiberGenericPoint`).
+These are the uses in {module -checked}`TauCeti.AlgebraicGeometry.Fibers.Dimension.Basic` and
+{module -checked}`TauCeti.AlgebraicGeometry.AlgebraicCycle.Pullback`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.IsFiberGenericPoint f x`: `x` is the generic point of an
-  irreducible component of its fibre.
-* `AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_iff_asFiber_mem_genericPoints` and
-  `AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_iff_forall_specializes`: the same condition
-  read in the scheme-theoretic fibre, and as having no proper generization in the fibre.
-* `AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_of_isPreimmersion` and
-  `AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_comp_iff_of_isOpenImmersion`: behaviour under
-  preimmersions and restriction to open subschemes.
-* `AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_of_injective`: if `f` is injective on points,
-  every point is a generic point of its fibre.
-* `AlgebraicGeometry.Scheme.Hom.finite_setOf_mem_and_apply_eq_and_isFiberGenericPoint`: a
+* {forward_lean}`AlgebraicGeometry.Scheme.Hom.IsFiberGenericPoint f x`: $`x` is the generic point of
+  an irreducible component of its fibre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_iff_asFiber_mem_genericPoints` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_iff_forall_specializes`: the same
+  condition read in the scheme-theoretic fibre, and as having no proper generization in the fibre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_of_isPreimmersion` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_comp_iff_of_isOpenImmersion`: behaviour
+  under preimmersions and restriction to open subschemes.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_of_injective`: if $`f` is injective on
+  points, every point is a generic point of its fibre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finite_setOf_mem_and_apply_eq_and_isFiberGenericPoint`: a
   Noetherian open subset contains finitely many generic points of a given fibre.
-* `AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_comp_iff_of_generalizingMap`: for `f`
-  generalizing (for instance flat), `x` is a generic point of its fibre under `f ≫ g` exactly
-  when `f x` is one under `g` and `x` is one under `f`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFiberGenericPoint_comp_iff_of_generalizingMap`: for $`f`
+  generalizing (for instance flat), $`x` is a generic point of its fibre under $`f \gg g` exactly
+  when $`f(x)` is one under $`g` and $`x` is one under $`f`.
 -/
 
 public section
@@ -54,17 +57,18 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}}
 
-/-- A point `x` of `X` is a generic point of its fibre under `f : X ⟶ Y` when it is the generic
-point of an irreducible component of the fibre `f⁻¹(f x)`. -/
+/-- A point {lean}`x` of {lean}`X` is a generic point of its fibre under $`f : X \longrightarrow Y`
+when it is the generic point of an irreducible component of the fibre $`f^{-1}(f x)`. -/
 def IsFiberGenericPoint (f : X ⟶ Y) (x : X) : Prop :=
   (⟨x, rfl⟩ : f ⁻¹' {f x}) ∈ genericPoints (f ⁻¹' {f x})
 
-/-- Unfolding `IsFiberGenericPoint`. -/
+/-- Unfolding {name}`IsFiberGenericPoint`. -/
 lemma isFiberGenericPoint_iff (f : X ⟶ Y) (x : X) :
     IsFiberGenericPoint f x ↔ (⟨x, rfl⟩ : f ⁻¹' {f x}) ∈ genericPoints (f ⁻¹' {f x}) :=
   Iff.rfl
 
-/-- If `f` is injective on points, every point of `X` is a generic point of its fibre. -/
+/-- If {lean}`f` is injective on points, every point of {lean}`X` is a generic point of its fibre.
+-/
 lemma isFiberGenericPoint_of_injective (f : X ⟶ Y) (hf : Function.Injective f) (x : X) :
     IsFiberGenericPoint f x := by
   have : Subsingleton (f ⁻¹' {f x}) :=
@@ -77,15 +81,16 @@ lemma isFiberGenericPoint_of_injective (f : X ⟶ Y) (hf : Function.Injective f)
   exact Set.eq_univ_of_forall fun b ↦ Subsingleton.elim (⟨x, rfl⟩ : f ⁻¹' {f x}) b ▸
     subset_closure rfl
 
-/-- `x` is a generic point of its fibre exactly when the corresponding point `f.asFiber x` of the
-scheme-theoretic fibre `f.fiber (f x)` is the generic point of an irreducible component. -/
+/-- {lean}`x` is a generic point of its fibre exactly when the corresponding point
+{lean}`f.asFiber x` of the scheme-theoretic fibre {lean}`f.fiber (f x)` is the generic point of an
+irreducible component. -/
 lemma isFiberGenericPoint_iff_asFiber_mem_genericPoints (f : X ⟶ Y) (x : X) :
     IsFiberGenericPoint f x ↔ f.asFiber x ∈ genericPoints (f.fiber (f x)) := by
   have h : f.fiberHomeo (f x) (f.asFiber x) = ⟨x, rfl⟩ := Subtype.ext (f.fiberι_asFiber x)
   rw [← (f.fiberHomeo (f x)).isOpenEmbedding.mem_genericPoints_iff, h]
   exact isFiberGenericPoint_iff f x
 
-/-- `x` is a generic point of its fibre exactly when it has no proper generization in its
+/-- {lean}`x` is a generic point of its fibre exactly when it has no proper generization in its
 fibre. -/
 lemma isFiberGenericPoint_iff_forall_specializes (f : X ⟶ Y) (x : X) :
     IsFiberGenericPoint f x ↔ ∀ z, f z = f x → z ⤳ x → z = x := by
@@ -100,9 +105,9 @@ lemma isFiberGenericPoint_of_isPreimmersion (f : X ⟶ Y) [IsPreimmersion f] (x 
     IsFiberGenericPoint f x :=
   f.isFiberGenericPoint_of_injective f.isEmbedding.injective x
 
-/-- For an open immersion `j : U ⟶ X`, a point `u` is a generic point of its fibre under `j ≫ f`
-exactly when `j u` is a generic point of its fibre under `f`: the generizations of `j u` lie in
-the open image of `j`. -/
+/-- For an open immersion $`j : U \longrightarrow X`, a point {lean}`u` is a generic point of its
+fibre under $`j \gg f` exactly when {lean}`j u` is a generic point of its fibre under {lean}`f`: the
+generizations of {lean}`j u` lie in the open image of {lean}`j`. -/
 @[simp]
 lemma isFiberGenericPoint_comp_iff_of_isOpenImmersion {U : Scheme.{u}} (j : U ⟶ X)
     [IsOpenImmersion j] (f : X ⟶ Y) (u : U) :
@@ -115,8 +120,8 @@ lemma isFiberGenericPoint_comp_iff_of_isOpenImmersion {U : Scheme.{u}} (j : U �
   · intro h z hz hzu
     exact j.isOpenEmbedding.injective (h (j z) hz (hzu.map j.continuous))
 
-/-- An open subset `U` of `X` that is a Noetherian space contains only finitely many generic
-points of the fibre of `f` over a given point. -/
+/-- An open subset {lean}`U` of {lean}`X` that is a Noetherian space contains only finitely many
+generic points of the fibre of {lean}`f` over a given point. -/
 lemma finite_setOf_mem_and_apply_eq_and_isFiberGenericPoint (f : X ⟶ Y) {U : Set X} (hU : IsOpen U)
     [NoetherianSpace U] (y : Y) :
     {x | x ∈ U ∧ f x = y ∧ IsFiberGenericPoint f x}.Finite := by
@@ -132,17 +137,18 @@ lemma finite_setOf_mem_and_apply_eq_and_isFiberGenericPoint (f : X ⟶ Y) {U : S
   exact ⟨⟨⟨x, rfl⟩, hxU⟩,
     (hV.isOpenEmbedding_subtypeVal.mem_genericPoints_iff (⟨⟨x, rfl⟩, hxU⟩ : V)).mp hx, rfl⟩
 
-/-- If `x` is a generic point of its fibre under `f ≫ g`, it is one under `f`: a generization of
-`x` in its `f`-fibre lies in its `(f ≫ g)`-fibre. -/
+/-- If {lean}`x` is a generic point of its fibre under $`f \gg g`, it is one under {lean}`f`: a
+generization of {lean}`x` in its {lean}`f`-fibre lies in its $`(f \gg g)`-fibre. -/
 lemma IsFiberGenericPoint.of_comp {Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {x : X}
     (hx : IsFiberGenericPoint (f ≫ g) x) : IsFiberGenericPoint f x := by
   rw [isFiberGenericPoint_iff_forall_specializes] at hx ⊢
   intro z hz hzx
   exact hx z (by rw [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, hz]) hzx
 
-/-- If `f x` is a generic point of its fibre under `g` and `x` one of its fibre under `f`, then
-`x` is a generic point of its fibre under `f ≫ g`: a generization `z` of `x` with the same image
-in `Z` has `f z` a generization of `f x` in its `g`-fibre, so `f z = f x`, and then `z = x`. -/
+/-- If {lean}`f x` is a generic point of its fibre under {lean}`g` and {lean}`x` one of its fibre
+under {lean}`f`, then {lean}`x` is a generic point of its fibre under $`f \gg g`: a generization
+$`z` of {lean}`x` with the same image in {lean}`Z` has $`f(z)` a generization of {lean}`f x` in its
+{lean}`g`-fibre, so $`f(z) = f(x)`, and then $`z = x`. -/
 lemma IsFiberGenericPoint.comp {Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {x : X}
     (hg : IsFiberGenericPoint g (f x)) (hf : IsFiberGenericPoint f x) :
     IsFiberGenericPoint (f ≫ g) x := by
@@ -151,10 +157,11 @@ lemma IsFiberGenericPoint.comp {Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z} {x :
   simp only [Scheme.Hom.comp_apply] at hz
   exact hf z (hg (f z) hz (hzx.map f.continuous)) hzx
 
-/-- For `f` generalizing (for instance flat, `AlgebraicGeometry.Flat.generalizingMap`), if `x` is
-a generic point of its fibre under `f ≫ g`, then `f x` is a generic point of its fibre under `g`:
-a generization of `f x` in its `g`-fibre lifts to a generization of `x`, which lies in the
-`(f ≫ g)`-fibre of `x`. -/
+/-- For {lean}`f` generalizing (for instance flat,
+{name (scope := "Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen")}`AlgebraicGeometry.Flat.generalizingMap`),
+if {lean}`x` is a generic point of its fibre under $`f \gg g`, then {lean}`f x` is a generic point
+of its fibre under {lean}`g`: a generization of {lean}`f x` in its {lean}`g`-fibre lifts to a
+generization of {lean}`x`, which lies in the $`(f \gg g)`-fibre of {lean}`x`. -/
 lemma IsFiberGenericPoint.of_comp_of_generalizingMap {Z : Scheme.{u}} {f : X ⟶ Y} {g : Y ⟶ Z}
     (hf : GeneralizingMap f) {x : X} (hx : IsFiberGenericPoint (f ≫ g) x) :
     IsFiberGenericPoint g (f x) := by
@@ -163,9 +170,9 @@ lemma IsFiberGenericPoint.of_comp_of_generalizingMap {Z : Scheme.{u}} {f : X ⟶
   obtain ⟨z, hzx, rfl⟩ := hf hwx
   rw [hx z (by simpa only [Scheme.Hom.comp_apply] using hw) hzx]
 
-/-- For `f` generalizing (for instance flat), `x` is a generic point of its fibre under `f ≫ g`
-exactly when `f x` is a generic point of its fibre under `g` and `x` is one of its fibre under
-`f`. -/
+/-- For {lean}`f` generalizing (for instance flat), {lean}`x` is a generic point of its fibre under
+$`f \gg g` exactly when {lean}`f x` is a generic point of its fibre under {lean}`g` and {lean}`x` is
+one of its fibre under {lean}`f`. -/
 lemma isFiberGenericPoint_comp_iff_of_generalizingMap {Z : Scheme.{u}} {f : X ⟶ Y} (g : Y ⟶ Z)
     (hf : GeneralizingMap f) (x : X) :
     IsFiberGenericPoint (f ≫ g) x ↔ IsFiberGenericPoint g (f x) ∧ IsFiberGenericPoint f x :=

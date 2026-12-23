@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.Frobenius.Iterate
 
+set_option doc.verso true
+
 /-!
 # Frobenius through a square-zero quotient
 

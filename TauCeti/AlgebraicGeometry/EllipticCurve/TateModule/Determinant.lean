@@ -9,28 +9,34 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.WeilPairing
 public import Mathlib.LinearAlgebra.Determinant
 import TauCeti.LinearAlgebra.Determinant.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant of the elliptic Tate-module representation
 
-For an elliptic curve over a field `F`, a separably closed extension `K`, and a prime `ℓ`
-invertible in `K`, the determinant of the action of `Gal(K/F)` on `T_ℓ E` is the `ℓ`-adic
-cyclotomic character. The statement uses `LinearMap.det` and is independent of a basis of the
-Tate module or a generator of `ℤ_ℓ(1)`.
+For an elliptic curve over a field $`F`, a separably closed extension $`K`, and a prime
+$`\mathcal{l}` invertible in $`K`, the determinant of the action of $`\operatorname{Gal}(K/F)` on
+$`T_{\mathcal{l}} E` is the $`\mathcal{l}`-adic cyclotomic character. The statement uses
+{name}`LinearMap.det` and is independent of a basis of the Tate module or a generator of
+$`\mathbb{Z}_{\mathcal{l}}(1)`.
 
-The alternating Weil pairing identifies the determinant action with the action on the Tate
-twist. This uses the rank-two determinant transformation law
-`LinearMap.det_eq_of_compl₁₂_self_eq_smul` from `TauCeti.LinearAlgebra.Determinant.Basic`, together
-with nondegeneracy of `WeierstrassCurve.tateModuleWeilPairing`. Cancellation is justified by
-the rank-one freeness of the Tate twist, so it does not require a perfect-pairing theorem.
+The alternating Weil pairing identifies the determinant action with the action on the Tate twist.
+This uses the rank-two determinant transformation law
+{name}`LinearMap.det_eq_of_compl₁₂_self_eq_smul` from
+{module}`TauCeti.LinearAlgebra.Determinant.Basic`, together with nondegeneracy of
+{name}`WeierstrassCurve.tateModuleWeilPairing`. Cancellation is justified by the rank-one freeness
+of the Tate twist, so it does not require a perfect-pairing theorem.
 
 ## Main result
 
-* `TauCeti.det_tateModuleGaloisRepresentation`: the determinant is the cyclotomic character.
+* {forward}`TauCeti.det_tateModuleGaloisRepresentation`: the determinant is the cyclotomic
+  character.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.7–8.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], III.7–8.
 -/
 
 public section
@@ -44,8 +50,8 @@ namespace TauCeti
 variable {F K : Type*} [Field F] [Field K] [DecidableEq K] [IsSepClosed K] [Algebra F K]
   {W : WeierstrassCurve F} [W.IsElliptic] {ℓ : ℕ} [Fact ℓ.Prime]
 
-/-- **The determinant of the elliptic `ℓ`-adic Galois representation is the cyclotomic
-character.** The extension is allowed to be any separably closed extension of the ground
+/-- *The determinant of the elliptic {lean}`ℓ`-adic Galois representation is the cyclotomic
+character.* The extension is allowed to be any separably closed extension of the ground
 field, and the equality is independent of all choices of bases. -/
 @[simp]
 theorem det_tateModuleGaloisRepresentation (hℓ : (ℓ : K) ≠ 0) (σ : K ≃ₐ[F] K) :

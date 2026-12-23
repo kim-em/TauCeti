@@ -10,48 +10,60 @@ public import Mathlib.CategoryTheory.Elements
 public import TauCeti.Algebra.Category.AlgCat.Sections
 public import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 public import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Counit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over a functor on commutative algebras
 
-Let `F : (CommAlgCat R)ᵒᵖᵒᵖ ⥤ Type u` be a presheaf on the algebraic affine site. A module over
-`F` assigns an `A`-module `M_x` to every point `x ∈ F(A)` together with base change isomorphisms
-`B ⊗_A M_x ≅ M_{F(φ) x}` for every algebra map `φ : A → B`, satisfying the unit and cocycle
-conditions of the extension of scalars pseudofunctor
-`CommRingCat.moduleCatExtendScalarsPseudofunctor` (Strickland, Formal schemes and formal groups,
-Definition 2.42).
+Let $`F : (\operatorname{CommAlgCat} R)^{\mathrm{op}\,\mathrm{op}} \to \operatorname{Type} u` be a
+presheaf on the algebraic affine site. A module over $`F` assigns an $`A`-module $`M_x` to every
+point $`x \in F(A)` together with base change isomorphisms
+$`B \otimes_A M_x \cong M_{F(\varphi)(x)}` for every algebra map $`\varphi : A \to B`, satisfying
+the unit and cocycle conditions of the extension of scalars pseudofunctor
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Pseudofunctor")}`CommRingCat.moduleCatExtendScalarsPseudofunctor`
+(Strickland, Formal schemes and formal groups, Definition 2.42).
 
 ## Main definitions
 
-* `TauCeti.FunctorOfPoints.Module F`: modules over `F`.
-* `TauCeti.FunctorOfPoints.Module.Hom`: morphisms of modules, families of linear maps commuting
-  with base change; these form a category.
-* `TauCeti.FunctorOfPoints.Module.evalAt x`: evaluation at a point `x`.
-* `TauCeti.FunctorOfPoints.Module.structureSheaf F`: the structure sheaf `x ↦ A`.
-* `TauCeti.FunctorOfPoints.Module.pullback α`: pullback along a natural transformation
-  `α : F ⟶ G`, with `pullbackId` and `pullbackComp`.
-* `TauCeti.FunctorOfPoints.Module.sections M`: the global sections `Γ(F, M)`, compatible families
-  of elements `s_x ∈ M_x`, a module over the ring `Γ(F, 𝒪)` of sections of the structure sheaf.
+* {forward}`TauCeti.FunctorOfPoints.Module` $`F`: modules over $`F`.
+* {forward}`TauCeti.FunctorOfPoints.Module.Hom`: morphisms of modules, families of linear maps
+  commuting with base change; these form a category.
+* {forward}`TauCeti.FunctorOfPoints.Module.evalAt` $`x`: evaluation at a point $`x`.
+* {forward}`TauCeti.FunctorOfPoints.Module.structureSheaf` $`F`: the structure sheaf $`x \mapsto A`.
+* {forward}`TauCeti.FunctorOfPoints.Module.pullback` $`\alpha`: pullback along a natural
+  transformation $`\alpha : F \longrightarrow G`, with
+  {forward (full := TauCeti.FunctorOfPoints.Module.pullbackId)}`pullbackId` and
+  {forward (full := TauCeti.FunctorOfPoints.Module.pullbackComp)}`pullbackComp`.
+* {forward}`TauCeti.FunctorOfPoints.Module.sections` $`M`: the global sections $`\Gamma(F, M)`,
+  compatible families of elements $`s_x \in M_x`, a module over the ring $`\Gamma(F, \mathcal{O})`
+  of sections of the structure sheaf.
 
 ## Implementation notes
 
-The unit and cocycle conditions use Mathlib's `ModuleCat.extendScalarsId` and
-`ModuleCat.extendScalarsComp`, the unitor and compositor of
-`CommRingCat.moduleCatExtendScalarsPseudofunctor`, in the forms `ModuleCat.extendScalarsId'` and
-`ModuleCat.extendScalarsComp'` whose source is extension of scalars along `(𝟙 A).hom` and
-`(φ ≫ ψ).hom` on the nose; the two forms agree only after unfolding, which rewriting cannot see
-through. Since `F.map (𝟙 _) x` and `F.map (φ ≫ ψ) x` are only propositionally equal to `x` and
-`F.map ψ (F.map φ x)`, these conditions also involve `eqToHom`.
+The unit and cocycle conditions use Mathlib's {name}`ModuleCat.extendScalarsId` and
+{name}`ModuleCat.extendScalarsComp`, the unitor and compositor of
+{name (scope := "Mathlib.Algebra.Category.ModuleCat.Pseudofunctor")}`CommRingCat.moduleCatExtendScalarsPseudofunctor`,
+in the forms {name}`ModuleCat.extendScalarsId'` and {name}`ModuleCat.extendScalarsComp'` whose
+source is extension of scalars along the ring map underlying $`\mathbb{1}_A` and the ring map
+underlying $`\varphi \gg \psi` on the nose; the two forms agree only after unfolding, which
+rewriting cannot see through. Since $`F(\mathbb{1})(x)` and $`F(\varphi \gg \psi)(x)` are only
+propositionally equal to $`x` and $`F(\psi)(F(\varphi)(x))`, these conditions also involve
+{name (full := CategoryTheory.eqToHom)}`eqToHom`.
 
-The structure sheaf uses the unit isomorphism of the monoidal functor `ModuleCat.extendScalars`
-as its base change isomorphism; its cocycle condition is the monoidality of
-`ModuleCat.extendScalarsComp'`. Its `R`-algebra of global sections `Γ(F, 𝒪)` is
-`sectionsSubalgebra F`, Mathlib's flat sections `AlgCat.sectionsSubalgebra` of the functor
-`(A, x) ↦ A` on the category of elements of `F`; these are the global sections of
-`structureSheaf F` (`mem_sectionsSubalgebra_iff`).
+The structure sheaf uses the unit isomorphism of the monoidal functor
+{name}`ModuleCat.extendScalars` as its base change isomorphism; its cocycle condition is the
+monoidality of {name}`ModuleCat.extendScalarsComp'`. Its $`R`-algebra of global sections
+$`\Gamma(F, \mathcal{O})` is
+{forward (full := TauCeti.FunctorOfPoints.Module.sectionsSubalgebra)}`sectionsSubalgebra` of $`F`,
+Mathlib's flat sections {name}`AlgCat.sectionsSubalgebra` of the functor $`(A, x) \mapsto A` on the
+category of elements of $`F`; these are the global sections of
+{forward (full := TauCeti.FunctorOfPoints.Module.structureSheaf)}`structureSheaf` $`F`
+({forward (full := TauCeti.FunctorOfPoints.Module.mem_sectionsSubalgebra_iff)}`mem_sectionsSubalgebra_iff`).
 
-Global sections are indexed by all points of `F`, so they live in `Type (u + 1)`; no limit over
-the large category of points is formed.
+Global sections are indexed by all points of $`F`, so they live in {forward_lean}`Type (u + 1)`; no
+limit over the large category of points is formed.
 -/
 
 @[expose] public section
@@ -67,9 +79,9 @@ variable {R : Type u} [CommRing R]
 
 namespace FunctorOfPoints
 
-/-- A module over a presheaf `F` on the algebraic affine site: an `A`-module for every point
-`x ∈ F(A)`, with base change isomorphisms `B ⊗_A M_x ≅ M_{F(φ) x}` satisfying the unit and
-cocycle conditions of extension of scalars. -/
+/-- A module over a presheaf {lean}`F` on the algebraic affine site: an $`A`-module for every point
+$`x \in F(A)`, with base change isomorphisms $`B \otimes_A M_x \cong M_{F(\varphi)(x)}` satisfying
+the unit and cocycle conditions of extension of scalars. -/
 structure Module (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) where
   /-- The module at a point. -/
   obj : ∀ {A : CommAlgCat.{u} R}, F.obj (op (op A)) → ModuleCat.{u} A
@@ -95,7 +107,8 @@ namespace Module
 
 variable {F G H : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
 
-/-- The cocycle condition, with the intermediate point `F.map φ x` replaced by an equal point. -/
+/-- The cocycle condition, with the intermediate point {lean}`F.map φ.op.op x` replaced by an equal
+point. -/
 lemma baseChange_comp_of_eq (M : Module F) {A B C : CommAlgCat.{u} R} (φ : A ⟶ B) (ψ : B ⟶ C)
     (x : F.obj (op (op A))) (y : F.obj (op (op B))) (h : F.map φ.op.op x = y) :
     (M.baseChange (φ ≫ ψ) x).hom =
@@ -107,7 +120,7 @@ lemma baseChange_comp_of_eq (M : Module F) {A B C : CommAlgCat.{u} R} (φ : A �
   subst h
   simp [M.baseChange_comp]
 
-/-- A morphism of modules over `F`: a family of linear maps commuting with base change. -/
+/-- A morphism of modules over {lean}`F`: a family of linear maps commuting with base change. -/
 structure Hom (M N : Module F) where
   /-- The linear map at a point. -/
   app : ∀ {A : CommAlgCat.{u} R} (x : F.obj (op (op A))), M.obj x ⟶ N.obj x
@@ -145,7 +158,7 @@ lemma comp_app {M N P : Module F} (f : M ⟶ N) (g : N ⟶ P) {A : CommAlgCat.{u
     (f ≫ g).app x = f.app x ≫ g.app x :=
   rfl
 
-/-- Evaluation of modules over `F` at a point `x`. -/
+/-- Evaluation of modules over {lean}`F` at a point {lean}`x`. -/
 @[simps, implicit_reducible]
 def evalAt {A : CommAlgCat.{u} R} (x : F.obj (op (op A))) : Module F ⥤ ModuleCat.{u} A where
   obj M := M.obj x
@@ -170,8 +183,9 @@ def isoMk {M N : Module F}
 section structureSheaf
 
 variable (F) in
-/-- The structure sheaf of `F`, sending a point `x ∈ F(A)` to `A`. Its base change isomorphisms
-`B ⊗_A A ≅ B` are the unit isomorphisms of the monoidal functor `ModuleCat.extendScalars`. -/
+/-- The structure sheaf of {lean}`F`, sending a point $`x \in F(A)` to $`A`. Its base change
+isomorphisms $`B \otimes_A A \cong B` are the unit isomorphisms of the monoidal functor
+{name}`ModuleCat.extendScalars`. -/
 @[simps]
 noncomputable def structureSheaf : Module F where
   obj {A} _ := 𝟙_ (ModuleCat.{u} A)
@@ -193,8 +207,8 @@ end structureSheaf
 
 section pullback
 
-/-- Pullback of modules along a natural transformation `α : F ⟶ G`: the module at a point `x` of
-`F` is the module at the point `α x` of `G`. -/
+/-- Pullback of modules along a natural transformation $`\alpha : F \longrightarrow G`: the module
+at a point $`x` of {lean}`F` is the module at the point $`\alpha x` of {lean}`G`. -/
 @[simps]
 noncomputable def pullbackObj (α : F ⟶ G) (M : Module G) : Module F where
   obj x := M.obj (α.app _ x)
@@ -207,7 +221,7 @@ noncomputable def pullbackObj (α : F ⟶ G) (M : Module G) : Module F where
     rw [Iso.trans_hom, M.baseChange_comp_of_eq φ ψ _ _ (NatTrans.naturality_apply α φ.op.op x).symm]
     simp
 
-/-- Pullback of modules along a natural transformation `α : F ⟶ G`. -/
+/-- Pullback of modules along a natural transformation $`\alpha : F \longrightarrow G`. -/
 @[simps]
 noncomputable def pullback (α : F ⟶ G) : Module G ⥤ Module F where
   obj := pullbackObj α
@@ -246,8 +260,8 @@ end pullback
 
 section sections
 
-/-- The `φ`-semilinear map `M_x → M_{F(φ) x}`, `m ↦ 1 ⊗ m`, underlying the base change
-isomorphism along `φ`. -/
+/-- The {lean}`φ`-semilinear map $`M_x \to M_{F(\varphi) x}`, $`m \mapsto 1 \otimes m`, underlying
+the base change isomorphism along {lean}`φ`. -/
 noncomputable def baseChangeSemilinearMap (M : Module F) {A B : CommAlgCat.{u} R} (φ : A ⟶ B)
     (x : F.obj (op (op A))) : M.obj x →ₛₗ[(φ.hom : A →+* B)] M.obj (F.map φ.op.op x) :=
   ModuleCat.extendScalarsHomEquivSemilinearMap _ _ _ (M.baseChange φ x).hom
@@ -259,8 +273,8 @@ lemma baseChangeSemilinearMap_apply (M : Module F) {A B : CommAlgCat.{u} R} (φ 
   ModuleCat.extendScalarsHomEquivSemilinearMap_apply _ _ m
 
 open TensorProduct in
-/-- The base change isomorphism `A' ⊗_A M_x ≅ M_{F(φ) x}` as a linear equivalence, for the
-algebra structure given by `φ`. -/
+/-- The base change isomorphism $`A' \otimes_A M_x \cong M_{F(\varphi)(x)}` as a linear equivalence,
+for the algebra structure given by {lean}`φ`. -/
 noncomputable def objMapLinearEquiv (M : Module F) {A A' : CommAlgCat.{u} R} (φ : A ⟶ A')
     (x : F.obj (op (op A))) :
     letI := φ.hom.toRingHom.toAlgebra
@@ -269,7 +283,8 @@ noncomputable def objMapLinearEquiv (M : Module F) {A A' : CommAlgCat.{u} R} (φ
   ((ModuleCat.extendScalarsAlgebraMapIso (M.obj x)).symm ≪≫ M.baseChange φ x).toLinearEquiv
 
 open TensorProduct in
-/-- `objMapLinearEquiv` sends `a' ⊗ m` to `a'` times the base change of `m`. -/
+/-- {name}`objMapLinearEquiv` sends $`a' \otimes m` to {lean}`a'` times the base change of
+{lean}`m`. -/
 @[simp]
 theorem objMapLinearEquiv_tmul (M : Module F) {A A' : CommAlgCat.{u} R} (φ : A ⟶ A')
     (x : F.obj (op (op A))) (a' : A') (m : M.obj x) :
@@ -281,9 +296,10 @@ theorem objMapLinearEquiv_tmul (M : Module F) {A A' : CommAlgCat.{u} R} (φ : A 
   exact (ModuleCat.extendScalarsAlgebraMapIso_inv_tmul (M.obj x) a' m).trans
     (congrArg (· ⊗ₜ m) (mul_one a').symm)
 
-/-- The global sections `Γ(F, M)` of a module `M` over `F`: the families `(s_x ∈ M_x)_x` indexed
-by all points `x` of `F` that are compatible with base change, `1 ⊗ s_x ↦ s_{F(φ) x}`. They form
-an additive subgroup of the product of all the modules `M_x`, in `Type (u + 1)`. -/
+/-- The global sections $`\Gamma(F, M)` of a module {lean}`M` over {lean}`F`: the families
+$`(s_x \in M_x)_x` indexed by all points $`x` of {lean}`F` that are compatible with base change,
+$`1 \otimes s_x \mapsto s_{F(\varphi) x}`. They form an additive subgroup of the product of all the
+modules $`M_x`, in {lean}`Type (u + 1)`. -/
 noncomputable def sections (M : Module F) :
     AddSubgroup (∀ (A : CommAlgCat.{u} R) (x : F.obj (op (op A))), M.obj x) where
   carrier := {s | ∀ {A B : CommAlgCat.{u} R} (φ : A ⟶ B) (x : F.obj (op (op A))),
@@ -309,21 +325,21 @@ lemma structureSheaf_baseChangeSemilinearMap_apply {A B : CommAlgCat.{u} R} (φ 
     ((ModuleCat.extendScalars_η_tmul (φ.hom : A →+* B) 1 a).trans (mul_one _))
 
 variable (F) in
-/-- The functor on the category of elements of `F` sending a point `x ∈ F(A)` to the algebra
-`A`. -/
+/-- The functor on the category of elements of {lean}`F` sending a point $`x \in F(A)` to the
+algebra $`A`. -/
 noncomputable def pointAlgebraFunctor : F.Elements ⥤ AlgCat.{u} R :=
   Functor.Elements.π F ⋙ unopUnop _ ⋙ forget₂ (CommAlgCat.{u} R) (AlgCat.{u} R)
 
 variable (F) in
-/-- The `R`-algebra `Γ(F, 𝒪)` of global sections of the structure sheaf: the flat sections of
-`pointAlgebraFunctor F`, that is the families `(a_x ∈ A)_x` indexed by all points `x ∈ F(A)` with
-`φ (a_x) = a_{F(φ) x}`. These are the global sections of `structureSheaf F`
-(`mem_sectionsSubalgebra_iff`). -/
+/-- The {lean}`R`-algebra $`\Gamma(F, \mathcal{O})` of global sections of the structure sheaf: the
+flat sections of {lean}`pointAlgebraFunctor F`, that is the families $`(a_x \in A)_x` indexed by all
+points $`x \in F(A)` with $`\varphi (a_x) = a_{F(\varphi) x}`. These are the global sections of
+{lean}`structureSheaf F` ({forward}`mem_sectionsSubalgebra_iff`). -/
 noncomputable abbrev sectionsSubalgebra : Subalgebra R (∀ j, (pointAlgebraFunctor F).obj j) :=
   AlgCat.sectionsSubalgebra (pointAlgebraFunctor F)
 
-/-- The value at a point `x ∈ F(A)` of a global section of the structure sheaf, as an element
-of `A`. -/
+/-- The value at a point $`x \in F(A)` of a global section of the structure sheaf, as an element
+of {lean}`A`. -/
 noncomputable def sectionsApply (a : sectionsSubalgebra F) {A : CommAlgCat.{u} R}
     (x : F.obj (op (op A))) : A :=
   a.val (F.elementsMk (op (op A)) x)
@@ -335,7 +351,7 @@ lemma map_sectionsApply (a : sectionsSubalgebra F) {A B : CommAlgCat.{u} R}
     (show F.elementsMk (op (op A)) x ⟶ F.elementsMk (op (op B)) (F.map φ.op.op x) from
       ⟨φ.op.op, rfl⟩)
 
-/-- `Γ(F, 𝒪)` consists of the global sections of the structure sheaf. -/
+/-- $`\Gamma(F, \mathcal{O})` consists of the global sections of the structure sheaf. -/
 lemma mem_sectionsSubalgebra_iff (a : ∀ j, (pointAlgebraFunctor F).obj j) :
     a ∈ sectionsSubalgebra F ↔
       (fun (A : CommAlgCat.{u} R) (x : F.obj (op (op A))) ↦ a (F.elementsMk (op (op A)) x)) ∈
@@ -365,8 +381,8 @@ lemma coe_smul (M : Module F) (a : sectionsSubalgebra F) (s : M.sections) {A : C
       sectionsApply a x • (s : ∀ (A : CommAlgCat.{u} R) (x : F.obj (op (op A))), M.obj x) A x :=
   rfl
 
-/-- The global sections of a module over `F` form a module over the `R`-algebra `Γ(F, 𝒪)` of
-global sections of the structure sheaf. -/
+/-- The global sections of a module over {lean}`F` form a module over the {lean}`R`-algebra
+$`\Gamma(F, \mathcal{O})` of global sections of the structure sheaf. -/
 noncomputable instance (M : Module F) : _root_.Module (sectionsSubalgebra F) M.sections where
   one_smul _ := Subtype.ext <| funext₂ fun _ _ ↦ one_smul _ _
   mul_smul _ _ _ := Subtype.ext <| funext₂ fun _ _ ↦ mul_smul _ _ _

@@ -8,102 +8,129 @@ module
 public import Mathlib.RingTheory.Smooth.Basic
 public import Mathlib.RingTheory.Smooth.StandardSmooth
 public import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tate normal form
 
-For `a b : R`, the Weierstrass curve in **Tate normal form** is
+For $`a, b \in R`, the Weierstrass curve in *Tate normal form* is
 
-`Y² + aXY + bY = X³ + bX²`,
+$`Y^2 + aXY + bY = X^3 + bX^2`,
 
-that is, `a₁ = a`, `a₂ = a₃ = b` and `a₄ = a₆ = 0` (`WeierstrassCurve.tateNormalForm`). The point
-`(0, 0)` lies on it. Its discriminant is
-`b³ (a³ - a⁴ - 8a²b + 36ab - 16b² - 27b)`, so `b` is a unit whenever the curve is elliptic.
+that is, $`a_1 = a`, $`a_2 = a_3 = b` and $`a_4 = a_6 = 0`
+({forward}`WeierstrassCurve.tateNormalForm`). The point $`(0, 0)` lies on it. Its discriminant is
+$`b^3 (a^3 - a^4 - 8a^2b + 36ab - 16b^2 - 27b)`, so $`b` is a unit whenever the curve is elliptic.
 
-Let `W` be a Weierstrass curve over a commutative ring `R` and `(x, y)` a point of `W` with
-coordinates in `R`. Suppose that the `2`-division polynomial `ψ₂ = 2Y + a₁X + a₃` is a unit at
-`(x, y)` and that the `3`-division polynomial `Ψ₃` is a unit at `x`. For an elliptic curve over a
-field these say that the point `(x, y)` is killed neither by `2` nor by `3`; over a ring they say
-this at every point of `Spec R`. Then exactly one change of variables carries `W` to Tate
-normal form and `(x, y)` to `(0, 0)`
-(`WeierstrassCurve.existsUnique_variableChange_tateNormalForm`).
-It is `WeierstrassCurve.toTateNormalForm`, given by
+Let $`W` be a Weierstrass curve over a commutative ring $`R` and $`(x, y)` a point of $`W` with
+coordinates in $`R`. Suppose that the $`2`-division polynomial $`\psi_2 = 2Y + a_1X + a_3` is a unit
+at $`(x, y)` and that the $`3`-division polynomial $`\Psi_3` is a unit at $`x`. For an elliptic
+curve over a field these say that the point $`(x, y)` is killed neither by $`2` nor by $`3`; over a
+ring they say this at every point of $`\operatorname{Spec} R`. Then exactly one change of variables
+carries $`W` to Tate normal form and $`(x, y)` to $`(0, 0)`
+({forward}`WeierstrassCurve.existsUnique_variableChange_tateNormalForm`). It is
+{forward}`WeierstrassCurve.toTateNormalForm`, given by
 
-`u = ψ₂³ / Ψ₃,  r = x,  s = (a₄ + 2a₂x - a₁y + 3x²) / ψ₂,  t = y`,
+$`u = \psi_2^3 / \Psi_3, r = x, s = (a_4 + 2a_2x - a_1y + 3x^2) / \psi_2, t = y`,
 
-and the resulting curve has `b = Ψ₃³ / ψ₂⁸`. No hypothesis on `R` is needed. The translation
-`(r, t) = (x, y)` moves the point to the origin, `s` makes the tangent line there horizontal
-(`a₄ = 0`), and `u` makes `a₂ = a₃`. The identity behind the last step is
-`(C • W).b₈ = u⁻⁸ Ψ₃(r)` (`WeierstrassCurve.variableChange_b₈_eq_eval_Ψ₃`): once `a₄ = a₆ = 0`,
-the invariant `b₈` is `a₂a₃²`. For an elliptic `W` the two unit conditions are also necessary
-(`WeierstrassCurve.exists_variableChange_tateNormalForm_iff`). The construction commutes with base
-change (`WeierstrassCurve.toTateNormalForm_map`).
+and the resulting curve has $`b = \Psi_3^3 / \psi_2^8`. No hypothesis on $`R` is needed. The
+translation $`(r, t) = (x, y)` moves the point to the origin, $`s` makes the tangent line there
+horizontal ($`a_4 = 0`), and $`u` makes $`a_2 = a_3`. The identity behind the last step is
+$`b_8(C \cdot W) = u^{-8} \Psi_3(r)` ({name}`WeierstrassCurve.variableChange_b₈_eq_eval_Ψ₃`): once
+$`a_4 = a_6 = 0`, the invariant $`b_8` is $`a_2a_3^2`. For an elliptic $`W` the two unit conditions
+are also necessary ({forward}`WeierstrassCurve.exists_variableChange_tateNormalForm_iff`). The
+construction commutes with base change ({forward}`WeierstrassCurve.toTateNormalForm_map`).
 
-Finally, `WeierstrassCurve.UniversalTate.curve` is the Tate normal form with indeterminate
-coefficients over `ℤ[A, B][Δ⁻¹]`. It is elliptic, and every elliptic Tate normal form over a
-commutative ring is its base change along exactly one ring homomorphism
-(`WeierstrassCurve.UniversalTate.map_lift`, `WeierstrassCurve.UniversalTate.eq_lift`), naturally in
-the base ring (`WeierstrassCurve.UniversalTate.comp_lift`). Specialising to `a = 1` gives the
-one-parameter family `Y² + XY + bY = X³ + bX²` with discriminant `b⁴(1 - 16b)`
-(`WeierstrassCurve.tateNormalForm_one_Δ`), whose universal parameter ring
-`ℤ[B, (B(1 - 16B))⁻¹]` (`WeierstrassCurve.UniversalGammaOneFour.Ring`) is standard smooth of
-relative dimension `1` over `ℤ`
-(`WeierstrassCurve.UniversalGammaOneFour.isStandardSmoothOfRelativeDimension`).
+Finally, {forward}`WeierstrassCurve.UniversalTate.curve` is the Tate normal form with indeterminate
+coefficients over $`\mathbb{Z}[A, B][\Delta^{-1}]`. It is elliptic, and every elliptic Tate normal
+form over a commutative ring is its base change along exactly one ring homomorphism
+({forward}`WeierstrassCurve.UniversalTate.map_lift`,
+{forward}`WeierstrassCurve.UniversalTate.eq_lift`), naturally in the base ring
+({forward}`WeierstrassCurve.UniversalTate.comp_lift`). Specialising to $`a = 1` gives the
+one-parameter family $`Y^2 + XY + bY = X^3 + bX^2` with discriminant $`b^4(1 - 16b)`
+({forward}`WeierstrassCurve.tateNormalForm_one_Δ`), whose universal parameter ring
+$`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` ({forward}`WeierstrassCurve.UniversalGammaOneFour.Ring`) is
+standard smooth of relative dimension $`1` over $`\mathbb{Z}`
+({forward}`WeierstrassCurve.UniversalGammaOneFour.isStandardSmoothOfRelativeDimension`).
 
 ## Main definitions
 
-* `WeierstrassCurve.tateNormalForm a b`: the curve `Y² + aXY + bY = X³ + bX²`.
-* `WeierstrassCurve.toTateNormalForm`: the change of variables to Tate normal form centred at a
-  point where `ψ₂` and `Ψ₃` are units.
-* `WeierstrassCurve.UniversalTate.Ring`, `WeierstrassCurve.UniversalTate.curve`: the ring
-  `ℤ[A, B][Δ⁻¹]` and the universal elliptic Tate normal form over it.
-* `WeierstrassCurve.UniversalTate.lift`: the classifying homomorphism `ℤ[A, B][Δ⁻¹] →+* R` of an
-  elliptic Tate normal form over `R`.
-* `WeierstrassCurve.UniversalTate.curveULift`: the universal elliptic Tate normal form over the copy
-  `ULift.{u} ℤ[A, B][Δ⁻¹]` of `ℤ[A, B][Δ⁻¹]` in `Type u`, over which it is read in schemes of
-  universe `u`.
-* `WeierstrassCurve.UniversalGammaOneFour.Ring`, `WeierstrassCurve.UniversalGammaOneFour.curve`:
-  the ring `ℤ[B, (B(1 - 16B))⁻¹]` and the universal elliptic Tate normal form with `a = 1`.
+* {forward}`WeierstrassCurve.tateNormalForm` $`a` $`b`: the curve $`Y^2 + aXY + bY = X^3 + bX^2`.
+* {forward}`WeierstrassCurve.toTateNormalForm`: the change of variables to Tate normal form centred
+  at a point where $`\psi_2` and $`\Psi_3` are units.
+* {forward}`WeierstrassCurve.UniversalTate.Ring`, {forward}`WeierstrassCurve.UniversalTate.curve`:
+  the ring $`\mathbb{Z}[A, B][\Delta^{-1}]` and the universal elliptic Tate normal form over it.
+* {forward}`WeierstrassCurve.UniversalTate.lift`: the classifying homomorphism from
+  $`\mathbb{Z}[A, B][\Delta^{-1}]` to $`R` of an elliptic Tate normal form over $`R`.
+* {forward}`WeierstrassCurve.UniversalTate.curveULift`: the universal elliptic Tate normal form over
+  the copy $`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]` of
+  $`\mathbb{Z}[A, B][\Delta^{-1}]` in {forward_lean}`Type u`, over which it is read in schemes of
+  universe $`u`.
+* {forward}`WeierstrassCurve.UniversalGammaOneFour.Ring`,
+  {forward}`WeierstrassCurve.UniversalGammaOneFour.curve`: the ring
+  $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` and the universal elliptic Tate normal form with $`a = 1`.
 
 ## Main results
 
-* `WeierstrassCurve.tateNormalForm_Δ`: the discriminant of the Tate normal form.
-* `WeierstrassCurve.tateNormalForm_one_Δ`, `WeierstrassCurve.isUnit_tateNormalForm_one_Δ_iff`: the
-  discriminant `b⁴(1 - 16b)` and ellipticity criterion for the `a = 1` specialization.
-* `WeierstrassCurve.equation_tateNormalForm_neg_mul_sub_one`,
-  `WeierstrassCurve.evalEval_ψ₂_tateNormalForm_neg_mul_sub_one`: the point `(-b, b(a - 1))` lies on
-  the Tate normal form and has `ψ₂(-b, b(a - 1)) = b(a - 1)`.
-* `WeierstrassCurve.toTateNormalForm_smul`: the change of variables produces a Tate normal form,
-  with explicit coefficients.
-* `WeierstrassCurve.eq_toTateNormalForm`: it is the only change of variables doing so that sends
-  `(x, y)` to `(0, 0)`.
-* `WeierstrassCurve.existsUnique_variableChange_tateNormalForm`: existence and uniqueness together.
-* `WeierstrassCurve.exists_variableChange_tateNormalForm_iff`: for elliptic `W`, such a change of
-  variables exists exactly when `(x, y)` lies on `W` and `ψ₂` and `Ψ₃` are units there.
-* The instance `Algebra.Smooth ℤ WeierstrassCurve.UniversalTate.Ring`: the ring `ℤ[A, B][Δ⁻¹]` is
-  smooth over `ℤ`.
-* `WeierstrassCurve.UniversalGammaOneFour.isStandardSmoothOfRelativeDimension`: the ring
-  `ℤ[B, (B(1 - 16B))⁻¹]` is standard smooth of relative dimension `1` over `ℤ`.
+* {forward}`WeierstrassCurve.tateNormalForm_Δ`: the discriminant of the Tate normal form.
+* {forward}`WeierstrassCurve.tateNormalForm_one_Δ`,
+  {forward}`WeierstrassCurve.isUnit_tateNormalForm_one_Δ_iff`: the discriminant $`b^4(1 - 16b)` and
+  ellipticity criterion for the $`a = 1` specialization.
+* {forward}`WeierstrassCurve.equation_tateNormalForm_neg_mul_sub_one`,
+  {forward}`WeierstrassCurve.evalEval_ψ₂_tateNormalForm_neg_mul_sub_one`: the point
+  $`(-b, b(a - 1))` lies on the Tate normal form and has $`\psi_2(-b, b(a - 1)) = b(a - 1)`.
+* {forward}`WeierstrassCurve.toTateNormalForm_smul`: the change of variables produces a Tate normal
+  form, with explicit coefficients.
+* {forward}`WeierstrassCurve.eq_toTateNormalForm`: it is the only change of variables doing so that
+  sends $`(x, y)` to $`(0, 0)`.
+* {forward}`WeierstrassCurve.existsUnique_variableChange_tateNormalForm`: existence and uniqueness
+  together.
+* {forward}`WeierstrassCurve.exists_variableChange_tateNormalForm_iff`: for elliptic $`W`, such a
+  change of variables exists exactly when $`(x, y)` lies on $`W` and $`\psi_2` and $`\Psi_3` are
+  units there.
+* The instance {lean}`Algebra.Smooth ℤ WeierstrassCurve.UniversalTate.Ring`: the ring
+  $`\mathbb{Z}[A, B][\Delta^{-1}]` is smooth over $`\mathbb{Z}`.
+* {forward}`WeierstrassCurve.UniversalGammaOneFour.isStandardSmoothOfRelativeDimension`: the ring
+  $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` is standard smooth of relative dimension $`1` over
+  $`\mathbb{Z}`.
 
 ## Provenance
 
-The `UniversalTate` namespace adapts the construction of the universal elliptic Weierstrass curve in
-`TauCeti/AlgebraicGeometry/EllipticCurve/Universal.lean` to two coefficients: `UniversalTate.Ring`
-is `Localization.Away` of the discriminant as `Universal.EllipticRing` is, `UniversalTate.curve` is
-the base change of the polynomial curve as `Universal.ellipticCurve` is, `Ring.ringHom_ext` follows
-`Universal.EllipticRing.ringHom_ext`, and `lift`, `lift_comp_algebraMap`, `lift_algebraMap`,
-`map_lift`, `comp_lift` and `eq_lift` follow the classifying homomorphism `specializeElliptic` and
-its lemmas `specializeElliptic_comp_algebraMap`, `specializeElliptic_algebraMap`,
-`map_specializeElliptic`, `specializeElliptic_map` and `specializeElliptic_map_ellipticCurve`.
+The {forward}`WeierstrassCurve.UniversalTate` namespace adapts the construction of the universal
+elliptic Weierstrass curve in {module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.Universal`
+to two coefficients: {forward (full := WeierstrassCurve.UniversalTate.Ring)}`UniversalTate.Ring` is
+{name}`Localization.Away` of the discriminant as
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.Universal.EllipticRing`
+is, {forward (full := WeierstrassCurve.UniversalTate.curve)}`UniversalTate.curve` is the base change
+of the polynomial curve as
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.Universal.ellipticCurve`
+is, {forward (full := WeierstrassCurve.UniversalTate.Ring.ringHom_ext)}`Ring.ringHom_ext` follows
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.Universal.EllipticRing.ringHom_ext`,
+and {tactic}`lift`,
+{forward (full := WeierstrassCurve.UniversalTate.lift_comp_algebraMap)}`lift_comp_algebraMap`,
+{forward (full := WeierstrassCurve.UniversalTate.lift_algebraMap)}`lift_algebraMap`,
+{forward (full := WeierstrassCurve.UniversalTate.map_lift)}`map_lift`,
+{forward (full := WeierstrassCurve.UniversalTate.comp_lift)}`comp_lift` and
+{forward (full := WeierstrassCurve.UniversalTate.eq_lift)}`eq_lift` follow the classifying
+homomorphism
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.specializeElliptic`
+and its lemmas
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.specializeElliptic_comp_algebraMap`,
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.specializeElliptic_algebraMap`,
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.map_specializeElliptic`,
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.specializeElliptic_map`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Universal")}`WeierstrassCurve.specializeElliptic_map_ellipticCurve`.
 
 ## References
 
-* [J. H. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], Exercise 8.13, where the
-  normal form is written `y² + (1 - c)xy - by = x³ - bx²`; it is the present one with
-  `a = 1 - c` and `b` replaced by `-b`.
-* D. S. Kubert, *Universal bounds on the torsion of elliptic curves*, Proc. London Math. Soc. (3)
-  33 (1976), 193–237, Table 3 (`X₁(4)`).
-* D. Loeffler, *Modular Curves*, lecture notes, §3.3.
+* {cite "silverman2009"}[J. H. Silverman, _The Arithmetic of Elliptic Curves_], Exercise 8.13, where
+  the normal form is written $`y^2 + (1 - c)xy - by = x^3 - bx^2`; it is the present one with
+  $`a = 1 - c` and $`b` replaced by $`-b`.
+* D. S. Kubert, _Universal bounds on the torsion of elliptic curves_, Proc. London Math. Soc. (3)
+  33 (1976), 193–237, Table 3 ($`X_1(4)`).
+* D. Loeffler, _Modular Curves_, lecture notes, §3.3.
 -/
 
 public section
@@ -114,8 +141,8 @@ variable {R : Type*} [CommRing R]
 
 /-! ### The Tate normal form -/
 
-/-- The Weierstrass curve `Y² + aXY + bY = X³ + bX²` in **Tate normal form**:
-`a₁ = a`, `a₂ = a₃ = b` and `a₄ = a₆ = 0`. -/
+/-- The Weierstrass curve $`Y^2 + aXY + bY = X^3 + bX^2` in *Tate normal form*:
+$`a_1 = a`, $`a_2 = a_3 = b` and $`a_4 = a_6 = 0`. -/
 def tateNormalForm (a b : R) : WeierstrassCurve R where
   a₁ := a
   a₂ := b
@@ -149,37 +176,37 @@ theorem tateNormalForm_b₈ : (tateNormalForm a b).b₈ = b ^ 3 := by
     tateNormalForm_a₆]
   ring
 
-/-- The discriminant of the Tate normal form `Y² + aXY + bY = X³ + bX²`. -/
+/-- The discriminant of the Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2`. -/
 theorem tateNormalForm_Δ :
     (tateNormalForm a b).Δ =
       b ^ 3 * (a ^ 3 - a ^ 4 - 8 * a ^ 2 * b + 36 * a * b - 16 * b ^ 2 - 27 * b) := by
   rw [Δ, tateNormalForm_b₂, tateNormalForm_b₄, tateNormalForm_b₆, tateNormalForm_b₈]
   ring
 
-/-- If the Tate normal form `Y² + aXY + bY = X³ + bX²` is elliptic, then `b` is a unit. -/
+/-- If the Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2` is elliptic, then {lean}`b` is a unit. -/
 theorem isUnit_of_isUnit_tateNormalForm_Δ {a b : R} (h : IsUnit (tateNormalForm a b).Δ) :
     IsUnit b := by
   rw [tateNormalForm_Δ] at h
   exact (isUnit_pow_iff three_ne_zero).mp (isUnit_of_mul_isUnit_left h)
 
-/-- The discriminant of the specialized Tate normal form `Y² + XY + bY = X³ + bX²` is
-`b⁴(1 - 16b)`. -/
+/-- The discriminant of the specialized Tate normal form $`Y^2 + XY + bY = X^3 + bX^2` is
+$`b^4(1 - 16b)`. -/
 theorem tateNormalForm_one_Δ (b : R) :
     (tateNormalForm 1 b).Δ = b ^ 4 * (1 - 16 * b) := by
   rw [tateNormalForm_Δ]
   ring
 
-/-- The specialized Tate normal form `Y² + XY + bY = X³ + bX²` is elliptic if and only if
-`b(1 - 16b)` is a unit. -/
+/-- The specialized Tate normal form $`Y^2 + XY + bY = X^3 + bX^2` is elliptic if and only if
+$`b(1 - 16b)` is a unit. -/
 theorem isUnit_tateNormalForm_one_Δ_iff {b : R} :
     IsUnit (tateNormalForm 1 b).Δ ↔ IsUnit (b * (1 - 16 * b)) := by
   rw [tateNormalForm_one_Δ, IsUnit.mul_iff, IsUnit.mul_iff, isUnit_pow_iff four_ne_zero]
 
-/-- The point `(0, 0)` lies on the Tate normal form. -/
+/-- The point $`(0, 0)` lies on the Tate normal form. -/
 theorem equation_tateNormalForm_zero : (tateNormalForm a b).toAffine.Equation 0 0 :=
   Affine.equation_zero.mpr (tateNormalForm_a₆ a b)
 
-/-- The point `(-b, b(a - 1))` lies on the Tate normal form `Y² + aXY + bY = X³ + bX²`. -/
+/-- The point $`(-b, b(a - 1))` lies on the Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2`. -/
 theorem equation_tateNormalForm_neg_mul_sub_one :
     (tateNormalForm a b).toAffine.Equation (-b) (b * (a - 1)) := by
   rw [Affine.equation_iff]
@@ -187,7 +214,7 @@ theorem equation_tateNormalForm_neg_mul_sub_one :
     tateNormalForm_a₆]
   ring
 
-/-- The point `(0, 0)` of the Tate normal form is nonsingular when `b ≠ 0`. -/
+/-- The point $`(0, 0)` of the Tate normal form is nonsingular when $`b \ne 0`. -/
 theorem nonsingular_tateNormalForm_zero {b : R} (hb : b ≠ 0) :
     (tateNormalForm a b).toAffine.Nonsingular 0 0 :=
   ⟨equation_tateNormalForm_zero a b, Or.inr (by simpa [Affine.evalEval_polynomialY] using hb)⟩
@@ -202,20 +229,22 @@ theorem map_tateNormalForm {A : Type*} [CommRing A] (φ : R →+* A) :
 
 variable (W : WeierstrassCurve R)
 
-/-- On the Tate normal form, the `2`-division polynomial `ψ₂` takes the value `b` at `(0, 0)`. -/
+/-- On the Tate normal form, the $`2`-division polynomial {name}`ψ₂` takes the value {lean}`b` at
+$`(0, 0)`. -/
 @[simp]
 theorem evalEval_ψ₂_tateNormalForm_zero : (tateNormalForm a b).ψ₂.evalEval 0 0 = b := by
   simp [ψ₂]
 
-/-- On the Tate normal form `Y² + aXY + bY = X³ + bX²`, the `2`-division polynomial `ψ₂` takes the
-value `b(a - 1)` at `(-b, b(a - 1))`. -/
+/-- On the Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2`, the $`2`-division polynomial {name}`ψ₂`
+takes the value $`b(a - 1)` at $`(-b, b(a - 1))`. -/
 @[simp]
 theorem evalEval_ψ₂_tateNormalForm_neg_mul_sub_one :
     (tateNormalForm a b).ψ₂.evalEval (-b) (b * (a - 1)) = b * (a - 1) := by
   simp only [ψ₂, Affine.evalEval_polynomialY, tateNormalForm_a₁, tateNormalForm_a₃]
   ring
 
-/-- On the Tate normal form, the `3`-division polynomial `Ψ₃` takes the value `b³` at `0`. -/
+/-- On the Tate normal form, the $`3`-division polynomial {name}`Ψ₃` takes the value $`b^3` at $`0`.
+-/
 @[simp]
 theorem eval_Ψ₃_tateNormalForm_zero : (tateNormalForm a b).Ψ₃.eval 0 = b ^ 3 := by
   simp [eval_Ψ₃]
@@ -224,11 +253,12 @@ variable {W} {x y : R}
 
 variable (hψ₂ : IsUnit (W.ψ₂.evalEval x y)) (hΨ₃ : IsUnit (W.Ψ₃.eval x))
 
-/-- The **change of variables to Tate normal form** centred at a point `(x, y)` at which the
-`2`-division polynomial `ψ₂` and the `3`-division polynomial `Ψ₃` are units:
-`u = ψ₂³ / Ψ₃`, `r = x`, `s = (a₄ + 2a₂x - a₁y + 3x²) / ψ₂` and `t = y`. When `(x, y)` lies on
-`W`, it carries `W` to Tate normal form (`toTateNormalForm_smul`) and `(x, y)` to `(0, 0)`, and it
-is the only change of variables doing both (`eq_toTateNormalForm`). -/
+/-- The *change of variables to Tate normal form* centred at a point $`(x, y)` at which the
+$`2`-division polynomial {name}`ψ₂` and the $`3`-division polynomial {name}`Ψ₃` are units:
+$`u = \psi_2^3 / \Psi_3`, $`r = x`, $`s = (a_4 + 2a_2x - a_1y + 3x^2) / \psi_2` and $`t = y`. When
+$`(x, y)` lies on {lean}`W`, it carries {lean}`W` to Tate normal form
+({forward}`toTateNormalForm_smul`) and $`(x, y)` to $`(0, 0)`, and it is the only change of
+variables doing both ({forward}`eq_toTateNormalForm`). -/
 noncomputable def toTateNormalForm : VariableChange R where
   u := (hΨ₃.unit * hψ₂.unit⁻¹ ^ 3)⁻¹
   r := x
@@ -248,9 +278,9 @@ theorem toTateNormalForm_s : (toTateNormalForm hψ₂ hΨ₃).s =
 
 @[simp] theorem toTateNormalForm_t : (toTateNormalForm hψ₂ hΨ₃).t = y := (rfl)
 
-/-- **Existence of Tate normal form.** If `(x, y)` lies on `W`, and `ψ₂` and `Ψ₃` are units there,
-then `toTateNormalForm` carries `W` to the Tate normal form with `a = (Ψ₃ / ψ₂³)(a₁ + 2s)` and
-`b = Ψ₃³ / ψ₂⁸`. -/
+/-- *Existence of Tate normal form.* If $`(x, y)` lies on {lean}`W`, and {name}`ψ₂` and {name}`Ψ₃`
+are units there, then {name}`toTateNormalForm` carries {lean}`W` to the Tate normal form with
+$`a = (\Psi_3 / \psi_2^3)(a_1 + 2s)` and $`b = \Psi_3^3 / \psi_2^8`. -/
 theorem toTateNormalForm_smul (h : W.toAffine.Equation x y) :
     toTateNormalForm hψ₂ hΨ₃ • W =
       tateNormalForm (W.Ψ₃.eval x * ↑hψ₂.unit⁻¹ ^ 3 * (W.a₁ + 2 * (toTateNormalForm hψ₂ hΨ₃).s))
@@ -281,8 +311,8 @@ theorem toTateNormalForm_smul (h : W.toAffine.Equation x y) :
   · rw [variableChange_a₆, hu, tateNormalForm_a₆, toTateNormalForm_r, toTateNormalForm_t]
     linear_combination -(W.Ψ₃.eval x * ↑hψ₂.unit⁻¹ ^ 3) ^ 6 * h
 
-/-- **Uniqueness of Tate normal form.** A change of variables carrying `W` to a Tate normal form
-and `(x, y)` to `(0, 0)` (that is, with `r = x` and `t = y`) is `toTateNormalForm`. -/
+/-- *Uniqueness of Tate normal form.* A change of variables carrying {lean}`W` to a Tate normal form
+and $`(x, y)` to $`(0, 0)` (that is, with $`r = x` and $`t = y`) is {name}`toTateNormalForm`. -/
 theorem eq_toTateNormalForm {C : VariableChange R} (hr : C.r = x) (ht : C.t = y) {a b : R}
     (hC : C • W = tateNormalForm a b) : C = toTateNormalForm hψ₂ hΨ₃ := by
   have h₂ : (C • W).a₂ = (C • W).a₃ := by simp [hC]
@@ -319,18 +349,18 @@ theorem eq_toTateNormalForm {C : VariableChange R} (hr : C.r = x) (ht : C.t = y)
   · rw [toTateNormalForm_t, ht]
 
 include hψ₂ hΨ₃ in
-/-- **Tate normal form.** If `(x, y)` lies on `W`, and the `2`- and `3`-division polynomials `ψ₂`
-and `Ψ₃` are units there, then exactly one change of variables carries `W` to a Tate normal form
-`Y² + aXY + bY = X³ + bX²` and `(x, y)` to `(0, 0)`. -/
+/-- *Tate normal form.* If $`(x, y)` lies on {lean}`W`, and the $`2`- and $`3`-division polynomials
+{name}`ψ₂` and {name}`Ψ₃` are units there, then exactly one change of variables carries {lean}`W` to
+a Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2` and $`(x, y)` to $`(0, 0)`. -/
 theorem existsUnique_variableChange_tateNormalForm (h : W.toAffine.Equation x y) :
     ∃! C : VariableChange R, C.r = x ∧ C.t = y ∧ ∃ a b : R, C • W = tateNormalForm a b :=
   ⟨toTateNormalForm hψ₂ hΨ₃,
     ⟨toTateNormalForm_r .., toTateNormalForm_t .., _, _, toTateNormalForm_smul hψ₂ hΨ₃ h⟩,
     fun _ ⟨hr, ht, _, _, hC⟩ ↦ eq_toTateNormalForm hψ₂ hΨ₃ hr ht hC⟩
 
-/-- For an elliptic `W`, a change of variables carrying `W` to a Tate normal form and `(x, y)` to
-`(0, 0)` exists exactly when `(x, y)` lies on `W` and the `2`- and `3`-division polynomials `ψ₂`
-and `Ψ₃` are units there. -/
+/-- For an elliptic {lean}`W`, a change of variables carrying {lean}`W` to a Tate normal form and
+$`(x, y)` to $`(0, 0)` exists exactly when $`(x, y)` lies on {lean}`W` and the $`2`- and
+$`3`-division polynomials {name}`ψ₂` and {name}`Ψ₃` are units there. -/
 theorem exists_variableChange_tateNormalForm_iff [W.IsElliptic] :
     (∃ C : VariableChange R, C.r = x ∧ C.t = y ∧ ∃ a b : R, C • W = tateNormalForm a b) ↔
       W.toAffine.Equation x y ∧ IsUnit (W.ψ₂.evalEval x y) ∧ IsUnit (W.Ψ₃.eval x) := by
@@ -352,9 +382,10 @@ theorem exists_variableChange_tateNormalForm_iff [W.IsElliptic] :
     convert isUnit_of_mul_isUnit_right (h₃ ▸ hb) using 1
     ring
 
-/-- **Tate normal form commutes with base change.** The image of `toTateNormalForm` under a ring
-homomorphism `φ` is the change of variables to Tate normal form of `W.map φ` at `(φ x, φ y)`, where
-`ψ₂` and `Ψ₃` are again units since they are the images under `φ` of their values on `W`. -/
+/-- *Tate normal form commutes with base change.* The image of {name}`toTateNormalForm` under a ring
+homomorphism {lean}`φ` is the change of variables to Tate normal form of {lean}`W.map φ` at
+{lean}`(φ x, φ y)`, where {name}`ψ₂` and {name}`Ψ₃` are again units since they are the images under
+{lean}`φ` of their values on {lean}`W`. -/
 theorem toTateNormalForm_map {A : Type*} [CommRing A] (φ : R →+* A) :
     (toTateNormalForm hψ₂ hΨ₃).map φ =
       toTateNormalForm (W := W.map φ) (x := φ x) (y := φ y)
@@ -371,48 +402,51 @@ theorem toTateNormalForm_map {A : Type*} [CommRing A] (φ : R →+* A) :
       MonoidHom.coe_ofClass, map_add, map_sub, map_mul, map_pow, map_ofNat, map_a₁, map_a₂, map_a₄]
   · rfl
 
-/-! ### The universal Tate normal form over `ℤ[A, B][Δ⁻¹]` -/
+/-! ### The universal Tate normal form over $`\mathbb{Z}[A, B][\Delta^{-1}]` -/
 
 namespace UniversalTate
 
 open MvPolynomial (X)
 
-/-- The Tate normal form `Y² + AXY + BY = X³ + BX²` over the polynomial ring `ℤ[A, B]`, with the
-indeterminates `A = X 0` and `B = X 1` as coefficients. -/
+/-- The Tate normal form $`Y^2 + AXY + BY = X^3 + BX^2` over the polynomial ring
+$`\mathbb{Z}[A, B]`, with the indeterminates $`A` = {lean}`(X 0 : MvPolynomial (Fin 2) ℤ)` and $`B`
+= {lean}`(X 1 : MvPolynomial (Fin 2) ℤ)` as coefficients. -/
 noncomputable abbrev polyCurve : WeierstrassCurve (MvPolynomial (Fin 2) ℤ) :=
   tateNormalForm (X 0) (X 1)
 
-/-- The ring `ℤ[A, B][Δ⁻¹]`: the polynomial ring `ℤ[A, B]` localised away from the discriminant of
-the Tate normal form with coefficients `A` and `B`. -/
+/-- The ring $`\mathbb{Z}[A, B][\Delta^{-1}]`: the polynomial ring $`\mathbb{Z}[A, B]` localised
+away from the discriminant of the Tate normal form with coefficients $`A` and $`B`. -/
 abbrev Ring : Type := Localization.Away polyCurve.Δ
 
-/-- The ring `ℤ[A, B][Δ⁻¹]` is standard smooth of relative dimension `2` over `ℤ`: it is a
-localization of a polynomial ring in two variables. -/
+/-- The ring $`\mathbb{Z}[A, B][\Delta^{-1}]` is standard smooth of relative dimension $`2` over
+$`\mathbb{Z}`: it is a localization of a polynomial ring in two variables. -/
 instance isStandardSmoothOfRelativeDimension :
     Algebra.IsStandardSmoothOfRelativeDimension 2 ℤ Ring :=
   have : Algebra.IsStandardSmoothOfRelativeDimension 0 (MvPolynomial (Fin 2) ℤ) Ring :=
     .localization_away polyCurve.Δ
   .trans 2 0 ℤ (MvPolynomial (Fin 2) ℤ) Ring
 
-/-- The ring `ℤ[A, B][Δ⁻¹]` is smooth over `ℤ`: it is a localisation of a polynomial ring in two
-variables. -/
+/-- The ring $`\mathbb{Z}[A, B][\Delta^{-1}]` is smooth over $`\mathbb{Z}`: it is a localisation of
+a polynomial ring in two variables. -/
 instance : Algebra.Smooth ℤ Ring :=
   haveI : Algebra.Smooth ℤ (MvPolynomial (Fin 2) ℤ) := ⟨inferInstance, inferInstance⟩
   haveI : Algebra.Smooth (MvPolynomial (Fin 2) ℤ) Ring :=
     Algebra.Smooth.of_isLocalization_Away polyCurve.Δ
   Algebra.Smooth.comp ℤ (MvPolynomial (Fin 2) ℤ) Ring
 
-/-- The **universal elliptic Tate normal form**, over `ℤ[A, B][Δ⁻¹]`. Every elliptic Tate normal
-form over a commutative ring is its base change along exactly one ring homomorphism (`map_lift`,
-`eq_lift`). -/
+/-- The *universal elliptic Tate normal form*, over $`\mathbb{Z}[A, B][\Delta^{-1}]`. Every elliptic
+Tate normal form over a commutative ring is its base change along exactly one ring homomorphism
+({forward}`map_lift`, {forward}`eq_lift`). -/
 noncomputable abbrev curve : WeierstrassCurve Ring :=
   polyCurve.baseChange Ring
 
-/-- The coefficient `a₁` of the universal Tate normal form over `ℤ[A, B][Δ⁻¹]` is `A`. -/
+/-- The coefficient {name}`a₁` of the universal Tate normal form over
+$`\mathbb{Z}[A, B][\Delta^{-1}]` is $`A`. -/
 theorem curve_a₁ : curve.a₁ = algebraMap (MvPolynomial (Fin 2) ℤ) Ring (X 0) :=
   (rfl)
 
-/-- The coefficient `a₃` of the universal Tate normal form over `ℤ[A, B][Δ⁻¹]` is `B`. -/
+/-- The coefficient {name}`a₃` of the universal Tate normal form over
+$`\mathbb{Z}[A, B][\Delta^{-1}]` is $`B`. -/
 theorem curve_a₃ : curve.a₃ = algebraMap (MvPolynomial (Fin 2) ℤ) Ring (X 1) :=
   (rfl)
 
@@ -421,8 +455,8 @@ instance : curve.IsElliptic where
   isUnit := by
     simpa only [baseChange, map_Δ] using IsLocalization.Away.algebraMap_isUnit polyCurve.Δ
 
-/-- Two ring homomorphisms out of `ℤ[A, B][Δ⁻¹]` are equal as soon as they agree on the images of
-the indeterminates `A` and `B`. -/
+/-- Two ring homomorphisms out of $`\mathbb{Z}[A, B][\Delta^{-1}]` are equal as soon as they agree
+on the images of the indeterminates $`A` and $`B`. -/
 -- `high`, as for Mathlib's `Localization.algHom_ext`, so that `ext` tries this lemma before
 -- `RingHom.ext`.
 @[ext high]
@@ -437,28 +471,29 @@ theorem Ring.ringHom_ext {S : Type*} [Semiring S] {f g : Ring →+* S}
 
 variable {a b}
 
-/-- Substituting `a` and `b` for the indeterminates turns `polyCurve` into the Tate normal form
-`Y² + aXY + bY = X³ + bX²`. -/
+/-- Substituting {lean}`a` and {lean}`b` for the indeterminates turns {name}`polyCurve` into the
+Tate normal form $`Y^2 + aXY + bY = X^3 + bX^2`. -/
 theorem map_polyCurve (a b : R) :
     polyCurve.map (MvPolynomial.eval₂Hom (Int.castRingHom R) ![a, b]) = tateNormalForm a b := by
   simp [polyCurve]
 
-/-- The **classifying homomorphism** `ℤ[A, B][Δ⁻¹] →+* R` of an elliptic Tate normal form
-`Y² + aXY + bY = X³ + bX²` over `R`, sending `A` to `a` and `B` to `b`. -/
+/-- The *classifying homomorphism* from $`\mathbb{Z}[A, B][\Delta^{-1}]` to $`R` of an elliptic Tate
+normal form $`Y^2 + aXY + bY = X^3 + bX^2` over {lean}`R`, sending $`A` to {lean}`a` and $`B` to
+{lean}`b`. -/
 noncomputable def lift (h : IsUnit (tateNormalForm a b).Δ) : Ring →+* R :=
   IsLocalization.Away.lift polyCurve.Δ
     (g := MvPolynomial.eval₂Hom (Int.castRingHom R) ![a, b]) <| by
     rwa [← map_Δ, map_polyCurve]
 
-/-- Restricted to the polynomial ring `ℤ[A, B]`, the classifying homomorphism substitutes `a` and
-`b` for the indeterminates. Use this shape when composing ring maps and `lift_algebraMap` when
-rewriting underneath an application. -/
+/-- Restricted to the polynomial ring $`\mathbb{Z}[A, B]`, the classifying homomorphism substitutes
+{lean}`a` and {lean}`b` for the indeterminates. Use this shape when composing ring maps and
+{forward}`lift_algebraMap` when rewriting underneath an application. -/
 theorem lift_comp_algebraMap (h : IsUnit (tateNormalForm a b).Δ) :
     (lift h).comp (algebraMap (MvPolynomial (Fin 2) ℤ) Ring) =
       MvPolynomial.eval₂Hom (Int.castRingHom R) ![a, b] :=
   IsLocalization.Away.lift_comp ..
 
-/-- The pointwise form of `lift_comp_algebraMap`. -/
+/-- The pointwise form of {name}`lift_comp_algebraMap`. -/
 theorem lift_algebraMap (h : IsUnit (tateNormalForm a b).Δ) (p : MvPolynomial (Fin 2) ℤ) :
     lift h (algebraMap (MvPolynomial (Fin 2) ℤ) Ring p) =
       MvPolynomial.eval₂Hom (Int.castRingHom R) ![a, b] p :=
@@ -480,23 +515,26 @@ homomorphism. -/
 theorem map_lift (h : IsUnit (tateNormalForm a b).Δ) : curve.map (lift h) = tateNormalForm a b := by
   simp [baseChange]
 
-/-- The base change of the universal Tate normal form over `ℤ[A, B][Δ⁻¹]` along a ring
-homomorphism `φ` is the Tate normal form with the images of `A` and `B` as coefficients. -/
+/-- The base change of the universal Tate normal form over $`\mathbb{Z}[A, B][\Delta^{-1}]` along a
+ring homomorphism {lean}`φ` is the Tate normal form with the images of $`A` and $`B` as
+coefficients. -/
 theorem map_curve {S : Type*} [CommRing S] (φ : Ring →+* S) :
     curve.map φ = tateNormalForm (φ (algebraMap (MvPolynomial (Fin 2) ℤ) Ring (X 0)))
       (φ (algebraMap (MvPolynomial (Fin 2) ℤ) Ring (X 1))) := by
   simp [curve, polyCurve, baseChange]
 
 /-- The classifying homomorphism is natural in the base ring: followed by a ring homomorphism
-`φ : R →+* S`, the classifying homomorphism of `Y² + aXY + bY = X³ + bX²` is that of its base change
-`Y² + φ(a)XY + φ(b)Y = X³ + φ(b)X²`, whose discriminant is the unit `φ(Δ)`. -/
+{lean}`φ : R →+* S`, the classifying homomorphism of $`Y^2 + aXY + bY = X^3 + bX^2` is that of its
+base change $`Y^2 + \varphi(a)XY + \varphi(b)Y = X^3 + \varphi(b)X^2`, whose discriminant is the
+unit $`\varphi(\Delta)`. -/
 theorem comp_lift {S : Type*} [CommRing S] (φ : R →+* S) (h : IsUnit (tateNormalForm a b).Δ) :
     φ.comp (lift h) = lift (a := φ a) (b := φ b)
       (by rw [← map_tateNormalForm, map_Δ]; exact h.map φ) := by
   ext <;> simp
 
-/-- The classifying homomorphism is unique: a ring homomorphism out of `ℤ[A, B][Δ⁻¹]` along which
-the universal Tate normal form becomes `Y² + aXY + bY = X³ + bX²` is `lift`. -/
+/-- The classifying homomorphism is unique: a ring homomorphism out of
+$`\mathbb{Z}[A, B][\Delta^{-1}]` along which the universal Tate normal form becomes
+$`Y^2 + aXY + bY = X^3 + bX^2` is {name}`lift`. -/
 theorem eq_lift (h : IsUnit (tateNormalForm a b).Δ) {f : Ring →+* R}
     (hf : curve.map f = tateNormalForm a b) : f = lift h := by
   have h₁ := congr_arg a₁ hf
@@ -508,44 +546,51 @@ theorem eq_lift (h : IsUnit (tateNormalForm a b).Δ) {f : Ring →+* R}
 
 universe u
 
-/-- The universal elliptic Tate normal form `Y² + AXY + BY = X³ + BX²`, over the copy
-`ULift.{u} ℤ[A, B][Δ⁻¹]` of its coefficient ring in `Type u`. -/
+/-- The universal elliptic Tate normal form $`Y^2 + AXY + BY = X^3 + BX^2`, over the copy
+$`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]` of its coefficient ring in
+{lean}`Type u`. -/
 noncomputable def curveULift : WeierstrassCurve (ULift.{u} Ring) :=
   tateNormalForm (.up (algebraMap (MvPolynomial (Fin 2) ℤ) Ring (X 0)))
     (.up (algebraMap (MvPolynomial (Fin 2) ℤ) Ring (X 1)))
 
-/-- The universal Tate normal form over `ULift.{u} ℤ[A, B][Δ⁻¹]` is the base change of the one over
-`ℤ[A, B][Δ⁻¹]` along the identification of the two rings. -/
+/-- The universal Tate normal form over $`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]`
+is the base change of the one over $`\mathbb{Z}[A, B][\Delta^{-1}]` along the identification of the
+two rings. -/
 theorem curveULift_eq :
     curveULift.{u} = curve.map (ULift.ringEquiv.symm : Ring ≃+* ULift.{u} Ring).toRingHom := by
   -- `ULift.ringEquiv.symm` is `ULift.up` by definition
   simp only [curve, polyCurve, baseChange, map_tateNormalForm]
   rfl
 
-/-- The universal Tate normal form over `ULift.{u} ℤ[A, B][Δ⁻¹]` is a Tate normal form. -/
+/-- The universal Tate normal form over $`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]`
+is a Tate normal form. -/
 theorem curveULift_eq_tateNormalForm :
     curveULift.{u} = tateNormalForm curveULift.a₁ curveULift.a₃ :=
   (rfl)
 
-/-- The coefficient `a₁` of the universal Tate normal form over `ULift.{u} ℤ[A, B][Δ⁻¹]` is that of
-the one over `ℤ[A, B][Δ⁻¹]`. -/
+/-- The coefficient {name}`a₁` of the universal Tate normal form over
+$`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]` is that of the one over
+$`\mathbb{Z}[A, B][\Delta^{-1}]`. -/
 @[simp]
 theorem curveULift_a₁ : curveULift.{u}.a₁ = .up curve.a₁ :=
   (rfl)
 
-/-- The coefficient `a₃` of the universal Tate normal form over `ULift.{u} ℤ[A, B][Δ⁻¹]` is that of
-the one over `ℤ[A, B][Δ⁻¹]`. -/
+/-- The coefficient {name}`a₃` of the universal Tate normal form over
+$`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]` is that of the one over
+$`\mathbb{Z}[A, B][\Delta^{-1}]`. -/
 @[simp]
 theorem curveULift_a₃ : curveULift.{u}.a₃ = .up curve.a₃ :=
   (rfl)
 
-/-- The point `(0, 0)` lies on the universal Tate normal form over `ULift.{u} ℤ[A, B][Δ⁻¹]`. -/
+/-- The point $`(0, 0)` lies on the universal Tate normal form over
+$`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]`. -/
 theorem equation_curveULift_zero : curveULift.{u}.toAffine.Equation 0 0 := by
   rw [curveULift_eq_tateNormalForm]
   exact equation_tateNormalForm_zero _ _
 
-/-- The base change of the universal Tate normal form over `ULift.{u} ℤ[A, B][Δ⁻¹]` along a ring
-homomorphism `φ` is the Tate normal form with the images of `A` and `B` as coefficients. -/
+/-- The base change of the universal Tate normal form over
+$`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]` along a ring homomorphism {lean}`φ` is
+the Tate normal form with the images of $`A` and $`B` as coefficients. -/
 @[simp]
 theorem map_curveULift {S : Type*} [CommRing S] (φ : ULift.{u} Ring →+* S) :
     curveULift.map φ = tateNormalForm (φ curveULift.a₁) (φ curveULift.a₃) := by
@@ -558,7 +603,7 @@ noncomputable def liftULift {a b : R} (h : IsUnit (tateNormalForm a b).Δ) :
   (lift h).comp ULift.ringEquiv.toRingHom
 
 /-- The lifted classifying homomorphism is the classifying homomorphism on the underlying element
-of `ℤ[A, B][Δ⁻¹]`. -/
+of $`\mathbb{Z}[A, B][\Delta^{-1}]`. -/
 @[simp]
 theorem liftULift_apply {a b : R} (h : IsUnit (tateNormalForm a b).Δ) (x : ULift.{u} Ring) :
     liftULift h x = lift h x.down :=
@@ -569,18 +614,19 @@ theorem map_liftULift {a b : R} (h : IsUnit (tateNormalForm a b).Δ) :
     curveULift.map (liftULift h) = tateNormalForm a b := by
   simp
 
-/-- The lifted classifying homomorphism sends the first coefficient to `a`. -/
+/-- The lifted classifying homomorphism sends the first coefficient to {lean}`a`. -/
 theorem liftULift_algebraMap_X_zero {a b : R} (h : IsUnit (tateNormalForm a b).Δ) :
     liftULift h (ULift.up (algebraMap (MvPolynomial (Fin 2) ℤ) Ring (X 0)) : ULift.{u} Ring) = a :=
   by simp
 
-/-- The lifted classifying homomorphism sends the third coefficient to `b`. -/
+/-- The lifted classifying homomorphism sends the third coefficient to {lean}`b`. -/
 theorem liftULift_algebraMap_X_one {a b : R} (h : IsUnit (tateNormalForm a b).Δ) :
     liftULift h (ULift.up (algebraMap (MvPolynomial (Fin 2) ℤ) Ring (X 1)) : ULift.{u} Ring) = b :=
   by simp
 
-/-- Two ring homomorphisms out of `ULift.{u} ℤ[A, B][Δ⁻¹]` are equal as soon as they agree on the
-coefficients `a₁ = A` and `a₃ = B` of the universal Tate normal form. -/
+/-- Two ring homomorphisms out of $`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]` are
+equal as soon as they agree on the coefficients $`a_1 = A` and $`a_3 = B` of the universal Tate
+normal form. -/
 theorem ringHom_ext_uLift {S : Type*} [Semiring S] {f g : ULift.{u} Ring →+* S}
     (h₁ : f curveULift.a₁ = g curveULift.a₁) (h₃ : f curveULift.a₃ = g curveULift.a₃) : f = g := by
   have h : f.comp (ULift.ringEquiv.symm : Ring ≃+* ULift.{u} Ring).toRingHom =
@@ -592,90 +638,93 @@ theorem ringHom_ext_uLift {S : Type*} [Semiring S] {f g : ULift.{u} Ring →+* S
   ext x
   exact RingHom.congr_fun h x.down
 
-/-- The universal Tate normal form over `ULift.{u} ℤ[A, B][Δ⁻¹]` is elliptic. -/
+/-- The universal Tate normal form over $`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]`
+is elliptic. -/
 instance : curveULift.{u}.IsElliptic := by
   rw [curveULift_eq]
   infer_instance
 
 end UniversalTate
 
-/-! ### The universal Tate normal form with `4 • (0, 0) = 0` -/
+/-! ### The universal Tate normal form with $`4 \cdot (0, 0) = 0` -/
 
 namespace UniversalGammaOneFour
 
 open MvPolynomial (X)
 
-/-- The polynomial `B(1 - 16B)` in `ℤ[B]`, inverted to form the base ring of naive `Y₁(4)`
-(agreeing with Drinfeld `Y₁(4)` where `4` is invertible). -/
+/-- The polynomial $`B(1 - 16B)` in $`\mathbb{Z}[B]`, inverted to form the base ring of naive
+$`Y_1(4)` (agreeing with Drinfeld $`Y_1(4)` where $`4` is invertible). -/
 noncomputable abbrev discrFactor : MvPolynomial (Fin 1) ℤ :=
   X 0 * (1 - 16 * X 0)
 
-/-- The coordinate ring `ℤ[B, (B(1 - 16B))⁻¹]` of naive `Y₁(4)` over `ℤ`: a localization of the
-polynomial ring in one variable over `ℤ`. -/
+/-- The coordinate ring $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` of naive $`Y_1(4)` over $`\mathbb{Z}`: a
+localization of the polynomial ring in one variable over $`\mathbb{Z}`. -/
 abbrev Ring : Type :=
   Localization.Away discrFactor
 
-/-- The ring `ℤ[B, (B(1 - 16B))⁻¹]` is standard smooth of relative dimension `1` over `ℤ`. -/
+/-- The ring $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` is standard smooth of relative dimension $`1` over
+$`\mathbb{Z}`. -/
 instance isStandardSmoothOfRelativeDimension :
     Algebra.IsStandardSmoothOfRelativeDimension 1 ℤ Ring := by
   have : Algebra.IsStandardSmoothOfRelativeDimension 0 (MvPolynomial (Fin 1) ℤ) Ring :=
     Algebra.IsStandardSmoothOfRelativeDimension.localization_away discrFactor
   exact Algebra.IsStandardSmoothOfRelativeDimension.trans 1 0 ℤ (MvPolynomial (Fin 1) ℤ) Ring
 
-/-- The parameter `B` in `ℤ[B, (B(1 - 16B))⁻¹]`. -/
+/-- The parameter $`B` in $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]`. -/
 noncomputable def param : Ring :=
   algebraMap (MvPolynomial (Fin 1) ℤ) Ring (X 0)
 
-/-- Two ring homomorphisms out of `ℤ[B, (B(1 - 16B))⁻¹]` are equal as soon as they agree on `B`. -/
+/-- Two ring homomorphisms out of $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` are equal as soon as they
+agree on $`B`. -/
 @[ext high]
 theorem Ring.ringHom_ext {S : Type*} [Semiring S] {f g : Ring →+* S}
     (h : f param = g param) : f = g :=
   IsLocalization.ringHom_ext (.powers discrFactor) <|
     MvPolynomial.ringHom_ext' (RingHom.ext_int _ _) <| Fin.forall_fin_one.mpr h
 
-/-- The universal elliptic Tate normal form `Y² + XY + BY = X³ + BX²` with `4 • (0, 0) = 0`, over
-`ℤ[B, (B(1 - 16B))⁻¹]`. -/
+/-- The universal elliptic Tate normal form $`Y^2 + XY + BY = X^3 + BX^2` with
+$`4 \cdot (0, 0) = 0`, over $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]`. -/
 noncomputable def curve : WeierstrassCurve Ring :=
   tateNormalForm 1 param
 
-/-- `UniversalGammaOneFour.curve` is the Tate normal form `Y² + XY + BY = X³ + BX²` with
-coefficients `a = 1` and `b = param`. -/
+/-- {name}`UniversalGammaOneFour.curve` is the Tate normal form $`Y^2 + XY + BY = X^3 + BX^2` with
+coefficients $`a = 1` and {forward_lean}`b = param`. -/
 theorem curve_eq : curve = tateNormalForm 1 param :=
   (rfl)
 
-/-- The coefficient `a₁` of `UniversalGammaOneFour.curve` is `1`. -/
+/-- The coefficient {name}`a₁` of {name}`UniversalGammaOneFour.curve` is $`1`. -/
 @[simp]
 theorem curve_a₁ : curve.a₁ = 1 :=
   (rfl)
 
-/-- The coefficient `a₂` of `UniversalGammaOneFour.curve` is `param`. -/
+/-- The coefficient {name}`a₂` of {name}`UniversalGammaOneFour.curve` is {name}`param`. -/
 @[simp]
 theorem curve_a₂ : curve.a₂ = param :=
   (rfl)
 
-/-- The coefficient `a₃` of `UniversalGammaOneFour.curve` is `param`. -/
+/-- The coefficient {name}`a₃` of {name}`UniversalGammaOneFour.curve` is {name}`param`. -/
 @[simp]
 theorem curve_a₃ : curve.a₃ = param :=
   (rfl)
 
-/-- The coefficient `a₄` of `UniversalGammaOneFour.curve` is `0`. -/
+/-- The coefficient {name}`a₄` of {name}`UniversalGammaOneFour.curve` is $`0`. -/
 @[simp]
 theorem curve_a₄ : curve.a₄ = 0 :=
   (rfl)
 
-/-- The coefficient `a₆` of `UniversalGammaOneFour.curve` is `0`. -/
+/-- The coefficient {name}`a₆` of {name}`UniversalGammaOneFour.curve` is $`0`. -/
 @[simp]
 theorem curve_a₆ : curve.a₆ = 0 :=
   (rfl)
 
-/-- The curve `Y² + XY + BY = X³ + BX²` over `ℤ[B, (B(1 - 16B))⁻¹]` is elliptic. -/
+/-- The curve $`Y^2 + XY + BY = X^3 + BX^2` over $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` is elliptic. -/
 instance isElliptic_curve : curve.IsElliptic where
   isUnit := isUnit_tateNormalForm_one_Δ_iff.mpr <| by
     simpa [param, discrFactor, map_ofNat] using
       IsLocalization.Away.algebraMap_isUnit (S := Ring) discrFactor
 
-/-- The classifying homomorphism `ℤ[B, (B(1 - 16B))⁻¹] →+* R` sending `B` to `b`, for `b : R` with
-`tateNormalForm 1 b` elliptic. -/
+/-- The classifying homomorphism from $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` to $`R` sending $`B` to
+{lean}`b`, for $`b : R` with {lean}`tateNormalForm 1 b` elliptic. -/
 noncomputable def lift {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b).Δ) :
     Ring →+* R :=
   IsLocalization.Away.lift discrFactor
@@ -683,22 +732,22 @@ noncomputable def lift {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalF
     simpa only [discrFactor, map_mul, map_sub, map_one, map_ofNat, MvPolynomial.eval₂Hom_X',
       Matrix.cons_val_zero] using isUnit_tateNormalForm_one_Δ_iff.mp h
 
-/-- `lift h` maps the parameter `B` to `b`. -/
+/-- {lean}`lift h` maps the parameter $`B` to {lean}`b`. -/
 @[simp]
 theorem lift_param {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b).Δ) :
     lift h param = b := by
   simp [lift, param]
 
-/-- Every elliptic Tate normal form with `a = 1` is the base change of `UniversalGammaOneFour.curve`
-along `lift h`. -/
+/-- Every elliptic Tate normal form with $`a = 1` is the base change of
+{name}`UniversalGammaOneFour.curve` along {lean}`lift h`. -/
 @[simp]
 theorem map_lift {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b).Δ) :
     curve.map (lift h) = tateNormalForm 1 b := by
   simp [curve]
 
 /-- The classifying homomorphism is natural in the base ring: followed by a ring homomorphism
-`φ : R →+* S`, the classifying homomorphism of `tateNormalForm 1 b` is that of
-`tateNormalForm 1 (φ b)`, whose discriminant is the unit `φ(Δ)`. -/
+{lean}`φ : R →+* S`, the classifying homomorphism of {lean}`tateNormalForm 1 b` is that of
+{lean}`tateNormalForm 1 (φ b)`, whose discriminant is the unit $`\varphi(\Delta)`. -/
 theorem comp_lift {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) {b : R}
     (h : IsUnit (tateNormalForm 1 b).Δ) :
     φ.comp (lift h) = lift (b := φ b)
@@ -706,8 +755,9 @@ theorem comp_lift {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) {b : 
   ext
   simp
 
-/-- The classifying homomorphism is unique: a ring homomorphism out of `ℤ[B, (B(1 - 16B))⁻¹]` along
-which `UniversalGammaOneFour.curve` becomes `Y² + XY + bY = X³ + bX²` is `lift`. -/
+/-- The classifying homomorphism is unique: a ring homomorphism out of
+$`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` along which {name}`UniversalGammaOneFour.curve` becomes
+$`Y^2 + XY + bY = X^3 + bX^2` is {name}`lift`. -/
 theorem eq_lift {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b).Δ)
     {f : Ring →+* R} (hf : curve.map f = tateNormalForm 1 b) : f = lift h := by
   have h₃ := congr_arg a₃ hf
@@ -715,33 +765,35 @@ theorem eq_lift {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b
   ext
   rw [h₃, lift_param]
 
-/-- The homomorphism `ℤ[A, B][Δ⁻¹] →+* ℤ[B, (B(1 - 16B))⁻¹]` specializing the universal Tate normal
-form to `A = 1`, `B = param`. -/
+/-- The homomorphism from $`\mathbb{Z}[A, B][\Delta^{-1}]` to $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]`
+specializing the universal Tate normal form to $`A = 1`, {forward_lean}`B = param`. -/
 noncomputable def toUniversalTate : UniversalTate.Ring →+* Ring :=
   UniversalTate.lift curve.isUnit_Δ
 
-/-- `toUniversalTate` sends the first parameter `A` of the universal Tate normal form to `1`. -/
+/-- {name}`toUniversalTate` sends the first parameter $`A` of the universal Tate normal form to
+$`1`. -/
 @[simp]
 theorem toUniversalTate_X_zero :
     toUniversalTate (algebraMap (MvPolynomial (Fin 2) ℤ) UniversalTate.Ring (X 0)) = 1 :=
   UniversalTate.lift_algebraMap_X_zero _
 
-/-- `toUniversalTate` sends the second parameter `B` of the universal Tate normal form to
-`param`. -/
+/-- {name}`toUniversalTate` sends the second parameter $`B` of the universal Tate normal form to
+{name}`param`. -/
 @[simp]
 theorem toUniversalTate_X_one :
     toUniversalTate (algebraMap (MvPolynomial (Fin 2) ℤ) UniversalTate.Ring (X 1)) = param :=
   UniversalTate.lift_algebraMap_X_one _
 
-/-- Composing `lift h` with `toUniversalTate` recovers `UniversalTate.lift h`. -/
+/-- Composing {lean}`lift h` with {name}`toUniversalTate` recovers {lean}`UniversalTate.lift h`. -/
 @[simp]
 theorem lift_comp_toUniversalTate {R : Type*} [CommRing R] {b : R}
     (h : IsUnit (tateNormalForm 1 b).Δ) :
     (lift h).comp toUniversalTate = UniversalTate.lift h := by
   ext <;> simp
 
-/-- **Universal property of `toUniversalTate`.** A ring homomorphism `φ : ℤ[A, B][Δ⁻¹] →+* S`
-factors uniquely through `toUniversalTate` if and only if `φ A = 1`. -/
+/-- *Universal property of {name}`toUniversalTate`.* A ring homomorphism $`\varphi` from
+$`\mathbb{Z}[A, B][\Delta^{-1}]` to $`S` factors uniquely through {name}`toUniversalTate` if and
+only if $`\varphi A = 1`. -/
 theorem existsUnique_comp_toUniversalTate_iff {S : Type*} [CommRing S]
     (φ : UniversalTate.Ring →+* S) :
     (∃! ψ : Ring →+* S, ψ.comp toUniversalTate = φ) ↔
@@ -771,8 +823,8 @@ private theorem exists_factor_quotient_mk_toUniversalTate :
     exact Ideal.subset_span (Set.mem_singleton _)
   exact ((existsUnique_comp_toUniversalTate_iff _).mpr hq).exists
 
-/-- The kernel of `toUniversalTate : ℤ[A, B][Δ⁻¹] →+* ℤ[B, (B(1 - 16B))⁻¹]` is generated by
-`A - 1`. -/
+/-- The kernel of the ring homomorphism {name}`toUniversalTate` from
+$`\mathbb{Z}[A, B][\Delta^{-1}]` to $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` is generated by $`A - 1`. -/
 theorem ker_toUniversalTate :
     RingHom.ker toUniversalTate = Ideal.span {UniversalTate.curve.a₁ - 1} := by
   obtain ⟨ψ, hψ⟩ := exists_factor_quotient_mk_toUniversalTate
@@ -782,8 +834,8 @@ theorem ker_toUniversalTate :
   · rw [Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker, map_sub, map_one,
       UniversalTate.curve_a₁, toUniversalTate_X_zero, sub_self]
 
-/-- The specialization map `toUniversalTate : ℤ[A, B][Δ⁻¹] →+* ℤ[B, (B(1 - 16B))⁻¹]` is
-surjective. -/
+/-- The specialization map {name}`toUniversalTate`, a ring homomorphism from
+$`\mathbb{Z}[A, B][\Delta^{-1}]` to $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]`, is surjective. -/
 theorem surjective_toUniversalTate : Function.Surjective toUniversalTate := by
   obtain ⟨ψ, hψ⟩ := exists_factor_quotient_mk_toUniversalTate
   have hker : ∀ a ∈ Ideal.span {UniversalTate.curve.a₁ - 1}, toUniversalTate a = 0 :=
@@ -798,14 +850,15 @@ theorem surjective_toUniversalTate : Function.Surjective toUniversalTate := by
   rw [← Ideal.Quotient.lift_mk _ toUniversalTate hker, hx, ← RingHom.comp_apply, hcomp,
     RingHom.id_apply]
 
-/-- `toUniversalTate` identifies `ℤ[B, (B(1 - 16B))⁻¹]` with the quotient of `ℤ[A, B][Δ⁻¹]` by
-the ideal `(A - 1)`. -/
+/-- {name}`toUniversalTate` identifies $`\mathbb{Z}[B, (B(1 - 16B))^{-1}]` with the quotient of
+$`\mathbb{Z}[A, B][\Delta^{-1}]` by the ideal $`(A - 1)`. -/
 noncomputable def quotientEquiv :
     UniversalTate.Ring ⧸ Ideal.span {UniversalTate.curve.a₁ - 1} ≃+* Ring :=
   (Ideal.quotEquivOfEq ker_toUniversalTate.symm).trans
     (RingHom.quotientKerEquivOfSurjective surjective_toUniversalTate)
 
-/-- Under `quotientEquiv`, the residue class of `x` maps to `toUniversalTate x`. -/
+/-- Under {name}`quotientEquiv`, the residue class of {lean}`x` maps to {lean}`toUniversalTate x`.
+-/
 @[simp]
 theorem quotientEquiv_mk (x : UniversalTate.Ring) :
     quotientEquiv (Ideal.Quotient.mk _ x) = toUniversalTate x := by
@@ -813,27 +866,30 @@ theorem quotientEquiv_mk (x : UniversalTate.Ring) :
 
 universe u
 
-/-- `toUniversalTate.ulift` maps the coefficient `a₁` of `UniversalTate.curveULift` to `1`. -/
+/-- {lean}`toUniversalTate.ulift` maps the coefficient {name}`a₁` of
+{name}`UniversalTate.curveULift` to $`1`. -/
 theorem toUniversalTate_ulift_a₁ :
     toUniversalTate.ulift.{u, u} UniversalTate.curveULift.a₁ = 1 := by
   rw [RingHom.ulift_apply, UniversalTate.curveULift_a₁, UniversalTate.curve_a₁]
   ext
   simp
 
-/-- `toUniversalTate.ulift` maps the coefficient `a₃` of `UniversalTate.curveULift` to `param`. -/
+/-- {lean}`toUniversalTate.ulift` maps the coefficient {name}`a₃` of
+{name}`UniversalTate.curveULift` to {name}`param`. -/
 theorem toUniversalTate_ulift_a₃ :
     toUniversalTate.ulift.{u, u} UniversalTate.curveULift.a₃ = .up param := by
   rw [RingHom.ulift_apply, UniversalTate.curveULift_a₃, UniversalTate.curve_a₃]
   ext
   simp
 
-/-- The lifted specialization map `toUniversalTate.ulift` is surjective. -/
+/-- The lifted specialization map {lean}`toUniversalTate.ulift` is surjective. -/
 theorem surjective_toUniversalTate_ulift :
     Function.Surjective toUniversalTate.ulift.{u, u} := fun y ↦
   let ⟨x, hx⟩ := surjective_toUniversalTate y.down
   ⟨.up x, ULift.ext hx⟩
 
-/-- The kernel of `toUniversalTate.ulift` is generated by `UniversalTate.curveULift.a₁ - 1`. -/
+/-- The kernel of {lean}`toUniversalTate.ulift` is generated by
+{lean}`UniversalTate.curveULift.a₁ - 1`. -/
 theorem ker_toUniversalTate_ulift :
     RingHom.ker toUniversalTate.ulift.{u, u} =
       Ideal.span {UniversalTate.curveULift.{u}.a₁ - 1} := by
@@ -848,64 +904,68 @@ theorem ker_toUniversalTate_ulift :
   · rw [Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker, map_sub, map_one,
       toUniversalTate_ulift_a₁, sub_self]
 
-/-- `toUniversalTate.ulift` identifies `ULift.{u} ℤ[B, (B(1 - 16B))⁻¹]` with the quotient of
-`ULift.{u} ℤ[A, B][Δ⁻¹]` by the ideal `(a₁ - 1)`. -/
+/-- {lean}`toUniversalTate.ulift` identifies
+$`\operatorname{ULift}_{u}\,\mathbb{Z}[B, (B(1 - 16B))^{-1}]` with the quotient of
+$`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]` by the ideal $`(a_1 - 1)`. -/
 noncomputable def quotientEquivULift :
     ULift.{u} UniversalTate.Ring ⧸ Ideal.span {UniversalTate.curveULift.{u}.a₁ - 1} ≃+*
       ULift.{u} Ring :=
   (Ideal.quotEquivOfEq ker_toUniversalTate_ulift.symm).trans
     (RingHom.quotientKerEquivOfSurjective surjective_toUniversalTate_ulift)
 
-/-- Under `quotientEquivULift`, the residue class of `x` maps to `toUniversalTate.ulift x`. -/
+/-- Under {name}`quotientEquivULift`, the residue class of {lean}`x` maps to
+{lean}`toUniversalTate.ulift x`. -/
 @[simp]
 theorem quotientEquivULift_mk (x : ULift.{u} UniversalTate.Ring) :
     quotientEquivULift (Ideal.Quotient.mk _ x) = toUniversalTate.ulift.{u, u} x := by
   simp [quotientEquivULift]
 
-/-- The universal elliptic Tate normal form with `4 • (0, 0) = 0`, over the universe-lifted
-coefficient ring `ULift.{u} ℤ[B, (B(1 - 16B))⁻¹]`. -/
+/-- The universal elliptic Tate normal form with $`4 \cdot (0, 0) = 0`, over the universe-lifted
+coefficient ring $`\operatorname{ULift}_{u}\,\mathbb{Z}[B, (B(1 - 16B))^{-1}]`. -/
 noncomputable def curveULift : WeierstrassCurve (ULift.{u} Ring) :=
   tateNormalForm 1 (.up param)
 
-/-- `UniversalGammaOneFour.curveULift` is the base change of `UniversalGammaOneFour.curve` along
-the identification `Ring ≃+* ULift.{u} Ring`. -/
+/-- {name}`UniversalGammaOneFour.curveULift` is the base change of
+{name}`UniversalGammaOneFour.curve` along the identification {lean}`Ring ≃+* ULift.{u} Ring`. -/
 theorem curveULift_eq :
     curveULift.{u} = curve.map (ULift.ringEquiv.symm : Ring ≃+* ULift.{u} Ring).toRingHom := by
   rw [curveULift, curve_eq, map_tateNormalForm, map_one]
   rfl
 
-/-- The coefficient `a₃` of `UniversalGammaOneFour.curveULift` is `.up param`. -/
+/-- The coefficient {name}`a₃` of {name}`UniversalGammaOneFour.curveULift` is
+{lean}`ULift.up param`. -/
 @[simp]
 theorem curveULift_a₃ : curveULift.{u}.a₃ = .up param :=
   (rfl)
 
-/-- The classifying homomorphism of an elliptic Tate normal form with `a = 1`, on the
-universe-lifted universal coefficient ring `ULift.{u} ℤ[B, (B(1 - 16B))⁻¹]`. -/
+/-- The classifying homomorphism of an elliptic Tate normal form with $`a = 1`, on the
+universe-lifted universal coefficient ring
+$`\operatorname{ULift}_{u}\,\mathbb{Z}[B, (B(1 - 16B))^{-1}]`. -/
 noncomputable def liftULift {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b).Δ) :
     ULift.{u} Ring →+* R :=
   (lift h).comp ULift.ringEquiv.toRingHom
 
 /-- The lifted classifying homomorphism is the classifying homomorphism on the underlying element of
-`ℤ[B, (B(1 - 16B))⁻¹]`. -/
+$`\mathbb{Z}[B, (B(1 - 16B))^{-1}]`. -/
 @[simp]
 theorem liftULift_apply {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b).Δ)
     (x : ULift.{u} Ring) : liftULift h x = lift h x.down :=
   (rfl)
 
-/-- `liftULift h` maps `.up param` to `b`. -/
+/-- {lean}`liftULift h` maps {lean}`ULift.up param` to {lean}`b`. -/
 theorem liftULift_param {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b).Δ) :
     liftULift.{u} h (.up param) = b :=
   lift_param h
 
-/-- Every elliptic Tate normal form with `a = 1` is the base change of
-`UniversalGammaOneFour.curveULift` along `liftULift h`. -/
+/-- Every elliptic Tate normal form with $`a = 1` is the base change of
+{name}`UniversalGammaOneFour.curveULift` along {lean}`liftULift h`. -/
 @[simp]
 theorem map_liftULift {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b).Δ) :
     curveULift.{u}.map (liftULift h) = tateNormalForm 1 b := by
   rw [curveULift_eq, map_map]
   exact map_lift h
 
-/-- `liftULift` is natural in the base ring, transported from `comp_lift`. -/
+/-- {name}`liftULift` is natural in the base ring, transported from {name}`comp_lift`. -/
 theorem comp_liftULift {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) {b : R}
     (h : IsUnit (tateNormalForm 1 b).Δ) :
     φ.comp (liftULift.{u} h) = liftULift.{u} (b := φ b)
@@ -913,7 +973,8 @@ theorem comp_liftULift {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) 
   ext x
   exact RingHom.congr_fun (comp_lift φ h) x.down
 
-/-- `liftULift` is unique for `UniversalGammaOneFour.curveULift`, transported from `eq_lift`. -/
+/-- {name}`liftULift` is unique for {name}`UniversalGammaOneFour.curveULift`, transported from
+{name}`eq_lift`. -/
 theorem eq_liftULift {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalForm 1 b).Δ)
     {f : ULift.{u} Ring →+* R} (hf : curveULift.{u}.map f = tateNormalForm 1 b) :
     f = liftULift.{u} h := by
@@ -924,8 +985,8 @@ theorem eq_liftULift {R : Type*} [CommRing R] {b : R} (h : IsUnit (tateNormalFor
   ext x
   exact RingHom.congr_fun hf' x.down
 
-/-- Two ring homomorphisms out of `ULift.{u} ℤ[B, (B(1 - 16B))⁻¹]` are equal as soon as they agree
-on `.up param`. -/
+/-- Two ring homomorphisms out of $`\operatorname{ULift}_{u}\,\mathbb{Z}[B, (B(1 - 16B))^{-1}]` are
+equal as soon as they agree on {lean}`ULift.up param`. -/
 theorem ringHom_ext_uLift {S : Type*} [Semiring S] {f g : ULift.{u} Ring →+* S}
     (h : f (.up param) = g (.up param)) : f = g := by
   have h' : f.comp (ULift.ringEquiv.symm : Ring ≃+* ULift.{u} Ring).toRingHom =
@@ -935,7 +996,8 @@ theorem ringHom_ext_uLift {S : Type*} [Semiring S] {f g : ULift.{u} Ring →+* S
   ext x
   exact RingHom.congr_fun h' x.down
 
-/-- Composing `liftULift h` with `toUniversalTate.ulift` recovers `UniversalTate.liftULift h`. -/
+/-- Composing {lean}`liftULift h` with {lean}`toUniversalTate.ulift` recovers
+{lean}`UniversalTate.liftULift h`. -/
 @[simp]
 theorem liftULift_comp_toUniversalTate_ulift {R : Type*} [CommRing R] {b : R}
     (h : IsUnit (tateNormalForm 1 b).Δ) :
@@ -943,9 +1005,9 @@ theorem liftULift_comp_toUniversalTate_ulift {R : Type*} [CommRing R] {b : R}
   ext x
   exact RingHom.congr_fun (lift_comp_toUniversalTate h) x.down
 
-/-- **Universal property of `toUniversalTate.ulift`.** A ring homomorphism
-`φ : ULift.{u} ℤ[A, B][Δ⁻¹] →+* S` factors uniquely through `toUniversalTate.ulift` if and only
-if `φ UniversalTate.curveULift.a₁ = 1`. -/
+/-- *Universal property of {lean}`toUniversalTate.ulift`.* A ring homomorphism $`\varphi` from
+$`\operatorname{ULift}_{u}\,\mathbb{Z}[A, B][\Delta^{-1}]` to $`S` factors uniquely through
+{lean}`toUniversalTate.ulift` if and only if {lean}`φ UniversalTate.curveULift.a₁ = 1`. -/
 theorem existsUnique_comp_toUniversalTate_ulift_iff {S : Type*} [CommRing S]
     (φ : ULift.{u} UniversalTate.Ring →+* S) :
     (∃! ψ : ULift.{u} Ring →+* S, ψ.comp toUniversalTate.ulift.{u, u} = φ) ↔

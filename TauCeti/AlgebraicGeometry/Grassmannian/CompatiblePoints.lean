@@ -7,44 +7,55 @@ module
 
 public import TauCeti.AlgebraicGeometry.Cover.Directed
 public import TauCeti.AlgebraicGeometry.Grassmannian.Points
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms to the Grassmannian scheme from an arbitrary scheme
 
-Let `R` be a commutative ring, `M` an `R`-module and `k` a natural number, and let `Y` be a scheme
-over `Spec R`, with structure morphism `π`. The universal property of the Grassmannian scheme
-`G(k, M) = Module.Grassmannian.scheme R M k` (`Module.Grassmannian.schemeHomEquiv`) describes the
-morphisms `Spec A ⟶ G(k, M)` over `Spec R` as the points of `G(k, A ⊗[R] M; A)`. This file extends
-it to an arbitrary scheme `Y` over `Spec R`: the morphisms `Y ⟶ G(k, M)` over `Spec R` are the
-**compatible families of points** over the affine opens of `Y`, a point `N_U` of
-`G(k, Γ(Y, U) ⊗[R] M)` for every affine open `U` such that `N_V` is the base change of `N_U`
-along restriction `Γ(Y, U) → Γ(Y, V)` whenever `V ≤ U`
-(`Module.Grassmannian.homEquivCompatiblePoints`).
+Let $`R` be a commutative ring, $`M` an $`R`-module and $`k` a natural number, and let $`Y` be a
+scheme over $`\operatorname{Spec} R`, with structure morphism $`\pi`. The universal property of the
+Grassmannian scheme $`G(k, M)`, defined as {name}`Module.Grassmannian.scheme` applied to R, M and k,
+({name}`Module.Grassmannian.schemeHomEquiv`) describes the morphisms
+$`\operatorname{Spec} A \longrightarrow G(k, M)` over $`\operatorname{Spec} R` as the points of
+$`G(k, A \otimes_{R} M; A)`. This file extends it to an arbitrary scheme $`Y` over
+$`\operatorname{Spec} R`: the morphisms $`Y \longrightarrow G(k, M)` over $`\operatorname{Spec} R`
+are the *compatible families of points* over the affine opens of $`Y`, a point $`N_U` of
+$`G(k, \Gamma(Y, U) \otimes_{R} M)` for every affine open $`U` such that $`N_V` is the base change
+of $`N_U` along restriction $`\Gamma(Y, U) \to \Gamma(Y, V)` whenever $`V \le U`
+({forward}`Module.Grassmannian.homEquivCompatiblePoints`).
 
-A morphism `f` gives the family of points classified by its restrictions to the affine opens,
-`Module.Grassmannian.sectionsPoint`, compatible by `Module.Grassmannian.map_sectionsPoint`.
-Conversely, the morphisms `U ≅ Spec Γ(Y, U) ⟶ G(k, M)` classifying the points `N_U` are compatible
-with the inclusions of affine opens, so they glue along the directed cover of `Y` by all of its
-affine opens (Mathlib's `AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected`).
+A morphism $`f` gives the family of points classified by its restrictions to the affine opens,
+{name}`Module.Grassmannian.sectionsPoint`, compatible by
+{name}`Module.Grassmannian.map_sectionsPoint`. Conversely, the morphisms
+$`U \cong \operatorname{Spec} \Gamma(Y, U) \longrightarrow G(k, M)` classifying the points $`N_U`
+are compatible with the inclusions of affine opens, so they glue along the directed cover of $`Y` by
+all of its affine opens (Mathlib's
+{name}`AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected`).
 
 ## Main definitions
 
-* `Module.Grassmannian.CompatiblePoints π M k`: the compatible families of points of the
-  Grassmannian over the affine opens of `Y`.
-* `Module.Grassmannian.ofCompatiblePoints N`: the morphism `Y ⟶ G(k, M)` glued from a compatible
-  family `N`.
-* `Module.Grassmannian.compatiblePointsOf f hf`: the family of points classified by the
-  restrictions of a morphism `f` over `Spec R` to the affine opens.
-* `Module.Grassmannian.homEquivCompatiblePoints π M k`: the bijection between the morphisms
-  `Y ⟶ G(k, M)` over `Spec R` and the compatible families of points.
+* {forward}`Module.Grassmannian.CompatiblePoints` applied to π, M and k: the compatible families of
+  points of the Grassmannian over the affine opens of $`Y`.
+* {forward}`Module.Grassmannian.ofCompatiblePoints` applied to N: the morphism
+  $`Y \longrightarrow G(k, M)` glued from a compatible family $`N`.
+* {forward}`Module.Grassmannian.compatiblePointsOf` applied to f and hf: the family of points
+  classified by the restrictions of a morphism $`f` over $`\operatorname{Spec} R` to the affine
+  opens.
+* {forward}`Module.Grassmannian.homEquivCompatiblePoints` applied to π, M and k: the bijection
+  between the morphisms $`Y \longrightarrow G(k, M)` over $`\operatorname{Spec} R` and the
+  compatible families of points.
 
 ## Main results
 
-* `Module.Grassmannian.ofCompatiblePoints_toSpec`: the glued morphism lies over `Spec R`.
-* `Module.Grassmannian.fromSpec_ofCompatiblePoints`: on an affine open `U`, the glued morphism is
-  the morphism classifying `N_U`.
-* `Module.Grassmannian.compatiblePointsOf_ofCompatiblePoints` and
-  `Module.Grassmannian.ofCompatiblePoints_compatiblePointsOf`: the two constructions are inverse.
+* {forward}`Module.Grassmannian.ofCompatiblePoints_toSpec`: the glued morphism lies over
+  $`\operatorname{Spec} R`.
+* {forward}`Module.Grassmannian.fromSpec_ofCompatiblePoints`: on an affine open $`U`, the glued
+  morphism is the morphism classifying $`N_U`.
+* {forward}`Module.Grassmannian.compatiblePointsOf_ofCompatiblePoints` and
+  {forward}`Module.Grassmannian.ofCompatiblePoints_compatiblePointsOf`: the two constructions are
+  inverse.
 
 ## References
 
@@ -65,16 +76,17 @@ namespace Module.Grassmannian
 variable {R : Type u} [CommRing R] {Y : Scheme.{u}} (π : Y ⟶ Spec (.of R))
   (M : Type u) [AddCommGroup M] [Module R M] (k : ℕ)
 
-/-- A **compatible family of points** of the Grassmannian over the affine opens of a scheme `Y`
-over `Spec R`: a point `N_U` of `G(k, Γ(Y, U) ⊗[R] M)` for every affine open `U` of `Y`, for the
-`R`-algebra structure induced by `π`, such that `N_V` is the base change of `N_U` along restriction
-`Γ(Y, U) → Γ(Y, V)` whenever `V ≤ U`. These are the morphisms `Y ⟶ G(k, M)` over `Spec R`
-(`Module.Grassmannian.homEquivCompatiblePoints`). -/
+/-- A *compatible family of points* of the Grassmannian over the affine opens of a scheme {lean}`Y`
+over $`\operatorname{Spec} R`: a point $`N_U` of $`G(k, \Gamma(Y, U) \otimes_{R} M)` for every
+affine open $`U` of {lean}`Y`, for the {lean}`R`-algebra structure induced by {lean}`π`, such that
+$`N_V` is the base change of $`N_U` along restriction $`\Gamma(Y, U) \to \Gamma(Y, V)` whenever
+$`V \le U`. These are the morphisms $`Y \longrightarrow G(k, M)` over $`\operatorname{Spec} R`
+({forward}`Module.Grassmannian.homEquivCompatiblePoints`). -/
 @[ext]
 structure CompatiblePoints : Type u where
-  /-- The point `N_U` of `G(k, Γ(Y, U) ⊗[R] M)` over the affine open `U`. -/
+  /-- The point $`N_U` of $`G(k, \Gamma(Y, U) \otimes_{R} M)` over the affine open {lean}`U`. -/
   point (U : Y.affineOpens) : letI := π.sectionsAlgebra U.val; G(k, Γ(Y, U) ⊗[R] M; Γ(Y, U))
-  /-- For affine opens `V ≤ U`, the point `N_V` is the base change of `N_U`. -/
+  /-- For affine opens $`V \le U`, the point $`N_V` is the base change of $`N_U`. -/
   map_point (U V : Y.affineOpens) (h : V.val ≤ U.val) :
     letI := π.sectionsAlgebra U.val
     letI := π.sectionsAlgebra V.val
@@ -95,15 +107,16 @@ private lemma homOfLE_comp_isoSpec_hom_toSchemeHom (N : CompatiblePoints π M k)
     Scheme.Hom.resₐ_toRingHom, CommRingCat.ofHom_hom]
   exact (Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_assoc _ _ h _).symm
 
-/-- The morphism `Y ⟶ G(k, M)` glued from a compatible family of points: on each affine open `U`
-it is `U ≅ Spec Γ(Y, U)` followed by the morphism classifying `N_U`. -/
+/-- The morphism $`Y \longrightarrow G(k, M)` glued from a compatible family of points: on each
+affine open $`U` it is $`U \cong \operatorname{Spec} \Gamma(Y, U)` followed by the morphism
+classifying $`N_U`. -/
 def ofCompatiblePoints (N : CompatiblePoints π M k) : Y ⟶ scheme R M k :=
   Y.directedAffineCover.glueMorphismsOfLocallyDirected
     (fun U ↦ letI := π.sectionsAlgebra U.val; U.property.isoSpec.hom ≫ toSchemeHom (N.point U))
     fun hUV ↦ homOfLE_comp_isoSpec_hom_toSchemeHom N hUV.le
 
-/-- On an affine open `U` of `Y`, the glued morphism is `U ≅ Spec Γ(Y, U)` followed by the
-morphism classifying `N_U`. -/
+/-- On an affine open {lean}`U` of {lean}`Y`, the glued morphism is
+$`U \cong \operatorname{Spec} \Gamma(Y, U)` followed by the morphism classifying $`N_U`. -/
 theorem ι_ofCompatiblePoints (N : CompatiblePoints π M k) (U : Y.affineOpens) :
     letI := π.sectionsAlgebra U.val
     U.val.ι ≫ ofCompatiblePoints N = U.property.isoSpec.hom ≫ toSchemeHom (N.point U) := by
@@ -112,14 +125,15 @@ theorem ι_ofCompatiblePoints (N : CompatiblePoints π M k) (U : Y.affineOpens) 
     Y.directedAffineCover.map_glueMorphismsOfLocallyDirected _
       (fun hUV ↦ homOfLE_comp_isoSpec_hom_toSchemeHom N hUV.le) U
 
-/-- On an affine open `U` of `Y`, the glued morphism is the morphism classifying `N_U`. -/
+/-- On an affine open {lean}`U` of {lean}`Y`, the glued morphism is the morphism classifying $`N_U`.
+-/
 @[reassoc (attr := simp)]
 theorem fromSpec_ofCompatiblePoints (N : CompatiblePoints π M k) (U : Y.affineOpens) :
     letI := π.sectionsAlgebra U.val
     U.property.fromSpec ≫ ofCompatiblePoints N = toSchemeHom (N.point U) := by
   rw [← U.property.isoSpec_inv_ι, Category.assoc, ι_ofCompatiblePoints, Iso.inv_hom_id_assoc]
 
-/-- **The glued morphism lies over `Spec R`.** -/
+/-- *The glued morphism lies over $`\operatorname{Spec} R`.* -/
 @[reassoc (attr := simp)]
 theorem ofCompatiblePoints_toSpec (N : CompatiblePoints π M k) :
     ofCompatiblePoints N ≫ toSpec R M k = π := by
@@ -127,8 +141,8 @@ theorem ofCompatiblePoints_toSpec (N : CompatiblePoints π M k) :
   let := π.sectionsAlgebra U.val
   rw [fromSpec_ofCompatiblePoints_assoc, toSchemeHom_toSpec, π.fromSpec_toSpec U.property]
 
-/-- **The glued morphism classifies the given points**: its restriction to each affine open `U`
-classifies `N_U`. -/
+/-- *The glued morphism classifies the given points*: its restriction to each affine open {lean}`U`
+classifies $`N_U`. -/
 @[simp]
 theorem sectionsPoint_ofCompatiblePoints (N : CompatiblePoints π M k) (U : Y.affineOpens) :
     letI := π.sectionsAlgebra U.val
@@ -137,8 +151,9 @@ theorem sectionsPoint_ofCompatiblePoints (N : CompatiblePoints π M k) (U : Y.af
   exact toSchemeHom_injective ((toSchemeHom_sectionsPoint _ _ U.property).trans
     (fromSpec_ofCompatiblePoints N U))
 
-/-- The family of points classified by the restrictions of a morphism `f : Y ⟶ G(k, M)` over
-`Spec R` to the affine opens of `Y` (`Module.Grassmannian.sectionsPoint`). -/
+/-- The family of points classified by the restrictions of a morphism
+$`f : Y \longrightarrow G(k, M)` over $`\operatorname{Spec} R` to the affine opens of {lean}`Y`
+({name}`Module.Grassmannian.sectionsPoint`). -/
 def compatiblePointsOf (f : Y ⟶ scheme R M k) (hf : f ≫ toSpec R M k = π) :
     CompatiblePoints π M k where
   point U := sectionsPoint f hf U.property
@@ -150,7 +165,7 @@ theorem compatiblePointsOf_point (f : Y ⟶ scheme R M k) (hf : f ≫ toSpec R M
     (compatiblePointsOf f hf).point U = sectionsPoint f hf U.property :=
   (rfl)
 
-/-- **A morphism is glued from the points classified by its restrictions.** -/
+/-- *A morphism is glued from the points classified by its restrictions.* -/
 @[simp]
 theorem ofCompatiblePoints_compatiblePointsOf (f : Y ⟶ scheme R M k)
     (hf : f ≫ toSpec R M k = π) :
@@ -160,18 +175,19 @@ theorem ofCompatiblePoints_compatiblePointsOf (f : Y ⟶ scheme R M k)
   rw [fromSpec_ofCompatiblePoints, compatiblePointsOf_point]
   exact toSchemeHom_sectionsPoint f hf U.property
 
-/-- **The points classified by the restrictions of the glued morphism are the given points.** -/
+/-- *The points classified by the restrictions of the glued morphism are the given points.* -/
 @[simp]
 theorem compatiblePointsOf_ofCompatiblePoints (N : CompatiblePoints π M k) :
     compatiblePointsOf (ofCompatiblePoints N) (ofCompatiblePoints_toSpec N) = N :=
   CompatiblePoints.ext (funext (sectionsPoint_ofCompatiblePoints N))
 
 variable (π M k) in
-/-- **Morphisms to the Grassmannian scheme from an arbitrary scheme over `Spec R`.** For a
-scheme `Y` over `Spec R`, the morphisms `Y ⟶ G(k, M)` over `Spec R` are the compatible families
-of points of the Grassmannian over the affine opens of `Y`, by restriction to the affine opens
-(`Module.Grassmannian.sectionsPoint`) and gluing
-(`Module.Grassmannian.ofCompatiblePoints`). -/
+/-- *Morphisms to the Grassmannian scheme from an arbitrary scheme over $`\operatorname{Spec} R`.*
+For a scheme {lean}`Y` over $`\operatorname{Spec} R`, the morphisms $`Y \longrightarrow G(k, M)`
+over $`\operatorname{Spec} R` are the compatible families of points of the Grassmannian over the
+affine opens of {lean}`Y`, by restriction to the affine opens
+({name}`Module.Grassmannian.sectionsPoint`) and gluing
+({name}`Module.Grassmannian.ofCompatiblePoints`). -/
 def homEquivCompatiblePoints :
     {f : Y ⟶ scheme R M k // f ≫ toSpec R M k = π} ≃ CompatiblePoints π M k where
   toFun f := compatiblePointsOf f.val f.property

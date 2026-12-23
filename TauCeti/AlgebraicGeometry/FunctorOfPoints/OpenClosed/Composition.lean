@@ -11,32 +11,37 @@ import Mathlib.RingTheory.Localization.Ideal
 import TauCeti.CategoryTheory.Subfunctor.Comp
 import TauCeti.CategoryTheory.Subfunctor.Pullback
 import TauCeti.RingTheory.Localization.Away.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition of open and closed subfunctors, and relative representability
 
-Let `F` be a presheaf on the algebraic affine site `(CommAlgCat R)ᵒᵖ`. A closed subfunctor `G ⊆ F`
-is relatively representable: its pullback along a point `x ∈ F(A)` is the closed subfunctor
-`V(I) ⊆ h_A`, which is represented by `A ⧸ I` through the quotient map. Closed subfunctors of closed
-subfunctors are closed, and open subfunctors of open subfunctors are open.
+Let $`F` be a presheaf on the algebraic affine site $`(\operatorname{CommAlgCat} R)^{\mathrm{op}}`.
+A closed subfunctor $`G \subseteq F` is relatively representable: its pullback along a point
+$`x \in F(A)` is the closed subfunctor $`V(I) \subseteq h_A`, which is represented by $`A / I`
+through the quotient map. Closed subfunctors of closed subfunctors are closed, and open subfunctors
+of open subfunctors are open.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.IsClosedSubfunctor.exists_isPullback`: the pullback of a closed
-  subfunctor along a point `h_A ⟶ F` is `h_(A ⧸ I) ⟶ h_A`.
-* `TauCeti.FunctorOfPoints.IsClosedSubfunctor.relativelyRepresentable`: the inclusion of a closed
-  subfunctor is relatively representable.
-* `TauCeti.FunctorOfPoints.IsClosedSubfunctor.image_ι`,
-  `TauCeti.FunctorOfPoints.IsOpenSubfunctor.image_ι`: closed in closed is closed, and open in open
-  is open.
-* `TauCeti.FunctorOfPoints.IsOpenImmersion.id`, `TauCeti.FunctorOfPoints.IsOpenImmersion.of_isIso`,
-  `TauCeti.FunctorOfPoints.IsOpenImmersion.comp`: identities, isomorphisms and composites of open
-  immersions are open immersions.
+* {forward}`TauCeti.FunctorOfPoints.IsClosedSubfunctor.exists_isPullback`: the pullback of a closed
+  subfunctor along a point $`h_A \longrightarrow F` is $`h_{A / I} \longrightarrow h_A`.
+* {forward}`TauCeti.FunctorOfPoints.IsClosedSubfunctor.relativelyRepresentable`: the inclusion of a
+  closed subfunctor is relatively representable.
+* {forward}`TauCeti.FunctorOfPoints.IsClosedSubfunctor.image_ι`,
+  {forward}`TauCeti.FunctorOfPoints.IsOpenSubfunctor.image_ι`: closed in closed is closed, and open
+  in open is open.
+* {forward}`TauCeti.FunctorOfPoints.IsOpenImmersion.id`,
+  {forward}`TauCeti.FunctorOfPoints.IsOpenImmersion.of_isIso`,
+  {forward}`TauCeti.FunctorOfPoints.IsOpenImmersion.comp`: identities, isomorphisms and composites
+  of open immersions are open immersions.
 
 ## References
 
-* M. Demazure, P. Gabriel, *Groupes algébriques I*, I.1.3.6 and I.2.4.1.
-* J. C. Jantzen, *Representations of algebraic groups*, I.1.7 and I.1.12.
+* M. Demazure, P. Gabriel, _Groupes algébriques I_, I.1.3.6 and I.2.4.1.
+* J. C. Jantzen, _Representations of algebraic groups_, I.1.7 and I.1.12.
 -/
 
 public section
@@ -51,8 +56,9 @@ open _root_.CommAlgCat Subfunctor
 
 variable {R : Type u} [CommRing R] {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
 
-/-- The pullback of a closed subfunctor `G ⊆ F` along the point `h_A ⟶ F` given by `x ∈ F(A)` is the
-quotient map `h_(A ⧸ I) ⟶ h_A`, for the ideal `I` cutting out `G` at `x`. -/
+/-- The pullback of a closed subfunctor $`G \subseteq F` along the point $`h_A \longrightarrow F`
+given by $`x \in F(A)` is the quotient map $`h_{A / I} \longrightarrow h_A`, for the ideal $`I`
+cutting out {lean}`G` at {lean}`x`. -/
 theorem IsClosedSubfunctor.exists_isPullback {G : Subfunctor F} (hG : IsClosedSubfunctor G)
     {A : CommAlgCat.{u} R} (x : F.obj (op (op A))) :
     ∃ (I : Ideal A) (fst : yoneda.obj (op (of R (A ⧸ I))) ⟶ G.toFunctor),
@@ -72,15 +78,15 @@ theorem IsClosedSubfunctor.relativelyRepresentable {G : Subfunctor F}
   rw [Equiv.symm_apply_apply] at h
   exact ⟨_, _, fst, h⟩
 
-/-- Restricting along `φ` and then `ψ` is restricting along `φ ≫ ψ`, in the form used for points
-on the affine site. -/
+/-- Restricting along {lean}`φ` and then {lean}`ψ` is restricting along $`\varphi \gg \psi`, in the
+form used for points on the affine site. -/
 private theorem op_op_comp {A B C : CommAlgCat.{u} R} (φ : A ⟶ B) (ψ : B ⟶ C) :
     φ.op.op ≫ ψ.op.op = (φ ≫ ψ).op.op := by
   rw [op_comp, op_comp]
 
-/-- A closed subfunctor of a closed subfunctor is closed: at a point `x ∈ F(A)` where `G` is
-`V(I)`, the composite is `V(J')` for the preimage `J'` in `A` of the ideal `J` of `A ⧸ I` that cuts
-out `H` at the image of `x`. -/
+/-- A closed subfunctor of a closed subfunctor is closed: at a point $`x \in F(A)` where {lean}`G`
+is $`V(I)`, the composite is $`V(J')` for the preimage $`J'` in {lean}`A` of the ideal $`J` of
+$`A / I` that cuts out {lean}`H` at the image of {lean}`x`. -/
 theorem IsClosedSubfunctor.image_ι {G : Subfunctor F} (hG : IsClosedSubfunctor G)
     {H : Subfunctor G.toFunctor} (hH : IsClosedSubfunctor H) :
     IsClosedSubfunctor (H.image G.ι) := by
@@ -120,16 +126,18 @@ theorem IsClosedSubfunctor.image_ι {G : Subfunctor F} (hG : IsClosedSubfunctor 
 
 section OpenComposition
 
-/-! The two directions of `IsOpenSubfunctor.image_ι`, at a point `x ∈ F(A)` where `G` is `D(I)`.
-For `f ∈ I`, the ideal `J f` of `A[1/f]` cuts out `H` along maps inverting `f` (`hkey`), and the
-generators `T` of the composite ideal are products `f c` with `c / 1 ∈ J f`. -/
+/-! The two directions of {forward}`IsOpenSubfunctor.image_ι`, at a point $`x \in F(A)` where $`G`
+is $`D(I)`. For $`f \in I`, the ideal $`J(f)` of $`A[1/f]` cuts out $`H` along maps inverting $`f`
+(the key step of the proof), and the generators $`T` of the composite ideal are products $`f c` with
+$`c / 1 \in J f`.
+-/
 
 variable {G : Subfunctor F} {H : Subfunctor G.toFunctor} {A : CommAlgCat.{u} R}
   {x : F.obj (op (op A))} {I : Ideal A} {J : ∀ f : I, Ideal (Localization.Away (f : A))}
   {T : Set A}
 
-/-- If the restriction of `x` along `φ` lies in the composite, then `(T)` maps onto the unit
-ideal along `φ`. -/
+/-- If the restriction of {lean}`x` along {lean}`φ` lies in the composite, then $`(T)` maps onto the
+unit ideal along {lean}`φ`. -/
 private theorem image_ι_mp
     (hI : ∀ (B : CommAlgCat.{u} R) (φ : A ⟶ B),
       F.map φ.op.op x ∈ G.obj (op (op B)) ↔ I.map (φ.hom : A →+* B) = ⊤)
@@ -161,8 +169,8 @@ private theorem image_ι_mp
     _ = (Ideal.span T).map (RingHomClass.toRingHom ψ.hom) := by
         rw [Ideal.map_mapₐ, ← CommAlgCat.hom_comp, principalLocalizationMap_awayLift]
 
-/-- If `(T)` maps onto the unit ideal along `φ`, then the restriction of `x` along `φ` lies in
-`H`. -/
+/-- If $`(T)` maps onto the unit ideal along {lean}`φ`, then the restriction of {lean}`x` along
+{lean}`φ` lies in {lean}`H`. -/
 private theorem image_ι_mpr (hH : IsOpenSubfunctor H)
     (hkey : ∀ (f : I) {C : CommAlgCat.{u} R} (ψ : A ⟶ C) (hu : IsUnit (ψ.hom f))
       (hyG : F.map ψ.op.op x ∈ G.obj (op (op C))),
@@ -198,9 +206,10 @@ private theorem image_ι_mpr (hH : IsOpenSubfunctor H)
 
 end OpenComposition
 
-/-- An open subfunctor of an open subfunctor is open. At a point `x ∈ F(A)` where `G` is `D(I)`,
-let `Jf ⊆ A[1/f]` cut out `H` at the restriction of `x` to `A[1/f]`, for `f ∈ I`. The composite
-is `D(K)` for the ideal `K` generated by the products `f c` with `f ∈ I` and `c / 1 ∈ Jf`. -/
+/-- An open subfunctor of an open subfunctor is open. At a point $`x \in F(A)` where {lean}`G` is
+$`D(I)`, let $`J_f \subseteq A[1/f]` cut out {lean}`H` at the restriction of {lean}`x` to $`A[1/f]`,
+for $`f \in I`. The composite is $`D(K)` for the ideal $`K` generated by the products $`f c` with
+$`f \in I` and $`c / 1 \in J_f`. -/
 theorem IsOpenSubfunctor.image_ι {G : Subfunctor F} (hG : IsOpenSubfunctor G)
     {H : Subfunctor G.toFunctor} (hH : IsOpenSubfunctor H) :
     IsOpenSubfunctor (H.image G.ι) := by
@@ -245,7 +254,8 @@ theorem IsOpenSubfunctor.image_ι {G : Subfunctor F} (hG : IsOpenSubfunctor G)
       (hI B φ).2 (top_le_iff.1 (h.ge.trans (Ideal.map_mono hTI)))
     exact ⟨_, image_ι_mpr hH hkey (fun t ht ↦ ht) φ hyG h, rfl⟩
 
-/-- An isomorphism of presheaves is an open immersion: it is bijective, with range all of `G`. -/
+/-- An isomorphism of presheaves is an open immersion: it is bijective, with range all of {lean}`G`.
+-/
 theorem IsOpenImmersion.of_isIso {G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (p : F ⟶ G) [IsIso p] :
     IsOpenImmersion p where
   injective X := ((forget _).mapIso ((asIso p).app X)).toEquiv.injective
@@ -253,13 +263,14 @@ theorem IsOpenImmersion.of_isIso {G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
     rw [Subfunctor.range_eq_top]
     exact isOpenSubfunctor_top
 
-/-- The identity of a presheaf is an open immersion: its range is all of `F`. -/
+/-- The identity of a presheaf is an open immersion: its range is all of {lean}`F`. -/
 theorem IsOpenImmersion.id : IsOpenImmersion (𝟙 F) :=
   .of_isIso _
 
-/-- A composite of open immersions is an open immersion. The open immersion `p` identifies `F'`
-with the open subfunctor `range p` of `F`, and the range of `q ≫ p` with the open subfunctor of
-`range p` corresponding to `range q`, which is open in `F` by `IsOpenSubfunctor.image_ι`. -/
+/-- A composite of open immersions is an open immersion. The open immersion {lean}`p` identifies
+{lean}`F'` with the open subfunctor {lean}`range p` of {lean}`F`, and the range of $`q \gg p` with
+the open subfunctor of {lean}`range p` corresponding to {lean}`range q`, which is open in {lean}`F`
+by {name}`IsOpenSubfunctor.image_ι`. -/
 theorem IsOpenImmersion.comp {F' F'' : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} {q : F'' ⟶ F'}
     {p : F' ⟶ F} (hq : IsOpenImmersion q) (hp : IsOpenImmersion p) :
     IsOpenImmersion (q ≫ p) where

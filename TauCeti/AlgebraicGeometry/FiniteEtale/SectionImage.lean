@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.FiniteEtale.Fiber
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Limits
 public import TauCeti.AlgebraicGeometry.Morphisms.Unramified.Section
 
+set_option doc.verso true
+
 /-!
 # Detecting section images in a geometric fibre
 
@@ -16,8 +18,8 @@ Over a connected base, a clopen subscheme of a finite étale scheme is the image
 section if its fibre at one chosen geometric point has cardinality one.
 
 The finite set in these statements is the value of the geometric fibre functor
-`TauCeti.FiniteEtaleScheme.fiber`, so its points are lifts of the chosen geometric point.
-The correspondence uses `TauCeti.FiniteEtaleScheme.isIso_hom_iff_natCard_fiber_obj_eq_one`.
+{name}`TauCeti.FiniteEtaleScheme.fiber`, so its points are lifts of the chosen geometric point.
+The correspondence uses {name}`TauCeti.FiniteEtaleScheme.isIso_hom_iff_natCard_fiber_obj_eq_one`.
 -/
 
 public section

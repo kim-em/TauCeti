@@ -7,14 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.FormalScheme.Restrict
 public import TauCeti.Geometry.RingedSpace.LocallyRingedSpace.GlueMorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing morphisms of formal schemes along an open cover
 
-Given an open cover `⨆ i, U i = ⊤` of a formal scheme `X` and compatible morphisms
-`f i : X.restrict (U i) ⟶ Y`, `TauCeti.FormalScheme.glueMorphisms` glues them into a unique
-morphism `X ⟶ Y` (`existsUnique_glueMorphisms`; EGA I, Ch. I, 10.4.6), lifting
-`AlgebraicGeometry.LocallyRingedSpace.glueMorphisms`.
+Given an open cover $`\bigvee_i U(i) = \top` of a formal scheme $`X` and compatible morphisms
+$`f(i)` from the restriction of $`X` to $`U(i)` to $`Y`,
+{forward}`TauCeti.FormalScheme.glueMorphisms` glues them into a unique morphism
+$`X \longrightarrow Y`
+({forward (full := TauCeti.FormalScheme.existsUnique_glueMorphisms)}`existsUnique_glueMorphisms`;
+EGA I, Ch. I, 10.4.6), lifting {name}`AlgebraicGeometry.LocallyRingedSpace.glueMorphisms`.
 -/
 
 public section
@@ -44,7 +49,7 @@ include hf
 
 omit hU in
 /-- Transporting overlap compatibility of restricted formal-scheme morphisms to
-`LocallyRingedSpace` via `forgetToLocallyRingedSpace`. -/
+{name}`LocallyRingedSpace` via {name}`forgetToLocallyRingedSpace`. -/
 theorem forgetToLocallyRingedSpace_map_glue_compat (i j : ι) :
     (forgetToLocallyRingedSpace.obj X).restrictHomOfLE (inf_le_left : U i ⊓ U j ≤ U i) ≫
         forgetToLocallyRingedSpace.map (f i) =
@@ -55,13 +60,13 @@ theorem forgetToLocallyRingedSpace_map_glue_compat (i j : ι) :
     forgetToLocallyRingedSpace_map_restrictHomOfLE] at h
   exact h
 
-/-- **Gluing morphisms of formal schemes along an open cover** (EGA I, Ch. I, 10.4.6). -/
+/-- *Gluing morphisms of formal schemes along an open cover* (EGA I, Ch. I, 10.4.6). -/
 noncomputable def glueMorphisms : X ⟶ Y :=
   InducedCategory.homMk <| LocallyRingedSpace.glueMorphisms U hU
     (fun i ↦ forgetToLocallyRingedSpace.map (f i))
     (forgetToLocallyRingedSpace_map_glue_compat U f hf)
 
-/-- Forgetting the formal-scheme structure of `glueMorphisms` recovers locally ringed-space
+/-- Forgetting the formal-scheme structure of {name}`glueMorphisms` recovers locally ringed-space
 gluing. -/
 @[simp]
 theorem forgetToLocallyRingedSpace_map_glueMorphisms :
@@ -69,7 +74,7 @@ theorem forgetToLocallyRingedSpace_map_glueMorphisms :
       LocallyRingedSpace.glueMorphisms U hU (fun i ↦ forgetToLocallyRingedSpace.map (f i))
         (forgetToLocallyRingedSpace_map_glue_compat U f hf) := (rfl)
 
-/-- Restricting the glued morphism to `U i` recovers `f i`. -/
+/-- Restricting the glued morphism to {lean}`U i` recovers {lean}`f i`. -/
 @[reassoc (attr := simp)]
 theorem ofRestrict_glueMorphisms (i : ι) :
     X.ofRestrict (U i) ≫ glueMorphisms U hU f hf = f i :=

@@ -8,18 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.FiniteEtale.BaseChange
 public import TauCeti.RingTheory.Henselian.FiniteEtale
 
+set_option doc.verso true
+
 /-!
 # Lifting finite étale schemes over henselian pairs
 
-Every finite étale scheme over `Spec (R/I)` lifts to a finite étale scheme over `Spec R`
-when `(R, I)` is henselian. The result concerns the actual pullback functor on schemes,
-not a transported functor defined by choosing coordinate algebras. This supplies geometric
-lifts of covers of a hypersurface section, including sections of complete local schemes.
+Every finite étale scheme over $`\operatorname{Spec} (R/I)` lifts to a finite étale scheme over
+$`\operatorname{Spec} R` when $`(R, I)` is henselian. The result concerns the actual pullback
+functor on schemes, not a transported functor defined by choosing coordinate algebras. This supplies
+geometric lifts of covers of a hypersurface section, including sections of complete local schemes.
 
 We use the finite étale algebra lifting theorem
-`CommAlgCat.FiniteEtale.essSurj_baseChange_quotient`, the affine anti-equivalence
-`TauCeti.FiniteEtaleScheme.spec`, and
-`TauCeti.AlgebraicGeometry.pullbackSpecIsoOfAlgEquiv` to identify the lift's pullback.
+{name}`CommAlgCat.FiniteEtale.essSurj_baseChange_quotient`, the affine anti-equivalence
+{name}`TauCeti.FiniteEtaleScheme.spec`, and
+{name}`TauCeti.AlgebraicGeometry.pullbackSpecIsoOfAlgEquiv` to identify the lift's pullback.
 Only essential surjectivity is asserted here, not full faithfulness.
 
 ## References

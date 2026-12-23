@@ -10,36 +10,46 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Connected
 public import Mathlib.FieldTheory.IsSepClosed
 public import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 public import TauCeti.RingTheory.TensorProduct.IsDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric irreducibility over a separably closed field, images, and dense opens
 
-Over a separably closed field `K`, irreducibility is geometric: if `Spec A` is irreducible, then
-`Spec A ⟶ Spec K` is geometrically irreducible, that is, `Spec (A ⊗[K] M)` is irreducible for every
-field `M` over `K`. Consequently, for every scheme `X` over `K` and every base change `X'` of `X` to
-a field extension of `K`, the projection `X' ⟶ X` is geometrically irreducible and open, so taking
-preimages identifies the irreducible components of `X` with those of `X'`: every irreducible
-component of a scheme over a separably closed field is geometrically irreducible. Thus, once the
-ground field is separably closed, no further field extension splits the irreducible components of
-a scheme; this is the input for splitting the components of a scheme of finite type over a finite
-separable extension of the ground field.
+Over a separably closed field $`K`, irreducibility is geometric: if $`\operatorname{Spec} A` is
+irreducible, then $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} K` is geometrically
+irreducible, that is, $`\operatorname{Spec} (A \otimes_{K} M)` is irreducible for every field $`M`
+over $`K`. Consequently, for every scheme $`X` over $`K` and every base change $`X'` of $`X` to a
+field extension of $`K`, the projection $`X' \longrightarrow X` is geometrically irreducible and
+open, so taking preimages identifies the irreducible components of $`X` with those of $`X'`: every
+irreducible component of a scheme over a separably closed field is geometrically irreducible. Thus,
+once the ground field is separably closed, no further field extension splits the irreducible
+components of a scheme; this is the input for splitting the components of a scheme of finite type
+over a finite separable extension of the ground field.
 
 The proof has three steps.
 
 * Over an algebraically closed field the tensor product of two domains is a domain
-  (`TauCeti.isDomain_tensorProduct_of_isAlgClosed`), so the spectrum of a domain is geometrically
-  irreducible. If only `Spec A` is irreducible, the reduced quotient `A ⧸ nilradical A` is a domain
-  and `Spec (A ⧸ nilradical A) ⟶ Spec A` is surjective; surjections reflect geometric
-  irreducibility (`AlgebraicGeometry.GeometricallyIrreducible.of_comp_of_surjective`).
-* A purely inseparable extension `L / K` gives a universal homeomorphism `Spec L ⟶ Spec K`
-  (`PrimeSpectrum.isHomeomorph_comap_of_isPurelyInseparable`), which is therefore geometrically
-  irreducible.
-* The algebraic closure `Ω` of a separably closed field `K` is purely inseparable over `K`, so
-  `Spec (Ω ⊗[K] A) ⟶ Spec A` is a homeomorphism, and the composite
-  `Spec (Ω ⊗[K] A) ⟶ Spec A ⟶ Spec K` equals `Spec (Ω ⊗[K] A) ⟶ Spec Ω ⟶ Spec K`, a composite of
-  geometrically irreducible open morphisms.
+  ({name}`TauCeti.isDomain_tensorProduct_of_isAlgClosed`), so the spectrum of a domain is
+  geometrically irreducible. If only $`\operatorname{Spec} A` is irreducible, the reduced quotient
+  $`A / \operatorname{nilradical}(A)` is a domain and
+  $`\operatorname{Spec}(A / \operatorname{nilradical}(A)) \longrightarrow \operatorname{Spec} A` is
+  surjective; surjections reflect geometric irreducibility
+  ({forward}`AlgebraicGeometry.GeometricallyIrreducible.of_comp_of_surjective`).
+* A purely inseparable extension $`L / K` gives a universal homeomorphism
+  $`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K`
+  ({name}`PrimeSpectrum.isHomeomorph_comap_of_isPurelyInseparable`), which is therefore
+  geometrically irreducible.
+* The algebraic closure $`\Omega` of a separably closed field $`K` is purely inseparable over $`K`,
+  so $`\operatorname{Spec} (\Omega \otimes_{K} A) \longrightarrow \operatorname{Spec} A` is a
+  homeomorphism, and the composite
+  $`\operatorname{Spec} (\Omega \otimes_{K} A) \longrightarrow \operatorname{Spec} A \longrightarrow \operatorname{Spec} K`
+  equals
+  $`\operatorname{Spec} (\Omega \otimes_{K} A) \longrightarrow \operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} K`,
+  a composite of geometrically irreducible open morphisms.
 
-Mathlib's `AlgebraicGeometry.Scheme.Hom.irreducibleComponentsEquiv` turns a geometrically
+Mathlib's {name}`AlgebraicGeometry.Scheme.Hom.irreducibleComponentsEquiv` turns a geometrically
 irreducible open morphism into a bijection of irreducible components.
 
 The file also transports geometric irreducibility through dominant maps over a field, and supplies
@@ -48,30 +58,32 @@ subschemes.
 
 ## Main results
 
-* `AlgebraicGeometry.GeometricallyIrreducible.of_comp_of_surjective`: if `f ≫ g` is geometrically
-  irreducible and `f` is surjective, then `g` is geometrically irreducible.
-* `TauCeti.AlgebraicGeometry.geometricallyIrreducible_Spec_of_isPurelyInseparable`: a purely
-  inseparable field extension gives a geometrically irreducible morphism of spectra.
-* `TauCeti.AlgebraicGeometry.geometricallyIrreducible_Spec_of_isSepClosed`: over a separably closed
-  field, a morphism from an irreducible affine scheme is geometrically irreducible.
-* `TauCeti.AlgebraicGeometry.bijOn_preimage_irreducibleComponents_of_isSepClosed`: over a separably
-  closed field, preimage under a base change `X' ⟶ X` to a `K`-algebra with irreducible spectrum is
-  a bijection from the irreducible components of `X` to those of `X'`.
-* `TauCeti.AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected`: the low-priority
-  instance that geometric irreducibility implies geometric connectedness.
-* `TauCeti.AlgebraicGeometry.GeometricallyIrreducible.of_comp_isDominant`: geometric irreducibility
-  descends along a dominant morphism over a field.
+* {forward}`AlgebraicGeometry.GeometricallyIrreducible.of_comp_of_surjective`: if $`f \gg g` is
+  geometrically irreducible and $`f` is surjective, then $`g` is geometrically irreducible.
+* {forward}`TauCeti.AlgebraicGeometry.geometricallyIrreducible_Spec_of_isPurelyInseparable`: a
+  purely inseparable field extension gives a geometrically irreducible morphism of spectra.
+* {forward}`TauCeti.AlgebraicGeometry.geometricallyIrreducible_Spec_of_isSepClosed`: over a
+  separably closed field, a morphism from an irreducible affine scheme is geometrically irreducible.
+* {forward}`TauCeti.AlgebraicGeometry.bijOn_preimage_irreducibleComponents_of_isSepClosed`: over a
+  separably closed field, preimage under a base change $`X' \longrightarrow X` to a $`K`-algebra
+  with irreducible spectrum is a bijection from the irreducible components of $`X` to those of
+  $`X'`.
+* {forward}`TauCeti.AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected`: the
+  low-priority instance that geometric irreducibility implies geometric connectedness.
+* {forward}`TauCeti.AlgebraicGeometry.GeometricallyIrreducible.of_comp_isDominant`: geometric
+  irreducibility descends along a dominant morphism over a field.
 
 The dense-open and connectedness results are adapted from Axel Delaval, Jie Xu, and Shitan Xu's
-Jacobian library, release `baef7723da528551b7d2f93bd9a9a53303b04dbc`,
-`Jacobian/AlgebraicGeometry/Geometrically/Irreducible.lean`, declarations
-`GeometricallyIrreducible.geometricallyConnected`, `GeometricallyIrreducible.of_surjective`,
-`GeometricallyIrreducible.of_dense_open`.
+Jacobian library, release baef7723da528551b7d2f93bd9a9a53303b04dbc,
+Jacobian/AlgebraicGeometry/Geometrically/Irreducible.lean, declarations
+{forward (full := TauCeti.AlgebraicGeometry.GeometricallyIrreducible.geometricallyConnected)}`GeometricallyIrreducible.geometricallyConnected`,
+{forward (full := TauCeti.AlgebraicGeometry.GeometricallyIrreducible.of_surjective)}`GeometricallyIrreducible.of_surjective`,
+{forward (full := TauCeti.AlgebraicGeometry.GeometricallyIrreducible.of_dense_open)}`GeometricallyIrreducible.of_dense_open`.
 
 ## References
 
-* The Stacks Project, Chapter *Commutative Algebra*, Section *Geometrically irreducible
-  algebras*, and Chapter *Varieties*, Section *Geometrically irreducible schemes*.
+* The Stacks Project, Chapter _Commutative Algebra_, Section *Geometrically irreducible
+  algebras*, and Chapter _Varieties_, Section _Geometrically irreducible schemes_.
 -/
 
 public section
@@ -82,8 +94,8 @@ universe u
 
 namespace AlgebraicGeometry
 
-/-- Geometric irreducibility descends along surjections: if `f ≫ g` is geometrically irreducible
-and `f` is surjective, then `g` is geometrically irreducible. -/
+/-- Geometric irreducibility descends along surjections: if $`f \gg g` is geometrically irreducible
+and {lean}`f` is surjective, then {lean}`g` is geometrically irreducible. -/
 theorem GeometricallyIrreducible.of_comp_of_surjective {X Y Z : Scheme.{u}} (f : X ⟶ Y)
     (g : Y ⟶ Z) [Surjective f] [GeometricallyIrreducible (f ≫ g)] :
     GeometricallyIrreducible g := by
@@ -102,8 +114,9 @@ namespace TauCeti
 
 namespace AlgebraicGeometry
 
-/-- Over an algebraically closed field `K`, every morphism `Spec A ⟶ Spec K` from the spectrum of a
-domain is geometrically irreducible. -/
+/-- Over an algebraically closed field {lean}`K`, every morphism
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} K` from the spectrum of a domain is
+geometrically irreducible. -/
 private theorem geometricallyIrreducible_Spec_of_isAlgClosed_of_isDomain {K A : Type u} [Field K]
     [IsAlgClosed K] [CommRing A] [IsDomain A] (g : Spec (.of A) ⟶ Spec (.of K)) :
     GeometricallyIrreducible g := by
@@ -114,8 +127,9 @@ private theorem geometricallyIrreducible_Spec_of_isAlgClosed_of_isDomain {K A : 
   -- The fibre product is `Spec (A ⊗[K] M)`, the spectrum of a domain.
   exact (pullbackSpecIso K A M).inv.homeomorph.irreducibleSpace_iff.mp inferInstance
 
-/-- Over an algebraically closed field `K`, every morphism `Spec A ⟶ Spec K` from an irreducible
-affine scheme is geometrically irreducible. -/
+/-- Over an algebraically closed field {lean}`K`, every morphism
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} K` from an irreducible affine scheme is
+geometrically irreducible. -/
 private theorem geometricallyIrreducible_Spec_of_isAlgClosed {K A : Type u} [Field K]
     [IsAlgClosed K] [CommRing A] [IrreducibleSpace (PrimeSpectrum A)]
     (g : Spec (.of A) ⟶ Spec (.of K)) : GeometricallyIrreducible g := by
@@ -127,8 +141,9 @@ private theorem geometricallyIrreducible_Spec_of_isAlgClosed {K A : Type u} [Fie
   have := geometricallyIrreducible_Spec_of_isAlgClosed_of_isDomain (f ≫ g)
   exact GeometricallyIrreducible.of_comp_of_surjective f g
 
-/-- A purely inseparable field extension `L / K` gives a geometrically irreducible morphism
-`Spec L ⟶ Spec K`: its base change to every field is a homeomorphism onto a point. -/
+/-- A purely inseparable field extension $`L / K` gives a geometrically irreducible morphism
+$`\operatorname{Spec} L \longrightarrow \operatorname{Spec} K`: its base change to every field is a
+homeomorphism onto a point. -/
 instance geometricallyIrreducible_Spec_of_isPurelyInseparable {K L : Type u} [Field K] [Field L]
     [Algebra K L] [IsPurelyInseparable K L] :
     GeometricallyIrreducible (Spec.map (CommRingCat.ofHom (algebraMap K L))) := by
@@ -143,9 +158,11 @@ instance geometricallyIrreducible_Spec_of_isPurelyInseparable {K L : Type u} [Fi
       |>.irreducibleSpace_iff.mpr this
   exact (pullbackSpecIso K L M).inv.homeomorph.irreducibleSpace_iff.mp this
 
-/-- Over a separably closed field `K`, every morphism `Spec A ⟶ Spec K` from an irreducible affine
-scheme is geometrically irreducible: `Spec (A ⊗[K] M)` is irreducible for every field `M` over
-`K`. In particular this holds when `A` is a domain, or a field extension of `K`. -/
+/-- Over a separably closed field {lean}`K`, every morphism
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} K` from an irreducible affine scheme is
+geometrically irreducible: $`\operatorname{Spec} (A \otimes_{K} M)` is irreducible for every field
+$`M` over {lean}`K`. In particular this holds when {lean}`A` is a domain, or a field extension of
+{lean}`K`. -/
 instance geometricallyIrreducible_Spec_of_isSepClosed {K A : Type u} [Field K] [IsSepClosed K]
     [CommRing A] [IrreducibleSpace (PrimeSpectrum A)] {g : Spec (.of A) ⟶ Spec (.of K)} :
     GeometricallyIrreducible g := by
@@ -181,11 +198,11 @@ instance geometricallyIrreducible_Spec_of_isSepClosed {K A : Type u} [Field K] [
     exact GeometricallyIrreducible.comp _ _
   exact GeometricallyIrreducible.of_comp_of_surjective p _
 
-/-- **The irreducible components of a scheme over a separably closed field are geometrically
-irreducible.** Let `X` be a scheme over a separably closed field `K` and `X'` its base change to a
-`K`-algebra `M` with irreducible spectrum, for instance a field extension of `K`, with projection
-`g : X' ⟶ X`. Then `Z ↦ g ⁻¹' Z` is a bijection from the irreducible components of `X` onto those of
-`X'`. -/
+/-- *The irreducible components of a scheme over a separably closed field are geometrically
+irreducible.* Let {lean}`X` be a scheme over a separably closed field {lean}`K` and {lean}`X'` its
+base change to a {lean}`K`-algebra {lean}`M` with irreducible spectrum, for instance a field
+extension of {lean}`K`, with projection $`g : X' \longrightarrow X`. Then {lean}`fun Z ↦ g ⁻¹' Z` is
+a bijection from the irreducible components of {lean}`X` onto those of {lean}`X'`. -/
 theorem bijOn_preimage_irreducibleComponents_of_isSepClosed {K M : Type u} [Field K]
     [IsSepClosed K] [CommRing M] [Algebra K M] [IrreducibleSpace (PrimeSpectrum M)]
     {X X' : Scheme.{u}} {f : X ⟶ Spec (.of K)} {f' : X' ⟶ Spec (.of M)} {g : X' ⟶ X}

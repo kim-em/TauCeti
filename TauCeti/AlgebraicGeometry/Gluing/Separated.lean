@@ -10,25 +10,30 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Separated
 public import TauCeti.AlgebraicGeometry.Scheme.LocallyDirected
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import TauCeti.AlgebraicGeometry.ValuativeCriterion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separated gluing along a common open
 
-Let `i : U ⟶ X` and `j : U ⟶ Y` be open immersions over `S`. The pushout glues `X` and `Y`
-along exactly `U`. If both pieces are separated over `S`, their gluing is separated over `S`
-if and only if `U ⟶ X ×_S Y` is a closed immersion. Local finite type, quasi-compactness and
-universal closedness pass from the two structure maps to the glued structure map, so separated
-schemes of finite type can be glued whenever their overlap is closed in their fibre product. For
-two affine charts `Spec A₁`, `Spec A₂` over `Spec R` meeting in `Spec A₁₂`, the overlap is closed
-as soon as `A₁ ⊗_R A₂ → A₁₂` is surjective (`AlgebraicGeometry.IsSeparated.pushout_desc_specMap`).
+Let $`i : U \longrightarrow X` and $`j : U \longrightarrow Y` be open immersions over $`S`. The
+pushout glues $`X` and $`Y` along exactly $`U`. If both pieces are separated over $`S`, their gluing
+is separated over $`S` if and only if $`U \longrightarrow X \times_S Y` is a closed immersion. Local
+finite type, quasi-compactness and universal closedness pass from the two structure maps to the
+glued structure map, so separated schemes of finite type can be glued whenever their overlap is
+closed in their fibre product. For two affine charts $`\operatorname{Spec} A_1`,
+$`\operatorname{Spec} A_2` over $`\operatorname{Spec} R` meeting in $`\operatorname{Spec} A_{12}`,
+the overlap is closed as soon as $`A_1 \otimes_R A_2 \to A_{12}` is surjective
+({forward}`AlgebraicGeometry.IsSeparated.pushout_desc_specMap`).
 
 This criterion is used to glue modifications after arranging a closed overlap. No density,
 Noetherian, or quasi-compactness hypothesis on the base is needed here.
 
 ## References
 
-* The Stacks Project, Lemma 38.33.1, in *Nagata compactification* (Tag 0F3U).
-* The Stacks Project, Section 26.14, *Gluing schemes* (Tag 01JA).
+* The Stacks Project, Lemma 38.33.1, in _Nagata compactification_ (Tag 0F3U).
+* The Stacks Project, Section 26.14, _Gluing schemes_ (Tag 01JA).
 -/
 
 public section
@@ -45,9 +50,9 @@ variable {U X Y S : Scheme.{u}} (i : U ⟶ X) (j : U ⟶ Y)
   [IsOpenImmersion i] [IsOpenImmersion j] (f : X ⟶ S) (g : Y ⟶ S)
   (h : i ≫ f = j ≫ g)
 
-/-- For open immersions `i : U ⟶ X`, `j : U ⟶ Y` over `S` with `f`, `g` separated,
-the glued morphism `pushout.desc f g h` is separated if and only if
-`pullback.lift i j h : U ⟶ X ×_S Y` is a closed immersion. -/
+/-- For open immersions $`i : U \longrightarrow X`, $`j : U \longrightarrow Y` over {lean}`S` with
+{lean}`f`, {lean}`g` separated, the glued morphism {lean}`pushout.desc f g h` is separated if and
+only if {lean}`(pullback.lift i j h : U ⟶ pullback f g)` is a closed immersion. -/
 theorem IsSeparated.pushout_desc_iff [IsSeparated f] [IsSeparated g] :
     IsSeparated (pushout.desc f g h) ↔ IsClosedImmersion (pullback.lift i j h) := by
   let p := pushout.desc f g h
@@ -129,11 +134,13 @@ theorem UniversallyClosed.pushout_desc [UniversallyClosed f] [UniversallyClosed 
   · exact (pushout.inl_desc f g h).symm ▸ (inferInstance : UniversallyClosed f)
   · exact (pushout.inr_desc f g h).symm ▸ (inferInstance : UniversallyClosed g)
 
-/-- **Two affine charts glued along a common open are separated over `R` when the overlap is
-closed in their product.** Let `f₁ : A₁ → A₁₂` and `f₂ : A₂ → A₁₂` be `R`-algebra maps whose
-`Spec`s are open immersions. If `A₁ ⊗_R A₂ → A₁₂` is surjective, so that `Spec A₁₂` is a closed
-subscheme of `Spec A₁ ×_R Spec A₂`, then the scheme glued from `Spec A₁` and `Spec A₂` along
-`Spec A₁₂` is separated over `Spec R`. -/
+/-- *Two affine charts glued along a common open are separated over {lean}`R` when the overlap is
+closed in their product.* Let $`f_1 : A_1 \to A_{12}` and $`f_2 : A_2 \to A_{12}` be
+{lean}`R`-algebra maps whose {name}`Spec`s are open immersions. If $`A_1 \otimes_R A_2 \to A_{12}`
+is surjective, so that $`\operatorname{Spec} A_{12}` is a closed subscheme of
+$`\operatorname{Spec} A_1 \times_R \operatorname{Spec} A_2`, then the scheme glued from
+$`\operatorname{Spec} A_1` and $`\operatorname{Spec} A_2` along $`\operatorname{Spec} A_{12}` is
+separated over $`\operatorname{Spec} R`. -/
 theorem IsSeparated.pushout_desc_specMap {R A₁ A₂ A₁₂ : Type u} [CommRing R] [CommRing A₁]
     [CommRing A₂] [CommRing A₁₂] [Algebra R A₁] [Algebra R A₂] [Algebra R A₁₂]
     (f₁ : A₁ →ₐ[R] A₁₂) (f₂ : A₂ →ₐ[R] A₁₂)

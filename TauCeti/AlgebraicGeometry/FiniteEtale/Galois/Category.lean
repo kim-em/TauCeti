@@ -12,45 +12,53 @@ public import TauCeti.AlgebraicGeometry.FiniteEtale.Quotient
 public import TauCeti.CategoryTheory.Galois.FiberFunctorIso
 public import TauCeti.CategoryTheory.Limits.Shapes.SingleObj
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois category of finite étale covers of a connected scheme
 
-Let `S` be a scheme and `x : Spec Ω ⟶ S` a geometric point, with `Ω` separably closed. The
-geometric fibre functor `FiniteEtaleScheme.fiber x` preserves quotients by finite groups: if a
-finite group `G` acts on a finite étale `S`-scheme `Y`, the geometric fibre of the quotient `Y / G`
-is the set of `G`-orbits on the geometric fibre of `Y`. This is the quotient part of Lenstra's
-axiom (G5) for a fibre functor.
+Let $`S` be a scheme and $`x : \operatorname{Spec} \Omega \longrightarrow S` a geometric point, with
+$`\Omega` separably closed. The geometric fibre functor {name}`TauCeti.FiniteEtaleScheme.fiber` of
+$`x` preserves quotients by finite groups: if a finite group $`G` acts on a finite étale $`S`-scheme
+$`Y`, the geometric fibre of the quotient $`Y / G` is the set of $`G`-orbits on the geometric fibre
+of $`Y`. This is the quotient part of Lenstra's axiom (G5) for a fibre functor.
 
-Finite étale schemes over every scheme form a `CategoryTheory.PreGaloisCategory`
-(`TauCeti.AlgebraicGeometry.FiniteEtale.Quotient`). Together with the axioms already established
-for geometric fibre functors, it follows that every geometric fibre functor is a
-`CategoryTheory.PreGaloisCategory.FiberFunctor` when `S` is connected, and hence that finite étale
-schemes over a connected scheme form a `CategoryTheory.GaloisCategory`. Mathlib's theory of Galois
-categories then applies to them: for instance,
-`CategoryTheory.PreGaloisCategory.functorToContAction` is an equivalence from finite étale schemes
-over `S` to finite continuous sets under the automorphism group of a geometric fibre functor.
+Finite étale schemes over every scheme form a {name}`CategoryTheory.PreGaloisCategory`
+({module}`TauCeti.AlgebraicGeometry.FiniteEtale.Quotient`). Together with the axioms already
+established for geometric fibre functors, it follows that every geometric fibre functor is a
+{name}`CategoryTheory.PreGaloisCategory.FiberFunctor` when $`S` is connected, and hence that finite
+étale schemes over a connected scheme form a {name}`CategoryTheory.GaloisCategory`. Mathlib's theory
+of Galois categories then applies to them: for instance,
+{name (scope := "Mathlib.CategoryTheory.Galois.Equivalence")}`CategoryTheory.PreGaloisCategory.functorToContAction`
+is an equivalence from finite étale schemes over $`S` to finite continuous sets under the
+automorphism group of a geometric fibre functor.
 
-The proof of preservation works with lifts of `x`, which are the points of the fibre
-(`FiniteEtaleScheme.fiberCompInclIso`). Surjectivity on fibres holds because the quotient map is
-an epimorphism and the fibre functor preserves epimorphisms. Injectivity modulo `G` holds because
-two points of `Y` with values in a field and the same image in the quotient differ by an element of
-`G` (`TauCeti.FiniteEtaleScheme.exists_comp_map_eq_of_comp_quotientπ_eq`).
+The proof of preservation works with lifts of $`x`, which are the points of the fibre
+({name (full := TauCeti.FiniteEtaleScheme.fiberCompInclIso)}`FiniteEtaleScheme.fiberCompInclIso`).
+Surjectivity on fibres holds because the quotient map is an epimorphism and the fibre functor
+preserves epimorphisms. Injectivity modulo $`G` holds because two points of $`Y` with values in a
+field and the same image in the quotient differ by an element of $`G`
+({name}`TauCeti.FiniteEtaleScheme.exists_comp_map_eq_of_comp_quotientπ_eq`).
 
 ## Main results
 
-* `PreservesColimitsOfShape (SingleObj G) (FiniteEtaleScheme.fiber x)` for a finite group `G`:
-  geometric fibre functors preserve quotients by finite groups.
-* `PreGaloisCategory.FiberFunctor (FiniteEtaleScheme.fiber x)` when `S` is connected.
-* `GaloisCategory (FiniteEtaleScheme S)` when `S` is connected.
-* `TauCeti.FiniteEtaleScheme.nonempty_fiber_iso`: when `S` is connected, any two geometric fibre
-  functors are isomorphic, so any two geometric points are joined by an étale path.
+* {forward_lean (ns := TauCeti)}`CategoryTheory.Limits.PreservesColimitsOfShape
+  (CategoryTheory.SingleObj G) (FiniteEtaleScheme.fiber x)` for a finite group $`G`: geometric
+  fibre functors preserve quotients by finite groups.
+* {name}`CategoryTheory.PreGaloisCategory.FiberFunctor` for {name}`TauCeti.FiniteEtaleScheme.fiber`
+  of $`x` when $`S` is connected.
+* {forward_lean (ns := TauCeti)}`CategoryTheory.GaloisCategory (FiniteEtaleScheme S)` when $`S` is
+  connected.
+* {forward}`TauCeti.FiniteEtaleScheme.nonempty_fiber_iso`: when $`S` is connected, any two geometric
+  fibre functors are isomorphic, so any two geometric points are joined by an étale path.
 
 ## References
 
-* A. Grothendieck, *SGA 1*, Exposé V, §§4–7.
-* H. W. Lenstra, *Galois theory for schemes*, Definition 3.1 and Section 5.
-* The Stacks Project, Section 58.5 (tag 0BL8), *Finite étale covers of schemes*.
+* A. Grothendieck, _SGA 1_, Exposé V, §§4–7.
+* H. W. Lenstra, _Galois theory for schemes_, Definition 3.1 and Section 5.
+* The Stacks Project, Section 58.5 (tag 0BL8), _Finite étale covers of schemes_.
 -/
 
 public section
@@ -64,8 +72,8 @@ namespace TauCeti.FiniteEtaleScheme
 variable {S : Scheme.{u}} {G : Type v} [Group G] [Finite G] (F : SingleObj G ⥤ FiniteEtaleScheme S)
   {Ω : Type u} [Field Ω] [IsSepClosed Ω]
 
-/-- The geometric fibre of the quotient of a finite étale `S`-scheme by a finite group, as a type,
-is the quotient of the geometric fibre by the group. -/
+/-- The geometric fibre of the quotient of a finite étale {lean}`S`-scheme by a finite group, as a
+type, is the quotient of the geometric fibre by the group. -/
 private noncomputable def isColimitInclMapCoconeFiber (x : Spec (.of Ω) ⟶ S) :
     IsColimit (FintypeCat.incl.mapCocone ((fiber x).mapCocone (quotientCocone F))) := by
   -- The leg of a colimit over `SingleObj G` is an epimorphism.
@@ -88,9 +96,9 @@ private noncomputable def isColimitInclMapCoconeFiber (x : Spec (.of Ω) ⟶ S) 
   -- The action of `g` on the fibre is, by definition, the fibre of `F.map g`.
   exact h₃
 
-/-- **Geometric fibre functors preserve quotients by finite groups.** The geometric fibre of the
-quotient of a finite étale `S`-scheme by a finite group is the set of orbits of the group on the
-geometric fibre. -/
+/-- *Geometric fibre functors preserve quotients by finite groups.* The geometric fibre of the
+quotient of a finite étale {lean}`S`-scheme by a finite group is the set of orbits of the group on
+the geometric fibre. -/
 instance (x : Spec (.of Ω) ⟶ S) : PreservesColimitsOfShape (SingleObj G) (fiber x) where
   preservesColimit {F} := preservesColimit_of_preserves_colimit_cocone
     (isColimitQuotientCocone F)
@@ -102,22 +110,22 @@ namespace TauCeti.FiniteEtaleScheme
 
 variable {S : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
 
-/-- **Over a connected scheme, every geometric fibre functor is a fibre functor** of the Galois
+/-- *Over a connected scheme, every geometric fibre functor is a fibre functor* of the Galois
 category of finite étale schemes. -/
 instance [PreconnectedSpace S] (x : Spec (.of Ω) ⟶ S) : FiberFunctor (fiber x) where
   preservesQuotientsByFiniteGroups _ := inferInstance
 
-/-- **Finite étale schemes over a connected scheme form a Galois category.** A fibre functor is
+/-- *Finite étale schemes over a connected scheme form a Galois category.* A fibre functor is
 the geometric fibre at an algebraic closure of a residue field. -/
 instance [ConnectedSpace S] : GaloisCategory (FiniteEtaleScheme S) where
   hasFiberFunctor := by
     obtain ⟨p⟩ : Nonempty S := inferInstance
     exact ⟨fiber (S.fromSpecAlgebraicClosure p), inferInstance⟩
 
-/-- **Any two geometric points of a connected scheme are joined by an étale path**: their
+/-- *Any two geometric points of a connected scheme are joined by an étale path*: their
 geometric fibre functors on finite étale schemes are isomorphic. The geometric points may have
 different separably closed fields. Instance search finds this through
-`CategoryTheory.PreGaloisCategory.FiberFunctor.nonempty_iso`. -/
+{name}`CategoryTheory.PreGaloisCategory.FiberFunctor.nonempty_iso`. -/
 theorem nonempty_fiber_iso [PreconnectedSpace S] {Ω' : Type u} [Field Ω'] [IsSepClosed Ω']
     (x : Spec (.of Ω) ⟶ S) (y : Spec (.of Ω') ⟶ S) : Nonempty (fiber x ≅ fiber y) :=
   inferInstance

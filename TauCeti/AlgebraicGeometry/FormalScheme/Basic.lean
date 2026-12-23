@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Discrete
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import TauCeti.Geometry.RingedSpace.OpenImmersion
 
+set_option doc.verso true
+
 /-!
 # Formal schemes of finite ideal type
 
@@ -24,12 +26,12 @@ and the fully faithful inclusion of ordinary schemes. Completed localization sup
 arbitrarily small affine formal neighbourhoods, so open restrictions are formal schemes.
 These constructions provide the carrier on which ideals and thickenings can be defined.
 
-The category construction follows Mathlib's `AlgebraicGeometry.Scheme`, using
-`CategoryTheory.InducedCategory` for the morphisms.
+The category construction follows Mathlib's {name}`AlgebraicGeometry.Scheme`, using
+{name}`CategoryTheory.InducedCategory` for the morphisms.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_,
   Ch. I, 10.4.2–10.4.4 and 10.4.8.
 -/
 
@@ -94,8 +96,8 @@ instance : forgetToLocallyRingedSpace.Full :=
 instance : forgetToLocallyRingedSpace.Faithful :=
   fullyFaithfulForgetToLocallyRingedSpace.faithful
 
-/-- The formal spectrum with its affine formal atlas.
-The carrier is exposed so the opens and points of `Spf A` apply directly to `ofSpf A`. -/
+/-- The formal spectrum with its affine formal atlas. The carrier is exposed so the opens and points
+of {lean}`Spf A` apply directly to {lean}`ofSpf A`. -/
 @[expose] noncomputable def ofSpf (A : Type u) [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsAdicRing A] : FormalScheme where
   toLocallyRingedSpace := Spf A
@@ -112,7 +114,8 @@ variable {A B C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsAdicRing B] [CommRing C]
   [TopologicalSpace C] [IsTopologicalRing C] [IsAdicRing C]
 
-/-- Morphism `ofSpf B ⟶ ofSpf A` attached to a continuous ring homomorphism `φ : A →+* B`. -/
+/-- Morphism {lean}`ofSpf B ⟶ ofSpf A` attached to a continuous ring homomorphism
+{lean}`φ : A →+* B`. -/
 noncomputable def ofSpfMap (φ : A →+* B) (hφ : Continuous φ) : ofSpf B ⟶ ofSpf A :=
   InducedCategory.homMk (Spf.map φ hφ)
 
@@ -181,8 +184,9 @@ theorem isAffineOpen_top_ofSpf (A : Type u) [CommRing A] [TopologicalSpace A]
   ⟨A, inferInstance, inferInstance, inferInstance, inferInstance, 𝟙 _,
     inferInstanceAs (LocallyRingedSpace.IsOpenImmersion (𝟙 (Spf A))), Set.range_id⟩
 
-/-- If a morphism from a formal spectrum `Spf A` hits a point `x`, then every neighbourhood of `x`
-contains the image of a basic open set `D(a) ≅ Spf A_{a}` of `Spf A` whose image contains `x`. -/
+/-- If a morphism from a formal spectrum {lean}`Spf A` hits a point {lean}`x`, then every
+neighbourhood of {lean}`x` contains the image of a basic open set
+$`D(a) \cong \operatorname{Spf} A_{a}` of {lean}`Spf A` whose image contains {lean}`x`. -/
 theorem exists_basicOpenι_comp_mem_range_and_range_subset {A : Type u} [CommRing A]
     [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A] {X : LocallyRingedSpace.{u}}
     (i : Spf A ⟶ X) (U : Opens X) {x : X} (hx : x ∈ U) (hxi : x ∈ Set.range i.base) :
@@ -222,8 +226,8 @@ theorem isBasis_affineOpens (X : FormalScheme) :
   exact ⟨⟨Set.range f.base, hf.base_open.isOpen_range⟩,
     ⟨A, inferInstance, inferInstance, inferInstance, inferInstance, f, hf, rfl⟩, hx, hU⟩
 
-/-- Every point of an open `W` in a formal scheme has an affine formal neighbourhood contained in
-`W`. -/
+/-- Every point of an open {lean}`W` in a formal scheme has an affine formal neighbourhood contained
+in {lean}`W`. -/
 theorem exists_isAffineOpen_mem_le (X : FormalScheme) {W : Opens X} {x : X} (hx : x ∈ W) :
     ∃ U : Opens X, X.IsAffineOpen U ∧ x ∈ U ∧ U ≤ W :=
   Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens hx
@@ -234,7 +238,7 @@ theorem exists_isAffineOpen_mem (X : FormalScheme) (x : X) :
   let ⟨U, hU, hx, _⟩ := X.exists_isAffineOpen_mem_le (W := ⊤) (x := x) trivial
   ⟨U, hU, hx⟩
 
-/-- The affine formal opens of any formal scheme `X` cover `X`. -/
+/-- The affine formal opens of any formal scheme {lean}`X` cover {lean}`X`. -/
 theorem iSup_affineOpens_eq_top (X : FormalScheme) :
     (⨆ U : {U : Opens X // X.IsAffineOpen U}, U.val) = ⊤ := by
   apply Opens.ext; rw [Opens.coe_iSup]; refine Set.eq_univ_iff_forall.mpr fun x ↦ ?_
@@ -314,7 +318,7 @@ theorem forgetToLocallyRingedSpace_map_restrictTopIso_inv (X : FormalScheme) :
     forgetToLocallyRingedSpace.map X.restrictTopIso.inv =
       X.toLocallyRingedSpace.restrictTopIso.inv := (rfl)
 
-/-- The restriction of an affine formal scheme to `D(f)` is the formal spectrum of its
+/-- The restriction of an affine formal scheme to $`D(f)` is the formal spectrum of its
 completed localization. -/
 noncomputable def restrictBasicOpenIso (A : Type u) [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsAdicRing A] (f : A) :
@@ -417,8 +421,8 @@ theorem forgetToLocallyRingedSpace_map_ofSchemeSpecIso_inv (R : Type u) [CommRin
     forgetToLocallyRingedSpace.map (ofSchemeSpecIso R).inv =
       (Spf.discreteIsoSpec R).hom := (rfl)
 
-/-- An affine open `U` of a scheme `X` is an affine formal open of `X` regarded as a formal
-scheme: it is the image of the formal spectrum of the discrete ring `Γ(X, U)`. -/
+/-- An affine open {lean}`U` of a scheme {lean}`X` is an affine formal open of {lean}`X` regarded as
+a formal scheme: it is the image of the formal spectrum of the discrete ring $`\Gamma(X, U)`. -/
 theorem _root_.AlgebraicGeometry.IsAffineOpen.isAffineOpen_toFormalScheme {X : Scheme.{u}}
     {U : X.Opens} (hU : AlgebraicGeometry.IsAffineOpen U) : X.toFormalScheme.IsAffineOpen U := by
   let : TopologicalSpace Γ(X, U) := ⊥

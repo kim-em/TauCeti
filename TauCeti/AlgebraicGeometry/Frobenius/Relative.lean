@@ -9,56 +9,67 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import Mathlib.CategoryTheory.Monoidal.CommGrp_
 public import TauCeti.AlgebraicGeometry.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The relative Frobenius of a scheme over a base of characteristic `p`
+# The relative Frobenius of a scheme over a base of characteristic $`p`
 
-Let `p` be a prime, `S` a scheme in which `p` vanishes, with absolute Frobenius `F_S : S ⟶ S`,
-and `π : X ⟶ S` a scheme over `S`. The *Frobenius twist* of `X` is the base change
-`X^{(p)} = X ×_{S, F_S} S`, a scheme over `S` through its second projection. Since the absolute
-Frobenius commutes with `π`, the absolute Frobenius `F_X` and `π` define the *relative
-Frobenius*
+Let $`p` be a prime, $`S` a scheme in which $`p` vanishes, with absolute Frobenius
+$`F_S : S \longrightarrow S`, and $`\pi : X \longrightarrow S` a scheme over $`S`. The _Frobenius
+twist_ of $`X` is the base change $`X^{(p)} = X \times_{S, F_S} S`, a scheme over $`S` through its
+second projection. Since the absolute Frobenius commutes with $`\pi`, the absolute Frobenius $`F_X`
+and $`\pi` define the *relative Frobenius*
 
-`F_{X/S} : X ⟶ X^{(p)}`,
+$`F_{X/S} : X \longrightarrow X^{(p)}`,
 
-a morphism over `S` whose composite with the first projection `X^{(p)} ⟶ X` is `F_X`.
+a morphism over $`S` whose composite with the first projection $`X^{(p)} \longrightarrow X` is
+$`F_X`.
 
-Unlike `F_X`, the relative Frobenius is a morphism over `S`, natural in `X` over `S`
-(`AlgebraicGeometry.Scheme.Hom.relativeFrobenius_naturality`), and both the Frobenius twist and
-the relative Frobenius commute with base change along any `T ⟶ S`
-(`AlgebraicGeometry.Scheme.Hom.isPullback_frobeniusTwistMap` and
-`AlgebraicGeometry.Scheme.Hom.isPullback_relativeFrobenius`). It is a natural transformation from
-the identity of `Over S` to the base change functor `Over.pullback F_S`. Since both of these
-functors preserve finite products, it lifts to group objects, so it carries every group scheme `G`
-over `S` to a homomorphism of group schemes `G ⟶ G^{(p)}`
-(`AlgebraicGeometry.Scheme.relativeFrobeniusGrpHom`).
+Unlike $`F_X`, the relative Frobenius is a morphism over $`S`, natural in $`X` over $`S`
+({forward}`AlgebraicGeometry.Scheme.Hom.relativeFrobenius_naturality`), and both the Frobenius twist
+and the relative Frobenius commute with base change along any $`T \longrightarrow S`
+({forward}`AlgebraicGeometry.Scheme.Hom.isPullback_frobeniusTwistMap` and
+{forward}`AlgebraicGeometry.Scheme.Hom.isPullback_relativeFrobenius`). It is a natural
+transformation from the identity of {name}`CategoryTheory.Over` $`S` to the base change functor
+{name}`CategoryTheory.Over.pullback` along $`F_S`. Since both of these functors preserve finite
+products, it lifts to group objects, so it carries every group scheme $`G` over $`S` to a
+homomorphism of group schemes $`G \longrightarrow G^{(p)}`
+({forward}`AlgebraicGeometry.Scheme.relativeFrobeniusGrpHom`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.relativeFrobenius π p hS`: the relative Frobenius
-  `F_{X/S} : X ⟶ X ×_{S, F_S} S` of `π : X ⟶ S`.
-* `AlgebraicGeometry.Scheme.Hom.frobeniusTwistMap π p hS f`: the projection from the Frobenius
-  twist of the base change of `X` along `f : T ⟶ S` to the Frobenius twist of `X`.
-* `AlgebraicGeometry.Scheme.relativeFrobeniusNatTrans S p hS`: the relative Frobenius as a
-  natural transformation `𝟭 (Over S) ⟶ Over.pullback F_S`.
-* `AlgebraicGeometry.Scheme.relativeFrobeniusGrpHom S p hS G` and
-  `AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom S p hS G`: the relative Frobenius of a
-  (commutative) group scheme `G` over `S`, as a homomorphism of group schemes `G ⟶ G^{(p)}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.relativeFrobenius` π p hS: the relative Frobenius
+  $`F_{X/S} : X \longrightarrow X \times_{S, F_S} S` of $`\pi : X \longrightarrow S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.frobeniusTwistMap` π p hS f: the projection from the
+  Frobenius twist of the base change of $`X` along $`f : T \longrightarrow S` to the Frobenius twist
+  of $`X`.
+* {forward}`AlgebraicGeometry.Scheme.relativeFrobeniusNatTrans` S p hS: the relative Frobenius as a
+  natural transformation
+  $`\mathbf{1}_{\mathrm{Over}\,S} \longrightarrow \operatorname{Over.pullback}(F_S)`.
+* {forward}`AlgebraicGeometry.Scheme.relativeFrobeniusGrpHom` S p hS G and
+  {forward}`AlgebraicGeometry.Scheme.relativeFrobeniusCommGrpHom` S p hS G: the relative Frobenius
+  of a (commutative) group scheme $`G` over $`S`, as a homomorphism of group schemes
+  $`G \longrightarrow G^{(p)}`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.relativeFrobenius_fst` and
-  `AlgebraicGeometry.Scheme.Hom.relativeFrobenius_snd`: `F_{X/S}` followed by the projections
-  of `X^{(p)}` is `F_X` and `π`.
-* `AlgebraicGeometry.Scheme.Hom.relativeFrobenius_naturality`: `F_{X/S}` is natural in `X` over
-  `S`.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_frobeniusTwistMap`: the Frobenius twist of `X ×_S T`
-  over `T` is the base change of the Frobenius twist of `X` along `T ⟶ S`.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_relativeFrobenius`: the relative Frobenius of
-  `X ×_S T` over `T` is the base change of the relative Frobenius of `X` along `T ⟶ S`.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_frobeniusTwist_of_isPullback` and
-  `AlgebraicGeometry.Scheme.Hom.isPullback_relativeFrobenius_of_isPullback`: the same, for a base
-  change `X' ⟶ S'` of `X ⟶ S` given by an arbitrary cartesian square.
+* {forward}`AlgebraicGeometry.Scheme.Hom.relativeFrobenius_fst` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.relativeFrobenius_snd`: $`F_{X/S}` followed by the
+  projections of $`X^{(p)}` is $`F_X` and $`\pi`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.relativeFrobenius_naturality`: $`F_{X/S}` is natural in
+  $`X` over $`S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_frobeniusTwistMap`: the Frobenius twist of
+  $`X \times_S T` over $`T` is the base change of the Frobenius twist of $`X` along
+  $`T \longrightarrow S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_relativeFrobenius`: the relative Frobenius of
+  $`X \times_S T` over $`T` is the base change of the relative Frobenius of $`X` along
+  $`T \longrightarrow S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_frobeniusTwist_of_isPullback` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_relativeFrobenius_of_isPullback`: the same, for
+  a base change $`X' \longrightarrow S'` of $`X \longrightarrow S` given by an arbitrary cartesian
+  square.
 
 ## References
 
@@ -78,25 +89,27 @@ namespace Hom
 
 variable {X Y S T : Scheme.{u}} (π : X ⟶ S) (p : ℕ) [Fact p.Prime] (hS : (p : Γ(S, ⊤)) = 0)
 
-/-- The **relative Frobenius** `F_{X/S} : X ⟶ X^{(p)} = X ×_{S, F_S} S` of a scheme `π : X ⟶ S`
-over a scheme `S` in which the prime `p` vanishes: the morphism to the Frobenius twist whose
-components are the absolute Frobenius `F_X` and `π`. -/
+/-- The *relative Frobenius* $`F_{X/S} : X \longrightarrow X^{(p)} = X \times_{S, F_S} S` of a
+scheme $`\pi : X \longrightarrow S` over a scheme {lean}`S` in which the prime {lean}`p` vanishes:
+the morphism to the Frobenius twist whose components are the absolute Frobenius $`F_X` and
+{lean}`π`. -/
 noncomputable def relativeFrobenius : X ⟶ pullback π (S.frobenius p hS) :=
   pullback.lift (X.frobenius p (natCast_eq_zero_of_hom π hS)) π (frobenius_naturality _ _ π)
 
-/-- The relative Frobenius followed by the projection `X^{(p)} ⟶ X` is the absolute Frobenius. -/
+/-- The relative Frobenius followed by the projection $`X^{(p)} \longrightarrow X` is the absolute
+Frobenius. -/
 @[reassoc (attr := simp)]
 theorem relativeFrobenius_fst :
     π.relativeFrobenius p hS ≫ pullback.fst _ _ = X.frobenius p (natCast_eq_zero_of_hom π hS) :=
   pullback.lift_fst _ _ _
 
-/-- The relative Frobenius is a morphism over `S`. -/
+/-- The relative Frobenius is a morphism over {lean}`S`. -/
 @[reassoc (attr := simp)]
 theorem relativeFrobenius_snd : π.relativeFrobenius p hS ≫ pullback.snd _ _ = π :=
   pullback.lift_snd _ _ _
 
-/-- The projection `X^{(p)} ⟶ X` from the Frobenius twist, followed by the relative Frobenius,
-is the absolute Frobenius of the twist. -/
+/-- The projection $`X^{(p)} \longrightarrow X` from the Frobenius twist, followed by the relative
+Frobenius, is the absolute Frobenius of the twist. -/
 @[reassoc (attr := simp)]
 theorem fst_relativeFrobenius :
     pullback.fst π (S.frobenius p hS) ≫ π.relativeFrobenius p hS =
@@ -107,23 +120,24 @@ theorem fst_relativeFrobenius :
       frobenius_naturality _ (natCast_eq_zero_of_hom π hS)]
   · rw [Category.assoc, relativeFrobenius_snd, pullback.condition, frobenius_naturality _ hS]
 
-/-- The projection from the Frobenius twist `(X ×_S T)^{(p)}` of the base change of `X` along
-`f : T ⟶ S` to the Frobenius twist `X^{(p)}` of `X`, induced by the projection `X ×_S T ⟶ X`
-and by `f`. -/
+/-- The projection from the Frobenius twist $`(X \times_S T)^{(p)}` of the base change of {lean}`X`
+along $`f : T \longrightarrow S` to the Frobenius twist $`X^{(p)}` of {lean}`X`, induced by the
+projection $`X \times_S T \longrightarrow X` and by {lean}`f`. -/
 noncomputable def frobeniusTwistMap (f : T ⟶ S) :
     pullback (pullback.snd π f) (T.frobenius p (natCast_eq_zero_of_hom f hS)) ⟶
       pullback π (S.frobenius p hS) :=
   pullback.map _ _ _ _ (pullback.fst π f) f f pullback.condition.symm
     (frobenius_naturality _ hS f)
 
-/-- The projection between Frobenius twists, followed by the projection `X^{(p)} ⟶ X`, is the
-projection `(X ×_S T)^{(p)} ⟶ X ×_S T` followed by the projection `X ×_S T ⟶ X`. -/
+/-- The projection between Frobenius twists, followed by the projection
+$`X^{(p)} \longrightarrow X`, is the projection $`(X \times_S T)^{(p)} \longrightarrow X \times_S T`
+followed by the projection $`X \times_S T \longrightarrow X`. -/
 @[reassoc (attr := simp)]
 theorem frobeniusTwistMap_fst (f : T ⟶ S) :
     π.frobeniusTwistMap p hS f ≫ pullback.fst _ _ = pullback.fst _ _ ≫ pullback.fst π f :=
   pullback.lift_fst _ _ _
 
-/-- The projection between Frobenius twists lies over `f : T ⟶ S`. -/
+/-- The projection between Frobenius twists lies over $`f : T \longrightarrow S`. -/
 @[reassoc (attr := simp)]
 theorem frobeniusTwistMap_snd (f : T ⟶ S) :
     π.frobeniusTwistMap p hS f ≫ pullback.snd _ _ = pullback.snd _ _ ≫ f :=
@@ -131,9 +145,10 @@ theorem frobeniusTwistMap_snd (f : T ⟶ S) :
 
 variable {π p}
 
-/-- **The relative Frobenius is natural** in the scheme over `S`: for a morphism `g : X ⟶ Y` over
-`S`, the relative Frobenius of `Y` after `g` is the relative Frobenius of `X` followed by the
-morphism `X^{(p)} ⟶ Y^{(p)}` induced by `g`. -/
+/-- *The relative Frobenius is natural* in the scheme over {lean}`S`: for a morphism
+$`g : X \longrightarrow Y` over {lean}`S`, the relative Frobenius of {lean}`Y` after {lean}`g` is
+the relative Frobenius of {lean}`X` followed by the morphism $`X^{(p)} \longrightarrow Y^{(p)}`
+induced by {lean}`g`. -/
 @[reassoc]
 theorem relativeFrobenius_naturality (πY : Y ⟶ S) (g : X ⟶ Y) (hg : g ≫ πY = π) :
     π.relativeFrobenius p hS ≫
@@ -141,9 +156,10 @@ theorem relativeFrobenius_naturality (πY : Y ⟶ S) (g : X ⟶ Y) (hg : g ≫ �
       g ≫ πY.relativeFrobenius p hS := by
   ext <;> simp [frobenius_naturality _ (natCast_eq_zero_of_hom πY hS) g, hg]
 
-/-- **The Frobenius twist commutes with base change**, for an arbitrary cartesian square. If
-`X'` over `S'` is the base change of `X` over `S` along `f : S' ⟶ S`, then the Frobenius twist
-of `X'` over `S'` is the base change of the Frobenius twist `X^{(p)}` of `X` along `f`. -/
+/-- *The Frobenius twist commutes with base change*, for an arbitrary cartesian square. If
+{lean}`X'` over {lean}`S'` is the base change of {lean}`X` over {lean}`S` along
+$`f : S' \longrightarrow S`, then the Frobenius twist of {lean}`X'` over {lean}`S'` is the base
+change of the Frobenius twist $`X^{(p)}` of {lean}`X` along {lean}`f`. -/
 theorem isPullback_frobeniusTwist_of_isPullback {X' S' : Scheme.{u}} {π' : X' ⟶ S'}
     {g : X' ⟶ X} {f : S' ⟶ S} (h : IsPullback g π' π f) :
     IsPullback (pullback.map π' (S'.frobenius p (natCast_eq_zero_of_hom f hS)) π
@@ -157,15 +173,16 @@ theorem isPullback_frobeniusTwist_of_isPullback {X' S' : Scheme.{u}} {π' : X' �
   rw [frobenius_naturality _ hS f] at h'
   simpa using h'
 
-/-- **The Frobenius twist commutes with base change.** For `f : T ⟶ S`, the Frobenius twist of
-`X ×_S T` over `T` is the base change of the Frobenius twist `X^{(p)}` of `X` along `f`. -/
+/-- *The Frobenius twist commutes with base change.* For $`f : T \longrightarrow S`, the Frobenius
+twist of $`X \times_S T` over {lean}`T` is the base change of the Frobenius twist $`X^{(p)}` of
+{lean}`X` along {lean}`f`. -/
 theorem isPullback_frobeniusTwistMap (f : T ⟶ S) :
     IsPullback (π.frobeniusTwistMap p hS f) (pullback.snd _ _) (pullback.snd _ _) f :=
   isPullback_frobeniusTwist_of_isPullback hS (IsPullback.of_hasPullback π f)
 
-/-- The relative Frobenius of the base change `X ×_S T` over `T`, followed by the projection to
-the Frobenius twist of `X`, is the projection `X ×_S T ⟶ X` followed by the relative Frobenius of
-`X`. -/
+/-- The relative Frobenius of the base change $`X \times_S T` over {lean}`T`, followed by the
+projection to the Frobenius twist of {lean}`X`, is the projection $`X \times_S T \longrightarrow X`
+followed by the relative Frobenius of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem relativeFrobenius_frobeniusTwistMap (f : T ⟶ S) :
     (pullback.snd π f).relativeFrobenius p (natCast_eq_zero_of_hom f hS) ≫
@@ -174,9 +191,10 @@ theorem relativeFrobenius_frobeniusTwistMap (f : T ⟶ S) :
   ext <;> simp [frobenius_naturality _ (natCast_eq_zero_of_hom π hS) (pullback.fst π f),
     pullback.condition]
 
-/-- **The relative Frobenius commutes with base change**, for an arbitrary cartesian square. If
-`X'` over `S'` is the base change of `X` over `S` along `f : S' ⟶ S`, then the relative
-Frobenius of `X'` over `S'` is the base change of the relative Frobenius of `X` over `S`. -/
+/-- *The relative Frobenius commutes with base change*, for an arbitrary cartesian square. If
+{lean}`X'` over {lean}`S'` is the base change of {lean}`X` over {lean}`S` along
+$`f : S' \longrightarrow S`, then the relative Frobenius of {lean}`X'` over {lean}`S'` is the base
+change of the relative Frobenius of {lean}`X` over {lean}`S`. -/
 theorem isPullback_relativeFrobenius_of_isPullback {X' S' : Scheme.{u}} {π' : X' ⟶ S'}
     {g : X' ⟶ X} {f : S' ⟶ S} (h : IsPullback g π' π f) :
     IsPullback (π'.relativeFrobenius p (natCast_eq_zero_of_hom f hS)) g
@@ -187,9 +205,9 @@ theorem isPullback_relativeFrobenius_of_isPullback {X' S' : Scheme.{u}} {π' : X
   · simpa using h.flip
   · ext <;> simp [frobenius_naturality _ (natCast_eq_zero_of_hom π hS) g, h.w]
 
-/-- **The relative Frobenius commutes with base change.** For `f : T ⟶ S`, the relative
-Frobenius of `X ×_S T` over `T` is the base change along `f` of the relative Frobenius of `X`
-over `S`. -/
+/-- *The relative Frobenius commutes with base change.* For $`f : T \longrightarrow S`, the relative
+Frobenius of $`X \times_S T` over {lean}`T` is the base change along {lean}`f` of the relative
+Frobenius of {lean}`X` over {lean}`S`. -/
 theorem isPullback_relativeFrobenius (f : T ⟶ S) :
     IsPullback ((pullback.snd π f).relativeFrobenius p (natCast_eq_zero_of_hom f hS))
       (pullback.fst π f) (π.frobeniusTwistMap p hS f) (π.relativeFrobenius p hS) :=
@@ -199,9 +217,9 @@ end Hom
 
 variable (S : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hS : (p : Γ(S, ⊤)) = 0)
 
-/-- The relative Frobenius as a natural transformation from the identity of `Over S` to the
-Frobenius twist, that is, the base change functor `Over.pullback F_S` along the absolute
-Frobenius of `S`. -/
+/-- The relative Frobenius as a natural transformation from the identity of {lean}`Over S` to the
+Frobenius twist, that is, the base change functor {lean}`Over.pullback (S.frobenius p hS)` along
+the absolute Frobenius of {lean}`S`. -/
 noncomputable def relativeFrobeniusNatTrans : 𝟭 (Over S) ⟶ Over.pullback (S.frobenius p hS) where
   app X := Over.homMk (X.hom.relativeFrobenius p hS) (Hom.relativeFrobenius_snd _ _ _)
   naturality X Y g := by
@@ -213,9 +231,9 @@ theorem relativeFrobeniusNatTrans_app_left (X : Over S) :
     ((relativeFrobeniusNatTrans S p hS).app X).left = X.hom.relativeFrobenius p hS :=
   (rfl)
 
-/-- **The relative Frobenius of a group scheme is a homomorphism.** For a group scheme `G` over
-`S`, the relative Frobenius `F_{G/S} : G ⟶ G^{(p)}` is a homomorphism to the Frobenius twist of
-`G` with its group structure as a base change. -/
+/-- *The relative Frobenius of a group scheme is a homomorphism.* For a group scheme {lean}`G` over
+{lean}`S`, the relative Frobenius $`F_{G/S} : G \longrightarrow G^{(p)}` is a homomorphism to the
+Frobenius twist of {lean}`G` with its group structure as a base change. -/
 noncomputable def relativeFrobeniusGrpHom (G : Grp (Over S)) :
     G ⟶ (Over.pullback (S.frobenius p hS)).mapGrp.obj G :=
   Functor.mapGrpIdIso.inv.app G ≫ (Functor.mapGrpNatTrans (relativeFrobeniusNatTrans S p hS)).app G
@@ -227,8 +245,8 @@ theorem relativeFrobeniusGrpHom_hom_hom_left (G : Grp (Over S)) :
     (relativeFrobeniusGrpHom S p hS G).hom.hom.left = G.X.hom.relativeFrobenius p hS :=
   (rfl)
 
-/-- The relative Frobenius of a commutative group scheme `G` over `S`, as a homomorphism of
-commutative group schemes `G ⟶ G^{(p)}`. -/
+/-- The relative Frobenius of a commutative group scheme {lean}`G` over {lean}`S`, as a homomorphism
+of commutative group schemes $`G \longrightarrow G^{(p)}`. -/
 noncomputable def relativeFrobeniusCommGrpHom (G : CommGrp (Over S)) :
     G ⟶ (Over.pullback (S.frobenius p hS)).mapCommGrp.obj G :=
   Functor.mapCommGrpIdIso.inv.app G ≫

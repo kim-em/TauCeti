@@ -9,40 +9,44 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 import TauCeti.AlgebraicGeometry.RationalPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Underlying points of equalizers of schemes over a base
 
-Let `a b : Y ⟶ W` be morphisms of schemes over a base `S`, and let `y : Z ⟶ Y` be another
-morphism over `S`. The equalizer of `y ≫ a` and `y ≫ b` is the inverse image along `y` of the
-equalizer of `a` and `b`. This file records the consequence for underlying points: a point of `Z`
-lies in the image of the equalizer of `y ≫ a` and `y ≫ b` exactly when its image under `y` lies in
-the image of the equalizer of `a` and `b`. It is the tool for describing the points with values
-in a scheme `Z` that avoid a locus cut out by equalizers, such as the locus where a point of a
-group scheme meets the identity section.
+Let $`a b : Y \longrightarrow W` be morphisms of schemes over a base $`S`, and let
+$`y : Z \longrightarrow Y` be another morphism over $`S`. The equalizer of $`y \gg a` and $`y \gg b`
+is the inverse image along $`y` of the equalizer of $`a` and $`b`. This file records the consequence
+for underlying points: a point of $`Z` lies in the image of the equalizer of $`y \gg a` and
+$`y \gg b` exactly when its image under $`y` lies in the image of the equalizer of $`a` and $`b`. It
+is the tool for describing the points with values in a scheme $`Z` that avoid a locus cut out by
+equalizers, such as the locus where a point of a group scheme meets the identity section.
 
-For two sections `Q` and `R` of a scheme `X` over `S`, the image of their equalizer is the set of
-points of `S` at which `Q` and `R` take the same value: a section induces an isomorphism on
-residue fields, so two sections that agree at a point agree on its residue field. Over a field
-`K`, the base `Spec K` has a single point, so two `K`-points have empty equalizer exactly when
-they differ.
+For two sections $`Q` and $`R` of a scheme $`X` over $`S`, the image of their equalizer is the set
+of points of $`S` at which $`Q` and $`R` take the same value: a section induces an isomorphism on
+residue fields, so two sections that agree at a point agree on its residue field. Over a field $`K`,
+the base $`\operatorname{Spec} K` has a single point, so two $`K`-points have empty equalizer
+exactly when they differ.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.range_equalizer_ι_left_comp`: the image of the equalizer of
-  `y ≫ a` and `y ≫ b` is the preimage under `y` of the image of the equalizer of `a` and `b`.
-* `TauCeti.AlgebraicGeometry.isEmpty_equalizer_comp_iff`: the equalizer of `y ≫ a` and `y ≫ b`
-  is empty exactly when the image of `y` misses the equalizer of `a` and `b`.
-* `TauCeti.AlgebraicGeometry.isEmpty_equalizer_iff_of_isPullback`: viewing points of a base
+* {forward}`TauCeti.AlgebraicGeometry.range_equalizer_ι_left_comp`: the image of the equalizer of
+  $`y \gg a` and $`y \gg b` is the preimage under $`y` of the image of the equalizer of $`a` and
+  $`b`.
+* {forward}`TauCeti.AlgebraicGeometry.isEmpty_equalizer_comp_iff`: the equalizer of $`y \gg a` and
+  $`y \gg b` is empty exactly when the image of $`y` misses the equalizer of $`a` and $`b`.
+* {forward}`TauCeti.AlgebraicGeometry.isEmpty_equalizer_iff_of_isPullback`: viewing points of a base
   change as points of the original scheme preserves and reflects emptiness of their equalizer.
-* `TauCeti.AlgebraicGeometry.range_equalizer_ι_left_of_left_eq_hom_comp`: the image of the
+* {forward}`TauCeti.AlgebraicGeometry.range_equalizer_ι_left_of_left_eq_hom_comp`: the image of the
   equalizer of a point and the point given by a section is the set where they agree.
-* `TauCeti.AlgebraicGeometry.range_equalizer_ι_left_of_section`: the image of the equalizer of
-  two sections is the set of points of the base at which they agree.
-* `TauCeti.AlgebraicGeometry.isEmpty_equalizer_iff_forall_ne`: two sections have empty equalizer
-  exactly when they agree at no point of the base.
-* `TauCeti.AlgebraicGeometry.isEmpty_equalizer_iff_ne`: over a field, two points of a scheme
-  have empty equalizer exactly when they are distinct.
+* {forward}`TauCeti.AlgebraicGeometry.range_equalizer_ι_left_of_section`: the image of the equalizer
+  of two sections is the set of points of the base at which they agree.
+* {forward}`TauCeti.AlgebraicGeometry.isEmpty_equalizer_iff_forall_ne`: two sections have empty
+  equalizer exactly when they agree at no point of the base.
+* {forward}`TauCeti.AlgebraicGeometry.isEmpty_equalizer_iff_ne`: over a field, two points of a
+  scheme have empty equalizer exactly when they are distinct.
 -/
 
 public section
@@ -55,17 +59,19 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {S : Scheme.{u}} {Z Y W : Over S}
 
-/-- The equalizer of `a` and `b` is empty exactly when that of `a'` and `b'` is, for `a = a'` and
-`b = b'`. The instance argument of `equalizer` depends on the two morphisms, so `rw` cannot
-replace them in place inside `IsEmpty (equalizer a b).left`; this lemma does. -/
+/-- The equalizer of {lean}`a` and {lean}`b` is empty exactly when that of {lean}`a'` and {lean}`b'`
+is, for $`a = a'` and $`b = b'`. The instance argument of {name}`equalizer` depends on the two
+morphisms, so {tactic}`rw` cannot replace them in place inside {lean}`IsEmpty (equalizer a b).left`;
+this lemma does. -/
 theorem isEmpty_equalizer_congr {a a' b b' : Y ⟶ W} (ha : a = a') (hb : b = b') :
     IsEmpty (equalizer a b).left ↔ IsEmpty (equalizer a' b').left := by
   subst ha hb
   rfl
 
-/-- **Points of the equalizer of two composites.** For morphisms `a b : Y ⟶ W` and `y : Z ⟶ Y` of
-schemes over `S`, a point of `Z` lies in the image of the equalizer of `y ≫ a` and `y ≫ b` exactly
-when its image under `y` lies in the image of the equalizer of `a` and `b`. -/
+/-- *Points of the equalizer of two composites.* For morphisms $`a b : Y \longrightarrow W` and
+$`y : Z \longrightarrow Y` of schemes over {lean}`S`, a point of {lean}`Z` lies in the image of the
+equalizer of $`y \gg a` and $`y \gg b` exactly when its image under {lean}`y` lies in the image of
+the equalizer of {lean}`a` and {lean}`b`. -/
 theorem range_equalizer_ι_left_comp (y : Z ⟶ Y) (a b : Y ⟶ W) :
     Set.range (equalizer.ι (y ≫ a) (y ≫ b)).left =
       y.left ⁻¹' Set.range (equalizer.ι a b).left := by
@@ -94,18 +100,19 @@ theorem range_equalizer_ι_left_comp (y : Z ⟶ Y) (a b : Y ⟶ W) :
     rw [← Scheme.Hom.comp_apply, ← Over.comp_left, equalizer.lift_ι]
     exact hp
 
-/-- **Emptiness of the equalizer of two composites.** For morphisms `a b : Y ⟶ W` and
-`y : Z ⟶ Y` of schemes over `S`, the equalizer of `y ≫ a` and `y ≫ b` is empty exactly when no
-point of `Z` is mapped by `y` into the equalizer of `a` and `b`. -/
+/-- *Emptiness of the equalizer of two composites.* For morphisms $`a b : Y \longrightarrow W` and
+$`y : Z \longrightarrow Y` of schemes over {lean}`S`, the equalizer of $`y \gg a` and $`y \gg b` is
+empty exactly when no point of {lean}`Z` is mapped by {lean}`y` into the equalizer of {lean}`a` and
+{lean}`b`. -/
 theorem isEmpty_equalizer_comp_iff (y : Z ⟶ Y) (a b : Y ⟶ W) :
     IsEmpty (equalizer (y ≫ a) (y ≫ b)).left ↔
       Disjoint (Set.range y.left) (Set.range (equalizer.ι a b).left) := by
   rw [← Set.range_eq_empty_iff, range_equalizer_ι_left_comp, Set.preimage_eq_empty_iff,
     disjoint_comm]
 
-/-- Changing the base of a pullback does not change whether the equalizer of two points
-is empty. Here `a` and `b` are the images of `x` and `y` under the pullback projection; their
-base map `f'` is then automatically `Z.hom ≫ f`. -/
+/-- Changing the base of a pullback does not change whether the equalizer of two points is empty.
+Here {lean}`a` and {lean}`b` are the images of {lean}`x` and {lean}`y` under the pullback
+projection; their base map {lean}`f'` is then automatically {lean}`Z.hom ≫ f`. -/
 theorem isEmpty_equalizer_iff_of_isPullback {S' : Scheme.{u}} {X : Over S} {X' Z : Over S'}
     {f : S' ⟶ S} {g : X'.left ⟶ X.left} (hg : IsPullback g X'.hom X.hom f)
     {f' : Z.left ⟶ S} (x y : Z ⟶ X') (a b : Over.mk f' ⟶ X)
@@ -139,11 +146,12 @@ theorem isEmpty_equalizer_iff_of_isPullback {S' : Scheme.{u}} {X : Over S} {X' Z
       simpa only [v, Over.comp_left, Over.homMk_left, Category.assoc, hx, hy] using hc
     exact Function.isEmpty (equalizer.lift v hv).left
 
-/-- **Where a point meets a section.** Let `x` and `y` be points of a scheme `X` over `S` with
-values in `Z`, where `y` is the point `Z ⟶ S ⟶ X` given by a section `R` of `X`. The image of the
-equalizer of `x` and `y` is the set of points of `Z` at which `x` takes the value of `R`: a section
-induces an isomorphism on residue fields, so `x` and `R` agreeing at a point agree on its residue
-field. -/
+/-- *Where a point meets a section.* Let {lean}`x` and {lean}`y` be points of a scheme {lean}`X`
+over {lean}`S` with values in {lean}`Z`, where {lean}`y` is the point
+$`Z \longrightarrow S \longrightarrow X` given by a section {lean}`R` of {lean}`X`. The image of the
+equalizer of {lean}`x` and {lean}`y` is the set of points of {lean}`Z` at which {lean}`x` takes the
+value of {lean}`R`: a section induces an isomorphism on residue fields, so {lean}`x` and {lean}`R`
+agreeing at a point agree on its residue field. -/
 theorem range_equalizer_ι_left_of_left_eq_hom_comp {X : Over S} (x y : Z ⟶ X)
     (R : 𝟙_ (Over S) ⟶ X) (hy : y.left = Z.hom ≫ R.left) :
     Set.range (equalizer.ι x y).left = {z | x.left z = R.left (Z.hom z)} := by
@@ -172,22 +180,23 @@ theorem range_equalizer_ι_left_of_left_eq_hom_comp {X : Over S} (x y : Z ⟶ X)
     obtain ⟨p⟩ : Nonempty (Spec (Z.left.residueField z)) := inferInstance
     exact key (Z.left.fromSpecResidueField z) p (Scheme.fromSpecResidueField_apply z p)
 
-/-- **Where two sections agree.** For sections `Q` and `R` of a scheme `X` over `S`, the image of
-their equalizer is the set of points of `S` at which `Q` and `R` take the same value. -/
+/-- *Where two sections agree.* For sections {lean}`Q` and {lean}`R` of a scheme {lean}`X` over
+{lean}`S`, the image of their equalizer is the set of points of {lean}`S` at which {lean}`Q` and
+{lean}`R` take the same value. -/
 theorem range_equalizer_ι_left_of_section {X : Over S} (Q R : 𝟙_ (Over S) ⟶ X) :
     Set.range (equalizer.ι Q R).left = {s | Q.left s = R.left s} := by
   simpa using range_equalizer_ι_left_of_left_eq_hom_comp Q R R (by simp)
 
-/-- Two sections `Q` and `R` of a scheme `X` over `S` have empty equalizer exactly when they agree
-at no point of `S`. -/
+/-- Two sections {lean}`Q` and {lean}`R` of a scheme {lean}`X` over {lean}`S` have empty equalizer
+exactly when they agree at no point of {lean}`S`. -/
 theorem isEmpty_equalizer_iff_forall_ne {X : Over S} (Q R : 𝟙_ (Over S) ⟶ X) :
     IsEmpty (equalizer Q R).left ↔ ∀ s, Q.left s ≠ R.left s := by
   rw [← Set.range_eq_empty_iff, range_equalizer_ι_left_of_section, Set.eq_empty_iff_forall_notMem]
   rfl
 
-/-- **Equalizers of points over a field.** Over a field `K`, two `K`-points of a scheme over
-`Spec K` have empty equalizer exactly when they are distinct: `Spec K` has a single point, and
-two sections agreeing there are equal. -/
+/-- *Equalizers of points over a field.* Over a field {lean}`K`, two {lean}`K`-points of a scheme
+over $`\operatorname{Spec} K` have empty equalizer exactly when they are distinct:
+$`\operatorname{Spec} K` has a single point, and two sections agreeing there are equal. -/
 theorem isEmpty_equalizer_iff_ne {K : Type u} [Field K] {X : Over (Spec (.of K))}
     (P Q : 𝟙_ (Over (Spec (.of K))) ⟶ X) :
     IsEmpty (equalizer P Q).left ↔ P ≠ Q := by

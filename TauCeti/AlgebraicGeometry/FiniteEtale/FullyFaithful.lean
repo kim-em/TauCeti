@@ -15,57 +15,66 @@ import TauCeti.AlgebraicGeometry.Scheme.Depth
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.RingTheory.Depth.Finite
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting finite étale schemes to an open whose complement has depth two
 
-Let `R` be a Noetherian ring and `W` an open subset of `Spec R` such that `depth R_𝔭 ≥ 2` for
-every prime `𝔭 ∉ W`. Then restricting finite étale schemes over `Spec R` to `W` is fully
-faithful: every morphism over `W` between restrictions extends uniquely to `Spec R`. Without the
-Noetherian hypothesis, the same holds when `D(a), D(b) ⊆ W` for a weakly regular sequence `a, b`
-on `R`.
+Let $`R` be a Noetherian ring and $`W` an open subset of $`\operatorname{Spec} R` such that
+$`\operatorname{depth}(R_{\mathfrak{p}}) \ge 2` for every prime $`\mathfrak{p} \notin W`. Then
+restricting finite étale schemes over $`\operatorname{Spec} R` to $`W` is fully faithful: every
+morphism over $`W` between restrictions extends uniquely to $`\operatorname{Spec} R`. Without the
+Noetherian hypothesis, the same holds when $`D(a), D(b) \subseteq W` for a weakly regular sequence
+$`a, b` on $`R`.
 
 The proof has two parts.
 
-* A criterion over an affine base `S`. Let `j : T ⟶ S` be a morphism, `Y` a scheme over `S`
-  whose global sections are not changed by base change along `j`, that is,
-  `Γ(Y, 𝒪) → Γ(Y ×_S T, 𝒪)` is an isomorphism, and `Y'` an affine scheme over `S`. Then every
-  morphism `Y ×_S T ⟶ Y' ×_S T` over `T` is the base change of a unique morphism `Y ⟶ Y'` over
-  `S`, since morphisms into the affine scheme `Y'` are determined by their effect on global
-  sections (`TauCeti.AlgebraicGeometry.overPullback_map_bijective_of_isIso_appTop`). Finite
-  schemes over an affine base are affine, so this applies to finite étale schemes.
-* The algebraic Hartogs principle. If `a, b` is a weakly regular sequence on `R` with
-  `D(a), D(b) ⊆ W` and `C` is a flat `R`-algebra, then `a, b` stays weakly regular on `C`, and
-  every section of `Spec C` over the preimage of `W` comes from a unique element of `C`
-  (`TauCeti.AlgebraicGeometry.isIso_appTop_pullback_fst_ι_of_isWeaklyRegular`).
+* A criterion over an affine base $`S`. Let $`j : T \longrightarrow S` be a morphism, $`Y` a scheme
+  over $`S` whose global sections are not changed by base change along $`j`, that is,
+  $`\Gamma(Y, \mathcal{O}) \to \Gamma(Y \times_S T, \mathcal{O})` is an isomorphism, and $`Y'` an
+  affine scheme over $`S`. Then every morphism $`Y \times_S T \longrightarrow Y' \times_S T` over
+  $`T` is the base change of a unique morphism $`Y \longrightarrow Y'` over $`S`, since morphisms
+  into the affine scheme $`Y'` are determined by their effect on global sections
+  ({name}`TauCeti.AlgebraicGeometry.overPullback_map_bijective_of_isIso_appTop`). Finite schemes
+  over an affine base are affine, so this applies to finite étale schemes.
+* The algebraic Hartogs principle. If $`a, b` is a weakly regular sequence on $`R` with
+  $`D(a), D(b) \subseteq W` and $`C` is a flat $`R`-algebra, then $`a, b` stays weakly regular on
+  $`C`, and every section of $`\operatorname{Spec} C` over the preimage of $`W` comes from a unique
+  element of $`C`
+  ({name}`TauCeti.AlgebraicGeometry.isIso_appTop_pullback_fst_ι_of_isWeaklyRegular`).
 
-For a Noetherian ring, such a pair exists in the vanishing ideal of the complement of `W` as soon
-as `depth R_𝔭 ≥ 2` for every prime `𝔭 ∉ W`. For a Noetherian local ring of depth at least two,
-this applies to the punctured spectrum, the complement of the closed point.
+For a Noetherian ring, such a pair exists in the vanishing ideal of the complement of $`W` as soon
+as $`\operatorname{depth}(R_{\mathfrak{p}}) \ge 2` for every prime $`\mathfrak{p} \notin W`. For a
+Noetherian local ring of depth at least two, this applies to the punctured spectrum, the complement
+of the closed point.
 
-The affine statement globalizes. Let `X` be a locally Noetherian scheme and `U` an open subscheme
-such that the local ring `𝒪_{X,x}` has depth at least two at every point `x ∉ U`. Then restriction
-of finite étale schemes over `X` to `U` is fully faithful. Fullness is Zariski local on `X` once `U`
-is dense (`TauCeti.FiniteEtaleScheme.full_pullback_ι_of_openCover`). On an affine chart `Spec R`,
-the local rings of `X` are the localizations of `R`
-(`AlgebraicGeometry.Scheme.Hom.depth_stalk_eq_depth_localization`), so the depth hypothesis gives a
-weakly regular pair `a, b` with `D(a), D(b)` in the preimage of `U`. This supplies both the affine
-fullness and the density of `U`, as `D(a)` is dense for a nonzerodivisor `a`
-(`PrimeSpectrum.dense_basicOpen_of_mem_nonZeroDivisors`).
+The affine statement globalizes. Let $`X` be a locally Noetherian scheme and $`U` an open subscheme
+such that the local ring $`\mathcal{O}_{X,x}` has depth at least two at every point $`x \notin U`.
+Then restriction of finite étale schemes over $`X` to $`U` is fully faithful. Fullness is Zariski
+local on $`X` once $`U` is dense ({name}`TauCeti.FiniteEtaleScheme.full_pullback_ι_of_openCover`).
+On an affine chart $`\operatorname{Spec} R`, the local rings of $`X` are the localizations of $`R`
+({name}`AlgebraicGeometry.Scheme.Hom.depth_stalk_eq_depth_localization`), so the depth hypothesis
+gives a weakly regular pair $`a, b` with $`D(a), D(b)` in the preimage of $`U`. This supplies both
+the affine fullness and the density of $`U`, as $`D(a)` is dense for a nonzerodivisor $`a`
+({name}`PrimeSpectrum.dense_basicOpen_of_mem_nonZeroDivisors`).
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.pullback_map_bijective_of_isIso_appTop`: the criterion for finite
-  étale schemes over an affine base.
-* `TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfIsWeaklyRegular`: restriction to `W` is
-  fully faithful if `D(a), D(b) ⊆ W` for a weakly regular sequence `a, b` on `R`.
-* `TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfTwoLeDepth`: restriction to `W` is fully
-  faithful if `R` is Noetherian and `depth R_𝔭 ≥ 2` for every prime `𝔭 ∉ W`.
-* `TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfTwoLeDepthOfIsLocalRing`: restriction to an
-  open containing the punctured spectrum of a Noetherian local ring of depth at least two is
+* {forward}`TauCeti.FiniteEtaleScheme.pullback_map_bijective_of_isIso_appTop`: the criterion for
+  finite étale schemes over an affine base.
+* {forward}`TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfIsWeaklyRegular`: restriction to $`W`
+  is fully faithful if $`D(a), D(b) \subseteq W` for a weakly regular sequence $`a, b` on $`R`.
+* {forward}`TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfTwoLeDepth`: restriction to $`W` is
+  fully faithful if $`R` is Noetherian and $`\operatorname{depth}(R_{\mathfrak{p}}) \ge 2` for every
+  prime $`\mathfrak{p} \notin W`.
+* {forward}`TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfTwoLeDepthOfIsLocalRing`: restriction
+  to an open containing the punctured spectrum of a Noetherian local ring of depth at least two is
   fully faithful.
-* `TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfTwoLeDepthStalk`: restriction to `U` is fully
-  faithful if `X` is locally Noetherian and `depth 𝒪_{X,x} ≥ 2` for every point `x ∉ U`.
+* {forward}`TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfTwoLeDepthStalk`: restriction to $`U`
+  is fully faithful if $`X` is locally Noetherian and
+  $`\operatorname{depth}(\mathcal{O}_{X,x}) \ge 2` for every point $`x \notin U`.
 
 ## References
 
@@ -87,10 +96,11 @@ universe u
 
 namespace TauCeti.FiniteEtaleScheme
 
-/-- Let `j : T ⟶ S` be a morphism to an affine scheme and `Y`, `Y'` finite étale schemes over
-`S`. If restriction of global sections `Γ(Y, 𝒪) → Γ(Y ×_S T, 𝒪)` is an isomorphism, then base
-change along `j` is a bijection from morphisms `Y ⟶ Y'` over `S` to morphisms
-`Y ×_S T ⟶ Y' ×_S T` over `T`. -/
+/-- Let $`j : T \longrightarrow S` be a morphism to an affine scheme and {lean}`Y`, {lean}`Y'`
+finite étale schemes over {lean}`S`. If restriction of global sections
+$`\Gamma(Y, \mathcal{O}) \to \Gamma(Y \times_S T, \mathcal{O})` is an isomorphism, then base change
+along {lean}`j` is a bijection from morphisms $`Y \longrightarrow Y'` over {lean}`S` to morphisms
+$`Y \times_S T \longrightarrow Y' \times_S T` over {lean}`T`. -/
 theorem pullback_map_bijective_of_isIso_appTop {S T : Scheme.{u}} [IsAffine S] (j : T ⟶ S)
     {Y Y' : FiniteEtaleScheme S} (h : IsIso (Limits.pullback.fst Y.obj.hom j).appTop) :
     Function.Bijective (fun g : Y ⟶ Y' ↦ (pullback j).map g) := by
@@ -103,9 +113,9 @@ theorem pullback_map_bijective_of_isIso_appTop {S T : Scheme.{u}} [IsAffine S] (
 
 variable {R : CommRingCat.{u}}
 
-/-- Let `W` be an open subset of `Spec R` containing `D(a)` and `D(b)` for a weakly regular
-sequence `a, b` on `R`. Then restriction of finite étale schemes over `Spec R` to `W` is fully
-faithful. -/
+/-- Let {lean}`W` be an open subset of {lean}`Spec R` containing $`D(a)` and $`D(b)` for a weakly
+regular sequence $`a, b` on {lean}`R`. Then restriction of finite étale schemes over {lean}`Spec R`
+to {lean}`W` is fully faithful. -/
 noncomputable def fullyFaithfulPullbackιOfIsWeaklyRegular (W : (Spec R).Opens) {a b : R}
     (hab : IsWeaklyRegular R [a, b]) (ha : PrimeSpectrum.basicOpen a ≤ W)
     (hb : PrimeSpectrum.basicOpen b ≤ W) : (pullback W.ι).FullyFaithful :=
@@ -120,9 +130,9 @@ noncomputable def fullyFaithfulPullbackιOfIsWeaklyRegular (W : (Spec R).Opens) 
   have := (pullback W.ι).faithful_of_comp_essSurj (spec R) fun C D _ _ h ↦ (hbij C D).1 h
   .ofFullyFaithful _
 
-/-- Let `R` be a Noetherian ring and `W` an open subset of `Spec R` such that `depth R_𝔭 ≥ 2` for
-every prime `𝔭 ∉ W`. Then restriction of finite étale schemes over `Spec R` to `W` is fully
-faithful. -/
+/-- Let {lean}`R` be a Noetherian ring and {lean}`W` an open subset of {lean}`Spec R` such that
+$`\operatorname{depth}(R_{\mathfrak{p}}) \ge 2` for every prime $`\mathfrak{p} \notin W`. Then
+restriction of finite étale schemes over {lean}`Spec R` to {lean}`W` is fully faithful. -/
 noncomputable def fullyFaithfulPullbackιOfTwoLeDepth [IsNoetherianRing R] (W : (Spec R).Opens)
     (h : ∀ p : PrimeSpectrum R, p ∉ W →
       2 ≤ depth (ModuleCat.of (Localization.AtPrime p.asIdeal) (Localization.AtPrime p.asIdeal))) :
@@ -135,9 +145,10 @@ noncomputable def fullyFaithfulPullbackιOfTwoLeDepth [IsNoetherianRing R] (W : 
       (fullyFaithfulPullbackιOfIsWeaklyRegular W hab ha hb).faithful⟩
   .ofFullyFaithful _
 
-/-- Let `R` be a Noetherian local ring of depth at least two and `W` an open subset of `Spec R`
-containing every point other than the closed point, for instance the punctured spectrum. Then
-restriction of finite étale schemes over `Spec R` to `W` is fully faithful. -/
+/-- Let {lean}`R` be a Noetherian local ring of depth at least two and {lean}`W` an open subset of
+{lean}`Spec R` containing every point other than the closed point, for instance the punctured
+spectrum. Then restriction of finite étale schemes over {lean}`Spec R` to {lean}`W` is fully
+faithful. -/
 noncomputable def fullyFaithfulPullbackιOfTwoLeDepthOfIsLocalRing [IsLocalRing R]
     [IsNoetherianRing R] (W : (Spec R).Opens) (hdepth : 2 ≤ depth (ModuleCat.of R R))
     (hW : ∀ p : PrimeSpectrum R, p ≠ closedPoint R → p ∈ W) :
@@ -150,9 +161,9 @@ noncomputable def fullyFaithfulPullbackιOfTwoLeDepthOfIsLocalRing [IsLocalRing 
 
 variable {X : Scheme.{u}}
 
-/-- Let `X` be a locally Noetherian scheme and `U` an open subscheme such that the local ring
-`𝒪_{X,x}` has depth at least two at every point `x ∉ U`. Then restriction of finite étale schemes
-over `X` to `U` is fully faithful. -/
+/-- Let {lean}`X` be a locally Noetherian scheme and {lean}`U` an open subscheme such that the local
+ring $`\mathcal{O}_{X,x}` has depth at least two at every point $`x \notin U`. Then restriction of
+finite étale schemes over {lean}`X` to {lean}`U` is fully faithful. -/
 noncomputable def fullyFaithfulPullbackιOfTwoLeDepthStalk [IsLocallyNoetherian X] (U : X.Opens)
     (h : ∀ x : X, x ∉ U →
       2 ≤ depth (ModuleCat.of (X.presheaf.stalk x) (X.presheaf.stalk x))) :

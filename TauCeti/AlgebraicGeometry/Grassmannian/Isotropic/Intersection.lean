@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Grassmannian.Isotropic.Basic
 import TauCeti.AlgebraicGeometry.RationalPoint.Image
 import Mathlib.LinearAlgebra.Dimension.Constructions
 
+set_option doc.verso true
+
 /-!
 # Isotropic witnesses to simultaneous intersection bounds
 
@@ -24,7 +26,7 @@ an arbitrary family of subspaces and imposing isotropy on the witness.
 
 ## References
 
-* Brian Lawrence and Akshay Venkatesh, *Diophantine problems and p-adic period mappings*,
+* Brian Lawrence and Akshay Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §6, Lemma 6.4 and its proof,
   pp. 33–34.
 -/
@@ -41,8 +43,8 @@ variable {R : Type u} [CommRing R] {M : Type u} [AddCommGroup M] [Module R M] {�
   {X : Scheme.{u}} (p : X ⟶ Spec (.of R)) {l : ι → ℕ} (F : ∀ i, X ⟶ scheme R M (l i))
   (hF : ∀ i, F i ≫ toSpec R M (l i) = p) (ω : LinearMap.BilinForm R M) (k : ℕ) (s : ι → ℕ)
 
-/-- The closed incidence subscheme for isotropic subspaces of codimension `k`
-whose intersection with `F i` has codimension at most `s i` in the ambient space. -/
+/-- The closed incidence subscheme for isotropic subspaces of codimension {lean}`k`
+whose intersection with $`F_i` has codimension at most {lean}`s i` in the ambient space. -/
 noncomputable def schemeIsotropicIntersectionLocus :
     (pullback (toSpec R M k) p).IdealSheafData :=
   (schemeIsotropicLocus k ω).comap (pullback.fst _ _) ⊔
@@ -78,7 +80,7 @@ theorem schemeIsotropicIntersectionLocus_le_ker_lift_iff [FiniteDimensional K (K
 
 variable [Module.Finite R M]
 
-/-- The parameters admitting an isotropic witness of codimension `k` that
+/-- The parameters admitting an isotropic witness of codimension {lean}`k` that
 meets every member of the family in the specified dimension. -/
 noncomputable def isotropicIntersectionLocus : Set X :=
   Set.range ((schemeIsotropicIntersectionLocus p F hF ω k s).subschemeι ≫
@@ -122,7 +124,7 @@ theorem mem_isotropicIntersectionLocus_iff [IsAlgClosed K] :
       inclusion h, ?_⟩
     simp [π, I]
 
-/-- The half-dimension locus in ambient dimension `n`. The finite union runs over the
+/-- The half-dimension locus in ambient dimension {lean}`n`. The finite union runs over the
 codimensions of nonzero witnesses. -/
 noncomputable def isotropicHalfDimensionLocus (n : ℕ) : Set X :=
   ⋃ j : Fin n, isotropicIntersectionLocus p F hF ω j (fun _ ↦ (n + j.val) / 2)

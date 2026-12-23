@@ -8,17 +8,23 @@ module
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.Affine
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.Monoidal
 
+set_option doc.verso true
+
 /-!
 # Monoidal compatibility of the affine module equivalence
 
 Evaluation at a point and pullback of modules preserve the unit, tensor product and symmetry
 pointwise. In particular, evaluation at the universal point gives a symmetric monoidal
-equivalence between modules over the affine functor represented by `B` and `B`-modules.
+equivalence between modules over the affine functor represented by $`B` and $`B`-modules.
 Both directions are braided, so the equivalence acts on commutative algebra objects.
 
-We use Mathlib's `Equivalence.inverseMonoidal` for the inverse, so the unit and counit of
-`moduleCorepresentableEquiv` are monoidal. At each point the inverse has the unit and tensor
-maps of extension of scalars along that point. The comparison `moduleCorepresentablePullbackIso`
+We use Mathlib's
+{name (full := CategoryTheory.Equivalence.inverseMonoidal)}`Equivalence.inverseMonoidal` for the
+inverse, so the unit and counit of
+{name (full := TauCeti.FunctorOfPoints.moduleCorepresentableEquiv)}`moduleCorepresentableEquiv` are
+monoidal. At each point the inverse has the unit and tensor maps of extension of scalars along that
+point. The comparison
+{name (full := TauCeti.FunctorOfPoints.moduleCorepresentablePullbackIso)}`moduleCorepresentablePullbackIso`
 with extension of scalars is monoidal as well.
 -/
 

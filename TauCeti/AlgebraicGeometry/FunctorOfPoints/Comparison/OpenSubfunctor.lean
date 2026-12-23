@@ -12,46 +12,52 @@ public import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 public import TauCeti.RingTheory.Spectrum.Prime.BasicOpenCover
 public import TauCeti.RingTheory.Spectrum.Prime.RingHom
 
+set_option doc.verso true
+
 /-!
 # Opens of an LRS-scheme are open subfunctors of its points functor
 
-For an LRS-scheme `X` over `Spec R`, an open `U` of `X` gives the subfunctor of the points functor
-of `X` of the points `Spec A ⟶ X` that land in `U`. This file shows that it is an open subfunctor
-in the native sense of `TauCeti.FunctorOfPoints.IsOpenSubfunctor`, and that `U ↦ (points in U)` is
-an order isomorphism from the opens of `X` to the open subfunctors of the points functor. It then
+For an LRS-scheme $`X` over $`\operatorname{Spec} R`, an open $`U` of $`X` gives the subfunctor of
+the points functor of $`X` of the points $`\operatorname{Spec} A \to X` that land in $`U`. This file
+shows that it is an open subfunctor in the native sense of
+{name}`TauCeti.FunctorOfPoints.IsOpenSubfunctor`, and that $`U \mapsto (\text{points in } U)` is an
+order isomorphism from the opens of $`X` to the open subfunctors of the points functor. It then
 characterizes open immersions and open covers through points. These are comparison results: the
 native theory does not use them.
 
-The inverse sends an open subfunctor `G` to the set of points of `X` whose canonical point
-`Spec κ(x) ⟶ X` lies in `G`. Membership in `G` of a point with values in a field depends only on
-the underlying point of `X`, since every such point factors through a residue field and membership
-is invariant under field maps (`TauCeti.FunctorOfPoints.IsOpenSubfunctor.map_mem_iff_of_field`).
-A point `x ∈ X(A)` lies in `G` iff its restrictions to all residue fields of `A` do
-(`TauCeti.FunctorOfPoints.mem_iff_forall_map_toPrimeResidueField_mem`).
+The inverse sends an open subfunctor $`G` to the set of points of $`X` whose canonical point
+$`\operatorname{Spec} \kappa(x) \to X` lies in $`G`. Membership in $`G` of a point with values in a
+field depends only on the underlying point of $`X`, since every such point factors through a
+residue field and membership is invariant under field maps
+({name}`TauCeti.FunctorOfPoints.IsOpenSubfunctor.map_mem_iff_of_field`). A point $`x \in X(A)` lies
+in $`G` iff its restrictions to all residue fields of $`A` do
+({name}`TauCeti.FunctorOfPoints.mem_iff_forall_map_toPrimeResidueField_mem`).
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.openPoints`: the subfunctor of points landing in an open `U`, an open
-  subfunctor by `TauCeti.CommAlgCat.isOpenSubfunctor_openPoints`.
-* `TauCeti.FunctorOfPoints.IsOpenSubfunctor.opens`: the open of `X` cut out by an open subfunctor,
-  with `TauCeti.CommAlgCat.openPoints_opens` and `TauCeti.CommAlgCat.opens_openPoints`.
-* `TauCeti.CommAlgCat.opensEquivOpenSubfunctor`: opens of `X` are the open subfunctors of the
-  points functor of `X`.
-* `TauCeti.CommAlgCat.isOpenImmersion_iff_pointsFunctor`: a morphism over `Spec R` is an open
-  immersion iff its map of points functors is, up to isomorphism of the source, the inclusion of an
-  open subfunctor.
-* `TauCeti.CommAlgCat.iSup_eq_top_iff_jointlySurjectiveZariski`: a family of opens covers `X` iff
-  the corresponding open subfunctors are Zariski-jointly surjective, with the two directions
-  `jointlySurjectiveZariski_openPoints_of_iSup_eq_top` and
-  `iSup_eq_top_of_jointlySurjectiveZariski_openPoints`.
-* `TauCeti.CommAlgCat.openSubfunctor_eq_preimage_openPoints`: on `Spec A`, the native affine open
-  subfunctor `D(I)` is the subfunctor of points landing in the complement of `V(I)`.
+* {forward}`TauCeti.CommAlgCat.openPoints`: the subfunctor of points landing in an open $`U`, an
+  open subfunctor by {forward}`TauCeti.CommAlgCat.isOpenSubfunctor_openPoints`.
+* {forward}`TauCeti.FunctorOfPoints.IsOpenSubfunctor.opens`: the open of $`X` cut out by an open
+  subfunctor, with {forward}`TauCeti.CommAlgCat.openPoints_opens` and
+  {forward}`TauCeti.CommAlgCat.opens_openPoints`.
+* {forward}`TauCeti.CommAlgCat.opensEquivOpenSubfunctor`: opens of $`X` are the open subfunctors of
+  the points functor of $`X`.
+* {forward}`TauCeti.CommAlgCat.isOpenImmersion_iff_pointsFunctor`: a morphism over
+  $`\operatorname{Spec} R` is an open immersion iff its map of points functors is, up to isomorphism
+  of the source, the inclusion of an open subfunctor.
+* {forward}`TauCeti.CommAlgCat.iSup_eq_top_iff_jointlySurjectiveZariski`: a family of opens covers
+  $`X` iff the corresponding open subfunctors are Zariski-jointly surjective, with the two
+  directions {forward}`TauCeti.CommAlgCat.jointlySurjectiveZariski_openPoints_of_iSup_eq_top` and
+  {forward}`TauCeti.CommAlgCat.iSup_eq_top_of_jointlySurjectiveZariski_openPoints`.
+* {forward}`TauCeti.CommAlgCat.openSubfunctor_eq_preimage_openPoints`: on $`\operatorname{Spec} A`,
+  the native affine open subfunctor $`D(I)` is the subfunctor of points landing in the complement
+  of $`V(I)`.
 
 ## References
 
-* [N. P. Strickland, *Formal schemes and formal groups*, §§2.3, 3](
-  https://arxiv.org/abs/math/0011121)
-* M. Demazure, P. Gabriel, *Groupes algébriques I*, I.1.3.6.
+* [N. P. Strickland, _Formal schemes and formal groups_](https://arxiv.org/abs/math/0011121),
+  §§2.3, 3
+* M. Demazure, P. Gabriel, _Groupes algébriques I_, I.1.3.6.
 -/
 
 public section
@@ -66,13 +72,15 @@ open _root_.CommAlgCat TauCeti.FunctorOfPoints TauCeti.AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] {X : Over (Spec (CommRingCat.of R))}
 
-/-- The underlying morphism of schemes `Spec A ⟶ X` of a point of `X` with values in `A`. -/
+/-- The underlying morphism of schemes $`\operatorname{Spec} A \longrightarrow X` of a point of
+{lean}`X` with values in {lean}`A`. -/
 noncomputable abbrev pointHom {A : CommAlgCat.{u} R}
     (x : ((pointsFunctor R).obj X).obj (op (op A))) :
     Spec (CommRingCat.of A) ⟶ X.left :=
   x.left
 
-/-- Restricting a point along `φ : A ⟶ B` precomposes its scheme map with `Spec φ`. -/
+/-- Restricting a point along $`\varphi : A \longrightarrow B` precomposes its scheme map with
+$`\operatorname{Spec} \varphi`. -/
 @[simp]
 theorem pointHom_map {A B : CommAlgCat.{u} R} (x : ((pointsFunctor R).obj X).obj (op (op A)))
     (φ : A ⟶ B) :
@@ -80,22 +88,24 @@ theorem pointHom_map {A B : CommAlgCat.{u} R} (x : ((pointsFunctor R).obj X).obj
       Spec.map (CommRingCat.ofHom φ.hom.toRingHom) ≫ pointHom x :=
   (rfl)
 
-/-! ### Residue-field points -/
+/-! # Residue-field points -/
 
 variable (X) in
-/-- The `R`-algebra structure on the residue field `κ(x)` of a point `x` of an LRS-scheme `X` over
-`Spec R`, through the structure morphism `Spec κ(x) ⟶ X ⟶ Spec R`. -/
+/-- The {lean}`R`-algebra structure on the residue field $`\kappa(x)` of a point {lean}`x` of an
+LRS-scheme {lean}`X` over $`\operatorname{Spec} R`, through the structure morphism
+$`\operatorname{Spec} \kappa(x) \longrightarrow X \longrightarrow \operatorname{Spec} R`. -/
 noncomputable abbrev residueFieldAlgebra (x : X.left) : Algebra R (X.left.residueField x) :=
   (Spec.preimage (X.left.fromSpecResidueField x ≫ X.hom)).hom.toAlgebra
 
 variable (X) in
-/-- The residue field `κ(x)` of a point `x` of `X`, as an `R`-algebra. -/
+/-- The residue field $`\kappa(x)` of a point {lean}`x` of {lean}`X`, as an {lean}`R`-algebra. -/
 noncomputable abbrev residueFieldAlg (x : X.left) : CommAlgCat.{u} R :=
   letI := residueFieldAlgebra X x
   CommAlgCat.of R (X.left.residueField x)
 
 variable (X) in
-/-- The canonical point `Spec κ(x) ⟶ X` over `Spec R` of a point `x` of `X`. -/
+/-- The canonical point $`\operatorname{Spec} \kappa(x) \longrightarrow X` over
+$`\operatorname{Spec} R` of a point {lean}`x` of {lean}`X`. -/
 noncomputable def residuePoint (x : X.left) :
     ((pointsFunctor R).obj X).obj (op (op (residueFieldAlg X x))) :=
   Over.homMk (X.left.fromSpecResidueField x) (Spec.map_preimage _).symm
@@ -105,14 +115,16 @@ theorem pointHom_residuePoint (x : X.left) :
     pointHom (residuePoint X x) = X.left.fromSpecResidueField x :=
   (rfl)
 
-/-- The underlying point of `X` of a point `Spec K ⟶ X` with values in a field `K`. -/
+/-- The underlying point of {lean}`X` of a point $`\operatorname{Spec} K \longrightarrow X` with
+values in a field {lean}`K`. -/
 noncomputable abbrev fieldPointImage {K : Type u} [Field K] [Algebra R K]
     (y : ((pointsFunctor R).obj X).obj (op (op (CommAlgCat.of R K)))) : X.left :=
   pointHom y (IsLocalRing.closedPoint K)
 
-/-- **Field-valued points factor through residue fields.** A point `y : Spec K ⟶ X` over
-`Spec R`, for a field `K`, is the restriction of the residue-field point of `x = fieldPointImage y`
-along an `R`-algebra map `κ(x) ⟶ K`. -/
+/-- *Field-valued points factor through residue fields.* A point
+$`y : \operatorname{Spec} K \longrightarrow X` over $`\operatorname{Spec} R`, for a field {lean}`K`,
+is the restriction of the residue-field point of $`x = \operatorname{fieldPointImage}(y)` along an
+{lean}`R`-algebra map $`\kappa(x) \longrightarrow K`. -/
 theorem exists_map_residuePoint_eq {K : Type u} [Field K] [Algebra R K]
     (y : ((pointsFunctor R).obj X).obj (op (op (CommAlgCat.of R K)))) :
     ∃ φ : residueFieldAlg X (fieldPointImage y) ⟶ CommAlgCat.of R K,
@@ -138,9 +150,9 @@ theorem exists_map_residuePoint_eq {K : Type u} [Field K] [Algebra R K]
   ext1
   exact hι
 
-/-- **Membership of field-valued points depends only on their image.** For an open subfunctor `G`
-of the points functor of `X`, a point `y : Spec K ⟶ X` with values in a field lies in `G` iff the
-residue-field point of its image does. -/
+/-- *Membership of field-valued points depends only on their image.* For an open subfunctor
+{lean}`G` of the points functor of {lean}`X`, a point $`y : \operatorname{Spec} K \longrightarrow X`
+with values in a field lies in {lean}`G` iff the residue-field point of its image does. -/
 theorem mem_iff_residuePoint_mem {G : Subfunctor ((pointsFunctor R).obj X)}
     (hG : IsOpenSubfunctor G) {K : Type u} [Field K] [Algebra R K]
     (y : ((pointsFunctor R).obj X).obj (op (op (CommAlgCat.of R K)))) :
@@ -151,10 +163,10 @@ theorem mem_iff_residuePoint_mem {G : Subfunctor ((pointsFunctor R).obj X)}
     (residuePoint X (fieldPointImage y)) φ
   rwa [hφ] at h
 
-/-! ### Restriction to residue fields of the test algebra -/
+/-! # Restriction to residue fields of the test algebra -/
 
-/-- The restriction of a point `x : Spec A ⟶ X` to the residue field `κ(p)` lies over the point
-`x(p)` of `X`. -/
+/-- The restriction of a point $`x : \operatorname{Spec} A \longrightarrow X` to the residue field
+$`\kappa(p)` lies over the point $`x(p)` of {lean}`X`. -/
 theorem fieldPointImage_map_toPrimeResidueField {A : CommAlgCat.{u} R}
     (x : ((pointsFunctor R).obj X).obj (op (op A))) (p : PrimeSpectrum A) :
     fieldPointImage (((pointsFunctor R).obj X).map (toPrimeResidueField p).op.op x) =
@@ -171,11 +183,11 @@ theorem fieldPointImage_map_toPrimeResidueField {A : CommAlgCat.{u} R}
     CommRingCat.hom_ofHom]
   exact (RingHom.ker_eq_comap_bot _).symm.trans (Ideal.ker_algebraMap_residueField p.asIdeal)
 
-/-! ### The open subfunctor of an open -/
+/-! # The open subfunctor of an open -/
 
 variable (X) in
-/-- The subfunctor of the points functor of `X` of the points `Spec A ⟶ X` landing in an open
-`U` of `X`. -/
+/-- The subfunctor of the points functor of {lean}`X` of the points
+$`\operatorname{Spec} A \longrightarrow X` landing in an open {lean}`U` of {lean}`X`. -/
 def openPoints (U : X.left.Opens) : Subfunctor ((pointsFunctor R).obj X) where
   obj _ := {x | Set.range x.left ⊆ U}
   map φ x hx :=
@@ -188,14 +200,15 @@ theorem mem_openPoints_iff (U : X.left.Opens) {A : CommAlgCat.{u} R}
     x ∈ (openPoints X U).obj _ ↔ Set.range (pointHom x) ⊆ U :=
   Iff.rfl
 
-/-- A point `x` lies in `openPoints X U` iff all its values `x(p)` lie in `U`. -/
+/-- A point {lean}`x` lies in {lean}`openPoints X U` iff all its values $`x(p)` lie in {lean}`U`. -/
 theorem mem_openPoints_iff_forall (U : X.left.Opens) {A : CommAlgCat.{u} R}
     (x : ((pointsFunctor R).obj X).obj (op (op A))) :
     x ∈ (openPoints X U).obj _ ↔ ∀ p : PrimeSpectrum A, pointHom x p ∈ U :=
   Set.range_subset_iff
 
-/-- The restriction of a point `x : Spec A ⟶ X` along `φ : A ⟶ B` lands in `U` iff `x` sends the
-pullbacks of all primes of `B` into `U`. -/
+/-- The restriction of a point $`x : \operatorname{Spec} A \longrightarrow X` along
+$`\varphi : A \longrightarrow B` lands in {lean}`U` iff {lean}`x` sends the pullbacks of all primes
+of {lean}`B` into {lean}`U`. -/
 theorem map_mem_openPoints_iff (U : X.left.Opens) {A B : CommAlgCat.{u} R}
     (x : ((pointsFunctor R).obj X).obj (op (op A))) (φ : A ⟶ B) :
     ((pointsFunctor R).obj X).map φ.op.op x ∈ (openPoints X U).obj _ ↔
@@ -206,9 +219,10 @@ theorem map_mem_openPoints_iff (U : X.left.Opens) {A B : CommAlgCat.{u} R}
   -- The points of `Spec B` are the primes of `B`.
   exact Iff.rfl
 
-/-- **The points landing in an open form an open subfunctor.** For a point `x : Spec A ⟶ X`, the
-preimage of `U` is the complement of `V(I)` for an ideal `I` of `A`, and the restriction of `x`
-along `φ : A ⟶ B` lands in `U` iff `I` generates the unit ideal of `B`. -/
+/-- *The points landing in an open form an open subfunctor.* For a point
+$`x : \operatorname{Spec} A \longrightarrow X`, the preimage of {lean}`U` is the complement of
+$`V(I)` for an ideal $`I` of {lean}`A`, and the restriction of {lean}`x` along
+$`\varphi : A \longrightarrow B` lands in {lean}`U` iff $`I` generates the unit ideal of $`B`. -/
 theorem isOpenSubfunctor_openPoints (U : X.left.Opens) : IsOpenSubfunctor (openPoints X U) := by
   rw [isOpenSubfunctor_iff]
   intro A x
@@ -221,13 +235,13 @@ theorem isOpenSubfunctor_openPoints (U : X.left.Opens) : IsOpenSubfunctor (openP
   rw [Set.notMem_compl_iff]
   exact (Scheme.Hom.mem_preimage _).symm
 
-/-- The residue-field point of `x` lands in `U` iff `x ∈ U`. -/
+/-- The residue-field point of {lean}`x` lands in {lean}`U` iff $`x \in U`. -/
 theorem residuePoint_mem_openPoints_iff (U : X.left.Opens) (x : X.left) :
     residuePoint X x ∈ (openPoints X U).obj _ ↔ x ∈ U := by
   rw [mem_openPoints_iff, pointHom_residuePoint, Scheme.range_fromSpecResidueField,
     Set.singleton_subset_iff, SetLike.mem_coe]
 
-/-- `U ↦ openPoints X U` preserves and reflects the order. -/
+/-- {lean}`fun U => openPoints X U` preserves and reflects the order. -/
 @[simp]
 theorem openPoints_le_openPoints_iff {U V : X.left.Opens} :
     openPoints X U ≤ openPoints X V ↔ U ≤ V := by
@@ -236,10 +250,10 @@ theorem openPoints_le_openPoints_iff {U V : X.left.Opens} :
   rw [← residuePoint_mem_openPoints_iff] at hx ⊢
   exact h _ hx
 
-/-! ### The open of an open subfunctor -/
+/-! # The open of an open subfunctor -/
 
-/-- The set of points of `X` whose residue-field point lies in a subfunctor `G` of the points
-functor of `X`. -/
+/-- The set of points of {lean}`X` whose residue-field point lies in a subfunctor {lean}`G` of the
+points functor of {lean}`X`. -/
 def residuePointSet (G : Subfunctor ((pointsFunctor R).obj X)) : Set X.left :=
   {x | residuePoint X x ∈ G.obj _}
 
@@ -248,8 +262,8 @@ theorem mem_residuePointSet_iff {G : Subfunctor ((pointsFunctor R).obj X)} {x : 
     x ∈ residuePointSet G ↔ residuePoint X x ∈ G.obj _ :=
   Iff.rfl
 
-/-- A point `x ∈ X(A)` lies in an open subfunctor `G` iff all its values `x(p)` lie in
-`residuePointSet G`. -/
+/-- A point $`x \in X(A)` lies in an open subfunctor {lean}`G` iff all its values $`x(p)` lie in
+{lean}`residuePointSet G`. -/
 theorem mem_iff_forall_mem_residuePointSet {G : Subfunctor ((pointsFunctor R).obj X)}
     (hG : IsOpenSubfunctor G) {A : CommAlgCat.{u} R}
     (x : ((pointsFunctor R).obj X).obj (op (op A))) :
@@ -258,8 +272,9 @@ theorem mem_iff_forall_mem_residuePointSet {G : Subfunctor ((pointsFunctor R).ob
   refine forall_congr' fun p ↦ ?_
   rw [mem_iff_residuePoint_mem hG, fieldPointImage_map_toPrimeResidueField, mem_residuePointSet_iff]
 
-/-- **The set cut out by an open subfunctor is open.** Its preimage in an affine chart `Spec B` of
-`X` is the complement of `V(I)`, for the ideal `I` cutting out the open subfunctor at the chart. -/
+/-- *The set cut out by an open subfunctor is open.* Its preimage in an affine chart
+$`\operatorname{Spec} B` of {lean}`X` is the complement of $`V(I)`, for the ideal $`I` cutting out
+the open subfunctor at the chart. -/
 theorem isOpen_residuePointSet {G : Subfunctor ((pointsFunctor R).obj X)}
     (hG : IsOpenSubfunctor G) : IsOpen (residuePointSet G) := by
   refine isOpen_iff_forall_mem_open.2 fun x hx ↦ ?_
@@ -284,7 +299,7 @@ theorem isOpen_residuePointSet {G : Subfunctor ((pointsFunctor R).obj X)}
   rw [hpre]
   exact (PrimeSpectrum.isClosed_zeroLocus _).isOpen_compl
 
-/-- The open of `X` cut out by an open subfunctor of its points functor. -/
+/-- The open of {lean}`X` cut out by an open subfunctor of its points functor. -/
 def _root_.TauCeti.FunctorOfPoints.IsOpenSubfunctor.opens
     {G : Subfunctor ((pointsFunctor R).obj X)} (hG : IsOpenSubfunctor G) : X.left.Opens :=
   ⟨residuePointSet G, isOpen_residuePointSet hG⟩
@@ -303,7 +318,7 @@ theorem openPoints_opens {G : Subfunctor ((pointsFunctor R).obj X)} (hG : IsOpen
   rw [mem_openPoints_iff_forall, mem_iff_forall_mem_residuePointSet hG]
   simp only [IsOpenSubfunctor.mem_opens_iff, mem_residuePointSet_iff]
 
-/-- The open cut out by `openPoints X U` is `U` itself. -/
+/-- The open cut out by {lean}`openPoints X U` is {lean}`U` itself. -/
 @[simp]
 theorem opens_openPoints (U : X.left.Opens) :
     (isOpenSubfunctor_openPoints U).opens = U :=
@@ -311,9 +326,9 @@ theorem opens_openPoints (U : X.left.Opens) :
     (IsOpenSubfunctor.mem_opens_iff _).trans (residuePoint_mem_openPoints_iff U x)
 
 variable (X) in
-/-- **Opens are open subfunctors.** The opens `U` of an LRS-scheme `X` over `Spec R` correspond
-to the open subfunctors of its points functor, by `U ↦ (x ↦ x lands in U)`, as an order
-isomorphism. -/
+/-- *Opens are open subfunctors.* The opens $`U` of an LRS-scheme {lean}`X` over
+$`\operatorname{Spec} R` correspond to the open subfunctors of its points functor, by
+$`U \mapsto (x \mapsto x \text{ lands in } U)`, as an order isomorphism. -/
 noncomputable def opensEquivOpenSubfunctor :
     X.left.Opens ≃o {G : Subfunctor ((pointsFunctor R).obj X) // IsOpenSubfunctor G} where
   toFun U := ⟨openPoints X U, isOpenSubfunctor_openPoints U⟩
@@ -333,9 +348,9 @@ theorem opensEquivOpenSubfunctor_symm_apply
     (opensEquivOpenSubfunctor X).symm G = G.property.opens :=
   (rfl)
 
-/-! ### The affine case -/
+/-! # The affine case -/
 
-/-- The open of `Spec A` complementary to the zero locus of an ideal `I`. -/
+/-- The open of $`\operatorname{Spec} A` complementary to the zero locus of an ideal {lean}`I`. -/
 def zeroLocusComplOpens (A : CommAlgCat.{u} R) (I : Ideal A) :
     ((algSpec (CommRingCat.of R)).obj (op A)).left.Opens :=
   ⟨(PrimeSpectrum.zeroLocus (I : Set A))ᶜ, (PrimeSpectrum.isClosed_zeroLocus _).isOpen_compl⟩
@@ -345,9 +360,9 @@ theorem mem_zeroLocusComplOpens_iff (A : CommAlgCat.{u} R) (I : Ideal A) (p : Pr
     p ∈ zeroLocusComplOpens A I ↔ ¬ (I : Set A) ⊆ p.asIdeal :=
   Iff.rfl
 
-/-- **Affine opens.** Under the identification of the points of `Spec A` with the functor
-represented by `A`, the points landing in the complement of `V(I)` form the native affine open
-subfunctor `D(I)`. -/
+/-- *Affine opens.* Under the identification of the points of $`\operatorname{Spec} A` with the
+functor represented by {lean}`A`, the points landing in the complement of $`V(I)` form the native
+affine open subfunctor $`D(I)`. -/
 theorem openSubfunctor_eq_preimage_openPoints (A : CommAlgCat.{u} R) (I : Ideal A) :
     openSubfunctor A I = (openPoints _ (zeroLocusComplOpens A I)).preimage
       ((pointsFunctorAlgSpecIso R).inv.app (op A)) := by
@@ -371,10 +386,11 @@ theorem openSubfunctor_eq_preimage_openPoints (A : CommAlgCat.{u} R) (I : Ideal 
   -- sides only up to unfolding, so `mem_zeroLocusComplOpens_iff` is applied by `exact`.
   exact (mem_zeroLocusComplOpens_iff A I _).symm
 
-/-! ### Open immersions -/
+/-! # Open immersions -/
 
 variable (X) in
-/-- The open `U` of `X`, as an LRS-scheme over `Spec R`, with its inclusion into `X`. -/
+/-- The open {lean}`U` of {lean}`X`, as an LRS-scheme over $`\operatorname{Spec} R`, with its
+inclusion into {lean}`X`. -/
 noncomputable abbrev openOverι (U : X.left.Opens) : Over.mk (U.ι ≫ X.hom) ⟶ X :=
   Over.homMk U.ι
 
@@ -384,7 +400,8 @@ instance (U : X.left.Opens) : IsOpenImmersion (openOverι X U).left :=
 instance (U : X.left.Opens) : Mono (openOverι X U) :=
   (Over.forget _).mono_of_mono_map (inferInstanceAs (Mono U.ι))
 
-/-- A morphism `f : Y ⟶ X` all of whose points land in an open `U` factors on points through `U`. -/
+/-- A morphism $`f : Y \longrightarrow X` all of whose points land in an open {lean}`U` factors on
+points through {lean}`U`. -/
 private noncomputable def pointsLiftToOpen {Y : Over (Spec (CommRingCat.of R))} (f : Y ⟶ X)
     (U : X.left.Opens) (h : ∀ (A : (CommAlgCat.{u} R)ᵒᵖᵒᵖ) (y : ((pointsFunctor R).obj Y).obj A),
       Set.range (y ≫ f).left ⊆ Set.range (openOverι X U).left) :
@@ -410,8 +427,8 @@ private theorem pointsLiftToOpen_app_comp {Y : Over (Spec (CommRingCat.of R))} (
     (pointsLiftToOpen f U h).app A y ≫ openOverι X U = y ≫ f :=
   overHomEquivOfIsOpenImmersion_symm_comp _ _
 
-/-- If the points of `f : Y ⟶ X` factor bijectively through an open `U`, then `f` is an open
-immersion. -/
+/-- If the points of $`f : Y \longrightarrow X` factor bijectively through an open {lean}`U`, then
+{lean}`f` is an open immersion. -/
 private theorem isOpenImmersion_of_isIso_pointsLiftToOpen {Y : Over (Spec (CommRingCat.of R))}
     (f : Y ⟶ X) (U : X.left.Opens) (h) [IsIso (pointsLiftToOpen f U h)] :
     IsOpenImmersion f.left := by
@@ -428,9 +445,9 @@ private theorem isOpenImmersion_of_isIso_pointsLiftToOpen {Y : Over (Spec (CommR
   rw [← hm]
   exact inferInstanceAs (IsOpenImmersion (m.left ≫ U.ι))
 
-/-- **Open immersions in terms of points.** A morphism `f : Y ⟶ X` of LRS-schemes over `Spec R` is
-an open immersion iff its map of points functors is, up to isomorphism of its source, the
-inclusion of an open subfunctor. -/
+/-- *Open immersions in terms of points.* A morphism $`f : Y \longrightarrow X` of LRS-schemes over
+$`\operatorname{Spec} R` is an open immersion iff its map of points functors is, up to isomorphism
+of its source, the inclusion of an open subfunctor. -/
 theorem isOpenImmersion_iff_pointsFunctor {Y : Over (Spec (CommRingCat.of R))} (f : Y ⟶ X) :
     IsOpenImmersion f.left ↔
       ∃ G : Subfunctor ((pointsFunctor R).obj X), IsOpenSubfunctor G ∧
@@ -480,10 +497,10 @@ theorem isOpenImmersion_iff_pointsFunctor {Y : Over (Spec (CommRingCat.of R))} (
         rw [hpt, Iso.inv_hom_id_app_apply, Subfunctor.ι_app, TypeCat.ofHom_apply]
     exact isOpenImmersion_of_isIso_pointsLiftToOpen f U hmem
 
-/-! ### Open covers -/
+/-! # Open covers -/
 
-/-- If a family of opens `U i` covers `X`, the corresponding open subfunctors are Zariski-jointly
-surjective. -/
+/-- If a family of opens $`U(i)` covers {lean}`X`, the corresponding open subfunctors are
+Zariski-jointly surjective. -/
 theorem jointlySurjectiveZariski_openPoints_of_iSup_eq_top {ι : Type*} {U : ι → X.left.Opens}
     (hU : iSup U = ⊤) : JointlySurjectiveZariski fun i ↦ openPoints X (U i) := by
   rw [jointlySurjectiveZariski_iff]
@@ -512,8 +529,8 @@ theorem jointlySurjectiveZariski_openPoints_of_iSup_eq_top {ι : Type*} {U : ι 
     exact q.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hq
       (IsLocalization.Away.algebraMap_isUnit (s.equivFin.symm k : A)))
 
-/-- If the open subfunctors of a family of opens `U i` are Zariski-jointly surjective, the `U i`
-cover `X`. -/
+/-- If the open subfunctors of a family of opens $`U(i)` are Zariski-jointly surjective, the $`U(i)`
+cover {lean}`X`. -/
 theorem iSup_eq_top_of_jointlySurjectiveZariski_openPoints {ι : Type*} {U : ι → X.left.Opens}
     (h : JointlySurjectiveZariski fun i ↦ openPoints X (U i)) : iSup U = ⊤ := by
   rw [jointlySurjectiveZariski_iff] at h
@@ -541,9 +558,9 @@ theorem iSup_eq_top_of_jointlySurjectiveZariski_openPoints {ι : Type*} {U : ι 
   convert hq using 1
   exact (Scheme.fromSpecResidueField_apply x _).symm
 
-/-- **Open covers in terms of points.** A family of opens `U i` covers `X` iff the corresponding
-open subfunctors are Zariski-jointly surjective: every point `x ∈ X(A)` lands in some `U i` after
-restriction to each member of a principal localization cover of `A`. -/
+/-- *Open covers in terms of points.* A family of opens $`U(i)` covers {lean}`X` iff the
+corresponding open subfunctors are Zariski-jointly surjective: every point $`x \in X(A)` lands in
+some $`U(i)` after restriction to each member of a principal localization cover of $`A`. -/
 theorem iSup_eq_top_iff_jointlySurjectiveZariski {ι : Type*} (U : ι → X.left.Opens) :
     iSup U = ⊤ ↔ JointlySurjectiveZariski fun i ↦ openPoints X (U i) :=
   ⟨jointlySurjectiveZariski_openPoints_of_iSup_eq_top,

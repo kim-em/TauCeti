@@ -9,31 +9,43 @@ public import Mathlib.Algebra.Category.ModuleCat.Colimits
 public import Mathlib.CategoryTheory.Adjunction.Limits
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.Preadditive
 import Mathlib.Algebra.Category.ModuleCat.Biproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Colimits of modules over a functor
 
-Colimits of modules over a presheaf `F` on the algebraic affine site are computed pointwise: the
-value of the colimit at a point `x ∈ F(A)` is the colimit of the values at `x`. Its base change
-isomorphisms come from the fact that extension of scalars, a left adjoint, preserves colimits.
-In particular `Module F` has cokernels computed pointwise, a zero object and finite biproducts.
-Kernels are not pointwise, since extension of scalars is not left exact.
+Colimits of modules over a presheaf $`F` on the algebraic affine site are computed pointwise: the
+value of the colimit at a point $`x \in F(A)` is the colimit of the values at $`x`. Its base change
+isomorphisms come from the fact that extension of scalars, a left adjoint, preserves colimits. In
+particular {forward_lean}`Module F` has cokernels computed pointwise, a zero object and finite
+biproducts. Kernels are not pointwise, since extension of scalars is not left exact.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.Module.colimitObj K`: the pointwise colimit of a diagram `K`, with
-  its cocone `colimitCocone K` and `isColimitColimitCocone K`.
-* `TauCeti.FunctorOfPoints.Module.hasColimitsOfShape`: `Module F` has colimits of every shape
-  for which the module categories have colimits, and evaluation at each point preserves them
-  (`preservesColimitsOfShape_evalAt`). In particular `Module F` has small colimits, cokernels,
-  a zero object and finite biproducts (`hasColimitsOfSize`, `hasFiniteColimits`,
-  `hasZeroObject`, `hasFiniteBiproducts`, `hasBinaryBiproducts`), and evaluation at each point
-  preserves binary biproducts (`preservesBinaryBiproducts_evalAt`).
-* `TauCeti.FunctorOfPoints.Module.biprodObjLinearEquiv`,
-  `TauCeti.FunctorOfPoints.Module.biproductObjLinearEquiv`: the value of a binary or finite
+* {forward_lean (ns := TauCeti.FunctorOfPoints.Module)}`colimitObj K`: the pointwise colimit of a
+  diagram $`K`, with its cocone
+  {forward_lean (ns := TauCeti.FunctorOfPoints.Module)}`colimitCocone K` and
+  {forward_lean (ns := TauCeti.FunctorOfPoints.Module)}`isColimitColimitCocone K`.
+* {forward}`TauCeti.FunctorOfPoints.Module.hasColimitsOfShape`: {forward_lean}`Module F` has
+  colimits of every shape for which the module categories have colimits, and evaluation at each
+  point preserves them
+  ({forward (full := TauCeti.FunctorOfPoints.Module.preservesColimitsOfShape_evalAt)}`preservesColimitsOfShape_evalAt`).
+  In particular {forward_lean}`Module F` has small colimits, cokernels, a zero object and finite
+  biproducts
+  ({forward (full := TauCeti.FunctorOfPoints.Module.hasColimitsOfSize)}`hasColimitsOfSize`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.hasFiniteColimits)}`hasFiniteColimits`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.hasZeroObject)}`hasZeroObject`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.hasFiniteBiproducts)}`hasFiniteBiproducts`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.hasBinaryBiproducts)}`hasBinaryBiproducts`), and
+  evaluation at each point preserves binary biproducts
+  ({forward (full := TauCeti.FunctorOfPoints.Module.preservesBinaryBiproducts_evalAt)}`preservesBinaryBiproducts_evalAt`).
+* {forward}`TauCeti.FunctorOfPoints.Module.biprodObjLinearEquiv`,
+  {forward}`TauCeti.FunctorOfPoints.Module.biproductObjLinearEquiv`: the value of a binary or finite
   biproduct at a point is the product of the values.
-* `TauCeti.FunctorOfPoints.Module.epi_iff_surjective`: epimorphisms of modules over `F` are the
-  morphisms that are surjective at every point.
+* {forward}`TauCeti.FunctorOfPoints.Module.epi_iff_surjective`: epimorphisms of modules over $`F`
+  are the morphisms that are surjective at every point.
 -/
 
 public section
@@ -53,8 +65,8 @@ variable {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
 variable {J : Type*} [Category* J] (K : J ⥤ Module F)
   [∀ A : CommAlgCat.{u} R, HasColimitsOfShape J (ModuleCat.{u} A)]
 
-/-- Base change of the diagram of values of `K` at `x` along `φ` is the diagram of values at
-`F(φ) x`. -/
+/-- Base change of the diagram of values of {lean}`K` at {lean}`x` along {lean}`φ` is the diagram of
+values at $`F(\varphi) x`. -/
 noncomputable def diagramBaseChange {A B : CommAlgCat.{u} R} (φ : A ⟶ B)
     (x : F.obj (op (op A))) :
     (K ⋙ evalAt x) ⋙ ModuleCat.extendScalars (φ.hom : A →+* B) ≅ K ⋙ evalAt (F.map φ.op.op x) :=
@@ -88,7 +100,7 @@ lemma map_ι_colimitBaseChange_hom {A B : CommAlgCat.{u} R} (φ : A ⟶ B)
   simp only [colimitBaseChange, Iso.trans_hom, ι_preservesColimitIso_hom_assoc,
     HasColimit.ι_isoOfNatIso_hom, diagramBaseChange_hom_app, Functor.comp_obj, evalAt_obj]
 
-/-- The pointwise colimit of a diagram of modules over `F`. -/
+/-- The pointwise colimit of a diagram of modules over {lean}`F`. -/
 @[expose, simps obj baseChange, implicit_reducible]
 noncomputable def colimitObj : Module F where
   obj x := colimit (K ⋙ evalAt x)
@@ -127,7 +139,7 @@ noncomputable def colimitObj : Module F where
     -- The two sides differ only in writing `(evalAt x).obj (K.obj j)` for `(K.obj j).obj x`.
     rfl
 
-/-- The cocone of a diagram of modules over `F` with vertex its pointwise colimit. -/
+/-- The cocone of a diagram of modules over {lean}`F` with vertex its pointwise colimit. -/
 -- The body is exposed: the components of its legs, `colimit.ι`, can only be stated after
 -- unfolding the vertex `(colimitCocone K).pt` to `colimitObj K`.
 @[expose, simps]
@@ -165,7 +177,7 @@ noncomputable def isColimitColimitCocone : IsColimit (colimitCocone K) where
 instance hasColimitsOfShape : HasColimitsOfShape J (Module F) where
   has_colimit K := ⟨⟨⟨_, isColimitColimitCocone K⟩⟩⟩
 
-/-- Evaluation at a point preserves the colimits of modules over `F`: they are pointwise. -/
+/-- Evaluation at a point preserves the colimits of modules over {lean}`F`: they are pointwise. -/
 instance preservesColimitsOfShape_evalAt {A : CommAlgCat.{u} R} (x : F.obj (op (op A))) :
     PreservesColimitsOfShape J (evalAt (F := F) x) where
   preservesColimit {K} :=
@@ -199,8 +211,8 @@ instance preservesBinaryBiproducts_evalAt {A : CommAlgCat.{u} R} (x : F.obj (op 
     PreservesBinaryBiproducts (evalAt (F := F) x) :=
   preservesBinaryBiproducts_of_preservesBinaryCoproducts _
 
-/-- Epimorphisms of modules over `F` are the morphisms that are surjective at every point, since
-cokernels of modules over `F` are computed pointwise. -/
+/-- Epimorphisms of modules over {lean}`F` are the morphisms that are surjective at every point,
+since cokernels of modules over {lean}`F` are computed pointwise. -/
 theorem epi_iff_surjective {M N : Module F} (f : M ⟶ N) :
     Epi f ↔ ∀ {A : CommAlgCat.{u} R} (x : F.obj (op (op A))), Function.Surjective (f.app x) := by
   refine ⟨fun _ {_} x ↦ (ModuleCat.epi_iff_surjective _).mp
@@ -212,7 +224,8 @@ section Biprod
 
 variable {M N : Module F} {A : CommAlgCat.{u} R} (x : F.obj (op (op A)))
 
-/-- The value of the biproduct `M ⊞ N` at a point is the product of the values of `M` and `N`. -/
+/-- The value of the biproduct {lean}`M ⊞ N` at a point is the product of the values of {lean}`M`
+and {lean}`N`. -/
 noncomputable def biprodObjLinearEquiv : (M.obj x × N.obj x) ≃ₗ[A] (M ⊞ N).obj x :=
   ((evalAt x).mapBiprod M N ≪≫ ModuleCat.biprodIsoProd _ _).toLinearEquiv.symm
 
@@ -246,7 +259,8 @@ section Biproduct
 
 variable {ι : Type} [Finite ι] (M : ι → Module F) {A : CommAlgCat.{u} R} (x : F.obj (op (op A)))
 
-/-- The value of a finite biproduct `⨁ M` at a point is the product of the values of the `M i`. -/
+/-- The value of a finite biproduct $`\bigoplus M` at a point is the product of the values of the
+$`M(i)`. -/
 noncomputable def biproductObjLinearEquiv : (∀ i, (M i).obj x) ≃ₗ[A] (⨁ M).obj x :=
   ((evalAt x).mapBiproduct M ≪≫ ModuleCat.biproductIsoPi _).toLinearEquiv.symm
 

@@ -6,58 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Grassmannian.Points
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the Grassmannian scheme
 
-Let `R → R'` be a map of commutative rings, `M` an `R`-module, `M'` an `R'`-module and
-`f : M →ₗ[R] M'` an `R`-linear map exhibiting `M'` as the base change of `M` to `R'`
-(`hf : IsBaseChange R' f`), and let `k` be a natural number. This file constructs the morphism of
-Grassmannian schemes `hf.grassmannianSchemeHom k : G(k, M') ⟶ G(k, M)` over
-`Spec R' ⟶ Spec R` and proves that it exhibits `G(k, M')` as the fibre product
-`Spec R' ×_{Spec R} G(k, M)` (`IsBaseChange.isPullback_grassmannianSchemeHom`): the formation of
-the Grassmannian scheme commutes with base change. These morphisms compose
-(`IsBaseChange.grassmannianSchemeHom_comp`).
+Let $`R \to R'` be a map of commutative rings, $`M` an $`R`-module, $`M'` an $`R'`-module and
+$`f \colon M \to M'` an $`R`-linear map exhibiting $`M'` as the base change of $`M` to $`R'`
+(`hf : IsBaseChange R' f`), and let $`k` be a natural number. This file constructs the morphism of
+Grassmannian schemes {forward}`IsBaseChange.grassmannianSchemeHom` of $`hf` and $`k`, a morphism
+$`G(k, M') \longrightarrow G(k, M)` over
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R` and proves that it exhibits
+$`G(k, M')` as the fibre product $`\operatorname{Spec} R' \times_{\operatorname{Spec} R} G(k, M)`
+({forward}`IsBaseChange.isPullback_grassmannianSchemeHom`): the formation of the Grassmannian scheme
+commutes with base change. These morphisms compose
+({forward}`IsBaseChange.grassmannianSchemeHom_comp`).
 
-Both schemes represent the same functor on affine schemes over `Spec R'`. For an `R'`-algebra
-`A`, a morphism `Spec A ⟶ G(k, M')` over `Spec R'` is a point of `G(k, A ⊗[R'] M'; A)`
-(`Module.Grassmannian.schemeHomEquiv`), and the isomorphism `A ⊗[R'] M' ≃ A ⊗[R] M` sending
-`a ⊗ f m` to `a ⊗ m` (`IsBaseChange.cancelBaseChange`) identifies these points with the points of
-`G(k, A ⊗[R] M; A)` (`IsBaseChange.grassmannianEquiv`), that is, with the morphisms
-`Spec A ⟶ G(k, M)` over `Spec R`. This identification is natural in `A`, so it is composition with
-a unique morphism of schemes (`Module.Grassmannian.homOfPoints`), and the square formed
-with the structure morphisms is a pullback square because it is one on affine points
-(`AlgebraicGeometry.Scheme.isPullback_of_forall_spec`).
+Both schemes represent the same functor on affine schemes over $`\operatorname{Spec} R'`. For an
+$`R'`-algebra $`A`, a morphism $`\operatorname{Spec} A \longrightarrow G(k, M')` over
+$`\operatorname{Spec} R'` is a point of $`G(k, A \otimes_{R'} M'; A)`
+({name}`Module.Grassmannian.schemeHomEquiv`), and the isomorphism
+$`A \otimes_{R'} M' \simeq A \otimes_{R} M` sending $`a \otimes f m` to $`a \otimes m`
+({name}`IsBaseChange.cancelBaseChange`) identifies these points with the points of
+$`G(k, A \otimes_{R} M; A)` ({name}`IsBaseChange.grassmannianEquiv`), that is, with the morphisms
+$`\operatorname{Spec} A \longrightarrow G(k, M)` over $`\operatorname{Spec} R`. This identification
+is natural in $`A`, so it is composition with a unique morphism of schemes
+({name}`Module.Grassmannian.homOfPoints`), and the square formed with the structure morphisms is a
+pullback square because it is one on affine points
+({name}`AlgebraicGeometry.Scheme.isPullback_of_forall_spec`).
 
-`Module.Grassmannian.baseChangeHom R R' M k : G(k, R' ⊗[R] M) ⟶ G(k, M)` is the case of the
-tensor product `M' = R' ⊗[R] M` with `f m = 1 ⊗ m`. For instance, over a basic open
-`Spec R[1/f] ⊆ Spec R` it identifies the restriction of `G(k, M)` with `G(k, R[1/f] ⊗[R] M)`.
-The general form serves modules `M'` which are base changes without being tensor products by
-construction: for affine opens `V ≤ U` of a scheme `X` and a quasi-coherent `𝒪_X`-module `E`,
-restriction induces an isomorphism `Γ(X, V) ⊗[Γ(X, U)] Γ(E, U) ≃ₗ[Γ(X, V)] Γ(E, V)`, but the two
-modules are not definitionally identified
-(`TauCeti.AlgebraicGeometry.Grassmannian.Relative.Basic`).
+{forward}`Module.Grassmannian.baseChangeHom` applied to $`R`, $`R'`, $`M` and $`k`, a morphism
+$`G(k, R' \otimes_{R} M) \longrightarrow G(k, M)`, is the case of the tensor product
+$`M' = R' \otimes_{R} M` with $`f m = 1 \otimes m`. For instance, over a basic open
+$`\operatorname{Spec} R[1/f] \subseteq \operatorname{Spec} R` it identifies the restriction of
+$`G(k, M)` with $`G(k, R[1/f] \otimes_{R} M)`. The general form serves modules $`M'` which are base
+changes without being tensor products by construction: for affine opens $`V \le U` of a scheme $`X`
+and a quasi-coherent $`\mathcal{O}_X`-module $`E`, restriction induces an isomorphism
+$`\Gamma(X, V) \otimes_{\Gamma(X, U)} \Gamma(E, U) \simeq \Gamma(E, V)` of $`\Gamma(X, V)`-modules,
+but the two modules are not definitionally identified
+({module -checked}`TauCeti.AlgebraicGeometry.Grassmannian.Relative.Basic`).
 
 ## Main definitions
 
-* `IsBaseChange.grassmannianSchemeHom hf k`: the morphism `G(k, M') ⟶ G(k, M)`.
-* `Module.Grassmannian.baseChangeHom R R' M k`: the projection `G(k, R' ⊗[R] M) ⟶ G(k, M)`.
+* {forward}`IsBaseChange.grassmannianSchemeHom` applied to $`hf` and $`k`: the morphism
+  $`G(k, M') \longrightarrow G(k, M)`.
+* {forward}`Module.Grassmannian.baseChangeHom` applied to $`R`, $`R'`, $`M` and $`k`: the projection
+  $`G(k, R' \otimes_{R} M) \longrightarrow G(k, M)`.
 
 ## Main results
 
-* `IsBaseChange.toSchemeHom_comp_grassmannianSchemeHom`: the morphism on points.
-* `IsBaseChange.isPullback_grassmannianSchemeHom`: **base change**; `G(k, M')` is the fibre
-  product of `G(k, M)` and `Spec R'` over `Spec R`.
-* `IsBaseChange.isIso_grassmannianSchemeHom`: along a bijective `algebraMap R R'`, the morphism
-  `G(k, M') ⟶ G(k, M)` is an isomorphism.
-* `IsBaseChange.grassmannianSchemeHom_comp`: the morphisms for two successive base changes
+* {forward}`IsBaseChange.toSchemeHom_comp_grassmannianSchemeHom`: the morphism on points.
+* {forward}`IsBaseChange.isPullback_grassmannianSchemeHom`: *base change*; $`G(k, M')` is the fibre
+  product of $`G(k, M)` and $`\operatorname{Spec} R'` over $`\operatorname{Spec} R`.
+* {forward}`IsBaseChange.isIso_grassmannianSchemeHom`: along a bijective {name}`algebraMap` from
+  $`R` to $`R'`, the morphism $`G(k, M') \longrightarrow G(k, M)` is an isomorphism.
+* {forward}`IsBaseChange.grassmannianSchemeHom_comp`: the morphisms for two successive base changes
   compose to the morphism for the composite base change.
-* `Module.Grassmannian.toSchemeHom_comp_baseChangeHom` and
-  `Module.Grassmannian.isPullback_baseChangeHom`: the same for `baseChangeHom`.
+* {forward}`Module.Grassmannian.toSchemeHom_comp_baseChangeHom` and
+  {forward}`Module.Grassmannian.isPullback_baseChangeHom`: the same for
+  {forward (full := Module.Grassmannian.baseChangeHom)}`baseChangeHom`.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R), for the Grassmannian
   functor.
 -/
@@ -78,9 +91,10 @@ section Scheme
 
 variable (k : ℕ)
 
-/-- The morphism `Spec A ⟶ G(k, M)` over `Spec R` classifying the image in `G(k, A ⊗[R] M; A)` of
-a point over an `R'`-algebra `A`. The algebra structure of `A` over `R` and the scalar tower are
-explicit arguments, so that `grassmannianPoints_congr` can compare different choices. -/
+/-- The morphism $`\operatorname{Spec} A \longrightarrow G(k, M)` over $`\operatorname{Spec} R`
+classifying the image in {lean}`G(k, A ⊗[R] M; A)` of a point over an {lean}`R'`-algebra {lean}`A`.
+The algebra structure of {lean}`A` over {lean}`R` and the scalar tower are explicit arguments, so
+that {forward}`IsBaseChange.grassmannianPoints_congr` can compare different choices. -/
 private noncomputable def grassmannianPoints (A : Type u) [CommRing A] [Algebra R' A]
     (_ : Algebra R A) (_ : IsScalarTower R R' A) (N : G(k, A ⊗[R'] M'; A)) :
     Spec (.of A) ⟶ scheme R M k :=
@@ -95,7 +109,7 @@ private lemma grassmannianPoints_congr (A : Type u) [CommRing A] [Algebra R' A]
   subst h
   rfl
 
-/-- `grassmannianPoints` with the algebra structure over `R` through `R'`. -/
+/-- {name}`grassmannianPoints` with the algebra structure over {lean}`R` through {lean}`R'`. -/
 private noncomputable def grassmannianPoints' (A : Type u) [CommRing A] [Algebra R' A]
     (N : G(k, A ⊗[R'] M'; A)) : Spec (.of A) ⟶ scheme R M k :=
   letI : Algebra R A := ((algebraMap R' A).comp (algebraMap R R')).toAlgebra
@@ -109,7 +123,7 @@ private lemma grassmannianPoints'_eq (A : Type u) [CommRing A] [Algebra R' A] [A
   grassmannianPoints_congr hf k A _ _ _ ‹_›
     (by rw [← IsScalarTower.algebraMap_eq R R' A, toAlgebra_algebraMap]) N
 
-/-- `grassmannianPoints'` is natural in the `R'`-algebra. -/
+/-- {name}`grassmannianPoints'` is natural in the {lean}`R'`-algebra. -/
 private lemma grassmannianPoints'_map (A B : Type u) [CommRing A] [Algebra R' A] [CommRing B]
     [Algebra R' B] (g : A →ₐ[R'] B) (N : G(k, A ⊗[R'] M'; A)) :
     grassmannianPoints' hf k B (map g N) =
@@ -124,32 +138,35 @@ private lemma grassmannianPoints'_map (A B : Type u) [CommRing A] [Algebra R' A]
 variable {A : Type u} [CommRing A] [Algebra R' A] [Algebra R A] [IsScalarTower R R' A]
 
 variable (k) in
-/-- **The Grassmannian along a base change of modules.** For a base change `f : M → M'` along
-`R → R'`, the morphism `G(k, M') ⟶ G(k, M)` which sends the point classifying `N` over an
-`R'`-algebra `A` to the point classifying its image under `A ⊗[R'] M' ≃ A ⊗[R] M`
-(`IsBaseChange.toSchemeHom_comp_grassmannianSchemeHom`). Together with the structure morphism
-of `G(k, M')`, it exhibits `G(k, M')` as the base change of `G(k, M)` to `Spec R'`
-(`IsBaseChange.isPullback_grassmannianSchemeHom`). -/
+/-- *The Grassmannian along a base change of modules.* For a base change $`f : M \to M'` along
+$`R \to R'`, the morphism $`G(k, M') \longrightarrow G(k, M)` which sends the point classifying $`N`
+over an {lean}`R'`-algebra $`A` to the point classifying its image under
+$`A \otimes_{R'} M' \simeq A \otimes_{R} M`
+({forward}`IsBaseChange.toSchemeHom_comp_grassmannianSchemeHom`). Together with the structure
+morphism of $`G(k, M')`, it exhibits $`G(k, M')` as the base change of $`G(k, M)` to
+$`\operatorname{Spec} R'` ({forward}`IsBaseChange.isPullback_grassmannianSchemeHom`). -/
 noncomputable def grassmannianSchemeHom : scheme R' M' k ⟶ scheme R M k :=
   homOfPoints (grassmannianPoints' hf k) (grassmannianPoints'_map hf)
 
 variable (k) in
-/-- `grassmannianSchemeHom` depends on the base change map only through its value: two equal maps
-give the same morphism, whichever proofs of the base change property are used. -/
+/-- {name}`grassmannianSchemeHom` depends on the base change map only through its value: two equal
+maps give the same morphism, whichever proofs of the base change property are used. -/
 theorem grassmannianSchemeHom_congr {f' : M →ₗ[R] M'} (hf' : IsBaseChange R' f') (h : f = f') :
     grassmannianSchemeHom hf k = grassmannianSchemeHom hf' k := by
   subst h
   rfl
 
-/-- **`grassmannianSchemeHom` on points.** The morphism classifying `N` over an `R'`-algebra `A`,
-composed with `grassmannianSchemeHom`, classifies the image of `N` in `G(k, A ⊗[R] M; A)`. -/
+/-- *{name}`grassmannianSchemeHom` on points.* The morphism classifying {lean}`N` over an
+{lean}`R'`-algebra {lean}`A`, composed with {name}`grassmannianSchemeHom`, classifies the image of
+{lean}`N` in {lean}`G(k, A ⊗[R] M; A)`. -/
 @[reassoc (attr := simp)]
 theorem toSchemeHom_comp_grassmannianSchemeHom (N : G(k, A ⊗[R'] M'; A)) :
     toSchemeHom N ≫ grassmannianSchemeHom hf k = toSchemeHom (hf.grassmannianEquiv A N) :=
   (toSchemeHom_comp_homOfPoints _ _ N).trans (grassmannianPoints'_eq hf A N)
 
 variable (k) in
-/-- `grassmannianSchemeHom` lies over `Spec R' ⟶ Spec R`. -/
+/-- {name}`grassmannianSchemeHom` lies over
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem grassmannianSchemeHom_toSpec :
     grassmannianSchemeHom hf k ≫ toSpec R M k =
@@ -164,10 +181,11 @@ theorem grassmannianSchemeHom_toSpec :
       ← IsScalarTower.algebraMap_eq]
 
 variable (k) in
-/-- **Base change of the Grassmannian scheme along a base change of modules.** For a base change
-`f : M → M'` along `R → R'`, the Grassmannian `G(k, M')` over `Spec R'` is the fibre product of
-`G(k, M) ⟶ Spec R` and `Spec R' ⟶ Spec R`, with projections `grassmannianSchemeHom` and the
-structure morphism. -/
+/-- *Base change of the Grassmannian scheme along a base change of modules.* For a base change
+$`f : M \to M'` along $`R \to R'`, the Grassmannian $`G(k, M')` over $`\operatorname{Spec} R'` is
+the fibre product of $`G(k, M) \longrightarrow \operatorname{Spec} R` and
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`, with projections
+{name}`grassmannianSchemeHom` and the structure morphism. -/
 theorem isPullback_grassmannianSchemeHom :
     IsPullback (grassmannianSchemeHom hf k) (toSpec R' M' k) (toSpec R M k)
       (Spec.map (CommRingCat.ofHom (algebraMap R R'))) := by
@@ -189,8 +207,9 @@ theorem isPullback_grassmannianSchemeHom :
   rw [← toSchemeHom_injective hc₁, Equiv.symm_apply_apply]
 
 variable (k) in
-/-- Along a bijective `algebraMap R R'`, the morphism `G(k, M') ⟶ G(k, M)` is an isomorphism: it is
-the base change of `G(k, M)` along the isomorphism `Spec R' ⟶ Spec R`. -/
+/-- Along a bijective {lean}`algebraMap R R'`, the morphism $`G(k, M') \longrightarrow G(k, M)` is
+an isomorphism: it is the base change of $`G(k, M)` along the isomorphism
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`. -/
 theorem isIso_grassmannianSchemeHom (h : Function.Bijective (algebraMap R R')) :
     IsIso (grassmannianSchemeHom hf k) := by
   have : IsIso (CommRingCat.ofHom (algebraMap R R')) :=
@@ -204,9 +223,10 @@ variable {R'' M'' : Type u} [CommRing R''] [Algebra R' R''] [Algebra R R'']
   [IsScalarTower R' R'' M''] [IsScalarTower R R'' M''] [IsScalarTower R R' M''] {g : M' →ₗ[R'] M''}
   (hg : IsBaseChange R'' g)
 
-/-- **Composition of `grassmannianSchemeHom`.** For base changes `f : M → M'` along `R → R'` and
-`g : M' → M''` along `R' → R''`, the composite of the morphisms `G(k, M'') ⟶ G(k, M')` and
-`G(k, M') ⟶ G(k, M)` is the morphism of the composite base change `g ∘ f` along `R → R''`. -/
+/-- *Composition of {name}`grassmannianSchemeHom`.* For base changes $`f : M \to M'` along
+$`R \to R'` and $`g : M' \to M''` along $`R' \to R''`, the composite of the morphisms
+$`G(k, M'') \longrightarrow G(k, M')` and $`G(k, M') \longrightarrow G(k, M)` is the morphism of the
+composite base change $`g \circ f` along $`R \to R''`. -/
 theorem grassmannianSchemeHom_comp :
     grassmannianSchemeHom hg k ≫ grassmannianSchemeHom hf k =
       grassmannianSchemeHom (hf.comp hg) k := by
@@ -248,18 +268,20 @@ namespace Module.Grassmannian
 variable (R R' : Type u) [CommRing R] [CommRing R'] [Algebra R R'] (M : Type u) [AddCommGroup M]
   [Module R M] (k : ℕ)
 
-/-- **The projection from the Grassmannian of a base change.** For an `R`-algebra `R'`, the
-morphism `G(k, R' ⊗[R] M) ⟶ G(k, M)` which sends the point classifying `N` over an `R'`-algebra
-`A` to the point classifying its image under `A ⊗[R'] (R' ⊗[R] M) ≃ A ⊗[R] M`
-(`Module.Grassmannian.toSchemeHom_comp_baseChangeHom`): the morphism
-`IsBaseChange.grassmannianSchemeHom` of the base change `m ↦ 1 ⊗ m`. Together with the structure
-morphism of `G(k, R' ⊗[R] M)`, it exhibits `G(k, R' ⊗[R] M)` as the base change of `G(k, M)` to
-`Spec R'` (`Module.Grassmannian.isPullback_baseChangeHom`). -/
+/-- *The projection from the Grassmannian of a base change.* For an {lean}`R`-algebra {lean}`R'`,
+the morphism $`G(k, R' \otimes_{R} M) \longrightarrow G(k, M)` which sends the point classifying
+$`N` over an {lean}`R'`-algebra $`A` to the point classifying its image under
+$`A \otimes_{R'} (R' \otimes_{R} M) \simeq A \otimes_{R} M`
+({forward}`Module.Grassmannian.toSchemeHom_comp_baseChangeHom`): the morphism
+{name}`IsBaseChange.grassmannianSchemeHom` of the base change $`m \mapsto 1 \otimes m`. Together
+with the structure morphism of $`G(k, R' \otimes_{R} M)`, it exhibits $`G(k, R' \otimes_{R} M)` as
+the base change of $`G(k, M)` to $`\operatorname{Spec} R'`
+({forward}`Module.Grassmannian.isPullback_baseChangeHom`). -/
 noncomputable def baseChangeHom : scheme R' (R' ⊗[R] M) k ⟶ scheme R M k :=
   (TensorProduct.isBaseChange R M R').grassmannianSchemeHom k
 
-/-- `baseChangeHom` is `IsBaseChange.grassmannianSchemeHom` for the base change `m ↦ 1 ⊗ m`, so
-the results about the latter apply to it. -/
+/-- {name}`baseChangeHom` is {name}`IsBaseChange.grassmannianSchemeHom` for the base change
+$`m \mapsto 1 \otimes m`, so the results about the latter apply to it. -/
 theorem baseChangeHom_eq_grassmannianSchemeHom :
     baseChangeHom R R' M k = (TensorProduct.isBaseChange R M R').grassmannianSchemeHom k :=
   (rfl)
@@ -268,8 +290,9 @@ variable {R R' M k}
 
 variable {A : Type u} [CommRing A] [Algebra R' A] [Algebra R A] [IsScalarTower R R' A]
 
-/-- **`baseChangeHom` on points.** The morphism classifying `N` over an `R'`-algebra `A`, composed
-with `baseChangeHom`, classifies the image of `N` in `G(k, A ⊗[R] M; A)`. -/
+/-- *{name}`baseChangeHom` on points.* The morphism classifying {lean}`N` over an {lean}`R'`-algebra
+{lean}`A`, composed with {name}`baseChangeHom`, classifies the image of {lean}`N` in
+{lean}`G(k, A ⊗[R] M; A)`. -/
 @[reassoc (attr := simp)]
 theorem toSchemeHom_comp_baseChangeHom (N : G(k, A ⊗[R'] (R' ⊗[R] M); A)) :
     toSchemeHom N ≫ baseChangeHom R R' M k = toSchemeHom (baseChangeEquiv R' N) := by
@@ -277,7 +300,8 @@ theorem toSchemeHom_comp_baseChangeHom (N : G(k, A ⊗[R'] (R' ⊗[R] M); A)) :
     baseChangeEquiv_eq_grassmannianEquiv]
 
 variable (R R' M k) in
-/-- `baseChangeHom` lies over `Spec R' ⟶ Spec R`. -/
+/-- {name}`baseChangeHom` lies over $`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`.
+-/
 @[reassoc (attr := simp)]
 theorem baseChangeHom_toSpec :
     baseChangeHom R R' M k ≫ toSpec R M k =
@@ -285,9 +309,11 @@ theorem baseChangeHom_toSpec :
   IsBaseChange.grassmannianSchemeHom_toSpec _ k
 
 variable (R R' M k) in
-/-- **Base change of the Grassmannian scheme.** For an `R`-algebra `R'`, the Grassmannian
-`G(k, R' ⊗[R] M)` over `Spec R'` is the fibre product of `G(k, M) ⟶ Spec R` and
-`Spec R' ⟶ Spec R`, with projections `baseChangeHom` and the structure morphism. -/
+/-- *Base change of the Grassmannian scheme.* For an {lean}`R`-algebra {lean}`R'`, the Grassmannian
+$`G(k, R' \otimes_{R} M)` over $`\operatorname{Spec} R'` is the fibre product of
+$`G(k, M) \longrightarrow \operatorname{Spec} R` and
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`, with projections
+{name}`baseChangeHom` and the structure morphism. -/
 theorem isPullback_baseChangeHom :
     IsPullback (baseChangeHom R R' M k) (toSpec R' (R' ⊗[R] M) k) (toSpec R M k)
       (Spec.map (CommRingCat.ofHom (algebraMap R R'))) :=

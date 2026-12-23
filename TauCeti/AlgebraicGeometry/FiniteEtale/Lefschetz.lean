@@ -24,80 +24,87 @@ import TauCeti.RingTheory.LocalRing.Quotient
 import TauCeti.RingTheory.Regular.Pair
 import TauCeti.RingTheory.RingHom.Quotient
 import TauCeti.RingTheory.TensorProduct.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending finite étale covers from a henselian section
 
-Let `A → A'` be a homomorphism of local rings such that the closed point is the only point of
-`Spec A'` over the closed point of `Spec A`, so that the punctured spectrum `U'` of `A'` maps to
-the punctured spectrum `U` of `A`. Restricting a finite étale scheme over `Spec A` to `U` and then
-pulling back to `U'` agrees with pulling back to `Spec A'` and then restricting to `U'`
-(`TauCeti.IsLocalRing.restrictPuncturedCompPullbackIso`).
+Let $`A \to A'` be a homomorphism of local rings such that the closed point is the only point of
+$`\operatorname{Spec} A'` over the closed point of $`\operatorname{Spec} A`, so that the punctured
+spectrum $`U'` of $`A'` maps to the punctured spectrum $`U` of $`A`. Restricting a finite étale
+scheme over $`\operatorname{Spec} A` to $`U` and then pulling back to $`U'` agrees with pulling back
+to $`\operatorname{Spec} A'` and then restricting to $`U'`
+({name}`TauCeti.IsLocalRing.restrictPuncturedCompPullbackIso`).
 
-Suppose every finite étale scheme over `Spec A'` comes from `Spec A`, and pullback of finite étale
-covers from `U` to `U'` is fully faithful. Then a finite étale cover `V` of `U` extends across the
-closed point of `Spec A` as soon as its pullback to `U'` extends across the closed point of
-`Spec A'`. Indeed, if `Y'` over `Spec A'` extends the pullback of `V`, choose `Y` over `Spec A`
-whose pullback is `Y'`; the restriction of `Y` to `U` and `V` have isomorphic pullbacks to `U'`,
-so they are isomorphic.
+Suppose every finite étale scheme over $`\operatorname{Spec} A'` comes from
+$`\operatorname{Spec} A`, and pullback of finite étale covers from $`U` to $`U'` is fully faithful.
+Then a finite étale cover $`V` of $`U` extends across the closed point of $`\operatorname{Spec} A`
+as soon as its pullback to $`U'` extends across the closed point of $`\operatorname{Spec} A'`.
+Indeed, if $`Y'` over $`\operatorname{Spec} A'` extends the pullback of $`V`, choose $`Y` over
+$`\operatorname{Spec} A` whose pullback is $`Y'`; the restriction of $`Y` to $`U` and $`V` have
+isomorphic pullbacks to $`U'`, so they are isomorphic.
 
-The main case is the quotient `A' = A ⧸ I` by an ideal for which `(A, I)` is a henselian pair,
-where every finite étale scheme over `Spec (A ⧸ I)` lifts
-(`TauCeti.FiniteEtaleScheme.essSurj_pullback_quotient`). For `I = (f)` this is the reduction, in
-the proof of the local Lefschetz extension theorem (Stacks, Lemma 58.20.7 (0BLM)), of the
-extension of a cover `V` whose restriction to the hypersurface section extends, to the full
-faithfulness of restriction to the punctured spectrum of `A ⧸ (f)` (Stacks, Lemma 58.19.7 (0BLJ),
-for depth at least three). The same argument shows that purity (`TauCeti.IsLocalRing.PurityHolds`)
-passes from `A ⧸ I` to `A` under the full faithfulness hypothesis; for a henselian pair `(A, (f))`
-this is the shape of the inductive step in the proof of purity for regular local rings (Stacks,
-Lemma 58.21.3 (0BMA)).
+The main case is the quotient $`A' = A / I` by an ideal for which $`(A, I)` is a henselian pair,
+where every finite étale scheme over $`\operatorname{Spec} (A / I)` lifts
+({name}`TauCeti.FiniteEtaleScheme.essSurj_pullback_quotient`). For $`I = (f)` this is the reduction,
+in the proof of the local Lefschetz extension theorem (Stacks, Lemma 58.20.7 (0BLM)), of the
+extension of a cover $`V` whose restriction to the hypersurface section extends, to the full
+faithfulness of restriction to the punctured spectrum of $`A / (f)` (Stacks, Lemma 58.19.7 (0BLJ),
+for depth at least three). The same argument shows that purity
+({name}`TauCeti.IsLocalRing.PurityHolds`) passes from $`A / I` to $`A` under the full faithfulness
+hypothesis; for a henselian pair $`(A, (f))` this is the shape of the inductive step in the proof of
+purity for regular local rings (Stacks, Lemma 58.21.3 (0BMA)).
 
-The general statements, for any such `A → A'`, are
-`TauCeti.IsLocalRing.extends_iff_extends_pullback` and
-`TauCeti.IsLocalRing.purityHolds_of_purityHolds_of_fullyFaithful`, and the restriction to the
-punctured spectrum of `A ⧸ I` is `TauCeti.IsLocalRing.restrictPuncturedQuotient`; this file
+The general statements, for any such $`A \to A'`, are
+{name}`TauCeti.IsLocalRing.extends_iff_extends_pullback` and
+{name}`TauCeti.IsLocalRing.purityHolds_of_purityHolds_of_fullyFaithful`, and the restriction to the
+punctured spectrum of $`A / I` is {name}`TauCeti.IsLocalRing.restrictPuncturedQuotient`; this file
 specialises them to henselian pairs.
 
-When `A` is Noetherian of depth at least three and complete along an `A`-regular element `f` of
-its maximal ideal, the extension holds with no full faithfulness hypothesis. Lift the extension
-over `Spec (A ⧸ (f))` along the henselian pair `(A, (f))` to the spectrum of a finite étale
-`A`-algebra `R`. The isomorphism over the punctured spectrum of `A ⧸ (f)` between the
-restrictions of `Spec R` and `V` amounts to an `A`-algebra map from the ring `C` of sections of
-`V` to `R ⧸ f R`: `V` is the restriction of `Spec C`
-(`TauCeti.IsLocalRing.isPullback_puncturedSpectrum_toSpecΓ`), and
-`R ⧸ f R` is recovered from its sections over that punctured spectrum, `A ⧸ (f)` having depth at
-least two. Choosing `a, b` with `f, a, b` weakly regular, `C_a` and `C_b` are formally étale over
-`A`, so this map lifts uniquely to `C → R` by
-`Ideal.existsUnique_lift_of_isAdicComplete`. The lift is a morphism over the punctured spectrum
-of `A` restricting to the given isomorphism, hence an isomorphism, as restriction reflects
-isomorphisms in depth at least two. Purity therefore passes from `A ⧸ (f)` to `A`.
+When $`A` is Noetherian of depth at least three and complete along an $`A`-regular element $`f` of
+its maximal ideal, the extension holds with no full faithfulness hypothesis. Lift the extension over
+$`\operatorname{Spec} (A / (f))` along the henselian pair $`(A, (f))` to the spectrum of a finite
+étale $`A`-algebra $`R`. The isomorphism over the punctured spectrum of $`A / (f)` between the
+restrictions of $`\operatorname{Spec} R` and $`V` amounts to an $`A`-algebra map from the ring $`C`
+of sections of $`V` to $`R / f R`: $`V` is the restriction of $`\operatorname{Spec} C`
+({name}`TauCeti.IsLocalRing.isPullback_puncturedSpectrum_toSpecΓ`), and $`R / f R` is recovered from
+its sections over that punctured spectrum, $`A / (f)` having depth at least two. Choosing $`a, b`
+with $`f, a, b` weakly regular, $`C_a` and $`C_b` are formally étale over $`A`, so this map lifts
+uniquely to $`C \to R` by {name}`Ideal.existsUnique_lift_of_isAdicComplete`. The lift is a morphism
+over the punctured spectrum of $`A` restricting to the given isomorphism, hence an isomorphism, as
+restriction reflects isomorphisms in depth at least two. Purity therefore passes from $`A / (f)` to
+$`A`.
 
-Completeness along `f` can then be dropped. For `A` Noetherian, a finite étale cover of the
+Completeness along $`f` can then be dropped. For $`A` Noetherian, a finite étale cover of the
 punctured spectrum extends exactly when its base change to the punctured spectrum of the
-`𝔪`-adic completion `Â` extends (`TauCeti.IsLocalRing.extends_iff_completion_extends`). The
-completion is flat over `A`, so it again has depth at least three and `f` stays regular on it,
-and it is complete along `f`. Pulling the extension over `Spec (A ⧸ (f))` back to
-`Spec (Â ⧸ (f))`, through the square of local rings `A → A ⧸ (f) → Â ⧸ (f)` and
-`A → Â → Â ⧸ (f)` (`TauCeti.IsLocalRing.pullbackPuncturedComp`), the complete case applies to
-`Â`.
+$`\mathfrak{m}`-adic completion {forward_lean}`Â` extends
+({name}`TauCeti.IsLocalRing.extends_iff_completion_extends`). The completion is flat over $`A`, so
+it again has depth at least three and $`f` stays regular on it, and it is complete along $`f`.
+Pulling the extension over $`\operatorname{Spec} (A / (f))` back to
+$`\operatorname{Spec} (\hat{A} / (f))`, through the square of local rings
+$`A \to A / (f) \to \hat{A} / (f)` and $`A \to \hat{A} \to \hat{A} / (f)`
+({name}`TauCeti.IsLocalRing.pullbackPuncturedComp`), the complete case applies to {forward_lean}`Â`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.extends_iff_extends_quotient`: for a henselian pair `(A, I)` such that
-  restriction from `U` to the punctured spectrum of `A ⧸ I` is fully faithful, a finite étale
-  cover of `U` extends to `Spec A` if and only if its restriction to the punctured spectrum of
-  `A ⧸ I` extends to `Spec (A ⧸ I)`.
-* `TauCeti.IsLocalRing.purityHolds_of_purityHolds_quotient`: for a henselian pair `(A, I)` such
-  that restriction from `U` to the punctured spectrum of `A ⧸ I` is fully faithful, purity for
-  `A ⧸ I` implies purity for `A`.
-* `TauCeti.IsLocalRing.extends_of_extends_quotient_of_isAdicComplete`: for `A` of depth at least
-  three, complete along an `A`-regular element `f` of its maximal ideal, a finite étale cover of
-  `U` extends to `Spec A` once its restriction to the punctured spectrum of `A ⧸ (f)` extends.
-* `TauCeti.IsLocalRing.extends_of_extends_quotient_span_singleton`: the local Lefschetz extension
-  theorem, for `A` Noetherian local of depth at least three and `f` an `A`-regular element of its
-  maximal ideal, with no completeness hypothesis.
-* `TauCeti.IsLocalRing.purityHolds_of_purityHolds_quotient_span_singleton`: for such `A` and `f`,
-  purity for `A ⧸ (f)` implies purity for `A`.
+* {forward}`TauCeti.IsLocalRing.extends_iff_extends_quotient`: for a henselian pair $`(A, I)` such
+  that restriction from $`U` to the punctured spectrum of $`A / I` is fully faithful, a finite étale
+  cover of $`U` extends to $`\operatorname{Spec} A` if and only if its restriction to the punctured
+  spectrum of $`A / I` extends to $`\operatorname{Spec} (A / I)`.
+* {forward}`TauCeti.IsLocalRing.purityHolds_of_purityHolds_quotient`: for a henselian pair $`(A, I)`
+  such that restriction from $`U` to the punctured spectrum of $`A / I` is fully faithful, purity
+  for $`A / I` implies purity for $`A`.
+* {forward}`TauCeti.IsLocalRing.extends_of_extends_quotient_of_isAdicComplete`: for $`A` of depth at
+  least three, complete along an $`A`-regular element $`f` of its maximal ideal, a finite étale
+  cover of $`U` extends to $`\operatorname{Spec} A` once its restriction to the punctured spectrum
+  of $`A / (f)` extends.
+* {forward}`TauCeti.IsLocalRing.extends_of_extends_quotient_span_singleton`: the local Lefschetz
+  extension theorem, for $`A` Noetherian local of depth at least three and $`f` an $`A`-regular
+  element of its maximal ideal, with no completeness hypothesis.
+* {forward}`TauCeti.IsLocalRing.purityHolds_of_purityHolds_quotient_span_singleton`: for such $`A`
+  and $`f`, purity for $`A / (f)` implies purity for $`A`.
 
 ## References
 
@@ -109,12 +116,16 @@ and it is complete along `f`. Pulling the extension over `Spec (A ⧸ (f))` back
   faithfulness of restriction to the punctured spectrum of a hypersurface section.
 * The complete case follows the route of T. Dupuy, T. Tucker and Z. Wang,
   [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0),
-  `lean/Pcf/Stacks/Purity/HypersurfaceLiftingComplete.lean`: lifting maps from the sections of the
-  cover through the formal étale lifting of `TauCeti.RingTheory.Etale.HartogsLifting`, in place of
-  Stacks' full faithfulness of restriction to the hypersurface section.
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0),
+  [lean/Pcf/Stacks/Purity/HypersurfaceLiftingComplete.lean][HypersurfaceLiftingComplete]: lifting
+  maps from the sections of the cover through the formal étale lifting of
+  {module}`TauCeti.RingTheory.Etale.HartogsLifting`, in place of Stacks' full faithfulness of
+  restriction to the hypersurface section.
 * [The Stacks Project, Lemma 15.13.2](https://stacks.math.columbia.edu/tag/09ZL), finite étale
   algebras over a henselian pair.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[HypersurfaceLiftingComplete]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/HypersurfaceLiftingComplete.lean
 -/
 
 public section
@@ -134,8 +145,8 @@ section Quotient
 variable {A : Type u} [CommRing A] [IsLocalRing A] (I : Ideal A) [IsLocalRing (A ⧸ I)]
   [HenselianRing A I]
 
-/-- `TauCeti.FiniteEtaleScheme.essSurj_pullback_quotient`, stated for `algebraMap A (A ⧸ I)`,
-which is `Ideal.Quotient.mk I`. -/
+/-- {name}`TauCeti.FiniteEtaleScheme.essSurj_pullback_quotient`, stated for
+{lean}`algebraMap A (A ⧸ I)`, which is {lean}`Ideal.Quotient.mk I`. -/
 local instance : (FiniteEtaleScheme.pullback
     (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I))))).EssSurj := by
   rw [Ideal.Quotient.algebraMap_eq]
@@ -143,12 +154,13 @@ local instance : (FiniteEtaleScheme.pullback
 
 variable [(restrictPuncturedQuotient I).Full] [(restrictPuncturedQuotient I).Faithful]
 
-/-- **Extension from a henselian section.** Let `(A, I)` be a henselian pair with `A` local, and
-suppose restriction of finite étale covers from the punctured spectrum of `A` to that of `A ⧸ I`
-is fully faithful. Then a finite étale cover of the punctured spectrum of `A` extends across the
-closed point if and only if its restriction to the punctured spectrum of `A ⧸ I` extends across
-the closed point of `Spec (A ⧸ I)`. For `I = (f)`, full faithfulness is Stacks, Lemma 58.19.7
-(0BLJ), and the statement is then Stacks, Lemma 58.20.7 (0BLM) for henselian pairs. -/
+/-- *Extension from a henselian section.* Let $`(A, I)` be a henselian pair with {lean}`A` local,
+and suppose restriction of finite étale covers from the punctured spectrum of {lean}`A` to that of
+$`A / I` is fully faithful. Then a finite étale cover of the punctured spectrum of {lean}`A` extends
+across the closed point if and only if its restriction to the punctured spectrum of $`A / I` extends
+across the closed point of $`\operatorname{Spec} (A / I)`. For $`I = (f)`, full faithfulness is
+Stacks, Lemma 58.19.7 (0BLJ), and the statement is then Stacks, Lemma 58.20.7 (0BLM) for henselian
+pairs. -/
 theorem extends_iff_extends_quotient (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
     (∃ Y : FiniteEtaleScheme (Spec (.of A)), Nonempty ((restrictPunctured A).obj Y ≅ V)) ↔
       ∃ Y₀ : FiniteEtaleScheme (Spec (.of (A ⧸ I))),
@@ -156,9 +168,9 @@ theorem extends_iff_extends_quotient (V : FiniteEtaleScheme (puncturedSpectrum A
           (restrictPuncturedQuotient I).obj V) :=
   extends_iff_extends_pullback _ V
 
-/-- **Purity from a henselian section.** Let `(A, I)` be a henselian pair with `A` local, and
-suppose restriction of finite étale covers from the punctured spectrum of `A` to that of `A ⧸ I`
-is fully faithful. If purity holds for `A ⧸ I`, then purity holds for `A`. -/
+/-- *Purity from a henselian section.* Let $`(A, I)` be a henselian pair with {lean}`A` local, and
+suppose restriction of finite étale covers from the punctured spectrum of {lean}`A` to that of
+$`A / I` is fully faithful. If purity holds for $`A / I`, then purity holds for {lean}`A`. -/
 theorem purityHolds_of_purityHolds_quotient (hI : PurityHolds (A ⧸ I)) : PurityHolds A :=
   purityHolds_of_purityHolds_of_fullyFaithful _ hI
 
@@ -172,16 +184,16 @@ section Lifting
 
 variable (I : Ideal A) [IsLocalRing (A ⧸ I)]
 
-/-- The inclusion of the punctured spectrum of `A ⧸ I` into that of `A`. -/
+/-- The inclusion of the punctured spectrum of $`A / I` into that of {lean}`A`. -/
 private noncomputable abbrev ι₀ :
     (puncturedSpectrum (A ⧸ I)).toScheme ⟶ (puncturedSpectrum A).toScheme :=
   (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ I)))).resLE
     (puncturedSpectrum A) (puncturedSpectrum (A ⧸ I))
     (preimage_puncturedSpectrum (radical_map_maximalIdeal_quotient I)).ge
 
-/-- Let `R` be a flat `A`-algebra. The restriction of `Spec R` to the punctured spectrum of
-`A ⧸ I` maps to `Spec (R ⧸ I R)` by a morphism inducing an isomorphism on global functions, when
-`A ⧸ I` has depth at least two. -/
+/-- Let {lean}`R` be a flat {lean}`A`-algebra. The restriction of $`\operatorname{Spec} R` to the
+punctured spectrum of $`A / I` maps to $`\operatorname{Spec}(R / I(R))` by a morphism inducing an
+isomorphism on global functions, when $`A / I` has depth at least two. -/
 private lemma exists_isIso_appTop_quotient
     (hdepth : 2 ≤ depth (ModuleCat.of (A ⧸ I) (A ⧸ I)))
     (R : Type u) [CommRing R] [Algebra A R] [Module.Flat A R] :
@@ -223,8 +235,9 @@ private lemma exists_isIso_appTop_quotient
     Flat.SpecMap_iff.mpr (RingHom.flat_algebraMap_iff.mpr inferInstance)
   exact ⟨j, TauCeti.AlgebraicGeometry.isIso_appTop_of_isPullback_of_flat hsq.flip, hj₁⟩
 
-/-- For an `A`-algebra `R` and a scheme `V` over the punctured spectrum of `A`: every `A`-algebra
-map from the sections of `V` to `R ⧸ I R` lifts to an `A`-algebra map to `R`. -/
+/-- For an {lean}`A`-algebra {lean}`R` and a scheme {lean}`V` over the punctured spectrum of
+{lean}`A`: every {lean}`A`-algebra map from the sections of {lean}`V` to $`R / I R` lifts to an
+{lean}`A`-algebra map to {lean}`R`. -/
 private def LiftsSections (R : Type u) [CommRing R] [Algebra A R] {V : Scheme.{u}}
     (v : V ⟶ (puncturedSpectrum A).toScheme) : Prop :=
   ∀ ψ : Γ(V, ⊤) ⟶ CommRingCat.of (R ⧸ I.map (algebraMap A R)),
@@ -235,10 +248,11 @@ private def LiftsSections (R : Type u) [CommRing R] [Algebra A R] {V : Scheme.{u
       (Scheme.ΓSpecIso (.of A)).inv ≫ (v ≫ (puncturedSpectrum A).ι).appTop ≫ φ =
         CommRingCat.ofHom (algebraMap A R)
 
-/-- Let `R` be a flat `A`-algebra and `V` affine over the punctured spectrum of `A`. Suppose that
-every `A`-algebra map from the sections of `V` to `R ⧸ I R` lifts to `R`. Then every morphism over
-the punctured spectrum of `A ⧸ I` from the restriction of `Spec R` to that of `V` is the
-restriction of a morphism over the punctured spectrum of `A`. -/
+/-- Let {lean}`R` be a flat {lean}`A`-algebra and {lean}`V` affine over the punctured spectrum of
+{lean}`A`. Suppose that every {lean}`A`-algebra map from the sections of {lean}`V` to $`R / I R`
+lifts to {lean}`R`. Then every morphism over the punctured spectrum of $`A / I` from the restriction
+of $`\operatorname{Spec} R` to that of {lean}`V` is the restriction of a morphism over the punctured
+spectrum of {lean}`A`. -/
 private lemma exists_lift_of_lift (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (hdepth₀ : 2 ≤ depth (ModuleCat.of (A ⧸ I) (A ⧸ I)))
     (R : Type u) [CommRing R] [Algebra A R] [Module.Flat A R]
@@ -279,9 +293,9 @@ private lemma exists_lift_of_lift (hdepth : 2 ≤ depth (ModuleCat.of A A))
   · rw [Category.assoc, hV.lift_snd, ← Category.assoc, ← hjR, Category.assoc, ← Spec.map_comp,
       hφ, hψ, Category.assoc]
 
-/-- `exists_lift_of_lift` for finite étale schemes: under the same lifting hypothesis, a morphism
-from the restriction of `Spec R` to that of `V`, over the punctured spectrum of `A ⧸ I`, is the
-restriction of a morphism over the punctured spectrum of `A`. -/
+/-- {name}`exists_lift_of_lift` for finite étale schemes: under the same lifting hypothesis, a
+morphism from the restriction of $`\operatorname{Spec} R` to that of {lean}`V`, over the punctured
+spectrum of $`A / I`, is the restriction of a morphism over the punctured spectrum of {lean}`A`. -/
 private lemma exists_map_eq_of_lift (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (hdepth₀ : 2 ≤ depth (ModuleCat.of (A ⧸ I) (A ⧸ I)))
     (R : Type u) [CommRing R] [Algebra A R] [Module.Finite A R] [Algebra.Etale A R]
@@ -299,9 +313,10 @@ private lemma exists_map_eq_of_lift (hdepth : 2 ≤ depth (ModuleCat.of A A))
   · exact (pullback.lift_fst _ _ _).trans hg
   · exact (pullback.lift_snd _ _ _).trans (Over.w g₀.hom).symm
 
-/-- The lifting hypothesis of `exists_map_eq_of_lift` for `I = (f)`, when `A` is `f`-adically
-complete and `f, a, b` is a weakly regular sequence in the maximal ideal: maps from the sections
-of a finite étale cover of the punctured spectrum to `R ⧸ f R` lift to `R`, for `R` finite flat. -/
+/-- The lifting hypothesis of {name}`exists_map_eq_of_lift` for $`I = (f)`, when {lean}`A` is
+{lean}`f`-adically complete and $`f, a, b` is a weakly regular sequence in the maximal ideal: maps
+from the sections of a finite étale cover of the punctured spectrum to $`R / f R` lift to {lean}`R`,
+for {lean}`R` finite flat. -/
 private lemma exists_lift_sections_of_isAdicComplete (hdepth : 2 ≤ depth (ModuleCat.of A A))
     {f a b : A} (hf : f ∈ maximalIdeal A) (ha : a ∈ maximalIdeal A) (hb : b ∈ maximalIdeal A)
     (hfab : IsWeaklyRegular A [f, a, b]) [IsAdicComplete (Ideal.span {f}) A]
@@ -342,19 +357,21 @@ end Lifting
 
 variable {f : A} [IsLocalRing (A ⧸ Ideal.span {f})]
 
-/-- The pullback of finite étale schemes along `Spec (A ⧸ (f)) ⟶ Spec A` is essentially surjective
-when `A` is `f`-adically complete, by `TauCeti.FiniteEtaleScheme.essSurj_pullback_quotient`. -/
+/-- The pullback of finite étale schemes along
+$`\operatorname{Spec} (A / (f)) \longrightarrow \operatorname{Spec} A` is essentially surjective
+when {lean}`A` is {lean}`f`-adically complete, by
+{name}`TauCeti.FiniteEtaleScheme.essSurj_pullback_quotient`. -/
 local instance [IsAdicComplete (Ideal.span {f}) A] : (FiniteEtaleScheme.pullback
     (Spec.map (CommRingCat.ofHom (algebraMap A (A ⧸ Ideal.span {f}))))).EssSurj := by
   have := IsAdicComplete.henselianRing A (Ideal.span {f})
   rw [Ideal.Quotient.algebraMap_eq]
   infer_instance
 
-/-- **Local Lefschetz extension for a complete local ring.** Let `A` be a Noetherian local ring of
-depth at least three, complete along an `A`-regular element `f` of its maximal ideal. A finite
-étale cover of the punctured spectrum of `A` extends across the closed point as soon as its
-restriction to the punctured spectrum of `A ⧸ (f)` extends across the closed point of
-`Spec (A ⧸ (f))`. -/
+/-- *Local Lefschetz extension for a complete local ring.* Let {lean}`A` be a Noetherian local ring
+of depth at least three, complete along an {lean}`A`-regular element {lean}`f` of its maximal ideal.
+A finite étale cover of the punctured spectrum of {lean}`A` extends across the closed point as soon
+as its restriction to the punctured spectrum of $`A / (f)` extends across the closed point of
+$`\operatorname{Spec} (A / (f))`. -/
 @[stacks 0BLM "for `A` complete along a regular element `f`"]
 theorem extends_of_extends_quotient_of_isAdicComplete (hf : IsSMulRegular A f)
     [IsAdicComplete (Ideal.span {f}) A] (hdepth : 3 ≤ depth (ModuleCat.of A A))
@@ -410,10 +427,11 @@ section Hypersurface
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] {f : A}
   [IsLocalRing (A ⧸ Ideal.span {f})]
 
-/-- **Local Lefschetz extension.** Let `A` be a Noetherian local ring of depth at least three and
-`f` an `A`-regular element of its maximal ideal. A finite étale cover of the punctured spectrum of
-`A` extends across the closed point as soon as its restriction to the punctured spectrum of
-`A ⧸ (f)` extends across the closed point of `Spec (A ⧸ (f))`. -/
+/-- *Local Lefschetz extension.* Let {lean}`A` be a Noetherian local ring of depth at least three
+and {lean}`f` an {lean}`A`-regular element of its maximal ideal. A finite étale cover of the
+punctured spectrum of {lean}`A` extends across the closed point as soon as its restriction to the
+punctured spectrum of $`A / (f)` extends across the closed point of
+$`\operatorname{Spec} (A / (f))`. -/
 @[stacks 0BLM "for a regular element `f`"]
 theorem extends_of_extends_quotient_span_singleton (hf : IsSMulRegular A f)
     (hdepth : 3 ≤ depth (ModuleCat.of A A))
@@ -458,9 +476,9 @@ theorem extends_of_extends_quotient_span_singleton (hf : IsSMulRegular A f)
   obtain ⟨Y₀', ⟨e⟩⟩ := extends_pullbackPunctured_of_extends h₀ hV
   exact ⟨Y₀', ⟨e ≪≫ ((pullbackPuncturedComp hq h₀).symm ≪≫ pullbackPuncturedComp hÂ hq').app V⟩⟩
 
-/-- **Purity from a hypersurface section.** Let `A` be a Noetherian local ring of depth at least
-three and `f` an `A`-regular element of its maximal ideal. If purity holds for `A ⧸ (f)`, then it
-holds for `A`. -/
+/-- *Purity from a hypersurface section.* Let {lean}`A` be a Noetherian local ring of depth at least
+three and {lean}`f` an {lean}`A`-regular element of its maximal ideal. If purity holds for
+$`A / (f)`, then it holds for {lean}`A`. -/
 theorem purityHolds_of_purityHolds_quotient_span_singleton (hf : IsSMulRegular A f)
     (hdepth : 3 ≤ depth (ModuleCat.of A A)) (h : PurityHolds (A ⧸ Ideal.span {f})) :
     PurityHolds A :=

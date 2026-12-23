@@ -26,10 +26,9 @@ Tate's algorithm reads the reduction symbol of a minimal Weierstrass equation ov
 valuation ring $`R` with uniformiser $`\varpi` and perfect residue field $`k`. It alternates changes
 of variables over $`R` with divisibility tests, and stops as soon as one test succeeds. This file
 records the test at which the algorithm stops as a predicate on an integral equation,
-{forward_lean}`WeierstrassCurve.IsTateTerminal W ϖ s`, and proves that the algorithm terminates: every
-minimal
-equation is carried by a change of variables over $`R` to an equation on which one of the stopping
-tests succeeds.
+{forward_lean}`WeierstrassCurve.IsTateTerminal W ϖ s`, and proves that the algorithm terminates:
+every minimal equation is carried by a change of variables over $`R` to an equation on which one of
+the stopping tests succeeds.
 
 The stopping conditions are stated on the coefficients of $`W` without dividing by $`\varpi`. With
 the residue cubic $`P(T) = T^3 + (a_2/\varpi) T^2 + (a_4/\varpi^2) T + a_6/\varpi^3` of the Step 6

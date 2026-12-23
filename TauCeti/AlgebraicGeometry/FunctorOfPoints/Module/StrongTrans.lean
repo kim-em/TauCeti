@@ -13,43 +13,63 @@ public import TauCeti.CategoryTheory.Category.Cat
 public import TauCeti.CategoryTheory.Sites.Descent.Discrete
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.Basic
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over a functor as strong transformations
 
-Let `F : (CommAlgCat R)ᵒᵖᵒᵖ ⥤ Type u` be a presheaf on the algebraic affine site. Viewing each set
-of points `F(A)` as a discrete category makes `F` a pseudofunctor `Pseudofunctor.ofPresheaf F` on
-`(CommAlgCat R)ᵒᵖ` with values in `Cat`. A strong transformation from it to the module
-pseudofunctor `CommAlgCat.moduleFamily R` assigns an `A`-module to every point `x ∈ F(A)`, and its
-naturality isomorphisms along `φ : A ⟶ B` are isomorphisms `M_{F(φ) x} ≅ B ⊗_A M_x`, subject to
-the unit and composition coherence of strong transformations. These are exactly the data and
-conditions of a module over `F` (`TauCeti.FunctorOfPoints.Module`), with base change isomorphisms
-the inverses of the naturality isomorphisms, and morphisms of modules are the modifications.
+Let
+$`F : (\operatorname{CommAlgCat} R)^{\mathrm{op}\,\mathrm{op}} \longrightarrow \operatorname{Type} u`
+be a presheaf on the algebraic affine site. Viewing each set of points $`F(A)` as a discrete
+category makes $`F` a pseudofunctor
+{name (full := CategoryTheory.Pseudofunctor.ofPresheaf)}`Pseudofunctor.ofPresheaf` applied to $`F`
+on $`(\operatorname{CommAlgCat} R)^{\mathrm{op}}` with values in
+{name (full := CategoryTheory.Cat)}`Cat`. A strong transformation from it to the module
+pseudofunctor {name (full := TauCeti.CommAlgCat.moduleFamily)}`CommAlgCat.moduleFamily` applied to
+$`R` assigns an $`A`-module to every point $`x \in F(A)`, and
+its naturality isomorphisms along $`\varphi : A \longrightarrow B` are isomorphisms
+$`M_{F(\varphi)(x)} \cong B \otimes_A M_x`, subject to the unit and composition coherence of strong
+transformations. These are exactly the data and conditions of a module over $`F`
+({name}`TauCeti.FunctorOfPoints.Module`), with base change isomorphisms the inverses of the
+naturality isomorphisms, and morphisms of modules are the modifications.
 
 ## Main definitions
 
-* `TauCeti.FunctorOfPoints.Module.toStrongTrans`, `TauCeti.FunctorOfPoints.Module.ofStrongTrans`:
-  the strong transformation of a module and the module of a strong transformation.
-* `TauCeti.FunctorOfPoints.Module.moduleEquivStrongTrans`: the equivalence between `Module F` and
-  the category of strong transformations from `Pseudofunctor.ofPresheaf F` to
-  `CommAlgCat.moduleFamily R`.
+* {forward}`TauCeti.FunctorOfPoints.Module.toStrongTrans`,
+  {forward}`TauCeti.FunctorOfPoints.Module.ofStrongTrans`: the strong transformation of a module and
+  the module of a strong transformation.
+* {forward}`TauCeti.FunctorOfPoints.Module.moduleEquivStrongTrans`: the equivalence between
+  {forward_lean}`Module F` and the category of strong transformations from
+  {name (full := CategoryTheory.Pseudofunctor.ofPresheaf)}`Pseudofunctor.ofPresheaf` applied to $`F`
+  to {name (full := TauCeti.CommAlgCat.moduleFamily)}`CommAlgCat.moduleFamily` applied to $`R`.
 
 ## Implementation notes
 
-The module pseudofunctor takes values in `Cat.{u, u + 1}`, so the discrete pseudofunctor is
-`Pseudofunctor.ofPresheaf.{u + 1} F`, whose fibres are the discrete categories on `F(A)` with
-objects lifted to `Type (u + 1)`. Its fibres are discrete (`IsDiscrete`), so the component functors
-of a strong transformation out of it send every morphism to an `eqToHom`
-(`Functor.map_eq_eqToHom_of_isDiscrete`).
+The module pseudofunctor takes values in {name (full := CategoryTheory.Cat)}`Cat` at universe levels
+$`u, u + 1`, so the discrete pseudofunctor is
+{name (full := CategoryTheory.Pseudofunctor.ofPresheaf)}`Pseudofunctor.ofPresheaf` at universe level
+$`u + 1` applied to $`F`, whose fibres are the discrete categories on $`F(A)` with objects lifted to
+{forward_lean}`Type (u + 1)`. Its fibres are discrete ({name}`IsDiscrete`), so the component
+functors of a strong transformation out of it send every morphism to an
+{name (full := CategoryTheory.eqToHom)}`eqToHom`
+({name (full := CategoryTheory.Functor.map_eq_eqToHom_of_isDiscrete)}`Functor.map_eq_eqToHom_of_isDiscrete`).
 
-Mathlib's identity and composition isomorphisms of `CommRingCat.moduleCatExtendScalarsPseudofunctor`
-are `ModuleCat.extendScalarsId` and `ModuleCat.extendScalarsComp`, while the cocycle conditions of
-`Module F` use `ModuleCat.extendScalarsId'` and `ModuleCat.extendScalarsComp'` along the equalities
-`(𝟙 A).hom = RingHom.id A` and `(φ ≫ ψ).hom = ψ.hom.comp φ.hom`, which hold by `rfl`. The two
-forms are compared once for each direction (`Module.baseChange_inv_comp_extendScalarsId`,
-`Module.baseChange_inv_comp_extendScalarsComp` and the conditions of `Module.ofStrongTrans`). Their
-types agree only up to unfolding, so these comparisons use `erw` and close an `eqToHom` along an
-equality of definitionally equal objects.
+Mathlib's identity and composition isomorphisms of
+{name}`CommRingCat.moduleCatExtendScalarsPseudofunctor` are {name}`ModuleCat.extendScalarsId` and
+{name}`ModuleCat.extendScalarsComp`, while the cocycle conditions of {forward_lean}`Module F` use
+{name}`ModuleCat.extendScalarsId'` and {name}`ModuleCat.extendScalarsComp'` along the equalities
+{lean}`∀ (A : CommRingCat), (CategoryTheory.CategoryStruct.id A).hom = RingHom.id A` and the
+underlying ring homomorphism of $`\varphi \gg \psi` is the composite $`\psi \circ \varphi` of the
+underlying ring homomorphisms, which hold by {name}`rfl`. The two forms are compared once for each
+direction
+({forward (full := TauCeti.FunctorOfPoints.Module.baseChange_inv_comp_extendScalarsId)}`Module.baseChange_inv_comp_extendScalarsId`,
+{forward (full := TauCeti.FunctorOfPoints.Module.baseChange_inv_comp_extendScalarsComp)}`Module.baseChange_inv_comp_extendScalarsComp`
+and the conditions of
+{forward (full := TauCeti.FunctorOfPoints.Module.ofStrongTrans)}`Module.ofStrongTrans`). Their types
+agree only up to unfolding, so these comparisons use {tactic}`erw` and close an
+{name (full := CategoryTheory.eqToHom)}`eqToHom` along an equality of definitionally equal objects.
 -/
 
 public section
@@ -71,7 +91,7 @@ namespace Module
 variable {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
 
 /-- The unit condition of a module, in terms of the inverse of the base change isomorphism and
-Mathlib's unitor `ModuleCat.extendScalarsId`. -/
+Mathlib's unitor {name}`ModuleCat.extendScalarsId`. -/
 lemma baseChange_inv_comp_extendScalarsId (M : Module F) {A : CommAlgCat.{u} R}
     (x : F.obj (op (op A))) :
     (M.baseChange (𝟙 A) x).inv ≫ (ModuleCat.extendScalarsId A).hom.app (M.obj x) =
@@ -87,7 +107,7 @@ lemma baseChange_inv_comp_extendScalarsId (M : Module F) {A : CommAlgCat.{u} R}
   exact (Category.comp_id _).symm
 
 /-- The cocycle condition of a module, in terms of the inverses of the base change isomorphisms
-and Mathlib's compositor `ModuleCat.extendScalarsComp`. -/
+and Mathlib's compositor {name}`ModuleCat.extendScalarsComp`. -/
 lemma baseChange_inv_comp_extendScalarsComp (M : Module F) {A B C : CommAlgCat.{u} R}
     (φ : A ⟶ B) (ψ : B ⟶ C) (x : F.obj (op (op A))) :
     (M.baseChange (φ ≫ ψ) x).inv ≫
@@ -107,8 +127,8 @@ lemma baseChange_inv_comp_extendScalarsComp (M : Module F) {A B C : CommAlgCat.{
   -- The remaining `eqToHom` is along an equality of definitionally equal objects.
   exact (Category.comp_id _).symm
 
-/-- The component at `X` of the strong transformation of a module `M`: the functor on the
-discrete category of points of `F` at `X` sending `x` to `M_x`. -/
+/-- The component at {lean}`X` of the strong transformation of a module {lean}`M`: the functor on
+the discrete category of points of {lean}`F` at {lean}`X` sending $`x` to $`M_x`. -/
 -- The body is exposed so that the characterising lemmas below, and those of the definitions
 -- built from it, can state the values of its components.
 @[expose]
@@ -122,16 +142,16 @@ lemma strongTransApp_toFunctor_obj (M : Module F) (X : LocallyDiscrete ((CommAlg
     (M.strongTransApp X).toFunctor.obj x = M.obj x.down.as :=
   (rfl)
 
-/-- The naturality isomorphisms of the strong transformation of a module `M`: the inverses of
-the base change isomorphisms of `M`. -/
+/-- The naturality isomorphisms of the strong transformation of a module {lean}`M`: the inverses of
+the base change isomorphisms of {lean}`M`. -/
 noncomputable def strongTransNaturality (M : Module F)
     {X Y : LocallyDiscrete ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ} (f : X ⟶ Y) :
     (Pseudofunctor.ofPresheaf.{u + 1} F).map f ≫ M.strongTransApp Y ≅
       M.strongTransApp X ≫ (CommAlgCat.moduleFamily R).map f :=
   Cat.Hom.isoMk (IsDiscrete.natIso fun x ↦ (M.baseChange f.as.unop.unop x.down.as).symm)
 
-/-- The strong transformation from `Pseudofunctor.ofPresheaf F` to the module pseudofunctor given
-by a module over `F`; its naturality isomorphisms are the inverses of the base change
+/-- The strong transformation from {lean}`Pseudofunctor.ofPresheaf F` to the module pseudofunctor
+given by a module over {lean}`F`; its naturality isomorphisms are the inverses of the base change
 isomorphisms. -/
 -- The body is exposed so that the characterising lemmas below, and those of the definitions
 -- built from it, can state the values of its components.
@@ -161,8 +181,8 @@ lemma toStrongTrans_app (M : Module F) (X : LocallyDiscrete ((CommAlgCat.{u} R)�
     M.toStrongTrans.app X = M.strongTransApp X :=
   (rfl)
 
-/-- The naturality isomorphisms of `M.toStrongTrans` are the inverses of the base change
-isomorphisms of `M`. -/
+/-- The naturality isomorphisms of {lean}`M.toStrongTrans` are the inverses of the base change
+isomorphisms of {lean}`M`. -/
 @[simp]
 lemma toStrongTrans_naturality_hom_app (M : Module F)
     {X Y : LocallyDiscrete ((CommAlgCat.{u} R)ᵒᵖ)ᵒᵖ} (f : X ⟶ Y)
@@ -179,9 +199,10 @@ lemma toStrongTrans_naturality_inv_app (M : Module F)
       (M.baseChange f.as.unop.unop x.down.as).hom :=
   (rfl)
 
-/-- The module over `F` given by a strong transformation from `Pseudofunctor.ofPresheaf F` to the
-module pseudofunctor: its module at `x` is the value of the component functor at `x`, and its
-base change isomorphisms are the inverses of the naturality isomorphisms. -/
+/-- The module over {lean}`F` given by a strong transformation from
+{lean}`Pseudofunctor.ofPresheaf F` to the module pseudofunctor: its module at $`x` is the value of
+the component functor at $`x`, and its base change isomorphisms are the inverses of the naturality
+isomorphisms. -/
 -- The body is exposed so that the characterising lemmas below, and those of the definitions
 -- built from it, can state the values of its components.
 @[expose]
@@ -259,8 +280,8 @@ lemma toStrongTransMap_as_app_toNatTrans_app {M N : Module F} (f : M ⟶ N)
   (rfl)
 
 variable (F) in
-/-- Modules over `F` as strong transformations from `Pseudofunctor.ofPresheaf F` to the module
-pseudofunctor. -/
+/-- Modules over {lean}`F` as strong transformations from {lean}`Pseudofunctor.ofPresheaf F` to the
+module pseudofunctor. -/
 -- The body is exposed so that its object and morphism maps can be stated, for instance in the
 -- components of `strongTransUnitIso`.
 @[expose, simps]
@@ -292,7 +313,7 @@ lemma ofStrongTransMap_app {η θ : Pseudofunctor.ofPresheaf.{u + 1} F ⟶ CommA
   (rfl)
 
 variable (F) in
-/-- The functor from strong transformations to modules over `F`. -/
+/-- The functor from strong transformations to modules over {lean}`F`. -/
 -- The body is exposed for the same reason as that of `toStrongTransFunctor`.
 @[expose, simps]
 noncomputable def ofStrongTransFunctor :
@@ -327,8 +348,8 @@ noncomputable def strongTransCounitIso :
         (Category.comp_id _).trans (Category.id_comp _).symm)))
 
 variable (F) in
-/-- Modules over `F` are equivalent to strong transformations from `F`, viewed as a pseudofunctor
-to discrete categories, to the module pseudofunctor. -/
+/-- Modules over {lean}`F` are equivalent to strong transformations from {lean}`F`, viewed as a
+pseudofunctor to discrete categories, to the module pseudofunctor. -/
 noncomputable def moduleEquivStrongTrans :
     Module F ≌ (Pseudofunctor.ofPresheaf.{u + 1} F ⟶ CommAlgCat.moduleFamily R) :=
   .mk (toStrongTransFunctor F) (ofStrongTransFunctor F) (strongTransUnitIso F)

@@ -7,22 +7,24 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Groupoid
 
+set_option doc.verso true
+
 /-!
 # Composition in the affine Weierstrass groupoid
 
-The scheme of composable arrows is `Spec (ChangeRing ArrowRing)`. Its two projections
-form a fibre product of the target and source maps, not merely a parametrization on
-field-valued points. The coproduct of the Weierstrass Hopf algebroid therefore defines
-composition of scheme-valued arrows. This file proves its source, target, identity,
-inverse and associativity laws.
+The scheme of composable arrows is
+$`\operatorname{Spec}(\operatorname{ChangeRing}(\operatorname{ArrowRing}))`. Its two projections
+form a fibre product of the target and source maps, not merely a parametrization on field-valued
+points. The coproduct of the Weierstrass Hopf algebroid therefore defines composition of
+scheme-valued arrows. This file proves its source, target, identity, inverse and associativity laws.
 
-The first projection selects the first arrow. Thus a pair with changes `C₁, C₂`
-composes to the change `C₂ * C₁`, in the native left-action convention. All constructions
+The first projection selects the first arrow. Thus a pair with changes $`C_1, C_2`
+composes to the change $`C_2 \cdot C_1`, in the native left-action convention. All constructions
 retain arbitrary coefficient rings, including nilpotents and the zero ring.
 
 ## References
 
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, §3, for the
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, §3, for the
   Weierstrass groupoid and its Hopf algebroid.
 -/
 

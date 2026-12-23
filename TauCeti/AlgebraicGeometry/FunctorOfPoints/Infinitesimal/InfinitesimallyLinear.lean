@@ -10,41 +10,49 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.RingTheory.Finiteness.Prod
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Infinitesimal.Tangent.Space
 import Mathlib.Algebra.Group.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinitesimally linear functors and the module structure on tangent spaces
 
-For an `R`-algebra `A` and `A`-modules `M`, `N`, the trivial square-zero extensions (Mathlib's
-`TrivSqZeroExt`) form a pullback square of `R`-algebras
+For an $`R`-algebra $`A` and $`A`-modules $`M`, $`N`, the trivial square-zero extensions (Mathlib's
+{name}`TrivSqZeroExt`) form a pullback square of $`R`-algebras
 
-```text
+```
 A ⊕ (M × N) ⟶ A ⊕ N
      ↓            ↓
   A ⊕ M    ⟶     A.
 ```
 
-A presheaf `F` on the algebraic affine site is *infinitesimally linear*
-(`TauCeti.FunctorOfPoints.IsInfinitesimallyLinear F`) if it sends these squares to pullbacks
-whenever `M` and `N` are finite free `A`-modules. For such `F` and a point `x : F(A)`, the tangent
-space `tangentSpace F x` carries an intrinsic `A`-module structure: writing
-`A[ε₁, ε₂] = A ⊕ A²`, two tangent vectors `v`, `w` determine a unique point of `F(A[ε₁, ε₂])`
-restricting to `v` and `w`, and `v + w` is its image along `A[ε₁, ε₂] → A[ε]`, `εᵢ ↦ ε`; the
-scalar `a` acts along `A[ε] → A[ε]`, `ε ↦ aε`. Associativity of the addition uses the square
-with `M = A²` and `N = A`.
+A presheaf $`F` on the algebraic affine site is _infinitesimally linear_
+({forward}`TauCeti.FunctorOfPoints.IsInfinitesimallyLinear` of $`F`) if it sends these squares to
+pullbacks whenever $`M` and $`N` are finite free $`A`-modules. For such $`F` and a point
+$`x : F(A)`, the tangent space $`\operatorname{tangentSpace}(F, x)` carries an intrinsic $`A`-module
+structure: writing $`A[\varepsilon_1, \varepsilon_2] = A \oplus A^2`, two tangent vectors $`v`, $`w`
+determine a unique point of $`F(A[\varepsilon_1, \varepsilon_2])` restricting to $`v` and $`w`, and
+$`v + w` is its image along $`A[\varepsilon_1, \varepsilon_2] \to A[\varepsilon]`,
+$`\varepsilon_i \mapsto \varepsilon`; the scalar $`a` acts along
+$`A[\varepsilon] \to A[\varepsilon]`, $`\varepsilon \mapsto a\varepsilon`. Associativity of the
+addition uses the square with $`M = A^2` and $`N = A`.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.IsInfinitesimallyLinear`: the infinitesimal linearity condition.
-* `TauCeti.FunctorOfPoints.tangentSpace.instModule`: the intrinsic `A`-module structure on
-  `tangentSpace F x` for infinitesimally linear `F`.
-* `TauCeti.FunctorOfPoints.tangentMapLinear`: the differential of a natural transformation of
-  infinitesimally linear presheaves is `A`-linear.
-* `TauCeti.FunctorOfPoints.isInfinitesimallyLinear_yoneda`: affine functors `h_B` are
+* {forward}`TauCeti.FunctorOfPoints.IsInfinitesimallyLinear`: the infinitesimal linearity condition.
+* {forward}`TauCeti.FunctorOfPoints.tangentSpace.instModule`: the intrinsic $`A`-module structure on
+  $`\operatorname{tangentSpace}(F, x)` for infinitesimally linear $`F`.
+* {forward}`TauCeti.FunctorOfPoints.tangentMapLinear`: the differential of a natural transformation
+  of infinitesimally linear presheaves is $`A`-linear.
+* {forward}`TauCeti.FunctorOfPoints.isInfinitesimallyLinear_yoneda`: affine functors $`h_B` are
   infinitesimally linear.
-* `TauCeti.FunctorOfPoints.tangentSpaceCorepresentableLinearEquivIntrinsic`: on `h_B`, the intrinsic
-  module structure agrees with the one transported from derivations: the equivalence
-  `tangentSpaceCorepresentableEquiv` is `A`-linear for the intrinsic structure. Equivalently,
-  `tangentSpaceCorepresentableAddCommGroup_eq` and `tangentSpaceCorepresentableModule_smul_eq`
+* {forward}`TauCeti.FunctorOfPoints.tangentSpaceCorepresentableLinearEquivIntrinsic`: on $`h_B`, the
+  intrinsic module structure agrees with the one transported from derivations: the equivalence
+  {name}`TauCeti.FunctorOfPoints.tangentSpaceCorepresentableEquiv` is $`A`-linear for the intrinsic
+  structure. Equivalently,
+  {forward (full := TauCeti.FunctorOfPoints.tangentSpaceCorepresentableAddCommGroup_eq)}`tangentSpaceCorepresentableAddCommGroup_eq`
+  and
+  {forward (full := TauCeti.FunctorOfPoints.tangentSpaceCorepresentableModule_smul_eq)}`tangentSpaceCorepresentableModule_smul_eq`
   identify the transported addition and scalar action with the intrinsic ones.
 
 The condition is stated for arbitrary presheaves; it is intended for Zariski sheaves, and that
@@ -52,7 +60,7 @@ every locally representable functor is infinitesimally linear is not proved here
 
 ## References
 
-* M. Demazure and P. Gabriel, *Groupes algébriques*, Tome I, Chapitre II, §4.
+* M. Demazure and P. Gabriel, _Groupes algébriques_, Tome I, Chapitre II, §4.
 -/
 
 public section
@@ -65,9 +73,10 @@ universe u
 
 variable {R : Type u} [CommRing R]
 
-/-- A presheaf `F` on the algebraic affine site is *infinitesimally linear* if, for every
-`R`-algebra `A` and all finite free `A`-modules `M`, `N`, it sends the square
-`A ⊕ (M × N) = (A ⊕ M) ×_A (A ⊕ N)` of trivial square-zero extensions to a pullback square. -/
+/-- A presheaf {lean}`F` on the algebraic affine site is _infinitesimally linear_ if, for every
+{lean}`R`-algebra $`A` and all finite free $`A`-modules $`M`, $`N`, it sends the square
+$`A \oplus (M \times N) = (A \oplus M) \times_A (A \oplus N)` of trivial square-zero extensions to a
+pullback square. -/
 class IsInfinitesimallyLinear (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) : Prop where
   isPullback (A : CommAlgCat.{u} R) (M N : Type u)
     [AddCommGroup M] [Module A M] [Module Aᵐᵒᵖ M] [IsCentralScalar A M] [Module R M]
@@ -82,13 +91,13 @@ section map
 
 variable (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u)
 
-/-- Restricting along `f` and then `g` is restricting along `f ≫ g`. -/
+/-- Restricting along {lean}`f` and then {lean}`g` is restricting along $`f \gg g`. -/
 lemma map_op_op_comp_apply {X Y Z : CommAlgCat.{u} R} (f : X ⟶ Y) (g : Y ⟶ Z)
     (u : F.obj (op (op X))) : F.map g.op.op (F.map f.op.op u) = F.map (f ≫ g).op.op u := by
   rw [op_comp, op_comp, Functor.map_comp_apply]
 
-/-- Restricting along the morphisms induced by `f` and then `g` is restricting along the
-morphism induced by `g ∘ₗ f`. -/
+/-- Restricting along the morphisms induced by {lean}`f` and then {lean}`g` is restricting along the
+morphism induced by {lean}`g ∘ₗ f`. -/
 lemma map_sqZeroExtMap_apply {A : CommAlgCat.{u} R} {M N P : Type u}
     [AddCommGroup M] [Module A M] [Module Aᵐᵒᵖ M] [IsCentralScalar A M] [Module R M]
     [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
@@ -112,7 +121,7 @@ variable {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} [IsInfinitesimallyLinea
   [AddCommGroup N] [Module A N] [Module Aᵐᵒᵖ N] [IsCentralScalar A N] [Module R N]
   [IsScalarTower R A N] [IsScalarTower R Aᵐᵒᵖ N] [Module.Free A N] [Module.Finite A N]
 
-/-- Points of `F(A ⊕ (M × N))` agreeing on both projections are equal. -/
+/-- Points of $`F(A \oplus (M \times N))` agreeing on both projections are equal. -/
 lemma ext_of_fst_snd {u u' : F.obj (op (op (sqZeroExt A (M × N))))}
     (h₁ : F.map (sqZeroExtMap (LinearMap.fst A M N)).op.op u =
       F.map (sqZeroExtMap (LinearMap.fst A M N)).op.op u')
@@ -120,8 +129,8 @@ lemma ext_of_fst_snd {u u' : F.obj (op (op (sqZeroExt A (M × N))))}
       F.map (sqZeroExtMap (LinearMap.snd A M N)).op.op u') : u = u' :=
   Types.ext_of_isPullback (IsInfinitesimallyLinear.isPullback A M N) h₁ h₂
 
-/-- Points of `F(A ⊕ M)` and `F(A ⊕ N)` over the same point of `F(A)` come from a point of
-`F(A ⊕ (M × N))`. -/
+/-- Points of $`F(A \oplus M)` and $`F(A \oplus N)` over the same point of $`F(A)` come from a point
+of $`F(A \oplus (M \times N))`. -/
 lemma exists_fst_snd (u₁ : F.obj (op (op (sqZeroExt A M))))
     (u₂ : F.obj (op (op (sqZeroExt A N))))
     (h : F.map (sqZeroExtFst A M).op.op u₁ = F.map (sqZeroExtFst A N).op.op u₂) :
@@ -136,19 +145,20 @@ namespace tangentSpace
 
 variable {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} {A : CommAlgCat.{u} R} {x : F.obj (op (op A))}
 
-/-- The image of a tangent vector along `A[ε] → A[ε]` induced by an `A`-linear map `A → A`. -/
+/-- The image of a tangent vector along $`A[\varepsilon] \to A[\varepsilon]` induced by an
+{lean}`A`-linear map $`A \to A`. -/
 def mapLinear (f : A →ₗ[A] A) (v : tangentSpace F x) : tangentSpace F x :=
   .mk (F.map (sqZeroExtMap f).op.op v.val) (by
     rw [map_op_op_comp_apply, sqZeroExtMap_fst]
     exact v.map_val)
 
-/-- The underlying point of `mapLinear f v`. -/
+/-- The underlying point of {lean}`mapLinear f v`. -/
 @[simp]
 lemma mapLinear_val (f : A →ₗ[A] A) (v : tangentSpace F x) :
     (mapLinear f v).val = F.map (sqZeroExtMap f).op.op v.val :=
   mk_val _ _
 
-/-- The zero tangent vector: the image of `x` along `A → A[ε]`. -/
+/-- The zero tangent vector: the image of {lean}`x` along $`A \to A[\varepsilon]`. -/
 instance : Zero (tangentSpace F x) where
   zero := .mk (F.map (sqZeroExtInl A A).op.op x) (by
     rw [map_op_op_comp_apply, sqZeroExtInl_fst, op_id, op_id, F.map_id]
@@ -159,17 +169,18 @@ instance : Zero (tangentSpace F x) where
 lemma zero_val : (0 : tangentSpace F x).val = F.map (sqZeroExtInl A A).op.op x :=
   mk_val _ _
 
-/-- The scalar action: `a` acts along `A[ε] → A[ε]`, `ε ↦ aε`. -/
+/-- The scalar action: $`a` acts along $`A[\varepsilon] \to A[\varepsilon]`,
+$`\varepsilon \mapsto a\varepsilon`. -/
 instance : SMul A (tangentSpace F x) where
   smul a v := mapLinear (a • LinearMap.id) v
 
-/-- The underlying point of `a • v`. -/
+/-- The underlying point of $`a \cdot v`. -/
 @[simp]
 lemma smul_val (a : A) (v : tangentSpace F x) :
     (a • v).val = F.map (sqZeroExtMap (a • LinearMap.id : A →ₗ[A] A)).op.op v.val :=
   mk_val _ _
 
-/-- Restricting a tangent vector along the morphism induced by `0` gives the zero tangent
+/-- Restricting a tangent vector along the morphism induced by $`0` gives the zero tangent
 vector. -/
 lemma map_sqZeroExtMap_zero_val (v : tangentSpace F x) :
     F.map (sqZeroExtMap (0 : A →ₗ[A] A)).op.op v.val = (0 : tangentSpace F x).val := by
@@ -181,7 +192,7 @@ lemma map_sqZeroExtMap_id_val (v : tangentSpace F x) :
   rw [sqZeroExtMap_id, op_id, op_id, F.map_id]
   rfl
 
-/-- The scalar action is `mapLinear` along `a • LinearMap.id`. -/
+/-- The scalar action is {name}`mapLinear` along {lean}`a • (LinearMap.id : A →ₗ[A] A)`. -/
 lemma smul_eq_mapLinear (a : A) (v : tangentSpace F x) :
     a • v = mapLinear (a • LinearMap.id) v :=
   (rfl)
@@ -205,31 +216,33 @@ lemma mapLinear_mapLinear (f g : A →ₗ[A] A) (v : tangentSpace F x) :
 variable [IsInfinitesimallyLinear F]
 
 
-/-- The point of `F(A[ε₁, ε₂])` restricting to the tangent vectors `v` and `w`. -/
+/-- The point of $`F(A[\varepsilon_1, \varepsilon_2])` restricting to the tangent vectors {lean}`v`
+and {lean}`w`. -/
 noncomputable def pair (v w : tangentSpace F x) : F.obj (op (op (sqZeroExt A (A × A)))) :=
   (IsInfinitesimallyLinear.exists_fst_snd v.val w.val (v.map_val.trans w.map_val.symm)).choose
 
-/-- The first restriction of `pair v w` is `v`. -/
+/-- The first restriction of {lean}`pair v w` is {lean}`v`. -/
 lemma pair_fst (v w : tangentSpace F x) :
     F.map (sqZeroExtMap (LinearMap.fst A A A)).op.op (pair v w) = v.val :=
   (IsInfinitesimallyLinear.exists_fst_snd v.val w.val
     (v.map_val.trans w.map_val.symm)).choose_spec.1
 
-/-- The second restriction of `pair v w` is `w`. -/
+/-- The second restriction of {lean}`pair v w` is {lean}`w`. -/
 lemma pair_snd (v w : tangentSpace F x) :
     F.map (sqZeroExtMap (LinearMap.snd A A A)).op.op (pair v w) = w.val :=
   (IsInfinitesimallyLinear.exists_fst_snd v.val w.val
     (v.map_val.trans w.map_val.symm)).choose_spec.2
 
-/-- `pair v w` is the unique point of `F(A[ε₁, ε₂])` restricting to `v` and `w`. -/
+/-- {lean}`pair v w` is the unique point of $`F(A[\varepsilon_1, \varepsilon_2])` restricting to
+{lean}`v` and {lean}`w`. -/
 lemma pair_unique {v w : tangentSpace F x} {u : F.obj (op (op (sqZeroExt A (A × A))))}
     (h₁ : F.map (sqZeroExtMap (LinearMap.fst A A A)).op.op u = v.val)
     (h₂ : F.map (sqZeroExtMap (LinearMap.snd A A A)).op.op u = w.val) : pair v w = u :=
   IsInfinitesimallyLinear.ext_of_fst_snd ((pair_fst v w).trans h₁.symm)
     ((pair_snd v w).trans h₂.symm)
 
-/-- The addition of tangent vectors: the image of `pair v w` along `A[ε₁, ε₂] → A[ε]`,
-`εᵢ ↦ ε`. -/
+/-- The addition of tangent vectors: the image of $`\operatorname{pair}(v, w)` along
+$`A[\varepsilon_1, \varepsilon_2] \to A[\varepsilon]`, $`\varepsilon_i \mapsto \varepsilon`. -/
 noncomputable instance : Add (tangentSpace F x) where
   add v w := .mk
     (F.map (sqZeroExtMap (LinearMap.coprod LinearMap.id LinearMap.id)).op.op (pair v w)) (by
@@ -237,22 +250,23 @@ noncomputable instance : Add (tangentSpace F x) where
       ← map_op_op_comp_apply, pair_fst]
     exact v.map_val)
 
-/-- The underlying point of `v + w`. -/
+/-- The underlying point of $`v + w`. -/
 lemma add_val (v w : tangentSpace F x) :
     (v + w).val =
       F.map (sqZeroExtMap (LinearMap.coprod LinearMap.id LinearMap.id)).op.op (pair v w) :=
   mk_val _ _
 
-/-- The sum of two tangent vectors computed from any point of `F(A[ε₁, ε₂])` restricting to
-them. -/
+/-- The sum of two tangent vectors computed from any point of $`F(A[\varepsilon_1, \varepsilon_2])`
+restricting to them. -/
 lemma add_val_of_fst_snd {v w : tangentSpace F x} (u : F.obj (op (op (sqZeroExt A (A × A)))))
     (h₁ : F.map (sqZeroExtMap (LinearMap.fst A A A)).op.op u = v.val)
     (h₂ : F.map (sqZeroExtMap (LinearMap.snd A A A)).op.op u = w.val) :
     (v + w).val = F.map (sqZeroExtMap (LinearMap.coprod LinearMap.id LinearMap.id)).op.op u := by
   rw [add_val, pair_unique h₁ h₂]
 
-/-- The sum of two tangent vectors computed from any point `u` of `F(A ⊕ M)` whose restrictions
-along `f` and `g` are them: it is the restriction of `u` along `m ↦ f m + g m`. -/
+/-- The sum of two tangent vectors computed from any point {lean}`u` of $`F(A \oplus M)` whose
+restrictions along {lean}`f` and {lean}`g` are them: it is the restriction of {lean}`u` along
+$`m \mapsto f m + g m`. -/
 lemma add_val_of_prod {M : Type u}
     [AddCommGroup M] [Module A M] [Module Aᵐᵒᵖ M] [IsCentralScalar A M] [Module R M]
     [IsScalarTower R A M] [IsScalarTower R Aᵐᵒᵖ M]
@@ -314,7 +328,7 @@ noncomputable instance : AddCommMonoid (tangentSpace F x) where
     ext <;> simp [add_comm]
   nsmul := nsmulRec
 
-/-- The intrinsic `A`-module structure on the tangent space of an infinitesimally linear
+/-- The intrinsic {lean}`A`-module structure on the tangent space of an infinitesimally linear
 presheaf. -/
 noncomputable instance instModule : Module A (tangentSpace F x) where
   one_smul v := by
@@ -348,7 +362,7 @@ noncomputable instance instModule : Module A (tangentSpace F x) where
     rw [smul_eq_mapLinear, zero_smul, mapLinear_zero]
 
 /-- The tangent space of an infinitesimally linear presheaf is an additive commutative group,
-with negation `v ↦ (-1) • v`. -/
+with negation $`v \mapsto (-1) \cdot v`. -/
 noncomputable instance : AddCommGroup (tangentSpace F x) :=
   Module.addCommMonoidToAddCommGroup A
 
@@ -387,14 +401,14 @@ lemma tangentMap_smul (α : F ⟶ G) (x : F.obj (op (op A))) (a : A) (v : tangen
     NatTrans.naturality_apply]
 
 /-- The differential of a natural transformation of infinitesimally linear presheaves is
-`A`-linear. -/
+{lean}`A`-linear. -/
 noncomputable def tangentMapLinear (α : F ⟶ G) (x : F.obj (op (op A))) :
     tangentSpace F x →ₗ[A] tangentSpace G (α.app _ x) where
   toFun := tangentMap α x
   map_add' := tangentMap_add α x
   map_smul' := tangentMap_smul α x
 
-/-- `tangentMapLinear α x` is `tangentMap α x`. -/
+/-- {lean}`tangentMapLinear α x` is {lean}`tangentMap α x`. -/
 @[simp]
 lemma tangentMapLinear_apply (α : F ⟶ G) (x : F.obj (op (op A))) (v : tangentSpace F x) :
     tangentMapLinear α x v = tangentMap α x v :=
@@ -406,8 +420,9 @@ section Corepresentable
 
 variable (B : CommAlgCat.{u} R)
 
-/-- The affine functor `h_B` is infinitesimally linear: an algebra map into `A ⊕ (M × N)` is a
-pair of algebra maps into `A ⊕ M` and `A ⊕ N` with the same projection to `A`. -/
+/-- The affine functor $`h_B` is infinitesimally linear: an algebra map into
+$`A \oplus (M \times N)` is a pair of algebra maps into $`A \oplus M` and $`A \oplus N` with the
+same projection to $`A`. -/
 instance isInfinitesimallyLinear_yoneda : IsInfinitesimallyLinear (yoneda.obj (op B)) where
   isPullback A M N _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ := by
     rw [Types.isPullback_iff]
@@ -438,7 +453,7 @@ instance isInfinitesimallyLinear_yoneda : IsInfinitesimallyLinear (yoneda.obj (o
 
 variable {B} {A : CommAlgCat.{u} R}
 
-/-- The derivation of a sum of tangent vectors of `h_B` is the sum of their derivations. -/
+/-- The derivation of a sum of tangent vectors of $`h_B` is the sum of their derivations. -/
 @[simp]
 lemma tangentSpaceCorepresentableEquiv_add (x : (yoneda.obj (op B)).obj (op (op A)))
     (v w : tangentSpace (yoneda.obj (op B)) x) :
@@ -453,7 +468,7 @@ lemma tangentSpaceCorepresentableEquiv_add (x : (yoneda.obj (op B)).obj (op (op 
   simp only [yoneda_map_op_op_unop, CommAlgCat.hom_comp, AlgHom.comp_apply] at e₁ e₂
   simp [tangentSpace.add_val, ← e₁, ← e₂]
 
-/-- The derivation of `a • v` is `a` times the derivation of `v`. -/
+/-- The derivation of $`a \cdot v` is {lean}`a` times the derivation of {lean}`v`. -/
 @[simp]
 lemma tangentSpaceCorepresentableEquiv_smul (x : (yoneda.obj (op B)).obj (op (op A))) (a : A)
     (v : tangentSpace (yoneda.obj (op B)) x) :
@@ -462,9 +477,10 @@ lemma tangentSpaceCorepresentableEquiv_smul (x : (yoneda.obj (op B)).obj (op (op
   refine Derivation.ext fun b ↦ ?_
   simp [tangentSpace.smul_val]
 
-/-- **The two module structures agree on representables.** For the intrinsic `A`-module
-structure on the tangent space of the infinitesimally linear functor `h_B`, the equivalence
-`tangentSpaceCorepresentableEquiv` with `Derivation R B A` is `A`-linear. -/
+/-- *The two module structures agree on representables.* For the intrinsic {lean}`A`-module
+structure on the tangent space of the infinitesimally linear functor $`h_B`, the equivalence
+{name}`tangentSpaceCorepresentableEquiv` with {name}`Derivation` from $`B` to $`A` over $`R` is
+{lean}`A`-linear. -/
 noncomputable def tangentSpaceCorepresentableLinearEquivIntrinsic
     (x : (yoneda.obj (op B)).obj (op (op A))) :
     letI := corepresentablePointAlgebra x
@@ -480,8 +496,8 @@ lemma tangentSpaceCorepresentableLinearEquivIntrinsic_apply
     tangentSpaceCorepresentableLinearEquivIntrinsic x v = tangentSpaceCorepresentableEquiv x v :=
   (rfl)
 
-/-- For the intrinsic `A`-module structure, the tangent space of `h_B` at `x` is `A`-linearly
-equivalent to `Ω[B⁄R] →ₗ[B] A`. -/
+/-- For the intrinsic {lean}`A`-module structure, the tangent space of $`h_B` at {lean}`x` is
+{lean}`A`-linearly equivalent to $`\operatorname{Hom}_B(\Omega_{B/R}, A)`. -/
 noncomputable def tangentSpaceCorepresentableLinearEquivKaehlerIntrinsic
     (x : (yoneda.obj (op B)).obj (op (op A))) :
     letI := corepresentablePointAlgebra x

@@ -17,40 +17,52 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Stalk
 import TauCeti.RingTheory.LocalProperties.Semilocal
 import TauCeti.RingTheory.Norm.FullSetOfSections.SectionKernel
 import TauCeti.RingTheory.Norm.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full sets of sections on smooth curves and sums of section divisors
 
-Let `f : X ⟶ S` be a separated smooth morphism of relative dimension one, `Z ⊆ X` a closed
-subscheme finite locally free over `S`, and `s₁, …, s_r` sections of `Z ⟶ S` inducing sections
-`xᵢ = sᵢ ≫ i : S ⟶ X` of `f` with relative effective Cartier divisors `xᵢ.ker`. Following
-Katz–Mazur, Theorem 1.8.3, `s₁, …, s_r` form a **full set of sections** of `Z ⟶ S` if and only if
-`Z` equals `[x₁] + ⋯ + [x_r]` (`∏ k, xₖ.ker`) as a closed subscheme of `X`
-(`isFullSetOfSections_subschemeι_comp_iff`, `isFullSetOfSections_iff_ker_eq_prod_ker`), with no
-properness assumption on `f` and no reducedness assumption on `S`.
+Let $`f : X \longrightarrow S` be a separated smooth morphism of relative dimension one,
+$`Z \subseteq X` a closed subscheme finite locally free over $`S`, and $`s_1, \ldots, s_r` sections
+of $`Z \longrightarrow S` inducing sections $`x_i = s_i \gg i : S \longrightarrow X` of $`f` with
+relative effective Cartier divisors the kernels {name}`AlgebraicGeometry.Scheme.Hom.ker` of $`x_i`.
+Following Katz–Mazur, Theorem 1.8.3, $`s_1, \ldots, s_r` form a *full set of sections* of
+$`Z \longrightarrow S` if and only if $`Z` equals $`[x_1] + \cdots + [x_r]` ($`\prod_k \ker(x_k)`)
+as a closed subscheme of $`X`
+({forward (full := TauCeti.AlgebraicGeometry.isFullSetOfSections_subschemeι_comp_iff)}`isFullSetOfSections_subschemeι_comp_iff`,
+{forward (full := TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_ker_eq_prod_ker)}`isFullSetOfSections_iff_ker_eq_prod_ker`),
+with no properness assumption on $`f` and no reducedness assumption on $`S`.
 
-This equivalence bridges the coordinate-ring norm condition (`IsFullSetOfSections`, `fullSetLocus`)
-on finite locally free `S`-schemes to relative effective Cartier divisor sums and schematic divisor
-equality (`equalityLocus`) on smooth separated curves over arbitrary bases. Consequently, at most
-one finite locally free closed subscheme of `X` can admit a given family of sections of `f` as a
-full set of sections (`eq_of_isFullSetOfSections`), and the full-set locus of sections of `Z ⟶ S`
-coincides as a closed subscheme of `S` with the locus where `Z` equals the sum of the corresponding
-section divisors (`fullSetLocus_subschemeι_comp_eq_equalityLocus`, `fullSetLocus_eq_equalityLocus`).
+This equivalence bridges the coordinate-ring norm condition
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`IsFullSetOfSections`,
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`fullSetLocus`) on finite locally free $`S`-schemes
+to relative effective Cartier divisor sums and schematic divisor equality
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.equalityLocus)}`equalityLocus`) on smooth
+separated curves over arbitrary bases. Consequently, at most one finite locally free closed
+subscheme of $`X` can admit a given family of sections of $`f` as a full set of sections
+({forward (full := TauCeti.AlgebraicGeometry.eq_of_isFullSetOfSections)}`eq_of_isFullSetOfSections`),
+and the full-set locus of sections of $`Z \longrightarrow S` coincides as a closed subscheme of $`S`
+with the locus where $`Z` equals the sum of the corresponding section divisors
+({forward (full := TauCeti.AlgebraicGeometry.fullSetLocus_subschemeι_comp_eq_equalityLocus)}`fullSetLocus_subschemeι_comp_eq_equalityLocus`,
+{forward (full := TauCeti.AlgebraicGeometry.fullSetLocus_eq_equalityLocus)}`fullSetLocus_eq_equalityLocus`).
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isFullSetOfSections_prod_ker`,
-  `TauCeti.AlgebraicGeometry.eq_prod_ker_of_isFullSetOfSections`,
-  `TauCeti.AlgebraicGeometry.isFullSetOfSections_subschemeι_comp_iff`, and
-  `TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_ker_eq_prod_ker`: **Katz–Mazur 1.8.3**.
-* `TauCeti.AlgebraicGeometry.eq_of_isFullSetOfSections`,
-  `TauCeti.AlgebraicGeometry.fullSetLocus_subschemeι_comp_eq_equalityLocus`, and
-  `TauCeti.AlgebraicGeometry.fullSetLocus_eq_equalityLocus`: closed-subscheme uniqueness and
-  identification of `fullSetLocus` with `equalityLocus`.
+* {forward}`TauCeti.AlgebraicGeometry.isFullSetOfSections_prod_ker`,
+  {forward}`TauCeti.AlgebraicGeometry.eq_prod_ker_of_isFullSetOfSections`,
+  {forward}`TauCeti.AlgebraicGeometry.isFullSetOfSections_subschemeι_comp_iff`, and
+  {forward}`TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_ker_eq_prod_ker`: *Katz–Mazur 1.8.3*.
+* {forward}`TauCeti.AlgebraicGeometry.eq_of_isFullSetOfSections`,
+  {forward}`TauCeti.AlgebraicGeometry.fullSetLocus_subschemeι_comp_eq_equalityLocus`, and
+  {forward}`TauCeti.AlgebraicGeometry.fullSetLocus_eq_equalityLocus`: closed-subscheme uniqueness
+  and identification of {forward_lean (ns := TauCeti.AlgebraicGeometry)}`fullSetLocus` with
+  {name (full := AlgebraicGeometry.Scheme.IdealSheafData.equalityLocus)}`equalityLocus`.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, Theorem 1.8.3 and §§1.8–1.9.
 -/
 
@@ -168,8 +180,8 @@ private lemma isFullSetOfSections_prodKerSection_of_isLocalRing
   · exact fun _ _ ih _ hx ↦
       isFullSetOfSections_option_prodKerSection_of_isLocalRing hx (ih _ fun j ↦ hx (some j))
 
-/-- **Sections of a smooth separated curve form a full set of sections of their divisor sum**
-(Katz–Mazur, Theorem 1.8.3, `(⇐)`). -/
+/-- *Sections of a smooth separated curve form a full set of sections of their divisor sum*
+(Katz–Mazur, Theorem 1.8.3, $`(\Leftarrow)`). -/
 theorem isFullSetOfSections_prod_ker {X S : Scheme.{u}} {f : X ⟶ S} [IsSeparated f]
     [SmoothOfRelativeDimension 1 f] {ι : Type*} [Fintype ι] {x : ι → (S ⟶ X)}
     (hx : ∀ i, x i ≫ f = 𝟙 S) :
@@ -261,8 +273,8 @@ section MainTheorem
 variable {X S : Scheme.{u}} {f : X ⟶ S} [IsSeparated f] [SmoothOfRelativeDimension 1 f]
   {ι : Type*} [Fintype ι]
 
-/-- If `s` is a full set of sections of a finite locally free `V(I) ⊆ X` on a separated smooth curve
-`X ⟶ S`, then `∏ i, (s i ≫ I.subschemeι).ker ≤ I`. -/
+/-- If {lean}`s` is a full set of sections of a finite locally free $`V(I) \subseteq X` on a
+separated smooth curve $`X \longrightarrow S`, then {lean}`∏ i, (s i ≫ I.subschemeι).ker ≤ I`. -/
 theorem prod_ker_le_of_isFullSetOfSections {I : X.IdealSheafData} [IsFinite (I.subschemeι ≫ f)]
     [Flat (I.subschemeι ≫ f)] [LocallyOfFinitePresentation (I.subschemeι ≫ f)]
     {s : ι → (S ⟶ I.subscheme)} (hs : ∀ i, s i ≫ (I.subschemeι ≫ f) = 𝟙 S)
@@ -284,7 +296,7 @@ theorem prod_ker_le_of_isFullSetOfSections {I : X.IdealSheafData} [IsFinite (I.s
   exact comap_prod_ker_le_comap_of_isLocalRing (I.pullbackSubschemeSection_comp H s hs) hfull'
     (graphSection_fst (T := Over.mk t) (Over.homMk φ rfl))
 
-/-- **Full set of sections implies divisor sum** (Katz–Mazur, Theorem 1.8.3, `(⇒)`). -/
+/-- *Full set of sections implies divisor sum* (Katz–Mazur, Theorem 1.8.3, $`(\Rightarrow)`). -/
 theorem eq_prod_ker_of_isFullSetOfSections {I : X.IdealSheafData} [IsFinite (I.subschemeι ≫ f)]
     [Flat (I.subschemeι ≫ f)] [LocallyOfFinitePresentation (I.subschemeι ≫ f)]
     {s : ι → (S ⟶ I.subscheme)} (hs : ∀ i, s i ≫ (I.subschemeι ≫ f) = 𝟙 S)
@@ -296,9 +308,9 @@ theorem eq_prod_ker_of_isFullSetOfSections {I : X.IdealSheafData} [IsFinite (I.s
   refine (eq_of_le_of_finrank_eq (prod_ker_le_of_isFullSetOfSections hs hfull) f ?_).symm
   ext p; rw [finrank_prod_ker hx p, hfull.finrank_eq_card p]
 
-/-- **Katz–Mazur, Theorem 1.8.3** (ideal-sheaf form): on a separated smooth curve `f : X ⟶ S`,
-sections `s` of a finite locally free `V(I) ⟶ S` form a full set iff
-`I = ∏ i, (s i ≫ I.subschemeι).ker`. -/
+/-- *Katz–Mazur, Theorem 1.8.3* (ideal-sheaf form): on a separated smooth curve
+$`f : X \longrightarrow S`, sections {lean}`s` of a finite locally free $`V(I) \longrightarrow S`
+form a full set iff {lean}`I = ∏ i, (s i ≫ I.subschemeι).ker`. -/
 theorem isFullSetOfSections_subschemeι_comp_iff {I : X.IdealSheafData}
     [IsFinite (I.subschemeι ≫ f)] [Flat (I.subschemeι ≫ f)]
     [LocallyOfFinitePresentation (I.subschemeι ≫ f)] {s : ι → (S ⟶ I.subscheme)}
@@ -311,8 +323,8 @@ theorem isFullSetOfSections_subschemeι_comp_iff {I : X.IdealSheafData}
     fun i ↦ (prodKerSection_subschemeι (fun k ↦ s k ≫ I.subschemeι) i).symm).2
       (isFullSetOfSections_prod_ker hx)
 
-/-- **Uniqueness of the closed subscheme admitting a full set of sections** on a separated smooth
-curve `X ⟶ S`. -/
+/-- *Uniqueness of the closed subscheme admitting a full set of sections* on a separated smooth
+curve $`X \longrightarrow S`. -/
 theorem eq_of_isFullSetOfSections {I₁ I₂ : X.IdealSheafData} [IsFinite (I₁.subschemeι ≫ f)]
     [Flat (I₁.subschemeι ≫ f)] [LocallyOfFinitePresentation (I₁.subschemeι ≫ f)]
     [IsFinite (I₂.subschemeι ≫ f)] [Flat (I₂.subschemeι ≫ f)]
@@ -325,7 +337,7 @@ theorem eq_of_isFullSetOfSections {I₁ I₂ : X.IdealSheafData} [IsFinite (I₁
   rw [eq_prod_ker_of_isFullSetOfSections hs₁ h₁, eq_prod_ker_of_isFullSetOfSections hs₂ h₂]
   simp_rw [hcomp]
 
-/-- **On a separated smooth curve, the full-set locus equals the divisor equality locus**
+/-- *On a separated smooth curve, the full-set locus equals the divisor equality locus*
 (ideal-sheaf form). -/
 theorem fullSetLocus_subschemeι_comp_eq_equalityLocus {I : X.IdealSheafData}
     [IsFinite (I.subschemeι ≫ f)] [Flat (I.subschemeι ≫ f)]
@@ -353,7 +365,7 @@ theorem fullSetLocus_subschemeι_comp_eq_equalityLocus {I : X.IdealSheafData}
     isFullSetOfSections_subschemeι_comp_iff, I.prod_ker_pullbackSubschemeSection H s hs,
     equalityLocus_le_ker_iff_of_isPullback I D H]
 
-/-- **On a separated smooth curve, the full-set locus equals the divisor equality locus**
+/-- *On a separated smooth curve, the full-set locus equals the divisor equality locus*
 (closed-immersion form). -/
 theorem fullSetLocus_eq_equalityLocus {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     [IsFinite (i ≫ f)] [Flat (i ≫ f)] [LocallyOfFinitePresentation (i ≫ f)] {s : ι → (S ⟶ Z)}
@@ -374,9 +386,9 @@ theorem fullSetLocus_eq_equalityLocus {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedIm
     (fun _ ↦ rfl), fullSetLocus_subschemeι_comp_eq_equalityLocus hs']
   congr 1; simp_rw [hker]
 
-/-- **Katz–Mazur, Theorem 1.8.3** (closed-immersion form): on a separated smooth curve `f : X ⟶ S`,
-sections `s` of `i : Z ⟶ X` (`i ≫ f` finite locally free) form a full set iff
-`i.ker = ∏ k, (s k ≫ i).ker`. -/
+/-- *Katz–Mazur, Theorem 1.8.3* (closed-immersion form): on a separated smooth curve
+$`f : X \longrightarrow S`, sections {lean}`s` of $`i : Z \longrightarrow X` ($`i \gg f` finite
+locally free) form a full set iff {lean}`i.ker = ∏ k, (s k ≫ i).ker`. -/
 theorem isFullSetOfSections_iff_ker_eq_prod_ker {Z : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     [IsFinite (i ≫ f)] [Flat (i ≫ f)] [LocallyOfFinitePresentation (i ≫ f)] {s : ι → (S ⟶ Z)}
     (hs : ∀ k, s k ≫ (i ≫ f) = 𝟙 S) :

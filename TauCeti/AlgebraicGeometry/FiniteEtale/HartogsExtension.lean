@@ -15,65 +15,73 @@ import TauCeti.AlgebraicGeometry.FiniteEtale.Purity
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.Scheme.Depth
 import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending finite étale covers across a closed subset of depth two where purity holds
 
-Let `X` be a locally Noetherian scheme and `U` an open subscheme such that, at every point
-`x ∉ U`, purity holds for the local ring `𝒪_{X,x}` (`TauCeti.IsLocalRing.PurityHolds`) and
-`𝒪_{X,x}` has depth at least two. Then every finite étale cover of `U` is the restriction of a
-finite étale cover of `X`
-(`TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds_of_two_le_depth`). As restriction
-is then also fully faithful (`TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfTwoLeDepthStalk`),
-it is an equivalence of categories: in the language of SGA 2, the pair `(X, X ∖ U)` is pure. For
-`X` Noetherian the depth hypothesis is not needed
-(`TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds`, Stacks 0EY7), but a locally
-Noetherian scheme admits no Noetherian induction. The depth hypothesis replaces it: by the
-algebraic Hartogs principle, it makes the sections over each affine open of the function algebra
-of a finite étale cover of `U`, described below, equal to the finite étale algebra given by
-Stacks 0EY7 on that chart. Nothing is glued.
+Let $`X` be a locally Noetherian scheme and $`U` an open subscheme such that, at every point
+$`x \notin U`, purity holds for the local ring $`\mathcal{O}_{X,x}`
+({name}`TauCeti.IsLocalRing.PurityHolds`) and $`\mathcal{O}_{X,x}` has depth at least two. Then
+every finite étale cover of $`U` is the restriction of a finite étale cover of $`X`
+({forward}`TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds_of_two_le_depth`). As
+restriction is then also fully faithful
+({name}`TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackιOfTwoLeDepthStalk`), it is an equivalence of
+categories: in the language of SGA 2, the pair $`(X, X \setminus U)` is pure. For $`X` Noetherian
+the depth hypothesis is not needed
+({name}`TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds`, Stacks 0EY7), but a locally
+Noetherian scheme admits no Noetherian induction. The depth hypothesis replaces it: by the algebraic
+Hartogs principle, it makes the sections over each affine open of the function algebra of a finite
+étale cover of $`U`, described below, equal to the finite étale algebra given by Stacks 0EY7 on that
+chart. Nothing is glued.
 
-The extension of a finite étale cover `V` of `U` is built at once, without choices: it is the
-relative spectrum over `X` of the function algebra `A = q_* 𝒪_V` of `q : V ⟶ U ⟶ X`, which is
-quasi-coherent because `q` is quasi-compact and quasi-separated. Over `U` this relative spectrum is
-`V` (`TauCeti.AlgebraicGeometry.isIso_pullbackLift_relativeSpecLift_id`). It is finite étale over
-`X` because, over every affine open `W` of `X`, the sections `Γ(V, q⁻¹ W)` of `A` form a finite
-étale `Γ(X, W)`-algebra
-(`TauCeti.FiniteEtaleScheme.finite_etale_app_of_purityHolds_of_two_le_depth`). To see this, write
-`W = Spec R`. By extension across points where purity holds on the Noetherian scheme `Spec R`,
-the part of `V` over `W` is the restriction of `Spec C` for a finite étale `R`-algebra `C`, and
-by the algebraic Hartogs principle, as the complement of `U` in `W` has depth at least two, `C`
-is the ring of functions of this restriction.
+The extension of a finite étale cover $`V` of $`U` is built at once, without choices: it is the
+relative spectrum over $`X` of the function algebra $`A = q_* \mathcal{O}_V` of
+$`q : V \longrightarrow U \longrightarrow X`, which is quasi-coherent because $`q` is quasi-compact
+and quasi-separated. Over $`U` this relative spectrum is $`V`
+({name}`TauCeti.AlgebraicGeometry.isIso_pullbackLift_relativeSpecLift_id`). It is finite étale over
+$`X` because, over every affine open $`W` of $`X`, the sections $`\Gamma(V, q^{-1} W)` of $`A` form
+a finite étale $`\Gamma(X, W)`-algebra
+({forward}`TauCeti.FiniteEtaleScheme.finite_etale_app_of_purityHolds_of_two_le_depth`). To see this,
+write $`W = \operatorname{Spec} R`. By extension across points where purity holds on the Noetherian
+scheme $`\operatorname{Spec} R`, the part of $`V` over $`W` is the restriction of
+$`\operatorname{Spec} C` for a finite étale $`R`-algebra $`C`, and by the algebraic Hartogs
+principle, as the complement of $`U` in $`W` has depth at least two, $`C` is the ring of functions
+of this restriction.
 
 A regular local ring of dimension at least two is pure
-(`TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing`) and has depth equal to its dimension, so
-both hypotheses hold when every local ring `𝒪_{X,x}` with `x ∉ U` is regular of dimension at least
-two, and restriction is then an equivalence
-(`FiniteEtaleScheme.isEquivalence_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim`).
-For `X` regular, this hypothesis holds when `X ∖ U` has codimension at least two, as the dimension
-of `𝒪_{X,x}` is the codimension of the closure of `x`; in that case the equivalence is SGA 1,
-Exposé X, Corollaire 3.3.
+({name}`TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing`) and has depth equal to its
+dimension, so both hypotheses hold when every local ring $`\mathcal{O}_{X,x}` with $`x \notin U` is
+regular of dimension at least two, and restriction is then an equivalence
+({forward (full := TauCeti.FiniteEtaleScheme.isEquivalence_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim)}`FiniteEtaleScheme.isEquivalence_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim`).
+For $`X` regular, this hypothesis holds when $`X \setminus U` has codimension at least two, as the
+dimension of $`\mathcal{O}_{X,x}` is the codimension of the closure of $`x`; in that case the
+equivalence is SGA 1, Exposé X, Corollaire 3.3.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.finite_etale_app_of_purityHolds_of_two_le_depth`: over an affine
-  open `W` with Noetherian ring of sections, the sections over `W` of a finite étale cover of `U`
-  are finite étale over `Γ(X, W)` when purity and depth at least two hold at the points of
-  `W ∖ U`.
-* `TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds_of_two_le_depth`: restriction of
-  finite étale schemes from a locally Noetherian `X` to `U` is essentially surjective.
-* `TauCeti.FiniteEtaleScheme.isEquivalence_pullback_ι_of_purityHolds_of_two_le_depth`: it is an
-  equivalence.
-* `FiniteEtaleScheme.essSurj_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim` and
-  `FiniteEtaleScheme.isEquivalence_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim`:
-  the same when the local rings of `X` at the points outside `U` are regular of dimension at least
+* {forward}`TauCeti.FiniteEtaleScheme.finite_etale_app_of_purityHolds_of_two_le_depth`: over an
+  affine open $`W` with Noetherian ring of sections, the sections over $`W` of a finite étale cover
+  of $`U` are finite étale over $`\Gamma(X, W)` when purity and depth at least two hold at the
+  points of $`W \setminus U`.
+* {forward}`TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_purityHolds_of_two_le_depth`:
+  restriction of finite étale schemes from a locally Noetherian $`X` to $`U` is essentially
+  surjective.
+* {forward}`TauCeti.FiniteEtaleScheme.isEquivalence_pullback_ι_of_purityHolds_of_two_le_depth`: it
+  is an equivalence.
+* {forward (full := TauCeti.FiniteEtaleScheme.essSurj_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim)}`FiniteEtaleScheme.essSurj_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim`
+  and
+  {forward (full := TauCeti.FiniteEtaleScheme.isEquivalence_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim)}`FiniteEtaleScheme.isEquivalence_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim`:
+  the same when the local rings of $`X` at the points outside $`U` are regular of dimension at least
   two.
 
 ## References
 
 * A. Grothendieck, *Cohomologie locale des faisceaux cohérents et théorèmes de Lefschetz locaux et
   globaux* (SGA 2), Exposé X, Définitions 3.1–3.2, Proposition 3.3 and Théorème 3.4.
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé X, Corollaire 3.3.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé X, Corollaire 3.3.
 * [The Stacks Project, Lemma 58.21.6](https://stacks.math.columbia.edu/tag/0EY7), extension of
   finite étale covers across points where purity holds, for Noetherian schemes.
 * [The Stacks Project, Lemma 31.5.11](https://stacks.math.columbia.edu/tag/0E9I), extension of
@@ -90,9 +98,9 @@ universe u
 
 namespace TauCeti.FiniteEtaleScheme
 
-/-- Let `R` be a Noetherian ring and `W` an open subset of `Spec R` such that, at every point
-outside `W`, purity holds and the local ring has depth at least two. Then the global sections of
-a finite étale cover of `W` form a finite étale `R`-algebra. -/
+/-- Let {lean}`R` be a Noetherian ring and {lean}`W` an open subset of {lean}`Spec R` such that, at
+every point outside {lean}`W`, purity holds and the local ring has depth at least two. Then the
+global sections of a finite étale cover of {lean}`W` form a finite étale {lean}`R`-algebra. -/
 private theorem finite_etale_appTop_of_purityHolds_of_two_le_depth {R : CommRingCat.{u}}
     [IsNoetherianRing R] (W : (Spec R).Opens)
     (hpur : ∀ x ∉ W, IsLocalRing.PurityHolds ((Spec R).presheaf.stalk x))
@@ -139,10 +147,11 @@ private theorem finite_etale_appTop_of_purityHolds_of_two_le_depth {R : CommRing
   exact ⟨Scheme.Hom.finite_appTop _,
     HasRingHomProperty.iff_of_isAffine (P := @Etale) |>.mp inferInstance⟩
 
-/-- Let `U` be an open subscheme of `X`, and `W` an affine open of `X` whose ring of sections is
-Noetherian, such that at every point of `W` outside `U` purity holds and the local ring has depth
-at least two. Then for a finite étale cover `V` of `U`, the sections `Γ(V, q⁻¹ W)` of `V` over `W`,
-where `q : V ⟶ U ⟶ X`, form a finite étale `Γ(X, W)`-algebra. -/
+/-- Let {lean}`U` be an open subscheme of {lean}`X`, and {lean}`W` an affine open of {lean}`X` whose
+ring of sections is Noetherian, such that at every point of {lean}`W` outside {lean}`U` purity holds
+and the local ring has depth at least two. Then for a finite étale cover {lean}`V` of {lean}`U`, the
+sections $`\Gamma(V, q^{-1} W)` of {lean}`V` over {lean}`W`, where
+$`q : V \longrightarrow U \longrightarrow X`, form a finite étale $`\Gamma(X, W)`-algebra. -/
 theorem finite_etale_app_of_purityHolds_of_two_le_depth {X : Scheme.{u}} (U : X.Opens)
     {W : X.Opens} (hW : IsAffineOpen W) [IsNoetherianRing Γ(X, W)]
     (hpur : ∀ x ∈ W, x ∉ U → IsLocalRing.PurityHolds (X.presheaf.stalk x))
@@ -208,10 +217,11 @@ theorem finite_etale_app_of_purityHolds_of_two_le_depth {X : Scheme.{u}} (U : X.
     RingHom.RespectsIso.cancel_left_isIso RingHom.Etale.respectsIso] at het
   exact ⟨hfin.mpr hloc.1, het.mpr hloc.2⟩
 
-/-- **Extension of finite étale covers across a closed subset of depth two where purity holds.**
-Let `X` be a locally Noetherian scheme and `U` an open subscheme such that, at every point
-`x ∉ U`, purity holds for `𝒪_{X,x}` and `𝒪_{X,x}` has depth at least two. Then every finite étale
-cover of `U` is the restriction of a finite étale cover of `X`. -/
+/-- *Extension of finite étale covers across a closed subset of depth two where purity holds.* Let
+{lean}`X` be a locally Noetherian scheme and {lean}`U` an open subscheme such that, at every point
+$`x \notin U`, purity holds for $`\mathcal{O}_{X,x}` and $`\mathcal{O}_{X,x}` has depth at least
+two. Then every finite étale cover of {lean}`U` is the restriction of a finite étale cover of
+{lean}`X`. -/
 theorem essSurj_pullback_ι_of_purityHolds_of_two_le_depth {X : Scheme.{u}}
     [IsLocallyNoetherian X] (U : X.Opens)
     (hpur : ∀ x : X, x ∉ U → IsLocalRing.PurityHolds (X.presheaf.stalk x))
@@ -249,9 +259,10 @@ theorem essSurj_pullback_ι_of_purityHolds_of_two_le_depth {X : Scheme.{u}}
   exact ⟨⟨Over.mk A.relativeSpecToBase, (finiteEtaleSchemeProperty_iff _).mpr ⟨‹_›, ‹_›⟩⟩,
     ⟨ObjectProperty.isoMk _ (Over.isoMk (asIso s).symm hs)⟩⟩
 
-/-- Let `X` be a locally Noetherian scheme and `U` an open subscheme such that, at every point
-`x ∉ U`, purity holds for `𝒪_{X,x}` and `𝒪_{X,x}` has depth at least two. Then restriction of
-finite étale schemes from `X` to `U` is an equivalence of categories. -/
+/-- Let {lean}`X` be a locally Noetherian scheme and {lean}`U` an open subscheme such that, at every
+point $`x \notin U`, purity holds for $`\mathcal{O}_{X,x}` and $`\mathcal{O}_{X,x}` has depth at
+least two. Then restriction of finite étale schemes from {lean}`X` to {lean}`U` is an equivalence of
+categories. -/
 theorem isEquivalence_pullback_ι_of_purityHolds_of_two_le_depth {X : Scheme.{u}}
     [IsLocallyNoetherian X] (U : X.Opens)
     (hpur : ∀ x : X, x ∉ U → IsLocalRing.PurityHolds (X.presheaf.stalk x))
@@ -263,10 +274,10 @@ theorem isEquivalence_pullback_ι_of_purityHolds_of_two_le_depth {X : Scheme.{u}
   have := (fullyFaithfulPullbackιOfTwoLeDepthStalk U hdepth).faithful
   { }
 
-/-- **Purity across a complement of regular local rings of dimension at least two.** Let `X` be a
-locally Noetherian scheme and `U` an open subscheme such that, at every point `x ∉ U`, the local
-ring `𝒪_{X,x}` is a regular local ring of dimension at least two. Then restriction of finite étale
-schemes from `X` to `U` is an equivalence of categories. -/
+/-- *Purity across a complement of regular local rings of dimension at least two.* Let {lean}`X` be
+a locally Noetherian scheme and {lean}`U` an open subscheme such that, at every point $`x \notin U`,
+the local ring $`\mathcal{O}_{X,x}` is a regular local ring of dimension at least two. Then
+restriction of finite étale schemes from {lean}`X` to {lean}`U` is an equivalence of categories. -/
 theorem isEquivalence_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim {X : Scheme.{u}}
     [IsLocallyNoetherian X] (U : X.Opens)
     (hreg : ∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x))
@@ -281,10 +292,11 @@ theorem isEquivalence_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrul
   rwa [← TauCeti.IsRegularLocalRing.depth_eq_ringKrullDim, ← WithBot.coe_ofNat,
     WithBot.coe_le_coe] at h
 
-/-- **Extension of finite étale covers across a complement of regular local rings of dimension
-at least two.** Let `X` be a locally Noetherian scheme and `U` an open subscheme such that, at
-every point `x ∉ U`, the local ring `𝒪_{X,x}` is a regular local ring of dimension at least two.
-Then every finite étale cover of `U` is the restriction of a finite étale cover of `X`. -/
+/-- *Extension of finite étale covers across a complement of regular local rings of dimension at
+least two.* Let {lean}`X` be a locally Noetherian scheme and {lean}`U` an open subscheme such that,
+at every point $`x \notin U`, the local ring $`\mathcal{O}_{X,x}` is a regular local ring of
+dimension at least two. Then every finite étale cover of {lean}`U` is the restriction of a finite
+étale cover of {lean}`X`. -/
 theorem essSurj_pullback_ι_of_isRegularLocalRing_stalk_of_two_le_ringKrullDim {X : Scheme.{u}}
     [IsLocallyNoetherian X] (U : X.Opens)
     (hreg : ∀ x : X, x ∉ U → IsRegularLocalRing (X.presheaf.stalk x))

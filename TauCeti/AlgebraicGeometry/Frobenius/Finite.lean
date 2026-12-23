@@ -10,19 +10,22 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import TauCeti.Algebra.CharP.Frobenius.Finite
 public import TauCeti.AlgebraicGeometry.Frobenius.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the absolute Frobenius
 
-Let `p` be a prime and `X` a scheme locally of finite type over `Spec R`, where `R` is a perfect
-ring of characteristic `p` (for instance a perfect field). Then the absolute Frobenius
-`F_X : X ⟶ X` is a finite morphism (`AlgebraicGeometry.Scheme.isFinite_frobenius`). On an affine
-open `U` it is the `p`-th power map of `Γ(X, U)`, which is finite because `Γ(X, U)` is of finite
-type over `R` and every element of `R` is a `p`-th power
-(`TauCeti.powRingHom_finite`).
+Let $`p` be a prime and $`X` a scheme locally of finite type over $`\operatorname{Spec} R`, where
+$`R` is a perfect ring of characteristic $`p` (for instance a perfect field). Then the absolute
+Frobenius $`F_X : X \longrightarrow X` is a finite morphism
+({forward}`AlgebraicGeometry.Scheme.isFinite_frobenius`). On an affine open $`U` it is the $`p`-th
+power map of $`\Gamma(X, U)`, which is finite because $`\Gamma(X, U)` is of finite type over $`R`
+and every element of $`R` is a $`p`-th power ({name}`TauCeti.powRingHom_finite`).
 
 The finite-type hypothesis cannot be dropped: the absolute Frobenius of the spectrum of the field
-of rational functions over `𝔽_p` in infinitely many variables is not finite.
+of rational functions over $`\mathbb{F}_p` in infinitely many variables is not finite.
 
 ## References
 
@@ -39,9 +42,10 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X : Scheme.{u}} {p : ℕ} [Fact p.Prime]
 
-/-- **The absolute Frobenius of a scheme locally of finite type over a perfect ring is finite.**
-For a scheme `X` locally of finite type over `Spec R`, with `R` a perfect ring of characteristic
-`p`, the absolute Frobenius `F_X : X ⟶ X` is a finite morphism. -/
+/-- *The absolute Frobenius of a scheme locally of finite type over a perfect ring is finite.* For a
+scheme {lean}`X` locally of finite type over $`\operatorname{Spec} R`, with {lean}`R` a perfect ring
+of characteristic {lean}`p`, the absolute Frobenius $`F_X : X \longrightarrow X` is a finite
+morphism. -/
 theorem isFinite_frobenius {R : Type u} [CommRing R] [ExpChar R p] [PerfectRing R p]
     (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] (hX : (p : Γ(X, ⊤)) = 0) :
     IsFinite (X.frobenius p hX) where

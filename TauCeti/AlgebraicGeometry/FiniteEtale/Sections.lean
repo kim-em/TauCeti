@@ -16,22 +16,27 @@ import TauCeti.AlgebraicGeometry.PuncturedSpectrum.Sections
 import TauCeti.RingTheory.Depth.WeaklyRegular
 import TauCeti.RingTheory.Etale.Finiteness
 import TauCeti.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of a finite étale cover of the punctured spectrum are finite
 
-Let `A` be a Noetherian integrally closed local domain of depth at least two, `U` its punctured
-spectrum and `V` a finite étale scheme over `U`. The ring of global sections `Γ(V, 𝒪_V)`, an
-`A`-algebra through `V ⟶ U ⟶ Spec A`, is a finite `A`-module.
+Let $`A` be a Noetherian integrally closed local domain of depth at least two, $`U` its punctured
+spectrum and $`V` a finite étale scheme over $`U`. The ring of global sections
+$`\Gamma(V, \mathcal{O}_V)`, an $`A`-algebra through
+$`V \longrightarrow U \longrightarrow \operatorname{Spec} A`, is a finite $`A`-module.
 
-Write `R = Γ(V, 𝒪_V)`. Since `U` has depth at least two, `V` is the restriction of `Spec R ⟶ Spec A`
-to `U` (`TauCeti.IsLocalRing.isPullback_puncturedSpectrum_toSpecΓ`). So for each `z` in the
-maximal ideal, the restriction of `Spec R ⟶ Spec A` over `D(z) ⊆ U` is finite étale, that is,
-the localization `R_z` is finite étale over `A_z`. These localizations are flat, so every element
-of `R` killed by a nonzero element of `A` vanishes on each `D(z)`; the opens `D(z)` cover `V`, so
-`R` is torsion free. The finiteness criterion
-`TauCeti.Algebra.finite_of_isWeaklyRegular_of_isLocalization`, applied to a weakly regular pair of
-the maximal ideal, then shows that `R` is finite over `A`.
+Write $`R = \Gamma(V, \mathcal{O}_V)`. Since $`U` has depth at least two, $`V` is the restriction of
+$`\operatorname{Spec} R \longrightarrow \operatorname{Spec} A` to $`U`
+({name}`TauCeti.IsLocalRing.isPullback_puncturedSpectrum_toSpecΓ`). So for each $`z` in the maximal
+ideal, the restriction of $`\operatorname{Spec} R \longrightarrow \operatorname{Spec} A` over
+$`D(z) \subseteq U` is finite étale, that is, the localization $`R_z` is finite étale over $`A_z`.
+These localizations are flat, so every element of $`R` killed by a nonzero element of $`A` vanishes
+on each $`D(z)`; the opens $`D(z)` cover $`V`, so $`R` is torsion free. The finiteness criterion
+{name}`TauCeti.Algebra.finite_of_isWeaklyRegular_of_isLocalization`, applied to a weakly regular
+pair of the maximal ideal, then shows that $`R` is finite over $`A`.
 
 This is the finiteness step in the proof that a finite étale cover of the punctured spectrum of a
 normal local domain of dimension at least two is the restriction of the spectrum of a finite
@@ -39,14 +44,14 @@ normal algebra (Stacks, Lemma 58.20.3 (0BM9)).
 
 ## Main results
 
-* `TauCeti.IsLocalRing.finite_etale_awayMap_puncturedSpectrum`: for `z` in the maximal ideal, the
-  localization at `z` of the ring of sections is finite étale over `A_z`.
-* `TauCeti.IsLocalRing.formallyEtale_away_sections_puncturedSpectrum`: hence it is formally étale
-  over `A`.
-* `TauCeti.IsLocalRing.isTorsionFree_sections_puncturedSpectrum`: the ring of sections is a
-  torsion-free `A`-module.
-* `TauCeti.IsLocalRing.finite_sections_puncturedSpectrum`: the ring of sections is a finite
-  `A`-module.
+* {forward}`TauCeti.IsLocalRing.finite_etale_awayMap_puncturedSpectrum`: for $`z` in the maximal
+  ideal, the localization at $`z` of the ring of sections is finite étale over $`A_z`.
+* {forward}`TauCeti.IsLocalRing.formallyEtale_away_sections_puncturedSpectrum`: hence it is formally
+  étale over $`A`.
+* {forward}`TauCeti.IsLocalRing.isTorsionFree_sections_puncturedSpectrum`: the ring of sections is a
+  torsion-free $`A`-module.
+* {forward}`TauCeti.IsLocalRing.finite_sections_puncturedSpectrum`: the ring of sections is a finite
+  $`A`-module.
 
 ## References
 
@@ -63,9 +68,9 @@ namespace TauCeti.IsLocalRing
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 
-/-- For a finite étale scheme `V` over the punctured spectrum of a Noetherian local ring of depth
-at least two and `z` in the maximal ideal, the localization at `z` of the `A`-algebra `Γ(V, 𝒪_V)`
-is finite étale over `A_z`. -/
+/-- For a finite étale scheme {lean}`V` over the punctured spectrum of a Noetherian local ring of
+depth at least two and {lean}`z` in the maximal ideal, the localization at {lean}`z` of the
+{lean}`A`-algebra $`\Gamma(V, \mathcal{O}_V)` is finite étale over $`A_z`. -/
 theorem finite_etale_awayMap_puncturedSpectrum (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) {z : A} (hz : z ∈ maximalIdeal A) :
     (Localization.awayMap ((Scheme.ΓSpecIso (.of A)).inv ≫
@@ -102,9 +107,9 @@ theorem finite_etale_awayMap_puncturedSpectrum (hdepth : 2 ≤ depth (ModuleCat.
     (HasRingHomProperty.Spec_iff (P := @Etale)).mp
       ((MorphismProperty.arrow_mk_iso_iff @Etale iso).mpr inferInstance)⟩
 
-/-- For a finite étale scheme `V` over the punctured spectrum of a Noetherian local ring `A` of
-depth at least two and `z` in the maximal ideal, the localization at `z` of the `A`-algebra
-`Γ(V, 𝒪_V)` is formally étale over `A`. -/
+/-- For a finite étale scheme {lean}`V` over the punctured spectrum of a Noetherian local ring
+{lean}`A` of depth at least two and {lean}`z` in the maximal ideal, the localization at {lean}`z` of
+the {lean}`A`-algebra $`\Gamma(V, \mathcal{O}_V)` is formally étale over {lean}`A`. -/
 theorem formallyEtale_away_sections_puncturedSpectrum (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) {z : A} (hz : z ∈ maximalIdeal A) :
     letI := (((Scheme.ΓSpecIso (.of A)).inv ≫
@@ -181,9 +186,9 @@ theorem isTorsionFree_sections_puncturedSpectrum (hdepth : 2 ≤ depth (ModuleCa
   rw [hD, Scheme.Hom.mem_preimage, basicOpen_eq_of_affine]
   exact hzp
 
-/-- **Finiteness of sections.** Let `A` be a Noetherian integrally closed local domain of depth at
-least two. The ring of global sections of a finite étale scheme over the punctured spectrum of `A`
-is a finite `A`-module. -/
+/-- *Finiteness of sections.* Let {lean}`A` be a Noetherian integrally closed local domain of depth
+at least two. The ring of global sections of a finite étale scheme over the punctured spectrum of
+{lean}`A` is a finite {lean}`A`-module. -/
 theorem finite_sections_puncturedSpectrum [IsIntegrallyClosed A]
     (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :

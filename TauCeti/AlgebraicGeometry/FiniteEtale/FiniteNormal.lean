@@ -15,97 +15,105 @@ import TauCeti.RingTheory.CohenMacaulay.Normal
 import TauCeti.RingTheory.Japanese
 import TauCeti.RingTheory.IntegralClosure.ReducedArtinian
 import TauCeti.RingTheory.Localization.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite normal algebras and covers of the punctured spectrum
 
-Let `A` be a Noetherian local ring with maximal ideal `𝔪` and punctured spectrum
-`U = Spec A ∖ {𝔪}`. A *finite normal punctured-étale* `A`-algebra is a finite `A`-algebra `B`
-which is normal (every localization at a prime is an integrally closed domain), torsion free as
-an `A`-module, and étale over `A` at every prime not lying over `𝔪`. Restricting `Spec B` to `U`
-gives a finite étale cover of `U`, and this is functorial in `B`, contravariantly.
+Let $`A` be a Noetherian local ring with maximal ideal $`\mathfrak{m}` and punctured spectrum
+$`U = \operatorname{Spec} A \setminus \{\mathfrak{m}\}`. A _finite normal punctured-étale_
+$`A`-algebra is a finite $`A`-algebra $`B` which is normal (every localization at a prime is an
+integrally closed domain), torsion free as an $`A`-module, and étale over $`A` at every prime not
+lying over $`\mathfrak{m}`. Restricting $`\operatorname{Spec} B` to $`U` gives a finite étale cover
+of $`U`, and this is functorial in $`B`, contravariantly.
 
-When `A` is an integrally closed domain of dimension at least two, this restriction functor is
-fully faithful. The reason is the algebraic Hartogs property: `B` is recovered as the ring of
-functions on the preimage of `U` in `Spec B`
-(`TauCeti.IsLocalRing.isIso_appTop_pullback_fst_puncturedSpectrum`), so every
-morphism over `U` between restrictions extends uniquely across the closed fibre
-(`TauCeti.AlgebraicGeometry.overPullback_map_bijective_of_isIso_appTop`).
+When $`A` is an integrally closed domain of dimension at least two, this restriction functor is
+fully faithful. The reason is the algebraic Hartogs property: $`B` is recovered as the ring of
+functions on the preimage of $`U` in $`\operatorname{Spec} B`
+({name}`TauCeti.IsLocalRing.isIso_appTop_pullback_fst_puncturedSpectrum`), so every
+morphism over $`U` between restrictions extends uniquely across the closed fibre
+({name}`TauCeti.AlgebraicGeometry.overPullback_map_bijective_of_isIso_appTop`).
 
-When `A` is an integrally closed domain, of any dimension, the functor is also essentially
-surjective. In dimension at least two, for a finite étale cover `V` of `U`, the ring of sections
-`B = Γ(V, 𝒪_V)` is finite and torsion free over `A` (`TauCeti.IsLocalRing.finite_sections`), and
-`V` is the restriction of `Spec B` (`TauCeti.IsLocalRing.isPullback_puncturedSpectrum_toSpecΓ`).
-Hence `B` is étale over `A` at the primes over `U`, and restriction of sections from `Spec B` to
-the preimage of `U` is bijective, so `B` is normal by the algebraic Hartogs argument of
-`TauCeti.AlgebraicGeometry.Spec.isDomain_and_isIntegrallyClosed_localization_atPrime_of_isEtaleAt`.
-In dimension at most one the sections need not be finite: for a discrete valuation ring `U` is
-the generic point and `Γ(V, 𝒪_V)` is a finite étale algebra `L` over the fraction field. Instead
-`U` is a basic open `D(t)` (`TauCeti.IsLocalRing.exists_puncturedSpectrum_eq_basicOpen`), `L` is
-finite étale over `A_t`, and `B` is the integral closure of `A` in `L`. As `A_t` is the fraction
-field of `A` or the zero ring, `B` is finite over `A`
-(`TauCeti.Ring.finite_integralClosure_of_etale`) and normal, being integrally closed in the
-reduced Artinian ring `L` (`IsIntegrallyClosedIn.isIntegrallyClosed_localization_atPrime`).
-Finally `L = A_t ⊗[A] B`, so `V` is the restriction of `Spec B`
-(`TauCeti.AlgebraicGeometry.Spec.isPullback_toSpecΓ_of_isPushout`).
+When $`A` is an integrally closed domain, of any dimension, the functor is also essentially
+surjective. In dimension at least two, for a finite étale cover $`V` of $`U`, the ring of sections
+$`B = \Gamma(V, \mathcal{O}_V)` is finite and torsion free over $`A`
+({name}`TauCeti.IsLocalRing.finite_sections`), and $`V` is the restriction of
+$`\operatorname{Spec} B` ({name}`TauCeti.IsLocalRing.isPullback_puncturedSpectrum_toSpecΓ`). Hence
+$`B` is étale over $`A` at the primes over $`U`, and restriction of sections from
+$`\operatorname{Spec} B` to the preimage of $`U` is bijective, so $`B` is normal by the algebraic
+Hartogs argument of
+{name}`TauCeti.AlgebraicGeometry.Spec.isDomain_and_isIntegrallyClosed_localization_atPrime_of_isEtaleAt`.
+In dimension at most one the sections need not be finite: for a discrete valuation ring $`U` is the
+generic point and $`\Gamma(V, \mathcal{O}_V)` is a finite étale algebra $`L` over the fraction
+field. Instead $`U` is a basic open $`D(t)`
+({name}`TauCeti.IsLocalRing.exists_puncturedSpectrum_eq_basicOpen`), $`L` is finite étale over
+$`A_t`, and $`B` is the integral closure of $`A` in $`L`. As $`A_t` is the fraction field of $`A` or
+the zero ring, $`B` is finite over $`A` ({name}`TauCeti.Ring.finite_integralClosure_of_etale`) and
+normal, being integrally closed in the reduced Artinian ring $`L`
+({name}`IsIntegrallyClosedIn.isIntegrallyClosed_localization_atPrime`). Finally
+$`L = A_t \otimes_{A} B`, so $`V` is the restriction of $`\operatorname{Spec} B`
+({name}`TauCeti.AlgebraicGeometry.Spec.isPullback_toSpecΓ_of_isPushout`).
 
-Together these give the anti-equivalence between finite étale covers of `U` and finite normal
-punctured-étale `A`-algebras (Stacks, Lemma 58.20.3 (0BM9)). Torsion freeness is needed and is
-missing from the Stacks statement: for `A` normal of dimension at least two, the algebra
-`A × A/𝔪` is finite, normal and étale away from `𝔪`, but its restriction to `U` is that of `A`,
-so the functor would not be faithful on it.
+Together these give the anti-equivalence between finite étale covers of $`U` and finite normal
+punctured-étale $`A`-algebras (Stacks, Lemma 58.20.3 (0BM9)). Torsion freeness is needed and is
+missing from the Stacks statement: for $`A` normal of dimension at least two, the algebra
+$`A \times A/\mathfrak{m}` is finite, normal and étale away from $`\mathfrak{m}`, but its
+restriction to $`U` is that of $`A`, so the functor would not be faithful on it.
 
-If purity holds for `A` (`TauCeti.IsLocalRing.PurityHolds A`), every finite étale cover of `U`
-extends to a finite étale scheme over `Spec A`, so its ring of sections is finite étale over `A`
-when `A` has depth at least two (Stacks, Lemma 58.20.2 (0BLK)). When a finite algebra `B`, étale
-at every prime not lying over `𝔪`, is recovered from its sections over the preimage of `U`, this
-shows that `B` itself is étale over `A`. For a finite torsion-free algebra `B` whose localizations
-at maximal ideals are normal domains, over a Noetherian normal local domain `A` of dimension at
-least two, both the depth bound and the recovery of `B` from its sections hold. So purity for the
-punctured spectrum of `A` implies purity for finite normal `A`-algebras: this is how part (2) of
-Stacks, Lemma 58.21.3 (0BMA), purity for regular local rings in its algebraic form, follows from
-part (1), purity of the punctured spectrum. Conversely, by essential surjectivity, purity for
-finite normal `A`-algebras implies purity for `A`.
+If purity holds for $`A` ({name}`TauCeti.IsLocalRing.PurityHolds` applied to $`A`), every finite
+étale cover of $`U` extends to a finite étale scheme over $`\operatorname{Spec} A`, so its ring of
+sections is finite étale over $`A` when $`A` has depth at least two (Stacks, Lemma 58.20.2 (0BLK)).
+When a finite algebra $`B`, étale at every prime not lying over $`\mathfrak{m}`, is recovered from
+its sections over the preimage of $`U`, this shows that $`B` itself is étale over $`A`. For a finite
+torsion-free algebra $`B` whose localizations at maximal ideals are normal domains, over a
+Noetherian normal local domain $`A` of dimension at least two, both the depth bound and the recovery
+of $`B` from its sections hold. So purity for the punctured spectrum of $`A` implies purity for
+finite normal $`A`-algebras: this is how part (2) of Stacks, Lemma 58.21.3 (0BMA), purity for
+regular local rings in its algebraic form, follows from part (1), purity of the punctured spectrum.
+Conversely, by essential surjectivity, purity for finite normal $`A`-algebras implies purity for
+$`A`.
 
 ## Main definitions
 
-* `TauCeti.IsLocalRing.finiteNormalPuncturedEtale`: the finite normal torsion-free `A`-algebras
-  which are étale at every prime not over the maximal ideal.
-* `TauCeti.IsLocalRing.FiniteNormalPuncturedEtaleAlg`: the full subcategory of `CommAlgCat A` on
-  these algebras.
-* `TauCeti.IsLocalRing.restrictPuncturedSpec`: the functor sending `B` to the restriction of
-  `Spec B` to the punctured spectrum.
-* `TauCeti.IsLocalRing.sectionsAlg`: the ring of sections of a finite étale cover of the
+* {forward}`TauCeti.IsLocalRing.finiteNormalPuncturedEtale`: the finite normal torsion-free
+  $`A`-algebras which are étale at every prime not over the maximal ideal.
+* {forward}`TauCeti.IsLocalRing.FiniteNormalPuncturedEtaleAlg`: the full subcategory of
+  {name}`CommAlgCat` $`A` on these algebras.
+* {forward}`TauCeti.IsLocalRing.restrictPuncturedSpec`: the functor sending $`B` to the restriction
+  of $`\operatorname{Spec} B` to the punctured spectrum.
+* {forward}`TauCeti.IsLocalRing.sectionsAlg`: the ring of sections of a finite étale cover of the
   punctured spectrum, as a finite normal punctured-étale algebra.
-* `TauCeti.IsLocalRing.sectionsAlgMap`: restriction of sections along a morphism of finite étale
-  covers of the punctured spectrum.
-* `TauCeti.IsLocalRing.restrictPuncturedSpecSectionsAlgIso`: a finite étale cover of the
+* {forward}`TauCeti.IsLocalRing.sectionsAlgMap`: restriction of sections along a morphism of finite
+  étale covers of the punctured spectrum.
+* {forward}`TauCeti.IsLocalRing.restrictPuncturedSpecSectionsAlgIso`: a finite étale cover of the
   punctured spectrum is the restriction of the spectrum of its ring of sections.
-* `TauCeti.IsLocalRing.finiteNormalEquiv`: the inverse equivalence of `restrictPuncturedSpec`,
-  from finite étale covers of the punctured spectrum to finite normal punctured-étale algebras,
-  sending a cover to its ring of sections and a morphism to restriction of sections.
+* {forward}`TauCeti.IsLocalRing.finiteNormalEquiv`: the inverse equivalence of
+  {forward (full := TauCeti.IsLocalRing.restrictPuncturedSpec)}`restrictPuncturedSpec`, from finite
+  étale covers of the punctured spectrum to finite normal punctured-étale algebras, sending a cover
+  to its ring of sections and a morphism to restriction of sections.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.etale_pullback_snd_puncturedSpectrum`: the restriction of `Spec B` to the
-  punctured spectrum is étale if `B` is finitely presented and étale at every prime not over the
-  maximal ideal.
-* `TauCeti.IsLocalRing.isEtaleAt_of_isPullback_puncturedSpectrum`: conversely, if an étale
-  scheme over the punctured spectrum is the restriction of `Spec B`, then `B` is étale at every
-  prime not over the maximal ideal.
-* `TauCeti.IsLocalRing.restrictPuncturedSpec.fullyFaithful`: restriction to the punctured spectrum
-  is fully faithful on finite normal punctured-étale algebras.
-* `TauCeti.IsLocalRing.finiteNormalPuncturedEtale_sections`: the ring of sections of a finite
-  étale cover of the punctured spectrum is a finite normal punctured-étale algebra.
-* `TauCeti.IsLocalRing.restrictPuncturedSpec_essSurj`: over a Noetherian normal local domain of
-  any dimension, every finite étale cover of the punctured spectrum is the restriction of a finite
-  normal punctured-étale algebra.
-* `TauCeti.Algebra.etale_of_finiteNormal_of_purityHolds`: over a Noetherian normal local domain of
-  dimension at least two for which purity holds, a finite torsion-free algebra with normal
-  localizations at maximal ideals, étale at every prime not lying over the closed point, is
-  étale.
-* `TauCeti.IsLocalRing.purityHolds_iff_forall_etale`: over a Noetherian normal local domain of
-  dimension at least two, purity holds if and only if every finite normal punctured-étale algebra
+* {forward}`TauCeti.IsLocalRing.etale_pullback_snd_puncturedSpectrum`: the restriction of
+  $`\operatorname{Spec} B` to the punctured spectrum is étale if $`B` is finitely presented and
+  étale at every prime not over the maximal ideal.
+* {forward}`TauCeti.IsLocalRing.isEtaleAt_of_isPullback_puncturedSpectrum`: conversely, if an étale
+  scheme over the punctured spectrum is the restriction of $`\operatorname{Spec} B`, then $`B` is
+  étale at every prime not over the maximal ideal.
+* {forward}`TauCeti.IsLocalRing.restrictPuncturedSpec.fullyFaithful`: restriction to the punctured
+  spectrum is fully faithful on finite normal punctured-étale algebras.
+* {forward}`TauCeti.IsLocalRing.finiteNormalPuncturedEtale_sections`: the ring of sections of a
+  finite étale cover of the punctured spectrum is a finite normal punctured-étale algebra.
+* {forward}`TauCeti.IsLocalRing.restrictPuncturedSpec_essSurj`: over a Noetherian normal local
+  domain of any dimension, every finite étale cover of the punctured spectrum is the restriction of
+  a finite normal punctured-étale algebra.
+* {forward}`TauCeti.Algebra.etale_of_finiteNormal_of_purityHolds`: over a Noetherian normal local
+  domain of dimension at least two for which purity holds, a finite torsion-free algebra with normal
+  localizations at maximal ideals, étale at every prime not lying over the closed point, is étale.
+* {forward}`TauCeti.IsLocalRing.purityHolds_iff_forall_etale`: over a Noetherian normal local domain
+  of dimension at least two, purity holds if and only if every finite normal punctured-étale algebra
   is étale.
 
 ## References
@@ -127,16 +135,16 @@ namespace TauCeti.IsLocalRing
 
 variable (A : Type u) [CommRing A] [IsLocalRing A]
 
-/-- The finite `A`-algebras `B` which are normal (every localization at a prime is an integrally
-closed domain), torsion free as `A`-modules, and étale over `A` at every prime not lying over the
-maximal ideal of `A`. -/
+/-- The finite {lean}`A`-algebras $`B` which are normal (every localization at a prime is an
+integrally closed domain), torsion free as {lean}`A`-modules, and étale over {lean}`A` at every
+prime not lying over the maximal ideal of {lean}`A`. -/
 def finiteNormalPuncturedEtale : ObjectProperty (CommAlgCat.{u} A) := fun B ↦
   Module.Finite A B ∧ Module.IsTorsionFree A B ∧
     (∀ (𝔮 : Ideal B) [𝔮.IsPrime],
       IsDomain (Localization.AtPrime 𝔮) ∧ IsIntegrallyClosed (Localization.AtPrime 𝔮)) ∧
     ∀ (𝔮 : Ideal B) [𝔮.IsPrime], 𝔮.under A ≠ maximalIdeal A → Algebra.IsEtaleAt A 𝔮
 
-/-- Unfolding of `finiteNormalPuncturedEtale`. -/
+/-- Unfolding of {name}`finiteNormalPuncturedEtale`. -/
 theorem finiteNormalPuncturedEtale_iff (B : CommAlgCat.{u} A) :
     finiteNormalPuncturedEtale A B ↔
       Module.Finite A B ∧ Module.IsTorsionFree A B ∧
@@ -145,13 +153,15 @@ theorem finiteNormalPuncturedEtale_iff (B : CommAlgCat.{u} A) :
         ∀ (𝔮 : Ideal B) [𝔮.IsPrime], 𝔮.under A ≠ maximalIdeal A → Algebra.IsEtaleAt A 𝔮 :=
   Iff.rfl
 
-/-- Finite normal torsion-free `A`-algebras étale away from the maximal ideal, with all
-`A`-algebra homomorphisms as morphisms. -/
+/-- Finite normal torsion-free {lean}`A`-algebras étale away from the maximal ideal, with all
+{lean}`A`-algebra homomorphisms as morphisms. -/
 abbrev FiniteNormalPuncturedEtaleAlg := (finiteNormalPuncturedEtale A).FullSubcategory
 
 variable {A} in
-/-- If `B` is finitely presented over `A` and étale over `A` at every prime not lying over the
-maximal ideal, then the restriction of `Spec B ⟶ Spec A` to the punctured spectrum is étale. -/
+/-- If {lean}`B` is finitely presented over {lean}`A` and étale over {lean}`A` at every prime not
+lying over the maximal ideal, then the restriction of
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` to the punctured spectrum is étale.
+-/
 theorem etale_pullback_snd_puncturedSpectrum {B : Type u} [CommRing B] [Algebra A B]
     [Algebra.FinitePresentation A B]
     (h : ∀ (𝔮 : Ideal B) [𝔮.IsPrime], 𝔮.under A ≠ maximalIdeal A → Algebra.IsEtaleAt A 𝔮) :
@@ -184,9 +194,10 @@ theorem etale_pullback_snd_puncturedSpectrum {B : Type u} [CommRing B] [Algebra 
   exact IsZariskiLocalAtSource.of_forall_exists_ι_comp key
 
 variable {A} in
-/-- If an étale scheme `V` over the punctured spectrum is the restriction of `Spec B ⟶ Spec A` for
-a finitely presented `A`-algebra `B`, then `B` is étale over `A` at every prime not lying over the
-maximal ideal. This is a converse of `etale_pullback_snd_puncturedSpectrum`. -/
+/-- If an étale scheme {lean}`V` over the punctured spectrum is the restriction of
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` for a finitely presented
+{lean}`A`-algebra {lean}`B`, then {lean}`B` is étale over {lean}`A` at every prime not lying over
+the maximal ideal. This is a converse of {name}`etale_pullback_snd_puncturedSpectrum`. -/
 theorem isEtaleAt_of_isPullback_puncturedSpectrum {B : Type u} [CommRing B] [Algebra A B]
     [Algebra.FinitePresentation A B] {V : Scheme.{u}} {f : V ⟶ (puncturedSpectrum A).toScheme}
     [Etale f] {i : V ⟶ Spec (.of B)}
@@ -209,8 +220,9 @@ theorem isEtaleAt_of_isPullback_puncturedSpectrum {B : Type u} [CommRing B] [Alg
 variable [IsNoetherianRing A]
 
 /-- Restriction to the punctured spectrum, as a functor from finite normal torsion-free
-`A`-algebras étale away from the maximal ideal to finite étale covers of the punctured spectrum.
-It sends `B` to the base change of `Spec B ⟶ Spec A` along the inclusion of the punctured
+{lean}`A`-algebras étale away from the maximal ideal to finite étale covers of the punctured
+spectrum. It sends $`B` to the base change of
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` along the inclusion of the punctured
 spectrum. -/
 @[expose] def restrictPuncturedSpec :
     (FiniteNormalPuncturedEtaleAlg A)ᵒᵖ ⥤ FiniteEtaleScheme (puncturedSpectrum A).toScheme :=
@@ -228,24 +240,24 @@ spectrum. -/
       algSpec_obj_hom, Functor.op_obj, ObjectProperty.ι_obj]
     exact ⟨hfin', etale_pullback_snd_puncturedSpectrum (B := B.unop.obj) het⟩
 
-/-- Forgetting finiteness and étaleness, `restrictPuncturedSpec` is Mathlib's `algSpec` followed
-by base change to the punctured spectrum. -/
+/-- Forgetting finiteness and étaleness, {name}`restrictPuncturedSpec` is Mathlib's {name}`algSpec`
+followed by base change to the punctured spectrum. -/
 theorem restrictPuncturedSpec_comp_ι :
     restrictPuncturedSpec A ⋙ (finiteEtaleSchemeProperty _).ι =
       (finiteNormalPuncturedEtale A).ι.op ⋙ algSpec (.of A) ⋙
         Over.pullback (puncturedSpectrum A).ι :=
   (rfl)
 
-/-- The scheme over the punctured spectrum underlying `restrictPuncturedSpec A B` is the base
-change of `Spec B` along the inclusion of the punctured spectrum. -/
+/-- The scheme over the punctured spectrum underlying {lean}`(restrictPuncturedSpec A).obj B` is the
+base change of $`\operatorname{Spec} B` along the inclusion of the punctured spectrum. -/
 @[simp]
 theorem restrictPuncturedSpec_obj_obj (B : (FiniteNormalPuncturedEtaleAlg A)ᵒᵖ) :
     ((restrictPuncturedSpec A).obj B).obj =
       (Over.pullback (puncturedSpectrum A).ι).obj ((algSpec (.of A)).obj (.op B.unop.obj)) :=
   (rfl)
 
-/-- On morphisms, `restrictPuncturedSpec` is `algSpec` followed by base change to the punctured
-spectrum. -/
+/-- On morphisms, {name}`restrictPuncturedSpec` is {name}`algSpec` followed by base change to the
+punctured spectrum. -/
 @[simp]
 theorem restrictPuncturedSpec_map_hom {B C : (FiniteNormalPuncturedEtaleAlg A)ᵒᵖ} (f : B ⟶ C) :
     ((restrictPuncturedSpec A).map f).hom =
@@ -279,10 +291,11 @@ private theorem restrictPuncturedSpec_map_bijective [IsDomain A] [IsIntegrallyCl
     ((finiteEtaleSchemeProperty _).fullyFaithfulι.map_bijective _ _), hcomp]
   exact h₂.comp h₁
 
-/-- Over a Noetherian integrally closed local domain of dimension at least two, restriction to
-the punctured spectrum is fully faithful on finite normal torsion-free algebras étale away from
-the maximal ideal: morphisms over the punctured spectrum between the restrictions of `Spec C` and
-`Spec B` correspond to `A`-algebra homomorphisms `B ⟶ C`. -/
+/-- Over a Noetherian integrally closed local domain of dimension at least two, restriction to the
+punctured spectrum is fully faithful on finite normal torsion-free algebras étale away from the
+maximal ideal: morphisms over the punctured spectrum between the restrictions of
+$`\operatorname{Spec} C` and $`\operatorname{Spec} B` correspond to {lean}`A`-algebra homomorphisms
+$`B \longrightarrow C`. -/
 @[stacks 0BM9 "full faithfulness, with `B` torsion free"]
 def restrictPuncturedSpec.fullyFaithful [IsDomain A] [IsIntegrallyClosed A]
     (hdim : 2 ≤ ringKrullDim A) : (restrictPuncturedSpec A).FullyFaithful where
@@ -294,10 +307,11 @@ def restrictPuncturedSpec.fullyFaithful [IsDomain A] [IsIntegrallyClosed A]
 
 variable [IsDomain A] [IsIntegrallyClosed A]
 
-/-- Let `A` be a Noetherian integrally closed local domain of dimension at least two and `V` a
-finite étale cover of its punctured spectrum. The ring of sections `Γ(V, 𝒪_V)`, an `A`-algebra
-through `V ⟶ U ⟶ Spec A`, is a finite normal torsion-free `A`-algebra which is étale over `A` at
-every prime not lying over the maximal ideal. -/
+/-- Let {lean}`A` be a Noetherian integrally closed local domain of dimension at least two and
+{lean}`V` a finite étale cover of its punctured spectrum. The ring of sections
+$`\Gamma(V, \mathcal{O}_V)`, an {lean}`A`-algebra through
+$`V \longrightarrow U \longrightarrow \operatorname{Spec} A`, is a finite normal torsion-free
+{lean}`A`-algebra which is étale over {lean}`A` at every prime not lying over the maximal ideal. -/
 theorem finiteNormalPuncturedEtale_sections (hdim : 2 ≤ ringKrullDim A)
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
     letI := (((Scheme.ΓSpecIso (.of A)).inv ≫
@@ -333,16 +347,17 @@ theorem finiteNormalPuncturedEtale_sections (hdim : 2 ≤ ringKrullDim A)
     AlgebraicGeometry.Spec.isDomain_and_isIntegrallyClosed_localization_atPrime_of_isEtaleAt
       _ het hbij 𝔮, fun 𝔮 _ h𝔮 ↦ isEtaleAt_of_isPullback_puncturedSpectrum hpb 𝔮 h𝔮⟩
 
-/-- The ring of sections `Γ(V, 𝒪_V)` of a finite étale cover `V` of the punctured spectrum, an
-`A`-algebra through `V ⟶ U ⟶ Spec A`, as a finite normal punctured-étale `A`-algebra
-(`finiteNormalPuncturedEtale_sections`). -/
+/-- The ring of sections $`\Gamma(V, \mathcal{O}_V)` of a finite étale cover {lean}`V` of the
+punctured spectrum, an {lean}`A`-algebra through
+$`V \longrightarrow U \longrightarrow \operatorname{Spec} A`, as a finite normal punctured-étale
+{lean}`A`-algebra ({name}`finiteNormalPuncturedEtale_sections`). -/
 @[expose] def sectionsAlg (hdim : 2 ≤ ringKrullDim A)
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) : FiniteNormalPuncturedEtaleAlg A :=
   letI := (((Scheme.ΓSpecIso (.of A)).inv ≫
     (V.obj.hom ≫ (puncturedSpectrum A).ι).appTop).hom).toAlgebra
   ⟨.of A Γ(V.obj.left, ⊤), finiteNormalPuncturedEtale_sections hdim V⟩
 
-/-- The algebra underlying `sectionsAlg hdim V` is `Γ(V, 𝒪_V)`. -/
+/-- The algebra underlying {lean}`sectionsAlg hdim V` is $`\Gamma(V, \mathcal{O}_V)`. -/
 @[simp]
 theorem sectionsAlg_obj (hdim : 2 ≤ ringKrullDim A)
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
@@ -352,15 +367,16 @@ theorem sectionsAlg_obj (hdim : 2 ≤ ringKrullDim A)
       CommAlgCat.of A Γ(V.obj.left, ⊤) :=
   (rfl)
 
-/-- The `A`-algebra homomorphism `Γ(W, 𝒪_W) ⟶ Γ(V, 𝒪_V)` of rings of sections induced by a
-morphism `f : V ⟶ W` of finite étale covers of the punctured spectrum, given by Mathlib's
-algebra-valued global sections functor `algΓ`. -/
+/-- The {lean}`A`-algebra homomorphism
+$`\Gamma(W, \mathcal{O}_W) \longrightarrow \Gamma(V, \mathcal{O}_V)` of rings of sections induced by
+a morphism $`f : V \longrightarrow W` of finite étale covers of the punctured spectrum, given by
+Mathlib's algebra-valued global sections functor {name}`algΓ`. -/
 def sectionsAlgMap (hdim : 2 ≤ ringKrullDim A)
     {V W : FiniteEtaleScheme (puncturedSpectrum A).toScheme} (f : V ⟶ W) :
     sectionsAlg hdim W ⟶ sectionsAlg hdim V :=
   ObjectProperty.homMk ((algΓ (.of A)).map ((Over.map (puncturedSpectrum A).ι).map f.hom)).unop
 
-/-- `sectionsAlgMap hdim f` is restriction of sections along `f`. -/
+/-- {lean}`sectionsAlgMap hdim f` is restriction of sections along {lean}`f`. -/
 @[simp]
 theorem sectionsAlgMap_hom_apply (hdim : 2 ≤ ringKrullDim A)
     {V W : FiniteEtaleScheme (puncturedSpectrum A).toScheme} (f : V ⟶ W) (x : Γ(W.obj.left, ⊤)) :
@@ -374,16 +390,16 @@ theorem sectionsAlgMap_id (hdim : 2 ≤ ringKrullDim A)
     sectionsAlgMap hdim (𝟙 V) = 𝟙 _ := by
   ext; rfl
 
-/-- Restriction of sections along a composite `f ≫ g` is restriction along `g` followed by
-restriction along `f`. -/
+/-- Restriction of sections along a composite $`f \gg g` is restriction along {lean}`g` followed by
+restriction along {lean}`f`. -/
 @[simp, reassoc]
 theorem sectionsAlgMap_comp (hdim : 2 ≤ ringKrullDim A)
     {V W X : FiniteEtaleScheme (puncturedSpectrum A).toScheme} (f : V ⟶ W) (g : W ⟶ X) :
     sectionsAlgMap hdim (f ≫ g) = sectionsAlgMap hdim g ≫ sectionsAlgMap hdim f := by
   ext; rfl
 
-/-- A finite étale cover `V` of the punctured spectrum is the restriction of the spectrum of its
-ring of sections `sectionsAlg hdim V`. -/
+/-- A finite étale cover {lean}`V` of the punctured spectrum is the restriction of the spectrum of
+its ring of sections {lean}`sectionsAlg hdim V`. -/
 def restrictPuncturedSpecSectionsAlgIso (hdim : 2 ≤ ringKrullDim A)
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
     (restrictPuncturedSpec A).obj (.op (sectionsAlg hdim V)) ≅ V :=
@@ -391,8 +407,10 @@ def restrictPuncturedSpecSectionsAlgIso (hdim : 2 ≤ ringKrullDim A)
     V.obj.hom).flip
   ObjectProperty.isoMk _ (Over.isoMk h.isoPullback.symm h.isoPullback_inv_snd)
 
-/-- The first component of `V ⟶ Spec Γ(V, 𝒪_V) ×_{Spec A} U`, the inverse of
-`restrictPuncturedSpecSectionsAlgIso`, is the canonical morphism `V ⟶ Spec Γ(V, 𝒪_V)`. -/
+/-- The first component of
+$`V \longrightarrow \operatorname{Spec} \Gamma(V, \mathcal{O}_V) \times_{\operatorname{Spec} A} U`,
+the inverse of {name}`restrictPuncturedSpecSectionsAlgIso`, is the canonical morphism
+$`V \longrightarrow \operatorname{Spec} \Gamma(V, \mathcal{O}_V)`. -/
 @[simp]
 theorem restrictPuncturedSpecSectionsAlgIso_inv_hom_left_fst (hdim : 2 ≤ ringKrullDim A)
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
@@ -402,8 +420,10 @@ theorem restrictPuncturedSpecSectionsAlgIso_inv_hom_left_fst (hdim : 2 ≤ ringK
       V.obj.left.toSpecΓ :=
   IsPullback.isoPullback_hom_fst _
 
-/-- The second component of `V ⟶ Spec Γ(V, 𝒪_V) ×_{Spec A} U`, the inverse of
-`restrictPuncturedSpecSectionsAlgIso`, is the structure morphism `V ⟶ U`. -/
+/-- The second component of
+$`V \longrightarrow \operatorname{Spec} \Gamma(V, \mathcal{O}_V) \times_{\operatorname{Spec} A} U`,
+the inverse of {name}`restrictPuncturedSpecSectionsAlgIso`, is the structure morphism
+$`V \longrightarrow U`. -/
 @[simp]
 theorem restrictPuncturedSpecSectionsAlgIso_inv_hom_left_snd (hdim : 2 ≤ ringKrullDim A)
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
@@ -413,7 +433,7 @@ theorem restrictPuncturedSpecSectionsAlgIso_inv_hom_left_snd (hdim : 2 ≤ ringK
       V.obj.hom :=
   IsPullback.isoPullback_hom_snd _
 
-/-- The isomorphisms `restrictPuncturedSpecSectionsAlgIso` are natural in the cover. -/
+/-- The isomorphisms {name}`restrictPuncturedSpecSectionsAlgIso` are natural in the cover. -/
 @[reassoc]
 theorem restrictPuncturedSpecSectionsAlgIso_hom_naturality (hdim : 2 ≤ ringKrullDim A)
     {V W : FiniteEtaleScheme (puncturedSpectrum A).toScheme} (f : V ⟶ W) :
@@ -439,9 +459,10 @@ theorem restrictPuncturedSpecSectionsAlgIso_hom_naturality (hdim : 2 ≤ ringKru
     exact hV₂.trans <| (Over.w f.hom).symm.trans <|
       (congrArg (f.hom.left ≫ ·) hW₂).symm.trans (Category.assoc _ _ _).symm
 
-/-- For `t` as in `exists_puncturedSpectrum_eq_basicOpen`, so that `A_t` is either the zero ring or
-the fraction field of `A`, let `L` be a finite étale algebra over `A_t`. Then the integral closure
-of `A` in `L` is finite over `A`, and `L` is a reduced Artinian ring. -/
+/-- For {lean}`t` as in {name}`exists_puncturedSpectrum_eq_basicOpen`, so that $`A_t` is either the
+zero ring or the fraction field of {lean}`A`, let {lean}`L` be a finite étale algebra over $`A_t`.
+Then the integral closure of {lean}`A` in {lean}`L` is finite over {lean}`A`, and {lean}`L` is a
+reduced Artinian ring. -/
 private theorem finite_integralClosure_and_isArtinianRing_and_isReduced {t : A}
     (hdvd : ∀ a : A, a ≠ 0 → ∃ n : ℕ, a ∣ t ^ n) (C L : Type u) [CommRing C] [CommRing L]
     [Algebra A C] [Algebra C L] [Algebra A L] [IsScalarTower A C L] [IsLocalization.Away t C]
@@ -463,8 +484,8 @@ private theorem finite_integralClosure_and_isArtinianRing_and_isReduced {t : A}
     Algebra.FormallyUnramified.isReduced_of_field C L⟩
 
 /-- Over a Noetherian integrally closed local domain of dimension at most one, a finite étale cover
-`V` of the punctured spectrum is the restriction of `Spec B` for `B` the integral closure of `A` in
-the ring of sections `Γ(V, 𝒪_V)`. -/
+{lean}`V` of the punctured spectrum is the restriction of $`\operatorname{Spec} B` for $`B` the
+integral closure of {lean}`A` in the ring of sections $`\Gamma(V, \mathcal{O}_V)`. -/
 private theorem restrictPuncturedSpec_essImage_of_ringKrullDim_le_one (hdim : ringKrullDim A ≤ 1)
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
     (restrictPuncturedSpec A).essImage V := by
@@ -506,12 +527,12 @@ private theorem restrictPuncturedSpec_essImage_of_ringKrullDim_le_one (hdim : ri
   exact ⟨.op B', ⟨ObjectProperty.isoMk _
     (Over.isoMk hpb.flip.isoPullback.symm hpb.flip.isoPullback_inv_snd)⟩⟩
 
-/-- **Finite étale covers of the punctured spectrum come from finite normal algebras.** Over a
-Noetherian integrally closed local domain, every finite étale cover of the punctured spectrum is
-the restriction of `Spec B` for a finite normal torsion-free `A`-algebra `B` étale away from the
-maximal ideal. In dimension at least two `B` is the ring of sections of the cover
-(`restrictPuncturedSpecSectionsAlgIso`); in dimension at most one it is the integral closure of
-`A` in that ring. -/
+/-- *Finite étale covers of the punctured spectrum come from finite normal algebras.* Over a
+Noetherian integrally closed local domain, every finite étale cover of the punctured spectrum is the
+restriction of $`\operatorname{Spec} B` for a finite normal torsion-free {lean}`A`-algebra $`B`
+étale away from the maximal ideal. In dimension at least two $`B` is the ring of sections of the
+cover ({name}`restrictPuncturedSpecSectionsAlgIso`); in dimension at most one it is the integral
+closure of {lean}`A` in that ring. -/
 @[stacks 0BM9 "essential surjectivity, with `B` torsion free"]
 theorem restrictPuncturedSpec_essSurj : (restrictPuncturedSpec A).EssSurj where
   mem_essImage V := by
@@ -534,13 +555,13 @@ theorem restrictPuncturedSpec_isEquivalence (hdim : 2 ≤ ringKrullDim A) :
   full := (restrictPuncturedSpec.fullyFaithful hdim).full
   essSurj := restrictPuncturedSpec_essSurj
 
-/-- **Finite étale covers of the punctured spectrum are finite normal algebras.** Over a
-Noetherian integrally closed local domain `A` of dimension at least two, the category of finite
-étale covers of the punctured spectrum is anti-equivalent to the category of finite normal
-torsion-free `A`-algebras étale at every prime not lying over the maximal ideal. The functor
-sends a cover `V` to its ring of sections `sectionsAlg hdim V` (`finiteNormalEquiv_functor_obj`)
-and a morphism to restriction of sections (`finiteNormalEquiv_functor_map`), and the inverse is
-`restrictPuncturedSpec`, restriction of `Spec B` to the punctured spectrum. -/
+/-- *Finite étale covers of the punctured spectrum are finite normal algebras.* Over a Noetherian
+integrally closed local domain {lean}`A` of dimension at least two, the category of finite étale
+covers of the punctured spectrum is anti-equivalent to the category of finite normal torsion-free
+{lean}`A`-algebras étale at every prime not lying over the maximal ideal. The functor sends a cover
+$`V` to its ring of sections {name}`sectionsAlg` ({forward}`finiteNormalEquiv_functor_obj`) and a
+morphism to restriction of sections ({forward}`finiteNormalEquiv_functor_map`), and the inverse is
+{name}`restrictPuncturedSpec`, restriction of $`\operatorname{Spec} B` to the punctured spectrum. -/
 @[stacks 0BM9 "with `B` torsion free", expose]
 def finiteNormalEquiv (hdim : 2 ≤ ringKrullDim A) :
     FiniteEtaleScheme (puncturedSpectrum A).toScheme ≌ (FiniteNormalPuncturedEtaleAlg A)ᵒᵖ :=
@@ -558,23 +579,23 @@ def finiteNormalEquiv (hdim : 2 ≤ ringKrullDim A) :
   e.changeFunctor <| (Functor.leftUnitor _).symm ≪≫ Functor.isoWhiskerRight η.symm _ ≪≫
     Functor.associator _ _ _ ≪≫ Functor.isoWhiskerLeft _ e.counitIso ≪≫ Functor.rightUnitor _
 
-/-- The functor of `finiteNormalEquiv` sends a finite étale cover of the punctured spectrum to its
-ring of sections. -/
+/-- The functor of {name}`finiteNormalEquiv` sends a finite étale cover of the punctured spectrum to
+its ring of sections. -/
 @[simp]
 theorem finiteNormalEquiv_functor_obj (hdim : 2 ≤ ringKrullDim A)
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
     (finiteNormalEquiv hdim).functor.obj V = .op (sectionsAlg hdim V) :=
   (rfl)
 
-/-- The functor of `finiteNormalEquiv` sends a morphism `f : V ⟶ W` of finite étale covers of the
-punctured spectrum to restriction of sections along `f`. -/
+/-- The functor of {name}`finiteNormalEquiv` sends a morphism $`f : V \longrightarrow W` of finite
+étale covers of the punctured spectrum to restriction of sections along {lean}`f`. -/
 @[simp]
 theorem finiteNormalEquiv_functor_map (hdim : 2 ≤ ringKrullDim A)
     {V W : FiniteEtaleScheme (puncturedSpectrum A).toScheme} (f : V ⟶ W) :
     (finiteNormalEquiv hdim).functor.map f = (sectionsAlgMap hdim f).op :=
   (rfl)
 
-/-- The inverse of `finiteNormalEquiv` is restriction to the punctured spectrum. -/
+/-- The inverse of {name}`finiteNormalEquiv` is restriction to the punctured spectrum. -/
 @[simp]
 theorem finiteNormalEquiv_inverse (hdim : 2 ≤ ringKrullDim A) :
     (finiteNormalEquiv hdim).inverse = restrictPuncturedSpec A :=
@@ -587,11 +608,12 @@ namespace TauCeti.Algebra
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] [IsLocalRing A]
   [IsNoetherianRing A] [Module.Finite A B]
 
-/-- **Purity for finite normal algebras from purity of the punctured spectrum.** Let `A` be a
-Noetherian normal local domain of dimension at least two for which purity holds: every finite
-étale cover of its punctured spectrum extends to a finite étale scheme over `Spec A`. Then a finite
-torsion-free `A`-algebra whose localizations at maximal ideals are normal domains, and which is
-étale over `A` at every prime not lying over the maximal ideal, is étale over `A`. -/
+/-- *Purity for finite normal algebras from purity of the punctured spectrum.* Let {lean}`A` be a
+Noetherian normal local domain of dimension at least two for which purity holds: every finite étale
+cover of its punctured spectrum extends to a finite étale scheme over $`\operatorname{Spec} A`. Then
+a finite torsion-free {lean}`A`-algebra whose localizations at maximal ideals are normal domains,
+and which is étale over {lean}`A` at every prime not lying over the maximal ideal, is étale over
+{lean}`A`. -/
 @[stacks 0BMA "(1) implies (2), with B torsion free over A"]
 theorem etale_of_finiteNormal_of_purityHolds [IsDomain A] [IsIntegrallyClosed A]
     [Module.IsTorsionFree A B] (hpurity : IsLocalRing.PurityHolds A)
@@ -617,11 +639,11 @@ namespace TauCeti.IsLocalRing
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsDomain A]
   [IsIntegrallyClosed A]
 
-/-- **Purity for a normal local ring in terms of finite normal algebras.** Let `A` be a Noetherian
-integrally closed local domain of dimension at least two. Purity holds for `A`, that is, every
-finite étale cover of the punctured spectrum extends to a finite étale scheme over `Spec A`, if and
-only if every finite normal torsion-free `A`-algebra which is étale at every prime not lying over
-the maximal ideal is étale over `A`. -/
+/-- *Purity for a normal local ring in terms of finite normal algebras.* Let {lean}`A` be a
+Noetherian integrally closed local domain of dimension at least two. Purity holds for {lean}`A`,
+that is, every finite étale cover of the punctured spectrum extends to a finite étale scheme over
+$`\operatorname{Spec} A`, if and only if every finite normal torsion-free {lean}`A`-algebra which is
+étale at every prime not lying over the maximal ideal is étale over {lean}`A`. -/
 @[stacks 0BMA "(1) iff (2), with `B` torsion free over `A`"]
 theorem purityHolds_iff_forall_etale (hdim : 2 ≤ ringKrullDim A) :
     PurityHolds A ↔ ∀ B : FiniteNormalPuncturedEtaleAlg A, Algebra.Etale A B.obj := by

@@ -13,36 +13,41 @@ import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 import TauCeti.RingTheory.Etale.FiniteEtaleSplit.Relative
 import TauCeti.RingTheory.TotallySplit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting finite étale schemes over a field
 
-Every finite étale scheme over a field becomes the spectrum of a finite product of `n` copies
-of the base field after a finite Galois extension whose degree divides `n!`. The isomorphism
+Every finite étale scheme over a field becomes the spectrum of a finite product of $`n` copies
+of the base field after a finite Galois extension whose degree divides $`n!`. The isomorphism
 is over the extended base, so it labels all points as rational points, including their scheme
 structures.
-The empty scheme corresponds to the product indexed by `Fin 0`.
+The empty scheme corresponds to the product indexed by {lean}`Fin 0`.
 
-This is the scheme form of `TauCeti.Algebra.Etale.exists_isFiniteSplit_tensorProduct`, transported
-through `TauCeti.FiniteEtaleScheme.spec` and Mathlib's affine pullback comparison. Two finite étale
-schemes split over a common finite Galois extension, one splitting their disjoint union.
+This is the scheme form of {name}`TauCeti.Algebra.Etale.exists_isFiniteSplit_tensorProduct`,
+transported through {name}`TauCeti.FiniteEtaleScheme.spec` and Mathlib's affine pullback comparison.
+Two finite étale schemes split over a common finite Galois extension, one splitting their disjoint
+union.
 
 A splitting persists under every base change of the field by the general affine pullback lemma
-(`CategoryTheory.IsPullback.exists_split`), since
-`F ⊗[L] (Fin n → L) ≃ Fin n → F`. This theorem applies to any finite index type and any
-commutative base rings, and records compatibility with both pullback projections.
+({name}`CategoryTheory.IsPullback.exists_split`), since
+$`F \otimes_L (\operatorname{Fin}(n) \to L) \simeq (\operatorname{Fin}(n) \to F)`. This theorem
+applies to any finite index type and any commutative base rings, and records compatibility with both
+pullback projections.
 
-Once a finite étale scheme `S` and an `S`-scheme `E` of constant rank `d` are both
-split over the base field, `E` is `d` copies of `S`
-(`AlgebraicGeometry.Scheme.Hom.exists_split_of_finrank_eq`): the rational points of `E` above
-each rational point of `S` are counted by the rank
-(`Algebra.IsFiniteSplit.nonempty_algEquiv_fun_of_rankAtStalk_eq`).
+Once a finite étale scheme $`S` and an $`S`-scheme $`E` of constant rank $`d` are both split over
+the base field, $`E` is $`d` copies of $`S`
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_split_of_finrank_eq`): the rational points of $`E`
+above each rational point of $`S` are counted by the rank
+({name}`Algebra.IsFiniteSplit.nonempty_algEquiv_fun_of_rankAtStalk_eq`).
 
-Counted in the functor-of-points sense, there is a finite Galois extension `L / K` of degree
-dividing `n!` over which a finite étale scheme `X` of rank `n` over `K` has exactly `n` points
-with values in `L`, that is `n` morphisms `Spec L ⟶ X` over `Spec K`. The rank is Mathlib's
-`AlgebraicGeometry.Scheme.Hom.finrank`, so this applies to any finite étale scheme over a field
-whose rank is known.
+Counted in the functor-of-points sense, there is a finite Galois extension $`L / K` of degree
+dividing $`n!` over which a finite étale scheme $`X` of rank $`n` over $`K` has exactly $`n` points
+with values in $`L`, that is $`n` morphisms $`\operatorname{Spec} L \longrightarrow X` over
+$`\operatorname{Spec} K`. The rank is Mathlib's {name}`AlgebraicGeometry.Scheme.Hom.finrank`, so
+this applies to any finite étale scheme over a field whose rank is known.
 
 ## References
 
@@ -58,8 +63,8 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- A finite étale scheme becomes a disjoint union of `n` rational points after a finite
-Galois field extension of degree dividing `n!`. The splitting is an isomorphism over the
+/-- A finite étale scheme becomes a disjoint union of $`n` rational points after a finite
+Galois field extension of degree dividing $`n!`. The splitting is an isomorphism over the
 extended base. -/
 theorem exists_split_of_isFinite_of_etale {K : Type u} [Field K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [IsFinite f] [Etale f] :
@@ -80,7 +85,7 @@ theorem exists_split_of_isFinite_of_etale {K : Type u} [Field K] {X : Scheme.{u}
   exact ⟨L, inferInstance, inferInstance, inferInstance, inferInstance, n, hn ▸ hdeg,
     ⟨((Over.pullback (Spec.algebraMap K L)).mapIso e₀).symm ≪≫ e₁⟩⟩
 
-/-- Two finite étale schemes over a field become disjoint unions of `n` and `m` rational points
+/-- Two finite étale schemes over a field become disjoint unions of $`n` and $`m` rational points
 after one common finite Galois field extension. The splittings are isomorphisms over the extended
 base. -/
 theorem exists_split_of_isFinite_of_etale₂ {K : Type u} [Field K] {X Y : Scheme.{u}}
@@ -111,11 +116,13 @@ theorem exists_split_of_isFinite_of_etale₂ {K : Type u} [Field K] {X Y : Schem
     ⟨((Over.pullback (Spec.algebraMap K L)).mapIso eB).symm ≪≫
       TauCeti.AlgebraicGeometry.pullbackSpecIsoOfAlgEquiv K B.obj L (Fin m → L) b⟩⟩
 
-/-- **A morphism of constant rank between split schemes over a field is a trivial cover.**
-Let `p : E ⟶ S` have rank `d` at every point, where `S` and `E` are identified with
-`Spec (Fin n → L)` and `Spec (Fin m → L)` compatibly with their morphisms to `Spec L`; such a
-`p` is automatically finite and flat. Then `E` is `Spec (Fin d → Fin n → L)` over `S`, that is, `d`
-copies of `S`. -/
+/-- *A morphism of constant rank between split schemes over a field is a trivial cover.* Let
+$`p : E \longrightarrow S` have rank {lean}`d` at every point, where {lean}`S` and {lean}`E` are
+identified with {lean}`Spec (CommRingCat.of (Fin n → L))` and
+{lean}`Spec (CommRingCat.of (Fin m → L))` compatibly with their morphisms to
+$`\operatorname{Spec} L`; such a {lean}`p` is automatically finite and flat. Then {lean}`E` is
+{lean}`Spec (CommRingCat.of (Fin d → Fin n → L))` over {lean}`S`, that is, {lean}`d` copies of
+{lean}`S`. -/
 theorem exists_split_of_finrank_eq {L : Type u} [Field L] {S E : Scheme.{u}} {n m d : ℕ}
     (p : E ⟶ S) (hp : ∀ s, p.finrank s = d)
     (e : S ≅ Spec (.of (Fin n → L))) (eE : E ≅ Spec (.of (Fin m → L)))
@@ -170,10 +177,10 @@ theorem exists_split_of_finrank_eq {L : Type u} [Field L] {S E : Scheme.{u}} {n 
     Spec.algebraMap, ← Spec.map_comp, Iso.symm_hom, Quiver.Hom.unop_op, hψ, hφp, p₀,
     Iso.hom_inv_id_assoc]
 
-/-- **A finite étale scheme of rank `n` has `n` points over a Galois extension of degree dividing
-`n!`.** For a finite étale morphism `f : X ⟶ Spec K` of rank `n` there is a finite Galois
-extension `L / K` of degree dividing `n!` such that exactly `n` morphisms `Spec L ⟶ X` lie over
-`Spec K`. -/
+/-- *A finite étale scheme of rank $`n` has $`n` points over a Galois extension of degree dividing
+$`n!`.* For a finite étale morphism $`f : X \longrightarrow \operatorname{Spec} K` of rank $`n`
+there is a finite Galois extension $`L / K` of degree dividing $`n!` such that exactly $`n`
+morphisms $`\operatorname{Spec} L \longrightarrow X` lie over $`\operatorname{Spec} K`. -/
 theorem exists_natCard_hom_eq_finrank_of_isFinite_of_etale {K : Type u} [Field K]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [IsFinite f] [Etale f] (s : Spec (.of K)) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L)

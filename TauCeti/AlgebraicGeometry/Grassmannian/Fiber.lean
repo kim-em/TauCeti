@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Grassmannian.UniversalSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of the universal subgroup with their inclusions
 
-Let `N` be a point of the Hopf-ideal locus over an `R`-algebra `A`. The fibre of the universal
-family over its classifying map is already identified with `Spec ((A ⊗[R] H) ⧸ N)`. Here we
-identify the inclusion of that fibre: it is the quotient closed immersion into
-`Spec (A ⊗[R] H)`. Thus the identification retains the closed subscheme, rather than only
-its abstract scheme over `Spec A`.
+Let $`N` be a point of the Hopf-ideal locus over an $`R`-algebra $`A`. The fibre of the universal
+family over its classifying map is already identified with
+$`\operatorname{Spec} ((A \otimes_{R} H) / N)`. Here we identify the inclusion of that fibre: it is
+the quotient closed immersion into $`\operatorname{Spec} (A \otimes_{R} H)`. Thus the identification
+retains the closed subscheme, rather than only its abstract scheme over $`\operatorname{Spec} A`.
 
-`isPullback_universalSubgroup_arrow` gives the cartesian square for the actual representative
-arrow of `universalSubgroup`. The ambient base-change square is
-`isPullback_toSchemeHopfIdealLocusGrp`. Both squares hold for every algebra `A`, with no
-flatness or reducedness hypothesis.
+{forward (full := Module.Grassmannian.isPullback_universalSubgroup_arrow)}`isPullback_universalSubgroup_arrow`
+gives the cartesian square for the actual representative arrow of
+{forward_lean (ns := Module.Grassmannian)}`universalSubgroup`. The ambient base-change square is
+{forward (full := Module.Grassmannian.isPullback_toSchemeHopfIdealLocusGrp)}`isPullback_toSchemeHopfIdealLocusGrp`.
+Both squares hold for every algebra $`A`, with no flatness or reducedness hypothesis.
 
 The construction uses the universal-family fibre comparison
-`isPullback_schemeHopfIdealLocusFamilyHom` and the two projections of the universal inclusion.
-The affine ambient square is Mathlib's spectrum of the tensor-product pushout.
+{name (full := Module.Grassmannian.isPullback_schemeHopfIdealLocusFamilyHom)}`isPullback_schemeHopfIdealLocusFamilyHom`
+and the two projections of the universal inclusion. The affine ambient square is Mathlib's spectrum
+of the tensor-product pushout.
 
 ## References
 
-* W. C. Waterhouse, *Introduction to Affine Group Schemes* (1979), §2.1, for closed subgroups
+* W. C. Waterhouse, _Introduction to Affine Group Schemes_ (1979), §2.1, for closed subgroups
   as Hopf-ideal quotients.
 -/
 
@@ -43,9 +48,10 @@ variable {R A H : Type u} [CommRing R] [CommRing A] [CommRing H]
   [Algebra R A] [HopfAlgebra R H] {k : ℕ}
   (N : G(k, A ⊗[R] H; A)) (hN : N.hopfIdealLocus = ⊥)
 
-/-- The map from `Spec (A ⊗[R] H)` into the ambient group scheme of the universal subgroup,
-over the point of the Hopf-ideal locus classifying `N`. Its components are the projection
-to `Spec H` and the classifying map after projection to `Spec A`. -/
+/-- The map from $`\operatorname{Spec} (A \otimes_{R} H)` into the ambient group scheme of the
+universal subgroup, over the point of the Hopf-ideal locus classifying {lean}`N`. Its components are
+the projection to $`\operatorname{Spec} H` and the classifying map after projection to
+$`\operatorname{Spec} A`. -/
 noncomputable def toSchemeHopfIdealLocusGrp :
     Spec (.of (A ⊗[R] H)) ⟶ (schemeHopfIdealLocusGrp R H k).X.left :=
   pullback.lift
@@ -58,7 +64,8 @@ noncomputable def toSchemeHopfIdealLocusGrp :
     exact (isPullback_SpecMap_of_isPushout _ _ _ _
       (CommRingCat.isPushout_tensorProduct R A H)).w.symm
 
-/-- The projection to `Spec H` of the ambient fibre map is induced by `h ↦ 1 ⊗ h`. -/
+/-- The projection to $`\operatorname{Spec} H` of the ambient fibre map is induced by
+$`h \mapsto 1 \otimes h`. -/
 @[simp, reassoc]
 theorem toSchemeHopfIdealLocusGrp_fst :
     toSchemeHopfIdealLocusGrp N hN ≫ pullback.fst (Spec.map (CommRingCat.ofHom (algebraMap R H)))
@@ -67,7 +74,7 @@ theorem toSchemeHopfIdealLocusGrp_fst :
         (Algebra.TensorProduct.includeRight : H →ₐ[R] A ⊗[R] H).toRingHom) :=
   pullback.lift_fst _ _ _
 
-/-- The ambient fibre map lies over the classifying point of `N`. -/
+/-- The ambient fibre map lies over the classifying point of {lean}`N`. -/
 @[simp, reassoc]
 theorem toSchemeHopfIdealLocusGrp_snd :
     toSchemeHopfIdealLocusGrp N hN ≫ pullback.snd (Spec.map (CommRingCat.ofHom (algebraMap R H)))
@@ -77,8 +84,8 @@ theorem toSchemeHopfIdealLocusGrp_snd :
         (schemeHopfIdealLocusHomEquiv R H k A ⟨N, hN⟩).val :=
   pullback.lift_snd _ _ _
 
-/-- The ambient group scheme pulled back along the point classifying `N` has underlying
-scheme `Spec (A ⊗[R] H)`, with its usual projection to `Spec A`. -/
+/-- The ambient group scheme pulled back along the point classifying {lean}`N` has underlying scheme
+$`\operatorname{Spec} (A \otimes_{R} H)`, with its usual projection to $`\operatorname{Spec} A`. -/
 theorem isPullback_toSchemeHopfIdealLocusGrp :
     IsPullback (toSchemeHopfIdealLocusGrp N hN)
       (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : A →+* A ⊗[R] H)))
@@ -94,7 +101,7 @@ theorem isPullback_toSchemeHopfIdealLocusGrp :
     (CommRingCat.isPushout_tensorProduct R A H)).flip
 
 /-- The fibre map into the universal family intertwines its closed immersion into the
-ambient group scheme with the quotient map by `N`. -/
+ambient group scheme with the quotient map by {lean}`N`. -/
 @[reassoc (attr := simp)]
 theorem toSchemeHopfIdealLocusFamily_toGrp :
     toSchemeHopfIdealLocusFamily N hN ≫ (schemeHopfIdealLocusFamilyToGrp R H k).left =
@@ -111,7 +118,8 @@ theorem toSchemeHopfIdealLocusFamily_toGrp :
       toSchemeHopfIdealLocusFamily_schemeHopfIdealLocusFamilyHom, toSchemeHopfIdealLocusGrp_snd]
     rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
-/-- The inclusion of the fibre is cut out by `N`; the square has vertical closed immersions. -/
+/-- The inclusion of the fibre is cut out by {lean}`N`; the square has vertical closed immersions.
+-/
 private theorem isPullback_schemeHopfIdealLocusFamilyToGrp :
     IsPullback (toSchemeHopfIdealLocusFamily N hN)
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (R := A ⊗[R] H) (N.hopfIdeal hN))))
@@ -122,7 +130,7 @@ private theorem isPullback_schemeHopfIdealLocusFamilyToGrp :
   convert (isPullback_schemeHopfIdealLocusFamilyHom N hN) using 1
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
-/-- The map from the quotient Hopf spectrum at `N` to the universal subgroup. It is the fibre
+/-- The map from the quotient Hopf spectrum at {lean}`N` to the universal subgroup. It is the fibre
 map into the universal family, read through the canonical identification of that family with
 the representative of the closed subgroup. -/
 noncomputable def toUniversalSubgroup :
@@ -131,7 +139,7 @@ noncomputable def toUniversalSubgroup :
   toSchemeHopfIdealLocusFamily N hN ≫ (universalSubgroupIso R H k).inv.hom.hom.left
 
 /-- The map into the universal subgroup respects the closed-subgroup inclusion: on the fibre
-it is the quotient closed immersion defined by `N`. -/
+it is the quotient closed immersion defined by {lean}`N`. -/
 @[reassoc (attr := simp)]
 theorem toUniversalSubgroup_arrow :
     toUniversalSubgroup N hN ≫ (universalSubgroup R H k).val.arrow.hom.hom.left =
@@ -142,7 +150,7 @@ theorem toUniversalSubgroup_arrow :
   simp only [Grp.comp_hom_hom, Over.comp_left, Grp.homMk_hom_hom] at h
   rw [toUniversalSubgroup, Category.assoc, h, toSchemeHopfIdealLocusFamily_toGrp]
 
-/-- The map into the universal subgroup lies over the point classifying `N`. -/
+/-- The map into the universal subgroup lies over the point classifying {lean}`N`. -/
 @[reassoc (attr := simp)]
 theorem toUniversalSubgroup_structureMap :
     toUniversalSubgroup N hN ≫
@@ -152,9 +160,10 @@ theorem toUniversalSubgroup_structureMap :
   rw [toUniversalSubgroup, Category.assoc, Over.w]
   exact toSchemeHopfIdealLocusFamily_schemeHopfIdealLocusFamilyHom N hN
 
-/-- The fibre of the universal closed-subgroup inclusion along the ambient base change
-classifying `N` is exactly the quotient closed immersion
-`Spec ((A ⊗[R] H) ⧸ N) ⟶ Spec (A ⊗[R] H)`. -/
+/-- The fibre of the universal closed-subgroup inclusion along the ambient base change classifying
+{lean}`N` is exactly the quotient closed immersion
+$`\operatorname{Spec} ((A \otimes_{R} H) / N) \longrightarrow \operatorname{Spec} (A \otimes_{R} H)`.
+-/
 theorem isPullback_universalSubgroup_arrow :
     IsPullback (toUniversalSubgroup N hN)
       (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (R := A ⊗[R] H) (N.hopfIdeal hN))))
@@ -168,8 +177,8 @@ theorem isPullback_universalSubgroup_arrow :
     (by rfl) (by simp)
     h.symm (by simp)
 
-/-- The underlying scheme of the universal subgroup pulls back along the point classifying
-`N` to the quotient Hopf spectrum, with its standard structure map to `Spec A`. -/
+/-- The underlying scheme of the universal subgroup pulls back along the point classifying {lean}`N`
+to the quotient Hopf spectrum, with its standard structure map to $`\operatorname{Spec} A`. -/
 theorem isPullback_universalSubgroup :
     IsPullback (toUniversalSubgroup N hN)
       (Spec.map (CommRingCat.ofHom (algebraMap A ((A ⊗[R] H) ⧸ N.hopfIdeal hN))))

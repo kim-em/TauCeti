@@ -10,31 +10,37 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.BaseChange
 public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.MapAlong
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
 import Mathlib.Analysis.Normed.Ring.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The point-valued Tate uniformisation map
 
-For a unit `q` of norm below one in a complete non-archimedean normed field, the Tate
-coordinates define `tateUniformization : Kˣ / q^ℤ → E_q(K)`. The identity coset maps to the
-point at infinity; all other cosets give affine points with the established Tate coordinates.
-In particular, the inverse image of infinity is exactly the identity coset, or `q^ℤ` when
-expressed on unit representatives.
+For a unit $`q` of norm below one in a complete non-archimedean normed field, the Tate coordinates
+define $`\operatorname{tateUniformization} : K^\times / q^{\mathbb{Z}} \to E_q(K)`. The identity
+coset maps to the point at infinity; all other cosets give affine points with the established Tate
+coordinates. In particular, the inverse image of infinity is exactly the identity coset, or
+$`q^{\mathbb{Z}}` when expressed on unit representatives.
 
-For a complete normed extension `L` of `K`, the Tate coordinates over `L` give
-`tateUniformizationBaseChange L q hq : Lˣ / q^ℤ → E_q(L)`, valued in the points of the base change
-of `E_q` to `L`. On classes coming from `Kˣ / q^ℤ`, it is the base change of
-`tateUniformization`, and it commutes with every continuous `K`-algebra map `L → M`, which acts on
-parameters through `tateParameterMap`.
+For a complete normed extension $`L` of $`K`, the Tate coordinates over $`L` give
+$`\operatorname{tateUniformizationBaseChange}(L, q, hq) : L^\times / q^{\mathbb{Z}} \to E_q(L)`,
+valued in the points of the base change of $`E_q` to $`L`. On classes coming from
+$`K^x / q^{\mathbb{Z}}`, it is the base change of
+{forward (full := TauCeti.tateUniformization)}`tateUniformization`, and it commutes with every
+continuous $`K`-algebra map $`L \to M`, which acts on parameters through
+{forward (full := TauCeti.tateParameterMap)}`tateParameterMap`.
 
 The map respects inversion and isometric coefficient embeddings. Its injectivity is proved in
-`TateCurve.Injectivity`, and its additivity, with the bundled homomorphism, in
-`TateCurve.Homomorphism`; its surjectivity, with the bundled isomorphism, in
-`TateCurve.Surjectivity`. The norm need not be discrete, and the characteristic is unrestricted.
+the Tate curve injectivity file, and its additivity, with the bundled homomorphism, in
+the Tate curve homomorphism file; its surjectivity, with the bundled isomorphism, in
+the Tate curve surjectivity file. The norm need not be discrete, and the characteristic is
+unrestricted.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
 -/
 
 public section
@@ -152,9 +158,10 @@ open WeierstrassCurve
 
 variable (L : Type*) [NormedField L] [NormedAlgebra K L] [CompleteSpace L] [IsUltrametricDist L]
 
-/-- The **Tate uniformisation over an extension** `L` of `K`, the map `Lˣ / q^ℤ → E_q(L)` into the
-points of the base change of `E_q` to `L`. It is `tateUniformization` for the image of `q` in `L`,
-transported along `baseChange_tateCurveAt`. -/
+/-- The *Tate uniformisation over an extension* {lean}`L` of {lean}`K`, the map
+$`L^x / q^{\mathbb{Z}} \to E_q(L)` into the points of the base change of $`E_q` to {lean}`L`. It is
+{name}`tateUniformization` for the image of {lean}`q` in {lean}`L`, transported along
+{name}`baseChange_tateCurveAt`. -/
 noncomputable def tateUniformizationBaseChange (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     (x : Lˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K L : K →* L) q)) :
     ((tateCurveAt q hq)⁄L).toAffine.Point :=
@@ -162,8 +169,8 @@ noncomputable def tateUniformizationBaseChange (q : Kˣ) (hq : ‖(q : K)‖ < 1
     (baseChange_tateCurveAt L q hq).symm)
     (tateUniformization _ ((by simpa using hq)) x)
 
-/-- The uniformisation over `L` is `tateUniformization` for the image of `q` in `L`, transported
-along `baseChange_tateCurveAt`. -/
+/-- The uniformisation over {lean}`L` is {name}`tateUniformization` for the image of {lean}`q` in
+{lean}`L`, transported along {name}`baseChange_tateCurveAt`. -/
 theorem tateUniformizationBaseChange_def (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     (x : Lˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K L : K →* L) q)) :
     tateUniformizationBaseChange L q hq x =
@@ -215,8 +222,9 @@ theorem tateUniformizationBaseChange_inv (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     cast_neg (baseChange_tateCurveAt L q hq).symm]
   rfl
 
-/-- **The Tate uniformisation is compatible with base change from `K`**: moving the image of a
-class of `Kˣ / q^ℤ` to `L` gives the image of the class it defines in `Lˣ / q^ℤ`. -/
+/-- *The Tate uniformisation is compatible with base change from {lean}`K`*: moving the image of a
+class of $`K^x / q^{\mathbb{Z}}` to {lean}`L` gives the image of the class it defines in
+$`L^x / q^{\mathbb{Z}}`. -/
 theorem tateUniformizationBaseChange_tateParameterBaseChange (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     (x : Kˣ ⧸ Subgroup.zpowers q) :
     tateUniformizationBaseChange L q hq (tateParameterBaseChange (algebraMap K L) q x) =
@@ -231,9 +239,9 @@ theorem tateUniformizationBaseChange_tateParameterBaseChange (q : Kˣ) (hq : ‖
 variable {L} {M : Type*} [NormedField M] [NormedAlgebra K M] [CompleteSpace M]
   [IsUltrametricDist M] [DecidableEq L] [DecidableEq M]
 
-/-- **The Tate uniformisation is compatible with continuous maps of extensions**: for a continuous
-`K`-algebra map `ι : L → M`, applying `ι` to the image of a parameter `x` gives the image of
-`ι x`. -/
+/-- *The Tate uniformisation is compatible with continuous maps of extensions*: for a continuous
+{lean}`K`-algebra map $`\iota : L \to M`, applying {lean}`ι` to the image of a parameter {lean}`x`
+gives the image of $`\iota x`. -/
 theorem map_tateUniformizationBaseChange (q : Kˣ) (hq : ‖(q : K)‖ < 1) (ι : L →ₐ[K] M)
     (hι : Continuous ι)
     (x : Lˣ ⧸ Subgroup.zpowers (Units.map (algebraMap K L : K →* L) q)) :

@@ -11,25 +11,28 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 import TauCeti.Analysis.Normed.Group.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points with `‖x‖ ≤ 1` on equations reducing to the nodal cubic
+# Points with $`\|x\| \le 1` on equations reducing to the nodal cubic
 
-Let `K` be an ultrametric normed field and `A₄, A₆ ∈ K` with `‖A₄‖, ‖A₆‖ < 1`. Modulo the maximal
-ideal, the equation `y² + xy = x³ + A₄x + A₆` (the shape of the Tate curve) is the nodal cubic
-`y² + xy = x³`. This file records two facts about its solutions with `‖x‖ = 1`, which reduce to
-nonsingular points of the nodal cubic other than the point at infinity: both tangent directions
-`y` and `x + y` at the node are units, and a line through the origin meets the curve in at most
-one such solution. It also records that a solution with `‖x‖ < 1` has `‖y‖ < 1`, so that it
-reduces to the node. No completeness, discreteness or characteristic assumption is needed.
+Let $`K` be an ultrametric normed field and $`A_4, A_6 \in K` with $`\|A_4\|, \|A_6\| < 1`. Modulo
+the maximal ideal, the equation $`y^2 + xy = x^3 + A_4x + A_6` (the shape of the Tate curve) is the
+nodal cubic $`y^2 + xy = x^3`. This file records two facts about its solutions with $`\|x\| = 1`,
+which reduce to nonsingular points of the nodal cubic other than the point at infinity: both tangent
+directions $`y` and $`x + y` at the node are units, and a line through the origin meets the curve in
+at most one such solution. It also records that a solution with $`\|x\| < 1` has $`\|y\| < 1`, so
+that it reduces to the node. No completeness, discreteness or characteristic assumption is needed.
 
 ## Main results
 
-* `TauCeti.norm_eq_one_and_norm_add_eq_one_of_equation`: a solution with `‖x‖ = 1` has
-  `‖y‖ = ‖x + y‖ = 1`.
-* `TauCeti.eq_and_eq_of_mul_eq_mul_of_equation`: two solutions with first coordinates of norm one
-  on a common line through the origin are equal.
-* `TauCeti.norm_lt_one_of_equation`: a solution with `‖x‖ < 1` has `‖y‖ < 1`.
+* {forward}`TauCeti.norm_eq_one_and_norm_add_eq_one_of_equation`: a solution with $`\|x\| = 1` has
+  $`\|y\| = \|x + y\| = 1`.
+* {forward}`TauCeti.eq_and_eq_of_mul_eq_mul_of_equation`: two solutions with first coordinates of
+  norm one on a common line through the origin are equal.
+* {forward}`TauCeti.norm_lt_one_of_equation`: a solution with $`\|x\| < 1` has $`\|y\| < 1`.
 -/
 
 public section
@@ -38,8 +41,8 @@ namespace TauCeti
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- On a curve `y² + xy = x³ + A₄x + A₆` with `‖A₄‖, ‖A₆‖ < 1`, a solution with `‖x‖ = 1` has
-`‖y‖ = ‖x + y‖ = 1`. -/
+/-- On a curve $`y^2 + xy = x^3 + A_4x + A_6` with $`\|A_4\|, \|A_6\| < 1`, a solution with
+$`\|x\| = 1` has $`\|y\| = \|x + y\| = 1`. -/
 theorem norm_eq_one_and_norm_add_eq_one_of_equation {A₄ A₆ x y : K} (hA₄ : ‖A₄‖ < 1)
     (hA₆ : ‖A₆‖ < 1) (hx : ‖x‖ = 1) (h : y ^ 2 + x * y = x ^ 3 + A₄ * x + A₆) :
     ‖y‖ = 1 ∧ ‖x + y‖ = 1 := by
@@ -63,9 +66,9 @@ theorem norm_eq_one_and_norm_add_eq_one_of_equation {A₄ A₆ x y : K} (hA₄ :
     rw [he] at hp
     nlinarith
 
-/-- **A line through the origin meets the curve in at most one point with `‖x‖ = 1`.** If
-`(x, y)` and `(X, Y)` solve `y² + xy = x³ + A₄x + A₆` with `‖A₄‖, ‖A₆‖ < 1`, both first coordinates
-have norm one and `x Y = y X`, then the two points are equal. -/
+/-- *A line through the origin meets the curve in at most one point with $`\|x\| = 1`.* If $`(x, y)`
+and $`(X, Y)` solve $`y^2 + xy = x^3 + A_4x + A_6` with $`\|A_4\|, \|A_6\| < 1`, both first
+coordinates have norm one and {lean}`x * Y = y * X`, then the two points are equal. -/
 theorem eq_and_eq_of_mul_eq_mul_of_equation {A₄ A₆ x y X Y : K} (hA₄ : ‖A₄‖ < 1)
     (hA₆ : ‖A₆‖ < 1) (hx : ‖x‖ = 1) (hX : ‖X‖ = 1) (h₁ : y ^ 2 + x * y = x ^ 3 + A₄ * x + A₆)
     (h₂ : Y ^ 2 + X * Y = X ^ 3 + A₄ * X + A₆) (h : x * Y = y * X) : X = x ∧ Y = y := by
@@ -87,8 +90,9 @@ theorem eq_and_eq_of_mul_eq_mul_of_equation {A₄ A₆ x y X Y : K} (hA₄ : ‖
   rw [hxX, mul_comm y] at h
   exact mul_left_cancel₀ hx0 h
 
-/-- On a curve `y² + xy = x³ + A₄x + A₆` with `‖A₄‖ ≤ 1` and `‖A₆‖ < 1`, a solution with `‖x‖ < 1`
-has `‖y‖ < 1`: it reduces to the origin, which is the node of the reduction when `‖A₄‖ < 1`. -/
+/-- On a curve $`y^2 + xy = x^3 + A_4x + A_6` with $`\|A_4\| \le 1` and $`\|A_6\| < 1`, a solution
+with $`\|x\| < 1` has $`\|y\| < 1`: it reduces to the origin, which is the node of the reduction
+when $`\|A_4\| < 1`. -/
 theorem norm_lt_one_of_equation {A₄ A₆ x y : K} (hA₄ : ‖A₄‖ ≤ 1) (hA₆ : ‖A₆‖ < 1)
     (hx : ‖x‖ < 1) (h : y ^ 2 + x * y = x ^ 3 + A₄ * x + A₆) : ‖y‖ < 1 := by
   by_contra! hy

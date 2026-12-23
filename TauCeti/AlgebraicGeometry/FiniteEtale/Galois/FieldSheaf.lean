@@ -12,52 +12,59 @@ public import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Subcanonical
 
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale sheaves on a field as sheaves on finite étale schemes
 
-Let `K` be a field. A scheme étale over `Spec K` is covered by affine opens, and an affine scheme
-étale over a field is finite over it. Hence the finite étale `K`-schemes form a dense subsite of
-the small étale site of `Spec K` (`TauCeti.FiniteEtaleScheme.toEtale`), and restriction is an
-equivalence between étale sheaves on `Spec K` and sheaves on finite étale `K`-schemes for the
-induced topology (`TauCeti.FiniteEtaleScheme.fieldSheafEquiv`). The coefficient category only
-needs limits of size `u`, so sheaves of sets, abelian groups and modules are covered. Transporting
-that topology along Galois theory for finite étale schemes,
-`TauCeti.FiniteEtaleScheme.galoisEquivalence K Ω`, gives the topology
-`TauCeti.FiniteEtaleScheme.galoisTopology K Ω` on finite continuous `Gal(Ω/K)`-sets, whose
-coverings are described here.
+Let $`K` be a field. A scheme étale over $`\operatorname{Spec} K` is covered by affine opens, and an
+affine scheme étale over a field is finite over it. Hence the finite étale $`K`-schemes form a dense
+subsite of the small étale site of $`\operatorname{Spec} K`
+({name}`TauCeti.FiniteEtaleScheme.toEtale`), and restriction is an equivalence between étale sheaves
+on $`\operatorname{Spec} K` and sheaves on finite étale $`K`-schemes for the induced topology
+({forward}`TauCeti.FiniteEtaleScheme.fieldSheafEquiv`). The coefficient category only needs limits
+of size $`u`, so sheaves of sets, abelian groups and modules are covered. Transporting that topology
+along Galois theory for finite étale schemes
+({name}`TauCeti.FiniteEtaleScheme.galoisEquivalence` for $`K` and $`\Omega`) gives the topology
+{forward}`TauCeti.FiniteEtaleScheme.galoisTopology` for $`K` and $`\Omega` on finite continuous
+$`\operatorname{Gal}(\Omega/K)`-sets, whose coverings are described here.
 
 This is the first half of the description of all étale sheaves on a field as continuous discrete
 Galois sets and modules (SGA 4, Exposé VIII, §2). The file
-`TauCeti.AlgebraicGeometry.FiniteEtale.Galois.SmoothSheaf` identifies `galoisTopology K Ω` with
-the jointly surjective topology and composes with the identification of sheaves on finite
-continuous `G`-sets with continuous discrete `G`-sets.
+{module -checked}`TauCeti.AlgebraicGeometry.FiniteEtale.Galois.SmoothSheaf` identifies
+{forward}`TauCeti.FiniteEtaleScheme.galoisTopology` with the jointly surjective topology and
+composes with the identification of sheaves on finite continuous $`G`-sets with continuous
+discrete $`G`-sets.
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleScheme.fieldTopology K`: the topology on finite étale `K`-schemes induced by
-  the small étale topology of `Spec K`.
-* `TauCeti.FiniteEtaleScheme.fieldSheafEquiv K A`: étale sheaves on `Spec K` with values in `A`
-  are sheaves on finite étale `K`-schemes.
-* `TauCeti.FiniteEtaleScheme.galoisTopology K Ω`: the topology on finite continuous
-  `Gal(Ω/K)`-sets transported from `fieldTopology K`.
+* {forward}`TauCeti.FiniteEtaleScheme.fieldTopology` for $`K`: the topology on finite étale
+  $`K`-schemes induced by the small étale topology of $`\operatorname{Spec} K`.
+* {forward}`TauCeti.FiniteEtaleScheme.fieldSheafEquiv` for $`K` and $`A`: étale sheaves on
+  $`\operatorname{Spec} K` with values in $`A` are sheaves on finite étale $`K`-schemes.
+* {forward}`TauCeti.FiniteEtaleScheme.galoisTopology` for $`K` and $`\Omega`: the topology on
+  finite continuous $`\operatorname{Gal}(\Omega/K)`-sets transported from
+  {forward}`TauCeti.FiniteEtaleScheme.fieldTopology` for $`K`.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.exists_ofArrows_toEtale_mem`: every scheme étale over a field is
-  covered by finite étale schemes, indexed by a type in the same universe.
-* `TauCeti.FiniteEtaleScheme.ofArrows_mem_fieldTopology_iff`: the coverings for
-  `fieldTopology K` are the jointly surjective families.
-* `TauCeti.FiniteEtaleScheme.ofArrows_mem_galoisTopology_iff`: the coverings for
-  `galoisTopology K Ω` are the families whose corresponding finite étale `K`-scheme morphisms are
-  jointly surjective.
-* `TauCeti.FiniteEtaleScheme.subcanonical_fieldTopology`,
-  `TauCeti.FiniteEtaleScheme.subcanonical_galoisTopology`: these topologies are subcanonical, being
-  induced from the subcanonical small étale topology of `Spec K`.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_ofArrows_toEtale_mem`: every scheme étale over a field
+  is covered by finite étale schemes, indexed by a type in the same universe.
+* {forward}`TauCeti.FiniteEtaleScheme.ofArrows_mem_fieldTopology_iff`: the coverings for
+  {forward}`TauCeti.FiniteEtaleScheme.fieldTopology` are the jointly surjective families.
+* {forward}`TauCeti.FiniteEtaleScheme.ofArrows_mem_galoisTopology_iff`: the coverings for
+  {forward}`TauCeti.FiniteEtaleScheme.galoisTopology` are the families whose corresponding finite
+  étale $`K`-scheme morphisms are jointly surjective.
+* {forward}`TauCeti.FiniteEtaleScheme.subcanonical_fieldTopology`,
+  {forward}`TauCeti.FiniteEtaleScheme.subcanonical_galoisTopology`: these topologies are
+  subcanonical, being induced from the subcanonical small étale topology of
+  $`\operatorname{Spec} K`.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé VIII, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé VIII, §2.
 * The Stacks Project, Tag 03QQ.
 -/
 
@@ -71,9 +78,9 @@ namespace TauCeti.FiniteEtaleScheme
 
 variable (K : Type u) [Field K]
 
-/-- **Schemes étale over a field are covered by finite étale schemes.** The affine opens of a
-scheme `U` étale over `Spec K` are finite étale over `Spec K`, and they cover `U` in the small
-étale site. -/
+/-- *Schemes étale over a field are covered by finite étale schemes.* The affine opens of a scheme
+{lean}`U` étale over $`\operatorname{Spec} K` are finite étale over $`\operatorname{Spec} K`, and
+they cover {lean}`U` in the small étale site. -/
 theorem exists_ofArrows_toEtale_mem (U : (Spec (.of K)).Etale) :
     ∃ (ι : Type u) (V : ι → FiniteEtaleScheme (Spec (.of K)))
       (f : ∀ i, (toEtale _).obj (V i) ⟶ U),
@@ -96,12 +103,13 @@ instance isCoverDense_toEtale :
     rw [Sieve.ofArrows_le_iff]
     exact fun i ↦ ⟨{ obj := V i, lift := 𝟙 _, map := f i }⟩
 
-/-- The topology on finite étale `K`-schemes induced by the small étale topology of `Spec K`. -/
+/-- The topology on finite étale {lean}`K`-schemes induced by the small étale topology of
+$`\operatorname{Spec} K`. -/
 noncomputable abbrev fieldTopology : GrothendieckTopology (FiniteEtaleScheme (Spec (.of K))) :=
   (toEtale (Spec (.of K))).inducedTopology (Scheme.smallEtaleTopology _)
 
-/-- **Coverings of finite étale schemes over a field.** A family of morphisms of finite étale
-`K`-schemes generates a covering sieve for `fieldTopology K` exactly when it is jointly
+/-- *Coverings of finite étale schemes over a field.* A family of morphisms of finite étale
+{lean}`K`-schemes generates a covering sieve for {lean}`fieldTopology K` exactly when it is jointly
 surjective. -/
 theorem ofArrows_mem_fieldTopology_iff {X : FiniteEtaleScheme (Spec (.of K))} {ι : Type*}
     {Y : ι → FiniteEtaleScheme (Spec (.of K))} (f : ∀ i, Y i ⟶ X) :
@@ -114,8 +122,8 @@ instance isOneHypercoverDense_toEtale :
       (Scheme.smallEtaleTopology _) :=
   Functor.IsOneHypercoverDense.of_hasPullbacks (exists_ofArrows_toEtale_mem K)
 
-/-- The topology on finite étale `K`-schemes induced from the small étale site of `Spec K` is
-subcanonical, as the small étale topology is. -/
+/-- The topology on finite étale {lean}`K`-schemes induced from the small étale site of
+$`\operatorname{Spec} K` is subcanonical, as the small étale topology is. -/
 instance subcanonical_fieldTopology : (fieldTopology K).Subcanonical :=
   GrothendieckTopology.subcanonical_of_full_of_faithful (toEtale _) _
     (Scheme.smallEtaleTopology _)
@@ -127,14 +135,16 @@ instance isEquivalence_sheafPushforwardContinuous_toEtale :
       (Scheme.smallEtaleTopology _)).IsEquivalence :=
   Functor.isEquivalence_of_isOneHypercoverDense.{u} _ _ _ _
 
-/-- **Étale sheaves on a field are sheaves on finite étale schemes.** Restriction along the
-inclusion of finite étale `K`-schemes into the small étale site of `Spec K` is an equivalence. -/
+/-- *Étale sheaves on a field are sheaves on finite étale schemes.* Restriction along the inclusion
+of finite étale {lean}`K`-schemes into the small étale site of $`\operatorname{Spec} K` is an
+equivalence. -/
 noncomputable def fieldSheafEquiv :
     Sheaf (Scheme.smallEtaleTopology (Spec (.of K))) A ≌ Sheaf (fieldTopology K) A :=
   ((toEtale (Spec (.of K))).sheafPushforwardContinuous A (fieldTopology K)
       (Scheme.smallEtaleTopology _)).asEquivalence
 
-/-- The functor of `fieldSheafEquiv K A` restricts a sheaf to finite étale `K`-schemes. -/
+/-- The functor of {lean}`fieldSheafEquiv K A` restricts a sheaf to finite étale {lean}`K`-schemes.
+-/
 @[simp] theorem fieldSheafEquiv_functor :
     (fieldSheafEquiv K A).functor =
       (toEtale (Spec (.of K))).sheafPushforwardContinuous A (fieldTopology K)
@@ -143,14 +153,15 @@ noncomputable def fieldSheafEquiv :
 
 variable (Ω : Type u) [Field Ω] [Algebra K Ω] [IsSepClosed Ω] [IsGalois K Ω]
 
-/-- The topology on finite continuous `Gal(Ω/K)`-sets corresponding to `fieldTopology K` under
-Galois theory for finite étale `K`-schemes. -/
+/-- The topology on finite continuous $`\operatorname{Gal}(\Omega/K)`-sets corresponding to
+{lean}`fieldTopology K` under Galois theory for finite étale {lean}`K`-schemes. -/
 noncomputable abbrev galoisTopology : GrothendieckTopology (ContAction FintypeCat.{u} Gal(Ω/K)) :=
   (galoisEquivalence K Ω).inverse.inducedTopology (fieldTopology K)
 
-/-- **Coverings of finite Galois sets.** A family of morphisms of finite continuous
-`Gal(Ω/K)`-sets generates a covering sieve for `galoisTopology K Ω` exactly when the corresponding
-morphisms of finite étale `K`-schemes are jointly surjective. -/
+/-- *Coverings of finite Galois sets.* A family of morphisms of finite continuous
+$`\operatorname{Gal}(\Omega/K)`-sets generates a covering sieve for {lean}`galoisTopology K Ω`
+exactly when the corresponding morphisms of finite étale {lean}`K`-schemes are jointly surjective.
+-/
 theorem ofArrows_mem_galoisTopology_iff {X : ContAction FintypeCat.{u} Gal(Ω/K)} {ι : Type*}
     {Y : ι → ContAction FintypeCat.{u} Gal(Ω/K)} (f : ∀ i, Y i ⟶ X) :
     Sieve.ofArrows Y f ∈ galoisTopology K Ω X ↔
@@ -158,8 +169,8 @@ theorem ofArrows_mem_galoisTopology_iff {X : ContAction FintypeCat.{u} Gal(Ω/K)
   rw [Functor.mem_inducedTopology_iff_of_isCoverDense, Sieve.functorPushforward_ofArrows]
   exact ofArrows_mem_fieldTopology_iff K _
 
-/-- The topology on finite continuous `Gal(Ω/K)`-sets transported from the small étale site of
-`Spec K` is subcanonical. -/
+/-- The topology on finite continuous $`\operatorname{Gal}(\Omega/K)`-sets transported from the
+small étale site of $`\operatorname{Spec} K` is subcanonical. -/
 instance subcanonical_galoisTopology : (galoisTopology K Ω).Subcanonical :=
   GrothendieckTopology.subcanonical_of_full_of_faithful (galoisEquivalence K Ω).inverse _
     (fieldTopology K)

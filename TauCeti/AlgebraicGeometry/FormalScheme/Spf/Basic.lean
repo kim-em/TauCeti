@@ -9,55 +9,64 @@ public import Mathlib.CategoryTheory.Filtered.Final
 public import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
 public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.CompletedNeighbourhood
 public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.IdealIndependence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal spectrum as a locally ringed space
 
-Let `A` be an adic ring of finite ideal type. The structure sheaf `O_{Spf A}` of the formal
-spectrum (`TauCeti.FormalScheme.Spf.structureSheaf`) has sections the completed localisation
-`A_{f}` over each basic open set `D(f)`, and these sets form a basis of the topology. Hence the
-stalk of `O_{Spf A}` at an open prime `p` is the colimit `colim_{f ∉ p} A_{f}` of the completed
-localisations along the restriction maps (EGA I, Ch. I, 10.1.5–10.1.6), which is a local ring
-with residue field `Frac(A ⧸ p)`
-(`TauCeti.FormalScheme.Spf.completedNeighbourhoodColimit_isLocalRing`, EGA I, Ch. 0, 7.6.17).
-So `Spf A`, with this structure sheaf, is a locally ringed space.
+Let $`A` be an adic ring of finite ideal type. The structure sheaf $`O_{\operatorname{Spf} A}` of
+the formal spectrum ({name}`TauCeti.FormalScheme.Spf.structureSheaf`) has sections the completed
+localisation $`A_f` over each basic open set $`D(f)`, and these sets form a basis of the topology.
+Hence the stalk of $`O_{\operatorname{Spf} A}` at an open prime $`p` is the colimit
+$`\operatorname{colim}_{f \notin p} A_{f}` of the completed localisations along the restriction maps
+(EGA I, Ch. I, 10.1.5–10.1.6), which is a local ring with residue field
+$`\operatorname{Frac}(A / p)`
+({name}`TauCeti.FormalScheme.Spf.completedNeighbourhoodColimit_isLocalRing`, EGA I, Ch. 0, 7.6.17).
+So $`\operatorname{Spf} A`, with this structure sheaf, is a locally ringed space.
 
-The comparison of the stalk with the colimit holds because the basic open neighbourhoods `D(f)`
-of `p` are cofinal among all open neighbourhoods of `p`. Locality of the stalks holds for the
+The comparison of the stalk with the colimit holds because the basic open neighbourhoods $`D(f)`
+of $`p` are cofinal among all open neighbourhoods of $`p`. Locality of the stalks holds for the
 structure sheaf built from every ideal of definition, by the comparison
-`TauCeti.FormalScheme.Spf.structureSheafIso` with the structure sheaf built from a finitely
+{name}`TauCeti.FormalScheme.Spf.structureSheafIso` with the structure sheaf built from a finitely
 generated one.
 
 ## Main definitions
 
-* `TauCeti.FormalScheme.Spf.completedNeighbourhoodCocone`: the germs at `p` of the sections over
-  the basic open sets `D(f)`, read as a cocone on the diagram of completed localisations `A_{f}`.
-* `TauCeti.FormalScheme.Spf.completedNeighbourhoodColimitIso`: the stalk of `O_{Spf A}` at `p` is
-  the colimit `colim_{f ∉ p} A_{f}`.
-* `TauCeti.FormalScheme.Spf`: the formal spectrum of an adic ring of finite ideal type, as a
-  locally ringed space.
-* `TauCeti.FormalScheme.Spf.stalkResidueFieldEquiv`: the residue field of `Spf A` at `p` is
-  `Frac(A ⧸ p)`.
-* `TauCeti.FormalScheme.Spf.topSectionsIso`: `Γ(⊤, O_{Spf A}) ≅ A` for `IsAdicRing A`.
+* {forward}`TauCeti.FormalScheme.Spf.completedNeighbourhoodCocone`: the germs at $`p` of the
+  sections over the basic open sets $`D(f)`, read as a cocone on the diagram of completed
+  localisations $`A_f`.
+* {forward}`TauCeti.FormalScheme.Spf.completedNeighbourhoodColimitIso`: the stalk of
+  $`O_{\operatorname{Spf} A}` at $`p` is the colimit $`\operatorname{colim}_{f \notin p} A_{f}`.
+* {forward}`TauCeti.FormalScheme.Spf`: the formal spectrum of an adic ring of finite ideal type, as
+  a locally ringed space.
+* {forward}`TauCeti.FormalScheme.Spf.stalkResidueFieldEquiv`: the residue field of
+  $`\operatorname{Spf} A` at $`p` is $`\operatorname{Frac}(A / p)`.
+* {forward}`TauCeti.FormalScheme.Spf.topSectionsIso`:
+  $`\Gamma(\top, O_{\operatorname{Spf} A}) \cong A` for an adic ring $`A`.
 
 ## Main results
 
-* `TauCeti.FormalScheme.Spf.completedNeighbourhoodIsColimit`: the germ cocone is a colimit cocone.
-* `TauCeti.FormalScheme.Spf.completedNeighbourhoodColimitIso_germ`: the comparison of the colimit
-  with the stalk restricts on `A_{f}` to the germ at `p` of the sections over `D(f)`.
-* `TauCeti.FormalScheme.Spf.stalk_isLocalRing`: the stalks of the structure sheaf of `Spf A` are
-  local rings.
-* `TauCeti.FormalScheme.Spf.stalkResidueFieldEquiv_residue_germ`: the residue field
-  isomorphism sends the residue class of `a ∈ A` to the image of `a` in `Frac(A ⧸ p)`.
-* `TauCeti.FormalScheme.Spf.algebraMap_comp_basicOpenSectionsIso_inv`: restricting global sections
-  of `Spf A` to `D(a)` corresponds to `algebraMap A (CompletedAway A a)`.
-* `TauCeti.FormalScheme.Spf.Γevaluation_topSectionsIso_inv_eq_zero_iff`,
-  `TauCeti.FormalScheme.Spf.basicOpen_topSectionsIso_inv`: vanishing in the residue field and
-  the ringed-space basic open of the global section attached to `a ∈ A`.
+* {forward}`TauCeti.FormalScheme.Spf.completedNeighbourhoodIsColimit`: the germ cocone is a colimit
+  cocone.
+* {forward}`TauCeti.FormalScheme.Spf.completedNeighbourhoodColimitIso_germ`: the comparison of the
+  colimit with the stalk restricts on $`A_f` to the germ at $`p` of the sections over $`D(f)`.
+* {forward}`TauCeti.FormalScheme.Spf.stalk_isLocalRing`: the stalks of the structure sheaf of
+  $`\operatorname{Spf} A` are local rings.
+* {forward}`TauCeti.FormalScheme.Spf.stalkResidueFieldEquiv_residue_germ`: the residue field
+  isomorphism sends the residue class of $`a \in A` to the image of $`a` in
+  $`\operatorname{Frac}(A / p)`.
+* {forward}`TauCeti.FormalScheme.Spf.algebraMap_comp_basicOpenSectionsIso_inv`: restricting global
+  sections of $`\operatorname{Spf} A` to $`D(a)` corresponds to the map {name}`algebraMap` from
+  $`A` to its completed localization {name}`TauCeti.AdicRing.CompletedAway` at $`a`.
+* {forward}`TauCeti.FormalScheme.Spf.Γevaluation_topSectionsIso_inv_eq_zero_iff`,
+  {forward}`TauCeti.FormalScheme.Spf.basicOpen_topSectionsIso_inv`: vanishing in the residue field
+  and the ringed-space basic open of the global section attached to $`a \in A`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.6.17, and
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.6.17, and
   Ch. I, §10.1 (10.1.2, 10.1.5, 10.1.6).
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY).
 -/
@@ -75,13 +84,14 @@ namespace Spf
 variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A]
   {I : Ideal A} (p : carrier A)
 
-/-- The basic open neighbourhoods `D(f)` of `p`, as open neighbourhoods of `p`. -/
+/-- The basic open neighbourhoods $`D(f)` of {lean}`p`, as open neighbourhoods of {lean}`p`. -/
 private def basicOpenNhds :
     BasicNeighbourhood p ⥤ (OpenNhds (X := TopCat.of (carrier A)) p)ᵒᵖ where
   obj f := op ⟨basicOpen f.elem, mem_basicOpen.mpr f.notMem⟩
   map h := (homOfLE h.le).op
 
-/-- The basic open neighbourhoods of `p` are cofinal among all open neighbourhoods of `p`. -/
+/-- The basic open neighbourhoods of {lean}`p` are cofinal among all open neighbourhoods of
+{lean}`p`. -/
 private instance final_basicOpenNhds : (basicOpenNhds p).Final := by
   refine Functor.final_of_exists_of_isFiltered _ (fun U ↦ ?_)
     fun _ _ ↦ ⟨_, 𝟙 _, Subsingleton.elim _ _⟩
@@ -91,17 +101,18 @@ private instance final_basicOpenNhds : (basicOpenNhds p).Final := by
 
 variable (hI : IsAdic I) (hIfg : I.FG)
 
-/-- The sections of `O_{Spf A}` over the basic open neighbourhoods of `p` form the diagram of
-completed localisations at `p`. -/
+/-- The sections of $`O_{\operatorname{Spf} A}` over the basic open neighbourhoods of {lean}`p` form
+the diagram of completed localisations at {lean}`p`. -/
 private noncomputable def completedNeighbourhoodDiagramIso :
     basicOpenNhds p ⋙ (OpenNhds.inclusion _).op ⋙ (structureSheaf hI).obj ≅
       completedNeighbourhoodDiagram p :=
   NatIso.ofComponents (fun f ↦ basicOpenSectionsIso hI hIfg f.elem) fun h ↦
     map_comp_basicOpenSectionsIso_hom hI hIfg h.le
 
-/-- The germs at `p` of the sections of `O_{Spf A}` over the basic open sets `D(f)` containing
-`p`, read through the identifications of these sections with the completed localisations `A_{f}`,
-form a cocone on the diagram `f ↦ A_{f}` with vertex the stalk of `O_{Spf A}` at `p`. -/
+/-- The germs at {lean}`p` of the sections of $`O_{\operatorname{Spf} A}` over the basic open sets
+$`D(f)` containing {lean}`p`, read through the identifications of these sections with the completed
+localisations $`A_f`, form a cocone on the diagram $`f \mapsto A_f` with vertex the stalk of
+$`O_{\operatorname{Spf} A}` at {lean}`p`. -/
 noncomputable def completedNeighbourhoodCocone : Cocone (completedNeighbourhoodDiagram p) where
   pt := TopCat.Presheaf.stalk (C := CommRingCat) (structureSheaf hI).obj p
   ι.app f := (basicOpenSectionsIso hI hIfg f.elem).inv ≫
@@ -115,15 +126,15 @@ noncomputable def completedNeighbourhoodCocone : Cocone (completedNeighbourhoodD
     simp only [AlgHom.toRingHom_eq_coe, ← key, Category.assoc, Iso.hom_inv_id_assoc]
     exact congrArg _ ((TopCat.Presheaf.germ_res _ _ _ _).trans (Category.comp_id _).symm)
 
-/-- The vertex of the germ cocone is the stalk of `O_{Spf A}` at `p`. -/
+/-- The vertex of the germ cocone is the stalk of $`O_{\operatorname{Spf} A}` at {lean}`p`. -/
 @[simp]
 theorem completedNeighbourhoodCocone_pt :
     (completedNeighbourhoodCocone p hI hIfg).pt =
       TopCat.Presheaf.stalk (C := CommRingCat) (structureSheaf hI).obj p :=
   (rfl)
 
-/-- The leg of the germ cocone at `A_{f}` is the germ at `p` of the corresponding section over
-`D(f)`. -/
+/-- The leg of the germ cocone at $`A_f` is the germ at {lean}`p` of the corresponding section over
+$`D(f)`. -/
 theorem completedNeighbourhoodCocone_ι_app (f : BasicNeighbourhood p) :
     (completedNeighbourhoodCocone p hI hIfg).ι.app f ≫
         eqToHom (completedNeighbourhoodCocone_pt p hI hIfg) =
@@ -132,8 +143,9 @@ theorem completedNeighbourhoodCocone_ι_app (f : BasicNeighbourhood p) :
           (mem_basicOpen.mpr f.notMem) :=
   (Category.comp_id _)
 
-/-- The stalk of `O_{Spf A}` at `p` is the colimit of the completed localisations `A_{f}` over the
-basic open neighbourhoods `D(f)` of `p` (EGA I, Ch. I, 10.1.6). -/
+/-- The stalk of $`O_{\operatorname{Spf} A}` at {lean}`p` is the colimit of the completed
+localisations $`A_f` over the basic open neighbourhoods $`D(f)` of {lean}`p` (EGA I, Ch. I, 10.1.6).
+-/
 noncomputable def completedNeighbourhoodIsColimit :
     IsColimit (completedNeighbourhoodCocone p hI hIfg) :=
   -- the germ cocone is the colimit cocone of the stalk, restricted along the cofinal basic
@@ -142,15 +154,16 @@ noncomputable def completedNeighbourhoodIsColimit :
     (Functor.Final.isColimitWhiskerEquiv (basicOpenNhds p) _).symm
       (colimit.isColimit _)).ofIsoColimit (Cocone.ext (Iso.refl _))
 
-/-- The colimit `colim_{f ∉ p} A_{f}` of the completed localisations of `A` over the basic open
-neighbourhoods of `p` is isomorphic to the stalk of `O_{Spf A}` at `p`. -/
+/-- The colimit $`\operatorname{colim}_{f \notin p} A_{f}` of the completed localisations of
+{lean}`A` over the basic open neighbourhoods of {lean}`p` is isomorphic to the stalk of
+$`O_{\operatorname{Spf} A}` at {lean}`p`. -/
 noncomputable def completedNeighbourhoodColimitIso :
     colimit (completedNeighbourhoodDiagram p) ≅
       TopCat.Presheaf.stalk (C := CommRingCat) (structureSheaf hI).obj p :=
   (colimit.isColimit _).coconePointUniqueUpToIso (completedNeighbourhoodIsColimit p hI hIfg)
 
-/-- On the completed localisation `A_{f}`, the comparison of the colimit with the stalk is the
-germ at `p` of the corresponding section over `D(f)`. -/
+/-- On the completed localisation $`A_f`, the comparison of the colimit with the stalk is the
+germ at {lean}`p` of the corresponding section over $`D(f)`. -/
 @[reassoc (attr := simp)]
 theorem completedNeighbourhoodColimitIso_germ (f : BasicNeighbourhood p) :
     colimit.ι (completedNeighbourhoodDiagram p) f ≫
@@ -161,8 +174,8 @@ theorem completedNeighbourhoodColimitIso_germ (f : BasicNeighbourhood p) :
   (colimit.isColimit _).comp_coconePointUniqueUpToIso_hom
     (completedNeighbourhoodIsColimit p hI hIfg) f
 
-/-- The stalks of the structure sheaf of `Spf A`, built from any ideal of definition, are local
-rings (EGA I, Ch. I, 10.1.6). -/
+/-- The stalks of the structure sheaf of {lean}`Spf A`, built from any ideal of definition, are
+local rings (EGA I, Ch. I, 10.1.6). -/
 theorem stalk_isLocalRing :
     IsLocalRing (TopCat.Presheaf.stalk (C := CommRingCat) (structureSheaf hI).obj p) := by
   obtain ⟨hI₀fg, hI₀, -⟩ := IsAdicRing.ideal_spec (A := A)
@@ -175,13 +188,14 @@ theorem stalk_isLocalRing :
 
 end Spf
 
-/-- The **formal spectrum** `Spf A` of an adic ring `A` of finite ideal type, as a locally ringed
-space (EGA I, Ch. I, 10.1.2): its points are the open prime ideals of `A`, and its structure sheaf
-is `lim_n O_{Spec (A ⧸ I ^ (n + 1))}` for the chosen ideal of definition `I`.
+/-- The *formal spectrum* {lean}`Spf A` of an adic ring {lean}`A` of finite ideal type, as a locally
+ringed space (EGA I, Ch. I, 10.1.2): its points are the open prime ideals of {lean}`A`, and its
+structure sheaf is $`\lim_n O_{\operatorname{Spec} (A / I^{n + 1})}` for the chosen ideal of
+definition $`I`.
 
 The body is exposed so that the underlying space and the structure sheaf are definitionally
-`TauCeti.FormalScheme.Spf.carrier A` and `TauCeti.FormalScheme.Spf.structureSheaf`, whose API then
-applies to `Spf A` directly. -/
+{lean}`TauCeti.FormalScheme.Spf.carrier A` and {name}`TauCeti.FormalScheme.Spf.structureSheaf`,
+whose API then applies to {lean}`Spf A` directly. -/
 @[expose] noncomputable def Spf (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
     [IsAdicRing A] : LocallyRingedSpace.{u} where
   carrier := TopCat.of (Spf.carrier A)
@@ -191,12 +205,12 @@ applies to `Spf A` directly. -/
 
 variable (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A]
 
-/-- The points of `Spf A` are the open prime ideals of `A`. -/
+/-- The points of {lean}`Spf A` are the open prime ideals of {lean}`A`. -/
 theorem Spf_carrier : (Spf A).carrier = TopCat.of (Spf.carrier A) :=
   (rfl)
 
-/-- The structure sheaf of `Spf A` is the limit of the structure sheaves of the thickenings
-`Spec (A ⧸ I ^ (n + 1))`, for the chosen ideal of definition `I`. -/
+/-- The structure sheaf of {lean}`Spf A` is the limit of the structure sheaves of the thickenings
+$`\operatorname{Spec} (A / I^{n + 1})`, for the chosen ideal of definition $`I`. -/
 theorem Spf_presheaf :
     (Spf A).presheaf = (Spf.structureSheaf (IsAdicRing.ideal_spec A).2.1).obj :=
   (rfl)
@@ -205,12 +219,12 @@ namespace Spf
 
 variable {A}
 
-/-- The stalk of `Spf A` at an open prime `p` of `A` is a local ring. This is the instance of
-`Spf A` as a locally ringed space, for points written as open primes. -/
+/-- The stalk of {lean}`Spf A` at an open prime {lean}`p` of {lean}`A` is a local ring. This is the
+instance of {lean}`Spf A` as a locally ringed space, for points written as open primes. -/
 instance isLocalRing_stalk (p : carrier A) : IsLocalRing ((Spf A).presheaf.stalk p) :=
   (Spf A).isLocalRing p
 
-/-- The residue field of `Spf A` at an open prime `p` is the fraction field of `A ⧸ p`
+/-- The residue field of {lean}`Spf A` at an open prime {lean}`p` is the fraction field of $`A / p`
 (EGA I, Ch. I, 10.1.6). -/
 noncomputable def stalkResidueFieldEquiv (p : carrier A) :
     (Spf A).residueField p ≃+* FractionRing (A ⧸ (p : PrimeSpectrum A).asIdeal) :=
@@ -218,8 +232,9 @@ noncomputable def stalkResidueFieldEquiv (p : carrier A) :
     completedNeighbourhoodColimitIso p (IsAdicRing.ideal_spec A).2.1 (IsAdicRing.ideal_spec A).1
   (IsLocalRing.ResidueField.mapEquiv e.commRingCatIsoToRingEquiv).symm.trans (stalkResidueIso p)
 
-/-- The residue field isomorphism sends the residue class of the germ at `p` of the section
-over `D(f)` corresponding to `a ∈ A` to the image of `a` in `Frac(A ⧸ p)`. -/
+/-- The residue field isomorphism sends the residue class of the germ at {lean}`p` of the section
+over $`D(f)` corresponding to $`a \in A` to the image of {lean}`a` in $`\operatorname{Frac}(A / p)`.
+-/
 @[simp]
 theorem stalkResidueFieldEquiv_residue_germ {p : carrier A} (f : BasicNeighbourhood p) (a : A) :
     stalkResidueFieldEquiv p ((Spf A).residue p
@@ -239,20 +254,23 @@ theorem stalkResidueFieldEquiv_residue_germ {p : carrier A} (f : BasicNeighbourh
   exact (congrArg (fun x ↦ stalkResidueIso p (IsLocalRing.residue _ x)) h).trans
     (stalkResidueIso_coeff p f a)
 
-/-- The global sections of `Spf A` are canonically isomorphic to `A` (EGA I, Ch. I, 10.1.3). -/
+/-- The global sections of {lean}`Spf A` are canonically isomorphic to {lean}`A` (EGA I, Ch. I,
+10.1.3). -/
 noncomputable def topSectionsIso (A : Type u) [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsAdicRing A] : (Spf A).presheaf.obj (op ⊤) ≅ CommRingCat.of A :=
   have := (IsAdicRing.ideal_spec A).2.2; globalSectionsIso (IsAdicRing.ideal_spec A).2.1
 
-/-- `topSectionsIso A` is `globalSectionsIso` at the chosen ideal of definition of `A`. -/
+/-- {lean}`topSectionsIso A` is {name}`globalSectionsIso` at the chosen ideal of definition of
+{lean}`A`. -/
 theorem topSectionsIso_def (A : Type u) [CommRing A] [TopologicalSpace A]
     [IsTopologicalRing A] [IsAdicRing A] :
     have := (IsAdicRing.ideal_spec A).2.2
     topSectionsIso A = globalSectionsIso (IsAdicRing.ideal_spec A).2.1 := by
   rfl
 
-/-- Restricting a global section of `Spf A` to `basicOpen a` corresponds under `topSectionsIso`
-and `basicOpenSectionsIso` to `algebraMap A (CompletedAway A a)`. -/
+/-- Restricting a global section of {lean}`Spf A` to {lean}`basicOpen a` corresponds under
+{name}`topSectionsIso` and {name}`basicOpenSectionsIso` to
+{lean}`algebraMap A (AdicRing.CompletedAway A a)`. -/
 @[reassoc] theorem algebraMap_comp_basicOpenSectionsIso_inv (a : A) :
     CommRingCat.ofHom (algebraMap A (AdicRing.CompletedAway A a)) ≫
         (basicOpenSectionsIso (IsAdicRing.ideal_spec A).2.1 (IsAdicRing.ideal_spec A).1 a).inv =
@@ -265,8 +283,8 @@ and `basicOpenSectionsIso` to `algebraMap A (CompletedAway A a)`. -/
           (homOfLE (le_top : basicOpen a ≤ ⊤)).op := rfl
   rw [h1, Category.assoc, globalSectionsIso_inv_comp_basicOpenSectionsIso_hom]
 
-/-- Under `stalkResidueFieldEquiv`, evaluating the global section attached to `a ∈ A` at an open
-prime `p` produces the image of `a` in `Frac(A ⧸ p)`. -/
+/-- Under {name}`stalkResidueFieldEquiv`, evaluating the global section attached to $`a \in A` at an
+open prime {lean}`p` produces the image of {lean}`a` in $`\operatorname{Frac}(A / p)`. -/
 theorem stalkResidueFieldEquiv_Γevaluation_topSectionsIso_inv (p : carrier A) (a : A) :
     stalkResidueFieldEquiv p ((Spf A).Γevaluation p ((topSectionsIso A).inv a)) =
       algebraMap (A ⧸ (p : PrimeSpectrum A).asIdeal)
@@ -287,8 +305,8 @@ theorem stalkResidueFieldEquiv_Γevaluation_topSectionsIso_inv (p : carrier A) (
     ((congrArg ((Spf A).presheaf.germ (basicOpen u.elem) p (mem_basicOpen.mpr u.notMem))
       hres).trans hgerm).symm).trans (stalkResidueFieldEquiv_residue_germ u a)
 
-/-- The global section attached to `a ∈ A` vanishes in the residue field of `Spf A` at `p` if and
-only if `a ∈ p`. -/
+/-- The global section attached to $`a \in A` vanishes in the residue field of {lean}`Spf A` at
+{lean}`p` if and only if $`a \in p`. -/
 @[simp] theorem Γevaluation_topSectionsIso_inv_eq_zero_iff (p : carrier A) (a : A) :
     (Spf A).Γevaluation p ((topSectionsIso A).inv a) = 0 ↔ a ∈ (p : PrimeSpectrum A).asIdeal := by
   have : IsDomain (A ⧸ (p : PrimeSpectrum A).asIdeal) := Ideal.Quotient.isDomain _
@@ -296,7 +314,8 @@ only if `a ∈ p`. -/
     stalkResidueFieldEquiv_Γevaluation_topSectionsIso_inv, IsFractionRing.to_map_eq_zero_iff,
     Ideal.Quotient.eq_zero_iff_mem]
 
-/-- The ringed-space basic open of the global section of `Spf A` attached to `a ∈ A` is `D(a)`. -/
+/-- The ringed-space basic open of the global section of {lean}`Spf A` attached to $`a \in A` is
+$`D(a)`. -/
 @[simp] theorem basicOpen_topSectionsIso_inv (a : A) :
     (Spf A).toRingedSpace.basicOpen ((topSectionsIso A).inv a) = basicOpen a := by
   ext p

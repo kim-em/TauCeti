@@ -7,16 +7,25 @@ module
 
 public import TauCeti.AlgebraicGeometry.FormalScheme.Basic
 public import TauCeti.Geometry.RingedSpace.LocallyRingedSpace.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inclusions between restrictions of a formal scheme to nested opens
 
-For opens `V ≤ W` of a formal scheme `X`, `TauCeti.FormalScheme.restrictHomOfLE` lifts
-`LocallyRingedSpace.restrictHomOfLE` to the inclusion `X.restrict V ⟶ X.restrict W`, compatibly
-with `ofRestrict` and `forgetToLocallyRingedSpace`, and `TauCeti.FormalScheme.restrictRestrictIso`
-lifts `LocallyRingedSpace.restrictRestrictIso` to identify `(X.restrict U).restrict V` with
-`X.restrict (U.isOpenEmbedding.functor.obj V)`. We also record the global-section restriction
-formula `ofRestrict_c_app_top_apply`.
+For opens $`V \le W` of a formal scheme $`X`, {forward}`TauCeti.FormalScheme.restrictHomOfLE` lifts
+{name (full := AlgebraicGeometry.LocallyRingedSpace.restrictHomOfLE)}`LocallyRingedSpace.restrictHomOfLE`
+to the inclusion
+{forward_lean (ns := TauCeti.FormalScheme)}`(X : FormalScheme).restrict V ⟶ X.restrict W`,
+compatibly with {forward_lean (ns := TauCeti.FormalScheme)}`ofRestrict` and
+{forward_lean (ns := TauCeti.FormalScheme)}`forgetToLocallyRingedSpace`, and
+{forward}`TauCeti.FormalScheme.restrictRestrictIso` lifts
+{name (full := AlgebraicGeometry.LocallyRingedSpace.restrictRestrictIso)}`LocallyRingedSpace.restrictRestrictIso`
+to identify {forward_lean (ns := TauCeti.FormalScheme)}`((X : FormalScheme).restrict U).restrict V`
+with $`\operatorname{restrict}(X, U(V))`, where $`U(V)` is the image of $`V` in $`X`. We also record
+the global-section restriction formula
+{forward (full := TauCeti.FormalScheme.ofRestrict_c_app_top_apply)}`ofRestrict_c_app_top_apply`.
 -/
 
 public section
@@ -29,7 +38,8 @@ namespace TauCeti.FormalScheme
 
 variable (X : FormalScheme.{u})
 
-/-- For opens `V ≤ W` of a formal scheme `X`, the inclusion `X.restrict V ⟶ X.restrict W`. -/
+/-- For opens $`V \le W` of a formal scheme {lean}`X`, the inclusion
+{lean}`X.restrict V ⟶ X.restrict W`. -/
 noncomputable def restrictHomOfLE {V W : Opens X} (h : V ≤ W) : X.restrict V ⟶ X.restrict W :=
   InducedCategory.homMk (X.toLocallyRingedSpace.restrictHomOfLE h)
 
@@ -38,7 +48,8 @@ theorem forgetToLocallyRingedSpace_map_restrictHomOfLE {V W : Opens X} (h : V �
     forgetToLocallyRingedSpace.map (X.restrictHomOfLE h) =
       X.toLocallyRingedSpace.restrictHomOfLE h := (rfl)
 
-/-- Composing `X.restrictHomOfLE h` with `X.ofRestrict W` recovers `X.ofRestrict V`. -/
+/-- Composing {lean}`X.restrictHomOfLE h` with {lean}`X.ofRestrict W` recovers
+{lean}`X.ofRestrict V`. -/
 @[reassoc (attr := simp)]
 theorem restrictHomOfLE_ofRestrict {V W : Opens X} (h : V ≤ W) :
     X.restrictHomOfLE h ≫ X.ofRestrict W = X.ofRestrict V :=
@@ -59,8 +70,8 @@ theorem restrictHomOfLE_comp {U V W : Opens X} (h : U ≤ V) (k : V ≤ W) :
     X.restrictHomOfLE h ≫ X.restrictHomOfLE k = X.restrictHomOfLE (h.trans k) :=
   InducedCategory.hom_ext (X.toLocallyRingedSpace.restrictHomOfLE_comp h k)
 
-/-- Iterated open restriction `(X.restrict U).restrict V` is canonically isomorphic to
-`X.restrict (U.isOpenEmbedding.functor.obj V)`. -/
+/-- Iterated open restriction {lean}`(X.restrict U).restrict V` is canonically isomorphic to
+{lean}`X.restrict (U.isOpenEmbedding.functor.obj V)`. -/
 noncomputable def restrictRestrictIso (U : Opens X) (V : Opens (X.restrict U)) :
     (X.restrict U).restrict V ≅ X.restrict (U.isOpenEmbedding.functor.obj V) :=
   InducedCategory.isoMk (X.toLocallyRingedSpace.restrictRestrictIso U V)
@@ -77,8 +88,9 @@ theorem forgetToLocallyRingedSpace_map_restrictRestrictIso_inv (U : Opens X)
     forgetToLocallyRingedSpace.map (X.restrictRestrictIso U V).inv =
       (X.toLocallyRingedSpace.restrictRestrictIso U V).inv := (rfl)
 
-/-- Composing `restrictRestrictIso.hom` with `X.ofRestrict (U(V))` gives the composite
-inclusion `(X.restrict U).ofRestrict V ≫ X.ofRestrict U`. -/
+/-- Composing {lean}`(X.restrictRestrictIso U V).hom` with
+{lean}`X.ofRestrict (U.isOpenEmbedding.functor.obj V)` gives the composite inclusion
+{lean}`(X.restrict U).ofRestrict V ≫ X.ofRestrict U`. -/
 @[reassoc (attr := simp)]
 theorem restrictRestrictIso_hom_ofRestrict (U : Opens X) (V : Opens (X.restrict U)) :
     (X.restrictRestrictIso U V).hom ≫ X.ofRestrict (U.isOpenEmbedding.functor.obj V) =
@@ -88,8 +100,8 @@ theorem restrictRestrictIso_hom_ofRestrict (U : Opens X) (V : Opens (X.restrict 
       forgetToLocallyRingedSpace_map_ofRestrict]
     exact X.toLocallyRingedSpace.restrictRestrictIso_hom_ofRestrict U V
 
-/-- Composing `restrictRestrictIso.hom` with `X.restrictHomOfLE` gives
-`(X.restrict U).ofRestrict V`. -/
+/-- Composing {lean}`(X.restrictRestrictIso U V).hom` with {lean}`X.restrictHomOfLE` gives
+{lean}`(X.restrict U).ofRestrict V`. -/
 @[reassoc (attr := simp)]
 theorem restrictRestrictIso_hom_restrictHomOfLE (U : Opens X) (V : Opens (X.restrict U))
     (h : U.isOpenEmbedding.functor.obj V ≤ U := fun _ ⟨x, _, hx⟩ ↦ hx ▸ x.property) :
@@ -99,8 +111,8 @@ theorem restrictRestrictIso_hom_restrictHomOfLE (U : Opens X) (V : Opens (X.rest
       forgetToLocallyRingedSpace_map_restrictHomOfLE, forgetToLocallyRingedSpace_map_ofRestrict]
     exact X.toLocallyRingedSpace.restrictRestrictIso_hom_restrictHomOfLE U V h
 
-/-- Composing `restrictRestrictIso.inv` with `(X.restrict U).ofRestrict V` gives
-`X.restrictHomOfLE`. -/
+/-- Composing {lean}`(X.restrictRestrictIso U V).inv` with {lean}`(X.restrict U).ofRestrict V` gives
+{lean}`X.restrictHomOfLE`. -/
 @[reassoc (attr := simp)]
 theorem restrictRestrictIso_inv_ofRestrict (U : Opens X) (V : Opens (X.restrict U))
     (h : U.isOpenEmbedding.functor.obj V ≤ U := fun _ ⟨x, _, hx⟩ ↦ hx ▸ x.property) :
@@ -110,8 +122,10 @@ theorem restrictRestrictIso_inv_ofRestrict (U : Opens X) (V : Opens (X.restrict 
       forgetToLocallyRingedSpace_map_ofRestrict, forgetToLocallyRingedSpace_map_restrictHomOfLE]
     exact X.toLocallyRingedSpace.restrictRestrictIso_inv_ofRestrict U V h
 
-/-- Restricting a global section along `X.ofRestrict U` at `op ⊤` applies `Γ(X, ⊤) → Γ(X, U)`
-followed by `restrictTopSectionsIso`. -/
+/-- Restricting a global section along {lean}`X.ofRestrict U` at $`op \top` applies
+$`\Gamma(X, \top) \to \Gamma(X, U)` followed by
+{name (full := AlgebraicGeometry.PresheafedSpace.restrictTopSectionsIso)}`restrictTopSectionsIso`.
+-/
 theorem ofRestrict_c_app_top_apply (U : Opens X) (s : X.presheaf.obj (op ⊤)) :
     (forgetToLocallyRingedSpace.map (X.ofRestrict U)).c.app (op ⊤) s =
       (X.toPresheafedSpace.restrictTopSectionsIso U).hom

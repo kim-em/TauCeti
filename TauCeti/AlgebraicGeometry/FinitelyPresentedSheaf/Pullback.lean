@@ -7,16 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of finitely presented sheaves
 
 Pullback of sheaves of modules along any morphism of schemes preserves finite presentation
-(`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pullback`), so it restricts to an additive
-functor `TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.pullback f` on finitely presented
-sheaves, whose composite with the inclusion into module sheaves is the ordinary pullback. Along a
-flat morphism it preserves monomorphisms of the underlying module sheaves
-(`TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.mono_pullback_map_hom`).
+({name}`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_pullback`), so it restricts to an
+additive functor {forward_lean}`TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.pullback f` on
+finitely presented sheaves, whose composite with the inclusion into module sheaves is the ordinary
+pullback. Along a flat morphism it preserves monomorphisms of the underlying module sheaves
+({forward}`TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.mono_pullback_map_hom`).
 -/
 
 public section

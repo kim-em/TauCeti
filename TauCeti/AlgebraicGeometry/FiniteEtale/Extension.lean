@@ -12,61 +12,65 @@ import TauCeti.RingTheory.Etale.PuncturedFiniteness
 
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.RamificationLocus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending finite étale covers from their sections
 
-For a Noetherian local ring `A` of depth at least two, a finite étale cover `V` of its
-punctured spectrum extends to `Spec A` if and only if `Γ(V, ⊤)` is finite étale over `A`.
-The extension in the reverse direction is the spectrum of the sections algebra.
+For a Noetherian local ring $`A` of depth at least two, a finite étale cover $`V` of its punctured
+spectrum extends to $`\operatorname{Spec} A` if and only if $`\Gamma(V, \top)` is finite étale over
+$`A`. The extension in the reverse direction is the spectrum of the sections algebra.
 
 The section-recovery result
-`TauCeti.AlgebraicGeometry.Spec.presheaf_map_leTop_bijective_of_flat` recovers the algebra of
+{name}`TauCeti.AlgebraicGeometry.Spec.presheaf_map_leTop_bijective_of_flat` recovers the algebra of
 an existing extension. In the other direction Mathlib's
-`AlgebraicGeometry.Scheme.isPullback_toSpecΓ_toSpecΓ` identifies an affine morphism over a
+{name}`AlgebraicGeometry.Scheme.isPullback_toSpecΓ_toSpecΓ` identifies an affine morphism over a
 quasi-affine scheme with the restriction of the morphism on spectra of global sections.
 
-Whether or not `V` extends, its sections form a finite torsion-free algebra over a Noetherian
-local domain `A` of depth at least two, which is finite étale over `A_𝔭` at every prime `𝔭` other
-than the maximal ideal. Torsion freeness holds over any local ring, since `V` is flat over
-`Spec A` (`AlgebraicGeometry.Scheme.Hom.isTorsionFree_appTop`). Base change to `A_𝔭` is computed
-by restricting `V` along `Spec A_𝔭 ⟶ Spec A`, which factors through the punctured spectrum.
-Finiteness then follows from the trace-form argument of
-`TauCeti.IsLocalRing.finite_of_finiteEtale_localization`.
+Whether or not $`V` extends, its sections form a finite torsion-free algebra over a Noetherian local
+domain $`A` of depth at least two, which is finite étale over $`A_{\mathfrak{p}}` at every prime
+$`\mathfrak{p}` other than the maximal ideal. Torsion freeness holds over any local ring, since $`V`
+is flat over $`\operatorname{Spec} A` ({name}`AlgebraicGeometry.Scheme.Hom.isTorsionFree_appTop`).
+Base change to $`A_{\mathfrak{p}}` is computed by restricting $`V` along
+$`\operatorname{Spec} A_{\mathfrak{p}} \longrightarrow \operatorname{Spec} A`, which factors through
+the punctured spectrum. Finiteness then follows from the trace-form argument of
+{name}`TauCeti.IsLocalRing.finite_of_finiteEtale_localization`.
 
-If purity holds for `A`, every finite étale cover of the punctured spectrum extends, so its
-sections are finite étale over `A`. Applied to the restriction of `Spec B` for a finite
-`A`-algebra `B` étale away from the closed point, this shows that `B` is étale over `A` whenever
-`B` is recovered from its sections over the preimage of the punctured spectrum.
+If purity holds for $`A`, every finite étale cover of the punctured spectrum extends, so its
+sections are finite étale over $`A`. Applied to the restriction of $`\operatorname{Spec} B` for a
+finite $`A`-algebra $`B` étale away from the closed point, this shows that $`B` is étale over $`A`
+whenever $`B` is recovered from its sections over the preimage of the punctured spectrum.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.extends_iff_sections_finiteEtale`: a finite étale cover of the punctured
-  spectrum extends exactly when its sections are finite étale over `A` (Stacks, Lemma 58.20.2
-  (0BLK)).
-* `TauCeti.IsLocalRing.extends_iff_sections_etale`: over a local domain, finiteness of the
-  sections is automatic, so the cover extends exactly when its sections are étale over `A`.
-* `TauCeti.IsLocalRing.isTorsionFree_sections`: the sections of a finite étale cover of the
+* {forward}`TauCeti.IsLocalRing.extends_iff_sections_finiteEtale`: a finite étale cover of the
+  punctured spectrum extends exactly when its sections are finite étale over $`A` (Stacks, Lemma
+  58.20.2 (0BLK)).
+* {forward}`TauCeti.IsLocalRing.extends_iff_sections_etale`: over a local domain, finiteness of the
+  sections is automatic, so the cover extends exactly when its sections are étale over $`A`.
+* {forward}`TauCeti.IsLocalRing.isTorsionFree_sections`: the sections of a finite étale cover of the
   punctured spectrum are torsion free.
-* `TauCeti.IsLocalRing.finiteEtale_tensorProduct_sections_of_comap_ne`: their base change to an
-  `A`-algebra with no prime over the maximal ideal is finite étale; in particular
-  (`TauCeti.IsLocalRing.finiteEtale_tensorProduct_sections`) their base change to `A_𝔭` is finite
-  étale for every prime `𝔭` other than the maximal ideal.
-* `TauCeti.IsLocalRing.finite_sections`: over a Noetherian local domain of depth at least two,
-  they are a finite `A`-module.
+* {forward}`TauCeti.IsLocalRing.finiteEtale_tensorProduct_sections_of_comap_ne`: their base change
+  to an $`A`-algebra with no prime over the maximal ideal is finite étale; in particular
+  ({forward}`TauCeti.IsLocalRing.finiteEtale_tensorProduct_sections`) their base change to
+  $`A_{\mathfrak{p}}` is finite étale for every prime $`\mathfrak{p}` other than the maximal ideal.
+* {forward}`TauCeti.IsLocalRing.finite_sections`: over a Noetherian local domain of depth at least
+  two, they are a finite $`A`-module.
 
   spectrum extends across the closed point if and only if its sections are finite étale.
-* `TauCeti.Algebra.etale_of_purityHolds_of_bijective`: over a Noetherian local ring of depth at
-  least two for which purity holds, a finite algebra is étale, provided it is étale at every prime
-  not lying over the closed point and is recovered from its sections over the preimage of the
-  punctured spectrum.
+* {forward}`TauCeti.Algebra.etale_of_purityHolds_of_bijective`: over a Noetherian local ring of
+  depth at least two for which purity holds, a finite algebra is étale, provided it is étale at
+  every prime not lying over the closed point and is recovered from its sections over the preimage
+  of the punctured spectrum.
 
 ## References
 
 * [The Stacks Project, Lemma 58.20.2](https://stacks.math.columbia.edu/tag/0BLK).
 * [The Stacks Project, Lemma 58.20.3](https://stacks.math.columbia.edu/tag/0BM9), whose
   sections functor sends a finite étale cover of the punctured spectrum to its ring of sections,
-  a finite torsion-free `A`-algebra.
+  a finite torsion-free $`A`-algebra.
 -/
 
 public section
@@ -174,18 +178,20 @@ theorem extends_iff_sections_finiteEtale (hdepth : 2 ≤ depth (ModuleCat.of A A
     exact Over.isoMk h.isoPullback.symm h.isoPullback_inv_snd
 
 omit [IsNoetherianRing A] in
-/-- The sections of a finite étale cover of the punctured spectrum of a local ring `A` are a
-torsion-free `A`-algebra, since the cover is flat over `Spec A`. The algebra structure is induced
-by the cover's structure morphism followed by the punctured-spectrum inclusion. -/
+/-- The sections of a finite étale cover of the punctured spectrum of a local ring {lean}`A` are a
+torsion-free {lean}`A`-algebra, since the cover is flat over $`\operatorname{Spec} A`. The algebra
+structure is induced by the cover's structure morphism followed by the punctured-spectrum inclusion.
+-/
 theorem isTorsionFree_sections (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
     letI := (((Scheme.ΓSpecIso (.of A)).inv ≫
       (V.obj.hom ≫ (puncturedSpectrum A).ι).appTop).hom).toAlgebra
     Module.IsTorsionFree A Γ(V.obj.left, ⊤) :=
   (V.obj.hom ≫ (puncturedSpectrum A).ι).isTorsionFree_appTop
 
-/-- Let `A` be a Noetherian local ring of depth at least two and `V` a finite étale cover of its
-punctured spectrum. For every `A`-algebra `B` none of whose primes lies over the maximal ideal,
-the base change `B ⊗[A] Γ(V, ⊤)` of the sections of `V` is finite étale over `B`. -/
+/-- Let {lean}`A` be a Noetherian local ring of depth at least two and {lean}`V` a finite étale
+cover of its punctured spectrum. For every {lean}`A`-algebra {lean}`B` none of whose primes lies
+over the maximal ideal, the base change $`B \otimes_{A} \Gamma(V, \top)` of the sections of
+{lean}`V` is finite étale over {lean}`B`. -/
 theorem finiteEtale_tensorProduct_sections_of_comap_ne (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) (B : Type u) [CommRing B]
     [Algebra A B] (hB : ∀ q : Ideal B, q.IsPrime → q.comap (algebraMap A B) ≠ maximalIdeal A) :
@@ -228,9 +234,10 @@ theorem finiteEtale_tensorProduct_sections_of_comap_ne (hdepth : 2 ≤ depth (Mo
   exact ⟨RingHom.finite_algebraMap.1 ((IsFinite.SpecMap_iff _).1 hfin),
     RingHom.etale_algebraMap.1 ((HasRingHomProperty.Spec_iff (P := @Etale)).1 het)⟩
 
-/-- Let `A` be a Noetherian local ring of depth at least two and `V` a finite étale cover of its
-punctured spectrum. For every prime `𝔭` other than the maximal ideal, the base change
-`A_𝔭 ⊗[A] Γ(V, ⊤)` of the sections of `V` is finite étale over `A_𝔭`. -/
+/-- Let {lean}`A` be a Noetherian local ring of depth at least two and {lean}`V` a finite étale
+cover of its punctured spectrum. For every prime $`\mathfrak{p}` other than the maximal ideal, the
+base change $`A_{\mathfrak{p}} \otimes_{A} \Gamma(V, \top)` of the sections of {lean}`V` is finite
+étale over $`A_{\mathfrak{p}}`. -/
 theorem finiteEtale_tensorProduct_sections (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) (p : Ideal A) [p.IsPrime]
     (hp : p ≠ maximalIdeal A) :
@@ -244,9 +251,9 @@ theorem finiteEtale_tensorProduct_sections (hdepth : 2 ≤ depth (ModuleCat.of A
       (IsLocalRing.le_maximalIdeal hq.ne_top)).trans
         Localization.AtPrime.under_maximalIdeal.le)).symm
 
-/-- Let `A` be a Noetherian local domain of depth at least two. The sections of a finite étale
-cover of the punctured spectrum of `A` form a finite `A`-module. The algebra structure is induced
-by the cover's structure morphism followed by the punctured-spectrum inclusion. -/
+/-- Let {lean}`A` be a Noetherian local domain of depth at least two. The sections of a finite étale
+cover of the punctured spectrum of {lean}`A` form a finite {lean}`A`-module. The algebra structure
+is induced by the cover's structure morphism followed by the punctured-spectrum inclusion. -/
 theorem finite_sections [IsDomain A] (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
     letI := (((Scheme.ΓSpecIso (.of A)).inv ≫
@@ -258,10 +265,11 @@ theorem finite_sections [IsDomain A] (hdepth : 2 ≤ depth (ModuleCat.of A A))
   finite_of_finiteEtale_localization hdepth _ fun p _ hp ↦
     finiteEtale_tensorProduct_sections A hdepth V p hp
 
-/-- Let `A` be a Noetherian local domain of depth at least two. A finite étale cover `V` of the
-punctured spectrum of `A` extends to a finite étale scheme over `Spec A` if and only if its ring of
-sections is étale over `A`; finiteness of the sections is automatic. The algebra structure is
-induced by the cover's structure morphism followed by the punctured-spectrum inclusion. -/
+/-- Let {lean}`A` be a Noetherian local domain of depth at least two. A finite étale cover {lean}`V`
+of the punctured spectrum of {lean}`A` extends to a finite étale scheme over
+$`\operatorname{Spec} A` if and only if its ring of sections is étale over {lean}`A`; finiteness of
+the sections is automatic. The algebra structure is induced by the cover's structure morphism
+followed by the punctured-spectrum inclusion. -/
 @[stacks 0BM9 "last assertion"]
 theorem extends_iff_sections_etale [IsDomain A] (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) :
@@ -279,10 +287,10 @@ namespace TauCeti.Algebra
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] [IsLocalRing A]
   [IsNoetherianRing A] [Module.Finite A B]
 
-/-- Let `A` be a Noetherian local ring of depth at least two for which purity holds, and let `B`
-be a finite `A`-algebra which is étale over `A` at every prime not lying over the maximal ideal.
-If restriction of sections from `Spec B` to the preimage of the punctured spectrum of `A` is
-bijective, then `B` is étale over `A`. -/
+/-- Let {lean}`A` be a Noetherian local ring of depth at least two for which purity holds, and let
+{lean}`B` be a finite {lean}`A`-algebra which is étale over {lean}`A` at every prime not lying over
+the maximal ideal. If restriction of sections from $`\operatorname{Spec} B` to the preimage of the
+punctured spectrum of {lean}`A` is bijective, then {lean}`B` is étale over {lean}`A`. -/
 theorem etale_of_purityHolds_of_bijective (hpurity : IsLocalRing.PurityHolds A)
     (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (hsections : Function.Bijective (Spec.map (CommRingCat.ofHom (algebraMap A B)) ⁻¹ᵁ

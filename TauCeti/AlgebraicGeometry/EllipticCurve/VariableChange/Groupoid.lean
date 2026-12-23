@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Smooth
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.HopfAlgebroid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth projections of the affine Weierstrass groupoid
@@ -15,19 +18,21 @@ The source and target projections of the represented Weierstrass groupoid are th
 of the left and right units of its Hopf algebroid. Inversion exchanges them. This file
 constructs their identity section and inversion isomorphism, and proves that both projections
 are smooth of relative dimension four and surjective, using the arbitrary-coefficient-ring
-results of `TauCeti/AlgebraicGeometry/EllipticCurve/VariableChange/Smooth.lean`.
+results of {module}`TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Smooth`.
 
-At the level of rings, the right unit `η_R` is flat (`flat_rightUnit`). Hence, if the classifying
-map `ℤ[a₁, ⋯, a₆] →+* R` of a Weierstrass curve `W` is flat, so is the classifying map of the
-universal change of variables of `W` over `R[u, u⁻¹, r, s, t]`, which is the base change of `η_R`
-along it (`WeierstrassCurve.flat_specialize_universalChange_smul_baseChange`).
+At the level of rings, the right unit $`\eta_R` is flat
+({forward (full := TauCeti.WeierstrassHopfAlgebroid.flat_rightUnit)}`flat_rightUnit`). Hence, if the
+classifying map (a ring homomorphism from $`\mathbb{Z}[a_1, \cdots, a_6]` to $`R`) of a Weierstrass
+curve $`W` is flat, so is the classifying map of the universal change of variables of $`W` over
+$`R[u, u^{-1}, r, s, t]`, which is the base change of $`\eta_R` along it
+({forward}`WeierstrassCurve.flat_specialize_universalChange_smul_baseChange`).
 
 These are properties of the affine groupoid; identifying its quotient with a moduli stack
 requires the separate moduli and descent comparisons.
 
 ## References
 
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, §3, for the Weierstrass
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, §3, for the Weierstrass
   groupoid and its coefficient and arrow rings.
 -/
 
@@ -111,8 +116,8 @@ theorem inversion_hom_target : inversion.hom ≫ target = source := by
 theorem identity_inversion_hom : identity ≫ inversion.hom = identity := by
   simp [identity_def, inversion_hom, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
-/-- **The right unit is flat.** It is the faithfully flat left unit followed by the conjugation,
-which is an isomorphism (`conjugation_comp_algebraMap`). -/
+/-- *The right unit is flat.* It is the faithfully flat left unit followed by the conjugation,
+which is an isomorphism ({name}`conjugation_comp_algebraMap`). -/
 theorem flat_rightUnit : rightUnit.Flat := by
   rw [← conjugation_comp_algebraMap]
   exact (RingHom.flat_algebraMap_iff.mpr inferInstance).comp
@@ -151,11 +156,12 @@ namespace WeierstrassCurve
 
 open TauCeti.WeierstrassChange TauCeti.WeierstrassHopfAlgebroid
 
-/-- **Flatness over the atlas passes to the pulled-back atlas.** If the classifying map
-`ℤ[a₁, ⋯, a₆] →+* R` of a Weierstrass curve `W` is flat, then so is the classifying map of the
-target `C • W` of the universal change of variables `C` over `R[u, u⁻¹, r, s, t]`, the base change
-of the flat right unit along `W.specialize` (`map_specialize_comp_rightUnit`). It is stated for
-coefficient rings in `Type`, the universe of `ℤ[a₁, ⋯, a₆]`, as is `ChangeRing.flat_map`. -/
+/-- *Flatness over the atlas passes to the pulled-back atlas.* If the classifying map (a ring
+homomorphism from $`\mathbb{Z}[a_1, \cdots, a_6]` to $`R`) of a Weierstrass curve {lean}`W` is flat,
+then so is the classifying map of the target $`C \cdot W` of the universal change of variables $`C`
+over $`R[u, u^{-1}, r, s, t]`, the base change of the flat right unit along {lean}`W.specialize`
+({name}`map_specialize_comp_rightUnit`). It is stated for coefficient rings in {lean}`Type`, the
+universe of $`\mathbb{Z}[a_1, \cdots, a_6]`, as is {name}`ChangeRing.flat_map`. -/
 theorem flat_specialize_universalChange_smul_baseChange {R : Type} [CommRing R]
     (W : WeierstrassCurve R) (h : W.specialize.Flat) :
     (ChangeRing.universalChange R • W.baseChange (ChangeRing R)).specialize.Flat := by

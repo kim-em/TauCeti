@@ -8,36 +8,46 @@ module
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Basic
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Galois.ModuleSheaf.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Galois.Stalk
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stalk of the étale sheaf of a Galois representation
 
-Let `Ω` be a separably closed field, finite and Galois over `K` (as `ℂ` over `ℝ`), and `ρ` a
-representation of `Gal(Ω/K)` on a `Λ`-module `M`. The geometric point `Spec Ω ⟶ Spec K` is then
-finite étale, so the stalk there of an étale sheaf is its module of sections over `Spec Ω`. For
-`galoisModuleSheaf K Ω ρ` these sections are the `Gal(Ω/K)`-maps into `ρ` from the Galois set of
-`Spec Ω`, the `K`-embeddings `Ω → Ω`, on which `Gal(Ω/K)` acts simply transitively; evaluation at
-the identity identifies them with `M`
-(`TauCeti.FiniteEtaleScheme.etaleStalkGaloisModuleSheafEquiv`). Under this identification the
-Galois action on the stalk (`TauCeti.AlgebraicGeometry.Scheme.galoisStalkMap`) is `ρ`
-(`TauCeti.FiniteEtaleScheme.etaleStalkGaloisModuleSheafEquiv_galoisStalkMap`): `σ` acts on the
-stalk through `Spec σ`, which acts on the Galois set by `φ ↦ φ ∘ σ`.
+Let $`\Omega` be a separably closed field, finite and Galois over $`K` (as $`\mathbb{C}` over
+$`\mathbb{R}`), and $`\rho` a representation of $`\operatorname{Gal}(\Omega/K)` on a
+$`\Lambda`-module $`M`. The geometric point
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} K` is then finite étale, so the
+stalk there of an étale sheaf is its module of sections over $`\operatorname{Spec} \Omega`. For
+$`\operatorname{galoisModuleSheaf}(K, \Omega, \rho)` these sections are the
+$`\operatorname{Gal}(\Omega/K)`-maps into $`\rho` from the Galois set of
+$`\operatorname{Spec} \Omega`, the $`K`-embeddings $`\Omega \to \Omega`, on which
+$`\operatorname{Gal}(\Omega/K)` acts simply transitively; evaluation at the identity identifies them
+with $`M` ({forward}`TauCeti.FiniteEtaleScheme.etaleStalkGaloisModuleSheafEquiv`). Under this
+identification the Galois action on the stalk
+({name}`TauCeti.AlgebraicGeometry.Scheme.galoisStalkMap`) is $`\rho`
+({forward}`TauCeti.FiniteEtaleScheme.etaleStalkGaloisModuleSheafEquiv_galoisStalkMap`): $`\sigma`
+acts on the stalk through $`\operatorname{Spec} \sigma`, which acts on the Galois set by
+$`\varphi \mapsto \varphi \circ \sigma`.
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleScheme.etaleStalkGaloisModuleSheafEquiv`: the stalk of
-  `galoisModuleSheaf K Ω ρ` at `Spec Ω ⟶ Spec K` is `M`.
+* {forward}`TauCeti.FiniteEtaleScheme.etaleStalkGaloisModuleSheafEquiv`: the stalk of
+  $`\operatorname{galoisModuleSheaf}(K, \Omega, \rho)` at
+  $`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} K` is $`M`.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.galoisStalkMap_comp_pointSmallEtaleSheafFiberIso`: on sections over
-  `Spec Ω`, the Galois action on the stalk is restriction along `Spec σ`.
-* `TauCeti.FiniteEtaleScheme.etaleStalkGaloisModuleSheafEquiv_galoisStalkMap`: the Galois action
-  on the stalk is `ρ`.
+* {forward}`TauCeti.FiniteEtaleScheme.galoisStalkMap_comp_pointSmallEtaleSheafFiberIso`: on sections
+  over $`\operatorname{Spec} \Omega`, the Galois action on the stalk is restriction along
+  $`\operatorname{Spec} \sigma`.
+* {forward}`TauCeti.FiniteEtaleScheme.etaleStalkGaloisModuleSheafEquiv_galoisStalkMap`: the Galois
+  action on the stalk is $`\rho`.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé VIII, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé VIII, §2.
 -/
 
 public section
@@ -55,12 +65,12 @@ section FiniteSeparable
 variable (K L : Type u) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   [Algebra.IsSeparable K L]
 
-/-- `L`, finite and separable over `K`, as a finite étale `K`-algebra. -/
+/-- {lean}`L`, finite and separable over {lean}`K`, as a finite étale {lean}`K`-algebra. -/
 noncomputable abbrev finiteEtaleField : CommAlgCat.FiniteEtale.{u} K :=
   haveI : Algebra.Etale K L := Algebra.Etale.of_isSeparable K L
   CommAlgCat.FiniteEtale.of K L
 
-/-- `σ` as an endomorphism of the finite étale `K`-algebra `L`. -/
+/-- {lean}`σ` as an endomorphism of the finite étale {lean}`K`-algebra {lean}`L`. -/
 noncomputable abbrev finiteEtaleFieldHom (σ : Gal(L/K)) :
     finiteEtaleField K L ⟶ finiteEtaleField K L :=
   haveI : Algebra.Etale K L := Algebra.Etale.of_isSeparable K L
@@ -74,10 +84,12 @@ variable (K Ω : Type u) [Field K] [Field Ω] [Algebra K Ω] [IsSepClosed Ω] [I
 variable {Λ : Type u} [CommRing Λ] {M : Type u} [AddCommGroup M] [Module Λ M]
   (ρ : Representation Λ Gal(Ω/K) M)
 
-/-- **The stalk of the étale sheaf of a Galois representation.** For `Ω` finite over `K`, the stalk
-of `galoisModuleSheaf K Ω ρ` at the geometric point `Spec Ω ⟶ Spec K` is `M`: the point is étale,
-so the stalk is the module of sections over `Spec Ω`, which are the `Gal(Ω/K)`-maps from the
-`K`-embeddings `Ω → Ω` into `ρ`, and these are determined by their value at the identity. -/
+/-- *The stalk of the étale sheaf of a Galois representation.* For {lean}`Ω` finite over {lean}`K`,
+the stalk of {lean}`galoisModuleSheaf K Ω ρ` at the geometric point
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} K` is {lean}`M`: the point is
+étale, so the stalk is the module of sections over $`\operatorname{Spec} \Omega`, which are the
+$`\operatorname{Gal}(\Omega/K)`-maps from the {lean}`K`-embeddings $`\Omega \to \Omega` into
+{lean}`ρ`, and these are determined by their value at the identity. -/
 noncomputable def etaleStalkGaloisModuleSheafEquiv :
     (etaleStalk Λ (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).obj
       (galoisModuleSheaf K Ω ρ) ≃ₗ[Λ] M :=
@@ -93,8 +105,9 @@ noncomputable def etaleStalkGaloisModuleSheafEquiv :
       (S := (galoisFiber K Ω).obj (op (finiteEtaleField K Ω)))
       (AlgHom.id K Ω) (Algebra.IsAlgebraic.algEquivEquivAlgHom K Ω).bijective
 
-/-- `etaleStalkGaloisModuleSheafEquiv` sends an element of the stalk, viewed as a section over
-`Spec Ω`, to the value at the identity embedding of the corresponding `Gal(Ω/K)`-map. -/
+/-- {name}`etaleStalkGaloisModuleSheafEquiv` sends an element of the stalk, viewed as a section over
+$`\operatorname{Spec} \Omega`, to the value at the identity embedding of the corresponding
+$`\operatorname{Gal}(\Omega/K)`-map. -/
 theorem etaleStalkGaloisModuleSheafEquiv_apply
     (x : (etaleStalk Λ (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).obj
       (galoisModuleSheaf K Ω ρ)) :
@@ -112,9 +125,10 @@ theorem etaleStalkGaloisModuleSheafEquiv_apply
   (ContAction.modulePresheafObjEquivOfBijective_apply ρ _ _ _).trans
     (ContAction.modulePresheafObjEquiv_map_apply ρ _ _ _)
 
-/-- On sections over `Spec Ω`, the Galois action on the stalk is restriction along `Spec σ`. The
-stalk is identified with these sections through `pointSmallEtaleSheafFiberIso` and
-`toEtaleSpecObjIso`. -/
+/-- On sections over $`\operatorname{Spec} \Omega`, the Galois action on the stalk is restriction
+along $`\operatorname{Spec} \sigma`. The stalk is identified with these sections through
+{name (full := AlgebraicGeometry.Scheme.pointSmallEtaleSheafFiberIso)}`pointSmallEtaleSheafFiberIso`
+and {name}`toEtaleSpecObjIso`. -/
 theorem galoisStalkMap_comp_pointSmallEtaleSheafFiberIso (σ : Gal(Ω/K)) :
     (galoisStalkMap K Ω (ModuleCat.{u} Λ) σ).app (galoisModuleSheaf K Ω ρ) ≫
         (Scheme.pointSmallEtaleSheafFiberIso
@@ -152,8 +166,8 @@ theorem galoisStalkMap_comp_pointSmallEtaleSheafFiberIso (σ : Gal(Ω/K)) :
   -- `finiteEtaleFieldHom K Ω σ` is `σ` as a `K`-algebra map, so both sides are `Spec σ ≫ y.left`.
   rfl
 
-/-- The map of Galois sets induced by `Spec σ` sends the point corresponding to the identity
-embedding to its translate by `σ`. -/
+/-- The map of Galois sets induced by $`\operatorname{Spec} \sigma` sends the point corresponding to
+the identity embedding to its translate by {lean}`σ`. -/
 private theorem fiberFunctor_map_galoisEquivalence_map_spec_map (σ : Gal(Ω/K)) :
     (ContAction.fiberFunctor Gal(Ω/K)).map
         ((galoisEquivalence K Ω).functor.map ((spec (.of K)).map (finiteEtaleFieldHom K Ω σ).op))
@@ -184,8 +198,9 @@ private theorem fiberFunctor_map_galoisEquivalence_map_spec_map (σ : Gal(Ω/K))
   rw [hσ]
   exact ContAction.fiberFunctor_map_smul _ σ _
 
-/-- **The stalk is `ρ` as a Galois representation.** Under `etaleStalkGaloisModuleSheafEquiv`, the
-action of `σ ∈ Gal(Ω/K)` on the stalk (`galoisStalkMap`) is `ρ σ`. -/
+/-- *The stalk is {lean}`ρ` as a Galois representation.* Under
+{name}`etaleStalkGaloisModuleSheafEquiv`, the action of $`\sigma \in \operatorname{Gal}(\Omega/K)`
+on the stalk ({name}`galoisStalkMap`) is {lean}`ρ σ`. -/
 theorem etaleStalkGaloisModuleSheafEquiv_galoisStalkMap (σ : Gal(Ω/K))
     (x : (etaleStalk Λ (Spec.map (CommRingCat.ofHom (algebraMap K Ω)))).obj
       (galoisModuleSheaf K Ω ρ)) :

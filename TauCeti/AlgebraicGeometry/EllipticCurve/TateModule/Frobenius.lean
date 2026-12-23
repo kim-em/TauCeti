@@ -16,79 +16,88 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Reduction
 import TauCeti.AlgebraicGeometry.EllipticCurve.LocalPolynomial
 -- Proof-only: local-field structures on finite subextensions, and descent of points to them.
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Torsion prime to `p` at good, multiplicative and additive reduction
+# Torsion prime to $`p` at good, multiplicative and additive reduction
 
-Let `K` be a nonarchimedean local field whose residue field `k` has `q` elements, and let `W` be
-an elliptic curve over `K` given by a minimal equation with good reduction. Its reduction is an
-elliptic curve over `k` with Frobenius trace `a_q = q + 1 - #W_k(k)`. This file proves that an
-arithmetic Frobenius element satisfies `X² - a_q X + q` on the torsion of `W` of order prime to
-`p = char k` (Silverman AEC V.2.3.1 and VII.7.1):
+Let $`K` be a nonarchimedean local field whose residue field $`k` has $`q` elements, and let $`W` be
+an elliptic curve over $`K` given by a minimal equation with good reduction. Its reduction is an
+elliptic curve over $`k` with Frobenius trace $`a_q = q + 1 - \#W_k(k)`. This file proves that an
+arithmetic Frobenius element satisfies $`X^2 - a_q X + q` on the torsion of $`W` of order prime to
+$`p = \operatorname{char} k` (Silverman AEC V.2.3.1 and VII.7.1):
 
-`σ (σ P) = a_q • σ P - q • P`.
+$`\sigma(\sigma(P)) = a_q \cdot \sigma(P) - q \cdot P`.
 
-At multiplicative reduction the reduction is a nodal cubic, whose Frobenius trace `a_q` is `1` at a
-split and `-1` at a nonsplit node. Over a finite extension `L/K`, an automorphism acting on the
-residue field of `L` as the `q`-power map then acts as multiplication by `a_q q` on the torsion of
-order prime to `p` with nonsingular reduction, that is, in the subgroup `E₀(L)`:
+At multiplicative reduction the reduction is a nodal cubic, whose Frobenius trace $`a_q` is $`1` at
+a split and $`-1` at a nonsplit node. Over a finite extension $`L/K`, an automorphism acting on the
+residue field of $`L` as the $`q`-power map then acts as multiplication by $`a_q q` on the torsion
+of order prime to $`p` with nonsingular reduction, that is, in the subgroup $`E_0(L)`:
 
-`τ P = (a_q q) • P`.
+$`\tau P = (a_q q) \cdot P`.
 
-The general statements (`WeierstrassCurve.Affine.Point.map_map_eq_of_nsmul_eq_zero` and
-`WeierstrassCurve.Affine.Point.map_eq_zsmul_of_nsmul_eq_zero`, proved alongside the reduction of
-Frobenius elements) are over the fraction field `L` of a Dedekind domain, at a height-one prime `u`
-of good or multiplicative reduction, for an endomorphism `τ` of `L` acting on the
-residues at `u` as the `q`-power map. Reduction carries `τ` to the `q`-power map `Fr` on the points
-of the reduced curve
-(`WeierstrassCurve.Affine.Point.cast_nonsingularReductionHom_map_eq_map_frobeniusAlgHom`, and
-`WeierstrassCurve.Affine.Point.cast_reductionHom_map_eq_map_frobeniusAlgHom` at good reduction).
-At good reduction the reduced curve is elliptic and `Fr` satisfies `Fr² - a_q Fr + q = 0` there
-(`TauCeti.Isogeny.map_frobeniusAlgHom_map_frobeniusAlgHom`), so `τ (τ P) - a_q • τ P + q • P`
-reduces to the point at infinity. At multiplicative reduction the reduced curve is a nodal cubic,
-and on its nonsingular points `Fr` is multiplication by `a_q q`
-(`WeierstrassCurve.Affine.Point.map_frobeniusAlgHom_eq_zsmul`), so `τ P - (a_q q) • P` reduces to
-the point at infinity for `P` in `E₀`. In both cases that point is killed by the order of `P`,
-which is prime to `u`, and reduction is injective on such torsion
-(`WeierstrassCurve.Affine.Point.eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero`). A finite
-extension `L/K` of local fields is the fraction field of the discrete valuation ring `𝒪[L]`, and
-an automorphism of `L/K` acting on the residue field of `L` as `x ↦ x ^ q` is such a `τ`. Over
-`K^{alg}`, a point is defined over a finite normal subextension, on which an arithmetic Frobenius
-lift of `Gal(K^{alg}/K)` restricts to such an automorphism
-(`TauCeti.IsArithFrobeniusLift.restrictNormal_smul_residueField_eq_pow`).
+The general statements ({name}`WeierstrassCurve.Affine.Point.map_map_eq_of_nsmul_eq_zero` and
+{name}`WeierstrassCurve.Affine.Point.map_eq_zsmul_of_nsmul_eq_zero`, proved alongside the reduction
+of Frobenius elements) are over the fraction field $`L` of a Dedekind domain, at a height-one prime
+$`u` of good or multiplicative reduction, for an endomorphism $`\tau` of $`L` acting on the residues
+at $`u` as the $`q`-power map. Reduction carries $`\tau` to the $`q`-power map $`\operatorname{Fr}`
+on the points of the reduced curve
+({name}`WeierstrassCurve.Affine.Point.cast_nonsingularReductionHom_map_eq_map_frobeniusAlgHom`, and
+{name}`WeierstrassCurve.Affine.Point.cast_reductionHom_map_eq_map_frobeniusAlgHom` at good
+reduction). At good reduction the reduced curve is elliptic and $`\operatorname{Fr}` satisfies
+$`\operatorname{Fr}^2 - a_q \operatorname{Fr} + q = 0` there
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Frobenius.Charpoly")}`TauCeti.Isogeny.map_frobeniusAlgHom_map_frobeniusAlgHom`),
+so $`\tau(\tau(P)) - a_q \cdot \tau(P) + q \cdot P` reduces to the point at infinity. At
+multiplicative reduction the reduced curve is a nodal cubic, and on its nonsingular points
+$`\operatorname{Fr}` is multiplication by $`a_q q`
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Frobenius.Node")}`WeierstrassCurve.Affine.Point.map_frobeniusAlgHom_eq_zsmul`),
+so $`\tau P - (a_q q) \cdot P` reduces to the point at infinity for $`P` in $`E_0`. In both cases
+that point is killed by the order of $`P`, which is prime to $`u`, and reduction is injective on
+such torsion
+({name}`WeierstrassCurve.Affine.Point.eq_zero_of_reductionHom_eq_zero_of_nsmul_eq_zero`). A finite
+extension $`L/K` of local fields is the fraction field of the discrete valuation ring
+$`\mathcal{O}[L]`, and an automorphism of $`L/K` acting on the residue field of $`L` as
+$`x \mapsto x^q` is such a $`\tau`. Over $`K^{alg}`, a point is defined over a finite normal
+subextension, on which an arithmetic Frobenius lift of $`\operatorname{Gal}(K^{alg}/K)` restricts to
+such an automorphism ({name}`TauCeti.IsArithFrobeniusLift.restrictNormal_smul_residueField_eq_pow`).
 
 At additive reduction the reduction is a cuspidal cubic, whose nonsingular points have no torsion
-prime to `p`, and reduction is injective on the torsion of `E₀(L)` of order prime to `p`. So over
-every extension `L/K` of local fields the only point of `E₀(L)` of order prime to `p` is the point
-at infinity (`WeierstrassCurve.Affine.Point.eq_zero_of_hasAdditiveReduction`). This is what rules
-out additive reduction in the comparison of isogenous curves at multiplicative reduction.
+prime to $`p`, and reduction is injective on the torsion of $`E_0(L)` of order prime to $`p`. So
+over every extension $`L/K` of local fields the only point of $`E_0(L)` of order prime to $`p` is
+the point at infinity ({forward}`WeierstrassCurve.Affine.Point.eq_zero_of_hasAdditiveReduction`).
+This is what rules out additive reduction in the comparison of isogenous curves at multiplicative
+reduction.
 
-Read on the Tate module `T_ℓ E`, for `ℓ ≠ p`, this says that a Frobenius lift is a root of
-`X² - a_q X + q` there. Two values of `a_q` that both satisfy this on a point of order `ℓ` are
-congruent modulo `ℓ`. Since this holds for arbitrarily large primes `ℓ`, the Galois action on the
-prime-to-`p` torsion determines the integer `a_q`; this is what makes `a_q` an isogeny invariant
-(`TauCeti.Isogeny.frobeniusTrace_reduction_eq`). At multiplicative reduction, the relation
-`τ P = (a_q q) • P` at a point `P` and at its image under an isogeny compares the signs of the two
-nodes (`TauCeti.Isogeny.frobeniusTrace_reduction_eq_of_hasMultiplicativeReduction`).
+Read on the Tate module $`T_{\mathcal{l}} E`, for $`\mathcal{l} \ne p`, this says that a Frobenius
+lift is a root of $`X^2 - a_q X + q` there. Two values of $`a_q` that both satisfy this on a point
+of order $`\mathcal{l}` are congruent modulo $`\mathcal{l}`. Since this holds for arbitrarily large
+primes $`\mathcal{l}`, the Galois action on the prime-to-$`p` torsion determines the integer $`a_q`;
+this is what makes $`a_q` an isogeny invariant
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Isogeny")}`TauCeti.Isogeny.frobeniusTrace_reduction_eq`).
+At multiplicative reduction, the relation $`\tau P = (a_q q) \cdot P` at a point $`P` and at its
+image under an isogeny compares the signs of the two nodes
+({name (scope := "TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Isogeny")}`TauCeti.Isogeny.frobeniusTrace_reduction_eq_of_hasMultiplicativeReduction`).
 
 ## Main results
 
-* `WeierstrassCurve.Affine.Point.map_map_eq_of_hasGoodReduction`: over a finite extension `L/K`,
-  an automorphism acting on the residue field of `L` as the `q`-power map satisfies
-  `τ (τ P) = a_q • τ P - q • P` on the torsion of `W(L)` of order prime to `p`.
-* `WeierstrassCurve.Affine.Point.map_eq_zsmul_of_hasMultiplicativeReduction`: at multiplicative
-  reduction, over a finite extension `L/K`, such an automorphism satisfies `τ P = (a_q q) • P` on
-  the torsion of `E₀(L)` of order prime to `p`.
-* `WeierstrassCurve.Affine.Point.eq_zero_of_hasAdditiveReduction`: at additive reduction, over an
-  extension `L/K`, no nonzero point of `E₀(L)` has order prime to `p`.
-* `WeierstrassCurve.Affine.Point.map_map_eq_of_isArithFrobeniusLift`: an arithmetic Frobenius
-  lift satisfies `σ (σ P) = a_q • σ P - q • P` on the torsion of `W(K^{alg})` of order prime to
-  `p`.
+* {forward}`WeierstrassCurve.Affine.Point.map_map_eq_of_hasGoodReduction`: over a finite extension
+  $`L/K`, an automorphism acting on the residue field of $`L` as the $`q`-power map satisfies
+  $`\tau(\tau(P)) = a_q \cdot \tau(P) - q \cdot P` on the torsion of $`W(L)` of order prime to $`p`.
+* {forward}`WeierstrassCurve.Affine.Point.map_eq_zsmul_of_hasMultiplicativeReduction`: at
+  multiplicative reduction, over a finite extension $`L/K`, such an automorphism satisfies
+  $`\tau P = (a_q q) \cdot P` on the torsion of $`E_0(L)` of order prime to $`p`.
+* {forward}`WeierstrassCurve.Affine.Point.eq_zero_of_hasAdditiveReduction`: at additive reduction,
+  over an extension $`L/K`, no nonzero point of $`E_0(L)` has order prime to $`p`.
+* {forward}`WeierstrassCurve.Affine.Point.map_map_eq_of_isArithFrobeniusLift`: an arithmetic
+  Frobenius lift satisfies $`\sigma(\sigma(P)) = a_q \cdot \sigma(P) - q \cdot P` on the torsion of
+  $`W(K^{alg})` of order prime to $`p`.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], V.2.3.1, VII.3.1, VII.5 and
-  VII.7.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], V.2.3.1, VII.3.1, VII.5
+  and VII.7.
 -/
 
 public section
@@ -103,16 +112,16 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [Field L] [ValuativeRel L] [TopologicalSpace L]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [Module.Finite K L]
 
-/-! The proofs over a finite extension `L/K` apply the statements over the fraction field of a
-Dedekind domain to the discrete valuation ring `𝒪[L]`, at its maximal ideal
-`TauCeti.maximalPrime L`. The valuation ring `B` of its adic valuation is `𝒪[L]` again, and
-`WeierstrassCurve.integralModel_valuationSubring_maximalPrime` gives the integral model of `W` over
-`B`. The private declarations below supply its reduction and the action of a Frobenius on the
-residues of `B`. -/
+/-! The proofs over a finite extension $`L/K` apply the statements over the fraction field of a
+Dedekind domain to the discrete valuation ring $`\mathcal{O}[L]`, at its maximal ideal
+{lean}`TauCeti.maximalPrime L`. The valuation ring $`B` of its adic valuation is $`\mathcal{O}[L]`
+again, and {name}`WeierstrassCurve.integralModel_valuationSubring_maximalPrime` gives the integral
+model of $`W` over $`B`. The private declarations below supply its reduction and the action of a
+Frobenius on the residues of $`B`. -/
 
 omit [Module.Finite K L] in
-/-- The reduction of the base change of `W` over the valuation ring of `L` is the reduction of `W`
-over `𝒪[K]`, base changed to the residue field. -/
+/-- The reduction of the base change of {lean}`W` over the valuation ring of {lean}`L` is the
+reduction of {lean}`W` over $`\mathcal{O}[K]`, base changed to the residue field. -/
 private theorem integralModel_map_residue_maximalPrime (W : WeierstrassCurve K)
     [IsMinimal 𝒪[K] W] :
     (integralModel ((maximalPrime L).valuation L).valuationSubring (W⁄L)).map
@@ -123,9 +132,9 @@ private theorem integralModel_map_residue_maximalPrime (W : WeierstrassCurve K)
     WeierstrassCurve.baseChange, WeierstrassCurve.map_map, WeierstrassCurve.map_map]
   exact congrArg _ (RingHom.ext fun x ↦ (ResidueField.algebraMap_residue x).symm)
 
-/-- An automorphism of `L/K` acting on the residue field of `L` as the `q`-power map acts so on
-the residues of the adic valuation of the maximal ideal of `𝒪[L]`
-(`AlgEquiv.valuation_apply_sub_pow_lt_one`, read through the equivalent valuation). -/
+/-- An automorphism of $`L/K` acting on the residue field of {lean}`L` as the $`q`-power map acts so
+on the residues of the adic valuation of the maximal ideal of $`\mathcal{O}[L]`
+({name}`AlgEquiv.valuation_apply_sub_pow_lt_one`, read through the equivalent valuation). -/
 private theorem valuation_maximalPrime_sub_pow_lt_one {τ : Gal(L/K)}
     (hτ : ∀ x : 𝓀[L], τ • x = x ^ Nat.card 𝓀[K]) (x : L)
     (hx : (maximalPrime L).valuation L x ≤ 1) :
@@ -135,12 +144,13 @@ private theorem valuation_maximalPrime_sub_pow_lt_one {τ : Gal(L/K)}
 
 variable [DecidableEq L] {W : WeierstrassCurve K} [IsMinimal 𝒪[K] W]
 
-/-- **Frobenius on prime-to-`p` torsion at good reduction, over a finite extension.** Let `W` be a
-minimal equation with good reduction over a nonarchimedean local field `K` whose residue field
-has `q` elements, let `L/K` be a finite extension, and let `τ` be an automorphism of `L/K` acting
-on the residue field of `L` as `x ↦ x ^ q`. If `n • P = 0` for a point `P` of `W(L)` and an `n`
-nonzero in the residue field of `K`, then `τ (τ P) = a_q • τ P - q • P`, where `a_q` is the
-Frobenius trace of the reduction of `W`. -/
+/-- *Frobenius on prime-to-$`p` torsion at good reduction, over a finite extension.* Let {lean}`W`
+be a minimal equation with good reduction over a nonarchimedean local field {lean}`K` whose residue
+field has $`q` elements, let $`L/K` be a finite extension, and let {lean}`τ` be an automorphism of
+$`L/K` acting on the residue field of {lean}`L` as $`x \mapsto x^q`. If $`n \cdot P = 0` for a point
+{lean}`P` of $`W(L)` and an {lean}`n` nonzero in the residue field of {lean}`K`, then
+$`\tau(\tau(P)) = a_q \cdot \tau(P) - q \cdot P`, where $`a_q` is the Frobenius trace of the
+reduction of {lean}`W`. -/
 theorem Affine.Point.map_map_eq_of_hasGoodReduction (h : W.HasGoodReduction 𝒪[K])
     {τ : Gal(L/K)} (hτ : ∀ x : 𝓀[L], τ • x = x ^ Nat.card 𝓀[K]) {n : ℕ}
     (hn : (n : 𝓀[K]) ≠ 0) {P : (W⁄L).toAffine.Point} (hP : n • P = 0) :
@@ -159,13 +169,14 @@ theorem Affine.Point.map_map_eq_of_hasGoodReduction (h : W.HasGoodReduction 𝒪
     (by simpa only [Nat.card_eq_fintype_card] using valuation_maximalPrime_sub_pow_lt_one hτ)
     (natCast_notMem_maximalPrime hn) hP
 
-/-- **Frobenius on prime-to-`p` torsion at multiplicative reduction, over a finite extension.** Let
-`W` be an elliptic curve over a nonarchimedean local field `K` whose residue field has `q`
-elements, given by a minimal equation with multiplicative reduction, let `L/K` be a finite
-extension, and let `τ` be an automorphism of `L/K` acting on the residue field of `L` as
-`x ↦ x ^ q`. If `P` is a point of `W(L)` with nonsingular reduction and `n • P = 0` for an `n`
-nonzero in the residue field of `K`, then `τ P = (a_q q) • P`, where the Frobenius trace `a_q` of
-the reduction of `W` is `1` at split and `-1` at nonsplit multiplicative reduction. -/
+/-- *Frobenius on prime-to-$`p` torsion at multiplicative reduction, over a finite extension.* Let
+{lean}`W` be an elliptic curve over a nonarchimedean local field {lean}`K` whose residue field has
+$`q` elements, given by a minimal equation with multiplicative reduction, let $`L/K` be a finite
+extension, and let {lean}`τ` be an automorphism of $`L/K` acting on the residue field of {lean}`L`
+as $`x \mapsto x^q`. If {lean}`P` is a point of $`W(L)` with nonsingular reduction and
+$`n \cdot P = 0` for an {lean}`n` nonzero in the residue field of {lean}`K`, then
+$`\tau P = (a_q q) \cdot P`, where the Frobenius trace $`a_q` of the reduction of {lean}`W` is $`1`
+at split and $`-1` at nonsplit multiplicative reduction. -/
 theorem Affine.Point.map_eq_zsmul_of_hasMultiplicativeReduction [W.IsElliptic]
     (h : W.HasMultiplicativeReduction 𝒪[K]) {τ : Gal(L/K)}
     (hτ : ∀ x : 𝓀[L], τ • x = x ^ Nat.card 𝓀[K]) {n : ℕ} (hn : (n : 𝓀[K]) ≠ 0)
@@ -183,11 +194,11 @@ theorem Affine.Point.map_eq_zsmul_of_hasMultiplicativeReduction [W.IsElliptic]
     (natCast_notMem_maximalPrime hn) hP₀ hP
 
 omit [Module.Finite K L] in
-/-- **At additive reduction there is no torsion prime to `p` with nonsingular reduction, over an
-extension.** Let `W` be an elliptic curve over a nonarchimedean local field `K`, given by a minimal
-equation with additive reduction, and let `L/K` be an extension of nonarchimedean local fields. If
-`P` is a point of `W(L)` with nonsingular reduction and `n • P = 0` for an `n` nonzero in the
-residue field of `K`, then `P = 0`. -/
+/-- *At additive reduction there is no torsion prime to $`p` with nonsingular reduction, over an
+extension.* Let {lean}`W` be an elliptic curve over a nonarchimedean local field {lean}`K`, given by
+a minimal equation with additive reduction, and let $`L/K` be an extension of nonarchimedean local
+fields. If {lean}`P` is a point of $`W(L)` with nonsingular reduction and $`n \cdot P = 0` for an
+{lean}`n` nonzero in the residue field of {lean}`K`, then $`P = 0`. -/
 theorem Affine.Point.eq_zero_of_hasAdditiveReduction [W.IsElliptic]
     (h : W.HasAdditiveReduction 𝒪[K]) {n : ℕ} (hn : (n : 𝓀[K]) ≠ 0)
     {P : (W⁄L).toAffine.Point} (hP₀ : P ∈ (W⁄L).toAffine.nonsingularReduction (valuation L))
@@ -212,11 +223,13 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] [DecidableEq (AlgebraicClosure K)] {W : WeierstrassCurve K}
   [IsMinimal 𝒪[K] W]
 
-/-- **Frobenius on prime-to-`p` torsion at good reduction** (Silverman AEC V.2.3.1 and VII.7.1).
-Let `W` be a minimal equation with good reduction over a nonarchimedean local field `K` whose
-residue field has `q` elements, and let `σ` be an arithmetic Frobenius lift in `Gal(K^{alg}/K)`.
-If `n • P = 0` for a point `P` of `W(K^{alg})` and an `n` nonzero in the residue field of `K`, then
-`σ (σ P) = a_q • σ P - q • P`, where `a_q` is the Frobenius trace of the reduction of `W`. -/
+/-- *Frobenius on prime-to-$`p` torsion at good reduction* (Silverman AEC V.2.3.1 and VII.7.1). Let
+{lean}`W` be a minimal equation with good reduction over a nonarchimedean local field {lean}`K`
+whose residue field has $`q` elements, and let {lean}`σ` be an arithmetic Frobenius lift in
+$`\operatorname{Gal}(K^{alg}/K)`. If $`n \cdot P = 0` for a point {lean}`P` of $`W(K^{alg})` and an
+{lean}`n` nonzero in the residue field of {lean}`K`, then
+$`\sigma(\sigma(P)) = a_q \cdot \sigma(P) - q \cdot P`, where $`a_q` is the Frobenius trace of the
+reduction of {lean}`W`. -/
 theorem Affine.Point.map_map_eq_of_isArithFrobeniusLift (h : W.HasGoodReduction 𝒪[K])
     {σ : Gal(AlgebraicClosure K/K)} (hσ : IsArithFrobeniusLift K σ) {n : ℕ}
     (hn : (n : 𝓀[K]) ≠ 0) {P : (W⁄(AlgebraicClosure K)).toAffine.Point} (hP : n • P = 0) :

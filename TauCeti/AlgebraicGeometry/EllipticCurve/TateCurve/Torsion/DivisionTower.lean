@@ -8,16 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Torsion.Galois
 import TauCeti.RingTheory.Perfection
 
+set_option doc.verso true
+
 /-!
 # Compatible division points of a Tate curve
 
-A compatible family `uₖ` of `ℓ^k`-th roots of the Tate parameter determines a point of the
-Tate module whose exponent is one at every level. Such a point exists whenever the `ℓ`-th
-power map on the extension's units is surjective, in particular over an algebraically closed
-complete ultrametric extension for `ℓ ≠ 0`. Choosing roots independently at each level would
-not suffice: the compatibility `uₖ₊₁ ^ ℓ = uₖ` is essential.
+A compatible family $`u_k` of $`\mathcal{l}^k`-th roots of the Tate parameter determines a point of
+the Tate module whose exponent is one at every level. Such a point exists whenever the
+$`\mathcal{l}`-th power map on the extension's units is surjective, in particular over an
+algebraically closed complete ultrametric extension for $`\mathcal{l} \ne 0`. Choosing roots
+independently at each level would not suffice: the compatibility $`u_{k+1}^{\mathcal{l}} = u_k` is
+essential.
 
-The action of a continuous `K`-automorphism `σ` on this Tate-module point detects exactly its
+The action of a continuous $`K`-automorphism $`\sigma` on this Tate-module point detects exactly its
 action on the entire root family. In particular, the root-of-unity displacement formulas at
 finite level detect genuine nontrivial action on the Tate module, not only on an isolated
 torsion group. This is the
@@ -25,7 +28,7 @@ Kummer direction complementary to the cyclotomic direction in Tate-curve monodro
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3 and V.6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3 and V.6.
 -/
 
 public noncomputable section
@@ -40,7 +43,7 @@ variable {K : Type*} [NormedField K] [CompleteSpace K] [IsUltrametricDist K]
   [IsUltrametricDist L] [DecidableEq L] (q : Kˣ) (hq : ‖(q : K)‖ < 1)
   (ℓ : ℕ)
 
-/-- Raising a root of the Tate parameter to the `ℓ`-th power gives the preceding
+/-- Raising a root of the Tate parameter to the {lean}`ℓ`-th power gives the preceding
 level's division point under the Tate-module transition. -/
 @[simp]
 theorem tateModuleTransition_tateDivisionPoint (k : ℕ) (v : Lˣ)
@@ -52,7 +55,8 @@ theorem tateModuleTransition_tateDivisionPoint (k : ℕ) (v : Lˣ)
   simp only [tateModuleTransition_apply, coe_tateDivisionPoint]
   rw [← map_nsmul, ← ofMul_pow]
 
-/-- A nonzero level-`k` exponent obstructs divisibility by `ℓ ^ k` in the Tate module. -/
+/-- A nonzero level-{lean}`k` exponent obstructs divisibility by $`\mathcal{l}^k` in the Tate
+module. -/
 theorem ne_pow_nsmul_of_tateTorsionExponent_proj_ne_zero (k : ℕ)
     {x : TateModule ℓ (((tateCurveAt q hq)⁄L).toAffine.Point)}
     (hx : tateTorsionExponent L q hq (ℓ ^ k) (TateModule.proj k x) ≠ 0)
@@ -80,8 +84,9 @@ theorem proj_tateDivisionTower (k : ℕ) :
       tateDivisionPoint q hq (ℓ ^ k) (u k) (hu k) := by
   rw [tateDivisionTower, TateModule.proj_mk]
 
-/-- When `ℓ ≠ 1`, the compatible division point is primitive: it is not an `ℓ`-multiple in the
-Tate module. Thus it supplies an integral, not merely rational, Kummer direction. -/
+/-- When $`\mathcal{l} \ne 1`, the compatible division point is primitive: it is not an
+{lean}`ℓ`-multiple in the Tate module. Thus it supplies an integral, not merely rational, Kummer
+direction. -/
 theorem tateDivisionTower_ne_nsmul (hℓ : ℓ ≠ 1)
     (y : TateModule ℓ (((tateCurveAt q hq)⁄L).toAffine.Point)) :
     tateDivisionTower q hq ℓ u hu hcompat ≠ ℓ • y := by
@@ -114,9 +119,9 @@ private theorem proj_tateModuleGaloisRepresentation_tateDivisionTower (k : ℕ) 
 
 include hσ
 
-/-- For a continuous `K`-automorphism `σ`, at every level the displacement of the compatible
-division point is represented by `σ(uₖ)/uₖ`. The equation specifying the root of unity avoids
-any choice of its generator. -/
+/-- For a continuous {lean}`K`-automorphism {lean}`σ`, at every level the displacement of the
+compatible division point is represented by $`\sigma(u_k)/u_k`. The equation specifying the root of
+unity avoids any choice of its generator. -/
 theorem proj_tateModuleGaloisRepresentation_tateDivisionTower_sub (k : ℕ)
     (ζ : rootsOfUnity (ℓ ^ k) L)
     (hζ : Units.map (σ : L →* L) (u k) = (ζ : Lˣ) * u k) :
@@ -127,7 +132,7 @@ theorem proj_tateModuleGaloisRepresentation_tateDivisionTower_sub (k : ℕ)
   rw [map_sub, proj_tateModuleGaloisRepresentation_tateDivisionTower, proj_tateDivisionTower]
   exact torsionByMap_tateDivisionPoint_sub q hq (ℓ ^ k) σ.toAlgHom hσ _ _ ζ hζ
 
-/-- A continuous `K`-automorphism fixes the compatible division point exactly when it fixes
+/-- A continuous {lean}`K`-automorphism fixes the compatible division point exactly when it fixes
 every root in the chosen tower. Thus a nontrivial Kummer action cannot disappear in the inverse
 limit. -/
 theorem tateModuleGaloisRepresentation_tateDivisionTower_eq_self_iff :
@@ -149,7 +154,7 @@ end Galois
 
 variable (L)
 
-/-- If the `ℓ`-th power map on the extension's units is surjective, there is a Tate-module
+/-- If the {lean}`ℓ`-th power map on the extension's units is surjective, there is a Tate-module
 point whose exponent is one at every level. In particular, the levelwise surjectivity of the
 exponent maps is realized by compatible preimages of one. -/
 theorem exists_forall_tateTorsionExponent_proj_eq_one

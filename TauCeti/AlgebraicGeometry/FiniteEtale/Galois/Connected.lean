@@ -9,39 +9,47 @@ public import Mathlib.CategoryTheory.Galois.Basic
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Basic
 
 import TauCeti.AlgebraicGeometry.FiniteEtale.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected objects of the category of finite étale schemes
 
-Let `S` be a scheme. A finite étale `S`-scheme `X` carries two notions of connectedness: the
-topological one, that its underlying scheme `X.obj.left` is a `ConnectedSpace`, and the categorical
-one, `CategoryTheory.PreGaloisCategory.IsConnected`, which asks that `X` is not an initial object
-of `FiniteEtaleScheme S` and has no non-initial proper subobject. This file proves that they agree,
-without any hypothesis on `S`.
+Let $`S` be a scheme. A finite étale $`S`-scheme $`X` carries two notions of connectedness: the
+topological one, that its underlying scheme
+{forward_lean (ns := TauCeti.FiniteEtaleScheme)}`(X : FiniteEtaleScheme S).obj.left` is a
+{name}`ConnectedSpace`, and the categorical one,
+{name}`CategoryTheory.PreGaloisCategory.IsConnected`, which asks that $`X` is not an initial object
+of {forward_lean (ns := TauCeti.FiniteEtaleScheme)}`FiniteEtaleScheme S` and has no non-initial
+proper subobject. This file proves that they agree, without any hypothesis on $`S`.
 
-Initial objects of `FiniteEtaleScheme S` are those with empty underlying scheme
-(`TauCeti.FiniteEtaleScheme.isInitial_iff_isEmpty`), since the empty scheme is finite étale over
-`S` and maps uniquely to every `S`-scheme. A monomorphism `i : Y ⟶ X` of finite étale `S`-schemes
-is both an open and a closed immersion on underlying schemes, so its image is open and closed in
-`X`; if `X` is connected and `Y` is nonempty, `i` is surjective, hence an epimorphism and therefore
-an isomorphism because `FiniteEtaleScheme S` is balanced. Conversely, any nonempty open and closed
-subset of `X` defines a non-initial subobject `clopenSubscheme` of `X`, which must be an
-isomorphism when `X` is categorically connected.
+Initial objects of {forward_lean (ns := TauCeti.FiniteEtaleScheme)}`FiniteEtaleScheme S` are those
+with empty underlying scheme ({forward}`TauCeti.FiniteEtaleScheme.isInitial_iff_isEmpty`), since the
+empty scheme is finite étale over $`S` and maps uniquely to every $`S`-scheme. A monomorphism
+$`i : Y \longrightarrow X` of finite étale $`S`-schemes is both an open and a closed immersion on
+underlying schemes, so its image is open and closed in $`X`; if $`X` is connected and $`Y` is
+nonempty, $`i` is surjective, hence an epimorphism and therefore an isomorphism because
+{forward_lean (ns := TauCeti.FiniteEtaleScheme)}`FiniteEtaleScheme S` is balanced. Conversely, any
+nonempty open and closed subset of $`X` defines a non-initial subobject
+{forward_lean (ns := TauCeti.FiniteEtaleScheme)}`clopenSubscheme` of $`X`, which must be an
+isomorphism when $`X` is categorically connected.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.isInitial_iff_isEmpty`: a finite étale `S`-scheme is initial if and
-  only if its underlying scheme is empty.
-* `TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace`: a finite étale `S`-scheme is a
-  connected object of `FiniteEtaleScheme S` if and only if its underlying scheme is connected.
-* `TauCeti.FiniteEtaleScheme.isConnected_spec_obj_iff`: over an affine base `Spec R`, the spectrum
-  of a finite étale `R`-algebra `A` is categorically connected if and only if `PrimeSpectrum A` is
-  connected.
+* {forward}`TauCeti.FiniteEtaleScheme.isInitial_iff_isEmpty`: a finite étale $`S`-scheme is initial
+  if and only if its underlying scheme is empty.
+* {forward}`TauCeti.FiniteEtaleScheme.isConnected_iff_connectedSpace`: a finite étale $`S`-scheme is
+  a connected object of {forward_lean (ns := TauCeti.FiniteEtaleScheme)}`FiniteEtaleScheme S` if and
+  only if its underlying scheme is connected.
+* {forward}`TauCeti.FiniteEtaleScheme.isConnected_spec_obj_iff`: over an affine base
+  $`\operatorname{Spec} R`, the spectrum of a finite étale $`R`-algebra $`A` is categorically
+  connected if and only if {name}`PrimeSpectrum` of $`A` is connected.
 
 ## References
 
-* A. Grothendieck, *SGA 1*, Exposé V, §5.
-* H. W. Lenstra, *Galois theory for schemes*, Section 5.
+* A. Grothendieck, _SGA 1_, Exposé V, §5.
+* H. W. Lenstra, _Galois theory for schemes_, Section 5.
 -/
 
 public section
@@ -54,9 +62,9 @@ namespace TauCeti.FiniteEtaleScheme
 
 variable {S : Scheme.{u}}
 
-/-- **A finite étale `S`-scheme is initial if and only if its underlying scheme is empty.** No
-hypothesis on `S` is needed: the forgetful functor to schemes preserves initial objects, and a
-morphism from an empty scheme to any `S`-scheme automatically commutes with the structure
+/-- *A finite étale {lean}`S`-scheme is initial if and only if its underlying scheme is empty.* No
+hypothesis on {lean}`S` is needed: the forgetful functor to schemes preserves initial objects, and a
+morphism from an empty scheme to any {lean}`S`-scheme automatically commutes with the structure
 morphisms. -/
 @[simp]
 theorem isInitial_iff_isEmpty (X : FiniteEtaleScheme S) :
@@ -69,8 +77,8 @@ theorem isInitial_iff_isEmpty (X : FiniteEtaleScheme S) :
       (fun Y ↦ ObjectProperty.homMk (Over.homMk (t.to Y.obj.left) (t.hom_ext _ _)))
       fun Y f ↦ ObjectProperty.hom_ext _ (Over.OverMorphism.ext (t.hom_ext _ _))⟩
 
-/-- **A finite étale `S`-scheme is categorically connected if and only if its underlying scheme is
-a connected topological space.** Monomorphisms of finite étale schemes are open and closed
+/-- *A finite étale {lean}`S`-scheme is categorically connected if and only if its underlying scheme
+is a connected topological space.* Monomorphisms of finite étale schemes are open and closed
 immersions, matching non-initial subobjects with nonempty clopen subsets. -/
 @[simp]
 theorem isConnected_iff_connectedSpace (X : FiniteEtaleScheme S) :
@@ -108,22 +116,23 @@ theorem isConnected_iff_connectedSpace (X : FiniteEtaleScheme S) :
         have : Epi i := epi_of_surjective i
         exact isIso_of_mono_of_epi i }
 
-/-- A finite étale `S`-scheme with connected underlying scheme is a connected object of
-`FiniteEtaleScheme S`. -/
+/-- A finite étale {lean}`S`-scheme with connected underlying scheme is a connected object of
+{lean}`FiniteEtaleScheme S`. -/
 instance (X : FiniteEtaleScheme S) [ConnectedSpace X.obj.left] :
     PreGaloisCategory.IsConnected X :=
   (isConnected_iff_connectedSpace X).mpr ‹_›
 
-/-- Over an affine base `Spec R`, the spectrum of a finite étale `R`-algebra `A` is a connected
-object of `FiniteEtaleScheme (Spec R)` if and only if `PrimeSpectrum A` is connected. -/
+/-- Over an affine base {lean}`Spec R`, the spectrum of a finite étale {lean}`R`-algebra {lean}`A`
+is a connected object of {lean}`FiniteEtaleScheme (Spec R)` if and only if {lean}`PrimeSpectrum A`
+is connected. -/
 theorem isConnected_spec_obj_iff (R : CommRingCat.{u}) (A : CommAlgCat.FiniteEtale.{u} R) :
     PreGaloisCategory.IsConnected ((spec R).obj (op A)) ↔ ConnectedSpace (PrimeSpectrum A.obj) := by
   rw [isConnected_iff_connectedSpace, spec_obj_obj]
   -- The underlying topological space of `Spec (.of A.obj)` is `PrimeSpectrum A.obj` by definition.
   rfl
 
-/-- The spectrum of a finite étale `R`-algebra with connected prime spectrum (for instance, a
-domain) is a connected object of `FiniteEtaleScheme (Spec R)`. -/
+/-- The spectrum of a finite étale {lean}`R`-algebra with connected prime spectrum (for instance, a
+domain) is a connected object of {lean}`FiniteEtaleScheme (Spec R)`. -/
 instance {R : CommRingCat.{u}} (A : CommAlgCat.FiniteEtale.{u} R)
     [ConnectedSpace (PrimeSpectrum A.obj)] :
     PreGaloisCategory.IsConnected ((spec R).obj (op A)) :=

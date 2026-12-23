@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Limits.GeometricPushout
 
 import TauCeti.Algebra.Category.Ring.Pullback
 
+set_option doc.verso true
+
 /-!
 # Recognizing geometric pushouts on affine charts
 
@@ -25,7 +27,7 @@ global pinching constructions.
 
 ## References
 
-* D. Ferrand, *Conducteur, descente et pincement*, Bull. Soc. Math. France 131
+* D. Ferrand, _Conducteur, descente et pincement_, Bull. Soc. Math. France 131
   (2003), §1.1 and Théorème 5.1.
 -/
 
@@ -86,7 +88,7 @@ namespace CategoryTheory.CommSq
 variable {W X Y Z : Scheme.{u}} {i : W ⟶ X} {j : W ⟶ Y}
   {f : X ⟶ Z} {g : Y ⟶ Z}
 
-/-- For affine morphisms `f` and `g` and a closed immersion `i`, the square is a
+/-- For affine morphisms {lean}`f` and {lean}`g` and a closed immersion {lean}`i`, the square is a
 geometric pushout if its section rings form a pullback over every affine open of
 the target. The section-ring conclusion holds over arbitrary opens. -/
 theorem isGeometricPushout_of_isPullback_affineOpens (h : CommSq i j f g)

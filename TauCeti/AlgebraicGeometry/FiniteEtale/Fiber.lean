@@ -11,77 +11,111 @@ public import TauCeti.AlgebraicGeometry.ResidueField
 public import TauCeti.CategoryTheory.Comma.Over.Pullback
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change and geometric fibres of finite étale schemes
 
-Finite étale morphisms are stable under base change, so pulling back along `f : T ⟶ S`
-restricts Mathlib's `Over.pullback f` to a functor `FiniteEtaleScheme.pullback f` from finite
-étale `S`-schemes to finite étale `T`-schemes. Base change along identities and composites is
-identified with the identity and with composites of base changes by `pullbackId` and
-`pullbackComp`, whose components are those of `Over.pullbackId` and `Over.pullbackComp`. These
-identifications are coherent: `pullbackComp x (𝟙 S)` is the base change of `pullbackId`
-(`pullbackComp_id_inv_app_comp_eqToHom`), and the two identifications of base change along a
-triple composite agree (`pullbackComp_comp_inv_app_comp_eqToHom`), up to the equalities
-`x ≫ 𝟙 S = x` and `x ≫ f ≫ g = (x ≫ f) ≫ g`. In particular, base change along a scheme
-isomorphism is an equivalence of categories (`pullbackIsoEquiv`).
+Finite étale morphisms are stable under base change, so pulling back along
+$`f : T \longrightarrow S` restricts Mathlib's
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback` along $`f` to a functor
+{forward_lean (ns := TauCeti.FiniteEtaleScheme)}`FiniteEtaleScheme.pullback f` from finite étale
+$`S`-schemes to finite étale $`T`-schemes. Base change along identities and composites is identified
+with the identity and with composites of base changes by
+{forward (full := TauCeti.FiniteEtaleScheme.pullbackId)}`pullbackId` and
+{forward (full := TauCeti.FiniteEtaleScheme.pullbackComp)}`pullbackComp`, whose components are those
+of {name (full := CategoryTheory.Over.pullbackId)}`Over.pullbackId` and
+{name (full := CategoryTheory.Over.pullbackComp)}`Over.pullbackComp`. These identifications are
+coherent:
+{forward_lean (ns := TauCeti.FiniteEtaleScheme)}`pullbackComp (x : _ ⟶ S) (CategoryTheory.CategoryStruct.id S)`
+is the base change of
+{forward (full := TauCeti.FiniteEtaleScheme.pullbackId)}`pullbackId`
+({forward (full := TauCeti.FiniteEtaleScheme.pullbackComp_id_inv_app_comp_eqToHom)}`pullbackComp_id_inv_app_comp_eqToHom`),
+and the two identifications of base change along a triple composite agree
+({forward (full := TauCeti.FiniteEtaleScheme.pullbackComp_comp_inv_app_comp_eqToHom)}`pullbackComp_comp_inv_app_comp_eqToHom`),
+up to the equalities $`x \gg 𝟙 S = x` and $`x \gg f \gg g = (x \gg f) \gg g`. In particular, base
+change along a scheme isomorphism is an equivalence of categories
+({forward (full := TauCeti.FiniteEtaleScheme.pullbackIsoEquiv)}`pullbackIsoEquiv`).
 
-For a geometric point `x : Spec Ω ⟶ S`, with `Ω` a separably closed field, the
-*geometric fibre functor* `FiniteEtaleScheme.fiber x` sends a finite étale `S`-scheme `X` to the
-finite set attached to `X ×_S Spec Ω` by the classification of finite étale schemes over a
-separably closed field. Its automorphism group is the étale fundamental group `π₁(S, x)`
-(`FiniteEtaleScheme.EtaleFundamentalGroup x`), and an étale path from `x` to a geometric point
-`y : Spec Ω' ⟶ S` (`FiniteEtaleScheme.EtalePath x y`) is a natural isomorphism
-`fiber x ≅ fiber y`. Paths are not required to stay in a connected component and no base points
-are chosen, so the paths between all geometric points of `S` form a groupoid whose identity,
-inverse and composition are `Iso.refl`, `Iso.symm` and `Iso.trans`.
+For a geometric point $`x : \operatorname{Spec} \Omega \longrightarrow S`, with $`\Omega` a
+separably closed field, the _geometric fibre functor_
+{forward (full := TauCeti.FiniteEtaleScheme.fiber)}`FiniteEtaleScheme.fiber` at $`x` sends a finite
+étale $`S`-scheme $`X` to the finite set attached to $`X \times_S \operatorname{Spec} \Omega` by the
+classification of finite étale schemes over a separably closed field. Its automorphism group is the
+étale fundamental group $`\pi_1(S, x)`
+({forward (full := TauCeti.FiniteEtaleScheme.EtaleFundamentalGroup)}`FiniteEtaleScheme.EtaleFundamentalGroup`
+at $`x`), and an étale path from $`x` to a geometric point
+$`y : \operatorname{Spec} \Omega' \longrightarrow S`
+({forward (full := TauCeti.FiniteEtaleScheme.EtalePath)}`FiniteEtaleScheme.EtalePath` from $`x` to
+$`y`) is a natural isomorphism $`\operatorname{fiber}(x) \cong \operatorname{fiber}(y)`. Paths are
+not required to stay in a connected component and no base points are chosen, so the paths between
+all geometric points of $`S` form a groupoid whose identity, inverse and composition are
+{name (full := CategoryTheory.Iso.refl)}`Iso.refl`,
+{name (full := CategoryTheory.Iso.symm)}`Iso.symm` and
+{name (full := CategoryTheory.Iso.trans)}`Iso.trans`.
 
-Further structure on these is developed elsewhere. `TauCeti.CategoryTheory.Aut.Torsor` makes
-`π₁(S, y)` act simply transitively on the paths from `x` to `y` by postcomposition, and
-`π₁(S, x)ᵐᵒᵖ` by precomposition; a path `γ` from `x` to `y` identifies `π₁(S, x)` with
-`π₁(S, y)` by conjugation, `Iso.conjAut γ`, which is a homeomorphism for the profinite topologies
-(`CategoryTheory.Iso.continuousConjAut`, in `TauCeti.CategoryTheory.Galois.Topology`). Over a
-connected base any two geometric points are joined by a path
-(`TauCeti.FiniteEtaleScheme.nonempty_fiber_iso`, in
-`TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Category`), so the paths from `x` to `y` form a
-torsor under `π₁(S, y)`; over a disconnected base,
-`TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Component` describes which geometric points are
-joined by paths.
+Further structure on these is developed elsewhere.
+{module -checked}`TauCeti.CategoryTheory.Aut.Torsor` makes $`\pi_1(S, y)` act simply transitively on
+the paths from $`x` to $`y` by postcomposition, and $`\pi_1(S, x)^{mop}` by precomposition; a path
+$`\gamma` from $`x` to $`y` identifies $`\pi_1(S, x)` with $`\pi_1(S, y)` by conjugation,
+{name (full := CategoryTheory.Iso.conjAut)}`Iso.conjAut` γ, which is a homeomorphism for the
+profinite topologies
+({name (scope := "TauCeti.CategoryTheory.Galois.Topology")}`CategoryTheory.Iso.continuousConjAut`,
+in {module -checked}`TauCeti.CategoryTheory.Galois.Topology`). Over a connected base any two
+geometric points are joined by a path
+({name (scope := "TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Category")}`TauCeti.FiniteEtaleScheme.nonempty_fiber_iso`,
+in {module -checked}`TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Category`), so the paths from $`x`
+to $`y` form a torsor under $`\pi_1(S, y)`; over a disconnected base,
+{module -checked}`TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Component` describes which geometric
+points are joined by paths.
 
-A finite étale scheme has as many points in a geometric fibre as its rank at the underlying
-base point (`FiniteEtaleScheme.natCard_fiber_obj`), so the count is locally constant.
-The formula uses `AlgebraicGeometry.Scheme.Hom.natCard_eq_finrank_of_etale` over the
-separably closed field and Mathlib's base-change theorem
-`AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd`. Over a connected base, a count of one
-at a chosen geometric point characterizes isomorphisms by Mathlib's rank-one criterion
-`AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq`.
+A finite étale scheme has as many points in a geometric fibre as its rank at the underlying base
+point
+({forward (full := TauCeti.FiniteEtaleScheme.natCard_fiber_obj)}`FiniteEtaleScheme.natCard_fiber_obj`),
+so the count is locally constant. The formula uses
+{name}`AlgebraicGeometry.Scheme.Hom.natCard_eq_finrank_of_etale` over the separably closed field and
+Mathlib's base-change theorem {name}`AlgebraicGeometry.Scheme.Hom.finrank_pullback_snd`. Over a
+connected base, a count of one at a chosen geometric point characterizes isomorphisms by Mathlib's
+rank-one criterion {name}`AlgebraicGeometry.Scheme.Hom.isIso_iff_finrank_eq`.
 
 The fibre functor is corepresented by the geometric point itself:
-`FiniteEtaleScheme.fiberCompInclIso` identifies `fiber x` with the set of lifts of `x` to
-`X`, that is, with morphisms `Over.mk x ⟶ X` in `Over S`. Its proof combines the adjunction
-`Over.map x ⊣ Over.pullback x` with `equivOfIsSepClosedFunctorCompInclIso`, which identifies
-the finite set attached to a finite étale `Spec Ω`-scheme with its set of sections; the lift
-attached to a point is that section composed with the projection `X ×_S Spec Ω ⟶ X`
-(`fiberCompInclIso_hom_app_left`).
-Changing the geometric point along a morphism of bases is `pullbackCompFiberIso`, compatibly with
-identities and composites (`pullbackCompFiberIso_id_hom_app`, `pullbackCompFiberIso_comp_hom_app`).
-On lifts, `pullbackCompFiberIso` composes a lift to `X ×_S T` with the projection to `X`
-(`fiberCompInclIso_hom_app_pullbackCompFiberIso_hom_app_left`).
+{forward (full := TauCeti.FiniteEtaleScheme.fiberCompInclIso)}`FiniteEtaleScheme.fiberCompInclIso`
+identifies $`\operatorname{fiber}(x)` with the set of lifts of $`x` to $`X`, that is, with morphisms
+{forward_lean}`CategoryTheory.Over.mk (x : (T : AlgebraicGeometry.Scheme) ⟶ S) ⟶ X` in
+{name (full := CategoryTheory.Over)}`Over` $`S`. Its proof combines the adjunction
+{forward_lean}`CategoryTheory.Over.map (x : (T : AlgebraicGeometry.Scheme) ⟶ S) ⊣ CategoryTheory.Over.pullback x`
+with
+{forward_lean (ns := TauCeti.FiniteEtaleScheme)}`equivOfIsSepClosedFunctorCompInclIso`, which
+identifies the finite set attached to a finite étale $`\operatorname{Spec} \Omega`-scheme with its
+set of sections; the lift attached to a point is that section composed with the projection
+$`X \times_S \operatorname{Spec} \Omega \longrightarrow X`
+({forward (full := TauCeti.FiniteEtaleScheme.fiberCompInclIso_hom_app_left)}`fiberCompInclIso_hom_app_left`).
+Changing the geometric point along a morphism of bases is
+{forward (full := TauCeti.FiniteEtaleScheme.pullbackCompFiberIso)}`pullbackCompFiberIso`, compatibly
+with identities and composites
+({forward (full := TauCeti.FiniteEtaleScheme.pullbackCompFiberIso_id_hom_app)}`pullbackCompFiberIso_id_hom_app`,
+{forward (full := TauCeti.FiniteEtaleScheme.pullbackCompFiberIso_comp_hom_app)}`pullbackCompFiberIso_comp_hom_app`).
+On lifts, {forward (full := TauCeti.FiniteEtaleScheme.pullbackCompFiberIso)}`pullbackCompFiberIso`
+composes a lift to $`X \times_S T` with the projection to $`X`
+({forward (full := TauCeti.FiniteEtaleScheme.fiberCompInclIso_hom_app_pullbackCompFiberIso_hom_app_left)}`fiberCompInclIso_hom_app_pullbackCompFiberIso_hom_app_left`).
 These compatibilities make the étale fundamental group functorial in the scheme.
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleScheme.pullback`: base change of finite étale schemes.
-* `TauCeti.FiniteEtaleScheme.fiber`: the geometric fibre functor at a geometric point.
-* `TauCeti.FiniteEtaleScheme.EtaleFundamentalGroup x`: the étale fundamental group `π₁(S, x)`.
-* `TauCeti.FiniteEtaleScheme.EtalePath x y`: étale paths from `x` to `y`.
+* {forward}`TauCeti.FiniteEtaleScheme.pullback`: base change of finite étale schemes.
+* {forward}`TauCeti.FiniteEtaleScheme.fiber`: the geometric fibre functor at a geometric point.
+* {forward}`TauCeti.FiniteEtaleScheme.EtaleFundamentalGroup` at $`x`: the étale fundamental group
+  $`\pi_1(S, x)`.
+* {forward}`TauCeti.FiniteEtaleScheme.EtalePath` from $`x` to $`y`: étale paths from $`x` to $`y`.
 
 ## References
 
-* A. Grothendieck, *SGA 1*, Exposé V, §§4–7.
-* H. W. Lenstra, *Galois theory for schemes*, Section 5.
-* The Stacks Project, Section 58.5 (*Finite étale covers of schemes*) and Section 58.6
-  (tag 0BND, *Fundamental groups of schemes*).
+* A. Grothendieck, _SGA 1_, Exposé V, §§4–7.
+* H. W. Lenstra, _Galois theory for schemes_, Section 5.
+* The Stacks Project, Section 58.5 (_Finite étale covers of schemes_) and Section 58.6
+  (tag 0BND, _Fundamental groups of schemes_).
 -/
 
 public section
@@ -94,73 +128,77 @@ namespace TauCeti.FiniteEtaleScheme
 
 variable {S T U V : Scheme.{u}}
 
-/-- Base change of finite étale schemes along `f : T ⟶ S`, sending `X` to `X ×_S T` over `T`.
-On underlying objects over the bases it is Mathlib's `Over.pullback f`. -/
+/-- Base change of finite étale schemes along $`f : T \longrightarrow S`, sending $`X` to
+$`X \times_S T` over {lean}`T`. On underlying objects over the bases it is Mathlib's
+{lean}`Over.pullback f`. -/
 @[expose] noncomputable def pullback (f : T ⟶ S) : FiniteEtaleScheme S ⥤ FiniteEtaleScheme T :=
   (finiteEtaleSchemeProperty T).lift ((finiteEtaleSchemeProperty S).ι ⋙ Over.pullback f)
     fun X ↦ (finiteEtaleSchemeProperty_iff _).mpr
       ⟨inferInstanceAs (IsFinite (Limits.pullback.snd X.obj.hom f)),
         inferInstanceAs (Etale (Limits.pullback.snd X.obj.hom f))⟩
 
-/-- Forgetting finiteness and étaleness, base change is `Over.pullback`. -/
+/-- Forgetting finiteness and étaleness, base change is {name}`Over.pullback`. -/
 @[simp]
 theorem pullback_comp_ι (f : T ⟶ S) :
     pullback f ⋙ (finiteEtaleSchemeProperty T).ι =
       (finiteEtaleSchemeProperty S).ι ⋙ Over.pullback f :=
   (rfl)
 
-/-- The scheme over `T` underlying a base change is `Over.pullback f` of the original. -/
+/-- The scheme over {lean}`T` underlying a base change is {lean}`Over.pullback f` of the original.
+-/
 @[simp]
 theorem pullback_obj_obj (f : T ⟶ S) (X : FiniteEtaleScheme S) :
     ((pullback f).obj X).obj = (Over.pullback f).obj X.obj :=
   (rfl)
 
-/-- On morphisms, base change is `Over.pullback f`. -/
+/-- On morphisms, base change is {lean}`Over.pullback f`. -/
 @[simp]
 theorem pullback_map_hom (f : T ⟶ S) {X Y : FiniteEtaleScheme S} (g : X ⟶ Y) :
     ((pullback f).map g).hom = (Over.pullback f).map g.hom :=
   (rfl)
 
 /-- Base change along the identity is the identity, with components those of
-`Over.pullbackId`. -/
+{name}`Over.pullbackId`. -/
 noncomputable def pullbackId : pullback (𝟙 S) ≅ 𝟭 _ :=
   NatIso.ofComponents (fun X ↦ ObjectProperty.isoMk _ (Over.pullbackId.app X.obj))
     fun f ↦ ObjectProperty.hom_ext _ (Over.pullbackId.hom.naturality f.hom)
 
-/-- The components of `pullbackId.hom` are those of `Over.pullbackId.hom`. -/
+/-- The components of {lean}`pullbackId.hom` are those of
+{lean}`(Over.pullbackId : Over.pullback (𝟙 S) ≅ 𝟭 _).hom`. -/
 @[simp]
 theorem pullbackId_hom_app_hom (X : FiniteEtaleScheme S) :
     (pullbackId.hom.app X).hom = Over.pullbackId.hom.app X.obj :=
   (rfl)
 
-/-- The components of `pullbackId.inv` are those of `Over.pullbackId.inv`. -/
+/-- The components of {lean}`pullbackId.inv` are those of
+{lean}`(Over.pullbackId : Over.pullback (𝟙 S) ≅ 𝟭 _).inv`. -/
 @[simp]
 theorem pullbackId_inv_app_hom (X : FiniteEtaleScheme S) :
     (pullbackId.inv.app X).hom = Over.pullbackId.inv.app X.obj :=
   (rfl)
 
 /-- Base change along a composite is the composite of the base changes, with components those
-of `Over.pullbackComp`. -/
+of {name}`Over.pullbackComp`. -/
 noncomputable def pullbackComp (f : T ⟶ S) (g : S ⟶ U) :
     pullback (f ≫ g) ≅ pullback g ⋙ pullback f :=
   NatIso.ofComponents (fun X ↦ ObjectProperty.isoMk _ ((Over.pullbackComp f g).app X.obj))
     fun h ↦ ObjectProperty.hom_ext _ ((Over.pullbackComp f g).hom.naturality h.hom)
 
-/-- The components of `(pullbackComp f g).hom` are those of `Over.pullbackComp`. -/
+/-- The components of {lean}`(pullbackComp f g).hom` are those of {name}`Over.pullbackComp`. -/
 @[simp]
 theorem pullbackComp_hom_app_hom (f : T ⟶ S) (g : S ⟶ U) (X : FiniteEtaleScheme U) :
     ((pullbackComp f g).hom.app X).hom = (Over.pullbackComp f g).hom.app X.obj :=
   (rfl)
 
-/-- The components of `(pullbackComp f g).inv` are those of `Over.pullbackComp`. -/
+/-- The components of {lean}`(pullbackComp f g).inv` are those of {name}`Over.pullbackComp`. -/
 @[simp]
 theorem pullbackComp_inv_app_hom (f : T ⟶ S) (g : S ⟶ U) (X : FiniteEtaleScheme U) :
     ((pullbackComp f g).inv.app X).hom = (Over.pullbackComp f g).inv.app X.obj :=
   (rfl)
 
-/-- Base change along `x : T ⟶ S` of the identification `pullbackId` of base change along the
-identity is the composition isomorphism `pullbackComp x (𝟙 S)`, up to the equality
-`x ≫ 𝟙 S = x`. -/
+/-- Base change along $`x : T \longrightarrow S` of the identification {name}`pullbackId` of base
+change along the identity is the composition isomorphism {lean}`pullbackComp x (𝟙 S)`, up to the
+equality $`x \gg 𝟙 S = x`. -/
 @[reassoc]
 theorem pullbackComp_id_inv_app_comp_eqToHom (x : T ⟶ S) (X : FiniteEtaleScheme S) :
     (pullbackComp x (𝟙 S)).inv.app X ≫
@@ -169,8 +207,9 @@ theorem pullbackComp_id_inv_app_comp_eqToHom (x : T ⟶ S) (X : FiniteEtaleSchem
   -- Morphisms of finite étale schemes, and `eqToHom` between them, are those of `Over T`.
   ObjectProperty.hom_ext _ (Over.pullbackComp_id_inv_app_comp_eqToHom x X.obj)
 
-/-- The two ways of identifying base change along `x ≫ f ≫ g` with the composite of the base
-changes along `g`, `f` and `x` agree, up to the equality `x ≫ f ≫ g = (x ≫ f) ≫ g`. -/
+/-- The two ways of identifying base change along $`x \gg f \gg g` with the composite of the base
+changes along {lean}`g`, {lean}`f` and {lean}`x` agree, up to the equality
+$`x \gg f \gg g = (x \gg f) \gg g`. -/
 @[reassoc]
 theorem pullbackComp_comp_inv_app_comp_eqToHom (x : V ⟶ T) (f : T ⟶ S) (g : S ⟶ U)
     (X : FiniteEtaleScheme U) :
@@ -196,7 +235,7 @@ private lemma eqToIso_congrArg_pullback_hom_app_hom {f g : T ⟶ S} (h : f = g)
   subst h; rfl
 
 /-- Base change of finite étale schemes along a scheme isomorphism is an equivalence, with unit and
-counit given directly by `pullbackId` and `pullbackComp`. -/
+counit given directly by {name}`pullbackId` and {name}`pullbackComp`. -/
 noncomputable def pullbackIsoEquiv (e : T ≅ S) :
     FiniteEtaleScheme S ≌ FiniteEtaleScheme T where
   functor := pullback e.hom
@@ -215,19 +254,20 @@ noncomputable def pullbackIsoEquiv (e : T ≅ S) :
       eqToIso_congrArg_pullback_hom_app_hom e.hom_inv_id]
     exact Over.pullback_iso_triangle e X.obj
 
-/-- The forward functor of `pullbackIsoEquiv e` is base change along `e.hom`. -/
+/-- The forward functor of {lean}`pullbackIsoEquiv e` is base change along {lean}`e.hom`. -/
 @[simp]
 theorem pullbackIsoEquiv_functor (e : T ≅ S) :
     (pullbackIsoEquiv e).functor = pullback e.hom :=
   (rfl)
 
-/-- The inverse functor of `pullbackIsoEquiv e` is base change along `e.inv`. -/
+/-- The inverse functor of {lean}`pullbackIsoEquiv e` is base change along {lean}`e.inv`. -/
 @[simp]
 theorem pullbackIsoEquiv_inverse (e : T ≅ S) :
     (pullbackIsoEquiv e).inverse = pullback e.inv :=
   (rfl)
 
-/-- The unit of `pullbackIsoEquiv e` is built from `pullbackId` and `pullbackComp e.inv e.hom`. -/
+/-- The unit of {lean}`pullbackIsoEquiv e` is built from {name}`pullbackId` and
+{lean}`pullbackComp e.inv e.hom`. -/
 @[simp]
 theorem pullbackIsoEquiv_unitIso (e : T ≅ S) :
     (pullbackIsoEquiv e).unitIso ≪≫ eqToIso (by
@@ -237,7 +277,8 @@ theorem pullbackIsoEquiv_unitIso (e : T ≅ S) :
   apply Iso.ext; apply NatTrans.ext; funext X
   exact Category.comp_id _
 
-/-- The counit of `pullbackIsoEquiv e` is built from `pullbackComp e.hom e.inv` and `pullbackId`. -/
+/-- The counit of {lean}`pullbackIsoEquiv e` is built from {lean}`pullbackComp e.hom e.inv` and
+{name}`pullbackId`. -/
 @[simp]
 theorem pullbackIsoEquiv_counitIso (e : T ≅ S) :
     eqToIso (by rw [pullbackIsoEquiv_functor, pullbackIsoEquiv_inverse]) ≪≫
@@ -252,22 +293,24 @@ instance isEquivalence_pullback (f : T ⟶ S) [IsIso f] : (pullback f).IsEquival
   rw [← asIso_hom f, ← pullbackIsoEquiv_functor]
   exact (pullbackIsoEquiv (asIso f)).isEquivalence_functor
 
-/-- Faithfulness of `FiniteEtaleScheme.pullback` composes along any factorization `h ≫ f = g` of
-base morphisms. -/
+/-- Faithfulness of {name}`FiniteEtaleScheme.pullback` composes along any factorization
+$`h \gg f = g` of base morphisms. -/
 theorem faithful_pullback_of_fac (h : T ⟶ S) (f : S ⟶ U) (g : T ⟶ U) (hfac : h ≫ f = g)
     [(pullback h).Faithful] [(pullback f).Faithful] : (pullback g).Faithful :=
   Functor.Faithful.of_iso (eqToIso (congrArg pullback hfac.symm) ≪≫ pullbackComp h f).symm
 
-/-- Fullness of `FiniteEtaleScheme.pullback` composes along any factorization `h ≫ f = g` of base
-morphisms. -/
+/-- Fullness of {name}`FiniteEtaleScheme.pullback` composes along any factorization $`h \gg f = g`
+of base morphisms. -/
 theorem full_pullback_of_fac (h : T ⟶ S) (f : S ⟶ U) (g : T ⟶ U) (hfac : h ≫ f = g)
     [(pullback h).Full] [(pullback f).Full] : (pullback g).Full :=
   Functor.Full.of_iso (eqToIso (congrArg pullback hfac.symm) ≪≫ pullbackComp h f).symm
 
 variable {Ω : Type u} [Field Ω] [IsSepClosed Ω]
 
-/-- The geometric fibre functor at a geometric point `x : Spec Ω ⟶ S`, for `Ω` separably
-closed: a finite étale `S`-scheme `X` goes to the finite set classifying `X ×_S Spec Ω`. -/
+/-- The geometric fibre functor at a geometric point
+$`x : \operatorname{Spec} \Omega \longrightarrow S`, for {lean}`Ω` separably closed: a finite étale
+{lean}`S`-scheme $`X` goes to the finite set classifying $`X \times_S \operatorname{Spec} \Omega`.
+-/
 @[expose] noncomputable def fiber (x : Spec (.of Ω) ⟶ S) : FiniteEtaleScheme S ⥤ FintypeCat.{u} :=
   pullback x ⋙ (equivOfIsSepClosed Ω).functor
 
@@ -319,21 +362,24 @@ theorem isIso_hom_iff_natCard_fiber_obj_eq_one [PreconnectedSpace S] (Y : Finite
     (x : Spec (.of Ω) ⟶ S) : IsIso Y.obj.hom ↔ Nat.card ((fiber x).obj Y) = 1 := by
   rw [natCard_fiber_obj, Y.obj.hom.isIso_iff_finrank_eq_one (x default)]
 
-/-- The **étale fundamental group** `π₁(S, x)` of a scheme `S` at a geometric point
-`x : Spec Ω ⟶ S`: the group of automorphisms of the geometric fibre functor at `x` on finite
-étale `S`-schemes. Its profinite topology is Mathlib's topology on automorphism groups of
-functors to finite sets, available by importing `Mathlib.CategoryTheory.Galois.Topology`. -/
+/-- The *étale fundamental group* $`\pi_1(S, x)` of a scheme {lean}`S` at a geometric point
+$`x : \operatorname{Spec} \Omega \longrightarrow S`: the group of automorphisms of the geometric
+fibre functor at {lean}`x` on finite étale {lean}`S`-schemes. Its profinite topology is Mathlib's
+topology on automorphism groups of functors to finite sets, available by importing
+{module -checked}`Mathlib.CategoryTheory.Galois.Topology`. -/
 abbrev EtaleFundamentalGroup (x : Spec (.of Ω) ⟶ S) :=
   Aut (fiber x)
 
-/-- The **étale paths** from a geometric point `x` to a geometric point `y` of a scheme `S`: the
-natural isomorphisms between their geometric fibre functors on finite étale `S`-schemes. -/
+/-- The *étale paths* from a geometric point {lean}`x` to a geometric point {lean}`y` of a scheme
+{lean}`S`: the natural isomorphisms between their geometric fibre functors on finite étale
+{lean}`S`-schemes. -/
 abbrev EtalePath (x : Spec (.of Ω) ⟶ S) {Ω' : Type u} [Field Ω'] [IsSepClosed Ω']
     (y : Spec (.of Ω') ⟶ S) :=
   fiber x ≅ fiber y
 
-/-- The geometric fibre functor at `x` is corepresented by `x`: the fibre of `X` is naturally
-the set of lifts of `x` to `X`, that is, of morphisms `Over.mk x ⟶ X` over `S`. -/
+/-- The geometric fibre functor at {lean}`x` is corepresented by {lean}`x`: the fibre of $`X` is
+naturally the set of lifts of {lean}`x` to $`X`, that is, of morphisms from {lean}`Over.mk x` to
+$`X` over {lean}`S`. -/
 noncomputable def fiberCompInclIso (x : Spec (.of Ω) ⟶ S) :
     fiber x ⋙ FintypeCat.incl ≅
       (finiteEtaleSchemeProperty S).ι ⋙ coyoneda.obj (op (Over.mk x)) :=
@@ -343,9 +389,10 @@ noncomputable def fiberCompInclIso (x : Spec (.of Ω) ⟶ S) :
         (Over.mapPullbackAdj x).compCoyonedaIso.app (op (Over.mk (𝟙 _)))) ≪≫
     Functor.isoWhiskerLeft (pullback x) (equivOfIsSepClosedFunctorCompInclIso Ω).symm
 
-/-- A lift `g : Over.mk x ⟶ X` of the geometric point `x` gives the point of the fibre
-corresponding, under `equivOfIsSepClosedFunctorCompInclIso`, to the section of `X ×_S Spec Ω`
-adjoint to `g` under `Over.map x ⊣ Over.pullback x`. -/
+/-- A lift {lean}`(g : Over.mk x ⟶ X.obj)` of the geometric point {lean}`x` gives the point of the
+fibre corresponding, under {name}`equivOfIsSepClosedFunctorCompInclIso`, to the section of
+$`X \times_S \operatorname{Spec} \Omega` adjoint to {lean}`g` under
+{lean}`Over.map x ⊣ Over.pullback x`. -/
 theorem fiberCompInclIso_inv_app_apply (x : Spec (.of Ω) ⟶ S) (X : FiniteEtaleScheme S)
     (g : Over.mk x ⟶ X.obj) :
     (fiberCompInclIso x).inv.app X g =
@@ -353,9 +400,9 @@ theorem fiberCompInclIso_inv_app_apply (x : Spec (.of Ω) ⟶ S) (X : FiniteEtal
         ((Over.mapPullbackAdj x).homEquiv _ _ (Over.homMk (𝟙 _) ≫ g)) :=
   (rfl)
 
-/-- A point `y` of the fibre gives the lift of `x` adjoint, under `Over.map x ⊣ Over.pullback x`,
-to the section of `X ×_S Spec Ω` corresponding to `y` under
-`equivOfIsSepClosedFunctorCompInclIso`. -/
+/-- A point {lean}`y` of the fibre gives the lift of {lean}`x` adjoint, under
+{lean}`Over.map x ⊣ Over.pullback x`, to the section of $`X \times_S \operatorname{Spec} \Omega`
+corresponding to {lean}`y` under {name}`equivOfIsSepClosedFunctorCompInclIso`. -/
 theorem fiberCompInclIso_hom_app_apply (x : Spec (.of Ω) ⟶ S) (X : FiniteEtaleScheme S)
     (y : (fiber x).obj X) :
     (fiberCompInclIso x).hom.app X y =
@@ -363,9 +410,10 @@ theorem fiberCompInclIso_hom_app_apply (x : Spec (.of Ω) ⟶ S) (X : FiniteEtal
         ((equivOfIsSepClosedFunctorCompInclIso Ω).hom.app ((pullback x).obj X) y) :=
   (rfl)
 
-/-- The lift of `x` given by a point `y` of the fibre is the section of `X ×_S Spec Ω`
-corresponding to `y` under `equivOfIsSepClosedFunctorCompInclIso`, composed with the projection
-`X ×_S Spec Ω ⟶ X`. -/
+/-- The lift of {lean}`x` given by a point {lean}`y` of the fibre is the section of
+$`X \times_S \operatorname{Spec} \Omega` corresponding to {lean}`y` under
+{name}`equivOfIsSepClosedFunctorCompInclIso`, composed with the projection
+$`X \times_S \operatorname{Spec} \Omega \longrightarrow X`. -/
 theorem fiberCompInclIso_hom_app_left (x : Spec (.of Ω) ⟶ S) (X : FiniteEtaleScheme S)
     (y : (fiber x).obj X) :
     ((fiberCompInclIso x).hom.app X y).left =
@@ -378,32 +426,35 @@ theorem fiberCompInclIso_hom_app_left (x : Spec (.of Ω) ⟶ S) (X : FiniteEtale
   rfl
 
 variable (Ω) in
-/-- The geometric fibre functor of `Spec Ω` at its identity point is the classification of
-finite étale schemes over the separably closed field `Ω` by finite sets. -/
+/-- The geometric fibre functor of $`\operatorname{Spec} \Omega` at its identity point is the
+classification of finite étale schemes over the separably closed field {lean}`Ω` by finite sets. -/
 noncomputable def fiberIdIso : fiber (𝟙 (Spec (.of Ω))) ≅ (equivOfIsSepClosed Ω).functor :=
   Functor.isoWhiskerRight pullbackId _ ≪≫ Functor.leftUnitor _
 
 variable (Ω) in
-/-- The components of `fiberIdIso` are the images of those of `pullbackId`. -/
+/-- The components of {name}`fiberIdIso` are the images of those of {name}`pullbackId`. -/
 @[simp]
 theorem fiberIdIso_hom_app (X : FiniteEtaleScheme (Spec (.of Ω))) :
     (fiberIdIso Ω).hom.app X = (equivOfIsSepClosed Ω).functor.map (pullbackId.hom.app X) :=
   (rfl)
 
 variable (Ω) in
-/-- The components of `(fiberIdIso Ω).inv` are the images of those of `pullbackId.inv`. -/
+/-- The components of {lean}`(fiberIdIso Ω).inv` are the images of those of {lean}`pullbackId.inv`.
+-/
 @[simp]
 theorem fiberIdIso_inv_app (X : FiniteEtaleScheme (Spec (.of Ω))) :
     (fiberIdIso Ω).inv.app X = (equivOfIsSepClosed Ω).functor.map (pullbackId.inv.app X) :=
   (rfl)
 
-/-- Base change along `f : T ⟶ S` followed by the geometric fibre at `x : Spec Ω ⟶ T` is the
-geometric fibre at the composite geometric point `x ≫ f`. -/
+/-- Base change along $`f : T \longrightarrow S` followed by the geometric fibre at
+$`x : \operatorname{Spec} \Omega \longrightarrow T` is the geometric fibre at the composite
+geometric point $`x \gg f`. -/
 noncomputable def pullbackCompFiberIso (f : T ⟶ S) (x : Spec (.of Ω) ⟶ T) :
     pullback f ⋙ fiber x ≅ fiber (x ≫ f) :=
   Functor.isoWhiskerRight (pullbackComp x f).symm _
 
-/-- The components of `pullbackCompFiberIso` are the images of those of `pullbackComp`. -/
+/-- The components of {name}`pullbackCompFiberIso` are the images of those of {name}`pullbackComp`.
+-/
 @[simp]
 theorem pullbackCompFiberIso_hom_app (f : T ⟶ S) (x : Spec (.of Ω) ⟶ T)
     (X : FiniteEtaleScheme S) :
@@ -411,8 +462,8 @@ theorem pullbackCompFiberIso_hom_app (f : T ⟶ S) (x : Spec (.of Ω) ⟶ T)
       (equivOfIsSepClosed Ω).functor.map ((pullbackComp x f).inv.app X) :=
   (rfl)
 
-/-- The components of `(pullbackCompFiberIso f x).inv` are the images of those of
-`pullbackComp`. -/
+/-- The components of {lean}`(pullbackCompFiberIso f x).inv` are the images of those of
+{name}`pullbackComp`. -/
 @[simp]
 theorem pullbackCompFiberIso_inv_app (f : T ⟶ S) (x : Spec (.of Ω) ⟶ T)
     (X : FiniteEtaleScheme S) :
@@ -420,8 +471,8 @@ theorem pullbackCompFiberIso_inv_app (f : T ⟶ S) (x : Spec (.of Ω) ⟶ T)
       (equivOfIsSepClosed Ω).functor.map ((pullbackComp x f).hom.app X) :=
   (rfl)
 
-/-- Changing the geometric point along the identity: `pullbackCompFiberIso (𝟙 S) x` is the
-geometric fibre of `pullbackId`, up to the equality `x ≫ 𝟙 S = x`. -/
+/-- Changing the geometric point along the identity: {lean}`pullbackCompFiberIso (𝟙 S) x` is the
+geometric fibre of {name}`pullbackId`, up to the equality $`x \gg 𝟙 S = x`. -/
 @[reassoc]
 theorem pullbackCompFiberIso_id_hom_app (x : Spec (.of Ω) ⟶ S) (X : FiniteEtaleScheme S) :
     (pullbackCompFiberIso (𝟙 S) x).hom.app X ≫
@@ -433,8 +484,8 @@ theorem pullbackCompFiberIso_id_hom_app (x : Spec (.of Ω) ⟶ S) (X : FiniteEta
   rw [Functor.map_comp, eqToHom_map] at this
   exact this
 
-/-- Changing the geometric point along a composite `f ≫ g` is changing it along `f` and then
-along `g`, up to the equality `x ≫ f ≫ g = (x ≫ f) ≫ g`. -/
+/-- Changing the geometric point along a composite $`f \gg g` is changing it along {lean}`f` and
+then along {lean}`g`, up to the equality $`x \gg f \gg g = (x \gg f) \gg g`. -/
 @[reassoc]
 theorem pullbackCompFiberIso_comp_hom_app (f : T ⟶ S) (g : S ⟶ U) (x : Spec (.of Ω) ⟶ T)
     (X : FiniteEtaleScheme U) :
@@ -450,9 +501,10 @@ theorem pullbackCompFiberIso_comp_hom_app (f : T ⟶ S) (g : S ⟶ U) (x : Spec 
   rw [Functor.map_comp, eqToHom_map, Functor.map_comp, Functor.map_comp] at this
   exact this
 
-/-- A point of the geometric fibre at `x` of the base change `X ×_S T` is a lift of `x` to
-`X ×_S T`. Its image under `pullbackCompFiberIso`, a point of the geometric fibre of `X` at
-`x ≫ f`, is the lift of `x ≫ f` obtained by composing with the projection `X ×_S T ⟶ X`. -/
+/-- A point of the geometric fibre at {lean}`x` of the base change $`X \times_S T` is a lift of
+{lean}`x` to $`X \times_S T`. Its image under {name}`pullbackCompFiberIso`, a point of the geometric
+fibre of {lean}`X` at $`x \gg f`, is the lift of $`x \gg f` obtained by composing with the
+projection $`X \times_S T \longrightarrow X`. -/
 theorem fiberCompInclIso_hom_app_pullbackCompFiberIso_hom_app_left (f : T ⟶ S)
     (x : Spec (.of Ω) ⟶ T) (X : FiniteEtaleScheme S) (z : (fiber x).obj ((pullback f).obj X)) :
     ((fiberCompInclIso (x ≫ f)).hom.app X ((pullbackCompFiberIso f x).hom.app X z)).left =

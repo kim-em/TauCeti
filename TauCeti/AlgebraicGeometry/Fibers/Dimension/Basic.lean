@@ -15,49 +15,56 @@ import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Over
 import TauCeti.AlgebraicGeometry.ResidueField
 import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimensions of points and fibres
 
-For a point `x` of `Spec A`, its codimension inside the closed subset `V(I)` is the height of its
-image in `A ⧸ I`. For a ring map `φ : R ⟶ S`, the generizations of a point of `Spec S` in its
-fibre over `Spec R` are exactly its generizations in `V(q S)`, where `q` is the prime of `R`
-below it, so the codimension in the fibre is the height of its image in `S ⧸ q S`.
+For a point $`x` of $`\operatorname{Spec} A`, its codimension inside the closed subset $`V(I)` is
+the height of its image in $`A / I`. For a ring map $`\varphi : R \longrightarrow S`, the
+generizations of a point of $`\operatorname{Spec} S` in its fibre over $`\operatorname{Spec} R` are
+exactly its generizations in $`V(q S)`, where $`q` is the prime of $`R` below it, so the codimension
+in the fibre is the height of its image in $`S / q S`.
 
-Globally, for a morphism `f : X ⟶ Y` over a field `k` between schemes locally of finite type over
-`k`, the closure of a point `x` satisfies `dim {x}⁻ = dim {f x}⁻ + dim {x}⁻_F`, the last closure
-taken in the scheme-theoretic fibre `F` of `f` over `f x`; this comes from additivity of
-transcendence degrees of residue fields. When `f` has pure relative dimension `n` and `x` is a
-generic point of its fibre, the last term is `n`. This gives the dimension shift of the pullback of
-algebraic cycles, `TauCeti.AlgebraicGeometry.Chow.cyclesPullback`.
+Globally, for a morphism $`f : X \longrightarrow Y` over a field $`k` between schemes locally of
+finite type over $`k`, the closure of a point $`x` satisfies
+$`\dim \{x\}^{-} = \dim \{f(x)\}^{-} + \dim \{x\}^{-}_F`, the last closure taken in the
+scheme-theoretic fibre $`F` of $`f` over $`f(x)`; this comes from additivity of transcendence
+degrees of residue fields. When $`f` has pure relative dimension $`n` and $`x` is a generic point of
+its fibre, the last term is $`n`. This gives the dimension shift of the pullback of algebraic
+cycles,
+{name (scope := "TauCeti.AlgebraicGeometry.Chow.FlatPullback")}`TauCeti.AlgebraicGeometry.Chow.cyclesPullback`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.coheight_zeroLocus_eq_height_map`: the codimension of a point of
-  `Spec A` inside `V(I)` is the height of its image in `A ⧸ I`.
-* `TauCeti.AlgebraicGeometry.coheight_fiber_eq_height_map`: the codimension of a point in its
-  fibre over `Spec R` is the height of its image in `S ⧸ q S`.
-* `Scheme.Hom.topologicalKrullDim_closure_singleton_asFiber_of_isFiberGenericPoint`:
-  if the fibre of `f` over `f x` is pure-dimensional of dimension `n`, the closure in that fibre
-  of a generic point `x` of the fibre has dimension `n`.
-* `Scheme.Hom.isPureDimensional_fiber_iff_forall_isFiberGenericPoint`: the fibre of `f` over `y`
-  is pure-dimensional of dimension `n` exactly when this holds for every generic point of the
-  fibre over `y`.
-* `TauCeti.AlgebraicGeometry.height_fiberι_eq_height_add_height` and
-  `TauCeti.AlgebraicGeometry.height_eq_height_add_height_asFiber`: for a morphism `f` over a
-  field `k` between schemes locally of finite type over `k`, every point `x` satisfies
-  `dim {x}⁻ = dim {f x}⁻ + dim {x}⁻_F`, the last closure taken in the fibre `F` of `f` over `f x`;
-  the first form is stated for a point of the fibre `F` over a given point of `Y`.
-* `AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_add_topologicalKrullDim_fiber_genericPoint`:
-  for a dominant morphism `f : X ⟶ Y` locally of finite type of integral schemes, with `Y` locally
-  of finite type over a field, `dim X = dim Y + dim X_η`, where `X_η` is the fibre over the generic
-  point of `Y`.
-* `TauCeti.AlgebraicGeometry.height_eq_height_add_of_isFiberGenericPoint`: if moreover `f` has
-  pure relative dimension `n`, a generic point `x` of its fibre satisfies
-  `dim {x}⁻ = dim {f x}⁻ + n`.
-* `TauCeti.AlgebraicGeometry.PureRelativeDimension.comp_of_generalizingMap`: if `f` is
-  generalizing (for instance flat) of pure relative dimension `n` and `g` has pure relative
-  dimension `n'`, then `f ≫ g` has pure relative dimension `n + n'`.
+* {forward}`TauCeti.AlgebraicGeometry.coheight_zeroLocus_eq_height_map`: the codimension of a point
+  of $`\operatorname{Spec} A` inside $`V(I)` is the height of its image in $`A / I`.
+* {forward}`TauCeti.AlgebraicGeometry.coheight_fiber_eq_height_map`: the codimension of a point in
+  its fibre over $`\operatorname{Spec} R` is the height of its image in $`S / q S`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_closure_singleton_asFiber_of_isFiberGenericPoint)}`Scheme.Hom.topologicalKrullDim_closure_singleton_asFiber_of_isFiberGenericPoint`:
+  if the fibre of $`f` over $`f(x)` is pure-dimensional of dimension $`n`, the closure in that fibre
+  of a generic point $`x` of the fibre has dimension $`n`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isPureDimensional_fiber_iff_forall_isFiberGenericPoint)}`Scheme.Hom.isPureDimensional_fiber_iff_forall_isFiberGenericPoint`:
+  the fibre of $`f` over $`y` is pure-dimensional of dimension $`n` exactly when this holds for
+  every generic point of the fibre over $`y`.
+* {forward}`TauCeti.AlgebraicGeometry.height_fiberι_eq_height_add_height` and
+  {forward}`TauCeti.AlgebraicGeometry.height_eq_height_add_height_asFiber`: for a morphism $`f` over
+  a field $`k` between schemes locally of finite type over $`k`, every point $`x` satisfies
+  $`\dim \{x\}^{-} = \dim \{f(x)\}^{-} + \dim \{x\}^{-}_F`, the last closure taken in the fibre $`F`
+  of $`f` over $`f(x)`; the first form is stated for a point of the fibre $`F` over a given point of
+  $`Y`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_add_topologicalKrullDim_fiber_genericPoint`:
+  for a dominant morphism $`f : X \longrightarrow Y` locally of finite type of integral schemes,
+  with $`Y` locally of finite type over a field, $`\dim X = \dim Y + \dim X_{\eta}`, where
+  $`X_{\eta}` is the fibre over the generic point of $`Y`.
+* {forward}`TauCeti.AlgebraicGeometry.height_eq_height_add_of_isFiberGenericPoint`: if moreover $`f`
+  has pure relative dimension $`n`, a generic point $`x` of its fibre satisfies
+  $`\dim \{x\}^{-} = \dim \{f(x)\}^{-} + n`.
+* {forward}`TauCeti.AlgebraicGeometry.PureRelativeDimension.comp_of_generalizingMap`: if $`f` is
+  generalizing (for instance flat) of pure relative dimension $`n` and $`g` has pure relative
+  dimension $`n'`, then $`f \gg g` has pure relative dimension $`n + n'`.
 -/
 
 public section
@@ -68,8 +75,9 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- In `Spec A`, the codimension of a point `x` of the closed subset `V(I)`, written as
-`{y | I ≤ y.asIdeal}`, inside `V(I)` is the height of the image of `x` in `A ⧸ I`. -/
+/-- In {lean}`Spec A`, the codimension of a point {lean}`x` of the closed subset $`V(I)`, written as
+{lean}`{y : Spec A | I ≤ y.asIdeal}`, inside $`V(I)` is the height of the image of {lean}`x` in
+$`A / I`. -/
 theorem coheight_zeroLocus_eq_height_map {A : CommRingCat.{u}} (I : Ideal A) (x : Spec A)
     (hx : I ≤ x.asIdeal) :
     coheight (⟨x, hx⟩ : {y : Spec A | I ≤ y.asIdeal}) =
@@ -82,10 +90,10 @@ theorem coheight_zeroLocus_eq_height_map {A : CommRingCat.{u}} (I : Ideal A) (x 
     ← PrimeSpectrum.height_eq_orderHeight]
   congr 1
 
-/-- In `Spec S`, for a ring map `φ : R ⟶ S`, the codimension of a point `x` in its fibre
-`{v | Spec.map φ v = Spec.map φ x}` is the height of its image in `S ⧸ q S`, where `q` is the prime
-of `R` below `x`: the generizations of `x` in the fibre are exactly its generizations in
-`V(q S)`. -/
+/-- In {lean}`Spec S`, for a ring map $`\varphi : R \longrightarrow S`, the codimension of a point
+{lean}`x` in its fibre {lean}`{v | Spec.map φ v = Spec.map φ x}` is the height of its image in
+$`S / q S`, where $`q` is the prime of {lean}`R` below {lean}`x`: the generizations of {lean}`x` in
+the fibre are exactly its generizations in $`V(q S)`. -/
 theorem coheight_fiber_eq_height_map {R S : CommRingCat.{u}} (φ : R ⟶ S) (x : Spec S) :
     coheight (⟨x, rfl⟩ : {v : Spec S | Spec.map φ v = Spec.map φ x}) =
       (x.asIdeal.map (Ideal.Quotient.mk ((Spec.map φ x).asIdeal.map φ.hom))).height := by
@@ -122,9 +130,9 @@ theorem coheight_fiber_asFiber {X S : Scheme.{u}} (f : X ⟶ S) (x : X) :
     Subtype.ext (f.fiberι_asFiber x)
   rwa [hx] at he
 
-/-- If the scheme-theoretic fibre of `f` over `f x` is pure-dimensional of dimension `n`, the
-closure of a generic point `x` of its fibre, taken in that fibre, has dimension `n`: it is an
-irreducible component of the fibre. -/
+/-- If the scheme-theoretic fibre of {lean}`f` over {lean}`f x` is pure-dimensional of dimension
+{lean}`n`, the closure of a generic point {lean}`x` of its fibre, taken in that fibre, has dimension
+{lean}`n`: it is an irreducible component of the fibre. -/
 theorem topologicalKrullDim_closure_singleton_asFiber_of_isFiberGenericPoint
     (f : X ⟶ Y) {n : ℕ} {x : X} (hn : IsPureDimensional n (f.fiber (f x)))
     (hx : f.IsFiberGenericPoint x) :
@@ -133,9 +141,9 @@ theorem topologicalKrullDim_closure_singleton_asFiber_of_isFiberGenericPoint
   -- membership of the point in `genericPoints`.
   isPureDimensional_iff.mp hn _ ((f.isFiberGenericPoint_iff_asFiber_mem_genericPoints x).mp hx)
 
-/-- The scheme-theoretic fibre of `f` over `y` is pure-dimensional of dimension `n` exactly when,
-for every generic point `x` of its fibre with `f x = y`, the closure of `x` in that fibre has
-dimension `n`. -/
+/-- The scheme-theoretic fibre of {lean}`f` over {lean}`y` is pure-dimensional of dimension
+{lean}`n` exactly when, for every generic point $`x` of its fibre with $`f(x) = y`, the closure of
+$`x` in that fibre has dimension {lean}`n`. -/
 theorem isPureDimensional_fiber_iff_forall_isFiberGenericPoint (f : X ⟶ Y) (y : Y) {n : ℕ} :
     IsPureDimensional n (f.fiber y) ↔ ∀ x, f x = y → f.IsFiberGenericPoint x →
       topologicalKrullDim (closure ({f.asFiber x} : Set (f.fiber (f x)))) = n := by
@@ -172,10 +180,11 @@ variable [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
 variable [LocallyOfFiniteType (Y ↘ Spec (.of k))]
 
-/-- **Dimension of a point and of its fibre.** Let `f : X ⟶ Y` be a morphism over a field `k`
-between schemes locally of finite type over `k`, and `x` a point of the scheme-theoretic fibre `F`
-of `f` over `y`. Then the closure in `X` of the image of `x` has dimension that of the closure of
-`y` plus that of the closure of `x` in `F`. -/
+/-- *Dimension of a point and of its fibre.* Let $`f : X \longrightarrow Y` be a morphism over a
+field {lean}`k` between schemes locally of finite type over {lean}`k`, and {lean}`x` a point of the
+scheme-theoretic fibre $`F` of {lean}`f` over {lean}`y`. Then the closure in {lean}`X` of the image
+of {lean}`x` has dimension that of the closure of {lean}`y` plus that of the closure of {lean}`x` in
+$`F`. -/
 theorem height_fiberι_eq_height_add_height (f : X ⟶ Y) [f.IsOver (Spec (.of k))] {y : Y}
     (x : f.fiber y) : height (f.fiberι y x) = height y + height x := by
   let K : Type u := Y.residueField y
@@ -203,19 +212,19 @@ theorem height_fiberι_eq_height_add_height (f : X ⟶ Y) [f.IsOver (Spec (.of k
     Cardinal.toNat_add (trdeg_residueField_lt_aleph0 k y) (trdeg_residueField_lt_aleph0 K x)]
   norm_cast
 
-/-- **Dimension of a point and of its fibre.** Let `f : X ⟶ Y` be a morphism over a field `k`
-between schemes locally of finite type over `k`. Then the closure of a point `x` has dimension
-that of the closure of `f x` plus that of the closure of `x` in the scheme-theoretic fibre of `f`
-over `f x`. -/
+/-- *Dimension of a point and of its fibre.* Let $`f : X \longrightarrow Y` be a morphism over a
+field {lean}`k` between schemes locally of finite type over {lean}`k`. Then the closure of a point
+{lean}`x` has dimension that of the closure of {lean}`f x` plus that of the closure of {lean}`x` in
+the scheme-theoretic fibre of {lean}`f` over {lean}`f x`. -/
 theorem height_eq_height_add_height_asFiber (f : X ⟶ Y) [f.IsOver (Spec (.of k))] (x : X) :
     height x = height (f x) + height (f.asFiber x) := by
   conv_lhs => rw [← f.fiberι_asFiber x]
   exact height_fiberι_eq_height_add_height k f (f.asFiber x)
 
-/-- **Dimension of a generic point of a fibre.** Let `f : X ⟶ Y` be a morphism over a field `k`,
-of pure relative dimension `n`, between schemes locally of finite type over `k`. If `x` is the
-generic point of an irreducible component of its fibre, then the closure of `x` has dimension
-that of the closure of `f x` plus `n`. -/
+/-- *Dimension of a generic point of a fibre.* Let $`f : X \longrightarrow Y` be a morphism over a
+field {lean}`k`, of pure relative dimension {lean}`n`, between schemes locally of finite type over
+{lean}`k`. If {lean}`x` is the generic point of an irreducible component of its fibre, then the
+closure of {lean}`x` has dimension that of the closure of {lean}`f x` plus {lean}`n`. -/
 theorem height_eq_height_add_of_isFiberGenericPoint (f : X ⟶ Y) [f.IsOver (Spec (.of k))]
     (n : ℕ) [PureRelativeDimension n f] {x : X} (hx : f.IsFiberGenericPoint x) :
     height x = height (f x) + n := by
@@ -226,10 +235,11 @@ theorem height_eq_height_add_of_isFiberGenericPoint (f : X ⟶ Y) [f.IsOver (Spe
     exact_mod_cast this
   rw [height_eq_height_add_height_asFiber k f x, h]
 
-/-- **Pure relative dimension of a composite.** Let `f : X ⟶ Y` and `g : Y ⟶ Z` be morphisms over
-a field `k` between schemes locally of finite type over `k`, of pure relative dimensions `n` and
-`n'`. If `f` is generalizing (for instance flat, `AlgebraicGeometry.Flat.generalizingMap`), then
-`f ≫ g` has pure relative dimension `n + n'`. -/
+/-- *Pure relative dimension of a composite.* Let $`f : X \longrightarrow Y` and
+$`g : Y \longrightarrow Z` be morphisms over a field {lean}`k` between schemes locally of finite
+type over {lean}`k`, of pure relative dimensions {lean}`n` and {lean}`n'`. If {lean}`f` is
+generalizing (for instance flat, {name}`AlgebraicGeometry.Flat.generalizingMap`), then $`f \gg g`
+has pure relative dimension $`n + n'`. -/
 theorem PureRelativeDimension.comp_of_generalizingMap {Z : Scheme.{u}} [Z.Over (Spec (.of k))]
     [LocallyOfFiniteType (Z ↘ Spec (.of k))] (f : X ⟶ Y) (g : Y ⟶ Z) (hf : GeneralizingMap f)
     [f.IsOver (Spec (.of k))] [g.IsOver (Spec (.of k))] (n n' : ℕ) [PureRelativeDimension n f]
@@ -272,9 +282,10 @@ variable {X Y : Scheme.{u}} (k : Type u) [Field k]
 variable [IsIntegral X] [IsIntegral Y]
 
 include k in
-/-- **Dimension of the generic fibre.** For a dominant morphism `f : X ⟶ Y` locally of finite type
-of integral schemes, with `Y` locally of finite type over a field, the dimension of `X` is that of
-`Y` plus that of the fibre of `f` over the generic point of `Y`. -/
+/-- *Dimension of the generic fibre.* For a dominant morphism $`f : X \longrightarrow Y` locally of
+finite type of integral schemes, with {lean}`Y` locally of finite type over a field, the dimension
+of {lean}`X` is that of {lean}`Y` plus that of the fibre of {lean}`f` over the generic point of
+{lean}`Y`. -/
 theorem topologicalKrullDim_eq_add_topologicalKrullDim_fiber_genericPoint (f : X ⟶ Y)
     [LocallyOfFiniteType f] [IsDominant f] :
     topologicalKrullDim X =

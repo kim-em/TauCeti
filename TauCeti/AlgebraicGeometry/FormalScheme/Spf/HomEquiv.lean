@@ -10,20 +10,35 @@ public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.SectionsTopology
 public import TauCeti.Topology.Category.TopCommRingCat.Adic
 
 import TauCeti.Geometry.RingedSpace.PresheafedSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Full faithfulness of `Spf` and automatic continuity
+# Full faithfulness of {forward_lean (ns := TauCeti.FormalScheme.Spf)}`Spf` and automatic continuity
 
-For complete separated adic rings `A`, `B` of finite ideal type, every `g : Spf B ⟶ Spf A` of
-locally ringed spaces induces `sectionsHom g : A →+* B` via `topSectionsIso`. Naturality of residue
-evaluation shows `g.base` pulls open primes back along `sectionsHom g`, giving automatic continuity
-(`continuous_sectionsHom`), full faithfulness `homEquiv : (Spf B ⟶ Spf A) ≃ {φ // Continuous φ}`
-(`map_sectionsHom`, bundled as
-`functor : (TopCommRingCat.isAdicRing.FullSubcategory)ᵒᵖ ⥤ LocallyRingedSpace` with
-`fullyFaithfulFunctor`; EGA I, Ch. I, 10.2.2; Stacks Tag 0AHY), the induced homeomorphism
-`isHomeomorph_isoToRingEquiv` for `Spf B ≅ Spf A` with round-trip laws (`isoToRingEquiv_mapIso`,
-`mapIso_isoToRingEquiv`), and continuity on all open section rings for `quotientSectionsTopology`
-(`continuous_c_app`).
+For complete separated adic rings $`A`, $`B` of finite ideal type, every
+$`g : \operatorname{Spf} B \to \operatorname{Spf} A` of locally ringed spaces induces
+{forward (full := TauCeti.FormalScheme.Spf.sectionsHom)}`sectionsHom` $`g`, a ring homomorphism from
+$`A` to $`B` via {forward_lean (ns := TauCeti.FormalScheme.Spf)}`topSectionsIso`. Naturality of
+residue evaluation shows {name}`AlgebraicGeometry.PresheafedSpace.Hom.base` of $`g` pulls open
+primes back along {forward (full := TauCeti.FormalScheme.Spf.sectionsHom)}`sectionsHom` $`g`, giving
+automatic continuity
+({forward (full := TauCeti.FormalScheme.Spf.continuous_sectionsHom)}`continuous_sectionsHom`), full
+faithfulness
+$`\operatorname{homEquiv} : (\operatorname{Spf} B \to \operatorname{Spf} A) \simeq \{\varphi \mid \operatorname{Continuous}(\varphi)\}`
+({forward (full := TauCeti.FormalScheme.Spf.map_sectionsHom)}`map_sectionsHom`, bundled as
+{forward (full := TauCeti.FormalScheme.Spf.functor)}`functor` :
+{forward_lean (ns := TauCeti.FormalScheme.Spf)}`(TopCommRingCat.isAdicRing.FullSubcategory)ᵒᵖ ⥤ AlgebraicGeometry.LocallyRingedSpace`
+with {forward (full := TauCeti.FormalScheme.Spf.fullyFaithfulFunctor)}`fullyFaithfulFunctor`; EGA I,
+Ch. I, 10.2.2; Stacks Tag 0AHY), the induced homeomorphism
+{forward (full := TauCeti.FormalScheme.Spf.isHomeomorph_isoToRingEquiv)}`isHomeomorph_isoToRingEquiv`
+for $`\operatorname{Spf} B \cong \operatorname{Spf} A` with round-trip laws
+({forward (full := TauCeti.FormalScheme.Spf.isoToRingEquiv_mapIso)}`isoToRingEquiv_mapIso`,
+{forward (full := TauCeti.FormalScheme.Spf.mapIso_isoToRingEquiv)}`mapIso_isoToRingEquiv`), and
+continuity on all open section rings for
+{forward (full := TauCeti.FormalScheme.Spf.quotientSectionsTopology)}`quotientSectionsTopology`
+({forward (full := TauCeti.FormalScheme.Spf.continuous_c_app)}`continuous_c_app`).
 -/
 
 public section
@@ -37,34 +52,36 @@ variable {A B C : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A
   [CommRing B] [TopologicalSpace B] [IsTopologicalRing B] [IsAdicRing B]
   [CommRing C] [TopologicalSpace C] [IsTopologicalRing C] [IsAdicRing C]
 
-/-- The ring homomorphism `A →+* B` induced on global sections by a morphism of locally ringed
-spaces `g : Spf B ⟶ Spf A`, read through `topSectionsIso`. -/
+/-- The ring homomorphism {lean}`A →+* B` induced on global sections by a morphism of locally ringed
+spaces {lean}`g : Spf B ⟶ Spf A`, read through {name}`topSectionsIso`. -/
 noncomputable def sectionsHom (g : Spf B ⟶ Spf A) : A →+* B :=
   ((topSectionsIso A).inv ≫ (g.c.app (op ⊤) :
     (Spf A).presheaf.obj (op ⊤) ⟶ (Spf B).presheaf.obj (op ⊤)) ≫ (topSectionsIso B).hom).hom
 
-/-- Evaluation formula for `sectionsHom`. -/
+/-- Evaluation formula for {name}`sectionsHom`. -/
 theorem sectionsHom_apply (g : Spf B ⟶ Spf A) (a : A) : sectionsHom g a =
     (topSectionsIso B).hom (g.c.app (op ⊤) ((topSectionsIso A).inv a)) := (rfl)
-/-- Categorical form of `sectionsHom`. -/
+/-- Categorical form of {name}`sectionsHom`. -/
 theorem ofHom_sectionsHom (g : Spf B ⟶ Spf A) : CommRingCat.ofHom (sectionsHom g) =
     (topSectionsIso A).inv ≫ (g.c.app (op ⊤) :
       (Spf A).presheaf.obj (op ⊤) ⟶ (Spf B).presheaf.obj (op ⊤)) ≫ (topSectionsIso B).hom := (rfl)
 
-/-- `sectionsHom g` intertwines the global-section identifications of `Spf A` and `Spf B`. -/
+/-- {lean}`sectionsHom g` intertwines the global-section identifications of {lean}`Spf A` and
+{lean}`Spf B`. -/
 @[reassoc] theorem topSectionsIso_inv_comp_c_app_top (g : Spf B ⟶ Spf A) :
     (topSectionsIso A).inv ≫ (g.c.app (op ⊤) :
         (Spf A).presheaf.obj (op ⊤) ⟶ (Spf B).presheaf.obj (op ⊤)) =
       CommRingCat.ofHom (sectionsHom g) ≫ (topSectionsIso B).inv :=
   (cancel_mono (topSectionsIso B).hom).mp <| (Category.assoc _ _ _).trans (by simp [sectionsHom])
 
-/-- Dual form of `topSectionsIso_inv_comp_c_app_top` with `(topSectionsIso _).hom`. -/
+/-- Dual form of {name}`topSectionsIso_inv_comp_c_app_top` with the {name}`CategoryTheory.Iso.hom`
+of {name}`topSectionsIso`. -/
 @[reassoc] theorem c_app_top_comp_topSectionsIso_hom (g : Spf B ⟶ Spf A) :
     (g.c.app (op ⊤) : (Spf A).presheaf.obj (op ⊤) ⟶ (Spf B).presheaf.obj (op ⊤)) ≫
         (topSectionsIso B).hom = (topSectionsIso A).hom ≫ CommRingCat.ofHom (sectionsHom g) :=
   (cancel_epi (topSectionsIso A).inv).mp (by simp [sectionsHom])
 
-/-- Taking global sections of `Spf.map φ hφ` recovers `φ`. -/
+/-- Taking global sections of {lean}`Spf.map φ hφ` recovers {lean}`φ`. -/
 @[simp] theorem sectionsHom_map (φ : A →+* B) (hφ : Continuous φ) :
     sectionsHom (map φ hφ) = φ := by
   have := (IsAdicRing.ideal_spec A).2.2; have := (IsAdicRing.ideal_spec B).2.2
@@ -74,8 +91,8 @@ theorem ofHom_sectionsHom (g : Spf B ⟶ Spf A) : CommRingCat.ofHom (sectionsHom
     (cancel_epi (globalSectionsIso (IsAdicRing.ideal_spec A).2.1).hom).mp
       (h.symm.trans (map_globalSections φ hφ))
 
-/-- On points, `g : Spf B ⟶ Spf A` pulls every open prime ideal of `B` back along
-`sectionsHom g`. -/
+/-- On points, {lean}`g : Spf B ⟶ Spf A` pulls every open prime ideal of {lean}`B` back along
+{lean}`sectionsHom g`. -/
 @[simp] theorem mem_base_asIdeal_iff (g : Spf B ⟶ Spf A) (q : carrier B) (a : A) :
     a ∈ (g.base q).val.asIdeal ↔ sectionsHom g a ∈ q.val.asIdeal := by
   let q' : Spf B := q
@@ -89,8 +106,8 @@ theorem ofHom_sectionsHom (g : Spf B ⟶ Spf A) : CommRingCat.ofHom (sectionsHom
     ← (LocallyRingedSpace.residueFieldMap g q').hom.map_eq_zero_iff]
   exact (congrArg (· = 0) hval).to_iff
 
-/-- **Automatic continuity** (EGA I, Ch. I, 10.2.2): the global-section homomorphism induced by any
-morphism of locally ringed spaces `Spf B ⟶ Spf A` is continuous. -/
+/-- *Automatic continuity* (EGA I, Ch. I, 10.2.2): the global-section homomorphism induced by any
+morphism of locally ringed spaces {lean}`Spf B ⟶ Spf A` is continuous. -/
 theorem continuous_sectionsHom (g : Spf B ⟶ Spf A) : Continuous (sectionsHom g) := by
   obtain ⟨hIAfg, hIA, -⟩ := IsAdicRing.ideal_spec A; obtain ⟨-, hIB, -⟩ := IsAdicRing.ideal_spec B
   refine hIA.continuous_of_map_le_radical hIB hIAfg (Ideal.map_le_iff_le_comap.mpr fun a ha ↦ ?_)
@@ -98,7 +115,8 @@ theorem continuous_sectionsHom (g : Spf B ⟶ Spf A) : Continuous (sectionsHom g
   exact (mem_base_asIdeal_iff g ⟨⟨p, hp⟩, (mem_carrier_iff_le hIB).mpr hBp⟩ a).mp
     (((mem_carrier_iff_le hIA).mp (g.base ⟨⟨p, hp⟩, (mem_carrier_iff_le hIB).mpr hBp⟩).property) ha)
 
-/-- The underlying continuous map of `g : Spf B ⟶ Spf A` is `comap (sectionsHom g) _`. -/
+/-- The underlying continuous map of {lean}`g : Spf B ⟶ Spf A` is {lean}`comap (sectionsHom g) _`.
+-/
 theorem base_eq_comap_sectionsHom (g : Spf B ⟶ Spf A) :
     g.base = TopCat.ofHom (comap (sectionsHom g) (continuous_sectionsHom g)) :=
   ConcreteCategory.hom_ext _ _ fun q ↦ Subtype.ext <| PrimeSpectrum.ext <| SetLike.ext fun a ↦
@@ -294,8 +312,8 @@ private theorem c_app_basicOpen_eq_map_sectionsHom (g : Spf B ⟶ Spf A) (a : A)
     (PresheafedSpace.Hom.appLE_def g.toHom U W hWg).symm.trans happ).trans
     (PresheafedSpace.Hom.appLE_eq_app m.toHom U)
 
-/-- Every morphism `g : Spf B ⟶ Spf A` of locally ringed spaces is `Spf.map` of its induced
-continuous homomorphism on global sections (EGA I, Ch. I, 10.2.2; Stacks Tag 0AHY). -/
+/-- Every morphism {lean}`g : Spf B ⟶ Spf A` of locally ringed spaces is {name}`Spf.map` of its
+induced continuous homomorphism on global sections (EGA I, Ch. I, 10.2.2; Stacks Tag 0AHY). -/
 @[simp] theorem map_sectionsHom (g : Spf B ⟶ Spf A) :
     map (sectionsHom g) (continuous_sectionsHom g) = g :=
   (LocallyRingedSpace.Hom.ext' <| PresheafedSpace.Hom.ext _ _ (base_eq_map_sectionsHom g) <|
@@ -306,7 +324,8 @@ continuous homomorphism on global sections (EGA I, Ch. I, 10.2.2; Stacks Tag 0AH
       exact congrArg (g.c.app (op (basicOpen a)) ≫ ·) (congrArg (Spf B).presheaf.map
         (Quiver.Hom.unop_inj (Subsingleton.elim _ _)))).symm
 
-/-- Two morphisms `Spf B ⟶ Spf A` with the same induced global-section homomorphism are equal. -/
+/-- Two morphisms {lean}`Spf B ⟶ Spf A` with the same induced global-section homomorphism are equal.
+-/
 theorem sectionsHom_injective : Function.Injective (sectionsHom (A := A) (B := B)) := by
   intro g₁ g₂ h
   rw [← map_sectionsHom g₁, ← map_sectionsHom g₂]
@@ -317,9 +336,9 @@ theorem sectionsHom_injective : Function.Injective (sectionsHom (A := A) (B := B
     sectionsHom (f ≫ g) = (sectionsHom f).comp (sectionsHom g) := by
   conv_lhs => rw [← map_sectionsHom f, ← map_sectionsHom g, ← map_comp, sectionsHom_map]
 
-/-- **Full faithfulness of `Spf`** (EGA I, Ch. I, 10.2.2; Stacks Tag 0AHY, eq. 87.2.0.1):
-morphisms of locally ringed spaces `Spf B ⟶ Spf A` correspond bijectively to continuous ring
-homomorphisms `A →+* B`. -/
+/-- *Full faithfulness of {name}`Spf`* (EGA I, Ch. I, 10.2.2; Stacks Tag 0AHY, eq. 87.2.0.1):
+morphisms of locally ringed spaces {lean}`Spf B ⟶ Spf A` correspond bijectively to continuous ring
+homomorphisms {lean}`A →+* B`. -/
 noncomputable def homEquiv : (Spf B ⟶ Spf A) ≃ {φ : A →+* B // Continuous φ} where
   toFun g := ⟨sectionsHom g, continuous_sectionsHom g⟩; invFun φ := map φ.val φ.property
   left_inv := map_sectionsHom; right_inv φ := Subtype.ext (sectionsHom_map φ.val φ.property)
@@ -329,8 +348,9 @@ noncomputable def homEquiv : (Spf B ⟶ Spf A) ≃ {φ : A →+* B // Continuous
 @[simp] theorem homEquiv_symm_apply (φ : {φ : A →+* B // Continuous φ}) :
     homEquiv.symm φ = map φ.val φ.property := (rfl)
 
-/-- `Spf` as a contravariant functor from complete separated adic rings of finite ideal type
-(`TopCommRingCat.isAdicRing.FullSubcategory`) to locally ringed spaces (EGA I, Ch. I, 10.2.2). -/
+/-- {name}`Spf` as a contravariant functor from complete separated adic rings of finite ideal type
+({lean}`TopCommRingCat.isAdicRing.FullSubcategory`) to locally ringed spaces (EGA I, Ch. I, 10.2.2).
+-/
 -- Expose so `functor.obj R` reduces to `Spf R.unop.obj` in the exported type of `functor_map`.
 @[expose] noncomputable def functor :
     (TopCommRingCat.isAdicRing.{u}.FullSubcategory)ᵒᵖ ⥤ LocallyRingedSpace.{u} where
@@ -343,7 +363,7 @@ noncomputable def homEquiv : (Spf B ⟶ Spf A) ≃ {φ : A →+* B // Continuous
     (φ : R ⟶ S) :
     functor.map φ = map φ.unop.hom.val φ.unop.hom.property := (rfl)
 
-/-- `Spf.functor` is fully faithful (EGA I, Ch. I, 10.2.2; Stacks Tag 0AHY). -/
+/-- {name}`Spf.functor` is fully faithful (EGA I, Ch. I, 10.2.2; Stacks Tag 0AHY). -/
 noncomputable def fullyFaithfulFunctor : functor.{u}.FullyFaithful where
   preimage f := (ObjectProperty.homMk (homEquiv (f : Spf _ ⟶ Spf _))).op
   map_preimage f := by rw [functor_map]; exact map_sectionsHom _
@@ -352,8 +372,8 @@ noncomputable def fullyFaithfulFunctor : functor.{u}.FullyFaithful where
 instance : functor.{u}.Full := fullyFaithfulFunctor.full
 instance : functor.{u}.Faithful := fullyFaithfulFunctor.faithful
 
-/-- Every isomorphism `Spf B ≅ Spf A` of locally ringed spaces induces a ring isomorphism
-`A ≃+* B` on global sections. -/
+/-- Every isomorphism {lean}`Spf B ≅ Spf A` of locally ringed spaces induces a ring isomorphism
+{lean}`A ≃+* B` on global sections. -/
 noncomputable def isoToRingEquiv (e : Spf B ≅ Spf A) : A ≃+* B :=
   { sectionsHom e.hom with
     invFun := sectionsHom e.inv
@@ -372,14 +392,15 @@ noncomputable def isoToRingEquiv (e : Spf B ≅ Spf A) : A ≃+* B :=
     (h₂ : Continuous (isoToRingEquiv e).symm) : mapIso (isoToRingEquiv e) h₁ h₂ = e :=
   Iso.ext (by simp [mapIso_hom])
 
-/-- The ring isomorphism `A ≃+* B` induced by `Spf B ≅ Spf A` is a homeomorphism of topological
-rings: both directions are induced by morphisms of formal spectra, hence are continuous. -/
+/-- The ring isomorphism {lean}`A ≃+* B` induced by {lean}`Spf B ≅ Spf A` is a homeomorphism of
+topological rings: both directions are induced by morphisms of formal spectra, hence are continuous.
+-/
 theorem isHomeomorph_isoToRingEquiv (e : Spf B ≅ Spf A) : IsHomeomorph (isoToRingEquiv e) :=
   (Homeomorph.mk (isoToRingEquiv e).toEquiv
     (continuous_sectionsHom e.hom) (continuous_sectionsHom e.inv)).isHomeomorph
 
-/-- Every morphism `g : Spf B ⟶ Spf A` is continuous on rings of sections over all opens `U`,
-equipped with `quotientSectionsTopology` (EGA I, Ch. I, 10.2.2 and 10.4.5). -/
+/-- Every morphism {lean}`g : Spf B ⟶ Spf A` is continuous on rings of sections over all opens
+{lean}`U`, equipped with {name}`quotientSectionsTopology` (EGA I, Ch. I, 10.2.2 and 10.4.5). -/
 theorem continuous_c_app (g : Spf B ⟶ Spf A) (U : Opens (Spf A)) :
     @Continuous _ _ (quotientSectionsTopology (IsAdicRing.ideal_spec A).2.1 U)
       (quotientSectionsTopology (IsAdicRing.ideal_spec B).2.1 ((Opens.map g.base).obj U))

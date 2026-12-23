@@ -13,6 +13,9 @@ import TauCeti.AlgebraicGeometry.Sites.Etale.Subcanonical
 import TauCeti.CategoryTheory.Adjunction.Representable
 import TauCeti.CategoryTheory.EffectiveEpi.Representable
 import TauCeti.CategoryTheory.Limits.Shapes.Pullback.DescentDatum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Effective étale descent for representability of étale sheaves of sets
@@ -20,27 +23,28 @@ import TauCeti.CategoryTheory.Limits.Shapes.Pullback.DescentDatum
 This file establishes effective étale descent for representability of étale sheaves of sets by
 finite étale schemes along a quasi-compact surjective étale morphism.
 
-Given a quasi-compact surjective étale morphism `p : S' ⟶ S` and an étale sheaf of sets `F` on `S`,
-if the pulled-back sheaf `(p.smallEtalePullback (Type u)).obj F` on `S'` is representable by a
-finite étale `S'`-scheme `X` (meaning
-`(toSheaf S').obj X ≅ (p.smallEtalePullback (Type u)).obj F`), then `F` is representable by a
-finite étale `S`-scheme `X₀`, with no separately supplied descent datum
-(`AlgebraicGeometry.Scheme.Hom.exists_toSheaf_iso_of_smallEtalePullback_iso`). This allows
-representability of an étale sheaf of sets by a finite étale scheme to be checked locally after
-such an étale cover.
+Given a quasi-compact surjective étale morphism $`p : S' \longrightarrow S` and an étale sheaf of
+sets $`F` on $`S`, if the pulled-back sheaf the image of $`F` under the functor
+{name}`AlgebraicGeometry.Scheme.Hom.smallEtalePullback` of $`p` with values in
+$`\operatorname{Type}(u)` on $`S'` is representable by a finite étale $`S'`-scheme $`X` (meaning
+$`\operatorname{toSheaf}(S')(X) \cong \operatorname{smallEtalePullback}(p, \operatorname{Type}(u))(F)`),
+then $`F` is representable by a finite étale $`S`-scheme $`X_0`, with no separately supplied descent
+datum ({forward}`AlgebraicGeometry.Scheme.Hom.exists_toSheaf_iso_of_smallEtalePullback_iso`). This
+allows representability of an étale sheaf of sets by a finite étale scheme to be checked locally
+after such an étale cover.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.representableByOver`: for étale `p : S' ⟶ S`, a finite étale
-  `S'`-scheme representing the inverse image of `F` along `p` represents the restriction of `F` to
-  the étale `S`-schemes over `S'`.
-* `AlgebraicGeometry.Scheme.Hom.exists_toSheaf_iso_of_smallEtalePullback_iso`: representability of
-  an étale sheaf of sets by a finite étale scheme satisfies effective descent along any
-  quasi-compact surjective étale morphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.representableByOver`: for étale
+  $`p : S' \longrightarrow S`, a finite étale $`S'`-scheme representing the inverse image of $`F`
+  along $`p` represents the restriction of $`F` to the étale $`S`-schemes over $`S'`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_toSheaf_iso_of_smallEtalePullback_iso`:
+  representability of an étale sheaf of sets by a finite étale scheme satisfies effective descent
+  along any quasi-compact surjective étale morphism.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.
 * The Stacks Project, [Tag 0245](https://stacks.math.columbia.edu/tag/0245).
 -/
 
@@ -54,11 +58,12 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 open TauCeti.FiniteEtaleScheme
 
-/-- For an étale morphism `p : S' ⟶ S`, an isomorphism
-`(toSheaf S').obj X ≅ (p.smallEtalePullback (Type u)).obj F` exhibits the restriction of `F` to the
-étale `S`-schemes over `S'` as represented by `X`, regarded through `iteratedSliceEquiv` as an
-object of the slice of `S.Etale` over `S'`: the sections of `F` over such a scheme `T` are the
-morphisms from `T` to `X` over `S'`. -/
+/-- For an étale morphism $`p : S' \longrightarrow S`, an isomorphism
+{lean}`(toSheaf S').obj X ≅ (p.smallEtalePullback (Type u)).obj F` exhibits the restriction of
+{lean}`F` to the étale {lean}`S`-schemes over {lean}`S'` as represented by {lean}`X`, regarded
+through {name (full := AlgebraicGeometry.Scheme.Etale.iteratedSliceEquiv)}`iteratedSliceEquiv` as an
+object of the slice of {lean}`S.Etale` over {lean}`S'`: the sections of {lean}`F` over such a scheme
+$`T` are the morphisms from $`T` to {lean}`X` over {lean}`S'`. -/
 noncomputable def representableByOver {S S' : Scheme.{u}} (p : S' ⟶ S)
     [AlgebraicGeometry.Etale p] (X : TauCeti.FiniteEtaleScheme S')
     (F : Sheaf (smallEtaleTopology S) (Type u))
@@ -74,8 +79,8 @@ noncomputable def representableByOver {S S' : Scheme.{u}} (p : S' ⟶ S)
       (sheafToPresheaf ((smallEtaleTopology S).over U) (Type u)).mapIso
         ((U.overSheafEquiv (Type u)).symm.counitIso.app (F.over U)))
 
-/-- Transport `representableByOver` along `Over.map p₀` to represent
-`(Over.map p₀).op ⋙ (F.over U₀).obj`. -/
+/-- Transport {name}`representableByOver` along {lean}`Over.map p₀` to represent
+{lean}`(Over.map p₀).op ⋙ (F.over U₀).obj`. -/
 private noncomputable def representableByOverPullback {S S' : Scheme.{u}} (p : S' ⟶ S)
     [AlgebraicGeometry.Etale p] (X : TauCeti.FiniteEtaleScheme S')
     (F : Sheaf (smallEtaleTopology S) (Type u))
@@ -108,8 +113,10 @@ private lemma toScheme_map_toEtale_inverse_hom {S S' : Scheme.{u}} (p : S' ⟶ S
       -- Unfolds `toEtale` and `Etale.mk` to match `X.obj.hom` across `toScheme.obj`.
       rfl))
 
-/-- Preimage a descent-datum isomorphism `(baseChange p₀ X₀_et).map (toScheme S) ⟶`
-`D.map (toScheme S)` across the fully faithful functor `Φ : Over (Etale.mk p) ⥤ Over S'`. -/
+/-- Preimage a descent-datum isomorphism
+{lean}`(TauCeti.DescentDatum.baseChange p₀ X₀_et).map (toScheme S)` $`\longrightarrow`
+{lean}`D.map (toScheme S)` across the fully faithful functor $`\Phi` :
+{lean}`Over (Etale.mk p) ⥤ Over S'`. -/
 private noncomputable def preimageDescentDatumHom {S S' : Scheme.{u}} (p : S' ⟶ S)
     [AlgebraicGeometry.Etale p] (p₀ : Etale.mk p ⟶ Etale.mk (𝟙 S))
     (X₀_et : CategoryTheory.Over (Etale.mk (𝟙 S)))
@@ -149,8 +156,9 @@ private noncomputable def preimageDescentDatumHom {S S' : Scheme.{u}} (p : S' �
     infer_instance
   ⟨f_et, ‹_›⟩
 
-/-- Lift a descent-datum isomorphism in `Scheme` between the transported base-change datum of
-`X₀_over` and `D.map (toScheme S)` back to an isomorphism of descent data in `S.Etale`. -/
+/-- Lift a descent-datum isomorphism in {name}`Scheme` between the transported base-change datum of
+{lean}`X₀_over` and {lean}`D.map (toScheme S)` back to an isomorphism of descent data in
+{lean}`S.Etale`. -/
 private noncomputable def liftDescentDatumHom {S S' : Scheme.{u}} (p : S' ⟶ S)
     [AlgebraicGeometry.Etale p] (p₀ : Etale.mk p ⟶ Etale.mk (𝟙 S))
     {X_et : CategoryTheory.Over (Etale.mk p)} (D : TauCeti.DescentDatum p₀ X_et)
@@ -188,7 +196,7 @@ private noncomputable def liftDescentDatumHom {S S' : Scheme.{u}} (p : S' ⟶ S)
   preimageDescentDatumHom p p₀ X₀_et D f_map
 
 /-- Effective descent for representability of étale sheaves by finite étale schemes along a
-quasi-compact surjective étale morphism `p : S' ⟶ S`. -/
+quasi-compact surjective étale morphism $`p : S' \longrightarrow S`. -/
 theorem exists_toSheaf_iso_of_smallEtalePullback_iso {S S' : Scheme.{u}} (p : S' ⟶ S)
     [AlgebraicGeometry.Etale p] [Surjective p] [QuasiCompact p] (X : TauCeti.FiniteEtaleScheme S')
     (F : Sheaf (smallEtaleTopology S) (Type u))

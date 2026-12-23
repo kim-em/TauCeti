@@ -14,88 +14,102 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.QExpansion
 import Mathlib.NumberTheory.ModularForms.QExpansionInjective
 import Mathlib.RingTheory.TensorProduct.Maps
 import TauCeti.AlgebraicGeometry.EllipticCurve.Invariants.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tate `q`-expansions of integral modular forms
+# Tate $`q`-expansions of integral modular forms
 
-An integral modular form `f ∈ ℤ[a₁, a₂, a₃, a₄, a₆]` of the Weierstrass coordinate-change action
-(`WeierstrassCurve.IsIntegralModularForm`) has a *Tate `q`-expansion*: its value
-`tateCurve.specialize f ∈ ℤ⟦q⟧` on the Tate curve `y² + xy = x³ + a₄(q) x + a₆(q)`. This file
-compares these expansions with the `q`-expansions of the analytic modular forms of level one.
+An integral modular form $`f \in \mathbb{Z}[a_1, a_2, a_3, a_4, a_6]` of the Weierstrass
+coordinate-change action ({name}`WeierstrassCurve.IsIntegralModularForm`) has a _Tate
+$`q`-expansion_: its value $`f(\text{Tate}) \in \mathbb{Z}[[q]]` on the Tate curve
+$`y^2 + xy = x^3 + a_4(q) x + a_6(q)`. This file compares these expansions with the $`q`-expansions
+of the analytic modular forms of level one.
 
-The invariants of the Tate curve are the `q`-expansions of `E₄`, `-E₆` and `Δ`. The sign of `c₆`
-is part of the comparison: the constant term of `c₆` on the Tate curve is `-1`, while `E₆` is
-normalised to have constant term `1`. Since the Tate expansion and the analytic `q`-expansion are
-both multiplicative, and every integral modular form lies in `ℤ[c₄, c₆, Δ]`
-(`WeierstrassCurve.IsIntegralModularForm.mem_adjoin`), every weight-`k` integral modular form has
-the Tate expansion of a unique level-one modular form of weight `k` (unique since the
-`q`-expansion is injective on forms of a fixed weight).
+The invariants of the Tate curve are the $`q`-expansions of $`E_4`, $`-E_6` and $`\Delta`. The sign
+of $`c_6` is part of the comparison: the constant term of $`c_6` on the Tate curve is $`-1`, while
+$`E_6` is normalised to have constant term $`1`. Since the Tate expansion and the analytic
+$`q`-expansion are both multiplicative, and every integral modular form lies in
+$`\mathbb{Z}[c_4, c_6, \Delta]` ({name}`WeierstrassCurve.IsIntegralModularForm.mem_adjoin`), every
+weight-$`k` integral modular form has the Tate expansion of a unique level-one modular form of
+weight $`k` (unique since the $`q`-expansion is injective on forms of a fixed weight).
 
-Conversely, the image is the full integral lattice: every level-one modular form of weight `k`
-with integer `q`-expansion coefficients arises in this way. The proof is by induction on the
-weight, as in Mathlib's proof that `E₄` and `E₆` generate the level-one modular forms
-(`ModularForm.evalE₄E₆_surjective`). A form of odd weight or of weight `2` vanishes. Otherwise
-`k = 4a + 6b` and the integral form `c₄ᵃ (-c₆)ᵇ` has Tate expansion `1 + ⋯`, so subtracting an
-integer multiple of it leaves a cusp form with integer coefficients. That cusp form is `Δ` times a
-form of weight `k - 12`, and its coefficients stay integral because the Tate discriminant is `q`
-times a unit of `ℤ⟦q⟧`.
+Conversely, the image is the full integral lattice: every level-one modular form of weight $`k` with
+integer $`q`-expansion coefficients arises in this way. The proof is by induction on the weight, as
+in Mathlib's proof that $`E_4` and $`E_6` generate the level-one modular forms
+({name}`ModularForm.evalE₄E₆_surjective`). A form of odd weight or of weight $`2` vanishes.
+Otherwise $`k = 4a + 6b` and the integral form $`c_4^a (-c_6)^b` has Tate expansion $`1 + \cdots`,
+so subtracting an integer multiple of it leaves a cusp form with integer coefficients. That cusp
+form is $`\Delta` times a form of weight $`k - 12`, and its coefficients stay integral because the
+Tate discriminant is $`q` times a unit of $`\mathbb{Z}[[q]]`.
 
-Because `qExpansion 1 E₄` and `qExpansion 1 E₆` are algebraically independent over `ℂ`
-(`TauCeti.ModularForm.algebraicIndependent_qExpansion_E₄_E₆`), the Tate invariants `c₄(q)` and
-`c₆(q)` are algebraically independent over `ℤ`, so `ℤ[c₄(q), c₆(q), Δ(q)]` has the same
-presentation `ℤ[C₄, C₆, D] / (C₄³ - C₆² - 1728D)` as `ℤ[c₄, c₆, Δ]` on the universal curve.
-Specializing to the Tate curve is therefore injective on `ℤ[c₄, c₆, Δ]` and on all integral modular
-forms (`TauCeti.injOn_specialize_tateCurve`,
-`WeierstrassCurve.IsIntegralModularForm.eq_of_specialize_tateCurve_eq`). Weight by weight this
-identifies `TauCeti.WeierstrassCurve.integralModularFormSubmodule k` with the analytic integral
-lattice `TauCeti.ModularForm.integralAtCusps (Int.castRingHom ℂ).range 𝒮ℒ k`
-(`TauCeti.integralModularFormEquivIntegralAtCusps`), and extending scalars along the ring
-presentations yields the `ℂ`-algebra isomorphism
-`ℂ ⊗[ℤ] ℤ[c₄, c₆, Δ] ≃ₐ[ℂ] ⨁ k : ℤ, ModularForm 𝒮ℒ k`
-(`TauCeti.complexAdjoinC₄C₆ΔEquivModularForms`) compatible with `q`-expansions, without assuming
-complex uniformization of elliptic curves.
+Because $`\operatorname{qExpansion}(1, E_4)` and $`\operatorname{qExpansion}(1, E_6)` are
+algebraically independent over $`\mathbb{C}`
+({name}`TauCeti.ModularForm.algebraicIndependent_qExpansion_E₄_E₆`), the Tate invariants $`c_4(q)`
+and $`c_6(q)` are algebraically independent over $`\mathbb{Z}`, so
+$`\mathbb{Z}[c_4(q), c_6(q), \Delta(q)]` has the same presentation
+$`\mathbb{Z}[C_4, C_6, D] / (C_4^3 - C_6^2 - 1728D)` as $`\mathbb{Z}[c_4, c_6, \Delta]` on the
+universal curve. Specializing to the Tate curve is therefore injective on
+$`\mathbb{Z}[c_4, c_6, \Delta]` and on all integral modular forms
+({forward}`TauCeti.injOn_specialize_tateCurve`,
+{forward}`WeierstrassCurve.IsIntegralModularForm.eq_of_specialize_tateCurve_eq`). Weight by weight
+this identifies {forward_lean}`TauCeti.WeierstrassCurve.integralModularFormSubmodule k` with the
+analytic integral lattice
+{forward_lean}`TauCeti.ModularForm.integralAtCusps (Int.castRingHom ℂ).range (Matrix.SpecialLinearGroup.mapGL ℝ).range k`
+({forward}`TauCeti.integralModularFormEquivIntegralAtCusps`), and extending scalars along the ring
+presentations yields the $`\mathbb{C}`-algebra isomorphism
+$`\mathbb{C} \otimes_{\mathbb{Z}} \mathbb{Z}[c_4, c_6, \Delta] \simeq_{\mathbb{C}\text{-alg}} \bigoplus_{k \in \mathbb{Z}} \operatorname{ModularForm}(\mathcal{SL}, k)`
+({forward}`TauCeti.complexAdjoinC₄C₆ΔEquivModularForms`) compatible with $`q`-expansions, without
+assuming complex uniformization of elliptic curves.
 
 ## Main definitions
 
-* `TauCeti.adjoinC₄C₆ΔEquivTate`: the `ℤ`-algebra isomorphism
-  `ℤ[c₄, c₆, Δ] ≃ₐ[ℤ] ℤ[tateCurve.c₄, tateCurve.c₆, tateCurve.Δ]` induced by Tate specialization.
-* `TauCeti.integralModularFormToModularForm`: the comparison `ℤ`-linear map from weight-`k`
-  integral modular forms to `ModularForm 𝒮ℒ k`.
-* `TauCeti.integralModularFormEquivIntegralAtCusps`: the weight-`k` `ℤ`-linear isomorphism onto
-  `TauCeti.ModularForm.integralAtCusps (Int.castRingHom ℂ).range 𝒮ℒ k`.
-* `TauCeti.adjoinC₄C₆ΔToModularForms`: the injective `ℤ`-algebra homomorphism
-  `ℤ[c₄, c₆, Δ] →ₐ[ℤ] DirectSum ℤ (ModularForm 𝒮ℒ)` sending `c₄, c₆, Δ` to `E₄, -E₆, Δ`.
-* `TauCeti.complexAdjoinC₄C₆ΔEquivModularForms`: the `ℂ`-algebra isomorphism
-  `ℂ ⊗[ℤ] ℤ[c₄, c₆, Δ] ≃ₐ[ℂ] DirectSum ℤ (ModularForm 𝒮ℒ)`.
+* {forward}`TauCeti.adjoinC₄C₆ΔEquivTate`: the $`\mathbb{Z}`-algebra isomorphism
+  $`\mathbb{Z}[c_4, c_6, \Delta] \simeq_{\mathbb{Z}\text{-alg}} \mathbb{Z}[c_4(q), c_6(q), \Delta(q)]`
+  induced by Tate specialization.
+* {forward}`TauCeti.integralModularFormToModularForm`: the comparison $`\mathbb{Z}`-linear map from
+  weight-$`k` integral modular forms to $`\operatorname{ModularForm}(\mathcal{SL}, k)`.
+* {forward}`TauCeti.integralModularFormEquivIntegralAtCusps`: the weight-$`k` $`\mathbb{Z}`-linear
+  isomorphism onto
+  {forward_lean}`TauCeti.ModularForm.integralAtCusps (Int.castRingHom ℂ).range (Matrix.SpecialLinearGroup.mapGL ℝ).range k`.
+* {forward}`TauCeti.adjoinC₄C₆ΔToModularForms`: the injective $`\mathbb{Z}`-algebra homomorphism
+  from $`\mathbb{Z}[c_4, c_6, \Delta]` to
+  $`\bigoplus_{k \in \mathbb{Z}} \operatorname{ModularForm}(\mathcal{SL}, k)` sending
+  $`c_4, c_6, \Delta` to $`E_4, -E_6, \Delta`.
+* {forward}`TauCeti.complexAdjoinC₄C₆ΔEquivModularForms`: the $`\mathbb{C}`-algebra isomorphism
+  $`\mathbb{C} \otimes_{\mathbb{Z}} \mathbb{Z}[c_4, c_6, \Delta] \simeq_{\mathbb{C}\text{-alg}} \bigoplus_{k \in \mathbb{Z}} \operatorname{ModularForm}(\mathcal{SL}, k)`.
 
 ## Main results
 
-* `TauCeti.map_tateCurve_c₄_eq_qExpansion_E₄`, `TauCeti.map_tateCurve_c₆_eq_neg_qExpansion_E₆`,
-  `TauCeti.map_tateCurve_Δ_eq_qExpansion_discriminant`: the invariants `c₄`, `c₆` and `Δ` of the
-  Tate curve are the `q`-expansions of `E₄`, `-E₆` and `Δ`.
-* `WeierstrassCurve.IsIntegralModularForm.exists_qExpansion_eq_map_specialize_tateCurve`: an
-  integral modular form of weight `k` has the Tate expansion of a level-one modular form of
-  weight `k`.
-* `ModularForm.exists_isIntegralModularForm_specialize_tateCurve_eq`: a level-one modular form of
-  weight `k` with integer `q`-expansion is the Tate expansion of an integral modular form of
-  weight `k` in `ℤ[c₄, c₆, Δ]`.
-* `TauCeti.algebraicIndependent_tateCurve_c₄_c₆`, `TauCeti.injOn_specialize_tateCurve`,
-  `WeierstrassCurve.IsIntegralModularForm.eq_of_specialize_tateCurve_eq`: algebraic independence of
-  `tateCurve.c₄, tateCurve.c₆` and injectivity of the Tate `q`-expansion.
-* `WeierstrassCurve.IsIntegralModularForm.exists_eq_Δ_pow_mul`: an integral modular form of weight
-  `k` whose Tate expansion is divisible by `qⁿ` is `Δⁿ` times an integral modular form of weight
-  `k - 12n`.
+* {forward}`TauCeti.map_tateCurve_c₄_eq_qExpansion_E₄`,
+  {forward}`TauCeti.map_tateCurve_c₆_eq_neg_qExpansion_E₆`,
+  {forward}`TauCeti.map_tateCurve_Δ_eq_qExpansion_discriminant`: the invariants $`c_4`, $`c_6` and
+  $`\Delta` of the Tate curve are the $`q`-expansions of $`E_4`, $`-E_6` and $`\Delta`.
+* {forward}`WeierstrassCurve.IsIntegralModularForm.exists_qExpansion_eq_map_specialize_tateCurve`:
+  an integral modular form of weight $`k` has the Tate expansion of a level-one modular form of
+  weight $`k`.
+* {forward}`ModularForm.exists_isIntegralModularForm_specialize_tateCurve_eq`: a level-one modular
+  form of weight $`k` with integer $`q`-expansion is the Tate expansion of an integral modular form
+  of weight $`k` in $`\mathbb{Z}[c_4, c_6, \Delta]`.
+* {forward}`TauCeti.algebraicIndependent_tateCurve_c₄_c₆`,
+  {forward}`TauCeti.injOn_specialize_tateCurve`,
+  {forward}`WeierstrassCurve.IsIntegralModularForm.eq_of_specialize_tateCurve_eq`: algebraic
+  independence of $`c_4(q)`, $`c_6(q)` and injectivity of the Tate $`q`-expansion.
+* {forward}`WeierstrassCurve.IsIntegralModularForm.exists_eq_Δ_pow_mul`: an integral modular form of
+  weight $`k` whose Tate expansion is divisible by $`q^n` is $`\Delta^n` times an integral modular
+  form of weight $`k - 12n`.
 
 ## References
 
-* P. Deligne, *Courbes elliptiques : formulaire d'après J. Tate*, in *Modular functions of one
+* P. Deligne, _Courbes elliptiques : formulaire d'après J. Tate_, in *Modular functions of one
   variable IV*, Lecture Notes in Math. 476, Springer, 1975.
-* N. M. Katz, *p-adic properties of modular schemes and modular forms*, in *Modular functions of
+* N. M. Katz, _p-adic properties of modular schemes and modular forms_, in *Modular functions of
   one variable III*, Lecture Notes in Math. 350, Springer, 1973, §1.
 * H. P. F. Swinnerton-Dyer, *On ℓ-adic representations and congruences for coefficients of
-  modular forms*, in *Modular functions of one variable III*, Lecture Notes in Math. 350,
+  modular forms*, in _Modular functions of one variable III_, Lecture Notes in Math. 350,
   Springer, 1973, §1.
-* J.-P. Serre, *A Course in Arithmetic*, Ch. VII.
+* J.-P. Serre, _A Course in Arithmetic_, Ch. VII.
 -/
 
 public section
@@ -105,17 +119,21 @@ open scoped MatrixGroups ArithmeticFunction.sigma TensorProduct
 
 namespace TauCeti
 
-/-- The invariant `c₄ = 1 + 240 ∑ σ₃(n) qⁿ` of the Tate curve is the `q`-expansion of `E₄`. -/
+/-- The invariant $`c_4 = 1 + 240 \sum \sigma_3(n) q^n` of the Tate curve is the $`q`-expansion of
+{name}`E₄`.
+-/
 theorem map_tateCurve_c₄_eq_qExpansion_E₄ :
     tateCurve.c₄.map (Int.castRingHom ℂ) = qExpansion 1 E₄ := by
   rw [tateCurve_c₄, TauCeti.ModularForm.qExpansion_E₄_eq]
 
-/-- The invariant `c₆ = -1 + 504 ∑ σ₅(n) qⁿ` of the Tate curve is the `q`-expansion of `-E₆`. -/
+/-- The invariant $`c_6 = -1 + 504 \sum \sigma_5(n) q^n` of the Tate curve is the $`q`-expansion of
+$`-E_6`. -/
 theorem map_tateCurve_c₆_eq_neg_qExpansion_E₆ :
     tateCurve.c₆.map (Int.castRingHom ℂ) = -qExpansion 1 E₆ := by
   rw [tateCurve_c₆, TauCeti.ModularForm.qExpansion_E₆_eq, ← map_neg, neg_sub, sub_eq_neg_add]
 
-/-- The discriminant of the Tate curve is the `q`-expansion of the modular discriminant `Δ`. -/
+/-- The discriminant of the Tate curve is the $`q`-expansion of the modular discriminant {name}`Δ`.
+-/
 theorem map_tateCurve_Δ_eq_qExpansion_discriminant :
     tateCurve.Δ.map (Int.castRingHom ℂ) = qExpansion 1 discriminant := by
   have h := congrArg (PowerSeries.map (Int.castRingHom ℂ)) tateCurve.c_relation
@@ -125,8 +143,8 @@ theorem map_tateCurve_Δ_eq_qExpansion_discriminant :
   ext n
   simp [coeff_ofNat_mul]
 
-/-- The polynomials in the Weierstrass coefficients whose Tate expansion is the `q`-expansion of a
-level-one modular form of weight `k`. They form a graded family under multiplication. -/
+/-- The polynomials in the Weierstrass coefficients whose Tate expansion is the $`q`-expansion of a
+level-one modular form of weight {lean}`k`. They form a graded family under multiplication. -/
 private def tateGraded (k : ℕ) : Submodule ℤ (MvPolynomial Coeff ℤ) where
   carrier := {f | ∃ F : ModularForm 𝒮ℒ k,
     qExpansion 1 F = (tateCurve.specialize f).map (Int.castRingHom ℂ)}
@@ -163,9 +181,9 @@ private theorem Δ_mem_tateGraded : Universal.curve.Δ ∈ tateGraded 12 :=
     rw [ModularForm.qExpansion_mcast, specialize_Δ, map_tateCurve_Δ_eq_qExpansion_discriminant,
       ModularFormClass.coe_modularForm, CuspForm.coe_discriminant]⟩
 
-/-- **Integral modular forms have analytic Tate expansions.** An integral modular form `f` of
-weight `k` has as Tate expansion the `q`-expansion of a level-one modular form of weight `k`; it is
-unique by `ModularForm.qExpansion_injective`. -/
+/-- *Integral modular forms have analytic Tate expansions.* An integral modular form {lean}`f` of
+weight {lean}`k` has as Tate expansion the $`q`-expansion of a level-one modular form of weight
+{lean}`k`; it is unique by {name}`ModularForm.qExpansion_injective`. -/
 theorem _root_.WeierstrassCurve.IsIntegralModularForm.exists_qExpansion_eq_map_specialize_tateCurve
     {k : ℕ} {f : MvPolynomial Coeff ℤ} (hf : IsIntegralModularForm k f) :
     ∃ F : ModularForm 𝒮ℒ k, qExpansion 1 F = (tateCurve.specialize f).map (Int.castRingHom ℂ) := by
@@ -192,8 +210,9 @@ theorem _root_.WeierstrassCurve.IsIntegralModularForm.exists_qExpansion_eq_map_s
   · exact c₆_mem_tateGraded
   · exact Δ_mem_tateGraded
 
-/-- In every even weight `k ≠ 2` there is an integral modular form in `ℤ[c₄, c₆, Δ]`, a monomial
-`c₄ᵃ (-c₆)ᵇ`, whose Tate expansion has constant coefficient `1`. -/
+/-- In every even weight $`k \ne 2` there is an integral modular form in
+$`\mathbb{Z}[c_4, c_6, \Delta]`, a monomial $`c_4^a (-c_6)^b`, whose Tate expansion has constant
+coefficient $`1`. -/
 private theorem exists_isIntegralModularForm_constantCoeff_specialize_eq_one {k : ℕ}
     (hk : ¬Odd k) (h₂ : k ≠ 2) :
     ∃ g ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ},
@@ -206,9 +225,9 @@ private theorem exists_isIntegralModularForm_constantCoeff_specialize_eq_one {k 
     (isIntegralModularForm_c₄.pow a).mul (isIntegralModularForm_c₆.neg.pow b), ?_⟩
   simp [specialize_c₄, specialize_c₆, constantCoeff_divisorSumSeries]
 
-/-- Division by `Δ` preserves integral `q`-expansions: if a cusp form has the integral expansion
-`P`, its quotient by `Δ` has an integral expansion `Q` with `P = Δ(q) Q`, where `Δ(q)` is the Tate
-discriminant. -/
+/-- Division by {name}`Δ` preserves integral $`q`-expansions: if a cusp form has the integral
+expansion {lean}`P`, its quotient by {name}`Δ` has an integral expansion $`Q` with
+$`P = \Delta(q) Q`, where $`\Delta(q)` is the Tate discriminant. -/
 private theorem exists_qExpansion_discriminantEquiv_eq {k : ℤ} {F : ModularForm 𝒮ℒ k}
     (hF : (qExpansion 1 F).coeff 0 = 0) {P : ℤ⟦X⟧}
     (hP : qExpansion 1 F = P.map (Int.castRingHom ℂ)) :
@@ -224,9 +243,9 @@ private theorem exists_qExpansion_discriminantEquiv_eq {k : ℤ} {F : ModularFor
     mul_assoc] at h
   rw [map_mul, mul_left_cancel₀ X_ne_zero h, ← mul_assoc, ← map_mul, hv, map_one, one_mul]
 
-/-- **The integral lattice of level-one modular forms.** A level-one modular form of weight `k`
-whose `q`-expansion `P` has integer coefficients is the Tate expansion of an integral modular form
-of weight `k` lying in `ℤ[c₄, c₆, Δ]`. -/
+/-- *The integral lattice of level-one modular forms.* A level-one modular form of weight {lean}`k`
+whose $`q`-expansion {lean}`P` has integer coefficients is the Tate expansion of an integral modular
+form of weight {lean}`k` lying in $`\mathbb{Z}[c_4, c_6, \Delta]`. -/
 theorem _root_.ModularForm.exists_isIntegralModularForm_specialize_tateCurve_eq {k : ℕ}
     (F : ModularForm 𝒮ℒ k) {P : ℤ⟦X⟧} (hP : qExpansion 1 F = P.map (Int.castRingHom ℂ)) :
     ∃ f ∈ Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ},
@@ -281,10 +300,11 @@ theorem _root_.ModularForm.exists_isIntegralModularForm_specialize_tateCurve_eq 
   rw [map_add, map_zsmul, map_mul _ Universal.curve.Δ, specialize_Δ, hhQ, hQ]
   abel
 
-/-- **Algebraic independence of `c₄` and `c₆` of the Tate curve.** Since the Tate invariants map to
-the `q`-expansions of `E₄` and `-E₆`, which are algebraically independent over `ℂ`
-(`TauCeti.ModularForm.algebraicIndependent_qExpansion_E₄_E₆`), `tateCurve.c₄` and `tateCurve.c₆`
-are algebraically independent over `ℤ` inside `ℤ⟦X⟧`. -/
+/-- *Algebraic independence of {name}`c₄` and {name}`c₆` of the Tate curve.* Since the Tate
+invariants map to the $`q`-expansions of {name}`E₄` and $`-E_6`, which are algebraically independent
+over $`\mathbb{C}` ({name}`TauCeti.ModularForm.algebraicIndependent_qExpansion_E₄_E₆`),
+{lean}`tateCurve.c₄` and {lean}`tateCurve.c₆` are algebraically independent over $`\mathbb{Z}`
+inside {lean}`ℤ⟦X⟧`. -/
 theorem algebraicIndependent_tateCurve_c₄_c₆ :
     AlgebraicIndependent ℤ ![tateCurve.c₄, tateCurve.c₆] := by
   have h : AlgebraicIndependent ℂ (PowerSeries.map (Int.castRingHom ℂ) ∘
@@ -310,10 +330,11 @@ theorem algebraicIndependent_tateCurve_c₄_c₆ :
   exact h.of_ringHom_of_comp_eq (Int.castRingHom ℂ) (PowerSeries.map (Int.castRingHom ℂ))
     Int.cast_injective (RingHom.ext_int _ _)
 
-/-- **Isomorphism of the universal invariant ring with its Tate `q`-expansion image.** Since both
-`ℤ[c₄, c₆, Δ]` on the universal curve and `ℤ[c₄(q), c₆(q), Δ(q)] ⊆ ℤ⟦q⟧` on the Tate curve are
-presented by `c₄³ - c₆² = 1728Δ`, specialization to the Tate curve induces an isomorphism of
-`ℤ`-algebras between them. -/
+/-- *Isomorphism of the universal invariant ring with its Tate $`q`-expansion image.* Since both
+$`\mathbb{Z}[c_4, c_6, \Delta]` on the universal curve and
+$`\mathbb{Z}[c_4(q), c_6(q), \Delta(q)] \subseteq \mathbb{Z}[[q]]` on the Tate curve are presented
+by $`c_4^3 - c_6^2 = 1728\Delta`, specialization to the Tate curve induces an isomorphism of
+$`\mathbb{Z}`-algebras between them. -/
 noncomputable def adjoinC₄C₆ΔEquivTate :
     Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ} ≃ₐ[ℤ]
       Algebra.adjoin ℤ {tateCurve.c₄, tateCurve.c₆, tateCurve.Δ} :=
@@ -341,8 +362,9 @@ theorem coe_adjoinC₄C₆ΔEquivTate
     | 2 => by simp [specialize_Δ]
   exact (DFunLike.congr_fun hcomp P).symm
 
-/-- **Injectivity of Tate `q`-expansion on `ℤ[c₄, c₆, Δ]`.** Specializing to the Tate curve is
-injective on the subring generated by the universal invariants `c₄`, `c₆` and `Δ`. -/
+/-- *Injectivity of Tate $`q`-expansion on $`\mathbb{Z}[c_4, c_6, \Delta]`.* Specializing to the
+Tate curve is injective on the subring generated by the universal invariants {name}`c₄`, {name}`c₆`
+and {name}`Δ`. -/
 theorem injOn_specialize_tateCurve :
     Set.InjOn tateCurve.specialize
       (Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ}) := by
@@ -351,17 +373,17 @@ theorem injOn_specialize_tateCurve :
     Subtype.ext (by simpa only [coe_adjoinC₄C₆ΔEquivTate] using hfg)
   exact congrArg Subtype.val (adjoinC₄C₆ΔEquivTate.injective hsub)
 
-/-- **Injectivity of the Tate `q`-expansion on integral modular forms.** Two integral modular forms
-(possibly of different weights) with the same Tate `q`-expansion are equal. -/
+/-- *Injectivity of the Tate $`q`-expansion on integral modular forms.* Two integral modular forms
+(possibly of different weights) with the same Tate $`q`-expansion are equal. -/
 theorem _root_.WeierstrassCurve.IsIntegralModularForm.eq_of_specialize_tateCurve_eq
     {k l : ℕ} {f g : MvPolynomial Coeff ℤ}
     (hf : IsIntegralModularForm k f) (hg : IsIntegralModularForm l g)
     (h : tateCurve.specialize f = tateCurve.specialize g) : f = g :=
   injOn_specialize_tateCurve hf.mem_adjoin hg.mem_adjoin h
 
-/-- **Division by `Δ`.** An integral modular form `p` of weight `k` whose Tate expansion vanishes
-at the cusp `q = 0` is `Δ` times an integral modular form of weight `k - 12`. For `k < 12` the
-form `p` itself vanishes, and the cofactor is `0`. -/
+/-- *Division by {name}`Δ`.* An integral modular form {lean}`p` of weight {lean}`k` whose Tate
+expansion vanishes at the cusp $`q = 0` is {name}`Δ` times an integral modular form of weight
+$`k - 12`. For $`k < 12` the form {lean}`p` itself vanishes, and the cofactor is $`0`. -/
 theorem _root_.WeierstrassCurve.IsIntegralModularForm.exists_eq_Δ_mul {k : ℕ}
     {p : MvPolynomial Coeff ℤ} (hp : IsIntegralModularForm k p)
     (h : constantCoeff (tateCurve.specialize p) = 0) :
@@ -391,9 +413,10 @@ theorem _root_.WeierstrassCurve.IsIntegralModularForm.exists_eq_Δ_mul {k : ℕ}
     · simpa [hk12] using isIntegralModularForm_Δ.mul hp'
     · rw [map_mul, specialize_Δ, hp'Q, hQ]
 
-/-- **Division by `Δⁿ`.** An integral modular form `p` of weight `k` whose Tate expansion vanishes
-to order at least `n` at the cusp `q = 0` is `Δⁿ` times an integral modular form of weight
-`k - 12n`. For `k < 12n` the form `p` itself vanishes, and the cofactor is `0`. -/
+/-- *Division by $`\Delta^n`.* An integral modular form {lean}`p` of weight {lean}`k` whose Tate
+expansion vanishes to order at least {lean}`n` at the cusp $`q = 0` is $`\Delta^n` times an integral
+modular form of weight $`k - 12n`. For $`k < 12n` the form {lean}`p` itself vanishes, and the
+cofactor is $`0`. -/
 theorem _root_.WeierstrassCurve.IsIntegralModularForm.exists_eq_Δ_pow_mul {k n : ℕ}
     {p : MvPolynomial Coeff ℤ} (hp : IsIntegralModularForm k p)
     (h : X ^ n ∣ tateCurve.specialize p) :
@@ -409,9 +432,9 @@ theorem _root_.WeierstrassCurve.IsIntegralModularForm.exists_eq_Δ_pow_mul {k n 
     obtain ⟨p₂, hp₂, rfl⟩ := ih hp₁ ((hu.dvd_mul_left).mp h)
     exact ⟨p₂, (by omega : k - 12 - 12 * n = k - 12 * (n + 1)) ▸ hp₂, by ring⟩
 
-/-- The comparison `ℤ`-linear map sending a weight-`k` integral modular form of the Weierstrass
-coordinate-change action to the unique analytic level-one modular form of weight `k` with the same
-`q`-expansion. -/
+/-- The comparison $`\mathbb{Z}`-linear map sending a weight-{lean}`k` integral modular form of the
+Weierstrass coordinate-change action to the unique analytic level-one modular form of weight
+{lean}`k` with the same $`q`-expansion. -/
 noncomputable def integralModularFormToModularForm (k : ℕ) :
     TauCeti.WeierstrassCurve.integralModularFormSubmodule k →ₗ[ℤ] ModularForm 𝒮ℒ k where
   toFun f :=
@@ -446,8 +469,8 @@ theorem qExpansion_integralModularFormToModularForm (k : ℕ)
   (TauCeti.WeierstrassCurve.mem_integralModularFormSubmodule.mp
     f.property).exists_qExpansion_eq_map_specialize_tateCurve.choose_spec
 
-/-- The comparison map `integralModularFormToModularForm k` from weight-`k` integral modular forms
-to analytic level-one modular forms of weight `k` is injective. -/
+/-- The comparison map {lean}`integralModularFormToModularForm k` from weight-{lean}`k` integral
+modular forms to analytic level-one modular forms of weight {lean}`k` is injective. -/
 theorem integralModularFormToModularForm_injective (k : ℕ) :
     Function.Injective (integralModularFormToModularForm k) := by
   intro f g h
@@ -503,8 +526,8 @@ theorem integralModularFormToModularForm_Δ :
     map_tateCurve_Δ_eq_qExpansion_discriminant, ModularFormClass.coe_modularForm,
     CuspForm.coe_discriminant]
 
-/-- `integralModularFormToModularForm` respects graded multiplication of integral modular forms
-across weights. -/
+/-- {name}`integralModularFormToModularForm` respects graded multiplication of integral modular
+forms across weights. -/
 theorem integralModularFormToModularForm_mul {k l : ℕ}
     (f : TauCeti.WeierstrassCurve.integralModularFormSubmodule k)
     (g : TauCeti.WeierstrassCurve.integralModularFormSubmodule l) :
@@ -519,11 +542,11 @@ theorem integralModularFormToModularForm_mul {k l : ℕ}
     qExpansion_integralModularFormToModularForm, qExpansion_integralModularFormToModularForm,
     map_mul, map_mul]
 
-/-- **Weight-by-weight isomorphism with the integral lattice of level-one modular forms.** For each
-weight `k : ℕ`, the Tate `q`-expansion identifies the `ℤ`-module of weight-`k` integral modular
-forms of the Weierstrass coordinate-change action with the integral lattice
-`TauCeti.ModularForm.integralAtCusps (Int.castRingHom ℂ).range 𝒮ℒ k` of analytic level-one modular
-forms whose cusp `q`-expansion has integer coefficients. -/
+/-- *Weight-by-weight isomorphism with the integral lattice of level-one modular forms.* For each
+weight $`k : \mathbb{N}`, the Tate $`q`-expansion identifies the $`\mathbb{Z}`-module of
+weight-{lean}`k` integral modular forms of the Weierstrass coordinate-change action with the
+integral lattice {lean}`TauCeti.ModularForm.integralAtCusps (Int.castRingHom ℂ).range 𝒮ℒ k` of
+analytic level-one modular forms whose cusp $`q`-expansion has integer coefficients. -/
 noncomputable def integralModularFormEquivIntegralAtCusps (k : ℕ) :
     TauCeti.WeierstrassCurve.integralModularFormSubmodule k ≃ₗ[ℤ]
       TauCeti.ModularForm.integralAtCusps (Int.castRingHom ℂ).range 𝒮ℒ k :=
@@ -550,8 +573,8 @@ theorem coe_integralModularFormEquivIntegralAtCusps (k : ℕ)
       integralModularFormToModularForm k f :=
   (rfl)
 
-/-- The images `E₄`, `-E₆` and `Δ` of `c₄`, `c₆` and `Δ` in the graded ring of level-one
-modular forms. -/
+/-- The images {name}`E₄`, $`-E_6` and {name}`Δ` of {name}`c₄`, {name}`c₆` and {name}`Δ` in the
+graded ring of level-one modular forms. -/
 private noncomputable abbrev c₄c₆ΔImage : Fin 3 → DirectSum ℤ (ModularForm 𝒮ℒ) :=
   ![DirectSum.of (ModularForm 𝒮ℒ) 4 E₄, DirectSum.of (ModularForm 𝒮ℒ) 6 (-E₆),
     DirectSum.of (ModularForm 𝒮ℒ) 12 (CuspForm.discriminant : ModularForm 𝒮ℒ 12)]
@@ -564,9 +587,10 @@ private theorem aeval_E₄_neg_E₆_discriminant_relation :
   rw [ofNat_smul_eq_nsmul, nsmul_eq_mul, Nat.cast_ofNat] at hΔ
   simp [hΔ]
 
-/-- The canonical `ℤ`-algebra homomorphism from `ℤ[c₄, c₆, Δ]` to the graded ring
-`⨁ k : ℤ, ModularForm 𝒮ℒ k` sending `c₄ ↦ E₄`, `c₆ ↦ -E₆` and `Δ ↦ Δ`, constructed directly from
-the presentation `c₄³ - c₆² = 1728Δ` (`WeierstrassCurve.adjoinC₄C₆ΔEquiv`). -/
+/-- The canonical $`\mathbb{Z}`-algebra homomorphism from $`\mathbb{Z}[c_4, c_6, \Delta]` to the
+graded ring $`\bigoplus_{k \in \mathbb{Z}} \operatorname{ModularForm}(\mathcal{SL}, k)` sending
+$`c_4 \mapsto E_4`, $`c_6 \mapsto -E_6` and $`\Delta \mapsto \Delta`, constructed directly from the
+presentation $`c_4^3 - c_6^2 = 1728\Delta` ({name}`WeierstrassCurve.adjoinC₄C₆ΔEquiv`). -/
 noncomputable def adjoinC₄C₆ΔToModularForms :
     Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ} →ₐ[ℤ]
       DirectSum ℤ (ModularForm 𝒮ℒ) :=
@@ -635,9 +659,9 @@ theorem adjoinC₄C₆ΔToModularForms_Δ :
       DirectSum.of (ModularForm 𝒮ℒ) 12 (CuspForm.discriminant : ModularForm 𝒮ℒ 12) :=
   mk_eq_adjoinGen 2 _ ▸ adjoinC₄C₆ΔToModularForms_adjoinGen 2
 
-/-- **Compatibility of `adjoinC₄C₆ΔToModularForms` with `q`-expansions.** Applying
-`ModularForm.qExpansionRingHom` to the analytic image of `x ∈ ℤ[c₄, c₆, Δ]` recovers its Tate
-`q`-expansion `tateCurve.specialize x`. -/
+/-- *Compatibility of {name}`adjoinC₄C₆ΔToModularForms` with $`q`-expansions.* Applying
+{name}`ModularForm.qExpansionRingHom` to the analytic image of $`x \in \mathbb{Z}[c_4, c_6, \Delta]`
+recovers its Tate $`q`-expansion {lean}`tateCurve.specialize x`. -/
 @[simp]
 theorem qExpansionRingHom_adjoinC₄C₆ΔToModularForms
     (x : Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ}) :
@@ -671,8 +695,8 @@ theorem qExpansionRingHom_adjoinC₄C₆ΔToModularForms
         CuspForm.coe_discriminant, specialize_Δ, map_tateCurve_Δ_eq_qExpansion_discriminant]
   exact DFunLike.congr_fun hhom P
 
-/-- The comparison `ℤ`-algebra homomorphism `adjoinC₄C₆ΔToModularForms` from `ℤ[c₄, c₆, Δ]` to the
-graded ring of level-one modular forms is injective. -/
+/-- The comparison $`\mathbb{Z}`-algebra homomorphism {name}`adjoinC₄C₆ΔToModularForms` from
+$`\mathbb{Z}[c_4, c_6, \Delta]` to the graded ring of level-one modular forms is injective. -/
 theorem adjoinC₄C₆ΔToModularForms_injective :
     Function.Injective adjoinC₄C₆ΔToModularForms := by
   intro x y hxy
@@ -682,8 +706,9 @@ theorem adjoinC₄C₆ΔToModularForms_injective :
   simpa only [qExpansionRingHom_adjoinC₄C₆ΔToModularForms] using
     congrArg (ModularForm.qExpansionRingHom 1 one_pos one_mem_strictPeriods_SL) hxy
 
-/-- On a weight-`k` integral modular form `f`, the ring homomorphism `adjoinC₄C₆ΔToModularForms`
-agrees with `integralModularFormToModularForm k` placed in degree `k`. -/
+/-- On a weight-{lean}`k` integral modular form {lean}`f`, the ring homomorphism
+{name}`adjoinC₄C₆ΔToModularForms` agrees with {lean}`integralModularFormToModularForm k` placed in
+degree {lean}`k`. -/
 theorem adjoinC₄C₆ΔToModularForms_eq_of {k : ℕ} {f : MvPolynomial Coeff ℤ}
     (hf : IsIntegralModularForm k f) :
     adjoinC₄C₆ΔToModularForms ⟨f, hf.mem_adjoin⟩ =
@@ -775,11 +800,13 @@ private theorem modularFormsToComplexAdjoin_comp_complexAdjoinToModularForms :
   refine AlgHom.ext fun x ↦ ?_
   simp [complexAdjoinToModularForms, modularFormsToComplexAdjoin_adjoinC₄C₆ΔToModularForms]
 
-/-- **Comparison of `ℂ ⊗[ℤ] ℤ[c₄, c₆, Δ]` with the graded `ℂ`-algebra of level-one modular
-forms.** Extending scalars of `adjoinC₄C₆ΔToModularForms` to `ℂ` gives an isomorphism of
-`ℂ`-algebras `ℂ ⊗[ℤ] ℤ[c₄, c₆, Δ] ≃ₐ[ℂ] ⨁ k : ℤ, ModularForm 𝒮ℒ k`, proved purely from the
-presentations `c₄³ - c₆² = 1728Δ` and `ℂ[E₄, E₆] ≃ₐ[ℂ] ⨁ k, ModularForm 𝒮ℒ k` without complex
-uniformization. -/
+/-- *Comparison of $`\mathbb{C} \otimes_{\mathbb{Z}} \mathbb{Z}[c_4, c_6, \Delta]` with the graded
+$`\mathbb{C}`-algebra of level-one modular forms.* Extending scalars of
+{name}`adjoinC₄C₆ΔToModularForms` to $`\mathbb{C}` gives an isomorphism of $`\mathbb{C}`-algebras
+$`\mathbb{C} \otimes_{\mathbb{Z}} \mathbb{Z}[c_4, c_6, \Delta] \simeq_{\mathbb{C}\text{-alg}} \bigoplus_{k \in \mathbb{Z}} \operatorname{ModularForm}(\mathcal{SL}, k)`,
+proved purely from the presentations $`c_4^3 - c_6^2 = 1728\Delta` and
+$`\mathbb{C}[E_4, E_6] \simeq_{\mathbb{C}\text{-alg}} \bigoplus_{k} \operatorname{ModularForm}(\mathcal{SL}, k)`
+without complex uniformization. -/
 noncomputable def complexAdjoinC₄C₆ΔEquivModularForms :
     (ℂ ⊗[ℤ] Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ}) ≃ₐ[ℂ]
       DirectSum ℤ (ModularForm 𝒮ℒ) :=
@@ -794,8 +821,9 @@ theorem complexAdjoinC₄C₆ΔEquivModularForms_tmul (c : ℂ)
   rw [complexAdjoinC₄C₆ΔEquivModularForms, AlgEquiv.ofAlgHom_apply, complexAdjoinToModularForms,
     Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Algebra.smul_def]
 
-/-- Under `complexAdjoinC₄C₆ΔEquivModularForms`, the analytic `q`-expansion of a pure tensor
-`c ⊗ₜ x` in `ℂ ⊗[ℤ] ℤ[c₄, c₆, Δ]` equals `c` times the Tate `q`-expansion of `x`. -/
+/-- Under {name}`complexAdjoinC₄C₆ΔEquivModularForms`, the analytic $`q`-expansion of a pure tensor
+{lean}`c ⊗ₜ[ℤ] x` in $`\mathbb{C} \otimes_{\mathbb{Z}} \mathbb{Z}[c_4, c_6, \Delta]` equals
+{lean}`c` times the Tate $`q`-expansion of {lean}`x`. -/
 theorem qExpansionAlgHom_complexAdjoinC₄C₆ΔEquivModularForms_tmul (c : ℂ)
     (x : Algebra.adjoin ℤ {Universal.curve.c₄, Universal.curve.c₆, Universal.curve.Δ}) :
     ModularForm.qExpansionAlgHom 1 one_pos one_mem_strictPeriods_SL

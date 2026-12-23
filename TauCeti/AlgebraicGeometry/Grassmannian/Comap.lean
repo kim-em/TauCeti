@@ -12,36 +12,40 @@ public import TauCeti.RingTheory.Grassmannian.Comap
 import TauCeti.LinearAlgebra.TensorProduct.Kernel
 import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed incidence embeddings from quotients of the ambient module
 
-For a surjection `f : M →ₗ[R] P`, the Grassmannian of rank-`k` quotients of `P` is the closed
-subscheme of the Grassmannian of rank-`k` quotients of `M` where the universal kernel contains
-`ker f`. The equations are the rank-zero minors of the map from `ker f` to the universal
-quotient. This identification holds over every `R`-algebra, without flatness or reducedness
-assumptions, and does not require finiteness of `M` or `P`.
+For a surjection a surjective $`R`-linear map $`f : M \to P`, the Grassmannian of rank-$`k`
+quotients of $`P` is the closed subscheme of the Grassmannian of rank-$`k` quotients of $`M` where
+the universal kernel contains $`\ker f`. The equations are the rank-zero minors of the map from
+$`\ker f` to the universal quotient. This identification holds over every $`R`-algebra, without
+flatness or reducedness assumptions, and does not require finiteness of $`M` or $`P`.
 
-This is one of the incidence embeddings used when enlarging a finite coefficient window:
-quotienting out its last degree forces that degree to lie in the universal kernel.
-When `f` intertwines two endomorphisms, this embedding restricts to a closed immersion of their
-stable loci. The square with the ambient Grassmannians is cartesian, and the image is defined
-by the same incidence equations. The construction uses `Module.Grassmannian.homOfPoints`
-and `schemeRankLocusHomEquiv` to identify the schemes on arbitrary affine points.
+This is one of the incidence embeddings used when enlarging a finite coefficient window: quotienting
+out its last degree forces that degree to lie in the universal kernel. When $`f` intertwines two
+endomorphisms, this embedding restricts to a closed immersion of their stable loci. The square with
+the ambient Grassmannians is cartesian, and the image is defined by the same incidence equations.
+The construction uses {name}`Module.Grassmannian.homOfPoints` and
+{name}`Module.Grassmannian.schemeRankLocusHomEquiv` to identify the schemes on arbitrary affine
+points.
 
 ## Main results
 
-* `LinearMap.grassmannianComap`: the closed immersion induced by a surjection.
-* `LinearMap.isIso_grassmannianComapToRankLocus`: identification with the rank-zero locus.
-* `LinearMap.grassmannianStableComap`: the closed immersion of stable loci.
-* `LinearMap.ker_grassmannianStableComap`: its scheme-theoretic image ideal.
-* `Module.Grassmannian.exists_comp_grassmannianComap_eq_iff`: the image on arbitrary affine
-  points is exactly containment of the base change of `ker f` in the kernel.
+* {forward}`LinearMap.grassmannianComap`: the closed immersion induced by a surjection.
+* {forward}`LinearMap.isIso_grassmannianComapToRankLocus`: identification with the rank-zero locus.
+* {forward}`LinearMap.grassmannianStableComap`: the closed immersion of stable loci.
+* {forward}`LinearMap.ker_grassmannianStableComap`: its scheme-theoretic image ideal.
+* {forward}`Module.Grassmannian.exists_comp_grassmannianComap_eq_iff`: the image on arbitrary affine
+  points is exactly containment of the base change of $`\ker f` in the kernel.
 
 ## References
 
 * The Stacks Project, Tag 089R, for the Grassmannian functor of locally free quotients.
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*,
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_,
   §1.1, for the finite Grassmannian incidence embeddings in the lattice presentation.
 -/
 
@@ -57,7 +61,7 @@ variable {R : Type u} [CommRing R] {M P : Type u} [AddCommGroup M] [Module R M]
   [AddCommGroup P] [Module R P]
   (f : M →ₗ[R] P) (hf : Function.Surjective f) (k : ℕ)
 
-/-- The inverse-image map to the rank-zero incidence locus imposing that `ker f` maps to zero
+/-- The inverse-image map to the rank-zero incidence locus imposing that {lean}`ker f` maps to zero
 in the universal quotient. -/
 noncomputable def grassmannianComapToRankLocus :
     scheme R P k ⟶ (schemeRankLocus k (fun _ : Unit ↦ ker f) (fun _ ↦ 0)).subscheme :=

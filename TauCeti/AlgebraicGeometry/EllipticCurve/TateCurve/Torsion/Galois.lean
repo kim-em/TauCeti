@@ -8,31 +8,33 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Torsion.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Galois
 
+set_option doc.verso true
+
 /-!
 # Galois action on Tate-curve torsion
 
-For a Tate curve with parameter `q`, the exponent quotient of its `n`-torsion is fixed by
+For a Tate curve with parameter $`q`, the exponent quotient of its $`n`-torsion is fixed by
 continuous automorphisms of the coefficient extension. Consequently every displacement
-`σ(P) - P` lies in the roots-of-unity subgroup. If `σ` also fixes the `n`-th roots of unity,
-then `(σ - 1)² = 0` on `E_q[n]`. Fixing all `ℓ`-power roots of unity gives the same
-basis-free identity on the `ℓ`-adic Tate module.
+$`\sigma(P) - P` lies in the roots-of-unity subgroup. If $`\sigma` also fixes the $`n`-th roots of
+unity, then $`(\sigma - 1)^2 = 0` on $`E_q[n]`. Fixing all $`\mathcal{l}`-power roots of unity gives
+the same basis-free identity on the $`\mathcal{l}`-adic Tate module.
 
-A chosen `n`-th root `u` of `q` gives a torsion point of exponent one. Its displacement is
-exactly the root-of-unity point with parameter `σ(u)/u`; for `n ≠ 0`, this displacement
-vanishes exactly when `σ(u) = u`. These formulas describe the finite-level extension of the
+A chosen $`n`-th root $`u` of $`q` gives a torsion point of exponent one. Its displacement is
+exactly the root-of-unity point with parameter $`\sigma(u)/u`; for $`n \ne 0`, this displacement
+vanishes exactly when $`\sigma(u) = u`. These formulas describe the finite-level extension of the
 trivial character by the cyclotomic character, used in the inertia calculation at split
 multiplicative reduction. They hold over complete ultrametric extensions, without assuming
 that every exponent class is represented or that all roots of unity are rational.
 
-When an `n`-th root of the parameter is chosen, two continuous coefficient maps into any
-complete ultrametric extension induce the same map on `n`-torsion exactly when they agree
+When an $`n`-th root of the parameter is chosen, two continuous coefficient maps into any
+complete ultrametric extension induce the same map on $`n`-torsion exactly when they agree
 on the roots of unity and the chosen parameter root. In particular, this detects triviality
 of the entire torsion action. If roots of unity are fixed, every displacement is its exponent
 times the displacement of the chosen division point.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3 and V.6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3 and V.6.
 -/
 
 public section
@@ -57,9 +59,9 @@ theorem sub_mem_range_tateRootsOfUnityHom (σ : L →ₐ[K] L) (hσ : Continuous
   apply (exact_tateRootsOfUnityHom_tateTorsionExponent L q hq n _).mp
   rw [map_sub, tateTorsionExponent_torsionByMap q hq n σ hσ, sub_self]
 
-/-- A continuous algebra endomorphism fixing the `n`-th roots of unity acts unipotently of index
-at most two on Tate-curve `n`-torsion. This is an identity of endomorphisms, not a choice of a
-torsion basis. -/
+/-- A continuous algebra endomorphism fixing the {lean}`n`-th roots of unity acts unipotently of
+index at most two on Tate-curve {lean}`n`-torsion. This is an identity of endomorphisms, not a
+choice of a torsion basis. -/
 theorem torsionByMap_tateCurveAt_sub_id_sq_eq_zero (σ : L →ₐ[K] L) (hσ : Continuous σ)
     (hζ : ∀ ζ : rootsOfUnity n L, restrictRootsOfUnity σ n ζ = ζ) :
     (torsionByMap (n : ℤ)
@@ -75,7 +77,8 @@ theorem torsionByMap_tateCurveAt_sub_id_sq_eq_zero (σ : L →ₐ[K] L) (hσ : C
     LinearMap.zero_apply, ← hP, hfix, sub_self]
 
 /-- The displacement of a chosen division point is the root-of-unity point with parameter
-`σ(u)/u`. The equation `σ(u) = ζ u` specifies this root without choosing a generator of `μ_n`. -/
+$`\sigma(u)/u`. The equation $`\sigma(u) = \zeta u` specifies this root without choosing a generator
+of $`\mu_n`. -/
 theorem torsionByMap_tateDivisionPoint_sub (σ : L →ₐ[K] L) (hσ : Continuous σ)
     (u : Lˣ) (hu : u ^ n = Units.map (algebraMap K L : K →* L) q)
     (ζ : rootsOfUnity n L)
@@ -138,8 +141,8 @@ private theorem torsionByMap_tateCurveAt_id :
   simp only [coe_torsionByMap_apply, AddMonoidHom.coe_toIntLinearMap, LinearMap.id_apply]
   exact Point.map_id _
 
-/-- The division point represented by an `n`-th root `u` of `q` is fixed exactly when `u` is
-fixed. Thus nontrivial Kummer action gives nontrivial action on Tate torsion. -/
+/-- The division point represented by an {lean}`n`-th root {lean}`u` of {lean}`q` is fixed exactly
+when {lean}`u` is fixed. Thus nontrivial Kummer action gives nontrivial action on Tate torsion. -/
 theorem torsionByMap_tateDivisionPoint_eq_self_iff
     (σ : L →ₐ[K] L) (hσ : Continuous σ) (u : Lˣ)
     (hu : u ^ n = Units.map (algebraMap K L : K →* L) q) :
@@ -150,9 +153,9 @@ theorem torsionByMap_tateDivisionPoint_eq_self_iff
     Units.coe_map, AlgHom.coe_toMonoidHom, AlgHom.coe_id, id_eq] using
     torsionByMap_tateDivisionPoint_eq_iff q hq n σ (AlgHom.id K L) hσ continuous_id u hu
 
-/-- If two coefficient maps agree on roots of unity, the difference of their actions
-scales with the exponent: an exponent relation between `P` and `Q` gives the same relation
-between their displacements. No parameter root need be chosen. -/
+/-- If two coefficient maps agree on roots of unity, the difference of their actions scales with the
+exponent: an exponent relation between {lean}`P` and {lean}`Q` gives the same relation between their
+displacements. No parameter root need be chosen. -/
 theorem torsionByMap_tateCurveAt_sub_eq_zsmul
     {M : Type*} [NormedField M] [NormedAlgebra K M] [CompleteSpace M]
     [IsUltrametricDist M] [DecidableEq M]
@@ -175,8 +178,8 @@ section ChosenRoot
 variable (u : Lˣ) (hu : u ^ n = Units.map (algebraMap K L : K →* L) q)
 
 include hu in
-/-- Two continuous coefficient maps induce the same map on Tate `n`-torsion exactly when
-they agree on the `n`-th roots of unity and a chosen `n`-th root of the parameter. -/
+/-- Two continuous coefficient maps induce the same map on Tate {lean}`n`-torsion exactly when
+they agree on the {lean}`n`-th roots of unity and a chosen {lean}`n`-th root of the parameter. -/
 theorem torsionByMap_tateCurveAt_eq_iff
     {M : Type*} [NormedField M] [NormedAlgebra K M] [CompleteSpace M]
     [IsUltrametricDist M] [DecidableEq M]
@@ -206,8 +209,8 @@ theorem torsionByMap_tateCurveAt_eq_iff
     simpa only [hdiv, sub_self, smul_zero, sub_eq_zero] using h
 
 include hu in
-/-- A continuous coefficient endomorphism fixes all Tate `n`-torsion exactly when it fixes
-the roots of unity and a chosen `n`-th root of the parameter. This detects triviality of
+/-- A continuous coefficient endomorphism fixes all Tate {lean}`n`-torsion exactly when it fixes
+the roots of unity and a chosen {lean}`n`-th root of the parameter. This detects triviality of
 the entire action, not only of its action on the exponent quotient. -/
 theorem torsionByMap_tateCurveAt_eq_id_iff
     (σ : L →ₐ[K] L) (hσ : Continuous σ) :
@@ -228,7 +231,7 @@ theorem torsionByMap_tateCurveAt_eq_id_iff
 
 end ChosenRoot
 
-/-- Fixing all `ℓ`-power roots of unity makes the action on the Tate module of a Tate curve
+/-- Fixing all {lean}`ℓ`-power roots of unity makes the action on the Tate module of a Tate curve
 unipotent of index at most two. No basis, discreteness of the valuation, or algebraicity of the
 complete extension is required. -/
 theorem tateModuleGaloisRepresentation_tateCurveAt_sub_one_sq_eq_zero (ℓ : ℕ) [Fact ℓ.Prime]

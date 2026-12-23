@@ -8,36 +8,52 @@ module
 public import TauCeti.Algebra.Category.CommAlgCat.Basic
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Infinitesimal.Tangent.Family
 public import TauCeti.LinearAlgebra.Charpoly.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent polynomials of two maps at a point
 
-Let `k` be a field, `W, Z : CommAlgCat k ⥤ Type v` functors, `c, u : W ⟶ Z` and `y ∈ W(k)`. A point
-`v ∈ W(k ⊕ T*)` of the trivial square-zero extension by the dual of a finite-dimensional `k`-vector
-space `T` gives, for each `x ∈ T`, a point `f x ∈ W(k[ε])` by evaluating `T* → k` at `x`; if `v`
-lies over `y`, the `f x` are tangent vectors at `y`. A *tangent polynomial of rank `d`* of `(c, u)`
-at `y` is a polynomial `P` for which there exist `T` of dimension `d`, `v` over `y` and an
-endomorphism `A` of `T` with `x ↦ c (f x)` injective, `u (f x) = c (f (A x))` and
-`P (t) = P (0) * det (1 - t A)` for all `t ∈ k`; `IsTangentPoly` is stated over a field. In the
-linear case this computes a Jacobian ratio: if `c : T →ₗ[k] V` is injective, `finrank k T =
-finrank k V`, `P (1) ≠ 0` and `N ∘ (c A - c) = t • c A - c` for `N : End V`, then
-`det N = P (t) / P (1)` (`LinearMap.det_eq_eval_div_eval_one`).
+Let $`k` be a field, $`W, Z : \operatorname{CommAlgCat}(k) \to \operatorname{Type}_v` functors,
+$`c, u : W \longrightarrow Z` and $`y \in W(k)`. A point $`v \in W(k \oplus T^*)` of the trivial
+square-zero extension by the dual of a finite-dimensional $`k`-vector space $`T` gives, for each
+$`x \in T`, a point $`f x \in W(k[\varepsilon])` by evaluating $`T^* \to k` at $`x`; if $`v` lies
+over $`y`, the $`f(x)` are tangent vectors at $`y`. A _tangent polynomial of rank $`d`_ of $`(c, u)`
+at $`y` is a polynomial $`P` for which there exist $`T` of dimension $`d`, $`v` over $`y` and an
+endomorphism $`A` of $`T` with $`x \mapsto c(f(x))` injective, $`u(f(x)) = c(f(A(x)))` and
+$`P(t) = P(0) \cdot \det(1 - t(A))` for all $`t \in k`;
+{forward (full := TauCeti.FunctorOfPoints.IsTangentPoly)}`IsTangentPoly` is stated over a field. In
+the linear case this computes a Jacobian ratio: if $`c`, a $`k`-linear map from $`T` to $`V`, is
+injective, $`\operatorname{finrank}(k, T) = \operatorname{finrank}(k, V)`, $`P (1) \ne 0` and
+$`N \circ (c A - c) = t \cdot c A - c` for $`N : \operatorname{End} V`, then $`\det N = P(t) / P(1)`
+({name (scope := "TauCeti.LinearAlgebra.Determinant.JacobianRatio")}`LinearMap.det_eq_eval_div_eval_one`).
 
 ## Main definitions and results
 
-* `TauCeti.FunctorOfPoints.IsTangentPoly`, `isTangentPoly_iff`: tangent polynomials of rank `d`.
-* `isTangentPoly_C_mul_projectiveCharpolyRev`: tangent data give the tangent polynomials of `A`.
-* `isTangentPoly_forgetSMul`: on the affine line, `(id, λ •)` has `C a * (1 - C λ * X)` at `0`.
-* `eq_zero_of_app_tangentFamily_eq`, `tangentFamily_eq_of_app_eq`: if `det (1 - A) ≠ 0` (for
-  instance `P (1) ≠ 0`), the only tangent vector `f x` with `c (f x) = u (f x)` is `f 0`.
+* {forward}`TauCeti.FunctorOfPoints.IsTangentPoly`,
+  {forward (full := TauCeti.FunctorOfPoints.isTangentPoly_iff)}`isTangentPoly_iff`: tangent
+  polynomials of rank $`d`.
+* {forward (full := TauCeti.FunctorOfPoints.isTangentPoly_C_mul_projectiveCharpolyRev)}`isTangentPoly_C_mul_projectiveCharpolyRev`:
+  tangent data give the tangent polynomials of $`A`.
+* {forward (full := TauCeti.FunctorOfPoints.isTangentPoly_forgetSMul)}`isTangentPoly_forgetSMul`: on
+  the affine line, $`(\operatorname{id}, \lambda \cdot)` has $`C(a) \cdot (1 - C(\lambda) \cdot X)`
+  at $`0`.
+* {forward (full := TauCeti.FunctorOfPoints.eq_zero_of_app_tangentFamily_eq)}`eq_zero_of_app_tangentFamily_eq`,
+  {forward (full := TauCeti.FunctorOfPoints.tangentFamily_eq_of_app_eq)}`tangentFamily_eq_of_app_eq`:
+  if $`\det (1 - A) \ne 0` (for instance $`P (1) \ne 0`), the only tangent vector $`f(x)` with
+  $`c(f(x)) = u(f(x))` is $`f(0)`.
 
 ## Attribution
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-`grh/src/Lib/Cohomology/Etale/Basic.lean` (`New.Variety.IsTangentPoly`; the coincidence lemmas
-adapt the linear step of `New.Variety.constIfCoincident`):
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
+PBC), commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
+[grh/src/Lib/Cohomology/Etale/Basic.lean][Basic] ([New.Variety.IsTangentPoly][Basic-990]; the
+coincidence lemmas adapt the linear step of the source's constancy lemma for coincident points):
 https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean
+[Basic-990]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Cohomology/Etale/Basic.lean#L990
 -/
 
 public section
@@ -50,10 +66,12 @@ namespace TauCeti.FunctorOfPoints
 
 variable {k : Type u} [Field k] {W Z : CommAlgCat.{u} k ⥤ Type v}
 
-/-- `P` is a tangent polynomial of rank `d` of the maps `c, u : W ⟶ Z` at `y ∈ W(k)`: there are
-a `d`-dimensional `k`-vector space `T`, a point `v ∈ W(k ⊕ T*)` over `y`, whose tangent vectors
-`f x = W.tangentFamily v x` lie over `y`, and `A ∈ End T`, with `x ↦ c (f x)` injective,
-`u (f x) = c (f (A x))` for all `x`, and `P (t) = P (0) * det (1 - t A)` for all `t ∈ k`. -/
+/-- {lean}`P` is a tangent polynomial of rank {lean}`d` of the maps $`c, u : W \longrightarrow Z` at
+$`y \in W(k)`: there are a {lean}`d`-dimensional {lean}`k`-vector space $`T`, a point
+$`v \in W(k \oplus T^*)` over {lean}`y`, whose tangent vectors
+$`f(x) = \operatorname{tangentFamily}_W(v, x)` lie over {lean}`y`, and
+$`A \in \operatorname{End} T`, with $`x \mapsto c(f(x))` injective, $`u(f(x)) = c(f(A(x)))` for all
+$`x`, and $`P(t) = P(0) \cdot \det(1 - t(A))` for all $`t \in k`. -/
 def IsTangentPoly (d : ℕ) (c u : W ⟶ Z) (y : W.obj (.of k k)) (P : k[X]) : Prop :=
   ∃ (T : Type u) (_ : AddCommGroup T) (_ : Module k T) (_ : FiniteDimensional k T)
     (v : W.obj (sqZeroExt (.of k k) (Dual k T))) (A : Module.End k T),
@@ -64,7 +82,7 @@ def IsTangentPoly (d : ℕ) (c u : W ⟶ Z) (y : W.obj (.of k k)) (P : k[X]) : P
 
 variable {d : ℕ} {c u : W ⟶ Z} {y : W.obj (.of k k)}
 
-/-- Unfolding `IsTangentPoly` into its tangent data. -/
+/-- Unfolding {name}`IsTangentPoly` into its tangent data. -/
 theorem isTangentPoly_iff {P : k[X]} : IsTangentPoly d c u y P ↔
     ∃ (T : Type u) (_ : AddCommGroup T) (_ : Module k T) (_ : FiniteDimensional k T)
       (v : W.obj (sqZeroExt (.of k k) (Dual k T))) (A : Module.End k T),
@@ -74,9 +92,10 @@ theorem isTangentPoly_iff {P : k[X]} : IsTangentPoly d c u y P ↔
       ∀ t : k, P.eval t = P.eval 0 * (1 - t • A).det :=
   Iff.rfl
 
-/-- Tangent data give tangent polynomials: if `v ∈ W(k ⊕ T*)` lies over `y`, `T` has dimension
-`d`, `x ↦ c (f x)` is injective and `u (f x) = c (f (A x))`, then `C a * det (1 - X A)` is a
-tangent polynomial of rank `d` of `(c, u)` at `y`. -/
+/-- Tangent data give tangent polynomials: if $`v \in W(k \oplus T^*)` lies over {lean}`y`,
+{lean}`T` has dimension {lean}`d`, $`x \mapsto c(f(x))` is injective and $`u(f(x)) = c(f(A(x)))`,
+then $`C(a) \cdot \det(1 - X(A))` is a tangent polynomial of rank {lean}`d` of $`(c, u)` at
+{lean}`y`. -/
 theorem isTangentPoly_C_mul_projectiveCharpolyRev {T : Type u} [AddCommGroup T] [Module k T]
     [FiniteDimensional k T] (v : W.obj (sqZeroExt (.of k k) (Dual k T)))
     (A : Module.End k T) (hd : finrank k T = d) (hv : W.map (sqZeroExtFst _ _) v = y)
@@ -86,8 +105,9 @@ theorem isTangentPoly_C_mul_projectiveCharpolyRev {T : Type u} [AddCommGroup T] 
   ⟨T, _, _, ‹_›, v, A, hd, hv, hc, hu, fun t ↦ by
     simp [LinearMap.eval_projectiveCharpolyRev, LinearMap.projectiveDet_eq_det]⟩
 
-/-- **A tangent polynomial on the affine line**: for `c = id` and `u = l •` on `A ↦ A`, at the
-point `0`, `C a * (1 - C l * X)` is a tangent polynomial of rank `1`. -/
+/-- *A tangent polynomial on the affine line*: for $`c = \operatorname{id}` and $`u = l \cdot` on
+$`A \mapsto A`, at the point $`0`, {lean}`C a * (1 - C l * X)` is a tangent polynomial of rank $`1`.
+-/
 theorem isTangentPoly_forgetSMul (l a : k) :
     IsTangentPoly 1 (𝟙 _) (forgetSMul l) (0 : k) (C a * (1 - C l * X)) := by
   -- the witnesses are `T = k`, `v = (0, id) ∈ k ⊕ k*` and `A = l • id`
@@ -100,9 +120,9 @@ theorem isTangentPoly_forgetSMul (l a : k) :
     (fun x ↦ by simp [hf, smul_smul]) a
   rwa [LinearMap.projectiveCharpolyRev_smul_id, finrank_self, pow_one] at h
 
-/-- **Coincident tangent vectors are trivial.** For tangent data `(T, v, A)` with
-`det (1 - A) ≠ 0` (implied by `P (1) ≠ 0` for a tangent polynomial `P` with these tangent data),
-a tangent vector `f x` with `c (f x) = u (f x)` has `x = 0`. -/
+/-- *Coincident tangent vectors are trivial.* For tangent data $`(T, v, A)` with
+$`\det (1 - A) \ne 0` (implied by $`P (1) \ne 0` for a tangent polynomial $`P` with these tangent
+data), a tangent vector $`f(x)` with $`c(f(x)) = u(f(x))` has $`x = 0`. -/
 theorem eq_zero_of_app_tangentFamily_eq {T : Type u} [AddCommGroup T] [Module k T]
     [FiniteDimensional k T] {v : W.obj (sqZeroExt (.of k k) (Dual k T))} {A : Module.End k T}
     (hc : Function.Injective (c.app _ ∘ W.tangentFamily v))
@@ -115,9 +135,9 @@ theorem eq_zero_of_app_tangentFamily_eq {T : Type u} [AddCommGroup T] [Module k 
     Module.End.isUnit_iff _ |>.1 ((LinearMap.isUnit_iff_isUnit_det _).2 hA.isUnit) |>.1
   exact hinj (by simp [← hxA])
 
-/-- **Coincident tangent vectors are constant.** Under the hypotheses of
-`eq_zero_of_app_tangentFamily_eq`, a tangent vector `f x` with `c (f x) = u (f x)` is the image of
-the base point of `v` in `W(k)`, included back into `W(k[ε])`. -/
+/-- *Coincident tangent vectors are constant.* Under the hypotheses of
+{name}`eq_zero_of_app_tangentFamily_eq`, a tangent vector $`f(x)` with $`c(f(x)) = u(f(x))` is the
+image of the base point of {lean}`v` in $`W(k)`, included back into $`W(k[\varepsilon])`. -/
 theorem tangentFamily_eq_of_app_eq {T : Type u} [AddCommGroup T] [Module k T]
     [FiniteDimensional k T] {v : W.obj (sqZeroExt (.of k k) (Dual k T))} {A : Module.End k T}
     (hc : Function.Injective (c.app _ ∘ W.tangentFamily v))

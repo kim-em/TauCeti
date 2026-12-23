@@ -10,46 +10,50 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
 import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 import TauCeti.GroupTheory.QuotientGroup.Basic
 import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injectivity of the Tate uniformisation
 
-Let `K` be a complete non-archimedean normed field and `q ∈ Kˣ` with `‖q‖ < 1`. The Tate
-uniformisation `Kˣ / q^ℤ → E_q(K)` is injective (`TauCeti.tateUniformization_injective`).
+Let $`K` be a complete non-archimedean normed field and $`q \in K^x` with $`\|q\| < 1`. The Tate
+uniformisation $`K^x / q^{\mathbb{Z}} \to E_q(K)` is injective
+({forward}`TauCeti.tateUniformization_injective`).
 
 Two parameters with the same image are equal or mutually inverse, and in the second case their
-common image `P` satisfies `-P = P`
-(`TauCeti.tateUniformization_eq_tateUniformization_iff`). It remains to see that a nonidentity
-parameter `x` whose image has order two satisfies `x² = 1`. Suppose first that `q = r²` in `K`.
-The first Tate coordinate of a nonidentity parameter whose image has order two is a root of the
-`2`-torsion polynomial `4x³ + b₂x² + 2b₄x + b₆`, and two nonidentity parameters with the same first
-coordinate are equal or mutually inverse
-(`TauCeti.tateUniformizationX_eq_tateUniformizationX_iff`). When `2 ≠ 0`, the classes of `-1`, `r`
-and `-r` are distinct nonidentity classes that are their own inverses, so their images have order
-two and their first coordinates are three distinct roots; if `x² ≠ 1` the first coordinate of `x`
-would be a fourth root of a cubic. When `2 = 0` we have `-1 = 1` and `-r = r`, and only the class
-of `r` is used: the `2`-torsion polynomial of the Tate curve is `x²`, so the first coordinate of
-`x` is `0`, as is that of `r`, and `x` is the class of `r`.
+common image $`P` satisfies $`-P = P`
+({name}`TauCeti.tateUniformization_eq_tateUniformization_iff`). It remains to see that a nonidentity
+parameter $`x` whose image has order two satisfies $`x^2 = 1`. Suppose first that $`q = r^2` in
+$`K`. The first Tate coordinate of a nonidentity parameter whose image has order two is a root of
+the $`2`-torsion polynomial $`4x^3 + b_2x^2 + 2b_4x + b_6`, and two nonidentity parameters with the
+same first coordinate are equal or mutually inverse
+({name}`TauCeti.tateUniformizationX_eq_tateUniformizationX_iff`). When $`2 \ne 0`, the classes of
+$`-1`, $`r` and $`-r` are distinct nonidentity classes that are their own inverses, so their images
+have order two and their first coordinates are three distinct roots; if $`x^2 \ne 1` the first
+coordinate of $`x` would be a fourth root of a cubic. When $`2 = 0` we have $`-1 = 1` and $`-r = r`,
+and only the class of $`r` is used: the $`2`-torsion polynomial of the Tate curve is $`x^2`, so the
+first coordinate of $`x` is $`0`, as is that of $`r`, and $`x` is the class of $`r`.
 
-In general `q` has a square root in a finite extension `L` of `K`, which is complete for the
-spectral norm, and the uniformisation over `L` restricts to the one over `K`
-(`TauCeti.mapAlong_tateUniformization`). The norm need not be discrete, and the characteristic is
-unrestricted.
+In general $`q` has a square root in a finite extension $`L` of $`K`, which is complete for the
+spectral norm, and the uniformisation over $`L` restricts to the one over $`K`
+({name}`TauCeti.mapAlong_tateUniformization`). The norm need not be discrete, and the characteristic
+is unrestricted.
 
 As a consequence, the image of a parameter has order dividing two exactly when the parameter does
-(`TauCeti.two_nsmul_tateUniformization_eq_zero_iff`).
+({forward}`TauCeti.two_nsmul_tateUniformization_eq_zero_iff`).
 
 ## Main results
 
-* `TauCeti.tateUniformization_injective`: the Tate uniformisation is injective.
-* `TauCeti.tateUniformizationBaseChange_injective`: the same over a complete extension.
-* `TauCeti.two_nsmul_tateUniformization_eq_zero_iff`: the image of `x` is killed by two exactly
-  when `x² = 1`.
+* {forward}`TauCeti.tateUniformization_injective`: the Tate uniformisation is injective.
+* {forward}`TauCeti.tateUniformizationBaseChange_injective`: the same over a complete extension.
+* {forward}`TauCeti.two_nsmul_tateUniformization_eq_zero_iff`: the image of $`x` is killed by two
+  exactly when $`x^2 = 1`.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
 -/
 
 public section
@@ -65,7 +69,7 @@ variable {K : Type*} [NormedField K] [CompleteSpace K] [IsUltrametricDist K]
 section TwoTorsion
 
 /-- The first Tate coordinate of a nonidentity parameter whose image has order two is a root of
-the `2`-torsion polynomial. -/
+the $`2`-torsion polynomial. -/
 private theorem isRoot_twoTorsionPolynomial_of_neg_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {x : Kˣ ⧸ Subgroup.zpowers q} (hx : x ≠ 1)
     (h : -tateUniformization q hq x = tateUniformization q hq x) :
@@ -75,7 +79,7 @@ private theorem isRoot_twoTorsionPolynomial_of_neg_eq (q : Kˣ) (hq : ‖(q : K)
   exact Point.isRoot_twoTorsionPolynomial_of_add_self _ (neg_eq_iff_add_eq_zero.mp h)
 
 /-- A nonidentity parameter with the same first Tate coordinate as a nonidentity self-inverse
-class `c` is `c`. -/
+class {lean}`c` is {lean}`c`. -/
 private theorem eq_of_tateQuotientCoordinates_fst_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {c z : Kˣ ⧸ Subgroup.zpowers q} (hc : c ≠ 1) (hcc : c⁻¹ = c) (hz : z ≠ 1)
     (h : (tateQuotientCoordinates q z).1 = (tateQuotientCoordinates q c).1) : z = c := by
@@ -83,8 +87,8 @@ private theorem eq_of_tateQuotientCoordinates_fst_eq (q : Kˣ) (hq : ‖(q : K)�
   · exact h
   · rw [h, hcc]
 
-/-- In characteristic two, the `2`-torsion polynomial of the Tate curve is `x²`, so its only root
-is `0`. -/
+/-- In characteristic two, the $`2`-torsion polynomial of the Tate curve is $`x^2`, so its only root
+is $`0`. -/
 private theorem eq_zero_of_isRoot_twoTorsionPolynomial (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     (h2 : (2 : K) = 0) {t : K} (ht : (tateCurveAt q hq).twoTorsionPolynomial.toPoly.IsRoot t) :
     t = 0 := by
@@ -94,15 +98,16 @@ private theorem eq_zero_of_isRoot_twoTorsionPolynomial (q : Kˣ) (hq : ‖(q : K
   linear_combination ht - (2 * t ^ 3 + 2 * (tateCurveAt q hq).a₄ * t +
     2 * (tateCurveAt q hq).a₆) * h2
 
-/-- The first Tate coordinate of a nonidentity self-inverse class is a root of the `2`-torsion
+/-- The first Tate coordinate of a nonidentity self-inverse class is a root of the $`2`-torsion
 polynomial. -/
 private theorem isRoot_twoTorsionPolynomial_of_inv_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {c : Kˣ ⧸ Subgroup.zpowers q} (hc : c ≠ 1) (hcc : c⁻¹ = c) :
     (tateCurveAt q hq).twoTorsionPolynomial.toPoly.IsRoot (tateQuotientCoordinates q c).1 :=
   isRoot_twoTorsionPolynomial_of_neg_eq q hq hc (by rw [← tateUniformization_inv, hcc])
 
-/-- **Parameters whose image has order two, in characteristic two.** If `2 = 0` in `K` and
-`q = r²`, a nonidentity parameter `x` whose image `P` satisfies `-P = P` is its own inverse. -/
+/-- *Parameters whose image has order two, in characteristic two.* If $`2 = 0` in {lean}`K` and
+$`q = r^2`, a nonidentity parameter {lean}`x` whose image $`P` satisfies $`-P = P` is its own
+inverse. -/
 private theorem inv_eq_self_of_two_eq_zero (q : Kˣ) (hq : ‖(q : K)‖ < 1) (h2 : (2 : K) = 0)
     {r : Kˣ} (hr : r ^ 2 = q) {x : Kˣ ⧸ Subgroup.zpowers q} (hx : x ≠ 1)
     (h : -tateUniformization q hq x = tateUniformization q hq x) : x⁻¹ = x := by
@@ -124,9 +129,10 @@ private theorem tateQuotientCoordinates_fst_ne_of_inv_eq (q : Kˣ) (hq : ‖(q :
     (tateQuotientCoordinates q c).1 ≠ (tateQuotientCoordinates q d).1 :=
   fun h ↦ hcd (eq_of_tateQuotientCoordinates_fst_eq q hq hd hdd hc h)
 
-/-- **Parameters whose image has order two, away from characteristic two.** If `2 ≠ 0` in `K` and
-`q = r²`, a nonidentity parameter `x` whose image `P` satisfies `-P = P` is its own inverse: the
-classes of `-1`, `r` and `-r` already give three distinct roots of the `2`-torsion polynomial. -/
+/-- *Parameters whose image has order two, away from characteristic two.* If $`2 \ne 0` in {lean}`K`
+and $`q = r^2`, a nonidentity parameter {lean}`x` whose image $`P` satisfies $`-P = P` is its own
+inverse: the classes of $`-1`, {lean}`r` and $`-r` already give three distinct roots of the
+$`2`-torsion polynomial. -/
 private theorem inv_eq_self_of_two_ne_zero (q : Kˣ) (hq : ‖(q : K)‖ < 1) (h2 : (2 : K) ≠ 0)
     {r : Kˣ} (hr : r ^ 2 = q) {x : Kˣ ⧸ Subgroup.zpowers q} (hx : x ≠ 1)
     (h : -tateUniformization q hq x = tateUniformization q hq x) : x⁻¹ = x := by
@@ -187,7 +193,7 @@ private theorem inv_eq_self_of_two_ne_zero (q : Kˣ) (hq : ‖(q : K)‖ < 1) (h
   have := (Finset.card_le_card hsub).trans ψ.card_roots_le
   omega
 
-/-- The Tate uniformisation is injective when `q` is a square. -/
+/-- The Tate uniformisation is injective when {lean}`q` is a square. -/
 private theorem tateUniformization_injective_of_sq_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1) {r : Kˣ}
     (hr : r ^ 2 = q) : Function.Injective (tateUniformization q hq) := by
   intro x y hxy
@@ -203,9 +209,9 @@ end TwoTorsion
 
 /-! ### Injectivity -/
 
-/-- **The Tate uniformisation is injective.** For a complete non-archimedean normed field `K` and
-`q ∈ Kˣ` with `‖q‖ < 1`, distinct classes of `Kˣ / q^ℤ` have distinct images on the Tate curve
-`E_q(K)`. -/
+/-- *The Tate uniformisation is injective.* For a complete non-archimedean normed field {lean}`K`
+and $`q \in K^x` with $`\|q\| < 1`, distinct classes of $`K^x / q^{\mathbb{Z}}` have distinct images
+on the Tate curve $`E_q(K)`. -/
 theorem tateUniformization_injective (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     Function.Injective (tateUniformization q hq) := by
   intro x y hxy
@@ -239,8 +245,8 @@ theorem tateUniformization_inj (q : Kˣ) (hq : ‖(q : K)‖ < 1) {x y : Kˣ ⧸
     tateUniformization q hq x = tateUniformization q hq y ↔ x = y :=
   (tateUniformization_injective q hq).eq_iff
 
-/-- **The `2`-torsion of the Tate uniformisation.** The image of a parameter `x` is killed by two
-exactly when `x² = 1`. -/
+/-- *The $`2`-torsion of the Tate uniformisation.* The image of a parameter {lean}`x` is killed by
+two exactly when $`x^2 = 1`. -/
 @[simp]
 theorem two_nsmul_tateUniformization_eq_zero_iff [DecidableEq K] (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     (x : Kˣ ⧸ Subgroup.zpowers q) :
@@ -248,7 +254,7 @@ theorem two_nsmul_tateUniformization_eq_zero_iff [DecidableEq K] (q : Kˣ) (hq :
   rw [two_nsmul, ← neg_eq_iff_add_eq_zero, ← tateUniformization_inv, tateUniformization_inj,
     inv_eq_iff_mul_eq_one, sq]
 
-/-- **The Tate uniformisation over a complete extension is injective.** -/
+/-- *The Tate uniformisation over a complete extension is injective.* -/
 theorem tateUniformizationBaseChange_injective (L : Type*) [NormedField L] [NormedAlgebra K L]
     [CompleteSpace L] [IsUltrametricDist L] (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     Function.Injective (tateUniformizationBaseChange L q hq) := by

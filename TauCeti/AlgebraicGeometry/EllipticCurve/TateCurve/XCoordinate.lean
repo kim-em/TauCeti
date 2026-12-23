@@ -13,53 +13,60 @@ import TauCeti.Analysis.Normed.Ring.Ultra
 import TauCeti.Data.Int.MulPred
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibres of the first Tate coordinate
 
-Let `K` be a complete non-archimedean field and `q ∈ Kˣ` with `‖q‖ < 1`. Multiplied by the
-square of the theta function `θ` of the Tate curve, the first Tate coordinate becomes an entire
-Laurent series: `θ(u)² (X(u) + 2 s₁(q))` is a convergent Laurent series on all of `Kˣ ∖ q^ℤ`,
-whose coefficients satisfy the degree-two quasi-periodicity recurrence
-`a(n + 2) = qⁿ a(n)` (`TauCeti.exists_hasSum_tateTheta_sq_mul_tateUniformizationX`). So do the
-coefficients of `θ(a u) θ(a⁻¹ u)` for every unit `a`
-(`TauCeti.exists_hasSum_tateTheta_mul_tateTheta`), and of `θ(u)²`. The space of solutions of
-this recurrence has dimension two (`TauCeti.finrank_tateThetaCoefficients`), which gives the
-classical identity
+Let $`K` be a complete non-archimedean field and $`q \in K^x` with $`\|q\| < 1`. Multiplied by the
+square of the theta function $`\theta` of the Tate curve, the first Tate coordinate becomes an
+entire Laurent series: $`\theta(u)^2 (X(u) + 2 s_1(q))` is a convergent Laurent series on all of
+$`K^x \setminus q^{\mathbb{Z}}`, whose coefficients satisfy the degree-two quasi-periodicity
+recurrence $`a(n + 2) = q^n a(n)`
+({forward}`TauCeti.exists_hasSum_tateTheta_sq_mul_tateUniformizationX`). So do the coefficients of
+$`\theta(a u) \theta(a^{-1} u)` for every unit $`a`
+({name}`TauCeti.exists_hasSum_tateTheta_mul_tateTheta`), and of $`\theta(u)^2`. The space of
+solutions of this recurrence has dimension two ({name}`TauCeti.finrank_tateThetaCoefficients`),
+which gives the classical identity
 
-`θ(a u) θ(a⁻¹ u) = α θ(u)² (X(u) - X(a))`,  `α ≠ 0`,
+$`\theta(a u) \theta(a^{-1} u) = \alpha \theta(u)^2 (X(u) - X(a))`,  $`\alpha \ne 0`,
 
-for `a ∉ q^ℤ` (`TauCeti.exists_tateTheta_mul_tateTheta_eq`). The zeros of `θ` are the powers
-of `q`, so `X(u) = X(a)` exactly when `u ∈ a q^ℤ ∪ a⁻¹ q^ℤ`
-(`TauCeti.tateUniformizationX_eq_tateUniformizationX_iff`). For the uniformisation map
-`Kˣ / q^ℤ → E_q(K)` this says that two parameters with the same image are equal or mutually
-inverse, and in the second case the common image is a point of order at most two
-(`TauCeti.tateUniformization_eq_tateUniformization_iff`).
+for $`a \notin q^{\mathbb{Z}}` ({forward}`TauCeti.exists_tateTheta_mul_tateTheta_eq`). The zeros of
+$`\theta` are the powers of $`q`, so $`X(u) = X(a)` exactly when
+$`u \in a q^{\mathbb{Z}} \cup a^{-1} q^{\mathbb{Z}}`
+({forward}`TauCeti.tateUniformizationX_eq_tateUniformizationX_iff`). For the uniformisation map
+$`K^x / q^{\mathbb{Z}} \to E_q(K)` this says that two parameters with the same image are equal or
+mutually inverse, and in the second case the common image is a point of order at most two
+({forward}`TauCeti.tateUniformization_eq_tateUniformization_iff`).
 
 The argument works at the level of Laurent coefficients, so it needs no uniqueness theorem for
 Laurent expansions of analytic functions, and it applies for every complete non-archimedean
-absolute value, discrete or not, in every characteristic. The Laurent expansion of `X` on the
-fundamental annulus `‖q‖ < ‖u‖ ≤ 1` includes the unit circle, where the expansion of
-`u / (1 - u)²` diverges; the expansion is made there for `(1 - u)² X(u)` instead.
+absolute value, discrete or not, in every characteristic. The Laurent expansion of $`X` on the
+fundamental annulus $`\|q\| < \|u\| \le 1` includes the unit circle, where the expansion of
+$`u / (1 - u)^2` diverges; the expansion is made there for $`(1 - u)^2 X(u)` instead.
 
 ## Main results
 
-* `TauCeti.exists_hasSum_tateTheta_sq_mul_tateUniformizationX`: the Laurent coefficients of
-  `θ(u)² (X(u) + 2 s₁(q))` are quasi-periodic of degree two.
-* `TauCeti.exists_tateTheta_mul_tateTheta_eq`: `θ(a u) θ(a⁻¹ u) = α θ(u)² (X(u) - X(a))`.
-* `TauCeti.tateUniformizationX_eq_tateUniformizationX_iff`: the fibres of `X` are the cosets
-  `a^{±1} q^ℤ`.
-* `TauCeti.tateQuotientCoordinates_fst_eq_iff`: the same on `Kˣ / q^ℤ`, where the fibre of a
-  nonidentity class `x` is `{x, x⁻¹}`.
-* `TauCeti.tateUniformization_eq_tateUniformization_iff`: the fibres of the uniformisation map.
+* {forward}`TauCeti.exists_hasSum_tateTheta_sq_mul_tateUniformizationX`: the Laurent coefficients of
+  $`\theta(u)^2 (X(u) + 2 s_1(q))` are quasi-periodic of degree two.
+* {forward}`TauCeti.exists_tateTheta_mul_tateTheta_eq`:
+  $`\theta(a u) \theta(a^{-1} u) = \alpha \theta(u)^2 (X(u) - X(a))`.
+* {forward}`TauCeti.tateUniformizationX_eq_tateUniformizationX_iff`: the fibres of $`X` are the
+  cosets $`a^{\pm1} q^{\mathbb{Z}}`.
+* {forward}`TauCeti.tateQuotientCoordinates_fst_eq_iff`: the same on $`K^x / q^{\mathbb{Z}}`, where
+  the fibre of a nonidentity class $`x` is $`\{x, x^{-1}\}`.
+* {forward}`TauCeti.tateUniformization_eq_tateUniformization_iff`: the fibres of the uniformisation
+  map.
 
 ## References
 
-* J. Tate, *A review of non-Archimedean elliptic functions*, in *Elliptic curves, modular forms,
+* J. Tate, _A review of non-Archimedean elliptic functions_, in *Elliptic curves, modular forms,
   & Fermat's last theorem* (Hong Kong, 1993), International Press (1995), 162–184.
-* P. Roquette, *Analytic theory of elliptic functions over local fields*, Hamburger
+* P. Roquette, _Analytic theory of elliptic functions over local fields_, Hamburger
   Mathematische Einzelschriften (N.F.) 1, Vandenhoeck & Ruprecht (1970).
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, §V.3.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, §V.3.
 -/
 
 public section
@@ -70,7 +77,7 @@ namespace TauCeti
 
 variable {K : Type*} [NormedField K]
 
-/-! ### The coefficients of `θ²` -/
+/-! ### The coefficients of $`\theta^2` -/
 
 section Theta
 
@@ -81,7 +88,8 @@ private theorem tateThetaCoeff_one_sub (q : Kˣ) (n : ℤ) :
     inv_neg_one]
   ring
 
-/-- The coefficients of `θ²` satisfy `t(-n) = qⁿ t(n)`, reflecting `θ(u⁻¹)² = u⁻² θ(u)²`. -/
+/-- The coefficients of $`\theta^2` satisfy $`t(-n) = q^n t(n)`, reflecting
+$`\theta(u^{-1})^2 = u^{-2} \theta(u)^2`. -/
 private theorem tateThetaProductCoeff_one_neg (q : Kˣ) (n : ℤ) :
     tateThetaProductCoeff q 1 (-n) = (q : K) ^ n * tateThetaProductCoeff q 1 n := by
   rw [← tateThetaProductCoeff_add_two, tateThetaProductCoeff_def, tateThetaProductCoeff_def,
@@ -109,8 +117,9 @@ private theorem hasSum_tateThetaProductCoeff_one_one (q : Kˣ) (hq : ‖(q : K)�
 
 variable [IsUltrametricDist K]
 
-/-- The first moment `∑ n t(n)` of the coefficients of `θ²` vanishes: by the Leibniz rule it is
-twice the product of the first moment of the coefficients of `θ` with `θ(1) = 0`. -/
+/-- The first moment $`\sum n\, t(n)` of the coefficients of $`\theta^2` vanishes: by the Leibniz
+rule it is twice the product of the first moment of the coefficients of $`\theta` with
+$`\theta(1) = 0`. -/
 private theorem hasSum_intCast_mul_tateThetaProductCoeff_one (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     HasSum (fun n : ℤ ↦ (n : K) * tateThetaProductCoeff q 1 n) 0 := by
   have hθ := hasSum_tateThetaCoeff_one q hq
@@ -120,20 +129,20 @@ private theorem hasSum_intCast_mul_tateThetaProductCoeff_one (q : Kˣ) (hq : ‖
 
 end Theta
 
-/-! ### The Laurent coefficients of `θ² (X + 2 s₁)` -/
+/-! ### The Laurent coefficients of $`\theta^2 (X + 2 s_1)` -/
 
 section XCoeff
 
-/-- The Laurent coefficient `k / (1 - qᵏ)` of `X + 2 s₁` on the annulus `‖q‖ < ‖u‖ < 1`. -/
+/-- The Laurent coefficient $`k / (1 - q^k)` of $`X + 2 s_1` on the annulus $`\|q\| < \|u\| < 1`. -/
 private noncomputable def xCoeff (q : Kˣ) (k : ℤ) : K := k / (1 - (q : K) ^ k)
 
-/-- The Laurent coefficients of `X(u) + 2 s₁(q) - u / (1 - u)²` on the annulus
-`‖q‖ < ‖u‖ < ‖q‖⁻¹`. -/
+/-- The Laurent coefficients of $`X(u) + 2 s_1(q) - u / (1 - u)^2` on the annulus
+$`\|q\| < \|u\| < \|q\|^{-1}`. -/
 private noncomputable def yCoeff (q : Kˣ) (k : ℤ) : K :=
   xCoeff q k - if 0 < k then (k : K) else 0
 
-/-- The second difference `x(k) - 2 x(k - 1) + x(k - 2)` of the Laurent coefficients of
-`X + 2 s₁`, which are the Laurent coefficients of `(1 - u)² (X(u) + 2 s₁)`. -/
+/-- The second difference $`x(k) - 2 x(k - 1) + x(k - 2)` of the Laurent coefficients of
+$`X + 2 s_1`, which are the Laurent coefficients of $`(1 - u)^2 (X(u) + 2 s_1)`. -/
 private noncomputable def x2Coeff (q : Kˣ) (k : ℤ) : K :=
   xCoeff q k - 2 * xCoeff q (k - 1) + xCoeff q (k - 2)
 
@@ -172,8 +181,8 @@ private theorem norm_xCoeff_le_one {q : Kˣ} (hq : ‖(q : K)‖ < 1) (k : ℤ) 
 
 variable [CompleteSpace K]
 
-/-- The coefficients of `θ² (X + 2 s₁)`: the Cauchy product of `k / (1 - qᵏ)` with the
-coefficients of `θ²`. -/
+/-- The coefficients of $`\theta^2 (X + 2 s_1)`: the Cauchy product of $`k / (1 - q^k)` with the
+coefficients of $`\theta^2`. -/
 private noncomputable def tateXCoeff (q : Kˣ) (n : ℤ) : K :=
   ∑' k, xCoeff q k * tateThetaProductCoeff q 1 (n - k)
 
@@ -182,8 +191,8 @@ private theorem hasSum_xCoeff_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1) (n : ℤ) :
   refine (summable_mul_of_norm_le_one ?_ (norm_xCoeff_le_one hq)).hasSum
   exact ((Equiv.subLeft n).summable_iff.mpr (hasSum_tateThetaProductCoeff_one_one q hq).summable)
 
-/-- `∑ₖ k q⁻ᵏ t(n - k) = 0`, by the reflection `t(-j) = qʲ t(j)` and the vanishing of the
-zeroth and first moments of `t`. -/
+/-- $`\sum_k k q^{-k} t(n - k) = 0`, by the reflection $`t(-j) = q^j t(j)` and the vanishing of the
+zeroth and first moments of $`t`. -/
 private theorem hasSum_intCast_mul_zpow_neg_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1) (n : ℤ) :
     HasSum (fun k : ℤ ↦ (k : K) * (q : K) ^ (-k) * tateThetaProductCoeff q 1 (n - k)) 0 := by
   rw [← (Equiv.subLeft n).hasSum_iff, ← (Equiv.neg ℤ).hasSum_iff]
@@ -219,7 +228,7 @@ private theorem tateXCoeff_mem (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
 
 end XCoeff
 
-/-! ### The Laurent expansion of `θ(u)² (X(u) + 2 s₁)` -/
+/-! ### The Laurent expansion of $`\theta(u)^2 (X(u) + 2 s_1)` -/
 
 section Expansion
 
@@ -280,8 +289,8 @@ private theorem hasSum_x2Coeff (q u : Kˣ) (hq : ‖(q : K)‖ < 1) (hu₁ : ‖
     field_simp
     ring
 
-/-- The second difference of the coefficients of `θ² (X + 2 s₁)` is the Cauchy product of the
-second difference of the coefficients of `X + 2 s₁` with the coefficients of `θ²`. -/
+/-- The second difference of the coefficients of $`\theta^2 (X + 2 s_1)` is the Cauchy product of
+the second difference of the coefficients of $`X + 2 s_1` with the coefficients of $`\theta^2`. -/
 private theorem tsum_x2Coeff_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1) (n : ℤ) :
     ∑' k, x2Coeff q k * tateThetaProductCoeff q 1 (n - k) =
       tateXCoeff q n - 2 * tateXCoeff q (n - 1) + tateXCoeff q (n - 2) := by
@@ -297,7 +306,7 @@ private theorem tsum_x2Coeff_mul (q : Kˣ) (hq : ‖(q : K)‖ < 1) (n : ℤ) :
   simp only [x2Coeff]
   ring
 
-/-- The Laurent expansion of `θ(u)² (X(u) + 2 s₁)` on the fundamental annulus. -/
+/-- The Laurent expansion of $`\theta(u)^2 (X(u) + 2 s_1)` on the fundamental annulus. -/
 private theorem hasSum_tateXCoeff_of_norm (q u : Kˣ) (hu₁ : ‖(q : K)‖ < ‖(u : K)‖)
     (hu₂ : ‖(u : K)‖ ≤ 1) (hu : (u : K) ≠ 1) :
     HasSum (fun n ↦ tateXCoeff q n * (u : K) ^ n)
@@ -348,16 +357,17 @@ section Fibre
 
 variable [IsUltrametricDist K] [CompleteSpace K]
 
-/-- **The Laurent expansion of `θ(u)² (X(u) + 2 s₁(q))`.** Its coefficients are quasi-periodic
-of degree two, and the Laurent series converges to `θ(u)² (X(u) + 2 s₁(q))` at every unit
-`u ∉ q^ℤ`. -/
+/-- *The Laurent expansion of $`\theta(u)^2 (X(u) + 2 s_1(q))`.* Its coefficients are quasi-periodic
+of degree two, and the Laurent series converges to $`\theta(u)^2 (X(u) + 2 s_1(q))` at every unit
+$`u \notin q^{\mathbb{Z}}`. -/
 theorem exists_hasSum_tateTheta_sq_mul_tateUniformizationX (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     ∃ a ∈ tateThetaCoefficients q 1 2, ∀ u : Kˣ, u ∉ Subgroup.zpowers q →
       HasSum (fun n ↦ a n * (u : K) ^ n)
         (tateTheta q u ^ 2 * (tateUniformizationX q u + 2 * divisorSumAt 1 (q : K))) :=
   ⟨_, tateXCoeff_mem q hq, fun _ hu ↦ hasSum_tateXCoeff q hq hu⟩
 
-/-- On the unit circle `‖X(u) + 2 s₁(q)‖ = ‖1 - u‖⁻²`: the term `u / (1 - u)²` dominates. -/
+/-- On the unit circle $`\|X(u) + 2 s_1(q)\| = \|1 - u\|^{-2}`: the term $`u / (1 - u)^2` dominates.
+-/
 private theorem norm_tateUniformizationX_add (q u : Kˣ) (hq : ‖(q : K)‖ < 1)
     (hu : ‖(u : K)‖ = 1) (hu₁ : (u : K) ≠ 1) :
     ‖tateUniformizationX q u + 2 * divisorSumAt 1 (q : K)‖ = (‖1 - (u : K)‖ ^ 2)⁻¹ := by
@@ -390,8 +400,8 @@ private theorem norm_tateUniformizationX_add (q u : Kˣ) (hq : ‖(q : K)‖ < 1
     IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [hmain]; exact (hS.trans_le hge).ne'),
     hmain, max_eq_left (hS.trans_le hge).le]
 
-/-- The first Tate coordinate is not constant off `q^ℤ`: on the unit circle its norm detects
-`‖1 - u‖`. -/
+/-- The first Tate coordinate is not constant off $`q^{\mathbb{Z}}`: on the unit circle its norm
+detects $`\|1 - u\|`. -/
 private theorem exists_tateUniformizationX_ne (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     ∃ u v : Kˣ, u ∉ Subgroup.zpowers q ∧ v ∉ Subgroup.zpowers q ∧
       tateUniformizationX q u ≠ tateUniformizationX q v := by
@@ -420,9 +430,9 @@ private theorem exists_tateUniformizationX_ne (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     norm_tateUniformizationX_add q v hq hv₁ hv₂, hnu, hnv, inv_inj, ← pow_mul] at h'
   exact (pow_lt_pow_right_of_lt_one₀ hq₀ hq (by norm_num : 1 * 2 < 2 * 2)).ne h'.symm
 
-/-- The coefficient vectors of `θ²` and of `θ² (X + 2 s₁)` are linearly independent: a
-proportionality would make `X + 2 s₁` constant, which `TauCeti.exists_tateUniformizationX_ne`
-rules out. -/
+/-- The coefficient vectors of $`\theta^2` and of $`\theta^2 (X + 2 s_1)` are linearly independent:
+a proportionality would make $`X + 2 s_1` constant, which
+{name}`TauCeti.exists_tateUniformizationX_ne` rules out. -/
 private theorem linearIndependent_tateThetaProductCoeff_tateXCoeff (q : Kˣ)
     (hq : ‖(q : K)‖ < 1) :
     LinearIndependent K ![(⟨_, tateThetaProductCoeff_mem q 1⟩ : tateThetaCoefficients q 1 2),
@@ -445,8 +455,9 @@ private theorem linearIndependent_tateThetaProductCoeff_tateXCoeff (q : Kˣ)
     exact mul_left_cancel₀ (pow_ne_zero 2 (tateTheta_ne_zero q hq hu)) (by linear_combination h₂)
   linear_combination hconst hu₀ - hconst hv₀
 
-/-- **The theta-function form of the first Tate coordinate.** For `a ∉ q^ℤ` there is a
-nonzero constant `α` with `θ(a u) θ(a⁻¹ u) = α θ(u)² (X(u) - X(a))` for every `u ∉ q^ℤ`. -/
+/-- *The theta-function form of the first Tate coordinate.* For $`a \notin q^{\mathbb{Z}}` there is
+a nonzero constant $`\alpha` with $`\theta(a u) \theta(a^{-1} u) = \alpha \theta(u)^2 (X(u) - X(a))`
+for every $`u \notin q^{\mathbb{Z}}`. -/
 theorem exists_tateTheta_mul_tateTheta_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1) {a : Kˣ}
     (ha : a ∉ Subgroup.zpowers q) :
     ∃ α : K, α ≠ 0 ∧ ∀ u : Kˣ, u ∉ Subgroup.zpowers q →
@@ -493,8 +504,8 @@ theorem exists_tateTheta_mul_tateTheta_eq (q : Kˣ) (hq : ‖(q : K)‖ < 1) {a 
   · rw [hid hu, hc₀]
     ring
 
-/-- **The fibres of the first Tate coordinate.** For units `u, a ∉ q^ℤ`, `X(u) = X(a)` exactly
-when `u` lies in `a q^ℤ` or in `a⁻¹ q^ℤ`. -/
+/-- *The fibres of the first Tate coordinate.* For units $`u, a \notin q^{\mathbb{Z}}`,
+$`X(u) = X(a)` exactly when {lean}`u` lies in $`a q^{\mathbb{Z}}` or in $`a^{-1} q^{\mathbb{Z}}`. -/
 theorem tateUniformizationX_eq_tateUniformizationX_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {u a : Kˣ} (hu : u ∉ Subgroup.zpowers q) (ha : a ∉ Subgroup.zpowers q) :
     tateUniformizationX q u = tateUniformizationX q a ↔
@@ -504,8 +515,8 @@ theorem tateUniformizationX_eq_tateUniformizationX_iff (q : Kˣ) (hq : ‖(q : K
   rw [← tateTheta_eq_zero_iff q _ hq, ← tateTheta_eq_zero_iff q _ hq, ← mul_eq_zero, h u hu]
   simp [hα, hθ, sub_eq_zero]
 
-/-- **The fibres of the first Tate coordinate on the quotient.** Two nonidentity classes in
-`Kˣ / q^ℤ` have the same first Tate coordinate exactly when they are equal or mutually
+/-- *The fibres of the first Tate coordinate on the quotient.* Two nonidentity classes in
+$`K^x / q^{\mathbb{Z}}` have the same first Tate coordinate exactly when they are equal or mutually
 inverse. -/
 theorem tateQuotientCoordinates_fst_eq_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     {x y : Kˣ ⧸ Subgroup.zpowers q} (hx : x ≠ 1) (hy : y ≠ 1) :
@@ -524,8 +535,8 @@ theorem tateQuotientCoordinates_fst_eq_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     rw [eq_comm, QuotientGroup.eq]
     exact h'
 
-/-- **The fibres of the Tate uniformisation map.** Two parameters in `Kˣ / q^ℤ` have the same
-image on the Tate curve exactly when they are equal, or mutually inverse with a common image of
+/-- *The fibres of the Tate uniformisation map.* Two parameters in $`K^x / q^{\mathbb{Z}}` have the
+same image on the Tate curve exactly when they are equal, or mutually inverse with a common image of
 order at most two. -/
 theorem tateUniformization_eq_tateUniformization_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1)
     (x y : Kˣ ⧸ Subgroup.zpowers q) :

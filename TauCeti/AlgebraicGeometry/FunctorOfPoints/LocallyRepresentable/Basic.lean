@@ -8,31 +8,40 @@ module
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.OpenClosed.Subfunctor
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Site.Zariski.Subcanonical
 import TauCeti.CategoryTheory.Subfunctor.Representable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # FOP schemes: locally representable functors
 
-Let `R` be a commutative ring. A functor `F : (CommAlgCat R)ᵒᵖᵒᵖ ⥤ Type u` on the affine site is a
-*FOP scheme over `R`* when it is a sheaf for the algebraic Zariski topology and has a
-Zariski-jointly surjective family of open subfunctors, each of which is representable by an
-`R`-algebra. This is the functor-of-points definition of a scheme
-(Demazure–Gabriel I.1.3.11, Eisenbud–Harris Theorem VI-14), stated without locally ringed spaces.
+Let $`R` be a commutative ring. A functor
+$`F : (\operatorname{CommAlgCat}(R))^{\mathrm{op}\,\mathrm{op}} \to \operatorname{Type}(u)` on the
+affine site is a _FOP scheme over $`R`_ when it is a sheaf for the algebraic Zariski topology and
+has a Zariski-jointly surjective family of open subfunctors, each of which is representable by an
+$`R`-algebra. This is the functor-of-points definition of a scheme (Demazure–Gabriel I.1.3.11,
+Eisenbud–Harris Theorem VI-14), stated without locally ringed spaces.
 
 ## Main definitions
 
-* `TauCeti.FunctorOfPoints.IsLocallyRepresentable F`: `F` is a FOP scheme over `R`.
-* `TauCeti.FunctorOfPoints.LocallyRepresentable R`: the category of FOP schemes over `R`, the full
-  subcategory of Zariski sheaves whose underlying presheaf is locally representable.
-* `TauCeti.FunctorOfPoints.LocallyRepresentable.mk F hF`: the FOP scheme with underlying presheaf
-  `F`; `LocallyRepresentable.toPresheaf R` forgets back to presheaves, fully faithfully.
-* `TauCeti.FunctorOfPoints.LocallyRepresentable.affine R`: the affine FOP schemes `h_A`, as a fully
-  faithful functor `(CommAlgCat R)ᵒᵖ ⥤ LocallyRepresentable R`.
+* {forward}`TauCeti.FunctorOfPoints.IsLocallyRepresentable` $`F`: $`F` is a FOP scheme over $`R`.
+* {forward}`TauCeti.FunctorOfPoints.LocallyRepresentable` $`R`: the category of FOP schemes over
+  $`R`, the full subcategory of Zariski sheaves whose underlying presheaf is locally representable.
+* {forward}`TauCeti.FunctorOfPoints.LocallyRepresentable.mk` applied to $`F` and $`hF`: the FOP
+  scheme with underlying presheaf $`F`;
+  {forward}`TauCeti.FunctorOfPoints.LocallyRepresentable.toPresheaf` $`R` forgets back to
+  presheaves, fully faithfully.
+* {forward}`TauCeti.FunctorOfPoints.LocallyRepresentable.affine` $`R`: the affine FOP schemes
+  $`h_A`, as a fully faithful functor
+  $`(\operatorname{CommAlgCat}(R))^{\mathrm{op}} \to \operatorname{LocallyRepresentable}(R)`.
 
 ## Main statements
 
-* `isLocallyRepresentable_of_isRepresentable`: every representable functor `h_A` is a FOP
-  scheme, by subcanonicity of the algebraic Zariski topology.
-* `IsLocallyRepresentable.of_iso`: being a FOP scheme is invariant under isomorphism.
+* {forward (full := TauCeti.FunctorOfPoints.isLocallyRepresentable_of_isRepresentable)}`isLocallyRepresentable_of_isRepresentable`:
+  every representable functor $`h_A` is a FOP scheme, by subcanonicity of the algebraic Zariski
+  topology.
+* {forward (full := TauCeti.FunctorOfPoints.IsLocallyRepresentable.of_iso)}`IsLocallyRepresentable.of_iso`:
+  being a FOP scheme is invariant under isomorphism.
 -/
 
 public section
@@ -45,16 +54,17 @@ namespace TauCeti.FunctorOfPoints
 
 variable {R : Type u} [CommRing R]
 
-/-- A functor on the affine site is a FOP scheme over `R` when it is a Zariski sheaf with a
-Zariski-jointly surjective family of open subfunctors, each representable by an `R`-algebra. -/
+/-- A functor on the affine site is a FOP scheme over {lean}`R` when it is a Zariski sheaf with a
+Zariski-jointly surjective family of open subfunctors, each representable by an {lean}`R`-algebra.
+-/
 structure IsLocallyRepresentable (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) : Prop where
   isSheaf : Presheaf.IsSheaf (zariskiTopology R) F
   exists_cover : ∃ (ι : Type u) (U : ι → Subfunctor F),
     (∀ i, IsOpenSubfunctor (U i)) ∧ (∀ i, (U i).toFunctor.IsRepresentable) ∧
       JointlySurjectiveZariski U
 
-/-- Every representable functor `h_A` is a FOP scheme: it is a Zariski sheaf by subcanonicity, and
-it is covered by the open subfunctor `⊤`. -/
+/-- Every representable functor $`h_A` is a FOP scheme: it is a Zariski sheaf by subcanonicity, and
+it is covered by the open subfunctor $`\top`. -/
 theorem isLocallyRepresentable_of_isRepresentable (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u)
     [F.IsRepresentable] : IsLocallyRepresentable F where
   isSheaf := (isSheaf_iff_isSheaf_of_type _ _).2
@@ -65,8 +75,8 @@ theorem isLocallyRepresentable_of_isRepresentable (F : (CommAlgCat.{u} R)ᵒᵖ�
     · rw [jointlySurjectiveZariski_iff_sheafify_iSup_eq_top, iSup_const]
       exact top_le_iff.1 (Subfunctor.le_sheafify _ _)
 
-/-- Being a FOP scheme is invariant under isomorphism of functors: the cover of `F` pulls back
-along `e.inv` to a cover of `G`. -/
+/-- Being a FOP scheme is invariant under isomorphism of functors: the cover of {lean}`F` pulls back
+along {lean}`e.inv` to a cover of {lean}`G`. -/
 theorem IsLocallyRepresentable.of_iso {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} (e : F ≅ G)
     (hF : IsLocallyRepresentable F) : IsLocallyRepresentable G where
   isSheaf := (Presheaf.isSheaf_of_iso_iff e).1 hF.isSheaf
@@ -83,7 +93,7 @@ theorem IsLocallyRepresentable.of_iso {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ 
       exact ⟨i, by simpa [NatTrans.naturality_apply] using hi⟩
 
 variable (R) in
-/-- The category of FOP schemes over `R`: Zariski sheaves on the affine site whose underlying
+/-- The category of FOP schemes over {lean}`R`: Zariski sheaves on the affine site whose underlying
 presheaf is locally representable. Morphisms are natural transformations. -/
 abbrev LocallyRepresentable :=
   ObjectProperty.FullSubcategory fun F : Sheaf (zariskiTopology R) (Type u) =>
@@ -95,7 +105,7 @@ instance : ObjectProperty.IsClosedUnderIsomorphisms
 
 namespace LocallyRepresentable
 
-/-- The FOP scheme with underlying presheaf `F`. -/
+/-- The FOP scheme with underlying presheaf {lean}`F`. -/
 def mk (F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) (hF : IsLocallyRepresentable F) :
     LocallyRepresentable R :=
   ⟨⟨F, hF.isSheaf⟩, hF⟩
@@ -110,7 +120,7 @@ lemma isLocallyRepresentable (X : LocallyRepresentable R) : IsLocallyRepresentab
   X.property
 
 variable (R) in
-/-- The forgetful functor from FOP schemes over `R` to presheaves on the affine site. -/
+/-- The forgetful functor from FOP schemes over {lean}`R` to presheaves on the affine site. -/
 abbrev toPresheaf : LocallyRepresentable R ⥤ ((CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u) :=
   ObjectProperty.ι _ ⋙ sheafToPresheaf _ _
 
@@ -124,14 +134,15 @@ instance : (toPresheaf R).Full := (fullyFaithfulToPresheaf R).full
 instance : (toPresheaf R).Faithful := (fullyFaithfulToPresheaf R).faithful
 
 variable (R) in
-/-- The affine FOP schemes: an `R`-algebra `A` gives the FOP scheme `h_A`. Its underlying presheaf
-and its action on morphisms are those of the Yoneda embedding (`affine_obj_obj_obj`,
-`affine_map_hom_hom`, `affineCompToPresheafIso`). -/
+/-- The affine FOP schemes: an {lean}`R`-algebra $`A` gives the FOP scheme $`h_A`. Its underlying
+presheaf and its action on morphisms are those of the Yoneda embedding
+({forward}`affine_obj_obj_obj`, {forward}`affine_map_hom_hom`, {forward}`affineCompToPresheafIso`).
+-/
 def affine : (CommAlgCat.{u} R)ᵒᵖ ⥤ LocallyRepresentable R :=
   ObjectProperty.lift _ (zariskiTopology R).yoneda fun A ↦
     isLocallyRepresentable_of_isRepresentable (yoneda.obj A)
 
-/-- The underlying presheaf of the affine FOP scheme of `A` is `h_A`. -/
+/-- The underlying presheaf of the affine FOP scheme of {lean}`A` is $`h_A`. -/
 @[simp]
 lemma affine_obj_obj_obj (A : (CommAlgCat.{u} R)ᵒᵖ) : ((affine R).obj A).obj.obj = yoneda.obj A :=
   (rfl)

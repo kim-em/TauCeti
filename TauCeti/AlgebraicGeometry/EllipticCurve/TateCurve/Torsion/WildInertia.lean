@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Torsion.Basic
 public import TauCeti.NumberTheory.LocalField.WildInertia.Basic
 
+set_option doc.verso true
+
 /-!
 # Wild inertia on Tate-curve torsion
 
 Over a nonarchimedean local field, absolute wild inertia acts trivially on the prime-to-residue-
 characteristic torsion of a Tate curve in every finite normal extension. No root of the Tate
-parameter is required in the extension: a unit representative of a torsion point has an `n`-th
+parameter is required in the extension: a unit representative of a torsion point has an $`n`-th
 power which is an integer power of the parameter, so wild inertia fixes that representative.
 
 The proof equips the finite extension with the spectral norm. The algebraic closure is used
@@ -21,8 +23,8 @@ only for the absolute Galois action and need not be complete or normed.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3 and V.6.
-* J.-P. Serre, *Corps Locaux*, Chapter IV, §2.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3 and V.6.
+* J.-P. Serre, _Corps Locaux_, Chapter IV, §2.
 -/
 
 public section
@@ -38,9 +40,9 @@ variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametri
   [DecidableEq L]
   (q : Kˣ) (hq : ‖(q : K)‖ < 1) (n : ℕ)
 
-/-- Absolute wild inertia fixes every Tate `n`-torsion point in a finite normal extension
-when the residue characteristic does not divide `n`. In particular this applies at every
-`ℓ`-power level for `ℓ` different from the residue characteristic. -/
+/-- Absolute wild inertia fixes every Tate {lean}`n`-torsion point in a finite normal extension
+when the residue characteristic does not divide {lean}`n`. In particular this applies at every
+$`\mathcal{l}`-power level for $`\mathcal{l}` different from the residue characteristic. -/
 theorem torsionByMap_tateCurveAt_eq_id_of_mem_wildInertiaSubgroup
     (hn : ¬ ringChar 𝓀[K] ∣ n) (σ : Gal(AlgebraicClosure K/K))
     (hσ : σ ∈ wildInertiaSubgroup K) :

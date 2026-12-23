@@ -16,80 +16,104 @@ import TauCeti.CategoryTheory.Galois.Connected
 import TauCeti.RingTheory.Etale.LaurentPolynomial
 import TauCeti.RingTheory.RootsOfUnity.TateModule.BasisChange
 import TauCeti.Topology.Algebra.Group.Profinite.ZHat.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The étale fundamental group of the multiplicative group
 
-Let `K` be an algebraically closed field of characteristic zero, `𝔾_{m, K} = Spec K[T, T⁻¹]` the
-multiplicative group over `K`, and `1 : Spec K ⟶ 𝔾_{m, K}` the rational point sending `T` to `1`.
-This file identifies the étale fundamental group `π₁^ét(𝔾_{m, K}, 1)` — the automorphism group
-`Aut (FiniteEtaleScheme.fiber (multiplicativeGroupOnePoint K K))` of the geometric fibre functor at
-`1` — canonically with the Tate module `PrimeToPTateModule 1 K = lim_n μ_n(K)` as topological
-groups (`TauCeti.FiniteEtaleScheme.multiplicativeGroupAutFiberContinuousMulEquivTateModule`).
+Let $`K` be an algebraically closed field of characteristic zero,
+$`\mathbb{G}_{m, K} = \operatorname{Spec} K[T, T^{-1}]` the multiplicative group over $`K`, and
+$`1 : \operatorname{Spec} K \longrightarrow \mathbb{G}_{m, K}` the rational point sending $`T` to
+$`1`. This file identifies the étale fundamental group $`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1)` —
+the automorphism group $`\operatorname{Aut}(\operatorname{fiber}(1))` of the geometric fibre functor
+{name}`TauCeti.FiniteEtaleScheme.fiber` at $`1` — canonically with the Tate module
+$`\operatorname{PrimeToPTateModule}(1, K) = \lim_n \mu_n(K)` as topological groups
+({forward}`TauCeti.FiniteEtaleScheme.multiplicativeGroupAutFiberContinuousMulEquivTateModule`).
 
 Building on the general affine-base Kummer monodromy construction in
-`TauCeti/AlgebraicGeometry/FiniteEtale/Galois/Kummer.lean` (`kummerMonodromyLevel`,
-`kummerMonodromy`, `kummerCoverFiberEquivRootsOfUnity_smul`) and on the fibre count
-`card_kummerCoverFiber` of `TauCeti/AlgebraicGeometry/FiniteEtale/Kummer.lean`, the
-identification proceeds in two stages so that each hypothesis enters only where needed:
+{module}`TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Kummer`
+({forward_lean (ns := TauCeti.FiniteEtaleScheme)}`kummerMonodromyLevel`,
+{forward_lean (ns := TauCeti.FiniteEtaleScheme)}`kummerMonodromy`,
+{name (full := TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity_smul)}`kummerCoverFiberEquivRootsOfUnity_smul`)
+and on the fibre count
+{name (full := TauCeti.FiniteEtaleScheme.card_kummerCoverFiber)}`card_kummerCoverFiber` of
+{module}`TauCeti.AlgebraicGeometry.FiniteEtale.Kummer`, the identification proceeds in two stages so
+that each hypothesis enters only where needed:
 
-* **The multiplicative group in arbitrary characteristic.** For `R = K[T, T⁻¹]` and `t = T` over a
-  field `K`, every Kummer cover `Spec K[T, T⁻¹][x]/(x ^ n - T)` with `n` invertible in `K` is an
-  integral domain (`TauCeti.isDomain_standardTameCover_laurentPolynomial_T`), hence categorically
-  connected (`isConnected_kummerCover_genericUnit`). When `K` is separably closed of exponential
-  characteristic `p`, all `p'`-roots of unity already lie in `K ⊂ K[T, T⁻¹]`, giving a surjective
-  continuous prime-to-`p` monodromy homomorphism
-  `multiplicativeGroupPrimeToPMonodromy K p : π₁^ét(𝔾_{m, K}, 1) →ₜ* PrimeToPTateModule p K`.
-* **Characteristic zero and `ℤ̂` coordinates.** When `K` is algebraically closed of characteristic
-  zero, Hurwitz's theorem on `ℙ¹_K` classifies every connected finite étale cover of `𝔾_{m, K}` as
-  a Kummer cover (`exists_iso_kummerCover_of_isConnected`, from
-  `TauCeti.exists_algEquiv_standardTameCover_of_etale`). Since every finite étale cover decomposes
-  into connected components, an automorphism trivial on all Kummer fibres is the identity, making
-  `multiplicativeGroupPrimeToPMonodromy K 1` an isomorphism of topological groups. Choosing a
-  compatible system `ζ = (ζ_n)_n` of primitive roots of unity further identifies
-  `π₁^ét(𝔾_{m, K}, 1)` with `ℤ̂` (`multiplicativeGroupAutFiberContinuousMulEquivZHat`); replacing
-  `ζ` by `ζ ^ᶻ u` for a unit `u ∈ ℤ̂ˣ` multiplies the forward parametrization by `u` and multiplies
-  coordinates by `u⁻¹` (see `TauCeti.RingTheory.RootsOfUnity.TateModule.BasisChange`), while leaving
-  the Tate-module isomorphism unchanged. Over `ℂ`, the standard system `ζ_n = exp(2πi / n)` makes
+* *The multiplicative group in arbitrary characteristic.* For $`R = K[T, T^{-1}]` and $`t = T` over
+  a field $`K`, every Kummer cover $`\operatorname{Spec} K[T, T^{-1}][x]/(x^n - T)` with $`n`
+  invertible in $`K` is an integral domain
+  ({name}`TauCeti.isDomain_standardTameCover_laurentPolynomial_T`), hence categorically connected
+  ({forward (full := TauCeti.FiniteEtaleScheme.isConnected_kummerCover_genericUnit)}`isConnected_kummerCover_genericUnit`).
+  When $`K` is separably closed of exponential characteristic $`p`, all $`p'`-roots of unity already
+  lie in $`K \subset K[T, T^{-1}]`, giving a surjective continuous prime-to-$`p` monodromy
+  homomorphism
+  $`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1) \to \operatorname{PrimeToPTateModule}(p, K)`
+  ({forward}`TauCeti.FiniteEtaleScheme.multiplicativeGroupPrimeToPMonodromy` applied to $`K` and
+  $`p`).
+* *Characteristic zero and $`\hat{\mathbb{Z}}` coordinates.* When $`K` is algebraically closed of
+  characteristic zero, Hurwitz's theorem on $`\mathbb{P}^1_K` classifies every connected finite
+  étale cover of $`\mathbb{G}_{m, K}` as a Kummer cover
+  ({forward (full := TauCeti.FiniteEtaleScheme.exists_iso_kummerCover_of_isConnected)}`exists_iso_kummerCover_of_isConnected`,
+  from {name}`TauCeti.exists_algEquiv_standardTameCover_of_etale`). Since every finite étale cover
+  decomposes into connected components, an automorphism trivial on all Kummer fibres is the
+  identity, making
+  {forward (full := TauCeti.FiniteEtaleScheme.multiplicativeGroupPrimeToPMonodromy)}`multiplicativeGroupPrimeToPMonodromy`
+  applied to $`K` and $`1` an isomorphism of topological groups. Choosing a compatible system
+  $`\zeta = (\zeta_n)_n` of primitive roots of unity further identifies
+  $`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1)` with $`\hat{\mathbb{Z}}`
+  ({forward (full := TauCeti.FiniteEtaleScheme.multiplicativeGroupAutFiberContinuousMulEquivZHat)}`multiplicativeGroupAutFiberContinuousMulEquivZHat`);
+  replacing $`\zeta` by $`\zeta^{u}` for a unit $`u \in \hat{\mathbb{Z}}^x` multiplies the forward
+  parametrization by $`u` and multiplies coordinates by $`u^{-1}` (see
+  {module}`TauCeti.RingTheory.RootsOfUnity.TateModule.BasisChange`), while leaving the Tate-module
+  isomorphism unchanged. Over $`\mathbb{C}`, the standard system $`\zeta_n = \exp(2\pi i / n)` makes
   this coordinate explicit.
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleScheme.multiplicativeGroupOnePoint K Ω`: the geometric point `1` of
-  `𝔾_{m, K} = Spec K[T, T⁻¹]` valued in `Ω`.
-* `TauCeti.FiniteEtaleScheme.multiplicativeGroupPowerCoverFiberEquiv`: the fibre over `1` of the
-  degree-`n` power cover of `𝔾_{m, K}` is `μ_n(Ω)`.
-* `TauCeti.FiniteEtaleScheme.multiplicativeGroupPrimeToPMonodromy`: the continuous prime-to-`p`
-  monodromy `π₁^ét(𝔾_{m, K}, 1) →ₜ* PrimeToPTateModule p K` for separably closed `K` of
-  exponential characteristic `p`.
-* `TauCeti.FiniteEtaleScheme.multiplicativeGroupAutFiberContinuousMulEquivTateModule`: the
-  canonical root-choice-free isomorphism `π₁^ét(𝔾_{m, K}, 1) ≃ₜ* PrimeToPTateModule 1 K` for
-  algebraically closed `K` of characteristic zero.
-* `TauCeti.FiniteEtaleScheme.multiplicativeGroupAutFiberContinuousMulEquivZHat`: the coordinate
-  isomorphism `π₁^ét(𝔾_{m, K}, 1) ≃ₜ* zHat` attached to a compatible system of primitive roots of
-  unity, and `complexMultiplicativeGroupAutFiberContinuousMulEquivZHat` over `ℂ`.
+* {forward}`TauCeti.FiniteEtaleScheme.multiplicativeGroupOnePoint` applied to $`K` and $`Ω`: the
+  geometric point $`1` of $`\mathbb{G}_{m, K} = \operatorname{Spec} K[T, T^{-1}]` valued in
+  $`\Omega`.
+* {forward}`TauCeti.FiniteEtaleScheme.multiplicativeGroupPowerCoverFiberEquiv`: the fibre over $`1`
+  of the degree-$`n` power cover of $`\mathbb{G}_{m, K}` is $`\mu_n(\Omega)`.
+* {forward}`TauCeti.FiniteEtaleScheme.multiplicativeGroupPrimeToPMonodromy`: the continuous
+  prime-to-$`p` monodromy from $`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1)` to
+  $`\operatorname{PrimeToPTateModule}(p, K)` for separably closed $`K` of exponential characteristic
+  $`p`.
+* {forward}`TauCeti.FiniteEtaleScheme.multiplicativeGroupAutFiberContinuousMulEquivTateModule`: the
+  canonical root-choice-free isomorphism
+  $`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1) \simeq_{t*} \operatorname{PrimeToPTateModule}(1, K)` for
+  algebraically closed $`K` of characteristic zero.
+* {forward}`TauCeti.FiniteEtaleScheme.multiplicativeGroupAutFiberContinuousMulEquivZHat`: the
+  coordinate isomorphism $`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1) \simeq_{t*} \operatorname{zHat}`
+  attached to a compatible system of primitive roots of unity, and
+  {forward (full := TauCeti.FiniteEtaleScheme.complexMultiplicativeGroupAutFiberContinuousMulEquivZHat)}`complexMultiplicativeGroupAutFiberContinuousMulEquivZHat`
+  over $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.card_multiplicativeGroupPowerCoverFiber`: the fibre over `1` of a
-  degree-`n` power cover of `𝔾_{m, K}` has cardinality `n`.
-* `TauCeti.FiniteEtaleScheme.multiplicativeGroupPrimeToPMonodromy_surjective`: surjectivity of the
-  prime-to-`p` monodromy of `𝔾_{m, K}` over any separably closed field.
-* `TauCeti.FiniteEtaleScheme.exists_iso_kummerCover_of_isConnected`: every connected finite étale
-  cover of `𝔾_{m, K}` over an algebraically closed field of characteristic zero is isomorphic to a
-  Kummer power cover.
-* `TauCeti.FiniteEtaleScheme.multiplicativeGroupAutFiberContinuousMulEquivZHat_symm_zpowHat`,
-  `TauCeti.FiniteEtaleScheme.ofMul_multiplicativeGroupAutFiberContinuousMulEquivZHat_zpowHat`, and
-  `TauCeti.FiniteEtaleScheme.toZMod_ofMul_multiplicativeGroupAutFiberContinuousMulEquivZHat_zpowHat`
-  show that replacing `ζ` by `ζ ^ᶻ u` composes the parametrization with multiplication by `u`,
-  composes the coordinate map with multiplication by `u⁻¹`, and reduces the generator's coordinate
-  modulo `n` to `(u mod n)⁻¹`.
+* {forward}`TauCeti.FiniteEtaleScheme.card_multiplicativeGroupPowerCoverFiber`: the fibre over $`1`
+  of a degree-$`n` power cover of $`\mathbb{G}_{m, K}` has cardinality $`n`.
+* {forward}`TauCeti.FiniteEtaleScheme.multiplicativeGroupPrimeToPMonodromy_surjective`: surjectivity
+  of the prime-to-$`p` monodromy of $`\mathbb{G}_{m, K}` over any separably closed field.
+* {forward}`TauCeti.FiniteEtaleScheme.exists_iso_kummerCover_of_isConnected`: every connected finite
+  étale cover of $`\mathbb{G}_{m, K}` over an algebraically closed field of characteristic zero is
+  isomorphic to a Kummer power cover.
+* {forward}`TauCeti.FiniteEtaleScheme.multiplicativeGroupAutFiberContinuousMulEquivZHat_symm_zpowHat`,
+  {forward}`TauCeti.FiniteEtaleScheme.ofMul_multiplicativeGroupAutFiberContinuousMulEquivZHat_zpowHat`,
+  and
+  {forward}`TauCeti.FiniteEtaleScheme.toZMod_ofMul_multiplicativeGroupAutFiberContinuousMulEquivZHat_zpowHat`
+  show that replacing $`\zeta` by $`\zeta^{u}` composes the parametrization with multiplication by
+  $`u`, composes the coordinate map with multiplication by $`u^{-1}`, and reduces the generator's
+  coordinate modulo $`n` to $`(u \bmod n)^{-1}`.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental (SGA 1)*, Exposé XIII, §2 and
+* A. Grothendieck, _Revêtements étales et groupe fondamental (SGA 1)_, Exposé XIII, §2 and
   Corollaire 2.12.
-* T. Szamuely, *Galois Groups and Fundamental Groups*, Example 4.6.12 (2).
+* T. Szamuely, _Galois Groups and Fundamental Groups_, Example 4.6.12 (2).
 -/
 
 public section
@@ -101,7 +125,7 @@ universe u
 
 namespace TauCeti.FiniteEtaleScheme
 
-/-! ### The multiplicative group `𝔾_{m, K}` -/
+/-! ### The multiplicative group $`\mathbb{G}_{m, K}` -/
 
 section MultiplicativeGroup
 
@@ -111,19 +135,21 @@ section CommRing
 
 variable [CommRing K]
 
-/-- **The base point `1` of `𝔾_{m, K} = Spec K[T, T⁻¹]`** valued in a `K`-algebra `Ω`, induced by
-evaluating Laurent polynomials at `1 ∈ Ωˣ`. -/
+/-- *The base point $`1` of $`\mathbb{G}_{m, K} = \operatorname{Spec} K[T, T^{-1}]`* valued in a
+{lean}`K`-algebra {lean}`Ω`, induced by evaluating Laurent polynomials at $`1 \in \Omega^x`. -/
 noncomputable def multiplicativeGroupOnePoint (Ω : Type u) [CommRing Ω] [Algebra K Ω] :
     Spec (.of Ω) ⟶ Spec (.of K[T;T⁻¹]) :=
   Spec.map (CommRingCat.ofHom (laurentEval (R := K) (1 : Ωˣ)).toRingHom)
 
-/-- `multiplicativeGroupOnePoint K Ω` is `Spec` of evaluation of Laurent polynomials at `1`. -/
+/-- {lean}`multiplicativeGroupOnePoint K Ω` is {name}`Spec` of evaluation of Laurent polynomials at
+$`1`. -/
 theorem multiplicativeGroupOnePoint_def (Ω : Type u) [CommRing Ω] [Algebra K Ω] :
     multiplicativeGroupOnePoint K Ω =
       Spec.map (CommRingCat.ofHom (laurentEval (R := K) (1 : Ωˣ)).toRingHom) :=
   (rfl)
 
-/-- **The fibre over `1` of the degree-`n` power cover of `𝔾_{m, K}` is `μ_n(Ω)`.** -/
+/-- *The fibre over $`1` of the degree-{lean}`n` power cover of $`\mathbb{G}_{m, K}` is
+$`\mu_n(\Omega)`.* -/
 noncomputable def multiplicativeGroupPowerCoverFiberEquiv (Ω : Type u) [Field Ω] [IsSepClosed Ω]
     [Algebra K Ω] (n : ℕ) (hn : IsUnit (n : (CommRingCat.of K[T;T⁻¹]))) :
     (fiber (multiplicativeGroupOnePoint K Ω)).obj
@@ -133,8 +159,8 @@ noncomputable def multiplicativeGroupPowerCoverFiberEquiv (Ω : Type u) [Field �
   kummerCoverFiberEquivRootsOfUnity (R := .of K[T;T⁻¹]) (LaurentPolynomial.genericUnit K) Ω n hn
     (laurentEval_genericUnit (R := K) (1 : Ωˣ))
 
-/-- On the fibres `μ_n(Ω)` over `1` of the power covers of `𝔾_{m, K}`, the map from degree `m` to
-degree `n ∣ m` is the power map `ζ ↦ ζ ^ (m / n)`. -/
+/-- On the fibres $`\mu_n(\Omega)` over $`1` of the power covers of $`\mathbb{G}_{m, K}`, the map
+from degree {lean}`m` to degree $`n \mid m` is the power map $`\zeta \mapsto \zeta^{m / n}`. -/
 @[simp]
 theorem multiplicativeGroupPowerCoverFiberEquiv_map_kummerCoverMap (Ω : Type u) [Field Ω]
     [IsSepClosed Ω] [Algebra K Ω] {n m : ℕ}
@@ -151,8 +177,9 @@ theorem multiplicativeGroupPowerCoverFiberEquiv_map_kummerCoverMap (Ω : Type u)
   kummerCoverFiberEquivRootsOfUnity_map_kummerCoverMap (R := .of K[T;T⁻¹])
     (LaurentPolynomial.genericUnit K) hn hm (laurentEval_genericUnit (R := K) (1 : Ωˣ)) hd y
 
-/-- On the fibre `μ_n(Ω)` over `1` of the degree-`n` power cover of `𝔾_{m, K}`, the deck
-transformation of `ζ : rootsOfUnity n K[T;T⁻¹]` multiplies by its evaluation at `1`. -/
+/-- On the fibre $`\mu_n(\Omega)` over $`1` of the degree-{lean}`n` power cover of
+$`\mathbb{G}_{m, K}`, the deck transformation of {lean}`ζ : rootsOfUnity n K[T;T⁻¹]` multiplies by
+its evaluation at $`1`. -/
 @[simp]
 theorem multiplicativeGroupPowerCoverFiberEquiv_map_kummerCoverDeck (Ω : Type u) [Field Ω]
     [IsSepClosed Ω] [Algebra K Ω] (n : ℕ) (hn : IsUnit (n : (CommRingCat.of K[T;T⁻¹])))
@@ -168,8 +195,9 @@ theorem multiplicativeGroupPowerCoverFiberEquiv_map_kummerCoverDeck (Ω : Type u
   kummerCoverFiberEquivRootsOfUnity_map_kummerCoverDeck (R := .of K[T;T⁻¹])
     (LaurentPolynomial.genericUnit K) hn (laurentEval_genericUnit (R := K) (1 : Ωˣ)) ζ y
 
-/-- Over a separably closed `K`-algebra `Ω`, the geometric fibre over `1` of the degree-`n` power
-cover of `𝔾_{m, K}` has cardinality `n` whenever `n` is invertible in `K[T, T⁻¹]`. -/
+/-- Over a separably closed {lean}`K`-algebra {lean}`Ω`, the geometric fibre over $`1` of the
+degree-{lean}`n` power cover of $`\mathbb{G}_{m, K}` has cardinality {lean}`n` whenever {lean}`n` is
+invertible in $`K[T, T^{-1}]`. -/
 theorem card_multiplicativeGroupPowerCoverFiber (Ω : Type u) [Field Ω] [IsSepClosed Ω]
     [Algebra K Ω] (n : ℕ) (hn : IsUnit (n : (CommRingCat.of K[T;T⁻¹]))) :
     Nat.card ((fiber (multiplicativeGroupOnePoint K Ω)).obj
@@ -181,10 +209,11 @@ end CommRing
 
 variable [Field K]
 
-/-- **Connectedness of Kummer covers of `𝔾_{m, K}`.** For any field `K` and any `n` invertible in
-`K[T, T⁻¹]`, the power cover `Spec K[T, T⁻¹][x]/(x ^ n - T) ⟶ 𝔾_{m, K}` is a connected object of
-`FiniteEtaleScheme (Spec K[T, T⁻¹])`: its coordinate algebra is an integral domain
-(`TauCeti.isDomain_standardTameCover_laurentPolynomial_T`). -/
+/-- *Connectedness of Kummer covers of $`\mathbb{G}_{m, K}`.* For any field {lean}`K` and any
+{lean}`n` invertible in $`K[T, T^{-1}]`, the power cover
+$`\operatorname{Spec} K[T, T^{-1}][x]/(x^n - T) \longrightarrow \mathbb{G}_{m, K}` is a connected
+object of {lean}`FiniteEtaleScheme (Spec (CommRingCat.of K[T;T⁻¹]))`: its coordinate algebra is an
+integral domain ({name}`TauCeti.isDomain_standardTameCover_laurentPolynomial_T`). -/
 instance isConnected_kummerCover_genericUnit {n : ℕ}
     (hn : IsUnit (n : (CommRingCat.of K[T;T⁻¹]))) :
     PreGaloisCategory.IsConnected
@@ -203,10 +232,10 @@ section SepClosed
 
 variable [IsSepClosed K]
 
-/-- **The prime-to-`p` Tate monodromy of `𝔾_{m, K}`** over a separably closed field `K` of
-exponential characteristic `p`: the continuous homomorphism
-`π₁^ét(𝔾_{m, K}, 1) →ₜ* PrimeToPTateModule p K` sending `σ` to its eigenvalues on the Kummer power
-covers of prime-to-`p` degree. -/
+/-- *The prime-to-{lean}`p` Tate monodromy of $`\mathbb{G}_{m, K}`* over a separably closed field
+{lean}`K` of exponential characteristic {lean}`p`: the continuous homomorphism from
+$`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1)` to $`\operatorname{PrimeToPTateModule}(p, K)` sending
+$`\sigma` to its eigenvalues on the Kummer power covers of prime-to-{lean}`p` degree. -/
 noncomputable def multiplicativeGroupPrimeToPMonodromy (p : ℕ) [ExpChar K p] :
     Aut (fiber (multiplicativeGroupOnePoint K K)) →ₜ* PrimeToPTateModule p K :=
   letI : Algebra K[T;T⁻¹] K := (laurentEval (R := K) (1 : Kˣ)).toRingHom.toAlgebra
@@ -214,8 +243,8 @@ noncomputable def multiplicativeGroupPrimeToPMonodromy (p : ℕ) [ExpChar K p] :
     (fun m ↦ LaurentPolynomial.isUnit_natCast_of_coprime m.property.1 m.property.2)
     fun m ↦ restrictRootsOfUnity_laurentEval_surjective (1 : Kˣ) m
 
-/-- The level-`m` component of `multiplicativeGroupPrimeToPMonodromy K p σ` is the image of the
-base point `1 ∈ μ_m(K)` under `σ`. -/
+/-- The level-{lean}`m` component of {lean}`multiplicativeGroupPrimeToPMonodromy K p σ` is the image
+of the base point $`1 \in \mu_m(K)` under {lean}`σ`. -/
 theorem proj_multiplicativeGroupPrimeToPMonodromy (p : ℕ) [ExpChar K p]
     (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p})
     (hn : IsUnit ((m : ℕ) : (CommRingCat.of K[T;T⁻¹])))
@@ -231,9 +260,10 @@ theorem proj_multiplicativeGroupPrimeToPMonodromy (p : ℕ) [ExpChar K p]
       (laurentEval_genericUnit (R := K) (1 : Kˣ))
       (restrictRootsOfUnity_laurentEval_surjective (1 : Kˣ) m) σ)
 
-/-- On the degree-`m` power cover of `𝔾_{m, K}`, an automorphism `σ ∈ π₁^ét(𝔾_{m, K}, 1)` multiplies
-points of the fibre `μ_m(K)` over `1` by the level-`m` projection of
-`multiplicativeGroupPrimeToPMonodromy K p σ`. -/
+/-- On the degree-{lean}`m` power cover of $`\mathbb{G}_{m, K}`, an automorphism
+$`\sigma \in \pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1)` multiplies points of the fibre $`\mu_m(K)`
+over $`1` by the level-{lean}`m` projection of {lean}`multiplicativeGroupPrimeToPMonodromy K p σ`.
+-/
 theorem multiplicativeGroupPowerCoverFiberEquiv_smul (p : ℕ) [ExpChar K p]
     (m : {m : ℕ // m ≠ 0 ∧ m.Coprime p})
     (hn : IsUnit ((m : ℕ) : (CommRingCat.of K[T;T⁻¹])))
@@ -253,8 +283,8 @@ theorem multiplicativeGroupPowerCoverFiberEquiv_smul (p : ℕ) [ExpChar K p]
       (fun m ↦ LaurentPolynomial.isUnit_natCast_of_coprime m.property.1 m.property.2)
       (fun m ↦ restrictRootsOfUnity_laurentEval_surjective (1 : Kˣ) m) m σ).symm
 
-/-- **Surjectivity of the prime-to-`p` monodromy of `𝔾_{m, K}`** over any separably closed field `K`
-of exponential characteristic `p`. -/
+/-- *Surjectivity of the prime-to-{lean}`p` monodromy of $`\mathbb{G}_{m, K}`* over any separably
+closed field {lean}`K` of exponential characteristic {lean}`p`. -/
 theorem multiplicativeGroupPrimeToPMonodromy_surjective (p : ℕ) [ExpChar K p] :
     Function.Surjective (multiplicativeGroupPrimeToPMonodromy K p) := by
   let _ : Algebra K[T;T⁻¹] K := (laurentEval (R := K) (1 : Kˣ)).toRingHom.toAlgebra
@@ -271,9 +301,10 @@ section AlgClosedCharZero
 
 variable [IsAlgClosed K] [CharZero K]
 
-/-- **Geometric classification of connected finite étale covers of `𝔾_{m, K}`.** Over an
-algebraically closed field `K` of characteristic zero, every connected finite étale scheme over
-`𝔾_{m, K} = Spec K[T, T⁻¹]` is isomorphic to the degree-`n` Kummer power cover for some `n ≠ 0`. -/
+/-- *Geometric classification of connected finite étale covers of $`\mathbb{G}_{m, K}`.* Over an
+algebraically closed field {lean}`K` of characteristic zero, every connected finite étale scheme
+over $`\mathbb{G}_{m, K} = \operatorname{Spec} K[T, T^{-1}]` is isomorphic to the degree-$`n` Kummer
+power cover for some $`n \ne 0`. -/
 theorem exists_iso_kummerCover_of_isConnected
     (X : FiniteEtaleScheme (Spec (.of K[T;T⁻¹]))) [PreGaloisCategory.IsConnected X] :
     ∃ (n : ℕ) (_ : n ≠ 0) (hn : IsUnit (n : (CommRingCat.of K[T;T⁻¹]))),
@@ -295,10 +326,11 @@ theorem exists_iso_kummerCover_of_isConnected
     CommAlgCat.FiniteEtale.isoMk φ'
   exact ⟨n, hn₀, hn, ⟨e.symm ≪≫ (spec (.of K[T;T⁻¹])).mapIso isoAlg.op⟩⟩
 
-/-- Over an algebraically closed field `K` of characteristic zero, the Tate monodromy homomorphism
-`π₁^ét(𝔾_{m, K}, 1) →ₜ* PrimeToPTateModule 1 K` is injective: every connected finite étale cover is
-isomorphic to a Kummer cover, and every finite étale cover is covered by its connected
-components. -/
+/-- Over an algebraically closed field {lean}`K` of characteristic zero, the Tate monodromy
+homomorphism from $`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1)` to
+$`\operatorname{PrimeToPTateModule}(1, K)` is injective: every connected finite étale cover is
+isomorphic to a Kummer cover, and every finite étale cover is covered by its connected components.
+-/
 theorem multiplicativeGroupPrimeToPMonodromy_injective :
     Function.Injective (multiplicativeGroupPrimeToPMonodromy K 1) := by
   rw [injective_iff_map_eq_one]
@@ -328,10 +360,11 @@ theorem multiplicativeGroupPrimeToPMonodromy_injective :
   rw [← PreGaloisCategory.mulAction_def, PreGaloisCategory.mulAction_naturality, hconn Y y]
   simp
 
-/-- **The étale fundamental group of `𝔾_{m, K}` is its Tate module `lim_n μ_n(K)`.** Over an
-algebraically closed field `K` of characteristic zero, `multiplicativeGroupPrimeToPMonodromy K 1` is
-a canonical, root-choice-free isomorphism of topological groups
-`π₁^ét(𝔾_{m, K}, 1) ≃ₜ* PrimeToPTateModule 1 K`. -/
+/-- *The étale fundamental group of $`\mathbb{G}_{m, K}` is its Tate module $`\lim_n \mu_n(K)`.*
+Over an algebraically closed field {lean}`K` of characteristic zero,
+{lean}`multiplicativeGroupPrimeToPMonodromy K 1` is a canonical, root-choice-free isomorphism of
+topological groups
+$`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1) \simeq_{t*} \operatorname{PrimeToPTateModule}(1, K)`. -/
 noncomputable def multiplicativeGroupAutFiberContinuousMulEquivTateModule :
     Aut (fiber (multiplicativeGroupOnePoint K K)) ≃ₜ* PrimeToPTateModule 1 K :=
   let e : Aut (fiber (multiplicativeGroupOnePoint K K)) ≃* PrimeToPTateModule 1 K :=
@@ -344,8 +377,8 @@ noncomputable def multiplicativeGroupAutFiberContinuousMulEquivTateModule :
       (multiplicativeGroupPrimeToPMonodromy K 1).continuous.continuous_symm_of_equiv_compact_to_t2
         (f := e.toEquiv) }
 
-/-- `multiplicativeGroupAutFiberContinuousMulEquivTateModule` agrees with
-`multiplicativeGroupPrimeToPMonodromy K 1`. -/
+/-- {name}`multiplicativeGroupAutFiberContinuousMulEquivTateModule` agrees with
+{lean}`multiplicativeGroupPrimeToPMonodromy K 1`. -/
 @[simp]
 theorem multiplicativeGroupAutFiberContinuousMulEquivTateModule_apply
     (σ : Aut (fiber (multiplicativeGroupOnePoint K K))) :
@@ -353,10 +386,10 @@ theorem multiplicativeGroupAutFiberContinuousMulEquivTateModule_apply
       multiplicativeGroupPrimeToPMonodromy K 1 σ :=
   (rfl)
 
-/-- **The `ℤ̂`-coordinate isomorphism of `π₁^ét(𝔾_{m, K}, 1)`** attached to a compatible system
-`ζ = (ζ_n)_n` of primitive roots of unity in `K`. Unlike
-`multiplicativeGroupAutFiberContinuousMulEquivTateModule`, this isomorphism depends on the choice of
-`ζ`. -/
+/-- *The $`\hat{\mathbb{Z}}`-coordinate isomorphism of $`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1)`*
+attached to a compatible system $`\zeta = (\zeta_n)_n` of primitive roots of unity in {lean}`K`.
+Unlike {name}`multiplicativeGroupAutFiberContinuousMulEquivTateModule`, this isomorphism depends on
+the choice of {lean}`ζ`. -/
 noncomputable def multiplicativeGroupAutFiberContinuousMulEquivZHat
     (ζ : PrimeToPTateModule 1 K)
     (hζ : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1},
@@ -365,8 +398,9 @@ noncomputable def multiplicativeGroupAutFiberContinuousMulEquivZHat
   (multiplicativeGroupAutFiberContinuousMulEquivTateModule K).trans
     (PrimeToPTateModule.continuousMulEquivZHat ζ hζ)
 
-/-- Evaluating `multiplicativeGroupAutFiberContinuousMulEquivZHat` applies
-`PrimeToPTateModule.continuousMulEquivZHat` to `multiplicativeGroupPrimeToPMonodromy K 1`. -/
+/-- Evaluating {name}`multiplicativeGroupAutFiberContinuousMulEquivZHat` applies
+{name}`PrimeToPTateModule.continuousMulEquivZHat` to
+{lean}`multiplicativeGroupPrimeToPMonodromy K 1`. -/
 @[simp]
 theorem multiplicativeGroupAutFiberContinuousMulEquivZHat_apply
     (ζ : PrimeToPTateModule 1 K)
@@ -378,8 +412,9 @@ theorem multiplicativeGroupAutFiberContinuousMulEquivZHat_apply
         (multiplicativeGroupPrimeToPMonodromy K 1 σ) :=
   (rfl)
 
-/-- The inverse of `multiplicativeGroupAutFiberContinuousMulEquivZHat` sends `a ∈ ℤ̂` to the
-automorphism corresponding to `zHat.lift ζ a` under the Tate-module isomorphism. -/
+/-- The inverse of {name}`multiplicativeGroupAutFiberContinuousMulEquivZHat` sends
+$`a \in \hat{\mathbb{Z}}` to the automorphism corresponding to {lean}`zHat.lift ζ a` under the
+Tate-module isomorphism. -/
 @[simp]
 theorem multiplicativeGroupAutFiberContinuousMulEquivZHat_symm_apply
     (ζ : PrimeToPTateModule 1 K)
@@ -392,8 +427,8 @@ theorem multiplicativeGroupAutFiberContinuousMulEquivZHat_symm_apply
     (PrimeToPTateModule.continuousMulEquivZHat_symm_apply hζ a)
 
 /-- Composing the coordinate isomorphism with the inverse parametrization recovers the intrinsic,
-root-choice-free Tate-module isomorphism regardless of which compatible primitive family `ζ` was
-chosen. -/
+root-choice-free Tate-module isomorphism regardless of which compatible primitive family {lean}`ζ`
+was chosen. -/
 @[simp]
 theorem multiplicativeGroupAutFiberContinuousMulEquivZHat_trans_symm
     (ζ : PrimeToPTateModule 1 K)
@@ -405,9 +440,11 @@ theorem multiplicativeGroupAutFiberContinuousMulEquivZHat_trans_symm
   ext σ
   simp
 
-/-- **Action of `ℤ̂` on the finite Kummer fibres through `ℤ̂ → ℤ/nℤ`.** Once a compatible primitive
-family `ζ = (ζ_n)_n` is fixed, the automorphism parametrized by `a ∈ ℤ̂` multiplies points of the
-degree-`n` power fibre `μ_n(K)` over `1` by `ζ_n ^ (a mod n)`. -/
+/-- *Action of $`\hat{\mathbb{Z}}` on the finite Kummer fibres through
+$`\hat{\mathbb{Z}} \to \mathbb{Z}/n\mathbb{Z}`.* Once a compatible primitive family
+$`\zeta = (\zeta_n)_n` is fixed, the automorphism parametrized by $`a \in \hat{\mathbb{Z}}`
+multiplies points of the degree-{lean}`n` power fibre $`\mu_n(K)` over $`1` by
+$`\zeta_n^{(a \bmod n)}`. -/
 theorem multiplicativeGroupPowerCoverFiberEquiv_symm_zHat_smul
     (ζ : PrimeToPTateModule 1 K)
     (hζ : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1},
@@ -445,8 +482,10 @@ open Additive
 
 variable (K : Type u) [Field K] [IsAlgClosed K] [CharZero K]
 
-/-- **Basis change for the parametrization `ℤ̂ ≃ₜ* π₁^ét(𝔾_{m, K}, 1)`.** Replacing `ζ` by `ζ ^ᶻ u`
-(`u ∈ ℤ̂ˣ`) precomposes the parametrization with multiplication by `u`. -/
+/-- *Basis change for the parametrization
+$`\hat{\mathbb{Z}} \simeq_{t*} \pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1)`.* Replacing {lean}`ζ` by
+{lean}`ζ ^ᶻ u` ($`u \in \hat{\mathbb{Z}}^x`) precomposes the parametrization with multiplication by
+{lean}`u`. -/
 theorem multiplicativeGroupAutFiberContinuousMulEquivZHat_symm_zpowHat
     (ζ : PrimeToPTateModule 1 K)
     (hζ : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1},
@@ -463,8 +502,10 @@ theorem multiplicativeGroupAutFiberContinuousMulEquivZHat_symm_zpowHat
     ← PrimeToPTateModule.continuousMulEquivZHat_symm_apply hζ,
     PrimeToPTateModule.continuousMulEquivZHat_zpowHat_symm_apply hζ u a]
 
-/-- **Basis change for the coordinate map `π₁^ét(𝔾_{m, K}, 1) ≃ₜ* ℤ̂`.** Replacing `ζ` by `ζ ^ᶻ u`
-(`u ∈ ℤ̂ˣ`) multiplies the `ℤ̂`-coordinate of every `σ ∈ π₁^ét(𝔾_{m, K}, 1)` by `u⁻¹`. -/
+/-- *Basis change for the coordinate map
+$`\pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1) \simeq_{t*} \hat{\mathbb{Z}}`.* Replacing {lean}`ζ` by
+{lean}`ζ ^ᶻ u` ($`u \in \hat{\mathbb{Z}}^x`) multiplies the $`\hat{\mathbb{Z}}`-coordinate of every
+$`\sigma \in \pi_1^{\text{ét}}(\mathbb{G}_{m, K}, 1)` by $`u^{-1}`. -/
 theorem ofMul_multiplicativeGroupAutFiberContinuousMulEquivZHat_zpowHat
     (ζ : PrimeToPTateModule 1 K)
     (hζ : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1},
@@ -479,10 +520,10 @@ theorem ofMul_multiplicativeGroupAutFiberContinuousMulEquivZHat_zpowHat
     multiplicativeGroupAutFiberContinuousMulEquivZHat_apply,
     PrimeToPTateModule.ofMul_continuousMulEquivZHat_zpowHat_apply hζ u]
 
-/-- **Mod-`n` coordinate of the generator in a rescaled basis.** For every `n : ℕ+` and
-`u ∈ (Additive zHat)ˣ`, the generator
-`γ = (multiplicativeGroupAutFiberContinuousMulEquivTateModule K).symm ζ` has residue `(u mod n)⁻¹`
-modulo `n` in the rescaled `(ζ ^ᶻ u)`-basis. -/
+/-- *Mod-{lean}`n` coordinate of the generator in a rescaled basis.* For every $`n : \mathbb{N}+`
+and {lean}`(u : (Additive zHat)ˣ)`, the generator $`\gamma =`
+{lean}`(multiplicativeGroupAutFiberContinuousMulEquivTateModule K).symm ζ` has residue
+$`(u \bmod n)^{-1}` modulo {lean}`n` in the rescaled {lean}`(ζ ^ᶻ u)`-basis. -/
 theorem toZMod_ofMul_multiplicativeGroupAutFiberContinuousMulEquivZHat_zpowHat
     (ζ : PrimeToPTateModule 1 K)
     (hζ : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime 1},
@@ -530,16 +571,18 @@ example (ζ : PrimeToPTateModule 1 K)
     ContinuousMulEquiv.apply_symm_apply, PrimeToPTateModule.continuousMulEquivZHat_self,
     zHat.ofMul_gen]
 
-/-- **The étale fundamental group of `𝔾_{m, ℂ}` at `1` is `ℤ̂`** via the standard compatible system
-of complex primitive roots of unity `ζ_n = exp(2πi / n)` (`PrimeToPTateModule.complexExp 1`). -/
+/-- *The étale fundamental group of $`\mathbb{G}_{m, \mathbb{C}}` at $`1` is $`\hat{\mathbb{Z}}`*
+via the standard compatible system of complex primitive roots of unity $`\zeta_n = \exp(2\pi i / n)`
+({lean}`PrimeToPTateModule.complexExp 1`). -/
 noncomputable def complexMultiplicativeGroupAutFiberContinuousMulEquivZHat :
     Aut (fiber (multiplicativeGroupOnePoint ℂ ℂ)) ≃ₜ* zHat.{0} :=
   multiplicativeGroupAutFiberContinuousMulEquivZHat ℂ
     (PrimeToPTateModule.complexExp 1)
     (PrimeToPTateModule.isPrimitiveRoot_proj_complexExp 1)
 
-/-- `complexMultiplicativeGroupAutFiberContinuousMulEquivZHat` specializes
-`multiplicativeGroupAutFiberContinuousMulEquivZHat` to `PrimeToPTateModule.complexExp 1`. -/
+/-- {name}`complexMultiplicativeGroupAutFiberContinuousMulEquivZHat` specializes
+{name}`multiplicativeGroupAutFiberContinuousMulEquivZHat` to
+{lean}`PrimeToPTateModule.complexExp 1`. -/
 theorem complexMultiplicativeGroupAutFiberContinuousMulEquivZHat_def :
     complexMultiplicativeGroupAutFiberContinuousMulEquivZHat =
       multiplicativeGroupAutFiberContinuousMulEquivZHat ℂ
@@ -547,9 +590,10 @@ theorem complexMultiplicativeGroupAutFiberContinuousMulEquivZHat_def :
         (PrimeToPTateModule.isPrimitiveRoot_proj_complexExp 1) :=
   (rfl)
 
-/-- Over `ℂ`, under `complexMultiplicativeGroupAutFiberContinuousMulEquivZHat`, an element `a ∈ ℤ̂`
-acts on the fibre `μ_n(ℂ)` over `1` of the degree-`n` power cover of `𝔾_{m, ℂ}` through the
-reduction `ℤ̂ → ℤ/nℤ`, multiplying by `exp(2πi / n) ^ (a mod n)`. -/
+/-- Over $`\mathbb{C}`, under {name}`complexMultiplicativeGroupAutFiberContinuousMulEquivZHat`, an
+element $`a \in \hat{\mathbb{Z}}` acts on the fibre $`\mu_n(\mathbb{C})` over $`1` of the
+degree-{lean}`n` power cover of $`\mathbb{G}_{m, \mathbb{C}}` through the reduction
+$`\hat{\mathbb{Z}} \to \mathbb{Z}/n\mathbb{Z}`, multiplying by $`\exp(2\pi i / n)^{(a \bmod n)}`. -/
 theorem complexMultiplicativeGroupPowerCoverFiberEquiv_symm_zHat_smul
     (n : ℕ+) (hn : IsUnit ((n : ℕ) : (CommRingCat.of ℂ[T;T⁻¹])))
     (a : zHat.{0})

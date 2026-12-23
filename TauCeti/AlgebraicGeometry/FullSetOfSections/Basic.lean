@@ -14,67 +14,80 @@ import TauCeti.AlgebraicGeometry.Morphisms.Affine.BaseChange
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Rank
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full sets of sections of a finite locally free scheme
 
-Let `g : Z ⟶ S` be finite locally free and let `s₁, …, s_r` be sections of `g`. Following
-Katz–Mazur §1.8, they form a **full set of sections** when, after every base change `T ⟶ S`, the
-norm of every function `f` on `Z_T` is the product of its values at the base-changed sections:
+Let $`g : Z \longrightarrow S` be finite locally free and let $`s_1, \ldots, s_r` be sections of
+$`g`. Following Katz–Mazur §1.8, they form a *full set of sections* when, after every base change
+$`T \longrightarrow S`, the norm of every function $`f` on $`Z_T` is the product of its values at
+the base-changed sections:
 
-  `Norm_{Z_T/T}(f) = ∏ i, s_{i,T}^*(f)`.
+  $`\operatorname{Norm}_{Z_T/T}(f) = \prod_i s_{i,T}^*(f)`.
 
-Over an affine open `U` of `S`, the sections `Γ(Z, g⁻¹ U)` form a finite projective
-`Γ(S, U)`-algebra, and the sections `sᵢ` give `Γ(S, U)`-algebra maps
-`sᵢ^* : Γ(Z, g⁻¹ U) → Γ(S, U)` (`sectionAlgHom`). The definition `IsFullSetOfSections` asks that
-these form a full set of sections of the algebra in the sense of `TauCeti.IsFullSetOfSections`,
-which quantifies over all base changes `Γ(S, U) → R`; since every scheme over `S` is covered by
-affine schemes over affine opens of `S`, this is the condition after every base change, and
-`IsFullSetOfSections.pullback` proves that it holds after base change along any `T ⟶ S`.
+Over an affine open $`U` of $`S`, the sections $`\Gamma(Z, g^{-1} U)` form a finite projective
+$`\Gamma(S, U)`-algebra, and the sections $`s_i` give $`\Gamma(S, U)`-algebra maps
+$`s_i^* : \Gamma(Z, g^{-1} U) \to \Gamma(S, U)`
+({forward_lean (ns := TauCeti.AlgebraicGeometry.IsFullSetOfSections)}`sectionAlgHom`). The
+definition {forward (full := TauCeti.AlgebraicGeometry.IsFullSetOfSections)}`IsFullSetOfSections`
+asks that these form a full set of sections of the algebra in the sense of
+{name}`TauCeti.IsFullSetOfSections`, which quantifies over all base changes $`\Gamma(S, U) \to R`;
+since every scheme over $`S` is covered by affine schemes over affine opens of $`S`, this is the
+condition after every base change, and
+{forward (full := TauCeti.AlgebraicGeometry.IsFullSetOfSections.pullback)}`IsFullSetOfSections.pullback`
+proves that it holds after base change along any $`T \longrightarrow S`.
 
-The **full-set locus** (Katz–Mazur 1.9.1) is the closed subscheme of `S` cut out by the norm
-identities: the ideal sheaf `fullSetLocus g s hs`, whose ideal over an affine open `U` is the
-ideal `TauCeti.fullSetLocusIdeal` of the coefficients of the norm identity for a generic function
-on `Z` over `U`. A morphism `T ⟶ S` factors through it exactly when the base-changed sections are a
-full set of sections of `Z_T` over `T` (`fullSetLocus_le_ker_iff`).
+The *full-set locus* (Katz–Mazur 1.9.1) is the closed subscheme of $`S` cut out by the norm
+identities: the ideal sheaf {forward}`TauCeti.AlgebraicGeometry.fullSetLocus` applied to $`g`, $`s`
+and $`hs`, whose ideal over an affine open $`U` is the ideal {name}`TauCeti.fullSetLocusIdeal` of
+the coefficients of the norm identity for a generic function on $`Z` over $`U`. A morphism
+$`T \longrightarrow S` factors through it exactly when the base-changed sections are a full set of
+sections of $`Z_T` over $`T`
+({forward (full := TauCeti.AlgebraicGeometry.fullSetLocus_le_ker_iff)}`fullSetLocus_le_ker_iff`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.IsFullSetOfSections g s hs`: the sections `s` of `g` form a full set
-  of sections.
-* `TauCeti.AlgebraicGeometry.fullSetLocus g s hs`: the ideal sheaf on `S` of the full-set locus.
+* {forward}`TauCeti.AlgebraicGeometry.IsFullSetOfSections` applied to $`g`, $`s` and $`hs`: the
+  sections $`s` of $`g` form a full set of sections.
+* {forward}`TauCeti.AlgebraicGeometry.fullSetLocus` applied to $`g`, $`s` and $`hs`: the ideal sheaf
+  on $`S` of the full-set locus.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.fullSetLocus_le_ker_iff`: **the universal property of the full-set
-  locus**. A morphism `t : T ⟶ S` factors through the closed subscheme of `fullSetLocus g s hs`
-  if and only if the base change of `s` along `t` is a full set of sections of `T ×_S Z ⟶ T`.
-* `TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_fullSetLocus_eq_bot`: `s` is a full set of
-  sections exactly when its full-set locus is all of `S`.
-* `TauCeti.AlgebraicGeometry.fullSetLocus_le_ker_iff_of_isPullback`: the same, for a base change
-  given by any pullback square.
-* `TauCeti.AlgebraicGeometry.IsFullSetOfSections.pullback`: a full set of sections remains one
-  after any base change.
-* `TauCeti.AlgebraicGeometry.IsFullSetOfSections.of_pullback`: full sets of sections descend
-  along morphisms with trivial kernel.
-* `TauCeti.AlgebraicGeometry.fullSetLocus_pullback`: the full-set locus commutes with base
+* {forward}`TauCeti.AlgebraicGeometry.fullSetLocus_le_ker_iff`: *the universal property of the
+  full-set locus*. A morphism $`t : T \longrightarrow S` factors through the closed subscheme of
+  {forward}`TauCeti.AlgebraicGeometry.fullSetLocus` applied to $`g`, $`s` and $`hs` if and only if
+  the base change of $`s` along $`t` is a full set of sections of $`T \times_S Z \longrightarrow T`.
+* {forward}`TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_fullSetLocus_eq_bot`: $`s` is a full
+  set of sections exactly when its full-set locus is all of $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.fullSetLocus_le_ker_iff_of_isPullback`: the same, for a base
+  change given by any pullback square.
+* {forward}`TauCeti.AlgebraicGeometry.IsFullSetOfSections.pullback`: a full set of sections remains
+  one after any base change.
+* {forward}`TauCeti.AlgebraicGeometry.IsFullSetOfSections.of_pullback`: full sets of sections
+  descend along morphisms with trivial kernel.
+* {forward}`TauCeti.AlgebraicGeometry.fullSetLocus_pullback`: the full-set locus commutes with base
   change.
-* `TauCeti.AlgebraicGeometry.isFullSetOfSections_pullback_subschemeι_fullSetLocus`: over the
-  full-set locus, the base-changed sections are a full set of sections.
-* `TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_of_isAffine`: over an affine base, a full set
-  of sections of an affine morphism is detected on global sections alone.
-* `TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_of_iso`,
-  `TauCeti.AlgebraicGeometry.isFullSetOfSections_subschemeι_comp_iff_of_eq`,
-  `TauCeti.AlgebraicGeometry.fullSetLocus_eq_of_iso`,
-  `TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_of_equiv`, and
-  `TauCeti.AlgebraicGeometry.fullSetLocus_eq_of_equiv`: invariance of full sets of sections and of
-  their locus under isomorphisms over `S`, equalities of ideal sheaves, and reindexing.
-* `TauCeti.AlgebraicGeometry.IsFullSetOfSections.finrank_eq_card`: if a finite flat morphism `g`
-  admits a full set of sections indexed by `ι`, its rank at every point of `S` is `Fintype.card ι`.
+* {forward}`TauCeti.AlgebraicGeometry.isFullSetOfSections_pullback_subschemeι_fullSetLocus`: over
+  the full-set locus, the base-changed sections are a full set of sections.
+* {forward}`TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_of_isAffine`: over an affine base, a
+  full set of sections of an affine morphism is detected on global sections alone.
+* {forward}`TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_of_iso`,
+  {forward}`TauCeti.AlgebraicGeometry.isFullSetOfSections_subschemeι_comp_iff_of_eq`,
+  {forward}`TauCeti.AlgebraicGeometry.fullSetLocus_eq_of_iso`,
+  {forward}`TauCeti.AlgebraicGeometry.isFullSetOfSections_iff_of_equiv`, and
+  {forward}`TauCeti.AlgebraicGeometry.fullSetLocus_eq_of_equiv`: invariance of full sets of sections
+  and of their locus under isomorphisms over $`S`, equalities of ideal sheaves, and reindexing.
+* {forward}`TauCeti.AlgebraicGeometry.IsFullSetOfSections.finrank_eq_card`: if a finite flat
+  morphism $`g` admits a full set of sections indexed by $`\iota`, its rank at every point of $`S`
+  is $`|\iota|`.
 
 ## References
 
-* N. M. Katz, B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Annals of Mathematics Studies
+* N. M. Katz, B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Annals of Mathematics Studies
   108, Princeton University Press, 1985, §§1.8–1.9.
 -/
 
@@ -96,18 +109,19 @@ variable {T : Scheme.{u}} (t : T ⟶ S)
 
 variable [Fintype ι]
 
-/-- The sections `s` of `g : Z ⟶ S` form a **full set of sections** (Katz–Mazur §1.8): over every
-affine open `U` of `S`, the algebra maps `sᵢ^* : Γ(Z, g⁻¹ U) → Γ(S, U)` are a full set of sections
-of the finite `Γ(S, U)`-algebra `Γ(Z, g⁻¹ U)`. The latter condition asks that after every base
-change `Γ(S, U) → R`, the norm of every function on `Z_R` be the product of its values at the
-sections, so this is the norm identity after every base change `T ⟶ S`
-(`IsFullSetOfSections.pullback`). -/
+/-- The sections {lean}`s` of $`g : Z \longrightarrow S` form a *full set of sections* (Katz–Mazur
+§1.8): over every affine open $`U` of {lean}`S`, the algebra maps
+$`s_i^* : \Gamma(Z, g^{-1} U) \to \Gamma(S, U)` are a full set of sections of the finite
+$`\Gamma(S, U)`-algebra $`\Gamma(Z, g^{-1} U)`. The latter condition asks that after every base
+change $`\Gamma(S, U) \to R`, the norm of every function on $`Z_R` be the product of its values at
+the sections, so this is the norm identity after every base change $`T \longrightarrow S`
+({forward}`IsFullSetOfSections.pullback`). -/
 def IsFullSetOfSections : Prop :=
   ∀ U : S.affineOpens, letI := (g.app U).hom.toAlgebra
     TauCeti.IsFullSetOfSections (fun i ↦ sectionAlgHom g (hs i) U)
 
-/-- Unfolding `IsFullSetOfSections`: over every affine open `U` of `S`, the algebra maps
-`sᵢ^* : Γ(Z, g⁻¹ U) → Γ(S, U)` are a full set of sections. -/
+/-- Unfolding {name}`IsFullSetOfSections`: over every affine open $`U` of {lean}`S`, the algebra
+maps $`s_i^* : \Gamma(Z, g^{-1} U) \to \Gamma(S, U)` are a full set of sections. -/
 theorem isFullSetOfSections_iff : IsFullSetOfSections g s hs ↔
     ∀ U : S.affineOpens, letI := (g.app U).hom.toAlgebra
       TauCeti.IsFullSetOfSections (fun i ↦ sectionAlgHom g (hs i) U) :=
@@ -115,12 +129,13 @@ theorem isFullSetOfSections_iff : IsFullSetOfSections g s hs ↔
 
 variable [IsFinite g] [Flat g] [LocallyOfFinitePresentation g]
 
-/-- The ideal sheaf on `S` of the **full-set locus** of the sections `s` of the finite locally free
-morphism `g` (Katz–Mazur 1.9.1). Over an affine open `U` of `S`, its ideal is
-`TauCeti.fullSetLocusIdeal` of the algebra maps `sᵢ^* : Γ(Z, g⁻¹ U) → Γ(S, U)`: the ideal of
-coefficients of the norm identity for a generic function on `Z` over `U`. A morphism `T ⟶ S`
-factors through its closed subscheme exactly when the base change of `s` is a full set of sections
-(`fullSetLocus_le_ker_iff`). -/
+/-- The ideal sheaf on {lean}`S` of the *full-set locus* of the sections {lean}`s` of the finite
+locally free morphism {lean}`g` (Katz–Mazur 1.9.1). Over an affine open $`U` of {lean}`S`, its ideal
+is {name}`TauCeti.fullSetLocusIdeal` of the algebra maps
+$`s_i^* : \Gamma(Z, g^{-1} U) \to \Gamma(S, U)`: the ideal of coefficients of the norm identity for
+a generic function on {lean}`Z` over $`U`. A morphism $`T \longrightarrow S` factors through its
+closed subscheme exactly when the base change of {lean}`s` is a full set of sections
+({forward}`fullSetLocus_le_ker_iff`). -/
 noncomputable def fullSetLocus : S.IdealSheafData where
   ideal U := letI := (g.app U).hom.toAlgebra
     haveI : Module.Finite Γ(S, U) Γ(Z, g ⁻¹ᵁ U) := g.finite_app U U.property
@@ -156,8 +171,9 @@ noncomputable def fullSetLocus : S.IdealSheafData where
         S.presheaf.map (homOfLE (S.basicOpen_le f)).op) b
     rw [Scheme.Hom.map_appLE, Scheme.Hom.appLE_map]
 
-/-- Over an affine open `U`, the ideal of the full-set locus is the ideal
-`TauCeti.fullSetLocusIdeal` of the algebra maps `sᵢ^* : Γ(Z, g⁻¹ U) → Γ(S, U)`. -/
+/-- Over an affine open {lean}`U`, the ideal of the full-set locus is the ideal
+{name}`TauCeti.fullSetLocusIdeal` of the algebra maps
+$`s_i^* : \Gamma(Z, g^{-1} U) \to \Gamma(S, U)`. -/
 theorem fullSetLocus_ideal (U : S.affineOpens) :
     (fullSetLocus g s hs).ideal U = letI := (g.app U).hom.toAlgebra
       haveI : Module.Finite Γ(S, U) Γ(Z, g ⁻¹ᵁ U) := g.finite_app U U.property
@@ -165,8 +181,8 @@ theorem fullSetLocus_ideal (U : S.affineOpens) :
       fullSetLocusIdeal (fun i ↦ sectionAlgHom g (hs i) U) :=
   (rfl)
 
-/-- The sections `s` form a full set of sections exactly when their full-set locus is all of
-`S`. -/
+/-- The sections {lean}`s` form a full set of sections exactly when their full-set locus is all of
+{lean}`S`. -/
 theorem isFullSetOfSections_iff_fullSetLocus_eq_bot :
     IsFullSetOfSections g s hs ↔ fullSetLocus g s hs = ⊥ := by
   have key (U : S.affineOpens) : (fullSetLocus g s hs).ideal U = ⊥ ↔
@@ -228,9 +244,10 @@ private theorem isFullSetOfSections_sectionAlgHom_iff_of_isPullback [IsAffineHom
 
 omit [IsFinite g'] [Flat g'] [LocallyOfFinitePresentation g'] in
 include H hss' in
-/-- The universal property over a pair of affine opens: for affine opens `U ⊆ S` and `V ⊆ T`
-with `t(V) ⊆ U`, the restriction `Γ(S, U) → Γ(T, V)` kills the ideal of the full-set locus over
-`U` exactly when the base-changed sections form a full set of sections over `V`. -/
+/-- The universal property over a pair of affine opens: for affine opens $`U \subseteq S` and
+$`V \subseteq T` with $`t(V) \subseteq U`, the restriction $`\Gamma(S, U) \to \Gamma(T, V)` kills
+the ideal of the full-set locus over {lean}`U` exactly when the base-changed sections form a full
+set of sections over {lean}`V`. -/
 private theorem fullSetLocus_ideal_le_ker_iff (U : S.affineOpens) (V : T.affineOpens)
     (hV : V.val ≤ t ⁻¹ᵁ U) :
     (fullSetLocus g s hs).ideal U ≤ RingHom.ker (t.appLE U V hV).hom ↔
@@ -244,10 +261,10 @@ private theorem fullSetLocus_ideal_le_ker_iff (U : S.affineOpens) (V : T.affineO
     (isFullSetOfSections_sectionAlgHom_iff_of_isPullback g s hs H hs' hss' U V hV).symm
 
 include H hss' in
-/-- **The universal property of the full-set locus** (Katz–Mazur 1.9.1), for a base change given
-by any pullback square: `t : T ⟶ S` factors through the closed subscheme of `fullSetLocus g s hs`
-exactly when the sections `s'` of the base change `g' : Z' ⟶ T` of `g` lying over `t ≫ sᵢ` are a
-full set of sections. -/
+/-- *The universal property of the full-set locus* (Katz–Mazur 1.9.1), for a base change given by
+any pullback square: $`t : T \longrightarrow S` factors through the closed subscheme of
+{lean}`fullSetLocus g s hs` exactly when the sections {lean}`s'` of the base change
+$`g' : Z' \longrightarrow T` of {lean}`g` lying over $`t \gg s_i` are a full set of sections. -/
 theorem fullSetLocus_le_ker_iff_of_isPullback :
     fullSetLocus g s hs ≤ t.ker ↔ IsFullSetOfSections g' s' hs' := by
   constructor
@@ -283,10 +300,11 @@ theorem fullSetLocus_le_ker_iff_of_isPullback :
 
 end IsPullback
 
-/-- **The universal property of the full-set locus** (Katz–Mazur 1.9.1). Let `g : Z ⟶ S` be
-finite locally free with sections `s`. A morphism `t : T ⟶ S` factors through the closed
-subscheme of `fullSetLocus g s hs` exactly when the base change of `s` along `t` is a full set of
-sections of `T ×_S Z ⟶ T`. -/
+/-- *The universal property of the full-set locus* (Katz–Mazur 1.9.1). Let
+$`g : Z \longrightarrow S` be finite locally free with sections {lean}`s`. A morphism
+$`t : T \longrightarrow S` factors through the closed subscheme of {lean}`fullSetLocus g s hs`
+exactly when the base change of {lean}`s` along {lean}`t` is a full set of sections of
+$`T \times_S Z \longrightarrow T`. -/
 theorem fullSetLocus_le_ker_iff :
     fullSetLocus g s hs ≤ t.ker ↔ IsFullSetOfSections (pullback.fst t g)
       (fun i ↦ baseChangeSection g (s i) (hs i) (Over.mk t))
@@ -294,17 +312,17 @@ theorem fullSetLocus_le_ker_iff :
   fullSetLocus_le_ker_iff_of_isPullback g s hs (IsPullback.of_hasPullback t g).flip _
     fun i ↦ baseChangeSection_snd g (s i) (hs i) (Over.mk t)
 
-/-- **Full sets of sections are stable under base change**: if the sections `s` of `g` are a full
-set of sections, then so are their base changes along any `t : T ⟶ S`. -/
+/-- *Full sets of sections are stable under base change*: if the sections {lean}`s` of {lean}`g` are
+a full set of sections, then so are their base changes along any $`t : T \longrightarrow S`. -/
 theorem IsFullSetOfSections.pullback (h : IsFullSetOfSections g s hs) :
     IsFullSetOfSections (pullback.fst t g) (fun i ↦ baseChangeSection g (s i) (hs i) (Over.mk t))
       (fun i ↦ baseChangeSection_fst g (s i) (hs i) (Over.mk t)) :=
   (fullSetLocus_le_ker_iff g s hs t).1
     (((isFullSetOfSections_iff_fullSetLocus_eq_bot g s hs).1 h).symm ▸ bot_le)
 
-/-- **Descent of full sets of sections.** If `t : T ⟶ S` has trivial kernel, that is, `T` is
-scheme-theoretically dense over `S`, and the base change of `s` along `t` is a full set of
-sections, then `s` is a full set of sections. -/
+/-- *Descent of full sets of sections.* If $`t : T \longrightarrow S` has trivial kernel, that is,
+{lean}`T` is scheme-theoretically dense over {lean}`S`, and the base change of {lean}`s` along
+{lean}`t` is a full set of sections, then {lean}`s` is a full set of sections. -/
 theorem IsFullSetOfSections.of_pullback (ht : t.ker = ⊥)
     (h : IsFullSetOfSections (pullback.fst t g)
       (fun i ↦ baseChangeSection g (s i) (hs i) (Over.mk t))
@@ -321,8 +339,9 @@ theorem isFullSetOfSections_pullback_subschemeι_fullSetLocus :
       (fun i ↦ baseChangeSection_fst g (s i) (hs i) (Over.mk _)) :=
   (fullSetLocus_le_ker_iff g s hs _).1 (ker_subschemeι _).ge
 
-/-- **The full-set locus commutes with base change.** For `t : T ⟶ S`, the full-set locus of the
-base-changed sections of `T ×_S Z ⟶ T` is the inverse image of the full-set locus of `s`. -/
+/-- *The full-set locus commutes with base change.* For $`t : T \longrightarrow S`, the full-set
+locus of the base-changed sections of $`T \times_S Z \longrightarrow T` is the inverse image of the
+full-set locus of {lean}`s`. -/
 theorem fullSetLocus_pullback :
     fullSetLocus (pullback.fst t g) (fun i ↦ baseChangeSection g (s i) (hs i) (Over.mk t))
         (fun i ↦ baseChangeSection_fst g (s i) (hs i) (Over.mk t)) =
@@ -349,8 +368,8 @@ theorem fullSetLocus_pullback :
         (ker_subschemeι _).ge).trans (ker_subschemeι _).le)
 
 omit [IsFinite g] [Flat g] [LocallyOfFinitePresentation g] in
-/-- **Over an affine base, a full set of sections of an affine morphism is detected on global
-sections alone.** -/
+/-- *Over an affine base, a full set of sections of an affine morphism is detected on global
+sections alone.* -/
 theorem isFullSetOfSections_iff_of_isAffine [IsAffine S] [IsAffineHom g] :
     IsFullSetOfSections g s hs ↔
       letI := (g.app ⊤).hom.toAlgebra
@@ -362,7 +381,7 @@ theorem isFullSetOfSections_iff_of_isAffine [IsAffine S] [IsAffineHom g] :
     (IsPullback.of_horiz_isIso ⟨by simp⟩ : IsPullback (𝟙 Z) g g (𝟙 S)) hs (fun i ↦ by simp) U V
     le_top).2 (h.baseChange_of_univ Γ(S, V))
 
-/-- **The full-set locus is invariant under isomorphisms over `S`.** -/
+/-- *The full-set locus is invariant under isomorphisms over {lean}`S`.* -/
 theorem fullSetLocus_eq_of_iso {Z' : Scheme.{u}} {g' : Z' ⟶ S} [IsFinite g'] [Flat g']
     [LocallyOfFinitePresentation g'] (e : Z' ≅ Z) (heg : e.hom ≫ g = g') {s' : ι → (S ⟶ Z')}
     (hs' : ∀ i, s' i ≫ g' = 𝟙 S) (hse : ∀ i, s' i ≫ e.hom = s i) :
@@ -377,7 +396,7 @@ theorem fullSetLocus_eq_of_iso {Z' : Scheme.{u}} {g' : Z' ⟶ S} [IsFinite g'] [
       (congrArg (r ≫ ·) (hse i))]
 
 omit [IsFinite g] [Flat g] [LocallyOfFinitePresentation g] in
-/-- **Full sets of sections are invariant under isomorphisms over `S`.** -/
+/-- *Full sets of sections are invariant under isomorphisms over {lean}`S`.* -/
 theorem isFullSetOfSections_iff_of_iso {Z' : Scheme.{u}} {g' : Z' ⟶ S} (e : Z' ≅ Z)
     (heg : e.hom ≫ g = g') {s' : ι → (S ⟶ Z')} (hs' : ∀ i, s' i ≫ g' = 𝟙 S)
     (hse : ∀ i, s' i ≫ e.hom = s i) :
@@ -414,7 +433,7 @@ theorem isFullSetOfSections_iff_of_iso {Z' : Scheme.{u}} {g' : Z' ⟶ S} (e : Z'
   exact congr($(hcomp).hom b)
 
 omit [IsFinite g] [Flat g] [LocallyOfFinitePresentation g] in
-/-- **Transporting a full set of sections across an equality of ideal sheaves.** -/
+/-- *Transporting a full set of sections across an equality of ideal sheaves.* -/
 theorem isFullSetOfSections_subschemeι_comp_iff_of_eq {X : Scheme.{u}} {f : X ⟶ S}
     {I J : X.IdealSheafData} (hIJ : I = J) {sI : ι → (S ⟶ I.subscheme)}
     (hsI : ∀ i, sI i ≫ (I.subschemeι ≫ f) = 𝟙 S) {sJ : ι → (S ⟶ J.subscheme)}
@@ -425,7 +444,7 @@ theorem isFullSetOfSections_subschemeι_comp_iff_of_eq {X : Scheme.{u}} {f : X �
   subst hIJ; obtain rfl : sI = sJ := funext fun i ↦ (cancel_mono I.subschemeι).1 (hsec i); rfl
 
 omit [IsFinite g] [Flat g] [LocallyOfFinitePresentation g] in
-/-- **Full sets of sections are invariant under reindexing by an equivalence.** -/
+/-- *Full sets of sections are invariant under reindexing by an equivalence.* -/
 theorem isFullSetOfSections_iff_of_equiv {ι' : Type*} [Fintype ι'] {s' : ι' → (S ⟶ Z)}
     (hs' : ∀ j, s' j ≫ g = 𝟙 S) (e : ι' ≃ ι) (hse : ∀ j, s' j = s (e j)) :
     IsFullSetOfSections g s' hs' ↔ IsFullSetOfSections g s hs := by
@@ -435,7 +454,7 @@ theorem isFullSetOfSections_iff_of_equiv {ι' : Type*} [Fintype ι'] {s' : ι' �
       simpa [sectionAlgHom_apply] using congr($((s' j).congr_appLE (hse j) _ _ _ _).hom b)
   rw [heq, TauCeti.isFullSetOfSections_comp_equiv_iff]
 
-/-- **The full-set locus is invariant under reindexing sections by an equivalence.** -/
+/-- *The full-set locus is invariant under reindexing sections by an equivalence.* -/
 theorem fullSetLocus_eq_of_equiv {ι' : Type*} [Fintype ι'] {s' : ι' → (S ⟶ Z)}
     (hs' : ∀ j, s' j ≫ g = 𝟙 S) (e : ι' ≃ ι) (hse : ∀ j, s' j = s (e j)) :
     fullSetLocus g s' hs' = fullSetLocus g s hs := by
@@ -446,7 +465,8 @@ theorem fullSetLocus_eq_of_equiv {ι' : Type*} [Fintype ι'] {s' : ι' → (S �
 
 omit [LocallyOfFinitePresentation g] in
 variable {g s hs} in
-/-- **A finite flat morphism with a full set of sections has constant rank equal to `card ι`.** -/
+/-- *A finite flat morphism with a full set of sections has constant rank equal to
+$`\operatorname{card} \iota`.* -/
 theorem IsFullSetOfSections.finrank_eq_card (h : IsFullSetOfSections g s hs) (p : S) :
     g.finrank p = Fintype.card ι := by
   let r := S.fromSpecResidueField p; let g_p := Limits.pullback.fst r g

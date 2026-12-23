@@ -7,37 +7,46 @@ module
 
 public import TauCeti.AlgebraicGeometry.FormalScheme.Morphism
 public import TauCeti.RingTheory.AdicRing.CompletedTensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre products of affine formal schemes
 
-Let `A`, `B` and `C` be adic rings of finite ideal type, with `B` and `C` algebras over `A`
-whose structure maps `A → B` and `A → C` are continuous. The formal spectrum of the completed
-tensor product `B ⊗̂_A C` (`TauCeti.AdicRing.CompletedTensorProduct A B C`), with the morphisms
-induced by `b ↦ b ⊗ 1` and `c ↦ 1 ⊗ c`, is the fibre product `Spf B ×_{Spf A} Spf C` in the
-category of formal schemes (EGA I, Ch. I, 10.7.2 and 10.7.3). The structure maps need not be
-adic, as for `ℤ_p → ℤ_p⟦S⟧` with the `(p, S)`-adic topology on `ℤ_p⟦S⟧`.
+Let $`A`, $`B` and $`C` be adic rings of finite ideal type, with $`B` and $`C` algebras over $`A`
+whose structure maps $`A \to B` and $`A \to C` are continuous. The formal spectrum of the completed
+tensor product $`B \widehat{\otimes}_A C` ({name}`TauCeti.AdicRing.CompletedTensorProduct` of $`A`,
+$`B` and $`C`), with the morphisms induced by $`b \mapsto b \otimes 1` and $`c \mapsto 1 \otimes c`,
+is the fibre product $`\operatorname{Spf} B \times_{\operatorname{Spf} A} \operatorname{Spf} C` in
+the category of formal schemes (EGA I, Ch. I, 10.7.2 and 10.7.3). The structure maps need not be
+adic, as for $`\mathbb{Z}_p \to \mathbb{Z}_p[[S]]` with the $`(p, S)`-adic topology on
+$`\mathbb{Z}_p[[S]]`.
 
-The proof combines two universal properties. A morphism from a formal scheme `T` to `Spf R` is a
-ring homomorphism `R → Γ(T, 𝒪_T)` that is continuous on the affine formal opens of `T`
-(`TauCeti.FormalScheme.homSpfEquiv`), that is, continuous for the canonical topology
-`T.openSectionsTopology ⊤`. For this topology `Γ(T, 𝒪_T)` is a complete Hausdorff linearly
-topologised ring, so the universal property of the completed tensor product
-(`TauCeti.AdicRing.CompletedTensorProduct.lift`) applies to it.
+The proof combines two universal properties. A morphism from a formal scheme $`T` to
+$`\operatorname{Spf} R` is a ring homomorphism $`R \to \Gamma(T, \mathcal{O}_T)` that is continuous
+on the affine formal opens of $`T` ({name}`TauCeti.FormalScheme.homSpfEquiv`), that is, continuous
+for the canonical topology {name}`TauCeti.FormalScheme.openSectionsTopology` of $`T` at $`\top`. For
+this topology $`\Gamma(T, \mathcal{O}_T)` is a complete Hausdorff linearly topologised ring, so the
+universal property of the completed tensor product
+({name}`TauCeti.AdicRing.CompletedTensorProduct.lift`) applies to it.
 
-The isomorphism `TauCeti.FormalScheme.Spf.tensorPullbackIso` and its compatibility with the
-projections follow Mathlib's `AlgebraicGeometry.pullbackSpecIso` for affine schemes.
+The isomorphism {forward}`TauCeti.FormalScheme.Spf.tensorPullbackIso` and its compatibility with the
+projections follow Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.Pullbacks")}`AlgebraicGeometry.pullbackSpecIso` for
+affine schemes.
 
 ## Main results
 
-* `TauCeti.FormalScheme.Spf.isPullback_completedTensorProduct`: the square formed by
-  `Spf (B ⊗̂_A C)`, `Spf B`, `Spf C` and `Spf A` is a pullback square of formal schemes.
-* `TauCeti.FormalScheme.Spf.tensorPullbackIso`: the isomorphism
-  `Spf B ×_{Spf A} Spf C ≅ Spf (B ⊗̂_A C)`.
+* {forward}`TauCeti.FormalScheme.Spf.isPullback_completedTensorProduct`: the square formed by
+  $`\operatorname{Spf}(B \widehat{\otimes}_A C)`, $`\operatorname{Spf} B`, $`\operatorname{Spf} C`
+  and $`\operatorname{Spf} A` is a pullback square of formal schemes.
+* {forward}`TauCeti.FormalScheme.Spf.tensorPullbackIso`: the isomorphism
+  $`\operatorname{Spf} B \times_{\operatorname{Spf} A} \operatorname{Spf} C \cong \operatorname{Spf}(B \widehat{\otimes}_A C)`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.7.1, and
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.7.1, and
   Ch. I, 10.7.2–10.7.3.
 -/
 
@@ -60,11 +69,12 @@ variable {A B C} {T : FormalScheme.{u}} {φ₁ : B →+* T.presheaf.obj (op ⊤)
   {φ₂ : C →+* T.presheaf.obj (op ⊤)}
 
 omit [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A] in
-/-- Ring homomorphisms `φ₁ : B → Γ(T, 𝒪_T)` and `φ₂ : C → Γ(T, 𝒪_T)` that are continuous on affine
-formal opens and agree on `A` extend uniquely to a ring homomorphism `B ⊗̂_A C → Γ(T, 𝒪_T)`
-continuous on affine formal opens. This is `CompletedTensorProduct.lift` for the canonical
-topology `T.openSectionsTopology ⊤`, for which `Γ(T, 𝒪_T)` is complete, Hausdorff and linearly
-topologised. -/
+/-- Ring homomorphisms $`\varphi_1 : B \to \Gamma(T, \mathcal{O}_T)` and
+$`\varphi_2 : C \to \Gamma(T, \mathcal{O}_T)` that are continuous on affine formal opens and agree
+on {lean}`A` extend uniquely to a ring homomorphism
+$`B \widehat{\otimes}_A C \to \Gamma(T, \mathcal{O}_T)` continuous on affine formal opens. This is
+{name}`CompletedTensorProduct.lift` for the canonical topology {lean}`T.openSectionsTopology ⊤`, for
+which $`\Gamma(T, \mathcal{O}_T)` is complete, Hausdorff and linearly topologised. -/
 private theorem existsUnique_sectionsLift (h₁ : ContinuousOnAffines T B φ₁)
     (h₂ : ContinuousOnAffines T C φ₂) (h : φ₁.comp (algebraMap A B) = φ₂.comp (algebraMap A C)) :
     ∃! ψ : CompletedTensorProduct A B C →+* T.presheaf.obj (op ⊤), ContinuousOnAffines T _ ψ ∧
@@ -97,7 +107,8 @@ end Lift
 
 variable {A B C} (hB : Continuous (algebraMap A B)) (hC : Continuous (algebraMap A C))
 
-/-- The two composites `Spf (B ⊗̂_A C) → Spf A` through `Spf B` and through `Spf C` agree. -/
+/-- The two composites $`\operatorname{Spf}(B \widehat{\otimes}_A C) \to \operatorname{Spf} A`
+through {lean}`Spf B` and through {lean}`Spf C` agree. -/
 private theorem ofSpfMap_inl_comp_eq :
     ofSpfMap (inl A B C : B →+* CompletedTensorProduct A B C) (continuous_inl A B C) ≫
         ofSpfMap (algebraMap A B) hB =
@@ -109,9 +120,11 @@ private theorem ofSpfMap_inl_comp_eq :
   exact (inl A B C).comp_algebraMap.trans (inr A B C).comp_algebraMap.symm
 
 variable (A B C) in
-/-- **Fibre products of affine formal schemes** (EGA I, Ch. I, 10.7.3): the formal spectrum of the
-completed tensor product `B ⊗̂_A C`, with the morphisms induced by `b ↦ b ⊗ 1` and `c ↦ 1 ⊗ c`, is
-the fibre product of `Spf B → Spf A ← Spf C` in the category of formal schemes. -/
+/-- *Fibre products of affine formal schemes* (EGA I, Ch. I, 10.7.3): the formal spectrum of the
+completed tensor product $`B \widehat{\otimes}_A C`, with the morphisms induced by
+$`b \mapsto b \otimes 1` and $`c \mapsto 1 \otimes c`, is the fibre product of
+$`\operatorname{Spf} B \to \operatorname{Spf} A \leftarrow \operatorname{Spf} C` in the category of
+formal schemes. -/
 theorem isPullback_completedTensorProduct :
     IsPullback (ofSpfMap (inl A B C : B →+* CompletedTensorProduct A B C) (continuous_inl A B C))
       (ofSpfMap (inr A B C : C →+* CompletedTensorProduct A B C) (continuous_inr A B C))
@@ -143,29 +156,32 @@ instance hasPullback_ofSpfMap :
     HasPullback (ofSpfMap (algebraMap A B) hB) (ofSpfMap (algebraMap A C) hC) :=
   (isPullback_completedTensorProduct A B C hB hC).hasPullback
 
-/-- The fibre product `Spf B ×_{Spf A} Spf C` of affine formal schemes is the formal spectrum of
-the completed tensor product `B ⊗̂_A C` (EGA I, Ch. I, 10.7.3). -/
+/-- The fibre product $`\operatorname{Spf} B \times_{\operatorname{Spf} A} \operatorname{Spf} C` of
+affine formal schemes is the formal spectrum of the completed tensor product
+$`B \widehat{\otimes}_A C` (EGA I, Ch. I, 10.7.3). -/
 noncomputable def tensorPullbackIso :
     pullback (ofSpfMap (algebraMap A B) hB) (ofSpfMap (algebraMap A C) hC) ≅
       ofSpf (CompletedTensorProduct A B C) :=
   (isPullback_completedTensorProduct A B C hB hC).isoPullback.symm
 
-/-- Under `tensorPullbackIso`, the first projection is induced by `b ↦ b ⊗ 1`. -/
+/-- Under {name}`tensorPullbackIso`, the first projection is induced by $`b \mapsto b \otimes 1`. -/
 @[reassoc (attr := simp)]
 theorem tensorPullbackIso_inv_fst :
     (tensorPullbackIso hB hC).inv ≫ pullback.fst _ _ =
       ofSpfMap (inl A B C : B →+* CompletedTensorProduct A B C) (continuous_inl A B C) :=
   (isPullback_completedTensorProduct A B C hB hC).isoPullback_hom_fst
 
-/-- Under `tensorPullbackIso`, the second projection is induced by `c ↦ 1 ⊗ c`. -/
+/-- Under {name}`tensorPullbackIso`, the second projection is induced by $`c \mapsto 1 \otimes c`.
+-/
 @[reassoc (attr := simp)]
 theorem tensorPullbackIso_inv_snd :
     (tensorPullbackIso hB hC).inv ≫ pullback.snd _ _ =
       ofSpfMap (inr A B C : C →+* CompletedTensorProduct A B C) (continuous_inr A B C) :=
   (isPullback_completedTensorProduct A B C hB hC).isoPullback_hom_snd
 
-/-- The first projection of `Spf B ×_{Spf A} Spf C` is induced by `b ↦ b ⊗ 1` through
-`tensorPullbackIso`. -/
+/-- The first projection of
+$`\operatorname{Spf} B \times_{\operatorname{Spf} A} \operatorname{Spf} C` is induced by
+$`b \mapsto b \otimes 1` through {name}`tensorPullbackIso`. -/
 @[reassoc (attr := simp)]
 theorem tensorPullbackIso_hom_fst :
     (tensorPullbackIso hB hC).hom ≫
@@ -173,8 +189,9 @@ theorem tensorPullbackIso_hom_fst :
         pullback.fst _ _ :=
   (isPullback_completedTensorProduct A B C hB hC).isoPullback_inv_fst
 
-/-- The second projection of `Spf B ×_{Spf A} Spf C` is induced by `c ↦ 1 ⊗ c` through
-`tensorPullbackIso`. -/
+/-- The second projection of
+$`\operatorname{Spf} B \times_{\operatorname{Spf} A} \operatorname{Spf} C` is induced by
+$`c \mapsto 1 \otimes c` through {name}`tensorPullbackIso`. -/
 @[reassoc (attr := simp)]
 theorem tensorPullbackIso_hom_snd :
     (tensorPullbackIso hB hC).hom ≫

@@ -13,50 +13,57 @@ public import TauCeti.RingTheory.CohenMacaulay.Ring
 import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Stalk
 import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
 import TauCeti.RingTheory.RegularLocalRing.Maximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular and Cohen–Macaulay formal schemes
 
-A formal scheme is *regular* (`TauCeti.FormalScheme.IsRegular`), respectively *Cohen–Macaulay*
-(`TauCeti.FormalScheme.IsCohenMacaulay`), when all of its local rings `𝒪_{X,x}` are regular local
-rings, respectively noetherian Cohen–Macaulay local rings. They are the hypotheses under which
-codimensions of closed formal subschemes are computed by heights of ideals, and under which
-Tor sheaves of coherent modules vanish in high degrees. As for the dimension, the conditions
-concern the local rings, not the underlying space: the formal spectrum of `ℤ_p⟦t⟧` is a single
-point, and it is regular because `ℤ_p⟦t⟧` is a regular local ring of dimension `2`.
+A formal scheme is _regular_ ({forward}`TauCeti.FormalScheme.IsRegular`), respectively
+_Cohen–Macaulay_ ({forward}`TauCeti.FormalScheme.IsCohenMacaulay`), when all of its local rings
+$`\mathcal{O}_{X,x}` are regular local rings, respectively noetherian Cohen–Macaulay local rings.
+They are the hypotheses under which codimensions of closed formal subschemes are computed by heights
+of ideals, and under which Tor sheaves of coherent modules vanish in high degrees. As for the
+dimension, the conditions concern the local rings, not the underlying space: the formal spectrum of
+$`\mathbb{Z}_p[\![t]\!]` is a single point, and it is regular because $`\mathbb{Z}_p[\![t]\!]` is a
+regular local ring of dimension $`2`.
 
 A regular formal scheme is Cohen–Macaulay, and both conditions pass to open formal subschemes. For
 an ordinary locally noetherian scheme, regarded as a formal scheme, they are the usual regularity
-and Cohen–Macaulay conditions. For a noetherian adic ring `A`, the local ring of `Spf A` at an
-open prime `𝔭` shares regularity and the Cohen–Macaulay property with `A_𝔭`
-(`TauCeti.FormalScheme.Spf.isRegularLocalRing_stalk_iff`,
-`TauCeti.FormalScheme.Spf.isCohenMacaulay_stalk_iff`). Every maximal ideal of `A` is open, and
-both properties of a noetherian ring may be tested at its maximal ideals, so `Spf A` is regular
-exactly when `A` is a regular ring, and Cohen–Macaulay exactly when `A` is a Cohen–Macaulay ring.
-In particular these conditions on `Spf A` also control the localizations of `A` at the primes
-which are not open, although those primes are not points of `Spf A`.
+and Cohen–Macaulay conditions. For a noetherian adic ring $`A`, the local ring of
+$`\operatorname{Spf} A` at an open prime $`\mathfrak{p}` shares regularity and the Cohen–Macaulay
+property with $`A_{\mathfrak{p}}` ({name}`TauCeti.FormalScheme.Spf.isRegularLocalRing_stalk_iff`,
+{name}`TauCeti.FormalScheme.Spf.isCohenMacaulay_stalk_iff`). Every maximal ideal of $`A` is open,
+and both properties of a noetherian ring may be tested at its maximal ideals, so
+$`\operatorname{Spf} A` is regular exactly when $`A` is a regular ring, and Cohen–Macaulay exactly
+when $`A` is a Cohen–Macaulay ring. In particular these conditions on $`\operatorname{Spf} A` also
+control the localizations of $`A` at the primes which are not open, although those primes are not
+points of $`\operatorname{Spf} A`.
 
 ## Main definitions
 
-* `TauCeti.FormalScheme.IsRegular`: all local rings are regular local rings.
-* `TauCeti.FormalScheme.IsCohenMacaulay`: all local rings are Cohen–Macaulay rings.
+* {forward}`TauCeti.FormalScheme.IsRegular`: all local rings are regular local rings.
+* {forward}`TauCeti.FormalScheme.IsCohenMacaulay`: all local rings are Cohen–Macaulay rings.
 
 ## Main results
 
-* `TauCeti.FormalScheme.IsRegular.isCohenMacaulay`: regular formal schemes are Cohen–Macaulay.
-* `TauCeti.FormalScheme.IsRegular.of_isOpenImmersion`,
-  `TauCeti.FormalScheme.IsCohenMacaulay.of_isOpenImmersion`: both conditions pass to the source of
-  an open immersion, in particular to open formal subschemes.
-* `TauCeti.FormalScheme.isRegular_toFormalScheme_iff`,
-  `TauCeti.FormalScheme.isCohenMacaulay_toFormalScheme_iff`: for a locally noetherian scheme, they
-  are the conditions on the scheme.
-* `TauCeti.FormalScheme.isRegular_ofSpf_iff`: `Spf A` is regular exactly when `A` is regular.
-* `TauCeti.FormalScheme.isCohenMacaulay_ofSpf_iff`: `Spf A` is Cohen–Macaulay exactly when `A`
-  is Cohen–Macaulay.
+* {forward}`TauCeti.FormalScheme.IsRegular.isCohenMacaulay`: regular formal schemes are
+  Cohen–Macaulay.
+* {forward}`TauCeti.FormalScheme.IsRegular.of_isOpenImmersion`,
+  {forward}`TauCeti.FormalScheme.IsCohenMacaulay.of_isOpenImmersion`: both conditions pass to the
+  source of an open immersion, in particular to open formal subschemes.
+* {forward}`TauCeti.FormalScheme.isRegular_toFormalScheme_iff`,
+  {forward}`TauCeti.FormalScheme.isCohenMacaulay_toFormalScheme_iff`: for a locally noetherian
+  scheme, they are the conditions on the scheme.
+* {forward}`TauCeti.FormalScheme.isRegular_ofSpf_iff`: $`\operatorname{Spf} A` is regular exactly
+  when $`A` is regular.
+* {forward}`TauCeti.FormalScheme.isCohenMacaulay_ofSpf_iff`: $`\operatorname{Spf} A` is
+  Cohen–Macaulay exactly when $`A` is Cohen–Macaulay.
 
 ## References
 
-* W. Zhang, *Weil representation and arithmetic fundamental lemma*, Ann. of Math. 193 (2021),
+* W. Zhang, _Weil representation and arithmetic fundamental lemma_, Ann. of Math. 193 (2021),
   Appendix B.1.
 * [Stacks Project, Lemma 10.110.6 (Tag 0AFS)](https://stacks.math.columbia.edu/tag/0AFS), for
   testing regularity at maximal ideals.
@@ -70,14 +77,14 @@ open CategoryTheory AlgebraicGeometry
 
 namespace TauCeti.FormalScheme
 
-/-- A formal scheme is **regular** if each of its local rings `𝒪_{X,x}` is a regular local ring.
-A regular local ring is in particular noetherian. -/
+/-- A formal scheme is *regular* if each of its local rings $`\mathcal{O}_{X,x}` is a regular local
+ring. A regular local ring is in particular noetherian. -/
 class IsRegular (X : FormalScheme.{u}) : Prop where
   isRegularLocalRing_stalk : ∀ x : X, IsRegularLocalRing (X.presheaf.stalk x)
 
 attribute [instance] IsRegular.isRegularLocalRing_stalk
 
-/-- A formal scheme is **Cohen–Macaulay** if each of its local rings `𝒪_{X,x}` is a
+/-- A formal scheme is *Cohen–Macaulay* if each of its local rings $`\mathcal{O}_{X,x}` is a
 Cohen–Macaulay ring. Such a ring is in particular noetherian. -/
 class IsCohenMacaulay (X : FormalScheme.{u}) : Prop where
   isCohenMacaulay_stalk : ∀ x : X, Ring.IsCohenMacaulay (X.presheaf.stalk x)
@@ -163,9 +170,10 @@ section Spf
 
 variable (A : Type u) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A]
 
-/-- For a noetherian adic ring `A`, the formal spectrum `Spf A` is regular exactly when `A` is a
-regular ring. Regularity of `A` may be tested at maximal ideals, which are points of `Spf A`,
-where the local ring of `Spf A` is regular exactly when the localization of `A` is. -/
+/-- For a noetherian adic ring {lean}`A`, the formal spectrum {lean}`Spf A` is regular exactly when
+{lean}`A` is a regular ring. Regularity of {lean}`A` may be tested at maximal ideals, which are
+points of {lean}`Spf A`, where the local ring of {lean}`Spf A` is regular exactly when the
+localization of {lean}`A` is. -/
 theorem isRegular_ofSpf_iff [IsNoetherianRing A] : (ofSpf A).IsRegular ↔ IsRegularRing A := by
   -- the local rings of `ofSpf A` are those of `Spf A`, by `ofSpf_toLocallyRingedSpace`
   refine ⟨fun h ↦ (isRegularRing_iff_localization_maximal A).mpr fun m _ ↦ ?_,
@@ -176,9 +184,10 @@ theorem isRegular_ofSpf_iff [IsNoetherianRing A] : (ofSpf A).IsRegular ↔ IsReg
 instance [IsRegularRing A] : (ofSpf A).IsRegular :=
   (isRegular_ofSpf_iff A).mpr inferInstance
 
-/-- For a noetherian adic ring `A`, the formal spectrum `Spf A` is Cohen–Macaulay exactly when
-`A` is a Cohen–Macaulay ring, that is, when `A_𝔪` is Cohen–Macaulay for every maximal ideal `𝔪`
-(`TauCeti.Ring.isCohenMacaulay_iff_forall_isMaximal`). -/
+/-- For a noetherian adic ring {lean}`A`, the formal spectrum {lean}`Spf A` is Cohen–Macaulay
+exactly when {lean}`A` is a Cohen–Macaulay ring, that is, when $`A_{\mathfrak{m}}` is Cohen–Macaulay
+for every maximal ideal $`\mathfrak{m}` ({name}`TauCeti.Ring.isCohenMacaulay_iff_forall_isMaximal`).
+-/
 theorem isCohenMacaulay_ofSpf_iff [IsNoetherianRing A] :
     (ofSpf A).IsCohenMacaulay ↔ Ring.IsCohenMacaulay A := by
   -- the local rings of `ofSpf A` are those of `Spf A`, by `ofSpf_toLocallyRingedSpace`

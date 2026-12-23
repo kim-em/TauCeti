@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Frobenius.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherence of iterated Frobenius twists
@@ -15,12 +18,15 @@ exponents respects units, associativity, morphisms over the base, and arbitrary 
 Consequently successive twists can be identified without depending on parenthesization.
 The base-change projection also respects identity and composite changes of base.
 
-These are equations for the existing `Scheme.Hom.iterateFrobeniusTwistAddIso` and
-`Scheme.Hom.iterateFrobeniusTwistMap`, not new choices of comparison maps. Every equation
-retains the canonical pullback identifications, including transport of the exponent along
-associativity of addition. The cartesian property of `iterateFrobeniusTwistMap` then makes
-its projection equations coherence equations for the corresponding base-change isomorphisms.
-No perfectness, reducedness, affineness, or finiteness hypothesis on the base is needed.
+These are equations for the existing
+{name (full := AlgebraicGeometry.Scheme.Hom.iterateFrobeniusTwistAddIso)}`Scheme.Hom.iterateFrobeniusTwistAddIso`
+and
+{name (full := AlgebraicGeometry.Scheme.Hom.iterateFrobeniusTwistMap)}`Scheme.Hom.iterateFrobeniusTwistMap`,
+not new choices of comparison maps. Every equation retains the canonical pullback identifications,
+including transport of the exponent along associativity of addition. The cartesian property of
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`iterateFrobeniusTwistMap` then makes its
+projection equations coherence equations for the corresponding base-change isomorphisms. No
+perfectness, reducedness, affineness, or finiteness hypothesis on the base is needed.
 
 ## References
 

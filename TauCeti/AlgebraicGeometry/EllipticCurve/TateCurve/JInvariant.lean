@@ -9,13 +9,15 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Specialization
 public import TauCeti.Analysis.Normed.Field.Basic
 import TauCeti.RingTheory.PowerSeries.Subst.Inv
 
+set_option doc.verso true
+
 /-!
 # Recovering the Tate parameter from the j-invariant
 
-The reciprocal of the Tate j-invariant is an integral power series `q + ⋯`. Its integral
+The reciprocal of the Tate j-invariant is an integral power series $`q + \cdots`. Its integral
 compositional inverse converges on the open unit ball over every complete non-archimedean
-normed field. Evaluating this inverse at `j⁻¹` recovers the unique nonzero Tate parameter
-of norm below one with prescribed invariant `j`, whenever `‖j‖ > 1`.
+normed field. Evaluating this inverse at $`j^{-1}` recovers the unique nonzero Tate parameter
+of norm below one with prescribed invariant $`j`, whenever $`\|j\| > 1`.
 
 This supplies the parameter needed to compare a curve with nonintegral j-invariant with a Tate
 curve. Equality of j-invariants alone does not assert that the curves are isomorphic over the
@@ -23,7 +25,7 @@ base field; the possible twist is not addressed here.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3 and V.5.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3 and V.5.
 -/
 
 public section
@@ -32,7 +34,7 @@ open PowerSeries
 
 namespace TauCeti
 
-/-- The integral expansion of `1 / j(q) = Δ(q) / c₄(q)³`. -/
+/-- The integral expansion of $`1 / j(q) = \Delta(q) / c_4(q)^3`. -/
 noncomputable def tateReciprocalJ : ℤ⟦X⟧ :=
   tateCurve.Δ * (tateCurve.c₄ ^ 3).invOfUnit 1
 
@@ -40,16 +42,16 @@ noncomputable def tateReciprocalJ : ℤ⟦X⟧ :=
 @[simp] theorem constantCoeff_tateReciprocalJ : constantCoeff tateReciprocalJ = 0 := by
   simp [tateReciprocalJ]
 
-/-- The reciprocal Tate j-series starts with `q`. -/
+/-- The reciprocal Tate j-series starts with $`q`. -/
 @[simp] theorem coeff_one_tateReciprocalJ : coeff 1 tateReciprocalJ = 1 := by
   simp [tateReciprocalJ, coeff_one_mul, constantCoeff_invOfUnit]
 
-/-- Multiplying the reciprocal j-series by `c₄³` gives the Tate discriminant. -/
+/-- Multiplying the reciprocal j-series by $`c_4^3` gives the Tate discriminant. -/
 theorem tateReciprocalJ_mul_c₄_pow_three :
     tateReciprocalJ * tateCurve.c₄ ^ 3 = tateCurve.Δ := by
   rw [tateReciprocalJ, mul_assoc, invOfUnit_mul _ 1 (by simp), mul_one]
 
-/-- The integral compositional inverse of `1 / j(q)`, evaluated later at `1 / j`. -/
+/-- The integral compositional inverse of $`1 / j(q)`, evaluated later at $`1 / j`. -/
 noncomputable def tateParameterSeries : ℤ⟦X⟧ :=
   tateReciprocalJ.substInvOfIsUnit (by simp)
 
@@ -98,7 +100,7 @@ variable {K : Type*} [NormedField K] [CompleteSpace K] [IsUltrametricDist K]
     ← div_eq_mul_inv, tateCurveAt_Δ, tateCurveAt_c₄]
   exact (eq_div_iff (pow_ne_zero 3 hc)).mpr h
 
-/-- The Tate parameter with prescribed invariant `j` of norm greater than one. -/
+/-- The Tate parameter with prescribed invariant {lean}`j` of norm greater than one. -/
 noncomputable def tateParameterOfJ (j : K) (hj : 1 < ‖j‖) : Kˣ :=
   Units.mk0 (evalIntSeries j⁻¹ (norm_inv_lt_one_of_one_lt_norm hj) tateParameterSeries)
     (by
@@ -106,12 +108,12 @@ noncomputable def tateParameterOfJ (j : K) (hj : 1 < ‖j‖) : Kˣ :=
       rw [norm_evalIntSeries_tateParameterSeries]
       exact norm_pos_iff.mpr (inv_ne_zero (norm_pos_iff.mp (zero_lt_one.trans hj))))
 
-/-- The recovered parameter is the inverse reciprocal j-series evaluated at `j⁻¹`. -/
+/-- The recovered parameter is the inverse reciprocal j-series evaluated at $`j^{-1}`. -/
 theorem coe_tateParameterOfJ (j : K) (hj : 1 < ‖j‖) :
     (tateParameterOfJ j hj : K) =
       evalIntSeries j⁻¹ (norm_inv_lt_one_of_one_lt_norm hj) tateParameterSeries := (rfl)
 
-/-- The recovered parameter has norm `‖j‖⁻¹`. -/
+/-- The recovered parameter has norm {lean}`‖j‖⁻¹`. -/
 @[simp] theorem norm_tateParameterOfJ (j : K) (hj : 1 < ‖j‖) :
     ‖(tateParameterOfJ j hj : K)‖ = ‖j‖⁻¹ := by
   rw [coe_tateParameterOfJ, norm_evalIntSeries_tateParameterSeries, norm_inv]

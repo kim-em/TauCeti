@@ -13,117 +13,146 @@ public import TauCeti.RingTheory.Perfect.Colimit
 
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfection of schemes
 
-Let `p` be a prime. The *perfection* of a scheme `X` over `𝔽_p` is the universal perfect scheme
-over `X`: a perfect scheme `X^perf` with a morphism `X^perf ⟶ X` through which every morphism from
-a perfect scheme to `X` factors uniquely. Over an affine open `Spec A` of `X` it is the spectrum
-of the colimit perfection of `A`, and the map `X^perf ⟶ X` is a universal homeomorphism, so passing
-to the perfection does not change the underlying topology, even after base change.
+Let $`p` be a prime. The _perfection_ of a scheme $`X` over $`\mathbb{F}_p` is the universal perfect
+scheme over $`X`: a perfect scheme $`X^{\mathrm{perf}}` with a morphism
+$`X^{\mathrm{perf}} \longrightarrow X` through which every morphism from a perfect scheme to $`X`
+factors uniquely. Over an affine open $`\operatorname{Spec} A` of $`X` it is the spectrum of the
+colimit perfection of $`A`, and the map $`X^{\mathrm{perf}} \longrightarrow X` is a universal
+homeomorphism, so passing to the perfection does not change the underlying topology, even after base
+change.
 
-The file first treats a `p`-radical ring map `φ : A ⟶ B` (Mathlib's `IsPRadical`), of which the
-map from `A` to its colimit perfection `A → A^{1/p} → A^{1/p²} → ⋯` is the main example:
+The file first treats a $`p`-radical ring map $`\varphi : A \longrightarrow B` (Mathlib's
+{name}`IsPRadical`), of which the map from $`A` to its colimit perfection
+$`A \to A^{1/p} \to A^{1/p^2} \to \cdots` is the main example:
 
-* `Spec.map φ : Spec B ⟶ Spec A` is a universal homeomorphism;
-* every morphism from a perfect scheme `Y` to `Spec A` factors uniquely through `Spec.map φ`. When
-  `B` is perfect, the scheme `Spec B` is itself perfect, so `Spec.map φ` is a coreflection of
-  `Spec A` into perfect schemes.
+* {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map φ`, a morphism
+  $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A`, is a universal homeomorphism;
+* every morphism from a perfect scheme $`Y` to $`\operatorname{Spec} A` factors uniquely through
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map φ`. When $`B` is perfect, the scheme
+  $`\operatorname{Spec} B` is itself perfect, so
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map φ` is a coreflection of
+  $`\operatorname{Spec} A` into perfect schemes.
 
-For a general scheme `X` over `𝔽_p`, the perfection is glued with Mathlib's relative gluing on the
-small affine Zariski site from the spectra `Spec (ColimitPerfection Γ(X, U))` over the affine opens
-`U` of `X`. The colimit perfection `TauCeti.ColimitPerfection` is used rather than Mathlib's
-`PerfectClosure`, which needs `CharP Γ(X, U) p` and so excludes the zero ring of sections over the
-empty open; the two agree for rings of characteristic `p`
-(`TauCeti.ColimitPerfection.ringEquivPerfectClosure`). The gluing applies because the colimit
+For a general scheme $`X` over $`\mathbb{F}_p`, the perfection is glued with Mathlib's relative
+gluing on the small affine Zariski site from the spectra
+$`\operatorname{Spec}(\operatorname{ColimitPerfection}(\Gamma(X, U)))` over the affine opens $`U` of
+$`X`. The colimit perfection {name}`TauCeti.ColimitPerfection` is used rather than Mathlib's
+{name}`PerfectClosure`, which needs {name}`CharP` for $`\Gamma(X, U)` at $`p` and so excludes the
+zero ring of sections over the empty open; the two agree for rings of characteristic $`p`
+({name}`TauCeti.ColimitPerfection.ringEquivPerfectClosure`). The gluing applies because the colimit
 perfection commutes with localization; it follows the construction of Mathlib's relative
-normalization `AlgebraicGeometry.Scheme.Hom.normalization`. The universal property then follows
-from the affine case by gluing lifts over the preimages of the affine opens of `X`.
+normalization
+{name (scope := "Mathlib.AlgebraicGeometry.Normalization")}`AlgebraicGeometry.Scheme.Hom.normalization`.
+The universal property then follows from the affine case by gluing lifts over the preimages of the
+affine opens of $`X`.
 
-The universal property makes the perfection functorial: a morphism `f : X ⟶ Y` of schemes over
-`𝔽_p` has a perfection `f^perf : X^perf ⟶ Y^perf`, the unique morphism lying over `f`. It factors as
-a universal homeomorphism `X^perf ⟶ X ×_Y Y^perf` followed by the base change of `f` along
-`Y^perf ⟶ Y`, so the perfection preserves every property of morphisms that is stable under base
-change and composition and holds for universal homeomorphisms. When `f` is étale, the base change
-`X ×_Y Y^perf` is already perfect and the perfection square of `f` is cartesian. Conversely, since
-`f^perf ≫ (Y^perf ⟶ Y) = (X^perf ⟶ X) ≫ f`, the perfection reflects every such property that
-moreover descends along universal homeomorphisms: quasi-compactness, quasi-separatedness,
-separatedness, universal closedness, universal injectivity, surjectivity and being a universal
-homeomorphism.
+The universal property makes the perfection functorial: a morphism $`f : X \longrightarrow Y` of
+schemes over $`\mathbb{F}_p` has a perfection
+$`f^{\mathrm{perf}} : X^{\mathrm{perf}} \longrightarrow Y^{\mathrm{perf}}`, the unique morphism
+lying over $`f`. It factors as a universal homeomorphism
+$`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` followed by the base change of
+$`f` along $`Y^{\mathrm{perf}} \longrightarrow Y`, so the perfection preserves every property of
+morphisms that is stable under base change and composition and holds for universal homeomorphisms.
+When $`f` is étale, the base change $`X \times_Y Y^{\mathrm{perf}}` is already perfect and the
+perfection square of $`f` is cartesian. Conversely, since
+$`f^{\mathrm{perf}} \gg (Y^{\mathrm{perf}} \longrightarrow Y) = (X^{\mathrm{perf}} \longrightarrow X) \gg f`,
+the perfection reflects every such property that moreover descends along universal homeomorphisms:
+quasi-compactness, quasi-separatedness, separatedness, universal closedness, universal injectivity,
+surjectivity and being a universal homeomorphism.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.perfection X p hX`: the perfection `X^perf` of a scheme `X` with
-  `hX : (p : Γ(X, ⊤)) = 0`.
-* `AlgebraicGeometry.Scheme.fromPerfection X p hX`: its structure morphism `X^perf ⟶ X`.
-* `AlgebraicGeometry.Scheme.perfectionCover X p hX`: the open cover of `X^perf` by the spectra
-  `Spec (ColimitPerfection Γ(X, U))` over the affine opens `U` of `X`.
-* `AlgebraicGeometry.Scheme.homPerfectionEquiv`: for a perfect scheme `T`, the bijection
-  `(T ⟶ X^perf) ≃ (T ⟶ X)`.
-* `AlgebraicGeometry.Scheme.Hom.perfection f p hX hY`: the perfection `f^perf : X^perf ⟶ Y^perf` of
-  a morphism `f : X ⟶ Y`.
-* `AlgebraicGeometry.Scheme.Hom.perfectionToPullback f p hX hY`: the comparison morphism
-  `X^perf ⟶ X ×_Y Y^perf`.
-* `AlgebraicGeometry.Scheme.Hom.perfectionIsoPerfectionPullback f p hX hY`: the isomorphism
-  `X^perf ≅ (X ×_Y Y^perf)^perf` lifting the comparison morphism.
+* {forward}`AlgebraicGeometry.Scheme.perfection` of $`X`, $`p` and $`hX`: the perfection
+  $`X^{\mathrm{perf}}` of a scheme $`X` with $`hX : p = 0` in $`\Gamma(X, \top)`.
+* {forward}`AlgebraicGeometry.Scheme.fromPerfection` of $`X`, $`p` and $`hX`: its structure morphism
+  $`X^{\mathrm{perf}} \longrightarrow X`.
+* {forward}`AlgebraicGeometry.Scheme.perfectionCover` of $`X`, $`p` and $`hX`: the open cover of
+  $`X^{\mathrm{perf}}` by the spectra
+  $`\operatorname{Spec}(\operatorname{ColimitPerfection}(\Gamma(X, U)))` over the affine opens $`U`
+  of $`X`.
+* {forward}`AlgebraicGeometry.Scheme.homPerfectionEquiv`: for a perfect scheme $`T`, the bijection
+  $`(T \longrightarrow X^{\mathrm{perf}}) \simeq (T \longrightarrow X)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.perfection` of $`f`, $`p`, $`hX` and $`hY`: the perfection
+  $`f^{\mathrm{perf}} : X^{\mathrm{perf}} \longrightarrow Y^{\mathrm{perf}}` of a morphism
+  $`f : X \longrightarrow Y`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.perfectionToPullback` of $`f`, $`p`, $`hX` and $`hY`: the
+  comparison morphism $`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.perfectionIsoPerfectionPullback` of $`f`, $`p`, $`hX` and
+  $`hY`: the isomorphism $`X^{\mathrm{perf}} \cong (X \times_Y Y^{\mathrm{perf}})^{\mathrm{perf}}`
+  lifting the comparison morphism.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.SpecMap_of_isPRadical`: if `φ` is
-  `p`-radical and `p = 0` in its target, then `Spec.map φ` is a universal homeomorphism.
-* `TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.SpecMap_perfectClosureOf` and
-  `TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.SpecMap_colimitPerfectionOf`: the instances
-  that `Spec (PerfectClosure A p) ⟶ Spec A` and `Spec (ColimitPerfection A p hA) ⟶ Spec A` are
-  universal homeomorphisms.
-* `AlgebraicGeometry.Scheme.IsPerfect.bijective_comp_SpecMap`: for a perfect scheme `Y` and a
-  `p`-radical `φ : A ⟶ B` with `p = 0` in `A`, composition with `Spec.map φ` is a bijection
-  `(Y ⟶ Spec B) → (Y ⟶ Spec A)`.
-* `AlgebraicGeometry.Scheme.IsPerfect.homSpecEquiv`: the corresponding equivalence of hom-sets.
-* `AlgebraicGeometry.Scheme.isPullback_perfectionCover`: over an affine open `U` of `X`, the
-  perfection of `X` is `Spec (ColimitPerfection Γ(X, U))`.
-* `AlgebraicGeometry.Scheme.isUniversalHomeomorphism_fromPerfection`: `X^perf ⟶ X` is a universal
-  homeomorphism.
-* `AlgebraicGeometry.Scheme.isPerfect_perfection`: the perfection is a perfect scheme.
-* `AlgebraicGeometry.Scheme.bijective_comp_fromPerfection`: the universal property, that
-  composition with `X^perf ⟶ X` is a bijection `(T ⟶ X^perf) → (T ⟶ X)` for every perfect `T`.
-* `AlgebraicGeometry.Scheme.isIso_fromPerfection`: a perfect scheme is its own perfection.
-* `AlgebraicGeometry.Scheme.Hom.perfection_comp`: the perfection is functorial.
-* `AlgebraicGeometry.Scheme.isPullback_perfection`: the perfection preserves cartesian squares.
-* `AlgebraicGeometry.Scheme.Hom.isUniversalHomeomorphism_perfectionToPullback`: the comparison
-  morphism `X^perf ⟶ X ×_Y Y^perf` is a universal homeomorphism.
-* `AlgebraicGeometry.Scheme.Hom.perfection_mem_of_isUniversalHomeomorphism_le`: the perfection
-  preserves every property of morphisms that is stable under base change and composition and holds
-  for universal homeomorphisms. In particular the perfection of a quasi-compact, quasi-separated,
-  affine, separated, integral or universally closed morphism, or of a universal homeomorphism, has
-  the same property (Bhatt–Scholze 2017, Lemma 3.4 (i)–(vii), one direction).
-* `AlgebraicGeometry.Scheme.Hom.perfection_mem_iff`: such a property that also descends along
-  a class of morphisms containing the universal homeomorphisms holds for `f` exactly when it holds
-  for `f^perf`.
-* `AlgebraicGeometry.Scheme.Hom.quasiCompact_perfection_iff`,
-  `AlgebraicGeometry.Scheme.Hom.quasiSeparated_perfection_iff`,
-  `AlgebraicGeometry.Scheme.Hom.isSeparated_perfection_iff`,
-  `AlgebraicGeometry.Scheme.Hom.universallyClosed_perfection_iff` and
-  `AlgebraicGeometry.Scheme.Hom.isUniversalHomeomorphism_perfection_iff`: `f` is quasi-compact,
-  quasi-separated, separated, universally closed or a universal homeomorphism exactly when `f^perf`
-  is (Bhatt–Scholze 2017, Lemma 3.4 (i), (ii), (iv), (vi), (vii)); likewise for surjectivity and
-  universal injectivity.
-* `AlgebraicGeometry.Scheme.Hom.isIso_perfectionToPullback_iff`: the comparison morphism is an
-  isomorphism exactly when `X ×_Y Y^perf` is perfect.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_perfection_iff`: the perfection square of `f` is
-  cartesian exactly when `X ×_Y Y^perf` is perfect.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_perfection_of_etale`: the perfection square of an étale
-  morphism is cartesian; hence the perfection of an étale morphism or of an open immersion is again
-  étale or an open immersion (Bhatt–Scholze 2017, Lemma 3.4 (ix), (xi)).
-* `AlgebraicGeometry.Scheme.Hom.isPullback_perfection_app`: over an affine open with affine
+* {forward}`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.SpecMap_of_isPRadical`: if $`\varphi`
+  is $`p`-radical and $`p = 0` in its target, then
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map φ` is a universal homeomorphism.
+* {forward}`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.SpecMap_perfectClosureOf` and
+  {forward}`TauCeti.AlgebraicGeometry.IsUniversalHomeomorphism.SpecMap_colimitPerfectionOf`: the
+  instances that
+  $`\operatorname{Spec}(\operatorname{PerfectClosure}(A, p)) \longrightarrow \operatorname{Spec} A`
+  and
+  $`\operatorname{Spec}(\operatorname{ColimitPerfection}(A, p, hA)) \longrightarrow \operatorname{Spec} A`
+  are universal homeomorphisms.
+* {forward}`AlgebraicGeometry.Scheme.IsPerfect.bijective_comp_SpecMap`: for a perfect scheme $`Y`
+  and a $`p`-radical $`\varphi : A \longrightarrow B` with $`p = 0` in $`A`, composition with
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map φ` is a bijection
+  $`(Y \longrightarrow \operatorname{Spec} B) \to (Y \longrightarrow \operatorname{Spec} A)`.
+* {forward}`AlgebraicGeometry.Scheme.IsPerfect.homSpecEquiv`: the corresponding equivalence of
+  hom-sets.
+* {forward}`AlgebraicGeometry.Scheme.isPullback_perfectionCover`: over an affine open $`U` of $`X`,
+  the perfection of $`X` is $`\operatorname{Spec}(\operatorname{ColimitPerfection}(\Gamma(X, U)))`.
+* {forward}`AlgebraicGeometry.Scheme.isUniversalHomeomorphism_fromPerfection`:
+  $`X^{\mathrm{perf}} \longrightarrow X` is a universal homeomorphism.
+* {forward}`AlgebraicGeometry.Scheme.isPerfect_perfection`: the perfection is a perfect scheme.
+* {forward}`AlgebraicGeometry.Scheme.bijective_comp_fromPerfection`: the universal property, that
+  composition with $`X^{\mathrm{perf}} \longrightarrow X` is a bijection
+  $`(T \longrightarrow X^{\mathrm{perf}}) \to (T \longrightarrow X)` for every perfect $`T`.
+* {forward}`AlgebraicGeometry.Scheme.isIso_fromPerfection`: a perfect scheme is its own perfection.
+* {forward}`AlgebraicGeometry.Scheme.Hom.perfection_comp`: the perfection is functorial.
+* {forward}`AlgebraicGeometry.Scheme.isPullback_perfection`: the perfection preserves cartesian
+  squares.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isUniversalHomeomorphism_perfectionToPullback`: the
+  comparison morphism $`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` is a
+  universal homeomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.perfection_mem_of_isUniversalHomeomorphism_le`: the
+  perfection preserves every property of morphisms that is stable under base change and composition
+  and holds for universal homeomorphisms. In particular the perfection of a quasi-compact,
+  quasi-separated, affine, separated, integral or universally closed morphism, or of a universal
+  homeomorphism, has the same property (Bhatt–Scholze 2017, Lemma 3.4 (i)–(vii), one direction).
+* {forward}`AlgebraicGeometry.Scheme.Hom.perfection_mem_iff`: such a property that also descends
+  along a class of morphisms containing the universal homeomorphisms holds for $`f` exactly when it
+  holds for $`f^{\mathrm{perf}}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.quasiCompact_perfection_iff`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.quasiSeparated_perfection_iff`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.isSeparated_perfection_iff`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.universallyClosed_perfection_iff` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.isUniversalHomeomorphism_perfection_iff`: $`f` is
+  quasi-compact, quasi-separated, separated, universally closed or a universal homeomorphism exactly
+  when $`f^{\mathrm{perf}}` is (Bhatt–Scholze 2017, Lemma 3.4 (i), (ii), (iv), (vi), (vii));
+  likewise for surjectivity and universal injectivity.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_perfectionToPullback_iff`: the comparison morphism is
+  an isomorphism exactly when $`X \times_Y Y^{\mathrm{perf}}` is perfect.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_perfection_iff`: the perfection square of $`f`
+  is cartesian exactly when $`X \times_Y Y^{\mathrm{perf}}` is perfect.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_perfection_of_etale`: the perfection square of
+  an étale morphism is cartesian; hence the perfection of an étale morphism or of an open immersion
+  is again étale or an open immersion (Bhatt–Scholze 2017, Lemma 3.4 (ix), (xi)).
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_perfection_app`: over an affine open with affine
   preimage, the perfection of a morphism is the spectrum of the induced map on colimit perfections.
-  By `TauCeti.ColimitPerfection.map_surjective` and Mathlib's criterion for closed immersions,
-  `AlgebraicGeometry.Scheme.Hom.isClosedImmersion_perfection` makes the perfection of a closed
-  immersion a closed immersion (Bhatt–Scholze 2017, Lemma 3.4 (viii)).
+  By {name}`TauCeti.ColimitPerfection.map_surjective` and Mathlib's criterion for closed immersions,
+  {forward}`AlgebraicGeometry.Scheme.Hom.isClosedImmersion_perfection` makes the perfection of a
+  closed immersion a closed immersion (Bhatt–Scholze 2017, Lemma 3.4 (viii)).
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math.
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math.
   209 (2017), Definition 3.1, Lemma 3.4 and Proposition 3.13.
 * The Stacks Project, [Tag 04DF](https://stacks.math.columbia.edu/tag/04DF), the integral
   characterization of universal homeomorphisms.
@@ -143,9 +172,9 @@ open _root_.AlgebraicGeometry
 
 variable {A B : CommRingCat.{u}} (φ : A ⟶ B) (p : ℕ) [Fact p.Prime]
 
-/-- **The spectrum of a `p`-radical ring map is a universal homeomorphism.** If `φ : A ⟶ B` is
-`p`-radical and `p = 0` in `B`, then `Spec.map φ : Spec B ⟶ Spec A` is integral, universally
-injective and surjective. -/
+/-- *The spectrum of a {lean}`p`-radical ring map is a universal homeomorphism.* If
+$`\varphi : A \longrightarrow B` is {lean}`p`-radical and $`p = 0` in {lean}`B`, then
+{lean}`Spec.map φ : Spec B ⟶ Spec A` is integral, universally injective and surjective. -/
 theorem IsUniversalHomeomorphism.SpecMap_of_isPRadical [IsPRadical φ.hom p] (hB : (p : B) = 0) :
     IsUniversalHomeomorphism (Spec.map φ) := by
   refine (IsUniversalHomeomorphism.SpecMap_iff φ).2
@@ -157,15 +186,18 @@ theorem IsUniversalHomeomorphism.SpecMap_of_isPRadical [IsPRadical φ.hom p] (hB
     (CharP.charP_iff_prime_eq_zero Fact.out).2 (by rw [← map_natCast g₁, hB, map_zero])
   exact IsPRadical.injective_comp K φ.hom p hg
 
-/-- **The perfection of an affine scheme is a universal homeomorphism**: for a ring `A` of
-characteristic `p`, the map `Spec (PerfectClosure A p) ⟶ Spec A` is a universal homeomorphism. -/
+/-- *The perfection of an affine scheme is a universal homeomorphism*: for a ring {lean}`A` of
+characteristic {lean}`p`, the map
+$`\operatorname{Spec}(\operatorname{PerfectClosure}(A, p)) \longrightarrow \operatorname{Spec} A` is
+a universal homeomorphism.
+-/
 instance IsUniversalHomeomorphism.SpecMap_perfectClosureOf (A : Type u) [CommRing A] [CharP A p] :
     IsUniversalHomeomorphism (Spec.map (CommRingCat.ofHom (PerfectClosure.of A p))) :=
   have : IsPRadical (CommRingCat.ofHom (PerfectClosure.of A p)).hom p :=
     PerfectClosure.isPRadical A p
   SpecMap_of_isPRadical _ p (CharP.cast_eq_zero _ p)
 
-/-- The spectrum of the map from a ring in which `p` vanishes to its colimit perfection is a
+/-- The spectrum of the map from a ring in which {lean}`p` vanishes to its colimit perfection is a
 universal homeomorphism. -/
 instance IsUniversalHomeomorphism.SpecMap_colimitPerfectionOf (A : Type u) [CommRing A]
     (hA : (p : A) = 0) :
@@ -181,9 +213,10 @@ namespace AlgebraicGeometry.Scheme.IsPerfect
 variable {A B : CommRingCat.{u}} (φ : A ⟶ B) {p : ℕ} [Fact p.Prime] (Y : Scheme.{u})
   [IsPerfect Y p]
 
-/-- **Morphisms from a perfect scheme lift uniquely along the spectrum of a `p`-radical map.** If
-`Y` is perfect and `φ : A ⟶ B` is `p`-radical with `p = 0` in `A`, then composition with
-`Spec.map φ` is a bijection from morphisms `Y ⟶ Spec B` to morphisms `Y ⟶ Spec A`. -/
+/-- *Morphisms from a perfect scheme lift uniquely along the spectrum of a {lean}`p`-radical map.*
+If {lean}`Y` is perfect and $`\varphi : A \longrightarrow B` is {lean}`p`-radical with $`p = 0` in
+{lean}`A`, then composition with {lean}`Spec.map φ` is a bijection from morphisms {lean}`Y ⟶ Spec B`
+to morphisms {lean}`Y ⟶ Spec A`. -/
 theorem bijective_comp_SpecMap [IsPRadical φ.hom p] (hA : (p : A) = 0) :
     Function.Bijective fun f : Y ⟶ Spec B ↦ f ≫ Spec.map φ := by
   -- Under the Γ–Spec adjunction, a morphism `Y ⟶ Spec R` is a ring map `R ⟶ Γ(Y, ⊤)`, and composing
@@ -200,9 +233,9 @@ theorem bijective_comp_SpecMap [IsPRadical φ.hom p] (hA : (p : A) = 0) :
   ext1 f
   simp [← he]
 
-/-- For a perfect scheme `Y` and a `p`-radical `φ : A ⟶ B` with `p = 0` in `A`, the bijection
-`(Y ⟶ Spec B) ≃ (Y ⟶ Spec A)` given by composition with `Spec.map φ`. Its inverse lifts a morphism
-`Y ⟶ Spec A` to `Spec B`. -/
+/-- For a perfect scheme {lean}`Y` and a {lean}`p`-radical $`\varphi : A \longrightarrow B` with
+$`p = 0` in {lean}`A`, the bijection {lean}`(Y ⟶ Spec B) ≃ (Y ⟶ Spec A)` given by composition with
+{lean}`Spec.map φ`. Its inverse lifts a morphism {lean}`Y ⟶ Spec A` to {lean}`Spec B`. -/
 noncomputable def homSpecEquiv [IsPRadical φ.hom p] (hA : (p : A) = 0) :
     (Y ⟶ Spec B) ≃ (Y ⟶ Spec A) :=
   .ofBijective _ (bijective_comp_SpecMap φ Y hA)
@@ -212,8 +245,8 @@ theorem homSpecEquiv_apply [IsPRadical φ.hom p] (hA : (p : A) = 0) (f : Y ⟶ S
     homSpecEquiv φ Y hA f = f ≫ Spec.map φ :=
   (rfl)
 
-/-- The lift of a morphism `g : Y ⟶ Spec A` along `Spec.map φ` composes with `Spec.map φ` to
-`g`. -/
+/-- The lift of a morphism {lean}`g : Y ⟶ Spec A` along {lean}`Spec.map φ` composes with
+{lean}`Spec.map φ` to {lean}`g`. -/
 @[reassoc (attr := simp)]
 theorem homSpecEquiv_symm_comp [IsPRadical φ.hom p] (hA : (p : A) = 0) (g : Y ⟶ Spec A) :
     (homSpecEquiv φ Y hA).symm g ≫ Spec.map φ = g :=
@@ -233,7 +266,7 @@ section ColimitPerfection
 
 variable {A : Type u} [CommRing A] {p : ℕ} [Fact p.Prime]
 
-/-- The spectrum of the colimit perfection of a ring in which `p` vanishes is perfect. -/
+/-- The spectrum of the colimit perfection of a ring in which {lean}`p` vanishes is perfect. -/
 instance isPerfect_Spec_colimitPerfection (hA : (p : A) = 0) :
     IsPerfect (Spec (.of (ColimitPerfection A p hA))) p :=
   (isPerfect_Spec_iff _).2 ⟨ColimitPerfection.natCast_eq_zero, inferInstance⟩
@@ -244,8 +277,8 @@ section Construction
 
 variable (X : Scheme.{u}) (p : ℕ) [Fact p.Prime] (hX : (p : Γ(X, ⊤)) = 0)
 
-/-- The presheaf of colimit perfections of the rings of sections of a scheme `X` over `𝔽_p`,
-`U ↦ ColimitPerfection Γ(X, U)`. -/
+/-- The presheaf of colimit perfections of the rings of sections of a scheme {name}`X` over
+$`\mathbb{F}_p`, $`U \mapsto \operatorname{ColimitPerfection}(\Gamma(X, U))`. -/
 @[expose]
 def perfectionPresheaf : X.Opensᵒᵖ ⥤ CommRingCat.{u} where
   obj U := .of (ColimitPerfection Γ(X, U.unop) p (natCast_app_eq_zero hX U.unop))
@@ -269,7 +302,7 @@ theorem perfectionPresheaf_map {U V : X.Opensᵒᵖ} (i : U ⟶ V) :
       CommRingCat.ofHom (ColimitPerfection.map _ _ (X.presheaf.map i).hom) :=
   (rfl)
 
-/-- The structure morphism from the structure presheaf of `X` to its presheaf of colimit
+/-- The structure morphism from the structure presheaf of {name}`X` to its presheaf of colimit
 perfections. -/
 def toPerfectionPresheaf : X.presheaf ⟶ X.perfectionPresheaf p hX where
   app U := CommRingCat.ofHom (ColimitPerfection.of _ p _)
@@ -283,9 +316,9 @@ theorem toPerfectionPresheaf_app (U : X.Opensᵒᵖ) :
       CommRingCat.ofHom (ColimitPerfection.of _ p (natCast_app_eq_zero hX U.unop)) :=
   (rfl)
 
-/-- On the affine opens of `X`, the presheaf of colimit perfections is coequifibered over the
-structure presheaf: over a basic open `D(f)` of an affine open `U`, it is the localization away
-from `f` of the colimit perfection of `Γ(X, U)`. -/
+/-- On the affine opens of {name}`X`, the presheaf of colimit perfections is coequifibered over the
+structure presheaf: over a basic open $`D(f)` of an affine open $`U`, it is the localization away
+from {lean}`f` of the colimit perfection of $`\Gamma(X, U)`. -/
 theorem coequifibered_toPerfectionPresheaf :
     ((toOpensFunctor X).op.whiskerLeft (X.toPerfectionPresheaf p hX)).Coequifibered :=
   coequifibered_iff_forall_isLocalizationAway.mpr fun U f ↦
@@ -293,26 +326,29 @@ theorem coequifibered_toPerfectionPresheaf :
     ColimitPerfection.isLocalization_away (A' := Γ(X, X.basicOpen f))
       (hA := natCast_app_eq_zero hX U.val) f (natCast_app_eq_zero hX _)
 
-/-- The relative gluing datum of the perfection of `X`: the affine schemes
-`Spec (ColimitPerfection Γ(X, U))` over the affine opens `U` of `X`. -/
+/-- The relative gluing datum of the perfection of {name}`X`: the affine schemes
+$`\operatorname{Spec}(\operatorname{ColimitPerfection}(\Gamma(X, U)))` over the affine opens $`U` of
+{name}`X`. -/
 @[expose]
 def perfectionGluingData : (directedCover X).RelativeGluingData :=
   relativeGluingData (X.coequifibered_toPerfectionPresheaf p hX)
 
-/-- The *perfection* `X^perf` of a scheme `X` over `𝔽_p`, glued from the spectra of the colimit
-perfections `Spec (ColimitPerfection Γ(X, U))` over the affine opens `U` of `X`. It is perfect
-(`AlgebraicGeometry.Scheme.isPerfect_perfection`) and universal among perfect schemes over `X`
-(`AlgebraicGeometry.Scheme.bijective_comp_fromPerfection`). -/
+/-- The _perfection_ $`X^{\mathrm{perf}}` of a scheme {name}`X` over $`\mathbb{F}_p`, glued from the
+spectra of the colimit perfections
+$`\operatorname{Spec}(\operatorname{ColimitPerfection}(\Gamma(X, U)))` over the affine opens $`U` of
+{name}`X`. It is perfect ({forward}`AlgebraicGeometry.Scheme.isPerfect_perfection`) and universal
+among perfect schemes over {name}`X`
+({forward}`AlgebraicGeometry.Scheme.bijective_comp_fromPerfection`). -/
 @[expose]
 def perfection : Scheme.{u} :=
   (X.perfectionGluingData p hX).glued
 
-/-- The structure morphism `X^perf ⟶ X` of the perfection. -/
+/-- The structure morphism $`X^{\mathrm{perf}} \longrightarrow X` of the perfection. -/
 def fromPerfection : X.perfection p hX ⟶ X :=
   (X.perfectionGluingData p hX).toBase
 
-/-- The open cover of the perfection of `X` by the spectra of the colimit perfections of the rings
-of sections of `X` over its affine opens. -/
+/-- The open cover of the perfection of {name}`X` by the spectra of the colimit perfections of the
+rings of sections of {name}`X` over its affine opens. -/
 @[expose]
 def perfectionCover : (X.perfection p hX).OpenCover :=
   (X.perfectionGluingData p hX).cover
@@ -326,27 +362,29 @@ theorem perfectionCover_X (U : X.AffineZariskiSite) :
       Spec (.of (ColimitPerfection Γ(X, U.val) p (natCast_app_eq_zero hX U.val))) :=
   (rfl)
 
-/-- Over an affine open `U` of `X`, the structure morphism of the perfection is `Spec` of the map
-from `Γ(X, U)` to its colimit perfection. -/
+/-- Over an affine open {lean}`U` of {name}`X`, the structure morphism of the perfection is
+{name}`Spec` of the map from $`\Gamma(X, U)` to its colimit perfection. -/
 @[reassoc (attr := simp)]
 theorem perfectionCover_f_fromPerfection (U : X.AffineZariskiSite) :
     (X.perfectionCover p hX).f U ≫ X.fromPerfection p hX =
       Spec.map ((X.toPerfectionPresheaf p hX).app (op U.val)) ≫ U.property.fromSpec :=
   relativeGluingData_cover_f_toBase (X.coequifibered_toPerfectionPresheaf p hX) U
 
-/-- The map from the ring of sections of `X` over an open to its colimit perfection is
-`p`-radical. -/
+/-- The map from the ring of sections of {name}`X` over an open to its colimit perfection is
+{lean}`p`-radical. -/
 instance isPRadical_toPerfectionPresheaf_app (U : X.Opensᵒᵖ) :
     IsPRadical ((X.toPerfectionPresheaf p hX).app U).hom p :=
   ColimitPerfection.isPRadical _ p _
 
-/-- The preimage of an affine open `U` of `X` in the perfection is the chart over `U`. -/
+/-- The preimage of an affine open {lean}`U` of {name}`X` in the perfection is the chart over
+{lean}`U`. -/
 theorem fromPerfection_preimage (U : X.AffineZariskiSite) :
     X.fromPerfection p hX ⁻¹ᵁ U.val = ((X.perfectionCover p hX).f U).opensRange :=
   relativeGluingData_toBase_preimage (X.coequifibered_toPerfectionPresheaf p hX) U
 
-/-- **The perfection is affine-locally the colimit perfection**: over an affine open `U` of `X`,
-the perfection of `X` is `Spec (ColimitPerfection Γ(X, U))`. -/
+/-- *The perfection is affine-locally the colimit perfection*: over an affine open {lean}`U` of
+{name}`X`, the perfection of {name}`X` is
+$`\operatorname{Spec}(\operatorname{ColimitPerfection}(\Gamma(X, U)))`. -/
 theorem isPullback_perfectionCover (U : X.AffineZariskiSite) :
     IsPullback (Spec.map ((X.toPerfectionPresheaf p hX).app (op U.val)) ≫ U.property.isoSpec.inv)
       ((X.perfectionCover p hX).f U) U.val.ι (X.fromPerfection p hX) :=
@@ -357,8 +395,8 @@ instance isAffineHom_fromPerfection : IsAffineHom (X.fromPerfection p hX) :=
   isAffineHom_relativeGluingData_toBase (X.coequifibered_toPerfectionPresheaf p hX)
 
 /-- A morphism property which is local on the target holds for the structure morphism of the
-perfection of `X` exactly when it holds for `Spec` of the maps from the rings of sections of `X`
-over its affine opens to their colimit perfections. -/
+perfection of {name}`X` exactly when it holds for {name}`Spec` of the maps from the rings of
+sections of {name}`X` over its affine opens to their colimit perfections. -/
 theorem fromPerfection_iff (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P] :
     P (X.fromPerfection p hX) ↔ ∀ U : X.affineOpens,
       P (Spec.map (CommRingCat.ofHom (ColimitPerfection.of _ p (natCast_app_eq_zero hX U.val))))
@@ -374,22 +412,22 @@ theorem fromPerfection_iff (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTa
   -- has underlying open `U.1`, by definition.
   rfl
 
-/-- **The perfection of a scheme is a universal homeomorphism onto it.** -/
+/-- *The perfection of a scheme is a universal homeomorphism onto it.* -/
 instance isUniversalHomeomorphism_fromPerfection :
     IsUniversalHomeomorphism (X.fromPerfection p hX) :=
   (X.fromPerfection_iff p hX _).2 fun _ ↦ inferInstance
 
-/-- The prime `p` vanishes on the perfection of `X`. -/
+/-- The prime {lean}`p` vanishes on the perfection of {name}`X`. -/
 theorem natCast_perfection_eq_zero : (p : Γ(X.perfection p hX, ⊤)) = 0 :=
   natCast_eq_zero_of_hom (X.fromPerfection p hX) hX
 
-/-- **The perfection of a scheme is perfect**: it is covered by the spectra of colimit
+/-- *The perfection of a scheme is perfect*: it is covered by the spectra of colimit
 perfections, which are perfect. -/
 instance isPerfect_perfection : IsPerfect (X.perfection p hX) p :=
   IsPerfect.of_openCover (X.perfectionCover p hX)
     (fun U ↦ isPerfect_Spec_colimitPerfection (natCast_app_eq_zero hX U.val))
 
-/-- **A perfect scheme is its own perfection**: the structure morphism of the perfection of a
+/-- *A perfect scheme is its own perfection*: the structure morphism of the perfection of a
 perfect scheme is an isomorphism. -/
 instance isIso_fromPerfection [IsPerfect X p] : IsIso (X.fromPerfection p hX) := by
   refine (MorphismProperty.isomorphisms.iff _).1
@@ -406,8 +444,8 @@ section UniversalProperty
 variable {X p hX} {T : Scheme.{u}} [IsPerfect T p]
 
 omit [IsPerfect T p] in
-/-- A morphism to the perfection of `X` maps the preimage of an affine open `U` of `X` into the
-chart of the perfection over `U`. -/
+/-- A morphism to the perfection of {name}`X` maps the preimage of an affine open {lean}`U` of
+{name}`X` into the chart of the perfection over {lean}`U`. -/
 private theorem range_comp_subset_range_perfectionCover_f (c : T ⟶ X.perfection p hX)
     (U : X.AffineZariskiSite) {W : T.Opens} (hW : W ≤ (c ≫ X.fromPerfection p hX) ⁻¹ᵁ U.val) :
     Set.range (W.ι ≫ c) ⊆ Set.range ((X.perfectionCover p hX).f U) := by
@@ -416,8 +454,9 @@ private theorem range_comp_subset_range_perfectionCover_f (c : T ⟶ X.perfectio
   rw [fromPerfection_preimage] at hx
   exact hx
 
-/-- **Morphisms from a perfect scheme to the perfection are determined over `X`**: two morphisms
-`T ⟶ X^perf` from a perfect scheme `T` agree once they agree after composing to `X`. -/
+/-- *Morphisms from a perfect scheme to the perfection are determined over {name}`X`*: two morphisms
+$`T \longrightarrow X^{\mathrm{perf}}` from a perfect scheme {lean}`T` agree once they agree after
+composing to {name}`X`. -/
 theorem perfection_hom_ext {a b : T ⟶ X.perfection p hX}
     (h : a ≫ X.fromPerfection p hX = b ≫ X.fromPerfection p hX) : a = b := by
   refine (T.openCoverOfIsOpenCover _
@@ -448,8 +487,8 @@ theorem perfection_hom_ext {a b : T ⟶ X.perfection p hX}
       ((congrArg (W.ι ≫ ·) h).trans (key b _ hb).symm)))
   exact ha.symm.trans ((congrArg (· ≫ ι) hl).trans hb)
 
-/-- The lift of a morphism `T ⟶ X` from a perfect scheme `T` to the chart of the perfection of
-`X` over an affine open `U`, defined on the preimage of `U`. -/
+/-- The lift of a morphism $`T \longrightarrow X` from a perfect scheme {lean}`T` to the chart of
+the perfection of {name}`X` over an affine open {lean}`U`, defined on the preimage of {lean}`U`. -/
 private def liftPerfectionCover (g : T ⟶ X) (U : X.AffineZariskiSite) :
     (g ⁻¹ᵁ U.val : Scheme) ⟶ X.perfection p hX :=
   (IsPerfect.homSpecEquiv ((X.toPerfectionPresheaf p hX).app (op U.val)) (g ⁻¹ᵁ U.val)
@@ -467,9 +506,10 @@ private theorem liftPerfectionCover_fromPerfection (g : T ⟶ X) (U : X.AffineZa
   refine (Category.assoc _ _ _).trans ?_
   exact (_ ≫= U.property.isoSpec_hom_fromSpec).trans (morphismRestrict_ι g U.val)
 
-/-- **The universal property of the perfection.** For a perfect scheme `T`, composition with the
-structure morphism `X^perf ⟶ X` is a bijection from morphisms `T ⟶ X^perf` to morphisms
-`T ⟶ X`. Thus the perfection is a coreflection of `X` into perfect schemes. -/
+/-- *The universal property of the perfection.* For a perfect scheme {lean}`T`, composition with the
+structure morphism $`X^{\mathrm{perf}} \longrightarrow X` is a bijection from morphisms
+$`T \longrightarrow X^{\mathrm{perf}}` to morphisms $`T \longrightarrow X`. Thus the perfection is a
+coreflection of {name}`X` into perfect schemes. -/
 theorem bijective_comp_fromPerfection :
     Function.Bijective fun g : T ⟶ X.perfection p hX ↦ g ≫ X.fromPerfection p hX := by
   refine ⟨fun a b h ↦ perfection_hom_ext h, fun g ↦ ?_⟩
@@ -488,8 +528,10 @@ theorem bijective_comp_fromPerfection :
 
 variable (X p hX T)
 
-/-- For a perfect scheme `T`, the bijection `(T ⟶ X^perf) ≃ (T ⟶ X)` given by composition with the
-structure morphism of the perfection. Its inverse lifts a morphism `T ⟶ X` to the perfection. -/
+/-- For a perfect scheme {lean}`T`, the bijection
+$`(T \longrightarrow X^{\mathrm{perf}}) \simeq (T \longrightarrow X)` given by composition with the
+structure morphism of the perfection. Its inverse lifts a morphism $`T \longrightarrow X` to the
+perfection. -/
 def homPerfectionEquiv : (T ⟶ X.perfection p hX) ≃ (T ⟶ X) :=
   .ofBijective _ bijective_comp_fromPerfection
 
@@ -500,14 +542,15 @@ theorem homPerfectionEquiv_apply (g : T ⟶ X.perfection p hX) :
     X.homPerfectionEquiv p hX T g = g ≫ X.fromPerfection p hX :=
   (rfl)
 
-/-- The lift of a morphism `g : T ⟶ X` to the perfection composes with `X^perf ⟶ X` to `g`. -/
+/-- The lift of a morphism $`g : T \longrightarrow X` to the perfection composes with
+$`X^{\mathrm{perf}} \longrightarrow X` to {lean}`g`. -/
 @[reassoc (attr := simp)]
 theorem homPerfectionEquiv_symm_comp (g : T ⟶ X) :
     (X.homPerfectionEquiv p hX T).symm g ≫ X.fromPerfection p hX = g :=
   (X.homPerfectionEquiv p hX T).apply_symm_apply g
 
-/-- The lift to the perfection is natural in the perfect source: lifting `h ≫ g` for a morphism
-`h : T' ⟶ T` of perfect schemes is `h` followed by the lift of `g`. -/
+/-- The lift to the perfection is natural in the perfect source: lifting $`h \gg g` for a morphism
+$`h : T' \longrightarrow T` of perfect schemes is {lean}`h` followed by the lift of {lean}`g`. -/
 @[simp, reassoc]
 theorem homPerfectionEquiv_symm_comp_left {T' : Scheme.{u}} [IsPerfect T' p] (h : T' ⟶ T)
     (g : T ⟶ X) :
@@ -529,18 +572,22 @@ variable {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (p : ℕ) [Fact p.Prim
 
 namespace Hom
 
-/-- The *perfection* `f^perf : X^perf ⟶ Y^perf` of a morphism `f : X ⟶ Y` of schemes over `𝔽_p`:
-the unique morphism lying over `f`, that is with `f^perf ≫ (Y^perf ⟶ Y) = (X^perf ⟶ X) ≫ f`. -/
+/-- The _perfection_ $`f^{\mathrm{perf}} : X^{\mathrm{perf}} \longrightarrow Y^{\mathrm{perf}}` of a
+morphism $`f : X \longrightarrow Y` of schemes over $`\mathbb{F}_p`: the unique morphism lying over
+{lean}`f`, that is with
+$`f^{\mathrm{perf}} \gg (Y^{\mathrm{perf}} \longrightarrow Y) = (X^{\mathrm{perf}} \longrightarrow X) \gg f`.
+-/
 def perfection : X.perfection p hX ⟶ Y.perfection p hY :=
   (Y.homPerfectionEquiv p hY _).symm (X.fromPerfection p hX ≫ f)
 
-/-- The perfection of `f` lies over `f`. -/
+/-- The perfection of {lean}`f` lies over {lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem perfection_fromPerfection :
     f.perfection p hX hY ≫ Y.fromPerfection p hY = X.fromPerfection p hX ≫ f :=
   homPerfectionEquiv_symm_comp _
 
-/-- The perfection of `f` is the only morphism `X^perf ⟶ Y^perf` lying over `f`. -/
+/-- The perfection of {lean}`f` is the only morphism
+$`X^{\mathrm{perf}} \longrightarrow Y^{\mathrm{perf}}` lying over {lean}`f`. -/
 @[simp]
 theorem eq_perfection_iff (φ : X.perfection p hX ⟶ Y.perfection p hY) :
     φ = f.perfection p hX hY ↔ φ ≫ Y.fromPerfection p hY = X.fromPerfection p hX ≫ f :=
@@ -551,8 +598,9 @@ theorem eq_perfection_iff (φ : X.perfection p hX ⟶ Y.perfection p hY) :
 theorem perfection_id : Hom.perfection (𝟙 X) p hX hX = 𝟙 _ :=
   perfection_hom_ext (by simp)
 
-/-- The perfection is functorial. The intermediate hypothesis that `p` vanishes on `Y` is the one
-induced by `g`, so that `simp` can apply this lemma; any other proof of it is equal to this one. -/
+/-- The perfection is functorial. The intermediate hypothesis that {lean}`p` vanishes on {lean}`Y`
+is the one induced by {lean}`g`, so that {tactic}`simp` can apply this lemma; any other proof of it
+is equal to this one. -/
 @[reassoc, simp]
 theorem perfection_comp :
     (f ≫ g).perfection p hX hZ = f.perfection p hX (natCast_eq_zero_of_hom g hZ) ≫
@@ -565,26 +613,27 @@ instance [IsIso f] : IsIso (f.perfection p hX hY) :=
 
 end Hom
 
-/-- The lift to the perfection is natural in the target: lifting `g ≫ f` to the perfection of `Y`
-is the lift of `g` to the perfection of `X` followed by the perfection of `f`. -/
+/-- The lift to the perfection is natural in the target: lifting $`g \gg f` to the perfection of
+{lean}`Y` is the lift of {lean}`g` to the perfection of {name}`X` followed by the perfection of
+{lean}`f`. -/
 @[reassoc (attr := simp)]
 theorem homPerfectionEquiv_symm_comp_perfection {T : Scheme.{u}} [IsPerfect T p] (g : T ⟶ X) :
     (X.homPerfectionEquiv p hX T).symm g ≫ f.perfection p hX hY =
       (Y.homPerfectionEquiv p hY T).symm (g ≫ f) :=
   perfection_hom_ext (by simp)
 
-/-- The perfection of the structure morphism `X^perf ⟶ X` is an isomorphism
-`(X^perf)^perf ≅ X^perf`: it is the structure morphism of the perfection of the perfect scheme
-`X^perf`. -/
+/-- The perfection of the structure morphism $`X^{\mathrm{perf}} \longrightarrow X` is an
+isomorphism $`(X^{\mathrm{perf}})^{\mathrm{perf}} \cong X^{\mathrm{perf}}`: it is the structure
+morphism of the perfection of the perfect scheme $`X^{\mathrm{perf}}`. -/
 instance isIso_perfection_fromPerfection (hX' : (p : Γ(X.perfection p hX, ⊤)) = 0) :
     IsIso ((X.fromPerfection p hX).perfection p hX' hX) := by
   rw [← ((X.fromPerfection p hX).eq_perfection_iff p hX' hX
     ((X.perfection p hX).fromPerfection p hX')).2 rfl]
   infer_instance
 
-/-- **The perfection preserves pullbacks.** The perfection of a cartesian square of schemes over
-`𝔽_p` is cartesian, since the perfection is a coreflection into perfect schemes and a fibre product
-of perfect schemes is perfect. -/
+/-- *The perfection preserves pullbacks.* The perfection of a cartesian square of schemes over
+$`\mathbb{F}_p` is cartesian, since the perfection is a coreflection into perfect schemes and a
+fibre product of perfect schemes is perfect. -/
 theorem isPullback_perfection {W S : Scheme.{u}} {fst : W ⟶ X} {snd : W ⟶ Y} {f₁ : X ⟶ S}
     {g₁ : Y ⟶ S} (h : IsPullback fst snd f₁ g₁) (hW : (p : Γ(W, ⊤)) = 0)
     (hS : (p : Γ(S, ⊤)) = 0) :
@@ -611,8 +660,9 @@ theorem isPullback_perfection {W S : Scheme.{u}} {fst : W ⟶ X} {snd : W ⟶ Y}
 
 namespace Hom
 
-/-- The comparison morphism `X^perf ⟶ X ×_Y Y^perf` from the perfection of `X` to the base change
-of `f` along the perfection of `Y`, with components `X^perf ⟶ X` and `f^perf`. -/
+/-- The comparison morphism $`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` from
+the perfection of {name}`X` to the base change of {lean}`f` along the perfection of {lean}`Y`, with
+components $`X^{\mathrm{perf}} \longrightarrow X` and $`f^{\mathrm{perf}}`. -/
 def perfectionToPullback : X.perfection p hX ⟶ pullback f (Y.fromPerfection p hY) :=
   pullback.lift (X.fromPerfection p hX) (f.perfection p hX hY)
     (f.perfection_fromPerfection p hX hY).symm
@@ -627,9 +677,11 @@ theorem perfectionToPullback_snd :
     f.perfectionToPullback p hX hY ≫ pullback.snd _ _ = f.perfection p hX hY :=
   pullback.lift_snd _ _ _
 
-/-- **The perfection of `X` is also the perfection of the base change `X ×_Y Y^perf`.** The
-comparison morphism `X^perf ⟶ X ×_Y Y^perf` lifts to an isomorphism `X^perf ≅ (X ×_Y Y^perf)^perf`,
-whose inverse is the perfection of the projection `X ×_Y Y^perf ⟶ X`. -/
+/-- *The perfection of {name}`X` is also the perfection of the base change
+$`X \times_Y Y^{\mathrm{perf}}`.* The comparison morphism
+$`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` lifts to an isomorphism
+$`X^{\mathrm{perf}} \cong (X \times_Y Y^{\mathrm{perf}})^{\mathrm{perf}}`, whose inverse is the
+perfection of the projection $`X \times_Y Y^{\mathrm{perf}} \longrightarrow X`. -/
 def perfectionIsoPerfectionPullback :
     X.perfection p hX ≅ (pullback f (Y.fromPerfection p hY)).perfection p
       (natCast_eq_zero_of_hom (pullback.fst _ _) hX) where
@@ -644,16 +696,18 @@ def perfectionIsoPerfectionPullback :
     refine pullback.hom_ext (by simp) (perfection_hom_ext ?_)
     simp [pullback.condition]
 
-/-- The inverse of the isomorphism `X^perf ≅ (X ×_Y Y^perf)^perf` is the perfection of the
-projection `X ×_Y Y^perf ⟶ X`. -/
+/-- The inverse of the isomorphism
+$`X^{\mathrm{perf}} \cong (X \times_Y Y^{\mathrm{perf}})^{\mathrm{perf}}` is the perfection of the
+projection $`X \times_Y Y^{\mathrm{perf}} \longrightarrow X`. -/
 theorem perfectionIsoPerfectionPullback_inv :
     (f.perfectionIsoPerfectionPullback p hX hY).inv =
       (pullback.fst f (Y.fromPerfection p hY)).perfection p
         (natCast_eq_zero_of_hom (pullback.fst _ _) hX) hX :=
   (rfl)
 
-/-- The isomorphism `X^perf ≅ (X ×_Y Y^perf)^perf` followed by the structure morphism of the
-perfection of `X ×_Y Y^perf` is the comparison morphism `X^perf ⟶ X ×_Y Y^perf`. -/
+/-- The isomorphism $`X^{\mathrm{perf}} \cong (X \times_Y Y^{\mathrm{perf}})^{\mathrm{perf}}`
+followed by the structure morphism of the perfection of $`X \times_Y Y^{\mathrm{perf}}` is the
+comparison morphism $`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}`. -/
 @[reassoc (attr := simp)]
 theorem perfectionIsoPerfectionPullback_hom_fromPerfection :
     (f.perfectionIsoPerfectionPullback p hX hY).hom ≫
@@ -662,8 +716,10 @@ theorem perfectionIsoPerfectionPullback_hom_fromPerfection :
       f.perfectionToPullback p hX hY :=
   homPerfectionEquiv_symm_comp _
 
-/-- The inverse of the isomorphism `X^perf ≅ (X ×_Y Y^perf)^perf` followed by the comparison
-morphism `X^perf ⟶ X ×_Y Y^perf` is the structure morphism of the perfection of `X ×_Y Y^perf`. -/
+/-- The inverse of the isomorphism
+$`X^{\mathrm{perf}} \cong (X \times_Y Y^{\mathrm{perf}})^{\mathrm{perf}}` followed by the comparison
+morphism $`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` is the structure morphism
+of the perfection of $`X \times_Y Y^{\mathrm{perf}}`. -/
 @[reassoc (attr := simp)]
 theorem perfectionIsoPerfectionPullback_inv_perfectionToPullback :
     (f.perfectionIsoPerfectionPullback p hX hY).inv ≫ f.perfectionToPullback p hX hY =
@@ -671,9 +727,10 @@ theorem perfectionIsoPerfectionPullback_inv_perfectionToPullback :
         (natCast_eq_zero_of_hom (pullback.fst _ _) hX) := by
   rw [Iso.inv_comp_eq, perfectionIsoPerfectionPullback_hom_fromPerfection]
 
-/-- The inverse of the isomorphism `X^perf ≅ (X ×_Y Y^perf)^perf` followed by the structure
-morphism of the perfection of `X` is the structure morphism of the perfection of `X ×_Y Y^perf`
-followed by the projection to `X`. -/
+/-- The inverse of the isomorphism
+$`X^{\mathrm{perf}} \cong (X \times_Y Y^{\mathrm{perf}})^{\mathrm{perf}}` followed by the structure
+morphism of the perfection of {name}`X` is the structure morphism of the perfection of
+$`X \times_Y Y^{\mathrm{perf}}` followed by the projection to {name}`X`. -/
 @[reassoc (attr := simp)]
 theorem perfectionIsoPerfectionPullback_inv_fromPerfection :
     (f.perfectionIsoPerfectionPullback p hX hY).inv ≫ X.fromPerfection p hX =
@@ -682,37 +739,39 @@ theorem perfectionIsoPerfectionPullback_inv_fromPerfection :
   rw [← f.perfectionToPullback_fst p hX hY,
     perfectionIsoPerfectionPullback_inv_perfectionToPullback_assoc]
 
-/-- The perfection of the projection `X ×_Y Y^perf ⟶ X` is an isomorphism. -/
+/-- The perfection of the projection $`X \times_Y Y^{\mathrm{perf}} \longrightarrow X` is an
+isomorphism. -/
 instance isIso_perfection_pullbackFst (hP : (p : Γ(pullback f (Y.fromPerfection p hY), ⊤)) = 0) :
     IsIso ((pullback.fst f (Y.fromPerfection p hY)).perfection p hP hX) :=
   (isPullback_perfection p hX (natCast_perfection_eq_zero Y p hY)
     (IsPullback.of_hasPullback f (Y.fromPerfection p hY)) hP hY).isIso_fst_of_isIso
 
-/-- **The perfection of `X` is a universal homeomorphism onto `X ×_Y Y^perf`.** The comparison
-morphism `X^perf ⟶ X ×_Y Y^perf` is the structure morphism of the perfection of `X ×_Y Y^perf`, up
-to isomorphism. -/
+/-- *The perfection of {name}`X` is a universal homeomorphism onto $`X \times_Y Y^{\mathrm{perf}}`.*
+The comparison morphism $`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` is the
+structure morphism of the perfection of $`X \times_Y Y^{\mathrm{perf}}`, up to isomorphism. -/
 instance isUniversalHomeomorphism_perfectionToPullback :
     IsUniversalHomeomorphism (f.perfectionToPullback p hX hY) := by
   rw [← perfectionIsoPerfectionPullback_hom_fromPerfection]
   infer_instance
 
-/-- The comparison morphism `X^perf ⟶ X ×_Y Y^perf` is an isomorphism exactly when the base change
-`X ×_Y Y^perf` of `f` along the perfection of `Y` is perfect. -/
+/-- The comparison morphism $`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` is an
+isomorphism exactly when the base change $`X \times_Y Y^{\mathrm{perf}}` of {lean}`f` along the
+perfection of {lean}`Y` is perfect. -/
 theorem isIso_perfectionToPullback_iff :
     IsIso (f.perfectionToPullback p hX hY) ↔ IsPerfect (pullback f (Y.fromPerfection p hY)) p := by
   refine ⟨fun _ ↦ IsPerfect.of_etale (inv (f.perfectionToPullback p hX hY)), fun _ ↦ ?_⟩
   rw [← perfectionIsoPerfectionPullback_hom_fromPerfection]
   infer_instance
 
-/-- If the base change `X ×_Y Y^perf` is perfect, the comparison morphism `X^perf ⟶ X ×_Y Y^perf`
-is an isomorphism. -/
+/-- If the base change $`X \times_Y Y^{\mathrm{perf}}` is perfect, the comparison morphism
+$`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` is an isomorphism. -/
 instance isIso_perfectionToPullback_of_isPerfect
     [IsPerfect (pullback f (Y.fromPerfection p hY)) p] :
     IsIso (f.perfectionToPullback p hX hY) :=
   (f.isIso_perfectionToPullback_iff p hX hY).2 ‹_›
 
-/-- The perfection square of `f` is cartesian exactly when the comparison morphism
-`X^perf ⟶ X ×_Y Y^perf` is an isomorphism. -/
+/-- The perfection square of {lean}`f` is cartesian exactly when the comparison morphism
+$`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` is an isomorphism. -/
 theorem isIso_perfectionToPullback_iff_isPullback :
     IsIso (f.perfectionToPullback p hX hY) ↔
       IsPullback (X.fromPerfection p hX) (f.perfection p hX hY) f (Y.fromPerfection p hY) := by
@@ -722,29 +781,34 @@ theorem isIso_perfectionToPullback_iff_isPullback :
     pullback.hom_ext (by simp) (by simp)]
   infer_instance
 
-/-- **The perfection square of `f` is cartesian exactly when `X ×_Y Y^perf` is perfect.** -/
+/-- *The perfection square of {lean}`f` is cartesian exactly when $`X \times_Y Y^{\mathrm{perf}}` is
+perfect.* -/
 theorem isPullback_perfection_iff :
     IsPullback (X.fromPerfection p hX) (f.perfection p hX hY) f (Y.fromPerfection p hY) ↔
       IsPerfect (pullback f (Y.fromPerfection p hY)) p :=
   (f.isIso_perfectionToPullback_iff_isPullback p hX hY).symm.trans
     (f.isIso_perfectionToPullback_iff p hX hY)
 
-/-- For an étale morphism `f`, the comparison morphism `X^perf ⟶ X ×_Y Y^perf` is an isomorphism,
-since `X ×_Y Y^perf` is étale over the perfect scheme `Y^perf`, hence perfect. -/
+/-- For an étale morphism {lean}`f`, the comparison morphism
+$`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` is an isomorphism, since
+$`X \times_Y Y^{\mathrm{perf}}` is étale over the perfect scheme $`Y^{\mathrm{perf}}`, hence
+perfect. -/
 instance isIso_perfectionToPullback_of_etale [Etale f] :
     IsIso (f.perfectionToPullback p hX hY) :=
   (f.isIso_perfectionToPullback_iff p hX hY).2 (IsPerfect.of_etale (pullback.snd _ _))
 
-/-- **The perfection square of an étale morphism is cartesian**: for `f : X ⟶ Y` étale, the
-perfection `X^perf` is the base change `X ×_Y Y^perf`, with projections `X^perf ⟶ X` and `f^perf`.
-Bhatt–Scholze 2017, proof of Lemma 3.4 (xi). -/
+/-- *The perfection square of an étale morphism is cartesian*: for $`f : X \longrightarrow Y` étale,
+the perfection $`X^{\mathrm{perf}}` is the base change $`X \times_Y Y^{\mathrm{perf}}`, with
+projections $`X^{\mathrm{perf}} \longrightarrow X` and $`f^{\mathrm{perf}}`. Bhatt–Scholze 2017,
+proof of Lemma 3.4 (xi). -/
 theorem isPullback_perfection_of_etale [Etale f] :
     IsPullback (X.fromPerfection p hX) (f.perfection p hX hY) f (Y.fromPerfection p hY) :=
   (f.isIso_perfectionToPullback_iff_isPullback p hX hY).1 inferInstance
 
-/-- **The perfection preserves properties of morphisms stable under base change and composition
-that hold for universal homeomorphisms.** The perfection of `f` is the universal homeomorphism
-`X^perf ⟶ X ×_Y Y^perf` followed by the base change of `f` along `Y^perf ⟶ Y`. -/
+/-- *The perfection preserves properties of morphisms stable under base change and composition that
+hold for universal homeomorphisms.* The perfection of {lean}`f` is the universal homeomorphism
+$`X^{\mathrm{perf}} \longrightarrow X \times_Y Y^{\mathrm{perf}}` followed by the base change of
+{lean}`f` along $`Y^{\mathrm{perf}} \longrightarrow Y`. -/
 theorem perfection_mem_of_isUniversalHomeomorphism_le (P : MorphismProperty Scheme.{u})
     [P.IsStableUnderBaseChange] [P.IsStableUnderComposition] (hP : @IsUniversalHomeomorphism ≤ P)
     (hf : P f) : P (f.perfection p hX hY) := by
@@ -752,7 +816,7 @@ theorem perfection_mem_of_isUniversalHomeomorphism_le (P : MorphismProperty Sche
   exact P.comp_mem _ _ (hP _ _ _ inferInstance) (P.pullback_snd _ _ hf)
 
 /-! The following instances are the forward direction of Bhatt–Scholze 2017, Lemma 3.4 (i)–(vii),
-as special cases of `perfection_mem_of_isUniversalHomeomorphism_le`. -/
+as special cases of {forward}`perfection_mem_of_isUniversalHomeomorphism_le`. -/
 
 instance [QuasiCompact f] : QuasiCompact (f.perfection p hX hY) :=
   f.perfection_mem_of_isUniversalHomeomorphism_le p hX hY @QuasiCompact
@@ -860,12 +924,14 @@ instance isClosedImmersion_perfection [IsClosedImmersion f] :
 
 /-! ### Properties reflected by the perfection -/
 
-/-- **The perfection reflects properties of morphisms that hold for universal homeomorphisms, are
-stable under composition and descend along universal homeomorphisms**, in the sense that `P g`
-follows from `P (π ≫ g)` whenever `π` lies in a class `W` of morphisms containing the universal
-homeomorphisms. Since both structure morphisms of the perfections are universal homeomorphisms and
-`f^perf ≫ (Y^perf ⟶ Y) = (X^perf ⟶ X) ≫ f`, the property passes from `f^perf` to
-`(X^perf ⟶ X) ≫ f`, and then descends to `f`. -/
+/-- *The perfection reflects properties of morphisms that hold for universal homeomorphisms, are
+stable under composition and descend along universal homeomorphisms*, in the sense that $`P(g)`
+follows from $`P (\pi \gg g)` whenever $`\pi` lies in a class {lean}`W` of morphisms containing the
+universal homeomorphisms. Since both structure morphisms of the perfections are universal
+homeomorphisms and
+$`f^{\mathrm{perf}} \gg (Y^{\mathrm{perf}} \longrightarrow Y) = (X^{\mathrm{perf}} \longrightarrow X) \gg f`,
+the property passes from $`f^{\mathrm{perf}}` to $`(X^{\mathrm{perf}} \longrightarrow X) \gg f`, and
+then descends to {lean}`f`. -/
 theorem of_perfection_mem (P W : MorphismProperty Scheme.{u}) [P.IsStableUnderComposition]
     [P.HasOfPrecompProperty W] (hP : @IsUniversalHomeomorphism ≤ P)
     (hW : @IsUniversalHomeomorphism ≤ W) (h : P (f.perfection p hX hY)) : P f := by
@@ -873,9 +939,9 @@ theorem of_perfection_mem (P W : MorphismProperty Scheme.{u}) [P.IsStableUnderCo
   rw [← perfection_fromPerfection f p hX hY]
   exact P.comp_mem _ _ h (hP _ _ _ inferInstance)
 
-/-- **A property of morphisms holds for `f` exactly when it holds for its perfection**, provided it
-holds for universal homeomorphisms, is stable under base change and composition, and descends along
-a class `W` of morphisms containing the universal homeomorphisms. -/
+/-- *A property of morphisms holds for {lean}`f` exactly when it holds for its perfection*, provided
+it holds for universal homeomorphisms, is stable under base change and composition, and descends
+along a class {lean}`W` of morphisms containing the universal homeomorphisms. -/
 theorem perfection_mem_iff (P W : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange]
     [P.IsStableUnderComposition] [P.HasOfPrecompProperty W] (hP : @IsUniversalHomeomorphism ≤ P)
     (hW : @IsUniversalHomeomorphism ≤ W) :
@@ -883,28 +949,29 @@ theorem perfection_mem_iff (P W : MorphismProperty Scheme.{u}) [P.IsStableUnderB
   ⟨f.of_perfection_mem p hX hY P W hP hW,
     f.perfection_mem_of_isUniversalHomeomorphism_le p hX hY P hP⟩
 
-/-- The perfection of `f` is quasi-compact exactly when `f` is (Bhatt–Scholze 2017, Lemma 3.4
-(i)). -/
+/-- The perfection of {lean}`f` is quasi-compact exactly when {lean}`f` is (Bhatt–Scholze 2017,
+Lemma 3.4 (i)). -/
 @[simp]
 theorem quasiCompact_perfection_iff : QuasiCompact (f.perfection p hX hY) ↔ QuasiCompact f :=
   f.perfection_mem_iff p hX hY @QuasiCompact @Surjective (fun _ _ _ _ ↦ inferInstance)
     fun _ _ _ _ ↦ inferInstance
 
-/-- The perfection of `f` is quasi-separated exactly when `f` is (Bhatt–Scholze 2017, Lemma 3.4
-(ii)). -/
+/-- The perfection of {lean}`f` is quasi-separated exactly when {lean}`f` is (Bhatt–Scholze 2017,
+Lemma 3.4 (ii)). -/
 @[simp]
 theorem quasiSeparated_perfection_iff :
     QuasiSeparated (f.perfection p hX hY) ↔ QuasiSeparated f :=
   f.perfection_mem_iff p hX hY @QuasiSeparated (@QuasiCompact ⊓ @Surjective)
     (fun _ _ _ _ ↦ inferInstance) fun _ _ _ _ ↦ ⟨inferInstance, inferInstance⟩
 
-/-- The perfection of `f` is separated exactly when `f` is (Bhatt–Scholze 2017, Lemma 3.4 (iv)). -/
+/-- The perfection of {lean}`f` is separated exactly when {lean}`f` is (Bhatt–Scholze 2017, Lemma
+3.4 (iv)). -/
 @[simp]
 theorem isSeparated_perfection_iff : IsSeparated (f.perfection p hX hY) ↔ IsSeparated f :=
   f.perfection_mem_iff p hX hY @IsSeparated (@UniversallyClosed ⊓ @Surjective)
     (fun _ _ _ _ ↦ inferInstance) fun _ _ _ _ ↦ ⟨inferInstance, inferInstance⟩
 
-/-- The perfection of `f` is universally closed exactly when `f` is (Bhatt–Scholze 2017,
+/-- The perfection of {lean}`f` is universally closed exactly when {lean}`f` is (Bhatt–Scholze 2017,
 Lemma 3.4 (vi)). -/
 @[simp]
 theorem universallyClosed_perfection_iff :
@@ -912,14 +979,14 @@ theorem universallyClosed_perfection_iff :
   f.perfection_mem_iff p hX hY @UniversallyClosed @Surjective (fun _ _ _ _ ↦ inferInstance)
     fun _ _ _ _ ↦ inferInstance
 
-/-- The perfection of `f` is universally injective exactly when `f` is. -/
+/-- The perfection of {lean}`f` is universally injective exactly when {lean}`f` is. -/
 @[simp]
 theorem universallyInjective_perfection_iff :
     UniversallyInjective (f.perfection p hX hY) ↔ UniversallyInjective f :=
   f.perfection_mem_iff p hX hY @UniversallyInjective @Surjective (fun _ _ _ _ ↦ inferInstance)
     fun _ _ _ _ ↦ inferInstance
 
-/-- The perfection of `f` is surjective exactly when `f` is. -/
+/-- The perfection of {lean}`f` is surjective exactly when {lean}`f` is. -/
 @[simp]
 theorem surjective_perfection_iff : Surjective (f.perfection p hX hY) ↔ Surjective f :=
   -- Instance search finds neither this parent of Mathlib's `IsMultiplicative @Surjective` nor
@@ -931,8 +998,8 @@ theorem surjective_perfection_iff : Surjective (f.perfection p hX hY) ↔ Surjec
   f.perfection_mem_iff p hX hY @Surjective.{u} @Surjective.{u} (fun _ _ _ _ ↦ inferInstance)
     fun _ _ _ _ ↦ inferInstance
 
-/-- The perfection of `f` is a universal homeomorphism exactly when `f` is (Bhatt–Scholze 2017,
-Lemma 3.4 (vii)). -/
+/-- The perfection of {lean}`f` is a universal homeomorphism exactly when {lean}`f` is
+(Bhatt–Scholze 2017, Lemma 3.4 (vii)). -/
 @[simp]
 theorem isUniversalHomeomorphism_perfection_iff :
     IsUniversalHomeomorphism (f.perfection p hX hY) ↔ IsUniversalHomeomorphism f :=

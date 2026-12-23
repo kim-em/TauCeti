@@ -8,29 +8,37 @@ module
 public import TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.Basic
 public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coherent sheaves on the spectrum of a Noetherian ring
 
-For a Noetherian ring `R`, finitely presented sheaves on `Spec R` are precisely the sheaves
-associated with finite `R`-modules. Restricting the tilde/global-sections adjunction gives an
-additive equivalence `tildeEquiv` with `FGModuleCat R`. Its functors are `tildeFunctor` and
-`globalSectionsFunctor`; the unit and counit equations identify their components with those
-of the tilde adjunction.
+For a Noetherian ring $`R`, finitely presented sheaves on $`\operatorname{Spec} R` are precisely the
+sheaves associated with finite $`R`-modules. Restricting the tilde/global-sections adjunction gives
+an additive equivalence
+{forward (full := TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.tildeEquiv)}`tildeEquiv` with
+{name}`FGModuleCat` over $`R`. Its functors are
+{forward (full := TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.tildeFunctor)}`tildeFunctor` and
+{forward (full := TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.globalSectionsFunctor)}`globalSectionsFunctor`;
+the unit and counit equations identify their components with those of the tilde adjunction.
 
-Importing `TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Abelian` additionally supplies
-the abelian structure and exact inclusion into all sheaves of modules via generic object-property
-instances. It combines its kernel closure on locally Noetherian schemes with zero and product
-closure from `Modules.Biprod` and cokernel closure from `Modules.Restriction.FinitePresentation`.
-These abelian and exactness instances are not imported by this file.
+Importing {module -checked}`TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Abelian`
+additionally supplies the abelian structure and exact inclusion into all sheaves of modules via
+generic object-property instances. It combines its kernel closure on locally Noetherian schemes with
+zero and product closure from {module -checked}`TauCeti.AlgebraicGeometry.Modules.Biprod` and
+cokernel closure from
+{module -checked}`TauCeti.AlgebraicGeometry.Modules.Restriction.FinitePresentation`. These abelian
+and exactness instances are not imported by this file.
 
-The construction follows Mathlib's `AlgebraicGeometry.tildeEquiv` and uses the finite-presentation
-comparison for tilde sheaves, rather than a new definition of coherence.
+The construction follows Mathlib's {name}`AlgebraicGeometry.tildeEquiv` and uses the
+finite-presentation comparison for tilde sheaves, rather than a new definition of coherence.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.4.
-* The Stacks Project, *Schemes*, Section 26.7 (Tag 01HI).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.4.
+* The Stacks Project, _Schemes_, Section 26.7 (Tag 01HI).
 -/
 
 public section
@@ -47,7 +55,8 @@ namespace FinitelyPresentedSheaf
 
 variable (R : CommRingCat.{u}) [IsNoetherianRing R]
 
-/-- Associate a coherent sheaf on `Spec R` to a finite module over the Noetherian ring `R`. -/
+/-- Associate a coherent sheaf on {lean}`Spec R` to a finite module over the Noetherian ring
+{lean}`R`. -/
 -- Expose the object maps so unit and counit computation equations have homogeneous types.
 @[expose]
 def tildeFunctor : FGModuleCat.{u} R ⥤ FinitelyPresentedSheaf (Spec R) :=
@@ -56,7 +65,8 @@ def tildeFunctor : FGModuleCat.{u} R ⥤ FinitelyPresentedSheaf (Spec R) :=
       have : Module.FinitePresentation R M := Module.finitePresentation_of_finite R M
       exact isFinitePresentation_tilde M.obj)
 
-/-- Global sections of a finitely presented sheaf on `Spec R`, as a finite `R`-module. -/
+/-- Global sections of a finitely presented sheaf on {lean}`Spec R`, as a finite {lean}`R`-module.
+-/
 @[expose]
 def globalSectionsFunctor : FinitelyPresentedSheaf (Spec R) ⥤ FGModuleCat.{u} R :=
   ObjectProperty.lift _
@@ -82,8 +92,8 @@ lemma globalSectionsFunctor_comp_forget :
         moduleSpecΓFunctor (R := R) :=
   (rfl)
 
-/-- Coherent sheaves on `Spec R` are equivalent to finite `R`-modules. The functors are tilde
-and global sections, with the unit and counit inherited from the tilde adjunction. -/
+/-- Coherent sheaves on {lean}`Spec R` are equivalent to finite {lean}`R`-modules. The functors are
+tilde and global sections, with the unit and counit inherited from the tilde adjunction. -/
 -- Expose the object maps so the unit and counit equations have homogeneous types.
 @[expose]
 def tildeEquiv : FGModuleCat.{u} R ≌ FinitelyPresentedSheaf (Spec R) where

@@ -31,84 +31,92 @@ import TauCeti.NumberTheory.LocalField.NatCastValuation
 import TauCeti.FieldTheory.Finite.Card
 -- Proof-only: `E[ℓ]` is free of rank two over `ℤ/ℓ`, so it has a point of order `ℓ`.
 import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isogenous curves have the same local polynomial
 
-Let `φ : E₁ → E₂` be an isogeny of elliptic curves over a field `F`, and let `K` be an
-algebraically closed extension of `F`. An `F`-automorphism `σ` of `K` that fixes every point of
-`E₁(K)` of `ℓ`-power order also fixes every point of `E₂(K)` of `ℓ`-power order. Indeed `φ` is
-onto `E₂(K)`; a point `Q` of order dividing `ℓ ^ k` is `φ P`, and `P` is killed by `deg φ · ℓ ^ k`,
-because `φ̂ ∘ φ = [deg φ]`. Writing `deg φ = ℓ ^ a · m` with `ℓ ∤ m` and `u m ≡ 1 mod ℓ ^ k`, the
-point `P₀ = u m P` has `ℓ`-power order and `φ P₀ = Q`
-(`TauCeti.exists_mem_primaryComponent_apply_eq`). Since `φ` is defined over `F`, it commutes
-with `σ`, so `σ Q = φ (σ P₀) = φ P₀ = Q`. Applied to `φ` and to its dual, this says that `σ` acts
-trivially on the Tate module `T_ℓ E₁` exactly when it does on `T_ℓ E₂`.
+Let $`\varphi : E_1 \to E_2` be an isogeny of elliptic curves over a field $`F`, and let $`K` be an
+algebraically closed extension of $`F`. An $`F`-automorphism $`\sigma` of $`K` that fixes every
+point of $`E_1(K)` of $`\mathcal{l}`-power order also fixes every point of $`E_2(K)` of
+$`\mathcal{l}`-power order. Indeed $`\varphi` is onto $`E_2(K)`; a point $`Q` of order dividing
+$`\mathcal{l}^k` is $`\varphi P`, and $`P` is killed by $`\deg \varphi \cdot \mathcal{l}^k`, because
+$`\hat{\varphi} \circ \varphi = [\deg \varphi]`. Writing $`\deg \varphi = \mathcal{l}^a \cdot m`
+with $`\mathcal{l} \nmid m` and $`u m \equiv 1 \bmod \mathcal{l}^k`, the point $`P_0 = u m P` has
+$`\mathcal{l}`-power order and $`\varphi P_0 = Q`
+({name}`TauCeti.exists_mem_primaryComponent_apply_eq`). Since $`\varphi` is defined over $`F`, it
+commutes with $`\sigma`, so $`\sigma(Q) = \varphi(\sigma(P_0)) = \varphi(P_0) = Q`. Applied to
+$`\varphi` and to its dual, this says that $`\sigma` acts trivially on the Tate module
+$`T_{\mathcal{l}} E_1` exactly when it does on $`T_{\mathcal{l}} E_2`.
 
-Over a nonarchimedean local field `K`, the criteria of Néron, Ogg and Shafarevich read good
+Over a nonarchimedean local field $`K`, the criteria of Néron, Ogg and Shafarevich read good
 reduction and potential good reduction off the action of the inertia subgroup of
-`Gal(K^{alg}/K)` on `T_ℓ E`, for a prime `ℓ` different from the residue characteristic. So
-**isogenous curves have good reduction together** (Silverman AEC VII.7.2) and **potential good
-reduction together**. Good reduction is a property of a minimal equation, so the first statement
-is made for minimal equations and, for arbitrary equations, for the chosen minimal equations
-`W.minimal 𝒪[K]`, whose reduction type decides the local factor of the `L`-function
-(`WeierstrassCurve.localPolynomial`).
+$`\operatorname{Gal}(K^{alg}/K)` on $`T_{\mathcal{l}} E`, for a prime $`\mathcal{l}` different from
+the residue characteristic. So *isogenous curves have good reduction together* (Silverman AEC
+VII.7.2) and *potential good reduction together*. Good reduction is a property of a minimal
+equation, so the first statement is made for minimal equations and, for arbitrary equations, for the
+chosen minimal equations $`\operatorname{minimal}(W, \mathcal{O}[K])`, whose reduction type decides
+the local factor of the $`L`-function ({name}`WeierstrassCurve.localPolynomial`).
 
-At good reduction **isogenous curves have reductions with the same Frobenius trace** `a_q`. An
-arithmetic Frobenius lift `σ` satisfies `σ (σ P) = a_q • σ P - q • P` on the prime-to-`p` torsion
-of each curve (`WeierstrassCurve.Affine.Point.map_map_eq_of_isArithFrobeniusLift`). If `P` is a
-point of `E₁` of prime order `ℓ ≠ p`, applying `φ` to the relation for `E₁` and comparing with the
-relation for `E₂` at `φ P` gives `(a₁ - a₂) • φ P = 0`, so `deg φ · (a₁ - a₂)` kills `P`. Taking
-`ℓ` larger than this integer forces `a₁ = a₂`, so the reductions have the same number
-`q + 1 - a_q` of points. The local polynomial is `1 - a_q T + q T²` at good reduction, so isogenous
-curves have the same local polynomial there. At bad reduction that is
-potentially good the local polynomial is `1`
-(`WeierstrassCurve.localPolynomial_eq_one_of_hasPotentialGoodReduction_of_not_hasGoodReduction`),
-so **isogenous curves have the same local polynomial wherever they have potential good
-reduction**.
+At good reduction *isogenous curves have reductions with the same Frobenius trace* $`a_q`. An
+arithmetic Frobenius lift $`\sigma` satisfies $`\sigma(\sigma(P)) = a_q \cdot \sigma(P) - q \cdot P`
+on the prime-to-$`p` torsion of each curve
+({name}`WeierstrassCurve.Affine.Point.map_map_eq_of_isArithFrobeniusLift`). If $`P` is a point of
+$`E_1` of prime order $`\mathcal{l} \ne p`, applying $`\varphi` to the relation for $`E_1` and
+comparing with the relation for $`E_2` at $`\varphi P` gives $`(a_1 - a_2) \cdot \varphi P = 0`, so
+$`\deg \varphi \cdot (a_1 - a_2)` kills $`P`. Taking $`\mathcal{l}` larger than this integer forces
+$`a_1 = a_2`, so the reductions have the same number $`q + 1 - a_q` of points. The local polynomial
+is $`1 - a_q T + q T^2` at good reduction, so isogenous curves have the same local polynomial there.
+At bad reduction that is potentially good the local polynomial is $`1`
+({name}`WeierstrassCurve.localPolynomial_eq_one_of_hasPotentialGoodReduction_of_not_hasGoodReduction`),
+so *isogenous curves have the same local polynomial wherever they have potential good reduction*.
 
-At multiplicative reduction the local polynomial is `1 - a_q T`, with `a_q = ±1` recording
-whether the node splits. Over a finite unramified extension, lift a point of prime order `ℓ`
-from a split residue node. Choose `ℓ` larger than the degree of the isogeny and the uniform
-component-index bound for the target. Its image is nonzero and has nonsingular reduction. Comparing
-the Frobenius actions `a₁ q` and `a₂ q` on this image forces `a₁ = a₂`. Thus multiplicative
-reduction is preserved, including its splitting behavior, and the local polynomials agree at
-every place. Consequently, isogenous minimal equations have equally many nonsingular points
-on their reductions at every reduction type. This common count enters the formal-filtration
-indices used in local isogeny formulas. At bad reduction the count is `q - a_q`, since the
-singular point contributes to the Frobenius trace but is omitted from the point group.
+At multiplicative reduction the local polynomial is $`1 - a_q T`, with $`a_q = \pm1` recording
+whether the node splits. Over a finite unramified extension, lift a point of prime order
+$`\mathcal{l}` from a split residue node. Choose $`\mathcal{l}` larger than the degree of the
+isogeny and the uniform component-index bound for the target. Its image is nonzero and has
+nonsingular reduction. Comparing the Frobenius actions $`a_1 q` and $`a_2 q` on this image forces
+$`a_1 = a_2`. Thus multiplicative reduction is preserved, including its splitting behavior, and the
+local polynomials agree at every place. Consequently, isogenous minimal equations have equally many
+nonsingular points on their reductions at every reduction type. This common count enters the
+formal-filtration indices used in local isogeny formulas. At bad reduction the count is $`q - a_q`,
+since the singular point contributes to the Frobenius trace but is omitted from the point group.
 
 ## Main results
 
-* `TauCeti.Isogeny.point_map_eq_self_of_nsmul_eq_zero`: an automorphism fixing the `ℓ`-power
-  torsion of `E₁` fixes the `ℓ`-power torsion of an isogenous `E₂`.
-* `TauCeti.Isogeny.tateModuleGaloisRepresentation_eq_one_iff`: an automorphism acts trivially on
-  `T_ℓ E₁` exactly when it acts trivially on `T_ℓ E₂`.
-* `TauCeti.Isogeny.hasGoodReduction_iff`: isogenous minimal equations over a local field have good
-  reduction together.
-* `TauCeti.Isogeny.hasGoodReduction_minimal_iff`: the same for the chosen minimal equations of
-  isogenous curves.
-* `TauCeti.Isogeny.hasPotentialGoodReduction_iff`: isogenous curves over a local field have
+* {forward}`TauCeti.Isogeny.point_map_eq_self_of_nsmul_eq_zero`: an automorphism fixing the
+  $`\mathcal{l}`-power torsion of $`E_1` fixes the $`\mathcal{l}`-power torsion of an isogenous
+  $`E_2`.
+* {forward}`TauCeti.Isogeny.tateModuleGaloisRepresentation_eq_one_iff`: an automorphism acts
+  trivially on $`T_{\mathcal{l}} E_1` exactly when it acts trivially on $`T_{\mathcal{l}} E_2`.
+* {forward}`TauCeti.Isogeny.hasGoodReduction_iff`: isogenous minimal equations over a local field
+  have good reduction together.
+* {forward}`TauCeti.Isogeny.hasGoodReduction_minimal_iff`: the same for the chosen minimal equations
+  of isogenous curves.
+* {forward}`TauCeti.Isogeny.hasPotentialGoodReduction_iff`: isogenous curves over a local field have
   potential good reduction together.
-* `TauCeti.Isogeny.frobeniusTrace_reduction_eq`: isogenous minimal equations have reductions
-  with the same Frobenius trace, at every reduction type.
-* `TauCeti.Isogeny.natCard_point_reduction_eq`: their nonsingular reductions have the same number
-  of points, including at bad reduction.
-* `TauCeti.Isogeny.localPolynomial_eq_of_hasGoodReduction`: at good reduction, isogenous curves
-  have the same local polynomial.
-* `TauCeti.Isogeny.localPolynomial_eq_of_hasPotentialGoodReduction`: at potential good reduction,
-  isogenous curves have the same local polynomial.
-* `TauCeti.Isogeny.frobeniusTrace_reduction_eq_of_hasMultiplicativeReduction`: isogenous minimal
-  equations have the same Frobenius trace at multiplicative reduction.
-* `TauCeti.Isogeny.hasMultiplicativeReduction_iff`: isogenous minimal equations have
+* {forward}`TauCeti.Isogeny.frobeniusTrace_reduction_eq`: isogenous minimal equations have
+  reductions with the same Frobenius trace, at every reduction type.
+* {forward}`TauCeti.Isogeny.natCard_point_reduction_eq`: their nonsingular reductions have the same
+  number of points, including at bad reduction.
+* {forward}`TauCeti.Isogeny.localPolynomial_eq_of_hasGoodReduction`: at good reduction, isogenous
+  curves have the same local polynomial.
+* {forward}`TauCeti.Isogeny.localPolynomial_eq_of_hasPotentialGoodReduction`: at potential good
+  reduction, isogenous curves have the same local polynomial.
+* {forward}`TauCeti.Isogeny.frobeniusTrace_reduction_eq_of_hasMultiplicativeReduction`: isogenous
+  minimal equations have the same Frobenius trace at multiplicative reduction.
+* {forward}`TauCeti.Isogeny.hasMultiplicativeReduction_iff`: isogenous minimal equations have
   multiplicative reduction together.
-* `TauCeti.Isogeny.localPolynomial_eq_of_localField`: isogenous curves over a nonarchimedean
-  local field have the same local polynomial, with no restriction on the reduction type.
+* {forward}`TauCeti.Isogeny.localPolynomial_eq_of_localField`: isogenous curves over a
+  nonarchimedean local field have the same local polynomial, with no restriction on the reduction
+  type.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], III.6.1, V.2.3.1, VII.5,
-  VII.7.1–VII.7.3.
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], III.6.1, V.2.3.1,
+  VII.5, VII.7.1–VII.7.3.
 -/
 
 public section
@@ -121,10 +129,11 @@ section Torsion
 
 variable {F K : Type*} [Field F] [Field K] [Algebra F K] [DecidableEq K] [IsAlgClosed K]
 
-/-- **Isogenies carry fixed `ℓ`-power torsion to fixed `ℓ`-power torsion.** Let `φ : W₁ → W₂` be
-an isogeny over `F`, let `K` be an algebraically closed extension of `F`, and let `ℓ` be a prime.
-If an `F`-automorphism `σ` of `K` fixes every point of `W₁(K)` of order dividing a power of `ℓ`,
-then it fixes every such point of `W₂(K)`. -/
+/-- *Isogenies carry fixed {lean}`ℓ`-power torsion to fixed {lean}`ℓ`-power torsion.* Let
+$`\varphi : W_1 \to W_2` be an isogeny over {lean}`F`, let {lean}`K` be an algebraically closed
+extension of {lean}`F`, and let {lean}`ℓ` be a prime. If an {lean}`F`-automorphism {lean}`σ` of
+{lean}`K` fixes every point of $`W_1(K)` of order dividing a power of {lean}`ℓ`, then it fixes every
+such point of $`W_2(K)`. -/
 theorem point_map_eq_self_of_nsmul_eq_zero {W₁ W₂ : WeierstrassCurve.Affine F} [W₁.IsElliptic]
     [W₂.IsElliptic] (φ : Isogeny W₁ W₂) {ℓ : ℕ} (hℓ : ℓ.Prime) {σ : K ≃ₐ[F] K}
     (h : ∀ k, ∀ P : (W₁⁄K).toAffine.Point, ℓ ^ k • P = 0 → Affine.Point.map σ.toAlgHom P = P)
@@ -154,10 +163,11 @@ theorem point_map_eq_self_of_nsmul_eq_zero {W₁ W₂ : WeierstrassCurve.Affine 
 
 variable {W₁ W₂ : WeierstrassCurve F} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **Isogenous curves have the same automorphisms acting trivially on the Tate module.** Let
-`φ : W₁ → W₂` be an isogeny over `F`, let `K` be an algebraically closed extension of `F`, and let
-`ℓ` be a prime invertible in `K`. If an `F`-automorphism `σ` of `K` acts trivially on `T_ℓ W₁`,
-then it acts trivially on `T_ℓ W₂`. -/
+/-- *Isogenous curves have the same automorphisms acting trivially on the Tate module.* Let
+$`\varphi : W_1 \to W_2` be an isogeny over {lean}`F`, let {lean}`K` be an algebraically closed
+extension of {lean}`F`, and let {lean}`ℓ` be a prime invertible in {lean}`K`. If an
+{lean}`F`-automorphism {lean}`σ` of {lean}`K` acts trivially on $`T_{\mathcal{l}} W_1`, then it acts
+trivially on $`T_{\mathcal{l}} W_2`. -/
 theorem tateModuleGaloisRepresentation_eq_one (φ : Isogeny W₁.toAffine W₂.toAffine) {ℓ : ℕ}
     [Fact ℓ.Prime] (hℓ : (ℓ : K) ≠ 0) {σ : K ≃ₐ[F] K}
     (h : W₁.tateModuleGaloisRepresentation ℓ σ = 1) :
@@ -165,10 +175,10 @@ theorem tateModuleGaloisRepresentation_eq_one (φ : Isogeny W₁.toAffine W₂.t
   rw [WeierstrassCurve.tateModuleGaloisRepresentation_eq_one_iff hℓ] at h ⊢
   exact fun _ _ ↦ φ.point_map_eq_self_of_nsmul_eq_zero Fact.out h
 
-/-- **Isogenous curves have the same automorphisms acting trivially on the Tate module**: for an
-isogeny `φ : W₁ → W₂` over `F`, an algebraically closed extension `K` of `F` and a prime `ℓ`
-invertible in `K`, an `F`-automorphism of `K` acts trivially on `T_ℓ W₁` exactly when it acts
-trivially on `T_ℓ W₂`. -/
+/-- *Isogenous curves have the same automorphisms acting trivially on the Tate module*: for an
+isogeny $`\varphi : W_1 \to W_2` over {lean}`F`, an algebraically closed extension {lean}`K` of
+{lean}`F` and a prime {lean}`ℓ` invertible in {lean}`K`, an {lean}`F`-automorphism of {lean}`K` acts
+trivially on $`T_{\mathcal{l}} W_1` exactly when it acts trivially on $`T_{\mathcal{l}} W_2`. -/
 theorem tateModuleGaloisRepresentation_eq_one_iff (φ : Isogeny W₁.toAffine W₂.toAffine) {ℓ : ℕ}
     [Fact ℓ.Prime] (hℓ : (ℓ : K) ≠ 0) {σ : K ≃ₐ[F] K} :
     W₁.tateModuleGaloisRepresentation ℓ σ = 1 ↔ W₂.tateModuleGaloisRepresentation ℓ σ = 1 :=
@@ -181,9 +191,10 @@ section LocalField
 variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] {W₁ W₂ : WeierstrassCurve K} [W₁.IsElliptic] [W₂.IsElliptic]
 
-/-- **Isogenous curves have good reduction together** (Silverman AEC VII.7.2). Let `W₁` and `W₂`
-be elliptic curves over a nonarchimedean local field `K`, given by minimal equations. If there is
-an isogeny `W₁ → W₂`, then `W₁` has good reduction exactly when `W₂` does. -/
+/-- *Isogenous curves have good reduction together* (Silverman AEC VII.7.2). Let {lean}`W₁` and
+{lean}`W₂` be elliptic curves over a nonarchimedean local field {lean}`K`, given by minimal
+equations. If there is an isogeny $`W_1 \to W_2`, then {lean}`W₁` has good reduction exactly when
+{lean}`W₂` does. -/
 theorem hasGoodReduction_iff [IsMinimal 𝒪[K] W₁] [IsMinimal 𝒪[K] W₂]
     (φ : Isogeny W₁.toAffine W₂.toAffine) :
     W₁.HasGoodReduction 𝒪[K] ↔ W₂.HasGoodReduction 𝒪[K] := by
@@ -196,17 +207,17 @@ theorem hasGoodReduction_iff [IsMinimal 𝒪[K] W₁] [IsMinimal 𝒪[K] W₂]
     φ.tateModuleGaloisRepresentation_eq_one_iff <|
       natCast_ne_zero_of_residueField_natCast_ne_zero hℓ₀
 
-/-- **Isogenous curves have good reduction together**, read on the chosen minimal equations: if
-there is an isogeny `W₁ → W₂` of elliptic curves over a nonarchimedean local field `K`, then the
-minimal equation of `W₁` has good reduction exactly when that of `W₂` does. -/
+/-- *Isogenous curves have good reduction together*, read on the chosen minimal equations: if there
+is an isogeny $`W_1 \to W_2` of elliptic curves over a nonarchimedean local field {lean}`K`, then
+the minimal equation of {lean}`W₁` has good reduction exactly when that of {lean}`W₂` does. -/
 theorem hasGoodReduction_minimal_iff (φ : Isogeny W₁.toAffine W₂.toAffine) :
     (W₁.minimal 𝒪[K]).HasGoodReduction 𝒪[K] ↔ (W₂.minimal 𝒪[K]).HasGoodReduction 𝒪[K] := by
   obtain ⟨ψ⟩ := φ.nonempty_isogeny_minimal 𝒪[K]
   exact ψ.hasGoodReduction_iff
 
-/-- **Isogenous curves have potential good reduction together.** If there is an isogeny
-`W₁ → W₂` of elliptic curves over a nonarchimedean local field `K`, then `W₁` has potential good
-reduction exactly when `W₂` does. -/
+/-- *Isogenous curves have potential good reduction together.* If there is an isogeny $`W_1 \to W_2`
+of elliptic curves over a nonarchimedean local field {lean}`K`, then {lean}`W₁` has potential good
+reduction exactly when {lean}`W₂` does. -/
 theorem hasPotentialGoodReduction_iff (φ : Isogeny W₁.toAffine W₂.toAffine) :
     W₁.HasPotentialGoodReduction 𝒪[K] ↔ W₂.HasPotentialGoodReduction 𝒪[K] := by
   classical
@@ -222,10 +233,11 @@ theorem hasPotentialGoodReduction_iff (φ : Isogeny W₁.toAffine W₂.toAffine)
         (natCast_ne_zero_of_residueField_natCast_ne_zero hℓ₀) (hM ℓ hℓ₀ σ hσ hσM)
   exact ⟨key φ, key φ.dual⟩
 
-/-- **Isogenous curves have reductions with the same Frobenius trace** at good reduction. Let
-`W₁` and `W₂` be elliptic curves over a nonarchimedean local field `K`, given by minimal equations,
-and let `W₁` have good reduction. If there is an isogeny `W₁ → W₂`, the reductions of `W₁` and `W₂`
-have the same Frobenius trace `a_q = q + 1 - #E(k)` over the residue field `k`. -/
+/-- *Isogenous curves have reductions with the same Frobenius trace* at good reduction. Let
+{lean}`W₁` and {lean}`W₂` be elliptic curves over a nonarchimedean local field {lean}`K`, given by
+minimal equations, and let {lean}`W₁` have good reduction. If there is an isogeny $`W_1 \to W_2`,
+the reductions of {lean}`W₁` and {lean}`W₂` have the same Frobenius trace $`a_q = q + 1 - \#E(k)`
+over the residue field $`k`. -/
 private theorem frobeniusTrace_reduction_eq_of_hasGoodReduction
     [IsMinimal 𝒪[K] W₁] [IsMinimal 𝒪[K] W₂]
     (φ : Isogeny W₁.toAffine W₂.toAffine) (h : W₁.HasGoodReduction 𝒪[K]) :
@@ -262,10 +274,11 @@ private theorem frobeniusTrace_reduction_eq_of_hasGoodReduction
     exact addOrderOf_dvd_iff_zsmul_eq_zero.mpr hNP
   exact hN (Int.eq_zero_of_dvd_of_natAbs_lt_natAbs hdvd (by simpa using hNℓ))
 
-/-- **Isogenous curves have the same local factor at good reduction.** If there is an isogeny
-`W₁ → W₂` of elliptic curves over a nonarchimedean local field `K` and the minimal equation of `W₁`
-has good reduction, then the local polynomials (`WeierstrassCurve.localPolynomial`) of `W₁` and
-`W₂` agree, both being `1 - a_q T + q T²` with the same Frobenius trace `a_q`. -/
+/-- *Isogenous curves have the same local factor at good reduction.* If there is an isogeny
+$`W_1 \to W_2` of elliptic curves over a nonarchimedean local field {lean}`K` and the minimal
+equation of {lean}`W₁` has good reduction, then the local polynomials
+({name}`WeierstrassCurve.localPolynomial`) of {lean}`W₁` and {lean}`W₂` agree, both being
+$`1 - a_q T + q T^2` with the same Frobenius trace $`a_q`. -/
 theorem localPolynomial_eq_of_hasGoodReduction (φ : Isogeny W₁.toAffine W₂.toAffine)
     (h : (W₁.minimal 𝒪[K]).HasGoodReduction 𝒪[K]) :
     W₁.localPolynomial 𝒪[K] = W₂.localPolynomial 𝒪[K] := by
@@ -274,11 +287,11 @@ theorem localPolynomial_eq_of_hasGoodReduction (φ : Isogeny W₁.toAffine W₂.
     WeierstrassCurve.localPolynomial_eq_of_hasGoodReduction _ W₂ (ψ.hasGoodReduction_iff.mp h),
     ψ.frobeniusTrace_reduction_eq_of_hasGoodReduction h]
 
-/-- **Isogenous curves have the same local factor at potential good reduction.** If there is an
-isogeny `W₁ → W₂` of elliptic curves over a nonarchimedean local field `K` and `W₁` has potential
-good reduction, then the local polynomials (`WeierstrassCurve.localPolynomial`) of `W₁` and `W₂`
-agree: at good reduction they are `1 - a_q T + q T²` with the same `a_q`, and at bad reduction
-both are `1`. -/
+/-- *Isogenous curves have the same local factor at potential good reduction.* If there is an
+isogeny $`W_1 \to W_2` of elliptic curves over a nonarchimedean local field {lean}`K` and {lean}`W₁`
+has potential good reduction, then the local polynomials ({name}`WeierstrassCurve.localPolynomial`)
+of {lean}`W₁` and {lean}`W₂` agree: at good reduction they are $`1 - a_q T + q T^2` with the same
+$`a_q`, and at bad reduction both are $`1`. -/
 theorem localPolynomial_eq_of_hasPotentialGoodReduction (φ : Isogeny W₁.toAffine W₂.toAffine)
     (h : W₁.HasPotentialGoodReduction 𝒪[K]) :
     W₁.localPolynomial 𝒪[K] = W₂.localPolynomial 𝒪[K] := by
@@ -299,12 +312,13 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsMinimal 𝒪[K] W₁] [IsMinimal 𝒪[K] W₂]
 
 omit [Module.Finite K L] in
-/-- **A curve isogenous to one with multiplicative reduction has multiplicative reduction, given a
-point of order prime to `p` with nonsingular reduction.** Let `W₁` and `W₂` be elliptic curves
-over a nonarchimedean local field `K`, given by minimal equations, let `W₁` have multiplicative
-reduction, and let `φ : W₁ → W₂` be an isogeny. If, over an extension `L/K` of local fields, some
-nonzero point of `W₂(L)` with nonsingular reduction is killed by an integer `n` nonzero in the
-residue field of `K`, then `W₂` has multiplicative reduction. -/
+/-- *A curve isogenous to one with multiplicative reduction has multiplicative reduction, given a
+point of order prime to $`p` with nonsingular reduction.* Let {lean}`W₁` and {lean}`W₂` be elliptic
+curves over a nonarchimedean local field {lean}`K`, given by minimal equations, let {lean}`W₁` have
+multiplicative reduction, and let $`\varphi : W_1 \to W_2` be an isogeny. If, over an extension
+$`L/K` of local fields, some nonzero point of $`W_2(L)` with nonsingular reduction is killed by an
+integer {lean}`n` nonzero in the residue field of {lean}`K`, then {lean}`W₂` has multiplicative
+reduction. -/
 private theorem hasMultiplicativeReduction_of_nsmul_eq_zero
     (h₁ : W₁.HasMultiplicativeReduction 𝒪[K])
     (φ : Isogeny W₁.toAffine W₂.toAffine) {n : ℕ} (hn : (n : 𝓀[K]) ≠ 0)
@@ -317,15 +331,16 @@ private theorem hasMultiplicativeReduction_of_nsmul_eq_zero
   · exact h₂
   · exact absurd (Affine.Point.eq_zero_of_hasAdditiveReduction h₂ hn hQ₀ hQ) hQ0
 
-/-- **Isogenous curves with multiplicative reduction have reductions with the same Frobenius
-trace, given a point with nonsingular reduction on both.** Let `W₁` and `W₂` be elliptic curves
-over a nonarchimedean local field `K` whose residue field has `q` elements, given by minimal
-equations, let `W₁` have multiplicative reduction, and let `φ : W₁ → W₂` be an isogeny. Let `L/K` be
-a finite extension with an automorphism `τ` acting on the residue field of `L` as `x ↦ x ^ q`, and
-let `P` be a point of `W₁(L)` killed by an odd integer `n` nonzero in the residue field of `K`. If
-`P` and `φ P ≠ 0` both have nonsingular reduction, then `W₂` has multiplicative reduction too
-by the preceding lemma, and the reductions of `W₁` and
-`W₂` have the same Frobenius trace, so the two reductions are both split or both nonsplit. -/
+/-- *Isogenous curves with multiplicative reduction have reductions with the same Frobenius trace,
+given a point with nonsingular reduction on both.* Let {lean}`W₁` and {lean}`W₂` be elliptic curves
+over a nonarchimedean local field {lean}`K` whose residue field has $`q` elements, given by minimal
+equations, let {lean}`W₁` have multiplicative reduction, and let $`\varphi : W_1 \to W_2` be an
+isogeny. Let $`L/K` be a finite extension with an automorphism {lean}`τ` acting on the residue field
+of {lean}`L` as $`x \mapsto x^q`, and let {lean}`P` be a point of $`W_1(L)` killed by an odd integer
+{lean}`n` nonzero in the residue field of {lean}`K`. If {lean}`P` and $`\varphi P \ne 0` both have
+nonsingular reduction, then {lean}`W₂` has multiplicative reduction too by the preceding lemma, and
+the reductions of {lean}`W₁` and {lean}`W₂` have the same Frobenius trace, so the two reductions are
+both split or both nonsplit. -/
 private theorem frobeniusTrace_reduction_eq_of_torsion_point
     (h₁ : W₁.HasMultiplicativeReduction 𝒪[K])
     (φ : Isogeny W₁.toAffine W₂.toAffine) {τ : Gal(L/K)}
@@ -457,7 +472,7 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
 
 /-- Isogenous minimal equations over a nonarchimedean local field have reductions with the same
 Frobenius trace. At bad reduction this is the trace counted with the singular point included:
-`1`, `-1`, or `0` at split multiplicative, nonsplit multiplicative, or additive reduction. -/
+$`1`, $`-1`, or $`0` at split multiplicative, nonsplit multiplicative, or additive reduction. -/
 theorem frobeniusTrace_reduction_eq [IsMinimal 𝒪[K] W₁] [IsMinimal 𝒪[K] W₂]
     (φ : Isogeny W₁.toAffine W₂.toAffine) :
     (W₁.reduction 𝒪[K]).frobeniusTrace = (W₂.reduction 𝒪[K]).frobeniusTrace := by
@@ -475,8 +490,8 @@ theorem frobeniusTrace_reduction_eq [IsMinimal 𝒪[K] W₁] [IsMinimal 𝒪[K] 
     rw [ha.frobeniusTrace_reduction_eq_zero 𝒪[K], h₂.frobeniusTrace_reduction_eq_zero 𝒪[K]]
 
 /-- Isogenous minimal equations over a nonarchimedean local field have equally many nonsingular
-points on their reductions. At good reduction this is `q + 1 - a_q`; at bad reduction it is
-`q - a_q`, since the unique singular point is rational and is omitted from `Affine.Point`.
+points on their reductions. At good reduction this is $`q + 1 - a_q`; at bad reduction it is
+$`q - a_q`, since the unique singular point is rational and is omitted from {name}`Affine.Point`.
 This common factor cancels when comparing formal-filtration indices of isogenous curves. -/
 theorem natCard_point_reduction_eq [IsMinimal 𝒪[K] W₁] [IsMinimal 𝒪[K] W₂]
     (φ : Isogeny W₁.toAffine W₂.toAffine) :

@@ -8,28 +8,34 @@ module
 public import TauCeti.AlgebraicGeometry.FormalScheme.IdealSheaf
 public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Quotient
 public import TauCeti.Geometry.RingedSpace.LocallyRingedSpace.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of a formal scheme by an ideal of definition
 
-An ideal of definition `𝒥` of a formal scheme `X` is a proper ideal over every nonempty open set
-(`IdealSheafData.IsIdealOfDefinition.eq_bot_of_sections_eq_top`): locally it is the ideal sheaf
-`J^Δ` of an ideal of definition `J` of an adic ring `A`, whose sections are killed by the projection
-onto the structure sheaf of the nonempty spectrum `Spec (A ⧸ J)`. Hence the quotient
-`X_𝒥 = (X, O_X ⧸ 𝒥)` is a locally ringed space with the same underlying space as `X`
-(`AlgebraicGeometry.LocallyRingedSpace.quotient`), together with the canonical morphism
-`X_𝒥 ⟶ X` whose kernel is `𝒥`, which is surjective on stalks, and through which every morphism to
-`X` killing `𝒥` factors uniquely.
+An ideal of definition $`\mathcal{J}` of a formal scheme $`X` is a proper ideal over every nonempty
+open set
+({forward (full := TauCeti.FormalScheme.IdealSheafData.IsIdealOfDefinition.eq_bot_of_sections_eq_top)}`IdealSheafData.IsIdealOfDefinition.eq_bot_of_sections_eq_top`):
+locally it is the ideal sheaf $`J^{\Delta}` of an ideal of definition $`J` of an adic ring $`A`,
+whose sections are killed by the projection onto the structure sheaf of the nonempty spectrum
+$`\operatorname{Spec} (A / J)`. Hence the quotient $`X_{\mathcal{J}} = (X, O_X / \mathcal{J})` is a
+locally ringed space with the same underlying space as $`X`
+({name}`AlgebraicGeometry.LocallyRingedSpace.quotient`), together with the canonical morphism
+$`X_{\mathcal{J}} \longrightarrow X` whose kernel is $`\mathcal{J}`, which is surjective on stalks,
+and through which every morphism to $`X` killing $`\mathcal{J}` factors uniquely.
 
-On the formal spectrum `Spf A` of an adic ring, the quotient by `J^Δ` is the spectrum
-`Spec (A ⧸ J)`: the canonical morphism `Spec (A ⧸ J) ⟶ Spf A` induces an isomorphism onto the
-quotient (`TauCeti.FormalScheme.Spf.specQuotientIsoQuotient`).
+On the formal spectrum $`\operatorname{Spf} A` of an adic ring, the quotient by $`J^{\Delta}` is the
+spectrum $`\operatorname{Spec} (A / J)`: the canonical morphism
+$`\operatorname{Spec} (A / J) \to \operatorname{Spf} A` induces an isomorphism onto the quotient
+({forward}`TauCeti.FormalScheme.Spf.specQuotientIsoQuotient`).
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. I, 10.3.2 and
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. I, 10.3.2 and
   10.5.2.
-* K. Fujiwara and F. Kato, *Foundations of Rigid Geometry I*, Ch. I, 1.1.19–1.1.20.
+* K. Fujiwara and F. Kato, _Foundations of Rigid Geometry I_, Ch. I, 1.1.19–1.1.20.
 -/
 
 public section
@@ -44,7 +50,7 @@ namespace TauCeti.FormalScheme.IdealSheafData
 variable {X : FormalScheme.{u}} {𝒥 : X.IdealSheafData}
 
 /-- An ideal of definition of a formal scheme is a proper ideal over every nonempty open set: an
-open set over which `1` is a section of `𝒥` is empty. -/
+open set over which $`1` is a section of {lean}`𝒥` is empty. -/
 theorem IsIdealOfDefinition.eq_bot_of_sections_eq_top (h : 𝒥.IsIdealOfDefinition) {U : Opens X}
     (hU : 𝒥.sections (op U) = ⊤) : U = ⊥ := by
   refine eq_bot_iff.mpr fun x hx ↦ ?_
@@ -75,7 +81,9 @@ namespace TauCeti.FormalScheme.Spf
 variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A]
   {J : Ideal A}
 
-/-- The sections of `J^Δ` are those killed by the canonical morphism `Spec (A ⧸ J) ⟶ Spf A`. -/
+/-- The sections of $`J^{\Delta}` are those killed by the canonical morphism
+$`\operatorname{Spec} (A / J) \to \operatorname{Spf} A`.
+-/
 theorem mem_idealSheaf_sections_iff (hJ : IsAdic J) {U : Opens (Spf A)}
     {s : (Spf A).presheaf.obj (op U)} :
     s ∈ (idealSheaf (IsAdicRing.ideal_spec A).2.1 hJ).sections (op U) ↔
@@ -87,9 +95,10 @@ theorem mem_idealSheaf_sections_iff (hJ : IsAdic J) {U : Opens (Spf A)}
       ((SetLike.ext_iff.mp (idealSheaf_sections (IsAdicRing.ideal_spec A).2.1 hJ U) s).trans
         RingHom.mem_ker)
 
-/-- **The thickening of `Spf A` along `J`.** The canonical morphism `Spec (A ⧸ J) ⟶ Spf A`
-identifies `Spec (A ⧸ J)` with the quotient of `Spf A` by the ideal sheaf `J^Δ` of an ideal of
-definition `J`. -/
+/-- *The thickening of {lean}`Spf A` along {lean}`J`.* The canonical morphism
+$`\operatorname{Spec} (A / J) \to \operatorname{Spf} A` identifies $`\operatorname{Spec} (A / J)`
+with the quotient of {lean}`Spf A` by the ideal sheaf $`J^{\Delta}` of an ideal of definition
+{lean}`J`. -/
 noncomputable def specQuotientIsoQuotient (hJ : IsAdic J) :
     Spec.locallyRingedSpaceObj (CommRingCat.of (A ⧸ J)) ≅
       (Spf A).quotient (idealSheaf (IsAdicRing.ideal_spec A).2.1 hJ)
@@ -100,7 +109,8 @@ noncomputable def specQuotientIsoQuotient (hJ : IsAdic J) :
   asIso (LocallyRingedSpace.quotientLift (fromSpecQuotient hJ)
     fun _ _ ↦ (mem_idealSheaf_sections_iff hJ).mp)
 
-/-- The identification of `Spec (A ⧸ J)` with the quotient of `Spf A` by `J^Δ` lies over `Spf A`. -/
+/-- The identification of $`\operatorname{Spec} (A / J)` with the quotient of {lean}`Spf A` by
+$`J^{\Delta}` lies over {lean}`Spf A`. -/
 @[reassoc (attr := simp)]
 theorem specQuotientIsoQuotient_hom_quotientι (hJ : IsAdic J) :
     (specQuotientIsoQuotient hJ).hom ≫ (Spf A).quotientι _ _ = fromSpecQuotient hJ :=

@@ -9,42 +9,46 @@ public import TauCeti.AlgebraicGeometry.FunctorOfPoints.OpenClosed.Subfunctor
 public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Zariski.Descent
 import TauCeti.Algebra.Category.CommAlgCat.Quotient
 import TauCeti.CategoryTheory.Sites.Subsheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski covers by open subfunctors, and covers detected at fields
 
-Let `F` be a presheaf on the algebraic affine site `(CommAlgCat R)ᵒᵖ`. A family of subfunctors
-`U i ⊆ F` is Zariski-jointly surjective (`TauCeti.FunctorOfPoints.JointlySurjectiveZariski`) when
-every point lies in some `U i` after passing to a principal localization cover of its algebra.
-For the functor `A ↦ F(A)` on commutative `R`-algebras, the same condition says that the union
-`⨆ i, U i` is Zariski-locally everything in the sense of
-`CategoryTheory.Subfunctor.IsZariskiLocallyTop`, for the forgetful functor to commutative rings.
+Let $`F` be a presheaf on the algebraic affine site $`\operatorname{CommAlgCat}(R)^{\mathrm{op}}`. A
+family of subfunctors $`U i \subseteq F` is Zariski-jointly surjective
+({name}`TauCeti.FunctorOfPoints.JointlySurjectiveZariski`) when every point lies in some $`U(i)`
+after passing to a principal localization cover of its algebra. For the functor $`A \mapsto F(A)` on
+commutative $`R`-algebras, the same condition says that the union $`\bigsqcup_i U(i)` is
+Zariski-locally everything in the sense of {name}`CategoryTheory.Subfunctor.IsZariskiLocallyTop`,
+for the forgetful functor to commutative rings.
 
-For open subfunctors the condition is detected at fields: if every point with values in a field
-lies in some `U i`, then the family is Zariski-jointly surjective. At a point `x ∈ F(A)` and a
-maximal ideal `m` of `A`, the image of `x` in the residue field `A ⧸ m` lies in some `U i`, so the
-ideal cutting out `U i` at `x` is not contained in `m`; any of its elements outside `m` works.
+For open subfunctors the condition is detected at fields: if every point with values in a field lies
+in some $`U(i)`, then the family is Zariski-jointly surjective. At a point $`x \in F(A)` and a
+maximal ideal $`m` of $`A`, the image of $`x` in the residue field $`A / m` lies in some $`U(i)`, so
+the ideal cutting out $`U(i)` at $`x` is not contained in $`m`; any of its elements outside $`m`
+works.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.jointlySurjectiveZariski_iff_isZariskiLocallyTop_iSup`:
+* {forward}`TauCeti.FunctorOfPoints.jointlySurjectiveZariski_iff_isZariskiLocallyTop_iSup`:
   Zariski-joint surjectivity is the union being Zariski-locally everything on commutative
-  `R`-algebras.
-* `TauCeti.FunctorOfPoints.isZariskiLocallyTop_iSup_of_isField`,
-  `TauCeti.FunctorOfPoints.jointlySurjectiveZariski_of_isField`: open subfunctors containing all
-  points with values in fields form a Zariski cover.
+  $`R`-algebras.
+* {forward}`TauCeti.FunctorOfPoints.isZariskiLocallyTop_iSup_of_isField`,
+  {forward}`TauCeti.FunctorOfPoints.jointlySurjectiveZariski_of_isField`: open subfunctors
+  containing all points with values in fields form a Zariski cover.
 
 ## References
 
-* M. Demazure, P. Gabriel, *Groupes algébriques I*, I.1.3.6 and I.2.4.1.
-* J. C. Jantzen, *Representations of algebraic groups*, I.1.7 and I.1.12.
-* `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/General/Geometry/EtaleCharts.lean` (declarations
-  `New.Variety.isZariskiLocallyTop_of_open_cover`, `New.Variety.IsOpenSubfunctor.exists_basicOpen`);
-  Apache 2.0, Copyright 2026 Anthropic, PBC.
+* M. Demazure, P. Gabriel, _Groupes algébriques I_, I.1.3.6 and I.2.4.1.
+* J. C. Jantzen, _Representations of algebraic groups_, I.1.7 and I.1.12.
+* grh-lean, https://github.com/lsernau/grh-lean, file src/Lib/General/Geometry/EtaleCharts.lean
+  (declarations the source's open-cover criterion for Zariski-local triviality, the source's
+  basic-open lemma for open subfunctors); Apache 2.0, Copyright 2026 Anthropic, PBC.
 * The covering criterion at fields is adapted from
   [Tau Ceti PR #46737](https://github.com/TauCetiProject/TauCeti/pull/46737) by Dharmavati213
-  (`CategoryTheory.Subfunctor.isZariskiLocallyTop_iSup_of_isOpen_of_isField`), retained at
+  (the PR's field criterion for open subfunctors), retained at
   [commit 639a29a](https://github.com/TauCetiProject/TauCeti/commit/639a29aea7d5).
 -/
 
@@ -60,9 +64,10 @@ open _root_.CommAlgCat
 
 variable {R : Type u} [CommRing R] {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
 
-/-- A family of subfunctors is Zariski-jointly surjective iff, on commutative `R`-algebras, its
-union is Zariski-locally everything: for every point `x ∈ F(A)` and maximal ideal `m` of `A` there
-is `a ∉ m` such that, along every map inverting `a`, `x` lands in some `U i`. -/
+/-- A family of subfunctors is Zariski-jointly surjective iff, on commutative {lean}`R`-algebras,
+its union is Zariski-locally everything: for every point $`x \in F(A)` and maximal ideal $`m` of
+$`A` there is $`a \notin m` such that, along every map inverting $`a`, $`x` lands in some $`U(i)`.
+-/
 theorem jointlySurjectiveZariski_iff_isZariskiLocallyTop_iSup {ι : Type*}
     (U : ι → Subfunctor F) :
     JointlySurjectiveZariski U ↔ ((⨆ i, U i).whiskerLeft (opOp _)).IsZariskiLocallyTop
@@ -85,8 +90,8 @@ theorem jointlySurjectiveZariski_iff_isZariskiLocallyTop_iSup {ι : Type*}
       principalLocalizationMap_hom_apply]
     exact IsLocalization.Away.algebraMap_isUnit (S := Localization.Away a) a
 
-/-- Open subfunctors `U i` that together contain every point with values in a field have a union
-that is Zariski-locally everything on commutative `R`-algebras. -/
+/-- Open subfunctors $`U(i)` that together contain every point with values in a field have a union
+that is Zariski-locally everything on commutative {lean}`R`-algebras. -/
 theorem isZariskiLocallyTop_iSup_of_isField {ι : Type*} {U : ι → Subfunctor F}
     (hU : ∀ i, IsOpenSubfunctor (U i))
     (h : ∀ K : CommAlgCat.{u} R, IsField K →

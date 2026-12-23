@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.Fibers.Dimension.Basic
 import TauCeti.Data.ENat.Lattice
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total dimension from the fibers of a morphism
@@ -15,22 +18,22 @@ import TauCeti.Topology.Sober
 For a morphism of schemes locally of finite type over a field, the dimension of the source
 is the supremum over target points of the dimension of their closures plus the dimension of
 their scheme-theoretic fibers. A constant fiber dimension therefore gives an additive formula.
-The dimension takes values in `WithBot ℕ∞`, with bottom for an empty scheme.
+The dimension takes values in {lean}`WithBot ℕ∞`, with bottom for an empty scheme.
 
-Conversely, a family of morphisms `f i : X i ⟶ Y` with large fibers over the generic points of `Y`
-bounds the dimension of `Y` by the dimensions of the schemes `X i`.
+Conversely, a family of morphisms $`f i : X i \longrightarrow Y` with large fibers over the generic
+points of $`Y` bounds the dimension of $`Y` by the dimensions of the schemes $`X(i)`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_iSup_height_add_fiber`: the source dimension
-  as a supremum over the target points.
-* `AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_add_of_fiber`: the formula for a constant
-  fiber dimension.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_le_of_forall_exists_le_fiber`: the bound on the
-  target dimension from a family of morphisms.
+* {forward}`AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_iSup_height_add_fiber`: the source
+  dimension as a supremum over the target points.
+* {forward}`AlgebraicGeometry.Scheme.Hom.topologicalKrullDim_eq_add_of_fiber`: the formula for a
+  constant fiber dimension.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_le_of_forall_exists_le_fiber`: the bound
+  on the target dimension from a family of morphisms.
 
 The argument takes suprema in the pointwise dimension formula
-`TauCeti.AlgebraicGeometry.height_eq_height_add_height_asFiber`.
+{name}`TauCeti.AlgebraicGeometry.height_eq_height_add_height_asFiber`.
 -/
 
 public section
@@ -66,7 +69,7 @@ theorem topologicalKrullDim_eq_iSup_height_add_fiber :
     rw [TauCeti.AlgebraicGeometry.height_eq_height_add_height_asFiber k f x]
 
 /-- Over a field, a morphism between locally finite type schemes whose fibers all have
-dimension `d` has source dimension equal to its target dimension plus `d`. -/
+dimension {lean}`d` has source dimension equal to its target dimension plus {lean}`d`. -/
 theorem topologicalKrullDim_eq_add_of_fiber (d : WithBot ℕ∞)
     (hf : ∀ y, topologicalKrullDim (f.fiber y) = d) :
     topologicalKrullDim X = topologicalKrullDim Y + d := by
@@ -78,11 +81,11 @@ end AlgebraicGeometry.Scheme.Hom
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- **Dimension bound from a family of parametrizations.** Let `f i : X i ⟶ Y` be morphisms of
-schemes locally of finite type over a field. If the generic point of each irreducible component of
-`Y` has a fiber of dimension at least `d i` under some `f i`, and `X i` has dimension at most
-`n + d i`, then `Y` has dimension at most `n`. The images of the `f i` need not be open or closed,
-and no morphism needs to be flat. -/
+/-- *Dimension bound from a family of parametrizations.* Let $`f i : X i \longrightarrow Y` be
+morphisms of schemes locally of finite type over a field. If the generic point of each irreducible
+component of {lean}`Y` has a fiber of dimension at least $`d(i)` under some $`f(i)`, and $`X(i)` has
+dimension at most $`n + d(i)`, then {lean}`Y` has dimension at most {lean}`n`. The images of the
+$`f(i)` need not be open or closed, and no morphism needs to be flat. -/
 theorem topologicalKrullDim_le_of_forall_exists_le_fiber (k : Type u) [Field k] {Y : Scheme.{u}}
     [Y.Over (Spec (.of k))] [LocallyOfFiniteType (Y ↘ Spec (.of k))] {ι : Type v}
     {X : ι → Scheme.{u}} [∀ i, (X i).Over (Spec (.of k))]

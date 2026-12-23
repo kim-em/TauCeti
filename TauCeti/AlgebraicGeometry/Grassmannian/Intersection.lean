@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Grassmannian.Prod
 public import TauCeti.AlgebraicGeometry.Grassmannian.RankLocus
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 
+set_option doc.verso true
+
 /-!
 # Intersection of two varying subspaces
 
@@ -59,7 +61,7 @@ end Field
 variable {R : Type u} [CommRing R] {M : Type u} [AddCommGroup M] [Module R M] {k l : ℕ}
 
 /-- The closed condition on the product of Grassmannians that the intersection
-of the two subspaces has codimension at most `s`, cut out by the minors of the
+of the two subspaces has codimension at most {lean}`s`, cut out by the minors of the
 diagonal in the direct sum of the two universal quotients. -/
 noncomputable def schemeIntersectionLocus (R M : Type u) [CommRing R] [AddCommGroup M] [Module R M]
     (k l s : ℕ) : (pullback (toSpec R M k) (toSpec R M l)).IdealSheafData :=

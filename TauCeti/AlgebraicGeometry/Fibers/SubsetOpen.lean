@@ -7,6 +7,8 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
 
+set_option doc.verso true
+
 /-!
 # The open locus where the fibre lies in a given open
 
@@ -30,7 +32,7 @@ universe u
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- The open complement of the image of the closed complement of `U`. -/
+/-- The open complement of the image of the closed complement of {lean}`U`. -/
 def fiberSubsetOpen [UniversallyClosed f] (U : X.Opens) : Y.Opens :=
   ⟨Set.kernImage f U, isClosedMap_iff_kernImage.mp f.isClosedMap U.isOpen⟩
 
@@ -46,7 +48,7 @@ theorem mem_fiberSubsetOpen [UniversallyClosed f] (U : X.Opens) (y : Y) :
     y ∈ f.fiberSubsetOpen U ↔ ∀ x : X, f x = y → x ∈ U := by
   exact Iff.rfl
 
-/-- The fibre-containment open is the largest open whose preimage is contained in `U`. -/
+/-- The fibre-containment open is the largest open whose preimage is contained in {lean}`U`. -/
 theorem le_fiberSubsetOpen_iff [UniversallyClosed f] (U : X.Opens) (V : Y.Opens) :
     V ≤ f.fiberSubsetOpen U ↔ f ⁻¹ᵁ V ≤ U := by
   exact Set.subset_kernImage_iff
@@ -60,7 +62,7 @@ theorem gc_fiberSubsetOpen [UniversallyClosed f] :
 theorem fiberSubsetOpen_monotone [UniversallyClosed f] : Monotone f.fiberSubsetOpen :=
   f.gc_fiberSubsetOpen.monotone_u
 
-/-- On `V`, intersecting the source open with an open containing the preimage of `V`
+/-- On {lean}`V`, intersecting the source open with an open containing the preimage of {lean}`V`
 does not change the fibre-containment condition. -/
 theorem inf_fiberSubsetOpen_inf_eq [UniversallyClosed f] {U U' : X.Opens} {V : Y.Opens}
     (hle : f ⁻¹ᵁ V ≤ U) :

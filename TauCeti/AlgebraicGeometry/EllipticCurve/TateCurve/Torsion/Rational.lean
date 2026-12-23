@@ -9,6 +9,8 @@ public import Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots
 public import TauCeti.RingTheory.LaurentSeries.PeriodQuotient
 import TauCeti.RingTheory.RootsOfUnity.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational and cyclotomic cubic Tate parameters
 

@@ -9,23 +9,25 @@ public import Mathlib.AlgebraicGeometry.Spec
 public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Basic
 public import TauCeti.Geometry.RingedSpace.PresheafedSpace.Stalks
 
+set_option doc.verso true
+
 /-!
 # The thickenings of the formal spectrum
 
-For an ideal of definition `J` of an adic ring `A`, the ordinary spectrum `Spec (A ⧸ J)`
-embeds into the formal spectrum `Spf A`. This file constructs that morphism of locally
-ringed spaces. Its underlying map is a homeomorphism, and its sheaf map is the canonical
-projection to the quotient structure sheaf. This projection is surjective on basic opens,
-hence on stalks. Thus these are actual quotient thickenings of the formal spectrum.
+For an ideal of definition $`J` of an adic ring $`A`, the ordinary spectrum
+$`\operatorname{Spec} (A / J)` embeds into the formal spectrum $`\operatorname{Spf} A`. This file
+constructs that morphism of locally ringed spaces. Its underlying map is a homeomorphism, and its
+sheaf map is the canonical projection to the quotient structure sheaf. This projection is surjective
+on basic opens, hence on stalks. Thus these are actual quotient thickenings of the formal spectrum.
 
 The construction works for any ideal of definition, without a noetherianity or finite
-generation assumption on `J`. It supplies the quotient morphisms used to recover formal
+generation assumption on $`J`. It supplies the quotient morphisms used to recover formal
 schemes from their infinitesimal thickenings. The inclusion is an isomorphism exactly when
-`J = 0`; this identifies the zero-ideal thickening with the whole formal spectrum.
+$`J = 0`; this identifies the zero-ideal thickening with the whole formal spectrum.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*,
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_,
   Ch. I, 10.1.2 and 10.3.2.
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY).
 -/
@@ -43,8 +45,8 @@ variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
 
 variable [IsAdicRing A]
 
-/-- The canonical quotient inclusion `Spec (A ⧸ J) → Spf A`, as a morphism of presheafed spaces.
-Its sheaf component is `toQuotientSheaf`. -/
+/-- The canonical quotient inclusion $`\operatorname{Spec} (A / J) \to \operatorname{Spf} A`, as a
+morphism of presheafed spaces. Its sheaf component is {name}`toQuotientSheaf`. -/
 private noncomputable def quotientPresheafedSpaceHom (hJ : IsAdic J) :
     (Spec.locallyRingedSpaceObj (CommRingCat.of (A ⧸ J))).toPresheafedSpace ⟶
       (Spf A).toPresheafedSpace where
@@ -62,29 +64,30 @@ private theorem quotientPresheafedSpaceHom_stalk_surjective (hJ : IsAdic J)
     toQuotientSheaf_isLocallySurjective (IsAdicRing.ideal_spec A).2.1 hJ
   exact PresheafedSpace.stalkMap_surjective_of_isInducing_of_isLocallySurjective _ hi hc q
 
-/-- The canonical morphism `Spec (A ⧸ J) → Spf A` for an ideal of definition `J`. It identifies
-all the points, and on structure sheaves is the quotient projection. -/
+/-- The canonical morphism $`\operatorname{Spec} (A / J) \to \operatorname{Spf} A` for an ideal of
+definition {lean}`J`. It identifies all the points, and on structure sheaves is the quotient
+projection. -/
 noncomputable def fromSpecQuotient (hJ : IsAdic J) :
     Spec.locallyRingedSpaceObj (CommRingCat.of (A ⧸ J)) ⟶ Spf A where
   base := quotientInclusion hJ
   c := (toQuotientSheaf (IsAdicRing.ideal_spec A).2.1 hJ).hom
   prop q := IsLocalHom.of_surjective _ (quotientPresheafedSpaceHom_stalk_surjective hJ q)
 
-/-- The underlying continuous map of the quotient morphism is `quotientInclusion`. -/
+/-- The underlying continuous map of the quotient morphism is {name}`quotientInclusion`. -/
 @[simp]
 theorem fromSpecQuotient_base (hJ : IsAdic J) :
     (fromSpecQuotient hJ).base = quotientInclusion hJ :=
   (rfl)
 
-/-- The quotient morphism has underlying map `quotientInclusion` and sheaf map
-`toQuotientSheaf`. Stating both components together avoids transports between pushforwards. -/
+/-- The quotient morphism has underlying map {name}`quotientInclusion` and sheaf map
+{name}`toQuotientSheaf`. Stating both components together avoids transports between pushforwards. -/
 theorem fromSpecQuotient_toHom (hJ : IsAdic J) :
     (fromSpecQuotient hJ).toHom =
       { base := quotientInclusion hJ
         c := (toQuotientSheaf (IsAdicRing.ideal_spec A).2.1 hJ).hom } :=
   (rfl)
 
-/-- On points the quotient morphism sends a prime to its inverse image in `A`. -/
+/-- On points the quotient morphism sends a prime to its inverse image in {lean}`A`. -/
 theorem fromSpecQuotient_points (hJ : IsAdic J) (q : PrimeSpectrum (A ⧸ J)) :
     ((fromSpecQuotient hJ).base q : carrier A) = (homeomorphSpecQuotient hJ).symm q :=
   quotientInclusion_apply hJ q
@@ -101,7 +104,7 @@ theorem fromSpecQuotient_stalk_surjective (hJ : IsAdic J) (q : PrimeSpectrum (A 
     Function.Surjective ((fromSpecQuotient hJ).stalkMap q) :=
   quotientPresheafedSpaceHom_stalk_surjective hJ q
 
-/-- On global sections the quotient morphism is `A → A ⧸ J`. -/
+/-- On global sections the quotient morphism is $`A \to A / J`. -/
 @[reassoc (attr := simp)]
 theorem fromSpecQuotient_globalSections (hJ : IsAdic J) :
     have := (IsAdicRing.ideal_spec A).2.2

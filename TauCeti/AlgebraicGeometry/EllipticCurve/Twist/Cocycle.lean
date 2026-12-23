@@ -11,16 +11,19 @@ import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisDescent
 import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Galois
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois cocycle of a pointed twist
 
-Let `V` and `W` be Weierstrass curves over `K`, and let `C` carry `V` to `W` over an
-algebraic extension `L/K`. Then `σ ↦ C (σ C)⁻¹` is a continuous cocycle with values in
-the discrete automorphism group of `W` over `L`. Its cohomology class does not depend
-on `C`. Over a Galois extension, two such classes agree exactly when their source
-curves are isomorphic over `K` by a change of variables. In particular, the class is
-trivial exactly when `V` is isomorphic to `W` over `K`.
+Let $`V` and $`W` be Weierstrass curves over $`K`, and let $`C` carry $`V` to $`W` over an algebraic
+extension $`L/K`. Then $`\sigma \mapsto C \, (\sigma C)^{-1}` is a continuous cocycle with values in
+the discrete automorphism group of $`W` over $`L`. Its cohomology class does not depend on $`C`.
+Over a Galois extension, two such classes agree exactly when their source curves are isomorphic over
+$`K` by a change of variables. In particular, the class is trivial exactly when $`V` is isomorphic
+to $`W` over $`K`.
 
 The construction applies in every characteristic, including over a separable closure of
 an imperfect field. It does not assume ellipticity: the equation-level construction also
@@ -28,15 +31,17 @@ makes sense for singular Weierstrass cubics.
 
 ## Main results
 
-* `WeierstrassCurve.VariableChange.twistCocycle`: the continuous cocycle of a trivialisation.
-* `WeierstrassCurve.VariableChange.twistCohomologyClass_eq`: independence of the trivialisation.
-* `WeierstrassCurve.VariableChange.twistCohomologyClass_eq_iff`: equality of classes detects
-  isomorphism over the base field.
+* {forward}`WeierstrassCurve.VariableChange.twistCocycle`: the continuous cocycle of a
+  trivialisation.
+* {forward}`WeierstrassCurve.VariableChange.twistCohomologyClass_eq`: independence of the
+  trivialisation.
+* {forward}`WeierstrassCurve.VariableChange.twistCohomologyClass_eq_iff`: equality of classes
+  detects isomorphism over the base field.
 
 ## References
 
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, X.2 and X.5.
-* J.-P. Serre, *Galois Cohomology*, III.1.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, X.2 and X.5.
+* J.-P. Serre, _Galois Cohomology_, III.1.
 -/
 
 public section
@@ -50,8 +55,8 @@ open TauCeti
 variable {K : Type*} [Field K] (W : WeierstrassCurve K)
   (L : Type*) [Field L] [Algebra K L]
 
-/-- The automorphisms of `W` over `L`, with the discrete topology imposed, as coefficients
-for continuous nonabelian Galois cohomology. -/
+/-- The automorphisms of {lean}`W` over {lean}`L`, with the discrete topology imposed, as
+coefficients for continuous nonabelian Galois cohomology. -/
 def AutCoeff : Type _ := (W.baseChange L).autGroup
 
 instance : Group (W.AutCoeff L) := inferInstanceAs (Group (W.baseChange L).autGroup)
@@ -120,8 +125,8 @@ section Algebraic
 
 variable [Algebra.IsAlgebraic K L] (C : VariableChange L) (hC : C • V.baseChange L = W.baseChange L)
 
-/-- The continuous cocycle of a pointed trivialisation `C : V_L ≅ W_L`:
-`σ ↦ C (σ C)⁻¹`. -/
+/-- The continuous cocycle of a pointed trivialisation $`C : V_L \cong W_L`:
+$`\sigma \mapsto C \, (\sigma C)^{-1}`. -/
 def twistCocycle : NonabelianH1.Cocycle Gal(L/K) (W.AutCoeff L) where
   toFun σ := W.autCoeffEquiv L ⟨C * (C.map (σ : L →+* L))⁻¹,
     mul_inv_mem_stabilizer_of_smul_eq C (C.map (σ : L →+* L)) hC
@@ -162,7 +167,7 @@ theorem autCoeffEquiv_symm_twistCocycle (σ : Gal(L/K)) :
 def twistCohomologyClass : NonabelianH1 Gal(L/K) (W.AutCoeff L) :=
   NonabelianH1.mk (twistCocycle C hC)
 
-/-- The class is represented by the cocycle `σ ↦ C (σ C)⁻¹`. -/
+/-- The class is represented by the cocycle $`\sigma \mapsto C \, (\sigma C)^{-1}`. -/
 theorem twistCohomologyClass_def :
     twistCohomologyClass C hC = NonabelianH1.mk (twistCocycle C hC) := (rfl)
 
@@ -240,7 +245,7 @@ theorem twistCohomologyClass_eq_iff {U : WeierstrassCurve K} (D : VariableChange
       VariableChange.map_mul, hBfix]
     group
 
-/-- A twist has trivial Galois cohomology class exactly when `V` is isomorphic to `W`
+/-- A twist has trivial Galois cohomology class exactly when {lean}`V` is isomorphic to {lean}`W`
 by a change of variables defined over the base field. -/
 @[simp]
 theorem twistCohomologyClass_eq_one_iff :

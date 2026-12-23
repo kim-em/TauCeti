@@ -14,33 +14,38 @@ public import Mathlib.AlgebraicGeometry.FunctionField
 public import TauCeti.AlgebraicGeometry.Pullback.SpecMap
 public import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
 public import TauCeti.RingTheory.DiscreteValuationRing.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic and special fibres
 
-For a scheme over a ring `R`, this file defines its scalar-extension fibre along a ring map
-`R → K`. For a local ring, it also defines the special fibre obtained by base change to the
+For a scheme over a ring $`R`, this file defines its scalar-extension fibre along a ring map
+$`R \to K`. For a local ring, it also defines the special fibre obtained by base change to the
 residue field. The projection identities and pullback witnesses expose the defining squares.
 
-When `R` is a discrete valuation ring and `K` is a fraction ring, the generic fibre is an open
+When $`R` is a discrete valuation ring and $`K` is a fraction ring, the generic fibre is an open
 subscheme of the total space. The special fibre over any local ring is a closed subscheme.
 
-For a domain, the generic fibre is canonically isomorphic to Mathlib's scheme-theoretic fibre at
-the generic point, so its image in the total space is the preimage of the generic point
-(`TauCeti.range_genericFiberι`). Iterated scalar extension is also canonically isomorphic to
-direct scalar extension, compatibly with both pullback projections. Along an `R`-algebra map
-`φ : K → L`, the scalar extension to `L` is the base change along `Spec φ` of the scalar extension
-to `K`, through the comparison map `TauCeti.genericFiberMap` (`TauCeti.isPullback_genericFiberMap`).
-Comparison maps compose contravariantly (`TauCeti.genericFiberMap_comp`), so the `R`-algebra
-automorphisms of `K` act on the scalar extension to `K` by automorphisms over the total space,
-reversing composition (`TauCeti.genericFiberAut`).
+For a domain, the generic fibre is canonically isomorphic to Mathlib's scheme-theoretic fibre at the
+generic point, so its image in the total space is the preimage of the generic point
+({forward}`TauCeti.range_genericFiberι`). Iterated scalar extension is also canonically isomorphic
+to direct scalar extension, compatibly with both pullback projections. Along an $`R`-algebra map
+$`\varphi : K \to L`, the scalar extension to $`L` is the base change along
+$`\operatorname{Spec} \varphi` of the scalar extension to $`K`, through the comparison map
+{forward}`TauCeti.genericFiberMap` ({forward}`TauCeti.isPullback_genericFiberMap`). Comparison maps
+compose contravariantly ({forward}`TauCeti.genericFiberMap_comp`), so the $`R`-algebra automorphisms
+of $`K` act on the scalar extension to $`K` by automorphisms over the total space, reversing
+composition ({forward}`TauCeti.genericFiberAut`).
 
-A morphism `f : X' ⟶ X` of schemes over `R` extends to `f_K : X'_K ⟶ X_K`
-(`TauCeti.genericFiberMapOfHom`), which exhibits `X'_K` as the fibre product `X' ×_X X_K`
-(`TauCeti.isPullback_genericFiberMapOfHom`). It is functorial in `f` and commutes with the
-comparison maps (`TauCeti.genericFiberMap_genericFiberMapOfHom`), hence with the action of
-`Aut_R(K)`. The tower isomorphism `(X_K)_L ≅ X_L` is natural in the `K`-algebra `L`
-(`TauCeti.genericFiberMap_genericFiberTowerIso_hom`).
+A morphism $`f : X' \longrightarrow X` of schemes over $`R` extends to
+$`f_K : X'_K \longrightarrow X_K` ({forward}`TauCeti.genericFiberMapOfHom`), which exhibits $`X'_K`
+as the fibre product $`X' \times_X X_K` ({forward}`TauCeti.isPullback_genericFiberMapOfHom`). It is
+functorial in $`f` and commutes with the comparison maps
+({forward}`TauCeti.genericFiberMap_genericFiberMapOfHom`), hence with the action of
+$`\operatorname{Aut}_R(K)`. The tower isomorphism $`(X_K)_L \cong X_L` is natural in the
+$`K`-algebra $`L` ({forward}`TauCeti.genericFiberMap_genericFiberTowerIso_hom`).
 -/
 
 public section
@@ -54,8 +59,8 @@ namespace TauCeti
 
 universe u
 
-/-- The scalar extension of a scheme over `R` to a ring `K`, regarded as a scheme over `K`.
-When `K` is a fraction field of `R`, this is the generic fibre. -/
+/-- The scalar extension of a scheme over {lean}`R` to a ring {lean}`K`, regarded as a scheme over
+{lean}`K`. When {lean}`K` is a fraction field of {lean}`R`, this is the generic fibre. -/
 noncomputable abbrev genericFiber (R K : Type u) [CommRing R] [CommRing K] [Algebra R K]
     {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) :
     Over (Spec (.of K)) :=
@@ -188,8 +193,8 @@ variable [CommRing K] [Algebra R K] [IsFractionRing R K]
 
 /-- A chosen fraction ring of a domain is isomorphic to the residue field at its generic prime.
 
-The generic prime of `Spec R` is represented here by the zero ideal. Mathlib's
-`genericPoint_eq_bot_of_affine` identifies this point with `genericPoint (Spec R)`. -/
+The generic prime of {lean}`Spec R` is represented here by the zero ideal. Mathlib's
+{name}`genericPoint_eq_bot_of_affine` identifies this point with {lean}`genericPoint (Spec R)`. -/
 private noncomputable def fractionRingEquivResidueFieldGenericPrime :
     K ≃+* (Spec R).residueField (⟨⊥, inferInstance⟩ : Spec R) :=
   (IsFractionRing.ringEquivOfRingEquiv (K := K)
@@ -216,7 +221,7 @@ private noncomputable def specFractionRingIsoResidueFieldGenericPrime :
     (fractionRingEquivResidueFieldGenericPrime R K).toCommRingCatIso.symm.op
 
 /-- The spectrum isomorphism from the fraction ring to the generic residue field commutes with
-the two canonical maps to `Spec R`. -/
+the two canonical maps to {lean}`Spec R`. -/
 @[reassoc (attr := simp)]
 private lemma specFractionRingIsoResidueFieldGenericPrime_hom_fromSpecResidueField :
     (specFractionRingIsoResidueFieldGenericPrime R K).hom ≫
@@ -246,7 +251,7 @@ noncomputable def specFractionRingIsoResidueFieldGenericPoint :
         genericPoint_eq_bot_of_affine R)).op
 
 /-- The spectrum isomorphism from the fraction ring to the residue field at the generic point
-commutes with the two canonical maps to `Spec R`. -/
+commutes with the two canonical maps to {lean}`Spec R`. -/
 @[reassoc (attr := simp)]
 lemma specFractionRingIsoResidueFieldGenericPoint_hom_fromSpecResidueField :
     (specFractionRingIsoResidueFieldGenericPoint R K).hom ≫
@@ -261,7 +266,7 @@ lemma specFractionRingIsoResidueFieldGenericPoint_hom_fromSpecResidueField :
 variable {R K} {X : Scheme.{u}} (toBase : X ⟶ Spec R)
 
 /-- After identifying the fraction ring with the residue field at the generic point, the square
-defining `genericFiber` is the square defining Mathlib's `Scheme.Hom.fiber`. -/
+defining {name}`genericFiber` is the square defining Mathlib's {name}`Scheme.Hom.fiber`. -/
 lemma isPullback_genericFiber_genericPoint :
     IsPullback (genericFiberι R K toBase)
       ((genericFiber R K toBase).hom ≫
@@ -330,8 +335,8 @@ lemma genericFiberIsoFiberGenericPoint_inv_hom :
 
 end GenericPoint
 
-/-- The image of `genericFiberι` over a domain `R` with fraction ring `K` is the preimage of the
-generic point of `Spec R`. -/
+/-- The image of {name}`genericFiberι` over a domain {lean}`R` with fraction ring {lean}`K` is the
+preimage of the generic point of $`\operatorname{Spec} R`. -/
 theorem range_genericFiberι (R K : Type u) [CommRing R] [IsDomain R] [CommRing K] [Algebra R K]
     [IsFractionRing R K] {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R)) :
     Set.range (genericFiberι R K toBase) = toBase ⁻¹' {genericPoint (Spec (.of R))} := by
@@ -349,8 +354,8 @@ variable (R K L : Type u) [CommRing R] [CommRing K] [CommRing L]
 variable [Algebra R K] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
 variable {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
 
-/-- Direct scalar extension from `R` to `L` is naturally isomorphic to scalar extension first to
-`K` and then to `L`. -/
+/-- Direct scalar extension from {lean}`R` to {lean}`L` is naturally isomorphic to scalar extension
+first to {lean}`K` and then to {lean}`L`. -/
 noncomputable def genericFiberTowerNatIso :
     Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R L))) ≅
       Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R K))) ⋙
@@ -362,8 +367,8 @@ noncomputable def genericFiberTowerNatIso :
     TauCeti.AlgebraicGeometry.Over.pullbackSpecMapComp
       (CommRingCat.ofHom (algebraMap R K)) (CommRingCat.ofHom (algebraMap K L))
 
-/-- Iterated scalar extension from `R` through `K` to `L` is a pullback of the direct map from
-`R` to `L`. -/
+/-- Iterated scalar extension from {lean}`R` through {lean}`K` to {lean}`L` is a pullback of the
+direct map from {lean}`R` to {lean}`L`. -/
 lemma isPullback_genericFiberTower :
     IsPullback
       (genericFiberι K L (genericFiber R K toBase).hom ≫ genericFiberι R K toBase)
@@ -392,7 +397,8 @@ lemma genericFiberTowerIso_hom_genericFiberι :
   (isPullback_genericFiberTower R K L toBase).isoIsPullback_hom_fst _ _
     (isPullback_genericFiber R L toBase)
 
-/-- The scalar-extension tower isomorphism commutes with the projections to `Spec L`. -/
+/-- The scalar-extension tower isomorphism commutes with the projections to
+$`\operatorname{Spec} L`. -/
 @[reassoc (attr := simp)]
 lemma genericFiberTowerIso_hom_hom :
     (genericFiberTowerIso R K L toBase).hom ≫
@@ -415,7 +421,8 @@ lemma genericFiberTowerIso_inv_genericFiberι :
   (isPullback_genericFiberTower R K L toBase).isoIsPullback_inv_fst _ _
     (isPullback_genericFiber R L toBase)
 
-/-- The inverse scalar-extension tower isomorphism commutes with the projections to `Spec L`. -/
+/-- The inverse scalar-extension tower isomorphism commutes with the projections to
+$`\operatorname{Spec} L`. -/
 @[reassoc (attr := simp)]
 lemma genericFiberTowerIso_inv_hom :
     (genericFiberTowerIso R K L toBase).inv ≫
@@ -435,8 +442,9 @@ variable (R : Type u) {K L : Type u} [CommRing R] [CommRing K] [CommRing L]
 variable [Algebra R K] [Algebra R L] (φ : K →ₐ[R] L)
 variable {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
 
-/-- The comparison map from the scalar extension to `L` to the scalar extension to `K` along an
-`R`-algebra map `φ : K → L`: the identity on the total space and `Spec φ` on the base. -/
+/-- The comparison map from the scalar extension to {lean}`L` to the scalar extension to {lean}`K`
+along an {lean}`R`-algebra map $`\varphi : K \to L`: the identity on the total space and
+$`\operatorname{Spec} \varphi` on the base. -/
 noncomputable def genericFiberMap :
     (genericFiber R L toBase).left ⟶ (genericFiber R K toBase).left :=
   pullback.map toBase (Spec.map (CommRingCat.ofHom (algebraMap R L))) toBase
@@ -450,7 +458,7 @@ lemma genericFiberMap_genericFiberι :
     genericFiberMap R φ toBase ≫ genericFiberι R K toBase = genericFiberι R L toBase := by
   simp [genericFiberMap]
 
-/-- The comparison map of scalar extensions lies over `Spec φ`. -/
+/-- The comparison map of scalar extensions lies over $`\operatorname{Spec} \varphi`. -/
 @[reassoc (attr := simp)]
 lemma genericFiberMap_snd :
     genericFiberMap R φ toBase ≫
@@ -459,9 +467,10 @@ lemma genericFiberMap_snd :
         Spec.map (CommRingCat.ofHom φ.toRingHom) :=
   pullback.lift_snd _ _ _
 
-/-- **Scalar extension along an algebra map.** For an `R`-algebra map `φ : K → L`, the scalar
-extension of a scheme over `R` to `L` is the base change along `Spec φ` of its scalar extension to
-`K`, through the comparison map `TauCeti.genericFiberMap`. -/
+/-- *Scalar extension along an algebra map.* For an {lean}`R`-algebra map $`\varphi : K \to L`, the
+scalar extension of a scheme over {lean}`R` to {lean}`L` is the base change along
+$`\operatorname{Spec} \varphi` of its scalar extension to {lean}`K`, through the comparison map
+{name}`TauCeti.genericFiberMap`. -/
 lemma isPullback_genericFiberMap :
     IsPullback (genericFiberMap R φ toBase) (genericFiber R L toBase).hom
       (genericFiber R K toBase).hom (Spec.map (CommRingCat.ofHom φ.toRingHom)) :=
@@ -476,8 +485,9 @@ lemma isPullback_genericFiberMap :
 lemma genericFiberMap_id : genericFiberMap R (AlgHom.id R K) toBase = 𝟙 _ := by
   apply pullback.hom_ext <;> simp [genericFiberMap]
 
-/-- **Comparison maps compose contravariantly.** For `R`-algebra maps `φ : K → L` and
-`ψ : L → M`, the comparison map of `ψ ∘ φ` is that of `ψ` followed by that of `φ`. -/
+/-- *Comparison maps compose contravariantly.* For {lean}`R`-algebra maps $`\varphi : K \to L` and
+$`\psi : L \to M`, the comparison map of $`\psi \circ \varphi` is that of {lean}`ψ` followed by that
+of {lean}`φ`. -/
 lemma genericFiberMap_comp {M : Type u} [CommRing M] [Algebra R M] (ψ : L →ₐ[R] M) :
     genericFiberMap R (ψ.comp φ) toBase =
       genericFiberMap R ψ toBase ≫ genericFiberMap R φ toBase := by
@@ -485,11 +495,14 @@ lemma genericFiberMap_comp {M : Type u} [CommRing M] [Algebra R M] (ψ : L →�
     simp [genericFiberMap, AlgHom.comp_toRingHom, CommRingCat.ofHom_comp, Spec.map_comp]
 
 variable (K) in
-/-- **Automorphisms of the base act on the scalar extension.** An `R`-algebra automorphism `σ` of
-`K` gives the automorphism `σ_X := genericFiberMap R σ toBase` of the scalar extension `X_K` over
-`X`: the identity on `X` and `Spec σ` on `Spec K`, with inverse `(σ⁻¹)_X`. Since `Spec` is
-contravariant, `(σ * τ)_X = σ_X ≫ τ_X`, that is `(στ)_X = τ_X ∘ σ_X`, so `σ ↦ σ_X` is a
-homomorphism to the opposite of the automorphism group of `X_K` over `X`. -/
+/-- *Automorphisms of the base act on the scalar extension.* An {lean}`R`-algebra automorphism
+$`\sigma` of {lean}`K` gives the automorphism $`\sigma_X`, defined as {name}`genericFiberMap`
+applied to {lean}`R`, $`\sigma` and {lean}`toBase` of the scalar extension $`X_K` over {lean}`X`:
+the identity on {lean}`X` and $`\operatorname{Spec} \sigma` on $`\operatorname{Spec} K`, with
+inverse $`(\sigma^{-1})_X`. Since {name}`Spec` is contravariant,
+$`(\sigma \cdot \tau)_X = \sigma_X \gg \tau_X`, that is $`(\sigma\tau)_X = \tau_X \circ \sigma_X`,
+so $`\sigma \mapsto \sigma_X` is a homomorphism to the opposite of the automorphism group of $`X_K`
+over {lean}`X`. -/
 def genericFiberAut : (K ≃ₐ[R] K) →* (Aut (Over.mk (genericFiberι R K toBase)))ᵐᵒᵖ where
   toFun σ := .op <| .of <| Over.isoMk
     { hom := genericFiberMap R (σ : K →ₐ[R] K) toBase
@@ -509,7 +522,8 @@ def genericFiberAut : (K ≃ₐ[R] K) →* (Aut (Over.mk (genericFiberι R K toB
       Iso.trans_hom, Over.comp_left, AlgEquiv.aut_mul, ← genericFiberMap_comp]
     exact congrArg (genericFiberMap R · toBase) (AlgHom.ext (AlgEquiv.trans_apply τ σ))
 
-/-- `σ ∈ Aut_R(K)` acts on `X_K` by the comparison map `genericFiberMap R σ toBase`. -/
+/-- $`\sigma \in \operatorname{Aut}_R(K)` acts on $`X_K` by the comparison map
+{lean}`genericFiberMap R (σ : K →ₐ[R] K) toBase`. -/
 @[simp]
 lemma genericFiberAut_apply_unop_asIso_hom_left (σ : K ≃ₐ[R] K) :
     ((genericFiberAut R K toBase σ).unop.asIso.hom).left =
@@ -524,28 +538,29 @@ variable (R K : Type u) [CommRing R] [CommRing K] [Algebra R K]
 variable {X X' : Scheme.{u}} {toBase : X ⟶ Spec (.of R)} {toBase' : X' ⟶ Spec (.of R)}
   (f : X' ⟶ X) (hf : f ≫ toBase = toBase')
 
-/-- **Scalar extension of a morphism.** For a morphism `f : X' ⟶ X` of schemes over `R`, the
-morphism `f_K = f × id : X'_K ⟶ X_K` of their scalar extensions to `K`, obtained by applying the
-pullback functor that defines `TauCeti.genericFiber`. -/
+/-- *Scalar extension of a morphism.* For a morphism $`f : X' \longrightarrow X` of schemes over
+{lean}`R`, the morphism $`f_K = f \times id : X'_K \longrightarrow X_K` of their scalar extensions
+to {lean}`K`, obtained by applying the pullback functor that defines {name}`TauCeti.genericFiber`.
+-/
 noncomputable def genericFiberMapOfHom :
     (genericFiber R K toBase').left ⟶ (genericFiber R K toBase).left :=
   ((Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R K)))).map (Over.homMk f hf)).left
 
-/-- The scalar extension `f_K` of `f` is the underlying morphism of the pullback functor applied
-to `f`, viewed as a morphism over `Spec R`. -/
+/-- The scalar extension $`f_K` of {lean}`f` is the underlying morphism of the pullback functor
+applied to {lean}`f`, viewed as a morphism over $`\operatorname{Spec} R`. -/
 lemma genericFiberMapOfHom_def :
     genericFiberMapOfHom R K f hf =
       ((Over.pullback (Spec.map (CommRingCat.ofHom (algebraMap R K)))).map
         (Over.homMk f hf)).left :=
   (rfl)
 
-/-- The scalar extension `f_K` of `f` lies over `f` on the total spaces. -/
+/-- The scalar extension $`f_K` of {lean}`f` lies over {lean}`f` on the total spaces. -/
 @[reassoc (attr := simp)]
 lemma genericFiberMapOfHom_genericFiberι :
     genericFiberMapOfHom R K f hf ≫ genericFiberι R K toBase = genericFiberι R K toBase' ≫ f :=
   pullback.lift_fst _ _ _
 
-/-- The scalar extension `f_K` of `f` is a morphism over `Spec K`. -/
+/-- The scalar extension $`f_K` of {lean}`f` is a morphism over $`\operatorname{Spec} K`. -/
 @[reassoc (attr := simp)]
 lemma genericFiberMapOfHom_snd :
     genericFiberMapOfHom R K f hf ≫
@@ -553,9 +568,10 @@ lemma genericFiberMapOfHom_snd :
       pullback.snd toBase' (Spec.map (CommRingCat.ofHom (algebraMap R K))) :=
   pullback.lift_snd _ _ _
 
-/-- **Scalar extension of a morphism is a base change.** For a morphism `f : X' ⟶ X` over `R`, the
-scalar extension `X'_K` is the fibre product `X' ×_X X_K`, with projections the projection
-`X'_K ⟶ X'` and the scalar extension `f_K : X'_K ⟶ X_K`. -/
+/-- *Scalar extension of a morphism is a base change.* For a morphism $`f : X' \longrightarrow X`
+over {lean}`R`, the scalar extension $`X'_K` is the fibre product $`X' \times_X X_K`, with
+projections the projection $`X'_K \longrightarrow X'` and the scalar extension
+$`f_K : X'_K \longrightarrow X_K`. -/
 lemma isPullback_genericFiberMapOfHom :
     IsPullback (genericFiberMapOfHom R K f hf) (genericFiberι R K toBase')
       (genericFiberι R K toBase) f := by
@@ -574,7 +590,7 @@ lemma genericFiberMapOfHom_id :
     simp
   rw [genericFiberMapOfHom_def, h, (Over.pullback _).map_id, Over.id_left]
 
-/-- **Scalar extension of morphisms is functorial**: `(f ∘ f')_K = f_K ∘ f'_K`. -/
+/-- *Scalar extension of morphisms is functorial*: $`(f \circ f')_K = f_K \circ f'_K`. -/
 @[simp, reassoc]
 lemma genericFiberMapOfHom_comp {X'' : Scheme.{u}} {toBase'' : X'' ⟶ Spec (.of R)}
     (f' : X'' ⟶ X') (hf' : f' ≫ toBase' = toBase'') :
@@ -589,9 +605,10 @@ lemma genericFiberMapOfHom_comp {X'' : Scheme.{u}} {toBase'' : X'' ⟶ Spec (.of
   simp only [genericFiberMapOfHom_def]
   rw [h, (Over.pullback _).map_comp, Over.comp_left]
 
-/-- **Scalar extension of morphisms commutes with the comparison maps.** For an `R`-algebra map
-`φ : K → L`, the comparison maps `X'_L ⟶ X'_K` and `X_L ⟶ X_K` intertwine `f_L` and `f_K`. In
-particular, for an `R`-algebra automorphism `σ` of `K`, `f_K ∘ σ_{X'} = σ_X ∘ f_K`. -/
+/-- *Scalar extension of morphisms commutes with the comparison maps.* For an {lean}`R`-algebra map
+$`\varphi : K \to L`, the comparison maps $`X'_L \longrightarrow X'_K` and
+$`X_L \longrightarrow X_K` intertwine $`f_L` and $`f_K`. In particular, for an {lean}`R`-algebra
+automorphism $`\sigma` of {lean}`K`, $`f_K \circ \sigma_{X'} = \sigma_X \circ f_K`. -/
 @[reassoc]
 lemma genericFiberMap_genericFiberMapOfHom {L : Type u} [CommRing L] [Algebra R L]
     (φ : K →ₐ[R] L) :
@@ -608,9 +625,10 @@ variable [Algebra R K] [Algebra K L] [Algebra R L] [IsScalarTower R K L]
 variable [Algebra K M] [Algebra R M] [IsScalarTower R K M]
 variable {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
 
-/-- **The tower isomorphism is natural in the top ring.** For a `K`-algebra map `ψ : L → M`, the
-isomorphisms `(X_K)_L ≅ X_L` and `(X_K)_M ≅ X_M` intertwine the comparison map of `ψ` over `K`
-with that of `ψ`, viewed as an `R`-algebra map, over `R`. -/
+/-- *The tower isomorphism is natural in the top ring.* For a {lean}`K`-algebra map
+$`\psi : L \to M`, the isomorphisms $`(X_K)_L \cong X_L` and $`(X_K)_M \cong X_M` intertwine the
+comparison map of {lean}`ψ` over {lean}`K` with that of {lean}`ψ`, viewed as an {lean}`R`-algebra
+map, over {lean}`R`. -/
 @[reassoc]
 lemma genericFiberMap_genericFiberTowerIso_hom (ψ : L →ₐ[K] M) :
     genericFiberMap K ψ (genericFiber R K toBase).hom ≫ (genericFiberTowerIso R K L toBase).hom =

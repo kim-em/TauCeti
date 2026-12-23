@@ -22,8 +22,8 @@ set_option doc.verso true
 Let $`K` be a complete non-archimedean normed field and $`q \in K^x` with $`\|q\| < 1`. This file
 proves that the Tate coordinates $`X(u)` and $`Y(u)` ({name}`TauCeti.tateUniformizationX`,
 {name}`TauCeti.tateUniformizationY`) satisfy the equation $`y^2 + x y = x^3 + a_4(q) x + a_6(q)` of
-`TauCeti.tateCurveAt q` at every $`u \in K^x` outside $`q^{\mathbb{Z}}`, so that the descended
-coordinates of every non-identity coset of $`K^x / q^{\mathbb{Z}}` satisfy that equation.
+{name}`TauCeti.tateCurveAt` (at $`q`) at every $`u \in K^x` outside $`q^{\mathbb{Z}}`, so that the
+descended coordinates of every non-identity coset of $`K^x / q^{\mathbb{Z}}` satisfy that equation.
 
 Both coordinates are invariant under $`u \mapsto q u`, so it suffices to treat the fundamental
 annulus $`\|q\| < \|u\| \le 1`. On the strict annulus $`\|q\| < \|u\| < 1` the equation is

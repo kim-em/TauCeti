@@ -13,40 +13,43 @@ import Mathlib.RingTheory.FiniteStability
 import TauCeti.AlgebraicGeometry.Fibers.TotalDimension
 import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension bounds for algebras from a family of parametrizations
 
-Let `A` be an algebra of finite type over a field, and let `A → B i` be a family of homomorphisms to
-such algebras. Suppose that each minimal prime ideal of `A` has, for some `i`, a fiber in `B i` of
-dimension at least `d i`, and that the dimension of `B i` is at most `n + d i`. Then the dimension
-of `A` is at most `n`. This is the affine form of
-`TauCeti.AlgebraicGeometry.topologicalKrullDim_le_of_forall_exists_le_fiber`. The minimal prime
-ideals are the generic points of the irreducible components. So the condition concerns only these
-points: each of them must have a fiber of dimension at least `d i` under some
-`Spec (B i) ⟶ Spec A`.
+Let $`A` be an algebra of finite type over a field, and let $`A \to B i` be a family of
+homomorphisms to such algebras. Suppose that each minimal prime ideal of $`A` has, for some $`i`, a
+fiber in $`B(i)` of dimension at least $`d(i)`, and that the dimension of $`B(i)` is at most
+$`n + d(i)`. Then the dimension of $`A` is at most $`n`. This is the affine form of
+{name}`TauCeti.AlgebraicGeometry.topologicalKrullDim_le_of_forall_exists_le_fiber`. The minimal
+prime ideals are the generic points of the irreducible components. So the condition concerns only
+these points: each of them must have a fiber of dimension at least $`d(i)` under some
+$`\operatorname{Spec}(B(i)) \longrightarrow \operatorname{Spec} A`.
 
 The fiber can also be taken over the algebraic closure of the residue field, because the dimension
 of an algebra of finite type over a field does not change under a field extension. This is the form
 for a fiber that is known over geometric points, for example as a torsor under a group.
 
-Fargues and Scholze use this argument for the scheme of the pairs `(σ, τ)` in an algebraic group `H`
-with `σ τ σ⁻¹ = τ ^ q`, where `τ` is in one of finitely many conjugacy classes. Let `x` be a
-representative of a class, with a centralizer of dimension `d`. The pairs `(σ, τ)` with `τ`
-conjugate to `x` are the image of a scheme of dimension at most `dim H + d`, and each nonempty
-geometric fiber is a torsor under the centralizer of `x`. So the scheme of pairs has dimension at
-most `dim H`.
+Fargues and Scholze use this argument for the scheme of the pairs $`(\sigma, \tau)` in an algebraic
+group $`H` with $`\sigma \tau \sigma^{-1} = \tau^q`, where $`\tau` is in one of finitely many
+conjugacy classes. Let $`x` be a representative of a class, with a centralizer of dimension $`d`.
+The pairs $`(\sigma, \tau)` with $`\tau` conjugate to $`x` are the image of a scheme of dimension at
+most $`\dim H + d`, and each nonempty geometric fiber is a torsor under the centralizer of $`x`. So
+the scheme of pairs has dimension at most $`\dim H`.
 
 ## Main declarations
 
-* `TauCeti.ringKrullDim_le_of_forall_exists_le_fiber`: the bound with the fibers over the residue
-  fields of the minimal prime ideals.
-* `TauCeti.ringKrullDim_le_of_forall_exists_le_tensorProduct`: the bound with the fibers over the
-  algebraic closures of these residue fields.
+* {forward}`TauCeti.ringKrullDim_le_of_forall_exists_le_fiber`: the bound with the fibers over the
+  residue fields of the minimal prime ideals.
+* {forward}`TauCeti.ringKrullDim_le_of_forall_exists_le_tensorProduct`: the bound with the fibers
+  over the algebraic closures of these residue fields.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   Lemma VIII.1.4.
 -/
 
@@ -65,10 +68,10 @@ variable (k : Type u) [Field k] {A : Type u} [CommRing A] [Algebra k A] [Algebra
 
 include k
 
-/-- **Dimension bound from a family of algebras.** Let `A` and `B i` be algebras of finite type over
-a field, with homomorphisms `A → B i`. If each minimal prime ideal of `A` has a fiber of dimension
-at least `d i` in some `B i`, and `B i` has dimension at most `n + d i`, then `A` has dimension at
-most `n`. -/
+/-- *Dimension bound from a family of algebras.* Let {lean}`A` and $`B(i)` be algebras of finite
+type over a field, with homomorphisms $`A \to B i`. If each minimal prime ideal of {lean}`A` has a
+fiber of dimension at least $`d(i)` in some $`B(i)`, and $`B(i)` has dimension at most $`n + d(i)`,
+then {lean}`A` has dimension at most {lean}`n`. -/
 theorem ringKrullDim_le_of_forall_exists_le_fiber
     (hf : ∀ (p : Ideal A) [p.IsPrime], p ∈ minimalPrimes A →
       ∃ i, (d i : WithBot ℕ∞) ≤ ringKrullDim (p.Fiber (B i)))
@@ -91,11 +94,11 @@ theorem ringKrullDim_le_of_forall_exists_le_fiber
       A (B i) p).symm
   · exact (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim (B i)).trans_le (hB i)
 
-/-- **Dimension bound from geometric points.** Let `A` and `B i` be algebras of finite type over a
-field, with homomorphisms `A → B i`. Suppose that for each minimal
-prime ideal `p` of `A`, with `E` the algebraic closure of its residue field, some `E ⊗[A] B i` has
-dimension at least `d i`. If `B i` has dimension at most `n + d i`, then `A` has dimension at most
-`n`. -/
+/-- *Dimension bound from geometric points.* Let {lean}`A` and $`B(i)` be algebras of finite type
+over a field, with homomorphisms $`A \to B i`. Suppose that for each minimal prime ideal $`p` of
+{lean}`A`, with $`E` the algebraic closure of its residue field, some $`E \otimes_{A} B i` has
+dimension at least $`d(i)`. If $`B(i)` has dimension at most $`n + d(i)`, then {lean}`A` has
+dimension at most {lean}`n`. -/
 theorem ringKrullDim_le_of_forall_exists_le_tensorProduct
     (hf : ∀ (p : Ideal A) [p.IsPrime], p ∈ minimalPrimes A →
       ∃ i, (d i : WithBot ℕ∞) ≤ ringKrullDim (AlgebraicClosure p.ResidueField ⊗[A] B i))

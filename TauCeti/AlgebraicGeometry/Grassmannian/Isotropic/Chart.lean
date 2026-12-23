@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Grassmannian.Isotropic.Basic
 public import TauCeti.RingTheory.Grassmannian.Chart.Isotropic.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine charts on the isotropic Grassmannian
@@ -18,19 +21,19 @@ space over the base with one coordinate per unordered pair, in arbitrary charact
 
 ## Main results
 
-* `Module.Grassmannian.isotropicChartIso` realizes the preimage of a Grassmannian chart as
+* {forward}`Module.Grassmannian.isotropicChartIso` realizes the preimage of a Grassmannian chart as
   the spectrum of the chart quotient.
-* `Module.Grassmannian.lagrangianChartIso` gives an affine space for every choice of one
+* {forward}`Module.Grassmannian.lagrangianChartIso` gives an affine space for every choice of one
   member of each symplectic pair.
-* `Module.Grassmannian.lagrangianChartIso_hom_ι_subschemeι` gives the map to the
-  Grassmannian as `Spec(e ∘ q)` followed by the ambient chart inclusion, where `q` takes
-  the quotient by the isotropy equations and `e` is the polynomial presentation.
-* `Module.Grassmannian.lagrangianChartIso_hom_ι_subschemeι_toSpec` proves compatibility with the
-  structure map to the base.
+* {forward}`Module.Grassmannian.lagrangianChartIso_hom_ι_subschemeι` gives the map to the
+  Grassmannian as $`\operatorname{Spec}(e \circ q)` followed by the ambient chart inclusion, where
+  $`q` takes the quotient by the isotropy equations and $`e` is the polynomial presentation.
+* {forward}`Module.Grassmannian.lagrangianChartIso_hom_ι_subschemeι_toSpec` proves compatibility
+  with the structure map to the base.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   (2020), §6, proofs of Lemmas 6.2 and 6.4 (dimension and explicit Lagrangian subspaces).
 * B. van Geemen and A. Marrani, *Lagrangian Grassmannians and Spinor Varieties in Characteristic
   Two*, SIGMA 15 (2019), 064, §4.2 (symmetric-matrix coordinates over a field).
@@ -66,7 +69,7 @@ private theorem isClosedImmersion_isotropicChartQuotient :
   rw [isotropicChartIdeal_def, ← idealLocusChartToChart_def (fun N ↦ N.isotropicLocus ω) x]
   infer_instance
 
-/-- The pullback of the isotropic locus to the chart at `x` is the spectrum of the chart
+/-- The pullback of the isotropic locus to the chart at {lean}`x` is the spectrum of the chart
 algebra modulo the isotropy equations at the universal point. -/
 noncomputable def isotropicChartIso :
     Spec (.of (ChartAlgebra R x ⧸ isotropicChartIdeal ω x)) ≅
@@ -96,7 +99,7 @@ theorem isotropicChartIso_hom_ι_subschemeι_toSpec :
 
 variable {ω}
 
-/-- **Affine chart on the Lagrangian Grassmannian.** In a symplectic basis the open
+/-- *Affine chart on the Lagrangian Grassmannian.* In a symplectic basis the open
 where any given selection of one vector per pair spans the quotient is the affine space
 with one coordinate for each unordered pair of indices. -/
 noncomputable def lagrangianChartIso

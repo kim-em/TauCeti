@@ -14,47 +14,53 @@ import TauCeti.AlgebraicGeometry.Modules.Differentials.Forms.Canonical
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Descent
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.PureRelativeDimension
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of Enriques surfaces along field extensions
 
-If the base change `X_K = X ×_k K` of a scheme `X` over a field `k` along a field extension `K / k`
-is an Enriques surface over `K`, then `X` is an Enriques surface over `k`. Each of the defining
-conditions descends separately.
+If the base change $`X_K = X \times_k K` of a scheme $`X` over a field $`k` along a field extension
+$`K / k` is an Enriques surface over $`K`, then $`X` is an Enriques surface over $`k`. Each of the
+defining conditions descends separately.
 
-* Smoothness of relative dimension two, properness and geometric integrality descend along the
-  flat, surjective, quasi-compact morphism `Spec K ⟶ Spec k`.
-* Differential forms commute with base change, so the canonical class of `X_K` is the pullback of
-  the canonical class of `X`. Pullback along `X_K ⟶ X` preserves surface intersection numbers, so
-  numerical triviality of the pulled-back class implies numerical triviality of the original one
-  (`TauCeti.AlgebraicGeometry.Chow.NumericallyEquivalent.of_pullback`).
-* By flat base change, `χ(𝒪_{X_K}) = χ(𝒪_X)`.
+* Smoothness of relative dimension two, properness and geometric integrality descend along the flat,
+  surjective, quasi-compact morphism $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} k`.
+* Differential forms commute with base change, so the canonical class of $`X_K` is the pullback of
+  the canonical class of $`X`. Pullback along $`X_K \longrightarrow X` preserves surface
+  intersection numbers, so numerical triviality of the pulled-back class implies numerical
+  triviality of the original one
+  ({name}`TauCeti.AlgebraicGeometry.Chow.NumericallyEquivalent.of_pullback`).
+* By flat base change, $`\chi(\mathcal{O}_{X_K}) = \chi(\mathcal{O}_X)`.
 
-Taking `K = k`, an isomorphism over `k` forms a cartesian square over the identity of `Spec k`
-(`AlgebraicGeometry.Scheme.Hom.isPullback_specMap_algebraMap_self`), so being an Enriques surface
-is invariant under isomorphisms of schemes over `k`.
+Taking $`K = k`, an isomorphism over $`k` forms a cartesian square over the identity of
+$`\operatorname{Spec} k` ({name}`AlgebraicGeometry.Scheme.Hom.isPullback_specMap_algebraMap_self`),
+so being an Enriques surface is invariant under isomorphisms of schemes over $`k`.
 
 The converse, that the base change of an Enriques surface is an Enriques surface, needs that the
-pullback of a numerically trivial class is numerically trivial on `X_K`. This is a test against
-classes on `X_K` that need not descend to `X`, so it does not follow from the invariance of the
+pullback of a numerically trivial class is numerically trivial on $`X_K`. This is a test against
+classes on $`X_K` that need not descend to $`X`, so it does not follow from the invariance of the
 pairing on pulled-back classes, and it is not proved here.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.isEnriques_of_isPullback`: if the base change of `X` along a field
-  extension, given as a cartesian square, is an Enriques surface, then so is `X`;
-* `TauCeti.AlgebraicGeometry.isEnriques_iff_of_isIso`: being an Enriques surface is invariant
-  under isomorphisms over `k`.
+* {forward}`TauCeti.AlgebraicGeometry.isEnriques_of_isPullback`: if the base change of $`X` along a
+  field extension, given as a cartesian square, is an Enriques surface, then so is $`X`;
+* {forward}`TauCeti.AlgebraicGeometry.isEnriques_iff_of_isIso`: being an Enriques surface is
+  invariant under isomorphisms over $`k`.
 
 The proofs follow the descent and isomorphism-invariance proofs for K3 surfaces in
-`TauCeti.AlgebraicGeometry.K3Surface.BaseChange` (`TauCeti.AlgebraicGeometry.isK3_iff_of_isPullback`
-and `TauCeti.AlgebraicGeometry.isK3_comp_iff`).
+{module -checked}`TauCeti.AlgebraicGeometry.K3Surface.BaseChange`
+({name (scope := "TauCeti.AlgebraicGeometry.K3Surface.BaseChange")}`TauCeti.AlgebraicGeometry.isK3_iff_of_isPullback`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.K3Surface.BaseChange")}`TauCeti.AlgebraicGeometry.isK3_comp_iff`).
 
 ## References
 
-* S. Schröer, *There is no Enriques surface over the integers*, Ann. of Math. 197 (2023), §4,
+* S. Schröer, _There is no Enriques surface over the integers_, Ann. of Math. 197 (2023), §4,
   pp. 12–13; [arXiv:2004.07025v3](https://arxiv.org/abs/2004.07025v3).
-* R. Hartshorne, *Algebraic Geometry*, Proposition III.9.3 (flat base change).
+* R. Hartshorne, _Algebraic Geometry_, Proposition III.9.3 (flat base change).
 -/
 
 public section
@@ -68,10 +74,11 @@ universe u
 variable {k K : Type u} [Field k] [Field K] [Algebra k K] {X X' : Scheme.{u}}
   [X.Over (Spec (.of k))] [X'.Over (Spec (.of K))] {g : X' ⟶ X}
 
-/-- **Enriques surfaces descend along field extensions.** If `X'` is the base change of a scheme
-`X` over `k` along `Spec K ⟶ Spec k` for a field extension `K / k`, given as a cartesian square
-with projection `g : X' ⟶ X`, and `X'` is an Enriques surface over `K`, then `X` is an Enriques
-surface over `k`. The extension is arbitrary; it need not be algebraic or separable. -/
+/-- *Enriques surfaces descend along field extensions.* If {lean}`X'` is the base change of a scheme
+{lean}`X` over {lean}`k` along $`\operatorname{Spec} K \longrightarrow \operatorname{Spec} k` for a
+field extension $`K / k`, given as a cartesian square with projection $`g : X' \longrightarrow X`,
+and {lean}`X'` is an Enriques surface over {lean}`K`, then {lean}`X` is an Enriques surface over
+{lean}`k`. The extension is arbitrary; it need not be algebraic or separable. -/
 theorem isEnriques_of_isPullback
     (H : IsPullback g (X' ↘ Spec (.of K)) (X ↘ Spec (.of k))
       (Spec.map (CommRingCat.ofHom (algebraMap k K))))
@@ -96,8 +103,9 @@ theorem isEnriques_of_isPullback
   · rw [← LineBundleClass.eulerCharBelow_pullback H, LineBundleClass.pullback_one]
     exact h.eulerCharBelow_one
 
-/-- **Being an Enriques surface is invariant under isomorphisms over the base field.** For an
-isomorphism `e : X' ⟶ X` of schemes over `k`, `X'` is an Enriques surface exactly when `X` is. -/
+/-- *Being an Enriques surface is invariant under isomorphisms over the base field.* For an
+isomorphism $`e : X' \longrightarrow X` of schemes over {lean}`k`, {lean}`X'` is an Enriques surface
+exactly when {lean}`X` is. -/
 theorem isEnriques_iff_of_isIso [X'.Over (Spec (.of k))] (e : X' ⟶ X) [IsIso e]
     [e.IsOver (Spec (.of k))] : IsEnriques k X' ↔ IsEnriques k X := by
   -- A commutative square over the identity of `Spec k` whose top side is an isomorphism is

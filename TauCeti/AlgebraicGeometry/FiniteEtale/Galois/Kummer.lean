@@ -13,73 +13,88 @@ public import TauCeti.RingTheory.RootsOfUnity.TateModule
 import TauCeti.AlgebraicGeometry.FiniteEtale.Galois.Connected
 import TauCeti.RingTheory.RootsOfUnity.Basic
 import TauCeti.RingTheory.RootsOfUnity.PowFiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kummer monodromy over an affine base
 
-Let `R` be a commutative ring, `t` a unit of `R`, and `x : Spec Ω ⟶ Spec R` a geometric point,
-given by an `R`-algebra structure on a separably closed field `Ω`. For `n` invertible in `R`, the
-geometric fibre at `x` of the Kummer cover `Spec R[y]/(y ^ n - t) ⟶ Spec R` is the set of `n`-th
-roots of the image of `t` in `Ω` (`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv`). It has
-cardinality `n` (`card_kummerCoverFiber`), and when `x` sends `t` to `1` it is `μ_n(Ω)`
-(`kummerCoverFiberEquivRootsOfUnity`).
+Let $`R` be a commutative ring, $`t` a unit of $`R`, and
+$`x : \operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} R` a geometric point, given by
+an $`R`-algebra structure on a separably closed field $`\Omega`. For $`n` invertible in $`R`, the
+geometric fibre at $`x` of the Kummer cover
+$`\operatorname{Spec} R[y]/(y^n - t) \longrightarrow \operatorname{Spec} R` is the set of $`n`-th
+roots of the image of $`t` in $`\Omega` ({name}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv`).
+It has cardinality $`n`
+({name (full := TauCeti.FiniteEtaleScheme.card_kummerCoverFiber)}`card_kummerCoverFiber`), and when
+$`x` sends $`t` to $`1` it is $`\mu_n(\Omega)`
+({forward_lean (ns := TauCeti.FiniteEtaleScheme)}`kummerCoverFiberEquivRootsOfUnity`).
 
-Suppose that every `n`-th root of unity of `Ω` comes from an `n`-th root of unity of `R`, as for
-`R = K[T, T⁻¹]` with `K` algebraically closed and `n` invertible in `K`. Then the deck
-transformations `y ↦ ζ y` act transitively on the fibre
-(`TauCeti.FiniteEtaleScheme.exists_fiber_map_kummerCoverDeck_eq`). Since automorphisms of the fibre
-functor commute with deck transformations, every `σ ∈ π₁(Spec R, x)` multiplies all the `n`-th
-roots of `t` by one and the same root of unity `χₙ(σ) ∈ μ_n(Ω)`. This is the level-`n` *Kummer
-character*
+Suppose that every $`n`-th root of unity of $`\Omega` comes from an $`n`-th root of unity of $`R`,
+as for $`R = K[T, T^{-1}]` with $`K` algebraically closed and $`n` invertible in $`K`. Then the deck
+transformations $`y \mapsto \zeta y` act transitively on the fibre
+({name}`TauCeti.FiniteEtaleScheme.exists_fiber_map_kummerCoverDeck_eq`). Since automorphisms of the
+fibre functor commute with deck transformations, every $`\sigma \in \pi_1(\operatorname{Spec} R, x)`
+multiplies all the $`n`-th roots of $`t` by one and the same root of unity
+$`\chi_n(\sigma) \in \mu_n(\Omega)`. This is the level-$`n` *Kummer character*
 
-`TauCeti.FiniteEtaleScheme.kummerMonodromyLevel : π₁(Spec R, x) →* μ_n(Ω)`,
+{forward}`TauCeti.FiniteEtaleScheme.kummerMonodromyLevel`
+$`\colon \pi_1(\operatorname{Spec} R, x) \to \mu_n(\Omega)`,
 
-a locally constant homomorphism, characterized by `σ • y = χₙ(σ) * y` on the fibre
-(`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv_smul`). Along the maps between Kummer covers the
-characters are compatible with the power maps: `χₘ(σ) ^ (m / n) = χₙ(σ)` for `n ∣ m`. Hence, if
-the hypotheses hold for every nonzero `m` prime to `p`, the characters assemble into a continuous
-homomorphism to the prime-to-`p` Tate module of `Ω`
-(`TauCeti.FiniteEtaleScheme.kummerMonodromy`):
+a locally constant homomorphism, characterized by $`\sigma \cdot y = \chi_n(\sigma) \cdot y` on the
+fibre ({forward}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv_smul`). Along the maps between
+Kummer covers the characters are compatible with the power maps:
+$`\chi_m(\sigma)^{m / n} = \chi_n(\sigma)` for $`n \mid m`. Hence, if the hypotheses hold for every
+nonzero $`m` prime to $`p`, the characters assemble into a continuous homomorphism to the
+prime-to-$`p` Tate module of $`\Omega` ({forward}`TauCeti.FiniteEtaleScheme.kummerMonodromy`):
 
-`π₁(Spec R, x) →ₜ* lim_{m ≠ 0, (m, p) = 1} μ_m(Ω) = ℤ̂^{(p')}(1)`.
+a continuous homomorphism from $`\pi_1(\operatorname{Spec} R, x)` to
+$`\lim_{m \ne 0, (m, p) = 1} \mu_m(\Omega) = \hat{\mathbb{Z}}^{(p')}(1)`.
 
-When the Kummer covers are connected, so is the base `Spec R`, and `π₁` acts transitively on their
-fibres, so the Kummer characters and the Tate character are surjective. For `R = K[T, T⁻¹]`,
-`t = T` and `K` algebraically closed of characteristic exponent `p`, the Kummer covers are the
-power maps `z ↦ z ^ m` of `𝔾_m` over `K`, and `kummerMonodromy` is the monodromy of the tower of
-these covers.
+When the Kummer covers are connected, so is the base $`\operatorname{Spec} R`, and $`\pi_1` acts
+transitively on their fibres, so the Kummer characters and the Tate character are surjective. For
+$`R = K[T, T^{-1}]`, $`t = T` and $`K` algebraically closed of characteristic exponent $`p`, the
+Kummer covers are the power maps $`z \mapsto z^m` of $`\mathbb{G}_m` over $`K`, and
+{forward (full := TauCeti.FiniteEtaleScheme.kummerMonodromy)}`kummerMonodromy` is the monodromy of
+the tower of these covers.
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleScheme.kummerMonodromyLevel`: the level-`n` Kummer character
-  `Aut (fiber x) →* rootsOfUnity n Ω` of the unit `t`.
-* `TauCeti.FiniteEtaleScheme.kummerMonodromy`: the compatible family of Kummer characters of
-  orders prime to `p`, a continuous homomorphism `Aut (fiber x) →ₜ* PrimeToPTateModule p Ω`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerMonodromyLevel`: the level-$`n` Kummer character a
+  monoid homomorphism from $`\operatorname{Aut}(\operatorname{fiber}(x))` to {name}`rootsOfUnity`
+  $`n` $`\Omega` of the unit $`t`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerMonodromy`: the compatible family of Kummer characters
+  of orders prime to $`p`, a continuous homomorphism from
+  $`\operatorname{Aut}(\operatorname{fiber}(x))` to {forward}`TauCeti.PrimeToPTateModule` $`p`
+  $`\Omega`.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv_smul`,
-  `TauCeti.FiniteEtaleScheme.kummerMonodromyLevel_eq_iff`: the defining property of the Kummer
-  character.
-* `TauCeti.FiniteEtaleScheme.kummerMonodromyLevel_apply`,
-  `TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity_smul`: when `x` sends `t` to `1`,
-  the Kummer character is the image of the point `1` of the fibre `μ_n(Ω)`, and `Aut (fiber x)`
-  acts on `μ_n(Ω)` by multiplication by it.
-* `TauCeti.FiniteEtaleScheme.isLocallyConstant_kummerMonodromyLevel`: the Kummer character is
-  locally constant, so continuous for the discrete topology on `μ_n(Ω)`.
-* `TauCeti.FiniteEtaleScheme.kummerMonodromyLevel_pow_div`: compatibility with the power maps.
-* `TauCeti.FiniteEtaleScheme.proj_kummerMonodromy`: projecting `kummerMonodromy` to level `m`
-  recovers `kummerMonodromyLevel`.
-* `TauCeti.FiniteEtaleScheme.kummerMonodromyLevel_surjective`,
-  `TauCeti.FiniteEtaleScheme.kummerMonodromy_surjective`: surjectivity for connected Kummer
+* {forward}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquiv_smul`,
+  {forward}`TauCeti.FiniteEtaleScheme.kummerMonodromyLevel_eq_iff`: the defining property of the
+  Kummer character.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerMonodromyLevel_apply`,
+  {forward}`TauCeti.FiniteEtaleScheme.kummerCoverFiberEquivRootsOfUnity_smul`: when $`x` sends $`t`
+  to $`1`, the Kummer character is the image of the point $`1` of the fibre $`\mu_n(\Omega)`, and
+  $`\operatorname{Aut}(\operatorname{fiber}(x))` acts on $`\mu_n(\Omega)` by multiplication by it.
+* {forward}`TauCeti.FiniteEtaleScheme.isLocallyConstant_kummerMonodromyLevel`: the Kummer character
+  is locally constant, so continuous for the discrete topology on $`\mu_n(\Omega)`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerMonodromyLevel_pow_div`: compatibility with the power
+  maps.
+* {forward}`TauCeti.FiniteEtaleScheme.proj_kummerMonodromy`: projecting
+  {forward (full := TauCeti.FiniteEtaleScheme.kummerMonodromy)}`kummerMonodromy` to level $`m`
+  recovers {forward (full := TauCeti.FiniteEtaleScheme.kummerMonodromyLevel)}`kummerMonodromyLevel`.
+* {forward}`TauCeti.FiniteEtaleScheme.kummerMonodromyLevel_surjective`,
+  {forward}`TauCeti.FiniteEtaleScheme.kummerMonodromy_surjective`: surjectivity for connected Kummer
   covers.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental (SGA 1)*, Exposé XIII, §2
+* A. Grothendieck, _Revêtements étales et groupe fondamental (SGA 1)_, Exposé XIII, §2
   (Corollary 2.12).
-* H. W. Lenstra, *Galois theory for schemes*, Section 5.
-* T. Szamuely, *Galois Groups and Fundamental Groups*, Example 4.6.12 (2).
+* H. W. Lenstra, _Galois theory for schemes_, Section 5.
+* T. Szamuely, _Galois Groups and Fundamental Groups_, Example 4.6.12 (2).
 -/
 
 public section
@@ -94,7 +109,8 @@ section KummerMonodromy
 
 variable {R : CommRingCat.{u}} (t : Rˣ) (Ω : Type u) [Field Ω] [IsSepClosed Ω] [Algebra R Ω]
 
-/-- Two roots of unity that multiply a nonzero `n`-th root of `t` to the same element agree. -/
+/-- Two roots of unity that multiply a nonzero {lean}`n`-th root of {lean}`t` to the same element
+agree. -/
 private theorem eq_of_mul_kummerCoverFiberEquiv_eq {n : ℕ} {hn : IsUnit (n : R)}
     {ζ ξ : rootsOfUnity n Ω}
     {y : (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))).obj (kummerCover t n hn)}
@@ -102,8 +118,8 @@ private theorem eq_of_mul_kummerCoverFiberEquiv_eq {n : ℕ} {hn : IsUnit (n : R
       ((ξ : Ωˣ) : Ω) * kummerCoverFiberEquiv t Ω n hn y) : ζ = ξ :=
   Subtype.ext (Units.ext (mul_right_cancel₀ (kummerCoverFiberEquiv_ne_zero t hn y) h))
 
-/-- An automorphism of the geometric fibre functor multiplies all `n`-th roots of `t` in the
-fibre of the Kummer cover by the same root of unity. -/
+/-- An automorphism of the geometric fibre functor multiplies all {lean}`n`-th roots of {lean}`t` in
+the fibre of the Kummer cover by the same root of unity. -/
 private theorem exists_kummerCoverFiberEquiv_smul (n : ℕ) (hn : IsUnit (n : R))
     (hdeck : Function.Surjective (restrictRootsOfUnity (algebraMap R Ω) n))
     (σ : Aut (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω))))) :
@@ -118,11 +134,14 @@ private theorem exists_kummerCoverFiberEquiv_smul (n : ℕ) (hn : IsUnit (n : R)
   simp only [kummerCoverFiberEquiv_map_kummerCoverDeck, restrictRootsOfUnity_coe_apply]
   ring
 
-/-- **Level-`n` Kummer monodromy**, the Kummer character of the unit `t` at the geometric point
-`x : Spec Ω ⟶ Spec R`. For `n` invertible in `R`, assume every `n`-th root of unity of `Ω` comes
-from `R`. Then an element `σ` of the étale fundamental group `π₁(Spec R, x) = Aut (fiber x)`
-multiplies every `n`-th root of `t` in the geometric fibre of the Kummer cover by the same root of
-unity `kummerMonodromyLevel t Ω n hn hdeck σ` (`kummerCoverFiberEquiv_smul`). -/
+/-- *Level-{lean}`n` Kummer monodromy*, the Kummer character of the unit {lean}`t` at the geometric
+point $`x : \operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} R`. For {lean}`n`
+invertible in {lean}`R`, assume every {lean}`n`-th root of unity of {lean}`Ω` comes from {lean}`R`.
+Then an element $`\sigma` of the étale fundamental group
+$`\pi_1(\operatorname{Spec} R, x) = \operatorname{Aut}(\operatorname{fiber}(x))` multiplies every
+{lean}`n`-th root of {lean}`t` in the geometric fibre of the Kummer cover by the same root of unity
+$`\operatorname{kummerMonodromyLevel}(t, \Omega, n, hn, hdeck, \sigma)`
+({forward}`kummerCoverFiberEquiv_smul`). -/
 noncomputable def kummerMonodromyLevel (n : ℕ) (hn : IsUnit (n : R))
     (hdeck : Function.Surjective (restrictRootsOfUnity (algebraMap R Ω) n)) :
     Aut (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω)))) →* rootsOfUnity n Ω :=
@@ -134,8 +153,9 @@ noncomputable def kummerMonodromyLevel (n : ℕ) (hn : IsUnit (n : R))
     rw [← hρ (σ * τ) y₀, mul_smul, hρ σ (τ • y₀), hρ τ y₀]
     simp only [Subgroup.coe_mul, Units.val_mul, mul_assoc]
 
-/-- **The defining property of the Kummer character**: `σ` acts on the `n`-th roots of `t` in the
-geometric fibre of the Kummer cover by multiplication by `kummerMonodromyLevel t Ω n hn hdeck σ`. -/
+/-- *The defining property of the Kummer character*: {lean}`σ` acts on the {lean}`n`-th roots of
+{lean}`t` in the geometric fibre of the Kummer cover by multiplication by
+{lean}`kummerMonodromyLevel t Ω n hn hdeck σ`. -/
 @[simp]
 theorem kummerCoverFiberEquiv_smul (n : ℕ) (hn : IsUnit (n : R))
     (hdeck : Function.Surjective (restrictRootsOfUnity (algebraMap R Ω) n))
@@ -156,9 +176,9 @@ theorem kummerMonodromyLevel_eq_iff {n : ℕ} {hn : IsUnit (n : R)}
     eq_of_mul_kummerCoverFiberEquiv_eq t Ω
       ((kummerCoverFiberEquiv_smul t Ω n hn hdeck σ y).symm.trans h)⟩
 
-/-- **Action on the Kummer fibre over `1`.** When the geometric point sends `t` to `1`, every
-`σ ∈ Aut (fiber x)` multiplies elements of the Kummer fibre `μ_n(Ω)` by
-`kummerMonodromyLevel t Ω n hn hdeck σ`. -/
+/-- *Action on the Kummer fibre over $`1`.* When the geometric point sends {lean}`t` to $`1`, every
+$`\sigma \in \operatorname{Aut}(\operatorname{fiber}(x))` multiplies elements of the Kummer fibre
+$`\mu_n(\Omega)` by {lean}`kummerMonodromyLevel t Ω n hn hdeck σ`. -/
 @[simp]
 theorem kummerCoverFiberEquivRootsOfUnity_smul (n : ℕ) (hn : IsUnit (n : R))
     (ht : algebraMap R Ω t = 1)
@@ -170,8 +190,8 @@ theorem kummerCoverFiberEquivRootsOfUnity_smul (n : ℕ) (hn : IsUnit (n : R))
         kummerCoverFiberEquivRootsOfUnity t Ω n hn ht y :=
   Subtype.ext (Units.ext (by simp [kummerCoverFiberEquiv_smul t Ω n hn hdeck]))
 
-/-- When the geometric point sends `t` to `1`, the level-`n` Kummer character evaluates an
-automorphism at the canonical point `1` of the fibre `μ_n(Ω)`. -/
+/-- When the geometric point sends {lean}`t` to $`1`, the level-{lean}`n` Kummer character evaluates
+an automorphism at the canonical point $`1` of the fibre $`\mu_n(\Omega)`. -/
 theorem kummerMonodromyLevel_apply (n : ℕ) (hn : IsUnit (n : R)) (ht : algebraMap R Ω t = 1)
     (hdeck : Function.Surjective (restrictRootsOfUnity (algebraMap R Ω) n))
     (σ : Aut (fiber (Spec.map (CommRingCat.ofHom (algebraMap R Ω))))) :
@@ -180,9 +200,9 @@ theorem kummerMonodromyLevel_apply (n : ℕ) (hn : IsUnit (n : R)) (ht : algebra
         (σ • (kummerCoverFiberEquivRootsOfUnity t Ω n hn ht).symm 1) := by
   rw [kummerCoverFiberEquivRootsOfUnity_smul t Ω n hn ht hdeck, Equiv.apply_symm_apply, mul_one]
 
-/-- **Continuity of the Kummer character.** The Kummer character is locally constant on the
-profinite group `π₁(Spec R, x)`: it only depends on the action on one point of the geometric
-fibre of the Kummer cover, which is locally constant. -/
+/-- *Continuity of the Kummer character.* The Kummer character is locally constant on the profinite
+group $`\pi_1(\operatorname{Spec} R, x)`: it only depends on the action on one point of the
+geometric fibre of the Kummer cover, which is locally constant. -/
 theorem isLocallyConstant_kummerMonodromyLevel (n : ℕ) (hn : IsUnit (n : R))
     (hdeck : Function.Surjective (restrictRootsOfUnity (algebraMap R Ω) n)) :
     IsLocallyConstant (kummerMonodromyLevel t Ω n hn hdeck) := by
@@ -194,9 +214,9 @@ theorem isLocallyConstant_kummerMonodromyLevel (n : ℕ) (hn : IsUnit (n : R))
   filter_upwards [hy.eventually_eq σ] with τ hτ
   rw [kummerMonodromyLevel_eq_iff t Ω y, hτ, kummerCoverFiberEquiv_smul]
 
-/-- **Compatibility with the power maps.** For `n ∣ m`, the level-`m` Kummer character raised to
-the power `m / n` is the level-`n` Kummer character: the map from the Kummer cover of degree `m`
-to that of degree `n` raises roots of `t` to the power `m / n`. -/
+/-- *Compatibility with the power maps.* For $`n \mid m`, the level-{lean}`m` Kummer character
+raised to the power $`m / n` is the level-{lean}`n` Kummer character: the map from the Kummer cover
+of degree {lean}`m` to that of degree {lean}`n` raises roots of {lean}`t` to the power $`m / n`. -/
 theorem kummerMonodromyLevel_pow_div {n m : ℕ} (hn : IsUnit (n : R)) (hm : IsUnit (m : R))
     (hdeck_n : Function.Surjective (restrictRootsOfUnity (algebraMap R Ω) n))
     (hdeck_m : Function.Surjective (restrictRootsOfUnity (algebraMap R Ω) m))
@@ -212,10 +232,11 @@ theorem kummerMonodromyLevel_pow_div {n m : ℕ} (hn : IsUnit (n : R)) (hm : IsU
   simp only [kummerCoverFiberEquiv_map_kummerCoverMap, kummerCoverFiberEquiv_smul t Ω m hm hdeck_m,
     coe_rootsOfUnityPowOfDvd_apply, mul_pow, Units.val_pow_eq_pow_val]
 
-/-- **Surjectivity of the Kummer character.** Under the hypotheses defining the Kummer character
-(`n` invertible in `R` and every `n`-th root of unity of `Ω` coming from `R`), if moreover the
-Kummer cover is connected, the fundamental group acts transitively on its geometric fibre, so every
-`n`-th root of unity of `Ω` is a value of the Kummer character. -/
+/-- *Surjectivity of the Kummer character.* Under the hypotheses defining the Kummer character
+({lean}`n` invertible in {lean}`R` and every {lean}`n`-th root of unity of {lean}`Ω` coming from
+{lean}`R`), if moreover the Kummer cover is connected, the fundamental group acts transitively on
+its geometric fibre, so every {lean}`n`-th root of unity of {lean}`Ω` is a value of the Kummer
+character. -/
 theorem kummerMonodromyLevel_surjective (n : ℕ) (hn : IsUnit (n : R))
     (hdeck : Function.Surjective (restrictRootsOfUnity (algebraMap R Ω) n))
     [hconn : IsConnected (kummerCover t n hn)] :
@@ -234,11 +255,12 @@ theorem kummerMonodromyLevel_surjective (n : ℕ) (hn : IsUnit (n : R))
     (CommRingCat.ofHom (algebraMap R Ω))))) y (e.symm ⟨_, hζ⟩)
   exact ⟨σ, (kummerMonodromyLevel_eq_iff t Ω y).mpr (by rw [hσ, e.apply_symm_apply])⟩
 
-/-- **Assembled Kummer monodromy.** Suppose that every nonzero `m` prime to `p` is invertible in
-`R` (`hunit`) and that every `m`-th root of unity of `Ω` comes from an `m`-th root of unity of `R`
-(`hdeck`), so that the Kummer character of the unit `t` of every such order `m` is defined. These
-characters are compatible along the power maps, so they define a continuous homomorphism from
-`π₁(Spec R, x)` to the Tate module `lim_{m ≠ 0, (m, p) = 1} μ_m(Ω)`. -/
+/-- *Assembled Kummer monodromy.* Suppose that every nonzero $`m` prime to {lean}`p` is invertible
+in {lean}`R` ({lean}`hunit`) and that every $`m`-th root of unity of {lean}`Ω` comes from an $`m`-th
+root of unity of {lean}`R` ({lean}`hdeck`), so that the Kummer character of the unit {lean}`t` of
+every such order $`m` is defined. These characters are compatible along the power maps, so they
+define a continuous homomorphism from $`\pi_1(\operatorname{Spec} R, x)` to the Tate module
+$`\lim_{m \ne 0, (m, p) = 1} \mu_m(\Omega)`. -/
 noncomputable def kummerMonodromy (p : ℕ)
     (hunit : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, IsUnit ((m : ℕ) : R))
     (hdeck : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p},
@@ -251,7 +273,7 @@ noncomputable def kummerMonodromy (p : ℕ)
     simpa only [MonoidHom.toFun_eq_coe, PrimeToPTateModule.proj_lift] using
       isLocallyConstant_kummerMonodromyLevel t Ω m (hunit m) (hdeck m)
 
-/-- Projecting `kummerMonodromy` to level `m` recovers `kummerMonodromyLevel`. -/
+/-- Projecting {name}`kummerMonodromy` to level {lean}`m` recovers {name}`kummerMonodromyLevel`. -/
 @[simp]
 theorem proj_kummerMonodromy (p : ℕ)
     (hunit : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, IsUnit ((m : ℕ) : R))
@@ -263,10 +285,11 @@ theorem proj_kummerMonodromy (p : ℕ)
       kummerMonodromyLevel t Ω m (hunit m) (hdeck m) σ :=
   PrimeToPTateModule.proj_lift _ _ m σ
 
-/-- **Surjectivity of Kummer monodromy.** Under the hypotheses defining `kummerMonodromy` (every
-nonzero `m` prime to `p` invertible in `R`, and every `m`-th root of unity of `Ω` coming from `R`),
-if moreover the Kummer covers of all these orders are connected, `kummerMonodromy` maps the
-profinite group `π₁(Spec R, x)` onto the prime-to-`p` Tate module of `Ω`. -/
+/-- *Surjectivity of Kummer monodromy.* Under the hypotheses defining {name}`kummerMonodromy` (every
+nonzero $`m` prime to {lean}`p` invertible in {lean}`R`, and every $`m`-th root of unity of
+{lean}`Ω` coming from {lean}`R`), if moreover the Kummer covers of all these orders are connected,
+{name}`kummerMonodromy` maps the profinite group $`\pi_1(\operatorname{Spec} R, x)` onto the
+prime-to-{lean}`p` Tate module of {lean}`Ω`. -/
 theorem kummerMonodromy_surjective (p : ℕ)
     (hunit : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p}, IsUnit ((m : ℕ) : R))
     (hdeck : ∀ m : {m : ℕ // m ≠ 0 ∧ m.Coprime p},

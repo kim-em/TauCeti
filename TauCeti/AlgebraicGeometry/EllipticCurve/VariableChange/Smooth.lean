@@ -8,28 +8,32 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Representable
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth projection of the Weierstrass coordinate-change scheme
 
-The ring of Weierstrass coordinate changes over a ring `B` is
-`ChangeRing B = B[u, u⁻¹, r, s, t]`. Its projection to `Spec B` is smooth of relative
-dimension four and faithfully flat. The identity change gives a section, so the projection
-is surjective even over rings with nilpotents and in characteristics two and three.
+The ring of Weierstrass coordinate changes over a ring $`B` is
+$`\operatorname{ChangeRing}(B) = B[u, u^{-1}, r, s, t]`. Its projection to $`\operatorname{Spec} B`
+is smooth of relative dimension four and faithfully flat. The identity change gives a section, so
+the projection is surjective even over rings with nilpotents and in characteristics two and three.
 
-Coefficient extension `B[u, u⁻¹, r, s, t] →+* B'[u, u⁻¹, r, s, t]` along a flat map
-`B →+* B'` is flat (`TauCeti.WeierstrassChange.ChangeRing.flat_map`), being a base change.
+Coefficient extension (a ring homomorphism) from $`B[u, u^{-1}, r, s, t]` to
+$`B'[u, u^{-1}, r, s, t]` along a flat map (a ring homomorphism) from $`B` to $`B'` is flat
+({forward}`TauCeti.WeierstrassChange.ChangeRing.flat_map`), being a base change.
 
 These results hold over an arbitrary commutative coefficient ring. Their application to the
 source and target projections of the Weierstrass groupoid is in
-`TauCeti/AlgebraicGeometry/EllipticCurve/VariableChange/Groupoid.lean`.
+{module -checked}`TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Groupoid`.
 
 The smoothness proof uses Mathlib's standard-smooth presentations of polynomial algebras
 and principal localizations.
 
 ## References
 
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, §3, for the Weierstrass
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, §3, for the Weierstrass
   groupoid and its coefficient and arrow rings.
 -/
 
@@ -81,10 +85,10 @@ instance surjective_specMap :
   ((flat_and_surjective_SpecMap_iff _).mpr
     (RingHom.faithfullyFlat_algebraMap_iff.mpr (faithfullyFlat B))).2
 
-/-- **Coefficient extension along a flat map is flat.** The ring `B'[u, u⁻¹, r, s, t]` is the
-base change of `B[u, u⁻¹, r, s, t]` along `f : B →+* B'` (`ChangeRing.isPushout`, stated for
-rings in a common universe), so the coefficient extension `ChangeRing.map f` is flat when `f`
-is. -/
+/-- *Coefficient extension along a flat map is flat.* The ring $`B'[u, u^{-1}, r, s, t]` is the base
+change of $`B[u, u^{-1}, r, s, t]` along {lean}`f : B →+* B'` ({name}`ChangeRing.isPushout`, stated
+for rings in a common universe), so the coefficient extension {lean}`ChangeRing.map f` is flat when
+{lean}`f` is. -/
 theorem flat_map {B B' : Type u} [CommRing B] [CommRing B'] {f : B →+* B'} (hf : f.Flat) :
     (map f).Flat :=
   have := RingHom.isStableUnderCobaseChange_toMorphismProperty_iff.mpr

@@ -9,26 +9,31 @@ public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.Basic
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.Scheme.LocallyDirected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a morphism from an open subscheme
 
-Let `j : U ⟶ B` be an open immersion, let `V` be an open of `B`, and let `f : Y ⟶ U` be a morphism
-which is an isomorphism over `j⁻¹(V)`. Gluing `Y` and `V` along `f⁻¹(j⁻¹(V)) ≅ j⁻¹(V)` gives a
-scheme `Y'` with a morphism `f' : Y' ⟶ B` which restricts to `f` over `U` and to an isomorphism
-over `V`. If `U` and `V` cover `B`, every property of morphisms local on the target and holding for
-isomorphisms passes from `f` to `f'`; for instance `f'` is proper when `f` is.
+Let $`j : U \longrightarrow B` be an open immersion, let $`V` be an open of $`B`, and let
+$`f : Y \longrightarrow U` be a morphism which is an isomorphism over $`j^{-1}(V)`. Gluing $`Y` and
+$`V` along $`f^{-1}(j^{-1}(V)) \cong j^{-1}(V)` gives a scheme $`Y'` with a morphism
+$`f' : Y' \longrightarrow B` which restricts to $`f` over $`U` and to an isomorphism over $`V`. If
+$`U` and $`V` cover $`B`, every property of morphisms local on the target and holding for
+isomorphisms passes from $`f` to $`f'`; for instance $`f'` is proper when $`f` is.
 
-This is how a modification of an open subscheme which only changes a closed subset of `B` lying
-inside `U` (such as a sequence of blowups at closed points of `U`) is extended to a modification of
-`B`: take `V` to be the complement of that closed subset.
+This is how a modification of an open subscheme which only changes a closed subset of $`B` lying
+inside $`U` (such as a sequence of blowups at closed points of $`U`) is extended to a modification
+of $`B`: take $`V` to be the complement of that closed subset.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_isPullback_isIso_morphismRestrict`: the extension `f'` of
-  `f` along `j`, with `f` its base change along `j` and `f'` an isomorphism over `V`.
-* `AlgebraicGeometry.IsZariskiLocalAtTarget.of_isPullback_of_isIso_morphismRestrict`: a property
-  local on the target and holding for isomorphisms passes from `f` to such an extension `f'`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isPullback_isIso_morphismRestrict`: the extension
+  $`f'` of $`f` along $`j`, with $`f` its base change along $`j` and $`f'` an isomorphism over $`V`.
+* {forward}`AlgebraicGeometry.IsZariskiLocalAtTarget.of_isPullback_of_isIso_morphismRestrict`: a
+  property local on the target and holding for isomorphisms passes from $`f` to such an extension
+  $`f'`.
 
 ## References
 
@@ -49,7 +54,8 @@ namespace Scheme.Hom
 
 variable {U B Y : Scheme.{u}} (j : U ⟶ B) (V : B.Opens) (f : Y ⟶ U)
 
-/-- The part `f⁻¹(j⁻¹(V)) ⟶ j⁻¹(V) ⟶ V` of `f` over `V`, along which `Y` and `V` are glued. -/
+/-- The part $`f^{-1}(j^{-1}(V)) \longrightarrow j^{-1}(V) \longrightarrow V` of {lean}`f` over
+{lean}`V`, along which {lean}`Y` and {lean}`V` are glued. -/
 private def overlapMap : (f ⁻¹ᵁ j ⁻¹ᵁ V).toScheme ⟶ V :=
   f ∣_ j ⁻¹ᵁ V ≫ j ∣_ V
 
@@ -62,11 +68,12 @@ private instance : IsOpenImmersion (overlapMap j V f) := by
   rw [overlapMap]
   infer_instance
 
-/-- The morphism from the glued scheme to `B`, given by `f ≫ j` on `Y` and the inclusion on `V`. -/
+/-- The morphism from the glued scheme to {lean}`B`, given by $`f \gg j` on {lean}`Y` and the
+inclusion on {lean}`V`. -/
 private def gluedToBase : pushout (f ⁻¹ᵁ j ⁻¹ᵁ V).ι (overlapMap j V f) ⟶ B :=
   pushout.desc (f ≫ j) V.ι (overlapMap_ι j V f).symm
 
-/-- A point of the glued scheme lying over `j(U)` comes from `Y`. -/
+/-- A point of the glued scheme lying over $`j(U)` comes from {lean}`Y`. -/
 private theorem preimage_opensRange_gluedToBase :
     gluedToBase j V f ⁻¹ᵁ j.opensRange =
       (pushout.inl (f ⁻¹ᵁ j ⁻¹ᵁ V).ι (overlapMap j V f)).opensRange := by
@@ -92,7 +99,7 @@ private theorem preimage_opensRange_gluedToBase :
     refine ⟨f y, ?_⟩
     rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, gluedToBase, pushout.inl_desc]
 
-/-- A point of the glued scheme lying over `V` comes from `V`. -/
+/-- A point of the glued scheme lying over {lean}`V` comes from {lean}`V`. -/
 private theorem preimage_gluedToBase_le :
     gluedToBase j V f ⁻¹ᵁ V ≤ (pushout.inr (f ⁻¹ᵁ j ⁻¹ᵁ V).ι (overlapMap j V f)).opensRange := by
   intro p hp
@@ -107,11 +114,13 @@ private theorem preimage_gluedToBase_le :
       Scheme.Hom.comp_apply]⟩
   · exact ⟨v, rfl⟩
 
-/-- **Extending a morphism along an open immersion.** Let `j : U ⟶ B` be an open immersion, `V` an
-open of `B`, and `f : Y ⟶ U` a morphism which is an isomorphism over `j⁻¹(V)`. Then there are an
-open immersion `ι : Y ⟶ Y'` and a morphism `f' : Y' ⟶ B` such that `f` is the base change of `f'`
-along `j`, `f'` is an isomorphism over `V`, and `Y'` is covered by `Y` and the inverse image of
-`V`. The scheme `Y'` is glued from `Y` and `V` along `f⁻¹(j⁻¹(V)) ≅ j⁻¹(V)`. -/
+/-- *Extending a morphism along an open immersion.* Let $`j : U \longrightarrow B` be an open
+immersion, {lean}`V` an open of {lean}`B`, and $`f : Y \longrightarrow U` a morphism which is an
+isomorphism over $`j^{-1}(V)`. Then there are an open immersion $`\iota : Y \longrightarrow Y'` and
+a morphism $`f' : Y' \longrightarrow B` such that {lean}`f` is the base change of $`f'` along
+{lean}`j`, $`f'` is an isomorphism over {lean}`V`, and $`Y'` is covered by {lean}`Y` and the inverse
+image of {lean}`V`. The scheme $`Y'` is glued from {lean}`Y` and {lean}`V` along
+$`f^{-1}(j^{-1}(V)) \cong j^{-1}(V)`. -/
 theorem exists_isPullback_isIso_morphismRestrict :
     ∃ (Y' : Scheme.{u}) (ι : Y ⟶ Y') (f' : Y' ⟶ B) (_ : IsOpenImmersion ι),
       IsPullback f ι j f' ∧ IsIso (f' ∣_ V) ∧ ι.opensRange ⊔ f' ⁻¹ᵁ V = ⊤ := by
@@ -134,9 +143,10 @@ theorem exists_isPullback_isIso_morphismRestrict :
 
 end Scheme.Hom
 
-/-- Let `j : U ⟶ B` be an open immersion and `V` an open of `B` with `j(U) ∪ V = B`, and let
-`f' : Y' ⟶ B` be an isomorphism over `V` whose base change along `j` is `f : Y ⟶ U`. A property
-local on the target and holding for isomorphisms passes from `f` to `f'`. -/
+/-- Let $`j : U \longrightarrow B` be an open immersion and {lean}`V` an open of {lean}`B` with
+$`j(U) \cup V = B`, and let $`f' : Y' \longrightarrow B` be an isomorphism over {lean}`V` whose base
+change along {lean}`j` is $`f : Y \longrightarrow U`. A property local on the target and holding for
+isomorphisms passes from {lean}`f` to {lean}`f'`. -/
 theorem IsZariskiLocalAtTarget.of_isPullback_of_isIso_morphismRestrict
     {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P] [P.ContainsIdentities]
     {U B Y Y' : Scheme.{u}} {j : U ⟶ B} [IsOpenImmersion j] {V : B.Opens} {f : Y ⟶ U}

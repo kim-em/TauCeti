@@ -7,26 +7,30 @@ module
 
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.CompactifiedOpen.Basic
 public import TauCeti.AlgebraicGeometry.EllipticCurve.VariableChange.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition on the smooth-or-nodal Weierstrass atlas
 
-The invariant open `U = D(c₄) ∪ D(Δ)` retains smooth and nodal cubics. The restricted
+The invariant open $`U = D(c_4) \cup D(\Delta)` retains smooth and nodal cubics. The restricted
 source, target, identity and inversion maps extend to a groupoid presentation: its scheme of
 composable pairs is the fibre product of the restricted target and source. Composition is
 the restriction of the affine Weierstrass composition, with its identity, inverse and
-associativity laws. Thus the open `U`, nodal boundary included, is closed under scheme-level
+associativity laws. Thus the open $`U`, nodal boundary included, is closed under scheme-level
 composition.
 
-`compactifiedCompose` gives the operation on arrows parametrized by any test scheme. Its
-inclusion compatibility identifies the composite with the full affine composite and pins the
-order: the first arrow is followed by the second, with coordinate change `C₂ * C₁`.
-These constructions supply groupoid operations, not a quotient-stack or moduli identification.
+{forward (full := TauCeti.WeierstrassHopfAlgebroid.compactifiedCompose)}`compactifiedCompose` gives
+the operation on arrows parametrized by any test scheme. Its inclusion compatibility identifies the
+composite with the full affine composite and pins the order: the first arrow is followed by the
+second, with coordinate change $`C_2 \cdot C_1`. These constructions supply groupoid operations, not
+a quotient-stack or moduli identification.
 
 ## References
 
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, §3.
-* P. Goerss, *Topological modular forms [after Hopkins, Miller, and Lurie]*, §3.1.
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, §3.
+* P. Goerss, _Topological modular forms \[after Hopkins, Miller, and Lurie\]_, §3.1.
 -/
 
 public noncomputable section
@@ -104,7 +108,7 @@ instance isOpenImmersion_compactifiedPairInclusion :
 variable {X : Scheme}
 
 /-- Compose two smooth-or-nodal arrows parametrized by a test scheme, in the order first
-`f`, then `g`. The equality `hfg` records their composability. -/
+{lean}`f`, then {lean}`g`. The equality {lean}`hfg` records their composability. -/
 def compactifiedCompose (f g : X ⟶ compactifiedArrowOpen)
     (hfg : f ≫ compactifiedTarget = g ≫ compactifiedSource) : X ⟶ compactifiedArrowOpen :=
   pullback.lift f g hfg ≫ compactifiedComposition

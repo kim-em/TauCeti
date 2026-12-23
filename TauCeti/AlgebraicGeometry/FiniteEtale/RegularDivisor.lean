@@ -23,42 +23,48 @@ import TauCeti.RingTheory.RegularLocalRing.Normal
 import TauCeti.RingTheory.RegularLocalRing.OfQuotient
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import TauCeti.RingTheory.Unramified.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending finite étale algebras across a regular divisor
 
-Let `R` be a Noetherian ring and `a ∈ R` a nonzerodivisor such that `R ⧸ (a)` is a regular ring,
-so that `V(a) ⊆ Spec R` is a regular divisor. Let `S` be a finite `R`-algebra on which `a` is a
-nonzerodivisor, whose local rings at the primes containing `a` are normal domains, and which is
-étale over `R` away from `a`: `S[1/a]` is formally étale over `R`. For instance `S` is the integral
-closure of a regular `R` in a finite étale `R[1/a]`-algebra. Then `S` is étale over `R` if and
-only if it is unramified along `a` (`TauCeti.Algebra.IsUnramifiedAlong`): at every prime `Q` of
-`S` minimal over `aS` and lying over a prime minimal over `a`, the ramification index is one and
-the residue field extension is separable. By
-`TauCeti.AlgebraicGeometry.isUnramifiedInCodimOne_spec_iff`, this says that the cover
-`Spec S[1/a]` of `D(a)` is unramified over `Spec R` in codimension one, and then `Spec S` is a
-finite étale cover of `Spec R` extending it. This is the affine form of Stacks, Lemma 58.31.3
+Let $`R` be a Noetherian ring and $`a \in R` a nonzerodivisor such that $`R / (a)` is a regular
+ring, so that $`V(a) \subseteq \operatorname{Spec} R` is a regular divisor. Let $`S` be a finite
+$`R`-algebra on which $`a` is a nonzerodivisor, whose local rings at the primes containing $`a` are
+normal domains, and which is étale over $`R` away from $`a`: $`S[1/a]` is formally étale over $`R`.
+For instance $`S` is the integral closure of a regular $`R` in a finite étale $`R[1/a]`-algebra.
+Then $`S` is étale over $`R` if and only if it is unramified along $`a`
+({name}`TauCeti.Algebra.IsUnramifiedAlong`): at every prime $`Q` of $`S` minimal over $`aS` and
+lying over a prime minimal over $`a`, the ramification index is one and the residue field extension
+is separable. By
+{name (scope := "TauCeti.AlgebraicGeometry.Morphisms.CodimensionOne.TamelyRamifiedAlong")}`TauCeti.AlgebraicGeometry.isUnramifiedInCodimOne_spec_iff`,
+this says that the cover $`\operatorname{Spec} S[1/a]` of $`D(a)` is unramified over
+$`\operatorname{Spec} R` in codimension one, and then $`\operatorname{Spec} S` is a finite étale
+cover of $`\operatorname{Spec} R` extending it. This is the affine form of Stacks, Lemma 58.31.3
 (0EYE).
 
-The forward direction is purity of the branch locus over the regular local rings of `Spec R` along
-the divisor. At a prime `p` containing `a`, the local ring `R_p` is regular (Stacks, Lemma
-10.106.7 (00NU), `TauCeti.IsRegularLocalRing.localization_of_isRegularRing_quotient`), hence a
-normal domain, of positive dimension because `a ∈ p`. The localization `S_p` is finite over
-`R_p`, and it is torsion free: it embeds in `S_p[1/a]`, which is étale, hence flat, over `R_p`.
-Its maximal ideals lie over the closed point, so contain `a`, and its local rings there are normal
-domains. At a prime of `S_p` of height one, either `a` is invertible and `S` is étale there, or
-the prime is minimal over `aS` and lies over a prime minimal over `a`, since heights are preserved
-by going down along `R_p → S_p`; there `S` is unramified by hypothesis. Purity of the branch locus
-(`TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one_of_purityHolds`), with purity for the
-regular local rings of `R_p` (`TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing`), makes
-`S_p` étale over `R_p`, so `S` is étale over `R` at every prime over `p`.
+The forward direction is purity of the branch locus over the regular local rings of
+$`\operatorname{Spec} R` along the divisor. At a prime $`p` containing $`a`, the local ring $`R_p`
+is regular (Stacks, Lemma 10.106.7 (00NU),
+{name}`TauCeti.IsRegularLocalRing.localization_of_isRegularRing_quotient`), hence a normal domain,
+of positive dimension because $`a \in p`. The localization $`S_p` is finite over $`R_p`, and it is
+torsion free: it embeds in $`S_p[1/a]`, which is étale, hence flat, over $`R_p`. Its maximal ideals
+lie over the closed point, so contain $`a`, and its local rings there are normal domains. At a prime
+of $`S_p` of height one, either $`a` is invertible and $`S` is étale there, or the prime is minimal
+over $`aS` and lies over a prime minimal over $`a`, since heights are preserved by going down along
+$`R_p \to S_p`; there $`S` is unramified by hypothesis. Purity of the branch locus
+({name}`TauCeti.Algebra.etale_of_isUnramifiedAt_height_eq_one_of_purityHolds`), with purity for the
+regular local rings of $`R_p` ({name}`TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing`), makes
+$`S_p` étale over $`R_p`, so $`S` is étale over $`R` at every prime over $`p`.
 
 ## Main results
 
-* `TauCeti.Algebra.etale_of_isUnramifiedAlong`: a finite algebra as above, unramified along the
-  regular divisor `a`, is étale.
-* `TauCeti.Algebra.etale_iff_isUnramifiedAlong`: under the same hypotheses, `S` is étale over `R`
-  if and only if it is unramified along `a`.
+* {forward}`TauCeti.Algebra.etale_of_isUnramifiedAlong`: a finite algebra as above, unramified along
+  the regular divisor $`a`, is étale.
+* {forward}`TauCeti.Algebra.etale_iff_isUnramifiedAlong`: under the same hypotheses, $`S` is étale
+  over $`R` if and only if it is unramified along $`a`.
 
 ## References
 
@@ -82,20 +88,21 @@ variable {R S : Type u} [CommRing R] [CommRing S] [Algebra R S] {a : R}
 
 section Localization
 
-/-! Throughout, `R_p` is the local ring of `R` at a prime `p` and `S_p` the localization of `S` at
-the image of `R ∖ p`, a finite `R_p`-algebra. -/
+/-! Throughout, $`R_p` is the local ring of $`R` at a prime $`p` and $`S_p` the localization of $`S`
+at the image of $`R \setminus p`, a finite $`R_p`-algebra. -/
 
 variable (p : Ideal R) [p.IsPrime]
 
-/-- Contracting a prime of `S_p` to `R` through `S` or through `R_p` gives the same prime. -/
+/-- Contracting a prime of $`S_p` to {lean}`R` through {lean}`S` or through $`R_p` gives the same
+prime. -/
 private theorem under_under_eq_under_under
     (q : Ideal (Localization (Algebra.algebraMapSubmonoid S p.primeCompl))) :
     (q.under S).under R = (q.under (Localization.AtPrime p)).under R := by
   simp only [Ideal.under_under]
 
-/-- If `a` is a nonzerodivisor on a finite `R`-algebra `S` with `S[1/a]` formally étale over `R`,
-then `S_p` is torsion free over `R_p`: it embeds in `S_p[1/a]`, which is étale, hence flat, over
-`R_p`. -/
+/-- If {lean}`a` is a nonzerodivisor on a finite {lean}`R`-algebra {lean}`S` with $`S[1/a]` formally
+étale over {lean}`R`, then $`S_p` is torsion free over $`R_p`: it embeds in $`S_p[1/a]`, which is
+étale, hence flat, over $`R_p`. -/
 private theorem isTorsionFree_localization [IsNoetherianRing R] [Module.Finite R S]
     [Algebra.FormallyEtale R (Localization.Away (algebraMap R S a))]
     (haS : algebraMap R S a ∈ nonZeroDivisors S) :
@@ -115,10 +122,10 @@ private theorem isTorsionFree_localization [IsNoetherianRing R] [Module.Finite R
     IsLocalization.nonZeroDivisors_le_comap (Algebra.algebraMapSubmonoid S p.primeCompl) Sp haS
   exact .of_flat_localization (Submonoid.powers_le.mpr hf)
 
-/-- If `S` is integral over `R` and its local rings at the primes containing `a` are normal
-domains, then so are the local rings of `S_p` at its maximal ideals, for a prime `p` containing
-`a`: these lie over the closed point of `Spec R_p`, so they come from primes of `S` containing
-`a`. -/
+/-- If {lean}`S` is integral over {lean}`R` and its local rings at the primes containing {lean}`a`
+are normal domains, then so are the local rings of $`S_p` at its maximal ideals, for a prime
+{lean}`p` containing {lean}`a`: these lie over the closed point of $`\operatorname{Spec} R_p`, so
+they come from primes of {lean}`S` containing {lean}`a`. -/
 private theorem isDomain_and_isIntegrallyClosed_localization [Algebra.IsIntegral R S]
     (hS : ∀ (Q : Ideal S) [Q.IsPrime], algebraMap R S a ∈ Q →
       IsDomain (Localization.AtPrime Q) ∧ IsIntegrallyClosed (Localization.AtPrime Q))
@@ -138,11 +145,12 @@ private theorem isDomain_and_isIntegrallyClosed_localization [Algebra.IsIntegral
     (Algebra.algebraMapSubmonoid S p.primeCompl) 𝔮
   exact ⟨e.symm.toMulEquiv.isDomain _, .of_equiv e.toRingEquiv⟩
 
-/-- At a prime `p` containing the regular divisor `a`, an algebra `S` as in
-`TauCeti.Algebra.etale_of_isUnramifiedAlong` is unramified along `a`, then `S_p` is unramified
-over `R_p` at every prime of height one. If `a` is invertible there, `S` is étale there.
-Otherwise the primes below in `S` and in `R` have height one, by going down along `R_p → S_p`, so
-they are minimal over `a`, and `S` is unramified there by hypothesis. -/
+/-- At a prime {lean}`p` containing the regular divisor {lean}`a`, an algebra {lean}`S` as in
+{forward}`TauCeti.Algebra.etale_of_isUnramifiedAlong` is unramified along {lean}`a`, then $`S_p` is
+unramified over $`R_p` at every prime of height one. If {lean}`a` is invertible there, {lean}`S` is
+étale there. Otherwise the primes below in {lean}`S` and in {lean}`R` have height one, by going down
+along $`R_p \to S_p`, so they are minimal over {lean}`a`, and {lean}`S` is unramified there by
+hypothesis. -/
 private theorem isUnramifiedAt_localization [IsNoetherianRing R] [Module.Finite R S]
     [IsRegularLocalRing (Localization.AtPrime p)]
     [Algebra.FormallyEtale R (Localization.Away (algebraMap R S a))]
@@ -177,8 +185,9 @@ variable [IsNoetherianRing R] [Module.Finite R S] (ha : a ∈ nonZeroDivisors R)
   [Algebra.FormallyEtale R (Localization.Away (algebraMap R S a))]
 include ha haS hS
 
-/-- The local step: at a prime `p` containing `a`, the localization `S_p` of an algebra unramified
-along `a` is étale over the regular local ring `R_p`, by purity of the branch locus. -/
+/-- The local step: at a prime {lean}`p` containing {lean}`a`, the localization $`S_p` of an algebra
+unramified along {lean}`a` is étale over the regular local ring $`R_p`, by purity of the branch
+locus. -/
 private theorem etale_localization (h : IsUnramifiedAlong R S a) (p : Ideal R) [p.IsPrime]
     (hap : a ∈ p) :
     Algebra.Etale (Localization.AtPrime p)
@@ -205,11 +214,11 @@ private theorem etale_localization (h : IsUnramifiedAlong R S a) (p : Ideal R) [
     (isDomain_and_isIntegrallyClosed_localization p hS hap)
     (fun q _ hq ↦ isUnramifiedAt_localization p ha haS h q hq)
 
-/-- **Extension of finite étale algebras across a regular divisor, affine form.** Let `R` be a
-Noetherian ring and `a` a nonzerodivisor of `R` with `R ⧸ (a)` regular. Let `S` be a finite
-`R`-algebra on which `a` is a nonzerodivisor, whose local rings at the primes containing `a` are
-normal domains, and such that `S[1/a]` is formally étale over `R`. If `S` is unramified along `a`,
-then `S` is étale over `R`. -/
+/-- *Extension of finite étale algebras across a regular divisor, affine form.* Let {lean}`R` be a
+Noetherian ring and {lean}`a` a nonzerodivisor of {lean}`R` with $`R / (a)` regular. Let {lean}`S`
+be a finite {lean}`R`-algebra on which {lean}`a` is a nonzerodivisor, whose local rings at the
+primes containing {lean}`a` are normal domains, and such that $`S[1/a]` is formally étale over
+{lean}`R`. If {lean}`S` is unramified along {lean}`a`, then {lean}`S` is étale over {lean}`R`. -/
 @[stacks 0EYE "affine form, for a finite algebra normal along the divisor"]
 theorem etale_of_isUnramifiedAlong (h : IsUnramifiedAlong R S a) : Algebra.Etale R S := by
   have : Algebra.FinitePresentation R S :=
@@ -233,10 +242,11 @@ theorem etale_of_isUnramifiedAlong (h : IsUnramifiedAlong R S a) : Algebra.Etale
     Algebra.FormallyEtale.comp _ Sp (Localization.AtPrime q)
   exact (Algebra.isEtaleAt_localization_iff p.primeCompl q).mp this
 
-/-- **Étaleness across a regular divisor.** Let `R` be a Noetherian ring and `a` a nonzerodivisor
-of `R` with `R ⧸ (a)` regular. Let `S` be a finite `R`-algebra on which `a` is a nonzerodivisor,
-whose local rings at the primes containing `a` are normal domains, and such that `S[1/a]` is
-formally étale over `R`. Then `S` is étale over `R` if and only if it is unramified along `a`. -/
+/-- *Étaleness across a regular divisor.* Let {lean}`R` be a Noetherian ring and {lean}`a` a
+nonzerodivisor of {lean}`R` with $`R / (a)` regular. Let {lean}`S` be a finite {lean}`R`-algebra on
+which {lean}`a` is a nonzerodivisor, whose local rings at the primes containing {lean}`a` are normal
+domains, and such that $`S[1/a]` is formally étale over {lean}`R`. Then {lean}`S` is étale over
+{lean}`R` if and only if it is unramified along {lean}`a`. -/
 @[stacks 0EYE "affine form, for a finite algebra normal along the divisor"]
 theorem etale_iff_isUnramifiedAlong : Algebra.Etale R S ↔ IsUnramifiedAlong R S a :=
   ⟨fun _ ↦ .of_formallyUnramified a, etale_of_isUnramifiedAlong ha haS hS⟩

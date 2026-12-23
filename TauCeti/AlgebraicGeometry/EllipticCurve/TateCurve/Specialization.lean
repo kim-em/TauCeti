@@ -11,33 +11,36 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Basic
 public import TauCeti.NumberTheory.ArithmeticFunction.Sigma.Evaluation
 import Mathlib.Analysis.Normed.Ring.Ultra
 import TauCeti.Analysis.Normed.Group.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specialization of the Tate equation
 
 The coefficients of the Tate equation are formal power series with integer coefficients. In a
 complete non-archimedean normed ring, their sums converge at every parameter of norm less than one.
-This remains true in residue characteristics `2` and `3`: the sixth coefficient is summed from
+This remains true in residue characteristics $`2` and $`3`: the sixth coefficient is summed from
 its integral coefficients, with no division in the target ring.
 
 For a unit parameter in the open unit ball of a complete non-archimedean normed commutative ring,
 these sums give a nonsingular Tate equation, whose affine points are the solutions of
-`y² + xy = x³ + a₄(q) x + a₆(q)`. The discriminant and the coefficient `a₆` have the
-same norm as the parameter, even when the ring norm is only submultiplicative, and the coefficient
-`a₄` has norm at most that of the parameter. The invariant `c₄` has norm one under `NormOneClass`
-(`‖1‖ = 1`). Over a field, `|j| = 1 / |q| > 1`, so `j` is neither `0` nor, over an ultrametric
-field where `|1728| ≤ 1`, `1728`. Point uniformisation requires further arguments.
+$`y^2 + xy = x^3 + a_4(q) x + a_6(q)`. The discriminant and the coefficient $`a_6` have the same
+norm as the parameter, even when the ring norm is only submultiplicative, and the coefficient $`a_4`
+has norm at most that of the parameter. The invariant $`c_4` has norm one under {name}`NormOneClass`
+($`\|1\| = 1`). Over a field, $`|j| = 1 / |q| > 1`, so $`j` is neither $`0` nor, over an ultrametric
+field where $`|1728| \le 1`, $`1728`. Point uniformisation requires further arguments.
 
-Over an ultrametric field, a solution of an equation `y² + xy = x³ + A₄x + A₆` with
-`‖A₄‖, ‖A₆‖ ≤ 1` whose first coordinate has norm above one satisfies `‖x‖ < ‖x + y‖`
-(`TauCeti.norm_lt_norm_add_of_equation`), and a line through the origin meets such a curve in at
-most one point whose first coordinate has norm above one
-(`TauCeti.eq_of_mul_eq_mul_of_one_lt_norm`).
+Over an ultrametric field, a solution of an equation $`y^2 + xy = x^3 + A_4x + A_6` with
+$`\|A_4\|, \|A_6\| \le 1` whose first coordinate has norm above one satisfies $`\|x\| < \|x + y\|`
+({forward}`TauCeti.norm_lt_norm_add_of_equation`), and a line through the origin meets such a curve
+in at most one point whose first coordinate has norm above one
+({forward}`TauCeti.eq_of_mul_eq_mul_of_one_lt_norm`).
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3.
-* J. Tate, *A review of non-Archimedean elliptic functions* (1995).
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3.
+* J. Tate, _A review of non-Archimedean elliptic functions_ (1995).
 -/
 
 public section
@@ -64,14 +67,14 @@ theorem tateCurveA₆_def (q : K) (hq : ‖q‖ < 1) :
       ∑' n : ℕ, ((PowerSeries.coeff n tateCurve.a₆ : ℤ) : K) * q ^ n := by
   simp only [tateCurveA₆, evalIntSeries_apply]
 
-/-- The fourth coefficient equals `-5 s₃(q)`. -/
+/-- The fourth coefficient equals $`-5 s_3(q)`. -/
 @[simp] theorem tateCurveA₄_eq (q : K) (hq : ‖q‖ < 1) :
     tateCurveA₄ q hq = -5 * divisorSumAt 3 q := by
   simp only [tateCurveA₄, tateCurve_a₄, map_mul, map_neg, map_ofNat,
     evalIntSeries_divisorSumSeries]
 
-/-- The integral identity `12 a₆(q) = -(5 s₃(q) + 7 s₅(q))` holds in every complete
-non-archimedean normed commutative ring, even when `12 = 0` there. -/
+/-- The integral identity $`12 a_6(q) = -(5 s_3(q) + 7 s_5(q))` holds in every complete
+non-archimedean normed commutative ring, even when $`12 = 0` there. -/
 @[simp] theorem twelve_mul_tateCurveA₆ {q : K} (hq : ‖q‖ < 1) :
     12 * tateCurveA₆ q hq = -(5 * divisorSumAt 3 q + 7 * divisorSumAt 5 q) := by
   simpa only [map_mul, map_ofNat, map_neg, map_add, evalIntSeries_divisorSumSeries, tateCurveA₆]
@@ -109,8 +112,8 @@ theorem tateCurveAt_def (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     (tateCurveAt q hq).a₆ = tateCurveA₆ (q : K) hq := by
   simp only [tateCurveAt, WeierstrassCurve.map, tateCurveA₆]
 
-/-- A point lies on `tateCurveAt q hq` exactly when it solves the Tate equation
-`y² + xy = x³ + a₄(q) x + a₆(q)`. -/
+/-- A point lies on {lean}`tateCurveAt q hq` exactly when it solves the Tate equation
+$`y^2 + xy = x^3 + a_4(q) x + a_6(q)`. -/
 theorem tateCurveAt_equation_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1) {x y : K} :
     (tateCurveAt q hq).toAffine.Equation x y ↔
       y ^ 2 + x * y = x ^ 3 + tateCurveA₄ (q : K) hq * x + tateCurveA₆ (q : K) hq := by
@@ -118,7 +121,7 @@ theorem tateCurveAt_equation_iff (q : Kˣ) (hq : ‖(q : K)‖ < 1) {x y : K} :
   simp only [tateCurveAt_a₁, tateCurveAt_a₂, tateCurveAt_a₃, tateCurveAt_a₄, tateCurveAt_a₆]
   constructor <;> intro h <;> linear_combination h
 
-/-- The invariant `c₄` of the specialized Tate equation is the evaluation of the formal
+/-- The invariant $`c_4` of the specialized Tate equation is the evaluation of the formal
 invariant. -/
 theorem tateCurveAt_c₄ (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     (tateCurveAt q hq).c₄ = evalIntSeries (q : K) hq tateCurve.c₄ := by
@@ -152,12 +155,12 @@ submultiplicative ring norm. -/
   exact norm_mul_evalIntSeries_of_isUnit (q : K) (q : K) hq hu
 
 /-- The fourth Tate coefficient has norm at most that of the parameter, since the formal series
-`a₄` has no constant term. -/
+$`a_4` has no constant term. -/
 theorem norm_tateCurveA₄_le (q : K) (hq : ‖q‖ < 1) : ‖tateCurveA₄ q hq‖ ≤ ‖q‖ :=
   norm_evalIntSeries_le_of_constantCoeff_eq_zero q hq constantCoeff_tateCurve_a₄
 
-/-- **The sixth Tate coefficient has the same norm as the parameter**, since the formal series
-`a₆` is `q` times a unit, even for a submultiplicative ring norm. -/
+/-- *The sixth Tate coefficient has the same norm as the parameter*, since the formal series
+$`a_6` is {lean}`q` times a unit, even for a submultiplicative ring norm. -/
 @[simp] theorem norm_tateCurveA₆ (q : K) (hq : ‖q‖ < 1) : ‖tateCurveA₆ q hq‖ = ‖q‖ := by
   obtain ⟨u, -, hu, ha₆⟩ := exists_tateCurve_a₆_eq_X_mul
   rw [tateCurveA₆, ha₆, map_mul, evalIntSeries_X]
@@ -165,7 +168,7 @@ theorem norm_tateCurveA₄_le (q : K) (hq : ‖q‖ < 1) : ‖tateCurveA₄ q hq
 
 variable [NormOneClass K]
 
-/-- The invariant `c₄ = 1 + 240 s₃(q)` of the specialized Tate equation has norm one. -/
+/-- The invariant $`c_4 = 1 + 240 s_3(q)` of the specialized Tate equation has norm one. -/
 @[simp] theorem norm_tateCurveAt_c₄ (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     ‖(tateCurveAt q hq).c₄‖ = 1 := by
   rw [tateCurveAt, WeierstrassCurve.map_c₄]
@@ -178,24 +181,25 @@ section
 
 variable {K : Type*} [NormedField K] [CompleteSpace K] [IsUltrametricDist K]
 
-/-- **`|j(q)| = 1 / |q|`**: the `j`-invariant of the specialized Tate equation has norm the inverse
-of that of the parameter. In particular `|j| > 1`, so `j` is not integral. -/
+/-- *$`|j(q)| = 1 / |q|`*: the $`j`-invariant of the specialized Tate equation has norm the inverse
+of that of the parameter. In particular $`|j| > 1`, so $`j` is not integral. -/
 @[simp] theorem norm_tateCurveAt_j (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     ‖(tateCurveAt q hq).j‖ = ‖(q : K)‖⁻¹ := by
   rw [WeierstrassCurve.j, norm_mul, norm_pow, norm_tateCurveAt_c₄, Units.val_inv_eq_inv_val,
     WeierstrassCurve.coe_Δ', norm_inv, norm_tateCurveAt_Δ, one_pow, mul_one]
 
-/-- The `j`-invariant of the specialized Tate equation has norm greater than one. -/
+/-- The $`j`-invariant of the specialized Tate equation has norm greater than one. -/
 theorem one_lt_norm_tateCurveAt_j (q : Kˣ) (hq : ‖(q : K)‖ < 1) :
     1 < ‖(tateCurveAt q hq).j‖ := by
   rw [norm_tateCurveAt_j]
   exact (one_lt_inv₀ (norm_pos_iff.mpr q.ne_zero)).mpr hq
 
-/-- The `j`-invariant of the specialized Tate equation is nonzero. -/
+/-- The $`j`-invariant of the specialized Tate equation is nonzero. -/
 theorem tateCurveAt_j_ne_zero (q : Kˣ) (hq : ‖(q : K)‖ < 1) : (tateCurveAt q hq).j ≠ 0 :=
   norm_pos_iff.mp (one_pos.trans (one_lt_norm_tateCurveAt_j q hq))
 
-/-- The `j`-invariant of the specialized Tate equation is not `1728`, which has norm at most one. -/
+/-- The $`j`-invariant of the specialized Tate equation is not $`1728`, which has norm at most one.
+-/
 theorem tateCurveAt_j_ne_1728 (q : Kˣ) (hq : ‖(q : K)‖ < 1) : (tateCurveAt q hq).j ≠ 1728 := by
   intro h
   have h1728 := IsUltrametricDist.norm_natCast_le_one K 1728
@@ -210,8 +214,8 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
 /-! ### Solutions of the Tate equation with a pole -/
 
-/-- On a curve `y² + xy = x³ + A₄x + A₆` with `‖A₄‖, ‖A₆‖ ≤ 1`, a solution with `‖x‖ > 1` has
-`‖x‖ < ‖x + y‖`. -/
+/-- On a curve $`y^2 + xy = x^3 + A_4x + A_6` with $`\|A_4\|, \|A_6\| \le 1`, a solution with
+$`\|x\| > 1` has $`\|x\| < \|x + y\|`. -/
 theorem norm_lt_norm_add_of_equation {A₄ A₆ x y : K} (hA₄ : ‖A₄‖ ≤ 1) (hA₆ : ‖A₆‖ ≤ 1)
     (hx : 1 < ‖x‖) (h : y ^ 2 + x * y = x ^ 3 + A₄ * x + A₆) : ‖x‖ < ‖x + y‖ := by
   have hx₀ : 0 < ‖x‖ := one_pos.trans hx
@@ -235,9 +239,9 @@ theorem norm_lt_norm_add_of_equation {A₄ A₆ x y : K} (hA₄ : ‖A₄‖ ≤
     exact mul_le_mul hy hle (norm_nonneg _) hx₀.le
   nlinarith [mul_lt_mul_of_pos_left hx (mul_pos hx₀ hx₀)]
 
-/-- **A line through the origin meets the curve in at most one point with a pole.** If `(x, y)`
-and `(X, Y)` solve `y² + xy = x³ + A₄x + A₆` with `‖A₄‖, ‖A₆‖ ≤ 1`, both first coordinates have
-norm above one and `x Y = y X`, then the two points are equal. -/
+/-- *A line through the origin meets the curve in at most one point with a pole.* If $`(x, y)` and
+$`(X, Y)` solve $`y^2 + xy = x^3 + A_4x + A_6` with $`\|A_4\|, \|A_6\| \le 1`, both first
+coordinates have norm above one and {lean}`x * Y = y * X`, then the two points are equal. -/
 theorem eq_of_mul_eq_mul_of_one_lt_norm {A₄ A₆ x y X Y : K} (hA₄ : ‖A₄‖ ≤ 1)
     (hA₆ : ‖A₆‖ ≤ 1) (hx : 1 < ‖x‖) (hX : 1 < ‖X‖) (h₁ : y ^ 2 + x * y = x ^ 3 + A₄ * x + A₆)
     (h₂ : Y ^ 2 + X * Y = X ^ 3 + A₄ * X + A₆) (h : x * Y = y * X) : X = x ∧ Y = y := by

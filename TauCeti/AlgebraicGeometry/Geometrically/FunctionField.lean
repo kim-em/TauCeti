@@ -16,23 +16,27 @@ public import TauCeti.RingTheory.TensorProduct.IsDomain
 public import TauCeti.RingTheory.TensorProduct.Reduced
 import TauCeti.AlgebraicGeometry.Geometrically.Irreducible
 import TauCeti.FieldTheory.Separable.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The function field of a geometrically integral scheme
 
-Let `X` be an integral scheme over a field `k` that is geometrically integral over `k`. Then for
-every field extension `L / k` the ring `k(X) ⊗[k] L` is a domain, and consequently `k` is
-algebraically closed in the function field `k(X)`, that is, `k` is the full field of constants of
-`k(X)`. In particular a non-square `a` of `k` stays a non-square in `k(X)`, so `u ^ 2 = a v ^ 2`
-has only the trivial solution in global functions on `X`. This is what prevents a geometrically
-integral `k`-scheme from mapping onto either line of the cone `x ^ 2 = a w ^ 2`: a morphism over
-`k` to `Spec R` maps into the zero locus of any `x, w ∈ R` with `x ^ 2 = a w ^ 2`.
+Let $`X` be an integral scheme over a field $`k` that is geometrically integral over $`k`. Then for
+every field extension $`L / k` the ring $`k(X) \otimes_{k} L` is a domain, and consequently $`k` is
+algebraically closed in the function field $`k(X)`, that is, $`k` is the full field of constants of
+$`k(X)`. In particular a non-square $`a` of $`k` stays a non-square in $`k(X)`, so $`u^2 = a v^2`
+has only the trivial solution in global functions on $`X`. This is what prevents a geometrically
+integral $`k`-scheme from mapping onto either line of the cone $`x^2 = a w^2`: a morphism over
+$`k` to $`\operatorname{Spec} R` maps into the zero locus of any $`x, w \in R` with $`x^2 = a w^2`.
 
-For the first statement, choose a nonempty affine open `U` of `X`. The base change
-`Spec (Γ(X, U) ⊗[k] L)` of `U` to `L` is a nonempty open subscheme of the integral scheme
-`X ×_k Spec L`, so `Γ(X, U) ⊗[k] L` is a domain, and `k(X) ⊗[k] L` is a localization of it because
-`k(X)` is the fraction field of `Γ(X, U)`. The second statement follows by taking for `L` an
-algebraic closure of `k` (`TauCeti.algebraicClosure_eq_bot_of_isDomain_tensorProduct`).
+For the first statement, choose a nonempty affine open $`U` of $`X`. The base change
+$`\operatorname{Spec} (\Gamma(X, U) \otimes_{k} L)` of $`U` to $`L` is a nonempty open subscheme of
+the integral scheme $`X \times_k \operatorname{Spec} L`, so $`\Gamma(X, U) \otimes_{k} L` is a
+domain, and $`k(X) \otimes_{k} L` is a localization of it because $`k(X)` is the fraction field of
+$`\Gamma(X, U)`. The second statement follows by taking for $`L` an algebraic closure of $`k`
+({name}`TauCeti.algebraicClosure_eq_bot_of_isDomain_tensorProduct`).
 
 The analogous affine-chart argument shows that geometric reducedness passes to the function
 field. Conversely, if an integral scheme is geometrically reduced and its function field has
@@ -40,52 +44,57 @@ exact constants, it is geometrically integral: the generic point stays irreducib
 base change, and geometric irreducibility descends along its dominant map to the scheme.
 Neither assertion requires properness.
 
-The same chart describes the function field of the base change `Y = X ×_k Spec K` to an algebraic
-extension `K / k`. The function field of `Y` is the fraction field of `Γ(X, U) ⊗[k] K`, and so is
-the constant field extension `k(X) · K`, because `k(X) ⊗[k] K` is a field
-(`TauCeti.isFractionRing_tensorProduct_of_constantCompositum_eq_top`). Hence `K(Y) ≃ k(X) · K`
-as `K`-algebras, also when `K / k` is inseparable. In particular `K` is the exact constant field
-of `k(X) · K`, the base change being geometrically integral over `K`. This is how invariants of
-the function field of a geometrically integral curve, such as its genus, are compared with those
-of its base change.
+The same chart describes the function field of the base change
+$`Y = X \times_k \operatorname{Spec} K` to an algebraic extension $`K / k`. The function field of
+$`Y` is the fraction field of $`\Gamma(X, U) \otimes_{k} K`, and so is the constant field extension
+$`k(X) \cdot K`, because $`k(X) \otimes_{k} K` is a field
+({name}`TauCeti.isFractionRing_tensorProduct_of_constantCompositum_eq_top`). Hence
+$`K(Y) \simeq k(X) \cdot K` as $`K`-algebras, also when $`K / k` is inseparable. In particular $`K`
+is the exact constant field of $`k(X) \cdot K`, the base change being geometrically integral over
+$`K`. This is how invariants of the function field of a geometrically integral curve, such as its
+genus, are compared with those of its base change.
 
-The constant-field hypothesis `IsIntegrallyClosedIn k X.functionField` is how the function-field
-theory of curves (Weil differentials, the genus of the function field, Serre duality for divisor
-sheaves) is applied to a curve. This file derives it from geometric integrality, which in turn
-holds for smooth geometrically connected schemes over `k`
-(`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`).
+The constant-field hypothesis that $`k` is integrally closed in $`k(X)`
+({name}`IsIntegrallyClosedIn`, for the function field
+{name}`AlgebraicGeometry.Scheme.functionField`) is how the function-field theory of curves (Weil
+differentials, the genus of the function field, Serre duality for divisor sheaves) is applied
+to a curve. This file derives it from geometric integrality, which in turn holds for smooth
+geometrically connected schemes over $`k`
+({name (scope := "TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic")}`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral`).
 
 The proof is built on Andrew Yang's formalization of geometrically integral morphisms in Mathlib
-(`AlgebraicGeometry.GeometricallyIntegral`, in `Mathlib/AlgebraicGeometry/Geometrically/Integral`),
-which supplies the integrality of the base change `X ×_k Spec L`.
+({name}`AlgebraicGeometry.GeometricallyIntegral`, in
+{module}`Mathlib.AlgebraicGeometry.Geometrically.Integral`), which supplies the integrality of the
+base change $`X \times_k \operatorname{Spec} L`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.isGeometricallyReduced_functionField`: the function field of an
+* {forward}`AlgebraicGeometry.Scheme.isGeometricallyReduced_functionField`: the function field of an
   integral geometrically reduced scheme is geometrically reduced;
-* `AlgebraicGeometry.Scheme.geometricallyIntegral_of_isIntegrallyClosedIn_functionField`:
+* {forward}`AlgebraicGeometry.Scheme.geometricallyIntegral_of_isIntegrallyClosedIn_functionField`:
   geometric reducedness and exact constants imply geometric integrality;
-* `TauCeti.AlgebraicGeometry.isDomain_functionField_tensorProduct_of_geometricallyIntegral`:
-  `k(X) ⊗[k] L` is a domain for every field extension `L / k`;
-* `TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_functionField_of_geometricallyIntegral`:
-  `k` is algebraically closed in `k(X)`;
-* `TauCeti.AlgebraicGeometry.eq_zero_and_eq_zero_of_sq_eq_baseRingToGlobalSections_mul_sq`: for a
-  non-square `a` of `k`, the only global functions with `u ^ 2 = a v ^ 2` are `u = v = 0`;
-* `AlgebraicGeometry.Scheme.Hom.range_subset_zeroLocus_of_sq_eq_algebraMap_mul_sq`: a morphism
-  over `k` from a geometrically integral `k`-scheme to `Spec R` maps into the zero locus of any
-  `x, w ∈ R` with `x ^ 2 = a w ^ 2`, for `a` a non-square of `k`;
-* `TauCeti.AlgebraicGeometry.nonempty_functionField_algEquiv_of_isPullback`: the function field of
-  the base change of `X` to an algebraic extension `K / k` is the compositum `k(X) · K`;
-* `TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_of_constantCompositum_eq_top`: `K` is
-  algebraically closed in `k(X) · K`.
+* {forward}`TauCeti.AlgebraicGeometry.isDomain_functionField_tensorProduct_of_geometricallyIntegral`:
+  $`k(X) \otimes_{k} L` is a domain for every field extension $`L / k`;
+* {forward}`TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_functionField_of_geometricallyIntegral`:
+  $`k` is algebraically closed in $`k(X)`;
+* {forward}`TauCeti.AlgebraicGeometry.eq_zero_and_eq_zero_of_sq_eq_baseRingToGlobalSections_mul_sq`:
+  for a non-square $`a` of $`k`, the only global functions with $`u^2 = a v^2` are $`u = v = 0`;
+* {forward}`AlgebraicGeometry.Scheme.Hom.range_subset_zeroLocus_of_sq_eq_algebraMap_mul_sq`: a
+  morphism over $`k` from a geometrically integral $`k`-scheme to $`\operatorname{Spec} R` maps into
+  the zero locus of any $`x, w \in R` with $`x^2 = a w^2`, for $`a` a non-square of $`k`;
+* {forward}`TauCeti.AlgebraicGeometry.nonempty_functionField_algEquiv_of_isPullback`: the function
+  field of the base change of $`X` to an algebraic extension $`K / k` is the compositum
+  $`k(X) \cdot K`;
+* {forward}`TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_of_constantCompositum_eq_top`: $`K` is
+  algebraically closed in $`k(X) \cdot K`.
 
-The chart arguments use `TauCeti.AlgebraicGeometry.exists_affineOpen_isFractionRing` and
-`AlgebraicGeometry.Scheme.Hom.functionFieldAlgEquivOfIsOpenImmersion` (the function
-field of an integral scheme is the fraction field of any affine chart), from
-`TauCeti/AlgebraicGeometry/Scheme/BaseAlgebra.lean`, and
-`TauCeti.AlgebraicGeometry.exists_isOpenImmersion_tensorProduct_of_isPullback` (the base change of
-an affine chart is an affine chart of the base change), from
-`TauCeti/AlgebraicGeometry/Pullback/SpecMap.lean`.
+The chart arguments use {name}`TauCeti.AlgebraicGeometry.exists_affineOpen_isFractionRing` and
+{name}`AlgebraicGeometry.Scheme.Hom.functionFieldAlgEquivOfIsOpenImmersion` (the function field of
+an integral scheme is the fraction field of any affine chart), from
+{module}`TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra`, and
+{name}`TauCeti.AlgebraicGeometry.exists_isOpenImmersion_tensorProduct_of_isPullback` (the base
+change of an affine chart is an affine chart of the base change), from
+{module}`TauCeti.AlgebraicGeometry.Pullback.SpecMap`.
 -/
 
 public section
@@ -103,8 +112,8 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsInte
   [GeometricallyIntegral (X ↘ Spec (.of k))]
 
 omit [GeometricallyIntegral (X ↘ Spec (.of k))] in
-/-- The function field of an integral scheme geometrically reduced over `k` is a
-geometrically reduced `k`-algebra. -/
+/-- The function field of an integral scheme geometrically reduced over {lean}`k` is a
+geometrically reduced {lean}`k`-algebra. -/
 theorem _root_.AlgebraicGeometry.Scheme.isGeometricallyReduced_functionField
     (X : Scheme.{u}) [X.Over (Spec (.of k))] [IsIntegral X]
     [GeometricallyReduced (X ↘ Spec (.of k))] :
@@ -146,8 +155,8 @@ theorem _root_.AlgebraicGeometry.Scheme.geometricallyIntegral_of_isIntegrallyClo
     (X.fromSpecStalk (genericPoint X)) (X ↘ Spec (.of k))
   exact GeometricallyIntegral.of_geometricallyReduced_of_geometricallyIrreducible _
 
-/-- The function field of a geometrically integral scheme over `k` stays a domain after extending
-scalars to any field extension `L` of `k`. -/
+/-- The function field of a geometrically integral scheme over {lean}`k` stays a domain after
+extending scalars to any field extension {lean}`L` of {lean}`k`. -/
 instance isDomain_functionField_tensorProduct_of_geometricallyIntegral (L : Type u) [Field L]
     [Algebra k L] : IsDomain (X.functionField ⊗[k] L) := by
   obtain ⟨U, hU, _, _, _, _, hw⟩ := exists_affineOpen_isFractionRing (k := k) (X := X)
@@ -166,18 +175,20 @@ instance isDomain_functionField_tensorProduct_of_geometricallyIntegral (L : Type
   exact isDomain_tensorProduct_of_isLocalization (nonZeroDivisors Γ(X, U)) le_rfl
     X.functionField L
 
-/-- **The constant field of a geometrically integral scheme.** If `X` is integral and
-geometrically integral over `k`, then `k` is algebraically closed in the function field `k(X)`. -/
+/-- *The constant field of a geometrically integral scheme.* If {lean}`X` is integral and
+geometrically integral over {lean}`k`, then {lean}`k` is algebraically closed in the function field
+$`k(X)`. -/
 theorem isIntegrallyClosedIn_functionField_of_geometricallyIntegral :
     IsIntegrallyClosedIn k X.functionField :=
   algebraicClosure_eq_bot_iff_isIntegrallyClosedIn.mp
     (algebraicClosure_eq_bot_of_isDomain_tensorProduct (AlgebraicClosure k))
 
 omit [IsIntegral X] in
-/-- **A non-square of `k` has no square root among global functions.** If `a` is not a square in
-`k` and `X` is geometrically integral over `k`, then `u ^ 2 = a v ^ 2` has only the trivial solution
-`u = v = 0` in global functions on `X`: otherwise `u / v` would be a square root of `a` in the
-function field `k(X)`, in which `k` is algebraically closed. -/
+/-- *A non-square of {lean}`k` has no square root among global functions.* If {lean}`a` is not a
+square in {lean}`k` and {lean}`X` is geometrically integral over {lean}`k`, then $`u^2 = a v^2` has
+only the trivial solution $`u = v = 0` in global functions on {lean}`X`: otherwise $`u / v` would be
+a square root of {lean}`a` in the function field $`k(X)`, in which {lean}`k` is algebraically
+closed. -/
 theorem eq_zero_and_eq_zero_of_sq_eq_baseRingToGlobalSections_mul_sq {a : k} (ha : ¬IsSquare a)
     {u v : Γ(X, ⊤)} (h : u ^ 2 = Scheme.Modules.baseRingToGlobalSections k X a * v ^ 2) :
     u = 0 ∧ v = 0 := by
@@ -201,10 +212,10 @@ theorem eq_zero_and_eq_zero_of_sq_eq_baseRingToGlobalSections_mul_sq {a : k} (ha
   rw [map_zero]
   exact pow_eq_zero_iff two_ne_zero |>.mp key
 
-/-- **The function field of the base change is the constant field extension.** Let `X` be a
-geometrically integral scheme over `k` and `Y = X ×_k Spec K` its base change to an algebraic
-extension `K / k`. Then the function field of `Y` is, as a `K`-algebra, the compositum
-`F' = k(X) · K`, for inseparable `K / k` as well. -/
+/-- *The function field of the base change is the constant field extension.* Let {lean}`X` be a
+geometrically integral scheme over {lean}`k` and $`Y = X \times_k \operatorname{Spec} K` its base
+change to an algebraic extension $`K / k`. Then the function field of {lean}`Y` is, as a
+{lean}`K`-algebra, the compositum $`F' = k(X) \cdot K`, for inseparable $`K / k` as well. -/
 theorem nonempty_functionField_algEquiv_of_isPullback {K : Type u} [Field K] [Algebra k K]
     [Algebra.IsAlgebraic k K] {Y : Scheme.{u}} [Y.Over (Spec (.of K))] {g : Y ⟶ X}
     (H : IsPullback g (Y ↘ Spec (.of K)) (X ↘ Spec (.of k))
@@ -230,9 +241,9 @@ theorem nonempty_functionField_algEquiv_of_isPullback {K : Type u} [Field K] [Al
     simp [RingHom.algebraMap_toAlgebra]
   exact ⟨ι.functionFieldAlgEquivOfIsOpenImmersion hι F'⟩
 
-/-- **The constants of a constant field extension.** Let `X` be a geometrically integral scheme
-over `k` and `F' = k(X) · K` for an algebraic extension `K / k`, separable or not. Then `K` is
-algebraically closed in `F'`: it is the exact constant field of `F'`. -/
+/-- *The constants of a constant field extension.* Let {lean}`X` be a geometrically integral scheme
+over {lean}`k` and $`F' = k(X) \cdot K` for an algebraic extension $`K / k`, separable or not. Then
+{lean}`K` is algebraically closed in {lean}`F'`: it is the exact constant field of {lean}`F'`. -/
 theorem isIntegrallyClosedIn_of_constantCompositum_eq_top {K : Type u} [Field K]
     [Algebra k K] [Algebra.IsAlgebraic k K] {F' : Type*} [Field F'] [Algebra K F']
     [Algebra X.functionField F'] [Algebra k F'] [IsScalarTower k K F']
@@ -259,9 +270,11 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 universe u
 
-/-- Let `a` be a non-square in a field `k`, and let `x, w` be elements of a `k`-algebra `R` with
-`x² = a w²`. Then every morphism `g : X ⟶ Spec R` over `Spec k` from a scheme `X` geometrically
-integral over `k` maps `X` into the zero locus of `x` and `w`. -/
+/-- Let {lean}`a` be a non-square in a field {lean}`k`, and let $`x, w` be elements of a
+{lean}`k`-algebra {lean}`R` with $`x^2 = a w^2`. Then every morphism
+$`g : X \longrightarrow \operatorname{Spec} R` over $`\operatorname{Spec} k` from a scheme {lean}`X`
+geometrically integral over {lean}`k` maps {lean}`X` into the zero locus of {lean}`x` and {lean}`w`.
+-/
 theorem range_subset_zeroLocus_of_sq_eq_algebraMap_mul_sq {k R : Type u} [Field k] [CommRing R]
     [Algebra k R] {X : Scheme.{u}} (g : X ⟶ Spec (.of R)) (sX : X ⟶ Spec (.of k))
     [GeometricallyIntegral sX] (hg : g ≫ Spec.map (CommRingCat.ofHom (algebraMap k R)) = sX)

@@ -9,44 +9,48 @@ public import Mathlib.Algebra.Category.Ring.FilteredColimits
 public import Mathlib.RingTheory.LocalRing.ResidueField.Defs
 public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.Carrier
 public import TauCeti.RingTheory.AdicRing.CompletedAway
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed localisations at an open prime
 
-Let `A` be an adic ring of finite ideal type with ideal of definition `I`, and let `p` be an open
-prime of `A`, a point of the formal spectrum `Spf A`. The basic open sets `D(f)` of `Spf A`
-containing `p` are indexed by the elements `f ∉ p`, and over `D(f)` the structure sheaf has
-sections the completed localisation `A_{f}`. The filtered colimit `colim_{f ∉ p} A_{f}` along the
-restriction maps `A_{f} → A_{g}` for `D(g) ⊆ D(f)` is the algebraic model of the stalk of `Spf A`
-at `p` (EGA I, Ch. 0, 7.6.17; Ch. I, 10.1.6).
+Let $`A` be an adic ring of finite ideal type with ideal of definition $`I`, and let $`p` be an open
+prime of $`A`, a point of the formal spectrum $`\operatorname{Spf}(A)`. The basic open sets $`D(f)`
+of $`\operatorname{Spf}(A)` containing $`p` are indexed by the elements $`f \notin p`, and over
+$`D(f)` the structure sheaf has sections the completed localisation $`A_f`. The filtered colimit
+$`\operatorname{colim}_{f \notin p} A_f` along the restriction maps $`A_f \to A_g` for
+$`D(g) \subseteq D(f)` is the algebraic model of the stalk of $`\operatorname{Spf}(A)` at $`p` (EGA
+I, Ch. 0, 7.6.17; Ch. I, 10.1.6).
 
-This file shows that this colimit is a local ring with residue field `Frac(A ⧸ p)`. The residue map
-sends the class of `x ∈ A_{f}` to its value in `Frac(A ⧸ p)`, the unique continuous extension of
-`A → A ⧸ p → Frac(A ⧸ p)` (for the discrete topology on the field). An element of `A_{f}` with
-nonzero value at `p` becomes a unit in `A_{g}` for some `f ∉ p` with `D(g) ⊆ D(f)`: modulo
-`I A_{f}` it is a fraction `a / fⁿ` with `a ∉ p`, which is a unit in `A_{fa}`, and `I A_{fa}` lies
-in the Jacobson radical of the `I`-adically complete ring `A_{fa}`. Hence the residue map is a
-local homomorphism onto a field.
+This file shows that this colimit is a local ring with residue field $`\operatorname{Frac}(A / p)`.
+The residue map sends the class of $`x \in A_f` to its value in $`\operatorname{Frac}(A / p)`, the
+unique continuous extension of $`A \to A / p \to \operatorname{Frac}(A / p)` (for the discrete
+topology on the field). An element of $`A_f` with nonzero value at $`p` becomes a unit in $`A_g` for
+some $`f \notin p` with $`D(g) \subseteq D(f)`: modulo $`I A_f` it is a fraction $`a / f^n` with
+$`a \notin p`, which is a unit in $`A_{fa}`, and $`I A_{fa}` lies in the Jacobson radical of the
+$`I`-adically complete ring $`A_{fa}`. Hence the residue map is a local homomorphism onto a field.
 
 ## Main definitions
 
-* `TauCeti.FormalScheme.Spf.BasicNeighbourhood p`: the elements `f ∉ p`, preordered by reverse
-  inclusion of the basic open sets `D(f)`.
-* `TauCeti.FormalScheme.Spf.completedNeighbourhoodDiagram p`: the diagram `f ↦ A_{f}` of
-  completed localisations with the restriction maps.
-* `TauCeti.FormalScheme.Spf.stalkResidueIso p`: the residue field of the colimit is
-  `Frac(A ⧸ p)`.
+* {forward}`TauCeti.FormalScheme.Spf.BasicNeighbourhood` of $`p`: the elements $`f \notin p`,
+  preordered by reverse inclusion of the basic open sets $`D(f)`.
+* {forward}`TauCeti.FormalScheme.Spf.completedNeighbourhoodDiagram` of $`p`: the diagram
+  $`f \mapsto A_f` of completed localisations with the restriction maps.
+* {forward}`TauCeti.FormalScheme.Spf.stalkResidueIso` of $`p`: the residue field of the colimit is
+  $`\operatorname{Frac}(A / p)`.
 
 ## Main results
 
-* `TauCeti.FormalScheme.Spf.completedNeighbourhoodColimit_isLocalRing`: the colimit
-  `colim_{f ∉ p} A_{f}` is a local ring.
-* `TauCeti.FormalScheme.Spf.stalkResidueIso_coeff`: the residue isomorphism sends the class of
-  `a ∈ A` to the image of `a` in `Frac(A ⧸ p)`.
+* {forward}`TauCeti.FormalScheme.Spf.completedNeighbourhoodColimit_isLocalRing`: the colimit
+  $`\operatorname{colim}_{f \notin p} A_f` is a local ring.
+* {forward}`TauCeti.FormalScheme.Spf.stalkResidueIso_coeff`: the residue isomorphism sends the class
+  of $`a \in A` to the image of $`a` in $`\operatorname{Frac}(A / p)`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. 0, 7.6.17, and
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. 0, 7.6.17, and
   Ch. I, 10.1.6.
 -/
 
@@ -64,11 +68,12 @@ section BasicNeighbourhood
 
 variable {A : Type u} [CommRing A] [TopologicalSpace A]
 
-/-- The basic open neighbourhoods of a point `p` of `Spf A`: the elements `f ∉ p`, indexing the
-basic open sets `D(f)` containing `p`. They are preordered by reverse inclusion, so that `f ≤ g`
-when `D(g) ⊆ D(f)`; this preorder is directed, with `fg` above `f` and `g`. -/
+/-- The basic open neighbourhoods of a point {lean}`p` of $`\operatorname{Spf}(A)`: the elements
+$`f \notin p`, indexing the basic open sets $`D(f)` containing {lean}`p`. They are preordered by
+reverse inclusion, so that $`f \le g` when $`D(g) \subseteq D(f)`; this preorder is directed, with
+$`fg` above $`f` and $`g`. -/
 structure BasicNeighbourhood (p : carrier A) : Type u where
-  /-- The element `f` defining the basic open set `D(f)`. -/
+  /-- The element $`f` defining the basic open set $`D(f)`. -/
   elem : A
   notMem : elem ∉ (p : PrimeSpectrum A).asIdeal
 
@@ -82,7 +87,8 @@ instance : Preorder (BasicNeighbourhood p) :=
 theorem le_def {f g : BasicNeighbourhood p} : f ≤ g ↔ basicOpen g.elem ≤ basicOpen f.elem :=
   Iff.rfl
 
-/-- The product `fg` of two basic neighbourhoods `f` and `g` of `p`, with `D(fg) = D(f) ∩ D(g)`. -/
+/-- The product $`fg` of two basic neighbourhoods $`f` and $`g` of {lean}`p`, with
+$`D(fg) = D(f) \cap D(g)`. -/
 instance : Mul (BasicNeighbourhood p) :=
   ⟨fun f g ↦ ⟨f.elem * g.elem, (p : PrimeSpectrum A).isPrime.mul_notMem f.notMem g.notMem⟩⟩
 
@@ -99,7 +105,7 @@ theorem le_mul_left (f g : BasicNeighbourhood p) : g ≤ f * g := by
 instance : IsDirectedOrder (BasicNeighbourhood p) :=
   ⟨fun f g ↦ ⟨f * g, le_mul_right f g, le_mul_left f g⟩⟩
 
-/-- The least basic neighbourhood of `p` is `D(1)`, the whole formal spectrum. -/
+/-- The least basic neighbourhood of {lean}`p` is $`D(1)`, the whole formal spectrum. -/
 instance : OrderBot (BasicNeighbourhood p) where
   bot := ⟨1, (p : PrimeSpectrum A).asIdeal.one_notMem⟩
   bot_le f := by
@@ -113,8 +119,8 @@ theorem elem_bot : (⊥ : BasicNeighbourhood p).elem = 1 :=
 instance : Nonempty (BasicNeighbourhood p) :=
   ⟨⊥⟩
 
-/-- For an ideal of definition `I`, `f ≤ g` holds exactly when `g` lies in the radical of
-`f A + I`, the condition for the restriction map `A_{f} → A_{g}`. -/
+/-- For an ideal of definition {lean}`I`, $`f \le g` holds exactly when {lean}`g` lies in the
+radical of $`fA + I`, the condition for the restriction map $`A_f \to A_g`. -/
 theorem le_iff_mem_radical {I : Ideal A} (hI : IsAdic I) {f g : BasicNeighbourhood p} :
     f ≤ g ↔ g.elem ∈ (Ideal.span {f.elem} ⊔ I).radical :=
   basicOpen_le_basicOpen_iff hI
@@ -126,12 +132,13 @@ end BasicNeighbourhood
 variable {A : Type u} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsAdicRing A]
   (p : carrier A)
 
-/-- The diagram of completed localisations `A_{f}` over the basic open neighbourhoods `D(f)` of a
-point `p` of `Spf A`, with the restriction maps `A_{f} → A_{g}` for `D(g) ⊆ D(f)`. Its colimit is
-the algebraic model of the stalk of `Spf A` at `p`.
+/-- The diagram of completed localisations $`A_f` over the basic open neighbourhoods $`D(f)` of a
+point {lean}`p` of $`\operatorname{Spf}(A)`, with the restriction maps $`A_f \to A_g` for
+$`D(g) \subseteq D(f)`. Its colimit is the algebraic model of the stalk of $`\operatorname{Spf}(A)`
+at {lean}`p`.
 
-The body is exposed so that the objects of the diagram are definitionally the rings `A_{f}`, which
-lets elements of `A_{f}` be fed to the colimit inclusions. -/
+The body is exposed so that the objects of the diagram are definitionally the rings $`A_f`, which
+lets elements of $`A_f` be fed to the colimit inclusions. -/
 @[expose] noncomputable def completedNeighbourhoodDiagram :
     BasicNeighbourhood p ⥤ CommRingCat.{u} where
   obj f := CommRingCat.of (CompletedAway A f.elem)
@@ -156,18 +163,18 @@ theorem completedNeighbourhoodDiagram_map_apply {f g : BasicNeighbourhood p} (h 
       ((BasicNeighbourhood.le_iff_mem_radical (IsAdicRing.ideal_spec A).2.1).mp h.le) x :=
   (rfl)
 
-/-- The transition maps of the diagram of completed localisations are `A`-algebra maps. -/
+/-- The transition maps of the diagram of completed localisations are {lean}`A`-algebra maps. -/
 theorem completedNeighbourhoodDiagram_map_algebraMap {f g : BasicNeighbourhood p} (h : f ⟶ g)
     (a : A) :
     (completedNeighbourhoodDiagram p).map h (algebraMap A (CompletedAway A f.elem) a) =
       algebraMap A (CompletedAway A g.elem) a :=
   (completedNeighbourhoodDiagram_map_apply p h _).trans ((CompletedAway.restrict _).commutes a)
 
-/-! ### The value at `p` -/
+/-! ### The value at $`p` -/
 
 section Residue
 
-/-- The map `A → A ⧸ p → Frac(A ⧸ p)`. -/
+/-- The map $`A \to A / p \to \operatorname{Frac}(A / p)`. -/
 private noncomputable def toResidue :
     A →+* FractionRing (A ⧸ (p : PrimeSpectrum A).asIdeal) :=
   (algebraMap (A ⧸ (p : PrimeSpectrum A).asIdeal) _).comp (Ideal.Quotient.mk _)
@@ -182,8 +189,8 @@ private theorem toResidue_eq_zero_iff {a : A} :
     toResidue p a = 0 ↔ a ∈ (p : PrimeSpectrum A).asIdeal := by
   rw [toResidue_apply, IsFractionRing.to_map_eq_zero_iff, Ideal.Quotient.eq_zero_iff_mem]
 
-/-- The discrete uniform structure on `Frac(A ⧸ p)`, used to extend maps out of `A` to the
-completed localisations. -/
+/-- The discrete uniform structure on $`\operatorname{Frac}(A / p)`, used to extend maps out of
+{lean}`A` to the completed localisations. -/
 private noncomputable abbrev residueUniformSpace :
     UniformSpace (FractionRing (A ⧸ (p : PrimeSpectrum A).asIdeal)) :=
   ⊥
@@ -191,7 +198,8 @@ private noncomputable abbrev residueUniformSpace :
 attribute [local instance] residueUniformSpace
 
 omit [IsAdicRing A] in
-/-- Since `p` is open, the map `A → Frac(A ⧸ p)` is continuous for the discrete topology. -/
+/-- Since {lean}`p` is open, the map $`A \to \operatorname{Frac}(A / p)` is continuous for the
+discrete topology. -/
 private theorem continuous_toResidue : Continuous (toResidue p) := by
   refine continuous_of_continuousAt_zero (toResidue p).toAddMonoidHom ?_
   rw [ContinuousAt, map_zero, nhds_discrete (FractionRing (A ⧸ (p : PrimeSpectrum A).asIdeal)),
@@ -203,8 +211,8 @@ omit [IsTopologicalRing A] [IsAdicRing A] in
 private theorem isUnit_toResidue (f : BasicNeighbourhood p) : IsUnit (toResidue p f.elem) :=
   Ne.isUnit fun h ↦ f.notMem ((toResidue_eq_zero_iff p).mp h)
 
-/-- The value at `p` of an element of `A_{f}`, for `f ∉ p`: the continuous extension of
-`A → Frac(A ⧸ p)`, for the discrete topology on `Frac(A ⧸ p)`. -/
+/-- The value at {lean}`p` of an element of $`A_f`, for $`f \notin p`: the continuous extension of
+$`A \to \operatorname{Frac}(A / p)`, for the discrete topology on $`\operatorname{Frac}(A / p)`. -/
 private noncomputable def residueAway (f : BasicNeighbourhood p) :
     CompletedAway A f.elem →+* FractionRing (A ⧸ (p : PrimeSpectrum A).asIdeal) :=
   CompletedAway.lift (toResidue p) (continuous_toResidue p) (isUnit_toResidue p f)
@@ -223,7 +231,7 @@ private theorem residueAway_restrict {f g : BasicNeighbourhood p}
     (CompletedAway.continuous_lift _ _ _) (RingHom.ext fun a ↦ ?_)) x)
   simp [residueAway_algebraMap]
 
-/-- The values at `p` vanish on the ideal of definition. -/
+/-- The values at {lean}`p` vanish on the ideal of definition. -/
 private theorem residueAway_eq_zero_of_mem (f : BasicNeighbourhood p) {x : CompletedAway A f.elem}
     (hx : x ∈ (IsAdicRing.ideal A).map (algebraMap A (CompletedAway A f.elem))) :
     residueAway p f x = 0 := by
@@ -231,8 +239,8 @@ private theorem residueAway_eq_zero_of_mem (f : BasicNeighbourhood p) {x : Compl
   rw [Ideal.mem_comap, RingHom.mem_ker, residueAway_algebraMap, toResidue_eq_zero_iff]
   exact (mem_carrier_iff_le (IsAdicRing.ideal_spec A).2.1).mp p.property ha
 
-/-- An element of `A_{f}` with nonzero value at `p` becomes a unit in `A_{g}` for some basic
-neighbourhood `D(g) ⊆ D(f)` of `p`. -/
+/-- An element of $`A_f` with nonzero value at {lean}`p` becomes a unit in $`A_g` for some basic
+neighbourhood $`D(g) \subseteq D(f)` of {lean}`p`. -/
 private theorem exists_isUnit_restrict {f : BasicNeighbourhood p} {x : CompletedAway A f.elem}
     (hx : residueAway p f x ≠ 0) :
     ∃ (g : BasicNeighbourhood p) (h : f ≤ g), IsUnit (CompletedAway.restrict
@@ -275,7 +283,7 @@ private theorem exists_isUnit_restrict {f : BasicNeighbourhood p} {x : Completed
   convert v.isUnit.mul this using 1
   rw [mul_add, mul_one, mul_comm, mul_assoc, v.inv_mul, mul_one, add_comm]
 
-/-- The cocone of values at `p` on the diagram of completed localisations. -/
+/-- The cocone of values at {lean}`p` on the diagram of completed localisations. -/
 private noncomputable def residueCocone : Cocone (completedNeighbourhoodDiagram p) where
   pt := CommRingCat.of (FractionRing (A ⧸ (p : PrimeSpectrum A).asIdeal))
   ι.app f := CommRingCat.ofHom (residueAway p f)
@@ -283,7 +291,7 @@ private noncomputable def residueCocone : Cocone (completedNeighbourhoodDiagram 
     ext x
     exact residueAway_restrict p _ x
 
-/-- The residue map of the colimit: the value at `p`. -/
+/-- The residue map of the colimit: the value at {lean}`p`. -/
 private noncomputable def residue :
     (colimit (completedNeighbourhoodDiagram p) : CommRingCat) →+*
       FractionRing (A ⧸ (p : PrimeSpectrum A).asIdeal) :=
@@ -319,8 +327,9 @@ private instance isLocalHom_residue : IsLocalHom (residue p) := by
   rw [← colimit.w_apply (completedNeighbourhoodDiagram p) (homOfLE h)]
   exact hunit.map _
 
-/-- The colimit `colim_{f ∉ p} A_{f}` of the completed localisations of `A` over the basic open
-neighbourhoods of an open prime `p` is a local ring (EGA I, Ch. 0, 7.6.17). -/
+/-- The colimit $`\operatorname{colim}_{f \notin p} A_f` of the completed localisations of {lean}`A`
+over the basic open neighbourhoods of an open prime {lean}`p` is a local ring (EGA I, Ch. 0,
+7.6.17). -/
 instance completedNeighbourhoodColimit_isLocalRing :
     IsLocalRing (colimit (completedNeighbourhoodDiagram p) : CommRingCat) :=
   (residue p).domain_isLocalRing
@@ -333,15 +342,15 @@ private theorem bijective_lift_residue :
 
 end Residue
 
-/-- The residue field of the colimit `colim_{f ∉ p} A_{f}` is the fraction field of `A ⧸ p`
-(EGA I, Ch. 0, 7.6.17). -/
+/-- The residue field of the colimit $`\operatorname{colim}_{f \notin p} A_f` is the fraction field
+of $`A / p` (EGA I, Ch. 0, 7.6.17). -/
 noncomputable def stalkResidueIso :
     IsLocalRing.ResidueField (colimit (completedNeighbourhoodDiagram p) : CommRingCat) ≃+*
       FractionRing (A ⧸ (p : PrimeSpectrum A).asIdeal) :=
   RingEquiv.ofBijective (IsLocalRing.ResidueField.lift (residue p)) (bijective_lift_residue p)
 
-/-- The residue isomorphism sends the class of `a ∈ A`, through any of the completed
-localisations `A_{f}`, to the image of `a` in `Frac(A ⧸ p)`. -/
+/-- The residue isomorphism sends the class of $`a \in A`, through any of the completed
+localisations $`A_f`, to the image of {lean}`a` in $`\operatorname{Frac}(A / p)`. -/
 @[simp]
 theorem stalkResidueIso_coeff (f : BasicNeighbourhood p) (a : A) :
     stalkResidueIso p (IsLocalRing.residue _ (colimit.ι (completedNeighbourhoodDiagram p) f

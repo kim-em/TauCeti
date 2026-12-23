@@ -16,48 +16,52 @@ import TauCeti.RingTheory.RegularLocalRing.Normal
 import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 import TauCeti.RingTheory.RegularLocalRing.Purity
 import TauCeti.RingTheory.Unramified.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Purity for regular local rings
 
-A regular local ring `A` of dimension at least two is pure: every finite étale cover of its
-punctured spectrum extends to a finite étale scheme over `Spec A`.
+A regular local ring $`A` of dimension at least two is pure: every finite étale cover of its
+punctured spectrum extends to a finite étale scheme over $`\operatorname{Spec} A`.
 
-A regular local ring is a Noetherian integrally closed domain, so purity for `A` is equivalent to
-the algebraic statement that every finite normal torsion-free `A`-algebra which is étale at every
-prime not lying over the maximal ideal is étale over `A`
-(`TauCeti.IsLocalRing.purityHolds_iff_forall_etale`). In dimension two, such an algebra is free
-over `A` by miracle flatness, and a finite free algebra over a Noetherian local ring of dimension
-at least two which is unramified away from the closed point is étale by the discriminant criterion
-(`TauCeti.Algebra.etale_of_finiteNormal_of_ringKrullDim_eq_two`).
+A regular local ring is a Noetherian integrally closed domain, so purity for $`A` is equivalent to
+the algebraic statement that every finite normal torsion-free $`A`-algebra which is étale at every
+prime not lying over the maximal ideal is étale over $`A`
+({name}`TauCeti.IsLocalRing.purityHolds_iff_forall_etale`). In dimension two, such an algebra is
+free over $`A` by miracle flatness, and a finite free algebra over a Noetherian local ring of
+dimension at least two which is unramified away from the closed point is étale by the discriminant
+criterion ({name}`TauCeti.Algebra.etale_of_finiteNormal_of_ringKrullDim_eq_two`).
 
-In dimension `d ≥ 3` the proof is by induction on `d`. For `f ∈ 𝔪 \ 𝔪²` the quotient `A ⧸ (f)`
-is regular of dimension `d - 1 ≥ 2`, so purity holds for it by induction, while `A` has depth
-`d ≥ 3` and `f` is `A`-regular. The local Lefschetz extension theorem
-(`TauCeti.IsLocalRing.purityHolds_of_purityHolds_quotient_span_singleton`) then gives purity for
-`A`.
+In dimension $`d \ge 3` the proof is by induction on $`d`. For
+$`f \in \mathfrak{m} \setminus \mathfrak{m}^2` the quotient $`A / (f)` is regular of dimension
+$`d - 1 \ge 2`, so purity holds for it by induction, while $`A` has depth $`d \ge 3` and $`f` is
+$`A`-regular. The local Lefschetz extension theorem
+({name}`TauCeti.IsLocalRing.purityHolds_of_purityHolds_quotient_span_singleton`) then gives purity
+for $`A`.
 
-The algebraic form follows: a finite torsion-free `A`-algebra `B` whose localizations at maximal
+The algebraic form follows: a finite torsion-free $`A`-algebra $`B` whose localizations at maximal
 ideals are normal domains, and which is unramified at every prime not lying over the maximal ideal,
-is étale over `A`. At such a prime `𝔮`, the heights of `𝔮` and of the prime below it agree by going
-down, so `B` is étale over `A` at `𝔮` (`Algebra.IsEtaleAt.of_isUnramifiedAt_of_hasGoingDown`), and
-purity for `A` in its algebraic form (`TauCeti.Algebra.etale_of_finiteNormal_of_purityHolds`)
-applies.
+is étale over $`A`. At such a prime $`\mathfrak{q}`, the heights of $`\mathfrak{q}` and of the prime
+below it agree by going down, so $`B` is étale over $`A` at $`\mathfrak{q}`
+({name}`Algebra.IsEtaleAt.of_isUnramifiedAt_of_hasGoingDown`), and purity for $`A` in its algebraic
+form ({name}`TauCeti.Algebra.etale_of_finiteNormal_of_purityHolds`) applies.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.purityHolds_of_ringKrullDim_eq_two`: purity holds for a regular local ring
-  of dimension two.
-* `TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing`: purity holds for every regular local
-  ring of dimension at least two.
-* `TauCeti.Algebra.etale_of_finiteNormal_of_isRegularLocalRing`: over a regular local ring of
-  dimension at least two, a finite torsion-free algebra with normal localizations, unramified at
+* {forward}`TauCeti.IsLocalRing.purityHolds_of_ringKrullDim_eq_two`: purity holds for a regular
+  local ring of dimension two.
+* {forward}`TauCeti.IsLocalRing.purityHolds_of_isRegularLocalRing`: purity holds for every regular
+  local ring of dimension at least two.
+* {forward}`TauCeti.Algebra.etale_of_finiteNormal_of_isRegularLocalRing`: over a regular local ring
+  of dimension at least two, a finite torsion-free algebra with normal localizations, unramified at
   every prime not lying over the maximal ideal, is étale.
 
 ## References
 
 * [The Stacks Project, Lemma 58.21.3](https://stacks.math.columbia.edu/tag/0BMA), parts (1) and
-  (2); part (2) needs `B` torsion free over `A`.
+  (2); part (2) needs $`B` torsion free over $`A`.
 * A. Grothendieck, *Cohomologie locale des faisceaux cohérents et théorèmes de Lefschetz locaux et
   globaux* (SGA 2), Exposé X, Théorème 3.4.
 -/
@@ -72,9 +76,9 @@ namespace TauCeti.IsLocalRing
 
 variable {A : Type u} [CommRing A] [IsRegularLocalRing A]
 
-/-- **Purity for a two-dimensional regular local ring.** If `A` is a regular local ring of
-dimension two, every finite étale cover of the punctured spectrum of `A` extends to a finite étale
-scheme over `Spec A`. -/
+/-- *Purity for a two-dimensional regular local ring.* If {lean}`A` is a regular local ring of
+dimension two, every finite étale cover of the punctured spectrum of {lean}`A` extends to a finite
+étale scheme over $`\operatorname{Spec} A`. -/
 @[stacks 0BMA "(1) in dimension two"]
 theorem purityHolds_of_ringKrullDim_eq_two (hdim : ringKrullDim A = 2) : PurityHolds A := by
   refine (purityHolds_iff_forall_etale hdim.ge).mpr fun B ↦ ?_
@@ -83,7 +87,7 @@ theorem purityHolds_of_ringKrullDim_eq_two (hdim : ringKrullDim A = 2) : PurityH
     fun q _ hq ↦ have := het q hq; inferInstance
 
 /-- The inductive step of purity for regular local rings: if purity holds for regular local rings
-of dimension `n + 2`, it holds for those of dimension `n + 3`. -/
+of dimension $`n + 2`, it holds for those of dimension $`n + 3`. -/
 private lemma purityHolds_of_ringKrullDim_eq_add_three {n : ℕ}
     (ih : ∀ (B : Type u) [CommRing B] [IsRegularLocalRing B],
       ringKrullDim B = (n + 2 : ℕ) → PurityHolds B)
@@ -110,9 +114,9 @@ private lemma purityHolds_of_ringKrullDim_eq_add_three {n : ℕ}
   exact purityHolds_of_purityHolds_quotient_span_singleton hf
     (le_trans (by norm_cast; omega) hdepth) (ih _ hAf)
 
-/-- **Purity for regular local rings.** If `A` is a regular local ring of dimension at least two,
-every finite étale cover of the punctured spectrum of `A` extends to a finite étale scheme over
-`Spec A`. -/
+/-- *Purity for regular local rings.* If {lean}`A` is a regular local ring of dimension at least
+two, every finite étale cover of the punctured spectrum of {lean}`A` extends to a finite étale
+scheme over $`\operatorname{Spec} A`. -/
 @[stacks 0BMA "(1)"]
 theorem purityHolds_of_isRegularLocalRing (hdim : 2 ≤ ringKrullDim A) : PurityHolds A := by
   obtain ⟨d, hd⟩ : ∃ d : ℕ, ringKrullDim A = d :=
@@ -131,15 +135,17 @@ namespace TauCeti.Algebra
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] [IsRegularLocalRing A]
   [Module.Finite A B] [Module.IsTorsionFree A B]
 
-/-- **Purity for regular local rings**, algebraic form. Let `A` be a regular local ring of
-dimension at least two and `B` a finite torsion-free `A`-algebra whose localizations at maximal
-ideals are normal domains. If `B` is unramified over `A` at every prime not lying over the maximal
-ideal, then `B` is étale over `A`.
+/-- *Purity for regular local rings*, algebraic form. Let {lean}`A` be a regular local ring of
+dimension at least two and {lean}`B` a finite torsion-free {lean}`A`-algebra whose localizations at
+maximal ideals are normal domains. If {lean}`B` is unramified over {lean}`A` at every prime not
+lying over the maximal ideal, then {lean}`B` is étale over {lean}`A`.
 
-Torsion freeness cannot be dropped: `A × κ(A)` satisfies the other hypotheses and is not étale
-(`TauCeti.IsLocalRing.not_etale_prod_residueField`). Nor can the bound on the dimension be lowered:
-for `p` odd, `ℤ_(p)[√p]` is unramified over `ℤ_(p)` at its zero ideal, the only prime not lying
-over the maximal ideal, but it is not étale over `ℤ_(p)`. -/
+Torsion freeness cannot be dropped: $`A \times \kappa(A)` satisfies the other hypotheses and is not
+étale
+({name (scope := "TauCeti.RingTheory.Etale.ProdResidueField")}`TauCeti.IsLocalRing.not_etale_prod_residueField`).
+Nor can the bound on the dimension be lowered: for $`p` odd, $`\mathbb{Z}_p[\sqrt{p}]` is unramified
+over $`\mathbb{Z}_p` at its zero ideal, the only prime not lying over the maximal ideal, but it is
+not étale over $`\mathbb{Z}_p`. -/
 @[stacks 0BMA "(2), with B torsion free over A"]
 theorem etale_of_finiteNormal_of_isRegularLocalRing (hdim : 2 ≤ ringKrullDim A)
     (hnormal : ∀ (𝔮 : Ideal B) [𝔮.IsMaximal],

@@ -13,6 +13,9 @@ import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import Mathlib.Topology.Connected.CardComponents
 import TauCeti.AlgebraicGeometry.Geometrically.Irreducible
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric connectedness: affine products, rational points and surjective descent
@@ -22,37 +25,40 @@ connected when the spectra of both factors are geometrically connected and unive
 the base, as they always are over a field. The tensor product spectrum is identified with the
 fibre product of the two spectra over the base.
 
-It also proves that a connected scheme `X` over a field `k` with a `k`-rational point, that is, a
+It also proves that a connected scheme $`X` over a field $`k` with a $`k`-rational point, that is, a
 section of its structure morphism, is geometrically connected. The rational point is needed: for a
-separable quadratic extension `L` of `k`, the connected scheme `Spec L` becomes two points over
-`L`. Smooth connected schemes with a rational point are therefore geometrically integral
-(`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section`).
+separable quadratic extension $`L` of $`k`, the connected scheme $`\operatorname{Spec} L` becomes
+two points over $`L`. Smooth connected schemes with a rational point are therefore geometrically
+integral
+({name (scope := "TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral")}`TauCeti.AlgebraicGeometry.Smooth.geometricallyIntegral_of_section`).
 
-Finally, it proves that geometric connectedness descends along surjective morphisms: if `f ≫ g`
-is geometrically connected and `f` is surjective, then `g` is geometrically connected. In
-particular a retract over `S` of a geometrically connected scheme over `S` is geometrically
+Finally, it proves that geometric connectedness descends along surjective morphisms: if $`f \gg g`
+is geometrically connected and $`f` is surjective, then $`g` is geometrically connected. In
+particular a retract over $`S` of a geometrically connected scheme over $`S` is geometrically
 connected.
 
 ## Implementation notes
 
-The proof first base changes to the algebraic closure `Ω` of `k`. The projection `X_Ω ⟶ X` is
-open and, being integral, closed, and its fibre over the rational point is a single point, so
-`X_Ω` has a single connected component by Mathlib's
-`IsOpenMap.enatCard_connectedComponents_le_encard_preimage_singleton`. A field `K` over `k` embeds
-together with `Ω` into a common field `M`. Since `Ω` is algebraically closed, `Spec M ⟶ Spec Ω` is
-geometrically connected, so `X_M` is connected, and it surjects onto `X_K`.
+The proof first base changes to the algebraic closure $`\Omega` of $`k`. The projection
+$`X_{\Omega} \longrightarrow X` is open and, being integral, closed, and its fibre over the rational
+point is a single point, so $`X_{\Omega}` has a single connected component by Mathlib's
+{name}`IsOpenMap.enatCard_connectedComponents_le_encard_preimage_singleton`. A field $`K` over $`k`
+embeds together with $`\Omega` into a common field $`M`. Since $`\Omega` is algebraically closed,
+$`\operatorname{Spec} M \longrightarrow \operatorname{Spec} \Omega` is geometrically connected, so
+$`X_M` is connected, and it surjects onto $`X_K`.
 
 ## Main declarations
 
-* `TauCeti.geometricallyConnected_respectsIso`: geometric connectedness of morphisms of schemes
-  respects isomorphisms.
-* `TauCeti.geometricallyConnected_tensorProduct`: the tensor product of two commutative algebras
-  with geometrically connected, universally open spectra is geometrically connected.
-* `TauCeti.geometricallyConnected_of_section`: a connected scheme over a field with a rational
-  point is geometrically connected.
-* `AlgebraicGeometry.GeometricallyConnected.of_comp_surjective`: if `f ≫ g` is geometrically
-  connected and `f` is surjective, then `g` is geometrically connected. In particular a retract of
-  a geometrically connected scheme over `S` is geometrically connected over `S`.
+* {forward}`TauCeti.geometricallyConnected_respectsIso`: geometric connectedness of morphisms of
+  schemes respects isomorphisms.
+* {forward}`TauCeti.geometricallyConnected_tensorProduct`: the tensor product of two commutative
+  algebras with geometrically connected, universally open spectra is geometrically connected.
+* {forward}`TauCeti.geometricallyConnected_of_section`: a connected scheme over a field with a
+  rational point is geometrically connected.
+* {forward}`AlgebraicGeometry.GeometricallyConnected.of_comp_surjective`: if $`f \gg g` is
+  geometrically connected and $`f` is surjective, then $`g` is geometrically connected. In
+  particular a retract of a geometrically connected scheme over $`S` is geometrically connected over
+  $`S`.
 
 ## References
 
@@ -79,9 +85,9 @@ section TensorProduct
 
 variable {k : Type u} [CommRing k]
 
-/-- The spectrum of a tensor product of commutative `k`-algebras is geometrically connected over
-`k` when the spectra of both factors are geometrically connected and universally open over `k`.
-Universal openness is automatic when `k` is a field. -/
+/-- The spectrum of a tensor product of commutative {lean}`k`-algebras is geometrically connected
+over {lean}`k` when the spectra of both factors are geometrically connected and universally open
+over {lean}`k`. Universal openness is automatic when {lean}`k` is a field. -/
 theorem geometricallyConnected_tensorProduct
     (S T : Type u) [CommRing S] [CommRing T] [Algebra k S] [Algebra k T]
     [UniversallyOpen (Spec.map (CommRingCat.ofHom (algebraMap k S)))]
@@ -101,8 +107,8 @@ section RationalPoint
 variable {k : Type u} [Field k] {X : Scheme.{u}} {f : X ⟶ Spec (.of k)} [ConnectedSpace X]
   {s : Spec (.of k) ⟶ X}
 
-/-- A connected scheme over a field `k` with a rational point stays connected after base change
-to an algebraic field extension of `k`. -/
+/-- A connected scheme over a field {lean}`k` with a rational point stays connected after base
+change to an algebraic field extension of {lean}`k`. -/
 private theorem connectedSpace_pullback_of_isIntegralHom (hs : s ≫ f = 𝟙 _) {L : Type u}
     [Field L] (g : Spec (.of L) ⟶ Spec (.of k)) [IsIntegralHom g] :
     ConnectedSpace (pullback f g : Scheme.{u}) := by
@@ -124,9 +130,10 @@ private theorem connectedSpace_pullback_of_isIntegralHom (hs : s ≫ f = 𝟙 _)
     preconnectedSpace_iff_subsingleton_connectedComponents.mpr this
   exact ⟨inferInstance⟩
 
-/-- **A connected scheme with a rational point is geometrically connected.** If `X` is a
-connected scheme over a field `k` and the structure morphism `f : X ⟶ Spec k` has a section `s`,
-then `X ×_k Spec K` is connected for every field `K` over `k`. -/
+/-- *A connected scheme with a rational point is geometrically connected.* If {lean}`X` is a
+connected scheme over a field {lean}`k` and the structure morphism
+$`f : X \longrightarrow \operatorname{Spec} k` has a section {lean}`s`, then
+$`X \times_k \operatorname{Spec} K` is connected for every field $`K` over {lean}`k`. -/
 theorem geometricallyConnected_of_section (hs : s ≫ f = 𝟙 _) : GeometricallyConnected f := by
   refine ⟨geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ x ↦ ?_⟩
   let ι : Spec (.of (AlgebraicClosure k)) ⟶ Spec (.of k) :=
@@ -157,10 +164,10 @@ end TauCeti
 
 namespace AlgebraicGeometry
 
-/-- **Geometric connectedness descends along surjections.** If `f ≫ g` is geometrically connected
-and `f` is surjective, then `g` is geometrically connected: every geometric fibre of `g` is the
-image of the corresponding connected fibre of `f ≫ g` under the base change of `f`, which is
-again surjective. -/
+/-- *Geometric connectedness descends along surjections.* If $`f \gg g` is geometrically connected
+and {lean}`f` is surjective, then {lean}`g` is geometrically connected: every geometric fibre of
+{lean}`g` is the image of the corresponding connected fibre of $`f \gg g` under the base change of
+{lean}`f`, which is again surjective. -/
 theorem GeometricallyConnected.of_comp_surjective {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
     [GeometricallyConnected (f ≫ g)] [Surjective f] : GeometricallyConnected g := by
   refine ⟨geometrically_iff_of_isClosedUnderIsomorphisms.mpr fun K _ y ↦ ?_⟩

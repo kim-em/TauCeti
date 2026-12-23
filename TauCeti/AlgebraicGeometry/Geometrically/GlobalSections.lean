@@ -14,6 +14,8 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.Flat.FaithfullyFlat.Descent
 import TauCeti.RingTheory.Idempotents.Connected.Algebraic
 
+set_option doc.verso true
+
 /-!
 # Constant global functions without a rational point
 
@@ -29,22 +31,24 @@ Over an algebraically closed field, reducedness and connectedness suffice: the i
 of global functions is a field because it has no nontrivial idempotents. Flat base change and
 faithfully flat descent give the result over an arbitrary field.
 
-The canonical map from the ground field to global sections is bijective. This is the
-normalization needed for the formula `χ(𝒪_X) = 1 - g` on proper geometrically reduced and
+The canonical map from the ground field to global sections is bijective. This is the normalization
+needed for the formula $`\chi(\mathcal{O}_X) = 1 - g` on proper geometrically reduced and
 geometrically connected curves, and for the universal structure-sheaf pushforward equality.
 
-Mathlib's `isIntegral_appTop_of_universallyClosed` gives integrality of global functions.
-The exact constant-field condition is available as
-`isIntegrallyClosedIn_functionField_of_geometricallyIntegral`.
+Mathlib's
+{name (full := AlgebraicGeometry.isIntegral_appTop_of_universallyClosed)}`isIntegral_appTop_of_universallyClosed`
+gives integrality of global functions. The exact constant-field condition is available as
+{name (full := TauCeti.AlgebraicGeometry.isIntegrallyClosedIn_functionField_of_geometricallyIntegral)}`isIntegrallyClosedIn_functionField_of_geometricallyIntegral`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter III, Section 5.
-* The Stacks Project, Section 33.9, *Geometrically integral schemes* (global functions of
+* R. Hartshorne, _Algebraic Geometry_, Chapter III, Section 5.
+* The Stacks Project, Section 33.9, _Geometrically integral schemes_ (global functions of
   proper geometrically reduced and geometrically connected schemes).
 
-The descent uses `mono_pushoutSection_of_isCompact_of_flat_right` and
-`RingHom.FaithfullyFlat.codescendsAlong_bijective`.
+The descent uses
+{name (full := AlgebraicGeometry.mono_pushoutSection_of_isCompact_of_flat_right)}`mono_pushoutSection_of_isCompact_of_flat_right`
+and {name}`RingHom.FaithfullyFlat.codescendsAlong_bijective`.
 -/
 
 public section
@@ -138,8 +142,8 @@ theorem isField_globalSections_of_isReduced_of_connectedSpace
     ⟨Modules.isIntegral_baseRingToGlobalSections X k⟩
   exact TauCeti.isField_of_isAlgebraic_of_isReduced_of_connectedSpace k Γ(X, ⊤)
 
-/-- Over an algebraically closed field `k`, a reduced connected universally closed scheme has
-only constant global functions: the map `k → Γ(X, 𝒪_X)` is bijective. -/
+/-- Over an algebraically closed field {lean}`k`, a reduced connected universally closed scheme has
+only constant global functions: the map $`k \to \Gamma(X, \mathcal{O}_X)` is bijective. -/
 theorem bijective_baseRingToGlobalSections_of_isAlgClosed_of_isReduced_of_connectedSpace
     [IsAlgClosed k] [IsReduced X] [ConnectedSpace X] :
     Function.Bijective (Modules.baseRingToGlobalSections k X) := by

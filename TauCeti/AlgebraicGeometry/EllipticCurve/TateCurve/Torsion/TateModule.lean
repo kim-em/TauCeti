@@ -8,14 +8,16 @@ module
 public import TauCeti.AlgebraicGeometry.EllipticCurve.TateCurve.Torsion.Galois
 public import TauCeti.RingTheory.RootsOfUnity.PadicTateTwist
 
+set_option doc.verso true
+
 /-!
 # The cyclotomic submodule of a Tate curve
 
-Tate uniformization embeds the Tate twist `ℤ_ℓ(1)` in the Tate module of a Tate curve.
-Its image consists exactly of the compatible torsion points with zero exponent at every
-finite level. The embedding intertwines the Galois actions, and every Galois displacement
-lies in its image: the action on the quotient is trivial. When the coefficient extension
-contains all `ℓ`-power roots of unity, the image has rank one.
+Tate uniformization embeds the Tate twist $`\mathbb{Z}_{\mathcal{l}}(1)` in the Tate module of a
+Tate curve. Its image consists exactly of the compatible torsion points with zero exponent at every
+finite level. The embedding intertwines the Galois actions, and every Galois displacement lies in
+its image: the action on the quotient is trivial. When the coefficient extension contains all
+$`\mathcal{l}`-power roots of unity, the image has rank one.
 
 These statements describe the cyclotomic part of the Tate representation without choosing
 a compatible system of roots of the Tate parameter. They are the filtration used to compute
@@ -24,7 +26,7 @@ hypothesis is imposed on the complete normed extension.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3 and V.6.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3 and V.6.
 -/
 
 public noncomputable section
@@ -101,7 +103,7 @@ theorem mem_range_tateCyclotomicMap_iff
     exact ⟨(PadicTateTwist.levelAddEquivRootsOfUnity n).symm ζ,
       (levelMap_tateUnitHom L q hq ℓ n ζ).trans hζ⟩
 
-/-- With all `ℓ`-power roots of unity present, the cyclotomic submodule has rank one. -/
+/-- With all {lean}`ℓ`-power roots of unity present, the cyclotomic submodule has rank one. -/
 theorem finrank_range_tateCyclotomicMap [∀ n, HasEnoughRootsOfUnity L (ℓ ^ n)] :
     Module.finrank ℤ_[ℓ] (LinearMap.range (tateCyclotomicMap L q hq ℓ)) = 1 := by
   rw [LinearMap.finrank_range_of_inj (tateCyclotomicMap_injective L q hq ℓ),

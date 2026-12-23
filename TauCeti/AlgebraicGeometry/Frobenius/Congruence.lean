@@ -12,44 +12,49 @@ import Mathlib.Algebra.CharP.Algebra
 import TauCeti.AlgebraicGeometry.Frobenius.Iterate
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 
+set_option doc.verso true
+
 /-!
 # Frobenius congruence relations for separated morphisms of schemes
 
-A *Frobenius congruence relation* modulo `𝔴 ⊆ R` between morphisms `u : I → (W ⟶ Y)` over
-`Spec R`, with weights `m : I → ℤ` and exponents `a : I → ℕ`, says that for every field `k` of
-characteristic `p` and point `x : Spec k ⟶ W` annihilating `𝔴`, the formal sum
-`∑ i, m i • [Spec (Frob^{a i}) ≫ x ≫ u i]` vanishes
-(`TauCeti.AlgebraicGeometry.FrobeniusCongruence`).
+A _Frobenius congruence relation_ modulo $`\mathfrak{w} \subseteq R` between morphisms
+$`u \colon I \to (W \to Y)` over $`\operatorname{Spec} R`, with weights $`m \colon I \to \mathbb{Z}`
+and exponents $`a \colon I \to \mathbb{N}`, says that for every field $`k` of characteristic $`p`
+and point $`x \colon \operatorname{Spec} k \to W` annihilating $`\mathfrak{w}`, the formal sum
+$`\sum_i m_i \cdot [u_i \circ x \circ \operatorname{Spec}(\mathrm{Frob}^{a_i})]` vanishes
+({forward}`TauCeti.AlgebraicGeometry.FrobeniusCongruence`).
 
-When `Y ⟶ Spec R` is separated, this field-level relation propagates to every prime quotient
-`T ⧸ 𝔭` of characteristic `p` containing the image of `𝔴`
-(`FrobeniusCongruence.fiberCancels_quotient`), via dominance of `Spec κ(𝔭) ⟶ Spec (T ⧸ 𝔭)` and
-`ext_of_isDominant_of_isSeparated`, and then pulls back to any characteristic-`p` ring `D` along a
-map annihilating `𝔭` (`FrobeniusCongruence.fiberCancels_of_eq_zero`).
+When $`Y \to \operatorname{Spec} R` is separated, this field-level relation propagates to every
+prime quotient $`T / \mathfrak{p}` of characteristic $`p` containing the image of $`\mathfrak{w}`
+({forward}`TauCeti.AlgebraicGeometry.FrobeniusCongruence.fiberCancels_quotient`), via dominance of
+$`\operatorname{Spec} \kappa(\mathfrak{p}) \to \operatorname{Spec}(T / \mathfrak{p})` and
+{name (full := AlgebraicGeometry.ext_of_isDominant_of_isSeparated)}`ext_of_isDominant_of_isSeparated`,
+and then pulls back to any characteristic-$`p` ring $`D` along a map annihilating $`\mathfrak{p}`
+({forward}`TauCeti.AlgebraicGeometry.FrobeniusCongruence.fiberCancels_of_eq_zero`).
 
 ## Main definitions and results
 
-* `TauCeti.AlgebraicGeometry.FrobeniusCongruence`,
-  `TauCeti.AlgebraicGeometry.frobeniusCongruence_def`,
-  `TauCeti.AlgebraicGeometry.FrobeniusCongruence.mono_set`,
-  `TauCeti.AlgebraicGeometry.frobeniusCongruence_span_iff`,
-  `TauCeti.AlgebraicGeometry.FrobeniusCongruence.postcomp`,
-  `TauCeti.AlgebraicGeometry.FrobeniusCongruence.precomp`: Frobenius congruence relations
-  modulo `𝔴 ⊆ R`, their defining equivalence, modulus monotonicity/ideal-span equivalence, and
-  functoriality in `W` and `Y`.
-* `TauCeti.AlgebraicGeometry.FrobeniusCongruence.fiberCancels_quotient`,
-  `TauCeti.AlgebraicGeometry.FrobeniusCongruence.fiberCancels_of_eq_zero`: propagation to prime
-  quotients `T ⧸ 𝔭` and pullback to characteristic-`p` rings `D` for separated `Y ⟶ Spec R`.
+* {forward}`TauCeti.AlgebraicGeometry.FrobeniusCongruence`,
+  {forward}`TauCeti.AlgebraicGeometry.frobeniusCongruence_def`,
+  {forward}`TauCeti.AlgebraicGeometry.FrobeniusCongruence.mono_set`,
+  {forward}`TauCeti.AlgebraicGeometry.frobeniusCongruence_span_iff`,
+  {forward}`TauCeti.AlgebraicGeometry.FrobeniusCongruence.postcomp`,
+  {forward}`TauCeti.AlgebraicGeometry.FrobeniusCongruence.precomp`: Frobenius congruence relations
+  modulo $`\mathfrak{w} \subseteq R`, their defining equivalence, modulus monotonicity/ideal-span
+  equivalence, and functoriality in $`W` and $`Y`.
+* {forward}`TauCeti.AlgebraicGeometry.FrobeniusCongruence.fiberCancels_quotient`,
+  {forward}`TauCeti.AlgebraicGeometry.FrobeniusCongruence.fiberCancels_of_eq_zero`: propagation to
+  prime quotients $`T / \mathfrak{p}` and pullback to characteristic-$`p` rings $`D` for separated
+  $`Y \to \operatorname{Spec} R`.
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, files
-  `src/Lib/Cohomology/Etale/Basic.lean` (`New.Variety.CongruenceRelation`) and
-  `src/Lib/PadicComparison/CrystallineFrobenius.lean`
-  (`New.Variety.cancels_quotient_of_congruenceRelation`,
-  `New.Variety.cancels_frobPow_comp_of_spec_map_comp_eq`); Apache 2.0,
-  Copyright 2026 Anthropic, PBC. Generalized here from proper morphisms in `Type 0` to separated
-  morphisms in an arbitrary universe.
+* ShortProof: grh-lean, https://github.com/lsernau/grh-lean, files
+  src/Lib/Cohomology/Etale/Basic.lean (the source's definition of congruence relations) and
+  src/Lib/PadicComparison/CrystallineFrobenius.lean (the source's lemmas on cancellation in prime
+  quotients for a congruence relation and on Frobenius-power compositions agreeing after a map of
+  spectra); Apache 2.0, Copyright 2026 Anthropic, PBC. Generalized here from proper morphisms in
+  {lean}`Type 0` to separated morphisms in an arbitrary universe.
 -/
 
 public section
@@ -62,11 +67,15 @@ namespace TauCeti.AlgebraicGeometry
 
 variable {I : Type*} [Fintype I] {R : CommRingCat.{u}} {W Y : Over (Spec R)}
 
-/-- A Frobenius congruence relation modulo `𝔴 ⊆ R` between morphisms `u : I → (W ⟶ Y)` over
-`Spec R`, with integer weights `m : I → ℤ` and Frobenius exponents `a : I → ℕ`: for every field
-`k : Type u` of characteristic `p` and every point `x : Spec k ⟶ W.left` whose image in `Spec R`
-annihilates `𝔴`, the Frobenius-twisted points `Spec (Frob_k^{a i}) ≫ x ≫ (u i).left` satisfy
-`FiberCancels m` (i.e. `∑ i, m i • [Spec (Frob_k^{a i}) ≫ x ≫ (u i).left] = 0`). -/
+/-- A Frobenius congruence relation modulo $`\mathfrak{w} \subseteq R` between morphisms
+$`u : I \to (W \longrightarrow Y)` over {lean}`Spec R`, with integer weights $`m : I \to \mathbb{Z}`
+and Frobenius exponents $`a : I \to \mathbb{N}`: for every field $`k : \operatorname{Type} u` of
+characteristic {lean}`p` and every point $`x : \operatorname{Spec}(k) \longrightarrow`
+{lean}`W.left` whose image in {lean}`Spec R` annihilates {lean}`𝔴`, the Frobenius-twisted points
+$`\operatorname{Spec}(\operatorname{Frob}_k^{a(i)}) \gg x \gg u(i)_{\mathrm{left}}` satisfy
+{lean}`FiberCancels m` (i.e.
+$`\sum_i m(i) \cdot [\operatorname{Spec}(\operatorname{Frob}_k^{a(i)}) \gg x \gg u(i)_{\mathrm{left}}] = 0`).
+-/
 def FrobeniusCongruence (m : I → ℤ) (𝔴 : Set R) (p : ℕ) [Fact p.Prime] (a : I → ℕ)
     (u : I → (W ⟶ Y)) : Prop :=
   ∀ (k : Type u) [Field k] [CharP k p] (x : Spec (CommRingCat.of k) ⟶ W.left),
@@ -74,7 +83,7 @@ def FrobeniusCongruence (m : I → ℤ) (𝔴 : Set R) (p : ℕ) [Fact p.Prime] 
     FiberCancels m fun i ↦
       Spec.map (CommRingCat.ofHom (iterateFrobenius k p (a i))) ≫ x ≫ (u i).left
 
-/-- Defining characterization of `FrobeniusCongruence` in terms of field-valued points. -/
+/-- Defining characterization of {name}`FrobeniusCongruence` in terms of field-valued points. -/
 theorem frobeniusCongruence_def {m : I → ℤ} {𝔴 : Set R} {p : ℕ} [Fact p.Prime] {a : I → ℕ}
     {u : I → (W ⟶ Y)} :
     FrobeniusCongruence m 𝔴 p a u ↔
@@ -86,13 +95,13 @@ theorem frobeniusCongruence_def {m : I → ℤ} {𝔴 : Set R} {p : ℕ} [Fact p
 
 namespace FrobeniusCongruence
 
-/-- Enlarging the vanishing set `𝔴` weakens the Frobenius congruence condition. -/
+/-- Enlarging the vanishing set {lean}`𝔴` weakens the Frobenius congruence condition. -/
 theorem mono_set {m : I → ℤ} {𝔴 𝔴' : Set R} {p : ℕ} [Fact p.Prime] {a : I → ℕ}
     {u : I → (W ⟶ Y)} (h : FrobeniusCongruence m 𝔴 p a u) (h𝔴 : 𝔴 ⊆ 𝔴') :
     FrobeniusCongruence m 𝔴' p a u := fun k _ _ x hx ↦
   h k x fun r hr ↦ hx r (h𝔴 hr)
 
-/-- A Frobenius congruence modulo `Ideal.span 𝔴` is equivalent to one modulo `𝔴`. -/
+/-- A Frobenius congruence modulo {lean}`Ideal.span 𝔴` is equivalent to one modulo {lean}`𝔴`. -/
 @[simp]
 theorem _root_.TauCeti.AlgebraicGeometry.frobeniusCongruence_span_iff {m : I → ℤ} {𝔴 : Set R}
     {p : ℕ} [Fact p.Prime] {a : I → ℕ} {u : I → (W ⟶ Y)} :
@@ -102,13 +111,15 @@ theorem _root_.TauCeti.AlgebraicGeometry.frobeniusCongruence_span_iff {m : I →
     Ideal.span_le.mpr fun s hs ↦ RingHom.mem_ker.mpr (hx s hs)
   exact RingHom.mem_ker.mp (hker hr)
 
-/-- Postcomposing `u i : W ⟶ Y` with `g : Y ⟶ Z` over `Spec R` preserves Frobenius congruences. -/
+/-- Postcomposing $`u i : W \longrightarrow Y` with $`g : Y \longrightarrow Z` over {lean}`Spec R`
+preserves Frobenius congruences. -/
 theorem postcomp {Z : Over (Spec R)} {m : I → ℤ} {𝔴 : Set R} {p : ℕ} [Fact p.Prime] {a : I → ℕ}
     {u : I → (W ⟶ Y)} (h : FrobeniusCongruence m 𝔴 p a u) (g : Y ⟶ Z) :
     FrobeniusCongruence m 𝔴 p a (fun i ↦ u i ≫ g) := fun k _ _ x hx ↦ by
   simpa [Function.comp_def, Category.assoc] using (h k x hx).comp (· ≫ g.left)
 
-/-- Precomposing `u i : W ⟶ Y` with `f : W' ⟶ W` over `Spec R` preserves Frobenius congruences. -/
+/-- Precomposing $`u i : W \longrightarrow Y` with $`f : W' \longrightarrow W` over {lean}`Spec R`
+preserves Frobenius congruences. -/
 theorem precomp {W' : Over (Spec R)} {m : I → ℤ} {𝔴 : Set R} {p : ℕ} [Fact p.Prime] {a : I → ℕ}
     {u : I → (W ⟶ Y)} (h : FrobeniusCongruence m 𝔴 p a u) (f : W' ⟶ W) :
     FrobeniusCongruence m 𝔴 p a (fun i ↦ f ≫ u i) := fun k _ _ x hx ↦ by
@@ -116,9 +127,9 @@ theorem precomp {W' : Over (Spec R)} {m : I → ℤ} {𝔴 : Set R} {p : ℕ} [F
     simpa [Category.assoc, Over.w f] using hx
   simpa [Category.assoc] using h k (x ≫ f.left) hxf
 
-/-- **Propagation to prime quotients.** Over a separated `R`-scheme `Y`, a Frobenius congruence
-relation modulo `𝔴` holds already over `T ⧸ 𝔭` for every prime `𝔭` of characteristic `p`
-containing the image of `𝔴`. -/
+/-- *Propagation to prime quotients.* Over a separated {lean}`R`-scheme {lean}`Y`, a Frobenius
+congruence relation modulo {lean}`𝔴` holds already over $`T / \mathfrak{p}` for every prime
+{lean}`𝔭` of characteristic {lean}`p` containing the image of {lean}`𝔴`. -/
 theorem fiberCancels_quotient {p : ℕ} [Fact p.Prime] {m : I → ℤ} {a : I → ℕ} {u : I → (W ⟶ Y)}
     [IsSeparated Y.hom] {𝔴 : Set R} (h : FrobeniusCongruence m 𝔴 p a u)
     {T : CommRingCat.{u}} (t : Spec T ⟶ W.left) (𝔭 : Ideal T) [𝔭.IsPrime]
@@ -154,9 +165,11 @@ theorem fiberCancels_quotient {p : ℕ} [Fact p.Prime] {m : I → ℤ} {a : I �
     ext_of_isDominant ι (by simpa only [Category.assoc] using congrArg (· ≫ Y.hom) h_pull)
   exact ext_of_isDominant_of_isSeparated Y.hom h_base ι h_pull
 
-/-- **Pullback to characteristic-`p` rings.** Under the hypotheses of `fiberCancels_quotient`, if
-`ρ : T →+* D` maps into a characteristic-`p` ring `D` killing `𝔮`, then the Frobenius-twisted
-`D`-points `Spec (Frob^{a i} ∘ ρ) ≫ t ≫ u i` cancel with weights `m`. -/
+/-- *Pullback to characteristic-{lean}`p` rings.* Under the hypotheses of
+{name}`fiberCancels_quotient`, if {lean}`ρ : T →+* D` maps into a characteristic-{lean}`p` ring
+{lean}`D` killing {lean}`𝔮`, then the Frobenius-twisted {lean}`D`-points
+$`\operatorname{Spec}(\operatorname{Frob}^{a(i)} \circ \rho) \gg t \gg u(i)` cancel with weights
+{lean}`m`. -/
 theorem fiberCancels_of_eq_zero {p : ℕ} [Fact p.Prime] {m : I → ℤ} {a : I → ℕ}
     {u : I → (W ⟶ Y)} [IsSeparated Y.hom] {𝔴 : Set R}
     (h : FrobeniusCongruence m 𝔴 p a u) {T : CommRingCat.{u}}

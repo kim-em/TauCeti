@@ -7,20 +7,24 @@ module
 
 public import TauCeti.AlgebraicGeometry.Frobenius.Twist
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius and fibre products
 
-The Frobenius twist of `X ×_S Y` is canonically `X^{(pⁿ)} ×_S Y^{(pⁿ)}`.
+The Frobenius twist of $`X \times_S Y` is canonically $`X^{(p^n)} \times_S Y^{(p^n)}`.
 Under this isomorphism, iterated relative Frobenius is the product of the iterated
 relative Frobenius maps of the factors. The base need not be perfect, and none of
 the schemes need be reduced, affine or of finite type.
 
 The comparison is the general base-change isomorphism
-`CategoryTheory.Limits.pullbackBaseChangeIso`, specialized to iterated Frobenius on the base.
+{name}`CategoryTheory.Limits.pullbackBaseChangeIso`, specialized to iterated Frobenius on the base.
 Its projection formulas specify the comparison without unfolding it.
-`Scheme.Hom.iterateRelativeFrobenius_pullback` identifies the relative maps.
-Absolute Frobenius on a fibre product is described by `Scheme.iterateFrobenius_pullback`.
+{forward (full := AlgebraicGeometry.Scheme.Hom.iterateRelativeFrobenius_pullback)}`Scheme.Hom.iterateRelativeFrobenius_pullback`
+identifies the relative maps. Absolute Frobenius on a fibre product is described by
+{forward (full := AlgebraicGeometry.Scheme.iterateFrobenius_pullback)}`Scheme.iterateFrobenius_pullback`.
 
 ## References
 

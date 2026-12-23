@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.SpecialFiber.Basic
 
+set_option doc.verso true
+
 /-!
 # Special fibres and local base change
 

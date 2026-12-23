@@ -11,33 +11,39 @@ import Mathlib.Algebra.Category.ModuleCat.Basic
 import Mathlib.CategoryTheory.ConcreteCategory.EpiMono
 import TauCeti.Algebra.Category.ModuleCat.ExtendScalars.Pi
 import TauCeti.CategoryTheory.Sites.Descent.Disjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of modules along finite product decompositions
 
-Let `πᵢ : C ⟶ Bᵢ` be a finite family of maps of commutative `R`-algebras exhibiting `C` as the
-product `∏ Bᵢ`, that is with `C → ∀ i, Bᵢ` bijective. In the affine test category
-`(CommAlgCat R)ᵒᵖ` the arrows `Spec Bᵢ ⟶ Spec C` decompose `Spec C` into disjoint open and closed
-pieces. This file proves that the module pseudofunctor `moduleFamily R` has effective descent
-along such a family: `C`-modules are equivalent to descent data along it
-(`TauCeti.CommAlgCat.moduleFamily_isStackFor_ofArrows_of_bijective`).
+Let $`\pi_i : C \longrightarrow B_i` be a finite family of maps of commutative $`R`-algebras
+exhibiting $`C` as the product $`\prod_i B_i`, that is with {forward_lean}`C → ∀ i, Bᵢ` bijective.
+In the affine test category $`\operatorname{CommAlgCat}(R)^{\mathrm{op}}` the arrows
+$`\operatorname{Spec} B_i \longrightarrow \operatorname{Spec} C` decompose $`\operatorname{Spec} C`
+into disjoint open and closed pieces. This file proves that the module pseudofunctor
+$`\operatorname{moduleFamily}(R)` has effective descent along such a family: $`C`-modules are
+equivalent to descent data along it
+({forward}`TauCeti.CommAlgCat.moduleFamily_isStackFor_ofArrows_of_bijective`).
 
-Each `πᵢ` is surjective, so `Spec Bᵢ ⟶ Spec C` is a monomorphism, and an algebra receiving
-compatible maps from `Bᵢ` and `Bⱼ` for `i ≠ j` is the zero ring, over which all modules are zero.
-Descent data along the family are therefore just families of `Bᵢ`-modules
-(`CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_isEquivalence_pi'`), and
-`C`-modules are such families (`ModuleCat.isEquivalence_pi'ExtendScalars`).
+Each $`\pi_i` is surjective, so $`\operatorname{Spec} B_i \longrightarrow \operatorname{Spec} C` is
+a monomorphism, and an algebra receiving compatible maps from $`B_i` and $`B_j` for $`i \ne j` is
+the zero ring, over which all modules are zero. Descent data along the family are therefore just
+families of $`B_i`-modules
+({name}`CategoryTheory.Pseudofunctor.isEquivalence_toDescentData_of_isEquivalence_pi'`), and
+$`C`-modules are such families ({name}`ModuleCat.isEquivalence_pi'ExtendScalars`).
 
 The empty family is the case of the zero algebra, covered by the empty family in the Zariski and
 fpqc topologies. Together with effective descent along a single faithfully flat map
-(`TauCeti.CommAlgCat.moduleFamily_isEquivalence_toDescentData_of_faithfullyFlat`), this gives
-descent along a finite family `A ⟶ Bᵢ` with `A → ∏ Bᵢ` faithfully flat, which factors as
-`A ⟶ ∏ Bᵢ` followed by the projections; see
-`TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.FpqcStack`.
+({name (scope := "TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.FaithfullyFlatDescent")}`TauCeti.CommAlgCat.moduleFamily_isEquivalence_toDescentData_of_faithfullyFlat`),
+this gives descent along a finite family $`A \longrightarrow B_i` with $`A \to \prod_i B_i`
+faithfully flat, which factors as $`A \longrightarrow \prod_i B_i` followed by the projections; see
+{module -checked}`TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.FpqcStack`.
 
 ## Main declarations
 
-* `TauCeti.CommAlgCat.moduleFamily_isStackFor_ofArrows_of_bijective`: effective descent of
+* {forward}`TauCeti.CommAlgCat.moduleFamily_isStackFor_ofArrows_of_bijective`: effective descent of
   modules along a finite product decomposition.
 
 ## References
@@ -56,7 +62,7 @@ namespace TauCeti.CommAlgCat
 variable {R : Type u} [CommRing R]
 
 /-- Effective descent of modules along a finite product decomposition, for families indexed by
-`Fin n`. -/
+{lean}`Fin n`. -/
 private lemma moduleFamily_isEquivalence_toDescentData_of_bijective_fin {n : ℕ}
     {C : CommAlgCat.{u} R} {B : Fin n → CommAlgCat.{u} R} (π : ∀ i, C ⟶ B i)
     (hπ : Function.Bijective (RingHom.pi fun i ↦ (π i).hom.toRingHom)) :
@@ -87,10 +93,11 @@ private lemma moduleFamily_isEquivalence_toDescentData_of_bijective_fin {n : ℕ
   have : Subsingleton N' := Module.subsingleton Y.unop N'
   exact ⟨(ModuleCat.isZero_of_subsingleton N').eq_of_tgt⟩
 
-/-- **Descent of modules along a finite product decomposition.** If `πᵢ : C ⟶ Bᵢ` is a finite
-family of algebra maps with `C → ∀ i, Bᵢ` bijective, then the module pseudofunctor has effective
-descent along the arrows `Spec Bᵢ ⟶ Spec C` of the affine test category: `C`-modules are
-equivalent to descent data along the family. -/
+/-- *Descent of modules along a finite product decomposition.* If $`\pi_i : C \longrightarrow B_i`
+is a finite family of algebra maps with {forward_lean}`C → ∀ i, Bᵢ` bijective, then the module
+pseudofunctor has effective descent along the arrows
+$`\operatorname{Spec} B_i \longrightarrow \operatorname{Spec} C` of the affine test category:
+{lean}`C`-modules are equivalent to descent data along the family. -/
 theorem moduleFamily_isStackFor_ofArrows_of_bijective {ι : Type w} [Finite ι]
     {C : CommAlgCat.{u} R} {B : ι → CommAlgCat.{u} R} (π : ∀ i, C ⟶ B i)
     (hπ : Function.Bijective (RingHom.pi fun i ↦ (π i).hom.toRingHom)) :

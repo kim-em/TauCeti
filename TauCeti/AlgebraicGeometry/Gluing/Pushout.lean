@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.AlgebraicGeometry.Properties
 public import TauCeti.AlgebraicGeometry.Scheme.LocallyDirected
 
+set_option doc.verso true
+
 /-!
 # Cartesian charts of pushouts along open immersions
 
@@ -20,11 +22,13 @@ overlap preserves quasi-separatedness, and a two-open cover gives a pushout pres
 Gluing reduced, irreducible or integral schemes along a nonempty common open gives a reduced,
 irreducible or integral scheme.
 
-Schemes over the two charts of a cartesian square of open immersions `W₁ ← W₁₂ → W₂` over `S`
-glue to a scheme over `S` once their restrictions to `W₁₂` are identified: if `X₁ ⟶ W₁` and
-`X₂ ⟶ W₂` both restrict to `X₁₂ ⟶ W₁₂`, the pushout of `X₁ ← X₁₂ → X₂` maps to `S`, and its
-inverse images of `W₁` and `W₂` are `X₁` and `X₂`. When `W₁` and `W₂` cover `S`, a property local
-on the target holds for the glued morphism if and only if it holds for both pieces.
+Schemes over the two charts of a cartesian square of open immersions
+$`W_1 \leftarrow W_{12} \to W_2` over $`S` glue to a scheme over $`S` once their restrictions to
+$`W_{12}` are identified: if $`X_1 \longrightarrow W_1` and $`X_2 \longrightarrow W_2` both restrict
+to $`X_{12} \longrightarrow W_{12}`, the pushout of $`X_1 \leftarrow X_{12} \to X_2` maps to $`S`,
+and its inverse images of $`W_1` and $`W_2` are $`X_1` and $`X_2`. When $`W_1` and $`W_2` cover
+$`S`, a property local on the target holds for the glued morphism if and only if it holds for both
+pieces.
 
 Reference: The Stacks Project, Section 26.14, Gluing schemes (Tag 01JA).
 -/
@@ -119,7 +123,7 @@ lemma opensRange_pushout_inl_sup_opensRange_pushout_inr :
   exact Set.eq_univ_iff_forall.mp (range_pushout_inl_union_range_pushout_inr f g)
     firstPoint
 
-/-- The second chart meets the first chart in the image of the overlap immersion `g`. -/
+/-- The second chart meets the first chart in the image of the overlap immersion {lean}`g`. -/
 @[simp]
 lemma preimage_opensRange_pushout_inl :
     pushout.inr f g ⁻¹ᵁ (pushout.inl f g).opensRange = g.opensRange := by
@@ -133,7 +137,7 @@ lemma preimage_opensRange_pushout_inl :
     exact ⟨f intersectionPoint, (pushout_inl_eq_inr_iff f g _ _).mpr
       ⟨intersectionPoint, rfl, rfl⟩⟩
 
-/-- The first chart meets the second chart in the image of the overlap immersion `f`. -/
+/-- The first chart meets the second chart in the image of the overlap immersion {lean}`f`. -/
 @[simp]
 lemma preimage_opensRange_pushout_inr :
     pushout.inl f g ⁻¹ᵁ (pushout.inr f g).opensRange = f.opensRange := by
@@ -430,9 +434,10 @@ variable {S W₁ W₂ W₁₂ X₁ X₂ X₁₂ : Scheme.{u}} {i₁ : W₁₂ �
   {k₂ : X₁₂ ⟶ X₂} [IsOpenImmersion k₁] [IsOpenImmersion k₂]
 
 omit [IsOpenImmersion j₂] in
-/-- Let `W₁ ← W₁₂ → W₂` be a cartesian square of open immersions over `S`, and glue `X₁` over
-`W₁` and `X₂` over `W₂` along a common restriction `X₁₂` over `W₁₂`, the square over `i₂` being
-cartesian. The inverse image of `W₁` in the glued scheme is `X₁`. -/
+/-- Let $`W_1 \leftarrow W_{12} \to W_2` be a cartesian square of open immersions over {lean}`S`,
+and glue {lean}`X₁` over {lean}`W₁` and {lean}`X₂` over {lean}`W₂` along a common restriction
+{lean}`X₁₂` over {lean}`W₁₂`, the square over {lean}`i₂` being cartesian. The inverse image of
+{lean}`W₁` in the glued scheme is {lean}`X₁`. -/
 lemma isPullback_pushout_desc_comp_inl (h : IsPullback i₁ i₂ j₁ j₂)
     (h₁ : CommSq k₁ f₁₂ f₁ i₁) (h₂ : IsPullback k₂ f₁₂ f₂ i₂)
     (w : k₁ ≫ f₁ ≫ j₁ = k₂ ≫ f₂ ≫ j₂) :
@@ -444,9 +449,10 @@ lemma isPullback_pushout_desc_comp_inl (h : IsPullback i₁ i₂ j₁ j₂)
     h₁.w.symm h₂.w.symm h₂.flip).paste_horiz (isPullback_pushout_desc_inl i₁ i₂ j₁ j₂ h)
 
 omit [IsOpenImmersion j₁] in
-/-- Let `W₁ ← W₁₂ → W₂` be a cartesian square of open immersions over `S`, and glue `X₁` over
-`W₁` and `X₂` over `W₂` along a common restriction `X₁₂` over `W₁₂`, the square over `i₁` being
-cartesian. The inverse image of `W₂` in the glued scheme is `X₂`. -/
+/-- Let $`W_1 \leftarrow W_{12} \to W_2` be a cartesian square of open immersions over {lean}`S`,
+and glue {lean}`X₁` over {lean}`W₁` and {lean}`X₂` over {lean}`W₂` along a common restriction
+{lean}`X₁₂` over {lean}`W₁₂`, the square over {lean}`i₁` being cartesian. The inverse image of
+{lean}`W₂` in the glued scheme is {lean}`X₂`. -/
 lemma isPullback_pushout_desc_comp_inr (h : IsPullback i₁ i₂ j₁ j₂)
     (h₁ : IsPullback k₁ f₁₂ f₁ i₁) (h₂ : CommSq k₂ f₁₂ f₂ i₂)
     (w : k₁ ≫ f₁ ≫ j₁ = k₂ ≫ f₂ ≫ j₂) :
@@ -457,10 +463,11 @@ lemma isPullback_pushout_desc_comp_inr (h : IsPullback i₁ i₂ j₁ j₂)
   simpa [hmap] using (isPullback_pushout_map_inr_of_isPullback i₁ i₂ k₁ k₂ f₁ f₂ f₁₂
     h₁.w.symm h₂.w.symm h₁.flip).paste_horiz (isPullback_pushout_desc_inr i₁ i₂ j₁ j₂ h)
 
-/-- Let `W₁ ← W₁₂ → W₂` be a cartesian square of open immersions covering `S`, and glue `X₁` over
-`W₁` and `X₂` over `W₂` along a common restriction `X₁₂` over `W₁₂`. A property local on the
-target holds for the glued morphism to `S` if and only if it holds for `X₁ ⟶ W₁` and
-`X₂ ⟶ W₂`. -/
+/-- Let $`W_1 \leftarrow W_{12} \to W_2` be a cartesian square of open immersions covering
+{lean}`S`, and glue {lean}`X₁` over {lean}`W₁` and {lean}`X₂` over {lean}`W₂` along a common
+restriction {lean}`X₁₂` over {lean}`W₁₂`. A property local on the target holds for the glued
+morphism to {lean}`S` if and only if it holds for $`X_1 \longrightarrow W_1` and
+$`X_2 \longrightarrow W_2`. -/
 lemma _root_.AlgebraicGeometry.IsZariskiLocalAtTarget.pushout_desc_comp_iff
     {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P] (h : IsPullback i₁ i₂ j₁ j₂)
     (h₁ : IsPullback k₁ f₁₂ f₁ i₁) (h₂ : IsPullback k₂ f₁₂ f₂ i₂)

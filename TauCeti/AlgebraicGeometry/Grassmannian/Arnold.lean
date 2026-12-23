@@ -10,28 +10,31 @@ import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 import TauCeti.LinearAlgebra.BilinearForm.Lagrangian.Arnold
 import TauCeti.RingTheory.Grassmannian.Chart.Arnold
 import TauCeti.RingTheory.Grassmannian.Chart.Isotropic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arnold charts on the isotropic Grassmannian
 
-In a symplectic basis of rank `2d`, the `2^d` charts indexed by a choice of one vector from
+In a symplectic basis of rank $`2d`, the $`2^d` charts indexed by a choice of one vector from
 each pair cover the Lagrangian Grassmannian. The cover works over any commutative ring.
 More generally, two families give a cover of the isotropic Grassmannian of quotient rank
-`d` if the first family is isotropic over the base ring `R` and the cross-pairing matrix
-over `R` is diagonal with units on the diagonal.
+$`d` if the first family is isotropic over the base ring $`R` and the cross-pairing matrix
+over $`R` is diagonal with units on the diagonal.
 
 There is also a section through all of the Arnold charts at once. In particular any two
 of them meet when the base ring is nontrivial.
 
 ## Main results
 
-* `Module.Grassmannian.iSup_preimage_opensRange_chartι_piecewise_eq_top` gives the cover.
-* `Module.Grassmannian.exists_section_mem_chartι_piecewise_of_toMatrix_eq_J` constructs
+* {forward}`Module.Grassmannian.iSup_preimage_opensRange_chartι_piecewise_eq_top` gives the cover.
+* {forward}`Module.Grassmannian.exists_section_mem_chartι_piecewise_of_toMatrix_eq_J` constructs
   a single section that factors through every one of these opens.
 
 ## References
 
-* V. I. Arnold, *Mathematical Methods of Classical Mechanics*, 2nd ed., Chapter 8,
+* V. I. Arnold, _Mathematical Methods of Classical Mechanics_, 2nd ed., Chapter 8,
   theorem following Figure 175, for transversality to a coordinate Lagrangian over the reals.
   The cover follows by applying the field result to residue fields.
 -/
@@ -49,7 +52,7 @@ variable {R : Type u} [CommRing R] {M : Type u} [AddCommGroup M] [Module R M] {d
 
 open Classical in
 /-- The charts given by choosing one vector from each pair cover the isotropic Grassmannian
-of quotient rank `d` provided the first family is isotropic and the cross-pairing is diagonal
+of quotient rank {lean}`d` provided the first family is isotropic and the cross-pairing is diagonal
 with unit diagonal entries. The ambient module need not be free or even finite. -/
 theorem iSup_preimage_opensRange_chartι_piecewise_eq_top {e f : Fin d → M}
     (he : ∀ i j, B (e i) (e j) = 0) (hef : ∀ i j, i ≠ j → B (e i) (f j) = 0)
@@ -74,7 +77,7 @@ theorem iSup_preimage_opensRange_chartι_piecewise_eq_top {e f : Fin d → M}
   exact hI.sup_eq_top
 
 open Classical in
-/-- **Arnold chart cover over a commutative ring.** For a symplectic basis, the opens of
+/-- *Arnold chart cover over a commutative ring.* For a symplectic basis, the opens of
 the Lagrangian Grassmannian given by transversality to the coordinate Lagrangians cover. -/
 theorem iSup_preimage_opensRange_chartι_piecewise_eq_top_of_toMatrix_eq_J
     {b : Basis (Fin d ⊕ Fin d) R M} (hb : B.toMatrix b = Matrix.J (Fin d) R) :
@@ -84,7 +87,7 @@ theorem iSup_preimage_opensRange_chartι_piecewise_eq_top_of_toMatrix_eq_J
   exact iSup_preimage_opensRange_chartι_piecewise_eq_top he hef hpair
 
 open Classical in
-/-- **All Arnold charts share a section.** The point spanned by the sums of paired basis
+/-- *All Arnold charts share a section.* The point spanned by the sums of paired basis
 vectors works simultaneously for the whole cover, over any commutative base ring. -/
 theorem exists_section_mem_chartι_piecewise_of_toMatrix_eq_J
     {b : Basis (Fin d ⊕ Fin d) R M} (hb : B.toMatrix b = Matrix.J (Fin d) R) :

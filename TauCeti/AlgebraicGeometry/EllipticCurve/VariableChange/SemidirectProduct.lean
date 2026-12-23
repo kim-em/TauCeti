@@ -8,26 +8,29 @@ module
 public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 public import Mathlib.GroupTheory.SemidirectProduct
 public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Heisenberg subgroup of Weierstrass coordinate changes
 
-The changes of variables with scaling factor `u = 1` form a Heisenberg group, not an
-additive three-dimensional group. We identify this subgroup with `TauCeti.HeisenbergGroup`
+The changes of variables with scaling factor $`u = 1` form a Heisenberg group, not an
+additive three-dimensional group. We identify this subgroup with {name}`TauCeti.HeisenbergGroup`
 and express the full native coordinate-change group as its semidirect product with the
 units of the coefficient ring. These identifications are natural under ring homomorphisms,
 so they retain infinitesimal coordinate changes as well as field-valued ones.
 
-We use Mathlib's multiplication convention for `WeierstrassCurve.VariableChange`:
-`(u,r,s,t)(v,R,S,T) = (uv,rv²+R,vs+S,tv³+rSv²+T)`.
-Consequently conjugation by `(u,0,0,0)` acts on the Heisenberg coordinates `(r,s,t)`
-with inverse weights `(2,1,3)`, and fixes the scaling factor
-(`WeierstrassCurve.VariableChange.conj_scaling_apply`). The cross term is `rS`, as in the
+We use Mathlib's multiplication convention for {name}`WeierstrassCurve.VariableChange`:
+$`(u,r,s,t)(v,R,S,T) = (uv,rv^2+R,vs+S,tv^3+rSv^2+T)`.
+Consequently conjugation by $`(u,0,0,0)` acts on the Heisenberg coordinates $`(r,s,t)`
+with inverse weights $`(2,1,3)`, and fixes the scaling factor
+({forward}`WeierstrassCurve.VariableChange.conj_scaling_apply`). The cross term is $`rS`, as in the
 existing Heisenberg multiplication; it must not be discarded when forming the cubic presentation.
 
 The coordinate-change group is the one used in Bauer, *Computation of the homotopy of
 the spectrum tmf*, §3. The group-theoretic constructions here use the existing
-`TauCeti.HeisenbergGroup` and Mathlib's `SemidirectProduct`.
+{name}`TauCeti.HeisenbergGroup` and Mathlib's {name}`SemidirectProduct`.
 -/
 
 public section
@@ -92,7 +95,7 @@ def heisenbergEquivKer : HeisenbergGroup R ≃* (scalingHom R).ker where
 @[simp] theorem heisenbergEquivKer_symm_apply (C : (scalingHom R).ker) :
     (heisenbergEquivKer R).symm C = ⟨C.val.r, C.val.s, C.val.t⟩ := (rfl)
 
-/-- The action of pure scalings on Heisenberg coordinates, with inverse weights `(2,1,3)`.
+/-- The action of pure scalings on Heisenberg coordinates, with inverse weights $`(2,1,3)`.
 The weights add in the cross term, so this is an action by group automorphisms. -/
 def heisenbergAction : Rˣ →* MulAut (HeisenbergGroup R) where
   toFun u :=
@@ -114,8 +117,8 @@ theorem heisenbergHom_action (u : Rˣ) (a : HeisenbergGroup R) :
       scaling R u * heisenbergHom R a * (scaling R u)⁻¹ := by
   ext <;> simp [mul_def, inv_def, mul_comm]
 
-/-- Conjugation by the pure scaling `(u, 0, 0, 0)` keeps the scaling factor and multiplies the
-coordinates `r`, `s`, `t` by `u⁻²`, `u⁻¹`, `u⁻³`. -/
+/-- Conjugation by the pure scaling $`(u, 0, 0, 0)` keeps the scaling factor and multiplies the
+coordinates {name}`r`, {name}`s`, {name}`t` by $`u^{-2}`, $`u^{-1}`, $`u^{-3}`. -/
 theorem conj_scaling_apply (u : Rˣ) (C : VariableChange R) :
     MulAut.conj (scaling R u) C = ⟨C.u, ↑u⁻¹ ^ 2 * C.r, ↑u⁻¹ * C.s, ↑u⁻¹ ^ 3 * C.t⟩ := by
   ext <;> simp [mul_def, inv_def] <;> ring

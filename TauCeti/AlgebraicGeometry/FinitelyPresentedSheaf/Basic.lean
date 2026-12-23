@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.FinitePresentation
 public import TauCeti.AlgebraicGeometry.LineBundle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely presented sheaves on schemes
@@ -17,17 +20,18 @@ in the standard coherent-sheaf notion.
 
 The main declarations are:
 
-* `TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf X`, the full subcategory of finitely
-  presented objects in `X.Modules`;
-* `TauCeti.AlgebraicGeometry.InvertibleSheaf.toFinitelyPresented`, the fully faithful inclusion
-  of invertible sheaves into finitely presented sheaves.
+* {forward_lean}`TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf X`, the full subcategory of
+  finitely presented objects in {name}`AlgebraicGeometry.Scheme.Modules` of $`X`;
+* {forward}`TauCeti.AlgebraicGeometry.InvertibleSheaf.toFinitelyPresented`, the fully faithful
+  inclusion of invertible sheaves into finitely presented sheaves.
 
 The inclusion uses the site-level theorem that an invertible sheaf is finitely presented: its
 rank-one local trivializations give finite generators and have no relations. Thus every
 invertible sheaf can be viewed as a finitely presented sheaf.
 
 No formalization is vendored. The definition reuses Mathlib's
-`SheafOfModules.IsFinitePresentation` and `ObjectProperty.FullSubcategory`.
+{name}`SheafOfModules.IsFinitePresentation` and
+{name (full := CategoryTheory.ObjectProperty.FullSubcategory)}`ObjectProperty.FullSubcategory`.
 -/
 
 public section

@@ -9,52 +9,64 @@ public import TauCeti.AlgebraicGeometry.FiniteEtale.Sections
 public import TauCeti.RingTheory.Etale.HartogsLifting
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.PuncturedSpectrum.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting morphisms into covers of a punctured spectrum along adic thickenings
 
-Let `A` be a Noetherian local ring of depth at least two, `U` its punctured spectrum and `V` a
-finite étale cover of `U`. Let `T` be a scheme over `U` and `i : T₀ ⟶ T` a morphism such that
-`Γ(T, 𝒪) → Γ(T₀, 𝒪)` is surjective with kernel `J`, the ring `Γ(T, 𝒪)` is `J`-adically complete,
-and the images of a pair `a, b` of the maximal ideal of `A` form a weakly regular sequence on every
-`Γ(T, 𝒪) ⧸ J ^ (n + 1)`. Then every morphism `T₀ ⟶ V` over `U` extends uniquely along `i` to a
-morphism `T ⟶ V` over `U`.
+Let $`A` be a Noetherian local ring of depth at least two, $`U` its punctured spectrum and $`V` a
+finite étale cover of $`U`. Let $`T` be a scheme over $`U` and $`i : T_0 \longrightarrow T` a
+morphism such that $`\Gamma(T, \mathcal{O}) \to \Gamma(T_0, \mathcal{O})` is surjective with kernel
+$`J`, the ring $`\Gamma(T, \mathcal{O})` is $`J`-adically complete, and the images of a pair $`a, b`
+of the maximal ideal of $`A` form a weakly regular sequence on every
+$`\Gamma(T, \mathcal{O}) / J^{n + 1}`. Then every morphism $`T_0 \longrightarrow V` over $`U`
+extends uniquely along $`i` to a morphism $`T \longrightarrow V` over $`U`.
 
-For `T = W` a second finite étale cover of `U` and `T₀ = W ×_U U₀` its base change along some
-`κ : U₀ ⟶ U`, this says that base change along `κ` is bijective on morphisms `W ⟶ V`. The case in
-view is the hypersurface section: `A` is complete along an element `f` of the maximal ideal, `W`
-is the restriction to `U` of a finite étale scheme over `Spec A`, and `U₀` is the punctured
-spectrum of `A ⧸ (f)`, with `J = f Γ(W, 𝒪)`. Once the hypotheses on `Γ(W, 𝒪)` are checked there,
+For $`T = W` a second finite étale cover of $`U` and $`T_0 = W \times_U U_0` its base change along
+some $`\kappa : U_0 \longrightarrow U`, this says that base change along $`\kappa` is bijective on
+morphisms $`W \longrightarrow V`. The case in view is the hypersurface section: $`A` is complete
+along an element $`f` of the maximal ideal, $`W` is the restriction to $`U` of a finite étale scheme
+over $`\operatorname{Spec} A`, and $`U_0` is the punctured spectrum of $`A / (f)`, with
+$`J = f \Gamma(W, \mathcal{O})`. Once the hypotheses on $`\Gamma(W, \mathcal{O})` are checked there,
 this supplies the full-faithfulness step of the local Lefschetz extension theorem (Stacks, Lemma
-58.20.7 (0BLM)) for such `A`. Stacks shows that restriction from `U` to the hypersurface section is
-fully faithful (Stacks, Lemma 58.19.7 (0BLJ)) by local cohomology and formal functions; the lifting
-here is an elementary substitute on morphisms out of restrictions of finite étale schemes over
-`Spec A`.
+58.20.7 (0BLM)) for such $`A`. Stacks shows that restriction from $`U` to the hypersurface section
+is fully faithful (Stacks, Lemma 58.19.7 (0BLJ)) by local cohomology and formal functions; the
+lifting here is an elementary substitute on morphisms out of restrictions of finite étale schemes
+over $`\operatorname{Spec} A`.
 
-The scheme `V` is affine over the quasi-affine `U`, and `Γ(U, 𝒪) = A` as `A` has depth at least
-two, so a morphism `T ⟶ V` over `U` is the same as an `A`-algebra map `Γ(V, 𝒪) → Γ(T, 𝒪)`
-(`AlgebraicGeometry.ext_of_isQuasiAffine`,
-`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_and_appTop_eq`).
-The localizations of `Γ(V, 𝒪)` at elements of the maximal ideal are formally étale over `A`
-(`TauCeti.IsLocalRing.formallyEtale_away_sections_puncturedSpectrum`), so such maps lift uniquely
-along `Γ(T, 𝒪) → Γ(T₀, 𝒪)` by `AlgHom.existsUnique_lift_of_isAdicComplete`.
+The scheme $`V` is affine over the quasi-affine $`U`, and $`\Gamma(U, \mathcal{O}) = A` as $`A` has
+depth at least two, so a morphism $`T \longrightarrow V` over $`U` is the same as an $`A`-algebra
+map $`\Gamma(V, \mathcal{O}) \to \Gamma(T, \mathcal{O})`
+({name}`AlgebraicGeometry.ext_of_isQuasiAffine`,
+{name}`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_and_appTop_eq`). The localizations of
+$`\Gamma(V, \mathcal{O})` at elements of the maximal ideal are formally étale over $`A`
+({name}`TauCeti.IsLocalRing.formallyEtale_away_sections_puncturedSpectrum`), so such maps lift
+uniquely along $`\Gamma(T, \mathcal{O}) \to \Gamma(T_0, \mathcal{O})` by
+{name}`AlgHom.existsUnique_lift_of_isAdicComplete`.
 
 ## Main results
 
-* `TauCeti.IsLocalRing.existsUnique_lift_of_isAdicComplete`: unique extension of morphisms into
-  `V` along `i : T₀ ⟶ T`.
-* `TauCeti.IsLocalRing.pullback_map_bijective_of_isAdicComplete`: base change of finite étale
-  covers of `U` along `κ : U₀ ⟶ U` is bijective on morphisms out of `W`.
+* {forward}`TauCeti.IsLocalRing.existsUnique_lift_of_isAdicComplete`: unique extension of morphisms
+  into $`V` along $`i : T_0 \longrightarrow T`.
+* {forward}`TauCeti.IsLocalRing.pullback_map_bijective_of_isAdicComplete`: base change of finite
+  étale covers of $`U` along $`\kappa : U_0 \longrightarrow U` is bijective on morphisms out of
+  $`W`.
 
 ## References
 
 * [The Stacks Project, Lemma 58.20.7](https://stacks.math.columbia.edu/tag/0BLM), the local
   Lefschetz extension theorem, and
   [Lemma 58.19.7](https://stacks.math.columbia.edu/tag/0BLJ).
-* The algebraic lifting `Ideal.existsUnique_lift_of_isAdicComplete` comes from T. Dupuy,
-  T. Tucker and Z. Wang, [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization)
-  at commit `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0), where it is applied to the
-  complete case of 0BLM in `lean/Pcf/Stacks/Purity/HypersurfaceLiftingComplete.lean`.
+* The algebraic lifting {name}`Ideal.existsUnique_lift_of_isAdicComplete` comes from T. Dupuy, T.
+  Tucker and Z. Wang, [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at
+  commit [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0), where
+  it is applied to the complete case of 0BLM in
+  [lean/Pcf/Stacks/Purity/HypersurfaceLiftingComplete.lean][HypersurfaceLiftingComplete].
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[HypersurfaceLiftingComplete]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Stacks/Purity/HypersurfaceLiftingComplete.lean
 -/
 
 public section
@@ -67,13 +79,15 @@ namespace TauCeti.IsLocalRing
 
 variable {A : Type u} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
 
-/-- **Lifting morphisms into a cover of the punctured spectrum along an adic thickening.** Let
-`A` be a Noetherian local ring of depth at least two, `V` a finite étale cover of its punctured
-spectrum `U`, `t : T ⟶ U` a scheme over `U` and `i : T₀ ⟶ T` a morphism such that
-`Γ(T, 𝒪) → Γ(T₀, 𝒪)` is surjective with kernel `J` and `Γ(T, 𝒪)` is `J`-adically complete. If
-the images of some `a, b` in the maximal ideal of `A` form a weakly regular sequence on every
-`Γ(T, 𝒪) ⧸ J ^ (n + 1)`, then every morphism `T₀ ⟶ V` over `U` extends uniquely along `i` to a
-morphism `T ⟶ V` over `U`. -/
+/-- *Lifting morphisms into a cover of the punctured spectrum along an adic thickening.* Let
+{lean}`A` be a Noetherian local ring of depth at least two, {lean}`V` a finite étale cover of its
+punctured spectrum $`U`, $`t : T \longrightarrow U` a scheme over $`U` and
+$`i : T_0 \longrightarrow T` a morphism such that
+$`\Gamma(T, \mathcal{O}) \to \Gamma(T_0, \mathcal{O})` is surjective with kernel {lean}`J` and
+$`\Gamma(T, \mathcal{O})` is {lean}`J`-adically complete. If the images of some $`a, b` in the
+maximal ideal of {lean}`A` form a weakly regular sequence on every
+$`\Gamma(T, \mathcal{O}) / J^{n + 1}`, then every morphism $`T_0 \longrightarrow V` over $`U`
+extends uniquely along {lean}`i` to a morphism $`T \longrightarrow V` over $`U`. -/
 theorem existsUnique_lift_of_isAdicComplete (hdepth : 2 ≤ depth (ModuleCat.of A A))
     (V : FiniteEtaleScheme (puncturedSpectrum A).toScheme) {T T₀ : Scheme.{u}}
     (t : T ⟶ (puncturedSpectrum A).toScheme) (i : T₀ ⟶ T) (J : Ideal Γ(T, ⊤))
@@ -143,13 +157,14 @@ theorem existsUnique_lift_of_isAdicComplete (hdepth : 2 ≤ depth (ModuleCat.of 
   ext x
   exact congr($(hGuniq _ ((hext g' hg').mp hig')) x)
 
-/-- **Base change of morphisms into a cover of the punctured spectrum along an adic thickening.**
-Let `A` be a Noetherian local ring of depth at least two, `W` and `V` finite étale covers of its
-punctured spectrum `U` and `κ : U₀ ⟶ U` a morphism such that restriction of global sections from
-`W` to `W ×_U U₀` is surjective with kernel `J`, and `Γ(W, 𝒪)` is `J`-adically complete. If the
-images of some `a, b` in the maximal ideal of `A` form a weakly regular sequence on every
-`Γ(W, 𝒪) ⧸ J ^ (n + 1)`, then base change along `κ` is a bijection from morphisms `W ⟶ V` to
-morphisms `W ×_U U₀ ⟶ V ×_U U₀`. -/
+/-- *Base change of morphisms into a cover of the punctured spectrum along an adic thickening.* Let
+{lean}`A` be a Noetherian local ring of depth at least two, {lean}`W` and {lean}`V` finite étale
+covers of its punctured spectrum $`U` and $`\kappa : U_0 \longrightarrow U` a morphism such that
+restriction of global sections from {lean}`W` to $`W \times_U U_0` is surjective with kernel
+{lean}`J`, and $`\Gamma(W, \mathcal{O})` is {lean}`J`-adically complete. If the images of some
+$`a, b` in the maximal ideal of {lean}`A` form a weakly regular sequence on every
+$`\Gamma(W, \mathcal{O}) / J^{n + 1}`, then base change along {lean}`κ` is a bijection from
+morphisms $`W \longrightarrow V` to morphisms $`W \times_U U_0 \longrightarrow V \times_U U_0`. -/
 theorem pullback_map_bijective_of_isAdicComplete (hdepth : 2 ≤ depth (ModuleCat.of A A))
     {U₀ : Scheme.{u}} (κ : U₀ ⟶ (puncturedSpectrum A).toScheme)
     {W V : FiniteEtaleScheme (puncturedSpectrum A).toScheme} (J : Ideal Γ(W.obj.left, ⊤))

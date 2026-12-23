@@ -6,23 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Infinitesimal.InfinitesimallyLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of tangent spaces along the test algebra
 
-For a presheaf `F` on the algebraic affine site, an algebra map `φ : A ⟶ A'` and a point
-`x : F(A)` with image `x' = F(φ) x`, the map `A[ε] → A'[ε]`, `a + bε ↦ φ a + φ b ε`, sends tangent
-vectors at `x` to tangent vectors at `x'`. For infinitesimally linear `F` this map is
-`φ`-semilinear for the intrinsic module structures, so the tangent module is functorial in the
-point `x`.
+For a presheaf $`F` on the algebraic affine site, an algebra map $`\varphi : A \longrightarrow A'`
+and a point $`x : F(A)` with image $`x' = F(\varphi) x`, the map
+$`A[\varepsilon] \to A'[\varepsilon]`,
+$`a + b\varepsilon \mapsto \varphi(a) + \varphi(b)\varepsilon`, sends tangent vectors at $`x` to
+tangent vectors at $`x'`. For infinitesimally linear $`F` this map is $`\varphi`-semilinear for the
+intrinsic module structures, so the tangent module is functorial in the point $`x`.
 
 ## Main declarations
 
-* `TauCeti.FunctorOfPoints.tangentSpace.baseChange φ v`: the image of a tangent vector at `x`
-  in the tangent space at `F(φ) x`, with `baseChange_id_val`, `baseChange_comp_val` and the
-  compatibility `tangentMap_baseChange_val` with differentials, stated on underlying points.
-* `TauCeti.FunctorOfPoints.tangentSpace.baseChangeSemilinearMap`: for infinitesimally linear
-  `F`, the `φ`-semilinear map `tangentSpace F x →ₛₗ[φ] tangentSpace F (F(φ) x)`.
+* {forward}`TauCeti.FunctorOfPoints.tangentSpace.baseChange` applied to $`\varphi` and $`v`: the
+  image of a tangent vector $`v` at $`x` in the tangent space at $`F(\varphi) x`, with
+  {forward (full := TauCeti.FunctorOfPoints.tangentSpace.baseChange_id_val)}`baseChange_id_val`,
+  {forward (full := TauCeti.FunctorOfPoints.tangentSpace.baseChange_comp_val)}`baseChange_comp_val`
+  and the compatibility
+  {forward (full := TauCeti.FunctorOfPoints.tangentSpace.tangentMap_baseChange_val)}`tangentMap_baseChange_val`
+  with differentials, stated on underlying points.
+* {forward}`TauCeti.FunctorOfPoints.tangentSpace.baseChangeSemilinearMap`: for infinitesimally
+  linear $`F`, the $`\varphi`-semilinear map from the tangent space of $`F` at $`x` to the tangent
+  space of $`F` at $`F(\varphi) x`.
 -/
 
 public section
@@ -40,7 +49,8 @@ namespace tangentSpace
 variable {F : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u} {A A' A'' : CommAlgCat.{u} R}
   {x : F.obj (op (op A))}
 
-/-- The image of a tangent vector at `x` along `A[ε] ⟶ A'[ε]`, a tangent vector at `F(φ) x`. -/
+/-- The image of a tangent vector at {lean}`x` along
+$`A[\varepsilon] \longrightarrow A'[\varepsilon]`, a tangent vector at $`F(\varphi) x`. -/
 noncomputable def baseChange (φ : A ⟶ A') (v : tangentSpace F x) :
     tangentSpace F (F.map φ.op.op x) :=
   .mk (F.map (dualNumberBaseChange φ).op.op v.val) (by
@@ -74,7 +84,7 @@ lemma baseChange_zero (φ : A ⟶ A') : baseChange φ (0 : tangentSpace F x) = 0
   rw [baseChange_val, zero_val, zero_val, map_op_op_comp_apply, sqZeroExtInl_dualNumberBaseChange,
     ← map_op_op_comp_apply]
 
-/-- Base change intertwines the scalar actions along `φ`. -/
+/-- Base change intertwines the scalar actions along {lean}`φ`. -/
 @[simp]
 lemma baseChange_smul (φ : A ⟶ A') (a : A) (v : tangentSpace F x) :
     baseChange φ (a • v) = φ a • baseChange φ v := by
@@ -82,8 +92,8 @@ lemma baseChange_smul (φ : A ⟶ A') (a : A) (v : tangentSpace F x) :
   simp only [baseChange_val, smul_val, map_op_op_comp_apply,
     sqZeroExtMap_smul_dualNumberBaseChange]
 
-/-- Restricting the base change of `pair v w` along the first projection gives the base change
-of `v`. -/
+/-- Restricting the base change of {lean}`pair v w` along the first projection gives the base change
+of {lean}`v`. -/
 private lemma baseChange_pair_fst [IsInfinitesimallyLinear F] (φ : A ⟶ A')
     (v w : tangentSpace F x) :
     F.map (sqZeroExtMap (LinearMap.fst A' A' A')).op.op
@@ -107,8 +117,8 @@ lemma baseChange_add [IsInfinitesimallyLinear F] (φ : A ⟶ A') (v w : tangentS
   simp only [baseChange_val, add_val, map_op_op_comp_apply,
     sqZeroExtMap_fold_dualNumberBaseChange]
 
-/-- For infinitesimally linear `F`, base change of tangent vectors along `φ : A ⟶ A'` is
-`φ`-semilinear for the intrinsic module structures. -/
+/-- For infinitesimally linear {lean}`F`, base change of tangent vectors along
+$`\varphi : A \longrightarrow A'` is {lean}`φ`-semilinear for the intrinsic module structures. -/
 noncomputable def baseChangeSemilinearMap [IsInfinitesimallyLinear F] (φ : A ⟶ A') :
     tangentSpace F x →ₛₗ[φ.hom.toRingHom] tangentSpace F (F.map φ.op.op x) where
   toFun := baseChange φ

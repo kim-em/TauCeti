@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.FormallyUnramified.Basic
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 import Mathlib.CategoryTheory.MorphismProperty.OverAdjunction
 
+set_option doc.verso true
+
 /-!
 # Faithfulness of finite étale base change
 
@@ -18,14 +20,18 @@ Pullback of finite étale schemes along a dominant morphism is faithful. In part
 restriction to a dense open subscheme determines every morphism between finite étale covers.
 The base and covers may be nonreduced.
 
-The statement uses Mathlib's morphism-property over category, with all morphisms over the base.
-This is the same finite étale carrier described by `finiteEtaleSchemeProperty_eq_overObj`.
+The statement uses Mathlib's morphism-property over category, with all morphisms over the base. This
+is the same finite étale carrier described by
+{name (full := TauCeti.finiteEtaleSchemeProperty_eq_overObj)}`finiteEtaleSchemeProperty_eq_overObj`.
 The source cover is open over the base, so dominance survives its base change. The relative
-equalizer into the target cover is both open and closed, hence a dominant such equalizer is
-an isomorphism.
+equalizer into the target cover is both open and closed, hence a dominant such equalizer is an
+isomorphism.
 
-The proof uses Mathlib's `MorphismProperty.Over.pullback` and its map computation,
-`Scheme.Pullback.range_fst`, and Tau Ceti's relative unramified equalizer API.
+The proof uses Mathlib's
+{name (full := CategoryTheory.MorphismProperty.Over.pullback)}`MorphismProperty.Over.pullback` and
+its map computation,
+{name (full := AlgebraicGeometry.Scheme.Pullback.range_fst)}`Scheme.Pullback.range_fst`, and Tau
+Ceti's relative unramified equalizer API.
 -/
 
 open CategoryTheory Limits

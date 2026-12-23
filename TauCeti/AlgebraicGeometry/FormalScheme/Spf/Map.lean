@@ -6,55 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.FormalScheme.Spf.IdealIndependence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The structure-sheaf map of a continuous homomorphism of adic rings
 
-Let `φ : B → A` be a continuous homomorphism of topological rings whose topologies are defined by
-ideals `J ⊆ B` and `I ⊆ A`. Pulling open primes back along `φ` is a continuous map
-`Spf φ : Spf A → Spf B` of underlying spaces (`TauCeti.FormalScheme.Spf.comap`). This file
-constructs the other half of the morphism of ringed spaces `Spf A → Spf B` (EGA I, Ch. I,
-10.2.1): the map of sheaves of rings `O_{Spf B} → (Spf φ)_* O_{Spf A}`.
+Let $`\varphi : B \to A` be a continuous homomorphism of topological rings whose topologies are
+defined by ideals $`J \subseteq B` and $`I \subseteq A`. Pulling open primes back along $`\varphi`
+is a continuous map $`\operatorname{Spf} \varphi : \operatorname{Spf} A \to \operatorname{Spf} B` of
+underlying spaces ({name}`TauCeti.FormalScheme.Spf.comap`). This file constructs the other half of
+the morphism of ringed spaces $`\operatorname{Spf} A \to \operatorname{Spf} B` (EGA I, Ch. I,
+10.2.1): the map of sheaves of rings
+$`O_{\operatorname{Spf} B} \to (\operatorname{Spf} \varphi)_* O_{\operatorname{Spf} A}`.
 
-It is built from the thickenings. For ideals of definition `K` of `B` and `L` of `A` with
-`φ(K) ⊆ L`, the ring map `B ⧸ K → A ⧸ L` induced by `φ` gives a map from the structure sheaf `O_K`
-of `Spec (B ⧸ K)` to the pushforward of the structure sheaf `O_L` of `Spec (A ⧸ L)`, both
-transported to the formal spectra. By continuity of `φ`, every ideal of definition `L` of `A`
-receives some power of `J`, so composing the projection `O_{Spf B} → O_{J ^ (m + 1)}` with these
-maps gives maps `O_{Spf B} → (Spf φ)_* O_L` compatible with the reduction maps of `A`. Since
-`O_{Spf A}` is the limit of its thickenings and pushforward along `Spf φ` is a right adjoint, they
-assemble to the structure-sheaf map. It does not depend on the choice of the ideals of definition
-`J` and `I`, and when `B` is `J`-adically complete and `A` is `I`-adically complete it is `φ`
-itself on global sections, under the identifications of the global sections with `B` and `A`
-(EGA I, Ch. I, 10.2.2).
+It is built from the thickenings. For ideals of definition $`K` of $`B` and $`L` of $`A` with
+$`\varphi(K) \subseteq L`, the ring map $`B / K \to A / L` induced by $`\varphi` gives a map from
+the structure sheaf $`O_K` of $`\operatorname{Spec} (B / K)` to the pushforward of the structure
+sheaf $`O_L` of $`\operatorname{Spec} (A / L)`, both transported to the formal spectra. By
+continuity of $`\varphi`, every ideal of definition $`L` of $`A` receives some power of $`J`, so
+composing the projection $`O_{\operatorname{Spf} B} \to O_{J^{m + 1}}` with these maps gives maps
+$`O_{\operatorname{Spf} B} \to (\operatorname{Spf} \varphi)_* O_L` compatible with the reduction
+maps of $`A`. Since $`O_{\operatorname{Spf} A}` is the limit of its thickenings and pushforward
+along $`\operatorname{Spf} \varphi` is a right adjoint, they assemble to the structure-sheaf map. It
+does not depend on the choice of the ideals of definition $`J` and $`I`, and when $`B` is
+$`J`-adically complete and $`A` is $`I`-adically complete it is $`\varphi` itself on global
+sections, under the identifications of the global sections with $`B` and $`A` (EGA I, Ch. I,
+10.2.2).
 
 ## Main definitions
 
-* `TauCeti.FormalScheme.Spf.quotientMap`: for ideals of definition `K` of `B` and `L` of `A` with
-  `φ(K) ⊆ L`, the map `O_K → (Spf φ)_* O_L` of the thickenings induced by `B ⧸ K → A ⧸ L`.
-* `TauCeti.FormalScheme.Spf.structureSheafMap`: the structure-sheaf map
-  `O_{Spf B} → (Spf φ)_* O_{Spf A}`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientMap`: for ideals of definition $`K` of $`B` and $`L` of
+  $`A` with $`\varphi(K) \subseteq L`, the map $`O_K \to (\operatorname{Spf} \varphi)_* O_L` of the
+  thickenings induced by $`B / K \to A / L`.
+* {forward}`TauCeti.FormalScheme.Spf.structureSheafMap`: the structure-sheaf map
+  $`O_{\operatorname{Spf} B} \to (\operatorname{Spf} \varphi)_* O_{\operatorname{Spf} A}`.
 
 ## Main results
 
-* `TauCeti.FormalScheme.Spf.quotientTransition_comp_quotientMap`,
-  `TauCeti.FormalScheme.Spf.quotientMap_comp_quotientTransition`: the maps of thickenings are
-  compatible with the reduction maps of `B` and of `A`.
-* `TauCeti.FormalScheme.Spf.quotientSheafGlobalSectionsIso_inv_comp_quotientMap`: on global
-  sections, the map of thickenings is `B ⧸ K → A ⧸ L`.
-* `TauCeti.FormalScheme.Spf.structureSheafMap_comp_toQuotientSheaf`,
-  `TauCeti.FormalScheme.Spf.structureSheafMap_comp_quotientProjection`: the structure-sheaf map
-  projects to every thickening of `A` through the maps of thickenings.
-* `TauCeti.FormalScheme.Spf.structureSheaf.pushforward_hom_ext`: morphisms into the pushforward
-  of `O_{Spf A}` are determined by their projections to the thickenings.
-* `TauCeti.FormalScheme.Spf.structureSheafMap_comp_structureSheafIso_hom`: the structure-sheaf map
-  commutes with the comparison isomorphisms for different ideals of definition.
-* `TauCeti.FormalScheme.Spf.structureSheafMap_hom_app_top_comp_globalSectionsIso_hom`: for
-  adically complete `A` and `B`, on global sections the structure-sheaf map is `φ`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientTransition_comp_quotientMap`,
+  {forward}`TauCeti.FormalScheme.Spf.quotientMap_comp_quotientTransition`: the maps of thickenings
+  are compatible with the reduction maps of $`B` and of $`A`.
+* {forward}`TauCeti.FormalScheme.Spf.quotientSheafGlobalSectionsIso_inv_comp_quotientMap`: on global
+  sections, the map of thickenings is $`B / K \to A / L`.
+* {forward}`TauCeti.FormalScheme.Spf.structureSheafMap_comp_toQuotientSheaf`,
+  {forward}`TauCeti.FormalScheme.Spf.structureSheafMap_comp_quotientProjection`: the structure-sheaf
+  map projects to every thickening of $`A` through the maps of thickenings.
+* {forward}`TauCeti.FormalScheme.Spf.structureSheaf.pushforward_hom_ext`: morphisms into the
+  pushforward of $`O_{\operatorname{Spf} A}` are determined by their projections to the thickenings.
+* {forward}`TauCeti.FormalScheme.Spf.structureSheafMap_comp_structureSheafIso_hom`: the
+  structure-sheaf map commutes with the comparison isomorphisms for different ideals of definition.
+* {forward}`TauCeti.FormalScheme.Spf.structureSheafMap_hom_app_top_comp_globalSectionsIso_hom`: for
+  adically complete $`A` and $`B`, on global sections the structure-sheaf map is $`\varphi`.
 
 ## References
 
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique I*, Ch. I, §10.2
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique I_, Ch. I, §10.2
   (10.2.1, 10.2.2).
 * [Stacks Project, Tag 0AHY](https://stacks.math.columbia.edu/tag/0AHY).
 -/
@@ -72,8 +80,9 @@ variable {A B : Type u} [CommRing A] [TopologicalSpace A] [CommRing B] [Topologi
 
 section QuotientMap
 
-/-- The identifications of `Spf A` and `Spf B` with `Spec (A ⧸ L)` and `Spec (B ⧸ K)` are
-compatible with the maps induced by `φ` and by `B ⧸ K → A ⧸ L`. -/
+/-- The identifications of $`\operatorname{Spf} A` and $`\operatorname{Spf} B` with
+$`\operatorname{Spec} (A / L)` and $`\operatorname{Spec} (B / K)` are compatible with the maps
+induced by {lean}`φ` and by $`B / K \to A / L`. -/
 theorem comap_quotientInclusion (hK : IsAdic K) (hL : IsAdic L) (hKL : K ≤ L.comap φ)
     (q : PrimeSpectrum (A ⧸ L)) :
     comap φ hφ (quotientInclusion hL q) =
@@ -84,8 +93,9 @@ theorem comap_quotientInclusion (hK : IsAdic K) (hL : IsAdic L) (hKL : K ≤ L.c
     ← PrimeSpectrum.comap_comp_apply, ← PrimeSpectrum.comap_comp_apply,
     Ideal.quotientMap_comp_mk]
 
-/-- The preimage in `Spec (A ⧸ L)` of the preimage of an open `U` of `Spf B` in `Spf A` lies over
-the preimage of `U` in `Spec (B ⧸ K)`, under the map induced by `B ⧸ K → A ⧸ L`. -/
+/-- The preimage in $`\operatorname{Spec} (A / L)` of the preimage of an open {lean}`U` of
+$`\operatorname{Spf} B` in $`\operatorname{Spf} A` lies over the preimage of {lean}`U` in
+$`\operatorname{Spec} (B / K)`, under the map induced by $`B / K \to A / L`. -/
 theorem map_quotientInclusion_comap_subset (hK : IsAdic K) (hL : IsAdic L)
     (hKL : K ≤ L.comap φ) (U : Opens (carrier B)) :
     ((Opens.map (quotientInclusion hL)).obj
@@ -97,9 +107,11 @@ theorem map_quotientInclusion_comap_subset (hK : IsAdic K) (hL : IsAdic L)
   rw [comap_quotientInclusion φ hφ hK hL hKL] at hq'
   exact hq'
 
-/-- For ideals of definition `K` of `B` and `L` of `A` with `φ(K) ⊆ L`, the map from the
-structure sheaf of the thickening `Spec (B ⧸ K)` to the pushforward along `Spf A → Spf B` of the
-structure sheaf of `Spec (A ⧸ L)`, induced on sections by `B ⧸ K → A ⧸ L`. -/
+/-- For ideals of definition {lean}`K` of {lean}`B` and {lean}`L` of {lean}`A` with
+$`\varphi(K) \subseteq L`, the map from the structure sheaf of the thickening
+$`\operatorname{Spec} (B / K)` to the pushforward along
+$`\operatorname{Spf} A \to \operatorname{Spf} B` of the structure sheaf of
+$`\operatorname{Spec} (A / L)`, induced on sections by $`B / K \to A / L`. -/
 noncomputable def quotientMap (hK : IsAdic K) (hL : IsAdic L) (hKL : K ≤ L.comap φ) :
     quotientSheaf hK ⟶
       (TopCat.Sheaf.pushforward CommRingCat (TopCat.ofHom (comap φ hφ))).obj (quotientSheaf hL) :=
@@ -109,8 +121,8 @@ noncomputable def quotientMap (hK : IsAdic K) (hL : IsAdic L) (hKL : K ≤ L.com
       naturality _ _ _ := CommRingCat.hom_ext <|
         (StructureSheaf.comap_comp_map _ _ _ _).trans (StructureSheaf.map_comp_comap _ _ _ _).symm }
 
-/-- On sections over an open `U`, the map `O_K → (Spf φ)_* O_L` is the map of structure sheaves
-induced by `B ⧸ K → A ⧸ L`. -/
+/-- On sections over an open {lean}`U`, the map $`O_K \to (\operatorname{Spf} \varphi)_* O_L` is the
+map of structure sheaves induced by $`B / K \to A / L`. -/
 @[simp]
 theorem quotientMap_hom_app (hK : IsAdic K) (hL : IsAdic L) (hKL : K ≤ L.comap φ)
     (U : (Opens (carrier B))ᵒᵖ) :
@@ -120,8 +132,9 @@ theorem quotientMap_hom_app (hK : IsAdic K) (hL : IsAdic L) (hKL : K ≤ L.comap
   unfold quotientMap
   rfl
 
-/-- The maps induced by `φ` are compatible with the reduction maps of `B`: reducing `O_K → O_K'`
-and then mapping to `(Spf φ)_* O_L` is mapping `O_K` to `(Spf φ)_* O_L`. -/
+/-- The maps induced by {lean}`φ` are compatible with the reduction maps of {lean}`B`: reducing
+$`O_K \to O_K'` and then mapping to $`(\operatorname{Spf} \varphi)_* O_L` is mapping $`O_K` to
+$`(\operatorname{Spf} \varphi)_* O_L`. -/
 @[reassoc (attr := simp)]
 theorem quotientTransition_comp_quotientMap (hK : IsAdic K) (hK' : IsAdic K') (hL : IsAdic L)
     (hKK' : K ≤ K') (hK'L : K' ≤ L.comap φ) :
@@ -135,8 +148,10 @@ theorem quotientTransition_comp_quotientMap (hK : IsAdic K) (hK' : IsAdic K') (h
     (StructureSheaf.comap_congr ?_ _ _ _ _)
   exact Ideal.Quotient.ringHom_ext (RingHom.ext fun _ ↦ rfl)
 
-/-- The maps induced by `φ` are compatible with the reduction maps of `A`: mapping `O_K` to
-`(Spf φ)_* O_L` and then reducing to `(Spf φ)_* O_L'` is mapping `O_K` to `(Spf φ)_* O_L'`. -/
+/-- The maps induced by {lean}`φ` are compatible with the reduction maps of {lean}`A`: mapping
+$`O_K` to $`(\operatorname{Spf} \varphi)_* O_L` and then reducing to
+$`(\operatorname{Spf} \varphi)_* O_L'` is mapping $`O_K` to $`(\operatorname{Spf} \varphi)_* O_L'`.
+-/
 @[reassoc (attr := simp)]
 theorem quotientMap_comp_quotientTransition (hK : IsAdic K) (hL : IsAdic L) (hL' : IsAdic L')
     (hKL : K ≤ L.comap φ) (hLL' : L ≤ L') :
@@ -153,8 +168,8 @@ theorem quotientMap_comp_quotientTransition (hK : IsAdic K) (hL : IsAdic L) (hL'
     (StructureSheaf.comap_congr ?_ _ _ _ _)
   exact Ideal.Quotient.ringHom_ext (RingHom.ext fun _ ↦ rfl)
 
-/-- On global sections, the map `O_K → (Spf φ)_* O_L` is the map `B ⧸ K → A ⧸ L` induced by
-`φ`. -/
+/-- On global sections, the map $`O_K \to (\operatorname{Spf} \varphi)_* O_L` is the map
+$`B / K \to A / L` induced by {lean}`φ`. -/
 @[reassoc]
 theorem quotientSheafGlobalSectionsIso_inv_comp_quotientMap (hK : IsAdic K) (hL : IsAdic L)
     (hKL : K ≤ L.comap φ) :
@@ -169,8 +184,9 @@ section StructureSheaf
 
 variable [IsTopologicalRing A] [IsTopologicalRing B]
 
-/-- The map `O_{Spf B} → (Spf φ)_* O_L`, for an ideal of definition `L` of `A`: the projection
-to a thickening `O_{J ^ (n + 1)}` with `φ(J ^ (n + 1)) ⊆ L`, followed by `quotientMap`. -/
+/-- The map $`O_{\operatorname{Spf} B} \to (\operatorname{Spf} \varphi)_* O_L`, for an ideal of
+definition {lean}`L` of {lean}`A`: the projection to a thickening $`O_{J^{n + 1}}` with
+$`\varphi(J^{n + 1}) \subseteq L`, followed by {name}`quotientMap`. -/
 private noncomputable def toPushforwardQuotientSheaf (hJ : IsAdic J) (hL : IsAdic L) :
     structureSheaf hJ ⟶
       (TopCat.Sheaf.pushforward CommRingCat (TopCat.ofHom (comap φ hφ))).obj (quotientSheaf hL) :=
@@ -180,8 +196,9 @@ private noncomputable def toPushforwardQuotientSheaf (hJ : IsAdic J) (hL : IsAdi
       (hJ.exists_pow_succ_le_comap (by simpa using hL.isOpen_pow 1) hφ).choose_spec
 
 omit [IsTopologicalRing A] in
-/-- Reducing to a smaller thickening `O_N` before mapping to `(Spf φ)_* O_L` does not change
-the composite `O_{Spf B} → O_K → (Spf φ)_* O_L`. -/
+/-- Reducing to a smaller thickening $`O_N` before mapping to $`(\operatorname{Spf} \varphi)_* O_L`
+does not change the composite
+$`O_{\operatorname{Spf} B} \to O_K \to (\operatorname{Spf} \varphi)_* O_L`. -/
 private theorem toQuotientSheaf_comp_quotientMap_of_le {N : Ideal B} (hJ : IsAdic J)
     (hN : IsAdic N) (hK : IsAdic K) (hL : IsAdic L) (hNK : N ≤ K) (hKL : K ≤ L.comap φ) :
     toQuotientSheaf hJ hK ≫ quotientMap φ hφ hK hL hKL =
@@ -190,8 +207,8 @@ private theorem toQuotientSheaf_comp_quotientMap_of_le {N : Ideal B} (hJ : IsAdi
     quotientTransition_comp_quotientMap]
 
 omit [IsTopologicalRing A] in
-/-- The composite `O_{Spf B} → O_K → (Spf φ)_* O_L` does not depend on the ideal of definition
-`K` with `φ(K) ⊆ L`. -/
+/-- The composite $`O_{\operatorname{Spf} B} \to O_K \to (\operatorname{Spf} \varphi)_* O_L` does
+not depend on the ideal of definition {lean}`K` with $`\varphi(K) \subseteq L`. -/
 private theorem toPushforwardQuotientSheaf_eq (hJ : IsAdic J) (hK : IsAdic K) (hL : IsAdic L)
     (hKL : K ≤ L.comap φ) :
     toPushforwardQuotientSheaf φ hφ hJ hL =
@@ -206,7 +223,8 @@ private theorem toPushforwardQuotientSheaf_eq (hJ : IsAdic J) (hK : IsAdic K) (h
       ((Ideal.pow_le_pow_right (by omega)).trans hn)]
 
 omit [IsTopologicalRing A] in
-/-- The maps `O_{Spf B} → (Spf φ)_* O_L` are compatible with the reduction maps of `A`. -/
+/-- The maps $`O_{\operatorname{Spf} B} \to (\operatorname{Spf} \varphi)_* O_L` are compatible with
+the reduction maps of {lean}`A`. -/
 private theorem toPushforwardQuotientSheaf_comp_quotientTransition (hJ : IsAdic J) (hL : IsAdic L)
     (hL' : IsAdic L') (hLL' : L ≤ L') :
     toPushforwardQuotientSheaf φ hφ hJ hL ≫
@@ -217,14 +235,16 @@ private theorem toPushforwardQuotientSheaf_comp_quotientTransition (hJ : IsAdic 
     toPushforwardQuotientSheaf_eq φ hφ hJ (is_ideal_adic_pow hJ (Nat.succ_pos _)) hL',
     toQuotientSheaf_pow_succ]
 
-/-- The adjunction between pullback and pushforward of sheaves along `Spf A → Spf B`. Maps into
-the pushforward of `O_{Spf A}` correspond to maps into `O_{Spf A}` itself, which are given by
-compatible families of maps to the thickenings. -/
+/-- The adjunction between pullback and pushforward of sheaves along
+$`\operatorname{Spf} A \to \operatorname{Spf} B`. Maps into the pushforward of
+$`O_{\operatorname{Spf} A}` correspond to maps into $`O_{\operatorname{Spf} A}` itself, which are
+given by compatible families of maps to the thickenings. -/
 private noncomputable abbrev adjunction :=
   TopCat.Sheaf.pullbackPushforwardAdjunction CommRingCat (TopCat.ofHom (comap φ hφ))
 
-/-- The maps corresponding under `adjunction` to the maps `O_{Spf B} → (Spf φ)_* O_L` are
-compatible with the reduction maps of `A`. -/
+/-- The maps corresponding under {name}`adjunction` to the maps
+$`O_{\operatorname{Spf} B} \to (\operatorname{Spf} \varphi)_* O_L` are compatible with the reduction
+maps of {lean}`A`. -/
 private theorem homEquiv_symm_comp_quotientTransition (hJ : IsAdic J) (hI : IsAdic I) {m n : ℕ}
     (h : m ≤ n) :
     ((adjunction φ hφ).homEquiv _ _).symm
@@ -235,13 +255,15 @@ private theorem homEquiv_symm_comp_quotientTransition (hJ : IsAdic J) (hI : IsAd
   rw [← Adjunction.homEquiv_naturality_right_symm,
     toPushforwardQuotientSheaf_comp_quotientTransition]
 
-/-- The **structure-sheaf map** `O_{Spf B} → (Spf φ)_* O_{Spf A}` of the morphism
-`Spf A → Spf B` induced by a continuous ring homomorphism `φ : B → A`
-(EGA I, Ch. I, 10.2.1). On every thickening it is induced by the maps `B ⧸ K → A ⧸ L` for
-ideals of definition with `φ(K) ⊆ L` (`structureSheafMap_comp_toQuotientSheaf`), and these
-projections determine it (`structureSheaf.pushforward_hom_ext`). When `A` and `B` are adically
-complete, it is `φ` on global sections
-(`structureSheafMap_hom_app_top_comp_globalSectionsIso_hom`). -/
+/-- The *structure-sheaf map*
+$`O_{\operatorname{Spf} B} \to (\operatorname{Spf} \varphi)_* O_{\operatorname{Spf} A}` of the
+morphism $`\operatorname{Spf} A \to \operatorname{Spf} B` induced by a continuous ring homomorphism
+$`\varphi : B \to A` (EGA I, Ch. I, 10.2.1). On every thickening it is induced by the maps
+$`B / K \to A / L` for ideals of definition with $`\varphi(K) \subseteq L`
+({forward}`structureSheafMap_comp_toQuotientSheaf`), and these projections determine it
+({forward}`structureSheaf.pushforward_hom_ext`). When {lean}`A` and {lean}`B` are adically complete,
+it is {lean}`φ` on global sections
+({forward}`structureSheafMap_hom_app_top_comp_globalSectionsIso_hom`). -/
 noncomputable def structureSheafMap (hJ : IsAdic J) (hI : IsAdic I) :
     structureSheaf hJ ⟶
       (TopCat.Sheaf.pushforward CommRingCat (TopCat.ofHom (comap φ hφ))).obj (structureSheaf hI) :=
@@ -250,8 +272,9 @@ noncomputable def structureSheafMap (hJ : IsAdic J) (hI : IsAdic I) :
       (toPushforwardQuotientSheaf φ hφ hJ (is_ideal_adic_pow hI n.succ_pos)))
     (homEquiv_symm_comp_quotientTransition φ hφ hJ hI)
 
-/-- The structure-sheaf map projects to every thickening `(Spf φ)_* O_{I ^ (n + 1)}` through the
-map `B ⧸ K → A ⧸ I ^ (n + 1)`, for any ideal of definition `K` with `φ(K) ⊆ I ^ (n + 1)`. -/
+/-- The structure-sheaf map projects to every thickening
+$`(\operatorname{Spf} \varphi)_* O_{I^{n + 1}}` through the map $`B / K \to A / I^{n + 1}`, for any
+ideal of definition {lean}`K` with $`\varphi(K) \subseteq I^{n + 1}`. -/
 @[reassoc]
 theorem structureSheafMap_comp_quotientProjection (hJ : IsAdic J) (hI : IsAdic I) (hK : IsAdic K)
     (n : ℕ) (hKI : K ≤ (I ^ (n + 1)).comap φ) :
@@ -264,8 +287,9 @@ theorem structureSheafMap_comp_quotientProjection (hJ : IsAdic J) (hI : IsAdic I
     Equiv.apply_symm_apply, toPushforwardQuotientSheaf_eq φ hφ hJ hK _ hKI]
 
 omit [IsTopologicalRing B] in
-/-- Morphisms into the pushforward of `O_{Spf A}` along `Spf A → Spf B` are determined by their
-composites with the pushforwards of the projections to the thickenings. -/
+/-- Morphisms into the pushforward of $`O_{\operatorname{Spf} A}` along
+$`\operatorname{Spf} A \to \operatorname{Spf} B` are determined by their composites with the
+pushforwards of the projections to the thickenings. -/
 theorem structureSheaf.pushforward_hom_ext (hI : IsAdic I)
     {F : Sheaf (Opens.grothendieckTopology (TopCat.of (carrier B))) CommRingCat}
     {f g : F ⟶
@@ -278,8 +302,9 @@ theorem structureSheaf.pushforward_hom_ext (hI : IsAdic I)
     rw [← Adjunction.homEquiv_naturality_right_symm, ← Adjunction.homEquiv_naturality_right_symm,
       h n]
 
-/-- The structure-sheaf map projects to every thickening `(Spf φ)_* O_L` through the map
-`B ⧸ K → A ⧸ L`, for ideals of definition `K` of `B` and `L` of `A` with `φ(K) ⊆ L`. -/
+/-- The structure-sheaf map projects to every thickening $`(\operatorname{Spf} \varphi)_* O_L`
+through the map $`B / K \to A / L`, for ideals of definition {lean}`K` of {lean}`B` and {lean}`L` of
+{lean}`A` with $`\varphi(K) \subseteq L`. -/
 @[reassoc]
 theorem structureSheafMap_comp_toQuotientSheaf (hJ : IsAdic J) (hI : IsAdic I) (hK : IsAdic K)
     (hL : IsAdic L) (hKL : K ≤ L.comap φ) :
@@ -296,7 +321,7 @@ theorem structureSheafMap_comp_toQuotientSheaf (hJ : IsAdic J) (hI : IsAdic I) (
     toPushforwardQuotientSheaf_eq φ hφ hJ hK hL hKL]
 
 /-- The structure-sheaf map does not depend on the ideals of definition: it commutes with the
-comparison isomorphisms `structureSheafIso` of `B` and of `A`. -/
+comparison isomorphisms {name}`structureSheafIso` of {lean}`B` and of {lean}`A`. -/
 @[reassoc]
 theorem structureSheafMap_comp_structureSheafIso_hom {I' : Ideal A} {J' : Ideal B}
     (hJ : IsAdic J) (hJ' : IsAdic J') (hI : IsAdic I) (hI' : IsAdic I') :
@@ -314,9 +339,10 @@ theorem structureSheafMap_comp_structureSheafIso_hom {I' : Ideal A} {J' : Ideal 
 
 variable [IsAdicComplete I A] [IsAdicComplete J B]
 
-/-- For adically complete `A` and `B`, the structure-sheaf map of `φ` is `φ` on global sections:
-under the identifications of the global sections of `O_{Spf B}` and `O_{Spf A}` with `B` and `A`,
-it sends `b` to `φ b` (EGA I, Ch. I, 10.2.2). -/
+/-- For adically complete {lean}`A` and {lean}`B`, the structure-sheaf map of {lean}`φ` is {lean}`φ`
+on global sections: under the identifications of the global sections of $`O_{\operatorname{Spf} B}`
+and $`O_{\operatorname{Spf} A}` with {lean}`B` and {lean}`A`, it sends $`b` to $`\varphi b` (EGA I,
+Ch. I, 10.2.2). -/
 @[reassoc]
 theorem structureSheafMap_hom_app_top_comp_globalSectionsIso_hom (hJ : IsAdic J)
     (hI : IsAdic I) :

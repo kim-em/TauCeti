@@ -9,24 +9,29 @@ public import TauCeti.AlgebraicGeometry.FiniteEtale.Fiber
 public import TauCeti.AlgebraicGeometry.Gluing.Pushout
 import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing finite étale covers along two opens
 
-Let `S` be covered by the images of two open immersions `j₁ : W₁ ⟶ S` and `j₂ : W₂ ⟶ S`, with
-overlap `W₁₂ = W₁ ×_S W₂` and inclusions `i₁ : W₁₂ ⟶ W₁`, `i₂ : W₁₂ ⟶ W₂`. Finite étale covers
-`Y₁` of `W₁` and `Y₂` of `W₂` together with an isomorphism `e` between their restrictions to
-`W₁₂` glue to a finite étale cover `Y` of `S` whose restrictions to `W₁` and `W₂` are `Y₁` and `Y₂`,
-compatibly with `e` (`TauCeti.FiniteEtaleScheme.exists_pullback_iso_of_isPullback`).
+Let $`S` be covered by the images of two open immersions $`j_1 : W_1 \longrightarrow S` and
+$`j_2 : W_2 \longrightarrow S`, with overlap $`W_{12} = W_1 \times_S W_2` and inclusions
+$`i_1 : W_{12} \longrightarrow W_1`, $`i_2 : W_{12} \longrightarrow W_2`. Finite étale covers $`Y_1`
+of $`W_1` and $`Y_2` of $`W_2` together with an isomorphism $`e` between their restrictions to
+$`W_{12}` glue to a finite étale cover $`Y` of $`S` whose restrictions to $`W_1` and $`W_2` are
+$`Y_1` and $`Y_2`, compatibly with $`e`
+({forward}`TauCeti.FiniteEtaleScheme.exists_pullback_iso_of_isPullback`).
 
-The glued scheme is the pushout of `Y₁` and `Y₂` along `Y₁ ×_{W₁} W₁₂`, which `e` identifies with
-the open `Y₂ ×_{W₂} W₁₂` of `Y₂`. Its inverse images of `W₁` and `W₂` are `Y₁` and `Y₂`
-(`AlgebraicGeometry.Scheme.isPullback_pushout_desc_comp_inl`), so it is finite and étale over `S`,
-these properties being local on the target.
+The glued scheme is the pushout of $`Y_1` and $`Y_2` along $`Y_1 \times_{W_1} W_{12}`, which $`e`
+identifies with the open $`Y_2 \times_{W_2} W_{12}` of $`Y_2`. Its inverse images of $`W_1` and
+$`W_2` are $`Y_1` and $`Y_2` ({name}`AlgebraicGeometry.Scheme.isPullback_pushout_desc_comp_inl`), so
+it is finite and étale over $`S`, these properties being local on the target.
 
-This is how a finite étale cover of an open `U` is extended across an open `W`: a cover of `W`
-which agrees with the given one over `U ∩ W` glues with it to a cover of `U ∪ W`. Extensions of
-covers obtained locally, for instance by spreading out a cover of the spectrum of a local ring to
+This is how a finite étale cover of an open $`U` is extended across an open $`W`: a cover of $`W`
+which agrees with the given one over $`U \cap W` glues with it to a cover of $`U \cup W`. Extensions
+of covers obtained locally, for instance by spreading out a cover of the spectrum of a local ring to
 a neighbourhood of the point, are assembled in this way.
 
 ## References
@@ -50,12 +55,13 @@ variable {S W₁ W₂ W₁₂ : Scheme.{u}} {i₁ : W₁₂ ⟶ W₁} {i₂ : W�
   {j₂ : W₂ ⟶ S} [IsOpenImmersion i₁] [IsOpenImmersion i₂] [IsOpenImmersion j₁]
   [IsOpenImmersion j₂] {Y₁ : FiniteEtaleScheme W₁} {Y₂ : FiniteEtaleScheme W₂}
 
-/-- **Gluing finite étale covers along two opens.** Let `j₁ : W₁ ⟶ S` and `j₂ : W₂ ⟶ S` be open
-immersions covering `S`, with overlap `W₁₂` given by a cartesian square `i₁ ≫ j₁ = i₂ ≫ j₂`. Let
-`Y₁` and `Y₂` be finite étale covers of `W₁` and `W₂`, and `e` an isomorphism between their
-restrictions to `W₁₂`. Then there is a finite étale cover `Y` of `S` whose restrictions to `W₁` and
-`W₂` are isomorphic to `Y₁` and `Y₂`, such that the two resulting embeddings of the overlap
-`Y₁ ×_{W₁} W₁₂` into `Y`, directly and through `e`, agree. -/
+/-- *Gluing finite étale covers along two opens.* Let $`j_1 : W_1 \longrightarrow S` and
+$`j_2 : W_2 \longrightarrow S` be open immersions covering {lean}`S`, with overlap {lean}`W₁₂` given
+by a cartesian square $`i_1 \gg j_1 = i_2 \gg j_2`. Let {lean}`Y₁` and {lean}`Y₂` be finite étale
+covers of {lean}`W₁` and {lean}`W₂`, and {lean}`e` an isomorphism between their restrictions to
+{lean}`W₁₂`. Then there is a finite étale cover $`Y` of {lean}`S` whose restrictions to {lean}`W₁`
+and {lean}`W₂` are isomorphic to {lean}`Y₁` and {lean}`Y₂`, such that the two resulting embeddings
+of the overlap $`Y_1 \times_{W_1} W_{12}` into $`Y`, directly and through {lean}`e`, agree. -/
 theorem exists_pullback_iso_of_isPullback (h : IsPullback i₁ i₂ j₁ j₂)
     (hcover : j₁.opensRange ⊔ j₂.opensRange = ⊤)
     (e : (pullback i₁).obj Y₁ ≅ (pullback i₂).obj Y₂) :

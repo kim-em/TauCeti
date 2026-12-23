@@ -6,41 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite fibres
 
-For a morphism of schemes `f : X ⟶ Y` and a point `y` of `Y`, this file relates finiteness of
-the fibre morphism `f⁻¹(y) ⟶ Spec κ(y)` to the set-theoretic fibre `f ⁻¹' {y}`. When the fibre
-morphism is finite, the scheme-theoretic fibre is Artinian, the set-theoretic fibre is finite
-and discrete, and a morphism locally of finite type is quasi-finite at each point of that fibre.
-For `f` locally of finite type, the fibre morphism at `y` is finite exactly when the
-set-theoretic fibre is finite.
+For a morphism of schemes $`f : X \longrightarrow Y` and a point $`y` of $`Y`, this file relates
+finiteness of the fibre morphism $`f^{-1}(y) \longrightarrow \operatorname{Spec} \kappa(y)` to the
+set-theoretic fibre {forward_lean}`f ⁻¹' {y}`. When the fibre morphism is finite, the
+scheme-theoretic fibre is Artinian, the set-theoretic fibre is finite and discrete, and a morphism
+locally of finite type is quasi-finite at each point of that fibre. For $`f` locally of finite type,
+the fibre morphism at $`y` is finite exactly when the set-theoretic fibre is finite.
 
 These are pointwise forms of Mathlib's
-`AlgebraicGeometry.locallyQuasiFinite_iff_isFinite_fiber` and
-`AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton`, which concern all fibres at
-once. They are used for morphisms that are only controlled over some points of the target,
-such as alterations over the generic points of their target.
+{name}`AlgebraicGeometry.locallyQuasiFinite_iff_isFinite_fiber` and
+{name}`AlgebraicGeometry.locallyQuasiFinite_iff_finite_preimage_singleton`, which concern all fibres
+at once. They are used for morphisms that are only controlled over some points of the target, such
+as alterations over the generic points of their target.
 
 Base change of a quasi-compact, locally quasi-finite morphism to a field is finite.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isFinite_fiberToSpecResidueField_of_comp`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFinite_fiberToSpecResidueField_of_comp`:
   finiteness of a composite fibre implies finiteness of the first morphism's fibre.
-* `AlgebraicGeometry.Scheme.Hom.isFinite_pullback_snd_of_field`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFinite_pullback_snd_of_field`:
   base change of a quasi-compact, locally quasi-finite morphism to a field is finite.
-* `AlgebraicGeometry.Scheme.Hom.isArtinianScheme_fiber_of_isFinite_fiberToSpecResidueField`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.isArtinianScheme_fiber_of_isFinite_fiberToSpecResidueField`:
   a fibre that is finite over the residue field of its point is an Artinian scheme.
-* `AlgebraicGeometry.Scheme.Hom.isDiscrete_preimage_singleton_of_isFinite_fiberToSpecResidueField`
-  and `AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton_of_isFinite_fiberToSpecResidueField`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.isDiscrete_preimage_singleton_of_isFinite_fiberToSpecResidueField`
+  and
+  {forward}`AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton_of_isFinite_fiberToSpecResidueField`:
   a finite fibre morphism has a discrete and finite set-theoretic fibre.
-* `AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_isFinite_fiberToSpecResidueField`: a morphism
-  locally of finite type is quasi-finite at each point of a fibre whose fibre morphism is finite.
-* `AlgebraicGeometry.Scheme.Hom.isFinite_fiberToSpecResidueField_iff_finite_preimage_singleton`:
-  for morphisms locally of finite type, the fibre morphism is finite exactly when the
-  set-theoretic fibre is finite.
+* {forward}`AlgebraicGeometry.Scheme.Hom.quasiFiniteAt_of_isFinite_fiberToSpecResidueField`: a
+  morphism locally of finite type is quasi-finite at each point of a fibre whose fibre morphism is
+  finite.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isFinite_fiberToSpecResidueField_iff_finite_preimage_singleton`:
+  for morphisms locally of finite type, the fibre morphism is finite exactly when the set-theoretic
+  fibre is finite.
 -/
 
 public section
@@ -54,7 +59,8 @@ universe u
 
 variable {X Y Z : Scheme.{u}}
 
-/-- If the fibre of `f ≫ g` over `g y` is finite, then the fibre of `f` over `y` is finite. -/
+/-- If the fibre of $`f \gg g` over {lean}`g y` is finite, then the fibre of {lean}`f` over
+{lean}`y` is finite. -/
 theorem isFinite_fiberToSpecResidueField_of_comp (f : X ⟶ Y) (g : Y ⟶ Z) (y : Y)
     [IsFinite ((f ≫ g).fiberToSpecResidueField (g y))] :
     IsFinite (f.fiberToSpecResidueField y) := by
@@ -98,23 +104,23 @@ instance isFinite_pullback_snd_of_field (f : X ⟶ Y) [LocallyQuasiFinite f] [Qu
   have : IsLocallyArtinian (Spec (.of K)) := Scheme.isLocallyArtinianScheme_Spec.mpr inferInstance
   exact IsFinite.of_locallyQuasiFinite _
 
-/-- The scheme-theoretic fibre of `f` at `y` is an Artinian scheme when it is finite over
-`Spec κ(y)`. -/
+/-- The scheme-theoretic fibre of {lean}`f` at {lean}`y` is an Artinian scheme when it is finite
+over $`\operatorname{Spec} \kappa(y)`. -/
 theorem isArtinianScheme_fiber_of_isFinite_fiberToSpecResidueField (f : X ⟶ Y) (y : Y)
     [IsFinite (f.fiberToSpecResidueField y)] : IsArtinianScheme (f.fiber y) where
   toIsLocallyArtinian := .of_locallyQuasiFinite (f.fiberToSpecResidueField y)
   toCompactSpace := QuasiCompact.compactSpace_of_compactSpace (f.fiberToSpecResidueField y)
 
-/-- If the fibre morphism `f⁻¹(y) ⟶ Spec κ(y)` is finite, the fibre `f ⁻¹' {y}` is
-discrete. -/
+/-- If the fibre morphism $`f^{-1}(y) \longrightarrow \operatorname{Spec} \kappa(y)` is finite, the
+fibre {lean}`f ⁻¹' {y}` is discrete. -/
 theorem isDiscrete_preimage_singleton_of_isFinite_fiberToSpecResidueField (f : X ⟶ Y) (y : Y)
     [IsFinite (f.fiberToSpecResidueField y)] : IsDiscrete (f ⁻¹' {y}) := by
   have := f.isArtinianScheme_fiber_of_isFinite_fiberToSpecResidueField y
   simpa [range_fiberι] using
     (isDiscrete_univ_iff.mpr inferInstance).image (f.fiberι y).isEmbedding.toIsInducing
 
-/-- If the fibre morphism `f⁻¹(y) ⟶ Spec κ(y)` is finite, the fibre `f ⁻¹' {y}` is a finite
-set. -/
+/-- If the fibre morphism $`f^{-1}(y) \longrightarrow \operatorname{Spec} \kappa(y)` is finite, the
+fibre {lean}`f ⁻¹' {y}` is a finite set. -/
 theorem finite_preimage_singleton_of_isFinite_fiberToSpecResidueField (f : X ⟶ Y) (y : Y)
     [IsFinite (f.fiberToSpecResidueField y)] : (f ⁻¹' {y}).Finite := by
   have := f.isArtinianScheme_fiber_of_isFinite_fiberToSpecResidueField y
@@ -127,8 +133,9 @@ theorem quasiFiniteAt_of_isFinite_fiberToSpecResidueField {f : X ⟶ Y} [Locally
   have := f.isArtinianScheme_fiber_of_isFinite_fiberToSpecResidueField (f x)
   exact quasiFiniteAt_iff_isOpen_singleton_asFiber.mpr (isOpen_discrete _)
 
-/-- For a morphism locally of finite type, the fibre morphism `f⁻¹(y) ⟶ Spec κ(y)` is finite
-exactly when the fibre `f ⁻¹' {y}` is a finite set. -/
+/-- For a morphism locally of finite type, the fibre morphism
+$`f^{-1}(y) \longrightarrow \operatorname{Spec} \kappa(y)` is finite exactly when the fibre
+{lean}`f ⁻¹' {y}` is a finite set. -/
 theorem isFinite_fiberToSpecResidueField_iff_finite_preimage_singleton (f : X ⟶ Y)
     [LocallyOfFiniteType f] (y : Y) :
     IsFinite (f.fiberToSpecResidueField y) ↔ (f ⁻¹' {y}).Finite := by

@@ -16,22 +16,24 @@ import TauCeti.NumberTheory.LocalField.RootsOfUnity.AlgebraicClosure
 import TauCeti.RingTheory.RootsOfUnity.Endomorphism
 import TauCeti.Topology.Algebra.UniformRing
 
+set_option doc.verso true
+
 /-!
 # Arithmetic inertia acts unipotently on Tate-curve torsion
 
-For a Tate curve over a nonarchimedean local field `K`, every element of arithmetic inertia
-satisfies `(σ - 1)² = 0` on torsion of order prime to the residue characteristic, and on the
+For a Tate curve over a nonarchimedean local field $`K`, every element of arithmetic inertia
+satisfies $`(\sigma - 1)^2 = 0` on torsion of order prime to the residue characteristic, and on the
 corresponding Tate modules over the algebraic closure.
 
 More generally, an endomorphism of an algebraic extension that contains and fixes a primitive
-`m`-th root of unity acts with square-zero displacement on `m`-torsion. The spectral norm makes
-the endomorphism continuous; the image of the primitive root generates the `m`-th roots of unity
+$`m`-th root of unity acts with square-zero displacement on $`m`-torsion. The spectral norm makes
+the endomorphism continuous; the image of the primitive root generates the $`m`-th roots of unity
 in the completion as well. Injectivity of the point map descends the uniformization identity.
 
 ## References
 
-* J. H. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, V.3 and V.6.
-* J.-P. Serre, *Local Fields*, Chapter II, §2 and Chapter III, §5.
+* J. H. Silverman, _Advanced Topics in the Arithmetic of Elliptic Curves_, V.3 and V.6.
+* J.-P. Serre, _Local Fields_, Chapter II, §2 and Chapter III, §5.
 -/
 
 public noncomputable section
@@ -47,8 +49,8 @@ variable {K L : Type*} [NormedField K] [CompleteSpace K] [IsUltrametricDist K]
   [Field L] [Algebra K L] [Algebra.IsAlgebraic K L] [DecidableEq L]
   (q : Kˣ) (hq : ‖(q : K)‖ < 1)
 
-/-- An endomorphism of an algebraic extension fixing a primitive `m`-th root of unity acts
-with square-zero displacement on the `m`-torsion of a Tate curve over that extension. -/
+/-- An endomorphism of an algebraic extension fixing a primitive {lean}`m`-th root of unity acts
+with square-zero displacement on the {lean}`m`-torsion of a Tate curve over that extension. -/
 theorem torsionByMap_tateCurveAt_sub_id_sq_eq_zero_of_isAlgebraic {m : ℕ} [NeZero m]
     (σ : L →ₐ[K] L) {η : L} (hη : IsPrimitiveRoot η m) (hfix : σ η = η) :
     (torsionByMap (m : ℤ) (Point.map (W' := (tateCurveAt q hq).toAffine) σ).toIntLinearMap -
@@ -95,8 +97,8 @@ theorem torsionByMap_tateCurveAt_sub_id_sq_eq_zero_of_isAlgebraic {m : ℕ} [NeZ
     LinearMap.zero_apply, ZeroMemClass.coe_zero] at h ⊢
   simpa only [map_sub (Point.map ι), ← hcomm, map_zero] using h
 
-/-- An automorphism of an algebraic extension that fixes a primitive root at every `ℓ`-power
-level acts with square-zero displacement on the `ℓ`-adic Tate module of a Tate curve. -/
+/-- An automorphism of an algebraic extension that fixes a primitive root at every {lean}`ℓ`-power
+level acts with square-zero displacement on the {lean}`ℓ`-adic Tate module of a Tate curve. -/
 theorem tateModuleGaloisRepresentation_tateCurveAt_sub_one_sq_eq_zero_of_isAlgebraic
     (ℓ : ℕ) [Fact ℓ.Prime] (σ : L ≃ₐ[K] L)
     (hζ : ∀ n : ℕ, ∃ η : L, IsPrimitiveRoot η (ℓ ^ n) ∧ σ η = η) :
@@ -114,7 +116,7 @@ variable {K : Type*} [NormedField K] [IsUltrametricDist K]
   (q : Kˣ) (hq : ‖(q : K)‖ < 1)
 
 /-- Arithmetic inertia has square-zero displacement on the prime-to-residue-characteristic
-`m`-torsion of a Tate curve over the algebraic closure. -/
+{lean}`m`-torsion of a Tate curve over the algebraic closure. -/
 theorem torsionByMap_tateCurveAt_sub_id_sq_eq_zero_of_mem_inertiaSubgroup {m : ℕ}
     (hm : m.Coprime (ringChar 𝓀[K])) {σ : Gal(AlgebraicClosure K/K)}
     (hσ : σ ∈ inertiaSubgroup K) :

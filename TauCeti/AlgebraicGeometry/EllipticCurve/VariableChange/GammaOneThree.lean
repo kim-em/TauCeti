@@ -11,58 +11,74 @@ public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Mathlib.RingTheory.Trace.Defs
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The arrows of the `Γ₁(3)` Hopf algebroid
+# The arrows of the $`\Gamma_1(3)` Hopf algebroid
 
-An elliptic curve over a field with a point `P` of exact order `3` can be moved so that
-`P = (0, 0)` with flex tangent `Y = 0`; it then has the form `Y² + a₁XY + a₃Y = X³`
-(`WeierstrassCurve.gammaOneThreeForm`). The coordinate changes
-`(u, r, s, t)` with `u = 1` preserving this form are the arrows of Bauer's Hopf algebroid
-`(A', Γ')` with `A' = ℤ₍₂₎[a₁, a₃]`, the `2`-local presentation of curves with a `Γ₁(3)`-structure.
-The `u = 1` normalization is the graded convention: the weights `1` and `3` of `a₁` and `a₃` record
-the action of `u`.
+An elliptic curve over a field with a point $`P` of exact order $`3` can be moved so that
+$`P = (0, 0)` with flex tangent $`Y = 0`; it then has the form $`Y^2 + a_1XY + a_3Y = X^3`
+({name}`WeierstrassCurve.gammaOneThreeForm`). The coordinate changes $`(u, r, s, t)` with $`u = 1`
+preserving this form are the arrows of Bauer's Hopf algebroid $`(A', \Gamma')` with
+$`A' = \mathbb{Z}_{(2)}[a_1, a_3]`, the $`2`-local presentation of curves with a
+$`\Gamma_1(3)`-structure. The $`u = 1` normalization is the graded convention: the weights $`1` and
+$`3` of $`a_1` and $`a_3` record the action of $`u`.
 
-This file works over an arbitrary commutative ring `B` with a fixed curve
-`W = gammaOneThreeForm a₁ a₃`; the universal case `B = A'`, `a₁, a₃` the indeterminates, is Bauer's.
-The arrow ring is `Γ = B[r, s, t] / (a₂, a₄, a₆)`
-(`TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing`), the quotient by the coefficients `a₂`, `a₄`, `a₆`
-of the image of `W` under `(1, r, s, t)`, computed with Mathlib's
-`WeierstrassCurve.variableChange_def`. Its `B`-algebra maps to `D` classify the coordinate changes
-`(1, r, s, t)` over `D` carrying `W` to a curve of the same form (`ArrowRing.arrowEquiv`). The
-universal arrow carries `W` to `gammaOneThreeForm (a₁ + 2s) (a₃ + r a₁ + 2t)`
-(`ArrowRing.target_eq`); in the universal case these two coefficients are the right unit `η_R(a₁)`
-and `η_R(a₃)`.
+This file works over an arbitrary commutative ring $`B` with a fixed curve
+$`W = \operatorname{gammaOneThreeForm}(a_1, a_3)`; the universal case $`B = A'`, $`a_1, a_3` the
+indeterminates, is Bauer's. The arrow ring is $`\Gamma = B[r, s, t] / (a_2, a_4, a_6)`
+({forward}`TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing`), the quotient by the coefficients $`a_2`,
+$`a_4`, $`a_6` of the image of $`W` under $`(1, r, s, t)`, computed with Mathlib's
+{name}`WeierstrassCurve.variableChange_def`. Its $`B`-algebra maps to $`D` classify the coordinate
+changes $`(1, r, s, t)` over $`D` carrying $`W` to a curve of the same form
+({forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.arrowEquiv)}`ArrowRing.arrowEquiv`).
+The universal arrow carries $`W` to $`\operatorname{gammaOneThreeForm}(a_1 + 2s, a_3 + r(a_1) + 2t)`
+({forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.target_eq)}`ArrowRing.target_eq`);
+in the universal case these two coefficients are the right unit $`\eta_R(a_1)` and $`\eta_R(a_3)`.
 
-When `3` is invertible, the relation `a₂ = 0` reads `r = (s² + a₁s) / 3`, and `Γ` is a free
-`B`-module with basis `1, s, s², s³, t, st, s²t, s³t` (`ArrowRing.basis`, `ArrowRing.finrank_eq`):
-there are eight such arrows out of `W`, one for each point of order `3` of a smooth geometric
-fibre. The transfer is the trace of multiplication `Algebra.trace B Γ`. On the basis it takes the
-values
-`8, -4a₁, 2a₁², -a₁³, a₁³/3 - 4a₃, -2a₁a₃, -a₁⁵/3 + 9a₁²a₃, a₁⁶/3 - 7a₁³a₃ - 27a₃²`
-(`ArrowRing.trace_basis`). In terms of the invariants `c₄ = a₁⁴ - 24a₁a₃` and
-`c₆ = -a₁⁶ + 36a₁³a₃ - 216a₃²` of `W`:
+When $`3` is invertible, the relation $`a_2 = 0` reads $`r = (s^2 + a_1s) / 3`, and $`\Gamma` is a
+free $`B`-module with basis $`1, s, s^2, s^3, t, st, s^2t, s^3t`
+({forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.basis)}`ArrowRing.basis`,
+{forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.finrank_eq)}`ArrowRing.finrank_eq`):
+there are eight such arrows out of $`W`, one for each point of order $`3` of a smooth geometric
+fibre. The transfer is the trace of multiplication $`\operatorname{tr}_{\Gamma/B}`. On the basis it
+takes the values
+$`8, -4a_1, 2a_1^2, -a_1^3, a_1^3/3 - 4a_3, -2a_1a_3, -a_1^5/3 + 9a_1^2a_3, a_1^6/3 - 7a_1^3a_3 - 27a_3^2`
+({forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.trace_basis)}`ArrowRing.trace_basis`).
+In terms of the invariants $`c_4 = a_1^4 - 24a_1a_3` and $`c_6 = -a_1^6 + 36a_1^3a_3 - 216a_3^2` of
+$`W`:
 
-* `Tr(1) = 8` (`ArrowRing.trace_one`);
-* `Tr(3 η_R(a₁) η_R(a₃)) = 2c₄` (`ArrowRing.trace_three_mul_target_a₁_mul_target_a₃`);
-* `Tr(27 η_R(a₃)²) = 2c₆` (`ArrowRing.trace_twentySeven_mul_target_a₃_sq`);
-* `Tr(η_R(a₁)⁴) = 24c₄` and `Tr(η_R(a₁)³ η_R(a₃)) = 2c₆`;
-* `Tr(η_R(a₁)) = Tr(η_R(a₃)) = 0`, as there are no level-one forms of weight `1` or `3`.
+* $`\operatorname{Tr}(1) = 8`
+  ({forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.trace_one)}`ArrowRing.trace_one`);
+* $`\operatorname{Tr}(3 \eta_R(a_1) \eta_R(a_3)) = 2c_4`
+  ({forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.trace_three_mul_target_a₁_mul_target_a₃)}`ArrowRing.trace_three_mul_target_a₁_mul_target_a₃`);
+* $`\operatorname{Tr}(27 \eta_R(a_3)^2) = 2c_6`
+  ({forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.trace_twentySeven_mul_target_a₃_sq)}`ArrowRing.trace_twentySeven_mul_target_a₃_sq`);
+* $`\operatorname{Tr}(\eta_R(a_1)^4) = 24c_4` and
+  $`\operatorname{Tr}(\eta_R(a_1)^3 \eta_R(a_3)) = 2c_6`;
+* $`\operatorname{Tr}(\eta_R(a_1)) = \operatorname{Tr}(\eta_R(a_3)) = 0`, as there are no level-one
+  forms of weight $`1` or $`3`.
 
-So `8`, `2c₄` and `2c₆` lie in the image of the transfer.
+So $`8`, $`2c_4` and $`2c_6` lie in the image of the transfer.
 
 ## Implementation notes
 
-The eight monomials span `Γ` because their span is stable under multiplication by `s` and `t`;
-the products are reduced by explicit identities. For linear independence, `B[r, s, t]` acts on `B⁸`
-through the commuting matrices of multiplication by `s` and `9t` in the basis; evaluating at the
-first standard basis vector kills the relations and sends the eight monomials to the standard basis.
-The polynomial identities are checked by `linear_combination`, with cofactors found by polynomial
-division in `s` and `t`.
+The eight monomials span $`\Gamma` because their span is stable under multiplication by
+{forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.s)}`s` and
+{forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.t)}`t`; the products are reduced by
+explicit identities. For linear independence, $`B[r, s, t]` acts on $`B^8` through the commuting
+matrices of multiplication by {forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.s)}`s`
+and $`9t` in the basis; evaluating at the first standard basis vector kills the relations and sends
+the eight monomials to the standard basis. The polynomial identities are checked by
+{tactic}`linear_combination`, with cofactors found by polynomial division in
+{forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.s)}`s` and
+{forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.t)}`t`.
 
 ## References
 
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, in *Groups, homotopy and
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, in *Groups, homotopy and
   configuration spaces*, Geom. Topol. Monogr. 13 (2008), §7.
 * C. Carrick, J. Davies, S. van Nigtevecht, *The descent spectral sequence for topological modular
   forms*, arXiv:2412.01640, Proposition 4.6 and Corollary 4.9.
@@ -81,8 +97,12 @@ variable {B : Type*} [CommRing B] (a₁ a₃ : B)
 /-! ### The arrow ring -/
 
 variable (B) in
-/-- The coordinate change `(1, r, s, t)` over `B[r, s, t]`, with `r`, `s`, `t` the
-indeterminates `X 0`, `X 1`, `X 2`. -/
+/-- The coordinate change $`(1, r, s, t)` over $`B[r, s, t]`, with
+{forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.r)}`r`,
+{forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.s)}`s`,
+{forward (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.t)}`t` the indeterminates
+{lean}`(X 0 : MvPolynomial (Fin 3) B)`, {lean}`(X 1 : MvPolynomial (Fin 3) B)`,
+{lean}`(X 2 : MvPolynomial (Fin 3) B)`. -/
 def strictChange : VariableChange (MvPolynomial (Fin 3) B) := ⟨1, X 0, X 1, X 2⟩
 
 section
@@ -96,23 +116,24 @@ variable (B)
 
 end
 
-/-- The ideal of `B[r, s, t]` generated by the coefficients `a₂`, `a₄`, `a₆` of the image of
-`Y² + a₁XY + a₃Y = X³` under the coordinate change `(1, r, s, t)`. -/
+/-- The ideal of $`B[r, s, t]` generated by the coefficients {name}`a₂`, {name}`a₄`, {name}`a₆` of
+the image of $`Y^2 + a_1XY + a_3Y = X^3` under the coordinate change $`(1, r, s, t)`. -/
 def arrowIdeal : Ideal (MvPolynomial (Fin 3) B) :=
   Ideal.span {(strictChange B • (gammaOneThreeForm a₁ a₃).map C).a₂,
     (strictChange B • (gammaOneThreeForm a₁ a₃).map C).a₄,
     (strictChange B • (gammaOneThreeForm a₁ a₃).map C).a₆}
 
-/-- `arrowIdeal a₁ a₃` is generated by the coefficients `a₂`, `a₄`, `a₆` of the image of
-`Y² + a₁XY + a₃Y = X³` under `(1, r, s, t)`. -/
+/-- {lean}`arrowIdeal a₁ a₃` is generated by the coefficients {name}`a₂`, {name}`a₄`, {name}`a₆` of
+the image of $`Y^2 + a_1XY + a_3Y = X^3` under $`(1, r, s, t)`. -/
 theorem arrowIdeal_def : arrowIdeal a₁ a₃ =
     Ideal.span {(strictChange B • (gammaOneThreeForm a₁ a₃).map C).a₂,
       (strictChange B • (gammaOneThreeForm a₁ a₃).map C).a₄,
       (strictChange B • (gammaOneThreeForm a₁ a₃).map C).a₆} :=
   (rfl)
 
-/-- Under a `B`-algebra map `φ` out of `B[r, s, t]`, the image of `Y² + a₁XY + a₃Y = X³` under the
-coordinate change `(1, r, s, t)` becomes its image under `(1, φ r, φ s, φ t)`. -/
+/-- Under a {lean}`B`-algebra map {lean}`φ` out of $`B[r, s, t]`, the image of
+$`Y^2 + a_1XY + a_3Y = X^3` under the coordinate change $`(1, r, s, t)` becomes its image under
+$`(1, \varphi r, \varphi s, \varphi t)`. -/
 theorem map_strictChange_smul {D : Type*} [CommRing D] [Algebra B D]
     (φ : MvPolynomial (Fin 3) B →ₐ[B] D) :
     (strictChange B • (gammaOneThreeForm a₁ a₃).map C).map φ.toRingHom =
@@ -123,21 +144,21 @@ theorem map_strictChange_smul {D : Type*} [CommRing D] [Algebra B D]
   · ext <;> simp [strictChange, VariableChange.map]
   · simp
 
-/-- The ring `Γ = B[r, s, t] / (a₂, a₄, a₆)` of coordinate changes `(1, r, s, t)` that carry
-`Y² + a₁XY + a₃Y = X³` to a curve of the same form. -/
+/-- The ring $`\Gamma = B[r, s, t] / (a_2, a_4, a_6)` of coordinate changes $`(1, r, s, t)` that
+carry $`Y^2 + a_1XY + a_3Y = X^3` to a curve of the same form. -/
 abbrev ArrowRing : Type _ := MvPolynomial (Fin 3) B ⧸ arrowIdeal a₁ a₃
 
 namespace ArrowRing
 
 variable {a₁ a₃}
 
-/-- The coordinate `r` of the universal arrow. -/
+/-- The coordinate {name}`r` of the universal arrow. -/
 def r : ArrowRing a₁ a₃ := Ideal.Quotient.mk _ (X 0)
 
-/-- The coordinate `s` of the universal arrow. -/
+/-- The coordinate {name}`s` of the universal arrow. -/
 def s : ArrowRing a₁ a₃ := Ideal.Quotient.mk _ (X 1)
 
-/-- The coordinate `t` of the universal arrow. -/
+/-- The coordinate {name}`t` of the universal arrow. -/
 def t : ArrowRing a₁ a₃ := Ideal.Quotient.mk _ (X 2)
 
 @[simp] theorem mk_X_zero : Ideal.Quotient.mk (arrowIdeal a₁ a₃) (X 0) = r := (rfl)
@@ -145,7 +166,7 @@ def t : ArrowRing a₁ a₃ := Ideal.Quotient.mk _ (X 2)
 @[simp] theorem mk_X_two : Ideal.Quotient.mk (arrowIdeal a₁ a₃) (X 2) = t := (rfl)
 
 variable (a₁ a₃) in
-/-- The universal arrow: the coordinate change `(1, r, s, t)` over `Γ`. -/
+/-- The universal arrow: the coordinate change $`(1, r, s, t)` over $`\Gamma`. -/
 def universalChange : VariableChange (ArrowRing a₁ a₃) := ⟨1, r, s, t⟩
 
 section
@@ -160,13 +181,13 @@ variable (a₁ a₃)
 end
 
 variable (a₁ a₃) in
-/-- The target of the universal arrow, the image of `Y² + a₁XY + a₃Y = X³` under
-`universalChange`. -/
+/-- The target of the universal arrow, the image of $`Y^2 + a_1XY + a_3Y = X^3` under
+{name}`universalChange`. -/
 def target : WeierstrassCurve (ArrowRing a₁ a₃) :=
   universalChange a₁ a₃ • (gammaOneThreeForm a₁ a₃).map (algebraMap B (ArrowRing a₁ a₃))
 
 variable (a₁ a₃) in
-/-- `target a₁ a₃` is the image of `Y² + a₁XY + a₃Y = X³` under the universal arrow. -/
+/-- {lean}`target a₁ a₃` is the image of $`Y^2 + a_1XY + a_3Y = X^3` under the universal arrow. -/
 theorem target_def : target a₁ a₃ =
     universalChange a₁ a₃ • (gammaOneThreeForm a₁ a₃).map (algebraMap B (ArrowRing a₁ a₃)) :=
   (rfl)
@@ -185,8 +206,8 @@ private theorem target_eq_map : target a₁ a₃ =
   rw [← map_variableChange, universalChange_map_mk, WeierstrassCurve.map_map, target_def,
     ← MvPolynomial.algebraMap_eq, Ideal.Quotient.mk_comp_algebraMap]
 
-/-- The universal arrow carries `Y² + a₁XY + a₃Y = X³` to the curve of the same form with
-coefficients `a₁ + 2s` and `a₃ + r a₁ + 2t`. -/
+/-- The universal arrow carries $`Y^2 + a_1XY + a_3Y = X^3` to the curve of the same form with
+coefficients $`a_1 + 2s` and $`a_3 + r a_1 + 2t`. -/
 @[simp]
 theorem target_eq : target a₁ a₃ = gammaOneThreeForm
     (algebraMap B _ a₁ + 2 * s) (algebraMap B _ a₃ + r * algebraMap B _ a₁ + 2 * t) := by
@@ -207,10 +228,10 @@ theorem target_eq : target a₁ a₃ = gammaOneThreeForm
   · rw [gammaOneThreeForm_a₆]; exact h₆
 
 variable (a₁ a₃) in
-/-- **`Γ` corepresents the arrows.** `B`-algebra maps `Γ → D` correspond to coordinate changes
-`(1, r, s, t)` over `D` carrying `Y² + a₁XY + a₃Y = X³` to a curve with `a₂ = a₄ = a₆ = 0`, that is,
-to a curve of the same form; the correspondence sends `φ` to the image of
-`universalChange a₁ a₃`. -/
+/-- *$`\Gamma` corepresents the arrows.* {lean}`B`-algebra maps $`\Gamma \to D` correspond to
+coordinate changes $`(1, r, s, t)` over {lean}`D` carrying $`Y^2 + a_1XY + a_3Y = X^3` to a curve
+with $`a_2 = a_4 = a_6 = 0`, that is, to a curve of the same form; the correspondence sends
+$`\varphi` to the image of {lean}`universalChange a₁ a₃`. -/
 def arrowEquiv (D : Type*) [CommRing D] [Algebra B D] :
     (ArrowRing a₁ a₃ →ₐ[B] D) ≃ {C : VariableChange D // C.u = 1 ∧
       (C • (gammaOneThreeForm a₁ a₃).map (algebraMap B D)).a₂ = 0 ∧
@@ -256,7 +277,7 @@ def arrowEquiv (D : Type*) [CommRing D] [Algebra B D] :
       simp
 
 variable (a₁ a₃) in
-/-- `arrowEquiv` sends `φ` to the image of the universal arrow under `φ`. -/
+/-- {name}`arrowEquiv` sends {lean}`φ` to the image of the universal arrow under {lean}`φ`. -/
 @[simp]
 theorem coe_arrowEquiv_apply (D : Type*) [CommRing D] [Algebra B D] (φ : ArrowRing a₁ a₃ →ₐ[B] D) :
     (arrowEquiv a₁ a₃ D φ : VariableChange D) =
@@ -264,7 +285,7 @@ theorem coe_arrowEquiv_apply (D : Type*) [CommRing D] [Algebra B D] (φ : ArrowR
   (rfl)
 
 variable (a₁ a₃) in
-/-- The `B`-algebra map classifying `C` sends the universal arrow to `C`. -/
+/-- The {lean}`B`-algebra map classifying {name}`C` sends the universal arrow to {name}`C`. -/
 @[simp]
 theorem map_universalChange_arrowEquiv_symm_apply (D : Type*) [CommRing D] [Algebra B D]
     (C : {C : VariableChange D // C.u = 1 ∧
@@ -278,21 +299,24 @@ section
 
 variable (a₁ a₃) (D : Type*) [CommRing D] [Algebra B D]
 
-/-- The `B`-algebra map classifying `C` sends `r` to the coordinate `r` of `C`. -/
+/-- The {lean}`B`-algebra map classifying {name}`C` sends {name}`r` to the coordinate {name}`r` of
+{name}`C`. -/
 @[simp]
 theorem arrowEquiv_symm_apply_r (C : _) : (arrowEquiv a₁ a₃ D).symm C r = C.val.r := by
   have h := congrArg VariableChange.r (map_universalChange_arrowEquiv_symm_apply a₁ a₃ D C)
   rw [VariableChange.map_r, universalChange_r] at h
   exact h
 
-/-- The `B`-algebra map classifying `C` sends `s` to the coordinate `s` of `C`. -/
+/-- The {lean}`B`-algebra map classifying {name}`C` sends {name}`s` to the coordinate {name}`s` of
+{name}`C`. -/
 @[simp]
 theorem arrowEquiv_symm_apply_s (C : _) : (arrowEquiv a₁ a₃ D).symm C s = C.val.s := by
   have h := congrArg VariableChange.s (map_universalChange_arrowEquiv_symm_apply a₁ a₃ D C)
   rw [VariableChange.map_s, universalChange_s] at h
   exact h
 
-/-- The `B`-algebra map classifying `C` sends `t` to the coordinate `t` of `C`. -/
+/-- The {lean}`B`-algebra map classifying {name}`C` sends {name}`t` to the coordinate {name}`t` of
+{name}`C`. -/
 @[simp]
 theorem arrowEquiv_symm_apply_t (C : _) : (arrowEquiv a₁ a₃ D).symm C t = C.val.t := by
   have h := congrArg VariableChange.t (map_universalChange_arrowEquiv_symm_apply a₁ a₃ D C)
@@ -301,20 +325,20 @@ theorem arrowEquiv_symm_apply_t (C : _) : (arrowEquiv a₁ a₃ D).symm C t = C.
 
 end
 
-/-- The relation `a₂ = 0` of `Γ`: `3r = s² + a₁s`. -/
+/-- The relation $`a_2 = 0` of $`\Gamma`: $`3r = s^2 + a_1s`. -/
 theorem three_mul_r : 3 * (r : ArrowRing a₁ a₃) = s ^ 2 + algebraMap B _ a₁ * s := by
   have h := congrArg WeierstrassCurve.a₂ (target_eq (a₁ := a₁) (a₃ := a₃))
   rw [target_eq_smul, variableChange_gammaOneThreeForm_a₂, gammaOneThreeForm_a₂] at h
   linear_combination h
 
-/-- The relation `a₄ = 0` of `Γ`. -/
+/-- The relation $`a_4 = 0` of $`\Gamma`. -/
 theorem relation_a₄ : -(s * algebraMap B _ a₃) - (t + r * s) * algebraMap B _ a₁ + 3 * r ^ 2 -
     2 * s * t = (0 : ArrowRing a₁ a₃) := by
   have h := congrArg WeierstrassCurve.a₄ (target_eq (a₁ := a₁) (a₃ := a₃))
   rw [target_eq_smul, variableChange_gammaOneThreeForm_a₄, gammaOneThreeForm_a₄] at h
   exact h
 
-/-- The relation `a₆ = 0` of `Γ`. -/
+/-- The relation $`a_6 = 0` of $`\Gamma`. -/
 theorem relation_a₆ : r ^ 3 - t * algebraMap B _ a₃ - t ^ 2 - r * t * algebraMap B _ a₁ =
     (0 : ArrowRing a₁ a₃) := by
   have h := congrArg WeierstrassCurve.a₆ (target_eq (a₁ := a₁) (a₃ := a₃))
@@ -323,7 +347,7 @@ theorem relation_a₆ : r ^ 3 - t * algebraMap B _ a₃ - t ^ 2 - r * t * algebr
 
 end ArrowRing
 
-/-! ### The basis `1, s, s², s³, t, st, s²t, s³t` -/
+/-! ### The basis $`1, s, s^2, s^3, t, st, s^2t, s^3t` -/
 
 section Basis
 
@@ -350,12 +374,13 @@ namespace ArrowRing
 
 variable {a₁ a₃}
 
-/-- When `3` is invertible, `r = (s² + a₁s) / 3`, so that `Γ` is generated by `s` and `t`. -/
+/-- When $`3` is invertible, $`r = (s^2 + a_1s) / 3`, so that $`\Gamma` is generated by {name}`s`
+and {name}`t`. -/
 theorem r_eq : (r : ArrowRing a₁ a₃) = algebraMap B _ ⅟3 * (s ^ 2 + algebraMap B _ a₁ * s) := by
   linear_combination algebraMap B (ArrowRing a₁ a₃) ⅟3 * three_mul_r (a₁ := a₁) (a₃ := a₃) -
     (r : ArrowRing a₁ a₃) * three_mul_algebraMap_invOf B (ArrowRing a₁ a₃)
 
-/-- The relation `a₄ = 0`, with `r` eliminated. -/
+/-- The relation $`a_4 = 0`, with {name}`r` eliminated. -/
 private theorem relation_s :
     s ^ 4 + algebraMap B _ a₁ * s ^ 3 - 3 * algebraMap B _ a₃ * s - 3 * algebraMap B _ a₁ * t -
       6 * s * t = (0 : ArrowRing a₁ a₃) := by
@@ -367,7 +392,7 @@ private theorem relation_s :
   linear_combination 3 * h4 + (-9 * A₁ * s * i + 3 * A₁ * s - 9 * s ^ 2 * i - 9 * r) * hr +
     (-3 * A₁ ^ 2 * s ^ 2 * i - 6 * A₁ * s ^ 3 * i - A₁ * s ^ 3 - 3 * s ^ 4 * i - s ^ 4) * h3
 
-/-- The relation `a₆ = 0`, with `r` eliminated. -/
+/-- The relation $`a_6 = 0`, with {name}`r` eliminated. -/
 private theorem relation_t :
     t ^ 2 + (algebraMap B _ a₃ + algebraMap B _ a₁ *
       (algebraMap B _ ⅟3 * (s ^ 2 + algebraMap B _ a₁ * s))) * t -
@@ -380,14 +405,16 @@ private theorem relation_t :
     A₁ * t + s ^ 4 * i ^ 2 + s ^ 2 * i * r + r ^ 2) * hr
 
 variable (a₁ a₃) in
-/-- The eight monomials `1, s, s², s³, t, st, s²t, s³t`. -/
+/-- The eight monomials $`1, s, s^2, s^3, t, st, s^2t, s^3t`. -/
 private def basisVec : Fin 8 → ArrowRing a₁ a₃ :=
   ![1, s, s ^ 2, s ^ 3, t, s * t, s ^ 2 * t, s ^ 3 * t]
 
 end ArrowRing
 
 omit [Invertible (3 : B)] in
-/-- The matrix of multiplication by `s` on `basisVec`. -/
+/-- The matrix of multiplication by
+{name (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.s)}`s` on
+{name (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.basisVec)}`basisVec`. -/
 private def mulS : Matrix (Fin 8) (Fin 8) B :=
   !![0, 0, 0, 0, 0, 0, 0, 0;
     1, 0, 0, 3 * a₃, 0, 0, 0, -a₁ ^ 3 * a₃ - 6 * a₃ ^ 2;
@@ -399,7 +426,9 @@ private def mulS : Matrix (Fin 8) (Fin 8) B :=
     0, 0, 0, 0, 0, 0, 1, -3 * a₁]
 
 omit [Invertible (3 : B)] in
-/-- Nine times the matrix of multiplication by `t` on `basisVec`. -/
+/-- Nine times the matrix of multiplication by
+{name (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.t)}`t` on
+{name (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.basisVec)}`basisVec`. -/
 private def mulT₉ : Matrix (Fin 8) (Fin 8) B :=
   !![0, 0, 0, 0, 0, 0, 0, 0;
     0, 0, 0, 0, a₁ ^ 2 * a₃, -2 * a₁ ^ 3 * a₃ - 9 * a₃ ^ 2, 4 * a₁ ^ 4 * a₃ + 9 * a₁ * a₃ ^ 2,
@@ -440,7 +469,7 @@ private theorem s_mul_basisVec (k : Fin 8) :
       2 * A₃ * s ^ 4 - 6 * s ^ 7 * i ^ 2 - 2 * s ^ 7 * i - 4 * s ^ 4 * t) * h3
   all_goals ring
 
-/-- The product `t * (t)` in the basis. -/
+/-- The product $`t \cdot (t)` in the basis. -/
 private theorem t_mul_basisVec_four :
     t * basisVec a₁ a₃ 4 =
       ∑ i, algebraMap B _ (⅟(3 : B) ^ 2 * mulT₉ a₁ a₃ i 4) * basisVec a₁ a₃ i := by
@@ -457,7 +486,7 @@ private theorem t_mul_basisVec_four :
     A₁ ^ 2 * s * t * i + 2 * A₁ * A₃ * s ^ 2 * i ^ 2 + 5 * A₁ * s ^ 2 * t * i ^ 2 +
     A₁ * s ^ 2 * t * i + A₃ * s ^ 3 * i ^ 2 + 3 * A₃ * t * i + A₃ * t + 2 * s ^ 3 * t * i ^ 2) * h3
 
-/-- The product `t * (s * t)` in the basis. -/
+/-- The product $`t \cdot (s \cdot t)` in the basis. -/
 private theorem t_mul_basisVec_five :
     t * basisVec a₁ a₃ 5 =
       ∑ i, algebraMap B _ (⅟(3 : B) ^ 2 * mulT₉ a₁ a₃ i 5) * basisVec a₁ a₃ i := by
@@ -478,7 +507,7 @@ private theorem t_mul_basisVec_five :
     3 * A₃ ^ 2 * s * i - A₃ * s ^ 4 * i + 3 * A₃ * s * t * i - 3 * A₃ * s * t - s ^ 7 * i ^ 2 -
     2 * s ^ 4 * t * i - 4 * s * t ^ 2) * h3
 
-/-- The product `t * (s ^ 2 * t)` in the basis. -/
+/-- The product $`t \cdot (s^2 \cdot t)` in the basis. -/
 private theorem t_mul_basisVec_six :
     t * basisVec a₁ a₃ 6 =
       ∑ i, algebraMap B _ (⅟(3 : B) ^ 2 * mulT₉ a₁ a₃ i 6) * basisVec a₁ a₃ i := by
@@ -502,7 +531,7 @@ private theorem t_mul_basisVec_six :
     A₃ * s ^ 5 * i + 3 * A₃ * s ^ 2 * t * i - 3 * A₃ * s ^ 2 * t - s ^ 8 * i ^ 2 -
     2 * s ^ 5 * t * i - 4 * s ^ 2 * t ^ 2) * h3
 
-/-- The product `t * (s ^ 3 * t)` in the basis. -/
+/-- The product $`t \cdot (s^3 \cdot t)` in the basis. -/
 private theorem t_mul_basisVec_seven :
     t * basisVec a₁ a₃ 7 =
       ∑ i, algebraMap B _ (⅟(3 : B) ^ 2 * mulT₉ a₁ a₃ i 7) * basisVec a₁ a₃ i := by
@@ -586,7 +615,8 @@ private theorem mulS_mul_mulT₉ : mulS a₁ a₃ * mulT₉ a₁ a₃ = mulT₉ 
   ext i j
   fin_cases i <;> fin_cases j <;> simp [mulS, mulT₉, Matrix.mul_apply, Fin.sum_univ_eight] <;> ring
 
-/-- The commutative subalgebra of `8 × 8` matrices generated by `mulS` and `mulT₉`. -/
+/-- The commutative subalgebra of $`8 \times 8` matrices generated by {name}`mulS` and
+{name}`mulT₉`. -/
 private abbrev RepAlg : Subalgebra B (Matrix (Fin 8) (Fin 8) B) :=
   Algebra.adjoin B {mulS a₁ a₃, mulT₉ a₁ a₃}
 
@@ -599,8 +629,12 @@ private def repS : RepAlg a₁ a₃ := ⟨mulS a₁ a₃, Algebra.subset_adjoin 
 
 private def repT₉ : RepAlg a₁ a₃ := ⟨mulT₉ a₁ a₃, Algebra.subset_adjoin (by simp)⟩
 
-/-- The regular representation of `B[r, s, t]` on `B⁸`: `s` and `t` act by the matrices of
-multiplication by `s` and `t` in the basis, and `r` by `(s² + a₁s) / 3`. -/
+/-- The regular representation of $`B[r, s, t]` on $`B^8`:
+{name (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.s)}`s` and
+{name (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.t)}`t` act by the matrices of
+multiplication by {name (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.s)}`s` and
+{name (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.t)}`t` in the basis, and
+{name (full := TauCeti.GammaOneThreeHopfAlgebroid.ArrowRing.r)}`r` by $`(s^2 + a_1s) / 3`. -/
 private def rep : MvPolynomial (Fin 3) B →ₐ[B] RepAlg a₁ a₃ :=
   aeval ![algebraMap B _ ⅟3 * (repS a₁ a₃ ^ 2 + algebraMap B _ a₁ * repS a₁ a₃), repS a₁ a₃,
     algebraMap B _ ⅟3 ^ 2 * repT₉ a₁ a₃]
@@ -625,7 +659,7 @@ private theorem repVal_repS : (RepAlg a₁ a₃).val (repS a₁ a₃) = mulS a�
 omit [Invertible (3 : B)] in
 private theorem repVal_repT₉ : (RepAlg a₁ a₃).val (repT₉ a₁ a₃) = mulT₉ a₁ a₃ := rfl
 
-/-- The image of `e₀` under the regular representation. -/
+/-- The image of $`e_0` under the regular representation. -/
 private def repVec (p : MvPolynomial (Fin 3) B) : Fin 8 → B :=
   ((rep a₁ a₃ p : RepAlg a₁ a₃) : Matrix (Fin 8) (Fin 8) B) *ᵥ Pi.single 0 1
 
@@ -715,7 +749,7 @@ namespace ArrowRing
 
 variable {a₁ a₃}
 
-/-- The monomials of `B[r, s, t]` lifting `basisVec`. -/
+/-- The monomials of $`B[r, s, t]` lifting {name}`basisVec`. -/
 private def monomialVec : Fin 8 → MvPolynomial (Fin 3) B :=
   ![1, X 1, X 1 ^ 2, X 1 ^ 3, X 2, X 1 * X 2, X 1 ^ 2 * X 2, X 1 ^ 3 * X 2]
 
@@ -745,7 +779,7 @@ private theorem repVec_monomialVec (k : Fin 8) :
     fin_cases j <;> simp [h9]
 
 variable (a₁ a₃) in
-/-- `repVec` as a linear map. -/
+/-- {name}`repVec` as a linear map. -/
 private def repVecLinear : MvPolynomial (Fin 3) B →ₗ[B] (Fin 8 → B) where
   toFun := repVec a₁ a₃
   map_add' p q := by simp [repVec]
@@ -812,7 +846,8 @@ private theorem span_basisVec : ⊤ ≤ Submodule.span B (Set.range (basisVec a�
     · exact ht _ hp
 
 variable (a₁ a₃) in
-/-- The basis `1, s, s², s³, t, st, s²t, s³t` of `Γ` over `B`, when `3` is invertible in `B`. -/
+/-- The basis $`1, s, s^2, s^3, t, st, s^2t, s^3t` of $`\Gamma` over {lean}`B`, when $`3` is
+invertible in {lean}`B`. -/
 def basis : Module.Basis (Fin 8) B (ArrowRing a₁ a₃) :=
   Module.Basis.mk linearIndependent_basisVec span_basisVec
 
@@ -825,7 +860,7 @@ instance : Module.Free B (ArrowRing a₁ a₃) := .of_basis (basis a₁ a₃)
 
 instance : Module.Finite B (ArrowRing a₁ a₃) := .of_basis (basis a₁ a₃)
 
-/-- `Γ` is free of rank `8` over `B`. -/
+/-- $`\Gamma` is free of rank $`8` over {lean}`B`. -/
 theorem finrank_eq [Nontrivial B] : Module.finrank B (ArrowRing a₁ a₃) = 8 := by
   rw [Module.finrank_eq_card_basis (basis a₁ a₃), Fintype.card_fin]
 
@@ -846,8 +881,8 @@ private theorem leftMulMatrix_t :
   rw [Algebra.leftMulMatrix_eq_repr_mul, basis, Module.Basis.coe_mk, t_mul_basisVec,
     sum_mul_basisVec_eq, ← basis, Module.Basis.repr_sum_self, Matrix.smul_apply, smul_eq_mul]
 
-/-- **The transfer on the basis.** The trace of multiplication on `Γ` over `B`, evaluated on
-the basis `1, s, s², s³, t, st, s²t, s³t`. -/
+/-- *The transfer on the basis.* The trace of multiplication on $`\Gamma` over {lean}`B`, evaluated
+on the basis $`1, s, s^2, s^3, t, st, s^2t, s^3t`. -/
 theorem trace_basis (k : Fin 8) :
     Algebra.trace B (ArrowRing a₁ a₃) (basis a₁ a₃ k) =
       ![8, -4 * a₁, 2 * a₁ ^ 2, -a₁ ^ 3, a₁ ^ 3 * ⅟3 - 4 * a₃, -2 * a₁ * a₃,
@@ -881,12 +916,12 @@ theorem trace_basis (k : Fin 8) :
     rw [h]
     linear_combination a₁ ^ 6 * ⅟3 * h3 - (7 * a₁ ^ 3 * a₃ + 27 * a₃ ^ 2) * h9
 
-/-- The trace of `1` is the rank `8`, the degree of the transfer. -/
+/-- The trace of $`1` is the rank $`8`, the degree of the transfer. -/
 theorem trace_one : Algebra.trace B (ArrowRing a₁ a₃) 1 = 8 := by
   simpa using trace_basis (a₁ := a₁) (a₃ := a₃) 0
 
 omit [Invertible (3 : B)] in
-/-- The element `c₀ + c₁s + c₂s² + c₃s³ + c₄t + c₅st + c₆s²t + c₇s³t` of `Γ`. -/
+/-- The element $`c_0 + c_1s + c_2s^2 + c_3s^3 + c_4t + c_5st + c_6s^2t + c_7s^3t` of $`\Gamma`. -/
 private theorem sum_algebraMap_mul_basisVec (c₀ c₁ c₂ c₃ c₄ c₅ c₆ c₇ : B) :
     ∑ k, algebraMap B (ArrowRing a₁ a₃) (![c₀, c₁, c₂, c₃, c₄, c₅, c₆, c₇] k) * basisVec a₁ a₃ k =
       algebraMap B _ c₀ + algebraMap B _ c₁ * s + algebraMap B _ c₂ * s ^ 2 +
@@ -894,7 +929,8 @@ private theorem sum_algebraMap_mul_basisVec (c₀ c₁ c₂ c₃ c₄ c₅ c₆ 
         algebraMap B _ c₆ * (s ^ 2 * t) + algebraMap B _ c₇ * (s ^ 3 * t) := by
   simp [Fin.sum_univ_eight, basisVec]
 
-/-- The transfer of `c₀ + c₁s + c₂s² + c₃s³ + c₄t + c₅st + c₆s²t + c₇s³t`, by `trace_basis`. -/
+/-- The transfer of $`c_0 + c_1s + c_2s^2 + c_3s^3 + c_4t + c_5st + c_6s^2t + c_7s^3t`, by
+{name}`trace_basis`. -/
 private theorem trace_eq_of_eq {x : ArrowRing a₁ a₃} {c₀ c₁ c₂ c₃ c₄ c₅ c₆ c₇ : B}
     (h : x = ∑ k, algebraMap B _ (![c₀, c₁, c₂, c₃, c₄, c₅, c₆, c₇] k) * basisVec a₁ a₃ k) :
     Algebra.trace B (ArrowRing a₁ a₃) x = 8 * c₀ - 4 * a₁ * c₁ + 2 * a₁ ^ 2 * c₂ - a₁ ^ 3 * c₃ +
@@ -904,7 +940,7 @@ private theorem trace_eq_of_eq {x : ArrowRing a₁ a₃} {c₀ c₁ c₂ c₃ c�
   simp [Fin.sum_univ_eight, trace_basis, -coe_basis]
   ring
 
-/-- The trace of `η_R(a₁) = a₁ + 2s` vanishes: there are no level-one forms of weight `1`. -/
+/-- The trace of $`\eta_R(a_1) = a_1 + 2s` vanishes: there are no level-one forms of weight $`1`. -/
 theorem trace_target_a₁ :
     Algebra.trace B (ArrowRing a₁ a₃) ((target a₁ a₃).a₁) = 0 := by
   have hx : (target a₁ a₃).a₁ =
@@ -915,8 +951,8 @@ theorem trace_target_a₁ :
   rw [trace_eq_of_eq hx]
   ring
 
-/-- The trace of `η_R(a₃) = a₃ + r a₁ + 2t` vanishes: there are no level-one forms of
-weight `3`. -/
+/-- The trace of $`\eta_R(a_3) = a_3 + r a_1 + 2t` vanishes: there are no level-one forms of
+weight $`3`. -/
 theorem trace_target_a₃ :
     Algebra.trace B (ArrowRing a₁ a₃) ((target a₁ a₃).a₃) = 0 := by
   have hx : (target a₁ a₃).a₃ =
@@ -927,7 +963,7 @@ theorem trace_target_a₃ :
   rw [trace_eq_of_eq hx]
   ring
 
-/-- **`Tr(3 η_R(a₁) η_R(a₃)) = 2c₄`.** -/
+/-- *$`\operatorname{Tr}(3 \eta_R(a_1) \eta_R(a_3)) = 2c_4`.* -/
 theorem trace_three_mul_target_a₁_mul_target_a₃ :
     Algebra.trace B (ArrowRing a₁ a₃) (3 * (target a₁ a₃).a₁ * (target a₁ a₃).a₃) =
       2 * (gammaOneThreeForm a₁ a₃).c₄ := by
@@ -945,7 +981,8 @@ theorem trace_three_mul_target_a₁_mul_target_a₃ :
   rw [trace_eq_of_eq hx, gammaOneThreeForm_c₄]
   linear_combination (2 * a₁ ^ 4) * mul_invOf_self (3 : B)
 
-/-- **`Tr(27 η_R(a₃)²) = 2c₆`.** So `2c₆` is the trace of `27 η_R(a₃)²`. -/
+/-- *$`\operatorname{Tr}(27 \eta_R(a_3)^2) = 2c_6`.* So $`2c_6` is the trace of $`27 \eta_R(a_3)^2`.
+-/
 theorem trace_twentySeven_mul_target_a₃_sq :
     Algebra.trace B (ArrowRing a₁ a₃) (27 * (target a₁ a₃).a₃ ^ 2) =
       2 * (gammaOneThreeForm a₁ a₃).c₆ := by
@@ -972,7 +1009,7 @@ theorem trace_twentySeven_mul_target_a₃_sq :
   rw [trace_eq_of_eq hx, gammaOneThreeForm_c₆]
   linear_combination (-5 * a₁ ^ 6) * mul_invOf_self (3 : B)
 
-/-- `Tr(η_R(a₁)⁴) = 24c₄`. -/
+/-- $`\operatorname{Tr}(\eta_R(a_1)^4) = 24c_4`. -/
 theorem trace_target_a₁_pow_four :
     Algebra.trace B (ArrowRing a₁ a₃) ((target a₁ a₃).a₁ ^ 4) =
       24 * (gammaOneThreeForm a₁ a₃).c₄ := by
@@ -986,7 +1023,7 @@ theorem trace_target_a₁_pow_four :
   rw [trace_eq_of_eq hx, gammaOneThreeForm_c₄]
   linear_combination (16 * a₁ ^ 4) * mul_invOf_self (3 : B)
 
-/-- `Tr(η_R(a₁)³ η_R(a₃)) = 2c₆`. -/
+/-- $`\operatorname{Tr}(\eta_R(a_1)^3 \eta_R(a_3)) = 2c_6`. -/
 theorem trace_target_a₁_pow_three_mul_target_a₃ :
     Algebra.trace B (ArrowRing a₁ a₃) ((target a₁ a₃).a₁ ^ 3 * (target a₁ a₃).a₃) =
       2 * (gammaOneThreeForm a₁ a₃).c₆ := by

@@ -16,16 +16,18 @@ import TauCeti.RingTheory.FiberProduct.Basic
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 import TauCeti.Topology.Category.TopCat.Pushout
 
+set_option doc.verso true
+
 /-!
 # The affine square for finite pinching
 
-Given a surjection `B → C` and a ring map `D → C`, the spectrum of the pullback ring
-`B ×_C D` is the topological pushout. The square of affine schemes is
-cartesian and the map from `Spec D` is a closed immersion. The map from `Spec B` is finite
-when `D → C` is finite.
-These are the topology and morphism properties of the affine Ferrand construction.
+Given a surjection $`B \to C` and a ring map $`D \to C`, the spectrum of the pullback ring
+$`B \times_C D` is the topological pushout. The square of affine schemes is cartesian and the map
+from $`\operatorname{Spec} D` is a closed immersion. The map from $`\operatorname{Spec} B` is finite
+when $`D \to C` is finite. These are the topology and morphism properties of the affine Ferrand
+construction.
 
-See [Ferrand, *Conducteur, descente et pincement*][ferrand], Theorem 5.1, and the Stacks Project,
+See [Ferrand, _Conducteur, descente et pincement_][ferrand], Theorem 5.1, and the Stacks Project,
 [Lemma 15.6.2][stacks-0B7J].
 
 [ferrand]: https://www.numdam.org/articles/10.24033/bsmf.2455/
@@ -71,7 +73,8 @@ theorem range_comap_pullbackSnd_of_surjective (hp : Surjective p) :
     Set.range (comap (p.pullbackSnd q)) = zeroLocus (RingHom.ker (p.pullbackSnd q)) :=
   range_comap_of_surjective _ _ (p.surjective_pullbackSnd_of_surjective q hp)
 
-/-- The map `Spec B → Spec (B ×_C D)` is finite when `p` is surjective and `q` is finite. -/
+/-- The map $`\operatorname{Spec} B \to \operatorname{Spec}(B \times_C D)` is finite when {lean}`p`
+is surjective and {lean}`q` is finite. -/
 theorem isFinite_SpecMap_pullbackFst (hp : Surjective p) (hq : q.Finite) :
     IsFinite (Spec.map (CommRingCat.ofHom (p.pullbackFst q))) :=
   (IsFinite.SpecMap_iff _).mpr (p.finite_pullbackFst_of_surjective q hp hq)
@@ -87,9 +90,10 @@ theorem isIso_SpecMap_morphismRestrict_pullbackFst_basicOpen_of_mem_ker_pullback
     (p.bijective_away_map_pullbackFst_of_mem_ker_pullbackSnd q (Localization.Away t)
       (Localization.Away (p.pullbackFst q t)) ht)
 
-/-- The map from `Spec B` is an isomorphism over the complement of
-`V(ker (p.pullbackSnd q))`, with domain the inverse image of that complement.
-When `p` is surjective, this zero locus is the image of `Spec D`. -/
+/-- The map from $`\operatorname{Spec} B` is an isomorphism over the complement of
+{lean}`zeroLocus (RingHom.ker (p.pullbackSnd q) : Set (p.pullback q))`, with domain the inverse
+image of that complement.
+When {lean}`p` is surjective, this zero locus is the image of $`\operatorname{Spec} D`. -/
 theorem isIso_SpecMap_morphismRestrict_pullbackFst_compl_zeroLocus_ker_pullbackSnd :
     IsIso (Spec.map (CommRingCat.ofHom (p.pullbackFst q)) ∣_
       (⟨(zeroLocus (RingHom.ker (p.pullbackSnd q))).compl,
@@ -219,9 +223,9 @@ private theorem eq_of_notMem_range_of_comap_pullbackFst_eq (hp : Surjective p)
   obtain ⟨_, _, huniq⟩ := p.existsUnique_comap_pullbackFst_of_notMem_zeroLocus q hx'
   exact (huniq x rfl).trans (huniq y hxy.symm).symm
 
-/-- Along a surjection, taking spectra of a ring fiber product gives a pushout in `TopCat`.
-A subset is open in this pushout exactly when its inverse images in `Spec B` and `Spec D`
-are open. -/
+/-- Along a surjection, taking spectra of a ring fiber product gives a pushout in {name}`TopCat`. A
+subset is open in this pushout exactly when its inverse images in $`\operatorname{Spec} B` and
+$`\operatorname{Spec} D` are open. -/
 theorem isPushout_base_SpecMap_pullback (hp : Surjective p) :
     IsPushout (Spec.map (CommRingCat.ofHom p)).base (Spec.map (CommRingCat.ofHom q)).base
       (Spec.map (CommRingCat.ofHom (p.pullbackFst q))).base

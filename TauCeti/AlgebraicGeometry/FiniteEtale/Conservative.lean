@@ -7,48 +7,56 @@ module
 
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Exactness
 public import Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conservativity of geometric fibre functors over a connected base
 
-Let `x : Spec Ω ⟶ S` be a geometric point of a scheme `S`, with `Ω` separably closed. The
-geometric fibre `FiniteEtaleScheme.fiber x` of a finite étale `S`-scheme `Z` is nonempty exactly
-when the image of `x` lies in the image of `Z`. When `S` is connected, the image of a finite
-étale morphism is open and closed, so it is either empty or all of `S`; hence a finite étale
-`S`-scheme is empty exactly when its geometric fibre at `x` is.
+Let $`x : \operatorname{Spec} \Omega \longrightarrow S` be a geometric point of a scheme $`S`, with
+$`\Omega` separably closed. The geometric fibre
+{name (full := TauCeti.FiniteEtaleScheme.fiber)}`FiniteEtaleScheme.fiber` at $`x` of a finite étale
+$`S`-scheme $`Z` is nonempty exactly when the image of $`x` lies in the image of $`Z`. When $`S` is
+connected, the image of a finite étale morphism is open and closed, so it is either empty or all of
+$`S`; hence a finite étale $`S`-scheme is empty exactly when its geometric fibre at $`x` is.
 
 From this we deduce that over a connected base a family of morphisms of finite étale schemes is
 jointly surjective exactly when it is jointly surjective on a geometric fibre, and that the
-geometric fibre functor reflects epimorphisms, monomorphisms and isomorphisms. The last is the
-axiom (G6) for a fibre functor in the sense of Lenstra, that is, the field `reflectsIsos` of
-Mathlib's `CategoryTheory.PreGaloisCategory.FiberFunctor`.
+geometric fibre functor reflects epimorphisms, monomorphisms and isomorphisms. The last is the axiom
+(G6) for a fibre functor in the sense of Lenstra, that is, the field
+{name (scope := "Mathlib.CategoryTheory.Galois.Basic")}`CategoryTheory.PreGaloisCategory.FiberFunctor.reflectsIsos`
+of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Galois.Basic")}`CategoryTheory.PreGaloisCategory.FiberFunctor`.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.nonempty_fiber_obj_iff_range_subset_range`: the geometric fibre
-  of `Z` at `x` is nonempty if and only if the image of `x` lies in the image of `Z`.
-* `TauCeti.FiniteEtaleScheme.nonempty_fiber_obj_ofHom_ι_iff`: for an open and closed subscheme
-  `U` of the base, the geometric fibre of `U` at `x` is nonempty if and only if `x` lies in `U`.
-* `TauCeti.FiniteEtaleScheme.nonempty_fiber_obj_iff_nonempty`: over a connected base, the
-  geometric fibre of `Z` is nonempty if and only if `Z` is nonempty.
-* `TauCeti.FiniteEtaleScheme.iUnion_range_eq_univ_iff`: over a connected base, a family of
+* {forward}`TauCeti.FiniteEtaleScheme.nonempty_fiber_obj_iff_range_subset_range`: the geometric
+  fibre of $`Z` at $`x` is nonempty if and only if the image of $`x` lies in the image of $`Z`.
+* {forward}`TauCeti.FiniteEtaleScheme.nonempty_fiber_obj_ofHom_ι_iff`: for an open and closed
+  subscheme $`U` of the base, the geometric fibre of $`U` at $`x` is nonempty if and only if $`x`
+  lies in $`U`.
+* {forward}`TauCeti.FiniteEtaleScheme.nonempty_fiber_obj_iff_nonempty`: over a connected base, the
+  geometric fibre of $`Z` is nonempty if and only if $`Z` is nonempty.
+* {forward}`TauCeti.FiniteEtaleScheme.iUnion_range_eq_univ_iff`: over a connected base, a family of
   morphisms of finite étale schemes is jointly surjective if and only if it is jointly surjective
   on a geometric fibre.
-* Over a connected base, `FiniteEtaleScheme.fiber x` reflects epimorphisms and monomorphisms.
-  As finite étale schemes form a balanced category, it then reflects isomorphisms by Mathlib's
-  `CategoryTheory.Functor.reflectsIsomorphisms_of_reflectsMonomorphisms_of_reflectsEpimorphisms`.
+* Over a connected base, {name (full := TauCeti.FiniteEtaleScheme.fiber)}`FiniteEtaleScheme.fiber`
+  at $`x` reflects epimorphisms and monomorphisms. As finite étale schemes form a balanced category,
+  it then reflects isomorphisms by Mathlib's
+  {name (scope := "Mathlib.CategoryTheory.Functor.EpiMono")}`CategoryTheory.Functor.reflectsIsomorphisms_of_reflectsMonomorphisms_of_reflectsEpimorphisms`.
 
-For joint surjectivity, the complement of the images of finitely many of the maps `f i` into `X`
-is open and closed in `X`, hence a finite étale `S`-scheme. A point of its geometric fibre would
-lift through some `f i` by joint surjectivity on fibres, which is impossible, so the complement is
+For joint surjectivity, the complement of the images of finitely many of the maps $`f(i)` into $`X`
+is open and closed in $`X`, hence a finite étale $`S`-scheme. A point of its geometric fibre would
+lift through some $`f(i)` by joint surjectivity on fibres, which is impossible, so the complement is
 empty. Reflecting epimorphisms is the case of a single map. For monomorphisms we apply it to
-the diagonal of `f`, which is a split monomorphism, hence an isomorphism once it is an
+the diagonal of $`f`, which is a split monomorphism, hence an isomorphism once it is an
 epimorphism.
 
 ## References
 
-* H. W. Lenstra, *Galois theory for schemes*, Definition 3.1 and Section 5.
-* The Stacks Project, Section 58.5 (tag 0BL8), *Finite étale covers of schemes*.
+* H. W. Lenstra, _Galois theory for schemes_, Definition 3.1 and Section 5.
+* The Stacks Project, Section 58.5 (tag 0BL8), _Finite étale covers of schemes_.
 -/
 
 public section
@@ -61,8 +69,9 @@ namespace TauCeti.FiniteEtaleScheme
 
 variable {S : Scheme.{u}} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
 
-/-- The geometric fibre of a finite étale `S`-scheme `Z` at `x : Spec Ω ⟶ S` is nonempty if and
-only if the image of `x` lies in the image of `Z`. -/
+/-- The geometric fibre of a finite étale {lean}`S`-scheme {lean}`Z` at
+$`x : \operatorname{Spec} \Omega \longrightarrow S` is nonempty if and only if the image of
+{lean}`x` lies in the image of {lean}`Z`. -/
 theorem nonempty_fiber_obj_iff_range_subset_range (x : Spec (.of Ω) ⟶ S)
     (Z : FiniteEtaleScheme S) :
     Nonempty ((fiber x).obj Z) ↔ Set.range x ⊆ Set.range Z.obj.hom := by
@@ -85,9 +94,9 @@ theorem nonempty_fiber_obj_iff_range_subset_range (x : Spec (.of Ω) ⟶ S)
       ⟨hi.isInitialObj ((finiteEtaleSchemeProperty (Spec (.of Ω))).ι ⋙ Over.forget _) _⟩
     exact this.false w
 
-/-- Let `U` be an open subscheme of the base whose inclusion is finite, that is, `U` is also
-closed. The geometric fibre at `x` of `U`, as a finite étale `S`-scheme, is nonempty exactly when
-`x` lies in `U`. -/
+/-- Let {lean}`U` be an open subscheme of the base whose inclusion is finite, that is, {lean}`U` is
+also closed. The geometric fibre at {lean}`x` of {lean}`U`, as a finite étale {lean}`S`-scheme, is
+nonempty exactly when {lean}`x` lies in {lean}`U`. -/
 theorem nonempty_fiber_obj_ofHom_ι_iff (U : S.Opens) [IsFinite U.ι] (x : Spec (.of Ω) ⟶ S) :
     Nonempty ((fiber x).obj (ofHom U.ι)) ↔ x default ∈ U := by
   rw [nonempty_fiber_obj_iff_range_subset_range, Set.range_unique, Set.singleton_subset_iff,
@@ -96,8 +105,9 @@ theorem nonempty_fiber_obj_ofHom_ι_iff (U : S.Opens) [IsFinite U.ι] (x : Spec 
   -- written differently, so `rw` cannot replace it under the coercion to functions.
   exact Iff.of_eq (congrArg (x default ∈ ·) (Scheme.Opens.range_ι U))
 
-/-- Over a connected base `S`, a finite étale `S`-scheme is nonempty if and only if its
-geometric fibre at a geometric point `x` is nonempty: its image is open and closed in `S`. -/
+/-- Over a connected base {lean}`S`, a finite étale {lean}`S`-scheme is nonempty if and only if its
+geometric fibre at a geometric point {lean}`x` is nonempty: its image is open and closed in
+{lean}`S`. -/
 theorem nonempty_fiber_obj_iff_nonempty [PreconnectedSpace S] (x : Spec (.of Ω) ⟶ S)
     (Z : FiniteEtaleScheme S) : Nonempty ((fiber x).obj Z) ↔ Nonempty Z.obj.left := by
   rw [nonempty_fiber_obj_iff_range_subset_range]
@@ -108,8 +118,8 @@ theorem nonempty_fiber_obj_iff_nonempty [PreconnectedSpace S] (x : Spec (.of Ω)
   rw [this.eq_univ ⟨_, z, rfl⟩]
   exact Set.subset_univ _
 
-/-- If the image of a lift `s` of a geometric point lies in the range of a morphism `f` of finite
-étale schemes, then `s` lifts through `f` on geometric fibres. -/
+/-- If the image of a lift {lean}`s` of a geometric point lies in the range of a morphism {lean}`f`
+of finite étale schemes, then {lean}`s` lifts through {lean}`f` on geometric fibres. -/
 private theorem mem_range_fiber_map_of_mem_range (x : Spec (.of Ω) ⟶ S)
     {X Y : FiniteEtaleScheme S} (f : Y ⟶ X) (s : (fiber x ⋙ FintypeCat.incl).obj X)
     (p : Spec (.of Ω)) (hs : ((fiberCompInclIso x).hom.app X s).left p ∈ Set.range f.hom.left) :
@@ -134,7 +144,7 @@ private theorem mem_range_fiber_map_of_mem_range (x : Spec (.of Ω) ⟶ S)
   simp only [Iso.app_hom, Iso.toEquiv_fun, Iso.inv_hom_id_app_apply]
   exact Over.OverMorphism.ext ha
 
-/-- **Joint surjectivity on a geometric fibre.** Over a connected base, a family of morphisms of
+/-- *Joint surjectivity on a geometric fibre.* Over a connected base, a family of morphisms of
 finite étale schemes is jointly surjective exactly when it is jointly surjective on the geometric
 fibre at any geometric point. -/
 theorem iUnion_range_eq_univ_iff [PreconnectedSpace S] (x : Spec (.of Ω) ⟶ S)
@@ -180,7 +190,7 @@ theorem iUnion_range_eq_univ_iff [PreconnectedSpace S] (x : Spec (.of Ω) ⟶ S)
   exact Set.mem_iInter.mp hv s ⟨_, hp⟩
 
 /-- Over a connected base, a geometric fibre functor reflects epimorphisms: this is the case of
-a single morphism in `iUnion_range_eq_univ_iff`. -/
+a single morphism in {name}`iUnion_range_eq_univ_iff`. -/
 instance [PreconnectedSpace S] (x : Spec (.of Ω) ⟶ S) : (fiber x).ReflectsEpimorphisms where
   reflects {X Y} f hf := by
     rw [epi_iff_surjective]
@@ -189,7 +199,7 @@ instance [PreconnectedSpace S] (x : Spec (.of Ω) ⟶ S) : (fiber x).ReflectsEpi
     refine (iUnion_range_eq_univ_iff x (fun _ : Unit ↦ f)).mpr fun s ↦ ⟨⟨⟩, ?_⟩
     exact surjective_of_epi (FintypeCat.incl.map ((fiber x).map f)) s
 
-/-- Over a connected base, a geometric fibre functor reflects monomorphisms: if `f` is injective
+/-- Over a connected base, a geometric fibre functor reflects monomorphisms: if $`f` is injective
 on geometric fibres, its diagonal is an epimorphism on fibres, hence an epimorphism, and a split
 monomorphism. -/
 instance [PreconnectedSpace S] (x : Spec (.of Ω) ⟶ S) : (fiber x).ReflectsMonomorphisms where

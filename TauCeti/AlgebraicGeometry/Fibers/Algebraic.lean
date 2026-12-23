@@ -8,39 +8,44 @@ module
 public import Mathlib.AlgebraicGeometry.ResidueField
 import TauCeti.RingTheory.Algebraic.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Stalk.Specializes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points with algebraic residue field extension are closed in their fibre
 
-Let `f : Y ⟶ X` be a morphism of schemes and `η` a point of `Y` whose residue field `κ(η)` is
-algebraic over the residue field `κ(f η)` of its image. Then `η` is closed in its fibre: a
-specialization `η ⤳ y` with `f y = f η` is trivial
-(`AlgebraicGeometry.Scheme.Hom.eq_of_specializes_of_isAlgebraic`). No finiteness hypothesis on `f`
-is needed.
+Let $`f : Y \longrightarrow X` be a morphism of schemes and $`\eta` a point of $`Y` whose residue
+field $`\kappa(\eta)` is algebraic over the residue field $`\kappa(f \eta)` of its image. Then
+$`\eta` is closed in its fibre: a specialization $`\eta \rightsquigarrow y` with $`f y = f \eta` is
+trivial ({forward}`AlgebraicGeometry.Scheme.Hom.eq_of_specializes_of_isAlgebraic`). No finiteness
+hypothesis on $`f` is needed.
 
 Contrapositively, a point that specializes to another point of its fibre, such as the generic point
 of a curve contracted to a point by a morphism of surfaces, has a residue field containing an
 element transcendental over the residue field of its image
-(`AlgebraicGeometry.Scheme.Hom.exists_transcendental_of_specializes`). This is the residue field
-condition under which point blowups separate the valuation of such a curve.
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_transcendental_of_specializes`). This is the residue
+field condition under which point blowups separate the valuation of such a curve.
 
 ## Proof
 
-Let `ρ : 𝒪_{Y,y} ⟶ 𝒪_{Y,η}` be the specialization map and `P` the preimage of the maximal ideal of
-`𝒪_{Y,η}`, the prime of `𝒪_{Y,y}` corresponding to `η`. The image `A` of `𝒪_{Y,y}` in `κ(η)`
-contains the image of `κ(f η)`, because `f y = f η` and the stalk maps of `f` commute with
-specialization. So `A` is a `κ(f η)`-subalgebra of the algebraic extension `κ(η)`, hence a field
-(`AlgHom.ker_isMaximal_of_isAlgebraic` for the inclusion of `A`). As `P` is the kernel of the
-surjection `𝒪_{Y,y} → A`, it is maximal, hence the maximal ideal of `𝒪_{Y,y}`, which says `η = y`
-(`TauCeti.AlgebraicGeometry.Scheme.comap_stalkSpecializes_maximalIdeal_eq_iff`).
+Let $`\rho : \mathcal{O}_{Y,y} \longrightarrow \mathcal{O}_{Y,\eta}` be the specialization map and
+$`P` the preimage of the maximal ideal of $`\mathcal{O}_{Y,\eta}`, the prime of $`\mathcal{O}_{Y,y}`
+corresponding to $`\eta`. The image $`A` of $`\mathcal{O}_{Y,y}` in $`\kappa(\eta)` contains the
+image of $`\kappa(f \eta)`, because $`f y = f \eta` and the stalk maps of $`f` commute with
+specialization. So $`A` is a $`\kappa(f \eta)`-subalgebra of the algebraic extension
+$`\kappa(\eta)`, hence a field ({name}`AlgHom.ker_isMaximal_of_isAlgebraic` for the inclusion of
+$`A`). As $`P` is the kernel of the surjection $`\mathcal{O}_{Y,y} \to A`, it is maximal, hence the
+maximal ideal of $`\mathcal{O}_{Y,y}`, which says $`\eta = y`
+({name}`TauCeti.AlgebraicGeometry.Scheme.comap_stalkSpecializes_maximalIdeal_eq_iff`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.eq_of_specializes_of_isAlgebraic`: a point with algebraic residue
-  field extension has no proper specialization in its fibre.
-* `AlgebraicGeometry.Scheme.Hom.exists_transcendental_of_specializes`: a point with a proper
-  specialization in its fibre has a residue field element transcendental over the residue field
-  of its image.
+* {forward}`AlgebraicGeometry.Scheme.Hom.eq_of_specializes_of_isAlgebraic`: a point with algebraic
+  residue field extension has no proper specialization in its fibre.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_transcendental_of_specializes`: a point with a
+  proper specialization in its fibre has a residue field element transcendental over the residue
+  field of its image.
 
 -/
 
@@ -54,9 +59,10 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y : Scheme.{u}}
 
-/-- **A point with algebraic residue field extension is closed in its fibre.** Let `f : Y ⟶ X` be
-a morphism of schemes and `η` a point of `Y` such that `κ(η)` is algebraic over `κ(f η)` through
-the residue field map of `f`. Then every specialization `η ⤳ y` with `f y = f η` is trivial. -/
+/-- *A point with algebraic residue field extension is closed in its fibre.* Let
+$`f : Y \longrightarrow X` be a morphism of schemes and {lean}`η` a point of {lean}`Y` such that
+$`\kappa(\eta)` is algebraic over $`\kappa(f \eta)` through the residue field map of {lean}`f`. Then
+every specialization {lean}`η ⤳ y` with {lean}`f y = f η` is trivial. -/
 theorem eq_of_specializes_of_isAlgebraic (f : Y ⟶ X) {η y : Y} (h : η ⤳ y) (hf : f y = f η)
     (halg : letI := (f.residueFieldMap η).hom.toAlgebra
       Algebra.IsAlgebraic (X.residueField (f η)) (Y.residueField η)) :
@@ -95,11 +101,12 @@ theorem eq_of_specializes_of_isAlgebraic (f : Y ⟶ X) {η y : Y} (h : η ⤳ y)
   ext a
   exact (residue_eq_zero_iff _).symm
 
-/-- **A point with a proper specialization in its fibre has transcendental residue field.** Let
-`f : Y ⟶ X` be a morphism of schemes and `η ⤳ y` a specialization of distinct points with
-`f y = f η`, for instance the generic point of a curve contracted by `f` to `f η` and a point of
-that curve. Then `κ(η)` contains an element `w` transcendental over `κ(f η)`: no nonzero polynomial
-over `κ(f η)` vanishes at `w` through the residue field map of `f`. -/
+/-- *A point with a proper specialization in its fibre has transcendental residue field.* Let
+$`f : Y \longrightarrow X` be a morphism of schemes and {lean}`η ⤳ y` a specialization of distinct
+points with {lean}`f y = f η`, for instance the generic point of a curve contracted by {lean}`f` to
+{lean}`f η` and a point of that curve. Then $`\kappa(\eta)` contains an element $`w` transcendental
+over $`\kappa(f \eta)`: no nonzero polynomial over $`\kappa(f \eta)` vanishes at $`w` through the
+residue field map of {lean}`f`. -/
 theorem exists_transcendental_of_specializes (f : Y ⟶ X) {η y : Y} (h : η ⤳ y) (hne : η ≠ y)
     (hf : f y = f η) :
     ∃ w : Y.residueField η, ∀ p : (X.residueField (f η))[X],

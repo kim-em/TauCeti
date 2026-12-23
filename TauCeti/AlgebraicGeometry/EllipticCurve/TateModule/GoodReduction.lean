@@ -10,51 +10,58 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Unramified
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Bound
 import TauCeti.AlgebraicGeometry.EllipticCurve.IntegralModel.ValuativeExtension
 import TauCeti.AlgebraicGeometry.EllipticCurve.TateModule.Inertia
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good reduction from an unramified Tate module
 
-Let `K` be a nonarchimedean local field with residue field `k`, let `W` be an elliptic curve over
-`K` given by a minimal equation, and let `ℓ` be a prime different from the characteristic of `k`.
-This file proves the criterion of Néron, Ogg and Shafarevich (Silverman AEC VII.7.1): `W` has good
-reduction exactly when the inertia subgroup `I_K` of `Gal(K^{alg}/K)` acts trivially on the
-`ℓ`-adic Tate module `T_ℓ E`. Good reduction gives an unramified Tate module by
-`WeierstrassCurve.tateModuleGaloisRepresentation_eq_one_of_mem_inertiaSubgroup`; this file proves
-the converse and assembles the equivalence.
+Let $`K` be a nonarchimedean local field with residue field $`k`, let $`W` be an elliptic curve over
+$`K` given by a minimal equation, and let $`\mathcal{l}` be a prime different from the
+characteristic of $`k`. This file proves the criterion of Néron, Ogg and Shafarevich (Silverman AEC
+VII.7.1): $`W` has good reduction exactly when the inertia subgroup $`I_K` of
+$`\operatorname{Gal}(K^{alg}/K)` acts trivially on the $`\mathcal{l}`-adic Tate module
+$`T_{\mathcal{l}} E`. Good reduction gives an unramified Tate module by
+{name}`WeierstrassCurve.tateModuleGaloisRepresentation_eq_one_of_mem_inertiaSubgroup`; this file
+proves the converse and assembles the equivalence.
 
 The converse is a counting argument over unramified extensions. Suppose that the reduction is bad.
 
-* Tate's algorithm stops on an integral model of `W` at a reduction symbol `s ≠ I₀`.
-* Over a finite unramified extension `L/K` a uniformiser `ϖ` of `K` stays a uniformiser, so the
-  algorithm stops at the same symbol `s` over `L` (`WeierstrassCurve.isTateTerminal_map_iff`), and
-  the index `[E(L) : E₀(L)]` of the points with nonsingular reduction is at most the number of
-  components of `s` (`WeierstrassCurve.Affine.index_nonsingularReduction_le_componentCount`), a
-  bound independent of `L`.
-* If `E(L)` has all `n²` points of order dividing `n`, for `n` prime to the residue characteristic,
-  then `n` divides that index, because at bad reduction the points of `E₀(L)[n]` reduce injectively
-  into the `n`-torsion of the nonsingular points of a singular cubic, of order dividing `n`
-  (`WeierstrassCurve.Affine.Point.dvd_index_nonsingularReduction`). This is
-  `WeierstrassCurve.le_componentCount_of_natCard_torsionBy_eq`.
-* If `I_K` acts trivially on `T_ℓ E`, every division field `K(E[ℓ ^ k])` is unramified over `K`
-  (`WeierstrassCurve.isUnramified_divisionField_pow_of_tateModuleGaloisRepresentation_eq_one`), and
-  `E` has all its `ℓ ^ (2k)` points of order dividing `ℓ ^ k` over it. Taking `ℓ ^ k` larger than
-  the number of components of `s` contradicts the previous step.
+* Tate's algorithm stops on an integral model of $`W` at a reduction symbol $`s \ne I_0`.
+* Over a finite unramified extension $`L/K` a uniformiser $`\varpi` of $`K` stays a uniformiser, so
+  the algorithm stops at the same symbol $`s` over $`L`
+  ({name}`WeierstrassCurve.isTateTerminal_map_iff`), and the index $`[E(L) : E_0(L)]` of the points
+  with nonsingular reduction is at most the number of components of $`s`
+  ({name}`WeierstrassCurve.Affine.index_nonsingularReduction_le_componentCount`), a bound
+  independent of $`L`.
+* If $`E(L)` has all $`n^2` points of order dividing $`n`, for $`n` prime to the residue
+  characteristic, then $`n` divides that index, because at bad reduction the points of $`E_0(L)[n]`
+  reduce injectively into the $`n`-torsion of the nonsingular points of a singular cubic, of order
+  dividing $`n` ({name}`WeierstrassCurve.Affine.Point.dvd_index_nonsingularReduction`). This is
+  {forward}`WeierstrassCurve.le_componentCount_of_natCard_torsionBy_eq`.
+* If $`I_K` acts trivially on $`T_{\mathcal{l}} E`, every division field $`K(E[\mathcal{l}^k])` is
+  unramified over $`K`
+  ({name}`WeierstrassCurve.isUnramified_divisionField_pow_of_tateModuleGaloisRepresentation_eq_one`),
+  and $`E` has all its $`\mathcal{l}^{2k}` points of order dividing $`\mathcal{l}^k` over it. Taking
+  $`\mathcal{l}^k` larger than the number of components of $`s` contradicts the previous step.
 
 ## Main results
 
-* `WeierstrassCurve.le_componentCount_of_natCard_torsionBy_eq`: over a finite unramified extension
-  `L/K`, if Tate's algorithm stops on the integral model of `W` at a symbol `s ≠ I₀` and `E(L)` has
-  `n²` points of order dividing `n`, with `n` prime to the residue characteristic, then `n` is at
-  most the number of components of `s`.
-* `hasGoodReduction_of_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one`:
-  a minimal equation on whose `ℓ`-adic Tate module inertia acts trivially has good reduction.
-* `hasGoodReduction_iff_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one`:
+* {forward}`WeierstrassCurve.le_componentCount_of_natCard_torsionBy_eq`: over a finite unramified
+  extension $`L/K`, if Tate's algorithm stops on the integral model of $`W` at a symbol $`s \ne I_0`
+  and $`E(L)` has $`n^2` points of order dividing $`n`, with $`n` prime to the residue
+  characteristic, then $`n` is at most the number of components of $`s`.
+* {forward (full := WeierstrassCurve.hasGoodReduction_of_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one)}`hasGoodReduction_of_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one`:
+  a minimal equation on whose $`\mathcal{l}`-adic Tate module inertia acts trivially has good
+  reduction.
+* {forward (full := WeierstrassCurve.hasGoodReduction_iff_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one)}`hasGoodReduction_iff_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one`:
   the criterion of Néron, Ogg and Shafarevich.
 
 ## References
 
-* [J. Silverman, *The Arithmetic of Elliptic Curves*][silverman2009], VII.6.1 and VII.7.1.
-* J.-P. Serre and J. Tate, *Good reduction of abelian varieties*, Ann. of Math. 88 (1968),
+* {cite "silverman2009"}[J. Silverman, _The Arithmetic of Elliptic Curves_], VII.6.1 and VII.7.1.
+* J.-P. Serre and J. Tate, _Good reduction of abelian varieties_, Ann. of Math. 88 (1968),
   492–517.
 -/
 
@@ -71,12 +78,12 @@ variable {K L : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField L] [Algebra K L] [ValuativeExtension K L] [IsUnramified K L]
   [DecidableEq L] {W : WeierstrassCurve K} [IsIntegral 𝒪[K] W]
 
-/-- **Full torsion over an unramified extension is bounded at bad reduction** (Silverman AEC
-VII.7.1). Let `L/K` be an unramified extension of nonarchimedean local fields, and suppose that
-Tate's algorithm, run with a uniformiser `ϖ` of `K`, stops on the integral model of `W` at a
-reduction symbol `s ≠ I₀`, so that `W` has bad reduction. If `E(L)` has `n²` points of order
-dividing `n`, for an integer `n` that is nonzero in the residue field of `K`, then `n` is at most
-the number of components of `s`. -/
+/-- *Full torsion over an unramified extension is bounded at bad reduction* (Silverman AEC VII.7.1).
+Let $`L/K` be an unramified extension of nonarchimedean local fields, and suppose that Tate's
+algorithm, run with a uniformiser {lean}`ϖ` of {lean}`K`, stops on the integral model of {lean}`W`
+at a reduction symbol $`s \ne I_0`, so that {lean}`W` has bad reduction. If $`E(L)` has $`n^2`
+points of order dividing {lean}`n`, for an integer {lean}`n` that is nonzero in the residue field of
+{lean}`K`, then {lean}`n` is at most the number of components of {lean}`s`. -/
 theorem le_componentCount_of_natCard_torsionBy_eq {ϖ : 𝒪[K]} (hϖ : Irreducible ϖ)
     {s : ReductionSymbol} (hs : (integralModel 𝒪[K] W).IsTateTerminal ϖ s) (hs₀ : s ≠ .I 0)
     {n : ℕ} (hn : (n : 𝓀[K]) ≠ 0)
@@ -130,11 +137,11 @@ variable {K : Type*} [Field K] [ValuativeRel K] [TopologicalSpace K]
   [IsNonarchimedeanLocalField K] (W : WeierstrassCurve K) [W.IsElliptic] [IsMinimal 𝒪[K] W]
   [DecidableEq (AlgebraicClosure K)]
 
-/-- **An unramified Tate module forces good reduction** (Néron, Ogg, Shafarevich; Silverman AEC
-VII.7.1). Let `W` be an elliptic curve over a nonarchimedean local field `K`, given by a minimal
-equation, and let `ℓ` be a prime different from the residue characteristic of `K`. If the inertia
-subgroup of `Gal(K^{alg}/K)` acts trivially on the `ℓ`-adic Tate module of `W`, then `W` has good
-reduction. -/
+/-- *An unramified Tate module forces good reduction* (Néron, Ogg, Shafarevich; Silverman AEC
+VII.7.1). Let {lean}`W` be an elliptic curve over a nonarchimedean local field {lean}`K`, given by a
+minimal equation, and let {lean}`ℓ` be a prime different from the residue characteristic of
+{lean}`K`. If the inertia subgroup of $`\operatorname{Gal}(K^{alg}/K)` acts trivially on the
+{lean}`ℓ`-adic Tate module of {lean}`W`, then {lean}`W` has good reduction. -/
 theorem hasGoodReduction_of_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one
     {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : (ℓ : 𝓀[K]) ≠ 0)
     (h : ∀ σ ∈ inertiaSubgroup K, W.tateModuleGaloisRepresentation ℓ σ = 1) :
@@ -189,10 +196,11 @@ theorem hasGoodReduction_of_forall_mem_inertiaSubgroup_tateModuleGaloisRepresent
   exact (Nat.lt_pow_self (Fact.out : ℓ.Prime).one_lt).not_ge
     (le_componentCount_of_natCard_torsionBy_eq (L := M) hϖ hs hs₀ hn hcard)
 
-/-- **The criterion of Néron, Ogg and Shafarevich** (Silverman AEC VII.7.1). Let `W` be an elliptic
-curve over a nonarchimedean local field `K`, given by a minimal equation, and let `ℓ` be a prime
-different from the residue characteristic of `K`. Then `W` has good reduction exactly when the
-inertia subgroup of `Gal(K^{alg}/K)` acts trivially on the `ℓ`-adic Tate module of `W`. -/
+/-- *The criterion of Néron, Ogg and Shafarevich* (Silverman AEC VII.7.1). Let {lean}`W` be an
+elliptic curve over a nonarchimedean local field {lean}`K`, given by a minimal equation, and let
+{lean}`ℓ` be a prime different from the residue characteristic of {lean}`K`. Then {lean}`W` has good
+reduction exactly when the inertia subgroup of $`\operatorname{Gal}(K^{alg}/K)` acts trivially on
+the {lean}`ℓ`-adic Tate module of {lean}`W`. -/
 theorem hasGoodReduction_iff_forall_mem_inertiaSubgroup_tateModuleGaloisRepresentation_eq_one
     {ℓ : ℕ} [Fact ℓ.Prime] (hℓ : (ℓ : 𝓀[K]) ≠ 0) :
     W.HasGoodReduction 𝒪[K] ↔

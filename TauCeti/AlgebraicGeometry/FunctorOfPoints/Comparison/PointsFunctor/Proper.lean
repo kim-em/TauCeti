@@ -12,33 +12,43 @@ public import TauCeti.CategoryTheory.Abelian.FunctorCohomology.Proper
 import TauCeti.AlgebraicGeometry.AffineScheme.ComparableCover
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 import TauCeti.RingTheory.TestRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor of points of a proper scheme is proper
 
-For a scheme `X`, the functor of points on rings sends a ring `A` to the set of morphisms `Spec A ⟶
-X`. A morphism `s : X ⟶ Spec R` gives each point `x : Spec A ⟶ X` a structure map `R ⟶ A`, the ring
-map whose spectrum is `x ≫ s`. When `s` is separated and universally closed, for instance proper,
-the functor of points with these structure maps is proper over `R` in the sense of
-`CategoryTheory.Functor.IsProperOver`: two points agree exactly after the ring maps that kill an
-ideal, because `X` is separated, and one point `a ∈ X(T)` is universal for the valuative criterion.
-For `a` take the disjoint union of a finite affine open cover of `X`. A point with values in an
-algebraically closed field `K` whose structure map sends `R` into a valuation ring `O` of `K`
-extends to an `O`-point by the valuative criterion for the universally closed `s`, and every
-`O`-point factors through `a`, since any two elements of `O` are comparable for divisibility.
+For a scheme $`X`, the functor of points on rings sends a ring $`A` to the set of morphisms
+$`\operatorname{Spec} A \longrightarrow X`. A morphism
+$`s : X \longrightarrow \operatorname{Spec} R` gives each point
+$`x : \operatorname{Spec} A \longrightarrow X` a structure map $`R \longrightarrow A`, the ring map
+whose spectrum is $`x \gg s`. When $`s` is separated and universally closed, for instance proper,
+the functor of points with these structure maps is proper over $`R` in the sense of
+{name}`CategoryTheory.Functor.IsProperOver`: two points agree exactly after the ring maps that kill
+an ideal, because $`X` is separated, and one point $`a \in X(T)` is universal for the valuative
+criterion. For $`a` take the disjoint union of a finite affine open cover of $`X`. A point with
+values in an algebraically closed field $`K` whose structure map sends $`R` into a valuation ring
+$`O` of $`K` extends to an $`O`-point by the valuative criterion for the universally closed $`s`,
+and every $`O`-point factors through $`a`, since any two elements of $`O` are comparable for
+divisibility.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isProperOver_ringPointsToBase`: for a separated and universally
-  closed morphism `s`, the functor of points of `X` (`AlgebraicGeometry.Scheme.ringPoints`, with
-  the structure maps `AlgebraicGeometry.Scheme.Hom.ringPointsToBase`) is proper over `R`. In
-  particular this holds for a proper `s`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isProperOver_ringPointsToBase`: for a separated and
+  universally closed morphism $`s`, the functor of points of $`X`
+  ({name}`AlgebraicGeometry.Scheme.ringPoints`, with the structure maps
+  {name}`AlgebraicGeometry.Scheme.Hom.ringPointsToBase`) is proper over $`R`. In particular this
+  holds for a proper $`s`.
 
 ## References
 
-* `grh-lean`, https://github.com/lsernau/grh-lean (revision `72fead1`), file
-  `src/Lib/General/Geometry/PointsOfProperSchemes.lean` (declaration
-  `New.Variety.isProperOver_pointsToBase`); Apache 2.0, Copyright 2026 Anthropic, PBC.
+* grh-lean, https://github.com/lsernau/grh-lean (revision [72fead1][grhlean-72fead1]), file
+  [src/Lib/General/Geometry/PointsOfProperSchemes.lean][PointsOfProperSchemes] (declaration
+  the source's main theorem); Apache 2.0, Copyright 2026 Anthropic, PBC.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PointsOfProperSchemes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/Geometry/PointsOfProperSchemes.lean
 -/
 
 public section
@@ -51,9 +61,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X : Scheme.{u}} {R : CommRingCat.{u}} (s : X ⟶ Spec R)
 
-/-- **The functor of points of a proper scheme is proper.** For a separated and universally
-closed morphism `s : X ⟶ Spec R`, for instance a proper one, the functor of points of `X` on rings,
-with the structure maps given by `s`, is proper over `R`. -/
+/-- *The functor of points of a proper scheme is proper.* For a separated and universally closed
+morphism {lean}`s : X ⟶ Spec R`, for instance a proper one, the functor of points of {lean}`X` on
+rings, with the structure maps given by {lean}`s`, is proper over {lean}`R`. -/
 theorem isProperOver_ringPointsToBase [IsSeparated s] [UniversallyClosed s] :
     X.ringPoints.IsProperOver s.ringPointsToBase where
   isSeparated := by

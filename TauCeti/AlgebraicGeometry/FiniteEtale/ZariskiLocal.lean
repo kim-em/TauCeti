@@ -9,25 +9,29 @@ public import TauCeti.AlgebraicGeometry.FiniteEtale.Fiber
 import Mathlib.AlgebraicGeometry.Gluing
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 import TauCeti.AlgebraicGeometry.Morphisms.FormallyUnramified.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fullness of restriction of finite étale schemes is Zariski local
 
-Let `U` be a dense open subscheme of a scheme `X` and `𝒰` an open cover of `X`. If, over every
-chart `Xᵢ` of `𝒰`, restriction of finite étale schemes to the preimage of `U` is full, then
-restriction of finite étale schemes over `X` to `U` is full.
+Let $`U` be a dense open subscheme of a scheme $`X` and $`\mathcal{U}` an open cover of $`X`. If,
+over every chart $`X_i` of $`\mathcal{U}`, restriction of finite étale schemes to the preimage of
+$`U` is full, then restriction of finite étale schemes over $`X` to $`U` is full.
 
-Given a morphism `φ` over `U` between the restrictions of finite étale schemes `Y`, `Y'` over `X`,
-fullness over `Xᵢ` extends `φ` to a morphism from `Y ×_X Xᵢ` to `Y'` over `X`. These extensions
-are glued with `AlgebraicGeometry.Scheme.OpenCover.glueMorphisms`. They agree on overlaps because
-two morphisms into a finite étale scheme agree as soon as they agree over a dense open subset of
-an étale source, and the preimage of the dense open `U` in an overlap, which is étale over `X`, is
-dense.
+Given a morphism $`\varphi` over $`U` between the restrictions of finite étale schemes $`Y`, $`Y'`
+over $`X`, fullness over $`X_i` extends $`\varphi` to a morphism from $`Y \times_X X_i` to $`Y'`
+over $`X`. These extensions are glued with
+{name (scope := "Mathlib.AlgebraicGeometry.Gluing")}`AlgebraicGeometry.Scheme.OpenCover.glueMorphisms`.
+They agree on overlaps because two morphisms into a finite étale scheme agree as soon as they agree
+over a dense open subset of an étale source, and the preimage of the dense open $`U` in an overlap,
+which is étale over $`X`, is dense.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.full_pullback_ι_of_openCover`: restriction to a dense open `U` is full
-  if it is full over every chart of an open cover.
+* {forward}`TauCeti.FiniteEtaleScheme.full_pullback_ι_of_openCover`: restriction to a dense open
+  $`U` is full if it is full over every chart of an open cover.
 -/
 
 public section
@@ -42,16 +46,17 @@ section Glue
 
 variable {X Y Y' : Scheme.{u}} (U : X.Opens) {p : Y ⟶ X} {p' : Y' ⟶ X}
 
-/-- The base change of `p` along `f`, restricted further to `f ⁻¹ᵁ U`, maps to the restriction of
-`p` to `U`. -/
+/-- The base change of {lean}`p` along {lean}`f`, restricted further to {lean}`f ⁻¹ᵁ U`, maps to the
+restriction of {lean}`p` to {lean}`U`. -/
 private noncomputable def toRestrict {T : Scheme.{u}} (f : T ⟶ X) (p : Y ⟶ X) :
     Limits.pullback (Limits.pullback.snd p f) (f ⁻¹ᵁ U).ι ⟶ Limits.pullback p U.ι :=
   Limits.pullback.lift (Limits.pullback.fst _ _ ≫ Limits.pullback.fst _ _)
     (Limits.pullback.snd _ _ ≫ f ∣_ U) (by
       simp [Limits.pullback.condition, ← Limits.pullback.condition_assoc])
 
-/-- A morphism `φ` between the restrictions of `p` and `p'` to `U`, base changed along `f` to a
-morphism between the restrictions of their base changes to `f ⁻¹ᵁ U`. -/
+/-- A morphism {lean}`φ` between the restrictions of {lean}`p` and {lean}`p'` to {lean}`U`, base
+changed along {lean}`f` to a morphism between the restrictions of their base changes to
+{lean}`f ⁻¹ᵁ U`. -/
 private noncomputable def restrictMap {T : Scheme.{u}} (f : T ⟶ X)
     (φ : Limits.pullback p U.ι ⟶ Limits.pullback p' U.ι)
     (hφ : φ ≫ Limits.pullback.snd _ _ = Limits.pullback.snd _ _) :
@@ -64,15 +69,16 @@ private noncomputable def restrictMap {T : Scheme.{u}} (f : T ⟶ X)
           ← Limits.pullback.condition_assoc]))
     (Limits.pullback.snd _ _) (by simp [Limits.pullback.condition])
 
-/-- `restrictMap` is a morphism over `f ⁻¹ᵁ U`. -/
+/-- {name}`restrictMap` is a morphism over {lean}`f ⁻¹ᵁ U`. -/
 private theorem restrictMap_snd {T : Scheme.{u}} (f : T ⟶ X)
     (φ : Limits.pullback p U.ι ⟶ Limits.pullback p' U.ι)
     (hφ : φ ≫ Limits.pullback.snd _ _ = Limits.pullback.snd _ _) :
     restrictMap U f φ hφ ≫ Limits.pullback.snd _ _ = Limits.pullback.snd _ _ :=
   Limits.pullback.lift_snd _ _ _
 
-/-- A morphism `ψ` between the base changes along `f` which restricts over `f ⁻¹ᵁ U` to
-`restrictMap U f φ hφ` agrees with `φ` on every point of the base change lying over `U`. -/
+/-- A morphism {lean}`ψ` between the base changes along {lean}`f` which restricts over
+{lean}`f ⁻¹ᵁ U` to {lean}`restrictMap U f φ hφ` agrees with {lean}`φ` on every point of the base
+change lying over {lean}`U`. -/
 private theorem comp_fst_eq_of_fst_comp_eq_restrictMap {T : Scheme.{u}} (f : T ⟶ X)
     (φ : Limits.pullback p U.ι ⟶ Limits.pullback p' U.ι)
     (hφ : φ ≫ Limits.pullback.snd _ _ = Limits.pullback.snd _ _)
@@ -97,9 +103,10 @@ private theorem comp_fst_eq_of_fst_comp_eq_restrictMap {T : Scheme.{u}} (f : T �
       = r ≫ (Limits.pullback.fst _ _ ≫ ψ) ≫ Limits.pullback.fst _ _ := by simp [r]
     _ = s ≫ φ ≫ Limits.pullback.fst _ _ := by simp [hψ, restrictMap, reassoc_of% hr]
 
-/-- Let `f : T ⟶ X` be a chart over which restriction to `f ⁻¹ᵁ U` is full. A morphism `φ` over
-`U` between the restrictions of finite étale schemes `Y`, `Y'` over `X` then extends to a morphism
-over `X` from the base change of `Y` along `f` to `Y'`, agreeing with `φ` over `U`. -/
+/-- Let $`f : T \longrightarrow X` be a chart over which restriction to {lean}`f ⁻¹ᵁ U` is full. A
+morphism {lean}`φ` over {lean}`U` between the restrictions of finite étale schemes {lean}`Y`,
+{lean}`Y'` over {lean}`X` then extends to a morphism over {lean}`X` from the base change of
+{lean}`Y` along {lean}`f` to {lean}`Y'`, agreeing with {lean}`φ` over {lean}`U`. -/
 private theorem exists_extension_of_full {Y Y' : FiniteEtaleScheme X} {T : Scheme.{u}}
     (f : T ⟶ X) [hf : (pullback (f ⁻¹ᵁ U).ι).Full]
     (φ : Limits.pullback Y.obj.hom U.ι ⟶ Limits.pullback Y'.obj.hom U.ι)
@@ -132,9 +139,10 @@ end Glue
 
 variable {X : Scheme.{u}}
 
-/-- **Fullness of restriction is Zariski local.** Let `U` be a dense open subscheme of `X` and `𝒰`
-an open cover of `X` such that over every chart `Xᵢ`, restriction of finite étale schemes to the
-preimage of `U` is full. Then restriction of finite étale schemes over `X` to `U` is full. -/
+/-- *Fullness of restriction is Zariski local.* Let {lean}`U` be a dense open subscheme of {lean}`X`
+and {lean}`𝒰` an open cover of {lean}`X` such that over every chart $`X_i`, restriction of finite
+étale schemes to the preimage of {lean}`U` is full. Then restriction of finite étale schemes over
+{lean}`X` to {lean}`U` is full. -/
 theorem full_pullback_ι_of_openCover (U : X.Opens) (hU : Dense (U : Set X)) (𝒰 : X.OpenCover)
     (H : ∀ i, (pullback (𝒰.f i ⁻¹ᵁ U).ι).Full) : (pullback U.ι).Full := by
   refine ⟨fun {Y Y'} φ ↦ ?_⟩

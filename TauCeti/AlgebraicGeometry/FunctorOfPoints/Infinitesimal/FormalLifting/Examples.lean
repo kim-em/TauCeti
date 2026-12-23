@@ -9,23 +9,30 @@ public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.AdjoinRoot
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Infinitesimal.FormalLifting.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of presheaves that are not formally smooth
 
 Two standard failures of the infinitesimal lifting property, stated for the native predicate
-`TauCeti.FunctorOfPoints.FormallySmooth` on presheaves on the affine site.
+{name}`TauCeti.FunctorOfPoints.FormallySmooth` on presheaves on the affine site.
 
-* `not_formallySmooth_yoneda_map_aeval_zero`: the origin `h_R ⟶ 𝔸¹_R` (the algebra map
-  `R[t] → R`, `t ↦ 0`) is not formally smooth over a nontrivial ring `R`: the `R[ε]`-point
-  `t ↦ ε` of `𝔸¹` reduces to the origin modulo `ε`, but does not factor through it.
-* `not_formallySmooth_yoneda_map_mu2`: `μ₂ ⟶ Spec 𝔽₂`, with `μ₂` represented by
-  `𝔽₂[x] ⧸ (x² - 1)`, is not formally smooth: over `A = 𝔽₂[u] ⧸ (u⁴)` with the square-zero ideal
-  `I = (u²)`, the point `1 + u` of `μ₂(A ⧸ I)` has no lift, since every lift squares to `1 + u²`.
+* {forward (full := TauCeti.FunctorOfPoints.not_formallySmooth_yoneda_map_aeval_zero)}`not_formallySmooth_yoneda_map_aeval_zero`:
+  the origin $`h_R \longrightarrow \mathbb{A}^1_R` (the algebra map $`R[t] \to R`, $`t \mapsto 0`)
+  is not formally smooth over a nontrivial ring $`R`: the $`R[\varepsilon]`-point
+  $`t \mapsto \varepsilon` of $`\mathbb{A}^1` reduces to the origin modulo $`\varepsilon`, but does
+  not factor through it.
+* {forward (full := TauCeti.FunctorOfPoints.not_formallySmooth_yoneda_map_mu2)}`not_formallySmooth_yoneda_map_mu2`:
+  $`\mu_2 \longrightarrow \operatorname{Spec} \mathbb{F}_2`, with $`\mu_2` represented by
+  $`\mathbb{F}_2[x] / (x^2 - 1)`, is not formally smooth: over $`A = \mathbb{F}_2[u] / (u^4)` with
+  the square-zero ideal $`I = (u^2)`, the point $`1 + u` of $`\mu_2(A / I)` has no lift, since every
+  lift squares to $`1 + u^2`.
 
-Since `aeval 0 : R[X] → R` is surjective, hence an epimorphism,
-`formallyUnramified_yoneda_map_of_epi` shows that the origin is formally unramified; by the first
-theorem it is not formally étale.
+Since $`\operatorname{aeval}(0) : R[X] \to R` is surjective, hence an epimorphism,
+{name (full := TauCeti.FunctorOfPoints.formallyUnramified_yoneda_map_of_epi)}`formallyUnramified_yoneda_map_of_epi`
+shows that the origin is formally unramified; by the first theorem it is not formally étale.
 -/
 
 public section
@@ -38,8 +45,9 @@ section Origin
 
 variable {R : Type*} [CommRing R]
 
-/-- The origin `h_R ⟶ 𝔸¹_R`, given by evaluation `R[t] → R` at `0`, is not formally smooth: the
-`R[ε]`-point `t ↦ ε` of the affine line reduces to the origin modulo `ε` but does not lift. -/
+/-- The origin $`h_R \longrightarrow \mathbb{A}^1_R`, given by evaluation $`R[t] \to R` at $`0`, is
+not formally smooth: the $`R[\varepsilon]`-point $`t \mapsto \varepsilon` of the affine line reduces
+to the origin modulo $`\varepsilon` but does not lift. -/
 theorem not_formallySmooth_yoneda_map_aeval_zero [Nontrivial R] :
     ¬ FormallySmooth (yoneda.map (ofHom (aeval (0 : R) : R[X] →ₐ[R] R)).op) := by
   intro H
@@ -62,10 +70,10 @@ end Origin
 
 section Mu2
 
-/-- The test algebra `𝔽₂[u] ⧸ (u⁴)`. -/
+/-- The test algebra $`\mathbb{F}_2[u] / (u^4)`. -/
 private noncomputable abbrev TestRing := (ZMod 2)[X] ⧸ Ideal.span {(X ^ 4 : (ZMod 2)[X])}
 
-/-- The generator `u` of `𝔽₂[u] ⧸ (u⁴)`. -/
+/-- The generator {name}`u` of $`\mathbb{F}_2[u] / (u^4)`. -/
 private noncomputable abbrev u : TestRing := Ideal.Quotient.mk _ X
 
 private lemma u_sq_ne_zero : u ^ 2 ≠ 0 := by
@@ -82,21 +90,23 @@ private lemma u_pow_four : u ^ 4 = 0 := by
   rw [← map_pow]
   exact Ideal.Quotient.eq_zero_iff_mem.2 (Ideal.mem_span_singleton_self _)
 
-/-- The square-zero ideal `(u²)` of `𝔽₂[u] ⧸ (u⁴)`. -/
+/-- The square-zero ideal $`(u^2)` of $`\mathbb{F}_2[u] / (u^4)`. -/
 private noncomputable abbrev J : Ideal TestRing := Ideal.span {u ^ 2}
 
 private lemma J_sq : J ^ 2 = ⊥ := by
   rw [Ideal.span_singleton_pow, ← pow_mul, Ideal.span_singleton_eq_bot]
   exact u_pow_four
 
-/-- In characteristic `2`, the square of `x + y` with `y ∈ (u²)` is the square of `x`. -/
+/-- In characteristic $`2`, the square of $`x + y` with $`y \in (u^2)` is the square of {lean}`x`.
+-/
 private lemma sq_add_of_mem {x y : TestRing} (hy : y ∈ J) : (x + y) ^ 2 = x ^ 2 := by
   have hy2 : y ^ 2 = 0 := by
     simpa [J_sq] using Ideal.pow_mem_pow hy 2
   linear_combination (x * y) * two_eq_zero + hy2
 
-/-- `μ₂ ⟶ Spec 𝔽₂` is not formally smooth: with `A = 𝔽₂[u] ⧸ (u⁴)` and `I = (u²)`, the point
-`1 + u` of `μ₂(A ⧸ I)` has no lift to `μ₂(A)`, since every lift squares to `1 + u² ≠ 1`. -/
+/-- $`\mu_2 \longrightarrow \operatorname{Spec} \mathbb{F}_2` is not formally smooth: with
+$`A = \mathbb{F}_2[u] / (u^4)` and $`I = (u^2)`, the point $`1 + u` of $`\mu_2(A / I)` has no lift
+to $`\mu_2(A)`, since every lift squares to $`1 + u^2 \ne 1`. -/
 theorem not_formallySmooth_yoneda_map_mu2 :
     ¬ FormallySmooth
       (yoneda.map (ofHom (Algebra.ofId (ZMod 2) (AdjoinRoot (X ^ 2 - 1 : (ZMod 2)[X])))).op) := by

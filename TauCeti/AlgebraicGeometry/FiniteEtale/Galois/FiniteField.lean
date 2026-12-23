@@ -8,30 +8,39 @@ module
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Galois.FundamentalGroup
 public import TauCeti.FieldTheory.Finite.Galois.ZHat
 public import TauCeti.RepresentationTheory.OfMulAction.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The étale fundamental group of a finite field
 
-For a finite field `k` and a separably closed algebraic extension `Ω` of `k`, for instance an
-algebraic closure, the étale fundamental group of `Spec k` at the geometric point
-`Spec Ω ⟶ Spec k` is the profinite integers: it is `Gal(Ω/k)` as a topological group
-(`CategoryTheory.PreGaloisCategory.toAutContinuousMulEquiv`), and `Gal(Ω/k) ≃ₜ* ℤ̂` with the
-arithmetic Frobenius going to the canonical generator (`TauCeti.FiniteField.galoisGroupEquivZHat`).
+For a finite field $`k` and a separably closed algebraic extension $`\Omega` of $`k`, for instance
+an algebraic closure, the étale fundamental group of $`\operatorname{Spec} k` at the geometric point
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} k` is the profinite integers: it is
+$`\operatorname{Gal}(\Omega/k)` as a topological group
+({name}`CategoryTheory.PreGaloisCategory.toAutContinuousMulEquiv`), and
+$`\operatorname{Gal}(\Omega/k) \simeq_{t*} \hat{\mathbb{Z}}` with the arithmetic Frobenius going to
+the canonical generator ({name}`TauCeti.FiniteField.galoisGroupEquivZHat`).
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleScheme.etaleFundamentalGroupFiniteFieldEquivZHat`: the étale fundamental
-  group of `Spec k` at `Spec Ω` is `ℤ̂`, with the automorphism given by the arithmetic Frobenius
-  going to `zHat.gen`
-  (`etaleFundamentalGroupFiniteFieldEquivZHat_toAut_frobenius`). It agrees
-  with `FiniteField.galoisGroupEquivZHat` through `toAut`
-  (`etaleFundamentalGroupFiniteFieldEquivZHat_toAut`), and its inverse is
-  the lift of Frobenius (`etaleFundamentalGroupFiniteFieldEquivZHat_symm_apply`).
+* {forward}`TauCeti.FiniteEtaleScheme.etaleFundamentalGroupFiniteFieldEquivZHat`: the étale
+  fundamental group of $`\operatorname{Spec} k` at $`\operatorname{Spec} \Omega` is
+  $`\hat{\mathbb{Z}}`, with the automorphism given by the arithmetic Frobenius going to
+  {name (full := TauCeti.zHat.gen)}`zHat.gen`
+  ({forward (full := TauCeti.FiniteEtaleScheme.etaleFundamentalGroupFiniteFieldEquivZHat_toAut_frobenius)}`etaleFundamentalGroupFiniteFieldEquivZHat_toAut_frobenius`).
+  It agrees with
+  {name (full := TauCeti.FiniteField.galoisGroupEquivZHat)}`FiniteField.galoisGroupEquivZHat`
+  through {name (full := CategoryTheory.PreGaloisCategory.toAut)}`toAut`
+  ({forward (full := TauCeti.FiniteEtaleScheme.etaleFundamentalGroupFiniteFieldEquivZHat_toAut)}`etaleFundamentalGroupFiniteFieldEquivZHat_toAut`),
+  and its inverse is the lift of Frobenius
+  ({forward (full := TauCeti.FiniteEtaleScheme.etaleFundamentalGroupFiniteFieldEquivZHat_symm_apply)}`etaleFundamentalGroupFiniteFieldEquivZHat_symm_apply`).
 
-* `TauCeti.FiniteEtaleScheme.trace_inv_frobenius_pow_eq_card_fixedPoints`: the trace of geometric
-  Frobenius to the power `r` on the permutation module of the geometric points of a finite étale
-  `k`-scheme equals the fixed-point count. For positive `r`, these are the points defined over
-  the degree-`r` extension of `k`. This is the degree-zero finite étale case of the
+* {forward}`TauCeti.FiniteEtaleScheme.trace_inv_frobenius_pow_eq_card_fixedPoints`: the trace of
+  geometric Frobenius to the power $`r` on the permutation module of the geometric points of a
+  finite étale $`k`-scheme equals the fixed-point count. For positive $`r`, these are the points
+  defined over the degree-$`r` extension of $`k`. This is the degree-zero finite étale case of the
   Grothendieck–Lefschetz trace formula.
 -/
 
@@ -48,16 +57,19 @@ namespace TauCeti.FiniteEtaleScheme
 variable (k Ω : Type u) [Field k] [Fintype k] [Field Ω] [Algebra k Ω] [Algebra.IsAlgebraic k Ω]
   [IsSepClosed Ω]
 
-/-- **The étale fundamental group of a finite field is `ℤ̂`.** For a finite field `k` and a
-separably closed algebraic extension `Ω`, the étale fundamental group of `Spec k` at the geometric
-point `Spec Ω ⟶ Spec k` is isomorphic to `ℤ̂` as a topological group. -/
+/-- *The étale fundamental group of a finite field is $`\hat{\mathbb{Z}}`.* For a finite field
+{lean}`k` and a separably closed algebraic extension {lean}`Ω`, the étale fundamental group of
+$`\operatorname{Spec} k` at the geometric point
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} k` is isomorphic to
+$`\hat{\mathbb{Z}}` as a topological group. -/
 def etaleFundamentalGroupFiniteFieldEquivZHat :
     EtaleFundamentalGroup (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) ≃ₜ* zHat.{u} :=
   (toAutContinuousMulEquiv (fiber (Spec.map (CommRingCat.ofHom (algebraMap k Ω))))
     Gal(Ω/k)).symm.trans (FiniteField.galoisGroupEquivZHat k Ω)
 
-/-- On the automorphism of the geometric fibre functor given by `σ ∈ Gal(Ω/k)`, the equivalence
-is `FiniteField.galoisGroupEquivZHat`. -/
+/-- On the automorphism of the geometric fibre functor given by
+$`\sigma \in \operatorname{Gal}(\Omega/k)`, the equivalence is
+{name}`FiniteField.galoisGroupEquivZHat`. -/
 @[simp]
 theorem etaleFundamentalGroupFiniteFieldEquivZHat_toAut
     (σ : Gal(Ω/k)) :
@@ -66,8 +78,9 @@ theorem etaleFundamentalGroupFiniteFieldEquivZHat_toAut
   rw [← toAutContinuousMulEquiv_apply]
   simp [etaleFundamentalGroupFiniteFieldEquivZHat, -toAutContinuousMulEquiv_apply]
 
-/-- The inverse equivalence sends `x : ℤ̂` to the automorphism of the geometric fibre functor given
-by `zHat.lift` of the arithmetic Frobenius of `Ω`, evaluated at `x`. -/
+/-- The inverse equivalence sends $`x : \hat{\mathbb{Z}}` to the automorphism of the geometric fibre
+functor given by {name}`zHat.lift` of the arithmetic Frobenius of {lean}`Ω`, evaluated at {lean}`x`.
+-/
 @[simp]
 theorem etaleFundamentalGroupFiniteFieldEquivZHat_symm_apply (x : zHat.{u}) :
     (etaleFundamentalGroupFiniteFieldEquivZHat k Ω).symm x =
@@ -77,8 +90,8 @@ theorem etaleFundamentalGroupFiniteFieldEquivZHat_symm_apply (x : zHat.{u}) :
     etaleFundamentalGroupFiniteFieldEquivZHat_toAut,
     ← FiniteField.galoisGroupEquivZHat_symm_apply, ContinuousMulEquiv.apply_symm_apply]
 
-/-- The automorphism of the geometric fibre functor given by the arithmetic Frobenius of `Ω`
-corresponds to the canonical generator of `ℤ̂`. -/
+/-- The automorphism of the geometric fibre functor given by the arithmetic Frobenius of {lean}`Ω`
+corresponds to the canonical generator of $`\hat{\mathbb{Z}}`. -/
 theorem etaleFundamentalGroupFiniteFieldEquivZHat_toAut_frobenius :
     etaleFundamentalGroupFiniteFieldEquivZHat k Ω
       (toAut _ Gal(Ω/k)
@@ -90,7 +103,7 @@ variable {k Ω}
 
 /-- For a finite étale scheme over a finite field, the trace of a power of geometric Frobenius on
 its permutation module of geometric points equals its fixed-point count in the coefficient
-semiring. Geometric Frobenius is the inverse of `FiniteField.frobeniusAlgEquivOfAlgebraic`. -/
+semiring. Geometric Frobenius is the inverse of {name}`FiniteField.frobeniusAlgEquivOfAlgebraic`. -/
 theorem trace_inv_frobenius_pow_eq_card_fixedPoints (X : FiniteEtaleScheme (Spec (.of k)))
     (R : Type*) [CommSemiring R] (r : ℕ) :
     LinearMap.trace R _

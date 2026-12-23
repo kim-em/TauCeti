@@ -9,43 +9,62 @@ public import TauCeti.AlgebraicGeometry.AdicThickeningSystem.CoherentFormalModul
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Fiber
 public import TauCeti.AlgebraicGeometry.VectorBundle.FiniteLocallyFree
 import TauCeti.AlgebraicGeometry.AdicThickeningSystem.FiniteLocallyFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal completion criterion for full faithfulness of finite étale restriction
 
-Let `X` be a scheme and `I` an ideal sheaf on `X`, cutting out the closed subscheme `V(I)` with
-inclusion `I.subschemeι : V(I) ⟶ X` and formal completion `X.formalCompletion I`. Suppose that the
-completion functor
+Let $`X` be a scheme and $`I` an ideal sheaf on $`X`, cutting out the closed subscheme $`V(I)` with
+inclusion
+{name (scope := "Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme")}`AlgebraicGeometry.Scheme.IdealSheafData.subschemeι`
+of $`I`, $`V(I) \longrightarrow X` and formal completion
+{name}`AlgebraicGeometry.Scheme.formalCompletion` of $`X` along $`I`. Suppose that the completion
+functor
 
-`FiniteLocallyFreeSheaf.toFinitelyPresented X ⋙ Scheme.formalCompletion.completionFunctor X I`
+$`\operatorname{toFinitelyPresented}(X) \ggg \operatorname{completionFunctor}(X, I)`
 
-from finite locally free `𝒪_X`-modules to coherent formal modules on `X.formalCompletion I` is
-fully faithful. Then pulling back finite étale schemes along `I.subschemeι` is fully faithful
-(Stacks, Lemma 58.17.1 (0EL8)). No Noetherian hypothesis on `X` is needed, and faithfulness of
-restriction requires only faithfulness of the completion functor on finite locally free sheaves.
+from finite locally free $`\mathcal{O}_X`-modules to coherent formal modules on
+{name}`AlgebraicGeometry.Scheme.formalCompletion` of $`X` along $`I` is fully faithful. Then pulling
+back finite étale schemes along
+{name (scope := "Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme")}`AlgebraicGeometry.Scheme.IdealSheafData.subschemeι`
+of $`I` is fully faithful (Stacks, Lemma 58.17.1 (0EL8)). No Noetherian hypothesis on $`X` is
+needed, and faithfulness of restriction requires only faithfulness of the completion functor on
+finite locally free sheaves.
 
-Every finite étale morphism over `X` is finite, flat, and locally of finite presentation (and
-formally unramified). Therefore faithfulness and fullness of `FiniteEtaleScheme.pullback` at the
-zeroth level `toScheme X I 0 : V(I ^ 1) ⟶ X` follow directly from the corresponding injectivity
-and bijectivity results on `Over.pullback (toScheme X I 0)`
-(`TauCeti.AlgebraicGeometry.overPullback_map_injective_of_faithful_completionFunctor` and
-`TauCeti.AlgebraicGeometry.overPullback_map_bijective_of_fullyFaithful_completionFunctor`), and
-transport along `subschemeIsoLevelZero` and `i.toImage` yields the statements for `I.subschemeι`
-and arbitrary closed immersions `i`.
+Every finite étale morphism over $`X` is finite, flat, and locally of finite presentation (and
+formally unramified). Therefore faithfulness and fullness of
+{name (full := TauCeti.FiniteEtaleScheme.pullback)}`FiniteEtaleScheme.pullback` at the zeroth level
+$`\operatorname{toScheme}(X, I, 0) : V(I^1) \longrightarrow X` follow directly from the
+corresponding injectivity and bijectivity results on {name}`CategoryTheory.Over.pullback` along
+$`\operatorname{toScheme}(X, I, 0)`
+({name}`TauCeti.AlgebraicGeometry.overPullback_map_injective_of_faithful_completionFunctor` and
+{name}`TauCeti.AlgebraicGeometry.overPullback_map_bijective_of_fullyFaithful_completionFunctor`),
+and transport along
+{name (full := AlgebraicGeometry.Scheme.formalCompletion.subschemeIsoLevelZero)}`subschemeIsoLevelZero`
+and {name}`AlgebraicGeometry.Scheme.Hom.toImage` of $`i` yields the statements for
+{name (scope := "Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme")}`AlgebraicGeometry.Scheme.IdealSheafData.subschemeι`
+of $`I` and arbitrary closed immersions $`i`.
 
 ## Main declarations
 
-* `FiniteEtaleScheme.faithful_pullback_subschemeι_of_faithful_completionFunctor`: faithfulness of
-  `FiniteEtaleScheme.pullback I.subschemeι` when completion on `FiniteLocallyFreeSheaf X` is
-  faithful;
-* `FiniteEtaleScheme.full_pullback_subschemeι_of_fullyFaithful_completionFunctor`: fullness when
-  completion on `FiniteLocallyFreeSheaf X` is full and faithful;
-* `FiniteEtaleScheme.fullyFaithfulPullbackSubschemeιOfFullyFaithfulCompletionFunctor`: full
-  faithfulness (Stacks 0EL8);
-* `FiniteEtaleScheme.faithful_pullback_of_isClosedImmersion_of_faithful_completionFunctor`,
-  `FiniteEtaleScheme.full_pullback_of_isClosedImmersion_of_fullyFaithful_completionFunctor`, and
-  `FiniteEtaleScheme.fullyFaithfulPullbackOfIsClosedImmersionOfFullyFaithfulCompletionFunctor`:
-  the same for an arbitrary closed immersion `i : Z ⟶ X` with ideal sheaf `i.ker`.
+* {forward (full := TauCeti.FiniteEtaleScheme.faithful_pullback_subschemeι_of_faithful_completionFunctor)}`FiniteEtaleScheme.faithful_pullback_subschemeι_of_faithful_completionFunctor`:
+  faithfulness of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`FiniteEtaleScheme.pullback (AlgebraicGeometry.Scheme.IdealSheafData.subschemeι (X := X) I)`
+  when completion on {forward_lean (ns := TauCeti.AlgebraicGeometry)}`FiniteLocallyFreeSheaf X`
+  is faithful;
+* {forward (full := TauCeti.FiniteEtaleScheme.full_pullback_subschemeι_of_fullyFaithful_completionFunctor)}`FiniteEtaleScheme.full_pullback_subschemeι_of_fullyFaithful_completionFunctor`:
+  fullness when completion on
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`FiniteLocallyFreeSheaf X` is full and faithful;
+* {forward (full := TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackSubschemeιOfFullyFaithfulCompletionFunctor)}`FiniteEtaleScheme.fullyFaithfulPullbackSubschemeιOfFullyFaithfulCompletionFunctor`:
+  full faithfulness (Stacks 0EL8);
+* {forward (full := TauCeti.FiniteEtaleScheme.faithful_pullback_of_isClosedImmersion_of_faithful_completionFunctor)}`FiniteEtaleScheme.faithful_pullback_of_isClosedImmersion_of_faithful_completionFunctor`,
+  {forward (full := TauCeti.FiniteEtaleScheme.full_pullback_of_isClosedImmersion_of_fullyFaithful_completionFunctor)}`FiniteEtaleScheme.full_pullback_of_isClosedImmersion_of_fullyFaithful_completionFunctor`,
+  and
+  {forward (full := TauCeti.FiniteEtaleScheme.fullyFaithfulPullbackOfIsClosedImmersionOfFullyFaithfulCompletionFunctor)}`FiniteEtaleScheme.fullyFaithfulPullbackOfIsClosedImmersionOfFullyFaithfulCompletionFunctor`:
+  the same for an arbitrary closed immersion $`i : Z \longrightarrow X` with ideal sheaf
+  {name}`AlgebraicGeometry.Scheme.Hom.ker` of $`i`.
 
 ## References
 
@@ -86,8 +105,8 @@ private lemma full_pullback_toScheme_zero (X : Scheme.{u}) (I : X.IdealSheafData
     rw [pullback_map_hom, ObjectProperty.homMk_hom]
     exact hf
 
-/-- If the completion functor on finite locally free `𝒪_X`-modules is faithful, then restricting
-finite étale schemes over `X` to the closed subscheme `V(I)` is faithful. -/
+/-- If the completion functor on finite locally free $`\mathcal{O}_X`-modules is faithful, then
+restricting finite étale schemes over {lean}`X` to the closed subscheme $`V(I)` is faithful. -/
 instance faithful_pullback_subschemeι_of_faithful_completionFunctor
     (X : Scheme.{u}) (I : X.IdealSheafData)
     [(FiniteLocallyFreeSheaf.toFinitelyPresented X ⋙
@@ -98,8 +117,8 @@ instance faithful_pullback_subschemeι_of_faithful_completionFunctor
     (Scheme.formalCompletion.toScheme X I 0) I.subschemeι
     (Scheme.formalCompletion.subschemeIsoLevelZero_hom_toScheme X I)
 
-/-- If the completion functor on finite locally free `𝒪_X`-modules is fully faithful, then
-restricting finite étale schemes over `X` to the closed subscheme `V(I)` is full. -/
+/-- If the completion functor on finite locally free $`\mathcal{O}_X`-modules is fully faithful,
+then restricting finite étale schemes over {lean}`X` to the closed subscheme $`V(I)` is full. -/
 instance full_pullback_subschemeι_of_fullyFaithful_completionFunctor
     (X : Scheme.{u}) (I : X.IdealSheafData)
     [(FiniteLocallyFreeSheaf.toFinitelyPresented X ⋙
@@ -112,9 +131,10 @@ instance full_pullback_subschemeι_of_fullyFaithful_completionFunctor
     (Scheme.formalCompletion.toScheme X I 0) I.subschemeι
     (Scheme.formalCompletion.subschemeIsoLevelZero_hom_toScheme X I)
 
-/-- **Full faithfulness of restriction to a closed subscheme from coherent completion.** When
-completion on finite locally free `𝒪_X`-modules along `V(I)` is fully faithful, pulling back finite
-étale schemes along `I.subschemeι` is fully faithful. Stacks, Lemma 58.17.1 (0EL8). -/
+/-- *Full faithfulness of restriction to a closed subscheme from coherent completion.* When
+completion on finite locally free $`\mathcal{O}_X`-modules along $`V(I)` is fully faithful, pulling
+back finite étale schemes along {lean}`I.subschemeι` is fully faithful. Stacks, Lemma 58.17.1
+(0EL8). -/
 @[stacks 0EL8]
 def fullyFaithfulPullbackSubschemeιOfFullyFaithfulCompletionFunctor
     (X : Scheme.{u}) (I : X.IdealSheafData)
@@ -125,8 +145,9 @@ def fullyFaithfulPullbackSubschemeιOfFullyFaithfulCompletionFunctor
     (pullback I.subschemeι).FullyFaithful :=
   .ofFullyFaithful _
 
-/-- If completion on finite locally free `𝒪_X`-modules along the closed immersion `i : Z ⟶ X` is
-faithful, then pulling back finite étale schemes along `i` is faithful. -/
+/-- If completion on finite locally free $`\mathcal{O}_X`-modules along the closed immersion
+$`i : Z \longrightarrow X` is faithful, then pulling back finite étale schemes along {lean}`i` is
+faithful. -/
 theorem faithful_pullback_of_isClosedImmersion_of_faithful_completionFunctor
     {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     [(FiniteLocallyFreeSheaf.toFinitelyPresented X ⋙
@@ -134,8 +155,9 @@ theorem faithful_pullback_of_isClosedImmersion_of_faithful_completionFunctor
     (pullback i).Faithful :=
   faithful_pullback_of_fac i.toImage i.ker.subschemeι i i.toImage_imageι
 
-/-- If completion on finite locally free `𝒪_X`-modules along the closed immersion `i : Z ⟶ X` is
-fully faithful, then pulling back finite étale schemes along `i` is full. -/
+/-- If completion on finite locally free $`\mathcal{O}_X`-modules along the closed immersion
+$`i : Z \longrightarrow X` is fully faithful, then pulling back finite étale schemes along {lean}`i`
+is full. -/
 theorem full_pullback_of_isClosedImmersion_of_fullyFaithful_completionFunctor
     {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]
     [(FiniteLocallyFreeSheaf.toFinitelyPresented X ⋙
@@ -145,9 +167,9 @@ theorem full_pullback_of_isClosedImmersion_of_fullyFaithful_completionFunctor
     (pullback i).Full :=
   full_pullback_of_fac i.toImage i.ker.subschemeι i i.toImage_imageι
 
-/-- **Full faithfulness of restriction along an arbitrary closed immersion `i : Z ⟶ X`** when
-completion on finite locally free `𝒪_X`-modules along `i.ker` is fully faithful.
-Stacks, Lemma 58.17.1 (0EL8). -/
+/-- *Full faithfulness of restriction along an arbitrary closed immersion
+$`i : Z \longrightarrow X`* when completion on finite locally free $`\mathcal{O}_X`-modules along
+{lean}`i.ker` is fully faithful. Stacks, Lemma 58.17.1 (0EL8). -/
 @[stacks 0EL8]
 def fullyFaithfulPullbackOfIsClosedImmersionOfFullyFaithfulCompletionFunctor
     {Z X : Scheme.{u}} (i : Z ⟶ X) [IsClosedImmersion i]

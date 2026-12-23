@@ -7,13 +7,18 @@ module
 
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Basic
 import TauCeti.AlgebraicGeometry.FiniteEtale.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points of finite étale schemes over a separably closed field
 
 By full faithfulness of the sections functor, closed immersions correspond to injections
-(`isClosedImmersion_iff_postcomp_injective`). Testing multiplication on the product gives
-`closedImmersionEquiv`, the corresponding bijection for monoid schemes, including group schemes.
+({forward (full := TauCeti.FiniteEtaleScheme.isClosedImmersion_iff_postcomp_injective)}`isClosedImmersion_iff_postcomp_injective`).
+Testing multiplication on the product gives
+{forward (full := TauCeti.FiniteEtaleScheme.closedImmersionEquiv)}`closedImmersionEquiv`, the
+corresponding bijection for monoid schemes, including group schemes.
 -/
 
 public section

@@ -7,31 +7,38 @@ module
 
 public import Mathlib.CategoryTheory.Yoneda
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modules over a corepresentable functor
 
-For a commutative `R`-algebra `B`, modules over the corepresentable functor
-`h_B = yoneda.obj (op B)` on the algebraic affine site are the same as `B`-modules
-(Strickland, Formal schemes and formal groups, Proposition 2.47). A point of `h_B` at `A` is an
-algebra map `x : B → A`; the module attached to a `B`-module `N` has value `A ⊗_{B,x} N` at `x`
-(`TauCeti.FunctorOfPoints.Module.ofModuleCat`), and a module over `h_B` is recovered from its
-value at the universal point `𝟙 B` through its base change isomorphisms.
+For a commutative $`R`-algebra $`B`, modules over the corepresentable functor $`h_B`, the image of
+$`\operatorname{op}(B)` under {name}`CategoryTheory.yoneda` on the algebraic affine site are the
+same as $`B`-modules (Strickland, Formal schemes and formal groups, Proposition 2.47). A point of
+$`h_B` at $`A` is an algebra map $`x : B \to A`; the module attached to a $`B`-module $`N` has value
+$`A \otimes_{B,x} N` at $`x` ({forward}`TauCeti.FunctorOfPoints.Module.ofModuleCat`), and a module
+over $`h_B` is recovered from its value at the universal point $`\mathbb{1}_B` through its base
+change isomorphisms.
 
 ## Main definitions
 
-* `TauCeti.FunctorOfPoints.moduleCorepresentableEquiv B : Module (yoneda.obj (op B)) ≌
-  ModuleCat B`: evaluation at the universal point `𝟙 B`, with inverse `N ↦ (x ↦ A ⊗_{B,x} N)`.
-* `TauCeti.FunctorOfPoints.moduleCorepresentablePullbackIso g`: for `g : B ⟶ B'`, the
-  equivalence turns pullback along `h_{B'} → h_B` into extension of scalars along `g`.
+* the equivalence {forward}`TauCeti.FunctorOfPoints.moduleCorepresentableEquiv` $`B` of categories
+  between modules over $`h_B` and $`B`-modules: evaluation at the universal point $`\mathbb{1}_B`,
+  with inverse $`N \mapsto (x \mapsto A \otimes_{B,x} N)`.
+* {forward}`TauCeti.FunctorOfPoints.moduleCorepresentablePullbackIso` $`g`: for
+  $`g : B \longrightarrow B'`, the equivalence turns pullback along $`h_{B'} \to h_B` into extension
+  of scalars along $`g`.
 
 ## Implementation notes
 
-The base change isomorphisms of `ofModuleCat N` are the inverses of Mathlib's composition
-isomorphisms of extension of scalars, in Tau Ceti's form `ModuleCat.extendScalarsComp'`. The
-point `F.map φ x` has underlying algebra map `x ≫ φ` definitionally, and `x` is definitionally the
-image of the universal point under `x`, which lets the unit isomorphism be the inverse of the base
-change isomorphism of a module from the universal point.
+The base change isomorphisms of {forward}`TauCeti.FunctorOfPoints.Module.ofModuleCat` $`N` are the
+inverses of Mathlib's composition isomorphisms of extension of scalars, in Tau Ceti's form
+{name}`ModuleCat.extendScalarsComp'`. The point $`F(\varphi)(x)` has underlying algebra map
+$`x \gg \varphi` definitionally, and $`x` is definitionally the image of the universal point under
+$`x`, which lets the unit isomorphism be the inverse of the base change isomorphism of a module from
+the universal point.
 -/
 
 public section
@@ -46,8 +53,8 @@ variable {R : Type u} [CommRing R] (B : CommAlgCat.{u} R)
 
 namespace Module
 
-/-- The module over `h_B` attached to a `B`-module `N`: at a point `x : B → A` it is
-`A ⊗_{B,x} N`. -/
+/-- The module over $`h_B` attached to a {lean}`B`-module {lean}`N`: at a point $`x : B \to A` it is
+$`A \otimes_{B,x} N`. -/
 @[expose, simps]
 noncomputable def ofModuleCat (N : ModuleCat.{u} B) : Module (yoneda.obj (op B)) where
   obj x := (ModuleCat.extendScalars (x.unop.hom : B →+* _)).obj N
@@ -60,14 +67,15 @@ noncomputable def ofModuleCat (N : ModuleCat.{u} B) : Module (yoneda.obj (op B))
     ModuleCat.extendScalarsComp'_assoc_inv_app (x.unop.hom : B →+* A) (φ.hom : A →+* A')
       (ψ.hom : A' →+* A'') _ ((φ ≫ ψ).hom : A →+* A'') _ _ rfl rfl rfl rfl N
 
-/-- The functor sending a `B`-module `N` to the module `x ↦ A ⊗_{B,x} N` over `h_B`. -/
+/-- The functor sending a {lean}`B`-module $`N` to the module $`x \mapsto A \otimes_{B,x} N` over
+$`h_B`. -/
 @[expose, simps]
 noncomputable def ofModuleCatFunctor : ModuleCat.{u} B ⥤ Module (yoneda.obj (op B)) where
   obj := ofModuleCat B
   map {N N'} g := ⟨fun {A} x ↦ (ModuleCat.extendScalars (x.unop.hom : B →+* A)).map g,
     fun φ x ↦ (ModuleCat.extendScalarsComp' _ _ _ rfl).inv.naturality g⟩
 
-/-- Evaluation of a module over `h_B` at the universal point `𝟙 B`. -/
+/-- Evaluation of a module over $`h_B` at the universal point {lean}`𝟙 B`. -/
 @[expose, simps]
 def evalUniversal : Module (yoneda.obj (op B)) ⥤ ModuleCat.{u} B where
   obj M := M.obj (𝟙 (op B))
@@ -75,16 +83,16 @@ def evalUniversal : Module (yoneda.obj (op B)) ⥤ ModuleCat.{u} B where
 
 variable {B}
 
-/-- The base change isomorphism of a module over `h_B` from the universal point `𝟙 B` to a point
-`x : B → A`, which is the image of `𝟙 B` under `x`. -/
+/-- The base change isomorphism of a module over $`h_B` from the universal point {lean}`𝟙 B` to a
+point $`x : B \to A`, which is the image of {lean}`𝟙 B` under {lean}`x`. -/
 noncomputable def universalBaseChange (M : Module (yoneda.obj (op B))) {A : CommAlgCat.{u} R}
     (x : (yoneda.obj (op B)).obj (op (op A))) :
     (ModuleCat.extendScalars (x.unop.hom : B →+* A)).obj (M.obj (𝟙 (op B))) ≅ M.obj x :=
   -- The point `(yoneda.obj (op B)).map x.unop.op.op (𝟙 (op B))` is `x` by definition.
   M.baseChange x.unop (𝟙 (op B))
 
-/-- `universalBaseChange M x` is the base change isomorphism of `M` along `x` from the universal
-point; its target `M.obj x` is `M.obj (F.map x (𝟙 B))` by definition. -/
+/-- {lean}`universalBaseChange M x` is the base change isomorphism of {lean}`M` along {lean}`x` from
+the universal point; its target {lean}`M.obj x` is $`M(F(x)(\mathbb{1}_B))` by definition. -/
 lemma universalBaseChange_eq (M : Module (yoneda.obj (op B))) {A : CommAlgCat.{u} R}
     (x : (yoneda.obj (op B)).obj (op (op A))) :
     universalBaseChange M x = M.baseChange x.unop (𝟙 (op B)) :=
@@ -106,8 +114,9 @@ lemma universalBaseChange_inv_naturality {M M' : Module (yoneda.obj (op B))} (f 
         (ModuleCat.extendScalars (x.unop.hom : B →+* A)).map (f.app (𝟙 (op B))) := by
   rw [Iso.comp_inv_eq, Category.assoc, Iso.eq_inv_comp, universalBaseChange_hom_naturality]
 
-/-- The base change isomorphism from the universal point to `F.map φ x` factors through the one
-to `x`. This is the cocycle condition of `M` along `x` and `φ` at the universal point. -/
+/-- The base change isomorphism from the universal point to $`F(\varphi)(x)` factors through the one
+to {lean}`x`. This is the cocycle condition of {lean}`M` along {lean}`x` and {lean}`φ` at the
+universal point. -/
 lemma universalBaseChange_map (M : Module (yoneda.obj (op B))) {A A' : CommAlgCat.{u} R}
     (φ : A ⟶ A') (x : (yoneda.obj (op B)).obj (op (op A))) :
     (universalBaseChange M ((yoneda.obj (op B)).map φ.op.op x)).hom =
@@ -127,9 +136,9 @@ lemma universalBaseChange_universal (M : Module (yoneda.obj (op B))) :
   (M.baseChange_id (𝟙 (op B))).trans ((congrArg (_ ≫ ·) (eqToHom_refl _ rfl)).trans
     (Category.comp_id _))
 
-/-- The inverses of `universalBaseChange` commute with base change: they are compatible with
-the base change isomorphisms of `M` and of `ofModuleCat B (M.obj (𝟙 (op B)))`, which are the
-inverses of `ModuleCat.extendScalarsComp'`. -/
+/-- The inverses of {name}`universalBaseChange` commute with base change: they are compatible with
+the base change isomorphisms of {lean}`M` and of {lean}`ofModuleCat B (M.obj (𝟙 (op B)))`, which are
+the inverses of {name}`ModuleCat.extendScalarsComp'`. -/
 lemma universalBaseChange_inv_baseChange (M : Module (yoneda.obj (op B)))
     {A A' : CommAlgCat.{u} R} (φ : A ⟶ A') (x : (yoneda.obj (op B)).obj (op (op A))) :
     (ModuleCat.extendScalars (φ.hom : A →+* A')).map (universalBaseChange M x).inv ≫
@@ -152,10 +161,10 @@ variable (B)
 end Module
 
 open TauCeti.FunctorOfPoints.Module in
-/-- Modules over the corepresentable functor `h_B` are `B`-modules: the equivalence is evaluation
-at the universal point `𝟙 B`, with inverse `N ↦ (x ↦ A ⊗_{B,x} N)`. The unit isomorphism at a
-point `x` is the inverse of `universalBaseChange`, the counit is the unitor of extension of
-scalars. -/
+/-- Modules over the corepresentable functor $`h_B` are {lean}`B`-modules: the equivalence is
+evaluation at the universal point {lean}`𝟙 B`, with inverse
+$`N \mapsto (x \mapsto A \otimes_{B,x} N)`. The unit isomorphism at a point $`x` is the inverse of
+{name}`universalBaseChange`, the counit is the unitor of extension of scalars. -/
 @[expose]
 noncomputable def moduleCorepresentableEquiv : Module (yoneda.obj (op B)) ≌ ModuleCat.{u} B :=
   CategoryTheory.Equivalence.mk' (evalUniversal B) (ofModuleCatFunctor B)
@@ -208,8 +217,8 @@ lemma moduleCorepresentableEquiv_counitIso_inv_app (N : ModuleCat.{u} B) :
 
 variable {B} in
 open TauCeti.FunctorOfPoints.Module in
-/-- `moduleCorepresentableEquiv` is compatible with pullback: for `g : B → B'`, pulling back along
-`h_{B'} → h_B` corresponds to extension of scalars along `g`. -/
+/-- {name}`moduleCorepresentableEquiv` is compatible with pullback: for $`g : B \to B'`, pulling
+back along $`h_{B'} \to h_B` corresponds to extension of scalars along {lean}`g`. -/
 noncomputable def moduleCorepresentablePullbackIso {B' : CommAlgCat.{u} R} (g : B ⟶ B') :
     pullback (yoneda.map g.op) ⋙ (moduleCorepresentableEquiv B').functor ≅
       (moduleCorepresentableEquiv B).functor ⋙ ModuleCat.extendScalars (g.hom : B →+* B') :=

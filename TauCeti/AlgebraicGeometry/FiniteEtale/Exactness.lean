@@ -8,31 +8,41 @@ module
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Fiber
 public import TauCeti.AlgebraicGeometry.FiniteEtale.Limits
 public import TauCeti.CategoryTheory.Extensive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exactness of base change and of geometric fibre functors
 
-Base change `FiniteEtaleScheme.pullback f` of finite étale schemes along any morphism of
-schemes `f : T ⟶ S` preserves finite limits, finite coproducts and epimorphisms. Composing with
-the classification of finite étale schemes over a separably closed field, the same holds for
-every geometric fibre functor `FiniteEtaleScheme.fiber x : FiniteEtaleScheme S ⥤ FintypeCat`.
+Base change {forward_lean (ns := TauCeti.FiniteEtaleScheme)}`FiniteEtaleScheme.pullback f` of finite
+étale schemes along any morphism of schemes $`f : T \longrightarrow S` preserves finite limits,
+finite coproducts and epimorphisms. Composing with the classification of finite étale schemes over a
+separably closed field, the same holds for every geometric fibre functor
+{forward_lean (ns := TauCeti.FiniteEtaleScheme)}`FiniteEtaleScheme.fiber x : FiniteEtaleScheme S ⥤ FintypeCat`.
 
 These are the axiom (G4) and the finite-coproduct and epimorphism parts of the axiom (G5) for a
-fibre functor in the sense of Lenstra, that is, the fields `preservesTerminalObjects`,
-`preservesPullbacks`, `preservesFiniteCoproducts` and `preservesEpis` of Mathlib's
-`CategoryTheory.PreGaloisCategory.FiberFunctor`. Preservation of quotients by finite groups and
-conservativity are not treated here.
+fibre functor in the sense of Lenstra, that is, the fields
+{name (scope := "Mathlib.CategoryTheory.Galois.Basic")}`CategoryTheory.PreGaloisCategory.FiberFunctor.preservesTerminalObjects`,
+{name (scope := "Mathlib.CategoryTheory.Galois.Basic")}`CategoryTheory.PreGaloisCategory.FiberFunctor.preservesPullbacks`,
+{name (scope := "Mathlib.CategoryTheory.Galois.Basic")}`CategoryTheory.PreGaloisCategory.FiberFunctor.preservesFiniteCoproducts`
+and
+{name (scope := "Mathlib.CategoryTheory.Galois.Basic")}`CategoryTheory.PreGaloisCategory.FiberFunctor.preservesEpis`
+of Mathlib's
+{name (scope := "Mathlib.CategoryTheory.Galois.Basic")}`CategoryTheory.PreGaloisCategory.FiberFunctor`.
+Preservation of quotients by finite groups and conservativity are not treated here.
 
-Finite limits are preserved because `Over.pullback f` is a right adjoint, and finite coproducts
-because finite coproducts of schemes are universal (`CategoryTheory.FinitaryExtensive`). For
-epimorphisms we use that an epimorphism of finite étale schemes is the same as a morphism that
-is surjective on underlying schemes (`TauCeti.FiniteEtaleScheme.epi_iff_surjective`), and that
-surjectivity is stable under base change.
+Finite limits are preserved because {name (full := CategoryTheory.Over.pullback)}`Over.pullback`
+along $`f` is a right adjoint, and finite coproducts because finite coproducts of schemes are
+universal ({name}`CategoryTheory.FinitaryExtensive`). For epimorphisms we use that an epimorphism of
+finite étale schemes is the same as a morphism that is surjective on underlying schemes
+({name}`TauCeti.FiniteEtaleScheme.epi_iff_surjective`), and that surjectivity is stable under base
+change.
 
 ## References
 
-* H. W. Lenstra, *Galois theory for schemes*, Definition 3.1 and Section 5.
-* The Stacks Project, Section 58.5 (tag 0BL8), *Finite étale covers of schemes*.
+* H. W. Lenstra, _Galois theory for schemes_, Definition 3.1 and Section 5.
+* The Stacks Project, Section 58.5 (tag 0BL8), _Finite étale covers of schemes_.
 -/
 
 public section

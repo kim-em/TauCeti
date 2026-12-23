@@ -18,53 +18,82 @@ import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.Algebra.Module.FinitePresentation
 import TauCeti.RingTheory.Finiteness.Descent
 import TauCeti.RingTheory.RingHom.FaithfullyFlat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of modules over functors of points
 
-`Module.IsFiniteType` and `Module.IsFinitePresentation` require finite generation and
-finite presentation, respectively, at every point. On a corepresentable functor,
-`Module.isFiniteType_iff_finite_universal` and
-`Module.isFinitePresentation_iff_finitePresentation_universal` test these conditions
-on the module given by `moduleCorepresentableEquiv`, at the universal point.
+{forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType)}`Module.IsFiniteType` and
+{forward (full := TauCeti.FunctorOfPoints.Module.IsFinitePresentation)}`Module.IsFinitePresentation`
+require finite generation and finite presentation, respectively, at every point. On a
+corepresentable functor,
+{forward (full := TauCeti.FunctorOfPoints.Module.isFiniteType_iff_finite_universal)}`Module.isFiniteType_iff_finite_universal`
+and
+{forward (full := TauCeti.FunctorOfPoints.Module.isFinitePresentation_iff_finitePresentation_universal)}`Module.isFinitePresentation_iff_finitePresentation_universal`
+test these conditions on the module given by
+{name (full := TauCeti.FunctorOfPoints.moduleCorepresentableEquiv)}`moduleCorepresentableEquiv`, at
+the universal point.
 
 Both conditions are local on the base for the algebraic fpqc topology. They are stable under base
-change of points (`Module.finite_obj_map`) and under pullback (`Module.IsFiniteType.pullback`).
-Conversely, finite generation (finite presentation) at a point `x ∈ F(A)` follows from finite
-generation (finite presentation) at the images of `x` under a finite family of algebra maps
-`A → Bᵢ` with `A → ∏ Bᵢ` faithfully flat (`Module.finite_obj_of_faithfullyFlat`), in particular
-under a finite principal-localization cover (`Module.finite_obj_of_span_eq_top`). This is the
-algebraic Zariski locality and faithfully flat descent of finiteness
-([Stacks 00EO](https://stacks.math.columbia.edu/tag/00EO),
-[Stacks 08XB](https://stacks.math.columbia.edu/tag/08XB)), applied to the base change
-isomorphisms `Bᵢ ⊗_A M_x ≅ M_{F(φᵢ) x}`. Hence both conditions can be checked after pullback along
-an fpqc-locally surjective morphism of presheaves (`Module.isFiniteType_pullback_iff`,
-`Module.isFinitePresentation_pullback_iff`).
+change of points
+({forward (full := TauCeti.FunctorOfPoints.Module.finite_obj_map)}`Module.finite_obj_map`) and under
+pullback
+({forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType.pullback)}`Module.IsFiniteType.pullback`).
+Conversely, finite generation (finite presentation) at a point $`x \in F(A)` follows from finite
+generation (finite presentation) at the images of $`x` under a finite family of algebra maps
+$`A \to B_i` with $`A \to \prod_i B_i` faithfully flat
+({forward (full := TauCeti.FunctorOfPoints.Module.finite_obj_of_faithfullyFlat)}`Module.finite_obj_of_faithfullyFlat`),
+in particular under a finite principal-localization cover
+({forward (full := TauCeti.FunctorOfPoints.Module.finite_obj_of_span_eq_top)}`Module.finite_obj_of_span_eq_top`).
+This is the algebraic Zariski locality and faithfully flat descent of finiteness ([Stacks
+00EO](https://stacks.math.columbia.edu/tag/00EO), [Stacks
+08XB](https://stacks.math.columbia.edu/tag/08XB)), applied to the base change isomorphisms
+$`B_i \otimes_A M_x \cong M_{F(\varphi_i)(x)}`. Hence both conditions can be checked after pullback
+along an fpqc-locally surjective morphism of presheaves
+({forward (full := TauCeti.FunctorOfPoints.Module.isFiniteType_pullback_iff)}`Module.isFiniteType_pullback_iff`,
+{forward (full := TauCeti.FunctorOfPoints.Module.isFinitePresentation_pullback_iff)}`Module.isFinitePresentation_pullback_iff`).
 
-Since cokernels, finite biproducts and tensor products of modules over `F` are computed pointwise,
-the algebraic closure properties of finite generation and finite presentation
-([Stacks 0519](https://stacks.math.columbia.edu/tag/0519)) pass to modules over `F`. Both
-conditions are stable under finite biproducts and tensor products. Finite generation passes to
-quotients (`Module.IsFiniteType.of_epi`), and cokernels of maps from modules of finite type to
-finitely presented modules are finitely presented (`Module.IsFinitePresentation.cokernel`). Both
-conditions are stable under extensions in short complexes that are exact at every point
-(`Module.IsFiniteType.of_exact`, `Module.IsFinitePresentation.of_shortExact`); exactness is
-imposed pointwise because kernels of modules over `F` are not computed pointwise.
+Since cokernels, finite biproducts and tensor products of modules over $`F` are computed pointwise,
+the algebraic closure properties of finite generation and finite presentation ([Stacks
+0519](https://stacks.math.columbia.edu/tag/0519)) pass to modules over $`F`. Both conditions are
+stable under finite biproducts and tensor products. Finite generation passes to quotients
+({forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType.of_epi)}`Module.IsFiniteType.of_epi`),
+and cokernels of maps from modules of finite type to finitely presented modules are finitely
+presented
+({forward (full := TauCeti.FunctorOfPoints.Module.IsFinitePresentation.cokernel)}`Module.IsFinitePresentation.cokernel`).
+Both conditions are stable under extensions in short complexes that are exact at every point
+({forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType.of_exact)}`Module.IsFiniteType.of_exact`,
+{forward (full := TauCeti.FunctorOfPoints.Module.IsFinitePresentation.of_shortExact)}`Module.IsFinitePresentation.of_shortExact`);
+exactness is imposed pointwise because kernels of modules over $`F` are not computed pointwise.
 
 ## Main declarations
 
-* `Module.IsFiniteType`, `Module.IsFinitePresentation`: finiteness at every point.
-* `Module.isFiniteType_iff_finite_universal`,
-  `Module.isFinitePresentation_iff_finitePresentation_universal`: the affine case.
-* `Module.finite_obj_of_faithfullyFlat`, `Module.finitePresentation_obj_of_faithfullyFlat`:
+* {forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType)}`Module.IsFiniteType`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.IsFinitePresentation)}`Module.IsFinitePresentation`:
+  finiteness at every point.
+* {forward (full := TauCeti.FunctorOfPoints.Module.isFiniteType_iff_finite_universal)}`Module.isFiniteType_iff_finite_universal`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.isFinitePresentation_iff_finitePresentation_universal)}`Module.isFinitePresentation_iff_finitePresentation_universal`:
+  the affine case.
+* {forward (full := TauCeti.FunctorOfPoints.Module.finite_obj_of_faithfullyFlat)}`Module.finite_obj_of_faithfullyFlat`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.finitePresentation_obj_of_faithfullyFlat)}`Module.finitePresentation_obj_of_faithfullyFlat`:
   descent at a point along an fpqc covering family of the test algebra.
-* `Module.isFiniteType_pullback_iff`, `Module.isFinitePresentation_pullback_iff`: fpqc locality
-  on the base.
-* `Module.IsFiniteType.biprod`, `Module.IsFiniteType.biproduct`, `Module.IsFiniteType.tensorObj`
-  and their analogues for `Module.IsFinitePresentation`: stability under finite direct sums and
-  tensor products.
-* `Module.IsFiniteType.of_epi`, `Module.IsFinitePresentation.cokernel`: quotients and cokernels.
-* `Module.IsFiniteType.of_exact`, `Module.IsFinitePresentation.of_shortExact`: extensions.
+* {forward (full := TauCeti.FunctorOfPoints.Module.isFiniteType_pullback_iff)}`Module.isFiniteType_pullback_iff`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.isFinitePresentation_pullback_iff)}`Module.isFinitePresentation_pullback_iff`:
+  fpqc locality on the base.
+* {forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType.biprod)}`Module.IsFiniteType.biprod`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType.biproduct)}`Module.IsFiniteType.biproduct`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType.tensorObj)}`Module.IsFiniteType.tensorObj`
+  and their analogues for
+  {forward (full := TauCeti.FunctorOfPoints.Module.IsFinitePresentation)}`Module.IsFinitePresentation`:
+  stability under finite direct sums and tensor products.
+* {forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType.of_epi)}`Module.IsFiniteType.of_epi`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.IsFinitePresentation.cokernel)}`Module.IsFinitePresentation.cokernel`:
+  quotients and cokernels.
+* {forward (full := TauCeti.FunctorOfPoints.Module.IsFiniteType.of_exact)}`Module.IsFiniteType.of_exact`,
+  {forward (full := TauCeti.FunctorOfPoints.Module.IsFinitePresentation.of_shortExact)}`Module.IsFinitePresentation.of_shortExact`:
+  extensions.
 -/
 
 public section
@@ -77,20 +106,20 @@ namespace TauCeti.FunctorOfPoints.Module
 
 variable {R : Type u} [CommRing R] {F G : (CommAlgCat.{u} R)ᵒᵖᵒᵖ ⥤ Type u}
 
-/-- A module over `F` is of finite type if its value at every point is a finitely generated
+/-- A module over {lean}`F` is of finite type if its value at every point is a finitely generated
 module over the corresponding test algebra. -/
 structure IsFiniteType (M : Module F) : Prop where
-  /-- Finite generation of the value at a point `x` over the test algebra `A`. -/
+  /-- Finite generation of the value at a point {lean}`x` over the test algebra {lean}`A`. -/
   finiteType {A : CommAlgCat.{u} R} (x : F.obj (op (op A))) : _root_.Module.Finite A (M.obj x)
 
-/-- A module over `F` is finitely presented if its value at every point is a finitely
+/-- A module over {lean}`F` is finitely presented if its value at every point is a finitely
 presented module over the corresponding test algebra. -/
 structure IsFinitePresentation (M : Module F) : Prop where
-  /-- Finite presentation of the value at a point `x` over the test algebra `A`. -/
+  /-- Finite presentation of the value at a point {lean}`x` over the test algebra {lean}`A`. -/
   finitePresentation {A : CommAlgCat.{u} R} (x : F.obj (op (op A))) :
     _root_.Module.FinitePresentation A (M.obj x)
 
-/-- A finitely presented module over `F` is of finite type. -/
+/-- A finitely presented module over {lean}`F` is of finite type. -/
 theorem IsFinitePresentation.isFiniteType {M : Module F} (h : M.IsFinitePresentation) :
     M.IsFiniteType :=
   ⟨fun x ↦ have := h.finitePresentation x; inferInstance⟩
@@ -99,8 +128,8 @@ section Affine
 
 variable {B : CommAlgCat.{u} R}
 
-/-- Finite generation on the functor corepresented by `B` is equivalent to finite
-generation over `B` at the universal point. -/
+/-- Finite generation on the functor corepresented by {lean}`B` is equivalent to finite
+generation over {lean}`B` at the universal point. -/
 theorem isFiniteType_iff_finite_universal (M : Module (yoneda.obj (op B))) :
     M.IsFiniteType ↔ _root_.Module.Finite B ((moduleCorepresentableEquiv B).functor.obj M) := by
   rw [moduleCorepresentableEquiv_functor, evalUniversal_obj]
@@ -109,8 +138,8 @@ theorem isFiniteType_iff_finite_universal (M : Module (yoneda.obj (op B))) :
   let : _root_.Module.Finite B (M.obj (𝟙 (op B))) := h
   exact _root_.Module.Finite.equiv (M.universalBaseChange x).toLinearEquiv
 
-/-- Finite presentation on the functor corepresented by `B` is equivalent to finite
-presentation over `B` at the universal point. -/
+/-- Finite presentation on the functor corepresented by {lean}`B` is equivalent to finite
+presentation over {lean}`B` at the universal point. -/
 theorem isFinitePresentation_iff_finitePresentation_universal
     (M : Module (yoneda.obj (op B))) :
     M.IsFinitePresentation ↔
@@ -140,9 +169,10 @@ theorem finitePresentation_obj_map (φ : A ⟶ A') (x : F.obj (op (op A)))
 
 variable {ι : Type*} [Finite ι] {B : ι → CommAlgCat.{u} R}
 
-/-- **Finite generation at a point descends along an fpqc covering family.** Let `x ∈ F(A)` and
-let `fᵢ : A → Bᵢ` be finitely many algebra maps with `A → ∏ Bᵢ` faithfully flat. If the value of
-`M` at each image `F(fᵢ) x` is finitely generated, then so is its value at `x`. -/
+/-- *Finite generation at a point descends along an fpqc covering family.* Let $`x \in F(A)` and let
+$`f_i : A \to B_i` be finitely many algebra maps with $`A \to \prod_i B_i` faithfully flat. If the
+value of {lean}`M` at each image $`F(f_i) x` is finitely generated, then so is its value at
+{lean}`x`. -/
 theorem finite_obj_of_faithfullyFlat (x : F.obj (op (op A))) (f : ∀ i, A ⟶ B i)
     (hf : (RingHom.pi fun i ↦ (f i).hom.toRingHom).FaithfullyFlat)
     (h : ∀ i, _root_.Module.Finite (B i) (M.obj (F.map (f i).op.op x))) :
@@ -153,9 +183,10 @@ theorem finite_obj_of_faithfullyFlat (x : F.obj (op (op A))) (f : ∀ i, A ⟶ B
     have := h i
     .equiv (M.objMapLinearEquiv (f i) x).symm
 
-/-- **Finite presentation at a point descends along an fpqc covering family.** Let `x ∈ F(A)` and
-let `fᵢ : A → Bᵢ` be finitely many algebra maps with `A → ∏ Bᵢ` faithfully flat. If the value of
-`M` at each image `F(fᵢ) x` is finitely presented, then so is its value at `x`. -/
+/-- *Finite presentation at a point descends along an fpqc covering family.* Let $`x \in F(A)` and
+let $`f_i : A \to B_i` be finitely many algebra maps with $`A \to \prod_i B_i` faithfully flat. If
+the value of {lean}`M` at each image $`F(f_i) x` is finitely presented, then so is its value at
+{lean}`x`. -/
 theorem finitePresentation_obj_of_faithfullyFlat (x : F.obj (op (op A))) (f : ∀ i, A ⟶ B i)
     (hf : (RingHom.pi fun i ↦ (f i).hom.toRingHom).FaithfullyFlat)
     (h : ∀ i, _root_.Module.FinitePresentation (B i) (M.obj (F.map (f i).op.op x))) :
@@ -166,9 +197,9 @@ theorem finitePresentation_obj_of_faithfullyFlat (x : F.obj (op (op A))) (f : �
     have := h i
     .of_equiv (M.objMapLinearEquiv (f i) x).symm
 
-/-- **Finite generation at a point is Zariski local.** If `sᵢ` generate the unit ideal of `A` and
-the value of `M` at the image of `x ∈ F(A)` in each `F(A[1/sᵢ])` is finitely generated, then so is
-its value at `x`. -/
+/-- *Finite generation at a point is Zariski local.* If $`s_i` generate the unit ideal of {lean}`A`
+and the value of {lean}`M` at the image of $`x \in F(A)` in each $`F(A[1/s_i])` is finitely
+generated, then so is its value at {lean}`x`. -/
 theorem finite_obj_of_span_eq_top (x : F.obj (op (op A))) (s : ι → A)
     (hs : Ideal.span (Set.range s) = ⊤)
     (h : ∀ i, _root_.Module.Finite (Localization.Away (s i))
@@ -178,9 +209,9 @@ theorem finite_obj_of_span_eq_top (x : F.obj (op (op A))) (s : ι → A)
     ((funext fun i ↦ CommAlgCat.principalLocalizationMap_hom_toRingHom A (s i)) ▸
       RingHom.FaithfullyFlat.pi_algebraMap_localizationAway s hs) h
 
-/-- **Finite presentation at a point is Zariski local.** If `sᵢ` generate the unit ideal of `A`
-and the value of `M` at the image of `x ∈ F(A)` in each `F(A[1/sᵢ])` is finitely presented, then
-so is its value at `x`. -/
+/-- *Finite presentation at a point is Zariski local.* If $`s_i` generate the unit ideal of
+{lean}`A` and the value of {lean}`M` at the image of $`x \in F(A)` in each $`F(A[1/s_i])` is
+finitely presented, then so is its value at {lean}`x`. -/
 theorem finitePresentation_obj_of_span_eq_top (x : F.obj (op (op A))) (s : ι → A)
     (hs : Ideal.span (Set.range s) = ⊤)
     (h : ∀ i, _root_.Module.FinitePresentation (Localization.Away (s i))
@@ -207,8 +238,9 @@ theorem IsFinitePresentation.pullback (h : M.IsFinitePresentation) (α : G ⟶ F
     ((pullback α).obj M).IsFinitePresentation :=
   ⟨fun x ↦ h.finitePresentation (α.app _ x)⟩
 
-/-- **Finite generation is fpqc local on the base.** Along an fpqc-locally surjective morphism
-`α : G ⟶ F`, a module over `F` is of finite type iff its pullback to `G` is. -/
+/-- *Finite generation is fpqc local on the base.* Along an fpqc-locally surjective morphism
+$`\alpha : G \longrightarrow F`, a module over {lean}`F` is of finite type iff its pullback to
+{lean}`G` is. -/
 theorem isFiniteType_pullback_iff (α : G ⟶ F)
     [Presheaf.IsLocallySurjective (CommAlgCat.fpqcTopology R) α] :
     ((pullback α).obj M).IsFiniteType ↔ M.IsFiniteType := by
@@ -221,8 +253,9 @@ theorem isFiniteType_pullback_iff (α : G ⟶ F)
   rw [← ht]
   exact h.finiteType t
 
-/-- **Finite presentation is fpqc local on the base.** Along an fpqc-locally surjective morphism
-`α : G ⟶ F`, a module over `F` is finitely presented iff its pullback to `G` is. -/
+/-- *Finite presentation is fpqc local on the base.* Along an fpqc-locally surjective morphism
+$`\alpha : G \longrightarrow F`, a module over {lean}`F` is finitely presented iff its pullback to
+{lean}`G` is. -/
 theorem isFinitePresentation_pullback_iff (α : G ⟶ F)
     [Presheaf.IsLocallySurjective (CommAlgCat.fpqcTopology R) α] :
     ((pullback α).obj M).IsFinitePresentation ↔ M.IsFinitePresentation := by
@@ -299,8 +332,9 @@ theorem IsFinitePresentation.tensorObj (hM : M.IsFinitePresentation)
 
 variable (S : ShortComplex (Module F))
 
-/-- **Finite generation is stable under extensions.** If `S.X₁ → S.X₂ → S.X₃` is exact at every
-point and `S.g` is an epimorphism, and `S.X₁` and `S.X₃` are of finite type, then so is `S.X₂`. -/
+/-- *Finite generation is stable under extensions.* If {lean}`S.X₁` $`\to` {lean}`S.X₂` $`\to`
+{lean}`S.X₃` is exact at every point and {lean}`S.g` is an epimorphism, and {lean}`S.X₁` and
+{lean}`S.X₃` are of finite type, then so is {lean}`S.X₂`. -/
 theorem IsFiniteType.of_exact
     (hS : ∀ {A : CommAlgCat.{u} R} (x : F.obj (op (op A))), (S.map (evalAt x)).Exact) [Epi S.g]
     (h₁ : S.X₁.IsFiniteType) (h₃ : S.X₃.IsFiniteType) : S.X₂.IsFiniteType :=
@@ -310,8 +344,10 @@ theorem IsFiniteType.of_exact
     .of_exact ((ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp (hS x))
       ((epi_iff_surjective S.g).mp ‹_› x)⟩
 
-/-- **Finite presentation is stable under extensions.** If `0 → S.X₁ → S.X₂ → S.X₃ → 0` is short
-exact at every point, and `S.X₁` and `S.X₃` are finitely presented, then so is `S.X₂`. -/
+/-- *Finite presentation is stable under extensions.* If $`0 \to` {lean}`S.X₁` $`\to` {lean}`S.X₂`
+$`\to` {lean}`S.X₃` $`\to 0` is short exact at every point, and {lean}`S.X₁` and {lean}`S.X₃` are
+finitely presented, then so is {lean}`S.X₂`.
+-/
 theorem IsFinitePresentation.of_shortExact
     (hS : ∀ {A : CommAlgCat.{u} R} (x : F.obj (op (op A))), (S.map (evalAt x)).ShortExact)
     (h₁ : S.X₁.IsFinitePresentation) (h₃ : S.X₃.IsFinitePresentation) :

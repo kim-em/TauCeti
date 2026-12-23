@@ -8,17 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.FinitelyPresentedSheaf.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.Finite
 
+set_option doc.verso true
+
 /-!
 # Finite pushforward of coherent sheaves
 
 Pushforward along a finite morphism to a locally Noetherian scheme defines an additive functor
 on finitely presented sheaves. Its composite with the inclusion into module sheaves is the
 ordinary pushforward. The underlying finite-presentation result is in
-`TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.Finite`.
+{module}`TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Pushforward.Finite`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.5.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.5.
 * The Stacks Project, Tag 01Y6 (coherent pushforward along finite morphisms).
 -/
 

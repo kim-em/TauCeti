@@ -14,34 +14,47 @@ public import Mathlib.Algebra.MvPolynomial.Eval
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
 import Mathlib.Algebra.CharP.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate algebra of Weierstrass changes of variables
 
-Over an arbitrary commutative coefficient ring `B`, the ring `ChangeRing B = B[u, u⁻¹, r, s, t]`
-is the coordinate ring of `Spec B × G` for the group scheme `G` of changes of variables: its
-homomorphisms classify pairs of a homomorphism out of `B` and a change of variables
-(`ChangeRing.lift`, with universal change `ChangeRing.universalChange B`). The coefficient
-extension `ChangeRing.map` is functorial (`ChangeRing.map_id`, `ChangeRing.map_comp`), and
-`ChangeRing.pushoutLift` is the universal property of
-`B'[u, u⁻¹, r, s, t] = B' ⊗_B B[u, u⁻¹, r, s, t]` as a pushout. For `B = ℤ[a₁, ⋯, a₆]` it is the
-ring of arrows of the Weierstrass Hopf algebroid.
+Over an arbitrary commutative coefficient ring $`B`, the ring
+$`\operatorname{ChangeRing}(B) = B[u, u^{-1}, r, s, t]` is the coordinate ring of
+$`\operatorname{Spec} B \times G` for the group scheme $`G` of changes of variables: its
+homomorphisms classify pairs of a homomorphism out of $`B` and a change of variables
+({forward (full := TauCeti.WeierstrassChange.ChangeRing.lift)}`ChangeRing.lift`, with universal
+change
+{forward (full := TauCeti.WeierstrassChange.ChangeRing.universalChange)}`ChangeRing.universalChange`
+$`B`). The coefficient extension
+{forward (full := TauCeti.WeierstrassChange.ChangeRing.map)}`ChangeRing.map` is functorial
+({forward (full := TauCeti.WeierstrassChange.ChangeRing.map_id)}`ChangeRing.map_id`,
+{forward (full := TauCeti.WeierstrassChange.ChangeRing.map_comp)}`ChangeRing.map_comp`), and
+{forward (full := TauCeti.WeierstrassChange.ChangeRing.pushoutLift)}`ChangeRing.pushoutLift` is the
+universal property of $`B'[u, u^{-1}, r, s, t] = B' \otimes_B B[u, u^{-1}, r, s, t]` as a pushout.
+For $`B = \mathbb{Z}[a_1, \cdots, a_6]` it is the ring of arrows of the Weierstrass Hopf algebroid.
 
-For `B = ℤ` it is the coordinate algebra `Universal.CoordinateRing = ℤ[u,r,s,t][u⁻¹]`, which
-corepresents the group-valued functor `R ↦ WeierstrassCurve.VariableChange R`. The equivalence
-here uses the native change of variables, including over rings with nilpotents and the zero ring;
-it is not a classification on field points. This supplies the coordinate algebra for the group
-acting on Weierstrass equations.
+For $`B = \mathbb{Z}` it is the coordinate algebra
+{forward (full := TauCeti.WeierstrassChange.Universal.CoordinateRing)}`Universal.CoordinateRing`
+$`= \mathbb{Z}[u, r, s, t][u^{-1}]`, which corepresents the group-valued functor
+{lean}`fun (R : Type) [CommRing R] ↦ WeierstrassCurve.VariableChange R`. The equivalence here uses
+the native change of variables, including over rings with nilpotents and the zero ring; it is not a
+classification on field points. This supplies the coordinate algebra for the group acting on
+Weierstrass equations.
 
-`WeierstrassCurve.VariableChange.specialize` classifies a change of variables, and
-`ChangeRing.universalChange ℤ` is the universal one. Their two inverse laws, together with
-naturality, give `pointsCorepresentableBy`.
-The functor takes values in groups using Mathlib's `VariableChange.mapHom`, so its product
-is the native, noncommutative product, not addition on three translation coordinates.
+{forward}`WeierstrassCurve.VariableChange.specialize` classifies a change of variables, and
+{forward_lean (ns := TauCeti.WeierstrassChange.Universal)}`ChangeRing.universalChange ℤ` is the
+universal one. Their two inverse laws, together with naturality, give
+{forward (full := TauCeti.WeierstrassChange.pointsCorepresentableBy)}`pointsCorepresentableBy`. The
+functor takes values in groups using Mathlib's
+{name (full := WeierstrassCurve.VariableChange.mapHom)}`VariableChange.mapHom`, so its product is
+the native, noncommutative product, not addition on three translation coordinates.
 
 ## References
 
-* T. Bauer, *Computation of the homotopy of the spectrum tmf*, §3, for the
+* T. Bauer, _Computation of the homotopy of the spectrum tmf_, §3, for the
   Weierstrass coordinate-change group. The native multiplication convention is retained here.
 -/
 
@@ -59,40 +72,41 @@ open MvPolynomial
 
 variable {B B' R : Type*} [CommRing B] [CommRing B'] [CommRing R]
 
-/-! ### The ring `B[u, u⁻¹, r, s, t]` -/
+/-! ### The ring $`B[u, u^{-1}, r, s, t]` -/
 
 variable (B) in
-/-- The ring `B[u, u⁻¹, r, s, t]`, the localization of `B[u, r, s, t]` away from `u`, with indices
-`0, 1, 2, 3` for `u, r, s, t`. It is the coordinate ring of `Spec B × G`, for the group scheme `G`
-of admissible changes of variables of Weierstrass curves. -/
+/-- The ring $`B[u, u^{-1}, r, s, t]`, the localization of $`B[u, r, s, t]` away from {name}`u`,
+with indices $`0, 1, 2, 3` for $`u, r, s, t`. It is the coordinate ring of
+$`\operatorname{Spec} B \times G`, for the group scheme $`G` of admissible changes of variables of
+Weierstrass curves. -/
 abbrev ChangeRing : Type _ := Localization.Away (X 0 : MvPolynomial (Fin 4) B)
 
 namespace ChangeRing
 
-/-- `B[u, u⁻¹, r, s, t]` is a domain when `B` is. -/
+/-- $`B[u, u^{-1}, r, s, t]` is a domain when {lean}`B` is. -/
 instance isDomain [IsDomain B] : IsDomain (ChangeRing B) :=
   Localization.Away.isDomain (X_ne_zero 0)
 
-/-- The localization map `B[u, r, s, t] → B[u, u⁻¹, r, s, t]` is injective, since `u` is not a
-zero divisor. -/
+/-- The localization map $`B[u, r, s, t] \to B[u, u^{-1}, r, s, t]` is injective, since {name}`u` is
+not a zero divisor. -/
 instance faithfulSMul_mvPolynomial : FaithfulSMul (MvPolynomial (Fin 4) B) (ChangeRing B) :=
   (faithfulSMul_iff_algebraMap_injective _ _).2 <|
     IsLocalization.injective _ (Submonoid.powers_le.2 (isRegular_X (n := 0)).mem_nonZeroDivisors)
 
-/-- The coefficient map `B → B[u, u⁻¹, r, s, t]` is injective. -/
+/-- The coefficient map $`B \to B[u, u^{-1}, r, s, t]` is injective. -/
 instance faithfulSMul : FaithfulSMul B (ChangeRing B) :=
   .trans B (MvPolynomial (Fin 4) B) (ChangeRing B)
 
-/-- `B[u, u⁻¹, r, s, t]` has characteristic `p` when `B` has. -/
+/-- $`B[u, u^{-1}, r, s, t]` has characteristic {lean}`p` when {lean}`B` has. -/
 instance charP (p : ℕ) [CharP B p] : CharP (ChangeRing B) p :=
   charP_of_injective_algebraMap' B p
 
-/-- `B[u, u⁻¹, r, s, t]` has characteristic zero when `B` has. -/
+/-- $`B[u, u^{-1}, r, s, t]` has characteristic zero when {lean}`B` has. -/
 instance charZero [CharZero B] : CharZero (ChangeRing B) :=
   CharP.charP_to_charZero (ChangeRing B)
 
 variable (B) in
-/-- The universal change of variables `(u, r, s, t)` over `B[u, u⁻¹, r, s, t]`. -/
+/-- The universal change of variables $`(u, r, s, t)` over $`B[u, u^{-1}, r, s, t]`. -/
 def universalChange : VariableChange (ChangeRing B) :=
   ⟨(IsLocalization.Away.algebraMap_isUnit (X 0 : MvPolynomial (Fin 4) B)).unit,
     algebraMap (MvPolynomial (Fin 4) B) _ (X 1), algebraMap (MvPolynomial (Fin 4) B) _ (X 2),
@@ -122,8 +136,8 @@ theorem universalChange_t :
     (universalChange B).t = algebraMap (MvPolynomial (Fin 4) B) _ (X 3) :=
   (rfl)
 
-/-- The homomorphism `B[u, r, s, t] →+* R` extending `f` and sending `u, r, s, t` to the
-coefficients of `C`. -/
+/-- The homomorphism from $`B[u, r, s, t]` to $`R` extending {lean}`f` and sending $`u, r, s, t` to
+the coefficients of {name}`C`. -/
 private def evalHom (f : B →+* R) (C : VariableChange R) : MvPolynomial (Fin 4) B →+* R :=
   eval₂Hom f ![(C.u : R), C.r, C.s, C.t]
 
@@ -131,9 +145,9 @@ private theorem isUnit_evalHom_X (f : B →+* R) (C : VariableChange R) :
     IsUnit (evalHom f C (X 0)) := by
   simp [evalHom]
 
-/-- **Ring homomorphisms out of `B[u, u⁻¹, r, s, t]`** classify pairs of a ring homomorphism out
-of `B` and a change of variables: a homomorphism `k` corresponds to its restriction to `B` and
-to the base change of `universalChange B` along `k`. -/
+/-- *Ring homomorphisms out of $`B[u, u^{-1}, r, s, t]`* classify pairs of a ring homomorphism out
+of {lean}`B` and a change of variables: a homomorphism $`k` corresponds to its restriction to
+{lean}`B` and to the base change of {lean}`universalChange B` along $`k`. -/
 def lift : (B →+* R) × VariableChange R ≃ (ChangeRing B →+* R) where
   toFun p := IsLocalization.Away.lift (X 0) (isUnit_evalHom_X p.1 p.2)
   invFun k := (k.comp (algebraMap B _), (universalChange B).map k)
@@ -149,32 +163,33 @@ def lift : (B →+* R) × VariableChange R ≃ (ChangeRing B →+* R) where
         IsScalarTower.algebraMap_apply B (MvPolynomial (Fin 4) B) (ChangeRing B)]
     · fin_cases i <;> simp [evalHom]
 
-/-- `lift p` restricts to `p.1` on `B`. -/
+/-- {lean}`lift p` restricts to {lean}`p.1` on {lean}`B`. -/
 @[simp]
 theorem lift_comp_algebraMap (p : (B →+* R) × VariableChange R) :
     (lift p).comp (algebraMap B _) = p.1 :=
   congrArg Prod.fst (lift.left_inv p)
 
-/-- `lift p` agrees with `p.1` on `B`. -/
+/-- {lean}`lift p` agrees with {lean}`p.1` on {lean}`B`. -/
 @[simp]
 theorem lift_algebraMap (p : (B →+* R) × VariableChange R) (b : B) :
     lift p (algebraMap B _ b) = p.1 b :=
   RingHom.congr_fun (lift_comp_algebraMap p) b
 
-/-- `lift p` carries the universal change of variables to `p.2`. -/
+/-- {lean}`lift p` carries the universal change of variables to {lean}`p.2`. -/
 @[simp]
 theorem map_lift (p : (B →+* R) × VariableChange R) :
     (universalChange B).map (lift p) = p.2 :=
   congrArg Prod.snd (lift.left_inv p)
 
-/-- `lift p` sends the coordinates `u, r, s, t` to the coefficients of `p.2`. -/
+/-- {lean}`lift p` sends the coordinates $`u, r, s, t` to the coefficients of {lean}`p.2`. -/
 @[simp]
 theorem lift_algebraMap_X (p : (B →+* R) × VariableChange R) (i : Fin 4) :
     lift p (algebraMap (MvPolynomial (Fin 4) B) _ (X i)) =
       ![(p.2.u : R), p.2.r, p.2.s, p.2.t] i := by
   simp [lift, evalHom, IsLocalization.Away.lift_eq]
 
-/-- `lift p` sends the inverse of the scaling coordinate `u` to the inverse of `p.2.u`. -/
+/-- {lean}`lift p` sends the inverse of the scaling coordinate {name}`u` to the inverse of
+{lean}`p.2.u`. -/
 @[simp]
 theorem lift_universalChange_u_inv (p : (B →+* R) × VariableChange R) :
     lift p ((universalChange B).u⁻¹ : (ChangeRing B)ˣ) = ((p.2.u⁻¹ : Rˣ) : R) :=
@@ -185,16 +200,18 @@ theorem lift_symm_apply (k : ChangeRing B →+* R) :
     lift.symm k = (k.comp (algebraMap B _), (universalChange B).map k) :=
   (rfl)
 
-/-- A ring homomorphism out of `B[u, u⁻¹, r, s, t]` is determined by its restriction to `B` and
-the change of variables it classifies. -/
+/-- A ring homomorphism out of $`B[u, u^{-1}, r, s, t]` is determined by its restriction to
+{lean}`B` and the change of variables it classifies. -/
 theorem ringHom_ext {k k' : ChangeRing B →+* R}
     (h₁ : k.comp (algebraMap B _) = k'.comp (algebraMap B _))
     (h₂ : (universalChange B).map k = (universalChange B).map k') : k = k' :=
   lift.symm.injective (Prod.ext h₁ h₂)
 
-/-! ### Coefficient extension and the pushout `B' ⊗_B B[u, u⁻¹, r, s, t]` -/
+/-! ### Coefficient extension and the pushout $`B' \otimes_B B[u, u^{-1}, r, s, t]` -/
 
-/-- The coefficient extension `B[u, u⁻¹, r, s, t] →+* B'[u, u⁻¹, r, s, t]` of `f : B →+* B'`. -/
+/-- The coefficient extension ring homomorphism from $`B[u, u^{-1}, r, s, t]` to
+$`B'[u, u^{-1}, r, s, t]` of {lean}`f : B →+* B'`.
+-/
 def map (f : B →+* B') : ChangeRing B →+* ChangeRing B' :=
   lift ((algebraMap B' _).comp f, universalChange B')
 
@@ -213,7 +230,7 @@ theorem universalChange_map_map (f : B →+* B') :
     (universalChange B).map (map f) = universalChange B' :=
   map_lift _
 
-/-- Coefficient extension fixes the coordinates `u, r, s, t`. -/
+/-- Coefficient extension fixes the coordinates $`u, r, s, t`. -/
 @[simp]
 theorem map_algebraMap_X (f : B →+* B') (i : Fin 4) :
     map f (algebraMap (MvPolynomial (Fin 4) B) _ (X i)) =
@@ -232,10 +249,11 @@ theorem map_comp {B'' : Type*} [CommRing B''] (g : B' →+* B'') (f : B →+* B'
     map (g.comp f) = (map g).comp (map f) :=
   ringHom_ext (RingHom.ext fun b ↦ by simp) (by simp [← VariableChange.map_map])
 
-/-- **The universal property of `B'[u, u⁻¹, r, s, t]` as the pushout `B' ⊗_B B[u, u⁻¹, r, s, t]`**
-of `f : B →+* B'` and the inclusion `algebraMap`: ring homomorphisms out of it correspond to
-pairs `(g, h)` of ring homomorphisms out of `B'` and out of `B[u, u⁻¹, r, s, t]` with
-`g ∘ f = h ∘ algebraMap`, by restriction along `algebraMap` and along `map f`. -/
+/-- *The universal property of $`B'[u, u^{-1}, r, s, t]` as the pushout
+$`B' \otimes_B B[u, u^{-1}, r, s, t]`* of {lean}`f : B →+* B'` and the inclusion {name}`algebraMap`:
+ring homomorphisms out of it correspond to pairs $`(g, h)` of ring homomorphisms out of {lean}`B'`
+and out of $`B[u, u^{-1}, r, s, t]` with $`g \circ f = h \circ \operatorname{algebraMap}`, by
+restriction along {name}`algebraMap` and along {lean}`map f`. -/
 def pushoutLift (f : B →+* B') :
     {p : (B' →+* R) × (ChangeRing B →+* R) // p.1.comp f = p.2.comp (algebraMap B _)} ≃
       (ChangeRing B' →+* R) where
@@ -252,15 +270,15 @@ def pushoutLift (f : B →+* B') :
     dsimp only
     rw [← VariableChange.map_map, universalChange_map_map])
 
-/-- The first component of the pair classified by `k : B'[u, u⁻¹, r, s, t] →+* R` is its
-restriction along `algebraMap`. -/
+/-- The first component of the pair classified by {lean}`k : ChangeRing B' →+* R` is its
+restriction along {name}`algebraMap`. -/
 @[simp]
 theorem pushoutLift_symm_apply_fst (f : B →+* B') (k : ChangeRing B' →+* R) :
     ((pushoutLift f).symm k).val.1 = k.comp (algebraMap B' _) :=
   (rfl)
 
-/-- The second component of the pair classified by `k : B'[u, u⁻¹, r, s, t] →+* R` is its
-restriction along `map f`. -/
+/-- The second component of the pair classified by {lean}`k : ChangeRing B' →+* R` is its
+restriction along {lean}`map f`. -/
 @[simp]
 theorem pushoutLift_symm_apply_snd (f : B →+* B') (k : ChangeRing B' →+* R) :
     ((pushoutLift f).symm k).val.2 = k.comp (map f) :=
@@ -269,12 +287,14 @@ theorem pushoutLift_symm_apply_snd (f : B →+* B') (k : ChangeRing B' →+* R) 
 variable (f : B →+* B')
   (p : {p : (B' →+* R) × (ChangeRing B →+* R) // p.1.comp f = p.2.comp (algebraMap B _)})
 
-/-- `pushoutLift f (g, h)` restricts to `g` along `algebraMap`. -/
+/-- {name}`pushoutLift` applied to {lean}`f` and a pair $`(g, h)` restricts to $`g` along
+{name}`algebraMap`. -/
 @[simp]
 theorem pushoutLift_comp_algebraMap : (pushoutLift f p).comp (algebraMap B' _) = p.val.1 :=
   congrArg (fun q ↦ q.val.1) ((pushoutLift f).left_inv p)
 
-/-- `pushoutLift f (g, h)` restricts to `h` along `map f`. -/
+/-- {name}`pushoutLift` applied to {lean}`f` and a pair $`(g, h)` restricts to $`h` along
+{lean}`map f`. -/
 @[simp]
 theorem pushoutLift_comp_map : (pushoutLift f p).comp (map f) = p.val.2 :=
   congrArg (fun q ↦ q.val.2) ((pushoutLift f).left_inv p)
@@ -287,8 +307,8 @@ theorem pushoutLift_algebraMap (b : B') : pushoutLift f p (algebraMap B' _ b) = 
 theorem pushoutLift_map (x : ChangeRing B) : pushoutLift f p (map f x) = p.val.2 x :=
   RingHom.congr_fun (pushoutLift_comp_map f p) x
 
-/-- `pushoutLift f (g, h)` carries the universal change of variables over `B'` to the change
-classified by `h`. -/
+/-- {name}`pushoutLift` applied to {lean}`f` and a pair $`(g, h)` carries the universal change of
+variables over {lean}`B'` to the change classified by $`h`. -/
 @[simp]
 theorem universalChange_map_pushoutLift :
     (universalChange B').map (pushoutLift f p) = (universalChange B).map p.val.2 :=
@@ -296,7 +316,7 @@ theorem universalChange_map_pushoutLift :
 
 open CategoryTheory CategoryTheory.Limits in
 /-- The coefficient-extension square is a pushout in the category of commutative rings.
-This is the categorical form of `pushoutLift`, with no flatness assumption. -/
+This is the categorical form of {name}`pushoutLift`, with no flatness assumption. -/
 theorem isPushout {B B' : Type u} [CommRing B] [CommRing B'] (f : B →+* B') :
     CategoryTheory.IsPushout (CommRingCat.ofHom f)
       (CommRingCat.ofHom (algebraMap B (ChangeRing B)))
@@ -326,12 +346,12 @@ theorem isPushout {B B' : Type u} [CommRing B] [CommRing B'] (f : B →+* B') :
 
 end ChangeRing
 
-/-! ### The coordinate algebra `ℤ[u, r, s, t][u⁻¹]` -/
+/-! ### The coordinate algebra $`\mathbb{Z}[u, r, s, t][u^{-1}]` -/
 
 namespace Universal
 
-/-- The coordinate algebra `ℤ[u,r,s,t][u⁻¹]` of the changes of variables, the case `B = ℤ` of
-`ChangeRing B`. -/
+/-- The coordinate algebra $`\mathbb{Z}[u,r,s,t][u^{-1}]` of the changes of variables, the case
+$`B = \mathbb{Z}` of {name (full := TauCeti.WeierstrassChange.ChangeRing)}`ChangeRing` $`B`. -/
 abbrev CoordinateRing := ChangeRing ℤ
 
 /-- A map from the coordinate algebra is determined by the change of variables it classifies. -/
@@ -349,7 +369,7 @@ open TauCeti.WeierstrassChange TauCeti.WeierstrassChange.Universal
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The classifying homomorphism of a change of variables: send `u,r,s,t` to its coefficients. -/
+/-- The classifying homomorphism of a change of variables: send $`u,r,s,t` to its coefficients. -/
 def specialize (C : VariableChange R) : CoordinateRing →+* R :=
   ChangeRing.lift (Int.castRingHom R, C)
 
@@ -404,9 +424,10 @@ end Universal
 
 open CategoryTheory
 
-/-- Changes of variables, with their native noncommutative group law, form a group-valued
-functor of the coefficient ring. Its body is exposed so that its value types are the native
-groups `VariableChange R`, without transporting points across object equalities. -/
+/-- Changes of variables, with their native noncommutative group law, form a group-valued functor of
+the coefficient ring. Its body is exposed so that its value types are the native groups
+{name (full := WeierstrassCurve.VariableChange)}`VariableChange` $`R`, without transporting points
+across object equalities. -/
 @[expose] def pointsFunctor : CommRingCat.{u} ⥤ GrpCat.{u} where
   obj R := GrpCat.of (VariableChange R)
   map f := GrpCat.ofHom (mapHom f.hom)
@@ -419,7 +440,7 @@ theorem pointsFunctor_map_apply {R S : CommRingCat.{u}} (f : R ⟶ S)
     (C : VariableChange R) : pointsFunctor.map f C = C.map f.hom := (rfl)
 
 /-- The underlying type-valued functor of Weierstrass changes of variables is corepresented
-by `ℤ[u,r,s,t][u⁻¹]`. The group-scheme structure is not constructed here. -/
+by $`\mathbb{Z}[u,r,s,t][u^{-1}]`. The group-scheme structure is not constructed here. -/
 def pointsCorepresentableBy :
     (pointsFunctor.{u} ⋙ forget GrpCat).CorepresentableBy
       (CommRingCat.of (ULift.{u} Universal.CoordinateRing)) where
@@ -450,7 +471,7 @@ theorem pointsCorepresentableBy_homEquiv_symm {R : CommRingCat.{u}}
       CommRingCat.ofHom (C.specialize.comp ULift.ringEquiv.toRingHom) := (rfl)
 
 /-- The underlying functor of changes of variables is corepresentable by its coordinate
-algebra; the representing equivalence is `pointsCorepresentableBy`. -/
+algebra; the representing equivalence is {name}`pointsCorepresentableBy`. -/
 instance : (pointsFunctor.{u} ⋙ forget GrpCat).IsCorepresentable :=
   pointsCorepresentableBy.isCorepresentable
 

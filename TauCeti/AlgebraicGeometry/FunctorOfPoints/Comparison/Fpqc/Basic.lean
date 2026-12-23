@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Category.CommAlgCat.Fppf
 import TauCeti.AlgebraicGeometry.FunctorOfPoints.Comparison.Zariski.Basic
 import TauCeti.AlgebraicGeometry.Sites.Flat
 
+set_option doc.verso true
+
 /-!
 # Comparison of the affine and scheme fpqc sites
 
@@ -20,7 +22,7 @@ algebras.
 
 The comparison uses finite affine refinements of quasi-compact flat covers. The construction
 of the relative spectrum site follows the affine fppf site in
-`TauCeti.Algebra.Category.CommAlgCat.Fppf`.
+{module}`TauCeti.Algebra.Category.CommAlgCat.Fppf`.
 
 ## References
 

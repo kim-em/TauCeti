@@ -16,71 +16,84 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.Subcanonical
 public import TauCeti.CategoryTheory.Sites.ConstantSheaf
 public import TauCeti.CategoryTheory.Sites.Point.Representable
 import TauCeti.CategoryTheory.Limits.Types.Coproducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite étale covers as étale sheaves
 
-A finite étale `S`-scheme `X` is in particular étale over `S`, so it is an object of the small
-étale site `S.Etale` (`TauCeti.FiniteEtaleScheme.toEtale`), and the presheaf of its sections
-`U ↦ Hom_S(U, X)` is an étale sheaf of sets on `S`, because the small étale topology is
-subcanonical. This gives a functor (`TauCeti.FiniteEtaleScheme.toSheaf`)
+A finite étale $`S`-scheme $`X` is in particular étale over $`S`, so it is an object of the small
+étale site {name}`AlgebraicGeometry.Scheme.Etale` of $`S`
+({forward}`TauCeti.FiniteEtaleScheme.toEtale`), and the presheaf of its sections
+$`U \mapsto \operatorname{Hom}_S(U, X)` is an étale sheaf of sets on $`S`, because the small étale
+topology is subcanonical. This gives a functor ({forward}`TauCeti.FiniteEtaleScheme.toSheaf`)
 
-`FiniteEtaleScheme S ⥤ Sheaf (Scheme.smallEtaleTopology S) (Type u)`,
+$`\operatorname{FiniteEtaleScheme}(S) \longrightarrow \operatorname{Sheaf}(\operatorname{smallEtaleTopology}(S), \operatorname{Type} u)`,
 
-which is fully faithful (`TauCeti.FiniteEtaleScheme.toSheafFullyFaithful`), since both
-`toEtale` and the Yoneda embedding of a subcanonical site are.
+which is fully faithful ({forward}`TauCeti.FiniteEtaleScheme.toSheafFullyFaithful`), since both
+{forward (full := TauCeti.FiniteEtaleScheme.toEtale)}`toEtale` and the Yoneda embedding of a
+subcanonical site are.
 
-The stalk of the sheaf of sections of `X` at a geometric point `x : Spec Ω ⟶ S`, for the point
-`Scheme.pointSmallEtale x` of the small étale site, is the geometric fibre of `X` at `x`
-(`TauCeti.FiniteEtaleScheme.toSheafCompSheafFiberIso`), naturally in `X`. Indeed the stalk of a
-representable sheaf at a point of a site is the value of the point's fibre functor, which for
-`pointSmallEtale x` is the set of lifts of `x`, and the geometric fibre functor is corepresented
-by `x` (`TauCeti.FiniteEtaleScheme.fiberCompInclIso`). Through this isomorphism the action of
-the étale fundamental group `Aut (FiniteEtaleScheme.fiber x)` on geometric fibres becomes an
-action on the stalks of the corresponding étale sheaves.
+The stalk of the sheaf of sections of $`X` at a geometric point
+$`x : \operatorname{Spec} \Omega \longrightarrow S`, for the point
+{name (full := AlgebraicGeometry.Scheme.pointSmallEtale)}`Scheme.pointSmallEtale` $`x` of the small
+étale site, is the geometric fibre of $`X` at $`x`
+({forward}`TauCeti.FiniteEtaleScheme.toSheafCompSheafFiberIso`), naturally in $`X`. Indeed the stalk
+of a representable sheaf at a point of a site is the value of the point's fibre functor, which for
+$`\operatorname{pointSmallEtale}(x)` is the set of lifts of $`x`, and the geometric fibre functor is
+corepresented by $`x` ({name}`TauCeti.FiniteEtaleScheme.fiberCompInclIso`). Through this isomorphism
+the action of the étale fundamental group {name}`CategoryTheory.Aut` of
+{forward}`TauCeti.FiniteEtaleScheme.fiber` at $`x` on geometric fibres becomes an action on the
+stalks of the corresponding étale sheaves.
 
-The geometric points through separable closures of the residue fields form a conservative family
-of points of the small étale site, and stalk functors preserve colimits and finite limits.
-Therefore `toSheaf` preserves every colimit, and every finite limit, that all geometric fibre
-functors preserve (`TauCeti.FiniteEtaleScheme.preservesColimit_toSheaf`,
-`TauCeti.FiniteEtaleScheme.preservesLimit_toSheaf`). In particular it preserves finite limits,
-finite coproducts, quotients by finite groups and epimorphisms. As an application, the sheaf of
-sections of `trivialCover S M` is the constant étale sheaf with value `M`
-(`TauCeti.FiniteEtaleScheme.toSheafTrivialCoverIso`).
+The geometric points through separable closures of the residue fields form a conservative family of
+points of the small étale site, and stalk functors preserve colimits and finite limits. Therefore
+{forward (full := TauCeti.FiniteEtaleScheme.toSheaf)}`toSheaf` preserves every colimit, and every
+finite limit, that all geometric fibre functors preserve
+({forward}`TauCeti.FiniteEtaleScheme.preservesColimit_toSheaf`,
+{forward}`TauCeti.FiniteEtaleScheme.preservesLimit_toSheaf`). In particular it preserves finite
+limits, finite coproducts, quotients by finite groups and epimorphisms. As an application, the sheaf
+of sections of $`\operatorname{trivialCover}(S, M)` is the constant étale sheaf with value $`M`
+({forward}`TauCeti.FiniteEtaleScheme.toSheafTrivialCoverIso`).
 
 ## Main definitions
 
-* `TauCeti.FiniteEtaleScheme.toEtale S`: a finite étale `S`-scheme as an object of the small
-  étale site of `S`.
-* `TauCeti.FiniteEtaleScheme.toEtaleObjOfHomIso s`: for a finite étale `s : X ⟶ S`, this
-  object is `Scheme.Etale.mk s`.
-* `TauCeti.FiniteEtaleScheme.toEtaleSpecObjIso R A`: for a finite étale `R`-algebra `A`, the
-  finite étale spectrum of `A` in the small étale site of `Spec R` is
-  `Scheme.Etale.mk (Spec.algebraMap R A)`.
-* `TauCeti.FiniteEtaleScheme.toSheaf S`: the étale sheaf of sections of a finite étale
-  `S`-scheme.
-* `TauCeti.FiniteEtaleScheme.toSheafCompSheafFiberIso x`: the stalk at a geometric point `x` of
-  the sheaf of sections is the geometric fibre at `x`.
+* {forward_lean}`TauCeti.FiniteEtaleScheme.toEtale S`: a finite étale $`S`-scheme as an object of
+  the small étale site of $`S`.
+* {forward_lean}`TauCeti.FiniteEtaleScheme.toEtaleObjOfHomIso s`: for a finite étale
+  $`s : X \longrightarrow S`, this object is
+  {name (full := AlgebraicGeometry.Scheme.Etale.mk)}`Scheme.Etale.mk` applied to $`s`.
+* {forward_lean}`TauCeti.FiniteEtaleScheme.toEtaleSpecObjIso R A`: for a finite étale $`R`-algebra
+  $`A`, the finite étale spectrum of $`A` in the small étale site of $`\operatorname{Spec} R` is
+  {name (full := AlgebraicGeometry.Scheme.Etale.mk)}`Scheme.Etale.mk` applied to
+  {name (full := AlgebraicGeometry.Spec.algebraMap)}`Spec.algebraMap` for $`R` and $`A`.
+* {forward_lean}`TauCeti.FiniteEtaleScheme.toSheaf S`: the étale sheaf of sections of a finite étale
+  $`S`-scheme.
+* {forward}`TauCeti.FiniteEtaleScheme.toSheafCompSheafFiberIso` at $`x`: the stalk at a geometric
+  point $`x` of the sheaf of sections is the geometric fibre at $`x`.
 
 ## Main results
 
-* `TauCeti.FiniteEtaleScheme.toSheafFullyFaithful`: the sheaf-of-sections functor is fully
+* {forward}`TauCeti.FiniteEtaleScheme.toSheafFullyFaithful`: the sheaf-of-sections functor is fully
   faithful.
-* `TauCeti.FiniteEtaleScheme.preservesColimit_toSheaf`,
-  `TauCeti.FiniteEtaleScheme.preservesLimit_toSheaf`: the sheaf-of-sections functor preserves
-  the colimits and finite limits preserved by all geometric fibre functors.
-* `TauCeti.FiniteEtaleScheme.toSheafOfHomIdIso`: the sheaf of sections of `ofHom (𝟙 S)` is the
-  constant sheaf on `PUnit`.
-* `TauCeti.FiniteEtaleScheme.toSheafTrivialCoverIso`: the sheaf of sections of `trivialCover S M`
-  is the constant étale sheaf with value `M`, identifying each summand inclusion `trivialCover.ι`
-  with the corresponding constant map from `PUnit`
-  (`TauCeti.FiniteEtaleScheme.toSheaf_map_trivialCover_ι_comp_toSheafTrivialCoverIso_hom`).
-* Instances: `toEtale S` preserves finite limits and is representably flat; `toSheaf S`
-  preserves finite limits, finite coproducts, quotients by finite groups and epimorphisms.
+* {forward}`TauCeti.FiniteEtaleScheme.preservesColimit_toSheaf`,
+  {forward}`TauCeti.FiniteEtaleScheme.preservesLimit_toSheaf`: the sheaf-of-sections functor
+  preserves the colimits and finite limits preserved by all geometric fibre functors.
+* {forward}`TauCeti.FiniteEtaleScheme.toSheafOfHomIdIso`: the sheaf of sections of
+  $`\operatorname{ofHom}(\mathbb{1}_S)` is the constant sheaf on {name}`PUnit`.
+* {forward}`TauCeti.FiniteEtaleScheme.toSheafTrivialCoverIso`: the sheaf of sections of
+  $`\operatorname{trivialCover}(S, M)` is the constant étale sheaf with value $`M`, identifying each
+  summand inclusion {name (full := TauCeti.FiniteEtaleScheme.trivialCover.ι)}`trivialCover.ι` with
+  the corresponding constant map from {name}`PUnit`
+  ({forward}`TauCeti.FiniteEtaleScheme.toSheaf_map_trivialCover_ι_comp_toSheafTrivialCoverIso_hom`).
+* Instances: {forward_lean (ns := TauCeti.FiniteEtaleScheme)}`toEtale S` preserves finite limits and
+  is representably flat; {forward_lean (ns := TauCeti.FiniteEtaleScheme)}`toSheaf S` preserves
+  finite limits, finite coproducts, quotients by finite groups and epimorphisms.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé VIII, §2 (points of the étale
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé VIII, §2 (points of the étale
   topos) and Exposé IX, §2 (locally constant sheaves and finite étale covers).
 -/
 
@@ -94,55 +107,57 @@ namespace TauCeti.FiniteEtaleScheme
 
 variable (S : Scheme.{u})
 
-/-- A finite étale `S`-scheme, regarded as an object of the small étale site of `S`. -/
+/-- A finite étale {lean}`S`-scheme, regarded as an object of the small étale site of {lean}`S`. -/
 @[expose] noncomputable def toEtale : FiniteEtaleScheme S ⥤ S.Etale :=
   MorphismProperty.Comma.lift (finiteEtaleSchemeProperty S).ι
     (fun X ↦ inferInstanceAs (Etale X.obj.hom))
     (fun _ ↦ trivial) (fun _ ↦ trivial)
 
-/-- Forgetting étaleness of a finite étale `S`-scheme in the small étale site gives its
-underlying scheme over `S`. -/
+/-- Forgetting étaleness of a finite étale {lean}`S`-scheme in the small étale site gives its
+underlying scheme over {lean}`S`. -/
 theorem toEtale_comp_forget :
     toEtale S ⋙ Scheme.Etale.forget S = (finiteEtaleSchemeProperty S).ι :=
   (rfl)
 
-/-- The scheme over `S` underlying `toEtale S X` is that of `X`. -/
+/-- The scheme over {lean}`S` underlying {lean}`(toEtale S).obj X` is that of {lean}`X`. -/
 @[simp]
 theorem forget_obj_toEtale_obj (X : FiniteEtaleScheme S) :
     (Scheme.Etale.forget S).obj ((toEtale S).obj X) = X.obj :=
   (rfl)
 
-/-- The scheme underlying `toEtale S X` is that of `X`. -/
+/-- The scheme underlying {lean}`(toEtale S).obj X` is that of {lean}`X`. -/
 @[simp]
 theorem toEtale_obj_left (X : FiniteEtaleScheme S) : ((toEtale S).obj X).left = X.obj.left :=
   (rfl)
 
-/-- The morphism over `S` underlying `toEtale S` of a morphism is the original one. -/
+/-- The morphism over {lean}`S` underlying {lean}`toEtale S` of a morphism is the original one. -/
 @[simp]
 theorem forget_map_toEtale_map {X Y : FiniteEtaleScheme S} (f : X ⟶ Y) :
     (Scheme.Etale.forget S).map ((toEtale S).map f) = f.hom :=
   (rfl)
 
-/-- A finite étale morphism `s : X ⟶ S`, bundled as a finite étale `S`-scheme and regarded in the
-small étale site of `S`, is the étale `S`-scheme `Scheme.Etale.mk s`. -/
+/-- A finite étale morphism $`s : X \longrightarrow S`, bundled as a finite étale {lean}`S`-scheme
+and regarded in the small étale site of {lean}`S`, is the étale {lean}`S`-scheme
+{lean}`Scheme.Etale.mk s`. -/
 noncomputable def toEtaleObjOfHomIso {X : Scheme.{u}} (s : X ⟶ S) [IsFinite s] [Etale s] :
     (toEtale S).obj (ofHom s) ≅ Scheme.Etale.mk s :=
   -- Both have underlying scheme over `S` equal to `Over.mk s`.
   (Scheme.Etale.forgetFullyFaithful S).preimageIso (eqToIso (ofHom_obj s))
 
-/-- The finite étale spectrum of a finite étale `R`-algebra `A`, regarded in the small étale site
-of `Spec R`, is the étale `Spec R`-scheme `Spec.algebraMap R A`. -/
+/-- The finite étale spectrum of a finite étale {lean}`R`-algebra {lean}`A`, regarded in the small
+étale site of {lean}`Spec R`, is the étale {lean}`Spec R`-scheme {lean}`Spec.algebraMap R A`. -/
 noncomputable def toEtaleSpecObjIso (R : CommRingCat.{u}) (A : CommAlgCat.FiniteEtale.{u} R) :
     (toEtale (Spec R)).obj ((spec R).obj (op A)) ≅ Scheme.Etale.mk (Spec.algebraMap R A.obj) :=
   (Scheme.Etale.forgetFullyFaithful _).preimageIso (specObjObjIso R A)
 
-/-- The morphism over `Spec R` underlying `toEtaleSpecObjIso` is `specObjObjIso`. -/
+/-- The morphism over {lean}`Spec R` underlying {name}`toEtaleSpecObjIso` is {name}`specObjObjIso`.
+-/
 @[simp]
 theorem forget_map_toEtaleSpecObjIso_hom (R : CommRingCat.{u}) (A : CommAlgCat.FiniteEtale.{u} R) :
     (Scheme.Etale.forget _).map (toEtaleSpecObjIso R A).hom = (specObjObjIso R A).hom :=
   (Scheme.Etale.forgetFullyFaithful _).map_preimage _
 
-/-- Finite étale `S`-schemes form a full subcategory of the small étale site of `S`. -/
+/-- Finite étale {lean}`S`-schemes form a full subcategory of the small étale site of {lean}`S`. -/
 noncomputable def toEtaleFullyFaithful : (toEtale S).FullyFaithful :=
   Functor.FullyFaithful.ofCompFaithful (G := Scheme.Etale.forget S)
     (ObjectProperty.fullyFaithfulι _)
@@ -151,9 +166,9 @@ instance : (toEtale S).Full := (toEtaleFullyFaithful S).full
 
 instance : (toEtale S).Faithful := (toEtaleFullyFaithful S).faithful
 
-/-- The inclusion of finite étale `S`-schemes into the small étale site of `S` preserves finite
-limits: followed by the fully faithful forgetful functor of the étale site it is the inclusion of
-finite étale `S`-schemes among `S`-schemes, which preserves them. -/
+/-- The inclusion of finite étale {lean}`S`-schemes into the small étale site of {lean}`S` preserves
+finite limits: followed by the fully faithful forgetful functor of the étale site it is the
+inclusion of finite étale {lean}`S`-schemes among {lean}`S`-schemes, which preserves them. -/
 instance preservesFiniteLimits_toEtale : PreservesFiniteLimits (toEtale S) :=
   have : PreservesFiniteLimits (toEtale S ⋙ Scheme.Etale.forget S) := by
     rw [toEtale_comp_forget]
@@ -163,14 +178,15 @@ instance preservesFiniteLimits_toEtale : PreservesFiniteLimits (toEtale S) :=
 instance representablyFlat_toEtale : RepresentablyFlat (toEtale S) :=
   flat_of_preservesFiniteLimits _
 
-/-- The étale sheaf of sections of a finite étale `S`-scheme `X`: its value on a scheme `U`
-étale over `S` is the set of morphisms `U ⟶ X` over `S`. -/
+/-- The étale sheaf of sections of a finite étale {lean}`S`-scheme $`X`: its value on a scheme $`U`
+étale over {lean}`S` is the set of morphisms $`U \longrightarrow X` over {lean}`S`. -/
 @[expose] noncomputable def toSheaf :
     FiniteEtaleScheme S ⥤ Sheaf (Scheme.smallEtaleTopology S) (Type u) :=
   toEtale S ⋙ (Scheme.smallEtaleTopology S).yoneda
 
-/-- The underlying presheaf of the sheaf of sections of `X` is the presheaf represented by `X`
-on the small étale site: its value on `U` is the set of morphisms `U ⟶ X` over `S`. -/
+/-- The underlying presheaf of the sheaf of sections of {lean}`X` is the presheaf represented by
+{lean}`X` on the small étale site: its value on $`U` is the set of morphisms $`U \longrightarrow X`
+over {lean}`S`. -/
 @[simp]
 theorem toSheaf_obj_obj (X : FiniteEtaleScheme S) :
     ((toSheaf S).obj X).obj = yoneda.obj ((toEtale S).obj X) :=
@@ -182,7 +198,7 @@ theorem toSheaf_map_hom {X Y : FiniteEtaleScheme S} (f : X ⟶ Y) :
     ((toSheaf S).map f).hom = yoneda.map ((toEtale S).map f) :=
   (rfl)
 
-/-- A finite étale `S`-scheme is determined by its étale sheaf of sections: the
+/-- A finite étale {lean}`S`-scheme is determined by its étale sheaf of sections: the
 sheaf-of-sections functor is fully faithful. -/
 noncomputable def toSheafFullyFaithful : (toSheaf S).FullyFaithful :=
   (toEtaleFullyFaithful S).comp (Scheme.smallEtaleTopology S).yonedaFullyFaithful
@@ -193,16 +209,18 @@ instance : (toSheaf S).Faithful := (toSheafFullyFaithful S).faithful
 
 variable {S} {Ω : Type u} [Field Ω] [IsSepClosed Ω]
 
-/-- The stalk at a geometric point `x : Spec Ω ⟶ S` of the étale sheaf of sections of a finite
-étale `S`-scheme is its geometric fibre at `x`, naturally in the finite étale scheme. -/
+/-- The stalk at a geometric point $`x : \operatorname{Spec} \Omega \longrightarrow S` of the étale
+sheaf of sections of a finite étale {lean}`S`-scheme is its geometric fibre at {lean}`x`, naturally
+in the finite étale scheme. -/
 noncomputable def toSheafCompSheafFiberIso (x : Spec (.of Ω) ⟶ S) :
     toSheaf S ⋙ (Scheme.pointSmallEtale x).sheafFiber ≅ fiber x ⋙ FintypeCat.incl :=
   Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft (toEtale S) (Scheme.pointSmallEtale x).yonedaCompSheafFiberIso ≪≫
     (fiberCompInclIso x).symm
 
-/-- A point `y` of the geometric fibre of `X` at `x` corresponds to the germ, at the lift of `x`
-to `X` attached to `y`, of the tautological section of the sheaf of sections of `X`. -/
+/-- A point {lean}`y` of the geometric fibre of {lean}`X` at {lean}`x` corresponds to the germ, at
+the lift of {lean}`x` to {lean}`X` attached to {lean}`y`, of the tautological section of the sheaf
+of sections of {lean}`X`. -/
 theorem toSheafCompSheafFiberIso_inv_app_apply (x : Spec (.of Ω) ⟶ S) (X : FiniteEtaleScheme S)
     (y : (fiber x).obj X) :
     (toSheafCompSheafFiberIso x).inv.app X y =
@@ -268,7 +286,7 @@ instance : (toSheaf S).PreservesEpimorphisms where
     -- epimorphisms.
     exact (Functor.PreservesEpimorphisms.of_iso (toSheafCompSheafFiberIso _).symm).preserves f
 
-/-- The sheaf of sections of the base `S` itself is the constant sheaf on a singleton. -/
+/-- The sheaf of sections of the base {lean}`S` itself is the constant sheaf on a singleton. -/
 noncomputable def toSheafOfHomIdIso (S : Scheme.{u}) :
     (toSheaf S).obj (ofHom (𝟙 S)) ≅
       (constantSheaf (Scheme.smallEtaleTopology S) (Type u)).obj PUnit.{u + 1} :=
@@ -303,7 +321,8 @@ private noncomputable def isColimitConstantSheafCofan (S : Scheme.{u}) (M : Type
   isColimitOfPreserves (constantSheaf (Scheme.smallEtaleTopology S) (Type u))
     (TauCeti.Types.isColimitPUnitCofan M)
 
-/-- The sheaf of sections of `trivialCover S M` is the constant étale sheaf with value `M`. -/
+/-- The sheaf of sections of {lean}`trivialCover S M` is the constant étale sheaf with value
+{lean}`M`. -/
 noncomputable def toSheafTrivialCoverIso (S : Scheme.{u}) (M : Type u) [Finite M] :
     (toSheaf S).obj (trivialCover S M) ≅
       (constantSheaf (Scheme.smallEtaleTopology S) (Type u)).obj M :=
@@ -312,8 +331,9 @@ noncomputable def toSheafTrivialCoverIso (S : Scheme.{u}) (M : Type u) [Finite M
     (isColimitConstantSheafCofan S M)
     (trivialCoverToSheafNatIso S M)
 
-/-- Under `toSheafTrivialCoverIso`, the `m`-th summand inclusion `trivialCover.ι S M m`
-corresponds to the constant-sheaf map induced by `PUnit ↦ M` picking `m`. -/
+/-- Under {name}`toSheafTrivialCoverIso`, the {lean}`m`-th summand inclusion
+{lean}`trivialCover.ι S M m` corresponds to the constant-sheaf map induced by
+{lean}`PUnit.{u+1} → M` picking {lean}`m`. -/
 @[reassoc (attr := simp)]
 theorem toSheaf_map_trivialCover_ι_comp_toSheafTrivialCoverIso_hom
     (S : Scheme.{u}) (M : Type u) [Finite M] (m : M) :
@@ -326,8 +346,8 @@ theorem toSheaf_map_trivialCover_ι_comp_toSheafTrivialCoverIso_hom
     (isColimitConstantSheafCofan S M)
     (trivialCoverToSheafNatIso S M) ⟨m⟩
 
-/-- Under `(toSheafTrivialCoverIso S M).inv`, the constant-sheaf map picking `m` corresponds to the
-`m`-th summand inclusion `trivialCover.ι S M m`. -/
+/-- Under {lean}`(toSheafTrivialCoverIso S M).inv`, the constant-sheaf map picking {lean}`m`
+corresponds to the {lean}`m`-th summand inclusion {lean}`trivialCover.ι S M m`. -/
 @[reassoc (attr := simp)]
 theorem constantSheaf_map_comp_toSheafTrivialCoverIso_inv
     (S : Scheme.{u}) (M : Type u) [Finite M] (m : M) :

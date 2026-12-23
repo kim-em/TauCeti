@@ -10,41 +10,47 @@ public import TauCeti.AlgebraicGeometry.FunctorOfPoints.OpenClosed.Subfunctor
 public import TauCeti.CategoryTheory.Subfunctor.Basic
 public import TauCeti.RingTheory.Grassmannian.Chart.Locus
 public import TauCeti.RingTheory.Grassmannian.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Grassmannian as a functor on the affine site
 
-Let `M` be a module over a commutative ring `R`. Mathlib's Grassmannian functor
-`Module.Grassmannian.functor k` sends a commutative `R`-algebra `A` to the set
-`G(k, A ⊗[R] M; A)` of submodules of `A ⊗[R] M` with finite projective quotient of rank `k`.
-Read as a presheaf on the algebraic affine site `(CommAlgCat R)ᵒᵖ`, it has the three properties
-asked of a scheme in the functor-of-points sense, and this file proves them using only commutative
-algebra: it is a sheaf for the algebraic Zariski topology, its standard charts are open
-subfunctors represented by algebras, and the charts cover it Zariski-locally. No finiteness
-assumption on `M` is needed, and the sheaf property holds for `M` in any universe.
+Let $`M` be a module over a commutative ring $`R`. Mathlib's Grassmannian functor
+{name}`Module.Grassmannian.functor` at $`k` sends a commutative $`R`-algebra $`A` to the set
+$`G(k, A \otimes_{R} M; A)` of submodules of $`A \otimes_{R} M` with finite projective quotient of
+rank $`k`. Read as a presheaf on the algebraic affine site
+$`\operatorname{CommAlgCat}(R)^{\mathrm{op}}`, it has the three properties asked of a scheme in the
+functor-of-points sense, and this file proves them using only commutative algebra: it is a sheaf for
+the algebraic Zariski topology, its standard charts are open subfunctors represented by algebras,
+and the charts cover it Zariski-locally. No finiteness assumption on $`M` is needed, and the sheaf
+property holds for $`M` in any universe.
 
-For `x : Fin k → M`, the chart at `x` consists over `A` of the points `N` for which the images of
-the `1 ⊗ₜ x i` form a basis of `(A ⊗[R] M) ⧸ N` (`Module.Grassmannian.chartFunctor`). At a point
-`N` over `A`, it is the affine open `D(chartLocus N (1 ⊗ₜ x))` cut out by the zeroth Fitting ideal
-of the cokernel of `A^k → (A ⊗[R] M) ⧸ N`, and it is represented by the chart algebra
-`Module.Grassmannian.ChartAlgebra R x`.
+For {forward_lean}`x : Fin k → M`, the chart at $`x` consists over $`A` of the points $`N` for which
+the images of the $`1 \otimes x(i)` form a basis of $`(A \otimes_{R} M) / N`
+({name}`Module.Grassmannian.chartFunctor`). At a point $`N` over $`A`, it is the affine open
+$`D(\operatorname{chartLocus}(N, 1 \otimes x))` cut out by the zeroth Fitting ideal of the cokernel
+of $`A^k \to (A \otimes_{R} M) / N`, and it is represented by the chart algebra
+{name}`Module.Grassmannian.ChartAlgebra` of $`R` and $`x`.
 
 ## Main results
 
-* `Module.Grassmannian.isSheaf_functor`: the Grassmannian functor is a Zariski sheaf on the affine
-  site. The gluing is `Module.Grassmannian.exists_map_eq_of_isLocalized_span`.
-* `Module.Grassmannian.isOpenSubfunctor_chartFunctor`: each chart is an open subfunctor, at `N`
-  the affine open `D(chartLocus N (1 ⊗ₜ x))`.
-* `Module.Grassmannian.chartRepresentableBy`, `Module.Grassmannian.isRepresentable_chartFunctor`:
-  each chart is represented by its chart algebra.
-* `Module.Grassmannian.jointlySurjectiveZariski_chartFunctor`: the charts are Zariski-jointly
-  surjective.
-* `Module.Grassmannian.isLocallyRepresentable`: hence the Grassmannian is a FOP scheme.
+* {forward}`Module.Grassmannian.isSheaf_functor`: the Grassmannian functor is a Zariski sheaf on the
+  affine site. The gluing is {name}`Module.Grassmannian.exists_map_eq_of_isLocalized_span`.
+* {forward}`Module.Grassmannian.isOpenSubfunctor_chartFunctor`: each chart is an open subfunctor, at
+  $`N` the affine open $`D(\operatorname{chartLocus}(N, 1 \otimes x))`.
+* {forward}`Module.Grassmannian.chartRepresentableBy`,
+  {forward}`Module.Grassmannian.isRepresentable_chartFunctor`: each chart is represented by its
+  chart algebra.
+* {forward}`Module.Grassmannian.jointlySurjectiveZariski_chartFunctor`: the charts are
+  Zariski-jointly surjective.
+* {forward}`Module.Grassmannian.isLocallyRepresentable`: hence the Grassmannian is a FOP scheme.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.7.
-* M. Demazure, P. Gabriel, *Groupes algébriques I*, I.1.3.11.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.7.
+* M. Demazure, P. Gabriel, _Groupes algébriques I_, I.1.3.11.
 * [The Stacks Project, Tag 089R](https://stacks.math.columbia.edu/tag/089R) and
   [Tag 089T](https://stacks.math.columbia.edu/tag/089T).
 -/
@@ -66,10 +72,10 @@ section Sheaf
 
 variable {M : Type v} [AddCommGroup M] [Module R M]
 
-/-- Points `xᵢ` of the Grassmannian over the localizations `A[1/fᵢ]` at a family generating the unit
-ideal glue uniquely to a point over `A`, provided they are compatible in the sense of the sheaf
-condition: any two maps `A[1/fᵢ] ⟶ B`, `A[1/fⱼ] ⟶ B` agreeing on `A` carry `xᵢ` and `xⱼ` to the
-same point over `B`. -/
+/-- Points $`x_i` of the Grassmannian over the localizations $`A[1/f_i]` at a family generating the
+unit ideal glue uniquely to a point over {lean}`A`, provided they are compatible in the sense of the
+sheaf condition: any two maps $`A[1/f_i] \longrightarrow B`, $`A[1/f_j] \longrightarrow B` agreeing
+on {lean}`A` carry $`x_i` and $`x_j` to the same point over $`B`. -/
 private theorem existsUnique_of_arrowsCompatible {A : CommAlgCat.{u} R} {n : ℕ} (f : Fin n → A)
     (hf : Ideal.span (Set.range f) = ⊤)
     (x : ∀ i, G(k, Localization.Away (f i) ⊗[R] M; Localization.Away (f i)))
@@ -122,10 +128,10 @@ private theorem existsUnique_of_arrowsCompatible {A : CommAlgCat.{u} R} {n : ℕ
   exact ⟨t, ht', fun t'' ht'' ↦ huniq _ _ ht'' ht'⟩
 
 variable (k) in
-/-- **The Grassmannian is a Zariski sheaf.** The Grassmannian functor `A ↦ G(k, A ⊗[R] M; A)`,
-read as a presheaf on the affine site `(CommAlgCat R)ᵒᵖ`, is a sheaf for the algebraic Zariski
-topology: points over the localizations at a family generating the unit ideal that agree on the
-overlaps glue uniquely. -/
+/-- *The Grassmannian is a Zariski sheaf.* The Grassmannian functor
+$`A \mapsto G(k, A \otimes_{R} M; A)`, read as a presheaf on the affine site
+{lean}`(CommAlgCat R)ᵒᵖ`, is a sheaf for the algebraic Zariski topology: points over the
+localizations at a family generating the unit ideal that agree on the overlaps glue uniquely. -/
 theorem isSheaf_functor :
     Presheaf.IsSheaf (zariskiTopology R) (unopUnop _ ⋙ functor.{u, v, u} (R := R) (M := M) k) := by
   rw [isSheaf_iff_isSheaf_of_type, ← zariskiCoverage_toGrothendieck, Presieve.isSheaf_coverage]
@@ -146,8 +152,9 @@ section Chart
 variable {M : Type u} [AddCommGroup M] [Module R M]
 
 variable (R) in
-/-- **The charts of the Grassmannian are open subfunctors.** Over a point `N` of the Grassmannian
-over `A`, the chart at `x : Fin k → M` is the affine open `D(chartLocus N (1 ⊗ₜ x))`. -/
+/-- *The charts of the Grassmannian are open subfunctors.* Over a point $`N` of the Grassmannian
+over {lean}`A`, the chart at {lean}`x : Fin k → M` is the affine open
+$`D(\operatorname{chartLocus}(N, 1 \otimes x))`. -/
 theorem isOpenSubfunctor_chartFunctor (x : Fin k → M) :
     IsOpenSubfunctor ((chartFunctor.{u, u, u} R x).whiskerLeft (unopUnop _)) :=
   (isOpenSubfunctor_iff _).2 fun A (N : G(k, A ⊗[R] M; A)) ↦
@@ -156,9 +163,9 @@ theorem isOpenSubfunctor_chartFunctor (x : Fin k → M) :
       exact (mem_chartFunctor_obj_iff x _ _).trans (map_mem_chart_iff φ.hom N x)⟩
 
 variable (R) in
-/-- The chart of the Grassmannian at `x : Fin k → M`, as a subfunctor of the presheaf on the affine
-site, is represented by the chart algebra `ChartAlgebra R x`: maps `ChartAlgebra R x ⟶ A` of
-test algebras are the points of the chart over `A`. -/
+/-- The chart of the Grassmannian at {lean}`x : Fin k → M`, as a subfunctor of the presheaf on the
+affine site, is represented by the chart algebra {lean}`ChartAlgebra R x`: maps
+from {lean}`ChartAlgebra R x` to $`A` of test algebras are the points of the chart over $`A`. -/
 noncomputable def chartRepresentableBy (x : Fin k → M) :
     ((chartFunctor.{u, u, u} R x).whiskerLeft (unopUnop _)).toFunctor.RepresentableBy
       (op (of R (ChartAlgebra R x))) where
@@ -167,8 +174,8 @@ noncomputable def chartRepresentableBy (x : Fin k → M) :
   homEquiv_comp f g :=
     Subtype.ext congr(($((chartCorepresentableBy x).homEquiv_comp f.unop g.unop)).val)
 
-/-- The point of the chart over `A` attached to a map `ChartAlgebra R x ⟶ A` is the one given by
-the corepresentation of the chart on `R`-algebras. -/
+/-- The point of the chart over $`A` attached to a map from {lean}`ChartAlgebra R x` to $`A` is the
+one given by the corepresentation of the chart on {lean}`R`-algebras. -/
 theorem coe_chartRepresentableBy_homEquiv_apply (x : Fin k → M) {X : (CommAlgCat.{u} R)ᵒᵖ}
     (g : X ⟶ op (of R (ChartAlgebra R x))) :
     ((chartRepresentableBy R x).homEquiv g).val =
@@ -176,14 +183,14 @@ theorem coe_chartRepresentableBy_homEquiv_apply (x : Fin k → M) {X : (CommAlgC
   (rfl)
 
 variable (R) in
-/-- The chart of the Grassmannian at `x : Fin k → M` is a representable subfunctor. -/
+/-- The chart of the Grassmannian at {lean}`x : Fin k → M` is a representable subfunctor. -/
 theorem isRepresentable_chartFunctor (x : Fin k → M) :
     ((chartFunctor.{u, u, u} R x).whiskerLeft (unopUnop _)).toFunctor.IsRepresentable :=
   (chartRepresentableBy R x).isRepresentable
 
 variable (R M k) in
-/-- **The charts cover the Grassmannian.** Every point of the Grassmannian over `A` lies in some
-chart after restriction to each member of a principal-localization cover of `A`. -/
+/-- *The charts cover the Grassmannian.* Every point of the Grassmannian over $`A` lies in some
+chart after restriction to each member of a principal-localization cover of $`A`. -/
 theorem jointlySurjectiveZariski_chartFunctor :
     JointlySurjectiveZariski
       fun x : Fin k → M ↦ (chartFunctor.{u, u, u} R x).whiskerLeft (unopUnop _) := by
@@ -210,9 +217,9 @@ end Chart
 variable {M : Type u} [AddCommGroup M] [Module R M]
 
 variable (R M k) in
-/-- **The Grassmannian is a FOP scheme.** For every `R`-module `M`, the Grassmannian functor
-`A ↦ G(k, A ⊗[R] M; A)` is a Zariski sheaf covered by its charts, which are open and
-representable. -/
+/-- *The Grassmannian is a FOP scheme.* For every {lean}`R`-module {lean}`M`, the Grassmannian
+functor $`A \mapsto G(k, A \otimes_{R} M; A)` is a Zariski sheaf covered by its charts, which are
+open and representable. -/
 theorem isLocallyRepresentable :
     IsLocallyRepresentable (unopUnop (CommAlgCat.{u} R) ⋙ functor (R := R) (M := M) k) :=
   ⟨isSheaf_functor k, ⟨Fin k → M, _, isOpenSubfunctor_chartFunctor R,
