@@ -18,27 +18,32 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville transformation
 
-An increasing change of independent variable `z = z(ξ)` introduces a first-derivative term
-in a scalar second-order equation. The rescaling `W(ξ) = w(z(ξ)) / √z'(ξ)` removes it.
+An increasing change of independent variable $`z = z(\xi)` introduces a first-derivative term
+in a scalar second-order equation. The rescaling $`W(\xi) = w(z(\xi)) / \sqrt{z}'(\xi)` removes it.
 We compute both derivatives of this rescaling and its transformed differential equation.
-In particular, when `z'(ξ)² f(z(ξ)) = 1`, the equation `w'' = (u² f + g) w` becomes
-`W'' = (u² + ψ) W`, where `ψ` is given explicitly in terms of the first three derivatives
-of `z` and `g`.
+In particular, when $`z'(\xi)^2 f(z(\xi)) = 1`, the equation $`w'' = (u^2 f + g) w` becomes
+$`W'' = (u^2 + \psi) W`, where $`\psi` is given explicitly in terms of the first three derivatives
+of $`z` and $`g`.
 
-For a vector-valued `h`, the rescaling `φ'^{-1/2} • h ∘ φ` has second derivative
-`(φ'^{-1/2})'' • h ∘ φ + φ'^{-1/2} φ'² • h'' ∘ φ` (`iteratedDeriv_two_deriv_rpow_smul_comp`).
+For a vector-valued $`h`, the rescaling $`\varphi'^{-1/2} \cdot h \circ \varphi` has second
+derivative
+$`(\varphi'^{-1/2})'' \cdot h \circ \varphi + \varphi'^{-1/2} \varphi'^2 \cdot h'' \circ \varphi`
+({forward (full := TauCeti.iteratedDeriv_two_deriv_rpow_smul_comp)}`iteratedDeriv_two_deriv_rpow_smul_comp`).
 
 All statements are local: they apply at an interior point of any parameter interval.
-The positivity of `z'` fixes the real square root used in the rescaling.
+The positivity of $`z'` fixes the real square root used in the rescaling.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §2.8(i), equations (2.8.1)–(2.8.5),
-  <https://dlmf.nist.gov/2.8.i>.
+  {url}`https://dlmf.nist.gov/2.8.i`.
 -/
 
 public section
@@ -48,8 +53,8 @@ open scoped ContDiff Topology
 
 namespace TauCeti
 
-/-- The Liouville rescaling associated to a change of independent variable `z`.
-Its differential-equation interpretation requires `deriv z` to be positive. -/
+/-- The Liouville rescaling associated to a change of independent variable {lean}`z`.
+Its differential-equation interpretation requires {lean}`deriv z` to be positive. -/
 noncomputable def liouvilleTransform (z w : ℝ → ℝ) (ξ : ℝ) : ℝ :=
   w (z ξ) / Real.sqrt (deriv z ξ)
 
@@ -63,7 +68,7 @@ theorem liouvilleTransform_id (w : ℝ → ℝ) : liouvilleTransform id w = w :=
   simp
 
 /-- Multiplying by the positive square-root factor recovers the original solution
-in the new coordinate. Thus the rescaling does not lose information where `z' > 0`. -/
+in the new coordinate. Thus the rescaling does not lose information where $`z' > 0`. -/
 theorem sqrt_deriv_mul_liouvilleTransform (z w : ℝ → ℝ) {ξ : ℝ}
     (hpos : 0 < deriv z ξ) :
     Real.sqrt (deriv z ξ) * liouvilleTransform z w ξ = w (z ξ) := by
@@ -98,7 +103,7 @@ theorem hasDerivAt_liouvilleTransform (z w : ℝ → ℝ) {ξ : ℝ}
   field_simp
 
 /-- The second derivative of the Liouville rescaling. The correction to the coefficient
-is minus one half of the Schwarzian derivative of `z`. -/
+is minus one half of the Schwarzian derivative of {lean}`z`. -/
 theorem deriv_deriv_liouvilleTransform (z w : ℝ → ℝ) {ξ : ℝ}
     (hz : ContDiffAt ℝ 3 z ξ) (hw : ContDiffAt ℝ 2 w (z ξ))
     (hpos : 0 < deriv z ξ) :
@@ -137,7 +142,7 @@ theorem deriv_deriv_liouvilleTransform (z w : ℝ → ℝ) {ξ : ℝ}
 
 /-- The potential after Liouville rescaling: the pulled-back potential plus the
 correction coming from the second derivative of the inverse square-root factor.
-This is the coefficient `ψ` of DLMF (2.8.4) when `q` is the lower-order potential. -/
+This is the coefficient $`\psi` of DLMF (2.8.4) when {lean}`q` is the lower-order potential. -/
 noncomputable def liouvillePotential (z q : ℝ → ℝ) (ξ : ℝ) : ℝ :=
   (deriv z ξ) ^ 2 * q (z ξ) + Real.sqrt (deriv z ξ) *
     deriv (deriv (fun t => (Real.sqrt (deriv z t))⁻¹)) ξ
@@ -170,7 +175,7 @@ theorem liouvillePotential_eq (z q : ℝ → ℝ) {ξ : ℝ}
   field_simp
   ring
 
-/-- Liouville rescaling carries `w'' = q w` to an equation without a first-derivative term.
+/-- Liouville rescaling carries $`w'' = q w` to an equation without a first-derivative term.
 The equation is required only at the image of the point under consideration. -/
 theorem deriv_deriv_liouvilleTransform_of_eq (z w q : ℝ → ℝ) {ξ : ℝ}
     (hz : ContDiffAt ℝ 3 z ξ) (hw : ContDiffAt ℝ 2 w (z ξ))
@@ -181,9 +186,10 @@ theorem deriv_deriv_liouvilleTransform_of_eq (z w q : ℝ → ℝ) {ξ : ℝ}
     liouvillePotential_eq z q hz hpos, liouvilleTransform_apply]
   ring
 
-/-- The normalized Liouville transformation (Case I): if `z'² f ∘ z = 1`, then
-`w'' = (u² f + g) w` becomes `W'' = (u² + ψ) W`, with `ψ = liouvillePotential z g`.
-No nonvanishing assumption on the solution or on the parameter `u` is needed. -/
+/-- The normalized Liouville transformation (Case I): if $`z'^2 f \circ z = 1`, then
+$`w'' = (u^2 f + g) w` becomes $`W'' = (u^2 + \psi) W`, with
+{forward_lean}`ψ = liouvillePotential z g`. No nonvanishing assumption on the solution or on the
+parameter {lean}`u` is needed. -/
 theorem deriv_deriv_liouvilleTransform_of_normalized (z w f g : ℝ → ℝ) (u : ℝ) {ξ : ℝ}
     (hz : ContDiffAt ℝ 3 z ξ) (hw : ContDiffAt ℝ 2 w (z ξ)) (hpos : 0 < deriv z ξ)
     (heq : deriv (deriv w) (z ξ) = (u ^ 2 * f (z ξ) + g (z ξ)) * w (z ξ))
@@ -196,10 +202,12 @@ theorem deriv_deriv_liouvilleTransform_of_normalized (z w f g : ℝ → ℝ) (u 
   simp only [liouvillePotential_apply]
   linear_combination u ^ 2 * hnorm
 
-/-- The second derivative of the Liouville rescaling `u • h ∘ φ`, `u = φ'^{-1/2}`, of a
-vector-valued function `h`: the first-derivative terms cancel, and
-`(u • h ∘ φ)'' = u'' • h ∘ φ + u φ'² • h'' ∘ φ`. Unlike `deriv_deriv_liouvilleTransform`, the
-correction is kept as `u''` rather than expanded into the Schwarzian derivative of `φ`. -/
+/-- The second derivative of the Liouville rescaling $`u \cdot h \circ \varphi`,
+$`u = \varphi'^{-1/2}`, of a vector-valued function {lean}`h`: the first-derivative terms cancel,
+and
+$`(u \cdot h \circ \varphi)'' = u'' \cdot h \circ \varphi + u \varphi'^2 \cdot h'' \circ \varphi`.
+Unlike {name}`deriv_deriv_liouvilleTransform`, the correction is kept as $`u''` rather than expanded
+into the Schwarzian derivative of {lean}`φ`. -/
 theorem iteratedDeriv_two_deriv_rpow_smul_comp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {J U : Set ℝ} (hJ : IsOpen J) (hU : IsOpen U) {φ : ℝ → ℝ} {h : ℝ → E}
     (hφ : ContDiffOn ℝ 3 φ J) (hd : ∀ t ∈ J, 0 < deriv φ t) (hh : ContDiffOn ℝ 2 h U)

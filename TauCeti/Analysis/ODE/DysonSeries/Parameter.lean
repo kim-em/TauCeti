@@ -9,51 +9,60 @@ public import TauCeti.Analysis.ODE.DysonSeries
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The left Dyson series of a family of paths depending on a real parameter
 
-Let `B` be a real Banach algebra and `Ψ_p = TauCeti.dysonSeriesLeft p` the solution of
-`Ψ' = p Ψ`, `Ψ(0) = 1`, for a continuous path `p : ℝ → B`. Its inverse is
-`Ψ_p(r)⁻¹ = TauCeti.dysonSeries (-p) r` (`TauCeti.dysonSeriesLeft_mul_dysonSeries_neg`).
+Let $`B` be a real Banach algebra and $`\Psi_p` = {name}`TauCeti.dysonSeriesLeft` $`p` the solution
+of $`\Psi' = p \Psi`, $`\Psi(0) = 1`, for a continuous path $`p : \mathbb{R} \to B`. Its inverse is
+$`\Psi_p(r)^{-1}` = {name}`TauCeti.dysonSeries` $`(-p)` evaluated at $`r`
+({name}`TauCeti.dysonSeriesLeft_mul_dysonSeries_neg`).
 
-**Duhamel's formula.** For two continuous paths `p` and `q`,
+*Duhamel's formula.* For two continuous paths $`p` and $`q`,
 
-`Ψ_q(t) - Ψ_p(t) = Ψ_p(t) ∫₀ᵗ Ψ_p(r)⁻¹ (q r - p r) Ψ_q(r) dr`
+$`\Psi_q(t) - \Psi_p(t) = \Psi_p(t) \int_0^t \Psi_p(r)^{-1} (q(r) - p(r)) \Psi_q(r) \, dr`
 
-(`TauCeti.dysonSeriesLeft_sub_dysonSeriesLeft`): the product `Ψ_p(r)⁻¹ Ψ_q(r)` has derivative
-`Ψ_p(r)⁻¹ (q r - p r) Ψ_q(r)` and starts at `1`. This is the counterpart, for left Dyson series
-in an arbitrary real Banach algebra, of Duhamel's formula for operator-valued propagators of
-integrable coefficients (`TauCeti.propagator_sub_propagator_eq_integral`).
+({forward}`TauCeti.dysonSeriesLeft_sub_dysonSeriesLeft`): the product $`\Psi_p(r)^{-1} \Psi_q(r)`
+has derivative $`\Psi_p(r)^{-1} (q r - p r) \Psi_q(r)` and starts at $`1`. This is the counterpart,
+for left Dyson series in an arbitrary real Banach algebra, of Duhamel's formula for operator-valued
+propagators of integrable coefficients
+({name (scope := "TauCeti.Analysis.ODE.VariationOfConstants")}`TauCeti.propagator_sub_propagator_eq_integral`).
 
-**Derivative in a parameter.** Let `p μ r` depend on a real parameter `μ`, jointly continuously,
-with a partial derivative `p' μ r = ∂_μ p μ r` that is also jointly continuous. Then
-`μ ↦ Ψ_{p μ}(t)` is differentiable, with
+*Derivative in a parameter.* Let $`p \mu r` depend on a real parameter $`\mu`, jointly continuously,
+with a partial derivative $`p'(\mu, r) = \partial_\mu p(\mu, r)` that is also jointly continuous.
+Then $`\mu \mapsto \Psi_{p \mu}(t)` is differentiable, with
 
-`∂_μ Ψ_{p μ}(t) = Ψ_{p μ}(t) ∫₀ᵗ Ψ_{p μ}(r)⁻¹ p' μ r Ψ_{p μ}(r) dr`
+$`\partial_\mu \Psi_{p \mu}(t) = \Psi_{p \mu}(t) \int_0^t \Psi_{p \mu}(r)^{-1} p'(\mu, r) \Psi_{p \mu}(r) \, dr`
 
-(`TauCeti.hasDerivAt_dysonSeriesLeft_parameter`). By Duhamel's formula the difference quotient
-at `μ` is `Ψ_{p μ}(t) ∫₀ᵗ Ψ_{p μ}(r)⁻¹ ((p ν r - p μ r) / (ν - μ)) Ψ_{p ν}(r) dr`; the middle
-factor tends to `p' μ r` and is bounded by the mean value theorem, and `Ψ_{p ν}(r)` tends to
-`Ψ_{p μ}(r)` boundedly, so dominated convergence gives the limit. For bounded operators this is
-the variational equation of a linear ODE in its coefficients: it computes, for instance, how the
-return map of a linearized Hamiltonian equation moves with the Hamiltonian.
+({forward}`TauCeti.hasDerivAt_dysonSeriesLeft_parameter`). By Duhamel's formula the difference
+quotient at $`\mu` is
+$`\Psi_{p \mu}(t) \int_0^t \Psi_{p \mu}(r)^{-1} \left(\frac{p(\nu, r) - p(\mu, r)}{\nu - \mu}\right) \Psi_{p \nu}(r) \, dr`;
+the middle factor tends to $`p' \mu r` and is bounded by the mean value theorem, and
+$`\Psi_{p \nu}(r)` tends to $`\Psi_{p \mu}(r)` boundedly, so dominated convergence gives the limit.
+For bounded operators this is the variational equation of a linear ODE in its coefficients: it
+computes, for instance, how the return map of a linearized Hamiltonian equation moves with the
+Hamiltonian.
 
-**Against a preserved form.** When the propagator `Ψ_μ` of a family `S μ` of bounded operators
-preserves a continuous bilinear map `B`, as the propagator of a linearized Hamiltonian equation
-preserves the symplectic form, its inverse is its adjoint for `B`
-(`TauCeti.apply_dysonSeries_neg_apply`). Paired with the propagated vectors, the derivative above
-then becomes `B (Ψ_μ(t) u) (∂_μ Ψ_μ(t) v) = ∫₀ᵗ B (Ψ_μ(r) u) (∂_μ S μ r (Ψ_μ(r) v)) dr`
-(`TauCeti.apply_dysonSeriesLeft_apply_deriv_dysonSeriesLeft_apply_eq_integral`), and at a fixed
-vector `v` of `Ψ_μ(t)` it is `B v (∂_μ Ψ_μ(t) v) = ∫₀ᵗ B (Ψ_μ(r) v) (∂_μ S μ r (Ψ_μ(r) v)) dr`
-(`TauCeti.apply_deriv_dysonSeriesLeft_apply_eq_integral`).
+*Against a preserved form.* When the propagator $`\Psi_{\mu}` of a family $`S \mu` of bounded
+operators preserves a continuous bilinear map $`B`, as the propagator of a linearized Hamiltonian
+equation preserves the symplectic form, its inverse is its adjoint for $`B`
+({name}`TauCeti.apply_dysonSeries_neg_apply`). Paired with the propagated vectors, the derivative
+above then becomes
+$`B(\Psi_\mu(t) u, \partial_\mu \Psi_\mu(t) v) = \int_0^t B(\Psi_\mu(r) u, \partial_\mu S(\mu, r)(\Psi_\mu(r) v)) \, dr`
+({forward}`TauCeti.apply_dysonSeriesLeft_apply_deriv_dysonSeriesLeft_apply_eq_integral`), and at a
+fixed vector $`v` of $`\Psi_{\mu}(t)` it is
+$`B(v, \partial_\mu \Psi_\mu(t) v) = \int_0^t B(\Psi_\mu(r) v, \partial_\mu S(\mu, r)(\Psi_\mu(r) v)) \, dr`
+({forward}`TauCeti.apply_deriv_dysonSeriesLeft_apply_eq_integral`).
 
 The holomorphic analogue for propagators of integrable coefficients is
-`TauCeti.hasDerivAt_propagator`.
+{name (scope := "TauCeti.Analysis.ODE.Propagator.Derivative")}`TauCeti.hasDerivAt_propagator`.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1, §7.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1, §7.
 -/
 
 public section
@@ -65,9 +74,10 @@ namespace TauCeti
 
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] [CompleteSpace B]
 
-/-- **Duhamel's formula** for left Dyson series: for continuous paths `p` and `q`,
-`Ψ_q(t) - Ψ_p(t) = Ψ_p(t) ∫₀ᵗ Ψ_p(r)⁻¹ (q r - p r) Ψ_q(r) dr`, where `Ψ_p = dysonSeriesLeft p`
-and `Ψ_p(r)⁻¹ = dysonSeries (-p) r`. -/
+/-- *Duhamel's formula* for left Dyson series: for continuous paths {lean}`p` and {lean}`q`,
+$`\Psi_q(t) - \Psi_p(t) = \Psi_p(t) \int_0^t \Psi_p(r)^{-1} (q(r) - p(r)) \Psi_q(r) \, dr`, where
+$`\Psi_p = \operatorname{dysonSeriesLeft}(p)` and $`\Psi_p(r)^{-1}` = {lean}`dysonSeries (-p)`
+evaluated at $`r`. -/
 theorem dysonSeriesLeft_sub_dysonSeriesLeft {p q : ℝ → B} (hp : Continuous p)
     (hq : Continuous q) (t : ℝ) :
     dysonSeriesLeft q t - dysonSeriesLeft p t =
@@ -84,8 +94,8 @@ theorem dysonSeriesLeft_sub_dysonSeriesLeft {p q : ℝ → B} (hp : Continuous p
     dysonSeries_zero, dysonSeriesLeft_zero, mul_one, mul_sub, ← mul_assoc,
     dysonSeriesLeft_mul_dysonSeries_neg hp, one_mul, mul_one]
 
-/-- The difference quotient of `μ ↦ dysonSeriesLeft (p μ) t`, written by Duhamel's formula as an
-integral whose middle factor is the difference quotient of the paths. -/
+/-- The difference quotient of {lean}`fun μ ↦ dysonSeriesLeft (p μ) t`, written by Duhamel's formula
+as an integral whose middle factor is the difference quotient of the paths. -/
 private theorem slope_dysonSeriesLeft_eq {p : ℝ → ℝ → B} (hp : ∀ μ, Continuous (p μ))
     (μ ν t : ℝ) :
     slope (fun μ ↦ dysonSeriesLeft (p μ) t) μ ν =
@@ -95,10 +105,11 @@ private theorem slope_dysonSeriesLeft_eq {p : ℝ → ℝ → B} (hp : ∀ μ, C
     ← integral_smul]
   simp only [slope_def_module, mul_smul_comm, smul_mul_assoc]
 
-/-- **The derivative of the left Dyson series in a parameter.** If `p μ r` is jointly continuous
-and has a jointly continuous partial derivative `p' μ r` in `μ`, then
-`∂_μ Ψ_{p μ}(t) = Ψ_{p μ}(t) ∫₀ᵗ Ψ_{p μ}(r)⁻¹ p' μ r Ψ_{p μ}(r) dr`, where
-`Ψ_{p μ} = dysonSeriesLeft (p μ)` and `Ψ_{p μ}(r)⁻¹ = dysonSeries (-p μ) r`. -/
+/-- *The derivative of the left Dyson series in a parameter.* If $`p \mu r` is jointly continuous
+and has a jointly continuous partial derivative $`p' \mu r` in {lean}`μ`, then
+$`\partial_\mu \Psi_{p \mu}(t) = \Psi_{p \mu}(t) \int_0^t \Psi_{p \mu}(r)^{-1} p'(\mu, r) \Psi_{p \mu}(r) \, dr`,
+where $`\Psi_{p \mu}` = {lean}`dysonSeriesLeft (p μ)` and $`\Psi_{p \mu}(r)^{-1}` =
+{lean}`dysonSeries (-p μ)` evaluated at $`r`. -/
 theorem hasDerivAt_dysonSeriesLeft_parameter {p p' : ℝ → ℝ → B}
     (hp : Continuous (Function.uncurry p)) (hp' : Continuous (Function.uncurry p'))
     (hd : ∀ μ r, HasDerivAt (fun μ ↦ p μ r) (p' μ r) μ) (μ t : ℝ) :
@@ -156,11 +167,13 @@ theorem hasDerivAt_dysonSeriesLeft_parameter {p p' : ℝ → ℝ → B}
     exact ((hΨ.comp (continuous_id.prodMk continuous_const)).tendsto μ).mono_left
       nhdsWithin_le_nhds
 
-/-- **The derivative of a propagator against a preserved form.** Let `S μ r` be jointly
-continuous with a jointly continuous parameter derivative `S' μ r`, and let `S μ r` be skew for a
-continuous bilinear map `B` at the parameter `μ`, so that the propagator
-`Ψ_μ(t) = dysonSeriesLeft (S μ) t` preserves `B`. Then for all `u` and `v`,
-`B (Ψ_μ(t) u) (∂_μ Ψ_μ(t) v) = ∫₀ᵗ B (Ψ_μ(r) u) (S' μ r (Ψ_μ(r) v)) dr`. -/
+/-- *The derivative of a propagator against a preserved form.* Let $`S \mu r` be jointly continuous
+with a jointly continuous parameter derivative $`S' \mu r`, and let $`S \mu r` be skew for a
+continuous bilinear map {lean}`B` at the parameter {lean}`μ`, so that the propagator
+$`\Psi_{\mu}(t) = \operatorname{dysonSeriesLeft}(S(\mu), t)` preserves {lean}`B`. Then for all
+{lean}`u` and {lean}`v`,
+$`B(\Psi_\mu(t) u, \partial_\mu \Psi_\mu(t) v) = \int_0^t B(\Psi_\mu(r) u, S'(\mu, r)(\Psi_\mu(r) v)) \, dr`.
+-/
 theorem apply_dysonSeriesLeft_apply_deriv_dysonSeriesLeft_apply_eq_integral {X W : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X] [NormedAddCommGroup W]
     [NormedSpace ℝ W] [CompleteSpace W] {S S' : ℝ → ℝ → X →L[ℝ] X}
@@ -183,11 +196,11 @@ theorem apply_dysonSeriesLeft_apply_deriv_dysonSeriesLeft_apply_eq_integral {X W
     ContinuousLinearMap.intervalIntegral_apply (hc.intervalIntegrable 0 t),
     (B u).intervalIntegral_comp_comm ((hc.clm_apply continuous_const).intervalIntegrable 0 t)]
 
-/-- **The derivative of a propagator against a preserved form, at a fixed vector.** Let `S μ r`
-be jointly continuous with a jointly continuous parameter derivative `S' μ r`, and let `S μ r` be
-skew for a continuous bilinear map `B` at the parameter `μ`. If `v` is a fixed vector of the
-propagator `Ψ_μ(t) = dysonSeriesLeft (S μ) t`, then
-`B v (∂_μ Ψ_μ(t) v) = ∫₀ᵗ B (Ψ_μ(r) v) (S' μ r (Ψ_μ(r) v)) dr`. -/
+/-- *The derivative of a propagator against a preserved form, at a fixed vector.* Let $`S \mu r` be
+jointly continuous with a jointly continuous parameter derivative $`S' \mu r`, and let $`S \mu r` be
+skew for a continuous bilinear map {lean}`B` at the parameter {lean}`μ`. If {lean}`v` is a fixed
+vector of the propagator $`\Psi_{\mu}(t) = \operatorname{dysonSeriesLeft}(S(\mu), t)`, then
+$`B(v, \partial_\mu \Psi_\mu(t) v) = \int_0^t B(\Psi_\mu(r) v, S'(\mu, r)(\Psi_\mu(r) v)) \, dr`. -/
 theorem apply_deriv_dysonSeriesLeft_apply_eq_integral {X W : Type*} [NormedAddCommGroup X]
     [NormedSpace ℝ X] [CompleteSpace X] [NormedAddCommGroup W] [NormedSpace ℝ W]
     [CompleteSpace W] {S S' : ℝ → ℝ → X →L[ℝ] X} (hS : Continuous (Function.uncurry S))

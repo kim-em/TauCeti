@@ -12,37 +12,41 @@ import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.Calculus.ContDiff.Comp
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy estimates for a first-order operator on the line
 
-For a continuously differentiable family of operators `A(s)` on a real inner product
+For a continuously differentiable family of operators $`A(s)` on a real inner product
 space, symmetric wherever the path is nonzero, integration by parts gives
 
-`∫ ‖u' + A u‖² = ∫ ‖u'‖² + ∫ ‖A u‖² - ∫ ⟪u, A' u⟫`.
+$`\int \|u' + A u\|^2 = \int \|u'\|^2 + \int \|A u\|^2 - \int \langle u, A' u\rangle`.
 
-We prove this identity for compactly supported `C¹` paths, without a finite-dimensionality or
-completeness assumption on the target. A spectral gap for `A` and a small upper bound on the
-quadratic form of `A'` give a coercive estimate. A second integration by parts, against a `C¹`
-family `S(s)` of operators symmetric wherever the path is nonzero, gives
+We prove this identity for compactly supported $`C^1` paths, without a finite-dimensionality or
+completeness assumption on the target. A spectral gap for $`A` and a small upper bound on the
+quadratic form of $`A'` give a coercive estimate. A second integration by parts, against a $`C^1`
+family $`S(s)` of operators symmetric wherever the path is nonzero, gives
 
-`∫ ⟪S (u' + A u), u⟫ = ∫ ⟪S A u, u⟫ - ½ ∫ ⟪S' u, u⟫`
+$`\int \langle S (u' + A u), u\rangle = \int \langle S A u, u\rangle - \tfrac{1}{2} \int \langle S' u, u\rangle`
 
-for any continuous family `A`, with no symmetry of `A` assumed
-(`TauCeti.integral_inner_apply_deriv_add_eq`). When `⟪S A u, u⟫ - ½ ⟪S' u, u⟫` is coercive along
-the path outside a set `I` and bounded below on `I`, this controls `∫ ‖u‖²` by `∫ ‖u' + A u‖²`
-and `∫_I ‖u‖²` (`TauCeti.half_mul_integral_norm_sq_le`); `∫ ‖u'‖²` is then controlled by
-`TauCeti.integral_norm_deriv_sq_le`. Global estimates with an interior error and coercivity
-outside a compact interval are developed in `EnergyEstimate.Global`. These estimates for
-bounded coefficients are inputs to the Fredholm property
-of `d/ds + A(s)`; they do not assert surjectivity or the Fredholm property, nor treat unbounded
-transverse operators on a strip.
+for any continuous family $`A`, with no symmetry of $`A` assumed
+({forward}`TauCeti.integral_inner_apply_deriv_add_eq`). When
+$`\langle S A u, u\rangle - \tfrac{1}{2} \langle S' u, u\rangle` is coercive along the path outside
+a set $`I` and bounded below on $`I`, this controls $`\int \|u\|^2` by $`\int \|u' + A u\|^2` and
+$`\int_I \|u\|^2` ({forward}`TauCeti.half_mul_integral_norm_sq_le`); $`\int \|u'\|^2` is then
+controlled by {forward}`TauCeti.integral_norm_deriv_sq_le`. Global estimates with an interior error
+and coercivity outside a compact interval are developed in the companion module
+EnergyEstimate.Global. These estimates for bounded coefficients are inputs to the Fredholm property
+of $`\frac{d}{ds} + A(s)`; they do not assert surjectivity or the Fredholm property, nor treat
+unbounded transverse operators on a strip.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A (first-order Fredholm operators).
-* M. Schwarz, *Morse Homology*, Chapter 2 (linearized trajectory operators).
+* M. Schwarz, _Morse Homology_, Chapter 2 (linearized trajectory operators).
 -/
 
 public section
@@ -65,9 +69,9 @@ theorem integrable_norm_apply_sq_and_inner_deriv_apply (hA : ContDiff ℝ 1 A) (
       (hc.mono fun s hs hu0 ↦ hs (by simp [hu0])),
     hu.integrable_inner_of_hasCompactSupport_left (hA.continuous_deriv_one.clm_apply hu) hc⟩
 
-/-- The energy identity for `d/ds + A(s)`. The coefficient derivative contributes with a minus
-sign. Symmetry is needed only on the support of the path, and is not assumed separately for the
-coefficient derivative. -/
+/-- The energy identity for $`\frac{d}{ds} + A(s)`. The coefficient derivative contributes with a
+minus sign. Symmetry is needed only on the support of the path, and is not assumed separately for
+the coefficient derivative. -/
 theorem integral_norm_deriv_add_sq_eq (hA : ContDiff ℝ 1 A)
     (hsym : ∀ s ∈ Function.support u, (A s).toLinearMap.IsSymmetric) (hu : ContDiff ℝ 1 u)
     (hc : HasCompactSupport u) :
@@ -106,11 +110,12 @@ theorem integral_norm_deriv_add_sq_eq (hA : ContDiff ℝ 1 A)
     rw [integral_add hiSum hiA, integral_add hiD (hiCross.const_mul 2), integral_const_mul]
   linarith
 
-/-- **Integration by parts against a family of quadratic forms.** For a `C¹` family `S` of
-operators, symmetric wherever the path is nonzero, a continuous family `A` and a compactly
-supported `C¹` path `u`,
+/-- *Integration by parts against a family of quadratic forms.* For a $`C^1` family {lean}`S` of
+operators, symmetric wherever the path is nonzero, a continuous family {lean}`A` and a compactly
+supported $`C^1` path {lean}`u`,
 
-`∫ ⟪S (u' + A u), u⟫ = ∫ ⟪S A u, u⟫ - ½ ∫ ⟪S' u, u⟫`. -/
+$`\int \langle S (u' + A u), u\rangle = \int \langle S A u, u\rangle - \tfrac{1}{2} \int \langle S' u, u\rangle`.
+-/
 theorem integral_inner_apply_deriv_add_eq {S : ℝ → E →L[ℝ] E} (hS : ContDiff ℝ 1 S)
     (hsym : ∀ s ∈ Function.support u, (S s : E →ₗ[ℝ] E).IsSymmetric) (hA : Continuous A)
     (hu : ContDiff ℝ 1 u) (hc : HasCompactSupport u) :
@@ -139,7 +144,7 @@ theorem integral_inner_apply_deriv_add_eq {S : ℝ → E →L[ℝ] E} (hS : Cont
   rw [integral_add hiD hiA]
   linarith
 
-/-- `TauCeti.half_mul_integral_norm_sq_le` for a measurable set `I`. -/
+/-- {forward}`TauCeti.half_mul_integral_norm_sq_le` for a measurable set {lean}`I`. -/
 private theorem half_mul_integral_norm_sq_le_of_measurableSet {S : ℝ → E →L[ℝ] E}
     (hS : ContDiff ℝ 1 S) (hsym : ∀ s ∈ Function.support u, (S s : E →ₗ[ℝ] E).IsSymmetric)
     (hA : Continuous A) (hu : ContDiff ℝ 1 u) (hc : HasCompactSupport u) {I : Set ℝ}
@@ -200,10 +205,12 @@ private theorem half_mul_integral_norm_sq_le_of_measurableSet {S : ℝ → E →
     integral_const_mul, integral_inner_apply_deriv_add_eq hS hsym hA hu hc] at hU
   linarith
 
-/-- The estimate given by a family of quadratic forms: if, along the path `u`,
-`⟪S A u, u⟫ - ½ ⟪S' u, u⟫` is at least `c ‖u‖²` outside a set `I` and at least `-K ‖u‖²` on `I`,
-and `‖S u‖ ≤ M ‖u‖`, then `c/2 ∫ ‖u‖² ≤ M²/(2c) ∫ ‖u' + A u‖² + (K + c) ∫_I ‖u‖²`. Symmetry of
-`S` is needed only where the path is nonzero, and `I` need not be measurable. -/
+/-- The estimate given by a family of quadratic forms: if, along the path {lean}`u`,
+$`\langle S A u, u\rangle - \tfrac{1}{2} \langle S' u, u\rangle` is at least $`c \|u\|^2` outside a
+set {lean}`I` and at least $`-K \|u\|^2` on {lean}`I`, and $`\|S u\| \le M \|u\|`, then
+$`\frac{c}{2} \int \|u\|^2 \le \frac{M^2}{2c} \int \|u' + A u\|^2 + (K + c) \int_I \|u\|^2`.
+Symmetry of {lean}`S` is needed only where the path is nonzero, and {lean}`I` need not be
+measurable. -/
 theorem half_mul_integral_norm_sq_le {S : ℝ → E →L[ℝ] E} (hS : ContDiff ℝ 1 S)
     (hsym : ∀ s ∈ Function.support u, (S s : E →ₗ[ℝ] E).IsSymmetric) (hA : Continuous A)
     (hu : ContDiff ℝ 1 u) (hc : HasCompactSupport u) {I : Set ℝ} {c M K : ℝ} (hc0 : 0 < c)
@@ -232,9 +239,9 @@ theorem half_mul_integral_norm_sq_le {S : ℝ → E →L[ℝ] E} (hS : ContDiff 
     (fun s hs ↦ hout s fun h ↦ hs ⟨subset_toMeasurable _ _ h, subset_closure h⟩)
     (fun s hs ↦ (hcl.closure_subset_iff (s := I)).2 hin hs.2)
 
-/-- The derivative of a compactly supported `C¹` path is controlled by `u' + A u` and `u`:
-`∫ ‖u'‖² ≤ 2 ∫ ‖u' + A u‖² + 2 M² ∫ ‖u‖²` when `‖A s (u s)‖ ≤ M ‖u s‖` everywhere, for instance
-when `‖A s‖ ≤ M`. -/
+/-- The derivative of a compactly supported $`C^1` path is controlled by $`u' + A u` and {lean}`u`:
+$`\int \|u'\|^2 \le 2 \int \|u' + A u\|^2 + 2 M^2 \int \|u\|^2` when $`\|A s (u s)\| \le M \|u s\|`
+everywhere, for instance when $`\|A s\| \le M`. -/
 theorem integral_norm_deriv_sq_le (hA : Continuous A) (hu : ContDiff ℝ 1 u)
     (hc : HasCompactSupport u) {M : ℝ} (hM : ∀ s, ‖A s (u s)‖ ≤ M * ‖u s‖) :
     ∫ s, ‖deriv u s‖ ^ 2 ≤
@@ -257,7 +264,7 @@ theorem integral_norm_deriv_sq_le (hA : Continuous A) (hu : ContDiff ℝ 1 u)
 
 /-- A spectral gap and a bound on the coefficient derivative give a coercive estimate for a
 compactly supported path. Symmetry and both bounds need hold only where the path is nonzero.
-The estimate is useful when `β < α²`, but is valid without that extra hypothesis. -/
+The estimate is useful when $`\beta < \alpha^2`, but is valid without that extra hypothesis. -/
 theorem integral_norm_deriv_sq_add_mul_integral_norm_sq_le (hA : ContDiff ℝ 1 A)
     (hsym : ∀ s ∈ Function.support u, (A s).toLinearMap.IsSymmetric) (hu : ContDiff ℝ 1 u)
     (hc : HasCompactSupport u) {α β : ℝ} (hα : 0 ≤ α)

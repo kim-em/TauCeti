@@ -67,7 +67,8 @@ variable {F E : Type*} [SeminormedAddCommGroup E] [Module ℝ E] [LE E]
 
 /-- An order-preserving linear functional is nonnegative at a dominating element {lean}`u`, since
 {lean}`-φ u ≤ ‖u‖ * φ u`. Order preservation is an explicit hypothesis, as in
-{forward}`abs_apply_le_mul_norm`; for a positive linear map {lean}`φ`, pass {lean}`fun _ _ => map_rel φ`.
+{forward}`abs_apply_le_mul_norm`; for a positive linear map {lean}`φ`, it follows from
+{name}`map_rel` applied to {lean}`φ`.
 -/
 theorem apply_nonneg_of_forall_le_norm_smul (φ : F) (hφ : ∀ ⦃f g : E⦄, f ≤ g → φ f ≤ φ g)
     (hu : ∀ f : E, f ≤ ‖f‖ • u) : 0 ≤ φ u := by
@@ -78,8 +79,8 @@ theorem apply_nonneg_of_forall_le_norm_smul (φ : F) (hφ : ∀ ⦃f g : E⦄, f
 /-- An order-preserving linear functional is controlled in absolute value by its value at a
 dominating element {lean}`u`, scaled by the norm. Order preservation is an explicit hypothesis, so
 this also applies to monotone functionals on a preordered space, which do not bundle into the type
-of positive linear maps from $`E` to $`\mathbb{R}`; for a positive linear map {lean}`φ`, pass
-{lean}`fun _ _ => map_rel φ`. -/
+of positive linear maps from $`E` to $`\mathbb{R}`; for a positive linear map {lean}`φ`, it
+follows from {name}`map_rel` applied to {lean}`φ`. -/
 theorem abs_apply_le_mul_norm (φ : F) (hφ : ∀ ⦃f g : E⦄, f ≤ g → φ f ≤ φ g)
     (hu : ∀ f : E, f ≤ ‖f‖ • u) (f : E) : |φ f| ≤ φ u * ‖f‖ := by
   simpa [abs_of_nonneg (apply_nonneg_of_forall_le_norm_smul φ hφ hu)] using

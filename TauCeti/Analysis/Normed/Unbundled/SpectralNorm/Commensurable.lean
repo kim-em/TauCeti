@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Basic
 public import TauCeti.Analysis.Normed.Ring.LogGauge.Rational
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commensurability in algebraic extensions of complete fields
 
-Let `K` be a complete nontrivially normed field with an ultrametric norm and `L` an algebraic
-normed field extension of `K`. The norm of `L` is the spectral norm, so an element `x` whose
-minimal polynomial has degree `d` and constant coefficient `a₀` satisfies `‖x‖ ^ d = ‖a₀‖`. Hence
-every nonzero norm of `L` has a positive power that is a norm of `K`. If every nonzero norm of `K`
-is a rational power of `‖ϖ‖` for a multiplicative pseudo-uniformiser `ϖ` of `K`, the same holds
-in `L`: commensurability passes to algebraic extensions. For instance, the nonzero norms of an
-algebraic closure of `ℚ_[p]` are the rational powers of `p`.
+Let $`K` be a complete nontrivially normed field with an ultrametric norm and $`L` an algebraic
+normed field extension of $`K`. The norm of $`L` is the spectral norm, so an element $`x` whose
+minimal polynomial has degree $`d` and constant coefficient $`a_0` satisfies $`\|x\|^d = \|a_0\|`.
+Hence every nonzero norm of $`L` has a positive power that is a norm of $`K`. If every nonzero norm
+of $`K` is a rational power of $`\|\varpi\|` for a multiplicative pseudo-uniformiser $`\varpi` of
+$`K`, the same holds in $`L`: commensurability passes to algebraic extensions. For instance, the
+nonzero norms of an algebraic closure of $`\mathbb{Q}_p` are the rational powers of $`p`.
 
 ## Main results
 
-* `TauCeti.NormedRing.PseudoUniformizer.isCommensurable_of_isAlgebraic`: commensurability passes
-  from `K` to every multiplicative pseudo-uniformiser of `L`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.isCommensurable_of_isAlgebraic`: commensurability
+  passes from $`K` to every multiplicative pseudo-uniformiser of $`L`.
 
 ## References
 
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Chapter II, §§4, 6.
+* J. Neukirch, _Algebraic Number Theory_, Springer, 1999, Chapter II, §§4, 6.
 -/
 
 public section
@@ -36,9 +39,10 @@ variable {K L : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Comple
 
 namespace TauCeti.NormedRing.PseudoUniformizer
 
-/-- **Commensurability passes to algebraic extensions.** If the norm of a complete ultrametric
-field `K` is commensurable with `ϖ`, then the norm of an algebraic normed field extension `L` of
-`K` is commensurable with every multiplicative pseudo-uniformiser `ϖ'` of `L`. -/
+/-- *Commensurability passes to algebraic extensions.* If the norm of a complete ultrametric field
+{lean}`K` is commensurable with {lean}`ϖ`, then the norm of an algebraic normed field extension
+{lean}`L` of {lean}`K` is commensurable with every multiplicative pseudo-uniformiser {lean}`ϖ'` of
+{lean}`L`. -/
 theorem isCommensurable_of_isAlgebraic {ϖ : PseudoUniformizer K} (hϖ : ϖ.IsCommensurable)
     (ϖ' : PseudoUniformizer L) : ϖ'.IsCommensurable :=
   isCommensurable_of_forall_exists_norm_eq_pow hϖ ϖ' fun y _ ↦

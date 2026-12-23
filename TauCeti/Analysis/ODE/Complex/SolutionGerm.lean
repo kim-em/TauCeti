@@ -8,33 +8,44 @@ module
 public import TauCeti.Analysis.ODE.Complex.LinearEquation
 public import TauCeti.Analysis.Calculus.IteratedDeriv.Germ
 import TauCeti.Analysis.ODE.Complex.OrdinaryPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solution germs of analytic linear equations and the local initial-value theorem
 
-For a monic analytic equation `E : TauCeti.LinearEquation U n` and a point `a ∈ U`,
-`E.solutionGerms ha` is the complex subspace of function germs at `a` represented by a function
-that is analytic near `a` and solves `E` there (`LinearEquation.IsSolutionNear`). The unscaled
-initial jet `(y(a), y'(a), …, y⁽ⁿ⁻¹⁾(a))` depends only on the germ, giving the linear map
-`LinearEquation.initialJetGerm`.
+For a monic analytic equation {forward_lean (ns := TauCeti)}`(E : LinearEquation U n)` and a point
+$`a \in U`,
+{forward_lean (ns := TauCeti)}`fun (E : LinearEquation U n) (ha : a ∈ U) => E.solutionGerms ha` is
+the complex subspace of function germs at $`a` represented by a function that is analytic near $`a`
+and solves $`E` there
+({forward (full := TauCeti.LinearEquation.IsSolutionNear)}`LinearEquation.IsSolutionNear`). The
+unscaled initial jet $`(y(a), y'(a), \ldots, y^{(n-1)}(a))` depends only on the germ, giving the
+linear map {forward (full := TauCeti.LinearEquation.initialJetGerm)}`LinearEquation.initialJetGerm`.
 
 The main result is the analytic linear initial-value theorem in germ form:
-`LinearEquation.initialJetGermEquiv` is a complex linear equivalence between the solution germs at
-`a` and `Fin n → ℂ`. Its inverse solves the equation with a prescribed jet, and its values at the
-standard coordinate vectors form the normalized fundamental basis
-`LinearEquation.fundamentalBasis`. Germs of solutions on the domain are compared with solution
-germs by `LinearEquation.toSolutionGerms`; on a disc centred at `a` this is the linear equivalence
-`LinearEquation.solutionSpaceEquivSolutionGermsBall`, compatible with the disc initial-value
-theorem `LinearEquation.initialJetEquivBall`.
-`LinearEquation.IsSolutionNear.exists_isSolutionNear_eball` extends a local solution at any point of
-a disc of extended nonnegative radius contained in the coefficient domain throughout that disc.
+{forward (full := TauCeti.LinearEquation.initialJetGermEquiv)}`LinearEquation.initialJetGermEquiv`
+is a complex linear equivalence between the solution germs at $`a` and {forward_lean}`Fin n → ℂ`.
+Its inverse solves the equation with a prescribed jet, and its values at the standard coordinate
+vectors form the normalized fundamental basis
+{forward (full := TauCeti.LinearEquation.fundamentalBasis)}`LinearEquation.fundamentalBasis`. Germs
+of solutions on the domain are compared with solution germs by
+{forward (full := TauCeti.LinearEquation.toSolutionGerms)}`LinearEquation.toSolutionGerms`; on a
+disc centred at $`a` this is the linear equivalence
+{forward (full := TauCeti.LinearEquation.solutionSpaceEquivSolutionGermsBall)}`LinearEquation.solutionSpaceEquivSolutionGermsBall`,
+compatible with the disc initial-value theorem
+{name (full := TauCeti.LinearEquation.initialJetEquivBall)}`LinearEquation.initialJetEquivBall`.
+{forward (full := TauCeti.LinearEquation.IsSolutionNear.exists_isSolutionNear_eball)}`LinearEquation.IsSolutionNear.exists_isSolutionNear_eball`
+extends a local solution at any point of a disc of extended nonnegative radius contained in the
+coefficient domain throughout that disc.
 
 Solution germs are what analytic continuation of solutions transports along paths, and what
 global solutions on simply connected domains are assembled from.
 
 ## References
 
-* Gerald Teschl, *Ordinary Differential Equations and Dynamical Systems*, §4.3, Theorem 4.7.
+* Gerald Teschl, _Ordinary Differential Equations and Dynamical Systems_, §4.3, Theorem 4.7.
 -/
 
 public noncomputable section
@@ -46,8 +57,9 @@ namespace TauCeti.LinearEquation
 
 variable {U : Opens ℂ} {n : ℕ} (E : LinearEquation U n)
 
-/-- A scalar representative `y` solves `E` near `a`: at every point of some neighbourhood of `a`,
-the point lies in the domain, `y` is analytic there, and `y` satisfies the equation there. -/
+/-- A scalar representative {lean}`y` solves {lean}`E` near {lean}`a`: at every point of some
+neighbourhood of {lean}`a`, the point lies in the domain, {lean}`y` is analytic there, and {lean}`y`
+satisfies the equation there. -/
 def IsSolutionNear (a : ℂ) (y : ℂ → ℂ) : Prop :=
   ∀ᶠ z in 𝓝 a, z ∈ U ∧ AnalyticAt ℂ y z ∧
     iteratedDeriv n y z + ∑ j, HolomorphicFunctions.extend (E.coeff j) z *
@@ -55,22 +67,22 @@ def IsSolutionNear (a : ℂ) (y : ℂ → ℂ) : Prop :=
 
 variable {E} {a : ℂ} {y f g : ℂ → ℂ}
 
-/-- Being a solution near `a` is the eventual conjunction of domain membership, analyticity and
-the homogeneous equation. -/
+/-- Being a solution near {lean}`a` is the eventual conjunction of domain membership, analyticity
+and the homogeneous equation. -/
 theorem isSolutionNear_iff :
     E.IsSolutionNear a y ↔ ∀ᶠ z in 𝓝 a, z ∈ U ∧ AnalyticAt ℂ y z ∧
       iteratedDeriv n y z + ∑ j, HolomorphicFunctions.extend (E.coeff j) z *
         iteratedDeriv j y z = 0 := (Iff.rfl)
 
-/-- A function solving the equation near `a` forces `a` into the domain. -/
+/-- A function solving the equation near {lean}`a` forces {lean}`a` into the domain. -/
 theorem IsSolutionNear.mem (hy : E.IsSolutionNear a y) : a ∈ U :=
   hy.self_of_nhds.1
 
-/-- A function solving the equation near `a` is analytic at `a`. -/
+/-- A function solving the equation near {lean}`a` is analytic at {lean}`a`. -/
 theorem IsSolutionNear.analyticAt (hy : E.IsSolutionNear a y) : AnalyticAt ℂ y a :=
   hy.self_of_nhds.2.1
 
-/-- Being a solution near `a` depends only on the germ of the representative at `a`. -/
+/-- Being a solution near {lean}`a` depends only on the germ of the representative at {lean}`a`. -/
 theorem IsSolutionNear.congr (hy : E.IsSolutionNear a y) (hyf : y =ᶠ[𝓝 a] f) :
     E.IsSolutionNear a f := by
   filter_upwards [hy, hyf.eventuallyEq_nhds] with z ⟨hzU, han, heq⟩ hz
@@ -103,8 +115,8 @@ theorem IsSolutionNear.const_smul (hf : E.IsSolutionNear a f) (c : ℂ) :
   simp only [iteratedDeriv_const_smul_field, smul_eq_mul]
   simpa [Finset.mul_sum, mul_add, mul_left_comm] using congrArg (c * ·) hf0
 
-/-- On a smaller open domain containing `a`, the restricted equation has the same local solutions
-near `a`. -/
+/-- On a smaller open domain containing {lean}`a`, the restricted equation has the same local
+solutions near {lean}`a`. -/
 @[simp]
 theorem isSolutionNear_restrict_iff {V : Opens ℂ} (h : V ≤ U) (ha : a ∈ V) :
     (E.restrict h).IsSolutionNear a y ↔ E.IsSolutionNear a y := by
@@ -116,8 +128,8 @@ theorem isSolutionNear_restrict_iff {V : Opens ℂ} (h : V ≤ U) (ha : a ∈ V)
     filter_upwards [hy, V.isOpen.mem_nhds ha] with z ⟨_, hyz, hy0⟩ hzV
     exact ⟨hzV, hyz, by simpa only [E.extend_restrict_coeff_of_mem h hzV] using hy0⟩
 
-/-- A function solves the equation near `a` exactly when it solves the restriction of the equation
-to some positive-radius disc about `a` inside the domain. -/
+/-- A function solves the equation near {lean}`a` exactly when it solves the restriction of the
+equation to some positive-radius disc about {lean}`a` inside the domain. -/
 theorem isSolutionNear_iff_exists_ball :
     E.IsSolutionNear a y ↔ ∃ r > 0, ∃ h : (⟨Metric.ball a r, Metric.isOpen_ball⟩ : Opens ℂ) ≤ U,
       (E.restrict h).IsSolution y := by
@@ -134,8 +146,8 @@ theorem isSolutionNear_iff_exists_ball :
 /-! ### The space of solution germs -/
 
 variable (E) in
-/-- The complex subspace of function germs at a point `a` of the domain represented by a local
-solution of `E` near `a`. -/
+/-- The complex subspace of function germs at a point {lean}`a` of the domain represented by a local
+solution of {lean}`E` near {lean}`a`. -/
 def solutionGerms (ha : a ∈ U) : Submodule ℂ (Germ (𝓝 a) ℂ) where
   carrier := {φ | ∃ y : ℂ → ℂ, E.IsSolutionNear a y ∧ (y : Germ (𝓝 a) ℂ) = φ}
   zero_mem' := ⟨0, isSolutionNear_zero ha, rfl⟩
@@ -168,8 +180,8 @@ theorem solutionGerms_restrict {V : Opens ℂ} (h : V ≤ U) (ha : a ∈ V) :
   simp only [mem_solutionGerms_iff, isSolutionNear_restrict_iff h ha]
 
 variable (E) in
-/-- The unscaled initial jet `(y(a), y'(a), …, y⁽ⁿ⁻¹⁾(a))` of a solution germ at `a`. It is
-computed on any representative, and no factorials enter it. -/
+/-- The unscaled initial jet $`(y(a), y'(a), \ldots, y^{(n-1)}(a))` of a solution germ at {lean}`a`.
+It is computed on any representative, and no factorials enter it. -/
 def initialJetGerm (ha : a ∈ U) : E.solutionGerms ha →ₗ[ℂ] (Fin n → ℂ) where
   toFun φ := (φ : Germ (𝓝 a) ℂ).iteratedDerivJet n
   map_add' := by
@@ -197,7 +209,7 @@ theorem initialJetGerm_mk (ha : a ∈ U) (hy : (y : Germ (𝓝 a) ℂ) ∈ E.sol
   initialJetGerm_apply ha _ rfl j
 
 /-- Solution germs with the same initial jet are equal: two local solutions with the same unscaled
-`n`-jet at `a` agree on a neighbourhood of `a`. -/
+{lean}`n`-jet at {lean}`a` agree on a neighbourhood of {lean}`a`. -/
 theorem initialJetGerm_injective (ha : a ∈ U) : Function.Injective (E.initialJetGerm ha) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   intro φ h0
@@ -211,8 +223,8 @@ theorem initialJetGerm_injective (ha : a ∈ U) : Function.Injective (E.initialJ
   rw [← hφ, Submodule.coe_zero, ← Germ.coe_zero, Germ.coe_eq]
   filter_upwards [Metric.ball_mem_nhds a hr] with z hz using heq hz
 
-/-- Every unscaled initial jet at `a` is the jet of a solution germ: the restriction of the
-equation to a disc about `a` inside the domain has a solution with that jet. -/
+/-- Every unscaled initial jet at {lean}`a` is the jet of a solution germ: the restriction of the
+equation to a disc about {lean}`a` inside the domain has a solution with that jet. -/
 theorem initialJetGerm_surjective (ha : a ∈ U) : Function.Surjective (E.initialJetGerm ha) := by
   intro c
   obtain ⟨r, hr, hball⟩ := Metric.isOpen_iff.mp U.isOpen a ha
@@ -224,26 +236,26 @@ theorem initialJetGerm_surjective (ha : a ∈ U) : Function.Surjective (E.initia
   exact ⟨⟨y, (coe_mem_solutionGerms ha).mpr hloc⟩, funext fun j ↦ by simp [hyc]⟩
 
 variable (E) in
-/-- **The analytic linear initial-value theorem in germ form.** At a point `a` of the domain, the
-unscaled initial jet is a complex linear equivalence between the solution germs at `a` and
-`Fin n → ℂ`: every jet has exactly one solution germ. -/
+/-- *The analytic linear initial-value theorem in germ form.* At a point {lean}`a` of the domain,
+the unscaled initial jet is a complex linear equivalence between the solution germs at {lean}`a` and
+{lean}`Fin n → ℂ`: every jet has exactly one solution germ. -/
 def initialJetGermEquiv (ha : a ∈ U) : E.solutionGerms ha ≃ₗ[ℂ] (Fin n → ℂ) :=
   LinearEquiv.ofBijective (E.initialJetGerm ha)
     ⟨initialJetGerm_injective ha, initialJetGerm_surjective ha⟩
 
-/-- The forward map of `initialJetGermEquiv` evaluates the unscaled initial jet. -/
+/-- The forward map of {name}`initialJetGermEquiv` evaluates the unscaled initial jet. -/
 @[simp]
 theorem initialJetGermEquiv_apply (ha : a ∈ U) (φ : E.solutionGerms ha) :
     E.initialJetGermEquiv ha φ = E.initialJetGerm ha φ := (rfl)
 
-/-- The inverse of `initialJetGermEquiv` has the prescribed initial jet. -/
+/-- The inverse of {name}`initialJetGermEquiv` has the prescribed initial jet. -/
 @[simp]
 theorem initialJetGerm_initialJetGermEquiv_symm (ha : a ∈ U) (c : Fin n → ℂ) :
     E.initialJetGerm ha ((E.initialJetGermEquiv ha).symm c) = c :=
   (E.initialJetGermEquiv ha).apply_symm_apply c
 
-/-- The inverse of `initialJetGermEquiv` sends a jet to the germ of any local solution with that
-unscaled initial jet. -/
+/-- The inverse of {name}`initialJetGermEquiv` sends a jet to the germ of any local solution with
+that unscaled initial jet. -/
 theorem initialJetGermEquiv_symm_apply (ha : a ∈ U) {c : Fin n → ℂ}
     (hy : E.IsSolutionNear a y) (hyc : ∀ j : Fin n, iteratedDeriv j y a = c j) :
     ((E.initialJetGermEquiv ha).symm c : Germ (𝓝 a) ℂ) = y := by
@@ -252,17 +264,18 @@ theorem initialJetGermEquiv_symm_apply (ha : a ∈ U) {c : Fin n → ℂ}
     funext fun j ↦ by simp [hyc]
   rw [hc, LinearEquiv.symm_apply_apply]
 
-/-- The solution germs at a point of the domain form an `n`-dimensional complex space. -/
+/-- The solution germs at a point of the domain form an {lean}`n`-dimensional complex space. -/
 theorem finrank_solutionGerms (ha : a ∈ U) : Module.finrank ℂ (E.solutionGerms ha) = n := by
   simpa using (E.initialJetGermEquiv ha).finrank_eq
 
 variable (E) in
-/-- The normalized fundamental basis of solution germs at `a`: the `j`-th basis germ has unscaled
-initial jet the `j`-th standard coordinate vector. -/
+/-- The normalized fundamental basis of solution germs at {lean}`a`: the $`j`-th basis germ has
+unscaled initial jet the $`j`-th standard coordinate vector. -/
 def fundamentalBasis (ha : a ∈ U) : Module.Basis (Fin n) ℂ (E.solutionGerms ha) :=
   (Pi.basisFun ℂ (Fin n)).map (E.initialJetGermEquiv ha).symm
 
-/-- The initial jet of the `i`-th fundamental solution germ is the `i`-th standard basis vector. -/
+/-- The initial jet of the {lean}`i`-th fundamental solution germ is the {lean}`i`-th standard basis
+vector. -/
 @[simp]
 theorem initialJetGerm_fundamentalBasis (ha : a ∈ U) (i : Fin n) :
     E.initialJetGerm ha (E.fundamentalBasis ha i) = Pi.single i 1 := by
@@ -277,7 +290,7 @@ theorem fundamentalBasis_repr (ha : a ∈ U) (φ : E.solutionGerms ha) (i : Fin 
 /-! ### Comparison with solutions on open domains -/
 
 variable (E) in
-/-- The germ at a point `a` of the domain of a bundled solution on the whole domain. -/
+/-- The germ at a point {lean}`a` of the domain of a bundled solution on the whole domain. -/
 def toSolutionGerms (ha : a ∈ U) : E.solutionSpace →ₗ[ℂ] E.solutionGerms ha where
   toFun f := ⟨HolomorphicFunctions.extend f.val,
     (coe_mem_solutionGerms ha).mpr (((E.mem_solutionSpace _).mp f.property).isSolutionNear ha)⟩
@@ -311,14 +324,14 @@ theorem toSolutionGerms_injective_of_isPreconnected (hU : IsPreconnected (U : Se
   apply E.initialJet_injective_of_isPreconnected hU ha
   rw [← initialJetGerm_toSolutionGerms, hfg, initialJetGerm_toSolutionGerms]
 
-/-- **Germs of disc solutions.** On a positive-radius disc, taking germs at the centre is a linear
+/-- *Germs of disc solutions.* On a positive-radius disc, taking germs at the centre is a linear
 equivalence from the bundled solutions on the disc onto the solution germs at the centre. -/
 def solutionSpaceEquivSolutionGermsBall {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (E : LinearEquation ⟨Metric.ball z₀ r, Metric.isOpen_ball⟩ n) :
     E.solutionSpace ≃ₗ[ℂ] E.solutionGerms (Metric.mem_ball_self hr) :=
   (E.initialJetEquivBall hr).trans (E.initialJetGermEquiv (Metric.mem_ball_self hr)).symm
 
-/-- The disc comparison `solutionSpaceEquivSolutionGermsBall` takes the germ at the centre. -/
+/-- The disc comparison {name}`solutionSpaceEquivSolutionGermsBall` takes the germ at the centre. -/
 @[simp]
 theorem solutionSpaceEquivSolutionGermsBall_apply {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (E : LinearEquation ⟨Metric.ball z₀ r, Metric.isOpen_ball⟩ n) (f : E.solutionSpace) :

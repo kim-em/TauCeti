@@ -17,44 +17,51 @@ import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirac Plancherel inequality on the half-line
 
-Let `q` be square-integrable on the positive half-line, let `a(∞, ·)` be its infinite-time
-transmission coefficient on the open upper half-plane (`TauCeti.diracScatteringALimit`) and
-`a(∞, x)` its boundary values on the real axis (`TauCeti.diracScatteringABoundary`).
+Let $`q` be square-integrable on the positive half-line, let $`a(\infty, \cdot)` be its
+infinite-time transmission coefficient on the open upper half-plane
+({name}`TauCeti.diracScatteringALimit`) and $`a(\infty, x)` its boundary values on the real axis
+({name}`TauCeti.diracScatteringABoundary`).
 
 ## Main results
 
-* `TauCeti.tendsto_ofReal_mul_integral_mul_diracScatteringRiccati_mul_I`: the logarithm
-  `log a(∞, iy) = ∫₀^∞ q(s) r(s, iy) ds` vanishing at `i∞` satisfies
-  `y log a(∞, iy) → (1/2) ∫₀^∞ |q|²` as `y → ∞`; its real part is
-  `TauCeti.tendsto_mul_log_norm_diracScatteringALimit_mul_I`.
-* `TauCeti.exists_log_norm_diracScatteringALimit_eq_upperHalfPlanePoissonIntegral`: the
-  nonnegative harmonic function `log |a(∞, ·)|` is the Poisson integral `P[ν]` of a Poisson-finite
-  measure `ν` of total mass `(π/2) ∫₀^∞ |q|²`, with no linear term, and the density of the
-  absolutely continuous part of `ν` is `log |a(∞, x)|` almost everywhere.
-* `TauCeti.integrable_log_norm_diracScatteringABoundary`,
-  `TauCeti.integral_log_norm_diracScatteringABoundary_le`: hence the **non-linear Plancherel
-  inequality**: `log |a(∞, ·)|` is integrable on `ℝ` and
-  `∫_ℝ log |a(∞, x)| dx ≤ (π/2) ∫₀^∞ |q|²`.
+* {forward}`TauCeti.tendsto_ofReal_mul_integral_mul_diracScatteringRiccati_mul_I`: the logarithm
+  $`\log a(\infty, iy) = \int_0^{\infty} q(s) r(s, iy) \, ds` vanishing at $`i\infty` satisfies
+  $`y \log a(\infty, iy) \to \frac{1}{2} \int_0^{\infty} |q|^2` as $`y \to \infty`; its real part is
+  {forward}`TauCeti.tendsto_mul_log_norm_diracScatteringALimit_mul_I`.
+* {forward}`TauCeti.exists_log_norm_diracScatteringALimit_eq_upperHalfPlanePoissonIntegral`: the
+  nonnegative harmonic function $`\log |a(\infty, \cdot)|` is the Poisson integral $`P[\nu]` of a
+  Poisson-finite measure $`\nu` of total mass $`\frac{\pi}{2} \int_0^{\infty} |q|^2`, with no linear
+  term, and the density of the absolutely continuous part of $`\nu` is $`\log |a(\infty, x)|` almost
+  everywhere.
+* {forward}`TauCeti.integrable_log_norm_diracScatteringABoundary`,
+  {forward}`TauCeti.integral_log_norm_diracScatteringABoundary_le`: hence the *non-linear Plancherel
+  inequality*: $`\log |a(\infty, \cdot)|` is integrable on $`\mathbb{R}` and
+  $`\int_{\mathbb{R}} \log |a(\infty, x)| \, dx \le \frac{\pi}{2} \int_0^{\infty} |q|^2`.
 
 ## Implementation notes
 
-For the high-frequency limit, `y ∫₀ᵀ q(s) r(s, iy) ds = y log a(T, iy)` tends to
-`(1/2) ∫₀ᵀ |q|²` for each finite `T` (`TauCeti.tendsto_ofReal_mul_diracScatteringA_sub_one_mul_I`),
-and by Cauchy–Schwarz with `‖r(·, iy)‖₂ ≤ ‖q‖₂ / y` the tails `y ∫_T^∞ q(s) r(s, iy) ds` are
-bounded by `‖q‖_{L²(T, ∞)} ‖q‖₂` uniformly in `y > 0`, so the limits may be exchanged.
+For the high-frequency limit, $`y \int_0^T q(s) r(s, iy) \, ds = y \log a(T, iy)` tends to
+$`\frac{1}{2} \int_0^T |q|^2` for each finite $`T`
+({name}`TauCeti.tendsto_ofReal_mul_diracScatteringA_sub_one_mul_I`), and by Cauchy–Schwarz with
+$`\|r(\cdot, iy)\|_2 \le \|q\|_2 / y` the tails $`y \int_T^{\infty} q(s) r(s, iy) ds` are bounded by
+$`\|q\|_{L^2(T, \infty)} \|q\|_2` uniformly in $`y > 0`, so the limits may be exchanged.
 
 The Plancherel inequality then follows the representation of nonnegative harmonic functions:
-`log |a(∞, ·)| = c Im + P[ν]`, the high-frequency limit forces `c = 0` and fixes `ν(ℝ)`, and
-Fatou's theorem for `P[ν]` identifies the nontangential limit `log |a(∞, x)|` with the density of
-`ν` with respect to Lebesgue measure, whose integral is at most `ν(ℝ)`.
+$`\log |a(\infty, \cdot)| = c \operatorname{Im} + P[\nu]`, the high-frequency limit forces $`c = 0`
+and fixes $`\nu(\mathbb{R})`, and Fatou's theorem for $`P[\nu]` identifies the nontangential limit
+$`\log |a(\infty, x)|` with the density of $`\nu` with respect to Lebesgue measure, whose integral
+is at most $`\nu(\mathbb{R})`.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 * S. A. Denisov, *Continuous analogs of polynomials orthogonal on the unit circle and Krein
   systems*, Int. Math. Res. Surv. IMRS (2006), Art. ID 54517, Theorem 11.1: the corresponding
@@ -71,8 +78,8 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ}
 
-/-- On a finite interval, `y ∫₀ᵀ q(s) r(s, iy) ds = y log a(T, iy)` tends to
-`(1/2) ∫₀ᵀ |q|²`. -/
+/-- On a finite interval, $`y \int_0^T q(s) r(s, iy) \, ds = y \log a(T, iy)` tends to
+$`\frac{1}{2} \int_0^T |q|^2`. -/
 private theorem tendsto_ofReal_mul_intervalIntegral_mul_diracScatteringRiccati_mul_I
     (hq : MemLp q 2 (volume.restrict (Ici 0))) {T : ℝ} (hT : 0 ≤ T) :
     Tendsto (fun y : ℝ ↦ (y : ℂ) * ∫ s in (0 : ℝ)..T, q s * diracScatteringRiccati q s (y * I))
@@ -107,10 +114,10 @@ private theorem tendsto_ofReal_mul_intervalIntegral_mul_diracScatteringRiccati_m
   rw [add_sub_cancel, diracScatteringA_eq_exp_integral_mul_riccati hqi hT (by simpa using hy),
     Complex.log_exp hy'.1 hy'.2.le]
 
-/-- **High-frequency asymptotics of the infinite transmission coefficient.** For a potential
-square-integrable on the positive half-line, `y` times the full Riccati primitive
-`∫₀^∞ q(s) r(s, iy) ds`, the logarithm of `a(∞, iy)` vanishing at `i∞`, tends to
-`(1/2) ∫₀^∞ |q|²` as `y → ∞`. -/
+/-- *High-frequency asymptotics of the infinite transmission coefficient.* For a potential
+square-integrable on the positive half-line, $`y` times the full Riccati primitive
+$`\int_0^{\infty} q(s) r(s, iy) \, ds`, the logarithm of $`a(\infty, iy)` vanishing at $`i\infty`,
+tends to $`\frac{1}{2} \int_0^{\infty} |q|^2` as $`y \to \infty`. -/
 theorem tendsto_ofReal_mul_integral_mul_diracScatteringRiccati_mul_I
     (hq : MemLp q 2 (volume.restrict (Ici 0))) :
     Tendsto (fun y : ℝ ↦ (y : ℂ) * ∫ s in Ioi 0, q s * diracScatteringRiccati q s (y * I))
@@ -156,7 +163,7 @@ theorem tendsto_ofReal_mul_integral_mul_diracScatteringRiccati_mul_I
   exact tendsto_ofReal_mul_intervalIntegral_mul_diracScatteringRiccati_mul_I hq hT
 
 /-- For a potential square-integrable on the positive half-line,
-`y log |a(∞, iy)| → (1/2) ∫₀^∞ |q|²` as `y → ∞`. -/
+$`y \log |a(\infty, iy)| \to \frac{1}{2} \int_0^{\infty} |q|^2` as $`y \to \infty`. -/
 theorem tendsto_mul_log_norm_diracScatteringALimit_mul_I
     (hq : MemLp q 2 (volume.restrict (Ici 0))) :
     Tendsto (fun y : ℝ ↦ y * Real.log ‖diracScatteringALimit q (y * I)‖) atTop
@@ -166,10 +173,11 @@ theorem tendsto_mul_log_norm_diracScatteringALimit_mul_I
   simpa only [Function.comp_def, re_ofReal_mul, ofReal_re, diracScatteringALimit_def,
     Complex.norm_exp, Real.log_exp] using h
 
-/-- **The Poisson representation of `log |a(∞, ·)|`.** For a potential square-integrable on the
-positive half-line, there is a Poisson-finite measure `ν` of total mass `(π/2) ∫₀^∞ |q|²` such
-that `log |a(∞, z)| = P[ν](z)` on the open upper half-plane, and the density of `ν` with respect
-to Lebesgue measure is the boundary logarithmic modulus `log |a(∞, x)|` almost everywhere. -/
+/-- *The Poisson representation of $`\log |a(\infty, \cdot)|`.* For a potential square-integrable on
+the positive half-line, there is a Poisson-finite measure $`\nu` of total mass
+$`\frac{\pi}{2} \int_0^{\infty} |q|^2` such that $`\log |a(\infty, z)| = P[\nu](z)` on the open
+upper half-plane, and the density of $`\nu` with respect to Lebesgue measure is the boundary
+logarithmic modulus $`\log |a(\infty, x)|` almost everywhere. -/
 theorem exists_log_norm_diracScatteringALimit_eq_upperHalfPlanePoissonIntegral
     (hq : MemLp q 2 (volume.restrict (Ici 0))) :
     ∃ ν : Measure ℝ, IsPoissonFinite ν ∧
@@ -213,8 +221,8 @@ theorem exists_log_norm_diracScatteringALimit_eq_upperHalfPlanePoissonIntegral
     filter_upwards [eventually_nontangentialFilter_abs_re_sub_le 1 x one_pos] with z hz
     exact (hrep z hz.1).symm
 
-/-- For a potential square-integrable on the positive half-line, the boundary logarithmic
-modulus `log |a(∞, ·)|` of the infinite transmission coefficient is Lebesgue integrable. -/
+/-- For a potential square-integrable on the positive half-line, the boundary logarithmic modulus
+$`\log |a(\infty, \cdot)|` of the infinite transmission coefficient is Lebesgue integrable. -/
 theorem integrable_log_norm_diracScatteringABoundary (hq : MemLp q 2 (volume.restrict (Ici 0))) :
     Integrable (fun x ↦ Real.log ‖diracScatteringABoundary q x‖) := by
   obtain ⟨ν, -, hmass, -, hae⟩ :=
@@ -222,8 +230,9 @@ theorem integrable_log_norm_diracScatteringABoundary (hq : MemLp q 2 (volume.res
   have : IsFiniteMeasure ν := ⟨hmass ▸ ENNReal.ofReal_lt_top⟩
   exact (Measure.integrable_toReal_rnDeriv (μ := ν)).congr (hae.mono fun x hx ↦ hx.symm)
 
-/-- **The non-linear Plancherel inequality.** For a potential square-integrable on the positive
-half-line, `∫_ℝ log |a(∞, x)| dx ≤ (π/2) ∫₀^∞ |q|²`. -/
+/-- *The non-linear Plancherel inequality.* For a potential square-integrable on the positive
+half-line, $`\int_{\mathbb{R}} \log |a(\infty, x)| \, dx \le \frac{\pi}{2} \int_0^{\infty} |q|^2`.
+-/
 theorem integral_log_norm_diracScatteringABoundary_le (hq : MemLp q 2 (volume.restrict (Ici 0))) :
     ∫ x, Real.log ‖diracScatteringABoundary q x‖ ≤ π / 2 * ∫ s in Ioi 0, ‖q s‖ ^ 2 := by
   obtain ⟨ν, hν, hmass, -, hae⟩ :=

@@ -21,106 +21,124 @@ import Mathlib.Topology.Order.ProjIcc
 import TauCeti.Analysis.Calculus.Bilinear
 import TauCeti.Topology.Algebra.Module.ComplexSmulI
 import TauCeti.Topology.Algebra.Star.RealModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dyson series of a continuous path in a Banach algebra
 
-For a continuous path `p : ℝ → B` in a real Banach algebra, the time-ordered exponential
-`Γ t` is the solution of the linear equation `Γ' t = Γ t * p t` with `Γ 0 = 1`. It is given by
-the norm-convergent Dyson series of iterated integrals
+For a continuous path $`p : \mathbb{R} \to B` in a real Banach algebra, the time-ordered exponential
+$`\Gamma t` is the solution of the linear equation $`\Gamma'(t) = \Gamma(t) \cdot p(t)` with
+$`\Gamma 0 = 1`. It is given by the norm-convergent Dyson series of iterated integrals
 
-`Γ t = 1 + ∫₀ᵗ p s₁ ds₁ + ∫₀ᵗ ∫₀^{s₂} p s₁ * p s₂ ds₁ ds₂ + ⋯`,
+$`\Gamma(t) = 1 + \int_0^t p(s_1)\,ds_1 + \int_0^t \int_0^{s_2} p(s_1) \cdot p(s_2)\,ds_1\,ds_2 + \cdots`,
 
-whose `n`-th term is bounded by `‖1‖ (C |t|)ⁿ / n!` whenever `‖p s‖ ≤ C` for `|s| ≤ |t|`.
-The coefficient `p` need not be bounded on the whole line.
+whose $`n`-th term is bounded by $`\|1\| (C |t|)^n / n!` whenever $`\|p s\| \le C` for
+$`|s| \le |t|`. The coefficient $`p` need not be bounded on the whole line.
 
-Existence on the whole line cannot be taken from `TauCeti.timeDependentFlow`, whose suspended
+Existence on the whole line cannot be taken from
+{name (scope := "TauCeti.Dynamics.Flow.TimeDependent")}`TauCeti.timeDependentFlow`, whose suspended
 field must be globally Lipschitz, nor from the Carathéodory solutions of
-`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard`, which live on one compact interval;
+{name}`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard`, which live on one compact interval;
 the series also supplies the explicit expansion. Uniqueness is
-`Continuous.eq_of_hasDerivAt_clm_apply`.
+{name}`Continuous.eq_of_hasDerivAt_clm_apply`.
 
-Applied in the opposite algebra, the same series solves the left equation `Γ' t = p t * Γ t`.
-For a path of bounded operators `M` on a Banach space this left series is the propagator of the
-time-dependent linear equation `w' t = M t (w t)`: every solution is `w t = Γ t (w 0)`.
+Applied in the opposite algebra, the same series solves the left equation
+$`\Gamma'(t) = p(t) \cdot \Gamma(t)`. For a path of bounded operators $`M` on a Banach space this
+left series is the propagator of the time-dependent linear equation $`w'(t) = M(t)(w(t))`: every
+solution is $`w t = \Gamma t (w 0)`.
 
-If `p` takes skew-adjoint values in a star algebra, then `Γ t` is unitary. This is the
+If $`p` takes skew-adjoint values in a star algebra, then $`\Gamma t` is unitary. This is the
 mechanism producing the unitary cocycles which implement bounded perturbations of
 one-parameter automorphism groups of C⋆-algebras.
 
 ## Main declarations
 
-* `TauCeti.dysonTerm`: the `n`-fold iterated integral of the path.
-* `TauCeti.norm_dysonTerm_le`: the factorial bound on the iterated integrals.
-* `TauCeti.dysonSeries`: the sum of the iterated integrals.
-* `TauCeti.hasDerivAt_dysonSeries`: the series solves `Γ' t = Γ t * p t`.
-* `TauCeti.eq_mul_dysonSeries`: every solution of this equation is `f 0 * Γ t`.
-* `TauCeti.dysonSeries_mem_unitary`: for skew-adjoint `p` the series is unitary.
-* `TauCeti.continuous_parametric_dysonSeries`: the series of a jointly continuous family of paths
-  depends continuously on the parameter, jointly with the time.
-* `TauCeti.dysonSeriesLeft`: the Dyson series in the opposite algebra, solving
-  `Γ' t = p t * Γ t` (`TauCeti.hasDerivAt_dysonSeriesLeft`), and factoring as
-  `Γ (t + d) = Γ t * Γ d` for a path of period `d` (`TauCeti.dysonSeriesLeft_add_of_periodic`),
-  hence `Γ (n d) = Γ d ^ n` (`TauCeti.dysonSeriesLeft_natCast_mul_of_periodic`).
-* `TauCeti.dysonSeriesLeft_neg_comp_neg`: the left series of the reflected path `s ↦ -p (-s)` is
-  `t ↦ Γ (-t)`; for a path of period `d` it satisfies `Γ∨ t * Γ d = Γ (d - t)`
-  (`TauCeti.dysonSeriesLeft_neg_comp_neg_mul_of_periodic`).
-* `TauCeti.exists_isInvertible_hasDerivAt_clm_Icc`: an invertible fundamental solution on a
+* {forward}`TauCeti.dysonTerm`: the $`n`-fold iterated integral of the path.
+* {forward}`TauCeti.norm_dysonTerm_le`: the factorial bound on the iterated integrals.
+* {forward}`TauCeti.dysonSeries`: the sum of the iterated integrals.
+* {forward}`TauCeti.hasDerivAt_dysonSeries`: the series solves $`\Gamma'(t) = \Gamma(t) \cdot p(t)`.
+* {forward}`TauCeti.eq_mul_dysonSeries`: every solution of this equation is $`f(0) \cdot \Gamma(t)`.
+* {forward}`TauCeti.dysonSeries_mem_unitary`: for skew-adjoint $`p` the series is unitary.
+* {forward}`TauCeti.continuous_parametric_dysonSeries`: the series of a jointly continuous family of
+  paths depends continuously on the parameter, jointly with the time.
+* {forward}`TauCeti.dysonSeriesLeft`: the Dyson series in the opposite algebra, solving
+  $`\Gamma'(t) = p(t) \cdot \Gamma(t)` ({forward}`TauCeti.hasDerivAt_dysonSeriesLeft`), and
+  factoring as $`\Gamma(t + d) = \Gamma(t) \cdot \Gamma(d)` for a path of period $`d`
+  ({forward}`TauCeti.dysonSeriesLeft_add_of_periodic`), hence $`\Gamma(n d) = \Gamma(d)^n`
+  ({forward}`TauCeti.dysonSeriesLeft_natCast_mul_of_periodic`).
+* {forward}`TauCeti.dysonSeriesLeft_neg_comp_neg`: the left series of the reflected path
+  $`s \mapsto -p (-s)` is $`t \mapsto \Gamma (-t)`; for a path of period $`d` it satisfies
+  $`\Gamma\lor t \cdot \Gamma(d) = \Gamma(d - t)`
+  ({forward}`TauCeti.dysonSeriesLeft_neg_comp_neg_mul_of_periodic`).
+* {forward}`TauCeti.exists_isInvertible_hasDerivAt_clm_Icc`: an invertible fundamental solution on a
   closed interval, initialized at any included time.
-* `TauCeti.dysonSeriesLeft_mul_sub_mul_mul_eq`: rotating the left equation by a path `J` of
-  square roots of `-1` conjugates its series by `J`. For a loop `J` of bounded operators, the
-  rotated return map then has the same `det (1 - ·)`
-  (`TauCeti.det_one_sub_dysonSeriesLeft_mul_sub_mul_mul`).
-* `TauCeti.eq_dysonSeriesLeft_apply`: for a path of bounded operators, every solution of the
-  time-dependent linear equation `w' t = M t (w t)` is `w t = dysonSeriesLeft M t (w 0)`.
-* `TauCeti.periodic_dysonSeriesLeft_apply_iff`: for a periodic path of bounded operators, such a
-  solution is periodic exactly when its initial value is fixed by the propagator over one period.
-* `TauCeti.dysonSeriesLeft_add_natCast_mul_apply_of_eq_smul`: more generally, if the initial
-  value lies in the `ε`-eigenspace of `Γ d ^ n`, the solution is twisted by `ε` along `n d`.
-* `TauCeti.dysonSeriesLeft_comp_const_add_apply_eq_self_iff_of_periodic`: the fixed vectors of
-  the return map of the translated path `s ↦ M (a + s)` are the images under `Γ a` of those of the
-  return map of `M`.
-* `TauCeti.apply_dysonSeriesLeft_apply_dysonSeriesLeft`: the propagator of a continuous path
-  that is skew for a continuous bilinear map `B` preserves `B`.
-* `TauCeti.apply_dysonSeries_neg_apply`: the inverse of such a propagator is its adjoint for
-  `B`.
-* `TauCeti.contDiff_dysonSeriesLeft`: the left series of a `Cⁿ` path is `Cⁿ⁺¹`, for `n : ℕ∞`.
-* `TauCeti.dysonSeriesLeft_const`: the left series of a constant path `a` is `t ↦ exp (t • a)`.
-* `TauCeti.dysonSeriesLeft_add`: `Γ (a + t) = Γₐ t * Γ a` for the left series `Γₐ` of the
-  translated path `s ↦ p (a + s)`.
-* `TauCeti.dysonSeriesLeft_comp_const_add`: `Γₐ t = Γ (a + t) * Γ(a)⁻¹`, with the inverse given
-  by the Dyson series of `-p`; for a path of period `d`, `Γₐ d = Γ a * Γ d * Γ(a)⁻¹`
-  (`TauCeti.dysonSeriesLeft_comp_const_add_of_periodic`).
-* `TauCeti.star_dysonSeriesLeft`, `TauCeti.dysonSeriesLeft_mem_unitary`: the adjoint of the left
-  series of `p` is the series of `s ↦ star (p s)`, and the left series of a skew-adjoint path is
-  unitary.
-* `TauCeti.norm_dysonSeriesLeft_sub_le`: in a C⋆-ring, the left series of two skew-adjoint paths
-  differ at time `t` by at most `|∫₀ᵗ ‖p - q‖|`.
-* `TauCeti.dysonSeries_neg_mul_dysonSeriesLeft`, `TauCeti.dysonSeriesLeft_mul_dysonSeries_neg`:
-  the Dyson series of `-p` is the inverse of the left Dyson series of `p`.
-* `TauCeti.dysonSeriesLeft_inj`: a continuous path is determined by its left Dyson series.
-* `TauCeti.commute_dysonSeries`, `TauCeti.commute_dysonSeriesLeft`: an element commuting with
-  every value of `p` commutes with both Dyson series of `p`.
-* `TauCeti.dysonSeriesLeft_apply_I_smul`, `TauCeti.dysonSeries_neg_apply_I_smul`: the propagator
-  of a path of complex-linear maps and its inverse are complex linear.
-* `TauCeti.dysonSeriesLeft_apply_of_rotate`: read in the frame rotating by a phase `e^(θ t i)`, a
-  path of real-linear maps of a complex space has the propagator followed by the rotation.
-* `TauCeti.eq_dysonSeriesLeft_apply_add_integral`: variation of constants, every solution of
-  `w' t = M t (w t) + f t` is `w t = Γ t (w 0 + ∫₀ᵗ Γ(s)⁻¹ (f s) ds)`.
-* `TauCeti.exists_forall_norm_sub_dysonSeriesLeft_apply_le_mul_integral_norm`,
-  `TauCeti.exists_forall_norm_le_mul_norm_add_integral_norm`: on `[0, d]` such a solution stays
-  within `C ∫₀ᵈ ‖f‖` of `t ↦ Γ t (w 0)`, hence `‖w t‖ ≤ C (‖w 0‖ + ∫₀ᵈ ‖f‖)`.
-* `TauCeti.exists_forall_norm_le_mul_integral_norm_of_norm_le`: if `w 0` is bounded by the
-  deviation `w d - Γ d (w 0)`, then `‖w t‖ ≤ C ∫₀ᵈ ‖f‖` on `[0, d]`; boundary value problems and
-  twisted periodic problems both reduce to this.
-* `TauCeti.norm_sub_dysonSeriesLeft_apply_le_add_mul_integral`: Volterra integral error estimate
-  for a continuous curve solving a forced linear integral equation relative to `dysonSeriesLeft`.
+* {forward}`TauCeti.dysonSeriesLeft_mul_sub_mul_mul_eq`: rotating the left equation by a path $`J`
+  of square roots of $`-1` conjugates its series by $`J`. For a loop $`J` of bounded operators, the
+  rotated return map then has the same $`\det (1 - \cdot)`
+  ({forward}`TauCeti.det_one_sub_dysonSeriesLeft_mul_sub_mul_mul`).
+* {forward}`TauCeti.eq_dysonSeriesLeft_apply`: for a path of bounded operators, every solution of
+  the time-dependent linear equation $`w'(t) = M(t)(w(t))` is
+  $`w(t) = \operatorname{dysonSeriesLeft}(M, t, w(0))`.
+* {forward}`TauCeti.periodic_dysonSeriesLeft_apply_iff`: for a periodic path of bounded operators,
+  such a solution is periodic exactly when its initial value is fixed by the propagator over one
+  period.
+* {forward}`TauCeti.dysonSeriesLeft_add_natCast_mul_apply_of_eq_smul`: more generally, if the
+  initial value lies in the $`\varepsilon`-eigenspace of $`\Gamma d^n`, the solution is twisted by
+  $`\varepsilon` along $`n d`.
+* {forward}`TauCeti.dysonSeriesLeft_comp_const_add_apply_eq_self_iff_of_periodic`: the fixed vectors
+  of the return map of the translated path $`s \mapsto M (a + s)` are the images under $`\Gamma a`
+  of those of the return map of $`M`.
+* {forward}`TauCeti.apply_dysonSeriesLeft_apply_dysonSeriesLeft`: the propagator of a continuous
+  path that is skew for a continuous bilinear map $`B` preserves $`B`.
+* {forward}`TauCeti.apply_dysonSeries_neg_apply`: the inverse of such a propagator is its adjoint
+  for $`B`.
+* {forward}`TauCeti.contDiff_dysonSeriesLeft`: the left series of a $`C^n` path is $`C^{n+1}`, for
+  $`n : \mathbb{N}_\infty`.
+* {forward}`TauCeti.dysonSeriesLeft_const`: the left series of a constant path $`a` is
+  $`t \mapsto \exp (t \cdot a)`.
+* {forward}`TauCeti.dysonSeriesLeft_add`: $`\Gamma(a + t) = \Gamma_a(t) \cdot \Gamma(a)` for the
+  left series $`\Gamma_a` of the translated path $`s \mapsto p (a + s)`.
+* {forward}`TauCeti.dysonSeriesLeft_comp_const_add`:
+  $`\Gamma_a(t) = \Gamma(a + t) \cdot \Gamma(a)^{-1}`, with the inverse given by the Dyson series of
+  $`-p`; for a path of period $`d`, $`\Gamma_a(d) = \Gamma(a) \cdot \Gamma(d) \cdot \Gamma(a)^{-1}`
+  ({forward}`TauCeti.dysonSeriesLeft_comp_const_add_of_periodic`).
+* {forward}`TauCeti.star_dysonSeriesLeft`, {forward}`TauCeti.dysonSeriesLeft_mem_unitary`: the
+  adjoint of the left series of $`p` is the series of $`s \mapsto \operatorname{star}(p(s))`, and
+  the left series of a skew-adjoint path is unitary.
+* {forward}`TauCeti.norm_dysonSeriesLeft_sub_le`: in a C⋆-ring, the left series of two skew-adjoint
+  paths differ at time $`t` by at most $`\left|\int_0^t \|p - q\|\right|`.
+* {forward}`TauCeti.dysonSeries_neg_mul_dysonSeriesLeft`,
+  {forward}`TauCeti.dysonSeriesLeft_mul_dysonSeries_neg`: the Dyson series of $`-p` is the inverse
+  of the left Dyson series of $`p`.
+* {forward}`TauCeti.dysonSeriesLeft_inj`: a continuous path is determined by its left Dyson series.
+* {forward}`TauCeti.commute_dysonSeries`, {forward}`TauCeti.commute_dysonSeriesLeft`: an element
+  commuting with every value of $`p` commutes with both Dyson series of $`p`.
+* {forward}`TauCeti.dysonSeriesLeft_apply_I_smul`, {forward}`TauCeti.dysonSeries_neg_apply_I_smul`:
+  the propagator of a path of complex-linear maps and its inverse are complex linear.
+* {forward}`TauCeti.dysonSeriesLeft_apply_of_rotate`: read in the frame rotating by a phase
+  $`e^{\theta t i}`, a path of real-linear maps of a complex space has the propagator followed by
+  the rotation.
+* {forward}`TauCeti.eq_dysonSeriesLeft_apply_add_integral`: variation of constants, every solution
+  of $`w'(t) = M(t)(w(t)) + f(t)` is
+  $`w(t) = \Gamma(t)\left(w(0) + \int_0^t \Gamma(s)^{-1}(f(s))\,ds\right)`.
+* {forward}`TauCeti.exists_forall_norm_sub_dysonSeriesLeft_apply_le_mul_integral_norm`,
+  {forward}`TauCeti.exists_forall_norm_le_mul_norm_add_integral_norm`: on $`[0, d]` such a solution
+  stays within $`C \int_0^d \|f\|` of $`t \mapsto \Gamma t (w 0)`, hence
+  $`\|w(t)\| \le C \left(\|w(0)\| + \int_0^d \|f\|\right)`.
+* {forward}`TauCeti.exists_forall_norm_le_mul_integral_norm_of_norm_le`: if $`w(0)` is bounded by
+  the deviation $`w d - \Gamma d (w 0)`, then $`\|w(t)\| \le C \int_0^d \|f\|` on $`[0, d]`;
+  boundary value problems and twisted periodic problems both reduce to this.
+* {forward}`TauCeti.norm_sub_dysonSeriesLeft_apply_le_add_mul_integral`: Volterra integral error
+  estimate for a continuous curve solving a forced linear integral equation relative to
+  {forward (full := TauCeti.dysonSeriesLeft)}`dysonSeriesLeft`.
 
 ## References
 
-* Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 1*, second edition,
+* Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 1_, second edition,
   Theorem 3.1.33, for bounded perturbations and their Dyson expansions.
-* Bratteli--Robinson, *Operator Algebras and Quantum Statistical Mechanics 2*, second edition,
+* Bratteli--Robinson, _Operator Algebras and Quantum Statistical Mechanics 2_, second edition,
   Section 5.4.1, for the unitary cocycles of perturbed C⋆-dynamics.
 * Formalization references: https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
@@ -137,10 +155,11 @@ namespace TauCeti
 
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℝ B] {p : ℝ → B}
 
-/-- The `n`-th term of the Dyson series of `p`: `dysonTerm p 0 t = 1` and
-`dysonTerm p (n + 1) t = ∫ s in 0..t, dysonTerm p n s * p s`. It is the iterated integral of
-`p s₁ * ⋯ * p sₙ` over the simplex `0 ≤ s₁ ≤ ⋯ ≤ sₙ ≤ t` when `t ≥ 0`; when `t < 0` it is
-`(-1)ⁿ` times the integral over the reversed simplex `t ≤ sₙ ≤ ⋯ ≤ s₁ ≤ 0`. -/
+/-- The $`n`-th term of the Dyson series of {lean}`p`: {lean}`∀ t, dysonTerm p 0 t = 1` and
+{lean}`∀ n t, dysonTerm p (n + 1) t = ∫ s in 0..t, dysonTerm p n s * p s`. It is the iterated
+integral of $`p(s_1) \cdot \cdots \cdot p(s_n)` over the simplex
+$`0 \le s_1 \le \cdots \le s_n \le t` when $`t \ge 0`; when $`t < 0` it is $`(-1)^n` times the
+integral over the reversed simplex $`t \le s_n \le \cdots \le s_1 \le 0`. -/
 def dysonTerm (p : ℝ → B) : ℕ → ℝ → B
   | 0 => fun _ => 1
   | n + 1 => fun t => ∫ s in 0..t, dysonTerm p n s * p s
@@ -158,7 +177,7 @@ theorem dysonTerm_succ (p : ℝ → B) (n : ℕ) (t : ℝ) :
 theorem dysonTerm_succ_zero (p : ℝ → B) (n : ℕ) : dysonTerm p (n + 1) 0 = 0 := by
   simp [dysonTerm_succ]
 
-/-- The iterated integrals of `p` on `[[0, T]]` depend only on `p` on `[[0, T]]`. -/
+/-- The iterated integrals of {lean}`p` on $`[[0, T]]` depend only on {lean}`p` on $`[[0, T]]`. -/
 theorem dysonTerm_congr {q : ℝ → B} {T : ℝ} (h : EqOn p q [[0, T]]) (n : ℕ) :
     EqOn (dysonTerm p n) (dysonTerm q n) [[0, T]] := by
   induction n with
@@ -190,8 +209,8 @@ theorem continuous_parametric_dysonTerm {X : Type*} [TopologicalSpace X] {p : X 
     exact intervalIntegral.continuous_parametric_primitive_of_continuous
       (f := fun x s => dysonTerm (p x) n s * p x s) (ih.mul hp)
 
-/-- The factorial bound on the iterated integrals: if `‖p s‖ ≤ C` for `|s| ≤ R`, then
-`‖dysonTerm p n t‖ ≤ ‖1‖ * (C * |t|) ^ n / n!` for `|t| ≤ R`. -/
+/-- The factorial bound on the iterated integrals: if $`\|p s\| \le C` for $`|s| \le R`, then
+{lean}`‖dysonTerm p n t‖ ≤ ‖(1 : B)‖ * (C * |t|) ^ n / n !` for $`|t| \le R`. -/
 theorem norm_dysonTerm_le {R C : ℝ} (hC : ∀ s, |s| ≤ R → ‖p s‖ ≤ C)
     (n : ℕ) {t : ℝ} (ht : |t| ≤ R) :
     ‖dysonTerm p n t‖ ≤ ‖(1 : B)‖ * (C * |t|) ^ n / n ! := by
@@ -227,16 +246,17 @@ theorem norm_dysonTerm_le {R C : ℝ} (hC : ∀ s, |s| ≤ R → ‖p s‖ ≤ C
     ring
 
 /-- Uniqueness for the linear equation solved by the Dyson series: a solution of
-`f' t = f t * p t` is determined by its value at one time. -/
+$`f'(t) = f(t) \cdot p(t)` is determined by its value at one time. -/
 theorem eq_of_hasDerivAt_mul (hp : Continuous p) {f g : ℝ → B}
     (hf : ∀ t, HasDerivAt f (f t * p t) t) (hg : ∀ t, HasDerivAt g (g t * p t) t) {t₀ : ℝ}
     (h : f t₀ = g t₀) : f = g :=
   ((ContinuousLinearMap.mul ℝ B).flip.continuous.comp hp).eq_of_hasDerivAt_clm_apply
     (by simpa using hf) (by simpa using hg) h
 
-/-- The Dyson series, or time-ordered exponential, of `p`: the sum of the iterated integrals
-`dysonTerm p n t`. For continuous `p` it is the solution of `Γ' t = Γ t * p t` with `Γ 0 = 1`
-(`hasDerivAt_dysonSeries`, `eq_mul_dysonSeries`). -/
+/-- The Dyson series, or time-ordered exponential, of {lean}`p`: the sum of the iterated integrals
+$`\operatorname{dysonTerm}(p, n, t)`. For continuous {lean}`p` it is the solution of
+$`\Gamma'(t) = \Gamma(t) \cdot p(t)` with $`\Gamma 0 = 1` ({forward}`hasDerivAt_dysonSeries`,
+{forward}`eq_mul_dysonSeries`). -/
 def dysonSeries (p : ℝ → B) (t : ℝ) : B :=
   ∑' n, dysonTerm p n t
 
@@ -247,20 +267,21 @@ theorem dysonSeries_zero (p : ℝ → B) : dysonSeries p 0 = 1 := by
   · obtain ⟨n, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
     exact dysonTerm_succ_zero p n
 
-/-- The Dyson series of `p` at time `T` depends only on `p` on `[[0, T]]`. -/
+/-- The Dyson series of {lean}`p` at time {lean}`T` depends only on {lean}`p` on $`[[0, T]]`. -/
 theorem dysonSeries_congr {q : ℝ → B} {T : ℝ} (h : EqOn p q [[0, T]]) :
     dysonSeries p T = dysonSeries q T := by
   rw [dysonSeries, dysonSeries]
   exact tsum_congr fun n => dysonTerm_congr h n right_mem_uIcc
 
-/-- The Dyson series of `p` for the left equation `Γ' t = p t * Γ t`: the Dyson series of `p` in
-the opposite algebra. For a path of bounded operators it is the propagator of the time-dependent
-linear equation `w' t = p t (w t)` (`eq_dysonSeriesLeft_apply`). -/
+/-- The Dyson series of {lean}`p` for the left equation $`\Gamma'(t) = p(t) \cdot \Gamma(t)`: the
+Dyson series of {lean}`p` in the opposite algebra. For a path of bounded operators it is the
+propagator of the time-dependent linear equation $`w'(t) = p(t)(w(t))`
+({forward}`eq_dysonSeriesLeft_apply`). -/
 def dysonSeriesLeft (p : ℝ → B) (t : ℝ) : B :=
   MulOpposite.unop (dysonSeries (fun s => MulOpposite.op (p s)) t)
 
-/-- The left Dyson series of `p` is the Dyson series of `p` in the opposite algebra. This
-transfers the facts about `dysonSeries` to `dysonSeriesLeft`. -/
+/-- The left Dyson series of {lean}`p` is the Dyson series of {lean}`p` in the opposite algebra.
+This transfers the facts about {name}`dysonSeries` to {name}`dysonSeriesLeft`. -/
 theorem op_dysonSeriesLeft (p : ℝ → B) (t : ℝ) :
     MulOpposite.op (dysonSeriesLeft p t) = dysonSeries (fun s => MulOpposite.op (p s)) t := by
   rw [dysonSeriesLeft, MulOpposite.op_unop]
@@ -269,7 +290,8 @@ theorem op_dysonSeriesLeft (p : ℝ → B) (t : ℝ) :
 theorem dysonSeriesLeft_zero (p : ℝ → B) : dysonSeriesLeft p 0 = 1 := by
   simp [dysonSeriesLeft]
 
-/-- The left Dyson series of `p` at time `T` depends only on `p` on `[[0, T]]`. -/
+/-- The left Dyson series of {lean}`p` at time {lean}`T` depends only on {lean}`p` on $`[[0, T]]`.
+-/
 theorem dysonSeriesLeft_congr {q : ℝ → B} {T : ℝ} (h : EqOn p q [[0, T]]) :
     dysonSeriesLeft p T = dysonSeriesLeft q T := by
   rw [dysonSeriesLeft, dysonSeriesLeft,
@@ -277,7 +299,7 @@ theorem dysonSeriesLeft_congr {q : ℝ → B} {T : ℝ} (h : EqOn p q [[0, T]]) 
 
 variable [CompleteSpace B]
 
-/-- Each iterated integral is the primitive of the previous one multiplied by `p`. -/
+/-- Each iterated integral is the primitive of the previous one multiplied by {lean}`p`. -/
 theorem hasDerivAt_dysonTerm_succ (hp : Continuous p) (n : ℕ) (t : ℝ) :
     HasDerivAt (dysonTerm p (n + 1)) (dysonTerm p n t * p t) t := by
   rw [funext (dysonTerm_succ p n)]
@@ -296,7 +318,7 @@ theorem hasSum_dysonSeries (hp : Continuous p) (t : ℝ) :
     HasSum (fun n => dysonTerm p n t) (dysonSeries p t) :=
   (summable_dysonTerm hp t).hasSum
 
-/-- The Dyson series solves the linear equation `Γ' t = Γ t * p t`. -/
+/-- The Dyson series solves the linear equation $`\Gamma'(t) = \Gamma(t) \cdot p(t)`. -/
 theorem hasDerivAt_dysonSeries (hp : Continuous p) (t : ℝ) :
     HasDerivAt (dysonSeries p) (dysonSeries p t * p t) t := by
   -- Split off the constant term and differentiate the tail termwise on the ball `|s| < R`,
@@ -330,7 +352,7 @@ theorem hasDerivAt_dysonSeries (hp : Continuous p) (t : ℝ) :
 theorem continuous_dysonSeries (hp : Continuous p) : Continuous (dysonSeries p) :=
   continuous_iff_continuousAt.2 fun t => (hasDerivAt_dysonSeries hp t).continuousAt
 
-/-- **Continuous dependence on parameters.** The Dyson series of a jointly continuous family of
+/-- *Continuous dependence on parameters.* The Dyson series of a jointly continuous family of
 paths is jointly continuous in the parameter and the time. -/
 theorem continuous_parametric_dysonSeries {X : Type*} [TopologicalSpace X] {p : X → ℝ → B}
     (hp : Continuous (Function.uncurry p)) :
@@ -360,7 +382,7 @@ theorem continuous_parametric_dysonSeries {X : Type*} [TopologicalSpace X] {p : 
     _ ≤ ‖(1 : B)‖ * ((C + 1) * R) ^ n / n ! := by gcongr
     _ = ‖(1 : B)‖ * (((C + 1) * R) ^ n / n !) := mul_div_assoc _ _ _
 
-/-- Every solution of `f' t = f t * p t` is `f 0 * dysonSeries p t`. -/
+/-- Every solution of $`f'(t) = f(t) \cdot p(t)` is {lean}`f 0 * dysonSeries p t`. -/
 theorem eq_mul_dysonSeries (hp : Continuous p) {f : ℝ → B}
     (hf : ∀ t, HasDerivAt f (f t * p t) t) (t : ℝ) : f t = f 0 * dysonSeries p t := by
   refine congrFun (eq_of_hasDerivAt_mul hp hf (g := fun t => f 0 * dysonSeries p t)
@@ -368,8 +390,8 @@ theorem eq_mul_dysonSeries (hp : Continuous p) {f : ℝ → B}
   rw [mul_assoc]
   exact (hasDerivAt_dysonSeries hp t).const_mul (f 0)
 
-/-- An element commuting with every value of a continuous path `p` commutes with its Dyson
-series: `a Γ` and `Γ a` both solve `X' = X p` with initial value `a`. -/
+/-- An element commuting with every value of a continuous path {lean}`p` commutes with its Dyson
+series: $`a \Gamma` and $`\Gamma a` both solve $`X' = X p` with initial value {lean}`a`. -/
 theorem commute_dysonSeries (hp : Continuous p) {a : B} (ha : ∀ s, Commute a (p s)) (t : ℝ) :
     Commute a (dysonSeries p t) :=
   congrFun (eq_of_hasDerivAt_mul hp (f := fun s => a * dysonSeries p s)
@@ -419,7 +441,7 @@ end Star
 
 section Left
 
-/-- The left Dyson series solves the linear equation `Γ' t = p t * Γ t`. -/
+/-- The left Dyson series solves the linear equation $`\Gamma'(t) = p(t) \cdot \Gamma(t)`. -/
 theorem hasDerivAt_dysonSeriesLeft (hp : Continuous p) (t : ℝ) :
     HasDerivAt (dysonSeriesLeft p) (p t * dysonSeriesLeft p t) t := by
   have h := hasDerivAt_dysonSeries (MulOpposite.continuous_op.comp hp) t
@@ -437,7 +459,7 @@ theorem continuous_parametric_dysonSeriesLeft {X : Type*} [TopologicalSpace X] {
   MulOpposite.continuous_unop.comp <| continuous_parametric_dysonSeries
     (p := fun x s => MulOpposite.op (p x s)) (MulOpposite.continuous_op.comp hp)
 
-/-- Every solution of `f' t = p t * f t` is `dysonSeriesLeft p t * f 0`. -/
+/-- Every solution of $`f'(t) = p(t) \cdot f(t)` is {lean}`dysonSeriesLeft p t * f 0`. -/
 theorem eq_dysonSeriesLeft_mul (hp : Continuous p) {f : ℝ → B}
     (hf : ∀ t, HasDerivAt f (p t * f t) t) (t : ℝ) : f t = dysonSeriesLeft p t * f 0 := by
   refine congrFun (((ContinuousLinearMap.mul ℝ B).continuous.comp hp).eq_of_hasDerivAt_clm_apply
@@ -445,16 +467,17 @@ theorem eq_dysonSeriesLeft_mul (hp : Continuous p) {f : ℝ → B}
     (t₀ := 0) (by simp)) t
   simpa [mul_assoc] using (hasDerivAt_dysonSeriesLeft hp t).mul_const (f 0)
 
-/-- **The Dyson series of a constant path is the exponential.** For the constant path `a`, the
-solution of `Γ' t = a * Γ t` with `Γ 0 = 1` is `Γ t = exp (t • a)`. -/
+/-- *The Dyson series of a constant path is the exponential.* For the constant path {lean}`a`, the
+solution of $`\Gamma'(t) = a \cdot \Gamma(t)` with $`\Gamma 0 = 1` is
+$`\Gamma t = \exp (t \cdot a)`. -/
 @[simp]
 theorem dysonSeriesLeft_const (a : B) (t : ℝ) :
     dysonSeriesLeft (fun _ ↦ a) t = NormedSpace.exp (t • a) := by
   simpa using (eq_dysonSeriesLeft_mul continuous_const
     (fun t ↦ hasDerivAt_exp_smul_const' (𝕂 := ℝ) a t) t).symm
 
-/-- The left Dyson series over `[0, a + t]` factors through the left Dyson series of the
-translated path `s ↦ p (a + s)`: `Γ (a + t) = Γₐ t * Γ a`. -/
+/-- The left Dyson series over $`[0, a + t]` factors through the left Dyson series of the
+translated path $`s \mapsto p (a + s)`: $`\Gamma(a + t) = \Gamma_a(t) \cdot \Gamma(a)`. -/
 theorem dysonSeriesLeft_add (hp : Continuous p) (a t : ℝ) :
     dysonSeriesLeft p (a + t) = dysonSeriesLeft (fun s => p (a + s)) t * dysonSeriesLeft p a := by
   simpa using eq_dysonSeriesLeft_mul (p := fun s => p (a + s)) (hp.comp (continuous_const_add a))
@@ -462,16 +485,16 @@ theorem dysonSeriesLeft_add (hp : Continuous p) (a t : ℝ) :
     (fun t => (hasDerivAt_dysonSeriesLeft hp (a + t)).comp_const_add a t) t
 
 /-- For a periodic path, the left Dyson series over a translated period factors through the
-left Dyson series over one period: `Γ (t + d) = Γ t * Γ d`. -/
+left Dyson series over one period: $`\Gamma(t + d) = \Gamma(t) \cdot \Gamma(d)`. -/
 theorem dysonSeriesLeft_add_of_periodic (hp : Continuous p) {d : ℝ}
     (hper : Function.Periodic p d) (t : ℝ) :
     dysonSeriesLeft p (t + d) = dysonSeriesLeft p t * dysonSeriesLeft p d := by
   rw [add_comm, dysonSeriesLeft_add hp]
   simp_rw [add_comm d, hper.funext]
 
-/-- For a periodic path, the left Dyson series over `n` periods is the `n`-th power of the left
-Dyson series over one period: `Γ (n d) = Γ d ^ n`. For a propagator this says that the return
-map of the `n`-fold iterated loop is the `n`-th power of the return map. -/
+/-- For a periodic path, the left Dyson series over {lean}`n` periods is the {lean}`n`-th power of
+the left Dyson series over one period: $`\Gamma(n d) = \Gamma(d)^n`. For a propagator this says that
+the return map of the {lean}`n`-fold iterated loop is the {lean}`n`-th power of the return map. -/
 theorem dysonSeriesLeft_natCast_mul_of_periodic (hp : Continuous p) {d : ℝ}
     (hper : Function.Periodic p d) (n : ℕ) :
     dysonSeriesLeft p (n * d) = dysonSeriesLeft p d ^ n := by
@@ -480,8 +503,8 @@ theorem dysonSeriesLeft_natCast_mul_of_periodic (hp : Continuous p) {d : ℝ}
   | succ n ih => rw [Nat.cast_succ, add_one_mul, dysonSeriesLeft_add_of_periodic hp hper, ih,
       pow_succ]
 
-/-- The Dyson series of `-p` is a left inverse of the left Dyson series of `p`:
-`dysonSeries (-p) t * dysonSeriesLeft p t = 1`. -/
+/-- The Dyson series of $`-p` is a left inverse of the left Dyson series of {lean}`p`:
+{lean}`dysonSeries (-p) t * dysonSeriesLeft p t = 1`. -/
 theorem dysonSeries_neg_mul_dysonSeriesLeft (hp : Continuous p) (t : ℝ) :
     dysonSeries (-p) t * dysonSeriesLeft p t = 1 := by
   -- The product has derivative `Φ (-p) Ψ + Φ p Ψ = 0`.
@@ -492,8 +515,8 @@ theorem dysonSeries_neg_mul_dysonSeriesLeft (hp : Continuous p) (t : ℝ) :
     fun s => (hd s).deriv
   exact (hconst t 0).trans (by simp)
 
-/-- The Dyson series of `-p` is a right inverse of the left Dyson series of `p`:
-`dysonSeriesLeft p t * dysonSeries (-p) t = 1`. -/
+/-- The Dyson series of $`-p` is a right inverse of the left Dyson series of {lean}`p`:
+{lean}`dysonSeriesLeft p t * dysonSeries (-p) t = 1`. -/
 theorem dysonSeriesLeft_mul_dysonSeries_neg (hp : Continuous p) (t : ℝ) :
     dysonSeriesLeft p t * dysonSeries (-p) t = 1 := by
   -- The product solves `X' = p X - X p`, as does the constant `1`.
@@ -511,13 +534,13 @@ theorem dysonSeriesLeft_mul_dysonSeries_neg (hp : Continuous p) (t : ℝ) :
   exact congrFun h t
 
 /-- The left Dyson series of a continuous path takes invertible values, with inverse the Dyson
-series of `-p`. -/
+series of $`-p`. -/
 theorem isUnit_dysonSeriesLeft (hp : Continuous p) (t : ℝ) : IsUnit (dysonSeriesLeft p t) :=
   ⟨⟨_, _, dysonSeriesLeft_mul_dysonSeries_neg hp t, dysonSeries_neg_mul_dysonSeriesLeft hp t⟩,
     rfl⟩
 
-/-- **A continuous path is determined by its left Dyson series**, since `Γ' t = p t * Γ t` and
-`Γ t` is invertible. -/
+/-- *A continuous path is determined by its left Dyson series*, since
+$`\Gamma'(t) = p(t) \cdot \Gamma(t)` and $`\Gamma t` is invertible. -/
 theorem dysonSeriesLeft_inj {q : ℝ → B} (hp : Continuous p) (hq : Continuous q) :
     dysonSeriesLeft p = dysonSeriesLeft q ↔ p = q := by
   refine ⟨fun h ↦ funext fun t ↦ ?_, fun h ↦ h ▸ rfl⟩
@@ -525,27 +548,28 @@ theorem dysonSeriesLeft_inj {q : ℝ → B} (hp : Continuous p) (hq : Continuous
   rw [h] at hd
   exact (isUnit_dysonSeriesLeft hq t).mul_left_inj.1 (hd.unique (hasDerivAt_dysonSeriesLeft hq t))
 
-/-- The left Dyson series of the translated path `s ↦ p (a + s)` is `Γ (a + t) * Γ(a)⁻¹`, where
-the inverse `Γ(a)⁻¹` is the Dyson series of `-p` at time `a`. -/
+/-- The left Dyson series of the translated path $`s \mapsto p (a + s)` is
+$`\Gamma(a + t) \cdot \Gamma(a)^{-1}`, where the inverse $`\Gamma(a)^{-1}` is the Dyson series of
+$`-p` at time {lean}`a`. -/
 theorem dysonSeriesLeft_comp_const_add (hp : Continuous p) (a t : ℝ) :
     dysonSeriesLeft (fun s => p (a + s)) t = dysonSeriesLeft p (a + t) * dysonSeries (-p) a := by
   rw [dysonSeriesLeft_add hp, mul_assoc, dysonSeriesLeft_mul_dysonSeries_neg hp, mul_one]
 
-/-- **The return map of a translated periodic path.** For a path of period `d`, the left Dyson
-series over one period of the translated path `s ↦ p (a + s)` is conjugate to that of `p`:
-`Γₐ d = Γ a * Γ d * Γ(a)⁻¹`, where the inverse `Γ(a)⁻¹` is the Dyson series of `-p` at time `a`.
-For the propagator along a periodic orbit, this says that the return maps read from different time
-origins are conjugate. -/
+/-- *The return map of a translated periodic path.* For a path of period {lean}`d`, the left Dyson
+series over one period of the translated path $`s \mapsto p (a + s)` is conjugate to that of
+{lean}`p`: $`\Gamma_a(d) = \Gamma(a) \cdot \Gamma(d) \cdot \Gamma(a)^{-1}`, where the inverse
+$`\Gamma(a)^{-1}` is the Dyson series of $`-p` at time {lean}`a`. For the propagator along a
+periodic orbit, this says that the return maps read from different time origins are conjugate. -/
 theorem dysonSeriesLeft_comp_const_add_of_periodic (hp : Continuous p) {d : ℝ}
     (hper : Function.Periodic p d) (a : ℝ) :
     dysonSeriesLeft (fun s => p (a + s)) d =
       dysonSeriesLeft p a * (dysonSeriesLeft p d * dysonSeries (-p) a) := by
   rw [dysonSeriesLeft_comp_const_add hp, dysonSeriesLeft_add_of_periodic hp hper, mul_assoc]
 
-/-- **The left Dyson series of the reflected path.** The left Dyson series of the reflected path
-`s ↦ -p (-s)` is the left Dyson series of `p` run backwards: `Γ∨ t = Γ (-t)`. For a propagator,
-this says that the linear equation of the reflected coefficients is solved by running the original
-solutions backwards in time. -/
+/-- *The left Dyson series of the reflected path.* The left Dyson series of the reflected path
+$`s \mapsto -p (-s)` is the left Dyson series of {lean}`p` run backwards:
+$`\Gamma\lor t = \Gamma (-t)`. For a propagator, this says that the linear equation of the reflected
+coefficients is solved by running the original solutions backwards in time. -/
 theorem dysonSeriesLeft_neg_comp_neg (hp : Continuous p) (t : ℝ) :
     dysonSeriesLeft (fun s => -p (-s)) t = dysonSeriesLeft p (-t) := by
   have h := eq_dysonSeriesLeft_mul (p := fun s => -p (-s)) (hp.comp continuous_neg).neg
@@ -555,11 +579,12 @@ theorem dysonSeriesLeft_neg_comp_neg (hp : Continuous p) (t : ℝ) :
   rw [neg_zero, dysonSeriesLeft_zero, mul_one] at h
   exact h.symm
 
-/-- **The reflected left Dyson series of a periodic path.** For a path of period `d`, the left
-Dyson series `Γ∨` of the reflected path `s ↦ -p (-s)` satisfies `Γ∨ t * Γ d = Γ (d - t)`. For the
-propagator `Ψ` of a linearized Hamiltonian flow along a one-periodic orbit, `Γ∨` is the propagator
-along the reflected orbit, and this is the relation `Ψ∨(t) Ψ(1) = Ψ(1 - t)` behind the reflection
-identity of the Conley–Zehnder index. -/
+/-- *The reflected left Dyson series of a periodic path.* For a path of period {lean}`d`, the left
+Dyson series $`\Gamma\lor` of the reflected path $`s \mapsto -p (-s)` satisfies
+$`\Gamma\lor t \cdot \Gamma(d) = \Gamma(d - t)`. For the propagator $`\Psi` of a linearized
+Hamiltonian flow along a one-periodic orbit, $`\Gamma\lor` is the propagator along the reflected
+orbit, and this is the relation $`\Psi\lor(t) \Psi(1) = \Psi(1 - t)` behind the reflection identity
+of the Conley–Zehnder index. -/
 theorem dysonSeriesLeft_neg_comp_neg_mul_of_periodic (hp : Continuous p) {d : ℝ}
     (hper : Function.Periodic p d) (t : ℝ) :
     dysonSeriesLeft (fun s => -p (-s)) t * dysonSeriesLeft p d = dysonSeriesLeft p (d - t) := by
@@ -569,8 +594,8 @@ section Star
 
 variable [StarRing B] [ContinuousStar B]
 
-/-- The adjoint of the left Dyson series of `p` is the Dyson series of the adjoint path
-`s ↦ star (p s)`. -/
+/-- The adjoint of the left Dyson series of {lean}`p` is the Dyson series of the adjoint path
+$`s \mapsto \operatorname{star}(p(s))`. -/
 theorem star_dysonSeriesLeft (hp : Continuous p) (t : ℝ) :
     star (dysonSeriesLeft p t) = dysonSeries (fun s => star (p s)) t := by
   -- Continuity of `star` makes it commute with real scalars.
@@ -587,8 +612,9 @@ theorem dysonSeriesLeft_mem_unitary (hp : Continuous p) (hskew : ∀ t, star (p 
   rw [Unitary.mem_iff, star_dysonSeriesLeft hp, show (fun s => star (p s)) = -p from funext hskew]
   exact ⟨dysonSeries_neg_mul_dysonSeriesLeft hp t, dysonSeriesLeft_mul_dysonSeries_neg hp t⟩
 
-/-- **Comparison of unitary propagators.** In a C⋆-ring, the left Dyson series of two continuous
-skew-adjoint paths `p` and `q` differ at time `t` by at most `|∫₀ᵗ ‖p - q‖|`. -/
+/-- *Comparison of unitary propagators.* In a C⋆-ring, the left Dyson series of two continuous
+skew-adjoint paths {lean}`p` and {lean}`q` differ at time {lean}`t` by at most
+$`\left|\int_0^t \|p - q\|\right|`. -/
 theorem norm_dysonSeriesLeft_sub_le [CStarRing B] {q : ℝ → B} (hp : Continuous p)
     (hq : Continuous q) (hpskew : ∀ t, star (p t) = -p t) (hqskew : ∀ t, star (q t) = -q t)
     (t : ℝ) :
@@ -621,8 +647,8 @@ theorem norm_dysonSeriesLeft_sub_le [CStarRing B] {q : ℝ → B} (hp : Continuo
 
 end Star
 
-/-- An element commuting with every value of a continuous path `p` commutes with its left Dyson
-series. This is `TauCeti.commute_dysonSeries` in the opposite algebra. -/
+/-- An element commuting with every value of a continuous path {lean}`p` commutes with its left
+Dyson series. This is {name}`TauCeti.commute_dysonSeries` in the opposite algebra. -/
 theorem commute_dysonSeriesLeft (hp : Continuous p) {a : B} (ha : ∀ s, Commute a (p s))
     (t : ℝ) : Commute a (dysonSeriesLeft p t) := by
   have h := commute_dysonSeries (p := fun s => MulOpposite.op (p s))
@@ -630,7 +656,7 @@ theorem commute_dysonSeriesLeft (hp : Continuous p) {a : B} (ha : ∀ s, Commute
   rw [← op_dysonSeriesLeft] at h
   exact h.unop
 
-/-- The left Dyson series of a `Cⁿ` path is `Cⁿ⁺¹`, for `n` finite or infinite. -/
+/-- The left Dyson series of a $`C^n` path is $`C^{n+1}`, for {lean}`n` finite or infinite. -/
 theorem contDiff_dysonSeriesLeft {n : ℕ∞} (hp : ContDiff ℝ n p) :
     ContDiff ℝ (n + 1) (dysonSeriesLeft p) := by
   have hderiv : deriv (dysonSeriesLeft p) = fun t => p t * dysonSeriesLeft p t :=
@@ -656,11 +682,11 @@ theorem contDiff_dysonSeriesLeft {n : ℕ∞} (hp : ContDiff ℝ n p) :
     simpa using h
   | coe k => exact_mod_cast hfin k (by exact_mod_cast hp)
 
-/-- **Rotating the left equation by a path of complex structures.** Let `J` be a differentiable
-path with `J t * J t = -1` and derivative `D`, and let `p` be continuous. Then the left Dyson
-series of the rotated path `J D - J p J` is `-J(t) Γ(t) J(0)` for the left Dyson series `Γ` of
-`p`: left multiplication by `J` carries solutions of `ξ' = p ξ` to solutions of the rotated
-equation. -/
+/-- *Rotating the left equation by a path of complex structures.* Let {lean}`J` be a differentiable
+path with {lean}`J t * J t = -1` and derivative {lean}`D`, and let {lean}`p` be continuous. Then the
+left Dyson series of the rotated path $`J D - J p J` is $`-J(t) \Gamma(t) J(0)` for the left Dyson
+series $`\Gamma` of {lean}`p`: left multiplication by {lean}`J` carries solutions of $`\xi' = p \xi`
+to solutions of the rotated equation. -/
 theorem dysonSeriesLeft_mul_sub_mul_mul_eq {J D : ℝ → B} (hJ : ∀ t, HasDerivAt J (D t) t)
     (hJJ : ∀ t, J t * J t = -1) (hD : Continuous D) (hp : Continuous p) (t : ℝ) :
     dysonSeriesLeft (fun t ↦ J t * D t - J t * p t * J t) t =
@@ -712,23 +738,24 @@ theorem exists_isInvertible_hasDerivAt_clm_Icc {a b t₀ : ℝ}
       (dysonSeriesLeft_mul_dysonSeries_neg hB (t - t₀))
       (dysonSeries_neg_mul_dysonSeriesLeft hB (t - t₀))
 
-/-- **The propagator of a time-dependent linear equation.** Every solution of `w' t = M t (w t)`
-for a continuous path `M` of bounded operators is `w t = dysonSeriesLeft M t (w 0)`. -/
+/-- *The propagator of a time-dependent linear equation.* Every solution of $`w'(t) = M(t)(w(t))`
+for a continuous path {lean}`M` of bounded operators is {lean}`w t = dysonSeriesLeft M t (w 0)`. -/
 theorem eq_dysonSeriesLeft_apply {M : ℝ → X →L[ℝ] X} (hM : Continuous M) {w : ℝ → X}
     (hw : ∀ t, HasDerivAt w (M t (w t)) t) (t : ℝ) : w t = dysonSeriesLeft M t (w 0) := by
   refine congrFun (hM.eq_of_hasDerivAt_clm_apply hw (w := fun t => dysonSeriesLeft M t (w 0))
     (fun t => ?_) (t₀ := 0) (by simp)) t
   simpa using (hasDerivAt_dysonSeriesLeft hM t).clm_apply (hasDerivAt_const t (w 0))
 
-/-- The propagator applied to a fixed vector solves `w' t = M t (w t)`. -/
+/-- The propagator applied to a fixed vector solves $`w'(t) = M(t)(w(t))`. -/
 theorem hasDerivAt_dysonSeriesLeft_apply {M : ℝ → X →L[ℝ] X} (hM : Continuous M) (x : X)
     (t : ℝ) :
     HasDerivAt (fun t => dysonSeriesLeft M t x) (M t (dysonSeriesLeft M t x)) t := by
   simpa using (hasDerivAt_dysonSeriesLeft hM t).clm_apply (hasDerivAt_const t x)
 
-/-- **The return twist of the propagator.** For a continuous path `M` of period `d`, if `x` lies
-in the `ε`-eigenspace of `Ψ(d) ^ n`, where `Ψ = dysonSeriesLeft M`, then the solution
-`t ↦ Ψ t x` of `w' t = M t (w t)` satisfies `Ψ (t + n d) x = ε • Ψ t x`. -/
+/-- *The return twist of the propagator.* For a continuous path {lean}`M` of period {lean}`d`, if
+{lean}`x` lies in the {lean}`ε`-eigenspace of $`\Psi(d)^n`, where
+$`\Psi = \operatorname{dysonSeriesLeft}(M)`, then the solution $`t \mapsto \Psi t x` of
+$`w'(t) = M(t)(w(t))` satisfies $`\Psi(t + n d)(x) = \varepsilon \cdot \Psi(t)(x)`. -/
 theorem dysonSeriesLeft_add_natCast_mul_apply_of_eq_smul {M : ℝ → X →L[ℝ] X} (hM : Continuous M)
     {d : ℝ} (hper : Function.Periodic M d) {n : ℕ} {ε : ℝ} {x : X}
     (hx : (dysonSeriesLeft M d ^ n) x = ε • x) (t : ℝ) :
@@ -736,8 +763,9 @@ theorem dysonSeriesLeft_add_natCast_mul_apply_of_eq_smul {M : ℝ → X →L[ℝ
   rw [dysonSeriesLeft_add_of_periodic hM (hper.nat_mul n),
     dysonSeriesLeft_natCast_mul_of_periodic hM hper, mul_apply_eq_comp, hx, map_smul]
 
-/-- For a continuous path `M` of period `d`, the solution `t ↦ dysonSeriesLeft M t x` of
-`w' t = M t (w t)` has period `d` exactly when `x` is fixed by the propagator over one period. -/
+/-- For a continuous path {lean}`M` of period {lean}`d`, the solution
+{lean}`fun t => dysonSeriesLeft M t x` of $`w'(t) = M(t)(w(t))` has period {lean}`d` exactly when
+{lean}`x` is fixed by the propagator over one period. -/
 theorem periodic_dysonSeriesLeft_apply_iff {M : ℝ → X →L[ℝ] X} (hM : Continuous M) {d : ℝ}
     (hper : Function.Periodic M d) (x : X) :
     Function.Periodic (fun t => dysonSeriesLeft M t x) d ↔ dysonSeriesLeft M d x = x := by
@@ -745,26 +773,29 @@ theorem periodic_dysonSeriesLeft_apply_iff {M : ℝ → X →L[ℝ] X} (hM : Con
   simpa using dysonSeriesLeft_add_natCast_mul_apply_of_eq_smul hM hper (n := 1) (ε := 1)
     (by simpa using h) t
 
-/-- The inverse propagator undoes the propagator: `Γ(t)⁻¹ (Γ t x) = x`, where
-`Γ = dysonSeriesLeft M` and `Γ(t)⁻¹ = dysonSeries (-M) t`. -/
+/-- The inverse propagator undoes the propagator: $`\Gamma(t)^{-1} (\Gamma t x) = x`, where
+$`\Gamma = \operatorname{dysonSeriesLeft}(M)` and
+$`\Gamma(t)^{-1} = \operatorname{dysonSeries}(-M, t)`. -/
 @[simp]
 theorem dysonSeries_neg_apply_dysonSeriesLeft_apply {M : ℝ → X →L[ℝ] X} (hM : Continuous M)
     (t : ℝ) (x : X) : dysonSeries (-M) t (dysonSeriesLeft M t x) = x := by
   rw [← mul_apply_eq_comp, dysonSeries_neg_mul_dysonSeriesLeft hM, one_apply_eq_self]
 
-/-- The propagator undoes the inverse propagator: `Γ t (Γ(t)⁻¹ x) = x`, where
-`Γ = dysonSeriesLeft M` and `Γ(t)⁻¹ = dysonSeries (-M) t`. -/
+/-- The propagator undoes the inverse propagator: $`\Gamma t (\Gamma(t)^{-1} x) = x`, where
+$`\Gamma = \operatorname{dysonSeriesLeft}(M)` and
+$`\Gamma(t)^{-1} = \operatorname{dysonSeries}(-M, t)`. -/
 @[simp]
 theorem dysonSeriesLeft_apply_dysonSeries_neg_apply {M : ℝ → X →L[ℝ] X} (hM : Continuous M)
     (t : ℝ) (x : X) : dysonSeriesLeft M t (dysonSeries (-M) t x) = x := by
   rw [← mul_apply_eq_comp, dysonSeriesLeft_mul_dysonSeries_neg hM, one_apply_eq_self]
 
-/-- **Fixed vectors of the return map of a translated periodic path.** For a continuous path `M`
-of period `d`, a vector `w` is fixed by the return map `Γₐ d` of the translated path
-`s ↦ M (a + s)` exactly when `Γ(a)⁻¹ w` is fixed by the return map `Γ d` of `M`, where
-`Γ = dysonSeriesLeft M` and `Γ(a)⁻¹ = dysonSeries (-M) a`. This is the conjugation
-`Γₐ d = Γ a * Γ d * Γ(a)⁻¹` (`TauCeti.dysonSeriesLeft_comp_const_add_of_periodic`) read on fixed
-vectors. -/
+/-- *Fixed vectors of the return map of a translated periodic path.* For a continuous path {lean}`M`
+of period {lean}`d`, a vector {lean}`w` is fixed by the return map $`\Gamma_a d` of the translated
+path $`s \mapsto M (a + s)` exactly when $`\Gamma(a)^{-1} w` is fixed by the return map $`\Gamma d`
+of {lean}`M`, where $`\Gamma = \operatorname{dysonSeriesLeft}(M)` and
+$`\Gamma(a)^{-1} = \operatorname{dysonSeries}(-M, a)`. This is the conjugation
+$`\Gamma_a(d) = \Gamma(a) \cdot \Gamma(d) \cdot \Gamma(a)^{-1}`
+({name}`TauCeti.dysonSeriesLeft_comp_const_add_of_periodic`) read on fixed vectors. -/
 theorem dysonSeriesLeft_comp_const_add_apply_eq_self_iff_of_periodic {M : ℝ → X →L[ℝ] X}
     (hM : Continuous M) {d : ℝ} (hper : Function.Periodic M d) (a : ℝ) (w : X) :
     dysonSeriesLeft (fun s => M (a + s)) d w = w ↔
@@ -773,9 +804,9 @@ theorem dysonSeriesLeft_comp_const_add_apply_eq_self_iff_of_periodic {M : ℝ �
   refine ⟨fun h ↦ ?_, fun h ↦ by rw [h, dysonSeriesLeft_apply_dysonSeries_neg_apply hM]⟩
   rw [← dysonSeries_neg_apply_dysonSeriesLeft_apply hM a (dysonSeriesLeft M d _), h]
 
-/-- **The propagator of a skew path preserves the bilinear form.** If `M` is a continuous path of
-bounded operators with `B (M r u) w + B u (M r w) = 0`, then the propagator of
-`w' t = M t (w t)` preserves `B`. -/
+/-- *The propagator of a skew path preserves the bilinear form.* If {lean}`M` is a continuous path
+of bounded operators with {lean}`∀ r u w, B (M r u) w + B u (M r w) = 0`, then the propagator of
+$`w'(t) = M(t)(w(t))` preserves {lean}`B`. -/
 theorem apply_dysonSeriesLeft_apply_dysonSeriesLeft {M : ℝ → X →L[ℝ] X} (hM : Continuous M)
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (B : X →L[ℝ] X →L[ℝ] W)
     (hskew : ∀ r u w, B (M r u) w + B u (M r w) = 0) (t : ℝ) (u w : X) :
@@ -787,10 +818,12 @@ theorem apply_dysonSeriesLeft_apply_dysonSeriesLeft {M : ℝ → X →L[ℝ] X} 
     (fun r => (hd r).deriv) t 0
   simpa [dysonSeriesLeft_zero] using hc
 
-/-- **The inverse propagator is the adjoint for a preserved form.** If the continuous path `M` of
-bounded operators is skew for a bilinear map `B`, so that the propagator `Ψ = dysonSeriesLeft M`
-preserves `B` (`TauCeti.apply_dysonSeriesLeft_apply_dysonSeriesLeft`), then its inverse
-`Ψ(t)⁻¹ = dysonSeries (-M) t` satisfies `B u (Ψ(t)⁻¹ w) = B (Ψ(t) u) w`. -/
+/-- *The inverse propagator is the adjoint for a preserved form.* If the continuous path {lean}`M`
+of bounded operators is skew for a bilinear map {lean}`B`, so that the propagator
+$`\Psi = \operatorname{dysonSeriesLeft}(M)` preserves {lean}`B`
+({name}`TauCeti.apply_dysonSeriesLeft_apply_dysonSeriesLeft`), then its inverse
+$`\Psi(t)^{-1} = \operatorname{dysonSeries}(-M, t)` satisfies
+$`B u (\Psi(t)^{-1} w) = B (\Psi(t) u) w`. -/
 theorem apply_dysonSeries_neg_apply {M : ℝ → X →L[ℝ] X} (hM : Continuous M)
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (B : X →L[ℝ] X →L[ℝ] W)
     (hskew : ∀ r u w, B (M r u) w + B u (M r w) = 0) (t : ℝ) (u w : X) :
@@ -798,9 +831,10 @@ theorem apply_dysonSeries_neg_apply {M : ℝ → X →L[ℝ] X} (hM : Continuous
   rw [← apply_dysonSeriesLeft_apply_dysonSeriesLeft hM B hskew t u, ← mul_apply_eq_comp,
     dysonSeriesLeft_mul_dysonSeries_neg hM, one_apply_eq_self]
 
-/-- **Variation of constants.** For continuous `M` and `f`, the map
-`w t = Ψ t (x + ∫₀ᵗ Ψ(s)⁻¹ (f s) ds)`, where `Ψ = dysonSeriesLeft M` and
-`Ψ(s)⁻¹ = dysonSeries (-M) s`, solves the inhomogeneous equation `w' t = M t (w t) + f t`. -/
+/-- *Variation of constants.* For continuous {lean}`M` and {lean}`f`, the map
+$`w(t) = \Psi(t)\left(x + \int_0^t \Psi(s)^{-1}(f(s))\,ds\right)`, where
+$`\Psi = \operatorname{dysonSeriesLeft}(M)` and $`\Psi(s)^{-1} = \operatorname{dysonSeries}(-M, s)`,
+solves the inhomogeneous equation $`w'(t) = M(t)(w(t)) + f(t)`. -/
 theorem hasDerivAt_dysonSeriesLeft_apply_add_integral {M : ℝ → X →L[ℝ] X} (hM : Continuous M)
     {f : ℝ → X} (hf : Continuous f) (x : X) (t : ℝ) :
     HasDerivAt (fun t => dysonSeriesLeft M t (x + ∫ s in 0..t, dysonSeries (-M) s (f s)))
@@ -813,9 +847,10 @@ theorem hasDerivAt_dysonSeriesLeft_apply_add_integral {M : ℝ → X →L[ℝ] X
   rw [← mul_apply_eq_comp, dysonSeriesLeft_mul_dysonSeries_neg hM, one_apply_eq_self,
     mul_apply_eq_comp]
 
-/-- **Variation of constants.** Every solution of `w' t = M t (w t) + f t`, for continuous `M`
-and `f`, is `w t = Ψ t (w 0 + ∫₀ᵗ Ψ(s)⁻¹ (f s) ds)`, where `Ψ = dysonSeriesLeft M` and
-`Ψ(s)⁻¹ = dysonSeries (-M) s`. -/
+/-- *Variation of constants.* Every solution of $`w'(t) = M(t)(w(t)) + f(t)`, for continuous
+{lean}`M` and {lean}`f`, is $`w(t) = \Psi(t)\left(w(0) + \int_0^t \Psi(s)^{-1}(f(s))\,ds\right)`,
+where $`\Psi = \operatorname{dysonSeriesLeft}(M)` and
+$`\Psi(s)^{-1} = \operatorname{dysonSeries}(-M, s)`. -/
 theorem eq_dysonSeriesLeft_apply_add_integral {M : ℝ → X →L[ℝ] X} (hM : Continuous M)
     {f : ℝ → X} (hf : Continuous f) {w : ℝ → X} (hw : ∀ t, HasDerivAt w (M t (w t) + f t) t)
     (t : ℝ) : w t = dysonSeriesLeft M t (w 0 + ∫ s in 0..t, dysonSeries (-M) s (f s)) := by
@@ -829,19 +864,21 @@ theorem eq_dysonSeriesLeft_apply_add_integral {M : ℝ → X →L[ℝ] X} (hM : 
     one_apply_eq_self, sub_self, map_zero] at h0
   exact sub_eq_zero.1 h0
 
-/-- A solution of `w' = M w + f` satisfies `w d = Ψ(d) (w 0) + Ψ(d) (∫₀ᵈ Ψ(s)⁻¹ (f s) ds)`, where
-`Ψ = dysonSeriesLeft M`: variation of constants (`TauCeti.eq_dysonSeriesLeft_apply_add_integral`)
-with the propagator distributed over the sum. -/
+/-- A solution of $`w' = M w + f` satisfies
+$`w(d) = \Psi(d)(w(0)) + \Psi(d)\left(\int_0^d \Psi(s)^{-1}(f(s))\,ds\right)`, where
+$`\Psi = \operatorname{dysonSeriesLeft}(M)`: variation of constants
+({name}`TauCeti.eq_dysonSeriesLeft_apply_add_integral`) with the propagator distributed over the
+sum. -/
 theorem apply_eq_dysonSeriesLeft_apply_add {M : ℝ → X →L[ℝ] X} (hM : Continuous M) {f : ℝ → X}
     (hf : Continuous f) {w : ℝ → X} (hw : ∀ t, HasDerivAt w (M t (w t) + f t) t) (d : ℝ) :
     w d = dysonSeriesLeft M d (w 0) +
       dysonSeriesLeft M d (∫ s in 0..d, dysonSeries (-M) s (f s)) := by
   rw [eq_dysonSeriesLeft_apply_add_integral hM hf hw d, map_add]
 
-/-- **The rotated return map.** For a loop `J` of complex structures, `J t * J t = -1` and
-`J 1 = J 0`, the return map of the rotated equation `ξ' = (J D - J M J) ξ` of
-`dysonSeriesLeft_mul_sub_mul_mul_eq` is conjugate by `J 0` to that of `ξ' = M ξ`, so `1` minus
-either has the same determinant. -/
+/-- *The rotated return map.* For a loop {lean}`J` of complex structures, $`J(t) \cdot J(t) = -1`
+and {lean}`J 1 = J 0`, the return map of the rotated equation $`\xi' = (J D - J M J) \xi` of
+{name}`dysonSeriesLeft_mul_sub_mul_mul_eq` is conjugate by {lean}`J 0` to that of $`\xi' = M \xi`,
+so $`1` minus either has the same determinant. -/
 theorem det_one_sub_dysonSeriesLeft_mul_sub_mul_mul {J D M : ℝ → X →L[ℝ] X}
     (hJ : ∀ t, HasDerivAt J (D t) t) (hJJ : ∀ t, J t * J t = -1) (hD : Continuous D)
     (hM : Continuous M) (hJ1 : J 1 = J 0) :
@@ -861,9 +898,10 @@ theorem det_one_sub_dysonSeriesLeft_mul_sub_mul_mul {J D M : ℝ → X →L[ℝ]
   rw [h, ContinuousLinearMap.toLinearMap_mul, ContinuousLinearMap.toLinearMap_mul, map_mul, map_mul,
     mul_right_comm, ← map_mul, hj, map_one, one_mul]
 
-/-- **The deviation from the homogeneous solution.** For `d ≥ 0` there is a constant `C ≥ 0`
-such that every solution of `w' = M w + f` with `f` continuous stays within `C ∫₀ᵈ ‖f‖` of the
-solution `t ↦ Ψ(t) (w 0)` of `w' = M w` on `[0, d]`, where `Ψ = dysonSeriesLeft M`. -/
+/-- *The deviation from the homogeneous solution.* For $`d \ge 0` there is a constant $`C \ge 0`
+such that every solution of $`w' = M w + f` with $`f` continuous stays within $`C \int_0^d \|f\|` of
+the solution $`t \mapsto \Psi(t) (w 0)` of $`w' = M w` on $`[0, d]`, where
+$`\Psi = \operatorname{dysonSeriesLeft}(M)`. -/
 theorem exists_forall_norm_sub_dysonSeriesLeft_apply_le_mul_integral_norm {M : ℝ → X →L[ℝ] X}
     (hM : Continuous M) (d : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃w f : ℝ → X⦄, Continuous f → (∀ t, HasDerivAt w (M t (w t) + f t) t) →
@@ -887,9 +925,9 @@ theorem exists_forall_norm_sub_dysonSeriesLeft_apply_le_mul_integral_norm {M : �
         le_rfl ht.1 ht.2 (Filter.Eventually.of_forall fun _ ↦ norm_nonneg _)
         (hf.norm.intervalIntegrable _ _)) (mul_nonneg hA0 hB0)
 
-/-- **A bound by the initial value and the forcing.** For `d ≥ 0` there is a constant `C ≥ 0`
-such that every solution of `w' = M w + f` with `f` continuous satisfies
-`‖w t‖ ≤ C (‖w 0‖ + ∫₀ᵈ ‖f‖)` on `[0, d]`. -/
+/-- *A bound by the initial value and the forcing.* For $`d \ge 0` there is a constant $`C \ge 0`
+such that every solution of $`w' = M w + f` with $`f` continuous satisfies
+$`\|w(t)\| \le C \left(\|w(0)\| + \int_0^d \|f\|\right)` on $`[0, d]`. -/
 theorem exists_forall_norm_le_mul_norm_add_integral_norm {M : ℝ → X →L[ℝ] X} (hM : Continuous M)
     (d : ℝ) :
     ∃ C, 0 ≤ C ∧ ∀ ⦃w f : ℝ → X⦄, Continuous f → (∀ t, HasDerivAt w (M t (w t) + f t) t) →
@@ -908,10 +946,11 @@ theorem exists_forall_norm_le_mul_norm_add_integral_norm {M : ℝ → X →L[ℝ
           ((hdev hf hw t ht).trans (by gcongr; exact le_max_right _ _))
     _ = max A C * (‖w 0‖ + ∫ s in 0..d, ‖f s‖) := by ring
 
-/-- **An a priori estimate from a bound on the initial value.** Let `Ψ = dysonSeriesLeft M`,
-`d ≥ 0` and `K ≥ 0`. There is a constant `C ≥ 0` such that every solution of `w' = M w + f`, with
-`f` continuous and `‖w 0‖ ≤ K ‖w d - Ψ(d) (w 0)‖`, satisfies `‖w t‖ ≤ C ∫₀ᵈ ‖f‖` on `[0, d]`.
-A boundary condition which determines `w 0` from the deviation `w d - Ψ(d) (w 0)` thus gives an
+/-- *An a priori estimate from a bound on the initial value.* Let
+$`\Psi = \operatorname{dysonSeriesLeft}(M)`, $`d \ge 0` and $`K \ge 0`. There is a constant
+$`C \ge 0` such that every solution of $`w' = M w + f`, with $`f` continuous and
+$`\|w 0\| \le K \|w d - \Psi(d) (w 0)\|`, satisfies $`\|w(t)\| \le C \int_0^d \|f\|` on $`[0, d]`. A
+boundary condition which determines $`w(0)` from the deviation $`w d - \Psi(d) (w 0)` thus gives an
 a priori estimate. -/
 theorem exists_forall_norm_le_mul_integral_norm_of_norm_le {M : ℝ → X →L[ℝ] X}
     (hM : Continuous M) {d : ℝ} (hd : 0 ≤ d) {K : ℝ} (hK : 0 ≤ K) :
@@ -942,17 +981,18 @@ theorem dysonSeriesLeft_apply_I_smul (hM : Continuous M) (hMI : ∀ s v, M s (I 
   ContinuousLinearMap.commute_I_smul_one_iff.1
     (commute_dysonSeriesLeft hM (ContinuousLinearMap.commute_I_smul_one_iff.2 <| hMI ·) t) v
 
-/-- The inverse `dysonSeries (-M)` of the propagator of a continuous path of complex-linear maps
-is complex linear. -/
+/-- The inverse {lean}`dysonSeries (-M)` of the propagator of a continuous path of complex-linear
+maps is complex linear. -/
 theorem dysonSeries_neg_apply_I_smul (hM : Continuous M) (hMI : ∀ s v, M s (I • v) = I • M s v)
     (t : ℝ) (v : E) : dysonSeries (-M) t (I • v) = I • dysonSeries (-M) t v :=
   ContinuousLinearMap.commute_I_smul_one_iff.1 (commute_dysonSeries hM.neg
     (fun s ↦ (ContinuousLinearMap.commute_I_smul_one_iff.2 (hMI s)).neg_right) t) v
 
-/-- **The propagator in a rotating frame.** Let `M` and `M'` be continuous paths of real-linear maps
-of a complex Banach space with `M'(t) (e^(θ t i) v) = e^(θ t i) (M(t) v + θ i v)`: `M'` is `M` read
-in the frame rotating by the phase `e^(θ t i)`. Then the propagator of `M'` is the propagator of `M`
-followed by the rotation: `Γ'(t) v = e^(θ t i) Γ(t) v`. -/
+/-- *The propagator in a rotating frame.* Let {lean}`M` and {lean}`M'` be continuous paths of
+real-linear maps of a complex Banach space with
+$`M'(t) (e^{\theta t i} v) = e^{\theta t i} (M(t) v + \theta i v)`: {lean}`M'` is {lean}`M` read in
+the frame rotating by the phase $`e^{\theta t i}`. Then the propagator of {lean}`M'` is the
+propagator of {lean}`M` followed by the rotation: $`\Gamma'(t) v = e^{\theta t i} \Gamma(t) v`. -/
 theorem dysonSeriesLeft_apply_of_rotate {M' : ℝ → E →L[ℝ] E} (hM : Continuous M)
     (hM' : Continuous M') {θ : ℝ}
     (hMM' : ∀ t v, M' t (Complex.exp (θ * t * I) • v) =
@@ -977,11 +1017,12 @@ section LinearizationError
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Volterra integral bound for a forced linear equation.** If a continuous curve `δ` on `[0, τ]`
-satisfies `δ t = δ 0 + ∫ s in 0..t, (M s (δ s) + r s)` for a continuous path of operators `M`
-with `‖M s‖ ≤ CD` and interval-integrable forcing residual `r` with `‖r s‖ ≤ R₀` on `[0, τ]`,
-then `w t = δ t - dysonSeriesLeft M t (δ 0)` satisfies
-`‖w t‖ ≤ R₀ * t + CD * ∫ s in 0..t, ‖w s‖` on `[0, τ]`. -/
+/-- *Volterra integral bound for a forced linear equation.* If a continuous curve {lean}`δ` on
+$`[0, \tau]` satisfies {lean}`δ t = δ 0 + ∫ s in 0..t, (M s (δ s) + r s)` for a continuous path of
+operators {lean}`M` with $`\|M(s)\| \le CD` and interval-integrable forcing residual {lean}`r` with
+$`\|r s\| \le R_0` on $`[0, \tau]`, then
+$`w(t) = \delta(t) - \operatorname{dysonSeriesLeft}(M, t, \delta(0))` satisfies
+$`\|w(t)\| \le R_0 \cdot t + CD \cdot \int_0^t \|w(s)\|\,ds` on $`[0, \tau]`. -/
 theorem norm_sub_dysonSeriesLeft_apply_le_add_mul_integral {M : ℝ → E →L[ℝ] E} {δ r : ℝ → E}
     {τ R₀ CD : ℝ} (hM : Continuous M) (hδ : ContinuousOn δ (Icc 0 τ))
     (hr : IntervalIntegrable r MeasureTheory.volume 0 τ) (hCD : ∀ s ∈ Icc 0 τ, ‖M s‖ ≤ CD)

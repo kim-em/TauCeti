@@ -20,88 +20,92 @@ import TauCeti.LinearAlgebra.Charpoly.CoprimeFactor
 import TauCeti.LinearAlgebra.Eigenspace.Minpoly
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Charpoly
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential dichotomy for hyperbolic linear operators
 
-Let `A` be a bounded operator on a finite-dimensional real normed space `E`, annihilated by a real
-polynomial `p` without complex roots on the imaginary axis. Taking for `p` the characteristic
-polynomial, the hypothesis says that `A` is *hyperbolic*: it has no eigenvalue on the imaginary
-axis. This file proves that the linear flow `t ↦ exp (t • A)` then has an exponential dichotomy:
-there are an idempotent `P` commuting with `A` and constants `K, α > 0` with
+Let $`A` be a bounded operator on a finite-dimensional real normed space $`E`, annihilated by a real
+polynomial $`p` without complex roots on the imaginary axis. Taking for $`p` the characteristic
+polynomial, the hypothesis says that $`A` is _hyperbolic_: it has no eigenvalue on the imaginary
+axis. This file proves that the linear flow $`t \mapsto \exp (t \cdot A)` then has an exponential
+dichotomy: there are an idempotent $`P` commuting with $`A` and constants $`K, \alpha > 0` with
 
-* `‖exp (t • A) (P v)‖ ≤ K * exp (-α t) * ‖v‖` for `t ≥ 0`, and
-* `‖exp (t • A) (v - P v)‖ ≤ K * exp (α t) * ‖v‖` for `t ≤ 0`
+* $`\|\exp(t \cdot A)(P v)\| \le K \exp(-\alpha t) \|v\|` for $`t \ge 0`, and
+* $`\|\exp(t \cdot A)(v - P v)\| \le K \exp(\alpha t) \|v\|` for $`t \le 0`
 
-(`ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_eq_zero`). These are the
-hypotheses of the Lyapunov–Perron construction of stable and unstable manifolds
-(`ContinuousLinearMap.lyapunovPerronIntegral`). For symmetric operators they are supplied by
-`TauCeti.Analysis.ODE.ExponentialDichotomy`, from an orthonormal eigenbasis; the operators here
-need not be symmetric or diagonalizable.
+({forward}`ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_eq_zero`). These are
+the hypotheses of the Lyapunov–Perron construction of stable and unstable manifolds
+({name (scope := "TauCeti.Analysis.ODE.LyapunovPerron.Basic")}`ContinuousLinearMap.lyapunovPerronIntegral`).
+For symmetric operators they are supplied by {module}`TauCeti.Analysis.ODE.ExponentialDichotomy`,
+from an orthonormal eigenbasis; the operators here need not be symmetric or diagonalizable.
 
-Over `ℝ`, hyperbolicity can also be stated without complex numbers: there are no `ω : ℝ` and
-vectors `v, w`, not both zero, with `A v = -ω • w` and `A w = ω • v`, since such a pair spans the
-real and imaginary parts of an eigenvector `v + i w` with eigenvalue `i ω`. This form of the
-hypothesis also gives an exponential dichotomy
-(`ContinuousLinearMap.exists_projection_exponential_bounds`), through the minimal polynomial
-(`Module.End.re_ne_zero_of_aeval_minpoly_eq_zero`). In particular an operator with a Lyapunov
-form has an exponential dichotomy
-(`ContinuousLinearMap.HasLyapunovForm.exists_projection_exponential_bounds`).
+Over $`\mathbb{R}`, hyperbolicity can also be stated without complex numbers: there are no
+$`\omega : \mathbb{R}` and vectors $`v, w`, not both zero, with $`A v = -\omega \cdot w` and
+$`A w = \omega \cdot v`, since such a pair spans the real and imaginary parts of an eigenvector
+$`v + i w` with eigenvalue $`i \omega`. This form of the hypothesis also gives an exponential
+dichotomy ({forward}`ContinuousLinearMap.exists_projection_exponential_bounds`), through the minimal
+polynomial ({forward}`Module.End.re_ne_zero_of_aeval_minpoly_eq_zero`). In particular an operator
+with a Lyapunov form has an exponential dichotomy
+({forward}`ContinuousLinearMap.HasLyapunovForm.exists_projection_exponential_bounds`).
 
-The projection `P` is a polynomial in `A`, the projection onto the stable subspace `ker pₛ(A)`
-along the unstable subspace `ker pᵤ(A)`, where `p = pₛ * pᵤ` is the factorization of
-`Polynomial.exists_isCoprime_mul_eq_of_re_ne_zero` into factors with roots in the left and in the
-right half-plane.
+The projection $`P` is a polynomial in $`A`, the projection onto the stable subspace $`\ker p_s(A)`
+along the unstable subspace $`\ker p_u(A)`, where $`p = p_s \cdot p_u` is the factorization of
+{name}`Polynomial.exists_isCoprime_mul_eq_of_re_ne_zero` into factors with roots in the left and in
+the right half-plane.
 
 ## The decay estimate
 
-The analytic input is `ContinuousLinearMap.exists_norm_exp_smul_le_of_aeval_eq_zero`: if
-`aeval B p = 0` for a polynomial `p` all of whose complex roots have negative real part, then
-`‖exp (t • B)‖ ≤ K * exp (-α t)` for `t ≥ 0`. It is first proved for operators `T` on a
-complex Banach space (`ContinuousLinearMap.exists_norm_exp_smul_le_of_aeval_eq_zero'`),
-and transferred to real operators through the isometric complexification
-`ContinuousLinearMap.complexify`. For the complex statement, the spectral values of `T` are
-roots of `p`, so they have negative real part, and the bound is the exponential decay of a stable
-element of a complex Banach algebra (`TauCeti.exists_norm_exp_smul_le_of_re_neg`), applied in the
-algebra of operators on the complete space.
+The analytic input is {forward}`ContinuousLinearMap.exists_norm_exp_smul_le_of_aeval_eq_zero`: if
+$`\operatorname{aeval}(B, p) = 0` for a polynomial $`p` all of whose complex roots have negative
+real part, then $`\|\exp(t \cdot B)\| \le K \exp(-\alpha t)` for $`t \ge 0`. It is first proved for
+operators $`T` on a complex Banach space
+({forward}`ContinuousLinearMap.exists_norm_exp_smul_le_of_aeval_eq_zero'`), and transferred to real
+operators through the isometric complexification {name}`ContinuousLinearMap.complexify`. For the
+complex statement, the spectral values of $`T` are roots of $`p`, so they have negative real part,
+and the bound is the exponential decay of a stable element of a complex Banach algebra
+({name}`TauCeti.exists_norm_exp_smul_le_of_re_neg`), applied in the algebra of operators on the
+complete space.
 
-For the dichotomy, the operator `B = A P - (1 - P)` agrees with `A` on the range of `P` and with
-`-1` on its kernel. It is annihilated by `pₛ(X) (X + 1)`, whose roots have negative real part, and
-`exp (t • B) P = exp (t • A) P`. The decay estimate for `B` is the forward bound; the backward
-bound is the forward bound for `-A`, the projection `1 - P` and the factor `pᵤ(-X)`. These bounds
-on the range and kernel of `P` are put in projection form by
-`ContinuousLinearMap.IsIdempotentElem.exists_projection_exponential_bounds`.
+For the dichotomy, the operator $`B = A P - (1 - P)` agrees with $`A` on the range of $`P` and with
+$`-1` on its kernel. It is annihilated by $`p_s(X) (X + 1)`, whose roots have negative real part,
+and $`\exp (t \cdot B) P = \exp (t \cdot A) P`. The decay estimate for $`B` is the forward bound;
+the backward bound is the forward bound for $`-A`, the projection $`1 - P` and the factor
+$`p_u(-X)`. These bounds on the range and kernel of $`P` are put in projection form by
+{name}`ContinuousLinearMap.IsIdempotentElem.exists_projection_exponential_bounds`.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_norm_exp_smul_le_of_aeval_eq_zero'` and
-  `ContinuousLinearMap.exists_norm_exp_smul_le_of_aeval_eq_zero`: exponential decay of
-  `exp (t • T)` for complex and for real operators annihilated by a polynomial with roots in the
-  open left half-plane.
-* `ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_mul_eq_zero`: the exponential
-  dichotomy along a factorization `pₛ * pᵤ` of an annihilating polynomial into factors with roots
-  in the left and in the right half-plane, with dichotomy projection onto `ker pₛ(A)` along
-  `ker pᵤ(A)`.
-* `ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_eq_zero`: the exponential
-  dichotomy for an operator annihilated by a polynomial without roots on the imaginary axis, and
-  `ContinuousLinearMap.exists_projection_exponential_bounds_of_charpoly` for the characteristic
-  polynomial.
-* `Module.End.re_ne_zero_of_aeval_minpoly_eq_zero`,
-  `Module.End.re_ne_zero_of_aeval_charpoly_eq_zero`: if no real pair `v, w`, not both zero,
-  rotates under `f`, then no complex root of the minimal or of the characteristic polynomial of
-  `f` is purely imaginary.
-* `ContinuousLinearMap.exists_projection_exponential_bounds`: the exponential dichotomy under that
-  real form of hyperbolicity, and
-  `ContinuousLinearMap.HasLyapunovForm.exists_projection_exponential_bounds` for an operator with a
-  Lyapunov form.
-* `ContinuousLinearMap.HasLyapunovForm.re_ne_zero_of_aeval_charpoly_eq_zero`: an operator with a
-  Lyapunov form has no purely imaginary eigenvalue.
+* {forward}`ContinuousLinearMap.exists_norm_exp_smul_le_of_aeval_eq_zero'` and
+  {forward}`ContinuousLinearMap.exists_norm_exp_smul_le_of_aeval_eq_zero`: exponential decay of
+  $`\exp (t \cdot T)` for complex and for real operators annihilated by a polynomial with roots in
+  the open left half-plane.
+* {forward}`ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_mul_eq_zero`: the
+  exponential dichotomy along a factorization $`p_s \cdot p_u` of an annihilating polynomial into
+  factors with roots in the left and in the right half-plane, with dichotomy projection onto
+  $`\ker p_s(A)` along $`\ker p_u(A)`.
+* {forward}`ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_eq_zero`: the
+  exponential dichotomy for an operator annihilated by a polynomial without roots on the imaginary
+  axis, and {forward}`ContinuousLinearMap.exists_projection_exponential_bounds_of_charpoly` for the
+  characteristic polynomial.
+* {forward}`Module.End.re_ne_zero_of_aeval_minpoly_eq_zero`,
+  {forward}`Module.End.re_ne_zero_of_aeval_charpoly_eq_zero`: if no real pair $`v, w`, not both
+  zero, rotates under $`f`, then no complex root of the minimal or of the characteristic polynomial
+  of $`f` is purely imaginary.
+* {forward}`ContinuousLinearMap.exists_projection_exponential_bounds`: the exponential dichotomy
+  under that real form of hyperbolicity, and
+  {forward}`ContinuousLinearMap.HasLyapunovForm.exists_projection_exponential_bounds` for an
+  operator with a Lyapunov form.
+* {forward}`ContinuousLinearMap.HasLyapunovForm.re_ne_zero_of_aeval_charpoly_eq_zero`: an operator
+  with a Lyapunov form has no purely imaginary eigenvalue.
 
 ## References
 
 * M. W. Hirsch, S. Smale and R. L. Devaney, *Differential Equations, Dynamical Systems, and an
   Introduction to Chaos*, 3rd ed., Academic Press, 2013, Chapter 4 (hyperbolic linear systems).
-* W. A. Coppel, *Dichotomies in Stability Theory*, Lecture Notes in Mathematics 629, Springer,
+* W. A. Coppel, _Dichotomies in Stability Theory_, Lecture Notes in Mathematics 629, Springer,
   1978, Chapter 1.
 -/
 
@@ -114,9 +118,9 @@ namespace Module.End
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [FiniteDimensional ℝ E]
 
-/-- **No root of the minimal polynomial of a hyperbolic operator is purely imaginary.** If there
-are no `ω` and `v, w`, not both zero, with `f v = -ω • w` and `f w = ω • v`, then every complex
-root of the minimal polynomial of `f` has nonzero real part. -/
+/-- *No root of the minimal polynomial of a hyperbolic operator is purely imaginary.* If there are
+no $`\omega` and $`v, w`, not both zero, with $`f v = -\omega \cdot w` and $`f w = \omega \cdot v`,
+then every complex root of the minimal polynomial of {lean}`f` has nonzero real part. -/
 theorem re_ne_zero_of_aeval_minpoly_eq_zero {f : End ℝ E}
     (hf : ∀ (ω : ℝ) (v w : E), f v = -ω • w → f w = ω • v → v = 0 ∧ w = 0) {z : ℂ}
     (hz : aeval z (minpoly ℝ f) = 0) : z.re ≠ 0 := by
@@ -146,10 +150,11 @@ theorem re_ne_zero_of_aeval_minpoly_eq_zero {f : End ℝ E}
       match_scalars
       field_simp
 
-/-- **No root of the characteristic polynomial of a hyperbolic operator is purely imaginary.** If
-there are no `ω` and `v, w`, not both zero, with `f v = -ω • w` and `f w = ω • v`, then every
-complex root of the characteristic polynomial of `f` has nonzero real part, since it is a root of
-the minimal polynomial (`Module.End.re_ne_zero_of_aeval_minpoly_eq_zero`). -/
+/-- *No root of the characteristic polynomial of a hyperbolic operator is purely imaginary.* If
+there are no $`\omega` and $`v, w`, not both zero, with $`f v = -\omega \cdot w` and
+$`f w = \omega \cdot v`, then every complex root of the characteristic polynomial of {lean}`f` has
+nonzero real part, since it is a root of the minimal polynomial
+({name}`Module.End.re_ne_zero_of_aeval_minpoly_eq_zero`). -/
 theorem re_ne_zero_of_aeval_charpoly_eq_zero {f : End ℝ E}
     (hf : ∀ (ω : ℝ) (v w : E), f v = -ω • w → f w = ω • v → v = 0 ∧ w = 0) {z : ℂ}
     (hz : aeval z f.charpoly = 0) : z.re ≠ 0 :=
@@ -164,10 +169,10 @@ section Complex
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V]
 
-/-- **Exponential decay for complex operators.** Let `T` be an operator on a complex Banach
-space, annihilated by a polynomial `q` all of whose roots have negative real part,
-so that every spectral value of `T` lies in the open left half-plane. Then `exp (t T)` decays
-exponentially: `‖exp (t T)‖ ≤ K * exp (-α t)` for `t ≥ 0`, with `K, α > 0`. -/
+/-- *Exponential decay for complex operators.* Let {lean}`T` be an operator on a complex Banach
+space, annihilated by a polynomial {lean}`q` all of whose roots have negative real part, so that
+every spectral value of {lean}`T` lies in the open left half-plane. Then $`\exp(t(T))` decays
+exponentially: $`\|\exp(t T)\| \le K \exp(-\alpha t)` for $`t \ge 0`, with $`K, \alpha > 0`. -/
 theorem exists_norm_exp_smul_le_of_aeval_eq_zero' (T : V →L[ℂ] V) {q : ℂ[X]}
     (hq : aeval T q = 0) (hroots : ∀ z : ℂ, q.eval z = 0 → z.re < 0) :
     ∃ K α : ℝ, 0 < K ∧ 0 < α ∧ ∀ t : ℝ, 0 ≤ t → ‖exp ((t : ℂ) • T)‖ ≤ K * Real.exp (-α * t) := by
@@ -184,9 +189,10 @@ section Real
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Exponential decay for real operators.** Let `B` be an operator on a finite-dimensional real
-normed space, annihilated by a real polynomial `p` all of whose complex roots have negative real
-part. Then `‖exp (t • B)‖ ≤ K * exp (-α t)` for `t ≥ 0`, with `K, α > 0`. -/
+/-- *Exponential decay for real operators.* Let {lean}`B` be an operator on a finite-dimensional
+real normed space, annihilated by a real polynomial {lean}`p` all of whose complex roots have
+negative real part. Then $`\|\exp(t \cdot B)\| \le K \exp(-\alpha t)` for $`t \ge 0`, with
+$`K, \alpha > 0`. -/
 theorem exists_norm_exp_smul_le_of_aeval_eq_zero (B : E →L[ℝ] E) {p : ℝ[X]}
     (hp : aeval B p = 0) (hroots : ∀ z : ℂ, aeval z p = 0 → z.re < 0) :
     ∃ K α : ℝ, 0 < K ∧ 0 < α ∧ ∀ t : ℝ, 0 ≤ t → ‖exp (t • B)‖ ≤ K * Real.exp (-α * t) := by
@@ -213,9 +219,9 @@ section Dichotomy
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- The forward half of the dichotomy. If `P` is an idempotent commuting with `A` and `p(A)`
-vanishes on the range of `P`, for a polynomial `p` with roots in the open left half-plane, then
-`exp (t • A)` decays exponentially on the range of `P`. -/
+/-- The forward half of the dichotomy. If {lean}`P` is an idempotent commuting with {lean}`A` and
+$`p(A)` vanishes on the range of {lean}`P`, for a polynomial {lean}`p` with roots in the open left
+half-plane, then $`\exp (t \cdot A)` decays exponentially on the range of {lean}`P`. -/
 private theorem exists_norm_exp_smul_apply_le_of_aeval_mul_eq_zero {A P : E →L[ℝ] E}
     (hP : IsIdempotentElem P) (hAP : Commute A P) {p : ℝ[X]} (hp : aeval A p * P = 0)
     (hroots : ∀ z : ℂ, aeval z p = 0 → z.re < 0) :
@@ -261,14 +267,14 @@ private theorem exists_norm_exp_smul_apply_le_of_aeval_mul_eq_zero {A P : E →L
     _ ≤ ‖exp (t • B)‖ * ‖w‖ := le_opNorm _ _
     _ ≤ K * Real.exp (-α * t) * ‖w‖ := by gcongr; exact h t ht
 
-/-- **Exponential dichotomy along a stable–unstable factorization.** Let `A` be an operator on a
-finite-dimensional real normed space with `(pₛ * pᵤ)(A) = 0`, for real polynomials `pₛ` and `pᵤ`
-whose complex roots lie in the open left and in the open right half-plane. Then there are
-an idempotent `P` commuting with `A`, with range `ker pₛ(A)` and complementary range
-`ker pᵤ(A)`, and constants `K, α > 0` such that the flow of `A` contracts the range of `P` in
-forward time and the kernel of `P` in backward time:
-`‖exp (t • A) (P v)‖ ≤ K * exp (-α t) * ‖v‖` for `t ≥ 0` and
-`‖exp (t • A) (v - P v)‖ ≤ K * exp (α t) * ‖v‖` for `t ≤ 0`. -/
+/-- *Exponential dichotomy along a stable–unstable factorization.* Let {lean}`A` be an operator on a
+finite-dimensional real normed space with $`(p_s \cdot p_u)(A) = 0`, for real polynomials $`p_s` and
+$`p_u` whose complex roots lie in the open left and in the open right half-plane. Then there are an
+idempotent $`P` commuting with {lean}`A`, with range $`\ker p_s(A)` and complementary range
+$`\ker p_u(A)`, and constants $`K, \alpha > 0` such that the flow of {lean}`A` contracts the range
+of $`P` in forward time and the kernel of $`P` in backward time:
+$`\|\exp(t \cdot A)(P v)\| \le K \exp(-\alpha t) \|v\|` for $`t \ge 0` and
+$`\|\exp(t \cdot A)(v - P v)\| \le K \exp(\alpha t) \|v\|` for $`t \le 0`. -/
 theorem exists_projection_exponential_bounds_of_aeval_mul_eq_zero (A : E →L[ℝ] E)
     {ps pu : ℝ[X]} (hp : aeval A (ps * pu) = 0)
     (hps : ∀ z : ℂ, aeval z ps = 0 → z.re < 0) (hpu : ∀ z : ℂ, aeval z pu = 0 → 0 < z.re) :
@@ -332,13 +338,13 @@ theorem exists_projection_exponential_bounds_of_aeval_mul_eq_zero (A : E →L[�
       (Real.exp_le_exp.mpr (by nlinarith [min_le_right α₁ α₂])) (Real.exp_nonneg _)
       (by positivity)) (norm_nonneg _))
 
-/-- **Exponential dichotomy for a hyperbolic operator.** Let `A` be an operator on a
-finite-dimensional real normed space, annihilated by a real polynomial `p` without complex roots
-on the imaginary axis. Then there are an idempotent `P` commuting with `A` and constants
-`K, α > 0` such that the flow of `A` contracts the range of `P` in forward time and the kernel of
-`P` in backward time:
-`‖exp (t • A) (P v)‖ ≤ K * exp (-α t) * ‖v‖` for `t ≥ 0` and
-`‖exp (t • A) (v - P v)‖ ≤ K * exp (α t) * ‖v‖` for `t ≤ 0`. -/
+/-- *Exponential dichotomy for a hyperbolic operator.* Let {lean}`A` be an operator on a
+finite-dimensional real normed space, annihilated by a real polynomial {lean}`p` without complex
+roots on the imaginary axis. Then there are an idempotent $`P` commuting with {lean}`A` and
+constants $`K, \alpha > 0` such that the flow of {lean}`A` contracts the range of $`P` in forward
+time and the kernel of $`P` in backward time:
+$`\|\exp(t \cdot A)(P v)\| \le K \exp(-\alpha t) \|v\|` for $`t \ge 0` and
+$`\|\exp(t \cdot A)(v - P v)\| \le K \exp(\alpha t) \|v\|` for $`t \le 0`. -/
 theorem exists_projection_exponential_bounds_of_aeval_eq_zero (A : E →L[ℝ] E) {p : ℝ[X]}
     (hp : aeval A p = 0) (hroots : ∀ z : ℂ, aeval z p = 0 → z.re ≠ 0) :
     ∃ P : E →L[ℝ] E, IsIdempotentElem P ∧ Commute A P ∧ ∃ K α : ℝ≥0, 0 < K ∧ 0 < α ∧
@@ -349,10 +355,10 @@ theorem exists_projection_exponential_bounds_of_aeval_eq_zero (A : E →L[ℝ] E
     A.exists_projection_exponential_bounds_of_aeval_mul_eq_zero (hmul ▸ hp) hps hpu
   exact ⟨P, hP, hAP, h⟩
 
-/-- **Exponential dichotomy for a hyperbolic operator**, in terms of the characteristic
-polynomial: if no complex root of the characteristic polynomial of `A` lies on the imaginary axis,
-the flow of `A` has an exponential dichotomy, as in
-`ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_eq_zero`. -/
+/-- *Exponential dichotomy for a hyperbolic operator*, in terms of the characteristic polynomial: if
+no complex root of the characteristic polynomial of {lean}`A` lies on the imaginary axis, the flow
+of {lean}`A` has an exponential dichotomy, as in
+{name}`ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_eq_zero`. -/
 theorem exists_projection_exponential_bounds_of_charpoly (A : E →L[ℝ] E)
     (hA : ∀ z : ℂ, aeval z (A : E →ₗ[ℝ] E).charpoly = 0 → z.re ≠ 0) :
     ∃ P : E →L[ℝ] E, IsIdempotentElem P ∧ Commute A P ∧ ∃ K α : ℝ≥0, 0 < K ∧ 0 < α ∧
@@ -360,10 +366,10 @@ theorem exists_projection_exponential_bounds_of_charpoly (A : E →L[ℝ] E)
       (∀ t : ℝ, t ≤ 0 → ∀ v : E, ‖exp (t • A) (v - P v)‖ ≤ K * Real.exp (α * t) * ‖v‖) :=
   A.exists_projection_exponential_bounds_of_aeval_eq_zero A.aeval_self_charpoly hA
 
-/-- **Exponential dichotomy of a hyperbolic operator**, with hyperbolicity stated over `ℝ`: if
-there are no `ω` and `v, w`, not both zero, with `A v = -ω • w` and `A w = ω • v`, then the flow
-of `A` has an exponential dichotomy, as in
-`ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_eq_zero`. -/
+/-- *Exponential dichotomy of a hyperbolic operator*, with hyperbolicity stated over $`\mathbb{R}`:
+if there are no $`\omega` and $`v, w`, not both zero, with $`A v = -\omega \cdot w` and
+$`A w = \omega \cdot v`, then the flow of {lean}`A` has an exponential dichotomy, as in
+{name}`ContinuousLinearMap.exists_projection_exponential_bounds_of_aeval_eq_zero`. -/
 theorem exists_projection_exponential_bounds (A : E →L[ℝ] E)
     (hA : ∀ (ω : ℝ) (v w : E), A v = -ω • w → A w = ω • v → v = 0 ∧ w = 0) :
     ∃ P : E →L[ℝ] E, IsIdempotentElem P ∧ Commute A P ∧ ∃ K α : ℝ≥0, 0 < K ∧ 0 < α ∧
@@ -384,10 +390,10 @@ namespace ContinuousLinearMap.HasLyapunovForm
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {A : E →L[ℝ] E}
 
-/-- **An operator with a Lyapunov form has an exponential dichotomy.** If `A` has a Lyapunov
-form, then there are an idempotent `P` commuting with `A` and constants `K, α > 0` such that
-`exp (t • A)` contracts the range of `P` at rate `α` for `t ≥ 0` and the kernel of `P` at rate `α`
-for `t ≤ 0`. -/
+/-- *An operator with a Lyapunov form has an exponential dichotomy.* If {lean}`A` has a Lyapunov
+form, then there are an idempotent $`P` commuting with {lean}`A` and constants $`K, \alpha > 0` such
+that $`\exp (t \cdot A)` contracts the range of $`P` at rate $`\alpha` for $`t \ge 0` and the kernel
+of $`P` at rate $`\alpha` for $`t \le 0`. -/
 theorem exists_projection_exponential_bounds (h : A.HasLyapunovForm) :
     ∃ P : E →L[ℝ] E, IsIdempotentElem P ∧ Commute A P ∧ ∃ K α : ℝ≥0, 0 < K ∧ 0 < α ∧
       (∀ t : ℝ, 0 ≤ t → ∀ v : E, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖) ∧
@@ -395,7 +401,7 @@ theorem exists_projection_exponential_bounds (h : A.HasLyapunovForm) :
   A.exists_projection_exponential_bounds fun _ _ _ hv hw ↦
     h.eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul hv hw
 
-/-- **An operator with a Lyapunov form has no purely imaginary eigenvalue.** Every complex root of
+/-- *An operator with a Lyapunov form has no purely imaginary eigenvalue.* Every complex root of
 the characteristic polynomial of an operator with a Lyapunov form has nonzero real part. -/
 theorem re_ne_zero_of_aeval_charpoly_eq_zero (h : A.HasLyapunovForm) {z : ℂ}
     (hz : aeval z (A : E →ₗ[ℝ] E).charpoly = 0) : z.re ≠ 0 :=

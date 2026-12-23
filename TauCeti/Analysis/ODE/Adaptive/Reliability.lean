@@ -6,46 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reliability bounds for embedded ODE indicators
 
-The `embeddedIndicator` is the difference of the higher- and lower-order trial outputs.
-With local errors measured as exact endpoint minus trial output,
-`sub_embeddedIndicator` uses Mathlib's `sub_sub_sub_cancel_right` to identify
-the lower-order local error minus the indicator with the higher-order local error.
-Using Mathlib's reverse triangle inequality,
-`abs_norm_embeddedError_sub_norm_embeddedIndicator_le_norm_highError` and
-`norm_embeddedError_bounds_of_highError_bound` bound the lower-order error norm
-in terms of the indicator and the higher-order error.
+The {forward (full := TauCeti.embeddedIndicator)}`embeddedIndicator` is the difference of the
+higher- and lower-order trial outputs. With local errors measured as exact endpoint minus trial
+output, {forward (full := TauCeti.sub_embeddedIndicator)}`sub_embeddedIndicator` uses Mathlib's
+{name}`sub_sub_sub_cancel_right` to identify the lower-order local error minus the indicator with
+the higher-order local error. Using Mathlib's reverse triangle inequality,
+{forward (full := TauCeti.abs_norm_embeddedError_sub_norm_embeddedIndicator_le_norm_highError)}`abs_norm_embeddedError_sub_norm_embeddedIndicator_le_norm_highError`
+and
+{forward (full := TauCeti.norm_embeddedError_bounds_of_highError_bound)}`norm_embeddedError_bounds_of_highError_bound`
+bound the lower-order error norm in terms of the indicator and the higher-order error.
 
 For the use of embedded differences in step-size control, see Endre Süli,
-*B6.1 Numerical Solution of Differential Equations I: Initial-value problems*, §5.
+_B6.1 Numerical Solution of Differential Equations I: Initial-value problems_, §5.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The signed `embeddedIndicator` of two trial outputs is the higher-order output
+/-- The signed {name}`embeddedIndicator` of two trial outputs is the higher-order output
 minus the lower-order output. -/
 def embeddedIndicator {E : Type*} [Sub E] (low high : E) : E :=
   high - low
 
-/-- Compute the `embeddedIndicator` directly from the two trial outputs. -/
+/-- Compute the {name}`embeddedIndicator` directly from the two trial outputs. -/
 @[simp]
 theorem embeddedIndicator_def {E : Type*} [Sub E] (low high : E) :
     embeddedIndicator low high = high - low := by
   rw [embeddedIndicator]
 
-/-- Subtracting the `embeddedIndicator` from the lower-order local error gives the
+/-- Subtracting the {name}`embeddedIndicator` from the lower-order local error gives the
 higher-order local error. -/
 theorem sub_embeddedIndicator {E : Type*} [AddGroup E] (endpoint low high : E) :
     (endpoint - low) - embeddedIndicator low high = endpoint - high := by
   rw [embeddedIndicator_def, sub_sub_sub_cancel_right]
 
 /-- The absolute difference between the lower-order error norm and the
-`embeddedIndicator` norm is at most the higher-order error norm. -/
+{name}`embeddedIndicator` norm is at most the higher-order error norm. -/
 theorem abs_norm_embeddedError_sub_norm_embeddedIndicator_le_norm_highError
     {E : Type*} [SeminormedAddGroup E] (endpoint low high : E) :
     |‖endpoint - low‖ - ‖embeddedIndicator low high‖| ≤ ‖endpoint - high‖ := by
@@ -55,7 +59,7 @@ theorem abs_norm_embeddedError_sub_norm_embeddedIndicator_le_norm_highError
     abs_norm_sub_norm_le_norm_neg_add (-(endpoint - low)) (-embeddedIndicator low high)
 
 /-- A bound on the higher-order local error gives lower and upper bounds on the
-lower-order local error norm, centered at the `embeddedIndicator` norm. -/
+lower-order local error norm, centered at the {name}`embeddedIndicator` norm. -/
 theorem norm_embeddedError_bounds_of_highError_bound {E : Type*} [SeminormedAddGroup E]
     {endpoint low high : E} {bound : ℝ} (h : ‖endpoint - high‖ ≤ bound) :
     ‖embeddedIndicator low high‖ - bound ≤ ‖endpoint - low‖ ∧

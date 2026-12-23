@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Analysis.ODE.Logistic
 import TauCeti.Analysis.ODE.ExistUnique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The SIS model
 
-In the SIS model of an epidemic, infective individuals recover at rate `γ` and are then again
-susceptible. The infective fraction `i` (with susceptible fraction `s = 1 - i`) solves
+In the SIS model of an epidemic, infective individuals recover at rate $`\gamma` and are then again
+susceptible. The infective fraction $`i` (with susceptible fraction $`s = 1 - i`) solves
 
-  `i' = β i (1 - i) - γ i`,
+  $`i' = \beta i (1 - i) - \gamma i`,
 
-where `β` is the transmission rate. This file states the equation as the scalar vector field
-`TauCeti.sisField β γ`, whose solutions on `[0, ∞)` (in the sense of Mathlib's
-`IsIntegralCurveOn`, with a one-sided derivative at `0`) enter the statements as hypotheses.
+where $`\beta` is the transmission rate. This file states the equation as the scalar vector field
+{forward_lean}`TauCeti.sisField β γ`, whose solutions on $`[0, \infty)` (in the sense of Mathlib's
+{name}`IsIntegralCurveOn`, with a one-sided derivative at $`0`) enter the statements as hypotheses.
 
-For `β ≠ 0` and `β ≠ γ` the field is the logistic field with rate `β - γ` and capacity
-`1 - γ / β`, so the logistic equation describes the solutions. For `β = γ` the field is `-β i²`,
-and the solution from `i 0` is `t ↦ i 0 / (1 + β i 0 t)`. Consequently, for `β > 0` every
-solution on `[0, ∞)` with `i 0 > 0` tends to `max 0 (1 - γ / β)`: to the endemic level
-`1 - γ / β` if `γ < β`, and to `0` if `β ≤ γ`.
+For $`\beta \ne 0` and $`\beta \ne \gamma` the field is the logistic field with rate
+$`\beta - \gamma` and capacity $`1 - \gamma / \beta`, so the logistic equation describes the
+solutions. For $`\beta = \gamma` the field is $`-\beta i^2`, and the solution from $`i(0)` is
+$`t \mapsto i 0 / (1 + \beta i 0 t)`. Consequently, for $`\beta > 0` every solution on
+$`[0, \infty)` with $`i(0) > 0` tends to $`\max 0 (1 - \gamma / \beta)`: to the endemic level
+$`1 - \gamma / \beta` if $`\gamma < \beta`, and to $`0` if $`\beta \le \gamma`.
 
 ## Main definitions
 
-* `TauCeti.sisField β γ`: the field `i ↦ β i (1 - i) - γ i`.
+* {forward_lean}`TauCeti.sisField β γ`: the field $`i \mapsto \beta i (1 - i) - \gamma i`.
 
 ## Main results
 
-* `TauCeti.sisField_eq_logisticField`: for `β ≠ 0` and `β ≠ γ`,
-  `sisField β γ = logisticField (β - γ) (1 - γ / β)`.
-* `TauCeti.isIntegralCurveOn_sisField_self_iff`: for `β i 0 ≥ 0`, a curve solves `i' = -β i²`
-  on `[0, ∞)` if and only if it is `t ↦ i 0 / (1 + β i 0 t)` there.
-* `TauCeti.tendsto_sis`: for `β > 0` and `i 0 > 0`, a solution on `[0, ∞)` tends to
-  `max 0 (1 - γ / β)`.
+* {forward}`TauCeti.sisField_eq_logisticField`: for $`\beta \ne 0` and $`\beta \ne \gamma`,
+  {forward_lean (ns := TauCeti)}`sisField β γ = logisticField (β - γ) (1 - γ / β)`.
+* {forward}`TauCeti.isIntegralCurveOn_sisField_self_iff`: for $`\beta i 0 \ge 0`, a curve solves
+  $`i' = -\beta i^2` on $`[0, \infty)` if and only if it is $`t \mapsto i 0 / (1 + \beta i 0 t)`
+  there.
+* {forward}`TauCeti.tendsto_sis`: for $`\beta > 0` and $`i(0) > 0`, a solution on $`[0, \infty)`
+  tends to $`\max 0 (1 - \gamma / \beta)`.
 -/
 
 public section
@@ -46,12 +51,12 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- The field `i ↦ β i (1 - i) - γ i` of the infective fraction in the SIS model, with
-transmission rate `β` and recovery rate `γ`. -/
+/-- The field $`i \mapsto \beta i (1 - i) - \gamma i` of the infective fraction in the SIS model,
+with transmission rate {lean}`β` and recovery rate {lean}`γ`. -/
 def sisField (β γ i : ℝ) : ℝ :=
   β * i * (1 - i) - γ * i
 
-/-- Unfolding lemma for `sisField`. -/
+/-- Unfolding lemma for {name}`sisField`. -/
 theorem sisField_def (β γ i : ℝ) : sisField β γ i = β * i * (1 - i) - γ * i := (rfl)
 
 /-- The disease-free state is an equilibrium of the SIS field. -/
@@ -59,19 +64,20 @@ theorem sisField_def (β γ i : ℝ) : sisField β γ i = β * i * (1 - i) - γ 
 theorem sisField_zero (β γ : ℝ) : sisField β γ 0 = 0 := by
   simp [sisField_def]
 
-/-- For `β ≠ 0` the endemic level `1 - γ / β` is an equilibrium of the SIS field. -/
+/-- For $`\beta \ne 0` the endemic level $`1 - \gamma / \beta` is an equilibrium of the SIS field.
+-/
 theorem sisField_one_sub_div {β : ℝ} (hβ : β ≠ 0) (γ : ℝ) : sisField β γ (1 - γ / β) = 0 := by
   rw [sisField_def]
   field_simp
   ring
 
-/-- The SIS field is a polynomial in `i`, hence smooth. -/
+/-- The SIS field is a polynomial in $`i`, hence smooth. -/
 theorem contDiff_sisField (β γ : ℝ) {n : WithTop ℕ∞} : ContDiff ℝ n (sisField β γ) := by
   unfold sisField
   fun_prop
 
-/-- For `β ≠ 0` and `β ≠ γ` the SIS field is the logistic field with rate `β - γ` and capacity
-`1 - γ / β`. -/
+/-- For $`\beta \ne 0` and $`\beta \ne \gamma` the SIS field is the logistic field with rate
+$`\beta - \gamma` and capacity $`1 - \gamma / \beta`. -/
 theorem sisField_eq_logisticField {β γ : ℝ} (hβ : β ≠ 0) (hβγ : β ≠ γ) :
     sisField β γ = logisticField (β - γ) (1 - γ / β) := by
   have hβγ' : β - γ ≠ 0 := sub_ne_zero.2 hβγ
@@ -80,9 +86,9 @@ theorem sisField_eq_logisticField {β γ : ℝ} (hβ : β ≠ 0) (hβγ : β ≠
   field_simp
   ring
 
-/-- **The SIS model at `β = γ`.** If `β i 0 ≥ 0`, a curve `i` solves
-`i' = sisField β β i = -β i²` on `[0, ∞)` if and only if it agrees there with
-`t ↦ i 0 / (1 + β i 0 t)`. -/
+/-- *The SIS model at $`\beta = \gamma`.* If $`\beta i 0 \ge 0`, a curve {lean}`i` solves
+$`i' = \operatorname{sisField}(\beta, \beta, i) = -\beta(i^2)` on $`[0, \infty)` if and only if it
+agrees there with $`t \mapsto i 0 / (1 + \beta i 0 t)`. -/
 theorem isIntegralCurveOn_sisField_self_iff {β : ℝ} {i : ℝ → ℝ} (h : 0 ≤ β * i 0) :
     IsIntegralCurveOn i (fun _ ↦ sisField β β) (Ici 0) ↔
       EqOn i (fun t ↦ i 0 / (1 + β * i 0 * t)) (Ici 0) := by
@@ -105,9 +111,9 @@ theorem isIntegralCurveOn_sisField_self_iff {β : ℝ} {i : ℝ → ℝ} (h : 0 
   · rw [h ht]
     exact (hsol t ht).congr h (h ht)
 
-/-- **Limit of the SIS model.** For `β > 0`, a solution of the SIS model on `[0, ∞)` with a
-positive initial value tends to `max 0 (1 - γ / β)`: to the endemic level `1 - γ / β` if
-`γ < β`, and to `0` if `β ≤ γ`. -/
+/-- *Limit of the SIS model.* For $`\beta > 0`, a solution of the SIS model on $`[0, \infty)` with a
+positive initial value tends to {lean}`max 0 (1 - γ / β)`: to the endemic level
+$`1 - \gamma / \beta` if $`\gamma < \beta`, and to $`0` if $`\beta \le \gamma`. -/
 theorem tendsto_sis {β γ : ℝ} (hβ : 0 < β) {i : ℝ → ℝ}
     (hi : IsIntegralCurveOn i (fun _ ↦ sisField β γ) (Ici 0)) (h0 : 0 < i 0) :
     Tendsto i atTop (𝓝 (max 0 (1 - γ / β))) := by

@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Analysis.ODE.LyapunovPerron.Basic
 
+set_option doc.verso true
+
 /-!
 # The Lyapunov--Perron integral as a bounded linear operator
 
 The two integral terms of the Lyapunov--Perron equation act linearly on a bounded continuous
 forcing term on the nonnegative time axis. Forward and backward exponential estimates bound this
-operator in the sup norm by `2 K / α`. This is the linear part of the derivative of the
+operator in the sup norm by $`2 K / \alpha`. This is the linear part of the derivative of the
 Lyapunov--Perron map;
 packaging it as a continuous linear map makes the implicit-function argument for smooth stable
 and unstable manifolds possible.
 
-The integral and exponential estimates follow Coppel, *Dichotomies in Stability Theory*,
+The integral and exponential estimates follow Coppel, _Dichotomies in Stability Theory_,
 Chapter 5.
 -/
 
@@ -34,8 +36,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
 variable {A P : X →L[ℝ] X} {K α : ℝ≥0}
 
 /-- The integral part of the Lyapunov--Perron equation, acting on bounded continuous curves on
-`[0, ∞)`. Its value at `t` is the forward integral of the `P` component minus the improper
-backward integral of the remainder `v - P v`. -/
+$`[0, \infty)`. Its value at $`t` is the forward integral of the {lean}`P` component minus the
+improper backward integral of the remainder $`v - P(v)`. -/
 def lyapunovPerronIntegralCLM
     (A P : X →L[ℝ] X)
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
@@ -87,7 +89,7 @@ theorem lyapunovPerronIntegralCLM_apply
       lyapunovPerronIntegral A P (fun s ↦ γ s.toNNReal) t := by
   simp [lyapunovPerronIntegralCLM, lyapunovPerronMap_apply]
 
-/-- The Lyapunov--Perron integral has sup-operator norm at most `2 K / α`. -/
+/-- The Lyapunov--Perron integral has sup-operator norm at most $`2 K / \alpha`. -/
 theorem norm_lyapunovPerronIntegralCLM_le
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
     (hu : ∀ t : ℝ, t ≤ 0 → ∀ v : X, ‖exp (t • A) (v - P v)‖ ≤ K * Real.exp (α * t) * ‖v‖)

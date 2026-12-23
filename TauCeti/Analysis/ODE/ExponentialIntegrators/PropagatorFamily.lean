@@ -10,34 +10,39 @@ public import TauCeti.Analysis.ODE.VariationOfConstants
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evolution families of bounded linear parts
 
-The propagator `N_P(t, s)` of a time-dependent bounded linear equation `x' = P(t) x`
-(`TauCeti.propagator`) is the evolution family of the linear part of the semilinear equation
+The propagator $`N_P(t, s)` of a time-dependent bounded linear equation $`x' = P(t) x`
+({name}`TauCeti.propagator`) is the evolution family of the linear part of the semilinear equation
 
-`x' = P(t) x + b(t) F(t, x)`
+$`x' = P(t) x + b(t) F(t, x)`
 
 on a Banach space. This file proves:
 
-* `MeasureTheory.LocallyIntegrable.isEvolutionFamily_propagator`: for a locally integrable `P`,
-  `propagator P` is an evolution family, with growth bound `(1, ω)` when `‖P r‖ ≤ ω` for almost
-  every `r` (`MeasureTheory.LocallyIntegrable.hasGrowthBound_propagator`);
-* `MeasureTheory.IntegrableOn.isMildSolutionOn_propagator`: a solution of the semilinear
-  equation on `[a, c]` whose forcing `r ↦ b r • F r (x r)` is integrable on `[a, c]` is a mild
-  solution there, by the variation-of-constants formula `TauCeti.eq_propagator_apply_add_integral`;
-* constant linear parts: `U t s = exp ((t - s) • A)` is an evolution family with growth bound
-  `(1, ‖A‖)`;
-* scalar linear parts: for a locally integrable `p : ℝ → ℝ`, `U t s = exp (∫ r in s..t, p r) • 1`
-  is an evolution family with growth bound `(1, ω)` whenever `p ≤ ω` almost everywhere, however
-  large `|p|` is, and for `p` continuous on `[a, c]` the solutions on `[a, c]` of
-  `x' = p(t) x + b(t) F(t, x)` whose forcing `r ↦ b r • F r (x r)` is integrable on `[a, c]` are
-  mild solutions for it.
+* {forward}`MeasureTheory.LocallyIntegrable.isEvolutionFamily_propagator`: for a locally integrable
+  $`P`, $`\operatorname{propagator}(P)` is an evolution family, with growth bound $`(1, \omega)`
+  when $`\|P r\| \le \omega` for almost every $`r`
+  ({forward}`MeasureTheory.LocallyIntegrable.hasGrowthBound_propagator`);
+* {forward}`MeasureTheory.IntegrableOn.isMildSolutionOn_propagator`: a solution of the semilinear
+  equation on $`[a, c]` whose forcing $`r \mapsto b(r) \cdot F(r, x(r))` is integrable on $`[a, c]`
+  is a mild solution there, by the variation-of-constants formula
+  {name}`TauCeti.eq_propagator_apply_add_integral`;
+* constant linear parts: $`U t s = \exp ((t - s) \cdot A)` is an evolution family with growth bound
+  $`(1, \|A\|)`;
+* scalar linear parts: for a locally integrable $`p : \mathbb{R} \to \mathbb{R}`,
+  $`U(t, s) = \exp\left(\int_s^t p(r)\,dr\right) \cdot 1` is an evolution family with growth bound
+  $`(1, \omega)` whenever $`p \le \omega` almost everywhere, however large $`|p|` is, and for $`p`
+  continuous on $`[a, c]` the solutions on $`[a, c]` of $`x' = p(t) x + b(t) F(t, x)` whose forcing
+  $`r \mapsto b(r) \cdot F(r, x(r))` is integrable on $`[a, c]` are mild solutions for it.
 
 ## References
 
-* M. Hochbruck and A. Ostermann, *Exponential integrators*, Acta Numerica **19** (2010),
+* M. Hochbruck and A. Ostermann, _Exponential integrators_, Acta Numerica *19* (2010),
   209–286, equation (2.19).
 -/
 
@@ -57,8 +62,8 @@ section Scalar
 
 variable {p : ℝ → ℝ}
 
-/-- For a locally integrable real coefficient `p`, for instance a continuous one, the scalar
-family `U t s = exp (∫ r in s..t, p r) • 1` is an evolution family. -/
+/-- For a locally integrable real coefficient {lean}`p`, for instance a continuous one, the scalar
+family $`U(t, s) = \exp\left(\int_s^t p(r)\,dr\right) \cdot 1` is an evolution family. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.isEvolutionFamily_exp_integral_smul_one
     (hp : LocallyIntegrable p) :
     IsEvolutionFamily fun t s ↦ Real.exp (∫ r in s..t, p r) • (1 : E →L[ℝ] E) := by
@@ -79,9 +84,9 @@ theorem _root_.MeasureTheory.LocallyIntegrable.isEvolutionFamily_exp_integral_sm
     exact (((hprim.comp continuous_fst).sub (hprim.comp continuous_snd)).rexp.smul
       continuous_const).continuousOn
 
-/-- If the locally integrable coefficient `p` satisfies `p ≤ ω` almost everywhere, the scalar
-family `U t s = exp (∫ r in s..t, p r) • 1` has the growth bound `(1, ω)`, whatever the size of
-`|p|`. -/
+/-- If the locally integrable coefficient {lean}`p` satisfies $`p \le \omega` almost everywhere, the
+scalar family $`U(t, s) = \exp\left(\int_s^t p(r)\,dr\right) \cdot 1` has the growth bound
+$`(1, \omega)`, whatever the size of $`|p|`. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.hasGrowthBound_exp_integral_smul_one {ω : ℝ}
     (hp : LocallyIntegrable p) (hω : ∀ᵐ r, p r ≤ ω) :
     HasGrowthBound (fun t s ↦ Real.exp (∫ r in s..t, p r) • (1 : E →L[ℝ] E)) 1 ω := by
@@ -100,8 +105,8 @@ variable [CompleteSpace E] {P : ℝ → E →L[ℝ] E}
 
 /-! ### Bounded time-dependent linear parts -/
 
-/-- For a locally integrable coefficient `P`, the propagator `N_P(t, s)` of `x' = P(t) x` is an
-evolution family. -/
+/-- For a locally integrable coefficient {lean}`P`, the propagator $`N_P(t, s)` of $`x' = P(t) x` is
+an evolution family. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.isEvolutionFamily_propagator
     (hP : LocallyIntegrable P) :
     IsEvolutionFamily (propagator P) where
@@ -111,8 +116,8 @@ theorem _root_.MeasureTheory.LocallyIntegrable.isEvolutionFamily_propagator
       ⟨hsr, hrt⟩ ⟨le_rfl, hsr.trans hrt⟩ ⟨hsr.trans hrt, le_rfl⟩
   continuousOn _ := (hP.continuous_propagator.clm_apply continuous_const).continuousOn
 
-/-- If `‖P r‖ ≤ ω` for almost every `r`, the propagator of `x' = P(t) x` has the growth bound
-`(1, ω)`. -/
+/-- If $`\|P r\| \le \omega` for almost every $`r`, the propagator of $`x' = P(t) x` has the growth
+bound $`(1, \omega)`. -/
 theorem _root_.MeasureTheory.LocallyIntegrable.hasGrowthBound_propagator {ω : ℝ}
     (hP : LocallyIntegrable P) (hω : ∀ᵐ r, ‖P r‖ ≤ ω) : HasGrowthBound (propagator P) 1 ω := by
   refine hasGrowthBound_iff.2 fun s t hst ↦ ?_
@@ -124,10 +129,10 @@ theorem _root_.MeasureTheory.LocallyIntegrable.hasGrowthBound_propagator {ω : �
   rwa [intervalIntegral.integral_const, smul_eq_mul,
     abs_of_nonneg (mul_nonneg (sub_nonneg.2 hst) hω₀), mul_comm, ← one_mul (Real.exp _)] at h
 
-/-- **Solutions are mild solutions.** If `P` is integrable on `[a, c]`, `x` solves
-`x' = P(t) x + b(t) F(t, x)` on `[a, c]` (with one-sided derivatives at the endpoints) and the
-forcing `r ↦ b r • F r (x r)` is integrable on `[a, c]`, then `x` is a mild solution on `[a, c]`
-for the evolution family `propagator P`. -/
+/-- *Solutions are mild solutions.* If {lean}`P` is integrable on $`[a, c]`, {lean}`x` solves
+$`x' = P(t) x + b(t) F(t, x)` on $`[a, c]` (with one-sided derivatives at the endpoints) and the
+forcing {lean}`fun r ↦ b r • F r (x r)` is integrable on $`[a, c]`, then {lean}`x` is a mild
+solution on $`[a, c]` for the evolution family {lean}`propagator P`. -/
 theorem _root_.MeasureTheory.IntegrableOn.isMildSolutionOn_propagator {b : ℝ → ℝ}
     {F : ℝ → E → E} {x : ℝ → E} {a c : ℝ} (hP : IntegrableOn P (Icc a c))
     (hf : IntegrableOn (fun r ↦ b r • F r (x r)) (Icc a c))
@@ -159,14 +164,15 @@ theorem _root_.MeasureTheory.IntegrableOn.isMildSolutionOn_propagator {b : ℝ �
 
 /-! ### Constant linear parts -/
 
-/-- For a bounded operator `A`, the family `U t s = exp ((t - s) • A)` is an evolution family. -/
+/-- For a bounded operator {lean}`A`, the family $`U t s = \exp ((t - s) \cdot A)` is an evolution
+family. -/
 theorem _root_.ContinuousLinearMap.isEvolutionFamily_exp_smul (A : E →L[ℝ] E) :
     IsEvolutionFamily fun t s ↦ NormedSpace.exp ((t - s) • A) :=
   (continuous_const (y := A)).locallyIntegrable.isEvolutionFamily_propagator.congr
     fun s t _ ↦ by simp
 
-/-- For a bounded operator `A`, the family `U t s = exp ((t - s) • A)` has the growth bound
-`(1, ‖A‖)`. -/
+/-- For a bounded operator {lean}`A`, the family $`U t s = \exp ((t - s) \cdot A)` has the growth
+bound $`(1, \|A\|)`. -/
 theorem _root_.ContinuousLinearMap.hasGrowthBound_exp_smul (A : E →L[ℝ] E) :
     HasGrowthBound (fun t s ↦ NormedSpace.exp ((t - s) • A)) 1 ‖A‖ :=
   ((continuous_const (y := A)).locallyIntegrable.hasGrowthBound_propagator
@@ -174,11 +180,11 @@ theorem _root_.ContinuousLinearMap.hasGrowthBound_exp_smul (A : E →L[ℝ] E) :
 
 /-! ### Mild solutions for scalar linear parts -/
 
-/-- For a real coefficient `p` continuous on `[a, c]`, a solution of
-`x' = p(t) x + b(t) F(t, x)` on `[a, c]` with integrable forcing `r ↦ b r • F r (x r)` is a mild
-solution on `[a, c]` for the scalar family `U t s = exp (∫ r in s..t, p r) • 1`, which agrees
-there with the propagator of the coefficient `p(t) • 1`
-(`ContinuousOn.propagator_ofReal_smul_one`). -/
+/-- For a real coefficient {lean}`p` continuous on $`[a, c]`, a solution of
+$`x' = p(t) x + b(t) F(t, x)` on $`[a, c]` with integrable forcing {lean}`fun r ↦ b r • F r (x r)`
+is a mild solution on $`[a, c]` for the scalar family
+$`U(t, s) = \exp\left(\int_s^t p(r)\,dr\right) \cdot 1`, which agrees there with the propagator of
+the coefficient $`p(t) \cdot 1` ({name}`ContinuousOn.propagator_ofReal_smul_one`). -/
 theorem _root_.ContinuousOn.isMildSolutionOn_exp_integral_smul_one {p b : ℝ → ℝ}
     {F : ℝ → E → E} {x : ℝ → E} {a c : ℝ} (hp : ContinuousOn p (Icc a c))
     (hf : IntegrableOn (fun r ↦ b r • F r (x r)) (Icc a c))

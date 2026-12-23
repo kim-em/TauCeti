@@ -10,41 +10,48 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bihari–LaSalle inequality and Osgood's criterion
 
-Let `u, f ≥ 0` be continuous on `[0, T]`, and let `w` be continuous and monotone on `[0, ∞)` and
-positive on `(0, ∞)`. If `u t ≤ k + ∫₀ᵗ f w(u)` on `[0, T]`, then on `[0, T]`
+Let $`u, f \ge 0` be continuous on $`[0, T]`, and let $`w` be continuous and monotone on
+$`[0, \infty)` and positive on $`(0, \infty)`. If $`u(t) \le k + \int_0^t f\, w(u)` on $`[0, T]`,
+then on $`[0, T]`
 
-`∫_k^{max (u t) k} 1/w ≤ ∫₀ᵗ f`,
+$`\int_k^{\max(u(t), k)} 1/w \le \int_0^t f`,
 
-that is `G (max (u t) k) ≤ G k + ∫₀ᵗ f` for `G' = 1/w`. Stated with `G` rather than its inverse, it
-needs no restriction on `t`. For `w s = s` it is Grönwall's inequality
-`log (max (u t) k / k) ≤ ∫₀ᵗ f`. For `k ≤ 0` the statement also holds: for `k < 0` it is
-vacuous, and for `k = 0` it is the limit of the case `k = ε` as `ε → 0`.
+that is $`G(\max(u(t), k)) \le G(k) + \int_0^t f` for $`G' = 1/w`. Stated with $`G` rather than its
+inverse, it needs no restriction on $`t`. For $`w(s) = s` it is Grönwall's inequality
+$`\log(\max(u(t), k) / k) \le \int_0^t f`. For $`k \le 0` the statement also holds: for $`k < 0` it
+is vacuous, and for $`k = 0` it is the limit of the case $`k = \varepsilon` as $`\varepsilon \to 0`.
 
-If moreover `1/w` is not integrable on `(0, 1]` and `u t ≤ ∫₀ᵗ f w(u)` on `[0, T]`, then `u = 0` on
-`[0, T]` (Osgood's criterion, the uniqueness theorem for `u' = w(u)` with non-Lipschitz `w`).
+If moreover $`1/w` is not integrable on $`(0, 1]` and $`u(t) \le \int_0^t f\, w(u)` on $`[0, T]`,
+then $`u = 0` on $`[0, T]` (Osgood's criterion, the uniqueness theorem for $`u' = w(u)` with
+non-Lipschitz $`w`).
 
 ## Main results
 
-* `TauCeti.bihari`: the Bihari–LaSalle inequality.
-* `TauCeti.eq_zero_of_le_integral_of_not_integrableOn_inv`: Osgood's criterion.
+* {forward}`TauCeti.bihari`: the Bihari–LaSalle inequality.
+* {forward}`TauCeti.eq_zero_of_le_integral_of_not_integrableOn_inv`: Osgood's criterion.
 
 ## Proof route
 
-Pachpatte's proof. For `k > 0`, `z t = k + ∫₀ᵗ f w(u)` satisfies `z ≥ k > 0` and `z' = f w(u)`
-inside `(0, T)` (`ContinuousOn.integral_hasDerivAt_of_mem_Ioo`). Since `0 ≤ u ≤ z` and `w` is
-monotone, `(G ∘ z)' = f w(u)/w(z) ≤ f`, so `G ∘ z - ∫₀ᵗ f` is antitone on `[0, T]`
-(`antitoneOn_of_hasDerivWithinAt_nonpos`) and `G (z t) ≤ ∫₀ᵗ f`. Finally `max (u t) k ≤ z t` and `G`
-is increasing on `[k, ∞)`. Osgood's criterion applies the inequality with `k = ε`: the integrals
-`∫_ε^{u t} 1/w` stay below `∫₀ᵗ f`, so if `u t > 0` then `1/w` is integrable on `(0, 1]`
-(`integrableOn_Ioc_of_intervalIntegral_norm_bounded`).
+Pachpatte's proof. For $`k > 0`, $`z(t) = k + \int_0^t f\, w(u)` satisfies $`z \ge k > 0` and
+$`z' = f\, w(u)` inside $`(0, T)` ({name}`ContinuousOn.integral_hasDerivAt_of_mem_Ioo`). Since
+$`0 \le u \le z` and $`w` is monotone, $`(G \circ z)' = f w(u)/w(z) \le f`, so
+$`G \circ z - \int_0^t f` is antitone on $`[0, T]` ({name}`antitoneOn_of_hasDerivWithinAt_nonpos`)
+and $`G(z(t)) \le \int_0^t f`. Finally $`\max(u(t), k) \le z(t)` and $`G` is increasing on
+$`[k, \infty)`. Osgood's criterion applies the inequality with $`k = \varepsilon`: the integrals
+$`\int_{\varepsilon}^{u t} 1/w` stay below $`\int_0^t f`, so if $`u(t) > 0` then $`1/w` is
+integrable on $`(0, 1]`
+({name (full := MeasureTheory.integrableOn_Ioc_of_intervalIntegral_norm_bounded)}`integrableOn_Ioc_of_intervalIntegral_norm_bounded`).
 
 ## References
 
-* B. G. Pachpatte, *Inequalities for Differential and Integral Equations*, Mathematics in Science
+* B. G. Pachpatte, _Inequalities for Differential and Integral Equations_, Mathematics in Science
   and Engineering 197, Academic Press, San Diego, 1998, §2.3, Theorem 2.3.1, pp. 107–108, and the
   remark after it, p. 108.
 -/
@@ -55,8 +62,8 @@ open Set MeasureTheory Filter Topology
 
 namespace TauCeti
 
-/-- For `u, f ≥ 0` on `[0, T]` and `w` continuous on `[0, ∞)` and positive on `(0, ∞)`,
-`k ≤ k + ∫₀ᵗ f w(u)` on `[0, T]`. -/
+/-- For $`u, f \ge 0` on $`[0, T]` and {lean}`w` continuous on $`[0, \infty)` and positive on
+$`(0, \infty)`, $`k \le k + \int_0^t f\, w(u)` on $`[0, T]`. -/
 private theorem le_add_integral_mul {u f w : ℝ → ℝ} {k T : ℝ} (hu0 : ∀ t ∈ Icc 0 T, 0 ≤ u t)
     (hf0 : ∀ t ∈ Icc 0 T, 0 ≤ f t) (hw : ContinuousOn w (Ici 0)) (hwpos : ∀ s, 0 < s → 0 < w s) :
     ∀ t ∈ Icc 0 T, k ≤ k + ∫ s in 0..t, f s * w (u s) := by
@@ -70,14 +77,14 @@ private theorem le_add_integral_mul {u f w : ℝ → ℝ} {k T : ℝ} (hu0 : ∀
   exact le_add_of_nonneg_right (intervalIntegral.integral_nonneg ht.1 fun s hs ↦
     mul_nonneg (hf0 s ⟨hs.1, hs.2.trans ht.2⟩) (hw0 _ (hu0 s ⟨hs.1, hs.2.trans ht.2⟩)))
 
-/-- If `w` is continuous on `[0, ∞)` and positive on `(0, ∞)`, then `1 / w` is continuous on
-`(0, ∞)`. -/
+/-- If {lean}`w` is continuous on $`[0, \infty)` and positive on $`(0, \infty)`, then $`1 / w` is
+continuous on $`(0, \infty)`. -/
 private theorem continuousOn_inv_Ioi {w : ℝ → ℝ} (hw : ContinuousOn w (Ici 0))
     (hwpos : ∀ s, 0 < s → 0 < w s) : ContinuousOn (fun s ↦ (w s)⁻¹) (Ioi 0) :=
   (hw.mono Ioi_subset_Ici_self).inv₀ fun s hs ↦ (hwpos s hs).ne'
 
-/-- For `k > 0` and `w` continuous on `[0, ∞)` and positive on `(0, ∞)`, `G x = ∫_k^x 1/w` has
-derivative `1 / w s` at every `s > 0`. -/
+/-- For $`k > 0` and {lean}`w` continuous on $`[0, \infty)` and positive on $`(0, \infty)`,
+$`G x = \int_k^x 1/w` has derivative {lean}`1 / w s` at every $`s > 0`. -/
 private theorem hasDerivAt_integral_inv {w : ℝ → ℝ} {k s : ℝ} (hk : 0 < k)
     (hw : ContinuousOn w (Ici 0)) (hwpos : ∀ s, 0 < s → 0 < w s) (hs : 0 < s) :
     HasDerivAt (fun x ↦ ∫ r in k..x, (w r)⁻¹) (w s)⁻¹ s := by
@@ -86,8 +93,8 @@ private theorem hasDerivAt_integral_inv {w : ℝ → ℝ} {k s : ℝ} (hk : 0 < 
     ((hwinv.mono (ordConnected_Ioi.uIcc_subset hk hs)).intervalIntegrable)
     (hwinv.stronglyMeasurableAtFilter isOpen_Ioi s hs) (hwinv.continuousAt (Ioi_mem_nhds hs))
 
-/-- The core of the Bihari–LaSalle inequality, for `k > 0`: with `z t = k + ∫₀ᵗ f w(u)` and
-`G x = ∫_k^x 1/w`, `G (z t) ≤ ∫₀ᵗ f` on `[0, T]`. -/
+/-- The core of the Bihari–LaSalle inequality, for $`k > 0`: with $`z(t) = k + \int_0^t f\, w(u)`
+and $`G x = \int_k^x 1/w`, $`G(z(t)) \le \int_0^t f` on $`[0, T]`. -/
 private theorem integral_inv_le_of_pos {u f w : ℝ → ℝ} {k T : ℝ} (hk : 0 < k)
     (hu : ContinuousOn u (Icc 0 T)) (hu0 : ∀ t ∈ Icc 0 T, 0 ≤ u t) (hf : ContinuousOn f (Icc 0 T))
     (hf0 : ∀ t ∈ Icc 0 T, 0 ≤ f t) (hw : ContinuousOn w (Ici 0)) (hwm : MonotoneOn w (Ici 0))
@@ -133,7 +140,7 @@ private theorem integral_inv_le_of_pos {u f w : ℝ → ℝ} {k T : ℝ} (hk : 0
   simp only [intervalIntegral.integral_same, add_zero, sub_zero] at hle
   exact sub_nonpos.1 hle
 
-/-- The Bihari–LaSalle inequality for `k > 0`. -/
+/-- The Bihari–LaSalle inequality for $`k > 0`. -/
 private theorem bihari_of_pos {u f w : ℝ → ℝ} {k T : ℝ} (hk : 0 < k)
     (hu : ContinuousOn u (Icc 0 T)) (hu0 : ∀ t ∈ Icc 0 T, 0 ≤ u t) (hf : ContinuousOn f (Icc 0 T))
     (hf0 : ∀ t ∈ Icc 0 T, 0 ≤ f t) (hw : ContinuousOn w (Ici 0)) (hwm : MonotoneOn w (Ici 0))
@@ -152,9 +159,10 @@ private theorem bihari_of_pos {u f w : ℝ → ℝ} {k T : ℝ} (hk : 0 < k)
   exact (ae_restrict_mem measurableSet_Ioc).mono fun r hr ↦
     inv_nonneg.2 (hwpos r (hk.trans hr.1)).le
 
-/-- **The Bihari–LaSalle inequality.** Let `u, f ≥ 0` be continuous on `[0, T]`, and `w` continuous
-and monotone on `[0, ∞)` and positive on `(0, ∞)`. If `u t ≤ k + ∫₀ᵗ f w(u)` on `[0, T]`, then
-`∫_k^{max (u t) k} 1/w ≤ ∫₀ᵗ f` on `[0, T]`. -/
+/-- *The Bihari–LaSalle inequality.* Let $`u, f \ge 0` be continuous on $`[0, T]`, and {lean}`w`
+continuous and monotone on $`[0, \infty)` and positive on $`(0, \infty)`. If
+$`u(t) \le k + \int_0^t f\, w(u)` on $`[0, T]`, then $`\int_k^{\max(u(t), k)} 1/w \le \int_0^t f` on
+$`[0, T]`. -/
 theorem bihari {u f w : ℝ → ℝ} {k T : ℝ} (hu : ContinuousOn u (Icc 0 T))
     (hu0 : ∀ t ∈ Icc 0 T, 0 ≤ u t) (hf : ContinuousOn f (Icc 0 T)) (hf0 : ∀ t ∈ Icc 0 T, 0 ≤ f t)
     (hw : ContinuousOn w (Ici 0)) (hwm : MonotoneOn w (Ici 0)) (hwpos : ∀ s, 0 < s → 0 < w s)
@@ -191,9 +199,9 @@ theorem bihari {u f w : ℝ → ℝ} {k T : ℝ} (hu : ContinuousOn u (Icc 0 T))
       exact hF
   · exact bihari_of_pos hk hu hu0 hf hf0 hw hwm hwpos h t ht
 
-/-- **Osgood's criterion.** Let `u, f ≥ 0` be continuous on `[0, T]`, and `w` continuous and
-monotone on `[0, ∞)` and positive on `(0, ∞)`, with `1 / w` not integrable on `(0, 1]`. If
-`u t ≤ ∫₀ᵗ f w(u)` on `[0, T]`, then `u = 0` on `[0, T]`. -/
+/-- *Osgood's criterion.* Let $`u, f \ge 0` be continuous on $`[0, T]`, and {lean}`w` continuous and
+monotone on $`[0, \infty)` and positive on $`(0, \infty)`, with $`1 / w` not integrable on
+$`(0, 1]`. If $`u(t) \le \int_0^t f\, w(u)` on $`[0, T]`, then $`u = 0` on $`[0, T]`. -/
 theorem eq_zero_of_le_integral_of_not_integrableOn_inv {u f w : ℝ → ℝ} {T : ℝ}
     (hu : ContinuousOn u (Icc 0 T)) (hu0 : ∀ t ∈ Icc 0 T, 0 ≤ u t) (hf : ContinuousOn f (Icc 0 T))
     (hf0 : ∀ t ∈ Icc 0 T, 0 ≤ f t) (hw : ContinuousOn w (Ici 0)) (hwm : MonotoneOn w (Ici 0))

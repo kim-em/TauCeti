@@ -10,45 +10,52 @@ public import TauCeti.Analysis.ODE.CenterEquation
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Calculus.Deriv.LevelCrossing
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The center equation with an exponentially small remainder
 
-The center amplitude `β` of a trajectory that lies on a center graph solves the scalar center
-equation `β' = -κ β² + o(β²)` (`TauCeti.IsCenterEquationSolution`). A trajectory that only
-approaches the center graph exponentially fast, as the solutions converging to the critical point
-do in center manifold theory (Carr, Chapter 2), picks up an additional exponentially small
-remainder:
+The center amplitude $`\beta` of a trajectory that lies on a center graph solves the scalar center
+equation $`\beta' = -\kappa \beta^2 + o(\beta^2)` ({name}`TauCeti.IsCenterEquationSolution`). A
+trajectory that only approaches the center graph exponentially fast, as the solutions converging to
+the critical point do in center manifold theory (Carr, Chapter 2), picks up an additional
+exponentially small remainder:
 
-`β' = -κ β² + o(β²) + O(e^{-c s})`, with `c > 0`.
+$`\beta' = -\kappa \beta^2 + o(\beta^2) + O(e^{-c s})`, with $`c > 0`.
 
-Such an amplitude need not decay at the rate `s⁻¹` of the fold: the trajectory may instead
+Such an amplitude need not decay at the rate $`s^{-1}` of the fold: the trajectory may instead
 approach the critical point along a transverse stable direction, with an exponentially small
-amplitude. This file shows that, for `κ > 0`, these are the only two possibilities
-(`TauCeti.isBigO_exp_or_isCenterEquationSolution`): if `β → 0`, then
+amplitude. This file shows that, for $`\kappa > 0`, these are the only two possibilities
+({forward}`TauCeti.isBigO_exp_or_isCenterEquationSolution`): if $`\beta \to 0`, then
 
-* either `β` and `β'` are both `O(e^{-c s})`,
-* or the remainder `O(e^{-c s})` is itself `o(β²)`, so that `β` solves the center equation
-  `β' = -κ β² + o(β²)` and is eventually positive.
+* either $`\beta` and $`\beta'` are both $`O(e^{-c s})`,
+* or the remainder $`O(e^{-c s})` is itself $`o(\beta^2)`, so that $`\beta` solves the center
+  equation $`\beta' = -\kappa \beta^2 + o(\beta^2)` and is eventually positive.
 
-In the second case `β =Θ s⁻¹` and `β' =Θ (s²)⁻¹` (`IsCenterEquationSolution.isTheta`,
-`IsCenterEquationSolution.isTheta_deriv`); so an amplitude that is not `O(e^{-c s})` decays exactly
-like the model `(κ s)⁻¹` (`TauCeti.isTheta_of_not_isBigO_exp`).
+In the second case $`\beta =\Theta s^{-1}` and $`\beta' =\Theta (s^2)^{-1}`
+({name (full := TauCeti.IsCenterEquationSolution.isTheta)}`IsCenterEquationSolution.isTheta`,
+{name (full := TauCeti.IsCenterEquationSolution.isTheta_deriv)}`IsCenterEquationSolution.isTheta_deriv`);
+so an amplitude that is not $`O(e^{-c s})` decays exactly like the model $`(\kappa s)^{-1}`
+({forward}`TauCeti.isTheta_of_not_isBigO_exp`).
 
 ## Implementation notes
 
-Write the remainder as `r + ε` with `r = o(β²)` and `|ε| ≤ C e^{-c s}`. Where `β² ≥ M e^{-c s}`,
-for `M = 4 C / κ`, the remainder is at most `(κ / 2) β²`, so
-`-(3 κ / 2) β² ≤ β' ≤ -(κ / 2) β²`. A negative value of `β` in this region can then only decrease,
-which is incompatible with `β → 0`. A positive one makes `β e^{c s / 4}` increase, since `β` is
-small; so `β ≥ p e^{-c s / 4}` from then on, with `p > 0`, and `e^{-c s} = o(β²)`. If neither
-happens, `β² ≤ M e^{-c s}` from some point on, so `β' = O(e^{-c s})`, and integrating from `+∞`
-gives `β = O(e^{-c s})` (`TauCeti.abs_le_of_abs_deriv_le_neg_deriv`). Both trapping arguments
-cross a level in one direction only (`TauCeti.lt_image_of_deriv_pos_boundary`).
+Write the remainder as $`r + \varepsilon` with $`r = o(\beta^2)` and
+$`|\varepsilon| \le C e^{-c s}`. Where $`\beta^2 \ge M e^{-c s}`, for $`M = 4 C / \kappa`, the
+remainder is at most $`(\kappa / 2) \beta^2`, so
+$`-(3 \kappa / 2) \beta^2 \le \beta' \le -(\kappa / 2) \beta^2`. A negative value of $`\beta` in
+this region can then only decrease, which is incompatible with $`\beta \to 0`. A positive one makes
+$`\beta e^{c s / 4}` increase, since $`\beta` is small; so $`\beta \ge p e^{-c s / 4}` from then on,
+with $`p > 0`, and $`e^{-c s} = o(\beta^2)`. If neither happens, $`\beta^2 \le M e^{-c s}` from some
+point on, so $`\beta' = O(e^{-c s})`, and integrating from $`+\infty` gives $`\beta = O(e^{-c s})`
+({name}`TauCeti.abs_le_of_abs_deriv_le_neg_deriv`). Both trapping arguments cross a level in one
+direction only ({name}`TauCeti.lt_image_of_deriv_pos_boundary`).
 
 ## References
 
-* J. Carr, *Applications of Centre Manifold Theory*, Springer, 1981, Chapter 2: the reduced
+* J. Carr, _Applications of Centre Manifold Theory_, Springer, 1981, Chapter 2: the reduced
   equation on a center manifold, which solutions of the full system approach exponentially.
 -/
 
@@ -58,8 +65,9 @@ open Filter Topology Asymptotics Set Real
 
 namespace TauCeti
 
-/-- Where `β² ≥ (4 C / κ) e^{-c x}`, the remainder `r + ε`, with `|r| ≤ (κ / 4) β²` and
-`|ε| ≤ C e^{-c x}`, is at most `(κ / 2) β²`, so `-(3 κ / 2) β² ≤ β' ≤ -(κ / 2) β²`. -/
+/-- Where $`\beta^2 \ge (4 C / \kappa) e^{-c x}`, the remainder $`r + \varepsilon`, with
+$`|r| \le (\kappa / 4) \beta^2` and $`|\varepsilon| \le C e^{-c x}`, is at most
+$`(\kappa / 2) \beta^2`, so $`-(3 \kappa / 2) \beta^2 \le \beta' \le -(\kappa / 2) \beta^2`. -/
 private lemma deriv_bounds_of_le_sq {κ C c x b b' e : ℝ} (hκ : 0 < κ)
     (hr : |b' + κ * b ^ 2 - e| ≤ κ / 4 * b ^ 2) (he : |e| ≤ C * exp (-c * x))
     (hreg : 4 * C / κ * exp (-c * x) ≤ b ^ 2) :
@@ -71,9 +79,10 @@ private lemma deriv_bounds_of_le_sq {κ C c x b b' e : ℝ} (hκ : 0 < κ)
   obtain ⟨he₁, he₂⟩ := abs_le.1 he
   constructor <;> nlinarith
 
-/-- The data of the proof of `TauCeti.isBigO_exp_or_isCenterEquationSolution`: from some point
-`S` on, `β` has derivative `β'`, the remainder splits as `r + ε` with `|r| ≤ (κ / 4) β²` and
-`|ε| ≤ C e^{-c x}`, and `|β| < c / (6 κ)`. -/
+/-- The data of the proof of {forward}`TauCeti.isBigO_exp_or_isCenterEquationSolution`: from some
+point $`S` on, {lean}`β` has derivative {lean}`β'`, the remainder splits as $`r + \varepsilon` with
+$`|r| \le (\kappa / 4) \beta^2` and $`|\varepsilon| \le C e^{-c x}`, and
+$`|\beta| < c / (6 \kappa)`. -/
 private lemma exists_forall_ge_bounds {κ c : ℝ} {β β' ε : ℝ → ℝ} (hκ : 0 < κ) (hc : 0 < c)
     (hβ : ∀ᶠ s in atTop, HasDerivAt β (β' s) s)
     (hr : (fun s ↦ β' s + κ * β s ^ 2 - ε s) =o[atTop] fun s ↦ β s ^ 2)
@@ -94,8 +103,8 @@ private lemma exists_forall_ge_bounds {κ c : ℝ} {β β' ε : ℝ → ℝ} (h�
 
 variable {κ c C S : ℝ} {β β' ε : ℝ → ℝ}
 
-/-- Where `β² ≥ (4 C / κ) e^{-c s}`, `β` is nonnegative: a negative value there could only
-decrease further, while `β → 0`. -/
+/-- Where $`\beta^2 \ge (4 C / \kappa) e^{-c s}`, {lean}`β` is nonnegative: a negative value there
+could only decrease further, while $`\beta \to 0`. -/
 private lemma nonneg_of_le_sq (hκ : 0 < κ) (hc : 0 < c) (hC : 0 < C)
     (hS : ∀ x ≥ S, HasDerivAt β (β' x) x ∧ |β' x + κ * β x ^ 2 - ε x| ≤ κ / 4 * β x ^ 2 ∧
       |ε x| ≤ C * exp (-c * x) ∧ |β x| < c / (6 * κ))
@@ -119,8 +128,8 @@ private lemma nonneg_of_le_sq (hκ : 0 < κ) (hc : 0 < c) (hC : 0 < C)
       nlinarith [sq_pos_of_neg hneg]⟩) le_rfl ⟨hys, le_rfl⟩
   linarith
 
-/-- Where `β² ≥ (4 C / κ) e^{-c s}` and `β > 0`, `β e^{c s / 4}` can only increase from then on,
-so `β` stays above `p e^{-c s / 4}` for some `p > 0`. -/
+/-- Where $`\beta^2 \ge (4 C / \kappa) e^{-c s}` and $`\beta > 0`, $`\beta e^{c s / 4}` can only
+increase from then on, so {lean}`β` stays above $`p e^{-c s / 4}` for some $`p > 0`. -/
 private lemma le_mul_exp_of_le_sq (hκ : 0 < κ) (hc : 0 < c) (hC : 0 < C)
     (hS : ∀ x ≥ S, HasDerivAt β (β' x) x ∧ |β' x + κ * β x ^ 2 - ε x| ≤ κ / 4 * β x ^ 2 ∧
       |ε x| ≤ C * exp (-c * x) ∧ |β x| < c / (6 * κ))
@@ -165,7 +174,7 @@ private lemma le_mul_exp_of_le_sq (hκ : 0 < κ) (hc : 0 < c) (hC : 0 < C)
   have : 0 < β' x + c / 4 * β x := by nlinarith
   exact mul_pos (exp_pos _) this
 
-/-- If `p e^{-c s / 4} ≤ β` eventually, with `p > 0`, then `e^{-c s} = o(β²)`. -/
+/-- If $`p e^{-c s / 4} \le \beta` eventually, with $`p > 0`, then $`e^{-c s} = o(\beta^2)`. -/
 private lemma isLittleO_exp_sq_of_le_mul_exp (hc : 0 < c) {p : ℝ} (hp : 0 < p)
     (h : ∀ᶠ x in atTop, p ≤ β x * exp (c / 4 * x)) :
     (fun x ↦ exp (-c * x)) =o[atTop] fun x ↦ β x ^ 2 := by
@@ -192,7 +201,8 @@ private lemma isLittleO_exp_sq_of_le_mul_exp (hc : 0 < c) {p : ℝ} (hp : 0 < p)
   exact h₁.trans_isLittleO (((isBigO_refl (fun x ↦ β x ^ 2) atTop).mul_isLittleO h₂).congr_right
     fun x ↦ mul_one _)
 
-/-- If `β² ≤ (4 C / κ) e^{-c s}` from `S` on, then `β` and `β'` are `O(e^{-c s})`. -/
+/-- If $`\beta^2 \le (4 C / \kappa) e^{-c s}` from {lean}`S` on, then {lean}`β` and {lean}`β'` are
+$`O(e^{-c s})`. -/
 private lemma isBigO_exp_of_forall_sq_le (hκ : 0 < κ) (hc : 0 < c) (hC : 0 < C)
     (hS : ∀ x ≥ S, HasDerivAt β (β' x) x ∧ |β' x + κ * β x ^ 2 - ε x| ≤ κ / 4 * β x ^ 2 ∧
       |ε x| ≤ C * exp (-c * x) ∧ |β x| < c / (6 * κ))
@@ -222,11 +232,13 @@ private lemma isBigO_exp_of_forall_sq_le (hκ : 0 < κ) (hc : 0 < c) (hC : 0 < C
     rw [Real.norm_eq_abs, Real.norm_of_nonneg (exp_pos _).le]
   exacts [hb x hx, hd x hx]
 
-/-- **Exponential decay or the fold rate.** Let `κ > 0` and `c > 0`, and let `β` tend to `0` at
-`+∞`, with derivative `β'` near `+∞`, and solve the center equation up to an exponentially small
-remainder: `β' + κ β² = r + ε` with `r = o(β²)` and `ε = O(e^{-c s})`. Then either `β` and `β'`
-are both `O(e^{-c s})`, or `β` solves the center equation `β' = -κ β² + o(β²)` and is eventually
-positive, so that it decays like `(κ s)⁻¹` (`IsCenterEquationSolution.isEquivalent`). -/
+/-- *Exponential decay or the fold rate.* Let $`\kappa > 0` and $`c > 0`, and let {lean}`β` tend to
+$`0` at $`+\infty`, with derivative {lean}`β'` near $`+\infty`, and solve the center equation up to
+an exponentially small remainder: $`\beta' + \kappa \beta^2 = r + \varepsilon` with
+$`r = o(\beta^2)` and $`\varepsilon = O(e^{-c s})`. Then either {lean}`β` and {lean}`β'` are both
+$`O(e^{-c s})`, or {lean}`β` solves the center equation $`\beta' = -\kappa \beta^2 + o(\beta^2)` and
+is eventually positive, so that it decays like $`(\kappa s)^{-1}`
+({name}`IsCenterEquationSolution.isEquivalent`). -/
 theorem isBigO_exp_or_isCenterEquationSolution (hκ : 0 < κ) (hc : 0 < c)
     (hβ : ∀ᶠ s in atTop, HasDerivAt β (β' s) s)
     (hr : (fun s ↦ β' s + κ * β s ^ 2 - ε s) =o[atTop] fun s ↦ β s ^ 2)
@@ -254,9 +266,11 @@ theorem isBigO_exp_or_isCenterEquationSolution (hκ : 0 < κ) (hc : 0 < c)
       positivity
     · exact (not_le.1 hreg).le
 
-/-- **The fold rate when the decay is not exponential.** Let `κ > 0` and `c > 0`, and let `β` tend
-to `0` at `+∞`, with derivative `β'` near `+∞`, and solve `β' + κ β² = r + ε` with `r = o(β²)` and
-`ε = O(e^{-c s})`. If `β` is not `O(e^{-c s})`, then `β =Θ s⁻¹` and `β' =Θ (s²)⁻¹` at `+∞`. -/
+/-- *The fold rate when the decay is not exponential.* Let $`\kappa > 0` and $`c > 0`, and let
+{lean}`β` tend to $`0` at $`+\infty`, with derivative {lean}`β'` near $`+\infty`, and solve
+$`\beta' + \kappa \beta^2 = r + \varepsilon` with $`r = o(\beta^2)` and
+$`\varepsilon = O(e^{-c s})`. If {lean}`β` is not $`O(e^{-c s})`, then $`\beta =\Theta s^{-1}` and
+$`\beta' =\Theta (s^2)^{-1}` at $`+\infty`. -/
 theorem isTheta_of_not_isBigO_exp (hκ : 0 < κ) (hc : 0 < c)
     (hβ : ∀ᶠ s in atTop, HasDerivAt β (β' s) s)
     (hr : (fun s ↦ β' s + κ * β s ^ 2 - ε s) =o[atTop] fun s ↦ β s ^ 2)

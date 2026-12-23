@@ -12,36 +12,44 @@ public import Mathlib.Analysis.Calculus.FDeriv.Analytic
 public import Mathlib.Data.Matrix.Mul
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.ODE.Gronwall.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic scalar equations, companion systems, and disc initial-value theorems
 
-`TauCeti.LinearEquation U n` is a monic analytic scalar equation of positive order `n`
-on an open complex domain. Its coefficients are bundled holomorphic functions on `U`,
-so equality of equations does not depend on values outside the domain, and equations
-along with their bundled solution spaces restrict functorially along inclusions `V ≤ U`.
+{forward_lean}`TauCeti.LinearEquation U n` is a monic analytic scalar equation of positive order
+$`n` on an open complex domain. Its coefficients are bundled holomorphic functions on $`U`, so
+equality of equations does not depend on values outside the domain, and equations along with their
+bundled solution spaces restrict functorially along inclusions $`V \le U`.
 
-The companion matrix has superdiagonal entries one and last row the negatives of the
-coefficients. Scalar solutions correspond to analytic vector solutions of this system:
-the vector consists of the successive, unscaled derivatives of its first coordinate.
-In particular, its value at an initial point is the native `HolomorphicFunctions.jet`,
-not the vector of Taylor coefficients.
+The companion matrix has superdiagonal entries one and last row the negatives of the coefficients.
+Scalar solutions correspond to analytic vector solutions of this system: the vector consists of the
+successive, unscaled derivatives of its first coordinate. In particular, its value at an initial
+point is the native {name (full := TauCeti.HolomorphicFunctions.jet)}`HolomorphicFunctions.jet`, not
+the vector of Taylor coefficients.
 
 Combining this companion reduction with the holomorphic matrix-system solver from
-`TauCeti.Analysis.ODE.Complex.System` and Grönwall uniqueness from
-`TauCeti.Analysis.ODE.Gronwall.Uniqueness` yields uniqueness of scalar solutions on
+{module}`TauCeti.Analysis.ODE.Complex.System` and Grönwall uniqueness from
+{module}`TauCeti.Analysis.ODE.Gronwall.Uniqueness` yields uniqueness of scalar solutions on
 preconnected open domains, existence and uniqueness on open discs (giving Cauchy's local
-initial-value theorem when `0 < r`, and holding vacuously on the empty ball when `r ≤ 0`), the
-initial-jet linear isomorphism `LinearEquation.initialJetEquivBall` on positive-radius discs,
-and `Module.finrank ℂ E.solutionSpace = n`. Non-monic scalar equations
-`∑ i : Fin (m + 1), p i z * iteratedDeriv i y z = 0` with nowhere-zero leading coefficient
-`p (Fin.last m)` normalize to monic equations via `LinearEquation.ofLeadingNeZero`.
+initial-value theorem when $`0 < r`, and holding vacuously on the empty ball when $`r \le 0`), the
+initial-jet linear isomorphism
+{forward (full := TauCeti.LinearEquation.initialJetEquivBall)}`LinearEquation.initialJetEquivBall`
+on positive-radius discs, and
+{forward_lean (ns := TauCeti)}`Module.finrank ℂ (E : LinearEquation U n).solutionSpace = n`.
+Non-monic scalar equations
+$`\sum_{i : \operatorname{Fin}(m + 1)} p(i, z) \cdot \operatorname{iteratedDeriv}(i, y, z) = 0` with
+nowhere-zero leading coefficient
+{forward_lean (ns := TauCeti)}`(p : Fin (m + 1) → ℂ → ℂ) (Fin.last m)` normalize to monic equations
+via {forward (full := TauCeti.LinearEquation.ofLeadingNeZero)}`LinearEquation.ofLeadingNeZero`.
 
 ## References
 
-* Gerald Teschl, *Ordinary Differential Equations and Dynamical Systems*, §1.2,
+* Gerald Teschl, _Ordinary Differential Equations and Dynamical Systems_, §1.2,
   equation (1.18), and §4.3, Theorem 4.7.
-* Frits Beukers, *E-functions and G-functions* (Arizona Winter School 2008 lecture notes),
+* Frits Beukers, _E-functions and G-functions_ (Arizona Winter School 2008 lecture notes),
   §2.1--2.2, Theorem 2.2.1.
 -/
 
@@ -53,7 +61,7 @@ open scoped Matrix
 namespace TauCeti
 
 /-- A monic complex linear differential equation
-`y⁽ⁿ⁾ + ∑ j < n, aⱼ y⁽ʲ⁾ = 0`, with holomorphic coefficients on an open domain. -/
+$`y^{(n)} + \sum_{j < n} a_j y^{(j)} = 0`, with holomorphic coefficients on an open domain. -/
 @[ext]
 structure LinearEquation (U : Opens ℂ) (n : ℕ) where
   /-- The order of the equation is positive. -/
@@ -172,8 +180,8 @@ def solutionSpace : Submodule ℂ (holomorphicFunctions U) where
   smul_mem' c f hf := (hf.const_smul c).congr (fun z hz ↦ by
     simp [HolomorphicFunctions.extend_apply _ ⟨z, hz⟩])
 
-/-- Shortcut additive-group instance on `E.solutionSpace`, avoiding expensive ring-instance
-backtracking on `holomorphicFunctions U`. -/
+/-- Shortcut additive-group instance on {lean}`E.solutionSpace`, avoiding expensive ring-instance
+backtracking on {lean}`holomorphicFunctions U`. -/
 instance instAddCommGroupSolutionSpace : AddCommGroup E.solutionSpace :=
   letI : AddCommGroup (holomorphicFunctions U) :=
     AddSubgroupClass.toAddCommGroup (holomorphicFunctions U)
@@ -329,8 +337,8 @@ theorem isSolution_iff_isCompanionSolution :
   · intro h
     simpa only [iteratedDeriv_zero] using h.isSolution
 
-/-- A bundled holomorphic function lies in `E.solutionSpace` iff its zero extension satisfies the
-monic differential equation at every point of `U`. -/
+/-- A bundled holomorphic function lies in {lean}`E.solutionSpace` iff its zero extension satisfies
+the monic differential equation at every point of {lean}`U`. -/
 theorem mem_solutionSpace_iff (E : LinearEquation U n) (f : holomorphicFunctions U) :
     f ∈ E.solutionSpace ↔ ∀ z : U,
       iteratedDeriv n (HolomorphicFunctions.extend f) z +
@@ -377,27 +385,28 @@ theorem restrict_restrict (E : LinearEquation U n) {V W : Opens ℂ}
   ext j z
   simp
 
-/-- On the smaller domain, the companion matrix of `E.restrict h` agrees with `E.companion`. -/
+/-- On the smaller domain, the companion matrix of {lean}`E.restrict h` agrees with
+{lean}`E.companion`. -/
 theorem companion_restrict_eq_of_mem (E : LinearEquation U n) {V : Opens ℂ} (h : V ≤ U)
     {z : ℂ} (hz : z ∈ V) : (E.restrict h).companion z = E.companion z := by
   ext i j
   simp only [companion_apply, E.extend_restrict_coeff_of_mem h hz]
 
-/-- Any ambient scalar solution on `U` restricts to a scalar solution on `V ≤ U`. -/
+/-- Any ambient scalar solution on {lean}`U` restricts to a scalar solution on $`V \le U`. -/
 theorem IsSolution.restrict {V : Opens ℂ} (h : V ≤ U) (hy : E.IsSolution y) :
     (E.restrict h).IsSolution y := by
   refine ⟨hy.1.mono h, fun z hz ↦ ?_⟩
   convert hy.2 z (h hz) using 2
   exact Finset.sum_congr rfl fun j _ ↦ by rw [E.extend_restrict_coeff_of_mem h hz]
 
-/-- Any ambient companion solution on `U` restricts to a companion solution on `V ≤ U`. -/
+/-- Any ambient companion solution on {lean}`U` restricts to a companion solution on $`V \le U`. -/
 theorem IsCompanionSolution.restrict {V : Opens ℂ} (h : V ≤ U) {v : ℂ → Fin n → ℂ}
     (hv : E.IsCompanionSolution v) : (E.restrict h).IsCompanionSolution v :=
   ⟨hv.1.mono h, fun z hz ↦ by
     rw [E.companion_restrict_eq_of_mem h hz]
     exact hv.2 z (h hz)⟩
 
-/-- Restriction of bundled holomorphic solutions along an inclusion `V ≤ U` of open domains. -/
+/-- Restriction of bundled holomorphic solutions along an inclusion $`V \le U` of open domains. -/
 def restrictSolutionSpace (E : LinearEquation U n) {V : Opens ℂ} (h : V ≤ U) :
     E.solutionSpace →ₗ[ℂ] (E.restrict h).solutionSpace where
   toFun f := ⟨HolomorphicFunctions.restrict h f.val,
@@ -468,9 +477,9 @@ theorem ofEq_comp_restrictSolutionSpace_comp (E : LinearEquation U n)
 
 /-! ### Uniqueness on preconnected open domains -/
 
-/-- **Uniqueness for companion systems on preconnected open domains.** Two solutions of
-`E.IsCompanionSolution` on a preconnected open domain `U` that agree at one point of `U` agree
-throughout `U`. -/
+/-- *Uniqueness for companion systems on preconnected open domains.* Two solutions of
+{lean}`E.IsCompanionSolution` on a preconnected open domain {lean}`U` that agree at one point of
+{lean}`U` agree throughout {lean}`U`. -/
 theorem IsCompanionSolution.eqOn_of_isPreconnected (hU : IsPreconnected (U : Set ℂ))
     {v w : ℂ → Fin n → ℂ} (hv : E.IsCompanionSolution v) (hw : E.IsCompanionSolution w)
     {a : ℂ} (ha : a ∈ U) (h : v a = w a) : EqOn v w U :=
@@ -478,9 +487,9 @@ theorem IsCompanionSolution.eqOn_of_isPreconnected (hU : IsPreconnected (U : Set
     (fun i j ↦ (E.analyticOnNhd_companion i j).continuousOn)
     hv.hasDerivAt hw.hasDerivAt ha h
 
-/-- **Uniqueness for scalar linear equations on preconnected open domains.** Two scalar solutions on
-a preconnected open domain `U` whose first `n` iterated derivatives agree at one point of `U` agree
-throughout `U`. -/
+/-- *Uniqueness for scalar linear equations on preconnected open domains.* Two scalar solutions on a
+preconnected open domain {lean}`U` whose first {lean}`n` iterated derivatives agree at one point of
+{lean}`U` agree throughout {lean}`U`. -/
 theorem IsSolution.eqOn_of_isPreconnected_of_iteratedDeriv_eq
     (hU : IsPreconnected (U : Set ℂ)) (hf : E.IsSolution f) (hg : E.IsSolution g)
     {a : ℂ} (ha : a ∈ U) (h : ∀ j : Fin n, iteratedDeriv j f a = iteratedDeriv j g a) :
@@ -490,8 +499,8 @@ theorem IsSolution.eqOn_of_isPreconnected_of_iteratedDeriv_eq
     ha (funext h) hz
   simpa using congrFun hvec ⟨0, E.order_pos⟩
 
-/-- On a preconnected open domain `U`, the unscaled initial-jet map at any `a ∈ U` is injective on
-`E.solutionSpace`. -/
+/-- On a preconnected open domain {lean}`U`, the unscaled initial-jet map at any $`a \in U` is
+injective on {lean}`E.solutionSpace`. -/
 theorem initialJet_injective_of_isPreconnected (E : LinearEquation U n)
     (hU : IsPreconnected (U : Set ℂ)) {a : ℂ} (ha : a ∈ U) :
     Function.Injective (E.initialJet ha) := by
@@ -505,12 +514,14 @@ theorem initialJet_injective_of_isPreconnected (E : LinearEquation U n)
 
 /-! ### Disc existence, uniqueness, and dimension of the solution space -/
 
-/-- **Disc existence and uniqueness for companion systems.** For any `E` on `ball z₀ r` and any
-vector `c : Fin n → ℂ`, there exists an ambient companion solution `v` of `E` with `v z₀ = c`,
-unique on `ball z₀ r` among companion solutions taking value `c` at `z₀`. When `0 < r`,
-`z₀ ∈ ball z₀ r` and this is Cauchy's local initial-value theorem for the companion system; when
-`r ≤ 0`, `ball z₀ r` is empty so `E.IsCompanionSolution` and `EqOn` uniqueness on `ball z₀ r` hold
-vacuously while `v z₀ = c` still holds. -/
+/-- *Disc existence and uniqueness for companion systems.* For any {lean}`E` on
+$`\operatorname{ball}(z_0, r)` and any vector {lean}`c : Fin n → ℂ`, there exists an ambient
+companion solution $`v` of {lean}`E` with $`v z_0 = c`, unique on $`\operatorname{ball}(z_0, r)`
+among companion solutions taking value {lean}`c` at {lean}`z₀`. When $`0 < r`,
+$`z_0 \in \operatorname{ball}(z_0, r)` and this is Cauchy's local initial-value theorem for the
+companion system; when $`r \le 0`, $`\operatorname{ball}(z_0, r)` is empty so
+{lean}`E.IsCompanionSolution` and {name}`EqOn` uniqueness on $`\operatorname{ball}(z_0, r)` hold
+vacuously while $`v z_0 = c` still holds. -/
 theorem exists_isCompanionSolution_ball {z₀ : ℂ} {r : ℝ}
     (E : LinearEquation ⟨Metric.ball z₀ r, Metric.isOpen_ball⟩ n) (c : Fin n → ℂ) :
     ∃ v : ℂ → Fin n → ℂ, E.IsCompanionSolution v ∧ v z₀ = c ∧
@@ -521,12 +532,14 @@ theorem exists_isCompanionSolution_ball {z₀ : ℂ} {r : ℝ}
       (fun i j ↦ (E.analyticOnNhd_companion i j).differentiableOn) c
   exact ⟨v, ⟨hv_an, hv_deriv⟩, hv0, fun w hw hw0 ↦ huniq w hw.hasDerivAt hw0⟩
 
-/-- **Disc existence and uniqueness for monic scalar linear equations.** For any `E` on `ball z₀ r`
-and any `c : Fin n → ℂ`, there exists a scalar solution `y` of `E` whose first `n` iterated
-derivatives at `z₀` equal `c`, unique on `ball z₀ r` among solutions with the same derivatives at
-`z₀`. When `0 < r`, `z₀ ∈ ball z₀ r` and this is Cauchy's initial-value theorem on `ball z₀ r`;
-when `r ≤ 0`, `ball z₀ r` is empty so `E.IsSolution` and `EqOn` uniqueness on `ball z₀ r` hold
-vacuously while `y` still realizes the prescribed derivatives at `z₀`. -/
+/-- *Disc existence and uniqueness for monic scalar linear equations.* For any {lean}`E` on
+$`\operatorname{ball}(z_0, r)` and any {lean}`c : Fin n → ℂ`, there exists a scalar solution $`y` of
+{lean}`E` whose first {lean}`n` iterated derivatives at {lean}`z₀` equal {lean}`c`, unique on
+$`\operatorname{ball}(z_0, r)` among solutions with the same derivatives at {lean}`z₀`. When
+$`0 < r`, $`z_0 \in \operatorname{ball}(z_0, r)` and this is Cauchy's initial-value theorem on
+$`\operatorname{ball}(z_0, r)`; when $`r \le 0`, $`\operatorname{ball}(z_0, r)` is empty so
+{lean}`E.IsSolution` and {name}`EqOn` uniqueness on $`\operatorname{ball}(z_0, r)` hold vacuously
+while $`y` still realizes the prescribed derivatives at {lean}`z₀`. -/
 theorem exists_isSolution_ball {z₀ : ℂ} {r : ℝ}
     (E : LinearEquation ⟨Metric.ball z₀ r, Metric.isOpen_ball⟩ n) (c : Fin n → ℂ) :
     ∃ y : ℂ → ℂ, E.IsSolution y ∧ (∀ j : Fin n, iteratedDeriv j y z₀ = c j) ∧
@@ -546,8 +559,9 @@ theorem exists_isSolution_ball {z₀ : ℂ} {r : ℝ}
       fun j ↦ ?_, fun _ _ _ _ hz ↦ (hfalse hz).elim⟩
     rw [← hv.eq_iteratedDeriv z₀ (Metric.mem_ball_self zero_lt_one) j, hv0]
 
-/-- **Initial-jet linear isomorphism on a positive-radius disc.** On `ball z₀ r` (`0 < r`), the
-unscaled initial-jet map at `z₀` is a `ℂ`-linear isomorphism `E.solutionSpace ≃ₗ[ℂ] (Fin n → ℂ)`. -/
+/-- *Initial-jet linear isomorphism on a positive-radius disc.* On $`\operatorname{ball}(z_0, r)`
+($`0 < r`), the unscaled initial-jet map at {lean}`z₀` is a $`\mathbb{C}`-linear isomorphism
+{lean}`E.solutionSpace ≃ₗ[ℂ] (Fin n → ℂ)`. -/
 def initialJetEquivBall {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (E : LinearEquation ⟨Metric.ball z₀ r, Metric.isOpen_ball⟩ n) :
     E.solutionSpace ≃ₗ[ℂ] (Fin n → ℂ) :=
@@ -559,14 +573,16 @@ def initialJetEquivBall {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
         exact ⟨hv.toSolutionSpace,
           (hv.initialJet_toSolutionSpace (Metric.mem_ball_self hr)).trans hv0⟩⟩
 
-/-- Forward application of `initialJetEquivBall` is `E.initialJet` at the disc center `z₀`. -/
+/-- Forward application of {name}`initialJetEquivBall` is {lean}`E.initialJet` at the disc center
+{lean}`z₀`. -/
 @[simp]
 theorem initialJetEquivBall_apply {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (E : LinearEquation ⟨Metric.ball z₀ r, Metric.isOpen_ball⟩ n) (f : E.solutionSpace) :
     E.initialJetEquivBall hr f = E.initialJet (Metric.mem_ball_self hr) f := by rfl
 
-/-- The bundled solution space of a monic linear differential equation on `ball z₀ r` is a finitely
-generated `ℂ`-module for every radius `r : ℝ`. -/
+/-- The bundled solution space of a monic linear differential equation on
+$`\operatorname{ball}(z_0, r)` is a finitely generated $`\mathbb{C}`-module for every radius
+$`r : \mathbb{R}`. -/
 theorem finite_solutionSpace_ball {z₀ : ℂ} {r : ℝ}
     (E : LinearEquation ⟨Metric.ball z₀ r, Metric.isOpen_ball⟩ n) :
     Module.Finite ℂ E.solutionSpace := by
@@ -579,8 +595,9 @@ theorem finite_solutionSpace_ball {z₀ : ℂ} {r : ℝ}
     exact Module.Finite.of_surjective (0 : ℂ →ₗ[ℂ] E.solutionSpace)
       fun f ↦ ⟨0, (hzero f).symm⟩
 
-/-- **Dimension of the solution space on a positive-radius disc.** For `0 < r`, the bundled solution
-space of an order-`n` monic linear equation on `ball z₀ r` has complex dimension `n`. -/
+/-- *Dimension of the solution space on a positive-radius disc.* For $`0 < r`, the bundled solution
+space of an order-{lean}`n` monic linear equation on $`\operatorname{ball}(z_0, r)` has complex
+dimension {lean}`n`. -/
 theorem finrank_solutionSpace_ball {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (E : LinearEquation ⟨Metric.ball z₀ r, Metric.isOpen_ball⟩ n) :
     Module.finrank ℂ E.solutionSpace = n := by
@@ -589,9 +606,9 @@ theorem finrank_solutionSpace_ball {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
 /-! ### Normalization of equations with nowhere-zero leading coefficient -/
 
 /-- Normalize a homogeneous linear differential equation
-`∑ i : Fin (m + 1), p i z * iteratedDeriv i y z = 0` of positive order `m` with holomorphic
-coefficients on `U` and nowhere-zero leading coefficient `p (Fin.last m)` into a monic
-`LinearEquation U m`. -/
+$`\sum_{i : \operatorname{Fin}(m + 1)} p(i, z) \cdot \operatorname{iteratedDeriv}(i, y, z) = 0` of
+positive order {lean}`m` with holomorphic coefficients on {lean}`U` and nowhere-zero leading
+coefficient {lean}`p (Fin.last m)` into a monic {lean}`LinearEquation U m`. -/
 def ofLeadingNeZero {U : Opens ℂ} {m : ℕ} (hm : 0 < m) (p : Fin (m + 1) → ℂ → ℂ)
     (hp : ∀ i, DifferentiableOn ℂ (p i) U) (hne : ∀ z ∈ U, p (Fin.last m) z ≠ 0) :
     LinearEquation U m where
@@ -599,7 +616,8 @@ def ofLeadingNeZero {U : Opens ℂ} {m : ℕ} (hm : 0 < m) (p : Fin (m + 1) → 
   coeff j := HolomorphicFunctions.of U (fun z ↦ p j.castSucc z / p (Fin.last m) z)
     ((hp j.castSucc).div (hp (Fin.last m)) hne)
 
-/-- Coefficients of `ofLeadingNeZero` divide the lower-order coefficients by `p (Fin.last m)`. -/
+/-- Coefficients of {name}`ofLeadingNeZero` divide the lower-order coefficients by
+{lean}`p (Fin.last m)`. -/
 @[simp]
 theorem ofLeadingNeZero_coeff_apply {U : Opens ℂ} {m : ℕ} (hm : 0 < m)
     (p : Fin (m + 1) → ℂ → ℂ) (hp : ∀ i, DifferentiableOn ℂ (p i) U)
@@ -608,8 +626,10 @@ theorem ofLeadingNeZero_coeff_apply {U : Opens ℂ} {m : ℕ} (hm : 0 < m)
       p j.castSucc z / p (Fin.last m) z := by
   simp [ofLeadingNeZero]
 
-/-- Ambient solutions of `ofLeadingNeZero` are precisely analytic functions on `U` satisfying
-`∑ i : Fin (m + 1), p i z * iteratedDeriv i y z = 0` on `U`. -/
+/-- Ambient solutions of {name}`ofLeadingNeZero` are precisely analytic functions on {lean}`U`
+satisfying
+$`\sum_{i : \operatorname{Fin}(m + 1)} p(i, z) \cdot \operatorname{iteratedDeriv}(i, y, z) = 0` on
+{lean}`U`. -/
 theorem isSolution_ofLeadingNeZero_iff {U : Opens ℂ} {m : ℕ} (hm : 0 < m)
     (p : Fin (m + 1) → ℂ → ℂ) (hp : ∀ i, DifferentiableOn ℂ (p i) U)
     (hne : ∀ z ∈ U, p (Fin.last m) z ≠ 0) (y : ℂ → ℂ) :
@@ -633,9 +653,10 @@ theorem isSolution_ofLeadingNeZero_iff {U : Opens ℂ} {m : ℕ} (hm : 0 < m)
     rfl
   rw [← mul_eq_zero_iff_left hlead, hsum]
 
-/-- Bundled holomorphic solutions of `ofLeadingNeZero` are the holomorphic functions on `U` whose
-zero extension satisfies `∑ i : Fin (m + 1), p i z * iteratedDeriv i (extend f) z = 0` at every
-point of `U`. -/
+/-- Bundled holomorphic solutions of {name}`ofLeadingNeZero` are the holomorphic functions on
+{lean}`U` whose zero extension satisfies
+$`\sum_{i : \operatorname{Fin}(m + 1)} p(i, z) \cdot \operatorname{iteratedDeriv}(i, \operatorname{extend}(f), z) = 0`
+at every point of {lean}`U`. -/
 theorem mem_solutionSpace_ofLeadingNeZero {U : Opens ℂ} {m : ℕ} (hm : 0 < m)
     (p : Fin (m + 1) → ℂ → ℂ) (hp : ∀ i, DifferentiableOn ℂ (p i) U)
     (hne : ∀ z ∈ U, p (Fin.last m) z ≠ 0) (f : holomorphicFunctions U) :
@@ -676,14 +697,18 @@ example : HolomorphicFunctions.jet (U := (⊤ : Opens ℂ)) (a := 0) (by simp) 3
 
 end LinearEquation
 
-/-- **Disc existence and uniqueness for scalar linear differential equations.** For any order
-`m : ℕ`, coefficients `p : Fin (m + 1) → ℂ → ℂ` complex differentiable on `ball z₀ r` with
-nowhere-zero leading coefficient `p (Fin.last m)` on `ball z₀ r`, and `c : Fin m → ℂ`, there exists
-`y : ℂ → ℂ` analytic on `ball z₀ r` solving `∑ i : Fin (m + 1), p i z * iteratedDeriv i y z = 0` on
-`ball z₀ r` with `iteratedDeriv j y z₀ = c j` for all `j : Fin m`, unique on `ball z₀ r`. When
-`0 < r`, `z₀ ∈ ball z₀ r` and this is Cauchy's initial-value theorem on `ball z₀ r`; when `r ≤ 0`,
-`ball z₀ r` is empty so the hypotheses and conclusions on `ball z₀ r` hold vacuously while `y` still
-realizes the prescribed derivatives at `z₀`. -/
+/-- *Disc existence and uniqueness for scalar linear differential equations.* For any order
+$`m : \mathbb{N}`, coefficients {lean}`p : Fin (m + 1) → ℂ → ℂ` complex differentiable on
+$`\operatorname{ball}(z_0, r)` with nowhere-zero leading coefficient {lean}`p (Fin.last m)` on
+$`\operatorname{ball}(z_0, r)`, and {lean}`c : Fin m → ℂ`, there exists
+$`y : \mathbb{C} \to \mathbb{C}` analytic on $`\operatorname{ball}(z_0, r)` solving
+$`\sum_{i : \operatorname{Fin}(m + 1)} p(i, z) \cdot \operatorname{iteratedDeriv}(i, y, z) = 0` on
+$`\operatorname{ball}(z_0, r)` with $`\operatorname{iteratedDeriv}(j, y, z_0) = c(j)` for all
+$`j : \operatorname{Fin}(m)`, unique on $`\operatorname{ball}(z_0, r)`. When $`0 < r`,
+$`z_0 \in \operatorname{ball}(z_0, r)` and this is Cauchy's initial-value theorem on
+$`\operatorname{ball}(z_0, r)`; when $`r \le 0`, $`\operatorname{ball}(z_0, r)` is empty so the
+hypotheses and conclusions on $`\operatorname{ball}(z_0, r)` hold vacuously while $`y` still
+realizes the prescribed derivatives at {lean}`z₀`. -/
 theorem exists_analyticOnNhd_ball_sum_iteratedDeriv_eq_zero
     {z₀ : ℂ} {r : ℝ} {m : ℕ} {p : Fin (m + 1) → ℂ → ℂ}
     (hp : ∀ i, DifferentiableOn ℂ (p i) (Metric.ball z₀ r))

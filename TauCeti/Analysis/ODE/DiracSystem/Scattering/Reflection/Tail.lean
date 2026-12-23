@@ -10,17 +10,19 @@ public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Riccati
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Integral.Exp.TailL2
 
+set_option doc.verso true
+
 /-!
 # An exponential bound for the Dirac reflection tail
 
 For a square-integrable potential on the positive half-line, the difference between
-the integrals of `q(s) exp(2 i s z) / a(s,z)^2` at two truncation times is controlled by
-the `L²` norm of the full omitted tail. The Riccati integral identity transfers the estimate
+the integrals of $`q(s) \exp(2 i s z) / a(s,z)^2` at two truncation times is controlled by
+the $`L^2` norm of the full omitted tail. The Riccati integral identity transfers the estimate
 to the reflection coefficient.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -31,8 +33,9 @@ open scoped Interval
 
 namespace TauCeti
 
-/-- The difference between truncations of the integral of `q(s) exp(2 i s z) / a(s,z)^2`
-is bounded by the omitted `L²` norm of the potential times `exp(-2 Im z t) / (2 √(Im z))`. -/
+/-- The difference between truncations of the integral of $`q(s) \exp(2 i s z) / a(s,z)^2` is
+bounded by the omitted $`L^2` norm of the potential times
+$`\exp(-2 \operatorname{Im} z t) / (2 \sqrt{\operatorname{Im} z})`. -/
 theorem norm_integral_sub_integral_div_diracScatteringA_sq_le {q : ℝ → ℂ} {t T : ℝ} {z : ℂ}
     (hq : MemLp q 2 (volume.restrict (Ici 0))) (ht : 0 ≤ t) (htT : t ≤ T) (hz : 0 < z.im) :
     ‖(∫ s in (0 : ℝ)..T, q s * exp (2 * I * (s * z)) / diracScatteringA q s z ^ 2) -
@@ -64,7 +67,7 @@ theorem norm_integral_sub_integral_div_diracScatteringA_sq_le {q : ℝ → ℂ} 
   simpa only [hsqrt, neg_mul] using hb
 
 /-- Quantitative truncation bound for the Dirac reflection ratio at a point in the upper
-half-plane. The error is controlled by the `L²` norm of the potential beyond the earlier time. -/
+half-plane. The error is controlled by the $`L^2` norm of the potential beyond the earlier time. -/
 theorem norm_sub_diracScatteringRho_le {q : ℝ → ℂ} {t T : ℝ} {z : ℂ}
     (hq : MemLp q 2 (volume.restrict (Ici 0))) (ht : 0 ≤ t) (htT : t ≤ T) (hz : 0 < z.im) :
     ‖diracScatteringRho q T z - diracScatteringRho q t z‖ ≤

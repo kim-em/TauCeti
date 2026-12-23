@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import Mathlib.RingTheory.Ideal.Quotient.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of a multiplicative seminorm
 
-The elements of seminorm zero for a multiplicative seminorm `p` on a commutative ring `R` form a
-prime ideal, the kernel `MulRingSeminorm.ker p` (`MulRingSeminorm.isPrime_ker`). Since `p` is
-constant on cosets of its kernel (`MulRingSeminorm.apply_eq_of_sub_mem_ker`), it descends to an
-absolute value `MulRingSeminorm.kerLift p` on the domain `R ⧸ p.ker`, which is nonarchimedean
-when `p` is (`MulRingSeminorm.isNonarchimedean_kerLift`).
+The elements of seminorm zero for a multiplicative seminorm $`p` on a commutative ring $`R` form a
+prime ideal, the kernel {forward_lean (ns := MulRingSeminorm)}`MulRingSeminorm.ker p`
+({forward}`MulRingSeminorm.isPrime_ker`). Since $`p` is constant on cosets of its kernel
+({forward}`MulRingSeminorm.apply_eq_of_sub_mem_ker`), it descends to an absolute value
+{forward_lean (ns := MulRingSeminorm)}`MulRingSeminorm.kerLift p` on the domain $`R / \ker p`,
+which is nonarchimedean when $`p` is ({forward}`MulRingSeminorm.isNonarchimedean_kerLift`).
 -/
 
 public section
@@ -24,8 +28,8 @@ namespace MulRingSeminorm
 
 variable {R : Type*} [CommRing R] (p : MulRingSeminorm R)
 
-/-- The kernel of a multiplicative seminorm `p`: the ideal of elements `a` with `p a = 0`. It is
-prime (`MulRingSeminorm.isPrime_ker`). -/
+/-- The kernel of a multiplicative seminorm {lean}`p`: the ideal of elements $`a` with $`p(a) = 0`.
+It is prime ({forward}`MulRingSeminorm.isPrime_ker`). -/
 def ker : Ideal R where
   carrier := {a | p a = 0}
   zero_mem' := map_zero p
@@ -45,14 +49,15 @@ theorem apply_eq_of_sub_mem_ker {a b : R} (h : a - b ∈ p.ker) : p a = p b :=
   sub_eq_zero.mp <| abs_nonpos_iff.mp <|
     (abs_sub_map_le_sub p a b).trans_eq ((p.mem_ker).mp h)
 
-/-- The function on `R ⧸ p.ker` induced by `p`, before its absolute-value laws are proved. -/
+/-- The function on {lean}`R ⧸ p.ker` induced by {lean}`p`, before its absolute-value laws are
+proved. -/
 private noncomputable def kerLiftFun : R ⧸ p.ker → ℝ :=
   Quotient.lift p fun _ _ h ↦ p.apply_eq_of_sub_mem_ker ((Submodule.quotientRel_def _).mp h)
 
 private theorem kerLiftFun_mk (a : R) : p.kerLiftFun (Ideal.Quotient.mk p.ker a) = p a := by
   rw [← Ideal.Quotient.mk_eq_mk, Submodule.Quotient.mk, kerLiftFun, Quotient.lift_mk]
 
-/-- The absolute value on `R ⧸ p.ker` induced by a multiplicative seminorm `p`. -/
+/-- The absolute value on {lean}`R ⧸ p.ker` induced by a multiplicative seminorm {lean}`p`. -/
 noncomputable def kerLift : AbsoluteValue (R ⧸ p.ker) ℝ where
   toFun := p.kerLiftFun
   map_mul' u v := by
@@ -76,7 +81,8 @@ noncomputable def kerLift : AbsoluteValue (R ⧸ p.ker) ℝ where
 theorem kerLift_mk (a : R) : p.kerLift (Ideal.Quotient.mk p.ker a) = p a :=
   p.kerLiftFun_mk a
 
-/-- The absolute value induced on `R ⧸ p.ker` by a nonarchimedean seminorm is nonarchimedean. -/
+/-- The absolute value induced on {lean}`R ⧸ p.ker` by a nonarchimedean seminorm is nonarchimedean.
+-/
 theorem isNonarchimedean_kerLift (hp : IsNonarchimedean p) : IsNonarchimedean p.kerLift := by
   intro u v
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective u

@@ -12,44 +12,49 @@ import Mathlib.Topology.Order.ProjIcc
 import TauCeti.Analysis.ODE.ExistUnique
 import TauCeti.Analysis.ODE.Gronwall.TwoSided
 import TauCeti.MeasureTheory.Integral.Cosh
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global solutions of nonautonomous globally Lipschitz ODEs
 
-Let `E` be a real Banach space and `v : ℝ → E → E` be a time-dependent vector field that is
-continuous in time at each fixed state (`∀ x, Continuous (v · x)`) and Lipschitz in the spatial
-variable uniformly in time (`∀ t, LipschitzWith K (v t)`). Joint continuity on `ℝ × E` follows
-automatically from `continuous_prod_of_continuous_lipschitzWith'`. Unlike
-`TauCeti.timeDependentFlow`, no Lipschitz regularity in the time variable is assumed, so `v` may be
-driven by a merely continuous path `w : ℝ → E` (such as a Brownian trajectory in an additive-noise
-integral equation `X t = x + w t + ∫_0^t F (X s) ds`, reduced by `Z = X - w` to
-`Z' t = F (Z t + w t)`).
+Let $`E` be a real Banach space and $`v : \mathbb{R} \to E \to E` be a time-dependent vector field
+that is continuous in time at each fixed state (`∀ x, Continuous (v · x)`) and Lipschitz in the
+spatial variable uniformly in time (`∀ t, LipschitzWith K (v t)`). Joint continuity on
+$`\mathbb{R} \times E` follows automatically from
+{name}`continuous_prod_of_continuous_lipschitzWith'`. Unlike `TauCeti.timeDependentFlow`, no
+Lipschitz regularity in the time variable is assumed, so $`v` may be driven by a merely continuous
+path $`w : \mathbb{R} \to E` (such as a Brownian trajectory in an additive-noise integral equation
+`X t = x + w t + ∫_0^t F (X s) ds`, reduced by $`Z = X - w` to `Z' t = F (Z t + w t)`).
 
 This file constructs the unique global solution `ODE.nonautonomousSolution v hvc hv t₀ x : ℝ → E`
-with prescribed value `x` at initial time `t₀`. When `t ↦ v t x` is bounded on the whole line, the
-weighted Picard operator on `ℝ →ᵇ E` with weight `cosh (2 k t)` is a global contraction with factor
-`1 / 2`. For general continuous time dependence, clamping time to `[-R, R]` via `Set.projIcc`
-produces a bounded-in-time field whose global solutions agree on `(-min R₁ R₂, min R₁ R₂)` by
-`ODE_solution_unique_of_mem_Ioo`, and evaluating at radius `|t| + 1` yields a global solution on
-`ℝ`.
+with prescribed value $`x` at initial time $`t_0`. When $`t \mapsto v t x` is bounded on the whole
+line, the weighted Picard operator on `ℝ →ᵇ E` with weight `cosh (2 k t)` is a global contraction
+with factor $`1 / 2`. For general continuous time dependence, clamping time to $`[-R, R]` via
+{name}`Set.projIcc` produces a bounded-in-time field whose global solutions agree on
+$`(-\min R_1 R_2, \min R_1 R_2)` by {name}`ODE_solution_unique_of_mem_Ioo`, and evaluating at radius
+$`|t| + 1` yields a global solution on $`\mathbb{R}`.
 
 ## Main declarations
 
-* `ODE.nonautonomousSolution`: the unique solution on `ℝ` of `γ' t = v t (γ t)` with `γ t₀ = x`.
-* `ODE.hasDerivAt_nonautonomousSolution` and `ODE.nonautonomousSolution_self`: it solves the
-  initial value problem.
-* `ODE.nonautonomousSolution_eq_integral`: the integral equation from `t₀` to `t`.
-* `ODE.eqOn_nonautonomousSolution_of_hasDerivWithinAt` and `ODE.eq_nonautonomousSolution`:
-  interval and global uniqueness.
-* `ODE.nonautonomousSolution_eq_of_eqOn`: finite-interval congruence in the vector field.
-* `ODE.nonautonomousSolution_trans`: two-time evolution composition law.
-* `ODE.nonautonomousSolution_neg`: time reversal.
-* `ODE.dist_nonautonomousSolution_le`: two-sided exponential Grönwall bound in the initial state.
-* `ODE.continuous_nonautonomousSolution`: joint continuity in `(t₀, x, t)`.
+* {forward}`ODE.nonautonomousSolution`: the unique solution on $`\mathbb{R}` of `γ' t = v t (γ t)`
+  with $`\gamma t_0 = x`.
+* {forward}`ODE.hasDerivAt_nonautonomousSolution` and {forward}`ODE.nonautonomousSolution_self`: it
+  solves the initial value problem.
+* {forward}`ODE.nonautonomousSolution_eq_integral`: the integral equation from $`t_0` to $`t`.
+* {forward}`ODE.eqOn_nonautonomousSolution_of_hasDerivWithinAt` and
+  {forward}`ODE.eq_nonautonomousSolution`: interval and global uniqueness.
+* {forward}`ODE.nonautonomousSolution_eq_of_eqOn`: finite-interval congruence in the vector field.
+* {forward}`ODE.nonautonomousSolution_trans`: two-time evolution composition law.
+* {forward}`ODE.nonautonomousSolution_neg`: time reversal.
+* {forward}`ODE.dist_nonautonomousSolution_le`: two-sided exponential Grönwall bound in the initial
+  state.
+* {forward}`ODE.continuous_nonautonomousSolution`: joint continuity in $`(t_0, x, t)`.
 
 ## References
 
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press, 1969, Chapter X.
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press, 1969, Chapter X.
 -/
 
 public section
@@ -65,7 +70,7 @@ section BoundedTime
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Curve carried by a bounded continuous profile `u` with weight `cosh (2 k t)`. -/
+/-- Curve carried by a bounded continuous profile {lean}`u` with weight `cosh (2 k t)`. -/
 private noncomputable def nonautCurve (k : ℝ) (x : E) (u : ℝ →ᵇ E) (t : ℝ) : E :=
   x + Real.cosh (2 * k * t) • u t
 
@@ -169,7 +174,7 @@ end PicardOp
 
 variable [CompleteSpace E]
 
-/-- Global solution at initial time `0` when `s ↦ v s x` is bounded on `ℝ`. -/
+/-- Global solution at initial time $`0` when $`s \mapsto v s x` is bounded on $`\mathbb{R}`. -/
 private noncomputable def boundedTimeSolution {v : ℝ → E → E}
     (hvc : Continuous (Function.uncurry v)) {K : ℝ≥0} (hv : ∀ t, LipschitzWith K (v t))
     {M : ℝ} {x : E} (hx : ∀ s, ‖v s x‖ ≤ M) : ℝ → E :=
@@ -203,7 +208,7 @@ section Clamped
 variable {v : ℝ → E → E} (hvc : ∀ x, Continuous fun t ↦ v t x) {K : ℝ≥0}
   (hv : ∀ t, LipschitzWith K (v t))
 
-/-- Time-dependent vector field clamped to `[-R, R]` via `Set.projIcc`. -/
+/-- Time-dependent vector field clamped to $`[-R, R]` via {name}`Set.projIcc`. -/
 private noncomputable def clampedField (v : ℝ → E → E) {R : ℝ} (hR : 0 ≤ R) (s : ℝ) (y : E) : E :=
   v (Set.projIcc (-R) R (neg_le_self hR) s) y
 
@@ -219,7 +224,8 @@ private theorem norm_clampedField_le {R : ℝ} (hR : 0 ≤ R) (x : E) (s : ℝ) 
   rw [clampedFieldAt, BoundedContinuousFunction.mkOfCompact_apply, ContinuousMap.coe_mk] at h
   rwa [clampedField]
 
-/-- Clamping time to `[-R, R]` produces a bounded-in-time field agreeing with `v` on `[-R, R]`. -/
+/-- Clamping time to $`[-R, R]` produces a bounded-in-time field agreeing with {lean}`v` on
+$`[-R, R]`. -/
 private noncomputable def clampedSolution {R : ℝ} (hR : 0 ≤ R) (x : E) : ℝ → E :=
   boundedTimeSolution
     (continuous_prod_of_continuous_lipschitzWith' (Function.uncurry (clampedField v hR)) K
@@ -255,7 +261,7 @@ private theorem clampedSolution_eq_of_abs_lt {R₁ R₂ : ℝ} (hR₁ : 0 < R₁
     ((clampedSolution_zero hvc hv hR₁.le x).trans (clampedSolution_zero hvc hv hR₂.le x).symm)
     (abs_lt.1 (lt_min ht₁ ht₂))
 
-/-- Global solution at initial time `0` without boundedness in time. -/
+/-- Global solution at initial time $`0` without boundedness in time. -/
 private noncomputable def nonautonomousZero (x : E) (t : ℝ) : E :=
   clampedSolution hvc hv (by positivity : (0 : ℝ) ≤ |t| + 1) x t
 
@@ -281,10 +287,11 @@ section API
 variable (v : ℝ → E → E) (hvc : ∀ x, Continuous fun t ↦ v t x) {K : ℝ≥0}
   (hv : ∀ t, LipschitzWith K (v t))
 
-/-- **The global solution of a nonautonomous globally Lipschitz ODE.** For a vector field
-`v : ℝ → E → E` that is continuous in time at each fixed state and `K`-Lipschitz in `E` uniformly
-in time, `ODE.nonautonomousSolution v hvc hv t₀ x` is the unique curve `γ : ℝ → E` on the whole
-real line satisfying `γ t₀ = x` and `γ' t = v t (γ t)` for every `t : ℝ`. -/
+/-- *The global solution of a nonautonomous globally Lipschitz ODE.* For a vector field
+$`v : \mathbb{R} \to E \to E` that is continuous in time at each fixed state and {lean}`K`-Lipschitz
+in {lean}`E` uniformly in time, {lean}`ODE.nonautonomousSolution v hvc hv t₀ x` is the unique curve
+$`\gamma : \mathbb{R} \to E` on the whole real line satisfying $`\gamma t_0 = x` and
+`γ' t = v t (γ t)` for every $`t : \mathbb{R}`. -/
 noncomputable def nonautonomousSolution (t₀ : ℝ) (x : E) (t : ℝ) : E :=
   nonautonomousZero (v := fun s y ↦ v (t₀ + s) y)
     (fun y ↦ (hvc y).comp (continuous_const.add continuous_id))
@@ -297,7 +304,7 @@ theorem nonautonomousSolution_self (t₀ : ℝ) (x : E) :
   rw [nonautonomousSolution, sub_self, nonautonomousZero]
   exact clampedSolution_zero _ _ _ _
 
-/-- **The nonautonomous global solution solves the differential equation** at every time. -/
+/-- *The nonautonomous global solution solves the differential equation* at every time. -/
 theorem hasDerivAt_nonautonomousSolution (t₀ : ℝ) (x : E) (t : ℝ) :
     HasDerivAt (nonautonomousSolution v hvc hv t₀ x)
       (v t (nonautonomousSolution v hvc hv t₀ x t)) t := by
@@ -307,7 +314,7 @@ theorem hasDerivAt_nonautonomousSolution (t₀ : ℝ) (x : E) (t : ℝ) :
     (fun s ↦ hv (t₀ + s)) x (t - t₀)).comp_sub_const t t₀
   rwa [add_sub_cancel] at h
 
-/-- The nonautonomous global solution is an integral curve of `v`. -/
+/-- The nonautonomous global solution is an integral curve of {lean}`v`. -/
 theorem isIntegralCurve_nonautonomousSolution (t₀ : ℝ) (x : E) :
     IsIntegralCurve (nonautonomousSolution v hvc hv t₀ x) v :=
   hasDerivAt_nonautonomousSolution v hvc hv t₀ x
@@ -318,7 +325,7 @@ theorem continuous_nonautonomousSolution_apply (t₀ : ℝ) (x : E) :
   Differentiable.continuous fun t ↦
     (hasDerivAt_nonautonomousSolution v hvc hv t₀ x t).differentiableAt
 
-/-- **The integral equation** of the nonautonomous global solution:
+/-- *The integral equation* of the nonautonomous global solution:
 `γ t = x + ∫ s in t₀..t, v s (γ s)`. -/
 theorem nonautonomousSolution_eq_integral (t₀ : ℝ) (x : E) (t : ℝ) :
     nonautonomousSolution v hvc hv t₀ x t =
@@ -331,8 +338,9 @@ theorem nonautonomousSolution_eq_integral (t₀ : ℝ) (x : E) (t : ℝ) :
     nonautonomousSolution_self]
   abel
 
-/-- **Interval uniqueness.** Any curve solving `γ' s = v s (γ s)` within an order-connected set
-`I ⊆ ℝ` containing `t₀` agrees on `I` with `ODE.nonautonomousSolution` through `γ t₀`. -/
+/-- *Interval uniqueness.* Any curve solving `γ' s = v s (γ s)` within an order-connected set
+$`I \subseteq \mathbb{R}` containing {lean}`t₀` agrees on {lean}`I` with
+{name}`ODE.nonautonomousSolution` through {lean}`γ t₀`. -/
 theorem eqOn_nonautonomousSolution_of_hasDerivWithinAt {I : Set ℝ} (hI : I.OrdConnected)
     {t₀ : ℝ} (ht₀ : t₀ ∈ I) {γ : ℝ → E}
     (hγ : ∀ s ∈ I, HasDerivWithinAt γ (v s (γ s)) I s) :
@@ -342,15 +350,15 @@ theorem eqOn_nonautonomousSolution_of_hasDerivWithinAt {I : Set ℝ} (hI : I.Ord
     ht₀ (nonautonomousSolution_self v hvc hv t₀ (γ t₀)).symm hγ
     fun s _ ↦ (hasDerivAt_nonautonomousSolution v hvc hv t₀ (γ t₀) s).hasDerivWithinAt
 
-/-- **Global uniqueness.** Every curve solving `γ' t = v t (γ t)` on `ℝ` coincides with
-`ODE.nonautonomousSolution` through its value at any chosen time `t₀`. -/
+/-- *Global uniqueness.* Every curve solving `γ' t = v t (γ t)` on $`\mathbb{R}` coincides with
+{name}`ODE.nonautonomousSolution` through its value at any chosen time {lean}`t₀`. -/
 theorem eq_nonautonomousSolution {γ : ℝ → E} (hγ : ∀ t, HasDerivAt γ (v t (γ t)) t) (t₀ : ℝ) :
     γ = nonautonomousSolution v hvc hv t₀ (γ t₀) :=
   funext fun t ↦ eqOn_nonautonomousSolution_of_hasDerivWithinAt v hvc hv ordConnected_univ
     (mem_univ t₀) (fun s _ ↦ (hγ s).hasDerivWithinAt) (mem_univ t)
 
-/-- **Two-time evolution composition law.** Evolving from `r` to `s` and then from `s` to `t`
-agrees with evolving directly from `r` to `t`. -/
+/-- *Two-time evolution composition law.* Evolving from {lean}`r` to {lean}`s` and then from
+{lean}`s` to {lean}`t` agrees with evolving directly from {lean}`r` to {lean}`t`. -/
 @[simp]
 theorem nonautonomousSolution_trans (r s t : ℝ) (x : E) :
     nonautonomousSolution v hvc hv s (nonautonomousSolution v hvc hv r x s) t =
@@ -358,8 +366,8 @@ theorem nonautonomousSolution_trans (r s t : ℝ) (x : E) :
   (congrFun (eq_nonautonomousSolution v hvc hv
     (hasDerivAt_nonautonomousSolution v hvc hv r x) s) t).symm
 
-/-- **Grönwall stability in the initial state.** Two solutions starting at `x` and `y` at time
-`t₀` diverge at most exponentially at rate `K` in either time direction. -/
+/-- *Grönwall stability in the initial state.* Two solutions starting at {lean}`x` and {lean}`y` at
+time {lean}`t₀` diverge at most exponentially at rate {lean}`K` in either time direction. -/
 theorem dist_nonautonomousSolution_le (t₀ : ℝ) (x y : E) (t : ℝ) :
     dist (nonautonomousSolution v hvc hv t₀ x t) (nonautonomousSolution v hvc hv t₀ y t) ≤
       dist x y * Real.exp (K * |t - t₀|) := by
@@ -375,7 +383,7 @@ theorem dist_nonautonomousSolution_le (t₀ : ℝ) (x y : E) (t : ℝ) :
     t ⟨min_le_right t₀ t, le_max_right t₀ t⟩
   rwa [← dist_eq_norm, gronwallBound_ε0] at h
 
-/-- **Joint continuity** of `ODE.nonautonomousSolution` in the initial time, initial state, and
+/-- *Joint continuity* of {name}`ODE.nonautonomousSolution` in the initial time, initial state, and
 evaluation time. -/
 theorem continuous_nonautonomousSolution :
     Continuous fun p : ℝ × E × ℝ ↦ nonautonomousSolution v hvc hv p.1 p.2.1 p.2.2 := by
@@ -397,8 +405,8 @@ theorem continuous_nonautonomousSolution :
   rw [← nonautonomousSolution_trans v hvc hv t₀ p.1 p.2.2 x]
   exact dist_nonautonomousSolution_le v hvc hv p.1 _ p.2.1 p.2.2
 
-/-- **Time reversal.** Reflecting time around `0` turns the solution of `γ' t = v t (γ t)` into
-the solution of the time-reversed negated field `(u, z) ↦ -v (-u) z` started at time `-t₀`. -/
+/-- *Time reversal.* Reflecting time around $`0` turns the solution of `γ' t = v t (γ t)` into the
+solution of the time-reversed negated field $`(u, z) \mapsto -v (-u) z` started at time $`-t_0`. -/
 theorem nonautonomousSolution_neg (t₀ : ℝ) (x : E) (t : ℝ) :
     nonautonomousSolution v hvc hv t₀ x (-t) =
       nonautonomousSolution (fun u z ↦ -v (-u) z) (fun z ↦ ((hvc z).comp continuous_neg).neg)
@@ -413,8 +421,9 @@ theorem nonautonomousSolution_neg (t₀ : ℝ) (x : E) (t : ℝ) :
 
 end API
 
-/-- **Finite-interval congruence in the vector field.** Two vector fields that agree on
-`uIcc t₀ t` produce the same solution at time `t` from any initial state `x` at `t₀`. -/
+/-- *Finite-interval congruence in the vector field.* Two vector fields that agree on
+{lean}`uIcc t₀ t` produce the same solution at time {lean}`t` from any initial state {lean}`x` at
+{lean}`t₀`. -/
 theorem nonautonomousSolution_eq_of_eqOn {v₁ v₂ : ℝ → E → E}
     (hvc₁ : ∀ x, Continuous fun s ↦ v₁ s x) (hvc₂ : ∀ x, Continuous fun s ↦ v₂ s x)
     {K₁ K₂ : ℝ≥0} (hv₁ : ∀ s, LipschitzWith K₁ (v₁ s)) (hv₂ : ∀ s, LipschitzWith K₂ (v₂ s))
@@ -428,7 +437,7 @@ theorem nonautonomousSolution_eq_of_eqOn {v₁ v₂ : ℝ → E → E}
     right_mem_uIcc
   rwa [nonautonomousSolution_self] at h
 
-/-- **Independence of the Lipschitz constant.** Two uniform Lipschitz bounds for `v` produce the
+/-- *Independence of the Lipschitz constant.* Two uniform Lipschitz bounds for {lean}`v` produce the
 same global solution. -/
 theorem nonautonomousSolution_congr (v : ℝ → E → E) (hvc : ∀ x, Continuous fun t ↦ v t x)
     {K K' : ℝ≥0} (hv : ∀ t, LipschitzWith K (v t)) (hv' : ∀ t, LipschitzWith K' (v t)) :

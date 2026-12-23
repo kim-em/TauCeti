@@ -15,69 +15,80 @@ import Mathlib.Analysis.Calculus.FDeriv.Linear
 import Mathlib.Analysis.Calculus.FDeriv.Comp
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Asymptotics.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fold bounds for a trajectory on or near a center graph
 
-Let `μ` be a gradient-like trajectory in a fixed chart `E` around a degenerate critical point `0`,
-written `ι μ' + A μ + n(μ) = 0` with a linear part `A` and a nonlinearity `n` vanishing to second
-order at `0`. Suppose that the linearization has a one-dimensional kernel along which a continuous
-linear functional `ℓ` measures the *center amplitude*: `ℓ ∘ A = 0`. A *center graph* is a curve
-`g : ℝ → E` through `g(0) = 0` with `ℓ (ι (g b)) = b`, such as `g(b) = b e + h(b)` for a kernel
-vector `e` with `ℓ (ι e) = 1` and a transverse correction `h` vanishing to second order.
+Let $`\mu` be a gradient-like trajectory in a fixed chart $`E` around a degenerate critical point
+$`0`, written $`\iota \mu' + A \mu + n(\mu) = 0` with a linear part $`A` and a nonlinearity $`n`
+vanishing to second order at $`0`. Suppose that the linearization has a one-dimensional kernel along
+which a continuous linear functional $`\mathcal{l}` measures the _center amplitude_:
+$`\mathcal{l} \circ A = 0`. A _center graph_ is a curve $`g : \mathbb{R} \to E` through $`g(0) = 0`
+with $`\mathcal{l}(\iota(g(b))) = b`, such as $`g(b) = b e + h(b)` for a kernel vector $`e` with
+$`\mathcal{l}(\iota(e)) = 1` and a transverse correction $`h` vanishing to second order.
 
 This file shows that a trajectory lying on a center graph, converging to the critical point and
-not eventually equal to it, satisfies the **fold bounds**
+not eventually equal to it, satisfies the *fold bounds*
 
-`‖μ(s)‖ ≍ s⁻¹`, `‖μ'(s)‖ ≍ s⁻²`, `‖μ''(s)‖ ≍ s⁻³` as `s → +∞`,
+$`\|\mu(s)\| \asymp s^{-1}`, $`\|\mu'(s)\| \asymp s^{-2}`, $`\|\mu''(s)\| \asymp s^{-3}` as
+$`s \to +\infty`,
 
-provided the *fold coefficient* `κ = ℓ (D²n(0)(e, e)) / 2` is positive, where `e = g'(0)`. For
-`n(x) = Q(x, x) + O(‖x‖³)` this is the projected quadratic coefficient `ℓ (Q(e, e))`. These are
-the two-sided polynomial decay rates of a nonconstant trajectory approaching a birth-death
-critical point; the bounds on `μ'` and `μ''` are the hypotheses of the degenerate tail weight
-`TauCeti.tailWeight` (in `TauCeti.Analysis.ODE.CenterEquation.TailWeight`).
+provided the _fold coefficient_ $`\kappa = \mathcal{l} (D^2n(0)(e, e)) / 2` is positive, where
+$`e = g'(0)`. For $`n(x) = Q(x, x) + O(\|x\|^3)` this is the projected quadratic coefficient
+$`\mathcal{l} (Q(e, e))`. These are the two-sided polynomial decay rates of a nonconstant trajectory
+approaching a birth-death critical point; the bounds on $`\mu'` and $`\mu''` are the hypotheses of
+the degenerate tail weight
+{name (scope := "TauCeti.Analysis.ODE.CenterEquation.TailWeight")}`TauCeti.tailWeight` (in
+{module -checked}`TauCeti.Analysis.ODE.CenterEquation.TailWeight`).
 
 The argument has three steps.
 
-* **Fold bounds from the amplitude.** If the amplitude `β` solves the scalar center equation
-  `β' = -κ β² + o(β²)` (`TauCeti.IsCenterEquationSolution`), then `g ∘ β =Θ s⁻¹`
-  (`TauCeti.IsCenterEquationSolution.isTheta_comp`) and its derivative `β' • g'(β) =Θ s⁻²`
-  (`TauCeti.IsCenterEquationSolution.isTheta_smul_comp`). If moreover `β' = f(β)` is
-  autonomous, the second derivative `(f'(β) f(β)) • g'(β) + f(β)² • g''(β)` is `Θ(s⁻³)`
-  (`TauCeti.IsCenterEquationSolution.isTheta_smul_comp_add_smul_comp`).
-* **The reduced vector field.** The amplitude of a trajectory on the center graph solves
-  `β' = f(β)` with `f(b) = -ℓ (n (g b))` (`TauCeti.hasDerivAt_centerAmplitude`), and this `f`
-  satisfies `f(0) = f'(0) = 0`, `f''(0) = -ℓ (D²n(0)(e, e))`.
-  So the amplitude solves the center equation with fold coefficient `κ = ℓ (D²n(0)(e, e)) / 2`
-  (`TauCeti.isCenterEquationSolution_centerAmplitude`).
-* **The fold bounds** (`TauCeti.isTheta_of_centerGraph`) combine the two.
+* *Fold bounds from the amplitude.* If the amplitude $`\beta` solves the scalar center equation
+  $`\beta' = -\kappa \beta^2 + o(\beta^2)` ({name}`TauCeti.IsCenterEquationSolution`), then
+  $`g \circ \beta =\Theta s^{-1}` ({forward}`TauCeti.IsCenterEquationSolution.isTheta_comp`) and its
+  derivative $`\beta' \cdot g'(\beta) =\Theta s^{-2}`
+  ({forward}`TauCeti.IsCenterEquationSolution.isTheta_smul_comp`). If moreover $`\beta' = f(\beta)`
+  is autonomous, the second derivative
+  $`(f'(\beta) f(\beta)) \cdot g'(\beta) + f(\beta)^2 \cdot g''(\beta)` is $`\Theta(s^{-3})`
+  ({forward}`TauCeti.IsCenterEquationSolution.isTheta_smul_comp_add_smul_comp`).
+* *The reduced vector field.* The amplitude of a trajectory on the center graph solves
+  $`\beta' = f(\beta)` with $`f(b) = -\mathcal{l}(n(g(b)))`
+  ({forward}`TauCeti.hasDerivAt_centerAmplitude`), and this $`f` satisfies $`f(0) = f'(0) = 0`,
+  $`f''(0) = -\mathcal{l} (D^2n(0)(e, e))`. So the amplitude solves the center equation with fold
+  coefficient $`\kappa = \mathcal{l} (D^2n(0)(e, e)) / 2`
+  ({forward}`TauCeti.isCenterEquationSolution_centerAmplitude`).
+* *The fold bounds* ({forward}`TauCeti.isTheta_of_centerGraph`) combine the two.
 
 On the center graph, a trajectory whose amplitude is eventually zero is eventually the critical
 point itself, so the nonvanishing hypothesis is exactly that of a nonzero center amplitude.
 
 A general trajectory converging to the critical point need not lie on a center graph. In center
 manifold theory it approaches one exponentially fast instead (Carr, Chapter 2):
-`μ = g(ℓ (ι μ)) + z` with `z`, `z'` and `z''` all `O(e^{-c s})` for some `c > 0`. Such a
-trajectory can approach the critical point along a transverse stable direction and decay
-exponentially. The file shows that this is the only alternative to the fold bounds
-(`TauCeti.isBigO_exp_or_isTheta_of_centerGraph_add`): either `μ`, `μ'` and `μ''` are all
-`O(e^{-c s})`, or the fold bounds hold. The amplitude `β = ℓ (ι μ)` now
-solves `β' = f(β) + O(e^{-c s})`, since `n` is Lipschitz near `0`, and the scalar dichotomy for
-such equations (`TauCeti.isBigO_exp_or_isCenterEquationSolution`) separates the two cases. In the
-polynomial case the second derivative is `β'' = f'(β) β' + O(e^{-c s})`, which is why `N = Dn` is
-assumed strictly differentiable at `0`, as it is when `n` is `C²` near `0`.
+$`\mu = g(\mathcal{l}(\iota(\mu))) + z` with $`z`, $`z'` and $`z''` all $`O(e^{-c s})` for some
+$`c > 0`. Such a trajectory can approach the critical point along a transverse stable direction and
+decay exponentially. The file shows that this is the only alternative to the fold bounds
+({forward}`TauCeti.isBigO_exp_or_isTheta_of_centerGraph_add`): either $`\mu`, $`\mu'` and $`\mu''`
+are all $`O(e^{-c s})`, or the fold bounds hold. The amplitude $`\beta = \mathcal{l}(\iota(\mu))`
+now solves $`\beta' = f(\beta) + O(e^{-c s})`, since $`n` is Lipschitz near $`0`, and the scalar
+dichotomy for such equations ({name}`TauCeti.isBigO_exp_or_isCenterEquationSolution`) separates the
+two cases. In the polynomial case the second derivative is
+$`\beta'' = f'(\beta) \beta' + O(e^{-c s})`, which is why $`N = Dn` is assumed strictly
+differentiable at $`0`, as it is when $`n` is $`C^2` near $`0`.
 
 ## Main results
 
-* `TauCeti.isCenterEquationSolution_centerAmplitude`: the amplitude of a trajectory on a center
-  graph solves the center equation.
-* `TauCeti.isTheta_of_centerGraph`: the fold bounds for a trajectory on a center graph.
-* `TauCeti.isBigO_exp_or_isTheta_of_centerGraph_add`: a trajectory approaching a center graph
-  exponentially in `C²` either decays exponentially or satisfies the fold bounds.
+* {forward}`TauCeti.isCenterEquationSolution_centerAmplitude`: the amplitude of a trajectory on a
+  center graph solves the center equation.
+* {forward}`TauCeti.isTheta_of_centerGraph`: the fold bounds for a trajectory on a center graph.
+* {forward}`TauCeti.isBigO_exp_or_isTheta_of_centerGraph_add`: a trajectory approaching a center
+  graph exponentially in $`C^2` either decays exponentially or satisfies the fold bounds.
 
 ## References
 
-* J. Carr, *Applications of Centre Manifold Theory*, Springer, 1981, Chapter 2: the reduced
+* J. Carr, _Applications of Centre Manifold Theory_, Springer, 1981, Chapter 2: the reduced
   equation on a center manifold, and the exponential approach of solutions to it.
 -/
 
@@ -95,9 +106,9 @@ namespace IsCenterEquationSolution
 
 variable {κ : ℝ} {β β' : ℝ → ℝ} {g g' g'' : ℝ → E}
 
-/-- **The fold bound `‖g(β(s))‖ ≍ s⁻¹`.** Let `κ > 0`, let `β` solve the center equation and not
-be eventually zero, and let `g` be a curve with `g(0) = 0` and a nonzero velocity `v` at `0`. Then
-`g ∘ β =Θ s⁻¹` at `+∞`. -/
+/-- *The fold bound $`\|g(\beta(s))\| \asymp s^{-1}`.* Let $`\kappa > 0`, let {lean}`β` solve the
+center equation and not be eventually zero, and let {lean}`g` be a curve with $`g(0) = 0` and a
+nonzero velocity {lean}`v` at $`0`. Then $`g \circ \beta =\Theta s^{-1}` at $`+\infty`. -/
 theorem isTheta_comp (h : IsCenterEquationSolution κ β β') (hκ : 0 < κ) (hne : ¬β =ᶠ[atTop] 0)
     {v : E} (hg : HasDerivAt g v 0) (hv : v ≠ 0) (hg₀ : g 0 = 0) :
     (fun s ↦ g (β s)) =Θ[atTop] fun s ↦ s⁻¹ := by
@@ -107,18 +118,19 @@ theorem isTheta_comp (h : IsCenterEquationSolution κ β β') (hκ : 0 < κ) (hn
     simpa [Function.comp_def, hg₀] using (hg.isTheta_sub hv).comp_tendsto hpair
   exact hgβ.trans (h.isTheta hκ hne)
 
-/-- **The fold bound `‖β'(s) g'(β(s))‖ ≍ s⁻²`.** Let `κ > 0` and let `β` solve the center
-equation with derivative `β'`, not eventually zero. If `g'` is continuous at `0` with
-`g'(0) ≠ 0`, then `β' • g'(β) =Θ (s²)⁻¹` at `+∞`. When `g'` is the derivative of `g` near `0`,
-this is the derivative of `g ∘ β` (`HasDerivAt.scomp`). -/
+/-- *The fold bound $`\|\beta'(s) g'(\beta(s))\| \asymp s^{-2}`.* Let $`\kappa > 0` and let
+{lean}`β` solve the center equation with derivative {lean}`β'`, not eventually zero. If {lean}`g'`
+is continuous at $`0` with $`g'(0) \ne 0`, then $`\beta' \cdot g'(\beta) =\Theta (s^2)^{-1}` at
+$`+\infty`. When {lean}`g'` is the derivative of $`g` near $`0`, this is the derivative of
+$`g \circ \beta` ({name}`HasDerivAt.scomp`). -/
 theorem isTheta_smul_comp (h : IsCenterEquationSolution κ β β') (hκ : 0 < κ)
     (hne : ¬β =ᶠ[atTop] 0) (hg' : ContinuousAt g' 0) (hv : g' 0 ≠ 0) :
     (fun s ↦ β' s • g' (β s)) =Θ[atTop] fun s ↦ (s ^ 2)⁻¹ :=
   ((hg'.tendsto.comp h.tendsto).isTheta_smul hv).trans (h.isTheta_deriv hκ hne)
 
-/-- **The curvature term of the fold bounds.** Let `κ > 0` and let `β` solve the center equation
-with derivative `β'`, not eventually zero. If `g''` is bounded near `0`, then
-`β'² • g''(β) = o((s³)⁻¹)` at `+∞`, since `β' = O((s²)⁻¹)`. -/
+/-- *The curvature term of the fold bounds.* Let $`\kappa > 0` and let {lean}`β` solve the center
+equation with derivative {lean}`β'`, not eventually zero. If {lean}`g''` is bounded near $`0`, then
+$`\beta'^2 \cdot g''(\beta) = o((s^3)^{-1})` at $`+\infty`, since $`\beta' = O((s^2)^{-1})`. -/
 theorem isLittleO_sq_smul_comp (h : IsCenterEquationSolution κ β β') (hκ : 0 < κ)
     (hne : ¬β =ᶠ[atTop] 0) (hg'' : g'' =O[𝓝 0] fun _ ↦ (1 : ℝ)) :
     (fun s ↦ β' s ^ 2 • g'' (β s)) =o[atTop] fun s ↦ (s ^ 3)⁻¹ := by
@@ -133,11 +145,13 @@ theorem isLittleO_sq_smul_comp (h : IsCenterEquationSolution κ β β') (hκ : 0
 
 variable {f f' : ℝ → ℝ}
 
-/-- **The fold bound `‖(g ∘ β)''(s)‖ ≍ s⁻³`.** Let `κ > 0` and let `β` solve the autonomous center
-equation `β' = f(β)`, not eventually zero, where `f'(0) = 0` and `f''(0) = -2κ`. If `g'` is
-continuous at `0` with `g'(0) ≠ 0` and `g''` is bounded near `0`, then
-`(f'(β) f(β)) • g'(β) + f(β)² • g''(β) =Θ (s³)⁻¹` at `+∞`. When `f'`, `g'` and `g''` are the
-derivatives of `f`, `g` and `g'` near `0`, this is the second derivative of `g ∘ β`. -/
+/-- *The fold bound $`\|(g \circ \beta)''(s)\| \asymp s^{-3}`.* Let $`\kappa > 0` and let {lean}`β`
+solve the autonomous center equation $`\beta' = f(\beta)`, not eventually zero, where $`f'(0) = 0`
+and $`f''(0) = -2\kappa`. If {lean}`g'` is continuous at $`0` with $`g'(0) \ne 0` and {lean}`g''` is
+bounded near $`0`, then
+$`(f'(\beta) f(\beta)) \cdot g'(\beta) + f(\beta)^2 \cdot g''(\beta) =\Theta (s^3)^{-1}` at
+$`+\infty`. When {lean}`f'`, {lean}`g'` and {lean}`g''` are the derivatives of {lean}`f`, $`g` and
+{lean}`g'` near $`0`, this is the second derivative of $`g \circ \beta`. -/
 theorem isTheta_smul_comp_add_smul_comp (h : IsCenterEquationSolution κ β fun s ↦ f (β s))
     (hκ : 0 < κ) (hne : ¬β =ᶠ[atTop] 0) (hf'₀ : f' 0 = 0) (hf' : HasDerivAt f' (-(2 * κ)) 0)
     (hg' : ContinuousAt g' 0) (hv : g' 0 ≠ 0) (hg'' : g'' =O[𝓝 0] fun _ ↦ (1 : ℝ)) :
@@ -159,9 +173,10 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {n : E → F} {N : E → E →L[ℝ] F} {D : E →L[ℝ] E →L[ℝ] F} {ℓ : F →L[ℝ] ℝ}
   {g g' g'' : ℝ → E}
 
-/-- **The reduced vector field is differentiable.** If `n` has derivative `N x` near `0` and the
-curve `g` through `g(0) = 0` has derivative `g' b` near `0`, then the reduced vector field
-`b ↦ -ℓ (n (g b))` has derivative `-ℓ (N (g b) (g' b))` near `0`. -/
+/-- *The reduced vector field is differentiable.* If {lean}`n` has derivative $`N(x)` near $`0` and
+the curve {lean}`g` through $`g(0) = 0` has derivative $`g'(b)` near $`0`, then the reduced vector
+field $`b \mapsto -\mathcal{l}(n(g(b)))` has derivative $`-\mathcal{l}(N(g(b))(g'(b)))` near $`0`.
+-/
 private theorem hasDerivAt_neg_clm_comp_comp (hn : ∀ᶠ x in 𝓝 0, HasFDerivAt n (N x) x)
     (hg : ∀ᶠ b in 𝓝 0, HasDerivAt g (g' b) b) (hg₀ : g 0 = 0) :
     ∀ᶠ b in 𝓝 0, HasDerivAt (fun b ↦ -ℓ (n (g b))) (-ℓ (N (g b) (g' b))) b := by
@@ -170,12 +185,13 @@ private theorem hasDerivAt_neg_clm_comp_comp (hn : ∀ᶠ x in 𝓝 0, HasFDeriv
   filter_upwards [hg, hcont.eventually hn] with b hgb hnb
   exact HasDerivAt.neg (ℓ.hasFDerivAt.comp_hasDerivAt b (hnb.comp_hasDerivAt b hgb))
 
-/-- **The fold coefficient of the reduced vector field.** If `N` vanishes at `0` and has
-derivative `D` there, and `g'` has derivative `g'' 0` at `0`, then the derivative
-`b ↦ -ℓ (N (g b) (g' b))` of the reduced vector field has derivative `-ℓ (D (g' 0) (g' 0))`
-at `0`, written as `-(2 * κ)` with `κ = ℓ (D (g' 0) (g' 0)) / 2`. With `N = Dn` and
-`D = D²n(0)`, the reduced vector field `f` thus has `f''(0) = -2κ` for the fold coefficient
-`κ = ℓ (D²n(0)(e, e)) / 2`, `e = g'(0)`. -/
+/-- *The fold coefficient of the reduced vector field.* If {lean}`N` vanishes at $`0` and has
+derivative {lean}`D` there, and {lean}`g'` has derivative {lean}`g'' 0` at $`0`, then the derivative
+$`b \mapsto -\mathcal{l}(N(g(b))(g'(b)))` of the reduced vector field has derivative
+{lean}`-ℓ (D (g' 0) (g' 0))` at $`0`, written as $`-(2 \cdot \kappa)` with
+$`\kappa = \mathcal{l} (D (g' 0) (g' 0)) / 2`. With $`N = Dn` and $`D = D^2n(0)`, the reduced vector
+field $`f` thus has $`f''(0) = -2\kappa` for the fold coefficient
+$`\kappa = \mathcal{l} (D^2n(0)(e, e)) / 2`, $`e = g'(0)`. -/
 private theorem hasDerivAt_neg_clm_comp_apply_comp (hN₀ : N 0 = 0) (hN : HasFDerivAt N D 0)
     (hg : HasDerivAt g (g' 0) 0) (hg' : HasDerivAt g' (g'' 0) 0) (hg₀ : g 0 = 0) :
     HasDerivAt (fun b ↦ -ℓ (N (g b) (g' b))) (-(2 * (ℓ (D (g' 0) (g' 0)) / 2))) 0 := by
@@ -186,11 +202,12 @@ private theorem hasDerivAt_neg_clm_comp_apply_comp (hN₀ : N 0 = 0) (hN : HasFD
   rw [mul_div_cancel₀ _ two_ne_zero]
   exact h.neg
 
-/-- **The amplitude of a trajectory on a center graph solves the reduced equation.** Let
-`ι : E →L[ℝ] F` and let `A : E →ₗ[ℝ] F` be a linear map killed by `ℓ`. Let `μ` solve
-`ι μ' + A μ + n(μ) = 0` near `+∞` and lie on the center graph `g`, `μ(s) = g(β(s))`, where
-`ℓ (ι (g b)) = b` near `0` and `β → 0`. Then the amplitude `β` solves `β' = -ℓ (n (g β))` near
-`+∞`. -/
+/-- *The amplitude of a trajectory on a center graph solves the reduced equation.* Let
+{lean}`ι : E →L[ℝ] F` and let {lean}`A : E →ₗ[ℝ] F` be a linear map killed by {lean}`ℓ`. Let
+{lean}`μ` solve $`\iota \mu' + A \mu + n(\mu) = 0` near $`+\infty` and lie on the center graph
+{lean}`g`, $`\mu(s) = g(\beta(s))`, where $`\mathcal{l}(\iota(g(b))) = b` near $`0` and
+$`\beta \to 0`. Then the amplitude {lean}`β` solves $`\beta' = -\mathcal{l}(n(g(\beta)))` near
+$`+\infty`. -/
 theorem hasDerivAt_centerAmplitude {ι : E →L[ℝ] F} {A : E →ₗ[ℝ] F} {μ μ' : ℝ → E} {β : ℝ → ℝ}
     (hA : ∀ x, ℓ (A x) = 0) (hμ : ∀ᶠ s in atTop, HasDerivAt μ (μ' s) s)
     (heq : ∀ᶠ s in atTop, ι (μ' s) + A (μ s) + n (μ s) = 0)
@@ -211,21 +228,23 @@ theorem hasDerivAt_centerAmplitude {ι : E →L[ℝ] F} {A : E →ₗ[ℝ] F} {�
   rw [← hgs]
   linarith
 
-/-- A curve `g` with `ℓ (ι (g b)) = b` near `0` has velocity `g'(0)` with `ℓ (ι (g'(0))) = 1`;
-in particular `g'(0) ≠ 0`. -/
+/-- A curve {lean}`g` with $`\mathcal{l}(\iota(g(b))) = b` near $`0` has velocity $`g'(0)` with
+$`\mathcal{l} (\iota (g'(0))) = 1`; in particular $`g'(0) \ne 0`. -/
 private theorem clm_apply_clm_apply_eq_one_of_hasDerivAt {ι : E →L[ℝ] F}
     (hg : HasDerivAt g (g' 0) 0) (hℓg : ∀ᶠ b in 𝓝 0, ℓ (ι (g b)) = b) : ℓ (ι (g' 0)) = 1 :=
   (ℓ.hasFDerivAt.comp_hasDerivAt 0 (ι.hasFDerivAt.comp_hasDerivAt 0 hg)).unique
     ((hasDerivAt_id 0).congr_of_eventuallyEq hℓg)
 
-/-- **The amplitude of a trajectory on a center graph solves the center equation.** Let
-`ι : E →L[ℝ] F`, let `A : E →ₗ[ℝ] F` be killed by `ℓ`, and let `n : E → F` vanish at `0` with
-derivative `N x` near `0`, where `N 0 = 0` and `N` has derivative `D` at `0`. Let `g` be a
-center graph: `g(0) = 0`, `ℓ (ι (g b)) = b` near `0`, with derivative `g'` near `0` and `g'`
-differentiable at `0`. Let `μ` be a trajectory, `ι μ' + A μ + n(μ) = 0` near `+∞`, which lies on
-the center graph, `μ = g (ℓ (ι μ))`, and tends to `0`. Then the amplitude `β = ℓ ∘ ι ∘ μ` solves
-the scalar center equation `β' = -κ β² + o(β²)` with derivative `β' = -ℓ (n (g β))` and fold
-coefficient `κ = ℓ (D (g' 0) (g' 0)) / 2`. -/
+/-- *The amplitude of a trajectory on a center graph solves the center equation.* Let
+{lean}`ι : E →L[ℝ] F`, let {lean}`A : E →ₗ[ℝ] F` be killed by {lean}`ℓ`, and let $`n : E \to F`
+vanish at $`0` with derivative $`N(x)` near $`0`, where {lean}`N 0 = 0` and {lean}`N` has derivative
+{lean}`D` at $`0`. Let {lean}`g` be a center graph: $`g(0) = 0`, $`\mathcal{l}(\iota(g(b))) = b`
+near $`0`, with derivative {lean}`g'` near $`0` and {lean}`g'` differentiable at $`0`. Let {lean}`μ`
+be a trajectory, $`\iota \mu' + A \mu + n(\mu) = 0` near $`+\infty`, which lies on the center graph,
+$`\mu = g(\mathcal{l}(\iota(\mu)))`, and tends to $`0`. Then the amplitude
+$`\beta = \mathcal{l} \circ \iota \circ \mu` solves the scalar center equation
+$`\beta' = -\kappa \beta^2 + o(\beta^2)` with derivative $`\beta' = -\mathcal{l}(n(g(\beta)))` and
+fold coefficient $`\kappa = \mathcal{l} (D (g' 0) (g' 0)) / 2`. -/
 theorem isCenterEquationSolution_centerAmplitude {ι : E →L[ℝ] F} {A : E →ₗ[ℝ] F} {μ μ' : ℝ → E}
     {w : E} (hn : ∀ᶠ x in 𝓝 0, HasFDerivAt n (N x) x) (hn₀ : n 0 = 0) (hN₀ : N 0 = 0)
     (hN : HasFDerivAt N D 0) (hg : ∀ᶠ b in 𝓝 0, HasDerivAt g (g' b) b)
@@ -242,8 +261,9 @@ theorem isCenterEquationSolution_centerAmplitude {ι : E →L[ℝ] F} {A : E →
     (hasDerivAt_neg_clm_comp_apply_comp (g'' := fun _ ↦ w) hN₀ hN hg.self_of_nhds hg' hg₀)
     (hasDerivAt_centerAmplitude hA hμ heq hgr hℓg hβ) hβ
 
-/-- **Derivatives of a curve near a center graph.** If `μ = g ∘ β + z` near `+∞`, then
-`μ' = β' • g'(β) + z'` and `μ'' = β'' • g'(β) + β'² • g''(β) + z''` near `+∞`. -/
+/-- *Derivatives of a curve near a center graph.* If $`\mu = g \circ \beta + z` near $`+\infty`,
+then $`\mu' = \beta' \cdot g'(\beta) + z'` and
+$`\mu'' = \beta'' \cdot g'(\beta) + \beta'^2 \cdot g''(\beta) + z''` near $`+\infty`. -/
 private theorem eventually_derivs_eq_of_eventuallyEq_add {β β' β'' : ℝ → ℝ}
     {μ μ' μ'' z z' z'' : ℝ → E} (hg : ∀ᶠ b in 𝓝 0, HasDerivAt g (g' b) b)
     (hg' : ∀ᶠ b in 𝓝 0, HasDerivAt g' (g'' b) b) (hβ : ∀ᶠ s in atTop, HasDerivAt β (β' s) s)
@@ -267,15 +287,17 @@ private theorem eventually_derivs_eq_of_eventuallyEq_add {β β' β'' : ℝ → 
   · simp only [Function.comp_apply]
     module
 
-/-- **The fold bounds.** Let `ι : E →L[ℝ] F`, let `A : E →ₗ[ℝ] F` be killed by `ℓ`, and let
-`n : E → F` vanish at `0` with derivative `N x` near `0`, where `N 0 = 0` and `N` has derivative
-`D` at `0`. Let `g` be a twice-differentiable center graph: `g(0) = 0`, `ℓ (ι (g b)) = b` near
-`0`, with derivatives `g'` and `g''` near `0` and `g''` bounded near `0`, and suppose that
-`ℓ (D (g' 0) (g' 0))`, twice the fold coefficient `κ`, is positive.
+/-- *The fold bounds.* Let {lean}`ι : E →L[ℝ] F`, let {lean}`A : E →ₗ[ℝ] F` be killed by {lean}`ℓ`,
+and let $`n : E \to F` vanish at $`0` with derivative $`N(x)` near $`0`, where {lean}`N 0 = 0` and
+{lean}`N` has derivative {lean}`D` at $`0`. Let {lean}`g` be a twice-differentiable center graph:
+$`g(0) = 0`, $`\mathcal{l}(\iota(g(b))) = b` near $`0`, with derivatives {lean}`g'` and {lean}`g''`
+near $`0` and {lean}`g''` bounded near $`0`, and suppose that {lean}`ℓ (D (g' 0) (g' 0))`, twice the
+fold coefficient $`\kappa`, is positive.
 
-Let `μ` be a trajectory, `ι μ' + A μ + n(μ) = 0` near `+∞`, with derivatives `μ'` and `μ''` near
-`+∞`, which lies on the center graph, `μ = g (ℓ (ι μ))`, tends to `0` and is not eventually `0`.
-Then `μ =Θ s⁻¹`, `μ' =Θ (s²)⁻¹` and `μ'' =Θ (s³)⁻¹` at `+∞`. -/
+Let {lean}`μ` be a trajectory, $`\iota \mu' + A \mu + n(\mu) = 0` near $`+\infty`, with derivatives
+{lean}`μ'` and {lean}`μ''` near $`+\infty`, which lies on the center graph,
+$`\mu = g(\mathcal{l}(\iota(\mu)))`, tends to $`0` and is not eventually $`0`. Then
+$`\mu =\Theta s^{-1}`, $`\mu' =\Theta (s^2)^{-1}` and $`\mu'' =\Theta (s^3)^{-1}` at $`+\infty`. -/
 theorem isTheta_of_centerGraph {ι : E →L[ℝ] F} {A : E →ₗ[ℝ] F} {μ μ' μ'' : ℝ → E}
     (hn : ∀ᶠ x in 𝓝 0, HasFDerivAt n (N x) x) (hn₀ : n 0 = 0) (hN₀ : N 0 = 0)
     (hN : HasFDerivAt N D 0) (hg : ∀ᶠ b in 𝓝 0, HasDerivAt g (g' b) b)
@@ -328,10 +350,12 @@ theorem isTheta_of_centerGraph {ι : E →L[ℝ] F} {A : E →ₗ[ℝ] F} {μ μ
 
 /-! ### Trajectories approaching a center graph exponentially -/
 
-/-- **The amplitude of a trajectory and its derivatives.** If `μ` solves
-`ι μ' + A μ + n(μ) = 0` near `+∞` with `ℓ ∘ A = 0`, then `β = ℓ ∘ ι ∘ μ` has derivative
-`ℓ (ι μ') = -ℓ (n(μ))`, and that has derivative `ℓ (ι μ'') = -ℓ (N(μ) μ')` once `μ → 0` and `n` has
-derivative `N x` near `0`. -/
+/-- *The amplitude of a trajectory and its derivatives.* If {lean}`μ` solves
+$`\iota \mu' + A \mu + n(\mu) = 0` near $`+\infty` with $`\mathcal{l} \circ A = 0`, then
+$`\beta = \mathcal{l} \circ \iota \circ \mu` has derivative
+$`\mathcal{l}(\iota(\mu')) = -\mathcal{l}(n(\mu))`, and that has derivative
+$`\mathcal{l}(\iota(\mu'')) = -\mathcal{l}(N(\mu)(\mu'))` once $`\mu \to 0` and {lean}`n` has
+derivative $`N(x)` near $`0`. -/
 private theorem centerAmplitude_derivs {ι : E →L[ℝ] F} {A : E →ₗ[ℝ] F} {μ μ' μ'' : ℝ → E}
     (hn : ∀ᶠ x in 𝓝 0, HasFDerivAt n (N x) x) (hA : ∀ x, ℓ (A x) = 0)
     (hμ : ∀ᶠ s in atTop, HasDerivAt μ (μ' s) s) (hμ' : ∀ᶠ s in atTop, HasDerivAt μ' (μ'' s) s)
@@ -355,9 +379,10 @@ private theorem centerAmplitude_derivs {ι : E →L[ℝ] F} {A : E →ₗ[ℝ] F
     ).congr_of_eventuallyEq ?_)
   filter_upwards [Ioi_mem_nhds has] with t ht using ha t ht.le
 
-/-- **The exponential branch.** If `μ = g ∘ β + z` near `+∞`, where the amplitude `β` and its
-derivative `β'` are `O(e^{-c s})`, `β'' = -ℓ (N(μ) μ')` with `N(μ) → 0`, and `z`, `z'`, `z''` are
-`O(e^{-c s})`, then so are `μ`, `μ'` and `μ''`. -/
+/-- *The exponential branch.* If $`\mu = g \circ \beta + z` near $`+\infty`, where the amplitude
+{lean}`β` and its derivative {lean}`β'` are $`O(e^{-c s})`, $`\beta'' = -\mathcal{l} (N(\mu) \mu')`
+with $`N(\mu) \to 0`, and {lean}`z`, {lean}`z'`, {lean}`z''` are $`O(e^{-c s})`, then so are
+{lean}`μ`, {lean}`μ'` and {lean}`μ''`. -/
 private theorem isBigO_exp_of_isBigO_exp_centerAmplitude {c : ℝ} (hc : 0 < c)
     {β β' β'' : ℝ → ℝ} {μ μ' μ'' z z' z'' : ℝ → E} (hg : HasDerivAt g (g' 0) 0)
     (hg'c : ContinuousAt g' 0) (hg'' : g'' =O[𝓝 0] fun _ ↦ (1 : ℝ)) (hg₀ : g 0 = 0)
@@ -395,10 +420,11 @@ private theorem isBigO_exp_of_isBigO_exp_centerAmplitude {c : ℝ} (hc : 0 < c)
   exact ⟨h₀, h₁, ((((hβ''O.smul hg'1).congr_right fun s ↦ by simp).add hβ'2).add hz₂).congr'
     (hμ''eq.mono fun s hs ↦ hs.symm) EventuallyEq.rfl⟩
 
-/-- **The second derivative of the amplitude.** If `β'' = -ℓ (N(μ) μ')`, where `μ = g ∘ β + z`
-and `μ' = β' • g'(β) + z'` near `+∞` with `z`, `z'` both `O(e^{-c s})` and `μ'` bounded, and `N` is
-strictly differentiable at `0`, then `β''` is `f'(β) β'` up to `O(e^{-c s})`, where
-`f'(b) = -ℓ (N(g b) (g' b))` is the derivative of the reduced vector field. -/
+/-- *The second derivative of the amplitude.* If $`\beta'' = -\mathcal{l} (N(\mu) \mu')`, where
+$`\mu = g \circ \beta + z` and $`\mu' = \beta' \cdot g'(\beta) + z'` near $`+\infty` with {lean}`z`,
+{lean}`z'` both $`O(e^{-c s})` and {lean}`μ'` bounded, and {lean}`N` is strictly differentiable at
+$`0`, then {lean}`β''` is $`f'(\beta) \beta'` up to $`O(e^{-c s})`, where
+$`f'(b) = -\mathcal{l} (N(g b) (g' b))` is the derivative of the reduced vector field. -/
 private theorem isBigO_exp_sub_mul_centerAmplitude {c : ℝ} {β β' β'' : ℝ → ℝ} {μ μ' z z' : ℝ → E}
     (hN : HasStrictFDerivAt N D 0) (hlim : Tendsto μ atTop (𝓝 0))
     (hgβ : Tendsto (fun s ↦ g (β s)) atTop (𝓝 0)) (hμ'1 : μ' =O[atTop] fun _ ↦ (1 : ℝ))
@@ -422,9 +448,10 @@ private theorem isBigO_exp_sub_mul_centerAmplitude {c : ℝ} {β β' β'' : ℝ 
   simp only [map_add, map_smul, sub_apply, map_sub, smul_eq_mul]
   ring
 
-/-- **The second derivative of the amplitude in the polynomial branch.** If `β` solves the center
-equation with `κ > 0`, is not eventually zero, and `β'' = f'(β) β' + O(e^{-c s})`, where `f'(0) = 0`
-and `f''(0) = -2κ`, then `β'' =Θ (s³)⁻¹`. -/
+/-- *The second derivative of the amplitude in the polynomial branch.* If {lean}`β` solves the
+center equation with $`\kappa > 0`, is not eventually zero, and
+$`\beta'' = f'(\beta) \beta' + O(e^{-c s})`, where $`f'(0) = 0` and $`f''(0) = -2\kappa`, then
+$`\beta'' =\Theta (s^3)^{-1}`. -/
 private theorem IsCenterEquationSolution.isTheta_of_isBigO_exp_sub_mul {c κ : ℝ} (hc : 0 < c)
     (hκ : 0 < κ) {β β' β'' f' : ℝ → ℝ} (h : IsCenterEquationSolution κ β β')
     (hne : ¬β =ᶠ[atTop] 0) (hf'₀ : f' 0 = 0) (hf' : HasDerivAt f' (-(2 * κ)) 0)
@@ -437,9 +464,10 @@ private theorem IsCenterEquationSolution.isTheta_of_isBigO_exp_sub_mul {c κ : �
   exact e.trans_isTheta
     (h₂.add_isLittleO (hR.trans_isLittleO (isLittleO_exp_neg_mul_inv_pow_atTop hc 3)))
 
-/-- **The polynomial branch.** If `μ = g ∘ β + z` near `+∞`, where `β` solves the center equation
-with `κ > 0` and is not eventually zero, `β'' =Θ (s³)⁻¹`, and `z`, `z'`, `z''` are `O(e^{-c s})`,
-then `μ =Θ s⁻¹`, `μ' =Θ (s²)⁻¹` and `μ'' =Θ (s³)⁻¹`. -/
+/-- *The polynomial branch.* If $`\mu = g \circ \beta + z` near $`+\infty`, where {lean}`β` solves
+the center equation with $`\kappa > 0` and is not eventually zero, $`\beta'' =\Theta (s^3)^{-1}`,
+and {lean}`z`, {lean}`z'`, {lean}`z''` are $`O(e^{-c s})`, then $`\mu =\Theta s^{-1}`,
+$`\mu' =\Theta (s^2)^{-1}` and $`\mu'' =\Theta (s^3)^{-1}`. -/
 private theorem isTheta_of_isCenterEquationSolution_centerAmplitude {c κ : ℝ} (hc : 0 < c)
     (hκ : 0 < κ) {β β' β'' : ℝ → ℝ} {μ μ' μ'' z z' z'' : ℝ → E} (hg : HasDerivAt g (g' 0) 0)
     (hg'c : ContinuousAt g' 0) (hv : g' 0 ≠ 0) (hg'' : g'' =O[𝓝 0] fun _ ↦ (1 : ℝ))
@@ -465,9 +493,10 @@ private theorem isTheta_of_isCenterEquationSolution_centerAmplitude {c κ : ℝ}
       (h.isLittleO_sq_smul_comp hκ hne hg'')).add_isLittleO
       (hz₂.trans_isLittleO (isLittleO_exp_neg_mul_inv_pow_atTop hc 3)))⟩
 
-/-- **The forcing of the amplitude.** If `μ = g ∘ β + z` near `+∞` with `z = O(e^{-c s})`, where
-`μ` and `g ∘ β` tend to `0`, and `n` has derivative `N x` near `0` with `N` continuous at `0`, then
-`ℓ (n(g β)) - ℓ (n(μ)) = O(e^{-c s})`. -/
+/-- *The forcing of the amplitude.* If $`\mu = g \circ \beta + z` near $`+\infty` with
+$`z = O(e^{-c s})`, where {lean}`μ` and $`g \circ \beta` tend to $`0`, and {lean}`n` has derivative
+$`N(x)` near $`0` with {lean}`N` continuous at $`0`, then
+$`\mathcal{l} (n(g \beta)) - \mathcal{l} (n(\mu)) = O(e^{-c s})`. -/
 private theorem isBigO_exp_sub_clm_comp {c : ℝ} {β : ℝ → ℝ} {μ z : ℝ → E}
     (hn : ∀ᶠ x in 𝓝 0, HasFDerivAt n (N x) x) (hNc : ContinuousAt N 0)
     (hlim : Tendsto μ atTop (𝓝 0)) (hgβ : Tendsto (fun s ↦ g (β s)) atTop (𝓝 0))
@@ -479,22 +508,24 @@ private theorem isBigO_exp_sub_clm_comp {c : ℝ} {β : ℝ → ℝ} {μ z : ℝ
       (hz₀.neg_left.congr' (hμz.mono fun s hs ↦ by simp [hs]) EventuallyEq.rfl))).congr'
     (.of_forall fun s ↦ by simp) EventuallyEq.rfl
 
-/-- **Exponential decay or the fold bounds near a center graph.** Let `ι : E →L[ℝ] F`, let
-`A : E →ₗ[ℝ] F` be killed by `ℓ`, and let `n : E → F` vanish at `0` with derivative `N x` near `0`,
-where `N 0 = 0` and `N` is strictly differentiable at `0` with derivative `D`. Let `g` be a
-twice-differentiable center graph: `g(0) = 0`, `ℓ (ι (g b)) = b` near `0`, with derivatives `g'` and
-`g''` near `0` and `g''` bounded near `0`, and suppose that `ℓ (D (g' 0) (g' 0))`, twice the fold
-coefficient `κ`, is positive.
+/-- *Exponential decay or the fold bounds near a center graph.* Let {lean}`ι : E →L[ℝ] F`, let
+{lean}`A : E →ₗ[ℝ] F` be killed by {lean}`ℓ`, and let $`n : E \to F` vanish at $`0` with derivative
+$`N(x)` near $`0`, where {lean}`N 0 = 0` and {lean}`N` is strictly differentiable at $`0` with
+derivative {lean}`D`. Let {lean}`g` be a twice-differentiable center graph: $`g(0) = 0`,
+$`\mathcal{l}(\iota(g(b))) = b` near $`0`, with derivatives {lean}`g'` and {lean}`g''` near $`0` and
+{lean}`g''` bounded near $`0`, and suppose that {lean}`ℓ (D (g' 0) (g' 0))`, twice the fold
+coefficient $`\kappa`, is positive.
 
-Let `μ` be a trajectory, `ι μ' + A μ + n(μ) = 0` near `+∞`, with derivatives `μ'` and `μ''` near
-`+∞`, which tends to `0` and approaches the center graph exponentially in `C²`: near `+∞`,
-`μ = g (ℓ (ι μ)) + z` where `z`, its derivative `z'` and its second derivative `z''` are
-`O(e^{-c s})` for some `c > 0`. Then either `μ`, `μ'` and `μ''` are all `O(e^{-c s})`, or
-`μ =Θ s⁻¹`, `μ' =Θ (s²)⁻¹` and `μ'' =Θ (s³)⁻¹` at `+∞`.
+Let {lean}`μ` be a trajectory, $`\iota \mu' + A \mu + n(\mu) = 0` near $`+\infty`, with derivatives
+{lean}`μ'` and {lean}`μ''` near $`+\infty`, which tends to $`0` and approaches the center graph
+exponentially in $`C^2`: near $`+\infty`, $`\mu = g(\mathcal{l}(\iota(\mu))) + z` where {lean}`z`,
+its derivative {lean}`z'` and its second derivative {lean}`z''` are $`O(e^{-c s})` for some
+$`c > 0`. Then either {lean}`μ`, {lean}`μ'` and {lean}`μ''` are all $`O(e^{-c s})`, or
+$`\mu =\Theta s^{-1}`, $`\mu' =\Theta (s^2)^{-1}` and $`\mu'' =\Theta (s^3)^{-1}` at $`+\infty`.
 
 The first case occurs for a trajectory approaching the critical point along a transverse stable
-direction; the trajectories on the center graph itself, `z = 0`, are those of
-`TauCeti.isTheta_of_centerGraph`. -/
+direction; the trajectories on the center graph itself, $`z = 0`, are those of
+{name}`TauCeti.isTheta_of_centerGraph`. -/
 theorem isBigO_exp_or_isTheta_of_centerGraph_add {c : ℝ} (hc : 0 < c) {ι : E →L[ℝ] F}
     {A : E →ₗ[ℝ] F} {μ μ' μ'' z z' z'' : ℝ → E} (hn : ∀ᶠ x in 𝓝 0, HasFDerivAt n (N x) x)
     (hn₀ : n 0 = 0) (hN₀ : N 0 = 0) (hN : HasStrictFDerivAt N D 0)

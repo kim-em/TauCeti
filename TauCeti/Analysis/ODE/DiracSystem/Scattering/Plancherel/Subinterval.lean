@@ -8,19 +8,22 @@ module
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Plancherel.Basic
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Subinterval.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirac Plancherel identity of a subinterval
 
-Write `a_{s→t}` for the transmission coefficient of the translated potential `q(s + ·)` at time
-`t - s`. The finite-time Plancherel identity on the subinterval reads
-`∫ log |a_{s→t}(x)| dx = (π/2) ∫_s^t |q|²`
-(`TauCeti.integral_log_norm_diracScatteringA_comp_add`); its cut-off form for the potential
-`q 1_{(s, t)}` is `TauCeti.integral_log_norm_diracScatteringA_indicator_Ioo`.
+Write $`a_{s\to t}` for the transmission coefficient of the translated potential $`q(s + \cdot)` at
+time $`t - s`. The finite-time Plancherel identity on the subinterval reads
+$`\int \log |a_{s\to t}(x)| \, dx = \frac{\pi}{2} \int_s^t |q|^2`
+({forward}`TauCeti.integral_log_norm_diracScatteringA_comp_add`); its cut-off form for the potential
+$`q 1_{(s, t)}` is {forward}`TauCeti.integral_log_norm_diracScatteringA_indicator_Ioo`.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §9.
 -/
 
@@ -33,9 +36,9 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {s t : ℝ}
 
-/-- **The Plancherel identity of a subinterval.** For `q` square integrable on `[s, t]`, the
-transmission coefficient `a_{s→t}` of the translated potential satisfies
-`∫ log |a_{s→t}(x)| dx = (π/2) ∫_s^t |q|²`. -/
+/-- *The Plancherel identity of a subinterval.* For {lean}`q` square integrable on $`[s, t]`, the
+transmission coefficient $`a_{s\to t}` of the translated potential satisfies
+$`\int \log |a_{s\to t}(x)| \, dx = \frac{\pi}{2} \int_s^t |q|^2`. -/
 theorem integral_log_norm_diracScatteringA_comp_add
     (hq : MemLp q 2 (volume.restrict (Icc s t))) (hst : s ≤ t) :
     ∫ x : ℝ, Real.log ‖diracScatteringA (fun u ↦ q (s + u)) (t - s) x‖ =
@@ -46,9 +49,9 @@ theorem integral_log_norm_diracScatteringA_comp_add
     intervalIntegral.integral_comp_add_left (fun r ↦ ‖q r‖ ^ 2) s]
   simp
 
-/-- **The Plancherel identity of a subinterval, cut-off form.** For `0 ≤ s ≤ t` and `q` square
-integrable on `[s, t]`, the potential `q 1_{(s, t)}` satisfies
-`∫ log |a(t, x)| dx = (π/2) ∫_s^t |q|²`. -/
+/-- *The Plancherel identity of a subinterval, cut-off form.* For $`0 \le s \le t` and {lean}`q`
+square integrable on $`[s, t]`, the potential $`q 1_{(s, t)}` satisfies
+$`\int \log |a(t, x)| \, dx = \frac{\pi}{2} \int_s^t |q|^2`. -/
 theorem integral_log_norm_diracScatteringA_indicator_Ioo
     (hq : MemLp q 2 (volume.restrict (Icc s t))) (hs : 0 ≤ s) (hst : s ≤ t) :
     ∫ x : ℝ, Real.log ‖diracScatteringA ((Ioo s t).indicator q) t x‖ =

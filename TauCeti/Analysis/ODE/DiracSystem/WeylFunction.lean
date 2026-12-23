@@ -10,51 +10,64 @@ public import TauCeti.Analysis.ODE.DiracSystem.ZeroFree
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl discs and the Weyl function of the Dirac system
 
-Let `q` be a potential and let `Θ = (A, C)` and `Φ = (B, D)` be the Neumann and Dirichlet solutions
-of the Dirac system `Ω X' = z X - Q_q X`, the columns of the fundamental matrix
-`M_q(t, z) = [[A, B], [C, D]]` (`TauCeti.diracFundamentalMatrix`). For `w ∈ ℂ` the solution
-`Φ + wΘ = M_q(·, z) (w, 1)` is written `(u, v)`.
+Let $`q` be a potential and let $`\Theta = (A, C)` and $`\Phi = (B, D)` be the Neumann and Dirichlet
+solutions of the Dirac system $`\Omega X' = z X - Q_q X`, the columns of the fundamental matrix
+$`M_q(t, z) = [[A, B], [C, D]]` ({name}`TauCeti.diracFundamentalMatrix`). For $`w \in \mathbb{C}`
+the solution $`\Phi + w\Theta = M_q(\cdot, z)(w, 1)` is written $`(u, v)`.
 
-For `z` in the upper half-plane and `t ≥ 0`, the **Weyl disc** (`TauCeti.diracWeylDisc`) is
-`D_t(z) = {w : Im z ∫₀ᵗ |Φ(s, z) + wΘ(s, z)|² ds ≤ Im w}`. By the Christoffel–Darboux identity
-(`TauCeti.im_conj_mul_diracFundamentalMatrix_mulVec`), `Im (conj u(t) v(t))` equals
-`-Im w + Im z ∫₀ᵗ |Φ + wΘ|²`, so `D_t(z)` is also described at the single time `t`:
+For $`z` in the upper half-plane and $`t \ge 0`, the *Weyl disc* ({forward}`TauCeti.diracWeylDisc`)
+is
+$`D_t(z) = \{w : \operatorname{Im} z \int_0^t |\Phi(s, z) + w\Theta(s, z)|^2 \, ds \le \operatorname{Im} w\}`.
+By the Christoffel–Darboux identity ({name}`TauCeti.im_conj_mul_diracFundamentalMatrix_mulVec`),
+$`\operatorname{Im}(\operatorname{conj}(u(t)) v(t))` equals
+$`-\operatorname{Im} w + \operatorname{Im} z \int_0^t |\Phi + w\Theta|^2`, so $`D_t(z)` is also
+described at the single time $`t`:
 
-* `TauCeti.mem_diracWeylDisc_iff_im_conj_mul_nonpos`: `w ∈ D_t(z)` iff `Im (conj u(t) v(t)) ≤ 0`;
-* `TauCeti.mem_diracWeylDisc_iff_norm_le`: `w ∈ D_t(z)` iff `|E~(t, z) + w E(t, z)|` is at most
-  `|E~#(t, z) + w E#(t, z)|`, for the Hermite–Biehler functions `E = A - iC` and `E~ = B - iD`
-  (`TauCeti.diracHermiteBiehler`, `TauCeti.diracHermiteBiehlerDirichlet`), since `u - iv` and
-  `u + iv` are `E~ + wE` and `E~# + wE#` at time `t`;
-* `TauCeti.diracWeylDisc_eq_closedBall`: for `t > 0` and `Im z > 0`, `D_t(z)` is a closed disc of
-  radius `1 / (2 Im z ∫₀ᵗ |Θ(s, z)|² ds)`, because `|E|² - |E#|² = 4 Im z ∫₀ᵗ |Θ|²` and
-  `E E~# - E~ E# = 2i`;
-* `TauCeti.neg_div_mem_diracWeylDisc`: the point `-E~(t, z) / E(t, z)`, where `u - iv` vanishes,
-  lies in `D_t(z)`;
-* `TauCeti.diracWeylDisc_subset_diracWeylDisc`: the discs decrease in `t`.
+* {forward}`TauCeti.mem_diracWeylDisc_iff_im_conj_mul_nonpos`: $`w \in D_t(z)` iff
+  $`\operatorname{Im}(\operatorname{conj}(u(t)) v(t)) \le 0`;
+* {forward}`TauCeti.mem_diracWeylDisc_iff_norm_le`: $`w \in D_t(z)` iff
+  $`|\tilde{E}(t, z) + w E(t, z)|` is at most $`|\tilde{E}^\#(t, z) + w E^\#(t, z)|`, for the
+  Hermite–Biehler functions $`E = A - iC` and $`\tilde{E} = B - iD`
+  ({name}`TauCeti.diracHermiteBiehler`, {name}`TauCeti.diracHermiteBiehlerDirichlet`), since
+  $`u - iv` and $`u + iv` are $`\tilde{E} + wE` and $`\tilde{E}^\# + wE^\#` at time $`t`;
+* {forward}`TauCeti.diracWeylDisc_eq_closedBall`: for $`t > 0` and $`\operatorname{Im} z > 0`,
+  $`D_t(z)` is a closed disc of radius
+  $`1 / (2 \operatorname{Im} z \int_0^t |\Theta(s, z)|^2 \, ds)`, because
+  $`|E|^2 - |E^\#|^2 = 4 \operatorname{Im} z \int_0^t |\Theta|^2` and
+  $`E \tilde{E}^\# - \tilde{E} E^\# = 2i`;
+* {forward}`TauCeti.neg_div_mem_diracWeylDisc`: the point $`-\tilde{E}(t, z) / E(t, z)`, where
+  $`u - iv` vanishes, lies in $`D_t(z)`;
+* {forward}`TauCeti.diracWeylDisc_subset_diracWeylDisc`: the discs decrease in $`t`.
 
-**The limit point property.** For `Im z > 0` the Neumann solution is not square-integrable on
-`(0, ∞)` (`TauCeti.not_integrableOn_norm_sq_diracFundamentalMatrix`), so
-`∫₀ᵗ |Θ(s, z)|² ds → ∞` (`TauCeti.tendsto_integral_norm_sq_diracFundamentalMatrix_atTop`), the
-radii shrink to `0`, and the nested discs meet in a single point, the **Weyl function** `m(z)`
-(`TauCeti.diracWeylFunction`, `TauCeti.iInter₂_diracWeylDisc_eq_singleton`). It is the unique
-`w` for which `Φ + wΘ` is square-integrable on `(0, ∞)`
-(`TauCeti.integrableOn_norm_sq_diracFundamentalMatrix_mulVec_iff`), `Im m(z) > 0`
-(`TauCeti.im_diracWeylFunction_pos`), and `-E~(t, z) / E(t, z) → m(z)` as `t → ∞` with error at
-most the diameter of `D_t(z)` (`TauCeti.norm_neg_div_sub_diracWeylFunction_le`,
-`TauCeti.tendsto_neg_div_diracWeylFunction`). For the zero potential `m = i`
-(`TauCeti.diracWeylFunction_zero_potential`).
+*The limit point property.* For $`\operatorname{Im} z > 0` the Neumann solution is not
+square-integrable on $`(0, \infty)`
+({forward}`TauCeti.not_integrableOn_norm_sq_diracFundamentalMatrix`), so
+$`\int_0^t |\Theta(s, z)|^2 \, ds \to \infty`
+({forward}`TauCeti.tendsto_integral_norm_sq_diracFundamentalMatrix_atTop`), the radii shrink to
+$`0`, and the nested discs meet in a single point, the *Weyl function* $`m(z)`
+({forward}`TauCeti.diracWeylFunction`, {forward}`TauCeti.iInter₂_diracWeylDisc_eq_singleton`). It is
+the unique $`w` for which $`\Phi + w\Theta` is square-integrable on $`(0, \infty)`
+({forward}`TauCeti.integrableOn_norm_sq_diracFundamentalMatrix_mulVec_iff`),
+$`\operatorname{Im} m(z) > 0` ({forward}`TauCeti.im_diracWeylFunction_pos`), and
+$`-\tilde{E}(t, z) / E(t, z) \to m(z)` as $`t \to \infty` with error at most the diameter of
+$`D_t(z)` ({forward}`TauCeti.norm_neg_div_sub_diracWeylFunction_le`,
+{forward}`TauCeti.tendsto_neg_div_diracWeylFunction`). For the zero potential $`m = i`
+({forward}`TauCeti.diracWeylFunction_zero_potential`).
 
-The proof of the limit point property is the classical one. If `Θ` were square-integrable, pick
-`w` in every disc; then `Φ + wΘ`, and hence `Φ`, would be square-integrable too, while
-`1 = |AD - BC| ≤ (|A|² + |B|² + |C|² + |D|²) / 2` at every time, by `det M = 1`.
+The proof of the limit point property is the classical one. If $`\Theta` were square-integrable,
+pick $`w` in every disc; then $`\Phi + w\Theta`, and hence $`\Phi`, would be square-integrable too,
+while $`1 = |AD - BC| \le (|A|^2 + |B|^2 + |C|^2 + |D|^2) / 2` at every time, by $`\det M = 1`.
 
 ## References
 
-* R. Romanov, *Canonical systems and de Branges spaces*, arXiv:1408.6022, §8, Theorem 15 and
+* R. Romanov, _Canonical systems and de Branges spaces_, arXiv:1408.6022, §8, Theorem 15 and
   Lemma 23.
 -/
 
@@ -66,14 +79,17 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ} {z w : ℂ}
 
-/-- The **Weyl disc** `D_t(z)` of the Dirac system with potential `q`: the set of `w ∈ ℂ` with
-`Im z ∫₀ᵗ |Φ(s, z) + w Θ(s, z)|² ds ≤ Im w`, where `Θ = (A, C)` and `Φ = (B, D)` are the Neumann
-and Dirichlet solutions, so that `Φ + wΘ = M_q(·, z) (w, 1)`. -/
+/-- The *Weyl disc* $`D_t(z)` of the Dirac system with potential {lean}`q`: the set of
+$`w \in \mathbb{C}` with
+$`\operatorname{Im} z \int_0^t |\Phi(s, z) + w \Theta(s, z)|^2 \, ds \le \operatorname{Im} w`, where
+$`\Theta = (A, C)` and $`\Phi = (B, D)` are the Neumann and Dirichlet solutions, so that
+$`\Phi + w\Theta = M_q(\cdot, z)(w, 1)`. -/
 def diracWeylDisc (q : ℝ → ℂ) (t : ℝ) (z : ℂ) : Set ℂ :=
   {w | z.im * ∫ s in (0 : ℝ)..t, (‖(diracFundamentalMatrix q s z *ᵥ ![w, 1]) 0‖ ^ 2 +
       ‖(diracFundamentalMatrix q s z *ᵥ ![w, 1]) 1‖ ^ 2) ≤ w.im}
 
-/-- Membership in the Weyl disc: `w ∈ D_t(z)` iff `Im z ∫₀ᵗ |Φ(s, z) + w Θ(s, z)|² ds ≤ Im w`. -/
+/-- Membership in the Weyl disc: $`w \in D_t(z)` iff
+$`\operatorname{Im} z \int_0^t |\Phi(s, z) + w \Theta(s, z)|^2 \, ds \le \operatorname{Im} w`. -/
 @[simp]
 theorem mem_diracWeylDisc :
     w ∈ diracWeylDisc q t z ↔
@@ -81,8 +97,8 @@ theorem mem_diracWeylDisc :
         ‖(diracFundamentalMatrix q s z *ᵥ ![w, 1]) 1‖ ^ 2) ≤ w.im :=
   Iff.rfl
 
-/-- `w ∈ D_t(z)` exactly when the solution `(u, v) = Φ + wΘ` satisfies `Im (conj u v) ≤ 0` at time
-`t`. -/
+/-- $`w \in D_t(z)` exactly when the solution $`(u, v) = \Phi + w\Theta` satisfies
+$`\operatorname{Im}(\operatorname{conj}(u, v)) \le 0` at time {lean}`t`. -/
 theorem mem_diracWeylDisc_iff_im_conj_mul_nonpos (hq : IntegrableOn q (uIcc 0 t)) :
     w ∈ diracWeylDisc q t z ↔
       (conj ((diracFundamentalMatrix q t z *ᵥ ![w, 1]) 0) *
@@ -92,9 +108,11 @@ theorem mem_diracWeylDisc_iff_im_conj_mul_nonpos (hq : IntegrableOn q (uIcc 0 t)
   rw [mem_diracWeylDisc, ← h]
   constructor <;> intro h' <;> linarith
 
-/-- `w ∈ D_t(z)` exactly when `|E~(t, z) + w E(t, z)| ≤ |E~#(t, z) + w E#(t, z)|`, with the
-Hermite–Biehler functions `E = A - iC`, `E~ = B - iD` and their reflections
-`E#(t, z) = conj E(t, conj z)`, `E~#(t, z) = conj E~(t, conj z)`. -/
+/-- $`w \in D_t(z)` exactly when
+$`|\tilde{E}(t, z) + w E(t, z)| \le |\tilde{E}^\#(t, z) + w E^\#(t, z)|`, with the Hermite–Biehler
+functions $`E = A - iC`, $`\tilde{E} = B - iD` and their reflections
+$`E^\#(t, z) = \operatorname{conj}(E(t, \operatorname{conj}(z)))`,
+$`\tilde{E}^\#(t, z) = \operatorname{conj}(\tilde{E}(t, \operatorname{conj}(z)))`. -/
 theorem mem_diracWeylDisc_iff_norm_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) :
     w ∈ diracWeylDisc q t z ↔
       ‖diracHermiteBiehlerDirichlet q t z + w * diracHermiteBiehler q t z‖ ≤
@@ -117,7 +135,7 @@ theorem mem_diracWeylDisc_iff_norm_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 �
     ring
   constructor <;> intro h <;> linarith
 
-/-- The Weyl disc `D_t(z)` is closed. -/
+/-- The Weyl disc $`D_t(z)` is closed. -/
 theorem isClosed_diracWeylDisc (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) :
     IsClosed (diracWeylDisc q t z) := by
   have h : diracWeylDisc q t z = {w | ‖diracHermiteBiehlerDirichlet q t z +
@@ -127,18 +145,20 @@ theorem isClosed_diracWeylDisc (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) :
   rw [h]
   exact isClosed_le (by fun_prop) (by fun_prop)
 
-/-- In the closed upper half-plane, the point `-E~(t, z) / E(t, z)`, where `u - iv` vanishes for
-the solution `(u, v) = Φ + wΘ`, lies in the Weyl disc `D_t(z)`. -/
+/-- In the closed upper half-plane, the point $`-\tilde{E}(t, z) / E(t, z)`, where $`u - iv`
+vanishes for the solution $`(u, v) = \Phi + w\Theta`, lies in the Weyl disc $`D_t(z)`. -/
 theorem neg_div_mem_diracWeylDisc (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     -diracHermiteBiehlerDirichlet q t z / diracHermiteBiehler q t z ∈ diracWeylDisc q t z := by
   rw [mem_diracWeylDisc_iff_norm_le hq ht, div_mul_cancel₀ _ (diracHermiteBiehler_ne_zero hq ht hz),
     add_neg_cancel, norm_zero]
   exact norm_nonneg _
 
-/-- **The Weyl disc is a disc.** For `t > 0` and `Im z > 0`, `D_t(z)` is the closed disc of radius
-`1 / (2 Im z ∫₀ᵗ |Θ(s, z)|² ds)` centred at `-(conj E E~ - conj E# E~#) / (|E|² - |E#|²)`, with
-`E = E(t, z)`, `E~ = E~(t, z)` and the reflections `E#(t, z) = conj E(t, conj z)`,
-`E~#(t, z) = conj E~(t, conj z)`. -/
+/-- *The Weyl disc is a disc.* For $`t > 0` and $`\operatorname{Im} z > 0`, $`D_t(z)` is the closed
+disc of radius $`1 / (2 \operatorname{Im} z \int_0^t |\Theta(s, z)|^2 \, ds)` centred at
+$`-(\operatorname{conj}(E) \tilde{E} - \operatorname{conj}(E^\#) \tilde{E}^\#) / (|E|^2 - |E^\#|^2)`,
+with $`E = E(t, z)`, $`\tilde{E} = \tilde{E}(t, z)` and the reflections
+$`E^\#(t, z) = \operatorname{conj}(E(t, \operatorname{conj}(z)))`,
+$`\tilde{E}^\#(t, z) = \operatorname{conj}(\tilde{E}(t, \operatorname{conj}(z)))`. -/
 theorem diracWeylDisc_eq_closedBall (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t) (hz : 0 < z.im) :
     diracWeylDisc q t z = closedBall
       (-(conj (diracHermiteBiehler q t z) * diracHermiteBiehlerDirichlet q t z -
@@ -188,8 +208,8 @@ theorem diracWeylDisc_eq_closedBall (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t)
   · nlinarith
   · nlinarith
 
-/-- **The Weyl discs are nested.** In the closed upper half-plane, `D_t(z) ⊆ D_s(z)` for
-`0 ≤ s ≤ t`. -/
+/-- *The Weyl discs are nested.* In the closed upper half-plane, $`D_t(z) \subseteq D_s(z)` for
+$`0 \le s \le t`. -/
 theorem diracWeylDisc_subset_diracWeylDisc {s : ℝ} (hq : IntegrableOn q (Icc 0 t)) (hs : 0 ≤ s)
     (hst : s ≤ t) (hz : 0 ≤ z.im) : diracWeylDisc q t z ⊆ diracWeylDisc q s z := fun w hw ↦ by
   refine le_trans (mul_le_mul_of_nonneg_left ?_ hz) hw
@@ -197,7 +217,7 @@ theorem diracWeylDisc_subset_diracWeylDisc {s : ℝ} (hq : IntegrableOn q (Icc 0
     (Eventually.of_forall fun _ ↦ by positivity)
     (intervalIntegrable_norm_sq_diracFundamentalMatrix_mulVec hq (hs.trans hst) z _)
 
-/-- In the upper half-plane, the Weyl discs `D_t(z)`, `t ≥ 0`, have a common point. -/
+/-- In the upper half-plane, the Weyl discs $`D_t(z)`, $`t \ge 0`, have a common point. -/
 theorem exists_forall_mem_diracWeylDisc (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 < z.im) :
     ∃ w, ∀ t, 0 ≤ t → w ∈ diracWeylDisc q t z := by
   -- The discs `D_{n + 1}(z)` are nested, nonempty and closed, and `D_1(z)` is compact.
@@ -216,8 +236,8 @@ theorem exists_forall_mem_diracWeylDisc (hq : LocallyIntegrableOn q (Ici 0)) (hz
   exact diracWeylDisc_subset_diracWeylDisc (hq.integrableOn_Icc_of_Ici _) ht (by linarith) hz.le
     (mem_iInter.1 hw n)
 
-/-- `|Y(s)|²` is almost everywhere strongly measurable on `(0, ∞)` for every solution
-`Y(s) = M(s, z) v`. -/
+/-- $`|Y(s)|^2` is almost everywhere strongly measurable on $`(0, \infty)` for every solution
+$`Y(s) = M(s, z) v`. -/
 private theorem aestronglyMeasurable_norm_sq_diracFundamentalMatrix_mulVec
     (hq : LocallyIntegrableOn q (Ici 0)) (z : ℂ) (v : Fin 2 → ℂ) :
     AEStronglyMeasurable (fun s ↦ ‖(diracFundamentalMatrix q s z *ᵥ v) 0‖ ^ 2 +
@@ -227,8 +247,8 @@ private theorem aestronglyMeasurable_norm_sq_diracFundamentalMatrix_mulVec
   exact (((((hc 0).norm).pow 2).add (((hc 1).norm).pow 2)).mono Ioi_subset_Ici_self)
     |>.aestronglyMeasurable measurableSet_Ioi
 
-/-- If the solutions `M(·, z) v` and `M(·, z) v'` are square-integrable on `(0, ∞)`, so is
-`M(·, z) (a v + b v')`. -/
+/-- If the solutions $`M(\cdot, z) v` and $`M(\cdot, z) v'` are square-integrable on $`(0, \infty)`,
+so is $`M(\cdot, z) (a v + b v')`. -/
 private theorem integrableOn_norm_sq_diracFundamentalMatrix_mulVec_smul_add_smul
     (hq : LocallyIntegrableOn q (Ici 0)) {v v' : Fin 2 → ℂ}
     (hv : IntegrableOn (fun s ↦ ‖(diracFundamentalMatrix q s z *ᵥ v) 0‖ ^ 2 +
@@ -248,8 +268,8 @@ private theorem integrableOn_norm_sq_diracFundamentalMatrix_mulVec_smul_add_smul
     mul_pow] at h ⊢
   nlinarith [h 0, h 1]
 
-/-- If `w` lies in every Weyl disc `D_t(z)`, `Im z > 0`, then `Φ + wΘ` is square-integrable on
-`(0, ∞)`. -/
+/-- If {lean}`w` lies in every Weyl disc $`D_t(z)`, $`\operatorname{Im} z > 0`, then
+$`\Phi + w\Theta` is square-integrable on $`(0, \infty)`. -/
 private theorem integrableOn_norm_sq_of_forall_mem_diracWeylDisc
     (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 < z.im)
     (hw : ∀ t, 0 ≤ t → w ∈ diracWeylDisc q t z) :
@@ -264,8 +284,8 @@ private theorem integrableOn_norm_sq_of_forall_mem_diracWeylDisc
       le_div_iff₀ hz, mul_comm]
     exact hw n n.cast_nonneg
 
-/-- At every time, `|A|² + |B|² + |C|² + |D|² ≥ 2` for the entries of the fundamental matrix,
-because `AD - BC = 1`. -/
+/-- At every time, $`|A|^2 + |B|^2 + |C|^2 + |D|^2 \ge 2` for the entries of the fundamental matrix,
+because $`AD - BC = 1`. -/
 private theorem two_le_norm_sq_diracFundamentalMatrix (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ) :
     2 ≤ ‖diracFundamentalMatrix q t z 0 0‖ ^ 2 + ‖diracFundamentalMatrix q t z 1 0‖ ^ 2 +
       (‖diracFundamentalMatrix q t z 0 1‖ ^ 2 + ‖diracFundamentalMatrix q t z 1 1‖ ^ 2) := by
@@ -278,8 +298,8 @@ private theorem two_le_norm_sq_diracFundamentalMatrix (hq : IntegrableOn q (uIcc
   nlinarith [sq_nonneg (‖diracFundamentalMatrix q t z 0 0‖ - ‖diracFundamentalMatrix q t z 1 1‖),
     sq_nonneg (‖diracFundamentalMatrix q t z 0 1‖ - ‖diracFundamentalMatrix q t z 1 0‖)]
 
-/-- **The limit point property.** In the upper half-plane the Neumann solution `Θ = (A, C)` of
-the Dirac system is not square-integrable on `(0, ∞)`. -/
+/-- *The limit point property.* In the upper half-plane the Neumann solution $`\Theta = (A, C)` of
+the Dirac system is not square-integrable on $`(0, \infty)`. -/
 theorem not_integrableOn_norm_sq_diracFundamentalMatrix (hq : LocallyIntegrableOn q (Ici 0))
     (hz : 0 < z.im) :
     ¬ IntegrableOn (fun s ↦ ‖diracFundamentalMatrix q s z 0 0‖ ^ 2 +
@@ -302,8 +322,8 @@ theorem not_integrableOn_norm_sq_diracFundamentalMatrix (hq : LocallyIntegrableO
         (le_abs_self _))
     (hΘ.add hΦ)
 
-/-- The Neumann energy `∫₀ᵗ |Θ(r, z)|² dr` is monotone in `t ≥ 0`, for the Neumann solution
-`Θ = (A, C)`. -/
+/-- The Neumann energy $`\int_0^t |\Theta(r, z)|^2 \, dr` is monotone in $`t \ge 0`, for the Neumann
+solution $`\Theta = (A, C)`. -/
 theorem integral_norm_sq_diracFundamentalMatrix_mono {s : ℝ} (hq : IntegrableOn q (Icc 0 t))
     (hs : 0 ≤ s) (hst : s ≤ t) (z : ℂ) :
     ∫ r in (0 : ℝ)..s, (‖diracFundamentalMatrix q r z 0 0‖ ^ 2 +
@@ -316,8 +336,8 @@ theorem integral_norm_sq_diracFundamentalMatrix_mono {s : ℝ} (hq : IntegrableO
   exact intervalIntegral.integral_mono_interval le_rfl hs hst
     (Eventually.of_forall fun _ ↦ by positivity) hi
 
-/-- In the upper half-plane, `∫₀ᵗ |Θ(s, z)|² ds → ∞` as `t → ∞`, for the Neumann solution
-`Θ = (A, C)`. -/
+/-- In the upper half-plane, $`\int_0^t |\Theta(s, z)|^2 \, ds \to \infty` as $`t \to \infty`, for
+the Neumann solution $`\Theta = (A, C)`. -/
 theorem tendsto_integral_norm_sq_diracFundamentalMatrix_atTop
     (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 < z.im) :
     Tendsto (fun t ↦ ∫ s in (0 : ℝ)..t,
@@ -339,8 +359,8 @@ theorem tendsto_integral_norm_sq_diracFundamentalMatrix_atTop
     exact (integral_norm_sq_diracFundamentalMatrix_mono (hq.integrableOn_Icc_of_Ici t)
       n.cast_nonneg hnt z).trans ht.le
 
-/-- Two points of the Weyl disc `D_t(z)`, `t > 0`, `Im z > 0`, are at distance at most its diameter
-`1 / (Im z ∫₀ᵗ |Θ(s, z)|² ds)`. -/
+/-- Two points of the Weyl disc $`D_t(z)`, $`t > 0`, $`\operatorname{Im} z > 0`, are at distance at
+most its diameter $`1 / (\operatorname{Im} z \int_0^t |\Theta(s, z)|^2 \, ds)`. -/
 theorem norm_sub_le_of_mem_diracWeylDisc {w' : ℂ} (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t)
     (hz : 0 < z.im) (hw : w ∈ diracWeylDisc q t z) (hw' : w' ∈ diracWeylDisc q t z) :
     ‖w - w'‖ ≤ (z.im * ∫ s in (0 : ℝ)..t,
@@ -351,10 +371,10 @@ theorem norm_sub_le_of_mem_diracWeylDisc {w' : ℂ} (hq : IntegrableOn q (Icc 0 
   refine h.trans_eq ?_
   rw [← two_mul, mul_assoc, mul_inv, mul_inv_cancel_left₀ two_ne_zero]
 
-/-- The **Weyl function** `m(z)` of the Dirac system with potential `q`. For `z` in the upper
-half-plane and `q` locally integrable on `[0, ∞)` it is the unique point common to all Weyl discs
-`D_t(z)`, `t ≥ 0` (`TauCeti.iInter₂_diracWeylDisc_eq_singleton`); outside the upper half-plane
-its value is not meaningful. -/
+/-- The *Weyl function* $`m(z)` of the Dirac system with potential {lean}`q`. For {lean}`z` in the
+upper half-plane and {lean}`q` locally integrable on $`[0, \infty)` it is the unique point common to
+all Weyl discs $`D_t(z)`, $`t \ge 0` ({forward}`TauCeti.iInter₂_diracWeylDisc_eq_singleton`);
+outside the upper half-plane its value is not meaningful. -/
 noncomputable def diracWeylFunction (q : ℝ → ℂ) (z : ℂ) : ℂ :=
   Classical.epsilon fun w ↦ ∀ t, 0 ≤ t → w ∈ diracWeylDisc q t z
 
@@ -374,8 +394,8 @@ theorem eq_diracWeylFunction_of_forall_mem (hq : LocallyIntegrableOn q (Ici 0)) 
   exact norm_sub_le_of_mem_diracWeylDisc (hq.integrableOn_Icc_of_Ici t) ht hz (hw t ht.le)
     (diracWeylFunction_mem_diracWeylDisc hq hz ht.le)
 
-/-- **The limit point property.** In the upper half-plane the Weyl discs `D_t(z)`, `t ≥ 0`, meet in
-the single point `m(z)`. -/
+/-- *The limit point property.* In the upper half-plane the Weyl discs $`D_t(z)`, $`t \ge 0`, meet
+in the single point $`m(z)`. -/
 theorem iInter₂_diracWeylDisc_eq_singleton (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 < z.im) :
     ⋂ t ≥ (0 : ℝ), diracWeylDisc q t z = {diracWeylFunction q z} := by
   ext w
@@ -383,8 +403,8 @@ theorem iInter₂_diracWeylDisc_eq_singleton (hq : LocallyIntegrableOn q (Ici 0)
   exact ⟨eq_diracWeylFunction_of_forall_mem hq hz,
     fun h t ht ↦ h ▸ diracWeylFunction_mem_diracWeylDisc hq hz ht⟩
 
-/-- **The Weyl solution.** `Φ + m(z) Θ` is square-integrable on `(0, ∞)`, and `m(z)` is the only
-`w` with `Φ + wΘ` square-integrable on `(0, ∞)`. -/
+/-- *The Weyl solution.* $`\Phi + m(z) \Theta` is square-integrable on $`(0, \infty)`, and $`m(z)`
+is the only {lean}`w` with $`\Phi + w\Theta` square-integrable on $`(0, \infty)`. -/
 theorem integrableOn_norm_sq_diracFundamentalMatrix_mulVec_iff
     (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 < z.im) :
     IntegrableOn (fun s ↦ ‖(diracFundamentalMatrix q s z *ᵥ ![w, 1]) 0‖ ^ 2 +
@@ -415,8 +435,10 @@ theorem im_diracWeylFunction_pos (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 < 
   exact integral_norm_sq_diracFundamentalMatrix_mulVec_pos (hq.integrableOn_Icc_of_Ici 1) one_pos
     z fun h ↦ by simpa using congrFun h 1
 
-/-- **Approximation of the Weyl function.** For `t > 0` and `Im z > 0`, `-E~(t, z) / E(t, z)` is
-within the diameter `1 / (Im z ∫₀ᵗ |Θ(s, z)|² ds)` of the Weyl disc `D_t(z)` from `m(z)`. -/
+/-- *Approximation of the Weyl function.* For $`t > 0` and $`\operatorname{Im} z > 0`,
+$`-\tilde{E}(t, z) / E(t, z)` is within the diameter
+$`1 / (\operatorname{Im} z \int_0^t |\Theta(s, z)|^2 \, ds)` of the Weyl disc $`D_t(z)` from
+$`m(z)`. -/
 theorem norm_neg_div_sub_diracWeylFunction_le (hq : LocallyIntegrableOn q (Ici 0)) (ht : 0 < t)
     (hz : 0 < z.im) :
     ‖-diracHermiteBiehlerDirichlet q t z / diracHermiteBiehler q t z - diracWeylFunction q z‖ ≤
@@ -426,7 +448,7 @@ theorem norm_neg_div_sub_diracWeylFunction_le (hq : LocallyIntegrableOn q (Ici 0
     (neg_div_mem_diracWeylDisc (hq.integrableOn_Icc_of_Ici t) ht.le hz.le)
     (diracWeylFunction_mem_diracWeylDisc hq hz ht.le)
 
-/-- In the upper half-plane, `-E~(t, z) / E(t, z) → m(z)` as `t → ∞`. -/
+/-- In the upper half-plane, $`-\tilde{E}(t, z) / E(t, z) \to m(z)` as $`t \to \infty`. -/
 theorem tendsto_neg_div_diracWeylFunction (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 < z.im) :
     Tendsto (fun t ↦ -diracHermiteBiehlerDirichlet q t z / diracHermiteBiehler q t z) atTop
       (𝓝 (diracWeylFunction q z)) := by
@@ -437,8 +459,8 @@ theorem tendsto_neg_div_diracWeylFunction (hq : LocallyIntegrableOn q (Ici 0)) (
   filter_upwards [eventually_gt_atTop 0] with t ht
   exact norm_neg_div_sub_diracWeylFunction_le hq ht hz
 
-/-- **The free Dirac system.** For the zero potential the Weyl function is `m(z) = i` in the upper
-half-plane, since `-E~(t, z) / E(t, z) = i` for every `t ≥ 0`. -/
+/-- *The free Dirac system.* For the zero potential the Weyl function is $`m(z) = i` in the upper
+half-plane, since $`-\tilde{E}(t, z) / E(t, z) = i` for every $`t \ge 0`. -/
 theorem diracWeylFunction_zero_potential (hz : 0 < z.im) : diracWeylFunction 0 z = I := by
   have hq : LocallyIntegrableOn (0 : ℝ → ℂ) (Ici 0) := locallyIntegrableOn_zero
   refine (eq_diracWeylFunction_of_forall_mem hq hz fun t ht ↦ ?_).symm

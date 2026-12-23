@@ -14,50 +14,57 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Function.JacobianOneDim
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Liouville–Green theorem on an arbitrary open interval
 
-Let `I = (a₁, a₂)` be an open interval of `ℝ`, with `-∞ ≤ a₁ < a₂ ≤ ∞`, let `f` be positive and
-`C²` and `g` continuous on `I`, let `ξ` be a primitive of `f^{1/2}` there, and let
+Let $`I = (a_1, a_2)` be an open interval of $`\mathbb{R}`, with
+$`-\infty \le a_1 < a_2 \le \infty`, let $`f` be positive and $`C^2` and $`g` continuous on $`I`,
+let $`\xi` be a primitive of $`f^{1/2}` there, and let
 
-  `Φ = f^{-1/4} (f^{-1/4})'' - g f^{-1/2}`
+  $`\Phi = f^{-1/4} (f^{-1/4})'' - g f^{-1/2}`
 
-be the error-control function. The equation `w'' = (f + g) w` has two Liouville–Green
-solutions, each controlled at one end of `I`:
+be the error-control function. The equation $`w'' = (f + g) w` has two Liouville–Green
+solutions, each controlled at one end of $`I`:
 
-* if `Φ` is integrable on `(x, a₂)` for every `x ∈ I`, there is a solution
-  `w₂ = f^{-1/4} e^{-ξ} (1 + ε₂)` with, for `V₂(x) = ∫ₓ^{a₂} |Φ|`,
-  `|ε₂(x)| ≤ exp(V₂(x) / 2) - 1` and `f^{-1/2}(x) |ε₂'(x)| / 2 ≤ exp(V₂(x) / 2) - 1`
-  (`TauCeti.exists_liouvilleGreen_right`);
-* if `Φ` is integrable on `(a₁, x)` for every `x ∈ I`, there is a solution
-  `w₁ = f^{-1/4} e^{ξ} (1 + ε₁)` with the same bounds for `V₁(x) = ∫_{a₁}^x |Φ|`
-  (`TauCeti.exists_liouvilleGreen_left`).
+* if $`\Phi` is integrable on $`(x, a_2)` for every $`x \in I`, there is a solution
+  $`w_2 = f^{-1/4} e^{-\xi} (1 + \varepsilon_2)` with, for $`V_2(x) = \int_x^{a_2} |\Phi|`,
+  $`|\varepsilon_2(x)| \le \exp(V_2(x) / 2) - 1` and
+  $`f^{-1/2}(x) |\varepsilon_2'(x)| / 2 \le \exp(V_2(x) / 2) - 1`
+  ({forward}`TauCeti.exists_liouvilleGreen_right`);
+* if $`\Phi` is integrable on $`(a_1, x)` for every $`x \in I`, there is a solution
+  $`w_1 = f^{-1/4} e^{\xi} (1 + \varepsilon_1)` with the same bounds for
+  $`V_1(x) = \int_{a_1}^x |\Phi|` ({forward}`TauCeti.exists_liouvilleGreen_left`).
 
-This is DLMF 2.7.20–2.7.25 (Olver, Chapter 6, Theorem 2.1) in full generality. The interval is
-given as an open, order-connected set `I`, and the integrals over `(x, a₂)` and `(a₁, x)` are
-written as integrals over `Ioi x ∩ I` and `Iio x ∩ I`. The case `I = (a, ∞)` of the first
-statement is `TauCeti.exists_liouvilleGreen_atTop`.
+This is DLMF 2.7.20–2.7.25 (Olver, Chapter 6, Theorem 2.1) in full generality. The interval is given
+as an open, order-connected set $`I`, and the integrals over $`(x, a_2)` and $`(a_1, x)` are written
+as integrals over $`(x, \infty) \cap I` and $`(-\infty, x) \cap I`. The case $`I = (a, \infty)` of
+the first statement is {name}`TauCeti.exists_liouvilleGreen_atTop`.
 
 ## Proof
 
-Every case is reduced to `TauCeti.exists_liouvilleGreen_atTop` by a change of the independent
-variable. If `x = φ(t)` is an increasing `C³` bijection from `J` onto `I` and `u = φ'^{-1/2}`,
-then `w` solves `w'' = (f + g) w` on `I` exactly when `W = u · w ∘ φ` solves
-`W'' = (F + G) W` on `J`, with `F = φ'² f ∘ φ` and `G = φ'² g ∘ φ + u''/u`, because
-`(u · h ∘ φ)'' = u'' · h ∘ φ + u φ'² · h'' ∘ φ` for every `C²` function `h`. The same identity,
-applied to `h = f^{-1/4}`, shows that the error-control function of the new equation is
-`φ' · Φ ∘ φ`: the differential `Φ(x) dx` is invariant, so the variations `V` agree, and so do the
-relative errors `ε`. The reductions use `x = b - 1/t` from `(c, ∞)` when `I` is bounded above by
-`b`, and `x = log t` from `(0, ∞)` when `I = ℝ`; the left end is the right end of the reflected
-interval `-I`.
+Every case is reduced to {name}`TauCeti.exists_liouvilleGreen_atTop` by a change of the independent
+variable. If $`x = \varphi(t)` is an increasing $`C^3` bijection from $`J` onto $`I` and
+$`u = \varphi'^{-1/2}`, then $`w` solves $`w'' = (f + g) w` on $`I` exactly when
+$`W = u \cdot w \circ \varphi` solves $`W'' = (F + G) W` on $`J`, with
+$`F = \varphi'^2 f \circ \varphi` and $`G = \varphi'^2 g \circ \varphi + u''/u`, because
+$`(u \cdot h \circ \varphi)'' = u'' \cdot h \circ \varphi + u \varphi'^2 \cdot h'' \circ \varphi`
+for every $`C^2` function $`h`. The same identity, applied to $`h = f^{-1/4}`, shows that the
+error-control function of the new equation is $`\varphi' \cdot \Phi \circ \varphi`: the differential
+$`\Phi(x) dx` is invariant, so the variations $`V` agree, and so do the relative errors
+$`\varepsilon`. The reductions use $`x = b - 1/t` from $`(c, \infty)` when $`I` is bounded above by
+$`b`, and $`x = \log t` from $`(0, \infty)` when $`I = \mathbb{R}`; the left end is the right end of
+the reflected interval $`-I`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 6, §2.
 * NIST Digital Library of Mathematical Functions, §2.7(iii), equations (2.7.20)–(2.7.25),
-  <https://dlmf.nist.gov/2.7.iii>.
+  {url}`https://dlmf.nist.gov/2.7.iii`.
 -/
 
 public section
@@ -67,7 +74,7 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The right-end Liouville–Green theorem on `I`, for all admissible data. -/
+/-- The right-end Liouville–Green theorem on {lean}`I`, for all admissible data. -/
 private def LiouvilleGreenRight (I : Set ℝ) : Prop :=
   ∀ ⦃f ξ : ℝ → ℝ⦄ ⦃g Φ : ℝ → ℂ⦄, ContDiffOn ℝ 2 f I → (∀ x ∈ I, 0 < f x) → ContinuousOn g I →
     (∀ x ∈ I, HasDerivAt ξ (√(f x)) x) →
@@ -80,7 +87,7 @@ private def LiouvilleGreenRight (I : Set ℝ) : Prop :=
         ‖ε x‖ ≤ Real.exp ((∫ v in Ioi x ∩ I, ‖Φ v‖) / 2) - 1 ∧
         ‖deriv ε x‖ / (2 * √(f x)) ≤ Real.exp ((∫ v in Ioi x ∩ I, ‖Φ v‖) / 2) - 1
 
-/-- The half-line `(a, ∞)` is `TauCeti.exists_liouvilleGreen_atTop`. -/
+/-- The half-line $`(a, \infty)` is {name}`TauCeti.exists_liouvilleGreen_atTop`. -/
 private lemma liouvilleGreenRight_Ioi (a : ℝ) : LiouvilleGreenRight (Ioi a) := by
   intro f ξ g Φ hf hf0 hg hξ hΦ hΦi
   have hI (x : ℝ) (hx : x ∈ Ioi a) : Ioi x ∩ Ioi a = Ioi x :=
@@ -89,7 +96,7 @@ private lemma liouvilleGreenRight_Ioi (a : ℝ) : LiouvilleGreenRight (Ioi a) :=
     fun x hx ↦ hI x hx ▸ hΦi x hx
   exact ⟨w, ε, hw, hε, fun x hx ↦ by rw [hI x hx]; exact h x hx⟩
 
-/-- `(D² a)^{-1/4} = D^{-1/2} a^{-1/4}` for positive `D` and `a`. -/
+/-- $`(D^2 a)^{-1/4} = D^{-1/2} a^{-1/4}` for positive {lean}`D` and {lean}`a`. -/
 private lemma rpow_sq_mul_rpow {D a : ℝ} (hD : 0 < D) (ha : 0 < a) :
     (D ^ 2 * a) ^ (-(1 / 4) : ℝ) = D ^ (-(1 / 2) : ℝ) * a ^ (-(1 / 4) : ℝ) := by
   rw [Real.mul_rpow (by positivity) ha.le, ← Real.rpow_natCast, ← Real.rpow_mul hD.le]
@@ -103,7 +110,8 @@ private lemma rpow_sq_mul_sqrt {a : ℝ} (ha : 0 < a) : (a ^ (-(1 / 4) : ℝ)) ^
   rw [Real.sqrt_eq_rpow, ← Real.rpow_natCast, ← Real.rpow_mul ha.le, ← Real.rpow_add ha]
   norm_num
 
-/-- The error-control function of the transformed equation is `φ' · Φ ∘ φ`. -/
+/-- The error-control function of the transformed equation is $`\varphi' \cdot \Phi \circ \varphi`.
+-/
 private lemma liouvilleGreen_control_comp {I J : Set ℝ} (hI : IsOpen I) (hJ : IsOpen J)
     {φ : ℝ → ℝ} (hφ : ContDiffOn ℝ 3 φ J) (hd : ∀ t ∈ J, 0 < deriv φ t) (hφJ : MapsTo φ J I)
     {f : ℝ → ℝ} {g Φ : ℝ → ℂ} (hf : ContDiffOn ℝ 2 f I) (hf0 : ∀ x ∈ I, 0 < f x)
@@ -145,8 +153,8 @@ private lemma liouvilleGreen_control_comp {I J : Set ℝ} (hI : IsOpen I) (hJ : 
   field_simp
   ring
 
-/-- If `W = φ'^{-1/2} · (w ∘ φ)` solves the transformed equation at `t`, then `w` solves
-`w'' = (f + g) w` at `φ t`. -/
+/-- If $`W = \varphi'^{-1/2} \cdot (w \circ \varphi)` solves the transformed equation at {lean}`t`,
+then {lean}`w` solves $`w'' = (f + g) w` at {lean}`φ t`. -/
 private lemma iteratedDeriv_two_eq_of_comp {I J : Set ℝ} (hI : IsOpen I) (hJ : IsOpen J)
     {φ : ℝ → ℝ} (hφ : ContDiffOn ℝ 3 φ J) (hd : ∀ t ∈ J, 0 < deriv φ t) (hφJ : MapsTo φ J I)
     {f : ℝ → ℝ} {g W w : ℝ → ℂ} (hw : ContDiffOn ℝ 2 w I)
@@ -176,9 +184,10 @@ private lemma iteratedDeriv_two_eq_of_comp {I J : Set ℝ} (hI : IsOpen I) (hJ :
   push_cast at hW
   linear_combination hW + w (φ t) * hc
 
-/-- The Liouville–Green solution on `J` of the equation transformed by `x = φ(t)`. With
-`u = φ'^{-1/2}`, the transformed coefficients are `φ'² f ∘ φ` and `φ'² g ∘ φ + u''/u`, and the
-transformed error-control function is `φ' Φ ∘ φ`. -/
+/-- The Liouville–Green solution on {lean}`J` of the equation transformed by $`x = \varphi(t)`. With
+$`u = \varphi'^{-1/2}`, the transformed coefficients are $`\varphi'^2 f \circ \varphi` and
+$`\varphi'^2 g \circ \varphi + u''/u`, and the transformed error-control function is
+$`\varphi' \Phi \circ \varphi`. -/
 private lemma LiouvilleGreenRight.exists_comp {I J : Set ℝ} (hI : IsOpen I) (hJ : IsOpen J)
     {φ ψ : ℝ → ℝ} (hφ : ContDiffOn ℝ 3 φ J) (hd : ∀ t ∈ J, 0 < deriv φ t)
     (hφm : StrictMonoOn φ J) (hφJ : MapsTo φ J I) (hψI : MapsTo ψ I J)
@@ -243,9 +252,10 @@ private lemma LiouvilleGreenRight.exists_comp {I J : Set ℝ} (hI : IsOpen I) (h
   rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (hd t ht).le] at hEd
   exact ⟨hW2, hWf, hEb, hEd⟩
 
-/-- The right-end Liouville–Green theorem is invariant under an increasing `C³` change of
-variable `x = φ(t)` from `J` onto `I`, with inverse `ψ`: a solution `W` for the transformed data
-on `J` gives the solution `w = φ'^{1/2} ∘ ψ · W ∘ ψ` on `I`, with the same relative error. -/
+/-- The right-end Liouville–Green theorem is invariant under an increasing $`C^3` change of variable
+$`x = \varphi(t)` from {lean}`J` onto {lean}`I`, with inverse {lean}`ψ`: a solution $`W` for the
+transformed data on {lean}`J` gives the solution $`w = \varphi'^{1/2} \circ \psi \cdot W \circ \psi`
+on {lean}`I`, with the same relative error. -/
 private lemma LiouvilleGreenRight.of_comp {I J : Set ℝ} (hI : IsOpen I) (hJ : IsOpen J)
     {φ ψ : ℝ → ℝ} (hφ : ContDiffOn ℝ 3 φ J) (hd : ∀ t ∈ J, 0 < deriv φ t)
     (hφm : StrictMonoOn φ J) (hψ : ContDiffOn ℝ 2 ψ I) (hφJ : MapsTo φ J I)
@@ -291,7 +301,7 @@ private lemma LiouvilleGreenRight.of_comp {I J : Set ℝ} (hI : IsOpen I) (hJ : 
     have := (hd t ht).ne'
     field_simp
 
-/-- The whole line, through `x = log t` from `(0, ∞)`. -/
+/-- The whole line, through $`x = \log t` from $`(0, \infty)`. -/
 private lemma liouvilleGreenRight_univ : LiouvilleGreenRight univ :=
   LiouvilleGreenRight.of_comp isOpen_univ isOpen_Ioi
     (Real.contDiffOn_log.mono fun _ ht ↦ (mem_Ioi.1 ht).ne')
@@ -299,7 +309,7 @@ private lemma liouvilleGreenRight_univ : LiouvilleGreenRight univ :=
     Real.contDiff_exp.contDiffOn (mapsTo_univ _ _) (fun x _ ↦ Real.exp_pos x)
     (fun x _ ↦ Real.log_exp x) (fun _ ht ↦ Real.exp_log ht) (liouvilleGreenRight_Ioi 0)
 
-/-- An open interval that is unbounded above is `(a, ∞)` or the whole line. -/
+/-- An open interval that is unbounded above is $`(a, \infty)` or the whole line. -/
 private lemma liouvilleGreenRight_of_not_bddAbove {I : Set ℝ} (hI : IsOpen I)
     (hIc : I.OrdConnected) (hb : ¬BddAbove I) : LiouvilleGreenRight I := by
   by_cases hbb : BddBelow I
@@ -308,7 +318,7 @@ private lemma liouvilleGreenRight_of_not_bddAbove {I : Set ℝ} (hI : IsOpen I)
   · rw [hIc.isPreconnected.eq_univ_of_unbounded hbb hb]
     exact liouvilleGreenRight_univ
 
-/-- A nonempty open interval bounded above by `b = sup I`, through `x = b - 1 / t`. -/
+/-- A nonempty open interval bounded above by $`b = \sup I`, through $`x = b - 1 / t`. -/
 private lemma liouvilleGreenRight_of_bddAbove {I : Set ℝ} (hI : IsOpen I) (hIc : I.OrdConnected)
     (hne : I.Nonempty) (hb : BddAbove I) : LiouvilleGreenRight I := by
   set b := sSup I
@@ -346,13 +356,15 @@ private lemma liouvilleGreenRight_of_bddAbove {I : Set ℝ} (hI : IsOpen I) (hIc
     exact inv_pos.2 (pow_pos ht.1 2)
   · exact (contDiffOn_const.sub contDiffOn_id).inv fun x hx ↦ (sub_pos.2 (hIb x hx)).ne'
 
-/-- **The Liouville–Green theorem, solution controlled at the right end.** Let `I` be an open
-interval `(a₁, a₂)`, let `f` be positive and `C²` and `g` continuous on `I`, let `ξ` be a
-primitive of `f^{1/2}` there, and let `Φ = f^{-1/4} (f^{-1/4})'' - g f^{-1/2}` be integrable on
-`(x, a₂)` for every `x ∈ I`. Then `w'' = (f + g) w` has a solution `w`, `C²` on `I`, of the form
-`w = f^{-1/4} e^{-ξ} (1 + ε)` with `ε` differentiable and, for `V(x) = ∫ₓ^{a₂} |Φ|`,
-`|ε(x)| ≤ exp(V(x) / 2) - 1` and `|ε'(x)| / (2 f(x)^{1/2}) ≤ exp(V(x) / 2) - 1`
-(DLMF 2.7.20–2.7.25; Olver, Chapter 6, Theorem 2.1). -/
+/-- *The Liouville–Green theorem, solution controlled at the right end.* Let {lean}`I` be an open
+interval $`(a_1, a_2)`, let {lean}`f` be positive and $`C^2` and {lean}`g` continuous on {lean}`I`,
+let {lean}`ξ` be a primitive of $`f^{1/2}` there, and let
+$`\Phi = f^{-1/4} (f^{-1/4})'' - g f^{-1/2}` be integrable on $`(x, a_2)` for every $`x \in I`. Then
+$`w'' = (f + g) w` has a solution $`w`, $`C^2` on {lean}`I`, of the form
+$`w = f^{-1/4} e^{-\xi} (1 + \varepsilon)` with $`\varepsilon` differentiable and, for
+$`V(x) = \int_x^{a_2} |\Phi|`, $`|\varepsilon(x)| \le \exp(V(x) / 2) - 1` and
+$`|\varepsilon'(x)| / (2 f(x)^{1/2}) \le \exp(V(x) / 2) - 1` (DLMF 2.7.20–2.7.25; Olver, Chapter 6,
+Theorem 2.1). -/
 theorem exists_liouvilleGreen_right {I : Set ℝ} (hI : IsOpen I) (hIc : I.OrdConnected)
     {f ξ : ℝ → ℝ} {g Φ : ℝ → ℂ} (hf : ContDiffOn ℝ 2 f I) (hf0 : ∀ x ∈ I, 0 < f x)
     (hg : ContinuousOn g I) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
@@ -370,13 +382,15 @@ theorem exists_liouvilleGreen_right {I : Set ℝ} (hI : IsOpen I) (hIc : I.OrdCo
   · exact liouvilleGreenRight_of_bddAbove hI hIc hne hb hf hf0 hg hξ hΦ hΦi
   · exact liouvilleGreenRight_of_not_bddAbove hI hIc hb hf hf0 hg hξ hΦ hΦi
 
-/-- **The Liouville–Green theorem, solution controlled at the left end.** Let `I` be an open
-interval `(a₁, a₂)`, let `f` be positive and `C²` and `g` continuous on `I`, let `ξ` be a
-primitive of `f^{1/2}` there, and let `Φ = f^{-1/4} (f^{-1/4})'' - g f^{-1/2}` be integrable on
-`(a₁, x)` for every `x ∈ I`. Then `w'' = (f + g) w` has a solution `w`, `C²` on `I`, of the form
-`w = f^{-1/4} e^{ξ} (1 + ε)` with `ε` differentiable and, for `V(x) = ∫_{a₁}^x |Φ|`,
-`|ε(x)| ≤ exp(V(x) / 2) - 1` and `|ε'(x)| / (2 f(x)^{1/2}) ≤ exp(V(x) / 2) - 1`
-(DLMF 2.7.20–2.7.25; Olver, Chapter 6, Theorem 2.1). -/
+/-- *The Liouville–Green theorem, solution controlled at the left end.* Let {lean}`I` be an open
+interval $`(a_1, a_2)`, let {lean}`f` be positive and $`C^2` and {lean}`g` continuous on {lean}`I`,
+let {lean}`ξ` be a primitive of $`f^{1/2}` there, and let
+$`\Phi = f^{-1/4} (f^{-1/4})'' - g f^{-1/2}` be integrable on $`(a_1, x)` for every $`x \in I`. Then
+$`w'' = (f + g) w` has a solution $`w`, $`C^2` on {lean}`I`, of the form
+$`w = f^{-1/4} e^{\xi} (1 + \varepsilon)` with $`\varepsilon` differentiable and, for
+$`V(x) = \int_{a_1}^x |\Phi|`, $`|\varepsilon(x)| \le \exp(V(x) / 2) - 1` and
+$`|\varepsilon'(x)| / (2 f(x)^{1/2}) \le \exp(V(x) / 2) - 1` (DLMF 2.7.20–2.7.25; Olver, Chapter 6,
+Theorem 2.1). -/
 theorem exists_liouvilleGreen_left {I : Set ℝ} (hI : IsOpen I) (hIc : I.OrdConnected)
     {f ξ : ℝ → ℝ} {g Φ : ℝ → ℂ} (hf : ContDiffOn ℝ 2 f I) (hf0 : ∀ x ∈ I, 0 < f x)
     (hg : ContinuousOn g I) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)

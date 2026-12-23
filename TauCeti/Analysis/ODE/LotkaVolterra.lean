@@ -16,56 +16,67 @@ import TauCeti.Analysis.ODE.APrioriBound
 import TauCeti.Analysis.ODE.ExistUnique
 import TauCeti.Analysis.ODE.ScalarLinear
 import TauCeti.Analysis.SpecialFunctions.Log.SubMulLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lotka–Volterra predator–prey system
 
-In the Lotka–Volterra model a population of prey `x` grows at rate `α` and is eaten at rate
-`β y` by a population of predators `y`, which die at rate `γ` and grow at rate `δ x` by eating:
+In the Lotka–Volterra model a population of prey $`x` grows at rate $`\alpha` and is eaten at rate
+$`\beta y` by a population of predators $`y`, which die at rate $`\gamma` and grow at rate
+$`\delta x` by eating:
 
-  `x' = x (α - β y)`,  `y' = y (δ x - γ)`.
+  $`x' = x(\alpha - \beta y)`,  $`y' = y(\delta x - \gamma)`.
 
-This file states the model as the vector field `TauCeti.lotkaVolterraField α β γ δ` on `ℝ × ℝ`,
-whose solutions (in the sense of Mathlib's `IsIntegralCurveOn`, with one-sided derivatives at the
-ends of the set of times that belong to it) enter every statement as hypotheses, and proves:
+This file states the model as the vector field {forward_lean}`TauCeti.lotkaVolterraField α β γ δ` on
+$`\mathbb{R} \times \mathbb{R}`, whose solutions (in the sense of Mathlib's
+{name}`IsIntegralCurveOn`, with one-sided derivatives at the ends of the set of times that belong to
+it) enter every statement as hypotheses, and proves:
 
-* along a solution on any interval of times the coordinates are `x(t) = exp (∫ (α - β y)) x(t₀)`
-  and `y(t) = exp (∫ (δ x - γ)) y(t₀)`, so a solution that starts in the open quadrant stays
-  there, and the function `δ x - γ log x + β y - α log y` is constant along it;
+* along a solution on any interval of times the coordinates are
+  $`x(t) = \exp\left(\int (\alpha - \beta y)\right) x(t_0)` and
+  $`y(t) = \exp\left(\int (\delta x - \gamma)\right) y(t_0)`, so a solution that starts in the open
+  quadrant stays there, and the function $`\delta x - \gamma \log x + \beta y - \alpha \log y` is
+  constant along it;
 * for positive parameters this first integral has its minimum on the open quadrant at the
-  equilibrium `(γ / δ, α / β)`, and its sublevel sets in the open quadrant are compact;
+  equilibrium $`(\gamma / \delta, \alpha / \beta)`, and its sublevel sets in the open quadrant are
+  compact;
 * consequently, for positive parameters, from every point of the open quadrant there is exactly
   one solution defined for all times;
-* Volterra's principle: if a solution returns to its starting point at time `T`, the averages of
-  `x` and `y` over `[0, T]` are the equilibrium values `γ / δ` and `α / β`.
+* Volterra's principle: if a solution returns to its starting point at time $`T`, the averages of
+  $`x` and $`y` over $`[0, T]` are the equilibrium values $`\gamma / \delta` and $`\alpha / \beta`.
 
 The statements about a single solution hold for all real parameters (Volterra's principle needs
-`β ≠ 0` and `δ ≠ 0`), and on every order-connected set of times, such as `[0, ∞)`, `[0, T)` or
-`(-T, 0]`; this is what lets the a priori bound `ContDiff.exists_isIntegralCurve_of_isCompact`
-produce the global solutions.
+$`\beta \ne 0` and $`\delta \ne 0`), and on every order-connected set of times, such as
+$`[0, \infty)`, $`[0, T)` or $`(-T, 0]`; this is what lets the a priori bound
+{name}`ContDiff.exists_isIntegralCurve_of_isCompact` produce the global solutions.
 
 ## Main definitions
 
-* `TauCeti.lotkaVolterraField α β γ δ`: the field `(x, y) ↦ (x (α - β y), y (δ x - γ))`.
-* `TauCeti.lotkaVolterraIntegral α β γ δ`: the function `(x, y) ↦ δ x - γ log x + β y - α log y`.
+* {forward_lean}`TauCeti.lotkaVolterraField α β γ δ`: the field
+  $`(x, y) \mapsto (x(\alpha - \beta y), y(\delta x - \gamma))`.
+* {forward_lean}`TauCeti.lotkaVolterraIntegral α β γ δ`: the function
+  $`(x, y) \mapsto \delta x - \gamma \log x + \beta y - \alpha \log y`.
 
 ## Main results
 
-* `TauCeti.lotkaVolterra_fst_eq_exp`, `TauCeti.lotkaVolterra_snd_eq_exp`: the explicit forms of
-  the two coordinates, with the positivity statements `TauCeti.lotkaVolterra_fst_pos` and
-  `TauCeti.lotkaVolterra_snd_pos`.
-* `TauCeti.lotkaVolterraIntegral_eq`: the first integral is constant along every solution whose
-  coordinates do not vanish at one time.
-* `TauCeti.lotkaVolterraIntegral_div_div_le`: the minimum of the first integral at the equilibrium.
-* `TauCeti.isCompact_setOf_lotkaVolterraIntegral_le`: the sublevel sets of the first integral in
-  the open quadrant are compact.
-* `TauCeti.existsUnique_isIntegralCurve_lotkaVolterraField`: global existence and uniqueness from
-  every point of the open quadrant.
-* `TauCeti.integral_lotkaVolterra_of_eq`: Volterra's principle.
+* {forward}`TauCeti.lotkaVolterra_fst_eq_exp`, {forward}`TauCeti.lotkaVolterra_snd_eq_exp`: the
+  explicit forms of the two coordinates, with the positivity statements
+  {forward}`TauCeti.lotkaVolterra_fst_pos` and {forward}`TauCeti.lotkaVolterra_snd_pos`.
+* {forward}`TauCeti.lotkaVolterraIntegral_eq`: the first integral is constant along every solution
+  whose coordinates do not vanish at one time.
+* {forward}`TauCeti.lotkaVolterraIntegral_div_div_le`: the minimum of the first integral at the
+  equilibrium.
+* {forward}`TauCeti.isCompact_setOf_lotkaVolterraIntegral_le`: the sublevel sets of the first
+  integral in the open quadrant are compact.
+* {forward}`TauCeti.existsUnique_isIntegralCurve_lotkaVolterraField`: global existence and
+  uniqueness from every point of the open quadrant.
+* {forward}`TauCeti.integral_lotkaVolterra_of_eq`: Volterra's principle.
 
 ## References
 
-* G. Teschl, *Ordinary differential equations and dynamical systems*, Graduate Studies in
+* G. Teschl, _Ordinary differential equations and dynamical systems_, Graduate Studies in
   Mathematics 140, American Mathematical Society, 2012, Section 7.1 and Problem 7.2.
 -/
 
@@ -75,9 +86,10 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- The Lotka–Volterra predator–prey field for prey `x = z.1` and predators `y = z.2`:
-`(x, y) ↦ (x (α - β y), y (δ x - γ))`. The prey grow at rate `α` and are eaten at rate `β y`; the
-predators die at rate `γ` and grow at rate `δ x`. -/
+/-- The Lotka–Volterra predator–prey field for prey $`x` = {lean}`z.1` and predators $`y` =
+{lean}`z.2`: $`(x, y) \mapsto (x(\alpha - \beta y), y(\delta x - \gamma))`. The prey grow at rate
+{lean}`α` and are eaten at rate $`\beta y`; the predators die at rate {lean}`γ` and grow at rate
+$`\delta x`. -/
 def lotkaVolterraField (α β γ δ : ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
   (z.1 * (α - β * z.2), z.2 * (δ * z.1 - γ))
 
@@ -89,10 +101,11 @@ theorem lotkaVolterraField_fst (α β γ δ : ℝ) (z : ℝ × ℝ) :
 theorem lotkaVolterraField_snd (α β γ δ : ℝ) (z : ℝ × ℝ) :
     (lotkaVolterraField α β γ δ z).2 = z.2 * (δ * z.1 - γ) := (rfl)
 
-/-- The first integral `δ x - γ log x + β y - α log y` of the Lotka–Volterra predator–prey system,
-for prey `x = z.1` and predators `y = z.2`. It is constant along the solutions in the open quadrant
-(`TauCeti.lotkaVolterraIntegral_eq`). Off the open quadrant it uses Mathlib's junk value
-`Real.log 0 = 0` and `Real.log x = Real.log |x|`. -/
+/-- The first integral $`\delta x - \gamma \log x + \beta y - \alpha \log y` of the Lotka–Volterra
+predator–prey system, for prey $`x` = {lean}`z.1` and predators $`y` = {lean}`z.2`. It is constant
+along the solutions in the open quadrant ({forward}`TauCeti.lotkaVolterraIntegral_eq`). Off the open
+quadrant it uses Mathlib's junk value {lean}`Real.log 0 = 0` and
+{forward_lean}`Real.log x = Real.log |x|`. -/
 noncomputable def lotkaVolterraIntegral (α β γ δ : ℝ) (z : ℝ × ℝ) : ℝ :=
   δ * z.1 - γ * Real.log z.1 + β * z.2 - α * Real.log z.2
 
@@ -102,7 +115,7 @@ theorem lotkaVolterraIntegral_def (α β γ δ : ℝ) (z : ℝ × ℝ) :
 
 variable {α β γ δ : ℝ}
 
-/-- The Lotka–Volterra field vanishes at the equilibrium `(γ / δ, α / β)`. -/
+/-- The Lotka–Volterra field vanishes at the equilibrium $`(\gamma / \delta, \alpha / \beta)`. -/
 theorem lotkaVolterraField_div_div (hβ : β ≠ 0) (hδ : δ ≠ 0) :
     lotkaVolterraField α β γ δ (γ / δ, α / β) = 0 := by
   have e1 : β * (α / β) = α := by field_simp
@@ -117,20 +130,21 @@ theorem contDiff_lotkaVolterraField {n : WithTop ℕ∞} :
 
 variable {z : ℝ → ℝ × ℝ} {s : Set ℝ} {t t₀ : ℝ}
 
-/-- The prey coordinate of a solution solves `x' = x (α - β y)`. -/
+/-- The prey coordinate of a solution solves $`x' = x(\alpha - \beta y)`. -/
 private theorem hasDerivWithinAt_lotkaVolterra_fst
     (hz : IsIntegralCurveOn z (fun _ ↦ lotkaVolterraField α β γ δ) s) (ht : t ∈ s) :
     HasDerivWithinAt (fun u ↦ (z u).1) ((z t).1 * (α - β * (z t).2)) s t :=
   (hasFDerivAt_fst.comp_hasDerivWithinAt t (hz t ht)).congr_deriv (by simp)
 
-/-- The predator coordinate of a solution solves `y' = y (δ x - γ)`. -/
+/-- The predator coordinate of a solution solves $`y' = y(\delta x - \gamma)`. -/
 private theorem hasDerivWithinAt_lotkaVolterra_snd
     (hz : IsIntegralCurveOn z (fun _ ↦ lotkaVolterraField α β γ δ) s) (ht : t ∈ s) :
     HasDerivWithinAt (fun u ↦ (z u).2) ((z t).2 * (δ * (z t).1 - γ)) s t :=
   (hasFDerivAt_snd.comp_hasDerivWithinAt t (hz t ht)).congr_deriv (by simp)
 
-/-- Along a solution of the Lotka–Volterra system on an order-connected set of times `s`, the prey
-coordinate is `x t = exp (∫_{t₀}^t (α - β y)) x t₀` for all `t₀, t ∈ s`. -/
+/-- Along a solution of the Lotka–Volterra system on an order-connected set of times {lean}`s`, the
+prey coordinate is $`x(t) = \exp\left(\int_{t_0}^t (\alpha - \beta y)\right) x(t_0)` for all
+$`t_0, t \in s`. -/
 theorem lotkaVolterra_fst_eq_exp (hs : s.OrdConnected)
     (hz : IsIntegralCurveOn z (fun _ ↦ lotkaVolterraField α β γ δ) s) (ht₀ : t₀ ∈ s)
     (ht : t ∈ s) :
@@ -142,8 +156,9 @@ theorem lotkaVolterra_fst_eq_exp (hs : s.OrdConnected)
       (by simp only [smul_eq_mul]; ring)) ht₀ ht
   rwa [smul_eq_mul] at h
 
-/-- Along a solution of the Lotka–Volterra system on an order-connected set of times `s`, the
-predator coordinate is `y t = exp (∫_{t₀}^t (δ x - γ)) y t₀` for all `t₀, t ∈ s`. -/
+/-- Along a solution of the Lotka–Volterra system on an order-connected set of times {lean}`s`, the
+predator coordinate is $`y(t) = \exp\left(\int_{t_0}^t (\delta x - \gamma)\right) y(t_0)` for all
+$`t_0, t \in s`. -/
 theorem lotkaVolterra_snd_eq_exp (hs : s.OrdConnected)
     (hz : IsIntegralCurveOn z (fun _ ↦ lotkaVolterraField α β γ δ) s) (ht₀ : t₀ ∈ s)
     (ht : t ∈ s) :
@@ -187,10 +202,11 @@ theorem lotkaVolterra_snd_ne_zero (hs : s.OrdConnected)
   rw [lotkaVolterra_snd_eq_exp hs hz ht₀ ht]
   exact mul_ne_zero (Real.exp_pos _).ne' h
 
-/-- **The first integral of the Lotka–Volterra system.** Along a solution on an order-connected set
-of times `s` whose two coordinates are nonzero at a time `t₀ ∈ s` (for instance a solution that
-starts in the open quadrant), the function `δ x - γ log x + β y - α log y` takes the same value at
-every `t ∈ s` as at `t₀`. This holds for all real parameters. -/
+/-- *The first integral of the Lotka–Volterra system.* Along a solution on an order-connected set of
+times {lean}`s` whose two coordinates are nonzero at a time $`t_0 \in s` (for instance a solution
+that starts in the open quadrant), the function
+$`\delta x - \gamma \log x + \beta y - \alpha \log y` takes the same value at every $`t \in s` as at
+{lean}`t₀`. This holds for all real parameters. -/
 theorem lotkaVolterraIntegral_eq (hs : s.OrdConnected)
     (hz : IsIntegralCurveOn z (fun _ ↦ lotkaVolterraField α β γ δ) s) (ht₀ : t₀ ∈ s)
     (h1 : (z t₀).1 ≠ 0) (h2 : (z t₀).2 ≠ 0) (ht : t ∈ s) :
@@ -207,8 +223,9 @@ theorem lotkaVolterraIntegral_eq (hs : s.OrdConnected)
   field_simp
   ring
 
-/-- For `β, δ ≠ 0` the first integral splits as `δ (x - (γ / δ) log x) + β (y - (α / β) log y)`,
-a sum of two functions of the form `u ↦ u - ρ log u`. -/
+/-- For $`\beta, \delta \ne 0` the first integral splits as
+$`\delta (x - (\gamma / \delta) \log x) + \beta (y - (\alpha / \beta) \log y)`, a sum of two
+functions of the form $`u \mapsto u - \rho \log u`. -/
 private theorem lotkaVolterraIntegral_split (hβ : β ≠ 0) (hδ : δ ≠ 0) (z : ℝ × ℝ) :
     lotkaVolterraIntegral α β γ δ z =
       δ * (z.1 - γ / δ * Real.log z.1) + β * (z.2 - α / β * Real.log z.2) := by
@@ -216,10 +233,11 @@ private theorem lotkaVolterraIntegral_split (hβ : β ≠ 0) (hδ : δ ≠ 0) (z
   field_simp
   ring
 
-/-- **The minimum of the first integral.** For `α, γ ≥ 0` and `β, δ > 0`, the value of the first
-integral `δ x - γ log x + β y - α log y` of the Lotka–Volterra system at the equilibrium
-`(γ / δ, α / β)` is a lower bound for it on the open quadrant; when `α, γ > 0` the equilibrium lies
-in the open quadrant, so this is the minimum there. -/
+/-- *The minimum of the first integral.* For $`\alpha, \gamma \ge 0` and $`\beta, \delta > 0`, the
+value of the first integral $`\delta x - \gamma \log x + \beta y - \alpha \log y` of the
+Lotka–Volterra system at the equilibrium $`(\gamma / \delta, \alpha / \beta)` is a lower bound for
+it on the open quadrant; when $`\alpha, \gamma > 0` the equilibrium lies in the open quadrant, so
+this is the minimum there. -/
 theorem lotkaVolterraIntegral_div_div_le (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 0 ≤ γ) (hδ : 0 < δ)
     {z : ℝ × ℝ} (h1 : 0 < z.1) (h2 : 0 < z.2) :
     lotkaVolterraIntegral α β γ δ (γ / δ, α / β) ≤ lotkaVolterraIntegral α β γ δ z := by
@@ -228,8 +246,9 @@ theorem lotkaVolterraIntegral_div_div_le (hα : 0 ≤ α) (hβ : 0 < β) (hγ : 
   have hy := Real.sub_mul_log_le_sub_mul_log (div_nonneg hα hβ.le) h2
   gcongr
 
-/-- **Compact sublevel sets.** For positive parameters, every sublevel set of the first integral
-`δ x - γ log x + β y - α log y` of the Lotka–Volterra system in the open quadrant is compact. -/
+/-- *Compact sublevel sets.* For positive parameters, every sublevel set of the first integral
+$`\delta x - \gamma \log x + \beta y - \alpha \log y` of the Lotka–Volterra system in the open
+quadrant is compact. -/
 theorem isCompact_setOf_lotkaVolterraIntegral_le (hα : 0 < α) (hβ : 0 < β) (hγ : 0 < γ)
     (hδ : 0 < δ) (c : ℝ) :
     IsCompact {z : ℝ × ℝ | 0 < z.1 ∧ 0 < z.2 ∧ lotkaVolterraIntegral α β γ δ z ≤ c} := by
@@ -263,7 +282,7 @@ theorem isCompact_setOf_lotkaVolterraIntegral_le (hα : 0 < α) (hβ : 0 < β) (
   exact hbox.of_isClosed_subset (hcont.preimage_isClosed_of_isClosed hbox.isClosed isClosed_Iic)
     inter_subset_left
 
-/-- **Global existence and uniqueness for the Lotka–Volterra system.** For positive parameters,
+/-- *Global existence and uniqueness for the Lotka–Volterra system.* For positive parameters,
 from every point of the open quadrant there is exactly one solution of the predator–prey system
 defined for all times. -/
 theorem existsUnique_isIntegralCurve_lotkaVolterraField (hα : 0 < α) (hβ : 0 < β) (hγ : 0 < γ)
@@ -290,10 +309,11 @@ theorem existsUnique_isIntegralCurve_lotkaVolterraField (hα : 0 < α) (hβ : 0 
     (fun _ _ ↦ contDiff_lotkaVolterraField.contDiffAt) (mem_univ 0) (hw'.2.trans hw0.symm)
     (mem_univ t)
 
-/-- **Volterra's principle.** If a solution of the Lotka–Volterra system on `[0, T]` (or `[T, 0]`)
-whose two coordinates are nonzero at `0` returns to its starting point at time `T`, then the
-integrals of the prey and of the predators over `[0, T]` are `T γ / δ` and `T α / β`: their
-averages over a period are the equilibrium values. Only `β ≠ 0` and `δ ≠ 0` are needed. -/
+/-- *Volterra's principle.* If a solution of the Lotka–Volterra system on $`[0, T]` (or $`[T, 0]`)
+whose two coordinates are nonzero at $`0` returns to its starting point at time {lean}`T`, then the
+integrals of the prey and of the predators over $`[0, T]` are $`T \gamma / \delta` and
+$`T \alpha / \beta`: their averages over a period are the equilibrium values. Only $`\beta \ne 0`
+and $`\delta \ne 0` are needed. -/
 theorem integral_lotkaVolterra_of_eq (hβ : β ≠ 0) (hδ : δ ≠ 0) {T : ℝ}
     (hz : IsIntegralCurveOn z (fun _ ↦ lotkaVolterraField α β γ δ) (uIcc 0 T))
     (h1 : (z 0).1 ≠ 0) (h2 : (z 0).2 ≠ 0) (hT : z T = z 0) :

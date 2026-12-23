@@ -12,18 +12,20 @@ import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
 
+set_option doc.verso true
+
 /-!
 # The elementary boundary layer
 
-For `ε u'' + u' = f` on `[0, 1]`, the outer solution plus the decaying exponential
-layer has error at most `ε (M + |A₀ - u₀ 0|)` when `|f'| ≤ M` in the interior.
+For $`\varepsilon u'' + u' = f` on $`[0, 1]`, the outer solution plus the decaying exponential
+layer has error at most $`\varepsilon (M + |A_0 - u_0 0|)` when $`|f'| \le M` in the interior.
 The convection stability estimate controls the composite error by its residual and endpoint
 values; the exponential correction cancels the leading mismatch at the left endpoint.
 
 ## References
 
 H.-G. Roos, M. Stynes and L. Tobiska, *Robust Numerical Methods for Singularly Perturbed
-Differential Equations*, 2nd ed., 2008, Part I, §1.1, Theorem 1.4, pp. 14–15 (case `m = 0`).
+Differential Equations*, 2nd ed., 2008, Part I, §1.1, Theorem 1.4, pp. 14–15 (case $`m = 0`).
 -/
 
 public section
@@ -73,10 +75,10 @@ private theorem bvpOperator_elementaryComposite {f : ℝ → ℝ}
   field_simp
   ring
 
-/-- **The elementary layer.** For `ε u'' + u' = f` on `[0, 1]` with `u 0 = A₀`, `u 1 = A₁` and
-`|f'| ≤ M`, the composite `u₀ x + (A₀ - u₀ 0) e^{-x/ε}` of the outer solution
-`u₀ x = A₁ - ∫ₓ¹ f` and the layer correction is within `ε (M + |A₀ - u₀ 0|)` of `u`, for every
-`ε > 0`. -/
+/-- *The elementary layer.* For $`\varepsilon u'' + u' = f` on $`[0, 1]` with {lean}`u 0 = A₀`,
+{lean}`u 1 = A₁` and $`|f'| \le M`, the composite $`u_0 x + (A_0 - u_0 0) e^{-x/\varepsilon}` of the
+outer solution $`u_0(x) = A_1 - \int_x^1 f` and the layer correction is within
+$`\varepsilon (M + |A_0 - u_0 0|)` of {lean}`u`, for every $`\varepsilon > 0`. -/
 theorem abs_sub_elementaryComposite_le {M A₀ A₁ : ℝ} {f : ℝ → ℝ} (hε : 0 < ε)
     (hf : ContinuousOn f (Icc 0 1)) (hf' : ContDiffOn ℝ 1 f (Ioo 0 1))
     (hM : ∀ x ∈ Ioo (0 : ℝ) 1, |deriv f x| ≤ M)

@@ -13,76 +13,82 @@ public import TauCeti.Analysis.Normed.Unbundled.SmoothingSeminorm
 import TauCeti.Analysis.Normed.MulAction
 import TauCeti.Analysis.Normed.Unbundled.RingSeminorm
 import TauCeti.RingTheory.Subsemiring.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative pseudo-uniformisers of seminormed rings
 
-A *multiplicative pseudo-uniformiser* of a seminormed ring `R` is a unit `ϖ` with
-`0 < ‖ϖ‖ < 1` such that multiplication by `ϖ` scales the norm exactly:
-`‖ϖ * x‖ = ‖ϖ‖ * ‖x‖` for every `x`. A seminormed ring is *Tate* (for its given norm) when it
-has one. These are the quantitative counterparts of the topological notions
-`TauCeti.Huber.IsPseudoUniformizer` and `TauCeti.Huber.IsTateRing`: the topological Tate property
-of a ring does not imply that an arbitrary compatible norm admits a multiplicative
+A _multiplicative pseudo-uniformiser_ of a seminormed ring $`R` is a unit $`\varpi` with
+$`0 < \|\varpi\| < 1` such that multiplication by $`\varpi` scales the norm exactly:
+$`\|\varpi \cdot x\| = \|\varpi\| \cdot \|x\|` for every $`x`. A seminormed ring is _Tate_ (for its
+given norm) when it has one. These are the quantitative counterparts of the topological notions
+{name}`TauCeti.Huber.IsPseudoUniformizer` and {name}`TauCeti.Huber.IsTateRing`: the topological Tate
+property of a ring does not imply that an arbitrary compatible norm admits a multiplicative
 pseudo-uniformiser, so the normed notion records a property of the specified norm.
 
-The exact scaling law propagates to every module with contractive scalar action: for
-`IsBoundedSMul R M` and every integer `n`,
-`‖ϖ ^ n • m‖ = ‖ϖ‖ ^ n * ‖m‖`. Consequently every vector `m` of nonzero norm has a unique
-rescaling `ϖ ^ n • m` into the shell `‖ϖ‖ < ‖ϖ ^ n • m‖ ≤ 1`. These are the shell arguments
-used throughout nonarchimedean functional analysis over Banach–Tate rings, for instance to turn
-topological statements about bounded maps into norm estimates. The inverse norm formula and the
-scaling law hold more generally for any unit `u` with `‖u * x‖ = ‖u‖ * ‖x‖`, whatever the size
-of `‖u‖`. Only the formula `‖u ^ n‖ = ‖u‖ ^ n` for powers of such a unit still requires `0 < ‖u‖`.
+The exact scaling law propagates to every module $`M` with contractive scalar action (that is,
+{name}`IsBoundedSMul` for $`R` acting on $`M`): for every integer $`n`,
+$`\|\varpi^n \cdot m\| = \|\varpi\|^n \cdot \|m\|`.
+Consequently every vector $`m` of nonzero norm has a unique rescaling $`\varpi^n \cdot m` into the
+shell $`\|\varpi\| < \|\varpi^n \cdot m\| \le 1`. These are the shell arguments used throughout
+nonarchimedean functional analysis over Banach–Tate rings, for instance to turn topological
+statements about bounded maps into norm estimates. The inverse norm formula and the scaling law hold
+more generally for any unit $`u` with $`\|u \cdot x\| = \|u\| \cdot \|x\|`, whatever the size of
+$`\|u\|`. Only the formula $`\|u^n\| = \|u\|^n` for powers of such a unit still requires
+$`0 < \|u\|`.
 
-The existence of a multiplicative pseudo-uniformiser forces `‖1‖ = 1`, so a Tate ring is
-nonzero, and its powers provide a zero sequence of units (`TauCeti.HasZeroSequenceOfUnits`). An
-ultrametric Tate commutative ring is a Tate ring in the topological sense. A
-seminormed algebra with `‖1‖ = 1` over a normed field has a multiplicative pseudo-uniformiser
-given by any scalar `c` with `0 < ‖c‖ < 1`; in particular nontrivially normed fields are Tate.
+The existence of a multiplicative pseudo-uniformiser forces $`\|1\| = 1`, so a Tate ring is nonzero,
+and its powers provide a zero sequence of units ({name}`TauCeti.HasZeroSequenceOfUnits`). An
+ultrametric Tate commutative ring is a Tate ring in the topological sense. A seminormed algebra with
+$`\|1\| = 1` over a normed field has a multiplicative pseudo-uniformiser given by any scalar $`c`
+with $`0 < \|c\| < 1`; in particular nontrivially normed fields are Tate.
 
-In an ultrametric commutative ring with `‖1‖ = 1`, the powers of the ideal `ϖ R°` of the closed
-unit ball `R°` are the closed balls of radius `‖ϖ‖ ^ n`. So the norm topology of `R°` is its
-`ϖ`-adic topology, and `R°` is `ϖ`-adically complete when `R` is complete. This is how
-`ϖ`-adic completeness of the unit ball of a Banach algebra, such as the ring of restricted series
-with integral coefficients, follows from metric completeness.
+In an ultrametric commutative ring with $`\|1\| = 1`, the powers of the ideal $`\varpi R^\circ` of
+the closed unit ball $`R^\circ` are the closed balls of radius $`\|\varpi\|^n`. So the norm topology
+of $`R^\circ` is its $`\varpi`-adic topology, and $`R^\circ` is $`\varpi`-adically complete when
+$`R` is complete. This is how $`\varpi`-adic completeness of the unit ball of a Banach algebra, such
+as the ring of restricted series with integral coefficients, follows from metric completeness.
 
 ## Main definitions
 
-* `TauCeti.NormedRing.PseudoUniformizer R`: a chosen multiplicative pseudo-uniformiser.
-* `TauCeti.NormedRing.IsTate R`: the given norm on `R` admits a multiplicative
+* {forward}`TauCeti.NormedRing.PseudoUniformizer` $`R`: a chosen multiplicative pseudo-uniformiser.
+* {forward}`TauCeti.NormedRing.IsTate` $`R`: the given norm on $`R` admits a multiplicative
   pseudo-uniformiser.
-* `TauCeti.NormedRing.PseudoUniformizer.toUnitClosedBall`: `ϖ` as an element of the closed unit
-  ball `R°`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.toUnitClosedBall`: $`\varpi` as an element of the
+  closed unit ball $`R^\circ`.
 
 ## Main results
 
-* `TauCeti.NormedRing.norm_units_inv_of_norm_mul` and
-  `TauCeti.NormedRing.norm_units_zpow_smul_of_norm_mul`: the inverse norm formula and exact
-  scaling `‖u ^ n • m‖ = ‖u‖ ^ n * ‖m‖` for a unit `u` scaling the norm exactly.
-* `TauCeti.NormedRing.norm_smul_of_isUnit_of_norm_eq_one`: a unit of norm one of a ring with
-  multiplicative norm acts isometrically.
-* `TauCeti.NormedRing.PseudoUniformizer.norm_zpow_smul`: exact scaling
-  `‖ϖ ^ n • m‖ = ‖ϖ‖ ^ n * ‖m‖` on modules with contractive action.
-* `TauCeti.NormedRing.PseudoUniformizer.existsUnique_norm_zpow_smul_mem_Ioc`: the shell
-  `‖ϖ‖ < ‖ϖ ^ n • m‖ ≤ 1` determines `n` uniquely.
-* `TauCeti.NormedRing.PseudoUniformizer.zpowCeil_norm_zpow_smul`: exact scaling survives
-  rounding the norm of the module up to `‖ϖ‖ ^ ℤ ∪ {0}` (`TauCeti.zpowCeil`).
-* `TauCeti.NormedRing.PseudoUniformizer.gelfandRadius_zpow_mul`: integer powers of `ϖ` scale
-  the spectral seminorm `gelfandRadius` exactly.
-* `TauCeti.NormedRing.PseudoUniformizer.isPseudoUniformizer`,
-  `TauCeti.NormedRing.IsTate.hasZeroSequenceOfUnits`, and
-  `TauCeti.NormedRing.IsTate.isTateRing`: comparison with the topological notions.
-* `TauCeti.NormedRing.PseudoUniformizer.ofAlgebraMap`: small nonzero scalars of a normed field
-  are multiplicative pseudo-uniformisers of norm-one algebras.
-* `TauCeti.NormedRing.PseudoUniformizer.mem_span_toUnitClosedBall_pow_iff`: `(ϖ R°) ^ n` is the
-  closed ball of radius `‖ϖ‖ ^ n` in `R°`.
-* `TauCeti.NormedRing.PseudoUniformizer.isAdic_span_toUnitClosedBall` and
-  `TauCeti.NormedRing.PseudoUniformizer.isAdicComplete_span_toUnitClosedBall`: `R°` is `ϖ`-adic,
-  and `ϖ`-adically complete when `R` is complete.
+* {name}`TauCeti.NormedRing.norm_units_inv_of_norm_mul` and
+  {forward}`TauCeti.NormedRing.norm_units_zpow_smul_of_norm_mul`: the inverse norm formula and exact
+  scaling $`\|u^n \cdot m\| = \|u\|^n \cdot \|m\|` for a unit $`u` scaling the norm exactly.
+* {forward}`TauCeti.NormedRing.norm_smul_of_isUnit_of_norm_eq_one`: a unit of norm one of a ring
+  with multiplicative norm acts isometrically.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.norm_zpow_smul`: exact scaling
+  $`\|\varpi^n \cdot m\| = \|\varpi\|^n \cdot \|m\|` on modules with contractive action.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.existsUnique_norm_zpow_smul_mem_Ioc`: the shell
+  $`\|\varpi\| < \|\varpi^n \cdot m\| \le 1` determines $`n` uniquely.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.zpowCeil_norm_zpow_smul`: exact scaling survives
+  rounding the norm of the module up to $`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`
+  ({name}`TauCeti.zpowCeil`).
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.gelfandRadius_zpow_mul`: integer powers of
+  $`\varpi` scale the spectral seminorm {name}`gelfandRadius` exactly.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.isPseudoUniformizer`,
+  {forward}`TauCeti.NormedRing.IsTate.hasZeroSequenceOfUnits`, and
+  {forward}`TauCeti.NormedRing.IsTate.isTateRing`: comparison with the topological notions.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.ofAlgebraMap`: small nonzero scalars of a normed
+  field are multiplicative pseudo-uniformisers of norm-one algebras.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.mem_span_toUnitClosedBall_pow_iff`:
+  $`(\varpi R^\circ)^n` is the closed ball of radius $`\|\varpi\|^n` in $`R^\circ`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.isAdic_span_toUnitClosedBall` and
+  {forward}`TauCeti.NormedRing.PseudoUniformizer.isAdicComplete_span_toUnitClosedBall`: $`R^\circ`
+  is $`\varpi`-adic, and $`\varpi`-adically complete when $`R` is complete.
 
 ## References
 
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -105,7 +111,7 @@ section Module
 variable {M : Type*} [SeminormedAddGroup M] [MulActionWithZero R M] [IsBoundedSMul R M]
 
 omit hu0 in
-/-- **Exact scaling on modules**: a unit by which left multiplication scales the norm exactly
+/-- *Exact scaling on modules*: a unit by which left multiplication scales the norm exactly
 scales the norm of every vector exactly under a contractive scalar action. -/
 theorem norm_units_smul_of_norm_mul (m : M) : ‖(u : R) • m‖ = ‖(u : R)‖ * ‖m‖ := by
   refine le_antisymm (norm_smul_le _ _) ?_
@@ -120,7 +126,7 @@ theorem norm_units_smul_of_norm_mul (m : M) : ‖(u : R) • m‖ = ‖(u : R)�
 
 omit hu0 in
 /-- The inverse of a unit by which left multiplication scales the norm exactly
-scales the norm of every vector by `‖u‖⁻¹` under a contractive scalar action. -/
+scales the norm of every vector by {lean}`‖(u : R)‖⁻¹` under a contractive scalar action. -/
 theorem norm_units_inv_smul_of_norm_mul (m : M) :
     ‖((u⁻¹ : Rˣ) : R) • m‖ = ‖(u : R)‖⁻¹ * ‖m‖ := by
   rcases (norm_nonneg (u : R)).eq_or_lt with h0 | hu0
@@ -131,8 +137,8 @@ theorem norm_units_inv_smul_of_norm_mul (m : M) :
     simp [smul_smul]
 
 omit hu0 in
-/-- **Exact scaling by integer powers**: `‖u ^ n • m‖ = ‖u‖ ^ n * ‖m‖` for every integer `n`,
-for a unit `u` by which left multiplication scales the norm exactly, under a
+/-- *Exact scaling by integer powers*: $`\|u^n \cdot m\| = \|u\|^n \cdot \|m\|` for every integer
+{lean}`n`, for a unit {lean}`u` by which left multiplication scales the norm exactly, under a
 contractive scalar action. -/
 theorem norm_units_zpow_smul_of_norm_mul (n : ℤ) (m : M) :
     ‖((u ^ n : Rˣ) : R) • m‖ = ‖(u : R)‖ ^ n * ‖m‖ := by
@@ -174,9 +180,10 @@ theorem norm_smul_of_isUnit_of_norm_eq_one {u : R} (hu : IsUnit u) (h1 : ‖u‖
 
 end NormOne
 
-/-- A **multiplicative pseudo-uniformiser** of a seminormed ring `R`: a unit `ϖ` with
-`0 < ‖ϖ‖ < 1` by which left multiplication scales the norm exactly, `‖ϖ * x‖ = ‖ϖ‖ * ‖x‖`.
-This is data: it records a choice of such a unit for the given norm. -/
+/-- A *multiplicative pseudo-uniformiser* of a seminormed ring {lean}`R`: a unit $`\varpi` with
+$`0 < \|\varpi\| < 1` by which left multiplication scales the norm exactly,
+$`\|\varpi \cdot x\| = \|\varpi\| \cdot \|x\|`. This is data: it records a choice of such a unit for
+the given norm. -/
 structure PseudoUniformizer (R : Type*) [SeminormedRing R] where
   /-- The chosen unit. -/
   unit : Rˣ
@@ -187,9 +194,9 @@ structure PseudoUniformizer (R : Type*) [SeminormedRing R] where
   /-- The chosen unit has norm less than one. -/
   norm_lt_one : ‖(unit : R)‖ < 1
 
-/-- A seminormed ring is **Tate** for its given norm when it admits a multiplicative
-pseudo-uniformiser. This is a property of the specified norm; for an ultrametric commutative
-ring it is stronger than the topological `TauCeti.Huber.IsTateRing` (`IsTate.isTateRing`).
+/-- A seminormed ring is *Tate* for its given norm when it admits a multiplicative
+pseudo-uniformiser. This is a property of the specified norm; for an ultrametric commutative ring it
+is stronger than the topological {name}`TauCeti.Huber.IsTateRing` ({forward}`IsTate.isTateRing`).
 Neither completeness nor the ultrametric inequality is included. -/
 class IsTate (R : Type*) [SeminormedRing R] : Prop where
   /-- The given norm admits a multiplicative pseudo-uniformiser. -/
@@ -200,11 +207,11 @@ namespace PseudoUniformizer
 variable {R : Type*} [SeminormedRing R] (ϖ : PseudoUniformizer R)
 
 include ϖ in
-/-- The existence of a multiplicative pseudo-uniformiser forces `‖1‖ = 1`. -/
+/-- The existence of a multiplicative pseudo-uniformiser forces $`\|1\| = 1`. -/
 theorem norm_one : ‖(1 : R)‖ = 1 := norm_one_of_norm_mul ϖ.norm_pos.ne' ϖ.norm_mul
 
 include ϖ in
-/-- A seminormed ring with a multiplicative pseudo-uniformiser satisfies `‖1‖ = 1`. -/
+/-- A seminormed ring with a multiplicative pseudo-uniformiser satisfies $`\|1\| = 1`. -/
 theorem normOneClass : NormOneClass R := ⟨ϖ.norm_one⟩
 
 include ϖ in
@@ -222,28 +229,28 @@ section Module
 
 variable {M : Type*} [SeminormedAddGroup M] [MulActionWithZero R M] [IsBoundedSMul R M]
 
-/-- **Exact scaling on modules**: a multiplicative pseudo-uniformiser scales the norm of every
+/-- *Exact scaling on modules*: a multiplicative pseudo-uniformiser scales the norm of every
 vector exactly under a contractive scalar action. -/
 @[simp]
 theorem norm_smul (m : M) : ‖(ϖ.unit : R) • m‖ = ‖(ϖ.unit : R)‖ * ‖m‖ :=
   norm_units_smul_of_norm_mul ϖ.norm_mul m
 
 /-- The inverse of a multiplicative pseudo-uniformiser scales the norm of every vector by
-`‖ϖ‖⁻¹` under a contractive scalar action. -/
+$`\|\varpi\|^{-1}` under a contractive scalar action. -/
 @[simp]
 theorem norm_inv_smul (m : M) :
     ‖((ϖ.unit⁻¹ : Rˣ) : R) • m‖ = ‖(ϖ.unit : R)‖⁻¹ * ‖m‖ :=
   norm_units_inv_smul_of_norm_mul ϖ.norm_mul m
 
-/-- **Exact scaling by integer powers**: `‖ϖ ^ n • m‖ = ‖ϖ‖ ^ n * ‖m‖` for every integer `n`,
-under a contractive scalar action. -/
+/-- *Exact scaling by integer powers*: $`\|\varpi^n \cdot m\| = \|\varpi\|^n \cdot \|m\|` for every
+integer {lean}`n`, under a contractive scalar action. -/
 @[simp]
 theorem norm_zpow_smul (n : ℤ) (m : M) :
     ‖((ϖ.unit ^ n : Rˣ) : R) • m‖ = ‖(ϖ.unit : R)‖ ^ n * ‖m‖ :=
   norm_units_zpow_smul_of_norm_mul ϖ.norm_mul n m
 
-/-- **The shell**: every vector `m` of nonzero norm has a unique rescaling `ϖ ^ n • m`, `n ∈ ℤ`,
-with `‖ϖ‖ < ‖ϖ ^ n • m‖ ≤ 1`. -/
+/-- *The shell*: every vector {lean}`m` of nonzero norm has a unique rescaling $`\varpi^n \cdot m`,
+$`n \in \mathbb{Z}`, with $`\|\varpi\| < \|\varpi^n \cdot m\| \le 1`. -/
 theorem existsUnique_norm_zpow_smul_mem_Ioc {m : M} (hm : ‖m‖ ≠ 0) :
     ∃! n : ℤ, ‖((ϖ.unit ^ n : Rˣ) : R) • m‖ ∈ Ioc ‖(ϖ.unit : R)‖ 1 := by
   simpa only [ϖ.norm_zpow_smul] using
@@ -251,10 +258,10 @@ theorem existsUnique_norm_zpow_smul_mem_Ioc {m : M} (hm : ‖m‖ ≠ 0) :
       (lt_of_le_of_ne (norm_nonneg m) (Ne.symm hm))
 
 omit [MulActionWithZero R M] [IsBoundedSMul R M] in
-/-- For a vector `m` of nonzero norm and `δ > ‖ϖ‖ ^ k`, there is an integer `n` with
-`‖ϖ‖ ^ n * ‖m‖ < δ` whose inverse factor satisfies
-`(‖ϖ‖ ^ n)⁻¹ ≤ (‖ϖ‖ ^ (k + 1))⁻¹ * ‖m‖`. This is the common shell estimate for global
-operator bounds and quantitative preimage bounds. -/
+/-- For a vector {lean}`m` of nonzero norm and $`\delta > \|\varpi\|^k`, there is an integer $`n`
+with $`\|\varpi\|^n \cdot \|m\| < \delta` whose inverse factor satisfies
+$`(\|\varpi\|^n)^{-1} \le (\|\varpi\|^{k + 1})^{-1} \cdot \|m\|`. This is the common shell estimate
+for global operator bounds and quantitative preimage bounds. -/
 theorem exists_zpow_mul_norm_lt {m : M} (hm : ‖m‖ ≠ 0) {δ : ℝ} (k : ℤ)
     (hδ : ‖(ϖ.unit : R)‖ ^ k < δ) :
     ∃ n : ℤ, ‖(ϖ.unit : R)‖ ^ n * ‖m‖ < δ ∧
@@ -277,9 +284,10 @@ theorem exists_zpow_mul_norm_lt {m : M} (hm : ‖m‖ ≠ 0) {δ : ℝ} (k : ℤ
         rw [hpow, zpow_add_one₀ hr0.ne']
         field_simp
 
-/-- **Exact scaling of the rounded norm**: after rounding the norm of `M` up to
-`‖ϖ‖ ^ ℤ ∪ {0}`, integer powers of `ϖ` still scale it exactly,
-`zpowCeil ‖ϖ‖ ‖ϖ ^ n • m‖ = ‖ϖ‖ ^ n * zpowCeil ‖ϖ‖ ‖m‖`. -/
+/-- *Exact scaling of the rounded norm*: after rounding the norm of {lean}`M` up to
+$`\|\varpi\|^{\mathbb{Z}} \cup \{0\}`, integer powers of {lean}`ϖ` still scale it exactly,
+$`\operatorname{zpowCeil}(\|\varpi\|, \|\varpi^n \cdot m\|) = \|\varpi\|^n \cdot \operatorname{zpowCeil}(\|\varpi\|, \|m\|)`.
+-/
 theorem zpowCeil_norm_zpow_smul (n : ℤ) (m : M) :
     zpowCeil ‖(ϖ.unit : R)‖ ‖((ϖ.unit ^ n : Rˣ) : R) • m‖ =
       ‖(ϖ.unit : R)‖ ^ n * zpowCeil ‖(ϖ.unit : R)‖ ‖m‖ := by
@@ -307,17 +315,17 @@ def pow (n : ℕ) (hn : n ≠ 0) : PseudoUniformizer R where
   norm_pos := by simpa [ϖ.norm_pow] using pow_pos ϖ.norm_pos n
   norm_lt_one := by simpa [ϖ.norm_pow] using pow_lt_one₀ ϖ.norm_pos.le ϖ.norm_lt_one hn
 
-/-- The unit of `ϖ.pow n hn` is `ϖ.unit ^ n`. -/
+/-- The unit of {lean}`ϖ.pow n hn` is {lean}`ϖ.unit ^ n`. -/
 @[simp]
 theorem pow_unit (n : ℕ) (hn : n ≠ 0) : (ϖ.pow n hn).unit = ϖ.unit ^ n := (rfl)
 
-/-- **A multiplicative pseudo-uniformiser is a pseudo-uniformiser** in the topological sense of
-`TauCeti.Huber.IsPseudoUniformizer`: a topologically nilpotent unit. -/
+/-- *A multiplicative pseudo-uniformiser is a pseudo-uniformiser* in the topological sense of
+{name}`TauCeti.Huber.IsPseudoUniformizer`: a topologically nilpotent unit. -/
 theorem isPseudoUniformizer : Huber.IsPseudoUniformizer (ϖ.unit : R) :=
   Huber.IsPseudoUniformizer.of_norm_lt_one ϖ.unit.isUnit ϖ.norm_lt_one
 
-/-- **Small nonzero scalars are multiplicative pseudo-uniformisers** of a seminormed algebra with
-`‖1‖ = 1` over a normed field: the image of `c` with `c ≠ 0` and `‖c‖ < 1`. -/
+/-- *Small nonzero scalars are multiplicative pseudo-uniformisers* of a seminormed algebra with
+$`\|1\| = 1` over a normed field: the image of {lean}`c` with $`c \ne 0` and $`\|c\| < 1`. -/
 noncomputable def ofAlgebraMap {K A : Type*} [NormedField K] [SeminormedRing A]
     [NormedAlgebra K A] [NormOneClass A] {c : K} (hc : c ≠ 0) (hc1 : ‖c‖ < 1) :
     PseudoUniformizer A where
@@ -327,7 +335,7 @@ noncomputable def ofAlgebraMap {K A : Type*} [NormedField K] [SeminormedRing A]
   norm_pos := by simpa [norm_algebraMap'] using hc
   norm_lt_one := by simpa [norm_algebraMap'] using hc1
 
-/-- The unit of `ofAlgebraMap hc hc1` is the image of `c`. -/
+/-- The unit of {lean}`(ofAlgebraMap hc hc1 : PseudoUniformizer A)` is the image of {lean}`c`. -/
 @[simp]
 theorem coe_unit_ofAlgebraMap {K A : Type*} [NormedField K] [SeminormedRing A]
     [NormedAlgebra K A] [NormOneClass A] {c : K} (hc : c ≠ 0) (hc1 : ‖c‖ < 1) :
@@ -337,8 +345,8 @@ section SpectralSeminorm
 
 variable {R : Type*} [SeminormedCommRing R] (ϖ : PseudoUniformizer R)
 
-/-- **Exact scaling of the spectral seminorm**: multiplication by an integer power `ϖ ^ n` of a
-multiplicative pseudo-uniformiser scales `gelfandRadius` by `‖ϖ‖ ^ n`. -/
+/-- *Exact scaling of the spectral seminorm*: multiplication by an integer power $`\varpi^n` of a
+multiplicative pseudo-uniformiser scales {name}`gelfandRadius` by $`\|\varpi\|^n`. -/
 theorem gelfandRadius_zpow_mul (n : ℤ) (x : R) :
     gelfandRadius (((ϖ.unit ^ n : Rˣ) : R) * x) = ‖(ϖ.unit : R)‖ ^ n * gelfandRadius x := by
   simp only [← smoothingFun_normRingSeminorm]
@@ -351,20 +359,20 @@ end SpectralSeminorm
 
 section UnitClosedBall
 
-/-! ### The closed unit ball is `ϖ`-adic -/
+/-! ### The closed unit ball is $`\varpi`-adic -/
 
 variable {R : Type*} [SeminormedCommRing R] [IsUltrametricDist R] [NormOneClass R]
   (ϖ : PseudoUniformizer R)
 
-/-- A multiplicative pseudo-uniformiser as an element of the closed unit ball `R°`. -/
+/-- A multiplicative pseudo-uniformiser as an element of the closed unit ball $`R^\circ`. -/
 def toUnitClosedBall : Subring.unitClosedBall R :=
   ⟨ϖ.unit, Subring.mem_unitClosedBall.2 ϖ.norm_lt_one.le⟩
 
 @[simp]
 theorem coe_toUnitClosedBall : (ϖ.toUnitClosedBall : R) = ϖ.unit := (rfl)
 
-/-- **The powers of `ϖ R°` are closed balls**: an element of the closed unit ball `R°` lies in
-`(ϖ R°) ^ n` exactly when its norm is at most `‖ϖ‖ ^ n`. -/
+/-- *The powers of $`\varpi R^\circ` are closed balls*: an element of the closed unit ball
+$`R^\circ` lies in $`(\varpi R^\circ)^n` exactly when its norm is at most $`\|\varpi\|^n`. -/
 theorem mem_span_toUnitClosedBall_pow_iff (n : ℕ) {x : Subring.unitClosedBall R} :
     x ∈ Ideal.span {ϖ.toUnitClosedBall} ^ n ↔ ‖(x : R)‖ ≤ ‖(ϖ.unit : R)‖ ^ n := by
   have hpow (k : ℤ) (y : R) : ‖((ϖ.unit ^ k : Rˣ) : R) * y‖ = ‖(ϖ.unit : R)‖ ^ k * ‖y‖ :=
@@ -384,13 +392,14 @@ theorem mem_span_toUnitClosedBall_pow_iff (n : ℕ) {x : Subring.unitClosedBall 
       exact inv_mul_le_one_of_le₀ hx (by positivity)
     · rw [smul_eq_mul, ← Units.val_pow_eq_pow_val, Units.mul_inv_cancel_left]
 
-/-- **The closed unit ball is `ϖ`-adic**: its norm topology is the `ϖ R°`-adic topology. -/
+/-- *The closed unit ball is {lean}`ϖ`-adic*: its norm topology is the $`\varpi R^\circ`-adic
+topology. -/
 theorem isAdic_span_toUnitClosedBall : IsAdic (Ideal.span {ϖ.toUnitClosedBall}) :=
   (Subring.unitClosedBall R).isAdic_span_singleton_of_isOpen_of_isBounded
     (Subring.isOpen_unitClosedBall R)
     (Subring.coe_unitClosedBall R ▸ Huber.isBounded_closedBall_zero 1) ϖ.isPseudoUniformizer _
 
-/-- **The closed unit ball of a complete ring is `ϖ`-adically complete.** -/
+/-- *The closed unit ball of a complete ring is {lean}`ϖ`-adically complete.* -/
 theorem isAdicComplete_span_toUnitClosedBall {R : Type*} [NormedCommRing R] [IsUltrametricDist R]
     [NormOneClass R] [CompleteSpace R] (ϖ : PseudoUniformizer R) :
     IsAdicComplete (Ideal.span {ϖ.toUnitClosedBall}) (Subring.unitClosedBall R) := by
@@ -407,7 +416,7 @@ namespace IsTate
 
 variable {R : Type*} [SeminormedRing R]
 
-/-- A Tate seminormed ring satisfies `‖1‖ = 1`. -/
+/-- A Tate seminormed ring satisfies $`\|1\| = 1`. -/
 instance (priority := 100) normOneClass [IsTate R] : NormOneClass R :=
   (nonempty_pseudoUniformizer (R := R)).some.normOneClass
 
@@ -416,22 +425,22 @@ pseudo-uniformiser. -/
 instance (priority := 100) hasZeroSequenceOfUnits [IsTate R] : HasZeroSequenceOfUnits R :=
   (nonempty_pseudoUniformizer (R := R)).some.isPseudoUniformizer.hasZeroSequenceOfUnits
 
-/-- **An ultrametric Tate seminormed commutative ring is a Tate ring** in the topological sense:
+/-- *An ultrametric Tate seminormed commutative ring is a Tate ring* in the topological sense:
 its closed unit ball is a ring of definition and a multiplicative pseudo-uniformiser is a
-topologically nilpotent unit (`TauCeti.Huber.IsTateRing.of_isUnit_norm_lt_one`). -/
+topologically nilpotent unit ({name}`TauCeti.Huber.IsTateRing.of_isUnit_norm_lt_one`). -/
 instance (priority := 100) isTateRing {R : Type*} [SeminormedCommRing R] [IsUltrametricDist R]
     [IsTate R] : Huber.IsTateRing R :=
   let ϖ := (nonempty_pseudoUniformizer (R := R)).some
   Huber.IsTateRing.of_isUnit_norm_lt_one ϖ.unit.isUnit ϖ.norm_lt_one
 
-/-- **A seminormed algebra with `‖1‖ = 1` over a nontrivially normed field is Tate**, by a scalar
-`c` with `0 < ‖c‖ < 1` (`PseudoUniformizer.ofAlgebraMap`). -/
+/-- *A seminormed algebra with $`\|1\| = 1` over a nontrivially normed field is Tate*, by a scalar
+$`c` with $`0 < \|c\| < 1` ({name}`PseudoUniformizer.ofAlgebraMap`). -/
 theorem of_normedAlgebra (K : Type*) {A : Type*} [NontriviallyNormedField K] [SeminormedRing A]
     [NormedAlgebra K A] [NormOneClass A] : IsTate A := by
   obtain ⟨c, hc0, hc1⟩ := NormedField.exists_norm_lt_one K
   exact ⟨⟨PseudoUniformizer.ofAlgebraMap (norm_pos_iff.mp hc0) hc1⟩⟩
 
-/-- **A nontrivially normed field is Tate**; for instance `ℚ_[p]`. -/
+/-- *A nontrivially normed field is Tate*; for instance $`\mathbb{Q}_p`. -/
 instance of_nontriviallyNormedField (K : Type*) [NontriviallyNormedField K] : IsTate K :=
   of_normedAlgebra K
 

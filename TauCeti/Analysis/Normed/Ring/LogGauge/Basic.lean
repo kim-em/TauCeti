@@ -9,61 +9,72 @@ public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
 public import Mathlib.RingTheory.Valuation.Basic
 public import TauCeti.RingTheory.Valuation.NormNormalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic gauge of a multiplicative pseudo-uniformiser
 
-Let `R` be a seminormed ring with a multiplicative pseudo-uniformiser `ϖ`. The *logarithmic
-gauge* of `ϖ` is
-`v_ϖ(x) = log ‖x‖ / log ‖ϖ‖ = Real.logb ‖ϖ‖ ‖x‖`,
-with the value `⊤` when `‖x‖ = 0`. It takes values in `WithTop ℝ`, the value type of the real
-additive valuations used for Newton polygons. Since `0 < ‖ϖ‖ < 1`, it reverses the order of the
-norm, and it recovers the norm by `‖x‖ = ‖ϖ‖ ^ v_ϖ(x)`. In particular `v_ϖ(x) ≥ 0` describes the
-closed unit ball and `v_ϖ(x) > 0` its open unit ball.
+Let $`R` be a seminormed ring with a multiplicative pseudo-uniformiser $`\varpi`. The *logarithmic
+gauge* of $`\varpi` is $`v_{\varpi}(x) = \log \|x\| / \log \|\varpi\| = \log_{\|\varpi\|} \|x\|`,
+with the value {lean}`(⊤ : WithTop ℝ)` when $`\|x\| = 0`. It takes values in {lean}`WithTop ℝ`, the
+value type of the real additive valuations used for Newton polygons. Since $`0 < \|\varpi\| < 1`, it
+reverses the order of the norm, and it recovers the norm by $`\|x\| = \|\varpi\|^{v_{\varpi}(x)}`.
+In particular $`v_{\varpi}(x) \ge 0` describes the closed unit ball and $`v_{\varpi}(x) > 0` its
+open unit ball.
 
-The norm is only submultiplicative, so the logarithmic gauge is *superadditive* on products,
-`v_ϖ(x) + v_ϖ(y) ≤ v_ϖ(x * y)`. It satisfies `v_ϖ(1) = 0` and `v_ϖ(ϖ) = 1`, and the exact scaling
-law of `ϖ` makes it additive along the powers of `ϖ`: `v_ϖ(ϖ ^ n * x) = n + v_ϖ(x)` for `n ∈ ℤ`.
-For an ultrametric norm it satisfies `min (v_ϖ x) (v_ϖ y) ≤ v_ϖ (x + y)`. For a multiplicative
-norm it is additive on all products, so for a multiplicative ultrametric norm it is an additive
-valuation `PseudoUniformizer.addValuation`; for a merely submultiplicative norm it need not be.
+The norm is only submultiplicative, so the logarithmic gauge is _superadditive_ on products,
+$`v_{\varpi}(x) + v_{\varpi}(y) \le v_{\varpi}(x \cdot y)`. It satisfies $`v_{\varpi}(1) = 0` and
+$`v_{\varpi}(\varpi) = 1`, and the exact scaling law of $`\varpi` makes it additive along the powers
+of $`\varpi`: $`v_{\varpi}(\varpi^n \cdot x) = n + v_{\varpi}(x)` for $`n \in \mathbb{Z}`. For an
+ultrametric norm it satisfies $`\min(v_{\varpi}(x), v_{\varpi}(y)) \le v_{\varpi}(x + y)`. For a
+multiplicative norm it is additive on all products, so for a multiplicative ultrametric norm it is
+an additive valuation
+{forward (full := TauCeti.NormedRing.PseudoUniformizer.addValuation)}`PseudoUniformizer.addValuation`;
+for a merely submultiplicative norm it need not be.
 
-On a normed field the logarithmic gauge is `-log ‖x‖ / log b` at the base `b = ‖ϖ‖⁻¹`, the
-normalisation taking the value one at `ϖ`; on a non-archimedean normed field it is the real
-additive valuation at that base. On `ℚ_[p]` with `‖ϖ‖ = p⁻¹` it is
-Mathlib's `Padic.addValuation`, see `TauCeti.NumberTheory.Padics.LogGauge`.
+On a normed field the logarithmic gauge is $`-\log \|x\| / \log b` at the base
+$`b = \|\varpi\|^{-1}`, the normalisation taking the value one at $`\varpi`; on a non-archimedean
+normed field it is the real additive valuation at that base. On $`\mathbb{Q}_p` with
+$`\|\varpi\| = p^{-1}` it is Mathlib's
+{name (scope := "Mathlib.NumberTheory.Padics.PadicNumbers")}`Padic.addValuation`, see
+{module -checked}`TauCeti.NumberTheory.Padics.LogGauge`.
 
 ## Main definitions
 
-* `TauCeti.NormedRing.PseudoUniformizer.logGauge`: the logarithmic gauge `v_ϖ`.
-* `TauCeti.NormedRing.PseudoUniformizer.addValuation`: for a multiplicative ultrametric norm,
-  the logarithmic gauge as an additive valuation with values in `WithTop ℝ`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.logGauge`: the logarithmic gauge $`v_{\varpi}`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.addValuation`: for a multiplicative ultrametric
+  norm, the logarithmic gauge as an additive valuation with values in {lean}`WithTop ℝ`.
 
 ## Main results
 
-* `TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_coe_iff`: norm recovery,
-  `v_ϖ(x) = t ↔ ‖x‖ = ‖ϖ‖ ^ t`.
-* `TauCeti.NormedRing.PseudoUniformizer.logGauge_le_logGauge_iff`: the gauge reverses the order
-  of the norm.
-* `TauCeti.NormedRing.PseudoUniformizer.le_logGauge_mul`: superadditivity on products.
-* `TauCeti.NormedRing.PseudoUniformizer.logGauge_zpow_mul`: `v_ϖ(ϖ ^ n * x) = n + v_ϖ(x)`.
-* `TauCeti.NormedRing.PseudoUniformizer.min_le_logGauge_add`: the ultrametric inequality.
-* `TauCeti.NormedRing.PseudoUniformizer.logGauge_mul`: additivity for a multiplicative norm.
-* `TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_map_mul`: changing the pseudo-uniformiser
-  from `ϖ'` to `ϖ` multiplies the logarithmic gauge by `v_ϖ(ϖ')`.
-* `TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_addValuation_ofNorm`: comparison with
-   `AddValuation.ofNorm` at base `‖ϖ‖⁻¹`.
-* `TauCeti.NormedRing.PseudoUniformizer.addValuation_eq_ofNorm`: the bundled equality with
-  `AddValuation.ofNorm` at that base.
-* `TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_map_of_norm_eq_rpow`: for a norm
-  recovered from a real additive valuation using any base `b > 1`, the gauge is that valuation
-  scaled by `log b / log (‖ϖ‖⁻¹)`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_coe_iff`: norm recovery,
+  $`v_{\varpi}(x) = t \leftrightarrow \|x\| = \|\varpi\|^t`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.logGauge_le_logGauge_iff`: the gauge reverses the
+  order of the norm.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.le_logGauge_mul`: superadditivity on products.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.logGauge_zpow_mul`:
+  $`v_{\varpi}(\varpi^n \cdot x) = n + v_{\varpi}(x)`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.min_le_logGauge_add`: the ultrametric inequality.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.logGauge_mul`: additivity for a multiplicative
+  norm.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_map_mul`: changing the
+  pseudo-uniformiser from $`\varpi'` to $`\varpi` multiplies the logarithmic gauge by
+  $`v_{\varpi}(\varpi')`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_addValuation_ofNorm`: comparison with
+   {name}`AddValuation.ofNorm` at base $`\|\varpi\|^{-1}`.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.addValuation_eq_ofNorm`: the bundled equality with
+  {name}`AddValuation.ofNorm` at that base.
+* {forward}`TauCeti.NormedRing.PseudoUniformizer.logGauge_eq_map_of_norm_eq_rpow`: for a norm
+  recovered from a real additive valuation using any base $`b > 1`, the gauge is that valuation
+  scaled by $`\log b / \log(\|\varpi\|^{-1})`.
 
 ## References
 
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
-* J. Neukirch, *Algebraic Number Theory*, Springer, 1999, Chapter II, §§3–4.
+* J. Neukirch, _Algebraic Number Theory_, Springer, 1999, Chapter II, §§3–4.
 -/
 
 public section
@@ -72,8 +83,8 @@ namespace TauCeti.NormedRing.PseudoUniformizer
 
 variable {R : Type*} [SeminormedRing R] (ϖ : PseudoUniformizer R)
 
-/-- The **logarithmic gauge** `v_ϖ(x) = log ‖x‖ / log ‖ϖ‖` of a multiplicative
-pseudo-uniformiser `ϖ`, with the value `⊤` on elements of norm zero. -/
+/-- The *logarithmic gauge* $`v_{\varpi}(x) = \log \|x\| / \log \|\varpi\|` of a multiplicative
+pseudo-uniformiser {lean}`ϖ`, with the value {lean}`(⊤ : WithTop ℝ)` on elements of norm zero. -/
 noncomputable def logGauge (x : R) : WithTop ℝ :=
   if ‖x‖ = 0 then ⊤ else (Real.logb ‖(ϖ.unit : R)‖ ‖x‖ : ℝ)
 
@@ -85,17 +96,17 @@ theorem logGauge_eq_top_iff : ϖ.logGauge x = ⊤ ↔ ‖x‖ = 0 := by
   unfold logGauge
   split_ifs with h <;> simp [h]
 
-/-- The logarithmic gauge of an element of norm zero is `⊤`. -/
+/-- The logarithmic gauge of an element of norm zero is {lean}`(⊤ : WithTop ℝ)`. -/
 theorem logGauge_of_norm_eq_zero (hx : ‖x‖ = 0) : ϖ.logGauge x = ⊤ :=
   logGauge_eq_top_iff.2 hx
 
-/-- The logarithmic gauge of an element of nonzero norm is `Real.logb ‖ϖ‖ ‖x‖`. -/
+/-- The logarithmic gauge of an element of nonzero norm is {lean}`Real.logb ‖(ϖ.unit : R)‖ ‖x‖`. -/
 theorem logGauge_of_norm_ne_zero (hx : ‖x‖ ≠ 0) :
     ϖ.logGauge x = (Real.logb ‖(ϖ.unit : R)‖ ‖x‖ : ℝ) := by
   simp [logGauge, hx]
 
-/-- **Norm recovery**: the logarithmic gauge takes the finite value `t` exactly when
-`‖x‖ = ‖ϖ‖ ^ t`. -/
+/-- *Norm recovery*: the logarithmic gauge takes the finite value {lean}`t` exactly when
+$`\|x\| = \|\varpi\|^t`. -/
 theorem logGauge_eq_coe_iff {t : ℝ} : ϖ.logGauge x = t ↔ ‖x‖ = ‖(ϖ.unit : R)‖ ^ t := by
   by_cases hx : ‖x‖ = 0
   · simp [logGauge_of_norm_eq_zero hx, hx, (Real.rpow_pos_of_pos ϖ.norm_pos t).ne]
@@ -103,12 +114,12 @@ theorem logGauge_eq_coe_iff {t : ℝ} : ϖ.logGauge x = t ↔ ‖x‖ = ‖(ϖ.u
       Real.logb_eq_iff_rpow_eq ϖ.norm_pos ϖ.norm_lt_one.ne ((norm_nonneg x).lt_of_ne' hx),
       eq_comm]
 
-/-- An element of nonzero norm has norm `‖ϖ‖ ^ v_ϖ(x)`. -/
+/-- An element of nonzero norm has norm $`\|\varpi\|^{v_{\varpi}(x)}`. -/
 theorem norm_eq_rpow_logGauge (hx : ‖x‖ ≠ 0) :
     ‖x‖ = ‖(ϖ.unit : R)‖ ^ (ϖ.logGauge x).untop (logGauge_eq_top_iff.not.2 hx) :=
   logGauge_eq_coe_iff.1 (WithTop.coe_untop _ _).symm
 
-/-- **The logarithmic gauge reverses the order of the norm.** -/
+/-- *The logarithmic gauge reverses the order of the norm.* -/
 theorem logGauge_le_logGauge_iff : ϖ.logGauge x ≤ ϖ.logGauge y ↔ ‖y‖ ≤ ‖x‖ := by
   by_cases hx : ‖x‖ = 0
   · simp [logGauge_of_norm_eq_zero hx, hx, (norm_nonneg y).ge_iff_eq']
@@ -122,7 +133,7 @@ theorem logGauge_le_logGauge_iff : ϖ.logGauge x ≤ ϖ.logGauge y ↔ ‖y‖ �
 theorem logGauge_lt_logGauge_iff : ϖ.logGauge x < ϖ.logGauge y ↔ ‖y‖ < ‖x‖ := by
   rw [lt_iff_not_ge, logGauge_le_logGauge_iff, not_le]
 
-/-- The logarithmic gauge is at least `t` exactly when `‖x‖ ≤ ‖ϖ‖ ^ t`. -/
+/-- The logarithmic gauge is at least {lean}`t` exactly when $`\|x\| \le \|\varpi\|^t`. -/
 theorem coe_le_logGauge_iff {t : ℝ} :
     (t : WithTop ℝ) ≤ ϖ.logGauge x ↔ ‖x‖ ≤ ‖(ϖ.unit : R)‖ ^ t := by
   by_cases hx : ‖x‖ = 0
@@ -131,7 +142,7 @@ theorem coe_le_logGauge_iff {t : ℝ} :
       Real.le_logb_iff_rpow_le_of_base_lt_one ϖ.norm_pos ϖ.norm_lt_one
         ((norm_nonneg x).lt_of_ne' hx)]
 
-/-- The logarithmic gauge is at most `t` exactly when `‖ϖ‖ ^ t ≤ ‖x‖`. -/
+/-- The logarithmic gauge is at most {lean}`t` exactly when $`\|\varpi\|^t \le \|x\|`. -/
 theorem logGauge_le_coe_iff {t : ℝ} : ϖ.logGauge x ≤ t ↔ ‖(ϖ.unit : R)‖ ^ t ≤ ‖x‖ := by
   by_cases hx : ‖x‖ = 0
   · simp [logGauge_of_norm_eq_zero hx, hx, Real.rpow_pos_of_pos ϖ.norm_pos t]
@@ -139,7 +150,7 @@ theorem logGauge_le_coe_iff {t : ℝ} : ϖ.logGauge x ≤ t ↔ ‖(ϖ.unit : R)
       Real.logb_le_iff_le_rpow_of_base_lt_one ϖ.norm_pos ϖ.norm_lt_one
         ((norm_nonneg x).lt_of_ne' hx)]
 
-/-- The logarithmic gauge exceeds `t` exactly when `‖x‖ < ‖ϖ‖ ^ t`. -/
+/-- The logarithmic gauge exceeds {lean}`t` exactly when $`\|x\| < \|\varpi\|^t`. -/
 theorem coe_lt_logGauge_iff {t : ℝ} :
     (t : WithTop ℝ) < ϖ.logGauge x ↔ ‖x‖ < ‖(ϖ.unit : R)‖ ^ t := by
   rw [lt_iff_not_ge, logGauge_le_coe_iff, not_le]
@@ -152,8 +163,8 @@ theorem logGauge_nonneg_iff : 0 ≤ ϖ.logGauge x ↔ ‖x‖ ≤ 1 := by
 theorem logGauge_pos_iff : 0 < ϖ.logGauge x ↔ ‖x‖ < 1 := by
   simpa using coe_lt_logGauge_iff (ϖ := ϖ) (x := x) (t := 0)
 
-/-- **Changing the pseudo-uniformiser** rescales the logarithmic gauge: if `v_ϖ(ϖ') = t`, then
-`v_ϖ(x) = t · v_ϖ'(x)`. -/
+/-- *Changing the pseudo-uniformiser* rescales the logarithmic gauge: if $`v_{\varpi}(\varpi') = t`,
+then $`v_{\varpi}(x) = t \cdot v_{\varpi}'(x)`. -/
 theorem logGauge_eq_map_mul (ϖ' : PseudoUniformizer R) {t : ℝ}
     (ht : ϖ.logGauge (ϖ'.unit : R) = t) (x : R) :
     ϖ.logGauge x = (ϖ'.logGauge x).map (t * ·) := by
@@ -165,12 +176,12 @@ theorem logGauge_eq_map_mul (ϖ' : PseudoUniformizer R) {t : ℝ}
 
 variable (ϖ)
 
-/-- The logarithmic gauge of zero is `⊤`. -/
+/-- The logarithmic gauge of zero is {lean}`(⊤ : WithTop ℝ)`. -/
 @[simp]
 theorem logGauge_zero : ϖ.logGauge 0 = ⊤ :=
   logGauge_of_norm_eq_zero norm_zero
 
-/-- The logarithmic gauge of one is zero, since `‖1‖ = 1`. -/
+/-- The logarithmic gauge of one is zero, since $`\|1\| = 1`. -/
 @[simp]
 theorem logGauge_one : ϖ.logGauge 1 = 0 := by
   rw [← WithTop.coe_zero, logGauge_eq_coe_iff, Real.rpow_zero, ϖ.norm_one]
@@ -181,13 +192,13 @@ theorem logGauge_neg (x : R) : ϖ.logGauge (-x) = ϖ.logGauge x := by
   unfold logGauge
   rw [norm_neg]
 
-/-- The logarithmic gauge of `ϖ` is one. -/
+/-- The logarithmic gauge of {lean}`ϖ` is one. -/
 @[simp]
 theorem logGauge_unit : ϖ.logGauge (ϖ.unit : R) = 1 := by
   rw [← WithTop.coe_one, logGauge_eq_coe_iff, Real.rpow_one]
 
-/-- **Superadditivity on products**: since the norm is submultiplicative,
-`v_ϖ(x) + v_ϖ(y) ≤ v_ϖ(x * y)`. -/
+/-- *Superadditivity on products*: since the norm is submultiplicative,
+$`v_{\varpi}(x) + v_{\varpi}(y) \le v_{\varpi}(x \cdot y)`. -/
 theorem le_logGauge_mul (x y : R) :
     ϖ.logGauge x + ϖ.logGauge y ≤ ϖ.logGauge (x * y) := by
   by_cases hxy : ‖x * y‖ = 0
@@ -201,7 +212,7 @@ theorem le_logGauge_mul (x y : R) :
       ((norm_nonneg _).lt_of_ne' hxy)]
   exact norm_mul_le x y
 
-/-- **Exact scaling**: multiplication by `ϖ ^ n` adds `n` to the logarithmic gauge. -/
+/-- *Exact scaling*: multiplication by $`\varpi^n` adds {lean}`n` to the logarithmic gauge. -/
 @[simp]
 theorem logGauge_zpow_mul (n : ℤ) (x : R) :
     ϖ.logGauge (((ϖ.unit ^ n : Rˣ) : R) * x) = ((n : ℝ) : WithTop ℝ) + ϖ.logGauge x := by
@@ -213,22 +224,22 @@ theorem logGauge_zpow_mul (n : ℤ) (x : R) :
     logGauge_eq_coe_iff, hnorm, Real.rpow_add ϖ.norm_pos, Real.rpow_intCast,
     Real.rpow_logb ϖ.norm_pos ϖ.norm_lt_one.ne ((norm_nonneg x).lt_of_ne' hx)]
 
-/-- Multiplication by `ϖ` adds one to the logarithmic gauge. -/
+/-- Multiplication by {lean}`ϖ` adds one to the logarithmic gauge. -/
 @[simp]
 theorem logGauge_unit_mul (x : R) : ϖ.logGauge ((ϖ.unit : R) * x) = 1 + ϖ.logGauge x := by
   simpa using ϖ.logGauge_zpow_mul 1 x
 
-/-- The logarithmic gauge of `ϖ ^ n` is `n`, for `n ∈ ℤ`. -/
+/-- The logarithmic gauge of $`\varpi^n` is {lean}`n`, for $`n \in \mathbb{Z}`. -/
 @[simp]
 theorem logGauge_zpow (n : ℤ) : ϖ.logGauge ((ϖ.unit ^ n : Rˣ) : R) = ((n : ℝ) : WithTop ℝ) := by
   simpa using ϖ.logGauge_zpow_mul n 1
 
-/-- The logarithmic gauge of `ϖ ^ n` is `n`, for `n ∈ ℕ`. -/
+/-- The logarithmic gauge of $`\varpi^n` is {lean}`n`, for $`n \in \mathbb{N}`. -/
 @[simp]
 theorem logGauge_unit_pow (n : ℕ) : ϖ.logGauge ((ϖ.unit : R) ^ n) = ((n : ℝ) : WithTop ℝ) := by
   simpa using ϖ.logGauge_zpow n
 
-/-- **The ultrametric inequality** for the logarithmic gauge. -/
+/-- *The ultrametric inequality* for the logarithmic gauge. -/
 theorem min_le_logGauge_add [IsUltrametricDist R] (x y : R) :
     min (ϖ.logGauge x) (ϖ.logGauge y) ≤ ϖ.logGauge (x + y) := by
   simp only [min_le_iff, logGauge_le_logGauge_iff]
@@ -251,19 +262,19 @@ theorem logGauge_mul (x y : R) : ϖ.logGauge (x * y) = ϖ.logGauge x + ϖ.logGau
     logGauge_of_norm_ne_zero (by rw [_root_.norm_mul]; exact mul_ne_zero hx hy), _root_.norm_mul,
     Real.logb_mul hx hy, WithTop.coe_add]
 
-/-- For a multiplicative ultrametric norm, the logarithmic gauge of `ϖ` as an **additive
-valuation** with values in `WithTop ℝ`, normalised by `v_ϖ(ϖ) = 1`. -/
+/-- For a multiplicative ultrametric norm, the logarithmic gauge of {lean}`ϖ` as an *additive
+valuation* with values in {lean}`WithTop ℝ`, normalised by $`v_{\varpi}(\varpi) = 1`. -/
 noncomputable def addValuation [IsUltrametricDist R] : AddValuation R (WithTop ℝ) :=
   AddValuation.of ϖ.logGauge ϖ.logGauge_zero ϖ.logGauge_one ϖ.min_le_logGauge_add ϖ.logGauge_mul
 
-/-- The additive valuation `ϖ.addValuation` is the logarithmic gauge. -/
+/-- The additive valuation {lean}`ϖ.addValuation` is the logarithmic gauge. -/
 @[simp]
 theorem addValuation_apply [IsUltrametricDist R] (x : R) : ϖ.addValuation x = ϖ.logGauge x :=
   AddValuation.of_apply _
 
 /-- For a multiplicative norm and an ultrametric distance, the gauge equals
-`AddValuation.ofNorm` at base `‖ϖ‖⁻¹`, so this additive valuation takes value `1` at `ϖ`
-and value `⊤` at zero. -/
+{name}`AddValuation.ofNorm` at base $`\|\varpi\|^{-1}`, so this additive valuation takes value $`1`
+at {lean}`ϖ` and value {lean}`(⊤ : WithTop ℝ)` at zero. -/
 theorem logGauge_eq_addValuation_ofNorm [IsUltrametricDist R] (x : R) :
     ϖ.logGauge x =
       @AddValuation.ofNorm R _ _ _ ϖ.normOneClass ‖(ϖ.unit : R)‖⁻¹
@@ -276,7 +287,7 @@ theorem logGauge_eq_addValuation_ofNorm [IsUltrametricDist R] (x : R) :
     Real.logb_inv_base, neg_neg]
 
 /-- The logarithmic-gauge additive valuation is the norm additive valuation at base
-`‖ϖ‖⁻¹`. -/
+$`\|\varpi\|^{-1}`. -/
 theorem addValuation_eq_ofNorm [IsUltrametricDist R] :
     ϖ.addValuation =
       @AddValuation.ofNorm R _ _ _ ϖ.normOneClass ‖(ϖ.unit : R)‖⁻¹
@@ -287,9 +298,9 @@ theorem addValuation_eq_ofNorm [IsUltrametricDist R] :
 
 end NormMulClass
 
-/-- If the norm is recovered from the real additive valuation `v` using a base `b > 1` as
-`‖x‖ = b ^ (-(v x).untop₀)` on nonzero elements, the logarithmic gauge is `v` scaled by
-`log b / log (‖ϖ‖⁻¹)`. The scaling preserves `⊤` at zero. -/
+/-- If the norm is recovered from the real additive valuation {lean}`v` using a base $`b > 1` as
+{lean}`‖x‖ = b ^ (-(v x).untop₀)` on nonzero elements, the logarithmic gauge is {lean}`v` scaled by
+$`\log b / \log(\|\varpi\|^{-1})`. The scaling preserves {lean}`(⊤ : WithTop ℝ)` at zero. -/
 theorem logGauge_eq_map_of_norm_eq_rpow {K : Type*} [NormedDivisionRing K]
     (ϖ : PseudoUniformizer K) (v : AddValuation K (WithTop ℝ)) {b : ℝ} (hb : 1 < b)
     (hv : ∀ x ≠ 0, ‖x‖ = b ^ (-(v x).untop₀)) (x : K) :

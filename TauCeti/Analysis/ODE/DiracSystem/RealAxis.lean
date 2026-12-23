@@ -10,41 +10,49 @@ public import TauCeti.Analysis.ODE.Propagator.SymmetricPart
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.ODE.DiracSystem.HermiteBiehler.Reflection
 import TauCeti.Analysis.ODE.DiracSystem.ZeroFree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermite–Biehler functions of a Dirac system on the real axis
 
-For a real spectral parameter `x`, the Dirac coefficient `-Ω(x - Q_q(s)) = -xΩ + ΩQ_q(s)` is the
-sum of the skew-adjoint matrix `-xΩ`, which does not change lengths, and the symmetric matrix
-`ΩQ_q(s)` of norm `|q(s)|`. So `|⟪v, -Ω(x - Q_q(s)) v⟫| ≤ |q(s)| ‖v‖²` for the real inner product
-of `ℂ²` (`TauCeti.abs_re_inner_toEuclideanCLM_diracCoeff_ofReal_le`). By the propagator bounds
-from the symmetric part of the coefficient (`TauCeti.norm_propagator_apply_le_of_abs_inner_le`),
-`M_q(t, x)` multiplies norms by factors between `e^{-A(t)}` and `e^{A(t)}`, where
-`A(t) = |∫₀ᵗ |q||` (`TauCeti.norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply_le`,
-`TauCeti.exp_neg_mul_norm_le_norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply`).
+For a real spectral parameter $`x`, the Dirac coefficient
+$`-\Omega(x - Q_q(s)) = -x\Omega + \Omega Q_q(s)` is the sum of the skew-adjoint matrix $`-x\Omega`,
+which does not change lengths, and the symmetric matrix $`\Omega Q_q(s)` of norm $`|q(s)|`. So
+$`|\langle v, -\Omega(x - Q_q(s)) v\rangle| \le |q(s)| \, \|v\|^2` for the real inner product of
+$`\mathbb{C}^2` ({forward}`TauCeti.abs_re_inner_toEuclideanCLM_diracCoeff_ofReal_le`). By the
+propagator bounds from the symmetric part of the coefficient
+({name}`TauCeti.norm_propagator_apply_le_of_abs_inner_le`), $`M_q(t, x)` multiplies norms by factors
+between $`e^{-A(t)}` and $`e^{A(t)}`, where $`A(t) = \left|\int_0^t |q|\right|`
+({forward}`TauCeti.norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply_le`,
+{forward}`TauCeti.exp_neg_mul_norm_le_norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply`).
 
-On the real axis, `|E(t, x)|` and `|E~(t, x)|` equal the norms of the two columns of `M_q(t, x)`
-(`TauCeti.norm_diracHermiteBiehler_ofReal`, `TauCeti.norm_diracHermiteBiehlerDirichlet_ofReal`).
-Thus whenever `q` is integrable between `0` and `t`,
+On the real axis, $`|E(t, x)|` and $`|\tilde{E}(t, x)|` equal the norms of the two columns of
+$`M_q(t, x)` ({forward}`TauCeti.norm_diracHermiteBiehler_ofReal`,
+{forward}`TauCeti.norm_diracHermiteBiehlerDirichlet_ofReal`). Thus whenever $`q` is integrable
+between $`0` and $`t`,
 
-`e^{-A(t)} ≤ |E(t, x)|, |E~(t, x)| ≤ e^{A(t)}`
+$`e^{-A(t)} \le |E(t, x)|, |\tilde{E}(t, x)| \le e^{A(t)}`
 
-(`TauCeti.norm_diracHermiteBiehler_ofReal_le`,
-`TauCeti.exp_neg_le_norm_diracHermiteBiehler_ofReal`,
-`TauCeti.norm_diracHermiteBiehlerDirichlet_ofReal_le`,
-`TauCeti.exp_neg_le_norm_diracHermiteBiehlerDirichlet_ofReal`). In particular `E(t, ·)` and
-`E~(t, ·)` have no zeros on `ℝ`. Between any two times `s, t` in an interval containing `0`
-on which `q` is integrable, either modulus grows by at most `exp |∫ₛᵗ |q||`
-(`TauCeti.norm_diracFundamentalMatrix_ofReal_sub_I_mul_le_mul_exp_abs_integral`).
+({forward}`TauCeti.norm_diracHermiteBiehler_ofReal_le`,
+{forward}`TauCeti.exp_neg_le_norm_diracHermiteBiehler_ofReal`,
+{forward}`TauCeti.norm_diracHermiteBiehlerDirichlet_ofReal_le`,
+{forward}`TauCeti.exp_neg_le_norm_diracHermiteBiehlerDirichlet_ofReal`). In particular
+$`E(t, \cdot)` and $`\tilde{E}(t, \cdot)` have no zeros on $`\mathbb{R}`. Between any two times
+$`s, t` in an interval containing $`0` on which $`q` is integrable, either modulus grows by at most
+$`\exp \left|\int_s^t |q|\right|`
+({forward}`TauCeti.norm_diracFundamentalMatrix_ofReal_sub_I_mul_le_mul_exp_abs_integral`).
 
-The determinant identity `det M_q(t, x) = 1` gives
-`Im (-E~(t, x) / E(t, x)) = 1 / |E(t, x)|²` and `Im (E(t, x) / E~(t, x)) = 1 / |E~(t, x)|²`
-(`TauCeti.im_neg_div_diracHermiteBiehler_ofReal`,
-`TauCeti.im_div_diracHermiteBiehlerDirichlet_ofReal`).
+The determinant identity $`\det M_q(t, x) = 1` gives
+$`\operatorname{Im}(-\tilde{E}(t, x) / E(t, x)) = 1 / |E(t, x)|^2` and
+$`\operatorname{Im}(E(t, x) / \tilde{E}(t, x)) = 1 / |\tilde{E}(t, x)|^2`
+({forward}`TauCeti.im_neg_div_diracHermiteBiehler_ofReal`,
+{forward}`TauCeti.im_div_diracHermiteBiehlerDirichlet_ofReal`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
 -/
 
@@ -57,8 +65,9 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ}
 
-/-- For a real spectral parameter `x`, the Dirac coefficient changes lengths at rate at most
-`|q(s)|`: `|Re ⟪v, -Ω(x - Q_q(s)) v⟫| ≤ |q(s)| ‖v‖²` in `ℂ²`. -/
+/-- For a real spectral parameter {lean}`x`, the Dirac coefficient changes lengths at rate at most
+$`|q(s)|`: $`|\operatorname{Re} \langle v, -\Omega(x - Q_q(s)) v\rangle| \le |q(s)| \, \|v\|^2` in
+$`\mathbb{C}^2`. -/
 theorem abs_re_inner_toEuclideanCLM_diracCoeff_ofReal_le (q : ℝ → ℂ) (x s : ℝ)
     (v : EuclideanSpace ℂ (Fin 2)) :
     |(inner ℂ v (toEuclideanCLM (𝕜 := ℂ) (diracCoeff q x s) v)).re| ≤ ‖q s‖ * ‖v‖ ^ 2 := by
@@ -73,8 +82,8 @@ theorem abs_re_inner_toEuclideanCLM_diracCoeff_ofReal_le (q : ℝ → ℂ) (x s 
   rw [norm_toEuclideanCLM_diracCoeff_zero_apply]
   exact le_of_eq (by ring)
 
-/-- For real frequency, both norm bounds on `M_q(t, x) v` follow from the symmetric-part
-propagator estimates with `m(s) = |q(s)|`. -/
+/-- For real frequency, both norm bounds on $`M_q(t, x) v` follow from the symmetric-part
+propagator estimates with $`m(s) = |q(s)|`. -/
 private theorem diracFundamentalMatrix_ofReal_apply_bounds (hq : IntegrableOn q (uIcc 0 t))
     (x : ℝ) (v : EuclideanSpace ℂ (Fin 2)) :
     Real.exp (-|∫ s in (0 : ℝ)..t, ‖q s‖|) * ‖v‖ ≤
@@ -89,24 +98,26 @@ private theorem diracFundamentalMatrix_ofReal_apply_bounds (hq : IntegrableOn q 
   exact .of_forall fun s w ↦ (real_inner_eq_re_inner ℂ w _).symm ▸
     abs_re_inner_toEuclideanCLM_diracCoeff_ofReal_le q x s w
 
-/-- For a real spectral parameter `x`, the fundamental matrix increases vector norms by at most
-`exp |∫₀ᵗ |q||` whenever `q` is integrable between `0` and `t`. -/
+/-- For a real spectral parameter {lean}`x`, the fundamental matrix increases vector norms by at
+most $`\exp \left|\int_0^t |q|\right|` whenever {lean}`q` is integrable between $`0` and {lean}`t`.
+-/
 theorem norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply_le
     (hq : IntegrableOn q (uIcc 0 t)) (x : ℝ) (v : EuclideanSpace ℂ (Fin 2)) :
     ‖toEuclideanCLM (𝕜 := ℂ) (diracFundamentalMatrix q t x) v‖ ≤
       Real.exp |∫ s in (0 : ℝ)..t, ‖q s‖| * ‖v‖ :=
   (diracFundamentalMatrix_ofReal_apply_bounds hq x v).2
 
-/-- For a real spectral parameter `x`, the norm of `M_q(t, x) v` is at least
-`exp (-|∫₀ᵗ |q||) ‖v‖` whenever `q` is integrable between `0` and `t`. -/
+/-- For a real spectral parameter {lean}`x`, the norm of $`M_q(t, x) v` is at least
+$`\exp\left(-\left|\int_0^t |q|\right|\right) \|v\|` whenever {lean}`q` is integrable between $`0`
+and {lean}`t`. -/
 theorem exp_neg_mul_norm_le_norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply
     (hq : IntegrableOn q (uIcc 0 t)) (x : ℝ) (v : EuclideanSpace ℂ (Fin 2)) :
     Real.exp (-|∫ s in (0 : ℝ)..t, ‖q s‖|) * ‖v‖ ≤
       ‖toEuclideanCLM (𝕜 := ℂ) (diracFundamentalMatrix q t x) v‖ :=
   (diracFundamentalMatrix_ofReal_apply_bounds hq x v).1
 
-/-- On the real axis, `|M₀ⱼ - i M₁ⱼ|` is the Euclidean norm of the column `M_q(t, x) e_j`.
-The diagonal Christoffel–Darboux identity gives equal moduli for `M₀ⱼ ± i M₁ⱼ`,
+/-- On the real axis, $`|M_{0j} - i M_{1j}|` is the Euclidean norm of the column $`M_q(t, x) e_j`.
+The diagonal Christoffel–Darboux identity gives equal moduli for $`M_{0j} \pm i M_{1j}`,
 so the parallelogram law gives the column norm. -/
 private theorem norm_diracFundamentalMatrix_ofReal_sub_I_mul (hq : IntegrableOn q (uIcc 0 t))
     (x : ℝ) (j : Fin 2) :
@@ -122,8 +133,8 @@ private theorem norm_diracFundamentalMatrix_ofReal_sub_I_mul (hq : IntegrableOn 
   linarith
 
 /-- On the real axis either Hermite–Biehler column combination grows by a factor of at most
-`exp |∫ₛᵗ |q||` between two times in a closed interval containing `0` on which `q` is integrable.
-The times may be taken in either order. -/
+$`\exp \left|\int_s^t |q|\right|` between two times in a closed interval containing $`0` on which
+{lean}`q` is integrable. The times may be taken in either order. -/
 theorem norm_diracFundamentalMatrix_ofReal_sub_I_mul_le_mul_exp_abs_integral
     {a b s : ℝ} (hq : IntegrableOn q (Icc a b)) (h0 : 0 ∈ Icc a b) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) (x : ℝ) (j : Fin 2) :
@@ -141,48 +152,48 @@ theorem norm_diracFundamentalMatrix_ofReal_sub_I_mul_le_mul_exp_abs_integral
     (.of_forall fun r w ↦ (real_inner_eq_re_inner ℂ w _).symm ▸
       abs_re_inner_toEuclideanCLM_diracCoeff_ofReal_le q x r w) _
 
-/-- On the real axis, `|E(t, x)|` is the Euclidean norm of the first column of `M_q(t, x)`,
-when `q` is integrable between `0` and `t`. -/
+/-- On the real axis, $`|E(t, x)|` is the Euclidean norm of the first column of $`M_q(t, x)`,
+when {lean}`q` is integrable between $`0` and {lean}`t`. -/
 theorem norm_diracHermiteBiehler_ofReal (hq : IntegrableOn q (uIcc 0 t)) (x : ℝ) :
     ‖diracHermiteBiehler q t x‖ =
       ‖toEuclideanCLM (𝕜 := ℂ) (diracFundamentalMatrix q t x) (EuclideanSpace.single 0 1)‖ := by
   rw [diracHermiteBiehler_def]
   exact norm_diracFundamentalMatrix_ofReal_sub_I_mul hq x 0
 
-/-- On the real axis, `|E~(t, x)|` is the Euclidean norm of the second column of `M_q(t, x)`,
-when `q` is integrable between `0` and `t`. -/
+/-- On the real axis, $`|\tilde{E}(t, x)|` is the Euclidean norm of the second column of
+$`M_q(t, x)`, when {lean}`q` is integrable between $`0` and {lean}`t`. -/
 theorem norm_diracHermiteBiehlerDirichlet_ofReal (hq : IntegrableOn q (uIcc 0 t)) (x : ℝ) :
     ‖diracHermiteBiehlerDirichlet q t x‖ =
       ‖toEuclideanCLM (𝕜 := ℂ) (diracFundamentalMatrix q t x) (EuclideanSpace.single 1 1)‖ := by
   rw [diracHermiteBiehlerDirichlet_def]
   exact norm_diracFundamentalMatrix_ofReal_sub_I_mul hq x 1
 
-/-- **Upper bound for `E` on `ℝ`.** If `q` is integrable between `0` and `t`, then
-`|E(t, x)| ≤ exp |∫₀ᵗ |q||`. -/
+/-- *Upper bound for $`E` on $`\mathbb{R}`.* If {lean}`q` is integrable between $`0` and {lean}`t`,
+then $`|E(t, x)| \le \exp \left|\int_0^t |q|\right|`. -/
 theorem norm_diracHermiteBiehler_ofReal_le (hq : IntegrableOn q (uIcc 0 t)) (x : ℝ) :
     ‖diracHermiteBiehler q t x‖ ≤ Real.exp |∫ s in (0 : ℝ)..t, ‖q s‖| := by
   rw [norm_diracHermiteBiehler_ofReal hq]
   simpa using norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply_le hq x
     (EuclideanSpace.single 0 1)
 
-/-- **Lower bound for `E` on `ℝ`.** If `q` is integrable between `0` and `t`, then
-`exp (-|∫₀ᵗ |q||) ≤ |E(t, x)|`. -/
+/-- *Lower bound for $`E` on $`\mathbb{R}`.* If {lean}`q` is integrable between $`0` and {lean}`t`,
+then $`\exp\left(-\left|\int_0^t |q|\right|\right) \le |E(t, x)|`. -/
 theorem exp_neg_le_norm_diracHermiteBiehler_ofReal (hq : IntegrableOn q (uIcc 0 t)) (x : ℝ) :
     Real.exp (-|∫ s in (0 : ℝ)..t, ‖q s‖|) ≤ ‖diracHermiteBiehler q t x‖ := by
   rw [norm_diracHermiteBiehler_ofReal hq]
   simpa using exp_neg_mul_norm_le_norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply hq x
     (EuclideanSpace.single 0 1)
 
-/-- **Upper bound for `E~` on `ℝ`.** If `q` is integrable between `0` and `t`, then
-`|E~(t, x)| ≤ exp |∫₀ᵗ |q||`. -/
+/-- *Upper bound for $`\tilde{E}` on $`\mathbb{R}`.* If {lean}`q` is integrable between $`0` and
+{lean}`t`, then $`|\tilde{E}(t, x)| \le \exp \left|\int_0^t |q|\right|`. -/
 theorem norm_diracHermiteBiehlerDirichlet_ofReal_le (hq : IntegrableOn q (uIcc 0 t)) (x : ℝ) :
     ‖diracHermiteBiehlerDirichlet q t x‖ ≤ Real.exp |∫ s in (0 : ℝ)..t, ‖q s‖| := by
   rw [norm_diracHermiteBiehlerDirichlet_ofReal hq]
   simpa using norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply_le hq x
     (EuclideanSpace.single 1 1)
 
-/-- **Lower bound for `E~` on `ℝ`.** If `q` is integrable between `0` and `t`, then
-`exp (-|∫₀ᵗ |q||) ≤ |E~(t, x)|`. -/
+/-- *Lower bound for $`\tilde{E}` on $`\mathbb{R}`.* If {lean}`q` is integrable between $`0` and
+{lean}`t`, then $`\exp\left(-\left|\int_0^t |q|\right|\right) \le |\tilde{E}(t, x)|`. -/
 theorem exp_neg_le_norm_diracHermiteBiehlerDirichlet_ofReal
     (hq : IntegrableOn q (uIcc 0 t)) (x : ℝ) :
     Real.exp (-|∫ s in (0 : ℝ)..t, ‖q s‖|) ≤ ‖diracHermiteBiehlerDirichlet q t x‖ := by
@@ -190,7 +201,8 @@ theorem exp_neg_le_norm_diracHermiteBiehlerDirichlet_ofReal
   simpa using exp_neg_mul_norm_le_norm_toEuclideanCLM_diracFundamentalMatrix_ofReal_apply hq x
     (EuclideanSpace.single 1 1)
 
-/-- On the real axis, `det M_q(t, x) = 1` gives `Im (E(t, x) conj E~(t, x)) = 1`. -/
+/-- On the real axis, $`\det M_q(t, x) = 1` gives
+$`\operatorname{Im}\left(E(t, x) \, \overline{\tilde{E}(t, x)}\right) = 1`. -/
 private theorem im_diracHermiteBiehler_mul_conj_ofReal (hq : IntegrableOn q (Icc 0 t))
     (ht : 0 ≤ t) (x : ℝ) :
     (diracHermiteBiehler q t x * conj (diracHermiteBiehlerDirichlet q t x)).im = 1 := by
@@ -199,8 +211,8 @@ private theorem im_diracHermiteBiehler_mul_conj_ofReal (hq : IntegrableOn q (Icc
   simp only [sub_im, mul_im, conj_re, conj_im, I_re, I_im, re_ofNat, im_ofNat] at h ⊢
   linarith
 
-/-- **The Weyl approximants on the real axis.** For real `x`,
-`Im (-E~(t, x) / E(t, x)) = 1 / |E(t, x)|²`. -/
+/-- *The Weyl approximants on the real axis.* For real {lean}`x`,
+$`\operatorname{Im}(-\tilde{E}(t, x) / E(t, x)) = 1 / |E(t, x)|^2`. -/
 theorem im_neg_div_diracHermiteBiehler_ofReal (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     (x : ℝ) :
     (-diracHermiteBiehlerDirichlet q t x / diracHermiteBiehler q t x).im =
@@ -211,8 +223,8 @@ theorem im_neg_div_diracHermiteBiehler_ofReal (hq : IntegrableOn q (Icc 0 t)) (h
   simp only [mul_im, conj_re, conj_im, neg_re, neg_im] at h ⊢
   linarith
 
-/-- **The Dirichlet approximants on the real axis.** For real `x`,
-`Im (E(t, x) / E~(t, x)) = 1 / |E~(t, x)|²`. -/
+/-- *The Dirichlet approximants on the real axis.* For real {lean}`x`,
+$`\operatorname{Im}(E(t, x) / \tilde{E}(t, x)) = 1 / |\tilde{E}(t, x)|^2`. -/
 theorem im_div_diracHermiteBiehlerDirichlet_ofReal (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     (x : ℝ) :
     (diracHermiteBiehler q t x / diracHermiteBiehlerDirichlet q t x).im =

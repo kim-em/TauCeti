@@ -12,33 +12,50 @@ import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.Polynomial.OfFn
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear multistep methods
 
-A `LinearMultistepMethod k` records two real coefficient vectors indexed from `0` to `k`.
-Its characteristic polynomials `LinearMultistepMethod.rho` and `LinearMultistepMethod.sigma`
-use Mathlib's `Polynomial.ofFn`. The residual `LinearMultistepMethod.residual` uses
-`meshNode` with constant steps, and `LinearMultistepMethod.IsExplicit` tests whether the last
-field coefficient vanishes.
+A {forward_lean (ns := TauCeti.LinearMultistepMethod)}`LinearMultistepMethod k` records two real
+coefficient vectors indexed from $`0` to $`k`. Its characteristic polynomials
+{forward (full := TauCeti.LinearMultistepMethod.rho)}`LinearMultistepMethod.rho` and
+{forward (full := TauCeti.LinearMultistepMethod.sigma)}`LinearMultistepMethod.sigma` use Mathlib's
+{name}`Polynomial.ofFn`. The residual
+{forward (full := TauCeti.LinearMultistepMethod.residual)}`LinearMultistepMethod.residual` uses
+{forward_lean (ns := TauCeti.LinearMultistepMethod)}`meshNode` with constant steps, and
+{forward (full := TauCeti.LinearMultistepMethod.IsExplicit)}`LinearMultistepMethod.IsExplicit` tests
+whether the last field coefficient vanishes.
 
-The coefficient and degree formulas include `LinearMultistepMethod.coeff_rho` and
-`LinearMultistepMethod.natDegree_rho_of_ne_zero`. The evaluation formulas
-`LinearMultistepMethod.aeval_rho` and `LinearMultistepMethod.aeval_derivative_rho`, in any
-`ℝ`-algebra, give `LinearMultistepMethod.rho_eval` and
-`LinearMultistepMethod.derivative_rho_eval` over `ℝ`, which specialize to
-`LinearMultistepMethod.rho_eval_one` and `LinearMultistepMethod.derivative_rho_eval_one`,
-which express the value and derivative at `1` as coefficient sums.
+The coefficient and degree formulas include
+{forward (full := TauCeti.LinearMultistepMethod.coeff_rho)}`LinearMultistepMethod.coeff_rho` and
+{forward (full := TauCeti.LinearMultistepMethod.natDegree_rho_of_ne_zero)}`LinearMultistepMethod.natDegree_rho_of_ne_zero`.
+The evaluation formulas
+{forward (full := TauCeti.LinearMultistepMethod.aeval_rho)}`LinearMultistepMethod.aeval_rho` and
+{forward (full := TauCeti.LinearMultistepMethod.aeval_derivative_rho)}`LinearMultistepMethod.aeval_derivative_rho`,
+in any $`\mathbb{R}`-algebra, give
+{forward (full := TauCeti.LinearMultistepMethod.rho_eval)}`LinearMultistepMethod.rho_eval` and
+{forward (full := TauCeti.LinearMultistepMethod.derivative_rho_eval)}`LinearMultistepMethod.derivative_rho_eval`
+over $`\mathbb{R}`, which specialize to
+{forward (full := TauCeti.LinearMultistepMethod.rho_eval_one)}`LinearMultistepMethod.rho_eval_one`
+and
+{forward (full := TauCeti.LinearMultistepMethod.derivative_rho_eval_one)}`LinearMultistepMethod.derivative_rho_eval_one`,
+which express the value and derivative at $`1` as coefficient sums.
 
-For the residual, `LinearMultistepMethod.residual_eq_of_isExplicit` isolates the newest term of an
-explicit method, `LinearMultistepMethod.residual_eq_smul_add_smul` is linearity in the
-coefficients, and `LinearMultistepMethod.residual_eq_sum_add_residual_zero` is the affine form in
-`Y` for a field that does not depend on the state.
+For the residual,
+{forward (full := TauCeti.LinearMultistepMethod.residual_eq_of_isExplicit)}`LinearMultistepMethod.residual_eq_of_isExplicit`
+isolates the newest term of an explicit method,
+{forward (full := TauCeti.LinearMultistepMethod.residual_eq_smul_add_smul)}`LinearMultistepMethod.residual_eq_smul_add_smul`
+is linearity in the coefficients, and
+{forward (full := TauCeti.LinearMultistepMethod.residual_eq_sum_add_residual_zero)}`LinearMultistepMethod.residual_eq_sum_add_residual_zero`
+is the affine form in $`Y` for a field that does not depend on the state.
 
 ## References
 
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes,
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes,
   University of Oxford, 2022, Sections 3.1–3.2.
 -/
 
@@ -48,8 +65,9 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The state coefficients `α` and field coefficients `β` of a linear `k`-step method.
-No normalization or nonvanishing condition is imposed on the coefficients. -/
+/-- The state coefficients {forward (full := TauCeti.LinearMultistepMethod.α)}`α` and field
+coefficients {forward (full := TauCeti.LinearMultistepMethod.β)}`β` of a linear {lean}`k`-step
+method. No normalization or nonvanishing condition is imposed on the coefficients. -/
 @[ext] structure LinearMultistepMethod (k : ℕ) where
   /-- The coefficients of the state values, from oldest to newest. -/
   α : Fin (k + 1) → ℝ
@@ -60,63 +78,65 @@ namespace LinearMultistepMethod
 
 variable {k : ℕ} (m : LinearMultistepMethod k)
 
-/-- The first characteristic polynomial `ρ = ∑ j, α j X^j`. -/
+/-- The first characteristic polynomial $`\rho = \sum_j \alpha_j X^j`. -/
 noncomputable def rho : ℝ[X] := ofFn (k + 1) m.α
 
-/-- The state coefficients give the monomial expansion of `m.rho`. -/
+/-- The state coefficients give the monomial expansion of {lean}`m.rho`. -/
 theorem rho_eq_sum_monomial : m.rho = ∑ j : Fin (k + 1), monomial (j : ℕ) (m.α j) :=
   ofFn_eq_sum_monomial m.α
 
-/-- The second characteristic polynomial `σ = ∑ j, β j X^j`. -/
+/-- The second characteristic polynomial $`\sigma = \sum_j \beta_j X^j`. -/
 noncomputable def sigma : ℝ[X] := ofFn (k + 1) m.β
 
-/-- The field coefficients give the monomial expansion of `m.sigma`. -/
+/-- The field coefficients give the monomial expansion of {lean}`m.sigma`. -/
 theorem sigma_eq_sum_monomial : m.sigma = ∑ j : Fin (k + 1), monomial (j : ℕ) (m.β j) :=
   ofFn_eq_sum_monomial m.β
 
-/-- At each index of the method, `m.rho` has the corresponding state coefficient. -/
+/-- At each index of the method, {lean}`m.rho` has the corresponding state coefficient. -/
 @[simp] theorem coeff_rho (j : Fin (k + 1)) : m.rho.coeff (j : ℕ) = m.α j :=
   ofFn_coeff_eq_val_of_lt m.α j.isLt
 
-/-- At each index of the method, `m.sigma` has the corresponding field coefficient. -/
+/-- At each index of the method, {lean}`m.sigma` has the corresponding field coefficient. -/
 @[simp] theorem coeff_sigma (j : Fin (k + 1)) : m.sigma.coeff (j : ℕ) = m.β j :=
   ofFn_coeff_eq_val_of_lt m.β j.isLt
 
-/-- The coefficients of `m.rho` beyond the last state index vanish. -/
+/-- The coefficients of {lean}`m.rho` beyond the last state index vanish. -/
 @[simp] theorem coeff_rho_eq_zero_of_lt {j : ℕ} (hj : k < j) : m.rho.coeff j = 0 :=
   ofFn_coeff_eq_zero_of_ge m.α hj
 
-/-- The coefficients of `m.sigma` beyond the last field index vanish. -/
+/-- The coefficients of {lean}`m.sigma` beyond the last field index vanish. -/
 @[simp] theorem coeff_sigma_eq_zero_of_lt {j : ℕ} (hj : k < j) : m.sigma.coeff j = 0 :=
   ofFn_coeff_eq_zero_of_ge m.β hj
 
-/-- The natural degree of `m.rho` is at most the step count. -/
+/-- The natural degree of {lean}`m.rho` is at most the step count. -/
 theorem natDegree_rho_le : m.rho.natDegree ≤ k :=
   Nat.le_of_lt_succ (ofFn_natDegree_lt (Nat.succ_pos k) m.α)
 
-/-- The natural degree of `m.sigma` is at most the step count. -/
+/-- The natural degree of {lean}`m.sigma` is at most the step count. -/
 theorem natDegree_sigma_le : m.sigma.natDegree ≤ k :=
   Nat.le_of_lt_succ (ofFn_natDegree_lt (Nat.succ_pos k) m.β)
 
-/-- If the newest state coefficient is nonzero, the natural degree of `m.rho` is `k`. -/
+/-- If the newest state coefficient is nonzero, the natural degree of {lean}`m.rho` is {lean}`k`. -/
 theorem natDegree_rho_of_ne_zero (h : m.α (Fin.last k) ≠ 0) : m.rho.natDegree = k := by
   have hc : m.rho.coeff k ≠ 0 := (m.coeff_rho (Fin.last k)).trans_ne h
   exact le_antisymm m.natDegree_rho_le (le_natDegree_of_ne_zero hc)
 
-/-- A method is explicit if the coefficient `β (Fin.last k)` of the newest field value is zero. -/
+/-- A method is explicit if the coefficient {lean}`m.β (Fin.last k)` of the newest field value is
+zero. -/
 def IsExplicit : Prop := m.β (Fin.last k) = 0
 
 /-- Explicitness is equivalent to vanishing of the newest field coefficient. -/
 @[simp] theorem isExplicit_iff : m.IsExplicit ↔ m.β (Fin.last k) = 0 := Iff.rfl
 
-/-- The residual of `Y` at index `n` on the uniform mesh with initial time `t₀` and step `h`.
-It is the state sum minus `h` times the field sum for `f`, without division by `h`. -/
+/-- The residual of {lean}`Y` at index {lean}`n` on the uniform mesh with initial time {lean}`t₀`
+and step {lean}`h`. It is the state sum minus {lean}`h` times the field sum for {lean}`f`, without
+division by {lean}`h`. -/
 noncomputable def residual {E : Type*} [AddCommGroup E] [Module ℝ E]
     (f : ℝ → E → E) (t₀ h : ℝ) (Y : ℕ → E) (n : ℕ) : E :=
   (∑ j : Fin (k + 1), m.α j • Y (n + j)) -
     h • ∑ j : Fin (k + 1), m.β j • f (meshNode t₀ (fun _ ↦ h) (n + j)) (Y (n + j))
 
-/-- The uniform-mesh residual computed at the times `t₀ + (n + j) * h`. -/
+/-- The uniform-mesh residual computed at the times $`t_0 + (n + j) \cdot h`. -/
 @[simp] theorem residual_apply {E : Type*} [AddCommGroup E] [Module ℝ E]
     (f : ℝ → E → E) (t₀ h : ℝ) (Y : ℕ → E) (n : ℕ) :
     m.residual f t₀ h Y n =
@@ -125,8 +145,8 @@ noncomputable def residual {E : Type*} [AddCommGroup E] [Module ℝ E]
   rw [residual]
   simp only [meshNode_const]
 
-/-- For an explicit method, the residual at `n` is `α_k • Y (n + k)` minus a term that uses
-only the values `Y (n + j)` with `j < k`. -/
+/-- For an explicit method, the residual at {lean}`n` is $`\alpha_k \cdot Y (n + k)` minus a term
+that uses only the values $`Y(n + j)` with $`j < k`. -/
 theorem residual_eq_of_isExplicit {E : Type*} [AddCommGroup E] [Module ℝ E] (hm : m.IsExplicit)
     (f : ℝ → E → E) (t₀ h : ℝ) (Y : ℕ → E) (n : ℕ) :
     m.residual f t₀ h Y n =
@@ -138,9 +158,9 @@ theorem residual_eq_of_isExplicit {E : Type*} [AddCommGroup E] [Module ℝ E] (h
   simp only [Fin.val_castSucc, Fin.val_last]
   abel
 
-/-- The residual is linear in the coefficients: if `m.α = a • m₁.α + b • m₂.α` and
-`m.β = a • m₁.β + b • m₂.β`, then the residual of `m` is `a` times the residual of `m₁` plus
-`b` times the residual of `m₂`. -/
+/-- The residual is linear in the coefficients: if {lean}`m.α = a • m₁.α + b • m₂.α` and
+{lean}`m.β = a • m₁.β + b • m₂.β`, then the residual of {lean}`m` is {lean}`a` times the residual of
+{lean}`m₁` plus {lean}`b` times the residual of {lean}`m₂`. -/
 theorem residual_eq_smul_add_smul {E : Type*} [AddCommGroup E] [Module ℝ E]
     {m₁ m₂ : LinearMultistepMethod k} {a b : ℝ}
     (hα : m.α = a • m₁.α + b • m₂.α) (hβ : m.β = a • m₁.β + b • m₂.β) (f : ℝ → E → E)
@@ -150,8 +170,8 @@ theorem residual_eq_smul_add_smul {E : Type*} [AddCommGroup E] [Module ℝ E]
     mul_smul, Finset.sum_add_distrib, ← Finset.smul_sum]
   module
 
-/-- For a field `g` that does not depend on the state, the residual of `Y` is the linear
-term `∑ j, α_j • Y (n + j)` plus the residual of the zero sequence. -/
+/-- For a field {lean}`g` that does not depend on the state, the residual of {lean}`Y` is the linear
+term $`\sum_j \alpha_j \cdot Y(n + j)` plus the residual of the zero sequence. -/
 theorem residual_eq_sum_add_residual_zero {E : Type*} [AddCommGroup E] [Module ℝ E]
     (g : ℝ → E) (t₀ h : ℝ) (Y : ℕ → E) (n : ℕ) :
     m.residual (fun t _ ↦ g t) t₀ h Y n =
@@ -160,42 +180,45 @@ theorem residual_eq_sum_add_residual_zero {E : Type*} [AddCommGroup E] [Module �
   simp only [Pi.zero_apply, smul_zero, Finset.sum_const_zero, zero_sub]
   abel
 
-/-- Evaluating `m.rho` in an `ℝ`-algebra weights each state coefficient by the corresponding
-power of the argument. -/
+/-- Evaluating {lean}`m.rho` in an $`\mathbb{R}`-algebra weights each state coefficient by the
+corresponding power of the argument. -/
 theorem aeval_rho {A : Type*} [Semiring A] [Algebra ℝ A] (x : A) :
     aeval x m.rho = ∑ j : Fin (k + 1), m.α j • x ^ (j : ℕ) := by
   simp only [rho_eq_sum_monomial, map_sum, aeval_monomial, Algebra.smul_def]
 
-/-- Evaluating `m.rho` weights each state coefficient by the corresponding power of `x`. -/
+/-- Evaluating {lean}`m.rho` weights each state coefficient by the corresponding power of {lean}`x`.
+-/
 theorem rho_eval (x : ℝ) : m.rho.eval x = ∑ j, m.α j * x ^ (j : ℕ) := by
   simpa using m.aeval_rho x
 
-/-- Evaluating `m.sigma` weights each field coefficient by the corresponding power of `x`. -/
+/-- Evaluating {lean}`m.sigma` weights each field coefficient by the corresponding power of
+{lean}`x`. -/
 theorem sigma_eval (x : ℝ) : m.sigma.eval x = ∑ j, m.β j * x ^ (j : ℕ) := by
   simp only [sigma_eq_sum_monomial, eval_finsetSum, eval_monomial]
 
-/-- The derivative of `m.rho`, evaluated in an `ℝ`-algebra, is the sum of the differentiated
-monomials at the argument. -/
+/-- The derivative of {lean}`m.rho`, evaluated in an $`\mathbb{R}`-algebra, is the sum of the
+differentiated monomials at the argument. -/
 theorem aeval_derivative_rho {A : Type*} [Semiring A] [Algebra ℝ A] (x : A) :
     aeval x (derivative m.rho) =
       ∑ j : Fin (k + 1), (m.α j * ((j : ℕ) : ℝ)) • x ^ ((j : ℕ) - 1) := by
   simp only [rho_eq_sum_monomial, map_sum, derivative_monomial, aeval_monomial, Algebra.smul_def]
 
-/-- The derivative of `m.rho` at `x` is the sum of the differentiated monomials at `x`. -/
+/-- The derivative of {lean}`m.rho` at {lean}`x` is the sum of the differentiated monomials at
+{lean}`x`. -/
 theorem derivative_rho_eval (x : ℝ) :
     (derivative m.rho).eval x =
       ∑ j : Fin (k + 1), (m.α j * ((j : ℕ) : ℝ)) * x ^ ((j : ℕ) - 1) := by
   simpa using m.aeval_derivative_rho x
 
-/-- The value of `m.rho` at `1` is the sum of the state coefficients. -/
+/-- The value of {lean}`m.rho` at $`1` is the sum of the state coefficients. -/
 @[simp] theorem rho_eval_one : m.rho.eval 1 = ∑ j, m.α j := by
   simp only [rho_eval, one_pow, mul_one]
 
-/-- The value of `m.sigma` at `1` is the sum of the field coefficients. -/
+/-- The value of {lean}`m.sigma` at $`1` is the sum of the field coefficients. -/
 @[simp] theorem sigma_eval_one : m.sigma.eval 1 = ∑ j, m.β j := by
   simp only [sigma_eval, one_pow, mul_one]
 
-/-- At `1`, the derivative of `m.rho` is the index-weighted sum of the state coefficients. -/
+/-- At $`1`, the derivative of {lean}`m.rho` is the index-weighted sum of the state coefficients. -/
 @[simp] theorem derivative_rho_eval_one :
     (derivative m.rho).eval 1 = ∑ j : Fin (k + 1), ((j : ℕ) : ℝ) * m.α j := by
   simp only [derivative_rho_eval, one_pow, mul_one]

@@ -10,31 +10,39 @@ public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.Topology.Algebra.Order.Floor
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grönwall's inequality for tail integrals on a ray
 
-Let `P * g` be integrable on `(x, ∞)` and `u ≤ C * P` on `[x, ∞)`, and suppose that for every
-`y ≥ x` and every majorant `b` of `u` on `(y, ∞)` with `g * b` integrable there,
-`u y ≤ P y * (A + ∫ v in Ioi y, g v * b v)`. Then
-`u x ≤ P x * A * exp (∫ v in Ioi x, P v * g v)`
-(`TauCeti.le_mul_exp_integral_Ioi_of_le_mul_add_integral_Ioi`).
+Let $`P \cdot g` be integrable on $`(x, \infty)` and $`u \le C \cdot P` on $`[x, \infty)`, and
+suppose that for every $`y \ge x` and every majorant $`b` of $`u` on $`(y, \infty)` with
+$`g \cdot b` integrable there,
+$`u(y) \le P(y) \cdot \left(A + \int_{(y, \infty)} g(v) \cdot b(v) \, dv\right)`. Then
+$`u(x) \le P(x) \cdot A \cdot \exp\left(\int_{(x, \infty)} P(v) \cdot g(v) \, dv\right)`
+({forward}`TauCeti.le_mul_exp_integral_Ioi_of_le_mul_add_integral_Ioi`).
 
-Stating the hypothesis for the majorants `b` of `u` rather than for `u` itself lets `u` be
-non-measurable. This is the form in which the inequality bounds an arbitrary solution of a
-Volterra integral equation on a ray, `TauCeti.norm_volterra_solution_le_of_isBigO_ae`.
-The weight `P` lets the bound grow or decay with `y`; for `P = 1` it is the tail-integral analogue
-of the integral Grönwall inequality `TauCeti.le_mul_exp_integral_of_le_add_integral_mul_rev` on a
-bounded interval.
+Stating the hypothesis for the majorants $`b` of $`u` rather than for $`u` itself lets $`u` be
+non-measurable. This is the form in which the inequality bounds an arbitrary solution of a Volterra
+integral equation on a ray,
+{name (scope := "TauCeti.Analysis.Asymptotics.Volterra")}`TauCeti.norm_volterra_solution_le_of_isBigO_ae`.
+The weight $`P` lets the bound grow or decay with $`y`; for $`P = 1` it is the tail-integral
+analogue of the integral Grönwall inequality
+{name (scope := "TauCeti.Analysis.ODE.Gronwall.Integrable")}`TauCeti.le_mul_exp_integral_of_le_add_integral_mul_rev`
+on a bounded interval.
 
-The proof iterates the inequality: the `k`-th iterate gives
-`u y ≤ P y * (A * ∑ j < k, Ψ y ^ j / j! + C * (Ψ y ^ k / k!))` for `Ψ` the tail integral of
-`P * g`, by the identity `∫ v in Ioi y, g v * P v * Ψ v ^ j = Ψ y ^ (j + 1) / (j + 1)`
-(`MeasureTheory.IntegrableOn.integral_Ioi_mul_pow_integral_Ioi`), and then lets `k → ∞`.
+The proof iterates the inequality: the $`k`-th iterate gives
+$`u(y) \le P(y) \cdot \left(A \cdot \sum_{j < k} \frac{\Psi(y)^j}{j!} + C \cdot \frac{\Psi(y)^k}{k!}\right)`
+for $`\Psi` the tail integral of $`P \cdot g`, by the identity
+$`\int_{(y, \infty)} g(v) \cdot P(v) \cdot \Psi(v)^j \, dv = \frac{\Psi(y)^{j + 1}}{j + 1}`
+({name}`MeasureTheory.IntegrableOn.integral_Ioi_mul_pow_integral_Ioi`), and then lets
+$`k \to \infty`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 6, §10.
 -/
 
@@ -45,12 +53,13 @@ open scoped Nat Topology
 
 namespace TauCeti
 
-/-- **Grönwall's inequality on a ray.** Let `P * g` be integrable on `(x, ∞)` and `u ≤ C * P` on
-`[x, ∞)`, and suppose that for every `y ≥ x` and every majorant `b` of `u` on `(y, ∞)` with
-`g * b` integrable there, `u y ≤ P y * (A + ∫ v in Ioi y, g v * b v)`. Then
-`u x ≤ P x * A * exp (∫ v in Ioi x, P v * g v)`.
+/-- *Grönwall's inequality on a ray.* Let $`P \cdot g` be integrable on $`(x, \infty)` and
+$`u \le C \cdot P` on $`[x, \infty)`, and suppose that for every $`y \ge x` and every majorant $`b`
+of {lean}`u` on $`(y, \infty)` with $`g \cdot b` integrable there,
+$`u(y) \le P(y) \cdot \left(A + \int_{(y, \infty)} g(v) \cdot b(v) \, dv\right)`. Then
+{lean}`u x ≤ P x * A * Real.exp (∫ v in Ioi x, P v * g v)`.
 
-Quantifying over the majorants `b` lets `u` be non-measurable. -/
+Quantifying over the majorants $`b` lets {lean}`u` be non-measurable. -/
 theorem le_mul_exp_integral_Ioi_of_le_mul_add_integral_Ioi {u P g : ℝ → ℝ} {x A C : ℝ}
     (hg : IntegrableOn (fun v ↦ P v * g v) (Ioi x)) (hC : ∀ y ∈ Ici x, u y ≤ C * P y)
     (hu : ∀ y ∈ Ici x, ∀ b : ℝ → ℝ, (∀ v ∈ Ioi y, u v ≤ b v) →

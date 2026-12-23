@@ -18,50 +18,60 @@ import Mathlib.Analysis.Normed.Ring.InfiniteSum
 import TauCeti.Analysis.Calculus.FDeriv.Matrix
 import TauCeti.Analysis.ODE.Gronwall.Uniqueness
 import TauCeti.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic linear differential systems on discs
 
-For a holomorphic family `A : ℂ → B` in a complete complex normed algebra on an open disc around
-`z₀`, the linear differential equation `Φ' z = A z * Φ z` with `Φ z₀ = 1` is solved by the power
-series `TauCeti.propagatorSeries A z₀`, whose coefficients are determined recursively by
-Cauchy convolution with the Taylor coefficients of `A` at `z₀`. Unlike `TauCeti.dysonSeriesLeft`,
-which integrates continuous paths along the real line, this series converges and differentiates
-termwise on any complex disc `Metric.eball z₀ r` (finite or infinite radius) on which `A` is
+For a holomorphic family $`A : \mathbb{C} \to B` in a complete complex normed algebra on an open
+disc around $`z_0`, the linear differential equation $`\Phi'(z) = A(z) \cdot \Phi(z)` with
+$`\Phi z_0 = 1` is solved by the power series {forward}`TauCeti.propagatorSeries` of $`A` at
+$`z_0`, whose coefficients are determined recursively by Cauchy convolution with the Taylor
+coefficients of $`A` at $`z_0`.
+Unlike {name (scope := "TauCeti.Analysis.ODE.DysonSeries")}`TauCeti.dysonSeriesLeft`, which
+integrates continuous paths along the real line, this series converges and differentiates termwise
+on any complex disc $`\operatorname{eball}(z_0, r)` (finite or infinite radius) on which $`A` is
 complex differentiable: Cauchy's derivative estimate on interior circles together with Bernoulli's
-inequality bounds the `n`-th coefficient by `‖1‖ * (n + 1) ^ K / ρ ^ n`.
+inequality bounds the $`n`-th coefficient by $`\|1\| \cdot (n + 1)^K / \rho^n`.
 
 Combining this series construction with the general Grönwall uniqueness theorems on convex and open
-preconnected domains from `TauCeti.Analysis.ODE.Gronwall.Uniqueness` and specializing `B` to
-`E →L[ℂ] E` yields existence and uniqueness for linear operator systems on open discs (giving
-Cauchy's local initial-value theorem when `0 < r`, and holding vacuously on the empty ball when
-`r ≤ 0`), the restricted solution submodule `TauCeti.linearODESolutionSpace`, and its evaluation
-linear equivalences `TauCeti.linearODESolutionSpace.evalEquivEball` and
-`TauCeti.linearODESolutionSpace.evalEquivBall` with `E` on positive-radius discs. Specializing
-further via `Matrix.mulVecCLM` to `E = (ι → ℂ)` gives the matrix disc existence and uniqueness
-theorem, `TauCeti.matrixODESolutionSpace`, and its dimension `Fintype.card ι` on positive-radius
-discs.
+preconnected domains from {module}`TauCeti.Analysis.ODE.Gronwall.Uniqueness` and specializing $`B`
+to the algebra $`E \to_{L[\mathbb{C}]} E` of continuous linear operators on $`E` yields existence
+and uniqueness for linear operator systems on open discs (giving Cauchy's local
+initial-value theorem when $`0 < r`, and holding vacuously on the empty ball when $`r \le 0`),
+the restricted solution submodule {forward}`TauCeti.linearODESolutionSpace`, and its
+evaluation linear equivalences {forward}`TauCeti.linearODESolutionSpace.evalEquivEball` and
+{forward}`TauCeti.linearODESolutionSpace.evalEquivBall` with $`E` on positive-radius discs.
+Specializing further via {name}`Matrix.mulVecCLM` to $`E = (\iota \to \mathbb{C})` gives the matrix
+disc existence and uniqueness theorem, {forward}`TauCeti.matrixODESolutionSpace`, and its dimension
+$`\operatorname{card}(\iota)` on positive-radius discs.
 
 ## Main declarations
 
-* `TauCeti.propagatorCoeff`, `TauCeti.propagatorSeries`: recursive Taylor coefficients and
-  power-series sum solving `Φ' z = A z * Φ z` with `Φ z₀ = 1` when `A` is holomorphic on a disc.
-* `TauCeti.norm_propagatorCoeff_le_of_forall_mem_sphere_norm_le`: Cauchy--Bernoulli majorant bound
-  on the propagator coefficients.
-* `TauCeti.hasDerivAt_propagatorSeries_of_mem_eball`: `propagatorSeries` solves `Φ' = A * Φ` on
-  `Metric.eball z₀ r`.
-* `TauCeti.linearODESolutionSpace`, `TauCeti.linearODESolutionSpace.evalEquivEball`,
-  `TauCeti.linearODESolutionSpace.evalEquivBall`: the restricted solution submodule of
-  `v' = A(z) v` and its evaluation linear isomorphisms with `E` on discs of positive radius.
-* `TauCeti.exists_analyticOnNhd_ball_hasDerivAt_mulVec`, `TauCeti.matrixODESolutionSpace`,
-  `TauCeti.finrank_matrixODESolutionSpace_ball`: existence, uniqueness, evaluation isomorphism, and
-  dimension for holomorphic matrix systems `y' = M(z) *ᵥ y`.
+* {forward}`TauCeti.propagatorCoeff`, {forward}`TauCeti.propagatorSeries`: recursive Taylor
+  coefficients and power-series sum solving $`\Phi'(z) = A(z) \cdot \Phi(z)` with $`\Phi z_0 = 1`
+  when $`A` is holomorphic on a disc.
+* {forward}`TauCeti.norm_propagatorCoeff_le_of_forall_mem_sphere_norm_le`: Cauchy--Bernoulli
+  majorant bound on the propagator coefficients.
+* {forward}`TauCeti.hasDerivAt_propagatorSeries_of_mem_eball`:
+  {forward (full := TauCeti.propagatorSeries)}`propagatorSeries` solves $`\Phi' = A \cdot \Phi` on
+  $`\operatorname{eball}(z_0, r)`.
+* {forward}`TauCeti.linearODESolutionSpace`,
+  {forward}`TauCeti.linearODESolutionSpace.evalEquivEball`,
+  {forward}`TauCeti.linearODESolutionSpace.evalEquivBall`: the restricted solution submodule of
+  $`v' = A(z)\, v` and its evaluation linear isomorphisms with $`E` on discs of positive radius.
+* {forward}`TauCeti.exists_analyticOnNhd_ball_hasDerivAt_mulVec`,
+  {forward}`TauCeti.matrixODESolutionSpace`, {forward}`TauCeti.finrank_matrixODESolutionSpace_ball`:
+  existence, uniqueness, evaluation isomorphism, and dimension for holomorphic matrix systems
+  $`y' = M(z) \mathbin{*_v} y`.
 
 ## References
 
-* Frits Beukers, *E-functions and G-functions* (Arizona Winter School 2008 lecture notes),
+* Frits Beukers, _E-functions and G-functions_ (Arizona Winter School 2008 lecture notes),
   §2.2, Theorem 2.2.1.
-* Gerald Teschl, *Ordinary Differential Equations and Dynamical Systems*, §4.2--4.3, Theorem 4.7.
+* Gerald Teschl, _Ordinary Differential Equations and Dynamical Systems_, §4.2--4.3, Theorem 4.7.
 -/
 
 public noncomputable section
@@ -75,43 +85,45 @@ section Propagator
 
 variable {B : Type*} [NormedRing B] [NormedAlgebra ℂ B]
 
-/-- Recursive Taylor coefficients around `z₀` associated with a family `A : ℂ → B`, which give the
-Taylor coefficients of the propagator solving `Φ' z = A z * Φ z` with `Φ z₀ = 1` when `B` is
-complete and `A` is complex differentiable on an open disc around `z₀`. -/
+/-- Recursive Taylor coefficients around {lean}`z₀` associated with a family
+$`A : \mathbb{C} \to B`, which give the Taylor coefficients of the propagator solving
+$`\Phi'(z) = A(z) \cdot \Phi(z)` with $`\Phi z_0 = 1` when {lean}`B` is complete and {lean}`A` is
+complex differentiable on an open disc around {lean}`z₀`. -/
 def propagatorCoeff (A : ℂ → B) (z₀ : ℂ) : ℕ → B
   | 0 => 1
   | n + 1 => ((n + 1 : ℂ))⁻¹ •
       ∑ k ∈ Finset.range (n + 1),
         ((k.factorial : ℂ)⁻¹ • iteratedDeriv k A z₀) * propagatorCoeff A z₀ (n - k)
 
-/-- The zeroth propagator coefficient is `1`. -/
+/-- The zeroth propagator coefficient is $`1`. -/
 @[simp]
 theorem propagatorCoeff_zero (A : ℂ → B) (z₀ : ℂ) : propagatorCoeff A z₀ 0 = 1 := by
   simp [propagatorCoeff]
 
-/-- Recursion for the `(n + 1)`-st propagator coefficient. -/
+/-- Recursion for the $`(n + 1)`-st propagator coefficient. -/
 theorem propagatorCoeff_succ (A : ℂ → B) (z₀ : ℂ) (n : ℕ) :
     propagatorCoeff A z₀ (n + 1) = ((n + 1 : ℂ))⁻¹ •
       ∑ k ∈ Finset.range (n + 1),
         ((k.factorial : ℂ)⁻¹ • iteratedDeriv k A z₀) * propagatorCoeff A z₀ (n - k) := by
   simp [propagatorCoeff]
 
-/-- The first propagator coefficient is `A z₀ * 1`. -/
+/-- The first propagator coefficient is {lean}`A z₀ * 1`. -/
 @[simp]
 theorem propagatorCoeff_one (A : ℂ → B) (z₀ : ℂ) : propagatorCoeff A z₀ 1 = A z₀ := by
   simp [propagatorCoeff]
 
-/-- The `tsum` power series around `z₀` with coefficients `propagatorCoeff A z₀` associated with a
-family `A : ℂ → B`. When `B` is complete and `A` is complex differentiable on an open disc around
-`z₀`, this series converges and solves `Φ' z = A z * Φ z` with `Φ z₀ = 1`. -/
+/-- The {name}`tsum` power series around {lean}`z₀` with coefficients {lean}`propagatorCoeff A z₀`
+associated with a family $`A : \mathbb{C} \to B`. When {lean}`B` is complete and {lean}`A` is
+complex differentiable on an open disc around {lean}`z₀`, this series converges and solves
+$`\Phi'(z) = A(z) \cdot \Phi(z)` with $`\Phi z_0 = 1`. -/
 def propagatorSeries (A : ℂ → B) (z₀ z : ℂ) : B :=
   ∑' n : ℕ, (z - z₀) ^ n • propagatorCoeff A z₀ n
 
-/-- Defining series for `propagatorSeries`. -/
+/-- Defining series for {name}`propagatorSeries`. -/
 theorem propagatorSeries_def (A : ℂ → B) (z₀ z : ℂ) :
     propagatorSeries A z₀ z = ∑' n : ℕ, (z - z₀) ^ n • propagatorCoeff A z₀ n := by rfl
 
-/-- At the center `z₀`, `propagatorSeries` evaluates to `1`. -/
+/-- At the center {lean}`z₀`, {name}`propagatorSeries` evaluates to $`1`. -/
 @[simp]
 theorem propagatorSeries_self (A : ℂ → B) (z₀ : ℂ) :
     propagatorSeries A z₀ z₀ = 1 := by
@@ -184,9 +196,10 @@ section Complete
 
 variable [CompleteSpace B]
 
-/-- **Cauchy--Bernoulli majorant bound** on the recursive propagator coefficients: if `A` is
-complex differentiable on `ball z₀ ρ`, continuous on its closure, and bounded in norm by `C` on
-`sphere z₀ ρ`, then `‖propagatorCoeff A z₀ n‖ ≤ ‖(1 : B)‖ * (n + 1) ^ ⌈C * ρ⌉₊ / ρ ^ n`. -/
+/-- *Cauchy--Bernoulli majorant bound* on the recursive propagator coefficients: if {lean}`A` is
+complex differentiable on {lean}`ball z₀ ρ`, continuous on its closure, and bounded in norm by
+{lean}`C` on {lean}`sphere z₀ ρ`, then
+{lean}`‖propagatorCoeff A z₀ n‖ ≤ ‖(1 : B)‖ * (n + 1) ^ ⌈C * ρ⌉₊ / ρ ^ n`. -/
 theorem norm_propagatorCoeff_le_of_forall_mem_sphere_norm_le
     {A : ℂ → B} {z₀ : ℂ} {ρ C : ℝ} (hρ : 0 < ρ)
     (hA : DiffContOnCl ℂ A (ball z₀ ρ)) (hC : ∀ w ∈ sphere z₀ ρ, ‖A w‖ ≤ C) (n : ℕ) :
@@ -259,8 +272,8 @@ private theorem exists_subdisc_bound_of_mem_eball
   rw [norm_smul, norm_inv, Complex.norm_natCast, inv_mul_le_iff₀ hfac, ← mul_div_assoc]
   exact hk
 
-/-- The power series defining `propagatorSeries A z₀ z` is norm-summable at every point of an
-extended open ball on which `A` is complex differentiable. -/
+/-- The power series defining {lean}`propagatorSeries A z₀ z` is norm-summable at every point of an
+extended open ball on which {lean}`A` is complex differentiable. -/
 theorem summable_norm_pow_smul_propagatorCoeff_of_mem_eball
     {A : ℂ → B} {z₀ z : ℂ} {r : ℝ≥0∞} (hA : DifferentiableOn ℂ A (eball z₀ r))
     (hz : z ∈ eball z₀ r) :
@@ -306,8 +319,9 @@ private theorem tsum_deriv_propagator_eq_mul
     (summable_norm_pow_smul_propagatorCoeff_of_mem_eball hA hz),
     Complex.taylorSeries_eq_on_eball hA hz, propagatorSeries_def]
 
-/-- On any extended open ball where `A` is complex differentiable, `propagatorSeries A z₀`
-satisfies the differential equation `Φ' z = A z * Φ z`. -/
+/-- On any extended open ball where {lean}`A` is complex differentiable,
+{lean}`propagatorSeries A z₀` satisfies the differential equation $`\Phi'(z) = A(z) \cdot \Phi(z)`.
+-/
 theorem hasDerivAt_propagatorSeries_of_mem_eball
     {A : ℂ → B} {z₀ z : ℂ} {r : ℝ≥0∞} (hA : DifferentiableOn ℂ A (eball z₀ r))
     (hz : z ∈ eball z₀ r) :
@@ -355,8 +369,8 @@ theorem hasDerivAt_propagatorSeries_of_mem_eball
     hA_coeff hg'_sum
   rwa [← funext (propagatorSeries_def A z₀), hprod] at hderiv
 
-/-- On any extended open ball where `A` is complex differentiable, `propagatorSeries A z₀` is
-analytic. -/
+/-- On any extended open ball where {lean}`A` is complex differentiable,
+{lean}`propagatorSeries A z₀` is analytic. -/
 theorem analyticOnNhd_propagatorSeries_eball
     {A : ℂ → B} {z₀ : ℂ} {r : ℝ≥0∞} (hA : DifferentiableOn ℂ A (eball z₀ r)) :
     AnalyticOnNhd ℂ (propagatorSeries A z₀) (eball z₀ r) := by
@@ -364,8 +378,8 @@ theorem analyticOnNhd_propagatorSeries_eball
     (hasDerivAt_propagatorSeries_of_mem_eball hA hz).differentiableAt.differentiableWithinAt
   exact hdiff.analyticOnNhd isOpen_eball
 
-/-- On any open disc `ball z₀ r` where `A` is complex differentiable, `propagatorSeries A z₀`
-satisfies `Φ' z = A z * Φ z`. -/
+/-- On any open disc {lean}`ball z₀ r` where {lean}`A` is complex differentiable,
+{lean}`propagatorSeries A z₀` satisfies $`\Phi'(z) = A(z) \cdot \Phi(z)`. -/
 theorem hasDerivAt_propagatorSeries_of_mem_ball
     {A : ℂ → B} {z₀ z : ℂ} {r : ℝ} (hA : DifferentiableOn ℂ A (ball z₀ r))
     (hz : z ∈ ball z₀ r) :
@@ -373,16 +387,16 @@ theorem hasDerivAt_propagatorSeries_of_mem_ball
   rw [← eball_ofReal] at hA hz
   exact hasDerivAt_propagatorSeries_of_mem_eball hA hz
 
-/-- On any open disc `ball z₀ r` where `A` is complex differentiable, `propagatorSeries A z₀`
-is analytic. -/
+/-- On any open disc {lean}`ball z₀ r` where {lean}`A` is complex differentiable,
+{lean}`propagatorSeries A z₀` is analytic. -/
 theorem analyticOnNhd_propagatorSeries_ball
     {A : ℂ → B} {z₀ : ℂ} {r : ℝ} (hA : DifferentiableOn ℂ A (ball z₀ r)) :
     AnalyticOnNhd ℂ (propagatorSeries A z₀) (ball z₀ r) := by
   rw [← eball_ofReal] at hA ⊢
   exact analyticOnNhd_propagatorSeries_eball hA
 
-/-- For an entire coefficient family `A : ℂ → B`, `propagatorSeries A z₀` solves
-`Φ' z = A z * Φ z` on all of `ℂ`. -/
+/-- For an entire coefficient family $`A : \mathbb{C} \to B`, {lean}`propagatorSeries A z₀` solves
+$`\Phi'(z) = A(z) \cdot \Phi(z)` on all of $`\mathbb{C}`. -/
 theorem hasDerivAt_propagatorSeries_of_differentiable
     {A : ℂ → B} (hA : Differentiable ℂ A) (z₀ z : ℂ) :
     HasDerivAt (propagatorSeries A z₀) (A z * propagatorSeries A z₀ z) z :=
@@ -397,8 +411,8 @@ section LinearSystem
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The complex subspace of functions `U → E` admitting an ambient representative that solves the
-linear differential system `Y' z = A z (Y z)` at every point of `U`. -/
+/-- The complex subspace of functions $`U \to E` admitting an ambient representative that solves the
+linear differential system $`Y'(z) = A(z)(Y(z))` at every point of {lean}`U`. -/
 def linearODESolutionSpace (A : ℂ → E →L[ℂ] E) (U : Set ℂ) : Submodule ℂ (U → E) where
   carrier := {y | ∃ Y : ℂ → E, (∀ z : U, Y z = y z) ∧ ∀ z ∈ U, HasDerivAt Y (A z (Y z)) z}
   zero_mem' := ⟨0, fun _ ↦ rfl, fun z _ ↦ by simp⟩
@@ -411,13 +425,14 @@ def linearODESolutionSpace (A : ℂ → E →L[ℂ] E) (U : Set ℂ) : Submodule
     refine ⟨c • Y, fun z ↦ by simp [hY z], fun z hz ↦ ?_⟩
     simpa [map_smul] using (hd z hz).const_smul c
 
-/-- Membership in `linearODESolutionSpace` means having an ambient solution extending `y`. -/
+/-- Membership in {name}`linearODESolutionSpace` means having an ambient solution extending
+{lean}`y`. -/
 theorem mem_linearODESolutionSpace_iff {A : ℂ → E →L[ℂ] E} {U : Set ℂ} {y : U → E} :
     y ∈ linearODESolutionSpace A U ↔
       ∃ Y : ℂ → E, (∀ z : U, Y z = y z) ∧ ∀ z ∈ U, HasDerivAt Y (A z (Y z)) z := by rfl
 
-/-- On an open domain `U`, membership in `linearODESolutionSpace A U` is equivalent to the zero
-extension solving `Y' z = A z (Y z)` at every point of `U`. -/
+/-- On an open domain {lean}`U`, membership in {lean}`linearODESolutionSpace A U` is equivalent to
+the zero extension solving $`Y'(z) = A(z)(Y(z))` at every point of {lean}`U`. -/
 theorem mem_linearODESolutionSpace_iff_of_isOpen {A : ℂ → E →L[ℂ] E} {U : Set ℂ}
     (hU : IsOpen U) {y : U → E} :
     y ∈ linearODESolutionSpace A U ↔
@@ -435,30 +450,33 @@ theorem mem_linearODESolutionSpace_iff_of_isOpen {A : ℂ → E →L[ℂ] E} {U 
 
 namespace linearODESolutionSpace
 
-/-- Restrict an ambient solution of `Y' z = A z (Y z)` on `U` to `linearODESolutionSpace A U`. -/
+/-- Restrict an ambient solution of $`Y'(z) = A(z)(Y(z))` on {lean}`U` to
+{lean}`linearODESolutionSpace A U`. -/
 def of (A : ℂ → E →L[ℂ] E) (U : Set ℂ) (Y : ℂ → E)
     (hY : ∀ z ∈ U, HasDerivAt Y (A z (Y z)) z) : linearODESolutionSpace A U :=
   ⟨U.domRestrict Y, Y, fun _ ↦ rfl, hY⟩
 
-/-- Restricting an ambient solution evaluates pointwise on `U`. -/
+/-- Restricting an ambient solution evaluates pointwise on {lean}`U`. -/
 @[simp]
 theorem of_apply (A : ℂ → E →L[ℂ] E) (U : Set ℂ) (Y : ℂ → E)
     (hY : ∀ z ∈ U, HasDerivAt Y (A z (Y z)) z) (z : U) :
     (of A U Y hY).val z = Y z := by rfl
 
-/-- Evaluation at a point `z₀ ∈ U` as a `ℂ`-linear map on `linearODESolutionSpace A U`. -/
+/-- Evaluation at a point $`z_0 \in U` as a $`\mathbb{C}`-linear map on
+{lean}`linearODESolutionSpace A U`. -/
 def eval (A : ℂ → E →L[ℂ] E) {U : Set ℂ} {z₀ : ℂ} (hz₀ : z₀ ∈ U) :
     linearODESolutionSpace A U →ₗ[ℂ] E :=
   (LinearMap.proj ⟨z₀, hz₀⟩).comp (linearODESolutionSpace A U).subtype
 
-/-- Evaluation at `z₀` reads the value of the restricted solution at `⟨z₀, hz₀⟩`. -/
+/-- Evaluation at {lean}`z₀` reads the value of the restricted solution at
+$`\langle z_0, hz_0\rangle`. -/
 @[simp]
 theorem eval_apply (A : ℂ → E →L[ℂ] E) {U : Set ℂ} {z₀ : ℂ} (hz₀ : z₀ ∈ U)
     (y : linearODESolutionSpace A U) :
     eval A hz₀ y = y.val ⟨z₀, hz₀⟩ := by rfl
 
-/-- On an open preconnected domain `U` where `A` is continuous, evaluation at any `z₀ ∈ U` is
-injective on `linearODESolutionSpace A U`. -/
+/-- On an open preconnected domain {lean}`U` where {lean}`A` is continuous, evaluation at any
+$`z_0 \in U` is injective on {lean}`linearODESolutionSpace A U`. -/
 theorem eval_injective_of_isPreconnected {A : ℂ → E →L[ℂ] E} {U : Set ℂ}
     (hU : IsOpen U) (hU' : IsPreconnected U) (hA : ContinuousOn A U)
     {z₀ : ℂ} (hz₀ : z₀ ∈ U) :
@@ -478,8 +496,8 @@ section Complete
 
 variable [CompleteSpace E]
 
-/-- On an open domain `U`, the zero extension of any element of `linearODESolutionSpace A U` is
-analytic on `U`. -/
+/-- On an open domain {lean}`U`, the zero extension of any element of
+{lean}`linearODESolutionSpace A U` is analytic on {lean}`U`. -/
 theorem analyticOnNhd_extend {A : ℂ → E →L[ℂ] E} {U : Set ℂ} (hU : IsOpen U)
     (y : linearODESolutionSpace A U) :
     AnalyticOnNhd ℂ (Function.extend Subtype.val y.val 0) U := by
@@ -496,8 +514,8 @@ section CompleteSystem
 
 variable [CompleteSpace E]
 
-/-- Applying `propagatorSeries A z₀` to an initial vector `y₀ : E` solves the linear system
-`y' z = A z (y z)` on `eball z₀ r`. -/
+/-- Applying {lean}`propagatorSeries A z₀` to an initial vector $`y_0 : E` solves the linear system
+$`y'(z) = A(z)(y(z))` on {lean}`eball z₀ r`. -/
 theorem hasDerivAt_propagatorSeries_apply_of_mem_eball
     {A : ℂ → E →L[ℂ] E} {z₀ z : ℂ} {r : ℝ≥0∞}
     (hA : DifferentiableOn ℂ A (eball z₀ r)) (hz : z ∈ eball z₀ r) (y₀ : E) :
@@ -506,8 +524,8 @@ theorem hasDerivAt_propagatorSeries_apply_of_mem_eball
   simpa [Function.comp_def] using (ContinuousLinearMap.apply ℂ E y₀).hasFDerivAt.comp_hasDerivAt z
     (hasDerivAt_propagatorSeries_of_mem_eball hA hz)
 
-/-- Applying `propagatorSeries A z₀` to an initial vector `y₀ : E` solves the linear system
-`y' z = A z (y z)` on `ball z₀ r`. -/
+/-- Applying {lean}`propagatorSeries A z₀` to an initial vector $`y_0 : E` solves the linear system
+$`y'(z) = A(z)(y(z))` on {lean}`ball z₀ r`. -/
 theorem hasDerivAt_propagatorSeries_apply_of_mem_ball
     {A : ℂ → E →L[ℂ] E} {z₀ z : ℂ} {r : ℝ}
     (hA : DifferentiableOn ℂ A (ball z₀ r)) (hz : z ∈ ball z₀ r) (y₀ : E) :
@@ -516,13 +534,14 @@ theorem hasDerivAt_propagatorSeries_apply_of_mem_ball
   rw [← eball_ofReal] at hA hz
   exact hasDerivAt_propagatorSeries_apply_of_mem_eball hA hz y₀
 
-/-- **Existence and uniqueness for holomorphic linear operator systems on open discs.**
-For any `A : ℂ → E →L[ℂ] E` complex differentiable on `ball z₀ r` and any `y₀ : E`, there exists a
-function `y : ℂ → E` analytic on `ball z₀ r` solving `y' z = A z (y z)` on `ball z₀ r` with
-`y z₀ = y₀`, and any solution on `ball z₀ r` with `w z₀ = y₀` agrees with `y` on `ball z₀ r`.
-When `0 < r`, `z₀ ∈ ball z₀ r` and this is Cauchy's local initial-value theorem on `ball z₀ r`;
-when `r ≤ 0`, `ball z₀ r` is empty so the domain conditions and `EqOn` uniqueness hold vacuously
-while `y z₀ = y₀` still holds at `z₀`. -/
+/-- *Existence and uniqueness for holomorphic linear operator systems on open discs.* For any
+{lean}`A : ℂ → E →L[ℂ] E` complex differentiable on {lean}`ball z₀ r` and any $`y_0 : E`, there
+exists a function $`y : \mathbb{C} \to E` analytic on {lean}`ball z₀ r` solving
+$`y'(z) = A(z)(y(z))` on {lean}`ball z₀ r` with $`y z_0 = y_0`, and any solution on
+{lean}`ball z₀ r` with $`w z_0 = y_0` agrees with $`y` on {lean}`ball z₀ r`. When $`0 < r`,
+{lean}`z₀ ∈ ball z₀ r` and this is Cauchy's local initial-value theorem on {lean}`ball z₀ r`; when
+$`r \le 0`, {lean}`ball z₀ r` is empty so the domain conditions and {name}`EqOn` uniqueness hold
+vacuously while $`y z_0 = y_0` still holds at {lean}`z₀`. -/
 theorem exists_analyticOnNhd_ball_hasDerivAt_clm_apply
     {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ}
     (hA : DifferentiableOn ℂ A (ball z₀ r)) (y₀ : E) :
@@ -545,8 +564,9 @@ theorem exists_analyticOnNhd_ball_hasDerivAt_clm_apply
 
 namespace linearODESolutionSpace
 
-/-- On an extended open disc `eball z₀ r` of positive radius where `A` is complex differentiable,
-evaluation at `z₀` is a `ℂ`-linear isomorphism `linearODESolutionSpace A (eball z₀ r) ≃ₗ[ℂ] E`. -/
+/-- On an extended open disc {lean}`eball z₀ r` of positive radius where {lean}`A` is complex
+differentiable, evaluation at {lean}`z₀` is a $`\mathbb{C}`-linear isomorphism
+{lean}`linearODESolutionSpace A (eball z₀ r) ≃ₗ[ℂ] E`. -/
 def evalEquivEball {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ≥0∞} (hr : 0 < r)
     (hA : DifferentiableOn ℂ A (eball z₀ r)) :
     linearODESolutionSpace A (eball z₀ r) ≃ₗ[ℂ] E :=
@@ -561,14 +581,14 @@ def evalEquivEball {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ≥0∞} (hr
       fun y₀ ↦ ⟨of A (eball z₀ r) (fun z ↦ propagatorSeries A z₀ z y₀)
         (fun z hz ↦ hasDerivAt_propagatorSeries_apply_of_mem_eball hA hz y₀), by simp⟩⟩
 
-/-- Forward evaluation of `evalEquivEball` reads the value at `z₀`. -/
+/-- Forward evaluation of {name}`evalEquivEball` reads the value at {lean}`z₀`. -/
 @[simp]
 theorem evalEquivEball_apply {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ≥0∞} (hr : 0 < r)
     (hA : DifferentiableOn ℂ A (eball z₀ r)) (y : linearODESolutionSpace A (eball z₀ r)) :
     evalEquivEball hr hA y = y.val ⟨z₀, mem_eball_self hr⟩ := by rfl
 
-/-- The inverse of `evalEquivEball` sends `y₀` to the propagator solution
-`z ↦ propagatorSeries A z₀ z y₀`. -/
+/-- The inverse of {name}`evalEquivEball` sends {lean}`y₀` to the propagator solution
+{lean}`fun z ↦ propagatorSeries A z₀ z y₀`. -/
 @[simp]
 theorem evalEquivEball_symm_apply {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ≥0∞} (hr : 0 < r)
     (hA : DifferentiableOn ℂ A (eball z₀ r)) (y₀ : E) (z : eball z₀ r) :
@@ -579,15 +599,16 @@ theorem evalEquivEball_symm_apply {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : 
   conv_lhs => rw [← hsol, LinearEquiv.symm_apply_apply]
   exact of_apply A (eball z₀ r) _ _ z
 
-/-- On an open disc `ball z₀ r` of positive radius where `A` is complex differentiable, evaluation
-at the center `z₀` is a `ℂ`-linear isomorphism `linearODESolutionSpace A (ball z₀ r) ≃ₗ[ℂ] E`. -/
+/-- On an open disc {lean}`ball z₀ r` of positive radius where {lean}`A` is complex differentiable,
+evaluation at the center {lean}`z₀` is a $`\mathbb{C}`-linear isomorphism
+{lean}`linearODESolutionSpace A (ball z₀ r) ≃ₗ[ℂ] E`. -/
 def evalEquivBall {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hA : DifferentiableOn ℂ A (ball z₀ r)) :
     linearODESolutionSpace A (ball z₀ r) ≃ₗ[ℂ] E :=
   eball_ofReal (x := z₀) (ε := r) ▸
     evalEquivEball (ENNReal.ofReal_pos.mpr hr) (by rwa [eball_ofReal])
 
-/-- Forward evaluation of `evalEquivBall` reads the value at `z₀`. -/
+/-- Forward evaluation of {name}`evalEquivBall` reads the value at {lean}`z₀`. -/
 @[simp]
 theorem evalEquivBall_apply {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hA : DifferentiableOn ℂ A (ball z₀ r)) (y : linearODESolutionSpace A (ball z₀ r)) :
@@ -600,8 +621,8 @@ theorem evalEquivBall_apply {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ} (
     exact evalEquivEball_apply (ENNReal.ofReal_pos.mpr hr) hAe y
   exact key (ball z₀ r) eball_ofReal (mem_ball_self hr) y
 
-/-- The inverse of `evalEquivBall` sends `y₀` to the propagator solution
-`z ↦ propagatorSeries A z₀ z y₀`. -/
+/-- The inverse of {name}`evalEquivBall` sends {lean}`y₀` to the propagator solution
+{lean}`fun z ↦ propagatorSeries A z₀ z y₀`. -/
 @[simp]
 theorem evalEquivBall_symm_apply {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hA : DifferentiableOn ℂ A (ball z₀ r)) (y₀ : E) (z : ball z₀ r) :
@@ -616,8 +637,8 @@ theorem evalEquivBall_symm_apply {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : �
 
 end linearODESolutionSpace
 
-/-- On an open disc `ball z₀ r` of positive radius where `A` is complex differentiable, the
-dimension of `linearODESolutionSpace A (ball z₀ r)` equals `Module.finrank ℂ E`. -/
+/-- On an open disc {lean}`ball z₀ r` of positive radius where {lean}`A` is complex differentiable,
+the dimension of {lean}`linearODESolutionSpace A (ball z₀ r)` equals {lean}`Module.finrank ℂ E`. -/
 theorem finrank_linearODESolutionSpace_ball
     {A : ℂ → E →L[ℂ] E} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hA : DifferentiableOn ℂ A (ball z₀ r)) :
@@ -632,13 +653,15 @@ section MatrixSystem
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Existence and uniqueness for holomorphic matrix differential systems on open discs.**
-For a matrix family `M : ℂ → Matrix ι ι ℂ` with holomorphic entries on `ball z₀ r` and any vector
-`y₀ : ι → ℂ`, there exists a function `y : ℂ → ι → ℂ` analytic on `ball z₀ r` solving
-`y' z = M z *ᵥ y z` on `ball z₀ r` with `y z₀ = y₀`, unique on `ball z₀ r` among solutions taking
-value `y₀` at `z₀`. When `0 < r`, `z₀ ∈ ball z₀ r` and this is Cauchy's disc initial-value theorem;
-when `r ≤ 0`, `ball z₀ r` is empty so the differential equation and `EqOn` uniqueness on
-`ball z₀ r` hold vacuously while `y z₀ = y₀` still holds. -/
+/-- *Existence and uniqueness for holomorphic matrix differential systems on open discs.* For a
+matrix family {lean}`M : ℂ → Matrix ι ι ℂ` with holomorphic entries on {lean}`ball z₀ r` and any
+vector $`y_0 : \iota \to \mathbb{C}`, there exists a function
+$`y : \mathbb{C} \to \iota \to \mathbb{C}` analytic on {lean}`ball z₀ r` solving
+$`y'(z) = M(z) \mathbin{*_v} y(z)` on {lean}`ball z₀ r` with $`y z_0 = y_0`, unique on
+{lean}`ball z₀ r` among solutions taking value {lean}`y₀` at {lean}`z₀`. When $`0 < r`,
+{lean}`z₀ ∈ ball z₀ r` and this is Cauchy's disc initial-value theorem; when $`r \le 0`,
+{lean}`ball z₀ r` is empty so the differential equation and {name}`EqOn` uniqueness on
+{lean}`ball z₀ r` hold vacuously while $`y z_0 = y_0` still holds. -/
 theorem exists_analyticOnNhd_ball_hasDerivAt_mulVec
     {M : ℂ → Matrix ι ι ℂ} {z₀ : ℂ} {r : ℝ}
     (hM : ∀ i j, DifferentiableOn ℂ (fun z ↦ M z i j) (ball z₀ r)) (y₀ : ι → ℂ) :
@@ -650,13 +673,13 @@ theorem exists_analyticOnNhd_ball_hasDerivAt_mulVec
   simpa only [Matrix.mulVecCLM_apply] using
     exists_analyticOnNhd_ball_hasDerivAt_clm_apply (Matrix.differentiableOn_mulVecCLM hM) y₀
 
-/-- The complex subspace of functions `U → ι → ℂ` extending to ambient solutions of the matrix
-differential system `Y' z = M z *ᵥ Y z` on `U`. -/
+/-- The complex subspace of functions $`U \to \iota \to \mathbb{C}` extending to ambient solutions
+of the matrix differential system $`Y'(z) = M(z) \mathbin{*_v} Y(z)` on {lean}`U`. -/
 def matrixODESolutionSpace (M : ℂ → Matrix ι ι ℂ) (U : Set ℂ) : Submodule ℂ (U → ι → ℂ) :=
   linearODESolutionSpace (fun z ↦ (M z).mulVecCLM) U
 
-/-- Membership in `matrixODESolutionSpace M U` means having an ambient solution of
-`Y' z = M z *ᵥ Y z` on `U` extending `y`. -/
+/-- Membership in {lean}`matrixODESolutionSpace M U` means having an ambient solution of
+$`Y'(z) = M(z) \mathbin{*_v} Y(z)` on {lean}`U` extending {lean}`y`. -/
 theorem mem_matrixODESolutionSpace_iff {M : ℂ → Matrix ι ι ℂ} {U : Set ℂ} {y : U → ι → ℂ} :
     y ∈ matrixODESolutionSpace M U ↔
       ∃ Y : ℂ → ι → ℂ, (∀ z : U, Y z = y z) ∧ ∀ z ∈ U, HasDerivAt Y (M z *ᵥ Y z) z := by
@@ -664,30 +687,33 @@ theorem mem_matrixODESolutionSpace_iff {M : ℂ → Matrix ι ι ℂ} {U : Set �
 
 namespace matrixODESolutionSpace
 
-/-- Restrict an ambient solution of `Y' z = M z *ᵥ Y z` on `U` to `matrixODESolutionSpace M U`. -/
+/-- Restrict an ambient solution of $`Y'(z) = M(z) \mathbin{*_v} Y(z)` on {lean}`U` to
+{lean}`matrixODESolutionSpace M U`. -/
 def of (M : ℂ → Matrix ι ι ℂ) (U : Set ℂ) (Y : ℂ → ι → ℂ)
     (hY : ∀ z ∈ U, HasDerivAt Y (M z *ᵥ Y z) z) : matrixODESolutionSpace M U :=
   linearODESolutionSpace.of (fun z ↦ (M z).mulVecCLM) U Y fun z hz ↦ by simpa using hY z hz
 
-/-- Restricting an ambient matrix-system solution evaluates pointwise on `U`. -/
+/-- Restricting an ambient matrix-system solution evaluates pointwise on {lean}`U`. -/
 @[simp]
 theorem of_apply (M : ℂ → Matrix ι ι ℂ) (U : Set ℂ) (Y : ℂ → ι → ℂ)
     (hY : ∀ z ∈ U, HasDerivAt Y (M z *ᵥ Y z) z) (z : U) :
     (of M U Y hY).val z = Y z := by rfl
 
-/-- Evaluation at `z₀ ∈ U` as a `ℂ`-linear map on `matrixODESolutionSpace M U`. -/
+/-- Evaluation at $`z_0 \in U` as a $`\mathbb{C}`-linear map on {lean}`matrixODESolutionSpace M U`.
+-/
 def eval (M : ℂ → Matrix ι ι ℂ) {U : Set ℂ} {z₀ : ℂ} (hz₀ : z₀ ∈ U) :
     matrixODESolutionSpace M U →ₗ[ℂ] (ι → ℂ) :=
   linearODESolutionSpace.eval (fun z ↦ (M z).mulVecCLM) hz₀
 
-/-- Evaluation at `z₀` reads the value of the restricted solution at `⟨z₀, hz₀⟩`. -/
+/-- Evaluation at {lean}`z₀` reads the value of the restricted solution at
+$`\langle z_0, hz_0\rangle`. -/
 @[simp]
 theorem eval_apply (M : ℂ → Matrix ι ι ℂ) {U : Set ℂ} {z₀ : ℂ} (hz₀ : z₀ ∈ U)
     (y : matrixODESolutionSpace M U) :
     eval M hz₀ y = y.val ⟨z₀, hz₀⟩ := by rfl
 
-/-- On an open preconnected domain `U` where `M` has continuous entries, evaluation at any
-`z₀ ∈ U` is injective on `matrixODESolutionSpace M U`. -/
+/-- On an open preconnected domain {lean}`U` where {lean}`M` has continuous entries, evaluation at
+any $`z_0 \in U` is injective on {lean}`matrixODESolutionSpace M U`. -/
 theorem eval_injective_of_isPreconnected {M : ℂ → Matrix ι ι ℂ} {U : Set ℂ}
     (hU : IsOpen U) (hU' : IsPreconnected U)
     (hM : ∀ i j, ContinuousOn (fun z ↦ M z i j) U) {z₀ : ℂ} (hz₀ : z₀ ∈ U) :
@@ -695,14 +721,16 @@ theorem eval_injective_of_isPreconnected {M : ℂ → Matrix ι ι ℂ} {U : Set
   linearODESolutionSpace.eval_injective_of_isPreconnected hU hU'
     (Matrix.continuousOn_mulVecCLM hM) hz₀
 
-/-- On an open disc `ball z₀ r` of positive radius where `M` has holomorphic entries, evaluation at
-`z₀` is a `ℂ`-linear isomorphism `matrixODESolutionSpace M (ball z₀ r) ≃ₗ[ℂ] (ι → ℂ)`. -/
+/-- On an open disc {lean}`ball z₀ r` of positive radius where {lean}`M` has holomorphic entries,
+evaluation at {lean}`z₀` is a $`\mathbb{C}`-linear isomorphism
+{lean}`matrixODESolutionSpace M (ball z₀ r) ≃ₗ[ℂ] (ι → ℂ)`. -/
 def evalEquivBall {M : ℂ → Matrix ι ι ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hM : ∀ i j, DifferentiableOn ℂ (fun z ↦ M z i j) (ball z₀ r)) :
     matrixODESolutionSpace M (ball z₀ r) ≃ₗ[ℂ] (ι → ℂ) :=
   linearODESolutionSpace.evalEquivBall hr (Matrix.differentiableOn_mulVecCLM hM)
 
-/-- Forward evaluation of `matrixODESolutionSpace.evalEquivBall` reads the value at `z₀`. -/
+/-- Forward evaluation of {name}`matrixODESolutionSpace.evalEquivBall` reads the value at
+{lean}`z₀`. -/
 @[simp]
 theorem evalEquivBall_apply {M : ℂ → Matrix ι ι ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hM : ∀ i j, DifferentiableOn ℂ (fun z ↦ M z i j) (ball z₀ r))
@@ -710,8 +738,8 @@ theorem evalEquivBall_apply {M : ℂ → Matrix ι ι ℂ} {z₀ : ℂ} {r : ℝ
     evalEquivBall hr hM y = y.val ⟨z₀, mem_ball_self hr⟩ :=
   linearODESolutionSpace.evalEquivBall_apply hr (Matrix.differentiableOn_mulVecCLM hM) y
 
-/-- The inverse of `matrixODESolutionSpace.evalEquivBall` sends `y₀` to the propagator solution
-`z ↦ propagatorSeries (fun w ↦ (M w).mulVecCLM) z₀ z y₀`. -/
+/-- The inverse of {name}`matrixODESolutionSpace.evalEquivBall` sends {lean}`y₀` to the propagator
+solution {lean}`fun z ↦ propagatorSeries (fun w ↦ (M w).mulVecCLM) z₀ z y₀`. -/
 @[simp]
 theorem evalEquivBall_symm_apply {M : ℂ → Matrix ι ι ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hM : ∀ i j, DifferentiableOn ℂ (fun z ↦ M z i j) (ball z₀ r))
@@ -722,8 +750,8 @@ theorem evalEquivBall_symm_apply {M : ℂ → Matrix ι ι ℂ} {z₀ : ℂ} {r 
 
 end matrixODESolutionSpace
 
-/-- On an open disc `ball z₀ r` of positive radius where `M` has holomorphic entries, the dimension
-of `matrixODESolutionSpace M (ball z₀ r)` is `Fintype.card ι`. -/
+/-- On an open disc {lean}`ball z₀ r` of positive radius where {lean}`M` has holomorphic entries,
+the dimension of {lean}`matrixODESolutionSpace M (ball z₀ r)` is {lean}`Fintype.card ι`. -/
 theorem finrank_matrixODESolutionSpace_ball
     {M : ℂ → Matrix ι ι ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hM : ∀ i j, DifferentiableOn ℂ (fun z ↦ M z i j) (ball z₀ r)) :

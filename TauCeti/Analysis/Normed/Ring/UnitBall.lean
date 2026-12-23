@@ -10,29 +10,33 @@ public import TauCeti.Analysis.Normed.Ring.Ultra
 public import Mathlib.RingTheory.Henselian
 public import Mathlib.Topology.Algebra.TopologicallyNilpotent
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open-ball ideal and Neumann estimates in ultrametric normed rings
 
-Let `R` be an ultrametric seminormed ring with `‖1‖ = 1`, and let `R⁰ = Subring.unitClosedBall R`
-be its closed unit ball. The elements of `R⁰` of norm less than one form an ideal
-`R⁰⁰ = TauCeti.unitBallIdeal R` of `R⁰`. Its elements are topologically nilpotent in `R` (this is
-Mathlib's `tendsto_pow_atTop_nhds_zero_of_norm_lt_one`); conversely, for a power-multiplicative
-norm every topologically nilpotent element has norm less than one. Without
-power-multiplicativity the converse fails (in the dual numbers over `ℚ_[p]` with the maximum
-norm, `ε` is nilpotent of norm one), which is why the ideal is described by the norm.
+Let $`R` be an ultrametric seminormed ring with $`\|1\| = 1`, and let $`R^0` (that is,
+{name}`Subring.unitClosedBall` $`R`) be its closed unit ball. The elements of $`R^0` of norm less
+than one form an ideal $`R^{00}` (that is, {forward}`TauCeti.unitBallIdeal` $`R`) of $`R^0`. Its
+elements are topologically nilpotent in $`R` (this is Mathlib's
+{name}`tendsto_pow_atTop_nhds_zero_of_norm_lt_one`); conversely, for a power-multiplicative norm
+every topologically nilpotent element has norm less than one. Without power-multiplicativity the
+converse fails (in the dual numbers over $`\mathbb{Q}_p` with the maximum norm, $`\varepsilon` is
+nilpotent of norm one), which is why the ideal is described by the norm.
 
-If `R` is moreover a normed ring in which geometric series converge (for instance a complete
-one), the inverse of `1 - x` for `‖x‖ < 1` is controlled exactly by the ultrametric inequality:
-`‖(1 - x)⁻¹‖ = 1` and `‖(1 - x)⁻¹ - 1‖ = ‖x‖`. Consequently elements of `R⁰` within distance
-less than one of `1` are units of `R⁰`, the ideal `R⁰⁰` lies in the Jacobson radical of `R⁰`,
-and, when `R` is commutative, units of the reduction `R⁰ ⧸ R⁰⁰` lift to units of `R⁰`. When the
-norm of `R` is multiplicative, the units of `R⁰` are exactly the units of `R` of norm one. For an
-ultrametric normed field `K` the ring `K⁰` is local with maximal ideal `K⁰⁰`, so its reduction
-is the residue field. These are the facts about the unit ball that underlie reduction arguments
-for Banach modules over nonarchimedean Banach rings.
+If $`R` is moreover a normed ring in which geometric series converge (for instance a complete one),
+the inverse of $`1 - x` for $`\|x\| < 1` is controlled exactly by the ultrametric inequality:
+$`\|(1 - x)^{-1}\| = 1` and $`\|(1 - x)^{-1} - 1\| = \|x\|`. Consequently elements of $`R^0` within
+distance less than one of $`1` are units of $`R^0`, the ideal $`R^{00}` lies in the Jacobson radical
+of $`R^0`, and, when $`R` is commutative, units of the reduction $`R^0 / R^{00}` lift to units of
+$`R^0`. When the norm of $`R` is multiplicative, the units of $`R^0` are exactly the units of $`R`
+of norm one. For an ultrametric normed field $`K` the ring $`K^0` is local with maximal ideal
+$`K^{00}`, so its reduction is the residue field. These are the facts about the unit ball that
+underlie reduction arguments for Banach modules over nonarchimedean Banach rings.
 
-Conversely, a ring homomorphism into the closed unit ball of a seminormed ring with `‖1‖ = 1`
+Conversely, a ring homomorphism into the closed unit ball of a seminormed ring with $`\|1\| = 1`
 maps units to elements of norm one. If its source is a local ring and it maps the maximal ideal
 into the open unit ball, it maps exactly the units to elements of norm one, and the maximal ideal
 is the preimage of the open unit ball. This needs no ultrametric hypothesis; the model case is
@@ -40,50 +44,54 @@ the valuation ring of a nonarchimedean field.
 
 ## Main definitions
 
-* `TauCeti.unitBallIdeal R`: the ideal of elements of norm less than one in the closed unit ball.
+* {forward}`TauCeti.unitBallIdeal` $`R`: the ideal of elements of norm less than one in the closed
+  unit ball.
 
 ## Main results
 
-* `TauCeti.exists_norm_lt_one_forall_norm_le_of_fg`: if the open-ball ideal is finitely
+* {forward}`TauCeti.exists_norm_lt_one_forall_norm_le_of_fg`: if the open-ball ideal is finitely
   generated, some element has the largest norm less than one.
-* `TauCeti.isTopologicallyNilpotent_iff_norm_lt_one_of_isPowMul`: for a power-multiplicative
-  norm, topological nilpotence is equivalent to norm less than one.
-* `TauCeti.norm_map_lt_one_of_continuousAt_zero`: a zero-preserving monoid homomorphism continuous
-  at zero preserves norm less than one when the target seminorm is power-multiplicative.
-* `TauCeti.isLinearTopology_of_norm_le_one`: if every element has norm at most one, the norm
-  topology is linear.
-* `TauCeti.norm_inverse_one_sub` and `TauCeti.norm_inverse_one_sub_sub_one`: the ultrametric
-  Neumann estimates `‖(1 - x)⁻¹‖ = 1` and `‖(1 - x)⁻¹ - 1‖ = ‖x‖` for `‖x‖ < 1`.
-* `TauCeti.isUnit_unitClosedBall_of_norm_sub_one_lt`: perturbations of one are units of the
+* {forward}`TauCeti.isTopologicallyNilpotent_iff_norm_lt_one_of_isPowMul`: for a
+  power-multiplicative norm, topological nilpotence is equivalent to norm less than one.
+* {forward}`TauCeti.norm_map_lt_one_of_continuousAt_zero`: a zero-preserving monoid homomorphism
+  continuous at zero preserves norm less than one when the target seminorm is power-multiplicative.
+* {forward}`TauCeti.isLinearTopology_of_norm_le_one`: if every element has norm at most one, the
+  norm topology is linear.
+* {forward}`TauCeti.norm_inverse_one_sub` and {forward}`TauCeti.norm_inverse_one_sub_sub_one`: the
+  ultrametric Neumann estimates $`\|(1 - x)^{-1}\| = 1` and $`\|(1 - x)^{-1} - 1\| = \|x\|` for
+  $`\|x\| < 1`.
+* {forward}`TauCeti.isUnit_unitClosedBall_of_norm_sub_one_lt`: perturbations of one are units of the
   unit ball.
-* `TauCeti.unitBallIdeal_le_jacobson`: the open-ball ideal lies in the Jacobson radical of
+* {forward}`TauCeti.unitBallIdeal_le_jacobson`: the open-ball ideal lies in the Jacobson radical of
   the unit ball, so the reduction map is a local homomorphism
-  (`TauCeti.isLocalHom_quotientMk_unitBallIdeal`).
-* `TauCeti.isUnit_unitClosedBall_iff`: for a multiplicative norm, the units of the unit ball are
-  the units of norm one.
-* `TauCeti.isUnit_unitClosedBall_iff_norm_eq_one`, `TauCeti.isLocalRing_unitClosedBall` and
-  `TauCeti.maximalIdeal_unitClosedBall`: over an ultrametric normed division ring the unit ball
-  is a local ring, and over an ultrametric normed field its maximal ideal is the open-ball ideal.
-* `TauCeti.mk_unitBallIdeal_eq_mk_iff`, `TauCeti.mk_unitBallIdeal_eq_zero_iff` and
-  `TauCeti.charP_quotient_unitBallIdeal`: over an ultrametric seminormed ring with `‖1‖ = 1`, two
-  elements of `R⁰` have the same reduction exactly when their distance is less than one, an
-  element reduces to zero exactly when its norm is less than one, and for a prime `p` with
-  `‖p‖ < 1` the ring `R⁰ ⧸ R⁰⁰` has characteristic `p`.
-* `TauCeti.isPrincipalIdealRing_unitClosedBall_of_norm_eq_zpow`: if the nonzero norms of `K` are
-  the integer powers of `‖π‖` for some `0 < ‖π‖ < 1`, then `K⁰` is a principal ideal ring.
-* `TauCeti.norm_map_eq_one_of_isUnit`: a ring homomorphism into the closed unit ball maps units
-  to elements of norm one.
-* `TauCeti.norm_map_le_norm_map_of_mem_span_singleton`: a ring homomorphism into the closed unit
-  ball maps the ideal generated by `a` into the closed ball of radius `‖φ a‖`.
-* `TauCeti.norm_map_eq_one_iff_isUnit` and `TauCeti.norm_map_lt_one_iff_mem_maximalIdeal`: a
-  ring homomorphism from a local ring into the closed unit ball, mapping the maximal ideal into the
-  open unit ball, maps exactly the units to norm one and pulls the open unit ball back to the
-  maximal ideal.
+  ({forward}`TauCeti.isLocalHom_quotientMk_unitBallIdeal`).
+* {forward}`TauCeti.isUnit_unitClosedBall_iff`: for a multiplicative norm, the units of the unit
+  ball are the units of norm one.
+* {forward}`TauCeti.isUnit_unitClosedBall_iff_norm_eq_one`,
+  {forward}`TauCeti.isLocalRing_unitClosedBall` and {forward}`TauCeti.maximalIdeal_unitClosedBall`:
+  over an ultrametric normed division ring the unit ball is a local ring, and over an ultrametric
+  normed field its maximal ideal is the open-ball ideal.
+* {forward}`TauCeti.mk_unitBallIdeal_eq_mk_iff`, {forward}`TauCeti.mk_unitBallIdeal_eq_zero_iff` and
+  {forward}`TauCeti.charP_quotient_unitBallIdeal`: over an ultrametric seminormed ring with
+  $`\|1\| = 1`, two elements of $`R^0` have the same reduction exactly when their distance is less
+  than one, an element reduces to zero exactly when its norm is less than one, and for a prime $`p`
+  with $`\|p\| < 1` the ring $`R^0 / R^{00}` has characteristic $`p`.
+* {forward}`TauCeti.isPrincipalIdealRing_unitClosedBall_of_norm_eq_zpow`: if the nonzero norms of
+  $`K` are the integer powers of $`\|\pi\|` for some $`0 < \|\pi\| < 1`, then $`K^0` is a principal
+  ideal ring.
+* {forward}`TauCeti.norm_map_eq_one_of_isUnit`: a ring homomorphism into the closed unit ball maps
+  units to elements of norm one.
+* {forward}`TauCeti.norm_map_le_norm_map_of_mem_span_singleton`: a ring homomorphism into the closed
+  unit ball maps the ideal generated by $`a` into the closed ball of radius $`\|\varphi a\|`.
+* {forward}`TauCeti.norm_map_eq_one_iff_isUnit` and
+  {forward}`TauCeti.norm_map_lt_one_iff_mem_maximalIdeal`: a ring homomorphism from a local ring
+  into the closed unit ball, mapping the maximal ideal into the open unit ball, maps exactly the
+  units to norm one and pulls the open unit ball back to the maximal ideal.
 
 ## References
 
-* S. Bosch, U. Güntzer and R. Remmert, *Non-Archimedean Analysis*, Springer, 1984, §1.2.
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* S. Bosch, U. Güntzer and R. Remmert, _Non-Archimedean Analysis_, Springer, 1984, §1.2.
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1.
 -/
 
@@ -97,8 +105,8 @@ section UnitBallIdeal
 
 variable (R : Type*) [SeminormedRing R] [IsUltrametricDist R] [NormOneClass R]
 
-/-- **The open-ball ideal.** In an ultrametric seminormed ring with `‖1‖ = 1`, the elements of
-norm less than one form an ideal of the closed unit ball `Subring.unitClosedBall R`. -/
+/-- *The open-ball ideal.* In an ultrametric seminormed ring with $`\|1\| = 1`, the elements of
+norm less than one form an ideal of the closed unit ball {lean}`Subring.unitClosedBall R`. -/
 def unitBallIdeal : Ideal (Subring.unitClosedBall R) where
   carrier := {x | ‖(x : R)‖ < 1}
   add_mem' hx hy := (IsUltrametricDist.norm_add_le_max _ _).trans_lt (max_lt hx hy)
@@ -114,12 +122,12 @@ theorem mem_unitBallIdeal {x : Subring.unitClosedBall R} :
     x ∈ unitBallIdeal R ↔ ‖(x : R)‖ < 1 :=
   Iff.rfl
 
-/-- The open-ball ideal is proper, since `‖1‖ = 1`. -/
+/-- The open-ball ideal is proper, since $`\|1\| = 1`. -/
 theorem unitBallIdeal_ne_top : unitBallIdeal R ≠ ⊤ := by
   rw [Ne, Ideal.eq_top_iff_one, mem_unitBallIdeal]
   simp
 
-/-- The open-ball ideal is two-sided, so `R⁰ ⧸ R⁰⁰` is a ring. -/
+/-- The open-ball ideal is two-sided, so $`R^0 / R^{00}` is a ring. -/
 instance : (unitBallIdeal R).IsTwoSided := by
   refine ⟨fun {a} b ha ↦ ?_⟩
   rw [mem_unitBallIdeal] at ha ⊢
@@ -129,8 +137,8 @@ instance : (unitBallIdeal R).IsTwoSided := by
       ha)
 
 variable {R} in
-/-- Two elements of the unit ball `R⁰` have the same reduction in `R⁰ ⧸ R⁰⁰` exactly when their
-distance is less than one. -/
+/-- Two elements of the unit ball $`R^0` have the same reduction in $`R^0 / R^{00}` exactly when
+their distance is less than one. -/
 @[simp]
 theorem mk_unitBallIdeal_eq_mk_iff {x y : Subring.unitClosedBall R} :
     Ideal.Quotient.mk (unitBallIdeal R) x = Ideal.Quotient.mk (unitBallIdeal R) y ↔
@@ -138,15 +146,16 @@ theorem mk_unitBallIdeal_eq_mk_iff {x y : Subring.unitClosedBall R} :
   rw [Ideal.Quotient.eq, mem_unitBallIdeal, AddSubgroupClass.coe_sub]
 
 variable {R} in
-/-- An element of the unit ball `R⁰` reduces to zero in `R⁰ ⧸ R⁰⁰` exactly when its norm is less
-than one. -/
+/-- An element of the unit ball $`R^0` reduces to zero in $`R^0 / R^{00}` exactly when its norm is
+less than one. -/
 @[simp]
 theorem mk_unitBallIdeal_eq_zero_iff {x : Subring.unitClosedBall R} :
     Ideal.Quotient.mk (unitBallIdeal R) x = 0 ↔ ‖(x : R)‖ < 1 :=
   Ideal.Quotient.eq_zero_iff_mem.trans mem_unitBallIdeal
 
 variable {R} in
-/-- If `‖p‖ < 1` for a prime `p`, the residue ring `R⁰ ⧸ R⁰⁰` has characteristic `p`. -/
+/-- If $`\|p\| < 1` for a prime {lean}`p`, the residue ring $`R^0 / R^{00}` has characteristic
+{lean}`p`. -/
 theorem charP_quotient_unitBallIdeal {p : ℕ} (hp : p.Prime) (h : ‖(p : R)‖ < 1) :
     CharP (Subring.unitClosedBall R ⧸ unitBallIdeal R) p := by
   have : Nontrivial (Subring.unitClosedBall R ⧸ unitBallIdeal R) :=
@@ -156,8 +165,8 @@ theorem charP_quotient_unitBallIdeal {p : ℕ} (hp : p.Prime) (h : ‖(p : R)‖
   simpa using h
 
 variable {R} in
-/-- **A largest norm below one.** If the open-ball ideal is finitely generated, for instance when
-the closed unit ball is noetherian, some `π` has the largest norm less than one: the generator of
+/-- *A largest norm below one.* If the open-ball ideal is finitely generated, for instance when
+the closed unit ball is noetherian, some $`\pi` has the largest norm less than one: the generator of
 largest norm bounds every combination of the generators, by the ultrametric inequality. -/
 theorem exists_norm_lt_one_forall_norm_le_of_fg (h : (unitBallIdeal R).FG) :
     ∃ π : R, ‖π‖ < 1 ∧ ∀ a : R, ‖a‖ < 1 → ‖a‖ ≤ ‖π‖ := by
@@ -182,9 +191,10 @@ theorem exists_norm_lt_one_forall_norm_le_of_fg (h : (unitBallIdeal R).FG) :
 
 end UnitBallIdeal
 
-/-- **Topological nilpotence for power-multiplicative norms.** If `‖x ^ n‖ = ‖x‖ ^ n` for all
-`n ≥ 1`, then `x` is topologically nilpotent exactly when `‖x‖ < 1`. The implication from right
-to left holds for every seminormed ring (`tendsto_pow_atTop_nhds_zero_of_norm_lt_one`). -/
+/-- *Topological nilpotence for power-multiplicative norms.* If $`\|x^n\| = \|x\|^n` for all
+$`n \ge 1`, then {lean}`x` is topologically nilpotent exactly when $`\|x\| < 1`. The implication
+from right to left holds for every seminormed ring
+({name}`tendsto_pow_atTop_nhds_zero_of_norm_lt_one`). -/
 theorem isTopologicallyNilpotent_iff_norm_lt_one_of_isPowMul {R : Type*} [SeminormedRing R]
     (hR : IsPowMul (‖·‖ : R → ℝ)) {x : R} : IsTopologicallyNilpotent x ↔ ‖x‖ < 1 := by
   refine ⟨fun hx ↦ ?_, tendsto_pow_atTop_nhds_zero_of_norm_lt_one⟩
@@ -202,7 +212,7 @@ theorem norm_map_lt_one_of_continuousAt_zero {R S F : Type*} [SeminormedRing R] 
   simpa only [IsTopologicallyNilpotent, Function.comp_def, map_pow, map_zero] using
     hf.tendsto.comp (tendsto_pow_atTop_nhds_zero_of_norm_lt_one hx)
 
-/-- **Linearity of the norm topology.** In an ultrametric seminormed ring in which every element
+/-- *Linearity of the norm topology.* In an ultrametric seminormed ring in which every element
 has norm at most one, the open balls about zero are left ideals, so the norm topology is linear. -/
 theorem isLinearTopology_of_norm_le_one {R : Type*} [SeminormedRing R] [IsUltrametricDist R]
     (h : ∀ x : R, ‖x‖ ≤ 1) : IsLinearTopology R R := by
@@ -225,12 +235,12 @@ section Neumann
 variable {R : Type*} [NormedRing R] [NormOneClass R] [HasSummableGeomSeries R]
   [IsUltrametricDist R] {x : R}
 
-/-- For `‖x‖ < 1`, the element `1 - x` is a multiplicative unit of norm one. -/
+/-- For $`\|x\| < 1`, the element $`1 - x` is a multiplicative unit of norm one. -/
 private theorem isNormMulUnit_one_sub (hx : ‖x‖ < 1) : IsNormMulUnit (1 - x) := by
   simpa [← sub_eq_add_neg] using isNormMulUnit_one_add (a := -x) (by simpa using hx)
 
-/-- **Ultrametric Neumann estimate.** In a normed ring with `‖1‖ = 1`, convergent geometric
-series and an ultrametric norm, the inverse of `1 - x` has norm one whenever `‖x‖ < 1`. -/
+/-- *Ultrametric Neumann estimate.* In a normed ring with $`\|1\| = 1`, convergent geometric
+series and an ultrametric norm, the inverse of $`1 - x` has norm one whenever $`\|x\| < 1`. -/
 @[simp]
 theorem norm_inverse_one_sub (hx : ‖x‖ < 1) : ‖Ring.inverse (1 - x)‖ = 1 := by
   obtain ⟨u, hu⟩ := (isNormMulUnit_one_sub hx).isUnit
@@ -241,8 +251,8 @@ theorem norm_inverse_one_sub (hx : ‖x‖ < 1) : ‖Ring.inverse (1 - x)‖ = 1
   rw [← hu, Ring.inverse_unit, hinv, h1, inv_one]
 
 omit [NormOneClass R] in
-/-- **Ultrametric Neumann estimate.** In a normed ring with convergent geometric series and an
-ultrametric norm, `‖(1 - x)⁻¹ - 1‖ = ‖x‖` whenever `‖x‖ < 1`. -/
+/-- *Ultrametric Neumann estimate.* In a normed ring with convergent geometric series and an
+ultrametric norm, $`\|(1 - x)^{-1} - 1\| = \|x\|` whenever $`\|x\| < 1`. -/
 @[simp]
 theorem norm_inverse_one_sub_sub_one (hx : ‖x‖ < 1) : ‖Ring.inverse (1 - x) - 1‖ = ‖x‖ := by
   -- multiplication by `1 - x` preserves norms
@@ -255,8 +265,8 @@ theorem norm_inverse_one_sub_sub_one (hx : ‖x‖ < 1) : ‖Ring.inverse (1 - x
     rw [← Units.inv_mul u, hu, mul_sub, mul_one, sub_sub_cancel]
   rw [hsub, ← key (((u⁻¹ : Rˣ) : R) * x), ← mul_assoc, ← hu, Units.mul_inv, one_mul]
 
-/-- **Units of the unit ball.** In a normed ring with `‖1‖ = 1`, convergent geometric series and
-an ultrametric norm, an element of the closed unit ball within distance less than one of `1` is
+/-- *Units of the unit ball.* In a normed ring with $`\|1\| = 1`, convergent geometric series and
+an ultrametric norm, an element of the closed unit ball within distance less than one of $`1` is
 a unit of the closed unit ball: its inverse again has norm one. -/
 theorem isUnit_unitClosedBall_of_norm_sub_one_lt {x : Subring.unitClosedBall R}
     (hx : ‖(x : R) - 1‖ < 1) : IsUnit x := by
@@ -275,9 +285,9 @@ section Jacobson
 variable (R : Type*) [NormedRing R] [NormOneClass R] [HasSummableGeomSeries R]
   [IsUltrametricDist R]
 
-/-- **The open-ball ideal lies in the Jacobson radical of the unit ball.** In a normed ring with
-`‖1‖ = 1`, convergent geometric series and an ultrametric norm, every element `x` of norm less
-than one makes `1 + x * y` a unit of the unit ball for each `y` in it. -/
+/-- *The open-ball ideal lies in the Jacobson radical of the unit ball.* In a normed ring with
+$`\|1\| = 1`, convergent geometric series and an ultrametric norm, every element {lean}`x` of norm
+less than one makes $`1 + x \cdot y` a unit of the unit ball for each $`y` in it. -/
 theorem unitBallIdeal_le_jacobson :
     unitBallIdeal R ≤ Ring.jacobson (Subring.unitClosedBall R) := by
   intro x hx
@@ -295,7 +305,7 @@ section JacobsonComm
 variable (R : Type*) [NormedCommRing R] [NormOneClass R] [HasSummableGeomSeries R]
   [IsUltrametricDist R]
 
-/-- **Unit lifting.** The reduction map from the unit ball to its quotient by the open-ball ideal
+/-- *Unit lifting.* The reduction map from the unit ball to its quotient by the open-ball ideal
 is a local homomorphism: an element of the unit ball whose reduction is a unit is itself a unit
 of the unit ball. -/
 instance isLocalHom_quotientMk_unitBallIdeal :
@@ -308,7 +318,7 @@ section NormMulClass
 
 variable {R : Type*} [SeminormedRing R] [IsUltrametricDist R] [NormOneClass R] [NormMulClass R]
 
-/-- **Units of the unit ball for a multiplicative norm.** An element of the closed unit ball is a
+/-- *Units of the unit ball for a multiplicative norm.* An element of the closed unit ball is a
 unit of the unit ball exactly when it is a unit of the ambient ring and has norm one. A unit of
 norm less than one, such as a nonzero scalar of small norm, is therefore not a unit of the unit
 ball. -/
@@ -344,8 +354,8 @@ theorem isUnit_unitClosedBall_iff_norm_eq_one {x : Subring.unitClosedBall K} :
   isUnit_unitClosedBall_iff.trans <| and_iff_right_of_imp fun hx ↦
     isUnit_iff_ne_zero.mpr <| norm_ne_zero_iff.mp (by simp [hx])
 
-/-- **The unit ball of an ultrametric normed division ring is a local ring.** For `x` in the unit
-ball, either `‖x‖ = 1` or `‖1 - x‖ = 1`, so `x` or `1 - x` is a unit. -/
+/-- *The unit ball of an ultrametric normed division ring is a local ring.* For $`x` in the unit
+ball, either $`\|x\| = 1` or $`\|1 - x\| = 1`, so $`x` or $`1 - x` is a unit. -/
 instance isLocalRing_unitClosedBall : IsLocalRing (Subring.unitClosedBall K) := by
   refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun x ↦ ?_
   simp only [isUnit_unitClosedBall_iff_norm_eq_one]
@@ -361,8 +371,8 @@ section Field
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K]
 
-/-- **The residue ring of an ultrametric normed field.** The maximal ideal of the unit ball is
-the open-ball ideal, so the reduction `K⁰ ⧸ K⁰⁰` is the residue field of `K⁰`. -/
+/-- *The residue ring of an ultrametric normed field.* The maximal ideal of the unit ball is
+the open-ball ideal, so the reduction $`K^0 / K^{00}` is the residue field of $`K^0`. -/
 @[simp]
 theorem maximalIdeal_unitClosedBall :
     IsLocalRing.maximalIdeal (Subring.unitClosedBall K) = unitBallIdeal K := by
@@ -371,13 +381,13 @@ theorem maximalIdeal_unitClosedBall :
     mem_unitBallIdeal, (Subring.mem_unitClosedBall.mp x.property).lt_iff_ne]
 
 /-- Over an ultrametric normed field the open-ball ideal is maximal, so the reduction
-`K⁰ ⧸ K⁰⁰` is a field (`Ideal.Quotient.field`). -/
+$`K^0 / K^{00}` is a field ({name}`Ideal.Quotient.field`). -/
 instance isMaximal_unitBallIdeal : (unitBallIdeal K).IsMaximal :=
   maximalIdeal_unitClosedBall (K := K) ▸ IsLocalRing.maximalIdeal.isMaximal _
 
-/-- **Discretely valued fields.** If every nonzero norm of `K` is an integer power of `‖π‖` for
-some `0 < ‖π‖ < 1`, then the unit ball `K⁰` is a principal ideal ring, hence noetherian: a nonzero
-ideal is generated by any of its elements of largest norm. -/
+/-- *Discretely valued fields.* If every nonzero norm of {lean}`K` is an integer power of $`\|\pi\|`
+for some $`0 < \|\pi\| < 1`, then the unit ball $`K^0` is a principal ideal ring, hence noetherian:
+a nonzero ideal is generated by any of its elements of largest norm. -/
 theorem isPrincipalIdealRing_unitClosedBall_of_norm_eq_zpow {π : K} (hπ0 : 0 < ‖π‖)
     (hπ1 : ‖π‖ < 1) (hdisc : ∀ x : K, x ≠ 0 → ∃ k : ℤ, ‖x‖ = ‖π‖ ^ k) :
     IsPrincipalIdealRing (Subring.unitClosedBall K) := by
@@ -427,7 +437,7 @@ theorem norm_map_eq_one_of_isUnit (hφ : ∀ x, ‖φ x‖ ≤ 1) {x : O} (hx : 
 
 omit [NormOneClass R] in
 /-- A ring homomorphism into the closed unit ball of a seminormed ring maps the ideal generated
-by `a` into the closed ball of radius `‖φ a‖`. -/
+by {lean}`a` into the closed ball of radius {lean}`‖φ a‖`. -/
 theorem norm_map_le_norm_map_of_mem_span_singleton (hφ : ∀ x, ‖φ x‖ ≤ 1) {a x : O}
     (hx : x ∈ Ideal.span {a}) : ‖φ x‖ ≤ ‖φ a‖ := by
   obtain ⟨y, rfl⟩ := Ideal.mem_span_singleton'.mp hx

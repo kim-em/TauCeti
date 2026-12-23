@@ -8,33 +8,36 @@ module
 public import TauCeti.Analysis.ODE.LyapunovPerron.Local
 public import TauCeti.Topology.Algebra.Module.ProjectionGraph
 public import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedded local Lyapunov--Perron graphs
 
 The local stable and unstable sets of a hyperbolic equilibrium are described in
-`LyapunovPerron.Local` as graphs over complementary spectral subspaces.  This file records that
-these descriptions are actual topological embeddings: projection onto the relevant spectral
-subspace is the continuous inverse of the graph parameterization on its image.
+{module}`TauCeti.Analysis.ODE.LyapunovPerron.Local` as graphs over complementary spectral subspaces.
+This file records that these descriptions are actual topological embeddings: projection onto the
+relevant spectral subspace is the continuous inverse of the graph parameterization on its image.
 
 This supplies the topological parameterizations used when passing from local invariant sets to
 the stable and unstable manifolds used in Morse trajectory spaces.
 
 ## Main declarations
 
-* `ContinuousLinearMap.localStableSetHomeomorph` and
-  `ContinuousLinearMap.localUnstableSetHomeomorph` parameterize the confined local invariant
-  sets by closed balls in their respective spectral subspaces.
-* `ContinuousLinearMap.exists_localStableSetHomeomorph` and
-  `ContinuousLinearMap.exists_localUnstableSetHomeomorph` supply a truncation radius for which
-  those parameterizations exist, so that a caller with a ball of confinement need not produce
+* {forward}`ContinuousLinearMap.localStableSetHomeomorph` and
+  {forward}`ContinuousLinearMap.localUnstableSetHomeomorph` parameterize the confined local
+  invariant sets by closed balls in their respective spectral subspaces.
+* {forward}`ContinuousLinearMap.exists_localStableSetHomeomorph` and
+  {forward}`ContinuousLinearMap.exists_localUnstableSetHomeomorph` supply a truncation radius for
+  which those parameterizations exist, so that a caller with a ball of confinement need not produce
   one.
 
 ## References
 
-* M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+* M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
   Chapter 2.
-* C. Chicone, *Ordinary Differential Equations with Applications*, 2nd ed., Springer, 2006,
+* C. Chicone, _Ordinary Differential Equations with Applications_, 2nd ed., Springer, 2006,
   Section 4.3.
 -/
 
@@ -84,7 +87,7 @@ noncomputable def localStableSetHomeomorph :
       (setOf_exists_isIntegralCurveOn_mapsTo_closedBall_eq_image hs hu hr hN hsmall
         hN0 hP hAP hρ).symm
 
-/-- The local stable set homeomorphism is the graph parameterization `v ↦ v + h(v)`. -/
+/-- The local stable set homeomorphism is the graph parameterization $`v \mapsto v + h(v)`. -/
 @[simp]
 theorem coe_localStableSetHomeomorph_apply (v : {v : range P | ‖(v : X)‖ ≤ ρ}) :
     (localStableSetHomeomorph A P N r hs hu hr hN hsmall hN0 hP hAP hρ v : X) =
@@ -125,7 +128,7 @@ noncomputable def localUnstableSetHomeomorph :
       (setOf_exists_isIntegralCurveOn_Iic_mapsTo_closedBall_eq_image hs hu hr hN hsmall
         hN0 hP hAP hρ).symm
 
-/-- The local unstable set homeomorphism is the graph parameterization `v ↦ v + h(v)`. -/
+/-- The local unstable set homeomorphism is the graph parameterization $`v \mapsto v + h(v)`. -/
 @[simp]
 theorem coe_localUnstableSetHomeomorph_apply
     (v : {v : range (ContinuousLinearMap.id ℝ X - P) | ‖(v : X)‖ ≤ ρ}) :

@@ -18,43 +18,50 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds for the scattering functions
 
-Let `q` be integrable on `[0, t]` with `t ≥ 0`, let `L = ∫₀ᵗ |q|`, and let `z` be in the closed
-upper half-plane. The scattering functions `a = (G_q)₂₂` and `b = (G_q)₂₁`
-(`TauCeti.diracScatteringA`, `TauCeti.diracScatteringB`) satisfy
+Let $`q` be integrable on $`[0, t]` with $`t \ge 0`, let $`L = \int_0^t |q|`, and let $`z` be in the
+closed upper half-plane. The scattering functions $`a = (G_q)_{22}` and $`b = (G_q)_{21}`
+({name}`TauCeti.diracScatteringA`, {name}`TauCeti.diracScatteringB`) satisfy
 
-* `|a(t, z)| ≤ cosh L` and `|a(t, z) - 1| ≤ cosh L - 1`
-  (`TauCeti.norm_diracScatteringA_le`, `TauCeti.norm_diracScatteringA_sub_one_le`);
-* `|b(t, z)| ≤ sinh L` and `|b(t, z) - ∫₀ᵗ q(s) e^{2isz} ds| ≤ sinh L - L`
-  (`TauCeti.norm_diracScatteringB_le`, `TauCeti.norm_diracScatteringB_sub_integral_le`).
+* $`|a(t, z)| \le \cosh L` and $`|a(t, z) - 1| \le \cosh L - 1`
+  ({forward}`TauCeti.norm_diracScatteringA_le`,
+  {forward}`TauCeti.norm_diracScatteringA_sub_one_le`);
+* $`|b(t, z)| \le \sinh L` and
+  $`\left|b(t, z) - \int_0^t q(s) e^{2isz} \, ds\right| \le \sinh L - L`
+  ({forward}`TauCeti.norm_diracScatteringB_le`,
+  {forward}`TauCeti.norm_diracScatteringB_sub_integral_le`).
 
 The rescaled backward row also gives the lower bound
-`1 ≤ |a(t, z)|² - |b(t, z)|²` in the closed upper half-plane. In particular `a` has no zeros
-there, and the quotient `b/a` has norm strictly less than one.
+$`1 \le |a(t, z)|^2 - |b(t, z)|^2` in the closed upper half-plane. In particular $`a` has no zeros
+there, and the quotient $`b/a` has norm strictly less than one.
 
-* `TauCeti.tendsto_diracScatteringA_diracScatteringB_cocompact`: convergence to `(1, 0)` at infinity
-  in the closed upper half-plane.
+* {forward}`TauCeti.tendsto_diracScatteringA_diracScatteringB_cocompact`: convergence to $`(1, 0)`
+  at infinity in the closed upper half-plane.
 
 ## Implementation notes
 
-The bottom row of `N(t, s)`, the propagator of the scattering coefficient from `s` to `t`, solves
-the backward integral equation (`TauCeti.propagator_eq_one_add_integral_right`). With
-`m(s) = N(t, s)₂₂` and `n(s) = e^{-2isz} N(t, s)₂₁` it reads
-`n(s) = ∫ₛᵗ e^{2i(r - s)z} q(r) m(r) dr` and `m(s) = 1 + ∫ₛᵗ conj q(r) n(r) dr`. For `Im z ≥ 0` the
-factor `e^{2i(r - s)z}` has modulus at most `1`, so `|n| ≤ ∫ₛᵗ |q| |m|` and
-`|m| ≤ 1 + ∫ₛᵗ |q| |n|`, and the comparison with `cosh` and `sinh`
-(`TauCeti.le_cosh_and_le_sinh_of_le_integral`) bounds them. For decay, the shifted first-order
-integral tends uniformly to zero over the initial point by compactness and the contracting
-exponential phase. Applying the comparison to `|n|` and `|m - 1|` in this order propagates
-this smallness through the coupled equations. At `s = 0`, `m(0) = a(t, z)` and
-`n(0) = b(t, z)`. This avoids expanding the Dyson series.
+The bottom row of $`N(t, s)`, the propagator of the scattering coefficient from $`s` to $`t`, solves
+the backward integral equation ({name}`TauCeti.propagator_eq_one_add_integral_right`). With
+$`m(s) = N(t, s)_{22}` and $`n(s) = e^{-2isz} N(t, s)_{21}` it reads
+$`n(s) = \int_s^t e^{2i(r - s)z} q(r) m(r) \, dr` and
+$`m(s) = 1 + \int_s^t \operatorname{conj}(q(r)) n(r) \, dr`. For $`\operatorname{Im} z \ge 0` the
+factor $`e^{2i(r - s)z}` has modulus at most $`1`, so $`|n| \le \int_s^t |q| |m|` and
+$`|m| \le 1 + \int_s^t |q| |n|`, and the comparison with {name (full := Real.cosh)}`cosh` and
+{name (full := Real.sinh)}`sinh` ({name}`TauCeti.le_cosh_and_le_sinh_of_le_integral`) bounds them.
+For decay, the shifted first-order integral tends uniformly to zero over the initial point by
+compactness and the contracting exponential phase. Applying the comparison to $`|n|` and $`|m - 1|`
+in this order propagates this smallness through the coupled equations. At $`s = 0`,
+$`m(0) = a(t, z)` and $`n(0) = b(t, z)`. This avoids expanding the Dyson series.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -67,12 +74,12 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ} {z : ℂ}
 
-/-- The bottom-right entry `m(s) = N(t, s)₂₂` of the propagator from `s` to `t`. -/
+/-- The bottom-right entry $`m(s) = N(t, s)_{22}` of the propagator from {lean}`s` to {lean}`t`. -/
 noncomputable def diracScatteringBackwardA (q : ℝ → ℂ) (z : ℂ) (t s : ℝ) : ℂ :=
   euclideanEntryCLM ℂ 1 1 (propagator (fun r ↦ toEuclideanCLM (n := Fin 2) (𝕜 := ℂ)
     (diracScatteringCoeff q z r)) t s)
 
-/-- The rescaled bottom-left entry `n(s) = e^{-2isz} N(t, s)₂₁`. -/
+/-- The rescaled bottom-left entry $`n(s) = e^{-2isz} N(t, s)_{21}`. -/
 noncomputable def diracScatteringBackwardB (q : ℝ → ℂ) (z : ℂ) (t s : ℝ) : ℂ :=
   exp (-2 * I * (s * z)) * euclideanEntryCLM ℂ 1 0
     (propagator (fun r ↦ toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracScatteringCoeff q z r)) t s)
@@ -107,7 +114,7 @@ theorem diracScatteringBackwardB_def (q : ℝ → ℂ) (z : ℂ) (t s : ℝ) :
 local notation "bm" => diracScatteringBackwardA
 local notation "bn" => diracScatteringBackwardB
 
-/-- `m` and `n` are continuous on `[0, t]`. -/
+/-- $`m` and $`n` are continuous on $`[0, t]`. -/
 theorem continuousOn_diracScatteringBackward (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) :
     ContinuousOn (bm q z t) (Icc 0 t) ∧ ContinuousOn (bn q z t) (Icc 0 t) := by
   have hNc := continuousOn_propagator_right
@@ -116,8 +123,9 @@ theorem continuousOn_diracScatteringBackward (hq : IntegrableOn q (Icc 0 t)) (ht
     (by fun_prop : Continuous fun s : ℝ ↦ exp (-2 * I * (s * z))).continuousOn.mul
       ((euclideanEntryCLM ℂ 1 0).continuous.comp_continuousOn hNc)⟩
 
-/-- **The backward equations of the bottom row.** For `s ∈ [0, t]`,
-`m(s) = 1 + ∫ₛᵗ conj q(r) n(r) dr` and `n(s) = ∫ₛᵗ e^{2i(r - s)z} q(r) m(r) dr`. -/
+/-- *The backward equations of the bottom row.* For $`s \in [0, t]`,
+$`m(s) = 1 + \int_s^t \operatorname{conj}(q(r)) n(r) \, dr` and
+$`n(s) = \int_s^t e^{2i(r - s)z} q(r) m(r) \, dr`. -/
 theorem diracScatteringBackward_eq (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) {s : ℝ}
     (hs : s ∈ Icc 0 t) :
     bm q z t s = 1 + ∫ r in s..t, conj (q r) * bn q z t r ∧
@@ -161,8 +169,8 @@ private theorem norm_bm_sub_one_le_integral (hq : IntegrableOn q (Icc 0 t)) (ht 
     ((hqn.mono_set hsub).intervalIntegrable.mul_continuousOn (hnc.norm.mono hsub))
   rw [norm_mul, RCLike.norm_conj]
 
-/-- The core estimate: for every `s ∈ [0, t]`, `|m(s)| ≤ cosh Lₛ`, `|n(s)| ≤ sinh Lₛ` and
-`|m(s) - 1| ≤ cosh Lₛ - 1`, where `Lₛ = ∫ₛᵗ |q|`. -/
+/-- The core estimate: for every $`s \in [0, t]`, $`|m(s)| \le \cosh L_s`, $`|n(s)| \le \sinh L_s`
+and $`|m(s) - 1| \le \cosh L_s - 1`, where $`L_s = \int_s^t |q|`. -/
 private theorem bounds_aux (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) {s : ℝ}
     (hs : s ∈ Icc 0 t) :
     ‖bm q z t s‖ ≤ Real.cosh (∫ r in s..t, ‖q r‖) ∧ ‖bn q z t s‖ ≤ Real.sinh (∫ r in s..t, ‖q r‖) ∧
@@ -195,7 +203,7 @@ private theorem bounds_aux (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 
       hqn.continuousOn_intervalIntegral_left).mono (hsub hs)))
     fun r hr ↦ mul_le_mul_of_nonneg_left (hcmp r ⟨hs.1.trans hr.1, hr.2⟩).2 (norm_nonneg _)
 
-/-- At `s = 0` the bottom row of `N(t, s)` is `(b(t, z), a(t, z))`. -/
+/-- At $`s = 0` the bottom row of $`N(t, s)` is $`(b(t, z), a(t, z))`. -/
 theorem diracScatteringBackward_zero (q : ℝ → ℂ) (t : ℝ) (z : ℂ) :
     bm q z t 0 = diracScatteringA q t z ∧ bn q z t 0 = diracScatteringB q t z := by
   rw [diracScatteringBackwardA, diracScatteringBackwardB, ← toEuclideanCLM_diracScatteringMatrix,
@@ -217,23 +225,23 @@ theorem norm_diracScatteringBackwardA_le (hq : IntegrableOn q (Icc 0 t))
   exact (bounds_aux hq ht hz hs).1.trans (Real.cosh_le_cosh.mpr <|
     (abs_of_nonneg hpos).trans_le (hle.trans (le_abs_self _)))
 
-/-- **The Dyson bound for `a`.** For `q` integrable on `[0, t]` with `t ≥ 0` and `Im z ≥ 0`,
-`|a(t, z)| ≤ cosh ∫₀ᵗ |q|`. -/
+/-- *The Dyson bound for $`a`.* For {lean}`q` integrable on $`[0, t]` with $`t \ge 0` and
+$`\operatorname{Im} z \ge 0`, $`|a(t, z)| \le \cosh \int_0^t |q|`. -/
 theorem norm_diracScatteringA_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     ‖diracScatteringA q t z‖ ≤ Real.cosh (∫ s in (0 : ℝ)..t, ‖q s‖) := by
   rw [← (diracScatteringBackward_zero q t z).1]
   exact (bounds_aux hq ht hz ⟨le_rfl, ht⟩).1
 
-/-- **The Dyson bound for `a - 1`.** For `q` integrable on `[0, t]` with `t ≥ 0` and `Im z ≥ 0`,
-`|a(t, z) - 1| ≤ cosh (∫₀ᵗ |q|) - 1`. -/
+/-- *The Dyson bound for $`a - 1`.* For {lean}`q` integrable on $`[0, t]` with $`t \ge 0` and
+$`\operatorname{Im} z \ge 0`, $`|a(t, z) - 1| \le \cosh\left(\int_0^t |q|\right) - 1`. -/
 theorem norm_diracScatteringA_sub_one_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     (hz : 0 ≤ z.im) :
     ‖diracScatteringA q t z - 1‖ ≤ Real.cosh (∫ s in (0 : ℝ)..t, ‖q s‖) - 1 := by
   rw [← (diracScatteringBackward_zero q t z).1]
   exact (bounds_aux hq ht hz ⟨le_rfl, ht⟩).2.2
 
-/-- **The Dyson bound for `b`.** For `q` integrable on `[0, t]` with `t ≥ 0` and `Im z ≥ 0`,
-`|b(t, z)| ≤ sinh ∫₀ᵗ |q|`. -/
+/-- *The Dyson bound for $`b`.* For {lean}`q` integrable on $`[0, t]` with $`t \ge 0` and
+$`\operatorname{Im} z \ge 0`, $`|b(t, z)| \le \sinh \int_0^t |q|`. -/
 theorem norm_diracScatteringB_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     ‖diracScatteringB q t z‖ ≤ Real.sinh (∫ s in (0 : ℝ)..t, ‖q s‖) := by
   rw [← (diracScatteringBackward_zero q t z).2]
@@ -269,8 +277,9 @@ private theorem norm_bn_sub_backwardFree_le (hq : IntegrableOn q (Icc 0 t))
   rw [norm_mul]
   exact mul_le_mul_of_nonneg_right (norm_mul_le_of_norm_le_one_left hk _) (norm_nonneg _)
 
-/-- **The first-order Dyson bound for `b`.** For `q` integrable on `[0, t]` with `t ≥ 0` and
-`Im z ≥ 0`, `|b(t, z) - ∫₀ᵗ q(s) e^{2isz} ds| ≤ sinh L - L` with `L = ∫₀ᵗ |q|`. -/
+/-- *The first-order Dyson bound for $`b`.* For {lean}`q` integrable on $`[0, t]` with $`t \ge 0`
+and $`\operatorname{Im} z \ge 0`,
+$`\left|b(t, z) - \int_0^t q(s) e^{2isz} \, ds\right| \le \sinh L - L` with $`L = \int_0^t |q|`. -/
 theorem norm_diracScatteringB_sub_integral_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     (hz : 0 ≤ z.im) :
     ‖diracScatteringB q t z - ∫ s in (0 : ℝ)..t, q s * exp (2 * I * (s * z))‖ ≤
@@ -534,7 +543,7 @@ private theorem ae_hasDerivAt_rowEnergy (hq : IntegrableOn q (Icc 0 t)) (ht : 0 
   ring
 
 /-- In the closed upper half-plane the scattering functions satisfy
-`1 ≤ |a(t,z)|² - |b(t,z)|²`. The backward row energy is nonincreasing in the initial time and
+$`1 \le |a(t,z)|^2 - |b(t,z)|^2`. The backward row energy is nonincreasing in the initial time and
 equals one at the final time. -/
 theorem one_le_norm_diracScatteringA_sq_sub_norm_diracScatteringB_sq
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :

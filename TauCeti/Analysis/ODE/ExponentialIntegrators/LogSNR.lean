@@ -9,34 +9,45 @@ public import Mathlib.Analysis.SpecialFunctions.Sigmoid
 public import TauCeti.Analysis.ODE.ExponentialIntegrators.PropagatorFamily
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Log signal-to-noise time
 
-The variance-preserving Gaussian noising `x_t = α x₀ + σ z` with `α² + σ² = 1` is
-parametrized here by the logarithm `t = log (α / σ)` of its signal-to-noise ratio. In this time
-the signal and noise levels are
+The variance-preserving Gaussian noising $`x_t = \alpha x_0 + \sigma z` with
+$`\alpha^2 + \sigma^2 = 1` is parametrized here by the logarithm $`t = \log (\alpha / \sigma)` of
+its signal-to-noise ratio. In this time the signal and noise levels are
 
-`lsnrSignal t = (1 + e^(-2t))^(-1/2)` and `lsnrNoise t = (1 + e^(2t))^(-1/2)`,
+$`\operatorname{lsnrSignal}(t) = (1 + e^{-2t})^{-1/2}` and
+$`\operatorname{lsnrNoise}(t) = (1 + e^{2t})^{-1/2}`,
 
-written `α` and `σ`; their squares are the logistic sigmoids `Real.sigmoid (2t)` and
-`Real.sigmoid (-2t)`. The probability-flow equation of the noising, in noise-prediction form, is
-the semilinear equation `x' = σ(t)² x - σ(t) ε(t, x)`, whose linear part has the scalar evolution
-family `lsnrFamily t s = (α(t) / α(s)) • 1`. This file proves:
+written $`\alpha` and $`\sigma`; their squares are the logistic sigmoids {name}`Real.sigmoid` of
+$`2t` and {name}`Real.sigmoid` of $`-2t`. The probability-flow equation of the noising, in
+noise-prediction form, is the semilinear equation
+$`x' = \sigma(t)^2 x - \sigma(t) \varepsilon(t, x)`, whose linear part has the scalar evolution
+family $`\operatorname{lsnrFamily}(t, s) = (\alpha(t) / \alpha(s)) \cdot 1`. This file proves:
 
-* `TauCeti.ExponentialIntegrators.lsnrSignal_sq_add_lsnrNoise_sq`: `α² + σ² = 1`;
-* `TauCeti.ExponentialIntegrators.lsnrSignal_div_lsnrNoise`: `α / σ = e^t`;
-* `TauCeti.ExponentialIntegrators.hasDerivAt_lsnrSignal` and
-  `TauCeti.ExponentialIntegrators.hasDerivAt_lsnrNoise`: `α' = σ² α` and `σ' = -α² σ`;
-* `TauCeti.ExponentialIntegrators.lsnrSignal_div_lsnrSignal`: `α(t) / α(s) = exp (∫_s^t σ²)`,
-  so that `lsnrFamily` is the propagator of the coefficient `σ² • 1`
-  (`TauCeti.ExponentialIntegrators.propagator_lsnrNoise_sq_smul_one`);
-* `TauCeti.ExponentialIntegrators.isEvolutionFamily_lsnrFamily` and
-  `TauCeti.ExponentialIntegrators.hasGrowthBound_lsnrFamily`: `lsnrFamily` is an evolution family
-  with growth bound `(1, 1)`;
-* `TauCeti.ExponentialIntegrators.isMildSolutionOn_lsnrFamily`: a solution of
-  `x' = σ² x - σ ε(t, x)` is a mild solution for `lsnrFamily`, the weight `-σ` and the
-  nonlinearity `ε`.
+* {forward}`TauCeti.ExponentialIntegrators.lsnrSignal_sq_add_lsnrNoise_sq`:
+  $`\alpha^2 + \sigma^2 = 1`;
+* {forward}`TauCeti.ExponentialIntegrators.lsnrSignal_div_lsnrNoise`: $`\alpha / \sigma = e^t`;
+* {forward}`TauCeti.ExponentialIntegrators.hasDerivAt_lsnrSignal` and
+  {forward}`TauCeti.ExponentialIntegrators.hasDerivAt_lsnrNoise`: $`\alpha' = \sigma^2 \alpha` and
+  $`\sigma' = -\alpha^2 \sigma`;
+* {forward}`TauCeti.ExponentialIntegrators.lsnrSignal_div_lsnrSignal`:
+  $`\alpha(t) / \alpha(s) = \exp\left(\int_s^t \sigma^2\right)`, so that
+  {forward (full := TauCeti.ExponentialIntegrators.lsnrFamily)}`lsnrFamily` is the propagator of the
+  coefficient $`\sigma^2 \cdot 1`
+  ({forward}`TauCeti.ExponentialIntegrators.propagator_lsnrNoise_sq_smul_one`);
+* {forward}`TauCeti.ExponentialIntegrators.isEvolutionFamily_lsnrFamily` and
+  {forward}`TauCeti.ExponentialIntegrators.hasGrowthBound_lsnrFamily`:
+  {forward (full := TauCeti.ExponentialIntegrators.lsnrFamily)}`lsnrFamily` is an evolution family
+  with growth bound $`(1, 1)`;
+* {forward}`TauCeti.ExponentialIntegrators.isMildSolutionOn_lsnrFamily`: a solution of
+  $`x' = \sigma^2 x - \sigma \varepsilon(t, x)` is a mild solution for
+  {forward (full := TauCeti.ExponentialIntegrators.lsnrFamily)}`lsnrFamily`, the weight $`-\sigma`
+  and the nonlinearity $`\varepsilon`.
 
 ## References
 
@@ -55,23 +66,23 @@ namespace TauCeti.ExponentialIntegrators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The signal level `α(t) = (1 + e^(-2t))^(-1/2)` of the variance-preserving noising at log
-signal-to-noise ratio `t`, defined as `√(Real.sigmoid (2t))`. -/
+/-- The signal level $`\alpha(t) = (1 + e^{-2t})^{-1/2}` of the variance-preserving noising at log
+signal-to-noise ratio {lean}`t`, defined as {lean}`√(Real.sigmoid (2 * t))`. -/
 def lsnrSignal (t : ℝ) : ℝ := √(sigmoid (2 * t))
 
-/-- The noise level `σ(t) = (1 + e^(2t))^(-1/2)` of the variance-preserving noising at log
-signal-to-noise ratio `t`, defined as `α(-t)`. -/
+/-- The noise level $`\sigma(t) = (1 + e^{2t})^{-1/2}` of the variance-preserving noising at log
+signal-to-noise ratio {lean}`t`, defined as $`\alpha(-t)`. -/
 def lsnrNoise (t : ℝ) : ℝ := lsnrSignal (-t)
 
 theorem lsnrSignal_def (t : ℝ) : lsnrSignal t = √(sigmoid (2 * t)) := (rfl)
 
 theorem lsnrNoise_def (t : ℝ) : lsnrNoise t = lsnrSignal (-t) := (rfl)
 
-/-- The signal level in the form `(1 + e^(-2t))^(-1/2)`. -/
+/-- The signal level in the form $`(1 + e^{-2t})^{-1/2}`. -/
 theorem lsnrSignal_eq_inv_sqrt (t : ℝ) : lsnrSignal t = (√(1 + exp (-(2 * t))))⁻¹ := by
   rw [lsnrSignal_def, sigmoid_def, sqrt_inv]
 
-/-- The noise level in the form `(1 + e^(2t))^(-1/2)`. -/
+/-- The noise level in the form $`(1 + e^{2t})^{-1/2}`. -/
 theorem lsnrNoise_eq_inv_sqrt (t : ℝ) : lsnrNoise t = (√(1 + exp (2 * t)))⁻¹ := by
   rw [lsnrNoise_def, lsnrSignal_eq_inv_sqrt, mul_neg, neg_neg]
 
@@ -100,12 +111,12 @@ theorem lsnrSignal_sq (t : ℝ) : lsnrSignal t ^ 2 = sigmoid (2 * t) :=
 theorem lsnrNoise_sq (t : ℝ) : lsnrNoise t ^ 2 = sigmoid (-(2 * t)) := by
   rw [lsnrNoise_def, lsnrSignal_sq, mul_neg]
 
-/-- The noising is variance preserving: `α² + σ² = 1`. -/
+/-- The noising is variance preserving: $`\alpha^2 + \sigma^2 = 1`. -/
 @[simp]
 theorem lsnrSignal_sq_add_lsnrNoise_sq (t : ℝ) : lsnrSignal t ^ 2 + lsnrNoise t ^ 2 = 1 := by
   rw [lsnrSignal_sq, lsnrNoise_sq, sigmoid_neg, add_sub_cancel]
 
-/-- `σ(t) = α(t) e^(-t)`. -/
+/-- $`\sigma(t) = \alpha(t) e^{-t}`. -/
 theorem lsnrSignal_mul_exp_neg (t : ℝ) : lsnrSignal t * exp (-t) = lsnrNoise t := by
   have h : exp (-t) = √(exp (-(2 * t))) := by
     rw [← sqrt_sq (exp_pos (-t)).le, ← exp_natCast_mul]
@@ -113,7 +124,7 @@ theorem lsnrSignal_mul_exp_neg (t : ℝ) : lsnrSignal t * exp (-t) = lsnrNoise t
   rw [h, lsnrSignal_def, ← sqrt_mul (sigmoid_nonneg _), sigmoid_mul_rexp_neg, ← lsnrNoise_sq,
     sqrt_sq (lsnrNoise_pos t).le]
 
-/-- The signal-to-noise ratio `α / σ` is `e^t`. -/
+/-- The signal-to-noise ratio $`\alpha / \sigma` is $`e^t`. -/
 theorem lsnrSignal_div_lsnrNoise (t : ℝ) : lsnrSignal t / lsnrNoise t = exp t := by
   rw [← lsnrSignal_mul_exp_neg, div_mul_cancel_left₀ (lsnrSignal_pos t).ne', exp_neg, inv_inv]
 
@@ -123,7 +134,7 @@ theorem continuous_lsnrSignal : Continuous lsnrSignal :=
 theorem continuous_lsnrNoise : Continuous lsnrNoise :=
   continuous_lsnrSignal.comp continuous_neg
 
-/-- The signal level satisfies `α' = σ² α`. -/
+/-- The signal level satisfies $`\alpha' = \sigma^2 \alpha`. -/
 theorem hasDerivAt_lsnrSignal (t : ℝ) :
     HasDerivAt lsnrSignal (lsnrNoise t ^ 2 * lsnrSignal t) t := by
   have h : HasDerivAt (fun y ↦ sigmoid (2 * y))
@@ -135,15 +146,15 @@ theorem hasDerivAt_lsnrSignal (t : ℝ) :
     field_simp [(sqrt_pos.2 (sigmoid_pos (2 * t))).ne']
     rw [sq_sqrt (sigmoid_nonneg _), mul_comm]
 
-/-- The noise level satisfies `σ' = -α² σ`. -/
+/-- The noise level satisfies $`\sigma' = -\alpha^2 \sigma`. -/
 theorem hasDerivAt_lsnrNoise (t : ℝ) :
     HasDerivAt lsnrNoise (-(lsnrSignal t ^ 2 * lsnrNoise t)) t := by
   have h := (hasDerivAt_lsnrSignal (-t)).comp t (hasDerivAt_neg t)
   rw [lsnrSignal_neg, lsnrNoise_neg, mul_neg_one] at h
   exact h.congr_of_eventuallyEq (.of_forall lsnrNoise_def)
 
-/-- The ratio of signal levels is the exponential of the integral of `σ²`:
-`α(t) / α(s) = exp (∫_s^t σ²)`. -/
+/-- The ratio of signal levels is the exponential of the integral of $`\sigma^2`:
+$`\alpha(t) / \alpha(s) = \exp\left(\int_s^t \sigma^2\right)`. -/
 theorem lsnrSignal_div_lsnrSignal (s t : ℝ) :
     lsnrSignal t / lsnrSignal s = exp (∫ r in s..t, lsnrNoise r ^ 2) := by
   have hlog (r : ℝ) : HasDerivAt (fun u ↦ log (lsnrSignal u)) (lsnrNoise r ^ 2) r := by
@@ -154,8 +165,8 @@ theorem lsnrSignal_div_lsnrSignal (s t : ℝ) :
 
 /-! ### The evolution family -/
 
-/-- The scalar evolution family `U t s = (α(t) / α(s)) • 1` of the linear part `σ(t)² x` of the
-probability-flow equation in log signal-to-noise time. -/
+/-- The scalar evolution family $`U t s = (\alpha(t) / \alpha(s)) \cdot 1` of the linear part
+$`\sigma(t)^2 x` of the probability-flow equation in log signal-to-noise time. -/
 def lsnrFamily (t s : ℝ) : E →L[ℝ] E := (lsnrSignal t / lsnrSignal s) • 1
 
 theorem lsnrFamily_def (t s : ℝ) :
@@ -166,12 +177,13 @@ theorem lsnrFamily_apply (t s : ℝ) (v : E) :
     lsnrFamily t s v = (lsnrSignal t / lsnrSignal s) • v := by
   simp [lsnrFamily_def]
 
-/-- `lsnrFamily` is the scalar family `exp (∫_s^t σ²) • 1`. -/
+/-- {name}`lsnrFamily` is the scalar family $`\exp\left(\int_s^t \sigma^2\right) \cdot 1`. -/
 theorem lsnrFamily_eq_exp_integral_smul_one (t s : ℝ) :
     (lsnrFamily t s : E →L[ℝ] E) = exp (∫ r in s..t, lsnrNoise r ^ 2) • 1 := by
   rw [lsnrFamily_def, lsnrSignal_div_lsnrSignal]
 
-/-- On a Banach space, `lsnrFamily` is the propagator of the coefficient `σ(t)² • 1`. -/
+/-- On a Banach space, {name}`lsnrFamily` is the propagator of the coefficient
+$`\sigma(t)^2 \cdot 1`. -/
 theorem propagator_lsnrNoise_sq_smul_one [CompleteSpace E] (t s : ℝ) :
     propagator (fun r ↦ lsnrNoise r ^ 2 • (1 : E →L[ℝ] E)) t s = lsnrFamily t s := by
   simpa [lsnrFamily_eq_exp_integral_smul_one] using
@@ -182,16 +194,17 @@ theorem isEvolutionFamily_lsnrFamily : IsEvolutionFamily (lsnrFamily (E := E)) :
   (continuous_lsnrNoise.pow 2).locallyIntegrable.isEvolutionFamily_exp_integral_smul_one.congr
     fun s t _ ↦ lsnrFamily_eq_exp_integral_smul_one t s
 
-/-- `lsnrFamily` has the growth bound `(1, 1)`: `α(t) / α(s) ≤ e^(t - s)` for `s ≤ t`. -/
+/-- {name}`lsnrFamily` has the growth bound $`(1, 1)`: $`\alpha(t) / \alpha(s) \le e^{t - s}` for
+$`s \le t`. -/
 theorem hasGrowthBound_lsnrFamily : HasGrowthBound (lsnrFamily (E := E)) 1 1 :=
   ((continuous_lsnrNoise.pow 2).locallyIntegrable.hasGrowthBound_exp_integral_smul_one
     (.of_forall fun r ↦ pow_le_one₀ (lsnrNoise_pos r).le (lsnrNoise_le_one r))).congr
     fun s t _ ↦ lsnrFamily_eq_exp_integral_smul_one t s
 
-/-- **Solutions are mild solutions.** On a Banach space, a solution of
-`x' = σ(t)² x - σ(t) ε(t, x)` on `[a, c]` (with one-sided derivatives at the endpoints) along
-which `r ↦ ε r (x r)` is integrable on `[a, c]` is a mild solution there for `lsnrFamily`, the
-weight `-σ` and the nonlinearity `ε`. -/
+/-- *Solutions are mild solutions.* On a Banach space, a solution of
+$`x' = \sigma(t)^2 x - \sigma(t) \varepsilon(t, x)` on $`[a, c]` (with one-sided derivatives at the
+endpoints) along which {lean}`fun r ↦ ε r (x r)` is integrable on $`[a, c]` is a mild solution there
+for {name}`lsnrFamily`, the weight $`-\sigma` and the nonlinearity {lean}`ε`. -/
 theorem isMildSolutionOn_lsnrFamily [CompleteSpace E] {ε : ℝ → E → E} {x : ℝ → E} {a c : ℝ}
     (hε : IntegrableOn (fun r ↦ ε r (x r)) (Icc a c))
     (hx : ∀ r ∈ Icc a c, HasDerivWithinAt x

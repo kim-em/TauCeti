@@ -8,22 +8,26 @@ module
 public import TauCeti.Analysis.ODE.LocalFlow
 public import TauCeti.Analysis.Sobolev.Trace.Reflection.Seeley
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local flows of inward-pointing fields on a closed half-space
 
-Let `v` be a vector field defined only on the closed half-space `{x | 0 ≤ x.1}` of `ℝ × F`, of
-class `C^(n+1)` there near a point `a` of the half-space, and pointing strictly inward at `a`:
-`0 < (v a).1`. Then the integral curves of `v` starting at points of the half-space near `a` exist
-for a uniform positive time, stay in the half-space, and depend smoothly on the initial point and
-time (`TauCeti.ODE.exists_contDiffOn_localFlow_upperHalfSpace`). Their first coordinate is
-strictly increasing, so the curves through boundary points enter the open half-space at once.
+Let $`v` be a vector field defined only on the closed half-space $`\{x \mid 0 \le x_1\}` of
+$`\mathbb{R} \times F`, of class $`C^{n+1}` there near a point $`a` of the half-space, and pointing
+strictly inward at $`a`: $`0 < v(a)_1`. Then the integral curves of $`v` starting at points of the
+half-space near $`a` exist for a uniform positive time, stay in the half-space, and depend smoothly
+on the initial point and time ({forward}`TauCeti.ODE.exists_contDiffOn_localFlow_upperHalfSpace`).
+Their first coordinate is strictly increasing, so the curves through boundary points enter the open
+half-space at once.
 
-The field is cut off near `a` and extended across the boundary hyperplane by Seeley's extension
-operator `TauCeti.HalfSpaceExtension.seeleyExtension`; the local flow of the extension, from
-`ODE.exists_contDiffOn_localFlow`, is the flow. Since the extended field still points strictly
-inward near `a`, its integral curves through the half-space never leave it in forward time, and
-there the extension agrees with `v`.
+The field is cut off near $`a` and extended across the boundary hyperplane by Seeley's extension
+operator {name}`TauCeti.HalfSpaceExtension.seeleyExtension`; the local flow of the extension, from
+{name}`ODE.exists_contDiffOn_localFlow`, is the flow. Since the extended field still points strictly
+inward near $`a`, its integral curves through the half-space never leave it in forward time, and
+there the extension agrees with $`v`.
 
 This is the coordinate form of the statement that an inward-pointing vector field on a manifold
 with boundary can be flowed forward from the boundary, the analytic input to the construction of
@@ -31,10 +35,10 @@ collars by flowing the boundary inward.
 
 ## References
 
-* M. Hirsch, *Differential Topology*, Springer GTM 33 (1976), Chapter 4, Theorem 6.1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Theorem 9.24.
-* R. T. Seeley, *Extension of `C^∞` functions defined in a half space*,
-  Proc. Amer. Math. Soc. **15** (1964), 625–626.
+* M. Hirsch, _Differential Topology_, Springer GTM 33 (1976), Chapter 4, Theorem 6.1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Theorem 9.24.
+* R. T. Seeley, _Extension of $`C^{\infty}` functions defined in a half space_,
+  Proc. Amer. Math. Soc. *15* (1964), 625–626.
 -/
 
 public section
@@ -48,13 +52,15 @@ open TauCeti.HalfSpaceExtension
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **Local flows of inward-pointing fields on a closed half-space.** Let `v` be `C^(n+1)` on the
-part of a neighbourhood `s` of `a` in the closed half-space `{x | 0 ≤ x.1}`, with `a` in the
-half-space and `v a` pointing strictly inward. Then there are a family `Φ x t`, jointly
-`C^(n+1)` on `U × (-ε, ε)` for a neighbourhood `U` of `a`, starting at `x` and satisfying the flow
-law, whose first coordinate `t ↦ (Φ x t).1` is strictly increasing on `(-ε, ε)` for `x ∈ U`, and
-whose forward curves `t ↦ Φ x t`, `0 ≤ t < ε`, through points `x ∈ U` of the half-space stay in
-`s` and in the half-space and are integral curves of `v` there. -/
+/-- *Local flows of inward-pointing fields on a closed half-space.* Let {lean}`v` be $`C^{n+1}` on
+the part of a neighbourhood {lean}`s` of {lean}`a` in the closed half-space $`\{x \mid 0 \le x_1\}`,
+with {lean}`a` in the half-space and {lean}`v a` pointing strictly inward. Then there are a family
+$`\Phi x t`, jointly $`C^{n+1}` on $`U \times (-\varepsilon, \varepsilon)` for a neighbourhood $`U`
+of {lean}`a`, starting at $`x` and satisfying the flow law, whose first coordinate
+$`t \mapsto \Phi(x, t)_1` is strictly increasing on $`(-\varepsilon, \varepsilon)` for $`x \in U`,
+and whose forward curves $`t \mapsto \Phi x t`, $`0 \le t < \varepsilon`, through points $`x \in U`
+of the half-space stay in {lean}`s` and in the half-space and are integral curves of {lean}`v`
+there. -/
 theorem exists_contDiffOn_localFlow_upperHalfSpace {n : ℕ∞} {v : ℝ × F → ℝ × F}
     {a : ℝ × F} {s : Set (ℝ × F)} (hv : ContDiffOn ℝ (n + 1) v (s ∩ upperHalfSpace F))
     (hs : s ∈ 𝓝 a) (ha : a ∈ upperHalfSpace F) (hva : 0 < (v a).1) :

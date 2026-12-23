@@ -14,17 +14,19 @@ import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.Matrix.Hermitian
 
+set_option doc.verso true
+
 /-!
 # Determinant roots of Jacobi operator curves
 
-For a Jacobi operator curve with vanishing initial mutual Wronskian and symmetric curvature,
-the trace bound `-m * κ ≤ trace K` gives `f'' ≤ κ * f`, where `f = normDet ^ (1 / m)`.
-The inequality holds at interior nonsingular points and feeds comparison with the
-constant-curvature model sine.
+For a Jacobi operator curve with vanishing initial mutual Wronskian and symmetric curvature, the
+trace bound $`-m \cdot \kappa \le \operatorname{trace}(K)` gives $`f'' \le \kappa \cdot f`, where
+$`f = \operatorname{normDet}^{1 / m}`. The inequality holds at interior nonsingular points and feeds
+comparison with the constant-curvature model sine.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

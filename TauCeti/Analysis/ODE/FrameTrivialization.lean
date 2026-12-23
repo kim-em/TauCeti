@@ -14,35 +14,43 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Calculus.PeriodicDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frame trivialization of nonautonomous linear ODEs
 
-To analyze `ξ' = S_t ξ` on a Banach space `V` via operators on a model space `F` (such as circle
-Sobolev spaces), a frame `Φ : ℝ → F →L[ℝ] V` pulls `ξ(t) = Φ(t) ζ(t)` back to `F` by replacing `S`
-with `S_Φ(t) = Φ(t)⁻¹ (S(t) Φ(t) - Φ'(t))` (`TauCeti.trivializedCoeff`), feeding
-`TauCeti/Geometry/Symplectic/FrameTrivialization.lean` and
-`TauCeti/Geometry/Symplectic/Floer/AsymptoticOperator/Trivialization.lean`. When `Φ, ζ` are
-differentiable at `t` and `Φ t` is invertible, `Φ t` intertwines `ζ' - S_Φ(t) ζ` with `ξ' - S_t ξ`;
-`trivializedCoeff Φ S` is `C^n` for complete `F`, `C^(n+1)` invertible `Φ` and `C^n` `S` (in
-particular continuous for `C¹` `Φ` and continuous `S`), inherits `T`-periodicity, and sends
-`S_t - δ • K_t` to `S_Φ(t) - δ • K₀`. The propagator of `ζ' = S_Φ(t) ζ` is that of
-`ξ' = S_t ξ` read in the frame (`TauCeti.dysonSeriesLeft_trivializedCoeff_apply`), so for a frame
-with `Φ d = Φ 0` the two return maps at time `d` are conjugate and `1` minus either has the same
-determinant (the case `P = 1` of `TauCeti.det_one_sub_dysonSeriesLeft_trivializedCoeff_of_comp`
-below). Adapts `TauCeti.frameConnection`
-(`TauCeti/Geometry/Symplectic/JHolomorphic/OrbitTorus/Trivialization.lean`).
+To analyze $`\xi' = S_t \xi` on a Banach space $`V` via operators on a model space $`F` (such as
+circle Sobolev spaces), a frame $`\Phi`, a function from $`\mathbb{R}` to continuous
+$`\mathbb{R}`-linear maps from $`F` to $`V` pulls $`\xi(t) = \Phi(t) \zeta(t)` back to $`F` by
+replacing $`S` with $`S_{\Phi}(t) = \Phi(t)^{-1} (S(t) \Phi(t) - \Phi'(t))`
+({forward}`TauCeti.trivializedCoeff`), feeding
+{module -checked}`TauCeti.Geometry.Symplectic.FrameTrivialization` and
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.Trivialization`. When
+$`\Phi, \zeta` are differentiable at $`t` and $`\Phi t` is invertible, $`\Phi t` intertwines
+$`\zeta' - S_{\Phi}(t) \zeta` with $`\xi' - S_t \xi`; $`S_{\Phi}` is $`C^n` for complete $`F`,
+$`C^{n+1}` invertible $`\Phi` and $`C^n` $`S` (in particular continuous for $`C^1` $`\Phi` and
+continuous $`S`), inherits $`T`-periodicity, and sends $`S_t - \delta \cdot K_t` to
+$`S_{\Phi}(t) - \delta \cdot K_0`. The propagator of $`\zeta' = S_{\Phi}(t) \zeta` is that of
+$`\xi' = S_t \xi` read in the frame ({forward}`TauCeti.dysonSeriesLeft_trivializedCoeff_apply`), so
+for a frame with $`\Phi d = \Phi 0` the two return maps at time $`d` are conjugate and $`1` minus
+either has the same determinant (the case $`P = 1` of
+{forward}`TauCeti.det_one_sub_dysonSeriesLeft_trivializedCoeff_of_comp` below). Adapts
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization")}`TauCeti.frameConnection`
+({module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.OrbitTorus.Trivialization`).
 
 A frame along a periodic orbit written relative to the linearized flow is periodic only up to the
-derivative `P` of the return map: `P ∘ Φ(t + T) = Φ(t)`, so that `P ∘ Φ'(t + T) = Φ'(t)`
-(`TauCeti.comp_deriv_add_eq`). For such frames the trivialized coefficient is still `T`-periodic
-(`TauCeti.periodic_trivializedCoeff_of_comp`), and the return map at time `d` of the trivialized
-equation is conjugate to `P ∘ Ψ(d)`
-(`TauCeti.det_one_sub_dysonSeriesLeft_trivializedCoeff_of_comp`).
+derivative $`P` of the return map: $`P \circ \Phi(t + T) = \Phi(t)`, so that
+$`P \circ \Phi'(t + T) = \Phi'(t)` ({name}`TauCeti.comp_deriv_add_eq`). For such frames the
+trivialized coefficient is still $`T`-periodic
+({forward}`TauCeti.periodic_trivializedCoeff_of_comp`), and the return map at time $`d` of the
+trivialized equation is conjugate to $`P \circ \Psi(d)`
+({forward}`TauCeti.det_one_sub_dysonSeriesLeft_trivializedCoeff_of_comp`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2, §2.2.
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2, §2.2.
 -/
 
 public section
@@ -56,15 +64,16 @@ namespace TauCeti
 variable {F V : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup V]
   [NormedSpace ℝ V]
 
-/-- The trivialized ODE coefficient `S_Φ(t) = Φ(t)⁻¹ (S(t) Φ(t) - Φ'(t))` along `Φ`. -/
+/-- The trivialized ODE coefficient $`S_{\Phi}(t) = \Phi(t)^{-1} (S(t) \Phi(t) - \Phi'(t))` along
+{lean}`Φ`. -/
 def trivializedCoeff (Φ : ℝ → F →L[ℝ] V) (S : ℝ → V →L[ℝ] V) (t : ℝ) : F →L[ℝ] F :=
   (Φ t).inverse ∘L (S t ∘L Φ t - deriv Φ t)
 
-/-- Operator-level unfolding of `trivializedCoeff`. -/
+/-- Operator-level unfolding of {name}`trivializedCoeff`. -/
 theorem trivializedCoeff_def (Φ : ℝ → F →L[ℝ] V) (S : ℝ → V →L[ℝ] V) (t : ℝ) :
     trivializedCoeff Φ S t = (Φ t).inverse ∘L (S t ∘L Φ t - deriv Φ t) := (rfl)
 
-/-- Pointwise evaluation of `trivializedCoeff`. -/
+/-- Pointwise evaluation of {name}`trivializedCoeff`. -/
 @[simp] theorem trivializedCoeff_apply (Φ : ℝ → F →L[ℝ] V) (S : ℝ → V →L[ℝ] V) (t : ℝ) (v : F) :
     trivializedCoeff Φ S t v = (Φ t).inverse (S t (Φ t v) - deriv Φ t v) := (rfl)
 
@@ -73,14 +82,15 @@ theorem trivializedCoeff_def (Φ : ℝ → F →L[ℝ] V) (S : ℝ → V →L[�
     trivializedCoeff (fun _ ↦ ContinuousLinearMap.id ℝ F) S t = S t :=
   ContinuousLinearMap.ext fun _ ↦ by simp [trivializedCoeff_apply]
 
-/-- Trivializing along a constant continuous linear equivalence conjugates `S_t`. -/
+/-- Trivializing along a constant continuous linear equivalence conjugates $`S_t`. -/
 @[simp] theorem trivializedCoeff_const_equiv (e : F ≃L[ℝ] V) (S : ℝ → V →L[ℝ] V) (t : ℝ) :
     trivializedCoeff (fun _ ↦ (e : F →L[ℝ] V)) S t =
       (e.symm : V →L[ℝ] F) ∘L S t ∘L (e : F →L[ℝ] V) :=
   ContinuousLinearMap.ext fun _ ↦ by simp [trivializedCoeff_apply]
 
-/-- If `Φ` and `ζ` are differentiable at `t` and `Φ t` is invertible, `Φ t` maps
-`deriv ζ t - trivializedCoeff Φ S t (ζ t)` to `deriv (fun r ↦ Φ r (ζ r)) t - S t (Φ t (ζ t))`. -/
+/-- If {lean}`Φ` and {lean}`ζ` are differentiable at {lean}`t` and {lean}`Φ t` is invertible,
+{lean}`Φ t` maps {lean}`deriv ζ t - trivializedCoeff Φ S t (ζ t)` to
+{lean}`deriv (fun r ↦ Φ r (ζ r)) t - S t (Φ t (ζ t))`. -/
 theorem deriv_clm_apply_sub_eq_apply_deriv_sub_trivializedCoeff {Φ : ℝ → F →L[ℝ] V}
     {S : ℝ → V →L[ℝ] V} {ζ : ℝ → F} {t : ℝ} (hΦd : DifferentiableAt ℝ Φ t)
     (hΦ : (Φ t).IsInvertible) (hζ : DifferentiableAt ℝ ζ t) :
@@ -90,8 +100,9 @@ theorem deriv_clm_apply_sub_eq_apply_deriv_sub_trivializedCoeff {Φ : ℝ → F 
     hΦ.self_apply_inverse]
   abel
 
-/-- When `Φ` and `ζ` are differentiable at `t` and `Φ t` is invertible, `r ↦ Φ r (ζ r)` solves
-`ξ' = S_t ξ` at `t` iff `ζ` solves `ζ' = S_Φ(t) ζ` at `t`. -/
+/-- When {lean}`Φ` and {lean}`ζ` are differentiable at {lean}`t` and {lean}`Φ t` is invertible,
+{lean}`fun r ↦ Φ r (ζ r)` solves $`\xi' = S_t \xi` at {lean}`t` iff {lean}`ζ` solves
+$`\zeta' = S_{\Phi}(t) \zeta` at {lean}`t`. -/
 theorem hasDerivAt_clm_apply_iff_hasDerivAt_trivializedCoeff {Φ : ℝ → F →L[ℝ] V}
     {S : ℝ → V →L[ℝ] V} {ζ : ℝ → F} {t : ℝ} (hΦd : DifferentiableAt ℝ Φ t)
     (hΦ : (Φ t).IsInvertible) (hζ : DifferentiableAt ℝ ζ t) :
@@ -104,8 +115,8 @@ theorem hasDerivAt_clm_apply_iff_hasDerivAt_trivializedCoeff {Φ : ℝ → F →
     exact (sub_eq_zero.1 (hΦ.injective (hsub.trans (map_zero (Φ t)).symm))) ▸ hζ.hasDerivAt
   · rw [trivializedCoeff_apply, hΦ.self_apply_inverse]; abel
 
-/-- For complete `F`, a `C^(n+1)` frame `Φ` with invertible values and a `C^n` coefficient `S`,
-`trivializedCoeff Φ S` is `C^n`. -/
+/-- For complete {lean}`F`, a $`C^{n+1}` frame {lean}`Φ` with invertible values and a $`C^n`
+coefficient {lean}`S`, {lean}`trivializedCoeff Φ S` is $`C^n`. -/
 theorem contDiff_trivializedCoeff [CompleteSpace F] {n : ℕ} {Φ : ℝ → F →L[ℝ] V}
     {S : ℝ → V →L[ℝ] V} (hΦ : ContDiff ℝ (n + 1) Φ) (hinv : ∀ t, (Φ t).IsInvertible)
     (hS : ContDiff ℝ n S) : ContDiff ℝ n (trivializedCoeff Φ S) := by
@@ -113,23 +124,24 @@ theorem contDiff_trivializedCoeff [CompleteSpace F] {n : ℕ} {Φ : ℝ → F �
   have hderiv : ContDiff ℝ n (deriv Φ) := (contDiff_succ_iff_deriv.1 hΦ).2.2
   exact (hΦn.clm_inverse hinv).clm_comp ((hS.clm_comp hΦn).sub hderiv)
 
-/-- For complete `F`, `C¹` `Φ` with invertible values, and continuous `S`, `trivializedCoeff Φ S`
-is continuous. -/
+/-- For complete {lean}`F`, $`C^1` {lean}`Φ` with invertible values, and continuous {lean}`S`,
+{lean}`trivializedCoeff Φ S` is continuous. -/
 theorem continuous_trivializedCoeff [CompleteSpace F] {Φ : ℝ → F →L[ℝ] V} {S : ℝ → V →L[ℝ] V}
     (hΦ : ContDiff ℝ 1 Φ) (hinv : ∀ t, (Φ t).IsInvertible) (hS : Continuous S) :
     Continuous (trivializedCoeff Φ S) :=
   (contDiff_trivializedCoeff (n := 0) (by simpa using hΦ) hinv (contDiff_zero.2 hS)).continuous
 
-/-- Periodicity of `Φ` and `S` passes to `trivializedCoeff Φ S`. -/
+/-- Periodicity of {lean}`Φ` and {lean}`S` passes to {lean}`trivializedCoeff Φ S`. -/
 theorem periodic_trivializedCoeff {Φ : ℝ → F →L[ℝ] V} {S : ℝ → V →L[ℝ] V} {T : ℝ}
     (hΦ : Periodic Φ T) (hS : Periodic S T) : Periodic (trivializedCoeff Φ S) T := fun t ↦ by
   simp only [trivializedCoeff_def, hΦ t, hS t, hΦ.deriv t]
 
-/-- **Periodicity of the trivialized coefficient for a frame that is periodic up to a constant
-map.** Let `Φ` be a differentiable frame with invertible values with `P ∘ Φ(t + T) = Φ(t)` for a
-fixed map `P`, as for a frame along a periodic orbit written relative to the linearized flow, and
-let `S` satisfy `P ∘ S(t + T) = S(t) ∘ P`. Then `trivializedCoeff Φ S` is `T`-periodic. For
-`P = 1` this is `periodic_trivializedCoeff`. -/
+/-- *Periodicity of the trivialized coefficient for a frame that is periodic up to a constant map.*
+Let {lean}`Φ` be a differentiable frame with invertible values with $`P \circ \Phi(t + T) = \Phi(t)`
+for a fixed map {lean}`P`, as for a frame along a periodic orbit written relative to the linearized
+flow, and let {lean}`S` satisfy $`P \circ S(t + T) = S(t) \circ P`. Then
+{lean}`trivializedCoeff Φ S` is {lean}`T`-periodic. For $`P = 1` this is
+{name}`periodic_trivializedCoeff`. -/
 theorem periodic_trivializedCoeff_of_comp {Φ : ℝ → F →L[ℝ] V} {S : ℝ → V →L[ℝ] V} {T : ℝ}
     {P : V →L[ℝ] V} (hΦd : Differentiable ℝ Φ) (hinv : ∀ t, (Φ t).IsInvertible)
     (hΦ : ∀ t, P ∘L Φ (t + T) = Φ t) (hS : ∀ t, P ∘L S (t + T) = S t ∘L P) :
@@ -146,8 +158,8 @@ theorem periodic_trivializedCoeff_of_comp {Φ : ℝ → F →L[ℝ] V} {S : ℝ 
     ← hΦ' (trivializedCoeff Φ S (t + T) v)]
   simp only [trivializedCoeff_apply, (hinv (t + T)).self_apply_inverse, map_sub, hS', hΦ', hd']
 
-/-- Subtracting `δ • K_t` from `S_t`, where `K_t` intertwines `K₀` through invertible `Φ t`,
-subtracts `δ • K₀` from `trivializedCoeff Φ S t`. -/
+/-- Subtracting $`\delta \cdot K_t` from $`S_t`, where $`K_t` intertwines {lean}`K₀` through
+invertible {lean}`Φ t`, subtracts $`\delta \cdot K_0` from {lean}`trivializedCoeff Φ S t`. -/
 theorem trivializedCoeff_sub_smul {Φ : ℝ → F →L[ℝ] V} {S K : ℝ → V →L[ℝ] V} {K₀ : F →L[ℝ] F}
     {t : ℝ} (hΦ : (Φ t).IsInvertible) (hK : ∀ v, K t (Φ t v) = Φ t (K₀ v)) (δ : ℝ) :
     trivializedCoeff Φ (fun r ↦ S r - δ • K r) t = trivializedCoeff Φ S t - δ • K₀ := by
@@ -159,9 +171,10 @@ section Propagator
 
 variable [CompleteSpace F] [CompleteSpace V]
 
-/-- **The propagator in a frame.** For a `C¹` frame `Φ` with invertible values and a continuous
-coefficient `S`, the propagator of the trivialized equation `ζ' = S_Φ(t) ζ` is that of
-`ξ' = S_t ξ` read in the frame: `Ψ_Φ(t) v = Φ(t)⁻¹ (Ψ(t) (Φ(0) v))`. -/
+/-- *The propagator in a frame.* For a $`C^1` frame {lean}`Φ` with invertible values and a
+continuous coefficient {lean}`S`, the propagator of the trivialized equation
+$`\zeta' = S_{\Phi}(t) \zeta` is that of $`\xi' = S_t \xi` read in the frame:
+$`\Psi_{\Phi}(t) v = \Phi(t)^{-1} (\Psi(t) (\Phi(0) v))`. -/
 theorem dysonSeriesLeft_trivializedCoeff_apply {Φ : ℝ → F →L[ℝ] V} {S : ℝ → V →L[ℝ] V}
     (hΦ : ContDiff ℝ 1 Φ) (hinv : ∀ t, (Φ t).IsInvertible) (hS : Continuous S) (t : ℝ) (v : F) :
     dysonSeriesLeft (trivializedCoeff Φ S) t v =
@@ -181,10 +194,11 @@ theorem dysonSeriesLeft_trivializedCoeff_apply {Φ : ℝ → F →L[ℝ] V} {S :
   have h := (eq_dysonSeriesLeft_apply (continuous_trivializedCoeff hΦ hinv hS) hζ t).symm
   rwa [h0] at h
 
-/-- **The return map in a frame that is periodic up to a constant map.** For a `C¹` frame `Φ` with
-invertible values with `P ∘ Φ d = Φ 0` for a map `P`, and a continuous coefficient `S`, the return
-map at time `d` of the trivialized equation `ζ' = S_Φ(t) ζ` is conjugate by `Φ 0` to `P ∘ Ψ(d)`,
-for the return map `Ψ(d)` of `ξ' = S_t ξ`, so `1` minus either has the same determinant. -/
+/-- *The return map in a frame that is periodic up to a constant map.* For a $`C^1` frame {lean}`Φ`
+with invertible values with {lean}`P ∘ Φ d = Φ 0` for a map {lean}`P`, and a continuous coefficient
+{lean}`S`, the return map at time {lean}`d` of the trivialized equation
+$`\zeta' = S_{\Phi}(t) \zeta` is conjugate by {lean}`Φ 0` to $`P \circ \Psi(d)`, for the return map
+$`\Psi(d)` of $`\xi' = S_t \xi`, so $`1` minus either has the same determinant. -/
 theorem det_one_sub_dysonSeriesLeft_trivializedCoeff_of_comp {Φ : ℝ → F →L[ℝ] V}
     {S : ℝ → V →L[ℝ] V} (hΦ : ContDiff ℝ 1 Φ) (hinv : ∀ t, (Φ t).IsInvertible) (hS : Continuous S)
     {d : ℝ} {P : V →L[ℝ] V} (hd : P ∘L Φ d = Φ 0) :

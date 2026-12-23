@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.ODE.DysonSeries
 import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Linear transport preserving an evolving bilinear form
 
@@ -18,7 +20,7 @@ positivity, nor finite dimensionality is required.
 
 ## References
 
-* B. Cook and B. Kotschwar, *The full holonomy group under the Ricci flow*, Section 2.1.
+* B. Cook and B. Kotschwar, _The full holonomy group under the Ricci flow_, Section 2.1.
 * Formalization references: https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/

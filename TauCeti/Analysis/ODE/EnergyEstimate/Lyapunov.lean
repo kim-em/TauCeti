@@ -12,75 +12,80 @@ public import TauCeti.Analysis.ODE.EnergyEstimate.Global
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.ODE.TrajectoryOperator.DegenerateLimit
 import TauCeti.Analysis.ODE.TrajectoryOperator.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory operator with hyperbolic limits
 
-Let `A : ℝ → End(E)` be a continuous family of operators on a finite-dimensional real inner product
-space `E`, with limits `A±` at `±∞` that have Lyapunov forms
-(`ContinuousLinearMap.HasLyapunovForm`): there are symmetric `S±` and `c > 0` with
-`c ‖v‖² ≤ ⟪S± (A± v), v⟫`. By the inertia theorem this says exactly that `A±` are hyperbolic, with
-no eigenvalue on the imaginary axis
-(`ContinuousLinearMap.hasLyapunovForm_iff_forall_eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`).
+Let $`A : \mathbb{R} \to \operatorname{End}(E)` be a continuous family of operators on a
+finite-dimensional real inner product space $`E`, with limits $`A\pm` at $`\pm\infty` that have
+Lyapunov forms ({name}`ContinuousLinearMap.HasLyapunovForm`): there are symmetric $`S\pm` and
+$`c > 0` with $`c \|v\|^2 \le \langle S\pm(A\pm v), v \rangle`. By the inertia theorem this says
+exactly that $`A\pm` are hyperbolic, with no eigenvalue on the imaginary axis
+({name}`ContinuousLinearMap.hasLyapunovForm_iff_forall_eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul`).
 This file proves that the trajectory operator
 
-`D_A u = u' + A u : W^{1,2}(ℝ, E) → L²(ℝ, E)`
+$`D_A u = u' + A u : W^{1,2}(\mathbb{R}, E) \to L^2(\mathbb{R}, E)`
 
-(`TauCeti.WeakDerivStep.trajectoryOperator`, for an `L∞` class of `A`) is a Fredholm operator, with
-index `dim ker D_A - dim ker D_{-A†}`. Neither symmetry of `A` nor any derivative of `A` is
-assumed. A symmetric operator bounded below has the Lyapunov form `S = A`
-(`ContinuousLinearMap.hasLyapunovForm_of_isSymmetric`), and a limit of symmetric operators is
-symmetric (`ContinuousLinearMap.hasLyapunovForm_of_tendsto_of_isSymmetric`), so this applies in
-particular to every continuous family of symmetric operators with invertible limits.
+({name}`TauCeti.WeakDerivStep.trajectoryOperator`, for an $`L^\infty` class of $`A`) is a Fredholm
+operator, with index $`\dim \ker D_A - \dim \ker D_{-A^\dagger}`. Neither symmetry of $`A` nor any
+derivative of $`A` is assumed. A symmetric operator bounded below has the Lyapunov form $`S = A`
+({name}`ContinuousLinearMap.hasLyapunovForm_of_isSymmetric`), and a limit of symmetric operators is
+symmetric ({name}`ContinuousLinearMap.hasLyapunovForm_of_tendsto_of_isSymmetric`), so this applies
+in particular to every continuous family of symmetric operators with invertible limits.
 
 The estimate behind the theorem replaces the energy identity of the symmetric case by the
-monotonicity of a quadratic form. For a `C¹` family `S(s)` of symmetric operators and a compactly
-supported `C¹` path `u`, integrating the derivative of `⟪S u, u⟫` gives
+monotonicity of a quadratic form. For a $`C^1` family $`S(s)` of symmetric operators and a compactly
+supported $`C^1` path $`u`, integrating the derivative of $`\langle S u, u \rangle` gives
 
-`∫ ⟪S (u' + A u), u⟫ = ∫ ⟪S A u, u⟫ - ½ ∫ ⟪S' u, u⟫`
+$`\int \langle S(u' + A u), u \rangle = \int \langle S A u, u \rangle - \frac{1}{2} \int \langle S' u, u \rangle`
 
-(`TauCeti.integral_inner_apply_deriv_add_eq`). Interpolating between `S-` and `S+` across a
-bounded interval `[-R, R]`, the right side controls `∫ ‖u‖²` up to an error supported in
-`[-R, R]`, while the left side is at most `‖S‖ ‖u' + A u‖ ‖u‖`. This gives the estimate
+({name}`TauCeti.integral_inner_apply_deriv_add_eq`). Interpolating between $`S-` and $`S+` across a
+bounded interval $`[-R, R]`, the right side controls $`\int \|u\|^2` up to an error supported in
+$`[-R, R]`, while the left side is at most $`\|S\| \|u' + A u\| \|u\|`. This gives the estimate
 
-`‖u‖²_{W^{1,2}} ≤ C ‖D_A u‖²_{L²} + C ‖u‖²_{L²(-R, R)}`
+$`\|u\|^2_{W^{1,2}} \le C \|D_A u\|^2_{L^2} + C \|u\|^2_{L^2(-R, R)}`
 
-first on test paths (in `TauCeti.Analysis.ODE.EnergyEstimate.Global`) and then, by density, on
-`W^{1,2}(ℝ, E)`. Restriction to a bounded interval is compact, so Peetre's lemma gives a
-closed range. The cokernel is the
-orthogonal complement of the range, which lies in the kernel of the formal adjoint
-`-d/ds + A†` (`TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_le_map_ker`). That operator
-is `-D_{-A†}`, where `D_{-A†} = d/ds - A†`, so it has the same kernel as `D_{-A†}`. Like the kernel
-of `D_A`, that kernel is finite dimensional because `E` is
-(`TauCeti.WeakDerivStep.finiteDimensional_ker_trajectoryOperator`); the Lyapunov forms are needed
-only for the closed range.
+first on test paths (in {module}`TauCeti.Analysis.ODE.EnergyEstimate.Global`) and then, by density,
+on $`W^{1,2}(\mathbb{R}, E)`. Restriction to a bounded interval is compact, so Peetre's lemma gives
+a closed range. The cokernel is the orthogonal complement of the range, which lies in the kernel of
+the formal adjoint $`-\frac{d}{ds} + A^\dagger`
+({name}`TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_le_map_ker`). That operator is
+$`-D_{-A^\dagger}`, where $`D_{-A^\dagger} = \frac{d}{ds} - A^\dagger`, so it has the same kernel as
+$`D_{-A^\dagger}`. Like the kernel of $`D_A`, that kernel is finite dimensional because $`E` is
+({name}`TauCeti.WeakDerivStep.finiteDimensional_ker_trajectoryOperator`); the Lyapunov forms are
+needed only for the closed range.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.exists_norm_sq_le_mul_norm_trajectoryOperator_sq_add_of_hasLyapunovForm`:
-  the estimate on `W^{1,2}(ℝ, E)`.
-* `TauCeti.WeakDerivStep.isClosed_range_trajectoryOperator_of_hasLyapunovForm`: the range of
-  `D_A` is closed.
-* `TauCeti.WeakDerivStep.finiteDimensional_coker_trajectoryOperator_of_hasLyapunovForm`: the
-  cokernel of `D_A` is finite dimensional.
-* `TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`: `D_A` is Fredholm.
-* `TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_forall_eq_zero`: the same conclusion
-  when the limits `A±` are hyperbolic, with no purely imaginary eigenvalue.
-* `TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_iff_forall_eq_zero`: combined with the
-  nonhyperbolic-limit results of `TauCeti.Analysis.ODE.TrajectoryOperator.DegenerateLimit`, `D_A`
-  is Fredholm exactly when the limits `A±` are hyperbolic.
-* `TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_iff`: for a continuous family with
-  symmetric limits, `D_A` is Fredholm exactly when `A⁻` and `A⁺` are injective.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_of_hasLyapunovForm`: its index is
-  `dim ker D_A - dim ker D_{-A†}`.
+* {forward}`TauCeti.WeakDerivStep.exists_norm_sq_le_mul_norm_trajectoryOperator_sq_add_of_hasLyapunovForm`:
+  the estimate on $`W^{1,2}(\mathbb{R}, E)`.
+* {forward}`TauCeti.WeakDerivStep.isClosed_range_trajectoryOperator_of_hasLyapunovForm`: the range
+  of $`D_A` is closed.
+* {forward}`TauCeti.WeakDerivStep.finiteDimensional_coker_trajectoryOperator_of_hasLyapunovForm`:
+  the cokernel of $`D_A` is finite dimensional.
+* {forward}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`: $`D_A` is
+  Fredholm.
+* {forward}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_forall_eq_zero`: the same
+  conclusion when the limits $`A\pm` are hyperbolic, with no purely imaginary eigenvalue.
+* {forward}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_iff_forall_eq_zero`: combined with
+  the nonhyperbolic-limit results of
+  {module}`TauCeti.Analysis.ODE.TrajectoryOperator.DegenerateLimit`, $`D_A` is Fredholm exactly when
+  the limits $`A\pm` are hyperbolic.
+* {forward}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_iff`: for a continuous family with
+  symmetric limits, $`D_A` is Fredholm exactly when $`A^-` and $`A^+` are injective.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_of_hasLyapunovForm`: its index is
+  $`\dim \ker D_A - \dim \ker D_{-A^\dagger}`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, §3 (the operator `d/ds + A(s)` with hyperbolic limits).
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, Chapter 2 (the Fredholm property of linearized
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, §3 (the operator $`\frac{d}{ds} + A(s)` with hyperbolic limits).
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, Chapter 2 (the Fredholm property of linearized
   trajectory operators).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Appendix A.1
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Appendix A.1
   (estimates with a compact error and the Fredholm criterion).
 -/
 
@@ -96,10 +101,10 @@ namespace TauCeti.WeakDerivStep
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {A : ℝ → E →L[ℝ] E}
 
-/-- **The trajectory estimate for hyperbolic limits on Sobolev paths.** Let `A` be a continuous
-family of operators whose limits at `±∞` have Lyapunov forms. Then the trajectory operator
-satisfies `‖u‖² ≤ C ‖D_A u‖² + C ‖u‖²_{L²(-R, R)}` on `W^{1,2}(ℝ, E)`. The coefficient of the
-operator is any `L∞` class `AL` of `A`. -/
+/-- *The trajectory estimate for hyperbolic limits on Sobolev paths.* Let {lean}`A` be a continuous
+family of operators whose limits at $`\pm\infty` have Lyapunov forms. Then the trajectory operator
+satisfies $`\|u\|^2 \le C \|D_A u\|^2 + C \|u\|^2_{L^2(-R, R)}` on $`W^{1,2}(\mathbb{R}, E)`. The
+coefficient of the operator is any $`L^\infty` class {lean}`AL` of {lean}`A`. -/
 theorem exists_norm_sq_le_mul_norm_trajectoryOperator_sq_add_of_hasLyapunovForm
     (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
@@ -119,8 +124,9 @@ theorem exists_norm_sq_le_mul_norm_trajectoryOperator_sq_add_of_hasLyapunovForm
   rw [norm_sq_eq_norm_prev_sq_add_norm_weakFDeriv_sq]
   linarith
 
-/-- The trajectory estimate in the form of Peetre's lemma: `‖u‖ ≤ K ‖D_A u‖ + ‖K • ρ u‖`, where `ρ`
-is the restriction to a bounded interval. -/
+/-- The trajectory estimate in the form of Peetre's lemma:
+$`\|u\| \le K \|D_A u\| + \|K \cdot \rho u\|`, where $`\rho` is the restriction to a bounded
+interval. -/
 private theorem exists_norm_le_mul_norm_trajectoryOperator_add_of_hasLyapunovForm
     (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
@@ -146,9 +152,9 @@ private theorem exists_norm_le_mul_norm_trajectoryOperator_add_of_hasLyapunovFor
   rw [mul_pow, Real.sq_sqrt hC]
   nlinarith [mul_nonneg hC (mul_nonneg ha hb)]
 
-/-- **The range of the trajectory operator is closed for hyperbolic limits.** For a continuous
-family of operators whose limits at `±∞` have Lyapunov forms, the image of `u ↦ u' + A u` from
-`W^{1,2}(ℝ, E)` is a closed subspace of `L²(ℝ, E)`. -/
+/-- *The range of the trajectory operator is closed for hyperbolic limits.* For a continuous family
+of operators whose limits at $`\pm\infty` have Lyapunov forms, the image of $`u \mapsto u' + A u`
+from $`W^{1,2}(\mathbb{R}, E)` is a closed subspace of $`L^2(\mathbb{R}, E)`. -/
 theorem isClosed_range_trajectoryOperator_of_hasLyapunovForm
     (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
@@ -162,9 +168,9 @@ theorem isClosed_range_trajectoryOperator_of_hasLyapunovForm
   exact (trajectoryOperator (p := 2) AL).isClosed_range_of_compact_estimate
     (isCompactOperator_smul_restrictBaseL K R) hest
 
-/-- **The cokernel of the trajectory operator is finite dimensional for hyperbolic limits.** For a
-continuous family of operators whose limits at `±∞` have Lyapunov forms, the quotient of
-`L²(ℝ, E)` by the range of `u ↦ u' + A u` is finite dimensional. -/
+/-- *The cokernel of the trajectory operator is finite dimensional for hyperbolic limits.* For a
+continuous family of operators whose limits at $`\pm\infty` have Lyapunov forms, the quotient of
+$`L^2(\mathbb{R}, E)` by the range of $`u \mapsto u' + A u` is finite dimensional. -/
 theorem finiteDimensional_coker_trajectoryOperator_of_hasLyapunovForm
     (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
@@ -184,10 +190,10 @@ theorem finiteDimensional_coker_trajectoryOperator_of_hasLyapunovForm
   exact (trajectoryOperator (p := 2) AL).range.quotientEquivOrthogonal.toLinearEquiv.symm
     |>.finiteDimensional
 
-/-- **The trajectory operator with hyperbolic limits is Fredholm.** For a continuous family `A`
-of operators on a finite-dimensional real inner product space whose limits at `±∞` have Lyapunov
-forms, `u ↦ u' + A u` is a Fredholm operator from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)`. Neither symmetry
-nor differentiability of `A` is assumed. -/
+/-- *The trajectory operator with hyperbolic limits is Fredholm.* For a continuous family {lean}`A`
+of operators on a finite-dimensional real inner product space whose limits at $`\pm\infty` have
+Lyapunov forms, $`u \mapsto u' + A u` is a Fredholm operator from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)`. Neither symmetry nor differentiability of {lean}`A` is assumed. -/
 theorem isFredholm_trajectoryOperator_of_hasLyapunovForm
     (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
@@ -201,11 +207,12 @@ theorem isFredholm_trajectoryOperator_of_hasLyapunovForm
       hAL)
 
 open ContinuousLinearMap in
-/-- **The trajectory operator with hyperbolic limits is Fredholm**, hyperbolicity stated through
-eigenvalues. For a continuous family `A` of operators on a finite-dimensional real inner product
-space whose limits at `±∞` have no purely imaginary eigenvalue (no `ω` and `v, w`, not both zero,
-with `A± v = -ω • w` and `A± w = ω • v`), `u ↦ u' + A u` is a Fredholm operator from
-`W^{1,2}(ℝ, E)` to `L²(ℝ, E)`. -/
+/-- *The trajectory operator with hyperbolic limits is Fredholm*, hyperbolicity stated through
+eigenvalues. For a continuous family {lean}`A` of operators on a finite-dimensional real inner
+product space whose limits at $`\pm\infty` have no purely imaginary eigenvalue (no $`\omega` and
+$`v, w`, not both zero, with $`A\pm v = -\omega \cdot w` and $`A\pm w = \omega \cdot v`),
+$`u \mapsto u' + A u` is a Fredholm operator from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)`. -/
 theorem isFredholm_trajectoryOperator_of_forall_eq_zero
     (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : ∀ (ω : ℝ) (v w : E), Aminus v = -ω • w → Aminus w = ω • v → v = 0 ∧ w = 0)
@@ -219,12 +226,13 @@ theorem isFredholm_trajectoryOperator_of_forall_eq_zero
     (hasLyapunovForm_iff_forall_eq_zero_of_apply_eq_neg_smul_of_apply_eq_smul.mpr hplus) hbot htop
     AL hAL
 
-/-- **The trajectory operator is Fredholm exactly when its limits are hyperbolic.** Let `A` be a
-continuous family of operators on a finite-dimensional real inner product space with limits `A±`
-at `±∞`. Then `u ↦ u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is Fredholm if and only if
-neither limit has a purely imaginary eigenvalue: there are no `ω` and `v, w`, not both zero, with
-`A± v = -ω • w` and `A± w = ω • v`. Neither `A` nor its limits need to be symmetric. The
-coefficient of the operator is any `L∞` class `AL` of `A`. -/
+/-- *The trajectory operator is Fredholm exactly when its limits are hyperbolic.* Let {lean}`A` be a
+continuous family of operators on a finite-dimensional real inner product space with limits $`A\pm`
+at $`\pm\infty`. Then $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)`
+is Fredholm if and only if neither limit has a purely imaginary eigenvalue: there are no $`\omega`
+and $`v, w`, not both zero, with $`A\pm v = -\omega \cdot w` and $`A\pm w = \omega \cdot v`. Neither
+{lean}`A` nor its limits need to be symmetric. The coefficient of the operator is any $`L^\infty`
+class {lean}`AL` of {lean}`A`. -/
 theorem isFredholm_trajectoryOperator_iff_forall_eq_zero (hA : Continuous A)
     {Aminus Aplus : E →L[ℝ] E} (hbot : Tendsto A atBot (𝓝 Aminus))
     (htop : Tendsto A atTop (𝓝 Aplus))
@@ -241,11 +249,12 @@ theorem isFredholm_trajectoryOperator_iff_forall_eq_zero (hA : Continuous A)
         hF⟩,
     fun ⟨hm, hp⟩ ↦ isFredholm_trajectoryOperator_of_forall_eq_zero hA hm hp hbot htop AL hAL⟩
 
-/-- **The trajectory operator is Fredholm exactly when its limits are invertible.** Let `A` be a
+/-- *The trajectory operator is Fredholm exactly when its limits are invertible.* Let {lean}`A` be a
 continuous family of operators on a finite-dimensional real inner product space with symmetric
-limits `A±` at `±∞`. Then `u ↦ u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is Fredholm if and
-only if `A⁻` and `A⁺` are injective. Only the limits need to be symmetric. The coefficient of the
-operator is any `L∞` class `AL` of `A`. -/
+limits $`A\pm` at $`\pm\infty`. Then $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` is Fredholm if and only if $`A^-` and $`A^+` are injective. Only the limits
+need to be symmetric. The coefficient of the operator is any $`L^\infty` class {lean}`AL` of
+{lean}`A`. -/
 theorem isFredholm_trajectoryOperator_iff (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric) (hplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
@@ -271,11 +280,12 @@ theorem isFredholm_trajectoryOperator_iff (hA : Continuous A) {Aminus Aplus : E 
   exact isFredholm_trajectoryOperator_of_hasLyapunovForm hA (hlyap hminus hm) (hlyap hplus hp) hbot
     htop AL hAL
 
-/-- **The index of the trajectory operator with hyperbolic limits.** Under the hypotheses of
-`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`, the index of
-`D_A u = u' + A u` is `dim ker D_A - dim ker D_{-A†}`, where `BL` is an `L∞` class of the pointwise
-adjoint `A†`: the cokernel of `D_A` is the kernel of the formal adjoint `-d/ds + A†`. Such a class
-exists by `TauCeti.WeakDerivStep.exists_ae_eq_adjoint`; for a symmetric family, `AL` itself is
+/-- *The index of the trajectory operator with hyperbolic limits.* Under the hypotheses of
+{name}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`, the index of
+$`D_A u = u' + A u` is $`\dim \ker D_A - \dim \ker D_{-A^\dagger}`, where {lean}`BL` is an
+$`L^\infty` class of the pointwise adjoint $`A^\dagger`: the cokernel of $`D_A` is the kernel of the
+formal adjoint $`-\frac{d}{ds} + A^\dagger`. Such a class exists by
+{name}`TauCeti.WeakDerivStep.exists_ae_eq_adjoint`; for a symmetric family, {lean}`AL` itself is
 one. -/
 theorem index_trajectoryOperator_of_hasLyapunovForm
     (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}

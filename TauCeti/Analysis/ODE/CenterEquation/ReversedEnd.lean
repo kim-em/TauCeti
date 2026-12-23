@@ -10,42 +10,48 @@ public import TauCeti.Analysis.Distribution.TestFunction.Transport.Lp
 public import TauCeti.Analysis.ODE.CenterEquation.WeightedSpace
 public import Mathlib.MeasureTheory.Measure.Haar.Unique
 public import TauCeti.MeasureTheory.Function.Lp.PointReflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weighted spaces in the reversed coordinate and at a degenerate end at `-∞`
+# The weighted spaces in the reversed coordinate and at a degenerate end at $`-\infty`
 
-The spaces `W_u` and `L_u` of `TauCeti.Analysis.ODE.CenterEquation.WeightedSpace` are the
+The spaces $`W_u` and $`L_u` of {module}`TauCeti.Analysis.ODE.CenterEquation.WeightedSpace` are the
 completions of the test functions on the line in norms built from weight data
-`TauCeti.DegenerateEndWeight`: a weight `σ` and a family of operators `P`. The tail weight data
-`TauCeti.DegenerateEndWeight.ofVelocity` of a trajectory treats a degenerate end at `+∞`, with a
-nondegenerate end at `-∞`. This file reverses the coordinate, to treat a degenerate end at `-∞`;
-two degenerate ends are treated in `TauCeti.Analysis.ODE.CenterEquation.BothEnds`.
+{name}`TauCeti.DegenerateEndWeight`: a weight $`\sigma` and a family of operators $`P`. The tail
+weight data {name}`TauCeti.DegenerateEndWeight.ofVelocity` of a trajectory treats a degenerate end
+at $`+\infty`, with a nondegenerate end at $`-\infty`. This file reverses the coordinate, to treat a
+degenerate end at $`-\infty`; two degenerate ends are treated in
+{module -checked}`TauCeti.Analysis.ODE.CenterEquation.BothEnds`.
 
-* **The reversed coordinate.** The reflected weight data `s ↦ (σ(-s), P(-s))`
-  (`TauCeti.DegenerateEndWeight.reflect`) exchanges the two ends. The reflection `ξ ↦ ξ(-·)` of
-  test functions extends to linear isometric equivalences from `W_u` and `L_u` onto the spaces of
-  the reflected weight data (`TauCeti.DegenerateEndWeight.reflectWeightedSobolev`,
-  `TauCeti.DegenerateEndWeight.reflectWeightedLp`). When the weight data varies slowly, they
-  conjugate the derivative `∂_s : W_u → L_u` to minus the derivative of the reflected weight
-  data (`TauCeti.DegenerateEndWeight.derivCLM_reflectWeightedSobolev`). Reflecting twice gives
-  back the weight data (`TauCeti.DegenerateEndWeight.reflect_reflect`), and the inverse
-  isometries are again the reflection on test functions
-  (`TauCeti.DegenerateEndWeight.reflectWeightedSobolev_symm_toWeightedSobolev`,
-  `TauCeti.DegenerateEndWeight.reflectWeightedLp_symm_toWeightedLp`). So statements about `∂_s`
-  at a degenerate end at `+∞` transfer to one at `-∞`, and back.
-* **A degenerate end at `-∞`.** The weight data
-  `TauCeti.DegenerateEndWeight.ofVelocityAtBot` is the reflection of the tail weight data of the
-  reversed velocity `s ↦ v (-s)` (`TauCeti.DegenerateEndWeight.reflect_ofVelocityAtBot`), so the
-  reflections carry its spaces onto those of `TauCeti.DegenerateEndWeight.ofVelocity`. Its weight
-  is `‖v‖⁻¹` near `-∞` and a constant near `+∞`. Under
-  the fold estimates `s⁻² = O(‖v s‖)`, `v' = O(|s|⁻³)` at `-∞` and `v' = O(v)` at `+∞`, the
-  derivative of test functions is bounded from `W_u` to `L_u`
-  (`TauCeti.DegenerateEndWeight.exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityAtBot`).
+* *The reversed coordinate.* The reflected weight data $`s \mapsto (\sigma(-s), P(-s))`
+  ({forward}`TauCeti.DegenerateEndWeight.reflect`) exchanges the two ends. The reflection
+  $`\xi \mapsto \xi(-\cdot)` of test functions extends to linear isometric equivalences from $`W_u`
+  and $`L_u` onto the spaces of the reflected weight data
+  ({forward}`TauCeti.DegenerateEndWeight.reflectWeightedSobolev`,
+  {forward}`TauCeti.DegenerateEndWeight.reflectWeightedLp`). When the weight data varies slowly,
+  they conjugate the derivative $`\partial_s : W_u \to L_u` to minus the derivative of the reflected
+  weight data ({forward}`TauCeti.DegenerateEndWeight.derivCLM_reflectWeightedSobolev`). Reflecting
+  twice gives back the weight data ({forward}`TauCeti.DegenerateEndWeight.reflect_reflect`), and the
+  inverse isometries are again the reflection on test functions
+  ({forward}`TauCeti.DegenerateEndWeight.reflectWeightedSobolev_symm_toWeightedSobolev`,
+  {forward}`TauCeti.DegenerateEndWeight.reflectWeightedLp_symm_toWeightedLp`). So statements about
+  $`\partial_s` at a degenerate end at $`+\infty` transfer to one at $`-\infty`, and back.
+* *A degenerate end at $`-\infty`.* The weight data
+  {forward}`TauCeti.DegenerateEndWeight.ofVelocityAtBot` is the reflection of the tail weight data
+  of the reversed velocity $`s \mapsto v (-s)`
+  ({forward}`TauCeti.DegenerateEndWeight.reflect_ofVelocityAtBot`), so the reflections carry its
+  spaces onto those of {name}`TauCeti.DegenerateEndWeight.ofVelocity`. Its weight is $`\|v\|^{-1}`
+  near $`-\infty` and a constant near $`+\infty`. Under the fold estimates $`s^{-2} = O(\|v s\|)`,
+  $`v' = O(|s|^{-3})` at $`-\infty` and $`v' = O(v)` at $`+\infty`, the derivative of test functions
+  is bounded from $`W_u` to $`L_u`
+  ({forward}`TauCeti.DegenerateEndWeight.exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityAtBot`).
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
-  I*, arXiv:math/0111313, §§5–6, and *II*, arXiv:math/0505013 (degenerate ends at birth–death
+  I*, arXiv:math/0111313, §§5–6, and _II_, arXiv:math/0505013 (degenerate ends at birth–death
   points).
 -/
 
@@ -80,8 +86,8 @@ private theorem ambientToLp_reflect (ξ : 𝓓ℝ) : toLpℝ q (𝓡 ξ) = Measu
 
 variable (w : DegenerateEndWeight E)
 
-/-- **The reflected weight data** `s ↦ (σ(-s), P(-s))`. It describes the weighted spaces in the
-reversed coordinate `s ↦ -s`, which exchanges the two ends of the line. -/
+/-- *The reflected weight data* $`s \mapsto (\sigma(-s), P(-s))`. It describes the weighted spaces
+in the reversed coordinate $`s \mapsto -s`, which exchanges the two ends of the line. -/
 def reflect : DegenerateEndWeight E where
   weight s := w.weight (-s)
   proj s := w.proj (-s)
@@ -89,12 +95,12 @@ def reflect : DegenerateEndWeight E where
   contDiff_sqrt_weight := w.contDiff_sqrt_weight.comp contDiff_neg
   contDiff_proj := w.contDiff_proj.comp contDiff_neg
 
-/-- The reflected weight is `s ↦ σ(-s)`. -/
+/-- The reflected weight is $`s \mapsto \sigma(-s)`. -/
 @[simp]
 theorem reflect_weight (s : ℝ) : w.reflect.weight s = w.weight (-s) :=
   (rfl)
 
-/-- The reflected operators are `s ↦ P(-s)`. -/
+/-- The reflected operators are $`s \mapsto P(-s)`. -/
 @[simp]
 theorem reflect_proj (s : ℝ) : w.reflect.proj s = w.proj (-s) :=
   (rfl)
@@ -127,9 +133,9 @@ theorem reflect_projApply (ξ : 𝓓ℝ) : w.reflect.projApply (𝓡 ξ) = 𝓡 
   ext s
   simp
 
-/-- The reflection of the `ℓ¹` sum of three copies of `L^q(ℝ, E)` that carries the embedding of
-`W_u` to that of the reflected weight data: the reflection on the first component, minus the
-reflection on the two derivative components. -/
+/-- The reflection of the $`\mathcal{l}^1` sum of three copies of $`L^q(\mathbb{R}, E)` that carries
+the embedding of $`W_u` to that of the reflected weight data: the reflection on the first component,
+minus the reflection on the two derivative components. -/
 private def reflectSobolevAmbient :
     PiLp 1 (fun _ : Fin 3 ↦ Lp E q (volume : Measure ℝ)) ≃ₗᵢ[ℝ]
       PiLp 1 (fun _ : Fin 3 ↦ Lp E q (volume : Measure ℝ)) :=
@@ -137,7 +143,8 @@ private def reflectSobolevAmbient :
     ![Measure.negLp volume q, (Measure.negLp volume q).trans (LinearIsometryEquiv.neg ℝ),
       (Measure.negLp volume q).trans (LinearIsometryEquiv.neg ℝ)]
 
-/-- The reflection of the `ℓ¹` sum of two copies of `L^q(ℝ, E)`, componentwise. -/
+/-- The reflection of the $`\mathcal{l}^1` sum of two copies of $`L^q(\mathbb{R}, E)`,
+componentwise. -/
 private def reflectLpAmbient :
     PiLp 1 (fun _ : Fin 2 ↦ Lp E q (volume : Measure ℝ)) ≃ₗᵢ[ℝ]
       PiLp 1 (fun _ : Fin 2 ↦ Lp E q (volume : Measure ℝ)) :=
@@ -163,9 +170,9 @@ private theorem reflect_reflect_apply (ξ : 𝓓ℝ) : 𝓡 (𝓡 ξ) = ξ :=
 private theorem surjective_reflect : Function.Surjective (𝓡 : 𝓓ℝ → 𝓓ℝ) :=
   fun ξ ↦ ⟨𝓡 ξ, reflect_reflect_apply ξ⟩
 
-/-- A linear isometric equivalence that carries the embedded test functions `f ξ` to the
-embedded reflected test functions `g (R ξ)` carries the closure of the range of `f` onto that
-of `g`. -/
+/-- A linear isometric equivalence that carries the embedded test functions $`f \xi` to the embedded
+reflected test functions $`g(R(\xi))` carries the closure of the range of {lean}`f` onto that of
+{lean}`g`. -/
 private theorem image_closure_range {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
     (Φ : X ≃ₗᵢ[ℝ] X) (f g : 𝓓ℝ →L[ℝ] X) (h : ∀ ξ, Φ (f ξ) = g (𝓡 ξ)) :
     Φ '' closure (Set.range f) = closure (Set.range g) := by
@@ -196,16 +203,16 @@ private theorem map_weightedLp :
   rw [h, h]
   exact image_closure_range _ _ _ (w.reflectLpAmbient_weightedLpEmbedding q)
 
-/-- **The reflection `W_u ≅ W_u'`** of the weighted space `W_u` of `w` onto that of the reflected
-weight data `w.reflect`, the continuous extension of `ξ ↦ ξ(-·)` on test functions
-(`TauCeti.DegenerateEndWeight.reflectWeightedSobolev_toWeightedSobolev`). -/
+/-- *The reflection $`W_u \cong W_u'`* of the weighted space $`W_u` of {lean}`w` onto that of the
+reflected weight data {lean}`w.reflect`, the continuous extension of $`\xi \mapsto \xi(-\cdot)` on
+test functions ({forward}`TauCeti.DegenerateEndWeight.reflectWeightedSobolev_toWeightedSobolev`). -/
 def reflectWeightedSobolev : w.weightedSobolev q ≃ₗᵢ[ℝ] w.reflect.weightedSobolev q :=
   ((reflectSobolevAmbient q).submoduleMap (w.weightedSobolev q)).trans
     (LinearIsometryEquiv.ofEq _ _ (w.map_weightedSobolev q))
 
-/-- **The reflection `L_u ≅ L_u'`** of the weighted space `L_u` of `w` onto that of the reflected
-weight data `w.reflect`, the continuous extension of `η ↦ η(-·)` on test functions
-(`TauCeti.DegenerateEndWeight.reflectWeightedLp_toWeightedLp`). -/
+/-- *The reflection $`L_u \cong L_u'`* of the weighted space $`L_u` of {lean}`w` onto that of the
+reflected weight data {lean}`w.reflect`, the continuous extension of $`\eta \mapsto \eta(-\cdot)` on
+test functions ({forward}`TauCeti.DegenerateEndWeight.reflectWeightedLp_toWeightedLp`). -/
 def reflectWeightedLp : w.weightedLp q ≃ₗᵢ[ℝ] w.reflect.weightedLp q :=
   ((reflectLpAmbient q).submoduleMap (w.weightedLp q)).trans
     (LinearIsometryEquiv.ofEq _ _ (w.map_weightedLp q))
@@ -220,7 +227,7 @@ private theorem coe_reflectWeightedLp (x : w.weightedLp q) :
       reflectLpAmbient q (x : PiLp 1 (fun _ : Fin 2 ↦ Lp E q (volume : Measure ℝ))) :=
   (rfl)
 
-/-- On a test function, the reflection of `W_u` is the reflection `ξ ↦ ξ(-·)`. -/
+/-- On a test function, the reflection of $`W_u` is the reflection $`\xi \mapsto \xi(-\cdot)`. -/
 @[simp]
 theorem reflectWeightedSobolev_toWeightedSobolev (ξ : 𝓓ℝ) :
     w.reflectWeightedSobolev q (w.toWeightedSobolev q ξ) = w.reflect.toWeightedSobolev q (𝓡 ξ) :=
@@ -228,7 +235,7 @@ theorem reflectWeightedSobolev_toWeightedSobolev (ξ : 𝓓ℝ) :
     rw [coe_reflectWeightedSobolev, coe_toWeightedSobolev, coe_toWeightedSobolev,
       w.reflectSobolevAmbient_weightedSobolevEmbedding q ξ])
 
-/-- On a test function, the reflection of `L_u` is the reflection `η ↦ η(-·)`. -/
+/-- On a test function, the reflection of $`L_u` is the reflection $`\eta \mapsto \eta(-\cdot)`. -/
 @[simp]
 theorem reflectWeightedLp_toWeightedLp (η : 𝓓ℝ) :
     w.reflectWeightedLp q (w.toWeightedLp q η) = w.reflect.toWeightedLp q (𝓡 η) :=
@@ -236,7 +243,8 @@ theorem reflectWeightedLp_toWeightedLp (η : 𝓓ℝ) :
     rw [coe_reflectWeightedLp, coe_toWeightedLp, coe_toWeightedLp,
       w.reflectLpAmbient_weightedLpEmbedding q η])
 
-/-- The inverse of the reflection of `W_u` is the reflection `ξ ↦ ξ(-·)` on test functions. -/
+/-- The inverse of the reflection of $`W_u` is the reflection $`\xi \mapsto \xi(-\cdot)` on test
+functions. -/
 @[simp]
 theorem reflectWeightedSobolev_symm_toWeightedSobolev (ξ : 𝓓ℝ) :
     (w.reflectWeightedSobolev q).symm (w.reflect.toWeightedSobolev q ξ) =
@@ -244,22 +252,25 @@ theorem reflectWeightedSobolev_symm_toWeightedSobolev (ξ : 𝓓ℝ) :
   rw [LinearIsometryEquiv.symm_apply_eq, reflectWeightedSobolev_toWeightedSobolev,
     reflect_reflect_apply]
 
-/-- The inverse of the reflection of `L_u` is the reflection `η ↦ η(-·)` on test functions. -/
+/-- The inverse of the reflection of $`L_u` is the reflection $`\eta \mapsto \eta(-\cdot)` on test
+functions. -/
 @[simp]
 theorem reflectWeightedLp_symm_toWeightedLp (η : 𝓓ℝ) :
     (w.reflectWeightedLp q).symm (w.reflect.toWeightedLp q η) = w.toWeightedLp q (𝓡 η) := by
   rw [LinearIsometryEquiv.symm_apply_eq, reflectWeightedLp_toWeightedLp, reflect_reflect_apply]
 
-/-- If the square root of the weight of `w` varies slowly with constant `K`, so does that of the
-reflected weight data: `|(√σ)'| ≤ K √σ` is preserved by `s ↦ -s`. -/
+/-- If the square root of the weight of {lean}`w` varies slowly with constant {lean}`K`, so does
+that of the reflected weight data: $`|(\sqrt{\sigma})'| \le K \sqrt{\sigma}` is preserved by
+$`s \mapsto -s`. -/
 theorem abs_deriv_sqrt_reflect_weight_le {K : ℝ}
     (hρ : ∀ s, |deriv (fun s ↦ √(w.weight s)) s| ≤ K * √(w.weight s)) (s : ℝ) :
     |deriv (fun s ↦ √(w.reflect.weight s)) s| ≤ K * √(w.reflect.weight s) := by
   simpa only [reflect_weight, deriv_comp_neg (f := fun s : ℝ ↦ √(w.weight s)), abs_neg]
     using hρ (-s)
 
-/-- If the operators of `w` vary slowly relative to its weight with constant `K`, so do those of
-the reflected weight data: `σ ‖P'‖ ≤ K √σ` is preserved by `s ↦ -s`. -/
+/-- If the operators of {lean}`w` vary slowly relative to its weight with constant {lean}`K`, so do
+those of the reflected weight data: $`\sigma \|P'\| \le K \sqrt{\sigma}` is preserved by
+$`s \mapsto -s`. -/
 theorem reflect_weight_mul_norm_deriv_proj_le {K : ℝ}
     (hP : ∀ s, w.weight s * ‖deriv w.proj s‖ ≤ K * √(w.weight s)) (s : ℝ) :
     w.reflect.weight s * ‖deriv w.reflect.proj s‖ ≤ K * √(w.reflect.weight s) := by
@@ -270,10 +281,10 @@ theorem reflect_weight_mul_norm_deriv_proj_le {K : ℝ}
 
 variable [CompleteSpace E]
 
-/-- **The derivative in the reversed coordinate.** If the weight data `w` varies slowly, the
-reflections of `W_u` and `L_u` conjugate the derivative `∂_s : W_u → L_u` of `w` to minus that of
-the reflected weight data: `∂_s (R ξ) = -R (∂_s ξ)`. So a statement about `∂_s` at a degenerate end
-at `+∞` transfers to one at `-∞`. -/
+/-- *The derivative in the reversed coordinate.* If the weight data {lean}`w` varies slowly, the
+reflections of $`W_u` and $`L_u` conjugate the derivative $`\partial_s : W_u \to L_u` of {lean}`w`
+to minus that of the reflected weight data: $`\partial_s (R(\xi)) = -R(\partial_s \xi)`. So a
+statement about $`\partial_s` at a degenerate end at $`+\infty` transfers to one at $`-\infty`. -/
 theorem derivCLM_reflectWeightedSobolev {K : ℝ}
     (hρ : ∀ s, |deriv (fun s ↦ √(w.weight s)) s| ≤ K * √(w.weight s))
     (hP : ∀ s, w.weight s * ‖deriv w.proj s‖ ≤ K * √(w.weight s)) (x : w.weightedSobolev q) :
@@ -292,52 +303,53 @@ theorem derivCLM_reflectWeightedSobolev {K : ℝ}
 
 end DegenerateEndWeight
 
-/-! ### The weight data of a degenerate end at `-∞` -/
+/-! ### The weight data of a degenerate end at $`-\infty` -/
 
 namespace DegenerateEndWeight
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : ℝ → E} {c a : ℝ}
 
-/-- **The weight data of a degenerate end at `-∞`**, in the reversed coordinate: the reflection of
-the tail weight data `TauCeti.DegenerateEndWeight.ofVelocity` of the reversed velocity
-`s ↦ v (-s)`. Its weight is `‖v s‖⁻¹` on `(-∞, -a - 1]` and the constant `c > 0` on `[-a, ∞)`,
-and its operators are the longitudinal projections onto the lines `ℝ ∙ v s`. -/
+/-- *The weight data of a degenerate end at $`-\infty`*, in the reversed coordinate: the reflection
+of the tail weight data {name}`TauCeti.DegenerateEndWeight.ofVelocity` of the reversed velocity
+$`s \mapsto v (-s)`. Its weight is $`\|v(s)\|^{-1}` on $`(-\infty, -a - 1]` and the constant
+$`c > 0` on $`[-a, \infty)`, and its operators are the longitudinal projections onto the lines
+$`\mathbb{R} \cdot v s`. -/
 def ofVelocityAtBot (v : ℝ → E) (c a : ℝ) (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v s ≠ 0)
     (hc : 0 < c) : DegenerateEndWeight E :=
   (ofVelocity (fun s ↦ v (-s)) c a (hv.comp contDiff_neg) (fun s ↦ hne (-s)) hc).reflect
 
-/-- The weight data of a degenerate end at `-∞` is the reflection of the tail weight data of the
-reversed velocity. -/
+/-- The weight data of a degenerate end at $`-\infty` is the reflection of the tail weight data of
+the reversed velocity. -/
 theorem ofVelocityAtBot_def (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v s ≠ 0) (hc : 0 < c) :
     ofVelocityAtBot v c a hv hne hc =
       (ofVelocity (fun s ↦ v (-s)) c a (hv.comp contDiff_neg) (fun s ↦ hne (-s)) hc).reflect :=
   (rfl)
 
-/-- Reflecting the weight data of a degenerate end at `-∞` gives the tail weight data of the
-reversed velocity, so the reflections `TauCeti.DegenerateEndWeight.reflectWeightedSobolev` and
-`TauCeti.DegenerateEndWeight.reflectWeightedLp` carry its spaces onto those of
-`TauCeti.DegenerateEndWeight.ofVelocity`. -/
+/-- Reflecting the weight data of a degenerate end at $`-\infty` gives the tail weight data of the
+reversed velocity, so the reflections {name}`TauCeti.DegenerateEndWeight.reflectWeightedSobolev` and
+{name}`TauCeti.DegenerateEndWeight.reflectWeightedLp` carry its spaces onto those of
+{name}`TauCeti.DegenerateEndWeight.ofVelocity`. -/
 @[simp]
 theorem reflect_ofVelocityAtBot (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v s ≠ 0) (hc : 0 < c) :
     (ofVelocityAtBot v c a hv hne hc).reflect =
       ofVelocity (fun s ↦ v (-s)) c a (hv.comp contDiff_neg) (fun s ↦ hne (-s)) hc := by
   rw [ofVelocityAtBot_def, reflect_reflect]
 
-/-- The weight of a degenerate end at `-∞` is the reflected tail weight of the reversed
+/-- The weight of a degenerate end at $`-\infty` is the reflected tail weight of the reversed
 velocity. -/
 @[simp]
 theorem ofVelocityAtBot_weight (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v s ≠ 0) (hc : 0 < c) (s : ℝ) :
     (ofVelocityAtBot v c a hv hne hc).weight s = tailWeight (fun s ↦ v (-s)) c a (-s) := by
   rw [ofVelocityAtBot, reflect_weight, ofVelocity_weight]
 
-/-- The operators of a degenerate end at `-∞` are the longitudinal projections. -/
+/-- The operators of a degenerate end at $`-\infty` are the longitudinal projections. -/
 @[simp]
 theorem ofVelocityAtBot_proj (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v s ≠ 0) (hc : 0 < c) (s : ℝ) :
     (ofVelocityAtBot v c a hv hne hc).proj s = (ℝ ∙ v s).starProjection := by
   simp [ofVelocityAtBot]
 
-/-- Under the fold estimates at `-∞` and `v' = O(v)` at `+∞`, the weight data of a degenerate end
-at `-∞` varies slowly, uniformly on the line. -/
+/-- Under the fold estimates at $`-\infty` and $`v' = O(v)` at $`+\infty`, the weight data of a
+degenerate end at $`-\infty` varies slowly, uniformly on the line. -/
 theorem exists_bound_ofVelocityAtBot (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v s ≠ 0)
     (hc : 0 < c)
     (hfold : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atBot] fun s ↦ ‖v s‖)
@@ -358,11 +370,11 @@ theorem exists_bound_ofVelocityAtBot (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v s
 
 variable (q : ℝ≥0∞) [Fact (1 ≤ q)]
 
-/-- **The derivative is bounded from `W_u` to `L_u` along a degenerate end at `-∞`.** Let the
-velocity `v = u_s` of a trajectory be smooth and never vanish, satisfy the fold estimates
-`s⁻² = O(‖v s‖)` and `v' = O(|s|⁻³)` at `-∞`, and `v' = O(v)` at `+∞`, as at a nondegenerate end.
-Then for the weight data `TauCeti.DegenerateEndWeight.ofVelocityAtBot`,
-`‖ξ'‖_{L_u} ≤ C ‖ξ‖_{W_u}` for every test function `ξ`. -/
+/-- *The derivative is bounded from $`W_u` to $`L_u` along a degenerate end at $`-\infty`.* Let the
+velocity $`v = u_s` of a trajectory be smooth and never vanish, satisfy the fold estimates
+$`s^{-2} = O(\|v s\|)` and $`v' = O(|s|^{-3})` at $`-\infty`, and $`v' = O(v)` at $`+\infty`, as at
+a nondegenerate end. Then for the weight data {name}`TauCeti.DegenerateEndWeight.ofVelocityAtBot`,
+$`\|\xi'\|_{L_u} \le C \|\xi\|_{W_u}` for every test function $`\xi`. -/
 theorem exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityAtBot (hv : ContDiff ℝ ∞ v)
     (hne : ∀ s, v s ≠ 0) (hc : 0 < c)
     (hfold : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atBot] fun s ↦ ‖v s‖)
@@ -373,10 +385,10 @@ theorem exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityAtBot (hv : Con
   exact ⟨1 + 2 * K,
     (ofVelocityAtBot v c a hv hne hc).norm_weightedLpEmbedding_lineDerivOp_le q hρ hP⟩
 
-/-- **The derivative `∂_s : W_u → L_u` on test functions along a degenerate end at `-∞`.** Under
-the hypotheses of
-`TauCeti.DegenerateEndWeight.exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityAtBot`,
-the continuous extension `TauCeti.DegenerateEndWeight.derivCLM` is the derivative on test
+/-- *The derivative $`\partial_s : W_u \to L_u` on test functions along a degenerate end at
+$`-\infty`.* Under the hypotheses of
+{name}`TauCeti.DegenerateEndWeight.exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityAtBot`,
+the continuous extension {name}`TauCeti.DegenerateEndWeight.derivCLM` is the derivative on test
 functions. -/
 theorem derivCLM_toWeightedSobolev_ofVelocityAtBot [CompleteSpace E] (hv : ContDiff ℝ ∞ v)
     (hne : ∀ s, v s ≠ 0) (hc : 0 < c)

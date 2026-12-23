@@ -13,6 +13,8 @@ public import TauCeti.Topology.Algebra.IsOpenUnits
 import Mathlib.Analysis.Normed.Module.Convex
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Units of normed rings
 
@@ -49,7 +51,9 @@ If also `‖g - 1‖ < 1 / 16`, then `Units.norm_commutator_sub_one_le_half` bou
 side by `‖h - 1‖ / 2`. This contraction gives small centralizing elements in discrete
 linear groups.
 
-The perturbation factorization is adapted from [Axiom Math's `AreaLaw2D`](https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/Analysis/Normed/Ring/NeumannInverse.lean#L45-L86), credited there to the TNLean contributors and LionSR/QICLean.
+The perturbation factorization is adapted from [Axiom Math's
+`AreaLaw2D`](https://github.com/AxiomMath/AreaLaw2D/blob/7768136b2e90d736e5de25a6d857b2ea4fdea7b2/AreaLawForMathlib/Analysis/Normed/Ring/NeumannInverse.lean#L45-L86),
+credited there to the TNLean contributors and LionSR/QICLean.
 
 When the ring is moreover a real normed space, its unit group is an open subset of a normed space,
 hence locally path connected (`Units.instLocallyPathConnectedSpace`), so the path component of `1`
@@ -57,7 +61,7 @@ is the identity component `Subgroup.connectedComponentOfOne Rˣ`. Every `g` with
 unit and the segment from `1` to `g` stays in that ball, so these units form a connected
 neighbourhood of `1` (`TauCeti.isConnected_setOf_norm_sub_one_lt`), which therefore generates the
 identity component (`TauCeti.closure_setOf_norm_sub_one_lt_eq_connectedComponentOfOne`); see
-G. Horváth and T. Kania, *Twisting exponential spectra*, Lemma 2.1.
+G. Horváth and T. Kania, _Twisting exponential spectra_, Lemma 2.1.
 -/
 
 public section
@@ -73,17 +77,18 @@ continuous inversion. -/
 instance (priority := 100) instIsOpenUnits : IsOpenUnits R where
   isOpenEmbedding_unitsVal := Units.isOpenEmbedding_val
 
-/-- The Neumann-series bound for the inverse of `1 - x` when `‖x‖ < 1`. The identity need not have
-norm one; when it does, the bound reads `‖(1 - x)⁻¹‖ ≤ (1 - ‖x‖)⁻¹`. -/
+/-- The Neumann-series bound for the inverse of $`1 - x` when $`\|x\| < 1`. The identity need not
+have norm one; when it does, the bound reads $`\|(1 - x)^{-1}\| \le (1 - \|x\|)^{-1}`. -/
 theorem norm_inverse_one_sub_le {x : R} (hx : ‖x‖ < 1) :
     ‖Ring.inverse (1 - x)‖ ≤ ‖(1 : R)‖ - 1 + (1 - ‖x‖)⁻¹ := by
   rw [inverse_one_sub x hx]
   exact tsum_geometric_le_of_norm_lt_one x hx
 
 omit [HasSummableGeomSeries R] in
-/-- In a normed ring, perturbing a unit `u` by `t` with `‖u⁻¹‖ * ‖t‖ < 1` gives an element whose
-inverse has norm at most `‖u⁻¹‖ / (1 - ‖u⁻¹‖ * ‖t‖)`. No completeness or summability hypothesis is
-assumed: `u + t` need not be a unit, in which case `Ring.inverse (u + t) = 0`. -/
+/-- In a normed ring, perturbing a unit {lean}`u` by {lean}`t` with $`\|u^{-1}\| \cdot \|t\| < 1`
+gives an element whose inverse has norm at most $`\|u^{-1}\| / (1 - \|u^{-1}\| \cdot \|t\|)`. No
+completeness or summability hypothesis is assumed: $`u + t` need not be a unit, in which case
+{lean}`Ring.inverse (u + t) = 0`. -/
 theorem norm_inverse_add_le (u : Rˣ) {t : R}
     (ht : ‖(↑u⁻¹ : R)‖ * ‖t‖ < 1) :
     ‖Ring.inverse (↑u + t)‖ ≤ ‖(↑u⁻¹ : R)‖ / (1 - ‖(↑u⁻¹ : R)‖ * ‖t‖) := by
@@ -111,7 +116,7 @@ section
 
 variable {R : Type*} [SeminormedRing R]
 
-/-- A left inverse of `1 + E` differs from `1` by at most `‖E‖ / (1 - ‖E‖)`. -/
+/-- A left inverse of $`1 + E` differs from $`1` by at most $`\|E\| / (1 - \|E\|)`. -/
 theorem norm_sub_one_le_div_of_mul_one_add_eq_one
     {X E : R} (h : X * (1 + E) = 1) (hE : ‖E‖ < 1) :
     ‖X - 1‖ ≤ ‖E‖ / (1 - ‖E‖) := by
@@ -139,14 +144,14 @@ theorem norm_inverse_add_mul_sub_one_le (u : Rˣ) {D : R}
   rw [mul_assoc, hfactor]
   exact Ring.inverse_mul_cancel _ huD
 
-/-- If a unit `u` in a seminormed ring satisfies `‖(u : R) - 1‖ < 1`, then
-`‖(↑u⁻¹ : R) - 1‖ ≤ ‖(u : R) - 1‖ / (1 - ‖(u : R) - 1‖)`. -/
+/-- If a unit {lean}`u` in a seminormed ring satisfies $`\|(u : R) - 1\| < 1`, then
+{lean}`‖(↑u⁻¹ : R) - 1‖ ≤ ‖(u : R) - 1‖ / (1 - ‖(u : R) - 1‖)`. -/
 theorem norm_units_inv_sub_one_le (u : Rˣ) (hu : ‖(u : R) - 1‖ < 1) :
     ‖(↑u⁻¹ : R) - 1‖ ≤ ‖(u : R) - 1‖ / (1 - ‖(u : R) - 1‖) :=
   norm_sub_one_le_div_of_mul_one_add_eq_one (by rw [add_sub_cancel, Units.inv_mul]) hu
 
-/-- If a unit `u` in a seminormed ring satisfies `‖(u : R) - 1‖ < 2⁻¹`, then
-`‖(↑u⁻¹ : R) - 1‖ < 1`. -/
+/-- If a unit {lean}`u` in a seminormed ring satisfies $`\|(u : R) - 1\| < 2^{-1}`, then
+{lean}`‖(↑u⁻¹ : R) - 1‖ < 1`. -/
 theorem norm_units_inv_sub_one_lt_one (u : Rˣ) (hu : ‖(u : R) - 1‖ < 2⁻¹) :
     ‖(↑u⁻¹ : R) - 1‖ < 1 := by
   refine (norm_units_inv_sub_one_le u (hu.trans (by norm_num))).trans_lt ?_
@@ -154,7 +159,7 @@ theorem norm_units_inv_sub_one_lt_one (u : Rˣ) (hu : ‖(u : R) - 1‖ < 2⁻¹
   linarith
 
 /-- Multiplication on the right by the inverse of a unit within distance
-`1 / 2` of `1` at most doubles the norm, even when `‖1‖ ≠ 1`. -/
+$`1 / 2` of $`1` at most doubles the norm, even when $`\|1\| \ne 1`. -/
 theorem _root_.Units.norm_mul_inv_le_two_mul (u : Rˣ) (hu : ‖(u : R) - 1‖ < 2⁻¹) (x : R) :
     ‖x * (↑u⁻¹ : R)‖ ≤ 2 * ‖x‖ := by
   have h := norm_units_inv_sub_one_lt_one u hu
@@ -177,8 +182,8 @@ theorem isUnit_add_of_norm_inv_mul_lt_one
     simpa only [sub_neg_eq_add] using IsUnit.one_sub_of_norm_lt_one hnorm
   simpa [mul_add, ← mul_assoc] using u.isUnit.mul hnear
 
-/-- A perturbation `t` that makes `a + t` a nonunit, for a unit `a`, has norm at least
-`‖a⁻¹‖⁻¹`: the units contain the open ball of radius `‖a⁻¹‖⁻¹` about `a`. -/
+/-- A perturbation {lean}`t` that makes $`a + t` a nonunit, for a unit {lean}`a`, has norm at least
+$`\|a^{-1}\|^{-1}`: the units contain the open ball of radius $`\|a^{-1}\|^{-1}` about {lean}`a`. -/
 theorem inv_norm_inverse_le_norm_of_not_isUnit_add {a t : R} (ha : IsUnit a)
     (h : ¬IsUnit (a + t)) : ‖Ring.inverse a‖⁻¹ ≤ ‖t‖ := by
   obtain ⟨u, rfl⟩ := ha
@@ -186,9 +191,10 @@ theorem inv_norm_inverse_le_norm_of_not_isUnit_add {a t : R} (ha : IsUnit a)
   by_contra! ht
   exact h (by simpa only [Units.val_add] using (u.add t ht).isUnit)
 
-/-- Perturbing a unit `a` with `‖a⁻¹‖ ≤ M` to `(1 - w) * a + d`, where `M * ‖d‖ < 1 - ‖w‖`, gives a
-unit whose inverse has norm at most `M / (1 - ‖w‖ - M * ‖d‖)`. The hypothesis forces `‖w‖ < 1`,
-since `M ≥ ‖a⁻¹‖ ≥ 0`. -/
+/-- Perturbing a unit {lean}`a` with $`\|a^{-1}\| \le M` to $`(1 - w) \cdot a + d`, where
+$`M \cdot \|d\| < 1 - \|w\|`, gives a unit whose inverse has norm at most
+$`M / (1 - \|w\| - M \cdot \|d\|)`. The hypothesis forces $`\|w\| < 1`, since
+$`M \ge \|a^{-1}\| \ge 0`. -/
 theorem isUnit_one_sub_mul_add_and_norm_inverse_le {a w d : R} {M : ℝ}
     (ha : IsUnit a) (hM : ‖Ring.inverse a‖ ≤ M) (hd : M * ‖d‖ < 1 - ‖w‖) :
     IsUnit ((1 - w) * a + d) ∧
@@ -228,8 +234,8 @@ theorem isUnit_one_sub_mul_add_and_norm_inverse_le {a w d : R} {M : ℝ}
     rw [div_le_div_iff₀ (by linarith) (by linarith)]
     nlinarith [norm_nonneg d]
 
-/-- An element `x` of a normed ring with summable geometric series is a unit if `x y` and `y x`
-are within distance `1` of the identity for some `y`. -/
+/-- An element {lean}`x` of a normed ring with summable geometric series is a unit if {lean}`x * y`
+and {lean}`y * x` are within distance $`1` of the identity for some {lean}`y`. -/
 theorem isUnit_of_norm_mul_sub_one_lt {x y : R} (h₁ : ‖x * y - 1‖ < 1) (h₂ : ‖y * x - 1‖ < 1) :
     IsUnit x := by
   have hu (p : R) (hp : ‖p - 1‖ < 1) : IsUnit p := by
@@ -242,7 +248,8 @@ theorem isUnit_of_norm_mul_sub_one_lt {x y : R} (h₁ : ‖x * y - 1‖ < 1) (h�
   · rw [mul_assoc, ← hq, Units.inv_mul]
 
 omit [HasSummableGeomSeries R] in
-/-- If `U V = 1`, `‖P - U‖ ≤ η` and `‖Q - V‖ ≤ η`, then `‖P Q - 1‖ ≤ η (‖U‖ + ‖V‖ + η)`. -/
+/-- If {lean}`U * V = 1`, $`\|P - U\| \le \eta` and $`\|Q - V\| \le \eta`, then
+$`\|P Q - 1\| \le \eta (\|U\| + \|V\| + \eta)`. -/
 theorem norm_mul_sub_one_le_of_mul_eq_one {U V P Q : R} (hUV : U * V = 1) {η : ℝ}
     (hP : ‖P - U‖ ≤ η) (hQ : ‖Q - V‖ ≤ η) : ‖P * Q - 1‖ ≤ η * (‖U‖ + ‖V‖ + η) := by
   have hη : 0 ≤ η := (norm_nonneg _).trans hP
@@ -267,8 +274,8 @@ namespace Units
 
 variable {R : Type*} [SeminormedRing R]
 
-/-- For units `g` and `h` within distance `1 / 2` of `1`, the Zassenhaus bound is
-`‖⁅g, h⁆ - 1‖ ≤ 8 * ‖g - 1‖ * ‖h - 1‖`. -/
+/-- For units {lean}`g` and {lean}`h` within distance $`1 / 2` of $`1`, the Zassenhaus bound is
+{lean}`‖(↑⁅g, h⁆ : R) - 1‖ ≤ 8 * ‖(g : R) - 1‖ * ‖(h : R) - 1‖`. -/
 theorem norm_commutator_sub_one_le {g h : Rˣ} (hg : ‖(g : R) - 1‖ < 2⁻¹)
     (hh : ‖(h : R) - 1‖ < 2⁻¹) :
     ‖(↑⁅g, h⁆ : R) - 1‖ ≤ 8 * ‖(g : R) - 1‖ * ‖(h : R) - 1‖ := by
@@ -292,8 +299,8 @@ theorem norm_commutator_sub_one_le {g h : Rˣ} (hg : ‖(g : R) - 1‖ < 2⁻¹)
   rw [he]
   linarith only [hh', hg', hab]
 
-/-- A commutator with a first element within distance `1 / 16` of `1` contracts
-the distance of the second element to `1` by a factor of at least two. -/
+/-- A commutator with a first element within distance $`1 / 16` of $`1` contracts
+the distance of the second element to $`1` by a factor of at least two. -/
 theorem norm_commutator_sub_one_le_half {g h : Rˣ} (hg : ‖(g : R) - 1‖ < 1 / 16)
     (hh : ‖(h : R) - 1‖ < 2⁻¹) :
     ‖(↑⁅g, h⁆ : R) - 1‖ ≤ ‖(h : R) - 1‖ / 2 := by
@@ -311,7 +318,7 @@ private theorem one_mem_setOf_norm_sub_one_lt : (1 : Aˣ) ∈ {u : Aˣ | ‖(u :
 
 variable [HasSummableGeomSeries A] [NormedSpace ℝ A]
 
-/-- The units at distance less than one from `1` in a real normed algebra with summable geometric
+/-- The units at distance less than one from $`1` in a real normed algebra with summable geometric
 series form a connected set. -/
 theorem isConnected_setOf_norm_sub_one_lt : IsConnected {u : Aˣ | ‖(u : A) - 1‖ < 1} := by
   refine ⟨⟨1, one_mem_setOf_norm_sub_one_lt⟩, ?_⟩
@@ -325,8 +332,8 @@ theorem isConnected_setOf_norm_sub_one_lt : IsConnected {u : Aˣ | ‖(u : A) - 
   rw [← Units.isOpenEmbedding_val.isEmbedding.isInducing.isPreconnected_image, himage]
   exact (convex_ball 1 1).isPreconnected
 
-/-- **The unit ball about `1` generates the identity component of the unit group of a Banach
-algebra.** More generally this holds for a real normed algebra with summable geometric series. -/
+/-- *The unit ball about $`1` generates the identity component of the unit group of a Banach
+algebra.* More generally this holds for a real normed algebra with summable geometric series. -/
 theorem closure_setOf_norm_sub_one_lt_eq_connectedComponentOfOne :
     Subgroup.closure {u : Aˣ | ‖(u : A) - 1‖ < 1} = Subgroup.connectedComponentOfOne Aˣ := by
   refine Subgroup.closure_eq_connectedComponentOfOne_of_mem_nhds_one_of_subset ?_

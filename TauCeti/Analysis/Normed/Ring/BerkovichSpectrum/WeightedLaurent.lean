@@ -10,46 +10,52 @@ public import TauCeti.Analysis.Normed.Ring.WeightedLaurent
 
 import TauCeti.Algebra.Order.Archimedean.Basic
 import TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.SpectralFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Berkovich spectrum of `A((T))_r`
+# The Berkovich spectrum of $`A((T))_r`
 
-Let `A` be a seminormed commutative ring and `r > 0`. This file studies the Berkovich spectrum of
-the ring `A((T))_r = TauCeti.WeightedLaurentCompletion A r` of Laurent series with the weighted
-sum norm `‖∑ₙ aₙ Tⁿ‖ = ∑ₙ ‖aₙ‖ rⁿ`.
+Let $`A` be a seminormed commutative ring and $`r > 0`. This file studies the Berkovich spectrum of
+the ring $`A((T))_r` (that is, {forward_lean}`TauCeti.WeightedLaurentCompletion A r`) of Laurent
+series with the weighted sum norm $`\|\sum_n a_n T^n\| = \sum_n \|a_n\| r^n`.
 
-Every point `y` of `M(A((T))_r)` takes the value `y(Tⁿ) = rⁿ` on the powers of the unit `T`
-(`TauCeti.WeightedLaurentCompletion.spectrum_apply_T_zpow`): `y(Tⁿ) ≤ ‖Tⁿ‖ = ‖1‖ rⁿ` for all
-`n : ℤ` bounds `y(Tⁿ)` by `rⁿ` after taking powers, and `y(Tⁿ) y(T⁻ⁿ) = 1` forces equality. No
-normalization `‖1‖ = 1` is needed. Consequently, when `r ≠ 1`, the completed residue field `ℋ(y)` of
-every point contains an element of norm different from `0` and `1`, so its norm is not the trivial
-one (`TauCeti.WeightedLaurentCompletion.exists_one_lt_norm_residueField`). For `r = 1/2` this is
-the statement that all completed residue fields of Scholze's ring `A((T))_{1/2}` are nondiscrete.
+Every point $`y` of $`M(A((T))_r)` takes the value $`y(T^n) = r^n` on the powers of the unit $`T`
+({forward}`TauCeti.WeightedLaurentCompletion.spectrum_apply_T_zpow`):
+$`y(T^n) \le \|T^n\| = \|1\| r^n` for all $`n : \mathbb{Z}` bounds $`y(T^n)` by $`r^n` after taking
+powers, and $`y(T^n) y(T^{-n}) = 1` forces equality. No normalization $`\|1\| = 1` is needed.
+Consequently, when $`r \ne 1`, the completed residue field $`\mathcal{H}(y)` of every point contains
+an element of norm different from $`0` and $`1`, so its norm is not the trivial one
+({forward}`TauCeti.WeightedLaurentCompletion.exists_one_lt_norm_residueField`). For $`r = 1/2` this
+is the statement that all completed residue fields of Scholze's ring $`A((T))_{1/2}` are
+nondiscrete.
 
-The restriction map `M(A((T))_r) → M(A)` along the structure map `A → A((T))_r` is surjective
-(`TauCeti.WeightedLaurentCompletion.comap_C_surjective`). A point `x ∈ M(A)` is the norm of its
-completed residue field `ℋ(x)` pulled back along the contractive evaluation `A → ℋ(x)`; this map
-induces `A((T))_r → ℋ(x)((T))_r`, the ring `ℋ(x)((T))_r` has `‖1‖ = 1` and therefore a point by
-Berkovich's nonemptiness theorem, and every point of `M(ℋ(x)((T))_r)` restricts to the only point
-of `M(ℋ(x))`, the norm. Surjectivity on spectra is what makes the single map `A → A((T))_r` a
-cover in Scholze's arc-topology on Banach rings, in which a family of maps out of `A` covers when
-the spectra of finitely many of its targets jointly surject onto `M(A)`.
+The restriction map $`M(A((T))_r) \to M(A)` along the structure map $`A \to A((T))_r` is surjective
+({forward}`TauCeti.WeightedLaurentCompletion.comap_C_surjective`). A point $`x \in M(A)` is the norm
+of its completed residue field $`\mathcal{H}(x)` pulled back along the contractive evaluation
+$`A \to \mathcal{H}(x)`; this map induces $`A((T))_r \to \mathcal{H}(x)((T))_r`, the ring
+$`\mathcal{H}(x)((T))_r` has $`\|1\| = 1` and therefore a point by Berkovich's nonemptiness theorem,
+and every point of $`M(\mathcal{H}(x)((T))_r)` restricts to the only point of $`M(\mathcal{H}(x))`,
+the norm. Surjectivity on spectra is what makes the single map $`A \to A((T))_r` a cover in
+Scholze's arc-topology on Banach rings, in which a family of maps out of $`A` covers when the
+spectra of finitely many of its targets jointly surject onto $`M(A)`.
 
 ## Main results
 
-* `TauCeti.WeightedLaurentCompletion.spectrum_apply_T_zpow`,
-  `TauCeti.WeightedLaurentCompletion.spectrum_apply_T`: every point of `M(A((T))_r)` takes the
-  value `rⁿ` at `Tⁿ`.
-* `TauCeti.WeightedLaurentCompletion.exists_one_lt_norm_residueField`: for `r ≠ 1` the completed
-  residue field at every point of `M(A((T))_r)` has an element of norm greater than `1`.
-* `TauCeti.WeightedLaurentCompletion.comap_C_surjective`: every point of `M(A)` extends to a point
-  of `M(A((T))_r)`.
+* {forward}`TauCeti.WeightedLaurentCompletion.spectrum_apply_T_zpow`,
+  {forward}`TauCeti.WeightedLaurentCompletion.spectrum_apply_T`: every point of $`M(A((T))_r)` takes
+  the value $`r^n` at $`T^n`.
+* {forward}`TauCeti.WeightedLaurentCompletion.exists_one_lt_norm_residueField`: for $`r \ne 1` the
+  completed residue field at every point of $`M(A((T))_r)` has an element of norm greater than $`1`.
+* {forward}`TauCeti.WeightedLaurentCompletion.comap_C_surjective`: every point of $`M(A)` extends to
+  a point of $`M(A((T))_r)`.
 
 ## References
 
-* P. Scholze, *Berkovich motives*, preprint, 2024, Definition 3.1 and Example 3.4,
-  <https://people.mpim-bonn.mpg.de/scholze/BerkovichMotives.pdf>.
-* V. G. Berkovich, *Spectral theory and analytic geometry over non-Archimedean fields*,
+* P. Scholze, _Berkovich motives_, preprint, 2024, Definition 3.1 and Example 3.4,
+  {url}`https://people.mpim-bonn.mpg.de/scholze/BerkovichMotives.pdf`.
+* V. G. Berkovich, _Spectral theory and analytic geometry over non-Archimedean fields_,
   Mathematical Surveys and Monographs 33, AMS, 1990, Theorem 1.2.1.
 -/
 
@@ -61,8 +67,8 @@ namespace WeightedLaurentCompletion
 
 variable {A : Type*} [SeminormedCommRing A] {r : ℝ} [Fact (0 < r)]
 
-/-- **Values of Berkovich points at the powers of `T`.** Every point `y` of the Berkovich spectrum
-of `A((T))_r` satisfies `y(Tⁿ) = rⁿ` for all `n : ℤ`. -/
+/-- *Values of Berkovich points at the powers of {name}`T`.* Every point {lean}`y` of the Berkovich
+spectrum of $`A((T))_r` satisfies $`y(T^n) = r^n` for all $`n : \mathbb{Z}`. -/
 @[simp]
 theorem spectrum_apply_T_zpow (y : Spectrum (WeightedLaurentCompletion A r)) (n : ℤ) :
     y ((T A r ^ n : (WeightedLaurentCompletion A r)ˣ) : WeightedLaurentCompletion A r) = r ^ n := by
@@ -87,16 +93,16 @@ theorem spectrum_apply_T_zpow (y : Spectrum (WeightedLaurentCompletion A r)) (n 
     hprod ▸ mul_le_mul_of_nonneg_left (hle (-n)) (apply_nonneg y _)
   rwa [zpow_neg, ← div_eq_mul_inv, one_le_div (zpow_pos hr n)] at h
 
-/-- Every point `y` of the Berkovich spectrum of `A((T))_r` satisfies `y(T) = r`. -/
+/-- Every point {lean}`y` of the Berkovich spectrum of $`A((T))_r` satisfies $`y(T) = r`. -/
 @[simp]
 theorem spectrum_apply_T (y : Spectrum (WeightedLaurentCompletion A r)) :
     y (T A r : WeightedLaurentCompletion A r) = r := by
   simpa using spectrum_apply_T_zpow y 1
 
-/-- **The completed residue fields of `A((T))_r` are nondiscrete.** For `r ≠ 1`, the completed
-residue field `ℋ(y)` at every point `y` of the Berkovich spectrum of `A((T))_r` contains an element
-of norm greater than `1`: the image of `T⁻¹` if `r < 1`, and of `T` if `r > 1`. So its norm is not
-the trivial norm, and it is a nontrivially normed field. -/
+/-- *The completed residue fields of $`A((T))_r` are nondiscrete.* For $`r \ne 1`, the completed
+residue field $`\mathcal{H}(y)` at every point {lean}`y` of the Berkovich spectrum of $`A((T))_r`
+contains an element of norm greater than $`1`: the image of $`T^{-1}` if $`r < 1`, and of {name}`T`
+if $`r > 1`. So its norm is not the trivial norm, and it is a nontrivially normed field. -/
 theorem exists_one_lt_norm_residueField (hr : r ≠ 1)
     (y : Spectrum (WeightedLaurentCompletion A r)) :
     ∃ z : y.toMulRingSeminorm.ResidueField, 1 < ‖z‖ := by
@@ -107,8 +113,8 @@ theorem exists_one_lt_norm_residueField (hr : r ≠ 1)
   · refine ⟨y.toMulRingSeminorm.residueMap (T A r : WeightedLaurentCompletion A r), ?_⟩
     simpa using hr1
 
-/-- **`A → A((T))_r` is surjective on Berkovich spectra.** Every point of `M(A)` is the
-restriction of a point of `M(A((T))_r)` along the structure map `A → A((T))_r`. -/
+/-- *$`A \to A((T))_r` is surjective on Berkovich spectra.* Every point of $`M(A)` is the
+restriction of a point of $`M(A((T))_r)` along the structure map $`A \to A((T))_r`. -/
 theorem comap_C_surjective :
     Function.Surjective (Spectrum.comap (C A r) (isBounded_C A r)) := by
   intro x

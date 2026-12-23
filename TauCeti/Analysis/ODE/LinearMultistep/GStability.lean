@@ -10,34 +10,40 @@ public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.Analysis.ODE.LinearMultistep.Basic
 import TauCeti.Analysis.InnerProductSpace.Gram.QuadraticBounds
 import TauCeti.Analysis.InnerProductSpace.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # G-stability of one-leg methods
 
-The one-leg method of a linear multistep method `m` with `k` steps advances a sequence `Y` by
-`∑ j, α j • Y (n + j) = h • f r (∑ j, β j • Y (n + j))`: the field is evaluated once, at the
-`β`-weighted combination of the window, instead of being combined from `k + 1` evaluations.
+The one-leg method of a linear multistep method $`m` with $`k` steps advances a sequence $`Y` by
+$`\sum_j \alpha(j) \bullet Y(n + j) = h \bullet f(r, \sum_j \beta(j) \bullet Y(n + j))`: the field
+is evaluated once, at the $`\beta`-weighted combination of the window, instead of being combined
+from $`k + 1` evaluations.
 
-For a real `k × k` matrix `G`, `LinearMultistepMethod.IsGStableWith` says that `G` is positive
-definite and that for every real `y 0, …, y k` the `G`-form of the new window
-`(y 1, …, y k)` exceeds that of the old window `(y 0, …, y (k - 1))` by at most
-`2 (∑ j, β j y j) (∑ j, α j y j)`. Positive definiteness makes
-`∑ i, ∑ j, G i j * ⟪e i, e j⟫_ℝ` the square of a norm on windows `e` of vectors in a real inner
-product space, the `G`-norm.
+For a real $`k \times k` matrix $`G`,
+{forward (full := TauCeti.LinearMultistepMethod.IsGStableWith)}`LinearMultistepMethod.IsGStableWith`
+says that $`G` is positive definite and that for every real $`y 0, \ldots, y k` the $`G`-form of the
+new window $`(y 1, \ldots, y k)` exceeds that of the old window $`(y 0, \ldots, y (k - 1))` by at
+most $`2 \left(\sum_j \beta(j) y(j)\right) \left(\sum_j \alpha(j) y(j)\right)`. Positive
+definiteness makes $`\sum_i \sum_j G(i, j) \cdot \langle e(i), e(j) \rangle_{\mathbb{R}}` the square
+of a norm on windows $`e` of vectors in a real inner product space, the $`G`-norm.
 
-* `LinearMultistepMethod.IsGStableWith.sum_mul_inner_sub_le` is the same inequality for windows of
-  vectors in a real inner product space, with products replaced by inner products. It follows from
-  the scalar one by the Schur product theorem, in the form of
-  `Matrix.sum_mul_inner_nonneg_of_quadratic_nonneg`.
-* `LinearMultistepMethod.gNorm_le_of_isGStableWith`: a G-stable one-leg method is contractive in
-  the `G`-norm on dissipative fields, those with `⟪f r u - f r v, u - v⟫_ℝ ≤ 0`, for every step
-  `h ≥ 0`. If two sequences satisfy the one-leg equation at index `n` with the same `r` and `h`,
-  the `G`-form of the window of their differences at `n + 1` is at most that at `n`.
+* {forward (full := TauCeti.LinearMultistepMethod.IsGStableWith.sum_mul_inner_sub_le)}`LinearMultistepMethod.IsGStableWith.sum_mul_inner_sub_le`
+  is the same inequality for windows of vectors in a real inner product space, with products
+  replaced by inner products. It follows from the scalar one by the Schur product theorem, in the
+  form of {name}`Matrix.sum_mul_inner_nonneg_of_quadratic_nonneg`.
+* {forward (full := TauCeti.LinearMultistepMethod.gNorm_le_of_isGStableWith)}`LinearMultistepMethod.gNorm_le_of_isGStableWith`:
+  a G-stable one-leg method is contractive in the $`G`-norm on dissipative fields, those with
+  $`\langle f(r, u) - f(r, v), u - v \rangle_{\mathbb{R}} \le 0`, for every step $`h \ge 0`. If two
+  sequences satisfy the one-leg equation at index $`n` with the same $`r` and $`h`, the $`G`-form of
+  the window of their differences at $`n + 1` is at most that at $`n`.
 
 ## References
 
-* G. Dahlquist, *G-stability is equivalent to A-stability*, BIT **18** (1978), 384–401.
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
+* G. Dahlquist, _G-stability is equivalent to A-stability_, BIT *18* (1978), 384–401.
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
   Oxford, 2022, Section 5, equation (96) and Definition 17 with the argument following it.
 -/
 
@@ -51,20 +57,21 @@ namespace LinearMultistepMethod
 
 variable {k : ℕ} (m : LinearMultistepMethod k)
 
-/-- A linear multistep method `m` with `k` steps is G-stable with the real `k × k` matrix `G`
-when `G` is positive definite and, for all real `y 0, …, y k`,
-`∑ i, ∑ j, G i j y (i + 1) y (j + 1) - ∑ i, ∑ j, G i j y i y j ≤
-2 (∑ j, β j y j) (∑ j, α j y j)`. -/
+/-- A linear multistep method {lean}`m` with {lean}`k` steps is G-stable with the real $`k \times k`
+matrix {lean}`G` when {lean}`G` is positive definite and, for all real $`y 0, \ldots, y k`,
+$`\sum_i \sum_j G(i, j) y(i + 1) y(j + 1) - \sum_i \sum_j G(i, j) y(i) y(j) \le 2 \left(\sum_j \beta(j) y(j)\right) \left(\sum_j \alpha(j) y(j)\right)`.
+-/
 structure IsGStableWith (G : Matrix (Fin k) (Fin k) ℝ) : Prop where
-  /-- The matrix `G` is positive definite. -/
+  /-- The matrix {lean}`G` is positive definite. -/
   posDef : G.PosDef
-  /-- The `G`-form of the new window exceeds that of the old one by at most
-  `2 (∑ j, β j y j) (∑ j, α j y j)`. -/
+  /-- The {lean}`G`-form of the new window exceeds that of the old one by at most
+  $`2 \left(\sum_j \beta(j) y(j)\right) \left(\sum_j \alpha(j) y(j)\right)`. -/
   sum_mul_sub_le : ∀ y : Fin (k + 1) → ℝ,
     ∑ i, ∑ j, G i j * y i.succ * y j.succ - ∑ i, ∑ j, G i j * y i.castSucc * y j.castSucc ≤
       2 * (∑ j, m.β j * y j) * (∑ j, m.α j * y j)
 
-/-- G-stability with `G` unfolds to positive definiteness of `G` and the scalar inequality. -/
+/-- G-stability with {lean}`G` unfolds to positive definiteness of {lean}`G` and the scalar
+inequality. -/
 theorem isGStableWith_iff {G : Matrix (Fin k) (Fin k) ℝ} :
     m.IsGStableWith G ↔ G.PosDef ∧ ∀ y : Fin (k + 1) → ℝ,
       ∑ i, ∑ j, G i j * y i.succ * y j.succ - ∑ i, ∑ j, G i j * y i.castSucc * y j.castSucc ≤
@@ -74,9 +81,9 @@ theorem isGStableWith_iff {G : Matrix (Fin k) (Fin k) ℝ} :
 variable {m}
 
 /-- The G-stability inequality passes from real numbers to vectors of a real inner product space:
-for every window `e 0, …, e k`,
-`∑ i, ∑ j, G i j ⟪e (i + 1), e (j + 1)⟫_ℝ - ∑ i, ∑ j, G i j ⟪e i, e j⟫_ℝ ≤
-2 ⟪∑ j, β j • e j, ∑ j, α j • e j⟫_ℝ`. -/
+for every window $`e 0, \ldots, e k`,
+$`\sum_i \sum_j G(i, j) \langle e(i + 1), e(j + 1) \rangle_{\mathbb{R}} - \sum_i \sum_j G(i, j) \langle e(i), e(j) \rangle_{\mathbb{R}} \le 2 \langle \sum_j \beta(j) \bullet e(j), \sum_j \alpha(j) \bullet e(j) \rangle_{\mathbb{R}}`.
+-/
 theorem IsGStableWith.sum_mul_inner_sub_le {F : Type*} [SeminormedAddCommGroup F]
     [InnerProductSpace ℝ F] {G : Matrix (Fin k) (Fin k) ℝ} (hG : m.IsGStableWith G)
     (e : Fin (k + 1) → F) :
@@ -121,11 +128,13 @@ theorem IsGStableWith.sum_mul_inner_sub_le {F : Type*} [SeminormedAddCommGroup F
   rw [hS fun a b ↦ ⟪e a, e b⟫_ℝ, hinner] at h
   linarith
 
-/-- **Contractivity of G-stable one-leg methods.** If `m` is G-stable with `G`, the field `f` is
-dissipative (`⟪f r u - f r v, u - v⟫_ℝ ≤ 0` for all `r`, `u`, `v`), `h ≥ 0`, and the sequences
-`Y` and `Y'` both satisfy the one-leg equation
-`∑ j, α j • Y (n + j) = h • f r (∑ j, β j • Y (n + j))` at index `n` with the same `r` and `h`,
-then the `G`-form of the window of differences `Y - Y'` at `n + 1` is at most that at `n`. -/
+/-- *Contractivity of G-stable one-leg methods.* If {lean}`m` is G-stable with {lean}`G`, the field
+{lean}`f` is dissipative ($`\langle f(r, u) - f(r, v), u - v \rangle_{\mathbb{R}} \le 0` for all
+{lean}`r`, $`u`, $`v`), $`h \ge 0`, and the sequences {lean}`Y` and {lean}`Y'` both satisfy the
+one-leg equation
+$`\sum_j \alpha(j) \bullet Y(n + j) = h \bullet f(r, \sum_j \beta(j) \bullet Y(n + j))` at index
+{lean}`n` with the same {lean}`r` and {lean}`h`, then the {lean}`G`-form of the window of
+differences $`Y - Y'` at $`n + 1` is at most that at {lean}`n`. -/
 theorem gNorm_le_of_isGStableWith {F : Type*} [SeminormedAddCommGroup F]
     [InnerProductSpace ℝ F] {G : Matrix (Fin k) (Fin k) ℝ} (hG : m.IsGStableWith G) {f : ℝ → F → F}
     (hf : ∀ r u v, ⟪f r u - f r v, u - v⟫_ℝ ≤ 0) {r h : ℝ} (hh : 0 ≤ h) {Y Y' : ℕ → F} {n : ℕ}

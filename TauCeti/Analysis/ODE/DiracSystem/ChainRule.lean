@@ -8,27 +8,30 @@ module
 public import TauCeti.Analysis.ODE.DiracSystem.Basic
 import TauCeti.Analysis.ODE.Propagator.Translate
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain rule and locality of the Dirac fundamental matrix
 
-For a potential `q` and the fundamental matrix `M_q(t, z)` of the Dirac system
-`Ω X' = z X - Q_q X` (`TauCeti.diracFundamentalMatrix`):
+For a potential $`q` and the fundamental matrix $`M_q(t, z)` of the Dirac system
+$`\Omega X' = z X - Q_q X` ({name}`TauCeti.diracFundamentalMatrix`):
 
-* **Locality.** `M_q(t, z)` depends only on the values of `q` almost everywhere between `0` and `t`
-  (`TauCeti.diracFundamentalMatrix_congr_ae`).
-* **The chain rule.** If `q` is integrable on an interval containing `0`, `s` and `t`, then
-  `M_q(t, z) = M_{q(s + ·)}(t - s, z) M_q(s, z)` (`TauCeti.diracFundamentalMatrix_eq_mul`): the
-  fundamental matrix of the potential translated by `s` carries the solution at time `s` to the
-  solution at time `t`.
+* *Locality.* $`M_q(t, z)` depends only on the values of $`q` almost everywhere between $`0` and
+  $`t` ({forward}`TauCeti.diracFundamentalMatrix_congr_ae`).
+* *The chain rule.* If $`q` is integrable on an interval containing $`0`, $`s` and $`t`, then
+  $`M_q(t, z) = M_{q(s + \cdot)}(t - s, z) M_q(s, z)`
+  ({forward}`TauCeti.diracFundamentalMatrix_eq_mul`): the fundamental matrix of the potential
+  translated by $`s` carries the solution at time $`s` to the solution at time $`t`.
 
-Both come from the propagator: locality from `TauCeti.propagator_congr_ae`, the chain rule from the
-composition law `TauCeti.propagator_comp_propagator` and the translation of time
-`TauCeti.propagator_comp_add_right`.
+Both come from the propagator: locality from {name}`TauCeti.propagator_congr_ae`, the chain rule
+from the composition law {name}`TauCeti.propagator_comp_propagator` and the translation of time
+{name}`TauCeti.propagator_comp_add_right`.
 
 ## References
 
-* R. Romanov, *Canonical systems and de Branges spaces*, arXiv:1408.6022, §1.
+* R. Romanov, _Canonical systems and de Branges spaces_, arXiv:1408.6022, §1.
 -/
 
 public section
@@ -40,8 +43,8 @@ namespace TauCeti
 
 variable {q q' : ℝ → ℂ} {a b s t : ℝ}
 
-/-- **Locality.** The fundamental matrix `M_q(t, z)` depends only on `q` almost everywhere between
-`0` and `t`. -/
+/-- *Locality.* The fundamental matrix $`M_q(t, z)` depends only on {lean}`q` almost everywhere
+between $`0` and {lean}`t`. -/
 theorem diracFundamentalMatrix_congr_ae (h : ∀ᵐ u, u ∈ Ι 0 t → q u = q' u) (z : ℂ) :
     diracFundamentalMatrix q t z = diracFundamentalMatrix q' t z := by
   apply EquivLike.injective (toEuclideanCLM (n := Fin 2) (𝕜 := ℂ))
@@ -56,15 +59,15 @@ theorem diracFundamentalMatrix_indicator_of_uIoc_subset {S : Set ℝ} (hS : Ι 0
     (z : ℂ) : diracFundamentalMatrix (S.indicator q) t z = diracFundamentalMatrix q t z :=
   diracFundamentalMatrix_congr_ae (.of_forall fun _ hu ↦ indicator_of_mem (hS hu) q) z
 
-/-- Truncating the potential to `[0, t]` preserves its fundamental matrix
-at time `t ≥ 0`. -/
+/-- Truncating the potential to $`[0, t]` preserves its fundamental matrix
+at time $`t \ge 0`. -/
 theorem diracFundamentalMatrix_indicator (ht : 0 ≤ t) (z : ℂ) :
     diracFundamentalMatrix ((Icc 0 t).indicator q) t z = diracFundamentalMatrix q t z :=
   diracFundamentalMatrix_indicator_of_uIoc_subset
     (uIoc_of_le ht ▸ Ioc_subset_Icc_self) z
 
-/-- **The chain rule.** If `q` is integrable on `[a, b]` and `0, s, t ∈ [a, b]`, then
-`M_q(t, z) = M_{q(s + ·)}(t - s, z) M_q(s, z)`. -/
+/-- *The chain rule.* If {lean}`q` is integrable on $`[a, b]` and $`0, s, t \in [a, b]`, then
+$`M_q(t, z) = M_{q(s + \cdot)}(t - s, z) M_q(s, z)`. -/
 theorem diracFundamentalMatrix_eq_mul (hq : IntegrableOn q (Icc a b)) (h0 : 0 ∈ Icc a b)
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (z : ℂ) :
     diracFundamentalMatrix q t z =
@@ -82,7 +85,7 @@ theorem diracFundamentalMatrix_eq_mul (hq : IntegrableOn q (Icc a b)) (h0 : 0 �
   rw [hshift, propagator_comp_add_right hP h0' ht', sub_add_cancel, zero_add,
     ContinuousLinearMap.mul_def, propagator_comp_propagator hP hs h0 ht]
 
-/-- The transfer matrix from `s` to `t` is the fundamental matrix at time `t - s`
+/-- The transfer matrix from {lean}`s` to {lean}`t` is the fundamental matrix at time $`t - s`
 for the translated potential. -/
 theorem diracFundamentalMatrix_comp_add_eq_mul_inv
     (hq : IntegrableOn q (Icc a b)) (h0 : 0 ∈ Icc a b) (hs : s ∈ Icc a b)

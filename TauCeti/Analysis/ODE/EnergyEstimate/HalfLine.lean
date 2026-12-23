@@ -11,40 +11,47 @@ public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square integrability of linear solutions near an end
 
-Let `A(s)` be a family of bounded operators on a real inner product space `E` converging, as
-`s → +∞`, to a symmetric operator `B` with `α ‖v‖ ≤ ‖B v‖` for some `α > 0`. Along a solution of
-`w' = -A(s) w`, the quadratic form `V(s) = ⟪w s, B (w s)⟫` is a Lyapunov function at the end: once
-`‖A(s) - B‖ ≤ α / 2`, it satisfies `V' ≤ -α² ‖w‖²`, so
+Let $`A(s)` be a family of bounded operators on a real inner product space $`E` converging, as
+$`s \to +\infty`, to a symmetric operator $`B` with $`\alpha \|v\| \le \|B v\|` for some
+$`\alpha > 0`. Along a solution of $`w' = -A(s) w`, the quadratic form
+$`V(s) = \langle w(s), B(w(s)) \rangle` is a Lyapunov function at the end: once
+$`\|A(s) - B\| \le \alpha / 2`, it satisfies $`V' \le -\alpha^2 \|w\|^2`, so
 
-`V(s) + α² ∫ₜˢ ‖w‖² ≤ V(T)` for `T ≤ s` (`TauCeti.inner_apply_add_integral_le`).
+$`V(s) + \alpha^2 \int_T^s \|w\|^2 \le V(T)` for $`T \le s`
+({forward}`TauCeti.inner_apply_add_integral_le`).
 
-This splits the solutions by the sign of `V` near the end.
+This splits the solutions by the sign of $`V` near the end.
 
-* If `V` is eventually nonnegative, then `∫ₜ^∞ ‖w‖² ≤ V(T) / α²`, so `w` is square integrable
-  on every half-line `[a, ∞)` (`TauCeti.memLp_restrict_Ici_of_eventually_inner_nonneg`).
-* If `V(T) < 0` at a late enough time `T`, then `V` stays below `V(T)`, so `‖w‖²` stays above
-  `-V(T) / ‖B‖`, and `w` is not square integrable on any half-line `[a, ∞)`
-  (`TauCeti.eventually_not_memLp_restrict_Ici_of_inner_neg`).
+* If $`V` is eventually nonnegative, then $`\int_T^\infty \|w\|^2 \le V(T) / \alpha^2`, so $`w` is
+  square integrable on every half-line $`[a, \infty)`
+  ({forward}`TauCeti.memLp_restrict_Ici_of_eventually_inner_nonneg`).
+* If $`V(T) < 0` at a late enough time $`T`, then $`V` stays below $`V(T)`, so $`\|w\|^2` stays
+  above $`-V(T) / \|B\|`, and $`w` is not square integrable on any half-line $`[a, \infty)`
+  ({forward}`TauCeti.eventually_not_memLp_restrict_Ici_of_inner_neg`).
 
-For a symmetric invertible `B` on a finite-dimensional space, `V` is positive definite on the
-positive spectral subspace of `B` and negative definite on the negative one, so these are the
-two halves of the exponential dichotomy of `w' = -A(s) w` at `+∞`, read off from a single
+For a symmetric invertible $`B` on a finite-dimensional space, $`V` is positive definite on the
+positive spectral subspace of $`B` and negative definite on the negative one, so these are the two
+halves of the exponential dichotomy of $`w' = -A(s) w` at $`+\infty`, read off from a single
 quadratic form without a fundamental solution. Reflecting time gives the same statements at
-`-∞` with the signs of `V` exchanged (`TauCeti.memLp_restrict_Iic_of_eventually_inner_nonpos`,
-`TauCeti.eventually_not_memLp_restrict_Iic_of_inner_pos`). They identify the solutions of the
-linearized gradient equation along a trajectory that decay at one end, and hence the tangent
+$`-\infty` with the signs of $`V` exchanged
+({forward}`TauCeti.memLp_restrict_Iic_of_eventually_inner_nonpos`,
+{forward}`TauCeti.eventually_not_memLp_restrict_Iic_of_inner_pos`). They identify the solutions of
+the linearized gradient equation along a trajectory that decay at one end, and hence the tangent
 spaces of stable and unstable manifolds, with spaces of half-line square-integrable solutions.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, §2.2 (asymptotic analysis of the linearized
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, §2.2 (asymptotic analysis of the linearized
   trajectory equation).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, §3.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, §3.
 -/
 
 public section
@@ -57,8 +64,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {A : ℝ → E →L[ℝ] E} {B : E →L[ℝ] E} {w : ℝ → E} {α T : ℝ}
 
-/-- The pointwise decay of the Lyapunov function: if `‖C - B‖ ≤ α / 2` and `α ‖v‖ ≤ ‖B v‖`, then
-`2 ⟪-C u, B u⟫ + α² ‖u‖² ≤ 0`. -/
+/-- The pointwise decay of the Lyapunov function: if $`\|C - B\| \le \alpha / 2` and
+$`\alpha \|v\| \le \|B v\|`, then $`2 \langle -C u, B u \rangle + \alpha^2 \|u\|^2 \le 0`. -/
 private theorem two_mul_inner_neg_apply_add_le (hBα : ∀ v, α * ‖v‖ ≤ ‖B v‖) {C : E →L[ℝ] E}
     (hCB : ‖C - B‖ ≤ α / 2) (u : E) :
     2 * ⟪-C u, B u⟫ + α ^ 2 * ‖u‖ ^ 2 ≤ 0 := by
@@ -78,9 +85,11 @@ private theorem two_mul_inner_neg_apply_add_le (hBα : ∀ v, α * ‖v‖ ≤ �
   rw [h₁]
   nlinarith
 
-/-- **The Lyapunov inequality near the end.** Let `B` be symmetric with `α ‖v‖ ≤ ‖B v‖`. If
-`‖A(s) - B‖ ≤ α / 2` for `s ≥ T`, then along a solution of `w' = -A(s) w`,
-`⟪w s, B (w s)⟫ + α² ∫ₜˢ ‖w‖² ≤ ⟪w T, B (w T)⟫` for `s ≥ T`. -/
+/-- *The Lyapunov inequality near the end.* Let {lean}`B` be symmetric with
+$`\alpha \|v\| \le \|B v\|`. If $`\|A(s) - B\| \le \alpha / 2` for $`s \ge T`, then along a solution
+of $`w' = -A(s) w`,
+$`\langle w(s), B(w(s)) \rangle + \alpha^2 \int_T^s \|w\|^2 \le \langle w(T), B(w(T)) \rangle` for
+$`s \ge T`. -/
 theorem inner_apply_add_integral_le (hBsym : (B : E →ₗ[ℝ] E).IsSymmetric)
     (hBα : ∀ v, α * ‖v‖ ≤ ‖B v‖) (hAB : ∀ s, T ≤ s → ‖A s - B‖ ≤ α / 2)
     (hw : ∀ s, HasDerivAt w (-A s (w s)) s) {s : ℝ} (hs : T ≤ s) :
@@ -107,10 +116,11 @@ theorem inner_apply_add_integral_le (hBsym : (B : E →ₗ[ℝ] E).IsSymmetric)
     linarith
   simpa [hGdef] using hanti (mem_Ici.2 le_rfl) (mem_Ici.2 hs) hs
 
-/-- **Solutions with an eventually nonnegative Lyapunov function are square integrable at
-`+∞`.** Let `A(s) → B` as `s → +∞`, with `B` symmetric and `α ‖v‖ ≤ ‖B v‖` for some `α > 0`. If
-a solution of `w' = -A(s) w` has `⟪w s, B (w s)⟫ ≥ 0` for all large `s`, then `w` is square
-integrable on every half-line `[a, ∞)`. -/
+/-- *Solutions with an eventually nonnegative Lyapunov function are square integrable at
+$`+\infty`.* Let $`A(s) \to B` as $`s \to +\infty`, with {lean}`B` symmetric and
+$`\alpha \|v\| \le \|B v\|` for some $`\alpha > 0`. If a solution of $`w' = -A(s) w` has
+$`\langle w(s), B(w(s)) \rangle \ge 0` for all large $`s`, then {lean}`w` is square integrable on
+every half-line $`[a, \infty)`. -/
 theorem memLp_restrict_Ici_of_eventually_inner_nonneg (hA : Tendsto A atTop (𝓝 B))
     (hBsym : (B : E →ₗ[ℝ] E).IsSymmetric) (hα : 0 < α) (hBα : ∀ v, α * ‖v‖ ≤ ‖B v‖)
     (hw : ∀ s, HasDerivAt w (-A s (w s)) s) (hV : ∀ᶠ s in atTop, 0 ≤ ⟪w s, B (w s)⟫) (a : ℝ) :
@@ -136,10 +146,11 @@ theorem memLp_restrict_Ici_of_eventually_inner_nonneg (hA : Tendsto A atTop (�
       exacts [Or.inl ⟨hs, h⟩, Or.inr h]
   exact (memLp_two_iff_integrable_sq_norm hwc.aestronglyMeasurable).2 hIci
 
-/-- **Solutions with a negative Lyapunov function at a late time are not square integrable at
-`+∞`.** Let `A(s) → B` as `s → +∞`, with `B` symmetric and `α ‖v‖ ≤ ‖B v‖` for some `α > 0`. For
-all large `T`, every solution of `w' = -A(s) w` with `⟪w T, B (w T)⟫ < 0` fails to be square
-integrable on every half-line `[a, ∞)`: its norm stays bounded below after time `T`. -/
+/-- *Solutions with a negative Lyapunov function at a late time are not square integrable at
+$`+\infty`.* Let $`A(s) \to B` as $`s \to +\infty`, with {lean}`B` symmetric and
+$`\alpha \|v\| \le \|B v\|` for some $`\alpha > 0`. For all large $`T`, every solution of
+$`w' = -A(s) w` with $`\langle w(T), B(w(T)) \rangle < 0` fails to be square integrable on every
+half-line $`[a, \infty)`: its norm stays bounded below after time $`T`. -/
 theorem eventually_not_memLp_restrict_Ici_of_inner_neg (hA : Tendsto A atTop (𝓝 B))
     (hBsym : (B : E →ₗ[ℝ] E).IsSymmetric) (hα : 0 < α) (hBα : ∀ v, α * ‖v‖ ≤ ‖B v‖) (a : ℝ) :
     ∀ᶠ T in atTop, ∀ w : ℝ → E, (∀ s, HasDerivAt w (-A s (w s)) s) →
@@ -169,17 +180,18 @@ theorem eventually_not_memLp_restrict_Ici_of_inner_neg (hA : Tendsto A atTop (�
   exact measure_mono fun s hs ↦
     ⟨hlow s ((le_max_right a T).trans hs), (le_max_left a T).trans hs⟩
 
-/-- Reflecting time turns a solution of `w' = -A(s) w` into one of `w' = -A'(s) w` for
-`A'(s) = -A(-s)`. -/
+/-- Reflecting time turns a solution of $`w' = -A(s) w` into one of $`w' = -A'(s) w` for
+$`A'(s) = -A(-s)`. -/
 private theorem hasDerivAt_comp_neg (hw : ∀ s, HasDerivAt w (-A s (w s)) s) (s : ℝ) :
     HasDerivAt (fun s ↦ w (-s)) (-(-A (-s)) (w (-s))) s := by
   have h := (hw (-s)).scomp s (hasDerivAt_neg s)
   simpa [Function.comp_def] using h
 
-/-- **Solutions with an eventually nonpositive Lyapunov function are square integrable at
-`-∞`.** Let `A(s) → B` as `s → -∞`, with `B` symmetric and `α ‖v‖ ≤ ‖B v‖` for some `α > 0`. If
-a solution of `w' = -A(s) w` has `⟪w s, B (w s)⟫ ≤ 0` for all large negative `s`, then `w` is
-square integrable on every half-line `(-∞, a]`. -/
+/-- *Solutions with an eventually nonpositive Lyapunov function are square integrable at
+$`-\infty`.* Let $`A(s) \to B` as $`s \to -\infty`, with {lean}`B` symmetric and
+$`\alpha \|v\| \le \|B v\|` for some $`\alpha > 0`. If a solution of $`w' = -A(s) w` has
+$`\langle w(s), B(w(s)) \rangle \le 0` for all large negative $`s`, then {lean}`w` is square
+integrable on every half-line $`(-\infty, a]`. -/
 theorem memLp_restrict_Iic_of_eventually_inner_nonpos (hA : Tendsto A atBot (𝓝 B))
     (hBsym : (B : E →ₗ[ℝ] E).IsSymmetric) (hα : 0 < α) (hBα : ∀ v, α * ‖v‖ ≤ ‖B v‖)
     (hw : ∀ s, HasDerivAt w (-A s (w s)) s) (hV : ∀ᶠ s in atBot, ⟪w s, B (w s)⟫ ≤ 0) (a : ℝ) :
@@ -195,10 +207,11 @@ theorem memLp_restrict_Iic_of_eventually_inner_nonpos (hA : Tendsto A atBot (�
   rw [show Neg.neg ⁻¹' Ici (-a) = Iic a by ext; simp] at hneg
   simpa [Function.comp_def] using hmem.comp_measurePreserving hneg
 
-/-- **Solutions with a positive Lyapunov function at an early time are not square integrable at
-`-∞`.** Let `A(s) → B` as `s → -∞`, with `B` symmetric and `α ‖v‖ ≤ ‖B v‖` for some `α > 0`. For
-all large negative `T`, every solution of `w' = -A(s) w` with `0 < ⟪w T, B (w T)⟫` fails to be
-square integrable on every half-line `(-∞, a]`. -/
+/-- *Solutions with a positive Lyapunov function at an early time are not square integrable at
+$`-\infty`.* Let $`A(s) \to B` as $`s \to -\infty`, with {lean}`B` symmetric and
+$`\alpha \|v\| \le \|B v\|` for some $`\alpha > 0`. For all large negative $`T`, every solution of
+$`w' = -A(s) w` with $`0 < \langle w(T), B(w(T)) \rangle` fails to be square integrable on every
+half-line $`(-\infty, a]`. -/
 theorem eventually_not_memLp_restrict_Iic_of_inner_pos (hA : Tendsto A atBot (𝓝 B))
     (hBsym : (B : E →ₗ[ℝ] E).IsSymmetric) (hα : 0 < α) (hBα : ∀ v, α * ‖v‖ ≤ ‖B v‖) (a : ℝ) :
     ∀ᶠ T in atBot, ∀ w : ℝ → E, (∀ s, HasDerivAt w (-A s (w s)) s) →

@@ -10,54 +10,64 @@ public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.RingTheory.Polynomial.Vieta
 public import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of monic polynomials under power-multiplicative seminorms
 
-Let `f : R → ℝ` be a nonnegative, submultiplicative, power-multiplicative and nonarchimedean
-function on a ring `R` with `f 0 = 0`, such as a nonarchimedean power-multiplicative ring
-seminorm, and let `x : R` be a root of a monic polynomial `p = X ^ d + ∑_{i < d} aᵢ X ^ i` over `R`
-itself. Then `f x` is controlled by the coefficients: over every ring,
+Let $`f : R \to \mathbb{R}` be a nonnegative, submultiplicative, power-multiplicative and
+nonarchimedean function on a ring $`R` with $`f(0) = 0`, such as a nonarchimedean
+power-multiplicative ring seminorm, and let $`x : R` be a root of a monic polynomial
+$`p = X^d + \sum_{i < d} a_i X^i` over $`R` itself. Then $`f(x)` is controlled by the coefficients:
+over every ring,
 
-`f x ≤ ⨆ i < d, f aᵢ ^ (1 / (d - i))`,
+$`f(x) \le \sup_{i < d} f(a_i)^{1 / (d - i)}`,
 
-a real supremum over the finitely many `i < d`, which is `0` when `d = 0`. Over the zero ring,
-`d = 0` and `f x = f 0 = 0`. Over a nontrivial ring this follows from
-`Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero`, which gives some `i < d`
-with `f x ^ (d - i) ≤ f aᵢ`.
+a real supremum over the finitely many $`i < d`, which is $`0` when $`d = 0`. Over the zero ring,
+$`d = 0` and $`f(x) = f(0) = 0`. Over a nontrivial ring this follows from
+{name}`Polynomial.Monic.exists_apply_pow_le_apply_coeff_of_eval_eq_zero`, which gives some $`i < d`
+with $`f x^{d - i} \le f a_i`.
 
 This is the ring-seminorm form of the bound of the norm of a root by the spectral value of a
-polynomial, `norm_root_le_spectralValue`, which treats coefficients in a normed field and roots in
-an algebra over it. Here the coefficients and the root live in the same ring, as in the integral
-equations used to bound supremum seminorms of affinoid algebras.
+polynomial,
+{name (scope := "Mathlib.Analysis.Normed.Unbundled.SpectralNorm")}`norm_root_le_spectralValue`,
+which treats coefficients in a normed field and roots in an algebra over it. Here the coefficients
+and the root live in the same ring, as in the integral equations used to bound supremum seminorms of
+affinoid algebras.
 
-Conversely, for a nonarchimedean ring seminorm `f` with `f 1 ≤ 1`, if `p` has `d` roots in a
-domain, counted with multiplicity, then each coefficient is bounded by the values of `f` on the
-roots: `f aᵢ ≤ M ^ (d - i)` whenever `f a ≤ M` for every root `a`. For a power-multiplicative such
-`f` and a split monic polynomial of positive degree `d`, the two bounds together identify the
-supremum `⨆ i < d, f aᵢ ^ (1 / (d - i))` with the largest value of `f` on the roots. This adapts
-the second half of the proof of Mathlib's `max_norm_root_eq_spectralValue` ([BGR] §3.1.2,
-Proposition 1(2)) to ring seminorms.
+Conversely, for a nonarchimedean ring seminorm $`f` with $`f 1 \le 1`, if $`p` has $`d` roots in a
+domain, counted with multiplicity, then each coefficient is bounded by the values of $`f` on the
+roots: $`f a_i \le M^{d - i}` whenever $`f a \le M` for every root $`a`. For a power-multiplicative
+such $`f` and a split monic polynomial of positive degree $`d`, the two bounds together identify the
+supremum $`\sup_{i < d} f(a_i)^{1 / (d - i)}` with the largest value of $`f` on the roots. This
+adapts the second half of the proof of Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Unbundled.SpectralNorm")}`max_norm_root_eq_spectralValue`
+(\[BGR\] §3.1.2, Proposition 1(2)) to ring seminorms.
 
 Without power-multiplicativity a root can have large norm, as a nilpotent element does, but its
 powers still grow at most geometrically: in an ultrametric seminormed ring, if
-`‖aᵢ‖ ≤ μ ^ (d - i)` for every `i < d`, then `‖x ^ k‖ ≤ D * μ ^ k` for some constant `D`. This is
-how an element integral over a ring of small elements is shown to have spectral radius at most `μ`.
+$`\|a_i\| \le \mu^{d - i}` for every $`i < d`, then $`\|x^k\| \le D \cdot \mu^k` for some constant
+$`D`. This is how an element integral over a ring of small elements is shown to have spectral radius
+at most $`\mu`.
 
 ## Main results
 
-* `Polynomial.Monic.apply_le_iSup_apply_coeff_rpow_of_eval_eq_zero`: over every ring,
-  `f x ≤ ⨆ i < d, f aᵢ ^ (1 / (d - i))`, for every `f : R → ℝ` as above (nonnegative,
-  submultiplicative, power-multiplicative and nonarchimedean, with `f 0 = 0`).
-* `Polynomial.Monic.exists_norm_pow_le_mul_pow_of_eval_eq_zero`: `‖x ^ k‖ ≤ D * μ ^ k` for a root
-  `x` of a monic polynomial with `‖aᵢ‖ ≤ μ ^ (d - i)`, in an ultrametric seminormed ring.
-* `Multiset.apply_esymm_le_pow`: `f (s.esymm k) ≤ M ^ k` when `f a ≤ M` on `s` and `k ≤ card s`.
-* `Polynomial.Monic.apply_coeff_le_pow_of_card_roots`: `f aᵢ ≤ M ^ (d - i)` when `p` has `d` roots,
-  all with `f`-value at most `M`.
+* {forward}`Polynomial.Monic.apply_le_iSup_apply_coeff_rpow_of_eval_eq_zero`: over every ring,
+  $`f(x) \le \sup_{i < d} f(a_i)^{1 / (d - i)}`, for every $`f : R \to \mathbb{R}` as above
+  (nonnegative, submultiplicative, power-multiplicative and nonarchimedean, with $`f(0) = 0`).
+* {forward}`Polynomial.Monic.exists_norm_pow_le_mul_pow_of_eval_eq_zero`:
+  $`\|x^k\| \le D \cdot \mu^k` for a root $`x` of a monic polynomial with
+  $`\|a_i\| \le \mu^{d - i}`, in an ultrametric seminormed ring.
+* {forward}`Multiset.apply_esymm_le_pow`: $`f(\operatorname{esymm}(s, k)) \le M^k` when $`f a \le M`
+  on $`s` and $`k \le \operatorname{card} s`.
+* {forward}`Polynomial.Monic.apply_coeff_le_pow_of_card_roots`: $`f a_i \le M^{d - i}` when $`p` has
+  $`d` roots, all with $`f`-value at most $`M`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §3.1.2
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §3.1.2
   (Proposition 1) and §3.8.1.
 -/
 
@@ -67,10 +77,11 @@ namespace Polynomial.Monic
 
 variable {R : Type*} [Ring R] {f : R → ℝ} {p : R[X]} {x : R}
 
-/-- **Root bound for monic polynomials.** A root `x` of a monic polynomial `p` of degree `d` over
-any ring satisfies `f x ≤ ⨆ i < d, f (p.coeff i) ^ (1 / (d - i))`, for every nonarchimedean,
-power-multiplicative, nonnegative, submultiplicative real-valued function `f : R → ℝ` with
-`f 0 = 0`, such as a nonarchimedean power-multiplicative ring seminorm. -/
+/-- *Root bound for monic polynomials.* A root {lean}`x` of a monic polynomial {lean}`p` of degree
+$`d` over any ring satisfies $`f(x) \le \sup_{i < d} f(\operatorname{coeff}(p, i))^{1 / (d - i)}`,
+for every nonarchimedean, power-multiplicative, nonnegative, submultiplicative real-valued function
+$`f : R \to \mathbb{R}` with {lean}`f 0 = 0`, such as a nonarchimedean power-multiplicative ring
+seminorm. -/
 theorem apply_le_iSup_apply_coeff_rpow_of_eval_eq_zero (hp : p.Monic) (hf0 : f 0 = 0)
     (hf_nn : ∀ a, 0 ≤ f a) (hf_mul : ∀ a b, f (a * b) ≤ f a * f b) (hf_pm : IsPowMul f)
     (hf_na : IsNonarchimedean f) (hx : p.eval x = 0) :
@@ -89,11 +100,12 @@ end Polynomial.Monic
 
 namespace Polynomial.Monic
 
-/-- **Powers of a root of a monic polynomial with small coefficients.** In an ultrametric
-seminormed ring, let `x` be a root of a monic polynomial `p` of degree `d` with
-`‖p.coeff i‖ ≤ μ ^ (d - i)` for every `i < d`. Then the powers of `x` grow at most like those of
-`μ`: `‖x ^ k‖ ≤ D * μ ^ k` for some constant `D` and every `k`. The norm need not be
-power-multiplicative, so `x` itself may have norm larger than `μ`. -/
+/-- *Powers of a root of a monic polynomial with small coefficients.* In an ultrametric seminormed
+ring, let {lean}`x` be a root of a monic polynomial {lean}`p` of degree $`d` with
+$`\|\operatorname{coeff}(p, i)\| \le \mu^{d - i}` for every $`i < d`. Then the powers of {lean}`x`
+grow at most like those of {lean}`μ`: $`\|x^k\| \le D \cdot \mu^k` for some constant $`D` and every
+$`k`. The norm need not be power-multiplicative, so {lean}`x` itself may have norm larger than
+{lean}`μ`. -/
 theorem exists_norm_pow_le_mul_pow_of_eval_eq_zero {R : Type*} [SeminormedRing R]
     [IsUltrametricDist R] {p : R[X]} (hp : p.Monic) {x : R} (hx : p.eval x = 0) {μ : ℝ}
     (hμ : 0 < μ) (hc : ∀ i < p.natDegree, ‖p.coeff i‖ ≤ μ ^ (p.natDegree - i)) :
@@ -137,10 +149,11 @@ open Polynomial
 variable {R F : Type*} [CommRing R] [FunLike F R ℝ] [RingSeminormClass F R ℝ] {f : F}
 
 /-- The elementary symmetric functions of a multiset are bounded by powers of a bound on its
-elements: if `f a ≤ M` for every `a ∈ s`, then `f (s.esymm k) ≤ M ^ k` for every `k` up to the
-cardinality of `s`, for every nonarchimedean ring seminorm `f` with `f 1 ≤ 1`. This adapts the
-coefficient half of the proof of Mathlib's `max_norm_root_eq_spectralValue`
-([BGR] §3.1.2, Proposition 1(2)). -/
+elements: if $`f a \le M` for every $`a \in s`, then {lean}`f (s.esymm k) ≤ M ^ k` for every
+{lean}`k` up to the cardinality of {lean}`s`, for every nonarchimedean ring seminorm {lean}`f` with
+{lean}`f 1 ≤ 1`. This adapts the coefficient half of the proof of Mathlib's
+{name (scope := "Mathlib.Analysis.Normed.Unbundled.SpectralNorm")}`max_norm_root_eq_spectralValue`
+(\[BGR\] §3.1.2, Proposition 1(2)). -/
 theorem Multiset.apply_esymm_le_pow (hf1 : f 1 ≤ 1) (hf_na : IsNonarchimedean f)
     {s : Multiset R} {M : ℝ} (hM : ∀ a ∈ s, f a ≤ M) {k : ℕ} (hk : k ≤ Multiset.card s) :
     f (s.esymm k) ≤ M ^ k := by
@@ -155,11 +168,11 @@ theorem Multiset.apply_esymm_le_pow (hf1 : f 1 ≤ 1) (hf_na : IsNonarchimedean 
         fun a ha ↦ hM a (hts a ha)
     _ = M ^ k := by rw [ht]
 
-/-- **Coefficients are bounded by the roots.** If a monic polynomial `p` of degree `d` over a
-domain has `d` roots counted with multiplicity, and `f a ≤ M` for every root `a`, then
-`f (p.coeff i) ≤ M ^ (d - i)` for every `i`, for every nonarchimedean ring seminorm `f` with
-`f 1 ≤ 1`. This complements
-`Polynomial.Monic.apply_le_iSup_apply_coeff_rpow_of_eval_eq_zero`. -/
+/-- *Coefficients are bounded by the roots.* If a monic polynomial {lean}`p` of degree $`d` over a
+domain has $`d` roots counted with multiplicity, and $`f a \le M` for every root $`a`, then
+$`f(\operatorname{coeff}(p, i)) \le M^{d - i}` for every {lean}`i`, for every nonarchimedean ring
+seminorm {lean}`f` with {lean}`f 1 ≤ 1`. This complements
+{name}`Polynomial.Monic.apply_le_iSup_apply_coeff_rpow_of_eval_eq_zero`. -/
 theorem Polynomial.Monic.apply_coeff_le_pow_of_card_roots [IsDomain R] {p : R[X]} (hp : p.Monic)
     (hf1 : f 1 ≤ 1) (hf_na : IsNonarchimedean f)
     (hroots : Multiset.card p.roots = p.natDegree) {M : ℝ} (hM : ∀ a ∈ p.roots, f a ≤ M)

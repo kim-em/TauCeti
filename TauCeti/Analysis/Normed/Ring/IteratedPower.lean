@@ -12,39 +12,49 @@ import Mathlib.Analysis.Normed.Group.Ultra
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Normed.Ring.Ultra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric contraction and convergence of iterated powers
 
-In an ultrametric seminormed ring `R`, commuting elements `x` and `y` in the closed unit ball
-satisfy `‖x ^ q - y ^ q‖ ≤ max ‖x - y‖ ‖(q : R)‖ * ‖x - y‖`
-(`TauCeti.norm_pow_sub_pow_le_max_mul`). Iterating `n` times gives the exponential contraction
-`‖x ^ q ^ n - y ^ q ^ n‖ ≤ max ‖x - y‖ ‖(q : R)‖ ^ n * ‖x - y‖`
-(`TauCeti.norm_pow_pow_sub_pow_pow_le`).
+In an ultrametric seminormed ring $`R`, commuting elements $`x` and $`y` in the closed unit ball
+satisfy $`\|x^q - y^q\| \le \max \|x - y\| \|(q : R)\| \cdot \|x - y\|`
+({forward}`TauCeti.norm_pow_sub_pow_le_max_mul`). Iterating $`n` times gives the exponential
+contraction $`\|x^{q^n} - y^{q^n}\| \le \max \|x - y\| \|(q : R)\|^n \cdot \|x - y\|`
+({forward}`TauCeti.norm_pow_pow_sub_pow_pow_le`).
 
-Consequently, whenever `‖(q : R)‖ < 1`, `‖y‖ ≤ 1`, `y ^ q = y`, and `‖x - y‖ < 1`, the iterated
-powers `x ^ q ^ n` converge to `y` as `n → ∞` (`TauCeti.tendsto_pow_pow_of_norm_sub_lt_one`), and
-in particular when `‖1‖ = 1`, `u ^ q ^ n → 1` whenever `‖u - 1‖ < 1`
-(`TauCeti.tendsto_pow_pow_nhds_one_of_norm_sub_one_lt_one`).
+Consequently, whenever $`\|(q : R)\| < 1`, $`\|y\| \le 1`, $`y^q = y`, and $`\|x - y\| < 1`, the
+iterated powers $`x^{q^n}` converge to $`y` as $`n \to \infty`
+({forward}`TauCeti.tendsto_pow_pow_of_norm_sub_lt_one`), and in particular when $`\|1\| = 1`,
+$`u^{q^n} \to 1` whenever $`\|u - 1\| < 1`
+({forward}`TauCeti.tendsto_pow_pow_nhds_one_of_norm_sub_one_lt_one`).
 
 ## Main results
 
-* `TauCeti.norm_pow_sub_pow_le_max_mul`:
-  `‖x ^ q - y ^ q‖ ≤ max ‖x - y‖ ‖(q : R)‖ * ‖x - y‖` for commuting `x, y` with `‖x‖, ‖y‖ ≤ 1`.
-* `TauCeti.norm_pow_pow_sub_pow_pow_le`:
-  `‖x ^ q ^ n - y ^ q ^ n‖ ≤ max ‖x - y‖ ‖(q : R)‖ ^ n * ‖x - y‖`.
-* `TauCeti.tendsto_pow_pow_of_norm_sub_lt_one`:
-  `x ^ q ^ n → y` when `Commute x y`, `‖y‖ ≤ 1`, `‖x - y‖ < 1`, `‖(q : R)‖ < 1`, and `y ^ q = y`.
-* `TauCeti.tendsto_pow_pow_nhds_one_of_norm_sub_one_lt_one`:
-  `u ^ q ^ n → 1` when `‖1‖ = 1`, `‖u - 1‖ < 1`, and `‖(q : R)‖ < 1`.
+* {forward}`TauCeti.norm_pow_sub_pow_le_max_mul`:
+  $`\|x^q - y^q\| \le \max \|x - y\| \|(q : R)\| \cdot \|x - y\|` for commuting $`x, y` with
+  $`\|x\|, \|y\| \le 1`.
+* {forward}`TauCeti.norm_pow_pow_sub_pow_pow_le`:
+  $`\|x^{q^n} - y^{q^n}\| \le \max \|x - y\| \|(q : R)\|^n \cdot \|x - y\|`.
+* {forward}`TauCeti.tendsto_pow_pow_of_norm_sub_lt_one`: $`x^{q^n} \to y` when {name}`Commute` $`x`
+  $`y`, $`\|y\| \le 1`, $`\|x - y\| < 1`, $`\|(q : R)\| < 1`, and $`y^q = y`.
+* {forward}`TauCeti.tendsto_pow_pow_nhds_one_of_norm_sub_one_lt_one`:
+  $`u^{q^n} \to 1` when $`\|1\| = 1`, $`\|u - 1\| < 1`, and $`\|(q : R)\| < 1`.
 
 ## Provenance
 
-Adapted from `New.tendsto_pow_pow_of_norm_sub_one_lt` and `New.tendsto_pow_pow_of_residue_eq` in
-`grh/src/Lib/General/NumberTheory/PadicLimitsValuation.lean` of https://github.com/lsernau/grh-lean
-(commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `ℂ_[p]` and `p ∣ q` to arbitrary ultrametric seminormed rings with `‖(q : R)‖ < 1`,
-and strengthened with explicit quantitative power-difference bounds.
+Adapted from the source's lemma on convergence of iterated powers of elements within distance less
+than one of one and the source's lemma on convergence of iterated powers of elements with the same
+residue in [grh/src/Lib/General/NumberTheory/PadicLimitsValuation.lean][PadicLimitsValuation] of
+https://github.com/lsernau/grh-lean (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from $`\mathbb{C}_p` and $`p \mid q` to arbitrary ultrametric seminormed rings
+with $`\|(q : R)\| < 1`, and strengthened with explicit quantitative power-difference bounds.
+
+[PadicLimitsValuation]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/NumberTheory/PadicLimitsValuation.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -53,8 +63,8 @@ namespace TauCeti
 
 variable {R : Type*} [SeminormedRing R] [IsUltrametricDist R]
 
-/-- In an ultrametric seminormed ring, commuting elements `x, y` in the closed unit ball satisfy
-`‖x ^ q - y ^ q‖ ≤ max ‖x - y‖ ‖(q : R)‖ * ‖x - y‖`. -/
+/-- In an ultrametric seminormed ring, commuting elements $`x, y` in the closed unit ball satisfy
+$`\|x^q - y^q\| \le \max \|x - y\| \|(q : R)\| \cdot \|x - y\|`. -/
 theorem norm_pow_sub_pow_le_max_mul {x y : R} (hxy : Commute x y) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1)
     (q : ℕ) : ‖x ^ q - y ^ q‖ ≤ max ‖x - y‖ ‖(q : R)‖ * ‖x - y‖ := by
   rcases q with _ | q
@@ -80,9 +90,9 @@ theorem norm_pow_sub_pow_le_max_mul {x y : R} (hxy : Commute x y) (hx : ‖x‖ 
   rw [← hxy.geom_sum₂_mul (q + 1)]
   exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_right htot (norm_nonneg _))
 
-/-- Iterating `TauCeti.norm_pow_sub_pow_le_max_mul`: in an ultrametric seminormed ring, commuting
-elements `x, y` in the closed unit ball satisfy
-`‖x ^ q ^ n - y ^ q ^ n‖ ≤ max ‖x - y‖ ‖(q : R)‖ ^ n * ‖x - y‖`. -/
+/-- Iterating {name}`TauCeti.norm_pow_sub_pow_le_max_mul`: in an ultrametric seminormed ring,
+commuting elements $`x, y` in the closed unit ball satisfy
+$`\|x^{q^n} - y^{q^n}\| \le \max \|x - y\| \|(q : R)\|^n \cdot \|x - y\|`. -/
 theorem norm_pow_pow_sub_pow_pow_le {x y : R} (hxy : Commute x y) (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1)
     (q n : ℕ) : ‖x ^ q ^ n - y ^ q ^ n‖ ≤ max ‖x - y‖ ‖(q : R)‖ ^ n * ‖x - y‖ := by
   rcases q with _ | q
@@ -101,8 +111,8 @@ theorem norm_pow_pow_sub_pow_pow_le {x y : R} (hxy : Commute x y) (hx : ‖x‖ 
     rw [pow_succ (q + 1) n, pow_mul, pow_mul, pow_succ' _ n, mul_assoc]
     exact hstep.trans (mul_le_mul (max_le_max hih1 le_rfl) ih (norm_nonneg _) (by positivity))
 
-/-- In an ultrametric seminormed ring, if `x` and `y` commute, `‖y‖ ≤ 1`, `‖x - y‖ < 1`,
-`‖(q : R)‖ < 1`, and `y ^ q = y`, then `x ^ q ^ n → y` as `n → ∞`. -/
+/-- In an ultrametric seminormed ring, if {lean}`x` and {lean}`y` commute, $`\|y\| \le 1`,
+$`\|x - y\| < 1`, $`\|(q : R)\| < 1`, and $`y^q = y`, then $`x^{q^n} \to y` as $`n \to \infty`. -/
 theorem tendsto_pow_pow_of_norm_sub_lt_one {x y : R} (hxy : Commute x y) (hy : ‖y‖ ≤ 1)
     (hsub : ‖x - y‖ < 1) {q : ℕ} (hq : ‖(q : R)‖ < 1) (hyq : y ^ q = y) :
     Filter.Tendsto (fun n : ℕ ↦ x ^ q ^ n) Filter.atTop (nhds y) := by
@@ -121,8 +131,8 @@ theorem tendsto_pow_pow_of_norm_sub_lt_one {x y : R} (hxy : Commute x y) (hy : �
     simpa only [zero_mul] using
       (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) hlt).mul_const ‖x - y‖
 
-/-- In an ultrametric seminormed ring with `‖1‖ = 1`, if `‖u - 1‖ < 1` and `‖(q : R)‖ < 1`, then
-`u ^ q ^ n → 1` as `n → ∞`. -/
+/-- In an ultrametric seminormed ring with $`\|1\| = 1`, if $`\|u - 1\| < 1` and $`\|(q : R)\| < 1`,
+then $`u^{q^n} \to 1` as $`n \to \infty`. -/
 theorem tendsto_pow_pow_nhds_one_of_norm_sub_one_lt_one [NormOneClass R] {u : R}
     (hu : ‖u - 1‖ < 1) {q : ℕ} (hq : ‖(q : R)‖ < 1) :
     Filter.Tendsto (fun n : ℕ ↦ u ^ q ^ n) Filter.atTop (nhds 1) :=

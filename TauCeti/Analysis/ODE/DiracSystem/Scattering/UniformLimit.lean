@@ -10,6 +10,8 @@ public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Bound
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Topology.UniformSpace.UniformConvergence.Complete
 
+set_option doc.verso true
+
 /-!
 # Uniform convergence of Dirac scattering truncations
 

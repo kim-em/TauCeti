@@ -7,35 +7,40 @@ module
 
 public import TauCeti.Analysis.ODE.CenterEquation.WeightedSpace
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted spaces at two degenerate ends
 
-The spaces `W_u` and `L_u` of `TauCeti.Analysis.ODE.CenterEquation.WeightedSpace` are the
+The spaces $`W_u` and $`L_u` of {module}`TauCeti.Analysis.ODE.CenterEquation.WeightedSpace` are the
 completions of the test functions on the line in norms built from weight data
-`TauCeti.DegenerateEndWeight`: a weight `σ` and a family of operators `P`. The tail weight data
-`TauCeti.DegenerateEndWeight.ofVelocity` of a trajectory treats a degenerate end at `+∞`, with a
-nondegenerate end at `-∞`. This file treats a trajectory with degenerate ends at both `-∞` and
-`+∞`.
+{name}`TauCeti.DegenerateEndWeight`: a weight $`\sigma` and a family of operators $`P`. The tail
+weight data {name}`TauCeti.DegenerateEndWeight.ofVelocity` of a trajectory treats a degenerate end
+at $`+\infty`, with a nondegenerate end at $`-\infty`. This file treats a trajectory with degenerate
+ends at both $`-\infty` and $`+\infty`.
 
-The weight data `TauCeti.DegenerateEndWeight.ofVelocityBothEnds` has the weight `‖v‖⁻¹` on the
-whole line, which is the weight of each degenerate tail, and the longitudinal projections onto the
-lines `ℝ ∙ v s`. The two tails are estimated independently: pointwise
-`|(σ^{1/2})'| ≤ (‖v'‖ / ‖v‖) σ^{1/2}` (`TauCeti.abs_deriv_sqrt_inv_norm_le`) and
-`σ ‖Π_L'‖ ≤ ((‖v'‖ / ‖v‖) σ^{1/2}) σ^{1/2}` (`TauCeti.inv_norm_mul_norm_deriv_starProjection_le`),
-and the fold estimates at each end bound `‖v'‖ / ‖v‖` and `(‖v'‖ / ‖v‖) σ^{1/2}` there
-(`TauCeti.isBigO_norm_mul_inv_norm_one`,
-`TauCeti.isBigO_norm_mul_inv_norm_mul_sqrt_inv_norm_one`, and at `-∞`
-`TauCeti.isBigO_norm_mul_inv_norm_one_atBot`,
-`TauCeti.isBigO_norm_mul_inv_norm_mul_sqrt_inv_norm_one_atBot`). So under the fold estimates
-`s⁻² = O(‖v s‖)`, `v' = O(|s|⁻³)` at both ends the derivative of test functions is bounded from
-`W_u` to `L_u`
-(`TauCeti.DegenerateEndWeight.exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityBothEnds`).
+The weight data {forward}`TauCeti.DegenerateEndWeight.ofVelocityBothEnds` has the weight
+$`\|v\|^{-1}` on the whole line, which is the weight of each degenerate tail, and the longitudinal
+projections onto the lines $`\mathbb{R} \cdot v s`. The two tails are estimated independently:
+pointwise $`|(\sigma^{1/2})'| \le (\|v'\| / \|v\|) \sigma^{1/2}`
+({name}`TauCeti.abs_deriv_sqrt_inv_norm_le`) and
+$`\sigma \|\Pi_L'\| \le ((\|v'\| / \|v\|) \sigma^{1/2}) \sigma^{1/2}`
+({name}`TauCeti.inv_norm_mul_norm_deriv_starProjection_le`), and the fold estimates at each end
+bound $`\|v'\| / \|v\|` and $`(\|v'\| / \|v\|) \sigma^{1/2}` there
+({name}`TauCeti.isBigO_norm_mul_inv_norm_one`,
+{name}`TauCeti.isBigO_norm_mul_inv_norm_mul_sqrt_inv_norm_one`, and at $`-\infty`
+{name}`TauCeti.isBigO_norm_mul_inv_norm_one_atBot`,
+{name}`TauCeti.isBigO_norm_mul_inv_norm_mul_sqrt_inv_norm_one_atBot`). So under the fold estimates
+$`s^{-2} = O(\|v s\|)`, $`v' = O(|s|^{-3})` at both ends the derivative of test functions is bounded
+from $`W_u` to $`L_u`
+({forward}`TauCeti.DegenerateEndWeight.exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityBothEnds`).
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
-  I*, arXiv:math/0111313, §§5–6, and *II*, arXiv:math/0505013 (degenerate ends at birth–death
+  I*, arXiv:math/0111313, §§5–6, and _II_, arXiv:math/0505013 (degenerate ends at birth–death
   points).
 -/
 
@@ -52,10 +57,10 @@ namespace DegenerateEndWeight
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {v : ℝ → E}
 
-/-- **The weight data of two degenerate ends.** For a trajectory whose velocity `v = u_s` is
-smooth and never vanishes, with degenerate ends at both `-∞` and `+∞`: the weight `‖v‖⁻¹` on the
-whole line, which is the weight of each degenerate tail, and the longitudinal projections onto
-the lines `ℝ ∙ v s`. -/
+/-- *The weight data of two degenerate ends.* For a trajectory whose velocity $`v = u_s` is smooth
+and never vanishes, with degenerate ends at both $`-\infty` and $`+\infty`: the weight $`\|v\|^{-1}`
+on the whole line, which is the weight of each degenerate tail, and the longitudinal projections
+onto the lines $`\mathbb{R} \cdot v s`. -/
 def ofVelocityBothEnds (v : ℝ → E) (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v s ≠ 0) :
     DegenerateEndWeight E where
   weight s := ‖v s‖⁻¹
@@ -65,7 +70,7 @@ def ofVelocityBothEnds (v : ℝ → E) (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v
     fun s ↦ (inv_pos.2 (norm_pos_iff.2 (hne s))).ne'
   contDiff_proj := hv.starProjection_span_singleton hne
 
-/-- The weight of two degenerate ends is `‖v‖⁻¹`. -/
+/-- The weight of two degenerate ends is $`\|v\|^{-1}`. -/
 @[simp]
 theorem ofVelocityBothEnds_weight (hv : ContDiff ℝ ∞ v) (hne : ∀ s, v s ≠ 0) (s : ℝ) :
     (ofVelocityBothEnds v hv hne).weight s = ‖v s‖⁻¹ :=
@@ -116,12 +121,12 @@ theorem exists_bound_ofVelocityBothEnds (hv : ContDiff ℝ ∞ v) (hne : ∀ s, 
 
 variable (q : ℝ≥0∞) [Fact (1 ≤ q)]
 
-/-- **The derivative is bounded from `W_u` to `L_u` along two degenerate ends.** Let the velocity
-`v = u_s` of a trajectory be smooth and never vanish, and satisfy the fold estimates
-`s⁻² = O(‖v s‖)` and `v' = O(|s|⁻³)` at both `+∞` and `-∞`; only the lower bound on `‖v‖` is
-needed. Then for the weight data
-`TauCeti.DegenerateEndWeight.ofVelocityBothEnds`, `‖ξ'‖_{L_u} ≤ C ‖ξ‖_{W_u}` for every test
-function `ξ`. -/
+/-- *The derivative is bounded from $`W_u` to $`L_u` along two degenerate ends.* Let the velocity
+$`v = u_s` of a trajectory be smooth and never vanish, and satisfy the fold estimates
+$`s^{-2} = O(\|v s\|)` and $`v' = O(|s|^{-3})` at both $`+\infty` and $`-\infty`; only the lower
+bound on $`\|v\|` is needed. Then for the weight data
+{name}`TauCeti.DegenerateEndWeight.ofVelocityBothEnds`, $`\|\xi'\|_{L_u} \le C \|\xi\|_{W_u}` for
+every test function $`\xi`. -/
 theorem exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityBothEnds (hv : ContDiff ℝ ∞ v)
     (hne : ∀ s, v s ≠ 0) (hfold : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖v s‖)
     (hfold' : deriv v =O[atTop] fun s : ℝ ↦ (s ^ 3)⁻¹)
@@ -132,10 +137,10 @@ theorem exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityBothEnds (hv : 
   obtain ⟨K, hρ, hP⟩ := exists_bound_ofVelocityBothEnds hv hne hfold hfold' hfoldBot hfoldBot'
   exact ⟨1 + 2 * K, (ofVelocityBothEnds v hv hne).norm_weightedLpEmbedding_lineDerivOp_le q hρ hP⟩
 
-/-- **The derivative `∂_s : W_u → L_u` on test functions along two degenerate ends.** Under the
-hypotheses of
-`TauCeti.DegenerateEndWeight.exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityBothEnds`,
-the continuous extension `TauCeti.DegenerateEndWeight.derivCLM` is the derivative on test
+/-- *The derivative $`\partial_s : W_u \to L_u` on test functions along two degenerate ends.* Under
+the hypotheses of
+{name}`TauCeti.DegenerateEndWeight.exists_norm_weightedLpEmbedding_lineDerivOp_le_ofVelocityBothEnds`,
+the continuous extension {name}`TauCeti.DegenerateEndWeight.derivCLM` is the derivative on test
 functions. -/
 theorem derivCLM_toWeightedSobolev_ofVelocityBothEnds [CompleteSpace E] (hv : ContDiff ℝ ∞ v)
     (hne : ∀ s, v s ≠ 0) (hfold : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖v s‖)

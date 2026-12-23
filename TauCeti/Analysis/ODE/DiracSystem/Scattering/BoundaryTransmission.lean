@@ -9,6 +9,8 @@ public import TauCeti.Analysis.ODE.DiracSystem.Scattering.TransmissionLimit
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Boundary.Function
 import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Boundary.Uniqueness
 
+set_option doc.verso true
+
 /-!
 # Boundary transmission for square-integrable Dirac scattering
 
@@ -18,7 +20,7 @@ boundary values.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -56,9 +58,9 @@ private theorem ae_reciprocalTransmissionBoundary_ne_zero
     (norm_inv_diracScatteringALimit_le_one_of_memLp hq)
     ⟨I, by simp, inv_ne_zero (diracScatteringALimit_ne_zero q I)⟩
 
-/-- For a potential square-integrable on the positive half-line, for almost every `x` the boundary
-transmission at `x` is nonzero and is the limit of the transmission through every nontangential
-cone at `x`. -/
+/-- For a potential square-integrable on the positive half-line, for almost every $`x` the boundary
+transmission at $`x` is nonzero and is the limit of the transmission through every nontangential
+cone at $`x`. -/
 theorem ae_ne_zero_and_tendsto_nontangentialFilter_diracScatteringABoundary
     (hq : MemLp q 2 (volume.restrict (Ici 0))) :
     ∀ᵐ x : ℝ, diracScatteringABoundary q x ≠ 0 ∧

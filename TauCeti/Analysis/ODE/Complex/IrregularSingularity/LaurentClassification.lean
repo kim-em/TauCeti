@@ -8,48 +8,55 @@ module
 public import TauCeti.RingTheory.LaurentSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.Exp
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal meromorphic classification of diagonal normal forms
 
-A linear system `z^(r+1) Y′ = A(z) Y` at an irregular singular point of Poincaré rank `r` has,
-when the eigenvalues of `A(0)` are distinct, a formal normal form `diag(Λ₁, …, Λₙ)` with
-polynomials `Λⱼ` of degree at most `r`. A gauge transformation `T` over the Laurent series carries
-the system with matrix `B` to the one with matrix `A` when `X^(r+1) T′ = A T - T B`. This file
-determines when two diagonal normal forms are related by an invertible gauge transformation over
-the Laurent series, and which gauge transformations carry a normal form to itself.
+A linear system $`z^{r+1} Y' = A(z) Y` at an irregular singular point of Poincaré rank $`r` has,
+when the eigenvalues of $`A(0)` are distinct, a formal normal form
+$`\operatorname{diag}(\Lambda_1, \ldots, \Lambda_n)` with polynomials $`\Lambda_j` of degree at most
+$`r`. A gauge transformation $`T` over the Laurent series carries the system with matrix $`B` to the
+one with matrix $`A` when $`X^{r+1} T' = A T - T B`. This file determines when two diagonal normal
+forms are related by an invertible gauge transformation over the Laurent series, and which gauge
+transformations carry a normal form to itself.
 
-For diagonal matrices the gauge equation splits into the scalar equations
-`X^(r+1) t′ = c t` with `c = Λᵢ - Λ'ⱼ`. Comparing the coefficients of lowest order in this equation
-gives everything: if `t` has order `v` and leading coefficient `a`, and `c` has no coefficient below
-`Xᵏ` with `k ≤ r`, then `cₖ a` is `v a` for `k = r` and `0` for `k < r`.
+For diagonal matrices the gauge equation splits into the scalar equations $`X^{r+1} t' = c t` with
+$`c = \Lambda_i - \Lambda'_j`. Comparing the coefficients of lowest order in this equation gives
+everything: if $`t` has order $`v` and leading coefficient $`a`, and $`c` has no coefficient below
+$`X^k` with $`k \le r`, then $`c_k a` is $`v a` for $`k = r` and $`0` for $`k < r`.
 
 The classification holds over any integral domain, in any characteristic. The description of the
-isotropy holds over any commutative ring `R` without additive torsion, in particular over every
-commutative `ℂ`-algebra, when `r ≥ 1` and the differences `Λᵢ(0) - Λⱼ(0)`, `i ≠ j`, are not zero
-divisors. For `r = 0` it fails: for `Λ = (0, 1)` the matrix whose only nonzero entry is `X⁻¹`, at
-`(0, 1)`, is a gauge transformation of `diag(Λ)` to itself.
+isotropy holds over any commutative ring $`R` without additive torsion, in particular over every
+commutative $`\mathbb{C}`-algebra, when $`r \ge 1` and the differences
+$`\Lambda_i(0) - \Lambda_j(0)`, $`i \ne j`, are not zero divisors. For $`r = 0` it fails: for
+$`\Lambda = (0, 1)` the matrix whose only nonzero entry is $`X^{-1}`, at $`(0, 1)`, is a gauge
+transformation of $`\operatorname{diag}(\Lambda)` to itself.
 
 ## Main definitions
 
-* `TauCeti.laurentNormalForm Λ`: the matrix `diag(Λ₁, …, Λₙ)` over the Laurent series.
+* {forward_lean (ns := TauCeti)}`laurentNormalForm Λ`: the matrix
+  $`\operatorname{diag}(\Lambda_1, \ldots, \Lambda_n)` over the Laurent series.
 
 ## Main results
 
-* `TauCeti.coeff_mul_leadingCoeff_of_laurent_solution`: the comparison of the terms of lowest order
-  in `X^(r+1) t′ = c t`.
-* `TauCeti.exists_ne_zero_laurent_solution_iff`: over a domain, for a polynomial
-  `c` of degree at most `r`, the equation `X^(r+1) t′ = c t` has a nonzero Laurent series solution
-  if and only if `c = m X^r` for an integer `m`. The order of such a solution
-  is such an `m` (`TauCeti.eq_order_mul_X_pow_of_laurent_solution`).
-* `TauCeti.exists_laurent_solution_X_pow_succ`: the bound on the degree is needed, since `exp X`
-  solves the equation for `c = X^(r+1)`.
-* `TauCeti.formallyEquivalent_iff`: over an integral domain, two normal forms of degree at most `r`
-  are related by an invertible gauge transformation over the Laurent series if and only if there is
-  a permutation `σ` with `Λᵢ - Λ'_{σ i} = mᵢ X^r` for integers `mᵢ`.
-* `TauCeti.laurentNormalForm_isotropy_iff`: for `r ≥ 1`, when the differences `Λᵢ(0) - Λⱼ(0)`,
-  `i ≠ j`, are not zero divisors, the gauge transformations of a normal form to itself are the
-  constant diagonal matrices.
+* {forward}`TauCeti.coeff_mul_leadingCoeff_of_laurent_solution`: the comparison of the terms of
+  lowest order in $`X^{r+1} t' = c t`.
+* {forward}`TauCeti.exists_ne_zero_laurent_solution_iff`: over a domain, for a polynomial $`c` of
+  degree at most $`r`, the equation $`X^{r+1} t' = c t` has a nonzero Laurent series solution if and
+  only if $`c = m X^r` for an integer $`m`. The order of such a solution is such an $`m`
+  ({forward}`TauCeti.eq_order_mul_X_pow_of_laurent_solution`).
+* {forward}`TauCeti.exists_laurent_solution_X_pow_succ`: the bound on the degree is needed, since
+  $`\exp X` solves the equation for $`c = X^{r+1}`.
+* {forward}`TauCeti.formallyEquivalent_iff`: over an integral domain, two normal forms of degree at
+  most $`r` are related by an invertible gauge transformation over the Laurent series if and only if
+  there is a permutation $`\sigma` with $`\Lambda_i - \Lambda'_{\sigma i} = m_i X^r` for integers
+  $`m_i`.
+* {forward}`TauCeti.laurentNormalForm_isotropy_iff`: for $`r \ge 1`, when the differences
+  $`\Lambda_i(0) - \Lambda_j(0)`, $`i \ne j`, are not zero divisors, the gauge transformations of a
+  normal form to itself are the constant diagonal matrices.
 
 ## References
 
@@ -71,10 +78,10 @@ variable {R : Type*}
 
 section Scalar
 
-/-- **Lowest-order terms of `X^(r+1) t′ = c t`.** If the power series `c` has no coefficients below
-`Xᵏ`, where `k ≤ r`, then for a Laurent series solution `t` the coefficient of `Xᵏ` in `c` times
-the leading coefficient of `t` is `0` for `k < r`, and it is the order of `t` times the leading
-coefficient for `k = r`. -/
+/-- *Lowest-order terms of $`X^{r+1} t' = c t`.* If the power series {lean}`c` has no coefficients
+below $`X^k`, where $`k \le r`, then for a Laurent series solution {lean}`t` the coefficient of
+$`X^k` in {lean}`c` times the leading coefficient of {lean}`t` is $`0` for $`k < r`, and it is the
+order of {lean}`t` times the leading coefficient for $`k = r`. -/
 theorem coeff_mul_leadingCoeff_of_laurent_solution [Ring R] {r k : ℕ} {c : R⟦X⟧} {t : R⸨X⸩}
     (h : single (1 : ℤ) (1 : R) ^ (r + 1) * LaurentSeries.derivative R t = (c : R⸨X⸩) * t)
     (hk : k ≤ r) (hc : ∀ j < k, PowerSeries.coeff j c = 0) :
@@ -97,8 +104,8 @@ theorem coeff_mul_leadingCoeff_of_laurent_solution [Ring R] {r k : ℕ} {c : R�
   · rw [hkr, sub_self, sub_zero, leadingCoeff_eq]
   · rw [coeff_eq_zero_of_lt_order (by omega), smul_zero]
 
-/-- A Laurent series `t` with `X^(r+1) t′ = c t` vanishes when `r ≠ 0` and the constant coefficient
-of the power series `c` is not a left zero divisor. -/
+/-- A Laurent series {lean}`t` with $`X^{r+1} t' = c t` vanishes when $`r \ne 0` and the constant
+coefficient of the power series {lean}`c` is not a left zero divisor. -/
 theorem eq_zero_of_laurent_solution [Ring R] {r : ℕ} (hr : r ≠ 0) {c : R⟦X⟧} {t : R⸨X⸩}
     (hc : IsLeftRegular (PowerSeries.constantCoeff c))
     (h : single (1 : ℤ) (1 : R) ^ (r + 1) * LaurentSeries.derivative R t = (c : R⸨X⸩) * t) :
@@ -107,7 +114,7 @@ theorem eq_zero_of_laurent_solution [Ring R] {r : ℕ} (hr : r ≠ 0) {c : R⟦X
   rw [ite_eq_right hr.symm, PowerSeries.coeff_zero_eq_constantCoeff_apply] at h0
   exact leadingCoeff_eq_zero.mp (hc (h0.trans (mul_zero _).symm))
 
-/-- The monomial `Xᵐ` solves `X^(r+1) t′ = m X^r t`, for every integer `m`. -/
+/-- The monomial $`X^m` solves $`X^{r+1} t' = m X^r t`, for every integer {lean}`m`. -/
 theorem single_one_laurent_solution [Ring R] (r : ℕ) (m : ℤ) :
     single (1 : ℤ) (1 : R) ^ (r + 1) * LaurentSeries.derivative R (single m 1) =
       ((((m : R[X]) * Polynomial.X ^ r : R[X]) : R⟦X⟧) : R⸨X⸩) * single m 1 := by
@@ -117,8 +124,9 @@ theorem single_one_laurent_solution [Ring R] (r : ℕ) (m : ℤ) :
   simp [LaurentSeries.derivative_apply, LaurentSeries.hasseDeriv_single, single_mul_single,
     single_pow, Polynomial.coe_C, -map_intCast]
 
-/-- A nonzero Laurent series `t` over a ring without zero divisors solves `X^(r+1) t′ = c t`, with
-`c` a polynomial of degree at most `r`, only if `c = m X^r`, where `m` is the order of `t`. -/
+/-- A nonzero Laurent series {lean}`t` over a ring without zero divisors solves $`X^{r+1} t' = c t`,
+with {lean}`c` a polynomial of degree at most {lean}`r`, only if $`c = m X^r`, where $`m` is the
+order of {lean}`t`. -/
 theorem eq_order_mul_X_pow_of_laurent_solution [Ring R] [NoZeroDivisors R] {r : ℕ} {c : R[X]}
     (hc : c.natDegree ≤ r) {t : R⸨X⸩} (ht : t ≠ 0)
     (h : single (1 : ℤ) (1 : R) ^ (r + 1) * LaurentSeries.derivative R t =
@@ -146,9 +154,9 @@ theorem eq_order_mul_X_pow_of_laurent_solution [Ring R] [NoZeroDivisors R] {r : 
     · exact hlow k hk
     · exact Polynomial.coeff_eq_zero_of_natDegree_lt (hc.trans_lt hk)
 
-/-- **Laurent solutions of a scalar equation.** Over a domain, commutative or not, the
-equation `X^(r+1) t′ = c t`, with `c` a polynomial of degree at most `r`, has a nonzero Laurent
-series solution if and only if `c = m X^r` for an integer `m`. -/
+/-- *Laurent solutions of a scalar equation.* Over a domain, commutative or not, the equation
+$`X^{r+1} t' = c t`, with {lean}`c` a polynomial of degree at most {lean}`r`, has a nonzero Laurent
+series solution if and only if $`c = m X^r` for an integer $`m`. -/
 theorem exists_ne_zero_laurent_solution_iff [Ring R] [IsDomain R] {r : ℕ} (c : R[X])
     (hc : c.natDegree ≤ r) :
     (∃ t : R⸨X⸩, t ≠ 0 ∧ single (1 : ℤ) (1 : R) ^ (r + 1) * LaurentSeries.derivative R t =
@@ -158,8 +166,9 @@ theorem exists_ne_zero_laurent_solution_iff [Ring R] [IsDomain R] {r : ℕ} (c :
   rintro ⟨m, rfl⟩
   exact ⟨single m 1, single_ne_zero (one_ne_zero (α := R)), single_one_laurent_solution r m⟩
 
-/-- The bound on the degree of `c` in `TauCeti.exists_ne_zero_laurent_solution_iff` is needed:
-over a nontrivial `ℚ`-algebra, `t = exp X` is a nonzero solution of `X^(r+1) t′ = X^(r+1) t`. -/
+/-- The bound on the degree of $`c` in {name}`TauCeti.exists_ne_zero_laurent_solution_iff` is
+needed: over a nontrivial $`\mathbb{Q}`-algebra, $`t = \exp X` is a nonzero solution of
+$`X^{r+1} t' = X^{r+1} t`. -/
 theorem exists_laurent_solution_X_pow_succ [CommRing R] [Nontrivial R] [Algebra ℚ R] (r : ℕ) :
     ∃ t : R⸨X⸩, t ≠ 0 ∧ single (1 : ℤ) (1 : R) ^ (r + 1) * LaurentSeries.derivative R t =
       (((Polynomial.X ^ (r + 1) : R[X]) : R⟦X⟧) : R⸨X⸩) * t := by
@@ -178,22 +187,23 @@ section Matrix
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- The diagonal normal form `diag(Λ₁, …, Λₙ)`, with polynomial entries, as a matrix of Laurent
-series. -/
+/-- The diagonal normal form $`\operatorname{diag}(\Lambda_1, \ldots, \Lambda_n)`, with polynomial
+entries, as a matrix of Laurent series. -/
 noncomputable def laurentNormalForm [Semiring R] (Λ : ι → R[X]) : Matrix ι ι R⸨X⸩ :=
   Matrix.diagonal fun i ↦ ((Λ i : R⟦X⟧) : R⸨X⸩)
 
-/-- The normal form `laurentNormalForm Λ` is the diagonal matrix of the Laurent series `Λᵢ`. -/
+/-- The normal form {lean}`laurentNormalForm Λ` is the diagonal matrix of the Laurent series
+$`\Lambda_i`. -/
 theorem laurentNormalForm_def [Semiring R] (Λ : ι → R[X]) :
     laurentNormalForm Λ = Matrix.diagonal fun i ↦ ((Λ i : R⟦X⟧) : R⸨X⸩) := (rfl)
 
-/-- The diagonal entries of `laurentNormalForm Λ` are the `Λᵢ`. -/
+/-- The diagonal entries of {lean}`laurentNormalForm Λ` are the $`\Lambda_i`. -/
 @[simp]
 theorem laurentNormalForm_apply_eq [Semiring R] (Λ : ι → R[X]) (i : ι) :
     laurentNormalForm Λ i i = ((Λ i : R⟦X⟧) : R⸨X⸩) := by
   rw [laurentNormalForm_def, Matrix.diagonal_apply_eq]
 
-/-- The off-diagonal entries of `laurentNormalForm Λ` vanish. -/
+/-- The off-diagonal entries of {lean}`laurentNormalForm Λ` vanish. -/
 @[simp]
 theorem laurentNormalForm_apply_ne [Semiring R] (Λ : ι → R[X]) {i j : ι} (h : i ≠ j) :
     laurentNormalForm Λ i j = 0 := by
@@ -201,9 +211,9 @@ theorem laurentNormalForm_apply_ne [Semiring R] (Λ : ι → R[X]) {i j : ι} (h
 
 variable [CommRing R] [Fintype ι]
 
-/-- **The gauge equation between diagonal normal forms is entrywise.** The equation
-`X^(r+1) T′ = diag(Λ) T - T diag(Λ')` consists of the scalar equations
-`X^(r+1) Tᵢⱼ′ = (Λᵢ - Λ'ⱼ) Tᵢⱼ`. -/
+/-- *The gauge equation between diagonal normal forms is entrywise.* The equation
+$`X^{r+1} T' = \operatorname{diag}(\Lambda) T - T \operatorname{diag}(\Lambda')` consists of the
+scalar equations $`X^{r+1} T_{ij}' = (\Lambda_i - \Lambda'_j) T_{ij}`. -/
 theorem laurentNormalForm_gauge_iff {r : ℕ} (Λ Λ' : ι → R[X]) (T : Matrix ι ι R⸨X⸩) :
     single (1 : ℤ) (1 : R) ^ (r + 1) • T.map (LaurentSeries.derivative R) =
         laurentNormalForm Λ * T - T * laurentNormalForm Λ' ↔
@@ -213,11 +223,11 @@ theorem laurentNormalForm_gauge_iff {r : ℕ} (Λ Λ' : ι → R[X]) (T : Matrix
     Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal, smul_eq_mul, Polynomial.coe_sub,
     PowerSeries.coe_sub, sub_mul, mul_comm (T _ _)]
 
-/-- **Formal meromorphic classification of normal forms.** Over a commutative ring without zero
+/-- *Formal meromorphic classification of normal forms.* Over a commutative ring without zero
 divisors, for instance an integral domain, two diagonal normal forms with polynomial entries of
-degree at most `r` are related by an invertible gauge transformation over the Laurent series,
-`X^(r+1) T′ = diag(Λ) T - T diag(Λ')`, if and only if they agree up to a permutation of the indices
-and up to integer multiples of `X^r`. -/
+degree at most {lean}`r` are related by an invertible gauge transformation over the Laurent series,
+$`X^{r+1} T' = \operatorname{diag}(\Lambda) T - T \operatorname{diag}(\Lambda')`, if and only if
+they agree up to a permutation of the indices and up to integer multiples of $`X^r`. -/
 theorem formallyEquivalent_iff [NoZeroDivisors R] {r : ℕ} (Λ Λ' : ι → R[X])
     (hΛ : ∀ i, (Λ i).natDegree ≤ r) (hΛ' : ∀ i, (Λ' i).natDegree ≤ r) :
     (∃ T : Matrix ι ι R⸨X⸩, IsUnit T ∧
@@ -251,11 +261,12 @@ theorem formallyEquivalent_iff [NoZeroDivisors R] {r : ℕ} (Λ Λ' : ι → R[X
       · rw [Matrix.diagonal_apply_eq, hm, single_one_laurent_solution]
       · rw [Matrix.diagonal_apply_ne _ hik, map_zero, mul_zero, mul_zero]
 
-/-- **Isotropy of a normal form.** Let `r ≠ 0`, let `R` be a commutative ring without additive
-torsion, for instance a commutative `ℂ`-algebra, and let the differences of the constant
-coefficients `Λᵢ(0) - Λⱼ(0)`, `i ≠ j`, be no zero divisors, for instance units. Then the matrices
-`U` of Laurent series with `X^(r+1) U′ = diag(Λ) U - U diag(Λ)` are exactly the constant diagonal
-matrices. -/
+/-- *Isotropy of a normal form.* Let $`r \ne 0`, let {lean}`R` be a commutative ring without
+additive torsion, for instance a commutative $`\mathbb{C}`-algebra, and let the differences of the
+constant coefficients $`\Lambda_i(0) - \Lambda_j(0)`, $`i \ne j`, be no zero divisors, for instance
+units. Then the matrices {lean}`U` of Laurent series with
+$`X^{r+1} U' = \operatorname{diag}(\Lambda) U - U \operatorname{diag}(\Lambda)` are exactly the
+constant diagonal matrices. -/
 theorem laurentNormalForm_isotropy_iff [IsAddTorsionFree R] {r : ℕ} (hr : r ≠ 0) {Λ : ι → R[X]}
     (hΛ : Pairwise fun i j ↦ IsLeftRegular ((Λ i).coeff 0 - (Λ j).coeff 0))
     (U : Matrix ι ι R⸨X⸩) :

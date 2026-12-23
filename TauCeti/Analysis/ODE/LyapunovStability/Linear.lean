@@ -7,21 +7,26 @@ module
 
 public import TauCeti.Analysis.ODE.LyapunovStability.Basic
 import TauCeti.Analysis.ODE.ScalarLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stability of scalar linear fields
 
-For `a : ℝ`, the forward solutions of `x′ = a • x` on a real normed space `E` from `x` are the
-curves that agree with `t ↦ exp (a * t) • x` at every nonnegative time: this curve is one
-(`TauCeti.exp_smul_mem_forwardSolutions`), and every forward solution equals it on `[0, ∞)`
-(`TauCeti.eq_exp_smul_of_mem_forwardSolutions`). Consequently the origin is exponentially stable
-for `x′ = a • x` when `a < 0` (`TauCeti.isExponentiallyStable_const_smul`), and on a nontrivial
-space it is asymptotically stable, or exponentially stable, exactly when `a < 0`
-(`TauCeti.isAsymptoticallyStable_const_smul_iff`, `TauCeti.isExponentiallyStable_const_smul_iff`).
+For $`a : \mathbb{R}`, the forward solutions of $`x' = a \cdot x` on a real normed space $`E` from
+$`x` are the curves that agree with $`t \mapsto \exp (a \cdot t) \cdot x` at every nonnegative time:
+this curve is one ({forward}`TauCeti.exp_smul_mem_forwardSolutions`), and every forward solution
+equals it on $`[0, \infty)` ({forward}`TauCeti.eq_exp_smul_of_mem_forwardSolutions`). Consequently
+the origin is exponentially stable for $`x' = a \cdot x` when $`a < 0`
+({forward}`TauCeti.isExponentiallyStable_const_smul`), and on a nontrivial space it is
+asymptotically stable, or exponentially stable, exactly when $`a < 0`
+({forward}`TauCeti.isAsymptoticallyStable_const_smul_iff`,
+{forward}`TauCeti.isExponentiallyStable_const_smul_iff`).
 
 ## References
 
-* G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, §6.5.
+* G. Teschl, _Ordinary Differential Equations and Dynamical Systems_, §6.5.
 -/
 
 public section
@@ -32,7 +37,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {a : ℝ} {x : E} {γ : ℝ → E}
 
-/-- The curve `t ↦ exp (a * t) • x` is a forward solution of `x′ = a • x` from `x`. -/
+/-- The curve $`t \mapsto \exp (a \cdot t) \cdot x` is a forward solution of $`x' = a \cdot x` from
+{lean}`x`. -/
 theorem exp_smul_mem_forwardSolutions (a : ℝ) (x : E) :
     (fun t ↦ Real.exp (a * t) • x) ∈ forwardSolutions (fun y ↦ a • y) x := by
   refine mem_forwardSolutions_of_isIntegralCurve (fun t ↦ ?_) (by simp)
@@ -40,8 +46,8 @@ theorem exp_smul_mem_forwardSolutions (a : ℝ) (x : E) :
   rw [mul_one, mul_comm]
   exact (smul_smul _ _ _).symm
 
-/-- Every forward solution of `x′ = a • x` from `x` equals `exp (a * t) • x` at each
-nonnegative time `t`. -/
+/-- Every forward solution of $`x' = a \cdot x` from {lean}`x` equals $`\exp (a \cdot t) \cdot x` at
+each nonnegative time {lean}`t`. -/
 theorem eq_exp_smul_of_mem_forwardSolutions (hγ : γ ∈ forwardSolutions (fun y ↦ a • y) x)
     {t : ℝ} (ht : 0 ≤ t) : γ t = Real.exp (a * t) • x := by
   obtain ⟨h₀, hcurve⟩ := mem_forwardSolutions_iff.mp hγ
@@ -49,7 +55,7 @@ theorem eq_exp_smul_of_mem_forwardSolutions (hγ : γ ∈ forwardSolutions (fun 
   simpa only [sub_zero, h₀] using
     eq_exp_smul_of_hasDerivWithinAt_smul (s := 0) fun s hs ↦ (hcurve s (hsub hs)).mono hsub
 
-/-- For `a < 0` the origin is exponentially stable for `x′ = a • x`. -/
+/-- For $`a < 0` the origin is exponentially stable for $`x' = a \cdot x`. -/
 theorem isExponentiallyStable_const_smul (ha : a < 0) :
     IsExponentiallyStable (fun y : E ↦ a • y) 0 :=
   isExponentiallyStable_iff.mpr ⟨1, one_pos, 1, -a, neg_pos.mpr ha,
@@ -57,8 +63,8 @@ theorem isExponentiallyStable_const_smul (ha : a < 0) :
       rw [eq_exp_smul_of_mem_forwardSolutions hγ ht]
       simp [norm_smul]⟩⟩
 
-/-- On a nontrivial real normed space, the origin is asymptotically stable for `x′ = a • x`
-exactly when `a < 0`. -/
+/-- On a nontrivial real normed space, the origin is asymptotically stable for $`x' = a \cdot x`
+exactly when $`a < 0`. -/
 theorem isAsymptoticallyStable_const_smul_iff [Nontrivial E] :
     IsAsymptoticallyStable (fun y : E ↦ a • y) 0 ↔ a < 0 := by
   refine ⟨fun h ↦ ?_, fun ha ↦ (isExponentiallyStable_const_smul ha).isAsymptoticallyStable⟩
@@ -73,8 +79,8 @@ theorem isAsymptoticallyStable_const_smul_iff [Nontrivial E] :
   rw [norm_zero, hy] at hle
   linarith
 
-/-- On a nontrivial real normed space, the origin is exponentially stable for `x′ = a • x`
-exactly when `a < 0`. -/
+/-- On a nontrivial real normed space, the origin is exponentially stable for $`x' = a \cdot x`
+exactly when $`a < 0`. -/
 theorem isExponentiallyStable_const_smul_iff [Nontrivial E] :
     IsExponentiallyStable (fun y : E ↦ a • y) 0 ↔ a < 0 :=
   ⟨fun h ↦ isAsymptoticallyStable_const_smul_iff.mp h.isAsymptoticallyStable,

@@ -8,46 +8,53 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Meromorphic.Order
 import TauCeti.Analysis.Contour.PolarPart.PartialFraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fuchsian equations of the second order: Fuchs' theorem and the Fuchs relation
 
-Consider the equation `w'' + f(z) w' + g(z) w = 0` with coefficients holomorphic off a finite set
-`A ⊆ ℂ`. It is *Fuchsian* when every point of `A` is a regular singular point, that is `f` has at
-most a simple pole and `g` at most a double pole there, and `∞` is an ordinary or a regular
-singular point, that is `z f(z)` and `z² g(z)` are bounded for large `|z|`.
+Consider the equation $`w'' + f(z) w' + g(z) w = 0` with coefficients holomorphic off a finite set
+$`A \subseteq \mathbb{C}`. It is _Fuchsian_ when every point of $`A` is a regular singular point,
+that is $`f` has at most a simple pole and $`g` at most a double pole there, and $`\infty` is an
+ordinary or a regular singular point, that is $`z f(z)` and $`z^2 g(z)` are bounded for large
+$`|z|`.
 
-**Fuchs' theorem** (`TauCeti.fuchsian_partial_fractions`) says that the coefficients of such an
-equation are rational of a rigid form: there are `A₁`, `B₁`, `C₁` with `∑_{c ∈ A} C₁(c) = 0` and,
-for `z ∉ A`,
+*Fuchs' theorem* ({forward}`TauCeti.fuchsian_partial_fractions`) says that the coefficients of such
+an equation are rational of a rigid form: there are $`A_1`, $`B_1`, $`C_1` with
+$`\sum_{c \in A} C_1(c) = 0` and, for $`z \notin A`,
 
-`f(z) = ∑_{c ∈ A} A₁(c) / (z - c)`,  `g(z) = ∑_{c ∈ A} (B₁(c) / (z - c)² + C₁(c) / (z - c))`.
+$`f(z) = \sum_{c \in A} A_1(c) / (z - c)`,
+$`g(z) = \sum_{c \in A} (B_1(c) / (z - c)^2 + C_1(c) / (z - c))`.
 
-The behaviour at `∞` enters only through `f(z) → 0` and `z g(z) → 0`, which the boundedness of
-`z f(z)` and `z² g(z)` implies. The proof subtracts the principal parts and applies Liouville's
-theorem to the remainder (`TauCeti.Contour.exists_eqOn_sum_sum_div_sub_pow`); the coefficient of
-`1/z` in the expansion of `g` at `∞` is `∑ C₁(c)`, so `z g(z) → 0` forces it to vanish.
+The behaviour at $`\infty` enters only through $`f(z) \to 0` and $`z g(z) \to 0`, which the
+boundedness of $`z f(z)` and $`z^2 g(z)` implies. The proof subtracts the principal parts and
+applies Liouville's theorem to the remainder
+({name}`TauCeti.Contour.exists_eqOn_sum_sum_div_sub_pow`); the coefficient of $`1/z` in the
+expansion of $`g` at $`\infty` is $`\sum C_1(c)`, so $`z g(z) \to 0` forces it to vanish.
 
-In this form the exponents at `c ∈ A` are the roots of `X² + (A₁(c) - 1) X + B₁(c)`, and those at
-`∞`, in the convention that solutions behave like `z^{-ρ}`, are the roots of
-`X² + (1 - ∑ A₁) X + ∑ (B₁(c) + c C₁(c))`. **The Fuchs relation** (`TauCeti.fuchs_relation`) says
-that all these exponents sum to `#A - 1`, the number of singular points (with `∞`) minus `2`. It
-is Vieta's formula: the exponents at `c` sum to `1 - A₁(c)` and those at `∞` to `∑ A₁ - 1`. For
-Heun's equation, with `A = {0, 1, a}`, this is the relation `α + β + 1 = γ + δ + ε`.
+In this form the exponents at $`c \in A` are the roots of $`X^2 + (A_1(c) - 1) X + B_1(c)`, and
+those at $`\infty`, in the convention that solutions behave like $`z^{-\rho}`, are the roots of
+$`X^2 + (1 - \sum A_1) X + \sum (B_1(c) + c C_1(c))`. *The Fuchs relation*
+({forward}`TauCeti.fuchs_relation`) says that all these exponents sum to $`\#A - 1`, the number of
+singular points (with $`\infty`) minus $`2`. It is Vieta's formula: the exponents at $`c` sum to
+$`1 - A_1(c)` and those at $`\infty` to $`\sum A_1 - 1`. For Heun's equation, with
+$`A = \{0, 1, a\}`, this is the relation $`\alpha + \beta + 1 = \gamma + \delta + \varepsilon`.
 
 ## Main results
 
-* `TauCeti.fuchsian_partial_fractions`: Fuchs' theorem in partial fractions.
-* `TauCeti.fuchs_relation`: the exponents of a Fuchsian equation sum to `#A - 1`.
+* {forward}`TauCeti.fuchsian_partial_fractions`: Fuchs' theorem in partial fractions.
+* {forward}`TauCeti.fuchs_relation`: the exponents of a Fuchsian equation sum to $`\#A - 1`.
 
 ## References
 
-* Y. Haraoka, *Linear Differential Equations in the Complex Domain*, Lecture Notes in Mathematics
+* Y. Haraoka, _Linear Differential Equations in the Complex Domain_, Lecture Notes in Mathematics
   2271, Springer, 2020, Theorem 4.3 and Theorem 7.1.
-* G. Kristensson, *Second Order Differential Equations*, Springer, 2010, Theorem 3.1.
-* K. Iwasaki, H. Kimura, S. Shimomura, M. Yoshida, *From Gauss to Painlevé*, Vieweg, 1991,
+* G. Kristensson, _Second Order Differential Equations_, Springer, 2010, Theorem 3.1.
+* K. Iwasaki, H. Kimura, S. Shimomura, M. Yoshida, _From Gauss to Painlevé_, Vieweg, 1991,
   Chapter 1, Propositions 4.2 and 4.3.
-* *NIST Digital Library of Mathematical Functions*, equations 31.14.1–31.14.2.
+* _NIST Digital Library of Mathematical Functions_, equations 31.14.1–31.14.2.
 -/
 
 public section
@@ -56,12 +63,13 @@ open Bornology Filter Topology
 
 namespace TauCeti
 
-/-- **Fuchs' theorem in partial fractions.** Let `f` and `g` be holomorphic off a finite set `A`,
-meromorphic at each `c ∈ A` with order at least `-1`, respectively `-2`, and let `f(z) → 0` and
-`z g(z) → 0` as `z → ∞` (as happens when `z f(z)` and `z² g(z)` are bounded for large `|z|`, so
-that `∞` is an ordinary or a regular singular point of `w'' + f w' + g w = 0`). Then there are
-`A₁`, `B₁`, `C₁` with `∑_{c ∈ A} C₁(c) = 0` such that for all `z ∉ A`,
-`f(z) = ∑_{c ∈ A} A₁(c) / (z - c)` and `g(z) = ∑_{c ∈ A} (B₁(c) / (z - c)² + C₁(c) / (z - c))`. -/
+/-- *Fuchs' theorem in partial fractions.* Let {lean}`f` and {lean}`g` be holomorphic off a finite
+set {lean}`A`, meromorphic at each $`c \in A` with order at least $`-1`, respectively $`-2`, and let
+$`f(z) \to 0` and $`z g(z) \to 0` as $`z \to \infty` (as happens when $`z f(z)` and $`z^2 g(z)` are
+bounded for large $`|z|`, so that $`\infty` is an ordinary or a regular singular point of
+$`w'' + f w' + g w = 0`). Then there are $`A_1`, $`B_1`, $`C_1` with $`\sum_{c \in A} C_1(c) = 0`
+such that for all $`z \notin A`, $`f(z) = \sum_{c \in A} A_1(c) / (z - c)` and
+$`g(z) = \sum_{c \in A} (B_1(c) / (z - c)^2 + C_1(c) / (z - c))`. -/
 theorem fuchsian_partial_fractions {A : Finset ℂ} {f g : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f (↑A)ᶜ) (hg : DifferentiableOn ℂ g (↑A)ᶜ)
     (hfm : ∀ c ∈ A, MeromorphicAt f c) (hgm : ∀ c ∈ A, MeromorphicAt g c)
@@ -102,11 +110,12 @@ theorem fuchsian_partial_fractions {A : Finset ℂ} {f g : ℂ → ℂ}
   filter_upwards [isBounded_def.mp A.finite_toSet.isBounded] with z hz
   simp only [hgA z hz, Finset.sum_add_distrib, mul_add, Finset.mul_sum, id]
 
-/-- **The Fuchs relation.** For a Fuchsian equation in the partial-fraction form of
-`TauCeti.fuchsian_partial_fractions`, let the exponents `ρ(c)`, `ρ'(c)` at `c ∈ A` be the roots of
-`X² + (A₁(c) - 1) X + B₁(c)` and the exponents `σ`, `σ'` at `∞` the roots of
-`X² + (1 - ∑ A₁) X + ∑ (B₁(c) + c C₁(c))`. Then the exponents sum to `#A - 1`, the number of
-singular points (with `∞`) minus `2`. This is Vieta's formula, and holds in any commutative ring. -/
+/-- *The Fuchs relation.* For a Fuchsian equation in the partial-fraction form of
+{name}`TauCeti.fuchsian_partial_fractions`, let the exponents $`\rho(c)`, $`\rho'(c)` at $`c \in A`
+be the roots of $`X^2 + (A_1(c) - 1) X + B_1(c)` and the exponents {lean}`σ`, {lean}`σ'` at
+$`\infty` the roots of $`X^2 + (1 - \sum A_1) X + \sum (B_1(c) + c C_1(c))`. Then the exponents sum
+to $`\#A - 1`, the number of singular points (with $`\infty`) minus $`2`. This is Vieta's formula,
+and holds in any commutative ring. -/
 theorem fuchs_relation {K : Type*} [CommRing K] (A : Finset K) (A₁ B₁ C₁ ρ ρ' : K → K)
     (σ σ' : K) (hρ : ∀ c ∈ A, ∀ X, (X - ρ c) * (X - ρ' c) = X ^ 2 + (A₁ c - 1) * X + B₁ c)
     (hσ : ∀ X, (X - σ) * (X - σ') =

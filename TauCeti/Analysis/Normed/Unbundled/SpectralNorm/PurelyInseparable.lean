@@ -12,28 +12,34 @@ public import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Basic
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Trace
 import TauCeti.FieldTheory.PurelyInseparable.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral norms on purely inseparable extensions
 
-Let `K` be an ultrametric normed field, not assumed complete or nontrivially normed, and let
-`M / K` be a purely inseparable algebraic extension. Every element `x ∈ M` has a positive
-characteristic-power `x ^ p ^ n` in `K`, so power-multiplicativity of `spectralNorm K M` forces
-`(spectralNorm K M x) ^ p ^ n = ‖a‖` where `algebraMap K M a = x ^ p ^ n`. Consequently:
+Let $`K` be an ultrametric normed field, not assumed complete or nontrivially normed, and let
+$`M / K` be a purely inseparable algebraic extension. Every element $`x \in M` has a positive
+characteristic-power $`x^{p^n}` in $`K`, so power-multiplicativity of
+$`\operatorname{spectralNorm}(K, M)` forces $`\operatorname{spectralNorm}(K, M, x)^{p^n} = \|a\|`
+where $`\operatorname{algebraMap}(K, M, a) = x^{p^n}`. Consequently:
 
-* `spectralNorm K M` is multiplicative on `M`, defining a nonarchimedean real absolute value
-  `TauCeti.spectralAbsoluteValue K M` and an ultrametric normed-algebra structure on
-  `WithAbs (spectralAbsoluteValue K M)`.
-* In any algebraic tower `K → M → N` with `M / K` purely inseparable, the spectral norm of `N`
-  over `WithAbs (spectralAbsoluteValue K M)` equals its spectral norm over `K`
-  (`TauCeti.spectralNorm_withAbs_spectralAbsoluteValue`).
-* In any tower `K → M → N` with `M / K` purely inseparable and `N / M` finite separable, spectral
-  boundedness of every `K`-linear functional transfers from `M` to `N`
-  (`Module.Dual.exists_bound_spectralNorm_of_isPurelyInseparable_of_isSeparable`).
+* $`\operatorname{spectralNorm}(K, M)` is multiplicative on $`M`, defining a nonarchimedean real
+  absolute value {forward_lean}`TauCeti.spectralAbsoluteValue K M` and an ultrametric
+  normed-algebra structure on {name}`WithAbs` of {forward}`TauCeti.spectralAbsoluteValue` (for
+  $`K` and $`M`).
+* In any algebraic tower $`K \to M \to N` with $`M / K` purely inseparable, the spectral norm of
+  $`N` over {name}`WithAbs` of {forward}`TauCeti.spectralAbsoluteValue` (for $`K` and $`M`) equals
+  its spectral norm over $`K` ({forward}`TauCeti.spectralNorm_withAbs_spectralAbsoluteValue`).
+* In any tower $`K \to M \to N` with $`M / K` purely inseparable and $`N / M` finite separable,
+  spectral boundedness of every $`K`-linear functional transfers from $`M` to $`N`
+  ({forward}`Module.Dual.exists_bound_spectralNorm_of_isPurelyInseparable_of_isSeparable`).
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§3.2.2 and 3.5.2.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§3.2.2 and
+  3.5.2.
 -/
 
 public section
@@ -47,7 +53,7 @@ section NormedField
 variable {K M : Type*} [NormedField K] [IsUltrametricDist K] [Field M] [Algebra K M]
 
 /-- On a purely inseparable extension of an ultrametric normed field, the spectral norm is
-multiplicative, without completeness or nontriviality of the norm on `K`. -/
+multiplicative, without completeness or nontriviality of the norm on {lean}`K`. -/
 theorem spectralNorm_mul_of_isPurelyInseparable [IsPurelyInseparable K M] (x y : M) :
     spectralNorm K M (x * y) = spectralNorm K M x * spectralNorm K M y := by
   let p := ringExpChar K
@@ -67,7 +73,8 @@ theorem spectralNorm_mul_of_isPurelyInseparable [IsPurelyInseparable K M] (x y :
     spectralNorm_pow_eq_norm_of_pow_eq_algebraMap hq hxq,
     spectralNorm_pow_eq_norm_of_pow_eq_algebraMap hq hyq, norm_mul]
 
-/-- The spectral norm on a purely inseparable extension `M / K` as a real absolute value on `M`. -/
+/-- The spectral norm on a purely inseparable extension $`M / K` as a real absolute value on
+{lean}`M`. -/
 noncomputable def spectralAbsoluteValue (K M : Type*) [NormedField K] [IsUltrametricDist K]
     [Field M] [Algebra K M] [IsPurelyInseparable K M] : AbsoluteValue M ℝ where
   toFun := spectralNorm K M
@@ -99,10 +106,10 @@ noncomputable instance [IsPurelyInseparable K M] :
 
 end NormedField
 
-/-- **Tower invariance of the spectral norm across a purely inseparable subextension.**
-Let `K → M → N` be a tower of fields with `M / K` purely inseparable and `N / M` algebraic.
-Equipping `M` with `spectralAbsoluteValue K M` through `WithAbs`, the spectral norm of `N` over
-`M` coincides with its spectral norm over `K`. -/
+/-- *Tower invariance of the spectral norm across a purely inseparable subextension.* Let
+$`K \to M \to N` be a tower of fields with $`M / K` purely inseparable and $`N / M` algebraic.
+Equipping {lean}`M` with {lean}`spectralAbsoluteValue K M` through {name}`WithAbs`, the spectral
+norm of {lean}`N` over {lean}`M` coincides with its spectral norm over {lean}`K`. -/
 theorem spectralNorm_withAbs_spectralAbsoluteValue {K M N : Type*} [NormedField K]
     [IsUltrametricDist K] [Field M] [Algebra K M] [IsPurelyInseparable K M]
     [Field N] [Algebra K N] [Algebra M N] [IsScalarTower K M N] [Algebra.IsAlgebraic M N] (y : N) :
@@ -167,9 +174,10 @@ end TauCeti
 
 namespace Module.Dual
 
-/-- In a tower `K → M → N` over an ultrametric normed field `K` with `M / K` purely inseparable
-and `N / M` finite separable, if every `K`-linear functional on `M` is bounded by
-`spectralNorm K M`, then every `K`-linear functional on `N` is bounded by `spectralNorm K N`. -/
+/-- In a tower $`K \to M \to N` over an ultrametric normed field {lean}`K` with $`M / K` purely
+inseparable and $`N / M` finite separable, if every {lean}`K`-linear functional on {lean}`M` is
+bounded by {lean}`spectralNorm K M`, then every {lean}`K`-linear functional on {lean}`N` is bounded
+by {lean}`spectralNorm K N`. -/
 theorem exists_bound_spectralNorm_of_isPurelyInseparable_of_isSeparable {K M N : Type*}
     [NormedField K] [IsUltrametricDist K]
     [Field M] [Algebra K M] [IsPurelyInseparable K M]

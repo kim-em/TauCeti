@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Normed.Ring.Quotient.Basic
 public import TauCeti.Topology.Algebra.Ring.MaximalIdeals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isometries and bounded inverses on ideal quotients
@@ -15,27 +18,32 @@ This file records two ways in which ring homomorphisms induce isometries or bi-L
 equivalences on ideal quotients of seminormed rings.
 
 First, an isometric ring homomorphism with dense range induces an isometry on quotients by an ideal
-and its extension (`RingHom.isometry_quotientMap`): the extended ideal and the image of the
+and its extension ({forward}`RingHom.isometry_quotientMap`): the extended ideal and the image of the
 original ideal have the same closure, so distances to the two ideals agree. This applies in
 particular to residue norms of presentation quotients inside completed algebras.
 
-Second, for a ring homomorphism `f : R →+* S` between possibly noncommutative seminormed rings, the
-induced map `f.kerLift : R ⧸ ker f →+* S` has the same norm bound as `f`
-(`RingHom.norm_kerLift_le`), and when `f` is surjective with uniformly `L`-bounded preimages the
-inverse of `f.quotientKerEquivOfSurjective` has norm bound `L`
-(`RingHom.norm_quotientKerEquivOfSurjective_symm_le`). Moreover `f.kerLift` is an isometry —
-equivalently `‖Ideal.Quotient.mk (ker f) a‖ = ‖f a‖` for every `a` — if and only if `f` is
-contractive and every image `f a` admits preimages of norm arbitrarily close to `‖f a‖`
-(`RingHom.isometry_kerLift_iff`, `RingHom.isometry_quotientKerEquivOfSurjective_iff`).
+Second, for a ring homomorphism $`f` from $`R` to $`S` between possibly noncommutative seminormed
+rings, the induced map {name}`RingHom.kerLift` of $`f`, a ring homomorphism from $`R ⧸ \ker f` to
+$`S` has the same norm bound as $`f` ({forward}`RingHom.norm_kerLift_le`), and when $`f` is
+surjective with uniformly $`L`-bounded preimages the inverse of
+{name}`RingHom.quotientKerEquivOfSurjective` of $`f` has norm bound $`L`
+({forward}`RingHom.norm_quotientKerEquivOfSurjective_symm_le`). Moreover
+{name}`RingHom.kerLift` of $`f` is an isometry — equivalently
+$`\|\operatorname{mk}(\ker f)(a)\| = \|f(a)\|` for every $`a` — if and only if $`f` is contractive
+and every image $`f(a)` admits preimages of norm arbitrarily close to $`\|f a\|`
+({forward}`RingHom.isometry_kerLift_iff`,
+{forward}`RingHom.isometry_quotientKerEquivOfSurjective_iff`).
 
 ## Main results
 
-* `RingHom.isometry_quotientMap`: an isometric ring homomorphism with dense range induces an
-  isometry on ideal quotients.
-* `RingHom.norm_kerLift_le` and `RingHom.norm_quotientKerEquivOfSurjective_symm_le`: norm bounds on
-  `RingHom.kerLift` and the inverse of `RingHom.quotientKerEquivOfSurjective`.
-* `RingHom.isometry_kerLift_iff` and `RingHom.isometry_quotientKerEquivOfSurjective_iff`:
-  characterisations of when `kerLift` and `quotientKerEquivOfSurjective` are isometries.
+* {forward}`RingHom.isometry_quotientMap`: an isometric ring homomorphism with dense range induces
+  an isometry on ideal quotients.
+* {forward}`RingHom.norm_kerLift_le` and
+  {forward}`RingHom.norm_quotientKerEquivOfSurjective_symm_le`: norm bounds on
+  {name}`RingHom.kerLift` and the inverse of {name}`RingHom.quotientKerEquivOfSurjective`.
+* {forward}`RingHom.isometry_kerLift_iff` and
+  {forward}`RingHom.isometry_quotientKerEquivOfSurjective_iff`: characterisations of when
+  {name}`RingHom.kerLift` and {name}`RingHom.quotientKerEquivOfSurjective` are isometries.
 -/
 
 public section
@@ -74,14 +82,14 @@ section Ker
 
 variable {R S : Type*} [SeminormedRing R] [SeminormedRing S]
 
-/-- A ring homomorphism bounded by `C` descends to a homomorphism on `R ⧸ ker f` with the same
-norm bound `C`. -/
+/-- A ring homomorphism bounded by {lean}`C` descends to a homomorphism on {lean}`R ⧸ ker f` with
+the same norm bound {lean}`C`. -/
 theorem norm_kerLift_le (f : R →+* S) {C : ℝ} (hC : ∀ a, ‖f a‖ ≤ C * ‖a‖) (x : R ⧸ ker f) :
     ‖f.kerLift x‖ ≤ C * ‖x‖ :=
   Ideal.Quotient.norm_lift_apply_le (ker f) f (fun _ ↦ mem_ker.mp) hC x
 
-/-- Uniformly `L`-bounded preimages along a surjective ring homomorphism bound the inverse of the
-first-isomorphism equivalence by `L`. -/
+/-- Uniformly {lean}`L`-bounded preimages along a surjective ring homomorphism bound the inverse of
+the first-isomorphism equivalence by {lean}`L`. -/
 theorem norm_quotientKerEquivOfSurjective_symm_le {f : R →+* S} (hf : Function.Surjective f)
     {L : ℝ} (hlift : ∀ b, ∃ a, f a = b ∧ ‖a‖ ≤ L * ‖b‖) (b : S) :
     ‖(f.quotientKerEquivOfSurjective hf).symm b‖ ≤ L * ‖b‖ := by
@@ -95,7 +103,7 @@ theorem lipschitzWith_quotientKerEquivOfSurjective {f : R →+* S} (hf : Functio
     LipschitzWith (Real.toNNReal C) (f.quotientKerEquivOfSurjective hf) :=
   AddMonoidHomClass.lipschitz_of_bound (f.quotientKerEquivOfSurjective hf) C (f.norm_kerLift_le hC)
 
-/-- Uniformly bounded preimages make the inverse of `RingHom.quotientKerEquivOfSurjective`
+/-- Uniformly bounded preimages make the inverse of {name}`RingHom.quotientKerEquivOfSurjective`
 Lipschitz. -/
 theorem lipschitzWith_quotientKerEquivOfSurjective_symm {f : R →+* S} (hf : Function.Surjective f)
     {L : ℝ} (hlift : ∀ b, ∃ a, f a = b ∧ ‖a‖ ≤ L * ‖b‖) :
@@ -103,9 +111,9 @@ theorem lipschitzWith_quotientKerEquivOfSurjective_symm {f : R →+* S} (hf : Fu
   AddMonoidHomClass.lipschitz_of_bound (f.quotientKerEquivOfSurjective hf).symm L
     (f.norm_quotientKerEquivOfSurjective_symm_le hf hlift)
 
-/-- For a contractive ring homomorphism `f : R →+* S`, if `f a` admits non-strict approximate
-preimages of norm at most `‖f a‖ + ε` for every `ε > 0`, then the quotient seminorm modulo `ker f`
-at `a` equals `‖f a‖`. -/
+/-- For a contractive ring homomorphism {lean}`f : R →+* S`, if {lean}`f a` admits non-strict
+approximate preimages of norm at most $`\|f a\| + \varepsilon` for every $`\varepsilon > 0`, then
+the quotient seminorm modulo {lean}`ker f` at {lean}`a` equals {lean}`‖f a‖`. -/
 theorem norm_mk_ker_eq_of_forall_pos_exists_norm_le_add {f : R →+* S} (h1 : ∀ x, ‖f x‖ ≤ ‖x‖)
     {a : R} (h2 : ∀ ε > 0, ∃ a', f a' = f a ∧ ‖a'‖ ≤ ‖f a‖ + ε) :
     ‖Ideal.Quotient.mk (ker f) a‖ = ‖f a‖ := by
@@ -118,8 +126,9 @@ theorem norm_mk_ker_eq_of_forall_pos_exists_norm_le_add {f : R →+* S} (h1 : �
       (hle.trans_lt (by linarith [half_lt_self hε]))
   · simpa using f.norm_kerLift_le (C := 1) (by simpa using h1) (Ideal.Quotient.mk (ker f) a)
 
-/-- The quotient seminorm modulo `ker f` equals `‖f ·‖` everywhere if and only if `f` is
-contractive and every value `f a` admits preimages of norm arbitrarily close to `‖f a‖`. -/
+/-- The quotient seminorm modulo {lean}`ker f` equals $`\|f \cdot\|` everywhere if and only if
+{lean}`f` is contractive and every value $`f(a)` admits preimages of norm arbitrarily close to
+$`\|f a\|`. -/
 theorem norm_mk_ker_eq_iff (f : R →+* S) :
     (∀ a, ‖Ideal.Quotient.mk (ker f) a‖ = ‖f a‖) ↔
       (∀ a, ‖f a‖ ≤ ‖a‖) ∧ ∀ a, ∀ ε > 0, ∃ a', f a' = f a ∧ ‖a'‖ < ‖f a‖ + ε := by
@@ -134,9 +143,9 @@ theorem norm_mk_ker_eq_iff (f : R →+* S) :
     exact norm_mk_ker_eq_of_forall_pos_exists_norm_le_add h1 fun ε hε ↦
       let ⟨a', ha', hlt⟩ := h2 a ε hε; ⟨a', ha', hlt.le⟩
 
-/-- **Quotient-isometry criterion for ring homomorphisms.** The induced injection
-`f.kerLift : R ⧸ ker f →+* S` is an isometry if and only if `f` is contractive and every value
-`f a` lifts to elements of norm arbitrarily close to `‖f a‖`. -/
+/-- *Quotient-isometry criterion for ring homomorphisms.* The induced injection
+{lean}`f.kerLift : R ⧸ ker f →+* S` is an isometry if and only if {lean}`f` is contractive and every
+value $`f(a)` lifts to elements of norm arbitrarily close to $`\|f a\|`. -/
 theorem isometry_kerLift_iff (f : R →+* S) :
     Isometry f.kerLift ↔
       (∀ a, ‖f a‖ ≤ ‖a‖) ∧ ∀ a, ∀ ε > 0, ∃ a', f a' = f a ∧ ‖a'‖ < ‖f a‖ + ε := by
@@ -144,9 +153,9 @@ theorem isometry_kerLift_iff (f : R →+* S) :
   simp only [kerLift_mk, eq_comm (b := ‖Ideal.Quotient.mk (ker f) _‖)]
   exact f.norm_mk_ker_eq_iff
 
-/-- **Isometric first isomorphism theorem for seminormed rings.** For a surjective ring homomorphism
-`f : R →+* S`, the equivalence `R ⧸ ker f ≃+* S` is an isometry if and only if `f` is contractive
-and every `b : S` admits preimages of norm arbitrarily close to `‖b‖`. -/
+/-- *Isometric first isomorphism theorem for seminormed rings.* For a surjective ring homomorphism
+{lean}`f : R →+* S`, the equivalence {lean}`R ⧸ ker f ≃+* S` is an isometry if and only if {lean}`f`
+is contractive and every $`b : S` admits preimages of norm arbitrarily close to $`\|b\|`. -/
 theorem isometry_quotientKerEquivOfSurjective_iff {f : R →+* S} (hf : Function.Surjective f) :
     Isometry (f.quotientKerEquivOfSurjective hf) ↔
       (∀ a, ‖f a‖ ≤ ‖a‖) ∧ ∀ b, ∀ ε > 0, ∃ a, f a = b ∧ ‖a‖ < ‖b‖ + ε := by
@@ -154,9 +163,9 @@ theorem isometry_quotientKerEquivOfSurjective_iff {f : R →+* S} (hf : Function
   simp only [quotientKerEquivOfSurjective_apply_mk, eq_comm (b := ‖Ideal.Quotient.mk (ker f) _‖),
     f.norm_mk_ker_eq_iff, hf.forall]
 
-/-- For a contractive surjective ring homomorphism `f : R →+* S`, non-strict approximate preimages
-of norm at most `‖b‖ + ε` for every `b : S` and `ε > 0` suffice for
-`RingHom.quotientKerEquivOfSurjective` to be an isometry. -/
+/-- For a contractive surjective ring homomorphism {lean}`f : R →+* S`, non-strict approximate
+preimages of norm at most $`\|b\| + \varepsilon` for every $`b : S` and $`\varepsilon > 0` suffice
+for {name}`RingHom.quotientKerEquivOfSurjective` to be an isometry. -/
 theorem isometry_quotientKerEquivOfSurjective_of_forall_pos_exists_norm_le_add {f : R →+* S}
     (hf : Function.Surjective f) (h1 : ∀ a, ‖f a‖ ≤ ‖a‖)
     (h2 : ∀ b, ∀ ε > 0, ∃ a, f a = b ∧ ‖a‖ ≤ ‖b‖ + ε) :

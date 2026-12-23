@@ -6,20 +6,24 @@ Authors: Axel Delaval, Zhiyuan Zhang, Leheng Chen
 module
 
 public import Mathlib.Analysis.ODE.Gronwall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grönwall bounds in both time directions
 
-Mathlib's `gronwallBound` controls a curve forward from the left endpoint. Here the initial
+Mathlib's {name}`gronwallBound` controls a curve forward from the left endpoint. Here the initial
 point may be anywhere in a closed interval: an affine time change gives the exact same bound
-with elapsed time `|t - t₀|`. The derivative may be taken within the closed interval, so no
+with elapsed time $`|t - t_0|`. The derivative may be taken within the closed interval, so no
 extension beyond its endpoints is required. There are no completeness or sign assumptions.
 
 ## Main results
 
-* `TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le`: a norm bound from any reference time.
-* `TauCeti.norm_sub_le_gronwallBound_of_linearODE`: comparison of two linear trajectories.
-* `TauCeti.gronwallBound_zero_le_mul_exp`: an explicit zero-initial-value estimate.
+* {forward}`TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le`: a norm bound from any reference
+  time.
+* {forward}`TauCeti.norm_sub_le_gronwallBound_of_linearODE`: comparison of two linear trajectories.
+* {forward}`TauCeti.gronwallBound_zero_le_mul_exp`: an explicit zero-initial-value estimate.
 
 Formalization references: https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
@@ -33,8 +37,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A derivative norm bound on `[a,b]` controls the curve from any initial point
-`t₀ ∈ [a,b]` in both time directions. No sign assumptions on the three constants
+/-- A derivative norm bound on $`[a,b]` controls the curve from any initial point
+$`t_0 \in [a,b]` in both time directions. No sign assumptions on the three constants
 are needed for the exact Grönwall bound. -/
 theorem norm_le_gronwallBound_of_norm_derivWithin_le
     {f f' : ℝ → E} {a b t₀ δ K ε : ℝ}
@@ -79,9 +83,9 @@ theorem norm_le_gronwallBound_of_norm_derivWithin_le
     (fun s hs ↦ (hd s hs).continuousWithinAt) hr hi hb r ⟨abs_nonneg _, le_rfl⟩
   simpa only [Function.comp_apply, φ, hend, sub_zero] using hg
 
-/-- Two actual linear trajectories on `[a,b]` satisfy a two-sided Grönwall
-comparison from any initial time `t₀` in that interval. The operator bound is on
-`A₁`, and the forcing error is `(A₂ - A₁) Z₂`. No completeness or sign hypotheses
+/-- Two actual linear trajectories on $`[a,b]` satisfy a two-sided Grönwall
+comparison from any initial time {lean}`t₀` in that interval. The operator bound is on
+{lean}`A₁`, and the forcing error is $`(A_2 - A_1) Z_2`. No completeness or sign hypotheses
 are needed for this exact bound. -/
 theorem norm_sub_le_gronwallBound_of_linearODE
     {A₁ A₂ : ℝ → E →L[ℝ] E} {Z₁ Z₂ : ℝ → E} {a b t₀ K η : ℝ}
@@ -104,7 +108,7 @@ theorem norm_sub_le_gronwallBound_of_linearODE
       (mul_le_mul_of_nonneg_right (hA₁ s hs) (norm_nonneg _))) (hdiff s hs))
 
 /-- For nonnegative growth rate and error, the zero-initial-value Grönwall bound
-is at most `ε * x * exp (K*x)`. This also includes growth rate zero. -/
+is at most {lean}`ε * x * exp (K*x)`. This also includes growth rate zero. -/
 lemma gronwallBound_zero_le_mul_exp {K ε x : ℝ} (hK : 0 ≤ K) (hε : 0 ≤ ε) :
     gronwallBound 0 K ε x ≤ ε * x * exp (K * x) := by
   rcases eq_or_lt_of_le hK with h | h

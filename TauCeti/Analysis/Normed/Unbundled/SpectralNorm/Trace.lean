@@ -13,6 +13,9 @@ import TauCeti.Analysis.Normed.Module.Dual.Bounded
 import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Basic
 import TauCeti.Analysis.Normed.Unbundled.SpectralNorm.Irreducible
 import TauCeti.LinearAlgebra.Trace.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral bounds for the trace and linear functionals
@@ -22,15 +25,20 @@ norm. If the extension is separable, every linear functional is bounded by that 
 field need not be complete: the spectral norm used here is Mathlib's power-multiplicative
 algebra norm, which need not be multiplicative over an incomplete base.
 
-These are Bosch–Güntzer–Remmert, *Non-Archimedean Analysis*, §3.2.3, Proposition 2 and
-§3.5.1, Proposition 3. The proofs adapt William Coram's `norm_trace_le_spectralNorm` and
-`exists_bound_of_isSeparable` in `PhD/TauCeti/Code/RigidAnalyticGeometry/WeaklyStable.lean`
-at commit `eefb3d91f34b27d0bc7822140fa85fecae029884` of
-<https://github.com/WilliamCoram/PhD>.
+These are Bosch–Güntzer–Remmert, _Non-Archimedean Analysis_, §3.2.3, Proposition 2 and §3.5.1,
+Proposition 3. The proofs adapt William Coram's
+{forward (full := TauCeti.norm_trace_le_spectralNorm)}`norm_trace_le_spectralNorm` and
+{forward (full := TauCeti.exists_bound_of_isSeparable)}`exists_bound_of_isSeparable` in
+[PhD/TauCeti/Code/RigidAnalyticGeometry/WeaklyStable.lean][WeaklyStable] at commit
+[eefb3d91f34b27d0bc7822140fa85fecae029884][PhD-eefb3d9] of
+{url}`https://github.com/WilliamCoram/PhD`.
 
 For compatible algebraic normed extensions of a complete ultrametric field, the trace
 between these extensions is also bounded by the inherited norm. The intermediate field
 may be incomplete, as in the trace descent through an algebraic cyclotomic union.
+
+[WeaklyStable]: https://github.com/WilliamCoram/PhD/blob/eefb3d91f34b27d0bc7822140fa85fecae029884/PhD/TauCeti/Code/RigidAnalyticGeometry/WeaklyStable.lean
+[PhD-eefb3d9]: https://github.com/WilliamCoram/PhD/tree/eefb3d91f34b27d0bc7822140fa85fecae029884
 -/
 
 public section

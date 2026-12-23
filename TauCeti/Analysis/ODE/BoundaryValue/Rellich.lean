@@ -11,48 +11,54 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Normed.Operator.Compact.Basic
 import TauCeti.Analysis.Sobolev.Trace.Interval
 import TauCeti.MeasureTheory.Function.Lp.FrechetKolmogorov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rellich's theorem for paths on `[0, 1]`
+# Rellich's theorem for paths on $`[0, 1]`
 
-Let `X` be a finite-dimensional real normed space and `F₀`, `F₁` two subspaces of `X`. This file
-proves that the Sobolev space `TauCeti.PathSobolev.H1 F₀ F₁` of paths on `[0, 1]` with boundary
-values in `F₀` and `F₁` embeds compactly into `L²((0, 1], X)`: the value map
-`TauCeti.PathSobolev.valueL`, `(w, w') ↦ w`, is a compact operator
-(`TauCeti.PathSobolev.isCompactOperator_valueL`).
+Let $`X` be a finite-dimensional real normed space and $`F_0`, $`F_1` two subspaces of $`X`. This
+file proves that the Sobolev space $`H^1(F_0, F_1)` of paths on $`[0, 1]` with
+boundary values in $`F_0` and $`F_1` embeds compactly into $`L^2((0, 1], X)`: the value map
+{name}`TauCeti.PathSobolev.valueL`, $`(w, w') \mapsto w`, is a compact operator
+({forward}`TauCeti.PathSobolev.isCompactOperator_valueL`).
 
-This is the compactness hypothesis on the embedding `ι` of the common domain in the Fredholm theory
-of trajectory operators `u ↦ (ι ∘ u)' + A u`
-(`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`), for the domain of the
-asymptotic operators of a Floer strip between two Lagrangians.
+This is the compactness hypothesis on the embedding $`\iota` of the common domain in the Fredholm
+theory of trajectory operators $`u \mapsto (\iota \circ u)' + A u`
+({name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Fredholm")}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`),
+for the domain of the asymptotic operators of a Floer strip between two Lagrangians.
 
-The proof follows the one on the strip (`TauCeti.Analysis.Sobolev.Strip.Rellich`), with the
-interval `[0, 1]` in place of `[-T, T] × [0, 1]`.
+The proof follows the one on the strip ({module -checked}`TauCeti.Analysis.Sobolev.Strip.Rellich`),
+with the interval $`[0, 1]` in place of $`[-T, T] \times [0, 1]`.
 
-* **Interior.** A smooth cutoff `χ` equal to `1` on `[δ, 1 - δ]` and supported in `(0, 1)` turns a
-  classical path `w` into a `C¹` function `χ w` on the line, vanishing off `[0, 1]`, whose value
-  and derivative are bounded in `L²(ℝ)` by the `W^{1,2}` norm of `w` on `(0, 1]`
-  (`TauCeti.eLpNorm_fderiv_smul_le_of_tsupport_subset`). These form a totally bounded family by
-  the Fréchet–Kolmogorov criterion, in the form `TauCeti.totallyBounded_setOf_ae_eq_smul`.
-* **Boundary layers.** By the fundamental theorem of calculus, `‖w t‖²` is at most four times
-  the squared `L²((0, 1])` norm of the jet `(w, w')` for every `t ∈ [0, 1]`
-  (`TauCeti.ofReal_mul_eNorm_sq_le_lintegral_eNorm_sq_add_lintegral_eNorm_deriv_sq`). Integrating
-  over the two layers `(0, δ)` and `(1 - δ, 1]` bounds the squared `L²` norm of `w - χ w` by
-  `8 δ` times the squared norm of the jet, which is small for small `δ`.
+* *Interior.* A smooth cutoff $`\chi` equal to $`1` on $`[\delta, 1 - \delta]` and supported in
+  $`(0, 1)` turns a classical path $`w` into a $`C^1` function $`\chi w` on the line, vanishing off
+  $`[0, 1]`, whose value and derivative are bounded in $`L^2(\mathbb{R})` by the $`W^{1,2}` norm of
+  $`w` on $`(0, 1]` ({name}`TauCeti.eLpNorm_fderiv_smul_le_of_tsupport_subset`). These form a
+  totally bounded family by the Fréchet–Kolmogorov criterion, in the form
+  {name}`TauCeti.totallyBounded_setOf_ae_eq_smul`.
+* *Boundary layers.* By the fundamental theorem of calculus, $`\|w(t)\|^2` is at most four times the
+  squared $`L^2((0, 1])` norm of the jet $`(w, w')` for every $`t \in [0, 1]`
+  ({name}`TauCeti.ofReal_mul_eNorm_sq_le_lintegral_eNorm_sq_add_lintegral_eNorm_deriv_sq`).
+  Integrating over the two layers $`(0, \delta)` and $`(1 - \delta, 1]` bounds the squared $`L^2`
+  norm of $`w - \chi w` by $`8 \delta` times the squared norm of the jet, which is small for small
+  $`\delta`.
 
-Hence the values of the jets of norm less than `1` lie within any `ε > 0` of a totally bounded set,
-and the jets are dense in `H1`, so `valueL` is compact
-(`isCompactOperator_of_denseRange_of_forall_exists_dist_le`). No boundary condition is used, so the
-theorem holds for every pair `F₀`, `F₁`.
+Hence the values of the jets of norm less than $`1` lie within any $`\varepsilon > 0` of a totally
+bounded set, and the jets are dense in $`H_1`, so
+{name (full := TauCeti.PathSobolev.valueL)}`valueL` is compact
+({name}`isCompactOperator_of_denseRange_of_forall_exists_dist_le`). No boundary condition is used,
+so the theorem holds for every pair $`F_0`, $`F_1`.
 
 ## Main results
 
-* `TauCeti.PathSobolev.isCompactOperator_valueL`: **Rellich's theorem on `[0, 1]`.**
+* {forward}`TauCeti.PathSobolev.isCompactOperator_valueL`: *Rellich's theorem on $`[0, 1]`.*
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
-  Theorem 8.8 (the compact embedding `W^{1,p}(I) ⊆ Lᵖ(I)` on a bounded interval) and Theorem 4.26
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_, Theorem 8.8
+  (the compact embedding $`W^{1,p}(I) \subseteq L^p(I)` on a bounded interval) and Theorem 4.26
   (Fréchet–Kolmogorov).
 -/
 
@@ -79,10 +85,11 @@ private theorem norm_le_norm_pathJet (w : ℝ → X) (t : ℝ) :
   rw [pathJet_apply]
   exact ⟨norm_fst_le (w t, deriv w t), norm_snd_le (w t, deriv w t)⟩
 
-/-- **The cutoff.** For `δ > 0` there is a continuous `χ` with values in `[0, 1]`, equal to `1` on
-`[δ, 1 - δ]` and vanishing off `[0, 1]`, such that for every `C¹` path `w` the product `χ w` is
-`C¹`, its `L²(ℝ)` norm is at most the `L²((0, 1])` norm of the jet of `w`, and the `L²(ℝ)` norm of
-its derivative is at most `A` times that norm. -/
+/-- *The cutoff.* For $`\delta > 0` there is a continuous $`\chi` with values in $`[0, 1]`, equal to
+$`1` on $`[\delta, 1 - \delta]` and vanishing off $`[0, 1]`, such that for every $`C^1` path $`w`
+the product $`\chi w` is $`C^1`, its $`L^2(\mathbb{R})` norm is at most the $`L^2((0, 1])` norm of
+the jet of $`w`, and the $`L^2(\mathbb{R})` norm of its derivative is at most $`A` times that norm.
+-/
 private theorem exists_cutoff {δ : ℝ} (hδ : 0 < δ) : ∃ (χ : ℝ → ℝ) (A : ℝ),
     (∀ t ∈ Icc δ (1 - δ), χ t = 1) ∧ (∀ t, 0 ≤ χ t ∧ χ t ≤ 1) ∧ Continuous χ ∧
     (∀ t, χ t ≠ 0 → t ∈ Icc (0 : ℝ) 1) ∧
@@ -115,8 +122,8 @@ private theorem exists_cutoff {δ : ℝ} (hδ : 0 < δ) : ∃ (χ : ℝ → ℝ)
 
 /-! ### The boundary layers -/
 
-/-- A `C¹` path is bounded on `[0, 1]` by its jet: `‖w t‖² ≤ 4 ∫₀¹ (‖w‖² ⊔ ‖w'‖²)`, by the
-fundamental theorem of calculus. -/
+/-- A $`C^1` path is bounded on $`[0, 1]` by its jet:
+$`\|w(t)\|^2 \le 4 \int_0^1 (\|w\|^2 \sqcup \|w'\|^2)`, by the fundamental theorem of calculus. -/
 private theorem enorm_sq_le_four_mul_lintegral {w : ℝ → X} (hw : ContDiff ℝ 1 w) {t : ℝ}
     (ht : t ∈ Icc (0 : ℝ) 1) : ‖w t‖ₑ ^ 2 ≤ 4 * ∫⁻ u, ‖(w u, deriv w u)‖ₑ ^ 2 ∂μ₁ := by
   have hIcc : (volume.restrict (Icc (0 : ℝ) 1)) = μ₁ :=
@@ -130,9 +137,9 @@ private theorem enorm_sq_le_four_mul_lintegral {w : ℝ → X} (hw : ContDiff �
   · exact eNorm_le_iff_norm_le.2 (norm_fst_le (w u, deriv w u))
   · exact eNorm_le_iff_norm_le.2 (norm_snd_le (w u, deriv w u))
 
-/-- **The boundary layers.** If `χ` takes values in `[0, 1]` and equals `1` on `[δ, 1 - δ]`, then
-the squared `L²((0, 1])` norm of `w - χ w` is at most `8 δ` times the squared `L²((0, 1])` norm of
-the jet of a `C¹` path `w`. -/
+/-- *The boundary layers.* If {lean}`χ` takes values in $`[0, 1]` and equals $`1` on
+$`[\delta, 1 - \delta]`, then the squared $`L^2((0, 1])` norm of $`w - \chi w` is at most
+$`8 \delta` times the squared $`L^2((0, 1])` norm of the jet of a $`C^1` path {lean}`w`. -/
 private theorem eLpNorm_sub_smul_sq_le {χ : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hχ1 : ∀ t ∈ Icc δ (1 - δ), χ t = 1) (hχ01 : ∀ t, 0 ≤ χ t ∧ χ t ≤ 1) (hχ : Continuous χ)
     {w : ℝ → X} (hw : ContDiff ℝ 1 w) :
@@ -188,8 +195,8 @@ private theorem eLpNorm_sub_smul_sq_le {χ : ℝ → ℝ} {δ : ℝ} (hδ : 0 < 
 
 /-! ### Rellich's theorem -/
 
-/-- On `(0, 1]`, the value of the jet of a classical path `w` differs from the restriction of the
-cut-off path `χ w` by `w - χ w`. -/
+/-- On $`(0, 1]`, the value of the jet of a classical path {lean}`w` differs from the restriction of
+the cut-off path $`\chi w` by $`w - \chi w`. -/
 private theorem valueL_jetH1_sub_ae_eq {χ : ℝ → ℝ} (w : boundaryPath F₀ F₁)
     (hmem : MemLp (fun t ↦ χ t • (w : ℝ → X) t) 2 volume) :
     (valueL F₀ F₁ (jetH1 F₀ F₁ w) - LpToLpRestrictCLM ℝ X ℝ volume 2 (Ioc 0 1) (hmem.toLp _) :
@@ -200,9 +207,10 @@ private theorem valueL_jetH1_sub_ae_eq {χ : ℝ → ℝ} (w : boundaryPath F₀
     ae_restrict_of_ae hmem.coeFn_toLp] with t h₀ h₁ h₂ h₃
   rw [h₀, Pi.sub_apply, valueL_jetH1, h₁, h₂, h₃]
 
-/-- **Rellich's theorem on `[0, 1]`.** For a finite-dimensional `X`, the value map
-`(w, w') ↦ w` from the Sobolev space `H1 F₀ F₁` of paths on `[0, 1]` to `L²((0, 1], X)` is a
-compact operator, for every pair of boundary conditions `F₀`, `F₁`. -/
+/-- *Rellich's theorem on $`[0, 1]`.* For a finite-dimensional {lean}`X`, the value map
+$`(w, w') \mapsto w` from the Sobolev space {lean}`H1 F₀ F₁` of paths on $`[0, 1]` to
+$`L^2((0, 1], X)` is a compact operator, for every pair of boundary conditions {lean}`F₀`,
+{lean}`F₁`. -/
 theorem isCompactOperator_valueL [FiniteDimensional ℝ X] :
     IsCompactOperator (valueL F₀ F₁) := by
   refine isCompactOperator_of_denseRange_of_forall_exists_dist_le _ denseRange_jetH1

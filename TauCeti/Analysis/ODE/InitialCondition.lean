@@ -8,39 +8,42 @@ module
 public import TauCeti.Analysis.ODE.GlobalSolution
 public import TauCeti.Analysis.ODE.SmoothParameter
 import Mathlib.Analysis.ODE.ExistUnique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth dependence of an ODE solution on its initial condition
 
-Picard iteration produces a solution of `γ' = v ∘ γ` continuously, indeed Lipschitzly, in the
-initial condition. It says nothing about differentiability: the contraction argument is metric.
-This file upgrades continuity to smoothness of the same order as the field, jointly in the initial
-condition and in time. The local argument first gives this near time `0`. The flow law then
-propagates the result to every time, at every finite order: for a fixed initial condition, the set
-of times where the solution is smooth is both open and closed.
+Picard iteration produces a solution of $`\gamma' = v \circ \gamma` continuously, indeed
+Lipschitzly, in the initial condition. It says nothing about differentiability: the contraction
+argument is metric. This file upgrades continuity to smoothness of the same order as the field,
+jointly in the initial condition and in time. The local argument first gives this near time $`0`.
+The flow law then propagates the result to every time, at every finite order: for a fixed initial
+condition, the set of times where the solution is smooth is both open and closed.
 
-The mechanism is a change of variables that turns the initial condition into a *parameter* of a
-new equation, so that `ODE.exists_contDiffOn_picard_solution` applies. Writing a
-solution through `x` as `t ↦ x + u (t / ε)`, the curve `u` solves
+The mechanism is a change of variables that turns the initial condition into a _parameter_ of a
+new equation, so that {name}`ODE.exists_contDiffOn_picard_solution` applies. Writing a
+solution through $`x` as $`t \mapsto x + u (t / \varepsilon)`, the curve $`u` solves
 
-`u' s = ε • v (x + u s)`, `u 0 = 0`
+$`u'(s) = \varepsilon \cdot v(x + u(s))`, $`u(0) = 0`
 
-on the fixed time interval `[0, 1]`, with `(x, ε)` a parameter and the initial state `0` fixed.
-At `ε = 0` that field vanishes identically, which is exactly the degeneracy hypothesis of the
-parameterized Picard theorem, and the solution at the base parameter is the constant curve `0`.
-Evaluating the resulting smooth family of paths at the endpoint `s = 1` — a continuous linear
-map on the path space — produces `x + u 1`, which `ODE_solution_unique` identifies with
-the value of the global solution at time `ε`. Both the initial condition and the time are
-therefore smooth directions.
+on the fixed time interval $`[0, 1]`, with $`(x, \varepsilon)` a parameter and the initial state
+$`0` fixed. At $`\varepsilon = 0` that field vanishes identically, which is exactly the degeneracy
+hypothesis of the parameterized Picard theorem, and the solution at the base parameter is the
+constant curve $`0`. Evaluating the resulting smooth family of paths at the endpoint $`s = 1` — a
+continuous linear map on the path space — produces $`x + u(1)`, which {name}`ODE_solution_unique`
+identifies with the value of the global solution at time $`\varepsilon`. Both the initial condition
+and the time are therefore smooth directions.
 
 ## Main results
 
-* `ODE.exists_contDiffOn_globalSolution`: the global solution of a globally Lipschitz field that is
-  locally `C^(n+1)` is jointly `C^(n+1)` on an open neighbourhood of time `0`, for `n` finite or
-  infinite.
-* `ODE.contDiff_globalSolution`: the global solution is `C^(n+1)` jointly in its initial condition
-  and time, for `n` finite or infinite.
-* `ODE.contDiff_globalSolution_apply`: every time-`t` map is `C^(n+1)`.
+* {forward}`ODE.exists_contDiffOn_globalSolution`: the global solution of a globally Lipschitz field
+  that is locally $`C^{n+1}` is jointly $`C^{n+1}` on an open neighbourhood of time $`0`, for $`n`
+  finite or infinite.
+* {forward}`ODE.contDiff_globalSolution`: the global solution is $`C^{n+1}` jointly in its initial
+  condition and time, for $`n` finite or infinite.
+* {forward}`ODE.contDiff_globalSolution_apply`: every time-$`t` map is $`C^{n+1}`.
 
 The local smoothness theorem needs smoothness of the field only near the initial point.
 It therefore also applies to globally Lipschitz extensions that are not smooth away from that
@@ -48,7 +51,7 @@ point. This is the input to local flows of locally smooth fields on Banach space
 
 ## References
 
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press, 1969, Chapter X.
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press, 1969, Chapter X.
 -/
 
 public section
@@ -64,10 +67,10 @@ namespace ODE
 
 variable {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Time rescaling.** A curve solving the field `v` sped up by the factor `ε` on the unit
-interval reaches, at time `1`, the value of the global solution at time `ε`. Only right
-derivatives are required, which is the form in which the parameterized Picard theorem delivers
-its solutions. -/
+/-- *Time rescaling.* A curve solving the field {lean}`v` sped up by the factor {lean}`ε` on the
+unit interval reaches, at time $`1`, the value of the global solution at time {lean}`ε`. Only right
+derivatives are required, which is the form in which the parameterized Picard theorem delivers its
+solutions. -/
 private theorem eq_globalSolution_of_smul [CompleteSpace E] (v : E → E) {K : ℝ≥0}
     (hv : LipschitzWith K v) (x : E) (ε : ℝ) {u : ℝ → E} (hu₀ : u 0 = x)
     (hu : ContinuousOn u (Icc 0 1))
@@ -90,8 +93,8 @@ section
 
 variable [CompleteSpace E]
 
-/-- **The global solution of a globally Lipschitz field depends smoothly on time and on its
-initial condition** near time `0`, provided the field is smooth near the initial point.
+/-- *The global solution of a globally Lipschitz field depends smoothly on time and on its
+initial condition* near time $`0`, provided the field is smooth near the initial point.
 No smoothness of the field away from that neighbourhood is required. -/
 theorem exists_contDiffOn_globalSolution {n : ℕ∞} (v : E → E) {K : ℝ≥0}
     (hv : LipschitzWith K v)
@@ -137,8 +140,8 @@ theorem exists_contDiffOn_globalSolution {n : ℕ∞} (v : E → E) {K : ℝ≥0
     (by simpa [projIcc_left] using congrArg (fun w : E ↦ p.1 + w) hbase) hcont hderiv
   simpa [projIcc_right] using this.symm
 
-/-- The flow law propagates joint smoothness of the global solution from `(a, s)` and from
-`(globalSolution v hv a s, t - s)` to `(a, t)`. -/
+/-- The flow law propagates joint smoothness of the global solution from $`(a, s)` and from
+{lean}`(globalSolution v hv a s, t - s)` to $`(a, t)`. -/
 private theorem contDiffAt_globalSolution_of_contDiffAt_sub {n : ℕ} (v : E → E) {K : ℝ≥0}
     (hv : LipschitzWith K v) (a : E) {s t : ℝ}
     (hs : ContDiffAt ℝ (n + 1) (fun p : E × ℝ ↦ globalSolution v hv p.1 p.2) (a, s))
@@ -157,9 +160,9 @@ private theorem contDiffAt_globalSolution_of_contDiffAt_sub {n : ℕ} (v : E →
   congr 2
   ring
 
-/-- The finite-order case of `contDiff_globalSolution`: for a globally Lipschitz `C^(n+1)` vector
-field `v` and natural `n`, the global solution is jointly `C^(n+1)` in the initial condition and
-time. -/
+/-- The finite-order case of {forward}`contDiff_globalSolution`: for a globally Lipschitz $`C^{n+1}`
+vector field {lean}`v` and natural {lean}`n`, the global solution is jointly $`C^{n+1}` in the
+initial condition and time. -/
 private theorem contDiff_globalSolution_of_nat {n : ℕ} (v : E → E) {K : ℝ≥0}
     (hv : LipschitzWith K v) (hvs : ContDiff ℝ (n + 1) v) :
     ContDiff ℝ (n + 1) (fun p : E × ℝ ↦ globalSolution v hv p.1 p.2) := by
@@ -211,8 +214,8 @@ private theorem contDiff_globalSolution_of_nat {n : ℕ} (v : E → E) {K : ℝ�
     exact Set.mem_univ t
   exact ht
 
-/-- **The global solution of a globally Lipschitz `C^(n+1)` field is `C^(n+1)` jointly in its
-initial condition and time.**
+/-- *The global solution of a globally Lipschitz $`C^{n+1}` field is $`C^{n+1}` jointly in its
+initial condition and time.*
 
 For every positive regularity order, finite or infinite, the global solution has the same joint
 regularity as the vector field. -/
@@ -232,8 +235,8 @@ theorem contDiff_globalSolution {n : ℕ∞} (v : E → E) {K : ℝ≥0} (hv : L
     | coe k => exact_mod_cast H k (by exact_mod_cast hvs)
   exact fun _ ↦ contDiff_globalSolution_of_nat v hv
 
-/-- At every fixed time, the global solution of a globally Lipschitz `C^(n+1)` field is a
-`C^(n+1)` function of its initial condition. -/
+/-- At every fixed time, the global solution of a globally Lipschitz $`C^{n+1}` field is a
+$`C^{n+1}` function of its initial condition. -/
 theorem contDiff_globalSolution_apply {n : ℕ∞} (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v)
     (hvs : ContDiff ℝ (n + 1) v) (t : ℝ) :
     ContDiff ℝ (n + 1) fun x ↦ globalSolution v hv x t :=

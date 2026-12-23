@@ -11,19 +11,21 @@ public import Mathlib.Analysis.Normed.Field.Ultra
 import TauCeti.Analysis.Normed.Algebra.Basic
 import TauCeti.Analysis.Normed.Ring.UnitBall
 
+set_option doc.verso true
+
 /-!
 # Normalization of Berkovich points over a valued field
 
-By `TauCeti.Spectrum.eq_normPoint`, points restrict to the norm on scalars over a
+By {name}`TauCeti.Spectrum.eq_normPoint`, points restrict to the norm on scalars over a
 normed field. Conversely, a continuous multiplicative seminorm need only agree with the
-norm on *one* scalar of norm strictly between zero and one to define a point. In particular,
+norm on _one_ scalar of norm strictly between zero and one to define a point. In particular,
 over the p-adics one can normalize at p. The completed residue field contains the base
 field isometrically and inherits ultrametricity from it.
 
 ## References
 
 * J. Anschütz, G. Bosco, A.-C. Le Bras, J. E. Rodríguez Camargo and P. Scholze,
-  *Analytic de Rham stacks of Fargues–Fontaine curves*, arXiv:2510.15196v2,
+  _Analytic de Rham stacks of Fargues–Fontaine curves_, arXiv:2510.15196v2,
   Definition 3.1.5.
 -/
 

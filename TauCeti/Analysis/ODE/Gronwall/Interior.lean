@@ -6,6 +6,9 @@ Authors: Axel Delaval, Zhiyuan Zhang, Leheng Chen
 module
 
 public import TauCeti.Analysis.ODE.Gronwall.TwoSided
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grönwall bounds from interior derivatives
@@ -17,9 +20,9 @@ condition on the rate or error. Continuity transports the interior comparison to
 
 ## Main results
 
-* `TauCeti.norm_le_gronwallBound_of_norm_deriv_le`: exact bound from any reference time.
-* `TauCeti.norm_le_exp_of_affine_deriv_bound`: a convenient exponential bound for nonnegative
-  affine coefficients, including initial or terminal reference points.
+* {forward}`TauCeti.norm_le_gronwallBound_of_norm_deriv_le`: exact bound from any reference time.
+* {forward}`TauCeti.norm_le_exp_of_affine_deriv_bound`: a convenient exponential bound for
+  nonnegative affine coefficients, including initial or terminal reference points.
 
 These estimates apply to spatial coefficient bounds for ancient flows and their pointed limits.
 

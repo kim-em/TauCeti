@@ -11,40 +11,47 @@ public import TauCeti.Analysis.Normed.Unbundled.SmoothingSeminorm
 import Mathlib.Analysis.Normed.Unbundled.SeminormFromConst
 import Mathlib.Order.Zorn
 import TauCeti.Analysis.Normed.Unbundled.RingSeminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative ring seminorms below a ring seminorm
 
-Every nonzero power-multiplicative ring seminorm `ρ` on a commutative ring `R` is the pointwise
-maximum of the multiplicative ring seminorms `α : MulRingSeminorm R` bounded above by `ρ`
-([BGR, §1.3.2, Theorem 3]). Given `x₀ : R` with `ρ x₀ ≠ 0`, `seminormFromConst`
-([BGR, Proposition 1.3.2/2]) produces a power-multiplicative seminorm `μ₁ ≤ ρ` agreeing with `ρ`
-at `x₀` for which `x₀` is multiplicative. Zorn's lemma applied to descending chains of
-power-multiplicative seminorms below `μ₁` that keep `x₀` multiplicative and preserve its value
-yields a minimal element; applying `seminormFromConst` again at each element of nonzero seminorm
-shows that a minimal element is multiplicative on all of `R`.
+Every nonzero power-multiplicative ring seminorm $`\rho` on a commutative ring $`R` is the pointwise
+maximum of the multiplicative ring seminorms $`\alpha`, each a {name}`MulRingSeminorm` on $`R`
+bounded above by $`\rho` (\[BGR, §1.3.2, Theorem 3\]). Given $`x_0 : R` with $`\rho x_0 \ne 0`,
+{name}`seminormFromConst` (\[BGR, Proposition 1.3.2/2\]) produces a power-multiplicative seminorm
+$`\mu_1 \le \rho` agreeing with $`\rho` at $`x_0` for which $`x_0` is multiplicative. Zorn's lemma
+applied to descending chains of power-multiplicative seminorms below $`\mu_1` that keep $`x_0`
+multiplicative and preserve its value yields a minimal element; applying {name}`seminormFromConst`
+again at each element of nonzero seminorm shows that a minimal element is multiplicative on all of
+$`R`.
 
-Combining this representation with `RingSeminorm.smoothing` expresses `smoothingFun μ x`, for any
-ring seminorm `μ` on a commutative ring `R`, as the supremum of `α x` over all multiplicative ring
-seminorms `α ≤ μ`, attained whenever `μ ≠ 0`. This is the unbundled core of Berkovich's spectral
-formula on the Berkovich spectrum of a normed commutative ring.
+Combining this representation with {name}`RingSeminorm.smoothing` expresses
+$`\operatorname{smoothingFun}(\mu, x)`, for any ring seminorm $`\mu` on a commutative ring $`R`, as
+the supremum of $`\alpha x` over all multiplicative ring seminorms $`\alpha \le \mu`, attained
+whenever $`\mu \ne 0`. This is the unbundled core of Berkovich's spectral formula on the Berkovich
+spectrum of a normed commutative ring.
 
 ## Main results
 
-* `MulRingSeminorm.le_smoothingFun_of_le_mul`: a bound `α ≤ C * μ` forces `α ≤ smoothingFun μ`.
-* `RingSeminorm.exists_mulRingSeminorm_le_and_apply_eq`: Bosch–Güntzer–Remmert Theorem 1.3.2/3.
-* `RingSeminorm.exists_mulRingSeminorm_le`: every nonzero power-multiplicative ring seminorm on a
-  commutative ring dominates a multiplicative ring seminorm.
-* `RingSeminorm.eq_sSup_mulRingSeminorm`: every power-multiplicative ring seminorm is the pointwise
-  supremum of the multiplicative ring seminorms below it.
-* `RingSeminorm.smoothing_eq_sSup_mulRingSeminorm`: `μ.smoothing x` is the supremum of `α x` over
-  all multiplicative ring seminorms `α ≤ μ`.
+* {forward}`MulRingSeminorm.le_smoothingFun_of_le_mul`: a bound $`\alpha \le C \cdot \mu` forces
+  $`\alpha \le \operatorname{smoothingFun}(\mu)`.
+* {forward}`RingSeminorm.exists_mulRingSeminorm_le_and_apply_eq`: Bosch–Güntzer–Remmert Theorem
+  1.3.2/3.
+* {forward}`RingSeminorm.exists_mulRingSeminorm_le`: every nonzero power-multiplicative ring
+  seminorm on a commutative ring dominates a multiplicative ring seminorm.
+* {forward}`RingSeminorm.eq_sSup_mulRingSeminorm`: every power-multiplicative ring seminorm is the
+  pointwise supremum of the multiplicative ring seminorms below it.
+* {forward}`RingSeminorm.smoothing_eq_sSup_mulRingSeminorm`: $`\mu.\operatorname{smoothing}(x)` is
+  the supremum of $`\alpha x` over all multiplicative ring seminorms $`\alpha \le \mu`.
 
 ## References
 
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §1.3.2, Proposition 2 and
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §1.3.2, Proposition 2 and
   Theorem 3.
-* V. G. Berkovich, *Spectral Theory and Analytic Geometry over Non-Archimedean Fields*,
+* V. G. Berkovich, _Spectral Theory and Analytic Geometry over Non-Archimedean Fields_,
   Mathematical Surveys and Monographs 33, AMS, 1990, Theorem 1.3.1.
 -/
 
@@ -56,8 +63,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Over a commutative ring, if `α : MulRingSeminorm R` satisfies `α x ≤ C * μ x` for every `x`,
-then `α x ≤ smoothingFun μ x` for every `x`. -/
+/-- Over a commutative ring, if {lean}`α : MulRingSeminorm R` satisfies {lean}`α x ≤ C * μ x` for
+every {lean}`x`, then {lean}`α x ≤ smoothingFun μ x` for every {lean}`x`. -/
 theorem le_smoothingFun_of_le_mul (α : MulRingSeminorm R) {μ : RingSeminorm R} {C : ℝ}
     (h : ∀ x, α x ≤ C * μ x) (x : R) : α x ≤ smoothingFun μ x := by
   have h1 : α.toRingSeminorm 1 ≤ 1 := by
@@ -81,7 +88,8 @@ section CommRing
 variable {R : Type*} [CommRing R]
 
 /-- Predicate characterizing the Zorn poset in BGR Theorem 1.3.2/3: power-multiplicative ring
-seminorm functions normalized at `1` that take value `r` at `x₀` and are multiplicative at `x₀`. -/
+seminorm functions normalized at $`1` that take value {lean}`r` at {lean}`x₀` and are multiplicative
+at {lean}`x₀`. -/
 private structure PowMulSeminormAt (x₀ : R) (r : ℝ) (f : R → ℝ) : Prop where
   map_zero : f 0 = 0
   add_le : ∀ a b, f (a + b) ≤ f a + f b
@@ -92,7 +100,7 @@ private structure PowMulSeminormAt (x₀ : R) (r : ℝ) (f : R → ℝ) : Prop w
   apply_x₀ : f x₀ = r
   const_mul : ∀ y, f (x₀ * y) = f x₀ * f y
 
-/-- Bundle a function satisfying `PowMulSeminormAt` as a `RingSeminorm R`. -/
+/-- Bundle a function satisfying {name}`PowMulSeminormAt` as a {lean}`RingSeminorm R`. -/
 private def PowMulSeminormAt.toRingSeminorm {x₀ : R} {r : ℝ} {f : R → ℝ}
     (hf : PowMulSeminormAt x₀ r f) : RingSeminorm R where
   toFun := f
@@ -113,8 +121,8 @@ private theorem PowMulSeminormAt.of_ringSeminorm {x₀ : R} {r : ℝ} (ν : Ring
   ⟨_root_.map_zero ν, map_add_le_add ν, map_neg_eq_map ν, map_mul_le_mul ν,
     hpm, h1, hx₀, hmul⟩
 
-/-- The pointwise infimum of a nonempty descending chain in `{f | PowMulSeminormAt x₀ r f}` again
-satisfies `PowMulSeminormAt x₀ r` and bounds the chain from below. -/
+/-- The pointwise infimum of a nonempty descending chain in {lean}`{f | PowMulSeminormAt x₀ r f}`
+again satisfies {lean}`PowMulSeminormAt x₀ r` and bounds the chain from below. -/
 private theorem powMulSeminormAt_iInf_of_chain {x₀ : R} {r : ℝ}
     {c : Set (R → ℝ)} (hcs : c ⊆ {f | PowMulSeminormAt x₀ r f})
     (hc : IsChain (· ≥ ·) c) {y₀ : R → ℝ} (hy₀ : y₀ ∈ c) :
@@ -141,7 +149,8 @@ private theorem powMulSeminormAt_iInf_of_chain {x₀ : R} {r : ℝ}
   exact ⟨lb, PowMulSeminormAt.of_ringSeminorm lb hlb_pm hlb_one hlb_x₀ hlb_x₀_mul,
     fun z hz ↦ hlb_le ⟨z, hz⟩⟩
 
-/-- Every minimal element of `{f | PowMulSeminormAt x₀ r f}` is multiplicative on all of `R`. -/
+/-- Every minimal element of {lean}`{f | PowMulSeminormAt x₀ r f}` is multiplicative on all of
+{lean}`R`. -/
 private theorem mul_of_minimal_powMulSeminormAt {x₀ : R} {r : ℝ} {m : R → ℝ}
     (hm_min : Minimal (· ∈ {f | PowMulSeminormAt x₀ r f}) m) (c y : R) :
     m (c * y) = m c * m y := by
@@ -172,7 +181,7 @@ private theorem mul_of_minimal_powMulSeminormAt {x₀ : R} {r : ℝ} {m : R → 
     rw [hgm]
     exact seminormFromConst_const_mul hc0 hν_pm y
 
-/-- Auxiliary step of BGR Theorem 1.3.2/3 when `ρ x₀ ≠ 0`. -/
+/-- Auxiliary step of BGR Theorem 1.3.2/3 when {lean}`ρ x₀ ≠ 0`. -/
 private theorem exists_mulRingSeminorm_le_of_apply_ne_zero {ρ : RingSeminorm R}
     (hpm : IsPowMul ρ) {x₀ : R} (hx₀ : ρ x₀ ≠ 0) :
     ∃ α : MulRingSeminorm R, (∀ x, α x ≤ ρ x) ∧ α x₀ = ρ x₀ := by
@@ -195,10 +204,11 @@ private theorem exists_mulRingSeminorm_le_of_apply_ne_zero {ρ : RingSeminorm R}
             map_mul' := mul_of_minimal_powMulSeminormAt hm_min },
     fun x ↦ (hm_le x).trans (hμ₁_le x), hm.apply_x₀.trans hμ₁_x₀⟩
 
-/-- **Bosch–Güntzer–Remmert Theorem 1.3.2/3.** For every nonzero power-multiplicative ring seminorm
-`ρ` on a commutative ring `R` and every `x₀ : R`, there exists a multiplicative ring seminorm
-`α : MulRingSeminorm R` with `α ≤ ρ` and `α x₀ = ρ x₀` (proved via Zorn's lemma and
-`seminormFromConst`, [BGR, Proposition 1.3.2/2]). -/
+/-- *Bosch–Güntzer–Remmert Theorem 1.3.2/3.* For every nonzero power-multiplicative ring seminorm
+{lean}`ρ` on a commutative ring {lean}`R` and every $`x_0 : R`, there exists a multiplicative ring
+seminorm $`\alpha`, each a {name}`MulRingSeminorm` on $`R` with $`\alpha \le \rho` and
+$`\alpha x_0 = \rho x_0` (proved via Zorn's lemma and {name}`seminormFromConst`, \[BGR, Proposition
+1.3.2/2\]). -/
 theorem exists_mulRingSeminorm_le_and_apply_eq {ρ : RingSeminorm R} (hpm : IsPowMul ρ)
     (hρ : ρ ≠ 0) (x₀ : R) :
     ∃ α : MulRingSeminorm R, (∀ x, α x ≤ ρ x) ∧ α x₀ = ρ x₀ := by
@@ -217,9 +227,9 @@ theorem exists_mulRingSeminorm_le {ρ : RingSeminorm R} (hpm : IsPowMul ρ) (hρ
   obtain ⟨α, hα, -⟩ := exists_mulRingSeminorm_le_and_apply_eq hpm hρ 1
   exact ⟨α, hα⟩
 
-/-- Every power-multiplicative ring seminorm `ρ` on a commutative ring is the pointwise supremum of
-the multiplicative ring seminorms bounded above by `ρ` (including `ρ = 0`, where the set of such
-multiplicative seminorms is empty and `sSup ∅ = 0`). -/
+/-- Every power-multiplicative ring seminorm {lean}`ρ` on a commutative ring is the pointwise
+supremum of the multiplicative ring seminorms bounded above by {lean}`ρ` (including $`\rho = 0`,
+where the set of such multiplicative seminorms is empty and {lean}`sSup ∅ = 0`). -/
 theorem eq_sSup_mulRingSeminorm {ρ : RingSeminorm R} (hpm : IsPowMul ρ) (x : R) :
     ρ x = sSup {r : ℝ | ∃ α : MulRingSeminorm R, (∀ y, α y ≤ ρ y) ∧ α x = r} := by
   by_cases hρ : ρ = 0
@@ -238,8 +248,8 @@ theorem eq_sSup_mulRingSeminorm {ρ : RingSeminorm R} (hpm : IsPowMul ρ) (x : R
     · rintro _ ⟨α, hα, rfl⟩
       exact hα x
 
-/-- For any ring seminorm `μ` on a commutative ring, `μ.smoothing x` is the supremum of `α x` over
-all multiplicative ring seminorms `α ≤ μ`. -/
+/-- For any ring seminorm {lean}`μ` on a commutative ring, {lean}`μ.smoothing x` is the supremum of
+$`\alpha x` over all multiplicative ring seminorms $`\alpha \le \mu`. -/
 theorem smoothing_eq_sSup_mulRingSeminorm (μ : RingSeminorm R) (x : R) :
     μ.smoothing x = sSup {r : ℝ | ∃ α : MulRingSeminorm R, (∀ y, α y ≤ μ y) ∧ α x = r} := by
   rw [eq_sSup_mulRingSeminorm μ.isPowMul_smoothing x]

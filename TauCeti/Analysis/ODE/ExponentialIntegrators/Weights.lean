@@ -9,17 +9,19 @@ public import TauCeti.Analysis.ODE.ExponentialIntegrators.Phi
 public import TauCeti.Analysis.ODE.ExponentialIntegrators.ExponentialEuler
 import TauCeti.Analysis.Normed.Algebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Phi-function weights on a time step
 
-The polynomially weighted exponential integral on a step from `t` to `t + h` is
-`h • phi (k + 1) (h • X)`. This identifies the weights in exponential integrators
-with phi-functions, including steps of length zero and negative steps.
+The polynomially weighted exponential integral on a step from $`t` to $`t + h` is
+$`h \cdot \operatorname{phi}(k + 1, h \cdot X)`. This identifies the weights in exponential
+integrators with phi-functions, including steps of length zero and negative steps.
 
 For bounded operators we also evaluate the weight on a vector and express the
-exponential Euler step using `phi 1`.
+exponential Euler step using $`\operatorname{phi}(1)`.
 
-See M. Hochbruck and A. Ostermann, *Exponential integrators*, Acta Numerica **19**
+See M. Hochbruck and A. Ostermann, _Exponential integrators_, Acta Numerica *19*
 (2010), equations (2.10), (2.11), and (2.29).
 -/
 
@@ -33,7 +35,7 @@ namespace TauCeti.ExponentialIntegrators
 
 /-- The normalized polynomial weight of an exponential over a time step is a
 phi-function. The identity holds for either orientation of the interval, and at
-`h = 0`; it does not require completeness of the algebra. -/
+$`h = 0`; it does not require completeness of the algebra. -/
 theorem integral_pow_smul_exp_eq_smul_phi
     {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
     (k : ℕ) (t h : ℝ) (X : A) :

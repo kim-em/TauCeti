@@ -7,47 +7,52 @@ module
 
 public import TauCeti.Analysis.ODE.NonlinearCaratheodory.Basic
 import TauCeti.Analysis.Normed.Module.Ball.Retraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonlinear Carathéodory theorem on a ball
 
-Let `E` be a Banach space, `x₀ : E`, `r ≥ 0`, and let `B` be the closed ball of radius `r` about
-`x₀`. Let `F : ℝ → E → E` be such that, on the time interval `[t₀, T]`, every section
-`t ↦ F t x` with `x ∈ B` is strongly measurable, `F t` is Lipschitz on `B` with constant `L t`
-for almost every `t`, and `‖F t x₀‖ ≤ m t` almost everywhere, with `L` and `m` integrable. If
+Let $`E` be a Banach space, $`x_0 : E`, $`r \ge 0`, and let $`B` be the closed ball of radius $`r`
+about $`x_0`. Let $`F : \mathbb{R} \to E \to E` be such that, on the time interval $`[t_0, T]`,
+every section $`t \mapsto F t x` with $`x \in B` is strongly measurable, $`F(t)` is Lipschitz on $`B`
+with constant $`L(t)` for almost every $`t`, and $`\|F t x_0\| \le m t` almost everywhere, with $`L`
+and $`m` integrable. If
 
-`(∫ t in t₀..T, m t) exp (∫ t in t₀..T, L t) ≤ r`,
+$`\left(\int_{t_0}^{T} m(t)\,dt\right) \exp\left(\int_{t_0}^{T} L(t)\,dt\right) \le r`,
 
-then the integral equation `x t = x₀ + ∫ s in t₀..t, F s (x s)` has a solution on `[t₀, T]` with
-values in `B` (`TauCeti.exists_continuousOn_mapsTo_closedBall_forall_mem_Icc_eq_picard`), and two
-solutions with values in `B` agree there, as on any interval `[a, b]` containing `t₀` on which
-the sections are integrable and `F t` is Lipschitz on `B`
-(`TauCeti.eqOn_of_mapsTo_closedBall_of_forall_mem_Icc_eq_picard`). If the
-inequality is strict, every continuous solution on `[t₀, T]` takes values in `B`
-(`TauCeti.mapsTo_closedBall_of_forall_mem_Icc_eq_picard`), so any two solutions agree.
+then the integral equation $`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` has a solution on $`[t_0, T]` with
+values in $`B` ({forward}`TauCeti.exists_continuousOn_mapsTo_closedBall_forall_mem_Icc_eq_picard`),
+and two solutions with values in $`B` agree there, as on any interval $`[a, b]` containing $`t_0` on
+which the sections are integrable and $`F(t)` is Lipschitz on $`B`
+({forward}`TauCeti.eqOn_of_mapsTo_closedBall_of_forall_mem_Icc_eq_picard`). If the inequality is
+strict, every continuous solution on $`[t_0, T]` takes values in $`B`
+({forward}`TauCeti.mapsTo_closedBall_of_forall_mem_Icc_eq_picard`), so any two solutions agree.
 
-The proof truncates `F` by the radial retraction `π` onto `B`
-(`TauCeti.centeredRadialRetraction`). The field `G t y = F t (π y)` satisfies the hypotheses of
-the global theorem (`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard_of_lipschitzWith`) with
-the Lipschitz constant `2 L t`, and `‖G t y - G t x₀‖ ≤ L t ‖y - x₀‖` because `π` moves no point
-farther from `x₀`. The a priori bound at the initial value
-(`TauCeti.norm_sub_le_mul_exp_of_forall_mem_Icc_eq_picard_of_dist_le`) therefore keeps every
-solution of the truncated equation in `B`, where `G = F`. For the strict inequality, a solution
-leaving `B` reaches the sphere `‖x - x₀‖ = r` at a first time `t*`, and the same bound on
-`[t₀, t*]`, where the solution solves the truncated equation, puts it strictly inside `B`.
+The proof truncates $`F` by the radial retraction $`\pi` onto $`B`
+({name}`TauCeti.centeredRadialRetraction`). The field $`G(t, y) = F(t, \pi(y))` satisfies the hypotheses
+of the global theorem
+({name}`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard_of_lipschitzWith`) with the Lipschitz
+constant $`2 L(t)`, and $`\|G t y - G t x_0\| \le L t \|y - x_0\|` because $`\pi` moves no point
+farther from $`x_0`. The a priori bound at the initial value
+({name}`TauCeti.norm_sub_le_mul_exp_of_forall_mem_Icc_eq_picard_of_dist_le`) therefore keeps every
+solution of the truncated equation in $`B`, where $`G = F`. For the strict inequality, a solution
+leaving $`B` reaches the sphere $`\|x - x_0\| = r` at a first time $`t^*`, and the same bound on
+$`[t_0, t^*]`, where the solution solves the truncated equation, puts it strictly inside $`B`.
 
 ## Main results
 
-* `TauCeti.exists_continuousOn_mapsTo_closedBall_forall_mem_Icc_eq_picard`: existence of a
+* {forward}`TauCeti.exists_continuousOn_mapsTo_closedBall_forall_mem_Icc_eq_picard`: existence of a
   solution with values in the ball.
-* `TauCeti.eqOn_of_mapsTo_closedBall_of_forall_mem_Icc_eq_picard`: uniqueness among solutions with
-  values in the ball.
-* `TauCeti.mapsTo_closedBall_of_forall_mem_Icc_eq_picard`: under the strict inequality, every
-  solution stays in the ball.
+* {forward}`TauCeti.eqOn_of_mapsTo_closedBall_of_forall_mem_Icc_eq_picard`: uniqueness among
+  solutions with values in the ball.
+* {forward}`TauCeti.mapsTo_closedBall_of_forall_mem_Icc_eq_picard`: under the strict inequality,
+  every solution stays in the ball.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 2, §1.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 2, §1.
 -/
 
 public section
@@ -62,9 +67,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : ℝ → E �
   {a b t₀ T r : ℝ} {x₀ : E} {m : ℝ → ℝ}
 
 omit [NormedSpace ℝ E] in
-/-- The bound of the a priori estimate grows with the time interval: for `t ∈ [t₀, T]`,
-`|∫ s in t₀..t, m s| exp |∫ s in t₀..t, L s| ≤ (∫ s in t₀..T, m s) exp (∫ s in t₀..T, L s)` when
-`‖F t x₀‖ ≤ m t`, so that `m ≥ 0`, almost everywhere. -/
+/-- The bound of the a priori estimate grows with the time interval: for $`t \in [t_0, T]`,
+{lean}`|∫ s in t₀..t, m s| * exp |∫ s in t₀..t, (L s : ℝ)| ≤ (∫ s in t₀..T, m s) * exp (∫ s in t₀..T, (L s : ℝ))` when
+{lean}`‖F t x₀‖ ≤ m t`, so that $`m \ge 0`, almost everywhere. -/
 private theorem abs_integral_mul_exp_abs_integral_le (hm : IntegrableOn m (Icc t₀ T))
     (hFm : ∀ᵐ t ∂volume.restrict (Icc t₀ T), ‖F t x₀‖ ≤ m t)
     (hL : IntegrableOn (fun t ↦ (L t : ℝ)) (Icc t₀ T)) {t : ℝ} (ht : t ∈ Icc t₀ T) :
@@ -89,7 +94,8 @@ private theorem abs_integral_mul_exp_abs_integral_le (hm : IntegrableOn m (Icc t
     ((abs_nonneg _).trans h1)
 
 omit [NormedSpace ℝ E] in
-/-- The bound of the a priori estimate is nonnegative when `‖F t x₀‖ ≤ m t` almost everywhere. -/
+/-- The bound of the a priori estimate is nonnegative when $`\|F t x_0\| \le m t` almost everywhere.
+-/
 private theorem integral_mul_exp_integral_nonneg (hm : IntegrableOn m (Icc t₀ T))
     (hFm : ∀ᵐ t ∂volume.restrict (Icc t₀ T), ‖F t x₀‖ ≤ m t)
     (hL : IntegrableOn (fun t ↦ (L t : ℝ)) (Icc t₀ T)) (hT : t₀ ≤ T) :
@@ -97,9 +103,9 @@ private theorem integral_mul_exp_integral_nonneg (hm : IntegrableOn m (Icc t₀ 
   (mul_nonneg (abs_nonneg _) (exp_pos _).le).trans
     (abs_integral_mul_exp_abs_integral_le hm hFm hL (left_mem_Icc.2 hT))
 
-/-- The truncation `G t y = F t (π y)` of a field Lipschitz on the ball, by the radial retraction
-`π` onto the ball, satisfies the hypotheses of the global theorem on `[a, b]`, with the Lipschitz
-constant `2 L t`. -/
+/-- The truncation $`G(t, y) = F(t, \pi(y))` of a field Lipschitz on the ball, by the radial retraction
+$`\pi` onto the ball, satisfies the hypotheses of the global theorem on $`[a, b]`, with the
+Lipschitz constant $`2 L(t)`. -/
 private theorem integrableOn_lipschitzWith_comp_centeredRadialRetraction (hr : 0 ≤ r)
     (hF : ∀ x ∈ closedBall x₀ r, IntegrableOn (fun t ↦ F t x) (Icc a b))
     (hL : IntegrableOn (fun t ↦ (L t : ℝ)) (Icc a b))
@@ -114,8 +120,8 @@ private theorem integrableOn_lipschitzWith_comp_centeredRadialRetraction (hr : 0
       simpa only [NNReal.coe_mul, NNReal.coe_ofNat] using h,
     hLip.mono fun _ ht ↦ ht.comp_centeredRadialRetraction hr⟩
 
-/-- Along a curve with values in the ball on `[t₀, t]`, the integral equations of `F` and of its
-truncation `G t y = F t (π y)` agree at `t`. -/
+/-- Along a curve with values in the ball on $`[t_0, t]`, the integral equations of {lean}`F` and of
+its truncation $`G(t, y) = F(t, \pi(y))` agree at {lean}`t`. -/
 private theorem picard_comp_centeredRadialRetraction {x : ℝ → E} {t : ℝ}
     (hx : ∀ s ∈ uIcc t₀ t, x s ∈ closedBall x₀ r) :
     ODE.picard (fun s y ↦ F s (centeredRadialRetraction x₀ r y)) t₀ x₀ x t =
@@ -125,8 +131,8 @@ private theorem picard_comp_centeredRadialRetraction {x : ℝ → E} {t : ℝ}
   exact intervalIntegral.integral_congr fun s hs ↦ by
     simp only [centeredRadialRetraction_of_mem_closedBall (hx s hs)]
 
-/-- A curve with values in the ball on `[a, b] ∋ t₀` solves the integral equation of `F` there if
-and only if it solves that of the truncation `G t y = F t (π y)`. -/
+/-- A curve with values in the ball on $`[a, b] \ni t_0` solves the integral equation of {lean}`F`
+there if and only if it solves that of the truncation $`G(t, y) = F(t, \pi(y))`. -/
 private theorem forall_mem_Icc_eq_picard_comp_centeredRadialRetraction_iff (ht₀ : t₀ ∈ Icc a b)
     {x : ℝ → E} (hB : MapsTo x (Icc a b) (closedBall x₀ r)) :
     (∀ t ∈ Icc a b,
@@ -135,9 +141,9 @@ private theorem forall_mem_Icc_eq_picard_comp_centeredRadialRetraction_iff (ht�
   forall₂_congr fun _ ht ↦ by
     rw [picard_comp_centeredRadialRetraction (F := F) fun s hs ↦ hB (uIcc_subset_Icc ht₀ ht hs)]
 
-/-- A solution on `[a, b] ∋ t₀` of the integral equation of the truncation `G t y = F t (π y)`
-satisfies the a priori bound at the initial value with the constant `L t`, because `π` moves no
-point farther from `x₀`. -/
+/-- A solution on $`[a, b] \ni t_0` of the integral equation of the truncation $`G(t, y) = F(t, \pi(y))`
+satisfies the a priori bound at the initial value with the constant {lean}`L t`, because $`\pi`
+moves no point farther from {lean}`x₀`. -/
 private theorem norm_sub_le_of_forall_mem_Icc_eq_picard_comp_centeredRadialRetraction
     (hr : 0 ≤ r) (ht₀ : t₀ ∈ Icc a b) (hL : IntegrableOn (fun t ↦ (L t : ℝ)) (Icc a b))
     (hLip : ∀ᵐ t ∂volume.restrict (Icc a b), LipschitzOnWith (L t) (F t) (closedBall x₀ r))
@@ -155,12 +161,13 @@ private theorem norm_sub_le_of_forall_mem_Icc_eq_picard_comp_centeredRadialRetra
   exact norm_sub_le_mul_exp_of_forall_mem_Icc_eq_picard_of_dist_le hL ht₀ hm
     (by simpa only [hG₀] using hFm) (by simpa only [hG₀] using hLx₀) hx h ht
 
-/-- **The nonlinear Carathéodory theorem on a ball: existence.** Let the sections `t ↦ F t x`,
-`x ∈ closedBall x₀ r`, be strongly measurable on `[t₀, T]`, let `F t` be Lipschitz on the ball with
-constant `L t` and `‖F t x₀‖ ≤ m t` for almost every `t ∈ [t₀, T]`, with `L` and `m` integrable,
-and let `(∫ t in t₀..T, m t) exp (∫ t in t₀..T, L t) ≤ r`. Then there is a curve `x` continuous on
-`[t₀, T]`, with values in the ball, such that `x t = x₀ + ∫ s in t₀..t, F s (x s)` for
-`t ∈ [t₀, T]`. -/
+/-- *The nonlinear Carathéodory theorem on a ball: existence.* Let the sections $`t \mapsto F t x`,
+$`x \in \operatorname{closedBall}(x_0, r)`, be strongly measurable on $`[t_0, T]`, let $`F(t)` be
+Lipschitz on the ball with constant $`L(t)` and $`\|F t x_0\| \le m t` for almost every
+$`t \in [t_0, T]`, with {lean}`L` and {lean}`m` integrable, and let
+$`\left(\int_{t_0}^{T} m(t)\,dt\right) \exp\left(\int_{t_0}^{T} L(t)\,dt\right) \le r`. Then there is a curve $`x` continuous on
+$`[t_0, T]`, with values in the ball, such that $`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` for
+$`t \in [t_0, T]`. -/
 theorem exists_continuousOn_mapsTo_closedBall_forall_mem_Icc_eq_picard [CompleteSpace E]
     (hF : ∀ x ∈ closedBall x₀ r,
       AEStronglyMeasurable (fun t ↦ F t x) (volume.restrict (Icc t₀ T)))
@@ -192,11 +199,11 @@ theorem exists_continuousOn_mapsTo_closedBall_forall_mem_Icc_eq_picard [Complete
       hm hFm hx hxe ht).trans ((abs_integral_mul_exp_abs_integral_le hm hFm hL ht).trans hr)
   exact ⟨x, hx, hB, (forall_mem_Icc_eq_picard_comp_centeredRadialRetraction_iff ht₀ hB).1 hxe⟩
 
-/-- **The nonlinear Carathéodory theorem on a ball: uniqueness.** Let `t₀ ∈ [a, b]`, let the
-sections `t ↦ F t x`, `x ∈ closedBall x₀ r`, be integrable on `[a, b]` and let `F t` be Lipschitz
-on the ball with constant `L t` for almost every `t ∈ [a, b]`, with `L` integrable. Two curves
-continuous on `[a, b]`, with values in the ball, that solve `x t = x₀ + ∫ s in t₀..t, F s (x s)`
-there agree on `[a, b]`. -/
+/-- *The nonlinear Carathéodory theorem on a ball: uniqueness.* Let $`t_0 \in [a, b]`, let the
+sections $`t \mapsto F t x`, $`x \in \operatorname{closedBall}(x_0, r)`, be integrable on $`[a, b]`
+and let $`F(t)` be Lipschitz on the ball with constant $`L(t)` for almost every $`t \in [a, b]`, with
+{lean}`L` integrable. Two curves continuous on $`[a, b]`, with values in the ball, that solve
+$`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` there agree on $`[a, b]`. -/
 theorem eqOn_of_mapsTo_closedBall_of_forall_mem_Icc_eq_picard (ht₀ : t₀ ∈ Icc a b)
     (hF : ∀ x ∈ closedBall x₀ r, IntegrableOn (fun t ↦ F t x) (Icc a b))
     (hL : IntegrableOn (fun t ↦ (L t : ℝ)) (Icc a b))
@@ -213,11 +220,11 @@ theorem eqOn_of_mapsTo_closedBall_of_forall_mem_Icc_eq_picard (ht₀ : t₀ ∈ 
     ((forall_mem_Icc_eq_picard_comp_centeredRadialRetraction_iff ht₀ hB₁).2 h₁)
     ((forall_mem_Icc_eq_picard_comp_centeredRadialRetraction_iff ht₀ hB₂).2 h₂)
 
-/-- **Solutions stay in the ball under the strict inequality.** Let `F t` be Lipschitz on
-`closedBall x₀ r` with constant `L t` and `‖F t x₀‖ ≤ m t` for almost every `t ∈ [t₀, T]`, with
-`L` and `m` integrable, and let `(∫ t in t₀..T, m t) exp (∫ t in t₀..T, L t) < r`. Then every curve
-continuous on `[t₀, T]` with `x t = x₀ + ∫ s in t₀..t, F s (x s)` there takes values in the
-ball. -/
+/-- *Solutions stay in the ball under the strict inequality.* Let $`F(t)` be Lipschitz on
+{lean}`closedBall x₀ r` with constant $`L(t)` and $`\|F t x_0\| \le m t` for almost every
+$`t \in [t_0, T]`, with {lean}`L` and {lean}`m` integrable, and let
+{lean}`(∫ t in t₀..T, m t) * exp (∫ t in t₀..T, (L t : ℝ)) < r`. Then every curve continuous on $`[t_0, T]` with
+$`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` there takes values in the ball. -/
 theorem mapsTo_closedBall_of_forall_mem_Icc_eq_picard
     (hL : IntegrableOn (fun t ↦ (L t : ℝ)) (Icc t₀ T))
     (hLip : ∀ᵐ t ∂volume.restrict (Icc t₀ T), LipschitzOnWith (L t) (F t) (closedBall x₀ r))

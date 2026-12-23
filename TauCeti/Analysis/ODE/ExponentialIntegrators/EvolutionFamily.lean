@@ -8,43 +8,49 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evolution families and mild solutions
 
-The linear part of a semilinear evolution equation `x' = A(t) x + b(t) F(t, x)` on a real normed
-space `E` is encoded by its solution operators `U t s : E →L[ℝ] E`, from time `s` to time `t`.
+The linear part of a semilinear evolution equation $`x' = A(t) x + b(t) F(t, x)` on a real normed
+space $`E` is encoded by its solution operators $`U(t, s)`, continuous real-linear maps
+$`E \to E`, from time $`s` to time $`t`.
 This file defines
 
-* `TauCeti.ExponentialIntegrators.IsEvolutionFamily U`: `U t t = 1`, `U t r ∘ U r s = U t s` for
-  `s ≤ r ≤ t`, and `(t, s) ↦ U t s v` is continuous on `{s ≤ t}` for every `v`;
-* `TauCeti.ExponentialIntegrators.HasGrowthBound U M ω`: `‖U t s‖ ≤ M exp (ω (t - s))` for
-  `s ≤ t`;
-* `TauCeti.ExponentialIntegrators.IsMildSolutionOn U b F x a c`: on a complete space `E`, the
-  variation-of-constants identity `x t = U t s (x s) + ∫ r in s..t, b r • U t r (F r (x r))` for
-  `a ≤ s ≤ t ≤ c`, with an interval integrable integrand.
+* {forward}`TauCeti.ExponentialIntegrators.IsEvolutionFamily` $`U`: $`U(t, t) = 1`,
+  $`U t r \circ U r s = U t s` for $`s \le r \le t`, and $`(t, s) \mapsto U t s v` is continuous on
+  $`\{s \le t\}` for every $`v`;
+* {forward}`TauCeti.ExponentialIntegrators.HasGrowthBound` $`U`, $`M`, $`\omega`:
+  $`\|U t s\| \le M \exp (\omega (t - s))` for $`s \le t`;
+* {forward}`TauCeti.ExponentialIntegrators.IsMildSolutionOn` $`U`, $`b`, $`F`, $`x`, $`a`, $`c`: on
+  a complete space $`E`, the variation-of-constants identity
+  $`x(t) = U(t, s)(x(s)) + \int_s^t b(r) \, U(t, r)(F(r, x(r))) \, dr` for $`a \le s \le t \le c`,
+  with an interval integrable integrand.
 
 These notions cover bounded time-dependent linear parts and strongly continuous semigroups alike,
 and they are the setting of the error analysis of exponential integrators, whose constants
-depend on the growth bound `(M, ω)` and not on the size of the linear part.
+depend on the growth bound $`(M, \omega)` and not on the size of the linear part.
 
 The main analytic result here is
-`TauCeti.ExponentialIntegrators.IsEvolutionFamily.continuousOn_apply`: under a growth bound, the
-integrand `r ↦ U t r (g r)` of a variation-of-constants formula is continuous on `[s, t]` for
-every `g` continuous there, although `U` is only strongly continuous. For the error analysis of
-one-step methods, `TauCeti.ExponentialIntegrators.IsEvolutionFamily.eq_apply_add_sum` is the
-discrete variation-of-constants formula, writing the `n`-th term of any sequence as its propagated
-initial term plus its propagated deviations from the family over each step, and
-`TauCeti.ExponentialIntegrators.HasGrowthBound.norm_integral_smul_apply_le` bounds a
-variation-of-constants integral by the growth bound. The trivial family
-`U t s = 1` is an evolution family, and for it, with `b = 1`, a mild solution on a Banach space is
-a solution of the integral equation `x t = x s + ∫ r in s..t, F r (x r)` with an interval
-integrable integrand
-(`TauCeti.ExponentialIntegrators.isMildSolutionOn_one_iff`).
+{forward}`TauCeti.ExponentialIntegrators.IsEvolutionFamily.continuousOn_apply`: under a growth
+bound, the integrand $`r \mapsto U(t, r)(g(r))` of a variation-of-constants formula is continuous on
+$`[s, t]` for every $`g` continuous there, although $`U` is only strongly continuous. For the error
+analysis of one-step methods,
+{forward}`TauCeti.ExponentialIntegrators.IsEvolutionFamily.eq_apply_add_sum` is the discrete
+variation-of-constants formula, writing the $`n`-th term of any sequence as its propagated initial
+term plus its propagated deviations from the family over each step, and
+{forward}`TauCeti.ExponentialIntegrators.HasGrowthBound.norm_integral_smul_apply_le` bounds a
+variation-of-constants integral by the growth bound. The trivial family $`U(t, s) = 1` is an
+evolution family, and for it, with $`b = 1`, a mild solution on a Banach space is a solution of the
+integral equation $`x(t) = x(s) + \int_s^t F(r, x(r)) \, dr` with an interval integrable integrand
+({forward}`TauCeti.ExponentialIntegrators.isMildSolutionOn_one_iff`).
 
 ## References
 
-* M. Hochbruck and A. Ostermann, *Exponential integrators*, Acta Numerica **19** (2010),
+* M. Hochbruck and A. Ostermann, _Exponential integrators_, Acta Numerica *19* (2010),
   209–286, equation (2.19) for the variation-of-constants formula with a constant generator.
 -/
 
@@ -58,29 +64,29 @@ namespace TauCeti.ExponentialIntegrators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- `U t s` is an evolution family: the solution operator over an interval of length zero is the
-identity, solution operators compose along consecutive intervals, and `(t, s) ↦ U t s v` is
-continuous on `{(t, s) | s ≤ t}` for every vector `v`. The values of `U t s` for `t < s` are
-not constrained. -/
+/-- $`U(t, s)` is an evolution family: the solution operator over an interval of length zero is the
+identity, solution operators compose along consecutive intervals, and $`(t, s) \mapsto U t s v` is
+continuous on $`\{(t, s) \mid s \le t\}` for every vector $`v`. The values of $`U(t, s)` for
+$`t < s` are not constrained. -/
 structure IsEvolutionFamily (U : ℝ → ℝ → E →L[ℝ] E) : Prop where
   /-- The solution operator over an interval of length zero is the identity. -/
   apply_self : ∀ t, U t t = 1
-  /-- Composition along consecutive intervals `s ≤ r ≤ t`. -/
+  /-- Composition along consecutive intervals $`s \le r \le t`. -/
   comp : ∀ s r t, s ≤ r → r ≤ t → (U t r).comp (U r s) = U t s
-  /-- Strong continuity on `{(t, s) | s ≤ t}`. -/
+  /-- Strong continuity on $`\{(t, s) \mid s \le t\}`. -/
   continuousOn : ∀ v : E, ContinuousOn (fun p : ℝ × ℝ ↦ U p.1 p.2 v) {p | p.2 ≤ p.1}
 
-/-- The growth bound `‖U t s‖ ≤ M exp (ω (t - s))` for `s ≤ t`. -/
+/-- The growth bound $`\|U t s\| \le M \exp (\omega (t - s))` for $`s \le t`. -/
 def HasGrowthBound (U : ℝ → ℝ → E →L[ℝ] E) (M ω : ℝ) : Prop :=
   ∀ s t, s ≤ t → ‖U t s‖ ≤ M * Real.exp (ω * (t - s))
 
-/-- `x` is a mild solution on `[a, c]` of the semilinear equation with evolution family `U`,
-scalar weight `b` and nonlinearity `F`: for `a ≤ s ≤ t ≤ c`, the integrand
-`r ↦ b r • U t r (F r (x r))` is interval integrable on `[s, t]` and
-`x t = U t s (x s) + ∫ r in s..t, b r • U t r (F r (x r))`.
+/-- {lean}`x` is a mild solution on $`[a, c]` of the semilinear equation with evolution family
+{lean}`U`, scalar weight {lean}`b` and nonlinearity {lean}`F`: for $`a \le s \le t \le c`, the
+integrand $`r \mapsto b(r) \, U(t, r)(F(r, x(r)))` is interval integrable on $`[s, t]` and
+$`x(t) = U(t, s)(x(s)) + \int_s^t b(r) \, U(t, r)(F(r, x(r))) \, dr`.
 
-The predicate requires `E` to be complete and the integrand to be integrable, so the integral is
-never the default zero value assigned by Bochner integration to non-integrable functions or on
+The predicate requires {lean}`E` to be complete and the integrand to be integrable, so the integral
+is never the default zero value assigned by Bochner integration to non-integrable functions or on
 incomplete spaces. -/
 def IsMildSolutionOn (U : ℝ → ℝ → E →L[ℝ] E) (b : ℝ → ℝ) (F : ℝ → E → E) (x : ℝ → E)
     (a c : ℝ) : Prop :=
@@ -114,20 +120,22 @@ theorem comp_apply {s r t : ℝ} (hU : IsEvolutionFamily U) (hsr : s ≤ r) (hrt
     U t r (U r s v) = U t s v := by
   rw [← ContinuousLinearMap.comp_apply, hU.comp s r t hsr hrt]
 
-/-- Whether a family is an evolution family depends only on its values on `{(t, s) | s ≤ t}`: a
-family agreeing with an evolution family there is again one. -/
+/-- Whether a family is an evolution family depends only on its values on
+$`\{(t, s) \mid s \le t\}`: a family agreeing with an evolution family there is again one. -/
 theorem congr (hU : IsEvolutionFamily U) (h : ∀ s t, s ≤ t → V t s = U t s) :
     IsEvolutionFamily V where
   apply_self t := (h t t le_rfl).trans (hU.apply_self t)
   comp s r t hsr hrt := by rw [h r t hrt, h s r hsr, h s t (hsr.trans hrt), hU.comp s r t hsr hrt]
   continuousOn v := (hU.continuousOn v).congr fun p hp ↦ by rw [h p.2 p.1 hp]
 
-/-- For fixed final time `t`, the map `s ↦ U t s v` is continuous on `(-∞, t]`. -/
+/-- For fixed final time {lean}`t`, the map $`s \mapsto U t s v` is continuous on $`(-\infty, t]`.
+-/
 theorem continuousOn_right (hU : IsEvolutionFamily U) (t : ℝ) (v : E) :
     ContinuousOn (fun s ↦ U t s v) (Iic t) :=
   (hU.continuousOn v).comp (Continuous.prodMk_right t).continuousOn fun _ hs ↦ hs
 
-/-- For fixed initial time `s`, the map `t ↦ U t s v` is continuous on `[s, ∞)`. -/
+/-- For fixed initial time {lean}`s`, the map $`t \mapsto U t s v` is continuous on $`[s, \infty)`.
+-/
 theorem continuousOn_left (hU : IsEvolutionFamily U) (s : ℝ) (v : E) :
     ContinuousOn (fun t ↦ U t s v) (Ici s) :=
   (hU.continuousOn v).comp (Continuous.prodMk_left s).continuousOn fun _ ht ↦ ht
@@ -152,26 +160,27 @@ theorem nonneg (hb : HasGrowthBound U M ω) : 0 ≤ M := by
     (norm_nonneg _).trans (hb.norm_le (le_refl 0))
 
 /-- For an evolution family on a nontrivial space, the constant of a growth bound is at least
-one, because `U t t = 1`. -/
+one, because $`U(t, t) = 1`. -/
 theorem one_le [Nontrivial E] (hU : IsEvolutionFamily U) (hb : HasGrowthBound U M ω) : 1 ≤ M := by
   simpa only [hU.apply_self, norm_one, sub_self, mul_zero, Real.exp_zero, mul_one] using
     hb.norm_le (le_refl 0)
 
 /-- A growth bound persists when the constant and the rate are increased. In particular, a
-bound with a negative rate `ω` gives the bound with rate `max ω 0`. -/
+bound with a negative rate {lean}`ω` gives the bound with rate {lean}`max ω 0`. -/
 theorem mono {M' ω' : ℝ} (hb : HasGrowthBound U M ω) (hM : M ≤ M') (hω : ω ≤ ω') :
     HasGrowthBound U M' ω' := fun _ _ hst ↦
   (hb.norm_le hst).trans (mul_le_mul hM (Real.exp_le_exp.2
     (mul_le_mul_of_nonneg_right hω (sub_nonneg.2 hst))) (Real.exp_pos _).le
     (hb.nonneg.trans hM))
 
-/-- A growth bound depends only on the values of the family on `{(t, s) | s ≤ t}`. -/
+/-- A growth bound depends only on the values of the family on {lean}`{(t, s) | s ≤ t}`. -/
 theorem congr (hb : HasGrowthBound U M ω) (h : ∀ s t, s ≤ t → V t s = U t s) :
     HasGrowthBound V M ω := fun s t hst ↦ by
   rw [h s t hst]
   exact hb.norm_le hst
 
-/-- On `[s, t]`, a growth bound bounds `‖U t r‖` uniformly by `M exp (|ω| (t - s))`. -/
+/-- On $`[s, t]`, a growth bound bounds {lean}`‖U t r‖` uniformly by $`M \exp (|\omega| (t - s))`.
+-/
 theorem norm_le_of_mem_Icc (hb : HasGrowthBound U M ω) {s r t : ℝ} (hr : r ∈ Icc s t) :
     ‖U t r‖ ≤ M * Real.exp (|ω| * (t - s)) := by
   have hrate : ω * (t - r) ≤ |ω| * (t - s) :=
@@ -182,10 +191,10 @@ theorem norm_le_of_mem_Icc (hb : HasGrowthBound U M ω) {s r t : ℝ} (hr : r �
 
 end HasGrowthBound
 
-/-- **Continuity of the variation-of-constants integrand.** If `U` is an evolution family with a
-growth bound and `g` is continuous on `[s, t]`, then `r ↦ U t r (g r)` is continuous on `[s, t]`.
-The family is only strongly continuous; the growth bound supplies the uniform operator bound
-needed to let the vector move. -/
+/-- *Continuity of the variation-of-constants integrand.* If {lean}`U` is an evolution family with a
+growth bound and {lean}`g` is continuous on $`[s, t]`, then $`r \mapsto U(t, r)(g(r))` is continuous
+on $`[s, t]`. The family is only strongly continuous; the growth bound supplies the uniform operator
+bound needed to let the vector move. -/
 theorem IsEvolutionFamily.continuousOn_apply (hU : IsEvolutionFamily U)
     (hb : HasGrowthBound U M ω) {g : ℝ → E} {s t : ℝ} (hg : ContinuousOn g (Icc s t)) :
     ContinuousOn (fun r ↦ U t r (g r)) (Icc s t) := fun r₀ hr₀ ↦
@@ -193,32 +202,32 @@ theorem IsEvolutionFamily.continuousOn_apply (hU : IsEvolutionFamily U)
     (eventually_nhdsWithin_of_forall fun _ hr ↦ hb.norm_le_of_mem_Icc hr)
     ((hU.continuousOn_right t (g r₀)).mono Icc_subset_Iic_self r₀ hr₀) (hg r₀ hr₀)
 
-/-- The weighted variation-of-constants integrand `r ↦ b r • U t r (g r)` is continuous on
-`[s, t]` when `b` and `g` are. -/
+/-- The weighted variation-of-constants integrand $`r \mapsto b(r) \, U(t, r)(g(r))` is continuous
+on $`[s, t]` when {lean}`b` and {lean}`g` are. -/
 theorem IsEvolutionFamily.continuousOn_smul_apply (hU : IsEvolutionFamily U)
     (hb : HasGrowthBound U M ω) {b : ℝ → ℝ} {g : ℝ → E} {s t : ℝ}
     (hbc : ContinuousOn b (Icc s t)) (hg : ContinuousOn g (Icc s t)) :
     ContinuousOn (fun r ↦ b r • U t r (g r)) (Icc s t) :=
   hbc.smul (hU.continuousOn_apply hb hg)
 
-/-- The weighted variation-of-constants integrand `r ↦ b r • U t r (g r)` is interval
-integrable on `[s, t]` when `b` and `g` are continuous there. -/
+/-- The weighted variation-of-constants integrand $`r \mapsto b(r) \, U(t, r)(g(r))` is interval
+integrable on $`[s, t]` when {lean}`b` and {lean}`g` are continuous there. -/
 theorem IsEvolutionFamily.intervalIntegrable_smul_apply (hU : IsEvolutionFamily U)
     (hb : HasGrowthBound U M ω) {b : ℝ → ℝ} {g : ℝ → E} {s t : ℝ} (hst : s ≤ t)
     (hbc : ContinuousOn b (Icc s t)) (hg : ContinuousOn g (Icc s t)) :
     IntervalIntegrable (fun r ↦ b r • U t r (g r)) volume s t :=
   (hU.continuousOn_smul_apply hb hbc hg).intervalIntegrable_of_Icc hst
 
-/-- The variation-of-constants integrand `r ↦ b r • U t r w` of a fixed vector `w` is interval
-integrable on `[s, t]` when the weight `b` is. -/
+/-- The variation-of-constants integrand $`r \mapsto b r \cdot U t r w` of a fixed vector {lean}`w`
+is interval integrable on $`[s, t]` when the weight {lean}`b` is. -/
 theorem IsEvolutionFamily.intervalIntegrable_smul_apply_const (hU : IsEvolutionFamily U)
     {b : ℝ → ℝ} {s t : ℝ} (hb : IntervalIntegrable b volume s t) (hst : s ≤ t) (w : E) :
     IntervalIntegrable (fun r ↦ b r • U t r w) volume s t :=
   hb.smul_continuousOn ((hU.continuousOn_right t w).mono
     (by rw [uIcc_of_le hst]; exact Icc_subset_Iic_self))
 
-/-- The variation-of-constants integrand of a frozen vector `w` is interval integrable on every
-step `[t, t + h]` inside `[a, c]`. -/
+/-- The variation-of-constants integrand of a frozen vector {lean}`w` is interval integrable on
+every step $`[t, t + h]` inside $`[a, c]`. -/
 theorem IsEvolutionFamily.intervalIntegrable_smul_apply_frozen (hU : IsEvolutionFamily U)
     {b : ℝ → ℝ} {a c t h : ℝ} (hb : IntervalIntegrable b volume a c) (hat : a ≤ t) (hh : 0 ≤ h)
     (hc : t + h ≤ c) (w : E) :
@@ -228,11 +237,11 @@ theorem IsEvolutionFamily.intervalIntegrable_smul_apply_frozen (hU : IsEvolution
   rw [uIcc_of_le (hat.trans (hth.trans hc)), uIcc_of_le hth]
   exact Icc_subset_Icc hat hc
 
-/-- **The discrete variation-of-constants formula.** For an evolution family `U`, times
-`t 0 ≤ t 1 ≤ ⋯ ≤ t n` and any vectors `e 0, …, e n`,
-`e n = U (t n) (t 0) (e 0) + ∑ k < n, U (t n) (t (k + 1)) (e (k + 1) - U (t (k + 1)) (t k) (e k))`:
-`e n` is the propagated initial vector plus the propagated local deviations of `e` from the
-family. -/
+/-- *The discrete variation-of-constants formula.* For an evolution family {lean}`U`, times
+$`t 0 \le t 1 \le \cdots \le t n` and any vectors $`e 0, \ldots, e n`,
+{lean}`e n = U (t n) (t 0) (e 0) + ∑ k < n, U (t n) (t (k + 1)) (e (k + 1) - U (t (k + 1)) (t k) (e k))`:
+{lean}`e n` is the propagated initial vector plus the propagated local deviations of {lean}`e` from
+the family. -/
 theorem IsEvolutionFamily.eq_apply_add_sum (hU : IsEvolutionFamily U) {t : ℕ → ℝ} {n : ℕ}
     (ht : MonotoneOn t (Iic n)) (e : ℕ → E) :
     e n = U (t n) (t 0) (e 0) + ∑ k ∈ Finset.range n,
@@ -246,8 +255,8 @@ theorem IsEvolutionFamily.eq_apply_add_sum (hU : IsEvolutionFamily U) {t : ℕ �
     hU.apply_self_apply]
   abel
 
-/-- An evolution family can be moved inside a variation-of-constants integral: for
-`s ≤ t ≤ T`, `U T t (∫ r in s..t, b r • U t r (f r)) = ∫ r in s..t, b r • U T r (f r)`. -/
+/-- An evolution family can be moved inside a variation-of-constants integral: for $`s \le t \le T`,
+{lean}`U T t (∫ r in s..t, b r • U t r (f r)) = ∫ r in s..t, b r • U T r (f r)`. -/
 theorem IsEvolutionFamily.apply_integral_smul_apply [CompleteSpace E] (hU : IsEvolutionFamily U)
     {b : ℝ → ℝ} {f : ℝ → E} {s t T : ℝ} (hst : s ≤ t) (htT : t ≤ T)
     (hf : IntervalIntegrable (fun r ↦ b r • U t r (f r)) volume s t) :
@@ -257,9 +266,10 @@ theorem IsEvolutionFamily.apply_integral_smul_apply [CompleteSpace E] (hU : IsEv
   rw [uIcc_of_le hst] at hr
   simp only [map_smul, hU.comp_apply hr.2 htT]
 
-/-- **The norm of a variation-of-constants integral.** Under a growth bound `(M, ω)` with
-`ω ≥ 0`, if `|b| ≤ B` and `‖f‖ ≤ φ` on `[s, t]` with `φ` integrable, then for `t ≤ T`,
-`‖∫ r in s..t, b r • U T r (f r)‖ ≤ B M exp (ω (T - s)) ∫ r in s..t, φ r`. -/
+/-- *The norm of a variation-of-constants integral.* Under a growth bound $`(M, \omega)` with
+$`\omega \ge 0`, if $`|b| \le B` and $`\|f\| \le \varphi` on $`[s, t]` with {lean}`φ` integrable,
+then for $`t \le T`,
+{lean}`‖∫ r in s..t, b r • U T r (f r)‖ ≤ B * M * Real.exp (ω * (T - s)) * ∫ r in s..t, φ r`. -/
 theorem HasGrowthBound.norm_integral_smul_apply_le (hgb : HasGrowthBound U M ω) (hω : 0 ≤ ω)
     {b φ : ℝ → ℝ} {f : ℝ → E} {s t T B : ℝ} (hst : s ≤ t) (htT : t ≤ T)
     (hB : ∀ r ∈ Icc s t, |b r| ≤ B) (hf : ∀ r ∈ Icc s t, ‖f r‖ ≤ φ r)
@@ -299,13 +309,13 @@ theorem eq_add_integral (hx : IsMildSolutionOn U b F x a c) {s t : ℝ} (has : a
     x t = U t s (x s) + ∫ r in s..t, b r • U t r (F r (x r)) :=
   (hx.2 s t has hst htc).2
 
-/-- A mild solution on `[a, c]` is a mild solution on every subinterval. -/
+/-- A mild solution on $`[a, c]` is a mild solution on every subinterval. -/
 theorem mono {a' c' : ℝ} (hx : IsMildSolutionOn U b F x a c) (ha : a ≤ a') (hc : c' ≤ c) :
     IsMildSolutionOn U b F x a' c' :=
   ⟨hx.1, fun s t has hst htc ↦ hx.2 s t (ha.trans has) hst (htc.trans hc)⟩
 
-/-- Mild solutions on `[a, c]` depend only on the values `U t s` of the family for
-`a ≤ s ≤ t ≤ c`. -/
+/-- Mild solutions on $`[a, c]` depend only on the values $`U(t, s)` of the family for
+$`a \le s \le t \le c`. -/
 theorem congr (hx : IsMildSolutionOn U b F x a c)
     (h : ∀ s t, a ≤ s → s ≤ t → t ≤ c → V t s = U t s) : IsMildSolutionOn V b F x a c := by
   refine ⟨hx.1, fun s t has hst htc ↦ ?_⟩
@@ -320,22 +330,22 @@ end IsMildSolutionOn
 
 /-! ### The trivial family -/
 
-/-- The constant family `U t s = 1` is an evolution family. -/
+/-- The constant family $`U(t, s) = 1` is an evolution family. -/
 @[simp]
 theorem isEvolutionFamily_one : IsEvolutionFamily (fun _ _ ↦ (1 : E →L[ℝ] E)) where
   apply_self _ := rfl
   comp _ _ _ _ _ := ContinuousLinearMap.id_comp _
   continuousOn _ := continuousOn_const
 
-/-- The constant family `U t s = 1` has the growth bound `(1, 0)`. -/
+/-- The constant family $`U(t, s) = 1` has the growth bound $`(1, 0)`. -/
 @[simp]
 theorem hasGrowthBound_one : HasGrowthBound (fun _ _ ↦ (1 : E →L[ℝ] E)) 1 0 := fun _ _ _ ↦ by
   rw [zero_mul, Real.exp_zero, mul_one]
   exact ContinuousLinearMap.norm_one_le
 
-/-- On a Banach space, for the family `U t s = 1` and the weight `b = 1`, a mild solution is a
-solution of the integral equation `x t = x s + ∫ r in s..t, F r (x r)` with an interval integrable
-integrand. -/
+/-- On a Banach space, for the family $`U(t, s) = 1` and the weight $`b = 1`, a mild solution is a
+solution of the integral equation $`x(t) = x(s) + \int_s^t F(r, x(r)) \, dr` with an interval
+integrable integrand. -/
 theorem isMildSolutionOn_one_iff [CompleteSpace E] {F : ℝ → E → E} {x : ℝ → E} {a c : ℝ} :
     IsMildSolutionOn (fun _ _ ↦ (1 : E →L[ℝ] E)) (fun _ ↦ 1) F x a c ↔
       ∀ s t, a ≤ s → s ≤ t → t ≤ c →

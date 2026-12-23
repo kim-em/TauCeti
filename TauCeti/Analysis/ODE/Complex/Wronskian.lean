@@ -10,47 +10,50 @@ import TauCeti.Analysis.ODE.Complex.ScalarLinear
 import TauCeti.Analysis.ODE.Wronskian
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wronskians of second-order analytic linear equations
 
-For two solutions `y₁, y₂` of a monic second-order equation `y'' + a₁ y' + a₀ y = 0` with
-holomorphic coefficients on an open set `U`, the Wronskian is `W = y₁ y₂' - y₁' y₂`. This file
-proves Abel's identity `W' = -a₁ W` on `U`, and shows that on a preconnected domain two solutions
+For two solutions $`y_1, y_2` of a monic second-order equation $`y'' + a_1 y' + a_0 y = 0` with
+holomorphic coefficients on an open set $`U`, the Wronskian is $`W = y_1 y_2' - y_1' y_2`. This file
+proves Abel's identity $`W' = -a_1 W` on $`U`, and shows that on a preconnected domain two solutions
 are linearly independent exactly when their Wronskian is nonzero at one, equivalently every,
 point of the domain. The latter combines the initial-jet map, whose value at a point is the
-pair `(y, y')`, with uniqueness of solutions with given initial jet.
+pair $`(y, y')`, with uniqueness of solutions with given initial jet.
 
-For the second-order equation `P w'' + Q w' + R w = 0` on a preconnected open set `U ⊆ ℂ`, whose
-leading coefficient `P` is nonzero on a dense subset of `U`, the Wronskians of any two solutions
-satisfy Abel's identity there. Hence the Wronskian of any two solutions is a constant multiple of
-any reference Wronskian that is nonzero at some point of `U`, and two solutions whose Wronskian is
-nonzero at one point of `U` span all solutions on `U`
-(`IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation`). The zeros of `P`, such as the
-singular points `0` and `1` of the hypergeometric equation, may lie in `U`.
+For the second-order equation $`P w'' + Q w' + R w = 0` on a preconnected open set
+$`U \subseteq \mathbb{C}`, whose leading coefficient $`P` is nonzero on a dense subset of $`U`, the
+Wronskians of any two solutions satisfy Abel's identity there. Hence the Wronskian of any two
+solutions is a constant multiple of any reference Wronskian that is nonzero at some point of $`U`,
+and two solutions whose Wronskian is nonzero at one point of $`U` span all solutions on $`U`
+({forward}`IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation`). The zeros of $`P`, such as
+the singular points $`0` and $`1` of the hypergeometric equation, may lie in $`U`.
 
-Unlike `TauCeti.wronskian_eq_of_hasDerivAt`, which treats solutions of `f'' = q f`, the
+Unlike {name}`TauCeti.wronskian_eq_of_hasDerivAt`, which treats solutions of $`f'' = q f`, the
 statements here allow a first-derivative term.
 
 ## Main results
 
-* `TauCeti.LinearEquation.IsSolution.hasDerivAt_wronskian`: Abel's identity.
-* `TauCeti.LinearEquation.IsSolution.wronskian_eq_of_coeff_one_eq_zero`: without a
+* {forward}`TauCeti.LinearEquation.IsSolution.hasDerivAt_wronskian`: Abel's identity.
+* {forward}`TauCeti.LinearEquation.IsSolution.wronskian_eq_of_coeff_one_eq_zero`: without a
   first-derivative term the Wronskian is constant on open preconnected subsets of the domain.
-* `TauCeti.LinearEquation.linearIndependent_of_wronskian_ne_zero`: solutions whose Wronskian is
-  nonzero at a point are linearly independent, and
-  `TauCeti.LinearEquation.IsSolution.linearIndependent_of_wronskian_ne_zero` is the same statement
-  for solutions given as functions.
-* `TauCeti.LinearEquation.linearIndependent_iff_wronskian_ne_zero`: on a preconnected domain the
-  converse holds as well.
-* `IsOpen.differentiableOn_and_hasDerivAt_wronskian_of_secondOrderLinearEquation`: Abel's
+* {forward}`TauCeti.LinearEquation.linearIndependent_of_wronskian_ne_zero`: solutions whose
+  Wronskian is nonzero at a point are linearly independent, and
+  {forward}`TauCeti.LinearEquation.IsSolution.linearIndependent_of_wronskian_ne_zero` is the same
+  statement for solutions given as functions.
+* {forward}`TauCeti.LinearEquation.linearIndependent_iff_wronskian_ne_zero`: on a preconnected
+  domain the converse holds as well.
+* {forward}`IsOpen.differentiableOn_and_hasDerivAt_wronskian_of_secondOrderLinearEquation`: Abel's
   identity on an open set, with the holomorphy of the Wronskian.
-* `IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation`: the span criterion for
-  `P w'' + Q w' + R w = 0` on a preconnected open set.
+* {forward}`IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation`: the span criterion for
+  $`P w'' + Q w' + R w = 0` on a preconnected open set.
 
 ## References
 
-* Gerald Teschl, *Ordinary Differential Equations and Dynamical Systems*, §3.7.
+* Gerald Teschl, _Ordinary Differential Equations and Dynamical Systems_, §3.7.
 -/
 
 public noncomputable section
@@ -63,8 +66,8 @@ namespace LinearEquation
 
 variable {U : Opens ℂ} {E : LinearEquation U 2} {y y₁ y₂ : ℂ → ℂ} {z : ℂ}
 
-/-- Solutions of the second-order equation `y'' + a₁ y' + a₀ y = 0` are the functions analytic on
-the domain that satisfy it there, written with `deriv` in place of `iteratedDeriv`. -/
+/-- Solutions of the second-order equation $`y'' + a_1 y' + a_0 y = 0` are the functions analytic on
+the domain that satisfy it there, written with {name}`deriv` in place of {name}`iteratedDeriv`. -/
 theorem isSolution_iff_deriv_deriv :
     E.IsSolution y ↔ AnalyticOnNhd ℂ y U ∧ ∀ z ∈ U, deriv (deriv y) z +
       HolomorphicFunctions.extend (E.coeff 1) z * deriv y z +
@@ -76,15 +79,15 @@ theorem isSolution_iff_deriv_deriv :
   rw [iteratedDeriv_succ, iteratedDeriv_one]
   constructor <;> intro h <;> linear_combination h
 
-/-- A solution of the second-order equation `y'' + a₁ y' + a₀ y = 0` satisfies
-`y'' = -(a₁ y') - a₀ y` at every point of the domain. -/
+/-- A solution of the second-order equation $`y'' + a_1 y' + a_0 y = 0` satisfies
+$`y'' = -(a_1 y') - a_0 y` at every point of the domain. -/
 theorem IsSolution.deriv_deriv_eq (hy : E.IsSolution y) (hz : z ∈ U) :
     deriv (deriv y) z = -(HolomorphicFunctions.extend (E.coeff 1) z * deriv y z) -
       HolomorphicFunctions.extend (E.coeff 0) z * y z := by
   linear_combination (isSolution_iff_deriv_deriv.mp hy).2 z hz
 
-/-- **Abel's identity.** The Wronskian `W = y₁ y₂' - y₁' y₂` of two solutions of
-`y'' + a₁ y' + a₀ y = 0` satisfies `W' = -a₁ W` at every point of the domain. -/
+/-- *Abel's identity.* The Wronskian $`W = y_1 y_2' - y_1' y_2` of two solutions of
+$`y'' + a_1 y' + a_0 y = 0` satisfies $`W' = -a_1 W` at every point of the domain. -/
 theorem IsSolution.hasDerivAt_wronskian (hy₁ : E.IsSolution y₁) (hy₂ : E.IsSolution y₂)
     (hz : z ∈ U) :
     HasDerivAt (fun x ↦ y₁ x * deriv y₂ x - deriv y₁ x * y₂ x)
@@ -97,8 +100,9 @@ theorem IsSolution.hasDerivAt_wronskian (hy₁ : E.IsSolution y₁) (hy₂ : E.I
     h₂.deriv.differentiableAt.hasDerivAt ((isSolution_iff_deriv_deriv.mp hy₁).2 z hz)
     ((isSolution_iff_deriv_deriv.mp hy₂).2 z hz)
 
-/-- For an equation `y'' + a₀ y = 0` without first-derivative term, the Wronskian
-`y₁ y₂' - y₁' y₂` of two solutions is constant on every open preconnected subset of the domain. -/
+/-- For an equation $`y'' + a_0 y = 0` without first-derivative term, the Wronskian
+$`y_1 y_2' - y_1' y_2` of two solutions is constant on every open preconnected subset of the domain.
+-/
 theorem IsSolution.wronskian_eq_of_coeff_one_eq_zero (hy₁ : E.IsSolution y₁)
     (hy₂ : E.IsSolution y₂) (hE : E.coeff 1 = 0) {V : Set ℂ} (hVo : IsOpen V)
     (hVc : IsPreconnected V) (hVU : V ⊆ U) {x : ℂ} (hx : x ∈ V) (hz : z ∈ V) :
@@ -133,8 +137,8 @@ theorem linearIndependent_of_wronskian_ne_zero {a : ℂ} (ha : a ∈ U) {f g : E
   LinearIndependent.of_comp (E.initialJet ha)
     ((linearIndependent_initialJet_iff ha f g).mpr (by simpa [initialJet_apply] using hW))
 
-/-- Two solutions `y₁, y₂` of a second-order equation whose Wronskian `y₁ y₂' - y₁' y₂` is nonzero
-at some point of the domain are linearly independent as elements of the solution space. -/
+/-- Two solutions $`y_1, y_2` of a second-order equation whose Wronskian $`y_1 y_2' - y_1' y_2` is
+nonzero at some point of the domain are linearly independent as elements of the solution space. -/
 theorem IsSolution.linearIndependent_of_wronskian_ne_zero (hy₁ : E.IsSolution y₁)
     (hy₂ : E.IsSolution y₂) {a : ℂ} (ha : a ∈ U)
     (hW : y₁ a * deriv y₂ a - deriv y₁ a * y₂ a ≠ 0) :
@@ -160,10 +164,10 @@ theorem linearIndependent_iff_wronskian_ne_zero (hU : IsPreconnected (U : Set �
 
 end LinearEquation
 
-/-- **Abel's identity on an open set**: if `f` and `g` are holomorphic on an open set `U ⊆ ℂ` and
-solve `P w'' + Q w' + R w = 0` at the points of `U ∩ S`, where `P` has no zero, then their
-Wronskian `𝒲{f, g} = f g' - f' g` is holomorphic on `U` and has derivative
-`-(Q z / P z) 𝒲{f, g}(z)` at every `z ∈ U ∩ S`. -/
+/-- *Abel's identity on an open set*: if {lean}`f` and {lean}`g` are holomorphic on an open set
+$`U \subseteq \mathbb{C}` and solve $`P w'' + Q w' + R w = 0` at the points of $`U \cap S`, where
+{lean}`P` has no zero, then their Wronskian $`\mathcal{W}\{f, g\} = f g' - f' g` is holomorphic on
+{lean}`U` and has derivative $`-(Q(z) / P(z)) \mathcal{W}\{f, g\}(z)` at every $`z \in U \cap S`. -/
 theorem _root_.IsOpen.differentiableOn_and_hasDerivAt_wronskian_of_secondOrderLinearEquation
     {U S : Set ℂ} (hU : IsOpen U) {P Q R f g : ℂ → ℂ} (hP : ∀ z ∈ U ∩ S, P z ≠ 0)
     (hf : DifferentiableOn ℂ f U) (hg : DifferentiableOn ℂ g U)
@@ -178,12 +182,13 @@ theorem _root_.IsOpen.differentiableOn_and_hasDerivAt_wronskian_of_secondOrderLi
       (hg.differentiableAt (hU.mem_nhds hz.1))
       ((hg.deriv hU).differentiableAt (hU.mem_nhds hz.1)) (hf' z hz) (hg' z hz)⟩
 
-/-- **The span criterion** for a second-order linear equation `P w'' + Q w' + R w = 0` on a
-preconnected open set `U ⊆ ℂ` whose leading coefficient `P` is nonzero on `U ∩ S` for a dense
-set `S`: if `f₁` and `f₂` are holomorphic on `U`, solve the equation on `U ∩ S`, and have a
-Wronskian `𝒲{f₁, f₂}` nonzero at a point `z₀ ∈ U`, then every function `w` holomorphic on `U`
-that solves the equation on `U ∩ S` is `A f₁ + B f₂` on `U` with constants `A`, `B`. The
-coefficients need not be continuous, and `U` may contain zeros of `P`. -/
+/-- *The span criterion* for a second-order linear equation $`P w'' + Q w' + R w = 0` on a
+preconnected open set $`U \subseteq \mathbb{C}` whose leading coefficient {lean}`P` is nonzero on
+$`U \cap S` for a dense set {lean}`S`: if {lean}`f₁` and {lean}`f₂` are holomorphic on {lean}`U`,
+solve the equation on $`U \cap S`, and have a Wronskian $`\mathcal{W}\{f_1, f_2\}` nonzero at a
+point $`z_0 \in U`, then every function {lean}`w` holomorphic on {lean}`U` that solves the equation
+on $`U \cap S` is $`A f_1 + B f_2` on {lean}`U` with constants $`A`, $`B`. The coefficients need not
+be continuous, and {lean}`U` may contain zeros of {lean}`P`. -/
 theorem _root_.IsOpen.exists_eq_mul_add_mul_of_secondOrderLinearEquation {U S : Set ℂ}
     (hU : IsOpen U) (hUc : IsPreconnected U) (hS : Dense S) {P Q R f₁ f₂ w : ℂ → ℂ}
     (hP : ∀ z ∈ U ∩ S, P z ≠ 0)

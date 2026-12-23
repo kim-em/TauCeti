@@ -8,51 +8,58 @@ module
 public import Mathlib.Analysis.ODE.Gronwall
 public import TauCeti.Algebra.BigOperators.Finset.PartialSum
 import Mathlib.Analysis.ODE.DiscreteGronwall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The discrete Grönwall inequality in `gronwallBound` and product form
+# The discrete Grönwall inequality in {name}`gronwallBound` and product form
 
-Mathlib's `gronwallBound δ K ε x` solves `G' = K G + ε`, `G 0 = δ`. This file shows that it also
-dominates the explicit Euler steps of that equation: one step of size `h ≥ 0` from a value below
-`gronwallBound δ K ε x` stays below `gronwallBound δ K ε (x + h)`, and an additive perturbation
-`ρ ≥ 0` of the step is absorbed into the initial value `δ`.
+Mathlib's {forward_lean}`gronwallBound δ K ε x` solves $`G' = K G + \varepsilon`, $`G 0 = \delta`.
+This file shows that it also dominates the explicit Euler steps of that equation: one step of size
+$`h \ge 0` from a value below {forward_lean}`gronwallBound δ K ε x` stays below
+{forward_lean}`gronwallBound δ K ε (x + h)`, and an additive perturbation $`\rho \ge 0` of the step
+is absorbed into the initial value $`\delta`.
 
-By induction on `n`, a sequence with `u (n + 1) ≤ (1 + h n K) u n + h n ε + ρ n` and
-`u 0, K, ε, h n, ρ n ≥ 0` is then bounded by
-`gronwallBound (u 0 + ∑ k < n, ρ k) K ε (∑ k < n, h k)`.
-Unlike Mathlib's exponential form `discrete_gronwall`, which gives
-`(u 0 + ∑ k < n, (h k ε + ρ k)) exp (K ∑ k < n, h k)`, this bound has the exact continuous
-Grönwall constant `(ε / K) (exp (K x) - 1)`. Such recursions are satisfied by the errors of
+By induction on $`n`, a sequence with $`u (n + 1) \le (1 + h n K) u n + h n \varepsilon + \rho n`
+and $`u 0, K, \varepsilon, h n, \rho n \ge 0` is then bounded by
+$`\operatorname{gronwallBound}\left(u(0) + \sum_{k<n} \rho(k), K, \varepsilon, \sum_{k<n} h(k)\right)`.
+Unlike Mathlib's exponential form {name}`discrete_gronwall`, which gives
+$`\left(u(0) + \sum_{k<n} (h(k)\varepsilon + \rho(k))\right) \exp\left(K \sum_{k<n} h(k)\right)`,
+this bound has the exact continuous Grönwall constant
+$`\frac{\varepsilon}{K}\left(\exp(K x) - 1\right)`. Such recursions are satisfied by the errors of
 one-step methods for ordinary differential equations, and the discrete stability theorem
-`TauCeti.norm_sub_le_gronwallBound_of_oneStep` carries out this induction.
+{name (scope := "TauCeti.Analysis.ODE.OneStep.Stability")}`TauCeti.norm_sub_le_gronwallBound_of_oneStep`
+carries out this induction.
 
 The file also gives the product form of the inequality for a recursion
-`u (k + 1) ≤ c k u k + b k` that holds only for the first `N` steps, as for the errors of a method
-run for `N` steps on a bounded interval, and the sum form
-`η k ≤ C + K ∑ j < k, h j η j ⟹ η n ≤ C exp (K ∑ k < n, h k)`, which bounds errors written as a
-propagated initial error plus a sum of propagated local errors.
+$`u (k + 1) \le c k u k + b k` that holds only for the first $`N` steps, as for the errors of a
+method run for $`N` steps on a bounded interval, and the sum form
+$`\eta(k) \le C + K \sum_{j<k} h(j)\eta(j) \implies \eta(n) \le C \exp\left(K \sum_{k<n} h(k)\right)`,
+which bounds errors written as a propagated initial error plus a sum of propagated local errors.
 
-For nonnegative finite sequences with `K ≥ 0` and `K h k ≤ 1/2` through index `i`, including
-the current term in each sum gives the bound `2 C exp (2 K ∑ j < i, h j)` at `i`.
+For nonnegative finite sequences with $`K \ge 0` and $`K h k \le 1/2` through index $`i`, including
+the current term in each sum gives the bound $`2 C \exp\left(2 K \sum_{j<i} h(j)\right)` at $`i`.
 
 ## Main results
 
-* `TauCeti.gronwallBound_add_δ`: `gronwallBound` is affine in `δ`, with slope `exp (K x)`.
-* `TauCeti.gronwallBound_eq_mul_exp_add_mul`: `gronwallBound δ K ε x` is
-  `δ exp (K x) + ε gronwallBound 0 K 1 x`.
-* `TauCeti.gronwallBound_mono_δ`: `gronwallBound` is monotone in `δ`.
-* `TauCeti.one_add_mul_mul_gronwallBound_add_le`: one explicit Euler step of `G' = K G + ε` stays
-  below `gronwallBound`.
-* `TauCeti.le_gronwallBound_add_of_le_one_add_mul_add`: one step of the discrete Grönwall
+* {forward}`TauCeti.gronwallBound_add_δ`: {name}`gronwallBound` is affine in $`\delta`, with slope
+  $`\exp(K(x))`.
+* {forward}`TauCeti.gronwallBound_eq_mul_exp_add_mul`: {forward_lean}`gronwallBound δ K ε x` is
+  {forward_lean (ns := TauCeti)}`δ * Real.exp (K * x) + ε * gronwallBound 0 K 1 x`.
+* {forward}`TauCeti.gronwallBound_mono_δ`: {name}`gronwallBound` is monotone in $`\delta`.
+* {forward}`TauCeti.one_add_mul_mul_gronwallBound_add_le`: one explicit Euler step of
+  $`G' = K G + \varepsilon` stays below {name}`gronwallBound`.
+* {forward}`TauCeti.le_gronwallBound_add_of_le_one_add_mul_add`: one step of the discrete Grönwall
   inequality.
-* `TauCeti.exists_pos_gronwallBound_le`: with zero initial value, `gronwallBound` is small for
-  small positive forcing rates.
-* `TauCeti.discrete_gronwall_prod_of_le`: the discrete Grönwall inequality in product form for a
-  recursion holding for the first `N` steps.
-* `TauCeti.discrete_gronwall_prod_mul_add_sum_range`: the product form with errors normalized by
-  the product of the constants so far.
-* `TauCeti.le_mul_exp_of_le_add_mul_sum`: the discrete Grönwall inequality in sum form.
-* `TauCeti.le_mul_exp_of_le_add_mul_prefixSum`: the implicit sum form for finite sequences.
+* {forward}`TauCeti.exists_pos_gronwallBound_le`: with zero initial value, {name}`gronwallBound` is
+  small for small positive forcing rates.
+* {forward}`TauCeti.discrete_gronwall_prod_of_le`: the discrete Grönwall inequality in product form
+  for a recursion holding for the first $`N` steps.
+* {forward}`TauCeti.discrete_gronwall_prod_mul_add_sum_range`: the product form with errors
+  normalized by the product of the constants so far.
+* {forward}`TauCeti.le_mul_exp_of_le_add_mul_sum`: the discrete Grönwall inequality in sum form.
+* {forward}`TauCeti.le_mul_exp_of_le_add_mul_prefixSum`: the implicit sum form for finite sequences.
 -/
 
 public section
@@ -61,7 +68,7 @@ open Finset Real
 
 namespace TauCeti
 
-/-- `gronwallBound` is affine in the initial value `δ`, with slope `exp (K x)`. -/
+/-- {name}`gronwallBound` is affine in the initial value {lean}`δ`, with slope $`\exp(K(x))`. -/
 theorem gronwallBound_add_δ (δ ρ K ε x : ℝ) :
     gronwallBound (δ + ρ) K ε x = gronwallBound δ K ε x + ρ * exp (K * x) := by
   rcases eq_or_ne K 0 with rfl | hK
@@ -70,9 +77,9 @@ theorem gronwallBound_add_δ (δ ρ K ε x : ℝ) :
   · simp only [gronwallBound_of_K_ne_0 hK]
     ring
 
-/-- `gronwallBound` is linear in the pair `(δ, ε)`: it is the homogeneous solution
-`δ exp (K x)` plus `ε` times the solution `gronwallBound 0 K 1` with zero initial value and unit
-forcing. -/
+/-- {name}`gronwallBound` is linear in the pair $`(\delta, \varepsilon)`: it is the homogeneous
+solution {lean}`δ * exp (K * x)` plus {lean}`ε` times the solution {lean}`gronwallBound 0 K 1` with
+zero initial value and unit forcing. -/
 theorem gronwallBound_eq_mul_exp_add_mul (δ K ε x : ℝ) :
     gronwallBound δ K ε x = δ * exp (K * x) + ε * gronwallBound 0 K 1 x := by
   rcases eq_or_ne K 0 with rfl | hK
@@ -81,15 +88,16 @@ theorem gronwallBound_eq_mul_exp_add_mul (δ K ε x : ℝ) :
   · simp only [gronwallBound_of_K_ne_0 hK]
     ring
 
-/-- `gronwallBound` is monotone in the initial value `δ`. -/
+/-- {name}`gronwallBound` is monotone in the initial value $`\delta`. -/
 theorem gronwallBound_mono_δ (K ε x : ℝ) : Monotone fun δ ↦ gronwallBound δ K ε x := by
   intro δ δ' hδ
   dsimp only
   rw [← add_sub_cancel δ δ', gronwallBound_add_δ]
   exact le_add_of_nonneg_right <| mul_nonneg (sub_nonneg.2 hδ) (exp_pos _).le
 
-/-- For `δ, K, ε ≥ 0`, one explicit Euler step of `G' = K G + ε` of any size `h` stays below the
-solution `gronwallBound δ K ε`: `(1 + h K) G(x) + h ε ≤ G(x + h)`, with equality when `K = 0`. -/
+/-- For $`\delta, K, \varepsilon \ge 0`, one explicit Euler step of $`G' = K G + \varepsilon` of any
+size {lean}`h` stays below the solution {lean}`gronwallBound δ K ε`:
+$`(1 + h K) G(x) + h \varepsilon \le G(x + h)`, with equality when $`K = 0`. -/
 theorem one_add_mul_mul_gronwallBound_add_le {δ K ε : ℝ} (hδ : 0 ≤ δ) (hK : 0 ≤ K)
     (hε : 0 ≤ ε) (x h : ℝ) :
     (1 + h * K) * gronwallBound δ K ε x + h * ε ≤ gronwallBound δ K ε (x + h) := by
@@ -110,9 +118,9 @@ theorem one_add_mul_mul_gronwallBound_add_le {δ K ε : ℝ} (hδ : 0 ≤ δ) (h
       ring
     nlinarith [mul_nonneg hc hexp]
 
-/-- **One step of the discrete Grönwall inequality.** Let `δ, K, ε, x, h, ρ ≥ 0`. If
-`u ≤ gronwallBound δ K ε x` and `v ≤ (1 + h K) u + h ε + ρ`, then
-`v ≤ gronwallBound (δ + ρ) K ε (x + h)`. -/
+/-- *One step of the discrete Grönwall inequality.* Let $`\delta, K, \varepsilon, x, h, \rho \ge 0`.
+If {lean}`u ≤ gronwallBound δ K ε x` and $`v \le (1 + h K) u + h \varepsilon + \rho`, then
+{lean}`v ≤ gronwallBound (δ + ρ) K ε (x + h)`. -/
 theorem le_gronwallBound_add_of_le_one_add_mul_add {u v δ K ε h ρ x : ℝ} (hδ : 0 ≤ δ)
     (hK : 0 ≤ K) (hε : 0 ≤ ε) (hh : 0 ≤ h) (hρ : 0 ≤ ρ) (hx : 0 ≤ x)
     (hu : u ≤ gronwallBound δ K ε x) (hv : v ≤ (1 + h * K) * u + h * ε + ρ) :
@@ -125,8 +133,8 @@ theorem le_gronwallBound_add_of_le_one_add_mul_add {u v δ K ε h ρ x : ℝ} (h
   rw [gronwallBound_add_δ]
   linarith
 
-/-- For fixed `K` and `x`, the Grönwall bound with zero initial value can be made at most any
-`ε > 0` by a positive choice of the forcing rate. -/
+/-- For fixed {lean}`K` and {lean}`x`, the Grönwall bound with zero initial value can be made at
+most any $`\varepsilon > 0` by a positive choice of the forcing rate. -/
 theorem exists_pos_gronwallBound_le (K x : ℝ) {ε : ℝ} (hε : 0 < ε) :
     ∃ τ > 0, gronwallBound 0 K τ x ≤ ε := by
   have hbound := (gronwallBound_continuous_ε 0 K x).tendsto 0
@@ -135,10 +143,10 @@ theorem exists_pos_gronwallBound_le (K x : ℝ) {ε : ℝ} (hε : 0 < ε) :
     nhdsWithin_le_nhds |>.and (self_mem_nhdsWithin (s := Set.Ioi (0 : ℝ)))).exists
   exact ⟨τ, hτ, hτε⟩
 
-/-- **Discrete Grönwall inequality for the first `N` steps.** If `u (k + 1) ≤ c k * u k + b k`
-and `0 ≤ c k` for `k < N`, then for `n ≤ N`
-`u n ≤ u 0 * ∏ k < n, c k + ∑ k < n, b k * ∏ k < j < n, c j`. This is
-`discrete_gronwall_prod_general` applied to the recursion frozen after step `N`. -/
+/-- *Discrete Grönwall inequality for the first {lean}`N` steps.* If
+$`u(k + 1) \le c(k) \cdot u(k) + b(k)` and $`0 \le c k` for $`k < N`, then for $`n \le N`
+$`u(n) \le u(0) \prod_{k<n} c(k) + \sum_{k<n} b(k) \prod_{k<j<n} c(j)`. This is
+{name}`discrete_gronwall_prod_general` applied to the recursion frozen after step {lean}`N`. -/
 theorem discrete_gronwall_prod_of_le {R : Type*} [CommSemiring R] [PartialOrder R]
     [IsOrderedRing R] {u b c : ℕ → R} {N n : ℕ} (hu : ∀ k < N, u (k + 1) ≤ c k * u k + b k)
     (hc : ∀ k < N, 0 ≤ c k) (hn : n ≤ N) :
@@ -172,10 +180,11 @@ theorem discrete_gronwall_prod_of_le {R : Type*} [CommSemiring R] [PartialOrder 
     rw [show b' k = b k from ite_eq_left (hkn.trans_le hn),
       prod_congr rfl fun j hj ↦ hcc j (Finset.mem_Ico.1 hj).2]
 
-/-- **Discrete Grönwall inequality with normalized errors.** If
-`u (i + 1) ≤ c i * (u i + (∏ j < i, c j) * ε i)` with `0 ≤ c i` for every `i < n`, then
-`u n ≤ (∏ j < n, c j) * (u 0 + ∑ j < n, ε j)`: each error, measured in units of the product of
-the constants so far, is added once to the initial value. -/
+/-- *Discrete Grönwall inequality with normalized errors.* If
+$`u(i + 1) \le c(i) \left(u(i) + \left(\prod_{j<i} c(j)\right) \varepsilon(i)\right)` with
+$`0 \le c i` for every $`i < n`, then {lean}`u n ≤ (∏ j < n, c j) * (u 0 + ∑ j < n, ε j)`: each
+error, measured in units of the product of the constants so far, is added once to the initial value.
+-/
 theorem discrete_gronwall_prod_mul_add_sum_range {R : Type*} [CommSemiring R] [PartialOrder R]
     [IsOrderedRing R] {u c ε : ℕ → R} {n : ℕ} (hc : ∀ i < n, 0 ≤ c i)
     (hu : ∀ i < n, u (i + 1) ≤ c i * (u i + (∏ j ∈ range i, c j) * ε i)) :
@@ -189,9 +198,9 @@ theorem discrete_gronwall_prod_mul_add_sum_range {R : Type*} [CommSemiring R] [P
   rw [sum_congr rfl hsum, ← mul_sum]
   ring
 
-/-- **Discrete Grönwall inequality in sum form.** Let `C, K ≥ 0` and let the first `n` steps
-`h k` be nonnegative. If `η k ≤ C + K ∑ j < k, h j η j` for every `k ≤ n`, then
-`η n ≤ C exp (K ∑ k < n, h k)`. -/
+/-- *Discrete Grönwall inequality in sum form.* Let $`C, K \ge 0` and let the first {lean}`n` steps
+$`h(k)` be nonnegative. If $`\eta(k) \le C + K \sum_{j<k} h(j)\eta(j)` for every $`k \le n`, then
+{lean}`η n ≤ C * exp (K * ∑ k < n, h k)`. -/
 theorem le_mul_exp_of_le_add_mul_sum {η h : ℕ → ℝ} {C K : ℝ} {n : ℕ} (hC : 0 ≤ C)
     (hK : 0 ≤ K) (hh : ∀ k < n, 0 ≤ h k)
     (hη : ∀ k ≤ n, η k ≤ C + K * ∑ j ∈ range k, h j * η j) :
@@ -215,9 +224,9 @@ theorem le_mul_exp_of_le_add_mul_sum {η h : ℕ → ℝ} {C K : ℝ} {n : ℕ} 
       · nlinarith [mul_nonneg hK (hh k (mem_range.1 hk))]
       · linarith [add_one_le_exp (K * h k)]
 
-/-- **Implicit discrete Grönwall inequality.** Suppose `K ≥ 0` and for every `k ≤ i` we have
-`0 ≤ x k ≤ C + K ∑ j ≤ k, h j x j` and `K h k ≤ 1/2`. If the steps before `i` are nonnegative
-and their sum is at most `T`, then `x i ≤ 2 C exp (2 K T)`. -/
+/-- *Implicit discrete Grönwall inequality.* Suppose $`K \ge 0` and for every $`k \le i` we have
+$`0 \le x(k) \le C + K \sum_{j \le k} h(j) x(j)` and $`K h k \le 1/2`. If the steps before {lean}`i`
+are nonnegative and their sum is at most {lean}`T`, then {lean}`x i ≤ 2 * C * exp (2 * K * T)`. -/
 theorem le_mul_exp_of_le_add_mul_prefixSum {N : ℕ} {x h : Fin N → ℝ} {C K T : ℝ} {i : Fin N}
     (hK : 0 ≤ K) (hh : ∀ k < i, 0 ≤ h k) (hT : prefixSum i.val h ≤ T)
     (hsmall : ∀ k ≤ i, K * h k ≤ 1 / 2) (hx : ∀ k ≤ i, 0 ≤ x k)

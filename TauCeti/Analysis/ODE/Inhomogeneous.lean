@@ -8,17 +8,20 @@ module
 public import TauCeti.Analysis.Normed.Operator.Exponential
 import Mathlib.Analysis.ODE.ExistUnique
 
+set_option doc.verso true
+
 /-!
 # Inhomogeneous equations for bounded linear operators
 
 A bounded operator on a real Banach space and a continuous forcing term give a unique global
-solution of `u' = B u + f`, with any prescribed initial value. This supplies the ODE existence
-step for autonomous Galerkin approximations of evolution equations. The solution is given by
-the integrating factor formula `exp (t B) (exp (-t₀ B) x + ∫ₜ₀ᵗ exp (-s B) f(s) ds)`.
+solution of $`u' = B u + f`, with any prescribed initial value. This supplies the ODE existence step
+for autonomous Galerkin approximations of evolution equations. The solution is given by the
+integrating factor formula
+$`\exp(t B)\left(\exp(-t_0 B) x + \int_{t_0}^{t} \exp(-s B) f(s)\, ds\right)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §7.1.2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §7.1.2.
 -/
 
 public section
@@ -30,7 +33,7 @@ namespace ContinuousLinearMap
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
 /-- A bounded linear ODE with continuous forcing has a unique global solution with any
-prescribed initial value at any time `t₀`. -/
+prescribed initial value at any time {lean}`t₀`. -/
 theorem existsUnique_hasDerivAt_add (B : X →L[ℝ] X) {f : ℝ → X} (hf : Continuous f)
     (x : X) (t₀ : ℝ) :
     ∃! u : ℝ → X, u t₀ = x ∧ ∀ t, HasDerivAt u (B (u t) + f t) t := by

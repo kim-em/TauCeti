@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Normed.Field.WeaklyStable
 
+set_option doc.verso true
+
 /-!
 # Coordinate norms and weak stability
 
@@ -20,12 +22,12 @@ assuming completeness of the base field. In particular they apply to incomplete 
 They do not assert that the spectral norm is multiplicative, or that every extension of the
 absolute value is equivalent to it.
 
-The coordinate norm is Mathlib's `Module.Basis.norm`, and the spectral norm is Mathlib's
-`spectralNorm`. No additional norm or topology instance is installed.
+The coordinate norm is Mathlib's {name}`Module.Basis.norm`, and the spectral norm is Mathlib's
+{name}`spectralNorm`. No additional norm or topology instance is installed.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
   §§2.3.1 and 3.5.1–3.5.2.
 -/
 

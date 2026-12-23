@@ -15,53 +15,60 @@ public import TauCeti.Analysis.Normed.Unbundled.MulRingSeminorm.Ker
 import TauCeti.Analysis.AbsoluteValue.Nonarchimedean
 import TauCeti.Analysis.Normed.Field.WithAbs
 import TauCeti.Topology.Algebra.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completed residue field of a multiplicative seminorm
 
-A multiplicative seminorm `p` on a commutative ring `R` descends to an absolute value
-`MulRingSeminorm.kerLift p` on the domain `R ⧸ p.ker` (see
-`TauCeti.Analysis.Normed.Unbundled.MulRingSeminorm.Ker`), which extends to the fraction field of
-`R ⧸ p.ker`. The completion of that valued field is the *completed residue field*
-`MulRingSeminorm.ResidueField p`, a complete normed field with a ring homomorphism
-`MulRingSeminorm.residueMap p : R →+* p.ResidueField` that realizes `p`: `‖p.residueMap a‖ = p a`.
+A multiplicative seminorm $`p` on a commutative ring $`R` descends to an absolute value
+{name}`MulRingSeminorm.kerLift` of $`p` on the domain $`R / \ker p` (see
+{module}`TauCeti.Analysis.Normed.Unbundled.MulRingSeminorm.Ker`), which extends to the fraction
+field of $`R / \ker p`. The completion of that valued field is the _completed residue field_
+{forward}`MulRingSeminorm.ResidueField` $`p`, a complete normed field with a ring homomorphism
+{forward}`MulRingSeminorm.residueMap` $`p` from $`R` to it that realizes $`p`:
+{forward_lean (ns := MulRingSeminorm)}`∀ {R : Type} [CommRing R] (p : MulRingSeminorm R) (a : R), ‖p.residueMap a‖ = p a`.
 
-For a point `x` of the Berkovich spectrum of a seminormed ring, this is the completed residue field
-`ℋ(x)` of Berkovich, through which statements about a point are reduced to statements about a
-complete valued field. No completeness of `R` and no nonarchimedean hypothesis is assumed: for the
-usual absolute value on `ℤ`, for instance, the completed residue field is the completion `ℝ` of
-`ℚ`.
+For a point $`x` of the Berkovich spectrum of a seminormed ring, this is the completed residue field
+$`\mathcal{H}(x)` of Berkovich, through which statements about a point are reduced to statements
+about a complete valued field. No completeness of $`R` and no nonarchimedean hypothesis is assumed:
+for the usual absolute value on $`\mathbb{Z}`, for instance, the completed residue field is the
+completion $`\mathbb{R}` of $`\mathbb{Q}`.
 
 ## Main definitions and results
 
-* `MulRingSeminorm.ResidueField`, `MulRingSeminorm.residueMap`: the completed residue field and
-  the map into it, with `MulRingSeminorm.norm_residueMap` and
-  `MulRingSeminorm.ker_residueMap`. The residue map makes `p.ResidueField` an `R`-algebra, through
-  an instance scoped to `MulRingSeminorm`.
-* `MulRingSeminorm.isUltrametricDist_residueField`: the residue field of a nonarchimedean
+* {forward}`MulRingSeminorm.ResidueField`, {forward}`MulRingSeminorm.residueMap`: the completed
+  residue field and the map into it, with {forward}`MulRingSeminorm.norm_residueMap` and
+  {forward}`MulRingSeminorm.ker_residueMap`. The residue map makes
+  {forward}`MulRingSeminorm.ResidueField` $`p` an $`R`-algebra, through an instance scoped to
+  {name}`MulRingSeminorm`.
+* {forward}`MulRingSeminorm.isUltrametricDist_residueField`: the residue field of a nonarchimedean
   seminorm is ultrametric.
-* `MulRingSeminorm.denseRange_residueMap_div`: the quotients `p.residueMap a / p.residueMap b`,
-  that is the fraction field of `R ⧸ p.ker`, are dense; in `algebraMap` form this is
-  `MulRingSeminorm.denseRange_algebraMap_residueField_div`.
-* `MulRingSeminorm.residueFieldLift`: universal property. A ring homomorphism `φ` from `R` to a
-  complete normed field with `‖φ a‖ = p a` extends, through `AbsoluteValue.Completion.lift`, to an
-  isometric embedding of the residue field (`MulRingSeminorm.norm_residueFieldLift`), uniquely
-  among continuous ring homomorphisms (`MulRingSeminorm.eq_residueFieldLift`, from
-  `MulRingSeminorm.ringHom_ext`).
-* `MulRingSeminorm.residueFieldEquivOfDenseRange`: if moreover the quotients `φ a / φ b` are
-  dense, the lift is an isomorphism, so a complete normed field is recognised as the completed
-  residue field.
-* `MulRingSeminorm.residueFieldMap`: a ring homomorphism `f : R →+* S` with `q ∘ f = p` induces an
-  isometric embedding `p.ResidueField →+* q.ResidueField`, compatibly with identities and
-  composites.
+* {forward}`MulRingSeminorm.denseRange_residueMap_div`: the quotients
+  $`\operatorname{residueMap}_p(a) / \operatorname{residueMap}_p(b)`, that is the fraction field of
+  $`R / \ker p`, are dense; in {name}`algebraMap` form this is
+  {forward}`MulRingSeminorm.denseRange_algebraMap_residueField_div`.
+* {forward}`MulRingSeminorm.residueFieldLift`: universal property. A ring homomorphism $`\varphi`
+  from $`R` to a complete normed field with $`\|\varphi a\| = p a` extends, through
+  {name}`AbsoluteValue.Completion.lift`, to an isometric embedding of the residue field
+  ({forward}`MulRingSeminorm.norm_residueFieldLift`), uniquely among continuous ring homomorphisms
+  ({forward}`MulRingSeminorm.eq_residueFieldLift`, from {forward}`MulRingSeminorm.ringHom_ext`).
+* {forward}`MulRingSeminorm.residueFieldEquivOfDenseRange`: if moreover the quotients
+  $`\varphi a / \varphi b` are dense, the lift is an isomorphism, so a complete normed field is
+  recognised as the completed residue field.
+* {forward}`MulRingSeminorm.residueFieldMap`: a ring homomorphism $`f` from $`R` to $`S` with
+  $`q \circ f = p` induces an isometric embedding (a ring homomorphism) from
+  {forward}`MulRingSeminorm.ResidueField` $`p` to {forward}`MulRingSeminorm.ResidueField` $`q`,
+  compatibly with identities and composites.
 
 ## References
 
-* V. G. Berkovich, *Spectral theory and analytic geometry over non-Archimedean fields*,
+* V. G. Berkovich, _Spectral theory and analytic geometry over non-Archimedean fields_,
   Mathematical Surveys and Monographs 33, AMS, 1990, §1.2.
-* J. Poineau and D. Turchetti, *Berkovich curves and Schottky uniformization I*,
+* J. Poineau and D. Turchetti, _Berkovich curves and Schottky uniformization I_,
   Definition I.2.1 and Lemma I.2.5.
-* M. Temkin, *Introduction to Berkovich analytic spaces*, §2.2.2.
+* M. Temkin, _Introduction to Berkovich analytic spaces_, §2.2.2.
 -/
 
 public section
@@ -72,13 +79,14 @@ namespace MulRingSeminorm
 
 variable {R : Type*} [CommRing R] (p : MulRingSeminorm R)
 
-/-- The absolute value on the fraction field of `R ⧸ p.ker` extending `p.kerLift`. -/
+/-- The absolute value on the fraction field of {lean}`R ⧸ p.ker` extending {lean}`p.kerLift`. -/
 private noncomputable abbrev fractionAbs : AbsoluteValue (FractionRing (R ⧸ p.ker)) ℝ :=
   TauCeti.fractionRingAbsoluteValue _ p.kerLift
 
-/-- The completed residue field of a multiplicative seminorm `p` on `R`: the completion of the
-fraction field of `R ⧸ p.ker` for the absolute value induced by `p`. It is a complete normed field,
-and `p` is the norm of its image under `MulRingSeminorm.residueMap`. -/
+/-- The completed residue field of a multiplicative seminorm {lean}`p` on {lean}`R`: the completion
+of the fraction field of {lean}`R ⧸ p.ker` for the absolute value induced by {lean}`p`. It is a
+complete normed field, and {lean}`p` is the norm of its image under
+{forward}`MulRingSeminorm.residueMap`. -/
 def ResidueField : Type _ :=
   (TauCeti.fractionRingAbsoluteValue (FractionRing (R ⧸ p.ker)) p.kerLift).Completion
 
@@ -90,26 +98,30 @@ instance : CompleteSpace p.ResidueField :=
   inferInstanceAs <| CompleteSpace
     (TauCeti.fractionRingAbsoluteValue (FractionRing (R ⧸ p.ker)) p.kerLift).Completion
 
-/-! The norm, topology and field operations of `p.ResidueField` are by definition those of the
-completion `(fractionAbs p).Completion`. The proofs below apply the general lemmas about
-`AbsoluteValue.Completion` to that completion and transfer them to `p.ResidueField` by unfolding
-`MulRingSeminorm.ResidueField` and, through `residueMap_apply`, `MulRingSeminorm.residueMap`; this
-happens only in this file, and the public API does not depend on the definition. -/
+/-! The norm, topology and field operations of {forward}`MulRingSeminorm.ResidueField` $`p` are by
+definition those of the completion {name}`AbsoluteValue.Completion` of
+{forward}`MulRingSeminorm.fractionAbs` $`p`. The proofs below apply the general lemmas about
+{name}`AbsoluteValue.Completion` to that completion and transfer them to
+{forward}`MulRingSeminorm.ResidueField` $`p` by unfolding {forward}`MulRingSeminorm.ResidueField`
+and, through {forward}`MulRingSeminorm.residueMap_apply`, {forward}`MulRingSeminorm.residueMap`;
+this happens only in this file, and the public API does not depend on the definition. -/
 
-/-- The canonical ring homomorphism from `R` to its completed residue field at `p`. -/
+/-- The canonical ring homomorphism from {lean}`R` to its completed residue field at {lean}`p`. -/
 noncomputable def residueMap : R →+* p.ResidueField :=
   (algebraMap (FractionRing (R ⧸ p.ker)) (fractionAbs p).Completion).comp
     ((algebraMap (R ⧸ p.ker) (FractionRing (R ⧸ p.ker))).comp (Ideal.Quotient.mk p.ker))
 
-/-- `p.residueMap` is the composite `R → R ⧸ p.ker → FractionRing (R ⧸ p.ker) → p.ResidueField`. -/
+/-- {lean}`p.residueMap` is the composite
+{lean}`R → R ⧸ p.ker → FractionRing (R ⧸ p.ker) → p.ResidueField`. -/
 private theorem residueMap_apply (a : R) :
     p.residueMap a = algebraMap (FractionRing (R ⧸ p.ker)) (fractionAbs p).Completion
       (algebraMap (R ⧸ p.ker) (FractionRing (R ⧸ p.ker)) (Ideal.Quotient.mk p.ker a)) :=
   rfl
 
-/-- The completed residue field is an `R`-algebra through `p.residueMap`. This is a scoped
-instance, available after `open scoped MulRingSeminorm`: for `R = ℤ` it is propositionally, not
-definitionally, equal to the canonical `ℤ`-algebra structure, so it is not registered globally. -/
+/-- The completed residue field is an {lean}`R`-algebra through {lean}`p.residueMap`. This is a
+scoped instance, available after {lit}`open scoped MulRingSeminorm`: for $`R = \mathbb{Z}` it is
+propositionally, not definitionally, equal to the canonical $`\mathbb{Z}`-algebra structure, so it
+is not registered globally. -/
 noncomputable scoped instance : Algebra R p.ResidueField :=
   p.residueMap.toAlgebra
 
@@ -118,21 +130,22 @@ theorem algebraMap_residueField_apply (a : R) :
     algebraMap R p.ResidueField a = p.residueMap a :=
   (rfl)
 
-/-- The residue map realizes the seminorm: `p` is the norm of the image in the residue field. -/
+/-- The residue map realizes the seminorm: {lean}`p` is the norm of the image in the residue field.
+-/
 @[simp]
 theorem norm_residueMap (a : R) : ‖p.residueMap a‖ = p a := by
   rw [residueMap_apply]
   exact (AbsoluteValue.Completion.norm_algebraMap _ _).trans <| by
     rw [fractionAbs, TauCeti.fractionRingAbsoluteValue_algebraMap, kerLift_mk]
 
-/-- The kernel of `p.residueMap` is `p.ker`. -/
+/-- The kernel of {lean}`p.residueMap` is {lean}`p.ker`. -/
 @[simp]
 theorem ker_residueMap : RingHom.ker p.residueMap = p.ker := by
   ext a
   simp [← norm_eq_zero (a := p.residueMap a)]
 
-/-- The quotients `p.residueMap a / p.residueMap b`, which form the image of the fraction field of
-`R ⧸ p.ker`, are dense in the completed residue field. -/
+/-- The quotients $`\operatorname{residueMap}_p(a) / \operatorname{residueMap}_p(b)`, which form the
+image of the fraction field of {lean}`R ⧸ p.ker`, are dense in the completed residue field. -/
 theorem denseRange_residueMap_div :
     DenseRange fun c : R × R ↦ p.residueMap c.1 / p.residueMap c.2 := by
   refine Dense.mono ?_ (AbsoluteValue.Completion.denseRange_algebraMap (fractionAbs p))
@@ -144,15 +157,15 @@ theorem denseRange_residueMap_div :
   simp only [residueMap_apply]
   exact (map_div₀ _ _ _).symm
 
-/-- `MulRingSeminorm.denseRange_residueMap_div` stated with the `algebraMap` of the scoped
-`R`-algebra structure on `p.ResidueField`. -/
+/-- {name}`MulRingSeminorm.denseRange_residueMap_div` stated with the {name}`algebraMap` of the
+scoped {lean}`R`-algebra structure on {lean}`p.ResidueField`. -/
 theorem denseRange_algebraMap_residueField_div :
     DenseRange fun c : R × R ↦
       algebraMap R p.ResidueField c.1 / algebraMap R p.ResidueField c.2 := by
   simpa using p.denseRange_residueMap_div
 
 /-- Two continuous ring homomorphisms out of the completed residue field into a Hausdorff
-topological semiring agree as soon as they agree on the image of `R`. -/
+topological semiring agree as soon as they agree on the image of {lean}`R`. -/
 theorem ringHom_ext {S : Type*} [Semiring S] [TopologicalSpace S] [T2Space S]
     {f g : p.ResidueField →+* S} (hf : Continuous f) (hg : Continuous g)
     (h : ∀ a, f (p.residueMap a) = g (p.residueMap a)) : f = g :=
@@ -172,7 +185,7 @@ include hφ in
 private theorem map_eq_zero_of_mem_ker : ∀ a ∈ p.ker, φ a = 0 := fun a ha ↦ by
   simpa [← norm_eq_zero (a := φ a), hφ] using ha
 
-/-- The ring homomorphism `R ⧸ p.ker →+* L` induced by `φ`. -/
+/-- The ring homomorphism {lean}`R ⧸ p.ker →+* L` induced by {lean}`φ`. -/
 private noncomputable def quotientLift : R ⧸ p.ker →+* L :=
   Ideal.Quotient.lift p.ker φ (p.map_eq_zero_of_mem_ker φ hφ)
 
@@ -184,7 +197,8 @@ private theorem injective_quotientLift : Function.Injective (p.quotientLift φ h
   (injective_iff_map_eq_zero _).mpr fun u hu ↦
     p.kerLift.eq_zero.mp <| by rw [← p.norm_quotientLift φ hφ, hu, norm_zero]
 
-/-- The field embedding of the fraction field of `R ⧸ p.ker` into `L` induced by `φ`. -/
+/-- The field embedding of the fraction field of {lean}`R ⧸ p.ker` into {lean}`L` induced by
+{lean}`φ`. -/
 private noncomputable def fractionLift : FractionRing (R ⧸ p.ker) →+* L :=
   IsFractionRing.lift (p.injective_quotientLift φ hφ)
 
@@ -195,11 +209,12 @@ private theorem norm_fractionLift (z : FractionRing (R ⧸ p.ker)) :
 
 variable [CompleteSpace L]
 
-/-- **Universal property of the completed residue field.** A ring homomorphism `φ` from `R` to a
-complete normed field `L` with `‖φ a‖ = p a` for all `a` extends along `p.residueMap` to a ring
-homomorphism `p.ResidueField →+* L` (`MulRingSeminorm.residueFieldLift_residueMap`). The extension
-is isometric (`MulRingSeminorm.norm_residueFieldLift`), and it is the only continuous ring
-homomorphism extending `φ` (`MulRingSeminorm.eq_residueFieldLift`). -/
+/-- *Universal property of the completed residue field.* A ring homomorphism {lean}`φ` from
+{lean}`R` to a complete normed field {lean}`L` with $`\|\varphi a\| = p a` for all $`a` extends
+along {lean}`p.residueMap` to a ring homomorphism {lean}`p.ResidueField →+* L`
+({forward}`MulRingSeminorm.residueFieldLift_residueMap`). The extension is isometric
+({forward}`MulRingSeminorm.norm_residueFieldLift`), and it is the only continuous ring homomorphism
+extending {lean}`φ` ({forward}`MulRingSeminorm.eq_residueFieldLift`). -/
 noncomputable def residueFieldLift : p.ResidueField →+* L :=
   AbsoluteValue.Completion.lift (p.fractionLift φ hφ) (p.norm_fractionLift φ hφ)
 
@@ -217,7 +232,7 @@ theorem isometry_residueFieldLift : Isometry (p.residueFieldLift φ hφ) :=
 theorem norm_residueFieldLift (z : p.ResidueField) : ‖p.residueFieldLift φ hφ z‖ = ‖z‖ :=
   AbsoluteValue.Completion.norm_lift _ _ z
 
-/-- A continuous ring homomorphism extending `φ` is `p.residueFieldLift φ hφ`. -/
+/-- A continuous ring homomorphism extending {lean}`φ` is {lean}`p.residueFieldLift φ hφ`. -/
 theorem eq_residueFieldLift {g : p.ResidueField →+* L} (hg : Continuous g)
     (h : ∀ a, g (p.residueMap a) = φ a) : g = p.residueFieldLift φ hφ :=
   p.ringHom_ext hg (p.isometry_residueFieldLift φ hφ).continuous fun a ↦ by simp [h]
@@ -225,7 +240,8 @@ theorem eq_residueFieldLift {g : p.ResidueField →+* L} (hg : Continuous g)
 variable {φ} (hd : DenseRange fun c : R × R ↦ φ c.1 / φ c.2)
 
 include hd in
-/-- If the quotients `φ a / φ b` are dense in `L`, then `p.residueFieldLift φ hφ` is bijective. -/
+/-- If the quotients $`\varphi a / \varphi b` are dense in {lean}`L`, then
+{lean}`p.residueFieldLift φ hφ` is bijective. -/
 theorem bijective_residueFieldLift : Function.Bijective (p.residueFieldLift φ hφ) := by
   have hiso := p.isometry_residueFieldLift φ hφ
   refine ⟨hiso.injective, Set.range_eq_univ.mp ?_⟩
@@ -234,11 +250,12 @@ theorem bijective_residueFieldLift : Function.Bijective (p.residueFieldLift φ h
     exact ⟨p.residueMap a / p.residueMap b, by simp⟩
   rw [← hdense.closure_range, hiso.isUniformInducing.isComplete_range.isClosed.closure_eq]
 
-/-- **Recognising a completed residue field.** If `φ : R →+* L` takes values in a complete normed
-field `L`, realizes `p` (`‖φ a‖ = p a`) and has dense quotients `φ a / φ b`, then `L` is the
-completed residue field of `p`, through `p.residueFieldLift φ hφ`. This identifies, for instance,
-`ℝ` and `ℚ_[p]` with the completed residue fields of the usual and `p`-adic absolute values on
-`ℤ`. -/
+/-- *Recognising a completed residue field.* If {lean}`φ : R →+* L` takes values in a complete
+normed field {lean}`L`, realizes {lean}`p` ($`\|\varphi a\| = p a`) and has dense quotients
+$`\varphi a / \varphi b`, then {lean}`L` is the completed residue field of {lean}`p`, through
+{lean}`p.residueFieldLift φ hφ`. This identifies, for instance, $`\mathbb{R}` and $`\mathbb{Q}_p`
+with the completed residue fields of the usual and {lean}`p`-adic absolute values on $`\mathbb{Z}`.
+-/
 noncomputable def residueFieldEquivOfDenseRange : p.ResidueField ≃+* L :=
   RingEquiv.ofBijective (p.residueFieldLift φ hφ) (p.bijective_residueFieldLift hφ hd)
 
@@ -265,9 +282,10 @@ section Map
 variable {p} {S T : Type*} [CommRing S] [CommRing T] {q : MulRingSeminorm S}
   {r : MulRingSeminorm T}
 
-/-- A ring homomorphism `f : R →+* S` with `q ∘ f = p` induces an isometric embedding
-`p.ResidueField →+* q.ResidueField` of completed residue fields
-(`MulRingSeminorm.residueFieldMap_residueMap`, `MulRingSeminorm.norm_residueFieldMap`). -/
+/-- A ring homomorphism {lean}`f : R →+* S` with $`q \circ f = p` induces an isometric embedding
+{lean}`p.ResidueField →+* q.ResidueField` of completed residue fields
+({forward}`MulRingSeminorm.residueFieldMap_residueMap`,
+{forward}`MulRingSeminorm.norm_residueFieldMap`). -/
 noncomputable def residueFieldMap (f : R →+* S) (hf : ∀ a, q (f a) = p a) :
     p.ResidueField →+* q.ResidueField :=
   p.residueFieldLift (q.residueMap.comp f) (by simp [hf])
@@ -292,8 +310,8 @@ theorem residueFieldMap_id :
     residueFieldMap (RingHom.id R) (fun _ ↦ rfl) = RingHom.id p.ResidueField :=
   (p.eq_residueFieldLift _ _ continuous_id fun _ ↦ rfl).symm
 
-/-- Residue-field maps compose: the map induced by `g.comp f` is the composite of the maps induced
-by `f` and `g`. -/
+/-- Residue-field maps compose: the map induced by {lean}`g.comp f` is the composite of the maps
+induced by {lean}`f` and {lean}`g`. -/
 theorem residueFieldMap_comp (g : S →+* T) (f : R →+* S) (hg : ∀ b, r (g b) = q b)
     (hf : ∀ a, q (f a) = p a) :
     residueFieldMap (g.comp f) (fun a ↦ (hg (f a)).trans (hf a)) =

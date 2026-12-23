@@ -8,26 +8,28 @@ module
 public import TauCeti.Analysis.ODE.LyapunovPerron.Graph
 public import TauCeti.Analysis.ODE.LyapunovPerron.Linear
 
+set_option doc.verso true
+
 /-!
 # Perturbing the nonlinearity in the Lyapunov--Perron construction
 
 Keep the linear part and its exponential dichotomy fixed, and vary the nonlinear remainder.
-A uniform bound `d` on the change in the remainder gives a uniform bound
-`(2 K d / α) / (1 - 2 K ε / α)` on the change in the bounded forward solution,
+A uniform bound $`d` on the change in the remainder gives a uniform bound
+$`(2 K d / \alpha) / (1 - 2 K \varepsilon / \alpha)` on the change in the bounded forward solution,
 and hence on its stable graph. The estimate is uniform in the stable parameter and over the
 entire forward half-line. The two remainders may have different Lipschitz constants: only
 the first one enters the denominator.
 
-The local versions in `TauCeti.Analysis.ODE.LyapunovPerron.Local` require uniform control
-only on the common closed ball of confinement. The radial cutoff sends the whole space into
+The local versions in {module -checked}`TauCeti.Analysis.ODE.LyapunovPerron.Local` require uniform
+control only on the common closed ball of confinement. The radial cutoff sends the whole space into
 that ball, so no control of the vector fields outside it is needed. Uniform convergence of the
-remainders on that ball gives uniform convergence of the graph maps. These are estimates
-for graph values; convergence of their derivatives requires a separate variational estimate.
+remainders on that ball gives uniform convergence of the graph maps. These are estimates for graph
+values; convergence of their derivatives requires a separate variational estimate.
 
 The perturbation argument is Banach's fixed-point estimate, applied to the integral operator
-in the Lyapunov--Perron method; see W. A. Coppel, *Dichotomies in Stability Theory*,
+in the Lyapunov--Perron method; see W. A. Coppel, _Dichotomies in Stability Theory_,
 Springer, 1978, Chapter 5. We use Mathlib's
-`ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'` for the fixed-point comparison.
+{name}`ContractingWith.dist_fixedPoint_fixedPoint_of_dist_le'` for the fixed-point comparison.
 -/
 
 public section
@@ -47,8 +49,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X
     ‖exp (t • A) (v - P v)‖ ≤ K * Real.exp (α * t) * ‖v‖)
   (hα : 0 < α) (hN : LipschitzWith ε N) (hM : LipschitzWith η M)
 
-/-- Changing a globally Lipschitz remainder by at most `d` changes the Lyapunov--Perron
-operator, on every bounded curve and at every stable parameter, by at most `2 K d / α`. -/
+/-- Changing a globally Lipschitz remainder by at most {lean}`d` changes the Lyapunov--Perron
+operator, on every bounded curve and at every stable parameter, by at most $`2 K d / \alpha`. -/
 theorem dist_lyapunovPerronMap_le_of_norm_sub_le {d : ℝ}
     (hNM : ∀ z, ‖N z - M z‖ ≤ d) (ξ : X) (γ : ℝ≥0 →ᵇ X) :
     dist (lyapunovPerronMap A P N hs hu hα hN ξ γ)
@@ -71,7 +73,7 @@ theorem dist_lyapunovPerronMap_le_of_norm_sub_le {d : ℝ}
     _ = 2 * K * d / α := by ring
 
 /-- The bounded forward solutions depend uniformly on the nonlinear remainder. The estimate
-holds in the sup norm over the entire forward half-line and is independent of `ξ`. -/
+holds in the sup norm over the entire forward half-line and is independent of {lean}`ξ`. -/
 theorem dist_lyapunovPerronSolution_le_of_norm_sub_le
     (hsmallN : 2 * K * ε < α) (hsmallM : 2 * K * η < α)
     {d : ℝ} (hNM : ∀ z, ‖N z - M z‖ ≤ d) (ξ : X) :

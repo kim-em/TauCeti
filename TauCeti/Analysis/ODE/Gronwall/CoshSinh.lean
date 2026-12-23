@@ -10,27 +10,36 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.ODE.Gronwall.Integrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A Grönwall inequality for a pair of functions, with `cosh` and `sinh`
+# A Grönwall inequality for a pair of functions, with {name}`Real.cosh` and {name}`Real.sinh`
 
-Let `k` be integrable on `[a, b]` and nonnegative almost everywhere there, and write
-`L(s) = ∫ₛᵇ k`. If two continuous functions satisfy `A(s) ≤ 1 + ∫ₛᵇ k B` and `B(s) ≤ ∫ₛᵇ k A`
-on `[a, b]`, then `A(s) ≤ cosh L(s)` and `B(s) ≤ sinh L(s)`
-(`TauCeti.le_cosh_and_le_sinh_of_le_integral`). The comparison functions solve the equalities:
-`cosh L(s) = 1 + ∫ₛᵇ k sinh L` and `sinh L(s) = ∫ₛᵇ k cosh L`
-(`TauCeti.cosh_integral_eq_one_add_integral`, `TauCeti.sinh_integral_eq_integral`).
+Let $`k` be integrable on $`[a, b]` and nonnegative almost everywhere there, and write
+$`L(s) = \int_s^b k`. If two continuous functions satisfy $`A(s) \le 1 + \int_s^b k B` and
+$`B(s) \le \int_s^b k A` on $`[a, b]`, then $`A(s) \le \operatorname{cosh}(L(s))` and
+$`B(s) \le \operatorname{sinh}(L(s))` ({forward}`TauCeti.le_cosh_and_le_sinh_of_le_integral`). The
+comparison functions solve the equalities:
+$`\operatorname{cosh}(L(s)) = 1 + \int_s^b k \operatorname{sinh}(L)` and
+$`\operatorname{sinh}(L(s)) = \int_s^b k \operatorname{cosh}(L)`
+({forward}`TauCeti.cosh_integral_eq_one_add_integral`,
+{forward}`TauCeti.sinh_integral_eq_integral`).
 
-This is the comparison behind the bounds `|a| ≤ cosh ∫|q|` and `|b| ≤ sinh ∫|q|` of the scattering
-functions of a Dirac system; Grönwall's inequality for the sum `A + B` only gives `exp ∫ k`.
+This is the comparison behind the bounds $`|a| \le \operatorname{cosh}\left(\int |q|\right)` and
+$`|b| \le \operatorname{sinh}\left(\int |q|\right)` of the scattering functions of a Dirac system;
+Grönwall's inequality for the sum $`A + B` only gives $`\operatorname{exp}\left(\int k\right)`.
 
 ## Implementation notes
 
 The identities are the fundamental theorem of calculus for the absolutely continuous functions
-`cosh ∘ L` and `sinh ∘ L` (`IntervalIntegrable.comp_intervalIntegral_left_eq_add_integral`). For
-the inequality, the positive parts `u⁺` and `v⁺` of `u = A - cosh L` and `v = B - sinh L` satisfy
-`u⁺ + v⁺ ≤ ∫ₛᵇ k (u⁺ + v⁺)`, so they vanish by the backward form of Grönwall's inequality,
-`TauCeti.le_mul_exp_integral_of_le_add_integral_mul_rev`.
+$`\operatorname{cosh} \circ L` and $`\operatorname{sinh} \circ L`
+({name}`IntervalIntegrable.comp_intervalIntegral_left_eq_add_integral`). For the inequality, the
+positive parts $`u^+` and $`v^+` of $`u = A - \operatorname{cosh}(L)` and
+$`v = B - \operatorname{sinh}(L)` satisfy $`u^+ + v^+ \le \int_s^b k (u^+ + v^+)`, so they vanish by
+the backward form of Grönwall's inequality,
+{name}`TauCeti.le_mul_exp_integral_of_le_add_integral_mul_rev`.
 -/
 
 public section
@@ -41,8 +50,9 @@ namespace TauCeti
 
 variable {k : ℝ → ℝ} {a b : ℝ}
 
-/-- **The `cosh` identity.** For `k` integrable on `[a, b]` and `s ∈ [a, b]`,
-`cosh (∫ₛᵇ k) = 1 + ∫ₛᵇ k(r) sinh (∫ᵣᵇ k) dr`. -/
+/-- *The {name}`Real.cosh` identity.* For {lean}`k` integrable on $`[a, b]` and $`s \in [a, b]`,
+$`\operatorname{cosh}\left(\int_s^b k\right) = 1 + \int_s^b k(r) \operatorname{sinh}\left(\int_r^b k\right) dr`.
+-/
 theorem cosh_integral_eq_one_add_integral (hk : IntegrableOn k (Icc a b)) {s : ℝ}
     (hs : s ∈ Icc a b) :
     Real.cosh (∫ r in s..b, k r) = 1 + ∫ r in s..b, k r * Real.sinh (∫ u in r..b, k u) := by
@@ -50,23 +60,25 @@ theorem cosh_integral_eq_one_add_integral (hk : IntegrableOn k (Icc a b)) {s : �
   simpa using hki.comp_intervalIntegral_left_eq_add_integral right_mem_uIcc Real.contDiff_cosh
     Real.hasDerivAt_cosh (mem_uIcc_of_le hs.1 hs.2)
 
-/-- **The `sinh` identity.** For `k` integrable on `[a, b]` and `s ∈ [a, b]`,
-`sinh (∫ₛᵇ k) = ∫ₛᵇ k(r) cosh (∫ᵣᵇ k) dr`. -/
+/-- *The {name}`Real.sinh` identity.* For {lean}`k` integrable on $`[a, b]` and $`s \in [a, b]`,
+$`\operatorname{sinh}\left(\int_s^b k\right) = \int_s^b k(r) \operatorname{cosh}\left(\int_r^b k\right) dr`.
+-/
 theorem sinh_integral_eq_integral (hk : IntegrableOn k (Icc a b)) {s : ℝ} (hs : s ∈ Icc a b) :
     Real.sinh (∫ r in s..b, k r) = ∫ r in s..b, k r * Real.cosh (∫ u in r..b, k u) := by
   have hki := (intervalIntegrable_iff_integrableOn_Icc_of_le (hs.1.trans hs.2)).2 hk
   simpa using hki.comp_intervalIntegral_left_eq_add_integral right_mem_uIcc Real.contDiff_sinh
     Real.hasDerivAt_sinh (mem_uIcc_of_le hs.1 hs.2)
 
-/-- Products of `k` with functions continuous on `[a, b]` are interval integrable on `[s, b]`. -/
+/-- Products of {lean}`k` with functions continuous on $`[a, b]` are interval integrable on
+$`[s, b]`. -/
 private theorem intervalIntegrable_mul (hk : IntegrableOn k (Icc a b)) {f : ℝ → ℝ}
     (hf : ContinuousOn f (Icc a b)) {s : ℝ} (hs : s ∈ Icc a b) :
     IntervalIntegrable (fun r ↦ k r * f r) volume s b :=
   (intervalIntegrable_iff_integrableOn_Icc_of_le hs.2).2
     ((hk.mul_continuousOn hf isCompact_Icc).mono_set (Icc_subset_Icc_left hs.1))
 
-/-- One step of the comparison: if `A(s) ≤ c + ∫ₛᵇ k B` and `F(s) = c + ∫ₛᵇ k G`, then
-`A(s) - F(s) ≤ ∫ₛᵇ k (B - G)⁺`. -/
+/-- One step of the comparison: if $`A(s) \le c + \int_s^b k B` and $`F(s) = c + \int_s^b k G`, then
+$`A(s) - F(s) \le \int_s^b k (B - G)^+`. -/
 private theorem sub_le_integral_max (hk : IntegrableOn k (Icc a b))
     (hk0 : ∀ᵐ r ∂volume.restrict (Icc a b), 0 ≤ k r)
     {A B F G : ℝ → ℝ} {c s : ℝ} (hB : ContinuousOn B (Icc a b)) (hG : ContinuousOn G (Icc a b))
@@ -87,10 +99,11 @@ private theorem sub_le_integral_max (hk : IntegrableOn k (Icc a b))
           with r hr
         exact mul_le_mul_of_nonneg_left (le_max_left _ _) hr
 
-/-- **Grönwall's inequality for a pair, with `cosh` and `sinh`.** Let `k` be integrable on
-`[a, b]` and nonnegative almost everywhere there, and let `A`, `B` be continuous on `[a, b]` with
-`A(s) ≤ 1 + ∫ₛᵇ k B` and `B(s) ≤ ∫ₛᵇ k A` for `s ∈ [a, b]`. Then `A(s) ≤ cosh (∫ₛᵇ k)` and
-`B(s) ≤ sinh (∫ₛᵇ k)`. -/
+/-- *Grönwall's inequality for a pair, with {name}`Real.cosh` and {name}`Real.sinh`.* Let {lean}`k`
+be integrable on $`[a, b]` and nonnegative almost everywhere there, and let {lean}`A`, {lean}`B` be
+continuous on $`[a, b]` with $`A(s) \le 1 + \int_s^b k B` and $`B(s) \le \int_s^b k A` for
+$`s \in [a, b]`. Then $`A(s) \le \operatorname{cosh}\left(\int_s^b k\right)` and
+$`B(s) \le \operatorname{sinh}\left(\int_s^b k\right)`. -/
 theorem le_cosh_and_le_sinh_of_le_integral (hk : IntegrableOn k (Icc a b))
     (hk0 : ∀ᵐ r ∂volume.restrict (Icc a b), 0 ≤ k r) {A B : ℝ → ℝ}
     (hA : ContinuousOn A (Icc a b)) (hB : ContinuousOn B (Icc a b))

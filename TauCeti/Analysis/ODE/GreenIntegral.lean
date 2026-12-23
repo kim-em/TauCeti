@@ -15,53 +15,58 @@ import TauCeti.Algebra.Group.Semiconj
 import TauCeti.Analysis.Normed.Operator.Exponential
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.MeasureTheory.Integral.Prod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The whole-line Green integral of an exponential dichotomy
 
-Let `A` be a bounded operator on a real Banach space `X` whose flow `exp (t A)` has an exponential
-dichotomy: for a bounded operator `P`, constants `K` and `α > 0`,
+Let $`A` be a bounded operator on a real Banach space $`X` whose flow $`\exp(t(A))` has an
+exponential dichotomy: for a bounded operator $`P`, constants $`K` and $`\alpha > 0`,
 
-`‖exp (t A) (P v)‖ ≤ K exp (-α t) ‖v‖` for `t ≥ 0`, and
-`‖exp (t A) (v - P v)‖ ≤ K exp (α t) ‖v‖` for `t ≤ 0`.
+$`\|\exp (t A) (P v)\| \le K \exp (-\alpha t) \|v\|` for $`t \ge 0`, and
+$`\|\exp (t A) (v - P v)\| \le K \exp (\alpha t) \|v\|` for $`t \le 0`.
 
 These are the hypotheses of the Lyapunov--Perron construction in
-`TauCeti.Analysis.ODE.LyapunovPerron.Basic`. The projection `P` need not be idempotent for any of
-the results below.
+{module}`TauCeti.Analysis.ODE.LyapunovPerron.Basic`. The projection $`P` need not be idempotent for
+any of the results below.
 
-The *Green integral* (`ContinuousLinearMap.greenIntegral`)
+The _Green integral_ ({forward}`ContinuousLinearMap.greenIntegral`)
 
-`G g (t) = ∫_{s ≤ t} exp ((t - s) A) (P (g s)) ds - ∫_{s > t} exp ((t - s) A) (g s - P (g s)) ds`
+$`G g (t) = \int_{s \le t} \exp((t - s) A) (P(g(s))) \, ds - \int_{s > t} \exp((t - s) A) (g(s) - P(g(s))) \, ds`
 
-propagates the `P`-part of a forcing term forward from `-∞` and the remaining part backward from
-`+∞`. Its kernel is bounded by `K exp (-α |t - s|)`, which has integral `2 K / α`, so Schur's test
-bounds it on every `Lᵖ` (`ContinuousLinearMap.eLpNorm_greenIntegral_le`). For a bounded continuous
-forcing term it solves `u' = A u + g` (`ContinuousLinearMap.hasDerivAt_greenIntegral`), and, when
-`P` commutes with `A`, it recovers every compactly supported `C¹` path `u` from `u' - A u`
-(`ContinuousLinearMap.greenIntegral_deriv_sub_eq`).
+propagates the $`P`-part of a forcing term forward from $`-\infty` and the remaining part backward
+from $`+\infty`. Its kernel is bounded by $`K \exp (-\alpha |t - s|)`, which has integral
+$`2 K / \alpha`, so Schur's test bounds it on every $`L^p`
+({forward}`ContinuousLinearMap.eLpNorm_greenIntegral_le`). For a bounded continuous forcing term it
+solves $`u' = A u + g` ({forward}`ContinuousLinearMap.hasDerivAt_greenIntegral`), and, when $`P`
+commutes with $`A`, it recovers every compactly supported $`C^1` path $`u` from $`u' - A u`
+({forward}`ContinuousLinearMap.greenIntegral_deriv_sub_eq`).
 
-The application to the trajectory operator `d/ds - A` on `W^{1,p}(ℝ, X)` is in
-`TauCeti.Analysis.ODE.TrajectoryOperator.Hyperbolic`. The Green integral of a time-dependent scalar
-coefficient whose fundamental solution grows exponentially is
-`TauCeti.Analysis.ODE.GreenIntegral.Scalar`.
+The application to the trajectory operator $`\frac{d}{ds} - A` on $`W^{1,p}(\mathbb{R}, X)` is in
+{module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.Hyperbolic`. The Green integral of a
+time-dependent scalar coefficient whose fundamental solution grows exponentially is
+{module -checked}`TauCeti.Analysis.ODE.GreenIntegral.Scalar`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.greenIntegral`: the whole-line Green integral of a dichotomy.
-* `ContinuousLinearMap.greenIntegral_smul`, `ContinuousLinearMap.greenIntegral_add`: linearity in
-  the forcing term (additivity for continuous bounded forcing terms under a dichotomy).
-* `ContinuousLinearMap.enorm_greenIntegral_le`: the pointwise bound by the kernel
-  `K exp (-α |t - s|)`.
-* `ContinuousLinearMap.eLpNorm_greenIntegral_le`: the bound `‖G g‖_{Lᵖ} ≤ 2 K / α ‖g‖_{Lᵖ}` for
-  every a.e.-strongly measurable `g`.
-* `ContinuousLinearMap.hasDerivAt_greenIntegral`: `G g` solves `u' = A u + g`.
-* `ContinuousLinearMap.greenIntegral_deriv_sub_eq`: `G (u' - A u) = u` for compactly supported
-  `C¹` paths `u`.
+* {forward}`ContinuousLinearMap.greenIntegral`: the whole-line Green integral of a dichotomy.
+* {forward}`ContinuousLinearMap.greenIntegral_smul`,
+  {forward}`ContinuousLinearMap.greenIntegral_add`: linearity in the forcing term (additivity for
+  continuous bounded forcing terms under a dichotomy).
+* {forward}`ContinuousLinearMap.enorm_greenIntegral_le`: the pointwise bound by the kernel
+  $`K \exp (-\alpha |t - s|)`.
+* {forward}`ContinuousLinearMap.eLpNorm_greenIntegral_le`: the bound
+  $`\|G g\|_{L^p} \le 2 K / \alpha \|g\|_{L^p}` for every a.e.-strongly measurable $`g`.
+* {forward}`ContinuousLinearMap.hasDerivAt_greenIntegral`: $`G g` solves $`u' = A u + g`.
+* {forward}`ContinuousLinearMap.greenIntegral_deriv_sub_eq`: $`G (u' - A u) = u` for compactly
+  supported $`C^1` paths $`u`.
 
 ## References
 
-* W. A. Coppel, *Dichotomies in Stability Theory*, Lecture Notes in Mathematics **629**,
-  Springer (1978) (exponential dichotomies and the Green function of `u' = A u + g`).
+* W. A. Coppel, _Dichotomies in Stability Theory_, Lecture Notes in Mathematics *629*,
+  Springer (1978) (exponential dichotomies and the Green function of $`u' = A u + g`).
 -/
 
 public section
@@ -75,14 +80,15 @@ namespace ContinuousLinearMap
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The whole-line Green integral of the forcing term `g`:
+/-- The whole-line Green integral of the forcing term {lean}`g`:
 
-`∫_{s ≤ t} exp ((t - s) A) (P (g s)) ds - ∫_{s > t} exp ((t - s) A) (g s - P (g s)) ds`.
+$`\int_{s \le t} \exp((t - s) A) (P(g(s))) \, ds - \int_{s > t} \exp((t - s) A) (g(s) - P(g(s))) \, ds`.
 
-The first integral propagates the part `P (g s)` of the forcing forward from `-∞`; the second
-propagates the remaining part `g s - P (g s)` backward from `+∞`. When `X` is complete, `exp (t A)`
-has an exponential dichotomy with projection `P`, and `g` is continuous and bounded, it solves
-`u' = A u + g` (`ContinuousLinearMap.hasDerivAt_greenIntegral`). -/
+The first integral propagates the part $`P(g(s))` of the forcing forward from $`-\infty`; the second
+propagates the remaining part $`g(s) - P(g(s))` backward from $`+\infty`. When {lean}`X` is
+complete, $`\exp(t(A))` has an exponential dichotomy with projection {lean}`P`, and {lean}`g` is
+continuous and bounded, it solves $`u' = A u + g`
+({forward}`ContinuousLinearMap.hasDerivAt_greenIntegral`). -/
 def greenIntegral (A P : X →L[ℝ] X) (g : ℝ → X) (t : ℝ) : X :=
   (∫ s in Iic t, exp ((t - s) • A) (P (g s))) - ∫ s in Ioi t, exp ((t - s) • A) (g s - P (g s))
 
@@ -92,10 +98,10 @@ theorem greenIntegral_def (A P : X →L[ℝ] X) (g : ℝ → X) (t : ℝ) :
 
 variable [CompleteSpace X] {A P : X →L[ℝ] X} {K α : ℝ≥0} {M : ℝ} {g : ℝ → X}
 
-/-! ### The Green integral solves `u' = A u + g` -/
+/-! ### The Green integral solves $`u' = A u + g` -/
 
-/-- Under the forward exponential estimate, the stable integrand `exp (-s A) (P (g s))` of a
-continuous forcing term bounded by `M` is integrable on every half-line `(-∞, c]`. -/
+/-- Under the forward exponential estimate, the stable integrand $`\exp(-s(A), P(g(s)))` of a
+continuous forcing term bounded by {lean}`M` is integrable on every half-line $`(-\infty, c]`. -/
 private theorem integrableOn_exp_neg_smul_apply_Iic
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
     (hα : 0 < α) (hg : Continuous g) (hgM : ∀ s, ‖g s‖ ≤ M) (c : ℝ) :
@@ -117,7 +123,7 @@ private theorem integrableOn_exp_neg_smul_apply_Iic
     (le_or_gt s 0).elim Or.inl fun h ↦ Or.inr ⟨h.le, hs'⟩
 
 /-- Under the forward exponential estimate, the stable integrand of the Green integral of a
-continuous forcing term bounded by `M` is integrable on `(-∞, t]`. -/
+continuous forcing term bounded by {lean}`M` is integrable on $`(-\infty, t]`. -/
 private theorem integrableOn_greenIntegral_stable
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
     (hα : 0 < α) (hg : Continuous g) (hgM : ∀ s, ‖g s‖ ≤ M) (t : ℝ) :
@@ -186,7 +192,7 @@ theorem greenIntegral_sub (t : ℝ) :
 end Additivity
 
 /-- The Green integral differs from the Lyapunov--Perron integral by the free solution
-`exp (t A) c` with `c = ∫_{s ≤ 0} exp (-s A) (P (g s)) ds`. -/
+$`\exp(t(A), c)` with $`c = \int_{s \le 0} \exp(-s A) (P(g(s))) \, ds`. -/
 private theorem greenIntegral_eq_lyapunovPerronIntegral_add
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
     (hα : 0 < α) (hg : Continuous g) (hgM : ∀ s, ‖g s‖ ≤ M) (t : ℝ) :
@@ -211,8 +217,8 @@ private theorem greenIntegral_eq_lyapunovPerronIntegral_add
   rw [greenIntegral_def, lyapunovPerronIntegral_def, hIic, hIcc, hsplit, map_add]
   abel
 
-/-- **The Green integral solves the forced equation.** Under an exponential dichotomy, for a
-continuous bounded forcing term `g`, the Green integral solves `u' = A u + g`. -/
+/-- *The Green integral solves the forced equation.* Under an exponential dichotomy, for a
+continuous bounded forcing term {lean}`g`, the Green integral solves $`u' = A u + g`. -/
 theorem hasDerivAt_greenIntegral
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
     (hu : ∀ t : ℝ, t ≤ 0 → ∀ v : X, ‖exp (t • A) (v - P v)‖ ≤ K * Real.exp (α * t) * ‖v‖)
@@ -237,7 +243,7 @@ theorem continuous_greenIntegral
     Continuous (greenIntegral A P g) :=
   continuous_iff_continuousAt.2 fun t ↦ (hasDerivAt_greenIntegral hs hu hα hg hgM t).continuousAt
 
-/-! ### Pointwise and `Lᵖ` bounds -/
+/-! ### Pointwise and $`L^p` bounds -/
 
 /-- The Green integral of an a.e.-strongly measurable forcing term is a.e.-strongly measurable. -/
 theorem aestronglyMeasurable_greenIntegral (hg : AEStronglyMeasurable g) :
@@ -269,7 +275,7 @@ include hs hu
 
 omit [CompleteSpace X] in
 /-- Under an exponential dichotomy, the Green integral is bounded pointwise by the integral of
-`‖g‖` against the kernel `K exp (-α |t - s|)`. No integrability of `g` is needed. -/
+$`\|g\|` against the kernel $`K \exp (-\alpha |t - s|)`. No integrability of {lean}`g` is needed. -/
 theorem enorm_greenIntegral_le (g : ℝ → X) (t : ℝ) :
     ‖greenIntegral A P g t‖ₑ ≤
       ∫⁻ s, ENNReal.ofReal (K * Real.exp (-(α * |t - s|))) * ‖g s‖ₑ := by
@@ -299,10 +305,10 @@ theorem enorm_greenIntegral_le (g : ℝ → X) (t : ℝ) :
     _ ≤ (∫⁻ s in Iic t, k s) + ∫⁻ s in Ioi t, k s := add_le_add h₁ h₂
     _ = ∫⁻ s, k s := by rw [← compl_Iic, lintegral_add_compl _ measurableSet_Iic]
 
-/-- **The Green integral is bounded on `Lᵖ`.** Under an exponential dichotomy with constant `K`
-and rate `α > 0`, `‖G g‖_{Lᵖ} ≤ 2 K / α ‖g‖_{Lᵖ}` for every a.e.-strongly measurable `g` and
-every `1 ≤ p ≤ ∞`. This is Schur's test for
-the kernel `K exp (-α |t - s|)`, whose row and column integrals are `2 K / α`. -/
+/-- *The Green integral is bounded on $`L^p`.* Under an exponential dichotomy with constant
+{lean}`K` and rate $`\alpha > 0`, $`\|G g\|_{L^p} \le 2 K / \alpha \|g\|_{L^p}` for every
+a.e.-strongly measurable {lean}`g` and every $`1 \le p \le \infty`. This is Schur's test for the
+kernel $`K \exp (-\alpha |t - s|)`, whose row and column integrals are $`2 K / \alpha`. -/
 theorem eLpNorm_greenIntegral_le (hα : 0 < α) (hg : AEStronglyMeasurable g) {p : ℝ≥0∞}
     (hp : 1 ≤ p) :
     eLpNorm (greenIntegral A P g) p volume ≤ ENNReal.ofReal (2 * K / α) * eLpNorm g p volume :=
@@ -311,10 +317,10 @@ theorem eLpNorm_greenIntegral_le (hα : 0 < α) (hg : AEStronglyMeasurable g) {p
 
 end Bounds
 
-/-- **The Green integral inverts `d/ds - A` on compactly supported paths.** If `P` commutes with
-`A`, then every compactly supported `C¹` path `u` is the Green integral of `u' - A u`. No
-dichotomy estimate is needed: both half-line integrals are integrals of derivatives of
-compactly supported paths. -/
+/-- *The Green integral inverts $`\frac{d}{ds} - A` on compactly supported paths.* If {lean}`P`
+commutes with {lean}`A`, then every compactly supported $`C^1` path {lean}`u` is the Green integral
+of $`u' - A u`. No dichotomy estimate is needed: both half-line integrals are integrals of
+derivatives of compactly supported paths. -/
 theorem greenIntegral_deriv_sub_eq (hAP : Commute A P) {u : ℝ → X}
     (hu : ContDiff ℝ 1 u) (huc : HasCompactSupport u) (t : ℝ) :
     greenIntegral A P (fun s ↦ deriv u s - A (u s)) t = u t := by

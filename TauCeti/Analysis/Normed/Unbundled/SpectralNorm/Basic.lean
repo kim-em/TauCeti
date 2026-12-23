@@ -12,64 +12,71 @@ import Mathlib.Analysis.Normed.Algebra.Ultra
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import TauCeti.Analysis.Normed.Ring.UnitBall
 import TauCeti.RingTheory.Norm.Minpoly
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties of polynomial spectral values and spectral norms
 
 This file collects elementary vanishing, invariance, scaling, and tower-descent lemmas for
-`spectralValue` and `spectralNorm` that do not depend on separability, trace, or completeness
-assumptions.
+{name}`spectralValue` and {name}`spectralNorm` that do not depend on separability, trace, or
+completeness assumptions.
 
-In addition, over any complete ultrametric field `K` (including trivially normed fields), the
-spectral norm is multiplicative on algebraic elements of any field extension `L`
-(`TauCeti.spectralNorm_mul_eq`, extending Mathlib's `spectralAlgNorm_mul`), and on an algebraic
-extension `L` it defines an unbundled ultrametric normed `K`-algebra structure
-(`TauCeti.spectralNormedField`, adapted from Mathlib's `spectralNorm.normedField`, together with
-`TauCeti.isUltrametricDist_spectralNormedField` and `TauCeti.spectralNormedAlgebra`). For any
-element `x` algebraic over `K` in any field extension `L`, its spectral norm satisfies
-`spectralNorm K L x ^ d = ‖a₀‖` where `d` and `a₀` are the degree and constant coefficient of
-`minpoly K x` (`TauCeti.spectralNorm_pow_natDegree_minpoly_eq_norm_coeff_zero`, extending Mathlib's
-`spectralNorm.spectralNorm_eq_norm_coeff_zero_rpow`). In any normed field extension of `K`, the norm
-of an algebraic element coincides with the spectral norm (`TauCeti.norm_eq_spectralNorm`, extending
-Mathlib's `NormedAlgebra.norm_eq_spectralNorm`), giving `‖x‖ ^ d = ‖a₀‖`
-(`NormedAlgebra.norm_pow_natDegree_minpoly_eq_norm_coeff_zero`).
+In addition, over any complete ultrametric field $`K` (including trivially normed fields), the
+spectral norm is multiplicative on algebraic elements of any field extension $`L`
+({forward}`TauCeti.spectralNorm_mul_eq`, extending Mathlib's {name}`spectralAlgNorm_mul`), and on an
+algebraic extension $`L` it defines an unbundled ultrametric normed $`K`-algebra structure
+({forward}`TauCeti.spectralNormedField`, adapted from Mathlib's {name}`spectralNorm.normedField`,
+together with {forward}`TauCeti.isUltrametricDist_spectralNormedField` and
+{forward}`TauCeti.spectralNormedAlgebra`). For any element $`x` algebraic over $`K` in any field
+extension $`L`, its spectral norm satisfies $`\operatorname{spectralNorm}(K, L, x)^d = \|a_0\|`
+where $`d` and $`a_0` are the degree and constant coefficient of $`\operatorname{minpoly}(K, x)`
+({forward}`TauCeti.spectralNorm_pow_natDegree_minpoly_eq_norm_coeff_zero`, extending Mathlib's
+{name}`spectralNorm.spectralNorm_eq_norm_coeff_zero_rpow`). In any normed field extension of $`K`,
+the norm of an algebraic element coincides with the spectral norm
+({forward}`TauCeti.norm_eq_spectralNorm`, extending Mathlib's
+{name}`NormedAlgebra.norm_eq_spectralNorm`), giving $`\|x\|^d = \|a_0\|`
+({forward}`NormedAlgebra.norm_pow_natDegree_minpoly_eq_norm_coeff_zero`).
 
 ## Main results
 
-* `TauCeti.spectralNorm_eq_zero_of_not_isAlgebraic`: the spectral norm over `K` of an element that
-  is transcendental over `K` is zero.
-* `RingHom.spectralValue_map_of_norm_eq`: mapping a polynomial along a norm-preserving ring
-  homomorphism out of a normed ring preserves `spectralValue`.
-* `Polynomial.spectralValue_expand`: expanding a polynomial by a positive factor `q` raises its
-  `spectralValue` to `1 / q`.
-* `Polynomial.spectralValue_map_iterateFrobenius_le`: mapping a polynomial over a reduced
-  seminormed commutative ring by `iterateFrobenius R p n` bounds its `spectralValue` by
-  `spectralValue P ^ p ^ n`.
-* `AlgHom.spectralNorm_map`: `K`-algebra homomorphisms of fields preserve `spectralNorm K`.
-* `RingEquiv.spectralNorm_eq_of_norm_eq`: compatible ring isomorphisms whose base map preserves
-  norms preserve `spectralNorm`.
-* `Module.Dual.exists_bound_spectralNorm_of_tower`: in a field tower `K → L → N`, spectral
-  boundedness of every `K`-linear functional descends from `N` to `L`.
-* `TauCeti.spectralNorm_pow_eq_norm_of_pow_eq_algebraMap` and
-  `TauCeti.spectralNorm_eq_norm_rpow_of_pow_eq_algebraMap`: if a positive power `x ^ n` lies in the
-  base field `K`, then `spectralNorm K M x ^ n` equals the base norm of `x ^ n` without requiring
-  the ambient field extension `M / K` to be algebraic.
-* `TauCeti.spectralNorm_eq_one_of_forall_norm_le_one`: over a trivially normed field, every nonzero
-  integral element has spectral norm `1`.
-* `TauCeti.spectralNorm_mul_eq`, `TauCeti.spectralNormedField`, `TauCeti.spectralNormedAlgebra`,
-  and `TauCeti.norm_eq_spectralNorm`: multiplicativity on algebraic elements, unbundled normed
-  field structure on algebraic extensions, and uniqueness of the norm on algebraic elements of
-  normed field extensions over any complete ultrametric field.
-* `AlgHom.isometry`: a `K`-algebra map from an algebraic normed extension of a complete
-  ultrametric field `K` to a normed extension is an isometry.
-* `TauCeti.instIsIsometricSMulAlgEquiv`: the automorphisms of an algebraic normed extension
+* {forward}`TauCeti.spectralNorm_eq_zero_of_not_isAlgebraic`: the spectral norm over $`K` of an
+  element that is transcendental over $`K` is zero.
+* {forward}`RingHom.spectralValue_map_of_norm_eq`: mapping a polynomial along a norm-preserving ring
+  homomorphism out of a normed ring preserves {name}`spectralValue`.
+* {forward}`Polynomial.spectralValue_expand`: expanding a polynomial by a positive factor $`q`
+  raises its {name}`spectralValue` to $`1 / q`.
+* {forward}`Polynomial.spectralValue_map_iterateFrobenius_le`: mapping a polynomial over a reduced
+  seminormed commutative ring by $`\operatorname{iterateFrobenius}(R, p, n)` bounds its
+  {name}`spectralValue` by $`\operatorname{spectralValue}(P)^{p^n}`.
+* {forward}`AlgHom.spectralNorm_map`: $`K`-algebra homomorphisms of fields preserve
+  $`\operatorname{spectralNorm}(K)`.
+* {forward}`RingEquiv.spectralNorm_eq_of_norm_eq`: compatible ring isomorphisms whose base map
+  preserves norms preserve {name}`spectralNorm`.
+* {forward}`Module.Dual.exists_bound_spectralNorm_of_tower`: in a field tower $`K \to L \to N`,
+  spectral boundedness of every $`K`-linear functional descends from $`N` to $`L`.
+* {forward}`TauCeti.spectralNorm_pow_eq_norm_of_pow_eq_algebraMap` and
+  {forward}`TauCeti.spectralNorm_eq_norm_rpow_of_pow_eq_algebraMap`: if a positive power $`x^n` lies
+  in the base field $`K`, then $`\operatorname{spectralNorm}(K, M, x)^n` equals the base norm of
+  $`x^n` without requiring the ambient field extension $`M / K` to be algebraic.
+* {forward}`TauCeti.spectralNorm_eq_one_of_forall_norm_le_one`: over a trivially normed field, every
+  nonzero integral element has spectral norm $`1`.
+* {forward}`TauCeti.spectralNorm_mul_eq`, {forward}`TauCeti.spectralNormedField`,
+  {forward}`TauCeti.spectralNormedAlgebra`, and {forward}`TauCeti.norm_eq_spectralNorm`:
+  multiplicativity on algebraic elements, unbundled normed field structure on algebraic extensions,
+  and uniqueness of the norm on algebraic elements of normed field extensions over any complete
+  ultrametric field.
+* {forward}`AlgHom.isometry`: a $`K`-algebra map from an algebraic normed extension of a complete
+  ultrametric field $`K` to a normed extension is an isometry.
+* {forward}`TauCeti.instIsIsometricSMulAlgEquiv`: the automorphisms of an algebraic normed extension
   of a complete ultrametric field act by isometries.
-* `TauCeti.spectralNorm_pow_natDegree_minpoly_eq_norm_coeff_zero` and
-  `NormedAlgebra.norm_pow_natDegree_minpoly_eq_norm_coeff_zero`: `spectralNorm K L x ^ d = ‖a₀‖`
-  and `‖x‖ ^ d = ‖a₀‖` for an algebraic element `x` with minimal polynomial of degree `d` and
-  constant coefficient `a₀`.
-* `TauCeti.spectralNorm_pow_finrank_eq_norm_norm`: in a finite extension `L / K`,
-  `spectralNorm K L x ^ [L : K] = ‖N_{L/K}(x)‖`.
+* {forward}`TauCeti.spectralNorm_pow_natDegree_minpoly_eq_norm_coeff_zero` and
+  {forward}`NormedAlgebra.norm_pow_natDegree_minpoly_eq_norm_coeff_zero`:
+  $`\operatorname{spectralNorm}(K, L, x)^d = \|a_0\|` and $`\|x\|^d = \|a_0\|` for an algebraic
+  element $`x` with minimal polynomial of degree $`d` and constant coefficient $`a_0`.
+* {forward}`TauCeti.spectralNorm_pow_finrank_eq_norm_norm`: in a finite extension $`L / K`,
+  $`\operatorname{spectralNorm}(K, L, x)^{[L : K]} = \|N_{L/K}(x)\|`.
 -/
 
 public section
@@ -80,7 +87,7 @@ open scoped IntermediateField
 namespace RingHom
 
 /-- Mapping a polynomial along a norm-preserving ring homomorphism out of a normed ring preserves
-its `spectralValue`. -/
+its {name}`spectralValue`. -/
 theorem spectralValue_map_of_norm_eq {R S : Type*} [NormedRing R] [SeminormedRing S]
     (φ : R →+* S) (hφ : ∀ a, ‖φ a‖ = ‖a‖) (P : R[X]) :
     spectralValue (P.map φ) = spectralValue P := by
@@ -95,8 +102,8 @@ end RingHom
 
 namespace Polynomial
 
-/-- Expanding a polynomial by a positive factor `q` replaces its `spectralValue` by its `q`-th
-root. -/
+/-- Expanding a polynomial by a positive factor {lean}`q` replaces its {name}`spectralValue` by its
+{lean}`q`-th root. -/
 theorem spectralValue_expand {R : Type*} [SeminormedCommRing R] (P : R[X]) {q : ℕ} (hq : q ≠ 0) :
     spectralValue (expand R q P) = spectralValue P ^ (1 / (q : ℝ)) := by
   have hq_pos : 0 < q := Nat.pos_of_ne_zero hq
@@ -148,9 +155,9 @@ theorem spectralValue_expand {R : Type*} [SeminormedCommRing R] (P : R[X]) {q : 
     exact pow_le_pow_left₀ (spectralValueTerms_nonneg _ _)
       (le_ciSup (spectralValueTerms_bddAbove _) (k * q)) q
 
-/-- Mapping a polynomial over a reduced seminormed commutative ring by the `n`-fold Frobenius raises
-its `spectralValue` to at most the `p ^ n`-th power. Reducedness keeps nilpotent leading
-coefficients from lowering `natDegree`. -/
+/-- Mapping a polynomial over a reduced seminormed commutative ring by the {lean}`n`-fold Frobenius
+raises its {name}`spectralValue` to at most the $`p^n`-th power. Reducedness keeps nilpotent leading
+coefficients from lowering {name}`natDegree`. -/
 theorem spectralValue_map_iterateFrobenius_le {R : Type*} [SeminormedCommRing R] [IsReduced R]
     (P : R[X]) (p : ℕ) [ExpChar R p] (n : ℕ) :
     spectralValue (P.map (iterateFrobenius R p n)) ≤ spectralValue P ^ p ^ n := by
@@ -184,7 +191,7 @@ end Polynomial
 
 namespace AlgHom
 
-/-- The spectral norm over `K` is invariant under `K`-algebra maps of fields. -/
+/-- The spectral norm over {lean}`K` is invariant under {lean}`K`-algebra maps of fields. -/
 theorem spectralNorm_map {K : Type*} [NormedField K] {E L : Type*} [Field E]
     [Algebra K E] [Field L] [Algebra K L] (ψ : E →ₐ[K] L) (y : E) :
     spectralNorm K L (ψ y) = spectralNorm K E y := by
@@ -196,7 +203,7 @@ end AlgHom
 
 namespace RingEquiv
 
-/-- Compatible ring isomorphisms whose base map is norm-preserving preserve `spectralNorm`. -/
+/-- Compatible ring isomorphisms whose base map is norm-preserving preserve {name}`spectralNorm`. -/
 theorem spectralNorm_eq_of_norm_eq {K K' L L' : Type*}
     [NormedField K] [NormedField K'] [Field L] [Field L']
     [Algebra K L] [Algebra K' L']
@@ -228,8 +235,9 @@ end RingEquiv
 
 namespace Module.Dual
 
-/-- In a tower of fields `K → L → N`, if every `K`-linear functional on `N` is bounded by
-`spectralNorm K N`, then every `K`-linear functional on `L` is bounded by `spectralNorm K L`. -/
+/-- In a tower of fields $`K \to L \to N`, if every {lean}`K`-linear functional on {lean}`N` is
+bounded by {lean}`spectralNorm K N`, then every {lean}`K`-linear functional on {lean}`L` is bounded
+by {lean}`spectralNorm K L`. -/
 theorem exists_bound_spectralNorm_of_tower {K L : Type*} (N : Type*)
     [NormedField K] [Field L] [Algebra K L] [Field N] [Algebra K N] [Algebra L N]
     [IsScalarTower K L N]
@@ -254,8 +262,8 @@ section NormedField
 
 variable {K M : Type*} [NormedField K] [IsUltrametricDist K] [Field M] [Algebra K M]
 
-/-- If `x ^ n = algebraMap K M a` for `n ≠ 0` in a field extension `M / K`, then
-`spectralNorm K M x ^ n = ‖a‖`. -/
+/-- If {lean}`x ^ n = algebraMap K M a` for $`n \ne 0` in a field extension $`M / K`, then
+{lean}`spectralNorm K M x ^ n = ‖a‖`. -/
 theorem spectralNorm_pow_eq_norm_of_pow_eq_algebraMap {n : ℕ}
     (hn : n ≠ 0) {x : M} {a : K} (h : x ^ n = algebraMap K M a) :
     spectralNorm K M x ^ n = ‖a‖ := by
@@ -269,8 +277,8 @@ theorem spectralNorm_pow_eq_norm_of_pow_eq_algebraMap {n : ℕ}
   rw [← IntermediateField.AdjoinSimple.algebraMap_gen K x, ← spectralNorm.eq_of_tower,
     ← isPowMul_spectralNorm g (Nat.one_le_iff_ne_zero.mpr hn), hg, spectralNorm_extends]
 
-/-- If `x ^ n = algebraMap K M a` for `n ≠ 0` in a field extension `M / K`, then
-`spectralNorm K M x = ‖a‖ ^ (1 / n)`. -/
+/-- If {lean}`x ^ n = algebraMap K M a` for $`n \ne 0` in a field extension $`M / K`, then
+{lean}`spectralNorm K M x = ‖a‖ ^ (1 / n)`. -/
 theorem spectralNorm_eq_norm_rpow_of_pow_eq_algebraMap {n : ℕ}
     (hn : n ≠ 0) {x : M} {a : K} (h : x ^ n = algebraMap K M a) :
     spectralNorm K M x = ‖a‖ ^ (1 / (n : ℝ)) := by
@@ -280,8 +288,8 @@ theorem spectralNorm_eq_norm_rpow_of_pow_eq_algebraMap {n : ℕ}
 
 end NormedField
 
-/-- The spectral norm of an element that is transcendental over `K` is zero, since its minimal
-polynomial is `0`. -/
+/-- The spectral norm of an element that is transcendental over {lean}`K` is zero, since its minimal
+polynomial is $`0`. -/
 theorem spectralNorm_eq_zero_of_not_isAlgebraic {K L : Type*} [NormedField K] [Field L]
     [Algebra K L] {y : L} (hy : ¬ IsAlgebraic K y) : spectralNorm K L y = 0 := by
   have h0 : spectralValueTerms (0 : K[X]) = 0 :=
@@ -289,8 +297,8 @@ theorem spectralNorm_eq_zero_of_not_isAlgebraic {K L : Type*} [NormedField K] [F
   rw [spectralNorm, minpoly.eq_zero fun h ↦ hy h.isAlgebraic, spectralValue, h0]
   exact ciSup_const
 
-/-- Over a trivially normed field (`∀ c : K, ‖c‖ ≤ 1`), every nonzero element integral over `K`
-has spectral norm `1`. -/
+/-- Over a trivially normed field ({lean}`∀ c : K, ‖c‖ ≤ 1`), every nonzero element integral over
+{lean}`K` has spectral norm $`1`. -/
 theorem spectralNorm_eq_one_of_forall_norm_le_one {K L : Type*} [NormedField K] [Field L]
     [Algebra K L] (hK : ∀ c : K, ‖c‖ ≤ 1) {y : L} (hy : IsIntegral K y) (hy0 : y ≠ 0) :
     spectralNorm K L y = 1 := by
@@ -306,9 +314,9 @@ theorem spectralNorm_eq_one_of_forall_norm_le_one {K L : Type*} [NormedField K] 
 
 section CompleteSpace
 
-/-- Over any complete ultrametric field `K`, the spectral norm is multiplicative on algebraic
-elements of any field extension `L`. This extends Mathlib's `spectralAlgNorm_mul` to trivially
-normed `K` and pointwise algebraic elements. -/
+/-- Over any complete ultrametric field {lean}`K`, the spectral norm is multiplicative on algebraic
+elements of any field extension {lean}`L`. This extends Mathlib's {name}`spectralAlgNorm_mul` to
+trivially normed {lean}`K` and pointwise algebraic elements. -/
 theorem spectralNorm_mul_eq {K L : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [Field L] [Algebra K L] {x y : L} (hx : IsAlgebraic K x) (hy : IsAlgebraic K y) :
     spectralNorm K L (x * y) = spectralNorm K L x * spectralNorm K L y := by
@@ -335,11 +343,11 @@ theorem spectralNorm_mul_eq {K L : Type*} [NormedField K] [IsUltrametricDist K] 
       spectralNorm_eq_one_of_forall_norm_le_one h hx.isIntegral hx0,
       spectralNorm_eq_one_of_forall_norm_le_one h hy.isIntegral hy0, mul_one]
 
-/-- For any element `x` algebraic over a complete ultrametric field `K` in any field extension `L`,
-the spectral norm of `x` raised to the degree of its minimal polynomial equals the norm of the
-constant coefficient of that polynomial. This extends Mathlib's
-`spectralNorm.spectralNorm_eq_norm_coeff_zero_rpow` to trivially normed `K` and pointwise
-algebraic elements. -/
+/-- For any element {lean}`x` algebraic over a complete ultrametric field {lean}`K` in any field
+extension {lean}`L`, the spectral norm of {lean}`x` raised to the degree of its minimal polynomial
+equals the norm of the constant coefficient of that polynomial. This extends Mathlib's
+{name}`spectralNorm.spectralNorm_eq_norm_coeff_zero_rpow` to trivially normed {lean}`K` and
+pointwise algebraic elements. -/
 theorem spectralNorm_pow_natDegree_minpoly_eq_norm_coeff_zero {K L : Type*} [NormedField K]
     [IsUltrametricDist K] [CompleteSpace K] [Field L] [Algebra K L] {x : L}
     (hx : IsAlgebraic K x) :
@@ -368,8 +376,8 @@ theorem spectralNorm_pow_natDegree_minpoly_eq_norm_coeff_zero {K L : Type*} [Nor
           (isUnit_iff_ne_zero.2 (minpoly.coeff_zero_ne_zero hx.isIntegral hx0))
     rw [spectralNorm_eq_one_of_forall_norm_le_one h hx.isIntegral hx0, one_pow, hnorm0]
 
-/-- In a finite extension `L` of a complete ultrametric field `K`, the spectral norm of `x`
-raised to the degree `[L : K]` is the norm of the field norm `N_{L/K}(x)`. -/
+/-- In a finite extension {lean}`L` of a complete ultrametric field {lean}`K`, the spectral norm of
+{lean}`x` raised to the degree $`[L : K]` is the norm of the field norm $`N_{L/K}(x)`. -/
 theorem spectralNorm_pow_finrank_eq_norm_norm {K L : Type*} [NormedField K]
     [IsUltrametricDist K] [CompleteSpace K] [Field L] [Algebra K L] [FiniteDimensional K L]
     (x : L) : spectralNorm K L x ^ Module.finrank K L = ‖Algebra.norm K x‖ := by
@@ -383,10 +391,10 @@ variable {K L : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [Field L] [Algebra K L] [Algebra.IsAlgebraic K L]
 
 variable (K L) in
-/-- An algebraic field extension `L` of any complete ultrametric field `K`, equipped with the
-spectral norm as a `NormedField`. Adapted from Mathlib's `spectralNorm.normedField`, without the
-`NontriviallyNormedField K` assumption. Not registered as an instance because `L` may carry its own
-topology or norm. -/
+/-- An algebraic field extension {lean}`L` of any complete ultrametric field {lean}`K`, equipped
+with the spectral norm as a {name}`NormedField`. Adapted from Mathlib's
+{name}`spectralNorm.normedField`, without the {lean}`NontriviallyNormedField K` assumption. Not
+registered as an instance because {lean}`L` may carry its own topology or norm. -/
 @[expose, instance_reducible]
 noncomputable def spectralNormedField : NormedField L :=
   { (inferInstance : Field L) with
@@ -405,14 +413,15 @@ noncomputable def spectralNormedField : NormedField L :=
       spectralNorm_mul_eq (Algebra.IsAlgebraic.isAlgebraic x) (Algebra.IsAlgebraic.isAlgebraic y)
     edist_dist x y := by rw [ENNReal.ofReal_eq_coe_nnreal] }
 
-/-- The norm of `TauCeti.spectralNormedField K L` is `spectralNorm K L`. Not `@[simp]`: its
-left-hand side also matches norms defined as the spectral norm, such as that of `PadicAlgCl p`,
-where it loops with `PadicAlgCl.spectralNorm_eq`. -/
+/-- The norm of {lean}`TauCeti.spectralNormedField K L` is {lean}`spectralNorm K L`. Not
+{attr}`@[simp]`: its left-hand side also matches norms defined as the spectral norm, such as that of
+$`\operatorname{PadicAlgCl}(p)`, where it loops with
+{name (scope := "Mathlib.NumberTheory.Padics.Complex")}`PadicAlgCl.spectralNorm_eq`. -/
 theorem norm_spectralNormedField (x : L) :
     @Norm.norm L (spectralNormedField K L).toNorm x = spectralNorm K L x :=
   (rfl)
 
-/-- The spectral norm on `L` defines an ultrametric distance. -/
+/-- The spectral norm on {lean}`L` defines an ultrametric distance. -/
 theorem isUltrametricDist_spectralNormedField (K L : Type*) [NormedField K] [IsUltrametricDist K]
     [CompleteSpace K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L] :
     @IsUltrametricDist L (spectralNormedField K L).toDist :=
@@ -420,7 +429,8 @@ theorem isUltrametricDist_spectralNormedField (K L : Type*) [NormedField K] [IsU
   IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm fun x y ↦ by
     simpa only [norm_spectralNormedField] using isNonarchimedean_spectralNorm x y
 
-/-- `L` equipped with `TauCeti.spectralNormedField K L` is a `NormedAlgebra` over `K`. -/
+/-- {lean}`L` equipped with {lean}`TauCeti.spectralNormedField K L` is a {name}`NormedAlgebra` over
+{lean}`K`. -/
 @[expose, instance_reducible]
 noncomputable def spectralNormedAlgebra (K L : Type*) [NormedField K] [IsUltrametricDist K]
     [CompleteSpace K] [Field L] [Algebra K L] [Algebra.IsAlgebraic K L] :
@@ -433,9 +443,10 @@ noncomputable def spectralNormedAlgebra (K L : Type*) [NormedField K] [IsUltrame
 
 end CompleteSpace
 
-/-- For any element `x` algebraic over a complete ultrametric field `K` in a normed field extension
-`L`, the norm of `x` coincides with `spectralNorm K L x`. This extends Mathlib's
-`NormedAlgebra.norm_eq_spectralNorm` to trivially normed `K` and pointwise algebraic elements. -/
+/-- For any element {lean}`x` algebraic over a complete ultrametric field {lean}`K` in a normed
+field extension {lean}`L`, the norm of {lean}`x` coincides with {lean}`spectralNorm K L x`. This
+extends Mathlib's {name}`NormedAlgebra.norm_eq_spectralNorm` to trivially normed {lean}`K` and
+pointwise algebraic elements. -/
 theorem norm_eq_spectralNorm (K : Type*) {L : Type*} [NormedField K] [IsUltrametricDist K]
     [CompleteSpace K] [NormedField L] [NormedAlgebra K L] {x : L} (hx : IsAlgebraic K x) :
     ‖x‖ = spectralNorm K L x := by
@@ -469,9 +480,10 @@ end TauCeti
 
 namespace AlgHom
 
-/-- **`K`-algebra maps of algebraic extensions are isometries.** Let `K` be a complete field with
-an ultrametric absolute value. A `K`-algebra map from a normed field `E`, algebraic over `K`, to a
-normed field `L` over `K` preserves the norm: both norms are spectral norms. -/
+/-- *{lean}`K`-algebra maps of algebraic extensions are isometries.* Let {lean}`K` be a complete
+field with an ultrametric absolute value. A {lean}`K`-algebra map from a normed field {lean}`E`,
+algebraic over {lean}`K`, to a normed field {lean}`L` over {lean}`K` preserves the norm: both norms
+are spectral norms. -/
 protected theorem isometry {K E L : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
     [NormedField E] [NormedAlgebra K E] [Algebra.IsAlgebraic K E] [NormedField L]
     [NormedAlgebra K L] (φ : E →ₐ[K] L) : Isometry φ :=
@@ -489,9 +501,9 @@ instance (priority := 100) TauCeti.instIsIsometricSMulAlgEquiv {K L : Type*}
     [NormedAlgebra K L] [Algebra.IsAlgebraic K L] : IsIsometricSMul (L ≃ₐ[K] L) L :=
   ⟨fun σ ↦ σ.toAlgHom.isometry⟩
 
-/-- For any element `x` algebraic over a complete ultrametric field `K` in a normed field extension
-`L`, the norm of `x` raised to the degree of its minimal polynomial equals the norm of the constant
-coefficient of that polynomial. -/
+/-- For any element {lean}`x` algebraic over a complete ultrametric field {lean}`K` in a normed
+field extension {lean}`L`, the norm of {lean}`x` raised to the degree of its minimal polynomial
+equals the norm of the constant coefficient of that polynomial. -/
 theorem NormedAlgebra.norm_pow_natDegree_minpoly_eq_norm_coeff_zero (K : Type*) {L : Type*}
     [NormedField K] [IsUltrametricDist K] [CompleteSpace K] [NormedField L]
     [NormedAlgebra K L] {x : L} (hx : IsAlgebraic K x) :

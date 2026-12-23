@@ -6,6 +6,8 @@ Authors: The Tau Ceti contributors
 module
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Bound
 
+set_option doc.verso true
+
 /-!
 # Relative bounds for finite Dirac Hermite–Biehler functions
 
@@ -13,12 +15,12 @@ The two finite Dirac Hermite–Biehler functions, divided by the free
 exponential, have modulus between the exponentials of minus and plus the
 integrated norm of the potential throughout the closed upper half-plane.
 These estimates give the denominator comparison with the free Dirac
-de Branges space, and bound the quotients `E~ / E` and `E / E~` by
-`exp (2 ∫₀ᵗ |q|)` there.
+de Branges space, and bound the quotients $`\tilde{E} / E` and $`E / \tilde{E}` by
+$`\exp(2 \int_0^t |q|)` there.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
 -/
 
@@ -56,8 +58,8 @@ private theorem norm_diracScatteringA_add_signedB_bounds
     _ ≤ ‖A + B‖ * (‖A‖ + ‖B‖) := by gcongr
     _ ≤ ‖A + B‖ * Real.exp m := by gcongr
 
-/-- The modulus of the Neumann Dirac Hermite–Biehler function relative to the free
-exponential lies between `exp (-∫₀ᵗ |q|)` and `exp (∫₀ᵗ |q|)` on the closed upper half-plane. -/
+/-- The modulus of the Neumann Dirac Hermite–Biehler function relative to the free exponential lies
+between $`\exp(-\int_0^t |q|)` and $`\exp(\int_0^t |q|)` on the closed upper half-plane. -/
 theorem norm_diracHermiteBiehler_div_exp_bounds
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     Real.exp (-(∫ s in (0 : ℝ)..t, ‖q s‖)) ≤
@@ -81,7 +83,7 @@ theorem norm_diracHermiteBiehlerDirichlet_div_exp_bounds
     norm_mul, norm_neg, norm_I, one_mul, sub_eq_add_neg]
   exact norm_diracScatteringA_add_signedB_bounds hq ht hz _ (norm_neg _)
 
-/-- On the closed upper half-plane, `‖E~(t, z) / E(t, z)‖ ≤ exp (2 ∫₀ᵗ |q|)`. -/
+/-- On the closed upper half-plane, $`\| \tilde{E}(t, z) / E(t, z) \| \le \exp(2 \int_0^t |q|)`. -/
 theorem norm_diracHermiteBiehlerDirichlet_div_diracHermiteBiehler_le
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     ‖diracHermiteBiehlerDirichlet q t z / diracHermiteBiehler q t z‖ ≤
@@ -92,7 +94,7 @@ theorem norm_diracHermiteBiehlerDirichlet_div_diracHermiteBiehler_le
     (norm_diracHermiteBiehlerDirichlet_div_exp_bounds hq ht hz).2 (Real.exp_pos _)
     (norm_diracHermiteBiehler_div_exp_bounds hq ht hz).1
 
-/-- On the closed upper half-plane, `‖E(t, z) / E~(t, z)‖ ≤ exp (2 ∫₀ᵗ |q|)`. -/
+/-- On the closed upper half-plane, $`\| E(t, z) / \tilde{E}(t, z) \| \le \exp(2 \int_0^t |q|)`. -/
 theorem norm_diracHermiteBiehler_div_diracHermiteBiehlerDirichlet_le
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     ‖diracHermiteBiehler q t z / diracHermiteBiehlerDirichlet q t z‖ ≤

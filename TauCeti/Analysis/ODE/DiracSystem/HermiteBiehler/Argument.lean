@@ -14,44 +14,51 @@ import TauCeti.Analysis.ODE.DiracSystem.RealPotential
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modulus and argument of the Dirac Hermite–Biehler function on the real axis
 
-Let `q` be a potential, locally integrable on `[0, ∞)`, with `f = Re q` and `g = Im q`, and let
-`E(t, z) = A(t, z) - i C(t, z)` be the Hermite–Biehler function of its Dirac system
-(`TauCeti.diracHermiteBiehler`). `E(t, z)` and `E~(t, z)` do not vanish for `Im z ≥ 0`
-(`TauCeti.diracHermiteBiehler_ne_zero`, `TauCeti.diracHermiteBiehlerDirichlet_ne_zero`), so for a
-real `x` the curve `t ↦ E(t, x)` has a continuous argument `φ` on `[0, T]` with `φ(0) = 0`
-(`TauCeti.exists_continuousOn_diracHermiteBiehler_eq_norm_mul_exp`).
-On the real axis `t ↦ E(t, x)` is absolutely continuous on `[0, T]`
-(`TauCeti.absolutelyContinuousOnInterval_diracHermiteBiehler`) and, since `E#(t, x) = conj E(t, x)`
-there, satisfies `∂ₜ E = -ix E + q conj E` at almost every `t`
-(`TauCeti.ae_hasDerivAt_diracHermiteBiehler`), which reads `∂ₜ E / E = -ix + q e^{-2iφ}`.
-The real and imaginary parts of this are the modulus and argument equations
+Let $`q` be a potential, locally integrable on $`[0, \infty)`, with $`f = \operatorname{Re} q` and
+$`g = \operatorname{Im} q`, and let $`E(t, z) = A(t, z) - i C(t, z)` be the Hermite–Biehler function
+of its Dirac system ({name}`TauCeti.diracHermiteBiehler`). $`E(t, z)` and $`\tilde{E}(t, z)` do not
+vanish for $`\operatorname{Im} z \ge 0` ({name}`TauCeti.diracHermiteBiehler_ne_zero`,
+{name}`TauCeti.diracHermiteBiehlerDirichlet_ne_zero`), so for a real $`x` the curve
+$`t \mapsto E(t, x)` has a continuous argument $`\varphi` on $`[0, T]` with $`\varphi(0) = 0`
+({forward}`TauCeti.exists_continuousOn_diracHermiteBiehler_eq_norm_mul_exp`). On the real axis
+$`t \mapsto E(t, x)` is absolutely continuous on $`[0, T]`
+({forward}`TauCeti.absolutelyContinuousOnInterval_diracHermiteBiehler`) and, since
+$`E^\#(t, x) = \overline{E(t, x)}` there, satisfies $`\partial_t E = -ix E + q \overline{E}` at
+almost every $`t` ({forward}`TauCeti.ae_hasDerivAt_diracHermiteBiehler`), which reads
+$`\partial_t E / E = -ix + q e^{-2i\varphi}`. The real and imaginary parts of this are the modulus
+and argument equations
 
-* `log |E(t, x)| = ∫₀ᵗ (f cos 2φ + g sin 2φ)`
-  (`TauCeti.log_norm_diracHermiteBiehler_eq_integral`), and
-* `φ(t) - φ(0) = ∫₀ᵗ (-x + g cos 2φ - f sin 2φ)`
-  (`TauCeti.sub_eq_integral_of_diracHermiteBiehler_eq_norm_mul_exp`),
+* $`\log |E(t, x)| = \int_0^t (f \cos 2\varphi + g \sin 2\varphi)`
+  ({forward}`TauCeti.log_norm_diracHermiteBiehler_eq_integral`), and
+* $`\varphi(t) - \varphi(0) = \int_0^t (-x + g \cos 2\varphi - f \sin 2\varphi)`
+  ({forward}`TauCeti.sub_eq_integral_of_diracHermiteBiehler_eq_norm_mul_exp`),
 
-so that `∂ₜ log |E| = f cos 2φ + g sin 2φ` and `∂ₜ φ = -x + g cos 2φ - f sin 2φ` at almost every
-`t` (`TauCeti.ae_hasDerivAt_log_norm_diracHermiteBiehler`,
-`TauCeti.ae_hasDerivAt_of_diracHermiteBiehler_eq_norm_mul_exp`). The proof integrates the
-logarithmic derivative of the absolutely continuous curve `t ↦ E(t, x)` against a continuous
-argument (`AbsolutelyContinuousOnInterval.integral_deriv_div_eq_log_norm_add_I_mul_sub`).
+so that $`\partial_t \log |E| = f \cos 2\varphi + g \sin 2\varphi` and
+$`\partial_t \varphi = -x + g \cos 2\varphi - f \sin 2\varphi` at almost every $`t`
+({forward}`TauCeti.ae_hasDerivAt_log_norm_diracHermiteBiehler`,
+{forward}`TauCeti.ae_hasDerivAt_of_diracHermiteBiehler_eq_norm_mul_exp`). The proof integrates the
+logarithmic derivative of the absolutely continuous curve $`t \mapsto E(t, x)` against a continuous
+argument ({name}`AbsolutelyContinuousOnInterval.integral_deriv_div_eq_log_norm_add_I_mul_sub`).
 
-For a real potential, the continuous argument of `t ↦ E(t, 0)` vanishing at `0` is identically
-zero (`TauCeti.eqOn_zero_of_diracHermiteBiehler_eq_norm_mul_exp`), since `E(t, 0) = e^{∫₀ᵗ q}`.
+For a real potential, the continuous argument of $`t \mapsto E(t, 0)` vanishing at $`0` is
+identically zero ({forward}`TauCeti.eqOn_zero_of_diracHermiteBiehler_eq_norm_mul_exp`), since
+$`E(t, 0) = e^{\int_0^t q}`.
 
-The argument here is a continuous argument of `t ↦ E(t, x)` for each fixed `x`; it is not asserted
-to depend continuously on `x`.
+The argument here is a continuous argument of $`t \mapsto E(t, x)` for each fixed $`x`; it is not
+asserted to depend continuously on $`x`.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2, (2.6)–(2.7).
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286,
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286,
   Lemma 17.
 -/
 
@@ -63,8 +70,8 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t T : ℝ}
 
-/-- **Continuous arguments of `E` on the real axis.** For real `x`, the curve `t ↦ E(t, x)` has a
-continuous argument on `[0, T]` vanishing at `0`. -/
+/-- *Continuous arguments of $`E` on the real axis.* For real {lean}`x`, the curve
+$`t \mapsto E(t, x)` has a continuous argument on $`[0, T]` vanishing at $`0`. -/
 theorem exists_continuousOn_diracHermiteBiehler_eq_norm_mul_exp
     (hq : LocallyIntegrableOn q (Ici 0)) (T x : ℝ) :
     ∃ φ : ℝ → ℝ, ContinuousOn φ (Icc 0 T) ∧ φ 0 = 0 ∧
@@ -82,12 +89,12 @@ theorem exists_continuousOn_diracHermiteBiehler_eq_norm_mul_exp
   conv_lhs => rw [hlift s hs]
   rw [ofReal_sub, mul_sub, exp_sub, ← h0, div_one]
 
-/-- The real part of the logarithmic derivative `-ix + q e^{-2iθ}`. -/
+/-- The real part of the logarithmic derivative $`-ix + q e^{-2i\theta}`. -/
 private theorem re_integrand (x : ℝ) (w : ℂ) (θ : ℝ) :
     (-I * x + w * exp (-2 * I * θ)).re = w.re * Real.cos (2 * θ) + w.im * Real.sin (2 * θ) := by
   simp [exp_re, exp_im, mul_re, mul_im]
 
-/-- The imaginary part of the logarithmic derivative `-ix + q e^{-2iθ}`. -/
+/-- The imaginary part of the logarithmic derivative $`-ix + q e^{-2i\theta}`. -/
 private theorem im_integrand (x : ℝ) (w : ℂ) (θ : ℝ) :
     (-I * x + w * exp (-2 * I * θ)).im =
       -x + w.im * Real.cos (2 * θ) - w.re * Real.sin (2 * θ) := by
@@ -99,7 +106,8 @@ section RealAxis
 variable (hq : LocallyIntegrableOn q (Ici 0)) (x : ℝ)
 include hq
 
-/-- The right side `-ix E(s, x) + q(s) conj E(s, x)` of the equation of `E` on the real axis. -/
+/-- The right side $`-ix E(s, x) + q(s) \overline{E(s, x)}` of the equation of $`E` on the real
+axis. -/
 private theorem intervalIntegrable_rhs (ht : 0 ≤ t) :
     IntervalIntegrable (fun s ↦ -I * x * diracHermiteBiehler q s x +
       q s * conj (diracHermiteBiehler q s x)) volume 0 t := by
@@ -110,8 +118,8 @@ private theorem intervalIntegrable_rhs (ht : 0 ≤ t) :
   exact ((continuousOn_const.mul hc).integrableOn_compact isCompact_Icc).add
     (hqt.mul_continuousOn (continuous_conj.comp_continuousOn hc) isCompact_Icc)
 
-/-- The equation of `E` on the real axis: `E(s, x) = 1 + ∫₀ˢ (-ix E + q conj E)` for
-`s ∈ [0, T]`. -/
+/-- The equation of $`E` on the real axis: $`E(s, x) = 1 + \int_0^s (-ix E + q \overline{E})` for
+$`s \in [0, T]`. -/
 private theorem eqOn_one_add_integral (hT : 0 ≤ T) :
     EqOn (fun s ↦ diracHermiteBiehler q s x) (fun s ↦ 1 + ∫ r in (0 : ℝ)..s,
       (-I * x * diracHermiteBiehler q r x + q r * conj (diracHermiteBiehler q r x)))
@@ -120,16 +128,16 @@ private theorem eqOn_one_add_integral (hT : 0 ≤ T) :
     diracHermiteBiehler_eq_one_add_integral_conj
       (hq.integrableOn_Icc_of_Ici _) (uIcc_of_le hT ▸ hs).1 x
 
-/-- **Absolute continuity of `E` on the real axis.** For real `x`, `t ↦ E(t, x)` is absolutely
-continuous on `[0, T]`. -/
+/-- *Absolute continuity of $`E` on the real axis.* For real {lean}`x`, $`t \mapsto E(t, x)` is
+absolutely continuous on $`[0, T]`. -/
 theorem absolutelyContinuousOnInterval_diracHermiteBiehler (hT : 0 ≤ T) :
     AbsolutelyContinuousOnInterval (fun s ↦ diracHermiteBiehler q s x) 0 T :=
   (((LipschitzWith.const (1 : ℂ)).lipschitzOnWith).absolutelyContinuousOnInterval.add
     ((intervalIntegrable_rhs hq x hT).absolutelyContinuousOnInterval_intervalIntegral'
       left_mem_uIcc)).congr (eqOn_one_add_integral hq x hT).symm
 
-/-- **The equation of `E` on the real axis, almost everywhere.** For real `x`, at almost every
-`t ∈ (0, T)`, `∂ₜ E(t, x) = -ix E(t, x) + q(t) conj E(t, x)`. -/
+/-- *The equation of $`E` on the real axis, almost everywhere.* For real {lean}`x`, at almost every
+$`t \in (0, T)`, $`\partial_t E(t, x) = -ix E(t, x) + q(t) \overline{E(t, x)}`. -/
 theorem ae_hasDerivAt_diracHermiteBiehler (hT : 0 ≤ T) :
     ∀ᵐ s, s ∈ Ioo 0 T → HasDerivAt (fun s ↦ diracHermiteBiehler q s x)
       (-I * x * diracHermiteBiehler q s x + q s * conj (diracHermiteBiehler q s x)) s := by
@@ -141,8 +149,9 @@ theorem ae_hasDerivAt_diracHermiteBiehler (hT : 0 ≤ T) :
 
 variable {x} {φ : ℝ → ℝ}
 
-/-- **The logarithmic integral of `E` on the real axis.** For an argument `φ` of `t ↦ E(t, x)`
-continuous on `[0, t]`, `∫₀ᵗ (-ix + q e^{-2iφ}) = log |E(t, x)| + i (φ(t) - φ(0))`. -/
+/-- *The logarithmic integral of $`E` on the real axis.* For an argument {lean}`φ` of
+$`t \mapsto E(t, x)` continuous on $`[0, t]`,
+$`\int_0^t (-ix + q e^{-2i\varphi}) = \log |E(t, x)| + i (\varphi(t) - \varphi(0))`. -/
 private theorem integral_eq_log_norm_add_I_mul_sub (ht : 0 ≤ t) (hφ : ContinuousOn φ (Icc 0 t))
     (hlift : ∀ s ∈ Icc 0 t,
       diracHermiteBiehler q s x = ‖diracHermiteBiehler q s x‖ * exp (I * φ s)) :
@@ -167,7 +176,7 @@ private theorem integral_eq_log_norm_add_I_mul_sub (ht : 0 ≤ t) (hφ : Continu
   rw [(hs hsI').deriv, ← conj_div_eq_exp_of_eq_norm_mul_exp h0 (hlift s hsc)]
   field_simp
 
-/-- The integrand `-ix + q e^{-2iφ}` is interval integrable on `[0, t]`. -/
+/-- The integrand $`-ix + q e^{-2i\varphi}` is interval integrable on $`[0, t]`. -/
 private theorem intervalIntegrable_mul_exp (ht : 0 ≤ t) (hφ : ContinuousOn φ (Icc 0 t)) :
     IntervalIntegrable (fun s ↦ -I * x + q s * exp (-2 * I * φ s)) volume 0 t := by
   have hqt : IntegrableOn q (Icc 0 t) :=
@@ -178,8 +187,9 @@ private theorem intervalIntegrable_mul_exp (ht : 0 ≤ t) (hφ : ContinuousOn φ
   exact (continuous_exp.comp_continuousOn (continuousOn_const.mul
     (continuous_ofReal.comp_continuousOn hφ)))
 
-/-- **The modulus equation, integrated.** For an argument `φ` of `t ↦ E(t, x)` continuous on
-`[0, t]`, `log |E(t, x)| = ∫₀ᵗ (f cos 2φ + g sin 2φ)` with `f = Re q`, `g = Im q`. -/
+/-- *The modulus equation, integrated.* For an argument {lean}`φ` of $`t \mapsto E(t, x)` continuous
+on $`[0, t]`, $`\log |E(t, x)| = \int_0^t (f \cos 2\varphi + g \sin 2\varphi)` with
+$`f = \operatorname{Re} q`, $`g = \operatorname{Im} q`. -/
 theorem log_norm_diracHermiteBiehler_eq_integral (ht : 0 ≤ t) (hφ : ContinuousOn φ (Icc 0 t))
     (hlift : ∀ s ∈ Icc 0 t,
       diracHermiteBiehler q s x = ‖diracHermiteBiehler q s x‖ * exp (I * φ s)) :
@@ -191,8 +201,10 @@ theorem log_norm_diracHermiteBiehler_eq_integral (ht : 0 ≤ t) (hφ : Continuou
   rw [h]
   simp
 
-/-- **The argument equation, integrated.** For an argument `φ` of `t ↦ E(t, x)` continuous on
-`[0, t]`, `φ(t) - φ(0) = ∫₀ᵗ (-x + g cos 2φ - f sin 2φ)` with `f = Re q`, `g = Im q`. -/
+/-- *The argument equation, integrated.* For an argument {lean}`φ` of $`t \mapsto E(t, x)`
+continuous on $`[0, t]`,
+$`\varphi(t) - \varphi(0) = \int_0^t (-x + g \cos 2\varphi - f \sin 2\varphi)` with
+$`f = \operatorname{Re} q`, $`g = \operatorname{Im} q`. -/
 theorem sub_eq_integral_of_diracHermiteBiehler_eq_norm_mul_exp (ht : 0 ≤ t)
     (hφ : ContinuousOn φ (Icc 0 t))
     (hlift : ∀ s ∈ Icc 0 t,
@@ -205,8 +217,8 @@ theorem sub_eq_integral_of_diracHermiteBiehler_eq_norm_mul_exp (ht : 0 ≤ t)
   rw [h]
   simp
 
-/-- The real and imaginary parts of the integrand `-ix + q e^{-2iφ}` are interval integrable on
-`[0, T]`. -/
+/-- The real and imaginary parts of the integrand $`-ix + q e^{-2i\varphi}` are interval integrable
+on $`[0, T]`. -/
 private theorem intervalIntegrable_re_and_im (hT : 0 ≤ T) (hφ : ContinuousOn φ (Icc 0 T)) :
     IntervalIntegrable
         (fun s ↦ (q s).re * Real.cos (2 * φ s) + (q s).im * Real.sin (2 * φ s)) volume 0 T ∧
@@ -221,8 +233,10 @@ private theorem intervalIntegrable_re_and_im (hT : 0 ≤ T) (hφ : ContinuousOn 
   simp only [re_integrand, im_integrand] at hre him
   exact ⟨hre, him⟩
 
-/-- **The modulus equation.** For an argument `φ` of `t ↦ E(t, x)` continuous on `[0, T]`, at
-almost every `t ∈ (0, T)`, `∂ₜ log |E(t, x)| = f cos 2φ + g sin 2φ`, with `f = Re q`, `g = Im q`. -/
+/-- *The modulus equation.* For an argument {lean}`φ` of $`t \mapsto E(t, x)` continuous on
+$`[0, T]`, at almost every $`t \in (0, T)`,
+$`\partial_t \log |E(t, x)| = f \cos 2\varphi + g \sin 2\varphi`, with $`f = \operatorname{Re} q`,
+$`g = \operatorname{Im} q`. -/
 theorem ae_hasDerivAt_log_norm_diracHermiteBiehler (hT : 0 ≤ T) (hφ : ContinuousOn φ (Icc 0 T))
     (hlift : ∀ s ∈ Icc 0 T,
       diracHermiteBiehler q s x = ‖diracHermiteBiehler q s x‖ * exp (I * φ s)) :
@@ -237,8 +251,10 @@ theorem ae_hasDerivAt_log_norm_diracHermiteBiehler (hT : 0 ≤ T) (hφ : Continu
   exact log_norm_diracHermiteBiehler_eq_integral hq hs.1.le
     (hφ.mono (Icc_subset_Icc_right hs.2.le)) fun r hr ↦ hlift r (Icc_subset_Icc_right hs.2.le hr)
 
-/-- **The argument equation.** For an argument `φ` of `t ↦ E(t, x)` continuous on `[0, T]`, at
-almost every `t ∈ (0, T)`, `∂ₜ φ = -x + g cos 2φ - f sin 2φ`, with `f = Re q`, `g = Im q`. -/
+/-- *The argument equation.* For an argument {lean}`φ` of $`t \mapsto E(t, x)` continuous on
+$`[0, T]`, at almost every $`t \in (0, T)`,
+$`\partial_t \varphi = -x + g \cos 2\varphi - f \sin 2\varphi`, with $`f = \operatorname{Re} q`,
+$`g = \operatorname{Im} q`. -/
 theorem ae_hasDerivAt_of_diracHermiteBiehler_eq_norm_mul_exp (hT : 0 ≤ T)
     (hφ : ContinuousOn φ (Icc 0 T))
     (hlift : ∀ s ∈ Icc 0 T,
@@ -255,9 +271,9 @@ theorem ae_hasDerivAt_of_diracHermiteBiehler_eq_norm_mul_exp (hT : 0 ≤ T)
 
 end RealAxis
 
-/-- **The argument at `x = 0` for a real potential.** If `q` is real on `[0, T]`, then
-`E(t, 0) = e^{∫₀ᵗ q} > 0`, so a continuous argument `φ` of `t ↦ E(t, 0)` on `[0, T]` with
-`φ(0) = 0` vanishes on `[0, T]`. -/
+/-- *The argument at $`x = 0` for a real potential.* If {lean}`q` is real on $`[0, T]`, then
+$`E(t, 0) = e^{\int_0^t q} > 0`, so a continuous argument {lean}`φ` of $`t \mapsto E(t, 0)` on
+$`[0, T]` with $`\varphi(0) = 0` vanishes on $`[0, T]`. -/
 theorem eqOn_zero_of_diracHermiteBiehler_eq_norm_mul_exp (hq : LocallyIntegrableOn q (Ici 0))
     (hre : ∀ s ∈ Icc 0 T, (q s).im = 0) {φ : ℝ → ℝ} (hφ : ContinuousOn φ (Icc 0 T))
     (hφ0 : φ 0 = 0)

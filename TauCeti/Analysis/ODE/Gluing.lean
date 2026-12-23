@@ -8,23 +8,27 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.Deriv.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing solutions of an ODE across a window
 
-A solution of `Θ' = v t (Θ t)` is often built from three pieces: a solution on `t ≤ a`, one on a
-compact window `[a, b]` (for instance from the Picard–Lindelöf theorem, which only gives a
-one-sided derivative at the ends of the window), and one on `t ≥ b`. If the pieces agree at the
-junctions, the glued function solves the equation with a two-sided derivative everywhere, because
-the one-sided derivatives at `a` and `b` are both `v t (Θ t)`. Similarly, a solution on `[a, s]`
-can be concatenated with a translated solution on `[0, b)` at the matching time `s`.
+A solution of $`\Theta' = v(t, \Theta(t))` is often built from three pieces: a solution on
+$`t \le a`, one on a compact window $`[a, b]` (for instance from the Picard–Lindelöf theorem, which
+only gives a one-sided derivative at the ends of the window), and one on $`t \ge b`. If the pieces
+agree at the junctions, the glued function solves the equation with a two-sided derivative
+everywhere, because the one-sided derivatives at $`a` and $`b` are both $`v(t, \Theta(t))`.
+Similarly, a solution on $`[a, s]` can be concatenated with a translated solution on $`[0, b)` at
+the matching time $`s`.
 
 ## Main results
 
-* `TauCeti.exists_eq_hasDerivAt_of_hasDerivWithinAt_Icc`: the glued function solves the
+* {forward}`TauCeti.exists_eq_hasDerivAt_of_hasDerivWithinAt_Icc`: the glued function solves the
   equation at every parameter where the pieces do.
-* `TauCeti.hasDerivWithinAt_ite_Ico`: concatenation of a solution on `[a, s]` with a translated
-  solution on `[0, b)` into a solution on `[a, s + b)`.
+* {forward}`TauCeti.hasDerivWithinAt_ite_Ico`: concatenation of a solution on $`[a, s]` with a
+  translated solution on $`[0, b)` into a solution on $`[a, s + b)`.
 -/
 
 public section
@@ -35,11 +39,12 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Gluing solutions across a window.** Let `a ≤ b`, let `W` solve `Θ' = v t (Θ t)` on the
-window `[a, b]`, let `E₀` solve it within `t ≤ a` at the parameters `t ∈ I` with `t ≤ a`, and
-let `E₁` solve it within `t ≥ b` at those with `t ≥ b`, with `E₀ a = W a` and `W b = E₁ b`. Then
-the function equal to `E₀` for `t ≤ a`, to `W` on the window and to `E₁` for `t ≥ b` solves the
-equation at every parameter in `I`: the one-sided derivatives match at the junctions. -/
+/-- *Gluing solutions across a window.* Let $`a \le b`, let {lean}`W` solve
+$`\Theta' = v(t, \Theta(t))` on the window $`[a, b]`, let {lean}`E₀` solve it within $`t \le a` at
+the parameters $`t \in I` with $`t \le a`, and let {lean}`E₁` solve it within $`t \ge b` at those
+with $`t \ge b`, with {lean}`E₀ a = W a` and {lean}`W b = E₁ b`. Then the function equal to
+{lean}`E₀` for $`t \le a`, to {lean}`W` on the window and to {lean}`E₁` for $`t \ge b` solves the
+equation at every parameter in {lean}`I`: the one-sided derivatives match at the junctions. -/
 theorem exists_eq_hasDerivAt_of_hasDerivWithinAt_Icc {v : ℝ → F → F} {a b : ℝ}
     {E₀ W E₁ : ℝ → F} {I : Set ℝ} (hab : a ≤ b) (ha : E₀ a = W a) (hb : W b = E₁ b)
     (hE₀ : ∀ t ∈ I, t ≤ a → HasDerivWithinAt E₀ (v t (E₀ t)) (Iic a) t)
@@ -82,9 +87,9 @@ theorem exists_eq_hasDerivAt_of_hasDerivWithinAt_Icc {v : ℝ → F → F} {a b 
       (Icc_mem_nhdsLE h)).union (hright t ht le_rfl)
   · exact (hright t ht h'.le).hasDerivAt (Ici_mem_nhds h')
 
-/-- Concatenating a solution `γ₁` of `γ₁' t = v t (γ₁ t)` on `[a, s]` with a translated solution
-`γ₂` of `γ₂' t = v (s + t) (γ₂ t)` on `[0, b)` starting at `γ₂ 0 = γ₁ s` yields a solution of
-`γ' t = v t (γ t)` on `[a, s + b)`. -/
+/-- Concatenating a solution {lean}`γ₁` of $`\gamma_1'(t) = v(t, \gamma_1(t))` on $`[a, s]` with a
+translated solution {lean}`γ₂` of $`\gamma_2' t = v (s + t) (\gamma_2 t)` on $`[0, b)` starting at
+{lean}`γ₂ 0 = γ₁ s` yields a solution of $`\gamma'(t) = v(t, \gamma(t))` on $`[a, s + b)`. -/
 theorem hasDerivWithinAt_ite_Ico (v : ℝ → F → F) {γ₁ γ₂ : ℝ → F} {a s b u : ℝ}
     (h0₂ : γ₂ 0 = γ₁ s)
     (hγ₁' : ∀ t ∈ Icc a s, HasDerivWithinAt γ₁ (v t (γ₁ t)) (Icc a s) t)

@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.UniformLimitsDeriv
 public import TauCeti.Analysis.ODE.LyapunovPerron.Local
 public import TauCeti.Analysis.ODE.LyapunovPerron.DerivativePerturbation
 
+set_option doc.verso true
+
 /-!
 # C¹ convergence of local invariant graphs
 
@@ -20,7 +22,7 @@ ball). Suppose also that the approximants and limit share a small Lipschitz boun
 On every bounded parameter set whose solution bound stays strictly inside that ball, the
 derivatives of the local graph maps converge uniformly in operator norm.
 The graph values already converge uniformly by
-`ContinuousLinearMap.tendstoUniformly_localStableGraphMap`
+{name}`ContinuousLinearMap.tendstoUniformly_localStableGraphMap`
 and its unstable counterpart.
 
 Only local differentiability is required: the radial cutoff used to construct the graphs need
@@ -32,9 +34,9 @@ The linear part and its splitting are fixed here, not varied with the remainder.
 
 ## References
 
-* C. Chicone, *Ordinary Differential Equations with Applications*, second edition,
+* C. Chicone, _Ordinary Differential Equations with Applications_, second edition,
   Springer, 2006, §4.3 (dependence of invariant manifolds on the vector field).
-* W. A. Coppel, *Dichotomies in Stability Theory*, Springer, 1978, Chapter 5
+* W. A. Coppel, _Dichotomies in Stability Theory_, Springer, 1978, Chapter 5
   (the Lyapunov--Perron construction).
 -/
 

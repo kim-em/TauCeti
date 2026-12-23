@@ -13,62 +13,75 @@ import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.Translation
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The non-linear Plancherel identity on the half-line and outerness
 
-Let `q` be square-integrable on `[0, ∞)`, let `a(∞, x)` be the boundary values of its
-infinite-time transmission coefficient (`TauCeti.diracScatteringABoundary`) and `q^*` the
-boundary function of its non-linear Fourier transform (`TauCeti.diracNonlinearFourierBoundary`).
-The non-linear Plancherel inequality `∫ log |a(∞, x)| dx ≤ (π/2) ∫₀^∞ |q|²`
-(`TauCeti.integral_log_norm_diracScatteringABoundary_le`) is an equality, the boundary
-defect `|a(∞, x)|² - |b(∞, x)|²` equals `1` almost everywhere, and `a(∞, ·)` is an outer function.
+Let $`q` be square-integrable on $`[0, \infty)`, let $`a(\infty, x)` be the boundary values of its
+infinite-time transmission coefficient ({name}`TauCeti.diracScatteringABoundary`) and $`q^*` the
+boundary function of its non-linear Fourier transform
+({name}`TauCeti.diracNonlinearFourierBoundary`). The non-linear Plancherel inequality
+$`\int \log |a(\infty, x)| \, dx \le (\pi/2) \int_0^\infty |q|^2`
+({name}`TauCeti.integral_log_norm_diracScatteringABoundary_le`) is an equality, the boundary defect
+$`|a(\infty, x)|^2 - |b(\infty, x)|^2` equals $`1` almost everywhere, and $`a(\infty, \cdot)` is an
+outer function.
 
 ## Main results
 
-* `TauCeti.integral_log_norm_diracScatteringABoundary_comp_add_le`: the Plancherel inequality
-  for the tail `q(s + ·)`, `∫ log |a_{>s}(∞, x)| dx ≤ (π/2) ∫_s^∞ |q|²`.
-* `TauCeti.ae_abs_log_norm_diracScatteringABoundary_sub_sub_le`: for every `ε > 0` and almost
-  every `x`, the cross term of the concatenation law satisfies
-  `|log |a(∞, x)| - log |a(s, x)| - log |a_{>s}(∞, x)|| ≤ ε log |a(s, x)| + ε⁻¹ log |a_{>s}(∞, x)|`.
-* `TauCeti.ae_norm_diracScatteringABoundary_sq_mul_one_sub_eq_one`: for almost every `x`,
-  `|a(∞, x)|² (1 - |q^*(x)|²) = 1`, that is `|a(∞, x)|² - |b(∞, x)|² = 1`, since
-  `b(∞, x) = q^*(x) a(∞, x)`. Hence `-log (1 - |q^*(x)|²) = 2 log |a(∞, x)|`
-  (`TauCeti.ae_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_eq`).
-* `TauCeti.integral_log_norm_diracScatteringABoundary`: **the non-linear Plancherel identity**
-  `∫_ℝ log |a(∞, x)| dx = (π/2) ∫₀^∞ |q|²`, and in terms of the non-linear Fourier transform,
-  `∫_ℝ -log (1 - |q^*(x)|²) dx = π ∫₀^∞ |q|²`
-  (`TauCeti.integral_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq`).
-* `TauCeti.log_norm_diracScatteringALimit_eq_integral_upperHalfPlanePoissonKernel_mul`: the
-  harmonic function `log |a(∞, ·)|` is the Poisson integral of its boundary values, and
-  `TauCeti.eqOn_diracScatteringALimit_upperHalfPlaneOuterNormalized`: `a(∞, ·)` is the outer
-  function of `log |a(∞, x)|` normalized at `i∞`.
+* {forward}`TauCeti.integral_log_norm_diracScatteringABoundary_comp_add_le`: the Plancherel
+  inequality for the tail $`q(s + \cdot)`,
+  $`\int \log |a_{>s}(\infty, x)| \, dx \le (\pi/2) \int_s^\infty |q|^2`.
+* {forward}`TauCeti.ae_abs_log_norm_diracScatteringABoundary_sub_sub_le`: for every
+  $`\varepsilon > 0` and almost every $`x`, the cross term of the concatenation law satisfies
+  $`|\log |a(\infty, x)| - \log |a(s, x)| - \log |a_{>s}(\infty, x)|| \le \varepsilon \log |a(s, x)| + \varepsilon^{-1} \log |a_{>s}(\infty, x)|`.
+* {forward}`TauCeti.ae_norm_diracScatteringABoundary_sq_mul_one_sub_eq_one`: for almost every $`x`,
+  $`|a(\infty, x)|^2 (1 - |q^*(x)|^2) = 1`, that is $`|a(\infty, x)|^2 - |b(\infty, x)|^2 = 1`,
+  since $`b(\infty, x) = q^*(x) a(\infty, x)`. Hence
+  $`-\log (1 - |q^*(x)|^2) = 2 \log |a(\infty, x)|`
+  ({forward}`TauCeti.ae_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_eq`).
+* {forward}`TauCeti.integral_log_norm_diracScatteringABoundary`: *the non-linear Plancherel
+  identity* $`\int_{\mathbb{R}} \log |a(\infty, x)| \, dx = (\pi/2) \int_0^\infty |q|^2`, and in
+  terms of the non-linear Fourier transform,
+  $`\int_{\mathbb{R}} -\log (1 - |q^*(x)|^2) \, dx = \pi \int_0^\infty |q|^2`
+  ({forward}`TauCeti.integral_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq`).
+* {forward}`TauCeti.log_norm_diracScatteringALimit_eq_integral_upperHalfPlanePoissonKernel_mul`: the
+  harmonic function $`\log |a(\infty, \cdot)|` is the Poisson integral of its boundary values, and
+  {forward}`TauCeti.eqOn_diracScatteringALimit_upperHalfPlaneOuterNormalized`: $`a(\infty, \cdot)`
+  is the outer function of $`\log |a(\infty, x)|` normalized at $`i\infty`.
 
 ## Implementation notes
 
-Both results split `q` at a time `s` and use the concatenation law at the boundary
-(`TauCeti.ae_diracScatteringABoundary_eq_mul_one_add`,
-`TauCeti.ae_norm_diracScatteringABoundary_sq_mul_one_sub_eq`). For the defect, the boundary
-defect `D` of `q` is that of the tail, so `log D ≤ 2 log |a_{>s}(∞, ·)|` almost everywhere and
-`∫ log D ≤ π ∫_s^∞ |q|² → 0`; as `D ≥ 1`, this forces `D = 1`.
+Both results split $`q` at a time $`s` and use the concatenation law at the boundary
+({name}`TauCeti.ae_diracScatteringABoundary_eq_mul_one_add`,
+{name}`TauCeti.ae_norm_diracScatteringABoundary_sq_mul_one_sub_eq`). For the defect, the boundary
+defect $`D` of $`q` is that of the tail, so $`\log D \le 2 \log |a_{>s}(\infty, \cdot)|` almost
+everywhere and $`\int \log D \le \pi \int_s^\infty |q|^2 \to 0`; as $`D \ge 1`, this forces
+$`D = 1`.
 
-For the identity, write `a(∞, x) = a₂ a₁ (1 + w)` with `a₁ = a(s, x)`, `a₂` the boundary value of
-the tail and `|w| = |ρ₁| |ρ₂| < 1`. Then `|log |1 + w|| ≤ -log (1 - |ρ₁| |ρ₂|)`, and for every
-`ε > 0` the weighted arithmetic-geometric mean bound `Real.neg_log_one_sub_mul_le` together with
-`-log (1 - |ρ₁|²) = 2 log |a₁|` and `-log (1 - |ρ₂|²) ≤ 2 log |a₂|` gives
-`|log |1 + w|| ≤ ε log |a₁| + ε⁻¹ log |a₂|`, hence
-`log |a(∞, x)| ≥ (1 - ε) log |a₁| + (1 - ε⁻¹) log |a₂|`. Integrating with the finite Plancherel
-identity for `a₁` and the tail inequality for `a₂`, then letting `s → ∞` and `ε → 0`, gives
-`∫ log |a(∞, x)| dx ≥ (π/2) ∫₀^∞ |q|²`.
+For the identity, write $`a(\infty, x) = a_2 a_1 (1 + w)` with $`a_1 = a(s, x)`, $`a_2` the boundary
+value of the tail and $`|w| = |\rho_1| |\rho_2| < 1`. Then
+$`|\log |1 + w|| \le -\log (1 - |\rho_1| |\rho_2|)`, and for every $`\varepsilon > 0` the weighted
+arithmetic-geometric mean bound {name}`Real.neg_log_one_sub_mul_le` together with
+$`-\log (1 - |\rho_1|^2) = 2 \log |a_1|` and $`-\log (1 - |\rho_2|^2) \le 2 \log |a_2|` gives
+$`|\log |1 + w|| \le \varepsilon \log |a_1| + \varepsilon^{-1} \log |a_2|`, hence
+$`\log |a(\infty, x)| \ge (1 - \varepsilon) \log |a_1| + (1 - \varepsilon^{-1}) \log |a_2|`.
+Integrating with the finite Plancherel identity for $`a_1` and the tail inequality for $`a_2`, then
+letting $`s \to \infty` and $`\varepsilon \to 0`, gives
+$`\int \log |a(\infty, x)| \, dx \ge (\pi/2) \int_0^\infty |q|^2`.
 
-Outerness follows: `log |a(∞, ·)|` is the Poisson integral of a finite measure `ν` of mass
-`(π/2) ∫₀^∞ |q|²` whose density with respect to Lebesgue measure is `log |a(∞, x)|`
-(`TauCeti.exists_log_norm_diracScatteringALimit_eq_upperHalfPlanePoissonIntegral`). By the
-identity the measure `log |a(∞, x)| dx ≤ ν` has the same total mass as `ν`, so the two agree.
+Outerness follows: $`\log |a(\infty, \cdot)|` is the Poisson integral of a finite measure $`\nu` of
+mass $`(\pi/2) \int_0^\infty |q|^2` whose density with respect to Lebesgue measure is
+$`\log |a(\infty, x)|`
+({name}`TauCeti.exists_log_norm_diracScatteringALimit_eq_upperHalfPlanePoissonIntegral`). By the
+identity the measure $`\log |a(\infty, x)| dx \le \nu` has the same total mass as $`\nu`, so the two
+agree.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 * S. A. Denisov, *Continuous analogs of polynomials orthogonal on the unit circle and Krein
   systems*, Int. Math. Res. Surv. IMRS (2006), Art. ID 54517, Theorem 11.1: the corresponding
@@ -88,8 +101,9 @@ variable {q : ℝ → ℂ}
 variable (hq : MemLp q 2 (volume.restrict (Ici 0)))
 include hq
 
-/-- **The Plancherel inequality for a tail.** For a potential square-integrable on `[0, ∞)` and
-`s ≥ 0`, the tail `q(s + ·)` satisfies `∫ log |a_{>s}(∞, x)| dx ≤ (π/2) ∫_s^∞ |q|²`. -/
+/-- *The Plancherel inequality for a tail.* For a potential square-integrable on $`[0, \infty)` and
+$`s \ge 0`, the tail $`q(s + \cdot)` satisfies
+$`\int \log |a_{>s}(\infty, x)| \, dx \le (\pi/2) \int_s^\infty |q|^2`. -/
 theorem integral_log_norm_diracScatteringABoundary_comp_add_le {s : ℝ} (hs : 0 ≤ s) :
     ∫ x, Real.log ‖diracScatteringABoundary (fun u ↦ q (s + u)) x‖ ≤
       π / 2 * ∫ u in Ioi s, ‖q u‖ ^ 2 := by
@@ -101,7 +115,8 @@ theorem integral_log_norm_diracScatteringABoundary_comp_add_le {s : ℝ} (hs : 0
   rwa [htr] at h
 
 /-- For a square-integrable potential, the logarithm of the boundary defect
-`D = |a(∞, x)|² (1 - |q^*(x)|²)` satisfies `0 ≤ log D ≤ 2 log |a(∞, x)|` almost everywhere. -/
+$`D = |a(\infty, x)|^2 (1 - |q^*(x)|^2)` satisfies $`0 \le \log D \le 2 \log |a(\infty, x)|` almost
+everywhere. -/
 private theorem ae_log_norm_sq_mul_one_sub_le :
     ∀ᵐ x : ℝ, 0 ≤ Real.log (‖diracScatteringABoundary q x‖ ^ 2 *
         (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2)) ∧
@@ -118,10 +133,11 @@ private theorem ae_log_norm_sq_mul_one_sub_le :
   refine Real.log_le_log (zero_lt_one.trans_le hx) (mul_le_of_le_one_right (sq_nonneg _) ?_)
   linarith [sq_nonneg ‖diracNonlinearFourierBoundary q x‖]
 
-/-- **The boundary defect is one.** For a potential square-integrable on `[0, ∞)` and almost
-every real `x`, `|a(∞, x)|² (1 - |q^*(x)|²) = 1`. Since `b(∞, x) = q^*(x) a(∞, x)`
-(`TauCeti.ae_tendsto_nontangentialFilter_diracScatteringBLimit`), this is the identity
-`|a(∞, x)|² - |b(∞, x)|² = 1`. -/
+/-- *The boundary defect is one.* For a potential square-integrable on $`[0, \infty)` and almost
+every real $`x`, $`|a(\infty, x)|^2 (1 - |q^*(x)|^2) = 1`. Since
+$`b(\infty, x) = q^*(x) a(\infty, x)`
+({name}`TauCeti.ae_tendsto_nontangentialFilter_diracScatteringBLimit`), this is the identity
+$`|a(\infty, x)|^2 - |b(\infty, x)|^2 = 1`. -/
 theorem ae_norm_diracScatteringABoundary_sq_mul_one_sub_eq_one :
     ∀ᵐ x : ℝ, ‖diracScatteringABoundary q x‖ ^ 2 *
       (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2) = 1 := by
@@ -168,8 +184,8 @@ theorem ae_norm_diracScatteringABoundary_sq_mul_one_sub_eq_one :
   rw [hx', Real.exp_zero] at hexp
   exact hexp.symm
 
-/-- For a potential square-integrable on `[0, ∞)` and almost every real `x`,
-`-log (1 - |q^*(x)|²) = 2 log |a(∞, x)|`. -/
+/-- For a potential square-integrable on $`[0, \infty)` and almost every real $`x`,
+$`-\log (1 - |q^*(x)|^2) = 2 \log |a(\infty, x)|`. -/
 theorem ae_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_eq :
     ∀ᵐ x : ℝ, -Real.log (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2) =
       2 * Real.log ‖diracScatteringABoundary q x‖ := by
@@ -187,10 +203,10 @@ theorem ae_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_eq :
   push_cast at hlog
   linarith
 
-/-- **The cross term of the concatenation law.** For a square-integrable potential, a time
-`s ≥ 0` and `ε > 0`, almost every real `x` satisfies
-`|log |a(∞, x)| - log |a(s, x)| - log |a_{>s}(∞, x)|| ≤ ε log |a(s, x)| + ε⁻¹ log |a_{>s}(∞, x)|`,
-where `a_{>s}` is the boundary transmission of the tail `q(s + ·)`. -/
+/-- *The cross term of the concatenation law.* For a square-integrable potential, a time $`s \ge 0`
+and $`\varepsilon > 0`, almost every real $`x` satisfies
+$`|\log |a(\infty, x)| - \log |a(s, x)| - \log |a_{>s}(\infty, x)|| \le \varepsilon \log |a(s, x)| + \varepsilon^{-1} \log |a_{>s}(\infty, x)|`,
+where $`a_{>s}` is the boundary transmission of the tail $`q(s + \cdot)`. -/
 theorem ae_abs_log_norm_diracScatteringABoundary_sub_sub_le {s ε : ℝ} (hs : 0 ≤ s)
     (hε : 0 < ε) :
     ∀ᵐ x : ℝ, |Real.log ‖diracScatteringABoundary q x‖ - Real.log ‖diracScatteringA q s x‖ -
@@ -243,8 +259,8 @@ theorem ae_abs_log_norm_diracScatteringABoundary_sub_sub_le {s ε : ℝ} (hs : 0
   rw [hsplit, abs_le]
   constructor <;> linarith [hlog1w.1, hlog1w.2]
 
-/-- **The non-linear Plancherel identity.** For a potential square-integrable on `[0, ∞)`,
-`∫_ℝ log |a(∞, x)| dx = (π/2) ∫₀^∞ |q|²`. -/
+/-- *The non-linear Plancherel identity.* For a potential square-integrable on $`[0, \infty)`,
+$`\int_{\mathbb{R}} \log |a(\infty, x)| \, dx = (\pi/2) \int_0^\infty |q|^2`. -/
 theorem integral_log_norm_diracScatteringABoundary :
     ∫ x, Real.log ‖diracScatteringABoundary q x‖ = π / 2 * ∫ s in Ioi 0, ‖q s‖ ^ 2 := by
   refine le_antisymm (integral_log_norm_diracScatteringABoundary_le hq) ?_
@@ -287,8 +303,9 @@ theorem integral_log_norm_diracScatteringABoundary :
   filter_upwards [Ioc_mem_nhdsGT one_pos] with ε hε
   exact hbound ε hε.1 hε.2
 
-/-- **The non-linear Plancherel identity for the non-linear Fourier transform.** For a potential
-square-integrable on `[0, ∞)`, `∫_ℝ -log (1 - |q^*(x)|²) dx = π ∫₀^∞ |q|²`. -/
+/-- *The non-linear Plancherel identity for the non-linear Fourier transform.* For a potential
+square-integrable on $`[0, \infty)`,
+$`\int_{\mathbb{R}} -\log (1 - |q^*(x)|^2) \, dx = \pi \int_0^\infty |q|^2`. -/
 theorem integral_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq :
     ∫ x, -Real.log (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2) =
       π * ∫ s in Ioi 0, ‖q s‖ ^ 2 := by
@@ -296,9 +313,9 @@ theorem integral_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq :
     integral_const_mul, integral_log_norm_diracScatteringABoundary hq]
   ring
 
-/-- **The Poisson representation of `log |a(∞, ·)|` has no singular part.** For a potential
-square-integrable on `[0, ∞)` and `z` in the open upper half-plane,
-`log |a(∞, z)| = ∫ P(z, x) log |a(∞, x)| dx`. -/
+/-- *The Poisson representation of $`\log |a(\infty, \cdot)|` has no singular part.* For a potential
+square-integrable on $`[0, \infty)` and {lean}`z` in the open upper half-plane,
+$`\log |a(\infty, z)| = \int P(z, x) \log |a(\infty, x)| \, dx`. -/
 theorem log_norm_diracScatteringALimit_eq_integral_upperHalfPlanePoissonKernel_mul {z : ℂ}
     (hz : 0 < z.im) :
     Real.log ‖diracScatteringALimit q z‖ =
@@ -327,9 +344,10 @@ theorem log_norm_diracScatteringALimit_eq_integral_upperHalfPlanePoissonKernel_m
   filter_upwards [hae] with x hx
   rw [hx, smul_eq_mul, mul_comm]
 
-/-- **Outerness of `a(∞, ·)`.** For a potential square-integrable on `[0, ∞)`, the infinite-time
-transmission coefficient agrees on the open upper half-plane with the outer function of its
-boundary logarithmic modulus `log |a(∞, x)|`, normalized to tend to one at `i∞`. -/
+/-- *Outerness of $`a(\infty, \cdot)`.* For a potential square-integrable on $`[0, \infty)`, the
+infinite-time transmission coefficient agrees on the open upper half-plane with the outer function
+of its boundary logarithmic modulus $`\log |a(\infty, x)|`, normalized to tend to one at $`i\infty`.
+-/
 theorem eqOn_diracScatteringALimit_upperHalfPlaneOuterNormalized :
     EqOn (diracScatteringALimit q)
       (upperHalfPlaneOuterNormalized fun x ↦ Real.log ‖diracScatteringABoundary q x‖)

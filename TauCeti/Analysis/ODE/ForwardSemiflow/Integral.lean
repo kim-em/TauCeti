@@ -8,14 +8,18 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.Analysis.ODE.ForwardSemiflow.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral equation for maximal forward semiflows
 
-Proves `LocallyLipschitzOn.forwardSemiflow_eq_add_integral`: for a locally Lipschitz vector field
-`X` on `S`, every trajectory `forwardSemiflow X S · x` satisfies the Volterra integral equation
-`forwardSemiflow X S t x = x + ∫ s in (0 : ℝ)..t, X (forwardSemiflow X S s x)` at every `t` in its
-maximal forward interval `forwardSemiflowInterval X S x`.
+Proves {forward}`LocallyLipschitzOn.forwardSemiflow_eq_add_integral`: for a locally Lipschitz vector
+field $`X` on $`S`, every trajectory $`\operatorname{forwardSemiflow}(X, S) \cdot x` satisfies the
+Volterra integral equation
+$`\operatorname{forwardSemiflow}(X, S, t, x) = x + \int_0^t X(\operatorname{forwardSemiflow}(X, S, s, x))\, ds`
+at every $`t` in its maximal forward interval $`\operatorname{forwardSemiflowInterval}(X, S, x)`.
 -/
 
 public section
@@ -28,8 +32,9 @@ open TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- For a locally Lipschitz vector field `X` on `S` in a Banach space, `forwardSemiflow X S · x`
-satisfies the integral equation at every time `t` in its maximal forward interval. -/
+/-- For a locally Lipschitz vector field {lean}`X` on {lean}`S` in a Banach space,
+$`\operatorname{forwardSemiflow}(X, S) \cdot x` satisfies the integral equation at every time
+{lean}`t` in its maximal forward interval. -/
 theorem forwardSemiflow_eq_add_integral {S : Set E} {X : E → E} (hX : LocallyLipschitzOn S X)
     {x : E} {t : ℝ} (ht : t ∈ forwardSemiflowInterval X S x) :
     forwardSemiflow X S t x = x + ∫ s in (0 : ℝ)..t, X (forwardSemiflow X S s x) := by

@@ -12,19 +12,25 @@ import TauCeti.Analysis.Calculus.ContDiff.FDeriv.Within
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.ODE.DysonSeries
 import TauCeti.Analysis.ODE.Gronwall.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of inward forward semiflows
 
-Proves joint `C^m` smoothness up to `t = 0` and `∂C` (`Convex.contDiffOn_forwardSemiflow`, proved
-at `m = 1` via `dysonSeriesLeft` and integral Grönwall, upgraded by induction on
-`E × (E →L[ℝ] E)`), local `C^m` inward semiflows, and `C^m` smoothness of time-reparametrized and
-fixed-time inward semiflow maps. Quadratic inward deformations appear in `Deformation/Smooth.lean`.
+Proves joint $`C^m` smoothness up to $`t = 0` and $`\partial C`
+({forward}`Convex.contDiffOn_forwardSemiflow`, proved at $`m = 1` via
+{name}`TauCeti.dysonSeriesLeft` and integral Grönwall, upgraded by induction on the product of $`E`
+with the space of continuous $`\mathbb{R}`-linear maps from $`E` to $`E`), local $`C^m` inward
+semiflows, and $`C^m` smoothness of time-reparametrized and fixed-time inward semiflow maps.
+Quadratic inward deformations appear in
+{module -checked}`TauCeti.Analysis.ODE.InwardSemiflow.Deformation.Smooth`.
 
 ## References
 
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press, 1969, Chapter X.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012, Chapter 9,
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press, 1969, Chapter X.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012, Chapter 9,
   Theorems 9.12 and 9.25–9.26.
 -/
 
@@ -35,15 +41,16 @@ open scoped ContDiff NNReal Topology
 
 namespace TauCeti
 
-/-! ### Variational derivative and inductive `C^m` smoothness -/
+/-! ### Variational derivative and inductive $`C^m` smoothness -/
 
 section VariationalHelpers
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- Spatial Taylor remainder estimate for the variational propagator `dysonSeriesLeft`: on `[0, τ]`,
-`Φ t₀ y - Φ t₀ y₀ - A y₀ t₀ (y - y₀)` is bounded by `ε / 2 * ‖y - y₀‖` for `y ∈ ball x₀ r ∩ C`
-sufficiently close to `y₀`. -/
+/-- Spatial Taylor remainder estimate for the variational propagator {name}`dysonSeriesLeft`: on
+$`[0, \tau]`, $`\Phi t_0 y - \Phi t_0 y_0 - A y_0 t_0 (y - y_0)` is bounded by
+$`\varepsilon / 2 \cdot \|y - y_0\|` for $`y \in \operatorname{ball}(x_0, r) \cap C` sufficiently
+close to {lean}`y₀`. -/
 private theorem exists_pos_norm_sub_sub_dysonSeriesLeft_le {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) (hU_uniq : UniqueDiffOn ℝ (U ∩ C)) {X : E → E} (hX : ContDiffOn ℝ 1 X (U ∩ C))
     {x₀ y₀ : E} {r τ : ℝ} {KΦ : ℝ≥0} (hτ : 0 < τ) (hy₀ : y₀ ∈ ball x₀ r ∩ C)
@@ -140,9 +147,11 @@ private theorem exists_pos_norm_sub_sub_dysonSeriesLeft_le {C U : Set E} (hC : C
     _ = ε / 4 * ‖y - y₀‖ := by have := hτ.ne'; have := hK'.ne'; simp only [R₀, η]; field_simp
     _ ≤ ε / 2 * ‖y - y₀‖ := by nlinarith [norm_nonneg (y - y₀)]
 
-/-- Time-increment remainder estimate on `Icc 0 τ ×ˢ (ball x₀ r ∩ C)`: for `p` close enough to
-`p₀` so `X ∘ uncurry Φ` stays within `ε / 2` of `X (Φ p₀.1 p₀.2)`, the difference
-`Φ p.1 p.2 - Φ p₀.1 p.2 - (p.1 - p₀.1) • X (Φ p₀.1 p₀.2)` has norm at most `ε / 2 * ‖p - p₀‖`. -/
+/-- Time-increment remainder estimate on {lean}`Icc 0 τ ×ˢ (ball x₀ r ∩ C)`: for {lean}`p` close
+enough to {lean}`p₀` so {forward_lean}`X ∘ uncurry Φ` stays within $`\varepsilon / 2` of
+{lean}`X (forwardSemiflow X (U ∩ C) p₀.1 p₀.2)`, the difference
+{lean}`forwardSemiflow X (U ∩ C) p.1 p.2 - forwardSemiflow X (U ∩ C) p₀.1 p.2 - (p.1 - p₀.1) • X (forwardSemiflow X (U ∩ C) p₀.1 p₀.2)`
+has norm at most $`\varepsilon / 2 \cdot \|p - p_0\|`. -/
 private theorem norm_forwardSemiflow_time_increment_le {C U : Set E} {X : E → E}
     (hX : ContDiffOn ℝ 1 X (U ∩ C)) {x₀ : E} {r τ ε δ₁ : ℝ} (hε : 0 < ε)
     (hmemU : ∀ y ∈ ball x₀ r ∩ C, ∀ t ∈ Icc 0 τ, forwardSemiflow X (U ∩ C) t y ∈ U ∩ C)
@@ -190,8 +199,8 @@ private theorem norm_forwardSemiflow_time_increment_le {C U : Set E} {X : E → 
   simpa only [Function.uncurry_def, dist_eq_norm] using
     hcloseX (q := (s, p.2)) ⟨uIcc_subset_Icc hp₀.1 hpS.1 (uIoc_subset_uIcc hs), hpS.2⟩ hs_dist
 
-/-- Joint Fréchet derivative of `uncurry (forwardSemiflow X (U ∩ C))` on
-`Icc 0 τ ×ˢ (ball x₀ r ∩ C)`, valid up to `t = 0` and `∂C`. -/
+/-- Joint Fréchet derivative of {lean}`uncurry (forwardSemiflow X (U ∩ C))` on
+{lean}`Icc 0 τ ×ˢ (ball x₀ r ∩ C)`, valid up to $`t = 0` and $`\partial C`. -/
 private theorem hasFDerivWithinAt_local_forwardSemiflow {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) (hU_uniq : UniqueDiffOn ℝ (U ∩ C)) {X : E → E} (hX : ContDiffOn ℝ 1 X (U ∩ C))
     {x₀ : E} {r τ : ℝ} {K : ℝ≥0} (hτ : 0 < τ)
@@ -245,8 +254,8 @@ private theorem hasFDerivWithinAt_local_forwardSemiflow {C U : Set E} (hC : Conv
     _ ≤ ε / 2 * ‖p - p₀‖ + ε / 2 * ‖p - p₀‖ := by gcongr; exact norm_snd_le (p - p₀)
     _ = ε * ‖p - p₀‖ := by ring
 
-/-- Joint continuity of the variational propagator `dysonSeriesLeft` along `forwardSemiflow` on
-`Icc 0 τ ×ˢ (ball x₀ r ∩ C)`. -/
+/-- Joint continuity of the variational propagator {name}`dysonSeriesLeft` along
+{name}`forwardSemiflow` on {lean}`Icc 0 τ ×ˢ (ball x₀ r ∩ C)`. -/
 private theorem continuousOn_dysonSeriesLeft_forwardSemiflow {C U : Set E}
     (hU_uniq : UniqueDiffOn ℝ (U ∩ C)) {X : E → E} (hX : ContDiffOn ℝ 1 X (U ∩ C)) {x₀ : E}
     {r τ : ℝ} (hτ : 0 < τ)
@@ -272,8 +281,9 @@ private theorem continuousOn_dysonSeriesLeft_forwardSemiflow {C U : Set E}
     (((continuous_snd.comp continuous_subtypeVal).subtype_mk fun p ↦ p.property.2).prodMk
       (continuous_fst.comp continuous_subtypeVal))
 
-/-- Identification of the variational semiflow on `E × (E →L[ℝ] E)` starting at `(y, 1)` with the
-pair `(forwardSemiflow X (U ∩ C) · y, dysonSeriesLeft ·)`. -/
+/-- Identification of the variational semiflow on {lean}`E × (E →L[ℝ] E)` starting at $`(y, 1)` with
+the pair of {lean}`forwardSemiflow X (U ∩ C) t y` and the {name}`dysonSeriesLeft` propagator of the
+linearization of {lean}`X` along it, at time {lean}`t`. -/
 private theorem eq_forwardSemiflow_variational {C U : Set E} (hC : Convex ℝ C) (hU : IsOpen U)
     (hU_uniq : UniqueDiffOn ℝ (U ∩ C)) {X : E → E} (hX : ContDiffOn ℝ 2 X (U ∩ C))
     {y : E} {τ₁ b : ℝ} (hτ₁ : 0 < τ₁) (hb : 0 < b) (hb_le : b ≤ τ₁)
@@ -316,8 +326,8 @@ private theorem eq_forwardSemiflow_variational {C U : Set E} (hC : Convex ℝ C)
 
 end VariationalHelpers
 
-/-- Shared `C^1` local semiflow data extraction for both cases of
-`exists_local_forwardSemiflow_contDiffOn_nat`. -/
+/-- Shared $`C^1` local semiflow data extraction for both cases of
+{forward}`TauCeti.exists_local_forwardSemiflow_contDiffOn_nat`. -/
 private theorem exists_local_forwardSemiflow_C1_data {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] {C U : Set E} (hC : Convex ℝ C) (hU : IsOpen U)
     {X : E → E} (hX1 : ContDiffOn ℝ 1 X (U ∩ C)) {x₀ : E} (hx₀ : x₀ ∈ U ∩ C)
@@ -340,8 +350,8 @@ private theorem exists_local_forwardSemiflow_C1_data {E : Type*} [NormedAddCommG
   exact ⟨r, hr, τ, hτ, K, hU_uniq, h2rU, hsub,
     fun y hy t ht ↦ inter_subset_inter_left C h2rU (hmem y hy t ht), hint, hLipΦ, hcontΦ⟩
 
-/-- Inductive short-time `C^{k+1}` regularity of `uncurry (forwardSemiflow X (U ∩ C))` on a uniform
-neighborhood `Icc 0 τ ×ˢ (ball x₀ r ∩ C)`. -/
+/-- Inductive short-time $`C^{k+1}` regularity of {lean}`uncurry (forwardSemiflow X (U ∩ C))` on a
+uniform neighborhood $`[0, \tau] \times (\operatorname{ball}(x_0, r) \cap C)`. -/
 private theorem exists_local_forwardSemiflow_contDiffOn_nat.{u} (k : ℕ) :
     ∀ {E : Type u} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {C U : Set E}
       (hC : Convex ℝ C) (hU : IsOpen U) {X : E → E} (hX : ContDiffOn ℝ (k + 1 : ℕ) X (U ∩ C))
@@ -437,10 +447,11 @@ open TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Joint `C^m` smoothness of the maximal forward semiflow.** For `1 ≤ m` (`m : ℕ∞`, including
-`m = ∞`), if `X` is `C^m` on `U ∩ C` and strictly inward to the convex set `C` at every point of
-`U ∩ C`, then `uncurry (forwardSemiflow X (U ∩ C))` is `C^m` on the entire maximal domain
-`forwardSemiflowDomain X (U ∩ C)` — including at `t = 0` and along `∂C`. -/
+/-- *Joint $`C^m` smoothness of the maximal forward semiflow.* For $`1 \le m` ({lean}`m : ℕ∞`,
+including $`m = \infty`), if {lean}`X` is $`C^m` on $`U \cap C` and strictly inward to the convex
+set {lean}`C` at every point of $`U \cap C`, then {lean}`uncurry (forwardSemiflow X (U ∩ C))` is
+$`C^m` on the entire maximal domain {lean}`forwardSemiflowDomain X (U ∩ C)` — including at $`t = 0`
+and along $`\partial C`. -/
 theorem Convex.contDiffOn_forwardSemiflow {C U : Set E} (hC : Convex ℝ C) (hU : IsOpen U) {m : ℕ∞}
     (hm : 1 ≤ m) {X : E → E} (hX : ContDiffOn ℝ m X (U ∩ C))
     (hX_in : ∀ x ∈ U ∩ C, X x ∈ strictInwardCone C x) :
@@ -475,12 +486,14 @@ section ConvexDeformation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Local `C^m` forward semiflow of a vector field strictly inward at a point.** If `C` is a
-convex subset of a Banach space `E`, `U` is open, `X` is `C^m` on `U ∩ C` (`1 ≤ m`, including
-`m = ∞`), and `X x₀ ∈ strictInwardCone C x₀` at `x₀ ∈ U ∩ C`, then on a neighborhood
-`Icc 0 τ ×ˢ (ball x₀ r ∩ C)` the canonical semiflow `TauCeti.forwardSemiflow X (U ∩ C)` is defined
-through `[0, 2 * τ)`, jointly `C^m`, maps into `U ∩ C` (and into `interior C` for `t > 0`),
-solves `γ' = X ∘ γ`, and satisfies the semiflow cocycle law for all `t, s ≥ 0` with `t + s ≤ τ`. -/
+/-- *Local $`C^m` forward semiflow of a vector field strictly inward at a point.* If {lean}`C` is a
+convex subset of a Banach space {lean}`E`, {lean}`U` is open, {lean}`X` is $`C^m` on $`U \cap C`
+($`1 \le m`, including $`m = \infty`), and $`X(x_0) \in \operatorname{strictInwardCone}(C, x_0)` at
+$`x_0 \in U \cap C`, then on a neighborhood $`[0, \tau] \times (\operatorname{ball}(x_0, r) \cap C)`
+the canonical semiflow {lean}`TauCeti.forwardSemiflow X (U ∩ C)` is defined through
+$`[0, 2 \cdot \tau)`, jointly $`C^m`, maps into $`U \cap C` (and into {lean}`interior C` for
+$`t > 0`), solves $`\gamma' = X \circ \gamma`, and satisfies the semiflow cocycle law for all
+$`t, s \ge 0` with $`t + s \le \tau`. -/
 theorem Convex.exists_local_forwardSemiflow_contDiffOn {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) {m : ℕ∞} (hm : 1 ≤ m) {X : E → E} (hX : ContDiffOn ℝ m X (U ∩ C)) {x₀ : E}
     (hx₀ : x₀ ∈ U ∩ C) (hX_in : X x₀ ∈ TauCeti.strictInwardCone C x₀) :
@@ -546,11 +559,13 @@ theorem Convex.exists_local_forwardSemiflow_contDiffOn {C U : Set E} (hC : Conve
   exact hX_lip_U.forwardSemiflow_add hsJ
     ((hX_lip_U.add_mem_forwardSemiflowInterval_iff hsJ ht).mp htsJ)
 
-/-- **Joint `C^m` smoothness of an inward semiflow under a smooth time change.** Given a `C^m`
-(`1 ≤ m`, including `m = ∞`) vector field `X` on `U ∩ C` (`U` open, `C` convex) that is strictly
-inward to `C` on `U ∩ C`, and a `C^m` time change `σ : ℝ → ℝ` on `J : Set ℝ` taking values in
-`forwardSemiflowInterval X (U ∩ C) x` for every `x ∈ U ∩ C`, the reparametrized semiflow
-`(t, x) ↦ forwardSemiflow X (U ∩ C) (σ t) x` is `C^m` on `J ×ˢ (U ∩ C)`. -/
+/-- *Joint $`C^m` smoothness of an inward semiflow under a smooth time change.* Given a $`C^m`
+($`1 \le m`, including $`m = \infty`) vector field {lean}`X` on $`U \cap C` ({lean}`U` open,
+{lean}`C` convex) that is strictly inward to {lean}`C` on $`U \cap C`, and a $`C^m` time change
+$`\sigma : \mathbb{R} \to \mathbb{R}` on {lean}`J : Set ℝ` taking values in
+$`\operatorname{forwardSemiflowInterval}(X, U \cap C, x)` for every $`x \in U \cap C`, the
+reparametrized semiflow {lean}`fun (t, x) ↦ TauCeti.forwardSemiflow X (U ∩ C) (σ t) x` is $`C^m` on
+{lean}`J ×ˢ (U ∩ C)`. -/
 theorem Convex.contDiffOn_forwardSemiflow_comp {C U : Set E} (hC : Convex ℝ C) (hU : IsOpen U)
     {m : ℕ∞} (hm : 1 ≤ m) {X : E → E} (hX : ContDiffOn ℝ m X (U ∩ C))
     (hX_in : ∀ x ∈ U ∩ C, X x ∈ TauCeti.strictInwardCone C x)
@@ -564,10 +579,11 @@ theorem Convex.contDiffOn_forwardSemiflow_comp {C U : Set E} (hC : Convex ℝ C)
   exact hCD.comp (hσ_fst.prodMk contDiffOn_snd)
     fun p hp ↦ TauCeti.mem_forwardSemiflowDomain_iff.mpr (hσ_mem p.1 hp.1 p.2 hp.2)
 
-/-- **Smoothness of the time-`T` inward semiflow map.** Given a `C^m` (`1 ≤ m`, including
-`m = ∞`) vector field `X` on `U ∩ C` (`U` open, `C` convex) that is strictly inward to `C` on
-`U ∩ C`, if `T` lies in `forwardSemiflowInterval X (U ∩ C) x` for every `x ∈ U ∩ C`, then
-`forwardSemiflow X (U ∩ C) T` is `C^m` on `U ∩ C`. -/
+/-- *Smoothness of the time-{lean}`T` inward semiflow map.* Given a $`C^m` ($`1 \le m`, including
+$`m = \infty`) vector field {lean}`X` on $`U \cap C` ({lean}`U` open, {lean}`C` convex) that is
+strictly inward to {lean}`C` on $`U \cap C`, if {lean}`T` lies in
+$`\operatorname{forwardSemiflowInterval}(X, U \cap C, x)` for every $`x \in U \cap C`, then
+$`\operatorname{forwardSemiflow}(X, U \cap C, T)` is $`C^m` on $`U \cap C`. -/
 theorem Convex.contDiffOn_forwardSemiflow_of_forall_mem_forwardSemiflowInterval
     {C U : Set E} (hC : Convex ℝ C) (hU : IsOpen U)
     {m : ℕ∞} (hm : 1 ≤ m) {X : E → E} (hX : ContDiffOn ℝ m X (U ∩ C))

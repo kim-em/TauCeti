@@ -11,22 +11,25 @@ public import TauCeti.Analysis.ODE.Complex.Wronskian
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Complex.BranchLogRoot
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarzian differential equation
 
-For a holomorphic function `w` without critical points on an open set `U`, the
-**Schwarzian equation** of `w` is the second-order linear equation
-`y'' + (1 / 2) * S(w) * y = 0` on `U`, where `S(w)` is the Schwarzian derivative
-`TauCeti.schwarzian w`. The two directions of the classical correspondence between this equation
-and `w` are:
+For a holomorphic function $`w` without critical points on an open set $`U`, the *Schwarzian
+equation* of $`w` is the second-order linear equation $`y'' + (1 / 2) \cdot S(w) \cdot y = 0` on
+$`U`, where $`S(w)` is the Schwarzian derivative {forward_lean}`TauCeti.schwarzian w`. The two
+directions of the classical correspondence between this equation and $`w` are:
 
-* if `s` is a holomorphic square root of `w'` on `U`, then `v₁ = w / s` and `v₂ = 1 / s` solve the
-  Schwarzian equation of `w` and `w = v₁ / v₂`; on a simply connected `U` such an `s` exists, and
-  `exists_isSolution_ofSchwarzian` gives solutions with quotient `w` and Wronskian
-  `v₁ v₂' - v₁' v₂ = -1`;
-* conversely, if `y₁, y₂` solve an equation `y'' + Q y = 0` and their Wronskian does not vanish,
-  then `S(y₁ / y₂) = 2 Q` wherever `y₂ ≠ 0`.
+* if $`s` is a holomorphic square root of $`w'` on $`U`, then $`v_1 = w / s` and $`v_2 = 1 / s`
+  solve the Schwarzian equation of $`w` and $`w = v_1 / v_2`; on a simply connected $`U` such an
+  $`s` exists, and
+  {forward (full := TauCeti.LinearEquation.exists_isSolution_ofSchwarzian)}`exists_isSolution_ofSchwarzian`
+  gives solutions with quotient $`w` and Wronskian $`v_1 v_2' - v_1' v_2 = -1`;
+* conversely, if $`y_1, y_2` solve an equation $`y'' + Q y = 0` and their Wronskian does not vanish,
+  then $`S(y_1 / y_2) = 2 Q` wherever $`y_2 \ne 0`.
 
 Since a branch change of the inverse of a holomorphic covering is a Möbius map, and the Schwarzian
 is Möbius invariant, these turn an explicit formula for the Schwarzian of such an inverse into a
@@ -34,22 +37,24 @@ linear differential equation whose solution quotients recover the inverse.
 
 ## Main definitions
 
-* `TauCeti.LinearEquation.ofSchwarzian`: the equation `y'' + (1 / 2) * S(w) * y = 0`.
+* {forward}`TauCeti.LinearEquation.ofSchwarzian`: the equation
+  $`y'' + (1 / 2) \cdot S(w) \cdot y = 0`.
 
 ## Main results
 
-* `TauCeti.LinearEquation.IsSolution.schwarzian_div`: the Schwarzian of `y₁ / y₂` is `2 Q` at each
-  point where the Wronskian of the solutions `y₁, y₂` of `y'' + Q y = 0` is nonzero and `y₂ ≠ 0`.
-* `TauCeti.LinearEquation.isSolution_ofSchwarzian_inv` and
-  `TauCeti.LinearEquation.isSolution_ofSchwarzian_div`: `1 / s` and `w / s` solve the Schwarzian
-  equation of `w` when `s ^ 2 = w'`.
-* `TauCeti.LinearEquation.exists_isSolution_ofSchwarzian`: on a simply connected domain, `w` is the
-  quotient of two solutions of its Schwarzian equation with Wronskian `-1`.
+* {forward}`TauCeti.LinearEquation.IsSolution.schwarzian_div`: the Schwarzian of $`y_1 / y_2` is
+  $`2 Q` at each point where the Wronskian of the solutions $`y_1, y_2` of $`y'' + Q y = 0` is
+  nonzero and $`y_2 \ne 0`.
+* {forward}`TauCeti.LinearEquation.isSolution_ofSchwarzian_inv` and
+  {forward}`TauCeti.LinearEquation.isSolution_ofSchwarzian_div`: $`1 / s` and $`w / s` solve the
+  Schwarzian equation of $`w` when $`s^2 = w'`.
+* {forward}`TauCeti.LinearEquation.exists_isSolution_ofSchwarzian`: on a simply connected domain,
+  $`w` is the quotient of two solutions of its Schwarzian equation with Wronskian $`-1`.
 
 ## References
 
-* O. Lehto, *Univalent Functions and Teichmüller Spaces*, Chapter II, Section 1.
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* O. Lehto, _Univalent Functions and Teichmüller Spaces_, Chapter II, Section 1.
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), equation (5.1.11).
 -/
 
@@ -63,15 +68,16 @@ namespace LinearEquation
 
 variable {U : Opens ℂ}
 
-/-! ### Quotients of solutions of `y'' + Q y = 0` -/
+/-! ### Quotients of solutions of $`y'' + Q y = 0` -/
 
 section Quotient
 
 variable {E : LinearEquation U 2} {y₁ y₂ : ℂ → ℂ} {z : ℂ}
 
-/-- **The Schwarzian of a quotient of solutions.** Let `y₁, y₂` solve a second-order equation
-`y'' + Q y = 0` without first-derivative term. If their Wronskian `y₁ y₂' - y₁' y₂` is nonzero at
-`z` and `y₂ z ≠ 0`, then the Schwarzian derivative of `y₁ / y₂` at `z` is `2 Q(z)`. -/
+/-- *The Schwarzian of a quotient of solutions.* Let $`y_1, y_2` solve a second-order equation
+$`y'' + Q y = 0` without first-derivative term. If their Wronskian $`y_1 y_2' - y_1' y_2` is nonzero
+at {lean}`z` and {lean}`y₂ z ≠ 0`, then the Schwarzian derivative of $`y_1 / y_2` at {lean}`z` is
+$`2 Q(z)`. -/
 theorem IsSolution.schwarzian_div (hy₁ : E.IsSolution y₁) (hy₂ : E.IsSolution y₂)
     (hE : E.coeff 1 = 0) (hz : z ∈ U) (hW : y₁ z * deriv y₂ z - deriv y₁ z * y₂ z ≠ 0)
     (h₂ : y₂ z ≠ 0) :
@@ -127,15 +133,16 @@ section Schwarzian
 
 variable {w s y y₁ y₂ : ℂ → ℂ} {z : ℂ}
 
-/-- The **Schwarzian equation** `y'' + (1 / 2) * S(w) * y = 0` of a function `w` holomorphic and
-without critical points on `U`, where `S(w)` is the Schwarzian derivative `TauCeti.schwarzian w`. -/
+/-- The *Schwarzian equation* $`y'' + (1 / 2) \cdot S(w) \cdot y = 0` of a function {lean}`w`
+holomorphic and without critical points on {lean}`U`, where $`S(w)` is the Schwarzian derivative
+{lean}`TauCeti.schwarzian w`. -/
 def ofSchwarzian (w : ℂ → ℂ) (hw : AnalyticOnNhd ℂ w U) (hw' : ∀ z ∈ U, deriv w z ≠ 0) :
     LinearEquation U 2 where
   order_pos := two_pos
   coeff := ![HolomorphicFunctions.of U (fun z ↦ schwarzian w z / 2)
     ((hw.schwarzian hw').differentiableOn.div_const 2), 0]
 
-/-- A square root of `w'` does not vanish where `w'` does not. -/
+/-- A square root of $`w'` does not vanish where $`w'` does not. -/
 private theorem ne_zero_of_sq_eq_deriv (hw' : ∀ z ∈ U, deriv w z ≠ 0)
     (hsw : EqOn (fun z ↦ s z ^ 2) (deriv w) U) (hz : z ∈ U) : s z ≠ 0 :=
   fun h ↦ hw' z hz (by simp [← hsw hz, h])
@@ -162,15 +169,15 @@ variable {hw : AnalyticOnNhd ℂ w U} {hw' : ∀ z ∈ U, deriv w z ≠ 0}
 @[simp]
 theorem ofSchwarzian_coeff_one : (ofSchwarzian w hw hw').coeff 1 = 0 := (rfl)
 
-/-- The zeroth-order coefficient of the Schwarzian equation of `w` is `S(w) / 2` on the
+/-- The zeroth-order coefficient of the Schwarzian equation of {lean}`w` is $`S(w) / 2` on the
 domain. -/
 @[simp]
 theorem extend_ofSchwarzian_coeff_zero (hz : z ∈ U) :
     HolomorphicFunctions.extend ((ofSchwarzian w hw hw').coeff 0) z = schwarzian w z / 2 :=
   HolomorphicFunctions.extend_of _ hz
 
-/-- Solutions of the Schwarzian equation of `w` are the functions analytic on the domain that
-satisfy `y'' + (1 / 2) * S(w) * y = 0` there. -/
+/-- Solutions of the Schwarzian equation of {lean}`w` are the functions analytic on the domain that
+satisfy $`y'' + (1 / 2) \cdot S(w) \cdot y = 0` there. -/
 theorem isSolution_ofSchwarzian_iff :
     (ofSchwarzian w hw hw').IsSolution y ↔
       AnalyticOnNhd ℂ y U ∧ ∀ z ∈ U, deriv (deriv y) z + schwarzian w z / 2 * y z = 0 := by
@@ -179,8 +186,9 @@ theorem isSolution_ofSchwarzian_iff :
   simp only [extend_ofSchwarzian_coeff_zero hz, ofSchwarzian_coeff_one,
     HolomorphicFunctions.extend_zero, Pi.zero_apply, zero_mul, add_zero]
 
-/-- The quotient of two solutions of the Schwarzian equation of `w` with nonvanishing Wronskian
-has the same Schwarzian derivative as `w`, wherever its denominator does not vanish. -/
+/-- The quotient of two solutions of the Schwarzian equation of {lean}`w` with nonvanishing
+Wronskian has the same Schwarzian derivative as {lean}`w`, wherever its denominator does not vanish.
+-/
 theorem IsSolution.schwarzian_div_ofSchwarzian (hy₁ : (ofSchwarzian w hw hw').IsSolution y₁)
     (hy₂ : (ofSchwarzian w hw hw').IsSolution y₂) (hz : z ∈ U)
     (hW : y₁ z * deriv y₂ z - deriv y₁ z * y₂ z ≠ 0) (h₂ : y₂ z ≠ 0) :
@@ -188,8 +196,9 @@ theorem IsSolution.schwarzian_div_ofSchwarzian (hy₁ : (ofSchwarzian w hw hw').
   rw [hy₁.schwarzian_div hy₂ ofSchwarzian_coeff_one hz hW h₂, extend_ofSchwarzian_coeff_zero hz]
   ring
 
-/-- **The reciprocal square root of `w'` solves the Schwarzian equation.** If `s` is holomorphic
-on `U` with `s ^ 2 = w'` there, then `1 / s` solves `y'' + (1 / 2) * S(w) * y = 0` on `U`. -/
+/-- *The reciprocal square root of $`w'` solves the Schwarzian equation.* If {lean}`s` is
+holomorphic on {lean}`U` with $`s^2 = w'` there, then $`1 / s` solves
+$`y'' + (1 / 2) \cdot S(w) \cdot y = 0` on {lean}`U`. -/
 theorem isSolution_ofSchwarzian_inv (hs : AnalyticOnNhd ℂ s U)
     (hsw : EqOn (fun z ↦ s z ^ 2) (deriv w) U) :
     (ofSchwarzian w hw hw').IsSolution fun z ↦ (s z)⁻¹ := by
@@ -212,9 +221,9 @@ theorem isSolution_ofSchwarzian_inv (hs : AnalyticOnNhd ℂ s U)
   field_simp
   ring
 
-/-- **The quotient of `w` by a square root of `w'` solves the Schwarzian equation.** If `s` is
-holomorphic on `U` with `s ^ 2 = w'` there, then `w / s` solves
-`y'' + (1 / 2) * S(w) * y = 0` on `U`. -/
+/-- *The quotient of {lean}`w` by a square root of $`w'` solves the Schwarzian equation.* If
+{lean}`s` is holomorphic on {lean}`U` with $`s^2 = w'` there, then $`w / s` solves
+$`y'' + (1 / 2) \cdot S(w) \cdot y = 0` on {lean}`U`. -/
 theorem isSolution_ofSchwarzian_div (hs : AnalyticOnNhd ℂ s U)
     (hsw : EqOn (fun z ↦ s z ^ 2) (deriv w) U) :
     (ofSchwarzian w hw hw').IsSolution fun z ↦ w z / s z := by
@@ -239,12 +248,13 @@ theorem isSolution_ofSchwarzian_div (hs : AnalyticOnNhd ℂ s U)
   field_simp
   ring
 
-/-- **A locally univalent function is a quotient of solutions of its Schwarzian equation.**
-On a simply connected domain `U`, if `w` is holomorphic with `w' ≠ 0`, then there are solutions
-`v₁, v₂` of `y'' + (1 / 2) * S(w) * y = 0` on `U` with `v₂ ≠ 0`, `w = v₁ / v₂` and Wronskian
-`v₁ v₂' - v₁' v₂ = -1` on `U`; namely `v₁ = w / s` and `v₂ = 1 / s` for a holomorphic square root
-`s` of `w'`. In particular `v₁` and `v₂` are linearly independent solutions
-(`TauCeti.LinearEquation.IsSolution.linearIndependent_of_wronskian_ne_zero`). -/
+/-- *A locally univalent function is a quotient of solutions of its Schwarzian equation.* On a
+simply connected domain {lean}`U`, if {lean}`w` is holomorphic with $`w' \ne 0`, then there are
+solutions $`v_1, v_2` of $`y'' + (1 / 2) \cdot S(w) \cdot y = 0` on {lean}`U` with $`v_2 \ne 0`,
+$`w = v_1 / v_2` and Wronskian $`v_1 v_2' - v_1' v_2 = -1` on {lean}`U`; namely $`v_1 = w / s` and
+$`v_2 = 1 / s` for a holomorphic square root $`s` of $`w'`. In particular $`v_1` and $`v_2` are
+linearly independent solutions
+({name}`TauCeti.LinearEquation.IsSolution.linearIndependent_of_wronskian_ne_zero`). -/
 theorem exists_isSolution_ofSchwarzian (hU : IsSimplyConnected (U : Set ℂ)) :
     ∃ v₁ v₂ : ℂ → ℂ, (ofSchwarzian w hw hw').IsSolution v₁ ∧
       (ofSchwarzian w hw hw').IsSolution v₂ ∧

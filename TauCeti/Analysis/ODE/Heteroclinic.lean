@@ -15,31 +15,34 @@ import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.Analysis.Calculus.Deriv.Growth
 import TauCeti.Analysis.ODE.ExistUnique
 import TauCeti.Analysis.ODE.GlobalSolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit joining two consecutive equilibria of a scalar equation
 
-Let `V : ℝ → ℝ` be a vector field on the line, `a < b` two zeros of `V`, and suppose `V > 0` on
-`(a, b)`. Then the autonomous equation `x' = V x` has a solution joining the equilibrium `a` to the
-equilibrium `b`, and only one up to translation of time:
+Let $`V : \mathbb{R} \to \mathbb{R}` be a vector field on the line, $`a < b` two zeros of $`V`, and
+suppose $`V > 0` on $`(a, b)`. Then the autonomous equation $`x' = V(x)` has a solution joining the
+equilibrium $`a` to the equilibrium $`b`, and only one up to translation of time:
 
-* if `V` is Lipschitz on `[a, b]`, there is a solution defined on all of `ℝ`, strictly increasing,
-  with values in `(a, b)`, which tends to `a` at `-∞` and to `b` at `+∞`
-  (`TauCeti.exists_isIntegralCurve_tendsto_of_pos`);
-* if `V` is locally Lipschitz on `(a, b)`, every solution tending to `a` at `-∞` and to `b` at
-  `+∞` is a time translate of any solution with values in `(a, b)`
-  (`TauCeti.exists_eq_comp_add_of_isIntegralCurve_of_tendsto`).
+* if $`V` is Lipschitz on $`[a, b]`, there is a solution defined on all of $`\mathbb{R}`, strictly
+  increasing, with values in $`(a, b)`, which tends to $`a` at $`-\infty` and to $`b` at $`+\infty`
+  ({forward}`TauCeti.exists_isIntegralCurve_tendsto_of_pos`);
+* if $`V` is locally Lipschitz on $`(a, b)`, every solution tending to $`a` at $`-\infty` and to
+  $`b` at $`+\infty` is a time translate of any solution with values in $`(a, b)`
+  ({forward}`TauCeti.exists_eq_comp_add_of_isIntegralCurve_of_tendsto`).
 
-The solution is the global solution through the midpoint of the field `V` composed with the
-projection onto `[a, b]`, which is globally Lipschitz and agrees with `V` on `[a, b]`. It cannot
-reach `a` or `b`, where it would be constant, so it stays in `(a, b)` and is strictly increasing.
-Its limits at `±∞` are zeros of `V` in `[a, b]`, hence `a` and `b`. For uniqueness, any solution
-from `a` to `b` takes the value of the given solution at time `0`, by the intermediate value
-theorem, and two solutions which agree once agree everywhere when the field is locally Lipschitz
-along one of them.
+The solution is the global solution through the midpoint of the field $`V` composed with the
+projection onto $`[a, b]`, which is globally Lipschitz and agrees with $`V` on $`[a, b]`. It cannot
+reach $`a` or $`b`, where it would be constant, so it stays in $`(a, b)` and is strictly increasing.
+Its limits at $`\pm\infty` are zeros of $`V` in $`[a, b]`, hence $`a` and $`b`. For uniqueness, any
+solution from $`a` to $`b` takes the value of the given solution at time $`0`, by the intermediate
+value theorem, and two solutions which agree once agree everywhere when the field is locally
+Lipschitz along one of them.
 
-In Morse theory, applied to `V = -h'` for a function `h` of one variable, this says that two
-consecutive critical points of `h` are joined by exactly one unparametrized negative gradient
+In Morse theory, applied to $`V = -h'` for a function $`h` of one variable, this says that two
+consecutive critical points of $`h` are joined by exactly one unparametrized negative gradient
 trajectory.
 -/
 
@@ -52,9 +55,10 @@ namespace TauCeti
 
 variable {V : ℝ → ℝ} {a b : ℝ}
 
-/-- A monotone solution of `x' = W x`, for a continuous field `W`, with values in `(a, b)`, tends to
-`a` at `-∞` and to `b` at `+∞` when `a` and `b` are the only zeros of `W` in `[a, b]`: its limits
-exist by monotonicity and are zeros of `W`. -/
+/-- A monotone solution of $`x' = W(x)`, for a continuous field {lean}`W`, with values in $`(a, b)`,
+tends to {lean}`a` at $`-\infty` and to {lean}`b` at $`+\infty` when {lean}`a` and {lean}`b` are the
+only zeros of {lean}`W` in $`[a, b]`: its limits exist by monotonicity and are zeros of {lean}`W`.
+-/
 private theorem tendsto_atBot_and_tendsto_atTop_of_monotone {W γ : ℝ → ℝ} (hW : Continuous W)
     (hγd : ∀ t, HasDerivAt γ (W (γ t)) t) (hmono : Monotone γ) (hmem : ∀ t, γ t ∈ Ioo a b)
     (hzero : ∀ L ∈ Icc a b, W L = 0 → L = a ∨ L = b) :
@@ -75,10 +79,10 @@ private theorem tendsto_atBot_and_tendsto_atTop_of_monotone {W γ : ℝ → ℝ}
       fun h ↦ not_le.2 (hmem 0).2 (h ▸ hle)
   exact ⟨hinf ▸ hbot, hsup ▸ htop⟩
 
-/-- **The orbit joining two consecutive equilibria.** Let `V` be Lipschitz on `[a, b]`, with
-`a < b`, vanishing at `a` and `b` and positive on `(a, b)`. Then `x' = V x` has a solution `γ`
-defined on all of `ℝ`, strictly increasing, with values in `(a, b)`, tending to `a` at `-∞` and to
-`b` at `+∞`. -/
+/-- *The orbit joining two consecutive equilibria.* Let {lean}`V` be Lipschitz on $`[a, b]`, with
+$`a < b`, vanishing at {lean}`a` and {lean}`b` and positive on $`(a, b)`. Then $`x' = V(x)` has a
+solution $`\gamma` defined on all of $`\mathbb{R}`, strictly increasing, with values in $`(a, b)`,
+tending to {lean}`a` at $`-\infty` and to {lean}`b` at $`+\infty`. -/
 theorem exists_isIntegralCurve_tendsto_of_pos {K : ℝ≥0} (hab : a < b)
     (hV : LipschitzOnWith K V (Icc a b)) (ha : V a = 0) (hb : V b = 0)
     (hpos : ∀ x ∈ Ioo a b, 0 < V x) :
@@ -133,9 +137,10 @@ theorem exists_isIntegralCurve_tendsto_of_pos {K : ℝ≥0} (hab : a < b)
     tendsto_atBot_and_tendsto_atTop_of_monotone hW.continuous hγd hmono.monotone hmem hzero
   exact ⟨γ, hγV, hmono, hmem, hbot, htop⟩
 
-/-- **The orbit joining two equilibria is unique up to translation.** Let `V` be locally
-Lipschitz on `(a, b)`, and let `γ` be a solution of `x' = V x` with values in `(a, b)`. Then every
-solution `δ` tending to `a` at `-∞` and to `b` at `+∞` is a time translate of `γ`. -/
+/-- *The orbit joining two equilibria is unique up to translation.* Let {lean}`V` be locally
+Lipschitz on $`(a, b)`, and let {lean}`γ` be a solution of $`x' = V(x)` with values in $`(a, b)`.
+Then every solution {lean}`δ` tending to {lean}`a` at $`-\infty` and to {lean}`b` at $`+\infty` is a
+time translate of {lean}`γ`. -/
 theorem exists_eq_comp_add_of_isIntegralCurve_of_tendsto {γ δ : ℝ → ℝ}
     (hV : LocallyLipschitzOn (Ioo a b) V) (hγ : IsIntegralCurve γ (fun _ ↦ V))
     (hγab : ∀ t, γ t ∈ Ioo a b) (hδ : IsIntegralCurve δ (fun _ ↦ V))

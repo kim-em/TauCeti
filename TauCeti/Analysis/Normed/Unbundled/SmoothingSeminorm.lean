@@ -12,60 +12,74 @@ import Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded
 import TauCeti.Algebra.Order.Ring.IsPowMul
 import TauCeti.Analysis.Normed.Unbundled.RingSeminorm
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothings of ring seminorms on commutative rings
 
-The smoothing `smoothingFun μ x = inf_{n ≥ 1} μ (x ^ n) ^ (1 / n)` of a ring seminorm `μ` on a
-commutative ring `R` only depends on the growth rate of `μ` along powers. In Mathlib,
-`smoothingSeminorm` bundles `smoothingFun μ` as a `RingSeminorm R` under `μ 1 ≤ 1` and
-`IsNonarchimedean μ`. Neither hypothesis is needed for the ring-seminorm axioms:
+The smoothing $`\operatorname{smoothingFun}(\mu, x) = \inf_{n \ge 1} \mu(x^n)^{1/n}` of a ring
+seminorm $`\mu` on a commutative ring $`R` only depends on the growth rate of $`\mu` along powers.
+In Mathlib, {name}`smoothingSeminorm` bundles $`\operatorname{smoothingFun}(\mu)` as a
+{name}`RingSeminorm` on $`R` under $`\mu 1 \le 1` and {name}`IsNonarchimedean` μ. Neither hypothesis
+is needed for the ring-seminorm axioms:
 
-* When `μ 1 ≤ 1`, expanding `(x + y) ^ n` by the binomial theorem and bounding `μ (x ^ k)` and
-  `μ (y ^ k)` geometrically gives `smoothingFun μ (x + y) ≤ smoothingFun μ x + smoothingFun μ y`
+* When $`\mu 1 \le 1`, expanding $`(x + y)^n` by the binomial theorem and bounding $`\mu (x^k)` and
+  $`\mu (y^k)` geometrically gives
+  $`\operatorname{smoothingFun}(\mu, x + y) \le \operatorname{smoothingFun}(\mu, x) + \operatorname{smoothingFun}(\mu, y)`
   for any ring seminorm on a commutative ring, archimedean or nonarchimedean.
-* For an arbitrary `μ : RingSeminorm R`, the operator seminorm `ν` attached to `μ` by
-  `seminormFromBounded` satisfies `ν 1 ≤ 1`, `ν ≤ μ`, and `μ ≤ μ 1 • ν`, hence has the same
-  smoothing as `μ`. Consequently `smoothingSeminormSeq μ x` converges to `smoothingFun μ x`, and
-  `RingSeminorm.smoothing μ` is a power-multiplicative `RingSeminorm R` with `μ.smoothing 1 ≤ 1`
-  (`μ.smoothing 1 = 1` iff `μ ≠ 0`), without assuming `μ 1 ≤ 1` or `IsNonarchimedean μ`.
+* For an arbitrary $`\mu`, a {name}`RingSeminorm` on $`R`, the operator seminorm $`\nu` attached to
+  $`\mu` by {name}`seminormFromBounded` satisfies $`\nu 1 \le 1`, $`\nu \le \mu`, and
+  $`\mu \le \mu 1 \cdot \nu`, hence has the same smoothing as $`\mu`. Consequently
+  $`\operatorname{smoothingSeminormSeq}(\mu, x)` converges to
+  $`\operatorname{smoothingFun}(\mu, x)`, and {forward}`RingSeminorm.smoothing` μ is a
+  power-multiplicative {name}`RingSeminorm` on $`R` with $`\operatorname{smoothing}(\mu)(1) \le 1`
+  ($`\operatorname{smoothing}(\mu)(1) = 1` iff $`\mu \ne 0`), without assuming $`\mu 1 \le 1` or
+  {name}`IsNonarchimedean` μ.
 
-This file also records three comparison principles for `smoothingFun`:
+This file also records three comparison principles for {name}`smoothingFun`:
 
-* A bound `ν ∘ φ ≤ C μ` through a ring homomorphism `φ`, for any constant `C`, gives
-  `smoothingFun ν ∘ φ ≤ smoothingFun μ`: the constant disappears in the limit.
-* If multiplication by `c` scales `μ` exactly by `s ≥ 0`, it scales `smoothingFun μ` by `s`.
-* If `ν = μ ^ t` for some `t > 0`, then `smoothingFun ν = (smoothingFun μ) ^ t`.
+* A bound $`\nu \circ \varphi \le C \mu` through a ring homomorphism $`\varphi`, for any constant
+  $`C`, gives
+  $`\operatorname{smoothingFun}(\nu) \circ \varphi \le \operatorname{smoothingFun}(\mu)`: the
+  constant disappears in the limit.
+* If multiplication by $`c` scales $`\mu` exactly by $`s \ge 0`, it scales
+  $`\operatorname{smoothingFun}(\mu)` by $`s`.
+* If $`\nu = \mu^t` for some $`t > 0`, then
+  $`\operatorname{smoothingFun}(\nu) = \operatorname{smoothingFun}(\mu)^t`.
 
 For the norm of a seminormed commutative ring the smoothing is Mathlib's Gelfand radius
-`gelfandRadius x = lim ‖x ^ n‖ ^ (1 / n)` (`TauCeti.smoothingFun_normRingSeminorm`), so the API of
-either applies to the other.
+$`\operatorname{gelfandRadius}(x) = \lim_n \lVert x^n \rVert^{1/n}`
+({forward}`TauCeti.smoothingFun_normRingSeminorm`), so the API of either applies to the other.
 
 ## Main definitions
 
-* `RingSeminorm.smoothing`: the power-multiplicative ring seminorm `x ↦ smoothingFun μ x` attached
-  to any ring seminorm `μ` on a commutative ring.
+* {forward}`RingSeminorm.smoothing`: the power-multiplicative ring seminorm
+  $`x \mapsto \operatorname{smoothingFun}(\mu, x)` attached to any ring seminorm $`\mu` on a
+  commutative ring.
 
 ## Main results
 
-* `RingHom.smoothingFun_map_le_of_le_mul`: a multiplicative bound through a ring homomorphism gives
-  a contractive bound on smoothings.
-* `RingSeminorm.smoothingFun_add_le`: subadditivity of `smoothingFun μ` on a commutative ring,
-  without `μ 1 ≤ 1` or nonarchimedeanity.
-* `RingSeminorm.tendsto_smoothingFun`: `μ (x ^ n) ^ (1 / n)` tends to `smoothingFun μ x` for every
-  ring seminorm `μ` on a commutative ring.
-* `RingSeminorm.isPowMul_smoothing`, `RingSeminorm.smoothing_one_eq_one`,
-  `RingSeminorm.smoothing_eq_zero_iff`, `RingSeminorm.smoothing_eq_zero_of_isNilpotent`:
-  characteristic properties of `RingSeminorm.smoothing`.
-* `TauCeti.smoothingFun_normRingSeminorm`: the smoothing of the norm of a seminormed commutative
-  ring is `gelfandRadius`.
+* {forward}`RingHom.smoothingFun_map_le_of_le_mul`: a multiplicative bound through a ring
+  homomorphism gives a contractive bound on smoothings.
+* {forward}`RingSeminorm.smoothingFun_add_le`: subadditivity of $`\operatorname{smoothingFun}(\mu)`
+  on a commutative ring, without $`\mu 1 \le 1` or nonarchimedeanity.
+* {forward}`RingSeminorm.tendsto_smoothingFun`: $`\mu (x^n)^{1 / n}` tends to
+  $`\operatorname{smoothingFun}(\mu, x)` for every ring seminorm $`\mu` on a commutative ring.
+* {forward}`RingSeminorm.isPowMul_smoothing`, {forward}`RingSeminorm.smoothing_one_eq_one`,
+  {forward}`RingSeminorm.smoothing_eq_zero_iff`,
+  {forward}`RingSeminorm.smoothing_eq_zero_of_isNilpotent`: characteristic properties of
+  {forward}`RingSeminorm.smoothing`.
+* {forward}`TauCeti.smoothingFun_normRingSeminorm`: the smoothing of the norm of a seminormed
+  commutative ring is {name}`gelfandRadius`.
 
 ## References
 
-* V. G. Berkovich, *Spectral Theory and Analytic Geometry over Non-Archimedean Fields*,
+* V. G. Berkovich, _Spectral Theory and Analytic Geometry over Non-Archimedean Fields_,
   Mathematical Surveys and Monographs 33, AMS, 1990, §1.3.
-* S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*, §1.3.2.
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_, §1.3.2.
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Definition 2.1.9 and §2.3.
 -/
 
@@ -75,8 +89,8 @@ open Filter Topology
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- Core multiplicative-constant absorption lemma for `smoothingFun`, parameterized by a convergence
-witness for `smoothingSeminormSeq μ x`. -/
+/-- Core multiplicative-constant absorption lemma for {name}`smoothingFun`, parameterized by a
+convergence witness for {lean}`smoothingSeminormSeq μ x`. -/
 private theorem smoothingFun_map_le_of_le_mul_of_tendsto {μ : RingSeminorm R} {ν : RingSeminorm S}
     (φ : R →+* S) {x : R}
     (htend : Tendsto (smoothingSeminormSeq μ x) atTop (𝓝 (smoothingFun μ x)))
@@ -162,8 +176,8 @@ private theorem map_mul_le_one_mul (μ : RingSeminorm R) (x y : R) :
     μ (x * y) ≤ 1 * μ x * μ y := by
   simpa only [one_mul] using map_mul_le_mul μ x y
 
-/-- Auxiliary operator seminorm attached to `μ`, satisfying `boundedSeminorm μ 1 ≤ 1` and sharing
-the same `smoothingFun`. -/
+/-- Auxiliary operator seminorm attached to {lean}`μ`, satisfying {lean}`boundedSeminorm μ 1 ≤ 1`
+and sharing the same {name}`smoothingFun`. -/
 private noncomputable def boundedSeminorm (μ : RingSeminorm R) : RingSeminorm R :=
   seminormFromBounded (map_zero μ) (apply_nonneg μ)
     (c := 1) μ.map_mul_le_one_mul (map_add_le_add μ) (map_neg_eq_map μ)
@@ -195,8 +209,8 @@ private theorem smoothingFun_eq_boundedSeminorm (μ : RingSeminorm R) (x : R) :
     gcongr
     exact μ.boundedSeminorm_le _
 
-/-- For every ring seminorm `μ` on a commutative ring, `μ (x ^ n) ^ (1 / n)` tends to
-`smoothingFun μ x` as `n → ∞`, without assuming `μ 1 ≤ 1`. -/
+/-- For every ring seminorm {lean}`μ` on a commutative ring, $`\mu (x^n)^{1 / n}` tends to
+{lean}`smoothingFun μ x` as $`n \to \infty`, without assuming {lean}`μ 1 ≤ 1`. -/
 theorem tendsto_smoothingFun (μ : RingSeminorm R) (x : R) :
     Tendsto (smoothingSeminormSeq μ x) atTop (𝓝 (smoothingFun μ x)) := by
   rw [μ.smoothingFun_eq_boundedSeminorm x]
@@ -218,8 +232,8 @@ theorem tendsto_smoothingFun (μ : RingSeminorm R) (x : R) :
     exact (μ.le_mul_boundedSeminorm _).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (apply_nonneg μ.boundedSeminorm _))
 
-/-- **The smoothing of a ring seminorm on a commutative ring**, bundled as a `RingSeminorm R`.
-Neither `μ 1 ≤ 1` nor `IsNonarchimedean μ` is required. -/
+/-- *The smoothing of a ring seminorm on a commutative ring*, bundled as a {lean}`RingSeminorm R`.
+Neither {lean}`μ 1 ≤ 1` nor {lean}`IsNonarchimedean μ` is required. -/
 noncomputable def smoothing (μ : RingSeminorm R) : RingSeminorm R where
   toFun := smoothingFun μ
   map_zero' := le_antisymm ((smoothingFun_le_self μ 0).trans_eq (map_zero μ))
@@ -243,31 +257,32 @@ noncomputable def smoothing (μ : RingSeminorm R) : RingSeminorm R where
     gcongr
     exact map_mul_le_mul μ _ _
 
-/-- Applying `μ.smoothing` evaluates `smoothingFun μ`. -/
+/-- Applying {lean}`μ.smoothing` evaluates {lean}`smoothingFun μ`. -/
 @[simp]
 theorem smoothing_apply (μ : RingSeminorm R) (x : R) :
     μ.smoothing x = smoothingFun μ x :=
   (rfl)
 
-/-- The underlying function of `μ.smoothing` is `smoothingFun μ`. -/
+/-- The underlying function of {lean}`μ.smoothing` is {lean}`smoothingFun μ`. -/
 @[simp]
 theorem coe_smoothing (μ : RingSeminorm R) :
     ⇑μ.smoothing = smoothingFun μ :=
   (rfl)
 
-/-- `μ.smoothing` is bounded above by `μ`. -/
+/-- {lean}`μ.smoothing` is bounded above by {lean}`μ`. -/
 theorem smoothing_le_self (μ : RingSeminorm R) (x : R) :
     μ.smoothing x ≤ μ x :=
   smoothingFun_le_self μ x
 
-/-- `μ.smoothing` is power-multiplicative for every ring seminorm `μ` on a commutative ring. -/
+/-- {lean}`μ.smoothing` is power-multiplicative for every ring seminorm {lean}`μ` on a commutative
+ring. -/
 theorem isPowMul_smoothing (μ : RingSeminorm R) : IsPowMul μ.smoothing := by
   have h : ⇑μ.smoothing = smoothingFun μ.boundedSeminorm :=
     funext μ.smoothingFun_eq_boundedSeminorm
   rw [h]
   exact isPowMul_smoothingFun μ.boundedSeminorm μ.boundedSeminorm_one_le
 
-/-- `μ.smoothing 1` is at most `1`. -/
+/-- {lean}`μ.smoothing 1` is at most $`1`. -/
 theorem smoothing_one_le (μ : RingSeminorm R) : μ.smoothing 1 ≤ 1 :=
   μ.isPowMul_smoothing.map_one_le_one
 
@@ -277,7 +292,7 @@ theorem smoothing_zero : (0 : RingSeminorm R).smoothing = 0 :=
   eq_zero_iff.2 fun x ↦ le_antisymm
     ((smoothing_le_self 0 x).trans_eq (eq_zero_iff.1 rfl x)) (apply_nonneg _ x)
 
-/-- If `μ ≠ 0`, then `μ.smoothing 1 = 1`. -/
+/-- If $`\mu \ne 0`, then {lean}`μ.smoothing 1 = 1`. -/
 theorem smoothing_one_eq_one {μ : RingSeminorm R} (hμ : μ ≠ 0) : μ.smoothing 1 = 1 := by
   have hfn : (μ : R → ℝ) ≠ 0 := fun h ↦ hμ (DFunLike.coe_injective h)
   have hν1 : μ.boundedSeminorm 1 = 1 := by
@@ -286,7 +301,7 @@ theorem smoothing_one_eq_one {μ : RingSeminorm R} (hμ : μ ≠ 0) : μ.smoothi
   rw [smoothing_apply, μ.smoothingFun_eq_boundedSeminorm,
     smoothingFun_of_powMul μ.boundedSeminorm (le_of_eq hν1) (fun n _ ↦ by simp [hν1]), hν1]
 
-/-- The smoothing of `μ` vanishes identically if and only if `μ = 0`. -/
+/-- The smoothing of {lean}`μ` vanishes identically if and only if $`\mu = 0`. -/
 @[simp]
 theorem smoothing_eq_zero_iff {μ : RingSeminorm R} : μ.smoothing = 0 ↔ μ = 0 := by
   refine ⟨fun h ↦ ?_, by rintro rfl; exact smoothing_zero⟩
@@ -295,14 +310,14 @@ theorem smoothing_eq_zero_iff {μ : RingSeminorm R} : μ.smoothing = 0 ↔ μ = 
   have h0 : μ.smoothing 1 = 0 := eq_zero_iff.1 h 1
   linarith
 
-/-- `μ.smoothing` kills every nilpotent element. -/
+/-- {lean}`μ.smoothing` kills every nilpotent element. -/
 theorem smoothing_eq_zero_of_isNilpotent (μ : RingSeminorm R) {x : R} (hx : IsNilpotent x) :
     μ.smoothing x = 0 :=
   μ.isPowMul_smoothing.eq_zero_of_isNilpotent (map_zero μ.smoothing) hx
 
-/-- **Subadditivity of `smoothingFun` on commutative rings.** For any ring seminorm `μ` on a
-commutative ring, `smoothingFun μ` satisfies the triangle inequality, without assuming `μ 1 ≤ 1`
-or `IsNonarchimedean μ`. -/
+/-- *Subadditivity of {name}`smoothingFun` on commutative rings.* For any ring seminorm {lean}`μ` on
+a commutative ring, {lean}`smoothingFun μ` satisfies the triangle inequality, without assuming
+{lean}`μ 1 ≤ 1` or {lean}`IsNonarchimedean μ`. -/
 theorem smoothingFun_add_le (μ : RingSeminorm R) (x y : R) :
     smoothingFun μ (x + y) ≤ smoothingFun μ x + smoothingFun μ y :=
   map_add_le_add μ.smoothing x y
@@ -311,9 +326,9 @@ end RingSeminorm
 
 namespace RingHom
 
-/-- **Smoothing absorbs multiplicative constants.** If `ν (φ x) ≤ C * μ x` for a ring
-homomorphism `φ : R →+* S` and every `x`, then the smoothing of `ν` at `φ x` is at most the
-smoothing of `μ` at `x`, whatever the constant `C`. -/
+/-- *Smoothing absorbs multiplicative constants.* If {lean}`ν (φ x) ≤ C * μ x` for a ring
+homomorphism {lean}`φ : R →+* S` and every {lean}`x`, then the smoothing of {lean}`ν` at {lean}`φ x`
+is at most the smoothing of {lean}`μ` at {lean}`x`, whatever the constant {lean}`C`. -/
 theorem smoothingFun_map_le_of_le_mul {μ : RingSeminorm R} {ν : RingSeminorm S} (φ : R →+* S)
     {C : ℝ} (h : ∀ x, ν (φ x) ≤ C * μ x) (x : R) :
     smoothingFun ν (φ x) ≤ smoothingFun μ x :=
@@ -323,8 +338,8 @@ end RingHom
 
 namespace TauCeti
 
-/-- **Exact scaling passes to the smoothing.** If multiplication by `c` scales `μ` by the factor
-`s ≥ 0`, then it scales the smoothing of `μ` by the same factor. -/
+/-- *Exact scaling passes to the smoothing.* If multiplication by {lean}`c` scales {lean}`μ` by the
+factor $`s \ge 0`, then it scales the smoothing of {lean}`μ` by the same factor. -/
 theorem smoothingFun_mul_eq_mul_of_forall {μ : RingSeminorm R} {c : R} {s : ℝ}
     (hs : 0 ≤ s) (h : ∀ y, μ (c * y) = s * μ y) (x : R) :
     smoothingFun μ (c * x) = s * smoothingFun μ x := by
@@ -340,8 +355,8 @@ theorem smoothingFun_mul_eq_mul_of_forall {μ : RingSeminorm R} {c : R} {s : ℝ
   simp only [smoothingSeminormSeq, mul_pow, hpow, one_div]
   rw [Real.mul_rpow (pow_nonneg hs n) (apply_nonneg μ _), Real.pow_rpow_inv_natCast hs hn0]
 
-/-- **The smoothing of a power of a seminorm is the power of the smoothing.** If `ν x = μ x ^ t`
-for every `x`, with `t > 0`, then `smoothingFun ν x = smoothingFun μ x ^ t`. -/
+/-- *The smoothing of a power of a seminorm is the power of the smoothing.* If {lean}`ν x = μ x ^ t`
+for every {lean}`x`, with $`t > 0`, then {lean}`smoothingFun ν x = smoothingFun μ x ^ t`. -/
 theorem smoothingFun_eq_rpow_of_forall {μ ν : RingSeminorm R} {t : ℝ}
     (ht : 0 < t) (h : ∀ x, ν x = μ x ^ t) (x : R) :
     smoothingFun ν x = smoothingFun μ x ^ t := by
@@ -351,8 +366,10 @@ theorem smoothingFun_eq_rpow_of_forall {μ ν : RingSeminorm R} {t : ℝ}
     (Eventually.of_forall fun n ↦ ?_)
   simp only [smoothingSeminormSeq, h, ← Real.rpow_mul (apply_nonneg μ _), mul_comm t]
 
-/-- **The smoothing of the norm is the Gelfand radius**: on a seminormed commutative ring,
-`smoothingFun (normRingSeminorm A) x = lim ‖x ^ n‖ ^ (1 / n)` is Mathlib's `gelfandRadius x`. -/
+/-- *The smoothing of the norm is the Gelfand radius*: on a seminormed commutative ring,
+$`\operatorname{smoothingFun}(\operatorname{normRingSeminorm}(A), x) = \lim_n \lVert x^n \rVert^{1/n}`
+is Mathlib's {lean}`gelfandRadius x`.
+-/
 @[simp]
 theorem smoothingFun_normRingSeminorm {A : Type*} [SeminormedCommRing A] (x : A) :
     smoothingFun (normRingSeminorm A) x = gelfandRadius x :=

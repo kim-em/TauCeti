@@ -12,33 +12,37 @@ import TauCeti.Analysis.Convex.SimplyConnected
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Polar
 import TauCeti.Analysis.ODE.DiracSystem.ZeroFree
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The argument of the Dirac Hermite–Biehler function as a function of `(t, x)`
+# The argument of the Dirac Hermite–Biehler function as a function of $`(t, x)`
 
-Let `q` be a potential, locally integrable on `[0, ∞)`, with Dirac fundamental matrix
-`M_q(t, z)` (`TauCeti.diracFundamentalMatrix`) and Hermite–Biehler function
-`E(t, z) = A(t, z) - i C(t, z)` (`TauCeti.diracHermiteBiehler`).
+Let $`q` be a potential, locally integrable on $`[0, \infty)`, with Dirac fundamental matrix
+$`M_q(t, z)` ({name}`TauCeti.diracFundamentalMatrix`) and Hermite–Biehler function
+$`E(t, z) = A(t, z) - i C(t, z)` ({name}`TauCeti.diracHermiteBiehler`).
 
 ## Main results
 
-* `TauCeti.exists_continuousOn_diracHermiteBiehler_eq_norm_mul_exp_prod`: `E(t, x)` has an
-  argument `φ(t, x)`, jointly continuous on `[0, ∞) × ℝ`, with `φ(0, x) = 0` and
-  `E(t, x) = |E(t, x)| e^{iφ(t, x)}`.
-* `TauCeti.eqOn_of_diracHermiteBiehler_eq_norm_mul_exp_prod`: this argument is unique.
+* {forward}`TauCeti.exists_continuousOn_diracHermiteBiehler_eq_norm_mul_exp_prod`: $`E(t, x)` has an
+  argument $`\varphi(t, x)`, jointly continuous on $`[0, \infty) \times \mathbb{R}`, with
+  $`\varphi(0, x) = 0` and $`E(t, x) = |E(t, x)| e^{i\varphi(t, x)}`.
+* {forward}`TauCeti.eqOn_of_diracHermiteBiehler_eq_norm_mul_exp_prod`: this argument is unique.
 
 ## Implementation notes
 
-`E(t, z)` is jointly continuous in `(t, z)` (`TauCeti.continuousOn_diracHermiteBiehler_prod`)
-and does not vanish for real `z = x` (`TauCeti.diracHermiteBiehler_ne_zero`), so
-the continuous function `(t, x) ↦ E(max t 0, x)` on the simply connected plane has a continuous
-logarithm `L` (`Complex.exists_continuousOn_eqOn_exp_comp`). As `E(0, x) = 1`, the imaginary part
-of `L(t, x) - L(0, x)` is the argument, by the polar form `exp w = ‖exp w‖ e^{i Im w}`
-(`Complex.norm_exp_mul_exp_im_mul_I`).
+$`E(t, z)` is jointly continuous in $`(t, z)`
+({name}`TauCeti.continuousOn_diracHermiteBiehler_prod`) and does not vanish for real $`z = x`
+({name}`TauCeti.diracHermiteBiehler_ne_zero`), so the continuous function
+$`(t, x) \mapsto E(\max t 0, x)` on the simply connected plane has a continuous logarithm $`L`
+({name}`Complex.exists_continuousOn_eqOn_exp_comp`). As $`E(0, x) = 1`, the imaginary part of
+$`L(t, x) - L(0, x)` is the argument, by the polar form
+$`\exp w = \|\exp w\| e^{i \operatorname{Im} w}` ({name}`Complex.norm_exp_mul_exp_im_mul_I`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
 -/
 
@@ -50,7 +54,7 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ}
 
-/-- The function `(t, x) ↦ E(max t 0, x)` is continuous on the plane. -/
+/-- The function $`(t, x) \mapsto E(\max t 0, x)` is continuous on the plane. -/
 private theorem continuous_diracHermiteBiehler_max (hq : LocallyIntegrableOn q (Ici 0)) :
     Continuous fun p : ℝ × ℝ ↦ diracHermiteBiehler q (max p.1 0) p.2 := by
   refine continuous_iff_continuousAt.2 fun p₀ ↦ ?_
@@ -68,9 +72,10 @@ private theorem continuous_diracHermiteBiehler_max (hq : LocallyIntegrableOn q (
   simp only [mem_ofPred_eq, T]
   linarith [le_max_left p₀.1 0]
 
-/-- **A jointly continuous argument of `E` on the real axis.** For `q` locally integrable on
-`[0, ∞)`, there is `φ : ℝ × ℝ → ℝ`, continuous on `[0, ∞) × ℝ`, with `φ(0, x) = 0` and
-`E(t, x) = |E(t, x)| e^{iφ(t, x)}` for `t ≥ 0` and real `x`. -/
+/-- *A jointly continuous argument of $`E` on the real axis.* For {lean}`q` locally integrable on
+$`[0, \infty)`, there is $`\varphi : \mathbb{R} \times \mathbb{R} \to \mathbb{R}`, continuous on
+$`[0, \infty) \times \mathbb{R}`, with $`\varphi(0, x) = 0` and
+$`E(t, x) = |E(t, x)| e^{i\varphi(t, x)}` for $`t \ge 0` and real $`x`. -/
 theorem exists_continuousOn_diracHermiteBiehler_eq_norm_mul_exp_prod
     (hq : LocallyIntegrableOn q (Ici 0)) :
     ∃ φ : ℝ × ℝ → ℝ, ContinuousOn φ (Ici 0 ×ˢ univ) ∧ (∀ x, φ (0, x) = 0) ∧
@@ -102,9 +107,9 @@ theorem exists_continuousOn_diracHermiteBiehler_eq_norm_mul_exp_prod
   rw [hshift, ← hgt, ← hexp, mul_comm I]
   exact (norm_exp_mul_exp_im_mul_I _).symm
 
-/-- **Uniqueness of the argument.** For `q` locally integrable on `[0, ∞)`, two functions
-continuous on `[0, ∞) × ℝ`, vanishing at `t = 0` and arguments of `E(t, x)` there, agree on
-`[0, ∞) × ℝ`. -/
+/-- *Uniqueness of the argument.* For {lean}`q` locally integrable on $`[0, \infty)`, two functions
+continuous on $`[0, \infty) \times \mathbb{R}`, vanishing at $`t = 0` and arguments of $`E(t, x)`
+there, agree on $`[0, \infty) \times \mathbb{R}`. -/
 theorem eqOn_of_diracHermiteBiehler_eq_norm_mul_exp_prod (hq : LocallyIntegrableOn q (Ici 0))
     {φ ψ : ℝ × ℝ → ℝ} (hφ : ContinuousOn φ (Ici 0 ×ˢ univ)) (hψ : ContinuousOn ψ (Ici 0 ×ˢ univ))
     (hφ0 : ∀ x, φ (0, x) = 0) (hψ0 : ∀ x, ψ (0, x) = 0)

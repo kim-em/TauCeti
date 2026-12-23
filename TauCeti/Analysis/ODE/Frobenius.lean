@@ -14,22 +14,28 @@ public import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 public import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 public import TauCeti.Analysis.ODE.SmoothParameter
 import Mathlib.Analysis.Normed.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local Frobenius theorem
 
-Let `E` and `F` be real normed spaces and `f : E × F → (E →L[ℝ] F)`. The *total differential
-equation* `D u x = f (x, u x)` asks for a function `u : E → F` whose graph is tangent, at each of
-its points `p`, to the graph `{(v, f p v) | v : E}` of `f p`. Differentiating the equation once
-more shows that solutions can exist through all points near `p₀` only if `f` satisfies the
-**Frobenius integrability condition** `TauCeti.IsFrobeniusIntegrableAt` near `p₀`: the bilinear
-map `(v, w) ↦ fderiv ℝ f p (v, f p v) w` is symmetric. The local Frobenius theorem says that the
-condition is also sufficient, and that the local solutions are unique.
+Let $`E` and $`F` be real normed spaces and $`f : E \times F \to (E \to_{L[\mathbb{R}]} F)` a map
+to continuous $`\mathbb{R}`-linear maps. The *total differential equation*
+$`D u(x) = f(x, u(x))` asks for a function $`u : E \to F` whose graph is tangent, at each
+of its points $`p`, to the graph $`\{(v, f(p, v)) \mid v \in E\}` of $`f(p)`. Differentiating the
+equation once more shows that solutions can exist through all points near $`p_0` only if $`f`
+satisfies the *Frobenius integrability condition* {forward}`TauCeti.IsFrobeniusIntegrableAt` near
+$`p_0`: the bilinear map $`(v, w) \mapsto \operatorname{fderiv}(\mathbb{R}, f, p, (v, f(p, v)), w)`
+is symmetric. The local Frobenius theorem says that the condition is also sufficient, and that the
+local solutions are unique.
 
-The integrability condition is the involutivity of the distribution `p ↦ {(v, f p v)}`, written
-in coordinates: the vector fields `p ↦ (v, f p v)` span it, and the Lie bracket of the fields
-attached to `v` and `w` is `(0, fderiv ℝ f p (v, f p v) w - fderiv ℝ f p (w, f p w) v)`, which is
-tangent to the distribution exactly when it vanishes. In a chart adapted to an involutive
+The integrability condition is the involutivity of the distribution $`p \mapsto \{(v, f(p, v))\}`,
+written in coordinates: the vector fields $`p \mapsto (v, f p v)` span it, and the Lie bracket of
+the fields attached to $`v` and $`w` is
+$`(0, \operatorname{fderiv}(\mathbb{R}, f, p, (v, f(p, v)), w) - \operatorname{fderiv}(\mathbb{R}, f, p, (w, f(p, w)), v))`,
+which is tangent to the distribution exactly when it vanishes. In a chart adapted to an involutive
 distribution on a manifold, the distribution takes this graph form, and the graphs of the local
 solutions are its integral manifolds. This is the analytic content of the Frobenius theorem for
 involutive distributions, which integrates a Lie subalgebra of the Lie algebra of a Lie group to a
@@ -37,48 +43,51 @@ connected Lie subgroup.
 
 ## Main definitions and results
 
-* `TauCeti.IsFrobeniusIntegrableAt f p`: the Frobenius integrability condition at `p`.
-* `TauCeti.isFrobeniusIntegrableAt_neg_clm_apply`: vanishing of the coordinate curvature expression
-  of `Γ : E → F →L[𝕜] E →L[𝕜] F` at `(z, w)` implies Frobenius integrability of `p ↦ -Γ p.1 p.2`.
-* `TauCeti.isFrobeniusIntegrableAt_of_eventually_hasFDerivAt`: the condition holds along the
-  graph of every solution.
-* `TauCeti.isFrobeniusIntegrableAt_of_fderiv_apply_snd_comm`: the condition for a second-order
-  equation written as a first-order system, tested along one function solving it at a point.
-* `TauCeti.exists_eventually_hasFDerivAt_of_isFrobeniusIntegrableAt`: **the local Frobenius
-  theorem**, existence of a local solution through a point near which the condition holds.
-* `TauCeti.exists_contDiffOn_solution_family_of_isFrobeniusIntegrableAt`: nearby solutions can be
-  chosen to depend smoothly on their initial value on one open neighbourhood.
-* `TauCeti.exists_frobenius_flat_coordinate`: the solution family gives an invertible local
+* {forward}`TauCeti.IsFrobeniusIntegrableAt` $`f` $`p`: the Frobenius integrability condition at
+  $`p`.
+* {forward}`TauCeti.isFrobeniusIntegrableAt_neg_clm_apply`: vanishing of the coordinate curvature
+  expression of $`\Gamma`, a map from $`E` to the continuous $`\Bbbk`-linear maps from $`F` to the
+  continuous $`\Bbbk`-linear maps from $`E` to $`F` at $`(z, w)` implies Frobenius integrability of
+  $`p \mapsto -\Gamma(p_1)(p_2)`.
+* {forward}`TauCeti.isFrobeniusIntegrableAt_of_eventually_hasFDerivAt`: the condition holds along
+  the graph of every solution.
+* {forward}`TauCeti.isFrobeniusIntegrableAt_of_fderiv_apply_snd_comm`: the condition for a
+  second-order equation written as a first-order system, tested along one function solving it at a
+  point.
+* {forward}`TauCeti.exists_eventually_hasFDerivAt_of_isFrobeniusIntegrableAt`: *the local Frobenius
+  theorem*, existence of a local solution through a point near which the condition holds.
+* {forward}`TauCeti.exists_contDiffOn_solution_family_of_isFrobeniusIntegrableAt`: nearby solutions
+  can be chosen to depend smoothly on their initial value on one open neighbourhood.
+* {forward}`TauCeti.exists_frobenius_flat_coordinate`: the solution family gives an invertible local
   coordinate map whose horizontal slices are tangent to the graph field.
-* `TauCeti.eventuallyEq_of_eventually_hasFDerivAt`: local solutions with the same initial value
-  agree.
-* `TauCeti.eventually_exists_hasFDerivAt_iff_eventually_isFrobeniusIntegrableAt`: solutions exist
-  through all points near `p₀` exactly when the condition holds near `p₀`.
+* {forward}`TauCeti.eventuallyEq_of_eventually_hasFDerivAt`: local solutions with the same initial
+  value agree.
+* {forward}`TauCeti.eventually_exists_hasFDerivAt_iff_eventually_isFrobeniusIntegrableAt`: solutions
+  exist through all points near $`p_0` exactly when the condition holds near $`p_0`.
 
 ## Implementation notes
 
-The parameterized Picard theorem `ODE.exists_contDiffOn_picard_solution` applies to fields
-that are only locally smooth, including on Banach spaces. The present existence proof still
-uses finite dimension to choose a globally Lipschitz smooth representative for the subsequent
-uniqueness argument. The solution through `(x₀, y₀)` is built along rays: for a small parameter
-`z`, the ordinary differential equation
-`b' = f (x₀ + t • z, b) z` with `b 0 = y₀` is solved on `[0, 1]`, smoothly in `z`, and
-`u (x₀ + z) = b 1`. Translating the state by a variable initial value makes the Picard solution
-smooth jointly in `z` and that initial value. Rescaling time shows that
-`b t = u (x₀ + t • z)`, so `u` solves the equation in the radial direction:
-`D u x (x - x₀) = f (x, u x) (x - x₀)`. To upgrade the radial equation,
-fix `w` and a ray; then `h t = t • (D u (x₀ + t • z) w - f (x₀ + t • z, u (x₀ + t • z)) w)` solves
-a linear ordinary differential equation with `h 0 = 0`, so `h` vanishes. The derivative of `h` is
-computed without differentiating `u` twice: `t • D u (x₀ + t • z) w` is the derivative in `s` of
-`u` along the ray in the direction `z + s • w`, which is an integral of `f` along that ray by the
-radial equation, and it is differentiated under the integral sign. The integrability condition
-then turns this derivative into the linear equation. So `f` only needs to be `C¹`.
+The parameterized Picard theorem {name}`ODE.exists_contDiffOn_picard_solution` applies to fields
+that are only locally smooth, including on Banach spaces. The present existence proof still uses
+finite dimension to choose a globally Lipschitz smooth representative for the subsequent uniqueness
+argument. The solution through $`(x_0, y_0)` is built along rays: for a small parameter $`z`, the
+ordinary differential equation $`b' = f (x_0 + t \cdot z, b) z` with $`b 0 = y_0` is solved on
+$`[0, 1]`, smoothly in $`z`, and $`u (x_0 + z) = b 1`. Translating the state by a variable initial
+value makes the Picard solution smooth jointly in $`z` and that initial value. Rescaling time shows
+that $`b t = u (x_0 + t \cdot z)`, so $`u` solves the equation in the radial direction:
+$`D u(x)(x - x_0) = f(x, u(x))(x - x_0)`. To upgrade the radial equation, fix $`w` and a ray; then
+$`h t = t \cdot (D u (x_0 + t \cdot z) w - f (x_0 + t \cdot z, u (x_0 + t \cdot z)) w)` solves a
+linear ordinary differential equation with $`h(0) = 0`, so $`h` vanishes. The derivative of $`h` is
+computed without differentiating $`u` twice: $`t \cdot D u (x_0 + t \cdot z) w` is the derivative in
+$`s` of $`u` along the ray in the direction $`z + s \cdot w`, which is an integral of $`f` along
+that ray by the radial equation, and it is differentiated under the integral sign. The integrability
+condition then turns this derivative into the linear equation. So $`f` only needs to be $`C^1`.
 
 ## References
 
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press (1969), Section 10.9.
-* S. Lang, *Fundamentals of Differential Geometry*, Springer GTM 191 (1999), Chapter VI, §1.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer GTM 218 (2013), Chapter 19.
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press (1969), Section 10.9.
+* S. Lang, _Fundamentals of Differential Geometry_, Springer GTM 191 (1999), Chapter VI, §1.
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer GTM 218 (2013), Chapter 19.
 -/
 
 public section
@@ -93,11 +102,12 @@ section General
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **The Frobenius integrability condition** for the total differential equation
-`D u x = f (x, u x)` at the point `p`: the bilinear map obtained by differentiating `f` at `p`
-along the graph directions `(v, f p v)`, namely `(v, w) ↦ fderiv 𝕜 f p (v, f p v) w`, is
-symmetric. The condition is meant for `f` differentiable at `p`: otherwise `fderiv 𝕜 f p` is zero
-and the condition holds trivially. -/
+/-- *The Frobenius integrability condition* for the total differential equation
+$`D u(x) = f(x, u(x))` at the point {lean}`p`: the bilinear map obtained by differentiating
+{lean}`f` at {lean}`p` along the graph directions $`(v, f(p, v))`, namely
+{lean}`fun ((v, w) : E × E) ↦ fderiv 𝕜 f p (v, f p v) w`, is symmetric. The condition is meant for
+{lean}`f` differentiable at {lean}`p`: otherwise {lean}`fderiv 𝕜 f p` is zero and the condition
+holds trivially. -/
 def IsFrobeniusIntegrableAt (f : E × F → E →L[𝕜] F) (p : E × F) : Prop :=
   ∀ v w : E, fderiv 𝕜 f p (v, f p v) w = fderiv 𝕜 f p (w, f p w) v
 
@@ -107,16 +117,19 @@ theorem isFrobeniusIntegrableAt_iff {f : E × F → E →L[𝕜] F} {p : E × F}
       ∀ v w : E, fderiv 𝕜 f p (v, f p v) w = fderiv 𝕜 f p (w, f p w) v :=
   Iff.rfl
 
-/-- The Frobenius integrability condition at `p` only depends on the germ of `f` at `p`. -/
+/-- The Frobenius integrability condition at {lean}`p` only depends on the germ of {lean}`f` at
+{lean}`p`. -/
 theorem _root_.Filter.EventuallyEq.isFrobeniusIntegrableAt_iff {f g : E × F → E →L[𝕜] F}
     {p : E × F} (h : f =ᶠ[𝓝 p] g) :
     IsFrobeniusIntegrableAt f p ↔ IsFrobeniusIntegrableAt g p := by
   simp only [IsFrobeniusIntegrableAt, h.fderiv_eq, h.eq_of_nhds]
 
-/-- For a differentiable bilinear-map-valued field `Γ : E → F →L[𝕜] E →L[𝕜] F`, vanishing of the
-curvature expression `dΓ(a)(w, c) - dΓ(c)(w, a) + Γ(Γ(w, c), a) - Γ(Γ(w, a), c)` at `(z, w)`
-implies Frobenius integrability of `p ↦ -Γ p.1 p.2` at `(z, w)`. This connects flat connections in
-local trivializations (`D u z = -Γ z (u z)`) to the total differential equation interface. -/
+/-- For a differentiable bilinear-map-valued field {lean}`Γ : E → F →L[𝕜] E →L[𝕜] F`, vanishing of
+the curvature expression
+$`d\Gamma(a)(w, c) - d\Gamma(c)(w, a) + \Gamma(\Gamma(w, c), a) - \Gamma(\Gamma(w, a), c)` at
+$`(z, w)` implies Frobenius integrability of $`p \mapsto -\Gamma(p_1)(p_2)` at $`(z, w)`. This
+connects flat connections in local trivializations ($`D u(z) = -\Gamma(z)(u(z))`) to the total
+differential equation interface. -/
 theorem isFrobeniusIntegrableAt_neg_clm_apply
     {Γ : E → F →L[𝕜] E →L[𝕜] F} {z : E} (w : F)
     (hΓ : DifferentiableAt 𝕜 Γ z)
@@ -146,10 +159,11 @@ theorem isFrobeniusIntegrableAt_neg_clm_apply
   convert neg_eq_zero.2 (hcurv a c) using 1
   abel
 
-/-- **The Frobenius integrability condition is necessary.** If `u` solves the total differential
-equation `D u y = f (y, u y)` near `x`, then `f` satisfies the Frobenius integrability condition at
-`(x, u x)`: the condition is the symmetry of the second derivative of `u` at `x` (if `f` is not
-differentiable at `(x, u x)`, then `fderiv 𝕜 f (x, u x)` is zero and the condition is trivial). -/
+/-- *The Frobenius integrability condition is necessary.* If {lean}`u` solves the total differential
+equation $`D u(y) = f(y, u(y))` near {lean}`x`, then {lean}`f` satisfies the Frobenius integrability
+condition at {lean}`(x, u x)`: the condition is the symmetry of the second derivative of {lean}`u`
+at {lean}`x` (if {lean}`f` is not differentiable at {lean}`(x, u x)`, then
+{lean}`fderiv 𝕜 f (x, u x)` is zero and the condition is trivial). -/
 theorem isFrobeniusIntegrableAt_of_eventually_hasFDerivAt [IsRCLikeNormedField 𝕜]
     {f : E × F → E →L[𝕜] F} {u : E → F} {x : E}
     (hu : ∀ᶠ y in 𝓝 x, HasFDerivAt u (f (y, u y)) y) :
@@ -171,14 +185,14 @@ section Real
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The derivative in `s` at `s = 0` of the point `x₀ + t • (z + s • w)` of the ray from `x₀` in the
-direction `z + s • w`. -/
+/-- The derivative in $`s` at $`s = 0` of the point $`x_0 + t \cdot (z + s \cdot w)` of the ray from
+{lean}`x₀` in the direction $`z + s \cdot w`. -/
 private theorem hasDerivAt_ray_direction (x₀ z w : E) (t : ℝ) :
     HasDerivAt (fun s : ℝ ↦ x₀ + t • (z + s • w)) (t • w) 0 := by
   simpa using ((((hasDerivAt_id (0 : ℝ)).smul_const w).const_add z).const_smul t).const_add x₀
 
-/-- The derivative in `s` at `s = 0` of `α` along the ray from `x₀` in the direction `z + s • w`,
-at time `t`. -/
+/-- The derivative in $`s` at $`s = 0` of {lean}`α` along the ray from {lean}`x₀` in the direction
+$`z + s \cdot w`, at time {lean}`t`. -/
 private theorem hasDerivAt_apply_ray_direction_self {α : E → F} {x₀ z : E} (w : E) {t : ℝ}
     (hα : DifferentiableAt ℝ α (x₀ + t • z)) :
     HasDerivAt (fun s : ℝ ↦ α (x₀ + t • (z + s • w))) (fderiv ℝ α (x₀ + t • z) (t • w)) 0 := by
@@ -187,8 +201,9 @@ private theorem hasDerivAt_apply_ray_direction_self {α : E → F} {x₀ z : E} 
     exact hα.hasFDerivAt
   exact hd.comp_hasDerivAt (0 : ℝ) (hasDerivAt_ray_direction x₀ z w t)
 
-/-- The derivative in `s` at `s = 0` of the field `g (y, α y)` applied to the direction `z + s • w`,
-evaluated at the point `x₀ + τ • (z + s • w)` of the ray in that direction. -/
+/-- The derivative in $`s` at $`s = 0` of the field $`g(y, \alpha(y))` applied to the direction
+$`z + s \cdot w`, evaluated at the point $`x_0 + \tau \cdot (z + s \cdot w)` of the ray in that
+direction. -/
 private theorem hasDerivAt_apply_ray_direction {g : E × F → E →L[ℝ] F} (hg : ContDiff ℝ 1 g)
     {α : E → F} {x₀ z : E} (w : E) {τ : ℝ} (hα : DifferentiableAt ℝ α (x₀ + τ • z)) :
     HasDerivAt (fun s : ℝ ↦
@@ -203,9 +218,10 @@ private theorem hasDerivAt_apply_ray_direction {g : E × F → E →L[ℝ] F} (h
   refine (hgP.clm_apply hdir).congr_deriv ?_
   simp [map_smul]
 
-/-- The derivative in time of `α` along the ray from `x₀` in the direction `z + s • w` is the field
-`g (y, α y)` applied to the direction, at every time `τ ≠ 0` at which the ray lies in the open set
-`U` where `α` is `C¹` and solves the radial equation. -/
+/-- The derivative in time of {lean}`α` along the ray from {lean}`x₀` in the direction
+$`z + s \cdot w` is the field $`g(y, \alpha(y))` applied to the direction, at every time
+$`\tau \ne 0` at which the ray lies in the open set {lean}`U` where {lean}`α` is $`C^1` and solves
+the radial equation. -/
 private theorem hasDerivAt_apply_ray_of_radial {g : E × F → E →L[ℝ] F} {α : E → F} {U : Set E}
     (hU : IsOpen U) (hα : ContDiffOn ℝ 1 α U) {x₀ : E}
     (hrad : ∀ y ∈ U, fderiv ℝ α y (y - x₀) = g (y, α y) (y - x₀)) {z : E} (w : E) {s τ : ℝ}
@@ -221,8 +237,9 @@ private theorem hasDerivAt_apply_ray_of_radial {g : E × F → E →L[ℝ] F} {�
   simp only [add_sub_cancel_left, map_smul] at h
   exact smul_right_injective F hτ h
 
-/-- The integrand in the integral formula for `t • fderiv α (x₀ + t • z) w` below is continuous on
-the open set of times at which the ray from `x₀` in the direction `z` lies in `U`. -/
+/-- The integrand in the integral formula for
+$`t \cdot \operatorname{fderiv}(\alpha, x_0 + t \cdot z, w)` below is continuous on the open set of
+times at which the ray from {lean}`x₀` in the direction {lean}`z` lies in {lean}`U`. -/
 private theorem continuousOn_fderiv_apply_add_apply_ray {g : E × F → E →L[ℝ] F}
     (hg : ContDiff ℝ 1 g) {α : E → F} {U : Set E} (hU : IsOpen U) (hα : ContDiffOn ℝ 1 α U)
     (x₀ z w : E) :
@@ -242,12 +259,13 @@ private theorem continuousOn_fderiv_apply_add_apply_ray {g : E × F → E →L[�
     continuousOn_const |>.add ((hg.continuous.comp_continuousOn hgraph).clm_apply
       continuousOn_const)
 
-/-- **The variational equation along a ray, integrated.** Let `α` be `C¹` on an open set `U` and
-solve the total differential equation `D α y = g (y, α y)` in the radial direction `y - x₀` at
-every point of `U`, and let the segment `x₀ + [0, 1] • z` lie in `U`. Then along that segment the
-derivative of `α` in the direction `w`, scaled by the time `t`, is the integral below. It is the
-derivative in `s` at `s = 0` of `α` along the ray in the direction `z + s • w`, computed by
-differentiating under the integral sign the equation that `α` solves along that ray. -/
+/-- *The variational equation along a ray, integrated.* Let {lean}`α` be $`C^1` on an open set
+{lean}`U` and solve the total differential equation $`D \alpha(y) = g(y, \alpha(y))` in the radial
+direction $`y - x_0` at every point of {lean}`U`, and let the segment $`x_0 + [0, 1] \cdot z` lie in
+{lean}`U`. Then along that segment the derivative of {lean}`α` in the direction {lean}`w`, scaled by
+the time {lean}`t`, is the integral below. It is the derivative in $`s` at $`s = 0` of {lean}`α`
+along the ray in the direction $`z + s \cdot w`, computed by differentiating under the integral sign
+the equation that {lean}`α` solves along that ray. -/
 private theorem smul_fderiv_apply_eq_intervalIntegral [CompleteSpace F] {g : E × F → E →L[ℝ] F}
     (hg : ContDiff ℝ 1 g) {α : E → F} {U : Set E} (hU : IsOpen U) (hα : ContDiffOn ℝ 1 α U)
     {x₀ z : E} (hseg : ∀ t ∈ Icc (0 : ℝ) 1, x₀ + t • z ∈ U)
@@ -308,12 +326,13 @@ private theorem smul_fderiv_apply_eq_intervalIntegral [CompleteSpace F] {g : E �
   refine h1.unique ?_
   simpa only [hG, hP] using h2
 
-/-- **The defect of a radial solution along a ray.** Let `α` be `C¹` on an open set `U` and solve
-the total differential equation `D α y = g (y, α y)` in the radial direction `y - x₀` on `U`, and
-let the segment `x₀ + [0, 1] • z` lie in `U`. Along the ray `s ↦ x₀ + s • z`, the defect
-`s • (D α - g (·, α ·))`, applied to a fixed vector `w`, solves a linear ordinary differential
-equation from the right at every time `t ∈ [0, 1)` at which the Frobenius integrability condition
-holds at the corresponding point of the graph. -/
+/-- *The defect of a radial solution along a ray.* Let {lean}`α` be $`C^1` on an open set {lean}`U`
+and solve the total differential equation $`D \alpha(y) = g(y, \alpha(y))` in the radial direction
+$`y - x_0` on {lean}`U`, and let the segment $`x_0 + [0, 1] \cdot z` lie in {lean}`U`. Along the ray
+$`s \mapsto x_0 + s \cdot z`, the defect $`s \cdot (D \alpha - g (\cdot, \alpha \cdot))`, applied to
+a fixed vector {lean}`w`, solves a linear ordinary differential equation from the right at every
+time $`t \in [0, 1)` at which the Frobenius integrability condition holds at the corresponding point
+of the graph. -/
 private theorem hasDerivWithinAt_smul_radialDefect [CompleteSpace F] {g : E × F → E →L[ℝ] F}
     (hg : ContDiff ℝ 1 g) {α : E → F} {U : Set E} (hU : IsOpen U) (hα : ContDiffOn ℝ 1 α U)
     {x₀ z : E} (hseg : ∀ t ∈ Icc (0 : ℝ) 1, x₀ + t • z ∈ U)
@@ -367,11 +386,12 @@ private theorem hasDerivWithinAt_smul_radialDefect [CompleteSpace F] {g : E × F
     rw [← Prod.smul_mk, map_smul, smul_apply]
   linear_combination (norm := module) a1 - a2 - t • i1 + a3
 
-/-- **From the radial equation to the total differential equation.** Let `α` be `C¹` on an open
-set `U` and solve the total differential equation `D α y = g (y, α y)` in the radial direction
-`y - x₀` at every point of `U`, where `g` is `C¹` and globally Lipschitz. If the Frobenius
-integrability condition holds along the graph of `α` over `U`, then `α` solves the full equation
-at every point `x` whose segment from `x₀` lies in `U`. -/
+/-- *From the radial equation to the total differential equation.* Let {lean}`α` be $`C^1` on an
+open set {lean}`U` and solve the total differential equation $`D \alpha(y) = g(y, \alpha(y))` in the
+radial direction $`y - x_0` at every point of {lean}`U`, where {lean}`g` is $`C^1` and globally
+Lipschitz. If the Frobenius integrability condition holds along the graph of {lean}`α` over
+{lean}`U`, then {lean}`α` solves the full equation at every point {lean}`x` whose segment from
+{lean}`x₀` lies in {lean}`U`. -/
 private theorem fderiv_eq_of_radial [CompleteSpace F] {g : E × F → E →L[ℝ] F} {K : ℝ≥0}
     (hg : ContDiff ℝ 1 g) (hgK : LipschitzWith K g) {α : E → F} {U : Set E} (hU : IsOpen U)
     (hα : ContDiffOn ℝ 1 α U) {x₀ x : E} (hseg : ∀ t ∈ Icc (0 : ℝ) 1, x₀ + t • (x - x₀) ∈ U)
@@ -422,10 +442,11 @@ private theorem fderiv_eq_of_radial [CompleteSpace F] {g : E × F → E →L[ℝ
     (by simp) (right_mem_Icc.2 zero_le_one)
   simpa [sub_eq_zero] using heq
 
-/-- **Uniqueness in the local Frobenius theorem.** Two solutions of the total differential
-equation `D u x = f (x, u x)` near `x₀` taking the same value at `x₀` agree near `x₀`, as soon as
-`f` is Lipschitz near `(x₀, u₁ x₀)`. Neither integrability nor finite dimensionality is needed:
-along each ray from `x₀` both solutions solve the same ordinary differential equation. -/
+/-- *Uniqueness in the local Frobenius theorem.* Two solutions of the total differential equation
+$`D u(x) = f(x, u(x))` near {lean}`x₀` taking the same value at {lean}`x₀` agree near {lean}`x₀`, as
+soon as {lean}`f` is Lipschitz near {lean}`(x₀, u₁ x₀)`. Neither integrability nor finite
+dimensionality is needed: along each ray from {lean}`x₀` both solutions solve the same ordinary
+differential equation. -/
 theorem eventuallyEq_of_eventually_hasFDerivAt {f : E × F → E →L[ℝ] F} {u₁ u₂ : E → F} {x₀ : E}
     {K : ℝ≥0} {s : Set (E × F)} (hs : s ∈ 𝓝 (x₀, u₁ x₀)) (hf : LipschitzOnWith K f s)
     (hu₁ : ∀ᶠ x in 𝓝 x₀, HasFDerivAt u₁ (f (x, u₁ x)) x)
@@ -476,10 +497,11 @@ theorem eventuallyEq_of_eventually_hasFDerivAt {f : E × F → E →L[ℝ] F} {u
     (by simpa using h₀) (right_mem_Icc.2 zero_le_one)
   simpa using heq
 
-/-- **Rescaling time along a ray rescales the parameter.** Let `c z`, for `z` in a ball, be
-continuous curves starting at `p₀` which solve the system `(ξ, b)' = (z, g (ξ, b) z)` on `[0, 1)`,
-where `g` is globally Lipschitz. Then for `t ∈ [0, 1]` the curve attached to `t • z` reaches at
-time `1` the point which the curve attached to `z` reaches at time `t`. -/
+/-- *Rescaling time along a ray rescales the parameter.* Let {lean}`c z`, for {lean}`z` in a ball,
+be continuous curves starting at {lean}`p₀` which solve the system $`(\xi, b)' = (z, g (\xi, b) z)`
+on $`[0, 1)`, where {lean}`g` is globally Lipschitz. Then for $`t \in [0, 1]` the curve attached to
+$`t \cdot z` reaches at time $`1` the point which the curve attached to {lean}`z` reaches at time
+{lean}`t`. -/
 private theorem rayFamily_smul_apply_one {g : E × F → E →L[ℝ] F} {K : ℝ≥0}
     (hgK : LipschitzWith K g) {r : ℝ} {p₀ : E × F} {c : E → ℝ → E × F}
     (hcont : ∀ z, Continuous (c z)) (hc0 : ∀ z ∈ Metric.ball (0 : E) r, c z 0 = p₀)
@@ -514,13 +536,15 @@ private theorem rayFamily_smul_apply_one {g : E × F → E →L[ℝ] F} {K : ℝ
       (fun s' (hs' : s ≤ s') ↦ mul_le_mul_of_nonneg_left hs' ht.1)
     exact this.congr_deriv (by simp [Prod.smul_mk, map_smul])
 
-/-- **The Frobenius condition for a second-order system.** Let `f` describe a second-order
-equation `D²φ(y) = B(y, φ y, Dφ y)` as the first-order system `D(φ, α) = f(y, φ, α)` for the value
-and the differential, so that `(f p u).1 = α u` and `(f p u).2 v = B(p)(u, v)` is symmetric. Let
-`φ` be `C²` at `y` with value `c`, differential `α` and second derivative `B(y, c, α)` at `y`.
-If, along `φ`, the derivatives at `y` of
-`z ↦ B(z, φ z, Dφ z)(u, v)` are symmetric in the direction of differentiation and the second slot,
-then `f` satisfies the Frobenius integrability condition at `(y, c, α)`. -/
+/-- *The Frobenius condition for a second-order system.* Let {lean}`f` describe a second-order
+equation $`D^2\varphi(y) = B(y, \varphi(y), D\varphi(y))` as the first-order system
+$`D(\varphi, \alpha) = f(y, \varphi, \alpha)` for the value and the differential, so that
+$`(f(p)(u))_1 = \alpha(u)` and $`(f(p)(u))_2(v) = B(p)(u, v)` is symmetric. Let {lean}`φ` be $`C^2`
+at {lean}`y` with value $`c`, differential $`\alpha` and second derivative $`B(y, c, \alpha)` at
+{lean}`y`. If, along {lean}`φ`, the derivatives at {lean}`y` of
+$`z \mapsto B(z, \varphi(z), D\varphi(z))(u, v)` are symmetric in the direction of differentiation
+and the second slot, then {lean}`f` satisfies the Frobenius integrability condition at
+$`(y, c, \alpha)`. -/
 theorem isFrobeniusIntegrableAt_of_fderiv_apply_snd_comm
     {f : E × F × (E →L[ℝ] F) → E →L[ℝ] F × (E →L[ℝ] F)}
     (hfst : ∀ p u, (f p u).1 = p.2.2 u) (hsnd : ∀ p u v, (f p u).2 v = (f p v).2 u)
@@ -856,10 +880,10 @@ section FiniteDimensionalPolymorphic
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **A smooth local family of Frobenius solutions.** Under the hypotheses of the local
-Frobenius theorem, the solutions through `(x₀, y)` for `y` near `y₀` can be chosen to depend
-smoothly on both `x` and `y` on one open neighbourhood. The value at `x₀` is the parameter `y`,
-and every nearby fixed-parameter slice solves the total differential equation. -/
+/-- *A smooth local family of Frobenius solutions.* Under the hypotheses of the local Frobenius
+theorem, the solutions through $`(x_0, y)` for $`y` near {lean}`y₀` can be chosen to depend smoothly
+on both $`x` and $`y` on one open neighbourhood. The value at {lean}`x₀` is the parameter $`y`, and
+every nearby fixed-parameter slice solves the total differential equation. -/
 theorem exists_contDiffOn_solution_family_of_isFrobeniusIntegrableAt
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {n : ℕ∞}
     {f : E × F → E →L[ℝ] F} {s : Set (E × F)} {x₀ : E} {y₀ : F}
@@ -919,10 +943,11 @@ theorem exists_contDiffOn_solution_family_of_isFrobeniusIntegrableAt
   ext v
   simp [u, f₀, κP, κL]
 
-/-- **The local Frobenius theorem.** Let `E` and `F` be finite-dimensional real normed spaces and
-let `f : E × F → (E →L[ℝ] F)` be `C^(n+1)` near `(x₀, y₀)`, for instance `C¹`. If `f` satisfies the
-Frobenius integrability condition near `(x₀, y₀)`, then the total differential equation
-`D u x = f (x, u x)` has a local solution `u` with `u x₀ = y₀`, which is `C^(n+1)` at `x₀`. -/
+/-- *The local Frobenius theorem.* Let {lean}`E` and {lean}`F` be finite-dimensional real normed
+spaces and let {lean}`f : E × F → (E →L[ℝ] F)` be $`C^{n+1}` near $`(x_0, y_0)`, for instance
+$`C^1`. If {lean}`f` satisfies the Frobenius integrability condition near $`(x_0, y_0)`, then the
+total differential equation $`D u(x) = f(x, u(x))` has a local solution $`u` with $`u x_0 = y_0`,
+which is $`C^{n+1}` at {lean}`x₀`. -/
 theorem exists_eventually_hasFDerivAt_of_isFrobeniusIntegrableAt [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ F] {n : ℕ∞} {f : E × F → E →L[ℝ] F} {s : Set (E × F)}
     {x₀ : E} {y₀ : F} (hf : ContDiffOn ℝ (n + 1) f s) (hs : s ∈ 𝓝 (x₀, y₀))
@@ -959,9 +984,9 @@ private theorem hasFDerivAt_graph_of_solution_family {n : ℕ∞}
     (hasFDerivAt_id y₀).congr_of_eventuallyEq huinit'
   exact (husmooth.differentiableAt (by simp)).hasFDerivAt_fst_prodMk_of_slices hx hy
 
-/-- **Flat coordinates for an integrable graph field.** The smooth family of Frobenius solutions
-defines a local coordinate change `e (x, y) = (x, u (x, y))`, of class `C^(n+1)` with inverse of
-class `C^(n+1)` on its whole domain, fixing the base point. Its horizontal slices have derivative
+/-- *Flat coordinates for an integrable graph field.* The smooth family of Frobenius solutions
+defines a local coordinate change $`e(x, y) = (x, u(x, y))`, of class $`C^{n+1}` with inverse of
+class $`C^{n+1}` on its whole domain, fixing the base point. Its horizontal slices have derivative
 equal to the prescribed graph field. -/
 theorem exists_frobenius_flat_coordinate [FiniteDimensional ℝ E] [FiniteDimensional ℝ F]
     {n : ℕ∞} {f : E × F → E →L[ℝ] F} {s : Set (E × F)} {x₀ : E} {y₀ : F}
@@ -999,11 +1024,11 @@ theorem exists_frobenius_flat_coordinate [FiniteDimensional ℝ E] [FiniteDimens
   rw [hefun]
   simpa only [id_eq] using (hasFDerivAt_id p.1).prodMk (husol p (hesourceU hp))
 
-/-- **The Frobenius theorem for total differential equations.** Let `E` and `F` be
-finite-dimensional real normed spaces and let `f : E × F → (E →L[ℝ] F)` be `C^(n+1)` near `p₀`,
-for instance `C¹`. The total differential equation `D u x = f (x, u x)` has a local solution
-through every point near `p₀` if and only if `f` satisfies the Frobenius integrability condition
-near `p₀`. -/
+/-- *The Frobenius theorem for total differential equations.* Let {lean}`E` and {lean}`F` be
+finite-dimensional real normed spaces and let {lean}`f : E × F → (E →L[ℝ] F)` be $`C^{n+1}` near
+{lean}`p₀`, for instance $`C^1`. The total differential equation $`D u(x) = f(x, u(x))` has a local
+solution through every point near {lean}`p₀` if and only if {lean}`f` satisfies the Frobenius
+integrability condition near {lean}`p₀`. -/
 theorem eventually_exists_hasFDerivAt_iff_eventually_isFrobeniusIntegrableAt
     [FiniteDimensional ℝ E] [FiniteDimensional ℝ F] {n : ℕ∞}
     {f : E × F → E →L[ℝ] F} {s : Set (E × F)} {p₀ : E × F}

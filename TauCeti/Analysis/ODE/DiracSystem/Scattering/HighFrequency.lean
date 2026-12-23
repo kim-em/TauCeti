@@ -12,14 +12,16 @@ import TauCeti.MeasureTheory.Function.Lp.Convolution.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 
+set_option doc.verso true
+
 /-!
 # High-frequency asymptotics of the Dirac transmission coefficient
 
-For a square-integrable potential `q` on `[0,t]` with `t ≥ 0`, the quantity
-`y (a(t, i y) - 1)` tends to `(1/2) ∫₀ᵗ |q(r)|² dr` as `y → +∞`. This identifies the
-first inverse-frequency correction to the transmission coefficient. The proof uses strong
-`L²` convergence of the mass-normalized one-sided exponential kernels and Young's inequality
-to control the error from replacing the backward transmission entry by one.
+For a square-integrable potential $`q` on $`[0,t]` with $`t \ge 0`, the quantity
+$`y\,(a(t, i y) - 1)` tends to $`\frac{1}{2} \int_0^t |q(r)|^2 \, dr` as $`y \to +\infty`. This
+identifies the first inverse-frequency correction to the transmission coefficient. The proof uses
+strong $`L^2` convergence of the mass-normalized one-sided exponential kernels and Young's
+inequality to control the error from replacing the backward transmission entry by one.
 -/
 
 public section
@@ -246,9 +248,9 @@ private theorem tendsto_backwardConvolution_volterraInput
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with y hy
   simp only [D, dite_eq_left hy, map_sub, add_sub_cancel]
 
-/-- For a complex square-integrable potential on `[0,t]`, the first inverse-frequency
+/-- For a complex square-integrable potential on $`[0,t]`, the first inverse-frequency
 correction to the transmission coefficient on the positive imaginary axis converges to
-half the squared `L²` mass of the potential. -/
+half the squared $`L^2` mass of the potential. -/
 theorem tendsto_ofReal_mul_diracScatteringA_sub_one_mul_I
     (hq : MemLp q 2 (volume.restrict (Icc 0 t))) (ht : 0 ≤ t) :
     Tendsto (fun y : ℝ ↦ (y : ℂ) * (diracScatteringA q t (y * I) - 1))

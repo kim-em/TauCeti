@@ -8,36 +8,41 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Basic
 public import Mathlib.Order.Filter.AtTopBot.Basic
 
+set_option doc.verso true
+
 /-!
 # Stable sequences and condition numbers in normed rings
 
-A sequence `aₙ` of elements of normed rings is *stable* (`TauCeti.IsStableSequence`) when its
-members are eventually invertible and their inverses are uniformly bounded in norm. This is the
-notion that governs approximation methods such as the finite-section method: a stable sequence of
-approximating matrices has uniformly bounded condition numbers
-`κ(aₙ) = ‖aₙ‖ ‖aₙ⁻¹‖` (`TauCeti.conditionNumber`) as soon as its norms are bounded.
+A sequence $`a_n` of elements of normed rings is _stable_ ({forward}`TauCeti.IsStableSequence`)
+when its members are eventually invertible and their inverses are uniformly bounded in norm. This
+is the notion that governs approximation methods such as the finite-section method: a stable
+sequence of approximating matrices has uniformly bounded condition numbers
+$`\kappa(a_n) = \|a_n\| \|a_n^{-1}\|` ({forward}`TauCeti.conditionNumber`) as soon as its norms
+are bounded.
 
-Stability is invariant under `star`. The operator-level characterization of stability by
-uniform lower bounds is in `TauCeti.Analysis.Normed.Operator.StableSequence`.
+Stability is invariant under {name}`star`. The operator-level characterization of stability by
+uniform lower bounds is in {module -checked}`TauCeti.Analysis.Normed.Operator.StableSequence`.
 
 ## Main definitions
 
-* `TauCeti.conditionNumber a`: the condition number `‖a‖ ‖a⁻¹‖`, with value `0` at a non-unit.
-* `TauCeti.IsStableSequence a`: eventual invertibility with uniformly bounded inverse norms.
+* {forward_lean}`TauCeti.conditionNumber a`: the condition number $`\|a\| \|a^{-1}\|`, with value
+  $`0` at a non-unit.
+* {forward_lean}`TauCeti.IsStableSequence a`: eventual invertibility with uniformly bounded
+  inverse norms.
 
 ## Main results
 
-* `TauCeti.one_le_conditionNumber`: units have condition number at least one.
-* `TauCeti.IsStableSequence.exists_conditionNumber_le`: a bounded stable sequence has uniformly
-  bounded condition numbers.
-* `TauCeti.isStableSequence_star_iff`: a sequence in normed star rings is stable exactly when the
-  sequence of its stars is.
+* {forward}`TauCeti.one_le_conditionNumber`: units have condition number at least one.
+* {forward}`TauCeti.IsStableSequence.exists_conditionNumber_le`: a bounded stable sequence has
+  uniformly bounded condition numbers.
+* {forward}`TauCeti.isStableSequence_star_iff`: a sequence in normed star rings is stable exactly
+  when the sequence of its stars is.
 
 ## References
 
-* A. Böttcher and B. Silbermann, *Introduction to Large Truncated Toeplitz Matrices*,
+* A. Böttcher and B. Silbermann, _Introduction to Large Truncated Toeplitz Matrices_,
   Section 1.4, for stability of approximating sequences.
-* R. Hagen, S. Roch and B. Silbermann, *C*-Algebras and Numerical Analysis*, Section 1.2.
+* R. Hagen, S. Roch and B. Silbermann, _$`C^*`-Algebras and Numerical Analysis_, Section 1.2.
 -/
 
 public section
@@ -50,8 +55,8 @@ section ConditionNumber
 
 variable {R : Type*} [NormedRing R]
 
-/-- The condition number `‖a‖ ‖a⁻¹‖` of an element of a normed ring. Since `Ring.inverse` sends
-non-units to zero, a non-unit has condition number `0`. -/
+/-- The condition number $`\|a\| \|a^{-1}\|` of an element of a normed ring. Since
+{name}`Ring.inverse` sends non-units to zero, a non-unit has condition number $`0`. -/
 noncomputable def conditionNumber (a : R) : ℝ :=
   ‖a‖ * ‖Ring.inverse a‖
 
@@ -68,7 +73,7 @@ theorem conditionNumber_of_not_isUnit {a : R} (ha : ¬IsUnit a) : conditionNumbe
 theorem conditionNumber_one [NormOneClass R] : conditionNumber (1 : R) = 1 := by
   simp [conditionNumber]
 
-/-- A unit of a normed ring with `‖1‖ = 1` has condition number at least one. -/
+/-- A unit of a normed ring with $`\|1\| = 1` has condition number at least one. -/
 theorem one_le_conditionNumber [NormOneClass R] {a : R} (ha : IsUnit a) :
     1 ≤ conditionNumber a := by
   calc
@@ -81,8 +86,8 @@ section StableSequence
 
 variable {R : ℕ → Type*} [∀ n, NormedRing (R n)]
 
-/-- A sequence `aₙ` in normed rings is *stable* when, for all sufficiently large `n`, `aₙ` is
-invertible and the norms `‖aₙ⁻¹‖` are bounded uniformly in `n`. -/
+/-- A sequence $`a_n` in normed rings is _stable_ when, for all sufficiently large $`n`, $`a_n` is
+invertible and the norms $`\|a_n^{-1}\|` are bounded uniformly in $`n`. -/
 def IsStableSequence (a : ∀ n, R n) : Prop :=
   ∃ M : ℝ, ∀ᶠ n in atTop, IsUnit (a n) ∧ ‖Ring.inverse (a n)‖ ≤ M
 

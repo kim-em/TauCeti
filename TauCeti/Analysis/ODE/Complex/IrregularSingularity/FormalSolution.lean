@@ -15,90 +15,102 @@ import TauCeti.Analysis.SpecialFunctions.Complex.Exp.Limits
 import TauCeti.RingTheory.PowerSeries.Basic
 import TauCeti.RingTheory.PowerSeries.Derivative
 import TauCeti.RingTheory.PowerSeries.Trunc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal solutions at an irregular singularity of rank one
 
-Consider `w'' + f(z) w' + g(z) w = 0` near `z = ∞`, where `f(z) = ∑ fₛ z⁻ˢ` and
-`g(z) = ∑ gₛ z⁻ˢ` converge for `|z| > a` (the setting of DLMF §2.7(ii)). When `f₀`, `g₀` and `g₁`
-are not all zero, infinity is then an irregular singularity of rank one, and the equation has
-formal solutions (DLMF 2.7.8)
+Consider $`w'' + f(z) w' + g(z) w = 0` near $`z = \infty`, where $`f(z) = \sum f_s z^{-s}` and
+$`g(z) = \sum g_s z^{-s}` converge for $`|z| > a` (the setting of DLMF §2.7(ii)). When $`f_0`,
+$`g_0` and $`g_1` are not all zero, infinity is then an irregular singularity of rank one, and the
+equation has formal solutions (DLMF 2.7.8)
 
-`exp(κ z) z^μ ∑ aₛ z⁻ˢ`,
+$`\exp(\kappa z) z^{\mu} \sum a_s z^{-s}`,
 
-where `κ` is a root of the characteristic equation `κ² + f₀ κ + g₀ = 0` (2.7.9),
-`μ = -(κ f₁ + g₁) / (f₀ + 2κ)` (2.7.10), and the coefficients are determined by `a₀ = 1` and the
-recursion (2.7.11)
+where $`\kappa` is a root of the characteristic equation $`\kappa^2 + f_0 \kappa + g_0 = 0` (2.7.9),
+$`\mu = -(\kappa f_1 + g_1) / (f_0 + 2\kappa)` (2.7.10), and the coefficients are determined by
+$`a_0 = 1` and the recursion (2.7.11)
 
-`(f₀ + 2κ) s aₛ = (s - μ) (s - 1 - μ) aₛ₋₁ + ∑_{k=1}^{s} (κ fₖ₊₁ + gₖ₊₁ - (s - k - μ) fₖ) aₛ₋ₖ`.
+$`(f_0 + 2\kappa) s a_s = (s - \mu) (s - 1 - \mu) a_{s-1} + \sum_{k=1}^s (\kappa f_{k+1} + g_{k+1} - (s - k - \mu) f_k) a_{s-k}`.
 
-This requires the two characteristic roots to be distinct, `f₀ + 2κ ≠ 0`. The actual solutions
-with these asymptotic expansions are obtained, for convergent `f` and `g`, from the truncations by
-solving a Volterra integral equation for the error, with the residual of the truncation as the
-forcing term (Olver, Chapter 7, §2).
+This requires the two characteristic roots to be distinct, $`f_0 + 2\kappa \ne 0`. The actual
+solutions with these asymptotic expansions are obtained, for convergent $`f` and $`g`, from the
+truncations by solving a Volterra integral equation for the error, with the residual of the
+truncation as the forcing term (Olver, Chapter 7, §2).
 
 This file proves the formal part and the residual estimate. The formal part uses only the
-coefficient sequences, recorded as formal power series `F` and `G` in the variable `X = z⁻¹`, and
-holds over any commutative ring, respectively any field of characteristic zero for the
+coefficient sequences, recorded as formal power series $`F` and $`G` in the variable $`X = z^{-1}`,
+and holds over any commutative ring, respectively any field of characteristic zero for the
 normalized coefficients. The residual estimate needs only the finite asymptotic expansions
-`f(z) = ∑_{k ≤ N} fₖ z⁻ᵏ + O(z^{-N-1})` and likewise for `g`, and only along the region where the
-residual is wanted.
+$`f(z) = \sum_{k \le N} f_k z^{-k} + O(z^{-N-1})` and likewise for $`g`, and only along the region
+where the residual is wanted.
 
-Solutions are written in the logarithmic coordinate `z = exp ζ`. There `z^μ = exp(μ ζ)` needs no
-choice of branch, the truncations are entire functions of `ζ`, and `w(e^ζ) = W(ζ)` turns the
-equation into `W'' + (e^ζ f(e^ζ) - 1) W' + e^{2ζ} g(e^ζ) W = 0`. The residual estimates hold along
-any filter `l ≤ comap re atTop`, that is as `Re ζ → +∞` in a region chosen by `l`, provided the
-expansions of `f` and `g` hold along `l` after the substitution `z = e^ζ`. For `l = comap re atTop`
-this asks for expansions as `z → ∞` in all directions and gives estimates uniform in `Im ζ`; for
-a log strip `Re ζ → +∞` with `Im ζ` bounded, which is `z → ∞` in a sector, expansions in that
-sector suffice. Expansions as `z → ∞` in all directions give the hypotheses along every such `l`
-by composition with `Complex.tendsto_exp_comap_re_atTop`.
+Solutions are written in the logarithmic coordinate $`z = \exp \zeta`. There
+$`z^{\mu} = \exp(\mu \zeta)` needs no choice of branch, the truncations are entire functions of
+$`\zeta`, and $`w(e^{\zeta}) = W(\zeta)` turns the equation into
+$`W'' + (e^{\zeta} f(e^{\zeta}) - 1) W' + e^{2\zeta} g(e^{\zeta}) W = 0`. The residual estimates
+hold along any filter $`l \le \operatorname{comap}(\operatorname{re}, \operatorname{atTop})`, that
+is as $`\operatorname{Re} \zeta \to +\infty` in a region chosen by $`l`, provided the expansions of
+$`f` and $`g` hold along $`l` after the substitution $`z = e^{\zeta}`. For
+$`l = \operatorname{comap}(\operatorname{re}, \operatorname{atTop})` this asks for expansions as
+$`z \to \infty` in all directions and gives estimates uniform in $`\operatorname{Im} \zeta`; for a
+log strip $`\operatorname{Re} \zeta \to +\infty` with $`\operatorname{Im} \zeta` bounded, which is
+$`z \to \infty` in a sector, expansions in that sector suffice. Expansions as $`z \to \infty` in all
+directions give the hypotheses along every such $`l` by composition with
+{name}`Complex.tendsto_exp_comap_re_atTop`.
 
 ## Main definitions
 
-* `TauCeti.rankOneOperator F G κ μ`: the linear operator
-  `A ↦ X² (θ - μ) (θ - μ + 1) A - X (2κ + F) (θ - μ) A + (κ² + κ F + G) A`, with `θ = X d/dX`,
-  obtained by substituting `exp(κ z) z^μ A(z⁻¹)` into the equation.
-* `TauCeti.rankOneCoeff F G κ μ`: the candidate coefficient sequence of DLMF 2.7.11, normalized
-  by `a₀ = 1`.
-* `TauCeti.rankOneFormalSolutionTrunc κ μ a N`: the truncation
-  `exp(κ e^ζ + μ ζ) ∑_{s<N} aₛ e^{-sζ}`.
+* {forward_lean}`TauCeti.rankOneOperator F G κ μ`: the linear operator
+  $`A \mapsto X^2 (\theta - \mu) (\theta - \mu + 1) A - X (2\kappa + F) (\theta - \mu) A + (\kappa^2 + \kappa F + G) A`,
+  with $`\theta = X \frac{d}{dX}`, obtained by substituting $`\exp(\kappa z) z^{\mu} A(z^{-1})` into
+  the equation.
+* {forward_lean}`TauCeti.rankOneCoeff F G κ μ`: the candidate coefficient sequence of DLMF 2.7.11,
+  normalized by $`a_0 = 1`.
+* {forward_lean}`TauCeti.rankOneFormalSolutionTrunc κ μ a N`: the truncation
+  $`\exp(\kappa e^{\zeta} + \mu \zeta) \sum_{s<N} a_s e^{-s\zeta}`.
 
 ## Main results
 
-* `TauCeti.coeff_zero_rankOneOperator`, `TauCeti.coeff_one_rankOneOperator`,
-  `TauCeti.coeff_add_two_rankOneOperator`: the coefficients of the formal operator, which give
-  2.7.9, 2.7.10 and 2.7.11.
-* `TauCeti.mul_rankOneCoeff`: the recursion 2.7.11, and `TauCeti.eq_rankOneCoeff_of_forall_mul_eq`:
-  for `f₀ + 2κ ≠ 0` it determines the sequence from `a₀ = 1`.
-* `TauCeti.rankOneOperator_mk_rankOneCoeff`: under 2.7.9 and 2.7.10 with distinct roots, the
-  series with the coefficients of 2.7.11 is a formal solution.
-* `TauCeti.eq_rankOneCoeff_of_rankOneOperator_eq_zero`: for fixed `κ` and `μ` with
-  `f₀ + 2κ ≠ 0`, that is a simple root `κ`, it is the only formal solution with `a₀ = 1`.
-* `TauCeti.hasDerivAt_rankOneFormalSolutionTrunc`,
-  `TauCeti.hasDerivAt_deriv_rankOneFormalSolutionTrunc`: the first two derivatives of the
+* {forward}`TauCeti.coeff_zero_rankOneOperator`, {forward}`TauCeti.coeff_one_rankOneOperator`,
+  {forward}`TauCeti.coeff_add_two_rankOneOperator`: the coefficients of the formal operator, which
+  give 2.7.9, 2.7.10 and 2.7.11.
+* {forward}`TauCeti.mul_rankOneCoeff`: the recursion 2.7.11, and
+  {forward}`TauCeti.eq_rankOneCoeff_of_forall_mul_eq`: for $`f_0 + 2\kappa \ne 0` it determines the
+  sequence from $`a_0 = 1`.
+* {forward}`TauCeti.rankOneOperator_mk_rankOneCoeff`: under 2.7.9 and 2.7.10 with distinct roots,
+  the series with the coefficients of 2.7.11 is a formal solution.
+* {forward}`TauCeti.eq_rankOneCoeff_of_rankOneOperator_eq_zero`: for fixed $`\kappa` and $`\mu` with
+  $`f_0 + 2\kappa \ne 0`, that is a simple root $`\kappa`, it is the only formal solution with
+  $`a_0 = 1`.
+* {forward}`TauCeti.hasDerivAt_rankOneFormalSolutionTrunc`,
+  {forward}`TauCeti.hasDerivAt_deriv_rankOneFormalSolutionTrunc`: the first two derivatives of the
   truncation.
-* `TauCeti.isBigO_rankOneFormalSolutionTrunc_residual_sub`: for arbitrary coefficients, the
-  residual of the truncation after `N` terms is, up to `O(exp(κ e^ζ + (μ + 1 - N) ζ))`, given by
-  the first `N + 1` coefficients of the formal operator applied to the `N`-term truncation of the
-  series.
-* `TauCeti.isBigO_rankOneFormalSolutionTrunc_residual`,
-  `TauCeti.isBigO_rankOneFormalSolutionTrunc_rankOneCoeff_residual`: for a formal solution the
-  residual of the truncation after `N` terms is `O(exp(κ e^ζ + (μ + 1 - N) ζ))` as `Re ζ → +∞`,
-  that is `O(e^{κ z} z^{μ - N - 1})` in the original variable.
+* {forward}`TauCeti.isBigO_rankOneFormalSolutionTrunc_residual_sub`: for arbitrary coefficients, the
+  residual of the truncation after $`N` terms is, up to
+  $`O(\exp(\kappa e^{\zeta} + (\mu + 1 - N) \zeta))`, given by the first $`N + 1` coefficients of
+  the formal operator applied to the $`N`-term truncation of the series.
+* {forward}`TauCeti.isBigO_rankOneFormalSolutionTrunc_residual`,
+  {forward}`TauCeti.isBigO_rankOneFormalSolutionTrunc_rankOneCoeff_residual`: for a formal solution
+  the residual of the truncation after $`N` terms is
+  $`O(\exp(\kappa e^{\zeta} + (\mu + 1 - N) \zeta))` as $`\operatorname{Re} \zeta \to +\infty`, that
+  is $`O(e^{\kappa z} z^{\mu - N - 1})` in the original variable.
 
 ## Implementation notes
 
-The truncation is `exp(κ e^ζ + μ ζ) p(e^{-ζ})` for the polynomial `p` of the first `N`
-coefficients, and `d/dζ` acts on `p(e^{-ζ})` as `-θ`. Multiplied by `e^{-2ζ}`, the residual is
-therefore `exp(κ e^ζ + μ ζ)` times the formal operator, applied to `p` and evaluated at `e^{-ζ}`,
-up to the errors in the expansions of `f` and `g`.
+The truncation is $`\exp(\kappa e^{\zeta} + \mu \zeta) p(e^{-\zeta})` for the polynomial $`p` of the
+first $`N` coefficients, and $`\frac{d}{d\zeta}` acts on $`p(e^{-\zeta})` as $`-\theta`. Multiplied
+by $`e^{-2\zeta}`, the residual is therefore $`\exp(\kappa e^{\zeta} + \mu \zeta)` times the formal
+operator, applied to $`p` and evaluated at $`e^{-\zeta}`, up to the errors in the expansions of $`f`
+and $`g`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §2.7(ii), equations (2.7.7)–(2.7.11),
-  <https://dlmf.nist.gov/2.7.ii>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+  {url}`https://dlmf.nist.gov/2.7.ii`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 7, §§1–2.
 -/
 
@@ -115,15 +127,17 @@ section Formal
 
 variable {R : Type*} [CommRing R]
 
-/-- The operator obtained by substituting a formal solution `exp(κ z) z^μ ∑ aₛ z⁻ˢ` into
-`w'' + f(z) w' + g(z) w = 0`, where `f(z) = ∑ fₛ z⁻ˢ` and `g(z) = ∑ gₛ z⁻ˢ` are the formal series
-`F` and `G` in the variable `X = z⁻¹`. With `θ = X d/dX`, it is
+/-- The operator obtained by substituting a formal solution
+$`\exp(\kappa z) z^{\mu} \sum a_s z^{-s}` into $`w'' + f(z) w' + g(z) w = 0`, where
+$`f(z) = \sum f_s z^{-s}` and $`g(z) = \sum g_s z^{-s}` are the formal series {lean}`F` and
+{lean}`G` in the variable $`X = z^{-1}`. With $`\theta = X \frac{d}{dX}`, it is
 
-`A ↦ X² (θ - μ) (θ - μ + 1) A - X (2κ + F) (θ - μ) A + (κ² + κ F + G) A`,
+$`A \mapsto X^2 (\theta - \mu) (\theta - \mu + 1) A - X (2\kappa + F) (\theta - \mu) A + (\kappa^2 + \kappa F + G) A`,
 
-which is `z^{-μ} exp(-κ z)` times the left-hand side of the equation evaluated at
-`exp(κ z) z^μ A(z⁻¹)`. The formal series is a formal solution when this operator vanishes. The
-operator is linear in `A`, so linear combinations of formal solutions are formal solutions. -/
+which is $`z^{-\mu} \exp(-\kappa z)` times the left-hand side of the equation evaluated at
+$`\exp(\kappa z) z^{\mu} A(z^{-1})`. The formal series is a formal solution when this operator
+vanishes. The operator is linear in $`A`, so linear combinations of formal solutions are formal
+solutions. -/
 noncomputable def rankOneOperator (F G : R⟦X⟧) (κ μ : R) : R⟦X⟧ →ₗ[R] R⟦X⟧ where
   toFun A := X ^ 2 * (X * d⁄dX (X * d⁄dX A - C μ * A) - C (μ - 1) * (X * d⁄dX A - C μ * A)) -
     X * (C (2 * κ) + F) * (X * d⁄dX A - C μ * A) + (C (κ ^ 2) + C κ * F + G) * A
@@ -139,8 +153,9 @@ theorem rankOneOperator_apply (F G : R⟦X⟧) (κ μ : R) (A : R⟦X⟧) :
         X * (C (2 * κ) + F) * (X * d⁄dX A - C μ * A) + (C (κ ^ 2) + C κ * F + G) * A := by
   rw [rankOneOperator, LinearMap.coe_mk, AddHom.coe_mk]
 
-/-- If `Xⁿ ∣ A`, the operator applied to `A` agrees with `(κ² + κ F + G) A` modulo `Xⁿ⁺¹`: the
-coefficient of `Xᵐ` in the operator depends on `aₘ` only through `(κ² + κ f₀ + g₀) aₘ`. -/
+/-- If $`X^n \mid A`, the operator applied to {lean}`A` agrees with $`(\kappa^2 + \kappa F + G) A`
+modulo $`X^{n+1}`: the coefficient of $`X^m` in the operator depends on $`a_m` only through
+$`(\kappa^2 + \kappa f_0 + g_0) a_m`. -/
 private lemma X_pow_succ_dvd_rankOneOperator_sub (F G : R⟦X⟧) (κ μ : R) {n : ℕ} {A : R⟦X⟧}
     (hA : X ^ n ∣ A) :
     X ^ (n + 1) ∣ rankOneOperator F G κ μ A - (C (κ ^ 2) + C κ * F + G) * A := by
@@ -154,17 +169,17 @@ private lemma X_pow_succ_dvd_rankOneOperator_sub (F G : R⟦X⟧) (κ μ : R) {n
   · rw [pow_succ', mul_assoc]
     exact mul_dvd_mul_left X (dvd_mul_of_dvd_right h₁ _)
 
-/-- The constant coefficient of the operator is `(κ² + κ f₀ + g₀) a₀`. Over a field, for `a₀ ≠ 0`
-it vanishes exactly when `κ` is a root of the characteristic equation `κ² + f₀ κ + g₀ = 0`
-(DLMF 2.7.9). -/
+/-- The constant coefficient of the operator is $`(\kappa^2 + \kappa f_0 + g_0) a_0`. Over a field,
+for $`a_0 \ne 0` it vanishes exactly when {lean}`κ` is a root of the characteristic equation
+$`\kappa^2 + f_0 \kappa + g_0 = 0` (DLMF 2.7.9). -/
 theorem coeff_zero_rankOneOperator (F G : R⟦X⟧) (κ μ : R) (A : R⟦X⟧) :
     coeff 0 (rankOneOperator F G κ μ A) =
       (κ ^ 2 + κ * coeff 0 F + coeff 0 G) * coeff 0 A := by
   simp [rankOneOperator_apply, coeff_zero_eq_constantCoeff]
 
-/-- The coefficient of `X` in the operator. When `κ² + κ f₀ + g₀ = 0` it is
-`(μ (f₀ + 2κ) + κ f₁ + g₁) a₀`, so over a field, for `a₀ ≠ 0` and a simple root `κ`,
-`f₀ + 2κ ≠ 0`, it vanishes exactly when `μ` is given by DLMF 2.7.10. -/
+/-- The coefficient of {name}`X` in the operator. When $`\kappa^2 + \kappa f_0 + g_0 = 0` it is
+$`(\mu (f_0 + 2\kappa) + \kappa f_1 + g_1) a_0`, so over a field, for $`a_0 \ne 0` and a simple root
+{lean}`κ`, $`f_0 + 2\kappa \ne 0`, it vanishes exactly when {lean}`μ` is given by DLMF 2.7.10. -/
 theorem coeff_one_rankOneOperator (F G : R⟦X⟧) (κ μ : R) (A : R⟦X⟧) :
     coeff 1 (rankOneOperator F G κ μ A) =
       (μ * (coeff 0 F + 2 * κ) + κ * coeff 1 F + coeff 1 G) * coeff 0 A +
@@ -173,9 +188,10 @@ theorem coeff_one_rankOneOperator (F G : R⟦X⟧) (κ μ : R) (A : R⟦X⟧) :
     coeff_zero_eq_constantCoeff_apply]
   ring
 
-/-- The coefficient of `Xˢ⁺²` in the operator. The terms in `aₛ₊₂` and `aₛ₊₁` are displayed
-separately; when `κ² + κ f₀ + g₀ = 0` and `μ (f₀ + 2κ) + κ f₁ + g₁ = 0` they combine to
-`-(s + 1) (f₀ + 2κ) aₛ₊₁`, which gives the recursion of DLMF 2.7.11. -/
+/-- The coefficient of $`X^{s+2}` in the operator. The terms in $`a_{s+2}` and $`a_{s+1}` are
+displayed separately; when $`\kappa^2 + \kappa f_0 + g_0 = 0` and
+$`\mu (f_0 + 2\kappa) + \kappa f_1 + g_1 = 0` they combine to $`-(s + 1) (f_0 + 2\kappa) a_{s+1}`,
+which gives the recursion of DLMF 2.7.11. -/
 theorem coeff_add_two_rankOneOperator (F G : R⟦X⟧) (κ μ : R) (A : R⟦X⟧) (s : ℕ) :
     coeff (s + 2) (rankOneOperator F G κ μ A) =
       (κ ^ 2 + κ * coeff 0 F + coeff 0 G) * coeff (s + 2) A +
@@ -226,18 +242,19 @@ section Coefficients
 
 variable {K : Type*} [Field K]
 
-/-- The candidate coefficients `aₛ` of a formal solution `exp(κ z) z^μ ∑ aₛ z⁻ˢ` of
-`w'' + f(z) w' + g(z) w = 0`, where `f(z) = ∑ fₛ z⁻ˢ` and `g(z) = ∑ gₛ z⁻ˢ` are the formal series
-`F` and `G`, normalized by `a₀ = 1` and defined by solving the recursion of DLMF 2.7.11,
+/-- The candidate coefficients $`a_s` of a formal solution $`\exp(\kappa z) z^{\mu} \sum a_s z^{-s}`
+of $`w'' + f(z) w' + g(z) w = 0`, where $`f(z) = \sum f_s z^{-s}` and $`g(z) = \sum g_s z^{-s}` are
+the formal series {lean}`F` and {lean}`G`, normalized by $`a_0 = 1` and defined by solving the
+recursion of DLMF 2.7.11,
 
-`(f₀ + 2κ) s aₛ = (s - μ) (s - 1 - μ) aₛ₋₁ + ∑_{k=1}^{s} (κ fₖ₊₁ + gₖ₊₁ - (s - k - μ) fₖ) aₛ₋ₖ`,
+$`(f_0 + 2\kappa) s a_s = (s - \mu) (s - 1 - \mu) a_{s-1} + \sum_{k=1}^s (\kappa f_{k+1} + g_{k+1} - (s - k - \mu) f_k) a_{s-k}`,
 
-for `aₛ`. The sequence is defined for all parameters. When `K` has characteristic zero and
-`f₀ + 2κ ≠ 0` it satisfies this recursion (`TauCeti.mul_rankOneCoeff`); for a root `κ` of the
-characteristic equation `κ² + f₀ κ + g₀ = 0` this says that `κ` differs from the other root
-`-f₀ - κ`. In characteristic zero it gives a formal solution when moreover `κ` is a root of the
-characteristic equation and `μ` is given by DLMF 2.7.10
-(`TauCeti.rankOneOperator_mk_rankOneCoeff`). -/
+for $`a_s`. The sequence is defined for all parameters. When {lean}`K` has characteristic zero and
+$`f_0 + 2\kappa \ne 0` it satisfies this recursion ({forward}`TauCeti.mul_rankOneCoeff`); for a root
+{lean}`κ` of the characteristic equation $`\kappa^2 + f_0 \kappa + g_0 = 0` this says that {lean}`κ`
+differs from the other root $`-f_0 - \kappa`. In characteristic zero it gives a formal solution when
+moreover {lean}`κ` is a root of the characteristic equation and {lean}`μ` is given by DLMF 2.7.10
+({forward}`TauCeti.rankOneOperator_mk_rankOneCoeff`). -/
 noncomputable def rankOneCoeff (F G : K⟦X⟧) (κ μ : K) : ℕ → K
   | 0 => 1
   | s + 1 => ((coeff 0 F + 2 * κ) * (s + 1))⁻¹ *
@@ -275,7 +292,8 @@ private lemma sum_Icc_eq_sum_range (F G : K⟦X⟧) (κ μ : K) (a : ℕ → K) 
 
 variable [CharZero K]
 
-/-- The recursion of `TauCeti.rankOneCoeff` with the sum indexed by the earlier coefficient. -/
+/-- The recursion of {name}`TauCeti.rankOneCoeff` with the sum indexed by the earlier coefficient.
+-/
 private lemma mul_rankOneCoeff_succ {F G : K⟦X⟧} {κ : K} (hne : coeff 0 F + 2 * κ ≠ 0) (μ : K)
     (s : ℕ) : (coeff 0 F + 2 * κ) * (s + 1) * rankOneCoeff F G κ μ (s + 1) =
       (s + 1 - μ) * (s - μ) * rankOneCoeff F G κ μ s +
@@ -284,9 +302,10 @@ private lemma mul_rankOneCoeff_succ {F G : K⟦X⟧} {κ : K} (hne : coeff 0 F +
   rw [rankOneCoeff_succ, ← mul_assoc,
     mul_inv_cancel₀ (mul_ne_zero hne (Nat.cast_add_one_ne_zero s)), one_mul]
 
-/-- When `f₀ + 2κ ≠ 0`, the coefficients `TauCeti.rankOneCoeff` satisfy the recursion DLMF 2.7.11,
-`(f₀ + 2κ) s aₛ = (s - μ) (s - 1 - μ) aₛ₋₁ + ∑_{k=1}^{s} (κ fₖ₊₁ + gₖ₊₁ - (s - k - μ) fₖ) aₛ₋ₖ`,
-here at `s + 1` for `s ≥ 0`. -/
+/-- When $`f_0 + 2\kappa \ne 0`, the coefficients {name}`TauCeti.rankOneCoeff` satisfy the recursion
+DLMF 2.7.11,
+$`(f_0 + 2\kappa) s a_s = (s - \mu) (s - 1 - \mu) a_{s-1} + \sum_{k=1}^s (\kappa f_{k+1} + g_{k+1} - (s - k - \mu) f_k) a_{s-k}`,
+here at $`s + 1` for $`s \ge 0`. -/
 theorem mul_rankOneCoeff {F G : K⟦X⟧} {κ : K} (hne : coeff 0 F + 2 * κ ≠ 0) (μ : K) (s : ℕ) :
     (coeff 0 F + 2 * κ) * (s + 1) * rankOneCoeff F G κ μ (s + 1) =
       (s + 1 - μ) * (s - μ) * rankOneCoeff F G κ μ s +
@@ -294,8 +313,8 @@ theorem mul_rankOneCoeff {F G : K⟦X⟧} {κ : K} (hne : coeff 0 F + 2 * κ ≠
           (s + 1 - k - μ) * coeff k F) * rankOneCoeff F G κ μ (s + 1 - k) := by
   rw [mul_rankOneCoeff_succ hne, sum_Icc_eq_sum_range]
 
-/-- When `f₀ + 2κ ≠ 0`, the recursion of DLMF 2.7.11 and `a₀ = 1` determine the sequence: any
-solution `a` is `TauCeti.rankOneCoeff`. -/
+/-- When $`f_0 + 2\kappa \ne 0`, the recursion of DLMF 2.7.11 and $`a_0 = 1` determine the sequence:
+any solution {lean}`a` is {name}`TauCeti.rankOneCoeff`. -/
 theorem eq_rankOneCoeff_of_forall_mul_eq {F G : K⟦X⟧} {κ μ : K} {a : ℕ → K} (ha₀ : a 0 = 1)
     (hne : coeff 0 F + 2 * κ ≠ 0)
     (ha : ∀ s : ℕ, (coeff 0 F + 2 * κ) * (s + 1) * a (s + 1) =
@@ -313,11 +332,11 @@ theorem eq_rankOneCoeff_of_forall_mul_eq {F G : K⟦X⟧} {κ μ : K} {a : ℕ �
       ← mul_rankOneCoeff_succ hne] at h
     exact mul_left_cancel₀ (mul_ne_zero hne (Nat.cast_add_one_ne_zero s)) h
 
-/-- **Formal solutions at an irregular singularity of rank one** (DLMF 2.7.8–2.7.11). If `κ` is a
-root of the characteristic equation `κ² + f₀ κ + g₀ = 0` (2.7.9) different from the other root,
-that is `f₀ + 2κ ≠ 0`, and `μ (f₀ + 2κ) = -(κ f₁ + g₁)` (2.7.10), then the series
-`exp(κ z) z^μ ∑ aₛ z⁻ˢ` with the coefficients `TauCeti.rankOneCoeff` of 2.7.11 is a formal solution
-of `w'' + f(z) w' + g(z) w = 0`. -/
+/-- *Formal solutions at an irregular singularity of rank one* (DLMF 2.7.8–2.7.11). If {lean}`κ` is
+a root of the characteristic equation $`\kappa^2 + f_0 \kappa + g_0 = 0` (2.7.9) different from the
+other root, that is $`f_0 + 2\kappa \ne 0`, and $`\mu (f_0 + 2\kappa) = -(\kappa f_1 + g_1)`
+(2.7.10), then the series $`\exp(\kappa z) z^{\mu} \sum a_s z^{-s}` with the coefficients
+{name}`TauCeti.rankOneCoeff` of 2.7.11 is a formal solution of $`w'' + f(z) w' + g(z) w = 0`. -/
 theorem rankOneOperator_mk_rankOneCoeff {F G : K⟦X⟧} {κ μ : K}
     (hκ : κ ^ 2 + κ * coeff 0 F + coeff 0 G = 0) (hne : coeff 0 F + 2 * κ ≠ 0)
     (hμ : μ * (coeff 0 F + 2 * κ) + κ * coeff 1 F + coeff 1 G = 0) :
@@ -331,10 +350,11 @@ theorem rankOneOperator_mk_rankOneCoeff {F G : K⟦X⟧} {κ μ : K}
     simp only [coeff_mk]
     linear_combination rankOneCoeff F G κ μ (s + 1) * hμ - mul_rankOneCoeff_succ (G := G) hne μ s
 
-/-- The normalized formal solution is unique: for fixed `κ` and `μ` with `f₀ + 2κ ≠ 0`, if
-`exp(κ z) z^μ ∑ bₛ z⁻ˢ` is a formal solution with `b₀ = 1`, then `bₛ` are the coefficients
-`TauCeti.rankOneCoeff` of DLMF 2.7.11. The conditions 2.7.9 and 2.7.10 on `κ` and `μ` are then the
-constant and linear coefficients of the equation `rankOneOperator F G κ μ (mk b) = 0`. -/
+/-- The normalized formal solution is unique: for fixed {lean}`κ` and {lean}`μ` with
+$`f_0 + 2\kappa \ne 0`, if $`\exp(\kappa z) z^{\mu} \sum b_s z^{-s}` is a formal solution with
+$`b_0 = 1`, then $`b_s` are the coefficients {name}`TauCeti.rankOneCoeff` of DLMF 2.7.11. The
+conditions 2.7.9 and 2.7.10 on {lean}`κ` and {lean}`μ` are then the constant and linear coefficients
+of the equation {lean}`rankOneOperator F G κ μ (mk b) = 0`. -/
 theorem eq_rankOneCoeff_of_rankOneOperator_eq_zero {F G : K⟦X⟧} {κ μ : K} {b : ℕ → K}
     (hb : rankOneOperator F G κ μ (mk b) = 0) (hb₀ : b 0 = 1) (hne : coeff 0 F + 2 * κ ≠ 0) :
     b = rankOneCoeff F G κ μ := by
@@ -353,14 +373,16 @@ end Coefficients
 
 /-! ### Truncated formal solutions in logarithmic coordinates -/
 
-/-- The truncation after `N` terms of the formal solution `exp(κ z) z^μ ∑ aₛ z⁻ˢ` of
-`w'' + f(z) w' + g(z) w = 0` at an irregular singularity of rank one at infinity, written in the
-logarithmic coordinate `z = exp ζ`: `exp(κ e^ζ + μ ζ) ∑_{s<N} aₛ e^{-sζ}`. In this coordinate the
-power `z^μ = exp(μ ζ)` needs no choice of branch, and the function is entire. The coefficients `a`
-are arbitrary. Taking `a = TauCeti.rankOneCoeff F G κ μ` gives the coefficients of a formal
-solution under the hypotheses of `TauCeti.rankOneOperator_mk_rankOneCoeff`: `κ` is a simple root
-of the characteristic equation `κ² + f₀ κ + g₀ = 0` (that is, `f₀ + 2κ ≠ 0`) and `μ` is given by
-DLMF 2.7.10. -/
+/-- The truncation after {lean}`N` terms of the formal solution
+$`\exp(\kappa z) z^{\mu} \sum a_s z^{-s}` of $`w'' + f(z) w' + g(z) w = 0` at an irregular
+singularity of rank one at infinity, written in the logarithmic coordinate $`z = \exp \zeta`:
+$`\exp(\kappa e^{\zeta} + \mu \zeta) \sum_{s<N} a_s e^{-s\zeta}`. In this coordinate the power
+$`z^{\mu} = \exp(\mu \zeta)` needs no choice of branch, and the function is entire. The coefficients
+{lean}`a` are arbitrary. Taking {forward_lean}`a = TauCeti.rankOneCoeff F G κ μ` gives the
+coefficients of a formal solution under the hypotheses of
+{name}`TauCeti.rankOneOperator_mk_rankOneCoeff`: {lean}`κ` is a simple root of the characteristic
+equation $`\kappa^2 + f_0 \kappa + g_0 = 0` (that is, $`f_0 + 2\kappa \ne 0`) and
+{lean}`μ` is given by DLMF 2.7.10. -/
 noncomputable def rankOneFormalSolutionTrunc (κ μ : ℂ) (a : ℕ → ℂ) (N : ℕ) (ζ : ℂ) : ℂ :=
   cexp (κ * cexp ζ + μ * ζ) * ∑ s ∈ range N, a s * cexp (-(s * ζ))
 
@@ -375,7 +397,8 @@ theorem rankOneFormalSolutionTrunc_zero (κ μ : ℂ) (a : ℕ → ℂ) :
   ext ζ
   simp [rankOneFormalSolutionTrunc]
 
-/-- The truncation after `N + 1` terms adds the term `a_N exp(κ e^ζ + (μ - N) ζ)`. -/
+/-- The truncation after $`N + 1` terms adds the term
+$`a_N \exp(\kappa e^{\zeta} + (\mu - N) \zeta)`. -/
 theorem rankOneFormalSolutionTrunc_succ (κ μ : ℂ) (a : ℕ → ℂ) (N : ℕ) (ζ : ℂ) :
     rankOneFormalSolutionTrunc κ μ a (N + 1) ζ =
       rankOneFormalSolutionTrunc κ μ a N ζ + a N * cexp (κ * cexp ζ + (μ - N) * ζ) := by
@@ -385,7 +408,7 @@ theorem rankOneFormalSolutionTrunc_succ (κ μ : ℂ) (a : ℕ → ℂ) (N : ℕ
 
 section Analytic
 
-/-- The function `exp(κ e^ζ + μ ζ) p(e^{-ζ})` for a polynomial `p`. -/
+/-- The function $`\exp(\kappa e^{\zeta} + \mu \zeta) p(e^{-\zeta})` for a polynomial {lean}`p`. -/
 private noncomputable def expEval (κ μ : ℂ) (p : Polynomial ℂ) (ζ : ℂ) : ℂ :=
   cexp (κ * cexp ζ + μ * ζ) * p.eval (cexp (-ζ))
 
@@ -397,14 +420,14 @@ private lemma rankOneFormalSolutionTrunc_eq_expEval (κ μ : ℂ) (a : ℕ → �
   refine sum_congr rfl fun s _ ↦ ?_
   rw [coeff_mk, ← Complex.exp_natCast_mul, mul_neg]
 
-/-- Raising `μ` by one multiplies `exp(κ e^ζ + μ ζ)` by `e^ζ`. -/
+/-- Raising {lean}`μ` by one multiplies $`\exp(\kappa e^{\zeta} + \mu \zeta)` by $`e^{\zeta}`. -/
 private lemma cexp_add_one_mul (κ μ ζ : ℂ) :
     cexp (κ * cexp ζ + (μ + 1) * ζ) = cexp (κ * cexp ζ + μ * ζ) * cexp ζ := by
   rw [← Complex.exp_add]
   ring_nf
 
-/-- The first derivative of `exp(κ e^ζ + μ ζ) p(e^{-ζ})`: `d/dζ` acts on `p(e^{-ζ})` as `-θ`,
-with `θ = X d/dX`. -/
+/-- The first derivative of $`\exp(\kappa e^{\zeta} + \mu \zeta) p(e^{-\zeta})`: $`\frac{d}{d\zeta}`
+acts on $`p(e^{-\zeta})` as $`-\theta`, with $`\theta = X \frac{d}{dX}`. -/
 private lemma hasDerivAt_expEval (κ μ : ℂ) (p : Polynomial ℂ) (ζ : ℂ) :
     HasDerivAt (expEval κ μ p) (cexp (κ * cexp ζ + μ * ζ) *
       ((κ * cexp ζ + μ) * p.eval (cexp (-ζ)) -
@@ -415,8 +438,8 @@ private lemma hasDerivAt_expEval (κ μ : ℂ) (p : Polynomial ℂ) (ζ : ℂ) :
   simp only [Pi.add_apply, id, Function.comp_apply, Polynomial.eval_mul, Polynomial.eval_X]
   ring
 
-/-- The derivative of `exp(κ e^ζ + μ ζ) p(e^{-ζ})` is a combination of functions of the same
-form. -/
+/-- The derivative of $`\exp(\kappa e^{\zeta} + \mu \zeta) p(e^{-\zeta})` is a combination of
+functions of the same form. -/
 private lemma deriv_expEval (κ μ : ℂ) (p : Polynomial ℂ) :
     deriv (expEval κ μ p) = fun ζ ↦ κ * expEval κ (μ + 1) p ζ + μ * expEval κ μ p ζ -
       expEval κ μ (Polynomial.X * Polynomial.derivative p) ζ := by
@@ -424,7 +447,7 @@ private lemma deriv_expEval (κ μ : ℂ) (p : Polynomial ℂ) :
   rw [(hasDerivAt_expEval κ μ p ζ).deriv, expEval, expEval, expEval, cexp_add_one_mul]
   ring
 
-/-- The second derivative of `exp(κ e^ζ + μ ζ) p(e^{-ζ})`. -/
+/-- The second derivative of $`\exp(\kappa e^{\zeta} + \mu \zeta) p(e^{-\zeta})`. -/
 private lemma hasDerivAt_deriv_expEval (κ μ : ℂ) (p : Polynomial ℂ) (ζ : ℂ) :
     HasDerivAt (deriv (expEval κ μ p)) (cexp (κ * cexp ζ + μ * ζ) *
       (((κ * cexp ζ + μ) ^ 2 + κ * cexp ζ) * p.eval (cexp (-ζ)) -
@@ -438,8 +461,8 @@ private lemma hasDerivAt_deriv_expEval (κ μ : ℂ) (p : Polynomial ℂ) (ζ : 
   rw [cexp_add_one_mul]
   ring
 
-/-- The derivative of the truncated formal solution: `d/dζ` multiplies the term
-`aₛ exp(κ e^ζ + (μ - s) ζ)` by `κ e^ζ + μ - s`. -/
+/-- The derivative of the truncated formal solution: $`\frac{d}{d\zeta}` multiplies the term
+$`a_s \exp(\kappa e^{\zeta} + (\mu - s) \zeta)` by $`\kappa e^{\zeta} + \mu - s`. -/
 theorem hasDerivAt_rankOneFormalSolutionTrunc (κ μ : ℂ) (a : ℕ → ℂ) (N : ℕ) (ζ : ℂ) :
     HasDerivAt (rankOneFormalSolutionTrunc κ μ a N) (cexp (κ * cexp ζ + μ * ζ) *
       ∑ s ∈ range N, (κ * cexp ζ + μ - s) * a s * cexp (-(s * ζ))) ζ := by
@@ -453,7 +476,8 @@ theorem hasDerivAt_rankOneFormalSolutionTrunc (κ μ : ℂ) (a : ℕ → ℂ) (N
   ring
 
 /-- The second derivative of the truncated formal solution: it multiplies the term
-`aₛ exp(κ e^ζ + (μ - s) ζ)` by `(κ e^ζ + μ - s)² + κ e^ζ`. -/
+$`a_s \exp(\kappa e^{\zeta} + (\mu - s) \zeta)` by
+$`(\kappa e^{\zeta} + \mu - s)^2 + \kappa e^{\zeta}`. -/
 theorem hasDerivAt_deriv_rankOneFormalSolutionTrunc (κ μ : ℂ) (a : ℕ → ℂ) (N : ℕ) (ζ : ℂ) :
     HasDerivAt (deriv (rankOneFormalSolutionTrunc κ μ a N)) (cexp (κ * cexp ζ + μ * ζ) *
       ∑ s ∈ range N, ((κ * cexp ζ + μ - s) ^ 2 + κ * cexp ζ) * a s * cexp (-(s * ζ))) ζ := by
@@ -471,7 +495,7 @@ theorem differentiable_rankOneFormalSolutionTrunc (κ μ : ℂ) (a : ℕ → ℂ
     Differentiable ℂ (rankOneFormalSolutionTrunc κ μ a N) :=
   fun ζ ↦ (hasDerivAt_rankOneFormalSolutionTrunc κ μ a N ζ).differentiableAt
 
-/-- The operator `TauCeti.rankOneOperator` on polynomials `F`, `G`, `p`. -/
+/-- The operator {name}`TauCeti.rankOneOperator` on polynomials {lean}`F`, {lean}`G`, {lean}`p`. -/
 private noncomputable def residualPoly (κ μ : ℂ) (F G p : Polynomial ℂ) : Polynomial ℂ :=
   Polynomial.X ^ 2 *
       (Polynomial.X * Polynomial.derivative (Polynomial.X * Polynomial.derivative p) -
@@ -490,10 +514,11 @@ private lemma coe_residualPoly (κ μ : ℂ) (F G p : Polynomial ℂ) :
   simp only [smul_eq_C_mul]
   ring
 
-/-- The residual of `exp(κ e^ζ + μ ζ) p(e^{-ζ})` in
-`W'' + (e^ζ f(e^ζ) - 1) W' + e^{2ζ} g(e^ζ) W = 0` is `exp(κ e^ζ + (μ + 2) ζ)` times the polynomial
-operator, with `f`, `g` replaced by polynomials `Fp`, `Gp`, evaluated at `e^{-ζ}`, plus the
-errors from replacing `f` and `g`. -/
+/-- The residual of $`\exp(\kappa e^{\zeta} + \mu \zeta) p(e^{-\zeta})` in
+$`W'' + (e^{\zeta} f(e^{\zeta}) - 1) W' + e^{2\zeta} g(e^{\zeta}) W = 0` is
+$`\exp(\kappa e^{\zeta} + (\mu + 2) \zeta)` times the polynomial operator, with {lean}`f`, {lean}`g`
+replaced by polynomials {lean}`Fp`, {lean}`Gp`, evaluated at $`e^{-\zeta}`, plus the errors from
+replacing {lean}`f` and {lean}`g`. -/
 private lemma residual_expEval_eq (f g : ℂ → ℂ) (κ μ : ℂ) (p Fp Gp : Polynomial ℂ) (ζ : ℂ) :
     deriv (deriv (expEval κ μ p)) ζ + (cexp ζ * f (cexp ζ) - 1) * deriv (expEval κ μ p) ζ +
         cexp (2 * ζ) * g (cexp ζ) * expEval κ μ p ζ =
@@ -516,8 +541,8 @@ private lemma residual_expEval_eq (f g : ℂ → ℂ) (κ μ : ℂ) (p Fp Gp : P
   field_simp
   ring
 
-/-- Replacing `F` and `G` by series congruent to them modulo `Xⁿ` changes the operator only
-modulo `Xⁿ`. -/
+/-- Replacing {lean}`F` and {lean}`G` by series congruent to them modulo $`X^n` changes the operator
+only modulo $`X^n`. -/
 private lemma X_pow_dvd_rankOneOperator_sub_rankOneOperator {n : ℕ} {F G F' G' : ℂ⟦X⟧}
     (hF : X ^ n ∣ F - F') (hG : X ^ n ∣ G - G') (κ μ : ℂ) (A : ℂ⟦X⟧) :
     X ^ n ∣ rankOneOperator F G κ μ A - rankOneOperator F' G' κ μ A := by
@@ -527,8 +552,8 @@ private lemma X_pow_dvd_rankOneOperator_sub_rankOneOperator {n : ℕ} {F G F' G'
   rw [h]
   exact dvd_add (dvd_mul_of_dvd_left hF _) (dvd_mul_of_dvd_left hG _)
 
-/-- The polynomial operator with `F`, `G` truncated below degree `N + 1` agrees with the
-operator applied to `p` below degree `N + 1`. -/
+/-- The polynomial operator with {lean}`F`, {lean}`G` truncated below degree $`N + 1` agrees with
+the operator applied to {lean}`p` below degree $`N + 1`. -/
 private lemma X_pow_dvd_residualPoly_sub_trunc (F G : ℂ⟦X⟧) (κ μ : ℂ) (p : Polynomial ℂ)
     (N : ℕ) : Polynomial.X ^ (N + 1) ∣ residualPoly κ μ (trunc (N + 1) F) (trunc (N + 1) G) p -
       trunc (N + 1) (rankOneOperator F G κ μ p) := by
@@ -538,16 +563,21 @@ private lemma X_pow_dvd_residualPoly_sub_trunc (F G : ℂ⟦X⟧) (κ μ : ℂ) 
   rw [map_sub, ← coe_residualPoly, Polynomial.coeff_coe, sub_eq_zero] at h
   rw [Polynomial.coeff_sub, coeff_trunc, ite_eq_left_of_eq_true _ _ (eq_true hd), h, sub_self]
 
-/-- **The residual of a truncated formal solution.** Let `l ≤ comap re atTop`, so that `Re ζ → +∞`
-along `l`, and let `f(e^ζ) = ∑_{k ≤ N} fₖ e^{-kζ} + O(e^{-(N+1)ζ})` and likewise for `g` along `l`,
-with `fₖ`, `gₖ` the coefficients of `F` and `G`. For `l = comap re atTop` this is the expansion
-`f(z) = ∑_{k ≤ N} fₖ z⁻ᵏ + O(z^{-N-1})` as `z → ∞` in all directions; for a log strip it is the
-expansion in a sector. In the logarithmic coordinate `z = e^ζ` the equation
-`w'' + f(z) w' + g(z) w = 0` reads `W'' + (e^ζ f(e^ζ) - 1) W' + e^{2ζ} g(e^ζ) W = 0`. For
-arbitrary coefficients `aₛ`, the residual of the truncation `exp(κ e^ζ + μ ζ) ∑_{s<N} aₛ e^{-sζ}`
-in this equation is `exp(κ e^ζ + (μ + 2) ζ) ∑_{m ≤ N} cₘ e^{-mζ}` up to an error
-`O(exp(κ e^ζ + (μ + 1 - N) ζ))` along `l`, where `cₘ` are the first `N + 1` coefficients of the
-formal operator `TauCeti.rankOneOperator` applied to the `N`-term truncation of `∑ aₛ Xˢ`. -/
+/-- *The residual of a truncated formal solution.* Let {lean}`l ≤ comap Complex.re atTop`, so that
+$`\operatorname{Re} \zeta \to +\infty` along {lean}`l`, and let
+$`f(e^{\zeta}) = \sum_{k \le N} f_k e^{-k\zeta} + O(e^{-(N+1)\zeta})` and likewise for {lean}`g`
+along {lean}`l`, with $`f_k`, $`g_k` the coefficients of {lean}`F` and {lean}`G`. For
+{lean}`l = comap Complex.re atTop` this is the expansion
+$`f(z) = \sum_{k \le N} f_k z^{-k} + O(z^{-N-1})` as $`z \to \infty` in all directions; for a log
+strip it is the expansion in a sector. In the logarithmic coordinate $`z = e^{\zeta}` the equation
+$`w'' + f(z) w' + g(z) w = 0` reads
+$`W'' + (e^{\zeta} f(e^{\zeta}) - 1) W' + e^{2\zeta} g(e^{\zeta}) W = 0`. For arbitrary coefficients
+$`a_s`, the residual of the truncation
+$`\exp(\kappa e^{\zeta} + \mu \zeta) \sum_{s<N} a_s e^{-s\zeta}` in this equation is
+$`\exp(\kappa e^{\zeta} + (\mu + 2) \zeta) \sum_{m \le N} c_m e^{-m\zeta}` up to an error
+$`O(\exp(\kappa e^{\zeta} + (\mu + 1 - N) \zeta))` along {lean}`l`, where $`c_m` are the first
+$`N + 1` coefficients of the formal operator {name}`TauCeti.rankOneOperator` applied to the
+{lean}`N`-term truncation of $`\sum a_s X^s`. -/
 theorem isBigO_rankOneFormalSolutionTrunc_residual_sub {f g : ℂ → ℂ} {F G : ℂ⟦X⟧} (κ μ : ℂ)
     (a : ℕ → ℂ) {N : ℕ} {l : Filter ℂ} (hl : l ≤ comap Complex.re atTop)
     (hf : (fun ζ ↦ f (cexp ζ) - ∑ k ∈ range (N + 1), coeff k F * (cexp ζ)⁻¹ ^ k) =O[l]
@@ -592,8 +622,8 @@ theorem isBigO_rankOneFormalSolutionTrunc_residual_sub {f g : ℂ → ℂ} {F G 
   push_cast
   ring_nf
 
-/-- If `κ² + κ f₀ + g₀ ≠ 0`, the first `N + 1` coefficients of the operator can only vanish when
-`a₀ = ⋯ = a_N = 0`. -/
+/-- If $`\kappa^2 + \kappa f_0 + g_0 \ne 0`, the first $`N + 1` coefficients of the operator can
+only vanish when $`a_0 = \cdots = a_N = 0`. -/
 private lemma X_pow_dvd_of_coeff_rankOneOperator_eq_zero {F G : ℂ⟦X⟧} {κ μ : ℂ} {A : ℂ⟦X⟧}
     {N : ℕ} (hψ : κ ^ 2 + κ * coeff 0 F + coeff 0 G ≠ 0)
     (hres : ∀ m ≤ N, coeff m (rankOneOperator F G κ μ A) = 0) : X ^ (N + 1) ∣ A := by
@@ -614,8 +644,8 @@ private lemma X_pow_dvd_of_coeff_rankOneOperator_eq_zero {F G : ℂ⟦X⟧} {κ 
     rw [hR, pow_succ]
     exact mul_dvd_mul_left _ (X_dvd_iff.2 hR₀)
 
-/-- If the first `N + 1` coefficients of the operator applied to `A` vanish, so do those of the
-operator applied to the truncation of `A` below degree `N`. -/
+/-- If the first $`N + 1` coefficients of the operator applied to {lean}`A` vanish, so do those of
+the operator applied to the truncation of {lean}`A` below degree {lean}`N`. -/
 private lemma coeff_rankOneOperator_trunc_eq_zero {F G : ℂ⟦X⟧} {κ μ : ℂ} {A : ℂ⟦X⟧} {N : ℕ}
     (hres : ∀ m ≤ N, coeff m (rankOneOperator F G κ μ A) = 0) {m : ℕ} (hm : m ≤ N) :
     coeff m (rankOneOperator F G κ μ (trunc N A)) = 0 := by
@@ -635,14 +665,16 @@ private lemma coeff_rankOneOperator_trunc_eq_zero {F G : ℂ⟦X⟧} {κ μ : �
       X_pow_dvd_iff.1 hA d (by omega)
     rw [h, Polynomial.coe_zero, map_zero, map_zero]
 
-/-- **The residual of a truncated formal solution**, sharp form. Let `l ≤ comap re atTop` and let
-`f(e^ζ) = ∑_{k ≤ N} fₖ e^{-kζ} + O(e^{-(N+1)ζ})` and likewise for `g` along `l`, as in
-`TauCeti.isBigO_rankOneFormalSolutionTrunc_residual_sub`. If the coefficients `aₛ` make the first
-`N + 1` coefficients of the formal operator vanish, as those of a formal solution do, then the
-truncation `exp(κ e^ζ + μ ζ) ∑_{s<N} aₛ e^{-sζ}` solves
-`W'' + (e^ζ f(e^ζ) - 1) W' + e^{2ζ} g(e^ζ) W = 0` up to `O(exp(κ e^ζ + (μ + 1 - N) ζ))` along `l`.
-In the variable `z = e^ζ` this is a residual `O(e^{κ z} z^{μ - N - 1})` of the original
-equation. -/
+/-- *The residual of a truncated formal solution*, sharp form. Let
+{lean}`l ≤ comap Complex.re atTop` and let
+$`f(e^{\zeta}) = \sum_{k \le N} f_k e^{-k\zeta} + O(e^{-(N+1)\zeta})` and likewise for {lean}`g`
+along {lean}`l`, as in {name}`TauCeti.isBigO_rankOneFormalSolutionTrunc_residual_sub`. If the
+coefficients $`a_s` make the first $`N + 1` coefficients of the formal operator vanish, as those of
+a formal solution do, then the truncation
+$`\exp(\kappa e^{\zeta} + \mu \zeta) \sum_{s<N} a_s e^{-s\zeta}` solves
+$`W'' + (e^{\zeta} f(e^{\zeta}) - 1) W' + e^{2\zeta} g(e^{\zeta}) W = 0` up to
+$`O(\exp(\kappa e^{\zeta} + (\mu + 1 - N) \zeta))` along {lean}`l`. In the variable $`z = e^{\zeta}`
+this is a residual $`O(e^{\kappa z} z^{\mu - N - 1})` of the original equation. -/
 theorem isBigO_rankOneFormalSolutionTrunc_residual {f g : ℂ → ℂ} {F G : ℂ⟦X⟧} {κ μ : ℂ}
     {a : ℕ → ℂ} {N : ℕ} {l : Filter ℂ} (hl : l ≤ comap Complex.re atTop)
     (hres : ∀ m ≤ N, coeff m (rankOneOperator F G κ μ (mk a)) = 0)
@@ -662,11 +694,12 @@ theorem isBigO_rankOneFormalSolutionTrunc_residual {f g : ℂ → ℂ} {F G : �
   simpa only [hsum, mul_zero, sub_zero] using h
 
 /-- The truncations of the normalized formal solution of DLMF 2.7.8, with the coefficients
-`TauCeti.rankOneCoeff` of 2.7.11, solve the equation in logarithmic coordinates
-`W'' + (e^ζ f(e^ζ) - 1) W' + e^{2ζ} g(e^ζ) W = 0` up to `O(exp(κ e^ζ + (μ + 1 - N) ζ))` along any
-`l ≤ comap re atTop`, whenever `f(e^ζ)` and `g(e^ζ)` have the expansions `∑ fₖ e^{-kζ}` and
-`∑ gₖ e^{-kζ}` to order `N` along `l`, `κ` is a simple root of `κ² + f₀ κ + g₀ = 0` and
-`μ (f₀ + 2κ) = -(κ f₁ + g₁)`. -/
+{name}`TauCeti.rankOneCoeff` of 2.7.11, solve the equation in logarithmic coordinates
+$`W'' + (e^{\zeta} f(e^{\zeta}) - 1) W' + e^{2\zeta} g(e^{\zeta}) W = 0` up to
+$`O(\exp(\kappa e^{\zeta} + (\mu + 1 - N) \zeta))` along any {lean}`l ≤ comap Complex.re atTop`,
+whenever $`f(e^{\zeta})` and $`g(e^{\zeta})` have the expansions $`\sum f_k e^{-k\zeta}` and
+$`\sum g_k e^{-k\zeta}` to order {lean}`N` along {lean}`l`, {lean}`κ` is a simple root of
+$`\kappa^2 + f_0 \kappa + g_0 = 0` and $`\mu (f_0 + 2\kappa) = -(\kappa f_1 + g_1)`. -/
 theorem isBigO_rankOneFormalSolutionTrunc_rankOneCoeff_residual {f g : ℂ → ℂ} {F G : ℂ⟦X⟧}
     {κ μ : ℂ} {N : ℕ} {l : Filter ℂ} (hl : l ≤ comap Complex.re atTop)
     (hκ : κ ^ 2 + κ * coeff 0 F + coeff 0 G = 0)

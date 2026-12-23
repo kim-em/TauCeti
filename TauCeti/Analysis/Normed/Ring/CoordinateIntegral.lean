@@ -8,13 +8,16 @@ module
 public import Mathlib.LinearAlgebra.Basis.Defs
 public import TauCeti.Analysis.Normed.Ring.Ultra
 
+set_option doc.verso true
+
 /-!
 # Coordinate integrality at a place
 
-For a basis `b : Module.Basis ι R E` and a ring homomorphism `place : R →+* K` into a seminormed
-ring, a vector is coordinate-integral when all its coordinates have image of norm at most one.
-At an ultrametric place these vectors form an additive subgroup. When `‖(1 : K)‖ = 1`, they also
-form the submodule spanned by the basis over the subring of integral scalars.
+For a basis $`b`, a {name}`Module.Basis` indexed by $`\iota` of $`E` over $`R`, and a ring
+homomorphism $`\operatorname{place}` from $`R` to $`K` (a {name}`RingHom`) into a seminormed ring, a
+vector is coordinate-integral when all its coordinates have image of norm at most one. At an
+ultrametric place these vectors form an additive subgroup. When $`\|(1 : K)\| = 1`, they also form
+the submodule spanned by the basis over the subring of integral scalars.
 -/
 
 public section
@@ -42,12 +45,12 @@ def IsCoordinateIntegralAt {K : Type w} [SeminormedRing K] (place : R →+* K)
   ∀ j, ‖place (b.repr x j)‖ ≤ 1
 
 /-- A vector is coordinate-integral exactly when each coordinate has norm at most one at
-`place`. -/
+{lean}`place`. -/
 theorem isCoordinateIntegralAt_def {K : Type w} [SeminormedRing K] {place : R →+* K}
     {b : Basis ι R E} {x : E} :
     IsCoordinateIntegralAt place b x ↔ ∀ j, ‖place (b.repr x j)‖ ≤ 1 := Iff.rfl
 
-/-- A basis vector is coordinate-integral at a place into a seminormed ring with `‖1‖ = 1`. -/
+/-- A basis vector is coordinate-integral at a place into a seminormed ring with $`\|1\| = 1`. -/
 @[simp]
 theorem isCoordinateIntegralAt_basis {K : Type w} [SeminormedRing K] [NormOneClass K]
     (place : R →+* K) (b : Basis ι R E) (i : ι) : IsCoordinateIntegralAt place b (b i) := by
@@ -109,7 +112,7 @@ noncomputable def coordinateIntegralLattice {K : Type w} [SeminormedRing K] [IsU
   ⨅ j, (IsUltrametricDist.closedBall_openAddSubgroup K one_pos).toAddSubgroup.comap
     (place.toAddMonoidHom.comp (b.coord j).toAddMonoidHom)
 
-/-- Membership in `coordinateIntegralLattice` is coordinate integrality at `place`. -/
+/-- Membership in {name}`coordinateIntegralLattice` is coordinate integrality at {lean}`place`. -/
 @[simp]
 theorem mem_coordinateIntegralLattice {K : Type w} [SeminormedRing K] [IsUltrametricDist K]
     {place : R →+* K} {b : Basis ι R E} {x : E} :
@@ -117,7 +120,7 @@ theorem mem_coordinateIntegralLattice {K : Type w} [SeminormedRing K] [IsUltrame
   simp [coordinateIntegralLattice, IsCoordinateIntegralAt, Basis.coord_apply,
     IsUltrametricDist.closedBall_openAddSubgroup]
 
-/-- A scalar integral at `place` preserves membership in the coordinate lattice. -/
+/-- A scalar integral at {lean}`place` preserves membership in the coordinate lattice. -/
 theorem smul_mem_coordinateIntegralLattice {K : Type w} [SeminormedRing K] [IsUltrametricDist K]
     {place : R →+* K} {b : Basis ι R E} {x : E} {a : R} (ha : ‖place a‖ ≤ 1)
     (hx : x ∈ coordinateIntegralLattice place b) : a • x ∈ coordinateIntegralLattice place b :=

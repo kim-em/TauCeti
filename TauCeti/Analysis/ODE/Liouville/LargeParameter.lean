@@ -18,65 +18,77 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.Analysis.ODE.Gronwall.Integrable
 import TauCeti.Analysis.ODE.SecondOrder.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equations with a large parameter: the case of no transition points
 
-Let `Δ` be an open interval of `ℝ`, let `ψ` be continuous on `Δ`, and consider the equation
+Let $`\Delta` be an open interval of $`\mathbb{R}`, let $`\psi` be continuous on $`\Delta`, and
+consider the equation
 
-  `W'' = (u² + ψ(ξ)) W`
+  $`W'' = (u^2 + \psi(\xi)) W`
 
-for a large parameter `u > 0`. This is the form to which the Liouville transformation
-(`TauCeti.deriv_deriv_liouvilleTransform_of_normalized`) brings `w'' = (u² f + g) w` when `f`
-has no zeros in the interval. Substituting `W = e^{uξ} ∑ Aₛ(ξ) u⁻ˢ` formally gives `A₀ = 1` and
+for a large parameter $`u > 0`. This is the form to which the Liouville transformation
+({name (scope := "TauCeti.Analysis.ODE.Liouville.Transformation")}`TauCeti.deriv_deriv_liouvilleTransform_of_normalized`)
+brings $`w'' = (u^2 f + g) w` when $`f` has no zeros in the interval. Substituting
+$`W = e^{u\xi} \sum A_s(\xi) u^{-s}` formally gives $`A_0 = 1` and
 
-  `A_{s+1}' = -A_s''/2 + ψ A_s/2`,
+  $`A_{s+1}' = -A_s''/2 + \psi A_s/2`,
 
-each `A_{s+1}` being determined up to an additive constant. For every `α ∈ Δ` and every `n`, if
-`A₀, …, A_{n-1}` are `C²` and `A_n` is a primitive as above, the equation has a solution
+each $`A_{s+1}` being determined up to an additive constant. For every $`\alpha \in \Delta` and
+every $`n`, if $`A_0, \ldots, A_{n-1}` are $`C^2` and $`A_n` is a primitive as above, the equation
+has a solution
 
-  `W(ξ) = e^{uξ} (∑_{s<n} Aₛ(ξ) u⁻ˢ + ε(ξ))`
+  $`W(\xi) = e^{u\xi} \left(\sum_{s<n} A_s(\xi) u^{-s} + \varepsilon(\xi)\right)`
 
-with, for `ξ ≥ α` in `Δ`, the error bounds
+with, for $`\xi \ge \alpha` in $`\Delta`, the error bounds
 
-  `‖ε(ξ)‖, ‖ε'(ξ)‖ / u ≤ 2 exp((∫_α^ξ ‖ψ‖) / u) (∫_α^ξ ‖A_n'‖) / uⁿ`
+  $`\|\varepsilon(\xi)\|, \|\varepsilon'(\xi)\| / u \le 2 \exp((\int_{\alpha}^{\xi} \|\psi\|) / u) (\int_{\alpha}^{\xi} \|A_n'\|) / u^n`
 
-(`TauCeti.exists_caseI_solution_norm_le`). Since `A₁' = ψ/2`, the integral `∫_α^ξ ‖ψ‖` is
-twice the variation of `A₁`, and these are the bounds of DLMF 2.8.11–2.8.12 for real `ξ`.
-Reflecting `ξ ↦ -ξ` gives the solution `e^{-uξ} (∑_{s<n} (-1)ˢ Aₛ(ξ) u⁻ˢ + ε(ξ))` with the same
-bounds for `ξ ≤ α`, the integrals being taken over `[ξ, α]`
-(`TauCeti.exists_caseI_solution_left_norm_le`).
+({forward}`TauCeti.exists_caseI_solution_norm_le`). Since $`A_1' = \psi/2`, the integral
+$`\int_{\alpha}^{\xi} \|\psi\|` is twice the variation of $`A_1`, and these are the bounds of DLMF
+2.8.11–2.8.12 for real $`\xi`. Reflecting $`\xi \mapsto -\xi` gives the solution
+$`e^{-u\xi} \left(\sum_{s<n} (-1)^s A_s(\xi) u^{-s} + \varepsilon(\xi)\right)` with the same bounds
+for $`\xi \le \alpha`, the integrals being taken over $`[\xi, \alpha]`
+({forward}`TauCeti.exists_caseI_solution_left_norm_le`).
 
-When `ψ` and `A_n'` are integrable on `[α, b₂)`, where `b₂` is the right end of `Δ`, the first
-solution has the expansion
+When $`\psi` and $`A_n'` are integrable on $`[\alpha, b_2)`, where $`b_2` is the right end of
+$`\Delta`, the first solution has the expansion
 
-  `e^{-uξ} W(ξ) - ∑_{s<n} Aₛ(ξ) u⁻ˢ = O(u⁻ⁿ)`,
-  `e^{-uξ} W'(ξ) - ∑_{s<n} (u Aₛ(ξ) + Aₛ'(ξ)) u⁻ˢ = O(u^{1-n})`
+  $`e^{-u\xi} W(\xi) - \sum_{s<n} A_s(\xi) u^{-s} = O(u^{-n})`,
+  $`e^{-u\xi} W'(\xi) - \sum_{s<n} (u A_s(\xi) + A_s'(\xi)) u^{-s} = O(u^{1-n})`
 
-as `u → ∞`, uniformly for `ξ ∈ [α, b₂)` (`TauCeti.exists_caseI_solution`); symmetrically for the
-second solution on `(b₁, α]` (`TauCeti.exists_caseI_solution_left`). Uniformity is expressed
-along the product filter `𝓟 U ×ˢ atTop`, whose first component is `ξ` and second `u`.
+as $`u \to \infty`, uniformly for $`\xi \in [\alpha, b_2)`
+({forward}`TauCeti.exists_caseI_solution`); symmetrically for the second solution on
+$`(b_1, \alpha]` ({forward}`TauCeti.exists_caseI_solution_left`). Uniformity is expressed along the
+product filter $`\mathcal{P}(U) \times \operatorname{atTop}`, whose first component is $`\xi` and
+second $`u`.
 
 ## Proof
 
-Writing `W = e^{uξ} (S + ε)` with `S = ∑_{s<n} Aₛ u⁻ˢ`, the recursion telescopes to
-`S'' + 2u S' - ψ S = -2u A_n'/uⁿ`, so that the error satisfies
+Writing $`W = e^{u\xi} (S + \varepsilon)` with $`S = \sum_{s<n} A_s u^{-s}`, the recursion
+telescopes to $`S'' + 2u S' - \psi S = -2u A_n'/u^n`, so that the error satisfies
 
-  `ε'' + 2u ε' = ψ ε + J`,  `J = 2u A_n'/uⁿ`,
+  $`\varepsilon'' + 2u \varepsilon' = \psi \varepsilon + J`,  $`J = 2u A_n'/u^n`,
 
-and the solution `W` is chosen with `ε(α) = ε'(α) = 0`. Integrating `(e^{2uξ} ε')' = e^{2uξ} G`
-and `(ε' + 2u ε)' = G`, where `G = ψ ε + J`, gives
+and the solution $`W` is chosen with $`\varepsilon(\alpha) = \varepsilon'(\alpha) = 0`. Integrating
+$`(e^{2u\xi} \varepsilon')' = e^{2u\xi} G` and $`(\varepsilon' + 2u \varepsilon)' = G`, where
+$`G = \psi \varepsilon + J`, gives
 
-  `ε'(ξ) = ∫_α^ξ e^{-2u(ξ-v)} G(v) dv`,  `2u ε(ξ) = ∫_α^ξ (1 - e^{-2u(ξ-v)}) G(v) dv`,
+  $`\varepsilon'(\xi) = \int_{\alpha}^{\xi} e^{-2u(\xi-v)} G(v) dv`,
+  $`2u \varepsilon(\xi) = \int_{\alpha}^{\xi} (1 - e^{-2u(\xi-v)}) G(v) dv`,
 
-and Grönwall's inequality (`TauCeti.le_mul_exp_integral_of_le_add_integral_mul`) bounds `ε`.
+and Grönwall's inequality ({name}`TauCeti.le_mul_exp_integral_of_le_add_integral_mul`) bounds
+$`\varepsilon`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 10, §3.
 * NIST Digital Library of Mathematical Functions, §2.8(ii), equations (2.8.10)–(2.8.13),
-  <https://dlmf.nist.gov/2.8.ii>.
+  {url}`https://dlmf.nist.gov/2.8.ii`.
 -/
 
 public section
@@ -90,23 +102,23 @@ section Error
 
 variable {I : Set ℝ} {u α : ℝ} {ε ε₁ : ℝ → ℂ}
 
-/-- The derivative of the complex-valued exponential `y ↦ e^{cy}`. -/
+/-- The derivative of the complex-valued exponential $`y \mapsto e^{cy}`. -/
 private lemma hasDerivAt_ofReal_exp_mul (c x : ℝ) :
     HasDerivAt (fun y : ℝ ↦ (Real.exp (c * y) : ℂ)) (Real.exp (c * x) * c) x := by
   simpa using ((hasDerivAt_id x).const_mul c).exp.ofReal_comp
 
-/-- `e^{-t} e^t = 1` in `ℂ`. -/
+/-- $`e^{-t} e^t = 1` in $`\mathbb{C}`. -/
 private lemma ofReal_exp_neg_mul_ofReal_exp (t : ℝ) : (Real.exp (-t) : ℂ) * Real.exp t = 1 := by
   rw [← Complex.ofReal_mul, ← Real.exp_add, neg_add_cancel, Real.exp_zero, Complex.ofReal_one]
 
-/-- `∫_α^y ‖f‖ ≤ ∫_α^x ‖f‖` for `y ∈ [α, x]`. -/
+/-- $`\int_{\alpha}^y \|f\| \le \int_{\alpha}^x \|f\|` for $`y \in [\alpha, x]`. -/
 private lemma integral_norm_le_of_mem_Icc {f : ℝ → ℂ} {x y : ℝ} (hf : ContinuousOn f (Icc α x))
     (hy : y ∈ Icc α x) : ∫ v in α..y, ‖f v‖ ≤ ∫ v in α..x, ‖f v‖ :=
   intervalIntegral.integral_mono_interval le_rfl hy.1 hy.2 (ae_of_all _ fun _ ↦ norm_nonneg _)
     (hf.norm.intervalIntegrable_of_Icc (hy.1.trans hy.2))
 
-/-- The error `ε` of the equation `ε'' + 2u ε' = G` with `ε(α) = ε'(α) = 0`, written through
-its integrating factors. -/
+/-- The error {lean}`ε` of the equation $`\varepsilon'' + 2u \varepsilon' = G` with
+$`\varepsilon(\alpha) = \varepsilon'(\alpha) = 0`, written through its integrating factors. -/
 private lemma caseI_error_eq (hIc : I.OrdConnected) (hα : α ∈ I) {G : ℝ → ℂ}
     (hG : ContinuousOn G I) (hε : ∀ x ∈ I, HasDerivAt ε (ε₁ x) x)
     (hε₁ : ∀ x ∈ I, HasDerivAt ε₁ (G x - 2 * u * ε₁ x) x) (h0 : ε α = 0) (h1 : ε₁ α = 0)
@@ -141,9 +153,11 @@ private lemma caseI_error_eq (hIc : I.OrdConnected) (hα : α ∈ I) {G : ℝ �
   rw [intervalIntegral.integral_sub hGi hEi, hH, hF]
   ring
 
-/-- If `ε'' + 2u ε' = ψ ε + J` on `I` with `ε(α) = ε'(α) = 0`, then for `x ≥ α` in `I` both
-`‖ε' x‖` and `2u ‖ε x‖` are at most `∫_α^x (‖ψ‖ ‖ε‖ + ‖J‖)`, since the weights
-`e^{2u(v - x)}` and `1 - e^{2u(v - x)}` of `caseI_error_eq` lie in `[0, 1]`. -/
+/-- If $`\varepsilon'' + 2u \varepsilon' = \psi \varepsilon + J` on {lean}`I` with
+$`\varepsilon(\alpha) = \varepsilon'(\alpha) = 0`, then for $`x \ge \alpha` in {lean}`I` both
+$`\|\varepsilon' x\|` and $`2u \|\varepsilon x\|` are at most
+$`\int_{\alpha}^x (\|\psi\| \|\varepsilon\| + \|J\|)`, since the weights $`e^{2u(v - x)}` and
+$`1 - e^{2u(v - x)}` of {name}`caseI_error_eq` lie in $`[0, 1]`. -/
 private lemma norm_caseI_error_le_integral (hIc : I.OrdConnected) (hα : α ∈ I) (hu : 0 < u)
     {ψ J : ℝ → ℂ} (hψ : ContinuousOn ψ I) (hJ : ContinuousOn J I)
     (hε : ∀ x ∈ I, HasDerivAt ε (ε₁ x) x)
@@ -181,8 +195,10 @@ private lemma norm_caseI_error_le_integral (hIc : I.OrdConnected) (hα : α ∈ 
     exact hw (w := fun v ↦ 1 - Real.exp (2 * u * (v - x))) (by fun_prop)
       fun v hv ↦ ⟨sub_nonneg.2 (he v hv), by linarith [Real.exp_pos (2 * u * (v - x))]⟩
 
-/-- **Error bound.** If `ε'' + 2u ε' = ψ ε + J` on `I` with `ε(α) = ε'(α) = 0`, then for
-`x ≥ α` in `I`, `‖ε x‖ ≤ (∫_α^x ‖J‖) / (2u) · exp((∫_α^x ‖ψ‖) / (2u))`. -/
+/-- *Error bound.* If $`\varepsilon'' + 2u \varepsilon' = \psi \varepsilon + J` on {lean}`I` with
+$`\varepsilon(\alpha) = \varepsilon'(\alpha) = 0`, then for $`x \ge \alpha` in {lean}`I`,
+$`\|\varepsilon x\| \le (\int_{\alpha}^x \|J\|) / (2u) \cdot \exp((\int_{\alpha}^x \|\psi\|) / (2u))`.
+-/
 private lemma norm_caseI_error_le (hIc : I.OrdConnected) (hα : α ∈ I) (hu : 0 < u)
     {ψ J : ℝ → ℂ} (hψ : ContinuousOn ψ I) (hJ : ContinuousOn J I)
     (hε : ∀ x ∈ I, HasDerivAt ε (ε₁ x) x)
@@ -213,8 +229,10 @@ private lemma norm_caseI_error_le (hIc : I.OrdConnected) (hα : α ∈ I) (hu : 
     (ae_restrict_of_forall_mem measurableSet_Icc hrec) ⟨hαx, le_rfl⟩ (hrec x ⟨hαx, le_rfl⟩)
   rwa [intervalIntegral.integral_div] at key
 
-/-- **Derivative bound.** If `ε'' + 2u ε' = ψ ε + J` on `I` with `ε(α) = ε'(α) = 0` and
-`‖ε‖ ≤ M` on `[α, x]`, then `‖ε' x‖ ≤ (∫_α^x ‖ψ‖) M + ∫_α^x ‖J‖`. -/
+/-- *Derivative bound.* If $`\varepsilon'' + 2u \varepsilon' = \psi \varepsilon + J` on {lean}`I`
+with $`\varepsilon(\alpha) = \varepsilon'(\alpha) = 0` and $`\|\varepsilon\| \le M` on
+$`[\alpha, x]`, then $`\|\varepsilon' x\| \le (\int_{\alpha}^x \|\psi\|) M + \int_{\alpha}^x \|J\|`.
+-/
 private lemma norm_caseI_error_deriv_le (hIc : I.OrdConnected) (hα : α ∈ I) (hu : 0 < u)
     {ψ J : ℝ → ℂ} (hψ : ContinuousOn ψ I) (hJ : ContinuousOn J I)
     (hε : ∀ x ∈ I, HasDerivAt ε (ε₁ x) x)
@@ -234,9 +252,12 @@ private lemma norm_caseI_error_deriv_le (hIc : I.OrdConnected) (hα : α ∈ I) 
       (hψ.norm.mono (uIcc_of_le hαx ▸ hsub))) ((hJ.norm.mono hsub).intervalIntegrable_of_Icc hαx),
       intervalIntegral.integral_const_mul, mul_comm M]
 
-/-- **Error bounds in the form of DLMF 2.8.12.** If `ε'' + 2u ε' = ψ ε + J` on `I` with
-`ε(α) = ε'(α) = 0`, then for `x ≥ α` in `I`, with `K = (∫_α^x ‖J‖) / (2u)`,
-`‖ε x‖ ≤ 2 exp((∫_α^x ‖ψ‖) / u) K` and `‖ε' x‖ ≤ 2u exp((∫_α^x ‖ψ‖) / u) K`. -/
+/-- *Error bounds in the form of DLMF 2.8.12.* If
+$`\varepsilon'' + 2u \varepsilon' = \psi \varepsilon + J` on {lean}`I` with
+$`\varepsilon(\alpha) = \varepsilon'(\alpha) = 0`, then for $`x \ge \alpha` in {lean}`I`, with
+$`K = (\int_{\alpha}^x \|J\|) / (2u)`,
+$`\|\varepsilon x\| \le 2 \exp((\int_{\alpha}^x \|\psi\|) / u) K` and
+$`\|\varepsilon' x\| \le 2u \exp((\int_{\alpha}^x \|\psi\|) / u) K`. -/
 private lemma norm_caseI_error_le_and (hIc : I.OrdConnected) (hα : α ∈ I) (hu : 0 < u)
     {ψ J : ℝ → ℂ} (hψ : ContinuousOn ψ I) (hJ : ContinuousOn J I)
     (hε : ∀ x ∈ I, HasDerivAt ε (ε₁ x) x)
@@ -284,14 +305,14 @@ section CaseI
 
 variable {Δ : Set ℝ} {ψ : ℝ → ℂ} {A : ℕ → ℝ → ℂ} {n : ℕ} {α : ℝ}
 
-/-- Since `A₀ = 1` on the open set `Δ`, `A₀' = 0` there. -/
+/-- Since $`A_0 = 1` on the open set {lean}`Δ`, $`A_0' = 0` there. -/
 private lemma deriv_caseI_zero (hΔ : IsOpen Δ) (hA0 : ∀ x ∈ Δ, A 0 x = 1) {x : ℝ} (hx : x ∈ Δ) :
     deriv (A 0) x = 0 := by
   rw [Filter.EventuallyEq.deriv_eq (f := fun _ ↦ (1 : ℂ))
     (eventually_of_mem (hΔ.mem_nhds hx) hA0), deriv_const]
 
-/-- The recursion `A_{s+1}' = -A_s''/2 + ψ A_s/2` with `A₀ = 1` telescopes: the formal sum
-`S = ∑_{s<n} Aₛ u⁻ˢ` satisfies `S'' + 2u S' - ψ S = -2u A_n' / uⁿ`. -/
+/-- The recursion $`A_{s+1}' = -A_s''/2 + \psi A_s/2` with $`A_0 = 1` telescopes: the formal sum
+$`S = \sum_{s<n} A_s u^{-s}` satisfies $`S'' + 2u S' - \psi S = -2u A_n' / u^n`. -/
 private lemma caseI_sum_residual (hΔ : IsOpen Δ) (hA0 : ∀ x ∈ Δ, A 0 x = 1)
     (hrec : ∀ s < n, ∀ x ∈ Δ,
       HasDerivAt (A (s + 1)) (-iteratedDeriv 2 (A s) x / 2 + ψ x * A s x / 2) x)
@@ -310,7 +331,7 @@ private lemma caseI_sum_residual (hΔ : IsOpen Δ) (hA0 : ∀ x ∈ Δ, A 0 x = 
   rw [sum_congr rfl hterm, sum_range_sub']
   simp [f, deriv_caseI_zero hΔ hA0 hx]
 
-/-- `deriv (A n)` is continuous on `Δ`. -/
+/-- {lean}`deriv (A n)` is continuous on {lean}`Δ`. -/
 private lemma continuousOn_deriv_caseI (hΔ : IsOpen Δ) (hψ : ContinuousOn ψ Δ)
     (hA0 : ∀ x ∈ Δ, A 0 x = 1) (hA : ∀ s < n, ContDiffOn ℝ 2 (A s) Δ)
     (hrec : ∀ s < n, ∀ x ∈ Δ,
@@ -328,8 +349,9 @@ private lemma continuousOn_deriv_caseI (hΔ : IsOpen Δ) (hψ : ContinuousOn ψ 
       2)).congr fun x hx ↦ ?_
     exact (hrec m m.lt_succ_self x hx).deriv
 
-/-- The truncated formal solution `S = ∑_{s<n} Aₛ u⁻ˢ` has derivatives `S' = ∑_{s<n} Aₛ' u⁻ˢ`
-and `S'' = ∑_{s<n} Aₛ'' u⁻ˢ` on `Δ`, with `S'' + 2u S' - ψ S = -2u A_n' / uⁿ`. -/
+/-- The truncated formal solution $`S = \sum_{s<n} A_s u^{-s}` has derivatives
+$`S' = \sum_{s<n} A_s' u^{-s}` and $`S'' = \sum_{s<n} A_s'' u^{-s}` on {lean}`Δ`, with
+$`S'' + 2u S' - \psi S = -2u A_n' / u^n`. -/
 private lemma caseI_formalSum (hΔ : IsOpen Δ) (hA0 : ∀ x ∈ Δ, A 0 x = 1)
     (hA : ∀ s < n, ContDiffOn ℝ 2 (A s) Δ)
     (hrec : ∀ s < n, ∀ x ∈ Δ,
@@ -352,9 +374,9 @@ private lemma caseI_formalSum (hΔ : IsOpen Δ) (hA0 : ∀ x ∈ Δ, A 0 x = 1)
   refine sum_congr rfl fun s _ ↦ ?_
   ring
 
-/-- If `W'' = (u² + ψ) W` and `S'' + 2u S' - ψ S = -J` at `x`, then the error
-`ε = e^{-uy} W - S` has derivative `ε₁ = e^{-uy} (W' - u W) - S'` at `x`, and
-`ε₁' = ψ ε + J - 2u ε₁` there. -/
+/-- If $`W'' = (u^2 + \psi) W` and $`S'' + 2u S' - \psi S = -J` at {lean}`x`, then the error
+$`\varepsilon = e^{-uy} W - S` has derivative $`\varepsilon_1 = e^{-uy} (W' - u W) - S'` at
+{lean}`x`, and $`\varepsilon_1' = \psi \varepsilon + J - 2u \varepsilon_1` there. -/
 private lemma caseI_error_hasDerivAt {u x : ℝ} {W S S₁ : ℝ → ℂ} {S₂ ψx Jx : ℂ}
     (hW : HasDerivAt W (deriv W x) x) (hW' : HasDerivAt (deriv W) ((u ^ 2 + ψx) * W x) x)
     (hS : HasDerivAt S (S₁ x) x) (hS₁ : HasDerivAt S₁ S₂ x)
@@ -371,15 +393,17 @@ private lemma caseI_error_hasDerivAt {u x : ℝ} {W S S₁ : ℝ → ℂ} {S₂ 
   refine (hE.mul (hW'.fun_sub (hW.const_mul (u : ℂ)))).sub hS₁ |>.congr_deriv ?_
   linear_combination -hkey
 
-/-- **Case I, explicit error bounds.** Let `Δ` be an open interval, `ψ` continuous on `Δ`, and
-let `A₀ = 1, A₁, …, A_n` satisfy `A_{s+1}' = -A_s''/2 + ψ A_s/2` on `Δ` for `s < n`, with
-`A₀, …, A_{n-1}` of class `C²` on `Δ`. For every `α ∈ Δ` and `u > 0`, the equation
-`W'' = (u² + ψ) W` has a solution `W`, `C²` on `Δ`, of the form
-`W(x) = e^{ux} (∑_{s<n} Aₛ(x) u⁻ˢ + ε(x))`, whose error satisfies, for `x ≥ α` in `Δ`,
-`‖ε(x)‖ ≤ 2 exp((∫_α^x ‖ψ‖) / u) (∫_α^x ‖A_n'‖) / uⁿ` and
-`‖ε'(x)‖ ≤ 2u exp((∫_α^x ‖ψ‖) / u) (∫_α^x ‖A_n'‖) / uⁿ`.
-Since `A₁' = ψ / 2`, these are the bounds of DLMF 2.8.11–2.8.12 (Olver, Chapter 10,
-Theorem 3.1) for real `x`, with the variations of `A₁` and `A_n` taken over `[α, x]`. -/
+/-- *Case I, explicit error bounds.* Let {lean}`Δ` be an open interval, {lean}`ψ` continuous on
+{lean}`Δ`, and let $`A_0 = 1, A_1, \ldots, A_n` satisfy $`A_{s+1}' = -A_s''/2 + \psi A_s/2` on
+{lean}`Δ` for $`s < n`, with $`A_0, \ldots, A_{n-1}` of class $`C^2` on {lean}`Δ`. For every
+$`\alpha \in \Delta` and $`u > 0`, the equation $`W'' = (u^2 + \psi) W` has a solution $`W`, $`C^2`
+on {lean}`Δ`, of the form $`W(x) = e^{ux} (\sum_{s<n} A_s(x) u^{-s} + \varepsilon(x))`, whose error
+satisfies, for $`x \ge \alpha` in {lean}`Δ`,
+$`\|\varepsilon(x)\| \le 2 \exp((\int_{\alpha}^x \|\psi\|) / u) (\int_{\alpha}^x \|A_n'\|) / u^n`
+and
+$`\|\varepsilon'(x)\| \le 2u \exp((\int_{\alpha}^x \|\psi\|) / u) (\int_{\alpha}^x \|A_n'\|) / u^n`.
+Since $`A_1' = \psi / 2`, these are the bounds of DLMF 2.8.11–2.8.12 (Olver, Chapter 10, Theorem
+3.1) for real $`x`, with the variations of $`A_1` and $`A_n` taken over $`[\alpha, x]`. -/
 theorem exists_caseI_solution_norm_le (hΔ : IsOpen Δ) (hΔc : Δ.OrdConnected)
     (hψ : ContinuousOn ψ Δ) (hA0 : ∀ x ∈ Δ, A 0 x = 1) (hA : ∀ s < n, ContDiffOn ℝ 2 (A s) Δ)
     (hrec : ∀ s < n, ∀ x ∈ Δ,
@@ -432,12 +456,15 @@ theorem exists_caseI_solution_norm_le (hΔ : IsOpen Δ) (hΔc : Δ.OrdConnected)
   rw [hJn, ← mul_div_assoc] at hb hb₁
   exact ⟨hb, (hε x hx).1.deriv ▸ hb₁⟩
 
-/-- **Case I, the solution with `e^{-ux}`, explicit error bounds.** Under the hypotheses of
-`TauCeti.exists_caseI_solution_norm_le`, for every `α ∈ Δ` and `u > 0` the equation
-`W'' = (u² + ψ) W` has a solution `W`, `C²` on `Δ`, of the form
-`W(x) = e^{-ux} (∑_{s<n} (-1)ˢ Aₛ(x) u⁻ˢ + ε(x))`, whose error satisfies, for `x ≤ α` in `Δ`,
-`‖ε(x)‖ ≤ 2 exp((∫_x^α ‖ψ‖) / u) (∫_x^α ‖A_n'‖) / uⁿ` and
-`‖ε'(x)‖ ≤ 2u exp((∫_x^α ‖ψ‖) / u) (∫_x^α ‖A_n'‖) / uⁿ` (DLMF 2.8.11–2.8.12 for `j = 2`). -/
+/-- *Case I, the solution with $`e^{-ux}`, explicit error bounds.* Under the hypotheses of
+{name}`TauCeti.exists_caseI_solution_norm_le`, for every $`\alpha \in \Delta` and $`u > 0` the
+equation $`W'' = (u^2 + \psi) W` has a solution $`W`, $`C^2` on {lean}`Δ`, of the form
+$`W(x) = e^{-ux} (\sum_{s<n} (-1)^s A_s(x) u^{-s} + \varepsilon(x))`, whose error satisfies, for
+$`x \le \alpha` in {lean}`Δ`,
+$`\|\varepsilon(x)\| \le 2 \exp((\int_x^{\alpha} \|\psi\|) / u) (\int_x^{\alpha} \|A_n'\|) / u^n`
+and
+$`\|\varepsilon'(x)\| \le 2u \exp((\int_x^{\alpha} \|\psi\|) / u) (\int_x^{\alpha} \|A_n'\|) / u^n`
+(DLMF 2.8.11–2.8.12 for $`j = 2`). -/
 theorem exists_caseI_solution_left_norm_le (hΔ : IsOpen Δ) (hΔc : Δ.OrdConnected)
     (hψ : ContinuousOn ψ Δ) (hA0 : ∀ x ∈ Δ, A 0 x = 1) (hA : ∀ s < n, ContDiffOn ℝ 2 (A s) Δ)
     (hrec : ∀ s < n, ∀ x ∈ Δ,
@@ -485,7 +512,8 @@ theorem exists_caseI_solution_left_norm_le (hΔ : IsOpen Δ) (hΔc : Δ.OrdConne
     refine ⟨hb, ?_⟩
     rwa [deriv_comp_neg, norm_neg]
 
-/-- The derivative of `W = e^{σuy} (∑_{s<n} Bₛ u⁻ˢ + ε)` at `x ∈ Δ`. -/
+/-- The derivative of $`W = e^{\sigma u y} \left(\sum_{s<n} B_s u^{-s} + \varepsilon\right)` at
+$`x \in \Delta`. -/
 private lemma caseI_deriv_eq {Δ : Set ℝ} (hΔ : IsOpen Δ) {σ u : ℝ} {B : ℕ → ℝ → ℂ}
     (hB : ∀ s < n, ∀ x ∈ Δ, DifferentiableAt ℝ (B s) x) {W ε : ℝ → ℂ}
     (hW : ∀ x ∈ Δ, W x = Real.exp (σ * u * x) * (∑ s ∈ range n, B s x / (u : ℂ) ^ s + ε x))
@@ -500,8 +528,10 @@ private lemma caseI_deriv_eq {Δ : Set ℝ} (hΔ : IsOpen Δ) {σ u : ℝ} {B : 
   rw [Filter.EventuallyEq.deriv_eq (eventually_of_mem (hΔ.mem_nhds hx) hW)]
   exact (he.mul hS).deriv.trans (by push_cast; ring)
 
-/-- Uniform expansions of `W u = e^{σux} (∑_{s<n} Bₛ u⁻ˢ + ε u)` and of its derivative from
-bounds `‖ε u x‖ ≤ C / uⁿ` and `‖ε u' x‖ ≤ u C / uⁿ` for `u ≥ 1` and `x ∈ U`. -/
+/-- Uniform expansions of
+$`W(u) = e^{\sigma u x} \left(\sum_{s<n} B_s u^{-s} + \varepsilon(u)\right)` and of its derivative
+from bounds $`\|\varepsilon u x\| \le C / u^n` and $`\|\varepsilon u' x\| \le u C / u^n` for
+$`u \ge 1` and $`x \in U`. -/
 private lemma caseI_isBigO {Δ U : Set ℝ} (hΔ : IsOpen Δ) (hU : U ⊆ Δ) {σ : ℝ} (hσ : |σ| = 1)
     {B : ℕ → ℝ → ℂ} (hB : ∀ s < n, ∀ x ∈ Δ, DifferentiableAt ℝ (B s) x) {W ε : ℝ → ℝ → ℂ}
     {C : ℝ} (hW : ∀ u, 1 ≤ u → ∀ x ∈ Δ,
@@ -542,9 +572,9 @@ private lemma caseI_isBigO {Δ U : Set ℝ} (hΔ : IsOpen Δ) (hU : U ⊆ Δ) {�
       _ ≤ u * (C / u ^ n) + u * C / u ^ n := by gcongr
       _ = 2 * C * (u / u ^ n) := by ring
 
-/-- The explicit bounds `2 exp((∫_a^b ‖f‖) / u) (∫_a^b ‖g‖) / uⁿ` and `2u` times it, for
-`f` and `g` integrable on a set `U ⊇ (a, b]` and `u ≥ 1`, are at most `C / uⁿ` and `u C / uⁿ`
-with `C = 2 exp(∫_U ‖f‖) ∫_U ‖g‖`. -/
+/-- The explicit bounds $`2 \exp((\int_a^b \|f\|) / u) (\int_a^b \|g\|) / u^n` and $`2u` times it,
+for {lean}`f` and {lean}`g` integrable on a set $`U \supseteq (a, b]` and $`u \ge 1`, are at most
+$`C / u^n` and $`u C / u^n` with $`C = 2 \exp(\int_U \|f\|) \int_U \|g\|`. -/
 private lemma caseI_bounds_le {U : Set ℝ} {f g : ℝ → ℂ} (hf : IntegrableOn f U)
     (hg : IntegrableOn g U) {a b u e e' : ℝ} (hab : a ≤ b) (hsub : Ioc a b ⊆ U) (hu : 1 ≤ u)
     (he : e ≤ 2 * Real.exp ((∫ v in a..b, ‖f v‖) / u) * (∫ v in a..b, ‖g v‖) / u ^ n)
@@ -566,15 +596,15 @@ private lemma caseI_bounds_le {U : Set ℝ} {f g : ℝ → ℂ} (hf : Integrable
   refine ⟨he.trans hle, he'.trans (le_trans (le_of_eq ?_)
     ((mul_le_mul_of_nonneg_left hle hu0.le).trans_eq ?_))⟩ <;> ring
 
-/-- **Case I** (DLMF 2.8.10–2.8.13; Olver, Chapter 10, Theorem 3.1). Let `Δ` be an open
-interval, `ψ` continuous on `Δ`, and let `A₀ = 1, A₁, …, A_n` satisfy
-`A_{s+1}' = -A_s''/2 + ψ A_s/2` on `Δ` for `s < n`, with `A₀, …, A_{n-1}` of class `C²`. Let
-`α ∈ Δ`, and let `ψ` (that is, `2 A₁'` when `n ≥ 1`) and `A_n'` be integrable on
-`Δ₁ = [α, ∞) ∩ Δ`. Then there are solutions
-`W u` of `W'' = (u² + ψ) W` on `Δ`, for `u > 0`, with
-`e^{-ux} W u x - ∑_{s<n} Aₛ(x) u⁻ˢ = O(u⁻ⁿ)` and
-`e^{-ux} (W u)'(x) - ∑_{s<n} (u Aₛ(x) + Aₛ'(x)) u⁻ˢ = O(u^{1-n})` as `u → ∞`, uniformly for
-`x ∈ Δ₁`. -/
+/-- *Case I* (DLMF 2.8.10–2.8.13; Olver, Chapter 10, Theorem 3.1). Let {lean}`Δ` be an open
+interval, {lean}`ψ` continuous on {lean}`Δ`, and let $`A_0 = 1, A_1, \ldots, A_n` satisfy
+$`A_{s+1}' = -A_s''/2 + \psi A_s/2` on {lean}`Δ` for $`s < n`, with $`A_0, \ldots, A_{n-1}` of class
+$`C^2`. Let $`\alpha \in \Delta`, and let {lean}`ψ` (that is, $`2 A_1'` when $`n \ge 1`) and $`A_n'`
+be integrable on $`\Delta_1 = [\alpha, \infty) \cap \Delta`. Then there are solutions $`W(u)` of
+$`W'' = (u^2 + \psi) W` on {lean}`Δ`, for $`u > 0`, with
+$`e^{-ux} W u x - \sum_{s<n} A_s(x) u^{-s} = O(u^{-n})` and
+$`e^{-ux} (W u)'(x) - \sum_{s<n} (u A_s(x) + A_s'(x)) u^{-s} = O(u^{1-n})` as $`u \to \infty`,
+uniformly for $`x \in \Delta_1`. -/
 theorem exists_caseI_solution (hΔ : IsOpen Δ) (hΔc : Δ.OrdConnected)
     (hψ : ContinuousOn ψ Δ) (hA0 : ∀ x ∈ Δ, A 0 x = 1) (hA : ∀ s < n, ContDiffOn ℝ 2 (A s) Δ)
     (hrec : ∀ s < n, ∀ x ∈ Δ,
@@ -607,12 +637,13 @@ theorem exists_caseI_solution (hΔ : IsOpen Δ) (hΔc : Δ.OrdConnected)
   · simpa using h1
   · simpa using h2
 
-/-- **Case I, the solution with `e^{-ux}`** (DLMF 2.8.10–2.8.13 for `j = 2`). Under the
-hypotheses of `TauCeti.exists_caseI_solution`, with `ψ` and `A_n'` integrable on
-`Δ₂ = (-∞, α] ∩ Δ` instead, there are solutions `W u` of `W'' = (u² + ψ) W` on `Δ`, for
-`u > 0`, with `e^{ux} W u x - ∑_{s<n} (-1)ˢ Aₛ(x) u⁻ˢ = O(u⁻ⁿ)` and
-`e^{ux} (W u)'(x) - ∑_{s<n} (-1)ˢ (-u Aₛ(x) + Aₛ'(x)) u⁻ˢ = O(u^{1-n})` as `u → ∞`,
-uniformly for `x ∈ Δ₂`. -/
+/-- *Case I, the solution with $`e^{-ux}`* (DLMF 2.8.10–2.8.13 for $`j = 2`). Under the hypotheses
+of {name}`TauCeti.exists_caseI_solution`, with {lean}`ψ` and $`A_n'` integrable on
+$`\Delta_2 = (-\infty, \alpha] \cap \Delta` instead, there are solutions $`W(u)` of
+$`W'' = (u^2 + \psi) W` on {lean}`Δ`, for $`u > 0`, with
+$`e^{ux} W u x - \sum_{s<n} (-1)^s A_s(x) u^{-s} = O(u^{-n})` and
+$`e^{ux} (W u)'(x) - \sum_{s<n} (-1)^s (-u A_s(x) + A_s'(x)) u^{-s} = O(u^{1-n})` as
+$`u \to \infty`, uniformly for $`x \in \Delta_2`. -/
 theorem exists_caseI_solution_left (hΔ : IsOpen Δ) (hΔc : Δ.OrdConnected)
     (hψ : ContinuousOn ψ Δ) (hA0 : ∀ x ∈ Δ, A 0 x = 1) (hA : ∀ s < n, ContDiffOn ℝ 2 (A s) Δ)
     (hrec : ∀ s < n, ∀ x ∈ Δ,

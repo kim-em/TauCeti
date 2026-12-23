@@ -11,13 +11,15 @@ public import TauCeti.Algebra.Order.Ring.Basic
 
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Finite progress of capped adaptive stepping
 
 Uniform small-step acceptance and a preserved positive proposal bound force the native
 adaptive run to reach its endpoint within an explicit number of transitions. The indicator
 need not be monotone. The run, accepted-step search and mesh identities are supplied by
-`TauCeti.Analysis.ODE.Adaptive.Run`.
+{module}`TauCeti.Analysis.ODE.Adaptive.Run`.
 -/
 
 public section
@@ -65,7 +67,7 @@ variable [AddCommGroup E] [Module ℝ E]
 
 /-- Uniform small-step acceptance and proposals with a preserved positive lower bound force
 completion within the stated step bound. Every preterminal step is positive, admissible and first
-accepted after finitely many trials; every nonfinal step has length at least `m`.
+accepted after finitely many trials; every nonfinal step has length at least {lean}`m`.
 The acceptance and proposal hypotheses concern the actual reachable states. -/
 theorem exists_le_adaptiveRun_time_eq {Φ : ℝ → E → ℝ → E}
     {proposal indicator : ℝ → E → ℝ → ℝ} {θ Hmax T δa δg κ m : ℝ} {s : AdaptiveState E}

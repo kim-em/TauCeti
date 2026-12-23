@@ -7,37 +7,42 @@ module
 
 public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 public import Mathlib.RingTheory.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral value of an irreducible polynomial
 
-The spectral value of a monic polynomial `p = X ^ d + ∑_{i < d} aᵢ X ^ i` over a seminormed ring
-is `spectralValue p = max_{i < d} ‖aᵢ‖ ^ (1 / (d - i))`. By definition every coefficient then
-satisfies `‖aᵢ‖ ≤ spectralValue p ^ (d - i)`.
+The spectral value of a monic polynomial $`p = X^d + \sum_{i < d} a_i X^i` over a seminormed ring is
+$`\operatorname{spectralValue}(p) = \max_{i < d} \|a_i\|^{1 / (d - i)}`. By definition every
+coefficient then satisfies $`\|a_i\| \le \operatorname{spectralValue}(p)^{d - i}`.
 
-Over a complete nontrivially normed field with an ultrametric norm, the spectral value of a
-monic irreducible polynomial of degree `d` is attained at the constant coefficient:
-`spectralValue p = ‖a₀‖ ^ (1 / d)`. Indeed `p` is the minimal polynomial of the root of `p` in
-`AdjoinRoot p`, whose spectral norm is by definition `spectralValue p`, and Mathlib's
-`spectralNorm_eq_norm_coeff_zero_rpow` computes that spectral norm as `‖a₀‖ ^ (1 / d)`; the
-latter rests on the fact that all roots of `p` have the same spectral norm. Combining the two,
-`‖aᵢ‖ ≤ ‖a₀‖ ^ ((d - i) / d)` for every coefficient. Without normalising, an irreducible `f` of
-degree `d` satisfies `‖aᵢ‖ ρ ^ i ≤ ‖a₀‖` whenever `‖a_d‖ ρ ^ d = ‖a₀‖`: in the language of Newton
+Over a complete nontrivially normed field with an ultrametric norm, the spectral value of a monic
+irreducible polynomial of degree $`d` is attained at the constant coefficient:
+$`\operatorname{spectralValue}(p) = \|a_0\|^{1 / d}`. Indeed $`p` is the minimal polynomial of the
+root of $`p` in {name}`AdjoinRoot` $`p`, whose spectral norm is by definition
+$`\operatorname{spectralValue}(p)`, and Mathlib's
+{name (full := spectralNorm.spectralNorm_eq_norm_coeff_zero_rpow)}`spectralNorm_eq_norm_coeff_zero_rpow`
+computes that spectral norm as $`\|a_0\|^{1 / d}`; the latter rests on the fact that all roots of
+$`p` have the same spectral norm. Combining the two, $`\|a_i\| \le \|a_0\|^{(d - i) / d}` for every
+coefficient. Without normalising, an irreducible $`f` of degree $`d` satisfies
+$`\|a_i\| \rho^i \le \|a_0\|` whenever $`\|a_d\| \rho^d = \|a_0\|`: in the language of Newton
 polygons, an irreducible polynomial over a complete field is pure.
 
 ## Main results
 
-* `Polynomial.Monic.norm_coeff_le_spectralValue_pow`: `‖aᵢ‖ ≤ spectralValue p ^ (d - i)` for a
-  monic polynomial `p`.
-* `Polynomial.spectralValue_eq_norm_coeff_zero_rpow_of_irreducible`: over a complete
-  ultrametric field, a monic irreducible polynomial has spectral value `‖a₀‖ ^ (1 / d)`.
-* `Polynomial.norm_coeff_mul_pow_le_norm_coeff_zero_of_irreducible`: over a complete
-  ultrametric field, an irreducible polynomial satisfies `‖aᵢ‖ ρ ^ i ≤ ‖a₀‖` for the radius `ρ`
-  with `‖a_d‖ ρ ^ d = ‖a₀‖`.
+* {forward}`Polynomial.Monic.norm_coeff_le_spectralValue_pow`:
+  $`\|a_i\| \le \operatorname{spectralValue}(p)^{d - i}` for a monic polynomial $`p`.
+* {forward}`Polynomial.spectralValue_eq_norm_coeff_zero_rpow_of_irreducible`: over a complete
+  ultrametric field, a monic irreducible polynomial has spectral value $`\|a_0\|^{1 / d}`.
+* {forward}`Polynomial.norm_coeff_mul_pow_le_norm_coeff_zero_of_irreducible`: over a complete
+  ultrametric field, an irreducible polynomial satisfies $`\|a_i\| \rho^i \le \|a_0\|` for the
+  radius $`\rho` with $`\|a_d\| \rho^d = \|a_0\|`.
 
 ## References
 
-* [S. Bosch, U. Güntzer, R. Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[S. Bosch, U. Güntzer, R. Remmert, _Non-Archimedean Analysis_],
   §3.1.2 and §3.2.1.
 -/
 
@@ -45,8 +50,8 @@ public section
 
 namespace Polynomial
 
-/-- Every coefficient of a monic polynomial `p` of degree `d` is bounded by a power of its
-spectral value: `‖p.coeff i‖ ≤ spectralValue p ^ (d - i)`. -/
+/-- Every coefficient of a monic polynomial {lean}`p` of degree $`d` is bounded by a power of its
+spectral value: $`\|\operatorname{coeff}(p, i)\| \le \operatorname{spectralValue}(p)^{d - i}`. -/
 theorem Monic.norm_coeff_le_spectralValue_pow {R : Type*} [SeminormedRing R] [NormOneClass R]
     {p : R[X]} (hp : p.Monic) (i : ℕ) : ‖p.coeff i‖ ≤ spectralValue p ^ (p.natDegree - i) := by
   rcases lt_trichotomy i p.natDegree with hi | rfl | hi
@@ -63,7 +68,8 @@ theorem Monic.norm_coeff_le_spectralValue_pow {R : Type*} [SeminormedRing R] [No
 variable {K : Type*} [NontriviallyNormedField K] [CompleteSpace K] [IsUltrametricDist K]
 
 /-- Over a complete nontrivially normed field with an ultrametric norm, the spectral value of a
-monic irreducible polynomial `p` of degree `d` is `‖p.coeff 0‖ ^ (1 / d)`. -/
+monic irreducible polynomial {lean}`p` of degree $`d` is $`\|\operatorname{coeff}(p, 0)\|^{1 / d}`.
+-/
 theorem spectralValue_eq_norm_coeff_zero_rpow_of_irreducible {p : K[X]} (hm : p.Monic)
     (hp : Irreducible p) : spectralValue p = ‖p.coeff 0‖ ^ (1 / p.natDegree : ℝ) := by
   have : Fact (Irreducible p) := ⟨hp⟩
@@ -74,9 +80,9 @@ theorem spectralValue_eq_norm_coeff_zero_rpow_of_irreducible {p : K[X]} (hm : p.
   unfold spectralNorm at h
   rwa [hmin] at h
 
-/-- Over a complete nontrivially normed field with an ultrametric norm, let `f` be irreducible of
-degree `d` and let `ρ` balance its leading and constant terms, `‖a_d‖ ρ ^ d = ‖a₀‖`. Then
-every term satisfies `‖aᵢ‖ ρ ^ i ≤ ‖a₀‖`. -/
+/-- Over a complete nontrivially normed field with an ultrametric norm, let {lean}`f` be irreducible
+of degree $`d` and let {lean}`ρ` balance its leading and constant terms,
+$`\|a_d\| \rho^d = \|a_0\|`. Then every term satisfies $`\|a_i\| \rho^i \le \|a_0\|`. -/
 theorem norm_coeff_mul_pow_le_norm_coeff_zero_of_irreducible {f : K[X]} (hf : Irreducible f)
     {ρ : ℝ} (hconst : ‖f.leadingCoeff‖ * ρ ^ f.natDegree = ‖f.coeff 0‖) (i : ℕ) :
     ‖f.coeff i‖ * ρ ^ i ≤ ‖f.coeff 0‖ := by

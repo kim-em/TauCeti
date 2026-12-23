@@ -10,14 +10,17 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Ring.UnitBall
 
+set_option doc.verso true
+
 /-!
 # Order properties and discrete-ring comparison for rational valuations
 
 The canonical rational valuation of a commensurable pseudo-uniformiser is defined in
-`LogGauge.Rational`. This file characterizes its real refinement, proves its strict-order and
-unit-power formulas, and compares it with the normalized valuation of a discrete valuation ring.
-It also shows that commensurability passes along a norm-preserving map with dense range into an
-ultrametric ring, such as the inclusion of a ring into its completion.
+{module}`TauCeti.Analysis.Normed.Ring.LogGauge.Rational`. This file characterizes its real
+refinement, proves its strict-order and unit-power formulas, and compares it with the normalized
+valuation of a discrete valuation ring. It also shows that commensurability passes along a
+norm-preserving map with dense range into an ultrametric ring, such as the inclusion of a ring into
+its completion.
 -/
 
 public section
@@ -27,16 +30,16 @@ namespace TauCeti.NormedRing.PseudoUniformizer
 variable {R : Type*} [SeminormedRing R] {ϖ : PseudoUniformizer R} {x y : R}
   [IsUltrametricDist R] [NormMulClass R] (hϖ : ϖ.IsCommensurable)
 
-/-- **Uniqueness**: the rational valuation is the only additive valuation with values in
-`WithTop ℚ` whose real values are the logarithmic gauge. -/
+/-- *Uniqueness*: the rational valuation is the only additive valuation with values in
+{lean}`WithTop ℚ` whose real values are the logarithmic gauge. -/
 theorem eq_ratAddValuation_iff {v : AddValuation R (WithTop ℚ)} :
     v = ϖ.ratAddValuation hϖ ↔ ∀ x, (v x).map ((↑) : ℚ → ℝ) = ϖ.logGauge x := by
   refine ⟨fun h x ↦ h ▸ map_ratAddValuation hϖ x, fun h ↦ AddValuation.ext fun x ↦ ?_⟩
   exact (WithTop.map_injective (Rat.cast_injective (α := ℝ))) (by rw [h, map_ratAddValuation])
 
 omit hϖ in
-/-- A rational-valued additive valuation refining the logarithmic gauge exists exactly when `ϖ`
-is commensurable. -/
+/-- A rational-valued additive valuation refining the logarithmic gauge exists exactly when
+{lean}`ϖ` is commensurable. -/
 theorem isCommensurable_iff_exists_addValuation :
     ϖ.IsCommensurable ↔
       ∃ v : AddValuation R (WithTop ℚ), ∀ x, (v x).map ((↑) : ℚ → ℝ) = ϖ.logGauge x := by
@@ -59,31 +62,32 @@ theorem ratAddValuation_nonneg_iff : 0 ≤ ϖ.ratAddValuation hϖ x ↔ ‖x‖ 
 theorem ratAddValuation_pos_iff : 0 < ϖ.ratAddValuation hϖ x ↔ ‖x‖ < 1 := by
   rw [← (ϖ.ratAddValuation hϖ).map_one, ratAddValuation_lt_ratAddValuation_iff, ϖ.norm_one]
 
-/-- The rational valuation of `ϖ ^ n` is `n`, for `n ∈ ℤ`. -/
+/-- The rational valuation of $`\varpi^n` is {lean}`n`, for $`n \in \mathbb{Z}`. -/
 @[simp]
 theorem ratAddValuation_zpow (n : ℤ) :
     ϖ.ratAddValuation hϖ ((ϖ.unit ^ n : Rˣ) : R) = ((n : ℚ) : WithTop ℚ) :=
   (WithTop.map_injective (Rat.cast_injective (α := ℝ))) (by
     rw [map_ratAddValuation, logGauge_zpow, WithTop.map_coe, Rat.cast_intCast])
 
-/-- The rational valuation of `ϖ ^ n` is `n`, for `n ∈ ℕ`. -/
+/-- The rational valuation of $`\varpi^n` is {lean}`n`, for $`n \in \mathbb{N}`. -/
 theorem ratAddValuation_unit_pow (n : ℕ) :
     ϖ.ratAddValuation hϖ ((ϖ.unit : R) ^ n) = ((n : ℚ) : WithTop ℚ) := by
   simp
 
-/-- **The logarithmic form of norm recovery**: `-log ‖x‖ = (-log ‖ϖ‖) v_ϖ(x)` for an element of
-nonzero norm. -/
+/-- *The logarithmic form of norm recovery*: $`-\log \|x\| = (-\log \|\varpi\|) v_{\varpi}(x)` for
+an element of nonzero norm. -/
 theorem neg_log_norm_eq_mul_ratAddValuation (hx : ‖x‖ ≠ 0) :
     -Real.log ‖x‖ = -Real.log ‖(ϖ.unit : R)‖ *
       ((((ϖ.ratAddValuation hϖ x).untop ((ratAddValuation_eq_top_iff hϖ).not.2 hx)) : ℚ) : ℝ) := by
   conv_lhs => rw [norm_eq_rpow_ratAddValuation hϖ hx, Real.log_rpow ϖ.norm_pos]
   ring
 
-/-- **Comparison with a discrete valuation ring.** Let `O` be a discrete valuation ring and
-`φ : O →+* R` a ring homomorphism into the closed unit ball, mapping an irreducible `π` to an
-element of norm `‖ϖ‖`, as for the valuation ring of a discretely valued field and a uniformiser
-`ϖ = π`. Then the rational valuation restricts on `O` to the normalised valuation
-`IsDiscreteValuationRing.addVal O`, with its values in `ℕ∞` read in `WithTop ℚ`. -/
+/-- *Comparison with a discrete valuation ring.* Let {lean}`O` be a discrete valuation ring and
+{lean}`φ : O →+* R` a ring homomorphism into the closed unit ball, mapping an irreducible {lean}`π`
+to an element of norm $`\|\varpi\|`, as for the valuation ring of a discretely valued field and a
+uniformiser $`\varpi = \pi`. Then the rational valuation restricts on {lean}`O` to the normalised
+valuation {lean}`IsDiscreteValuationRing.addVal O`, with its values in {lean}`ℕ∞` read in
+{lean}`WithTop ℚ`. -/
 theorem ratAddValuation_map_eq_addVal {O : Type*} [CommRing O] [IsDomain O]
     [IsDiscreteValuationRing O] (φ : O →+* R) (hφ : ∀ a, ‖φ a‖ ≤ 1) {π : O} (hπ : Irreducible π)
     (hπϖ : ‖φ π‖ = ‖(ϖ.unit : R)‖) (a : O) :
@@ -101,10 +105,10 @@ theorem ratAddValuation_map_eq_addVal {O : Type*} [CommRing O] [IsDomain O]
 
 omit [IsUltrametricDist R] [NormMulClass R] in
 include hϖ in
-/-- **Commensurability passes to dense ultrametric extensions.** If `f : R → S` preserves norms
-and has dense range in an ultrametric ring `S`, for instance the inclusion of `R` into its
-completion, and the norm of `R` is commensurable with `ϖ`, then the norm of `S` is commensurable
-with every multiplicative pseudo-uniformiser of `S`. -/
+/-- *Commensurability passes to dense ultrametric extensions.* If $`f : R \to S` preserves norms and
+has dense range in an ultrametric ring {lean}`S`, for instance the inclusion of {lean}`R` into its
+completion, and the norm of {lean}`R` is commensurable with {lean}`ϖ`, then the norm of {lean}`S` is
+commensurable with every multiplicative pseudo-uniformiser of {lean}`S`. -/
 theorem isCommensurable_of_denseRange {S : Type*} [SeminormedRing S] [IsUltrametricDist S]
     {f : R → S} (hf : ∀ x, ‖f x‖ = ‖x‖) (hd : DenseRange f) (ϖ' : PseudoUniformizer S) :
     ϖ'.IsCommensurable :=

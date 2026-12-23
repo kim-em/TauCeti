@@ -7,60 +7,65 @@ module
 
 public import TauCeti.Analysis.ODE.BoundaryValue.Sobolev
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of the boundary value operator of a chord with isotropic boundary conditions
 
-Let `X` be a real inner product space with a skew-adjoint operator `J`, `⟪J u, v⟫ = -⟪u, J v⟫`,
-such as a complex structure compatible with the inner product, so that `ω(u, v) = ⟪J u, v⟫` is a
-skew form. Let `F₀` and `F₁` be subspaces of `X` which are isotropic for `ω`, such as two Lagrangian
-subspaces of `ℂⁿ`, and let `A` be an essentially bounded coefficient on `(0, 1]` whose values are
-`J`-symmetric, `⟪A t u, J v⟫ = ⟪J u, A t v⟫`; for a complex structure `J` this says that `J A(t)`
-is symmetric. This file shows that the operator
+Let $`X` be a real inner product space with a skew-adjoint operator $`J`,
+$`\langle J u, v\rangle = -\langle u, J v\rangle`, such as a complex structure compatible with the
+inner product, so that $`\omega(u, v) = \langle J u, v\rangle` is a skew form. Let $`F_0` and $`F_1`
+be subspaces of $`X` which are isotropic for $`\omega`, such as two Lagrangian subspaces of
+$`\mathbb{C}^n`, and let $`A` be an essentially bounded coefficient on $`(0, 1]` whose values are
+$`J`-symmetric, $`\langle A(t) u, J v\rangle = \langle J u, A(t) v\rangle`; for a complex structure
+$`J` this says that $`J A(t)` is symmetric. This file shows that the operator
 
-`B = J (d/dt - A) : (w, w') ↦ J (w' - A w)`
+$`B = J (d/dt - A) : (w, w') \mapsto J (w' - A w)`
 
-from the Sobolev space `TauCeti.PathSobolev.H1 F₀ F₁` of paths with `w 0 ∈ F₀` and `w 1 ∈ F₁` to
-`L²((0, 1], X)` is symmetric through the value map `ι = TauCeti.PathSobolev.valueL`,
-`(w, w') ↦ w`:
+from the Sobolev space {name}`TauCeti.PathSobolev.H1` (applied to $`F_0` and $`F_1`) of paths
+with $`w 0 \in F_0` and $`w 1 \in F_1` to $`L^2((0, 1], X)` is symmetric through the value map
+$`\iota` = {name}`TauCeti.PathSobolev.valueL`, $`(w, w') \mapsto w`:
 
-`⟪B x, ι y⟫ = ⟪ι x, B y⟫`
+$`\langle B x, \iota y\rangle = \langle \iota x, B y\rangle`
 
-(`TauCeti.PathSobolev.inner_compLpL_comp_boundaryValueOperator_valueL`).
+({forward}`TauCeti.PathSobolev.inner_compLpL_comp_boundaryValueOperator_valueL`).
 
-For the coefficient term this is the pointwise `J`-symmetry of `A`. For the derivative term it is
-integration by parts: for classical paths `w` and `v`, `t ↦ ⟪J w t, v t⟫` has derivative
-`⟪J w', v⟫ - ⟪w, J v'⟫`, so the difference of the two pairings is the boundary term
-`ω(w 1, v 1) - ω(w 0, v 0)`, which vanishes since both paths start in the isotropic `F₀` and end in
-the isotropic `F₁` (`TauCeti.PathSobolev.setIntegral_inner_apply_deriv_eq`). Both sides are
-continuous in `(x, y)`, and the jets of classical paths are dense in `H1`, so the identity extends
-(`TauCeti.PathSobolev.inner_compLpL_derivL_valueL`).
+For the coefficient term this is the pointwise $`J`-symmetry of $`A`. For the derivative term it is
+integration by parts: for classical paths $`w` and $`v`, $`t \mapsto \langle J w(t), v(t)\rangle`
+has derivative $`\langle J w', v\rangle - \langle w, J v'\rangle`, so the difference of the two
+pairings is the boundary term $`\omega(w 1, v 1) - \omega(w 0, v 0)`, which vanishes since both
+paths start in the isotropic $`F_0` and end in the isotropic $`F_1`
+({forward}`TauCeti.PathSobolev.setIntegral_inner_apply_deriv_eq`). Both sides are continuous in
+$`(x, y)`, and the jets of classical paths are dense in $`H_1`, so the identity extends
+({forward}`TauCeti.PathSobolev.inner_compLpL_derivL_valueL`).
 
-For a Hamiltonian chord between two Lagrangians, with `A` the linearized Hamiltonian vector field
-along the chord and `F₀`, `F₁` the tangent spaces of the Lagrangians at its ends, `B` is the
+For a Hamiltonian chord between two Lagrangians, with $`A` the linearized Hamiltonian vector field
+along the chord and $`F_0`, $`F_1` the tangent spaces of the Lagrangians at its ends, $`B` is the
 asymptotic operator of the stationary Floer strip over the chord. The Fredholm theorem for
-trajectory operators over the common domain `D = H1 F₀ F₁`
-(`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`) asks for two properties of
-the limits `A(±∞)` of the linearized Floer operator on a strip between two Lagrangians: symmetry
-through `ι`, proved here, and invertibility. For invertible `J` the latter is that of `d/dt - A`,
-which holds exactly at a nondegenerate chord
-(`TauCeti.PathSobolev.isInvertible_boundaryValueOperator_iff`).
+trajectory operators over the common domain $`D = H_1 F_0 F_1`
+({name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Fredholm")}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`)
+asks for two properties of the limits $`A(\pm\infty)` of the linearized Floer operator on a strip
+between two Lagrangians: symmetry through $`\iota`, proved here, and invertibility. For invertible
+$`J` the latter is that of $`d/dt - A`, which holds exactly at a nondegenerate chord
+({name}`TauCeti.PathSobolev.isInvertible_boundaryValueOperator_iff`).
 
 ## Main results
 
-* `TauCeti.PathSobolev.setIntegral_inner_apply_deriv_eq`: integration by parts for classical
-  paths with isotropic boundary values.
-* `TauCeti.PathSobolev.inner_compLpL_derivL_valueL`: the derivative term `J d/dt` is symmetric
-  through `ι` on `H1 F₀ F₁`.
-* `TauCeti.PathSobolev.inner_compLpL_comp_boundaryValueOperator_valueL`: the operator
-  `J (d/dt - A)` is symmetric through `ι`.
+* {forward}`TauCeti.PathSobolev.setIntegral_inner_apply_deriv_eq`: integration by parts for
+  classical paths with isotropic boundary values.
+* {forward}`TauCeti.PathSobolev.inner_compLpL_derivL_valueL`: the derivative term $`J \, d/dt` is
+  symmetric through $`\iota` on $`H_1 F_0 F_1`.
+* {forward}`TauCeti.PathSobolev.inner_compLpL_comp_boundaryValueOperator_valueL`: the operator
+  $`J (d/dt - A)` is symmetric through $`\iota`.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
   513–547 (the linearized operator on strips with Lagrangian boundary conditions).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33 (the self-adjoint operators `J (d/dt) + S(t)` with Lagrangian boundary
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33 (the self-adjoint operators $`J (d/dt) + S(t)` with Lagrangian boundary
   conditions).
 -/
 
@@ -80,10 +85,11 @@ local notation "μ₁" => (volume.restrict (Ioc (0 : ℝ) 1))
 variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] {F₀ F₁ : Submodule ℝ X}
   {J : X →L[ℝ] X}
 
-/-- **Integration by parts for paths with isotropic boundary values.** Let `J` be skew-adjoint and
-let `F₀` and `F₁` be isotropic for the form `⟪J ·, ·⟫`. For `C¹` paths `w` and `v` with boundary
-values in `F₀` and `F₁`, `∫₀¹ ⟪J w', v⟫ = ∫₀¹ ⟪w, J v'⟫`: the difference is the boundary term
-`⟪J w 1, v 1⟫ - ⟪J w 0, v 0⟫`, which vanishes. -/
+/-- *Integration by parts for paths with isotropic boundary values.* Let {lean}`J` be skew-adjoint
+and let {lean}`F₀` and {lean}`F₁` be isotropic for the form $`\langle J \cdot, \cdot \rangle`. For
+$`C^1` paths {lean}`w` and {lean}`v` with boundary values in {lean}`F₀` and {lean}`F₁`,
+$`\int_0^1 \langle J w', v\rangle = \int_0^1 \langle w, J v'\rangle`: the difference is the boundary
+term $`\langle J w(1), v(1)\rangle - \langle J w(0), v(0)\rangle`, which vanishes. -/
 theorem setIntegral_inner_apply_deriv_eq (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫)
     (hF₀ : ∀ u ∈ F₀, ∀ v ∈ F₀, ⟪J u, v⟫ = 0) (hF₁ : ∀ u ∈ F₁, ∀ v ∈ F₁, ⟪J u, v⟫ = 0)
     (w v : boundaryPath F₀ F₁) :
@@ -121,8 +127,8 @@ theorem setIntegral_inner_apply_deriv_eq (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u
     intervalIntegral.integral_of_le zero_le_one] at hftc
   exact hftc
 
-/-- On the jets of classical paths, the pairing of `J w'` with `v` in `L²` is the pairing of `w`
-with `J v'`. -/
+/-- On the jets of classical paths, the pairing of $`J w'` with {lean}`v` in $`L^2` is the pairing
+of {lean}`w` with $`J v'`. -/
 private theorem inner_compLpL_derivL_jetH1_valueL_jetH1 (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫)
     (hF₀ : ∀ u ∈ F₀, ∀ v ∈ F₀, ⟪J u, v⟫ = 0) (hF₁ : ∀ u ∈ F₁, ∀ v ∈ F₁, ⟪J u, v⟫ = 0)
     (w v : boundaryPath F₀ F₁) :
@@ -145,9 +151,11 @@ private theorem inner_compLpL_derivL_jetH1_valueL_jetH1 (hJ : ∀ u v : X, ⟪J 
           MemLp.coeFn_toLp (memLp_deriv v), MemLp.coeFn_toLp (memLp_coe w)] with t h₁ h₂ h₃
         rw [h₁, h₂, h₃]
 
-/-- **The derivative term is symmetric.** Let `J` be skew-adjoint and let `F₀` and `F₁` be
-isotropic for the form `⟪J ·, ·⟫`. On the Sobolev space `H1 F₀ F₁`, the operator `(w, w') ↦ J w'`
-is symmetric through the value map `ι : (w, w') ↦ w`: `⟪J x', ι y⟫ = ⟪ι x, J y'⟫` in `L²`. -/
+/-- *The derivative term is symmetric.* Let {lean}`J` be skew-adjoint and let {lean}`F₀` and
+{lean}`F₁` be isotropic for the form $`\langle J \cdot, \cdot \rangle`. On the Sobolev space
+{lean}`H1 F₀ F₁`, the operator $`(w, w') \mapsto J w'` is symmetric through the value map
+$`\iota : (w, w') \mapsto w`: $`\langle J x', \iota y\rangle = \langle \iota x, J y'\rangle` in
+$`L^2`. -/
 theorem inner_compLpL_derivL_valueL (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫)
     (hF₀ : ∀ u ∈ F₀, ∀ v ∈ F₀, ⟪J u, v⟫ = 0) (hF₁ : ∀ u ∈ F₁, ∀ v ∈ F₁, ⟪J u, v⟫ = 0)
     (x y : H1 F₀ F₁) :
@@ -170,11 +178,13 @@ theorem inner_compLpL_derivL_valueL (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v
     ((((J.compLpL 2 μ₁).continuous.comp (derivL F₀ F₁).continuous)).inner continuous_const)
     ((valueL F₀ F₁).continuous.inner continuous_const)
 
-/-- **The boundary value operator of a chord is symmetric.** Let `J` be skew-adjoint, let `F₀`
-and `F₁` be isotropic for the form `⟪J ·, ·⟫`, such as two Lagrangian subspaces, and let the
-coefficient `A` be `J`-symmetric almost everywhere: `⟪A t u, J v⟫ = ⟪J u, A t v⟫`. Then the
-operator `B = J (d/dt - A) : (w, w') ↦ J (w' - A w)` from `H1 F₀ F₁` to `L²` is symmetric through
-the value map `ι : (w, w') ↦ w`: `⟪B x, ι y⟫ = ⟪ι x, B y⟫`. -/
+/-- *The boundary value operator of a chord is symmetric.* Let {lean}`J` be skew-adjoint, let
+{lean}`F₀` and {lean}`F₁` be isotropic for the form $`\langle J \cdot, \cdot \rangle`, such as two
+Lagrangian subspaces, and let the coefficient {lean}`A` be {lean}`J`-symmetric almost everywhere:
+$`\langle A(t) u, J v\rangle = \langle J u, A(t) v\rangle`. Then the operator
+$`B = J (d/dt - A) : (w, w') \mapsto J (w' - A w)` from {lean}`H1 F₀ F₁` to $`L^2` is symmetric
+through the value map $`\iota : (w, w') \mapsto w`:
+$`\langle B x, \iota y\rangle = \langle \iota x, B y\rangle`. -/
 theorem inner_compLpL_comp_boundaryValueOperator_valueL (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫)
     (hF₀ : ∀ u ∈ F₀, ∀ v ∈ F₀, ⟪J u, v⟫ = 0) (hF₁ : ∀ u ∈ F₁, ∀ v ∈ F₁, ⟪J u, v⟫ = 0)
     {A : Lp (X →L[ℝ] X) ∞ μ₁} (hA : ∀ᵐ t ∂μ₁, ∀ u v : X, ⟪A t u, J v⟫ = ⟪J u, A t v⟫)

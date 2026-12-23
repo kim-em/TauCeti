@@ -12,42 +12,55 @@ public import TauCeti.Analysis.ODE.LinearMultistep.Order
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.Analysis.ODE.LinearMultistep.Generated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root condition and zero-stability of linear multistep methods
 
-A linear `k`-step method `m` satisfies the *root condition* (`LinearMultistepMethod.RootCondition`)
-when every complex root of its first characteristic polynomial `ρ` lies in the closed unit disc
-and every root on the unit circle is simple. It is *zero-stable*
-(`LinearMultistepMethod.IsZeroStable`) when the real solutions of the homogeneous recurrence
-`∑ j, α j y (n + j) = 0` are bounded by a fixed multiple `K` of their starting values,
-`|y n| ≤ K ∑ s < k, |y s|`; such a `K` is a zero-stability constant
-(`LinearMultistepMethod.IsZeroStableWith`). Zero-stability is what makes the errors committed in
-each step of a method stay bounded as they propagate, and it is the stability half of Dahlquist's
-equivalence theorem.
+A linear $`k`-step method $`m` satisfies the _root condition_
+({forward (full := TauCeti.LinearMultistepMethod.RootCondition)}`LinearMultistepMethod.RootCondition`)
+when every complex root of its first characteristic polynomial $`\rho` lies in the closed unit disc
+and every root on the unit circle is simple. It is _zero-stable_
+({forward (full := TauCeti.LinearMultistepMethod.IsZeroStable)}`LinearMultistepMethod.IsZeroStable`)
+when the real solutions of the homogeneous recurrence $`\sum_j \alpha_j\, y(n + j) = 0` are bounded
+by a fixed multiple $`K` of their starting values, $`|y(n)| \le K \sum_{s < k} |y(s)|`; such a $`K`
+is a zero-stability constant
+({forward (full := TauCeti.LinearMultistepMethod.IsZeroStableWith)}`LinearMultistepMethod.IsZeroStableWith`).
+Zero-stability is what makes the errors committed in each step of a method stay bounded as they
+propagate, and it is the stability half of Dahlquist's equivalence theorem.
 
-The main result, `LinearMultistepMethod.IsZeroStable.rootCondition`, says that a zero-stable
-method satisfies the root condition. A root `z` of `ρ` gives the solution `n ↦ z ^ n`, and a root
-of both `ρ` and `ρ'` gives `n ↦ n z ^ n` (`LinearMultistepMethod.sum_smul_pow_eq_zero` and
-`LinearMultistepMethod.sum_smul_natCast_mul_pow_eq_zero`). These solutions are complex, but a
-zero-stability constant also bounds the solutions with values in any real normed space
-(`LinearMultistepMethod.IsZeroStableWith.norm_le`), through a norming functional. For `|z| > 1`
-the first solution is unbounded, and for a multiple root with `|z| = 1` the second one is.
+The main result,
+{forward (full := TauCeti.LinearMultistepMethod.IsZeroStable.rootCondition)}`LinearMultistepMethod.IsZeroStable.rootCondition`,
+says that a zero-stable method satisfies the root condition. A root $`z` of $`\rho` gives the
+solution $`n \mapsto z^n`, and a root of both $`\rho` and $`\rho'` gives $`n \mapsto n z^n`
+({forward (full := TauCeti.LinearMultistepMethod.sum_smul_pow_eq_zero)}`LinearMultistepMethod.sum_smul_pow_eq_zero`
+and
+{forward (full := TauCeti.LinearMultistepMethod.sum_smul_natCast_mul_pow_eq_zero)}`LinearMultistepMethod.sum_smul_natCast_mul_pow_eq_zero`).
+These solutions are complex, but a zero-stability constant also bounds the solutions with values in
+any real normed space
+({forward (full := TauCeti.LinearMultistepMethod.IsZeroStableWith.norm_le)}`LinearMultistepMethod.IsZeroStableWith.norm_le`),
+through a norming functional. For $`|z| > 1` the first solution is unbounded, and for a multiple
+root with $`|z| = 1` the second one is.
 
-Further API: the root condition fails when `ρ = 0`
-(`LinearMultistepMethod.RootCondition.rho_ne_zero`), and when `ρ ≠ 0` a root `z` of `ρ` is simple
-exactly when `ρ'(z) ≠ 0` (`LinearMultistepMethod.rootMultiplicity_rho_map_eq_one_iff`), so under the
-root condition `ρ'(z) ≠ 0` for every root on the unit circle
-(`LinearMultistepMethod.RootCondition.aeval_derivative_rho_ne_zero`). Together with consistency
-the root condition makes `1` a simple root of `ρ`, so that `σ(1) = ρ'(1) ≠ 0`
-(`LinearMultistepMethod.RootCondition.sigma_eval_one_ne_zero`). When `α k ≠ 0` the homogeneous
-recurrence has a real solution with any starting values
-(`LinearMultistepMethod.exists_sum_mul_eq_zero_of_ne_zero`); if moreover `0 < k`, every
-zero-stability constant is then at least `1` (`LinearMultistepMethod.IsZeroStableWith.one_le`).
+Further API: the root condition fails when $`\rho = 0`
+({forward (full := TauCeti.LinearMultistepMethod.RootCondition.rho_ne_zero)}`LinearMultistepMethod.RootCondition.rho_ne_zero`),
+and when $`\rho \ne 0` a root $`z` of $`\rho` is simple exactly when $`\rho'(z) \ne 0`
+({forward (full := TauCeti.LinearMultistepMethod.rootMultiplicity_rho_map_eq_one_iff)}`LinearMultistepMethod.rootMultiplicity_rho_map_eq_one_iff`),
+so under the root condition $`\rho'(z) \ne 0` for every root on the unit circle
+({forward (full := TauCeti.LinearMultistepMethod.RootCondition.aeval_derivative_rho_ne_zero)}`LinearMultistepMethod.RootCondition.aeval_derivative_rho_ne_zero`).
+Together with consistency the root condition makes $`1` a simple root of $`\rho`, so that
+$`\sigma(1) = \rho'(1) \ne 0`
+({forward (full := TauCeti.LinearMultistepMethod.RootCondition.sigma_eval_one_ne_zero)}`LinearMultistepMethod.RootCondition.sigma_eval_one_ne_zero`).
+When $`\alpha k \ne 0` the homogeneous recurrence has a real solution with any starting values
+({forward (full := TauCeti.LinearMultistepMethod.exists_sum_mul_eq_zero_of_ne_zero)}`LinearMultistepMethod.exists_sum_mul_eq_zero_of_ne_zero`);
+if moreover $`0 < k`, every zero-stability constant is then at least $`1`
+({forward (full := TauCeti.LinearMultistepMethod.IsZeroStableWith.one_le)}`LinearMultistepMethod.IsZeroStableWith.one_le`).
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
   Oxford, 2022, Section 3.3, Definition 4 and Theorem 6.
 -/
 
@@ -61,10 +74,10 @@ namespace LinearMultistepMethod
 
 variable {k : ℕ} (m : LinearMultistepMethod k)
 
-/-! ### Solutions of the homogeneous recurrence from roots of `ρ` -/
+/-! ### Solutions of the homogeneous recurrence from roots of $`\rho` -/
 
-/-- If `z` is a root of `ρ`, then `n ↦ z ^ n` solves the homogeneous recurrence
-`∑ j, α j y (n + j) = 0`. -/
+/-- If {lean}`z` is a root of $`\rho`, then $`n \mapsto z^n` solves the homogeneous recurrence
+$`\sum_j \alpha_j\, y(n + j) = 0`. -/
 theorem sum_smul_pow_eq_zero {A : Type*} [CommSemiring A] [Algebra ℝ A] {z : A}
     (hz : aeval z m.rho = 0) (n : ℕ) :
     ∑ j : Fin (k + 1), m.α j • z ^ (n + j) = 0 := by
@@ -72,8 +85,8 @@ theorem sum_smul_pow_eq_zero {A : Type*} [CommSemiring A] [Algebra ℝ A] {z : A
   simp only [aeval_rho, mul_sum, mul_zero] at h
   simpa only [pow_add, mul_smul_comm] using h
 
-/-- If `z` is a root of both `ρ` and `ρ'`, then `n ↦ n z ^ n` solves the homogeneous recurrence
-`∑ j, α j y (n + j) = 0`. -/
+/-- If {lean}`z` is a root of both $`\rho` and $`\rho'`, then $`n \mapsto n z^n` solves the
+homogeneous recurrence $`\sum_j \alpha_j\, y(n + j) = 0`. -/
 theorem sum_smul_natCast_mul_pow_eq_zero {A : Type*} [CommRing A] [Algebra ℝ A] {z : A}
     (hz : aeval z m.rho = 0) (hz' : aeval z (derivative m.rho) = 0) (n : ℕ) :
     ∑ j : Fin (k + 1), m.α j • (((n + j : ℕ) : A) * z ^ (n + j)) = 0 := by
@@ -98,8 +111,8 @@ theorem sum_smul_natCast_mul_pow_eq_zero {A : Type*} [CommRing A] [Algebra ℝ A
 
 /-! ### The root condition -/
 
-/-- The root condition: every complex root `z` of `ρ` has `‖z‖ ≤ 1`, and every root with
-`‖z‖ = 1` is simple. When `ρ = 0` every complex number is a root, so the condition fails. -/
+/-- The root condition: every complex root $`z` of $`\rho` has $`\|z\| \le 1`, and every root with
+$`\|z\| = 1` is simple. When $`\rho = 0` every complex number is a root, so the condition fails. -/
 def RootCondition : Prop :=
   ∀ z : ℂ, aeval z m.rho = 0 →
     ‖z‖ ≤ 1 ∧ (‖z‖ = 1 → rootMultiplicity z (m.rho.map (algebraMap ℝ ℂ)) = 1)
@@ -112,47 +125,47 @@ theorem rootCondition_iff :
 
 variable {m}
 
-/-- Under the root condition every complex root of `ρ` lies in the closed unit disc. -/
+/-- Under the root condition every complex root of $`\rho` lies in the closed unit disc. -/
 theorem RootCondition.norm_le_one (h : m.RootCondition) {z : ℂ} (hz : aeval z m.rho = 0) :
     ‖z‖ ≤ 1 :=
   (h z hz).1
 
-/-- Under the root condition every complex root of `ρ` on the unit circle is simple. -/
+/-- Under the root condition every complex root of $`\rho` on the unit circle is simple. -/
 theorem RootCondition.rootMultiplicity_eq_one (h : m.RootCondition) {z : ℂ}
     (hz : aeval z m.rho = 0) (hz1 : ‖z‖ = 1) :
     rootMultiplicity z (m.rho.map (algebraMap ℝ ℂ)) = 1 :=
   (h z hz).2 hz1
 
-/-- If every complex root of `ρ` lies in the closed unit disc, then `ρ`, viewed as a complex
-polynomial, is nonzero: otherwise `2` would be a root. -/
+/-- If every complex root of $`\rho` lies in the closed unit disc, then $`\rho`, viewed as a complex
+polynomial, is nonzero: otherwise $`2` would be a root. -/
 theorem rho_map_ne_zero_of_forall_norm_le_one (h : ∀ z : ℂ, aeval z m.rho = 0 → ‖z‖ ≤ 1) :
     m.rho.map (algebraMap ℝ ℂ) ≠ 0 := by
   intro h0
   have h2 := h 2 (by rw [← eval_map_algebraMap, h0, eval_zero])
   norm_num at h2
 
-/-- The root condition implies `ρ ≠ 0`: otherwise `2` would be a root. -/
+/-- The root condition implies $`\rho \ne 0`: otherwise $`2` would be a root. -/
 theorem RootCondition.rho_ne_zero (h : m.RootCondition) : m.rho ≠ 0 := fun h0 ↦
   rho_map_ne_zero_of_forall_norm_le_one (fun _ hz ↦ h.norm_le_one hz)
     (by rw [h0, Polynomial.map_zero])
 
-/-- A complex root `z` of `ρ` is simple exactly when `ρ'(z) ≠ 0`, provided `ρ`, viewed as a
-complex polynomial, is nonzero. -/
+/-- A complex root {lean}`z` of $`\rho` is simple exactly when $`\rho'(z) \ne 0`, provided $`\rho`,
+viewed as a complex polynomial, is nonzero. -/
 theorem rootMultiplicity_rho_map_eq_one_iff (hρ : m.rho.map (algebraMap ℝ ℂ) ≠ 0) {z : ℂ}
     (hz : aeval z m.rho = 0) :
     rootMultiplicity z (m.rho.map (algebraMap ℝ ℂ)) = 1 ↔ aeval z (derivative m.rho) ≠ 0 := by
   rw [rootMultiplicity_eq_one_iff hρ (by rwa [IsRoot.def, eval_map_algebraMap]), derivative_map,
     IsRoot.def, eval_map_algebraMap]
 
-/-- Under the root condition, a complex root `z` of `ρ` on the unit circle is simple:
-`ρ'(z) ≠ 0`. -/
+/-- Under the root condition, a complex root {lean}`z` of $`\rho` on the unit circle is simple:
+$`\rho'(z) \ne 0`. -/
 theorem RootCondition.aeval_derivative_rho_ne_zero (h : m.RootCondition) {z : ℂ}
     (hz : aeval z m.rho = 0) (hz1 : ‖z‖ = 1) : aeval z (derivative m.rho) ≠ 0 :=
   (rootMultiplicity_rho_map_eq_one_iff
     (rho_map_ne_zero_of_forall_norm_le_one fun _ hw ↦ h.norm_le_one hw) hz).1
     (h.rootMultiplicity_eq_one hz hz1)
 
-/-- Under the root condition, a root `1` of `ρ` is simple: `ρ'(1) ≠ 0`. -/
+/-- Under the root condition, a root $`1` of $`\rho` is simple: $`\rho'(1) \ne 0`. -/
 theorem RootCondition.derivative_rho_eval_one_ne_zero (h : m.RootCondition)
     (h1 : m.rho.eval 1 = 0) : (derivative m.rho).eval 1 ≠ 0 := by
   have hcast (p : ℝ[X]) : aeval (1 : ℂ) p = algebraMap ℝ ℂ (p.eval 1) := by
@@ -161,7 +174,7 @@ theorem RootCondition.derivative_rho_eval_one_ne_zero (h : m.RootCondition)
   exact h.aeval_derivative_rho_ne_zero (by rw [hcast, h1, map_zero]) norm_one
     (by rw [hcast, hd, map_zero])
 
-/-- For a consistent method satisfying the root condition, `σ(1) = ρ'(1) ≠ 0`. -/
+/-- For a consistent method satisfying the root condition, $`\sigma(1) = \rho'(1) \ne 0`. -/
 theorem RootCondition.sigma_eval_one_ne_zero (h : m.RootCondition) (hc : m.IsConsistent) :
     m.sigma.eval 1 ≠ 0 :=
   (m.isConsistent_iff.1 hc).2 ▸ h.derivative_rho_eval_one_ne_zero (m.isConsistent_iff.1 hc).1
@@ -170,8 +183,9 @@ variable (m)
 
 /-! ### Zero-stability -/
 
-/-- `K` is a zero-stability constant of `m`: every real solution of the homogeneous recurrence
-`∑ j, α j y (n + j) = 0` satisfies `|y n| ≤ K ∑ s < k, |y s|` for every `n`. -/
+/-- {lean}`K` is a zero-stability constant of {lean}`m`: every real solution of the homogeneous
+recurrence $`\sum_j \alpha_j\, y(n + j) = 0` satisfies $`|y(n)| \le K \sum_{s < k} |y(s)|` for every
+$`n`. -/
 def IsZeroStableWith (K : ℝ) : Prop :=
   ∀ y : ℕ → ℝ, (∀ n, ∑ j : Fin (k + 1), m.α j * y (n + j) = 0) →
     ∀ n, |y n| ≤ K * ∑ s ∈ range k, |y s|
@@ -183,8 +197,8 @@ theorem isZeroStableWith_iff {K : ℝ} :
   Iff.rfl
 
 /-- A method is zero-stable if it has a zero-stability constant: the real solutions of the
-homogeneous recurrence `∑ j, α j y (n + j) = 0` are bounded by a fixed multiple of the sum of the
-absolute values of their `k` starting values. -/
+homogeneous recurrence $`\sum_j \alpha_j\, y(n + j) = 0` are bounded by a fixed multiple of the sum
+of the absolute values of their {lean}`k` starting values. -/
 def IsZeroStable : Prop :=
   ∃ K, m.IsZeroStableWith K
 
@@ -192,8 +206,9 @@ def IsZeroStable : Prop :=
 theorem isZeroStable_iff : m.IsZeroStable ↔ ∃ K, m.IsZeroStableWith K :=
   Iff.rfl
 
-/-- If the newest state coefficient `α k` is nonzero, the homogeneous recurrence
-`∑ j, α j y (n + j) = 0` has a real solution with any starting values `y 0, …, y (k - 1)`. -/
+/-- If the newest state coefficient $`\alpha k` is nonzero, the homogeneous recurrence
+$`\sum_j \alpha_j\, y(n + j) = 0` has a real solution with any starting values
+$`y 0, \ldots, y (k - 1)`. -/
 theorem exists_sum_mul_eq_zero_of_ne_zero (hα : m.α (Fin.last k) ≠ 0) (init : Fin k → ℝ) :
     ∃ y : ℕ → ℝ, (∀ n, ∑ j : Fin (k + 1), m.α j * y (n + j) = 0) ∧
       ∀ s : Fin k, y s = init s := by
@@ -215,7 +230,7 @@ theorem IsZeroStableWith.mono {K K' : ℝ} (h : m.IsZeroStableWith K) (hKK' : K 
     (mul_le_mul_of_nonneg_right hKK' (sum_nonneg fun _ _ ↦ abs_nonneg _))
 
 /-- A zero-stability constant also bounds the solutions of the homogeneous recurrence with values
-in a real normed space: `‖y n‖ ≤ K ∑ s < k, ‖y s‖`. -/
+in a real normed space: $`\|y(n)\| \le K \sum_{s < k} \|y(s)\|`. -/
 theorem IsZeroStableWith.norm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {K : ℝ}
     (h : m.IsZeroStableWith K) {y : ℕ → E}
     (hy : ∀ n, ∑ j : Fin (k + 1), m.α j • y (n + j) = 0) (n : ℕ) :
@@ -243,8 +258,9 @@ theorem IsZeroStableWith.norm_le {E : Type*} [NormedAddCommGroup E] [NormedSpace
     exact le_antisymm (hyn.trans (mul_nonpos_of_nonpos_of_nonneg hK.le hS0)) (norm_nonneg _)
   simp [hzero]
 
-/-- If `0 < k` and the newest state coefficient `α k` is nonzero, every zero-stability constant
-is at least `1`: the solution with starting values `0, …, 0, 1` has the value `1` at `k - 1`. -/
+/-- If $`0 < k` and the newest state coefficient $`\alpha k` is nonzero, every zero-stability
+constant is at least $`1`: the solution with starting values $`0, \ldots, 0, 1` has the value $`1`
+at $`k - 1`. -/
 theorem IsZeroStableWith.one_le {K : ℝ} (h : m.IsZeroStableWith K) (hk : 0 < k)
     (hα : m.α (Fin.last k) ≠ 0) : 1 ≤ K := by
   classical
@@ -261,9 +277,9 @@ theorem IsZeroStableWith.one_le {K : ℝ} (h : m.IsZeroStableWith K) (hk : 0 < k
   have hval : y (k - 1) = 1 := by simpa using hinit s₀
   simpa [hval] using this
 
-/-- **Zero-stability implies the root condition.** A root `z` of `ρ` with `‖z‖ > 1` would give
-the unbounded solution `n ↦ z ^ n`, and a multiple root with `‖z‖ = 1` the unbounded solution
-`n ↦ n z ^ n`. -/
+/-- *Zero-stability implies the root condition.* A root {lean}`z` of $`\rho` with $`\|z\| > 1` would
+give the unbounded solution $`n \mapsto z^n`, and a multiple root with $`\|z\| = 1` the unbounded
+solution $`n \mapsto n z^n`. -/
 theorem IsZeroStable.rootCondition (h : m.IsZeroStable) : m.RootCondition := by
   obtain ⟨K, hK⟩ := h
   have hdisc (z : ℂ) (hz : aeval z m.rho = 0) : ‖z‖ ≤ 1 := by

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.ODE.Jacobi.Determinant
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Sturm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ricci comparison for Jacobi determinant roots
@@ -14,13 +17,13 @@ public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Curvature.Sturm
 A lower bound on the curvature trace bounds the determinant root of a Jacobi operator above
 by the constant-curvature model sine, provided the operator starts at zero with identity
 velocity and is nonsingular on the open comparison interval. The estimate includes the right
-endpoint. Positive curvature also bounds the interval length by `π / √κ`
-(`TauCeti.le_pi_div_sqrt_of_jacobi`). The initial right derivative is established in
-`TauCeti.Analysis.Calculus.FDeriv.Det.NormDet`.
+endpoint. Positive curvature also bounds the interval length by $`\pi / \sqrt{\kappa}`
+({forward}`TauCeti.le_pi_div_sqrt_of_jacobi`). The initial right derivative is established in
+{module}`TauCeti.Analysis.Calculus.FDeriv.Det.NormDet`.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Chapter 11.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Chapter 11.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.ODE.Complex.SolutionGerm
 public import TauCeti.Analysis.Complex.Conformal.GlobalBranch
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuation of solutions of complex linear differential equations
@@ -15,29 +18,40 @@ A local solution of a monic analytic linear equation continues along every conti
 an arbitrary open coefficient domain. The continuation remains a local solution at every point
 of the path.
 
-`LinearEquation.IsSolutionNear.exists_isAnalyticContinuationAlong` constructs the continuation.
-`LinearEquation.IsSolutionNear.continuesInside` supplies the hypothesis of the monodromy theorem.
-`IsAnalyticContinuationAlong.isSolutionNear` preserves the equation for a caller's continuation.
+{forward (full := TauCeti.LinearEquation.IsSolutionNear.exists_isAnalyticContinuationAlong)}`LinearEquation.IsSolutionNear.exists_isAnalyticContinuationAlong`
+constructs the continuation.
+{forward (full := TauCeti.LinearEquation.IsSolutionNear.continuesInside)}`LinearEquation.IsSolutionNear.continuesInside`
+supplies the hypothesis of the monodromy theorem.
+{forward (full := TauCeti.IsAnalyticContinuationAlong.isSolutionNear)}`IsAnalyticContinuationAlong.isSolutionNear`
+preserves the equation for a caller's continuation.
 
-The subdivision `exists_monotone_Icc_subset_open_cover_unitInterval` splits the compact parameter
-interval into pieces whose images lie in discs inside the domain. The disc initial-value theorem
-`LinearEquation.initialJetEquivOfEqEBall` and germ uniqueness
-`LinearEquation.initialJetGermEquiv_symm_apply` supply
-`LinearEquation.IsSolutionNear.exists_isSolutionNear_eball` to extend the germ across each piece.
-`IsAnalyticContinuationAlong.union` glues the pieces.
+The subdivision {name}`exists_monotone_Icc_subset_open_cover_unitInterval` splits the compact
+parameter interval into pieces whose images lie in discs inside the domain. The disc initial-value
+theorem
+{name (scope := "TauCeti.Analysis.ODE.Complex.OrdinaryPoint")}`TauCeti.LinearEquation.initialJetEquivOfEqEBall`
+and germ uniqueness
+{name (full := TauCeti.LinearEquation.initialJetGermEquiv_symm_apply)}`LinearEquation.initialJetGermEquiv_symm_apply`
+supply
+{name (full := TauCeti.LinearEquation.IsSolutionNear.exists_isSolutionNear_eball)}`LinearEquation.IsSolutionNear.exists_isSolutionNear_eball`
+to extend the germ across each piece.
+{name (full := TauCeti.IsAnalyticContinuationAlong.union)}`IsAnalyticContinuationAlong.union` glues
+the pieces.
 
-On a simply connected domain, the monodromy theorem `TauCeti.ContinuesInside.exists_analyticOnNhd`
-turns every local solution into the germ of a global solution
-(`LinearEquation.IsSolutionNear.exists_isSolution`); the global branch solves the equation because
-continuation preserves it. Hence every unscaled initial jet has a unique solution on the whole
-domain (`LinearEquation.exists_isSolution_of_isSimplyConnected`), the initial jet at any point is a
-linear isomorphism `LinearEquation.initialJetEquivOfIsSimplyConnected` from the solution space onto
-`Fin n → ℂ`, and the solution space has dimension `n`
-(`LinearEquation.finrank_solutionSpace_of_isSimplyConnected`).
+On a simply connected domain, the monodromy theorem
+{name}`TauCeti.ContinuesInside.exists_analyticOnNhd` turns every local solution into the germ of a
+global solution
+({forward (full := TauCeti.LinearEquation.IsSolutionNear.exists_isSolution)}`LinearEquation.IsSolutionNear.exists_isSolution`);
+the global branch solves the equation because continuation preserves it. Hence every unscaled
+initial jet has a unique solution on the whole domain
+({forward (full := TauCeti.LinearEquation.exists_isSolution_of_isSimplyConnected)}`LinearEquation.exists_isSolution_of_isSimplyConnected`),
+the initial jet at any point is a linear isomorphism
+{forward (full := TauCeti.LinearEquation.initialJetEquivOfIsSimplyConnected)}`LinearEquation.initialJetEquivOfIsSimplyConnected`
+from the solution space onto {forward_lean}`Fin n → ℂ`, and the solution space has dimension $`n`
+({forward (full := TauCeti.LinearEquation.finrank_solutionSpace_of_isSimplyConnected)}`LinearEquation.finrank_solutionSpace_of_isSimplyConnected`).
 
 ## References
 
-* Gerald Teschl, *Ordinary Differential Equations and Dynamical Systems*, §4.3, Theorem 4.7 and
+* Gerald Teschl, _Ordinary Differential Equations and Dynamical Systems_, §4.3, Theorem 4.7 and
   its proof.
 -/
 
@@ -170,8 +184,8 @@ variable {U : Opens ℂ} {n : ℕ} {E : LinearEquation U n} {a : ℂ} {y : ℂ �
 
 /-! ### Global solutions on simply connected domains -/
 
-/-- **Global solutions on a simply connected domain.** On a simply connected domain, every solution
-of `E` near a point of the domain agrees near that point with a solution on the whole domain. -/
+/-- *Global solutions on a simply connected domain.* On a simply connected domain, every solution of
+{lean}`E` near a point of the domain agrees near that point with a solution on the whole domain. -/
 theorem IsSolutionNear.exists_isSolution (hU : IsSimplyConnected (U : Set ℂ))
     (hy : E.IsSolutionNear a y) : ∃ F : ℂ → ℂ, E.IsSolution F ∧ F =ᶠ[𝓝 a] y := by
   obtain ⟨F, hF, hFy⟩ := hy.continuesInside.exists_analyticOnNhd U.isOpen hU hy.mem
@@ -200,9 +214,9 @@ theorem initialJet_surjective_of_isSimplyConnected (hU : IsSimplyConnected (U : 
   exact hFy.iteratedDeriv_eq j
 
 variable (E) in
-/-- **The initial-jet isomorphism on a simply connected domain.** On a simply connected domain, the
+/-- *The initial-jet isomorphism on a simply connected domain.* On a simply connected domain, the
 unscaled initial jet at any point of the domain is a complex linear isomorphism from the solution
-space onto `Fin n → ℂ`: every jet has exactly one solution on the whole domain. -/
+space onto {lean}`Fin n → ℂ`: every jet has exactly one solution on the whole domain. -/
 noncomputable def initialJetEquivOfIsSimplyConnected (hU : IsSimplyConnected (U : Set ℂ))
     (ha : a ∈ U) :
     E.solutionSpace ≃ₗ[ℂ] (Fin n → ℂ) :=
@@ -210,7 +224,7 @@ noncomputable def initialJetEquivOfIsSimplyConnected (hU : IsSimplyConnected (U 
     ⟨E.initialJet_injective_of_isPreconnected hU.isPathConnected.isConnected.isPreconnected ha,
       initialJet_surjective_of_isSimplyConnected hU ha⟩
 
-/-- The forward map of `initialJetEquivOfIsSimplyConnected` is the unscaled initial jet. -/
+/-- The forward map of {name}`initialJetEquivOfIsSimplyConnected` is the unscaled initial jet. -/
 @[simp]
 theorem initialJetEquivOfIsSimplyConnected_apply (hU : IsSimplyConnected (U : Set ℂ))
     (ha : a ∈ U) (f : E.solutionSpace) :
@@ -218,9 +232,9 @@ theorem initialJetEquivOfIsSimplyConnected_apply (hU : IsSimplyConnected (U : Se
   unfold initialJetEquivOfIsSimplyConnected
   exact LinearEquiv.ofBijective_apply _ f
 
-/-- **The global initial-value theorem.** On a simply connected domain, every unscaled initial jet
-at a point `a` of the domain is the jet at `a` of a solution on the whole domain, unique on the
-domain. -/
+/-- *The global initial-value theorem.* On a simply connected domain, every unscaled initial jet at
+a point {lean}`a` of the domain is the jet at {lean}`a` of a solution on the whole domain, unique on
+the domain. -/
 theorem exists_isSolution_of_isSimplyConnected (hU : IsSimplyConnected (U : Set ℂ)) (ha : a ∈ U)
     (v : Fin n → ℂ) :
     ∃ y : ℂ → ℂ, E.IsSolution y ∧ (∀ j : Fin n, iteratedDeriv j y a = v j) ∧
@@ -233,14 +247,14 @@ theorem exists_isSolution_of_isSimplyConnected (hU : IsSimplyConnected (U : Set 
     hw.eqOn_of_isPreconnected_of_iteratedDeriv_eq hU.isPathConnected.isConnected.isPreconnected
       hfE ha fun j ↦ (hwv j).trans (hjet j).symm⟩
 
-/-- The inverse of `initialJetEquivOfIsSimplyConnected` has the prescribed initial jet. -/
+/-- The inverse of {name}`initialJetEquivOfIsSimplyConnected` has the prescribed initial jet. -/
 @[simp]
 theorem initialJet_initialJetEquivOfIsSimplyConnected_symm (hU : IsSimplyConnected (U : Set ℂ))
     (ha : a ∈ U) (v : Fin n → ℂ) :
     E.initialJet ha ((E.initialJetEquivOfIsSimplyConnected hU ha).symm v) = v := by
   rw [← initialJetEquivOfIsSimplyConnected_apply hU ha, LinearEquiv.apply_symm_apply]
 
-/-- The underlying linear map of `initialJetEquivOfIsSimplyConnected` is the unscaled initial
+/-- The underlying linear map of {name}`initialJetEquivOfIsSimplyConnected` is the unscaled initial
 jet. -/
 @[simp]
 theorem initialJetEquivOfIsSimplyConnected_toLinearMap (hU : IsSimplyConnected (U : Set ℂ))
@@ -249,7 +263,7 @@ theorem initialJetEquivOfIsSimplyConnected_toLinearMap (hU : IsSimplyConnected (
   LinearMap.ext fun f ↦ by
     rw [LinearEquiv.coe_toLinearMap, initialJetEquivOfIsSimplyConnected_apply hU ha]
 
-/-- The inverse of `initialJetEquivOfIsSimplyConnected` recovers a solution from its initial
+/-- The inverse of {name}`initialJetEquivOfIsSimplyConnected` recovers a solution from its initial
 jet. -/
 @[simp]
 theorem initialJetEquivOfIsSimplyConnected_symm_initialJet (hU : IsSimplyConnected (U : Set ℂ))
@@ -257,8 +271,8 @@ theorem initialJetEquivOfIsSimplyConnected_symm_initialJet (hU : IsSimplyConnect
     (E.initialJetEquivOfIsSimplyConnected hU ha).symm (E.initialJet ha f) = f := by
   rw [← initialJetEquivOfIsSimplyConnected_apply hU ha, LinearEquiv.symm_apply_apply]
 
-/-- The `j`-th derivative at `a` of the extended solution
-`(E.initialJetEquivOfIsSimplyConnected hU ha).symm v` is `v j`. -/
+/-- The {lean}`j`-th derivative at {lean}`a` of the extended solution
+{lean}`(E.initialJetEquivOfIsSimplyConnected hU ha).symm v` is {lean}`v j`. -/
 @[simp]
 theorem iteratedDeriv_extend_initialJetEquivOfIsSimplyConnected_symm
     (hU : IsSimplyConnected (U : Set ℂ)) (ha : a ∈ U) (v : Fin n → ℂ) (j : Fin n) :
@@ -267,8 +281,8 @@ theorem iteratedDeriv_extend_initialJetEquivOfIsSimplyConnected_symm
       v j := by
   rw [← initialJet_apply ha, initialJet_initialJetEquivOfIsSimplyConnected_symm]
 
-/-- On a simply connected domain the solution space of a monic equation of order `n` has complex
-dimension `n`. -/
+/-- On a simply connected domain the solution space of a monic equation of order {lean}`n` has
+complex dimension {lean}`n`. -/
 theorem finrank_solutionSpace_of_isSimplyConnected (hU : IsSimplyConnected (U : Set ℂ)) :
     Module.finrank ℂ E.solutionSpace = n := by
   obtain ⟨a, ha⟩ := hU.isPathConnected.nonempty

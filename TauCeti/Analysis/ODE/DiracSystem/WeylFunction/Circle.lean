@@ -6,34 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.ODE.DiracSystem.WeylFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The boundary circle of a Weyl disc
 
-Let `M_q(t, z) = [[A, B], [C, D]]` be the fundamental matrix of the Dirac system with potential `q`
-(`TauCeti.diracFundamentalMatrix`), with Neumann solution `Θ = (A, C)` and Dirichlet solution
-`Φ = (B, D)`, and for `w ∈ ℂ` write `(u, v) = Φ + wΘ = M_q(·, z) (w, 1)`. For `t > 0` and
-`Im z > 0` the Weyl disc `D_t(z)` (`TauCeti.diracWeylDisc`) is the set of `w` with
-`Im (conj u(t) v(t)) ≤ 0`, and it is a closed disc of positive radius
-(`TauCeti.diracWeylDisc_eq_closedBall`).
+Let $`M_q(t, z) = [[A, B], [C, D]]` be the fundamental matrix of the Dirac system with potential
+$`q` ({name}`TauCeti.diracFundamentalMatrix`), with Neumann solution $`\Theta = (A, C)` and
+Dirichlet solution $`\Phi = (B, D)`, and for $`w \in \mathbb{C}` write
+$`(u, v) = \Phi + w\Theta = M_q(\cdot, z)(w, 1)`. For $`t > 0` and $`\operatorname{Im} z > 0` the
+Weyl disc $`D_t(z)` ({name}`TauCeti.diracWeylDisc`) is the set of $`w` with
+$`\operatorname{Im}(\overline{u(t)}\, v(t)) \le 0`, and it is a closed disc of positive radius
+({name}`TauCeti.diracWeylDisc_eq_closedBall`).
 
-* `TauCeti.mem_frontier_diracWeylDisc_iff`: the boundary circle of `D_t(z)` consists of the `w`
-  with `Im (conj u(t) v(t)) = 0`, that is, with `u(t) / v(t) ∈ ℝ ∪ {∞}`. The function
-  `w ↦ Im (conj u(t) v(t))` is a real quadratic function of `w` whose quadratic part is
-  `|w|² Im (conj A C)`, and `Im (conj A(t, z) C(t, z)) = Im z ∫₀ᵗ |Θ(s, z)|² ds > 0`, so it is
-  strictly convex and cannot attain the value `0` at an interior point of `D_t(z)`.
-* `TauCeti.neg_div_one_zero_mem_frontier_diracWeylDisc`,
-  `TauCeti.neg_div_zero_zero_mem_frontier_diracWeylDisc`: the points `-D(t, z) / C(t, z)`, where
-  `v(t) = 0`, and `-B(t, z) / A(t, z)`, where `u(t) = 0`, lie on the boundary circle, since
-  `A(t, z)` and `C(t, z)` do not vanish (`TauCeti.diracFundamentalMatrix_zero_zero_ne_zero`,
-  `TauCeti.diracFundamentalMatrix_one_zero_ne_zero`).
-* `TauCeti.neg_div_mem_interior_diracWeylDisc`: the point `-E~(t, z) / E(t, z)`, where
-  `u(t) - i v(t)` vanishes, lies in the interior of `D_t(z)`, since there `u = iv` with `v ≠ 0`
-  and `Im (conj u v) = -|v|²`.
+* {forward}`TauCeti.mem_frontier_diracWeylDisc_iff`: the boundary circle of $`D_t(z)` consists of
+  the $`w` with $`\operatorname{Im}(\overline{u(t)}\, v(t)) = 0`, that is, with
+  $`u(t) / v(t) \in \mathbb{R} \cup \{\infty\}`. The function
+  $`w \mapsto \operatorname{Im}(\overline{u(t)}\, v(t))` is a real quadratic function of $`w` whose
+  quadratic part is $`|w|^2 \operatorname{Im}(\overline{A}\, C)`, and
+  $`\operatorname{Im}(\overline{A(t, z)}\, C(t, z)) = \operatorname{Im} z \int_0^t |\Theta(s, z)|^2 \, ds > 0`,
+  so it is strictly convex and cannot attain the value $`0` at an interior point of $`D_t(z)`.
+* {forward}`TauCeti.neg_div_one_zero_mem_frontier_diracWeylDisc`,
+  {forward}`TauCeti.neg_div_zero_zero_mem_frontier_diracWeylDisc`: the points $`-D(t, z) / C(t, z)`,
+  where $`v(t) = 0`, and $`-B(t, z) / A(t, z)`, where $`u(t) = 0`, lie on the boundary circle, since
+  $`A(t, z)` and $`C(t, z)` do not vanish ({name}`TauCeti.diracFundamentalMatrix_zero_zero_ne_zero`,
+  {name}`TauCeti.diracFundamentalMatrix_one_zero_ne_zero`).
+* {forward}`TauCeti.neg_div_mem_interior_diracWeylDisc`: the point $`-\tilde{E}(t, z) / E(t, z)`,
+  where $`u(t) - i v(t)` vanishes, lies in the interior of $`D_t(z)`, since there $`u = iv` with
+  $`v \ne 0` and $`\operatorname{Im}(\overline{u}\, v) = -|v|^2`.
 
 ## References
 
-* R. Romanov, *Canonical systems and de Branges spaces*, arXiv:1408.6022, §8, Theorem 15.
+* R. Romanov, _Canonical systems and de Branges spaces_, arXiv:1408.6022, §8, Theorem 15.
 -/
 
 public section
@@ -44,7 +50,8 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ} {z w : ℂ}
 
-/-- The quadratic part of `w ↦ Im (conj (a w + b) (c w + d))` is `|w|² Im (conj a c)`. -/
+/-- The quadratic part of $`w \mapsto \operatorname{Im}(\overline{(a w + b)}\, (c w + d))` is
+$`|w|^2 \operatorname{Im}(\overline{a}\, c)`. -/
 private theorem im_conj_mul_add_add_sub (a b c d w h : ℂ) :
     (conj (a * (w + h) + b) * (c * (w + h) + d)).im +
         (conj (a * (w - h) + b) * (c * (w - h) + d)).im -
@@ -53,22 +60,25 @@ private theorem im_conj_mul_add_add_sub (a b c d w h : ℂ) :
   simp only [normSq_apply, add_im, sub_im, mul_im, mul_re, add_re, sub_re, conj_re, conj_im]
   ring
 
-/-- The function `w ↦ Im (conj u(t) v(t))`, for `(u, v) = Φ + wΘ`, is continuous. -/
+/-- The function $`w \mapsto \operatorname{Im}(\overline{u(t)}\, v(t))`, for
+$`(u, v) = \Phi + w\Theta`, is continuous. -/
 private theorem continuous_im_conj_mul_diracFundamentalMatrix_mulVec :
     Continuous fun w : ℂ ↦ (conj ((diracFundamentalMatrix q t z *ᵥ ![w, 1]) 0) *
       (diracFundamentalMatrix q t z *ᵥ ![w, 1]) 1).im := by
   simp only [mulVec, dotProduct, Fin.sum_univ_two, cons_val_zero, cons_val_one, mul_one]
   fun_prop
 
-/-- The Weyl disc `D_t(z)` is the sublevel set `{w | Im (conj u(t) v(t)) ≤ 0}`. -/
+/-- The Weyl disc $`D_t(z)` is the sublevel set
+$`\{w \mid \operatorname{Im}(\overline{u(t)}\, v(t)) \le 0\}`. -/
 private theorem diracWeylDisc_eq_setOf_im_conj_mul_nonpos (hq : IntegrableOn q (uIcc 0 t)) :
     diracWeylDisc q t z = {w | (conj ((diracFundamentalMatrix q t z *ᵥ ![w, 1]) 0) *
       (diracFundamentalMatrix q t z *ᵥ ![w, 1]) 1).im ≤ 0} :=
   Set.ext fun _ ↦ mem_diracWeylDisc_iff_im_conj_mul_nonpos hq
 
-/-- **The boundary circle of a Weyl disc.** For `t > 0` and `Im z > 0`, `w` lies on the boundary
-of `D_t(z)` iff the solution `(u, v) = Φ + wΘ` satisfies `Im (conj u(t) v(t)) = 0`. By
-`TauCeti.diracWeylDisc_eq_closedBall` and `frontier_closedBall` this boundary is a circle. -/
+/-- *The boundary circle of a Weyl disc.* For $`t > 0` and $`\operatorname{Im} z > 0`, {lean}`w`
+lies on the boundary of $`D_t(z)` iff the solution $`(u, v) = \Phi + w\Theta` satisfies
+$`\operatorname{Im}(\overline{u(t)}\, v(t)) = 0`. By {name}`TauCeti.diracWeylDisc_eq_closedBall` and
+{name}`frontier_closedBall` this boundary is a circle. -/
 theorem mem_frontier_diracWeylDisc_iff (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t)
     (hz : 0 < z.im) :
     w ∈ frontier (diracWeylDisc q t z) ↔
@@ -98,8 +108,8 @@ theorem mem_frontier_diracWeylDisc_iff (hq : IntegrableOn q (Icc 0 t)) (ht : 0 <
     mul_one, ← sub_eq_add_neg] at h1 h2 hw
   nlinarith [mul_pos hh0 hpos]
 
-/-- For `t > 0` and `Im z > 0`, the point `-D(t, z) / C(t, z)`, where `v(t) = 0`, lies on the
-boundary circle of the Weyl disc `D_t(z)`. -/
+/-- For $`t > 0` and $`\operatorname{Im} z > 0`, the point $`-D(t, z) / C(t, z)`, where $`v(t) = 0`,
+lies on the boundary circle of the Weyl disc $`D_t(z)`. -/
 theorem neg_div_one_zero_mem_frontier_diracWeylDisc (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t)
     (hz : 0 < z.im) :
     -diracFundamentalMatrix q t z 1 1 / diracFundamentalMatrix q t z 1 0 ∈
@@ -108,8 +118,8 @@ theorem neg_div_one_zero_mem_frontier_diracWeylDisc (hq : IntegrableOn q (Icc 0 
   simp [mulVec, dotProduct, Fin.sum_univ_two,
     mul_div_cancel₀ _ (diracFundamentalMatrix_one_zero_ne_zero hq ht hz)]
 
-/-- For `t > 0` and `Im z > 0`, the point `-B(t, z) / A(t, z)`, where `u(t) = 0`, lies on the
-boundary circle of the Weyl disc `D_t(z)`. -/
+/-- For $`t > 0` and $`\operatorname{Im} z > 0`, the point $`-B(t, z) / A(t, z)`, where $`u(t) = 0`,
+lies on the boundary circle of the Weyl disc $`D_t(z)`. -/
 theorem neg_div_zero_zero_mem_frontier_diracWeylDisc (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t)
     (hz : 0 < z.im) :
     -diracFundamentalMatrix q t z 0 1 / diracFundamentalMatrix q t z 0 0 ∈
@@ -118,8 +128,9 @@ theorem neg_div_zero_zero_mem_frontier_diracWeylDisc (hq : IntegrableOn q (Icc 0
   simp [mulVec, dotProduct, Fin.sum_univ_two,
     mul_div_cancel₀ _ (diracFundamentalMatrix_zero_zero_ne_zero hq ht hz)]
 
-/-- For `t ≥ 0` and `Im z ≥ 0`, the solution `(u, v) = Φ + wΘ` at `w = -E~(t, z) / E(t, z)`
-satisfies `Im (conj u(t) v(t)) < 0`: there `u = iv` with `v ≠ 0`, since `det M_q(t, z) = 1`. -/
+/-- For $`t \ge 0` and $`\operatorname{Im} z \ge 0`, the solution $`(u, v) = \Phi + w\Theta` at
+$`w = -\tilde{E}(t, z) / E(t, z)` satisfies $`\operatorname{Im}(\overline{u(t)}\, v(t)) < 0`: there
+$`u = iv` with $`v \ne 0`, since $`\det M_q(t, z) = 1`. -/
 theorem im_conj_mul_diracFundamentalMatrix_mulVec_neg_div_neg (hq : IntegrableOn q (Icc 0 t))
     (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     (conj ((diracFundamentalMatrix q t z *ᵥ
@@ -148,8 +159,9 @@ theorem im_conj_mul_diracFundamentalMatrix_mulVec_neg_div_neg (hq : IntegrableOn
   simp only [mul_im, mul_re, conj_re, conj_im, I_re, I_im, normSq_apply] at hn ⊢
   nlinarith
 
-/-- For `t ≥ 0` and `Im z ≥ 0`, the point `-E~(t, z) / E(t, z)`, where `u(t) - i v(t)` vanishes,
-lies in the interior of the Weyl disc `D_t(z)`, not on its boundary circle. -/
+/-- For $`t \ge 0` and $`\operatorname{Im} z \ge 0`, the point $`-\tilde{E}(t, z) / E(t, z)`, where
+$`u(t) - i v(t)` vanishes, lies in the interior of the Weyl disc $`D_t(z)`, not on its boundary
+circle. -/
 theorem neg_div_mem_interior_diracWeylDisc (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     (hz : 0 ≤ z.im) :
     -diracHermiteBiehlerDirichlet q t z / diracHermiteBiehler q t z ∈

@@ -10,42 +10,49 @@ import TauCeti.Analysis.Calculus.ContDiff.IntervalExtension
 import TauCeti.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.Analysis.ODE.BoundaryLayer.FirstOrder
 import TauCeti.Analysis.ODE.SecondOrder.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kellogg–Tsan derivative bounds
 
-For `ε > 0` consider `ε u'' + a u' + b u = f` on `(0, 1)` (`TauCeti.bvpOperator`) with
-`a > α ≥ 0` on `[0, 1]`. A solution may then have a boundary layer at `x = 0`, and the estimates
-below control it. For data `a`, `b`, `f` continuous on `[0, 1]` and differentiable on `(0, 1)`
-with bounded derivatives (for instance of class `C¹` on `[0, 1]`) there are `K` and `ε₀ > 0` such
-that for `0 < ε < ε₀` every solution `u` that is `C²` on `[0, 1]`, satisfies the equation on
-`(0, 1)` and has prescribed boundary values `u 0 = A₀`, `u 1 = A₁` satisfies
+For $`\varepsilon > 0` consider $`\varepsilon u'' + a u' + b u = f` on $`(0, 1)`
+({name}`TauCeti.bvpOperator`) with $`a > \alpha \ge 0` on $`[0, 1]`. A solution may then have a
+boundary layer at $`x = 0`, and the estimates below control it. For data $`a`, $`b`, $`f` continuous
+on $`[0, 1]` and differentiable on $`(0, 1)` with bounded derivatives (for instance of class $`C^1`
+on $`[0, 1]`) there are $`K` and $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon < \varepsilon_0` every solution $`u` that is $`C^2` on $`[0, 1]`, satisfies the
+equation on $`(0, 1)` and has prescribed boundary values $`u 0 = A_0`, $`u 1 = A_1` satisfies
 
-`|u' x| ≤ K (1 + ε⁻¹ e^{-α x/ε})` and `|u'' x| ≤ K (1 + ε⁻² e^{-α x/ε})` on `[0, 1]`.
+$`|u'(x)| \le K (1 + \varepsilon^{-1} e^{-\alpha x/\varepsilon})` and
+$`|u''(x)| \le K (1 + \varepsilon^{-2} e^{-\alpha x/\varepsilon})` on $`[0, 1]`.
 
-The constants depend on `α`, `A₀`, `A₁` and the data, but not on `ε` or `u`; `b` may have either
-sign. The proof follows Roos, Stynes and Tobiska. The stability estimate
-`TauCeti.abs_le_of_convection_of_small` bounds `u` for small `ε`. The first-order equation
-`ε w' + a w = f - b u` for `w = u'` is then estimated by the first-order layer estimate
-(`TauCeti.abs_le_of_abs_mul_deriv_add_mul_le`) from a base point `ξ ∈ (0, ε)` given by the mean
-value theorem (`TauCeti.exists_abs_deriv_le_of_abs_le`), where `|u'(ξ)| ≤ 2 sup |u| / ε`. For
-`u''` the equation is differentiated once
-(`TauCeti.hasDerivAt_iteratedDeriv_two_of_bvpOperator_eventuallyEq`) and the same estimate is
-applied to `w = u''`, whose right-hand side now carries the layer term of `u'`; the strict gap
-between `a` and `α` absorbs it.
+The constants depend on $`\alpha`, $`A_0`, $`A_1` and the data, but not on $`\varepsilon` or $`u`;
+$`b` may have either sign. The proof follows Roos, Stynes and Tobiska. The stability estimate
+{name}`TauCeti.abs_le_of_convection_of_small` bounds $`u` for small $`\varepsilon`. The first-order
+equation $`\varepsilon w' + a w = f - b u` for $`w = u'` is then estimated by the first-order layer
+estimate ({name}`TauCeti.abs_le_of_abs_mul_deriv_add_mul_le`) from a base point
+$`\xi \in (0, \varepsilon)` given by the mean value theorem
+({name}`TauCeti.exists_abs_deriv_le_of_abs_le`), where $`|u'(\xi)| \le 2 \sup |u| / \varepsilon`.
+For $`u''` the equation is differentiated once
+({name}`TauCeti.hasDerivAt_iteratedDeriv_two_of_bvpOperator_eventuallyEq`) and the same estimate is
+applied to $`w = u''`, whose right-hand side now carries the layer term of $`u'`; the strict gap
+between $`a` and $`\alpha` absorbs it.
 
 ## Main results
 
-* `TauCeti.abs_derivWithin_le_kelloggTsan`: the Kellogg–Tsan bounds for `u'` and `u''` within
-  `[0, 1]`, for `u` of class `C²` on `[0, 1]`.
-* `TauCeti.abs_deriv_le_kelloggTsan`: the same for the derivatives on the line, for `u` of class
-  `C²` at every point of `[0, 1]`.
+* {forward}`TauCeti.abs_derivWithin_le_kelloggTsan`: the Kellogg–Tsan bounds for $`u'` and $`u''`
+  within $`[0, 1]`, for $`u` of class $`C^2` on $`[0, 1]`.
+* {forward}`TauCeti.abs_deriv_le_kelloggTsan`: the same for the derivatives on the line, for $`u` of
+  class $`C^2` at every point of $`[0, 1]`.
 
 ## References
 
 * H.-G. Roos, M. Stynes and L. Tobiska, *Robust Numerical Methods for Singularly Perturbed
   Differential Equations*, 2nd ed., Springer, 2008, Part I, §1.1.3, Lemma 1.8, pp. 21–22. They
-  assume `b ≤ 0` (in the present sign convention) and smooth data, and write out the case of `u'`.
+  assume $`b \le 0` (in the present sign convention) and smooth data, and write out the case of
+  $`u'`.
 * R. B. Kellogg and A. Tsan, *Analysis of some difference approximations for a singular
   perturbation problem without turning points*, Math. Comp. 32 (1978), 1025–1039.
 -/
@@ -56,9 +63,9 @@ open Set Real
 
 namespace TauCeti
 
-/-- The first-order layer estimate rescaled to the form `K (1 + κ e)`, with `e` the layer function:
-the layer multiplier `κ` dominates `1` and `ε⁻¹`, and the value `W` at the base point is at most
-`W₀ κ`. -/
+/-- The first-order layer estimate rescaled to the form $`K (1 + \kappa e)`, with {lean}`e` the
+layer function: the layer multiplier {lean}`κ` dominates $`1` and $`\varepsilon^{-1}`, and the value
+{lean}`W` at the base point is at most $`W_0 \kappa`. -/
 private theorem le_mul_one_add_mul_of_le {ε α β E P Q W W₀ κ y e : ℝ} (hβ : 0 < β) (hαβ : α < β)
     (hP : 0 ≤ P) (hQ : 0 ≤ Q) (hE : 0 ≤ E) (he : 0 ≤ e) (hW₀ : 0 ≤ W₀) (hκ : 1 ≤ κ) (hεκ : ε⁻¹ ≤ κ)
     (hW : W ≤ W₀ * κ) (h : y ≤ P / β + E * (W + P / β + Q / (ε * (β - α))) * e) :
@@ -72,18 +79,20 @@ private theorem le_mul_one_add_mul_of_le {ε α β E P Q W W₀ κ y e : ℝ} (h
   calc y ≤ P / β + E * ((W₀ + P / β + Q / (β - α)) * κ) * e := h.trans (by gcongr)
     _ ≤ _ := by nlinarith [mul_nonneg hp (mul_nonneg (zero_le_one.trans hκ) he), mul_nonneg hE hS]
 
-/-- The constant of the first-derivative bound, for `β ≤ a ≤ M`, `|b| ≤ B`, `|f| ≤ F` and
-`|u| ≤ C₀`. -/
+/-- The constant of the first-derivative bound, for $`\beta \le a \le M`, $`|b| \le B`, $`|f| \le F`
+and $`|u| \le C_0`. -/
 private noncomputable def kelloggTsanConstOne (α β M B F C₀ : ℝ) : ℝ :=
   (F + B * C₀) / β + exp (M + α) * (2 * C₀ + (F + B * C₀) / β)
 
-/-- The constant of the second-derivative bound, for moreover `|a'| ≤ Da`, `|b'| ≤ Db`, `|f'| ≤ Df`
-and `|u'| ≤ K₁ (1 + ε⁻¹ e^{-α x/ε})`. -/
+/-- The constant of the second-derivative bound, for moreover $`|a'| \le \mathit{Da}`,
+$`|b'| \le \mathit{Db}`, $`|f'| \le \mathit{Df}` and
+$`|u'| \le K_1 (1 + \varepsilon^{-1} e^{-\alpha x/\varepsilon})`. -/
 private noncomputable def kelloggTsanConstTwo (α β M B C₀ K₁ Da Db Df : ℝ) : ℝ :=
   (Df + Db * C₀ + (Da + B) * K₁) / β + exp (M + α) *
     (4 * K₁ + (Df + Db * C₀ + (Da + B) * K₁) / β + (Da + B) * K₁ / (β - α))
 
-/-- The first-derivative bound of the Kellogg–Tsan estimates, for one value of `ε ≤ 1`. -/
+/-- The first-derivative bound of the Kellogg–Tsan estimates, for one value of $`\varepsilon \le 1`.
+-/
 private theorem abs_deriv_le_of_bvpOperator_eq {ε α β M B F C₀ : ℝ} {a b f u : ℝ → ℝ}
     (hε : 0 < ε) (hε1 : ε ≤ 1) (hα : 0 ≤ α) (hαβ : α < β)
     (hac : ContinuousOn a (Icc 0 1))
@@ -122,8 +131,9 @@ private theorem abs_deriv_le_of_bvpOperator_eq {ε α β M B F C₀ : ℝ} {a b 
     (hwξ.trans_eq (by rw [sub_zero, div_eq_mul_inv])) hlay
   rwa [zero_div, add_zero] at h
 
-/-- The right-hand side of the differentiated equation `ε u''' + a u'' = f' - a' u' - b' u - b u'`,
-bounded through bounds on `u`, `u'` and on the coefficients and their derivatives. -/
+/-- The right-hand side of the differentiated equation
+$`\varepsilon u''' + a u'' = f' - a' u' - b' u - b u'`, bounded through bounds on {lean}`u`, $`u'`
+and on the coefficients and their derivatives. -/
 private theorem abs_mul_deriv_iteratedDeriv_two_add_mul_le
     {ε α B C₀ K₁ Da Db Df : ℝ} {a b f u : ℝ → ℝ} (hε : 0 < ε)
     (hb : ∀ x ∈ Icc (0 : ℝ) 1, |b x| ≤ B)
@@ -153,8 +163,9 @@ private theorem abs_mul_deriv_iteratedDeriv_two_add_mul_le
     |(deriv a y + b y) * deriv u y|)
   linarith [hf' y hy, h3]
 
-/-- The second-derivative bound of the Kellogg–Tsan estimates, for one value of `ε ≤ 1`, from
-the first-derivative bound `|u'| ≤ K₁ (1 + ε⁻¹ e^{-α x/ε})`. -/
+/-- The second-derivative bound of the Kellogg–Tsan estimates, for one value of
+$`\varepsilon \le 1`, from the first-derivative bound
+$`|u'| \le K_1 (1 + \varepsilon^{-1} e^{-\alpha x/\varepsilon})`. -/
 private theorem abs_iteratedDeriv_two_le_of_bvpOperator_eq {ε α β M B C₀ K₁ Da Db Df : ℝ}
     {a b f u : ℝ → ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) (hα : 0 ≤ α) (hαβ : α < β)
     (hac : ContinuousOn a (Icc 0 1))
@@ -204,7 +215,7 @@ private theorem abs_iteratedDeriv_two_le_of_bvpOperator_eq {ε α β M B C₀ K�
     (by positivity : (0 : ℝ) ≤ 4 * K₁) (by nlinarith) (by nlinarith)
     (hwξ.trans_eq (by rw [sub_zero]; ring)) hlay
 
-/-- The Kellogg–Tsan bounds for solutions that are `C²` on the whole line. -/
+/-- The Kellogg–Tsan bounds for solutions that are $`C^2` on the whole line. -/
 private theorem exists_forall_abs_deriv_le_of_contDiff {α A₀ A₁ : ℝ} {a b f : ℝ → ℝ} (hα : 0 ≤ α)
     (ha : ContinuousOn a (Icc 0 1)) (hb : ContinuousOn b (Icc 0 1)) (hf : ContinuousOn f (Icc 0 1))
     (ha' : ∃ D, ∀ x ∈ Ioo (0 : ℝ) 1, DifferentiableAt ℝ a x ∧ |deriv a x| ≤ D)
@@ -249,12 +260,14 @@ private theorem exists_forall_abs_deriv_le_of_contDiff {α A₀ A₁ : ℝ} {a b
   exact ⟨(h₁ x hx).trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)),
     h₂.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))⟩
 
-/-- **The Kellogg–Tsan bounds.** Let `a`, `b`, `f` be continuous on `[0, 1]` and differentiable on
-`(0, 1)` with bounded derivatives (for instance `C¹` on `[0, 1]`), with `a > α ≥ 0` on `[0, 1]`.
-There are `K` and `ε₀ > 0` such that for `0 < ε < ε₀` every `u`, `C²` on `[0, 1]`, with
-`ε u'' + a u' + b u = f` on `(0, 1)`, `u 0 = A₀` and `u 1 = A₁` satisfies
-`|u' x| ≤ K (1 + ε⁻¹ e^{-α x/ε})` and `|u'' x| ≤ K (1 + ε⁻² e^{-α x/ε})` on `[0, 1]`. The
-derivatives are taken within `[0, 1]`, so they are one-sided at the endpoints. -/
+/-- *The Kellogg–Tsan bounds.* Let {lean}`a`, {lean}`b`, {lean}`f` be continuous on $`[0, 1]` and
+differentiable on $`(0, 1)` with bounded derivatives (for instance $`C^1` on $`[0, 1]`), with
+$`a > \alpha \ge 0` on $`[0, 1]`. There are $`K` and $`\varepsilon_0 > 0` such that for
+$`0 < \varepsilon < \varepsilon_0` every $`u`, $`C^2` on $`[0, 1]`, with
+$`\varepsilon u'' + a u' + b u = f` on $`(0, 1)`, $`u 0 = A_0` and $`u 1 = A_1` satisfies
+$`|u'(x)| \le K (1 + \varepsilon^{-1} e^{-\alpha x/\varepsilon})` and
+$`|u''(x)| \le K (1 + \varepsilon^{-2} e^{-\alpha x/\varepsilon})` on $`[0, 1]`. The derivatives are
+taken within $`[0, 1]`, so they are one-sided at the endpoints. -/
 theorem abs_derivWithin_le_kelloggTsan {α A₀ A₁ : ℝ} {a b f : ℝ → ℝ} (hα : 0 ≤ α)
     (ha : ContinuousOn a (Icc 0 1)) (hb : ContinuousOn b (Icc 0 1)) (hf : ContinuousOn f (Icc 0 1))
     (ha' : ∃ D, ∀ x ∈ Ioo (0 : ℝ) 1, DifferentiableAt ℝ a x ∧ |deriv a x| ≤ D)
@@ -281,8 +294,8 @@ theorem abs_derivWithin_le_kelloggTsan {α A₀ A₁ : ℝ} {a b f : ℝ → ℝ
     iteratedDerivWithin_eq_iteratedDeriv uniqueDiffOn_Icc_zero_one hg.contDiffAt hx]
   exact h ε hε g hg hLg (hg0.trans hu0) (hg1.trans hu1) x hx
 
-/-- **The Kellogg–Tsan bounds**, for solutions that are `C²` at every point of `[0, 1]`, with the
-derivatives `u'` and `u''` on the line in place of those within `[0, 1]`. -/
+/-- *The Kellogg–Tsan bounds*, for solutions that are $`C^2` at every point of $`[0, 1]`, with the
+derivatives $`u'` and $`u''` on the line in place of those within $`[0, 1]`. -/
 theorem abs_deriv_le_kelloggTsan {α A₀ A₁ : ℝ} {a b f : ℝ → ℝ} (hα : 0 ≤ α)
     (ha : ContinuousOn a (Icc 0 1)) (hb : ContinuousOn b (Icc 0 1)) (hf : ContinuousOn f (Icc 0 1))
     (ha' : ∃ D, ∀ x ∈ Ioo (0 : ℝ) 1, DifferentiableAt ℝ a x ∧ |deriv a x| ≤ D)

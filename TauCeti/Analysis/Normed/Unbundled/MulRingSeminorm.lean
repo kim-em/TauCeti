@@ -9,27 +9,32 @@ public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import Mathlib.Topology.Algebra.UniformRing
 
 import TauCeti.Algebra.Order.Ring.IsPowMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back and completing multiplicative seminorms
 
-The composite `p ∘ f` of a multiplicative seminorm `p` on `S` with a ring homomorphism
-`f : R →+* S` is a multiplicative seminorm on `R`, `MulRingSeminorm.comp p f`. This is the
-multiplicative analogue of Mathlib's `AddGroupSeminorm.comp`, and it is how a ring homomorphism
-acts contravariantly on spaces of multiplicative seminorms such as Berkovich spectra.
+The composite $`p \circ f` of a multiplicative seminorm $`p` on $`S` with a ring homomorphism $`f`
+from $`R` to $`S` is a multiplicative seminorm on $`R`, {forward}`MulRingSeminorm.comp` applied to
+$`p` and $`f`. This is the multiplicative analogue of Mathlib's {name}`AddGroupSeminorm.comp`, and
+it is how a ring homomorphism acts contravariantly on spaces of multiplicative seminorms such as
+Berkovich spectra.
 
 A uniformly continuous multiplicative seminorm on a uniform ring extends by continuity to a
-multiplicative seminorm on the completion, `MulRingSeminorm.completion`, since the seminorm laws
-are closed conditions and the ring is dense in its completion.
+multiplicative seminorm on the completion, {forward}`MulRingSeminorm.completion`, since the seminorm
+laws are closed conditions and the ring is dense in its completion.
 
 The functions underlying multiplicative seminorms are described by their equations
-(`MulRingSeminorm.range_coe`) and form a closed subset of `R → ℝ`
-(`MulRingSeminorm.isClosed_range_coe`), the closedness behind the compactness of Berkovich
+({forward}`MulRingSeminorm.range_coe`) and form a closed subset of $`R \to \mathbb{R}`
+({forward}`MulRingSeminorm.isClosed_range_coe`), the closedness behind the compactness of Berkovich
 spectra.
 
-Every multiplicative ring seminorm can be viewed as a `RingSeminorm`
-(`MulRingSeminorm.toRingSeminorm`), is power-multiplicative (`MulRingSeminorm.isPowMul`), and
-vanishes on nilpotent elements (`MulRingSeminorm.eq_zero_of_isNilpotent`).
+Every multiplicative ring seminorm can be viewed as a {name}`RingSeminorm`
+({forward}`MulRingSeminorm.toRingSeminorm`), is power-multiplicative
+({forward}`MulRingSeminorm.isPowMul`), and vanishes on nilpotent elements
+({forward}`MulRingSeminorm.eq_zero_of_isNilpotent`).
 -/
 
 public section
@@ -42,7 +47,8 @@ section comp
 
 variable {R S T : Type*} [NonAssocRing R] [NonAssocRing S] [NonAssocRing T]
 
-/-- The composite of a multiplicative seminorm on `S` with a ring homomorphism `R →+* S`. -/
+/-- The composite of a multiplicative seminorm on {lean}`S` with a ring homomorphism
+{lean}`R →+* S`. -/
 def comp (p : MulRingSeminorm S) (f : R →+* S) : MulRingSeminorm R where
   __ := p.toAddGroupSeminorm.comp f.toAddMonoidHom
   map_one' := by simp
@@ -111,8 +117,9 @@ section NonAssocRing
 variable {R : Type*} [NonAssocRing R]
 
 open Set in
-/-- The functions `R → ℝ` underlying multiplicative seminorms are those with `v 0 = 0`,
-`v 1 = 1`, `v (a * b) = v a * v b`, `v (a + b) ≤ v a + v b` and `v (-a) = v a`. -/
+/-- The functions $`R \to \mathbb{R}` underlying multiplicative seminorms are those with
+$`v(0) = 0`, $`v(1) = 1`, $`v(a \cdot b) = v(a) \cdot v(b)`, $`v (a + b) \le v a + v b` and
+$`v(-a) = v(a)`. -/
 theorem range_coe : range (fun p : MulRingSeminorm R => (p : R → ℝ)) =
     {v | v 0 = 0 ∧ v 1 = 1 ∧ (∀ a b, v (a * b) = v a * v b) ∧
       (∀ a b, v (a + b) ≤ v a + v b) ∧ ∀ a, v (-a) = v a} := by
@@ -131,8 +138,8 @@ theorem range_coe : range (fun p : MulRingSeminorm R => (p : R → ℝ)) =
     exact ⟨p, rfl⟩
 
 open Set in
-/-- The functions underlying multiplicative seminorms form a closed subset of `R → ℝ` for the
-topology of pointwise convergence. -/
+/-- The functions underlying multiplicative seminorms form a closed subset of $`R \to \mathbb{R}`
+for the topology of pointwise convergence. -/
 theorem isClosed_range_coe : IsClosed (range (fun p : MulRingSeminorm R => (p : R → ℝ))) := by
   rw [range_coe]
   simp only [ofPred_and, ofPred_forall]
@@ -144,7 +151,7 @@ theorem isClosed_range_coe : IsClosed (range (fun p : MulRingSeminorm R => (p : 
       isClosed_le (by fun_prop) (by fun_prop)) <|
     isClosed_iInter fun a => isClosed_eq (by fun_prop) (by fun_prop)
 
-/-- View a multiplicative ring seminorm as a `RingSeminorm`. -/
+/-- View a multiplicative ring seminorm as a {name}`RingSeminorm`. -/
 def toRingSeminorm (α : MulRingSeminorm R) : RingSeminorm R where
   __ := α.toAddGroupSeminorm
   mul_le' a b := (map_mul α a b).le

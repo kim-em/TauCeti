@@ -12,40 +12,46 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.Analysis.ODE.ScalarLinear.TerminalValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outer expansion of a two-point boundary value problem
 
-Consider `ε u'' + a u' + b u = f` on `[0, 1]` with `a > 0`, so that the boundary layer sits at `0`.
-Away from the layer the solution with `u 1 = β` has the formal expansion `∑ k, ε ^ k * u_k x`, whose
-coefficients solve first-order equations with their values prescribed at `1`:
+Consider $`\varepsilon u'' + a u' + b u = f` on $`[0, 1]` with $`a > 0`, so that the boundary layer
+sits at $`0`. Away from the layer the solution with $`u 1 = \beta` has the formal expansion
+$`\sum_k \varepsilon^k u_k(x)`, whose coefficients solve first-order equations with their values
+prescribed at $`1`:
 
-`a u₀' + b u₀ = f`, `u₀ 1 = β`, and `a u_{k+1}' + b u_{k+1} = -u_k''`, `u_{k+1} 1 = 0`.
+$`a u_0' + b u_0 = f`, $`u_0 1 = \beta`, and $`a u_{k+1}' + b u_{k+1} = -u_k''`, $`u_{k+1} 1 = 0`.
 
-This file defines the coefficients `TauCeti.outerCoeff a b f β k` by the variation of constants
-formula and proves that they solve this recursion. On an open interval containing `1` on which `a`
-does not vanish, `u_k` is of class `C^(m + 1)` when `a`, `b`, `f` are of class `C^(m + k)`: each
-step of the recursion costs one derivative. In particular all the coefficients are smooth for
-smooth data.
+This file defines the coefficients {forward_lean}`TauCeti.outerCoeff a b f β k` by the variation of
+constants formula and proves that they solve this recursion. On an open interval containing $`1` on
+which $`a` does not vanish, $`u_k` is of class $`C^{m + 1}` when $`a`, $`b`, $`f` are of class
+$`C^{m + k}`: each step of the recursion costs one derivative. In particular all the coefficients
+are smooth for smooth data.
 
-Only `a ≠ 0` is used; the sign of `a` decides where the layer sits, not whether the recursion can be
-solved.
+Only $`a \ne 0` is used; the sign of $`a` decides where the layer sits, not whether the recursion
+can be solved.
 
 ## Main definitions
 
-* `TauCeti.outerCoeff a b f β k`: the `k`-th outer coefficient.
+* {forward_lean}`TauCeti.outerCoeff a b f β k`: the $`k`-th outer coefficient.
 
 ## Main results
 
-* `TauCeti.contDiffOn_outerCoeff`: the smoothness of the coefficients.
-* `TauCeti.mul_deriv_outerCoeff_zero_add`, `TauCeti.mul_deriv_outerCoeff_succ_add`: the first-order
-  equations.
-* `TauCeti.outerCoeff_zero_apply_one`, `TauCeti.outerCoeff_succ_apply_one`: the values at `1`.
-* `TauCeti.outerCoeff_spec`: for smooth data with `a ≠ 0` on `[0, 1]`, all of this on `[0, 1]`.
+* {forward}`TauCeti.contDiffOn_outerCoeff`: the smoothness of the coefficients.
+* {forward}`TauCeti.mul_deriv_outerCoeff_zero_add`,
+  {forward}`TauCeti.mul_deriv_outerCoeff_succ_add`: the first-order equations.
+* {forward}`TauCeti.outerCoeff_zero_apply_one`, {forward}`TauCeti.outerCoeff_succ_apply_one`: the
+  values at $`1`.
+* {forward}`TauCeti.outerCoeff_spec`: for smooth data with $`a \ne 0` on $`[0, 1]`, all of this on
+  $`[0, 1]`.
 
 ## References
 
-* R. E. O'Malley, Jr., *Singular Perturbation Methods for Ordinary Differential Equations*, Applied
+* R. E. O'Malley, Jr., _Singular Perturbation Methods for Ordinary Differential Equations_, Applied
   Mathematical Sciences 89, Springer, 1991, §3A, p. 93.
 -/
 
@@ -56,10 +62,10 @@ open scoped ContDiff
 
 namespace TauCeti
 
-/-- The outer coefficients of `ε u'' + a u' + b u = f`, `u 1 = β`, by variation of constants. On
-an interval containing `1` on which `a` does not vanish and the data are sufficiently smooth, `u₀`
-solves `a u₀' + b u₀ = f` with `u₀ 1 = β`, and `u_{k+1}` solves `a u' + b u = -u_k''` with
-`u 1 = 0`. -/
+/-- The outer coefficients of $`\varepsilon u'' + a u' + b u = f`, $`u 1 = \beta`, by variation of
+constants. On an interval containing $`1` on which {lean}`a` does not vanish and the data are
+sufficiently smooth, $`u_0` solves $`a u_0' + b u_0 = f` with $`u_0 1 = \beta`, and $`u_{k+1}`
+solves $`a u' + b u = -u_k''` with $`u 1 = 0`. -/
 noncomputable def outerCoeff (a b f : ℝ → ℝ) (β : ℝ) : ℕ → ℝ → ℝ
   | 0 => fun x ↦ Real.exp (∫ s in x..1, b s / a s) * β -
       ∫ r in x..1, Real.exp (∫ s in x..r, b s / a s) * (f r / a r)
@@ -74,18 +80,18 @@ theorem outerCoeff_zero_apply (a b f : ℝ → ℝ) (β x : ℝ) :
       ∫ r in x..1, Real.exp (∫ s in x..r, b s / a s) * (f r / a r) := by
   rw [outerCoeff]
 
-/-- The outer coefficient of order `k + 1`, from the second derivative of the previous one. -/
+/-- The outer coefficient of order $`k + 1`, from the second derivative of the previous one. -/
 theorem outerCoeff_succ_apply (a b f : ℝ → ℝ) (β : ℝ) (k : ℕ) (x : ℝ) :
     outerCoeff a b f β (k + 1) x = ∫ r in x..1, Real.exp (∫ s in x..r, b s / a s) *
       (iteratedDeriv 2 (outerCoeff a b f β k) r / a r) := by
   rw [outerCoeff]
 
-/-- The leading outer coefficient takes the prescribed value at `1`. -/
+/-- The leading outer coefficient takes the prescribed value at $`1`. -/
 @[simp]
 theorem outerCoeff_zero_apply_one (a b f : ℝ → ℝ) (β : ℝ) : outerCoeff a b f β 0 1 = β := by
   simp [outerCoeff_zero_apply]
 
-/-- The higher outer coefficients vanish at `1`. -/
+/-- The higher outer coefficients vanish at $`1`. -/
 @[simp]
 theorem outerCoeff_succ_apply_one (a b f : ℝ → ℝ) (β : ℝ) (k : ℕ) :
     outerCoeff a b f β (k + 1) 1 = 0 := by
@@ -98,8 +104,8 @@ private theorem outerCoeff_zero_eq (a b f : ℝ → ℝ) (β : ℝ) :
   funext x
   simp only [outerCoeff_zero_apply, smul_eq_mul]
 
-/-- The outer coefficient of order `k + 1` in the form of the variation of constants formula with
-right-hand side `-u_k'' / a` and the value `0` at `1`. -/
+/-- The outer coefficient of order $`k + 1` in the form of the variation of constants formula with
+right-hand side $`-u_k'' / a` and the value $`0` at $`1`. -/
 private theorem outerCoeff_succ_eq (a b f : ℝ → ℝ) (β : ℝ) (k : ℕ) :
     outerCoeff a b f β (k + 1) = fun x ↦ Real.exp (∫ s in x..1, b s / a s) • (0 : ℝ) -
       ∫ r in x..1, Real.exp (∫ s in x..r, b s / a s) •
@@ -112,9 +118,10 @@ section OpenInterval
 
 variable {J : Set ℝ}
 
-/-- **Smoothness of the outer coefficients.** Let `J` be an open interval containing `1` on which
-`a` does not vanish. If `a`, `b`, `f` are of class `C^(m + k)` on `J`, then the `k`-th outer
-coefficient is of class `C^(m + 1)` on `J`. The order `m` may be infinite. -/
+/-- *Smoothness of the outer coefficients.* Let {lean}`J` be an open interval containing $`1` on
+which {lean}`a` does not vanish. If {lean}`a`, {lean}`b`, {lean}`f` are of class $`C^{m + k}` on
+{lean}`J`, then the {lean}`k`-th outer coefficient is of class $`C^{m + 1}` on {lean}`J`. The order
+{lean}`m` may be infinite. -/
 theorem contDiffOn_outerCoeff (hJ : IsOpen J) (hJc : J.OrdConnected) (h1 : (1 : ℝ) ∈ J)
     (ha0 : ∀ x ∈ J, a x ≠ 0) {m : ℕ∞} {k : ℕ} (ha : ContDiffOn ℝ (m + k) a J)
     (hb : ContDiffOn ℝ (m + k) b J) (hf : ContDiffOn ℝ (m + k) f J) :
@@ -139,8 +146,8 @@ theorem contDiffOn_outerCoeff (hJ : IsOpen J) (hJc : J.OrdConnected) (h1 : (1 : 
     exact contDiffOn_exp_integral_smul_sub_integral hJ hJc
       ((hb.of_le hle).fun_div (ha.of_le hle) ha0) (hu.neg.fun_div (ha.of_le hle) ha0) h1 0
 
-/-- The variation of constants formula with coefficient `b / a` and right-hand side `g / a` solves
-`a u' + b u = g`. -/
+/-- The variation of constants formula with coefficient $`b / a` and right-hand side $`g / a` solves
+$`a u' + b u = g`. -/
 private theorem mul_deriv_add_of_eq (hJc : J.OrdConnected) (h1 : (1 : ℝ) ∈ J)
     (ha0 : ∀ x ∈ J, a x ≠ 0) (ha : ContinuousOn a J) (hb : ContinuousOn b J) {g u : ℝ → ℝ}
     (hg : ContinuousOn g J) (hu : u = fun x ↦ Real.exp (∫ s in x..1, b s / a s) • β -
@@ -155,16 +162,18 @@ private theorem mul_deriv_add_of_eq (hJc : J.OrdConnected) (h1 : (1 : ℝ) ∈ J
   field_simp
   ring
 
-/-- **The leading outer equation** `a u₀' + b u₀ = f`, on an order-connected neighbourhood `J` of
-`x` containing `1` on which `a`, `b`, `f` are continuous and `a` does not vanish. -/
+/-- *The leading outer equation* $`a u_0' + b u_0 = f`, on an order-connected neighbourhood
+{lean}`J` of {lean}`x` containing $`1` on which {lean}`a`, {lean}`b`, {lean}`f` are continuous and
+{lean}`a` does not vanish. -/
 theorem mul_deriv_outerCoeff_zero_add (hJc : J.OrdConnected) (h1 : (1 : ℝ) ∈ J)
     (ha0 : ∀ x ∈ J, a x ≠ 0) (ha : ContinuousOn a J) (hb : ContinuousOn b J)
     (hf : ContinuousOn f J) {x : ℝ} (hx : J ∈ nhds x) :
     a x * deriv (outerCoeff a b f β 0) x + b x * outerCoeff a b f β 0 x = f x :=
   mul_deriv_add_of_eq hJc h1 ha0 ha hb hf (outerCoeff_zero_eq a b f β) hx
 
-/-- **The outer recursion** `a u_{k+1}' + b u_{k+1} = -u_k''` on an open interval `J` containing `1`
-on which `a`, `b`, `f` are of class `C^(k + 1)` and `a` does not vanish. -/
+/-- *The outer recursion* $`a u_{k+1}' + b u_{k+1} = -u_k''` on an open interval {lean}`J`
+containing $`1` on which {lean}`a`, {lean}`b`, {lean}`f` are of class $`C^{k + 1}` and {lean}`a`
+does not vanish. -/
 theorem mul_deriv_outerCoeff_succ_add (hJ : IsOpen J) (hJc : J.OrdConnected) (h1 : (1 : ℝ) ∈ J)
     (ha0 : ∀ x ∈ J, a x ≠ 0) {k : ℕ} (ha : ContDiffOn ℝ (k + 1) a J)
     (hb : ContDiffOn ℝ (k + 1) b J) (hf : ContDiffOn ℝ (k + 1) f J) {x : ℝ} (hx : x ∈ J) :
@@ -181,10 +190,10 @@ theorem mul_deriv_outerCoeff_succ_add (hJ : IsOpen J) (hJc : J.OrdConnected) (h1
 
 end OpenInterval
 
-/-- **The outer expansion on `[0, 1]`.** Let `a`, `b`, `f` be smooth with `a ≠ 0` on `[0, 1]`. Each
-outer coefficient `u_k` is smooth on `[0, 1]`; `a u₀' + b u₀ = f` and `a u_k' + b u_k = -u_{k-1}''`
-for `k ≥ 1`, at every point of `[0, 1]`, with two-sided derivatives at the endpoints as well; and
-`u₀ 1 = β`, `u_k 1 = 0` for `k ≥ 1`. -/
+/-- *The outer expansion on $`[0, 1]`.* Let {lean}`a`, {lean}`b`, {lean}`f` be smooth with
+$`a \ne 0` on $`[0, 1]`. Each outer coefficient $`u_k` is smooth on $`[0, 1]`; $`a u_0' + b u_0 = f`
+and $`a u_k' + b u_k = -u_{k-1}''` for $`k \ge 1`, at every point of $`[0, 1]`, with two-sided
+derivatives at the endpoints as well; and $`u_0 1 = \beta`, $`u_k 1 = 0` for $`k \ge 1`. -/
 theorem outerCoeff_spec (ha : ContDiff ℝ ∞ a) (hb : ContDiff ℝ ∞ b) (hf : ContDiff ℝ ∞ f)
     (ha0 : ∀ x ∈ Icc (0 : ℝ) 1, a x ≠ 0) (k : ℕ) :
     ContDiffOn ℝ ∞ (outerCoeff a b f β k) (Icc 0 1) ∧

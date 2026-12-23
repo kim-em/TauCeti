@@ -14,72 +14,78 @@ import TauCeti.Analysis.ODE.Propagator.Parameter
 import TauCeti.Analysis.ODE.Propagator.ParameterContinuity
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirac system and its fundamental matrix
 
-A potential `q : ℝ → ℂ`, integrable on bounded subintervals of `[0, ∞)`, with `f = Re q` and
-`g = Im q`, determines the Dirac system `Ω X' = z X - Q_q X` for `X(t) ∈ ℂ²`, where
-`Ω = [[0, 1], [-1, 0]]`, `Q_q = [[g, f], [f, -g]]` and `z ∈ ℂ` is the spectral parameter.
-Equivalently `X' = -Ω (z - Q_q) X`, and the coefficient is
-`-Ω (z - Q_q(t)) = [[f, -z - g], [z - g, -f]]` (`TauCeti.diracCoeff`, from
-`TauCeti.Analysis.ODE.DiracCoefficient`).
+A potential $`q : \mathbb{R} \to \mathbb{C}`, integrable on bounded subintervals of $`[0, \infty)`,
+with $`f = \operatorname{Re} q` and $`g = \operatorname{Im} q`, determines the Dirac system
+$`\Omega X' = z X - Q_q X` for $`X(t) \in \mathbb{C}^2`, where $`\Omega = [[0, 1], [-1, 0]]`,
+$`Q_q = [[g, f], [f, -g]]` and $`z \in \mathbb{C}` is the spectral parameter. Equivalently
+$`X' = -\Omega (z - Q_q) X`, and the coefficient is
+$`-\Omega (z - Q_q(t)) = [[f, -z - g], [z - g, -f]]` ({name}`TauCeti.diracCoeff`, from
+{module}`TauCeti.Analysis.ODE.DiracCoefficient`).
 
-The fundamental matrix `M_q(t, z) = [[A, B], [C, D]]` (`TauCeti.diracFundamentalMatrix`) is the
-matrix in the standard basis of the propagator `N(t, 0)` (`TauCeti.propagator`) of this
-coefficient on `EuclideanSpace ℂ (Fin 2)`. Its first column `(A, C)` is the Neumann solution, with
-initial value `(1, 0)`, and its second column `(B, D)` the Dirichlet solution, with initial value
-`(0, 1)`.
+The fundamental matrix $`M_q(t, z) = [[A, B], [C, D]]` ({forward}`TauCeti.diracFundamentalMatrix`)
+is the matrix in the standard basis of the propagator $`N(t, 0)` ({name}`TauCeti.propagator`) of
+this coefficient on {lean}`EuclideanSpace ℂ (Fin 2)`. Its first column $`(A, C)` is the Neumann
+solution, with initial value $`(1, 0)`, and its second column $`(B, D)` the Dirichlet solution, with
+initial value $`(0, 1)`.
 
 ## Main definitions
 
-* `TauCeti.IsDiracSolution q z X`: `X` is continuous on `[0, ∞)` and solves the integral equation
-  `X t = X 0 + ∫₀ᵗ -Ω (z - Q_q(s)) X s ds` for `t ≥ 0`.
-* `TauCeti.diracFundamentalMatrix q t z`: the fundamental matrix `M_q(t, z)`.
+* {forward_lean}`TauCeti.IsDiracSolution q z X`: $`X` is continuous on $`[0, \infty)` and solves the
+  integral equation $`X(t) = X(0) + \int_0^t -\Omega (z - Q_q(s)) X(s) \, ds` for $`t \ge 0`.
+* {forward_lean}`TauCeti.diracFundamentalMatrix q t z`: the fundamental matrix $`M_q(t, z)`.
 
 ## Main results
 
-* `TauCeti.diracFundamentalMatrix_mulVec_eq_add_integral`: the integral equation
-  `M_q(t, z) v = v + ∫₀ᵗ -Ω (z - Q_q(s)) M_q(s, z) v ds`, with `M_q(0, z) = 1`
-  (`TauCeti.diracFundamentalMatrix_zero`), and its integrand is interval integrable
-  (`TauCeti.intervalIntegrable_diracCoeff_mulVec_diracFundamentalMatrix_mulVec`);
-* `TauCeti.continuousOn_diracFundamentalMatrix_apply`: the entries of `M_q(t, z)` are continuous
-  in `t` on closed intervals containing `0` on which `q` is integrable. They are also jointly
-  continuous in `(t, z)` on `[0, T] × ℂ` when `q` is integrable on `[0, T]`
-  (`TauCeti.continuousOn_diracFundamentalMatrix_apply_prod`);
-* `TauCeti.isDiracSolution_diracFundamentalMatrix_mulVec`: for every initial value `v`,
-  `t ↦ M_q(t, z) v` solves the Dirac system;
-* `TauCeti.IsDiracSolution.eq_diracFundamentalMatrix_mulVec`: every solution is of this form, so
-  two solutions with the same initial value agree on `[0, ∞)` (`TauCeti.IsDiracSolution.eqOn`);
-  the same holds between `0` and any `t`, of either sign
-  (`TauCeti.eq_diracFundamentalMatrix_mulVec_of_eq_add_integral`);
-* `TauCeti.differentiable_diracFundamentalMatrix_apply`: the entries `A, B, C, D` of `M_q(t, ·)`
-  are entire functions of the spectral parameter;
-* `TauCeti.det_diracFundamentalMatrix`: `det M_q(t, z) = 1`, by Liouville's formula, since the
-  coefficient is trace-free (`TauCeti.trace_diracCoeff`), so a column of `M_q(t, z)` never
-  vanishes (`TauCeti.norm_sq_add_norm_sq_diracFundamentalMatrix_pos`) and, for `t > 0`, its
-  squared norm has positive integral over `[0, t]`
-  (`TauCeti.integral_norm_sq_diracFundamentalMatrix_pos`); the same holds for every solution
-  `M_q(t, z) y` with `y ≠ 0` (`TauCeti.integral_norm_sq_diracFundamentalMatrix_mulVec_pos`);
-* `TauCeti.diracFundamentalMatrix_zero_potential`: for `q = 0`,
-  `M_0(t, z) = [[cos tz, -sin tz], [sin tz, cos tz]]`.
+* {forward}`TauCeti.diracFundamentalMatrix_mulVec_eq_add_integral`: the integral equation
+  $`M_q(t, z) v = v + \int_0^t -\Omega (z - Q_q(s)) M_q(s, z) v \, ds`, with $`M_q(0, z) = 1`
+  ({forward}`TauCeti.diracFundamentalMatrix_zero`), and its integrand is interval integrable
+  ({forward}`TauCeti.intervalIntegrable_diracCoeff_mulVec_diracFundamentalMatrix_mulVec`);
+* {forward}`TauCeti.continuousOn_diracFundamentalMatrix_apply`: the entries of $`M_q(t, z)` are
+  continuous in $`t` on closed intervals containing $`0` on which $`q` is integrable. They are also
+  jointly continuous in $`(t, z)` on $`[0, T] \times \mathbb{C}` when $`q` is integrable on
+  $`[0, T]` ({forward}`TauCeti.continuousOn_diracFundamentalMatrix_apply_prod`);
+* {forward}`TauCeti.isDiracSolution_diracFundamentalMatrix_mulVec`: for every initial value $`v`,
+  $`t \mapsto M_q(t, z) v` solves the Dirac system;
+* {forward}`TauCeti.IsDiracSolution.eq_diracFundamentalMatrix_mulVec`: every solution is of this
+  form, so two solutions with the same initial value agree on $`[0, \infty)`
+  ({forward}`TauCeti.IsDiracSolution.eqOn`); the same holds between $`0` and any $`t`, of either
+  sign ({forward}`TauCeti.eq_diracFundamentalMatrix_mulVec_of_eq_add_integral`);
+* {forward}`TauCeti.differentiable_diracFundamentalMatrix_apply`: the entries $`A, B, C, D` of
+  $`M_q(t, \cdot)` are entire functions of the spectral parameter;
+* {forward}`TauCeti.det_diracFundamentalMatrix`: $`\det M_q(t, z) = 1`, by Liouville's formula,
+  since the coefficient is trace-free ({forward}`TauCeti.trace_diracCoeff`), so a column of
+  $`M_q(t, z)` never vanishes ({forward}`TauCeti.norm_sq_add_norm_sq_diracFundamentalMatrix_pos`)
+  and, for $`t > 0`, its squared norm has positive integral over $`[0, t]`
+  ({forward}`TauCeti.integral_norm_sq_diracFundamentalMatrix_pos`); the same holds for every
+  solution $`M_q(t, z) y` with $`y \ne 0`
+  ({forward}`TauCeti.integral_norm_sq_diracFundamentalMatrix_mulVec_pos`);
+* {forward}`TauCeti.diracFundamentalMatrix_zero_potential`: for $`q = 0`,
+  $`M_0(t, z) = [[\cos tz, -\sin tz], [\sin tz, \cos tz]]`.
 
 ## Implementation notes
 
-The fundamental matrix is defined through the propagator of `TauCeti.propagator`, so existence,
-uniqueness, continuity, holomorphy in `z` (`TauCeti.differentiable_propagator_smul_add`, since
-the coefficient is affine in `z`) and Liouville's formula (`TauCeti.det_propagator`) are
-inherited from the general theory of linear equations with integrable coefficients. The integral
-equation is stated on the coordinate space `Fin 2 → ℂ`; it does not depend on the norm, and
-`WithLp.ofLp` is a continuous linear equivalence, so it commutes with interval integrals.
+The fundamental matrix is defined through the propagator of {name}`TauCeti.propagator`, so
+existence, uniqueness, continuity, holomorphy in $`z`
+({name}`TauCeti.differentiable_propagator_smul_add`, since the coefficient is affine in $`z`) and
+Liouville's formula ({name}`TauCeti.det_propagator`) are inherited from the general theory of linear
+equations with integrable coefficients. The integral equation is stated on the coordinate space
+{lean}`Fin 2 → ℂ`; it does not depend on the norm, and {name}`WithLp.ofLp` is a continuous linear
+equivalence, so it commutes with interval integrals.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286,
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286,
   §3.1.
-* R. Romanov, *Canonical systems and de Branges spaces*, arXiv:1408.6022, §1.
+* R. Romanov, _Canonical systems and de Branges spaces_, arXiv:1408.6022, §1.
 -/
 
 public section
@@ -94,72 +100,79 @@ namespace TauCeti
 theorem trace_diracCoeff (q : ℝ → ℂ) (z : ℂ) (t : ℝ) : (diracCoeff q z t).trace = 0 := by
   simp [diracCoeff_def, Matrix.trace_fin_two]
 
-/-- `X` solves the Dirac system with potential `q` at the spectral parameter `z` on `[0, ∞)`:
-`X` is continuous on `[0, ∞)` and `X t = X 0 + ∫₀ᵗ -Ω (z - Q_q(s)) X s ds` for every `t ≥ 0`. -/
+/-- {lean}`X` solves the Dirac system with potential {lean}`q` at the spectral parameter {lean}`z`
+on $`[0, \infty)`: {lean}`X` is continuous on $`[0, \infty)` and
+$`X(t) = X(0) + \int_0^t -\Omega (z - Q_q(s)) X(s) \, ds` for every $`t \ge 0`. -/
 def IsDiracSolution (q : ℝ → ℂ) (z : ℂ) (X : ℝ → Fin 2 → ℂ) : Prop :=
   ContinuousOn X (Ici 0) ∧ ∀ t, 0 ≤ t → X t = X 0 + ∫ s in (0 : ℝ)..t, diracCoeff q z s *ᵥ X s
 
-/-- The fundamental matrix `M_q(t, z) = [[A, B], [C, D]]` of the Dirac system with potential `q`:
-the matrix in the standard basis of the propagator `N(t, 0)` of the coefficient
-`-Ω (z - Q_q)` acting on `EuclideanSpace ℂ (Fin 2)`. Its columns are the Neumann solution
-`(A, C)` and the Dirichlet solution `(B, D)`, with initial values `(1, 0)` and `(0, 1)`. -/
+/-- The fundamental matrix $`M_q(t, z) = [[A, B], [C, D]]` of the Dirac system with potential
+{lean}`q`: the matrix in the standard basis of the propagator $`N(t, 0)` of the coefficient
+$`-\Omega (z - Q_q)` acting on {lean}`EuclideanSpace ℂ (Fin 2)`. Its columns are the Neumann
+solution $`(A, C)` and the Dirichlet solution $`(B, D)`, with initial values $`(1, 0)` and
+$`(0, 1)`. -/
 noncomputable def diracFundamentalMatrix (q : ℝ → ℂ) (t : ℝ) (z : ℂ) :
     Matrix (Fin 2) (Fin 2) ℂ :=
   (toEuclideanCLM (n := Fin 2) (𝕜 := ℂ)).symm
     (propagator (fun s ↦ toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracCoeff q z s)) t 0)
 
-/-- The fundamental matrix acts on `EuclideanSpace ℂ (Fin 2)` as the propagator `N(t, 0)` of the
-Dirac coefficient. -/
+/-- The fundamental matrix acts on {lean}`EuclideanSpace ℂ (Fin 2)` as the propagator $`N(t, 0)` of
+the Dirac coefficient. -/
 @[simp]
 theorem toEuclideanCLM_diracFundamentalMatrix (q : ℝ → ℂ) (t : ℝ) (z : ℂ) :
     toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracFundamentalMatrix q t z) =
       propagator (fun s ↦ toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracCoeff q z s)) t 0 := by
   simp [diracFundamentalMatrix]
 
-/-- The fundamental matrix at time `0` is the identity. -/
+/-- The fundamental matrix at time $`0` is the identity. -/
 @[simp]
 theorem diracFundamentalMatrix_zero (q : ℝ → ℂ) (z : ℂ) : diracFundamentalMatrix q 0 z = 1 := by
   simp [diracFundamentalMatrix]
 
 variable {q : ℝ → ℂ} {z : ℂ} {a b t T : ℝ}
 
-/-- The defining property of a solution of the Dirac system: `X` is continuous on `[0, ∞)` and
-`X t = X 0 + ∫₀ᵗ -Ω (z - Q_q(s)) X s ds` for every `t ≥ 0`. -/
+/-- The defining property of a solution of the Dirac system: {lean}`X` is continuous on
+$`[0, \infty)` and $`X(t) = X(0) + \int_0^t -\Omega (z - Q_q(s)) X(s) \, ds` for every $`t \ge 0`.
+-/
 theorem isDiracSolution_iff {X : ℝ → Fin 2 → ℂ} :
     IsDiracSolution q z X ↔
       ContinuousOn X (Ici 0) ∧
         ∀ t, 0 ≤ t → X t = X 0 + ∫ s in (0 : ℝ)..t, diracCoeff q z s *ᵥ X s :=
   Iff.rfl
 
-/-- A solution of the Dirac system is continuous on `[0, ∞)`. -/
+/-- A solution of the Dirac system is continuous on $`[0, \infty)`. -/
 theorem IsDiracSolution.continuousOn {X : ℝ → Fin 2 → ℂ} (hX : IsDiracSolution q z X) :
     ContinuousOn X (Ici 0) :=
   (isDiracSolution_iff.1 hX).1
 
-/-- A solution of the Dirac system satisfies `X t = X 0 + ∫₀ᵗ -Ω (z - Q_q(s)) X s ds` for
-`t ≥ 0`. -/
+/-- A solution of the Dirac system satisfies
+$`X(t) = X(0) + \int_0^t -\Omega (z - Q_q(s)) X(s) \, ds` for $`t \ge 0`. -/
 theorem IsDiracSolution.eq_add_integral {X : ℝ → Fin 2 → ℂ} (hX : IsDiracSolution q z X)
     (ht : 0 ≤ t) : X t = X 0 + ∫ s in (0 : ℝ)..t, diracCoeff q z s *ᵥ X s :=
   (isDiracSolution_iff.1 hX).2 t ht
 
-/-- The generator `-Ω = [[0, -1], [1, 0]]` multiplying the spectral parameter. -/
+/-- The generator $`-\Omega = [[0, -1], [1, 0]]` multiplying the spectral parameter. -/
 private noncomputable def diracGen : EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2) :=
   toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) !![0, -1; 1, 0]
 
-/-- The potential part `f [[1, 0], [0, -1]] + g [[0, -1], [-1, 0]]` of the Dirac coefficient. -/
+/-- The potential part
+$`f \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} + g \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}`
+of the Dirac coefficient. -/
 private noncomputable def diracPotential (q : ℝ → ℂ) (s : ℝ) :
     EuclideanSpace ℂ (Fin 2) →L[ℂ] EuclideanSpace ℂ (Fin 2) :=
   ((q s).re : ℂ) • toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) !![1, 0; 0, -1] +
     ((q s).im : ℂ) • toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) !![0, -1; -1, 0]
 
-/-- The generator `-Ω` squares to `-1`. -/
+/-- The generator $`-\Omega` squares to $`-1`. -/
 private theorem diracGen_mul_diracGen : diracGen * diracGen = -1 := by
   rw [diracGen, ← map_mul, ← map_one (toEuclideanCLM (n := Fin 2) (𝕜 := ℂ)), ← map_neg]
   congr 1
   simp [← Matrix.ext_iff, Fin.forall_fin_two]
 
-/-- The Dirac coefficient as an operator: `z` times the generator `-Ω` plus the potential part
-`f [[1, 0], [0, -1]] + g [[0, -1], [-1, 0]]`. -/
+/-- The Dirac coefficient as an operator: {lean}`z` times the generator $`-\Omega` plus the
+potential part
+$`f \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} + g \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}`.
+-/
 private theorem toEuclideanCLM_diracCoeff (q : ℝ → ℂ) (z : ℂ) (s : ℝ) :
     toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracCoeff q z s) =
       z • diracGen + diracPotential q s := by
@@ -167,13 +180,13 @@ private theorem toEuclideanCLM_diracCoeff (q : ℝ → ℂ) (z : ℂ) (s : ℝ) 
   congr 1
   simp [diracCoeff_def, sub_eq_add_neg]
 
-/-- The potential part of the Dirac coefficient is integrable where `q` is. -/
+/-- The potential part of the Dirac coefficient is integrable where {lean}`q` is. -/
 private theorem integrableOn_diracPotential (hq : IntegrableOn q (Icc a b)) :
     IntegrableOn (diracPotential q) (Icc a b) :=
   (hq.re.ofReal.smul_const _).add (hq.im.ofReal.smul_const _)
 
-/-- The Dirac coefficient, as an operator on `EuclideanSpace ℂ (Fin 2)`, is integrable on every
-compact interval on which the potential is integrable. -/
+/-- The Dirac coefficient, as an operator on {lean}`EuclideanSpace ℂ (Fin 2)`, is integrable on
+every compact interval on which the potential is integrable. -/
 theorem integrableOn_toEuclideanCLM_diracCoeff (hq : IntegrableOn q (Icc a b)) (z : ℂ) :
     IntegrableOn (fun s ↦ toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracCoeff q z s))
       (Icc a b) := by
@@ -187,7 +200,7 @@ private theorem diracFundamentalMatrix_mulVec_eq (q : ℝ → ℂ) (t : ℝ) (z 
         t 0 (WithLp.toLp 2 v)) := by
   rw [← toEuclideanCLM_diracFundamentalMatrix, ofLp_toEuclideanCLM]
 
-/-- `t ↦ M_q(t, z) v` is continuous on a closed interval containing `0` when `q` is
+/-- $`t \mapsto M_q(t, z) v` is continuous on a closed interval containing $`0` when {lean}`q` is
 integrable there. -/
 theorem continuousOn_diracFundamentalMatrix_mulVec (hq : IntegrableOn q (Icc a b))
     (h0 : 0 ∈ Icc a b) (z : ℂ) (v : Fin 2 → ℂ) :
@@ -197,8 +210,8 @@ theorem continuousOn_diracFundamentalMatrix_mulVec (hq : IntegrableOn q (Icc a b
     ((continuousOn_propagator_left (integrableOn_toEuclideanCLM_diracCoeff hq z) h0).clm_apply
       continuousOn_const)
 
-/-- For a solution `Y(s) = M_q(s, z) v`, `|Y₀(s)|² + |Y₁(s)|²` is interval integrable on
-`[0, t]` when `q` is integrable there. -/
+/-- For a solution $`Y(s) = M_q(s, z) v`, $`|Y_0(s)|^2 + |Y_1(s)|^2` is interval integrable on
+$`[0, t]` when {lean}`q` is integrable there. -/
 theorem intervalIntegrable_norm_sq_diracFundamentalMatrix_mulVec
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (z : ℂ) (v : Fin 2 → ℂ) :
     IntervalIntegrable (fun s ↦ ‖(diracFundamentalMatrix q s z *ᵥ v) 0‖ ^ 2 +
@@ -210,7 +223,7 @@ theorem intervalIntegrable_norm_sq_diracFundamentalMatrix_mulVec
   exact (((hc 0).norm).pow 2).add (((hc 1).norm).pow 2)
 
 /-- Each entry of the fundamental matrix is continuous in time on a closed interval containing
-`0` on which the potential is integrable. -/
+$`0` on which the potential is integrable. -/
 theorem continuousOn_diracFundamentalMatrix_apply (hq : IntegrableOn q (Icc a b))
     (h0 : 0 ∈ Icc a b) (z : ℂ) (i j : Fin 2) :
     ContinuousOn (fun t ↦ diracFundamentalMatrix q t z i j) (Icc a b) := by
@@ -218,8 +231,8 @@ theorem continuousOn_diracFundamentalMatrix_apply (hq : IntegrableOn q (Icc a b)
     (continuous_apply i).comp_continuousOn
       (continuousOn_diracFundamentalMatrix_mulVec hq h0 z (Pi.single j 1))
 
-/-- **Joint continuity of the fundamental matrix.** If `q` is integrable on `[0, T]`, every entry
-of `M_q(t, z)` is continuous in `(t, z)` on `[0, T] × ℂ`. -/
+/-- *Joint continuity of the fundamental matrix.* If {lean}`q` is integrable on $`[0, T]`, every
+entry of $`M_q(t, z)` is continuous in $`(t, z)` on $`[0, T] \times \mathbb{C}`. -/
 theorem continuousOn_diracFundamentalMatrix_apply_prod (hq : IntegrableOn q (Icc 0 T))
     (i j : Fin 2) :
     ContinuousOn (fun p : ℝ × ℂ ↦ diracFundamentalMatrix q p.1 p.2 i j) (Icc 0 T ×ˢ univ) := by
@@ -255,9 +268,9 @@ theorem continuousOn_diracFundamentalMatrix_apply_prod (hq : IntegrableOn q (Icc
     ((hcont.comp (f := fun p : ℝ × ℂ ↦ ((p.1, (0 : ℝ)), p.2)) (by fun_prop) fun p hp ↦ ?_))
   exact ⟨⟨hp.1, ⟨le_rfl, hT⟩⟩, mem_univ _⟩
 
-/-- **The integral equation of the fundamental matrix.** If `q` is integrable on an interval
-`[a, b]` containing `0` and `t`, then
-`M_q(t, z) v = v + ∫₀ᵗ -Ω (z - Q_q(s)) M_q(s, z) v ds`. -/
+/-- *The integral equation of the fundamental matrix.* If {lean}`q` is integrable on an interval
+$`[a, b]` containing $`0` and {lean}`t`, then
+$`M_q(t, z) v = v + \int_0^t -\Omega (z - Q_q(s)) M_q(s, z) v \, ds`. -/
 theorem diracFundamentalMatrix_mulVec_eq_add_integral (hq : IntegrableOn q (Icc a b))
     (h0 : 0 ∈ Icc a b) (ht : t ∈ Icc a b) (z : ℂ) (v : Fin 2 → ℂ) :
     diracFundamentalMatrix q t z *ᵥ v =
@@ -269,8 +282,9 @@ theorem diracFundamentalMatrix_mulVec_eq_add_integral (hq : IntegrableOn q (Icc 
   refine intervalIntegral.integral_congr fun s _ ↦ ?_
   simp [diracFundamentalMatrix_mulVec_eq]
 
-/-- The integrand `s ↦ -Ω (z - Q_q(s)) M_q(s, z) v` of the integral equation is interval
-integrable between `0` and `t` when `q` is integrable there, for `t` of either sign. -/
+/-- The integrand $`s \mapsto -\Omega (z - Q_q(s)) M_q(s, z) v` of the integral equation is interval
+integrable between $`0` and {lean}`t` when {lean}`q` is integrable there, for {lean}`t` of either
+sign. -/
 theorem intervalIntegrable_diracCoeff_mulVec_diracFundamentalMatrix_mulVec
     (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ) (v : Fin 2 → ℂ) :
     IntervalIntegrable (fun s ↦ diracCoeff q z s *ᵥ (diracFundamentalMatrix q s z *ᵥ v))
@@ -289,8 +303,9 @@ theorem intervalIntegrable_diracCoeff_mulVec_diracFundamentalMatrix_mulVec
     ⟨L.integrable_comp h.1, L.integrable_comp h.2⟩
   simpa only [hL] using hint
 
-/-- **Existence of solutions.** If `q` is locally integrable on `[0, ∞)`, then for every initial
-value `v` the function `t ↦ M_q(t, z) v` solves the Dirac system at `z`. -/
+/-- *Existence of solutions.* If {lean}`q` is locally integrable on $`[0, \infty)`, then for every
+initial value {lean}`v` the function $`t \mapsto M_q(t, z) v` solves the Dirac system at {lean}`z`.
+-/
 theorem isDiracSolution_diracFundamentalMatrix_mulVec (hq : LocallyIntegrableOn q (Ici 0))
     (z : ℂ) (v : Fin 2 → ℂ) :
     IsDiracSolution q z fun t ↦ diracFundamentalMatrix q t z *ᵥ v := by
@@ -307,10 +322,10 @@ theorem isDiracSolution_diracFundamentalMatrix_mulVec (hq : LocallyIntegrableOn 
   · simpa using diracFundamentalMatrix_mulVec_eq_add_integral (hqT t) (left_mem_Icc.2 ht)
       (right_mem_Icc.2 ht) z v
 
-/-- **Uniqueness of solutions between `0` and `t`.** If `q` is integrable between `0` and `t`
-(in either order) and `X` is continuous there and satisfies
-`X r = X 0 + ∫₀ʳ -Ω (z - Q_q(s)) X s ds` for every `r` between `0` and `t`, then
-`X t = M_q(t, z) X 0`. -/
+/-- *Uniqueness of solutions between $`0` and {lean}`t`.* If {lean}`q` is integrable between $`0`
+and {lean}`t` (in either order) and {lean}`X` is continuous there and satisfies
+$`X(r) = X(0) + \int_0^r -\Omega (z - Q_q(s)) X(s) \, ds` for every $`r` between $`0` and {lean}`t`,
+then $`X t = M_q(t, z) X 0`. -/
 theorem eq_diracFundamentalMatrix_mulVec_of_eq_add_integral {X : ℝ → Fin 2 → ℂ}
     (hq : IntegrableOn q (uIcc 0 t)) (hX : ContinuousOn X (uIcc 0 t))
     (hsol : ∀ r ∈ uIcc 0 t, X r = X 0 + ∫ s in (0 : ℝ)..r, diracCoeff q z s *ᵥ X s) :
@@ -322,8 +337,8 @@ theorem eq_diracFundamentalMatrix_mulVec_of_eq_add_integral {X : ℝ → Fin 2 �
       simpa using hsol r hr
   simpa [diracFundamentalMatrix_mulVec_eq] using congrArg WithLp.ofLp key
 
-/-- **Uniqueness of solutions.** If `q` is integrable on `[0, t]`, every solution `X` of the Dirac
-system at `z` satisfies `X t = M_q(t, z) X 0`. -/
+/-- *Uniqueness of solutions.* If {lean}`q` is integrable on $`[0, t]`, every solution {lean}`X` of
+the Dirac system at {lean}`z` satisfies $`X t = M_q(t, z) X 0`. -/
 theorem IsDiracSolution.eq_diracFundamentalMatrix_mulVec {X : ℝ → Fin 2 → ℂ}
     (hX : IsDiracSolution q z X) (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) :
     X t = diracFundamentalMatrix q t z *ᵥ X 0 := by
@@ -332,7 +347,7 @@ theorem IsDiracSolution.eq_diracFundamentalMatrix_mulVec {X : ℝ → Fin 2 → 
     (hX.continuousOn.mono (uIcc_of_le ht ▸ Icc_subset_Ici_self)) fun r hr ↦ ?_
   exact hX.eq_add_integral (uIcc_of_le ht ▸ hr).1
 
-/-- Two solutions of the Dirac system with the same initial value agree on `[0, ∞)`. -/
+/-- Two solutions of the Dirac system with the same initial value agree on $`[0, \infty)`. -/
 theorem IsDiracSolution.eqOn (hq : LocallyIntegrableOn q (Ici 0)) {X Y : ℝ → Fin 2 → ℂ}
     (hX : IsDiracSolution q z X) (hY : IsDiracSolution q z Y) (h : X 0 = Y 0) :
     EqOn X Y (Ici 0) := fun t ht ↦ by
@@ -340,8 +355,8 @@ theorem IsDiracSolution.eqOn (hq : LocallyIntegrableOn q (Ici 0)) {X Y : ℝ →
     hq.integrableOn_compact_subset Icc_subset_Ici_self isCompact_Icc
   rw [hX.eq_diracFundamentalMatrix_mulVec hqt ht, hY.eq_diracFundamentalMatrix_mulVec hqt ht, h]
 
-/-- **The fundamental matrix is entire in the spectral parameter.** If `q` is integrable between
-`0` and `t`, every entry of `M_q(t, ·)` is an entire function. -/
+/-- *The fundamental matrix is entire in the spectral parameter.* If {lean}`q` is integrable between
+$`0` and {lean}`t`, every entry of $`M_q(t, \cdot)` is an entire function. -/
 theorem differentiable_diracFundamentalMatrix_apply (hq : IntegrableOn q (uIcc 0 t))
     (i j : Fin 2) : Differentiable ℂ fun z ↦ diracFundamentalMatrix q t z i j := by
   have hd := differentiable_propagator_smul_add diracGen (integrableOn_diracPotential hq)
@@ -356,8 +371,8 @@ theorem differentiable_diracFundamentalMatrix_apply (hq : IntegrableOn q (uIcc 0
   exact (EuclideanSpace.proj (𝕜 := ℂ) i).differentiable.comp
     (hd.clm_apply (differentiable_const _))
 
-/-- **Liouville's formula for the Dirac system.** The coefficient is trace-free, so
-`det M_q(t, z) = 1` whenever `q` is integrable between `0` and `t`. -/
+/-- *Liouville's formula for the Dirac system.* The coefficient is trace-free, so
+$`\det M_q(t, z) = 1` whenever {lean}`q` is integrable between $`0` and {lean}`t`. -/
 @[simp]
 theorem det_diracFundamentalMatrix (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ) :
     (diracFundamentalMatrix q t z).det = 1 := by
@@ -365,9 +380,9 @@ theorem det_diracFundamentalMatrix (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ) :
     det_propagator (integrableOn_toEuclideanCLM_diracCoeff hq z) left_mem_uIcc right_mem_uIcc]
   simp
 
-/-- A nonzero solution of the Dirac system never vanishes, since `det M_q(t, z) = 1`: if `q` is
-integrable on `[0, t]` (or `[t, 0]`) and `y ≠ 0`, then `|Y₀(t)|² + |Y₁(t)|² > 0` for
-`Y = M_q(t, z) y`. -/
+/-- A nonzero solution of the Dirac system never vanishes, since $`\det M_q(t, z) = 1`: if {lean}`q`
+is integrable on $`[0, t]` (or $`[t, 0]`) and $`y \ne 0`, then $`|Y_0(t)|^2 + |Y_1(t)|^2 > 0` for
+$`Y = M_q(t, z) y`. -/
 theorem norm_sq_add_norm_sq_diracFundamentalMatrix_mulVec_pos (hq : IntegrableOn q (uIcc 0 t))
     (z : ℂ) {y : Fin 2 → ℂ} (hy : y ≠ 0) :
     0 < ‖(diracFundamentalMatrix q t z *ᵥ y) 0‖ ^ 2 +
@@ -381,17 +396,17 @@ theorem norm_sq_add_norm_sq_diracFundamentalMatrix_mulVec_pos (hq : IntegrableOn
   ext i
   fin_cases i <;> assumption
 
-/-- A column of the fundamental matrix never vanishes, since `det M_q(t, z) = 1`: if `q` is
-integrable on `[0, t]` (or `[t, 0]`), then `|X₀(t, z)|² + |X₁(t, z)|² > 0` for the `j`-th column
-`X = (X₀, X₁)`. -/
+/-- A column of the fundamental matrix never vanishes, since $`\det M_q(t, z) = 1`: if {lean}`q` is
+integrable on $`[0, t]` (or $`[t, 0]`), then $`|X_0(t, z)|^2 + |X_1(t, z)|^2 > 0` for the
+{lean}`j`-th column $`X = (X_0, X_1)`. -/
 theorem norm_sq_add_norm_sq_diracFundamentalMatrix_pos (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ)
     (j : Fin 2) :
     0 < ‖diracFundamentalMatrix q t z 0 j‖ ^ 2 + ‖diracFundamentalMatrix q t z 1 j‖ ^ 2 := by
   simpa only [mulVec_single_one, col_apply] using
     norm_sq_add_norm_sq_diracFundamentalMatrix_mulVec_pos hq z (Pi.single_ne_zero_iff.2 one_ne_zero)
 
-/-- For `t > 0`, `q` integrable on `[0, t]` and `y ≠ 0`, the solution `Y = M_q(·, z) y`
-satisfies `∫₀ᵗ |Y(s)|² ds > 0`. -/
+/-- For $`t > 0`, {lean}`q` integrable on $`[0, t]` and $`y \ne 0`, the solution
+$`Y = M_q(\cdot, z) y` satisfies $`\int_0^t |Y(s)|^2 \, ds > 0`. -/
 theorem integral_norm_sq_diracFundamentalMatrix_mulVec_pos (hq : IntegrableOn q (Icc 0 t))
     (ht : 0 < t) (z : ℂ) {y : Fin 2 → ℂ} (hy : y ≠ 0) :
     0 < ∫ s in (0 : ℝ)..t, (‖(diracFundamentalMatrix q s z *ᵥ y) 0‖ ^ 2 +
@@ -402,8 +417,8 @@ theorem integral_norm_sq_diracFundamentalMatrix_mulVec_pos (hq : IntegrableOn q 
   rw [uIcc_of_le hs.1.le]
   exact Icc_subset_Icc_right hs.2.le
 
-/-- For `t > 0` and `q` integrable on `[0, t]`, the `j`-th column `X` of the fundamental matrix
-satisfies `∫₀ᵗ |X(s, z)|² ds > 0`. -/
+/-- For $`t > 0` and {lean}`q` integrable on $`[0, t]`, the {lean}`j`-th column $`X` of the
+fundamental matrix satisfies $`\int_0^t |X(s, z)|^2 \, ds > 0`. -/
 theorem integral_norm_sq_diracFundamentalMatrix_pos (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t)
     (z : ℂ) (j : Fin 2) :
     0 < ∫ s in (0 : ℝ)..t,
@@ -412,8 +427,8 @@ theorem integral_norm_sq_diracFundamentalMatrix_pos (hq : IntegrableOn q (Icc 0 
     integral_norm_sq_diracFundamentalMatrix_mulVec_pos hq ht z
       (Pi.single_ne_zero_iff.2 one_ne_zero)
 
-/-- **The free Dirac system.** For the zero potential the fundamental matrix is the rotation
-`M_0(t, z) = [[cos tz, -sin tz], [sin tz, cos tz]]`. -/
+/-- *The free Dirac system.* For the zero potential the fundamental matrix is the rotation
+$`M_0(t, z) = [[\cos tz, -\sin tz], [\sin tz, \cos tz]]`. -/
 theorem diracFundamentalMatrix_zero_potential (t : ℝ) (z : ℂ) :
     diracFundamentalMatrix 0 t z = !![cos (t * z), -sin (t * z); sin (t * z), cos (t * z)] := by
   have hP : (fun s ↦ toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracCoeff 0 z s)) =

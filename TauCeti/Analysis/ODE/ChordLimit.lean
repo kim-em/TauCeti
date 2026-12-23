@@ -15,66 +15,73 @@ import TauCeti.Analysis.ODE.PeriodicOrbitLimit.Accumulation
 import TauCeti.Topology.Connected.TotallyDisconnected
 import TauCeti.Topology.ContinuousMap.Ascoli.Lipschitz
 import TauCeti.Topology.OmegaLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paths with square-integrable defect accumulate at chords
 
-Let `X : ℝ → V → V` be a continuous time-dependent vector field on a real normed space, and let
-`L₀` and `L₁` be closed subsets of `V`. A *chord* from `L₀` to `L₁` is a solution
-`x : [0, 1] → V` of `x' = X(t, x)` with `x(0) ∈ L₀` and `x(1) ∈ L₁`. Let `u : ℝ × ℝ → V` be `C¹`
-on the half-plane `s > a`, whose paths `t ↦ u(s, t)`, `t ∈ [0, 1]`, run from `L₀` to `L₁` and stay
-in a compact set `K`. Measure how far the path at `s` is from solving `x' = X(t, x)` by the
-defect `∂_t u(s, t) - X(t, u(s, t))` of `TauCeti.sliceDefect`. If the square of its norm has
-finite integral over the half-strip `(a, ∞) × [0, 1]`, then there are a chord `x` in `K` and times
-`s_n → ∞` along which the paths `t ↦ u(s_n, t)` converge to `x` uniformly on `[0, 1]`
-(`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_lintegral_ne_top`). Reflecting
-`(s, t) ↦ (-s, t)` gives the same statement on a half-strip `s < a` as `s → -∞`
-(`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_lintegral_Iio_ne_top`).
+Let $`X : \mathbb{R} \to V \to V` be a continuous time-dependent vector field on a real normed
+space, and let $`L_0` and $`L_1` be closed subsets of $`V`. A _chord_ from $`L_0` to $`L_1` is a
+solution $`x : [0, 1] \to V` of $`x' = X(t, x)` with $`x(0) \in L_0` and $`x(1) \in L_1`. Let
+$`u : \mathbb{R} \times \mathbb{R} \to V` be $`C^1` on the half-plane $`s > a`, whose paths
+$`t \mapsto u(s, t)`, $`t \in [0, 1]`, run from $`L_0` to $`L_1` and stay in a compact set $`K`.
+Measure how far the path at $`s` is from solving $`x' = X(t, x)` by the defect
+$`\partial_t u(s, t) - X(t, u(s, t))` of {name}`TauCeti.sliceDefect`. If the square of its norm has
+finite integral over the half-strip $`(a, \infty) \times [0, 1]`, then there are a chord $`x` in
+$`K` and times $`s_n \to \infty` along which the paths $`t \mapsto u(s_n, t)` converge to $`x`
+uniformly on $`[0, 1]`
+({forward}`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_lintegral_ne_top`).
+Reflecting $`(s, t) \mapsto (-s, t)` gives the same statement on a half-strip $`s < a` as
+$`s \to -\infty`
+({forward}`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_lintegral_Iio_ne_top`).
 
-The main step holds for a sequence of maps `u n`, each `C¹` on its own half-plane `s > a n`, with
-paths at times `s_n` whose `L²` defects tend to `0`: a subsequence of these paths converges
-uniformly on `[0, 1]` to a chord
-(`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral`). This is the form
-needed along the necks of a sequence of Floer strips.
+The main step holds for a sequence of maps $`u(n)`, each $`C^1` on its own half-plane $`s > a(n)`,
+with paths at times $`s_n` whose $`L^2` defects tend to $`0`: a subsequence of these paths converges
+uniformly on $`[0, 1]` to a chord
+({forward}`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral`). This is
+the form needed along the necks of a sequence of Floer strips.
 
 These are the chord counterparts of the results of
-`TauCeti.Analysis.ODE.PeriodicOrbitLimit.Accumulation` for periodic loops, and share their main
-step (`TauCeti.exists_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral`). By the
-Cauchy–Schwarz inequality the paths with squared defect integral at most `1` share the modulus of
-continuity `B h + √h`, where `B` bounds `X` on `[0, 1] × K`
-(`TauCeti.dist_le_mul_add_sqrt_of_integral_norm_sq_sliceDefect_le_one`), so the Arzelà–Ascoli
-theorem on `[0, 1]` (`TauCeti.exists_tendstoUniformlyOn_Icc_subseq_of_modulus`) gives a
-subsequence converging uniformly on `[0, 1]`. The integral equation
-`x(t) - x(0) = ∫₀ᵗ X(τ, x(τ)) dτ` passes to the limit
-(`TauCeti.sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect_map`), so the limit solves
-`x' = X(t, x)` on `[0, 1]`. Its end points lie in `L₀` and `L₁` because these sets are closed.
-Since only the values of `u` on the strip `t ∈ [0, 1]` enter the conclusions, the map `u` may be
-any `C¹` extension of a map given on the half-strip.
+{module}`TauCeti.Analysis.ODE.PeriodicOrbitLimit.Accumulation` for periodic loops, and share their
+main step ({name}`TauCeti.exists_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral`). By the
+Cauchy–Schwarz inequality the paths with squared defect integral at most $`1` share the modulus of
+continuity $`B h + \sqrt{h}`, where $`B` bounds $`X` on $`[0, 1] \times K`
+({name}`TauCeti.dist_le_mul_add_sqrt_of_integral_norm_sq_sliceDefect_le_one`), so the Arzelà–Ascoli
+theorem on $`[0, 1]` ({name}`TauCeti.exists_tendstoUniformlyOn_Icc_subseq_of_modulus`) gives a
+subsequence converging uniformly on $`[0, 1]`. The integral equation
+$`x(t) - x(0) = \int_0^t X(\tau, x(\tau)) \, d\tau` passes to the limit
+({name}`TauCeti.sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect_map`), so the limit solves
+$`x' = X(t, x)` on $`[0, 1]`. Its end points lie in $`L_0` and $`L_1` because these sets are closed.
+Since only the values of $`u` on the strip $`t \in [0, 1]` enter the conclusions, the map $`u` may
+be any $`C^1` extension of a map given on the half-strip.
 
-If moreover the derivative of `u` is bounded on the half-strip and the chords from `L₀` to `L₁` in
-`K` are isolated from each other in the uniform distance on `[0, 1]`, then the paths converge
-uniformly on `[0, 1]` to a single chord along the whole end, as `s → ∞`
-(`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_atTop`) and, by reflection, as
-`s → -∞` (`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_atBot`). The derivative bound
-makes `u` Lipschitz on the half-strip, so the paths form a Lipschitz curve, in the uniform distance,
-inside the compact set of uniformly Lipschitz paths in `K`
-(`TauCeti.isCompact_setOf_lipschitzWith_forall_apply_mem`). Its cluster points as `s → ∞` are
-chords, since paths of small defect pass near each of them, and they form a connected set, so
-isolation leaves a single one. These are the chord counterparts of
-`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop` and
-`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atBot` in
-`TauCeti.Analysis.ODE.PeriodicOrbitLimit.Convergence`.
+If moreover the derivative of $`u` is bounded on the half-strip and the chords from $`L_0` to $`L_1`
+in $`K` are isolated from each other in the uniform distance on $`[0, 1]`, then the paths converge
+uniformly on $`[0, 1]` to a single chord along the whole end, as $`s \to \infty`
+({forward}`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_atTop`) and, by reflection, as
+$`s \to -\infty` ({forward}`TauCeti.exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_atBot`). The
+derivative bound makes $`u` Lipschitz on the half-strip, so the paths form a Lipschitz curve, in the
+uniform distance, inside the compact set of uniformly Lipschitz paths in $`K`
+({name}`TauCeti.isCompact_setOf_lipschitzWith_forall_apply_mem`). Its cluster points as
+$`s \to \infty` are chords, since paths of small defect pass near each of them, and they form a
+connected set, so isolation leaves a single one. These are the chord counterparts of
+{name (scope := "TauCeti.Analysis.ODE.PeriodicOrbitLimit.Convergence")}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop`
+and
+{name (scope := "TauCeti.Analysis.ODE.PeriodicOrbitLimit.Convergence")}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atBot`
+in {module -checked}`TauCeti.Analysis.ODE.PeriodicOrbitLimit.Convergence`.
 
 The statements are the asymptotic step for Floer strips with Lagrangian boundary conditions: for a
-solution of `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` with `u(s, 0) ∈ L₀` and `u(s, 1) ∈ L₁`, the defect
-is `J ∂_s u`, whose square integral is controlled by the energy, so finite-energy strips accumulate
-at Hamiltonian chords at their ends.
+solution of $`\partial_s u + J(\partial_t u - X_{H_t}(u)) = 0` with $`u(s, 0) \in L_0` and
+$`u(s, 1) \in L_1`, the defect is $`J \partial_s u`, whose square integral is controlled by the
+energy, so finite-energy strips accumulate at Hamiltonian chords at their ends.
 
 ## References
 
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. 28 (1988),
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. 28 (1988),
   the convergence of finite-energy strips at their ends.
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, the corresponding argument for periodic orbits.
 -/
 
@@ -88,14 +95,16 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {X : ℝ → V → V} {u : ℝ × ℝ → V} {a : ℝ} {K L₀ L₁ : Set V}
 
-/-- **Paths with small defect converge to chords.** Let `X` be a continuous time-dependent vector
-field, `L₀` and `L₁` closed sets, and let `u n` be `C¹` on the half-planes `s > a n`. Let
-`s_n > a n` be times at which the paths `t ↦ u n (s_n, t)`, `t ∈ [0, 1]`, run from `L₀` to `L₁` and
-lie in a compact set `K`. If the `L²` norm of the defect `∂_t u n - X(t, u n)` over the path of
-`u n` at `s_n` tends to `0`, then a subsequence of the paths converges uniformly on `[0, 1]` to a
-solution `x` of `x' = X(t, x)` on `[0, 1]` in `K`, with `x(0) ∈ L₀` and `x(1) ∈ L₁`. The maps may be
-one map `u`, as at the end of a single half-strip, or a sequence of maps, as along the necks of a
-sequence of Floer strips. -/
+/-- *Paths with small defect converge to chords.* Let {lean}`X` be a continuous time-dependent
+vector field, {lean}`L₀` and {lean}`L₁` closed sets, and let $`u(n)` be $`C^1` on the half-planes
+$`s > a(n)`. Let $`s_n > a n` be times at which the paths $`t \mapsto u n (s_n, t)`,
+$`t \in [0, 1]`, run from {lean}`L₀` to {lean}`L₁` and lie in a compact set {lean}`K`. If the $`L^2`
+norm of the defect $`\partial_t u(n) - X(t, u(n))` over the path of $`u(n)` at $`s_n` tends to $`0`,
+then a subsequence of the paths converges uniformly on $`[0, 1]` to a solution $`x` of
+$`x' = X(t, x)` on $`[0, 1]` in {lean}`K`, with $`x(0) \in L_0` and $`x(1) \in L_1`. The maps may be
+one map {lean}`u`, as at the end of a single half-strip, or a sequence of maps, as along the necks
+of a sequence of Floer strips.
+-/
 theorem exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral {u : ℕ → ℝ × ℝ → V}
     {a : ℕ → ℝ} (hu : ∀ n, ContDiffOn ℝ 1 (u n) (Ioi (a n) ×ˢ univ))
     (hX : Continuous (uncurry X)) {φ : ℕ → ℝ} (hφa : ∀ n, a n < φ n) (hK : IsCompact K)
@@ -115,13 +124,14 @@ theorem exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral {
   exact ⟨ψ, hψ, x, hlim hL₀ ⟨le_rfl, zero_le_one⟩ hu₀, hlim hL₁ ⟨zero_le_one, le_rfl⟩ hu₁, hxK,
     hx, hux⟩
 
-/-- **Finite-defect half-strips accumulate at chords.** Let `X` be a continuous time-dependent
-vector field, `L₀` and `L₁` closed sets, and let `u` be `C¹` on the half-plane `s > a`, whose paths
-`t ↦ u(s, t)`, `t ∈ [0, 1]`, run from `L₀` to `L₁` and lie in a compact set `K`. If the squared
-defect `‖∂_t u - X(t, u)‖²` has finite integral over the half-strip `(a, ∞) × [0, 1]`, then there
-are a solution `x` of `x' = X(t, x)` on `[0, 1]` in `K` with `x(0) ∈ L₀` and `x(1) ∈ L₁`, and times
-`s_n → ∞`, `s_n > a`, along which the paths `t ↦ u(s_n, t)` converge to `x` uniformly on
-`[0, 1]`. -/
+/-- *Finite-defect half-strips accumulate at chords.* Let {lean}`X` be a continuous time-dependent
+vector field, {lean}`L₀` and {lean}`L₁` closed sets, and let {lean}`u` be $`C^1` on the half-plane
+$`s > a`, whose paths $`t \mapsto u(s, t)`, $`t \in [0, 1]`, run from {lean}`L₀` to {lean}`L₁` and
+lie in a compact set {lean}`K`. If the squared defect $`\|\partial_t u - X(t, u)\|^2` has finite
+integral over the half-strip $`(a, \infty) \times [0, 1]`, then there are a solution $`x` of
+$`x' = X(t, x)` on $`[0, 1]` in {lean}`K` with $`x(0) \in L_0` and $`x(1) \in L_1`, and times
+$`s_n \to \infty`, $`s_n > a`, along which the paths $`t \mapsto u(s_n, t)` converge to $`x`
+uniformly on $`[0, 1]`. -/
 theorem exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_lintegral_ne_top
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hX : Continuous (uncurry X)) (hK : IsCompact K)
     (huK : ∀ s, a < s → ∀ t ∈ Icc (0 : ℝ) 1, u (s, t) ∈ K) (hL₀ : IsClosed L₀)
@@ -138,13 +148,14 @@ theorem exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_lintegral_ne_top
       (fun n ↦ hu₀ (φ n) (hφa n)) (fun n ↦ hu₁ (φ n) (hφa n)) hdef
   exact ⟨x, hx₀, hx₁, hxK, hx, φ ∘ ψ, fun n ↦ hφa (ψ n), hφ.comp hψ.tendsto_atTop, hux⟩
 
-/-- **Finite-defect half-strips accumulate at chords, at the negative end.** Let `X` be a
-continuous time-dependent vector field, `L₀` and `L₁` closed sets, and let `u` be `C¹` on the
-half-plane `s < a`, whose paths `t ↦ u(s, t)`, `t ∈ [0, 1]`, run from `L₀` to `L₁` and lie in a
-compact set `K`. If the squared defect has finite integral over the half-strip
-`(-∞, a) × [0, 1]`, then there are a solution `x` of `x' = X(t, x)` on `[0, 1]` in `K` with
-`x(0) ∈ L₀` and `x(1) ∈ L₁`, and times `s_n → -∞`, `s_n < a`, along which the paths
-`t ↦ u(s_n, t)` converge to `x` uniformly on `[0, 1]`. -/
+/-- *Finite-defect half-strips accumulate at chords, at the negative end.* Let {lean}`X` be a
+continuous time-dependent vector field, {lean}`L₀` and {lean}`L₁` closed sets, and let {lean}`u` be
+$`C^1` on the half-plane $`s < a`, whose paths $`t \mapsto u(s, t)`, $`t \in [0, 1]`, run from
+{lean}`L₀` to {lean}`L₁` and lie in a compact set {lean}`K`. If the squared defect has finite
+integral over the half-strip $`(-\infty, a) \times [0, 1]`, then there are a solution $`x` of
+$`x' = X(t, x)` on $`[0, 1]` in {lean}`K` with $`x(0) \in L_0` and $`x(1) \in L_1`, and times
+$`s_n \to -\infty`, $`s_n < a`, along which the paths $`t \mapsto u(s_n, t)` converge to $`x`
+uniformly on $`[0, 1]`. -/
 theorem exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_lintegral_Iio_ne_top
     (hu : ContDiffOn ℝ 1 u (Iio a ×ˢ univ)) (hX : Continuous (uncurry X)) (hK : IsCompact K)
     (huK : ∀ s, s < a → ∀ t ∈ Icc (0 : ℝ) 1, u (s, t) ∈ K) (hL₀ : IsClosed L₀)
@@ -166,12 +177,12 @@ theorem exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_of_lintegral_Iio_ne_t
 
 /-! ### Convergence along the whole end
 
-If moreover the derivative of `u` is bounded on the half-strip, `u` is Lipschitz there, so the
-paths `t ↦ u(s, t)` form a Lipschitz curve, in the uniform distance on `[0, 1]`, inside the compact
-set of uniformly Lipschitz paths in `K`. Its cluster points as `s → ∞` are chords, since near each
-of them there are paths of small defect. The cluster points of a continuous curve in a compact set
-form a connected set, so if the chords are isolated from each other in the uniform distance there
-is only one, and the paths converge to it. -/
+If moreover the derivative of $`u` is bounded on the half-strip, $`u` is Lipschitz there, so the
+paths $`t \mapsto u(s, t)` form a Lipschitz curve, in the uniform distance on $`[0, 1]`, inside the
+compact set of uniformly Lipschitz paths in $`K`. Its cluster points as $`s \to \infty` are chords,
+since near each of them there are paths of small defect. The cluster points of a continuous curve in
+a compact set form a connected set, so if the chords are isolated from each other in the uniform
+distance there is only one, and the paths converge to it. -/
 
 section Convergence
 
@@ -179,9 +190,10 @@ open LinearIsometryEquiv (negFst)
 
 variable {C : ℝ≥0} {b : ℝ}
 
-/-- The path of `u` at time `max s b`, as a continuous map on `[0, 1]`. For `s ≥ b` it is the path
-of `u` at time `s` (`latePath_apply`); taking the maximum with `b > a` makes it a path for every
-`s` when `u` is only continuous on the half-plane `s > a`. -/
+/-- The path of {lean}`u` at time {lean}`max s b`, as a continuous map on $`[0, 1]`. For $`s \ge b`
+it is the path of {lean}`u` at time {lean}`s` ({forward}`TauCeti.latePath_apply`); taking the
+maximum with $`b > a` makes it a path for every {lean}`s` when {lean}`u` is only continuous on the
+half-plane $`s > a`. -/
 private noncomputable def latePath (hu : ContinuousOn u (Ioi a ×ˢ univ)) (hab : a < b) (s : ℝ) :
     C(Icc (0 : ℝ) 1, V) where
   toFun t := u (max s b, t)
@@ -200,7 +212,7 @@ private theorem latePath_apply (hu : ContinuousOn u (Ioi a ×ˢ univ)) (hab : a 
   rw [latePath_apply_max, max_eq_left hs]
 
 omit [NormedSpace ℝ V] in
-/-- If `u` is `C`-Lipschitz on the half-strip, so is each late path. -/
+/-- If {lean}`u` is {lean}`C`-Lipschitz on the half-strip, so is each late path. -/
 private theorem lipschitzWith_latePath_apply (hu : ContinuousOn u (Ioi a ×ˢ univ)) (hab : a < b)
     (hL : LipschitzOnWith C u (Ioi a ×ˢ Icc 0 1)) (s : ℝ) :
     LipschitzWith C (latePath hu hab s) :=
@@ -210,8 +222,8 @@ private theorem lipschitzWith_latePath_apply (hu : ContinuousOn u (Ioi a ×ˢ un
       hL.dist_le_mul (max s b, (t : ℝ)) ⟨hs, t.property⟩ (max s b, (t' : ℝ)) ⟨hs, t'.property⟩
 
 omit [NormedSpace ℝ V] in
-/-- If `u` is `C`-Lipschitz on the half-strip, the late paths depend `C`-Lipschitz continuously on
-the time `s`, in the uniform distance on `[0, 1]`. -/
+/-- If {lean}`u` is {lean}`C`-Lipschitz on the half-strip, the late paths depend {lean}`C`-Lipschitz
+continuously on the time $`s`, in the uniform distance on $`[0, 1]`. -/
 private theorem lipschitzWith_latePath (hu : ContinuousOn u (Ioi a ×ˢ univ)) (hab : a < b)
     (hL : LipschitzOnWith C u (Ioi a ×ˢ Icc 0 1)) : LipschitzWith C (latePath hu hab) :=
   LipschitzWith.of_dist_le_mul fun s s' ↦ (ContinuousMap.dist_le (by positivity)).2 fun t ↦ by
@@ -226,10 +238,10 @@ private theorem lipschitzWith_latePath (hu : ContinuousOn u (Ioi a ×ˢ univ)) (
           gcongr _ * ?_
           exact abs_max_sub_max_le_abs s s' b
 
-/-- **Cluster points of the late paths are chords.** If `u` has square-integrable defect and its
-late paths depend Lipschitz continuously on `s`, then every cluster point `f` of the late paths
-as `s → ∞` is the restriction to `[0, 1]` of a chord in `K`: near `f` there are paths whose
-defects tend to zero, and a subsequence of them converges to a chord. -/
+/-- *Cluster points of the late paths are chords.* If {lean}`u` has square-integrable defect and its
+late paths depend Lipschitz continuously on $`s`, then every cluster point {lean}`f` of the late
+paths as $`s \to \infty` is the restriction to $`[0, 1]` of a chord in {lean}`K`: near {lean}`f`
+there are paths whose defects tend to zero, and a subsequence of them converges to a chord. -/
 private theorem exists_chord_of_mapClusterPt (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ))
     (hab : a < b) (hX : Continuous (uncurry X)) (hK : IsCompact K)
     (huK : ∀ s, a < s → ∀ t ∈ Icc (0 : ℝ) 1, u (s, t) ∈ K) (hL₀ : IsClosed L₀)
@@ -282,13 +294,14 @@ private theorem exists_chord_of_mapClusterPt (hu : ContDiffOn ℝ 1 u (Ioi a ×�
     (hσf.comp hψ.tendsto_atTop)).congr fun n ↦ ?_
   exact latePath_apply hu.continuousOn hab (hbσ _) t
 
-/-- **Convergence of the paths to an isolated chord.** Let `X` be a continuous time-dependent
-vector field, `L₀` and `L₁` closed sets, and let `u` be `C¹` on the half-plane `s > a`, with
-derivative bounded by `C` on the half-strip `(a, ∞) × [0, 1]`, whose paths `t ↦ u(s, t)`,
-`t ∈ [0, 1]`, run from `L₀` to `L₁` and lie in a compact set `K`. Suppose that the squared defect
-`‖∂_t u - X(t, u)‖²` has finite integral over the half-strip, and that the chords from `L₀` to `L₁`
-in `K` are isolated: each has a uniform neighbourhood on `[0, 1]` containing no other. Then the
-paths converge uniformly on `[0, 1]`, as `s → ∞`, to a single chord `x`. -/
+/-- *Convergence of the paths to an isolated chord.* Let {lean}`X` be a continuous time-dependent
+vector field, {lean}`L₀` and {lean}`L₁` closed sets, and let {lean}`u` be $`C^1` on the half-plane
+$`s > a`, with derivative bounded by {lean}`C` on the half-strip $`(a, \infty) \times [0, 1]`, whose
+paths $`t \mapsto u(s, t)`, $`t \in [0, 1]`, run from {lean}`L₀` to {lean}`L₁` and lie in a compact
+set {lean}`K`. Suppose that the squared defect $`\|\partial_t u - X(t, u)\|^2` has finite integral
+over the half-strip, and that the chords from {lean}`L₀` to {lean}`L₁` in {lean}`K` are isolated:
+each has a uniform neighbourhood on $`[0, 1]` containing no other. Then the paths converge uniformly
+on $`[0, 1]`, as $`s \to \infty`, to a single chord $`x`. -/
 theorem exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_atTop
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hX : Continuous (uncurry X)) (hK : IsCompact K)
     (huK : ∀ s, a < s → ∀ t ∈ Icc (0 : ℝ) 1, u (s, t) ∈ K) (hL₀ : IsClosed L₀)
@@ -348,13 +361,14 @@ theorem exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_atTop
   exact h.congr ((eventually_ge_atTop (a + 1)).mono fun s hs t _ ↦
     latePath_apply hu.continuousOn hab hs t)
 
-/-- **Convergence of the paths to an isolated chord at the negative end.** Let `X` be a continuous
-time-dependent vector field, `L₀` and `L₁` closed sets, and let `u` be `C¹` on the half-plane
-`s < a`, with derivative bounded by `C` on the half-strip `(-∞, a) × [0, 1]`, whose paths
-`t ↦ u(s, t)`, `t ∈ [0, 1]`, run from `L₀` to `L₁` and lie in a compact set `K`. Suppose that the
-squared defect has finite integral over the half-strip, and that the chords from `L₀` to `L₁` in
-`K` are isolated. Then the paths converge uniformly on `[0, 1]`, as `s → -∞`, to a single
-chord `x`. -/
+/-- *Convergence of the paths to an isolated chord at the negative end.* Let {lean}`X` be a
+continuous time-dependent vector field, {lean}`L₀` and {lean}`L₁` closed sets, and let {lean}`u` be
+$`C^1` on the half-plane $`s < a`, with derivative bounded by {lean}`C` on the half-strip
+$`(-\infty, a) \times [0, 1]`, whose paths $`t \mapsto u(s, t)`, $`t \in [0, 1]`, run from
+{lean}`L₀` to {lean}`L₁` and lie in a compact set {lean}`K`. Suppose that the squared defect has
+finite integral over the half-strip, and that the chords from {lean}`L₀` to {lean}`L₁` in {lean}`K`
+are isolated. Then the paths converge uniformly on $`[0, 1]`, as $`s \to -\infty`, to a single chord
+$`x`. -/
 theorem exists_mem_mem_hasDerivWithinAt_tendstoUniformlyOn_atBot
     (hu : ContDiffOn ℝ 1 u (Iio a ×ˢ univ)) (hX : Continuous (uncurry X)) (hK : IsCompact K)
     (huK : ∀ s, s < a → ∀ t ∈ Icc (0 : ℝ) 1, u (s, t) ∈ K) (hL₀ : IsClosed L₀)

@@ -13,68 +13,76 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 public import TauCeti.Analysis.ODE.TrajectoryOperator.Kernel
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.ODE.Caratheodory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of the trajectory operator
 
-Let `A` be an essentially bounded family of operators on a real inner product space `E`, and let
+Let $`A` be an essentially bounded family of operators on a real inner product space $`E`, and let
 
-`D_A u = u' + A u : W^{1,2}(ℝ, E) → L²(ℝ, E)`
+$`D_A u = u' + A u : W^{1,2}(\mathbb{R}, E) \to L^2(\mathbb{R}, E)`
 
-be its trajectory operator (`TauCeti.WeakDerivStep.trajectoryOperator`, for an `L∞` class of `A`).
-This file identifies the orthogonal complement of the range of `D_A` with the kernel of the formal
-adjoint `-d/ds + A†`, where `A†` is the pointwise adjoint of `A`.
+be its trajectory operator ({name}`TauCeti.WeakDerivStep.trajectoryOperator`, for an $`L^\infty`
+class of $`A`). This file identifies the orthogonal complement of the range of $`D_A` with the
+kernel of the formal adjoint $`-\frac{d}{ds} + A^\dagger`, where $`A^\dagger` is the pointwise
+adjoint of $`A`.
 
-A path `v` orthogonal to the range pairs to zero with `D_A (φ • e)` for every test function `φ` and
-every vector `e`. This says that `v` has weak derivative `A† v`, so `v` lies in `W^{1,2}(ℝ, E)` and
-solves the formal adjoint equation `-v' + A† v = 0`: it is in the kernel of `D_{-A†}`. This
-inclusion needs neither finite dimensionality of `E` nor any further hypothesis on `A`, and is
-stated in that generality, for any essentially bounded `B` with `B = A†` almost everywhere
-(`TauCeti.WeakDerivStep.exists_ae_eq_adjoint` provides one). Conversely, when `E` is finite
-dimensional, density of test functions in `W^{1,2}(ℝ, E)` shows that every element of the kernel of
-`D_{-A†}` is orthogonal to the range of `D_A`.
+A path $`v` orthogonal to the range pairs to zero with $`D_A (\varphi \cdot e)` for every test
+function $`\varphi` and every vector $`e`. This says that $`v` has weak derivative $`A^\dagger v`,
+so $`v` lies in $`W^{1,2}(\mathbb{R}, E)` and solves the formal adjoint equation
+$`-v' + A^\dagger v = 0`: it is in the kernel of $`D_{-A^\dagger}`. This inclusion needs neither
+finite dimensionality of $`E` nor any further hypothesis on $`A`, and is stated in that generality,
+for any essentially bounded $`B` with $`B = A^\dagger` almost everywhere
+({forward}`TauCeti.WeakDerivStep.exists_ae_eq_adjoint` provides one). Conversely, when $`E` is
+finite dimensional, density of test functions in $`W^{1,2}(\mathbb{R}, E)` shows that every element
+of the kernel of $`D_{-A^\dagger}` is orthogonal to the range of $`D_A`.
 
-When the range of `D_A` is closed, its cokernel is the orthogonal complement of the range, so the
-index of `D_A` is `dim ker D_A - dim ker D_{-A†}`. For symmetric `A` it reads
-`dim ker D_A - dim ker D_{-A}`. The file `TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov` uses this
-to prove that `D_A` is Fredholm when the limits of `A` at `±∞` are hyperbolic.
+When the range of $`D_A` is closed, its cokernel is the orthogonal complement of the range, so the
+index of $`D_A` is $`\dim \ker D_A - \dim \ker D_{-A^\dagger}`. For symmetric $`A` it reads
+$`\dim \ker D_A - \dim \ker D_{-A}`. The file
+{module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov` uses this to prove that $`D_A` is
+Fredholm when the limits of $`A` at $`\pm\infty` are hyperbolic.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.hasWeakLineDerivOn_of_mem_orthogonal_range_trajectoryOperator`: a path
-  orthogonal to the range of `D_A` has weak derivative `A† v`.
-* `TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_le_map_ker`: such a path is the value
-  of an element of the kernel of `D_{-A†}`.
-* `TauCeti.WeakDerivStep.map_ker_le_orthogonal_range_trajectoryOperator` and
-  `TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_eq_map_ker`: the values of the kernel
-  of `D_{-A†}` are exactly the orthogonal complement of the range of `D_A`.
-* `TauCeti.WeakDerivStep.orthogonalRangeTrajectoryOperatorEquivKer`: for a pointwise adjoint `B`
-  of the coefficient, the orthogonal complement of the range of `D_A` is linearly equivalent to the
-  kernel of `D_{-B}`.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_of_isClosed_range`: whenever the range of `D_A`
-  is closed, its index is `dim ker D_A - dim ker D_{-A†}`.
-* `TauCeti.WeakDerivStep.surjective_trajectoryOperator_iff_ker_neg_eq_bot`: when the range of
-  `D_A` is closed, `D_A` is onto exactly when the kernel of `D_{-A†}` vanishes.
-* `TauCeti.WeakDerivStep.surjective_trajectoryOperator`: for a `C¹` symmetric family with a uniform
-  spectral gap `α` and `|⟪v, A' v⟫| ≤ β ‖v‖²`, `β < α²`, the operator `D_A` is onto.
-* `TauCeti.WeakDerivStep.exists_ae_eq_adjoint`: the pointwise adjoint of an essentially bounded
-  family has an `L∞` class.
-* `TauCeti.WeakDerivStep.exists_ae_eq_adjoint_and_neg_ae_eq_neg_adjoint`: such a class `BL`, with
-  `-BL` an `L∞` class of the coefficient `-A†` of `D_{-A†}`.
-* `TauCeti.WeakDerivStep.exists_hasDerivAt_adjoint_of_mem_orthogonal_range_trajectoryOperator`: for
-  a continuous family, a path orthogonal to the range of `D_A` is almost everywhere a classical
-  solution of the adjoint equation `w' = A† w`.
-* `TauCeti.WeakDerivStep.exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator`:
+* {forward}`TauCeti.WeakDerivStep.hasWeakLineDerivOn_of_mem_orthogonal_range_trajectoryOperator`: a
+  path orthogonal to the range of $`D_A` has weak derivative $`A^\dagger v`.
+* {forward}`TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_le_map_ker`: such a path is
+  the value of an element of the kernel of $`D_{-A^\dagger}`.
+* {forward}`TauCeti.WeakDerivStep.map_ker_le_orthogonal_range_trajectoryOperator` and
+  {forward}`TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_eq_map_ker`: the values of the
+  kernel of $`D_{-A^\dagger}` are exactly the orthogonal complement of the range of $`D_A`.
+* {forward}`TauCeti.WeakDerivStep.orthogonalRangeTrajectoryOperatorEquivKer`: for a pointwise
+  adjoint $`B` of the coefficient, the orthogonal complement of the range of $`D_A` is linearly
+  equivalent to the kernel of $`D_{-B}`.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_of_isClosed_range`: whenever the range of
+  $`D_A` is closed, its index is $`\dim \ker D_A - \dim \ker D_{-A^\dagger}`.
+* {forward}`TauCeti.WeakDerivStep.surjective_trajectoryOperator_iff_ker_neg_eq_bot`: when the range
+  of $`D_A` is closed, $`D_A` is onto exactly when the kernel of $`D_{-A^\dagger}` vanishes.
+* {forward}`TauCeti.WeakDerivStep.surjective_trajectoryOperator`: for a $`C^1` symmetric family with
+  a uniform spectral gap $`\alpha` and $`|\langle v, A' v \rangle| \le \beta \|v\|^2`,
+  $`\beta < \alpha^2`, the operator $`D_A` is onto.
+* {forward}`TauCeti.WeakDerivStep.exists_ae_eq_adjoint`: the pointwise adjoint of an essentially
+  bounded family has an $`L^\infty` class.
+* {forward}`TauCeti.WeakDerivStep.exists_ae_eq_adjoint_and_neg_ae_eq_neg_adjoint`: such a class
+  $`BL`, with $`-BL` an $`L^\infty` class of the coefficient $`-A^\dagger` of $`D_{-A^\dagger}`.
+* {forward}`TauCeti.WeakDerivStep.exists_hasDerivAt_adjoint_of_mem_orthogonal_range_trajectoryOperator`:
+  for a continuous family, a path orthogonal to the range of $`D_A` is almost everywhere a classical
+  solution of the adjoint equation $`w' = A^\dagger w`.
+* {forward}`TauCeti.WeakDerivStep.exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator`:
   for a continuous family of self-adjoint operators, a nonzero path orthogonal to the range of
-  `D_A` is almost everywhere a classical solution of `u' = A u` vanishing at no time.
-* `TauCeti.WeakDerivStep.squareIntegrableSolutions_neg_adjoint_eq_bot_of_surjective`: when `D_A`
-  is onto, the adjoint equation `w' = A† w` has no nonzero square-integrable solution.
+  $`D_A` is almost everywhere a classical solution of $`u' = A u` vanishing at no time.
+* {forward}`TauCeti.WeakDerivStep.squareIntegrableSolutions_neg_adjoint_eq_bot_of_surjective`: when
+  $`D_A` is onto, the adjoint equation $`w' = A^\dagger w` has no nonzero square-integrable
+  solution.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.1 (the cokernel of a first-order operator through its formal adjoint).
-* M. Schwarz, *Morse Homology*, Chapter 2 (the Fredholm property of linearized trajectory
+* M. Schwarz, _Morse Homology_, Chapter 2 (the Fredholm property of linearized trajectory
   operators).
 -/
 
@@ -91,9 +99,10 @@ section Orthogonal
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- Pairing `v` with `D_A (φ • e)` for a test function `φ` and a vector `e` gives the pairing of
-`e` with `∫ φ' v + ∫ φ B v`, when `B` is almost everywhere the adjoint of `A`. Both directions of
-the identification of the cokernel of `D_A` with the kernel of `D_{-B}` are read off from it. -/
+/-- Pairing {lean}`v` with $`D_A (\varphi \cdot e)` for a test function {lean}`φ` and a vector
+{lean}`e` gives the pairing of {lean}`e` with $`\int \varphi' v + \int \varphi B v`, when $`B` is
+almost everywhere the adjoint of $`A`. Both directions of the identification of the cokernel of
+$`D_A` with the kernel of $`D_{-B}` are read off from it. -/
 private theorem inner_trajectoryOperator_smulRightW1pL
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hadj : ∀ᵐ s ∂volume.restrict ((⊤ : Opens ℝ) : Set ℝ),
@@ -124,8 +133,8 @@ private theorem inner_trajectoryOperator_smulRightW1pL
   simp only [map_smul, inner_add_left, inner_smul_left, inner_smul_right, RCLike.conj_to_real,
     ContinuousLinearMap.adjoint_inner_right]
 
-/-- An element `z` of `W^{1,2}(ℝ, E)` lies in the kernel of `D_{-B}` exactly when its value `v`
-has weak derivative `B v`. -/
+/-- An element {lean}`z` of $`W^{1,2}(\mathbb{R}, E)` lies in the kernel of $`D_{-B}` exactly when
+its value $`v` has weak derivative $`B v`. -/
 private theorem trajectoryOperator_neg_eq_zero_iff
     (BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (z : WeakDerivStep volume ⊤ 2
@@ -143,10 +152,10 @@ private theorem trajectoryOperator_neg_eq_zero_iff
     rw [h0, hneg]
     simp
 
-/-- **A path orthogonal to the range solves the adjoint equation weakly.** Let `B` be almost
-everywhere the pointwise adjoint of the coefficient of the trajectory operator `D_A u = u' + A u`.
-Then every `v ∈ L²(ℝ, E)` orthogonal to the range of `D_A` has weak derivative `B v`: it is a weak
-solution of the formal adjoint equation `-v' + B v = 0`. -/
+/-- *A path orthogonal to the range solves the adjoint equation weakly.* Let $`B` be almost
+everywhere the pointwise adjoint of the coefficient of the trajectory operator $`D_A u = u' + A u`.
+Then every $`v \in L^2(\mathbb{R}, E)` orthogonal to the range of $`D_A` has weak derivative $`B v`:
+it is a weak solution of the formal adjoint equation $`-v' + B v = 0`. -/
 theorem hasWeakLineDerivOn_of_mem_orthogonal_range_trajectoryOperator
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hadj : ∀ᵐ s ∂volume.restrict ((⊤ : Opens ℝ) : Set ℝ),
@@ -162,10 +171,11 @@ theorem hasWeakLineDerivOn_of_mem_orthogonal_range_trajectoryOperator
     ((Submodule.mem_orthogonal _ _).mp hv _ (LinearMap.mem_range_self _ _))
   exact eq_neg_of_add_eq_zero_left (inner_self_eq_zero.mp (hpair _))
 
-/-- **Paths orthogonal to the range lie in the kernel of the formal adjoint.** Let `B` be almost
-everywhere the pointwise adjoint of the coefficient of `D_A u = u' + A u`. Every `v ∈ L²(ℝ, E)`
-orthogonal to the range of `D_A` is the value of an element of `W^{1,2}(ℝ, E)` in the kernel of
-`D_{-B}`; that is, `v` solves `v' - B v = 0` in `W^{1,2}`. -/
+/-- *Paths orthogonal to the range lie in the kernel of the formal adjoint.* Let $`B` be almost
+everywhere the pointwise adjoint of the coefficient of $`D_A u = u' + A u`. Every
+$`v \in L^2(\mathbb{R}, E)` orthogonal to the range of $`D_A` is the value of an element of
+$`W^{1,2}(\mathbb{R}, E)` in the kernel of $`D_{-B}`; that is, $`v` solves $`v' - B v = 0` in
+$`W^{1,2}`. -/
 theorem orthogonal_range_trajectoryOperator_le_map_ker
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hadj : ∀ᵐ s ∂volume.restrict ((⊤ : Opens ℝ) : Set ℝ),
@@ -184,10 +194,10 @@ theorem orthogonal_range_trajectoryOperator_le_map_ker
       simp
   exact ⟨z, hz, by simpa using hzv⟩
 
-/-- **The kernel of the formal adjoint is orthogonal to the range.** Let `B` be almost everywhere
-the pointwise adjoint of the coefficient of `D_A u = u' + A u`, and let `E` be finite dimensional.
-The value of every solution of `v' - B v = 0` in `W^{1,2}(ℝ, E)` is orthogonal to the range of
-`D_A`. -/
+/-- *The kernel of the formal adjoint is orthogonal to the range.* Let $`B` be almost everywhere the
+pointwise adjoint of the coefficient of $`D_A u = u' + A u`, and let {lean}`E` be finite
+dimensional. The value of every solution of $`v' - B v = 0` in $`W^{1,2}(\mathbb{R}, E)` is
+orthogonal to the range of $`D_A`. -/
 theorem map_ker_le_orthogonal_range_trajectoryOperator [FiniteDimensional ℝ E]
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hadj : ∀ᵐ s ∂volume.restrict ((⊤ : Opens ℝ) : Set ℝ),
@@ -220,11 +230,11 @@ theorem map_ker_le_orthogonal_range_trajectoryOperator [FiniteDimensional ℝ E]
     exact K.sum_mem fun i _ ↦ hcoord _ _
   simpa [v, prevL_apply] using (mem_K u).mp hu
 
-/-- **The orthogonal complement of the range of `D_A` is the kernel of its formal adjoint.** Let
-`B` be almost everywhere the pointwise adjoint of the coefficient of `D_A u = u' + A u`, and let
-`E` be finite dimensional. The orthogonal complement of the range of `D_A` in `L²(ℝ, E)` consists
-exactly of the values of the solutions of `v' - B v = 0` in `W^{1,2}(ℝ, E)`, the kernel of
-`D_{-B}`. -/
+/-- *The orthogonal complement of the range of $`D_A` is the kernel of its formal adjoint.* Let $`B`
+be almost everywhere the pointwise adjoint of the coefficient of $`D_A u = u' + A u`, and let
+{lean}`E` be finite dimensional. The orthogonal complement of the range of $`D_A` in
+$`L^2(\mathbb{R}, E)` consists exactly of the values of the solutions of $`v' - B v = 0` in
+$`W^{1,2}(\mathbb{R}, E)`, the kernel of $`D_{-B}`. -/
 theorem orthogonal_range_trajectoryOperator_eq_map_ker [FiniteDimensional ℝ E]
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hadj : ∀ᵐ s ∂volume.restrict ((⊤ : Opens ℝ) : Set ℝ),
@@ -236,11 +246,11 @@ theorem orthogonal_range_trajectoryOperator_eq_map_ker [FiniteDimensional ℝ E]
   (orthogonal_range_trajectoryOperator_le_map_ker hadj).antisymm
     (map_ker_le_orthogonal_range_trajectoryOperator hadj)
 
-/-- **The orthogonal complement of the range of `D_A` is the kernel of its formal adjoint**, as a
-linear equivalence. Let `B` be almost everywhere the pointwise adjoint of the coefficient of
-`D_A u = u' + A u`, and let `E` be finite dimensional. A path orthogonal to the range of `D_A` is
-the value of a unique element of the kernel of `D_{-B}`
-(`TauCeti.WeakDerivStep.prev_orthogonalRangeTrajectoryOperatorEquivKer`). -/
+/-- *The orthogonal complement of the range of $`D_A` is the kernel of its formal adjoint*, as a
+linear equivalence. Let $`B` be almost everywhere the pointwise adjoint of the coefficient of
+$`D_A u = u' + A u`, and let {lean}`E` be finite dimensional. A path orthogonal to the range of
+$`D_A` is the value of a unique element of the kernel of $`D_{-B}`
+({forward}`TauCeti.WeakDerivStep.prev_orthogonalRangeTrajectoryOperatorEquivKer`). -/
 def orthogonalRangeTrajectoryOperatorEquivKer [FiniteDimensional ℝ E]
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hadj : ∀ᵐ s ∂volume.restrict ((⊤ : Opens ℝ) : Set ℝ),
@@ -249,8 +259,8 @@ def orthogonalRangeTrajectoryOperatorEquivKer [FiniteDimensional ℝ E]
   LinearEquiv.ofEq _ _ (orthogonal_range_trajectoryOperator_eq_map_ker hadj) ≪≫ₗ
     (Submodule.equivMapOfInjective _ (prevL_injective _) _).symm
 
-/-- `TauCeti.WeakDerivStep.orthogonalRangeTrajectoryOperatorEquivKer` sends a path orthogonal to
-the range of `D_A` to the element of the kernel of `D_{-B}` whose value it is. -/
+/-- {name}`TauCeti.WeakDerivStep.orthogonalRangeTrajectoryOperatorEquivKer` sends a path orthogonal
+to the range of $`D_A` to the element of the kernel of $`D_{-B}` whose value it is. -/
 theorem prev_orthogonalRangeTrajectoryOperatorEquivKer [FiniteDimensional ℝ E]
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hadj : ∀ᵐ s ∂volume.restrict ((⊤ : Opens ℝ) : Set ℝ),
@@ -265,11 +275,11 @@ theorem prev_orthogonalRangeTrajectoryOperatorEquivKer [FiniteDimensional ℝ E]
       ((Submodule.equivMapOfInjective _ (prevL_injective _) _).apply_symm_apply
         (LinearEquiv.ofEq _ _ (orthogonal_range_trajectoryOperator_eq_map_ker hadj) v))
 
-/-- **The index of a trajectory operator with closed range.** Let `B` be almost everywhere the
-pointwise adjoint of the coefficient of `D_A u = u' + A u`, let `E` be finite dimensional and let
-the range of `D_A` be closed. Then the index of `D_A` is `dim ker D_A - dim ker D_{-B}`: its
-cokernel is the kernel of the formal adjoint `-d/ds + B`, whose solutions are those of
-`v' - B v = 0`. -/
+/-- *The index of a trajectory operator with closed range.* Let $`B` be almost everywhere the
+pointwise adjoint of the coefficient of $`D_A u = u' + A u`, let {lean}`E` be finite dimensional and
+let the range of $`D_A` be closed. Then the index of $`D_A` is $`\dim \ker D_A - \dim \ker D_{-B}`:
+its cokernel is the kernel of the formal adjoint $`-\frac{d}{ds} + B`, whose solutions are those of
+$`v' - B v = 0`. -/
 theorem index_trajectoryOperator_of_isClosed_range [FiniteDimensional ℝ E]
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hadj : ∀ᵐ s ∂volume.restrict ((⊤ : Opens ℝ) : Set ℝ),
@@ -288,11 +298,11 @@ theorem index_trajectoryOperator_of_isClosed_range [FiniteDimensional ℝ E]
       (orthogonalRangeTrajectoryOperatorEquivKer hadj)).finrank_eq
   rw [ContinuousLinearMap.index_eq_finrank_sub, hcoker]
 
-/-- **A trajectory operator with closed range is onto exactly when its formal adjoint is
-injective.** Let `B` be almost everywhere the pointwise adjoint of the coefficient of
-`D_A u = u' + A u`, let `E` be finite dimensional and let the range of `D_A` be closed. Then `D_A`
-is surjective if and only if the only solution of `v' - B v = 0` in `W^{1,2}(ℝ, E)` is zero, that
-is, the kernel of `D_{-B}` vanishes. -/
+/-- *A trajectory operator with closed range is onto exactly when its formal adjoint is injective.*
+Let $`B` be almost everywhere the pointwise adjoint of the coefficient of $`D_A u = u' + A u`, let
+{lean}`E` be finite dimensional and let the range of $`D_A` be closed. Then $`D_A` is surjective if
+and only if the only solution of $`v' - B v = 0` in $`W^{1,2}(\mathbb{R}, E)` is zero, that is, the
+kernel of $`D_{-B}` vanishes. -/
 theorem surjective_trajectoryOperator_iff_ker_neg_eq_bot [FiniteDimensional ℝ E]
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hadj : ∀ᵐ s ∂volume.restrict ((⊤ : Opens ℝ) : Set ℝ),
@@ -310,9 +320,10 @@ theorem surjective_trajectoryOperator_iff_ker_neg_eq_bot [FiniteDimensional ℝ 
 
 variable {A : ℝ → E →L[ℝ] E}
 
-/-- **An `L∞` class of the pointwise adjoint.** If `AL` is an `L∞` class of `A`, then the pointwise
-adjoints `s ↦ A(s)†` also have an `L∞` class. It is the coefficient of the formal adjoint
-`-d/ds + A†` of the trajectory operator `d/ds + A`. -/
+/-- *An $`L^\infty` class of the pointwise adjoint.* If {lean}`AL` is an $`L^\infty` class of
+{lean}`A`, then the pointwise adjoints $`s \mapsto A(s)^\dagger` also have an $`L^\infty` class. It
+is the coefficient of the formal adjoint $`-\frac{d}{ds} + A^\dagger` of the trajectory operator
+$`\frac{d}{ds} + A`. -/
 theorem exists_ae_eq_adjoint (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
     ∃ BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)),
@@ -324,9 +335,9 @@ theorem exists_ae_eq_adjoint (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤
   filter_upwards [L.coeFn_compLp AL, hAL] with s hs hAs
   simp [hs, hAs, L, adj]
 
-/-- An `L∞` class of the pointwise adjoint of `A` is almost everywhere the pointwise adjoint of an
-`L∞` class of `A`. This is the hypothesis on the coefficient of the formal adjoint in
-`TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_eq_map_ker`. -/
+/-- An $`L^\infty` class of the pointwise adjoint of {lean}`A` is almost everywhere the pointwise
+adjoint of an $`L^\infty` class of {lean}`A`. This is the hypothesis on the coefficient of the
+formal adjoint in {name}`TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_eq_map_ker`. -/
 theorem ae_eq_adjoint_of_ae_eq
     {AL BL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -336,11 +347,14 @@ theorem ae_eq_adjoint_of_ae_eq
   filter_upwards [hAL, hBL] with s hs hBs
   rw [hBs, hs]
 
-/-- **An `L∞` class of the coefficient `-A†`.** If `AL` is an `L∞` class of `A`, then some `L∞`
-class `BL` is almost everywhere the pointwise adjoint of `AL`, and `-BL` is an `L∞` class of
-`s ↦ -A(s)†`, the coefficient of the trajectory operator `D_{-A†} = d/ds - A†`. This operator is the
-negative of the formal adjoint `-d/ds + A†` of `D_A`, so the two have the same kernel. These are the
-two facts about `BL` used to identify the cokernel of `D_A` with the kernel of `D_{-A†}`. -/
+/-- *An $`L^\infty` class of the coefficient $`-A^\dagger`.* If {lean}`AL` is an $`L^\infty` class
+of {lean}`A`, then some $`L^\infty` class $`BL` is almost everywhere the pointwise adjoint of
+{lean}`AL`, and $`-BL` is an $`L^\infty` class of $`s \mapsto -A(s)^\dagger`, the coefficient of the
+trajectory operator $`D_{-A^\dagger} = \frac{d}{ds} - A^\dagger`. This operator is the negative of
+the formal adjoint $`-\frac{d}{ds} + A^\dagger` of $`D_A`, so the two have the same kernel. These
+are the two facts about $`BL` used to identify the cokernel of $`D_A` with the kernel of
+$`D_{-A^\dagger}`.
+-/
 theorem exists_ae_eq_adjoint_and_neg_ae_eq_neg_adjoint
     (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
@@ -353,11 +367,11 @@ theorem exists_ae_eq_adjoint_and_neg_ae_eq_neg_adjoint
   filter_upwards [Lp.coeFn_neg BL, hBL] with s hs hBs
   rw [hs, Pi.neg_apply, hBs]
 
-/-- **Paths orthogonal to the range are classical solutions of the adjoint equation.** For a
-continuous family `A` with `L∞` class `AL`, every `v ∈ L²(ℝ, E)` orthogonal to the range of
-`D_A u = u' + A u` agrees almost everywhere with a differentiable solution `w` of the formal adjoint
-equation `w' = A(s)† w`. By uniqueness for linear equations, `w` is determined by its value at any
-one time. -/
+/-- *Paths orthogonal to the range are classical solutions of the adjoint equation.* For a
+continuous family {lean}`A` with $`L^\infty` class {lean}`AL`, every $`v \in L^2(\mathbb{R}, E)`
+orthogonal to the range of $`D_A u = u' + A u` agrees almost everywhere with a differentiable
+solution $`w` of the formal adjoint equation $`w' = A(s)^\dagger w`. By uniqueness for linear
+equations, $`w` is determined by its value at any one time. -/
 theorem exists_hasDerivAt_adjoint_of_mem_orthogonal_range_trajectoryOperator (hA : Continuous A)
     {AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -374,10 +388,10 @@ theorem exists_hasDerivAt_adjoint_of_mem_orthogonal_range_trajectoryOperator (hA
   rw [← hzv, ContinuousLinearMap.coe_coe, prevL_apply]
   exact hzw
 
-/-- **Nonzero paths orthogonal to the range of a symmetric trajectory operator vanish nowhere.**
-For a continuous family `A` of self-adjoint operators with `L∞` class `AL`, a nonzero
-`v ∈ L²(ℝ, E)` orthogonal to the range of `D_A u = u' + A u` agrees almost everywhere with a
-classical solution `u` of `u' = A(s) u` which vanishes at no time: by uniqueness for linear
+/-- *Nonzero paths orthogonal to the range of a symmetric trajectory operator vanish nowhere.* For a
+continuous family {lean}`A` of self-adjoint operators with $`L^\infty` class {lean}`AL`, a nonzero
+$`v \in L^2(\mathbb{R}, E)` orthogonal to the range of $`D_A u = u' + A u` agrees almost everywhere
+with a classical solution $`u` of $`u' = A(s) u` which vanishes at no time: by uniqueness for linear
 equations, a solution vanishing at one time vanishes identically. -/
 theorem exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator (hA : Continuous A)
     (hsa : ∀ s, IsSelfAdjoint (A s))
@@ -396,10 +410,12 @@ theorem exists_hasDerivAt_ne_zero_of_mem_orthogonal_range_trajectoryOperator (hA
     hA.eq_of_hasDerivAt_clm_apply hu' (fun s ↦ by simpa using hasDerivAt_const s (0 : E)) h
   exact Lp.eq_zero_iff_ae_eq_zero.2 (hvu.trans (.of_forall fun s ↦ by simp [hu0]))
 
-/-- **An onto trajectory operator has no square-integrable adjoint solutions.** If the trajectory
-operator `D_A u = u' + A u` of a continuous family on a finite-dimensional space maps
-`W^{1,2}(ℝ, E)` onto `L²(ℝ, E)`, then the adjoint equation `v' = A(s)† v` has no nonzero
-square-integrable solution: such a solution would be orthogonal to the range of `D_A`. -/
+/-- *An onto trajectory operator has no square-integrable adjoint solutions.* If the trajectory
+operator $`D_A u = u' + A u` of a continuous family on a finite-dimensional space maps
+$`W^{1,2}(\mathbb{R}, E)` onto $`L^2(\mathbb{R}, E)`, then the adjoint equation
+$`v' = A(s)^\dagger v` has no nonzero square-integrable solution: such a solution would be
+orthogonal to the range of $`D_A`.
+-/
 theorem squareIntegrableSolutions_neg_adjoint_eq_bot_of_surjective [FiniteDimensional ℝ E]
     (hA : Continuous A) {AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -414,13 +430,13 @@ theorem squareIntegrableSolutions_neg_adjoint_eq_bot_of_surjective [FiniteDimens
   rw [LinearMap.range_eq_top.2 hsurj]
   exact isClosed_univ
 
-/-- **The trajectory operator of a coercive symmetric family is onto.** If a `C¹` family of
-symmetric operators on a finite-dimensional space satisfies `α ‖v‖ ≤ ‖A s v‖` and
-`|⟪v, A' s v⟫| ≤ β ‖v‖²` everywhere with `β < α²`, then `D_A u = u' + A u` maps `W^{1,2}(ℝ, E)`
-onto `L²(ℝ, E)`. Together with `TauCeti.WeakDerivStep.ker_trajectoryOperator_eq_bot`, `D_A` is
-then a linear isomorphism, with the inverse bound of
-`TauCeti.WeakDerivStep.min_one_mul_norm_le_norm_trajectoryOperator`. The coefficient of the
-operator is any `L∞` class `AL` of `A`. -/
+/-- *The trajectory operator of a coercive symmetric family is onto.* If a $`C^1` family of
+symmetric operators on a finite-dimensional space satisfies $`\alpha \|v\| \le \|A s v\|` and
+$`|\langle v, A'(s) v \rangle| \le \beta \|v\|^2` everywhere with $`\beta < \alpha^2`, then
+$`D_A u = u' + A u` maps $`W^{1,2}(\mathbb{R}, E)` onto $`L^2(\mathbb{R}, E)`. Together with
+{name}`TauCeti.WeakDerivStep.ker_trajectoryOperator_eq_bot`, $`D_A` is then a linear isomorphism,
+with the inverse bound of {name}`TauCeti.WeakDerivStep.min_one_mul_norm_le_norm_trajectoryOperator`.
+The coefficient of the operator is any $`L^\infty` class {lean}`AL` of {lean}`A`. -/
 theorem surjective_trajectoryOperator [FiniteDimensional ℝ E] (hA : ContDiff ℝ 1 A)
     (hsym : ∀ s, (A s).toLinearMap.IsSymmetric) {α β : ℝ} (hα : 0 ≤ α)
     (hgap : ∀ s v, α * ‖v‖ ≤ ‖A s v‖) (hsmall : ∀ s v, |⟪v, deriv A s v⟫_ℝ| ≤ β * ‖v‖ ^ 2)

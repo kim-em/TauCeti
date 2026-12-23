@@ -12,45 +12,51 @@ public import Mathlib.Data.Matrix.Mul
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.ODE.ExistUnique
 import TauCeti.Topology.Algebra.Module.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grönwall uniqueness for linear differential systems on convex and preconnected domains
 
-Over any nontrivially normed `ℝ`-algebra field `𝕜` and normed `𝕜`-space `E`, two solutions of the
-linear differential system `v' = A(z) v` for a continuous operator family `A : 𝕜 → E →L[𝕜] E` that
-agree at one point of their domain agree throughout the domain whenever the domain is convex over
-`ℝ` (`Convex.eqOn_of_hasDerivWithinAt_clm_apply`) or open and preconnected
-(`IsOpen.eqOn_of_hasDerivAt_clm_apply`). Neither completeness of `E` nor analyticity of `A` is
-required: restricting along real affine line segments reduces the convex statement to Mathlib's
-Grönwall uniqueness theorem `ODE_solution_unique_of_mem_Icc_right`, and covering an open
-preconnected domain by open metric balls extends uniqueness from local convexity to global
+Over any nontrivially normed $`\mathbb{R}`-algebra field $`\mathbb{k}` and normed
+$`\mathbb{k}`-space $`E`, two solutions of the linear differential system $`v' = A(z)\, v` for a
+continuous operator family $`A`, which sends each point of $`\mathbb{k}` to a continuous
+$`\mathbb{k}`-linear map from $`E` to $`E`, that agree at one point of their domain agree throughout
+the domain whenever the domain is convex over $`\mathbb{R}`
+({forward}`Convex.eqOn_of_hasDerivWithinAt_clm_apply`) or open and preconnected
+({forward}`IsOpen.eqOn_of_hasDerivAt_clm_apply`). Neither completeness of $`E` nor analyticity of
+$`A` is required: restricting along real affine line segments reduces the convex statement to
+Mathlib's Grönwall uniqueness theorem {name}`ODE_solution_unique_of_mem_Icc_right`, and covering an
+open preconnected domain by open metric balls extends uniqueness from local convexity to global
 preconnectedness, generalizing the real-line uniqueness theorem
-`Continuous.eq_of_hasDerivAt_clm_apply`.
+{name (scope := "TauCeti.Analysis.ODE.Caratheodory")}`Continuous.eq_of_hasDerivAt_clm_apply`.
 
-Bundling finite matrices via `Matrix.mulVecCLM` specializes both results to linear matrix
-differential systems `v' = M(z) *ᵥ v` with entrywise continuous coefficients
-(`Convex.eqOn_of_hasDerivWithinAt_mulVec`, `IsOpen.eqOn_of_hasDerivAt_mulVec`).
+Bundling finite matrices via {name}`Matrix.mulVecCLM` specializes both results to linear matrix
+differential systems $`v' = M(z) \mathbin{*_v} v` with entrywise continuous coefficients
+({forward}`Convex.eqOn_of_hasDerivWithinAt_mulVec`, {forward}`IsOpen.eqOn_of_hasDerivAt_mulVec`).
 
 The convex statement extends to linear first-order systems in several real variables: on a convex
-set `s` of a real normed space `E`, two solutions of `dv_z(e) = B(z)(e)(v z)` within `s`, for a
-family `B : E → E →L[ℝ] F →L[ℝ] F` continuous on `s`, that agree at one point of `s` agree
-throughout `s` (`Convex.eqOn_of_hasFDerivWithinAt_clm_apply`). Restricted to a segment of `s`, such
-a system is a linear ordinary differential equation.
+set $`s` of a real normed space $`E`, two solutions of $`dv_z(e) = B(z)(e)(v z)` within $`s`, for a
+family $`B : E \to \mathcal{L}_{\mathbb{R}}(E, \mathcal{L}_{\mathbb{R}}(F, F))` of continuous
+$`\mathbb{R}`-linear maps, continuous on $`s`, that agree at one point of $`s` agree throughout $`s`
+({forward}`Convex.eqOn_of_hasFDerivWithinAt_clm_apply`). Restricted to a segment of $`s`, such a
+system is a linear ordinary differential equation.
 
 ## Main declarations
 
-* `Convex.eqOn_of_hasDerivWithinAt_clm_apply`: uniqueness of solutions to `v' = A(z) v` within a
-  real-convex set `s ⊆ 𝕜`.
-* `IsOpen.eqOn_of_hasDerivAt_clm_apply`: uniqueness of solutions to `v' = A(z) v` on an open
-  preconnected set `s ⊆ 𝕜`.
-* `Convex.eqOn_of_hasDerivWithinAt_mulVec`, `IsOpen.eqOn_of_hasDerivAt_mulVec`: the corresponding
-  uniqueness theorems for linear matrix systems `v' = M(z) *ᵥ v`.
-* `Convex.eqOn_of_hasFDerivWithinAt_clm_apply`: uniqueness of solutions to the linear system
-  `dv_z(e) = B(z)(e)(v z)` within a convex set of a real normed space.
+* {forward}`Convex.eqOn_of_hasDerivWithinAt_clm_apply`: uniqueness of solutions to $`v' = A(z)\, v`
+  within a real-convex set $`s \subseteq \mathbb{k}`.
+* {forward}`IsOpen.eqOn_of_hasDerivAt_clm_apply`: uniqueness of solutions to $`v' = A(z)\, v` on an
+  open preconnected set $`s \subseteq \mathbb{k}`.
+* {forward}`Convex.eqOn_of_hasDerivWithinAt_mulVec`, {forward}`IsOpen.eqOn_of_hasDerivAt_mulVec`:
+  the corresponding uniqueness theorems for linear matrix systems $`v' = M(z) \mathbin{*_v} v`.
+* {forward}`Convex.eqOn_of_hasFDerivWithinAt_clm_apply`: uniqueness of solutions to the linear
+  system $`dv_z(e) = B(z)(e)(v z)` within a convex set of a real normed space.
 
 ## References
 
-* Gerald Teschl, *Ordinary Differential Equations and Dynamical Systems*, §2.4 and §4.2.
+* Gerald Teschl, _Ordinary Differential Equations and Dynamical Systems_, §2.4 and §4.2.
 -/
 
 public section
@@ -58,9 +64,10 @@ public section
 open Filter Function Metric Set Topology
 open scoped NNReal Matrix
 
-/-- **Uniqueness for linear differential equations on convex sets.** Over any nontrivially normed
-real-algebra field `𝕜`, two solutions of `v' = A(z) v` within a convex set `s` for a continuous
-operator family `A` that agree at one point of `s` agree throughout `s`. -/
+/-- *Uniqueness for linear differential equations on convex sets.* Over any nontrivially normed
+real-algebra field {lean}`𝕜`, two solutions of $`v' = A(z)\, v` within a convex set {lean}`s` for a
+continuous operator family {lean}`A` that agree at one point of {lean}`s` agree throughout
+{lean}`s`. -/
 theorem Convex.eqOn_of_hasDerivWithinAt_clm_apply
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -109,9 +116,9 @@ theorem Convex.eqOn_of_hasDerivWithinAt_clm_apply
     (fun _ _ ↦ mem_univ _) h0 ⟨zero_le_one, le_rfl⟩
   simpa [γ] using h1
 
-/-- **Uniqueness for linear differential equations on open preconnected domains.** Two solutions of
-`v' = A(z) v` on an open preconnected set `s` for a continuous operator family `A` that agree at
-one point of `s` agree throughout `s`. -/
+/-- *Uniqueness for linear differential equations on open preconnected domains.* Two solutions of
+$`v' = A(z)\, v` on an open preconnected set {lean}`s` for a continuous operator family {lean}`A`
+that agree at one point of {lean}`s` agree throughout {lean}`s`. -/
 theorem IsOpen.eqOn_of_hasDerivAt_clm_apply
     {𝕜 E : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜]
     [NormedAddCommGroup E] [NormedSpace 𝕜 E]
@@ -142,7 +149,7 @@ theorem IsOpen.eqOn_of_hasDerivAt_clm_apply
     ⟨z₀, hz₀, hz₀, h⟩ ⟨z, hzs, hzs, hne⟩
   exact hp₂.2 hp₁.2
 
-/-- **Uniqueness for linear matrix differential systems on convex sets.** -/
+/-- *Uniqueness for linear matrix differential systems on convex sets.* -/
 theorem Convex.eqOn_of_hasDerivWithinAt_mulVec
     {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [Fintype ι]
     {s : Set 𝕜} (hs : Convex ℝ s) {M : 𝕜 → Matrix ι ι 𝕜}
@@ -153,7 +160,7 @@ theorem Convex.eqOn_of_hasDerivWithinAt_mulVec
   hs.eqOn_of_hasDerivWithinAt_clm_apply (Matrix.continuousOn_mulVecCLM hM)
     (fun z hz ↦ by simpa using hv z hz) (fun z hz ↦ by simpa using hw z hz) hz₀ h
 
-/-- **Uniqueness for linear matrix differential systems on open preconnected domains.** -/
+/-- *Uniqueness for linear matrix differential systems on open preconnected domains.* -/
 theorem IsOpen.eqOn_of_hasDerivAt_mulVec
     {𝕜 ι : Type*} [NontriviallyNormedField 𝕜] [NormedAlgebra ℝ 𝕜] [Fintype ι]
     {s : Set 𝕜} (hs : IsOpen s) (hs' : IsPreconnected s) {M : 𝕜 → Matrix ι ι 𝕜}
@@ -164,10 +171,10 @@ theorem IsOpen.eqOn_of_hasDerivAt_mulVec
   hs.eqOn_of_hasDerivAt_clm_apply hs' (Matrix.continuousOn_mulVecCLM hM)
     (fun z hz ↦ by simpa using hv z hz) (fun z hz ↦ by simpa using hw z hz) hz₀ h
 
-/-- **Uniqueness for linear first-order systems on convex sets.** Let `s` be a convex set of a
-real normed space `E` and `B : E → E →L[ℝ] F →L[ℝ] F` continuous on `s`. Two solutions `v`, `w`
-of the linear system `dv_z(e) = B(z)(e)(v z)` within `s` that agree at one point of `s` agree
-throughout `s`. -/
+/-- *Uniqueness for linear first-order systems on convex sets.* Let {lean}`s` be a convex set of a
+real normed space {lean}`E` and {lean}`B : E → E →L[ℝ] F →L[ℝ] F` continuous on {lean}`s`. Two
+solutions {lean}`v`, {lean}`w` of the linear system $`dv_z(e) = B(z)(e)(v z)` within {lean}`s` that
+agree at one point of {lean}`s` agree throughout {lean}`s`. -/
 theorem Convex.eqOn_of_hasFDerivWithinAt_clm_apply
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
     [NormedSpace ℝ F] {s : Set E} (hs : Convex ℝ s) {B : E → E →L[ℝ] F →L[ℝ] F}

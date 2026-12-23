@@ -11,23 +11,28 @@ import TauCeti.Analysis.ODE.DiracSystem.Scattering.Reflection.Integrable
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.Decay
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order approximation of Dirac reflection
 
-On the closed upper half-plane, for a nonnegative cutoff `T` and a potential integrable on
-`[0, T]`, the finite reflection differs from its linear exponential integral by at most
-`sinh L - L + L * (cosh L - 1)`, with `L` the mass of the potential through the cutoff.
-This estimate uses the numerator and transmission bounds from `Scattering/Bound`. For a
-potential integrable on `[0, ∞)`, it passes to any pointwise limit of the finite reflections
-on the closed upper half-plane, with `L` the half-line mass, and in particular to the
-non-linear Fourier transform `diracScatteringRhoLimit q`. On the real axis the half-line
-linear integral is a Fourier transform, by `integral_Ioi_mul_exp_eq_fourier_indicator` in
-`Analysis/Fourier/HalfLine`.
+On the closed upper half-plane, for a nonnegative cutoff $`T` and a potential integrable on
+$`[0, T]`, the finite reflection differs from its linear exponential integral by at most
+$`\operatorname{sinh}(L) - L + L \cdot (\operatorname{cosh}(L) - 1)`, with $`L` the mass of the
+potential through the cutoff. This estimate uses the numerator and transmission bounds from
+{module}`TauCeti.Analysis.ODE.DiracSystem.Scattering.Bound`. For a potential integrable on
+$`[0, \infty)`, it passes to any pointwise limit of the finite reflections on the closed upper
+half-plane, with $`L` the half-line mass, and in particular to the non-linear Fourier transform
+{forward_lean (ns := TauCeti)}`diracScatteringRhoLimit q`. On the real axis the half-line linear
+integral is a Fourier transform, by
+{name (scope := "TauCeti.Analysis.Fourier.HalfLine")}`TauCeti.integral_Ioi_mul_exp_eq_fourier_indicator`
+in the half-line Fourier module.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -40,8 +45,9 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {z : ℂ} {T : ℝ}
 
-/-- For `0 ≤ T`, `q` integrable on `[0, T]` and `0 ≤ Im z`, the finite reflection differs
-from the linear integral by at most `sinh L - L + L (cosh L - 1)`, where `L = ∫₀ᵀ ‖q‖` is the
+/-- For $`0 \le T`, {lean}`q` integrable on $`[0, T]` and $`0 \le \operatorname{Im} z`, the finite
+reflection differs from the linear integral by at most
+$`\operatorname{sinh}(L) - L + L(\operatorname{cosh}(L) - 1)`, where $`L = \int_0^T \|q\|` is the
 mass through the cutoff. -/
 theorem norm_diracScatteringRho_sub_integral_le (hq : IntegrableOn q (Icc 0 T))
     (hT : 0 ≤ T) (hz : 0 ≤ z.im) :
@@ -77,9 +83,9 @@ theorem norm_diracScatteringRho_sub_integral_le (hq : IntegrableOn q (Icc 0 T))
         (mul_le_mul hF (hInv.trans (norm_diracScatteringA_sub_one_le hq hT hz))
           (norm_nonneg _) ((norm_nonneg F).trans hF))
 
-/-- For `q` integrable on `[0, ∞)` and `0 ≤ Im z`, any pointwise infinite limit of the finite
-reflections satisfies the same first-order bound with the full half-line mass
-`L = ∫_{(0, ∞)} ‖q‖`. -/
+/-- For {lean}`q` integrable on $`[0, \infty)` and $`0 \le \operatorname{Im} z`, any pointwise
+infinite limit of the finite reflections satisfies the same first-order bound with the full
+half-line mass $`L = \int_{(0, \infty)} \|q\|`. -/
 theorem norm_sub_diracScattering_firstOrder_le_of_tendsto
     (hq : IntegrableOn q (Ici 0)) (hz : 0 ≤ z.im) {R : ℂ}
     (hR : Tendsto (fun T ↦ diracScatteringRho q T z) atTop (𝓝 R)) :
@@ -101,8 +107,10 @@ theorem norm_sub_diracScattering_firstOrder_le_of_tendsto
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with T hT
   exact norm_diracScatteringRho_sub_integral_le (hq.mono_set Icc_subset_Ici_self) hT hz
 
-/-- **First-order approximation of `q^`.** For a potential integrable on `[0, ∞)` with
-`L = ∫₀^∞ |q|` and `Im z ≥ 0`, `|q^(z) - ∫₀^∞ q(s) e^{2izs} ds| ≤ sinh L - L + L (cosh L - 1)`. -/
+/-- *First-order approximation of $`q^\wedge`.* For a potential integrable on $`[0, \infty)` with
+$`L = \int_0^\infty |q|` and $`\operatorname{Im} z \ge 0`,
+$`|q^\wedge(z) - \int_0^\infty q(s) e^{2izs}\,ds| \le \operatorname{sinh}(L) - L + L(\operatorname{cosh}(L) - 1)`.
+-/
 theorem norm_diracScatteringRhoLimit_sub_integral_le_of_integrable
     (hq : IntegrableOn q (Ici 0)) (hz : 0 ≤ z.im) :
     ‖diracScatteringRhoLimit q z - ∫ s in Ioi (0 : ℝ), q s * exp (2 * I * (s * z))‖ ≤

@@ -9,49 +9,54 @@ public import TauCeti.Analysis.ODE.ExponentialIntegrators.ExponentialEuler
 public import TauCeti.Analysis.ODE.RungeKutta.Embedded
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Calculus.Taylor.LinearInterpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A second-order exponential Runge–Kutta method
 
-For the semilinear equation `x' = A(t) x + b(t) F(t, x)` with evolution family `U` and real weight
-`b`, the exponential Euler method freezes the nonlinearity at the start of each step. The
+For the semilinear equation $`x' = A(t) x + b(t) F(t, x)` with evolution family $`U` and real weight
+$`b`, the exponential Euler method freezes the nonlinearity at the start of each step. The
 second-order method here corrects that step by replacing the frozen nonlinearity with its linear
-interpolant in time between the start value `F t u` and the value `F (t + h) v` at the
-exponential Euler predictor `v = expEulerStep U b F t u h`:
+interpolant in time between the start value $`F(t, u)` and the value $`F(t + h, v)` at the
+exponential Euler predictor $`v = \operatorname{expEulerStep}(U, b, F, t, u, h)`:
 
-`expRK2Step U b F t u h =
-v + ∫ r in t..t + h, b r • U (t + h) r (((r - t) / h) • (F (t + h) v - F t u))`.
+$`\operatorname{expRK2Step}(U, b, F, t, u, h) = v + \int_t^{t + h} b(r) \, U(t + h, r)\left(\frac{r - t}{h} (F(t + h, v) - F(t, u))\right) dr`.
 
-As a one-step method in the sense of `TauCeti.oneStepSeq` and `TauCeti.oneStepDefect`, its
-increment function is `expRK2Increment U b F t u h = h⁻¹ • (expRK2Step U b F t u h - u)`.
+As a one-step method in the sense of {name}`TauCeti.oneStepSeq` and {name}`TauCeti.oneStepDefect`,
+its increment function is
+$`\operatorname{expRK2Increment}(U, b, F, t, u, h) = h^{-1} (\operatorname{expRK2Step}(U, b, F, t, u, h) - u)`.
 
 ## Main results
 
-* `TauCeti.ExponentialIntegrators.IsEvolutionFamily.add_smul_expRK2Increment`: for an evolution
-  family, `u + h • expRK2Increment U b F t u h` is the step for every `h`, including `h = 0`, so
-  `TauCeti.oneStepSeq (expRK2Increment U b F)` is the sequence of steps
-  (`TauCeti.ExponentialIntegrators.IsEvolutionFamily.oneStepSeq_expRK2Increment_succ`).
-* `TauCeti.ExponentialIntegrators.oneStepSeq_expRK2Increment_one`: for `U t s = 1` and `b = 1`
-  the method is Heun's method `TauCeti.ButcherTableau.heun`.
-* `TauCeti.ExponentialIntegrators.IsMildSolutionOn.sub_expRK2Step_eq`: along a mild solution
-  `x`, the error of one step from an arbitrary state `u` is the propagated initial error plus the
-  variation-of-constants integral of the deviation of `F r (x r)` from the linear interpolant
-  used by the method.
-* `TauCeti.ExponentialIntegrators.IsMildSolutionOn.norm_oneStepDefect_expRK2Increment_le`:
-  under a growth bound `(M, ω)` with `ω ≥ 0`, a weight bounded by `B`, a nonlinearity that is
-  `L`-Lipschitz in the state at the end of the step, and `g r = F r (x r)` `M₂`-Lipschitz along
-  the solution with an `M₃`-Lipschitz derivative, the defect of a step of length `h` is at most
-  `B M e^(ωh) h³ (M₃ / 12 + L B M M₂ e^(ωh) / 4)`. The method is thus consistent of order two,
-  with constants that depend on the growth bound of `U` and not on the size of its generator.
-  The two terms are the linear interpolation error of `g`
-  (`TauCeti.norm_sub_sub_div_smul_sub_le_of_lipschitzOnWith`) and the error of the exponential
+* {forward}`TauCeti.ExponentialIntegrators.IsEvolutionFamily.add_smul_expRK2Increment`: for an
+  evolution family, $`u + h \cdot \operatorname{expRK2Increment}(U, b, F, t, u, h)` is the step for
+  every $`h`, including $`h = 0`, so {name}`TauCeti.oneStepSeq` applied to
+  $`\operatorname{expRK2Increment}(U, b, F)` is the sequence of steps
+  ({forward}`TauCeti.ExponentialIntegrators.IsEvolutionFamily.oneStepSeq_expRK2Increment_succ`).
+* {forward}`TauCeti.ExponentialIntegrators.oneStepSeq_expRK2Increment_one`: for $`U(t, s) = 1` and
+  $`b = 1` the method is Heun's method {name}`TauCeti.ButcherTableau.heun`.
+* {forward}`TauCeti.ExponentialIntegrators.IsMildSolutionOn.sub_expRK2Step_eq`: along a mild
+  solution $`x`, the error of one step from an arbitrary state $`u` is the propagated initial error
+  plus the variation-of-constants integral of the deviation of $`F(r, x(r))` from the linear
+  interpolant used by the method.
+* {forward}`TauCeti.ExponentialIntegrators.IsMildSolutionOn.norm_oneStepDefect_expRK2Increment_le`:
+  under a growth bound $`(M, \omega)` with $`\omega \ge 0`, a weight bounded by $`B`, a nonlinearity
+  that is $`L`-Lipschitz in the state at the end of the step, and $`g(r) = F(r, x(r))`
+  $`M_2`-Lipschitz along the solution with an $`M_3`-Lipschitz derivative, the defect of a step of
+  length $`h` is at most
+  $`B M e^{\omega h} h^3 \left(\frac{M_3}{12} + \frac{L B M M_2 e^{\omega h}}{4}\right)`. The method
+  is thus consistent of order two, with constants that depend on the growth bound of $`U` and not on
+  the size of its generator. The two terms are the linear interpolation error of $`g`
+  ({name}`TauCeti.norm_sub_sub_div_smul_sub_le_of_lipschitzOnWith`) and the error of the exponential
   Euler predictor
-  (`TauCeti.ExponentialIntegrators.IsMildSolutionOn.norm_oneStepDefect_expEulerIncrement_le`).
+  ({name}`TauCeti.ExponentialIntegrators.IsMildSolutionOn.norm_oneStepDefect_expEulerIncrement_le`).
 
 ## References
 
-* M. Hochbruck and A. Ostermann, *Exponential integrators*, Acta Numerica **19** (2010),
-  209–286, Example 2.18, the family (2.39) with `c₂ = 1`, for the method with a constant
+* M. Hochbruck and A. Ostermann, _Exponential integrators_, Acta Numerica *19* (2010),
+  209–286, Example 2.18, the family (2.39) with $`c_2 = 1`, for the method with a constant
   generator, and Theorem 2.17 for its second order for an analytic semigroup.
 -/
 
@@ -66,19 +71,21 @@ namespace TauCeti.ExponentialIntegrators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- One step of the second-order exponential Runge–Kutta method for the evolution family `U`, the
-weight `b` and the nonlinearity `F`, from the state `u` at time `t` with step `h`. With the
-exponential Euler predictor `v = expEulerStep U b F t u h`, the step is
-`v + ∫ r in t..t + h, b r • U (t + h) r (((r - t) / h) • (F (t + h) v - F t u))`: the
-variation-of-constants formula on `[t, t + h]` with the nonlinearity replaced by its linear
-interpolant between `F t u` and `F (t + h) v`. -/
+/-- One step of the second-order exponential Runge–Kutta method for the evolution family {lean}`U`,
+the weight {lean}`b` and the nonlinearity {lean}`F`, from the state {lean}`u` at time {lean}`t` with
+step {lean}`h`. With the exponential Euler predictor
+$`v = \operatorname{expEulerStep}(U, b, F, t, u, h)`, the step is
+$`v + \int_t^{t + h} b(r) \, U(t + h, r)\left(\frac{r - t}{h} (F(t + h, v) - F(t, u))\right) dr`:
+the variation-of-constants formula on $`[t, t + h]` with the nonlinearity replaced by its linear
+interpolant between {lean}`F t u` and $`F(t + h, v)`. -/
 def expRK2Step (U : ℝ → ℝ → E →L[ℝ] E) (b : ℝ → ℝ) (F : ℝ → E → E) (t : ℝ) (u : E)
     (h : ℝ) : E :=
   expEulerStep U b F t u h + ∫ r in t..t + h,
     b r • U (t + h) r (((r - t) / h) • (F (t + h) (expEulerStep U b F t u h) - F t u))
 
-/-- The increment function `h⁻¹ • (expRK2Step U b F t u h - u)` of the second-order exponential
-Runge–Kutta method, for use with `TauCeti.oneStepSeq` and `TauCeti.oneStepDefect`. -/
+/-- The increment function {lean}`h⁻¹ • (expRK2Step U b F t u h - u)` of the second-order
+exponential Runge–Kutta method, for use with {name}`TauCeti.oneStepSeq` and
+{name}`TauCeti.oneStepDefect`. -/
 def expRK2Increment (U : ℝ → ℝ → E →L[ℝ] E) (b : ℝ → ℝ) (F : ℝ → E → E) (t : ℝ) (u : E)
     (h : ℝ) : E :=
   h⁻¹ • (expRK2Step U b F t u h - u)
@@ -102,13 +109,13 @@ theorem IsEvolutionFamily.expRK2Step_zero (hU : IsEvolutionFamily U) (t : ℝ) (
     expRK2Step U b F t u 0 = u := by
   simp [expRK2Step_def, hU.expEulerStep_zero]
 
-/-- For a nonzero step, `h` times the increment is the change of state over the step. -/
+/-- For a nonzero step, {lean}`h` times the increment is the change of state over the step. -/
 theorem smul_expRK2Increment {h : ℝ} (hh : h ≠ 0) (t : ℝ) (u : E) :
     h • expRK2Increment U b F t u h = expRK2Step U b F t u h - u := by
   rw [expRK2Increment_def, smul_inv_smul₀ hh]
 
-/-- For an evolution family, adding `h` times the increment to the state gives the step of the
-second-order exponential Runge–Kutta method, for every step `h`, including `h = 0`. -/
+/-- For an evolution family, adding {lean}`h` times the increment to the state gives the step of the
+second-order exponential Runge–Kutta method, for every step {lean}`h`, including $`h = 0`. -/
 theorem IsEvolutionFamily.add_smul_expRK2Increment (hU : IsEvolutionFamily U) (t : ℝ) (u : E)
     (h : ℝ) : u + h • expRK2Increment U b F t u h = expRK2Step U b F t u h := by
   rcases eq_or_ne h 0 with rfl | hh
@@ -124,9 +131,9 @@ theorem IsEvolutionFamily.oneStepSeq_expRK2Increment_succ (hU : IsEvolutionFamil
         (h n) := by
   rw [oneStepSeq_succ, hU.add_smul_expRK2Increment]
 
-/-- For an evolution family, the defect of the second-order exponential Runge–Kutta method along
-a curve `x` is the difference between the value of `x` at the end of the step and the step from
-`x t`. -/
+/-- For an evolution family, the defect of the second-order exponential Runge–Kutta method along a
+curve {lean}`x` is the difference between the value of {lean}`x` at the end of the step and the step
+from {lean}`x t`. -/
 theorem IsEvolutionFamily.oneStepDefect_expRK2Increment (hU : IsEvolutionFamily U)
     (x : ℝ → E) (t h : ℝ) :
     oneStepDefect (expRK2Increment U b F) x t h = x (t + h) - expRK2Step U b F t (x t) h := by
@@ -134,8 +141,8 @@ theorem IsEvolutionFamily.oneStepDefect_expRK2Increment (hU : IsEvolutionFamily 
 
 /-! ### The trivial family -/
 
-/-- For the family `U t s = 1` and the weight `b = 1`, the step of the second-order exponential
-Runge–Kutta method is Heun's step `u + (h / 2) • (F t u + F (t + h) (u + h • F t u))`. -/
+/-- For the family $`U(t, s) = 1` and the weight $`b = 1`, the step of the second-order exponential
+Runge–Kutta method is Heun's step {lean}`u + (h / 2) • (F t u + F (t + h) (u + h • F t u))`. -/
 @[simp]
 theorem expRK2Step_one [CompleteSpace E] (F : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) :
     expRK2Step (fun _ _ ↦ (1 : E →L[ℝ] E)) (fun _ ↦ 1) F t u h =
@@ -147,7 +154,7 @@ theorem expRK2Step_one [CompleteSpace E] (F : ℝ → E → E) (t : ℝ) (u : E)
   rw [intervalIntegral.integral_smul_const, hint]
   module
 
-/-- For the family `U t s = 1` and the weight `b = 1`, the increment of the second-order
+/-- For the family $`U(t, s) = 1` and the weight $`b = 1`, the increment of the second-order
 exponential Runge–Kutta method for a nonzero step is the increment of Heun's method. -/
 theorem expRK2Increment_one [CompleteSpace E] (F : ℝ → E → E) (t : ℝ) (u : E) {h : ℝ}
     (hh : h ≠ 0) :
@@ -158,7 +165,7 @@ theorem expRK2Increment_one [CompleteSpace E] (F : ℝ → E → E) (t : ℝ) (u
   congr 1
   field_simp
 
-/-- For the family `U t s = 1` and the weight `b = 1`, the second-order exponential Runge–Kutta
+/-- For the family $`U(t, s) = 1` and the weight $`b = 1`, the second-order exponential Runge–Kutta
 method is Heun's method: the two one-step sequences coincide on every mesh. -/
 theorem oneStepSeq_expRK2Increment_one [CompleteSpace E] (F : ℝ → E → E) (t₀ : ℝ)
     (h : ℕ → ℝ) (y₀ : E) :
@@ -177,21 +184,21 @@ namespace IsMildSolutionOn
 
 variable {x : ℝ → E} {a c t h : ℝ}
 
-/-- The variation-of-constants integrand of `u ↦ ((r - t) / h) • u` applied to a fixed vector `w`
-is interval integrable on every step `[t, t + h]` inside `[a, c]`. -/
+/-- The variation-of-constants integrand of $`u \mapsto ((r - t) / h) \cdot u` applied to a fixed
+vector {lean}`w` is interval integrable on every step $`[t, t + h]` inside $`[a, c]`. -/
 private theorem intervalIntegrable_smul_apply_div_smul (hU : IsEvolutionFamily U)
     (hb : IntervalIntegrable b volume a c) (hat : a ≤ t) (hh : 0 ≤ h) (hc : t + h ≤ c) (w : E) :
     IntervalIntegrable (fun r ↦ b r • U (t + h) r (((r - t) / h) • w)) volume t (t + h) := by
   simpa only [map_smul, smul_smul] using hU.intervalIntegrable_smul_apply_frozen
     (b := fun r ↦ b r * ((r - t) / h)) (hb.mul_continuousOn (by fun_prop)) hat hh hc w
 
-/-- **The error of one step.** Along a mild solution `x` on `[a, c]` with an integrable weight,
-the error of the second-order exponential Runge–Kutta step from an arbitrary state `u` at time `t`
-with step `[t, t + h] ⊆ [a, c]` is the propagated initial error plus the variation-of-constants
-integral of the deviation of `F r (x r)` from the linear interpolant between `F t u` and
-`F (t + h) v`, where `v = expEulerStep U b F t u h` is the predictor:
-`x (t + h) - expRK2Step U b F t u h = U (t + h) t (x t - u) +
-∫ r in t..t + h, b r • U (t + h) r (F r (x r) - F t u - ((r - t) / h) • (F (t + h) v - F t u))`.
+/-- *The error of one step.* Along a mild solution {lean}`x` on $`[a, c]` with an integrable weight,
+the error of the second-order exponential Runge–Kutta step from an arbitrary state {lean}`u` at time
+{lean}`t` with step $`[t, t + h] \subseteq [a, c]` is the propagated initial error plus the
+variation-of-constants integral of the deviation of $`F(r, x(r))` from the linear interpolant
+between {lean}`F t u` and $`F(t + h, v)`, where $`v = \operatorname{expEulerStep}(U, b, F, t, u, h)`
+is the predictor:
+$`x(t + h) - \operatorname{expRK2Step}(U, b, F, t, u, h) = U(t + h, t)(x(t) - u) + \int_t^{t + h} b(r) \, U(t + h, r)\left(F(r, x(r)) - F(t, u) - \frac{r - t}{h} (F(t + h, v) - F(t, u))\right) dr`.
 -/
 theorem sub_expRK2Step_eq (hU : IsEvolutionFamily U) (hx : IsMildSolutionOn U b F x a c)
     (hb : IntervalIntegrable b volume a c) (hat : a ≤ t) (hh : 0 ≤ h) (hc : t + h ≤ c) (u : E) :
@@ -205,11 +212,11 @@ theorem sub_expRK2Step_eq (hU : IsEvolutionFamily U) (hx : IsMildSolutionOn U b 
   simp only [map_sub, smul_sub]
   abel
 
-/-- **The defect as an integral.** Along a mild solution `x` on `[a, c]` with an integrable
+/-- *The defect as an integral.* Along a mild solution {lean}`x` on $`[a, c]` with an integrable
 weight, the defect of the second-order exponential Runge–Kutta method on a step
-`[t, t + h] ⊆ [a, c]` is the variation-of-constants integral of the deviation of `F r (x r)` from
-the linear interpolant between `F t (x t)` and `F (t + h) v`, where
-`v = expEulerStep U b F t (x t) h` is the predictor. -/
+$`[t, t + h] \subseteq [a, c]` is the variation-of-constants integral of the deviation of
+$`F(r, x(r))` from the linear interpolant between {lean}`F t (x t)` and $`F(t + h, v)`, where
+$`v = \operatorname{expEulerStep}(U, b, F, t, x(t), h)` is the predictor. -/
 theorem oneStepDefect_expRK2Increment_eq_integral (hU : IsEvolutionFamily U)
     (hx : IsMildSolutionOn U b F x a c) (hb : IntervalIntegrable b volume a c) (hat : a ≤ t)
     (hh : 0 ≤ h) (hc : t + h ≤ c) :
@@ -220,8 +227,8 @@ theorem oneStepDefect_expRK2Increment_eq_integral (hU : IsEvolutionFamily U)
     map_zero, zero_add]
 
 /-- The integrand of the defect of the second-order exponential Runge–Kutta method, split into
-the linear interpolation error of `g r = F r (x r)` and the error of a predictor `v` of
-`x (t + h)`, propagated through the `L`-Lipschitz map `F (t + h)`. -/
+the linear interpolation error of $`g(r) = F(r, x(r))` and the error of a predictor {lean}`v` of
+{lean}`x (t + h)`, propagated through the {lean}`L`-Lipschitz map {lean}`F (t + h)`. -/
 private theorem norm_sub_sub_div_smul_sub_le {L M₃ : ℝ≥0} {g' : ℝ → E}
     (hF : LipschitzWith L (F (t + h)))
     (hg' : ∀ r ∈ Icc a c, HasDerivWithinAt (fun r ↦ F r (x r)) (g' r) (Icc a c) r)
@@ -242,12 +249,13 @@ private theorem norm_sub_sub_div_smul_sub_le {L M₃ : ℝ≥0} {g' : ℝ → E}
   rw [norm_smul, Real.norm_of_nonneg hq]
   exact mul_le_mul_of_nonneg_left (hF.norm_sub_le _ _) hq
 
-/-- **The defect bound of the second-order exponential Runge–Kutta method.** Let `U` be an
-evolution family with growth bound `(M, ω)`, `ω ≥ 0`, let the weight `b` be integrable with
-`|b| ≤ B` on `[a, c]`, and let `x` be a mild solution on `[a, c]` along which `g r = F r (x r)` is
-`M₂`-Lipschitz and has a derivative `g' r` within `[a, c]` at every `r ∈ [a, c]`, with `g'`
-`M₃`-Lipschitz on `[a, c]`. If `F (t + h)` is `L`-Lipschitz, then on the step
-`[t, t + h] ⊆ [a, c]` the defect is at most `B M e^(ωh) h³ (M₃ / 12 + L B M M₂ e^(ωh) / 4)`. -/
+/-- *The defect bound of the second-order exponential Runge–Kutta method.* Let {lean}`U` be an
+evolution family with growth bound $`(M, \omega)`, $`\omega \ge 0`, let the weight {lean}`b` be
+integrable with $`|b| \le B` on $`[a, c]`, and let {lean}`x` be a mild solution on $`[a, c]` along
+which $`g(r) = F(r, x(r))` is {lean}`M₂`-Lipschitz and has a derivative $`g'(r)` within $`[a, c]` at
+every $`r \in [a, c]`, with {lean}`g'` {lean}`M₃`-Lipschitz on $`[a, c]`. If {lean}`F (t + h)` is
+{lean}`L`-Lipschitz, then on the step $`[t, t + h] \subseteq [a, c]` the defect is at most
+$`B M e^{\omega h} h^3 \left(\frac{M_3}{12} + \frac{L B M M_2 e^{\omega h}}{4}\right)`. -/
 theorem norm_oneStepDefect_expRK2Increment_le {M ω B : ℝ} {L M₂ M₃ : ℝ≥0} {g' : ℝ → E}
     (hU : IsEvolutionFamily U) (hgb : HasGrowthBound U M ω) (hω : 0 ≤ ω)
     (hx : IsMildSolutionOn U b F x a c) (hb : IntervalIntegrable b volume a c)

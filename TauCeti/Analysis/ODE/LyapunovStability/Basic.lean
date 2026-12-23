@@ -11,31 +11,36 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import TauCeti.Analysis.ODE.ExistUnique
 import Mathlib.Analysis.ODE.Transform
 import Mathlib.Analysis.SpecialFunctions.Exp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forward solutions and Lyapunov stability
 
-`TauCeti.forwardSolutions` uses `IsIntegralCurveOn` to describe trajectories of
-`x′ = f x` from a prescribed initial point on nonnegative time.
-Restarting a forward solution at a nonnegative time gives a forward solution
-from the point reached at that time. Every complete integral curve with the prescribed initial
-value belongs to the forward-solution set. When `f` is Lipschitz near each point of one of them,
-in particular when it is continuously differentiable there, two forward solutions from the same
-point agree at all nonnegative times (`TauCeti.eqOn_of_mem_forwardSolutions_of_lipschitzOnWith`,
-`TauCeti.eqOn_of_mem_forwardSolutions_of_contDiffAt`). `TauCeti.IsLyapunovStable` requires
-existence and uniform closeness of forward solutions from sufficiently close initial points.
-`TauCeti.isLyapunovStable_iff` characterizes this predicate, and
-`TauCeti.not_isLyapunovStable_iff` characterizes its failure by nearby initial points
-with no forward solution or a solution reaching a fixed distance at a positive time.
-`TauCeti.IsLyapunovStable.eq_of_mem_forwardSolutions` shows that forward solutions from a
-stable point are constant, and `TauCeti.IsLyapunovStable.eq_zero` shows it is an equilibrium.
-`TauCeti.IsAsymptoticallyStable` and `TauCeti.IsGloballyAsymptoticallyStable` add convergence
-of forward solutions from nearby initial points and from all initial points, respectively.
-`TauCeti.IsGloballyAsymptoticallyStable.isAsymptoticallyStable` derives local asymptotic
-stability from the global condition.
-`TauCeti.IsExponentiallyStable` asks instead for a bound `C e^(-α t) dist x x₀` with `α > 0` on
-the distance of every forward solution from a nearby initial point `x`, and
-`TauCeti.IsExponentiallyStable.isAsymptoticallyStable` shows that it implies asymptotic stability.
+{forward}`TauCeti.forwardSolutions` uses {name}`IsIntegralCurveOn` to describe trajectories of
+$`x' = f x` from a prescribed initial point on nonnegative time. Restarting a forward solution at a
+nonnegative time gives a forward solution from the point reached at that time. Every complete
+integral curve with the prescribed initial value belongs to the forward-solution set. When $`f` is
+Lipschitz near each point of one of them, in particular when it is continuously differentiable
+there, two forward solutions from the same point agree at all nonnegative times
+({forward}`TauCeti.eqOn_of_mem_forwardSolutions_of_lipschitzOnWith`,
+{forward}`TauCeti.eqOn_of_mem_forwardSolutions_of_contDiffAt`). {forward}`TauCeti.IsLyapunovStable`
+requires existence and uniform closeness of forward solutions from sufficiently close initial
+points. {forward}`TauCeti.isLyapunovStable_iff` characterizes this predicate, and
+{forward}`TauCeti.not_isLyapunovStable_iff` characterizes its failure by nearby initial points with
+no forward solution or a solution reaching a fixed distance at a positive time.
+{forward}`TauCeti.IsLyapunovStable.eq_of_mem_forwardSolutions` shows that forward solutions from a
+stable point are constant, and {forward}`TauCeti.IsLyapunovStable.eq_zero` shows it is an
+equilibrium. {forward}`TauCeti.IsAsymptoticallyStable` and
+{forward}`TauCeti.IsGloballyAsymptoticallyStable` add convergence of forward solutions from nearby
+initial points and from all initial points, respectively.
+{forward}`TauCeti.IsGloballyAsymptoticallyStable.isAsymptoticallyStable` derives local asymptotic
+stability from the global condition. {forward}`TauCeti.IsExponentiallyStable` asks instead for a
+bound $`C e^{-\alpha t} \operatorname{dist} x x_0` with $`\alpha > 0` on the distance of every
+forward solution from a nearby initial point $`x`, and
+{forward}`TauCeti.IsExponentiallyStable.isAsymptoticallyStable` shows that it implies asymptotic
+stability.
 -/
 
 public section
@@ -47,22 +52,22 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The curves `γ` starting at `x` that solve `γ' = f ∘ γ` on `Set.Ici 0`.
-No equation is imposed at negative times. -/
+/-- The curves $`\gamma` starting at {lean}`x` that solve $`\gamma' = f \circ \gamma` on
+{lean}`Set.Ici 0`. No equation is imposed at negative times. -/
 def forwardSolutions (f : E → E) (x : E) : Set (ℝ → E) :=
   {γ | γ 0 = x ∧ IsIntegralCurveOn γ (fun _ ↦ f) (Set.Ici 0)}
 
 variable {f : E → E} {x : E} {γ : ℝ → E}
 
-/-- Membership in `forwardSolutions f x` means having initial value `x` and being an
-integral curve of `f` on `Set.Ici 0`. -/
+/-- Membership in {lean}`forwardSolutions f x` means having initial value {lean}`x` and being an
+integral curve of {lean}`f` on {lean}`Set.Ici 0`. -/
 @[simp]
 theorem mem_forwardSolutions_iff :
     γ ∈ forwardSolutions f x ↔ γ 0 = x ∧ IsIntegralCurveOn γ (fun _ ↦ f) (Set.Ici 0) :=
   Iff.rfl
 
-/-- Restarting a forward solution at a nonnegative time `s` gives a forward solution
-starting at `γ s`. -/
+/-- Restarting a forward solution at a nonnegative time {lean}`s` gives a forward solution
+starting at {lean}`γ s`. -/
 theorem comp_add_mem_forwardSolutions (hγ : γ ∈ forwardSolutions f x) {s : ℝ} (hs : 0 ≤ s) :
     (fun t ↦ γ (t + s)) ∈ forwardSolutions f (γ s) := by
   have hcurve : IsIntegralCurveOn γ (fun _ ↦ f) (Set.Ici 0) :=
@@ -73,14 +78,14 @@ theorem comp_add_mem_forwardSolutions (hγ : γ ∈ forwardSolutions f x) {s : �
       using add_nonneg hs (Set.mem_Ici.mp ht)
   exact mem_forwardSolutions_iff.mpr ⟨by simp only [zero_add], (hcurve.comp_add s).mono hsubset⟩
 
-/-- A complete integral curve of the autonomous field `f` with initial value `x` is a
-forward solution from `x`. -/
+/-- A complete integral curve of the autonomous field {lean}`f` with initial value {lean}`x` is a
+forward solution from {lean}`x`. -/
 theorem mem_forwardSolutions_of_isIntegralCurve (hγ : IsIntegralCurve γ (fun _ ↦ f))
     (h₀ : γ 0 = x) : γ ∈ forwardSolutions f x :=
   mem_forwardSolutions_iff.mpr ⟨h₀, hγ.isIntegralCurveOn _⟩
 
-/-- Two forward solutions of `x′ = f x` from the same point agree at every nonnegative time,
-provided `f` is Lipschitz on a neighbourhood of each point the first one passes through then.
+/-- Two forward solutions of $`x' = f x` from the same point agree at every nonnegative time,
+provided {lean}`f` is Lipschitz on a neighbourhood of each point the first one passes through then.
 Their values at negative times are unconstrained. -/
 theorem eqOn_of_mem_forwardSolutions_of_lipschitzOnWith {δ : ℝ → E}
     (hγ : γ ∈ forwardSolutions f x) (hδ : δ ∈ forwardSolutions f x)
@@ -93,9 +98,9 @@ theorem eqOn_of_mem_forwardSolutions_of_lipschitzOnWith {δ : ℝ → E}
   obtain ⟨K, U, hU, hK⟩ := hf t (Set.mem_Ici.mp ht)
   exact ⟨K, Set.univ ×ˢ U, prod_mem_nhds Filter.univ_mem hU, fun _ ↦ hK.mono fun _ hy ↦ hy.2⟩
 
-/-- Two forward solutions of `x′ = f x` from the same point agree at every nonnegative time,
-provided `f` is continuously differentiable at each point the first one passes through then;
-in particular for a `C¹` field. -/
+/-- Two forward solutions of $`x' = f x` from the same point agree at every nonnegative time,
+provided {lean}`f` is continuously differentiable at each point the first one passes through then;
+in particular for a $`C^1` field. -/
 theorem eqOn_of_mem_forwardSolutions_of_contDiffAt {δ : ℝ → E}
     (hγ : γ ∈ forwardSolutions f x) (hδ : δ ∈ forwardSolutions f x)
     (hf : ∀ t ≥ 0, ContDiffAt ℝ 1 f (γ t)) :
@@ -103,10 +108,10 @@ theorem eqOn_of_mem_forwardSolutions_of_contDiffAt {δ : ℝ → E}
   eqOn_of_mem_forwardSolutions_of_lipschitzOnWith hγ hδ fun t ht ↦
     (hf t ht).exists_lipschitzOnWith
 
-/-- A point `x₀` is Lyapunov stable for `f` if, for every `ε > 0`, all sufficiently close
-initial points admit forward solutions and every such solution stays within distance
-`ε` of `x₀` at all nonnegative times. See Teschl, *Ordinary Differential Equations and
-Dynamical Systems*, §6.5. -/
+/-- A point {lean}`x₀` is Lyapunov stable for {lean}`f` if, for every $`\varepsilon > 0`, all
+sufficiently close initial points admit forward solutions and every such solution stays within
+distance $`\varepsilon` of {lean}`x₀` at all nonnegative times. See Teschl, *Ordinary Differential
+Equations and Dynamical Systems*, §6.5. -/
 def IsLyapunovStable (f : E → E) (x₀ : E) : Prop :=
   ∀ ε > 0, ∃ δ > 0, ∀ x, dist x x₀ < δ →
     (forwardSolutions f x).Nonempty ∧
@@ -122,10 +127,10 @@ theorem isLyapunovStable_iff :
   Iff.rfl
 
 -- Keep this out of the simp set so simplification does not expand instability into quantifiers.
-/-- Failure of `IsLyapunovStable f x` means there is a fixed positive radius `ε`
+/-- Failure of {lean}`IsLyapunovStable f x` means there is a fixed positive radius $`\varepsilon`
 such that arbitrarily close initial points admit no forward solution or admit one
-reaching distance at least `ε` from `x` at a positive time. See Sontag,
-*Mathematical Control Theory*, Definition 5.8.6. -/
+reaching distance at least $`\varepsilon` from {lean}`x` at a positive time. See Sontag,
+_Mathematical Control Theory_, Definition 5.8.6. -/
 theorem not_isLyapunovStable_iff :
     ¬ IsLyapunovStable f x ↔ ∃ ε > 0, ∀ δ > 0, ∃ y, dist y x < δ ∧
       (forwardSolutions f y = ∅ ∨
@@ -154,7 +159,7 @@ theorem not_isLyapunovStable_iff :
     · exact Set.not_nonempty_iff_eq_empty.mpr hnone (hclose y hy).1
     · exact not_lt_of_ge hfar ((hclose y hy).2 γ hγ t ht.le)
 
-/-- Every forward solution from a Lyapunov stable point `x` equals `x` at each
+/-- Every forward solution from a Lyapunov stable point {lean}`x` equals {lean}`x` at each
 nonnegative time. -/
 theorem IsLyapunovStable.eq_of_mem_forwardSolutions (h : IsLyapunovStable f x)
     (hγ : γ ∈ forwardSolutions f x) {t : ℝ} (ht : 0 ≤ t) : γ t = x := by
@@ -164,7 +169,7 @@ theorem IsLyapunovStable.eq_of_mem_forwardSolutions (h : IsLyapunovStable f x)
   have hxx : dist x x < δ := by simpa only [dist_self]
   exact ((hclose x hxx).2 γ hγ t ht).le
 
-/-- A Lyapunov stable point `x` of `f` is an equilibrium: `f x = 0`. -/
+/-- A Lyapunov stable point {lean}`x` of {lean}`f` is an equilibrium: {lean}`f x = 0`. -/
 theorem IsLyapunovStable.eq_zero (h : IsLyapunovStable f x) : f x = 0 := by
   obtain ⟨δ, hδ, hnear⟩ := isLyapunovStable_iff.mp h 1 zero_lt_one
   have hex : (forwardSolutions f x).Nonempty := (hnear x (by simpa only [dist_self])).1
@@ -178,17 +183,17 @@ theorem IsLyapunovStable.eq_zero (h : IsLyapunovStable f x) : f x = 0 := by
       (fun _ ht ↦ h.eq_of_mem_forwardSolutions hγ (Set.mem_Ici.mp ht)) hzero
   exact (uniqueDiffWithinAt_Ici 0).eq_deriv _ hderiv hderiv_zero
 
-/-- A point `x₀` is asymptotically stable for `f` if it is Lyapunov stable and, from every
-initial point in some ball of positive radius about `x₀`, a forward solution exists and every
-forward solution tends to `x₀` as time tends to infinity. See Teschl, *Ordinary Differential
-Equations and Dynamical Systems*, §6.5. -/
+/-- A point {lean}`x₀` is asymptotically stable for {lean}`f` if it is Lyapunov stable and, from
+every initial point in some ball of positive radius about {lean}`x₀`, a forward solution exists and
+every forward solution tends to {lean}`x₀` as time tends to infinity. See Teschl, *Ordinary
+Differential Equations and Dynamical Systems*, §6.5. -/
 def IsAsymptoticallyStable (f : E → E) (x₀ : E) : Prop :=
   IsLyapunovStable f x₀ ∧ ∃ δ > 0, ∀ x, dist x x₀ < δ →
     (forwardSolutions f x).Nonempty ∧ ∀ γ ∈ forwardSolutions f x, Tendsto γ atTop (𝓝 x₀)
 
-/-- A point `x₀` is globally asymptotically stable for `f` if it is Lyapunov stable, a forward
-solution exists from every initial point, and every forward solution tends to `x₀` as time
-tends to infinity. See Sontag, *Mathematical Control Theory*, Definition 5.5.2. -/
+/-- A point {lean}`x₀` is globally asymptotically stable for {lean}`f` if it is Lyapunov stable, a
+forward solution exists from every initial point, and every forward solution tends to {lean}`x₀` as
+time tends to infinity. See Sontag, _Mathematical Control Theory_, Definition 5.5.2. -/
 def IsGloballyAsymptoticallyStable (f : E → E) (x₀ : E) : Prop :=
   IsLyapunovStable f x₀ ∧ ∀ x,
     (forwardSolutions f x).Nonempty ∧ ∀ γ ∈ forwardSolutions f x, Tendsto γ atTop (𝓝 x₀)
@@ -214,7 +219,7 @@ theorem IsAsymptoticallyStable.isLyapunovStable (h : IsAsymptoticallyStable f x)
     IsLyapunovStable f x :=
   (isAsymptoticallyStable_iff.mp h).1
 
-/-- Near an asymptotically stable point `x`, forward solutions exist and all tend to `x`
+/-- Near an asymptotically stable point {lean}`x`, forward solutions exist and all tend to {lean}`x`
 as time tends to infinity. -/
 theorem IsAsymptoticallyStable.exists_tendsto (h : IsAsymptoticallyStable f x) :
     ∃ δ > 0, ∀ y, dist y x < δ →
@@ -226,12 +231,13 @@ theorem IsGloballyAsymptoticallyStable.isLyapunovStable
     (h : IsGloballyAsymptoticallyStable f x) : IsLyapunovStable f x :=
   (isGloballyAsymptoticallyStable_iff.mp h).1
 
-/-- If `x` is globally asymptotically stable, a forward solution exists from every point `y`. -/
+/-- If {lean}`x` is globally asymptotically stable, a forward solution exists from every point
+{lean}`y`. -/
 theorem IsGloballyAsymptoticallyStable.nonempty_forwardSolutions
     (h : IsGloballyAsymptoticallyStable f x) (y : E) : (forwardSolutions f y).Nonempty :=
   ((isGloballyAsymptoticallyStable_iff.mp h).2 y).1
 
-/-- Every forward solution tends to the globally asymptotically stable point `x` as time
+/-- Every forward solution tends to the globally asymptotically stable point {lean}`x` as time
 tends to infinity. -/
 theorem IsGloballyAsymptoticallyStable.tendsto (h : IsGloballyAsymptoticallyStable f x)
     {y : E} (hγ : γ ∈ forwardSolutions f y) : Tendsto γ atTop (𝓝 x) :=
@@ -244,10 +250,11 @@ theorem IsGloballyAsymptoticallyStable.isAsymptoticallyStable
     ⟨h.isLyapunovStable, 1, zero_lt_one, fun y _ ↦
       (isGloballyAsymptoticallyStable_iff.mp h).2 y⟩
 
-/-- A point `x₀` is exponentially stable for `f` if there are a radius `δ > 0`, a constant `C`
-and a rate `α > 0` such that from every initial point `x` within `δ` of `x₀` a forward solution
-exists and every forward solution `γ` satisfies `dist (γ t) x₀ ≤ C * exp (-(α * t)) * dist x x₀`
-at all nonnegative times `t`. No sign is imposed on `C`. See Teschl, *Ordinary Differential
+/-- A point {lean}`x₀` is exponentially stable for {lean}`f` if there are a radius $`\delta > 0`, a
+constant $`C` and a rate $`\alpha > 0` such that from every initial point $`x` within $`\delta` of
+{lean}`x₀` a forward solution exists and every forward solution $`\gamma` satisfies
+$`\operatorname{dist}(\gamma(t), x_0) \le C \cdot \exp(-(\alpha \cdot t)) \cdot \operatorname{dist}(x, x_0)`
+at all nonnegative times $`t`. No sign is imposed on $`C`. See Teschl, *Ordinary Differential
 Equations and Dynamical Systems*, §6.5. -/
 def IsExponentiallyStable (f : E → E) (x₀ : E) : Prop :=
   ∃ δ > 0, ∃ C α : ℝ, 0 < α ∧ ∀ x, dist x x₀ < δ →
@@ -255,9 +262,9 @@ def IsExponentiallyStable (f : E → E) (x₀ : E) : Prop :=
       ∀ γ ∈ forwardSolutions f x, ∀ t ≥ 0, dist (γ t) x₀ ≤ C * Real.exp (-(α * t)) * dist x x₀
 
 -- Keep this out of the simp set so simplification does not expand stability into quantifiers.
-/-- Exponential stability means that, from every initial point `y` in some ball about `x`,
+/-- Exponential stability means that, from every initial point $`y` in some ball about {lean}`x`,
 forward solutions exist and all of them satisfy one exponential bound
-`C * exp (-(α * t)) * dist y x` with `α > 0`. -/
+$`C \cdot \exp(-(\alpha \cdot t)) \cdot \operatorname{dist}(y, x)` with $`\alpha > 0`. -/
 theorem isExponentiallyStable_iff :
     IsExponentiallyStable f x ↔ ∃ δ > 0, ∃ C α : ℝ, 0 < α ∧ ∀ y, dist y x < δ →
       (forwardSolutions f y).Nonempty ∧

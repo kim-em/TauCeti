@@ -13,39 +13,44 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationTh
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral Grönwall inequality with an integrable kernel
 
-Let `β` be integrable and almost everywhere nonnegative on `[a, b]`, and let `u` satisfy
-`u s ≤ α + ∫ₐˢ β u` at almost every `s ∈ [a, b]`, with `β u` integrable there. Then
-`u t ≤ α exp (∫ₐᵗ β)` at every `t ∈ [a, b]` where the inequality itself holds
-(`TauCeti.le_mul_exp_integral_of_le_add_integral_mul`); in particular at every `t ∈ [a, b]` if it
-holds everywhere there. If moreover `0 ≤ α` and `∫ₐᵇ β ≤ B`, then `u t ≤ α exp B`
-(`TauCeti.le_mul_exp_of_le_add_integral_mul`). The backward form, with `∫ₜᵇ` in place of `∫ₐᵗ`, is
-`TauCeti.le_mul_exp_integral_of_le_add_integral_mul_rev`, and
-`TauCeti.le_mul_exp_abs_integral_of_le_add_abs_integral_mul` combines the two on either side of a
-base point. The kernel need not be bounded, nor `u` continuous.
+Let $`\beta` be integrable and almost everywhere nonnegative on $`[a, b]`, and let $`u` satisfy
+$`u(s) \le \alpha + \int_a^s \beta u` at almost every $`s \in [a, b]`, with $`\beta u` integrable
+there. Then $`u(t) \le \alpha \exp\left(\int_a^t \beta\right)` at every $`t \in [a, b]` where the
+inequality itself holds ({forward}`TauCeti.le_mul_exp_integral_of_le_add_integral_mul`); in
+particular at every $`t \in [a, b]` if it holds everywhere there. If moreover $`0 \le \alpha` and
+$`\int_a^b \beta \le B`, then $`u t \le \alpha \exp B`
+({forward}`TauCeti.le_mul_exp_of_le_add_integral_mul`). The backward form, with $`\int_t^b` in place
+of $`\int_a^t`, is {forward}`TauCeti.le_mul_exp_integral_of_le_add_integral_mul_rev`, and
+{forward}`TauCeti.le_mul_exp_abs_integral_of_le_add_abs_integral_mul` combines the two on either
+side of a base point. The kernel need not be bounded, nor $`u` continuous.
 
 Energy estimates for evolution equations produce such a recurrence with a constant kernel
-`K ≥ 0`. For an integrable `φ` with `φ s ≤ c + K ∫ₐˢ φ` at almost every `s ∈ [a, b]`, the bound
-takes the closed form `φ t ≤ c exp (K (t - a))` (`TauCeti.le_mul_exp_of_le_add_mul_integral`).
-This corollary asks `φ` itself to be integrable. The forward form needs only `K φ` integrable,
-which is weaker when `K = 0`.
+$`K \ge 0`. For an integrable $`\varphi` with $`\varphi(s) \le c + K \int_a^s \varphi` at almost
+every $`s \in [a, b]`, the bound takes the closed form $`\varphi t \le c \exp (K (t - a))`
+({forward}`TauCeti.le_mul_exp_of_le_add_mul_integral`). This corollary asks $`\varphi` itself to be
+integrable. The forward form needs only $`K \varphi` integrable, which is weaker when $`K = 0`.
 
-In an energy estimate `y t + D t ≤ c + ∫ₐᵗ β y` with a nonnegative continuous dissipation term
-`D`, the dissipation can be kept on the left: `y t + D t ≤ c exp (∫ₐᵗ β)` at almost every `t`
-(`TauCeti.ae_add_le_mul_exp`).
+In an energy estimate $`y(t) + D(t) \le c + \int_a^t \beta y` with a nonnegative continuous
+dissipation term $`D`, the dissipation can be kept on the left:
+$`y(t) + D(t) \le c \exp\left(\int_a^t \beta\right)` at almost every $`t`
+({forward}`TauCeti.ae_add_le_mul_exp`).
 
-The sign of the kernel matters: `u ≡ 1/2`, `β ≡ -1` and `α = 1` satisfy the hypothesis on
-`[0, 1]`, yet `1/2 > e^{-1}`.
+The sign of the kernel matters: $`u \equiv 1/2`, $`\beta \equiv -1` and $`\alpha = 1` satisfy the
+hypothesis on $`[0, 1]`, yet $`1/2 > e^{-1}`.
 
 This is the estimate behind uniqueness and the bounds for linear Carathéodory systems.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Appendix B.2.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Appendix B.2.
 -/
 
 public section
@@ -54,11 +59,12 @@ open Set MeasureTheory Real
 
 namespace TauCeti
 
-/-- **Grönwall's inequality with an integrable kernel.** Let `β` be integrable and almost
-everywhere nonnegative on `[a, b]`, and let `u` be such that `β u` is integrable on `[a, b]`. If
-`u s ≤ α + ∫ₐˢ β u` for almost every `s ∈ [a, b]`, then `u t ≤ α exp (∫ₐᵗ β)` at every
-`t ∈ [a, b]` where `u t ≤ α + ∫ₐᵗ β u` holds; in particular at every `t ∈ [a, b]` if the hypothesis
-holds everywhere there. -/
+/-- *Grönwall's inequality with an integrable kernel.* Let {lean}`β` be integrable and almost
+everywhere nonnegative on $`[a, b]`, and let {lean}`u` be such that $`\beta u` is integrable on
+$`[a, b]`. If $`u(s) \le \alpha + \int_a^s \beta u` for almost every $`s \in [a, b]`, then
+$`u(t) \le \alpha \exp\left(\int_a^t \beta\right)` at every $`t \in [a, b]` where
+$`u(t) \le \alpha + \int_a^t \beta u` holds; in particular at every $`t \in [a, b]` if the
+hypothesis holds everywhere there. -/
 theorem le_mul_exp_integral_of_le_add_integral_mul {u β : ℝ → ℝ} {a b α t : ℝ}
     (hβ : IntegrableOn β (Icc a b)) (hβ₀ : ∀ᵐ s ∂volume.restrict (Icc a b), 0 ≤ β s)
     (hβu : IntegrableOn (fun s ↦ β s * u s) (Icc a b))
@@ -107,9 +113,9 @@ theorem le_mul_exp_integral_of_le_add_integral_mul {u β : ℝ → ℝ} {a b α 
   rw [exp_neg, ← div_eq_mul_inv, div_le_iff₀ (exp_pos _)] at hle
   linarith
 
-/-- **Grönwall's inequality with a bound on the kernel's integral.** Under the hypotheses of
-`le_mul_exp_integral_of_le_add_integral_mul`, if moreover `0 ≤ α` and `∫ₐᵇ β ≤ B`, then
-`u t ≤ α exp B`: the bound no longer depends on `t`. -/
+/-- *Grönwall's inequality with a bound on the kernel's integral.* Under the hypotheses of
+{name}`le_mul_exp_integral_of_le_add_integral_mul`, if moreover $`0 \le \alpha` and
+$`\int_a^b \beta \le B`, then $`u t \le \alpha \exp B`: the bound no longer depends on {lean}`t`. -/
 theorem le_mul_exp_of_le_add_integral_mul {u β : ℝ → ℝ} {a b α B t : ℝ}
     (hβ : IntegrableOn β (Icc a b)) (hβ₀ : ∀ᵐ s ∂volume.restrict (Icc a b), 0 ≤ β s)
     (hβu : IntegrableOn (fun s ↦ β s * u s) (Icc a b))
@@ -124,10 +130,11 @@ theorem le_mul_exp_of_le_add_integral_mul {u β : ℝ → ℝ} {a b α B t : ℝ
     (ae_restrict_of_ae_restrict_of_subset Ioc_subset_Icc_self hβ₀)
     ((intervalIntegrable_iff_integrableOn_Icc_of_le (ht.1.trans ht.2)).2 hβ)).trans hβB
 
-/-- **Grönwall's inequality with an integrable kernel, backward form.** Let `β` be integrable and
-almost everywhere nonnegative on `[a, b]`, and let `u` be such that `β u` is integrable on
-`[a, b]`. If `u s ≤ α + ∫ₛᵇ β u` for almost every `s ∈ [a, b]`, then `u t ≤ α exp (∫ₜᵇ β)` at
-every `t ∈ [a, b]` where `u t ≤ α + ∫ₜᵇ β u` holds; in particular at every `t ∈ [a, b]` if the
+/-- *Grönwall's inequality with an integrable kernel, backward form.* Let {lean}`β` be integrable
+and almost everywhere nonnegative on $`[a, b]`, and let {lean}`u` be such that $`\beta u` is
+integrable on $`[a, b]`. If $`u(s) \le \alpha + \int_s^b \beta u` for almost every $`s \in [a, b]`,
+then $`u(t) \le \alpha \exp\left(\int_t^b \beta\right)` at every $`t \in [a, b]` where
+$`u(t) \le \alpha + \int_t^b \beta u` holds; in particular at every $`t \in [a, b]` if the
 hypothesis holds everywhere there. -/
 theorem le_mul_exp_integral_of_le_add_integral_mul_rev {u β : ℝ → ℝ} {a b α t : ℝ}
     (hβ : IntegrableOn β (Icc a b)) (hβ₀ : ∀ᵐ s ∂volume.restrict (Icc a b), 0 ≤ β s)
@@ -153,10 +160,11 @@ theorem le_mul_exp_integral_of_le_add_integral_mul_rev {u β : ℝ → ℝ} {a b
     (by simpa [intervalIntegral.integral_comp_neg (fun s ↦ β s * u s)] using hut)
   simpa [intervalIntegral.integral_comp_neg β] using key
 
-/-- **Grönwall's inequality with a constant kernel.** Let `φ` be integrable on `[a, b]` and
-`0 ≤ K`, with `φ s ≤ c + K ∫ₐˢ φ` for almost every `s ∈ [a, b]`. Then `φ t ≤ c exp (K (t - a))`
-at every `t ∈ [a, b]` where `φ t ≤ c + K ∫ₐᵗ φ` holds; in particular at every `t ∈ [a, b]` if the
-hypothesis holds everywhere there, and at almost every `t ∈ [a, b]` in general. -/
+/-- *Grönwall's inequality with a constant kernel.* Let {lean}`φ` be integrable on $`[a, b]` and
+$`0 \le K`, with $`\varphi(s) \le c + K \int_a^s \varphi` for almost every $`s \in [a, b]`. Then
+$`\varphi t \le c \exp (K (t - a))` at every $`t \in [a, b]` where
+$`\varphi(t) \le c + K \int_a^t \varphi` holds; in particular at every $`t \in [a, b]` if the
+hypothesis holds everywhere there, and at almost every $`t \in [a, b]` in general. -/
 theorem le_mul_exp_of_le_add_mul_integral {φ : ℝ → ℝ} {a b c K t : ℝ}
     (hφ : IntegrableOn φ (Icc a b)) (hK : 0 ≤ K)
     (h : ∀ᵐ s ∂volume.restrict (Icc a b), φ s ≤ c + K * ∫ r in a..s, φ r)
@@ -170,11 +178,12 @@ theorem le_mul_exp_of_le_add_mul_integral {φ : ℝ → ℝ} {a b c K t : ℝ}
     (by rwa [intervalIntegral.integral_const_mul])
   rwa [intervalIntegral.integral_const, smul_eq_mul, mul_comm (t - a)] at hgr
 
-/-- **Grönwall's inequality on either side of the base point.** Let `β` be integrable and almost
-everywhere nonnegative between `t₀` and `t`, and let `u` be nonnegative there with `β u`
-integrable. If `u s ≤ α + |∫ r in t₀..s, β r * u r|` for every `s` between `t₀` and `t`, then
-`u t ≤ α exp |∫ r in t₀..t, β r|`. This combines `le_mul_exp_integral_of_le_add_integral_mul` and
-its backward form `le_mul_exp_integral_of_le_add_integral_mul_rev`. -/
+/-- *Grönwall's inequality on either side of the base point.* Let {lean}`β` be integrable and almost
+everywhere nonnegative between {lean}`t₀` and {lean}`t`, and let {lean}`u` be nonnegative there with
+$`\beta u` integrable. If $`u(s) \le \alpha + \left|\int_{t_0}^{s} \beta(r) u(r) \, dr\right|` for
+every $`s` between {lean}`t₀` and {lean}`t`, then {lean}`u t ≤ α * exp |∫ r in t₀..t, β r|`. This
+combines {name}`le_mul_exp_integral_of_le_add_integral_mul` and its backward form
+{name}`le_mul_exp_integral_of_le_add_integral_mul_rev`. -/
 theorem le_mul_exp_abs_integral_of_le_add_abs_integral_mul {u β : ℝ → ℝ} {t₀ t α : ℝ}
     (hβ : IntegrableOn β (uIcc t₀ t)) (hβ₀ : ∀ᵐ s ∂volume.restrict (uIcc t₀ t), 0 ≤ β s)
     (hβu : IntegrableOn (fun s ↦ β s * u s) (uIcc t₀ t)) (hu₀ : ∀ s ∈ uIcc t₀ t, 0 ≤ u s)
@@ -206,11 +215,12 @@ theorem le_mul_exp_abs_integral_of_le_add_abs_integral_mul {u β : ℝ → ℝ} 
     exact le_mul_exp_integral_of_le_add_integral_mul_rev hβ hβ₀ hβu
       (ae_restrict_of_forall_mem measurableSet_Icc h') ⟨le_rfl, hle⟩ (h' t ⟨le_rfl, hle⟩)
 
-/-- **Grönwall's inequality with a nonnegative correction.** Let `β` be integrable and almost
-everywhere nonnegative on `[a, b]` with `β y` integrable on `(a, b)`, and let `D` be continuous and
-nonnegative on `[a, b]`. If `y t + D t ≤ c + ∫ₐᵗ β y` for almost every `t ∈ (a, b)`, then
-`y t + D t ≤ c exp (∫ₐᵗ β)` for almost every `t ∈ (a, b)`. The correction `D`, for instance
-a dissipation term in an energy estimate, need not appear under the integral. -/
+/-- *Grönwall's inequality with a nonnegative correction.* Let {lean}`β` be integrable and almost
+everywhere nonnegative on $`[a, b]` with $`\beta y` integrable on $`(a, b)`, and let {lean}`D` be
+continuous and nonnegative on $`[a, b]`. If $`y(t) + D(t) \le c + \int_a^t \beta y` for almost every
+$`t \in (a, b)`, then $`y(t) + D(t) \le c \exp\left(\int_a^t \beta\right)` for almost every
+$`t \in (a, b)`. The correction {lean}`D`, for instance a dissipation term in an energy estimate,
+need not appear under the integral. -/
 theorem ae_add_le_mul_exp {a b c : ℝ} {y D β : ℝ → ℝ} (hab : a < b)
     (hβ₀ : ∀ᵐ s ∂volume.restrict (Icc a b), 0 ≤ β s) (hβ : IntegrableOn β (Icc a b))
     (hβy : IntegrableOn (fun s ↦ β s * y s) (Ioo a b)) (hDc : ContinuousOn D (Icc a b))

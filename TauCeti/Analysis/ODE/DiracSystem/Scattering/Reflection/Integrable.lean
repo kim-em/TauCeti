@@ -9,19 +9,22 @@ public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Reflection.Limit
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.ODE.DiracSystem.Scattering.UniformLimit
 import TauCeti.Analysis.Normed.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform Dirac reflection limits for integrable potentials
 
 For a potential integrable on the positive half-line, the integral formula
-`diracScatteringRhoLimit q` is the limit of the finite reflection ratios on the closed upper
-half-plane, including the real axis. The convergence is uniform there, the limit is continuous,
-and it vanishes at closed-half-plane infinity. Uniform convergence retains the explicit tail
-bound for the scattering coefficients.
+{forward_lean (ns := TauCeti)}`diracScatteringRhoLimit q` is the limit of the finite reflection
+ratios on the closed upper half-plane, including the real axis. The convergence is uniform there,
+the limit is continuous, and it vanishes at closed-half-plane infinity. Uniform convergence retains
+the explicit tail bound for the scattering coefficients.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -61,7 +64,7 @@ private theorem integrableOn_mul_cexp_div_diracScatteringA_sq_of_integrable
     exact mul_nonpos_of_nonpos_of_nonneg (by linarith) (le_of_lt hs)
 
 /-- For a potential integrable on the positive half-line, the finite reflection ratios converge
-to the integral formula `diracScatteringRhoLimit q z` at every point of the closed upper
+to the integral formula {lean}`diracScatteringRhoLimit q z` at every point of the closed upper
 half-plane. -/
 theorem tendsto_diracScatteringRho_of_integrable (hq : IntegrableOn q (Ici 0)) (hz : 0 ≤ z.im) :
     Tendsto (fun t ↦ diracScatteringRho q t z) atTop (𝓝 (diracScatteringRhoLimit q z)) := by
@@ -127,7 +130,7 @@ private theorem exists_tendstoUniformlyOn_diracScatteringRho_of_integrable
       ← norm_sub_rev (diracScatteringB q t z), add_comm] using herror t z ht hz
 
 /-- The finite reflection ratios for a potential integrable on the positive half-line converge
-uniformly to `diracScatteringRhoLimit q` on the closed upper half-plane. -/
+uniformly to {lean}`diracScatteringRhoLimit q` on the closed upper half-plane. -/
 theorem tendstoUniformlyOn_diracScatteringRho_of_integrable (hq : IntegrableOn q (Ici 0)) :
     TendstoUniformlyOn (fun t z ↦ diracScatteringRho q t z) (diracScatteringRhoLimit q) atTop
       {z | 0 ≤ z.im} := by

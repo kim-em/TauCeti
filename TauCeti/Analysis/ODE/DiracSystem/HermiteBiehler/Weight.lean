@@ -11,19 +11,22 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.ContDiff.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evolution of the real Dirac spectral weights
 
-For each Dirac Hermite–Biehler function `E(t, ·)`, the inverse squared modulus
-`|E(t, x)|⁻²` at a real spectral parameter `x` is the weight on the real line that defines
-the norm of the de Branges space of `E(t, ·)`. We show that its change between two
-nonnegative times `s` and `t` is `-2 ∫_s^t Re(q(r) / E(r, x)²) dr`, which gives the variation
-of this weight in `t`.
+For each Dirac Hermite–Biehler function $`E(t, \cdot)`, the inverse squared modulus
+$`|E(t, x)|^{-2}` at a real spectral parameter $`x` is the weight on the real line that defines the
+norm of the de Branges space of $`E(t, \cdot)`. We show that its change between two nonnegative
+times $`s` and $`t` is $`-2 \int_s^t \operatorname{Re}(q(r) / E(r, x)^2) dr`, which gives the
+variation of this weight in $`t`.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
 -/
 
@@ -55,9 +58,9 @@ private theorem hasDerivAt_inv_norm_sq_of_dirac {E : ℝ → ℂ} {r x : ℝ} {q
   rw [key]
   field_simp
 
-/-- For the (Neumann) Hermite–Biehler function `E = diracHermiteBiehler q` and a real spectral
-parameter `x`, the change in `|E(·, x)|⁻²` between times `s` and `t` is the oriented integral
-of its time derivative `-2 Re(q / E²)`. -/
+/-- For the (Neumann) Hermite–Biehler function {forward_lean}`E = diracHermiteBiehler q` and a real
+spectral parameter {lean}`x`, the change in $`|E(\cdot, x)|^{-2}` between times {lean}`s` and
+{lean}`t` is the oriented integral of its time derivative $`-2 \operatorname{Re}(q / E^2)`. -/
 theorem inv_norm_sq_diracHermiteBiehler_sub_eq_integral
     {q : ℝ → ℂ} {s t : ℝ} (hq : LocallyIntegrableOn q (Ici 0)) (hs : 0 ≤ s) (ht : 0 ≤ t)
     (x : ℝ) :
@@ -90,9 +93,10 @@ theorem inv_norm_sq_diracHermiteBiehler_sub_eq_integral
       (hq.integrableOn_compact_subset Icc_subset_Ici_self isCompact_Icc) hr'.1.le (by simp))
     (hr hr')
 
-/-- For the Dirichlet Hermite–Biehler function `E~ = diracHermiteBiehlerDirichlet q` and a real
-spectral parameter `x`, the change in `|E~(·, x)|⁻²` between times `s` and `t` is the oriented
-integral of `-2 Re(q / E~²)`, the same law as for `diracHermiteBiehler`. -/
+/-- For the Dirichlet Hermite–Biehler function $`\tilde{E}` = {lean}`diracHermiteBiehlerDirichlet q`
+and a real spectral parameter {lean}`x`, the change in $`|\tilde{E}(\cdot, x)|^{-2}` between times
+{lean}`s` and {lean}`t` is the oriented integral of $`-2 \operatorname{Re}(q / \tilde{E}^2)`, the
+same law as for {name}`diracHermiteBiehler`. -/
 theorem inv_norm_sq_diracHermiteBiehlerDirichlet_sub_eq_integral
     {q : ℝ → ℂ} {s t : ℝ} (hq : LocallyIntegrableOn q (Ici 0)) (hs : 0 ≤ s) (ht : 0 ≤ t)
     (x : ℝ) :

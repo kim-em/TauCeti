@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Reflection.Limit
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.TransmissionLimit
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Subinterval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite-time scattering data of a potential supported on a subinterval
 
-If the potential vanishes almost everywhere after time `T ≥ 0`, then in the closed upper
-half-plane the infinite-time reflection ratio `ρ_q(z)` is the finite-time ratio
-`b(T, z) / a(T, z)` (`TauCeti.diracScatteringRhoLimit_eq_diracScatteringRho_of_ae_eq_zero`), and
-the transmission coefficient is `a(T, z)`
-(`TauCeti.diracScatteringALimit_eq_diracScatteringA_of_ae_eq_zero`).
+If the potential vanishes almost everywhere after time $`T \ge 0`, then in the closed upper
+half-plane the infinite-time reflection ratio $`\rho_q(z)` is the finite-time ratio
+$`b(T, z) / a(T, z)` ({name}`TauCeti.diracScatteringRhoLimit_eq_diracScatteringRho_of_ae_eq_zero`),
+and the transmission coefficient is $`a(T, z)`
+({name}`TauCeti.diracScatteringALimit_eq_diracScatteringA_of_ae_eq_zero`).
 
-For the cut-off potential `q 1_{(s, t)}`, `0 ≤ s ≤ t`, this file deduces the scattering data of
-the subinterval: the transmission coefficient is `a_{s→t}` and the non-linear Fourier transform is
-`ρ_{q 1_{(s, t)}}(z) = e^{2isz} b_{s→t}(z) / a_{s→t}(z)`, where `a_{s→t}`, `b_{s→t}` are the
-scattering functions of the translated potential `q(s + ·)` at time `t - s`
-(`TauCeti.diracScatteringALimit_indicator_Ioo`, `TauCeti.diracScatteringRhoLimit_indicator_Ioo`).
+For the cut-off potential $`q 1_{(s, t)}`, $`0 \le s \le t`, this file deduces the scattering data
+of the subinterval: the transmission coefficient is $`a_{s\to t}` and the non-linear Fourier
+transform is $`\rho_{q 1_{(s, t)}}(z) = e^{2isz} b_{s\to t}(z) / a_{s\to t}(z)`, where
+$`a_{s\to t}`, $`b_{s\to t}` are the scattering functions of the translated potential
+$`q(s + \cdot)` at time $`t - s` ({forward}`TauCeti.diracScatteringALimit_indicator_Ioo`,
+{forward}`TauCeti.diracScatteringRhoLimit_indicator_Ioo`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*,
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_,
   Ann. of Math. 199 (2024), 741–793, Section 9.
 -/
 
@@ -38,15 +42,15 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {s t : ℝ} {z : ℂ}
 
-/-- The cut-off potential `q 1_{(s, t)}` vanishes after time `t`. -/
+/-- The cut-off potential $`q 1_{(s, t)}` vanishes after time {lean}`t`. -/
 private theorem indicator_Ioo_ae_eq_zero :
     ∀ᵐ u ∂volume.restrict (Ioi t), (Ioo s t).indicator q u = 0 := by
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with u hu
   exact indicator_of_notMem (fun h : u ∈ Ioo s t ↦ (lt_asymm h.2 hu).elim) q
 
-/-- The infinite-time transmission coefficient of `q 1_{(s, t)}`, `0 ≤ s ≤ t`, is the
-transmission coefficient `a_{s→t}` of the translated potential `q(s + ·)` at time `t - s`, in the
-closed upper half-plane. -/
+/-- The infinite-time transmission coefficient of $`q 1_{(s, t)}`, $`0 \le s \le t`, is the
+transmission coefficient $`a_{s\to t}` of the translated potential $`q(s + \cdot)` at time $`t - s`,
+in the closed upper half-plane. -/
 theorem diracScatteringALimit_indicator_Ioo (hq : IntegrableOn q (Icc s t)) (hs : 0 ≤ s)
     (hst : s ≤ t) (hz : 0 ≤ z.im) :
     diracScatteringALimit ((Ioo s t).indicator q) z =
@@ -56,9 +60,10 @@ theorem diracScatteringALimit_indicator_Ioo (hq : IntegrableOn q (Icc s t)) (hs 
     (hs.trans hst) hz indicator_Ioo_ae_eq_zero]
   exact (diracScatteringA_and_B_indicator_Ioo hq hs hst z).1
 
-/-- **The non-linear Fourier transform of a cut-off potential.** For `0 ≤ s ≤ t` and `Im z ≥ 0`,
-`ρ_{q 1_{(s, t)}}(z) = e^{2isz} b_{s→t}(z) / a_{s→t}(z)`, where `a_{s→t}`, `b_{s→t}` are the
-scattering functions of the translated potential `q(s + ·)` at time `t - s`. -/
+/-- *The non-linear Fourier transform of a cut-off potential.* For $`0 \le s \le t` and
+$`\operatorname{Im} z \ge 0`, $`\rho_{q 1_{(s, t)}}(z) = e^{2isz} b_{s\to t}(z) / a_{s\to t}(z)`,
+where $`a_{s\to t}`, $`b_{s\to t}` are the scattering functions of the translated potential
+$`q(s + \cdot)` at time $`t - s`. -/
 theorem diracScatteringRhoLimit_indicator_Ioo (hq : IntegrableOn q (Icc s t)) (hs : 0 ≤ s)
     (hst : s ≤ t) (hz : 0 ≤ z.im) :
     diracScatteringRhoLimit ((Ioo s t).indicator q) z =

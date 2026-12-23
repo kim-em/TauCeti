@@ -7,25 +7,27 @@ module
 
 public import Mathlib.Analysis.Normed.Unbundled.IsPowMulFaithful
 
+set_option doc.verso true
+
 /-!
 # Bounded ring homomorphisms
 
-Mathlib defines a ring homomorphism `f : α →+* β` between seminormed rings to be bounded,
-`RingHom.IsBounded f`, when `‖f x‖ ≤ C * ‖x‖` for some constant `C > 0`. This file shows that the
-identity is bounded and that bounded homomorphisms compose, so that seminormed rings with bounded
-homomorphisms form a category.
+Mathlib defines a ring homomorphism $`f` from $`\alpha` to $`\beta` between seminormed rings to be
+bounded, {name}`RingHom.IsBounded` of $`f`, when $`\|f(x)\| \le C \cdot \|x\|` for some constant
+$`C > 0`. This file shows that the identity is bounded and that bounded homomorphisms compose, so
+that seminormed rings with bounded homomorphisms form a category.
 
-It also records the effect of the power trick on multiplicative seminorms: a multiplicative
-seminorm `p` on `β` satisfies `p (f a) ≤ C * ‖a‖` for some `C > 0` exactly when it satisfies
-`p (f a) ≤ ‖a‖`. Taking `f` to be the identity, the bounded multiplicative seminorms of a
+It also records the effect of the power trick on multiplicative seminorms: a multiplicative seminorm
+$`p` on $`\beta` satisfies $`p(f(a)) \le C \cdot \|a\|` for some $`C > 0` exactly when it satisfies
+$`p (f a) \le \|a\|`. Taking $`f` to be the identity, the bounded multiplicative seminorms of a
 seminormed ring are exactly those dominated by its norm; this is what makes the points of the
 Berkovich spectrum contravariantly functorial along bounded homomorphisms.
 
 ## References
 
-* V. G. Berkovich, *Spectral theory and analytic geometry over non-Archimedean fields*,
+* V. G. Berkovich, _Spectral theory and analytic geometry over non-Archimedean fields_,
   Mathematical Surveys and Monographs 33, AMS, 1990, §1.2.
-* M. Temkin, *Introduction to Berkovich analytic spaces*, Definition 2.2.2.1(i).
+* M. Temkin, _Introduction to Berkovich analytic spaces_, Definition 2.2.2.1(i).
 -/
 
 public section
@@ -54,8 +56,9 @@ theorem IsBounded.comp {g : β →+* γ} {f : α →+* β} (hg : g.IsBounded) (h
 
 end IsBounded
 
-/-- By the power trick, a multiplicative seminorm `p` on `β` is bounded along `f : α →+* β` by a
-constant multiple of the norm of `α` exactly when it is bounded by the norm itself. -/
+/-- By the power trick, a multiplicative seminorm {lean}`p` on {lean}`β` is bounded along
+{lean}`f : α →+* β` by a constant multiple of the norm of {lean}`α` exactly when it is bounded by
+the norm itself. -/
 theorem isBoundedWrt_norm_iff {F : Type*} [SeminormedRing α] [Ring β] [FunLike F β ℝ]
     [MulRingSeminormClass F β ℝ] (p : F) (f : α →+* β) :
     f.IsBoundedWrt norm p ↔ ∀ a, p (f a) ≤ ‖a‖ := by

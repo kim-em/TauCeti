@@ -14,45 +14,51 @@ import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.ODE.ScalarLinear
 import TauCeti.Analysis.SpecialFunctions.Log.SubMulLog
 import TauCeti.Topology.Order.Monotone.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kermack–McKendrick SIR model
 
-In the SIR model of an epidemic, `S` and `I` are the numbers of susceptible and infective
-individuals; an encounter of a susceptible with an infective transmits the disease at rate `β`,
-and infectives are removed at rate `γ`:
+In the SIR model of an epidemic, $`S` and $`I` are the numbers of susceptible and infective
+individuals; an encounter of a susceptible with an infective transmits the disease at rate $`\beta`,
+and infectives are removed at rate $`\gamma`:
 
-  `S' = -β S I`,  `I' = β S I - γ I`.
+  $`S' = -\beta S I`,  $`I' = \beta S I - \gamma I`.
 
-This file states the model as the vector field `TauCeti.sirField β γ` on `ℝ × ℝ`, whose solutions
-on `[0, ∞)` (in the sense of Mathlib's `IsIntegralCurveOn`, with a one-sided derivative at `0`)
-enter every statement as a hypothesis, and proves the final size relation: along a solution with
-`β, γ > 0`, `S(0) > 0` and `I(0) > 0`, the epidemic dies out, `I(t) → 0`, and the number of
-susceptibles that escape it is the unique `s ∈ (0, γ / β)` with
-`s - (γ / β) log s = S(0) + I(0) - (γ / β) log S(0)`.
+This file states the model as the vector field {forward_lean}`TauCeti.sirField β γ` on
+$`\mathbb{R} \times \mathbb{R}`, whose solutions on $`[0, \infty)` (in the sense of Mathlib's
+{name}`IsIntegralCurveOn`, with a one-sided derivative at $`0`) enter every statement as a
+hypothesis, and proves the final size relation: along a solution with $`\beta, \gamma > 0`,
+$`S(0) > 0` and $`I(0) > 0`, the epidemic dies out, $`I(t) \to 0`, and the number of susceptibles
+that escape it is the unique $`s \in (0, \gamma / \beta)` with
+$`s - (\gamma / \beta) \log s = S(0) + I(0) - (\gamma / \beta) \log S(0)`.
 
 ## Main definitions
 
-* `TauCeti.sirField β γ`: the field `(S, I) ↦ (-β S I, β S I - γ I)`.
+* {forward_lean}`TauCeti.sirField β γ`: the field
+  $`(S, I) \mapsto (-\beta S I, \beta S I - \gamma I)`.
 
 ## Main results
 
-* `TauCeti.sir_fst_eq_exp`, `TauCeti.sir_snd_eq_exp`: the explicit forms
-  `S t = exp (-β ∫₀ᵗ I) S 0` and `I t = exp (∫₀ᵗ (β S - γ)) I 0`; consequently each of `S` and
-  `I` stays positive (resp. nonnegative) if it starts positive (resp. nonnegative)
-  (`TauCeti.sir_fst_pos`, `TauCeti.sir_snd_pos`, `TauCeti.sir_fst_nonneg`,
-  `TauCeti.sir_snd_nonneg`).
-* `TauCeti.sir_conserved`: `I + S - (γ / β) log S` is constant along a solution with `β ≠ 0` and
-  `S(0) > 0`.
-* `TauCeti.sir_fst_strictAntiOn`, `TauCeti.sir_add_antitoneOn`: `S` is strictly decreasing and
-  `S + I` is nonincreasing.
-* `TauCeti.sir_finalSize`: the final size relation.
+* {forward}`TauCeti.sir_fst_eq_exp`, {forward}`TauCeti.sir_snd_eq_exp`: the explicit forms
+  $`S(t) = \exp\left(-\beta \int_0^t I\right) S(0)` and
+  $`I(t) = \exp\left(\int_0^t (\beta S - \gamma)\right) I(0)`; consequently each of $`S` and $`I`
+  stays positive (resp. nonnegative) if it starts positive (resp. nonnegative)
+  ({forward}`TauCeti.sir_fst_pos`, {forward}`TauCeti.sir_snd_pos`,
+  {forward}`TauCeti.sir_fst_nonneg`, {forward}`TauCeti.sir_snd_nonneg`).
+* {forward}`TauCeti.sir_conserved`: $`I + S - (\gamma / \beta) \log S` is constant along a solution
+  with $`\beta \ne 0` and $`S(0) > 0`.
+* {forward}`TauCeti.sir_fst_strictAntiOn`, {forward}`TauCeti.sir_add_antitoneOn`: $`S` is strictly
+  decreasing and $`S + I` is nonincreasing.
+* {forward}`TauCeti.sir_finalSize`: the final size relation.
 
 ## References
 
-* W. O. Kermack and A. G. McKendrick, *A contribution to the mathematical theory of epidemics*,
+* W. O. Kermack and A. G. McKendrick, _A contribution to the mathematical theory of epidemics_,
   Proc. R. Soc. Lond. A 115 (1927), 700–721.
-* H. Weiss, *The SIR model and the foundations of public health*, MATerials MATemàtics 2013,
+* H. Weiss, _The SIR model and the foundations of public health_, MATerials MATemàtics 2013,
   no. 3, Sections 2.2.1 and 2.2.2, Proposition 2.2 and equations (5) and (7).
 -/
 
@@ -62,8 +68,9 @@ open Filter Set Topology
 
 namespace TauCeti
 
-/-- The Kermack–McKendrick vector field for susceptibles `S = z.1` and infectives `I = z.2`:
-`(S, I) ↦ (-β S I, β S I - γ I)`, with transmission rate `β` and removal rate `γ`. -/
+/-- The Kermack–McKendrick vector field for susceptibles $`S` = {lean}`z.1` and infectives $`I` =
+{lean}`z.2`: $`(S, I) \mapsto (-\beta S I, \beta S I - \gamma I)`, with transmission rate {lean}`β`
+and removal rate {lean}`γ`. -/
 def sirField (β γ : ℝ) (z : ℝ × ℝ) : ℝ × ℝ :=
   (-(β * z.1 * z.2), β * z.1 * z.2 - γ * z.2)
 
@@ -75,19 +82,20 @@ theorem sirField_snd (β γ : ℝ) (z : ℝ × ℝ) : (sirField β γ z).2 = β 
 
 variable {β γ : ℝ} {z : ℝ → ℝ × ℝ} {t : ℝ}
 
-/-- The susceptible coordinate of a solution solves `S' = -β S I`. -/
+/-- The susceptible coordinate of a solution solves $`S' = -\beta S I`. -/
 private theorem hasDerivWithinAt_sir_fst (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0))
     (ht : t ∈ Ici (0 : ℝ)) :
     HasDerivWithinAt (fun u ↦ (z u).1) (-(β * (z t).1 * (z t).2)) (Ici 0) t := by
   exact (hasFDerivAt_fst.comp_hasDerivWithinAt t (hz t ht)).congr_deriv (by simp)
 
-/-- The infective coordinate of a solution solves `I' = β S I - γ I`. -/
+/-- The infective coordinate of a solution solves $`I' = \beta S I - \gamma I`. -/
 private theorem hasDerivWithinAt_sir_snd (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0))
     (ht : t ∈ Ici (0 : ℝ)) :
     HasDerivWithinAt (fun u ↦ (z u).2) (β * (z t).1 * (z t).2 - γ * (z t).2) (Ici 0) t := by
   exact (hasFDerivAt_snd.comp_hasDerivWithinAt t (hz t ht)).congr_deriv (by simp)
 
-/-- Along a solution of the SIR model on `[0, ∞)`, `S t = exp (-β ∫₀ᵗ I) S 0`. -/
+/-- Along a solution of the SIR model on $`[0, \infty)`,
+$`S(t) = \exp\left(-\beta \int_0^t I\right) S(0)`. -/
 theorem sir_fst_eq_exp (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0)) (ht : 0 ≤ t) :
     (z t).1 = Real.exp (-(β * ∫ u in 0..t, (z u).2)) * (z 0).1 := by
   have h := eq_exp_integral_smul_of_hasDerivWithinAt_smul ordConnected_Ici
@@ -97,7 +105,8 @@ theorem sir_fst_eq_exp (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici
     (mem_Ici.2 le_rfl) (mem_Ici.2 ht)
   rwa [intervalIntegral.integral_neg, intervalIntegral.integral_const_mul, smul_eq_mul] at h
 
-/-- Along a solution of the SIR model on `[0, ∞)`, `I t = exp (∫₀ᵗ (β S - γ)) I 0`. -/
+/-- Along a solution of the SIR model on $`[0, \infty)`,
+$`I(t) = \exp\left(\int_0^t (\beta S - \gamma)\right) I(0)`. -/
 theorem sir_snd_eq_exp (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0)) (ht : 0 ≤ t) :
     (z t).2 = Real.exp (∫ u in 0..t, (β * (z u).1 - γ)) * (z 0).2 := by
   have h := eq_exp_integral_smul_of_hasDerivWithinAt_smul ordConnected_Ici
@@ -107,32 +116,33 @@ theorem sir_snd_eq_exp (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici
     (mem_Ici.2 le_rfl) (mem_Ici.2 ht)
   rwa [smul_eq_mul] at h
 
-/-- The number of susceptibles stays positive along a solution that starts with `S(0) > 0`. -/
+/-- The number of susceptibles stays positive along a solution that starts with $`S(0) > 0`. -/
 theorem sir_fst_pos (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0))
     (hS : 0 < (z 0).1) (ht : 0 ≤ t) : 0 < (z t).1 := by
   rw [sir_fst_eq_exp hz ht]
   positivity
 
-/-- The number of infectives stays positive along a solution that starts with `I(0) > 0`. -/
+/-- The number of infectives stays positive along a solution that starts with $`I(0) > 0`. -/
 theorem sir_snd_pos (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0))
     (hI : 0 < (z 0).2) (ht : 0 ≤ t) : 0 < (z t).2 := by
   rw [sir_snd_eq_exp hz ht]
   positivity
 
-/-- The number of susceptibles stays nonnegative along a solution that starts with `S(0) ≥ 0`. -/
+/-- The number of susceptibles stays nonnegative along a solution that starts with $`S(0) \ge 0`. -/
 theorem sir_fst_nonneg (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0))
     (hS : 0 ≤ (z 0).1) (ht : 0 ≤ t) : 0 ≤ (z t).1 := by
   rw [sir_fst_eq_exp hz ht]
   positivity
 
-/-- The number of infectives stays nonnegative along a solution that starts with `I(0) ≥ 0`. -/
+/-- The number of infectives stays nonnegative along a solution that starts with $`I(0) \ge 0`. -/
 theorem sir_snd_nonneg (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0))
     (hI : 0 ≤ (z 0).2) (ht : 0 ≤ t) : 0 ≤ (z t).2 := by
   rw [sir_snd_eq_exp hz ht]
   positivity
 
-/-- **The conserved quantity of the SIR model.** Along a solution on `[0, ∞)` with `β ≠ 0` and
-`S(0) > 0`, the quantity `I + S - (γ / β) log S` keeps its initial value. -/
+/-- *The conserved quantity of the SIR model.* Along a solution on $`[0, \infty)` with
+$`\beta \ne 0` and $`S(0) > 0`, the quantity $`I + S - (\gamma / \beta) \log S` keeps its initial
+value. -/
 theorem sir_conserved (hβ : β ≠ 0) (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0))
     (hS : 0 < (z 0).1) (ht : 0 ≤ t) :
     (z t).2 + (z t).1 - γ / β * Real.log (z t).1 =
@@ -146,8 +156,8 @@ theorem sir_conserved (hβ : β ≠ 0) (hz : IsIntegralCurveOn z (fun _ ↦ sirF
   field_simp
   ring
 
-/-- Along a solution of the SIR model on `[0, ∞)` with `β > 0`, `S(0) > 0` and `I(0) > 0`, the
-number of susceptibles is strictly decreasing. -/
+/-- Along a solution of the SIR model on $`[0, \infty)` with $`\beta > 0`, $`S(0) > 0` and
+$`I(0) > 0`, the number of susceptibles is strictly decreasing. -/
 theorem sir_fst_strictAntiOn (hβ : 0 < β) (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0))
     (hS : 0 < (z 0).1) (hI : 0 < (z 0).2) : StrictAntiOn (fun t ↦ (z t).1) (Ici 0) := by
   refine strictAntiOn_of_hasDerivWithinAt_neg (convex_Ici 0)
@@ -158,8 +168,8 @@ theorem sir_fst_strictAntiOn (hβ : 0 < β) (hz : IsIntegralCurveOn z (fun _ ↦
   have := mul_pos (mul_pos hβ (sir_fst_pos hz hS hu)) (sir_snd_pos hz hI hu)
   linarith
 
-/-- Along a solution of the SIR model on `[0, ∞)` with `γ ≥ 0` and `I(0) ≥ 0`, the number `S + I`
-of individuals not yet removed is nonincreasing. -/
+/-- Along a solution of the SIR model on $`[0, \infty)` with $`\gamma \ge 0` and $`I(0) \ge 0`, the
+number $`S + I` of individuals not yet removed is nonincreasing. -/
 theorem sir_add_antitoneOn (hγ : 0 ≤ γ) (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0))
     (hI : 0 ≤ (z 0).2) : AntitoneOn (fun t ↦ (z t).1 + (z t).2) (Ici 0) := by
   refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Ici 0)
@@ -171,8 +181,8 @@ theorem sir_add_antitoneOn (hγ : 0 ≤ γ) (hz : IsIntegralCurveOn z (fun _ ↦
   have := mul_nonneg hγ (sir_snd_nonneg hz hI (interior_subset (s := Ici (0 : ℝ)) hu))
   linarith
 
-/-- Along a solution of the SIR model with `β, γ > 0`, `S(0) > 0` and `I(0) > 0`, the number of
-susceptibles converges to a positive limit, at most `S(0)`. -/
+/-- Along a solution of the SIR model with $`\beta, \gamma > 0`, $`S(0) > 0` and $`I(0) > 0`, the
+number of susceptibles converges to a positive limit, at most $`S(0)`. -/
 private theorem sir_exists_tendsto_fst (hβ : 0 < β) (hγ : 0 < γ)
     (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0)) (hS : 0 < (z 0).1)
     (hI : 0 < (z 0).2) :
@@ -193,8 +203,8 @@ private theorem sir_exists_tendsto_fst (hβ : 0 < β) (hγ : 0 < γ)
   exact ciInf_le (f := fun t : Ici (0 : ℝ) ↦ (z t).1) (by simpa only [image_eq_range] using hbdd)
     ⟨0, le_rfl⟩
 
-/-- Along a solution of the SIR model with `γ > 0`, `S(0) > 0` and `I(0) > 0`, the number of
-infectives cannot tend to a positive limit: `S + I` would then decrease without bound. -/
+/-- Along a solution of the SIR model with $`\gamma > 0`, $`S(0) > 0` and $`I(0) > 0`, the number of
+infectives cannot tend to a positive limit: $`S + I` would then decrease without bound. -/
 private theorem sir_not_tendsto_snd_pos (hγ : 0 < γ)
     (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0)) (hS : 0 < (z 0).1)
     (hI : 0 < (z 0).2) {c : ℝ} (hc : 0 < c) (hlim : Tendsto (fun t ↦ (z t).2) atTop (𝓝 c)) :
@@ -238,10 +248,10 @@ private theorem sir_not_tendsto_snd_pos (hγ : 0 < γ)
   simp only [g] at hgt hct
   linarith
 
-/-- **The final size of an epidemic.** Along a solution of the SIR model on `[0, ∞)` with
-`β, γ > 0`, `S(0) > 0` and `I(0) > 0`, the number of infectives tends to `0`, and the number of
-susceptibles tends to the unique `s ∈ (0, γ / β)` with
-`s - (γ / β) log s = S(0) + I(0) - (γ / β) log S(0)`. -/
+/-- *The final size of an epidemic.* Along a solution of the SIR model on $`[0, \infty)` with
+$`\beta, \gamma > 0`, $`S(0) > 0` and $`I(0) > 0`, the number of infectives tends to $`0`, and the
+number of susceptibles tends to the unique $`s \in (0, \gamma / \beta)` with
+$`s - (\gamma / \beta) \log s = S(0) + I(0) - (\gamma / \beta) \log S(0)`. -/
 theorem sir_finalSize (hβ : 0 < β) (hγ : 0 < γ)
     (hz : IsIntegralCurveOn z (fun _ ↦ sirField β γ) (Ici 0)) (hS : 0 < (z 0).1)
     (hI : 0 < (z 0).2) :

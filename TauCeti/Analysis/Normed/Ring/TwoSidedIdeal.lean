@@ -7,32 +7,37 @@ module
 
 public import Mathlib.Analysis.Normed.Group.Quotient
 public import TauCeti.RingTheory.TwoSidedIdeal.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient norms on two-sided ring quotients
 
-We equip the quotient `A ⧸ I` of a possibly nonunital, possibly noncommutative seminormed ring `A`
-by a two-sided ideal `I : TwoSidedIdeal A` with its quotient seminorm, proving submultiplicativity
-`‖x * y‖ ≤ ‖x‖ * ‖y‖`, completeness when `A` is complete, and definiteness when `I` is closed
-(adapting the continuity-of-multiplication argument from `Ideal.Quotient.semiNormedCommRing` in
-`Mathlib/Analysis/Normed/Group/Quotient.lean` to `TwoSidedIdeal`). When `A` is unital, we also
-provide the resulting `SeminormedRing`, `NormedRing`, and `NormedAlgebra` instances on `A ⧸ I`.
+We equip the quotient $`A / I` of a possibly nonunital, possibly noncommutative seminormed ring $`A`
+by a two-sided ideal $`I` of type {name}`TwoSidedIdeal` $`A` with its quotient seminorm, proving
+submultiplicativity $`\|x \cdot y\| \le \|x\| \cdot \|y\|`, completeness when $`A` is complete, and
+definiteness when $`I` is closed (adapting the continuity-of-multiplication argument from
+{name}`Ideal.Quotient.semiNormedCommRing` in {module}`Mathlib.Analysis.Normed.Group.Quotient` to
+{name}`TwoSidedIdeal`). When $`A` is unital, we also provide the resulting {name}`SeminormedRing`,
+{name}`NormedRing`, and {name}`NormedAlgebra` instances on $`A / I`.
 
 ## Main results
 
-* `TwoSidedIdeal.Quotient.nonUnitalSeminormedRing` and
-  `TwoSidedIdeal.Quotient.nonUnitalNormedRing`: quotient seminormed and normed ring structures on
-  `A ⧸ I` for `I : TwoSidedIdeal A`.
-* `TwoSidedIdeal.Quotient.nonUnitalSeminormedCommRing`,
-  `TwoSidedIdeal.Quotient.nonUnitalNormedCommRing`, `TwoSidedIdeal.Quotient.seminormedCommRing` and
-  `TwoSidedIdeal.Quotient.normedCommRing`: the commutative variants of these structures.
-* `TwoSidedIdeal.Quotient.norm_mk_le`, `TwoSidedIdeal.Quotient.exists_norm_mk_lt`,
-  `TwoSidedIdeal.Quotient.norm_mk_eq`, `TwoSidedIdeal.Quotient.norm_mk_eq_infDist` and
-  `TwoSidedIdeal.Quotient.continuous_mk`: the basic properties of the quotient norm and of the
-  projection `mk I`.
-* `TwoSidedIdeal.Quotient.seminormedRing`, `TwoSidedIdeal.Quotient.normedRing`, and
-  `TwoSidedIdeal.Quotient.normedAlgebra` (with its `NormedSpace` instance
-  `TwoSidedIdeal.Quotient.normedSpace`): unital and algebra counterparts on `R ⧸ I`.
+* {forward}`TwoSidedIdeal.Quotient.nonUnitalSeminormedRing` and
+  {forward}`TwoSidedIdeal.Quotient.nonUnitalNormedRing`: quotient seminormed and normed ring
+  structures on $`A / I` for $`I` of type {name}`TwoSidedIdeal` $`A`.
+* {forward}`TwoSidedIdeal.Quotient.nonUnitalSeminormedCommRing`,
+  {forward}`TwoSidedIdeal.Quotient.nonUnitalNormedCommRing`,
+  {forward}`TwoSidedIdeal.Quotient.seminormedCommRing` and
+  {forward}`TwoSidedIdeal.Quotient.normedCommRing`: the commutative variants of these structures.
+* {forward}`TwoSidedIdeal.Quotient.norm_mk_le`, {forward}`TwoSidedIdeal.Quotient.exists_norm_mk_lt`,
+  {forward}`TwoSidedIdeal.Quotient.norm_mk_eq`, {forward}`TwoSidedIdeal.Quotient.norm_mk_eq_infDist`
+  and {forward}`TwoSidedIdeal.Quotient.continuous_mk`: the basic properties of the quotient norm and
+  of the projection {name}`TwoSidedIdeal.Quotient.mk` $`I`.
+* {forward}`TwoSidedIdeal.Quotient.seminormedRing`, {forward}`TwoSidedIdeal.Quotient.normedRing`,
+  and {forward}`TwoSidedIdeal.Quotient.normedAlgebra` (with its {name}`NormedSpace` instance
+  {forward}`TwoSidedIdeal.Quotient.normedSpace`): unital and algebra counterparts on $`R / I`.
 -/
 
 public section
@@ -54,30 +59,30 @@ noncomputable instance normedAddCommGroup [IsClosed (I : Set A)] :
 instance completeSpace [CompleteSpace A] : CompleteSpace (A ⧸ I) :=
   QuotientAddGroup.completeSpace_left A (AddSubgroup.ofClass I)
 
-/-- The quotient projection `mk I : A →ₙ+* A ⧸ I` is contractive. -/
+/-- The quotient projection {lean}`mk I : A →ₙ+* A ⧸ I` is contractive. -/
 theorem norm_mk_le (a : A) : ‖mk I a‖ ≤ ‖a‖ := by
   rw [← quotientAddGroupMk_eq_mk]
   exact QuotientAddGroup.norm_mk_le_norm (S := AddSubgroup.ofClass I)
 
-/-- Every class in `A ⧸ I` has a representative of norm within `ε` of its quotient norm. -/
+/-- Every class in $`A / I` has a representative of norm within {lean}`ε` of its quotient norm. -/
 theorem exists_norm_mk_lt {I : TwoSidedIdeal A} (x : A ⧸ I) {ε : ℝ} (hε : 0 < ε) :
     ∃ a : A, mk I a = x ∧ ‖a‖ < ‖x‖ + ε := by
   obtain ⟨a, ha, hlt⟩ := QuotientAddGroup.exists_norm_mk_lt (S := AddSubgroup.ofClass I) x hε
   exact ⟨a, (quotientAddGroupMk_eq_mk I a).symm.trans ha, hlt⟩
 
-/-- The quotient norm of `mk I a` is the infimum of `‖a + y‖` over `y ∈ I`. -/
+/-- The quotient norm of {lean}`mk I a` is the infimum of $`\|a + y\|` over $`y \in I`. -/
 theorem norm_mk_eq (a : A) : ‖mk I a‖ = sInf ((‖a + ·‖) '' (I : Set A)) := by
   have hmk : (QuotientAddGroup.mk' (AddSubgroup.ofClass I) a : A ⧸ I) = mk I a := by
     rw [QuotientAddGroup.mk'_apply, quotientAddGroupMk_eq_mk]
   rw [← hmk, ← AddSubgroup.coe_ofClass I]
   exact quotient_norm_mk_eq (AddSubgroup.ofClass I) a
 
-/-- The quotient norm of `mk I a` is the distance from `a` to `I`. -/
+/-- The quotient norm of {lean}`mk I a` is the distance from {lean}`a` to {lean}`I`. -/
 theorem norm_mk_eq_infDist (a : A) : ‖mk I a‖ = Metric.infDist a (I : Set A) := by
   rw [← quotientAddGroupMk_eq_mk]
   exact QuotientAddGroup.norm_mk (S := AddSubgroup.ofClass I) a
 
-/-- The quotient projection `mk I` is continuous. -/
+/-- The quotient projection {lean}`mk I` is continuous. -/
 @[fun_prop]
 theorem continuous_mk : Continuous (mk I) :=
   (QuotientAddGroup.continuous_mk (N := AddSubgroup.ofClass I)).congr fun a =>
@@ -138,11 +143,11 @@ noncomputable instance normedAlgebra {𝕜 : Type*} [NormedField 𝕜] [NormedAl
     NormedAlgebra 𝕜 (R ⧸ I) where
   norm_smul_le := (Submodule.Quotient.normedSpace I.asIdeal 𝕜).norm_smul_le
 
-/-- The `NormedSpace` structure underlying `normedAlgebra`, as an instance of its own. Without it
-the only route to `NormedSpace 𝕜 (R ⧸ I)` is `NormedAlgebra.toNormedSpace`, which instance search
-does not complete when `R` is a `NormedRing`; `norm_smul` and the normed scalar classes such as
-`NormSMulClass 𝕜 (R ⧸ I)` need it. Quotients by an `Ideal` get this instance directly from
-`Submodule.Quotient.normedSpace`. -/
+/-- The {name}`NormedSpace` structure underlying {name}`normedAlgebra`, as an instance of its own.
+Without it the only route to {lean}`NormedSpace 𝕜 (R ⧸ I)` is {name}`NormedAlgebra.toNormedSpace`,
+which instance search does not complete when {lean}`R` is a {name}`NormedRing`; {name}`norm_smul`
+and the normed scalar classes such as {lean}`NormSMulClass 𝕜 (R ⧸ I)` need it. Quotients by an
+{name}`Ideal` get this instance directly from {name}`Submodule.Quotient.normedSpace`. -/
 noncomputable instance normedSpace {𝕜 : Type*} [NormedField 𝕜] [NormedAlgebra 𝕜 R] :
     NormedSpace 𝕜 (R ⧸ I) :=
   NormedAlgebra.toNormedSpace _

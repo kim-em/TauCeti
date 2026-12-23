@@ -31,7 +31,8 @@ $`M(\mathbb{Z})`. Its points are
 
 * the trivial absolute value {forward}`TauCeti.Spectrum.Int.trivial`;
 * the powers $`|\cdot|^t`, $`0 < t \le 1`, of the usual absolute value;
-* for every prime $`p`, the powers `|·|_p ^ t`, $`0 < t < \infty`, of the $`p`-adic absolute value;
+* for every prime $`p`, the powers $`|\cdot|_p^t`, $`0 < t < \infty`, of the $`p`-adic absolute
+  value;
 * for every prime $`p`, the seminorm $`n \mapsto 0` for $`p \mid n` and $`n \mapsto 1` otherwise,
   the trivial absolute value of $`\mathbb{F}_p` pulled back to $`\mathbb{Z}` (the $`p`-adic point of
   exponent $`\infty`).
@@ -39,10 +40,12 @@ $`M(\mathbb{Z})`. Its points are
 The points are organized into closed branches, each parametrized by the unit interval:
 
 * {forward_lean}`TauCeti.Spectrum.Int.archimedean t`, for $`t \in [0, 1]`, is $`n \mapsto |n|^t` on
-  nonzero $`n`. Its endpoints are the trivial point ($`t = 0`) and the norm point `|·|` ($`t = 1`).
-* `TauCeti.Spectrum.Int.padic p c`, for $`c \in [0, 1]`, is $`n \mapsto c^v_p(n)` on nonzero $`n`,
-  so that $`c` is its value at $`p`. Its endpoints are the point of exponent $`\infty` ($`c = 0`)
-  and the trivial point ($`c = 1`); for $`c = p^{-t}` with $`t > 0` it is `|·|_p ^ t`.
+  nonzero $`n`. Its endpoints are the trivial point ($`t = 0`) and the norm point $`|\cdot|`
+  ($`t = 1`).
+* {forward}`TauCeti.Spectrum.Int.padic` applied to $`p` and $`c`, for $`c \in [0, 1]`, is
+  $`n \mapsto c^v_p(n)` on nonzero $`n`, so that $`c` is its value at $`p`. Its endpoints are the
+  point of exponent $`\infty` ($`c = 0`) and the trivial point ($`c = 1`); for $`c = p^{-t}` with
+  $`t > 0` it is $`|\cdot|_p^t`.
 
 Every point lies on one of these branches
 ({forward}`TauCeti.Spectrum.Int.exists_eq_archimedean_or_exists_eq_padic`), each branch is
@@ -183,7 +186,8 @@ theorem archimedean_one : archimedean 1 = normPoint :=
   eq_normPoint_iff.2 fun n ↦ by
     rw [archimedean_apply_of_pos zero_lt_one, Int.norm_eq_abs, Icc.coe_one, Real.rpow_one]
 
-/-- The archimedean branch is injectively parametrized: `archimedean t 2 = 2 ^ t`. -/
+/-- The archimedean branch is injectively parametrized:
+{lean}`∀ t : I, archimedean t 2 = 2 ^ (t : ℝ)`. -/
 theorem archimedean_injective : Function.Injective archimedean := by
   intro t s h
   have h2 := congr($h 2)
@@ -202,9 +206,9 @@ variable (p : ℕ) [hp : Fact p.Prime]
 
 /-- The {lean}`p`-adic branch of the Berkovich spectrum of $`\mathbb{Z}`: for $`c \in [0, 1]`, the
 point $`n \mapsto c^v_p(n)` for $`n \ne 0`, whose value at {lean}`p` is {lean}`c`
-({forward}`padic_apply_self`). For $`c = p^{-t}` with $`t > 0` it is the power `|·|_p ^ t` of the
+({forward}`padic_apply_self`). For $`c = p^{-t}` with $`t > 0` it is the power $`|\cdot|_p^t` of the
 {lean}`p`-adic absolute value ({forward}`padic_apply_eq_padicNorm_rpow`); for $`c = 1` it is the
-trivial point ({forward}`padic_one`); for $`c = 0` it vanishes exactly on `pℤ`
+trivial point ({forward}`padic_one`); for $`c = 0` it vanishes exactly on $`p\mathbb{Z}`
 ({forward}`padic_zero_apply`). -/
 noncomputable def padic (c : I) : Spectrum ℤ where
   toMulRingSeminorm :=
@@ -266,8 +270,8 @@ theorem padic_apply_prime_of_ne {q : ℕ} [hq : Fact q.Prime] (hqp : q ≠ p) (c
   padic_apply_of_not_dvd p c
     (by exact_mod_cast (Nat.prime_dvd_prime_iff_eq hp.out hq.out).not.2 hqp.symm)
 
-/-- The endpoint $`c = 0` of the {lean}`p`-adic branch vanishes exactly on `pℤ`: it is the trivial
-absolute value of $`\mathbb{F}_p` pulled back to $`\mathbb{Z}`. -/
+/-- The endpoint $`c = 0` of the {lean}`p`-adic branch vanishes exactly on $`p\mathbb{Z}`: it is the
+trivial absolute value of $`\mathbb{F}_p` pulled back to $`\mathbb{Z}`. -/
 theorem padic_zero_apply (n : ℤ) : padic p 0 n = if (p : ℤ) ∣ n then 0 else 1 := by
   split_ifs with hn
   · rcases eq_or_ne n 0 with rfl | hn0
@@ -424,8 +428,9 @@ end Kernel
 /-- *Berkovich's description of $`M(\mathbb{Z})`*: every point of the Berkovich spectrum of
 $`\mathbb{Z}` lies on the archimedean branch or on a $`p`-adic branch. With
 {name}`archimedean_eq_padic_iff` and {name}`padic_eq_padic_iff`, the points of $`M(\mathbb{Z})` are
-the trivial point, the powers $`|\cdot|^t` for $`0 < t \le 1`, the powers `|·|_p ^ t` for primes
-$`p` and $`t > 0`, and the points `n ↦ if p ∣ n then 0 else 1`, each exactly once. -/
+the trivial point, the powers $`|\cdot|^t` for $`0 < t \le 1`, the powers $`|\cdot|_p^t` for primes
+$`p` and $`t > 0`, and the points $`n \mapsto (0 \text{ if } p \mid n \text{ else } 1)`, each
+exactly once. -/
 theorem exists_eq_archimedean_or_exists_eq_padic (x : Spectrum ℤ) :
     (∃ t, x = archimedean t) ∨ ∃ (p : ℕ) (_ : Fact p.Prime) (c : I), x = padic p c := by
   by_cases hker : ∃ n ≠ 0, x n = 0
@@ -493,8 +498,8 @@ theorem continuous_archimedean : Continuous archimedean := by
   exact (continuous_const.rpow continuous_subtypeVal fun _ ↦
     .inl (abs_pos.2 (by exact_mod_cast hn)).ne')
 
-/-- The {lean}`p`-adic branch is a continuous path from the point vanishing on `pℤ` to the trivial
-point. -/
+/-- The {lean}`p`-adic branch is a continuous path from the point vanishing on $`p\mathbb{Z}` to the
+trivial point. -/
 theorem continuous_padic (p : ℕ) [Fact p.Prime] : Continuous (padic p) := by
   refine continuous_iff.2 fun n ↦ ?_
   rcases eq_or_ne n 0 with rfl | hn

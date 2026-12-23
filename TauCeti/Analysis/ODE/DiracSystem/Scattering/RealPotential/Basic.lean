@@ -10,41 +10,46 @@ public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Riccati
 import TauCeti.Analysis.ODE.DiracSystem.RealPotential
 import TauCeti.Analysis.ODE.DiracSystem.HermiteBiehler.Reflection
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scattering functions of real potentials
 
-For a potential `q : ℝ → ℂ` and its scattering functions `a = (G_q)₂₂`, `b = (G_q)₂₁`
-(`TauCeti.diracScatteringA`, `TauCeti.diracScatteringB`):
+For a potential $`q : \mathbb{R} \to \mathbb{C}` and its scattering functions $`a = (G_q)_{22}`,
+$`b = (G_q)_{21}` ({name}`TauCeti.diracScatteringA`, {name}`TauCeti.diracScatteringB`):
 
 ## Main results
 
-* `TauCeti.diracScatteringA_conj_potential`, `TauCeti.diracScatteringB_conj_potential`: for any
-  potential `q`, `a_{conj q}(t, -conj z) = conj a_q(t, z)` and
-  `b_{conj q}(t, -conj z) = conj b_q(t, z)`, and likewise
-  `TauCeti.diracScatteringRiccati_conj_potential` for the Riccati variable
-  `r_{conj q}(t, -conj z) = conj r_q(t, z)`;
-* `TauCeti.diracScatteringA_neg_conj_of_im_eq_zero`,
-  `TauCeti.diracScatteringB_neg_conj_of_im_eq_zero`: hence, for a real potential,
-  `a(t, -conj z) = conj a(t, z)` and `b(t, -conj z) = conj b(t, z)`;
-* `TauCeti.im_diracScatteringA_I_mul`, `TauCeti.im_diracScatteringB_I_mul`: hence `a(t, iy)` and
-  `b(t, iy)` are real. For `y ≥ 0` the transmission entry is positive
-  (`TauCeti.re_diracScatteringA_I_mul_pos`);
-* `TauCeti.diracScatteringA_spectralParam_zero_of_im_eq_zero`,
-  `TauCeti.diracScatteringB_spectralParam_zero_of_im_eq_zero`: at `z = 0`, for a real potential,
-  `a(t, 0) = cosh F(t)` and `b(t, 0) = sinh F(t)` with `F(t) = ∫₀ᵗ Re q`.
+* {forward}`TauCeti.diracScatteringA_conj_potential`,
+  {forward}`TauCeti.diracScatteringB_conj_potential`: for any potential $`q`,
+  $`a_{\overline{q}}(t, -\overline{z}) = \overline{a_q(t, z)}` and
+  $`b_{\overline{q}}(t, -\overline{z}) = \overline{b_q(t, z)}`, and likewise
+  {forward}`TauCeti.diracScatteringRiccati_conj_potential` for the Riccati variable
+  $`r_{\overline{q}}(t, -\overline{z}) = \overline{r_q(t, z)}`;
+* {forward}`TauCeti.diracScatteringA_neg_conj_of_im_eq_zero`,
+  {forward}`TauCeti.diracScatteringB_neg_conj_of_im_eq_zero`: hence, for a real potential,
+  $`a(t, -\overline{z}) = \overline{a(t, z)}` and $`b(t, -\overline{z}) = \overline{b(t, z)}`;
+* {forward}`TauCeti.im_diracScatteringA_I_mul`, {forward}`TauCeti.im_diracScatteringB_I_mul`: hence
+  $`a(t, iy)` and $`b(t, iy)` are real. For $`y \ge 0` the transmission entry is positive
+  ({forward}`TauCeti.re_diracScatteringA_I_mul_pos`);
+* {forward}`TauCeti.diracScatteringA_spectralParam_zero_of_im_eq_zero`,
+  {forward}`TauCeti.diracScatteringB_spectralParam_zero_of_im_eq_zero`: at $`z = 0`, for a real
+  potential, $`a(t, 0) = \cosh(F(t))` and $`b(t, 0) = \sinh(F(t))` with
+  $`F(t) = \int_0^t \operatorname{Re} q`.
 
 ## Implementation notes
 
-The conjugate-potential symmetries come from the dictionary `a = e^{itz} (E + i E~) / 2`,
-`b = e^{itz} (E - i E~) / 2` with the Hermite–Biehler functions and from their conjugate-potential
-symmetries (`TauCeti.diracHermiteBiehler_neg_conj_of_eqOn_conj`,
-`TauCeti.diracHermiteBiehlerDirichlet_neg_conj_of_eqOn_conj`), applied to the truncation
-`1_{[0, t]} q` (`TauCeti.diracScatteringMatrix_indicator`).
+The conjugate-potential symmetries come from the dictionary $`a = e^{itz} (E + i \tilde{E}) / 2`,
+$`b = e^{itz} (E - i \tilde{E}) / 2` with the Hermite–Biehler functions and from their
+conjugate-potential symmetries ({name}`TauCeti.diracHermiteBiehler_neg_conj_of_eqOn_conj`,
+{name}`TauCeti.diracHermiteBiehlerDirichlet_neg_conj_of_eqOn_conj`), applied to the truncation
+$`1_{[0, t]} q` ({name}`TauCeti.diracScatteringMatrix_indicator`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -57,7 +62,7 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ}
 
-/-- The conjugate-potential symmetries of `a` and `b`, proved together. -/
+/-- The conjugate-potential symmetries of $`a` and $`b`, proved together. -/
 private theorem diracScattering_conj_potential (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     (z : ℂ) :
     diracScatteringA (fun s ↦ conj (q s)) t (-conj z) = conj (diracScatteringA q t z) ∧
@@ -83,20 +88,20 @@ private theorem diracScattering_conj_potential (hq : IntegrableOn q (Icc 0 t)) (
     diracHermiteBiehlerDirichlet_neg_conj_of_eqOn_conj hq₀ (fun _ _ ↦ rfl) ht, hexp]
   constructor <;> simp [map_ofNat]
 
-/-- **The conjugate potential.** If `q` is integrable on `[0, t]` with `t ≥ 0`, then
-`a_{conj q}(t, -conj z) = conj a_q(t, z)`. -/
+/-- *The conjugate potential.* If {lean}`q` is integrable on $`[0, t]` with $`t \ge 0`, then
+$`a_{\overline{q}}(t, -\overline{z}) = \overline{a_q(t, z)}`. -/
 theorem diracScatteringA_conj_potential (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (z : ℂ) :
     diracScatteringA (fun s ↦ conj (q s)) t (-conj z) = conj (diracScatteringA q t z) :=
   (diracScattering_conj_potential hq ht z).1
 
-/-- **The conjugate potential.** If `q` is integrable on `[0, t]` with `t ≥ 0`, then
-`b_{conj q}(t, -conj z) = conj b_q(t, z)`. -/
+/-- *The conjugate potential.* If {lean}`q` is integrable on $`[0, t]` with $`t \ge 0`, then
+$`b_{\overline{q}}(t, -\overline{z}) = \overline{b_q(t, z)}`. -/
 theorem diracScatteringB_conj_potential (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (z : ℂ) :
     diracScatteringB (fun s ↦ conj (q s)) t (-conj z) = conj (diracScatteringB q t z) :=
   (diracScattering_conj_potential hq ht z).2
 
-/-- **The conjugate potential.** If `q` is integrable on `[0, t]` with `t ≥ 0`, then the
-Riccati variable satisfies `r_{conj q}(t, -conj z) = conj r_q(t, z)`. -/
+/-- *The conjugate potential.* If {lean}`q` is integrable on $`[0, t]` with $`t \ge 0`, then the
+Riccati variable satisfies $`r_{\overline{q}}(t, -\overline{z}) = \overline{r_q(t, z)}`. -/
 theorem diracScatteringRiccati_conj_potential
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (z : ℂ) :
     diracScatteringRiccati (fun s ↦ conj (q s)) t (-conj z) =
@@ -109,31 +114,31 @@ theorem diracScatteringRiccati_conj_potential
   simp only [map_div₀, map_mul, map_ofNat, conj_I, conj_ofReal, conj_conj, ← exp_conj]
   ring_nf
 
-/-- A potential real on `[0, t]`, `t ≥ 0`, has the scattering matrix of its conjugate. -/
+/-- A potential real on $`[0, t]`, $`t \ge 0`, has the scattering matrix of its conjugate. -/
 private theorem diracScatteringMatrix_conj_of_im_eq_zero (hre : ∀ s ∈ Icc 0 t, (q s).im = 0)
     (ht : 0 ≤ t) (z : ℂ) :
     diracScatteringMatrix (fun s ↦ conj (q s)) t z = diracScatteringMatrix q t z :=
   diracScatteringMatrix_congr_ae (ae_of_all _ fun u hu ↦
     conj_eq_iff_im.2 (hre u (Ioc_subset_Icc_self (uIoc_of_le ht ▸ hu)))) z
 
-/-- **Real potentials.** If `q` is integrable and real on `[0, t]` with `t ≥ 0`, then
-`a(t, -conj z) = conj a(t, z)`. -/
+/-- *Real potentials.* If {lean}`q` is integrable and real on $`[0, t]` with $`t \ge 0`, then
+$`a(t, -\overline{z}) = \overline{a(t, z)}`. -/
 theorem diracScatteringA_neg_conj_of_im_eq_zero (hq : IntegrableOn q (Icc 0 t))
     (hre : ∀ s ∈ Icc 0 t, (q s).im = 0) (ht : 0 ≤ t) (z : ℂ) :
     diracScatteringA q t (-conj z) = conj (diracScatteringA q t z) := by
   rw [diracScatteringA_def, ← diracScatteringMatrix_conj_of_im_eq_zero hre ht,
     ← diracScatteringA_def, diracScatteringA_conj_potential hq ht]
 
-/-- **Real potentials.** If `q` is integrable and real on `[0, t]` with `t ≥ 0`, then
-`b(t, -conj z) = conj b(t, z)`. -/
+/-- *Real potentials.* If {lean}`q` is integrable and real on $`[0, t]` with $`t \ge 0`, then
+$`b(t, -\overline{z}) = \overline{b(t, z)}`. -/
 theorem diracScatteringB_neg_conj_of_im_eq_zero (hq : IntegrableOn q (Icc 0 t))
     (hre : ∀ s ∈ Icc 0 t, (q s).im = 0) (ht : 0 ≤ t) (z : ℂ) :
     diracScatteringB q t (-conj z) = conj (diracScatteringB q t z) := by
   rw [diracScatteringB_def, ← diracScatteringMatrix_conj_of_im_eq_zero hre ht,
     ← diracScatteringB_def, diracScatteringB_conj_potential hq ht]
 
-/-- **Real potentials on the imaginary axis.** If `q` is integrable and real on `[0, t]` with
-`t ≥ 0`, then `a(t, iy)` is real. -/
+/-- *Real potentials on the imaginary axis.* If {lean}`q` is integrable and real on $`[0, t]` with
+$`t \ge 0`, then $`a(t, iy)` is real. -/
 theorem im_diracScatteringA_I_mul (hq : IntegrableOn q (Icc 0 t))
     (hre : ∀ s ∈ Icc 0 t, (q s).im = 0) (ht : 0 ≤ t) (y : ℝ) :
     (diracScatteringA q t (I * y)).im = 0 := by
@@ -141,8 +146,8 @@ theorem im_diracScatteringA_I_mul (hq : IntegrableOn q (Icc 0 t))
   rw [map_mul, conj_I, conj_ofReal, neg_mul, neg_neg] at h
   exact conj_eq_iff_im.1 h.symm
 
-/-- **Real potentials on the imaginary axis.** If `q` is integrable and real on `[0, t]` with
-`t ≥ 0`, then `b(t, iy)` is real. -/
+/-- *Real potentials on the imaginary axis.* If {lean}`q` is integrable and real on $`[0, t]` with
+$`t \ge 0`, then $`b(t, iy)` is real. -/
 theorem im_diracScatteringB_I_mul (hq : IntegrableOn q (Icc 0 t))
     (hre : ∀ s ∈ Icc 0 t, (q s).im = 0) (ht : 0 ≤ t) (y : ℝ) :
     (diracScatteringB q t (I * y)).im = 0 := by
@@ -150,8 +155,8 @@ theorem im_diracScatteringB_I_mul (hq : IntegrableOn q (Icc 0 t))
   rw [map_mul, conj_I, conj_ofReal, neg_mul, neg_neg] at h
   exact conj_eq_iff_im.1 h.symm
 
-/-- **Real potentials at `z = 0`.** If `q` is integrable and real between `0` and `t`, then
-`a(t, 0) = cosh F(t)` with `F(t) = ∫₀ᵗ Re q`. -/
+/-- *Real potentials at $`z = 0`.* If {lean}`q` is integrable and real between $`0` and {lean}`t`,
+then $`a(t, 0) = \cosh(F(t))` with $`F(t) = \int_0^t \operatorname{Re} q`. -/
 theorem diracScatteringA_spectralParam_zero_of_im_eq_zero (hq : IntegrableOn q (uIcc 0 t))
     (hre : ∀ s ∈ uIcc 0 t, (q s).im = 0) :
     diracScatteringA q t 0 = Real.cosh (∫ s in (0 : ℝ)..t, (q s).re) := by
@@ -163,8 +168,8 @@ theorem diracScatteringA_spectralParam_zero_of_im_eq_zero (hq : IntegrableOn q (
   push_cast
   linear_combination -exp (-(F : ℂ)) * I_sq / 2
 
-/-- **Real potentials at `z = 0`.** If `q` is integrable and real between `0` and `t`, then
-`b(t, 0) = sinh F(t)` with `F(t) = ∫₀ᵗ Re q`. -/
+/-- *Real potentials at $`z = 0`.* If {lean}`q` is integrable and real between $`0` and {lean}`t`,
+then $`b(t, 0) = \sinh(F(t))` with $`F(t) = \int_0^t \operatorname{Re} q`. -/
 theorem diracScatteringB_spectralParam_zero_of_im_eq_zero (hq : IntegrableOn q (uIcc 0 t))
     (hre : ∀ s ∈ uIcc 0 t, (q s).im = 0) :
     diracScatteringB q t 0 = Real.sinh (∫ s in (0 : ℝ)..t, (q s).re) := by

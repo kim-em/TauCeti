@@ -11,37 +11,43 @@ import TauCeti.Analysis.ODE.DiracSystem.HermiteBiehler.Bounds
 import TauCeti.Analysis.ODE.DiracSystem.RealAxis
 import TauCeti.Analysis.ODE.DiracSystem.WeylFunction.CompactSupport
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral measures of a compactly supported potential
 
-Let `q` be locally integrable on `[0, ∞)` and vanish almost everywhere on `(T, ∞)` for some
-`T ≥ 0`. Then the Weyl function is `m = -E~(T, ·) / E(T, ·)` on the upper half-plane
-(`TauCeti.diracWeylFunction_eq_of_ae_eq_zero`). On the closed upper half-plane `E(T, ·)` does not
-vanish and `‖E~(T, ·) / E(T, ·)‖ ≤ e^{2‖q‖₁}`
-(`TauCeti.norm_diracHermiteBiehlerDirichlet_div_diracHermiteBiehler_le`), so the quotient is
+Let $`q` be locally integrable on $`[0, \infty)` and vanish almost everywhere on $`(T, \infty)` for
+some $`T \ge 0`. Then the Weyl function is $`m = -\tilde{E}(T, \cdot) / E(T, \cdot)` on the upper
+half-plane ({name}`TauCeti.diracWeylFunction_eq_of_ae_eq_zero`). On the closed upper half-plane
+$`E(T, \cdot)` does not vanish and $`\|\tilde{E}(T, \cdot) / E(T, \cdot)\| \le e^{2\|q\|_1}`
+({name}`TauCeti.norm_diracHermiteBiehlerDirichlet_div_diracHermiteBiehler_le`), so the quotient is
 bounded, holomorphic near the closed half-plane and continuous up to the real axis, where
-`Im(-E~/E) = 1 / |E|²` (`TauCeti.im_neg_div_diracHermiteBiehler_ofReal`). The Poisson
-representation with continuous boundary values then gives `β = 0` and `μ_q = dx / |E(T, x)|²`.
-The Dirichlet statements `μ~_q = dx / |E~(T, x)|²` follow for the potential `-q`, whose Weyl
-function is `-1 / m` and whose Hermite–Biehler function is `i E~`.
+$`\operatorname{Im}(-\tilde{E}/E) = 1 / |E|^2`
+({name}`TauCeti.im_neg_div_diracHermiteBiehler_ofReal`). The Poisson representation with continuous
+boundary values then gives $`\beta = 0` and $`\mu_q = dx / |E(T, x)|^2`. The Dirichlet statements
+$`\tilde{\mu}_q = dx / |\tilde{E}(T, x)|^2` follow for the potential $`-q`, whose Weyl function is
+$`-1 / m` and whose Hermite–Biehler function is $`i \tilde{E}`.
 
 ## Main results
 
-* `TauCeti.isPoissonFinite_withDensity_inv_norm_sq_diracHermiteBiehler`,
-  `TauCeti.isPoissonFinite_withDensity_inv_norm_sq_diracHermiteBiehlerDirichlet`: for every `t`
-  the measures `dx / |E(t, x)|²` and `dx / |E~(t, x)|²` are Poisson-finite.
-* `TauCeti.diracSpectralMeasure_eq_withDensity_of_ae_eq_zero`: `μ_q = dx / |E(T, x)|²`.
-* `TauCeti.diracDirichletSpectralMeasure_eq_withDensity_of_ae_eq_zero`: `μ~_q = dx / |E~(T, x)|²`.
-* `TauCeti.im_diracWeylFunction_eq_of_ae_eq_zero`,
-  `TauCeti.im_neg_inv_diracWeylFunction_eq_of_ae_eq_zero`: `Im m = P[μ_q]` and
-  `Im(-1 / m) = P[μ~_q]` on the upper half-plane, so `β = 0`.
+* {forward}`TauCeti.isPoissonFinite_withDensity_inv_norm_sq_diracHermiteBiehler`,
+  {forward}`TauCeti.isPoissonFinite_withDensity_inv_norm_sq_diracHermiteBiehlerDirichlet`: for every
+  $`t` the measures $`dx / |E(t, x)|^2` and $`dx / |\tilde{E}(t, x)|^2` are Poisson-finite.
+* {forward}`TauCeti.diracSpectralMeasure_eq_withDensity_of_ae_eq_zero`: $`\mu_q = dx / |E(T, x)|^2`.
+* {forward}`TauCeti.diracDirichletSpectralMeasure_eq_withDensity_of_ae_eq_zero`:
+  $`\tilde{\mu}_q = dx / |\tilde{E}(T, x)|^2`.
+* {forward}`TauCeti.im_diracWeylFunction_eq_of_ae_eq_zero`,
+  {forward}`TauCeti.im_neg_inv_diracWeylFunction_eq_of_ae_eq_zero`:
+  $`\operatorname{Im} m = P[\mu_q]` and $`\operatorname{Im}(-1 / m) = P[\tilde{\mu}_q]` on the upper
+  half-plane, so $`\beta = 0`.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286
   (2022).
 -/
 
@@ -54,7 +60,7 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ}
 
-/-- The measure `dx / |E(t, x)|²` is Poisson-finite. -/
+/-- The measure $`dx / |E(t, x)|^2` is Poisson-finite. -/
 theorem isPoissonFinite_withDensity_inv_norm_sq_diracHermiteBiehler
     (hq : IntegrableOn q (uIcc 0 t)) :
     IsPoissonFinite
@@ -63,7 +69,7 @@ theorem isPoissonFinite_withDensity_inv_norm_sq_diracHermiteBiehler
     ((differentiable_diracHermiteBiehler hq).continuous.comp continuous_ofReal).aestronglyMeasurable
     (Real.exp_pos _) (exp_neg_le_norm_diracHermiteBiehler_ofReal hq)
 
-/-- The measure `dx / |E~(t, x)|²` is Poisson-finite. -/
+/-- The measure $`dx / |\tilde{E}(t, x)|^2` is Poisson-finite. -/
 theorem isPoissonFinite_withDensity_inv_norm_sq_diracHermiteBiehlerDirichlet
     (hq : IntegrableOn q (uIcc 0 t)) :
     IsPoissonFinite (volume.withDensity fun x : ℝ ↦
@@ -73,9 +79,9 @@ theorem isPoissonFinite_withDensity_inv_norm_sq_diracHermiteBiehlerDirichlet
       continuous_ofReal).aestronglyMeasurable
     (Real.exp_pos _) (exp_neg_le_norm_diracHermiteBiehlerDirichlet_ofReal hq)
 
-/-- **The Neumann spectral measure of a compactly supported potential.** If `q` is locally
-integrable on `[0, ∞)` and vanishes almost everywhere on `(T, ∞)` for some `T ≥ 0`, then
-`Im m = P[dx / |E(T, x)|²]` on the upper half-plane. -/
+/-- *The Neumann spectral measure of a compactly supported potential.* If {lean}`q` is locally
+integrable on $`[0, \infty)` and vanishes almost everywhere on $`(T, \infty)` for some $`T \ge 0`,
+then $`\operatorname{Im} m = P[dx / |E(T, x)|^2]` on the upper half-plane. -/
 theorem im_diracWeylFunction_eq_of_ae_eq_zero (hq : LocallyIntegrableOn q (Ici 0)) {T : ℝ}
     (hT : 0 ≤ T) (h : ∀ᵐ u, u ∈ Ioi T → q u = 0) {z : ℂ} (hz : 0 < z.im) :
     (diracWeylFunction q z).im = upperHalfPlanePoissonIntegral
@@ -100,9 +106,9 @@ theorem im_diracWeylFunction_eq_of_ae_eq_zero (hq : LocallyIntegrableOn q (Ici 0
       (fun x ↦ (him x).symm ▸ by positivity) hz]
   simp_rw [him]
 
-/-- **The Dirichlet spectral measure of a compactly supported potential.** If `q` is locally
-integrable on `[0, ∞)` and vanishes almost everywhere on `(T, ∞)` for some `T ≥ 0`, then
-`Im(-1 / m) = P[dx / |E~(T, x)|²]` on the upper half-plane. -/
+/-- *The Dirichlet spectral measure of a compactly supported potential.* If {lean}`q` is locally
+integrable on $`[0, \infty)` and vanishes almost everywhere on $`(T, \infty)` for some $`T \ge 0`,
+then $`\operatorname{Im}(-1 / m) = P[dx / |\tilde{E}(T, x)|^2]` on the upper half-plane. -/
 theorem im_neg_inv_diracWeylFunction_eq_of_ae_eq_zero (hq : LocallyIntegrableOn q (Ici 0))
     {T : ℝ} (hT : 0 ≤ T) (h : ∀ᵐ u, u ∈ Ioi T → q u = 0) {z : ℂ} (hz : 0 < z.im) :
     (-(diracWeylFunction q z)⁻¹).im = upperHalfPlanePoissonIntegral
@@ -112,9 +118,9 @@ theorem im_neg_inv_diracWeylFunction_eq_of_ae_eq_zero (hq : LocallyIntegrableOn 
     im_diracWeylFunction_eq_of_ae_eq_zero hq.neg hT (h.mono fun u hu hu' ↦ by simp [hu hu']) hz]
   simp_rw [norm_diracHermiteBiehler_neg_potential hq hT]
 
-/-- **`μ_q = dx / |E(T, x)|²` for a compactly supported potential.** If `q` is locally integrable
-on `[0, ∞)` and vanishes almost everywhere on `(T, ∞)` for some `T ≥ 0`, then the Neumann
-spectral measure is `dx / |E(T, x)|²`. -/
+/-- *$`\mu_q = dx / |E(T, x)|^2` for a compactly supported potential.* If {lean}`q` is locally
+integrable on $`[0, \infty)` and vanishes almost everywhere on $`(T, \infty)` for some $`T \ge 0`,
+then the Neumann spectral measure is $`dx / |E(T, x)|^2`. -/
 theorem diracSpectralMeasure_eq_withDensity_of_ae_eq_zero (hq : LocallyIntegrableOn q (Ici 0))
     {T : ℝ} (hT : 0 ≤ T) (h : ∀ᵐ u, u ∈ Ioi T → q u = 0) :
     diracSpectralMeasure q =
@@ -124,9 +130,9 @@ theorem diracSpectralMeasure_eq_withDensity_of_ae_eq_zero (hq : LocallyIntegrabl
       (uIcc_of_le hT ▸ hq.integrableOn_Icc_of_Ici T)) (β := 0) fun z hz ↦ by
       rw [zero_mul, zero_add, im_diracWeylFunction_eq_of_ae_eq_zero hq hT h hz]).symm
 
-/-- **`μ~_q = dx / |E~(T, x)|²` for a compactly supported potential.** If `q` is locally
-integrable on `[0, ∞)` and vanishes almost everywhere on `(T, ∞)` for some `T ≥ 0`, then the
-Dirichlet spectral measure is `dx / |E~(T, x)|²`. -/
+/-- *$`\tilde{\mu}_q = dx / |\tilde{E}(T, x)|^2` for a compactly supported potential.* If {lean}`q`
+is locally integrable on $`[0, \infty)` and vanishes almost everywhere on $`(T, \infty)` for some
+$`T \ge 0`, then the Dirichlet spectral measure is $`dx / |\tilde{E}(T, x)|^2`. -/
 theorem diracDirichletSpectralMeasure_eq_withDensity_of_ae_eq_zero
     (hq : LocallyIntegrableOn q (Ici 0)) {T : ℝ} (hT : 0 ≤ T) (h : ∀ᵐ u, u ∈ Ioi T → q u = 0) :
     diracDirichletSpectralMeasure q =

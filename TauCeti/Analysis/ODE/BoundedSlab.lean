@@ -8,11 +8,13 @@ module
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import Mathlib.Analysis.ODE.ExistUnique
 
+set_option doc.verso true
+
 /-!
 # Bounded velocity fields on closed time slabs
 
-A bounded velocity field on a closed time slab `[a, b]`, continuous in time and Lipschitz in space
-on each closed ball uniformly in time, has material curves `x' = v (t, x)` defined on the whole
+A bounded velocity field on a closed time slab $`[a, b]`, continuous in time and Lipschitz in space
+on each closed ball uniformly in time, has material curves $`x' = v(t, x)` defined on the whole
 slab through every state at every time of the slab, including both endpoints. The special case of
 a locally Lipschitz field on a proper space is the form used to propagate quantities transported
 by a flow, such as the entropy of a classical solution of the full compressible Euler system,
@@ -20,7 +22,7 @@ which is constant along material curves running back to the initial slice.
 
 ## References
 
-* D. Christodoulou and S. Miao, *Compressible Flow and Euler's Equations*, Surveys of Modern
+* D. Christodoulou and S. Miao, _Compressible Flow and Euler's Equations_, Surveys of Modern
   Mathematics 9, 2014; arXiv:1212.2867, the bounded-characteristic argument for entropy
   propagation in the introduction.
 -/

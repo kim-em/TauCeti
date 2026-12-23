@@ -10,14 +10,17 @@ public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.InnerProductSpace.Symmetric
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jacobi operator equations and their logarithmic derivative
 
-For operator curves satisfying `J' = V` and `V' = -K ∘ J`, the logarithmic derivative
-`V ∘ J⁻¹` satisfies the Riccati equation wherever `J` is invertible. If `K` is symmetric,
+For operator curves satisfying $`J' = V` and $`V' = -K \circ J`, the logarithmic derivative
+$`V \circ J^{-1}` satisfies the Riccati equation wherever $`J` is invertible. If $`K` is symmetric,
 the mutual Wronskian is constant; when it vanishes at an initial point this makes
-`V ∘ J⁻¹` symmetric. The Wronskian statements apply on arbitrary convex parameter sets,
+$`V \circ J^{-1}` symmetric. The Wronskian statements apply on arbitrary convex parameter sets,
 including closed intervals, without finite dimensionality or completeness. The velocity is
 continuous on the parameter set; its differential equation is required only in the interior.
 
@@ -25,19 +28,20 @@ The Riccati identity holds over any nontrivially normed field. The Wronskian and
 statements use a real inner product space. Applying them to geodesic variations
 requires a parallel trivialization identifying the curvature and ordinary operator equations.
 The native covariant Jacobi-field Wronskian is in
-`TauCeti.Geometry.Manifold.Riemannian.Jacobi.Basic`.
+{module -checked}`TauCeti.Geometry.Manifold.Riemannian.Jacobi.Basic`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_jacobi_logDeriv`: the operator Riccati equation.
-* `TauCeti.hasDerivWithinAt_jacobi_wronskian`: the Wronskian has zero derivative.
-* `TauCeti.jacobi_wronskian_eq`: conservation of the mutual Wronskian.
-* `TauCeti.jacobi_wronskian_eq_zero`: initial vanishing on a convex set gives zero Wronskian.
-* `TauCeti.isSymmetric_jacobi_logDeriv`: symmetry before singularity.
+* {forward}`TauCeti.hasDerivAt_jacobi_logDeriv`: the operator Riccati equation.
+* {forward}`TauCeti.hasDerivWithinAt_jacobi_wronskian`: the Wronskian has zero derivative.
+* {forward}`TauCeti.jacobi_wronskian_eq`: conservation of the mutual Wronskian.
+* {forward}`TauCeti.jacobi_wronskian_eq_zero`: initial vanishing on a convex set gives zero
+  Wronskian.
+* {forward}`TauCeti.isSymmetric_jacobi_logDeriv`: symmetry before singularity.
 
 ## References
 
-* J. M. Lee, *Introduction to Riemannian Manifolds*, second edition, Theorem 11.4.
+* J. M. Lee, _Introduction to Riemannian Manifolds_, second edition, Theorem 11.4.
 * Public formalization references:
   [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
   [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
@@ -55,7 +59,7 @@ variable {𝕜 E : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
 
 /-- The logarithmic derivative of a nonsingular Jacobi operator satisfies
-the Riccati equation, with the curvature sign inherited from `J'' = -K J`. -/
+the Riccati equation, with the curvature sign inherited from $`J'' = -K J`. -/
 theorem hasDerivAt_jacobi_logDeriv
     {J V : 𝕜 → E →L[𝕜] E} {K : E →L[𝕜] E} {t : 𝕜}
     (hJ : HasDerivAt J (V t) t)

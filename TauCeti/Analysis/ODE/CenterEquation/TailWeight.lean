@@ -21,78 +21,92 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.Calculus.FDeriv.Norm
 import TauCeti.MeasureTheory.Integral.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weight of a degenerate tail
 
-Let `u` be a trajectory of a gradient-like flow on a Hilbert space `E` of loops (such as `L²_t`),
-running from a nondegenerate critical point at `-∞` to a degenerate one at `+∞`, whose
-linearization has a one-dimensional kernel and a nonzero fold coefficient. Its velocity
-`γ = u_s` decays exponentially at `-∞` but only polynomially at `+∞`: the fold estimates are
-`‖γ(s)‖ ≍ s⁻²` and `‖γ'(s)‖ = O(s⁻³)`, as for the model `β(s) = (κ s)⁻¹` of the scalar center
-equation (`TauCeti.IsCenterEquationSolution.isTheta_deriv`,
-`TauCeti.IsCenterEquationSolution.isTheta_comp_mul`). The weighted Sobolev spaces of such an
-end measure a section `ξ` through `σ^{1/2} ξ` and the longitudinal derivative `σ ∇_s (Π_L ξ)`,
-for a weight `σ` equal to `‖u_s‖⁻¹` on the degenerate tail.
+Let $`u` be a trajectory of a gradient-like flow on a Hilbert space $`E` of loops (such as
+$`L^2_t`), running from a nondegenerate critical point at $`-\infty` to a degenerate one at
+$`+\infty`, whose linearization has a one-dimensional kernel and a nonzero fold coefficient. Its
+velocity $`\gamma = u_s` decays exponentially at $`-\infty` but only polynomially at $`+\infty`: the
+fold estimates are $`\|\gamma(s)\| \asymp s^{-2}` and $`\|\gamma'(s)\| = O(s^{-3})`, as for the
+model $`\beta(s) = (\kappa s)^{-1}` of the scalar center equation
+({name (scope := "TauCeti.Analysis.ODE.CenterEquation")}`TauCeti.IsCenterEquationSolution.isTheta_deriv`,
+{name (scope := "TauCeti.Analysis.ODE.CenterEquation")}`TauCeti.IsCenterEquationSolution.isTheta_comp_mul`).
+The weighted Sobolev spaces of such an end measure a section $`\xi` through $`\sigma^{1/2} \xi` and
+the longitudinal derivative $`\sigma \nabla_s (\Pi_L \xi)`, for a weight $`\sigma` equal to
+$`\|u_s\|^{-1}` on the degenerate tail.
 
-This file constructs that weight and proves its basic estimates. The **tail weight**
-`TauCeti.tailWeight γ c a` interpolates smoothly, by `Real.smoothTransition`, between a constant
-`c` on `(-∞, a]` (`TauCeti.tailWeight_of_le`), the nondegenerate end, and `‖γ‖⁻¹` on
-`[a + 1, ∞)` (`TauCeti.tailWeight_of_add_one_le`), the degenerate tail.
+This file constructs that weight and proves its basic estimates. The *tail weight*
+$`\operatorname{tailWeight}(\gamma, c, a)` interpolates smoothly, by {name}`Real.smoothTransition`,
+between a constant $`c` on $`(-\infty, a]` ({forward}`TauCeti.tailWeight_of_le`), the nondegenerate
+end, and $`\|\gamma\|^{-1}` on $`[a + 1, \infty)` ({forward}`TauCeti.tailWeight_of_add_one_le`), the
+degenerate tail.
 
-* For `c > 0`, and `γ` nonvanishing on `(a, ∞)`, it is positive (`TauCeti.tailWeight_pos`).
-* It is as smooth as `γ` when `γ` does not vanish on `[a, ∞)` (`TauCeti.contDiff_tailWeight`);
-  in particular it is continuous (`TauCeti.continuous_tailWeight`) and, for a `C¹` velocity,
-  locally Lipschitz (`TauCeti.locallyLipschitz_tailWeight`).
-* Under the fold estimate `‖γ‖ ≍ s⁻²` it grows like `s²` (`TauCeti.isTheta_tailWeight`), so
-  `σ ≍ (1 + s)²` at `+∞`, and its square root grows like `s` (`TauCeti.isTheta_sqrt_tailWeight`);
-  the lower bound `s⁻² = O(‖γ‖)` alone gives `σ = O(s²)` (`TauCeti.isBigO_tailWeight`), and the
-  upper bound `‖γ‖ = O(s⁻²)` alone gives `s² = O(σ)` and `s = O(σ^{1/2})`
-  (`TauCeti.sq_isBigO_tailWeight`, `TauCeti.id_isBigO_sqrt_tailWeight`). Off the two ends the
-  weight is described by `TauCeti.tailWeight_def`.
-* Its derivative on the tail is `-⟪γ, γ'⟫ / ‖γ‖³` (`TauCeti.eventually_hasDerivAt_tailWeight`),
-  which is `O(s)` when moreover `γ' = O(s⁻³)` (`TauCeti.isBigO_inner_div_norm_pow_three`,
-  `TauCeti.isBigO_deriv_tailWeight`). The derivative of `σ^{1/2}`
-  (`TauCeti.eventually_hasDerivAt_sqrt_tailWeight`) is therefore bounded
-  (`TauCeti.isBigO_deriv_sqrt_tailWeight`). These `isBigO` bounds are only asymptotic, so they
-  say nothing about `σ` on a finite interval. Pointwise, `|(‖γ‖^{-1/2})'|` is at most
-  `(‖γ'‖ / ‖γ‖) ‖γ‖^{-1/2}` (`TauCeti.abs_deriv_sqrt_inv_norm_le`), and the lower bound
-  `s⁻² = O(‖γ‖)` with `γ' = O(s⁻³)` makes `‖γ'‖ / ‖γ‖` of order `s⁻¹`, hence bounded, at `+∞`
-  (`TauCeti.isBigO_norm_div_norm_inv`, `TauCeti.isBigO_norm_mul_inv_norm_one`). So for a `C¹`
-  velocity that does not vanish on `[a, ∞)`, these two fold estimates give
-  `|(σ^{1/2})'| ≤ K σ^{1/2}` on the whole line
-  (`TauCeti.exists_forall_abs_deriv_sqrt_tailWeight_le`), since `σ` is constant on `(-∞, a]`.
-  On a far tail `(s₀, ∞)`, where `γ` is differentiable
-  and nonzero and the bounds hold with `s₀ ≥ 1`, the product rule
-  `(σ^{1/2} ξ)' = σ^{1/2} ξ' + (σ^{1/2})' ξ` for a locally absolutely continuous `ξ`, together
-  with `‖ξ‖ = O(‖σ^{1/2} ξ‖)` there, makes the `W^{1,q}(s₀, ∞)` norm of `σ^{1/2} ξ` comparable to
-  the `L^q(s₀, ∞)` norms of `σ^{1/2} ξ` and `σ^{1/2} ξ'`.
+* For $`c > 0`, and $`\gamma` nonvanishing on $`(a, \infty)`, it is positive
+  ({forward}`TauCeti.tailWeight_pos`).
+* It is as smooth as $`\gamma` when $`\gamma` does not vanish on $`[a, \infty)`
+  ({forward}`TauCeti.contDiff_tailWeight`); in particular it is continuous
+  ({forward}`TauCeti.continuous_tailWeight`) and, for a $`C^1` velocity, locally Lipschitz
+  ({forward}`TauCeti.locallyLipschitz_tailWeight`).
+* Under the fold estimate $`\|\gamma\| \asymp s^{-2}` it grows like $`s^2`
+  ({forward}`TauCeti.isTheta_tailWeight`), so $`\sigma \asymp (1 + s)^2` at $`+\infty`, and its
+  square root grows like $`s` ({forward}`TauCeti.isTheta_sqrt_tailWeight`); the lower bound
+  $`s^{-2} = O(\|\gamma\|)` alone gives $`\sigma = O(s^2)` ({forward}`TauCeti.isBigO_tailWeight`),
+  and the upper bound $`\|\gamma\| = O(s^{-2})` alone gives $`s^2 = O(\sigma)` and
+  $`s = O(\sigma^{1/2})` ({forward}`TauCeti.sq_isBigO_tailWeight`,
+  {forward}`TauCeti.id_isBigO_sqrt_tailWeight`). Off the two ends the weight is described by
+  {forward}`TauCeti.tailWeight_def`.
+* Its derivative on the tail is $`-\langle \gamma, \gamma' \rangle / \|\gamma\|^3`
+  ({forward}`TauCeti.eventually_hasDerivAt_tailWeight`), which is $`O(s)` when moreover
+  $`\gamma' = O(s^{-3})` ({forward}`TauCeti.isBigO_inner_div_norm_pow_three`,
+  {forward}`TauCeti.isBigO_deriv_tailWeight`). The derivative of $`\sigma^{1/2}`
+  ({forward}`TauCeti.eventually_hasDerivAt_sqrt_tailWeight`) is therefore bounded
+  ({forward}`TauCeti.isBigO_deriv_sqrt_tailWeight`). These big-O bounds are only asymptotic, so
+  they say nothing about $`\sigma` on a finite interval. Pointwise, $`|(\|\gamma\|^{-1/2})'|` is at
+  most $`(\|\gamma'\| / \|\gamma\|) \|\gamma\|^{-1/2}`
+  ({forward}`TauCeti.abs_deriv_sqrt_inv_norm_le`), and the lower bound $`s^{-2} = O(\|\gamma\|)`
+  with $`\gamma' = O(s^{-3})` makes $`\|\gamma'\| / \|\gamma\|` of order $`s^{-1}`, hence bounded,
+  at $`+\infty` ({forward}`TauCeti.isBigO_norm_div_norm_inv`,
+  {forward}`TauCeti.isBigO_norm_mul_inv_norm_one`). So for a $`C^1` velocity that does not vanish on
+  $`[a, \infty)`, these two fold estimates give $`|(\sigma^{1/2})'| \le K \sigma^{1/2}` on the whole
+  line ({forward}`TauCeti.exists_forall_abs_deriv_sqrt_tailWeight_le`), since $`\sigma` is constant
+  on $`(-\infty, a]`. On a far tail $`(s_0, \infty)`, where $`\gamma` is differentiable and nonzero
+  and the bounds hold with $`s_0 \ge 1`, the product rule
+  $`(\sigma^{1/2} \xi)' = \sigma^{1/2} \xi' + (\sigma^{1/2})' \xi` for a locally absolutely
+  continuous $`\xi`, together with $`\|\xi\| = O(\|\sigma^{1/2} \xi\|)` there, makes the
+  $`W^{1,q}(s_0, \infty)` norm of $`\sigma^{1/2} \xi` comparable to the $`L^q(s_0, \infty)` norms of
+  $`\sigma^{1/2} \xi` and $`\sigma^{1/2} \xi'`.
 
-The `L^q` norms of the weighted space separate the two kinds of tangent data on the tail
-`(s₀, ∞)`, for `1 < q < ∞`:
+The $`L^q` norms of the weighted space separate the two kinds of tangent data on the tail
+$`(s_0, \infty)`, for $`1 < q < \infty`:
 
-* the translation variation `ξ = u_s` has `σ^{1/2} u_s ≍ s⁻¹` and lies in `L^q`
-  (`TauCeti.memLp_sqrt_tailWeight_smul`);
-* its longitudinal derivative is `σ ∇_s (Π_L u_s) = σ u_s'`, since `Π_L u_s = u_s`, and
-  `σ u_s' = O(s⁻¹)` lies in `L^q` as well (`TauCeti.memLp_tailWeight_smul_of_isBigO`);
-* a displacement `μ` from the degenerate critical point decaying no faster than `s⁻¹`, as the
-  center amplitude of the trajectory does, has `σ^{1/2} μ` bounded below and lies in no `L^q`
-  with `q < ∞`
-  (`TauCeti.not_memLp_sqrt_tailWeight_smul`). So these weighted norms measure differences from a
-  polynomial reference trajectory, not displacements from the degenerate critical point.
+* the translation variation $`\xi = u_s` has $`\sigma^{1/2} u_s \asymp s^{-1}` and lies in $`L^q`
+  ({forward}`TauCeti.memLp_sqrt_tailWeight_smul`);
+* its longitudinal derivative is $`\sigma \nabla_s (\Pi_L u_s) = \sigma u_s'`, since
+  $`\Pi_L u_s = u_s`, and $`\sigma u_s' = O(s^{-1})` lies in $`L^q` as well
+  ({forward}`TauCeti.memLp_tailWeight_smul_of_isBigO`);
+* a displacement $`\mu` from the degenerate critical point decaying no faster than $`s^{-1}`, as the
+  center amplitude of the trajectory does, has $`\sigma^{1/2} \mu` bounded below and lies in no
+  $`L^q` with $`q < \infty` ({forward}`TauCeti.not_memLp_sqrt_tailWeight_smul`). So these weighted
+  norms measure differences from a polynomial reference trajectory, not displacements from the
+  degenerate critical point.
 
-The longitudinal part of the weighted norm is compared with `σ Π_L ∇_s ξ` in
-`TauCeti.exists_eventually_forall_inv_norm_mul_norm_starProjectionSpanSingletonFDeriv_add_le`.
+The longitudinal part of the weighted norm is compared with $`\sigma \Pi_L \nabla_s \xi` in
+{name (scope := "TauCeti.Analysis.ODE.CenterEquation.LongitudinalProjection")}`TauCeti.exists_eventually_forall_inv_norm_mul_norm_starProjectionSpanSingletonFDeriv_add_le`.
 
 ## Main definitions
 
-* `TauCeti.tailWeight γ c a`: the weight equal to `c` on `(-∞, a]` and to `‖γ‖⁻¹` on
-  `[a + 1, ∞)`.
+* $`\operatorname{tailWeight}(\gamma, c, a)`: the weight equal to $`c` on $`(-\infty, a]` and to
+  $`\|\gamma\|^{-1}` on $`[a + 1, \infty)`.
 
 ## References
 
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
-  I*, arXiv:math/0111313, §§5–6, and *II*, arXiv:math/0505013 (degenerate ends at birth–death
+  I*, arXiv:math/0111313, §§5–6, and _II_, arXiv:math/0505013 (degenerate ends at birth–death
   points).
 -/
 
@@ -107,37 +121,40 @@ variable {E : Type*} [NormedAddCommGroup E] {γ γ' : ℝ → E} {c a s : ℝ}
 
 namespace TauCeti
 
-/-- **The weight of a degenerate tail.** The function equal to the constant `c` on `(-∞, a]` and to
-`‖γ s‖⁻¹` on `[a + 1, ∞)`, interpolated on `[a, a + 1]` by the smooth transition function. For
-the velocity `γ = u_s` of a trajectory with a degenerate end at `+∞` it is the weight of that
-end, `σ ≍ (1 + s)²`; the constant `c` is the weight at the nondegenerate end. -/
+/-- *The weight of a degenerate tail.* The function equal to the constant {lean}`c` on
+$`(-\infty, a]` and to {lean}`‖γ s‖⁻¹` on $`[a + 1, \infty)`, interpolated on $`[a, a + 1]` by the
+smooth transition function. For the velocity $`\gamma = u_s` of a trajectory with a degenerate end
+at $`+\infty` it is the weight of that end, $`\sigma \asymp (1 + s)^2`; the constant {lean}`c` is
+the weight at the nondegenerate end. -/
 def tailWeight (γ : ℝ → E) (c a : ℝ) (s : ℝ) : ℝ :=
   (1 - Real.smoothTransition (s - a)) * c + Real.smoothTransition (s - a) * ‖γ s‖⁻¹
 
-/-- The tail weight, unfolded: `(1 - χ(s - a)) c + χ(s - a) ‖γ s‖⁻¹` for the smooth transition
-function `χ`. This describes it on the interpolation interval `(a, a + 1)` too. -/
+/-- The tail weight, unfolded: $`(1 - \chi(s - a)) c + \chi(s - a) \|\gamma(s)\|^{-1}` for the
+smooth transition function $`\chi`. This describes it on the interpolation interval $`(a, a + 1)`
+too. -/
 theorem tailWeight_def :
     tailWeight γ c a s =
       (1 - Real.smoothTransition (s - a)) * c + Real.smoothTransition (s - a) * ‖γ s‖⁻¹ :=
   (rfl)
 
-/-- The tail weight is the constant `c` on `(-∞, a]`. -/
+/-- The tail weight is the constant {lean}`c` on $`(-\infty, a]`. -/
 @[simp] theorem tailWeight_of_le (h : s ≤ a) : tailWeight γ c a s = c := by
   simp [tailWeight, Real.smoothTransition.zero_of_nonpos (sub_nonpos.2 h)]
 
-/-- The tail weight is `‖γ‖⁻¹` on `[a + 1, ∞)`. -/
+/-- The tail weight is $`\|\gamma\|^{-1}` on $`[a + 1, \infty)`. -/
 @[simp] theorem tailWeight_of_add_one_le (h : a + 1 ≤ s) : tailWeight γ c a s = ‖γ s‖⁻¹ := by
   simp [tailWeight, Real.smoothTransition.one_of_one_le (le_sub_iff_add_le'.2 h)]
 
-/-- The tail weight is eventually constant at `-∞`. -/
+/-- The tail weight is eventually constant at $`-\infty`. -/
 theorem tailWeight_eventuallyEq_atBot : tailWeight γ c a =ᶠ[atBot] fun _ ↦ c :=
   (eventually_le_atBot a).mono fun _ ↦ tailWeight_of_le
 
-/-- The tail weight is eventually `‖γ‖⁻¹` at `+∞`. -/
+/-- The tail weight is eventually $`\|\gamma\|^{-1}` at $`+\infty`. -/
 theorem tailWeight_eventuallyEq_atTop : tailWeight γ c a =ᶠ[atTop] fun s ↦ ‖γ s‖⁻¹ :=
   (eventually_ge_atTop (a + 1)).mono fun _ ↦ tailWeight_of_add_one_le
 
-/-- The tail weight is positive when `c` is and `γ` does not vanish on `(a, ∞)`. -/
+/-- The tail weight is positive when {lean}`c` is and {lean}`γ` does not vanish on $`(a, \infty)`.
+-/
 theorem tailWeight_pos (hc : 0 < c) (hγ : ∀ s > a, γ s ≠ 0) (s : ℝ) : 0 < tailWeight γ c a s := by
   rcases le_or_gt s a with h | h
   · rw [tailWeight_of_le h]
@@ -147,7 +164,8 @@ theorem tailWeight_pos (hc : 0 < c) (hγ : ∀ s > a, γ s ≠ 0) (s : ℝ) : 0 
       (mul_pos (Real.smoothTransition.pos_of_pos (sub_pos.2 h))
         (inv_pos.2 (norm_pos_iff.2 (hγ s h))))
 
-/-- The tail weight is continuous when `γ` is and `γ` does not vanish on `[a, ∞)`. -/
+/-- The tail weight is continuous when {lean}`γ` is and {lean}`γ` does not vanish on $`[a, \infty)`.
+-/
 theorem continuous_tailWeight (hγ : Continuous γ) (hne : ∀ s ≥ a, γ s ≠ 0) :
     Continuous (tailWeight γ c a) := by
   refine continuous_iff_continuousAt.2 fun s ↦ ?_
@@ -159,20 +177,20 @@ theorem continuous_tailWeight (hγ : Continuous γ) (hne : ∀ s ≥ a, γ s ≠
     exact ((continuous_const.sub hχ).mul continuous_const).continuousAt.add (hχ.continuousAt.mul
       (hγ.continuousAt.norm.inv₀ (norm_ne_zero_iff.2 (hne s h))))
 
-/-- The tail weight is eventually nonnegative at `+∞`. -/
+/-- The tail weight is eventually nonnegative at $`+\infty`. -/
 theorem tailWeight_eventually_nonneg : 0 ≤ᶠ[atTop] tailWeight γ c a := by
   filter_upwards [tailWeight_eventuallyEq_atTop (γ := γ) (c := c) (a := a)] with s hs
   rw [Pi.zero_apply, hs]
   positivity
 
-/-- **The tail weight grows at most quadratically.** If `s⁻² = O(‖γ s‖)` as `s → ∞`, then
-`σ = O(s²)`. -/
+/-- *The tail weight grows at most quadratically.* If $`s^{-2} = O(\|\gamma s\|)` as
+$`s \to \infty`, then $`\sigma = O(s^2)`. -/
 theorem isBigO_tailWeight (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖γ s‖) :
     tailWeight γ c a =O[atTop] fun s ↦ s ^ 2 :=
   tailWeight_eventuallyEq_atTop.trans_isBigO hγ.inv_rev_pow
 
-/-- **The relative velocity under fold decay.** If `s⁻² = O(‖γ s‖)` and `γ' = O(s⁻³)` as
-`s → ∞`, then `‖γ' s‖ / ‖γ s‖ = O(s⁻¹)`. -/
+/-- *The relative velocity under fold decay.* If $`s^{-2} = O(\|\gamma s\|)` and
+$`\gamma' = O(s^{-3})` as $`s \to \infty`, then $`\|\gamma' s\| / \|\gamma s\| = O(s^{-1})`. -/
 theorem isBigO_norm_div_norm_inv (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖γ s‖)
     (hγ' : γ' =O[atTop] fun s : ℝ ↦ (s ^ 3)⁻¹) :
     (fun s ↦ ‖γ' s‖ / ‖γ s‖) =O[atTop] fun s : ℝ ↦ s⁻¹ := by
@@ -183,17 +201,18 @@ theorem isBigO_norm_div_norm_inv (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop]
     field_simp
   simpa only [div_eq_mul_inv] using hprod.trans_eventuallyEq hrate
 
-/-- **The relative rate of change is bounded under fold decay.** If `s⁻² = O(‖γ s‖)` and
-`γ' = O(s⁻³)` as `s → ∞`, then `‖γ'‖ / ‖γ‖` is bounded at `+∞`; this is the weak form of
-`TauCeti.isBigO_norm_div_norm_inv`. -/
+/-- *The relative rate of change is bounded under fold decay.* If $`s^{-2} = O(\|\gamma s\|)` and
+$`\gamma' = O(s^{-3})` as $`s \to \infty`, then $`\|\gamma'\| / \|\gamma\|` is bounded at
+$`+\infty`; this is the weak form of {name}`TauCeti.isBigO_norm_div_norm_inv`. -/
 theorem isBigO_norm_mul_inv_norm_one (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖γ s‖)
     (hγ' : γ' =O[atTop] fun s : ℝ ↦ (s ^ 3)⁻¹) :
     (fun s ↦ ‖γ' s‖ * ‖γ s‖⁻¹) =O[atTop] fun _ ↦ (1 : ℝ) := by
   simpa only [div_eq_mul_inv] using
     (isBigO_norm_div_norm_inv hγ hγ').trans (tendsto_inv_atTop_zero.isBigO_one ℝ)
 
-/-- **The fold estimates at `-∞` in the reversed coordinate.** If `s⁻² = O(‖γ s‖)` and
-`γ' = O(|s|⁻³)` as `s → -∞`, then `s⁻² = O(‖γ (-s)‖)` and `γ' (-s) = O(s⁻³)` as `s → ∞`. -/
+/-- *The fold estimates at $`-\infty` in the reversed coordinate.* If $`s^{-2} = O(\|\gamma s\|)`
+and $`\gamma' = O(|s|^{-3})` as $`s \to -\infty`, then $`s^{-2} = O(\|\gamma (-s)\|)` and
+$`\gamma' (-s) = O(s^{-3})` as $`s \to \infty`. -/
 theorem isBigO_comp_neg_of_fold_atBot (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atBot] fun s ↦ ‖γ s‖)
     (hγ' : γ' =O[atBot] fun s : ℝ ↦ (s ^ 3)⁻¹) :
     ((fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖γ (-s)‖) ∧
@@ -202,8 +221,9 @@ theorem isBigO_comp_neg_of_fold_atBot (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[a
     by simpa [Function.comp_def, Odd.neg_pow (by decide : Odd 3)] using
       hγ'.comp_tendsto tendsto_neg_atTop_atBot⟩
 
-/-- **The relative rate of change is bounded under fold decay at `-∞`.** If `s⁻² = O(‖γ s‖)` and
-`γ' = O(|s|⁻³)` as `s → -∞`, then `‖γ'‖ / ‖γ‖` is bounded at `-∞`. -/
+/-- *The relative rate of change is bounded under fold decay at $`-\infty`.* If
+$`s^{-2} = O(\|\gamma s\|)` and $`\gamma' = O(|s|^{-3})` as $`s \to -\infty`, then
+$`\|\gamma'\| / \|\gamma\|` is bounded at $`-\infty`. -/
 theorem isBigO_norm_mul_inv_norm_one_atBot
     (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atBot] fun s ↦ ‖γ s‖)
     (hγ' : γ' =O[atBot] fun s : ℝ ↦ (s ^ 3)⁻¹) :
@@ -212,14 +232,14 @@ theorem isBigO_norm_mul_inv_norm_one_atBot
   simpa only [Function.comp_def, neg_neg] using
     (isBigO_norm_mul_inv_norm_one h h').comp_tendsto tendsto_neg_atBot_atTop
 
-/-- **The tail weight grows quadratically.** If `‖γ s‖ ≍ s⁻²` as `s → ∞`, then `σ ≍ s²`,
-equivalently `σ ≍ (1 + s)²`. -/
+/-- *The tail weight grows quadratically.* If $`\|\gamma(s)\| \asymp s^{-2}` as $`s \to \infty`,
+then $`\sigma \asymp s^2`, equivalently $`\sigma \asymp (1 + s)^2`. -/
 theorem isTheta_tailWeight (hγ : (fun s ↦ ‖γ s‖) =Θ[atTop] fun s : ℝ ↦ (s ^ 2)⁻¹) :
     tailWeight γ c a =Θ[atTop] fun s ↦ s ^ 2 := by
   simpa only [inv_inv] using tailWeight_eventuallyEq_atTop.trans_isTheta hγ.inv
 
-/-- **The tail weight grows at least quadratically.** If `‖γ s‖ = O(s⁻²)` as `s → ∞` and `γ` is
-eventually nonzero, then `s² = O(σ)`. -/
+/-- *The tail weight grows at least quadratically.* If $`\|\gamma s\| = O(s^{-2})` as
+$`s \to \infty` and {lean}`γ` is eventually nonzero, then $`s^2 = O(\sigma)`. -/
 theorem sq_isBigO_tailWeight (hne : ∀ᶠ s in atTop, γ s ≠ 0)
     (hγ : (fun s ↦ ‖γ s‖) =O[atTop] fun s : ℝ ↦ (s ^ 2)⁻¹) :
     (fun s : ℝ ↦ s ^ 2) =O[atTop] tailWeight γ c a := by
@@ -227,23 +247,23 @@ theorem sq_isBigO_tailWeight (hne : ∀ᶠ s in atTop, γ s ≠ 0)
   simp only [inv_inv] at h
   exact h.trans_eventuallyEq tailWeight_eventuallyEq_atTop.symm
 
-/-- **The square root of the tail weight grows at least linearly.** If `‖γ s‖ = O(s⁻²)` as
-`s → ∞` and `γ` is eventually nonzero, then `s = O(σ^{1/2})`. -/
+/-- *The square root of the tail weight grows at least linearly.* If $`\|\gamma s\| = O(s^{-2})` as
+$`s \to \infty` and {lean}`γ` is eventually nonzero, then $`s = O(\sigma^{1/2})`. -/
 theorem id_isBigO_sqrt_tailWeight (hne : ∀ᶠ s in atTop, γ s ≠ 0)
     (hγ : (fun s ↦ ‖γ s‖) =O[atTop] fun s : ℝ ↦ (s ^ 2)⁻¹) :
     (fun s : ℝ ↦ s) =O[atTop] fun s ↦ √(tailWeight γ c a s) :=
   EventuallyEq.trans_isBigO ((eventually_ge_atTop 0).mono fun _ hs ↦ (Real.sqrt_sq hs).symm)
     ((sq_isBigO_tailWeight hne hγ).sqrt tailWeight_eventually_nonneg)
 
-/-- **A curve whose norm decays at most like `s⁻²` is eventually nonzero.** If
-`s⁻² = O(‖γ s‖)` as `s → ∞`, then `γ s ≠ 0` for all large `s`. -/
+/-- *A curve whose norm decays at most like $`s^{-2}` is eventually nonzero.* If
+$`s^{-2} = O(\|\gamma s\|)` as $`s \to \infty`, then $`\gamma s \ne 0` for all large $`s`. -/
 theorem eventually_ne_zero_of_inv_sq_isBigO
     (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖γ s‖) : ∀ᶠ s in atTop, γ s ≠ 0 :=
   (hγ.eventually_ne_zero ((eventually_gt_atTop 0).mono
     fun _ hs ↦ inv_ne_zero (pow_ne_zero 2 hs.ne'))).mono fun _ ↦ norm_ne_zero_iff.1
 
-/-- **The square root of the tail weight grows linearly.** If `‖γ s‖ ≍ s⁻²` as `s → ∞`, then
-`σ^{1/2} ≍ s`. -/
+/-- *The square root of the tail weight grows linearly.* If $`\|\gamma(s)\| \asymp s^{-2}` as
+$`s \to \infty`, then $`\sigma^{1/2} \asymp s`. -/
 theorem isTheta_sqrt_tailWeight (hγ : (fun s ↦ ‖γ s‖) =Θ[atTop] fun s : ℝ ↦ (s ^ 2)⁻¹) :
     (fun s ↦ √(tailWeight γ c a s)) =Θ[atTop] fun s ↦ s := by
   refine ⟨IsBigO.trans_eventuallyEq
@@ -251,11 +271,11 @@ theorem isTheta_sqrt_tailWeight (hγ : (fun s ↦ ‖γ s‖) =Θ[atTop] fun s :
     ((eventually_ge_atTop 0).mono fun _ hs ↦ Real.sqrt_sq hs),
     id_isBigO_sqrt_tailWeight (eventually_ne_zero_of_inv_sq_isBigO hγ.2) hγ.1⟩
 
-/-- **Displacements from the degenerate critical point are not in the weighted space.** If
-`‖γ s‖ = O(s⁻²)` as `s → ∞` and `γ` is eventually nonzero, then for every `μ` with
-`s⁻¹ = O(‖μ s‖)`, such as the displacement of a trajectory from its degenerate limit, the product
-`σ^{1/2} μ` is bounded below at `+∞`, and so lies in `L^q` on no half-line `(s₀, ∞)` with
-`0 < q < ∞`. -/
+/-- *Displacements from the degenerate critical point are not in the weighted space.* If
+$`\|\gamma s\| = O(s^{-2})` as $`s \to \infty` and {lean}`γ` is eventually nonzero, then for every
+{lean}`μ` with $`s^{-1} = O(\|\mu s\|)`, such as the displacement of a trajectory from its
+degenerate limit, the product $`\sigma^{1/2} \mu` is bounded below at $`+\infty`, and so lies in
+$`L^q` on no half-line $`(s_0, \infty)` with $`0 < q < \infty`. -/
 theorem not_memLp_sqrt_tailWeight_smul [NormedSpace ℝ E] (hne : ∀ᶠ s in atTop, γ s ≠ 0)
     (hγ : (fun s ↦ ‖γ s‖) =O[atTop] fun s : ℝ ↦ (s ^ 2)⁻¹) {μ : ℝ → E}
     (hμ : (fun s : ℝ ↦ s⁻¹) =O[atTop] fun s ↦ ‖μ s‖) {q : ℝ≥0∞} (hq : q ≠ 0) (hq' : q ≠ ∞)
@@ -268,10 +288,11 @@ theorem not_memLp_sqrt_tailWeight_smul [NormedSpace ℝ E] (hne : ∀ᶠ s in at
     exact mul_inv_cancel₀ hs.ne'
   · simp only [norm_smul, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- **The weighted translation variation is in `L^q`.** If `γ` is continuous, does not vanish on
-`[a, ∞)` and `‖γ s‖ = O(s⁻²)` as `s → ∞`, then `σ^{1/2} γ`, of norm `‖γ‖^{1/2} = O(s⁻¹)` on the
-tail, lies in `L^q` on every half-line `(s₀, ∞)` for `1 < q < ∞`. For the velocity `γ = u_s` of a
-trajectory this is the first term of the weighted norm of its translation variation. -/
+/-- *The weighted translation variation is in $`L^q`.* If {lean}`γ` is continuous, does not vanish
+on $`[a, \infty)` and $`\|\gamma s\| = O(s^{-2})` as $`s \to \infty`, then $`\sigma^{1/2} \gamma`,
+of norm $`\|\gamma\|^{1/2} = O(s^{-1})` on the tail, lies in $`L^q` on every half-line
+$`(s_0, \infty)` for $`1 < q < \infty`. For the velocity $`\gamma = u_s` of a trajectory this is the
+first term of the weighted norm of its translation variation. -/
 theorem memLp_sqrt_tailWeight_smul [NormedSpace ℝ E] (hγc : Continuous γ) (hne : ∀ s ≥ a, γ s ≠ 0)
     (hγ : (fun s ↦ ‖γ s‖) =O[atTop] fun s : ℝ ↦ (s ^ 2)⁻¹) {q : ℝ≥0∞} (hq : 1 < q)
     (hq' : q ≠ ∞) (s₀ : ℝ) :
@@ -290,12 +311,13 @@ theorem memLp_sqrt_tailWeight_smul [NormedSpace ℝ E] (hγc : Continuous γ) (h
   filter_upwards [eventually_gt_atTop 0] with s hs
   rw [Real.sqrt_inv, Real.sqrt_sq hs.le, Real.rpow_neg_one]
 
-/-- **The weighted longitudinal derivative of the translation variation is in `L^q`.** If `γ` is
-continuous and does not vanish on `[a, ∞)`, `γ'`, with values in any normed space, is continuous
-on `[s₀, ∞)`, `s⁻² = O(‖γ s‖)` and `γ' = O(s⁻³)` as `s → ∞`, then `σ γ' = O(s⁻¹)` lies in `L^q`
-on the half-line `(s₀, ∞)` for `1 < q < ∞`. For the velocity `γ = u_s` of a trajectory,
-`Π_L u_s = u_s`, so `σ γ'` is the longitudinal term `σ ∇_s (Π_L u_s)` of the weighted norm of the
-translation variation. -/
+/-- *The weighted longitudinal derivative of the translation variation is in $`L^q`.* If {lean}`γ`
+is continuous and does not vanish on $`[a, \infty)`, {lean}`γ'`, with values in any normed space, is
+continuous on $`[s_0, \infty)`, $`s^{-2} = O(\|\gamma s\|)` and $`\gamma' = O(s^{-3})` as
+$`s \to \infty`, then $`\sigma \gamma' = O(s^{-1})` lies in $`L^q` on the half-line $`(s_0, \infty)`
+for $`1 < q < \infty`. For the velocity $`\gamma = u_s` of a trajectory, $`\Pi_L u_s = u_s`, so
+$`\sigma \gamma'` is the longitudinal term $`\sigma \nabla_s (\Pi_L u_s)` of the weighted norm of
+the translation variation. -/
 theorem memLp_tailWeight_smul_of_isBigO {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {γ' : ℝ → F} (hγc : Continuous γ) (hne : ∀ s ≥ a, γ s ≠ 0) {s₀ : ℝ}
     (hγ'c : ContinuousOn γ' (Ici s₀))
@@ -315,7 +337,7 @@ theorem memLp_tailWeight_smul_of_isBigO {F : Type*} [NormedAddCommGroup F] [Norm
 
 variable [InnerProductSpace ℝ E]
 
-/-- The tail weight is `Cⁿ` when `γ` is and `γ` does not vanish on `[a, ∞)`. -/
+/-- The tail weight is $`C^n` when {lean}`γ` is and {lean}`γ` does not vanish on $`[a, \infty)`. -/
 theorem contDiff_tailWeight {n : ℕ∞} (hγ : ContDiff ℝ n γ) (hne : ∀ s ≥ a, γ s ≠ 0) :
     ContDiff ℝ n (tailWeight γ c a) := by
   refine contDiff_iff_contDiffAt.2 fun s ↦ ?_
@@ -327,13 +349,15 @@ theorem contDiff_tailWeight {n : ℕ∞} (hγ : ContDiff ℝ n γ) (hne : ∀ s 
     exact ((contDiff_const.sub hχ).mul contDiff_const).contDiffAt.add (hχ.contDiffAt.mul
       ((hγ.contDiffAt.norm ℝ (hne s h)).inv (norm_ne_zero_iff.2 (hne s h))))
 
-/-- The tail weight is locally Lipschitz when `γ` is `C¹` and does not vanish on `[a, ∞)`. -/
+/-- The tail weight is locally Lipschitz when {lean}`γ` is $`C^1` and does not vanish on
+$`[a, \infty)`. -/
 theorem locallyLipschitz_tailWeight (hγ : ContDiff ℝ 1 γ) (hne : ∀ s ≥ a, γ s ≠ 0) :
     LocallyLipschitz (tailWeight γ c a) :=
   (contDiff_tailWeight (n := 1) hγ hne).locallyLipschitz
 
-/-- **The derivative of `‖γ‖^{-1/2}`.** Where `γ` is differentiable and does not vanish, the
-derivative of `√‖γ‖⁻¹` is bounded by `(‖γ'‖ / ‖γ‖) √‖γ‖⁻¹`. -/
+/-- *The derivative of $`\|\gamma\|^{-1/2}`.* Where {lean}`γ` is differentiable and does not vanish,
+the derivative of $`\sqrt{\|\gamma\|^{-1}}` is bounded by
+$`(\|\gamma'\| / \|\gamma\|) \sqrt{\|\gamma\|^{-1}}`. -/
 theorem abs_deriv_sqrt_inv_norm_le (hd : DifferentiableAt ℝ γ s) (h0 : γ s ≠ 0) :
     |deriv (fun s ↦ √‖γ s‖⁻¹) s| ≤ ‖deriv γ s‖ * ‖γ s‖⁻¹ * √‖γ s‖⁻¹ := by
   have hn : 0 < ‖γ s‖ := norm_pos_iff.2 h0
@@ -360,8 +384,9 @@ theorem abs_deriv_sqrt_inv_norm_le (hd : DifferentiableAt ℝ γ s) (h0 : γ s �
         have := mul_nonneg (mul_nonneg (norm_nonneg (deriv γ s)) hσ.le) (Real.sqrt_nonneg ‖γ s‖⁻¹)
         linarith
 
-/-- **The derivative of the tail weight.** Where `γ` has derivative `γ'` and does not vanish, the
-tail weight eventually has derivative `-⟪γ, γ'⟫ / ‖γ‖³`, the derivative of `‖γ‖⁻¹`. -/
+/-- *The derivative of the tail weight.* Where {lean}`γ` has derivative {lean}`γ'` and does not
+vanish, the tail weight eventually has derivative
+$`-\langle \gamma, \gamma' \rangle / \|\gamma\|^3`, the derivative of $`\|\gamma\|^{-1}`. -/
 theorem eventually_hasDerivAt_tailWeight (hγ : ∀ᶠ s in atTop, HasDerivAt γ (γ' s) s)
     (hne : ∀ᶠ s in atTop, γ s ≠ 0) :
     ∀ᶠ s in atTop, HasDerivAt (tailWeight γ c a) (-(⟪γ s, γ' s⟫ / ‖γ s‖ ^ 3)) s := by
@@ -371,10 +396,11 @@ theorem eventually_hasDerivAt_tailWeight (hγ : ∀ᶠ s in atTop, HasDerivAt γ
   · exact (eventually_gt_nhds ha).mono fun r hr ↦ tailWeight_of_add_one_le hr.le
   · field_simp
 
-/-- **A bound for `⟪γ, γ'⟫ / ‖γ‖³`.** If `s⁻² = O(‖γ s‖)` and `γ' = O(s⁻³)` as `s → ∞`, then
-`⟪γ, γ'⟫ / ‖γ‖³ = O(s)`. Here `γ'` is any function; when it is the derivative of `γ` and `γ` does
-not vanish, this expression is, up to sign, the derivative of `‖γ‖⁻¹`
-(`TauCeti.eventually_hasDerivAt_tailWeight`). -/
+/-- *A bound for $`\langle \gamma, \gamma' \rangle / \|\gamma\|^3`.* If $`s^{-2} = O(\|\gamma s\|)`
+and $`\gamma' = O(s^{-3})` as $`s \to \infty`, then
+$`\langle \gamma, \gamma' \rangle / \|\gamma\|^3 = O(s)`. Here {lean}`γ'` is any function; when it
+is the derivative of {lean}`γ` and {lean}`γ` does not vanish, this expression is, up to sign, the
+derivative of $`\|\gamma\|^{-1}` ({name}`TauCeti.eventually_hasDerivAt_tailWeight`). -/
 theorem isBigO_inner_div_norm_pow_three (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖γ s‖)
     (hγ' : γ' =O[atTop] fun s : ℝ ↦ (s ^ 3)⁻¹) :
     (fun s ↦ ⟪γ s, γ' s⟫ / ‖γ s‖ ^ 3) =O[atTop] fun s ↦ s := by
@@ -390,9 +416,9 @@ theorem isBigO_inner_div_norm_pow_three (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O
   · filter_upwards [eventually_gt_atTop 0] with s hs
     field_simp
 
-/-- **The derivative of the square root of the tail weight.** Where `γ` has derivative `γ'` and
-does not vanish, `σ^{1/2}` eventually has derivative `σ' / (2 σ^{1/2})` with
-`σ' = -⟪γ, γ'⟫ / ‖γ‖³`. -/
+/-- *The derivative of the square root of the tail weight.* Where {lean}`γ` has derivative
+{lean}`γ'` and does not vanish, $`\sigma^{1/2}` eventually has derivative
+$`\sigma' / (2 \sigma^{1/2})` with $`\sigma' = -\langle \gamma, \gamma' \rangle / \|\gamma\|^3`. -/
 theorem eventually_hasDerivAt_sqrt_tailWeight (hγ : ∀ᶠ s in atTop, HasDerivAt γ (γ' s) s)
     (hne : ∀ᶠ s in atTop, γ s ≠ 0) :
     ∀ᶠ s in atTop, HasDerivAt (fun s ↦ √(tailWeight γ c a s))
@@ -401,8 +427,9 @@ theorem eventually_hasDerivAt_sqrt_tailWeight (hγ : ∀ᶠ s in atTop, HasDeriv
     with s hs h0 ha
   exact hs.sqrt (by rw [tailWeight_of_add_one_le ha]; exact inv_ne_zero (norm_ne_zero_iff.2 h0))
 
-/-- **The derivative of the tail weight grows at most linearly.** If `γ` eventually has
-derivative `γ'`, `s⁻² = O(‖γ s‖)` and `γ' = O(s⁻³)` as `s → ∞`, then `σ' = O(s)`. -/
+/-- *The derivative of the tail weight grows at most linearly.* If {lean}`γ` eventually has
+derivative {lean}`γ'`, $`s^{-2} = O(\|\gamma s\|)` and $`\gamma' = O(s^{-3})` as $`s \to \infty`,
+then $`\sigma' = O(s)`. -/
 theorem isBigO_deriv_tailWeight (hγd : ∀ᶠ s in atTop, HasDerivAt γ (γ' s) s)
     (hγ : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖γ s‖)
     (hγ' : γ' =O[atTop] fun s : ℝ ↦ (s ^ 3)⁻¹) :
@@ -411,13 +438,14 @@ theorem isBigO_deriv_tailWeight (hγd : ∀ᶠ s in atTop, HasDerivAt γ (γ' s)
   ((isBigO_inner_div_norm_pow_three hγ hγ').neg_left).congr'
     ((eventually_hasDerivAt_tailWeight hγd hne).mono fun _ hs ↦ hs.deriv.symm) EventuallyEq.rfl
 
-/-- **The square root of the tail weight has bounded derivative.** If `γ` eventually has
-derivative `γ'`, `‖γ s‖ ≍ s⁻²` and `γ' = O(s⁻³)` as `s → ∞`, then the derivative of `σ^{1/2}` is
-bounded at `+∞`. On a far tail `(s₀, ∞)` where this bound and `σ^{1/2} ≍ s` hold with `s₀ ≥ 1`,
-and `γ` is differentiable and nonzero, the product rule
-`(σ^{1/2} ξ)' = σ^{1/2} ξ' + (σ^{1/2})' ξ` for a locally absolutely continuous `ξ` therefore makes
-the `W^{1,q}(s₀, ∞)` norm of `σ^{1/2} ξ` comparable to the `L^q(s₀, ∞)` norms of `σ^{1/2} ξ` and
-`σ^{1/2} ξ'`. -/
+/-- *The square root of the tail weight has bounded derivative.* If {lean}`γ` eventually has
+derivative {lean}`γ'`, $`\|\gamma(s)\| \asymp s^{-2}` and $`\gamma' = O(s^{-3})` as $`s \to \infty`,
+then the derivative of $`\sigma^{1/2}` is bounded at $`+\infty`. On a far tail $`(s_0, \infty)`
+where this bound and $`\sigma^{1/2} \asymp s` hold with $`s_0 \ge 1`, and {lean}`γ` is
+differentiable and nonzero, the product rule
+$`(\sigma^{1/2} \xi)' = \sigma^{1/2} \xi' + (\sigma^{1/2})' \xi` for a locally absolutely continuous
+$`\xi` therefore makes the $`W^{1,q}(s_0, \infty)` norm of $`\sigma^{1/2} \xi` comparable to the
+$`L^q(s_0, \infty)` norms of $`\sigma^{1/2} \xi` and $`\sigma^{1/2} \xi'`. -/
 theorem isBigO_deriv_sqrt_tailWeight (hγd : ∀ᶠ s in atTop, HasDerivAt γ (γ' s) s)
     (hγ : (fun s ↦ ‖γ s‖) =Θ[atTop] fun s : ℝ ↦ (s ^ 2)⁻¹)
     (hγ' : γ' =O[atTop] fun s : ℝ ↦ (s ^ 3)⁻¹) :
@@ -433,9 +461,9 @@ theorem isBigO_deriv_sqrt_tailWeight (hγd : ∀ᶠ s in atTop, HasDerivAt γ (�
   · filter_upwards [eventually_gt_atTop 0] with s hs
     field_simp
 
-/-- **The square root of the tail weight varies slowly.** If `γ` is `C¹` and does not vanish on
-`[a, ∞)`, `s⁻² = O(‖γ s‖)` and `γ' = O(s⁻³)` as `s → ∞`, then `|(σ^{1/2})'| ≤ K σ^{1/2}` on the
-whole line for some constant `K`. -/
+/-- *The square root of the tail weight varies slowly.* If {lean}`γ` is $`C^1` and does not vanish
+on $`[a, \infty)`, $`s^{-2} = O(\|\gamma s\|)` and $`\gamma' = O(s^{-3})` as $`s \to \infty`, then
+$`|(\sigma^{1/2})'| \le K \sigma^{1/2}` on the whole line for some constant $`K`. -/
 theorem exists_forall_abs_deriv_sqrt_tailWeight_le (hγ : ContDiff ℝ 1 γ) (hne : ∀ s ≥ a, γ s ≠ 0)
     (hc : 0 < c) (hfold : (fun s : ℝ ↦ (s ^ 2)⁻¹) =O[atTop] fun s ↦ ‖γ s‖)
     (hfold' : deriv γ =O[atTop] fun s : ℝ ↦ (s ^ 3)⁻¹) :

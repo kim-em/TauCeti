@@ -11,28 +11,35 @@ public import Mathlib.Analysis.Normed.Group.Constructions
 public import TauCeti.Topology.MetricSpace.Ultra.Prod
 
 import TauCeti.Algebra.TrivSqZeroExt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dual numbers with the maximum norm
 
-The ring of dual numbers `K[ε]`, `ε ^ 2 = 0`, with the maximum norm `‖a + b ε‖ = max ‖a‖ ‖b‖`
-of its two coefficients (`TauCeti.MaxDualNumber`). Mathlib's `DualNumber K` carries the `ℓ¹`
-norm `‖a‖ + ‖b‖` instead, which is not ultrametric, so the maximum norm lives on a type synonym.
-Over a complete ultrametric normed ring `K` with `‖1‖ = 1` it is a complete ultrametric normed
-ring with `‖1‖ = 1` and `‖ε‖ = 1`, and its norm is not multiplicative since `ε * ε = 0`.
+The ring of dual numbers $`K[\varepsilon]`, $`\varepsilon^2 = 0`, with the maximum norm
+$`\|a + b \varepsilon\| = \max \|a\| \|b\|` of its two coefficients
+({forward}`TauCeti.MaxDualNumber`). Mathlib's {forward_lean}`DualNumber K` carries the
+$`\mathcal{l}^1` norm $`\|a\| + \|b\|` instead, which is not ultrametric, so the maximum norm lives
+on a type synonym. Over a complete ultrametric normed ring $`K` with $`\|1\| = 1` it is a complete
+ultrametric normed ring with $`\|1\| = 1` and $`\|\varepsilon\| = 1`, and its norm is not
+multiplicative since $`\varepsilon \cdot \varepsilon = 0`.
 
-It is a basic example of a nonreduced ultrametric Banach ring, built on Mathlib's `DualNumber K`
-(`TrivSqZeroExt K K`) through the ring identification `TauCeti.MaxDualNumber.ofDualNumber`, with
-canonical bounded inclusion `TauCeti.MaxDualNumber.inlHom` and projection
-`TauCeti.MaxDualNumber.fstHom` modulo nilpotents.
+It is a basic example of a nonreduced ultrametric Banach ring, built on Mathlib's
+{forward_lean}`DualNumber K` ({forward_lean}`TrivSqZeroExt K K`) through the ring identification
+{forward}`TauCeti.MaxDualNumber.ofDualNumber`, with canonical bounded inclusion
+{forward}`TauCeti.MaxDualNumber.inlHom` and projection {forward}`TauCeti.MaxDualNumber.fstHom`
+modulo nilpotents.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The dual numbers `K[ε]` with the maximum norm `‖a + b ε‖ = max ‖a‖ ‖b‖` of the two
-coefficients, in place of the `ℓ¹` norm Mathlib puts on `DualNumber K`. -/
+/-- The dual numbers $`K[\varepsilon]` with the maximum norm
+$`\|a + b \varepsilon\| = \max \|a\| \|b\|` of the two coefficients, in place of the
+$`\mathcal{l}^1` norm Mathlib puts on {lean}`DualNumber K`. -/
 @[expose] def MaxDualNumber (K : Type*) : Type _ := DualNumber K
 
 namespace MaxDualNumber
@@ -40,7 +47,7 @@ namespace MaxDualNumber
 variable {K : Type*} [NormedCommRing K] [IsUltrametricDist K]
 
 /-- The maximum norm of the coefficients of dual numbers is submultiplicative, because the norm of
-`K` is ultrametric: `‖a * d + b * c‖ ≤ max ‖a * d‖ ‖b * c‖`. -/
+{lean}`K` is ultrametric: $`\|a \cdot d + b \cdot c\| \le \max \|a \cdot d\| \|b \cdot c\|`. -/
 private theorem max_norm_mul_le (a b : DualNumber K) :
     max ‖(a * b).fst‖ ‖(a * b).snd‖ ≤ max ‖a.fst‖ ‖a.snd‖ * max ‖b.fst‖ ‖b.snd‖ := by
   rw [TrivSqZeroExt.fst_mul, DualNumber.snd_mul,
@@ -52,14 +59,14 @@ private theorem max_norm_mul_le (a b : DualNumber K) :
       (le_max_of_le_left (le_max_of_le_right (norm_mul_le _ _)))))
 
 /-- The ring structure of the dual numbers with the maximum norm of the coefficient pair, which
-is the norm of `K × K`. -/
+is the norm of $`K \times K`. -/
 noncomputable instance : NormedCommRing (MaxDualNumber K) where
   __ : NormedAddCommGroup (K × K) := inferInstance
   __ : CommRing (DualNumber K) := inferInstance
   -- The norm of `x` is by definition the maximum norm of its coefficients.
   norm_mul_le a b := by exact max_norm_mul_le a b
 
-/-- The identification of `MaxDualNumber K` with Mathlib's dual numbers, as rings. -/
+/-- The identification of {lean}`MaxDualNumber K` with Mathlib's dual numbers, as rings. -/
 def ofDualNumber : DualNumber K ≃+* MaxDualNumber K := RingEquiv.refl _
 
 /-- The norm of a dual number is the maximum of the norms of its two coefficients. -/
@@ -67,10 +74,10 @@ def ofDualNumber : DualNumber K ≃+* MaxDualNumber K := RingEquiv.refl _
 theorem norm_ofDualNumber (x : DualNumber K) :
     ‖ofDualNumber x‖ = max ‖x.fst‖ ‖x.snd‖ := (rfl)
 
-/-- The square-zero generator `ε` of `MaxDualNumber K`. -/
+/-- The square-zero generator $`\varepsilon` of {lean}`MaxDualNumber K`. -/
 def eps : MaxDualNumber K := ofDualNumber DualNumber.eps
 
-/-- The generator `ε` squares to zero, so `MaxDualNumber K` has nilpotents. -/
+/-- The generator $`\varepsilon` squares to zero, so {lean}`MaxDualNumber K` has nilpotents. -/
 @[simp]
 theorem eps_mul_eps : (eps * eps : MaxDualNumber K) = 0 := by
   rw [eps, ← map_mul, DualNumber.eps_mul_eps, map_zero]
@@ -81,35 +88,36 @@ instance : IsUltrametricDist (MaxDualNumber K) :=
 instance [CompleteSpace K] : CompleteSpace (MaxDualNumber K) :=
   inferInstanceAs (CompleteSpace (K × K))
 
-/-- The canonical ring inclusion `K →+* MaxDualNumber K`. -/
+/-- The canonical ring inclusion {lean}`K →+* MaxDualNumber K`. -/
 noncomputable def inlHom (K : Type*) [NormedCommRing K] [IsUltrametricDist K] :
     K →+* MaxDualNumber K :=
   ofDualNumber.toRingHom.comp (TrivSqZeroExt.inlHom K K)
 
-/-- The canonical ring projection `MaxDualNumber K →+* K`. -/
+/-- The canonical ring projection {lean}`MaxDualNumber K →+* K`. -/
 noncomputable def fstHom (K : Type*) [NormedCommRing K] [IsUltrametricDist K] :
     MaxDualNumber K →+* K :=
   (TrivSqZeroExt.fstHom ℕ K K).toRingHom.comp ofDualNumber.symm.toRingHom
 
-/-- Applying `MaxDualNumber.inlHom` embeds an element as the constant part in `MaxDualNumber K`. -/
+/-- Applying {name}`MaxDualNumber.inlHom` embeds an element as the constant part in
+{lean}`MaxDualNumber K`. -/
 @[simp]
 theorem inlHom_apply (x : K) : inlHom K x = ofDualNumber (TrivSqZeroExt.inl x) := by
   simp only [inlHom, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     TrivSqZeroExt.inlHom_apply]
 
-/-- Applying `MaxDualNumber.fstHom` extracts the constant coefficient of a dual number. -/
+/-- Applying {name}`MaxDualNumber.fstHom` extracts the constant coefficient of a dual number. -/
 @[simp]
 theorem fstHom_apply (y : MaxDualNumber K) : fstHom K y = (ofDualNumber.symm y).fst := by
   simp only [fstHom, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, AlgHom.toRingHom_eq_coe,
     RingHom.coe_coe, TrivSqZeroExt.fstHom_apply]
 
-/-- The canonical inclusion `MaxDualNumber.inlHom K` is bounded with constant `1` for the
+/-- The canonical inclusion {lean}`MaxDualNumber.inlHom K` is bounded with constant $`1` for the
 maximum norm. -/
 theorem isBounded_inlHom (K : Type*) [NormedCommRing K] [IsUltrametricDist K] :
     (inlHom K).IsBounded :=
   ⟨1, zero_lt_one, fun x ↦ by simp⟩
 
-/-- The canonical projection `MaxDualNumber.fstHom K` is bounded with constant `1` for the
+/-- The canonical projection {lean}`MaxDualNumber.fstHom K` is bounded with constant $`1` for the
 maximum norm. -/
 theorem isBounded_fstHom (K : Type*) [NormedCommRing K] [IsUltrametricDist K] :
     (fstHom K).IsBounded :=
@@ -118,12 +126,12 @@ theorem isBounded_fstHom (K : Type*) [NormedCommRing K] [IsUltrametricDist K] :
     rw [fstHom_apply, RingEquiv.symm_apply_apply, norm_ofDualNumber, one_mul]
     exact le_max_left _ _⟩
 
-/-- Projecting after `MaxDualNumber.inlHom` recovers the original element. -/
+/-- Projecting after {name}`MaxDualNumber.inlHom` recovers the original element. -/
 theorem fstHom_inlHom (x : K) : fstHom K (inlHom K x) = x := by
   rw [fstHom_apply, inlHom_apply, RingEquiv.symm_apply_apply, TrivSqZeroExt.fst_inl]
 
-/-- Every element of `MaxDualNumber K` differs from `inlHom K (fstHom K y)` by a nilpotent
-element. -/
+/-- Every element of {lean}`MaxDualNumber K` differs from {lean}`inlHom K (fstHom K y)` by a
+nilpotent element. -/
 theorem isNilpotent_sub_inlHom_fstHom (y : MaxDualNumber K) :
     IsNilpotent (y - inlHom K (fstHom K y)) := by
   rw [fstHom_apply, inlHom_apply]
@@ -137,13 +145,14 @@ variable [NormOneClass K]
 instance : NormOneClass (MaxDualNumber K) :=
   ⟨by rw [← map_one ofDualNumber, norm_ofDualNumber]; simp⟩
 
-/-- The generator `ε` has norm one, the norm of its only nonzero coefficient. -/
+/-- The generator $`\varepsilon` has norm one, the norm of its only nonzero coefficient. -/
 @[simp]
 theorem norm_eps : ‖(eps : MaxDualNumber K)‖ = 1 := by
   rw [eps, norm_ofDualNumber, DualNumber.fst_eps, DualNumber.snd_eps]
   simp
 
-/-- The maximum norm on the dual numbers is not multiplicative: `‖ε * ε‖ = 0` while `‖ε‖ = 1`. -/
+/-- The maximum norm on the dual numbers is not multiplicative:
+$`\|\varepsilon \cdot \varepsilon\| = 0` while $`\|\varepsilon\| = 1`. -/
 theorem not_normMulClass : ¬NormMulClass (MaxDualNumber K) := fun _ ↦ by
   simpa using norm_mul (eps : MaxDualNumber K) eps
 

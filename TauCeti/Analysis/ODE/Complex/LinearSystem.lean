@@ -19,49 +19,55 @@ import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Data.Nat.Choose.Sum
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order complex linear ODE systems in a Banach space
 
-This module develops existence, uniqueness, and Taylor-series representation for first-order
-complex linear differential systems `v'(z) = A(z) (v(z)) + b(z)` around an ordinary point `z₀ ∈ ℂ`
-in a complex Banach space `E`:
+This module develops existence, uniqueness, and Taylor-series representation for first-order complex
+linear differential systems $`v'(z) = A(z)(v(z)) + b(z)` around an ordinary point
+$`z_0 \in \mathbb{C}` in a complex Banach space $`E`:
 
-* **Formal Taylor coefficients**: `TauCeti.linearSystemCoeff` defines the factorial-scaled Taylor
-  coefficients `(n ! : ℂ)⁻¹ • iteratedDeriv n v z₀` of the formal solution series
-  `∑ₙ cₙ (z - z₀)ⁿ`, together with its recurrence, uniqueness characterization, and linearity in
-  `(b, v₀)`.
-* **Cauchy majorant convergence**: `TauCeti.le_radius_mkPiRingSeries_linearSystemCoeff` proves that
-  the formal solution series `TauCeti.mkPiRingSeries ℂ (TauCeti.linearSystemCoeff A b v₀)` has
-  convergence radius at least `r` whenever the coefficient series for `A` and `b` do.
-* **Global uniqueness**: On any open preconnected set `U ⊆ ℂ`, two holomorphic functions on `U` that
-  satisfy `v'(z) = A(z) (v(z)) + b(z)` near a point `z₀ ∈ U` where `A` is analytic and agree at
-  `z₀` coincide throughout `U`, with no regularity hypothesis on `b`
-  (`TauCeti.eqOn_of_hasDerivAt_clm_apply_add`).
-* **Existence on discs and on `ℂ`**: On an open extended disc `Metric.eball z₀ r` (`0 < r ≤ ∞`)
-  where `A` and `b` are holomorphic (or admit formal power series), every initial value `v₀`
-  determines a unique holomorphic solution represented by `TauCeti.linearSystemCoeff` across the
-  entire disc (`TauCeti.exists_hasFPowerSeriesOnBall_hasDerivAt_clm_apply_add`,
-  `TauCeti.exists_hasFPowerSeriesOnBall_hasDerivAt_clm_apply_add_of_hasFPowerSeriesOnBall`, and
-  `TauCeti.existsUnique_hasDerivAt_clm_apply_add` for entire systems).
+* *Formal Taylor coefficients*: {forward}`TauCeti.linearSystemCoeff` defines the factorial-scaled
+  Taylor coefficients $`(n!)^{-1} \cdot \operatorname{iteratedDeriv}(n, v, z_0)` of the formal
+  solution series $`\sum_n c_n (z - z_0)^n`, together with its recurrence, uniqueness
+  characterization, and linearity in $`(b, v_0)`.
+* *Cauchy majorant convergence*: {forward}`TauCeti.le_radius_mkPiRingSeries_linearSystemCoeff`
+  proves that the formal solution series
+  {forward_lean (ns := TauCeti)}`mkPiRingSeries ℂ (linearSystemCoeff A b v₀)` has convergence
+  radius at least $`r` whenever the coefficient series for $`A` and $`b` do.
+* *Global uniqueness*: On any open preconnected set $`U \subseteq \mathbb{C}`, two holomorphic
+  functions on $`U` that satisfy $`v'(z) = A(z)(v(z)) + b(z)` near a point $`z_0 \in U` where $`A`
+  is analytic and agree at $`z_0` coincide throughout $`U`, with no regularity hypothesis on $`b`
+  ({forward}`TauCeti.eqOn_of_hasDerivAt_clm_apply_add`).
+* *Existence on discs and on $`\mathbb{C}`*: On an open extended disc
+  {forward_lean (ns := TauCeti)}`Metric.eball (z₀ : ℂ) r` ($`0 < r \le \infty`) where $`A` and $`b`
+  are holomorphic (or admit formal power series), every initial value $`v_0` determines a unique
+  holomorphic solution represented by {forward}`TauCeti.linearSystemCoeff` across the entire disc
+  ({forward}`TauCeti.exists_hasFPowerSeriesOnBall_hasDerivAt_clm_apply_add`,
+  {forward}`TauCeti.exists_hasFPowerSeriesOnBall_hasDerivAt_clm_apply_add_of_hasFPowerSeriesOnBall`,
+  and {forward}`TauCeti.existsUnique_hasDerivAt_clm_apply_add` for entire systems).
 
 ## Implementation notes
 
-Full-disc convergence (`TauCeti.le_radius_mkPiRingSeries_linearSystemCoeff`) is proved directly by
-Cauchy's method of majorants: on every smaller radius `ρ < r`, choosing `m : ℕ` with `ρ * CA ≤ m`
-bounds `‖cₙ‖ ρⁿ` by `max ‖v₀‖ (ρ * Cb) * (n + m).choose m` via
-`Nat.one_add_mul_sum_range_add_choose_le`, whose weighted geometric series converges on `R < ρ` by
-`summable_choose_mul_geometric_of_norm_lt_one`. Termwise differentiation
-(`HasFPowerSeriesOnBall.deriv`) and Banach-space Cauchy products (`HasFPowerSeriesOnBall.clm_apply`)
-verify the differential equation on the disc, while global uniqueness on preconnected open domains
-combines local power-series vanishing at `z₀` with analytic continuation
-(`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`).
+Full-disc convergence ({forward}`TauCeti.le_radius_mkPiRingSeries_linearSystemCoeff`) is proved
+directly by Cauchy's method of majorants: on every smaller radius $`\rho < r`, choosing
+$`m : \mathbb{N}` with $`\rho \cdot \mathit{CA} \le m` bounds $`\|c_n\| \rho^n` by
+$`\max(\|v_0\|, \rho \cdot \mathit{Cb}) \cdot \binom{n + m}{m}` via
+{name}`Nat.one_add_mul_sum_range_add_choose_le`, whose weighted geometric series converges on
+$`R < \rho` by {name}`summable_choose_mul_geometric_of_norm_lt_one`. Termwise differentiation
+({name}`HasFPowerSeriesOnBall.deriv`) and Banach-space Cauchy products
+({name}`HasFPowerSeriesOnBall.clm_apply`) verify the differential equation on the disc, while global
+uniqueness on preconnected open domains combines local power-series vanishing at $`z_0` with
+analytic continuation ({name}`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`).
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997, Chapter 5, §1.1.
-* NIST Digital Library of Mathematical Functions, §2.7(i), <https://dlmf.nist.gov/2.7>.
-* E. A. Coddington and N. Levinson, *Theory of Ordinary Differential Equations*, 1955, Ch. 3, §6.
+* F. W. J. Olver, _Asymptotics and Special Functions_, A K Peters, 1997, Chapter 5, §1.1.
+* NIST Digital Library of Mathematical Functions, §2.7(i), {url}`https://dlmf.nist.gov/2.7`.
+* E. A. Coddington and N. Levinson, _Theory of Ordinary Differential Equations_, 1955, Ch. 3, §6.
 -/
 
 public noncomputable section
@@ -73,33 +79,33 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Formal Taylor coefficients of the solution to `v'(z) = A(z) (v(z)) + b(z)` with `v(z₀) = v₀`,
-given the Taylor coefficient sequences `A` and `b` around `z₀`. -/
+/-- Formal Taylor coefficients of the solution to $`v'(z) = A(z)(v(z)) + b(z)` with $`v(z_0) = v_0`,
+given the Taylor coefficient sequences {lean}`A` and {lean}`b` around $`z_0`. -/
 def linearSystemCoeff (A : ℕ → E →L[ℂ] E) (b : ℕ → E) (v₀ : E) : ℕ → E
   | 0 => v₀
   | n + 1 => ((n + 1 : ℂ))⁻¹ • (b n + ∑ k : Fin (n + 1), A (n - k) (linearSystemCoeff A b v₀ k))
 
-/-- The zeroth Taylor coefficient of the system solution is the initial value `v₀`. -/
+/-- The zeroth Taylor coefficient of the system solution is the initial value {lean}`v₀`. -/
 @[simp]
 theorem linearSystemCoeff_zero (A : ℕ → E →L[ℂ] E) (b : ℕ → E) (v₀ : E) :
     linearSystemCoeff A b v₀ 0 = v₀ := by
   rw [linearSystemCoeff]
 
-/-- Recurrence for the `(n + 1)`-st Taylor coefficient of a first-order linear system. -/
+/-- Recurrence for the $`(n + 1)`-st Taylor coefficient of a first-order linear system. -/
 theorem linearSystemCoeff_succ (A : ℕ → E →L[ℂ] E) (b : ℕ → E) (v₀ : E) (n : ℕ) :
     linearSystemCoeff A b v₀ (n + 1) =
       ((n + 1 : ℂ))⁻¹ • (b n + ∑ k ∈ Finset.range (n + 1),
         A (n - k) (linearSystemCoeff A b v₀ k)) := by
   rw [linearSystemCoeff, Fin.sum_univ_eq_sum_range (fun k ↦ A (n - k) (linearSystemCoeff A b v₀ k))]
 
-/-- Cleared-denominator form of `TauCeti.linearSystemCoeff_succ`. -/
+/-- Cleared-denominator form of {name}`TauCeti.linearSystemCoeff_succ`. -/
 theorem natCast_add_one_smul_linearSystemCoeff_succ (A : ℕ → E →L[ℂ] E) (b : ℕ → E) (v₀ : E)
     (n : ℕ) :
     ((n + 1 : ℂ)) • linearSystemCoeff A b v₀ (n + 1) =
       b n + ∑ k ∈ Finset.range (n + 1), A (n - k) (linearSystemCoeff A b v₀ k) := by
   rw [linearSystemCoeff_succ, smul_inv_smul₀ (Nat.cast_add_one_ne_zero n)]
 
-/-- Uniqueness characterization of `TauCeti.linearSystemCoeff` by its initial value and
+/-- Uniqueness characterization of {name}`TauCeti.linearSystemCoeff` by its initial value and
 cleared-denominator Cauchy-product recurrence. -/
 theorem eq_linearSystemCoeff_iff {A : ℕ → E →L[ℂ] E} {b c : ℕ → E} {v₀ : E} :
     c = linearSystemCoeff A b v₀ ↔
@@ -126,7 +132,8 @@ theorem linearSystemCoeff_zero_zero (A : ℕ → E →L[ℂ] E) :
   symm
   exact eq_linearSystemCoeff_iff.mpr ⟨rfl, fun n ↦ by simp⟩
 
-/-- `TauCeti.linearSystemCoeff` is additive in the forcing series `b` and initial value `v₀`. -/
+/-- {name}`TauCeti.linearSystemCoeff` is additive in the forcing series $`b` and initial value
+$`v_0`. -/
 theorem linearSystemCoeff_add (A : ℕ → E →L[ℂ] E) (b₁ b₂ : ℕ → E) (v₁ v₂ : E) :
     linearSystemCoeff A (b₁ + b₂) (v₁ + v₂) =
       linearSystemCoeff A b₁ v₁ + linearSystemCoeff A b₂ v₂ := by
@@ -136,7 +143,7 @@ theorem linearSystemCoeff_add (A : ℕ → E →L[ℂ] E) (b₁ b₂ : ℕ → E
     Finset.sum_add_distrib]
   abel
 
-/-- `TauCeti.linearSystemCoeff` commutes with complex scalar multiplication in `(b, v₀)`. -/
+/-- {name}`TauCeti.linearSystemCoeff` commutes with complex scalar multiplication in $`(b, v_0)`. -/
 theorem linearSystemCoeff_smul (A : ℕ → E →L[ℂ] E) (c : ℂ) (b : ℕ → E) (v₀ : E) :
     linearSystemCoeff A (c • b) (c • v₀) = c • linearSystemCoeff A b v₀ := by
   symm
@@ -144,12 +151,12 @@ theorem linearSystemCoeff_smul (A : ℕ → E →L[ℂ] E) (c : ℂ) (b : ℕ �
   simp only [Pi.smul_apply, smul_comm ((n + 1 : ℂ)) c,
     natCast_add_one_smul_linearSystemCoeff_succ, smul_add, Finset.smul_sum, map_smul]
 
-/-- `TauCeti.linearSystemCoeff` commutes with negation in `(b, v₀)`. -/
+/-- {name}`TauCeti.linearSystemCoeff` commutes with negation in $`(b, v_0)`. -/
 theorem linearSystemCoeff_neg (A : ℕ → E →L[ℂ] E) (b : ℕ → E) (v₀ : E) :
     linearSystemCoeff A (-b) (-v₀) = -linearSystemCoeff A b v₀ := by
   simpa using linearSystemCoeff_smul A (-1 : ℂ) b v₀
 
-/-- `TauCeti.linearSystemCoeff` commutes with subtraction in `(b, v₀)`. -/
+/-- {name}`TauCeti.linearSystemCoeff` commutes with subtraction in $`(b, v_0)`. -/
 theorem linearSystemCoeff_sub (A : ℕ → E →L[ℂ] E) (b₁ b₂ : ℕ → E) (v₁ v₂ : E) :
     linearSystemCoeff A (b₁ - b₂) (v₁ - v₂) =
       linearSystemCoeff A b₁ v₁ - linearSystemCoeff A b₂ v₂ := by
@@ -219,9 +226,9 @@ private theorem norm_linearSystemCoeff_mul_pow_le_mul_choose
           _ = (n + 1 : ℝ) * (μ₀ * ((n + 1 + m).choose m : ℝ)) := by ring
       exact le_of_mul_le_mul_left hbound (by positivity)
 
-/-- **Cauchy majorant convergence bound for first-order linear systems.** If the formal power series
-for `A` and `b` have convergence radius at least `r`, then so does the formal solution series
-`mkPiRingSeries ℂ (linearSystemCoeff A b v₀)`. -/
+/-- *Cauchy majorant convergence bound for first-order linear systems.* If the formal power series
+for {lean}`A` and {lean}`b` have convergence radius at least {lean}`r`, then so does the formal
+solution series {lean}`mkPiRingSeries ℂ (linearSystemCoeff A b v₀)`. -/
 theorem le_radius_mkPiRingSeries_linearSystemCoeff
     {A : ℕ → E →L[ℂ] E} {b : ℕ → E} (v₀ : E) {r : ℝ≥0∞}
     (hA : r ≤ (mkPiRingSeries ℂ A).radius) (hb : r ≤ (mkPiRingSeries ℂ b).radius) :
@@ -257,10 +264,11 @@ theorem le_radius_mkPiRingSeries_linearSystemCoeff
 
 variable [CompleteSpace E]
 
-/-- Any holomorphic function `v` on `Metric.eball z₀ r` (`0 < r ≤ ∞`) that satisfies
-`v'(z) = A(z) (v(z)) + b(z)` eventually near `z₀`, where `A` and `b` admit formal power series
-`mkPiRingSeries ℂ As` and `mkPiRingSeries ℂ bs` at `z₀`, is represented on `Metric.eball z₀ r` by
-`mkPiRingSeries ℂ (linearSystemCoeff As bs (v z₀))`. -/
+/-- Any holomorphic function {lean}`v` on {lean}`Metric.eball z₀ r` ($`0 < r \le \infty`) that
+satisfies $`v'(z) = A(z)(v(z)) + b(z)` eventually near {lean}`z₀`, where {lean}`A` and {lean}`b`
+admit formal power series {lean}`mkPiRingSeries ℂ As` and {lean}`mkPiRingSeries ℂ bs` at {lean}`z₀`,
+is represented on {lean}`Metric.eball z₀ r` by
+{lean}`mkPiRingSeries ℂ (linearSystemCoeff As bs (v z₀))`. -/
 theorem hasFPowerSeriesOnBall_of_hasDerivAt_clm_apply_add
     {A : ℂ → E →L[ℂ] E} {b v : ℂ → E} {As : ℕ → E →L[ℂ] E} {bs : ℕ → E}
     {z₀ : ℂ} {r : ℝ≥0∞} (hr : 0 < r)
@@ -289,9 +297,9 @@ theorem hasFPowerSeriesOnBall_of_hasDerivAt_clm_apply_add
     simpa [add_comm] using congrArg (FormalMultilinearSeries.coeff · n) hser
   exact hc ▸ hv_ps
 
-/-- If `A` and `b` are analytic at `z₀` and `v` satisfies `v'(z) = A(z) (v(z)) + b(z)` eventually
-near `z₀`, then the factorial-scaled iterated derivatives of `v` at `z₀` equal
-`TauCeti.linearSystemCoeff`. -/
+/-- If {lean}`A` and {lean}`b` are analytic at {lean}`z₀` and {lean}`v` satisfies
+$`v'(z) = A(z)(v(z)) + b(z)` eventually near {lean}`z₀`, then the factorial-scaled iterated
+derivatives of {lean}`v` at {lean}`z₀` equal {name}`TauCeti.linearSystemCoeff`. -/
 theorem inv_factorial_smul_iteratedDeriv_eq_linearSystemCoeff_of_hasDerivAt_clm_apply_add
     {A : ℂ → E →L[ℂ] E} {b v : ℂ → E} {z₀ : ℂ}
     (hA : AnalyticAt ℂ A z₀) (hb : AnalyticAt ℂ b z₀)
@@ -315,10 +323,10 @@ theorem inv_factorial_smul_iteratedDeriv_eq_linearSystemCoeff_of_hasDerivAt_clm_
   exact congrFun (mkPiRingSeries_inj.mp
     (hv_ps.hasFPowerSeriesAt.eq_formalMultilinearSeries hv_ps'.hasFPowerSeriesAt)) n
 
-/-- If `A` is analytic at `z₀ ∈ U`, then any two holomorphic functions `v₁, v₂` on an open
-preconnected set `U ⊆ ℂ` that satisfy `v'(z) = A(z) (v(z)) + b(z)` eventually near `z₀` and agree
-at `z₀` agree throughout `U`. No regularity hypothesis on `b` is needed, and `A` need only be
-analytic at `z₀`. -/
+/-- If {lean}`A` is analytic at $`z_0 \in U`, then any two holomorphic functions $`v_1, v_2` on an
+open preconnected set $`U \subseteq \mathbb{C}` that satisfy $`v'(z) = A(z)(v(z)) + b(z)` eventually
+near {lean}`z₀` and agree at {lean}`z₀` agree throughout {lean}`U`. No regularity hypothesis on
+{lean}`b` is needed, and {lean}`A` need only be analytic at {lean}`z₀`. -/
 theorem eqOn_of_hasDerivAt_clm_apply_add {A : ℂ → E →L[ℂ] E} {b v₁ v₂ : ℂ → E} {U : Set ℂ}
     {z₀ : ℂ} (hU : IsOpen U) (hU_conn : IsPreconnected U) (hz₀ : z₀ ∈ U)
     (hA : AnalyticAt ℂ A z₀)
@@ -347,10 +355,11 @@ theorem eqOn_of_hasDerivAt_clm_apply_add {A : ℂ → E →L[ℂ] E} {b v₁ v�
       hU_conn hz₀ hu_ps.eventually_eq_zero
   exact fun z hz ↦ sub_eq_zero.mp (hu_zero hz)
 
-/-- If `A` and `b` admit formal power series `mkPiRingSeries ℂ As` and `mkPiRingSeries ℂ bs` on
-`Metric.eball z₀ r`, then for every `v₀ : E` there exists a unique solution `v` of
-`v'(z) = A(z) (v(z)) + b(z)` on `Metric.eball z₀ r` with `v z₀ = v₀`, represented on the whole disc
-by `mkPiRingSeries ℂ (linearSystemCoeff As bs v₀)`. -/
+/-- If {lean}`A` and {lean}`b` admit formal power series {lean}`mkPiRingSeries ℂ As` and
+{lean}`mkPiRingSeries ℂ bs` on {lean}`Metric.eball z₀ r`, then for every $`v_0 : E` there exists a
+unique solution $`v` of $`v'(z) = A(z)(v(z)) + b(z)` on {lean}`Metric.eball z₀ r` with
+$`v z_0 = v_0`, represented on the whole disc by
+{lean}`mkPiRingSeries ℂ (linearSystemCoeff As bs v₀)`. -/
 theorem exists_hasFPowerSeriesOnBall_hasDerivAt_clm_apply_add_of_hasFPowerSeriesOnBall
     {A : ℂ → E →L[ℂ] E} {b : ℂ → E} {As : ℕ → E →L[ℂ] E} {bs : ℕ → E}
     {z₀ : ℂ} {r : ℝ≥0∞}
@@ -393,10 +402,12 @@ theorem exists_hasFPowerSeriesOnBall_hasDerivAt_clm_apply_add_of_hasFPowerSeries
     (Filter.eventually_of_mem heball_nhds hu) (Filter.eventually_of_mem heball_nhds hv_ode)
     (hu₀.trans hv₀.symm)
 
-/-- If `A : ℂ → E →L[ℂ] E` and `b : ℂ → E` are holomorphic on `Metric.eball z₀ r` (`0 < r ≤ ∞`),
-then for every `v₀ : E` there is a unique holomorphic solution `v` of `v'(z) = A(z) (v(z)) + b(z)`
-on `Metric.eball z₀ r` with `v z₀ = v₀`, represented on the whole disc by
-`mkPiRingSeries ℂ (linearSystemCoeff ... v₀)`. -/
+/-- If {lean}`A : ℂ → E →L[ℂ] E` and $`b : \mathbb{C} \to E` are holomorphic on
+{lean}`Metric.eball z₀ r` ($`0 < r \le \infty`), then for every $`v_0 : E` there is a unique
+holomorphic solution $`v` of $`v'(z) = A(z)(v(z)) + b(z)` on {lean}`Metric.eball z₀ r` with
+$`v z_0 = v_0`, represented on the whole disc by
+{lean}`mkPiRingSeries ℂ (linearSystemCoeff (fun m ↦ (m ! : ℂ)⁻¹ • iteratedDeriv m A z₀)
+(fun m ↦ (m ! : ℂ)⁻¹ • iteratedDeriv m b z₀) v₀)`. -/
 theorem exists_hasFPowerSeriesOnBall_hasDerivAt_clm_apply_add {A : ℂ → E →L[ℂ] E} {b : ℂ → E}
     {z₀ : ℂ} {r : ℝ≥0∞} (hr : 0 < r) (hA : DifferentiableOn ℂ A (Metric.eball z₀ r))
     (hb : DifferentiableOn ℂ b (Metric.eball z₀ r)) (v₀ : E) :
@@ -410,8 +421,10 @@ theorem exists_hasFPowerSeriesOnBall_hasDerivAt_clm_apply_add {A : ℂ → E →
   exists_hasFPowerSeriesOnBall_hasDerivAt_clm_apply_add_of_hasFPowerSeriesOnBall
     (hA.hasFPowerSeriesOnBall_eball hr) (hb.hasFPowerSeriesOnBall_eball hr) v₀
 
-/-- If `A : ℂ → E →L[ℂ] E` and `b : ℂ → E` are entire, then for every `z₀ : ℂ` and `v₀ : E` there
-is a unique `v : ℂ → E` satisfying `HasDerivAt v (A z (v z) + b z) z` everywhere and `v z₀ = v₀`. -/
+/-- If {lean}`A : ℂ → E →L[ℂ] E` and $`b : \mathbb{C} \to E` are entire, then for every
+$`z_0 : \mathbb{C}` and $`v_0 : E` there is a unique $`v : \mathbb{C} \to E` satisfying
+{lean}`fun (v : ℂ → E) (z : ℂ) => HasDerivAt v (A z (v z) + b z) z` everywhere and $`v z_0 = v_0`.
+-/
 theorem existsUnique_hasDerivAt_clm_apply_add {A : ℂ → E →L[ℂ] E} {b : ℂ → E}
     (hA : Differentiable ℂ A) (hb : Differentiable ℂ b) (z₀ : ℂ) (v₀ : E) :
     ∃! v : ℂ → E, (∀ z, HasDerivAt v (A z (v z) + b z) z) ∧ v z₀ = v₀ := by

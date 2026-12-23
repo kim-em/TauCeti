@@ -10,16 +10,19 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Topology.UnitInterval
 
 import Mathlib.Analysis.MeanInequalitiesPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of a multiplicative seminorm
 
-For a multiplicative seminorm `f` on a ring and `t ∈ [0, 1]`, the function equal to `f r ^ t` where
-`f r ≠ 0` and to `0` where `f r = 0` is again a multiplicative seminorm,
-`MulRingSeminorm.rpow f t`. For `0 < t` it is simply `r ↦ f r ^ t`
-(`MulRingSeminorm.rpow_apply_of_pos`); for `t = 0` it is `0` on the kernel of `f` and `1`
-elsewhere. The triangle inequality follows from the concavity estimate
-`(a + b) ^ t ≤ a ^ t + b ^ t` for `t ∈ [0, 1]`.
+For a multiplicative seminorm $`f` on a ring and $`t \in [0, 1]`, the function equal to $`f r^t`
+where $`f r \ne 0` and to $`0` where $`f r = 0` is again a multiplicative seminorm,
+{forward}`MulRingSeminorm.rpow` applied to $`f` and $`t`. For $`0 < t` it is simply
+$`r \mapsto f r^t` ({forward}`MulRingSeminorm.rpow_apply_of_pos`); for $`t = 0` it is $`0` on the
+kernel of $`f` and $`1` elsewhere. The triangle inequality follows from the concavity estimate
+$`(a + b)^t \le a^t + b^t` for $`t \in [0, 1]`.
 -/
 
 public section
@@ -30,8 +33,8 @@ namespace MulRingSeminorm
 
 variable {R : Type*} [NonAssocRing R]
 
-/-- The `t`-th power of a multiplicative seminorm `f`, for `t ∈ [0, 1]`: the seminorm equal to
-`f r ^ t` where `f r ≠ 0` and to `0` on the kernel of `f`. -/
+/-- The {lean}`t`-th power of a multiplicative seminorm {lean}`f`, for $`t \in [0, 1]`: the seminorm
+equal to $`f r^t` where $`f r \ne 0` and to $`0` on the kernel of {lean}`f`. -/
 noncomputable def rpow (f : MulRingSeminorm R) (t : I) : MulRingSeminorm R where
   toFun r := if f r = 0 then 0 else f r ^ (t : ℝ)
   map_zero' := by simp
@@ -65,7 +68,7 @@ theorem rpow_apply (f : MulRingSeminorm R) (t : I) (r : R) :
     f.rpow t r = if f r = 0 then 0 else f r ^ (t : ℝ) :=
   (rfl)
 
-/-- For `t > 0`, the `t`-th power of `f` is `r ↦ f r ^ t`. -/
+/-- For $`t > 0`, the {lean}`t`-th power of {lean}`f` is $`r \mapsto f r^t`. -/
 theorem rpow_apply_of_pos (f : MulRingSeminorm R) {t : I} (ht : 0 < t) (r : R) :
     f.rpow t r = f r ^ (t : ℝ) := by
   rw [rpow_apply]

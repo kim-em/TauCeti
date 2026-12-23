@@ -11,26 +11,28 @@ public import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Analysis.Normed.Group.Ultra
 import TauCeti.Analysis.Normed.Ring.Ultra
 
+set_option doc.verso true
+
 /-!
 # Multiplicative units of normed rings
 
-This file develops the ring-specific properties of `TauCeti.IsNormMulUnit`, whose definition
-and multiplicative closure properties live in `TauCeti.Analysis.Normed.Monoid.MulUnit`.
+This file develops the ring-specific properties of {name}`TauCeti.IsNormMulUnit`, whose definition
+and multiplicative closure properties live in {module}`TauCeti.Analysis.Normed.Monoid.MulUnit`.
 
-A nontrivial normed ring with a multiplicative unit has `‖1‖ = 1`. In a seminormed ring,
-a unit is multiplicative precisely when its inverse has reciprocal norm. Norm-preserving
-monoid homomorphisms between seminormed rings preserve multiplicative units, even when they are
-not onto, and along a contractive homomorphism scaling by the image of a multiplicative unit with
-`‖u‖ * c = 1` puts the product in the closed unit ball precisely when the cofactor has norm at
-most `c`. In a complete ultrametric norm-one ring, small
-perturbations of one are multiplicative units. More generally, an element `f` within less than
-`‖u‖` of a multiplicative unit `u` is again a multiplicative unit: it factors as
-`f = u * (1 - x)` with `x = u⁻¹ * (u - f)` of norm less than one, so its inverse is the Neumann
-series `∑ₙ xⁿ * u⁻¹`, of norm `‖u‖⁻¹`.
+A nontrivial normed ring with a multiplicative unit has $`\|1\| = 1`. In a seminormed ring, a unit
+is multiplicative precisely when its inverse has reciprocal norm. Norm-preserving monoid
+homomorphisms between seminormed rings preserve multiplicative units, even when they are not onto,
+and along a contractive homomorphism scaling by the image of a multiplicative unit with
+$`\|u\| \cdot c = 1` puts the product in the closed unit ball precisely when the cofactor has norm
+at most $`c`. In a complete ultrametric norm-one ring, small perturbations of one are multiplicative
+units. More generally, an element $`f` within less than $`\|u\|` of a multiplicative unit $`u` is
+again a multiplicative unit: it factors as $`f = u \cdot (1 - x)` with $`x = u^{-1} \cdot (u - f)`
+of norm less than one, so its inverse is the Neumann series $`\sum_n x^n \cdot u^{-1}`, of norm
+$`\|u\|^{-1}`.
 
 ## References
 
-* F. Martin, *Overconvergent subanalytic subsets in the framework of Berkovich spaces*,
+* F. Martin, _Overconvergent subanalytic subsets in the framework of Berkovich spaces_,
   J. Eur. Math. Soc. 18 (2016), Definition 1.20 and Lemma 1.21.
 -/
 
@@ -40,7 +42,7 @@ namespace TauCeti
 
 namespace IsNormMulUnit
 
-/-- A nontrivial normed ring with a multiplicative unit has `‖1‖ = 1`. -/
+/-- A nontrivial normed ring with a multiplicative unit has $`\|1\| = 1`. -/
 theorem norm_one {A : Type*} [NormedRing A] [Nontrivial A] {u : A} (hu : IsNormMulUnit u) :
     ‖(1 : A)‖ = 1 := by
   obtain ⟨v, rfl⟩ := hu.isUnit
@@ -53,7 +55,7 @@ section Units
 variable {R S : Type*} [SeminormedRing R] [SeminormedRing S]
 
 /-- In a seminormed ring, a unit is multiplicative precisely when its inverse has reciprocal norm.
-If `‖u‖ = 0` every norm vanishes and both sides hold. -/
+If $`\|u\| = 0` every norm vanishes and both sides hold. -/
 theorem _root_.Units.isNormMulUnit_iff_norm_inv (u : Rˣ) :
     IsNormMulUnit (u : R) ↔ ‖((u⁻¹ : Rˣ) : R)‖ = ‖(u : R)‖⁻¹ := by
   rcases eq_or_ne ‖(u : R)‖ 0 with hu0 | hu0
@@ -88,8 +90,8 @@ theorem map {u : R} (hu : IsNormMulUnit u) (φ : R →* S)
   apply (Units.isNormMulUnit_iff_norm_inv (Units.map φ v)).mpr
   exact (hφ _).trans (hv.trans (congrArg (·⁻¹) (hφ _).symm))
 
-/-- If `u : Rˣ` is a multiplicative unit with `‖(u : R)‖ * S₀ = R₀` and `‖a‖ < R₀`, then
-`‖((u⁻¹ : Rˣ) : R) * a‖ < S₀`. -/
+/-- If $`u : R^x` is a multiplicative unit with $`\|(u : R)\| \cdot S_0 = R_0` and $`\|a\| < R_0`,
+then $`\|((u^{-1} : R^x) : R) \cdot a\| < S_0`. -/
 theorem norm_units_inv_mul_lt {u : Rˣ} (hu : IsNormMulUnit (u : R)) {a : R} {S₀ R₀ : ℝ}
     (ha : ‖a‖ < R₀) (huS : ‖(u : R)‖ * S₀ = R₀) :
     ‖((u⁻¹ : Rˣ) : R) * a‖ < S₀ := by
@@ -102,8 +104,9 @@ theorem norm_units_inv_mul_lt {u : Rˣ} (hu : IsNormMulUnit (u : R)) {a : R} {S�
 
 end IsNormMulUnit
 
-/-- Along a contractive monoid homomorphism `φ`, scaling `b` by the image of a multiplicative unit
-`u` with `‖u‖ * c = 1` puts `φ u * b` in the closed unit ball precisely when `‖b‖ ≤ c`. -/
+/-- Along a contractive monoid homomorphism {lean}`φ`, scaling {lean}`b` by the image of a
+multiplicative unit {lean}`u` with $`\|u\| \cdot c = 1` puts {lean}`φ u * b` in the closed unit ball
+precisely when $`\|b\| \le c`. -/
 theorem _root_.Units.norm_map_unit_mul_le_one_iff {F : Type*} [FunLike F R S]
     [MonoidHomClass F R S] (u : Rˣ) (hu : IsNormMulUnit (u : R)) {c : ℝ} (hc : ‖(u : R)‖ * c = 1)
     {φ : F} (hφ : ∀ r, ‖φ r‖ ≤ ‖r‖) (b : S) :
@@ -143,22 +146,23 @@ theorem isNormMulUnit_one_add [HasSummableGeomSeries A] [IsUltrametricDist A] {a
   rw [hnorm, one_mul]
   exact norm_one_add_mul_of_norm_lt_one ha x
 
-/-- The factorization `f = u * (1 - u⁻¹ * (u - f))` behind the Neumann series criterion. -/
+/-- The factorization $`f = u \cdot (1 - u^{-1} \cdot (u - f))` behind the Neumann series criterion.
+-/
 private theorem eq_units_mul_one_sub (u : Aˣ) (f : A) :
     f = u * (1 - ((u⁻¹ : Aˣ) : A) * (u - f)) := by
   rw [mul_sub, mul_one, ← mul_assoc, Units.mul_inv, one_mul, sub_sub_cancel]
 
-/-- If `‖f - u‖ < ‖u‖` for a multiplicative unit `u`, then `u⁻¹ * (u - f)` has norm less than
-one. -/
+/-- If $`\|f - u\| < \|u\|` for a multiplicative unit {lean}`u`, then $`u^{-1} \cdot (u - f)` has
+norm less than one. -/
 private theorem norm_units_inv_mul_sub_lt_one {u : Aˣ} (hu : IsNormMulUnit (u : A)) {f : A}
     (hf : ‖f - u‖ < ‖(u : A)‖) : ‖((u⁻¹ : Aˣ) : A) * (u - f)‖ < 1 := by
   rw [hu.units_inv.norm_mul, (Units.isNormMulUnit_iff_norm_inv u).mp hu, norm_sub_rev,
     inv_mul_lt_one₀ ((norm_nonneg _).trans_lt hf)]
   exact hf
 
-/-- **Neumann series criterion.** In an ultrametric ring with summable geometric series,
-an element whose distance from a multiplicative unit `u` is less than `‖u‖` is a multiplicative
-unit. -/
+/-- *Neumann series criterion.* In an ultrametric ring with summable geometric series, an element
+whose distance from a multiplicative unit {lean}`u` is less than $`\|u\|` is a multiplicative unit.
+-/
 theorem IsNormMulUnit.of_norm_sub_lt [HasSummableGeomSeries A] [IsUltrametricDist A] {u f : A}
     (hu : IsNormMulUnit u) (hf : ‖f - u‖ < ‖u‖) : IsNormMulUnit f := by
   rcases subsingleton_or_nontrivial A with hA | hA
@@ -169,8 +173,9 @@ theorem IsNormMulUnit.of_norm_sub_lt [HasSummableGeomSeries A] [IsUltrametricDis
   rw [eq_units_mul_one_sub u f, sub_eq_add_neg]
   exact hu.mul (isNormMulUnit_one_add (by rw [norm_neg]; exact norm_units_inv_mul_sub_lt_one hu hf))
 
-/-- **The Neumann series of the inverse.** If `‖f - u‖ < ‖u‖` for a multiplicative unit `u`, then
-`x = u⁻¹ * (u - f)` has norm less than one and `f⁻¹ = ∑ₙ xⁿ * u⁻¹`. -/
+/-- *The Neumann series of the inverse.* If $`\|f - u\| < \|u\|` for a multiplicative unit
+{lean}`u`, then $`x = u^{-1} \cdot (u - f)` has norm less than one and
+$`f^{-1} = \sum_n x^n \cdot u^{-1}`. -/
 theorem IsNormMulUnit.hasSum_inverse_of_norm_sub_lt [HasSummableGeomSeries A] {u : Aˣ}
     (hu : IsNormMulUnit (u : A)) {f : A} (hf : ‖f - u‖ < ‖(u : A)‖) :
     HasSum (fun n : ℕ ↦ (((u⁻¹ : Aˣ) : A) * (u - f)) ^ n * ((u⁻¹ : Aˣ) : A))
@@ -182,8 +187,8 @@ theorem IsNormMulUnit.hasSum_inverse_of_norm_sub_lt [HasSummableGeomSeries A] {u
   rw [hf']
   exact (hasSum_geom_series_inverse _ (norm_units_inv_mul_sub_lt_one hu hf)).mul_right _
 
-/-- If `‖f - u‖ < ‖u‖` for a multiplicative unit `u`, then the inverse of `f` has norm
-`‖u‖⁻¹`. -/
+/-- If $`\|f - u\| < \|u\|` for a multiplicative unit {lean}`u`, then the inverse of {lean}`f` has
+norm {lean}`‖u‖⁻¹`. -/
 theorem IsNormMulUnit.norm_inverse_of_norm_sub_lt [HasSummableGeomSeries A] [IsUltrametricDist A]
     {u f : A} (hu : IsNormMulUnit u) (hf : ‖f - u‖ < ‖u‖) : ‖Ring.inverse f‖ = ‖u‖⁻¹ := by
   obtain ⟨v, rfl⟩ := (hu.of_norm_sub_lt hf).isUnit

@@ -18,58 +18,62 @@ set_option doc.verso true
 /-!
 # States of an order-unit space
 
-Let `E` be a real ordered vector space with a distinguished element `e`. A _state_ of `(E, e)` is
-a monotone (equivalently, positive) continuous linear functional `φ` with `φ e = 1`. This file
-defines the state space `TauCeti.OrderUnit.stateSpace e` as a subset of the weak-\* dual
-`WeakDual ℝ E`, so that convexity, closedness and compactness refer to the weak-\* topology. It is
-the space of points of a compact quantum metric space: the metric geometry of an order-unit space
-with a Lipschitz seminorm, in the sense of Rieffel, lives on its states.
+Let $`E` be a real ordered vector space with a distinguished element $`e`. A _state_ of $`(E, e)`
+is a monotone (equivalently, positive) continuous linear functional $`\varphi` with
+$`\varphi(e) = 1`. This file defines the state space
+{forward_lean}`TauCeti.OrderUnit.stateSpace e` as a subset of the weak-\* dual
+{forward_lean}`WeakDual ℝ E`, so that convexity, closedness and compactness refer to the weak-\*
+topology. It is the space of points of a compact quantum metric space: the metric geometry of an
+order-unit space with a Lipschitz seminorm, in the sense of Rieffel, lives on its states.
 
 Without a norm, the state space is convex and weak-\* closed, and its points are exactly the
-normalized positive continuous linear functionals `E →P[ℝ] ℝ`. When the norm of `E` is the
-order-unit norm of `e` (`TauCeti.IsOrderUnitNorm e`):
+normalized positive continuous linear functionals {forward_lean}`E →P[ℝ] ℝ`. When the norm of
+$`E` is the order-unit norm of $`e` ({forward_lean}`TauCeti.IsOrderUnitNorm e`):
 
-* a functional is a state exactly when `‖φ‖ = φ e = 1`;
-* states exist, by the Hahn–Banach theorem, and every state of a subspace containing `e` extends
-  to a state of `E`;
+* a functional is a state exactly when $`\|\varphi\| = \varphi(e) = 1`;
+* states exist, by the Hahn–Banach theorem, and every state of a subspace containing $`e`
+  extends to a state of $`E`;
 * the state space is weak-\* compact, by the Banach–Alaoglu theorem;
-* states detect the order and the norm: `0 ≤ a` exactly when `0 ≤ φ a` for every state `φ`, and
-  `‖a‖ = sup_φ |φ a|`, by separating `a` from the closed positive cone with a monotone
-  functional (`TauCeti.le_iff_forall_monotone_dual_le`).
+* states detect the order and the norm: $`0 \le a` exactly when $`0 \le \varphi(a)` for every
+  state $`\varphi`, and $`\|a\| = \sup_\varphi |\varphi(a)|`, by separating $`a` from the closed
+  positive cone with a monotone functional ({name}`TauCeti.le_iff_forall_monotone_dual_le`).
 
-The name `stateSpace` lives in the namespace `TauCeti.OrderUnit` because the state space of a
-C⋆-algebra, normalized by the norm rather than by a unit, is `TauCeti.stateSpace`.
+The definition {forward}`TauCeti.OrderUnit.stateSpace` lives in the order-unit namespace because
+the state space of a C⋆-algebra, normalized by the norm rather than by a unit, is
+{name (scope := "TauCeti.Analysis.CStarAlgebra.State.Space")}`TauCeti.stateSpace`.
 
 ## Main definitions
 
-* `TauCeti.OrderUnit.stateSpace e`: the monotone functionals in `WeakDual ℝ E` with `φ e = 1`.
+* {forward_lean}`TauCeti.OrderUnit.stateSpace e`: the monotone functionals in
+  {forward_lean}`WeakDual ℝ E` with $`\varphi(e) = 1`.
 
 ## Main results
 
-* `TauCeti.OrderUnit.convex_stateSpace`, `TauCeti.OrderUnit.isClosed_stateSpace`: the state space
-  is convex and weak-\* closed.
-* `TauCeti.OrderUnit.mem_stateSpace_iff_exists_positiveContinuousLinearMap`: states are the
-  normalized positive continuous linear functionals.
-* `TauCeti.OrderUnit.toWeakDual_comp_mem_stateSpace`: states pull back along unital monotone
-  continuous linear maps; in particular they restrict to subspaces containing `e`.
-* `TauCeti.OrderUnit.toWeakDual_inv_smul_mem_stateSpace`: a monotone functional `g` with
-  `0 < g e` normalizes to a state.
-* `TauCeti.IsOrderUnitNorm.mem_stateSpace_iff_norm_eq_one_and_apply_eq_one`: `φ` is a state iff
-  `‖φ‖ = φ e = 1`.
-* `TauCeti.IsOrderUnitNorm.stateSpace_nonempty`: existence of states.
-* `TauCeti.IsOrderUnitNorm.exists_extension_mem_stateSpace`: extension of states from subspaces
-  containing `e`.
-* `TauCeti.IsOrderUnitNorm.isCompact_stateSpace`: weak-\* compactness.
-* `TauCeti.IsOrderUnitNorm.exists_isMaxOn_isMinOn_apply`: evaluation at a vector attains its
-  maximum and minimum on the state space.
-* `TauCeti.IsOrderUnitNorm.nonneg_iff_forall_mem_stateSpace`,
-  `TauCeti.IsOrderUnitNorm.le_iff_forall_mem_stateSpace`,
-  `TauCeti.IsOrderUnitNorm.eq_iff_forall_mem_stateSpace`: states detect the order and separate
-  points.
-* `TauCeti.IsOrderUnitNorm.stateSpace_subsingleton_iff`: there is only one state exactly when
-  `e` spans `E`.
-* `TauCeti.IsOrderUnitNorm.norm_le_iff_forall_mem_stateSpace`,
-  `TauCeti.IsOrderUnitNorm.norm_eq_iSup_states`: the norm is the supremum of `|φ a|` over states.
+* {forward}`TauCeti.OrderUnit.convex_stateSpace`, {forward}`TauCeti.OrderUnit.isClosed_stateSpace`:
+  the state space is convex and weak-\* closed.
+* {forward}`TauCeti.OrderUnit.mem_stateSpace_iff_exists_positiveContinuousLinearMap`: states are
+  the normalized positive continuous linear functionals.
+* {forward}`TauCeti.OrderUnit.toWeakDual_comp_mem_stateSpace`: states pull back along unital
+  monotone continuous linear maps; in particular they restrict to subspaces containing $`e`.
+* {forward}`TauCeti.OrderUnit.toWeakDual_inv_smul_mem_stateSpace`: a monotone functional $`g`
+  with $`0 < g(e)` normalizes to a state.
+* {forward}`TauCeti.IsOrderUnitNorm.mem_stateSpace_iff_norm_eq_one_and_apply_eq_one`:
+  $`\varphi` is a state iff $`\|\varphi\| = \varphi(e) = 1`.
+* {forward}`TauCeti.IsOrderUnitNorm.stateSpace_nonempty`: existence of states.
+* {forward}`TauCeti.IsOrderUnitNorm.exists_extension_mem_stateSpace`: extension of states from
+  subspaces containing $`e`.
+* {forward}`TauCeti.IsOrderUnitNorm.isCompact_stateSpace`: weak-\* compactness.
+* {forward}`TauCeti.IsOrderUnitNorm.exists_isMaxOn_isMinOn_apply`: evaluation at a vector attains
+  its maximum and minimum on the state space.
+* {forward}`TauCeti.IsOrderUnitNorm.nonneg_iff_forall_mem_stateSpace`,
+  {forward}`TauCeti.IsOrderUnitNorm.le_iff_forall_mem_stateSpace`,
+  {forward}`TauCeti.IsOrderUnitNorm.eq_iff_forall_mem_stateSpace`: states detect the order and
+  separate points.
+* {forward}`TauCeti.IsOrderUnitNorm.stateSpace_subsingleton_iff`: there is only one state exactly
+  when $`e` spans $`E`.
+* {forward}`TauCeti.IsOrderUnitNorm.norm_le_iff_forall_mem_stateSpace`,
+  {forward}`TauCeti.IsOrderUnitNorm.norm_eq_iSup_states`: the norm is the supremum of
+  $`|\varphi(a)|` over states.
 
 ## References
 
@@ -92,10 +96,10 @@ variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [Preor
   {e : E} {φ : WeakDual ℝ E}
 
 variable (e) in
-/-- The *state space* of a real ordered topological vector space `E` with distinguished element
-`e`: the monotone continuous linear functionals `φ` with `φ e = 1`, as a subset of the weak-\* dual
-`WeakDual ℝ E`. When `e` is an order unit, these are the states of the order-unit space
-`(E, e)`. -/
+/-- The *state space* of a real ordered topological vector space {lean}`E` with distinguished
+element {lean}`e`: the monotone continuous linear functionals $`\varphi` with $`\varphi(e) = 1`, as
+a subset of the weak-\* dual {lean}`WeakDual ℝ E`. When {lean}`e` is an order unit, these are the
+states of the order-unit space $`(E, e)`. -/
 def stateSpace : Set (WeakDual ℝ E) :=
   {φ | Monotone φ ∧ φ e = 1}
 
@@ -166,8 +170,8 @@ theorem toWeakDual_mem_stateSpace_iff {ω : E →P[ℝ] ℝ} :
     StrongDual.toWeakDual (ω : E →L[ℝ] ℝ) ∈ stateSpace e ↔ ω e = 1 := by
   simpa [mem_stateSpace_iff, StrongDual.coe_toWeakDual] using fun _ => OrderHomClass.mono ω
 
-/-- The states of `(E, e)` are exactly the positive continuous linear functionals `E →P[ℝ] ℝ`
-with `ω e = 1`, viewed in the weak-\* dual. -/
+/-- The states of $`(E, e)` are exactly the positive continuous linear functionals
+{lean}`E →P[ℝ] ℝ` with $`\omega(e) = 1`, viewed in the weak-\* dual. -/
 theorem mem_stateSpace_iff_exists_positiveContinuousLinearMap :
     φ ∈ stateSpace e ↔
       ∃ ω : E →P[ℝ] ℝ, ω e = 1 ∧ StrongDual.toWeakDual (ω : E →L[ℝ] ℝ) = φ := by

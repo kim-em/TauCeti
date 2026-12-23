@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Ring.Units
 public import TauCeti.RingTheory.Ideal.Primitive
 
+set_option doc.verso true
+
 /-!
 # Closedness of primitive ideals
 
@@ -17,14 +19,14 @@ normalization of the identity's norm. Together with the primitive-ideal
 description of the radical, this realizes the radical as an intersection of
 closed two-sided ideals.
 
-The annihilator of the quotient by a maximal left ideal `J` consists of those
-`a` for which every right multiple `a * x` lies in `J`. Mathlib's
-`Submodule.annihilator_quotient` identifies this with a colon ideal, and
-`Ideal.IsMaximal.isClosed` gives the closedness of `J`.
+The annihilator of the quotient by a maximal left ideal $`J` consists of those
+$`a` for which every right multiple $`a \cdot x` lies in $`J`. Mathlib's
+{name}`Submodule.annihilator_quotient` identifies this with a colon ideal, and
+{name}`Ideal.IsMaximal.isClosed` gives the closedness of $`J`.
 
 ## References
 
-* Dales, *Banach Algebras and Automatic Continuity*, §§1.3–1.5.
+* Dales, _Banach Algebras and Automatic Continuity_, §§1.3–1.5.
 -/
 
 public section

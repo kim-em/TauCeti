@@ -17,6 +17,8 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 
+set_option doc.verso true
+
 /-!
 # The Riccati representation of Dirac scattering
 
@@ -24,15 +26,16 @@ The phased reflection of the upper-right scattering entry, divided by transmissi
 Riccati equation. Absolute continuity gives the time law for locally integrable coefficients.
 
 In the closed upper half-plane the real part of the Riccati primitive is nonnegative. For
-`Im z > 0`, the forward exponential envelope bounds the Riccati variable in `L²` by the potential.
-This bounds that real part, and hence the logarithm of the finite transmission coefficient, by the
-squared `L²` norm of the potential divided by `Im z`. For a potential square-integrable on the
-positive half-line, it also makes the potential times the Riccati variable absolutely integrable
-there, with a common integrable majorant above each positive imaginary height.
+$`\operatorname{Im} z > 0`, the forward exponential envelope bounds the Riccati variable in $`L^2`
+by the potential. This bounds that real part, and hence the logarithm of the finite transmission
+coefficient, by the squared $`L^2` norm of the potential divided by $`\operatorname{Im} z`. For a
+potential square-integrable on the positive half-line, it also makes the potential times the Riccati
+variable absolutely integrable there, with a common integrable majorant above each positive
+imaginary height.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -45,7 +48,8 @@ open scoped Interval InnerProductSpace
 
 namespace TauCeti
 
-/-- The ratio `r(t,z) = e^{2izt} conj b(t, conj z) / a(t,z)` for the Dirac scattering system. -/
+/-- The ratio $`r(t,z) = e^{2izt} \overline{b(t, \overline{z})} / a(t,z)` for the Dirac scattering
+system. -/
 def diracScatteringRiccati (q : ℝ → ℂ) (t : ℝ) (z : ℂ) : ℂ :=
   exp (2 * I * (t * z)) * conj (diracScatteringB q t (conj z)) / diracScatteringA q t z
 
@@ -62,7 +66,7 @@ theorem diracScatteringRiccati_congr_ae {q q' : ℝ → ℂ} {t : ℝ}
   simp only [diracScatteringRiccati_def, diracScatteringA_congr_ae h z,
     diracScatteringB_congr_ae h (conj z)]
 
-/-- The reflection coefficient `ρ(t,z) = b(t,z)/a(t,z)` for the Dirac scattering system. -/
+/-- The reflection coefficient $`\rho(t,z) = b(t,z)/a(t,z)` for the Dirac scattering system. -/
 def diracScatteringRho (q : ℝ → ℂ) (t : ℝ) (z : ℂ) : ℂ :=
   diracScatteringB q t z / diracScatteringA q t z
 
@@ -71,7 +75,7 @@ theorem diracScatteringRho_def (q : ℝ → ℂ) (t : ℝ) (z : ℂ) :
     diracScatteringRho q t z = diracScatteringB q t z / diracScatteringA q t z :=
   (rfl)
 
-/-- For `t ≥ 0` and `Im z ≥ 0`, `ρ(t, z) a(t, z) = b(t, z)`. -/
+/-- For $`t \ge 0` and $`\operatorname{Im} z \ge 0`, $`\rho(t, z) a(t, z) = b(t, z)`. -/
 theorem diracScatteringRho_mul_diracScatteringA {q : ℝ → ℂ} {t : ℝ} {z : ℂ}
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     diracScatteringRho q t z * diracScatteringA q t z = diracScatteringB q t z := by
@@ -104,9 +108,9 @@ theorem continuousOn_diracScatteringRho {T : ℝ} (hq : IntegrableOn q (Icc 0 T)
     (differentiable_diracScatteringA hq').continuous.continuousOn
     (fun _ hz ↦ diracScatteringA_ne_zero_of_im_nonneg hq hT hz)
 
-/-- On the real axis, `|a(T, x)|² (1 - |ρ(T, x)|²) = 1`: the form of
-`TauCeti.norm_diracScatteringA_sq_sub_norm_diracScatteringB_sq` in terms of the reflection
-coefficient `ρ = b / a`. -/
+/-- On the real axis, $`|a(T, x)|^2 (1 - |\rho(T, x)|^2) = 1`: the form of
+{name}`TauCeti.norm_diracScatteringA_sq_sub_norm_diracScatteringB_sq` in terms of the reflection
+coefficient $`\rho = b / a`. -/
 theorem norm_diracScatteringA_sq_mul_one_sub_norm_diracScatteringRho_sq {T : ℝ}
     (hq : IntegrableOn q (Icc 0 T)) (hT : 0 ≤ T) (x : ℝ) :
     ‖diracScatteringA q T x‖ ^ 2 * (1 - ‖diracScatteringRho q T x‖ ^ 2) = 1 := by
@@ -117,7 +121,8 @@ theorem norm_diracScatteringA_sq_mul_one_sub_norm_diracScatteringRho_sq {T : ℝ
   field_simp
   linarith
 
-/-- On the closed upper half-plane, the finite reflection coefficient satisfies `|ρ(T, z)| < 1`. -/
+/-- On the closed upper half-plane, the finite reflection coefficient satisfies $`|\rho(T, z)| < 1`.
+-/
 theorem norm_diracScatteringRho_lt_one {T : ℝ} {z : ℂ} (hq : IntegrableOn q (Icc 0 T))
     (hT : 0 ≤ T) (hz : 0 ≤ z.im) : ‖diracScatteringRho q T z‖ < 1 := by
   rw [diracScatteringRho_def, norm_div,
@@ -342,8 +347,8 @@ theorem diracScatteringRho_eq_integral
       ∫ s in (0 : ℝ)..t, q s * exp (2 * I * (s * z)) / diracScatteringA q s z ^ 2 :=
   diracScatteringRho_eq_integral_of_ne_zero hq ht (fun _ ↦ scatteringA_ne_zero hq hz)
 
-/-- In the closed upper half-plane, the phased potential divided by `a(s,z)^2` is interval
-integrable on `[0, t]` for a potential integrable there. -/
+/-- In the closed upper half-plane, the phased potential divided by $`a(s,z)^2` is interval
+integrable on $`[0, t]` for a potential integrable there. -/
 theorem intervalIntegrable_mul_cexp_div_diracScatteringA_sq
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     IntervalIntegrable (fun s ↦ q s * exp (2 * I * (s * z)) / diracScatteringA q s z ^ 2)
@@ -458,7 +463,7 @@ private theorem norm_riccatiForcing_le (hq : IntegrableOn q (Icc 0 t)) (hz : 0 �
           (pow_le_one₀ (norm_nonneg (diracScatteringRiccati q s z)) hr)) _
 
 /-- The Riccati variable is bounded by twice the potential convolved with the forward
-exponential kernel of decay rate `2 Im z`. -/
+exponential kernel of decay rate $`2 \operatorname{Im} z`. -/
 theorem norm_diracScatteringRiccati_le_integral
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
     ‖diracScatteringRiccati q t z‖ ≤
@@ -482,7 +487,7 @@ theorem norm_diracScatteringRiccati_le_integral
     have he : Continuous (fun s : ℝ ↦ Real.exp (-2 * z.im * (t - s))) := by fun_prop
     exact (hi.norm.continuousOn_mul he.continuousOn).const_mul _
 
-/-- In the closed upper half-plane, the Riccati variable is continuous on `[0, t]` for a potential
+/-- In the closed upper half-plane, the Riccati variable is continuous on $`[0, t]` for a potential
 integrable there. -/
 theorem continuousOn_diracScatteringRiccati_Icc (hq : IntegrableOn q (Icc 0 t))
     (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
@@ -498,7 +503,7 @@ theorem continuousOn_diracScatteringRiccati_Ici (hq : LocallyIntegrableOn q (Ici
   continuousOn_Ici_of_forall_Icc fun _ hT ↦ continuousOn_diracScatteringRiccati_Icc
     (hq.integrableOn_compact_subset Icc_subset_Ici_self isCompact_Icc) hT hz
 
-/-- In the closed upper half-plane, the real part of the Riccati primitive on `[0, t]` is
+/-- In the closed upper half-plane, the real part of the Riccati primitive on $`[0, t]` is
 nonnegative. -/
 theorem re_intervalIntegral_mul_diracScatteringRiccati_nonneg (hq : IntegrableOn q (Icc 0 t))
     (ht : 0 ≤ t) (hz : 0 ≤ z.im) :
@@ -507,8 +512,9 @@ theorem re_intervalIntegral_mul_diracScatteringRiccati_nonneg (hq : IntegrableOn
   rwa [diracScatteringA_eq_exp_integral_mul_riccati hq ht hz, Complex.norm_exp,
     Real.one_le_exp_iff] at ha
 
-/-- For `t ≥ 0` and `Im z > 0`, the real part of the Riccati primitive on `[0, t]` is at most the
-squared `L²` norm of the potential on `[0, t]` divided by `Im z`. -/
+/-- For $`t \ge 0` and $`\operatorname{Im} z > 0`, the real part of the Riccati primitive on
+$`[0, t]` is at most the squared $`L^2` norm of the potential on $`[0, t]` divided by
+$`\operatorname{Im} z`. -/
 theorem re_intervalIntegral_mul_diracScatteringRiccati_le
     (hq : MemLp q 2 (volume.restrict (Icc 0 t))) (ht : 0 ≤ t) (hz : 0 < z.im) :
     (∫ s in (0 : ℝ)..t, q s * diracScatteringRiccati q s z).re ≤
@@ -528,8 +534,9 @@ theorem re_intervalIntegral_mul_diracScatteringRiccati_le
   have hz' := hz.ne'
   exact hp.trans_eq (by field_simp)
 
-/-- For `t ≥ 0` and `Im z > 0`, the logarithm of the norm of the finite transmission coefficient
-is at most the squared `L²` norm of the potential on `[0, t]` divided by `Im z`. -/
+/-- For $`t \ge 0` and $`\operatorname{Im} z > 0`, the logarithm of the norm of the finite
+transmission coefficient is at most the squared $`L^2` norm of the potential on $`[0, t]` divided by
+$`\operatorname{Im} z`. -/
 theorem log_norm_diracScatteringA_le_lpNorm_sq_div (hq : MemLp q 2 (volume.restrict (Icc 0 t)))
     (ht : 0 ≤ t) (hz : 0 < z.im) :
     Real.log ‖diracScatteringA q t z‖ ≤ lpNorm q 2 (volume.restrict (Icc 0 t)) ^ 2 / z.im := by
@@ -537,8 +544,8 @@ theorem log_norm_diracScatteringA_le_lpNorm_sq_div (hq : MemLp q 2 (volume.restr
     Complex.norm_exp, Real.log_exp]
   exact re_intervalIntegral_mul_diracScatteringRiccati_le hq ht hz
 
-/-- Above height `η ≥ 0`, the Riccati variable is dominated by twice the forward exponential
-integral of rate `2η` of the potential's norm on the positive half-line. -/
+/-- Above height $`\eta \ge 0`, the Riccati variable is dominated by twice the forward exponential
+integral of rate $`2\eta` of the potential's norm on the positive half-line. -/
 private theorem norm_diracScatteringRiccati_le_causalExpVolterra (hq : IntegrableOn q (Icc 0 t))
     {η : ℝ} (hη : 0 ≤ η) (hz : η ≤ z.im) (ht : 0 ≤ t) :
     ‖diracScatteringRiccati q t z‖ ≤
@@ -576,24 +583,25 @@ private theorem memLp_and_lpNorm_le_diracScatteringRiccati
   have hz' := hz.ne'
   field_simp
 
-/-- For a potential square-integrable on the positive half-line and `Im z > 0`, the Riccati
-variable is square-integrable on the positive half-line. -/
+/-- For a potential square-integrable on the positive half-line and $`\operatorname{Im} z > 0`, the
+Riccati variable is square-integrable on the positive half-line. -/
 theorem memLp_diracScatteringRiccati (hq : MemLp q 2 (volume.restrict (Ici 0)))
     (hz : 0 < z.im) :
     MemLp (fun s ↦ diracScatteringRiccati q s z) 2 (volume.restrict (Ici 0)) :=
   (memLp_and_lpNorm_le_diracScatteringRiccati hq hz).1
 
-/-- For a potential square-integrable on the positive half-line and `Im z > 0`, the `L²` norm of
-the Riccati variable on the positive half-line is at most `‖q‖₂ / Im z`. -/
+/-- For a potential square-integrable on the positive half-line and $`\operatorname{Im} z > 0`, the
+$`L^2` norm of the Riccati variable on the positive half-line is at most
+$`\|q\|_2 / \operatorname{Im} z`. -/
 theorem lpNorm_diracScatteringRiccati_le (hq : MemLp q 2 (volume.restrict (Ici 0)))
     (hz : 0 < z.im) :
     lpNorm (fun s ↦ diracScatteringRiccati q s z) 2 (volume.restrict (Ici 0)) ≤
       lpNorm q 2 (volume.restrict (Ici 0)) / z.im :=
   (memLp_and_lpNorm_le_diracScatteringRiccati hq hz).2
 
-/-- For a potential square-integrable on the positive half-line and a height `η > 0`, one
+/-- For a potential square-integrable on the positive half-line and a height $`\eta > 0`, one
 integrable function on the positive half-line dominates the potential times the Riccati variable
-for every `z` with `Im z ≥ η`; each such product is integrable there. -/
+for every $`z` with $`\operatorname{Im} z \ge \eta`; each such product is integrable there. -/
 theorem exists_integrableOn_majorant_mul_diracScatteringRiccati
     (hq : MemLp q 2 (volume.restrict (Ici 0))) {η : ℝ} (hη : 0 < η) :
     ∃ H : ℝ → ℝ, IntegrableOn H (Ioi 0) ∧
@@ -627,8 +635,8 @@ theorem exists_integrableOn_majorant_mul_diracScatteringRiccati
       with s hs
     exact hpoint s hs
 
-/-- For a potential square-integrable on the positive half-line and `Im z > 0`, the potential
-times the Riccati variable is absolutely integrable on the positive half-line. -/
+/-- For a potential square-integrable on the positive half-line and $`\operatorname{Im} z > 0`, the
+potential times the Riccati variable is absolutely integrable on the positive half-line. -/
 theorem integrableOn_mul_diracScatteringRiccati (hq : MemLp q 2 (volume.restrict (Ici 0)))
     (hz : 0 < z.im) :
     IntegrableOn (fun s ↦ q s * diracScatteringRiccati q s z) (Ioi 0) := by

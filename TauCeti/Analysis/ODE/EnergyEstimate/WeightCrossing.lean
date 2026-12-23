@@ -7,88 +7,99 @@ module
 
 public import TauCeti.Analysis.ODE.EnergyEstimate.Index
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the trajectory operator as a weight crosses an eigenvalue
 
-Let `A : ℝ → End(E)` be a continuous family of operators on a finite-dimensional real inner
-product space `E` with symmetric limits `A±` at `±∞`. Multiplication by `exp w` conjugates the
-trajectory operator `D_A u = u' + A u` on the weighted spaces `{u | exp w • u ∈ W^{1,2}}` to the
-unweighted trajectory operator `D_{A - w'}` (see `TauCeti.Analysis.ODE.EnergyEstimate.Weighted`).
-When the slope `w'` tends to `δ±` at `±∞`, the limits of `A - w'` are `A± - δ±`, which are
-invertible when `δ±` is not an eigenvalue of `A±`. For these non-exceptional weights the weighted
+Let $`A : \mathbb{R} \to \operatorname{End}(E)` be a continuous family of operators on a
+finite-dimensional real inner product space $`E` with symmetric limits $`A\pm` at $`\pm\infty`.
+Multiplication by $`\exp w` conjugates the trajectory operator $`D_A u = u' + A u` on the weighted
+spaces $`\{u \mid \exp(w) \cdot u \in W^{1,2}\}` to the unweighted trajectory operator $`D_{A - w'}`
+(see {module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Weighted`). When the slope $`w'` tends to
+$`\delta\pm` at $`\pm\infty`, the limits of $`A - w'` are $`A\pm - \delta\pm`, which are invertible
+when $`\delta\pm` is not an eigenvalue of $`A\pm`. For these non-exceptional weights the weighted
 operator is Fredholm, and this file computes its index:
 
-`ind D_{A - w'} = n_{< δ⁻}(A⁻) - n_{< δ⁺}(A⁺)`,
+$`\operatorname{ind}(D_{A - w'}) = n_{< \delta^-}(A^-) - n_{< \delta^+}(A^+)`,
 
-where `n_{< δ}(B)` is the number of eigenvalues of `B` below `δ`, counted with multiplicity
-(`index_trajectoryOperator_sub_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank`).
+where $`n_{< \delta}(B)` is the number of eigenvalues of $`B` below $`\delta`, counted with
+multiplicity
+({forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_sub_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank)}`index_trajectoryOperator_sub_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank`).
 This is the index formula for invertible symmetric limits
-(`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`)
-applied to the shifted limits, since the eigenvalues of `A± - δ±` are those of `A±` shifted by
-`-δ±` (`Module.End.pointSpectralSubspace_sub_smul_id`).
+({name}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`)
+applied to the shifted limits, since the eigenvalues of $`A\pm - \delta\pm` are those of $`A\pm`
+shifted by $`-\delta\pm` ({name}`Module.End.pointSpectralSubspace_sub_smul_id`).
 
-Consequently the index depends on the weight only through the position of its slopes relative to
-the spectra of the limits, and it changes only when a slope crosses an eigenvalue. A decay weight
-`exp (δ |s|)` has slopes `δ⁺ = δ` and `δ⁻ = -δ`; making it stronger moves `δ⁺` up and `δ⁻` down,
-and the index decreases by the number of eigenvalues of `A⁺` crossed by `δ⁺` plus the number of
-eigenvalues of `A⁻` crossed by `δ⁻`, counted with multiplicity
-(`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_pointSpectralSubspace_Ico`). In
-particular, as the weight increases through one exceptional value at either end, the index
+Consequently the index depends on the weight only through the position of its slopes relative to the
+spectra of the limits, and it changes only when a slope crosses an eigenvalue. A decay weight
+$`\exp (\delta |s|)` has slopes $`\delta^+ = \delta` and $`\delta^- = -\delta`; making it stronger
+moves $`\delta^+` up and $`\delta^-` down, and the index decreases by the number of eigenvalues of
+$`A^+` crossed by $`\delta^+` plus the number of eigenvalues of $`A^-` crossed by $`\delta^-`,
+counted with multiplicity
+({forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_pointSpectralSubspace_Ico`).
+In particular, as the weight increases through one exceptional value at either end, the index
 decreases by the multiplicity of the crossed eigenvalue
-(`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_eigenspace_atTop` and
-`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_eigenspace_atBot`).
-The weights below the spectral gap of `TauCeti.Analysis.ODE.EnergyEstimate.Weighted` cross no
-eigenvalue, and leave the index unchanged. The limits `A±` may have kernels: for small decay
-weights, with slopes `δ⁻ < 0 < δ⁺` closer to `0` than every nonzero eigenvalue of the respective
-limits, the index is `n⁻(A⁻) - n⁻(A⁺) - dim ker A⁺`, so the kernel of the limit at `+∞` is counted
-as negative and that at `-∞` as positive
-(`index_trajectoryOperator_sub_smul_id_eq_finrank_sub_finrank_sub_finrank_ker`, in
-`TauCeti.WeakDerivStep`).
+({forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_eigenspace_atTop` and
+{forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_eigenspace_atBot`). The
+weights below the spectral gap of {module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Weighted`
+cross no eigenvalue, and leave the index unchanged. The limits $`A\pm` may have kernels: for small
+decay weights, with slopes $`\delta^- < 0 < \delta^+` closer to $`0` than every nonzero eigenvalue
+of the respective limits, the index is $`n^-(A^-) - n^-(A^+) - \dim \ker A^+`, so the kernel of the
+limit at $`+\infty` is counted as negative and that at $`-\infty` as positive
+({forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_sub_smul_id_eq_finrank_sub_finrank_sub_finrank_ker)}`index_trajectoryOperator_sub_smul_id_eq_finrank_sub_finrank_sub_finrank_ker`,
+in {name}`TauCeti.WeakDerivStep`).
 
-For the symmetric weight `w(s) = δ log (cosh s)`, which is `δ |s|` up to a bounded error, the slope
-is `δ tanh s` and the index is `n_{< -δ}(A⁻) - n_{< δ}(A⁺)`
-(`index_trajectoryOperator_sub_mul_tanh_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank`).
-For a continuous family `B` with nonzero scalar limits `b± • id` the index is `dim E` when
-`b⁻ < 0 < b⁺`, `-dim E` when `b⁺ < 0 < b⁻`, and `0` otherwise
-(`TauCeti.WeakDerivStep.index_trajectoryOperator_of_tendsto_smul_id`). In particular, for a
-constant scalar coefficient `a • id` on `E` the index is `dim E` when `δ⁺ < a < δ⁻`,
-`-dim E` when `δ⁻ < a < δ⁺`, and `0` when `δ⁻` and `δ⁺` lie on the same side of `a`
-(`TauCeti.WeakDerivStep.index_trajectoryOperator_smul_id_sub_smul_id`); for `a = 0` the
-unweighted operator `d/ds`, which is not Fredholm when `E ≠ 0`, becomes Fredholm of index
-`-dim E` for decay weights and of index `dim E` for growth weights.
-In the scalar case `E = ℝ` with constant coefficient `a`, the operator `u ↦ u' + (a - δ tanh s) u`
-has index `0` for `|δ| < |a|` and index `-1` for `δ > |a|`: as `δ` increases through `|a|`, one
-of the two slopes `±δ` crosses the simple eigenvalue `a` of the limits.
+For the symmetric weight $`w(s) = \delta \log(\cosh(s))`, which is $`\delta |s|` up to a bounded
+error, the slope is $`\delta \tanh(s)` and the index is $`n_{< -\delta}(A^-) - n_{< \delta}(A^+)`
+({forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_sub_mul_tanh_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank)}`index_trajectoryOperator_sub_mul_tanh_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank`).
+For a continuous family $`B` with nonzero scalar limits $`b\pm \cdot id` the index is $`\dim E` when
+$`b^- < 0 < b^+`, $`-\dim E` when $`b^+ < 0 < b^-`, and $`0` otherwise
+({forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_of_tendsto_smul_id`). In particular, for a
+constant scalar coefficient $`a \cdot id` on $`E` the index is $`\dim E` when
+$`\delta^+ < a < \delta^-`, $`-\dim E` when $`\delta^- < a < \delta^+`, and $`0` when $`\delta^-`
+and $`\delta^+` lie on the same side of $`a`
+({forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_smul_id_sub_smul_id`); for $`a = 0` the
+unweighted operator $`d/ds`, which is not Fredholm when $`E \ne 0`, becomes Fredholm of index
+$`-\dim E` for decay weights and of index $`\dim E` for growth weights. In the scalar case
+$`E = \mathbb{R}` with constant coefficient $`a`, the operator
+$`u \mapsto u' + (a - \delta \tanh(s)) u` has index $`0` for $`|\delta| < |a|` and index $`-1` for
+$`\delta > |a|`: as $`\delta` increases through $`|a|`, one of the two slopes $`\pm\delta` crosses
+the simple eigenvalue $`a` of the limits.
 
 ## Main results
 
-In the namespace `TauCeti.WeakDerivStep`:
+In the namespace {name}`TauCeti.WeakDerivStep`:
 
-* `isFredholm_trajectoryOperator_sub_smul_id`: `D_{A - c}` is Fredholm for slopes `c` with
-  non-exceptional limits `δ±`.
-* `index_trajectoryOperator_sub_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank`: the index of
-  `D_{A - c}` for slopes `c` with non-exceptional limits `δ±` is `n_{< δ⁻}(A⁻) - n_{< δ⁺}(A⁺)`.
-* `index_trajectoryOperator_eq_add_finrank_pointSpectralSubspace_Ico`: moving the limits of the
-  slope outward changes the index by the number of eigenvalues crossed at the two ends.
-* `index_trajectoryOperator_eq_add_finrank_eigenspace_atTop`,
-  `index_trajectoryOperator_eq_add_finrank_eigenspace_atBot`: crossing one eigenvalue
-  at one end changes the index by its multiplicity.
-* `index_trajectoryOperator_sub_smul_id_eq_finrank_sub_finrank_sub_finrank_ker`: small decay
-  weights give the index `n⁻(A⁻) - n⁻(A⁺) - dim ker A⁺`.
-* `index_trajectoryOperator_sub_mul_tanh_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank`:
-  the index for the symmetric weight `δ log (cosh s)`.
-* `index_trajectoryOperator_of_tendsto_smul_id`: the index for nonzero scalar limits.
-* `index_trajectoryOperator_smul_id_sub_smul_id`: the index for a constant scalar coefficient on
-  `E`.
-* `index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id_eq_zero_of_abs_lt_abs`,
-  `index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id_eq_neg_one_of_abs_lt`: the scalar crossing,
-  index `0` below `|a|` and `-1` above it.
+* {forward (full := TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_sub_smul_id)}`isFredholm_trajectoryOperator_sub_smul_id`:
+  $`D_{A - c}` is Fredholm for slopes $`c` with non-exceptional limits $`\delta\pm`.
+* {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_sub_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank)}`index_trajectoryOperator_sub_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank`:
+  the index of $`D_{A - c}` for slopes $`c` with non-exceptional limits $`\delta\pm` is
+  $`n_{< \delta^-}(A^-) - n_{< \delta^+}(A^+)`.
+* {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_pointSpectralSubspace_Ico)}`index_trajectoryOperator_eq_add_finrank_pointSpectralSubspace_Ico`:
+  moving the limits of the slope outward changes the index by the number of eigenvalues crossed at
+  the two ends.
+* {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_eigenspace_atTop)}`index_trajectoryOperator_eq_add_finrank_eigenspace_atTop`,
+  {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_eigenspace_atBot)}`index_trajectoryOperator_eq_add_finrank_eigenspace_atBot`:
+  crossing one eigenvalue at one end changes the index by its multiplicity.
+* {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_sub_smul_id_eq_finrank_sub_finrank_sub_finrank_ker)}`index_trajectoryOperator_sub_smul_id_eq_finrank_sub_finrank_sub_finrank_ker`:
+  small decay weights give the index $`n^-(A^-) - n^-(A^+) - \dim \ker A^+`.
+* {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_sub_mul_tanh_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank)}`index_trajectoryOperator_sub_mul_tanh_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank`:
+  the index for the symmetric weight $`\delta \log(\cosh(s))`.
+* {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_of_tendsto_smul_id)}`index_trajectoryOperator_of_tendsto_smul_id`:
+  the index for nonzero scalar limits.
+* {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_smul_id_sub_smul_id)}`index_trajectoryOperator_smul_id_sub_smul_id`:
+  the index for a constant scalar coefficient on $`E`.
+* {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id_eq_zero_of_abs_lt_abs)}`index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id_eq_zero_of_abs_lt_abs`,
+  {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id_eq_neg_one_of_abs_lt)}`index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id_eq_neg_one_of_abs_lt`:
+  the scalar crossing, index $`0` below $`|a|` and $`-1` above it.
 
 ## References
 
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
-  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) **12** (1985), 409–447 (the index on weighted spaces
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
+  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) *12* (1985), 409–447 (the index on weighted spaces
   is locally constant in the weight and jumps at the exceptional weights by the dimension of the
   crossed asymptotic eigenspace).
 -/
@@ -106,11 +117,12 @@ namespace TauCeti.WeakDerivStep
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {A : ℝ → E →L[ℝ] E} {Aminus Aplus : E →L[ℝ] E}
 
-/-- **The weighted trajectory operator is Fredholm.** Let `A` be a continuous family of operators
-on a finite-dimensional real inner product space with symmetric limits `A±` at `±∞`, and let `c`
-be a continuous slope tending to `δ±` at `±∞`, where `δ±` is not an eigenvalue of `A±`. Then the
-trajectory operator `u ↦ u' + (A - c) u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is Fredholm. For
-`c = w'` this operator is the conjugate of `D_A` on the spaces weighted by `exp w`. -/
+/-- *The weighted trajectory operator is Fredholm.* Let {lean}`A` be a continuous family of
+operators on a finite-dimensional real inner product space with symmetric limits $`A\pm` at
+$`\pm\infty`, and let {lean}`c` be a continuous slope tending to $`\delta\pm` at $`\pm\infty`, where
+$`\delta\pm` is not an eigenvalue of $`A\pm`. Then the trajectory operator
+$`u \mapsto u' + (A - c) u` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is Fredholm. For
+$`c = w'` this operator is the conjugate of $`D_A` on the spaces weighted by $`\exp w`. -/
 theorem isFredholm_trajectoryOperator_sub_smul_id
     (hA : Continuous A) (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric)
     (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
@@ -131,13 +143,13 @@ theorem isFredholm_trajectoryOperator_sub_smul_id
     ⟨LinearMap.ker_eq_bot.1 (ker_sub_smul_id_eq_bot_of_not_hasEigenvalue hδminus),
       LinearMap.ker_eq_bot.1 (ker_sub_smul_id_eq_bot_of_not_hasEigenvalue hδplus)⟩
 
-/-- **The index on exponentially weighted spaces.** Let `A` be a continuous family of operators on
-a finite-dimensional real inner product space with symmetric limits `A±` at `±∞`, and let `c` be
-a continuous slope tending to `δ±` at `±∞`, where `δ±` is not an eigenvalue of `A±`. Then the
-index of the trajectory operator `u ↦ u' + (A - c) u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is the
-number of eigenvalues of `A⁻` below `δ⁻` minus the number of eigenvalues of `A⁺` below `δ⁺`,
-counted with multiplicity. For `c = w'` this operator is the conjugate of `D_A` on the spaces
-weighted by `exp w`. -/
+/-- *The index on exponentially weighted spaces.* Let {lean}`A` be a continuous family of operators
+on a finite-dimensional real inner product space with symmetric limits $`A\pm` at $`\pm\infty`, and
+let {lean}`c` be a continuous slope tending to $`\delta\pm` at $`\pm\infty`, where $`\delta\pm` is
+not an eigenvalue of $`A\pm`. Then the index of the trajectory operator $`u \mapsto u' + (A - c) u`
+from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is the number of eigenvalues of $`A^-` below
+$`\delta^-` minus the number of eigenvalues of $`A^+` below $`\delta^+`, counted with multiplicity.
+For $`c = w'` this operator is the conjugate of $`D_A` on the spaces weighted by $`\exp w`. -/
 theorem index_trajectoryOperator_sub_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank
     (hA : Continuous A) (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric)
     (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
@@ -174,12 +186,13 @@ theorem index_trajectoryOperator_sub_smul_id_eq_finrank_pointSpectralSubspace_su
       (hbot.sub (hcbot.smul_const I)) (htop.sub (hctop.smul_const I)) BL hBL,
     hshift, hshift]
 
-/-- **The index jumps by the eigenvalues crossed by the weight.** Let `c₁` and `c₂` be continuous
-slopes with non-exceptional limits for the symmetric limits `A±` of `A`, such that the limits of
-`c₂` lie outside those of `c₁`: `δ₂⁻ ≤ δ₁⁻` at `-∞` and `δ₁⁺ ≤ δ₂⁺` at `+∞`, as for a stronger
-decay weight. Then the index of `u ↦ u' + (A - c₁) u` exceeds that of `u ↦ u' + (A - c₂) u` by the
-number of eigenvalues of `A⁻` in `[δ₂⁻, δ₁⁻)` plus the number of eigenvalues of `A⁺` in
-`[δ₁⁺, δ₂⁺)`, counted with multiplicity. -/
+/-- *The index jumps by the eigenvalues crossed by the weight.* Let {lean}`c₁` and {lean}`c₂` be
+continuous slopes with non-exceptional limits for the symmetric limits $`A\pm` of {lean}`A`, such
+that the limits of {lean}`c₂` lie outside those of {lean}`c₁`: $`\delta_2^- \le \delta_1^-` at
+$`-\infty` and $`\delta_1^+ \le \delta_2^+` at $`+\infty`, as for a stronger decay weight. Then the
+index of $`u \mapsto u' + (A - c_1) u` exceeds that of $`u \mapsto u' + (A - c_2) u` by the number
+of eigenvalues of $`A^-` in $`[\delta_2^-, \delta_1^-)` plus the number of eigenvalues of $`A^+` in
+$`[\delta_1^+, \delta_2^+)`, counted with multiplicity. -/
 theorem index_trajectoryOperator_eq_add_finrank_pointSpectralSubspace_Ico
     (hA : Continuous A) (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric)
     (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
@@ -213,11 +226,13 @@ theorem index_trajectoryOperator_eq_add_finrank_pointSpectralSubspace_Ico
   push_cast
   ring
 
-/-- **Crossing one exceptional value at `+∞`.** Let `c₁` and `c₂` be continuous slopes with the
-same non-exceptional limit at `-∞`, and with limits `δ₁ < ν < δ₂` at `+∞`, where `ν` is the only
-eigenvalue of the symmetric limit `A⁺` in `[δ₁, δ₂]`. Then the index of `u ↦ u' + (A - c₁) u`
-exceeds that of `u ↦ u' + (A - c₂) u` by the multiplicity of `ν`: as the decay weight at `+∞`
-increases through `ν`, the index decreases by the dimension of the eigenspace of `A⁺` at `ν`. -/
+/-- *Crossing one exceptional value at $`+\infty`.* Let {lean}`c₁` and {lean}`c₂` be continuous
+slopes with the same non-exceptional limit at $`-\infty`, and with limits
+$`\delta_1 < \nu < \delta_2` at $`+\infty`, where {lean}`ν` is the only eigenvalue of the symmetric
+limit $`A^+` in $`[\delta_1, \delta_2]`. Then the index of $`u \mapsto u' + (A - c_1) u` exceeds
+that of $`u \mapsto u' + (A - c_2) u` by the multiplicity of {lean}`ν`: as the decay weight at
+$`+\infty` increases through {lean}`ν`, the index decreases by the dimension of the eigenspace of
+$`A^+` at {lean}`ν`. -/
 theorem index_trajectoryOperator_eq_add_finrank_eigenspace_atTop
     (hA : Continuous A) (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric)
     (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
@@ -245,12 +260,13 @@ theorem index_trajectoryOperator_eq_add_finrank_eigenspace_atTop
       hother,
     RCLike.ofReal_real_eq_id, id_eq]
 
-/-- **Crossing one exceptional value at `-∞`.** Let `c₁` and `c₂` be continuous slopes with the
-same non-exceptional limit at `+∞`, and with limits `δ₂ < ν < δ₁` at `-∞`, where `ν` is the only
-eigenvalue of the symmetric limit `A⁻` in `[δ₂, δ₁]`. Then the index of `u ↦ u' + (A - c₁) u`
-exceeds that of `u ↦ u' + (A - c₂) u` by the multiplicity of `ν`: as the decay weight at `-∞`
-strengthens, its slope decreasing through `ν`, the index decreases by the dimension of the
-eigenspace of `A⁻` at `ν`. -/
+/-- *Crossing one exceptional value at $`-\infty`.* Let {lean}`c₁` and {lean}`c₂` be continuous
+slopes with the same non-exceptional limit at $`+\infty`, and with limits
+$`\delta_2 < \nu < \delta_1` at $`-\infty`, where {lean}`ν` is the only eigenvalue of the symmetric
+limit $`A^-` in $`[\delta_2, \delta_1]`. Then the index of $`u \mapsto u' + (A - c_1) u` exceeds
+that of $`u \mapsto u' + (A - c_2) u` by the multiplicity of {lean}`ν`: as the decay weight at
+$`-\infty` strengthens, its slope decreasing through {lean}`ν`, the index decreases by the dimension
+of the eigenspace of $`A^-` at {lean}`ν`. -/
 theorem index_trajectoryOperator_eq_add_finrank_eigenspace_atBot
     (hA : Continuous A) (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric)
     (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
@@ -278,13 +294,14 @@ theorem index_trajectoryOperator_eq_add_finrank_eigenspace_atBot
       hother,
     RCLike.ofReal_real_eq_id, id_eq]
 
-/-- **The index for small decay weights.** Let `δminus > 0` be smaller than the absolute value of
-every negative eigenvalue of `A⁻`, let `δplus > 0` be smaller than every positive eigenvalue of
-`A⁺`, and let `c` be a continuous slope with limits `-δminus` at `-∞` and `δplus` at `+∞`, as for
-a decay weight equal to `δminus |s|` near `-∞` and to `δplus |s|` near `+∞`. Then the index of
-`u ↦ u' + (A - c) u` is the number of negative eigenvalues of `A⁻`, minus the number of negative
-eigenvalues of `A⁺`, minus the dimension of the kernel of `A⁺`: the kernel of the limit at `+∞`
-is counted as negative, and that at `-∞` as positive. -/
+/-- *The index for small decay weights.* Let {lean}`δminus > 0` be smaller than the absolute value
+of every negative eigenvalue of $`A^-`, let {lean}`δplus > 0` be smaller than every positive
+eigenvalue of $`A^+`, and let {lean}`c` be a continuous slope with limits {lean}`-δminus` at
+$`-\infty` and {lean}`δplus` at $`+\infty`, as for a decay weight equal to $`\delta^- |s|` near
+$`-\infty` and to $`\delta^+ |s|` near $`+\infty`. Then the index of $`u \mapsto u' + (A - c) u` is
+the number of negative eigenvalues of $`A^-`, minus the number of negative eigenvalues of $`A^+`,
+minus the dimension of the kernel of $`A^+`: the kernel of the limit at $`+\infty` is counted as
+negative, and that at $`-\infty` as positive. -/
 theorem index_trajectoryOperator_sub_smul_id_eq_finrank_sub_finrank_sub_finrank_ker
     (hA : Continuous A) (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric)
     (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
@@ -320,11 +337,12 @@ theorem index_trajectoryOperator_sub_smul_id_eq_finrank_sub_finrank_sub_finrank_
   push_cast
   ring
 
-/-- **The index for the symmetric weight `δ log (cosh s)`.** Let `A` be a continuous family with
-symmetric limits `A±`, and let `δ` be a real number such that `-δ` is not an eigenvalue of `A⁻`
-and `δ` is not an eigenvalue of `A⁺`. The weight `δ log (cosh s)`, which is `δ |s|` up to a
-bounded error, has slope `δ tanh s`, and the index of `u ↦ u' + (A - δ tanh s) u` is the number of
-eigenvalues of `A⁻` below `-δ` minus the number of eigenvalues of `A⁺` below `δ`. -/
+/-- *The index for the symmetric weight $`\delta \log(\cosh(s))`.* Let {lean}`A` be a continuous
+family with symmetric limits $`A\pm`, and let {lean}`δ` be a real number such that $`-\delta` is not
+an eigenvalue of $`A^-` and {lean}`δ` is not an eigenvalue of $`A^+`. The weight
+$`\delta \log(\cosh(s))`, which is $`\delta |s|` up to a bounded error, has slope
+$`\delta \tanh(s)`, and the index of $`u \mapsto u' + (A - \delta \tanh(s)) u` is the number of
+eigenvalues of $`A^-` below $`-\delta` minus the number of eigenvalues of $`A^+` below {lean}`δ`. -/
 theorem index_trajectoryOperator_sub_mul_tanh_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank
     (hA : Continuous A) (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric)
     (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
@@ -344,11 +362,11 @@ theorem index_trajectoryOperator_sub_mul_tanh_smul_id_eq_finrank_pointSpectralSu
 
 section Scalar
 
-/-- **The index for scalar limits.** Let `B` be a continuous family of operators on a
-finite-dimensional real inner product space `E` whose limits at `±∞` are nonzero scalars
-`b± • id`. Then the trajectory operator `u ↦ u' + B u` has index `dim E` when `b⁻ < 0 < b⁺`,
-`-dim E` when `b⁺ < 0 < b⁻`, and `0` when `b⁻` and `b⁺` have the same sign: each limit has the
-single eigenvalue `b±`, of multiplicity `dim E`. -/
+/-- *The index for scalar limits.* Let {lean}`B` be a continuous family of operators on a
+finite-dimensional real inner product space {lean}`E` whose limits at $`\pm\infty` are nonzero
+scalars $`b\pm \cdot id`. Then the trajectory operator $`u \mapsto u' + B u` has index $`\dim E`
+when $`b^- < 0 < b^+`, $`-\dim E` when $`b^+ < 0 < b^-`, and $`0` when $`b^-` and $`b^+` have the
+same sign: each limit has the single eigenvalue $`b\pm`, of multiplicity $`\dim E`. -/
 theorem index_trajectoryOperator_of_tendsto_smul_id {B : ℝ → E →L[ℝ] E} (hB : Continuous B)
     {bminus bplus : ℝ} (hbot : Tendsto B atBot (𝓝 (bminus • ContinuousLinearMap.id ℝ E)))
     (htop : Tendsto B atTop (𝓝 (bplus • ContinuousLinearMap.id ℝ E)))
@@ -387,13 +405,15 @@ theorem index_trajectoryOperator_of_tendsto_smul_id {B : ℝ → E →L[ℝ] E} 
       tendsto_const_nhds (hne hbminus) (hne hbplus) BL (by simpa using hBL),
     hfinrank, hfinrank]
 
-/-- **The scalar example.** For the constant coefficient `a • id` on a finite-dimensional real
-inner product space `E` and a continuous slope `c` with limits `δ±` different from `a`, the
-trajectory operator `u ↦ u' + (a - c) u` has index `dim E` when `δ⁺ < a < δ⁻`, `-dim E` when
-`δ⁻ < a < δ⁺`, and `0` when `δ⁻` and `δ⁺` lie on the same side of `a`. This is
-`index_trajectoryOperator_of_tendsto_smul_id` for the limits `(a - δ±) • id`. In particular, for
-`a = 0` the operator `d/ds`, which is not Fredholm on unweighted spaces when `E ≠ 0`, has index
-`-dim E` for decay weights (`δ⁻ < 0 < δ⁺`) and `dim E` for growth weights (`δ⁺ < 0 < δ⁻`). -/
+/-- *The scalar example.* For the constant coefficient $`a \cdot id` on a finite-dimensional real
+inner product space {lean}`E` and a continuous slope {lean}`c` with limits $`\delta\pm` different
+from {lean}`a`, the trajectory operator $`u \mapsto u' + (a - c) u` has index $`\dim E` when
+$`\delta^+ < a < \delta^-`, $`-\dim E` when $`\delta^- < a < \delta^+`, and $`0` when $`\delta^-`
+and $`\delta^+` lie on the same side of {lean}`a`. This is
+{name}`index_trajectoryOperator_of_tendsto_smul_id` for the limits $`(a - \delta\pm) \cdot id`. In
+particular, for $`a = 0` the operator $`d/ds`, which is not Fredholm on unweighted spaces when
+$`E \ne 0`, has index $`-\dim E` for decay weights ($`\delta^- < 0 < \delta^+`) and $`\dim E` for
+growth weights ($`\delta^+ < 0 < \delta^-`). -/
 theorem index_trajectoryOperator_smul_id_sub_smul_id (a : ℝ) {c : ℝ → ℝ} (hc : Continuous c)
     {δminus δplus : ℝ} (hcbot : Tendsto c atBot (𝓝 δminus)) (hctop : Tendsto c atTop (𝓝 δplus))
     (hminus : δminus ≠ a) (hplus : δplus ≠ a)
@@ -414,9 +434,9 @@ theorem index_trajectoryOperator_smul_id_sub_smul_id (a : ℝ) {c : ℝ → ℝ}
 
 variable {a δ : ℝ}
 
-/-- The index of the scalar operator `u ↦ u' + (a - δ tanh s) u`, by the scalar example
-`index_trajectoryOperator_smul_id_sub_smul_id` for the slope `δ tanh s`, whose limits are `∓δ`
-at `∓∞`. -/
+/-- The index of the scalar operator $`u \mapsto u' + (a - \delta \tanh(s)) u`, by the scalar
+example {name}`index_trajectoryOperator_smul_id_sub_smul_id` for the slope $`\delta \tanh(s)`, whose
+limits are $`\mp\delta` at $`\mp\infty`. -/
 private theorem index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id (h₁ : a ≠ -δ)
     (h₂ : a ≠ δ) (BL : Lp (ℝ →L[ℝ] ℝ) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hBL : BL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -429,9 +449,9 @@ private theorem index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id (h₁ : a 
       (by simpa using Real.tendsto_tanh_atTop.const_mul δ) h₁.symm h₂.symm BL hBL,
     Module.finrank_self, Nat.cast_one]
 
-/-- **The scalar crossing below the rate.** For `|δ| < |a|`, the operator
-`u ↦ u' + (a - δ tanh s) u` on `W^{1,2}(ℝ)`, the conjugate of `u ↦ u' + a u` on the spaces weighted
-by `exp (δ log (cosh s))`, has index `0`. -/
+/-- *The scalar crossing below the rate.* For $`|\delta| < |a|`, the operator
+$`u \mapsto u' + (a - \delta \tanh(s)) u` on $`W^{1,2}(\mathbb{R})`, the conjugate of
+$`u \mapsto u' + a u` on the spaces weighted by $`\exp(\delta \log(\cosh(s)))`, has index $`0`. -/
 theorem index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id_eq_zero_of_abs_lt_abs
     (hδa : |δ| < |a|) (BL : Lp (ℝ →L[ℝ] ℝ) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hBL : BL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -445,9 +465,9 @@ theorem index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id_eq_zero_of_abs_lt_
   · simp [show ¬a < -δ by linarith, show ¬a < δ by linarith]
   · simp [show a < -δ by linarith, show a < δ by linarith]
 
-/-- **The scalar crossing above the rate.** For `δ > |a|`, the operator
-`u ↦ u' + (a - δ tanh s) u` on `W^{1,2}(ℝ)`, the conjugate of `u ↦ u' + a u` on the spaces weighted
-by `exp (δ log (cosh s))`, has index `-1`. -/
+/-- *The scalar crossing above the rate.* For $`\delta > |a|`, the operator
+$`u \mapsto u' + (a - \delta \tanh(s)) u` on $`W^{1,2}(\mathbb{R})`, the conjugate of
+$`u \mapsto u' + a u` on the spaces weighted by $`\exp(\delta \log(\cosh(s)))`, has index $`-1`. -/
 theorem index_trajectoryOperator_smul_id_sub_mul_tanh_smul_id_eq_neg_one_of_abs_lt (hδa : |a| < δ)
     (BL : Lp (ℝ →L[ℝ] ℝ) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hBL : BL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]

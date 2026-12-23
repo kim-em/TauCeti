@@ -19,67 +19,81 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.UniformSpace.Dini
 import TauCeti.Analysis.SpecialFunctions.Log.MulLog
 import TauCeti.Analysis.SpecialFunctions.Log.PosLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral curves of log-Lipschitz fields
 
-A time-dependent field `v : ℝ → E → E` is *log-Lipschitz* with constant `C` at small scales if
+A time-dependent field $`v : \mathbb{R} \to E \to E` is _log-Lipschitz_ with constant $`C` at small
+scales if
 
-`dist (v t p) (v t q) ≤ C ℓ(dist p q)` whenever `dist p q ≤ 1`, with `ℓ(r) = r (1 - log r)`.
+$`\operatorname{dist}(v(t, p), v(t, q)) \le C \ell(\operatorname{dist}(p, q))` whenever
+$`\operatorname{dist} p q \le 1`, with $`\mathcal{l}(r) = r(1 - \log r)`.
 
-On `[0, 1]` the modulus `ℓ` agrees with `r (1 + log⁺ r⁻¹)`. Such a field need not be Lipschitz,
-so the Grönwall comparison of `TauCeti.Analysis.ODE.Gronwall.IntegralCurve` does not apply; but
-`ℓ` satisfies Osgood's condition `∫₀¹ dr / ℓ(r) = ∞`
-(`TauCeti.not_intervalIntegrable_mul_one_sub_log_inv`), and integral curves are still unique.
-This is the regularity of the Biot–Savart velocity `K₂ ⋆ ω` of a two-dimensional incompressible
-flow with vorticity `ω ∈ L¹ ∩ L∞` (Yudovich theory), which is log-Lipschitz but in general not
+On $`[0, 1]` the modulus $`\mathcal{l}` agrees with $`r (1 + \log^+ r^{-1})`. Such a field need not
+be Lipschitz, so the Grönwall comparison of
+{module -checked}`TauCeti.Analysis.ODE.Gronwall.IntegralCurve` does not apply; but $`\mathcal{l}`
+satisfies Osgood's condition $`\int_0^1 \frac{dr}{\ell(r)} = \infty`
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Integrability.Log")}`TauCeti.not_intervalIntegrable_mul_one_sub_log_inv`),
+and integral curves are still unique. This is the regularity of the Biot–Savart velocity
+$`K_2 \star \omega` of a two-dimensional incompressible flow with vorticity
+$`\omega \in L^1 \cap L^\infty` (Yudovich theory), which is log-Lipschitz but in general not
 Lipschitz.
 
 The results only use the modulus along the two curves being compared: the hypotheses bound
-`dist (v s (γ₁ s)) (v s (γ₂ s))` by `C ℓ(dist (γ₁ s) (γ₂ s))` whenever `dist (γ₁ s) (γ₂ s) ≤ 1`.
+$`\operatorname{dist}(v(s, \gamma_1(s)), v(s, \gamma_2(s)))` by
+$`C \ell(\operatorname{dist}(\gamma_1(s), \gamma_2(s)))` whenever
+$`\operatorname{dist}(\gamma_1(s), \gamma_2(s)) \le 1`.
 
-The quantitative form is a Hölder estimate with an exponent decaying in time. If `γ₁` and `γ₂`
-are integral curves on `[a, t]` with `r₀ = dist (γ₁ a) (γ₂ a)` below the threshold
-`exp (1 - exp (C (t - a)))`, then
+The quantitative form is a Hölder estimate with an exponent decaying in time. If $`\gamma_1` and
+$`\gamma_2` are integral curves on $`[a, t]` with
+$`r_0 = \operatorname{dist}(\gamma_1(a), \gamma_2(a))` below the threshold
+$`\exp(1 - \exp(C(t - a)))`, then
 
-`dist (γ₁ t) (γ₂ t) ≤ exp (1 - exp (-C (t - a))) * r₀ ^ exp (-C (t - a))`
+$`\operatorname{dist}(\gamma_1(t), \gamma_2(t)) \le \exp(1 - \exp(-C(t - a))) \cdot r_0^{\exp(-C(t - a))}`
 
-(`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow`). The right side is the solution of the comparison
-equation `B' = C B (1 - log B)`, `B a = r₀`. For `r₀ > 0`, with `s = exp (-C (t - a))` it equals
-`exp (1 - s (1 - log r₀))`, so `1 - log B` decays like `s`; for `r₀ = 0` the solution is `B ≡ 0`.
-The threshold on `r₀` is the condition that this solution stays below `1` up to time `t`, where
-the modulus `ℓ` is in force. For a family of integral curves `γ_x` with `γ_x a = x`, this says
-that `x ↦ γ_x t` is Hölder continuous with exponent `exp (-C (t - a))` at small scales, with
-constant `exp (1 - exp (-C (t - a))) ≤ e`. Since the bound tends to `0` with `r₀`, it gives
-uniqueness: two integral curves on `[a, b]` that agree at one time agree on `[a, b]`
-(`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz`, and its forward form
-`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz_of_left`). The modulus is only needed at interior
-times: the comparison is started at interior times tending to the initial time.
+({forward}`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow`). The right side is the solution of the
+comparison equation $`B' = C B (1 - \log B)`, $`B a = r_0`. For $`r_0 > 0`, with
+$`s = \exp(-C(t - a))` it equals $`\exp(1 - s(1 - \log r_0))`, so $`1 - \log B` decays like $`s`;
+for $`r_0 = 0` the solution is $`B \equiv 0`. The threshold on $`r_0` is the condition that this
+solution stays below $`1` up to time $`t`, where the modulus $`\mathcal{l}` is in force. For a
+family of integral curves $`\gamma_x` with $`\gamma_x a = x`, this says that $`x \mapsto \gamma_x t`
+is Hölder continuous with exponent $`\exp(-C(t - a))` at small scales, with constant
+$`\exp (1 - \exp (-C (t - a))) \le e`. Since the bound tends to $`0` with $`r_0`, it gives
+uniqueness: two integral curves on $`[a, b]` that agree at one time agree on $`[a, b]`
+({forward}`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz`, and its forward form
+{forward}`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz_of_left`). The modulus is only needed at
+interior times: the comparison is started at interior times tending to the initial time.
 
 The same estimate holds backward in time
-(`IsIntegralCurveOn.dist_left_le_exp_mul_dist_rpow`). It is also stable under perturbations: for
-integral curves of two different fields, whose velocities differ by at most `C ℓ(r + δ)` when the
-curves are at distance `r` with `r + δ ≤ 1`, it holds for `r + δ` in place of `r`
-(`IsIntegralCurveOn.dist_add_le_exp_mul_rpow`). The other estimates are derived from this one.
+({forward}`IsIntegralCurveOn.dist_left_le_exp_mul_dist_rpow`). It is also stable under
+perturbations: for integral curves of two different fields, whose velocities differ by at most
+$`C \mathcal{l}(r + \delta)` when the curves are at distance $`r` with $`r + \delta \le 1`, it holds
+for $`r + \delta` in place of $`r` ({forward}`IsIntegralCurveOn.dist_add_le_exp_mul_rpow`). The
+other estimates are derived from this one.
 
-The same comparison gives Osgood's lemma for an integral inequality: a continuous `D ≥ 0` with
-`D t ≤ ∫ s in a..t, C ℓ(D s)`, where `ℓ(r) = r (1 + log⁺ r⁻¹)` agrees with `r (1 - log r)` on
-`[0, 1]`, vanishes (`TauCeti.eqOn_zero_of_le_integral_mul_one_add_posLog_inv`). It applies to
-quantities that are not distances of two integral curves, such as the distance of two flows
-averaged against a density. Its form for a sequence, `D (n + 1) t ≤ ∫ s in a..t, C ℓ(D n s)` with
-`D n` nonincreasing in `n` and uniformly Lipschitz, gives `D n → 0` uniformly
-(`TauCeti.tendstoUniformlyOn_zero_of_le_integral_mul_one_add_posLog_inv`): this is the
+The same comparison gives Osgood's lemma for an integral inequality: a continuous $`D \ge 0` with
+$`D(t) \le \int_a^t C \ell(D(s)) \, ds`, where $`\mathcal{l}(r) = r (1 + \log^+ r^{-1})` agrees with
+$`r(1 - \log r)` on $`[0, 1]`, vanishes
+({forward}`TauCeti.eqOn_zero_of_le_integral_mul_one_add_posLog_inv`). It applies to quantities that
+are not distances of two integral curves, such as the distance of two flows averaged against a
+density. Its form for a sequence, $`D(n + 1, t) \le \int_a^t C \ell(D(n, s)) \, ds` with $`D(n)`
+nonincreasing in $`n` and uniformly Lipschitz, gives $`D n \to 0` uniformly
+({forward}`TauCeti.tendstoUniformlyOn_zero_of_le_integral_mul_one_add_posLog_inv`): this is the
 convergence of Picard iterations for equations with a log-Lipschitz nonlinearity.
 
 ## The argument
 
-The comparison is a barrier argument (`image_norm_le_of_norm_deriv_right_lt_deriv_boundary`)
-applied to `γ₁ - γ₂`. The boundary is `B - δ`, for the explicit solution of `B' = c B (1 - log B)`
-with `c > C` and initial value `x ≥ r₀`, `x > 0`, where `r₀ = dist (γ₁ a) (γ₂ a) + δ`. The slack
-`c > C` makes the barrier strict at contact points. Letting `(c, x) → (C, r₀)` along `c = C + η`,
-`x = r₀ + η` gives the estimate, since the barrier is continuous in `(c, x)` in the form
-`exp (1 - s) * x ^ s` with `s > 0`, including at `x = 0`. The estimate and uniqueness backward in
-time follow by reversing time (`IsIntegralCurveOn.comp_mul`).
+The comparison is a barrier argument ({name}`image_norm_le_of_norm_deriv_right_lt_deriv_boundary`)
+applied to $`\gamma_1 - \gamma_2`. The boundary is $`B - \delta`, for the explicit solution of
+$`B' = c B (1 - \log B)` with $`c > C` and initial value $`x \ge r_0`, $`x > 0`, where
+$`r_0 = \operatorname{dist}(\gamma_1(a), \gamma_2(a)) + \delta`. The slack $`c > C` makes the
+barrier strict at contact points. Letting $`(c, x) \to (C, r_0)` along $`c = C + \eta`,
+$`x = r_0 + \eta` gives the estimate, since the barrier is continuous in $`(c, x)` in the form
+$`\exp (1 - s) \cdot x^s` with $`s > 0`, including at $`x = 0`. The estimate and uniqueness backward
+in time follow by reversing time ({name}`IsIntegralCurveOn.comp_mul`).
 
 ## References
 
@@ -88,7 +102,7 @@ time follow by reversing time (`IsIntegralCurveOn.comp_mul`).
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Chapter 3, §3.1 (Osgood's lemma and flows of log-Lipschitz vector
   fields).
-* A. J. Majda, A. L. Bertozzi, *Vorticity and Incompressible Flow*, Cambridge University Press,
+* A. J. Majda, A. L. Bertozzi, _Vorticity and Incompressible Flow_, Cambridge University Press,
   2002, Chapter 8, §8.2 (particle trajectories of Yudovich solutions).
 -/
 
@@ -99,8 +113,8 @@ open scoped NNReal Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For `r ∈ [0, 1]`, the Hölder bound `exp (1 - exp (-x)) * r ^ exp (-x)` of
-`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow`, at `x = C (t - a)`, increases with `x`. -/
+/-- For $`r \in [0, 1]`, the Hölder bound {forward_lean}`exp (1 - exp (-x)) * r ^ exp (-x)` of
+{forward}`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow`, at $`x = C(t - a)`, increases with $`x`. -/
 theorem Real.monotone_exp_one_sub_exp_neg_mul_rpow {r : ℝ} (hr₀ : 0 ≤ r) (hr₁ : r ≤ 1) :
     Monotone fun x : ℝ ↦ exp (1 - exp (-x)) * r ^ exp (-x) := by
   intro x y hxy
@@ -109,23 +123,24 @@ theorem Real.monotone_exp_one_sub_exp_neg_mul_rpow {r : ℝ} (hr₀ : 0 ≤ r) (
   · gcongr
   · exact rpow_le_rpow_of_exponent_ge' hr₀ hr₁ (exp_nonneg _) (by gcongr)
 
-/-- For `C ≥ 0` and `r ∈ [0, 1]`, the Hölder bound
-`exp (1 - exp (-C (t - a))) * r ^ exp (-C (t - a))` of
-`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow` increases with the time `t`. -/
+/-- For $`C \ge 0` and $`r \in [0, 1]`, the Hölder bound
+$`\exp(1 - \exp(-C(t - a))) \cdot r^{\exp(-C(t - a))}` of
+{forward}`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow` increases with the time $`t`. -/
 theorem Real.monotone_exp_one_sub_exp_neg_mul_sub_mul_rpow {C r : ℝ} (hC : 0 ≤ C) (a : ℝ)
     (hr₀ : 0 ≤ r) (hr₁ : r ≤ 1) :
     Monotone fun t : ℝ ↦ exp (1 - exp (-(C * (t - a)))) * r ^ exp (-(C * (t - a))) :=
   fun _ _ hst ↦ monotone_exp_one_sub_exp_neg_mul_rpow hr₀ hr₁ (by gcongr)
 
-/-- For `C ≥ 0`, the threshold `exp (1 - exp (C (t - a)))` of
-`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow` decreases with the time `t`. -/
+/-- For $`C \ge 0`, the threshold $`\exp(1 - \exp(C(t - a)))` of
+{forward}`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow` decreases with the time $`t`. -/
 theorem Real.antitone_exp_one_sub_exp_mul_sub {C : ℝ} (hC : 0 ≤ C) (a : ℝ) :
     Antitone fun t : ℝ ↦ exp (1 - exp (C * (t - a))) :=
   fun _ _ hst ↦ by beta_reduce; gcongr
 
-/-- **Barrier step.** For `c > C`, `c ≥ 0` and `x > 0` with `dist (γ₁ a) (γ₂ a) + δ ≤ x`, the
-distance of the two curves, increased by `δ`, stays below the solution `exp (1 - s) * x ^ s`,
-`s = exp (-c (t - a))`, of `B' = c B (1 - log B)`, as long as that solution stays below `1`. -/
+/-- *Barrier step.* For $`c > C`, $`c \ge 0` and $`x > 0` with {lean}`dist (γ₁ a) (γ₂ a) + δ ≤ x`,
+the distance of the two curves, increased by {lean}`δ`, stays below the solution
+$`\exp (1 - s) \cdot x^s`, $`s = \exp(-c(t - a))`, of $`B' = c B (1 - \log B)`, as long as that
+solution stays below $`1`. -/
 private theorem dist_add_le_exp_one_sub_mul_rpow_of_lt
     {γ₁ γ₂ : ℝ → E} {v w : ℝ → E → E} {a b C c x δ : ℝ}
     (h₁ : IsIntegralCurveOn γ₁ v (Icc a b)) (h₂ : IsIntegralCurveOn γ₂ w (Icc a b))
@@ -175,9 +190,9 @@ private theorem dist_add_le_exp_one_sub_mul_rpow_of_lt
     _ < c * (B t * (exp (-(c * (t - a))) * (1 - log x))) := mul_lt_mul_of_pos_right hCc hpos
     _ = B t * (c * exp (-(c * (t - a))) * (1 - log x)) := by ring
 
-/-- The estimate of `IsIntegralCurveOn.dist_add_le_exp_mul_rpow`, with the modulus required on
-`[a, t)`: the limit of the barrier step as `(c, x) → (C, r₀)`, where
-`r₀ = dist (γ₁ a) (γ₂ a) + δ`. -/
+/-- The estimate of {forward}`IsIntegralCurveOn.dist_add_le_exp_mul_rpow`, with the modulus required
+on $`[a, t)`: the limit of the barrier step as $`(c, x) \to (C, r_0)`, where
+$`r_0 = \operatorname{dist}(\gamma_1(a), \gamma_2(a)) + \delta`. -/
 private theorem IsIntegralCurveOn.dist_add_le_exp_mul_rpow_of_Ico {γ₁ γ₂ : ℝ → E}
     {v w : ℝ → E → E} {a t : ℝ} {C δ : ℝ≥0} (hat : a ≤ t)
     (h₁ : IsIntegralCurveOn γ₁ v (Icc a t)) (h₂ : IsIntegralCurveOn γ₂ w (Icc a t))
@@ -218,16 +233,20 @@ private theorem IsIntegralCurveOn.dist_add_le_exp_mul_rpow_of_Ico {γ₁ γ₂ :
   rw [hΦ0] at hlim
   exact ge_of_tendsto hlim hev
 
-/-- **Perturbed Hölder stability.** Let `γ₁` and `γ₂` be integral curves on `[a, t]` of two fields
-`v` and `w`. For `δ ≥ 0`, put `r = dist (γ₁ s) (γ₂ s) + δ` and suppose that
-`dist (v s (γ₁ s)) (w s (γ₂ s)) ≤ C ℓ(r)`, with `ℓ(r) = r (1 - log r)`, whenever `r ≤ 1` and
-`s ∈ (a, t)`. If `r < exp (1 - exp (C (t - a)))` at time `a`, then at time `t` it is at most
-`exp (1 - exp (-C (t - a))) * r₀ ^ exp (-C (t - a))`, where `r₀` is its value at time `a`.
+/-- *Perturbed Hölder stability.* Let {lean}`γ₁` and {lean}`γ₂` be integral curves on $`[a, t]` of
+two fields {lean}`v` and {lean}`w`. For $`\delta \ge 0`, put
+$`r = \operatorname{dist}(\gamma_1(s), \gamma_2(s)) + \delta` and suppose that
+$`\operatorname{dist}(v(s, \gamma_1(s)), w(s, \gamma_2(s))) \le C \ell(r)`, with
+$`\mathcal{l}(r) = r(1 - \log r)`, whenever $`r \le 1` and $`s \in (a, t)`. If
+$`r < \exp(1 - \exp(C(t - a)))` at time {lean}`a`, then at time {lean}`t` it is at most
+$`\exp(1 - \exp(-C(t - a))) \cdot r_0^{\exp(-C(t - a))}`, where $`r_0` is its value at time
+{lean}`a`.
 
-For `δ = 0` and `v = w` this is `IsIntegralCurveOn.dist_le_exp_mul_dist_rpow`. If `1 ≤ C`, a
-positive `δ` absorbs a defect `ε ≤ δ`: since `ℓ` increases on `[0, 1]` and `ε ≤ ℓ(r)` for
-`r ∈ [δ, 1]`, the hypothesis holds when the velocities differ by at most
-`(C - 1) ℓ(dist (γ₁ s) (γ₂ s)) + ε`. -/
+For $`\delta = 0` and $`v = w` this is {forward}`IsIntegralCurveOn.dist_le_exp_mul_dist_rpow`. If
+$`1 \le C`, a positive {lean}`δ` absorbs a defect $`\varepsilon \le \delta`: since $`\mathcal{l}`
+increases on $`[0, 1]` and $`\varepsilon \le \mathcal{l}(r)` for $`r \in [\delta, 1]`, the
+hypothesis holds when the velocities differ by at most
+$`(C - 1) \ell(\operatorname{dist}(\gamma_1(s), \gamma_2(s))) + \varepsilon`. -/
 theorem IsIntegralCurveOn.dist_add_le_exp_mul_rpow {γ₁ γ₂ : ℝ → E} {v w : ℝ → E → E}
     {a t : ℝ} {C δ : ℝ≥0} (hat : a ≤ t)
     (h₁ : IsIntegralCurveOn γ₁ v (Icc a t)) (h₂ : IsIntegralCurveOn γ₂ w (Icc a t))
@@ -258,14 +277,16 @@ theorem IsIntegralCurveOn.dist_add_le_exp_mul_rpow {γ₁ γ₂ : ℝ → E} {v 
   exact dist_add_le_exp_mul_rpow_of_Ico hs'.2.le (h₁.mono hsub) (h₂.mono hsub)
     (fun r hr ↦ hv r ⟨hs'.1.trans_le hr.1, hr.2⟩) hs
 
-/-- **Hölder stability of integral curves of a log-Lipschitz field.** Let `γ₁` and `γ₂` be
-integral curves of `v` on `[a, t]` such that `dist (v s (γ₁ s)) (v s (γ₂ s)) ≤ C ℓ(r)` with
-`r = dist (γ₁ s) (γ₂ s)` and `ℓ(r) = r (1 - log r)` whenever `r ≤ 1` and `s ∈ (a, t)`. If the
-curves start at distance `r₀ < exp (1 - exp (C (t - a)))`, then at time `t` their distance is at
-most `exp (1 - exp (-C (t - a))) * r₀ ^ exp (-C (t - a))`.
+/-- *Hölder stability of integral curves of a log-Lipschitz field.* Let {lean}`γ₁` and {lean}`γ₂` be
+integral curves of {lean}`v` on $`[a, t]` such that
+$`\operatorname{dist}(v(s, \gamma_1(s)), v(s, \gamma_2(s))) \le C \ell(r)` with
+$`r = \operatorname{dist}(\gamma_1(s), \gamma_2(s))` and $`\mathcal{l}(r) = r(1 - \log r)` whenever
+$`r \le 1` and $`s \in (a, t)`. If the curves start at distance
+$`r_0 < \exp (1 - \exp (C (t - a)))`, then at time {lean}`t` their distance is at most
+$`\exp(1 - \exp(-C(t - a))) \cdot r_0^{\exp(-C(t - a))}`.
 
-This is the explicit solution of `B' = C B (1 - log B)` with `B a = r₀`, and the threshold on `r₀`
-says that this solution stays below `1` on `[a, t]`. -/
+This is the explicit solution of $`B' = C B (1 - \log B)` with $`B a = r_0`, and the threshold on
+$`r_0` says that this solution stays below $`1` on $`[a, t]`. -/
 theorem IsIntegralCurveOn.dist_le_exp_mul_dist_rpow {γ₁ γ₂ : ℝ → E} {v : ℝ → E → E}
     {a t : ℝ} {C : ℝ≥0} (hat : a ≤ t)
     (h₁ : IsIntegralCurveOn γ₁ v (Icc a t)) (h₂ : IsIntegralCurveOn γ₂ v (Icc a t))
@@ -276,11 +297,13 @@ theorem IsIntegralCurveOn.dist_le_exp_mul_dist_rpow {γ₁ γ₂ : ℝ → E} {v
       exp (1 - exp (-(C * (t - a)))) * dist (γ₁ a) (γ₂ a) ^ exp (-(C * (t - a))) := by
   simpa using h₁.dist_add_le_exp_mul_rpow (δ := 0) hat h₂ (by simpa using hv) (by simpa using h₀)
 
-/-- **Hölder stability backward in time.** Let `γ₁` and `γ₂` be integral curves of `v` on `[a, b]`
-such that `dist (v s (γ₁ s)) (v s (γ₂ s)) ≤ C ℓ(r)` with `r = dist (γ₁ s) (γ₂ s)` and
-`ℓ(r) = r (1 - log r)` whenever `r ≤ 1` and `s ∈ (a, b)`. If the curves are at distance
-`r₁ < exp (1 - exp (C (b - a)))` at time `b`, then at time `a` their distance is at most
-`exp (1 - exp (-C (b - a))) * r₁ ^ exp (-C (b - a))`. -/
+/-- *Hölder stability backward in time.* Let {lean}`γ₁` and {lean}`γ₂` be integral curves of
+{lean}`v` on $`[a, b]` such that
+$`\operatorname{dist}(v(s, \gamma_1(s)), v(s, \gamma_2(s))) \le C \ell(r)` with
+$`r = \operatorname{dist}(\gamma_1(s), \gamma_2(s))` and $`\mathcal{l}(r) = r(1 - \log r)` whenever
+$`r \le 1` and $`s \in (a, b)`. If the curves are at distance $`r_1 < \exp (1 - \exp (C (b - a)))`
+at time {lean}`b`, then at time {lean}`a` their distance is at most
+$`\exp(1 - \exp(-C(b - a))) \cdot r_1^{\exp(-C(b - a))}`. -/
 theorem IsIntegralCurveOn.dist_left_le_exp_mul_dist_rpow {γ₁ γ₂ : ℝ → E} {v : ℝ → E → E}
     {a b : ℝ} {C : ℝ≥0} (hab : a ≤ b)
     (h₁ : IsIntegralCurveOn γ₁ v (Icc a b)) (h₂ : IsIntegralCurveOn γ₂ v (Icc a b))
@@ -299,10 +322,12 @@ theorem IsIntegralCurveOn.dist_left_le_exp_mul_dist_rpow {γ₁ γ₂ : ℝ → 
   simp only [Function.comp_apply, neg_mul_neg, mul_one, neg_sub_neg] at h
   exact h hb
 
-/-- **Forward uniqueness of integral curves of a log-Lipschitz field.** Let `γ₁` and `γ₂` be
-integral curves of `v` on `[a, b]` such that `dist (v s (γ₁ s)) (v s (γ₂ s)) ≤ C ℓ(r)` with
-`r = dist (γ₁ s) (γ₂ s)` and `ℓ(r) = r (1 - log r)` whenever `r ≤ 1` and `s ∈ (a, b)`. If the
-curves agree at `a`, they agree on `[a, b]`. -/
+/-- *Forward uniqueness of integral curves of a log-Lipschitz field.* Let {lean}`γ₁` and {lean}`γ₂`
+be integral curves of {lean}`v` on $`[a, b]` such that
+$`\operatorname{dist}(v(s, \gamma_1(s)), v(s, \gamma_2(s))) \le C \ell(r)` with
+$`r = \operatorname{dist}(\gamma_1(s), \gamma_2(s))` and $`\mathcal{l}(r) = r(1 - \log r)` whenever
+$`r \le 1` and $`s \in (a, b)`. If the curves agree at {lean}`a`, they agree on $`[a, b]`.
+-/
 theorem IsIntegralCurveOn.eqOn_Icc_of_logLipschitz_of_left {γ₁ γ₂ : ℝ → E}
     {v : ℝ → E → E} {a b : ℝ} {C : ℝ≥0}
     (h₁ : IsIntegralCurveOn γ₁ v (Icc a b)) (h₂ : IsIntegralCurveOn γ₂ v (Icc a b))
@@ -316,10 +341,12 @@ theorem IsIntegralCurveOn.eqOn_Icc_of_logLipschitz_of_left {γ₁ γ₂ : ℝ �
   rw [hγ, dist_self, zero_rpow (exp_pos _).ne', mul_zero] at h
   exact dist_le_zero.1 h
 
-/-- **Uniqueness of integral curves of a log-Lipschitz field** (Osgood). Let `γ₁` and `γ₂` be
-integral curves of `v` on `[a, b]` such that `dist (v s (γ₁ s)) (v s (γ₂ s)) ≤ C ℓ(r)` with
-`r = dist (γ₁ s) (γ₂ s)` and `ℓ(r) = r (1 - log r)` whenever `r ≤ 1` and `s ∈ (a, b)`. If the
-curves agree at one time `c ∈ [a, b]`, they agree on all of `[a, b]`. -/
+/-- *Uniqueness of integral curves of a log-Lipschitz field* (Osgood). Let {lean}`γ₁` and {lean}`γ₂`
+be integral curves of {lean}`v` on $`[a, b]` such that
+$`\operatorname{dist}(v(s, \gamma_1(s)), v(s, \gamma_2(s))) \le C \ell(r)` with
+$`r = \operatorname{dist}(\gamma_1(s), \gamma_2(s))` and $`\mathcal{l}(r) = r(1 - \log r)` whenever
+$`r \le 1` and $`s \in (a, b)`. If the curves agree at one time $`c \in [a, b]`, they agree on all
+of $`[a, b]`. -/
 theorem IsIntegralCurveOn.eqOn_Icc_of_logLipschitz {γ₁ γ₂ : ℝ → E} {v : ℝ → E → E}
     {a b c : ℝ} {C : ℝ≥0}
     (h₁ : IsIntegralCurveOn γ₁ v (Icc a b)) (h₂ : IsIntegralCurveOn γ₂ v (Icc a b))
@@ -347,9 +374,10 @@ theorem IsIntegralCurveOn.eqOn_Icc_of_logLipschitz {γ₁ γ₂ : ℝ → E} {v 
 
 namespace TauCeti
 
-/-- **Osgood's lemma in integral form.** Let `D` be continuous and nonnegative on `[a, b]`, and
-let `D t ≤ ∫ s in a..t, C ℓ(D s)` for every `t ∈ [a, b]`, with `ℓ(r) = r (1 + log⁺ r⁻¹)`, which
-is `r (1 - log r)` for `r ≤ 1` and `r` for `r ≥ 1`. Then `D` vanishes on `[a, b]`.
+/-- *Osgood's lemma in integral form.* Let {lean}`D` be continuous and nonnegative on $`[a, b]`, and
+let $`D(t) \le \int_a^t C \ell(D(s)) \, ds` for every $`t \in [a, b]`, with
+$`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`, which is $`r(1 - \log r)` for $`r \le 1` and $`r` for
+$`r \ge 1`. Then {lean}`D` vanishes on $`[a, b]`.
 
 This is the scalar form of the uniqueness of integral curves of a log-Lipschitz field. It applies
 to averaged distances, such as the mean distance of two flows with respect to a density. -/
@@ -392,16 +420,17 @@ theorem eqOn_zero_of_le_integral_mul_one_add_posLog_inv {D : ℝ → ℝ} {a b :
     sub_zero, zero_rpow (exp_pos _).ne', mul_zero] at h
   exact le_antisymm ((hle t ht).trans ((le_abs_self _).trans h)) (hD₀ t ht)
 
-/-- **Osgood's lemma for a decreasing sequence.** Let `D n` be nonnegative on `[a, b]`, Lipschitz
-there with a common constant, and nonincreasing in `n`, and let each term be controlled by the
-previous one: `D (n + 1) t ≤ ∫ s in a..t, C ℓ(D n s)` for every `t ∈ [a, b]`, with
-`ℓ(r) = r (1 + log⁺ r⁻¹)`. Then `D n → 0` uniformly on `[a, b]`.
+/-- *Osgood's lemma for a decreasing sequence.* Let $`D(n)` be nonnegative on $`[a, b]`, Lipschitz
+there with a common constant, and nonincreasing in $`n`, and let each term be controlled by the
+previous one: $`D(n + 1, t) \le \int_a^t C \ell(D(n, s)) \, ds` for every $`t \in [a, b]`, with
+$`\mathcal{l}(r) = r (1 + \log^+ r^{-1})`. Then $`D n \to 0` uniformly on $`[a, b]`.
 
-The limit `L = ⨅ n, D n` is Lipschitz and satisfies `L t ≤ ∫ s in a..t, C ℓ(L s)` by dominated
-convergence, so it vanishes by `TauCeti.eqOn_zero_of_le_integral_mul_one_add_posLog_inv`, and the
-convergence is uniform by Dini's theorem. This is the convergence argument for Picard iterations
-of an equation with a log-Lipschitz nonlinearity, where `D n t` is the supremum over `m, m' ≥ n`
-of the distance between the `m`-th and `m'`-th iterates at time `t`. -/
+The limit $`L` = {lean}`⨅ n, D n` is Lipschitz and satisfies $`L(t) \le \int_a^t C \ell(L(s)) \, ds`
+by dominated convergence, so it vanishes by
+{name}`TauCeti.eqOn_zero_of_le_integral_mul_one_add_posLog_inv`, and the convergence is uniform by
+Dini's theorem. This is the convergence argument for Picard iterations of an equation with a
+log-Lipschitz nonlinearity, where $`D(n, t)` is the supremum over $`m, m' \ge n` of the distance
+between the $`m`-th and $`m'`-th iterates at time $`t`. -/
 theorem tendstoUniformlyOn_zero_of_le_integral_mul_one_add_posLog_inv {D : ℕ → ℝ → ℝ}
     {a b : ℝ} {C K : ℝ≥0} (hD : ∀ n, LipschitzOnWith K (D n) (Icc a b))
     (hD₀ : ∀ n, ∀ t ∈ Icc a b, 0 ≤ D n t) (hanti : ∀ t ∈ Icc a b, Antitone (D · t))

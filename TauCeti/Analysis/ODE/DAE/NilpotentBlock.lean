@@ -12,33 +12,39 @@ import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.Pi
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.Topology.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nilpotent block of a linear differential-algebraic equation
 
-In Weierstrass form, a linear constant-coefficient differential-algebraic equation
-`B u' + A u = d` with a regular pencil splits into an ordinary differential equation
-`y' + C y = d₁` and an algebraic part `N w' + w = δ` with `N` nilpotent. This file solves the
-algebraic part: if `N ^ ν = 0`, the differentiable solutions are exactly the single curve
+In Weierstrass form, a linear constant-coefficient differential-algebraic equation $`B u' + A u = d`
+with a regular pencil splits into an ordinary differential equation $`y' + C y = d_1` and an
+algebraic part $`N w' + w = \delta` with $`N` nilpotent. This file solves the algebraic part: if
+$`N^{\nu} = 0`, the differentiable solutions are exactly the single curve
 
-`w = ∑_{i < ν} (-N) ^ i δ^(i)`,
+$`w = \sum_{i < \nu} (-N)^i \delta^i`,
 
-so the algebraic part has no free initial data and its solution involves `ν - 1` derivatives
+so the algebraic part has no free initial data and its solution involves $`\nu - 1` derivatives
 of the right-hand side.
 
 ## Main results
 
-* `TauCeti.eq_zero_of_forall_clm_apply_deriv_add_eq_zero`: the homogeneous equation
-  `N w' + w = 0` has only the zero differentiable solution.
-* `TauCeti.clm_apply_deriv_add_eq_of_pow_eq_zero`: the curve `∑_{i < ν} (-N) ^ i δ^(i)` solves
-  `N w' + w = δ`.
-* `TauCeti.forall_clm_apply_deriv_add_eq_iff`: a differentiable curve solves `N w' + w = δ`
-  if and only if it is that curve, for a continuous linear map `N` on a normed space.
-* `TauCeti.forall_mulVec_deriv_add_eq_iff`: the same characterisation for a nilpotent square
-  matrix acting on `ι → 𝕜` by `Matrix.mulVec`.
+* {forward}`TauCeti.eq_zero_of_forall_clm_apply_deriv_add_eq_zero`: the homogeneous equation
+  $`N w' + w = 0` has only the zero differentiable solution.
+* {forward}`TauCeti.clm_apply_deriv_add_eq_of_pow_eq_zero`: the curve
+  $`\sum_{i < \nu} (-N)^i \delta^i` solves $`N w' + w = \delta`.
+* {forward}`TauCeti.forall_clm_apply_deriv_add_eq_iff`: a differentiable curve solves
+  $`N w' + w = \delta` if and only if it is that curve, for a continuous linear map $`N` on a normed
+  space.
+* {forward}`TauCeti.forall_mulVec_deriv_add_eq_iff`: the same characterisation for a nilpotent
+  square matrix acting on $`\iota \to \mathbb{k}` by {name}`Matrix.mulVec`.
 
-The regularity asked of `δ` is that `iteratedDeriv i δ` be differentiable for `i < ν`, which
-follows from `ContDiff 𝕜 ν δ` by `ContDiff.differentiable_iteratedDeriv`.
+The regularity asked of $`\delta` is that $`\operatorname{iteratedDeriv}(i, \delta)` be
+differentiable for $`i < \nu`, which follows from
+$`\operatorname{ContDiff}(\mathbb{k}, \nu, \delta)` by
+{name}`ContDiff.differentiable_iteratedDeriv`.
 
 ## References
 
@@ -47,7 +53,7 @@ follows from `ContDiff 𝕜 ν δ` by `ContDiff.differentiable_iteratedDeriv`.
   text after them, pp. 453–454.
 * P. Kunkel and V. Mehrmann, *Differential-Algebraic Equations: Analysis and Numerical
   Solution*, 2nd ed., EMS Press, 2024, Lemma 2.1.8, p. 17 (in the sign convention
-  `N x' = x + f`).
+  $`N x' = x + f`).
 -/
 
 public section
@@ -61,8 +67,8 @@ namespace TauCeti
 variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- One downward step for the homogeneous equation: if `N ^ (k + 1)` kills every value of a
-differentiable solution of `N e' + e = 0`, so does `N ^ k`. -/
+/-- One downward step for the homogeneous equation: if $`N^{k + 1}` kills every value of a
+differentiable solution of $`N e' + e = 0`, so does $`N^k`. -/
 private theorem pow_apply_eq_zero_of_pow_succ_apply_eq_zero {N : E →L[𝕜] E} {e : 𝕜 → E}
     (he : Differentiable 𝕜 e) (heq : ∀ t, N (deriv e t) + e t = 0) {k : ℕ}
     (hk : ∀ t, (N ^ (k + 1)) (e t) = 0) (t : 𝕜) : (N ^ k) (e t) = 0 := by
@@ -73,7 +79,7 @@ private theorem pow_apply_eq_zero_of_pow_succ_apply_eq_zero {N : E →L[𝕜] E}
   have h := congrArg (N ^ k) (heq t)
   rwa [map_add, map_zero, ← mul_apply_eq_comp, ← pow_succ, hzero, zero_add] at h
 
-/-- The homogeneous algebraic equation `N e' + e = 0` with `N ^ ν = 0` has no nonzero
+/-- The homogeneous algebraic equation $`N e' + e = 0` with $`N^{\nu} = 0` has no nonzero
 differentiable solution. -/
 theorem eq_zero_of_forall_clm_apply_deriv_add_eq_zero {ν : ℕ} {N : E →L[𝕜] E}
     (hN : N ^ ν = 0) {e : 𝕜 → E} (he : Differentiable 𝕜 e)
@@ -90,7 +96,7 @@ theorem eq_zero_of_forall_clm_apply_deriv_add_eq_zero {ν : ℕ} {N : E →L[�
       · rwa [show ν - (j + 1) = ν - j by omega]
   simpa using key ν t
 
-/-- The derivative of the curve `∑_{i < ν} (-N) ^ i δ^(i)`. -/
+/-- The derivative of the curve $`\sum_{i < \nu} (-N)^i \delta^i`. -/
 private theorem hasDerivAt_sum_neg_pow_apply_iteratedDeriv {ν : ℕ} (N : E →L[𝕜] E)
     {δ : 𝕜 → E} (hδ : ∀ i < ν, Differentiable 𝕜 (iteratedDeriv i δ)) (t : 𝕜) :
     HasDerivAt (fun s ↦ ∑ i ∈ range ν, ((-N) ^ i) (iteratedDeriv i δ s))
@@ -100,8 +106,8 @@ private theorem hasDerivAt_sum_neg_pow_apply_iteratedDeriv {ν : ℕ} (N : E →
   exact HasFDerivAt.comp_hasDerivAt t ((-N) ^ i).hasFDerivAt
     (hδ i (mem_range.mp hi) t).hasDerivAt
 
-/-- The curve `∑_{i < ν} (-N) ^ i δ^(i)` solves the algebraic equation `N w' + w = δ` when
-`N ^ ν = 0`. -/
+/-- The curve $`\sum_{i < \nu} (-N)^i \delta^i` solves the algebraic equation $`N w' + w = \delta`
+when $`N^{\nu} = 0`. -/
 theorem clm_apply_deriv_add_eq_of_pow_eq_zero {ν : ℕ} {N : E →L[𝕜] E} (hN : N ^ ν = 0)
     {δ : 𝕜 → E} (hδ : ∀ i < ν, Differentiable 𝕜 (iteratedDeriv i δ)) (t : 𝕜) :
     N (deriv (fun s ↦ ∑ i ∈ range ν, ((-N) ^ i) (iteratedDeriv i δ s)) t) +
@@ -119,9 +125,9 @@ theorem clm_apply_deriv_add_eq_of_pow_eq_zero {ν : ℕ} {N : E →L[𝕜] E} (h
     iteratedDeriv_zero, sum_sub_distrib] at htel
   rw [neg_add_eq_sub, ← neg_sub, htel, zero_sub, neg_neg]
 
-/-- **The algebraic part of a linear differential-algebraic equation.** If `N ^ ν = 0`, a
-differentiable curve `w` solves `N w' + w = δ` if and only if
-`w = ∑_{i < ν} (-N) ^ i δ^(i)`. -/
+/-- *The algebraic part of a linear differential-algebraic equation.* If $`N^{\nu} = 0`, a
+differentiable curve {lean}`w` solves $`N w' + w = \delta` if and only if
+$`w = \sum_{i < \nu} (-N)^i \delta^i`. -/
 theorem forall_clm_apply_deriv_add_eq_iff {ν : ℕ} {N : E →L[𝕜] E} (hN : N ^ ν = 0)
     {w δ : 𝕜 → E} (hw : Differentiable 𝕜 w)
     (hδ : ∀ i < ν, Differentiable 𝕜 (iteratedDeriv i δ)) :
@@ -144,9 +150,9 @@ theorem forall_clm_apply_deriv_add_eq_iff {ν : ℕ} {N : E →L[𝕜] E} (hN : 
     subst hwF'
     exact hFsol
 
-/-- **The algebraic part of a linear differential-algebraic equation**, for matrices. If
-`N ^ ν = 0`, a differentiable curve `w` solves `N w' + w = δ` if and only if
-`w = ∑_{i < ν} (-N) ^ i δ^(i)`. -/
+/-- *The algebraic part of a linear differential-algebraic equation*, for matrices. If
+$`N^{\nu} = 0`, a differentiable curve {lean}`w` solves $`N w' + w = \delta` if and only if
+$`w = \sum_{i < \nu} (-N)^i \delta^i`. -/
 theorem forall_mulVec_deriv_add_eq_iff {ι : Type*} [Fintype ι] [DecidableEq ι] {ν : ℕ}
     {N : Matrix ι ι 𝕜} (hN : N ^ ν = 0) {w δ : 𝕜 → ι → 𝕜} (hw : Differentiable 𝕜 w)
     (hδ : ∀ i < ν, Differentiable 𝕜 (iteratedDeriv i δ)) :

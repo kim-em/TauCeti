@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A compatible norm without multiplicative small units
 
-On an ultrametric normed ring, `maxSquareRingNorm` is the norm
-`x ↦ max ‖x‖ (‖x‖ ^ 2)`. It agrees with the original norm on the closed unit ball,
-so induces the same uniformity. `maxSquareNormedRing` installs it while retaining
-the original uniformity and topology, hence also completeness.
+On an ultrametric normed ring, {forward (full := TauCeti.maxSquareRingNorm)}`maxSquareRingNorm` is
+the norm $`x \mapsto \max \|x\| (\|x\|^2)`. It agrees with the original norm on the closed unit
+ball, so induces the same uniformity.
+{forward (full := TauCeti.maxSquareNormedRing)}`maxSquareNormedRing` installs it while retaining the
+original uniformity and topology, hence also completeness.
 
 On a normed ring, no unit of positive new norm less than one scales this norm
 multiplicatively: testing against its inverse gives a contradiction.
 Consequently the new norm is not Tate, even when the original topology is Tate.
 This distinguishes existence of a topologically nilpotent unit from exact norm scaling.
 
-The construction uses Mathlib's `RingNorm.toNormedRing` and
-`MetricSpace.replaceUniformity`; no alternate carrier or global norm instance is introduced.
+The construction uses Mathlib's {name}`RingNorm.toNormedRing` and
+{name}`MetricSpace.replaceUniformity`; no alternate carrier or global norm instance is introduced.
 -/
 
 public section

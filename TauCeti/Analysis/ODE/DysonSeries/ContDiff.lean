@@ -9,6 +9,8 @@ public import TauCeti.Analysis.ODE.DysonSeries
 import TauCeti.Geometry.Manifold.IntegralCurve.Flow
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Smooth parameter dependence of the Dyson series
 
@@ -18,7 +20,7 @@ continuity at order zero and smoothness at order infinity. No uniform coefficien
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, Chapter 9.
+* J. M. Lee, _Introduction to Smooth Manifolds_, Chapter 9.
 * Formalization references: https://github.com/frenzymath/lean-eval-submissions and
   https://github.com/frenzymath/PoincareConjecture.
 -/

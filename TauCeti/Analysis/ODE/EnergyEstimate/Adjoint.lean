@@ -7,28 +7,30 @@ module
 
 public import TauCeti.Analysis.ODE.EnergyEstimate.Global
 
+set_option doc.verso true
+
 /-!
 # The formal adjoint of a trajectory operator
 
-For a continuous family of symmetric operators `A(s)`, integration by parts identifies the
+For a continuous family of symmetric operators $`A(s)`, integration by parts identifies the
 formal adjoint of the trajectory operator
 
-`D_A u = u' + A u`
+$`D_A u = u' + A u`
 
-with `D_A^* v = -v' + A v`.  This file proves the identity on compactly supported continuously
+with $`D_A^* v = -v' + A v`.  This file proves the identity on compactly supported continuously
 differentiable paths.  It also proves the same global and tail coercive estimates for the formal
-adjoint that are available for `D_A` itself.
+adjoint that are available for $`D_A` itself.
 
 These are statements about classical test paths for symmetric coefficients. The cokernel of the
-Sobolev realization of `D_A`, for coefficients that need not be symmetric, is identified with the
+Sobolev realization of $`D_A`, for coefficients that need not be symmetric, is identified with the
 kernel of the formal adjoint through weak derivatives in
-`TauCeti.Analysis.ODE.EnergyEstimate.Cokernel`.
+{module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Cokernel`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_,
   2nd ed., Appendix A.1.
-* M. Schwarz, *Morse Homology*, Chapter 2.
+* M. Schwarz, _Morse Homology_, Chapter 2.
 -/
 
 public section
@@ -41,9 +43,9 @@ open scoped InnerProductSpace Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {A : ℝ → E →L[ℝ] E} {u v : ℝ → E}
 
-/-- **Formal-adjoint identity for a trajectory operator.** When `u` has compact support, the
-`L²` pairing of `u' + A u` with a `C¹` path `v` equals the pairing of `u` with `-v' + A v`
-whenever the coefficient operators are symmetric. -/
+/-- *Formal-adjoint identity for a trajectory operator.* When {lean}`u` has compact support, the
+$`L^2` pairing of $`u' + A u` with a $`C^1` path {lean}`v` equals the pairing of {lean}`u` with
+$`-v' + A v` whenever the coefficient operators are symmetric. -/
 theorem integral_inner_deriv_add_apply_eq_integral_inner_neg_deriv_add_apply
     (hA : Continuous A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric)
     (hu : ContDiff ℝ 1 u) (hv : ContDiff ℝ 1 v)
@@ -69,8 +71,8 @@ theorem integral_inner_deriv_add_apply_eq_integral_inner_neg_deriv_add_apply
   rw [integral_add hduv hAuv, integral_add (f := fun s ↦ -⟪u s, deriv v s⟫_ℝ) hudv.neg hAuv,
     integral_neg, hibp, neg_neg]
 
-/-- The hypotheses of the forward trajectory estimates on the coefficient family `A` transfer to
-the negated family `-A`. -/
+/-- The hypotheses of the forward trajectory estimates on the coefficient family {lean}`A` transfer
+to the negated family $`-A`. -/
 theorem neg_trajectory_hypotheses
     (hA : ContDiff ℝ 1 A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric)
     {Aminus Aplus : E →L[ℝ] E} {α : ℝ}
@@ -83,15 +85,16 @@ theorem neg_trajectory_hypotheses
     by simpa using hminus, by simpa using hplus,
     by simpa [deriv.neg'] using hdbot.neg, by simpa [deriv.neg'] using hdtop.neg⟩
 
-/-- The operator `d/ds - A(s)` applied to `w` has the same norm as `-d/ds + A(s)`. -/
+/-- The operator $`\frac{d}{ds} - A(s)` applied to {lean}`w` has the same norm as
+$`-\frac{d}{ds} + A(s)`. -/
 private theorem norm_deriv_add_neg_apply (w : ℝ → E) (s : ℝ) :
     ‖deriv w s + (-A) s (w s)‖ = ‖-deriv w s + A s (w s)‖ := by
   rw [← norm_neg]
   simp [add_comm]
 
-/-- **Global coercivity for the formal adjoint.** Under the asymptotic hypotheses for a symmetric
-coefficient family, `-d/ds + A(s)` satisfies a global estimate with a compact-interval `L²` error.
-The constants are independent of the compactly supported `C¹` path. -/
+/-- *Global coercivity for the formal adjoint.* Under the asymptotic hypotheses for a symmetric
+coefficient family, $`-\frac{d}{ds} + A(s)` satisfies a global estimate with a compact-interval
+$`L^2` error. The constants are independent of the compactly supported $`C^1` path. -/
 theorem exists_pos_nonneg_forall_integral_norm_neg_deriv_add_sq_add_mul_integral_norm_sq_le
     (hA : ContDiff ℝ 1 A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric)
     {Aminus Aplus : E →L[ℝ] E} {α : ℝ} (hα : 0 < α)
@@ -109,9 +112,9 @@ theorem exists_pos_nonneg_forall_integral_norm_neg_deriv_add_sq_add_mul_integral
   exact ⟨R, hR, C, hC, fun w hw hcw ↦ by
     simpa only [norm_deriv_add_neg_apply] using hest w hw hcw⟩
 
-/-- **Coercivity at infinity for the formal adjoint.** Under the asymptotic hypotheses for a
-symmetric coefficient family, `-d/ds + A(s)` controls the `L²` value and derivative of every
-compactly supported `C¹` path supported outside one fixed compact interval. -/
+/-- *Coercivity at infinity for the formal adjoint.* Under the asymptotic hypotheses for a symmetric
+coefficient family, $`-\frac{d}{ds} + A(s)` controls the $`L^2` value and derivative of every
+compactly supported $`C^1` path supported outside one fixed compact interval. -/
 theorem exists_pos_forall_integral_norm_neg_deriv_add_sq_add_mul_integral_norm_sq_le
     (hA : ContDiff ℝ 1 A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric)
     {Aminus Aplus : E →L[ℝ] E} {α : ℝ} (hα : 0 < α)

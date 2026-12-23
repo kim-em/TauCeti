@@ -11,23 +11,28 @@ public import Mathlib.Order.Monotone.Basic
 -- Private: monotonicity from the derivative, and the derivative of the norm.
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossing an annulus costs energy
 
-Let `γ` solve `γ' = V(γ)` on a time interval, and let `f` decrease along `γ` at rate at least `c`
-times the speed `‖V‖` while `γ` is in the annulus `s < dist w x < r`. Then `f + c * dist (·) x` is
-antitone along `γ` while it is in the annulus, so a crossing of the annulus costs at least
-`c * (r - s)` of `f`. Only the times of the interval matter, so the estimate applies to a curve
-on a manifold read in a chart during the crossing, as well as to a global integral curve.
+Let $`\gamma` solve $`\gamma' = V(\gamma)` on a time interval, and let $`f` decrease along $`\gamma`
+at rate at least $`c` times the speed $`\|V\|` while $`\gamma` is in the annulus
+$`s < \operatorname{dist}(w, x) < r`. Then $`f + c \cdot \operatorname{dist}(\cdot, x)` is antitone
+along $`\gamma` while it is in the annulus, so a crossing of the annulus costs at least
+$`c \cdot (r - s)` of $`f`. Only the times of the interval matter, so the estimate applies to a
+curve on a manifold read in a chart during the crossing, as well as to a global integral curve.
 
 ## Main results
 
-* `TauCeti.antitoneOn_add_mul_dist`: along a curve solving `γ' = V(γ)` and avoiding `x`, on which
-  `f` decreases at rate at least `c ‖V‖`, the function `f + c * dist (·) x` is antitone.
-* `TauCeti.mul_sub_le_sub_of_dist_le_of_le_dist`: a curve solving `γ' = V(γ)` on a time interval,
-  along which `f` decreases at rate at least `c ‖V‖` on an annulus, loses at least `c` times the
-  width of the annulus in crossing it.
+* {forward}`TauCeti.antitoneOn_add_mul_dist`: along a curve solving $`\gamma' = V(\gamma)` and
+  avoiding $`x`, on which $`f` decreases at rate at least $`c \|V\|`, the function
+  $`f + c \cdot \operatorname{dist}(\cdot, x)` is antitone.
+* {forward}`TauCeti.mul_sub_le_sub_of_dist_le_of_le_dist`: a curve solving $`\gamma' = V(\gamma)` on
+  a time interval, along which $`f` decreases at rate at least $`c \|V\|` on an annulus, loses at
+  least $`c` times the width of the annulus in crossing it.
 -/
 
 public section
@@ -38,10 +43,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {f : E → ℝ} {x : E}
 
-/-- Let `γ` be continuous on `[a, b]` and solve `γ' = V(γ)` on `(a, b)`, and let `f ∘ γ` be
-continuous on `[a, b]`. If on `(a, b)` the curve avoids `x` and `f` decreases at rate at least `c`
-times the speed `‖V‖`, then `f + c * dist (·) x` is antitone along `γ` on `[a, b]`: the value of
-`f` drops at least `c` times as fast as the curve can move away from `x`. -/
+/-- Let {lean}`γ` be continuous on $`[a, b]` and solve $`\gamma' = V(\gamma)` on $`(a, b)`, and let
+$`f \circ \gamma` be continuous on $`[a, b]`. If on $`(a, b)` the curve avoids {lean}`x` and
+{lean}`f` decreases at rate at least {lean}`c` times the speed $`\|V\|`, then
+$`f + c \cdot \operatorname{dist}(\cdot, x)` is antitone along {lean}`γ` on $`[a, b]`: the value of
+{lean}`f` drops at least {lean}`c` times as fast as the curve can move away from {lean}`x`. -/
 theorem antitoneOn_add_mul_dist {V : E → E} {γ : ℝ → E} {c a b : ℝ}
     (hγc : ContinuousOn γ (Icc a b)) (hfc : ContinuousOn (fun τ ↦ f (γ τ)) (Icc a b))
     (hγ : ∀ τ ∈ Ioo a b, HasDerivAt γ (V (γ τ)) τ)
@@ -74,11 +80,13 @@ theorem antitoneOn_add_mul_dist {V : E → E} {γ : ℝ → E} {c a b : ℝ}
         _ = ‖V (γ τ)‖ := one_mul _
     nlinarith [(hann τ hτ).2]
 
-/-- **Crossing an annulus costs energy.** Let `γ` be continuous on `[a, b]` and solve `γ' = V(γ)` on
-`(a, b)`, with `f ∘ γ` continuous and antitone on `[a, b]`. Suppose that `γ` starts within distance
-`s` of `x`, stays within distance `r` of `x` before the time `b` and is at distance at least `r` at
-`b`. If `f` decreases at rate at least `c` times the speed `‖V‖` on the annulus `s < dist w x < r`,
-then `f` drops by at least `c * (r - s)` between the times `a` and `b`. -/
+/-- *Crossing an annulus costs energy.* Let {lean}`γ` be continuous on $`[a, b]` and solve
+$`\gamma' = V(\gamma)` on $`(a, b)`, with $`f \circ \gamma` continuous and antitone on $`[a, b]`.
+Suppose that {lean}`γ` starts within distance {lean}`s` of {lean}`x`, stays within distance
+{lean}`r` of {lean}`x` before the time {lean}`b` and is at distance at least {lean}`r` at {lean}`b`.
+If {lean}`f` decreases at rate at least {lean}`c` times the speed $`\|V\|` on the annulus
+$`s < \operatorname{dist}(w, x) < r`, then {lean}`f` drops by at least $`c \cdot (r - s)` between
+the times {lean}`a` and {lean}`b`. -/
 theorem mul_sub_le_sub_of_dist_le_of_le_dist {V : E → E} {γ : ℝ → E}
     {a b s r c : ℝ} (hab : a ≤ b) (hγc : ContinuousOn γ (Icc a b))
     (hfc : ContinuousOn (fun τ ↦ f (γ τ)) (Icc a b))

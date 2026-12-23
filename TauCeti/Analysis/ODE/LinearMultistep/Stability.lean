@@ -12,40 +12,44 @@ import Mathlib.Analysis.Normed.Group.Uniform
 import TauCeti.Algebra.BigOperators.Finset.SlidingWindow
 import TauCeti.Analysis.ODE.Gronwall.Discrete
 import TauCeti.Analysis.ODE.LinearMultistep.Generated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete stability of linear multistep methods
 
-For a zero-stable linear `k`-step method `m` with `α_k ≠ 0` and a field that is Lipschitz in the
-state, two sequences whose residuals differ by at most `Λ` stay close: their distance is bounded
-by their starting distance and by `Λ`, with a factor that grows exponentially in `n h`. This
-discrete stability estimate is what turns a bound on the defect of the exact solution into a
-bound on the error of the numerical solution, in the convergence theorems for these methods.
+For a zero-stable linear $`k`-step method $`m` with $`\alpha_k \ne 0` and a field that is Lipschitz
+in the state, two sequences whose residuals differ by at most $`\Lambda` stay close: their distance
+is bounded by their starting distance and by $`\Lambda`, with a factor that grows exponentially in
+$`n h`. This discrete stability estimate is what turns a bound on the defect of the exact solution
+into a bound on the error of the numerical solution, in the convergence theorems for these methods.
 
-The estimate rests on a bound for the inhomogeneous recurrence `∑ j, α_j e (i + j) = b i`
-(`LinearMultistepMethod.IsZeroStableWith.norm_le_add_sum_norm_sum_smul`): if `K` is a
-zero-stability constant, then
-`‖e n‖ ≤ K ∑ s < k, ‖e s‖ + (K / |α_k|) ∑ i ≤ n - k, ‖b i‖`.
-It comes from the discrete variation of constants formula, which writes `e` as the solution of the
-homogeneous recurrence with the starting values of `e` plus a superposition of shifted copies of
-the fundamental solution with starting values `0, …, 0, 1 / α_k`, weighted by the `b i`.
-Both are bounded by the zero-stability constant. A sequence satisfying a recurrence up to an index
-`N` is determined there by its starting values
-(`LinearMultistepMethod.eq_of_sum_smul_eq`).
+The estimate rests on a bound for the inhomogeneous recurrence $`\sum_j \alpha_j e(i + j) = b(i)`
+({forward (full := TauCeti.LinearMultistepMethod.IsZeroStableWith.norm_le_add_sum_norm_sum_smul)}`LinearMultistepMethod.IsZeroStableWith.norm_le_add_sum_norm_sum_smul`):
+if $`K` is a zero-stability constant, then
+$`\|e(n)\| \le K \sum_{s < k} \|e(s)\| + (K / |\alpha_k|) \sum_{i \le n - k} \|b(i)\|`. It comes
+from the discrete variation of constants formula, which writes $`e` as the solution of the
+homogeneous recurrence with the starting values of $`e` plus a superposition of shifted copies of
+the fundamental solution with starting values $`0, \ldots, 0, 1 / \alpha_k`, weighted by the
+$`b(i)`. Both are bounded by the zero-stability constant. A sequence satisfying a recurrence up to
+an index $`N` is determined there by its starting values
+({name (full := TauCeti.LinearMultistepMethod.eq_of_sum_smul_eq)}`LinearMultistepMethod.eq_of_sum_smul_eq`).
 
 ## Main statements
 
-* `LinearMultistepMethod.IsZeroStableWith.norm_le_add_sum_norm_sum_smul`: the bound for the
-  inhomogeneous recurrence above.
-* `LinearMultistepMethod.norm_sub_le_of_isZeroStable`: the discrete stability estimate
-  `‖Y n - Z n‖ ≤ (2 K ∑ s < k, ‖Y s - Z s‖ + 2 K n Λ / |α_k|) exp (2 K L B n h / |α_k|)`,
-  with `B = ∑ j, |β_j|`, under the step size condition `2 h L |β_k| K ≤ |α_k|`.
+* {forward (full := TauCeti.LinearMultistepMethod.IsZeroStableWith.norm_le_add_sum_norm_sum_smul)}`LinearMultistepMethod.IsZeroStableWith.norm_le_add_sum_norm_sum_smul`:
+  the bound for the inhomogeneous recurrence above.
+* {forward (full := TauCeti.LinearMultistepMethod.norm_sub_le_of_isZeroStable)}`LinearMultistepMethod.norm_sub_le_of_isZeroStable`:
+  the discrete stability estimate
+  $`\|Y(n) - Z(n)\| \le \left(2 K \sum_{s < k} \|Y(s) - Z(s)\| + 2 K n \Lambda / |\alpha_k|\right) \exp(2 K L B n h / |\alpha_k|)`,
+  with $`B = \sum_j |\beta_j|`, under the step size condition $`2 h L |\beta_k| K \le |\alpha_k|`.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
-  Oxford, 2022, Section 3.3, Lemma 2. There the space is `ℝ` and the constant is defined through
-  `1 / ρ̂`; here it is the zero-stability constant, in a real normed space.
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
+  Oxford, 2022, Section 3.3, Lemma 2. There the space is $`\mathbb{R}` and the constant is defined
+  through $`1 / \hat{\rho}`; here it is the zero-stability constant, in a real normed space.
 -/
 
 public section
@@ -56,9 +60,10 @@ namespace TauCeti.LinearMultistepMethod
 
 variable {k : ℕ} {m : LinearMultistepMethod k}
 
-/-- The fundamental solution of the recurrence, shifted so that it vanishes at `0`: the sequence
-`g` with `g n = 0` for `n < k` whose shifted copies `n ↦ g (n - i)` have the combinations
-`∑ j, α_j g (n + j - i) = [n = i]`. A zero-stability constant `K` bounds it by `K / |α_k|`. -/
+/-- The fundamental solution of the recurrence, shifted so that it vanishes at $`0`: the sequence
+$`g` with $`g(n) = 0` for $`n < k` whose shifted copies $`n \mapsto g (n - i)` have the combinations
+$`\sum_j \alpha_j g(n + j - i) = [n = i]`. A zero-stability constant {lean}`K` bounds it by
+$`K / |\alpha_k|`. -/
 private theorem exists_fundamental (hk : 0 < k) (hα : m.α (Fin.last k) ≠ 0) {K : ℝ}
     (hK : m.IsZeroStableWith K) :
     ∃ g : ℕ → ℝ, (∀ n < k, g n = 0) ∧
@@ -113,10 +118,12 @@ private theorem exists_fundamental (hk : 0 < k) (hα : m.α (Fin.last k) ≠ 0) 
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Zero-stability bound for the inhomogeneous recurrence.** Let `0 < k`, `α_k ≠ 0` and let `K`
-be a zero-stability constant of `m`. Then every sequence `e` satisfies
-`‖e n‖ ≤ K ∑ s < k, ‖e s‖ + (K / |α_k|) ∑ i ≤ n - k, ‖∑ j, α_j e (i + j)‖`: the value at `n` is
-bounded by the starting values and by the combinations `∑ j, α_j e (i + j)` with `i + k ≤ n`. -/
+/-- *Zero-stability bound for the inhomogeneous recurrence.* Let $`0 < k`, $`\alpha_k \ne 0` and let
+{lean}`K` be a zero-stability constant of {lean}`m`. Then every sequence {lean}`e` satisfies
+$`\|e(n)\| \le K \sum_{s < k} \|e(s)\| + (K / |\alpha_k|) \sum_{i \le n - k} \left\|\sum_j \alpha_j e(i + j)\right\|`:
+the value at {lean}`n` is bounded by the starting values and by the combinations
+$`\sum_j \alpha_j e(i + j)` with $`i + k \le n`.
+-/
 theorem IsZeroStableWith.norm_le_add_sum_norm_sum_smul {K : ℝ} (hK : m.IsZeroStableWith K)
     (hk : 0 < k) (hα : m.α (Fin.last k) ≠ 0) (e : ℕ → E) (n : ℕ) :
     ‖e n‖ ≤ K * ∑ s ∈ range k, ‖e s‖ +
@@ -144,9 +151,9 @@ theorem IsZeroStableWith.norm_le_add_sum_norm_sum_smul {K : ℝ} (hK : m.IsZeroS
   rw [norm_smul, Real.norm_eq_abs]
   exact mul_le_mul_of_nonneg_right (hgle _) (norm_nonneg _)
 
-/-- For a field `f` that is `L`-Lipschitz in the state and `h ≥ 0`, the combination
-`∑ j, α_j (Y (i + j) - Z (i + j))` of the differences of two sequences is bounded by the difference
-of their residuals at `i` plus `h L ∑ j, |β_j| ‖Y (i + j) - Z (i + j)‖`. -/
+/-- For a field {lean}`f` that is {lean}`L`-Lipschitz in the state and $`h \ge 0`, the combination
+$`\sum_j \alpha_j (Y(i + j) - Z(i + j))` of the differences of two sequences is bounded by the
+difference of their residuals at {lean}`i` plus $`h L \sum_j |\beta_j| \|Y(i + j) - Z(i + j)\|`. -/
 theorem norm_sum_smul_sub_le {f : ℝ → E → E} {L : ℝ≥0} (hf : ∀ t, LipschitzWith L (f t))
     {h : ℝ} (hh : 0 ≤ h) (t₀ : ℝ) (Y Z : ℕ → E) (i : ℕ) :
     ‖∑ j : Fin (k + 1), m.α j • (Y (i + j) - Z (i + j))‖ ≤
@@ -165,9 +172,10 @@ theorem norm_sum_smul_sub_le {f : ℝ → E → E} {L : ℝ≥0} (hf : ∀ t, Li
   rw [norm_smul, Real.norm_eq_abs, mul_left_comm]
   exact mul_le_mul_of_nonneg_left ((hf _).norm_sub_le _ _) (abs_nonneg _)
 
-/-- The implicit discrete Grönwall inequality behind `norm_sub_le_of_isZeroStable`: under its
-hypotheses, the error at `n ≤ N` is at most
-`2 K ∑ s < k, ‖Y s - Z s‖ + 2 K n Λ / |α_k| + (2 K L B / |α_k|) ∑ i < n, h ‖Y i - Z i‖`. -/
+/-- The implicit discrete Grönwall inequality behind {forward}`norm_sub_le_of_isZeroStable`: under
+its hypotheses, the error at $`n \le N` is at most
+$`2 K \sum_{s < k} \|Y(s) - Z(s)\| + 2 K n \Lambda / |\alpha_k| + (2 K L B / |\alpha_k|) \sum_{i < n} h \|Y(i) - Z(i)\|`.
+-/
 private theorem norm_sub_le_add_mul_sum {f : ℝ → E → E} {L : ℝ≥0} {K t₀ h Λ : ℝ} {N : ℕ}
     {Y Z : ℕ → E} (hk : 0 < k) (hα : m.α (Fin.last k) ≠ 0) (hK : m.IsZeroStableWith K)
     (hf : ∀ t, LipschitzWith L (f t)) (hh : 0 ≤ h)
@@ -215,12 +223,13 @@ private theorem norm_sub_le_add_mul_sum {f : ℝ → E → E} {L : ℝ≥0} {K t
     ring
   linear_combination 2 * hx + 2 * hPx + 2 * hexp
 
-/-- **Discrete stability of a zero-stable linear multistep method.** Let `0 < k`, `α_k ≠ 0`, let
-`K` be a zero-stability constant of `m`, and let `f` be `L`-Lipschitz in the state. Let `h ≥ 0`
-satisfy `2 h L |β_k| K ≤ |α_k|`, let `Λ ≥ 0`, and let the residuals of `Y` and `Z` on the mesh
-`t₀ + n h` differ by at most `Λ` at every `n` with `n + k ≤ N`. Then for `n ≤ N`, with
-`B = ∑ j, |β_j|`,
-`‖Y n - Z n‖ ≤ (2 K ∑ s < k, ‖Y s - Z s‖ + 2 K n Λ / |α_k|) exp (2 K L B n h / |α_k|)`. -/
+/-- *Discrete stability of a zero-stable linear multistep method.* Let $`0 < k`, $`\alpha_k \ne 0`,
+let {lean}`K` be a zero-stability constant of {lean}`m`, and let {lean}`f` be {lean}`L`-Lipschitz in
+the state. Let $`h \ge 0` satisfy $`2 h L |\beta_k| K \le |\alpha_k|`, let $`\Lambda \ge 0`, and let
+the residuals of {lean}`Y` and {lean}`Z` on the mesh $`t_0 + n h` differ by at most {lean}`Λ` at
+every {lean}`n` with $`n + k \le N`. Then for $`n \le N`, with $`B = \sum_j |\beta_j|`,
+$`\|Y(n) - Z(n)\| \le \left(2 K \sum_{s < k} \|Y(s) - Z(s)\| + 2 K n \Lambda / |\alpha_k|\right) \exp(2 K L B n h / |\alpha_k|)`.
+-/
 theorem norm_sub_le_of_isZeroStable {f : ℝ → E → E} {L : ℝ≥0} {K t₀ h Λ : ℝ} {N : ℕ}
     {Y Z : ℕ → E} (hk : 0 < k) (hα : m.α (Fin.last k) ≠ 0) (hK : m.IsZeroStableWith K)
     (hf : ∀ t, LipschitzWith L (f t)) (hh : 0 ≤ h)

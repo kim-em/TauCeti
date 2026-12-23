@@ -12,52 +12,55 @@ import TauCeti.Analysis.ODE.Caratheodory
 import TauCeti.Analysis.ODE.Gronwall
 import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential weights below the spectral gap
 
-Let `w : ℝ → ℝ` be a weight with derivative `w'`. Multiplication by `exp w` identifies the
-weighted space `L²_w = {u | exp w • u ∈ L²}` with `L²`, and it conjugates the trajectory
-operator `D_A u = u' + A u` to `D_{A - w'}`:
+Let $`w : \mathbb{R} \to \mathbb{R}` be a weight with derivative $`w'`. Multiplication by $`\exp w`
+identifies the weighted space $`L^2_w = \{u \mid \exp w \cdot u \in L^2\}` with $`L^2`, and it
+conjugates the trajectory operator $`D_A u = u' + A u` to $`D_{A - w'}`:
 
-`exp w • (u' + A u) = (exp w • u)' + (A - w') (exp w • u)`.
+$`\exp w \cdot (u' + A u) = (\exp w \cdot u)' + (A - w') (\exp w \cdot u)`.
 
-So the trajectory operator on exponentially weighted spaces is the unweighted trajectory operator
-of the shifted family `A - w' • id`, whose limits at `±∞` are `A± - δ± • id` when `w'` tends to
-`δ±`. For the typical weight `w(s) = δ log (cosh s)`, which is `δ |s|` up to a bounded error, the
-slopes are `δ± = ±δ`.
+So the trajectory operator on exponentially weighted spaces is the unweighted trajectory operator of
+the shifted family $`A - w' \cdot id`, whose limits at $`\pm\infty` are $`A\pm - \delta\pm \cdot id`
+when $`w'` tends to $`\delta\pm`. For the typical weight $`w(s) = \delta \log(\cosh s)`, which is
+$`\delta |s|` up to a bounded error, the slopes are $`\delta\pm = \pm\delta`.
 
-This file shows that a weight whose slopes stay *below the spectral gaps* of the limits changes
-neither the kernel nor the cokernel. The condition is that `A± - (t δ±) • id` has a Lyapunov form
-(`ContinuousLinearMap.HasLyapunovForm`) for every `t ∈ [0, 1]`: shifting the limits by any
-fraction of the slopes keeps them hyperbolic, so no eigenvalue of `A±` has real part between `0`
-and `δ±`. For a bounded-below weight the conclusions are:
+This file shows that a weight whose slopes stay _below the spectral gaps_ of the limits changes
+neither the kernel nor the cokernel. The condition is that $`A\pm - (t \delta\pm) \cdot id` has a
+Lyapunov form ({name}`ContinuousLinearMap.HasLyapunovForm`) for every $`t \in [0, 1]`: shifting the
+limits by any fraction of the slopes keeps them hyperbolic, so no eigenvalue of $`A\pm` has real
+part between $`0` and $`\delta\pm`. For a bounded-below weight the conclusions are:
 
-* every square-integrable solution of `v' + A v = 0` lies in the weighted space: the
-  square-integrable solutions of `v' + A v = 0` and of `u' + (A - w') u = 0` have the same initial
-  values (`TauCeti.squareIntegrableSolutions_sub_smul_id`);
+* every square-integrable solution of $`v' + A v = 0` lies in the weighted space: the
+  square-integrable solutions of $`v' + A v = 0` and of $`u' + (A - w') u = 0` have the same initial
+  values ({forward}`TauCeti.squareIntegrableSolutions_sub_smul_id`);
 * the same holds for the formal adjoint
-  (`TauCeti.squareIntegrableSolutions_neg_adjoint_add_smul_id`);
-* square-integrable solutions decay pointwise like `exp (-w)`
-  (`TauCeti.exists_forall_norm_le_mul_exp_neg`). For symmetric limits with
-  `α ‖v‖ ≤ ‖A± v‖` this gives the decay `‖v s‖ ≤ C exp (-δ |s|)` at every rate `0 ≤ δ < α`
-  (`TauCeti.exists_forall_norm_le_mul_exp_neg_mul_abs`).
+  ({forward}`TauCeti.squareIntegrableSolutions_neg_adjoint_add_smul_id`);
+* square-integrable solutions decay pointwise like $`\exp (-w)`
+  ({forward}`TauCeti.exists_forall_norm_le_mul_exp_neg`). For symmetric limits with
+  $`\alpha \|v\| \le \|A\pm v\|` this gives the decay $`\|v s\| \le C \exp (-\delta |s|)` at every
+  rate $`0 \le \delta < \alpha` ({forward}`TauCeti.exists_forall_norm_le_mul_exp_neg_mul_abs`).
 
-The proof compares indices. Multiplying by `exp (w 0 - w)`, which is bounded, sends weighted
-solutions to unweighted ones, so the kernel of `D_{A - w'}` is contained in that of `D_A`; dually,
-the kernel of the formal adjoint of `D_A` is contained in that of `D_{A - w'}`. The two operators
+The proof compares indices. Multiplying by $`\exp(w(0) - w)`, which is bounded, sends weighted
+solutions to unweighted ones, so the kernel of $`D_{A - w'}` is contained in that of $`D_A`; dually,
+the kernel of the formal adjoint of $`D_A` is contained in that of $`D_{A - w'}`. The two operators
 are joined through trajectory operators with hyperbolic limits, so they have the same index
-(`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_of_forall_hasLyapunovForm`), and both
+({name}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_of_forall_hasLyapunovForm`), and both
 inclusions of finite-dimensional spaces are equalities. Pointwise decay then follows because a
 square-integrable path whose derivative is bounded by a multiple of its norm is bounded
-(`TauCeti.norm_sq_le_exp_mul_integral_norm_sq`).
+({name}`TauCeti.norm_sq_le_exp_mul_integral_norm_sq`).
 
 ## References
 
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
-  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) **12** (1985), 409–447 (exponentially weighted spaces
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
+  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) *12* (1985), 409–447 (exponentially weighted spaces
   and the dependence of the index on the weight).
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, Chapter 2 (exponential decay of solutions of
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, Chapter 2 (exponential decay of solutions of
   the linearized trajectory equation).
 -/
 
@@ -142,14 +145,15 @@ private theorem squareIntegrableSolutions_sub_smul_id_and_neg_adjoint (hA : Cont
   exact ⟨Submodule.eq_of_le_of_finrank_eq h₁ (by omega),
     (Submodule.eq_of_le_of_finrank_eq h₂ (by omega)).symm⟩
 
-/-- **Weights below the spectral gap do not change the kernel.** Let `A` be a continuous family
-of operators on a finite-dimensional real inner product space with limits `A±` at `±∞`, and let
-`w` be a bounded-below weight whose continuous derivative `w'` tends to `δ±` at `±∞`. If
-`A± - (t δ±) • id` has a Lyapunov form for every `t ∈ [0, 1]`, then `v' + A v = 0` and
-`u' + (A - w') u = 0` have the same initial values of square-integrable solutions. Since
-`u = exp (w - w 0) • v` relates their solutions, every square-integrable solution `v` of
-`v' + A v = 0` has `exp w • v` square integrable: the kernel of `D_A` on the weighted space
-`{u | exp w • u ∈ W^{1,2}}` is its kernel on `W^{1,2}`. -/
+/-- *Weights below the spectral gap do not change the kernel.* Let {lean}`A` be a continuous family
+of operators on a finite-dimensional real inner product space with limits $`A\pm` at $`\pm\infty`,
+and let {lean}`w` be a bounded-below weight whose continuous derivative {lean}`w'` tends to
+$`\delta\pm` at $`\pm\infty`. If $`A\pm - (t \delta\pm) \cdot id` has a Lyapunov form for every
+$`t \in [0, 1]`, then $`v' + A v = 0` and $`u' + (A - w') u = 0` have the same initial values of
+square-integrable solutions. Since $`u = \exp (w - w 0) \cdot v` relates their solutions, every
+square-integrable solution $`v` of $`v' + A v = 0` has $`\exp w \cdot v` square integrable: the
+kernel of $`D_A` on the weighted space $`\{u \mid \exp w \cdot u \in W^{1,2}\}` is its kernel on
+$`W^{1,2}`. -/
 theorem squareIntegrableSolutions_sub_smul_id (hA : Continuous A)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
     (hw : ∀ s, HasDerivAt w (w' s) s) (hw' : Continuous w') (hbdd : BddBelow (range w))
@@ -163,11 +167,11 @@ theorem squareIntegrableSolutions_sub_smul_id (hA : Continuous A)
   (squareIntegrableSolutions_sub_smul_id_and_neg_adjoint hA hbot htop hw hw' hbdd hw'bot hw'top
     hminus hplus).1
 
-/-- **Weights below the spectral gap do not change the cokernel.** Under the hypotheses of
-`TauCeti.squareIntegrableSolutions_sub_smul_id`, the formal adjoint equations
-`v' = A† v` and `z' = (A - w')† z` have the same initial values of square-integrable solutions.
-These solutions model the cokernels of `D_A` and `D_{A - w'}`, so the cokernel of `D_A` on the
-weighted spaces is its cokernel on the unweighted spaces. -/
+/-- *Weights below the spectral gap do not change the cokernel.* Under the hypotheses of
+{name}`TauCeti.squareIntegrableSolutions_sub_smul_id`, the formal adjoint equations
+$`v' = A^\dagger v` and $`z' = (A - w')^\dagger z` have the same initial values of square-integrable
+solutions. These solutions model the cokernels of $`D_A` and $`D_{A - w'}`, so the cokernel of
+$`D_A` on the weighted spaces is its cokernel on the unweighted spaces. -/
 theorem squareIntegrableSolutions_neg_adjoint_add_smul_id (hA : Continuous A)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
     (hw : ∀ s, HasDerivAt w (w' s) s) (hw' : Continuous w') (hbdd : BddBelow (range w))
@@ -182,9 +186,9 @@ theorem squareIntegrableSolutions_neg_adjoint_add_smul_id (hA : Continuous A)
   (squareIntegrableSolutions_sub_smul_id_and_neg_adjoint hA hbot htop hw hw' hbdd hw'bot hw'top
     hminus hplus).2
 
-/-- **Square-integrable solutions decay like the inverse weight.** Under the hypotheses of
-`TauCeti.squareIntegrableSolutions_sub_smul_id`, every square-integrable solution of
-`v' + A v = 0` satisfies `‖v s‖ ≤ C exp (-w s)` for some constant `C`. -/
+/-- *Square-integrable solutions decay like the inverse weight.* Under the hypotheses of
+{name}`TauCeti.squareIntegrableSolutions_sub_smul_id`, every square-integrable solution of
+$`v' + A v = 0` satisfies $`\|v s\| \le C \exp (-w s)` for some constant $`C`. -/
 theorem exists_forall_norm_le_mul_exp_neg (hA : Continuous A)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
     (hw : ∀ s, HasDerivAt w (w' s) s) (hw' : Continuous w') (hbdd : BddBelow (range w))
@@ -228,10 +232,11 @@ theorem exists_forall_norm_le_mul_exp_neg (hA : Continuous A)
   rw [hv', mul_right_comm]
   gcongr
 
-/-- **Exponential decay below the spectral gap for symmetric limits.** Let `A` be a continuous
-family of operators on a finite-dimensional real inner product space with symmetric limits `A±`
-at `±∞` satisfying `α ‖v‖ ≤ ‖A± v‖`. For every `0 ≤ δ < α`, each square-integrable solution of
-`v' + A v = 0` satisfies `‖v s‖ ≤ C exp (-δ |s|)` for some constant `C`. -/
+/-- *Exponential decay below the spectral gap for symmetric limits.* Let {lean}`A` be a continuous
+family of operators on a finite-dimensional real inner product space with symmetric limits $`A\pm`
+at $`\pm\infty` satisfying $`\alpha \|v\| \le \|A\pm v\|`. For every $`0 \le \delta < \alpha`, each
+square-integrable solution of $`v' + A v = 0` satisfies $`\|v s\| \le C \exp (-\delta |s|)` for some
+constant $`C`. -/
 theorem exists_forall_norm_le_mul_exp_neg_mul_abs (hA : Continuous A)
     (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric) (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
     {α : ℝ} (hminus : ∀ v, α * ‖v‖ ≤ ‖Aminus v‖) (hplus : ∀ v, α * ‖v‖ ≤ ‖Aplus v‖)

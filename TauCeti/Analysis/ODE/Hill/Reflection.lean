@@ -11,39 +11,46 @@ public import TauCeti.Analysis.ODE.Hill
 import TauCeti.Algebra.Ring.Periodic
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.Calculus.Deriv.Parity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflection symmetry of solutions of Hill's equation
 
-Let `Q : ℝ → ℝ` be continuous and symmetric about a point `c`, that is
-`Q (c - x) = Q (c + x)`. Then `x ↦ w (2 * c - x)` solves Hill's equation `w'' + (λ + Q) w = 0`
-whenever `w` does, and by uniqueness of the Cauchy problem at `c` a solution is
+Let $`Q : \mathbb{R} \to \mathbb{R}` be continuous and symmetric about a point $`c`, that is
+$`Q(c - x) = Q(c + x)`. Then $`x \mapsto w(2c - x)` solves Hill's equation
+$`w'' + (\lambda + Q) w = 0` whenever $`w` does, and by uniqueness of the Cauchy problem at $`c` a
+solution is
 
-* even about `c` (`w (c - x) = w (c + x)`) if and only if `w' (c) = 0`
-  (`TauCeti.IsHillSolution.forall_sub_eq_add_iff`), and
-* odd about `c` (`w (c - x) = -w (c + x)`) if and only if `w (c) = 0`
-  (`TauCeti.IsHillSolution.forall_sub_eq_neg_add_iff`).
+* even about $`c` ($`w(c - x) = w(c + x)`) if and only if $`w'(c) = 0`
+  ({forward}`TauCeti.IsHillSolution.forall_sub_eq_add_iff`), and
+* odd about $`c` ($`w(c - x) = -w(c + x)`) if and only if $`w(c) = 0`
+  ({forward}`TauCeti.IsHillSolution.forall_sub_eq_neg_add_iff`).
 
-An even solution is `w(0) w_I` and an odd one is `w'(0) w_II`
-(`TauCeti.IsHillSolution.eq_smul_hillWI_of_even`, `TauCeti.IsHillSolution.eq_smul_hillWII_of_odd`).
-For a solution that is even or odd about `0` and a potential symmetric about `c`, symmetry about
-`c` is the same as period or antiperiod `2c`; this gives the four periodicity criteria
-`TauCeti.IsHillSolution.periodic_iff_of_even`, `TauCeti.IsHillSolution.antiperiodic_iff_of_even`,
-`TauCeti.IsHillSolution.periodic_iff_of_odd` and `TauCeti.IsHillSolution.antiperiodic_iff_of_odd`.
+An even solution is $`w(0) w_I` and an odd one is $`w'(0) w_{II}`
+({forward}`TauCeti.IsHillSolution.eq_smul_hillWI_of_even`,
+{forward}`TauCeti.IsHillSolution.eq_smul_hillWII_of_odd`). For a solution that is even or odd about
+$`0` and a potential symmetric about $`c`, symmetry about $`c` is the same as period or antiperiod
+$`2c`; this gives the four periodicity criteria
+{forward}`TauCeti.IsHillSolution.periodic_iff_of_even`,
+{forward}`TauCeti.IsHillSolution.antiperiodic_iff_of_even`,
+{forward}`TauCeti.IsHillSolution.periodic_iff_of_odd` and
+{forward}`TauCeti.IsHillSolution.antiperiodic_iff_of_odd`.
 
-When `Q` is even and `2c`-periodic, these combine into a description of the four separated
-boundary problems on `[0, c]` (with conditions `w'(0) = 0` or `w(0) = 0` at the left end and
-`w'(c) = 0` or `w(c) = 0` at the right end) as problems for solutions on `ℝ` of prescribed parity
-and of period or antiperiod `2c` (`TauCeti.deriv_hillWI_eq_zero_iff`,
-`TauCeti.hillWI_eq_zero_iff`, `TauCeti.deriv_hillWII_eq_zero_iff`,
-`TauCeti.hillWII_eq_zero_iff`). For Lamé's equation, with `c` the quarter period `K`, these are
-the four classes of Lamé functions of DLMF Table 29.3.2.
+When $`Q` is even and $`2c`-periodic, these combine into a description of the four separated
+boundary problems on $`[0, c]` (with conditions $`w'(0) = 0` or $`w(0) = 0` at the left end and
+$`w'(c) = 0` or $`w(c) = 0` at the right end) as problems for solutions on $`\mathbb{R}` of
+prescribed parity and of period or antiperiod $`2c` ({forward}`TauCeti.deriv_hillWI_eq_zero_iff`,
+{forward}`TauCeti.hillWI_eq_zero_iff`, {forward}`TauCeti.deriv_hillWII_eq_zero_iff`,
+{forward}`TauCeti.hillWII_eq_zero_iff`). For Lamé's equation, with $`c` the quarter period $`K`,
+these are the four classes of Lamé functions of DLMF Table 29.3.2.
 
 ## References
 
-* NIST *Digital Library of Mathematical Functions*, §29.3(i), Table 29.3.2,
-  <https://dlmf.nist.gov/29.3>.
-* E. T. Whittaker and G. N. Watson, *A Course of Modern Analysis*, §19.12 and §23.5.
+* NIST _Digital Library of Mathematical Functions_, §29.3(i), Table 29.3.2,
+  {url}`https://dlmf.nist.gov/29.3`.
+* E. T. Whittaker and G. N. Watson, _A Course of Modern Analysis_, §19.12 and §23.5.
 -/
 
 public section
@@ -54,8 +61,8 @@ variable {Q : ℝ → ℝ} {lam : ℂ} {w : ℝ → ℂ} {c : ℝ}
 
 section Reflection
 
-/-- For a potential symmetric about `c`, a solution of Hill's equation is even about `c`,
-`w (c - x) = w (c + x)` for all `x`, if and only if `w' (c) = 0`. -/
+/-- For a potential symmetric about {lean}`c`, a solution of Hill's equation is even about
+{lean}`c`, $`w(c - x) = w(c + x)` for all $`x`, if and only if $`w'(c) = 0`. -/
 theorem IsHillSolution.forall_sub_eq_add_iff (hQ : Continuous Q)
     (hsymm : ∀ x, Q (c - x) = Q (c + x)) (hw : IsHillSolution Q lam w) :
     (∀ x, w (c - x) = w (c + x)) ↔ deriv w c = 0 := by
@@ -74,8 +81,8 @@ theorem IsHillSolution.forall_sub_eq_add_iff (hQ : Continuous Q)
       (by simp) ?_)
     simp [deriv_comp_const_sub, deriv_comp_const_add, h]
 
-/-- For a potential symmetric about `c`, a solution of Hill's equation is odd about `c`,
-`w (c - x) = -w (c + x)` for all `x`, if and only if `w (c) = 0`. -/
+/-- For a potential symmetric about {lean}`c`, a solution of Hill's equation is odd about {lean}`c`,
+$`w(c - x) = -w(c + x)` for all $`x`, if and only if {lean}`w (c) = 0`. -/
 theorem IsHillSolution.forall_sub_eq_neg_add_iff (hQ : Continuous Q)
     (hsymm : ∀ x, Q (c - x) = Q (c + x)) (hw : IsHillSolution Q lam w) :
     (∀ x, w (c - x) = -w (c + x)) ↔ w c = 0 := by
@@ -92,14 +99,14 @@ theorem IsHillSolution.forall_sub_eq_neg_add_iff (hQ : Continuous Q)
       (by simp [h]) ?_)
     simp [deriv_comp_const_sub, deriv_comp_const_add]
 
-/-- An even solution of Hill's equation is the multiple `w (0) • w_I` of the first basic
+/-- An even solution of Hill's equation is the multiple $`w (0) \cdot w_I` of the first basic
 solution. -/
 theorem IsHillSolution.eq_smul_hillWI_of_even (hQ : Continuous Q) (hw : IsHillSolution Q lam w)
     (heven : Function.Even w) : w = w 0 • hillWI Q lam := by
   funext x
   simpa [heven.deriv_zero] using hw.eq_add hQ x
 
-/-- An odd solution of Hill's equation is the multiple `w' (0) • w_II` of the second basic
+/-- An odd solution of Hill's equation is the multiple $`w'(0) \cdot w_{II}` of the second basic
 solution. -/
 theorem IsHillSolution.eq_smul_hillWII_of_odd (hQ : Continuous Q) (hw : IsHillSolution Q lam w)
     (hodd : Function.Odd w) : w = deriv w 0 • hillWII Q lam := by
@@ -110,8 +117,8 @@ end Reflection
 
 section Periodicity
 
-/-- For a potential symmetric about `c`, an even solution of Hill's equation has period `2c` if
-and only if `w' (c) = 0`. -/
+/-- For a potential symmetric about {lean}`c`, an even solution of Hill's equation has period $`2c`
+if and only if $`w'(c) = 0`. -/
 theorem IsHillSolution.periodic_iff_of_even (hQ : Continuous Q)
     (hsymm : ∀ x, Q (c - x) = Q (c + x)) (hw : IsHillSolution Q lam w)
     (heven : Function.Even w) : Function.Periodic w (2 * c) ↔ deriv w c = 0 := by
@@ -119,8 +126,8 @@ theorem IsHillSolution.periodic_iff_of_even (hQ : Continuous Q)
     (heven.periodic_iff_forall_sub_eq_add (c := c)).trans
       (hw.forall_sub_eq_add_iff hQ hsymm)
 
-/-- For a potential symmetric about `c`, an even solution of Hill's equation has antiperiod `2c`
-if and only if `w (c) = 0`. -/
+/-- For a potential symmetric about {lean}`c`, an even solution of Hill's equation has antiperiod
+$`2c` if and only if {lean}`w (c) = 0`. -/
 theorem IsHillSolution.antiperiodic_iff_of_even (hQ : Continuous Q)
     (hsymm : ∀ x, Q (c - x) = Q (c + x)) (hw : IsHillSolution Q lam w)
     (heven : Function.Even w) : Function.Antiperiodic w (2 * c) ↔ w c = 0 := by
@@ -128,8 +135,8 @@ theorem IsHillSolution.antiperiodic_iff_of_even (hQ : Continuous Q)
     (heven.antiperiodic_iff_forall_sub_eq_neg_add (c := c)).trans
       (hw.forall_sub_eq_neg_add_iff hQ hsymm)
 
-/-- For a potential symmetric about `c`, an odd solution of Hill's equation has period `2c` if
-and only if `w (c) = 0`. -/
+/-- For a potential symmetric about {lean}`c`, an odd solution of Hill's equation has period $`2c`
+if and only if {lean}`w (c) = 0`. -/
 theorem IsHillSolution.periodic_iff_of_odd (hQ : Continuous Q)
     (hsymm : ∀ x, Q (c - x) = Q (c + x)) (hw : IsHillSolution Q lam w)
     (hodd : Function.Odd w) : Function.Periodic w (2 * c) ↔ w c = 0 := by
@@ -137,8 +144,8 @@ theorem IsHillSolution.periodic_iff_of_odd (hQ : Continuous Q)
     (hodd.periodic_iff_forall_sub_eq_neg_add (c := c)).trans
       (hw.forall_sub_eq_neg_add_iff hQ hsymm)
 
-/-- For a potential symmetric about `c`, an odd solution of Hill's equation has antiperiod `2c`
-if and only if `w' (c) = 0`. -/
+/-- For a potential symmetric about {lean}`c`, an odd solution of Hill's equation has antiperiod
+$`2c` if and only if $`w'(c) = 0`. -/
 theorem IsHillSolution.antiperiodic_iff_of_odd (hQ : Continuous Q)
     (hsymm : ∀ x, Q (c - x) = Q (c + x)) (hw : IsHillSolution Q lam w)
     (hodd : Function.Odd w) : Function.Antiperiodic w (2 * c) ↔ deriv w c = 0 := by
@@ -152,8 +159,8 @@ section BoundaryProblems
 
 variable (lam)
 
-/-- **Even-even boundary problem.** For an even, `2c`-periodic potential, `w_I' (c) = 0` if and
-only if Hill's equation has a nonzero even solution of period `2c`. -/
+/-- *Even-even boundary problem.* For an even, $`2c`-periodic potential, $`w_I' (c) = 0` if and
+only if Hill's equation has a nonzero even solution of period $`2c`. -/
 theorem deriv_hillWI_eq_zero_iff (hQ : Continuous Q) (heven : Function.Even Q)
     (hper : Function.Periodic Q (2 * c)) :
     deriv (hillWI Q lam) c = 0 ↔
@@ -170,8 +177,8 @@ theorem deriv_hillWI_eq_zero_iff (hQ : Continuous Q) (heven : Function.Even Q)
   rw [heq, deriv_const_smul _ (hI.differentiable c)] at hd
   exact (smul_eq_zero.1 hd).resolve_left fun h ↦ hw0 (by rw [heq, h, zero_smul])
 
-/-- **Even-odd boundary problem.** For an even, `2c`-periodic potential, `w_I (c) = 0` if and only
-if Hill's equation has a nonzero even solution of antiperiod `2c`. -/
+/-- *Even-odd boundary problem.* For an even, $`2c`-periodic potential, $`w_I (c) = 0` if and only
+if Hill's equation has a nonzero even solution of antiperiod $`2c`. -/
 theorem hillWI_eq_zero_iff (hQ : Continuous Q) (heven : Function.Even Q)
     (hper : Function.Periodic Q (2 * c)) :
     hillWI Q lam c = 0 ↔
@@ -189,8 +196,8 @@ theorem hillWI_eq_zero_iff (hQ : Continuous Q) (heven : Function.Even Q)
   rw [heq, Pi.smul_apply] at hd
   exact (smul_eq_zero.1 hd).resolve_left fun h ↦ hw0 (by rw [heq, h, zero_smul])
 
-/-- **Odd-even boundary problem.** For an even, `2c`-periodic potential, `w_II' (c) = 0` if and
-only if Hill's equation has a nonzero odd solution of antiperiod `2c`. -/
+/-- *Odd-even boundary problem.* For an even, $`2c`-periodic potential, $`w_{II}'(c) = 0` if and
+only if Hill's equation has a nonzero odd solution of antiperiod $`2c`. -/
 theorem deriv_hillWII_eq_zero_iff (hQ : Continuous Q) (heven : Function.Even Q)
     (hper : Function.Periodic Q (2 * c)) :
     deriv (hillWII Q lam) c = 0 ↔
@@ -208,8 +215,8 @@ theorem deriv_hillWII_eq_zero_iff (hQ : Continuous Q) (heven : Function.Even Q)
   rw [heq, deriv_const_smul _ (hII.differentiable c)] at hd
   exact (smul_eq_zero.1 hd).resolve_left fun h ↦ hw0 (by rw [heq, h, zero_smul])
 
-/-- **Odd-odd boundary problem.** For an even, `2c`-periodic potential, `w_II (c) = 0` if and only
-if Hill's equation has a nonzero odd solution of period `2c`. -/
+/-- *Odd-odd boundary problem.* For an even, $`2c`-periodic potential, $`w_{II}(c) = 0` if and only
+if Hill's equation has a nonzero odd solution of period $`2c`. -/
 theorem hillWII_eq_zero_iff (hQ : Continuous Q) (heven : Function.Even Q)
     (hper : Function.Periodic Q (2 * c)) :
     hillWII Q lam c = 0 ↔

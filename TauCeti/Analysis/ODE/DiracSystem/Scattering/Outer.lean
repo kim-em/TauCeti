@@ -9,6 +9,8 @@ public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Plancherel.Basic
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Outer.Normalized
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 
+set_option doc.verso true
+
 /-!
 # The normalized outer function of finite-time Dirac scattering
 
@@ -18,7 +20,7 @@ infinity.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -30,7 +32,7 @@ open UpperHalfPlane (upperHalfPlaneSet)
 
 namespace TauCeti
 
-/-- For `0 ≤ t` and a complex potential square-integrable on `[0, t]`, the scattering function
+/-- For $`0 \le t` and a complex potential square-integrable on $`[0, t]`, the scattering function
 agrees on the open upper half-plane with the normalized outer function of its logarithmic
 modulus on the real axis. -/
 theorem eqOn_diracScatteringA_upperHalfPlaneOuterNormalized {q : ℝ → ℂ} {t : ℝ}

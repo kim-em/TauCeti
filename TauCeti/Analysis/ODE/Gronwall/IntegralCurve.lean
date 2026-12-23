@@ -10,23 +10,27 @@ public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.Analysis.ODE.Gronwall
 import TauCeti.Analysis.ODE.Gronwall.Discrete
 import TauCeti.Analysis.ODE.Gronwall.TwoSided
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided Grönwall comparison of integral curves
 
 For two integral curves of the same spatially Lipschitz field, their distance at one time
 controls their distance at any other time in a closed interval. The estimate follows from
-`TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le` applied to their difference and does
+{name}`TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le` applied to their difference and does
 not require completeness of the state space. The same lemma bounds a single integral curve of a
 field of linear growth.
 
 ## Main results
 
-* `IsIntegralCurveOn.dist_le_mul_exp_of_mem`, `IsIntegralCurveOn.dist_le_mul_exp`: the distance
-  between two integral curves grows at most exponentially.
-* `IsIntegralCurveOn.norm_le_of_norm_le`: the a priori bound
-  `‖y t‖ ≤ exp (K |t - s|) ‖y s‖ + B₀ · gronwallBound 0 K 1 |t - s|` on an integral curve of a
-  field with `‖w t z‖ ≤ K ‖z‖ + B₀`, from any reference time `s` in the interval.
+* {forward}`IsIntegralCurveOn.dist_le_mul_exp_of_mem`, {forward}`IsIntegralCurveOn.dist_le_mul_exp`:
+  the distance between two integral curves grows at most exponentially.
+* {forward}`IsIntegralCurveOn.norm_le_of_norm_le`: the a priori bound
+  $`\|y(t)\| \le \exp(K |t - s|) \|y(s)\| + B_0 \cdot \operatorname{gronwallBound}(0, K, 1, |t - s|)`
+  on an integral curve of a field with $`\|w t z\| \le K \|z\| + B_0`, from any reference time $`s`
+  in the interval.
 -/
 
 public section
@@ -63,9 +67,10 @@ theorem IsIntegralCurveOn.dist_le_mul_exp {v : ℝ → E → E} {γ₁ γ₂ : �
   h₁.dist_le_mul_exp_of_mem h₂ (S := fun _ ↦ univ) (fun r hr ↦ (hLip r hr).lipschitzOnWith)
     (fun _ _ ↦ mem_univ _) (fun _ _ ↦ mem_univ _) hs ht
 
-/-- **A priori bound on an integral curve.** If `‖w t z‖ ≤ K ‖z‖ + B₀` for `t ∈ [a, b]` and every
-`z`, an integral curve `y` of `w` on `[a, b]` satisfies
-`‖y t‖ ≤ exp (K |t - s|) ‖y s‖ + B₀ · gronwallBound 0 K 1 |t - s|` for all `s, t ∈ [a, b]`. -/
+/-- *A priori bound on an integral curve.* If $`\|w t z\| \le K \|z\| + B_0` for $`t \in [a, b]` and
+every $`z`, an integral curve {lean}`y` of {lean}`w` on $`[a, b]` satisfies
+$`\|y(t)\| \le \exp(K |t - s|) \|y(s)\| + B_0 \cdot \operatorname{gronwallBound}(0, K, 1, |t - s|)`
+for all $`s, t \in [a, b]`. -/
 theorem IsIntegralCurveOn.norm_le_of_norm_le {w : ℝ → E → E} {y : ℝ → E} {K B₀ a b : ℝ}
     (hy : IsIntegralCurveOn y w (Icc a b)) (hw : ∀ t ∈ Icc a b, ∀ z, ‖w t z‖ ≤ K * ‖z‖ + B₀)
     {s t : ℝ} (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :

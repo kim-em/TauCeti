@@ -10,29 +10,34 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import TauCeti.Analysis.Normed.Group.Lipschitz
 import TauCeti.Analysis.ODE.ExistUnique
 import TauCeti.Analysis.ODE.UniformTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant graphs of a vector field
 
-For a vector field `v` on a product `E × F`, a graph `y = k x` is *invariant* when every solution
-of `p' = v p` on an interval `[a, b]` with `a ≤ 0 ≤ b` that lies on the graph at time `0` lies on
-it at all times of `[a, b]`. For a locally Lipschitz field and a `C¹` graph this holds exactly when
-the field is tangent to the graph, `Dk(x) (v (x, k x)).1 = (v (x, k x)).2` for every `x`, provided
-`E` and `F` are complete (completeness is needed only for the direction from invariance to
-tangency).
+For a vector field $`v` on a product $`E \times F`, a graph $`y = k(x)` is _invariant_ when every
+solution of $`p' = v(p)` on an interval $`[a, b]` with $`a \le 0 \le b` that lies on the graph at
+time $`0` lies on it at all times of $`[a, b]`. For a locally Lipschitz field and a $`C^1` graph
+this holds exactly when the field is tangent to the graph, $`Dk(x)\,(v(x, k(x)))_1 = (v(x, k(x)))_2`
+for every $`x`, provided $`E` and $`F` are complete (completeness is needed only for the direction
+from invariance to tangency).
 
 ## Main definitions
 
-* `TauCeti.IsInvariantGraph v k`: every solution of `p' = v p` starting on the graph of `k` stays
-  on it, forwards and backwards in time.
+* {forward}`TauCeti.IsInvariantGraph` applied to $`v` and $`k`: every solution of $`p' = v(p)`
+  starting on the graph of $`k` stays on it, forwards and backwards in time.
 
 ## Main results
 
-* `TauCeti.IsInvariantGraph.fderiv_apply_fst_eq_snd`: an invariant graph of a locally Lipschitz
-  field on a product of complete spaces is tangent to the field wherever `k` is differentiable.
-* `LocallyLipschitz.isInvariantGraph_of_fderiv_apply_fst_eq_snd`: a `C¹` graph tangent to a
-  locally Lipschitz field is invariant.
-* `LocallyLipschitz.isInvariantGraph_iff`: the two combined, on a product of complete spaces.
+* {forward}`TauCeti.IsInvariantGraph.fderiv_apply_fst_eq_snd`: an invariant graph of a locally
+  Lipschitz field on a product of complete spaces is tangent to the field wherever $`k` is
+  differentiable.
+* {forward}`LocallyLipschitz.isInvariantGraph_of_fderiv_apply_fst_eq_snd`: a $`C^1` graph tangent to
+  a locally Lipschitz field is invariant.
+* {forward}`LocallyLipschitz.isInvariantGraph_iff`: the two combined, on a product of complete
+  spaces.
 
 ## References
 
@@ -53,9 +58,9 @@ namespace TauCeti
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F] {v : E × F → E × F} {k : E → F}
 
-/-- The graph `y = k x` is invariant under the vector field `v` on `E × F` when every solution of
-`p' = v p` on an interval `[a, b]` with `a ≤ 0 ≤ b` which lies on the graph at time `0` lies on it
-at every time of `[a, b]`. -/
+/-- The graph $`y = k(x)` is invariant under the vector field {lean}`v` on $`E \times F` when every
+solution of $`p' = v(p)` on an interval $`[a, b]` with $`a \le 0 \le b` which lies on the graph at
+time $`0` lies on it at every time of $`[a, b]`. -/
 def IsInvariantGraph (v : E × F → E × F) (k : E → F) : Prop :=
   ∀ (γ : ℝ → E × F) (a b : ℝ), a ≤ 0 → 0 ≤ b → IsIntegralCurveOn γ (fun _ => v) (Icc a b) →
     (γ 0).2 = k (γ 0).1 → ∀ t ∈ Icc a b, (γ t).2 = k (γ t).1
@@ -66,9 +71,10 @@ theorem isInvariantGraph_def (v : E × F → E × F) (k : E → F) :
         ∀ t ∈ Icc a b, (γ t).2 = k (γ t).1 :=
   Iff.rfl
 
-/-- **Tangency of an invariant graph.** If the graph of `k` is invariant under a locally
-Lipschitz field `v` on the product of complete spaces `E × F`, and `k` is differentiable at `x`,
-then `v` is tangent to the graph at `(x, k x)`: `Dk(x) (v (x, k x)).1 = (v (x, k x)).2`. -/
+/-- *Tangency of an invariant graph.* If the graph of {lean}`k` is invariant under a locally
+Lipschitz field {lean}`v` on the product of complete spaces $`E \times F`, and {lean}`k` is
+differentiable at {lean}`x`, then {lean}`v` is tangent to the graph at {lean}`(x, k x)`:
+$`Dk(x)\,(v(x, k(x)))_1 = (v(x, k(x)))_2`. -/
 theorem IsInvariantGraph.fderiv_apply_fst_eq_snd [CompleteSpace E] [CompleteSpace F]
     (h : IsInvariantGraph v k) (hv : LocallyLipschitz v) {x : E} (hk : DifferentiableAt ℝ k x) :
     fderiv ℝ k x (v (x, k x)).1 = (v (x, k x)).2 := by
@@ -89,10 +95,10 @@ theorem IsInvariantGraph.fderiv_apply_fst_eq_snd [CompleteSpace E] [CompleteSpac
   have := (hcomp.congr_of_eventuallyEq hon).unique hsnd
   rwa [hα0] at this
 
-/-- **Invariance of a tangent graph.** If `v` is a locally Lipschitz field on `E × F`, `k` is
-`C¹` and `Dk(x) (v (x, k x)).1 = (v (x, k x)).2` for every `x`, then the graph of `k` is
-invariant under `v`: along a solution the deviation `y - k x` solves a linear-growth equation
-with the zero solution, so it vanishes once it vanishes at time `0`. -/
+/-- *Invariance of a tangent graph.* If {lean}`v` is a locally Lipschitz field on $`E \times F`,
+{lean}`k` is $`C^1` and $`Dk(x)\,(v(x, k(x)))_1 = (v(x, k(x)))_2` for every $`x`, then the graph of
+{lean}`k` is invariant under {lean}`v`: along a solution the deviation $`y - k(x)` solves a
+linear-growth equation with the zero solution, so it vanishes once it vanishes at time $`0`. -/
 theorem _root_.LocallyLipschitz.isInvariantGraph_of_fderiv_apply_fst_eq_snd
     (hv : LocallyLipschitz v)
     (hk : ContDiff ℝ 1 k) (h : ∀ x, fderiv ℝ k x (v (x, k x)).1 = (v (x, k x)).2) :
@@ -142,9 +148,10 @@ theorem _root_.LocallyLipschitz.isInvariantGraph_of_fderiv_apply_fst_eq_snd
     simp only [mem_ofPred_eq, add_zero]
     exact Or.inr ⟨s, Ioo_subset_Icc_self hs, rfl⟩
 
-/-- **Invariant graphs of a locally Lipschitz field.** For a locally Lipschitz field `v` on the
-product of complete spaces `E × F` and a `C¹` map `k`, the graph of `k` is invariant under `v` if
-and only if `v` is tangent to it: `Dk(x) (v (x, k x)).1 = (v (x, k x)).2` for every `x`. -/
+/-- *Invariant graphs of a locally Lipschitz field.* For a locally Lipschitz field {lean}`v` on the
+product of complete spaces $`E \times F` and a $`C^1` map {lean}`k`, the graph of {lean}`k` is
+invariant under {lean}`v` if and only if {lean}`v` is tangent to it:
+$`Dk(x)\,(v(x, k(x)))_1 = (v(x, k(x)))_2` for every $`x`. -/
 theorem _root_.LocallyLipschitz.isInvariantGraph_iff [CompleteSpace E] [CompleteSpace F]
     (hv : LocallyLipschitz v) (hk : ContDiff ℝ 1 k) :
     IsInvariantGraph v k ↔ ∀ x, fderiv ℝ k x (v (x, k x)).1 = (v (x, k x)).2 :=

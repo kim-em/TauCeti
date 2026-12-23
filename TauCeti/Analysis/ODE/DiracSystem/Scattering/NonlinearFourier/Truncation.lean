@@ -12,54 +12,61 @@ import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.Translation
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convergence of truncations of the non-linear Fourier transform
 
-Let `q` be square-integrable on `[0, ∞)` and let `q^*` be the boundary function of its
-non-linear Fourier transform (`TauCeti.diracNonlinearFourierBoundary`). For `T ≥ 0` the
-truncated potential `q · 1_{(0, T)}` has transform with boundary function
-`ρ(T, x) = b(T, x) / a(T, x)` (`TauCeti.diracNonlinearFourierBoundary_eq_of_ae_eq_zero`). This
-file proves that these truncated transforms converge to `q^*` as `T → ∞`, with a rate, and that
-the logarithmic moduli `log |a(T, ·)|` of the finite-time transmission coefficients converge to
-the boundary values `log |a(∞, ·)|` in `L¹(ℝ)`.
+Let $`q` be square-integrable on $`[0, \infty)` and let $`q^*` be the boundary function of its
+non-linear Fourier transform ({name}`TauCeti.diracNonlinearFourierBoundary`). For $`T \ge 0` the
+truncated potential $`q \cdot 1_{(0, T)}` has transform with boundary function
+$`\rho(T, x) = b(T, x) / a(T, x)` ({name}`TauCeti.diracNonlinearFourierBoundary_eq_of_ae_eq_zero`).
+This file proves that these truncated transforms converge to $`q^*` as $`T \to \infty`, with a rate,
+and that the logarithmic moduli $`\log |a(T, \cdot)|` of the finite-time transmission coefficients
+converge to the boundary values $`\log |a(\infty, \cdot)|` in $`L^1(\mathbb{R})`.
 
 ## Main results
 
-* `TauCeti.lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatteringRho_sq_le`: the
-  rate `‖q^* - ρ(T, ·)‖²_{L²(ℝ)} ≤ 4π ∫_T^∞ |q|²`;
-* `TauCeti.tendsto_lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatteringRho_sq` and
-  `TauCeti.tendstoInMeasure_diracScatteringRho`: hence `ρ(T, ·) → q^*` in `L²(ℝ)`, and in measure
-  for every measure `μ ≤ dx` on `ℝ`, such as the Poisson measure `dx / (1 + x²)` or Lebesgue
-  measure on a bounded interval;
-* `TauCeti.ae_eq_diracNonlinearFourierBoundary_of_tendsto`: up to null sets, `q^*` is the only
-  `L²(ℝ)` limit of the truncated transforms;
-* `TauCeti.exists_diracNonlinearFourier_plancherel`: **the non-linear Plancherel theorem**, in a
-  form which does not mention the upper half-plane: there is a measurable `F` with `|F| < 1`
-  almost everywhere, `‖F - ρ(T, ·)‖²_{L²(ℝ)} ≤ 4π ∫_T^∞ |q|²` for every `T ≥ 0` and
-  `∫_ℝ -log (1 - |F(x)|²) dx = π ∫₀^∞ |q|²`;
-* `TauCeti.tendsto_integral_abs_log_norm_diracScatteringABoundary_sub_log_norm_diracScatteringA`:
-  `log |a(T, ·)| → log |a(∞, ·)|` in `L¹(ℝ)`.
+* {forward}`TauCeti.lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatteringRho_sq_le`: the
+  rate $`\|q^* - \rho(T, \cdot)\|^2_{L^2(\mathbb{R})} \le 4\pi \int_T^\infty |q|^2`;
+* {forward}`TauCeti.tendsto_lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatteringRho_sq`
+  and {forward}`TauCeti.tendstoInMeasure_diracScatteringRho`: hence $`\rho(T, \cdot) \to q^*` in
+  $`L^2(\mathbb{R})`, and in measure for every measure $`\mu \le dx` on $`\mathbb{R}`, such as the
+  Poisson measure $`dx / (1 + x^2)` or Lebesgue measure on a bounded interval;
+* {forward}`TauCeti.ae_eq_diracNonlinearFourierBoundary_of_tendsto`: up to null sets, $`q^*` is the
+  only $`L^2(\mathbb{R})` limit of the truncated transforms;
+* {forward}`TauCeti.exists_diracNonlinearFourier_plancherel`: *the non-linear Plancherel theorem*,
+  in a form which does not mention the upper half-plane: there is a measurable $`F` with $`|F| < 1`
+  almost everywhere, $`\|F - \rho(T, \cdot)\|^2_{L^2(\mathbb{R})} \le 4\pi \int_T^\infty |q|^2` for
+  every $`T \ge 0` and $`\int_{\mathbb{R}} -\log(1 - |F(x)|^2) \, dx = \pi \int_0^\infty |q|^2`;
+* {forward}`TauCeti.tendsto_integral_abs_log_norm_diracScatteringABoundary_sub_log_norm_diracScatteringA`:
+  $`\log |a(T, \cdot)| \to \log |a(\infty, \cdot)|` in $`L^1(\mathbb{R})`.
 
 ## Implementation notes
 
 By the concatenation law at the boundary
-(`TauCeti.ae_diracNonlinearFourierBoundary_eq_add_div`), almost everywhere
-`q^* = (u ρ₂ + ρ₁) / (1 + u ρ₂ conj ρ₁)`, where `ρ₁ = ρ(T, ·)`, `|u| = 1` and `ρ₂` is the boundary
-function of the transform of the tail `q(T + ·)`. The Moebius bound
-`TauCeti.norm_div_one_sub_conj_mul_add_le` gives `|q^* - ρ₁| ≤ |ρ₂| (1 + |ρ₁|) ≤ 2 |ρ₂|`, and
-`|ρ₂|² ≤ -log (1 - |ρ₂|²) ≤ 2 log |a₂|`, where `a₂` is the boundary transmission of the tail.
-The Plancherel inequality for the tail bounds `∫ log |a₂|` by `(π/2) ∫_T^∞ |q|²`.
+({name}`TauCeti.ae_diracNonlinearFourierBoundary_eq_add_div`), almost everywhere
+$`q^* = (u \rho_2 + \rho_1) / (1 + u \rho_2 \overline{\rho_1})`, where $`\rho_1 = \rho(T, \cdot)`,
+$`|u| = 1` and $`\rho_2` is the boundary function of the transform of the tail $`q(T + \cdot)`. The
+Moebius bound {name}`TauCeti.norm_div_one_sub_conj_mul_add_le` gives
+$`|q^* - \rho_1| \le |\rho_2| (1 + |\rho_1|) \le 2 |\rho_2|`, and
+$`|\rho_2|^2 \le -\log(1 - |\rho_2|^2) \le 2 \log |a_2|`, where $`a_2` is the boundary transmission
+of the tail. The Plancherel inequality for the tail bounds $`\int \log |a_2|` by
+$`(\pi/2) \int_T^\infty |q|^2`.
 
-For the logarithms, `log |a(∞, ·)| - log |a(T, ·)| = log |a₂| + log |1 + u ρ₂ conj ρ₁|`, and for
-every `ε > 0` the cross term is at most `ε log |a(T, ·)| + ε⁻¹ log |a₂|` in absolute value
-(`TauCeti.ae_abs_log_norm_diracScatteringABoundary_sub_sub_le`). Integrating,
-`∫ |log |a(∞, x)| - log |a(T, x)|| dx ≤ (π/2) (ε ∫₀^∞ |q|² + (1 + ε⁻¹) ∫_T^∞ |q|²)`.
+For the logarithms,
+$`\log |a(\infty, \cdot)| - \log |a(T, \cdot)| = \log |a_2| + \log |1 + u \rho_2 \overline{\rho_1}|`,
+and for every $`\varepsilon > 0` the cross term is at most
+$`\varepsilon \log |a(T, \cdot)| + \varepsilon^{-1} \log |a_2|` in absolute value
+({name}`TauCeti.ae_abs_log_norm_diracScatteringABoundary_sub_sub_le`). Integrating,
+$`\int \bigl|\log |a(\infty, x)| - \log |a(T, x)|\bigr| \, dx \le (\pi/2) \left(\varepsilon \int_0^\infty |q|^2 + (1 + \varepsilon^{-1}) \int_T^\infty |q|^2\right)`.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
-  199 (2024), 741–793, §5: the convergence of truncations in measure and of `log |a(T, ·)|`.
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
+  199 (2024), 741–793, §5: the convergence of truncations in measure and of $`\log |a(T, \cdot)|`.
 -/
 
 public section
@@ -74,9 +81,10 @@ variable {q : ℝ → ℂ}
 variable (hq : MemLp q 2 (volume.restrict (Ici 0)))
 include hq
 
-/-- For a square-integrable potential, a time `T ≥ 0` and almost every real `x`, the boundary
-function `q^*` of the non-linear Fourier transform differs from the truncated transform
-`ρ(T, x)` by at most twice the boundary function of the transform of the tail `q(T + ·)`. -/
+/-- For a square-integrable potential, a time $`T \ge 0` and almost every real $`x`, the boundary
+function $`q^*` of the non-linear Fourier transform differs from the truncated transform
+$`\rho(T, x)` by at most twice the boundary function of the transform of the tail $`q(T + \cdot)`.
+-/
 theorem ae_norm_diracNonlinearFourierBoundary_sub_diracScatteringRho_le {T : ℝ} (hT : 0 ≤ T) :
     ∀ᵐ x : ℝ, ‖diracNonlinearFourierBoundary q x - diracScatteringRho q T x‖ ≤
       2 * ‖diracNonlinearFourierBoundary (fun u ↦ q (T + u)) x‖ := by
@@ -100,10 +108,10 @@ theorem ae_norm_diracNonlinearFourierBoundary_sub_diracScatteringRho_le {T : ℝ
   rw [hx]
   nlinarith [norm_nonneg ρ₂]
 
-/-- **The rate of convergence of truncations.** For a potential square-integrable on `[0, ∞)`
-and `T ≥ 0`, the boundary function `q^*` of the non-linear Fourier transform and the transform
-`ρ(T, ·) = b(T, ·) / a(T, ·)` of the truncation `q · 1_{(0, T)}` satisfy
-`‖q^* - ρ(T, ·)‖²_{L²(ℝ)} ≤ 4π ∫_T^∞ |q|²`. -/
+/-- *The rate of convergence of truncations.* For a potential square-integrable on $`[0, \infty)`
+and $`T \ge 0`, the boundary function $`q^*` of the non-linear Fourier transform and the transform
+$`\rho(T, \cdot) = b(T, \cdot) / a(T, \cdot)` of the truncation $`q \cdot 1_{(0, T)}` satisfy
+$`\|q^* - \rho(T, \cdot)\|^2_{L^2(\mathbb{R})} \le 4\pi \int_T^\infty |q|^2`. -/
 theorem lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatteringRho_sq_le {T : ℝ}
     (hT : 0 ≤ T) :
     ∫⁻ x : ℝ, ‖diracNonlinearFourierBoundary q x - diracScatteringRho q T x‖ₑ ^ 2 ≤
@@ -137,8 +145,9 @@ theorem lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatteringRho_sq_
         rw [integral_const_mul]
         nlinarith [integral_log_norm_diracScatteringABoundary_comp_add_le hq hT]
 
-/-- **Convergence of truncations in `L²(ℝ)`.** For a potential square-integrable on `[0, ∞)`,
-the transforms `ρ(T, ·)` of the truncations converge to `q^*` in `L²(ℝ)` as `T → ∞`. -/
+/-- *Convergence of truncations in $`L^2(\mathbb{R})`.* For a potential square-integrable on
+$`[0, \infty)`, the transforms $`\rho(T, \cdot)` of the truncations converge to $`q^*` in
+$`L^2(\mathbb{R})` as $`T \to \infty`. -/
 theorem tendsto_lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatteringRho_sq :
     Tendsto (fun T ↦ ∫⁻ x : ℝ,
       ‖diracNonlinearFourierBoundary q x - diracScatteringRho q T x‖ₑ ^ 2) atTop (𝓝 0) := by
@@ -152,8 +161,9 @@ theorem tendsto_lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatterin
     (Eventually.of_forall fun _ ↦ zero_le) ((eventually_ge_atTop 0).mono fun _ hT ↦
       lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatteringRho_sq_le hq hT)
 
-/-- If the truncated transforms `ρ(T, ·)` converge in `L²(ℝ)` to an almost everywhere strongly
-measurable `F`, then they converge to `F` in measure for every measure `μ ≤ dx`. -/
+/-- If the truncated transforms $`\rho(T, \cdot)` converge in $`L^2(\mathbb{R})` to an almost
+everywhere strongly measurable {lean}`F`, then they converge to {lean}`F` in measure for every
+measure $`\mu \le dx`. -/
 private theorem tendstoInMeasure_diracScatteringRho_of_tendsto {F : ℝ → ℂ}
     (hF : AEStronglyMeasurable F)
     (h : Tendsto (fun T ↦ ∫⁻ x : ℝ, ‖F x - diracScatteringRho q T x‖ₑ ^ 2) atTop (𝓝 0))
@@ -174,10 +184,12 @@ private theorem tendstoInMeasure_diracScatteringRho_of_tendsto {F : ℝ → ℂ}
   rw [eLpNorm_eq_lintegral_rpow_eNorm_toReal two_ne_zero ENNReal.ofNat_ne_top (hρ.sub hF)]
   simp_rw [ENNReal.toReal_ofNat, ENNReal.rpow_two, Pi.sub_apply, eNorm_sub_rev]
 
-/-- **Convergence of truncations in measure.** For a potential square-integrable on `[0, ∞)`,
-the transforms `ρ(T, ·)` of the truncations converge to `q^*` in measure as `T → ∞`, for every
-measure `μ ≤ dx` on `ℝ`: for instance the Poisson measure `dx / (1 + x²)`
-(`TauCeti.upperHalfPlanePoissonMeasure_le_volume`) or Lebesgue measure on a bounded interval. -/
+/-- *Convergence of truncations in measure.* For a potential square-integrable on $`[0, \infty)`,
+the transforms $`\rho(T, \cdot)` of the truncations converge to $`q^*` in measure as
+$`T \to \infty`, for every measure $`\mu \le dx` on $`\mathbb{R}`: for instance the Poisson measure
+$`dx / (1 + x^2)` ({name}`TauCeti.upperHalfPlanePoissonMeasure_le_volume`) or Lebesgue measure on a
+bounded interval.
+-/
 theorem tendstoInMeasure_diracScatteringRho {μ : Measure ℝ} (hμ : μ ≤ volume) :
     TendstoInMeasure μ (fun T (x : ℝ) ↦ diracScatteringRho q T x) atTop
       (diracNonlinearFourierBoundary q) :=
@@ -185,10 +197,10 @@ theorem tendstoInMeasure_diracScatteringRho {μ : Measure ℝ} (hμ : μ ≤ vol
     (aestronglyMeasurable_diracNonlinearFourierBoundary hq)
     (tendsto_lintegral_eNorm_diracNonlinearFourierBoundary_sub_diracScatteringRho_sq hq) hμ
 
-/-- **Uniqueness of the limit of truncations.** For a potential square-integrable on `[0, ∞)`,
-every almost everywhere strongly measurable `L²(ℝ)` limit of the truncated transforms `ρ(T, ·)`
-agrees almost everywhere with the boundary function `q^*` of the non-linear Fourier
-transform. -/
+/-- *Uniqueness of the limit of truncations.* For a potential square-integrable on $`[0, \infty)`,
+every almost everywhere strongly measurable $`L^2(\mathbb{R})` limit of the truncated transforms
+$`\rho(T, \cdot)` agrees almost everywhere with the boundary function $`q^*` of the non-linear
+Fourier transform. -/
 theorem ae_eq_diracNonlinearFourierBoundary_of_tendsto {F : ℝ → ℂ}
     (hF : AEStronglyMeasurable F)
     (h : Tendsto (fun T ↦ ∫⁻ x : ℝ, ‖F x - diracScatteringRho q T x‖ₑ ^ 2) atTop (𝓝 0)) :
@@ -196,12 +208,14 @@ theorem ae_eq_diracNonlinearFourierBoundary_of_tendsto {F : ℝ → ℂ}
   tendstoInMeasure_ae_unique (tendstoInMeasure_diracScatteringRho_of_tendsto hq hF h le_rfl)
     (tendstoInMeasure_diracScatteringRho hq le_rfl)
 
-/-- **The non-linear Plancherel theorem.** For a potential `q` square-integrable on `[0, ∞)`,
-there is an almost everywhere strongly measurable `F : ℝ → ℂ` with `|F| < 1` almost everywhere,
-with `‖F - b(T, ·)/a(T, ·)‖²_{L²(ℝ)} ≤ 4π ∫_T^∞ |q|²` for every `T ≥ 0`, and with
-`∫_ℝ -log (1 - |F(x)|²) dx = π ∫₀^∞ |q|²`. The function `F` is the boundary function `q^*` of the
-non-linear Fourier transform; by `TauCeti.ae_eq_diracNonlinearFourierBoundary_of_tendsto`, the
-bound determines it almost everywhere. -/
+/-- *The non-linear Plancherel theorem.* For a potential {lean}`q` square-integrable on
+$`[0, \infty)`, there is an almost everywhere strongly measurable $`F : \mathbb{R} \to \mathbb{C}`
+with $`|F| < 1` almost everywhere, with
+$`\|F - b(T, \cdot)/a(T, \cdot)\|^2_{L^2(\mathbb{R})} \le 4\pi \int_T^\infty |q|^2` for every
+$`T \ge 0`, and with $`\int_{\mathbb{R}} -\log(1 - |F(x)|^2) \, dx = \pi \int_0^\infty |q|^2`. The
+function $`F` is the boundary function $`q^*` of the non-linear Fourier transform; by
+{name}`TauCeti.ae_eq_diracNonlinearFourierBoundary_of_tendsto`, the bound determines it almost
+everywhere. -/
 theorem exists_diracNonlinearFourier_plancherel :
     ∃ F : ℝ → ℂ, AEStronglyMeasurable F ∧ (∀ᵐ x : ℝ, ‖F x‖ < 1) ∧
       (∀ T, 0 ≤ T → ∫⁻ x : ℝ, ‖F x - diracScatteringRho q T x‖ₑ ^ 2 ≤
@@ -214,8 +228,9 @@ theorem exists_diracNonlinearFourier_plancherel :
     by simpa using (integrable_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq hq).neg,
     integral_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq hq⟩
 
-/-- For a square-integrable potential, a time `T ≥ 0` and `ε > 0`,
-`∫ |log |a(∞, x)| - log |a(T, x)|| dx ≤ (π/2) (ε ∫₀^∞ |q|² + (1 + ε⁻¹) ∫_T^∞ |q|²)`. -/
+/-- For a square-integrable potential, a time $`T \ge 0` and $`\varepsilon > 0`,
+$`\int \bigl|\log |a(\infty, x)| - \log |a(T, x)|\bigr| \, dx \le (\pi/2) \left(\varepsilon \int_0^\infty |q|^2 + (1 + \varepsilon^{-1}) \int_T^\infty |q|^2\right)`.
+-/
 private theorem integral_abs_log_norm_diracScatteringABoundary_sub_le {T ε : ℝ} (hT : 0 ≤ T)
     (hε : 0 < ε) :
     ∫ x, |Real.log ‖diracScatteringABoundary q x‖ - Real.log ‖diracScatteringA q T x‖| ≤
@@ -257,9 +272,10 @@ private theorem integral_abs_log_norm_diracScatteringABoundary_sub_le {T ε : �
     _ ≤ _ := add_le_add h₁ h₂
     _ = _ := by ring
 
-/-- **Convergence of the logarithmic moduli of truncations.** For a potential square-integrable
-on `[0, ∞)`, `log |a(T, ·)| → log |a(∞, ·)|` in `L¹(ℝ)` as `T → ∞`, where `a(∞, x)` are the
-boundary values of the infinite-time transmission coefficient. -/
+/-- *Convergence of the logarithmic moduli of truncations.* For a potential square-integrable on
+$`[0, \infty)`, $`\log |a(T, \cdot)| \to \log |a(\infty, \cdot)|` in $`L^1(\mathbb{R})` as
+$`T \to \infty`, where $`a(\infty, x)` are the boundary values of the infinite-time transmission
+coefficient. -/
 theorem tendsto_integral_abs_log_norm_diracScatteringABoundary_sub_log_norm_diracScatteringA :
     Tendsto (fun T ↦ ∫ x, |Real.log ‖diracScatteringABoundary q x‖ -
       Real.log ‖diracScatteringA q T x‖|) atTop (𝓝 0) := by

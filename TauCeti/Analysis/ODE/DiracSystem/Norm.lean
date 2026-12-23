@@ -8,25 +8,31 @@ module
 public import TauCeti.Analysis.ODE.DiracSystem.Basic
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.Analysis.ODE.DiracSystem.Constant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The norm of the Dirac fundamental matrix
 
-In the Euclidean operator norm of `EuclideanSpace ℂ (Fin 2)`, the Dirac coefficient satisfies
-`‖-Ω(z - Q_q(s))‖ ≤ |z| + |q(s)|` (`TauCeti.norm_toEuclideanCLM_diracCoeff_le`), so the
-fundamental matrix satisfies `‖M_q(t, z)‖ ≤ exp(t|z| + ∫₀ᵗ |q|)` for `t ≥ 0`
-(`TauCeti.norm_toEuclideanCLM_diracFundamentalMatrix_le`). Hence every entry of `M_q(t, z)` is
-bounded by the same exponential (`TauCeti.norm_diracFundamentalMatrix_apply_le`).
+In the Euclidean operator norm of {lean}`EuclideanSpace ℂ (Fin 2)`, the Dirac coefficient satisfies
+$`\|-\Omega(z - Q_q(s))\| \le |z| + |q(s)|` ({name}`TauCeti.norm_toEuclideanCLM_diracCoeff_le`), so
+the fundamental matrix satisfies $`\|M_q(t, z)\| \le \exp(t|z| + \int_0^t |q|)` for $`t \ge 0`
+({forward}`TauCeti.norm_toEuclideanCLM_diracFundamentalMatrix_le`). Hence every entry of
+$`M_q(t, z)` is bounded by the same exponential
+({forward}`TauCeti.norm_diracFundamentalMatrix_apply_le`).
 
-The bound is attained for a constant potential `q = c` at `z = 0`. There the coefficient is the
-constant matrix `K = Ω Q_c = [[Re c, -Im c], [-Im c, -Re c]]`, with `K² = |c|²`, and
-`M_c(t, 0) = cosh(t|c|) + (sinh(t|c|)/|c|) K` (`TauCeti.diracFundamentalMatrix_const_zero`).
-An eigenvector of `K` for the eigenvalue `|c|` is multiplied by `e^{t|c|}`, so
-`‖M_c(t, 0)‖ = e^{t|c|}` (`TauCeti.norm_toEuclideanCLM_diracFundamentalMatrix_const_zero`).
+The bound is attained for a constant potential $`q = c` at $`z = 0`. There the coefficient is the
+constant matrix
+$`K = \Omega Q_c = [[\operatorname{Re} c, -\operatorname{Im} c], [-\operatorname{Im} c, -\operatorname{Re} c]]`,
+with $`K^2 = |c|^2`, and $`M_c(t, 0) = \cosh(t|c|) + (\sinh(t|c|)/|c|) K`
+({name}`TauCeti.diracFundamentalMatrix_const_zero`). An eigenvector of $`K` for the eigenvalue
+$`|c|` is multiplied by $`e^{t|c|}`, so $`\|M_c(t, 0)\| = e^{t|c|}`
+({forward}`TauCeti.norm_toEuclideanCLM_diracFundamentalMatrix_const_zero`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
 -/
 
@@ -38,8 +44,8 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ}
 
-/-- **The norm bound.** If `q` is integrable on `[0, t]` and `t ≥ 0`, then in the Euclidean
-operator norm `‖M_q(t, z)‖ ≤ exp(t|z| + ∫₀ᵗ |q|)`. -/
+/-- *The norm bound.* If {lean}`q` is integrable on $`[0, t]` and $`t \ge 0`, then in the Euclidean
+operator norm $`\|M_q(t, z)\| \le \exp(t|z| + \int_0^t |q|)`. -/
 theorem norm_toEuclideanCLM_diracFundamentalMatrix_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     (z : ℂ) :
     ‖toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracFundamentalMatrix q t z)‖ ≤
@@ -58,15 +64,15 @@ theorem norm_toEuclideanCLM_diracFundamentalMatrix_le (hq : IntegrableOn q (Icc 
   rw [abs_of_nonneg (add_nonneg (by positivity) hint)]
 
 open scoped Matrix.Norms.L2Operator in
-/-- **Entries of the fundamental matrix.** If `q` is integrable on `[0, t]` and `t ≥ 0`, every
-entry of `M_q(t, z)` has modulus at most `exp(t|z| + ∫₀ᵗ |q|)`. -/
+/-- *Entries of the fundamental matrix.* If {lean}`q` is integrable on $`[0, t]` and $`t \ge 0`,
+every entry of $`M_q(t, z)` has modulus at most $`\exp(t|z| + \int_0^t |q|)`. -/
 theorem norm_diracFundamentalMatrix_apply_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     (z : ℂ) (i j : Fin 2) :
     ‖diracFundamentalMatrix q t z i j‖ ≤ Real.exp (t * ‖z‖ + ∫ s in (0 : ℝ)..t, ‖q s‖) :=
   ((norm_apply_le_l2_opNorm _ i j).trans_eq (cstar_norm_def _)).trans
     (norm_toEuclideanCLM_diracFundamentalMatrix_le hq ht z)
 
-/-- An eigenvector of `Ω Q_c` for the eigenvalue `|c|`. -/
+/-- An eigenvector of $`\Omega Q_c` for the eigenvalue $`|c|`. -/
 private theorem exists_mulVec_eq_norm_smul (c : ℂ) :
     ∃ v : Fin 2 → ℂ, v ≠ 0 ∧ diracCoeff (fun _ ↦ c) 0 0 *ᵥ v = (‖c‖ : ℂ) • v := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -89,8 +95,8 @@ private theorem exists_mulVec_eq_norm_smul (c : ℂ) :
   refine ⟨_, hj, ?_⟩
   rw [mulVec_mulVec, hK, smul_mulVec]
 
-/-- **The norm bound is attained.** For a constant potential `c` and `t ≥ 0`, the Euclidean
-operator norm of `M_c(t, 0)` is `e^{t|c|} = exp(t|0| + ∫₀ᵗ |c|)`. -/
+/-- *The norm bound is attained.* For a constant potential {lean}`c` and $`t \ge 0`, the Euclidean
+operator norm of $`M_c(t, 0)` is $`e^{t|c|} = \exp(t|0| + \int_0^t |c|)`. -/
 theorem norm_toEuclideanCLM_diracFundamentalMatrix_const_zero (c : ℂ) (ht : 0 ≤ t) :
     ‖toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracFundamentalMatrix (fun _ ↦ c) t 0)‖ =
       Real.exp (t * ‖c‖) := by

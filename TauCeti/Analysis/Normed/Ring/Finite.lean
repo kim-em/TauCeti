@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Analysis.Normed.Ring.Finite
 
+set_option doc.verso true
+
 /-!
 # Ring homomorphisms on finite-order units
 

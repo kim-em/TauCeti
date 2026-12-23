@@ -17,86 +17,94 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Deriv
 import TauCeti.Data.Nat.Choose.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius series solutions at a regular singularity
 
-Consider the equation `w'' + f(z) w' + g(z) w = 0` near a point `z₀` at which `f` has at most a
-simple pole and `g` at most a double pole, so that on a punctured disc `0 < |z - z₀| < r`
+Consider the equation $`w'' + f(z) w' + g(z) w = 0` near a point $`z_0` at which $`f` has at most a
+simple pole and $`g` at most a double pole, so that on a punctured disc $`0 < |z - z_0| < r`
 
-* `(z - z₀) f(z) = ∑ fₛ (z - z₀)ˢ` and
-* `(z - z₀)² g(z) = ∑ gₛ (z - z₀)ˢ`,
+* $`(z - z_0) f(z) = \sum f_s (z - z_0)^s` and
+* $`(z - z_0)^2 g(z) = \sum g_s (z - z_0)^s`,
 
-with both series convergent there. Its indicial polynomial is `Q(α) = α (α - 1) + f₀ α + g₀`.
-Let `ρ` be a root of `Q`, and let
+with both series convergent there. Its indicial polynomial is
+$`Q(\alpha) = \alpha (\alpha - 1) + f_0 \alpha + g_0`. Let $`\rho` be a root of $`Q`, and let
 
-`Q(ρ + s) aₛ = -∑_{k < s} ((ρ + k) f_{s-k} + g_{s-k}) aₖ` for `s ≥ 1`
+$`Q(\rho + s) a_s = -\sum_{k < s} ((\rho + k) f_{s-k} + g_{s-k}) a_k` for $`s \ge 1`
 
-(DLMF 2.7.5). Then the series `∑ aₛ (z - z₀)ˢ` converges on the whole disc `|z - z₀| < r`
-(`TauCeti.le_radius_ofScalars_of_regularSingular`), and the Frobenius series
-`w(z) = (z - z₀)^ρ ∑ aₛ (z - z₀)ˢ`, with the principal power, is holomorphic and solves the equation
-on the slit punctured disc `{z | z - z₀ ∈ slitPlane, |z - z₀| < r}` (DLMF 2.7.4;
-`TauCeti.regularSingular_solution`).
+(DLMF 2.7.5). Then the series $`\sum a_s (z - z_0)^s` converges on the whole disc $`|z - z_0| < r`
+({forward}`TauCeti.le_radius_ofScalars_of_regularSingular`), and the Frobenius series
+$`w(z) = (z - z_0)^{\rho} \sum a_s (z - z_0)^s`, with the principal power, is holomorphic and solves
+the equation on the slit punctured disc
+$`\{z \mid z - z_0 \in \operatorname{slitPlane}, |z - z_0| < r\}` (DLMF 2.7.4;
+{forward}`TauCeti.regularSingular_solution`).
 
-The recursion determines `aₛ` from `a₀` whenever no `ρ + s` with `s ≥ 1` is a root of `Q`. This
-holds for the root of larger real part, and for the other root when the two roots do not differ
-by an integer. The normalization `a₀ = 1` is customary; the statements hold for every `a₀`. For
-example, Bessel's equation, with `f(z) = 1/z` and `g(z) = 1 - ν²/z²` at `z₀ = 0`, has the
-indicial roots `±ν`, and when `2ν` is not a negative integer the solution at `ρ = ν` is a constant
-multiple of the Bessel function `J_ν`.
+The recursion determines $`a_s` from $`a_0` whenever no $`\rho + s` with $`s \ge 1` is a root of
+$`Q`. This holds for the root of larger real part, and for the other root when the two roots do not
+differ by an integer. The normalization $`a_0 = 1` is customary; the statements hold for every
+$`a_0`. For example, Bessel's equation, with $`f(z) = 1/z` and $`g(z) = 1 - \nu^2/z^2` at
+$`z_0 = 0`, has the indicial roots $`\pm\nu`, and when $`2\nu` is not a negative integer the
+solution at $`\rho = \nu` is a constant multiple of the Bessel function $`J_{\nu}`.
 
-When the roots differ by an integer, `α₁ = α₂ + N` with `N ∈ ℕ`, the second solution has the
-form (DLMF 2.7.6)
+When the roots differ by an integer, $`\alpha_1 = \alpha_2 + N` with $`N \in \mathbb{N}`, the second
+solution has the form (DLMF 2.7.6)
 
-`w(z) = (z - z₀)^{α₂} ∑ bₛ (z - z₀)ˢ + c w₁(z) log (z - z₀)`,
+$`w(z) = (z - z_0)^{\alpha_2} \sum b_s (z - z_0)^s + c w_1(z) \log(z - z_0)`,
 
-where `w₁` is the Frobenius solution at `α₁`. Substituting it into the equation gives the
-recursion for the `bₛ` at `α₂`, forced from the index `N` on by `c dₛ`, where
-`dₛ = (2 (α₁ + s) - 1) aₛ + ∑_{k ≤ s} f_{s-k} aₖ` are the coefficients of the terms of the equation
-applied to `c w₁ log (z - z₀)` that do not involve the logarithm. Every solution of this recursion
-gives a convergent series and a solution of the equation (`TauCeti.regularSingular_log_solution`);
-the Frobenius solution is its case `c = 0`, `N = 0`. With DLMF's normalization (`c = 1` when
-`N = 0`; `b₀ = 1` and `b_N = 0` when `N ≥ 1`), together with the additional convention `b₀ = 0`
-when `N = 0`, which fixes the free multiple of `w₁`, the recursion has exactly one solution
-(`TauCeti.existsUnique_regularSingular_log_coeff`).
+where $`w_1` is the Frobenius solution at $`\alpha_1`. Substituting it into the equation gives the
+recursion for the $`b_s` at $`\alpha_2`, forced from the index $`N` on by $`c d_s`, where
+$`d_s = (2 (\alpha_1 + s) - 1) a_s + \sum_{k \le s} f_{s-k} a_k` are the coefficients of the terms
+of the equation applied to $`c w_1 \log (z - z_0)` that do not involve the logarithm. Every solution
+of this recursion gives a convergent series and a solution of the equation
+({forward}`TauCeti.regularSingular_log_solution`); the Frobenius solution is its case $`c = 0`,
+$`N = 0`. With DLMF's normalization ($`c = 1` when $`N = 0`; $`b_0 = 1` and $`b_N = 0` when
+$`N \ge 1`), together with the additional convention $`b_0 = 0` when $`N = 0`, which fixes the free
+multiple of $`w_1`, the recursion has exactly one solution
+({forward}`TauCeti.existsUnique_regularSingular_log_coeff`).
 
-By Abel's identity, the Wronskian `w₁ w₂' - w₁' w₂` of any two
-solutions on the slit punctured disc is `C (z - z₀)^{-f₀} exp(-∑_{s ≥ 1} fₛ (z - z₀)ˢ / s)` for a
-constant `C` (`TauCeti.exists_wronskian_eq_of_regularSingular`). For two Frobenius solutions at
-the roots `α₁` and `α₂` the constant is `(α₂ - α₁) a₀ b₀` (`TauCeti.regularSingular_wronskian`),
-and for the Frobenius solution at `α₁` together with the logarithmic solution it is `c a₀²` when
-`N = 0` and `-N a₀ b₀` when `N ≥ 1` (`TauCeti.regularSingular_log_wronskian`). The Wronskian
-therefore vanishes nowhere on the slit punctured disc for two Frobenius solutions with
-`α₁ ≠ α₂` and `a₀, b₀ ≠ 0` (`TauCeti.regularSingular_wronskian_ne_zero`), and for the Frobenius
-solution with `a₀ ≠ 0` together with the logarithmic solution with `c ≠ 0` when `N = 0` and
-`b₀ ≠ 0` when `N ≥ 1`, as in DLMF's normalization
-(`TauCeti.regularSingular_log_wronskian_ne_zero`).
+By Abel's identity, the Wronskian $`w_1 w_2' - w_1' w_2` of any two solutions on the slit punctured
+disc is $`C (z - z_0)^{-f_0} \exp(-\sum_{s \ge 1} f_s (z - z_0)^s / s)` for a constant $`C`
+({forward}`TauCeti.exists_wronskian_eq_of_regularSingular`). For two Frobenius solutions at the
+roots $`\alpha_1` and $`\alpha_2` the constant is $`(\alpha_2 - \alpha_1) a_0 b_0`
+({forward}`TauCeti.regularSingular_wronskian`), and for the Frobenius solution at $`\alpha_1`
+together with the logarithmic solution it is $`c a_0^2` when $`N = 0` and $`-N a_0 b_0` when
+$`N \ge 1` ({forward}`TauCeti.regularSingular_log_wronskian`). The Wronskian therefore vanishes
+nowhere on the slit punctured disc for two Frobenius solutions with $`\alpha_1 \ne \alpha_2` and
+$`a_0, b_0 \ne 0` ({forward}`TauCeti.regularSingular_wronskian_ne_zero`), and for the Frobenius
+solution with $`a_0 \ne 0` together with the logarithmic solution with $`c \ne 0` when $`N = 0` and
+$`b_0 \ne 0` when $`N \ge 1`, as in DLMF's normalization
+({forward}`TauCeti.regularSingular_log_wronskian_ne_zero`).
 
 ## Implementation notes
 
-Convergence is proved by a majorant argument, for the recursion with a forcing term `eₛ`.
-Since `Q(ρ + s) = s² + (2ρ - 1 + f₀) s + Q(ρ)`, `|Q(ρ + s)| ≥ s² / 2` for all large `s`; no
-condition on `ρ` is needed. For `t` below the radii of convergence of the series of the `fₛ`,
-`gₛ` and `eₛ`, `|aₛ| tˢ` is then bounded by a constant times the binomial coefficient
-`C(s + m, m)` for a fixed `m`. The equation is verified on coefficients: in terms of the Euler
-operator `ζ d/dζ`, `(z - z₀)^{2 - ρ}` times the left-hand side is the power series whose
-coefficient of index `s` is `Q(ρ + s) aₛ + ∑_{k < s} ((ρ + k) f_{s-k} + g_{s-k}) aₖ`, a Cauchy
-product of absolutely convergent series. For the logarithmic solution,
-`(u log)'' + f (u log)' + g u log = (u'' + f u' + g u) log + 2 u' / ζ + (f - 1 / ζ) u / ζ`,
-and for `u = w₁` the last two terms are `ζ^{α₁ - 2} ∑ dₛ ζˢ`.
+Convergence is proved by a majorant argument, for the recursion with a forcing term $`e_s`. Since
+$`Q(\rho + s) = s^2 + (2\rho - 1 + f_0) s + Q(\rho)`, $`|Q(\rho + s)| \ge s^2 / 2` for all large
+$`s`; no condition on $`\rho` is needed. For $`t` below the radii of convergence of the series of
+the $`f_s`, $`g_s` and $`e_s`, $`|a_s| t^s` is then bounded by a constant times the binomial
+coefficient $`C(s + m, m)` for a fixed $`m`. The equation is verified on coefficients: in terms of
+the Euler operator $`\zeta \frac{d}{d\zeta}`, $`(z - z_0)^{2 - \rho}` times the left-hand side is
+the power series whose coefficient of index $`s` is
+$`Q(\rho + s) a_s + \sum_{k < s} ((\rho + k) f_{s-k} + g_{s-k}) a_k`, a Cauchy product of absolutely
+convergent series. For the logarithmic solution,
+$`(u \log)'' + f (u \log)' + g u \log = (u'' + f u' + g u) \log + 2 u' / \zeta + (f - 1 / \zeta) u / \zeta`,
+and for $`u = w_1` the last two terms are $`\zeta^{\alpha_1 - 2} \sum d_s \zeta^s`.
 
-For the Wronskian, write `f = f₀ / ζ + Φ'` with `Φ = ∑_{s ≥ 1} fₛ ζˢ / s`, holomorphic on the
-whole disc. Abel's identity `W' = -f W` makes `ζ^{f₀} exp(Φ) W` constant on the slit punctured
-disc, which is star-shaped. Since `f₀ = 1 - α₁ - α₂`, a direct computation gives
-`W = ζ^{α₁ + α₂ - 1} H(ζ)` for the two solutions above, with `H` holomorphic on the disc, so the
-constant is `H(0)`, the limit along `ζ → 0+`.
+For the Wronskian, write $`f = f_0 / \zeta + \Phi'` with $`\Phi = \sum_{s \ge 1} f_s \zeta^s / s`,
+holomorphic on the whole disc. Abel's identity $`W' = -f W` makes $`\zeta^{f_0} \exp(\Phi) W`
+constant on the slit punctured disc, which is star-shaped. Since $`f_0 = 1 - \alpha_1 - \alpha_2`, a
+direct computation gives $`W = \zeta^{\alpha_1 + \alpha_2 - 1} H(\zeta)` for the two solutions
+above, with $`H` holomorphic on the disc, so the constant is $`H(0)`, the limit along
+$`\zeta \to 0+`.
 
 ## References
 
 * NIST Digital Library of Mathematical Functions, §2.7(i), equations (2.7.2)–(2.7.6),
-  <https://dlmf.nist.gov/2.7.i>.
-* F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997, Chapter 5, §§4–5.
-* E. A. Coddington and N. Levinson, *Theory of Ordinary Differential Equations*, 1955, Ch. 4, §§3–4.
+  {url}`https://dlmf.nist.gov/2.7.i`.
+* F. W. J. Olver, _Asymptotics and Special Functions_, A K Peters, 1997, Chapter 5, §§4–5.
+* E. A. Coddington and N. Levinson, _Theory of Ordinary Differential Equations_, 1955, Ch. 4, §§3–4.
 -/
 
 public section
@@ -108,13 +116,14 @@ namespace TauCeti
 
 /-! ### Convergence of the Frobenius series -/
 
-/-- The indicial polynomial at `ρ + s`, expanded in powers of `s`. -/
+/-- The indicial polynomial at $`\rho + s`, expanded in powers of {lean}`s`. -/
 private theorem indicial_add_eq (ρ f₀ g₀ s : ℂ) :
     (ρ + s) * (ρ + s - 1) + f₀ * (ρ + s) + g₀ =
       s ^ 2 + (2 * ρ - 1 + f₀) * s + (ρ * (ρ - 1) + f₀ * ρ + g₀) := by
   ring
 
-/-- A monic quadratic `s² + β s + γ` has norm at least `s² / 2` once `s ≥ 2 (‖β‖ + ‖γ‖) + 1`. -/
+/-- A monic quadratic $`s^2 + \beta s + \gamma` has norm at least $`s^2 / 2` once
+$`s \ge 2 (\|\beta\| + \|\gamma\|) + 1`. -/
 private theorem sq_div_two_le_norm {β γ : ℂ} {s : ℕ} (hs : 2 * (‖β‖ + ‖γ‖) + 1 ≤ s) :
     (s : ℝ) ^ 2 / 2 ≤ ‖(s : ℂ) ^ 2 + β * s + γ‖ := by
   have hlin : ‖β * s + γ‖ ≤ ‖β‖ * s + ‖γ‖ := by
@@ -125,8 +134,8 @@ private theorem sq_div_two_le_norm {β γ : ℂ} {s : ℕ} (hs : 2 * (‖β‖ +
   have hs1 : (1 : ℝ) ≤ s := by linarith [norm_nonneg β, norm_nonneg γ]
   nlinarith [norm_nonneg β, norm_nonneg γ]
 
-/-- A term of the recursion at index `n + 1`, bounded through the bound `|aₖ| tᵏ ≤ Bₖ` on the
-earlier coefficients, when `fₛ tˢ` and `gₛ tˢ` are bounded by `M`. -/
+/-- A term of the recursion at index $`n + 1`, bounded through the bound $`|a_k| t^k \le B_k` on the
+earlier coefficients, when $`f_s t^s` and $`g_s t^s` are bounded by {lean}`M`. -/
 private theorem norm_recursion_term_mul_pow_le {ρ : ℂ} {fs gs a : ℕ → ℂ} {t M B : ℝ} {n k : ℕ}
     (ht : 0 ≤ t) (hM : 0 ≤ M) (hfs : ∀ n, ‖fs n‖ * t ^ n ≤ M) (hgs : ∀ n, ‖gs n‖ * t ^ n ≤ M)
     (hkn : k ≤ n) (hak : ‖a k‖ * t ^ k ≤ B) :
@@ -153,8 +162,8 @@ private theorem norm_recursion_term_mul_pow_le {ρ : ℂ} {fs gs a : ℕ → ℂ
         gcongr
         nlinarith
 
-/-- The arithmetic of the majorant step: when `2 K M ≤ m` and `2 Mₑ ≤ B`, the bound that the
-recursion gives at index `n + 1` is at most `(n + 1)² B C(n + 1 + m, m)`, by the hockey-stick
+/-- The arithmetic of the majorant step: when $`2 K M \le m` and $`2 M_e \le B`, the bound that the
+recursion gives at index $`n + 1` is at most $`(n + 1)^2 B C(n + 1 + m, m)`, by the hockey-stick
 identity. -/
 private theorem two_mul_sum_choose_add_le {K M Me B : ℝ} {m n : ℕ} (hB : 0 ≤ B)
     (hm : 2 * (K * M) ≤ m) (hMe : 2 * Me ≤ B) :
@@ -175,10 +184,11 @@ private theorem two_mul_sum_choose_add_le {K M Me B : ℝ} {m n : ℕ} (hB : 0 �
     _ ≤ (n + 1) * B * ((n + 1) * ((n + 1 + m).choose m : ℝ)) := by gcongr
     _ = (n + 1) * ((n + 1) * (B * ((n + 1 + m).choose m : ℝ))) := by ring
 
-/-- The majorant bound. Suppose that from an index `s₀ ≥ 1` on, `qₛ aₛ + ∑_{k < s} ((ρ + k)
-f_{s-k} + g_{s-k}) aₖ + eₛ = 0` with `|qₛ| ≥ s² / 2`, and that `fₛ tˢ` and `gₛ tˢ` are bounded by
-`M` and `eₛ tˢ` by `Mₑ`. Then `|aₛ| tˢ ≤ B C(s + m, m)` for all `s`, as soon as
-`2 (|ρ| + 1) M ≤ m`, `2 Mₑ ≤ B` and `B` bounds `|aₖ| tᵏ` for `k < s₀`. -/
+/-- The majorant bound. Suppose that from an index $`s_0 \ge 1` on,
+$`q_s a_s + \sum_{k < s} ((\rho + k) f_{s-k} + g_{s-k}) a_k + e_s = 0` with $`|q_s| \ge s^2 / 2`,
+and that $`f_s t^s` and $`g_s t^s` are bounded by {lean}`M` and $`e_s t^s` by $`M_e`. Then
+$`|a_s| t^s \le B C(s + m, m)` for all $`s`, as soon as $`2 (|\rho| + 1) M \le m`, $`2 M_e \le B`
+and {lean}`B` bounds $`|a_k| t^k` for $`k < s_0`. -/
 private theorem norm_mul_pow_le_mul_choose {ρ : ℂ} {q fs gs es a : ℕ → ℂ} {t M Me B : ℝ}
     {m s₀ : ℕ} (ht : 0 ≤ t) (hs₀ : 1 ≤ s₀) (hq : ∀ s, s₀ ≤ s → (s : ℝ) ^ 2 / 2 ≤ ‖q s‖)
     (hfs : ∀ n, ‖fs n‖ * t ^ n ≤ M) (hgs : ∀ n, ‖gs n‖ * t ^ n ≤ M)
@@ -228,14 +238,15 @@ private theorem norm_mul_pow_le_mul_choose {ρ : ℂ} {q fs gs es a : ℕ → �
     simpa [add_right_comm n 1 m] using
       le_of_mul_le_mul_left (le_of_mul_le_mul_left hkey (by positivity)) (by positivity)
 
-/-- **Convergence of the Frobenius series.** Let `Q(α) = α (α - 1) + f₀ α + g₀` be the indicial
-polynomial, and let the coefficients `aₛ` satisfy, from some index `s₀` on, the recursion
-`Q(ρ + s) aₛ + ∑_{k < s} ((ρ + k) f_{s-k} + g_{s-k}) aₖ + eₛ = 0` (DLMF 2.7.5, with a forcing
-term `eₛ`). Then the radius of convergence of `∑ aₛ zˢ` is at least every `r` that bounds from
-below the radii of convergence of `∑ fₛ zˢ`, `∑ gₛ zˢ` and `∑ eₛ zˢ`.
+/-- *Convergence of the Frobenius series.* Let $`Q(\alpha) = \alpha (\alpha - 1) + f_0 \alpha + g_0`
+be the indicial polynomial, and let the coefficients $`a_s` satisfy, from some index {lean}`s₀` on,
+the recursion $`Q(\rho + s) a_s + \sum_{k < s} ((\rho + k) f_{s-k} + g_{s-k}) a_k + e_s = 0` (DLMF
+2.7.5, with a forcing term $`e_s`). Then the radius of convergence of $`\sum a_s z^s` is at least
+every {lean}`r` that bounds from below the radii of convergence of $`\sum f_s z^s`, $`\sum g_s z^s`
+and $`\sum e_s z^s`.
 
-No condition on `ρ` is needed: since `Q(ρ + s)` grows like `s²`, it vanishes for only finitely
-many `s`, and finitely many coefficients do not affect convergence. -/
+No condition on {lean}`ρ` is needed: since $`Q(\rho + s)` grows like $`s^2`, it vanishes for only
+finitely many $`s`, and finitely many coefficients do not affect convergence. -/
 theorem le_radius_ofScalars_of_regularSingular {ρ : ℂ} {fs gs es a : ℕ → ℂ} {r : ℝ≥0∞}
     {s₀ : ℕ} (hfs : r ≤ (ofScalars ℂ fs).radius) (hgs : r ≤ (ofScalars ℂ gs).radius)
     (hes : r ≤ (ofScalars ℂ es).radius)
@@ -291,8 +302,8 @@ theorem le_radius_ofScalars_of_regularSingular {ρ : ℂ} {fs gs es a : ℕ → 
 
 /-! ### The Frobenius series solves the equation -/
 
-/-- The coefficient of `ζⁿ` in the Euler-operator form of the equation, with the forcing term
-`eₙ ζⁿ`, vanishes by the recursion. -/
+/-- The coefficient of $`\zeta^n` in the Euler-operator form of the equation, with the forcing term
+$`e_n \zeta^n`, vanishes by the recursion. -/
 private theorem euler_form_coeff_eq_zero {ρ ζ : ℂ} {fs gs es a : ℕ → ℂ}
     (ha : ∀ s : ℕ, ((ρ + s) * (ρ + s - 1) + fs 0 * (ρ + s) + gs 0) * a s +
       ∑ k ∈ range s, ((ρ + k) * fs (s - k) + gs (s - k)) * a k + es s = 0) (n : ℕ) :
@@ -309,9 +320,10 @@ private theorem euler_form_coeff_eq_zero {ρ ζ : ℂ} {fs gs es a : ℕ → ℂ
     sum_range_mul_pow_mul_mul_pow_sub ζ a, sum_range_succ, sum_range_succ, Nat.sub_self]
   linear_combination ζ ^ n * hrec
 
-/-- The Euler-operator form of the equation, at a point `ζ` of the disc: with `S = ∑ aₛ ζˢ`,
-`F = ∑ fₛ ζˢ`, `G = ∑ gₛ ζˢ` and `E = ∑ eₛ ζˢ`, the expression below, which is `ζ^{2 - ρ}` times
-the left-hand side of the equation applied to `ζ^ρ S` plus `E`, vanishes. -/
+/-- The Euler-operator form of the equation, at a point {lean}`ζ` of the disc: with
+$`S = \sum a_s \zeta^s`, $`F = \sum f_s \zeta^s`, $`G = \sum g_s \zeta^s` and
+$`E = \sum e_s \zeta^s`, the expression below, which is $`\zeta^{2 - \rho}` times the left-hand side
+of the equation applied to $`\zeta^{\rho} S` plus {lean}`E`, vanishes. -/
 private theorem euler_form_eq_zero {ρ ζ F G E : ℂ} {fs gs es a : ℕ → ℂ} {S : ℂ → ℂ} {R : ℝ≥0∞}
     (hS : HasFPowerSeriesOnBall S (ofScalars ℂ a) 0 R) (hζ : ‖ζ‖ₑ < R)
     (hζf : ‖ζ‖ₑ < (ofScalars ℂ fs).radius) (hζg : ‖ζ‖ₑ < (ofScalars ℂ gs).radius)
@@ -350,7 +362,7 @@ private theorem euler_form_eq_zero {ρ ζ F G E : ℂ} {fs gs es a : ℕ → ℂ
   rw [mul_comm (ρ * S ζ + ζ * deriv S ζ) F, mul_comm (S ζ) G] at htotal
   exact htotal.unique ((hasSum_zero).congr_fun fun n ↦ euler_form_coeff_eq_zero (ζ := ζ) ha n)
 
-/-- The derivative of `y ↦ y ^ ρ * S y` on the slit disc of convergence of `S`. -/
+/-- The derivative of {lean}`fun y ↦ y ^ ρ * S y` on the slit disc of convergence of {lean}`S`. -/
 private theorem hasDerivAt_cpow_mul {ρ y : ℂ} {S : ℂ → ℂ} {p : FormalMultilinearSeries ℂ ℂ ℂ}
     {R : ℝ≥0∞} (hS : HasFPowerSeriesOnBall S p 0 R) (hy : y ∈ slitPlane) (hyR : ‖y‖ₑ < R) :
     HasDerivAt (fun y ↦ y ^ ρ * S y) (ρ * y ^ (ρ - 1) * S y + y ^ ρ * deriv S y) y := by
@@ -358,9 +370,10 @@ private theorem hasDerivAt_cpow_mul {ρ y : ℂ} {S : ℂ → ℂ} {p : FormalMu
     (Metric.isOpen_eball.mem_nhds (mem_eball_zero_iff.mpr hyR))).hasDerivAt
   simpa using ((hasDerivAt_id' y).cpow_const (c := ρ) hy).fun_mul hSd
 
-/-- The equation at a point `ζ` of the slit disc, for the Frobenius series about the origin with a
-forcing term: `w(ζ) = ζ ^ ρ S(ζ)` with `S = ∑ aₛ ζˢ`, where `ζ fζ = ∑ fₛ ζˢ`, `ζ² gζ = ∑ gₛ ζˢ`
-and `E = ∑ eₛ ζˢ`, satisfies `w'' + fζ w' + gζ w + ζ^{ρ - 2} E = 0`. -/
+/-- The equation at a point {lean}`ζ` of the slit disc, for the Frobenius series about the origin
+with a forcing term: $`w(\zeta) = \zeta^{\rho} S(\zeta)` with $`S = \sum a_s \zeta^s`, where
+$`\zeta f_{\zeta} = \sum f_s \zeta^s`, $`\zeta^2 g_{\zeta} = \sum g_s \zeta^s` and
+$`E = \sum e_s \zeta^s`, satisfies $`w'' + f_{\zeta} w' + g_{\zeta} w + \zeta^{\rho - 2} E = 0`. -/
 private theorem deriv_deriv_cpow_mul_add_eq_zero {ρ ζ fζ gζ E : ℂ} {fs gs es a : ℕ → ℂ}
     {S : ℂ → ℂ} {R : ℝ≥0∞} (hS : HasFPowerSeriesOnBall S (ofScalars ℂ a) 0 R)
     (hζs : ζ ∈ slitPlane) (hζ : ‖ζ‖ₑ < R) (hζf : ‖ζ‖ₑ < (ofScalars ℂ fs).radius)
@@ -396,7 +409,7 @@ private theorem deriv_deriv_cpow_mul_add_eq_zero {ρ ζ fζ gζ E : ℂ} {fs gs 
   rw [e2, e1]
   linear_combination ζ ^ (ρ - 1 - 1) * euler_form_eq_zero hS hζ hζf hζg hF hG hE ha
 
-/-- The recursion of the Frobenius series, with the indicial equation as its case `s = 0`, in the
+/-- The recursion of the Frobenius series, with the indicial equation as its case $`s = 0`, in the
 uniform form with zero forcing term. -/
 private theorem regularSingular_recursion {ρ : ℂ} {fs gs a : ℕ → ℂ}
     (hρ : ρ * (ρ - 1) + fs 0 * ρ + gs 0 = 0)
@@ -411,10 +424,11 @@ private theorem regularSingular_recursion {ρ : ℂ} {fs gs a : ℕ → ℂ}
 
 /-! ### The logarithmic solution -/
 
-/-- With `S = ∑ aₛ ζˢ` and `F = ∑ fₛ ζˢ`, the function `2 α S + 2 ζ S' - S + F S` has the
-coefficients `dₛ = (2 (α + s) - 1) aₛ + ∑_{k ≤ s} f_{s-k} aₖ`. For `w = ζ^α S` it is
-`ζ^{2 - α} (2 w' / ζ + (F - 1) w / ζ²)`, the part of the equation applied to `w log ζ` that does
-not involve `log ζ`. -/
+/-- With $`S = \sum a_s \zeta^s` and $`F = \sum f_s \zeta^s`, the function
+$`2 \alpha S + 2 \zeta S' - S + F S` has the coefficients
+$`d_s = (2 (\alpha + s) - 1) a_s + \sum_{k \le s} f_{s-k} a_k`. For $`w = \zeta^{\alpha} S` it is
+$`\zeta^{2 - \alpha} (2 w' / \zeta + (F - 1) w / \zeta^2)`, the part of the equation applied to
+$`w \log \zeta` that does not involve {lean}`log ζ`. -/
 private theorem hasSum_log_coeff {α ζ F : ℂ} {fs a : ℕ → ℂ} {S : ℂ → ℂ} {R : ℝ≥0∞}
     (hS : HasFPowerSeriesOnBall S (ofScalars ℂ a) 0 R) (hζ : ‖ζ‖ₑ < R)
     (hζf : ‖ζ‖ₑ < (ofScalars ℂ fs).radius) (hF : HasSum (fun s ↦ fs s * ζ ^ s) F) :
@@ -432,8 +446,8 @@ private theorem hasSum_log_coeff {α ζ F : ℂ} {fs a : ℕ → ℂ} {S : ℂ �
     sum_congr rfl fun k _ ↦ mul_comm (a k) (fs (n - k))]
   ring
 
-/-- The forcing term `c ζᴺ D` of the logarithmic solution, as a power series: its coefficients
-vanish below `N` and are `c d_{s-N}` from `N` on. -/
+/-- The forcing term $`c \zeta^N D` of the logarithmic solution, as a power series: its coefficients
+vanish below {lean}`N` and are $`c d_{s-N}` from {lean}`N` on. -/
 private theorem hasSum_log_forcing {α c ζ D : ℂ} {N : ℕ} {fs a : ℕ → ℂ}
     (hD : HasSum (fun n ↦ ((2 * (α + n) - 1) * a n +
       ∑ k ∈ range (n + 1), fs (n - k) * a k) * ζ ^ n) D) :
@@ -446,8 +460,8 @@ private theorem hasSum_log_forcing {α c ζ D : ℂ} {N : ℕ} {fs a : ℕ → �
   simp only [show ¬n + N < N by omega, ↓reduceIte, Nat.add_sub_cancel]
   ring
 
-/-- The two recursions of the logarithmic solution combine into one recursion for all `s`, with
-the forcing term `eₛ = c d_{s-N}` for `s ≥ N` and `eₛ = 0` for `s < N`. -/
+/-- The two recursions of the logarithmic solution combine into one recursion for all $`s`, with
+the forcing term $`e_s = c d_{s-N}` for $`s \ge N` and $`e_s = 0` for $`s < N`. -/
 private theorem log_recursion_iff {α₁ α₂ c : ℂ} {N : ℕ} {fs gs a b : ℕ → ℂ}
     (hN : α₁ = α₂ + N) :
     ((∀ s < N, ((α₂ + s) * (α₂ + s - 1) + fs 0 * (α₂ + s) + gs 0) * b s =
@@ -479,9 +493,10 @@ private theorem log_recursion_iff {α₁ α₂ c : ℂ} {N : ℕ} {fs gs a b : �
       push_cast at this
       linear_combination this
 
-/-- The equation at a point `ζ` of the slit disc, for the logarithmic solution about the origin:
-`w(ζ) = ζ^{α₂} T(ζ) + c ζ^{α₁} S(ζ) log ζ`, where `ζ^{α₁} S` is a Frobenius solution and the
-coefficients of `T` satisfy the recursion forced by `c ζ^{α₁ - α₂} D`. -/
+/-- The equation at a point {lean}`ζ` of the slit disc, for the logarithmic solution about the
+origin: $`w(\zeta) = \zeta^{\alpha_2} T(\zeta) + c \zeta^{\alpha_1} S(\zeta) \log \zeta`, where
+$`\zeta^{\alpha_1} S` is a Frobenius solution and the coefficients of {lean}`T` satisfy the
+recursion forced by $`c \zeta^{\alpha_1 - \alpha_2} D`. -/
 private theorem deriv_deriv_log_add_eq_zero {α₁ α₂ c ζ fζ gζ : ℂ} {N : ℕ} {fs gs a b : ℕ → ℂ}
     {S T w : ℂ → ℂ} {R : ℝ≥0∞} (hS : HasFPowerSeriesOnBall S (ofScalars ℂ a) 0 R)
     (hT : HasFPowerSeriesOnBall T (ofScalars ℂ b) 0 R) (hζs : ζ ∈ slitPlane) (hζ : ‖ζ‖ₑ < R)
@@ -553,24 +568,28 @@ private theorem deriv_deriv_log_add_eq_zero {α₁ α₂ c ζ fζ gζ : ℂ} {N 
   linear_combination eq2 + c * log ζ * eq1 + c * ζ ^ (α₂ - 1 - 1) * ζ ^ N *
     (2 * α₁ * S ζ + 2 * ζ * deriv S ζ + fζ * ζ * S ζ - S ζ * (ζ * ζ⁻¹ + 1)) * hinv
 
-/-- **The logarithmic solution at a regular singularity** (DLMF 2.7.6). Suppose that
-`(z - z₀) f(z) = ∑ fₛ (z - z₀)ˢ` and `(z - z₀)² g(z) = ∑ gₛ (z - z₀)ˢ` on the punctured disc
-`0 < ‖z - z₀‖ < r`, let `Q(α) = α (α - 1) + f₀ α + g₀` be the indicial polynomial, and let
-`w₁(z) = (z - z₀)^{α₁} ∑ aₛ (z - z₀)ˢ` be the Frobenius solution at a root `α₁` of `Q`
-(`TauCeti.regularSingular_solution`). Let `α₂ = α₁ - N` for a natural number `N`, put
-`dₛ = (2 (α₁ + s) - 1) aₛ + ∑_{k ≤ s} f_{s-k} aₖ`, and let `c` and the `bₛ` satisfy
+/-- *The logarithmic solution at a regular singularity* (DLMF 2.7.6). Suppose that
+$`(z - z_0) f(z) = \sum f_s (z - z_0)^s` and $`(z - z_0)^2 g(z) = \sum g_s (z - z_0)^s` on the
+punctured disc $`0 < \|z - z_0\| < r`, let $`Q(\alpha) = \alpha (\alpha - 1) + f_0 \alpha + g_0` be
+the indicial polynomial, and let $`w_1(z) = (z - z_0)^{\alpha_1} \sum a_s (z - z_0)^s` be the
+Frobenius solution at a root {lean}`α₁` of $`Q` ({forward}`TauCeti.regularSingular_solution`). Let
+$`\alpha_2 = \alpha_1 - N` for a natural number {lean}`N`, put
+$`d_s = (2 (\alpha_1 + s) - 1) a_s + \sum_{k \le s} f_{s-k} a_k`, and let {lean}`c` and the $`b_s`
+satisfy
 
-* `Q(α₂ + s) bₛ = -∑_{k < s} ((α₂ + k) f_{s-k} + g_{s-k}) bₖ` for `s < N`, and
-* `Q(α₁ + s) b_{s+N} = -∑_{k < s + N} ((α₂ + k) f_{s+N-k} + g_{s+N-k}) bₖ - c dₛ` for all `s`.
+* $`Q(\alpha_2 + s) b_s = -\sum_{k < s} ((\alpha_2 + k) f_{s-k} + g_{s-k}) b_k` for $`s < N`, and
+* $`Q(\alpha_1 + s) b_{s+N} = -\sum_{k < s + N} ((\alpha_2 + k) f_{s+N-k} + g_{s+N-k}) b_k - c d_s`
+  for all $`s`.
 
-Then `∑ bₛ (z - z₀)ˢ` converges on the disc `‖z - z₀‖ < r`, and
-`w(z) = (z - z₀)^{α₂} ∑ bₛ (z - z₀)ˢ + c w₁(z) log (z - z₀)`, with the principal power and
-logarithm, is holomorphic on the slit punctured disc `{z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r}`
-and solves `w'' + f w' + g w = 0` there.
+Then $`\sum b_s (z - z_0)^s` converges on the disc $`\|z - z_0\| < r`, and
+$`w(z) = (z - z_0)^{\alpha_2} \sum b_s (z - z_0)^s + c w_1(z) \log(z - z_0)`, with the principal
+power and logarithm, is holomorphic on the slit punctured disc
+{lean}`{z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r}` and solves $`w'' + f w' + g w = 0` there.
 
-The theorem does not need `α₂` to be a root of `Q`. When `α₂` is the second root, so that
-`Q(α) = (α - α₁)(α - α₂)`, coefficients with the normalization of DLMF 2.7.6, and `b₀ = 0` when
-`N = 0`, exist and are unique (`TauCeti.existsUnique_regularSingular_log_coeff`). -/
+The theorem does not need {lean}`α₂` to be a root of $`Q`. When {lean}`α₂` is the second root, so
+that $`Q(\alpha) = (\alpha - \alpha_1)(\alpha - \alpha_2)`, coefficients with the normalization of
+DLMF 2.7.6, and $`b_0 = 0` when $`N = 0`, exist and are unique
+({forward}`TauCeti.existsUnique_regularSingular_log_coeff`). -/
 theorem regularSingular_log_solution {z₀ α₁ α₂ c : ℂ} {N : ℕ} {r : ℝ} {f g w : ℂ → ℂ}
     {fs gs a b : ℕ → ℂ}
     (hf : ∀ z, 0 < ‖z - z₀‖ → ‖z - z₀‖ < r →
@@ -637,18 +656,19 @@ theorem regularSingular_log_solution {z₀ α₁ α₂ c : ℂ} {N : ℕ} {r : �
 
 /-! ### The Frobenius solution -/
 
-/-- **The Frobenius series solution at a regular singularity** (DLMF 2.7.2–2.7.5). Suppose that
-`(z - z₀) f(z) = ∑ fₛ (z - z₀)ˢ` and `(z - z₀)² g(z) = ∑ gₛ (z - z₀)ˢ` on the punctured disc
-`0 < ‖z - z₀‖ < r`. Let `ρ` be a root of the indicial polynomial `Q(α) = α (α - 1) + f₀ α + g₀`,
-and let `Q(ρ + s) aₛ = -∑_{k < s} ((ρ + k) f_{s-k} + g_{s-k}) aₖ` for `s ≥ 1`. Then
-`∑ aₛ (z - z₀)ˢ` converges on the disc `‖z - z₀‖ < r`, and `w(z) = (z - z₀) ^ ρ ∑ aₛ (z - z₀)ˢ` is
-holomorphic on the slit punctured disc `{z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r}` and solves
-`w'' + f w' + g w = 0` there.
+/-- *The Frobenius series solution at a regular singularity* (DLMF 2.7.2–2.7.5). Suppose that
+$`(z - z_0) f(z) = \sum f_s (z - z_0)^s` and $`(z - z_0)^2 g(z) = \sum g_s (z - z_0)^s` on the
+punctured disc $`0 < \|z - z_0\| < r`. Let {lean}`ρ` be a root of the indicial polynomial
+$`Q(\alpha) = \alpha (\alpha - 1) + f_0 \alpha + g_0`, and let
+$`Q(\rho + s) a_s = -\sum_{k < s} ((\rho + k) f_{s-k} + g_{s-k}) a_k` for $`s \ge 1`. Then
+$`\sum a_s (z - z_0)^s` converges on the disc $`\|z - z_0\| < r`, and
+$`w(z) = (z - z_0)^{\rho} \sum a_s (z - z_0)^s` is holomorphic on the slit punctured disc
+{lean}`{z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r}` and solves $`w'' + f w' + g w = 0` there.
 
-The recursion determines `aₛ` from the earlier coefficients whenever `Q(ρ + s) ≠ 0`, which holds
-for all `s ≥ 1` when `ρ` is the root of larger real part. At an index with `Q(ρ + s) = 0` it is
-instead a condition on the earlier coefficients, and `aₛ` is arbitrary; the theorem holds in
-either case. The usual normalization `a₀ = 1` is not needed. -/
+The recursion determines $`a_s` from the earlier coefficients whenever $`Q(\rho + s) \ne 0`, which
+holds for all $`s \ge 1` when {lean}`ρ` is the root of larger real part. At an index with
+$`Q(\rho + s) = 0` it is instead a condition on the earlier coefficients, and $`a_s` is arbitrary;
+the theorem holds in either case. The usual normalization $`a_0 = 1` is not needed. -/
 theorem regularSingular_solution {z₀ ρ : ℂ} {r : ℝ} {f g w : ℂ → ℂ} {fs gs a : ℕ → ℂ}
     (hf : ∀ z, 0 < ‖z - z₀‖ → ‖z - z₀‖ < r →
       HasSum (fun s ↦ fs s * (z - z₀) ^ s) ((z - z₀) * f z))
@@ -694,8 +714,8 @@ example {z : ℂ} (hz : z ∈ slitPlane) :
 
 /-! ### The coefficients of the logarithmic solution -/
 
-/-- The solution of the triangular system `qₛ bₛ + ∑_{k < s} K s k bₖ + eₛ = 0` at the indices
-with `qₛ ≠ 0`, taking the prescribed value `vₛ` at the indices with `qₛ = 0`. -/
+/-- The solution of the triangular system $`q_s b_s + \sum_{k < s} K s k b_k + e_s = 0` at the
+indices with $`q_s \ne 0`, taking the prescribed value $`v_s` at the indices with $`q_s = 0`. -/
 private noncomputable def triangularSolve (q : ℕ → ℂ) (K : ℕ → ℕ → ℂ) (e v : ℕ → ℂ) (s : ℕ) :
     ℂ :=
   if q s = 0 then v s else -(∑ k : Fin s, K s k * triangularSolve q K e v k + e s) / q s
@@ -720,8 +740,8 @@ private theorem triangularSolve_spec {q : ℕ → ℂ} (K : ℕ → ℕ → ℂ)
   field_simp
   ring
 
-/-- Two solutions of a triangular system, with forcing terms that agree below `n`, agree below
-`n` as soon as they agree at the indices `j < n` with `qⱼ = 0`. -/
+/-- Two solutions of a triangular system, with forcing terms that agree below {lean}`n`, agree below
+{lean}`n` as soon as they agree at the indices $`j < n` with $`q_j = 0`. -/
 private theorem eq_of_triangular {q : ℕ → ℂ} {K : ℕ → ℕ → ℂ} {e e' x y : ℕ → ℂ} {n : ℕ}
     (hx : ∀ j < n, q j ≠ 0 → q j * x j + ∑ k ∈ range j, K j k * x k + e j = 0)
     (hy : ∀ j < n, q j ≠ 0 → q j * y j + ∑ k ∈ range j, K j k * y k + e' j = 0)
@@ -739,9 +759,9 @@ private theorem eq_of_triangular {q : ℕ → ℂ} {K : ℕ → ℕ → ℂ} {e 
       linear_combination hx j hj hq - hy j hj hq - hs - he j hj
 
 /-- Existence for the triangular system of the logarithmic solution, whose forcing term is
-`c d_{s-N}` from the index `N` on and whose diagonal `q` vanishes exactly at `0` and `N`: the
-values at those indices are prescribed by `v`, `c = 1` when `N = 0`, and otherwise `c` is fixed by
-the equation at index `N`. -/
+$`c d_{s-N}` from the index {lean}`N` on and whose diagonal {lean}`q` vanishes exactly at $`0` and
+{lean}`N`: the values at those indices are prescribed by {lean}`v`, $`c = 1` when $`N = 0`, and
+otherwise $`c` is fixed by the equation at index {lean}`N`. -/
 private theorem exists_log_triangular {q : ℕ → ℂ} {K : ℕ → ℕ → ℂ} {d v : ℕ → ℂ} {N : ℕ}
     (hq : ∀ s, q s = 0 ↔ s = 0 ∨ s = N) (hd₀ : N = 0 → d 0 = 0) (hd₀' : N ≠ 0 → d 0 ≠ 0) :
     ∃ (b : ℕ → ℂ) (c : ℂ), (N = 0 → c = 1) ∧ (∀ s, q s = 0 → b s = v s) ∧
@@ -777,8 +797,9 @@ private theorem exists_log_triangular {q : ℕ → ℂ} {K : ℕ → ℕ → ℂ
         ring
   · exact triangularSolve_spec K (e c) v hqs
 
-/-- Uniqueness for the triangular system of `exists_log_triangular`: two solutions that agree at
-the zeros `0` and `N` of `q`, and whose constants `c` agree when `N = 0`, are equal. -/
+/-- Uniqueness for the triangular system of {name}`exists_log_triangular`: two solutions that agree
+at the zeros $`0` and {lean}`N` of {lean}`q`, and whose constants {lean}`c` agree when $`N = 0`, are
+equal. -/
 private theorem log_triangular_unique {q : ℕ → ℂ} {K : ℕ → ℕ → ℂ} {d b b' : ℕ → ℂ} {c c' : ℂ}
     {N : ℕ} (hq : ∀ s, q s = 0 ↔ s = 0 ∨ s = N) (hd₀' : N ≠ 0 → d 0 ≠ 0)
     (hb : ∀ s, q s * b s + ∑ k ∈ range s, K s k * b k +
@@ -804,22 +825,24 @@ private theorem log_triangular_unique {q : ℕ → ℂ} {K : ℕ → ℕ → ℂ
   exact ⟨funext fun j ↦ eq_of_triangular (fun j _ _ ↦ hb j) (fun j _ _ ↦ hb' j)
     (fun _ _ ↦ rfl) (fun j _ hq ↦ hbb' j hq) j j.lt_succ_self, rfl⟩
 
-/-- **The coefficients of the logarithmic solution** (DLMF 2.7.6). Let `α₁` and `α₂` be the roots
-of the indicial polynomial, `Q(α) = α (α - 1) + f₀ α + g₀ = (α - α₁)(α - α₂)`, with
-`α₁ = α₂ + N` for a natural number `N`, and let `a₀ ≠ 0`. Put
-`dₛ = (2 (α₁ + s) - 1) aₛ + ∑_{k ≤ s} f_{s-k} aₖ`. Then the recursions of
-`TauCeti.regularSingular_log_solution`,
+/-- *The coefficients of the logarithmic solution* (DLMF 2.7.6). Let {lean}`α₁` and {lean}`α₂` be
+the roots of the indicial polynomial,
+$`Q(\alpha) = \alpha (\alpha - 1) + f_0 \alpha + g_0 = (\alpha - \alpha_1)(\alpha - \alpha_2)`, with
+$`\alpha_1 = \alpha_2 + N` for a natural number {lean}`N`, and let $`a_0 \ne 0`. Put
+$`d_s = (2 (\alpha_1 + s) - 1) a_s + \sum_{k \le s} f_{s-k} a_k`. Then the recursions of
+{name}`TauCeti.regularSingular_log_solution`,
 
-* `Q(α₂ + s) bₛ = -∑_{k < s} ((α₂ + k) f_{s-k} + g_{s-k}) bₖ` for `s < N`, and
-* `Q(α₁ + s) b_{s+N} = -∑_{k < s + N} ((α₂ + k) f_{s+N-k} + g_{s+N-k}) bₖ - c dₛ` for all `s`,
+* $`Q(\alpha_2 + s) b_s = -\sum_{k < s} ((\alpha_2 + k) f_{s-k} + g_{s-k}) b_k` for $`s < N`, and
+* $`Q(\alpha_1 + s) b_{s+N} = -\sum_{k < s + N} ((\alpha_2 + k) f_{s+N-k} + g_{s+N-k}) b_k - c d_s`
+  for all $`s`,
 
-have exactly one solution `(b, c)` with DLMF's normalization (`c = 1` when `N = 0`; `b₀ = 1` and
-`b_N = 0` when `N ≥ 1`), together with the additional convention `b₀ = 0` when `N = 0`, which
-fixes the free multiple of `w₁`.
+have exactly one solution $`(b, c)` with DLMF's normalization ($`c = 1` when $`N = 0`; $`b_0 = 1`
+and $`b_N = 0` when $`N \ge 1`), together with the additional convention $`b_0 = 0` when $`N = 0`,
+which fixes the free multiple of $`w_1`.
 
-The recursion determines `bₛ` whenever `Q(α₂ + s) = s (s - N)` is nonzero, that is for
-`s ∉ {0, N}`. At `s = 0` and `s = N` the normalization fixes `b₀` and `b_N`, and when `N ≥ 1`
-the recursion at index `N` determines `c`, since `d₀ = N a₀`. -/
+The recursion determines $`b_s` whenever $`Q(\alpha_2 + s) = s (s - N)` is nonzero, that is for
+$`s \notin \{0, N\}`. At $`s = 0` and $`s = N` the normalization fixes $`b_0` and $`b_N`, and when
+$`N \ge 1` the recursion at index {lean}`N` determines $`c`, since $`d_0 = N a_0`. -/
 theorem existsUnique_regularSingular_log_coeff {α₁ α₂ : ℂ} {N : ℕ} {fs gs a : ℕ → ℂ}
     (hQ : ∀ α : ℂ, α * (α - 1) + fs 0 * α + gs 0 = (α - α₁) * (α - α₂)) (hN : α₁ = α₂ + N)
     (ha₀ : a 0 ≠ 0) :
@@ -938,21 +961,22 @@ example {z : ℂ} (hz : z ∈ slitPlane) :
 
 /-! ### The Wronskian -/
 
-/-- The slit punctured disc `{z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r}` is open. -/
+/-- The slit punctured disc {lean}`{z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r}` is open. -/
 private theorem isOpen_slitDisc (z₀ : ℂ) (r : ℝ) :
     IsOpen {z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r} :=
   (isOpen_slitPlane.preimage (continuous_sub_right z₀)).inter
     (isOpen_lt (continuous_norm.comp (continuous_sub_right z₀)) continuous_const)
 
-/-- The points `z₀ + t` with `0 < t < r` lie in the slit punctured disc. -/
+/-- The points $`z_0 + t` with $`0 < t < r` lie in the slit punctured disc. -/
 private theorem add_ofReal_mem_slitDisc {z₀ : ℂ} {t r : ℝ} (ht : 0 < t) (htr : t < r) :
     z₀ + t ∈ {z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r} := by
   refine ⟨by simpa using ofReal_mem_slitPlane.2 ht, ?_⟩
   rwa [add_sub_cancel_left, norm_real, Real.norm_of_nonneg ht.le]
 
-/-- The Wronskian of `ζ^{α₁} S` and `ζ^{α₂} T + c ζ^{α₁} S log ζ` at a point `y` of the slit disc of
-convergence of `S` and `T` is `y^{α₁ + α₂ - 1} H(y)`, with `H` holomorphic on that disc, provided
-that `c = 0` or `α₁ = α₂ + N`. -/
+/-- The Wronskian of $`\zeta^{\alpha_1} S` and
+$`\zeta^{\alpha_2} T + c \zeta^{\alpha_1} S \log \zeta` at a point {lean}`y` of the slit disc of
+convergence of {lean}`S` and {lean}`T` is $`y^{\alpha_1 + \alpha_2 - 1} H(y)`, with $`H` holomorphic
+on that disc, provided that $`c = 0` or $`\alpha_1 = \alpha_2 + N`. -/
 private theorem wronskian_cpow_mul_log_eq {α₁ α₂ c y : ℂ} {N : ℕ} {S T : ℂ → ℂ}
     {p q : FormalMultilinearSeries ℂ ℂ ℂ} {R : ℝ≥0∞} (hS : HasFPowerSeriesOnBall S p 0 R)
     (hT : HasFPowerSeriesOnBall T q 0 R) (hc : c = 0 ∨ α₁ = α₂ + N) (hy : y ∈ slitPlane)
@@ -984,10 +1008,11 @@ private theorem wronskian_cpow_mul_log_eq {α₁ α₂ c y : ℂ} {N : ℕ} {S T
   linear_combination c * y ^ (α₁ - 1) * y ^ (α₁ - 1) * y * S y ^ 2 * mul_inv_cancel₀ hy0 +
     y ^ (α₁ - 1) * y * S y ^ 2 * eN
 
-/-- **Abel's identity with its integrating factor.** In the setting of
-`TauCeti.exists_wronskian_eq_of_regularSingular`, the product of the Wronskian `W = w₁ w₂' - w₁' w₂`
-with `(z - z₀)^{f₀} exp(Φ(z - z₀))`, where `Φ(ζ) = ∑_{s ≥ 1} fₛ ζˢ / s`, has derivative zero at
-every point of the slit punctured disc: `W' = -f W` and `f = f₀ / ζ + Φ'(ζ)`. -/
+/-- *Abel's identity with its integrating factor.* In the setting of
+{forward}`TauCeti.exists_wronskian_eq_of_regularSingular`, the product of the Wronskian
+$`W = w_1 w_2' - w_1' w_2` with $`(z - z_0)^{f_0} \exp(\Phi(z - z_0))`, where
+$`\Phi(\zeta) = \sum_{s \ge 1} f_s \zeta^s / s`, has derivative zero at every point of the slit
+punctured disc: $`W' = -f W` and $`f = f_0 / \zeta + \Phi'(\zeta)`. -/
 private theorem hasDerivAt_abelExponent_mul_wronskian {z₀ x : ℂ} {r : ℝ} {f g w₁ w₂ : ℂ → ℂ}
     {fs : ℕ → ℂ}
     (hf : ∀ z, 0 < ‖z - z₀‖ → ‖z - z₀‖ < r →
@@ -1025,12 +1050,13 @@ private theorem hasDerivAt_abelExponent_mul_wronskian {z₀ x : ℂ} {r : ℝ} {
     (w₁ x * he₂ x hx hxr - w₂ x * he₁ x hx hxr +
       f x * (w₁ x * deriv w₂ x - deriv w₁ x * w₂ x) * mul_inv_cancel₀ hx0)
 
-/-- **Abel's formula at a regular singularity.** Suppose that `(z - z₀) f(z) = ∑ fₛ (z - z₀)ˢ` on
-the punctured disc `0 < ‖z - z₀‖ < r`, and let `w₁` and `w₂` be holomorphic solutions of
-`w'' + f w' + g w = 0` on the slit punctured disc `{z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r}`. Then
-there is a constant `C` such that on the slit punctured disc their Wronskian is
-`w₁ w₂' - w₁' w₂ = C (z - z₀)^{-f₀} exp(-∑_{s ≥ 1} fₛ (z - z₀)ˢ / s)`, with the principal
-power. -/
+/-- *Abel's formula at a regular singularity.* Suppose that $`(z - z_0) f(z) = \sum f_s (z - z_0)^s`
+on the punctured disc $`0 < \|z - z_0\| < r`, and let {lean}`w₁` and {lean}`w₂` be holomorphic
+solutions of $`w'' + f w' + g w = 0` on the slit punctured disc
+{lean}`{z | z - z₀ ∈ slitPlane ∧ ‖z - z₀‖ < r}`. Then there is a constant $`C` such that on the slit
+punctured disc their Wronskian is
+$`w_1 w_2' - w_1' w_2 = C (z - z_0)^{-f_0} \exp(-\sum_{s \ge 1} f_s (z - z_0)^s / s)`, with the
+principal power. -/
 theorem exists_wronskian_eq_of_regularSingular {z₀ : ℂ} {r : ℝ} {f g w₁ w₂ : ℂ → ℂ}
     {fs : ℕ → ℂ}
     (hf : ∀ z, 0 < ‖z - z₀‖ → ‖z - z₀‖ < r →
@@ -1073,8 +1099,8 @@ theorem exists_wronskian_eq_of_regularSingular {z₀ : ℂ} {r : ℝ} {f g w₁ 
   field_simp
 
 /-- Abel's formula with its constant identified: if the Wronskian of two solutions is
-`(z - z₀)^{-f₀} H(z - z₀)` on the slit punctured disc, with `H` continuous at `0`, then the constant
-of `TauCeti.exists_wronskian_eq_of_regularSingular` is `H(0)`. -/
+$`(z - z_0)^{-f_0} H(z - z_0)` on the slit punctured disc, with {lean}`H` continuous at $`0`, then
+the constant of {name}`TauCeti.exists_wronskian_eq_of_regularSingular` is $`H(0)`. -/
 private theorem wronskian_eq_of_regularSingular_of_continuousAt {z₀ : ℂ} {r : ℝ}
     {f g w₁ w₂ H : ℂ → ℂ} {fs : ℕ → ℂ}
     (hf : ∀ z, 0 < ‖z - z₀‖ → ‖z - z₀‖ < r →
@@ -1116,10 +1142,11 @@ private theorem wronskian_eq_of_regularSingular_of_continuousAt {z₀ : ℂ} {r 
   obtain rfl := tendsto_nhds_unique (tendsto_const_nhds.congr' heq) hlim
   exact hC z hz hzr
 
-/-- The Wronskian of `w₁(z) = (z - z₀)^{α₁} ∑ aₛ (z - z₀)ˢ` and
-`w₂(z) = (z - z₀)^{α₂} ∑ bₛ (z - z₀)ˢ + c w₁(z) log (z - z₀)`, two solutions whose series converge
-on the disc, where `-f₀ = α₁ + α₂ - 1` and `c = 0` or `α₁ = α₂ + N`: on the slit punctured disc,
-`w₁ w₂' - w₁' w₂ = ((α₂ - α₁) a₀ b₀ + c 0ᴺ a₀²) (z - z₀)^{-f₀} exp(-∑_{s ≥ 1} fₛ (z - z₀)ˢ / s)`.
+/-- The Wronskian of $`w_1(z) = (z - z_0)^{\alpha_1} \sum a_s (z - z_0)^s` and
+$`w_2(z) = (z - z_0)^{\alpha_2} \sum b_s (z - z_0)^s + c w_1(z) \log(z - z_0)`, two solutions whose
+series converge on the disc, where $`-f_0 = \alpha_1 + \alpha_2 - 1` and $`c = 0` or
+$`\alpha_1 = \alpha_2 + N`: on the slit punctured disc,
+$`w_1 w_2' - w_1' w_2 = ((\alpha_2 - \alpha_1) a_0 b_0 + c 0^N a_0^2) (z - z_0)^{-f_0} \exp(-\sum_{s \ge 1} f_s (z - z_0)^s / s)`.
 -/
 private theorem wronskian_eq_of_regularSingular_of_tsum {z₀ α₁ α₂ c : ℂ} {N : ℕ} {r : ℝ}
     {f g w₁ w₂ : ℂ → ℂ} {fs a b : ℕ → ℂ}
@@ -1172,16 +1199,18 @@ private theorem wronskian_eq_of_regularSingular_of_tsum {z₀ α₁ α₂ c : �
     have hT0 : T 0 = b 0 := by simpa using (hT.coeff_zero ![]).symm
     simp only [hS0, hT0, zero_mul, add_zero]
 
-/-- **The Wronskian of the logarithmic solution** (DLMF 2.7.6). In the setting of
-`TauCeti.regularSingular_log_solution`, let `α₁` and `α₂ = α₁ - N` be the two roots of the
-indicial polynomial, `Q(α) = α (α - 1) + f₀ α + g₀ = (α - α₁)(α - α₂)`, let
-`w₁(z) = (z - z₀)^{α₁} ∑ aₛ (z - z₀)ˢ` be the Frobenius solution at `α₁`, and let
-`w₂(z) = (z - z₀)^{α₂} ∑ bₛ (z - z₀)ˢ + c w₁(z) log (z - z₀)` be the logarithmic solution. Then on
-the slit punctured disc
+/-- *The Wronskian of the logarithmic solution* (DLMF 2.7.6). In the setting of
+{name}`TauCeti.regularSingular_log_solution`, let {lean}`α₁` and $`\alpha_2 = \alpha_1 - N` be the
+two roots of the indicial polynomial,
+$`Q(\alpha) = \alpha (\alpha - 1) + f_0 \alpha + g_0 = (\alpha - \alpha_1)(\alpha - \alpha_2)`, let
+$`w_1(z) = (z - z_0)^{\alpha_1} \sum a_s (z - z_0)^s` be the Frobenius solution at {lean}`α₁`, and
+let $`w_2(z) = (z - z_0)^{\alpha_2} \sum b_s (z - z_0)^s + c w_1(z) \log(z - z_0)` be the
+logarithmic solution. Then on the slit punctured disc
 
-`w₁ w₂' - w₁' w₂ = (c 0ᴺ a₀ - N b₀) a₀ (z - z₀)^{-f₀} exp(-∑_{s ≥ 1} fₛ (z - z₀)ˢ / s)`,
+$`w_1 w_2' - w_1' w_2 = (c 0^N a_0 - N b_0) a_0 (z - z_0)^{-f_0} \exp(-\sum_{s \ge 1} f_s (z - z_0)^s / s)`,
 
-that is `c a₀²` times the exponential factor when `N = 0`, and `-N a₀ b₀` times it when `N ≥ 1`. -/
+that is $`c a_0^2` times the exponential factor when $`N = 0`, and $`-N a_0 b_0` times it when
+$`N \ge 1`. -/
 theorem regularSingular_log_wronskian {z₀ α₁ α₂ c : ℂ} {N : ℕ} {r : ℝ} {f g w₁ w₂ : ℂ → ℂ}
     {fs gs a b : ℕ → ℂ}
     (hf : ∀ z, 0 < ‖z - z₀‖ → ‖z - z₀‖ < r →
@@ -1210,10 +1239,10 @@ theorem regularSingular_log_wronskian {z₀ α₁ α₂ c : ℂ} {N : ℕ} {r : 
     hz hzr, hN]
   ring
 
-/-- **The Wronskian of the logarithmic solution vanishes nowhere.** In the setting of
-`TauCeti.regularSingular_log_wronskian`, if `a₀ ≠ 0`, and `c ≠ 0` when `N = 0` and `b₀ ≠ 0` when
-`N ≥ 1` (as for DLMF's normalization `c = 1`, respectively `b₀ = 1`), the Wronskian
-`w₁ w₂' - w₁' w₂` is nonzero at every point of the slit punctured disc. -/
+/-- *The Wronskian of the logarithmic solution vanishes nowhere.* In the setting of
+{name}`TauCeti.regularSingular_log_wronskian`, if $`a_0 \ne 0`, and $`c \ne 0` when $`N = 0` and
+$`b_0 \ne 0` when $`N \ge 1` (as for DLMF's normalization $`c = 1`, respectively $`b_0 = 1`), the
+Wronskian $`w_1 w_2' - w_1' w_2` is nonzero at every point of the slit punctured disc. -/
 theorem regularSingular_log_wronskian_ne_zero {z₀ α₁ α₂ c : ℂ} {N : ℕ} {r : ℝ}
     {f g w₁ w₂ : ℂ → ℂ} {fs gs a b : ℕ → ℂ}
     (hf : ∀ z, 0 < ‖z - z₀‖ → ‖z - z₀‖ < r →
@@ -1241,13 +1270,16 @@ theorem regularSingular_log_wronskian_ne_zero {z₀ α₁ α₂ c : ℂ} {N : �
   · simpa using mul_ne_zero (hc rfl) ha₀
   · simpa [hN0] using hb₀ hN0
 
-/-- **The Wronskian of two Frobenius solutions** (DLMF 2.7.4). In the setting of
-`TauCeti.regularSingular_solution`, let `α₁` and `α₂` be the two roots of the indicial polynomial,
-`Q(α) = α (α - 1) + f₀ α + g₀ = (α - α₁)(α - α₂)`, and let
-`w₁(z) = (z - z₀)^{α₁} ∑ aₛ (z - z₀)ˢ` and `w₂(z) = (z - z₀)^{α₂} ∑ bₛ (z - z₀)ˢ` be Frobenius
-solutions at `α₁` and at `α₂`. Then on the slit punctured disc
+/-- *The Wronskian of two Frobenius solutions* (DLMF 2.7.4). In the setting of
+{name}`TauCeti.regularSingular_solution`, let {lean}`α₁` and {lean}`α₂` be the two roots of the
+indicial polynomial,
+$`Q(\alpha) = \alpha (\alpha - 1) + f_0 \alpha + g_0 = (\alpha - \alpha_1)(\alpha - \alpha_2)`, and
+let $`w_1(z) = (z - z_0)^{\alpha_1} \sum a_s (z - z_0)^s` and
+$`w_2(z) = (z - z_0)^{\alpha_2} \sum b_s (z - z_0)^s` be Frobenius solutions at {lean}`α₁` and at
+{lean}`α₂`. Then on the slit punctured disc
 
-`w₁ w₂' - w₁' w₂ = (α₂ - α₁) a₀ b₀ (z - z₀)^{-f₀} exp(-∑_{s ≥ 1} fₛ (z - z₀)ˢ / s)`. -/
+$`w_1 w_2' - w_1' w_2 = (\alpha_2 - \alpha_1) a_0 b_0 (z - z_0)^{-f_0} \exp(-\sum_{s \ge 1} f_s (z - z_0)^s / s)`.
+-/
 theorem regularSingular_wronskian {z₀ α₁ α₂ : ℂ} {r : ℝ} {f g w₁ w₂ : ℂ → ℂ}
     {fs gs a b : ℕ → ℂ}
     (hf : ∀ z, 0 < ‖z - z₀‖ → ‖z - z₀‖ < r →
@@ -1272,9 +1304,10 @@ theorem regularSingular_wronskian {z₀ α₁ α₂ : ℂ} {r : ℝ} {f g w₁ w
     (.inl rfl) hsa hsb hw₁ (by simpa using hw₂) hz hzr]
   ring
 
-/-- **The Wronskian of two Frobenius solutions vanishes nowhere.** In the setting of
-`TauCeti.regularSingular_wronskian`, if the roots `α₁ ≠ α₂` are distinct and `a₀ ≠ 0 ≠ b₀`, the
-Wronskian `w₁ w₂' - w₁' w₂` is nonzero at every point of the slit punctured disc. -/
+/-- *The Wronskian of two Frobenius solutions vanishes nowhere.* In the setting of
+{name}`TauCeti.regularSingular_wronskian`, if the roots $`\alpha_1 \ne \alpha_2` are distinct and
+$`a_0 \ne 0 \ne b_0`, the Wronskian $`w_1 w_2' - w_1' w_2` is nonzero at every point of the slit
+punctured disc. -/
 theorem regularSingular_wronskian_ne_zero {z₀ α₁ α₂ : ℂ} {r : ℝ} {f g w₁ w₂ : ℂ → ℂ}
     {fs gs a b : ℕ → ℂ}
     (hf : ∀ z, 0 < ‖z - z₀‖ → ‖z - z₀‖ < r →

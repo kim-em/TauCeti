@@ -10,17 +10,20 @@ public import Mathlib.RingTheory.Ideal.Operations
 
 import TauCeti.Analysis.Normed.Field.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational subspaces of the Berkovich spectrum
 
-`TauCeti.Spectrum.rationalSubset s g` is the locus where `g` does not vanish and dominates
-every element of `s`. A set is rational if it has such a presentation with finitely many
-numerators generating the unit ideal together with the denominator. The unit ideal
+{forward}`TauCeti.Spectrum.rationalSubset` applied to $`s` and $`g` is the locus where $`g` does not
+vanish and dominates every element of $`s`. A set is rational if it has such a presentation with
+finitely many numerators generating the unit ideal together with the denominator. The unit ideal
 condition rules out simultaneous vanishing, making this locus closed.
 
-Rational subspaces are stable under finite intersections and inverse images along
-bounded ring maps. The intersection formula uses the same augmented numerator sets as
-`TauCeti.ValuationSpectrum.rationalSubset_inter` for adic spectra.
+Rational subspaces are stable under finite intersections and inverse images along bounded ring maps.
+The intersection formula uses the same augmented numerator sets as
+{name (scope := "TauCeti.AlgebraicGeometry.AdicSpace.Spa.RationalSubset.Basic")}`TauCeti.ValuationSpectrum.rationalSubset_inter`
+for adic spectra.
 
 Over a nontrivially normed field, rational subspaces form a basis of closed neighborhoods.
 The separating inequalities use powers, so the value group of the field can be discrete.
@@ -30,7 +33,7 @@ dense image. In particular completion preserves and reflects rationality.
 ## References
 
 * J. Anschütz, G. Bosco, A.-C. Le Bras, J. E. Rodríguez Camargo and P. Scholze,
-  *Analytic de Rham stacks of Fargues–Fontaine curves*, arXiv:2510.15196v2,
+  _Analytic de Rham stacks of Fargues–Fontaine curves_, arXiv:2510.15196v2,
   Definition 3.1.5 and Lemma 3.1.8.
 -/
 
@@ -45,8 +48,8 @@ section Ring
 
 variable {A B : Type*} [SeminormedRing A] [SeminormedRing B]
 
-/-- The locus where the ratios with numerators in `s` and denominator `g` are defined and
-have absolute value at most one. -/
+/-- The locus where the ratios with numerators in {lean}`s` and denominator {lean}`g` are defined
+and have absolute value at most one. -/
 def rationalSubset (s : Set A) (g : A) : Set (Spectrum A) :=
   {x | (∀ a ∈ s, x a ≤ x g) ∧ x g ≠ 0}
 
@@ -138,8 +141,8 @@ theorem mem_rationalSubset_iff_of_span_eq_top (h : Ideal.span (insert g s) = ⊤
   rw [h] at hle
   exact x.toMulRingSeminorm.isPrime_ker.ne_top (top_unique hle)
 
-/-- If `g` and the elements of `s` generate the unit ideal, `rationalSubset s g` is closed
-even when `s` is infinite. -/
+/-- If {lean}`g` and the elements of {lean}`s` generate the unit ideal, {lean}`rationalSubset s g`
+is closed even when {lean}`s` is infinite. -/
 theorem isClosed_rationalSubset (h : Ideal.span (insert g s) = ⊤) :
     IsClosed (rationalSubset s g) := by
   have heq : rationalSubset s g = ⋂ a ∈ s, {x : Spectrum A | x a ≤ x g} := by
@@ -186,7 +189,7 @@ variable (k : Type*) [NontriviallyNormedField k] [Algebra k A] [IsBoundedSMul k 
 
 include k in
 /-- Distinct points can be separated by a rational neighborhood even when the value
-group of `k` is discrete. -/
+group of {lean}`k` is discrete. -/
 theorem exists_isRationalSubset_mem_nhds_notMem {x y : Spectrum A} (hne : x ≠ y) :
     ∃ U : Set (Spectrum A), IsRationalSubset U ∧ U ∈ 𝓝 x ∧ y ∉ U := by
   obtain ⟨a, ha⟩ := not_forall.mp (mt ext hne)
@@ -221,8 +224,8 @@ theorem sInter_isRationalSubset_eq_singleton (x : Spectrum A) :
     exact mem_sInter.mpr fun _ h ↦ h.2
 
 include k in
-/-- The rational subspaces that are neighborhoods of `x` form a basis at `x`.
-A rational subspace can also contain `x` on its boundary. -/
+/-- The rational subspaces that are neighborhoods of {lean}`x` form a basis at {lean}`x`.
+A rational subspace can also contain {lean}`x` on its boundary. -/
 theorem nhds_basis_isRationalSubset (x : Spectrum A) :
     (𝓝 x).HasBasis (fun U : Set (Spectrum A) ↦ IsRationalSubset U ∧ U ∈ 𝓝 x) id := by
   refine ⟨fun W ↦ ⟨fun hW ↦ ?_, fun ⟨_, h, hsub⟩ ↦ mem_of_superset h.2 hsub⟩⟩
@@ -272,7 +275,7 @@ theorem exists_pos_le_apply_of_span_eq_top (h : Ideal.span (insert g s) = ⊤) :
     fun _ hy ↦ hmin hy⟩
 
 /-- At a nonarchimedean point, perturbing each numerator and the denominator by less
-than `ε` preserves the conjunction of the ratio conditions and the lower bound `ε` on
+than {lean}`ε` preserves the conjunction of the ratio conditions and the lower bound {lean}`ε` on
 the value of the denominator. -/
 private theorem mem_rationalSubset_image_and_le_iff_of_dist_lt {R : Type*} [SeminormedRing R]
     {x : Spectrum R} (hx : IsNonarchimedean x) {s : Set R} {g : R} {p : R → R} {ε : ℝ}

@@ -7,30 +7,36 @@ module
 
 public import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 public import Mathlib.RingTheory.Localization.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a multiplicative seminorm to a localization
 
-Let `p` be a multiplicative seminorm on a commutative ring `R` and `M` a submonoid of `R` on which
-`p` does not vanish. Then `p` extends uniquely to a multiplicative seminorm
-`MulRingSeminorm.localization p S hp` on the localization `S` of `R` at `M`, with value
-`p a / p m` at `a / m`. Conversely, every multiplicative seminorm on `S` is nonzero on the image
-of `M`, which consists of units.
+Let $`p` be a multiplicative seminorm on a commutative ring $`R` and $`M` a submonoid of $`R` on
+which $`p` does not vanish. Then $`p` extends uniquely to a multiplicative seminorm
+{forward}`MulRingSeminorm.localization` of $`p`, $`S` and $`hp` on the localization $`S` of $`R` at
+$`M`, with value $`p(a) / p(m)` at $`a / m`. Conversely, every multiplicative seminorm on $`S` is
+nonzero on the image of $`M`, which consists of units.
 
-Thus the multiplicative seminorms on `S` are exactly those on `R` that do not vanish on `M`. For
-the localization `A_f` of the coordinate ring of an affine scheme at one element `f`, this is how
-the analytification of the principal open subset `D(f)` sits inside that of `Spec A`.
+Thus the multiplicative seminorms on $`S` are exactly those on $`R` that do not vanish on $`M`. For
+the localization $`A_f` of the coordinate ring of an affine scheme at one element $`f`, this is how
+the analytification of the principal open subset $`D(f)` sits inside that of
+$`\operatorname{Spec} A`.
 
-The multiplicative extension uses Mathlib's `Submonoid.LocalizationMap.lift₀`, as does the
-extension of an absolute value to a fraction field, `TauCeti.fractionRingAbsoluteValue`.
+The multiplicative extension uses Mathlib's {name}`Submonoid.LocalizationMap.lift₀`, as does the
+extension of an absolute value to a fraction field,
+{name (scope := "TauCeti.Algebra.Order.AbsoluteValue.FractionRing")}`TauCeti.fractionRingAbsoluteValue`.
 
 ## Main definitions and results
 
-* `MulRingSeminorm.localization`: the extension of `p` to the localization.
-* `MulRingSeminorm.localization_algebraMap`, `MulRingSeminorm.localization_mk'`: its values.
-* `MulRingSeminorm.eq_localization`: uniqueness of the extension.
-* `MulRingSeminorm.apply_algebraMap_ne_zero_of_isLocalization`: a multiplicative seminorm on the
-  localization does not vanish on the image of `M`.
+* {forward}`MulRingSeminorm.localization`: the extension of $`p` to the localization.
+* {forward}`MulRingSeminorm.localization_algebraMap`, {forward}`MulRingSeminorm.localization_mk'`:
+  its values.
+* {forward}`MulRingSeminorm.eq_localization`: uniqueness of the extension.
+* {forward}`MulRingSeminorm.apply_algebraMap_ne_zero_of_isLocalization`: a multiplicative seminorm
+  on the localization does not vanish on the image of $`M`.
 -/
 
 public section
@@ -40,7 +46,7 @@ namespace MulRingSeminorm
 variable {R : Type*} [CommRing R] (p : MulRingSeminorm R) {M : Submonoid R}
   (S : Type*) [CommRing S] [Algebra R S] [IsLocalization M S]
 
-/-- The multiplicative extension underlying `MulRingSeminorm.localization`. -/
+/-- The multiplicative extension underlying {forward}`MulRingSeminorm.localization`. -/
 private noncomputable def localizationHom (hp : ∀ m ∈ M, p m ≠ 0) : S →*₀ ℝ :=
   (IsLocalization.toLocalizationMap M S).lift₀ p.toMonoidWithZeroHom
     fun m ↦ isUnit_iff_ne_zero.mpr (hp m m.property)
@@ -54,10 +60,10 @@ private theorem localizationHom_mul_denominator (hp : ∀ m ∈ M, p m ≠ 0) {x
     localizationHom p S hp x * p d = p a := by
   rw [← localizationHom_algebraMap p S hp d, ← map_mul, h, localizationHom_algebraMap]
 
-/-- The extension of a multiplicative seminorm `p` on `R` that does not vanish on the submonoid
-`M` to the localization `S` of `R` at `M`: the value at `a / m` is `p a / p m`
-(`MulRingSeminorm.localization_mk'`). It is the only multiplicative seminorm on `S` restricting
-to `p` (`MulRingSeminorm.eq_localization`). -/
+/-- The extension of a multiplicative seminorm {lean}`p` on {lean}`R` that does not vanish on the
+submonoid {lean}`M` to the localization {lean}`S` of {lean}`R` at {lean}`M`: the value at $`a / m`
+is $`p(a) / p(m)` ({forward}`MulRingSeminorm.localization_mk'`). It is the only multiplicative
+seminorm on {lean}`S` restricting to {lean}`p` ({forward}`MulRingSeminorm.eq_localization`). -/
 noncomputable def localization (hp : ∀ m ∈ M, p m ≠ 0) : MulRingSeminorm S where
   toFun := localizationHom p S hp
   map_zero' := map_zero _
@@ -80,21 +86,21 @@ noncomputable def localization (hp : ∀ m ∈ M, p m ≠ 0) : MulRingSeminorm S
   map_one' := map_one _
   map_mul' := map_mul _
 
-/-- The extension of `p` to the localization restricts to `p`. -/
+/-- The extension of {lean}`p` to the localization restricts to {lean}`p`. -/
 @[simp]
 theorem localization_algebraMap (hp : ∀ m ∈ M, p m ≠ 0) (a : R) :
     p.localization S hp (algebraMap R S a) = p a :=
   localizationHom_algebraMap p S hp a
 
-/-- The extension of `p` to the localization takes the value `p a / p m` at `a / m`. -/
+/-- The extension of {lean}`p` to the localization takes the value {lean}`p a / p m` at $`a / m`. -/
 @[simp]
 theorem localization_mk' (hp : ∀ m ∈ M, p m ≠ 0) (a : R) (m : M) :
     p.localization S hp (IsLocalization.mk' S a m) = p a / p m := by
   rw [eq_div_iff (hp m m.property), ← localization_algebraMap p S hp m, ← map_mul,
     IsLocalization.mk'_spec, localization_algebraMap]
 
-/-- A multiplicative seminorm on the localization is determined by its restriction to `R`: it is
-the extension `MulRingSeminorm.localization` of that restriction. -/
+/-- A multiplicative seminorm on the localization is determined by its restriction to {lean}`R`: it
+is the extension {name}`MulRingSeminorm.localization` of that restriction. -/
 theorem eq_localization (hp : ∀ m ∈ M, p m ≠ 0) {q : MulRingSeminorm S}
     (hq : ∀ a, q (algebraMap R S a) = p a) : q = p.localization S hp := by
   ext x
@@ -103,8 +109,8 @@ theorem eq_localization (hp : ∀ m ∈ M, p m ≠ 0) {q : MulRingSeminorm S}
     IsLocalization.mk'_spec]
 
 variable {S} in
-/-- A multiplicative seminorm on the localization of `R` at `M` does not vanish on the image of
-`M`, since that image consists of units. -/
+/-- A multiplicative seminorm on the localization of {lean}`R` at {lean}`M` does not vanish on the
+image of {lean}`M`, since that image consists of units. -/
 theorem apply_algebraMap_ne_zero_of_isLocalization (q : MulRingSeminorm S) {m : R} (hm : m ∈ M) :
     q (algebraMap R S m) ≠ 0 :=
   ((IsLocalization.map_units S ⟨m, hm⟩).map q.toMonoidWithZeroHom).ne_zero

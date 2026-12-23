@@ -10,52 +10,57 @@ public import TauCeti.Analysis.ODE.TrajectoryOperator
 public import TauCeti.Analysis.Sobolev.GraphStep.Density
 public import TauCeti.Analysis.Sobolev.GraphStep.LocalCompactness
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Estimates for the trajectory operator on Sobolev paths
 
 The trajectory operator
 
-`D_A u = u' + A u : W^{1,2}(ℝ, E) → L²(ℝ, E)`
+$`D_A u = u' + A u : W^{1,2}(\mathbb{R}, E) \to L^2(\mathbb{R}, E)`
 
-(`TauCeti.WeakDerivStep.trajectoryOperator`, for an `L∞` class of `A`), on a real Hilbert space `E`
-of any dimension, is controlled on Sobolev paths by any estimate it satisfies on compactly
-supported `C¹` paths. An estimate
+({name}`TauCeti.WeakDerivStep.trajectoryOperator`, for an $`L^\infty` class of $`A`), on a real
+Hilbert space $`E` of any dimension, is controlled on Sobolev paths by any estimate it satisfies on
+compactly supported $`C^1` paths. An estimate
 
-`a ∫ ‖u'‖² + b ∫ ‖u‖² ≤ c ∫ ‖u' + A u‖² + d ∫_{[-R, R]} ‖u‖²`
+$`a \int \|u'\|^2 + b \int \|u\|^2 \le c \int \|u' + A u\|^2 + d \int_{[-R, R]} \|u\|^2`
 
-on such paths extends to `W^{1,2}(ℝ, E)`, with the last term replaced by the squared norm of the
-restriction to a slightly larger interval, because those paths are dense
-(`TauCeti.WeakDerivStep.dense_setOf_exists_contDiff_hasCompactSupport`) and both sides are
-continuous. When `E` is finite-dimensional, restriction from `W^{1,2}(ℝ, E)` to `L²(-R, R)` is
-compact (Rellich), so an estimate with `a, b > 0` is an estimate with a compact error term, the
-input of Peetre's lemma. This is how the Fredholm property of `D_A` is proved in
-`TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov`.
+on such paths extends to $`W^{1,2}(\mathbb{R}, E)`, with the last term replaced by the squared norm
+of the restriction to a slightly larger interval, because those paths are dense
+({name}`TauCeti.WeakDerivStep.dense_setOf_exists_contDiff_hasCompactSupport`) and both sides are
+continuous. When $`E` is finite-dimensional, restriction from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(-R, R)` is compact (Rellich), so an estimate with $`a, b > 0` is an estimate with a compact
+error term, the input of Peetre's lemma. This is how the Fredholm property of $`D_A` is proved in
+{module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov`.
 
-When `A` is a `C¹` family of symmetric operators with a spectral gap and a small derivative on the
-whole line, rather than only near its limits, the coercive estimate for test paths
-`TauCeti.integral_norm_deriv_sq_add_mul_integral_norm_sq_le` has no error term, so `D_A` is
+When $`A` is a $`C^1` family of symmetric operators with a spectral gap and a small derivative on
+the whole line, rather than only near its limits, the coercive estimate for test paths
+{name}`TauCeti.integral_norm_deriv_sq_add_mul_integral_norm_sq_le` has no error term, so $`D_A` is
 injective. This applies in particular to a constant invertible symmetric coefficient, also on an
 infinite-dimensional Hilbert space.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.mul_norm_weakFDeriv_sq_add_mul_norm_prev_sq_le_of_forall_contDiff`: an
-  estimate on compactly supported `C¹` paths extends to `W^{1,2}(ℝ, E)`.
-* `TauCeti.WeakDerivStep.norm_weakFDeriv_sq_add_mul_norm_prev_sq_le_norm_trajectoryOperator_sq`:
-  for a family with a uniform spectral gap `α` and `⟪v, A' v⟫ ≤ β ‖v‖²`, the estimate
-  `‖u'‖² + (α² - β) ‖u‖² ≤ ‖D_A u‖²` without compact error, and
-  `TauCeti.WeakDerivStep.min_one_mul_norm_sq_le_norm_trajectoryOperator_sq`: the same estimate as
-  the lower bound `min 1 (α² - β) ‖u‖² ≤ ‖D_A u‖²` in the norm of `W^{1,2}(ℝ, E)`, with the linear
-  form `TauCeti.WeakDerivStep.min_one_mul_norm_le_norm_trajectoryOperator`.
-* `TauCeti.WeakDerivStep.ker_trajectoryOperator_eq_bot`: for such a family with `β < α²`, `D_A` is
-  injective.
+* {forward}`TauCeti.WeakDerivStep.mul_norm_weakFDeriv_sq_add_mul_norm_prev_sq_le_of_forall_contDiff`:
+  an estimate on compactly supported $`C^1` paths extends to $`W^{1,2}(\mathbb{R}, E)`.
+* {forward}`TauCeti.WeakDerivStep.norm_weakFDeriv_sq_add_mul_norm_prev_sq_le_norm_trajectoryOperator_sq`:
+  for a family with a uniform spectral gap $`\alpha` and
+  $`\langle v, A' v \rangle \le \beta \|v\|^2`, the estimate
+  $`\|u'\|^2 + (\alpha^2 - \beta) \|u\|^2 \le \|D_A u\|^2` without compact error, and
+  {forward}`TauCeti.WeakDerivStep.min_one_mul_norm_sq_le_norm_trajectoryOperator_sq`: the same
+  estimate as the lower bound $`\min(1, \alpha^2 - \beta) \|u\|^2 \le \|D_A u\|^2` in the norm of
+  $`W^{1,2}(\mathbb{R}, E)`, with the linear form
+  {forward}`TauCeti.WeakDerivStep.min_one_mul_norm_le_norm_trajectoryOperator`.
+* {forward}`TauCeti.WeakDerivStep.ker_trajectoryOperator_eq_bot`: for such a family with
+  $`\beta < \alpha^2`, $`D_A` is injective.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.1 (estimates with a compact error and the Fredholm criterion).
-* M. Schwarz, *Morse Homology*, Chapter 2 (the Fredholm property of linearized trajectory
+* M. Schwarz, _Morse Homology_, Chapter 2 (the Fredholm property of linearized trajectory
   operators).
 -/
 
@@ -78,7 +83,7 @@ section Smooth
 variable {u : WeakDerivStep volume ⊤ 2
   (ContinuousLinearMap.id ℝ (Lp E 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))} {φ : ℝ → E}
 
-/-- Restriction to `(-R', R')` controls the `L²` norm of a representative on `[-R, R]`. -/
+/-- Restriction to $`(-R', R')` controls the $`L^2` norm of a representative on $`[-R, R]`. -/
 private theorem integral_Icc_le_norm_restrictBaseL_sq (hφ : Continuous φ)
     (hφc : HasCompactSupport φ)
     (hu : ⇑(prev _ u) =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] φ) {R R' : ℝ} (hR : R < R') :
@@ -99,10 +104,12 @@ private theorem integral_Icc_le_norm_restrictBaseL_sq (hφ : Continuous φ)
 
 end Smooth
 
-/-- **Extending a test-path estimate to Sobolev paths.** If every compactly supported `C¹` path `φ`
-satisfies `a ∫ ‖φ'‖² + b ∫ ‖φ‖² ≤ c ∫ ‖φ' + A φ‖² + d ∫_{[-R, R]} ‖φ‖²` with `d ≥ 0`, then
-`a ‖u'‖² + b ‖u‖² ≤ c ‖D_A u‖² + d ‖u‖²_{L²(-R', R')}` for every `u ∈ W^{1,2}(ℝ, E)` and every
-`R' > R`. The coefficient of the operator is any `L∞` class `AL` of `A`. -/
+/-- *Extending a test-path estimate to Sobolev paths.* If every compactly supported $`C^1` path
+$`\varphi` satisfies
+$`a \int \|\varphi'\|^2 + b \int \|\varphi\|^2 \le c \int \|\varphi' + A \varphi\|^2 + d \int_{[-R, R]} \|\varphi\|^2`
+with $`d \ge 0`, then $`a \|u'\|^2 + b \|u\|^2 \le c \|D_A u\|^2 + d \|u\|^2_{L^2(-R', R')}` for
+every $`u \in W^{1,2}(\mathbb{R}, E)` and every $`R' > R`. The coefficient of the operator is any
+$`L^\infty` class {lean}`AL` of {lean}`A`. -/
 theorem mul_norm_weakFDeriv_sq_add_mul_norm_prev_sq_le_of_forall_contDiff
     (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) {a b c d R R' : ℝ} (hd : 0 ≤ d)
@@ -142,10 +149,11 @@ theorem mul_norm_weakFDeriv_sq_add_mul_norm_prev_sq_le_of_forall_contDiff
   linarith
 
 open scoped InnerProductSpace in
-/-- **The coercive trajectory estimate on Sobolev paths.** If a `C¹` family of symmetric operators
-satisfies `α ‖v‖ ≤ ‖A s v‖` and `⟪v, A' s v⟫ ≤ β ‖v‖²` everywhere, then
-`‖u'‖² + (α² - β) ‖u‖² ≤ ‖D_A u‖²` for every `u ∈ W^{1,2}(ℝ, E)`, with no compact error term. The
-coefficient of the operator is any `L∞` class `AL` of `A`. -/
+/-- *The coercive trajectory estimate on Sobolev paths.* If a $`C^1` family of symmetric operators
+satisfies $`\alpha \|v\| \le \|A s v\|` and $`\langle v, A' s v \rangle \le \beta \|v\|^2`
+everywhere, then $`\|u'\|^2 + (\alpha^2 - \beta) \|u\|^2 \le \|D_A u\|^2` for every
+$`u \in W^{1,2}(\mathbb{R}, E)`, with no compact error term. The coefficient of the operator is any
+$`L^\infty` class {lean}`AL` of {lean}`A`. -/
 theorem norm_weakFDeriv_sq_add_mul_norm_prev_sq_le_norm_trajectoryOperator_sq
     (hA : ContDiff ℝ 1 A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric) {α β : ℝ} (hα : 0 ≤ α)
     (hgap : ∀ s v, α * ‖v‖ ≤ ‖A s v‖) (hsmall : ∀ s v, ⟪v, deriv A s v⟫_ℝ ≤ β * ‖v‖ ^ 2)
@@ -160,10 +168,11 @@ theorem norm_weakFDeriv_sq_add_mul_norm_prev_sq_le_norm_trajectoryOperator_sq
         hα (fun s _ ↦ hgap s _) (fun s _ ↦ hsmall s _)) u
 
 open scoped InnerProductSpace in
-/-- **The coercive trajectory estimate in the full Sobolev norm.** If a `C¹` family of symmetric
-operators satisfies `α ‖v‖ ≤ ‖A s v‖` and `⟪v, A' s v⟫ ≤ β ‖v‖²` everywhere, then
-`min 1 (α² - β) ‖u‖² ≤ ‖D_A u‖²` for every `u ∈ W^{1,2}(ℝ, E)`, where
-`‖u‖² = ‖u‖²_{L²} + ‖u'‖²_{L²}`. The coefficient of the operator is any `L∞` class `AL` of `A`. -/
+/-- *The coercive trajectory estimate in the full Sobolev norm.* If a $`C^1` family of symmetric
+operators satisfies $`\alpha \|v\| \le \|A s v\|` and $`\langle v, A' s v \rangle \le \beta \|v\|^2`
+everywhere, then $`\min(1, \alpha^2 - \beta) \|u\|^2 \le \|D_A u\|^2` for every
+$`u \in W^{1,2}(\mathbb{R}, E)`, where $`\|u\|^2 = \|u\|^2_{L^2} + \|u'\|^2_{L^2}`. The coefficient
+of the operator is any $`L^\infty` class {lean}`AL` of {lean}`A`. -/
 theorem min_one_mul_norm_sq_le_norm_trajectoryOperator_sq
     (hA : ContDiff ℝ 1 A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric) {α β : ℝ} (hα : 0 ≤ α)
     (hgap : ∀ s v, α * ‖v‖ ≤ ‖A s v‖) (hsmall : ∀ s v, ⟪v, deriv A s v⟫_ℝ ≤ β * ‖v‖ ^ 2)
@@ -180,10 +189,12 @@ theorem min_one_mul_norm_sq_le_norm_trajectoryOperator_sq
   linarith
 
 open scoped InnerProductSpace in
-/-- **The coercive trajectory estimate as a linear bound.** If a `C¹` family of symmetric
-operators satisfies `α ‖v‖ ≤ ‖A s v‖` and `⟪v, A' s v⟫ ≤ β ‖v‖²` everywhere, then
-`min 1 (α² - β) ‖u‖ ≤ ‖D_A u‖` for every `u ∈ W^{1,2}(ℝ, E)`. For `β < α²` this bounds the inverse
-of `D_A` by `(min 1 (α² - β))⁻¹`. The coefficient of the operator is any `L∞` class `AL` of `A`. -/
+/-- *The coercive trajectory estimate as a linear bound.* If a $`C^1` family of symmetric operators
+satisfies $`\alpha \|v\| \le \|A s v\|` and $`\langle v, A' s v \rangle \le \beta \|v\|^2`
+everywhere, then $`\min 1 (\alpha^2 - \beta) \|u\| \le \|D_A u\|` for every
+$`u \in W^{1,2}(\mathbb{R}, E)`. For $`\beta < \alpha^2` this bounds the inverse of $`D_A` by
+$`(\min 1 (\alpha^2 - \beta))^{-1}`. The coefficient of the operator is any $`L^\infty` class
+{lean}`AL` of {lean}`A`. -/
 theorem min_one_mul_norm_le_norm_trajectoryOperator
     (hA : ContDiff ℝ 1 A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric) {α β : ℝ} (hα : 0 ≤ α)
     (hgap : ∀ s v, α * ‖v‖ ≤ ‖A s v‖) (hsmall : ∀ s v, ⟪v, deriv A s v⟫_ℝ ≤ β * ‖v‖ ^ 2)
@@ -201,9 +212,10 @@ theorem min_one_mul_norm_le_norm_trajectoryOperator
   nlinarith [sq_nonneg ‖u‖]
 
 open scoped InnerProductSpace in
-/-- **The trajectory operator of a coercive family is injective.** If a `C¹` family of symmetric
-operators satisfies `α ‖v‖ ≤ ‖A s v‖` and `⟪v, A' s v⟫ ≤ β ‖v‖²` everywhere with `β < α²`, then
-`u' + A u = 0` has no nonzero solution in `W^{1,2}(ℝ, E)`. -/
+/-- *The trajectory operator of a coercive family is injective.* If a $`C^1` family of symmetric
+operators satisfies $`\alpha \|v\| \le \|A s v\|` and $`\langle v, A' s v \rangle \le \beta \|v\|^2`
+everywhere with $`\beta < \alpha^2`, then $`u' + A u = 0` has no nonzero solution in
+$`W^{1,2}(\mathbb{R}, E)`. -/
 theorem ker_trajectoryOperator_eq_bot
     (hA : ContDiff ℝ 1 A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric) {α β : ℝ} (hα : 0 ≤ α)
     (hgap : ∀ s v, α * ‖v‖ ≤ ‖A s v‖) (hsmall : ∀ s v, ⟪v, deriv A s v⟫_ℝ ≤ β * ‖v‖ ^ 2)

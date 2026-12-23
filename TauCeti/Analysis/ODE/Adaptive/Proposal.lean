@@ -6,47 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Clipped step-size proposals
 
-After an accepted step of length `h` with normalised error indicator `w ≥ 0`, an
-I-controller for an indicator that behaves like a power `C * h ^ r` proposes the next step
-`h * G w`, where
+After an accepted step of length $`h` with normalised error indicator $`w \ge 0`, an
+I-controller for an indicator that behaves like a power $`C \cdot h^r` proposes the next step
+$`h \cdot G(w)`, where
 
-`G w = min gmax (max gmin (σ * w ^ (-1 / r)))`
+$`G(w) = \min(\mathit{gmax}, \max(\mathit{gmin}, \sigma \cdot w^{-1/r}))`
 
-for a safety factor `σ` and limits `gmin ≤ gmax` on the change of the step, and `G 0 = gmax`
-(no division by zero). This file defines the factor `G` and the resulting proposal and proves
-the bounds that the termination theory of adaptive step selection uses.
+for a safety factor $`\sigma` and limits $`\mathit{gmin} \le \mathit{gmax}` on the change of the
+step, and $`G(0) = \mathit{gmax}` (no division by zero). This file defines the factor $`G` and the
+resulting proposal and proves the bounds that the termination theory of adaptive step selection
+uses.
 
 ## Main definitions
 
-* `TauCeti.proposalFactor σ gmin gmax r w`: the clipped factor `G w` above.
-* `TauCeti.indicatorProposal w σ gmin gmax r t u h`: the I-controller proposal
-  `h * G (w t u h)` after an accepted step of length `h` from the time `t` and the state `u`, for a
-  normalised indicator `w`.
+* {forward}`TauCeti.proposalFactor` (arguments $`\sigma`, $`\mathit{gmin}`, $`\mathit{gmax}`, $`r`,
+  $`w`): the clipped factor $`G(w)` above.
+* {forward}`TauCeti.indicatorProposal` (arguments $`w`, $`\sigma`, $`\mathit{gmin}`,
+  $`\mathit{gmax}`, $`r`, $`t`, $`u`, $`h`): the I-controller proposal
+  $`h \cdot G(w(t, u, h))` after an accepted step of length $`h` from the time $`t` and the state
+  $`u`, for a normalised indicator $`w`.
 
 ## Main results
 
-* `TauCeti.le_proposalFactor`, `TauCeti.proposalFactor_le`: `gmin ≤ G w ≤ gmax`.
-* `TauCeti.one_le_proposalFactor`: for `σ > 0`, `gmax ≥ 1` and `0 ≤ w ≤ σ ^ r`, the factor is at
-  least one, so the proposal does not shrink the step.
-* `TauCeti.mul_mul_proposalFactor_pow`: if the normalised indicator is exactly the power law
-  `w = c * h ^ r` with `c > 0` and the factor is not clipped, then the proposed step `h' = h * G w`
-  has normalised indicator `c * h' ^ r = σ ^ r`. This is a calculation under the power law, not a
-  statement about the stability of the controller. For an error per unit time `η h / h` with
-  `η h = C * h ^ r`, it applies with exponent `r - 1`, which requires `r ≥ 2`.
-* `TauCeti.mul_le_indicatorProposal`, `TauCeti.indicatorProposal_le_mul`,
-  `TauCeti.le_indicatorProposal`: `gmin * h ≤ h * G w ≤ gmax * h` for `h ≥ 0`, and the proposal
-  is at least `h` when `0 ≤ w ≤ σ ^ r`.
+* {forward}`TauCeti.le_proposalFactor`, {forward}`TauCeti.proposalFactor_le`:
+  $`\mathit{gmin} \le G(w) \le \mathit{gmax}`.
+* {forward}`TauCeti.one_le_proposalFactor`: for $`\sigma > 0`, $`\mathit{gmax} \ge 1` and
+  $`0 \le w \le \sigma^r`, the factor is at least one, so the proposal does not shrink the step.
+* {forward}`TauCeti.mul_mul_proposalFactor_pow`: if the normalised indicator is exactly the power
+  law $`w = c \cdot h^r` with $`c > 0` and the factor is not clipped, then the proposed step
+  $`h' = h \cdot G(w)` has normalised indicator $`c \cdot h'^r = \sigma^r`. This is a calculation
+  under the power law, not a statement about the stability of the controller. For an error per unit
+  time $`\eta h / h` with $`\eta(h) = C \cdot h^r`, it applies with exponent $`r - 1`, which
+  requires $`r \ge 2`.
+* {forward}`TauCeti.mul_le_indicatorProposal`, {forward}`TauCeti.indicatorProposal_le_mul`,
+  {forward}`TauCeti.le_indicatorProposal`:
+  $`\mathit{gmin} \cdot h \le h \cdot G(w) \le \mathit{gmax} \cdot h` for $`h \ge 0`, and the
+  proposal is at least $`h` when $`0 \le w \le \sigma^r`.
 
 ## References
 
-* E. Süli, *B6.1 Numerical Solution of Differential Equations I: Initial-value problems*,
-  lecture notes, University of Oxford, 25 February 2022, Section 5, equations (94)–(96):
-  local step-size proposals from an error indicator. <https://people.maths.ox.ac.uk/suli/nsde.pdf>
-* E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I*,
+* E. Süli, _B6.1 Numerical Solution of Differential Equations I: Initial-value problems_, lecture
+  notes, University of Oxford, 25 February 2022, Section 5, equations (94)–(96): local step-size
+  proposals from an error indicator. {url}`https://people.maths.ox.ac.uk/suli/nsde.pdf`
+* E. Hairer, S. P. Nørsett and G. Wanner, _Solving Ordinary Differential Equations I_,
   2nd edition, Springer, 1993, Section II.4: safety factor and bounds on the step change.
 -/
 
@@ -56,9 +65,10 @@ namespace TauCeti
 
 variable {σ gmin gmax w c h : ℝ} {r : ℕ}
 
-/-- The clipped proposal factor `G w = min gmax (max gmin (σ * w ^ (-1 / r)))` of an I-controller
-with safety factor `σ`, limits `gmin`, `gmax` and indicator exponent `r`, at the normalised
-indicator `w`; for `w = 0` the factor is the maximal growth `gmax`. -/
+/-- The clipped proposal factor
+$`G(w) = \min(\mathit{gmax}, \max(\mathit{gmin}, \sigma \cdot w^{-1/r}))` of an I-controller with
+safety factor {lean}`σ`, limits {lean}`gmin`, {lean}`gmax` and indicator exponent {lean}`r`, at the
+normalised indicator {lean}`w`; for $`w = 0` the factor is the maximal growth {lean}`gmax`. -/
 noncomputable def proposalFactor (σ gmin gmax : ℝ) (r : ℕ) (w : ℝ) : ℝ :=
   if w = 0 then gmax else min gmax (max gmin (σ * w ^ (-(r : ℝ)⁻¹)))
 
@@ -72,29 +82,29 @@ theorem proposalFactor_of_ne_zero (σ gmin gmax : ℝ) (r : ℕ) (hw : w ≠ 0) 
     proposalFactor σ gmin gmax r w = min gmax (max gmin (σ * w ^ (-(r : ℝ)⁻¹))) := by
   simp [proposalFactor, hw]
 
-/-- If the unclipped factor `σ * w ^ (-1 / r)` at a nonzero indicator lies between the limits,
-the proposal factor is the unclipped factor. -/
+/-- If the unclipped factor $`\sigma \cdot w^{-1 / r}` at a nonzero indicator lies between the
+limits, the proposal factor is the unclipped factor. -/
 theorem proposalFactor_of_mem_Icc (hw : w ≠ 0)
     (hG : σ * w ^ (-(r : ℝ)⁻¹) ∈ Set.Icc gmin gmax) :
     proposalFactor σ gmin gmax r w = σ * w ^ (-(r : ℝ)⁻¹) := by
   rw [proposalFactor_of_ne_zero σ gmin gmax r hw, max_eq_right hG.1, min_eq_right hG.2]
 
-/-- The proposal factor is at most `gmax`. -/
+/-- The proposal factor is at most {lean}`gmax`. -/
 theorem proposalFactor_le (σ gmin gmax : ℝ) (r : ℕ) (w : ℝ) :
     proposalFactor σ gmin gmax r w ≤ gmax := by
   unfold proposalFactor
   split_ifs
   exacts [le_rfl, min_le_left _ _]
 
-/-- The proposal factor is at least `gmin` when `gmin ≤ gmax`. -/
+/-- The proposal factor is at least {lean}`gmin` when {lean}`gmin ≤ gmax`. -/
 theorem le_proposalFactor (σ : ℝ) (r : ℕ) (w : ℝ) (hg : gmin ≤ gmax) :
     gmin ≤ proposalFactor σ gmin gmax r w := by
   unfold proposalFactor
   split_ifs
   exacts [hg, le_min hg (le_max_left _ _)]
 
-/-- For a positive safety factor `σ`, `gmax ≥ 1` and `r ≠ 0`, a normalised indicator with
-`0 ≤ w ≤ σ ^ r` gives a proposal factor of at least one. -/
+/-- For a positive safety factor {lean}`σ`, {lean}`gmax ≥ 1` and $`r \ne 0`, a normalised indicator
+with $`0 \le w \le \sigma^r` gives a proposal factor of at least one. -/
 theorem one_le_proposalFactor (gmin : ℝ) (hσ : 0 < σ) (hg : 1 ≤ gmax) (hr : r ≠ 0)
     (hw : 0 ≤ w) (hwσ : w ≤ σ ^ r) : 1 ≤ proposalFactor σ gmin gmax r w := by
   rcases hw.eq_or_lt with rfl | hw
@@ -108,15 +118,15 @@ theorem one_le_proposalFactor (gmin : ℝ) (hσ : 0 < σ) (hg : 1 ≤ gmax) (hr 
   rw [Real.rpow_neg hw.le, ← div_eq_mul_inv, one_le_div (by positivity)]
   exact hroot
 
-/-- The proposal factor is positive when `0 < gmin ≤ gmax`. -/
+/-- The proposal factor is positive when {lean}`0 < gmin` and {lean}`gmin ≤ gmax`. -/
 theorem proposalFactor_pos (σ : ℝ) (r : ℕ) (w : ℝ) (hgmin : 0 < gmin) (hg : gmin ≤ gmax) :
     0 < proposalFactor σ gmin gmax r w :=
   hgmin.trans_le (le_proposalFactor σ r w hg)
 
 /-- The power-law calculation for the proposal: if the normalised indicator of a step of length
-`h > 0` is `w = c * h ^ r` with `c > 0` and `r ≠ 0`, and the factor `G w` is not clipped, then
-the proposed step `h * G w` has normalised indicator `c * (h * G w) ^ r = σ ^ r` under the same
-power law. -/
+$`h > 0` is $`w = c \cdot h^r` with $`c > 0` and $`r \ne 0`, and the factor $`G(w)` is not clipped,
+then the proposed step $`h \cdot G(w)` has normalised indicator
+$`c \cdot (h \cdot G(w))^r = \sigma^r` under the same power law. -/
 theorem mul_mul_proposalFactor_pow (hc : 0 < c) (hh : 0 < h) (hr : r ≠ 0)
     (hG : σ * (c * h ^ r) ^ (-(r : ℝ)⁻¹) ∈ Set.Icc gmin gmax) :
     c * (h * proposalFactor σ gmin gmax r (c * h ^ r)) ^ r = σ ^ r := by
@@ -127,9 +137,9 @@ theorem mul_mul_proposalFactor_pow (hc : 0 < c) (hh : 0 < h) (hr : r ≠ 0)
 
 variable {E : Type*}
 
-/-- The I-controller proposal `h * G (w t u h)` after an accepted step of length `h` from the time
-`t` and the state `u`, for the normalised indicator `w` and the clipped factor
-`G = proposalFactor σ gmin gmax r`. -/
+/-- The I-controller proposal $`h \cdot G(w(t, u, h))` after an accepted step of length {lean}`h`
+from the time {lean}`t` and the state {lean}`u`, for the normalised indicator {lean}`w` and the
+clipped factor $`G`, that is {lean}`proposalFactor σ gmin gmax r`. -/
 noncomputable def indicatorProposal (w : ℝ → E → ℝ → ℝ) (σ gmin gmax : ℝ) (r : ℕ) (t : ℝ) (u : E)
     (h : ℝ) : ℝ :=
   h * proposalFactor σ gmin gmax r (w t u h)
@@ -139,20 +149,21 @@ theorem indicatorProposal_def (w : ℝ → E → ℝ → ℝ) (σ gmin gmax : �
     indicatorProposal w σ gmin gmax r t u h = h * proposalFactor σ gmin gmax r (w t u h) :=
   (rfl)
 
-/-- For `h ≥ 0` and `gmin ≤ gmax`, the proposal is at least `gmin * h`. -/
+/-- For $`h \ge 0` and {lean}`gmin ≤ gmax`, the proposal is at least {lean}`gmin * h`. -/
 theorem mul_le_indicatorProposal (w : ℝ → E → ℝ → ℝ) (σ : ℝ) (r : ℕ) (t : ℝ) (u : E)
     (hh : 0 ≤ h) (hg : gmin ≤ gmax) : gmin * h ≤ indicatorProposal w σ gmin gmax r t u h := by
   rw [indicatorProposal_def, mul_comm gmin]
   exact mul_le_mul_of_nonneg_left (le_proposalFactor σ r _ hg) hh
 
-/-- For `h ≥ 0`, the proposal is at most `gmax * h`. -/
+/-- For $`h \ge 0`, the proposal is at most {lean}`gmax * h`. -/
 theorem indicatorProposal_le_mul (w : ℝ → E → ℝ → ℝ) (σ gmin gmax : ℝ) (r : ℕ) (t : ℝ) (u : E)
     (hh : 0 ≤ h) : indicatorProposal w σ gmin gmax r t u h ≤ gmax * h := by
   rw [indicatorProposal_def, mul_comm gmax]
   exact mul_le_mul_of_nonneg_left (proposalFactor_le σ gmin gmax r _) hh
 
-/-- For `h ≥ 0`, a positive safety factor `σ`, `gmax ≥ 1` and `r ≠ 0`, the proposal does not
-shrink the step when the normalised indicator satisfies `0 ≤ w t u h ≤ σ ^ r`. -/
+/-- For $`h \ge 0`, a positive safety factor {lean}`σ`, {lean}`gmax ≥ 1` and $`r \ne 0`, the
+proposal does not shrink the step when the normalised indicator satisfies
+$`0 \le w t u h \le \sigma^r`. -/
 theorem le_indicatorProposal {w : ℝ → E → ℝ → ℝ} (gmin : ℝ) {t : ℝ} {u : E} (hh : 0 ≤ h)
     (hσ : 0 < σ) (hg : 1 ≤ gmax) (hr : r ≠ 0) (hw : 0 ≤ w t u h) (hwσ : w t u h ≤ σ ^ r) :
     h ≤ indicatorProposal w σ gmin gmax r t u h := by

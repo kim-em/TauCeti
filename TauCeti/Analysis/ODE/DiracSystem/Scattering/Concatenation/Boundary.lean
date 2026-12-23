@@ -10,37 +10,43 @@ public import TauCeti.Analysis.ODE.DiracSystem.Scattering.NonlinearFourier.Basic
 import TauCeti.Analysis.Complex.Conformal.PseudoHyperbolic
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.LpSeminorm.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The concatenation law for the scattering data at the boundary
 
-For a potential `q` square-integrable on `[0, ∞)` and a time `s ≥ 0`, write `a₁ = a(s, ·)`,
-`b₁ = b(s, ·)`, `ρ₁ = ρ(s, ·) = b₁ / a₁` for the finite-time scattering data of `q`, and
-`a₂(x)`, `ρ₂(x) = (q_{>s})^*(x)` for the boundary values of the infinite-time transmission and of
-the non-linear Fourier transform of the tail potential `q_{>s} = q(s + ·)`. With the unimodular
-factor `u(x) = e^{2isx} conj a₁(x) / a₁(x)`, the concatenation law of the upper half-plane
-(`TauCeti.diracScatteringALimit_eq_mul_one_add`, `TauCeti.diracScatteringRhoLimit_eq_add_div`)
-passes to the nontangential boundary values: for almost every real `x`,
+For a potential $`q` square-integrable on $`[0, \infty)` and a time $`s \ge 0`, write
+$`a_1 = a(s, \cdot)`, $`b_1 = b(s, \cdot)`, $`\rho_1 = \rho(s, \cdot) = b_1 / a_1` for the
+finite-time scattering data of $`q`, and $`a_2(x)`, $`\rho_2(x) = (q_{>s})^*(x)` for the boundary
+values of the infinite-time transmission and of the non-linear Fourier transform of the tail
+potential $`q_{>s} = q(s + \cdot)`. With the unimodular factor
+$`u(x) = e^{2isx} \overline{a_1(x)} / a_1(x)`, the concatenation law of the upper half-plane
+({name}`TauCeti.diracScatteringALimit_eq_mul_one_add`,
+{name}`TauCeti.diracScatteringRhoLimit_eq_add_div`) passes to the nontangential boundary values: for
+almost every real $`x`,
 
-* `a(∞, x) = a₂(x) a₁(x) (1 + u ρ₂ conj ρ₁)`
-  (`TauCeti.ae_diracScatteringABoundary_eq_mul_one_add`);
-* `q^*(x) = (u ρ₂ + ρ₁) / (1 + u ρ₂ conj ρ₁)`
-  (`TauCeti.ae_diracNonlinearFourierBoundary_eq_add_div`);
+* $`a(\infty, x) = a_2(x) a_1(x) (1 + u \rho_2 \overline{\rho_1})`
+  ({forward}`TauCeti.ae_diracScatteringABoundary_eq_mul_one_add`);
+* $`q^*(x) = (u \rho_2 + \rho_1) / (1 + u \rho_2 \overline{\rho_1})`
+  ({forward}`TauCeti.ae_diracNonlinearFourierBoundary_eq_add_div`);
 * the boundary defect is the defect of the tail,
-  `|a(∞, x)|² (1 - |q^*(x)|²) = |a₂(x)|² (1 - |ρ₂(x)|²)`
-  (`TauCeti.ae_norm_diracScatteringABoundary_sq_mul_one_sub_eq`). Since
-  `b(∞, x) = q^*(x) a(∞, x)` at almost every `x`
-  (`TauCeti.ae_tendsto_nontangentialFilter_diracScatteringBLimit`), this is the identity
-  `|a(∞, x)|² - |b(∞, x)|² = |a₂(x)|² - |b₂(x)|²`.
+  $`|a(\infty, x)|^2 (1 - |q^*(x)|^2) = |a_2(x)|^2 (1 - |\rho_2(x)|^2)`
+  ({forward}`TauCeti.ae_norm_diracScatteringABoundary_sq_mul_one_sub_eq`). Since
+  $`b(\infty, x) = q^*(x) a(\infty, x)` at almost every $`x`
+  ({name}`TauCeti.ae_tendsto_nontangentialFilter_diracScatteringBLimit`), this is the identity
+  $`|a(\infty, x)|^2 - |b(\infty, x)|^2 = |a_2(x)|^2 - |b_2(x)|^2`.
 
 The last identity uses the pseudo-hyperbolic identity
-`TauCeti.one_sub_pseudoHyperbolicExpr_sq_of_den_ne_zero` at `z = u ρ₂`, `w = -ρ₁` and
-`|a₁(x)|² - |b₁(x)|² = 1` on the real axis, in the form `|a₁(x)|² (1 - |ρ₁(x)|²) = 1`
-(`TauCeti.norm_diracScatteringA_sq_mul_one_sub_norm_diracScatteringRho_sq`).
+{name}`TauCeti.one_sub_pseudoHyperbolicExpr_sq_of_den_ne_zero` at $`z = u \rho_2`, $`w = -\rho_1`
+and $`|a_1(x)|^2 - |b_1(x)|^2 = 1` on the real axis, in the form
+$`|a_1(x)|^2 (1 - |\rho_1(x)|^2) = 1`
+({name}`TauCeti.norm_diracScatteringA_sq_mul_one_sub_norm_diracScatteringRho_sq`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -53,8 +59,8 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {s : ℝ}
 
-/-- The unimodular factor `u(x) = e^{2isx} conj a(s, x) / a(s, x)` of the boundary concatenation
-law has norm one at every real `x`, since `a(s, x) ≠ 0` there. -/
+/-- The unimodular factor $`u(x) = e^{2isx} \overline{a(s, x)} / a(s, x)` of the boundary
+concatenation law has norm one at every real {lean}`x`, since $`a(s, x) \ne 0` there. -/
 theorem norm_exp_mul_conj_diracScatteringA_div_eq_one (hI : IntegrableOn q (Icc 0 s))
     (hs : 0 ≤ s) (x : ℝ) :
     ‖exp (2 * I * (s * x)) * conj (diracScatteringA q s x) / diracScatteringA q s x‖ = 1 := by
@@ -66,8 +72,8 @@ theorem norm_exp_mul_conj_diracScatteringA_div_eq_one (hI : IntegrableOn q (Icc 
 variable (hq : MemLp q 2 (volume.restrict (Ici 0))) (hs : 0 ≤ s)
 include hq hs
 
-/-- The finite-time data of `q` at time `s` and their reflections are continuous at a real
-point, as `z` tends to it nontangentially. -/
+/-- The finite-time data of {lean}`q` at time {lean}`s` and their reflections are continuous at a
+real point, as $`z` tends to it nontangentially. -/
 private theorem tendsto_finite_data (α x : ℝ) :
     Tendsto (diracScatteringA q s) (nontangentialFilter α x) (𝓝 (diracScatteringA q s x)) ∧
     Tendsto (diracScatteringB q s) (nontangentialFilter α x) (𝓝 (diracScatteringB q s x)) ∧
@@ -92,9 +98,9 @@ private theorem tendsto_finite_data (α x : ℝ) :
   refine ⟨(hA.tendsto _).mono_left hle, (hB.tendsto _).mono_left hle, hc _ hA, hc _ hB,
     ((Continuous.tendsto (by fun_prop) (x : ℂ)).mono_left hle)⟩
 
-/-- The denominator `1 + e^{2isz} ρ₂ b₁# / a₁` of the upper half-plane concatenation law tends,
-nontangentially at a real point `x` where `ρ₂` has the boundary value `ρ₂(x)`, to the boundary
-denominator `1 + u ρ₂(x) conj ρ₁`. -/
+/-- The denominator $`1 + e^{2isz} \rho_2 b_1^\# / a_1` of the upper half-plane concatenation law
+tends, nontangentially at a real point {lean}`x` where $`\rho_2` has the boundary value
+$`\rho_2(x)`, to the boundary denominator $`1 + u \rho_2(x) \overline{\rho_1}`. -/
 private theorem tendsto_one_add_mul_conj_div (x : ℝ)
     (hρ₂ : Tendsto (diracScatteringRhoLimit (fun u ↦ q (s + u))) (nontangentialFilter 1 x)
       (𝓝 (diracNonlinearFourierBoundary (fun u ↦ q (s + u)) x))) :
@@ -111,11 +117,12 @@ private theorem tendsto_one_add_mul_conj_div (x : ℝ)
   rw [diracScatteringRho_def, map_div₀]
   field_simp
 
-/-- **Concatenation law for `a(∞, ·)` at the boundary.** For a square-integrable potential, a
-time `s ≥ 0` and almost every real `x`, `a(∞, x) = a₂(x) a₁(x) (1 + u ρ₂ conj ρ₁)`, where
-`a₁ = a(s, x)`, `ρ₁ = ρ(s, x)`, `u = e^{2isx} conj a₁ / a₁`, and `a₂`, `ρ₂` are the boundary values
-of the infinite-time transmission and of the non-linear Fourier transform of the tail
-`q(s + ·)`. -/
+/-- *Concatenation law for $`a(\infty, \cdot)` at the boundary.* For a square-integrable potential,
+a time $`s \ge 0` and almost every real $`x`,
+$`a(\infty, x) = a_2(x) a_1(x) (1 + u \rho_2 \overline{\rho_1})`, where $`a_1 = a(s, x)`,
+$`\rho_1 = \rho(s, x)`, $`u = e^{2isx} \overline{a_1} / a_1`, and $`a_2`, $`\rho_2` are the boundary
+values of the infinite-time transmission and of the non-linear Fourier transform of the tail
+$`q(s + \cdot)`. -/
 theorem ae_diracScatteringABoundary_eq_mul_one_add :
     ∀ᵐ x : ℝ, diracScatteringABoundary q x =
       diracScatteringABoundary (fun u ↦ q (s + u)) x * diracScatteringA q s x *
@@ -133,9 +140,9 @@ theorem ae_diracScatteringABoundary_eq_mul_one_add :
   filter_upwards [eventually_nontangentialFilter_abs_re_sub_le 1 x one_pos] with z hz
   exact (diracScatteringALimit_eq_mul_one_add hq hs hz.1).symm
 
-/-- The denominator `1 + u ρ₂ conj ρ₁` of the boundary concatenation law does not vanish at
-almost every real `x`, since `a(∞, x)` does not
-(`TauCeti.ae_diracScatteringABoundary_eq_mul_one_add`). -/
+/-- The denominator $`1 + u \rho_2 \overline{\rho_1}` of the boundary concatenation law does not
+vanish at almost every real $`x`, since $`a(\infty, x)` does not
+({name}`TauCeti.ae_diracScatteringABoundary_eq_mul_one_add`). -/
 private theorem ae_one_add_mul_conj_ne_zero :
     ∀ᵐ x : ℝ, 1 + exp (2 * I * (s * x)) * conj (diracScatteringA q s x) /
         diracScatteringA q s x * diracNonlinearFourierBoundary (fun u ↦ q (s + u)) x *
@@ -144,11 +151,11 @@ private theorem ae_one_add_mul_conj_ne_zero :
     ae_diracScatteringABoundary_eq_mul_one_add hq hs] with x ha hfac h0
   exact ha.1 (by rw [hfac, h0, mul_zero])
 
-/-- **Concatenation law for the non-linear Fourier transform at the boundary.** For a
-square-integrable potential, a time `s ≥ 0` and almost every real `x`,
-`q^*(x) = (u ρ₂ + ρ₁) / (1 + u ρ₂ conj ρ₁)`, where `ρ₁ = ρ(s, x)`,
-`u = e^{2isx} conj a(s, x) / a(s, x)` and `ρ₂ = (q(s + ·))^*(x)`. The denominator does not vanish
-(`TauCeti.ae_diracScatteringABoundary_eq_mul_one_add`). -/
+/-- *Concatenation law for the non-linear Fourier transform at the boundary.* For a
+square-integrable potential, a time $`s \ge 0` and almost every real $`x`,
+$`q^*(x) = (u \rho_2 + \rho_1) / (1 + u \rho_2 \overline{\rho_1})`, where $`\rho_1 = \rho(s, x)`,
+$`u = e^{2isx} \overline{a(s, x)} / a(s, x)` and $`\rho_2 = (q(s + \cdot))^*(x)`. The denominator
+does not vanish ({name}`TauCeti.ae_diracScatteringABoundary_eq_mul_one_add`). -/
 theorem ae_diracNonlinearFourierBoundary_eq_add_div :
     ∀ᵐ x : ℝ, diracNonlinearFourierBoundary q x =
       (exp (2 * I * (s * x)) * conj (diracScatteringA q s x) / diracScatteringA q s x *
@@ -173,11 +180,12 @@ theorem ae_diracNonlinearFourierBoundary_eq_add_div :
   · rw [diracScatteringRho_def]
     field_simp
 
-/-- **The boundary defect is the defect of the tail.** For a square-integrable potential, a time
-`s ≥ 0` and almost every real `x`, `|a(∞, x)|² (1 - |q^*(x)|²) = |a₂(x)|² (1 - |ρ₂(x)|²)`, where
-`a₂`, `ρ₂` are the boundary values of the infinite-time transmission and of the non-linear Fourier
-transform of the tail `q(s + ·)`. With `b(∞, x) = q^*(x) a(∞, x)` this reads
-`|a(∞, x)|² - |b(∞, x)|² = |a₂(x)|² - |b₂(x)|²`. -/
+/-- *The boundary defect is the defect of the tail.* For a square-integrable potential, a time
+$`s \ge 0` and almost every real $`x`,
+$`|a(\infty, x)|^2 (1 - |q^*(x)|^2) = |a_2(x)|^2 (1 - |\rho_2(x)|^2)`, where $`a_2`, $`\rho_2` are
+the boundary values of the infinite-time transmission and of the non-linear Fourier transform of the
+tail $`q(s + \cdot)`. With $`b(\infty, x) = q^*(x) a(\infty, x)` this reads
+$`|a(\infty, x)|^2 - |b(\infty, x)|^2 = |a_2(x)|^2 - |b_2(x)|^2`. -/
 theorem ae_norm_diracScatteringABoundary_sq_mul_one_sub_eq :
     ∀ᵐ x : ℝ, ‖diracScatteringABoundary q x‖ ^ 2 *
         (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2) =

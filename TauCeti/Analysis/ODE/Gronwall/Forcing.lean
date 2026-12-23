@@ -11,36 +11,44 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Order.ProjIcc
 import TauCeti.Analysis.ODE.ScalarLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grönwall's inequality with a time-dependent forcing term
 
-Mathlib's Grönwall inequality `norm_le_gronwallBound_of_norm_deriv_right_le` bounds a function
-whose right derivative satisfies `‖f'‖ ≤ K ‖f‖ + ε` with a constant `ε`. This file allows the
-forcing term to vary in time: if `‖f' t‖ ≤ K ‖f t‖ + δ t` on `[a, b)` with `δ` continuous on
-`[a, b]`, then on `[a, b]`
+Mathlib's Grönwall inequality
+{name (scope := "Mathlib.Analysis.ODE.Gronwall")}`norm_le_gronwallBound_of_norm_deriv_right_le`
+bounds a function whose right derivative satisfies $`\|f'\| \le K \|f\| + \varepsilon` with a
+constant $`\varepsilon`. This file allows the forcing term to vary in time: if
+$`\|f' t\| \le K \|f t\| + \delta t` on $`[a, b)` with $`\delta` continuous on $`[a, b]`, then on
+$`[a, b]`
 
-  `‖f t‖ ≤ ‖f a‖ exp (K (t - a)) + ∫ s in a..t, exp (K (t - s)) δ s`,
+  $`\|f(t)\| \le \|f(a)\| \exp(K (t - a)) + \int_a^t \exp(K (t - s)) \delta(s) \, ds`,
 
-which is the solution of the comparison equation `B' = K B + δ` with `B a = ‖f a‖`
-(`TauCeti.norm_le_mul_exp_add_integral_of_norm_deriv_right_le`). That this function solves the
-comparison equation is `TauCeti.hasDerivAt_mul_exp_add_integral_exp_mul`.
+which is the solution of the comparison equation $`B' = K B + \delta` with $`B a = \|f a\|`
+({forward}`TauCeti.norm_le_mul_exp_add_integral_of_norm_deriv_right_le`). That this function solves
+the comparison equation is {name}`TauCeti.hasDerivAt_mul_exp_add_integral_exp_mul`.
 
-Applied to the difference of an integral curve `γ₁` of a field `u` and an integral curve `γ₂` of a
-spatially `K`-Lipschitz field `w`, it bounds their distance on `[a, b]` by
-`dist (γ₁ a) (γ₂ a) exp (K (t - a)) + ∫ s in a..t, exp (K (t - s)) δ s` whenever the defect
-`dist (u s (γ₁ s)) (w s (γ₁ s))` of `w` along `γ₁` is at most `δ s`
-(`IsIntegralCurveOn.dist_le_mul_exp_add_integral`). It suffices that `w` be `K`-Lipschitz on
-sets containing both curves (`IsIntegralCurveOn.dist_le_mul_exp_add_integral_of_mem`). These two
-results follow Mathlib's `dist_le_of_approx_trajectories_ODE_of_mem` and
-`dist_le_of_approx_trajectories_ODE`, generalizing them from a constant to a time-dependent
-defect. No Lipschitz condition is placed on `u`, and the defect is measured along `γ₁` only. This
-is the form of Grönwall's inequality behind error bounds for perturbed differential equations,
-such as the comparison of the flows of an exact and an approximate vector field.
+Applied to the difference of an integral curve $`\gamma_1` of a field $`u` and an integral curve
+$`\gamma_2` of a spatially $`K`-Lipschitz field $`w`, it bounds their distance on $`[a, b]` by
+$`\operatorname{dist}(\gamma_1(a), \gamma_2(a)) \exp(K (t - a)) + \int_a^t \exp(K (t - s)) \delta(s) \, ds`
+whenever the defect $`\operatorname{dist}(u(s, \gamma_1(s)), w(s, \gamma_1(s)))` of $`w` along
+$`\gamma_1` is at most $`\delta s` ({forward}`IsIntegralCurveOn.dist_le_mul_exp_add_integral`). It
+suffices that $`w` be $`K`-Lipschitz on sets containing both curves
+({forward}`IsIntegralCurveOn.dist_le_mul_exp_add_integral_of_mem`). These two results follow
+Mathlib's
+{name (scope := "Mathlib.Analysis.ODE.Gronwall")}`dist_le_of_approx_trajectories_ODE_of_mem` and
+{name (scope := "Mathlib.Analysis.ODE.Gronwall")}`dist_le_of_approx_trajectories_ODE`, generalizing
+them from a constant to a time-dependent defect. No Lipschitz condition is placed on $`u`, and the
+defect is measured along $`\gamma_1` only. This is the form of Grönwall's inequality behind error
+bounds for perturbed differential equations, such as the comparison of the flows of an exact and an
+approximate vector field.
 
 ## References
 
-* E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I*,
+* E. Hairer, S. P. Nørsett and G. Wanner, _Solving Ordinary Differential Equations I_,
   2nd ed., Springer, 1993, Section I.10: differential inequalities, and the fundamental lemma
   bounding the error of an approximate solution with a constant defect.
 -/
@@ -54,10 +62,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace TauCeti
 
-/-- **Grönwall's inequality with a time-dependent forcing term.** If `f` is continuous on
-`[a, b]`, has right derivative `f' t` at every `t ∈ [a, b)`, and `‖f' t‖ ≤ K ‖f t‖ + δ t` there
-with `δ` continuous on `[a, b]`, then `‖f t‖` is bounded on `[a, b]` by the solution
-`‖f a‖ exp (K (t - a)) + ∫ s in a..t, exp (K (t - s)) δ s` of `B' = K B + δ`, `B a = ‖f a‖`. -/
+/-- *Grönwall's inequality with a time-dependent forcing term.* If {lean}`f` is continuous on
+$`[a, b]`, has right derivative {lean}`f' t` at every $`t \in [a, b)`, and
+$`\|f' t\| \le K \|f t\| + \delta t` there with {lean}`δ` continuous on $`[a, b]`, then
+{lean}`‖f t‖` is bounded on $`[a, b]` by the solution
+{lean}`‖f a‖ * Real.exp (K * (t - a)) + ∫ s in a..t, Real.exp (K * (t - s)) * δ s` of
+$`B' = K B + \delta`, $`B a = \|f a\|`. -/
 theorem norm_le_mul_exp_add_integral_of_norm_deriv_right_le {f f' : ℝ → E} {δ : ℝ → ℝ}
     {a b K : ℝ} (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ t ∈ Ico a b, HasDerivWithinAt f (f' t) (Ici t) t) (hδ : ContinuousOn δ (Icc a b))
@@ -96,11 +106,14 @@ theorem norm_le_mul_exp_add_integral_of_norm_deriv_right_le {f f' : ℝ → E} {
 
 end TauCeti
 
-/-- **Distance between an integral curve and an approximate one.** Let `γ₁` be an integral curve
-of `u` and `γ₂` an integral curve of `w` on `[a, b]`, where `w s` is `K`-Lipschitz on a set `S s`
-containing `γ₁ s` and `γ₂ s` for `s ∈ [a, b)`. If the defect `dist (u s (γ₁ s)) (w s (γ₁ s))` of
-`w` along `γ₁` is at most `δ s` on `[a, b)`, with `δ` continuous on `[a, b]`, then on `[a, b]`
-`dist (γ₁ t) (γ₂ t) ≤ dist (γ₁ a) (γ₂ a) exp (K (t - a)) + ∫ s in a..t, exp (K (t - s)) δ s`. -/
+/-- *Distance between an integral curve and an approximate one.* Let {lean}`γ₁` be an integral curve
+of {lean}`u` and {lean}`γ₂` an integral curve of {lean}`w` on $`[a, b]`, where $`w(s)` is
+{lean}`K`-Lipschitz on a set $`S(s)` containing $`\gamma_1 s` and $`\gamma_2 s` for $`s \in [a, b)`.
+If the defect $`\operatorname{dist}(u(s, \gamma_1(s)), w(s, \gamma_1(s)))` of {lean}`w` along
+{lean}`γ₁` is at most $`\delta s` on $`[a, b)`, with {lean}`δ` continuous on $`[a, b]`, then on
+$`[a, b]`
+{lean}`dist (γ₁ t) (γ₂ t) ≤ dist (γ₁ a) (γ₂ a) * Real.exp (K * (t - a)) + ∫ s in a..t, Real.exp (K * (t - s)) * δ s`.
+-/
 theorem IsIntegralCurveOn.dist_le_mul_exp_add_integral_of_mem {u w : ℝ → E → E}
     {γ₁ γ₂ : ℝ → E} {S : ℝ → Set E} {δ : ℝ → ℝ} {a b : ℝ} {K : ℝ≥0}
     (h₁ : IsIntegralCurveOn γ₁ u (Icc a b)) (h₂ : IsIntegralCurveOn γ₂ w (Icc a b))
@@ -123,11 +136,13 @@ theorem IsIntegralCurveOn.dist_le_mul_exp_add_integral_of_mem {u w : ℝ → E �
       _ ≤ K * ‖γ₁ s - γ₂ s‖ + δ s :=
           add_le_add ((hLip s hs).norm_sub_le (h₁S s hs) (h₂S s hs)) (hdefect s hs)
 
-/-- **Distance between an integral curve and an approximate one.** Let `γ₁` be an integral curve
-of `u` and `γ₂` an integral curve of `w` on `[a, b]`, where `w s` is `K`-Lipschitz for
-`s ∈ [a, b)`. If the defect `dist (u s (γ₁ s)) (w s (γ₁ s))` of `w` along `γ₁` is at most `δ s`
-on `[a, b)`, with `δ` continuous on `[a, b]`, then on `[a, b]`
-`dist (γ₁ t) (γ₂ t) ≤ dist (γ₁ a) (γ₂ a) exp (K (t - a)) + ∫ s in a..t, exp (K (t - s)) δ s`. -/
+/-- *Distance between an integral curve and an approximate one.* Let {lean}`γ₁` be an integral curve
+of {lean}`u` and {lean}`γ₂` an integral curve of {lean}`w` on $`[a, b]`, where $`w(s)` is
+{lean}`K`-Lipschitz for $`s \in [a, b)`. If the defect
+$`\operatorname{dist}(u(s, \gamma_1(s)), w(s, \gamma_1(s)))` of {lean}`w` along {lean}`γ₁` is at
+most $`\delta s` on $`[a, b)`, with {lean}`δ` continuous on $`[a, b]`, then on $`[a, b]`
+{lean}`dist (γ₁ t) (γ₂ t) ≤ dist (γ₁ a) (γ₂ a) * Real.exp (K * (t - a)) + ∫ s in a..t, Real.exp (K * (t - s)) * δ s`.
+-/
 theorem IsIntegralCurveOn.dist_le_mul_exp_add_integral {u w : ℝ → E → E} {γ₁ γ₂ : ℝ → E}
     {δ : ℝ → ℝ} {a b : ℝ} {K : ℝ≥0} (h₁ : IsIntegralCurveOn γ₁ u (Icc a b))
     (h₂ : IsIntegralCurveOn γ₂ w (Icc a b)) (hLip : ∀ s ∈ Ico a b, LipschitzWith K (w s))

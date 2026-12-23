@@ -11,72 +11,79 @@ public import TauCeti.Analysis.InnerProductSpace.Symmetric.Signature
 public import TauCeti.Analysis.Matrix.Hermitian.Signature.RegularCrossings
 public import TauCeti.Analysis.ODE.EnergyEstimate.Index
 import TauCeti.Analysis.Calculus.FDeriv.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the trajectory operator is the spectral flow
 
-Let `A : ℝ → End(E)` be a differentiable family of symmetric operators on a finite-dimensional
-real inner product space `E`, with invertible limits `A±` at `±∞`, so that the trajectory
-operator `D_A u = u' + A u : W^{1,2}(ℝ, E) → L²(ℝ, E)` is Fredholm. A *crossing* of `A` is a
-time `t` at which `A t` is not invertible, and its *crossing form* is the quadratic form
-`v ↦ ⟪A' t v, v⟫` on the kernel of `A t`. The crossing is *regular* when its crossing form is
-nondegenerate.
+Let $`A : \mathbb{R} \to \operatorname{End}(E)` be a differentiable family of symmetric operators on
+a finite-dimensional real inner product space $`E`, with invertible limits $`A\pm` at $`\pm\infty`,
+so that the trajectory operator $`D_A u = u' + A u : W^{1,2}(\mathbb{R}, E) \to L^2(\mathbb{R}, E)`
+is Fredholm. A _crossing_ of $`A` is a time $`t` at which $`A(t)` is not invertible, and its
+_crossing form_ is the quadratic form $`v \mapsto \langle A'(t) v, v \rangle` on the kernel of
+$`A(t)`. The crossing is _regular_ when its crossing form is nondegenerate.
 
-This file proves the formula of Robbin and Salamon for the index of `D_A` in this setting: if all
-crossings of `A` are regular, then there are finitely many of them, and the index of `D_A` is the
+This file proves the formula of Robbin and Salamon for the index of $`D_A` in this setting: if all
+crossings of $`A` are regular, then there are finitely many of them, and the index of $`D_A` is the
 sum over the crossings of the signatures of the crossing forms,
 
-`index D_A = ∑ₜ (sigPos Γₜ - sigNeg Γₜ)`.
+$`\operatorname{index}(D_A) = \sum_t (\operatorname{sigPos}(\Gamma_t) - \operatorname{sigNeg}(\Gamma_t))`.
 
-The right side is the spectral flow of `A`, the net number of eigenvalues of `A t` that cross zero
-from negative to positive as `t` increases, so the index of `u ↦ u' + A u` is the spectral flow
-of `A`. For instance, for `A s = tanh s` on `ℝ` the only crossing is at `0`, where the crossing form
-`v ↦ v²` is positive definite, so the index is `1`: the kernel is spanned by `1 / cosh`.
+The right side is the spectral flow of $`A`, the net number of eigenvalues of $`A(t)` that cross
+zero from negative to positive as $`t` increases, so the index of $`u \mapsto u' + A u` is the
+spectral flow of $`A`. For instance, for $`A(s) = \operatorname{tanh}(s)` on $`\mathbb{R}` the only
+crossing is at $`0`, where the crossing form $`v \mapsto v^2` is positive definite, so the index is
+$`1`: the kernel is spanned by $`1 / \cosh`.
 
 Without any assumption on the crossings, the index is Phillips' spectral flow
-`TauCeti.spectralFlow A a b` for every `a` far enough to the left and every `b` far enough to the
-right (`TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_eq_spectralFlow`). Equivalently,
-in the convention of the operator `d/ds - A`, whose coefficient is `-A`, the index is minus the
-spectral flow of `A`
-(`TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_neg_eq_neg_spectralFlow`): for
-`A s = tanh s` the spectral flow is `1` and the index of `d/ds - tanh s` is `-1`, its cokernel
-being spanned by `1 / cosh`. The first follows from the computation of the spectral flow in finite
-dimensions as the drop `n⁻(A a) - n⁻(A b)` of the number of negative eigenvalues
-(`TauCeti.spectralFlow_eq_finrank_pointSpectralSubspace_sub_finrank`), which for such `a` and `b`
-is `n⁻(A⁻) - n⁻(A⁺)`. The second follows from the first applied to `-A`, together with
-`TauCeti.spectralFlow_neg_of_ker_eq_bot`.
+{name}`TauCeti.spectralFlow` of $`A` from $`a` to $`b` for every $`a` far enough to the left and
+every $`b` far enough to the right
+({forward}`TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_eq_spectralFlow`).
+Equivalently, in the convention of the operator $`\frac{d}{ds} - A`, whose coefficient is $`-A`, the
+index is minus the spectral flow of $`A`
+({forward}`TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_neg_eq_neg_spectralFlow`): for
+$`A(s) = \operatorname{tanh}(s)` the spectral flow is $`1` and the index of
+$`\frac{d}{ds} - \tanh(s)` is $`-1`, its cokernel being spanned by $`1 / \cosh`. The first follows
+from the computation of the spectral flow in finite dimensions as the drop $`n^-(A a) - n^-(A b)` of
+the number of negative eigenvalues
+({name}`TauCeti.spectralFlow_eq_finrank_pointSpectralSubspace_sub_finrank`), which for such $`a` and
+$`b` is $`n^-(A^-) - n^-(A^+)`. The second follows from the first applied to $`-A`, together with
+{name}`TauCeti.spectralFlow_neg_of_ker_eq_bot`.
 
-The proof combines two computations. The index of `D_A` is the number of negative eigenvalues of
-`A⁻` minus that of `A⁺`
-(`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`).
-On the other hand, along the path of symmetric bilinear forms `⟪A t ·, ·⟫`, the negative index
-drops between two invertible times by the sum of the signatures of the crossing forms in between
-(`ContinuousLinearMap.sigNeg_sub_sigNeg_eq_finsum_sigPos_sub_sigNeg_crossingForm`). The negative
-index of `⟪B ·, ·⟫` is the number of negative eigenvalues of `B`
-(`LinearMap.IsSymmetric.sigNeg_toBilinForm_innerSL_comp`), and it is locally constant at
-an invertible symmetric operator, so it agrees with that of `A±` at all large enough `±t`, where
-`A t` is invertible (`TauCeti.exists_le_forall_ker_eq_bot_and_sigNeg_eq_of_tendsto`).
+The proof combines two computations. The index of $`D_A` is the number of negative eigenvalues of
+$`A^-` minus that of $`A^+`
+({name}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`).
+On the other hand, along the path of symmetric bilinear forms $`\langle A(t) \cdot, \cdot \rangle`,
+the negative index drops between two invertible times by the sum of the signatures of the crossing
+forms in between
+({name}`ContinuousLinearMap.sigNeg_sub_sigNeg_eq_finsum_sigPos_sub_sigNeg_crossingForm`). The
+negative index of $`\langle B \cdot, \cdot \rangle` is the number of negative eigenvalues of $`B`
+({name}`LinearMap.IsSymmetric.sigNeg_toBilinForm_innerSL_comp`), and it is locally constant at an
+invertible symmetric operator, so it agrees with that of $`A\pm` at all large enough $`\pm t`, where
+$`A(t)` is invertible ({name}`TauCeti.exists_le_forall_ker_eq_bot_and_sigNeg_eq_of_tendsto`).
 
 ## Main results
 
-* `TauCeti.finite_setOf_ker_ne_bot_of_tendsto`: a family of symmetric operators with invertible
-  limits and only regular crossings has finitely many crossings.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finsum_sigPos_sub_sigNeg_crossingForm`: the
-  index of `u ↦ u' + A u` is the sum of the signatures of the crossing forms of `A`.
-* `TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_eq_spectralFlow`: the index of
-  `u ↦ u' + A u` is the spectral flow of `A` from `a` to `b`, for every `a` far enough to the left
-  and `b` far enough to the right.
-* `TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_neg_eq_neg_spectralFlow`: the index
-  of `u ↦ u' - A u` is minus the spectral flow of `A` from `a` to `b`, for every `a` far enough to
-  the left and `b` far enough to the right.
+* {forward}`TauCeti.finite_setOf_ker_ne_bot_of_tendsto`: a family of symmetric operators with
+  invertible limits and only regular crossings has finitely many crossings.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finsum_sigPos_sub_sigNeg_crossingForm`:
+  the index of $`u \mapsto u' + A u` is the sum of the signatures of the crossing forms of $`A`.
+* {forward}`TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_eq_spectralFlow`: the index of
+  $`u \mapsto u' + A u` is the spectral flow of $`A` from $`a` to $`b`, for every $`a` far enough to
+  the left and $`b` far enough to the right.
+* {forward}`TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_neg_eq_neg_spectralFlow`: the
+  index of $`u \mapsto u' - A u` is minus the spectral flow of $`A` from $`a` to $`b`, for every
+  $`a` far enough to the left and $`b` far enough to the right.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Section 4 (the index of `d/ds + A(s)` as the spectral flow, computed as
-  a sum of crossing signatures).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic Geometry and Topology*, IAS/Park City
-  Math. Ser. **7** (1999), Section 2.3 (the spectral flow and the index of the linearized
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. *27*
+  (1995), 1--33, Section 4 (the index of $`\frac{d}{ds} + A(s)` as the spectral flow, computed as a
+  sum of crossing signatures).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic Geometry and Topology_, IAS/Park City
+  Math. Ser. *7* (1999), Section 2.3 (the spectral flow and the index of the linearized
   gradient-flow operator).
 -/
 
@@ -90,9 +97,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {A : ℝ → E →L[ℝ] E}
 
-/-- Regularity of the crossings of `A`, stated with the kernels of `A t`, in the form used for the
-path of bilinear forms `⟪A t ·, ·⟫`: the crossing form is nondegenerate wherever `⟪A t ·, ·⟫` is
-degenerate. -/
+/-- Regularity of the crossings of {lean}`A`, stated with the kernels of {lean}`A t`, in the form
+used for the path of bilinear forms $`\langle A(t) \cdot, \cdot \rangle`: the crossing form is
+nondegenerate wherever $`\langle A(t) \cdot, \cdot \rangle` is degenerate. -/
 private theorem nondegenerate_crossingForm_of_not_nondegenerate
     (hreg : ∀ t, LinearMap.ker (A t : E →ₗ[ℝ] E) ≠ ⊥ →
       (crossingForm ((innerSL ℝ).comp (A t)) ((innerSL ℝ).comp (deriv A t))).Nondegenerate)
@@ -100,10 +107,11 @@ private theorem nondegenerate_crossingForm_of_not_nondegenerate
     (crossingForm ((innerSL ℝ).comp (A t)) ((innerSL ℝ).comp (deriv A t))).Nondegenerate :=
   hreg t (mt nondegenerate_toBilinForm_innerSL_comp_iff.2 ht)
 
-/-- **Regular crossings are finitely many.** Let `A` be a differentiable family of symmetric
-operators on a finite-dimensional real inner product space with invertible limits at `±∞`. If at
-every crossing `t`, where `A t` is not injective, the crossing form `v ↦ ⟪A' t v, v⟫` on the
-kernel of `A t` is nondegenerate, then there are finitely many crossings. -/
+/-- *Regular crossings are finitely many.* Let {lean}`A` be a differentiable family of symmetric
+operators on a finite-dimensional real inner product space with invertible limits at $`\pm\infty`.
+If at every crossing $`t`, where $`A(t)` is not injective, the crossing form
+$`v \mapsto \langle A'(t) v, v \rangle` on the kernel of $`A(t)` is nondegenerate, then there are
+finitely many crossings. -/
 theorem finite_setOf_ker_ne_bot_of_tendsto (hA : Differentiable ℝ A)
     (hsym : ∀ s, (A s : E →ₗ[ℝ] E).IsSymmetric) {Aminus Aplus : E →L[ℝ] E}
     (hminus : LinearMap.ker (Aminus : E →ₗ[ℝ] E) = ⊥)
@@ -125,10 +133,10 @@ theorem finite_setOf_ker_ne_bot_of_tendsto (hA : Differentiable ℝ A)
   by_contra hab
   exact ht (hout t fun h ↦ hab (Ioo_subset_Icc_self h))
 
-/-- For a family of symmetric operators whose limits `A±` at `±∞` are bounded below by `α > 0`,
-for every `a` far enough to the left and every `b` far enough to the right, the operators `A a`
-and `A b` are injective and the negative indices of their bilinear forms are the numbers of
-negative eigenvalues of `A⁻` and `A⁺`. -/
+/-- For a family of symmetric operators whose limits $`A\pm` at $`\pm\infty` are bounded below by
+$`\alpha > 0`, for every $`a` far enough to the left and every $`b` far enough to the right, the
+operators $`A(a)` and $`A(b)` are injective and the negative indices of their bilinear forms are the
+numbers of negative eigenvalues of $`A^-` and $`A^+`. -/
 private theorem eventually_ker_eq_bot_and_sigNeg_eq_of_forall_mul_norm_le
     (hsym : ∀ s, (A s : E →ₗ[ℝ] E).IsSymmetric) {Aminus Aplus : E →L[ℝ] E} {α : ℝ} (hα : 0 < α)
     (hminus : ∀ v, α * ‖v‖ ≤ ‖Aminus v‖) (hplus : ∀ v, α * ‖v‖ ≤ ‖Aplus v‖)
@@ -146,16 +154,18 @@ private theorem eventually_ker_eq_bot_and_sigNeg_eq_of_forall_mul_norm_le
 
 namespace WeakDerivStep
 
-/-- **The index of the trajectory operator is the sum of the crossing signatures.** Let `A` be a
+/-- *The index of the trajectory operator is the sum of the crossing signatures.* Let {lean}`A` be a
 differentiable family of symmetric operators on a finite-dimensional real inner product space with
-invertible limits `A±` at `±∞`. Suppose that every crossing `t` of `A`,
-where `A t` is not injective, is regular: the crossing form `Γₜ : v ↦ ⟪A' t v, v⟫` on the kernel of
-`A t` is nondegenerate. Then the index of the trajectory operator `u ↦ u' + A u` from
-`W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is the sum over the crossings of the signatures
-`sigPos Γₜ - sigNeg Γₜ`. Times at which `A t` is invertible contribute zero to the sum. For the
-same sum as the spectral flow `TauCeti.spectralFlow`, see
-`TauCeti.spectralFlow_eq_finsum_sigPos_sub_sigNeg_crossingForm` and
-`eventually_index_trajectoryOperator_eq_spectralFlow`. -/
+invertible limits $`A\pm` at $`\pm\infty`. Suppose that every crossing $`t` of {lean}`A`, where
+$`A(t)` is not injective, is regular: the crossing form
+$`\Gamma_t : v \mapsto \langle A'(t) v, v \rangle` on the kernel of $`A(t)` is nondegenerate. Then
+the index of the trajectory operator $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` is the sum over the crossings of the signatures
+$`\operatorname{sigPos}(\Gamma_t) - \operatorname{sigNeg}(\Gamma_t)`. Times at which $`A(t)` is
+invertible contribute zero to the sum. For the same sum as the spectral flow
+{name}`TauCeti.spectralFlow`, see
+{name (scope := "TauCeti.Analysis.Fredholm.Spectral.RegularCrossings")}`TauCeti.spectralFlow_eq_finsum_sigPos_sub_sigNeg_crossingForm`
+and {forward}`eventually_index_trajectoryOperator_eq_spectralFlow`. -/
 theorem index_trajectoryOperator_eq_finsum_sigPos_sub_sigNeg_crossingForm
     (hA : Differentiable ℝ A) (hsym : ∀ s, (A s : E →ₗ[ℝ] E).IsSymmetric)
     {Aminus Aplus : E →L[ℝ] E} {α : ℝ} (hα : 0 < α)
@@ -189,12 +199,13 @@ theorem index_trajectoryOperator_eq_finsum_sigPos_sub_sigNeg_crossingForm
   by_contra hab
   exact ht (sigPos_sub_sigNeg_crossingForm_eq_zero (hnd hab) _)
 
-/-- **The index of the trajectory operator is the spectral flow.** Let `A` be a continuous family
-of symmetric operators on a finite-dimensional real inner product space with invertible limits
-`A±` at `±∞`. Then for every `a` far enough to the left and every `b` far enough to the right,
-the index of the trajectory operator `u ↦ u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is the
-spectral flow `TauCeti.spectralFlow A a b`. Neither differentiability of `A` nor regularity of its
-crossings is needed. -/
+/-- *The index of the trajectory operator is the spectral flow.* Let {lean}`A` be a continuous
+family of symmetric operators on a finite-dimensional real inner product space with invertible
+limits $`A\pm` at $`\pm\infty`. Then for every $`a` far enough to the left and every $`b` far enough
+to the right, the index of the trajectory operator $`u \mapsto u' + A u` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is the spectral flow {name}`TauCeti.spectralFlow`
+of $`A` from $`a` to $`b`. Neither differentiability of {lean}`A` nor regularity of its crossings is
+needed. -/
 theorem eventually_index_trajectoryOperator_eq_spectralFlow (hA : Continuous A)
     (hsym : ∀ s, (A s : E →ₗ[ℝ] E).IsSymmetric) {Aminus Aplus : E →L[ℝ] E} {α : ℝ} (hα : 0 < α)
     (hminus : ∀ v, α * ‖v‖ ≤ ‖Aminus v‖) (hplus : ∀ v, α * ‖v‖ ≤ ‖Aplus v‖)
@@ -215,11 +226,12 @@ theorem eventually_index_trajectoryOperator_eq_spectralFlow (hA : Continuous A)
     ← (hsym a).sigNeg_toBilinForm_innerSL_comp, ← (hsym b).sigNeg_toBilinForm_innerSL_comp,
     ha.2, hb.2]
 
-/-- **The index of `d/ds - A` is minus the spectral flow of `A`.** Let `A` be a continuous family
-of symmetric operators on a finite-dimensional real inner product space with invertible limits
-`A±` at `±∞`. Then for every `a` far enough to the left and every `b` far enough to the right,
-the index of the trajectory operator `u ↦ u' - A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)`, whose
-coefficient is `-A`, is minus the spectral flow of `A` from `a` to `b`. -/
+/-- *The index of $`\frac{d}{ds} - A` is minus the spectral flow of {lean}`A`.* Let {lean}`A` be a
+continuous family of symmetric operators on a finite-dimensional real inner product space with
+invertible limits $`A\pm` at $`\pm\infty`. Then for every $`a` far enough to the left and every $`b`
+far enough to the right, the index of the trajectory operator $`u \mapsto u' - A u` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)`, whose coefficient is $`-A`, is minus the
+spectral flow of {lean}`A` from $`a` to $`b`. -/
 theorem eventually_index_trajectoryOperator_neg_eq_neg_spectralFlow (hA : Continuous A)
     (hsym : ∀ s, (A s : E →ₗ[ℝ] E).IsSymmetric) {Aminus Aplus : E →L[ℝ] E} {α : ℝ} (hα : 0 < α)
     (hminus : ∀ v, α * ‖v‖ ≤ ‖Aminus v‖) (hplus : ∀ v, α * ‖v‖ ≤ ‖Aplus v‖)

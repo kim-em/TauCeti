@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
 
+set_option doc.verso true
+
 /-!
 # Power comparison of Tate ring norms
 
-A continuous ring homomorphism carrying a multiplicative pseudo-uniformiser of norm `r` to
-one of norm `s` satisfies `‖f x‖ ≤ C * ‖x‖ ^ (log s / log r)`. Thus compatible Tate norms
-with a common multiplicative pseudo-uniformiser are comparable by powers, not necessarily by
-constant multiples. If the two norms of that unit agree, the comparison is linear.
+A continuous ring homomorphism carrying a multiplicative pseudo-uniformiser of norm $`r` to one of
+norm $`s` satisfies $`\|f(x)\| \le C \cdot \|x\|^{\log s / \log r}`. Thus compatible Tate norms with
+a common multiplicative pseudo-uniformiser are comparable by powers, not necessarily by constant
+multiples. If the two norms of that unit agree, the comparison is linear.
 
-The results use native seminormed rings and ring homomorphisms, allowing different normed
-models of the same ring. Neither completeness nor ultrametricity is required. The local-ball
-estimate uses the shell rescaling of `NormedRing.PseudoUniformizer.exists_zpow_mul_norm_lt`;
+The results use native seminormed rings and ring homomorphisms, allowing different normed models of
+the same ring. Neither completeness nor ultrametricity is required. The local-ball estimate uses the
+shell rescaling of
+{name (full := TauCeti.NormedRing.PseudoUniformizer.exists_zpow_mul_norm_lt)}`NormedRing.PseudoUniformizer.exists_zpow_mul_norm_lt`;
 the exponent records the different scaling factors in source and target. In particular these
 comparisons apply when changing the scale of a norm or comparing a Tate gauge with a given norm.
 
 ## References
 
-* C. Johansson and J. Newton, *Extended eigenvarieties for overconvergent cohomology*,
+* C. Johansson and J. Newton, _Extended eigenvarieties for overconvergent cohomology_,
   arXiv:1604.07739, §2.1, Lemmas 2.1.6–2.1.7.
 -/
 

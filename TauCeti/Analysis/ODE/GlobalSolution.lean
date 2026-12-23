@@ -9,32 +9,38 @@ public import Mathlib.Analysis.ODE.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Analysis.ODE.Transform
 import TauCeti.Analysis.ODE.Nonautonomous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global solution of a globally Lipschitz autonomous ODE
 
-Picard--Lindelöf solves `γ' = v ∘ γ` only on a small time interval, because a solution can escape
-to infinity in finite time. When the vector field is *globally* Lipschitz no such escape happens,
-and through every initial point there is exactly one solution defined on all of `ℝ`. This file
-presents it as `ODE.globalSolution`, specialized at initial time `0` from the nonautonomous
-weighted Picard contraction in `TauCeti.Analysis.ODE.Nonautonomous`.
+Picard--Lindelöf solves $`\gamma' = v \circ \gamma` only on a small time interval, because a
+solution can escape to infinity in finite time. When the vector field is _globally_ Lipschitz no
+such escape happens, and through every initial point there is exactly one solution defined on all of
+$`\mathbb{R}`. This file presents it as {forward}`ODE.globalSolution`, specialized at initial time
+$`0` from the nonautonomous weighted Picard contraction in
+{module}`TauCeti.Analysis.ODE.Nonautonomous`.
 
 ## Main declarations
 
-* `ODE.globalSolution`: the solution of `γ' = v ∘ γ` with `γ 0 = x` on all of `ℝ`.
-* `ODE.globalSolution_eq_integral`: it satisfies the integral equation of the initial value
+* {forward}`ODE.globalSolution`: the solution of $`\gamma' = v \circ \gamma` with $`\gamma 0 = x` on
+  all of $`\mathbb{R}`.
+* {forward}`ODE.globalSolution_eq_integral`: it satisfies the integral equation of the initial value
   problem.
-* `ODE.globalSolution_zero` and `ODE.hasDerivAt_globalSolution`: it is a solution.
-* `ODE.eq_globalSolution`: every global solution with the same initial value is equal to it.
-* `ODE.globalSolution_congr`: it does not depend on the chosen Lipschitz bound.
-* `ODE.globalSolution_add`: the flow law, following the solution for two successive times.
-* `ODE.globalSolution_neg`: reversing time solves the negated field.
-* `ODE.dist_globalSolution_le`: two solutions drift apart at most exponentially.
-* `ODE.continuous_globalSolution`: joint continuity in time and initial condition.
+* {forward}`ODE.globalSolution_zero` and {forward}`ODE.hasDerivAt_globalSolution`: it is a solution.
+* {forward}`ODE.eq_globalSolution`: every global solution with the same initial value is equal to
+  it.
+* {forward}`ODE.globalSolution_congr`: it does not depend on the chosen Lipschitz bound.
+* {forward}`ODE.globalSolution_add`: the flow law, following the solution for two successive times.
+* {forward}`ODE.globalSolution_neg`: reversing time solves the negated field.
+* {forward}`ODE.dist_globalSolution_le`: two solutions drift apart at most exponentially.
+* {forward}`ODE.continuous_globalSolution`: joint continuity in time and initial condition.
 
 ## References
 
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press, 1969, Chapter X.
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press, 1969, Chapter X.
 -/
 
 public section
@@ -46,9 +52,10 @@ namespace ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **The global solution of a globally Lipschitz autonomous ODE.** For a Lipschitz vector field
-`v` on a Banach space, `ODE.globalSolution v hv x` is the unique curve `γ : ℝ → E` defined on the
-whole line with `γ 0 = x` and `γ' t = v (γ t)` for every `t`. -/
+/-- *The global solution of a globally Lipschitz autonomous ODE.* For a Lipschitz vector field
+{lean}`v` on a Banach space, {lean}`ODE.globalSolution v hv x` is the unique curve
+$`\gamma : \mathbb{R} \to E` defined on the whole line with $`\gamma 0 = x` and
+$`\gamma'(t) = v(\gamma(t))` for every $`t`. -/
 noncomputable def globalSolution (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) (x : E) : ℝ → E :=
   nonautonomousSolution (fun _ ↦ v) (fun _ ↦ continuous_const) (fun _ ↦ hv) 0 x
 
@@ -68,39 +75,40 @@ theorem continuous_globalSolution_apply (v : E → E) {K : ℝ≥0} (hv : Lipsch
     Continuous (globalSolution v hv x) :=
   continuous_nonautonomousSolution_apply (fun _ ↦ v) (fun _ ↦ continuous_const) (fun _ ↦ hv) 0 x
 
-/-- **The global solution solves the differential equation** at every time. -/
+/-- *The global solution solves the differential equation* at every time. -/
 theorem hasDerivAt_globalSolution (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) (x : E) (t : ℝ) :
     HasDerivAt (globalSolution v hv x) (v (globalSolution v hv x t)) t :=
   hasDerivAt_nonautonomousSolution (fun _ ↦ v) (fun _ ↦ continuous_const) (fun _ ↦ hv) 0 x t
 
-/-- The global solution is an integral curve of `v`, read as a time-independent vector field. -/
+/-- The global solution is an integral curve of {lean}`v`, read as a time-independent vector field.
+-/
 theorem isIntegralCurve_globalSolution (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) (x : E) :
     IsIntegralCurve (globalSolution v hv x) fun _ y ↦ v y :=
   isIntegralCurve_nonautonomousSolution (fun _ ↦ v) (fun _ ↦ continuous_const) (fun _ ↦ hv) 0 x
 
-/-- **Uniqueness.** Any curve defined on the whole line that solves `γ' = v ∘ γ` is the global
-solution through its own initial value. -/
+/-- *Uniqueness.* Any curve defined on the whole line that solves $`\gamma' = v \circ \gamma` is the
+global solution through its own initial value. -/
 theorem eq_globalSolution (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) {γ : ℝ → E}
     (hγ : ∀ t, HasDerivAt γ (v (γ t)) t) : γ = globalSolution v hv (γ 0) :=
   eq_nonautonomousSolution (fun _ ↦ v) (fun _ ↦ continuous_const) (fun _ ↦ hv) hγ 0
 
-/-- **Independence of the Lipschitz bound.** Two Lipschitz witnesses for the same vector field,
+/-- *Independence of the Lipschitz bound.* Two Lipschitz witnesses for the same vector field,
 with possibly different constants, produce the same global solution. -/
 theorem globalSolution_congr (v : E → E) {K K' : ℝ≥0} (hv : LipschitzWith K v)
     (hv' : LipschitzWith K' v) (x : E) : globalSolution v hv x = globalSolution v hv' x :=
   congrFun (congrFun (nonautonomousSolution_congr (fun _ ↦ v) (fun _ ↦ continuous_const)
     (fun _ ↦ hv) (fun _ ↦ hv')) 0) x
 
-/-- **The flow law.** Following the global solution from `x` for the time `t + s` is the same as
-following it from `x` for the time `t` and then, from where it has arrived, for the time `s`: both
-curves solve the equation on the whole line and start at the same point. -/
+/-- *The flow law.* Following the global solution from {lean}`x` for the time $`t + s` is the same
+as following it from {lean}`x` for the time {lean}`t` and then, from where it has arrived, for the
+time {lean}`s`: both curves solve the equation on the whole line and start at the same point. -/
 theorem globalSolution_add (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) (x : E) (t s : ℝ) :
     globalSolution v hv x (t + s) = globalSolution v hv (globalSolution v hv x t) s := by
   have hγ : IsIntegralCurve (fun r : ℝ ↦ globalSolution v hv x (t + r)) fun _ y ↦ v y := by
     simpa [Function.comp_def, add_comm] using (isIntegralCurve_globalSolution v hv x).comp_add t
   simpa using congrFun (eq_globalSolution v hv hγ) s
 
-/-- **Reversing time** turns the global solution of `v` into the global solution of `-v`. -/
+/-- *Reversing time* turns the global solution of {lean}`v` into the global solution of $`-v`. -/
 theorem globalSolution_neg (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) (x : E) (t : ℝ) :
     globalSolution v hv x (-t) = globalSolution (fun z ↦ -v z) hv.neg x t := by
   have hγ : IsIntegralCurve (fun s : ℝ ↦ globalSolution v hv x (-s))
@@ -109,7 +117,7 @@ theorem globalSolution_neg (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) 
       (isIntegralCurve_globalSolution v hv x).comp_mul (-1)
   simpa using congrFun (eq_globalSolution (fun z ↦ -v z) hv.neg hγ) t
 
-/-- **Continuous dependence on the initial condition.** Two global solutions drift apart at most
+/-- *Continuous dependence on the initial condition.* Two global solutions drift apart at most
 exponentially, at the rate given by the Lipschitz constant of the vector field, in both time
 directions. -/
 theorem dist_globalSolution_le (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) (x y : E) (t : ℝ) :
@@ -117,7 +125,7 @@ theorem dist_globalSolution_le (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K
   simpa [globalSolution] using
     dist_nonautonomousSolution_le (fun _ ↦ v) (fun _ ↦ continuous_const) (fun _ ↦ hv) 0 x y t
 
-/-- **Joint continuity** of the global solution in time and initial condition. -/
+/-- *Joint continuity* of the global solution in time and initial condition. -/
 theorem continuous_globalSolution (v : E → E) {K : ℝ≥0} (hv : LipschitzWith K v) :
     Continuous fun p : ℝ × E ↦ globalSolution v hv p.2 p.1 :=
   (continuous_nonautonomousSolution (fun _ ↦ v) (fun _ ↦ continuous_const) (fun _ ↦ hv)).comp

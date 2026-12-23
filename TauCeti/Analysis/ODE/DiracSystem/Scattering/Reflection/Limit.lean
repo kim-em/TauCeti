@@ -13,21 +13,23 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.AddMeasure
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.LocallyUniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirac reflection limit
 
-For a square-integrable potential on the positive half-line the limiting reflection ratio is
-the absolutely convergent integral of the phased potential divided by the square of the
-scattering function `a(s,z)`.
-The finite reflection ratios converge uniformly when the imaginary part stays above a positive
-constant. This yields a holomorphic reflection limit in the open upper half-plane. For a
-potential vanishing after a time `t ≥ 0`, the reflection limit is the reflection ratio at time `t`
-throughout the closed upper half-plane, and so it is continuous there.
+For a square-integrable potential on the positive half-line the limiting reflection ratio is the
+absolutely convergent integral of the phased potential divided by the square of the scattering
+function $`a(s,z)`. The finite reflection ratios converge uniformly when the imaginary part stays
+above a positive constant. This yields a holomorphic reflection limit in the open upper half-plane.
+For a potential vanishing after a time $`t \ge 0`, the reflection limit is the reflection ratio at
+time $`t` throughout the closed upper half-plane, and so it is continuous there.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -44,8 +46,8 @@ local notation "integrand(" q ", " z ")" =>
 
 variable {q : ℝ → ℂ} {t : ℝ} {z : ℂ}
 
-/-- For a square-integrable potential and `Im z > 0`, the phased potential divided by `a(s,z)^2`
-is integrable on every right tail `(t, ∞)` with `t ≥ 0`. -/
+/-- For a square-integrable potential and $`\operatorname{Im} z > 0`, the phased potential divided
+by $`a(s,z)^2` is integrable on every right tail $`(t, \infty)` with $`t \ge 0`. -/
 theorem integrableOn_mul_cexp_div_diracScatteringA_sq (hq : MemLp q 2 (volume.restrict (Ici 0)))
     (ht : 0 ≤ t) (hz : 0 < z.im) : IntegrableOn (integrand(q, z)) (Ioi t) := by
   have hqI (s : ℝ) : IntegrableOn q (Icc 0 s) :=
@@ -75,9 +77,9 @@ theorem integrableOn_mul_cexp_div_diracScatteringA_sq (hq : MemLp q 2 (volume.re
     exact norm_mul_cexp_div_diracScatteringA_sq_le (hqI s)
       (ht.trans hs.le) hz.le
 
-/-- The integral of `q(s) exp(2isz) / a(s,z)^2` over the positive half-line. For square-integrable
-potentials and `Im z > 0` this is the limit of the finite-time reflection ratio
-(`tendsto_diracScatteringRho`). The Bochner integral has its default value zero when the
+/-- The integral of $`q(s) \exp(2isz) / a(s,z)^2` over the positive half-line. For square-integrable
+potentials and $`\operatorname{Im} z > 0` this is the limit of the finite-time reflection ratio
+({forward}`tendsto_diracScatteringRho`). The Bochner integral has its default value zero when the
 integrand is not integrable. -/
 def diracScatteringRhoLimit (q : ℝ → ℂ) (z : ℂ) : ℂ :=
   ∫ s in Ioi 0, integrand(q, z) s
@@ -93,8 +95,8 @@ theorem diracScatteringRhoLimit_zero_potential (z : ℂ) :
     diracScatteringRhoLimit 0 z = 0 := by
   simp [diracScatteringRhoLimit_def]
 
-/-- If the potential vanishes almost everywhere after time `t ≥ 0`, then in the closed upper
-half-plane the infinite-time reflection ratio is the reflection ratio at time `t`. -/
+/-- If the potential vanishes almost everywhere after time $`t \ge 0`, then in the closed upper
+half-plane the infinite-time reflection ratio is the reflection ratio at time {lean}`t`. -/
 theorem diracScatteringRhoLimit_eq_diracScatteringRho_of_ae_eq_zero
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (hz : 0 ≤ z.im)
     (h0 : ∀ᵐ u ∂volume.restrict (Ioi t), q u = 0) :
@@ -109,8 +111,8 @@ theorem diracScatteringRhoLimit_eq_diracScatteringRho_of_ae_eq_zero
   rw [diracScatteringRhoLimit_def, ← intervalIntegral.integral_interval_add_Ioi' hIoc hIoi,
     integral_eq_zero_of_ae hzero, add_zero, diracScatteringRho_eq_integral hq ht hz]
 
-/-- If `q` is integrable on `[0, t]` and vanishes almost everywhere after `t ≥ 0`, then the
-infinite-time reflection ratio is continuous on the closed upper half-plane. -/
+/-- If {lean}`q` is integrable on $`[0, t]` and vanishes almost everywhere after $`t \ge 0`, then
+the infinite-time reflection ratio is continuous on the closed upper half-plane. -/
 theorem continuousOn_diracScatteringRhoLimit_of_ae_eq_zero (hq : IntegrableOn q (Icc 0 t))
     (ht : 0 ≤ t) (h0 : ∀ᵐ u ∂volume.restrict (Ioi t), q u = 0) :
     ContinuousOn (diracScatteringRhoLimit q) {z | 0 ≤ z.im} :=
@@ -130,8 +132,9 @@ theorem tendsto_diracScatteringRho (hq : MemLp q 2 (volume.restrict (Ici 0)))
     hq.integrableOn_Icc_of_Ici one_le_two
   exact (diracScatteringRho_eq_integral hqT hT hz.le).symm
 
-/-- For `t ≥ 0` and `Im z > 0`, the reflection truncation error is bounded by
-`exp(-2 Im z t) / (2 √(Im z))` times the `L²` norm of the potential on `(t, ∞)`. -/
+/-- For $`t \ge 0` and $`\operatorname{Im} z > 0`, the reflection truncation error is bounded by
+$`\exp(-2 \operatorname{Im} z t) / (2 \sqrt{\operatorname{Im} z})` times the $`L^2` norm of the
+potential on $`(t, \infty)`. -/
 theorem norm_diracScatteringRhoLimit_sub_le (hq : MemLp q 2 (volume.restrict (Ici 0)))
     (ht : 0 ≤ t) (hz : 0 < z.im) :
     ‖diracScatteringRhoLimit q z - diracScatteringRho q t z‖ ≤

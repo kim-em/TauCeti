@@ -21,20 +21,22 @@ set_option doc.verso true
 
 Let $`k` be a seminormed commutative ring, for instance $`\mathbb{Z}` with its usual absolute value
 or a field with the trivial absolute value, and let $`A` be a commutative $`k`-algebra. The
-Berkovich analytification `(Spec A / k)^an` of $`\operatorname{Spec} A` over $`k`
-(`TauCeti.AffineAnalytification k A`) is the set of multiplicative seminorms $`x` on $`A` whose
-restriction to $`k` is dominated by the norm, `x (algebraMap k A c) ≤ ‖c‖`, with the topology of
-pointwise convergence. No bound is imposed on the elements of $`A` themselves, so for $`A = k[T]`
-the coordinate $`T` takes arbitrarily large values: this is the union over all radii of the
-Berkovich spectra of the closed polydiscs, not a single affinoid spectrum. Over $`\mathbb{Z}` with
-its usual absolute value the restriction condition is automatic, and over a trivially valued field
-it says that $`x` is trivial on the nonzero constants.
+Berkovich analytification $`(\operatorname{Spec} A / k)^{\mathrm{an}}` of $`\operatorname{Spec} A`
+over $`k` ({forward}`TauCeti.AffineAnalytification` of $`k` and $`A`) is the set of multiplicative
+seminorms $`x` on $`A` whose restriction to $`k` is dominated by the norm,
+$`x(\operatorname{algebraMap}(k, A, c)) \le \|c\|`, with the topology of pointwise convergence. No
+bound is imposed on the elements of $`A` themselves, so for $`A = k[T]` the coordinate $`T` takes
+arbitrarily large values: this is the union over all radii of the Berkovich spectra of the closed
+polydiscs, not a single affinoid spectrum. Over $`\mathbb{Z}` with its usual absolute value the
+restriction condition is automatic, and over a trivially valued field it says that $`x` is trivial
+on the nonzero constants.
 
-These spaces are the affine charts of the analytification `U^an` of a scheme $`U` of finite type
-over $`k`. This file develops them as such:
+These spaces are the affine charts of the analytification $`U^{\mathrm{an}}` of a scheme $`U` of
+finite type over $`k`. This file develops them as such:
 
-* {forward}`TauCeti.AffineAnalytification.toSpectrum`: the structure map `(Spec A / k)^an → M(k)` to
-  the Berkovich spectrum of $`k`, restriction to $`k`. For $`A = k` it is a homeomorphism
+* {forward}`TauCeti.AffineAnalytification.toSpectrum`: the structure map
+  $`(\operatorname{Spec} A / k)^{\mathrm{an}} \to M(k)` to the Berkovich spectrum of $`k`,
+  restriction to $`k`. For $`A = k` it is a homeomorphism
   ({forward}`TauCeti.AffineAnalytification.spectrumHomeomorph`), so the analytification of
   $`\operatorname{Spec} k` is $`M(k)`; over a normed field it is a single point.
 * {forward}`TauCeti.AffineAnalytification.fiberHomeomorph`: the fibre of the structure map over a
@@ -46,17 +48,19 @@ over $`k`. This file develops them as such:
   field, points of the analytification restrict to the norm of the field
   ({forward}`TauCeti.AffineAnalytification.apply_algebraMap_eq`), so these are the multiplicative
   seminorms on $`\mathcal{H}(v) \otimes_{k} A` extending the norm of $`\mathcal{H}(v)`.
-* {forward}`TauCeti.AffineAnalytification.comap`: a $`k`-algebra homomorphism `A →ₐ[k] B`, that is a
-  morphism $`\operatorname{Spec} B \to \operatorname{Spec} A` of $`k`-schemes, induces the
-  continuous map `(Spec B / k)^an → (Spec A / k)^an` composing a seminorm with it, contravariantly
-  functorially and over $`M(k)`.
+* {forward}`TauCeti.AffineAnalytification.comap`: a $`k`-algebra homomorphism from $`A` to $`B`,
+  that is a morphism $`\operatorname{Spec} B \to \operatorname{Spec} A` of $`k`-schemes, induces the
+  continuous map
+  $`(\operatorname{Spec} B / k)^{\mathrm{an}} \to (\operatorname{Spec} A / k)^{\mathrm{an}}`
+  composing a seminorm with it, contravariantly functorially and over $`M(k)`.
 * {forward}`TauCeti.AffineAnalytification.toPrimeSpectrum`: the continuous kernel map
-  `(Spec A / k)^an → Spec A`, sending a point to the prime ideal on which it vanishes, compatible
-  with {forward}`TauCeti.AffineAnalytification.comap` and {name}`PrimeSpectrum.comap`.
+  $`(\operatorname{Spec} A / k)^{\mathrm{an}} \to \operatorname{Spec} A`, sending a point to the
+  prime ideal on which it vanishes, compatible with {forward}`TauCeti.AffineAnalytification.comap`
+  and {name}`PrimeSpectrum.comap`.
 * {forward}`TauCeti.AffineAnalytification.localizationHomeomorph`: for a localization $`B` of $`A`
   at a submonoid $`M`, {forward}`TauCeti.AffineAnalytification.comap` is a homeomorphism from
-  `(Spec B / k)^an` onto the points that do not vanish on $`M`. For $`B = A_f` this is an open
-  embedding onto the preimage of the principal open set $`D(f)`
+  $`(\operatorname{Spec} B / k)^{\mathrm{an}}` onto the points that do not vanish on $`M`. For
+  $`B = A_f` this is an open embedding onto the preimage of the principal open set $`D(f)`
   ({forward}`TauCeti.AffineAnalytification.isOpenEmbedding_comap_of_isLocalization_away`), along
   which the affine charts of a scheme glue.
 * {forward}`TauCeti.AffineAnalytification.instT2Space`: the analytification is Hausdorff.
@@ -65,8 +69,9 @@ over $`k`. This file develops them as such:
   type over $`k` the analytification is locally compact and σ-compact
   ({forward}`TauCeti.AffineAnalytification.instWeaklyLocallyCompactSpace`,
   {forward}`TauCeti.AffineAnalytification.instSigmaCompactSpace`).
-* {forward}`TauCeti.AffineAnalytification.gaussPoint`: the Gauss point `∑ aᵢ Tⁱ ↦ maxᵢ x aᵢ * r ^ i`
-  of radius $`r` of the analytic affine line over a nonarchimedean point $`x` of $`M(k)`. Its kernel
+* {forward}`TauCeti.AffineAnalytification.gaussPoint`: the Gauss point
+  $`\sum_i a_i T^i \mapsto \max_i x(a_i) \cdot r^i` of radius $`r` of the analytic affine line over
+  a nonarchimedean point $`x` of $`M(k)`. Its kernel
   ({forward}`TauCeti.AffineAnalytification.mem_toPrimeSpectrum_gaussPoint_asIdeal`) is zero when
   $`x` has trivial kernel, so it lies over the generic point of the affine line: the analytification
   has more points than the closed points of $`\operatorname{Spec} A`.
@@ -87,10 +92,11 @@ open Set Topology
 
 namespace TauCeti
 
-/-- The Berkovich analytification `(Spec A / k)^an` of the affine scheme $`\operatorname{Spec} A`
-over a seminormed commutative ring {lean}`k`: the multiplicative seminorms on the {lean}`k`-algebra
-{lean}`A` whose restriction to {lean}`k` is dominated by the norm of {lean}`k`. Its topology, the
-topology of pointwise convergence, is {forward}`TauCeti.AffineAnalytification.instTopologicalSpace`.
+/-- The Berkovich analytification $`(\operatorname{Spec} A / k)^{\mathrm{an}}` of the affine scheme
+$`\operatorname{Spec} A` over a seminormed commutative ring {lean}`k`: the multiplicative seminorms
+on the {lean}`k`-algebra {lean}`A` whose restriction to {lean}`k` is dominated by the norm of
+{lean}`k`. Its topology, the topology of pointwise convergence, is
+{forward}`TauCeti.AffineAnalytification.instTopologicalSpace`.
 -/
 structure AffineAnalytification (k A : Type*) [SeminormedCommRing k] [CommRing A]
     [Algebra k A] where
@@ -147,7 +153,7 @@ theorem apply_algebraMap_le (x : AffineAnalytification k A) (c : k) :
 /-! ### The topology of pointwise convergence -/
 
 /-- The topology of pointwise convergence on the analytification, induced by the evaluation map
-`(Spec A / k)^an → (A → ℝ)`. -/
+$`(\operatorname{Spec} A / k)^{\mathrm{an}} \to (A \to \mathbb{R})`. -/
 instance instTopologicalSpace : TopologicalSpace (AffineAnalytification k A) :=
   .induced (fun x : AffineAnalytification k A => (x : A → ℝ)) inferInstance
 
@@ -172,7 +178,8 @@ theorem continuous_eval (a : A) : Continuous fun x : AffineAnalytification k A =
   (_root_.continuous_apply a).comp continuous_coe
 
 /-- The image of the evaluation map: the functions underlying multiplicative seminorms
-({name}`MulRingSeminorm.range_coe`) with `v (algebraMap k A c) ≤ ‖c‖` for every $`c : k`. -/
+({name}`MulRingSeminorm.range_coe`) with $`v(\operatorname{algebraMap}(k, A, c)) \le \|c\|` for
+every $`c : k`. -/
 theorem range_coe : range (fun x : AffineAnalytification k A => (x : A → ℝ)) =
     range (fun p : MulRingSeminorm A => (p : A → ℝ)) ∩
       {v | ∀ c : k, v (algebraMap k A c) ≤ ‖c‖} := by
@@ -201,7 +208,8 @@ instance instT2Space : T2Space (AffineAnalytification k A) :=
 
 /-! ### The structure map to the Berkovich spectrum of the base -/
 
-/-- The structure map `(Spec A / k)^an → M(k)`, restricting a point to {lean}`k`. -/
+/-- The structure map $`(\operatorname{Spec} A / k)^{\mathrm{an}} \to M(k)`, restricting a point to
+{lean}`k`. -/
 noncomputable def toSpectrum : C(AffineAnalytification k A, Spectrum k) where
   toFun x := ⟨x.toMulRingSeminorm.comp (algebraMap k A), fun c => by
     simpa using x.apply_algebraMap_le c⟩
@@ -215,9 +223,10 @@ theorem toSpectrum_apply (x : AffineAnalytification k A) (c : k) :
 
 /-! ### Functoriality -/
 
-/-- The continuous map `(Spec B / k)^an → (Spec A / k)^an`, $`x \mapsto x \circ f`, induced by a
-{lean}`k`-algebra homomorphism {lean}`f : A →ₐ[k] B`, that is by the morphism
-$`\operatorname{Spec} B \to \operatorname{Spec} A`. -/
+/-- The continuous map
+$`(\operatorname{Spec} B / k)^{\mathrm{an}} \to (\operatorname{Spec} A / k)^{\mathrm{an}}`,
+$`x \mapsto x \circ f`, induced by a {lean}`k`-algebra homomorphism {lean}`f : A →ₐ[k] B`, that is
+by the morphism $`\operatorname{Spec} B \to \operatorname{Spec} A`. -/
 noncomputable def comap (f : A →ₐ[k] B) :
     C(AffineAnalytification k B, AffineAnalytification k A) where
   toFun x := ⟨x.toMulRingSeminorm.comp f.toRingHom, fun c => by
@@ -267,8 +276,8 @@ theorem spectrumHomeomorph_symm_apply (y : Spectrum k) (c : k) :
 
 /-! ### The kernel map to the prime spectrum -/
 
-/-- The kernel map `(Spec A / k)^an → Spec A`, sending a point to the prime ideal of the elements
-on which it vanishes. -/
+/-- The kernel map $`(\operatorname{Spec} A / k)^{\mathrm{an}} \to \operatorname{Spec} A`, sending a
+point to the prime ideal of the elements on which it vanishes. -/
 noncomputable def toPrimeSpectrum : C(AffineAnalytification k A, PrimeSpectrum A) where
   toFun x := ⟨x.toMulRingSeminorm.ker, inferInstance⟩
   continuous_toFun := PrimeSpectrum.isTopologicalBasis_basic_opens.continuous_iff.mpr <| by
@@ -461,12 +470,12 @@ open Polynomial
 
 variable {k : Type*} [SeminormedCommRing k]
 
-/-- The Gauss point of radius $`r > 0` of the analytic affine line `(𝔸¹_k / k)^an` over a
-nonarchimedean point {lean}`x` of $`M(k)`: the point `∑ aᵢ Tⁱ ↦ maxᵢ x aᵢ * r ^ i` of the
-analytification of $`\operatorname{Spec} k[T]` ({name}`MulRingSeminorm.gaussNorm`). It lies over
-{lean}`x`, and its kernel consists of the polynomials with all coefficients in the kernel of
-{lean}`x`; so when {lean}`x` has trivial kernel, the Gauss point lies over the generic point of the
-affine line. -/
+/-- The Gauss point of radius $`r > 0` of the analytic affine line
+$`(\mathbb{A}^1_k / k)^{\mathrm{an}}` over a nonarchimedean point {lean}`x` of $`M(k)`: the point
+$`\sum_i a_i T^i \mapsto \max_i x(a_i) \cdot r^i` of the analytification of
+$`\operatorname{Spec} k[T]` ({name}`MulRingSeminorm.gaussNorm`). It lies over {lean}`x`, and its
+kernel consists of the polynomials with all coefficients in the kernel of {lean}`x`; so when
+{lean}`x` has trivial kernel, the Gauss point lies over the generic point of the affine line. -/
 noncomputable def gaussPoint (x : Spectrum k) (hx : IsNonarchimedean x) (r : ℝ) (hr : 0 < r) :
     AffineAnalytification k k[X] :=
   ⟨x.toMulRingSeminorm.gaussNorm (by rwa [Spectrum.coe_toMulRingSeminorm]) r hr, fun c => by
@@ -528,12 +537,15 @@ variable {k A B : Type*} [SeminormedCommRing k] [CommRing A] [Algebra k A] [Comm
   [Algebra k B] (v : Spectrum k)
 
 /-- *The fibre of the analytification over a point of the base.* For a point {lean}`v` of $`M(k)`
-with completed residue field $`\mathcal{H}(v)`, the points of `(Spec A / k)^an` lying over {lean}`v`
-form a subspace homeomorphic to the analytification `(Spec (ℋ(v) ⊗[k] A) / ℋ(v))^an` of the base
+with completed residue field $`\mathcal{H}(v)`, the points of
+$`(\operatorname{Spec} A / k)^{\mathrm{an}}` lying over {lean}`v` form a subspace homeomorphic to
+the analytification
+$`(\operatorname{Spec}(\mathcal{H}(v) \otimes_{k} A) / \mathcal{H}(v))^{\mathrm{an}}` of the base
 change of $`\operatorname{Spec} A` to $`\mathcal{H}(v)`, a {lean}`k`-algebra through the scoped
 instance of {name}`MulRingSeminorm`. A point $`x` goes to its unique extension, with
-`h ⊗ₜ a ↦ ‖h‖ * x a` ({forward}`TauCeti.AffineAnalytification.fiberHomeomorph_apply_tmul`), and the
-inverse restricts along `a ↦ 1 ⊗ₜ a`
+$`h \otimes a \mapsto \|h\| \cdot x(a)`
+({forward}`TauCeti.AffineAnalytification.fiberHomeomorph_apply_tmul`), and the inverse restricts
+along {lean}`fun a : A => (1 : v.toMulRingSeminorm.ResidueField) ⊗ₜ[k] a`
 ({forward}`TauCeti.AffineAnalytification.fiberHomeomorph_symm_apply`). This is
 {name}`MulRingSeminorm.residueFieldBaseChangeEquiv` together with the continuity of both directions.
 -/
@@ -562,8 +574,8 @@ noncomputable def fiberHomeomorph :
     MulRingSeminorm.continuous_residueFieldBaseChangeEquiv_symm_apply v.toMulRingSeminorm
       (fun t => continuous_eval t) a).subtype_mk _
 
-/-- The point of the base change corresponding to {lean}`x` takes the value `‖h‖ * x a` at
-`h ⊗ₜ a`. -/
+/-- The point of the base change corresponding to {lean}`x` takes the value $`\|h\| \cdot x(a)` at
+{lean}`h ⊗ₜ[k] a`. -/
 @[simp]
 theorem fiberHomeomorph_apply_tmul (x : {x : AffineAnalytification k A // toSpectrum x = v})
     (h : v.toMulRingSeminorm.ResidueField) (a : A) :
@@ -571,7 +583,7 @@ theorem fiberHomeomorph_apply_tmul (x : {x : AffineAnalytification k A // toSpec
   MulRingSeminorm.residueFieldBaseChangeEquiv_apply_tmul _ _ h a
 
 /-- The inverse of {name}`TauCeti.AffineAnalytification.fiberHomeomorph` restricts a point along
-`a ↦ 1 ⊗ₜ a`. -/
+{lean}`fun a : A => (1 : v.toMulRingSeminorm.ResidueField) ⊗ₜ[k] a`. -/
 @[simp]
 theorem fiberHomeomorph_symm_apply
     (z : AffineAnalytification v.toMulRingSeminorm.ResidueField
@@ -591,7 +603,8 @@ theorem fiberHomeomorph_comap (f : A →ₐ[k] B)
   (fiberHomeomorph v).symm.injective <| Subtype.ext <| ext fun a => by simp
 
 /-- *Completed residue fields along the fibre identification.* For a point {lean}`x` of
-`(Spec A / k)^an` over {lean}`v`, restriction along `a ↦ 1 ⊗ₜ a` identifies the completed residue
+$`(\operatorname{Spec} A / k)^{\mathrm{an}}` over {lean}`v`, restriction along
+{lean}`fun a : A => (1 : v.toMulRingSeminorm.ResidueField) ⊗ₜ[k] a` identifies the completed residue
 field of the corresponding point {lean}`TauCeti.AffineAnalytification.fiberHomeomorph v x` of the
 base change with $`\mathcal{H}(x)`, isometrically
 ({forward}`TauCeti.AffineAnalytification.norm_fiberResidueFieldEquiv`). This is
@@ -605,7 +618,8 @@ noncomputable def fiberResidueFieldEquiv
     (fun h => by simp) fun a => by simp
 
 /-- The identification of completed residue fields sends the value of {lean}`a` at {lean}`x` to the
-value of `1 ⊗ₜ a` at the corresponding point of the base change. -/
+value of {lean}`(1 : v.toMulRingSeminorm.ResidueField) ⊗ₜ[k] a` at the corresponding point of the
+base change. -/
 @[simp]
 theorem fiberResidueFieldEquiv_residueMap
     (x : {x : AffineAnalytification k A // toSpectrum x = v}) (a : A) :

@@ -20,86 +20,96 @@ import TauCeti.MeasureTheory.Function.Lp.Const
 import TauCeti.MeasureTheory.Function.Lp.ContinuousLinearEquiv
 import TauCeti.MeasureTheory.Function.Lp.Linfty.Deriv
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral flow of the asymptotic operators of a family of chords
 
-Let `X` be a finite-dimensional real inner product space with an invertible skew-adjoint operator
-`J`, such as `ℂⁿ` with multiplication by `i`, and let `F₀` and `F₁` be subspaces of `X` isotropic
-for `ω(u, v) = ⟪J u, v⟫`, with `dim F₀ + dim F₁ = dim X`, such as two Lagrangian subspaces. For a
-`J`-symmetric coefficient `A` represented by a continuous path `S`, the operator
+Let $`X` be a finite-dimensional real inner product space with an invertible skew-adjoint operator
+$`J`, such as $`\mathbb{C}^n` with multiplication by $`i`, and let $`F_0` and $`F_1` be subspaces of
+$`X` isotropic for $`\omega(u, v) = \langle J u, v \rangle`, with $`\dim F_0 + \dim F_1 = \dim X`,
+such as two Lagrangian subspaces. For a $`J`-symmetric coefficient $`A` represented by a continuous
+path $`S`, the operator
 
-`B = J (d/dt - A) : (w, w') ↦ J (w' - A w)`
+$`B = J (d/dt - A) : (w, w') \mapsto J (w' - A w)`
 
-from the Sobolev space `TauCeti.PathSobolev.H1 F₀ F₁` of paths with `w 0 ∈ F₀` and `w 1 ∈ F₁` to
-`L²((0, 1], X)` is the asymptotic operator of the stationary Floer strip over a chord from `F₀` to
-`F₁`. It is symmetric through the compact value map `ι : H1 F₀ F₁ → L²`
-(`TauCeti.PathSobolev.inner_compLpL_comp_boundaryValueOperator_valueL` and
-`TauCeti.PathSobolev.isCompactOperator_valueL`), so paths `μ ↦ B_μ` of such operators have a
-spectral flow `TauCeti.domainSpectralFlow ι B a b`. This file computes it from the propagators
-`Ψ_μ = dysonSeriesLeft (S μ)` of the equations `w' = S μ w`.
+from the Sobolev space $`\operatorname{H1}(F_0, F_1)` of paths with $`w 0 \in F_0` and
+$`w 1 \in F_1` to $`L^2((0, 1], X)` is the asymptotic operator of the stationary Floer strip over a
+chord from $`F_0` to $`F_1`. It is symmetric through the compact value map
+$`\iota : H_1 F_0 F_1 \to L^2`
+({name}`TauCeti.PathSobolev.inner_compLpL_comp_boundaryValueOperator_valueL` and
+{name}`TauCeti.PathSobolev.isCompactOperator_valueL`), so paths $`\mu \mapsto B_{\mu}` of such
+operators have a spectral flow {name}`TauCeti.domainSpectralFlow` ι B a b. This file computes it
+from the propagators $`\Psi_{\mu} = \operatorname{dysonSeriesLeft}(S(\mu))` of the equations
+$`w' = S \mu w`.
 
-* **Invertible shifts.** Some real shift `c ι - B` is invertible
-  (`TauCeti.PathSobolev.exists_isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator`),
-  as the common-domain spectral flow requires. If `J K = 1`, the shift
-  `c ι - B = -J (d/dt - (A + c K))` is again the operator of a chord
-  (`TauCeti.PathSobolev.smul_valueL_sub_compLpL_comp_boundaryValueOperator`), so for invertible
-  `J` the shift is invertible exactly when `d/dt - (A + c K)` is
-  (`TauCeti.PathSobolev.isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator_iff`).
+* *Invertible shifts.* Some real shift $`c \iota - B` is invertible
+  ({forward}`TauCeti.PathSobolev.exists_isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator`),
+  as the common-domain spectral flow requires. If $`J K = 1`, the shift
+  $`c \iota - B = -J (d/dt - (A + c K))` is again the operator of a chord
+  ({forward}`TauCeti.PathSobolev.smul_valueL_sub_compLpL_comp_boundaryValueOperator`), so for
+  invertible $`J` the shift is invertible exactly when $`d/dt - (A + c K)` is
+  ({forward}`TauCeti.PathSobolev.isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator_iff`).
   The operator of a chord is invertible as soon as it is injective
-  (`TauCeti.PathSobolev.isInvertible_boundaryValueOperator_iff_injective`), and the shift is
-  injective for all `c` outside the countable set of real eigenvalues of the symmetric pencil
-  `B x = c ι x`
-  (`ContinuousLinearMap.countable_setOf_exists_ne_zero_apply_eq_ofReal_smul`).
-* **The kernel.** The kernel of `B` consists of the classical solutions `t ↦ Ψ(t) v` of `w' = S w`
-  with `v ∈ F₀` and `Ψ(1) v ∈ F₁` (`TauCeti.PathSobolev.kerCompLpLCompBoundaryValueOperatorEquiv`),
-  so it is finite-dimensional
-  (`TauCeti.PathSobolev.finiteDimensional_ker_compLpL_comp_boundaryValueOperator`).
-  An element `x` of the kernel solves `w' - (A + c K) w = -c K w` for an invertible shift, and the
-  classical solution of this boundary value problem has `x` as its jet.
-* **The crossing form.** For a family `S μ r` with jointly continuous parameter derivative
-  `S' μ r`, the classes `A μ` in `L∞` have the derivative `A' μ`, the class of `S' μ`, since the
-  difference quotients converge uniformly on `[0, 1]`
-  (`TauCeti.hasDerivAt_Lp_top_of_ae_eq_of_continuousOn`). The operators `B_μ` depend
-  affinely on `A μ` and have the derivative `-J A' μ ι`. Through the kernel equivalence, the
-  crossing form `x ↦ ⟪-J (A' μ x), ι x⟫` of the path at `μ` becomes
-  `v ↦ ω(Ψ_μ(1) v, ∂_μ Ψ_μ(1) v)` for a symplectic form with `ω(u, v) = ⟪J u, v⟫`
-  (`TauCeti.PathSobolev.equivalent_lagrangianCrossingForm_domainCrossingForm`): along
-  `ζ = Ψ_μ(·) v` the `L²` pairing is `∫₀¹ ω(ζ, ∂_μ S ζ)`, which is `ω(Ψ_μ(1) v, ∂_μ Ψ_μ(1) v)`
-  since the propagators preserve `ω`
-  (`TauCeti.apply_dysonSeriesLeft_apply_deriv_dysonSeriesLeft_apply_eq_integral`). This is the
-  crossing form `TauCeti.SymplecticForm.lagrangianCrossingForm` of the path of subspaces
-  `μ ↦ Ψ_μ(1) F₀`, framed by `Ψ_μ(1)` on `F₀`, relative to `F₁`.
-* **The regular-crossing formula.** Hence the spectral flow of `μ ↦ B_μ` over `[a, b]`, between
-  nondegenerate chords and with regular crossings, is the sum over the crossings of the signatures
-  of these finite-dimensional forms
-  (`TauCeti.PathSobolev.domainSpectralFlow_compLpL_comp_boundaryValueOperator_eq_finsum`), an
-  instance of `TauCeti.domainSpectralFlow_eq_finsum_sigPos_sub_sigNeg_domainCrossingForm` whose
-  hypotheses on the operators are all discharged here.
+  ({name}`TauCeti.PathSobolev.isInvertible_boundaryValueOperator_iff_injective`), and the shift is
+  injective for all $`c` outside the countable set of real eigenvalues of the symmetric pencil
+  $`B x = c \iota x`
+  ({name}`ContinuousLinearMap.countable_setOf_exists_ne_zero_apply_eq_ofReal_smul`).
+* *The kernel.* The kernel of $`B` consists of the classical solutions $`t \mapsto \Psi(t) v` of
+  $`w' = S w` with $`v \in F_0` and $`\Psi(1) v \in F_1`
+  ({forward}`TauCeti.PathSobolev.kerCompLpLCompBoundaryValueOperatorEquiv`), so it is
+  finite-dimensional
+  ({forward}`TauCeti.PathSobolev.finiteDimensional_ker_compLpL_comp_boundaryValueOperator`). An
+  element $`x` of the kernel solves $`w' - (A + c K) w = -c K w` for an invertible shift, and the
+  classical solution of this boundary value problem has $`x` as its jet.
+* *The crossing form.* For a family $`S \mu r` with jointly continuous parameter derivative
+  $`S' \mu r`, the classes $`A \mu` in $`L^\infty` have the derivative $`A' \mu`, the class of
+  $`S' \mu`, since the difference quotients converge uniformly on $`[0, 1]`
+  ({name}`TauCeti.hasDerivAt_Lp_top_of_ae_eq_of_continuousOn`). The operators $`B_{\mu}` depend
+  affinely on $`A \mu` and have the derivative $`-J A' \mu \iota`. Through the kernel equivalence,
+  the crossing form $`x \mapsto \langle -J (A' \mu x), \iota x \rangle` of the path at $`\mu`
+  becomes $`v \mapsto \omega(\Psi_{\mu}(1) v, \partial_{\mu} \Psi_{\mu}(1) v)` for a symplectic form
+  with $`\omega(u, v) = \langle J u, v \rangle`
+  ({forward}`TauCeti.PathSobolev.equivalent_lagrangianCrossingForm_domainCrossingForm`): along
+  $`\zeta = \Psi_{\mu}(\cdot) v` the $`L^2` pairing is
+  $`\int_0^1 \omega(\zeta, \partial_{\mu} S \zeta)`, which is
+  $`\omega(\Psi_{\mu}(1) v, \partial_{\mu} \Psi_{\mu}(1) v)` since the propagators preserve
+  $`\omega` ({name}`TauCeti.apply_dysonSeriesLeft_apply_deriv_dysonSeriesLeft_apply_eq_integral`).
+  This is the crossing form {name}`TauCeti.SymplecticForm.lagrangianCrossingForm` of the path of
+  subspaces $`\mu \mapsto \Psi_{\mu}(1) F_0`, framed by $`\Psi_{\mu}(1)` on $`F_0`, relative to
+  $`F_1`.
+* *The regular-crossing formula.* Hence the spectral flow of $`\mu \mapsto B_{\mu}` over $`[a, b]`,
+  between nondegenerate chords and with regular crossings, is the sum over the crossings of the
+  signatures of these finite-dimensional forms
+  ({forward}`TauCeti.PathSobolev.domainSpectralFlow_compLpL_comp_boundaryValueOperator_eq_finsum`),
+  an instance of {name}`TauCeti.domainSpectralFlow_eq_finsum_sigPos_sub_sigNeg_domainCrossingForm`
+  whose hypotheses on the operators are all discharged here.
 
 ## Main definitions
 
-* `TauCeti.PathSobolev.kerCompLpLCompBoundaryValueOperatorEquiv`: the kernel of `J (d/dt - A)` is
-  isomorphic to `{v ∈ F₀ | Ψ(1) v ∈ F₁}`.
+* {forward}`TauCeti.PathSobolev.kerCompLpLCompBoundaryValueOperatorEquiv`: the kernel of
+  $`J (d/dt - A)` is isomorphic to $`\{v \in F_0 \mid \Psi(1) v \in F_1\}`.
 
 ## Main results
 
-* `TauCeti.PathSobolev.exists_isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator`:
+* {forward}`TauCeti.PathSobolev.exists_isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator`:
   the asymptotic operator of a chord has an invertible real shift.
-* `TauCeti.PathSobolev.equivalent_lagrangianCrossingForm_domainCrossingForm`: the crossing form of
-  a path of asymptotic operators of chords is equivalent to the crossing form of the path of
-  Lagrangian subspaces `μ ↦ Ψ_μ(1) F₀` relative to `F₁`.
-* `TauCeti.PathSobolev.domainSpectralFlow_compLpL_comp_boundaryValueOperator_eq_finsum`: the
-  regular-crossing formula for the spectral flow of a path of asymptotic operators of chords.
+* {forward}`TauCeti.PathSobolev.equivalent_lagrangianCrossingForm_domainCrossingForm`: the crossing
+  form of a path of asymptotic operators of chords is equivalent to the crossing form of the path of
+  Lagrangian subspaces $`\mu \mapsto \Psi_{\mu}(1) F_0` relative to $`F_1`.
+* {forward}`TauCeti.PathSobolev.domainSpectralFlow_compLpL_comp_boundaryValueOperator_eq_finsum`:
+  the regular-crossing formula for the spectral flow of a path of asymptotic operators of chords.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, Theorem 4.21 (the regular-crossing formula) and Section 5 (the operators
-  `J (d/dt) + S(t)` with Lagrangian boundary conditions and the crossing forms of their
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, Theorem 4.21 (the regular-crossing formula) and Section 5 (the operators
+  $`J (d/dt) + S(t)` with Lagrangian boundary conditions and the crossing forms of their
   fundamental solutions).
-* A. Floer, *Morse theory for Lagrangian intersections*, J. Differential Geom. **28** (1988),
-  513–547 (the operator `J d/dt` with Lagrangian boundary conditions).
+* A. Floer, _Morse theory for Lagrangian intersections_, J. Differential Geom. *28* (1988),
+  513–547 (the operator $`J \, d/dt` with Lagrangian boundary conditions).
 -/
 
 public section
@@ -120,8 +130,9 @@ variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] {J : X →
 
 /-! ### Invertible shifts -/
 
-/-- **A shift of the operator of a chord is the operator of a chord.** If `J K = 1`, then
-`c ι - J (d/dt - A) = -J (d/dt - (A + c K))` on `H1 F₀ F₁`, where `ι` is the value map. -/
+/-- *A shift of the operator of a chord is the operator of a chord.* If $`J K = 1`, then
+$`c \iota - J (d/dt - A) = -J (d/dt - (A + c K))` on {lean}`H1 F₀ F₁`, where $`\iota` is the value
+map. -/
 theorem smul_valueL_sub_compLpL_comp_boundaryValueOperator {K : X →L[ℝ] X}
     (hJK : ∀ v, J (K v) = v) (A : Lp (X →L[ℝ] X) ∞ μ₁) (c : ℝ) :
     c • valueL F₀ F₁ - (J.compLpL 2 μ₁).comp (boundaryValueOperator F₀ F₁ A) =
@@ -137,9 +148,9 @@ theorem smul_valueL_sub_compLpL_comp_boundaryValueOperator {K : X →L[ℝ] X}
     map_sub, hJK']
   abel
 
-/-- If `J K = 1` and `J` is invertible, the shift `c ι - J (d/dt - A)` on `H1 F₀ F₁`, where `ι` is
-the value map, is invertible exactly when the operator `d/dt - (A + c K)` of the shifted chord
-is. -/
+/-- If $`J K = 1` and {lean}`J` is invertible, the shift $`c \iota - J (d/dt - A)` on
+{lean}`H1 F₀ F₁`, where $`\iota` is the value map, is invertible exactly when the operator
+$`d/dt - (A + c K)` of the shifted chord is. -/
 theorem isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator_iff
     {K : X →L[ℝ] X} (hJinv : J.IsInvertible) (hJK : ∀ v, J (K v) = v)
     (A : Lp (X →L[ℝ] X) ∞ μ₁) (c : ℝ) :
@@ -151,10 +162,11 @@ theorem isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator_iff
 
 variable [FiniteDimensional ℝ X]
 
-/-- **The asymptotic operator of a chord has an invertible shift.** Let `J` be skew-adjoint and
-invertible, let `F₀` and `F₁` be isotropic for `⟪J ·, ·⟫` with `dim F₀ + dim F₁ = dim X`, and let
-the coefficient `A` be `J`-symmetric and represented by a continuous path. Then some real shift
-`c ι - J (d/dt - A)` of `J (d/dt - A)` is invertible, where `ι` is the value map. -/
+/-- *The asymptotic operator of a chord has an invertible shift.* Let {lean}`J` be skew-adjoint and
+invertible, let {lean}`F₀` and {lean}`F₁` be isotropic for $`\langle J \cdot, \cdot \rangle` with
+$`\dim F_0 + \dim F_1 = \dim X`, and let the coefficient {lean}`A` be {lean}`J`-symmetric and
+represented by a continuous path. Then some real shift $`c \iota - J (d/dt - A)` of $`J (d/dt - A)`
+is invertible, where $`\iota` is the value map. -/
 theorem exists_isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator
     (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫) (hJinv : J.IsInvertible)
     (hF₀ : ∀ u ∈ F₀, ∀ v ∈ F₀, ⟪J u, v⟫ = 0) (hF₁ : ∀ u ∈ F₁, ∀ v ∈ F₁, ⟪J u, v⟫ = 0)
@@ -186,8 +198,8 @@ theorem exists_isInvertible_smul_valueL_sub_compLpL_comp_boundaryValueOperator
   rw [smul_valueL_sub_compLpL_comp_boundaryValueOperator hJinv.self_apply_inverse, neg_apply,
     neg_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, hxy]
 
-/-- At a nondegenerate chord, `Ψ(1) F₀ ∩ F₁ = 0`, the operator `J (d/dt - A)` of an injective `J`
-is injective. -/
+/-- At a nondegenerate chord, $`\Psi(1) F_0 \cap F_1 = 0`, the operator $`J (d/dt - A)` of an
+injective {lean}`J` is injective. -/
 theorem ker_compLpL_comp_boundaryValueOperator_eq_bot (hJ : Injective J)
     {A : Lp (X →L[ℝ] X) ∞ μ₁} {S : ℝ → X →L[ℝ] X} (hA : A =ᵐ[μ₁] S) (hS : Continuous S)
     (hP : Disjoint (F₀.map (↑(dysonSeriesLeft S 1) : X →ₗ[ℝ] X)) F₁) :
@@ -208,8 +220,9 @@ theorem ker_compLpL_comp_boundaryValueOperator_eq_bot (hJ : Injective J)
 variable {S : ℝ → X →L[ℝ] X}
 
 variable (F₀ F₁) in
-/-- The classical solutions `t ↦ Ψ(t) v` of `w' = S w` with `v ∈ F₀` and `Ψ(1) v ∈ F₁`, for the
-propagator `Ψ = dysonSeriesLeft S`, as paths with boundary values in `F₀` and `F₁`. -/
+/-- The classical solutions $`t \mapsto \Psi(t) v` of $`w' = S w` with $`v \in F_0` and
+$`\Psi(1) v \in F_1`, for the propagator $`\Psi = \operatorname{dysonSeriesLeft}(S)`, as paths with
+boundary values in {lean}`F₀` and {lean}`F₁`. -/
 private def solutionPath (hS : Continuous S) :
     ↥(F₁.comap ((↑(dysonSeriesLeft S 1) : X →ₗ[ℝ] X) ∘ₗ F₀.subtype)) →ₗ[ℝ] boundaryPath F₀ F₁ where
   toFun v := ⟨fun t ↦ dysonSeriesLeft S t (v : F₀), mem_boundaryPath_of_hasDerivAt hS
@@ -218,14 +231,14 @@ private def solutionPath (hS : Continuous S) :
   map_add' u v := Subtype.ext (funext fun t ↦ map_add _ _ _)
   map_smul' c v := Subtype.ext (funext fun t ↦ map_smul _ _ _)
 
-/-- The classical solution of an initial value `v` is the path `t ↦ Ψ(t) v`. -/
+/-- The classical solution of an initial value {lean}`v` is the path $`t \mapsto \Psi(t) v`. -/
 @[simp]
 private theorem coe_solutionPath (hS : Continuous S)
     (v : ↥(F₁.comap ((↑(dysonSeriesLeft S 1) : X →ₗ[ℝ] X) ∘ₗ F₀.subtype))) :
     (solutionPath F₀ F₁ hS v : ℝ → X) = fun t ↦ dysonSeriesLeft S t (v : F₀) :=
   rfl
 
-/-- The jets of the classical solutions lie in the kernel of `J (d/dt - A)`. -/
+/-- The jets of the classical solutions lie in the kernel of $`J (d/dt - A)`. -/
 private theorem jetH1_solutionPath_mem_ker {A : Lp (X →L[ℝ] X) ∞ μ₁} (hA : A =ᵐ[μ₁] S)
     (hS : Continuous S) (v : ↥(F₁.comap ((↑(dysonSeriesLeft S 1) : X →ₗ[ℝ] X) ∘ₗ F₀.subtype))) :
     jetH1 F₀ F₁ (solutionPath F₀ F₁ hS v) ∈
@@ -237,7 +250,7 @@ private theorem jetH1_solutionPath_mem_ker {A : Lp (X →L[ℝ] X) ∞ μ₁} (h
     boundaryValueOperator_jetH1_of_hasDerivAt (w := solutionPath F₀ F₁ hS v) hA hS
       continuous_zero hw, MemLp.toLp_zero, map_zero]
 
-/-- The classical solution with initial value `v` vanishes in `L²` only for `v = 0`. -/
+/-- The classical solution with initial value $`v` vanishes in $`L^2` only for $`v = 0`. -/
 private theorem injective_jetH1_comp_solutionPath (hS : Continuous S) :
     Injective ((jetH1 F₀ F₁).comp (solutionPath F₀ F₁ hS)) := by
   refine (injective_iff_map_eq_zero _).2 fun v hv ↦ ?_
@@ -254,10 +267,11 @@ private theorem injective_jetH1_comp_solutionPath (hS : Continuous S) :
     ← dysonSeries_neg_mul_dysonSeriesLeft hS t, mul_apply_eq_comp]
   rw [ht, map_zero]
 
-/-- **Elements of the kernel are classical.** Every element `x` of the kernel of `J (d/dt - A)` is
-the jet of a classical path `w` with boundary values in `F₀` and `F₁` which solves `w' = S w` on
-`[0, 1]`. Its continuous value `v` solves the shifted problem `w' - (A + c K) w = -c K v` for an
-invertible shift, whose classical solution has `x` as its jet. -/
+/-- *Elements of the kernel are classical.* Every element {lean}`x` of the kernel of $`J (d/dt - A)`
+is the jet of a classical path $`w` with boundary values in {lean}`F₀` and {lean}`F₁` which solves
+$`w' = S w` on $`[0, 1]`. Its continuous value $`v` solves the shifted problem
+$`w' - (A + c K) w = -c K v` for an invertible shift, whose classical solution has {lean}`x` as its
+jet. -/
 private theorem exists_eq_jetH1_of_mem_ker (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫)
     (hJinv : J.IsInvertible) (hF₀ : ∀ u ∈ F₀, ∀ v ∈ F₀, ⟪J u, v⟫ = 0)
     (hF₁ : ∀ u ∈ F₁, ∀ v ∈ F₁, ⟪J u, v⟫ = 0)
@@ -312,9 +326,9 @@ private theorem exists_eq_jetH1_of_mem_ker (hJ : ∀ u v : X, ⟪J u, v⟫ = -�
   refine ⟨w, hwB, hxw, fun t ht ↦ ((hw t).hasDerivWithinAt (s := Icc 0 1)).congr_deriv ?_⟩
   simp [f, hwv ht]
 
-/-- **Elements of the kernel are classical solutions.** Every element of the kernel of
-`J (d/dt - A)` is the jet of a classical solution `t ↦ Ψ(t) v` of `w' = S w` with `v ∈ F₀` and
-`Ψ(1) v ∈ F₁`. -/
+/-- *Elements of the kernel are classical solutions.* Every element of the kernel of $`J (d/dt - A)`
+is the jet of a classical solution $`t \mapsto \Psi(t) v` of $`w' = S w` with $`v \in F_0` and
+$`\Psi(1) v \in F_1`. -/
 private theorem exists_jetH1_solutionPath_eq (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫)
     (hJinv : J.IsInvertible) (hF₀ : ∀ u ∈ F₀, ∀ v ∈ F₀, ⟪J u, v⟫ = 0)
     (hF₁ : ∀ u ∈ F₁, ∀ v ∈ F₁, ⟪J u, v⟫ = 0)
@@ -352,12 +366,14 @@ variable (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫) (hJinv : J.IsInvertibl
   {A : Lp (X →L[ℝ] X) ∞ μ₁} (hA : A =ᵐ[μ₁] S) (hS : Continuous S)
   (hSymm : ∀ᵐ t ∂μ₁, ∀ u v : X, ⟪A t u, J v⟫ = ⟪J u, A t v⟫)
 
-/-- **The kernel of the asymptotic operator of a chord.** Let `J` be skew-adjoint and invertible,
-let `F₀` and `F₁` be isotropic for `⟪J ·, ·⟫` with `dim F₀ + dim F₁ = dim X`, and let the
-coefficient `A` be `J`-symmetric and represented by a continuous path `S`, with propagator
-`Ψ = dysonSeriesLeft S`. Then the kernel of `J (d/dt - A)` on `H1 F₀ F₁` is isomorphic to the space
-of initial values `v ∈ F₀` with `Ψ(1) v ∈ F₁`, by sending `v` to the jet of `t ↦ Ψ(t) v`
-(`TauCeti.PathSobolev.valueL_kerCompLpLCompBoundaryValueOperatorEquiv`). -/
+/-- *The kernel of the asymptotic operator of a chord.* Let {lean}`J` be skew-adjoint and
+invertible, let {lean}`F₀` and {lean}`F₁` be isotropic for $`\langle J \cdot, \cdot \rangle` with
+$`\dim F_0 + \dim F_1 = \dim X`, and let the coefficient {lean}`A` be {lean}`J`-symmetric and
+represented by a continuous path {lean}`S`, with propagator
+$`\Psi = \operatorname{dysonSeriesLeft}(S)`. Then the kernel of $`J (d/dt - A)` on {lean}`H1 F₀ F₁`
+is isomorphic to the space of initial values $`v \in F_0` with $`\Psi(1) v \in F_1`, by sending $`v`
+to the jet of $`t \mapsto \Psi(t) v`
+({forward}`TauCeti.PathSobolev.valueL_kerCompLpLCompBoundaryValueOperatorEquiv`). -/
 def kerCompLpLCompBoundaryValueOperatorEquiv :
     ↥(F₁.comap ((↑(dysonSeriesLeft S 1) : X →ₗ[ℝ] X) ∘ₗ F₀.subtype)) ≃ₗ[ℝ]
       ((J.compLpL 2 μ₁).comp (boundaryValueOperator F₀ F₁ A)).ker :=
@@ -368,15 +384,15 @@ def kerCompLpLCompBoundaryValueOperatorEquiv :
         Subtype.ext h⟩
 
 include hJ hJinv hF₀ hF₁ hdim hA hS hSymm in
-/-- The kernel of the asymptotic operator `J (d/dt - A)` of a chord is finite-dimensional, since it
-is isomorphic to a space of initial values in `F₀`
-(`TauCeti.PathSobolev.kerCompLpLCompBoundaryValueOperatorEquiv`). -/
+/-- The kernel of the asymptotic operator $`J (d/dt - A)` of a chord is finite-dimensional, since it
+is isomorphic to a space of initial values in {lean}`F₀`
+({name}`TauCeti.PathSobolev.kerCompLpLCompBoundaryValueOperatorEquiv`). -/
 theorem finiteDimensional_ker_compLpL_comp_boundaryValueOperator :
     FiniteDimensional ℝ ((J.compLpL 2 μ₁).comp (boundaryValueOperator F₀ F₁ A)).ker :=
   (kerCompLpLCompBoundaryValueOperatorEquiv hJ hJinv hF₀ hF₁ hdim hA hS hSymm).finiteDimensional
 
-/-- The kernel element of an initial value `v` is the jet of the classical solution
-`t ↦ Ψ(t) v`: its value is `t ↦ Ψ(t) v` almost everywhere on `(0, 1]`. -/
+/-- The kernel element of an initial value {lean}`v` is the jet of the classical solution
+$`t \mapsto \Psi(t) v`: its value is $`t \mapsto \Psi(t) v` almost everywhere on $`(0, 1]`. -/
 theorem valueL_kerCompLpLCompBoundaryValueOperatorEquiv
     (v : ↥(F₁.comap ((↑(dysonSeriesLeft S 1) : X →ₗ[ℝ] X) ∘ₗ F₀.subtype))) :
     (valueL F₀ F₁ (kerCompLpLCompBoundaryValueOperatorEquiv hJ hJinv hF₀ hF₁ hdim hA hS hSymm v)
@@ -392,15 +408,17 @@ end Kernel
 
 /-! ### The crossing form of a family of chords -/
 
-/-- **The crossing form of a path of asymptotic operators of chords.** Let `ω` be a symplectic
-form on `X` with `ω(u, v) = ⟪J u, v⟫`, let `F₀` and `F₁` be isotropic for it with
-`dim F₀ + dim F₁ = dim X`, and let `S μ r` be a jointly continuous family of coefficients with a
-jointly continuous parameter derivative `S' μ r`, which are `J`-symmetric at `μ`. If `A` and `A'`
-are classes in `L∞` represented by `S μ` and `S' μ`, then the crossing form
-`x ↦ ⟪-J (A' x), ι x⟫` of `J (d/dt - A)` and `-J A' ι` on the kernel of `J (d/dt - A)` is
-equivalent to the crossing form `v ↦ ω(Ψ_μ(1) v, ∂_μ Ψ_μ(1) v)` of the path of subspaces
-`ν ↦ Ψ_ν(1) F₀`, framed by the propagators `Ψ_ν = dysonSeriesLeft (S ν)` on `F₀`, relative to
-`F₁`. -/
+/-- *The crossing form of a path of asymptotic operators of chords.* Let {lean}`ω` be a symplectic
+form on {lean}`X` with $`\omega(u, v) = \langle J u, v \rangle`, let {lean}`F₀` and {lean}`F₁` be
+isotropic for it with $`\dim F_0 + \dim F_1 = \dim X`, and let $`S \mu r` be a jointly continuous
+family of coefficients with a jointly continuous parameter derivative $`S' \mu r`, which are
+{lean}`J`-symmetric at {lean}`μ`. If {lean}`A` and {lean}`A'` are classes in $`L^\infty` represented
+by {lean}`S μ` and {lean}`S' μ`, then the crossing form
+$`x \mapsto \langle -J (A' x), \iota x \rangle` of $`J (d/dt - A)` and $`-J A' \iota` on the kernel
+of $`J (d/dt - A)` is equivalent to the crossing form
+$`v \mapsto \omega(\Psi_{\mu}(1) v, \partial_{\mu} \Psi_{\mu}(1) v)` of the path of subspaces
+$`\nu \mapsto \Psi_{\nu}(1) F_0`, framed by the propagators
+$`\Psi_{\nu} = \operatorname{dysonSeriesLeft}(S(\nu))` on {lean}`F₀`, relative to {lean}`F₁`. -/
 theorem equivalent_lagrangianCrossingForm_domainCrossingForm {ω : SymplecticForm X}
     (hω : ∀ u v, ω u v = ⟪J u, v⟫) (hF₀ : ∀ u ∈ F₀, ∀ v ∈ F₀, ⟪J u, v⟫ = 0)
     (hF₁ : ∀ u ∈ F₁, ∀ v ∈ F₁, ⟪J u, v⟫ = 0)
@@ -448,16 +466,18 @@ theorem equivalent_lagrangianCrossingForm_domainCrossingForm {ω : SymplecticFor
     SymplecticForm.lagrangianCrossingForm_apply, hω]
   exact hprop.symm
 
-/-- **The regular-crossing formula for chords.** Let `ω` be a symplectic form on `X` with
-`ω(u, v) = ⟪J u, v⟫`, let `F₀` and `F₁` be isotropic for it with `dim F₀ + dim F₁ = dim X`, such
-as two Lagrangian subspaces, and let `S μ r` be a jointly continuous family of coefficients, which
-are `J`-symmetric for `μ ∈ [a, b]`, with a jointly continuous parameter derivative `S' μ r`. Let
-`A μ` and `A' μ` be classes in `L∞` represented by `S μ` and `S' μ`. Suppose that the chords at
-`a ≤ b` are nondegenerate, `Ψ_a(1) F₀ ∩ F₁ = 0 = Ψ_b(1) F₀ ∩ F₁` for the propagators
-`Ψ_μ = dysonSeriesLeft (S μ)`, and that every crossing is regular: the crossing form
-`v ↦ ω(Ψ_μ(1) v, ∂_μ Ψ_μ(1) v)` of the path `μ ↦ Ψ_μ(1) F₀` relative to `F₁` is nondegenerate.
-Then the spectral flow of the asymptotic operators `J (d/dt - A μ)` on `H1 F₀ F₁` over `[a, b]` is
-the sum over the crossings of the signatures of these crossing forms. -/
+/-- *The regular-crossing formula for chords.* Let {lean}`ω` be a symplectic form on {lean}`X` with
+$`\omega(u, v) = \langle J u, v \rangle`, let {lean}`F₀` and {lean}`F₁` be isotropic for it with
+$`\dim F_0 + \dim F_1 = \dim X`, such as two Lagrangian subspaces, and let $`S \mu r` be a jointly
+continuous family of coefficients, which are {lean}`J`-symmetric for $`\mu \in [a, b]`, with a
+jointly continuous parameter derivative $`S' \mu r`. Let $`A \mu` and $`A' \mu` be classes in
+$`L^\infty` represented by $`S \mu` and $`S' \mu`. Suppose that the chords at $`a \le b` are
+nondegenerate, $`\Psi_a(1) F_0 \cap F_1 = 0 = \Psi_b(1) F_0 \cap F_1` for the propagators
+$`\Psi_{\mu} = \operatorname{dysonSeriesLeft}(S(\mu))`, and that every crossing is regular: the
+crossing form $`v \mapsto \omega(\Psi_{\mu}(1) v, \partial_{\mu} \Psi_{\mu}(1) v)` of the path
+$`\mu \mapsto \Psi_{\mu}(1) F_0` relative to {lean}`F₁` is nondegenerate. Then the spectral flow of
+the asymptotic operators $`J (d/dt - A \mu)` on {lean}`H1 F₀ F₁` over $`[a, b]` is the sum over the
+crossings of the signatures of these crossing forms. -/
 theorem domainSpectralFlow_compLpL_comp_boundaryValueOperator_eq_finsum {ω : SymplecticForm X}
     (hω : ∀ u v, ω u v = ⟪J u, v⟫) (hF₀ : ∀ u ∈ F₀, ∀ v ∈ F₀, ⟪J u, v⟫ = 0)
     (hF₁ : ∀ u ∈ F₁, ∀ v ∈ F₁, ⟪J u, v⟫ = 0)

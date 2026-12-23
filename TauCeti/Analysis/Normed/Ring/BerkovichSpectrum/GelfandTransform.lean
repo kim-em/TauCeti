@@ -16,12 +16,13 @@ set_option doc.verso true
 # The Gelfand transform of a seminormed ring
 
 For a commutative seminormed ring $`A`, the _Gelfand transform_
-`TauCeti.Spectrum.gelfandTransform : A →+* lp (fun x : Spectrum A ↦ ℋ(x)) ∞` sends $`a` to the
-family of its values $`a(x) \in \mathcal{H}(x)` in the completed residue fields of the points $`x`
-of the Berkovich spectrum $`M(A)`. Its target is the bounded product `∏ᵇ_{x ∈ M(A)} ℋ(x)`: the
-families $`(b_x)` with $`\sup_x \|b_x\|` finite, with pointwise operations and the supremum norm. It
-is a Banach ring, every $`\mathcal{H}(x)` being complete. The transform lands there because
-$`\|a(x)\| = x a \le \|a\|`.
+{forward}`TauCeti.Spectrum.gelfandTransform`, a ring homomorphism
+$`A \to \prod^{b}_{x \in M(A)} \mathcal{H}(x)`, sends $`a` to the family of its values
+$`a(x) \in \mathcal{H}(x)` in the completed residue fields of the points $`x` of the Berkovich
+spectrum $`M(A)`. Its target is the bounded product
+$`\prod^{b}_{x \in M(A)} \mathcal{H}(x)`: the families $`(b_x)` with $`\sup_x \|b_x\|` finite, with
+pointwise operations and the supremum norm. It is a Banach ring, every $`\mathcal{H}(x)` being
+complete. The transform lands there because $`\|a(x)\| = x a \le \|a\|`.
 
 By Berkovich's spectral formula ({name}`TauCeti.Spectrum.smoothingFun_eq_sSup`) the norm of the
 Gelfand transform of $`a` is the spectral seminorm of $`a`
@@ -44,10 +45,11 @@ coordinate points.
 
 ## Main definitions and results
 
-* {forward}`TauCeti.Spectrum.gelfandTransform`: the Gelfand transform `A →+* ∏ᵇ_{x ∈ M(A)} ℋ(x)`.
-* {forward}`TauCeti.Spectrum.norm_gelfandTransform`: `‖gelfandTransform a‖` is the spectral seminorm
-  $`\operatorname{smoothingFun}(\operatorname{normRingSeminorm}(A), a)`; in particular the transform
-  is contractive ({forward}`TauCeti.Spectrum.norm_gelfandTransform_le`).
+* {forward}`TauCeti.Spectrum.gelfandTransform`: the Gelfand transform a ring homomorphism from $`A`
+  to $`\prod^{b}_{x \in M(A)} \mathcal{H}(x)`.
+* {forward}`TauCeti.Spectrum.norm_gelfandTransform`: $`\|\operatorname{gelfandTransform}(a)\|` is
+  the spectral seminorm $`\operatorname{smoothingFun}(\operatorname{normRingSeminorm}(A), a)`; in
+  particular the transform is contractive ({forward}`TauCeti.Spectrum.norm_gelfandTransform_le`).
 * {forward}`TauCeti.Spectrum.gelfandTransform_eq_zero_iff`,
   {forward}`TauCeti.Spectrum.mem_ker_gelfandTransform`: the kernel consists of the elements
   vanishing at every point, equivalently of spectral seminorm zero.
@@ -82,8 +84,8 @@ variable {ι : Type*} {B : ι → Type*} [∀ i, NormedRing (B i)] [∀ i, NormO
   [∀ i, NormMulClass (B i)]
 
 variable (B) in
-/-- The {lean}`i`-th coordinate point $`b \mapsto \|b i\|` of the bounded product `∏ᵇ_i B i` of a
-family of rings with multiplicative norm and $`\|1\| = 1`. -/
+/-- The {lean}`i`-th coordinate point $`b \mapsto \|b i\|` of the bounded product
+$`\prod^{b}_i B(i)` of a family of rings with multiplicative norm and $`\|1\| = 1`. -/
 noncomputable def lpPoint (i : ι) : Spectrum (lp B ∞) where
   toMulRingSeminorm :=
     { toFun b := ‖b i‖
@@ -105,8 +107,9 @@ end LpPoint
 variable {A : Type*} [SeminormedCommRing A]
 
 /-- The Gelfand transform of a commutative seminormed ring {lean}`A`: the ring homomorphism from
-{lean}`A` to the bounded product `∏ᵇ_{x ∈ M(A)} ℋ(x)` of the completed residue fields of the points
-of its Berkovich spectrum, sending $`a` to the family of its values $`a(x) \in \mathcal{H}(x)`. -/
+{lean}`A` to the bounded product $`\prod^{b}_{x \in M(A)} \mathcal{H}(x)` of the completed residue
+fields of the points of its Berkovich spectrum, sending $`a` to the family of its values
+$`a(x) \in \mathcal{H}(x)`. -/
 noncomputable def gelfandTransform :
     A →+* lp (fun x : Spectrum A ↦ x.toMulRingSeminorm.ResidueField) ∞ where
   toFun a := ⟨fun x ↦ x.toMulRingSeminorm.residueMap a,
@@ -127,8 +130,9 @@ theorem norm_gelfandTransform_apply (a : A) (x : Spectrum A) : ‖gelfandTransfo
   simp
 
 /-- *The norm of the Gelfand transform is the spectral seminorm.* By Berkovich's spectral formula,
-`‖gelfandTransform a‖ = sup_x x a` is {lean}`smoothingFun (normRingSeminorm A) a`, the limit of
-$`\|a^n\|^{1 / n}`. This includes the case of an empty spectrum, where both sides are $`0`. -/
+{lean}`‖gelfandTransform a‖` $`= \sup_x x(a)` is {lean}`smoothingFun (normRingSeminorm A) a`, the
+limit of $`\|a^n\|^{1 / n}`. This includes the case of an empty spectrum, where both sides are $`0`.
+-/
 theorem norm_gelfandTransform (a : A) :
     ‖gelfandTransform a‖ = smoothingFun (normRingSeminorm A) a := by
   simp_rw [lp.norm_eq_ciSup, smoothingFun_eq_sSup, sSup_range, norm_gelfandTransform_apply]
@@ -162,7 +166,7 @@ theorem mem_ker_gelfandTransform {a : A} :
   rw [RingHom.mem_ker, ← norm_gelfandTransform, norm_eq_zero]
 
 /-- *Uniform rings.* The Gelfand transform of a commutative seminormed ring is an isometry if and
-only if its norm is power-multiplicative, `‖aⁿ‖ = ‖a‖ⁿ` for $`n \ge 1`. -/
+only if its norm is power-multiplicative, $`\|a^n\| = \|a\|^n` for $`n \ge 1`. -/
 theorem isometry_gelfandTransform_iff :
     Isometry (gelfandTransform (A := A)) ↔ IsPowMul (norm : A → ℝ) := by
   rw [AddMonoidHomClass.isometry_iff_norm]
@@ -199,8 +203,9 @@ theorem comap_gelfandTransform_lpPoint (x : Spectrum A) :
       isBounded_gelfandTransform (lpPoint _ x) = x :=
   ext fun a ↦ by simp
 
-/-- The Gelfand transform `A → ∏ᵇ_{x ∈ M(A)} ℋ(x)` induces a surjection of Berkovich spectra:
-every point of $`M(A)` extends to the bounded product of the completed residue fields. -/
+/-- The Gelfand transform $`A \to \prod^{b}_{x \in M(A)} \mathcal{H}(x)` induces a surjection of
+Berkovich spectra: every point of $`M(A)` extends to the bounded product of the completed residue
+fields. -/
 theorem comap_gelfandTransform_surjective :
     Function.Surjective
       (comap (B := lp (fun y : Spectrum A ↦ y.toMulRingSeminorm.ResidueField) ∞) gelfandTransform

@@ -15,57 +15,70 @@ import TauCeti.Analysis.Calculus.FDeriv.Analytic
 import TauCeti.Analysis.Calculus.FDeriv.Matrix
 import TauCeti.Analysis.Complex.Taylor.Basic
 import TauCeti.Analysis.ODE.Complex.LinearSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar complex linear differential equations at ordinary points
 
 This module develops existence, uniqueness, solution-space dimension, and Taylor-series
 representation for scalar complex linear ordinary differential equations around an ordinary point
-`z₀ ∈ ℂ`, by reducing to the Banach-space first-order linear systems in
-`TauCeti.Analysis.ODE.Complex.LinearSystem`:
+$`z_0 \in \mathbb{C}`, by reducing to the Banach-space first-order linear systems in
+{module}`TauCeti.Analysis.ODE.Complex.LinearSystem`:
 
-* **Monic scalar equations** `TauCeti.LinearEquation U n`:
-  - On any preconnected open domain `U`, solutions are uniquely determined by their initial `n`-jet
-    (`LinearEquation.IsSolution.eqOn_of_isPreconnected`, `LinearEquation.initialJet_injective`), so
-    `E.solutionSpace` has dimension at most `n`
-    (`LinearEquation.finrank_solutionSpace_le_of_isPreconnected`).
-  - On any open disc `(U : Set ℂ) = Metric.eball c r`, the initial-jet map at any point `a ∈ U`
-    (not necessarily the disc center `c`) is a `ℂ`-linear equivalence
-    `E.solutionSpace ≃ₗ[ℂ] (Fin n → ℂ)` (`LinearEquation.initialJetEquivOfEqEBall`, and
-    `LinearEquation.initialJetEquivTop` on `⊤`), giving `Module.finrank ℂ E.solutionSpace = n`
-    whenever `0 < r` (`LinearEquation.finrank_solutionSpace_of_eq_eball`,
-    `LinearEquation.finrank_solutionSpace_top`).
+* *Monic scalar equations* {forward_lean}`TauCeti.LinearEquation U n`:
+  - On any preconnected open domain $`U`, solutions are uniquely determined by their initial
+    $`n`-jet
+    ({forward (full := TauCeti.LinearEquation.IsSolution.eqOn_of_isPreconnected)}`LinearEquation.IsSolution.eqOn_of_isPreconnected`,
+    {forward (full := TauCeti.LinearEquation.initialJet_injective)}`LinearEquation.initialJet_injective`),
+    so {name}`TauCeti.LinearEquation.solutionSpace` of $`E` has dimension at most $`n`
+    ({forward (full := TauCeti.LinearEquation.finrank_solutionSpace_le_of_isPreconnected)}`LinearEquation.finrank_solutionSpace_le_of_isPreconnected`).
+  - On any open disc {forward_lean}`(U : Set ℂ) = Metric.eball c r`, the initial-jet map at any
+    point $`a \in U` (not necessarily the disc center $`c`) is a $`\mathbb{C}`-linear equivalence
+    from the solution space of $`E` to $`\operatorname{Fin}(n) \to \mathbb{C}`
+    ({forward (full := TauCeti.LinearEquation.initialJetEquivOfEqEBall)}`LinearEquation.initialJetEquivOfEqEBall`,
+    and
+    {forward (full := TauCeti.LinearEquation.initialJetEquivTop)}`LinearEquation.initialJetEquivTop`
+    on $`\top`), giving $`\operatorname{finrank}_{\mathbb{C}}(\operatorname{solutionSpace}(E)) = n`
+    whenever $`0 < r`
+    ({forward (full := TauCeti.LinearEquation.finrank_solutionSpace_of_eq_eball)}`LinearEquation.finrank_solutionSpace_of_eq_eball`,
+    {forward (full := TauCeti.LinearEquation.finrank_solutionSpace_top)}`LinearEquation.finrank_solutionSpace_top`).
 
-* **Second-order scalar equations** `w'' + f(z) w' + g(z) w = h(z)`:
-  - On preconnected open sets `U` (and on `ℂ`), solutions are uniquely determined by `(w z₀, w' z₀)`
-    at any ordinary point `z₀ ∈ U` where `f` and `g` are analytic and the equation holds near `z₀`
-    (`TauCeti.eqOn_of_deriv_deriv_add_mul_deriv_add_mul_eq`,
-    `TauCeti.eq_of_differentiable_of_deriv_deriv_add_mul_deriv_add_mul_eq`).
-  - On open discs `Metric.eball z₀ r` (`0 < r ≤ ∞`), `Metric.ball z₀ r`, and `ℂ`, inhomogeneous
+* *Second-order scalar equations* $`w'' + f(z) w' + g(z) w = h(z)`:
+  - On preconnected open sets $`U` (and on $`\mathbb{C}`), solutions are uniquely determined by
+    $`(w z_0, w' z_0)` at any ordinary point $`z_0 \in U` where $`f` and $`g` are analytic and the
+    equation holds near $`z_0` ({forward}`TauCeti.eqOn_of_deriv_deriv_add_mul_deriv_add_mul_eq`,
+    {forward}`TauCeti.eq_of_differentiable_of_deriv_deriv_add_mul_deriv_add_mul_eq`).
+  - On open discs {forward_lean (ns := TauCeti)}`Metric.eball (z₀ : ℂ) r` ($`0 < r \le \infty`),
+    {forward_lean (ns := TauCeti)}`Metric.ball (z₀ : ℂ) r`, and $`\mathbb{C}`, inhomogeneous
     initial-value problems admit unique holomorphic solutions
-    (`TauCeti.exists_differentiableOn_eball_deriv_deriv_add_mul_deriv_add_mul_eq`,
-    `TauCeti.existsUnique_differentiable_deriv_deriv_add_mul_deriv_add_mul_eq`), and homogeneous
-    solutions (`h = 0`) are represented across the full disc by the Cauchy-product recurrence
-    `TauCeti.ordinaryPointCoeff` (`TauCeti.le_radius_ofScalars_ordinaryPointCoeff`,
-    `TauCeti.hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff`,
-    `TauCeti.exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_eball`,
-    `TauCeti.exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_ball`,
-    `TauCeti.exists_differentiable_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff`).
+    ({forward}`TauCeti.exists_differentiableOn_eball_deriv_deriv_add_mul_deriv_add_mul_eq`,
+    {forward}`TauCeti.existsUnique_differentiable_deriv_deriv_add_mul_deriv_add_mul_eq`), and
+    homogeneous solutions ($`h = 0`) are represented across the full disc by the Cauchy-product
+    recurrence {forward}`TauCeti.ordinaryPointCoeff`
+    ({forward}`TauCeti.le_radius_ofScalars_ordinaryPointCoeff`,
+    {forward}`TauCeti.hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff`,
+    {forward}`TauCeti.exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_eball`,
+    {forward}`TauCeti.exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_ball`,
+    {forward}`TauCeti.exists_differentiable_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff`).
 
-When the first-derivative term vanishes, `TauCeti.eq_ordinaryPointCoeff_zero_iff_coeff_mul`
+When the first-derivative term vanishes, {forward}`TauCeti.eq_ordinaryPointCoeff_zero_iff_coeff_mul`
 expresses the recurrence using the coefficient of a formal power-series product.
 
-### Coefficient normalization
+## Coefficient normalization
 
-`TauCeti.ordinaryPointCoeff` takes and produces **factorial-scaled Taylor coefficients**
-`(n ! : ℂ)⁻¹ * iteratedDeriv n f z₀` (the coefficients of `∑ₙ cₙ (z - z₀)ⁿ`), whereas
-`LinearEquation.initialJet` records the **unscaled derivatives** `iteratedDeriv j y a` for `j < n`.
+{forward}`TauCeti.ordinaryPointCoeff` takes and produces *factorial-scaled Taylor coefficients*
+$`(n!)^{-1} \operatorname{iteratedDeriv}(n, f, z_0)` (the coefficients of
+$`\sum_n c_n (z - z_0)^n`), whereas
+{name (full := TauCeti.LinearEquation.initialJet)}`LinearEquation.initialJet` records the *unscaled
+derivatives* $`\operatorname{iteratedDeriv}(j, y, a)` for $`j < n`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997, Chapter 5, §1.1.
-* NIST Digital Library of Mathematical Functions, §2.7(i), <https://dlmf.nist.gov/2.7>.
-* E. A. Coddington and N. Levinson, *Theory of Ordinary Differential Equations*, 1955, Ch. 3, §6.
+* F. W. J. Olver, _Asymptotics and Special Functions_, A K Peters, 1997, Chapter 5, §1.1.
+* NIST Digital Library of Mathematical Functions, §2.7(i), {url}`https://dlmf.nist.gov/2.7`.
+* E. A. Coddington and N. Levinson, _Theory of Ordinary Differential Equations_, 1955, Ch. 3, §6.
 -/
 
 public noncomputable section
@@ -75,7 +88,7 @@ open scoped BigOperators ENNReal Matrix Nat
 
 namespace TauCeti
 
-/-! ### Initial-jet equivalence and solution-space dimension for `TauCeti.LinearEquation` -/
+/-! ### Initial-jet equivalence and solution-space dimension for {name}`TauCeti.LinearEquation` -/
 
 namespace LinearEquation
 
@@ -90,8 +103,8 @@ private theorem analyticAt_companionCLM (E : LinearEquation U n) {a : ℂ} (ha :
     AnalyticAt ℂ (fun z ↦ (Matrix.toLin' (E.companion z)).toContinuousLinearMap) a :=
   E.differentiableOn_companionCLM.analyticOnNhd U.isOpen a ha
 
-/-- On a preconnected open domain, scalar solutions of `E` are uniquely determined by their
-initial `n`-jet at any point of the domain. -/
+/-- On a preconnected open domain, scalar solutions of {lean}`E` are uniquely determined by their
+initial {lean}`n`-jet at any point of the domain. -/
 theorem IsSolution.eqOn_of_isPreconnected {E : LinearEquation U n} {y₁ y₂ : ℂ → ℂ}
     (hy₁ : E.IsSolution y₁) (hy₂ : E.IsSolution y₂) (hU : IsPreconnected (U : Set ℂ)) {a : ℂ}
     (ha : a ∈ U) (hjet : ∀ j < n, iteratedDeriv j y₁ a = iteratedDeriv j y₂ a) :
@@ -108,7 +121,7 @@ theorem IsSolution.eqOn_of_isPreconnected {E : LinearEquation U n} {y₁ y₂ : 
     (funext fun j ↦ hjet j j.isLt)
   exact fun z hz ↦ by simpa using congrFun (heq hz) ⟨0, E.order_pos⟩
 
-/-- On a preconnected open domain, the initial-jet map on `E.solutionSpace` is injective. -/
+/-- On a preconnected open domain, the initial-jet map on {lean}`E.solutionSpace` is injective. -/
 theorem initialJet_injective (E : LinearEquation U n) (hU : IsPreconnected (U : Set ℂ)) {a : ℂ}
     (ha : a ∈ U) : Function.Injective (E.initialJet ha) := by
   intro f₁ f₂ h
@@ -127,7 +140,7 @@ private theorem subsingleton_solutionSpace_of_eq_empty (E : LinearEquation U n)
   have : Subsingleton C(U, ℂ) := DFunLike.coe_injective.subsingleton
   infer_instance
 
-/-- On a preconnected open domain, the solution space of a monic order-`n` linear differential
+/-- On a preconnected open domain, the solution space of a monic order-{lean}`n` linear differential
 equation is finite-dimensional. -/
 theorem finiteDimensional_solutionSpace_of_isPreconnected (E : LinearEquation U n)
     (hU : IsPreconnected (U : Set ℂ)) : FiniteDimensional ℂ E.solutionSpace := by
@@ -136,7 +149,7 @@ theorem finiteDimensional_solutionSpace_of_isPreconnected (E : LinearEquation U 
     exact Module.Finite.of_finite
   · exact FiniteDimensional.of_injective (E.initialJet ha) (E.initialJet_injective hU ha)
 
-/-- On a preconnected open domain, `E.solutionSpace` has dimension at most `n`. -/
+/-- On a preconnected open domain, {lean}`E.solutionSpace` has dimension at most {lean}`n`. -/
 theorem finrank_solutionSpace_le_of_isPreconnected (E : LinearEquation U n)
     (hU : IsPreconnected (U : Set ℂ)) : Module.finrank ℂ E.solutionSpace ≤ n := by
   rcases Set.eq_empty_or_nonempty (U : Set ℂ) with hU_empty | ⟨a, ha⟩
@@ -145,9 +158,9 @@ theorem finrank_solutionSpace_le_of_isPreconnected (E : LinearEquation U n)
     exact Nat.zero_le n
   · simpa using LinearMap.finrank_le_finrank_of_injective (E.initialJet_injective hU ha)
 
-/-- On any open disc `(U : Set ℂ) = Metric.eball c r`, the initial-jet map `E.initialJet ha` at any
-point `a ∈ U` (not necessarily the disc center `c`) is a `ℂ`-linear equivalence between
-`E.solutionSpace` and `Fin n → ℂ`. -/
+/-- On any open disc {lean}`(U : Set ℂ) = Metric.eball c r`, the initial-jet map
+{lean}`E.initialJet ha` at any point $`a \in U` (not necessarily the disc center {lean}`c`) is a
+$`\mathbb{C}`-linear equivalence between {lean}`E.solutionSpace` and {lean}`Fin n → ℂ`. -/
 def initialJetEquivOfEqEBall (E : LinearEquation U n) {c a : ℂ} {r : ℝ≥0∞}
     (hU : (U : Set ℂ) = Metric.eball c r) (ha : a ∈ U) :
     E.solutionSpace ≃ₗ[ℂ] (Fin n → ℂ) :=
@@ -178,7 +191,7 @@ def initialJetEquivOfEqEBall (E : LinearEquation U n) {c a : ℂ} {r : ℝ≥0�
       exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank ec.finrank_eq).mp
         (E.initialJet_injective (hU ▸ isPreconnected_eball) ha)⟩
 
-/-- Applying `initialJetEquivOfEqEBall` agrees with `E.initialJet ha`. -/
+/-- Applying {name}`initialJetEquivOfEqEBall` agrees with {lean}`E.initialJet ha`. -/
 @[simp]
 theorem initialJetEquivOfEqEBall_apply (E : LinearEquation U n) {c a : ℂ} {r : ℝ≥0∞}
     (hU : (U : Set ℂ) = Metric.eball c r) (ha : a ∈ U) (f : E.solutionSpace) :
@@ -186,7 +199,7 @@ theorem initialJetEquivOfEqEBall_apply (E : LinearEquation U n) {c a : ℂ} {r :
   unfold initialJetEquivOfEqEBall
   exact LinearEquiv.ofBijective_apply _ f
 
-/-- The underlying linear map of `initialJetEquivOfEqEBall` is `E.initialJet ha`. -/
+/-- The underlying linear map of {name}`initialJetEquivOfEqEBall` is {lean}`E.initialJet ha`. -/
 @[simp]
 theorem initialJetEquivOfEqEBall_toLinearMap (E : LinearEquation U n) {c a : ℂ} {r : ℝ≥0∞}
     (hU : (U : Set ℂ) = Metric.eball c r) (ha : a ∈ U) :
@@ -194,22 +207,23 @@ theorem initialJetEquivOfEqEBall_toLinearMap (E : LinearEquation U n) {c a : ℂ
   LinearMap.ext fun f ↦ by
     rw [LinearEquiv.coe_toLinearMap, E.initialJetEquivOfEqEBall_apply hU ha]
 
-/-- `E.initialJet ha` is a left inverse to `(E.initialJetEquivOfEqEBall hU ha).symm`. -/
+/-- {lean}`E.initialJet ha` is a left inverse to {lean}`(E.initialJetEquivOfEqEBall hU ha).symm`. -/
 @[simp]
 theorem initialJet_initialJetEquivOfEqEBall_symm (E : LinearEquation U n) {c a : ℂ} {r : ℝ≥0∞}
     (hU : (U : Set ℂ) = Metric.eball c r) (ha : a ∈ U) (v : Fin n → ℂ) :
     E.initialJet ha ((E.initialJetEquivOfEqEBall hU ha).symm v) = v := by
   rw [← E.initialJetEquivOfEqEBall_apply hU ha, LinearEquiv.apply_symm_apply]
 
-/-- `(E.initialJetEquivOfEqEBall hU ha).symm` recovers a solution from its initial jet at `a`. -/
+/-- {lean}`(E.initialJetEquivOfEqEBall hU ha).symm` recovers a solution from its initial jet at
+{lean}`a`. -/
 @[simp]
 theorem initialJetEquivOfEqEBall_symm_initialJet (E : LinearEquation U n) {c a : ℂ} {r : ℝ≥0∞}
     (hU : (U : Set ℂ) = Metric.eball c r) (ha : a ∈ U) (f : E.solutionSpace) :
     (E.initialJetEquivOfEqEBall hU ha).symm (E.initialJet ha f) = f := by
   rw [← E.initialJetEquivOfEqEBall_apply hU ha, LinearEquiv.symm_apply_apply]
 
-/-- The `j`-th derivative at `a` of the extended solution
-`(E.initialJetEquivOfEqEBall hU ha).symm v` is `v j`. -/
+/-- The {lean}`j`-th derivative at {lean}`a` of the extended solution
+{lean}`(E.initialJetEquivOfEqEBall hU ha).symm v` is {lean}`v j`. -/
 @[simp]
 theorem iteratedDeriv_extend_initialJetEquivOfEqEBall_symm (E : LinearEquation U n)
     {c a : ℂ} {r : ℝ≥0∞} (hU : (U : Set ℂ) = Metric.eball c r) (ha : a ∈ U)
@@ -218,13 +232,14 @@ theorem iteratedDeriv_extend_initialJetEquivOfEqEBall_symm (E : LinearEquation U
       (HolomorphicFunctions.extend ((E.initialJetEquivOfEqEBall hU ha).symm v).val) a = v j := by
   rw [← E.initialJet_apply ha, E.initialJet_initialJetEquivOfEqEBall_symm]
 
-/-- On an open disc `(U : Set ℂ) = Metric.eball c r`, `E.solutionSpace` is finite-dimensional. -/
+/-- On an open disc {lean}`(U : Set ℂ) = Metric.eball c r`, {lean}`E.solutionSpace` is
+finite-dimensional. -/
 theorem finiteDimensional_solutionSpace_of_eq_eball (E : LinearEquation U n) {c : ℂ} {r : ℝ≥0∞}
     (hU : (U : Set ℂ) = Metric.eball c r) : FiniteDimensional ℂ E.solutionSpace :=
   E.finiteDimensional_solutionSpace_of_isPreconnected (hU ▸ isPreconnected_eball)
 
-/-- On a nonempty open disc `(U : Set ℂ) = Metric.eball c r` (`0 < r`), `E.solutionSpace` has
-dimension `n`. -/
+/-- On a nonempty open disc {lean}`(U : Set ℂ) = Metric.eball c r` ($`0 < r`),
+{lean}`E.solutionSpace` has dimension {lean}`n`. -/
 theorem finrank_solutionSpace_of_eq_eball (E : LinearEquation U n) {c : ℂ} {r : ℝ≥0∞}
     (hr : 0 < r) (hU : (U : Set ℂ) = Metric.eball c r) :
     Module.finrank ℂ E.solutionSpace = n := by
@@ -233,41 +248,42 @@ theorem finrank_solutionSpace_of_eq_eball (E : LinearEquation U n) {c : ℂ} {r 
     exact mem_eball_self hr
   simpa using (E.initialJetEquivOfEqEBall hU hc).finrank_eq
 
-/-- On the entire complex plane `⊤ : Opens ℂ`, the initial-jet map at any point `a` is a linear
-equivalence `E.solutionSpace ≃ₗ[ℂ] (Fin n → ℂ)`. -/
+/-- On the entire complex plane {lean}`⊤ : Opens ℂ`, the initial-jet map at any point {lean}`a` is a
+linear equivalence {lean}`E.solutionSpace ≃ₗ[ℂ] (Fin n → ℂ)`. -/
 def initialJetEquivTop (E : LinearEquation (⊤ : Opens ℂ) n) (a : ℂ) :
     E.solutionSpace ≃ₗ[ℂ] (Fin n → ℂ) :=
   E.initialJetEquivOfEqEBall (c := 0) (r := ∞) (by ext z; simp) (Set.mem_univ a)
 
-/-- Applying `initialJetEquivTop` agrees with `E.initialJet`. -/
+/-- Applying {name}`initialJetEquivTop` agrees with {lean}`E.initialJet`. -/
 @[simp]
 theorem initialJetEquivTop_apply (E : LinearEquation (⊤ : Opens ℂ) n) (a : ℂ)
     (f : E.solutionSpace) :
     E.initialJetEquivTop a f = E.initialJet (Set.mem_univ a) f := by
   rw [initialJetEquivTop, initialJetEquivOfEqEBall_apply]
 
-/-- The underlying linear map of `initialJetEquivTop` is `E.initialJet`. -/
+/-- The underlying linear map of {name}`initialJetEquivTop` is {lean}`E.initialJet`. -/
 @[simp]
 theorem initialJetEquivTop_toLinearMap (E : LinearEquation (⊤ : Opens ℂ) n) (a : ℂ) :
     (E.initialJetEquivTop a).toLinearMap = E.initialJet (Set.mem_univ a) := by
   rw [initialJetEquivTop, initialJetEquivOfEqEBall_toLinearMap]
 
-/-- `E.initialJet` is a left inverse to `(E.initialJetEquivTop a).symm`. -/
+/-- {lean}`E.initialJet` is a left inverse to {lean}`(E.initialJetEquivTop a).symm`. -/
 @[simp]
 theorem initialJet_initialJetEquivTop_symm (E : LinearEquation (⊤ : Opens ℂ) n) (a : ℂ)
     {ha : a ∈ (⊤ : Opens ℂ)} (v : Fin n → ℂ) :
     E.initialJet ha ((E.initialJetEquivTop a).symm v) = v := by
   rw [initialJetEquivTop, initialJet_initialJetEquivOfEqEBall_symm]
 
-/-- `(E.initialJetEquivTop a).symm` recovers an entire solution from its initial jet at `a`. -/
+/-- {lean}`(E.initialJetEquivTop a).symm` recovers an entire solution from its initial jet at
+{lean}`a`. -/
 @[simp]
 theorem initialJetEquivTop_symm_initialJet (E : LinearEquation (⊤ : Opens ℂ) n) (a : ℂ)
     {ha : a ∈ (⊤ : Opens ℂ)} (f : E.solutionSpace) :
     (E.initialJetEquivTop a).symm (E.initialJet ha f) = f := by
   rw [initialJetEquivTop, initialJetEquivOfEqEBall_symm_initialJet]
 
-/-- The `j`-th derivative at `a` of the extended entire solution `(E.initialJetEquivTop a).symm v`
-is `v j`. -/
+/-- The {lean}`j`-th derivative at {lean}`a` of the extended entire solution
+{lean}`(E.initialJetEquivTop a).symm v` is {lean}`v j`. -/
 @[simp]
 theorem iteratedDeriv_extend_initialJetEquivTop_symm (E : LinearEquation (⊤ : Opens ℂ) n) (a : ℂ)
     (v : Fin n → ℂ) (j : Fin n) :
@@ -275,12 +291,14 @@ theorem iteratedDeriv_extend_initialJetEquivTop_symm (E : LinearEquation (⊤ : 
       v j := by
   rw [initialJetEquivTop, iteratedDeriv_extend_initialJetEquivOfEqEBall_symm]
 
-/-- On the entire complex plane `⊤ : Opens ℂ`, `E.solutionSpace` is finite-dimensional. -/
+/-- On the entire complex plane {lean}`⊤ : Opens ℂ`, {lean}`E.solutionSpace` is finite-dimensional.
+-/
 instance instFiniteDimensionalSolutionSpaceTop (E : LinearEquation (⊤ : Opens ℂ) n) :
     FiniteDimensional ℂ E.solutionSpace :=
   E.finiteDimensional_solutionSpace_of_isPreconnected (by simpa using isPreconnected_univ)
 
-/-- On the entire complex plane `⊤ : Opens ℂ`, `E.solutionSpace` has dimension `n`. -/
+/-- On the entire complex plane {lean}`⊤ : Opens ℂ`, {lean}`E.solutionSpace` has dimension
+{lean}`n`. -/
 @[simp]
 theorem finrank_solutionSpace_top (E : LinearEquation (⊤ : Opens ℂ) n) :
     Module.finrank ℂ E.solutionSpace = n := by
@@ -292,8 +310,9 @@ end LinearEquation
 
 section SecondOrder
 
-/-- Formal Taylor coefficients around `z₀` of the solution to `w'' + f(z) w' + g(z) w = 0` with
-`w(z₀) = w₀` and `w'(z₀) = w₁`, given the Taylor coefficient sequences `f` and `g` around `z₀`. -/
+/-- Formal Taylor coefficients around $`z_0` of the solution to $`w'' + f(z) w' + g(z) w = 0` with
+$`w(z_0) = w_0` and $`w'(z_0) = w_1`, given the Taylor coefficient sequences {lean}`f` and {lean}`g`
+around $`z_0`. -/
 def ordinaryPointCoeff (f g : ℕ → ℂ) (w₀ w₁ : ℂ) : ℕ → ℂ
   | 0 => w₀
   | 1 => w₁
@@ -301,19 +320,19 @@ def ordinaryPointCoeff (f g : ℕ → ℂ) (w₀ w₁ : ℂ) : ℕ → ℂ
       ∑ k : Fin (n + 1), (((k : ℂ) + 1) * f (n - k) * ordinaryPointCoeff f g w₀ w₁ (k + 1) +
         g (n - k) * ordinaryPointCoeff f g w₀ w₁ k))
 
-/-- The constant Taylor coefficient `ordinaryPointCoeff f g w₀ w₁ 0` is `w₀`. -/
+/-- The constant Taylor coefficient {lean}`ordinaryPointCoeff f g w₀ w₁ 0` is {lean}`w₀`. -/
 @[simp]
 theorem ordinaryPointCoeff_zero (f g : ℕ → ℂ) (w₀ w₁ : ℂ) :
     ordinaryPointCoeff f g w₀ w₁ 0 = w₀ := by
   rw [ordinaryPointCoeff]
 
-/-- The linear Taylor coefficient `ordinaryPointCoeff f g w₀ w₁ 1` is `w₁`. -/
+/-- The linear Taylor coefficient {lean}`ordinaryPointCoeff f g w₀ w₁ 1` is {lean}`w₁`. -/
 @[simp]
 theorem ordinaryPointCoeff_one (f g : ℕ → ℂ) (w₀ w₁ : ℂ) :
     ordinaryPointCoeff f g w₀ w₁ 1 = w₁ := by
   rw [ordinaryPointCoeff]
 
-/-- Explicit Cauchy-product recurrence for `ordinaryPointCoeff` at `n + 2`. -/
+/-- Explicit Cauchy-product recurrence for {name}`ordinaryPointCoeff` at $`n + 2`. -/
 theorem ordinaryPointCoeff_add_two (f g : ℕ → ℂ) (w₀ w₁ : ℂ) (n : ℕ) :
     ordinaryPointCoeff f g w₀ w₁ (n + 2) =
       -((((n + 2 : ℂ) * (n + 1 : ℂ))⁻¹) *
@@ -324,8 +343,8 @@ theorem ordinaryPointCoeff_add_two (f g : ℕ → ℂ) (w₀ w₁ : ℂ) (n : �
     ((k : ℂ) + 1) * f (n - k) * ordinaryPointCoeff f g w₀ w₁ (k + 1) +
       g (n - k) * ordinaryPointCoeff f g w₀ w₁ k)]
 
-/-- Cleared-denominator coefficient-equating recurrence for `w'' + f(z) w' + g(z) w = 0`:
-`(n + 2)(n + 1) a_{n+2} = -∑_{k=0}^n ((k + 1) f_{n-k} a_{k+1} + g_{n-k} a_k)`. -/
+/-- Cleared-denominator coefficient-equating recurrence for $`w'' + f(z) w' + g(z) w = 0`:
+$`(n + 2)(n + 1) a_{n+2} = -\sum_{k=0}^n ((k + 1) f_{n-k} a_{k+1} + g_{n-k} a_k)`. -/
 theorem mul_ordinaryPointCoeff_add_two (f g : ℕ → ℂ) (w₀ w₁ : ℂ) (n : ℕ) :
     ((n + 2 : ℂ) * (n + 1 : ℂ)) * ordinaryPointCoeff f g w₀ w₁ (n + 2) =
       -∑ k ∈ Finset.range (n + 1),
@@ -335,7 +354,7 @@ theorem mul_ordinaryPointCoeff_add_two (f g : ℕ → ℂ) (w₀ w₁ : ℂ) (n 
   have hn2 : (n + 2 : ℂ) ≠ 0 := mod_cast Nat.succ_ne_zero (n + 1)
   rw [ordinaryPointCoeff_add_two, mul_neg, mul_inv_cancel_left₀ (mul_ne_zero hn2 hn1)]
 
-/-- Uniqueness characterization of `TauCeti.ordinaryPointCoeff` by its first two terms and its
+/-- Uniqueness characterization of {name}`TauCeti.ordinaryPointCoeff` by its first two terms and its
 cleared-denominator recurrence. -/
 theorem eq_ordinaryPointCoeff_iff {f g a : ℕ → ℂ} {w₀ w₁ : ℂ} :
     a = ordinaryPointCoeff f g w₀ w₁ ↔
@@ -363,7 +382,7 @@ theorem eq_ordinaryPointCoeff_iff {f g a : ℕ → ℂ} {w₀ w₁ : ℂ} :
         rw [ih (k + 1) (by omega), ih k (by omega)]
 
 /-- When the first-derivative term vanishes, the ordinary-point recurrence is the
-coefficient of the product of the solution series and the potential `G`. -/
+coefficient of the product of the solution series and the potential {lean}`G`. -/
 theorem eq_ordinaryPointCoeff_zero_iff_coeff_mul {G : PowerSeries ℂ} {c : ℕ → ℂ}
     {w₀ w₁ : ℂ} :
     c = ordinaryPointCoeff 0 (fun k ↦ PowerSeries.coeff k G) w₀ w₁ ↔
@@ -380,7 +399,7 @@ theorem ordinaryPointCoeff_zero_zero (f g : ℕ → ℂ) :
   symm
   exact eq_ordinaryPointCoeff_iff.mpr ⟨rfl, rfl, fun _ ↦ by simp⟩
 
-/-- `TauCeti.ordinaryPointCoeff` is additive in the initial data `(w₀, w₁)`. -/
+/-- {name}`TauCeti.ordinaryPointCoeff` is additive in the initial data $`(w_0, w_1)`. -/
 theorem ordinaryPointCoeff_add (f g : ℕ → ℂ) (w₀ w₁ u₀ u₁ : ℂ) :
     ordinaryPointCoeff f g (w₀ + u₀) (w₁ + u₁) =
       ordinaryPointCoeff f g w₀ w₁ + ordinaryPointCoeff f g u₀ u₁ := by
@@ -405,7 +424,7 @@ theorem ordinaryPointCoeff_add (f g : ℕ → ℂ) (w₀ w₁ u₀ u₁ : ℂ) :
   rw [hsum]
   linear_combination h1 + h2
 
-/-- `TauCeti.ordinaryPointCoeff` commutes with scalar multiplication in `(w₀, w₁)`. -/
+/-- {name}`TauCeti.ordinaryPointCoeff` commutes with scalar multiplication in $`(w_0, w_1)`. -/
 theorem ordinaryPointCoeff_smul (f g : ℕ → ℂ) (c w₀ w₁ : ℂ) :
     ordinaryPointCoeff f g (c * w₀) (c * w₁) = c • ordinaryPointCoeff f g w₀ w₁ := by
   symm
@@ -424,20 +443,20 @@ theorem ordinaryPointCoeff_smul (f g : ℕ → ℂ) (c w₀ w₁ : ℂ) :
   rw [hsum]
   linear_combination c * h
 
-/-- `TauCeti.ordinaryPointCoeff` commutes with negation in `(w₀, w₁)`. -/
+/-- {name}`TauCeti.ordinaryPointCoeff` commutes with negation in $`(w_0, w_1)`. -/
 theorem ordinaryPointCoeff_neg (f g : ℕ → ℂ) (w₀ w₁ : ℂ) :
     ordinaryPointCoeff f g (-w₀) (-w₁) = -ordinaryPointCoeff f g w₀ w₁ := by
   simpa using ordinaryPointCoeff_smul f g (-1 : ℂ) w₀ w₁
 
-/-- `TauCeti.ordinaryPointCoeff` commutes with subtraction in `(w₀, w₁)`. -/
+/-- {name}`TauCeti.ordinaryPointCoeff` commutes with subtraction in $`(w_0, w_1)`. -/
 theorem ordinaryPointCoeff_sub (f g : ℕ → ℂ) (w₀ w₁ u₀ u₁ : ℂ) :
     ordinaryPointCoeff f g (w₀ - u₀) (w₁ - u₁) =
       ordinaryPointCoeff f g w₀ w₁ - ordinaryPointCoeff f g u₀ u₁ := by
   rw [sub_eq_add_neg, sub_eq_add_neg w₁ u₁, ordinaryPointCoeff_add, ordinaryPointCoeff_neg,
     sub_eq_add_neg]
 
-/-- Superposition of `TauCeti.ordinaryPointCoeff` into the two canonical fundamental Taylor
-sequences with initial data `(1, 0)` and `(0, 1)`. -/
+/-- Superposition of {name}`TauCeti.ordinaryPointCoeff` into the two canonical fundamental Taylor
+sequences with initial data $`(1, 0)` and $`(0, 1)`. -/
 theorem ordinaryPointCoeff_eq_mul_add_mul (f g : ℕ → ℂ) (w₀ w₁ : ℂ) (n : ℕ) :
     ordinaryPointCoeff f g w₀ w₁ n =
       w₀ * ordinaryPointCoeff f g 1 0 n + w₁ * ordinaryPointCoeff f g 0 1 n := by
@@ -517,9 +536,10 @@ private theorem secondOrder_of_hasDerivAt_vec {f g : ℂ → ℂ} {b v : ℂ →
   rw [hddw]
   ring
 
-/-- If `f` and `g` are analytic at an ordinary point `z₀ ∈ U` of an open preconnected set `U ⊆ ℂ`,
-and two holomorphic functions `w₁, w₂` on `U` satisfy the same second-order equation
-`w'' + f w' + g w` near `z₀` and agree to first order at `z₀`, then `EqOn w₁ w₂ U`. -/
+/-- If {lean}`f` and {lean}`g` are analytic at an ordinary point $`z_0 \in U` of an open
+preconnected set $`U \subseteq \mathbb{C}`, and two holomorphic functions $`w_1, w_2` on {lean}`U`
+satisfy the same second-order equation $`w'' + f w' + g w` near {lean}`z₀` and agree to first order
+at {lean}`z₀`, then {lean}`EqOn w₁ w₂ U`. -/
 theorem eqOn_of_deriv_deriv_add_mul_deriv_add_mul_eq {f g w₁ w₂ : ℂ → ℂ} {U : Set ℂ} {z₀ : ℂ}
     (hU : IsOpen U) (hU_conn : IsPreconnected U) (hz₀ : z₀ ∈ U)
     (hf : AnalyticAt ℂ f z₀) (hg : AnalyticAt ℂ g z₀)
@@ -550,9 +570,9 @@ theorem eqOn_of_deriv_deriv_add_mul_deriv_add_mul_eq {f g w₁ w₂ : ℂ → �
     hU hU_conn hz₀ (analyticAt_secondOrderCLM hf hg) hvec₁_diff hvec₂_diff hvec₁_ode hvec₂_ode hinit
   exact fun z hz ↦ by simpa using congrFun (heq hz) 0
 
-/-- Two entire functions `w₁, w₂` satisfying the same second-order equation `w'' + f w' + g w`
-near an ordinary point `z₀` (where `f` and `g` are analytic) and agreeing to first order at `z₀`
-are equal everywhere on `ℂ`. -/
+/-- Two entire functions $`w_1, w_2` satisfying the same second-order equation $`w'' + f w' + g w`
+near an ordinary point {lean}`z₀` (where {lean}`f` and {lean}`g` are analytic) and agreeing to first
+order at {lean}`z₀` are equal everywhere on $`\mathbb{C}`. -/
 theorem eq_of_differentiable_of_deriv_deriv_add_mul_deriv_add_mul_eq {f g w₁ w₂ : ℂ → ℂ} {z₀ : ℂ}
     (hf : AnalyticAt ℂ f z₀) (hg : AnalyticAt ℂ g z₀)
     (hw₁ : Differentiable ℂ w₁) (hw₂ : Differentiable ℂ w₂)
@@ -564,10 +584,11 @@ theorem eq_of_differentiable_of_deriv_deriv_add_mul_deriv_add_mul_eq {f g w₁ w
   exact eqOn_of_deriv_deriv_add_mul_deriv_add_mul_eq isOpen_univ isPreconnected_univ (mem_univ z₀)
     hf hg hw₁.differentiableOn hw₂.differentiableOn hode hw₀ hdw₀ (mem_univ z)
 
-/-- Any holomorphic function `w` on `Metric.eball z₀ r` (`0 < r ≤ ∞`) that satisfies
-`w'' + f(z) w' + g(z) w = 0` eventually near `z₀`, where `f` and `g` admit scalar formal power
-series `fs` and `gs` at `z₀`, is represented on `Metric.eball z₀ r` by
-`FormalMultilinearSeries.ofScalars ℂ (ordinaryPointCoeff fs gs (w z₀) (deriv w z₀))`. -/
+/-- Any holomorphic function {lean}`w` on {lean}`Metric.eball z₀ r` ($`0 < r \le \infty`) that
+satisfies $`w'' + f(z) w' + g(z) w = 0` eventually near {lean}`z₀`, where {lean}`f` and {lean}`g`
+admit scalar formal power series {lean}`fs` and {lean}`gs` at {lean}`z₀`, is represented on
+{lean}`Metric.eball z₀ r` by
+{lean}`FormalMultilinearSeries.ofScalars ℂ (ordinaryPointCoeff fs gs (w z₀) (deriv w z₀))`. -/
 theorem hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff {f g w : ℂ → ℂ} {fs gs : ℕ → ℂ}
     {z₀ : ℂ} {r : ℝ≥0∞} (hr : 0 < r)
     (hf : HasFPowerSeriesAt f (FormalMultilinearSeries.ofScalars ℂ fs) z₀)
@@ -609,9 +630,9 @@ theorem hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff {f g w : ℂ → ℂ}
     exact Finset.sum_congr rfl fun _ _ ↦ by ring
   rwa [ha_eq] at hw_ps
 
-/-- If `f`, `g`, and `w` are analytic at `z₀` and `w` satisfies `w'' + f(z) w' + g(z) w = 0`
-eventually near `z₀`, then the factorial-scaled iterated derivatives of `w` at `z₀` equal
-`TauCeti.ordinaryPointCoeff`. -/
+/-- If {lean}`f`, {lean}`g`, and {lean}`w` are analytic at {lean}`z₀` and {lean}`w` satisfies
+$`w'' + f(z) w' + g(z) w = 0` eventually near {lean}`z₀`, then the factorial-scaled iterated
+derivatives of {lean}`w` at {lean}`z₀` equal {name}`TauCeti.ordinaryPointCoeff`. -/
 theorem inv_factorial_mul_iteratedDeriv_eq_ordinaryPointCoeff {f g w : ℂ → ℂ} {z₀ : ℂ}
     (hf : AnalyticAt ℂ f z₀) (hg : AnalyticAt ℂ g z₀) (hw : AnalyticAt ℂ w z₀)
     (hode : ∀ᶠ z in 𝓝 z₀, deriv (deriv w) z + f z * deriv w z + g z * w z = 0) (n : ℕ) :
@@ -631,9 +652,10 @@ theorem inv_factorial_mul_iteratedDeriv_eq_ordinaryPointCoeff {f g w : ℂ → �
   simpa only [FormalMultilinearSeries.coeff_ofScalars, div_eq_inv_mul] using
     congrArg (FormalMultilinearSeries.coeff · n) hser
 
-/-- If `f`, `g`, and `h` are holomorphic on `Metric.eball z₀ r` (`0 < r ≤ ∞`), then for all
-`w₀, w₁ : ℂ` there exists a unique holomorphic solution `w` of `w'' + f(z) w' + g(z) w = h(z)` on
-`Metric.eball z₀ r` with `w z₀ = w₀` and `deriv w z₀ = w₁`. -/
+/-- If {lean}`f`, {lean}`g`, and {lean}`h` are holomorphic on {lean}`Metric.eball z₀ r`
+($`0 < r \le \infty`), then for all $`w_0, w_1 : \mathbb{C}` there exists a unique holomorphic
+solution $`w` of $`w'' + f(z) w' + g(z) w = h(z)` on {lean}`Metric.eball z₀ r` with $`w z_0 = w_0`
+and $`\operatorname{deriv}(w, z_0) = w_1`. -/
 theorem exists_differentiableOn_eball_deriv_deriv_add_mul_deriv_add_mul_eq
     {f g h : ℂ → ℂ} {z₀ : ℂ} {r : ℝ≥0∞} (hr : 0 < r)
     (hf : DifferentiableOn ℂ f (Metric.eball z₀ r))
@@ -672,9 +694,10 @@ theorem exists_differentiableOn_eball_deriv_deriv_add_mul_deriv_add_mul_eq
     (hg.analyticOnNhd Metric.isOpen_eball z₀ (mem_eball_self hr))
     hu hw_diff hode_ev (hu₀.trans hw₀.symm) (hdu₀.trans hdw₀.symm)
 
-/-- If `f` and `g` admit scalar power series `fs` and `gs` on `Metric.eball z₀ r`, then for all
-`w₀, w₁ : ℂ` there exists a unique holomorphic solution `w` of `w'' + f(z) w' + g(z) w = 0` on
-`Metric.eball z₀ r` with `w z₀ = w₀` and `deriv w z₀ = w₁`, given by `ordinaryPointCoeff`. -/
+/-- If {lean}`f` and {lean}`g` admit scalar power series {lean}`fs` and {lean}`gs` on
+{lean}`Metric.eball z₀ r`, then for all $`w_0, w_1 : \mathbb{C}` there exists a unique holomorphic
+solution $`w` of $`w'' + f(z) w' + g(z) w = 0` on {lean}`Metric.eball z₀ r` with $`w z_0 = w_0` and
+$`\operatorname{deriv}(w, z_0) = w_1`, given by {name}`ordinaryPointCoeff`. -/
 theorem exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_of_hasFPowerSeriesOnBall
     {f g : ℂ → ℂ} {fs gs : ℕ → ℂ} {z₀ : ℂ} {r : ℝ≥0∞}
     (hf : HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ fs) z₀ r)
@@ -701,9 +724,9 @@ theorem exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_of_hasFPowerSe
     simpa only [FormalMultilinearSeries.ofScalars_apply_eq, smul_eq_mul] using hw_ps.hasSum_sub hz
   exact ⟨w, hw_ps, hw_sum, hw₀, hdw₀, hw_ode, hw_uniq⟩
 
-/-- **Cauchy majorant convergence bound for second-order linear ODEs at an ordinary point.** If
-the scalar formal power series for `fs` and `gs` have convergence radius at least `r`, then so
-does `FormalMultilinearSeries.ofScalars ℂ (ordinaryPointCoeff fs gs w₀ w₁)`. -/
+/-- *Cauchy majorant convergence bound for second-order linear ODEs at an ordinary point.* If the
+scalar formal power series for {lean}`fs` and {lean}`gs` have convergence radius at least {lean}`r`,
+then so does {lean}`FormalMultilinearSeries.ofScalars ℂ (ordinaryPointCoeff fs gs w₀ w₁)`. -/
 theorem le_radius_ofScalars_ordinaryPointCoeff {fs gs : ℕ → ℂ} (w₀ w₁ : ℂ) {r : ℝ≥0∞}
     (hf : r ≤ (FormalMultilinearSeries.ofScalars ℂ fs).radius)
     (hg : r ≤ (FormalMultilinearSeries.ofScalars ℂ gs).radius) :
@@ -722,9 +745,10 @@ theorem le_radius_ofScalars_ordinaryPointCoeff {fs gs : ℕ → ℂ} (w₀ w₁ 
         hf_ps hg_ps w₀ w₁
     exact hw_ps.r_le
 
-/-- If `f` and `g` are holomorphic on `Metric.eball z₀ r` (`0 < r ≤ ∞`), then for all `w₀, w₁ : ℂ`
-there exists a unique holomorphic solution `w` of `w'' + f(z) w' + g(z) w = 0` on
-`Metric.eball z₀ r` with `w z₀ = w₀` and `deriv w z₀ = w₁`, given by `ordinaryPointCoeff`. -/
+/-- If {lean}`f` and {lean}`g` are holomorphic on {lean}`Metric.eball z₀ r` ($`0 < r \le \infty`),
+then for all $`w_0, w_1 : \mathbb{C}` there exists a unique holomorphic solution $`w` of
+$`w'' + f(z) w' + g(z) w = 0` on {lean}`Metric.eball z₀ r` with $`w z_0 = w_0` and
+$`\operatorname{deriv}(w, z_0) = w_1`, given by {name}`ordinaryPointCoeff`. -/
 theorem exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_eball
     {f g : ℂ → ℂ} {z₀ : ℂ} {r : ℝ≥0∞} (hr : 0 < r)
     (hf : DifferentiableOn ℂ f (Metric.eball z₀ r))
@@ -743,9 +767,10 @@ theorem exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_eball
     (hf.hasFPowerSeriesOnBall_ofScalars_eball hr)
     (hg.hasFPowerSeriesOnBall_ofScalars_eball hr) w₀ w₁
 
-/-- If `f` and `g` are holomorphic on a finite open disc `Metric.ball z₀ r` (`0 < r`), then for all
-`w₀, w₁ : ℂ` there exists a unique holomorphic solution `w` of `w'' + f(z) w' + g(z) w = 0` on
-`Metric.ball z₀ r` with `w z₀ = w₀` and `deriv w z₀ = w₁`, converging on the whole disc. -/
+/-- If {lean}`f` and {lean}`g` are holomorphic on a finite open disc {lean}`Metric.ball z₀ r`
+($`0 < r`), then for all $`w_0, w_1 : \mathbb{C}` there exists a unique holomorphic solution $`w` of
+$`w'' + f(z) w' + g(z) w = 0` on {lean}`Metric.ball z₀ r` with $`w z_0 = w_0` and
+$`\operatorname{deriv}(w, z_0) = w_1`, converging on the whole disc. -/
 theorem exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_ball
     {f g : ℂ → ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hf : DifferentiableOn ℂ f (Metric.ball z₀ r))
@@ -771,8 +796,9 @@ theorem exists_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff_ball
   simpa only [heball] using hw_uniq u (heball.symm ▸ hu)
     (fun z hz ↦ hu_ode z (heball ▸ hz)) hu₀ hdu₀
 
-/-- For entire `f, g, h : ℂ → ℂ`, every initial-value problem `w'' + f(z) w' + g(z) w = h(z)` with
-`w z₀ = w₀` and `deriv w z₀ = w₁` has a unique entire solution. -/
+/-- For entire $`f, g, h : \mathbb{C} \to \mathbb{C}`, every initial-value problem
+$`w'' + f(z) w' + g(z) w = h(z)` with $`w z_0 = w_0` and $`\operatorname{deriv}(w, z_0) = w_1` has a
+unique entire solution. -/
 theorem existsUnique_differentiable_deriv_deriv_add_mul_deriv_add_mul_eq {f g h : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hg : Differentiable ℂ g) (hh : Differentiable ℂ h)
     (z₀ w₀ w₁ : ℂ) :
@@ -788,9 +814,10 @@ theorem existsUnique_differentiable_deriv_deriv_add_mul_deriv_add_mul_eq {f g h 
     fun u ⟨hu_diff, hu_ode, hu₀, hdu₀⟩ ↦ funext fun z ↦ ?_⟩
   exact hw_uniq u hu_diff.differentiableOn (fun y _ ↦ hu_ode y) hu₀ hdu₀ (hall z)
 
-/-- For entire `f, g : ℂ → ℂ`, every initial-value problem `w'' + f(z) w' + g(z) w = 0` with
-`w z₀ = w₀` and `deriv w z₀ = w₁` has a unique entire solution `w`, and its Taylor series around
-`z₀` with coefficients `ordinaryPointCoeff` converges everywhere on `ℂ`. -/
+/-- For entire $`f, g : \mathbb{C} \to \mathbb{C}`, every initial-value problem
+$`w'' + f(z) w' + g(z) w = 0` with $`w z_0 = w_0` and $`\operatorname{deriv}(w, z_0) = w_1` has a
+unique entire solution $`w`, and its Taylor series around {lean}`z₀` with coefficients
+{name}`ordinaryPointCoeff` converges everywhere on $`\mathbb{C}`. -/
 theorem exists_differentiable_hasFPowerSeriesOnBall_ofScalars_ordinaryPointCoeff
     {f g : ℂ → ℂ} (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) (z₀ w₀ w₁ : ℂ) :

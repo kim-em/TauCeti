@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Dynamics.Flow.OfLipschitz
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting methods for the flow of a sum of Lipschitz vector fields
 
-For two globally Lipschitz vector fields `f₁`, `f₂` on a Banach space, with flows `φ^{[1]}` and
-`φ^{[2]}` (`TauCeti.flowOfLipschitz`), the flow of `f₁ + f₂` is approximated by composing the two
-flows. The Lie–Trotter splitting `φ^{[2]}_t ∘ φ^{[1]}_t` has local error `O(t²)`, and the Strang
-splitting `φ^{[1]}_{t/2} ∘ φ^{[2]}_t ∘ φ^{[1]}_{t/2}` is symmetric: its step of length `-t`
-undoes its step of length `t`.
+For two globally Lipschitz vector fields $`f_1`, $`f_2` on a Banach space, with flows
+$`\varphi^{[1]}` and $`\varphi^{[2]}` ({name}`TauCeti.flowOfLipschitz`), the flow of $`f_1 + f_2` is
+approximated by composing the two flows. The Lie–Trotter splitting
+$`\varphi^{[2]}_t \circ \varphi^{[1]}_t` has local error $`O(t^2)`, and the Strang splitting
+$`\varphi^{[1]}_{t/2} \circ \varphi^{[2]}_t \circ \varphi^{[1]}_{t/2}` is symmetric: its step of
+length $`-t` undoes its step of length $`t`.
 
-The local error of Lie–Trotter needs no smoothness: both sides are `y + t (f₁ + f₂) y + O(t²)`,
-by the first-order expansion `TauCeti.flowOfLipschitz_sub_sub_smul_isBigO` of each flow, and the
-error made by evaluating `φ^{[2]}_t - id` at `φ^{[1]}_t y` instead of at `y` is
-`(exp (K₂ |t|) - 1) ‖φ^{[1]}_t y - y‖ = O(t²)`, by
-`TauCeti.norm_flowOfLipschitz_sub_sub_le`.
+The local error of Lie–Trotter needs no smoothness: both sides are $`y + t (f_1 + f_2) y + O(t^2)`,
+by the first-order expansion {name}`TauCeti.flowOfLipschitz_sub_sub_smul_isBigO` of each flow, and
+the error made by evaluating $`\varphi^{[2]}_t - id` at $`\varphi^{[1]}_t y` instead of at $`y` is
+$`(\exp (K_2 |t|) - 1) \|\varphi^{[1]}_t y - y\| = O(t^2)`, by
+{name}`TauCeti.norm_flowOfLipschitz_sub_sub_le`.
 
 ## Main declarations
 
-* `TauCeti.strangStep`: the Strang splitting step `φ^{[1]}_{t/2} ∘ φ^{[2]}_t ∘ φ^{[1]}_{t/2}`.
-* `TauCeti.strangStep_neg_strangStep`: the Strang splitting is symmetric.
-* `TauCeti.lieTrotter_sub_flow_isBigO`: the Lie–Trotter splitting of globally Lipschitz fields
-  has local error `O(t²)`.
+* {forward}`TauCeti.strangStep`: the Strang splitting step
+  $`\varphi^{[1]}_{t/2} \circ \varphi^{[2]}_t \circ \varphi^{[1]}_{t/2}`.
+* {forward}`TauCeti.strangStep_neg_strangStep`: the Strang splitting is symmetric.
+* {forward}`TauCeti.lieTrotter_sub_flow_isBigO`: the Lie–Trotter splitting of globally Lipschitz
+  fields has local error $`O(t^2)`.
 
 ## References
 
-* E. Hairer, C. Lubich, G. Wanner, *Geometric Numerical Integration*, 2nd ed., Springer Series
+* E. Hairer, C. Lubich, G. Wanner, _Geometric Numerical Integration_, 2nd ed., Springer Series
   in Computational Mathematics 31, Springer, 2006, Section II.5, (5.2) and (5.3), p. 47.
 -/
 
@@ -46,8 +51,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {f₁ f₂ : E → E} {K₁ K₂ : ℝ≥0}
 
-/-- The Strang splitting step `φ^{[1]}_{t/2} ∘ φ^{[2]}_t ∘ φ^{[1]}_{t/2}` for the flows of two
-globally Lipschitz vector fields `f₁` and `f₂`, an approximation of the flow of `f₁ + f₂`. -/
+/-- The Strang splitting step $`\varphi^{[1]}_{t/2} \circ \varphi^{[2]}_t \circ \varphi^{[1]}_{t/2}`
+for the flows of two globally Lipschitz vector fields {lean}`f₁` and {lean}`f₂`, an approximation of
+the flow of $`f_1 + f_2`. -/
 noncomputable def strangStep (h₁ : LipschitzWith K₁ f₁) (h₂ : LipschitzWith K₂ f₂) (t : ℝ)
     (y : E) : E :=
   flowOfLipschitz f₁ h₁ (t / 2) (flowOfLipschitz f₂ h₂ t (flowOfLipschitz f₁ h₁ (t / 2) y))
@@ -58,21 +64,21 @@ theorem strangStep_def (h₁ : LipschitzWith K₁ f₁) (h₂ : LipschitzWith K�
       flowOfLipschitz f₁ h₁ (t / 2) (flowOfLipschitz f₂ h₂ t (flowOfLipschitz f₁ h₁ (t / 2) y)) :=
   (rfl)
 
-/-- The Strang step of length `0` is the identity. -/
+/-- The Strang step of length $`0` is the identity. -/
 @[simp]
 theorem strangStep_zero (h₁ : LipschitzWith K₁ f₁) (h₂ : LipschitzWith K₂ f₂) (y : E) :
     strangStep h₁ h₂ 0 y = y := by
   simp [strangStep]
 
-/-- **The Strang splitting is symmetric**: its step of length `-t` undoes its step of length
-`t`. -/
+/-- *The Strang splitting is symmetric*: its step of length $`-t` undoes its step of length
+{lean}`t`. -/
 theorem strangStep_neg_strangStep (h₁ : LipschitzWith K₁ f₁) (h₂ : LipschitzWith K₂ f₂)
     (t : ℝ) (y : E) : strangStep h₁ h₂ (-t) (strangStep h₁ h₂ t y) = y := by
   simp only [strangStep, neg_div, ← Flow.map_add, neg_add_cancel, Flow.map_zero_apply]
 
-/-- **The local error of the Lie–Trotter splitting.** For globally Lipschitz vector fields `f₁`
-and `f₂`, the Lie–Trotter splitting `φ^{[2]}_t ∘ φ^{[1]}_t` differs from the flow of `f₁ + f₂`
-by `O(t²)` as `t → 0`; no smoothness is needed. -/
+/-- *The local error of the Lie–Trotter splitting.* For globally Lipschitz vector fields {lean}`f₁`
+and {lean}`f₂`, the Lie–Trotter splitting $`\varphi^{[2]}_t \circ \varphi^{[1]}_t` differs from the
+flow of $`f_1 + f_2` by $`O(t^2)` as $`t \to 0`; no smoothness is needed. -/
 theorem lieTrotter_sub_flow_isBigO (h₁ : LipschitzWith K₁ f₁) (h₂ : LipschitzWith K₂ f₂)
     (y : E) :
     (fun t ↦ flowOfLipschitz f₂ h₂ t (flowOfLipschitz f₁ h₁ t y) -

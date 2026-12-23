@@ -8,13 +8,16 @@ module
 public import TauCeti.Analysis.ODE.InwardSemiflow.Smooth
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 
+set_option doc.verso true
+
 /-!
 # Smoothness of quadratic inward semiflow deformations
 
-Proves joint `C^m` smoothness (`1 ≤ m`, including `m = ∞`) on `univ ×ˢ (U ∩ C)` (in the globally
-forward-complete case) and on `Icc 0 1 ×ˢ (U ∩ C)` (in the finite-time case) for the quadratic
+Proves joint $`C^m` smoothness ($`1 \le m`, including $`m = \infty`) on
+$`\operatorname{univ} \times (U \cap C)` (in the globally forward-complete case) and on
+{forward_lean}`Set.Icc (0 : ℝ) 1 ×ˢ (U ∩ C)` (in the finite-time case) for the quadratic
 time-reparametrized inward deformation
-`p ↦ TauCeti.forwardSemiflow X (U ∩ C) (T * (1 - p.1) ^ 2) p.2`.
+$`p \mapsto \operatorname{TauCeti.forwardSemiflow}(X, U \cap C, T (1 - p_1)^2, p_2)`.
 -/
 
 public section
@@ -26,13 +29,14 @@ section QuadraticDeformationSmooth
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Global real-time `C^m` smoothness of the quadratic inward deformation.** Given a `C^m`
-(`1 ≤ m`, including `m = ∞`) vector field `X` on `U ∩ C` (`U` open, `C` convex) that is strictly
-inward to `C` on `U ∩ C` and globally forward complete on `U ∩ C`
-(`forwardSemiflowInterval X (U ∩ C) x = Ici 0`), and `0 ≤ T`, the reparametrized semiflow
-`fun p : ℝ × E ↦ forwardSemiflow X (U ∩ C) (T * (1 - p.1) ^ 2) p.2` is `C^m` on
-`univ ×ˢ (U ∩ C)`, agreeing with `forwardSemiflow X (U ∩ C) T` at `p.1 = 0` and the identity at
-`p.1 = 1`. -/
+/-- *Global real-time $`C^m` smoothness of the quadratic inward deformation.* Given a $`C^m`
+($`1 \le m`, including $`m = \infty`) vector field {lean}`X` on $`U \cap C` ({lean}`U` open,
+{lean}`C` convex) that is strictly inward to {lean}`C` on $`U \cap C` and globally forward complete
+on $`U \cap C` ($`\operatorname{forwardSemiflowInterval}(X, U \cap C, x) = [0, \infty)` for every
+$`x \in U \cap C`), and $`0 \le T`, the reparametrized semiflow
+$`p \mapsto \operatorname{forwardSemiflow}(X, U \cap C, T (1 - p_1)^2, p_2)` is $`C^m` on
+{lean}`univ ×ˢ (U ∩ C)`, agreeing with $`\operatorname{forwardSemiflow}(X, U \cap C, T)` at
+$`p_1 = 0` and the identity at $`p_1 = 1`. -/
 theorem Convex.contDiffOn_forwardSemiflow_mul_one_sub_sq_univ_prod
     {C U : Set E} (hC : Convex ℝ C) (hU : IsOpen U)
     {m : ℕ∞} (hm : 1 ≤ m) {X : E → E} (hX : ContDiffOn ℝ m X (U ∩ C))
@@ -46,11 +50,12 @@ theorem Convex.contDiffOn_forwardSemiflow_mul_one_sub_sq_univ_prod
     (contDiffOn_const.mul ((contDiffOn_const.sub contDiffOn_id).pow 2))
     fun _ _ x hx ↦ hglob x hx ▸ mul_nonneg hT_nonneg (sq_nonneg _)
 
-/-- **Finite-time `C^m` smoothness of the quadratic inward deformation.** Given a `C^m` (`1 ≤ m`,
-including `m = ∞`) vector field `X` on `U ∩ C` (`U` open, `C` convex) that is strictly inward
-to `C` on `U ∩ C` and defined through time `T ≥ 0` for every `x ∈ U ∩ C`, the reparametrized
-semiflow `fun p : ℝ × E ↦ forwardSemiflow X (U ∩ C) (T * (1 - p.1) ^ 2) p.2` is `C^m` on
-`Icc 0 1 ×ˢ (U ∩ C)`. -/
+/-- *Finite-time $`C^m` smoothness of the quadratic inward deformation.* Given a $`C^m` ($`1 \le m`,
+including $`m = \infty`) vector field {lean}`X` on $`U \cap C` ({lean}`U` open, {lean}`C` convex)
+that is strictly inward to {lean}`C` on $`U \cap C` and defined through time $`T \ge 0` for every
+$`x \in U \cap C`, the reparametrized semiflow
+$`p \mapsto \operatorname{forwardSemiflow}(X, U \cap C, T (1 - p_1)^2, p_2)` is $`C^m` on
+{lean}`Icc 0 1 ×ˢ (U ∩ C)`. -/
 theorem Convex.contDiffOn_forwardSemiflow_mul_one_sub_sq_Icc_prod {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) {m : ℕ∞} (hm : 1 ≤ m) {X : E → E} (hX : ContDiffOn ℝ m X (U ∩ C))
     (hX_in : ∀ x ∈ U ∩ C, X x ∈ TauCeti.strictInwardCone C x)

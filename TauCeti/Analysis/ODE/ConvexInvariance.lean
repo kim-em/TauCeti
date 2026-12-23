@@ -14,55 +14,59 @@ public import TauCeti.Analysis.ODE.UniformTime
 import Mathlib.Analysis.InnerProductSpace.PiL2
 import Mathlib.Analysis.Calculus.TangentCone.Deriv
 import TauCeti.Analysis.InnerProductSpace.Projection.MetricProj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of closed convex sets under ODEs: Nagumo's criterion
 
-Let `K` be a complete convex subset of a real inner product space and `v` a possibly
+Let $`K` be a complete convex subset of a real inner product space and $`v` a possibly
 time-dependent vector field which is Lipschitz in space near each point of a solution, with one
-constant for all times just after the given one. If `v t y` lies in the positive tangent cone
-`posTangentConeAt K y` for every `y ∈ K`, then every solution of `x' = v(t, x)` starting in `K`
-stays in `K`. For an autonomous locally Lipschitz field and a closed convex set in a complete
-space this condition is also necessary, which gives Nagumo's criterion: every solution starting
-in `K` stays in `K` exactly when `v y ∈ posTangentConeAt K y` for every `y ∈ K`.
+constant for all times just after the given one. If $`v(t, y)` lies in the positive tangent cone
+$`\operatorname{posTangentConeAt}(K, y)` for every $`y \in K`, then every solution of
+$`x' = v(t, x)` starting in $`K` stays in $`K`. For an autonomous locally Lipschitz field and a
+closed convex set in a complete space this condition is also necessary, which gives Nagumo's
+criterion: every solution starting in $`K` stays in $`K` exactly when
+$`v(y) \in \operatorname{posTangentConeAt}(K, y)` for every $`y \in K`.
 
-Sufficiency is proved through the supporting half-spaces of `K`. If `p` is a nearest point of
-`K` to `x`, then `x - p` is an outward normal of `K` at `p`: `⟪x - p, k - p⟫ ≤ 0` for all `k ∈ K`.
-The hypothesis is that `v t p` pairs nonpositively with every outward normal of `K` at `p`; this
-holds when `v t p` is a positive tangent vector of `K` at `p`. The squared distance
-`d(t) = infDist (x t) K ^ 2` then has upper right Dini derivative at most
-`2 ⟪x - p, v t x - v t p⟫ ≤ 2 L d(t)`, so Grönwall's inequality and `d(a) = 0` force `d = 0`.
-A Lipschitz constant is only needed near the trajectory, uniformly for nearby later times, and a
-continuity argument on the time interval assembles these local bounds.
+Sufficiency is proved through the supporting half-spaces of $`K`. If $`p` is a nearest point of $`K`
+to $`x`, then $`x - p` is an outward normal of $`K` at $`p`: $`\langle x - p, k - p \rangle \le 0`
+for all $`k \in K`. The hypothesis is that $`v(t, p)` pairs nonpositively with every outward normal
+of $`K` at $`p`; this holds when $`v(t, p)` is a positive tangent vector of $`K` at $`p`. The
+squared distance $`d(t) = \operatorname{infDist}(x(t), K)^2` then has upper right Dini derivative at
+most $`2 \langle x - p, v(t, x) - v(t, p) \rangle \le 2 L d(t)`, so Grönwall's inequality and
+$`d(a) = 0` force $`d = 0`. A Lipschitz constant is only needed near the trajectory, uniformly for
+nearby later times, and a continuity argument on the time interval assembles these local bounds.
 
-Necessity holds for any curve: a right derivative of a curve which stays in `K` is a positive
-tangent vector of `K`. Together with the Picard–Lindelöf theorem this gives the criterion for an
+Necessity holds for any curve: a right derivative of a curve which stays in $`K` is a positive
+tangent vector of $`K`. Together with the Picard–Lindelöf theorem this gives the criterion for an
 autonomous locally Lipschitz field on a complete space.
 
 These are the finite-dimensional invariance statements behind Hamilton's maximum principle for
 systems: invariance of a closed convex set of curvature operators under the reaction ODE
-`R' = Q(R)` is checked by the tangency of `Q` along that set.
+$`R' = Q(R)` is checked by the tangency of $`Q` along that set.
 
 ## Main results
 
-* `Convex.mapsTo_Icc_of_inner_le_zero`: a solution of a time-dependent locally Lipschitz ODE
-  whose field satisfies the supporting half-space inequalities of a complete convex set `K` and
-  which starts in `K` stays in `K`.
-* `Convex.mapsTo_Icc_of_mem_posTangentConeAt`: the same conclusion when the field is tangent to
-  `K` in the positive sense.
-* `Convex.forall_mem_posTangentConeAt_iff_forall_mapsTo_Icc`: Nagumo's criterion for an
+* {forward}`Convex.mapsTo_Icc_of_inner_le_zero`: a solution of a time-dependent locally Lipschitz
+  ODE whose field satisfies the supporting half-space inequalities of a complete convex set $`K` and
+  which starts in $`K` stays in $`K`.
+* {forward}`Convex.mapsTo_Icc_of_mem_posTangentConeAt`: the same conclusion when the field is
+  tangent to $`K` in the positive sense.
+* {forward}`Convex.forall_mem_posTangentConeAt_iff_forall_mapsTo_Icc`: Nagumo's criterion for an
   autonomous locally Lipschitz field and a closed convex set in a complete space.
-* `Convex.forall_mem_posTangentConeAt_iff_forall_mapsTo_Icc_of_finiteDimensional`: Nagumo's
+* {forward}`Convex.forall_mem_posTangentConeAt_iff_forall_mapsTo_Icc_of_finiteDimensional`: Nagumo's
   criterion in a finite-dimensional real normed space, whose norm need not come from an inner
   product, such as a space of multilinear maps with the operator norm.
 
 ## References
 
-* M. Nagumo, *Über die Lage der Integralkurven gewöhnlicher Differentialgleichungen*,
+* M. Nagumo, _Über die Lage der Integralkurven gewöhnlicher Differentialgleichungen_,
   Proc. Phys.-Math. Soc. Japan 24 (1942), 551–559.
-* H. Brezis, *On a characterization of flow-invariant sets*, Comm. Pure Appl. Math. 23 (1970),
+* H. Brezis, _On a characterization of flow-invariant sets_, Comm. Pure Appl. Math. 23 (1970),
   261–263.
-* R. S. Hamilton, *Four-manifolds with positive curvature operator*, J. Differential Geom. 24
+* R. S. Hamilton, _Four-manifolds with positive curvature operator_, J. Differential Geom. 24
   (1986), 153–179.
 -/
 
@@ -77,8 +81,8 @@ namespace TauCeti
 
 variable {K : Set E} {v : ℝ → E → E} {x : ℝ → E} {a b : ℝ}
 
-/-- The invariance argument with a single Lipschitz constant on a set `U` containing, at each
-time, the closed ball around `x t` whose radius is the distance from `x t` to `K`. -/
+/-- The invariance argument with a single Lipschitz constant on a set {lean}`U` containing, at each
+time, the closed ball around $`x(t)` whose radius is the distance from $`x(t)` to {lean}`K`. -/
 private theorem mapsTo_Icc_of_lipschitzOnWith (hKc : Convex ℝ K) (hK : IsComplete K) {U : Set E}
     {L : ℝ≥0} (hx : ContinuousOn x (Icc a b))
     (hx' : ∀ t ∈ Ico a b, HasDerivWithinAt x (v t (x t)) (Ici t) t)
@@ -131,11 +135,11 @@ private theorem mapsTo_Icc_of_lipschitzOnWith (hKc : Convex ℝ K) (hK : IsCompl
 end TauCeti
 
 open TauCeti in
-/-- **Invariance of a convex set under an ODE.** Let `K` be a complete convex set and let `x`
-solve `x' = v(t, x)` on `[a, b]`, with right derivatives on `[a, b)`. Suppose that, along `K`,
-`v t y` pairs nonpositively with every outward normal of `K` at `y`, and that near each `x t` the
-field is Lipschitz in space with one constant for all times in a right neighbourhood of `t`. If
-`x a ∈ K`, then `x t ∈ K` for all `t ∈ [a, b]`. -/
+/-- *Invariance of a convex set under an ODE.* Let {lean}`K` be a complete convex set and let
+{lean}`x` solve $`x' = v(t, x)` on $`[a, b]`, with right derivatives on $`[a, b)`. Suppose that,
+along {lean}`K`, $`v(t, y)` pairs nonpositively with every outward normal of {lean}`K` at $`y`, and
+that near each $`x(t)` the field is Lipschitz in space with one constant for all times in a right
+neighbourhood of $`t`. If $`x a \in K`, then $`x t \in K` for all $`t \in [a, b]`. -/
 theorem Convex.mapsTo_Icc_of_inner_le_zero {K : Set E} (hKc : Convex ℝ K) (hK : IsComplete K)
     {v : ℝ → E → E} {x : ℝ → E} {a b : ℝ} (hx : ContinuousOn x (Icc a b))
     (hx' : ∀ t ∈ Ico a b, HasDerivWithinAt x (v t (x t)) (Ici t) t)
@@ -172,10 +176,10 @@ theorem Convex.mapsTo_Icc_of_inner_le_zero {K : Set E} (hKc : Convex ℝ K) (hK 
   filter_upwards [Ioo_mem_nhdsGT hc'] with τ hτ using hinv (Ioo_subset_Icc_self hτ)
 
 open TauCeti in
-/-- **Invariance of a convex set under an ODE, tangent cone form.** A solution of `x' = v(t, x)`
-on `[a, b]` which starts in a complete convex set `K` stays in `K`, provided `v t y` is a positive
-tangent vector of `K` at every `y ∈ K` and the field is Lipschitz in space near the trajectory,
-locally uniformly in later times. -/
+/-- *Invariance of a convex set under an ODE, tangent cone form.* A solution of $`x' = v(t, x)` on
+$`[a, b]` which starts in a complete convex set {lean}`K` stays in {lean}`K`, provided $`v(t, y)` is
+a positive tangent vector of {lean}`K` at every $`y \in K` and the field is Lipschitz in space near
+the trajectory, locally uniformly in later times. -/
 theorem Convex.mapsTo_Icc_of_mem_posTangentConeAt {K : Set E} (hKc : Convex ℝ K)
     (hK : IsComplete K) {v : ℝ → E → E} {x : ℝ → E} {a b : ℝ} (hx : ContinuousOn x (Icc a b))
     (hx' : ∀ t ∈ Ico a b, HasDerivWithinAt x (v t (x t)) (Ici t) t)
@@ -186,9 +190,10 @@ theorem Convex.mapsTo_Icc_of_mem_posTangentConeAt {K : Set E} (hKc : Convex ℝ 
     (fun t ht y hy _ hn ↦ real_inner_le_zero_of_mem_posTangentConeAt hn (hvK t ht y hy)) ha
 
 open TauCeti in
-/-- **Nagumo's criterion.** For a closed convex set `K` in a real Hilbert space and an autonomous
-locally Lipschitz field `v`, every solution of `x' = v(x)` which starts in `K` stays in `K` if and
-only if `v y` is a positive tangent vector of `K` at every `y ∈ K`. -/
+/-- *Nagumo's criterion.* For a closed convex set {lean}`K` in a real Hilbert space and an
+autonomous locally Lipschitz field {lean}`v`, every solution of $`x' = v(x)` which starts in
+{lean}`K` stays in {lean}`K` if and only if $`v(y)` is a positive tangent vector of {lean}`K` at
+every $`y \in K`. -/
 theorem Convex.forall_mem_posTangentConeAt_iff_forall_mapsTo_Icc [CompleteSpace E] {K : Set E}
     (hKc : Convex ℝ K) (hK : IsClosed K) {v : E → E} (hv : LocallyLipschitz v) :
     (∀ y ∈ K, v y ∈ posTangentConeAt K y) ↔
@@ -211,11 +216,12 @@ theorem Convex.forall_mem_posTangentConeAt_iff_forall_mapsTo_Icc [CompleteSpace 
     eventually_of_mem (Ioo_mem_nhdsGT hε) fun τ hτ ↦ hK' (Ioo_subset_Icc_self hτ)
   simpa [hα0] using (hα' 0 ⟨le_rfl, hε⟩).mem_posTangentConeAt rfl hev
 
-/-- **Nagumo's criterion in finite dimension.** For a closed convex set `K` in a finite-dimensional
-real normed space and an autonomous locally Lipschitz field `v`, every solution of `x' = v(x)`
-which starts in `K` stays in `K` if and only if `v y` is a positive tangent vector of `K` at every
-`y ∈ K`. The norm need not come from an inner product: a continuous linear equivalence with a
-Euclidean space carries both conditions to that space. -/
+/-- *Nagumo's criterion in finite dimension.* For a closed convex set {lean}`K` in a
+finite-dimensional real normed space and an autonomous locally Lipschitz field {lean}`v`, every
+solution of $`x' = v(x)` which starts in {lean}`K` stays in {lean}`K` if and only if $`v(y)` is a
+positive tangent vector of {lean}`K` at every $`y \in K`. The norm need not come from an inner
+product: a continuous linear equivalence with a Euclidean space carries both conditions to that
+space. -/
 theorem Convex.forall_mem_posTangentConeAt_iff_forall_mapsTo_Icc_of_finiteDimensional
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {K : Set F}
     (hKc : Convex ℝ K) (hK : IsClosed K) {v : F → F} (hv : LocallyLipschitz v) :

@@ -11,44 +11,57 @@ public import TauCeti.Analysis.ODE.LinearMultistep.Basic
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import TauCeti.Analysis.Calculus.Taylor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order conditions and the defect of linear multistep methods
 
-A linear `k`-step method `m` with coefficients `α` and `β` satisfies the *order conditions up to
-`p`* (`LinearMultistepMethod.OrderConditions`) when `∑ j, α j j^q = q ∑ j, β j j^(q-1)` for every
-`q ≤ p`; equivalently, `∑ j, α j P(j) = ∑ j, β j P'(j)` for every real polynomial `P` of degree at
-most `p` (`LinearMultistepMethod.orderConditions_iff_forall_natDegree_le`). The method is
-*consistent* (`LinearMultistepMethod.IsConsistent`) when `ρ(1) = 0` and `ρ'(1) = σ(1)`, which is
-the order conditions up to `1` (`LinearMultistepMethod.isConsistent_iff_orderConditions_one`).
-Prefixing a zero coefficient to `α` and to `β` (`LinearMultistepMethod.shift`) shifts the
+A linear $`k`-step method $`m` with coefficients $`\alpha` and $`\beta` satisfies the *order
+conditions up to $`p`*
+({forward (full := TauCeti.LinearMultistepMethod.OrderConditions)}`LinearMultistepMethod.OrderConditions`)
+when $`\sum_j \alpha_j j^q = q \sum_j \beta_j j^{q-1}` for every $`q \le p`; equivalently,
+$`\sum_j \alpha_j P(j) = \sum_j \beta_j P'(j)` for every real polynomial $`P` of degree at most $`p`
+({forward (full := TauCeti.LinearMultistepMethod.orderConditions_iff_forall_natDegree_le)}`LinearMultistepMethod.orderConditions_iff_forall_natDegree_le`).
+The method is _consistent_
+({forward (full := TauCeti.LinearMultistepMethod.IsConsistent)}`LinearMultistepMethod.IsConsistent`)
+when $`\rho(1) = 0` and $`\rho'(1) = \sigma(1)`, which is the order conditions up to $`1`
+({forward (full := TauCeti.LinearMultistepMethod.isConsistent_iff_orderConditions_one)}`LinearMultistepMethod.isConsistent_iff_orderConditions_one`).
+Prefixing a zero coefficient to $`\alpha` and to $`\beta`
+({forward (full := TauCeti.LinearMultistepMethod.shift)}`LinearMultistepMethod.shift`) shifts the
 generated sequences by one index and does not change the order conditions.
 
-The *defect* `LinearMultistepMethod.defect f y t h` of a curve `y` is the residual of its values on
-the mesh `t + j h`. The main result, `LinearMultistepMethod.norm_defect_le`, bounds it for a
-solution of `y' = f(t, y)` of class `C^(p+1)` on `[t, t + k h]` whose `(p+1)`st derivative has norm
-at most `M` there:
+The _defect_ $`\operatorname{defect}(f, y, t, h)` of a curve $`y` is the residual of its values on
+the mesh $`t + j h`. The main result,
+{forward (full := TauCeti.LinearMultistepMethod.norm_defect_le)}`LinearMultistepMethod.norm_defect_le`,
+bounds it for a solution of $`y' = f(t, y)` of class $`C^{p+1}` on $`[t, t + k h]` whose $`(p+1)`st
+derivative has norm at most $`M` there:
 
-`‖m.defect f y t h‖ ≤ M h^(p+1) ∑ j, (|α j| j^(p+1) / (p+1)! + |β j| j^p / p!)`.
+$`\|\operatorname{defect}_m(f, y, t, h)\| \le M h^{p+1} \sum_j \left(\frac{|\alpha_j| j^{p+1}}{(p+1)!} + \frac{|\beta_j| j^p}{p!}\right)`.
 
-The proof expands `y (t + j h)` to order `p` and `y' (t + j h) = f (t + j h) (y (t + j h))` to
-order `p - 1` about `t`. By the order conditions the polynomial parts cancel, and the remainders
-are bounded by Taylor's theorem in the normed space, `TauCeti.norm_sub_taylorWithinEval_Icc_le`.
-This defect bound is what combines with a discrete stability estimate to give the rate of
-convergence of a method.
+The proof expands $`y(t + j h)` to order $`p` and $`y'(t + j h) = f(t + j h, y(t + j h))` to
+order $`p - 1` about $`t`. By the order conditions the polynomial parts cancel, and the remainders
+are bounded by Taylor's theorem in the normed space,
+{name}`TauCeti.norm_sub_taylorWithinEval_Icc_le`. This defect bound is what combines with a discrete
+stability estimate to give the rate of convergence of a method.
 
-A method *has order at least `p`* (`LinearMultistepMethod.HasOrder`) when, along every smooth real
-function `y`, the defect for the field `y'` is bounded by `C h^(p+1)` uniformly over the steps that
-fit in any given bounded interval. This holds exactly when the order conditions hold up to `p`
-(`LinearMultistepMethod.hasOrder_iff_orderConditions`): sufficiency is the defect bound, and
-necessity comes from `y (t) = t^q`, whose defect at `0` is the single monomial `h^q c_q`
-(`LinearMultistepMethod.defect_pow`), with `c_q = ∑ j, α j j^q - q ∑ j, β j j^(q-1)`.
+A method _has order at least $`p`_
+({forward (full := TauCeti.LinearMultistepMethod.HasOrder)}`LinearMultistepMethod.HasOrder`) when,
+along every smooth real function $`y`, the defect for the field $`y'` is bounded by $`C h^{p+1}`
+uniformly over the steps that fit in any given bounded interval. This holds exactly when the order
+conditions hold up to $`p`
+({forward (full := TauCeti.LinearMultistepMethod.hasOrder_iff_orderConditions)}`LinearMultistepMethod.hasOrder_iff_orderConditions`):
+sufficiency is the defect bound, and necessity comes from $`y (t) = t^q`, whose defect at $`0` is
+the single monomial $`h^q c_q`
+({forward (full := TauCeti.LinearMultistepMethod.defect_pow)}`LinearMultistepMethod.defect_pow`),
+with $`c_q = \sum_j \alpha_j j^q - q \sum_j \beta_j j^{q-1}`.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
   Oxford, 2022, Section 3.2, Definition 6, (46) and (47).
-* D. Mirzaei, *Lecture notes: numerical solution of ODEs*, arXiv:2412.19959, 2024, Theorem 6.3.
+* D. Mirzaei, _Lecture notes: numerical solution of ODEs_, arXiv:2412.19959, 2024, Theorem 6.3.
 -/
 
 public section
@@ -64,19 +77,20 @@ variable {k : ℕ} (m : LinearMultistepMethod k)
 
 /-! ### Order conditions and consistency -/
 
-/-- The order conditions up to `p`: `∑ j, α j j^q = q ∑ j, β j j^(q-1)` for every `q ≤ p`. For
-`q = 0` the condition reads `∑ j, α j = 0`, whatever the value of `0 - 1` in `ℕ`. -/
+/-- The order conditions up to {lean}`p`: $`\sum_j \alpha_j j^q = q \sum_j \beta_j j^{q-1}` for
+every $`q \le p`. For $`q = 0` the condition reads $`\sum_j \alpha_j = 0`, whatever the value of
+$`0 - 1` in $`\mathbb{N}`. -/
 def OrderConditions (p : ℕ) : Prop :=
   ∀ q ≤ p, ∑ j : Fin (k + 1), m.α j * ((j : ℕ) : ℝ) ^ q =
     q * ∑ j : Fin (k + 1), m.β j * ((j : ℕ) : ℝ) ^ (q - 1)
 
-/-- Unfolding the order conditions up to `p`. -/
+/-- Unfolding the order conditions up to {lean}`p`. -/
 theorem orderConditions_iff {p : ℕ} :
     m.OrderConditions p ↔ ∀ q ≤ p, ∑ j : Fin (k + 1), m.α j * ((j : ℕ) : ℝ) ^ q =
       q * ∑ j : Fin (k + 1), m.β j * ((j : ℕ) : ℝ) ^ (q - 1) :=
   Iff.rfl
 
-/-- A method is consistent when `ρ(1) = 0` and `ρ'(1) = σ(1)`. -/
+/-- A method is consistent when $`\rho(1) = 0` and $`\rho'(1) = \sigma(1)`. -/
 def IsConsistent : Prop :=
   m.rho.eval 1 = 0 ∧ (derivative m.rho).eval 1 = m.sigma.eval 1
 
@@ -87,19 +101,20 @@ theorem isConsistent_iff :
 
 variable {m}
 
-/-- The order conditions up to `p` contain those up to any `q ≤ p`. -/
+/-- The order conditions up to {lean}`p` contain those up to any $`q \le p`. -/
 theorem OrderConditions.mono {p q : ℕ} (h : m.OrderConditions p) (hqp : q ≤ p) :
     m.OrderConditions q :=
   fun r hr ↦ h r (hr.trans hqp)
 
-/-- The order condition with `q = 0` says that `1` is a root of `ρ`. -/
+/-- The order condition with $`q = 0` says that $`1` is a root of $`\rho`. -/
 theorem OrderConditions.rho_eval_one {p : ℕ} (h : m.OrderConditions p) : m.rho.eval 1 = 0 := by
   simpa [rho_eval_one] using h 0 (Nat.zero_le p)
 
 variable (m)
 
-/-- **Exactness on polynomials.** The order conditions up to `p` hold if and only if
-`∑ j, α j P(j) = ∑ j, β j P'(j)` for every real polynomial `P` of degree at most `p`. -/
+/-- *Exactness on polynomials.* The order conditions up to {lean}`p` hold if and only if
+$`\sum_j \alpha_j P(j) = \sum_j \beta_j P'(j)` for every real polynomial $`P` of degree at most
+{lean}`p`. -/
 theorem orderConditions_iff_forall_natDegree_le {p : ℕ} :
     m.OrderConditions p ↔ ∀ P : ℝ[X], P.natDegree ≤ p →
       ∑ j : Fin (k + 1), m.α j * P.eval ((j : ℕ) : ℝ) =
@@ -125,15 +140,16 @@ theorem orderConditions_iff_forall_natDegree_le {p : ℕ} :
     rw [hq', Finset.mul_sum]
     exact Finset.sum_congr rfl fun j _ ↦ by ring
 
-/-- Consistency is the order conditions up to `1`. -/
+/-- Consistency is the order conditions up to $`1`. -/
 theorem isConsistent_iff_orderConditions_one : m.IsConsistent ↔ m.OrderConditions 1 := by
   simp [isConsistent_iff, orderConditions_iff, rho_eval_one, derivative_rho_eval_one,
     sigma_eval_one, Nat.le_one_iff_eq_zero_or_eq_one, mul_comm]
 
 /-! ### Shifting a method by one index -/
 
-/-- The `(k + 1)`-step method with coefficients `(0, α 0, …, α k)` and `(0, β 0, …, β k)`. Its
-residual at `n` is the residual of `m` at `n + 1` (`LinearMultistepMethod.residual_shift`). -/
+/-- The $`(k + 1)`-step method with coefficients $`(0, \alpha 0, \ldots, \alpha k)` and
+$`(0, \beta 0, \ldots, \beta k)`. Its residual at $`n` is the residual of {lean}`m` at $`n + 1`
+({forward}`LinearMultistepMethod.residual_shift`). -/
 def shift : LinearMultistepMethod (k + 1) :=
   ⟨Fin.cons 0 m.α, Fin.cons 0 m.β⟩
 
@@ -143,17 +159,17 @@ def shift : LinearMultistepMethod (k + 1) :=
 /-- The field coefficients of the shifted method. -/
 @[simp] theorem shift_β : m.shift.β = Fin.cons 0 m.β := (rfl)
 
-/-- The first characteristic polynomial of the shifted method is `X * ρ`. -/
+/-- The first characteristic polynomial of the shifted method is $`X \cdot \rho`. -/
 @[simp] theorem rho_shift : m.shift.rho = X * m.rho := by
   rw [rho_eq_sum_monomial, rho_eq_sum_monomial, Fin.sum_univ_succ, Finset.mul_sum]
   simp [X_mul_monomial]
 
-/-- The second characteristic polynomial of the shifted method is `X * σ`. -/
+/-- The second characteristic polynomial of the shifted method is $`X \cdot \sigma`. -/
 @[simp] theorem sigma_shift : m.shift.sigma = X * m.sigma := by
   rw [sigma_eq_sum_monomial, sigma_eq_sum_monomial, Fin.sum_univ_succ, Finset.mul_sum]
   simp [X_mul_monomial]
 
-/-- The residual of the shifted method at `n` is the residual of `m` at `n + 1`. -/
+/-- The residual of the shifted method at {lean}`n` is the residual of {lean}`m` at $`n + 1`. -/
 theorem residual_shift {E : Type*} [AddCommGroup E] [Module ℝ E]
     (f : ℝ → E → E) (t₀ h : ℝ) (Y : ℕ → E) (n : ℕ) :
     m.shift.residual f t₀ h Y n = m.residual f t₀ h Y (n + 1) := by
@@ -176,8 +192,8 @@ theorem orderConditions_shift_iff {p : ℕ} : m.shift.OrderConditions p ↔ m.Or
 
 /-! ### The defect of a curve -/
 
-/-- The defect of a curve `y` at `t` with step `h`: the residual of its values on the mesh
-`t + j h`, without division by `h`. -/
+/-- The defect of a curve {lean}`y` at {lean}`t` with step {lean}`h`: the residual of its values on
+the mesh $`t + j h`, without division by {lean}`h`. -/
 noncomputable def defect {E : Type*} [AddCommGroup E] [Module ℝ E]
     (f : ℝ → E → E) (y : ℝ → E) (t h : ℝ) : E :=
   (∑ j : Fin (k + 1), m.α j • y (t + (j : ℕ) * h)) -
@@ -190,8 +206,8 @@ theorem defect_def {E : Type*} [AddCommGroup E] [Module ℝ E]
       h • ∑ j : Fin (k + 1), m.β j • f (t + (j : ℕ) * h) (y (t + (j : ℕ) * h)) :=
   (rfl)
 
-/-- The residual at `n` of the values of a curve on the mesh `t₀ + i h` is the defect of the
-curve at the node `t₀ + n h`. -/
+/-- The residual at {lean}`n` of the values of a curve on the mesh $`t_0 + i h` is the defect of the
+curve at the node $`t_0 + n h`. -/
 theorem residual_eq_defect {E : Type*} [AddCommGroup E] [Module ℝ E]
     (f : ℝ → E → E) (y : ℝ → E) (t₀ h : ℝ) (n : ℕ) :
     m.residual f t₀ h (fun i ↦ y (t₀ + i * h)) n = m.defect f y (t₀ + n * h) h := by
@@ -202,10 +218,10 @@ theorem residual_eq_defect {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 variable {m}
 
-/-- The polynomial parts of the Taylor expansions in the defect cancel: if the order conditions
-hold up to `p`, then for coefficients `D q` (the derivatives of a curve at `t`), the expansion of
-the values of order `p` and the expansion of the derivatives of order `p - 1` at the nodes `j h`
-contribute nothing to the defect. -/
+/-- The polynomial parts of the Taylor expansions in the defect cancel: if the order conditions hold
+up to {lean}`p`, then for coefficients $`D(q)` (the derivatives of a curve at $`t`), the expansion
+of the values of order {lean}`p` and the expansion of the derivatives of order $`p - 1` at the nodes
+$`j h` contribute nothing to the defect. -/
 private theorem OrderConditions.sum_taylor_sub_smul_sum_taylor_eq_zero
     {E : Type*} [AddCommGroup E] [Module ℝ E] {p : ℕ} (hord : m.OrderConditions p) (h : ℝ)
     (D : ℕ → E) :
@@ -241,9 +257,9 @@ private theorem OrderConditions.sum_taylor_sub_smul_sum_taylor_eq_zero
   refine Finset.sum_eq_zero fun q hq ↦ ?_
   rw [← sub_smul, hord q (Nat.le_of_lt_succ (Finset.mem_range.1 hq)), sub_self, zero_smul]
 
-/-- The final estimate of the defect bound: remainders `R j` and `S j` of the values and of the
-derivatives at the nodes `j h`, bounded as in Taylor's theorem, give the stated bound on
-`∑ j, α j • R j - h • ∑ j, β j • S j`. -/
+/-- The final estimate of the defect bound: remainders $`R(j)` and $`S(j)` of the values and of the
+derivatives at the nodes $`j h`, bounded as in Taylor's theorem, give the stated bound on
+$`\sum_j \alpha_j \cdot R(j) - h \cdot \sum_j \beta_j \cdot S(j)`. -/
 private theorem norm_sum_smul_sub_smul_sum_smul_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {R S : Fin (k + 1) → E} {h M : ℝ} {p : ℕ} (hh : 0 ≤ h)
     (hR : ∀ j : Fin (k + 1), ‖R j‖ ≤ M * (((j : ℕ) : ℝ) * h) ^ (p + 1) / (p + 1)!)
@@ -272,10 +288,11 @@ private theorem norm_sum_smul_sub_smul_sum_smul_le {E : Type*} [NormedAddCommGro
 
 variable (m)
 
-/-- **The defect bound.** Let `0 < k`, `0 ≤ h`, let the order conditions hold up to `p`, and let
-`y` solve `y' = f(t, y)` and be of class `C^(p+1)` on `[t, t + k h]`, with the `(p+1)`st derivative
-within that interval of norm at most `M`. Then
-`‖m.defect f y t h‖ ≤ M h^(p+1) ∑ j, (|α j| j^(p+1) / (p+1)! + |β j| j^p / p!)`. -/
+/-- *The defect bound.* Let $`0 < k`, $`0 \le h`, let the order conditions hold up to {lean}`p`, and
+let {lean}`y` solve $`y' = f(t, y)` and be of class $`C^{p+1}` on $`[t, t + k h]`, with the
+$`(p+1)`st derivative within that interval of norm at most {lean}`M`. Then
+$`\|\operatorname{defect}_m(f, y, t, h)\| \le M h^{p+1} \sum_j \left(\frac{|\alpha_j| j^{p+1}}{(p+1)!} + \frac{|\beta_j| j^p}{p!}\right)`.
+-/
 theorem norm_defect_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {f : ℝ → E → E} {y : ℝ → E} {t h M : ℝ} {p : ℕ} (hk : 0 < k) (hh : 0 ≤ h)
     (hord : m.OrderConditions p) (hy : IsIntegralCurveOn y f (Icc t (t + k * h)))
@@ -337,9 +354,9 @@ theorem norm_defect_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### Order -/
 
-/-- The defect of `s ↦ s^q` at `0`, for its derivative `s ↦ q s^(q-1)` as the field, is the
-monomial `h^q (∑ j, α j j^q - q ∑ j, β j j^(q-1))`: it vanishes for every step exactly when the
-order condition for `q` holds. -/
+/-- The defect of $`s \mapsto s^q` at $`0`, for its derivative $`s \mapsto q s^{q-1}` as the field,
+is the monomial $`h^q \left(\sum_j \alpha_j j^q - q \sum_j \beta_j j^{q-1}\right)`: it vanishes for
+every step exactly when the order condition for {lean}`q` holds. -/
 theorem defect_pow (q : ℕ) (h : ℝ) :
     m.defect (fun s _ ↦ (q : ℝ) * s ^ (q - 1)) (fun s ↦ s ^ q) 0 h =
       h ^ q * (∑ j : Fin (k + 1), m.α j * ((j : ℕ) : ℝ) ^ q -
@@ -350,10 +367,12 @@ theorem defect_pow (q : ℕ) (h : ℝ) :
       Finset.mul_sum]
     congr 1 <;> refine Finset.sum_congr rfl fun j _ ↦ ?_ <;> push_cast <;> ring
 
-/-- A method has order at least `p` when, for every smooth `y : ℝ → ℝ` and every interval
-`[a, b]`, there is `C` with `|∑ j, α j y (t + j h) - h ∑ j, β j y' (t + j h)| ≤ C h^(p+1)` whenever
-`a ≤ t`, `0 ≤ h` and `t + k h ≤ b`. The expression is the defect of `y` for the field `y'`, of
-which `y` is a solution (`LinearMultistepMethod.hasOrder_iff_norm_defect_le`). -/
+/-- A method has order at least {lean}`p` when, for every smooth $`y : \mathbb{R} \to \mathbb{R}`
+and every interval $`[a, b]`, there is {name}`C` with
+$`\left|\sum_j \alpha_j y(t + j h) - h \sum_j \beta_j y'(t + j h)\right| \le C h^{p+1}` whenever
+$`a \le t`, $`0 \le h` and $`t + k h \le b`. The expression is the defect of $`y` for the field
+$`y'`, of which $`y` is a solution ({forward}`LinearMultistepMethod.hasOrder_iff_norm_defect_le`).
+-/
 def HasOrder (p : ℕ) : Prop :=
   ∀ y : ℝ → ℝ, ContDiff ℝ ∞ y → ∀ a b : ℝ, ∃ C : ℝ, ∀ t h : ℝ, a ≤ t → 0 ≤ h →
     t + k * h ≤ b →
@@ -368,9 +387,9 @@ theorem hasOrder_iff {p : ℕ} :
             h * ∑ j : Fin (k + 1), m.β j * deriv y (t + (j : ℕ) * h)| ≤ C * h ^ (p + 1) :=
   Iff.rfl
 
-/-- A method has order at least `p` exactly when, for every smooth `y : ℝ → ℝ` and every interval
-`[a, b]`, the defect of `y` for the field `y'` is at most `C h^(p+1)` whenever `a ≤ t`, `0 ≤ h`
-and `t + k h ≤ b`. -/
+/-- A method has order at least {lean}`p` exactly when, for every smooth
+$`y : \mathbb{R} \to \mathbb{R}` and every interval $`[a, b]`, the defect of $`y` for the field
+$`y'` is at most $`C h^{p+1}` whenever $`a \le t`, $`0 \le h` and $`t + k h \le b`. -/
 theorem hasOrder_iff_norm_defect_le {p : ℕ} :
     m.HasOrder p ↔ ∀ y : ℝ → ℝ, ContDiff ℝ ∞ y → ∀ a b : ℝ, ∃ C : ℝ, ∀ t h : ℝ, a ≤ t → 0 ≤ h →
       t + k * h ≤ b → ‖m.defect (fun s _ ↦ deriv y s) y t h‖ ≤ C * h ^ (p + 1) := by
@@ -378,7 +397,7 @@ theorem hasOrder_iff_norm_defect_le {p : ℕ} :
 
 variable {m}
 
-/-- A method of order at least `p` satisfies the order conditions up to `p`. -/
+/-- A method of order at least {lean}`p` satisfies the order conditions up to {lean}`p`. -/
 theorem HasOrder.orderConditions {p : ℕ} (h : m.HasOrder p) : m.OrderConditions p := by
   intro q hq
   obtain ⟨C, hC⟩ := (m.hasOrder_iff_norm_defect_le.1 h) (· ^ q) (contDiff_id.pow q) 0 1
@@ -402,7 +421,7 @@ theorem HasOrder.orderConditions {p : ℕ} (h : m.HasOrder p) : m.OrderCondition
     field_simp
   exact sub_eq_zero.1 (tendsto_nhds_unique tendsto_const_nhds hc)
 
-/-- A method satisfying the order conditions up to `p` has order at least `p`. -/
+/-- A method satisfying the order conditions up to {lean}`p` has order at least {lean}`p`. -/
 theorem OrderConditions.hasOrder {p : ℕ} (hord : m.OrderConditions p) : m.HasOrder p := by
   rw [hasOrder_iff_norm_defect_le]
   intro y hy a b
@@ -439,15 +458,15 @@ theorem OrderConditions.hasOrder {p : ℕ} (hord : m.OrderConditions p) : m.HasO
 
 variable (m)
 
-/-- **Order and the order conditions.** A linear multistep method has order at least `p`, its
-defect along every smooth curve being `O(h^(p+1))`, if and only if it satisfies the order
-conditions up to `p`. -/
+/-- *Order and the order conditions.* A linear multistep method has order at least {lean}`p`, its
+defect along every smooth curve being $`O(h^{p+1})`, if and only if it satisfies the order
+conditions up to {lean}`p`. -/
 theorem hasOrder_iff_orderConditions {p : ℕ} : m.HasOrder p ↔ m.OrderConditions p :=
   ⟨HasOrder.orderConditions, OrderConditions.hasOrder⟩
 
 variable {m}
 
-/-- A method of order at least `p` has order at least any `q ≤ p`. -/
+/-- A method of order at least {lean}`p` has order at least any $`q \le p`. -/
 theorem HasOrder.mono {p q : ℕ} (h : m.HasOrder p) (hqp : q ≤ p) : m.HasOrder q :=
   (h.orderConditions.mono hqp).hasOrder
 

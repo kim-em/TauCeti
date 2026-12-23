@@ -16,53 +16,60 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grönwall-type estimates
 
-Mathlib's Grönwall inequality (`le_gronwallBound_of_liminf_deriv_right_le`) bounds a function by
-a bound on its derivative. The integral form, which bounds a function by an integral of itself, is
-in `TauCeti.Analysis.ODE.Gronwall.Integrable`.
+Mathlib's Grönwall inequality ({name}`le_gronwallBound_of_liminf_deriv_right_le`) bounds a function
+by a bound on its derivative. The integral form, which bounds a function by an integral of itself,
+is in {module -checked}`TauCeti.Analysis.ODE.Gronwall.Integrable`.
 
-For a monotone `g` the differential form needs neither continuity nor differentiability: if
-`k g ≤ g'` at almost every point of `[s, t]` and `g s ≥ 0`, then `g s exp (∫ₛᵗ k) ≤ g t`
-(`TauCeti.mul_exp_integral_le_of_mul_le_deriv`), because the derivative of the monotone function
-`log g` integrates to at most its increment.
+For a monotone $`g` the differential form needs neither continuity nor differentiability: if
+$`k g \le g'` at almost every point of $`[s, t]` and $`g s \ge 0`, then
+$`g(s) \exp\left(\int_s^t k\right) \le g(t)`
+({forward}`TauCeti.mul_exp_integral_le_of_mul_le_deriv`), because the derivative of the monotone
+function $`\log g` integrates to at most its increment.
 
-It also writes Mathlib's `gronwallBound` with a negative rate `-λ` in terms of the exponential
-integral `E_λ(T) = ∫₀ᵀ e^{λr} dr` (`TauCeti.exp_mul_gronwallBound_neg`). Elementary bounds on
-`E_λ` live beside `TauCeti.integral_exp_mul` in `TauCeti.Analysis.SpecialFunctions.Integrals.Basic`.
+It also writes Mathlib's {name}`gronwallBound` with a negative rate $`-\lambda` in terms of the
+exponential integral $`E_\lambda(T) = \int_0^T e^{\lambda r}\, dr`
+({forward}`TauCeti.exp_mul_gronwallBound_neg`). Elementary bounds on $`E_\lambda` live beside
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Integrals.Basic")}`TauCeti.integral_exp_mul` in
+{module -checked}`TauCeti.Analysis.SpecialFunctions.Integrals.Basic`.
 
-Finally, it specializes Mathlib's inequality to exponential decay: a function whose right
-derivative satisfies `g' ≤ -λ g` on `[T, ∞)` is bounded by `g T exp (-λ (t - T))` there
-(`TauCeti.le_mul_exp_of_hasDerivWithinAt_le_neg_mul`), hence by `C exp (-λ t)` for large `t`
-(`TauCeti.exists_le_mul_exp_atTop_of_hasDerivAt_le_neg_mul`).
+Finally, it specializes Mathlib's inequality to exponential decay: a function whose right derivative
+satisfies $`g' \le -\lambda g` on $`[T, \infty)` is bounded by $`g(T) \exp(-\lambda (t - T))` there
+({forward}`TauCeti.le_mul_exp_of_hasDerivWithinAt_le_neg_mul`), hence by $`C \exp(-\lambda t)` for
+large $`t` ({forward}`TauCeti.exists_le_mul_exp_atTop_of_hasDerivAt_le_neg_mul`).
 
-Mathlib's uniqueness statement `eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right` propagates
-the vanishing of a function with `‖f'‖ ≤ K ‖f‖` forward from the left endpoint of an interval.
-Reversing time gives the two-sided version: on `[a, b]` such a function vanishes identically as
-soon as it vanishes at one point (`TauCeti.eq_zero_of_norm_deriv_le_mul_norm_self_of_mem_Icc`).
-The general closed-interval bound is supplied by
-`TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le`; its interior-derivative variant is
-`TauCeti.norm_le_gronwallBound_of_norm_deriv_le`. This is the uniqueness argument for linear
-differential equations by energy estimates.
-Averaging the two-sided Grönwall bound over `[s, s + 1]` bounds a function `u` with
-`‖u'‖ ≤ K ‖u‖` on `[s, s + 1]` (derivatives taken within `[s, s + 1]`) by its local `L²` norm:
-`‖u s‖² ≤ exp (2 K) ∫_{[s, s + 1]} ‖u‖²` (`TauCeti.norm_sq_le_exp_mul_setIntegral_norm_sq`).
-Hence a function that is differentiable on all of `ℝ`, satisfies `‖u'‖ ≤ K ‖u‖` at every point
-of `ℝ` and is square integrable on `ℝ` obeys `‖u s‖² ≤ exp (2 K) ∫ ‖u‖²` for every `s`
-(`TauCeti.norm_sq_le_exp_mul_integral_norm_sq`).
+Mathlib's uniqueness statement {name}`eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right`
+propagates the vanishing of a function with $`\|f'\| \le K \|f\|` forward from the left endpoint of
+an interval. Reversing time gives the two-sided version: on $`[a, b]` such a function vanishes
+identically as soon as it vanishes at one point
+({forward}`TauCeti.eq_zero_of_norm_deriv_le_mul_norm_self_of_mem_Icc`). The general closed-interval
+bound is supplied by {name}`TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le`; its
+interior-derivative variant is {name}`TauCeti.norm_le_gronwallBound_of_norm_deriv_le`. This is the
+uniqueness argument for linear differential equations by energy estimates. Averaging the two-sided
+Grönwall bound over $`[s, s + 1]` bounds a function $`u` with $`\|u'\| \le K \|u\|` on $`[s, s + 1]`
+(derivatives taken within $`[s, s + 1]`) by its local $`L^2` norm:
+$`\|u(s)\|^2 \le \exp(2K) \int_{[s, s + 1]} \|u\|^2`
+({forward}`TauCeti.norm_sq_le_exp_mul_setIntegral_norm_sq`). Hence a function that is differentiable
+on all of $`\mathbb{R}`, satisfies $`\|u'\| \le K \|u\|` at every point of $`\mathbb{R}` and is
+square integrable on $`\mathbb{R}` obeys $`\|u(s)\|^2 \le \exp(2K) \int \|u\|^2` for every $`s`
+({forward}`TauCeti.norm_sq_le_exp_mul_integral_norm_sq`).
 
-The one-sided comparison `TauCeti.le_zero_of_hasDerivAt_le_mul_abs` preserves nonpositivity
+The one-sided comparison {forward}`TauCeti.le_zero_of_hasDerivAt_le_mul_abs` preserves nonpositivity
 under an upper derivative bound by the absolute value of the function. Applied to the
-first derivative it gives `TauCeti.min_le_of_hasDerivAt_le_mul_abs`, a lower bound
-by the smaller endpoint value on an interval `[a, b]`.
+first derivative it gives {forward}`TauCeti.min_le_of_hasDerivAt_le_mul_abs`, a lower bound
+by the smaller endpoint value on an interval $`[a, b]`.
 
 ## References
 
 * T. H. Gronwall, *Note on the derivatives with respect to a parameter of the solutions of a
-  system of differential equations*, Ann. of Math. **20** (1919), 292–296.
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Appendix B.2.
+  system of differential equations*, Ann. of Math. *20* (1919), 292–296.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Appendix B.2.
 -/
 
 public section
@@ -72,7 +79,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **A Grönwall barrier.** If `f'' ≤ K |f'|` on `[a, b]` and `f' a ≤ 0`, then `f' b ≤ 0`. -/
+/-- *A Grönwall barrier.* If $`f'' \le K |f'|` on $`[a, b]` and {lean}`f' a ≤ 0`, then
+{lean}`f' b ≤ 0`. -/
 theorem le_zero_of_hasDerivAt_le_mul_abs {f' f'' : ℝ → ℝ} {K a b : ℝ} (hab : a ≤ b)
     (hf' : ∀ τ ∈ Icc a b, HasDerivAt f' (f'' τ) τ) (hK : ∀ τ ∈ Icc a b, f'' τ ≤ K * |f' τ|)
     (ha : f' a ≤ 0) : f' b ≤ 0 := by
@@ -97,7 +105,7 @@ theorem le_zero_of_hasDerivAt_le_mul_abs {f' f'' : ℝ → ℝ} {K a b : ℝ} (h
   rw [div_mul_cancel₀ _ (Real.exp_pos _).ne'] at this
   linarith
 
-/-- **Quasi-concavity from a differential inequality.** A function with `f'' ≤ K |f'|` on `[a, b]`
+/-- *Quasi-concavity from a differential inequality.* A function with $`f'' \le K |f'|` on $`[a, b]`
 stays above the smaller of its values at the endpoints. -/
 theorem min_le_of_hasDerivAt_le_mul_abs {f f' f'' : ℝ → ℝ} {K a b : ℝ}
     (hf : ∀ t ∈ Icc a b, HasDerivAt f (f' t) t)
@@ -124,10 +132,11 @@ theorem min_le_of_hasDerivAt_le_mul_abs {f f' f'' : ℝ → ℝ} {K a b : ℝ}
   linarith [le_zero_of_hasDerivAt_le_mul_abs (hτ₁.2.trans hτ₂.1).le (fun τ hτ ↦ hf' τ (hsub hτ))
     (fun τ hτ ↦ hK τ (hsub hτ)) hneg]
 
-/-- **Grönwall's inequality for monotone functions, almost-everywhere form.** Let `g` be monotone
-on `[s, t]` with `g s ≥ 0`. If `k g ≤ g'` at almost every point of `(s, t)`, then
-`g s · exp (∫ₛᵗ k) ≤ g t`. No continuity of `g` is needed. If `k` is not interval integrable, the
-integral is the junk value `0` and the bound is just monotonicity. -/
+/-- *Grönwall's inequality for monotone functions, almost-everywhere form.* Let {lean}`g` be
+monotone on $`[s, t]` with {lean}`g s ≥ 0`. If $`k g \le g'` at almost every point of $`(s, t)`,
+then $`g(s) \cdot \exp\left(\int_s^t k\right) \le g(t)`. No continuity of {lean}`g` is needed. If
+{lean}`k` is not interval integrable, the integral is the junk value $`0` and the bound is just
+monotonicity. -/
 theorem mul_exp_integral_le_of_mul_le_deriv {g k : ℝ → ℝ} {s t : ℝ} (hst : s ≤ t)
     (hg : MonotoneOn g (Icc s t)) (hgs : 0 ≤ g s)
     (h : ∀ᵐ σ, σ ∈ Ioo s t → k σ * g σ ≤ deriv g σ) :
@@ -167,8 +176,9 @@ theorem mul_exp_integral_le_of_mul_le_deriv {g k : ℝ → ℝ} {s t : ℝ} (hst
           Real.exp_log (hpos t ⟨hst, le_rfl⟩)]
         field_simp
 
-/-- The closed form of `e^{λT}` times the Grönwall bound with rate `-λ`:
-`e^{λT} gronwallBound δ (-λ) c T = δ + E_λ(T) c`, where `E_λ(T) = ∫₀ᵀ e^{λr} dr`. -/
+/-- The closed form of $`e^{\lambda T}` times the Grönwall bound with rate $`-\lambda`:
+$`e^{\lambda T}` {name}`gronwallBound` $`(\delta, -\lambda, c, T) = \delta + E_\lambda(T) c`, where
+$`E_\lambda(T) = \int_0^T e^{\lambda r}\, dr`. -/
 theorem exp_mul_gronwallBound_neg (δ lam c T : ℝ) :
     exp (lam * T) * gronwallBound δ (-lam) c T = δ + (∫ r in 0..T, exp (lam * r)) * c := by
   rcases eq_or_ne lam 0 with rfl | hlam
@@ -181,10 +191,10 @@ theorem exp_mul_gronwallBound_neg (δ lam c T : ℝ) :
     field_simp
     ring
 
-/-- **Exponential decay from a differential inequality.** If `g` is continuous on `[T, ∞)` and
-its right derivative satisfies `g' ≤ -lam * g` there, then `g t ≤ g T * exp (-(lam * (t - T)))`
-for every `t ≥ T`. Only right derivatives are needed, so this applies to functions defined on the
-half-line `[T, ∞)` only. -/
+/-- *Exponential decay from a differential inequality.* If {lean}`g` is continuous on $`[T, \infty)`
+and its right derivative satisfies {lean}`∀ s, g' s ≤ -lam * g s` there, then
+{lean}`g t ≤ g T * exp (-(lam * (t - T)))` for every $`t \ge T`. Only right derivatives are needed,
+so this applies to functions defined on the half-line $`[T, \infty)` only. -/
 theorem le_mul_exp_of_hasDerivWithinAt_le_neg_mul {g g' : ℝ → ℝ} {T lam : ℝ}
     (hcont : ContinuousOn g (Ici T)) (hg : ∀ s ∈ Ici T, HasDerivWithinAt g (g' s) (Ici s) s)
     (hle : ∀ s ∈ Ici T, g' s ≤ -lam * g s) {t : ℝ} (ht : T ≤ t) :
@@ -195,8 +205,9 @@ theorem le_mul_exp_of_hasDerivWithinAt_le_neg_mul {g g' : ℝ → ℝ} {T lam : 
     (fun s hs ↦ by linarith [hle s hs.1]) t ⟨ht, le_rfl⟩
   simpa only [gronwallBound_ε0, neg_mul] using h
 
-/-- **Exponential decay from a differential inequality, eventual form.** If `g' ≤ -lam * g` on
-`[T, ∞)`, then `g t ≤ C * exp (-(lam * t))` for some `C > 0` and all large `t`. -/
+/-- *Exponential decay from a differential inequality, eventual form.* If
+{lean}`∀ s, g' s ≤ -lam * g s` on $`[T, \infty)`, then
+$`g(t) \le C \exp(-(\operatorname{lam} \cdot t))` for some $`C > 0` and all large $`t`. -/
 theorem exists_le_mul_exp_atTop_of_hasDerivAt_le_neg_mul {g g' : ℝ → ℝ} {T lam : ℝ}
     (hg : ∀ s ∈ Ici T, HasDerivAt g (g' s) s) (hle : ∀ s ∈ Ici T, g' s ≤ -lam * g s) :
     ∃ C > 0, ∀ᶠ t in atTop, g t ≤ C * exp (-(lam * t)) := by
@@ -214,10 +225,10 @@ theorem exists_le_mul_exp_atTop_of_hasDerivAt_le_neg_mul {g g' : ℝ → ℝ} {T
         congr 2
         ring
 
-/-- **Two-sided uniqueness from a Grönwall bound.** If `f` is differentiable within `[a, b]`,
-satisfies `‖f'‖ ≤ K ‖f‖` there and vanishes at one point of `[a, b]`, then it vanishes on
-`[a, b]`. Mathlib's `eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right` is the case where
-the point is `a`. -/
+/-- *Two-sided uniqueness from a Grönwall bound.* If {lean}`f` is differentiable within $`[a, b]`,
+satisfies $`\|f'\| \le K \|f\|` there and vanishes at one point of $`[a, b]`, then it vanishes on
+$`[a, b]`. Mathlib's {name}`eq_zero_of_abs_deriv_le_mul_abs_self_of_eq_zero_right` is the case where
+the point is {lean}`a`. -/
 theorem eq_zero_of_norm_deriv_le_mul_norm_self_of_mem_Icc {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {f f' : ℝ → E} {K a b c : ℝ}
     (hf : ∀ x ∈ Icc a b, HasDerivWithinAt f (f' x) (Icc a b) x)
@@ -229,10 +240,10 @@ theorem eq_zero_of_norm_deriv_le_mul_norm_self_of_mem_Icc {E : Type*} [NormedAdd
     (fun y hy ↦ by simpa only [add_zero] using bound y hy) x hx
   simpa only [gronwallBound_ε0_δ0, norm_le_zero_iff] using h
 
-/-- **A path with derivative controlled by its norm is bounded by its local `L²` norm.** If `u`
-has derivative `u'` within `[s, s + 1]` at every point of `[s, s + 1]` and `‖u'‖ ≤ K ‖u‖` there,
-then `‖u s‖² ≤ exp (2 K) ∫_{[s, s + 1]} ‖u‖²`. (For `K < 0` the hypothesis at `s` forces
-`u s = 0`.) -/
+/-- *A path with derivative controlled by its norm is bounded by its local $`L^2` norm.* If
+{lean}`u` has derivative {lean}`u'` within $`[s, s + 1]` at every point of $`[s, s + 1]` and
+$`\|u'\| \le K \|u\|` there, then $`\|u(s)\|^2 \le \exp(2K) \int_{[s, s + 1]} \|u\|^2`. (For
+$`K < 0` the hypothesis at {lean}`s` forces {lean}`u s = 0`.) -/
 theorem norm_sq_le_exp_mul_setIntegral_norm_sq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {u u' : ℝ → F} {K s : ℝ}
     (hu : ∀ t ∈ Icc s (s + 1), HasDerivWithinAt u (u' t) (Icc s (s + 1)) t)
@@ -268,10 +279,10 @@ theorem norm_sq_le_exp_mul_setIntegral_norm_sq {F : Type*} [NormedAddCommGroup F
       setIntegral_mono_on (by simp) (hint.const_mul _) measurableSet_Icc hback
     _ = Real.exp (2 * K) * ∫ t in Icc s (s + 1), ‖u t‖ ^ 2 := integral_const_mul _ _
 
-/-- **A square-integrable path with derivative controlled by its norm is bounded.** If `u` is
-differentiable on all of `ℝ`, `‖u'‖ ≤ K ‖u‖` at every point of `ℝ` and `u` is square integrable
-on `ℝ`, then `‖u s‖² ≤ exp (2 K) ∫ ‖u‖²` for every `s`. (For `K < 0` the hypothesis forces
-`u = 0`.) -/
+/-- *A square-integrable path with derivative controlled by its norm is bounded.* If {lean}`u` is
+differentiable on all of $`\mathbb{R}`, $`\|u'\| \le K \|u\|` at every point of $`\mathbb{R}` and
+{lean}`u` is square integrable on $`\mathbb{R}`, then $`\|u(s)\|^2 \le \exp(2K) \int \|u\|^2` for
+every {lean}`s`. (For $`K < 0` the hypothesis forces $`u = 0`.) -/
 theorem norm_sq_le_exp_mul_integral_norm_sq {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {u u' : ℝ → F} {K : ℝ}
     (hu : ∀ s, HasDerivAt u (u' s) s) (hu' : ∀ s, ‖u' s‖ ≤ K * ‖u s‖) (hu2 : MemLp u 2)

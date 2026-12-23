@@ -10,37 +10,43 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Complex.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variation formula for the discriminant of Hill's equation
 
-Let `Q : ℝ → ℝ` be continuous and let `w_I = hillWI Q λ`, `w_II = hillWII Q λ` be the basic
-solutions of Hill's equation `w'' + (λ + Q(x)) w = 0`. This file proves the formula for the
-derivative of the discriminant `Δ(λ) = w_I(π, λ) + w_II'(π, λ)` (`TauCeti.hillDiscriminant`):
+Let $`Q : \mathbb{R} \to \mathbb{R}` be continuous and let
+$`w_I = \operatorname{hillWI}(Q, \lambda)`, $`w_{II} = \operatorname{hillWII}(Q, \lambda)` be the
+basic solutions of Hill's equation $`w'' + (\lambda + Q(x)) w = 0`. This file proves the formula for
+the derivative of the discriminant $`\Delta(\lambda) = w_I(\pi, \lambda) + w_{II}'(\pi, \lambda)`
+({name}`TauCeti.hillDiscriminant`):
 
-  `Δ′(λ) = −∫₀^π (w_II(π) w_I(x)² + (w_II′(π) − w_I(π)) w_I(x) w_II(x) − w_I′(π) w_II(x)²) dx`.
+  $`\Delta'(\lambda) = -\int_0^\pi \left(w_{II}(\pi) w_I(x)^2 + (w_{II}'(\pi) - w_I(\pi)) w_I(x) w_{II}(x) - w_I'(\pi) w_{II}(x)^2\right) dx`.
 
-No periodicity of `Q` is needed.
+No periodicity of $`Q` is needed.
 
-For solutions `u` at `λ` and `w` at `μ`, the Wronskian `u w′ − u′ w` has derivative
-`(λ − μ) u w` (`TauCeti.IsHillSolution.wronskian_sub_wronskian_eq_integral`). Taking for `u` one
-of `w_I(·, λ)`, `w_II(·, λ)` and for `w` one of `w_I(·, μ)`, `w_II(·, μ)`, whose Cauchy data at `0`
-do not depend on `μ`, the difference quotient in `μ` of the Wronskian at `π` is
-`−∫₀^π u w(·, μ)`, which tends to `−∫₀^π u w(·, λ)` as `μ → λ` by dominated convergence, with the
-uniform growth bound `TauCeti.norm_le_of_isHillSolution` applied to the shifted potential
-`Q − c`. The four resulting linear equations in the `λ`-derivatives of `w_I(π)`, `w_I′(π)`,
-`w_II(π)`, `w_II′(π)`, together with the unit Wronskian, give the formula
+For solutions $`u` at $`\lambda` and $`w` at $`\mu`, the Wronskian $`u w' - u' w` has derivative
+$`(\lambda - \mu) u w` ({name}`TauCeti.IsHillSolution.wronskian_sub_wronskian_eq_integral`). Taking
+for $`u` one of $`w_I(\cdot, \lambda)`, $`w_{II}(\cdot, \lambda)` and for $`w` one of
+$`w_I(\cdot, \mu)`, $`w_{II}(\cdot, \mu)`, whose Cauchy data at $`0` do not depend on $`\mu`, the
+difference quotient in $`\mu` of the Wronskian at $`\pi` is $`-\int_0^\pi u\, w(\cdot, \mu)`, which
+tends to $`-\int_0^\pi u\, w(\cdot, \lambda)` as $`\mu \to \lambda` by dominated convergence, with
+the uniform growth bound {name}`TauCeti.norm_le_of_isHillSolution` applied to the shifted potential
+$`Q - c`. The four resulting linear equations in the $`\lambda`-derivatives of $`w_I(\pi)`,
+$`w_I'(\pi)`, $`w_{II}(\pi)`, $`w_{II}'(\pi)`, together with the unit Wronskian, give the formula
 (Levitan–Sargsjan (4.13)–(4.16)).
 
 ## Main results
 
-* `TauCeti.deriv_hillDiscriminant`: the variation formula for `Δ′(λ)`.
+* {forward}`TauCeti.deriv_hillDiscriminant`: the variation formula for $`\Delta'(\lambda)`.
 
 ## References
 
-* B. M. Levitan, I. S. Sargsjan, *Sturm–Liouville and Dirac Operators*, Kluwer, 1991, §1.4,
+* B. M. Levitan, I. S. Sargsjan, _Sturm–Liouville and Dirac Operators_, Kluwer, 1991, §1.4,
   formulas (4.13)–(4.16), pp. 18–20.
-* NIST Digital Library of Mathematical Functions, §28.29, <https://dlmf.nist.gov/28.29>.
+* NIST Digital Library of Mathematical Functions, §28.29, {url}`https://dlmf.nist.gov/28.29`.
 -/
 
 public section
@@ -52,8 +58,8 @@ namespace TauCeti
 
 variable {Q : ℝ → ℝ}
 
-/-- A family of solutions `w μ` at `μ` with Cauchy data at `0` independent of `μ` is bounded on
-`[-π, π]`, uniformly for `μ` in the unit ball about `λ`. -/
+/-- A family of solutions $`w \mu` at $`\mu` with Cauchy data at $`0` independent of $`\mu` is
+bounded on $`[-\pi, \pi]`, uniformly for $`\mu` in the unit ball about $`\lambda`. -/
 private theorem exists_norm_le_of_isHillSolution (hQ : Continuous Q) (lam : ℂ)
     {w : ℂ → ℝ → ℂ} (hw : ∀ μ, IsHillSolution Q μ (w μ)) {c₀ c₁ : ℂ} (h0 : ∀ μ, w μ 0 = c₀)
     (h1 : ∀ μ, deriv (w μ) 0 = c₁) :
@@ -84,8 +90,9 @@ private theorem exists_norm_le_of_isHillSolution (hQ : Continuous Q) (lam : ℂ)
       _ ≤ ‖s‖ ^ 2 := by nlinarith
       _ ≤ ‖lam‖ + 1 + c := hs2 ▸ hzn
 
-/-- For a family of solutions `w μ` at `μ` with Cauchy data at `0` independent of `μ` and
-pointwise continuous in `μ`, and continuous `u`, `μ ↦ ∫₀^π u w(·, μ)` is continuous. -/
+/-- For a family of solutions $`w \mu` at $`\mu` with Cauchy data at $`0` independent of $`\mu` and
+pointwise continuous in $`\mu`, and continuous {lean}`u`,
+$`\mu \mapsto \int_0^\pi u\, w(\cdot, \mu)` is continuous. -/
 private theorem continuousAt_integral_mul_of_isHillSolution (hQ : Continuous Q) (lam : ℂ)
     {u : ℝ → ℂ} (hu : Continuous u) {w : ℂ → ℝ → ℂ} (hw : ∀ μ, IsHillSolution Q μ (w μ))
     {c₀ c₁ : ℂ} (h0 : ∀ μ, w μ 0 = c₀) (h1 : ∀ μ, deriv (w μ) 0 = c₁)
@@ -103,9 +110,11 @@ private theorem continuousAt_integral_mul_of_isHillSolution (hQ : Continuous Q) 
   exact mul_le_mul_of_nonneg_left (hB μ hμ x (abs_le.2 ⟨by linarith [hx.1, Real.pi_pos], hx.2⟩))
     (norm_nonneg _)
 
-/-- For a solution `u` at `λ` and a family of solutions `w μ` at `μ` with Cauchy data at `0`
-independent of `μ` and pointwise continuous in `μ`, the Wronskian `u w′(·, μ) − u′ w(·, μ)` at `π`
-has `μ`-derivative `−∫₀^π u w(·, λ)` at `μ = λ`. -/
+/-- For a solution {lean}`u` at $`\lambda` and a family of solutions $`w \mu` at $`\mu` with Cauchy
+data at $`0` independent of $`\mu` and pointwise continuous in $`\mu`, the Wronskian
+$`u w'(\cdot, \mu) - u' w(\cdot, \mu)` at $`\pi` has $`\mu`-derivative
+$`-\int_0^\pi u\, w(\cdot, \lambda)` at $`\mu = \lambda`.
+-/
 private theorem hasDerivAt_wronskian_of_isHillSolution (hQ : Continuous Q) {lam : ℂ}
     {u : ℝ → ℂ} (hu : IsHillSolution Q lam u) {w : ℂ → ℝ → ℂ}
     (hw : ∀ μ, IsHillSolution Q μ (w μ)) {c₀ c₁ : ℂ} (h0 : ∀ μ, w μ 0 = c₀)
@@ -122,10 +131,10 @@ private theorem hasDerivAt_wronskian_of_isHillSolution (hQ : Continuous Q) {lam 
   rw [slope_def_field, eq_div_iff (sub_ne_zero.2 hμ), Pi.neg_apply]
   linear_combination el - em
 
-/-- **The variation formula for the discriminant** (Levitan–Sargsjan (4.13)–(4.16)): for
-continuous `Q`,
-`Δ′(λ) = −∫₀^π (w_II(π) w_I(x)² + (w_II′(π) − w_I(π)) w_I(x) w_II(x) − w_I′(π) w_II(x)²) dx`.
-No periodicity of `Q` is needed. -/
+/-- *The variation formula for the discriminant* (Levitan–Sargsjan (4.13)–(4.16)): for continuous
+{lean}`Q`,
+$`\Delta'(\lambda) = -\int_0^\pi \left(w_{II}(\pi) w_I(x)^2 + (w_{II}'(\pi) - w_I(\pi)) w_I(x) w_{II}(x) - w_I'(\pi) w_{II}(x)^2\right) dx`.
+No periodicity of {lean}`Q` is needed. -/
 theorem deriv_hillDiscriminant (hQ : Continuous Q) (lam : ℂ) :
     deriv (hillDiscriminant Q) lam =
       -∫ x in (0 : ℝ)..π, (hillWII Q lam π * hillWI Q lam x ^ 2 +

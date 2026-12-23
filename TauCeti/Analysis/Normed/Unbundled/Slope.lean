@@ -10,40 +10,44 @@ public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.RingTheory.Ideal.GoingUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerical slopes of polynomials
 
-Let `K` be a nonarchimedean field and `A` a `K`-algebra. A polynomial `Q : A[X]` has *slope at
-most `r`*, for a real cutoff `r > 0`, if for every `K`-algebra map `χ : A → L` into an algebraic
-extension `L` of `K` in the universe of `A`, every root of `χ(Q)` has absolute value at least
-`r`. The absolute value of a root is its spectral norm over `K`, which is the unique extension of
-the norm of `K` when `K` is complete; no embedding into a chosen algebraic closure is involved. For
-`r = |p| ^ h` this says that every root has valuation at most `h`. The condition concerns roots of
-an annihilating polynomial, not of a Fredholm series `det (1 - T U)`, whose roots are the
-reciprocals.
+Let $`K` be a nonarchimedean field and $`A` a $`K`-algebra. A polynomial $`Q : A[X]` has *slope at
+most $`r`*, for a real cutoff $`r > 0`, if for every $`K`-algebra map $`\chi : A \to L` into an
+algebraic extension $`L` of $`K` in the universe of $`A`, every root of $`\chi(Q)` has absolute
+value at least $`r`. The absolute value of a root is its spectral norm over $`K`, which is the
+unique extension of the norm of $`K` when $`K` is complete; no embedding into a chosen algebraic
+closure is involved. For $`r = |p|^h` this says that every root has valuation at most $`h`. The
+condition concerns roots of an annihilating polynomial, not of a Fredholm series $`\det(1 - T(U))`,
+whose roots are the reciprocals.
 
-For an affinoid algebra `A` the condition can be tested at all classical points, using finite
+For an affinoid algebra $`A` the condition can be tested at all classical points, using finite
 residue-field extensions and their finite splitting extensions together with the nonvanishing of
-each reduction `Q mod x`, and then holds for algebraic extensions in every universe; see
-`TauCeti.IsAffinoidAlgebra.isSlopeLE_iff_splittingField` and
-`TauCeti.IsAffinoidAlgebra.le_spectralNorm_of_isSlopeLE`.
+each reduction $`Q \bmod x`, and then holds for algebraic extensions in every universe; see
+{name (scope := "TauCeti.RingTheory.Affinoid.Slope")}`TauCeti.IsAffinoidAlgebra.isSlopeLE_iff_splittingField`
+and
+{name (scope := "TauCeti.RingTheory.Affinoid.Slope")}`TauCeti.IsAffinoidAlgebra.le_spectralNorm_of_isSlopeLE`.
 
 ## Main definitions
 
-* `Polynomial.IsSlopeLE K r Q`: every root of `Q` at every algebraic point, with values in the
-  universe of `A`, has absolute value at least `r > 0`.
+* {forward}`Polynomial.IsSlopeLE` applied to $`K`, $`r` and $`Q`: every root of $`Q` at every
+  algebraic point, with values in the universe of $`A`, has absolute value at least $`r > 0`.
 
 ## Main results
 
-* `Polynomial.le_spectralNorm_of_forall_splittingField`: if, for every maximal ideal `x`, the
-  reduction `Q mod x` is nonzero and its roots in a splitting field over `A ⧸ x` have spectral norm
-  at least `r`, then so do the roots of `χ(Q)` for every `K`-algebra map `χ` into an algebraic
-  extension, in any universe.
+* {forward}`Polynomial.le_spectralNorm_of_forall_splittingField`: if, for every maximal ideal $`x`,
+  the reduction $`Q \bmod x` is nonzero and its roots in a splitting field over $`A / x` have
+  spectral norm at least $`r`, then so do the roots of $`\chi(Q)` for every $`K`-algebra map $`\chi`
+  into an algebraic extension, in any universe.
 
 ## References
 
-* E. Urban, *Eigenvarieties for reductive groups*, Ann. of Math. 174 (2011), 1685–1784, §2.3.
+* E. Urban, _Eigenvarieties for reductive groups_, Ann. of Math. 174 (2011), 1685–1784, §2.3.
 -/
 
 public section
@@ -56,18 +60,20 @@ namespace Polynomial
 
 variable (K : Type*) [NormedField K] {A : Type v} [CommRing A] [Algebra K A]
 
-/-- A polynomial `Q : A[X]` has slope at most `r` over `K` if `r > 0` and, for every `K`-algebra
-map `χ : A → L` into an algebraic extension `L` of `K` in the universe of `A`, every root of
-`χ(Q)` has spectral norm at least `r`. For `r = |p| ^ h` this says that every root has valuation
-at most `h`. Over an affinoid algebra the bound then holds in every universe, by
-`TauCeti.IsAffinoidAlgebra.le_spectralNorm_of_isSlopeLE`. -/
+/-- A polynomial $`Q : A[X]` has slope at most {lean}`r` over {lean}`K` if $`r > 0` and, for every
+{lean}`K`-algebra map $`\chi : A \to L` into an algebraic extension $`L` of {lean}`K` in the
+universe of {lean}`A`, every root of $`\chi(Q)` has spectral norm at least {lean}`r`. For
+$`r = |p|^h` this says that every root has valuation at most $`h`. Over an affinoid algebra the
+bound then holds in every universe, by
+{name (scope := "TauCeti.RingTheory.Affinoid.Slope")}`TauCeti.IsAffinoidAlgebra.le_spectralNorm_of_isSlopeLE`.
+-/
 def IsSlopeLE (r : ℝ) (Q : A[X]) : Prop :=
   0 < r ∧ ∀ (L : Type v) [Field L] [Algebra K L] [Algebra.IsAlgebraic K L] (χ : A →ₐ[K] L) (α : L),
     (Q.map (χ : A →+* L)).IsRoot α → r ≤ spectralNorm K L α
 
 variable {K} {r s : ℝ} {P Q : A[X]}
 
-/-- The defining property of `Polynomial.IsSlopeLE`. -/
+/-- The defining property of {name}`Polynomial.IsSlopeLE`. -/
 theorem isSlopeLE_iff : Q.IsSlopeLE K r ↔
     0 < r ∧ ∀ (L : Type v) [Field L] [Algebra K L] [Algebra.IsAlgebraic K L] (χ : A →ₐ[K] L)
       (α : L), (Q.map (χ : A →+* L)).IsRoot α → r ≤ spectralNorm K L α :=
@@ -77,7 +83,7 @@ theorem isSlopeLE_iff : Q.IsSlopeLE K r ↔
 theorem IsSlopeLE.pos (hQ : Q.IsSlopeLE K r) : 0 < r :=
   hQ.1
 
-/-- Under the slope condition, every root of `χ(Q)` in an algebraic extension has spectral norm
+/-- Under the slope condition, every root of $`\chi(Q)` in an algebraic extension has spectral norm
 at least the cutoff. -/
 theorem IsSlopeLE.le_spectralNorm (hQ : Q.IsSlopeLE K r) {L : Type v} [Field L] [Algebra K L]
     [Algebra.IsAlgebraic K L] (χ : A →ₐ[K] L) {α : L} (hα : (Q.map (χ : A →+* L)).IsRoot α) :
@@ -88,13 +94,13 @@ theorem IsSlopeLE.le_spectralNorm (hQ : Q.IsSlopeLE K r) {L : Type v} [Field L] 
 theorem IsSlopeLE.mono (hQ : Q.IsSlopeLE K r) (hs : 0 < s) (hsr : s ≤ r) : Q.IsSlopeLE K s :=
   ⟨hs, fun _ _ _ _ χ _ hα ↦ hsr.trans (hQ.le_spectralNorm χ hα)⟩
 
-/-- The constant polynomial `1` has no roots, so it has slope at most every positive cutoff. -/
+/-- The constant polynomial $`1` has no roots, so it has slope at most every positive cutoff. -/
 @[simp]
 theorem isSlopeLE_one_iff : (1 : A[X]).IsSlopeLE K r ↔ 0 < r := by
   simp [isSlopeLE_iff]
 
-/-- `P * Q` has slope at most `r` if and only if both `P` and `Q` do, since the roots of a
-product are the roots of its factors. -/
+/-- $`P \cdot Q` has slope at most {lean}`r` if and only if both {lean}`P` and {lean}`Q` do, since
+the roots of a product are the roots of its factors. -/
 @[simp]
 theorem isSlopeLE_mul_iff : (P * Q).IsSlopeLE K r ↔ P.IsSlopeLE K r ∧ Q.IsSlopeLE K r := by
   simp only [isSlopeLE_iff, Polynomial.map_mul, IsRoot, eval_mul, mul_eq_zero]
@@ -102,15 +108,15 @@ theorem isSlopeLE_mul_iff : (P * Q).IsSlopeLE K r ↔ P.IsSlopeLE K r ∧ Q.IsSl
     ⟨h.1, fun L _ _ _ χ α hα ↦ h.2 L χ α (.inr hα)⟩⟩,
     fun h ↦ ⟨h.1.1, fun L _ _ _ χ α hα ↦ hα.elim (h.1.2 L χ α) (h.2.2 L χ α)⟩⟩
 
-/-- The linear polynomial `X - c` has slope at most `r` when `0 < r ≤ |c|`. -/
+/-- The linear polynomial $`X - c` has slope at most {lean}`r` when $`0 < r \le |c|`. -/
 theorem isSlopeLE_X_sub_C_algebraMap {c : K} (hr : 0 < r) (hrc : r ≤ ‖c‖) :
     (X - C (algebraMap K A c)).IsSlopeLE K r := by
   refine ⟨hr, fun L _ _ _ χ α hα ↦ ?_⟩
   obtain rfl : α = algebraMap K L c := by simpa [sub_eq_zero] using hα
   rwa [spectralNorm_extends]
 
-/-- The polynomial `1 - c X`, whose root `c⁻¹` is the reciprocal of that of `X - c`, has slope
-at most `r` when `0 < r ≤ |c|⁻¹`. -/
+/-- The polynomial $`1 - cX`, whose root $`c^{-1}` is the reciprocal of that of $`X - c`, has slope
+at most {lean}`r` when {lean}`0 < r ∧ r ≤ ‖c‖⁻¹`. -/
 theorem isSlopeLE_one_sub_C_mul_X_algebraMap {c : K} (hr : 0 < r)
     (hrc : r ≤ ‖c‖⁻¹) : (1 - C (algebraMap K A c) * X).IsSlopeLE K r := by
   refine ⟨hr, fun L _ _ _ χ α hα ↦ ?_⟩
@@ -118,11 +124,12 @@ theorem isSlopeLE_one_sub_C_mul_X_algebraMap {c : K} (hr : 0 < r)
   rwa [eq_inv_of_mul_eq_one_right (sub_eq_zero.1 hα).symm, ← map_inv₀, spectralNorm_extends,
     norm_inv]
 
-/-- If, at every maximal ideal `x`, the reduction `Q mod x` is nonzero and its roots in a
-splitting field over `A ⧸ x` have spectral norm at least `r`, then so does every root `α` of
-`χ(Q)` in an algebraic extension `L` of `K`, in any universe. Indeed `α` lies over the maximal
-ideal `ker χ`, and its minimal polynomial over `A ⧸ ker χ` has a root `β` in the splitting field;
-`α` and `β` are then conjugate over `K`. -/
+/-- If, at every maximal ideal $`x`, the reduction $`Q \bmod x` is nonzero and its roots in a
+splitting field over $`A / x` have spectral norm at least {lean}`r`, then so does every root
+{lean}`α` of $`\chi(Q)` in an algebraic extension {lean}`L` of {lean}`K`, in any universe. Indeed
+{lean}`α` lies over the maximal ideal $`\ker \chi`, and its minimal polynomial over $`A / \ker \chi`
+has a root $`\beta` in the splitting field; {lean}`α` and $`\beta` are then conjugate over
+{lean}`K`. -/
 theorem le_spectralNorm_of_forall_splittingField
     (h : ∀ x : MaximalSpectrum A,
       letI := Ideal.Quotient.field x.asIdeal

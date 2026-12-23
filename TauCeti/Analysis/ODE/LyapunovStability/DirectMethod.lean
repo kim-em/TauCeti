@@ -13,30 +13,35 @@ import Mathlib.Analysis.Normed.Module.FiniteDimension
 import TauCeti.Analysis.ODE.APrioriBound
 import TauCeti.Topology.Order.Interval.Basic
 import TauCeti.Topology.Order.Sublevel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lyapunov's direct method: stability
 
-Let `f` be a continuously differentiable vector field on a finite-dimensional real normed space
-`E`, and `V : E → ℝ` a function, differentiable on a ball about `x₀`, that vanishes at `x₀`, is
-positive at the other points of the ball, and does not increase along `f` there: its derivative
-`fderiv ℝ V x (f x)` along `f` is nonpositive on the ball. Such a `V` is a *Lyapunov function*,
-and `TauCeti.isLyapunovStable_of_lyapunov` shows that it makes `x₀` Lyapunov stable, with no
-knowledge of the solutions of `x′ = f x` beyond the sign of that derivative.
+Let $`f` be a continuously differentiable vector field on a finite-dimensional real normed space
+$`E`, and $`V : E \to \mathbb{R}` a function, differentiable on a ball about $`x_0`, that vanishes
+at $`x_0`, is positive at the other points of the ball, and does not increase along $`f` there: its
+derivative $`\operatorname{fderiv}(\mathbb{R}, V, x, f(x))` along $`f` is nonpositive on the ball.
+Such a $`V` is a _Lyapunov function_, and {forward}`TauCeti.isLyapunovStable_of_lyapunov` shows that
+it makes $`x_0` Lyapunov stable, with no knowledge of the solutions of $`x' = f x` beyond the sign
+of that derivative.
 
-Given `ε > 0`, pick a radius `ρ < ε` inside the ball. Since `x₀` is a strict local minimum of `V`,
-every point `y` close enough to `x₀` has the following property: a preconnected set through `y`
-on which `V` stays at most `V y` lies in the ball of radius `ρ`
-(`TauCeti.eventually_forall_isPreconnected_subset_of_strictLocalMin`). A solution starting at such
-a `y` cannot leave that ball: up to its first exit time (`IsOpen.exists_first_exit`) it stays in
-the closed ball of radius `ρ`, along which `V` does not increase, so its path up to that time lies
-in the open ball. Hence every solution on a bounded interval `[0, T)` stays in the closed ball of
-radius `ρ`, and the a priori bound `ContDiff.exists_isIntegralCurveOn_Ici_of_isCompact` provides
-the forward solution that Lyapunov stability requires.
+Given $`\varepsilon > 0`, pick a radius $`\rho < \varepsilon` inside the ball. Since $`x_0` is a
+strict local minimum of $`V`, every point $`y` close enough to $`x_0` has the following property: a
+preconnected set through $`y` on which $`V` stays at most $`V(y)` lies in the ball of radius $`\rho`
+({name}`TauCeti.eventually_forall_isPreconnected_subset_of_strictLocalMin`). A solution starting at
+such a $`y` cannot leave that ball: up to its first exit time ({name}`IsOpen.exists_first_exit`) it
+stays in the closed ball of radius $`\rho`, along which $`V` does not increase, so its path up to
+that time lies in the open ball. Hence every solution on a bounded interval $`[0, T)` stays in the
+closed ball of radius $`\rho`, and the a priori bound
+{name}`ContDiff.exists_isIntegralCurveOn_Ici_of_isCompact` provides the forward solution that
+Lyapunov stability requires.
 
 ## References
 
-* G. Teschl, *Ordinary Differential Equations and Dynamical Systems*, Graduate Studies in
+* G. Teschl, _Ordinary Differential Equations and Dynamical Systems_, Graduate Studies in
   Mathematics 140, American Mathematical Society, 2012, Theorem 6.13 with Lemmas 6.11 and 6.12,
   and (6.40).
 -/
@@ -50,10 +55,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → E} {V : E → ℝ}
   {x₀ : E} {r ρ : ℝ}
 
-/-- A solution of `x′ = f x` on `[0, t]` is still in the ball of radius `ρ < r` about `x₀` at time
-`t`, provided `V` is differentiable with nonpositive derivative along `f` on the ball of radius
-`r`, and every preconnected set through `γ 0` on which `V` stays at most `V (γ 0)` lies in the
-ball of radius `ρ`. -/
+/-- A solution of $`x' = f x` on $`[0, t]` is still in the ball of radius $`\rho < r` about
+{lean}`x₀` at time {lean}`t`, provided {lean}`V` is differentiable with nonpositive derivative along
+{lean}`f` on the ball of radius {lean}`r`, and every preconnected set through {lean}`γ 0` on which
+{lean}`V` stays at most {lean}`V (γ 0)` lies in the ball of radius {lean}`ρ`. -/
 private theorem mem_ball_of_isIntegralCurveOn_Icc (hρr : ρ < r)
     (hV : DifferentiableOn ℝ V (ball x₀ r)) (hdec : ∀ x ∈ ball x₀ r, fderiv ℝ V x (f x) ≤ 0)
     {γ : ℝ → E} (htrap : ∀ S : Set E, IsPreconnected S → γ 0 ∈ S → (∀ z ∈ S, V z ≤ V (γ 0)) →
@@ -86,13 +91,14 @@ private theorem mem_ball_of_isIntegralCurveOn_Icc (hρr : ρ < r)
   rintro _ ⟨u, hu, rfl⟩
   exact hanti h₀ hu hu.1
 
-/-- **Lyapunov's stability theorem.** Let `f` be a continuously differentiable vector field on a
-finite-dimensional real normed space, and let `V` be differentiable on the ball of radius `r > 0`
-about `x₀`, vanish at `x₀`, be positive at the other points of the ball, and have nonpositive
-derivative `fderiv ℝ V x (f x)` along `f` at every point `x` of the ball. Then `x₀` is Lyapunov
-stable. In particular `f x₀ = 0` (`TauCeti.IsLyapunovStable.eq_zero`).
+/-- *Lyapunov's stability theorem.* Let {lean}`f` be a continuously differentiable vector field on a
+finite-dimensional real normed space, and let {lean}`V` be differentiable on the ball of radius
+$`r > 0` about {lean}`x₀`, vanish at {lean}`x₀`, be positive at the other points of the ball, and
+have nonpositive derivative $`\operatorname{fderiv}(\mathbb{R}, V, x, f(x))` along {lean}`f` at
+every point $`x` of the ball. Then {lean}`x₀` is Lyapunov stable. In particular {lean}`f x₀ = 0`
+({name}`TauCeti.IsLyapunovStable.eq_zero`).
 
-See Teschl, *Ordinary Differential Equations and Dynamical Systems*, Theorem 6.13 and (6.40). -/
+See Teschl, _Ordinary Differential Equations and Dynamical Systems_, Theorem 6.13 and (6.40). -/
 theorem isLyapunovStable_of_lyapunov [FiniteDimensional ℝ E] (hf : ContDiff ℝ 1 f) (hr : 0 < r)
     (hV : DifferentiableOn ℝ V (ball x₀ r)) (hV₀ : V x₀ = 0)
     (hpos : ∀ x ∈ ball x₀ r, x ≠ x₀ → 0 < V x) (hdec : ∀ x ∈ ball x₀ r, fderiv ℝ V x (f x) ≤ 0) :

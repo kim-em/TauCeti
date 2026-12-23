@@ -8,32 +8,37 @@ module
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.NonlinearFourier.Basic
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.NumeratorLimit
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Plancherel.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The defect of the non-linear Fourier transform on the boundary
 
-For a potential `q` square-integrable on `[0, ∞)`, the inequality
-`|a(∞, z)|² - |b(∞, z)|² ≥ 1` of the upper half-plane passes to the nontangential boundary values
-`a(∞, x)` (`TauCeti.diracScatteringABoundary`) and `b(∞, x) = q^*(x) a(∞, x)`, where `q^*` is the
-boundary function of the non-linear Fourier transform (`TauCeti.diracNonlinearFourierBoundary`).
-For almost every real `x` this gives:
+For a potential $`q` square-integrable on $`[0, \infty)`, the inequality
+$`|a(\infty, z)|^2 - |b(\infty, z)|^2 \ge 1` of the upper half-plane passes to the nontangential
+boundary values $`a(\infty, x)` ({name}`TauCeti.diracScatteringABoundary`) and
+$`b(\infty, x) = q^*(x) a(\infty, x)`, where $`q^*` is the boundary function of the non-linear
+Fourier transform ({name}`TauCeti.diracNonlinearFourierBoundary`). For almost every real $`x` this
+gives:
 
-* `|a(∞, x)|² (1 - |q^*(x)|²) ≥ 1`
-  (`TauCeti.ae_one_le_norm_diracScatteringABoundary_sq_mul_one_sub`);
-* `|q^*(x)| < 1` (`TauCeti.ae_norm_diracNonlinearFourierBoundary_lt_one`);
-* `0 ≤ -log(1 - |q^*(x)|²) ≤ 2 log |a(∞, x)|`
-  (`TauCeti.ae_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_le`).
+* $`|a(\infty, x)|^2 (1 - |q^*(x)|^2) \ge 1`
+  ({forward}`TauCeti.ae_one_le_norm_diracScatteringABoundary_sq_mul_one_sub`);
+* $`|q^*(x)| < 1` ({forward}`TauCeti.ae_norm_diracNonlinearFourierBoundary_lt_one`);
+* $`0 \le -\log(1 - |q^*(x)|^2) \le 2 \log |a(\infty, x)|`
+  ({forward}`TauCeti.ae_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_le`).
 
-With the non-linear Plancherel inequality `∫ log |a(∞, x)| dx ≤ (π/2) ‖q‖²`
-(`TauCeti.integral_log_norm_diracScatteringABoundary_le`), the defect `-log(1 - |q^*|²)` is
-integrable with `∫ -log(1 - |q^*(x)|²) dx ≤ π ‖q‖²`
-(`TauCeti.integrable_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq`,
-`TauCeti.integral_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_le`). Equality, which
-needs `|a(∞, x)|² - |b(∞, x)|² = 1` almost everywhere, is the non-linear Plancherel identity.
+With the non-linear Plancherel inequality $`\int \log |a(\infty, x)| \, dx \le (\pi/2) \|q\|^2`
+({name}`TauCeti.integral_log_norm_diracScatteringABoundary_le`), the defect $`-\log(1 - |q^*|^2)` is
+integrable with $`\int -\log(1 - |q^*(x)|^2) \, dx \le \pi \|q\|^2`
+({forward}`TauCeti.integrable_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq`,
+{forward}`TauCeti.integral_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_le`). Equality,
+which needs $`|a(\infty, x)|^2 - |b(\infty, x)|^2 = 1` almost everywhere, is the non-linear
+Plancherel identity.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -49,8 +54,9 @@ variable {q : ℝ → ℂ}
 variable (hq : MemLp q 2 (volume.restrict (Ici 0)))
 include hq
 
-/-- For a square-integrable potential and almost every real `x`,
-`|a(∞, x)|² (1 - |q^*(x)|²) ≥ 1`: the boundary form of `|a(∞, z)|² - |b(∞, z)|² ≥ 1`. -/
+/-- For a square-integrable potential and almost every real $`x`,
+$`|a(\infty, x)|^2 (1 - |q^*(x)|^2) \ge 1`: the boundary form of
+$`|a(\infty, z)|^2 - |b(\infty, z)|^2 \ge 1`. -/
 theorem ae_one_le_norm_diracScatteringABoundary_sq_mul_one_sub :
     ∀ᵐ x : ℝ, 1 ≤ ‖diracScatteringABoundary q x‖ ^ 2 *
       (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2) := by
@@ -71,7 +77,7 @@ theorem ae_one_le_norm_diracScatteringABoundary_sq_mul_one_sub :
   linarith
 
 /-- For a square-integrable potential, the boundary function of the non-linear Fourier transform
-has `|q^*(x)| < 1` for almost every `x`. -/
+has $`|q^*(x)| < 1` for almost every $`x`. -/
 theorem ae_norm_diracNonlinearFourierBoundary_lt_one :
     ∀ᵐ x : ℝ, ‖diracNonlinearFourierBoundary q x‖ < 1 := by
   filter_upwards [ae_one_le_norm_diracScatteringABoundary_sq_mul_one_sub hq] with x hx
@@ -80,8 +86,8 @@ theorem ae_norm_diracNonlinearFourierBoundary_lt_one :
     nlinarith [norm_nonneg (diracNonlinearFourierBoundary q x)]
   nlinarith [mul_nonpos_of_nonneg_of_nonpos (sq_nonneg ‖diracScatteringABoundary q x‖) h0]
 
-/-- For a square-integrable potential and almost every real `x`,
-`0 ≤ -log(1 - |q^*(x)|²) ≤ 2 log |a(∞, x)|`. -/
+/-- For a square-integrable potential and almost every real $`x`,
+$`0 \le -\log(1 - |q^*(x)|^2) \le 2 \log |a(\infty, x)|`. -/
 theorem ae_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_le :
     ∀ᵐ x : ℝ, 0 ≤ -Real.log (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2) ∧
       -Real.log (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2) ≤
@@ -104,8 +110,8 @@ theorem ae_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_le :
   push_cast at hlog
   linarith
 
-/-- For a square-integrable potential, the defect `-log(1 - |q^*|²)` of the boundary function of
-the non-linear Fourier transform is integrable on `ℝ`. -/
+/-- For a square-integrable potential, the defect $`-\log(1 - |q^*|^2)` of the boundary function of
+the non-linear Fourier transform is integrable on $`\mathbb{R}`. -/
 theorem integrable_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq :
     Integrable (fun x ↦ -Real.log (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2)) := by
   refine ((integrable_log_norm_diracScatteringABoundary hq).const_mul 2).mono' ?_ ?_
@@ -116,8 +122,9 @@ theorem integrable_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq :
     rw [Real.norm_of_nonneg hx.1]
     exact hx.2
 
-/-- **The non-linear Plancherel inequality for the boundary function.** For a potential
-square-integrable on `[0, ∞)`, `∫_ℝ -log(1 - |q^*(x)|²) dx ≤ π ∫₀^∞ |q|²`. -/
+/-- *The non-linear Plancherel inequality for the boundary function.* For a potential
+square-integrable on $`[0, \infty)`,
+$`\int_{\mathbb{R}} -\log(1 - |q^*(x)|^2) \, dx \le \pi \int_0^\infty |q|^2`. -/
 theorem integral_neg_log_one_sub_norm_diracNonlinearFourierBoundary_sq_le :
     ∫ x, -Real.log (1 - ‖diracNonlinearFourierBoundary q x‖ ^ 2) ≤
       π * ∫ s in Ioi 0, ‖q s‖ ^ 2 := by

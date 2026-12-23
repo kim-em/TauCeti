@@ -12,70 +12,82 @@ import TauCeti.Analysis.InnerProductSpace.SkewSymmetric.Basic
 import TauCeti.Analysis.Normed.Operator.LinearPMap.CommonDomain.Spectrum
 import TauCeti.MeasureTheory.Function.Lp.Const
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential weights on the trivial strip over a chord
 
-Let `X` be a finite-dimensional real inner product space with an invertible skew-adjoint operator
-`J`, such as `ℂⁿ` with multiplication by `i`, and let `F₀` and `F₁` be subspaces of `X` isotropic
-for `ω(u, v) = ⟪J u, v⟫`, with `dim F₀ + dim F₁ = dim X`, such as two Lagrangian subspaces. For a
-`J`-symmetric coefficient `A` represented by a continuous path `S`, the operator
+Let $`X` be a finite-dimensional real inner product space with an invertible skew-adjoint operator
+$`J`, such as $`\mathbb{C}^n` with multiplication by $`i`, and let $`F_0` and $`F_1` be subspaces of
+$`X` isotropic for $`\omega(u, v) = \langle J u, v \rangle`, with $`\dim F_0 + \dim F_1 = \dim X`,
+such as two Lagrangian subspaces. For a $`J`-symmetric coefficient $`A` represented by a continuous
+path $`S`, the operator
 
-`B = J (d/dt - A) : H1 F₀ F₁ → L²((0, 1], X)`
+$`B = J (d/dt - A) : H_1 F_0 F_1 \to L^2((0, 1], X)`
 
-is the asymptotic operator of the stationary Floer strip over a chord from `F₀` to `F₁`, symmetric
-through the compact value map `ι : H1 F₀ F₁ → L²`
-(`TauCeti.Analysis.ODE.BoundaryValue.SpectralFlow`). Giving an end of the strip the exponential
-weight `e^(δ s)` replaces `B` by the shift `B - δ ι`, which is again the asymptotic operator of a
-chord: `B - δ ι = J (d/dt - (A + δ J⁻¹))`, the negative of
-`TauCeti.PathSobolev.smul_valueL_sub_compLpL_comp_boundaryValueOperator` for `K = J⁻¹`. Let
-`Ψ_δ = TauCeti.dysonSeriesLeft (S + δ J⁻¹)` be its propagator. When `J² = -1`, as for a complex
-structure, `J⁻¹ = -J` and `Ψ_δ` is the propagator of `w' = (S_t - δ J) w`, as for the weighted
-asymptotic operators of a cylinder.
+is the asymptotic operator of the stationary Floer strip over a chord from $`F_0` to $`F_1`,
+symmetric through the compact value map $`\iota : H_1 F_0 F_1 \to L^2`
+({module}`TauCeti.Analysis.ODE.BoundaryValue.SpectralFlow`). Giving an end of the strip the
+exponential weight $`e^{\delta s}` replaces $`B` by the shift $`B - \delta \iota`, which is again
+the asymptotic operator of a chord: $`B - \delta \iota = J (d/dt - (A + \delta J^{-1}))`, the
+negative of {name}`TauCeti.PathSobolev.smul_valueL_sub_compLpL_comp_boundaryValueOperator` for
+$`K = J^{-1}`. Let $`\Psi_{\delta}`, the propagator {name}`TauCeti.dysonSeriesLeft` of
+$`S + \delta J^{-1}` be its propagator. When $`J^2 = -1`, as for a complex structure, $`J^{-1} = -J`
+and $`\Psi_{\delta}` is the propagator of $`w' = (S_t - \delta J) w`, as for the weighted asymptotic
+operators of a cylinder.
 
 This file is the chord counterpart of
-`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.SpectralFlow`, where the eigenvalue
-multiplicities of the asymptotic operator of a loop are the dimensions of the fixed spaces of its
-weighted return maps. For a chord they are dimensions of intersections of Lagrangian subspaces.
-The declarations named below are in the namespace `TauCeti.PathSobolev`.
+{module -checked}`TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.SpectralFlow`, where the
+eigenvalue multiplicities of the asymptotic operator of a loop are the dimensions of the fixed
+spaces of its weighted return maps. For a chord they are dimensions of intersections of Lagrangian
+subspaces. The declarations named below are in the namespace TauCeti.PathSobolev.
 
-* **Multiplicities are intersection dimensions.** The multiplicity of `δ` as an eigenvalue of the
-  pencil `B x = δ ι x`, the dimension of the kernel of `B - δ ι`, is
-  `dim (Ψ_δ(1) F₀ ∩ F₁)`
-  (`finrank_ker_compLpL_comp_boundaryValueOperator_sub_smul_eq_finrank_map_inf`):
-  a kernel element is a solution of `w' = (S + δ J⁻¹) w` starting in `F₀` and ending in `F₁`. In
-  particular `B - δ ι` is invertible exactly when `Ψ_δ(1) F₀` and `F₁` are transverse
-  (`isInvertible_compLpL_comp_boundaryValueOperator_sub_smul_iff`).
-* **Spectral flow.** For weights `δ₀ ≤ δ₁` at which these pairs are transverse, the spectral flow
-  of `δ ↦ B - δ ι` from `δ₀` to `δ₁` is minus the sum of `dim (Ψ_δ(1) F₀ ∩ F₁)` over
-  `δ ∈ (δ₀, δ₁)`
-  (`domainSpectralFlow_compLpL_comp_boundaryValueOperator_sub_smul_eq_neg_finsum`).
-* **The weighted trivial strip.** Let `λ` be a continuous slope with limits `c₋` at `-∞` and `c₊`
-  at `∞`, at which the pairs are transverse. The trajectory operator
-  `u ↦ (ι ∘ u)' + (B - λ(s) ι) u` from `L²(ℝ, H1 F₀ F₁) ∩ W^{1,2}(ℝ, L²)` to `L²(ℝ, L²)`, which is
+* *Multiplicities are intersection dimensions.* The multiplicity of $`\delta` as an eigenvalue of
+  the pencil $`B x = \delta \iota x`, the dimension of the kernel of $`B - \delta \iota`, is
+  $`\dim (\Psi_{\delta}(1) F_0 \cap F_1)`
+  ({forward (full := TauCeti.PathSobolev.finrank_ker_compLpL_comp_boundaryValueOperator_sub_smul_eq_finrank_map_inf)}`finrank_ker_compLpL_comp_boundaryValueOperator_sub_smul_eq_finrank_map_inf`):
+  a kernel element is a solution of $`w' = (S + \delta J^{-1}) w` starting in $`F_0` and ending in
+  $`F_1`. In particular $`B - \delta \iota` is invertible exactly when $`\Psi_{\delta}(1) F_0` and
+  $`F_1` are transverse
+  ({forward (full := TauCeti.PathSobolev.isInvertible_compLpL_comp_boundaryValueOperator_sub_smul_iff)}`isInvertible_compLpL_comp_boundaryValueOperator_sub_smul_iff`).
+* *Spectral flow.* For weights $`\delta_0 \le \delta_1` at which these pairs are transverse, the
+  spectral flow of $`\delta \mapsto B - \delta \iota` from $`\delta_0` to $`\delta_1` is minus the
+  sum of $`\dim (\Psi_{\delta}(1) F_0 \cap F_1)` over $`\delta \in (\delta_0, \delta_1)`
+  ({forward (full := TauCeti.PathSobolev.domainSpectralFlow_compLpL_comp_boundaryValueOperator_sub_smul_eq_neg_finsum)}`domainSpectralFlow_compLpL_comp_boundaryValueOperator_sub_smul_eq_neg_finsum`).
+* *The weighted trivial strip.* Let $`\lambda` be a continuous slope with limits $`c_-` at
+  $`-\infty` and $`c_+` at $`\infty`, at which the pairs are transverse. The trajectory operator
+  $`u \mapsto (\iota \circ u)' + (B - \lambda(s) \iota) u` from
+  $`L^2(\mathbb{R}, H_1 F_0 F_1) \cap W^{1,2}(\mathbb{R}, L^2)` to $`L^2(\mathbb{R}, L^2)`, which is
   the linearized Floer operator along the stationary strip over the chord after conjugation by a
-  weight of slope `λ`, is Fredholm (`isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul`)
-  of index the sum of `dim (Ψ_c(1) F₀ ∩ F₁)` over `c ∈ (c₊, c₋)` minus the sum over
-  `c ∈ (c₋, c₊)` (`index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_finsum_sub_finsum`).
-  So raising the weight at an end through an exceptional value lowers the index by the dimension
-  of the crossed intersection.
-* **Small weights at a degenerate chord.** At a degenerate chord, with `Ψ(1) F₀ ∩ F₁ ≠ 0` for the
-  propagator `Ψ` of `S`, the asymptotic operator `B` is not invertible, so the unweighted trivial
-  strip is not covered by the Fredholm theory. The exceptional weights are isolated
-  (`exists_pos_forall_disjoint_map_dysonSeriesLeft`). The weights `e^(δ |s|)`, with slopes `-δ` at
-  `-∞` and `δ` at `∞`, make the trivial strip Fredholm of index `-dim (Ψ(1) F₀ ∩ F₁)` as soon as
-  `δ > 0` lies below every nonzero exceptional weight, since the only one crossed between `-δ` and
-  `δ` is then `0` (`index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_neg_finrank`), so for
-  all small `δ > 0`:
-  `exists_pos_isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul_and_index_eq_neg_finrank`.
+  weight of slope $`\lambda`, is Fredholm
+  ({forward (full := TauCeti.PathSobolev.isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul)}`isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul`)
+  of index the sum of $`\dim (\Psi_c(1) F_0 \cap F_1)` over $`c \in (c_+, c_-)` minus the sum over
+  $`c \in (c_-, c_+)`
+  ({forward (full := TauCeti.PathSobolev.index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_finsum_sub_finsum)}`index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_finsum_sub_finsum`).
+  So raising the weight at an end through an exceptional value lowers the index by the dimension of
+  the crossed intersection.
+* *Small weights at a degenerate chord.* At a degenerate chord, with $`\Psi(1) F_0 \cap F_1 \ne 0`
+  for the propagator $`\Psi` of $`S`, the asymptotic operator $`B` is not invertible, so the
+  unweighted trivial strip is not covered by the Fredholm theory. The exceptional weights are
+  isolated
+  ({forward (full := TauCeti.PathSobolev.exists_pos_forall_disjoint_map_dysonSeriesLeft)}`exists_pos_forall_disjoint_map_dysonSeriesLeft`).
+  The weights $`e^{\delta |s|}`, with slopes $`-\delta` at $`-\infty` and $`\delta` at $`\infty`,
+  make the trivial strip Fredholm of index $`-\dim (\Psi(1) F_0 \cap F_1)` as soon as $`\delta > 0`
+  lies below every nonzero exceptional weight, since the only one crossed between $`-\delta` and
+  $`\delta` is then $`0`
+  ({forward (full := TauCeti.PathSobolev.index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_neg_finrank)}`index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_neg_finrank`),
+  so for all small $`\delta > 0`:
+  {forward (full := TauCeti.PathSobolev.exists_pos_isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul_and_index_eq_neg_finrank)}`exists_pos_isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul_and_index_eq_neg_finrank`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, §4 and §5 (spectral flow and the operators `J (d/dt) + S(t)` with
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, §4 and §5 (spectral flow and the operators $`J (d/dt) + S(t)` with
   Lagrangian boundary conditions).
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
-  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) **12** (1985), 409–447 (the index on weighted spaces
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
+  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) *12* (1985), 409–447 (the index on weighted spaces
   changes only at the exceptional weights, by the dimension of the crossed asymptotic eigenspace).
 -/
 
@@ -100,7 +112,8 @@ variable {X : Type*} [NormedAddCommGroup X] [InnerProductSpace ℝ X] [FiniteDim
 /-! ### The shifted chord -/
 
 omit [FiniteDimensional ℝ X] in
-/-- The shifted coefficient `A + δ J⁻¹` of a `J`-symmetric coefficient is `J`-symmetric. -/
+/-- The shifted coefficient $`A + \delta J^{-1}` of a {lean}`J`-symmetric coefficient is
+{lean}`J`-symmetric. -/
 private theorem ae_inner_add_smul_const_inverse_comm (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫)
     (hJinv : J.IsInvertible) (hSymm : ∀ᵐ t ∂μ₁, ∀ u v : X, ⟪A t u, J v⟫ = ⟪J u, A t v⟫) (δ : ℝ) :
     ∀ᵐ t ∂μ₁, ∀ u v : X, ⟪(A + δ • Lp.const ∞ μ₁ J.inverse) t u, J v⟫ =
@@ -120,11 +133,12 @@ variable (hJ : ∀ u v : X, ⟪J u, v⟫ = -⟪u, J v⟫) (hJinv : J.IsInvertibl
   (hSymm : ∀ᵐ t ∂μ₁, ∀ u v : X, ⟪A t u, J v⟫ = ⟪J u, A t v⟫)
 include hJ hJinv hF₀ hF₁ hdim hA hS hSymm
 
-/-- **Eigenvalue multiplicities of the asymptotic operator of a chord are intersection
-dimensions.** Let `B = J (d/dt - A)` be the asymptotic operator of a chord from `F₀` to `F₁` and
-`ι : H1 F₀ F₁ → L²` the value map. For every weight `δ`, the multiplicity of `δ` as an eigenvalue of
-the pencil `B x = δ ι x`, the dimension of the kernel of `B - δ ι`, is the dimension of
-`Ψ_δ(1) F₀ ∩ F₁`, for the propagator `Ψ_δ` of `w' = (S + δ J⁻¹) w`. -/
+/-- *Eigenvalue multiplicities of the asymptotic operator of a chord are intersection dimensions.*
+Let $`B = J (d/dt - A)` be the asymptotic operator of a chord from {lean}`F₀` to {lean}`F₁` and
+$`\iota : H_1 F_0 F_1 \to L^2` the value map. For every weight {lean}`δ`, the multiplicity of
+{lean}`δ` as an eigenvalue of the pencil $`B x = \delta \iota x`, the dimension of the kernel of
+$`B - \delta \iota`, is the dimension of $`\Psi_{\delta}(1) F_0 \cap F_1`, for the propagator
+$`\Psi_{\delta}` of $`w' = (S + \delta J^{-1}) w`. -/
 theorem finrank_ker_compLpL_comp_boundaryValueOperator_sub_smul_eq_finrank_map_inf (δ : ℝ) :
     finrank ℝ ((J.compLpL 2 μ₁).comp (boundaryValueOperator F₀ F₁ A) -
         δ • valueL F₀ F₁).ker =
@@ -151,10 +165,10 @@ theorem finrank_ker_compLpL_comp_boundaryValueOperator_sub_smul_eq_finrank_map_i
     LinearMap.range_comp, Submodule.range_subtype, inf_comm]
 
 omit hJ hF₀ hF₁ hSymm in
-/-- **A weight is exceptional exactly when the weighted chord is degenerate.** The shift
-`B - δ ι` of the asymptotic operator `B = J (d/dt - A)` of a chord is invertible from
-`H1 F₀ F₁` onto `L²` exactly when `Ψ_δ(1) F₀` and `F₁` are transverse, for the propagator `Ψ_δ` of
-`w' = (S + δ J⁻¹) w`. -/
+/-- *A weight is exceptional exactly when the weighted chord is degenerate.* The shift
+$`B - \delta \iota` of the asymptotic operator $`B = J (d/dt - A)` of a chord is invertible from
+{lean}`H1 F₀ F₁` onto $`L^2` exactly when $`\Psi_{\delta}(1) F_0` and {lean}`F₁` are transverse, for
+the propagator $`\Psi_{\delta}` of $`w' = (S + \delta J^{-1}) w`. -/
 theorem isInvertible_compLpL_comp_boundaryValueOperator_sub_smul_iff (δ : ℝ) :
     ((J.compLpL 2 μ₁).comp (boundaryValueOperator F₀ F₁ A) - δ • valueL F₀ F₁).IsInvertible ↔
       Disjoint (F₀.map (↑(dysonSeriesLeft (fun t ↦ S t + δ • J.inverse) 1) : X →ₗ[ℝ] X)) F₁ := by
@@ -166,11 +180,12 @@ theorem isInvertible_compLpL_comp_boundaryValueOperator_sub_smul_iff (δ : ℝ) 
 
 /-! ### Spectral flow and the weighted trivial strip -/
 
-/-- **The spectral flow of the weighted asymptotic operators of a chord.** Let `B = J (d/dt - A)`
-be the asymptotic operator of a chord, and let `δ₀ ≤ δ₁` be weights at which `Ψ_δᵢ(1) F₀` and `F₁`
-are transverse, for the propagators `Ψ_δ` of `w' = (S + δ J⁻¹) w`. Then the spectral flow of
-`δ ↦ B - δ ι` from `δ₀` to `δ₁` is minus the sum of the dimensions of `Ψ_δ(1) F₀ ∩ F₁` over
-`δ ∈ (δ₀, δ₁)`. -/
+/-- *The spectral flow of the weighted asymptotic operators of a chord.* Let $`B = J (d/dt - A)` be
+the asymptotic operator of a chord, and let $`\delta_0 \le \delta_1` be weights at which
+$`\Psi_{\delta_i}(1) F_0` and {lean}`F₁` are transverse, for the propagators $`\Psi_{\delta}` of
+$`w' = (S + \delta J^{-1}) w`. Then the spectral flow of $`\delta \mapsto B - \delta \iota` from
+{lean}`δ₀` to {lean}`δ₁` is minus the sum of the dimensions of $`\Psi_{\delta}(1) F_0 \cap F_1` over
+$`\delta \in (\delta_0, \delta_1)`. -/
 theorem domainSpectralFlow_compLpL_comp_boundaryValueOperator_sub_smul_eq_neg_finsum
     {δ₀ δ₁ : ℝ} (hδ : δ₀ ≤ δ₁)
     (h₀ : Disjoint (F₀.map (↑(dysonSeriesLeft (fun t ↦ S t + δ₀ • J.inverse) 1) : X →ₗ[ℝ] X))
@@ -193,11 +208,13 @@ theorem domainSpectralFlow_compLpL_comp_boundaryValueOperator_sub_smul_eq_neg_fi
     rw [finrank_ker_compLpL_comp_boundaryValueOperator_sub_smul_eq_finrank_map_inf hJ hJinv hF₀
       hF₁ hdim hA hS hSymm])
 
-/-- **The weighted trivial strip over a chord is Fredholm.** Let `B = J (d/dt - A)` be the
-asymptotic operator of a chord, and let `λ` be a continuous slope with limits `c₋` at `-∞` and
-`c₊` at `∞`, at which `Ψ_c±(1) F₀` and `F₁` are transverse, for the propagators `Ψ_c` of
-`w' = (S + c J⁻¹) w`. Then the trajectory operator `u ↦ (ι ∘ u)' + (B - λ(s) ι) u` from
-`L²(ℝ, H1 F₀ F₁) ∩ W^{1,2}(ℝ, L²)` to `L²(ℝ, L²)` is Fredholm. -/
+/-- *The weighted trivial strip over a chord is Fredholm.* Let $`B = J (d/dt - A)` be the asymptotic
+operator of a chord, and let $`\lambda` be a continuous slope with limits $`c_-` at $`-\infty` and
+$`c_+` at $`\infty`, at which $`\Psi_c\pm(1) F_0` and {lean}`F₁` are transverse, for the propagators
+$`\Psi_c` of $`w' = (S + c J^{-1}) w`. Then the trajectory operator
+$`u \mapsto (\iota \circ u)' + (B - \lambda(s) \iota) u` from
+$`L^2(\mathbb{R}, H_1 F_0 F_1) \cap W^{1,2}(\mathbb{R}, L^2)` to $`L^2(\mathbb{R}, L^2)` is
+Fredholm. -/
 theorem isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul
     {lam : ℝ → ℝ} (hlam : Continuous lam) {cbot ctop : ℝ} (hbot : Tendsto lam atBot (𝓝 cbot))
     (htop : Tendsto lam atTop (𝓝 ctop))
@@ -217,12 +234,14 @@ theorem isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul
     ((isInvertible_compLpL_comp_boundaryValueOperator_sub_smul_iff hJinv hdim hA hS _).2 htop')
     hAL
 
-/-- **The index of the weighted trivial strip over a chord.** Let `B = J (d/dt - A)` be the
-asymptotic operator of a chord, and let `λ` be a continuous slope with limits `c₋` at `-∞` and
-`c₊` at `∞`, at which `Ψ_c±(1) F₀` and `F₁` are transverse, for the propagators `Ψ_c` of
-`w' = (S + c J⁻¹) w`. Then the trajectory operator `u ↦ (ι ∘ u)' + (B - λ(s) ι) u` from
-`L²(ℝ, H1 F₀ F₁) ∩ W^{1,2}(ℝ, L²)` to `L²(ℝ, L²)` has index the sum of the dimensions of
-`Ψ_c(1) F₀ ∩ F₁` over `c ∈ (c₊, c₋)` minus their sum over `c ∈ (c₋, c₊)`. -/
+/-- *The index of the weighted trivial strip over a chord.* Let $`B = J (d/dt - A)` be the
+asymptotic operator of a chord, and let $`\lambda` be a continuous slope with limits $`c_-` at
+$`-\infty` and $`c_+` at $`\infty`, at which $`\Psi_c\pm(1) F_0` and {lean}`F₁` are transverse, for
+the propagators $`\Psi_c` of $`w' = (S + c J^{-1}) w`. Then the trajectory operator
+$`u \mapsto (\iota \circ u)' + (B - \lambda(s) \iota) u` from
+$`L^2(\mathbb{R}, H_1 F_0 F_1) \cap W^{1,2}(\mathbb{R}, L^2)` to $`L^2(\mathbb{R}, L^2)` has index
+the sum of the dimensions of $`\Psi_c(1) F_0 \cap F_1` over $`c \in (c_+, c_-)` minus their sum over
+$`c \in (c_-, c_+)`. -/
 theorem index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_finsum_sub_finsum
     {lam : ℝ → ℝ} (hlam : Continuous lam) {cbot ctop : ℝ} (hbot : Tendsto lam atBot (𝓝 cbot))
     (htop : Tendsto lam atTop (𝓝 ctop))
@@ -250,9 +269,10 @@ theorem index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_finsum_sub_finsu
   rw [key]
   simp only [hk]
 
-/-- **Exceptional weights are isolated.** Let `B = J (d/dt - A)` be the asymptotic operator of a
-chord. There is `δ₀ > 0` such that every weight `c` with `0 < |c| < δ₀` is nonexceptional:
-`Ψ_c(1) F₀` and `F₁` are transverse, for the propagator `Ψ_c` of `w' = (S + c J⁻¹) w`. -/
+/-- *Exceptional weights are isolated.* Let $`B = J (d/dt - A)` be the asymptotic operator of a
+chord. There is $`\delta_0 > 0` such that every weight $`c` with $`0 < |c| < \delta_0` is
+nonexceptional: $`\Psi_c(1) F_0` and {lean}`F₁` are transverse, for the propagator $`\Psi_c` of
+$`w' = (S + c J^{-1}) w`. -/
 theorem exists_pos_forall_disjoint_map_dysonSeriesLeft :
     ∃ δ₀ > 0, ∀ c : ℝ, c ≠ 0 → |c| < δ₀ →
       Disjoint (F₀.map (↑(dysonSeriesLeft (fun t ↦ S t + c • J.inverse) 1) : X →ₗ[ℝ] X)) F₁ := by
@@ -267,13 +287,15 @@ theorem exists_pos_forall_disjoint_map_dysonSeriesLeft :
       ContinuousLinearMap.isInvertible_sub_comm.1 <|
         hball (by rwa [Real.dist_eq, sub_zero]) hc0⟩
 
-/-- **Weights below the spectral gap at a degenerate chord.** Let `B = J (d/dt - A)` be the
-asymptotic operator of a chord with propagator `Ψ` of `w' = S w`, and let `δ > 0` be such that every
-weight `c ≠ 0` with `|c| ≤ δ` is nonexceptional. For every continuous slope `λ` with limits `-δ` at
-`-∞` and `δ` at `∞`, such as the slope of the weight `e^(δ |s|)` smoothed near `0`, the trajectory
-operator `u ↦ (ι ∘ u)' + (B - λ(s) ι) u` of the weighted trivial strip has index
-`-dim (Ψ(1) F₀ ∩ F₁)`: the only exceptional weight crossed between `-δ` and `δ` is `0`. It is
-Fredholm by `TauCeti.PathSobolev.isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul`. -/
+/-- *Weights below the spectral gap at a degenerate chord.* Let $`B = J (d/dt - A)` be the
+asymptotic operator of a chord with propagator $`\Psi` of $`w' = S w`, and let $`\delta > 0` be such
+that every weight $`c \ne 0` with $`|c| \le \delta` is nonexceptional. For every continuous slope
+$`\lambda` with limits $`-\delta` at $`-\infty` and {lean}`δ` at $`\infty`, such as the slope of the
+weight $`e^{\delta |s|}` smoothed near $`0`, the trajectory operator
+$`u \mapsto (\iota \circ u)' + (B - \lambda(s) \iota) u` of the weighted trivial strip has index
+$`-\dim (\Psi(1) F_0 \cap F_1)`: the only exceptional weight crossed between $`-\delta` and
+{lean}`δ` is $`0`. It is Fredholm by
+{name}`TauCeti.PathSobolev.isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul`. -/
 theorem index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_neg_finrank {δ : ℝ} (hδ : 0 < δ)
     (hgap : ∀ c ∈ Icc (-δ) δ, c ≠ 0 →
       Disjoint (F₀.map (↑(dysonSeriesLeft (fun t ↦ S t + c • J.inverse) 1) : X →ₗ[ℝ] X)) F₁)
@@ -300,11 +322,12 @@ theorem index_familyDomainTrajectoryOperator_valueL_sub_smul_eq_neg_finrank {δ 
   · rw [mem_singleton_iff.1 h]
     exact ⟨neg_lt_zero.2 hδ, hδ⟩
 
-/-- **Small weights at a degenerate chord.** Let `B = J (d/dt - A)` be the asymptotic operator of
-a chord with propagator `Ψ` of `w' = S w`. There is `δ₀ > 0` such that for every `0 < δ < δ₀` and
-every continuous slope `λ` with limits `-δ` at `-∞` and `δ` at `∞`, such as the slope of the weight
-`e^(δ |s|)` smoothed near `0`, the trajectory operator `u ↦ (ι ∘ u)' + (B - λ(s) ι) u` of the
-weighted trivial strip is Fredholm of index `-dim (Ψ(1) F₀ ∩ F₁)`. -/
+/-- *Small weights at a degenerate chord.* Let $`B = J (d/dt - A)` be the asymptotic operator of a
+chord with propagator $`\Psi` of $`w' = S w`. There is $`\delta_0 > 0` such that for every
+$`0 < \delta < \delta_0` and every continuous slope $`\lambda` with limits $`-\delta` at $`-\infty`
+and $`\delta` at $`\infty`, such as the slope of the weight $`e^{\delta |s|}` smoothed near $`0`,
+the trajectory operator $`u \mapsto (\iota \circ u)' + (B - \lambda(s) \iota) u` of the weighted
+trivial strip is Fredholm of index $`-\dim (\Psi(1) F_0 \cap F_1)`. -/
 theorem
     exists_pos_isFredholm_familyDomainTrajectoryOperator_valueL_sub_smul_and_index_eq_neg_finrank :
     ∃ δ₀ > 0, ∀ δ ∈ Ioo 0 δ₀, ∀ lam : ℝ → ℝ, Continuous lam → Tendsto lam atBot (𝓝 (-δ)) →

@@ -11,42 +11,46 @@ import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Interpolation
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global estimates for a first-order operator on the line
 
-For symmetric coefficients, positivity of the potential `A(s)² - A'(s)` outside a
+For symmetric coefficients, positivity of the potential $`A(s)^2 - A'(s)` outside a
 compact interval gives the global estimate
 
-`∫ ‖u'‖² + γ ∫ ‖u‖² ≤ ∫ ‖u' + A u‖² + C ∫_{[-R,R]} ‖u‖²`.
+$`\int \|u'\|^2 + \gamma \int \|u\|^2 \le \int \|u' + A u\|^2 + C \int_{[-R,R]} \|u\|^2`.
 
-The constants are independent of the compactly supported `C¹` path `u`, including
+The constants are independent of the compactly supported $`C^1` path $`u`, including
 paths crossing the entire line. For finite-dimensional targets, the interior term
-is the error supplied by compact restriction from `W^{1,2}` to `L²` on a bounded
+is the error supplied by compact restriction from $`W^{1,2}` to $`L^2` on a bounded
 interval in Peetre's Fredholm criterion.
 
-We obtain the tail positivity from uniformly bounded-below limits of `A` and
-vanishing limits of `A'`. The target need not be finite dimensional or complete.
+We obtain the tail positivity from uniformly bounded-below limits of $`A` and
+vanishing limits of $`A'`. The target need not be finite dimensional or complete.
 The support-restricted coercivity estimate follows by making the interior error vanish.
 
-Without symmetry or a derivative of `A`, the same kind of estimate holds when `A` is continuous
-and its limits `A±` at `±∞` have Lyapunov forms (`ContinuousLinearMap.HasLyapunovForm`):
+Without symmetry or a derivative of $`A`, the same kind of estimate holds when $`A` is continuous
+and its limits $`A\pm` at $`\pm\infty` have Lyapunov forms
+({name}`ContinuousLinearMap.HasLyapunovForm`):
 
-`∫ ‖u'‖² + ∫ ‖u‖² ≤ C ∫ ‖u' + A u‖² + C ∫_{[-R,R]} ‖u‖²`
+$`\int \|u'\|^2 + \int \|u\|^2 \le C \int \|u' + A u\|^2 + C \int_{[-R,R]} \|u\|^2`
 
-(`exists_pos_nonneg_forall_integral_norm_deriv_sq_add_integral_norm_sq_le_of_hasLyapunovForm`).
-Its proof integrates the quadratic form of a `C¹` family of symmetric operators interpolating
-between Lyapunov forms of `A-` and `A+` (`TauCeti.half_mul_integral_norm_sq_le`).
+({forward (full := TauCeti.exists_pos_nonneg_forall_integral_norm_deriv_sq_add_integral_norm_sq_le_of_hasLyapunovForm)}`exists_pos_nonneg_forall_integral_norm_deriv_sq_add_integral_norm_sq_le_of_hasLyapunovForm`).
+Its proof integrates the quadratic form of a $`C^1` family of symmetric operators interpolating
+between Lyapunov forms of $`A-` and $`A+` ({name}`TauCeti.half_mul_integral_norm_sq_le`).
 
 These are estimates on classical test paths. Their extension to Sobolev paths and the Fredholm
-conclusion are in `TauCeti.Analysis.ODE.EnergyEstimate.Sobolev` and
-`TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov`.
+conclusion are in {module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Sobolev` and
+{module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_,
   2nd ed., Appendix A.1.
-* M. Schwarz, *Morse Homology*, Chapter 2 (linearized trajectory operators).
+* M. Schwarz, _Morse Homology_, Chapter 2 (linearized trajectory operators).
 -/
 
 public section
@@ -59,8 +63,8 @@ open scoped InnerProductSpace Topology
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   {A : ℝ → E →L[ℝ] E}
 
-/-- Positivity of `A² - A'` outside a compact interval gives a global energy
-estimate with an interior `L²` error. No sign restriction on `γ` is needed. -/
+/-- Positivity of $`A^2 - A'` outside a compact interval gives a global energy
+estimate with an interior $`L^2` error. No sign restriction on {lean}`γ` is needed. -/
 theorem exists_nonneg_forall_integral_norm_deriv_sq_add_mul_integral_norm_sq_le
     (hA : ContDiff ℝ 1 A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric)
     {R γ : ℝ}
@@ -145,9 +149,9 @@ private theorem eventually_potential_lower_bound {l : Filter ℝ} [l.NeBot] {B :
     ← hBsym.apply_clm v (B v), real_inner_self_eq_norm_sq] at hinner
   nlinarith
 
-/-- **Global coercivity with an interior error.** Symmetric coefficients with a
+/-- *Global coercivity with an interior error.* Symmetric coefficients with a
 common positive lower bound at both limits and derivative tending to zero satisfy
-a uniform estimate for every compactly supported `C¹` path on the whole line. -/
+a uniform estimate for every compactly supported $`C^1` path on the whole line. -/
 theorem exists_pos_nonneg_forall_integral_norm_deriv_sq_add_mul_integral_norm_sq_le
     (hA : ContDiff ℝ 1 A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric)
     {Aminus Aplus : E →L[ℝ] E} {α : ℝ} (hα : 0 < α)
@@ -175,9 +179,9 @@ theorem exists_pos_nonneg_forall_integral_norm_deriv_sq_add_mul_integral_norm_sq
     exists_nonneg_forall_integral_norm_deriv_sq_add_mul_integral_norm_sq_le hA hsym htail
   exact ⟨R, lt_of_lt_of_le zero_lt_one (le_max_left _ _), C, hC, hest⟩
 
-/-- **Coercivity at infinity.** If the symmetric coefficients tend in operator norm to operators
+/-- *Coercivity at infinity.* If the symmetric coefficients tend in operator norm to operators
 with a common positive lower bound, and their derivative tends to zero at both ends, then
-`d/ds + A(s)` controls the `L²` value and derivative of every compactly supported `C¹` path
+$`d/ds + A(s)` controls the $`L^2` value and derivative of every compactly supported $`C^1` path
 supported outside one fixed compact interval. In finite dimension, invertible limits supply the
 required lower bound. -/
 theorem exists_pos_forall_integral_norm_deriv_sq_add_mul_integral_norm_sq_le
@@ -206,13 +210,13 @@ theorem exists_pos_forall_integral_norm_deriv_sq_add_mul_integral_norm_sq_le
 
 /-! ### Hyperbolic limits -/
 
-/-- **The trajectory estimate for hyperbolic limits on test paths.** Let `A` be a continuous
-family of operators whose limits `A±` at `±∞` have Lyapunov forms. Then there are `R > 0` and
-`C ≥ 0` with
+/-- *The trajectory estimate for hyperbolic limits on test paths.* Let {lean}`A` be a continuous
+family of operators whose limits $`A\pm` at $`\pm\infty` have Lyapunov forms. Then there are
+$`R > 0` and $`C \ge 0` with
 
-`∫ ‖u'‖² + ∫ ‖u‖² ≤ C ∫ ‖u' + A u‖² + C ∫_{[-R, R]} ‖u‖²`
+$`\int \|u'\|^2 + \int \|u\|^2 \le C \int \|u' + A u\|^2 + C \int_{[-R, R]} \|u\|^2`
 
-for every compactly supported `C¹` path `u`. -/
+for every compactly supported $`C^1` path $`u`. -/
 theorem exists_pos_nonneg_forall_integral_norm_deriv_sq_add_integral_norm_sq_le_of_hasLyapunovForm
     (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)

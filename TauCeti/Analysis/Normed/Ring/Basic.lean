@@ -18,20 +18,20 @@ This file records elementary consequences of the submultiplicativity of the norm
 idempotent has norm at least $`1` exactly when it is nonzero:
 {forward}`IsIdempotentElem.one_le_norm_iff`, so an idempotent has norm $`< 1` exactly when it is
 $`0` and lies within $`< 1` of $`1` exactly when it is $`1`), including its form
-`‖a * b‖ₑ ≤ ‖a‖ₑ * ‖b‖ₑ` for the extended norm ({forward}`TauCeti.eNorm_mul_le`), $`\|1\| \le 1`
-({forward}`TauCeti.norm_one_le_one`) and, for a multiplicative norm, `‖1‖ ∈ {0, 1}`
-({forward}`TauCeti.norm_one_eq_zero_or_eq_one`), so that a bound $`\|x\| \le 1` may assume
-{name}`NormOneClass` ({forward}`TauCeti.norm_le_one_of_normOneClass`), exact positive-power norms
-for multiplicative norms without {name}`NormOneClass` (so $`\|q^n\| < 1 \leftrightarrow \|q\| < 1`
-for $`n \ne 0`, {forward}`TauCeti.norm_pow_lt_one_iff`), an estimate for $`\|w - 1\|` with
-$`\|w\| \le 1` when the norm is multiplicative
-({forward}`TauCeti.norm_sub_one_le_norm_sub_one_mul_add`), convergence to $`0` of finite partial
-products when factors tend to $`0` cofinitely ({forward}`TauCeti.tendsto_finsetProd_cofinite_zero`),
-and norm bounds for powers of units — such as $`\|u^n\| \le r^n` for $`n \ne 0` when $`\|u\| \le r`
-and $`\|u^{-1}\| \le r^{-1}` ({forward}`Units.norm_zpow_le`), and the shell lemma
-{forward}`Units.exists_lt_norm_zpow_lt` showing that the norms of integer powers of a unit $`u` with
-$`\|u\| < 1` in a nontrivial normed ring visit every open interval $`(a, b)` with $`0 \le a` and
-$`a \cdot \|u^{-1}\| < b`.
+$`\|a \cdot b\|_e \le \|a\|_e \cdot \|b\|_e` for the extended norm
+({forward}`TauCeti.eNorm_mul_le`), $`\|1\| \le 1` ({forward}`TauCeti.norm_one_le_one`) and, for a
+multiplicative norm, $`\|1\| \in \{0, 1\}` ({forward}`TauCeti.norm_one_eq_zero_or_eq_one`), so that
+a bound $`\|x\| \le 1` may assume {name}`NormOneClass`
+({forward}`TauCeti.norm_le_one_of_normOneClass`), exact positive-power norms for multiplicative
+norms without {name}`NormOneClass` (so $`\|q^n\| < 1 \leftrightarrow \|q\| < 1` for $`n \ne 0`,
+{forward}`TauCeti.norm_pow_lt_one_iff`), an estimate for $`\|w - 1\|` with $`\|w\| \le 1` when the
+norm is multiplicative ({forward}`TauCeti.norm_sub_one_le_norm_sub_one_mul_add`), convergence to
+$`0` of finite partial products when factors tend to $`0` cofinitely
+({forward}`TauCeti.tendsto_finsetProd_cofinite_zero`), and norm bounds for powers of units — such as
+$`\|u^n\| \le r^n` for $`n \ne 0` when $`\|u\| \le r` and $`\|u^{-1}\| \le r^{-1}`
+({forward}`Units.norm_zpow_le`), and the shell lemma {forward}`Units.exists_lt_norm_zpow_lt` showing
+that the norms of integer powers of a unit $`u` with $`\|u\| < 1` in a nontrivial normed ring visit
+every open interval $`(a, b)` with $`0 \le a` and $`a \cdot \|u^{-1}\| < b`.
 
 Likewise, under a multiplicative norm an equality $`\|x\| = \|y\|` may assume {name}`NormOneClass`
 ({forward}`TauCeti.norm_eq_norm_of_normOneClass`), and when moreover $`\|1\| = 1`, a root of unity
@@ -56,9 +56,9 @@ with $`b`, the nonvanishing $`1 - x \ne 0` and $`x - 1 \ne 0` for $`\|x\| < 1`
 $`w_1 = 0` when $`\|w_2\| < 1` ({forward}`TauCeti.left_eq_mul_iff_of_norm_lt_one`, and
 {forward}`TauCeti.mul_eq_left_iff_of_norm_lt_one` for the form $`w_1 \cdot w_2 = w_1`), the lower
 bound $`1 - \|q\| \le \|1 - q^n\|` for $`\|q\| \le 1` and $`n \ne 0`
-({forward}`TauCeti.one_sub_norm_le_norm_one_sub_pow`), and `‖a * c - b * d‖ₑ ≤ ‖a - b‖ₑ + ‖c - d‖ₑ`
-for $`\|b\| \le 1` and $`\|c\| \le 1` ({forward}`TauCeti.eNorm_mul_sub_mul_le`), which bounds the
-change of a product of two factors.
+({forward}`TauCeti.one_sub_norm_le_norm_one_sub_pow`), and
+$`\|a \cdot c - b \cdot d\|_e \le \|a - b\|_e + \|c - d\|_e` for $`\|b\| \le 1` and $`\|c\| \le 1`
+({forward}`TauCeti.eNorm_mul_sub_mul_le`), which bounds the change of a product of two factors.
 
 Multiplying by elements of norm at most one on the left, on the right or on both sides does not
 increase the norm ({forward}`TauCeti.norm_mul_le_of_norm_le_one_left`,
@@ -135,7 +135,7 @@ theorem norm_mul_sub_le_right {R : Type*} [NonUnitalSeminormedRing R] (e a b c :
 /-- Replacing the factors {lean}`b` and {lean}`d` of $`b \cdot d` by {lean}`a` and {lean}`c` changes
 the product by at most the sum of the two changes, {lean}`‖a * c - b * d‖ₑ ≤ ‖a - b‖ₑ + ‖c - d‖ₑ`,
 when $`\|b\| \le 1` and $`\|c\| \le 1`. This is the normed counterpart of
-`TauCeti.abs_mul_sub_mul_le`. -/
+{name (scope := "TauCeti.Algebra.Order.Ring.Abs")}`TauCeti.abs_mul_sub_mul_le`. -/
 theorem eNorm_mul_sub_mul_le {R : Type*} [NonUnitalSeminormedRing R] {a b c d : R}
     (hb : ‖b‖ ≤ 1) (hc : ‖c‖ ≤ 1) : ‖a * c - b * d‖ₑ ≤ ‖a - b‖ₑ + ‖c - d‖ₑ := by
   have h : ‖a * c - b * d‖ ≤ ‖a - b‖ + ‖c - d‖ := by
@@ -186,8 +186,8 @@ theorem norm_pow_mul_le_norm_pow_mul {R : Type*} [SeminormedRing R] {q : R} (hq 
     calc ‖q ^ (n + 1) * w‖ = ‖q * (q ^ n * w)‖ := by rw [pow_succ', mul_assoc]
       _ ≤ ‖q ^ m * w‖ := (norm_mul_le_of_norm_le_one_left hq _).trans ih
 
-/-- Without the normalisation $`\|1\| = 1`, powers are still bounded by `‖xⁿ‖ ≤ max ‖1‖ 1 * ‖x‖ⁿ`,
-including the power $`x^0 = 1`. -/
+/-- Without the normalisation $`\|1\| = 1`, powers are still bounded by
+$`\|x^n\| \le \max(\|1\|, 1) \cdot \|x\|^n`, including the power $`x^0 = 1`. -/
 theorem norm_pow_le_max_mul {R : Type*} [SeminormedRing R] (x : R) (n : ℕ) :
     ‖x ^ n‖ ≤ max ‖(1 : R)‖ 1 * ‖x‖ ^ n := by
   rcases n with _ | n
@@ -196,7 +196,8 @@ theorem norm_pow_le_max_mul {R : Type*} [SeminormedRing R] (x : R) (n : ℕ) :
       (le_mul_of_one_le_left (by positivity) (le_max_right _ _))
 
 /-- Without the normalisation $`\|1\| = 1`, a product with a power still satisfies
-`‖x * yⁿ‖ ≤ ‖x‖ * ‖y‖ⁿ`, including the case $`n = 0`, where $`x \cdot y^0 = x`. -/
+$`\|x \cdot y^n\| \le \|x\| \cdot \|y\|^n`, including the case $`n = 0`, where $`x \cdot y^0 = x`.
+-/
 theorem norm_mul_pow_le {R : Type*} [SeminormedRing R] (x y : R) (n : ℕ) :
     ‖x * y ^ n‖ ≤ ‖x‖ * ‖y‖ ^ n := by
   rcases n with _ | n
@@ -239,7 +240,8 @@ theorem norm_pow_sub_pow_le {R : Type*} [SeminormedRing R] {x y : R} {M : ℝ} (
           · push_cast
             ring
 
-/-- Left-multiplying by $`u^n` decreases the norm by at most `‖u⁻¹‖ⁿ`, including the case $`n = 0`.
+/-- Left-multiplying by $`u^n` decreases the norm by at most $`\|u^{-1}\|^n`, including the case
+$`n = 0`.
 -/
 theorem _root_.Units.norm_le_norm_inv_pow_mul_norm_pow_mul {R : Type*} [SeminormedRing R] (u : Rˣ)
     (n : ℕ) (x : R) :
@@ -266,8 +268,8 @@ theorem _root_.Units.norm_zpow_le {R : Type*} [SeminormedRing R] {u : Rˣ} {r : 
   · simp only [zpow_negSucc, ← inv_pow, Units.val_pow_eq_pow_val]
     exact (norm_pow_le' _ k.succ_pos).trans (pow_le_pow_left₀ (norm_nonneg _) hu' _)
 
-/-- In a nontrivial normed ring, `1 ≤ ‖u‖ⁿ * ‖u⁻ⁿ‖` for every unit {lean}`u` and every
-$`n : \mathbb{N}`. -/
+/-- In a nontrivial normed ring, $`1 \le \|u\|^n \cdot \|u^{-n}\|` for every unit {lean}`u` and
+every $`n : \mathbb{N}`. -/
 theorem _root_.Units.one_le_norm_pow_mul_norm_zpow_neg {R : Type*} [NormedRing R] [Nontrivial R]
     (u : Rˣ) (n : ℕ) :
     1 ≤ ‖(u : R)‖ ^ n * ‖((u ^ (-(n : ℤ)) : Rˣ) : R)‖ :=
@@ -276,9 +278,11 @@ theorem _root_.Units.one_le_norm_pow_mul_norm_zpow_neg {R : Type*} [NormedRing R
 
 /-- *Shells for submultiplicative unit powers.* In a nontrivial normed ring, the norms of integer
 powers of a unit {lean}`u` with $`\|u\| < 1` visit every open interval $`(a, b)` with $`0 \le a` and
-$`a \cdot \|u^{-1}\| < b`. Unlike `rescale_to_shell_zpow` (which applies {name}`exists_mem_Ico_zpow`
-using multiplicativity $`\|u^z\| = \|u\|^z`) or `TauCeti.NormedRing.PseudoUniformizer`, the norm
-need not be multiplicative on {lean}`u`. -/
+$`a \cdot \|u^{-1}\| < b`. Unlike
+{name (scope := "Mathlib.Analysis.Normed.Module.Seminorm.Norm")}`rescale_to_shell_zpow` (which
+applies {name}`exists_mem_Ico_zpow` using multiplicativity $`\|u^z\| = \|u\|^z`) or
+{name (scope := "TauCeti.Analysis.Normed.Ring.PseudoUniformizer")}`TauCeti.NormedRing.PseudoUniformizer`,
+the norm need not be multiplicative on {lean}`u`. -/
 theorem _root_.Units.exists_lt_norm_zpow_lt {R : Type*} [NormedRing R] [Nontrivial R]
     (u : Rˣ) (hu : ‖(u : R)‖ < 1) {a b : ℝ} (ha : 0 ≤ a)
     (hab : a * ‖((u⁻¹ : Rˣ) : R)‖ < b) :
@@ -326,9 +330,10 @@ theorem _root_.Units.exists_lt_norm_zpow_lt {R : Type*} [NormedRing R] [Nontrivi
     · exact ⟨w, haw, ((hstep w).trans (mul_le_mul_of_nonneg_right hle hM.le)).trans_lt hab⟩
 
 /-- Without the normalisation $`\|1\| = 1`, a product with a finite product of powers still
-satisfies `‖b * ∏_{s ∈ S} (a s) ^ (e s)‖ ≤ ‖b‖ * ∏_{s ∈ S} ‖a s‖ ^ (e s)`, including empty {lean}`S`
-and zero exponents. The product bounds {name}`Finset.norm_prod_le`,
-{forward}`TauCeti.norm_prod_le_prod_norm` and `Finsupp.norm_prod_pow_le` assume
+satisfies $`\|b \prod_{s \in S} a(s)^{e(s)}\| \le \|b\| \prod_{s \in S} \|a(s)\|^{e(s)}`, including
+empty {lean}`S` and zero exponents. The product bounds {name}`Finset.norm_prod_le`,
+{forward}`TauCeti.norm_prod_le_prod_norm` and
+{name (scope := "TauCeti.Analysis.Normed.Ring.Finsupp")}`Finsupp.norm_prod_pow_le` assume
 {name}`NormOneClass`. -/
 theorem _root_.Finset.norm_mul_prod_pow_le {ι R : Type*} [SeminormedCommRing R] (S : Finset ι)
     (a : ι → R) (e : ι → ℕ) (b : R) : ‖b * ∏ s ∈ S, a s ^ e s‖ ≤ ‖b‖ * ∏ s ∈ S, ‖a s‖ ^ e s := by
@@ -410,8 +415,8 @@ theorem norm_pow_lt_one_iff {R : Type*} [SeminormedRing R] [NormMulClass R] {q :
 
 /-- For a multiplicative norm and elements {lean}`w` and {lean}`r` of norm at most one,
 $`\|w - 1\| \le \|(w - 1) a\| + 2 \|a - r\| + 2 (1 - \|r\|)` for every {lean}`a`. So $`w - 1` is
-controlled by `(w - 1) a` wherever {lean}`a` is close to some {lean}`r` of norm close to one. The
-normalisation $`\|1\| = 1` is not needed, since a multiplicative norm has $`\|1\| \le 1`
+controlled by {lean}`(w - 1) * a` wherever {lean}`a` is close to some {lean}`r` of norm close to
+one. The normalisation $`\|1\| = 1` is not needed, since a multiplicative norm has $`\|1\| \le 1`
 ({name}`TauCeti.norm_one_le_one`). -/
 theorem norm_sub_one_le_norm_sub_one_mul_add {R : Type*} [SeminormedRing R] [NormMulClass R]
     {w a r : R} (hw : ‖w‖ ≤ 1) (hr : ‖r‖ ≤ 1) :
@@ -449,7 +454,7 @@ theorem norm_prod_le_prod_norm {ι R : Type*} [SeminormedCommRing R] [NormOneCla
   · exact norm_prod_le_prod_norm_of_nonempty hs f
 
 /-- Multiplying each factor on the right by a unit-ball element does not increase the
-product of the factorwise norm bounds `B i`. -/
+product of the factorwise norm bounds $`B(i)`. -/
 theorem _root_.Finset.norm_prod_mul_le_prod_of_norm_le_one {ι R : Type*} [SeminormedCommRing R]
     [NormOneClass R] (s : Finset ι) {a u : ι → R} {B : ι → ℝ}
     (ha : ∀ i ∈ s, ‖a i‖ ≤ B i) (hu : ∀ i ∈ s, ‖u i‖ ≤ 1) :
@@ -497,13 +502,14 @@ theorem one_sub_norm_le_norm_one_sub_pow {R : Type*} [SeminormedRing R] [NormOne
   linarith
 
 /-- For $`\|q\| < 1` and $`n \ne 0`, $`q^n \ne 1`, that is, $`1 - q^n \ne 0`. For integer powers in
-a normed division ring with $`\|q\| \ne 1`, see `TauCeti.one_sub_zpow_ne_zero`. -/
+a normed division ring with $`\|q\| \ne 1`, see
+{name (scope := "TauCeti.Analysis.Normed.Field.ZPowers")}`TauCeti.one_sub_zpow_ne_zero`. -/
 theorem one_sub_pow_ne_zero {R : Type*} [SeminormedRing R] [NormOneClass R] {q : R}
     (hq : ‖q‖ < 1) {n : ℕ} (hn : n ≠ 0) : 1 - q ^ n ≠ 0 :=
   one_sub_ne_zero_of_norm_lt_one (norm_pow_lt_one hq hn)
 
 /-- If {lean}`f` tends to $`0` along the cofinite filter in a seminormed commutative ring, then so
-do its finite partial products `s ↦ ∏ i ∈ s, f i`. -/
+do its finite partial products {lean}`fun s : Finset ι ↦ ∏ i ∈ s, f i`. -/
 theorem tendsto_finsetProd_cofinite_zero {ι R : Type*} [SeminormedCommRing R] {f : ι → R}
     (hf : Filter.Tendsto f Filter.cofinite (nhds 0)) :
     Filter.Tendsto (fun s : Finset ι ↦ ∏ i ∈ s, f i) Filter.cofinite (nhds 0) := by

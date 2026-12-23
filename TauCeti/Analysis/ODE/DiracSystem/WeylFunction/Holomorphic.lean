@@ -9,42 +9,47 @@ public import TauCeti.Analysis.ODE.DiracSystem.WeylFunction
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphy of the Weyl function of the Dirac system
 
-Let `q` be locally integrable on `[0, ∞)`, let `E` and `E~` be the Hermite–Biehler functions of
-the Neumann and Dirichlet solutions (`TauCeti.diracHermiteBiehler`,
-`TauCeti.diracHermiteBiehlerDirichlet`), and let `m` be the Weyl function
-(`TauCeti.diracWeylFunction`). For `t > 0` and `Im z > 0`, `-E~(t, z) / E(t, z)` lies within the
-diameter `1 / (Im z ∫₀ᵗ |Θ(s, z)|² ds)` of the Weyl disc `D_t(z)` from `m(z)`
-(`TauCeti.norm_neg_div_sub_diracWeylFunction_le`).
+Let $`q` be locally integrable on $`[0, \infty)`, let $`E` and $`\tilde{E}` be the Hermite–Biehler
+functions of the Neumann and Dirichlet solutions ({name}`TauCeti.diracHermiteBiehler`,
+{name}`TauCeti.diracHermiteBiehlerDirichlet`), and let $`m` be the Weyl function
+({name}`TauCeti.diracWeylFunction`). For $`t > 0` and $`\operatorname{Im} z > 0`,
+$`-\tilde{E}(t, z) / E(t, z)` lies within the diameter
+$`1 / (\operatorname{Im} z \int_0^t |\Theta(s, z)|^2 \, ds)` of the Weyl disc $`D_t(z)` from $`m(z)`
+({name}`TauCeti.norm_neg_div_sub_diracWeylFunction_le`).
 
-The Neumann energy `∫₀ᵗ |Θ(s, z)|² ds` is continuous in `z`
-(`TauCeti.continuous_integral_norm_sq_diracFundamentalMatrix`), increasing in `t` and tends to
-infinity at every point of the upper half-plane (the limit point property). On a compact subset
-`K` of the upper half-plane the open sets where it exceeds a given bound increase with `t` and
-cover `K`, so one of them contains `K`, and the divergence is uniform on `K`. Hence
-`-E~(t, ·) / E(t, ·) → m` uniformly on compact subsets of the upper half-plane
-(`TauCeti.tendstoUniformlyOn_neg_div_diracWeylFunction`,
-`TauCeti.tendstoLocallyUniformlyOn_neg_div_diracWeylFunction`). Each `-E~(t, ·) / E(t, ·)` is
-holomorphic there, since `E(t, ·)` has no zeros in the closed upper half-plane, so `m` is
-holomorphic on the upper half-plane (`TauCeti.differentiableOn_diracWeylFunction`).
+The Neumann energy $`\int_0^t |\Theta(s, z)|^2 \, ds` is continuous in $`z`
+({forward}`TauCeti.continuous_integral_norm_sq_diracFundamentalMatrix`), increasing in $`t` and
+tends to infinity at every point of the upper half-plane (the limit point property). On a compact
+subset $`K` of the upper half-plane the open sets where it exceeds a given bound increase with $`t`
+and cover $`K`, so one of them contains $`K`, and the divergence is uniform on $`K`. Hence
+$`-\tilde{E}(t, \cdot) / E(t, \cdot) \to m` uniformly on compact subsets of the upper half-plane
+({forward}`TauCeti.tendstoUniformlyOn_neg_div_diracWeylFunction`,
+{forward}`TauCeti.tendstoLocallyUniformlyOn_neg_div_diracWeylFunction`). Each
+$`-\tilde{E}(t, \cdot) / E(t, \cdot)` is holomorphic there, since $`E(t, \cdot)` has no zeros in the
+closed upper half-plane, so $`m` is holomorphic on the upper half-plane
+({forward}`TauCeti.differentiableOn_diracWeylFunction`).
 
-The **Dirichlet Weyl function** is `-1 / m`: it is the limit of `E(t, z) / E~(t, z)`
-(`TauCeti.tendsto_div_neg_inv_diracWeylFunction`), holomorphic with positive imaginary part on
-the upper half-plane (`TauCeti.differentiableOn_neg_inv_diracWeylFunction`,
-`TauCeti.im_neg_inv_diracWeylFunction_pos`). Changing the sign of the potential exchanges `E` and
-`E~` up to factors `±i`, so the Weyl function of `-q` is the Dirichlet Weyl function `-1 / m_q`
-(`TauCeti.diracWeylFunction_neg_potential`).
+The *Dirichlet Weyl function* is $`-1 / m`: it is the limit of $`E(t, z) / \tilde{E}(t, z)`
+({forward}`TauCeti.tendsto_div_neg_inv_diracWeylFunction`), holomorphic with positive imaginary part
+on the upper half-plane ({forward}`TauCeti.differentiableOn_neg_inv_diracWeylFunction`,
+{forward}`TauCeti.im_neg_inv_diracWeylFunction_pos`). Changing the sign of the potential exchanges
+$`E` and $`\tilde{E}` up to factors $`\pm i`, so the Weyl function of $`-q` is the Dirichlet Weyl
+function $`-1 / m_q` ({forward}`TauCeti.diracWeylFunction_neg_potential`).
 
 ## References
 
-* R. Romanov, *Canonical systems and de Branges spaces*, arXiv:1408.6022, §8, Theorem 15 and
+* R. Romanov, _Canonical systems and de Branges spaces_, arXiv:1408.6022, §8, Theorem 15 and
   Lemma 23.
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286
   (2022).
 -/
 
@@ -56,8 +61,8 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ} {z : ℂ}
 
-/-- The Neumann energy `∫₀ᵗ |Θ(s, z)|² ds` is continuous in `z` when `q` is integrable on
-`[0, t]`. -/
+/-- The Neumann energy $`\int_0^t |\Theta(s, z)|^2 \, ds` is continuous in $`z` when {lean}`q` is
+integrable on $`[0, t]`. -/
 theorem continuous_integral_norm_sq_diracFundamentalMatrix (hq : IntegrableOn q (Icc 0 t))
     (ht : 0 ≤ t) :
     Continuous fun z ↦ ∫ s in (0 : ℝ)..t,
@@ -77,8 +82,8 @@ theorem continuous_integral_norm_sq_diracFundamentalMatrix (hq : IntegrableOn q 
   rw [uIcc_of_le ht] at hs
   simp only [f, projIcc_of_mem ht hs]
 
-/-- On a compact subset of the upper half-plane, `-E~(t, ·) / E(t, ·)` converges uniformly to the
-Weyl function as `t → ∞`. -/
+/-- On a compact subset of the upper half-plane, $`-\tilde{E}(t, \cdot) / E(t, \cdot)` converges
+uniformly to the Weyl function as $`t \to \infty`. -/
 theorem tendstoUniformlyOn_neg_div_diracWeylFunction (hq : LocallyIntegrableOn q (Ici 0))
     {K : Set ℂ} (hK : IsCompact K) (hKU : K ⊆ {z | 0 < z.im}) :
     TendstoUniformlyOn
@@ -116,8 +121,8 @@ theorem tendstoUniformlyOn_neg_div_diracWeylFunction (hq : LocallyIntegrableOn q
     _ < z₀.im * J t z := by gcongr
     _ ≤ z.im * J t z := by gcongr
 
-/-- `-E~(t, ·) / E(t, ·)` converges to the Weyl function locally uniformly on the upper
-half-plane as `t → ∞`. -/
+/-- $`-\tilde{E}(t, \cdot) / E(t, \cdot)` converges to the Weyl function locally uniformly on the
+upper half-plane as $`t \to \infty`. -/
 theorem tendstoLocallyUniformlyOn_neg_div_diracWeylFunction
     (hq : LocallyIntegrableOn q (Ici 0)) :
     TendstoLocallyUniformlyOn
@@ -126,7 +131,7 @@ theorem tendstoLocallyUniformlyOn_neg_div_diracWeylFunction
   (tendstoLocallyUniformlyOn_iff_forall_isCompact (isOpen_lt continuous_const continuous_im)).2
     fun _ hKU hK ↦ tendstoUniformlyOn_neg_div_diracWeylFunction hq hK hKU
 
-/-- **The Weyl function is holomorphic** on the upper half-plane. -/
+/-- *The Weyl function is holomorphic* on the upper half-plane. -/
 theorem differentiableOn_diracWeylFunction (hq : LocallyIntegrableOn q (Ici 0)) :
     DifferentiableOn ℂ (diracWeylFunction q) {z | 0 < z.im} := by
   refine (tendstoLocallyUniformlyOn_neg_div_diracWeylFunction hq).differentiableOn ?_
@@ -148,8 +153,8 @@ theorem diracWeylFunction_ne_zero (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 <
     diracWeylFunction q z ≠ 0 := fun h ↦ by
   simpa [h] using im_diracWeylFunction_pos hq hz
 
-/-- **The Dirichlet Weyl function.** In the upper half-plane, `E(t, z) / E~(t, z) → -1 / m(z)` as
-`t → ∞`. -/
+/-- *The Dirichlet Weyl function.* In the upper half-plane,
+$`E(t, z) / \tilde{E}(t, z) \to -1 / m(z)` as $`t \to \infty`. -/
 theorem tendsto_div_neg_inv_diracWeylFunction (hq : LocallyIntegrableOn q (Ici 0))
     (hz : 0 < z.im) :
     Tendsto (fun t ↦ diracHermiteBiehler q t z / diracHermiteBiehlerDirichlet q t z) atTop
@@ -158,19 +163,19 @@ theorem tendsto_div_neg_inv_diracWeylFunction (hq : LocallyIntegrableOn q (Ici 0
     (diracWeylFunction_ne_zero hq hz)).neg).congr fun t ↦ ?_
   rw [neg_div, inv_neg, inv_div, neg_neg]
 
-/-- The Dirichlet Weyl function `-1 / m` has positive imaginary part on the upper half-plane. -/
+/-- The Dirichlet Weyl function $`-1 / m` has positive imaginary part on the upper half-plane. -/
 theorem im_neg_inv_diracWeylFunction_pos (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 < z.im) :
     0 < (-(diracWeylFunction q z)⁻¹).im := by
   simpa [inv_neg] using
     UpperHalfPlane.im_inv_neg_coe_pos ⟨diracWeylFunction q z, im_diracWeylFunction_pos hq hz⟩
 
-/-- The Dirichlet Weyl function `-1 / m` is holomorphic on the upper half-plane. -/
+/-- The Dirichlet Weyl function $`-1 / m` is holomorphic on the upper half-plane. -/
 theorem differentiableOn_neg_inv_diracWeylFunction (hq : LocallyIntegrableOn q (Ici 0)) :
     DifferentiableOn ℂ (fun z ↦ -(diracWeylFunction q z)⁻¹) {z | 0 < z.im} :=
   ((differentiableOn_diracWeylFunction hq).inv fun _ hz ↦ diracWeylFunction_ne_zero hq hz).neg
 
-/-- **The Weyl function of `-q`.** On the upper half-plane, `m_{-q} = -1 / m_q`, because the
-Weyl approximants of `-q` are `-E~_{-q} / E_{-q} = E_q / E~_q`. -/
+/-- *The Weyl function of $`-q`.* On the upper half-plane, $`m_{-q} = -1 / m_q`, because the
+Weyl approximants of $`-q` are $`-\tilde{E}_{-q} / E_{-q} = E_q / \tilde{E}_q`. -/
 theorem diracWeylFunction_neg_potential (hq : LocallyIntegrableOn q (Ici 0)) (hz : 0 < z.im) :
     diracWeylFunction (-q) z = -(diracWeylFunction q z)⁻¹ := by
   have hq' : LocallyIntegrableOn (-q) (Ici 0) := hq.neg

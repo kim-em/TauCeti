@@ -12,22 +12,25 @@ import Mathlib.Analysis.Calculus.Deriv.AffineMap
 import Mathlib.Analysis.Calculus.Deriv.Comp
 import Mathlib.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.ODE.Gronwall.TwoSided
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Grönwall's inequality along a segment
 
-A function on a real normed space whose derivative satisfies `‖f′‖ ≤ K ‖f‖` along the segment
-`[a, b]` grows by at most a factor `exp (K ‖b - a‖)` from `a` to `b`. Restricting `f` to the
-affine parametrization `θ ↦ a + θ (b - a)` of the segment reduces this to the closed-interval
-Grönwall bound `TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le`. The derivative is only
-needed within the segment.
+A function on a real normed space whose derivative satisfies $`\|f'\| \le K \|f\|` along the segment
+$`[a, b]` grows by at most a factor $`\exp (K \|b - a\|)` from $`a` to $`b`. Restricting $`f` to the
+affine parametrization $`\theta \mapsto a + \theta (b - a)` of the segment reduces this to the
+closed-interval Grönwall bound {name}`TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le`. The
+derivative is only needed within the segment.
 
 ## Main results
 
-* `TauCeti.norm_le_norm_mul_exp_of_hasFDerivWithinAt_segment`: the bound for Fréchet
+* {forward}`TauCeti.norm_le_norm_mul_exp_of_hasFDerivWithinAt_segment`: the bound for Fréchet
   derivatives within the segment.
-* `TauCeti.norm_le_norm_mul_exp_of_norm_deriv_le`: the bound for a function of one variable over
-  a normed field such as `ℂ`, differentiable along the segment.
+* {forward}`TauCeti.norm_le_norm_mul_exp_of_norm_deriv_le`: the bound for a function of one variable
+  over a normed field such as $`\mathbb{C}`, differentiable along the segment.
 -/
 
 public section
@@ -41,9 +44,9 @@ section Fderiv
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **Grönwall's inequality along a segment.** If `f` has derivative `f' z` within the segment
-`[a, b]` at each of its points and `‖f' z‖ ≤ K ‖f z‖` there, then
-`‖f b‖ ≤ ‖f a‖ exp (K ‖b - a‖)`. -/
+/-- *Grönwall's inequality along a segment.* If {lean}`f` has derivative $`f'(z)` within the segment
+$`[a, b]` at each of its points and $`\|f' z\| \le K \|f z\|` there, then
+$`\|f b\| \le \|f a\| \exp (K \|b - a\|)`. -/
 theorem norm_le_norm_mul_exp_of_hasFDerivWithinAt_segment {f : E → F} {f' : E → E →L[ℝ] F}
     {a b : E} {K : ℝ} (hf : ∀ z ∈ segment ℝ a b, HasFDerivWithinAt f (f' z) (segment ℝ a b) z)
     (hK : ∀ z ∈ segment ℝ a b, ‖f' z‖ ≤ K * ‖f z‖) :
@@ -66,9 +69,9 @@ theorem norm_le_norm_mul_exp_of_hasFDerivWithinAt_segment {f : E → F} {f' : E 
 
 end Fderiv
 
-/-- **Grönwall's inequality along a segment, one variable.** If `f : 𝕜 → F` is differentiable at
-each point of the segment `[a, b]` and `‖f′‖ ≤ K ‖f‖` there, then
-`‖f b‖ ≤ ‖f a‖ exp (K ‖b - a‖)`. -/
+/-- *Grönwall's inequality along a segment, one variable.* If $`f : \mathbb{k} \to F` is
+differentiable at each point of the segment $`[a, b]` and $`\|f'\| \le K \|f\|` there, then
+$`\|f b\| \le \|f a\| \exp (K \|b - a\|)`. -/
 theorem norm_le_norm_mul_exp_of_norm_deriv_le {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAlgebra ℝ 𝕜] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [NormedSpace ℝ F]
     [IsScalarTower ℝ 𝕜 F] {f : 𝕜 → F} {a b : 𝕜} {K : ℝ}

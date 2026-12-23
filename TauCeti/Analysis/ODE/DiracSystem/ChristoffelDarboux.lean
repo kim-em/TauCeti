@@ -11,46 +11,51 @@ import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Christoffel–Darboux identity for the Dirac system
 
-For a potential `q` integrable on `[0, t]` (or `[t, 0]`) and two spectral parameters `λ, z ∈ ℂ`,
-the fundamental matrix `M = M_q` of the Dirac system `Ω X' = z X - Q_q X`
-(`TauCeti.diracFundamentalMatrix`) satisfies the Christoffel–Darboux identity
-`M(t, λ)* Ω M(t, z) - Ω = (z - conj λ) ∫₀ᵗ M(s, λ)* M(s, z) ds`
-(`TauCeti.diracFundamentalMatrix_christoffelDarboux`). It is stated for the operators on
-`EuclideanSpace ℂ (Fin 2)` (`Matrix.toEuclideanCLM`), where `*` is the adjoint. On the real axis
-the right side vanishes, so the matrix `M(t, x)` is `Ω`-unitary
-(`TauCeti.conjTranspose_diracFundamentalMatrix_mul_mul_ofReal`).
+For a potential $`q` integrable on $`[0, t]` (or $`[t, 0]`) and two spectral parameters
+$`\lambda, z \in \mathbb{C}`, the fundamental matrix $`M = M_q` of the Dirac system
+$`\Omega X' = z X - Q_q X` ({name}`TauCeti.diracFundamentalMatrix`) satisfies the
+Christoffel–Darboux identity
+$`M(t, \lambda)^* \Omega M(t, z) - \Omega = (z - \overline{\lambda}) \int_0^t M(s, \lambda)^* M(s, z) \, ds`
+({forward}`TauCeti.diracFundamentalMatrix_christoffelDarboux`). It is stated for the operators on
+{lean}`EuclideanSpace ℂ (Fin 2)` ({name}`Matrix.toEuclideanCLM`), where $`^*` is the adjoint. On the
+real axis the right side vanishes, so the matrix $`M(t, x)` is $`\Omega`-unitary
+({forward}`TauCeti.conjTranspose_diracFundamentalMatrix_mul_mul_ofReal`).
 
-Entrywise (`TauCeti.diracFundamentalMatrix_christoffelDarboux_apply`), the diagonal entries give
-the kernel identity of each column `(X₀, X₁)` of `M`, namely of the Neumann solution `Θ = (A, C)`
-and of the Dirichlet solution `Φ = (B, D)`:
-`X₀(t, z) conj X₁(t, w) - X₁(t, z) conj X₀(t, w) = (conj w - z) ∫₀ᵗ X(s, w)* X(s, z) ds`
-(`TauCeti.diracFundamentalMatrix_mul_conj_sub_mul_conj`). At `w = z` this reads
-`Im (conj X₀(t, z) X₁(t, z)) = Im z ∫₀ᵗ |X(s, z)|² ds`
-(`TauCeti.im_conj_mul_diracFundamentalMatrix`), the identity behind the Hermite–Biehler property
-of `A - iC` and `B - iD`. For `t > 0` and `Im z > 0` it is positive
-(`TauCeti.im_conj_mul_diracFundamentalMatrix_pos`), so `A(t, z)` and `C(t, z)` do not vanish
-(`TauCeti.diracFundamentalMatrix_zero_zero_ne_zero`,
-`TauCeti.diracFundamentalMatrix_one_zero_ne_zero`). More generally, every solution
-`Y(s) = M(s, z) y` satisfies
-`Im (conj Y₀(t) Y₁(t)) - Im (conj y₀ y₁) = Im z ∫₀ᵗ |Y(s)|² ds`
-(`TauCeti.im_conj_mul_diracFundamentalMatrix_mulVec`), the identity behind the Weyl discs.
+Entrywise ({forward}`TauCeti.diracFundamentalMatrix_christoffelDarboux_apply`), the diagonal entries
+give the kernel identity of each column $`(X_0, X_1)` of $`M`, namely of the Neumann solution
+$`\Theta = (A, C)` and of the Dirichlet solution $`\Phi = (B, D)`:
+$`X_0(t, z) \overline{X_1(t, w)} - X_1(t, z) \overline{X_0(t, w)} = (\overline{w} - z) \int_0^t X(s, w)^* X(s, z) \, ds`
+({forward}`TauCeti.diracFundamentalMatrix_mul_conj_sub_mul_conj`). At $`w = z` this reads
+$`\operatorname{Im}(\overline{X_0(t, z)} X_1(t, z)) = \operatorname{Im} z \int_0^t |X(s, z)|^2 \, ds`
+({forward}`TauCeti.im_conj_mul_diracFundamentalMatrix`), the identity behind the Hermite–Biehler
+property of $`A - iC` and $`B - iD`. For $`t > 0` and $`\operatorname{Im} z > 0` it is positive
+({forward}`TauCeti.im_conj_mul_diracFundamentalMatrix_pos`), so $`A(t, z)` and $`C(t, z)` do not
+vanish ({forward}`TauCeti.diracFundamentalMatrix_zero_zero_ne_zero`,
+{forward}`TauCeti.diracFundamentalMatrix_one_zero_ne_zero`). More generally, every solution
+$`Y(s) = M(s, z) y` satisfies
+$`\operatorname{Im}(\overline{Y_0(t)} Y_1(t)) - \operatorname{Im}(\overline{y_0} y_1) = \operatorname{Im} z \int_0^t |Y(s)|^2 \, ds`
+({forward}`TauCeti.im_conj_mul_diracFundamentalMatrix_mulVec`), the identity behind the Weyl discs.
 
-The proof differentiates `G(s) = M(s, λ)* Ω M(s, z)`. Writing `P_w(s) = -Ω(w - Q_q(s))` for the
-coefficient, at almost every `s` the derivative is `M(s, λ)* (P_λ(s)* Ω + Ω P_z(s)) M(s, z)`, and
-`P_λ* Ω + Ω P_z = z - conj λ` because `Ω* = -Ω` and `Q_q(s)` is Hermitian
-(`TauCeti.conjTranspose_diracCoeff_mul_add_mul_diracCoeff`). The curve `G` is absolutely
-continuous (`AbsolutelyContinuousOnInterval.star` and `AbsolutelyContinuousOnInterval.mul'`), so
-the fundamental theorem of calculus for absolutely continuous curves gives the identity, with
-`G(0) = Ω`.
+The proof differentiates $`G(s) = M(s, \lambda)^* \Omega M(s, z)`. Writing
+$`P_w(s) = -\Omega(w - Q_q(s))` for the coefficient, at almost every $`s` the derivative is
+$`M(s, \lambda)^* (P_\lambda(s)^* \Omega + \Omega P_z(s)) M(s, z)`, and
+$`P_\lambda^* \Omega + \Omega P_z = z - \overline{\lambda}` because $`\Omega^* = -\Omega` and
+$`Q_q(s)` is Hermitian ({name}`TauCeti.conjTranspose_diracCoeff_mul_add_mul_diracCoeff`). The curve
+$`G` is absolutely continuous ({name}`AbsolutelyContinuousOnInterval.star` and
+{name}`AbsolutelyContinuousOnInterval.mul'`), so the fundamental theorem of calculus for absolutely
+continuous curves gives the identity, with $`G(0) = \Omega`.
 
 ## References
 
-* R. Romanov, *Canonical systems and de Branges spaces*, arXiv:1408.6022, §1, identity (12).
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* R. Romanov, _Canonical systems and de Branges spaces_, arXiv:1408.6022, §1, identity (12).
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
 -/
 
@@ -62,9 +67,11 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ}
 
-/-- **The Christoffel–Darboux identity.** If `q` is integrable on `[0, t]` (or `[t, 0]`), then for
-all `λ, z ∈ ℂ`, as operators on `EuclideanSpace ℂ (Fin 2)`,
-`M(t, λ)* Ω M(t, z) - Ω = (z - conj λ) ∫₀ᵗ M(s, λ)* M(s, z) ds`, with `Ω = [[0, 1], [-1, 0]]`. -/
+/-- *The Christoffel–Darboux identity.* If {lean}`q` is integrable on $`[0, t]` (or $`[t, 0]`), then
+for all $`\lambda, z \in \mathbb{C}`, as operators on {lean}`EuclideanSpace ℂ (Fin 2)`,
+$`M(t, \lambda)^* \Omega M(t, z) - \Omega = (z - \overline{\lambda}) \int_0^t M(s, \lambda)^* M(s, z) \, ds`,
+with $`\Omega = [[0, 1], [-1, 0]]`.
+-/
 theorem diracFundamentalMatrix_christoffelDarboux (hq : IntegrableOn q (uIcc 0 t)) (lam z : ℂ) :
     star (toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) (diracFundamentalMatrix q t lam)) *
         toEuclideanCLM (n := Fin 2) (𝕜 := ℂ) !![0, 1; -1, 0] *
@@ -116,8 +123,8 @@ theorem diracFundamentalMatrix_christoffelDarboux (hq : IntegrableOn q (uIcc 0 t
   rw [intervalIntegral.integral_smul] at h
   rw [h, hN0, hN0, star_one, one_mul, mul_one]
 
-/-- On the real axis the fundamental matrix is `Ω`-unitary: for `x : ℝ`,
-`M(t, x)ᴴ Ω M(t, x) = Ω`. -/
+/-- On the real axis the fundamental matrix is $`\Omega`-unitary: for $`x : \mathbb{R}`,
+$`M(t, x)^H \Omega M(t, x) = \Omega`. -/
 theorem conjTranspose_diracFundamentalMatrix_mul_mul_ofReal (hq : IntegrableOn q (uIcc 0 t))
     (x : ℝ) :
     (diracFundamentalMatrix q t x)ᴴ * !![0, 1; -1, 0] * diracFundamentalMatrix q t x =
@@ -133,10 +140,10 @@ theorem conjTranspose_diracFundamentalMatrix_mul_mul_ofReal (hq : IntegrableOn q
   rw [map_mul, map_mul, ← star_eq_conjTranspose, map_star]
   exact sub_eq_zero.1 h
 
-/-- **The Christoffel–Darboux identity, entrywise.** If `q` is integrable on `[0, t]` (or
-`[t, 0]`), then for all `λ, z ∈ ℂ` and indices `i, j`,
-`(M(t, λ)ᴴ Ω M(t, z))ᵢⱼ - Ωᵢⱼ = (z - conj λ) ∫₀ᵗ (M(s, λ)ᴴ M(s, z))ᵢⱼ ds`, with
-`Ω = [[0, 1], [-1, 0]]`. -/
+/-- *The Christoffel–Darboux identity, entrywise.* If {lean}`q` is integrable on $`[0, t]` (or
+$`[t, 0]`), then for all $`\lambda, z \in \mathbb{C}` and indices $`i, j`,
+$`(M(t, \lambda)^H \Omega M(t, z))_{ij} - \Omega_{ij} = (z - \overline{\lambda}) \int_0^t (M(s, \lambda)^H M(s, z))_{ij} \, ds`,
+with $`\Omega = [[0, 1], [-1, 0]]`. -/
 theorem diracFundamentalMatrix_christoffelDarboux_apply (hq : IntegrableOn q (uIcc 0 t))
     (lam z : ℂ) (i j : Fin 2) :
     ((diracFundamentalMatrix q t lam)ᴴ * !![0, 1; -1, 0] * diracFundamentalMatrix q t z :
@@ -163,10 +170,12 @@ theorem diracFundamentalMatrix_christoffelDarboux_apply (hq : IntegrableOn q (uI
   simp only [hs, ← map_mul, euclideanEntryCLM_toEuclideanCLM] at h
   simpa using h
 
-/-- **The kernel identity of a column.** If `q` is integrable on `[0, t]` (or `[t, 0]`), the `j`-th
-column `X = (X₀, X₁)` of the fundamental matrix (the Neumann solution `Θ = (A, C)` for `j = 0`,
-the Dirichlet solution `Φ = (B, D)` for `j = 1`) satisfies, for all `w, z ∈ ℂ`,
-`X₀(t, z) conj X₁(t, w) - X₁(t, z) conj X₀(t, w) = (conj w - z) ∫₀ᵗ X(s, w)* X(s, z) ds`. -/
+/-- *The kernel identity of a column.* If {lean}`q` is integrable on $`[0, t]` (or $`[t, 0]`), the
+{lean}`j`-th column $`X = (X_0, X_1)` of the fundamental matrix (the Neumann solution
+$`\Theta = (A, C)` for $`j = 0`, the Dirichlet solution $`\Phi = (B, D)` for $`j = 1`) satisfies,
+for all $`w, z \in \mathbb{C}`,
+$`X_0(t, z) \overline{X_1(t, w)} - X_1(t, z) \overline{X_0(t, w)} = (\overline{w} - z) \int_0^t X(s, w)^* X(s, z) \, ds`.
+-/
 theorem diracFundamentalMatrix_mul_conj_sub_mul_conj (hq : IntegrableOn q (uIcc 0 t))
     (w z : ℂ) (j : Fin 2) :
     diracFundamentalMatrix q t z 0 j * conj (diracFundamentalMatrix q t w 1 j) -
@@ -178,7 +187,8 @@ theorem diracFundamentalMatrix_mul_conj_sub_mul_conj (hq : IntegrableOn q (uIcc 
   simp only [Matrix.mul_apply, Fin.sum_univ_two, conjTranspose_apply] at h
   fin_cases j <;> simp at h ⊢ <;> linear_combination -h
 
-/-- `∫₀ᵗ |M(s, z) y|² ds` is the Hermitian form at `y` of `∫₀ᵗ M(s, z)ᴴ M(s, z) ds`. -/
+/-- $`\int_0^t |M(s, z) y|^2 \, ds` is the Hermitian form at {lean}`y` of
+$`\int_0^t M(s, z)^H M(s, z) \, ds`. -/
 private theorem ofReal_integral_norm_sq_diracFundamentalMatrix_mulVec
     (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ) (y : Fin 2 → ℂ) :
     ((∫ s in (0 : ℝ)..t, (‖(diracFundamentalMatrix q s z *ᵥ y) 0‖ ^ 2 +
@@ -205,10 +215,12 @@ private theorem ofReal_integral_norm_sq_diracFundamentalMatrix_mulVec
     ← Complex.conj_mul', mulVec, dotProduct, Fin.sum_univ_two, map_add, map_mul]
   ring
 
-/-- **The kernel identity of a solution.** If `q` is integrable on `[0, t]` (or `[t, 0]`), then
-for every initial value `y ∈ ℂ²` the solution `Y(s) = M(s, z) y` of the Dirac system satisfies
-`Im (conj Y₀(t) Y₁(t)) - Im (conj y₀ y₁) = Im z ∫₀ᵗ (|Y₀(s)|² + |Y₁(s)|²) ds`. For the columns
-`y = (1, 0)` and `y = (0, 1)` this is `TauCeti.im_conj_mul_diracFundamentalMatrix`. -/
+/-- *The kernel identity of a solution.* If {lean}`q` is integrable on $`[0, t]` (or $`[t, 0]`),
+then for every initial value $`y \in \mathbb{C}^2` the solution $`Y(s) = M(s, z) y` of the Dirac
+system satisfies
+$`\operatorname{Im}(\overline{Y_0(t)} Y_1(t)) - \operatorname{Im}(\overline{y_0} y_1) = \operatorname{Im} z \int_0^t (|Y_0(s)|^2 + |Y_1(s)|^2) \, ds`.
+For the columns $`y = (1, 0)` and $`y = (0, 1)` this is
+{forward}`TauCeti.im_conj_mul_diracFundamentalMatrix`. -/
 theorem im_conj_mul_diracFundamentalMatrix_mulVec (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ)
     (y : Fin 2 → ℂ) :
     (conj ((diracFundamentalMatrix q t z *ᵥ y) 0) * (diracFundamentalMatrix q t z *ᵥ y) 1).im -
@@ -246,9 +258,10 @@ theorem im_conj_mul_diracFundamentalMatrix_mulVec (hq : IntegrableOn q (uIcc 0 t
     Complex.ofReal_re, Complex.ofReal_im] at key
   linarith
 
-/-- **The kernel identity on the diagonal.** If `q` is integrable on `[0, t]` (or `[t, 0]`), the
-`j`-th column `X = (X₀, X₁)` of the fundamental matrix satisfies
-`Im (conj X₀(t, z) X₁(t, z)) = Im z ∫₀ᵗ (|X₀(s, z)|² + |X₁(s, z)|²) ds`. -/
+/-- *The kernel identity on the diagonal.* If {lean}`q` is integrable on $`[0, t]` (or $`[t, 0]`),
+the {lean}`j`-th column $`X = (X_0, X_1)` of the fundamental matrix satisfies
+$`\operatorname{Im}(\overline{X_0(t, z)} X_1(t, z)) = \operatorname{Im} z \int_0^t (|X_0(s, z)|^2 + |X_1(s, z)|^2) \, ds`.
+-/
 theorem im_conj_mul_diracFundamentalMatrix (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ)
     (j : Fin 2) :
     (conj (diracFundamentalMatrix q t z 0 j) * diracFundamentalMatrix q t z 1 j).im =
@@ -257,20 +270,20 @@ theorem im_conj_mul_diracFundamentalMatrix (hq : IntegrableOn q (uIcc 0 t)) (z :
   have h := im_conj_mul_diracFundamentalMatrix_mulVec hq z (Pi.single j 1)
   fin_cases j <;> simpa [mulVec_single_one] using h
 
-/-- For `t > 0` and `Im z > 0`, the `j`-th column `X = (X₀, X₁)` of the fundamental matrix
-satisfies `Im (conj X₀(t, z) X₁(t, z)) > 0`. -/
+/-- For $`t > 0` and $`\operatorname{Im} z > 0`, the {lean}`j`-th column $`X = (X_0, X_1)` of the
+fundamental matrix satisfies $`\operatorname{Im}(\overline{X_0(t, z)} X_1(t, z)) > 0`. -/
 theorem im_conj_mul_diracFundamentalMatrix_pos (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t)
     {z : ℂ} (hz : 0 < z.im) (j : Fin 2) :
     0 < (conj (diracFundamentalMatrix q t z 0 j) * diracFundamentalMatrix q t z 1 j).im := by
   rw [im_conj_mul_diracFundamentalMatrix (uIcc_of_le ht.le ▸ hq)]
   exact mul_pos hz (integral_norm_sq_diracFundamentalMatrix_pos hq ht z j)
 
-/-- `A(t, z) ≠ 0` for `t > 0` and `Im z > 0`. -/
+/-- $`A(t, z) \ne 0` for $`t > 0` and $`\operatorname{Im} z > 0`. -/
 theorem diracFundamentalMatrix_zero_zero_ne_zero (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t)
     {z : ℂ} (hz : 0 < z.im) : diracFundamentalMatrix q t z 0 0 ≠ 0 := fun h ↦ by
   simpa [h] using im_conj_mul_diracFundamentalMatrix_pos hq ht hz 0
 
-/-- `C(t, z) ≠ 0` for `t > 0` and `Im z > 0`. -/
+/-- $`C(t, z) \ne 0` for $`t > 0` and $`\operatorname{Im} z > 0`. -/
 theorem diracFundamentalMatrix_one_zero_ne_zero (hq : IntegrableOn q (Icc 0 t)) (ht : 0 < t)
     {z : ℂ} (hz : 0 < z.im) : diracFundamentalMatrix q t z 1 0 ≠ 0 := fun h ↦ by
   simpa [h] using im_conj_mul_diracFundamentalMatrix_pos hq ht hz 0

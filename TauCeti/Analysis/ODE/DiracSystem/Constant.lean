@@ -7,19 +7,24 @@ module
 
 public import TauCeti.Analysis.ODE.DiracSystem.Basic
 import TauCeti.Analysis.ODE.Propagator.CoshSinh
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental matrix of a constant potential
 
-For the constant potential `q = c` and a spectral parameter `z`, the Dirac coefficient `K`
-(`TauCeti.diracCoeff`) is constant in time (`TauCeti.diracCoeff_const_apply`), so the fundamental
-matrix is the propagator of the constant coefficient `K`
-(`TauCeti.toEuclideanCLM_diracFundamentalMatrix_const`). Since `K² = |c|² - z²`
-(`TauCeti.diracCoeff_mul_self`), for `κ ≠ 0` with `κ² = |c|² - z²` the fundamental matrix is
-`M_c(t, z) = cosh(tκ) + (sinh(tκ) / κ) K` (`TauCeti.diracFundamentalMatrix_const`), and for
-`z² = |c|²` it is `1 + t K` (`TauCeti.diracFundamentalMatrix_const_of_sq_eq`). At `z = 0` and
-`κ = |c|` this is `M_c(t, 0) = cosh(t|c|) + (sinh(t|c|) / |c|) K` with
-`K = [[Re c, -Im c], [-Im c, -Re c]]` (`TauCeti.diracFundamentalMatrix_const_zero`).
+For the constant potential $`q = c` and a spectral parameter $`z`, the Dirac coefficient $`K`
+({name}`TauCeti.diracCoeff`) is constant in time ({name}`TauCeti.diracCoeff_const_apply`), so the
+fundamental matrix is the propagator of the constant coefficient $`K`
+({forward}`TauCeti.toEuclideanCLM_diracFundamentalMatrix_const`). Since $`K^2 = |c|^2 - z^2`
+({name}`TauCeti.diracCoeff_mul_self`), for $`\kappa \ne 0` with $`\kappa^2 = |c|^2 - z^2` the
+fundamental matrix is $`M_c(t, z) = \cosh(t\kappa) + (\sinh(t\kappa) / \kappa) K`
+({forward}`TauCeti.diracFundamentalMatrix_const`), and for $`z^2 = |c|^2` it is $`1 + t K`
+({forward}`TauCeti.diracFundamentalMatrix_const_of_sq_eq`). At $`z = 0` and $`\kappa = |c|` this is
+$`M_c(t, 0) = \cosh(t|c|) + (\sinh(t|c|) / |c|) K` with
+$`K = [[\operatorname{Re} c, -\operatorname{Im} c], [-\operatorname{Im} c, -\operatorname{Re} c]]`
+({forward}`TauCeti.diracFundamentalMatrix_const_zero`).
 -/
 
 public section
@@ -37,8 +42,9 @@ theorem toEuclideanCLM_diracFundamentalMatrix_const (c z : ℂ) (t : ℝ) :
   rw [toEuclideanCLM_diracFundamentalMatrix]
   exact congrArg (propagator · t 0) (funext fun s ↦ by rw [diracCoeff_const_apply])
 
-/-- **The fundamental matrix of a constant potential.** If `κ ≠ 0` and `κ² = |c|² - z²`, then
-`M_c(t, z) = cosh(tκ) + (sinh(tκ) / κ) K` for the constant Dirac coefficient `K`. -/
+/-- *The fundamental matrix of a constant potential.* If $`\kappa \ne 0` and
+$`\kappa^2 = |c|^2 - z^2`, then $`M_c(t, z) = \cosh(t\kappa) + (\sinh(t\kappa) / \kappa) K` for the
+constant Dirac coefficient $`K`. -/
 theorem diracFundamentalMatrix_const (c z : ℂ) {κ : ℂ} (hκ : κ ≠ 0)
     (hκ2 : κ ^ 2 = (‖c‖ : ℂ) ^ 2 - z ^ 2) (t : ℝ) :
     diracFundamentalMatrix (fun _ ↦ c) t z =
@@ -48,8 +54,8 @@ theorem diracFundamentalMatrix_const (c z : ℂ) {κ : ℂ} (hκ : κ ≠ 0)
     (by rw [← map_mul, diracCoeff_mul_self, hκ2, map_smul, map_one]), sub_zero]
   simp only [map_add, map_smul, map_one]
 
-/-- **The fundamental matrix of a constant potential at `z² = |c|²`.** Then the Dirac coefficient
-`K` squares to zero and `M_c(t, z) = 1 + t K`. -/
+/-- *The fundamental matrix of a constant potential at $`z^2 = |c|^2`.* Then the Dirac coefficient
+$`K` squares to zero and $`M_c(t, z) = 1 + t K`. -/
 theorem diracFundamentalMatrix_const_of_sq_eq (c z : ℂ) (hz : z ^ 2 = (‖c‖ : ℂ) ^ 2) (t : ℝ) :
     diracFundamentalMatrix (fun _ ↦ c) t z = 1 + (t : ℂ) • diracCoeff (fun _ ↦ c) z 0 := by
   apply EquivLike.injective (toEuclideanCLM (n := Fin 2) (𝕜 := ℂ))
@@ -58,9 +64,10 @@ theorem diracFundamentalMatrix_const_of_sq_eq (c z : ℂ) (hz : z ^ 2 = (‖c‖
       (by rw [← map_mul, diracCoeff_mul_self, hz, sub_self, zero_smul, map_zero]), sub_zero]
   simp only [map_add, map_smul, map_one, RCLike.ofReal_eq_complex_ofReal]
 
-/-- **A constant potential at `z = 0`.** For a constant `c`,
-`M_c(t, 0) = cosh(t|c|) + (sinh(t|c|)/|c|) Ω Q_c`, with
-`Ω Q_c = [[Re c, -Im c], [-Im c, -Re c]]`; for `c = 0` both sides are `1`. -/
+/-- *A constant potential at $`z = 0`.* For a constant {lean}`c`,
+$`M_c(t, 0) = \cosh(t|c|) + (\sinh(t|c|)/|c|) \Omega Q_c`, with
+$`\Omega Q_c = [[\operatorname{Re} c, -\operatorname{Im} c], [-\operatorname{Im} c, -\operatorname{Re} c]]`;
+for $`c = 0` both sides are $`1`. -/
 theorem diracFundamentalMatrix_const_zero (c : ℂ) (t : ℝ) :
     diracFundamentalMatrix (fun _ ↦ c) t 0 =
       (Real.cosh (t * ‖c‖) : ℂ) • 1 + ((Real.sinh (t * ‖c‖) / ‖c‖ : ℝ) : ℂ) •

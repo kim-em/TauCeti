@@ -8,26 +8,29 @@ module
 public import TauCeti.Analysis.ODE.DiracSystem.Basic
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Dirac fundamental matrix of a real potential at `z = 0`
+# The Dirac fundamental matrix of a real potential at $`z = 0`
 
-For a potential `q = f` that is integrable and real between `0` and `t`, the Dirac coefficient
-at the spectral parameter `0` is the diagonal matrix `diag(f, -f)` there, and the fundamental
-matrix is `M(t, 0) = diag(e^{F(t)}, e^{-F(t)})` with `F(t) = ∫₀ᵗ f`
-(`TauCeti.diracFundamentalMatrix_spectralParam_zero_of_im_eq_zero`). For a real constant
-`q = c` this is `M_c(t, 0) = diag(e^{ct}, e^{-ct})`
-(`TauCeti.diracFundamentalMatrix_ofReal_const_spectralParam_zero`), which fixes the sign
+For a potential $`q = f` that is integrable and real between $`0` and $`t`, the Dirac coefficient at
+the spectral parameter $`0` is the diagonal matrix $`\operatorname{diag}(f, -f)` there, and the
+fundamental matrix is $`M(t, 0) = \operatorname{diag}(e^{F(t)}, e^{-F(t)})` with
+$`F(t) = \int_0^t f` ({forward}`TauCeti.diracFundamentalMatrix_spectralParam_zero_of_im_eq_zero`).
+For a real constant $`q = c` this is $`M_c(t, 0) = \operatorname{diag}(e^{ct}, e^{-ct})`
+({forward}`TauCeti.diracFundamentalMatrix_ofReal_const_spectralParam_zero`), which fixes the sign
 convention of the system.
 
-The scalar equation `y' = h y`, `y(0) = 1`, with `h` integrable, is solved by `y = exp(∫₀ᵗ h)`
-(`TauCeti.propagator_smul_one_apply_one`, a consequence of Liouville's formula). The columns of
-the fundamental matrix are then the solutions `e^{F} e₀` and `e^{-F} e₁` of the Dirac integral
-equation between `0` and `t`, by uniqueness for the propagator.
+The scalar equation $`y' = h y`, $`y(0) = 1`, with $`h` integrable, is solved by
+$`y = \exp(\int_0^t h)` ({name}`TauCeti.propagator_smul_one_apply_one`, a consequence of Liouville's
+formula). The columns of the fundamental matrix are then the solutions $`e^F e_0` and $`e^{-F} e_1`
+of the Dirac integral equation between $`0` and $`t`, by uniqueness for the propagator.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
 -/
 
@@ -39,9 +42,10 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {t : ℝ}
 
-/-- If `e_i` is an eigenvector of the Dirac coefficient at `z = 0` with eigenvalue `c f(s)` for
-every `s` between `0` and `t`, then the column `M_q(t, 0) e_i` is `exp(∫₀ᵗ c f) e_i`: the
-curve `r ↦ exp(∫₀ʳ c f) e_i` solves the Dirac integral equation between `0` and `t`. -/
+/-- If $`e_i` is an eigenvector of the Dirac coefficient at $`z = 0` with eigenvalue $`c f(s)` for
+every $`s` between $`0` and {lean}`t`, then the column $`M_q(t, 0) e_i` is
+$`\exp(\int_0^t c f) e_i`: the curve $`r \mapsto \exp(\int_0^r c f) e_i` solves the Dirac integral
+equation between $`0` and {lean}`t`. -/
 private theorem diracFundamentalMatrix_spectralParam_zero_mulVec_single
     (hq : IntegrableOn q (uIcc 0 t)) (i : Fin 2) (c : ℝ)
     (hc : ∀ s ∈ uIcc 0 t,
@@ -82,8 +86,9 @@ private theorem diracFundamentalMatrix_spectralParam_zero_mulVec_single
     simp [add_smul]
   simpa [X] using (eq_diracFundamentalMatrix_mulVec_of_eq_add_integral hq hcont hX).symm
 
-/-- **A real potential at `z = 0`.** For a potential `q`, integrable and real between `0` and
-`t` (in either order), `M_q(t, 0) = diag(e^{F(t)}, e^{-F(t)})` with `F(t) = ∫₀ᵗ Re q`. -/
+/-- *A real potential at $`z = 0`.* For a potential {lean}`q`, integrable and real between $`0` and
+{lean}`t` (in either order), $`M_q(t, 0) = \operatorname{diag}(e^{F(t)}, e^{-F(t)})` with
+$`F(t) = \int_0^t \operatorname{Re} q`. -/
 theorem diracFundamentalMatrix_spectralParam_zero_of_im_eq_zero (hq : IntegrableOn q (uIcc 0 t))
     (hre : ∀ s ∈ uIcc 0 t, (q s).im = 0) :
     diracFundamentalMatrix q t 0 =
@@ -101,9 +106,9 @@ theorem diracFundamentalMatrix_spectralParam_zero_of_im_eq_zero (hq : Integrable
   · simpa using congrFun h0 1
   · simpa using congrFun h1 1
 
-/-- **A real constant potential at `z = 0`.** For `q = c` real, the fundamental matrix at the
-spectral parameter `0` is `M_c(t, 0) = diag(e^{ct}, e^{-ct})`. The opposite sign convention
-`Ω X' = z X + Q_q X` would give `diag(e^{-ct}, e^{ct})`. -/
+/-- *A real constant potential at $`z = 0`.* For $`q = c` real, the fundamental matrix at the
+spectral parameter $`0` is $`M_c(t, 0) = \operatorname{diag}(e^{ct}, e^{-ct})`. The opposite sign
+convention $`\Omega X' = z X + Q_q X` would give $`\operatorname{diag}(e^{-ct}, e^{ct})`. -/
 theorem diracFundamentalMatrix_ofReal_const_spectralParam_zero (c t : ℝ) :
     diracFundamentalMatrix (fun _ ↦ (c : ℂ)) t 0 =
       !![(Real.exp (c * t) : ℂ), 0; 0, (Real.exp (-(c * t)) : ℂ)] := by

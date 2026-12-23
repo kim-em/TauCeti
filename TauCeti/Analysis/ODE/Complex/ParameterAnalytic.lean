@@ -14,26 +14,30 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.RealDeriv
 import TauCeti.Analysis.ODE.Propagator.Holomorphic.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic dependence on parameters for second-order linear equations
 
-Let `V` be a finite-dimensional complex normed space and `f g : ℂ × V → ℂ` holomorphic. For each
-parameter `p ∈ V` let `W p` be an entire solution of `w'' + f(z, p) w' + g(z, p) w = 0` whose
-Cauchy data `(W p z₀, (W p)' z₀)` at a fixed point `z₀` do not depend on `p`. Then
-`(z, p) ↦ (W p z, (W p)' z)` is analytic on `ℂ × V`
-(`TauCeti.analyticOnNhd_prodMk_deriv_of_deriv_deriv_add_mul_deriv_add_mul_eq_zero`).
+Let $`V` be a finite-dimensional complex normed space and
+$`f g : \mathbb{C} \times V \to \mathbb{C}` holomorphic. For each parameter $`p \in V` let $`W(p)`
+be an entire solution of $`w'' + f(z, p) w' + g(z, p) w = 0` whose Cauchy data
+$`(W p z_0, (W p)' z_0)` at a fixed point $`z_0` do not depend on $`p`. Then
+$`(z, p) \mapsto (W p z, (W p)' z)` is analytic on $`\mathbb{C} \times V`
+({forward}`TauCeti.analyticOnNhd_prodMk_deriv_of_deriv_deriv_add_mul_deriv_add_mul_eq_zero`).
 
-For instance, the basic solutions of Mathieu's equation `w'' + (a - 2q cos 2z) w = 0` are entire
-functions of `(z, a, q)`.
+For instance, the basic solutions of Mathieu's equation $`w'' + (a - 2q \cos 2z) w = 0` are entire
+functions of $`(z, a, q)`.
 
 ## Implementation notes
 
-For `x = (z, p)`, the path `r ↦ (w(ζ), w'(ζ))` with `ζ = z₀ + r (z - z₀)` solves on `r ∈ [0, 1]`
-the first-order linear system `v' = (z - z₀) (v₂, -(f(ζ, p) v₂ + g(ζ, p) v₁))`, whose coefficient
-is holomorphic in `x`. So `(w(z), w'(z))` is the image of the fixed Cauchy data under the
-propagator of that system from `0` to `1`, which is analytic in `x` by
-`TauCeti.analyticOnNhd_propagator`.
+For $`x = (z, p)`, the path $`r \mapsto (w(\zeta), w'(\zeta))` with $`\zeta = z_0 + r (z - z_0)`
+solves on $`r \in [0, 1]` the first-order linear system
+$`v' = (z - z_0) (v_2, -(f(\zeta, p) v_2 + g(\zeta, p) v_1))`, whose coefficient is holomorphic in
+$`x`. So $`(w(z), w'(z))` is the image of the fixed Cauchy data under the propagator of that system
+from $`0` to $`1`, which is analytic in $`x` by {name}`TauCeti.analyticOnNhd_propagator`.
 -/
 
 public section
@@ -44,8 +48,9 @@ namespace TauCeti
 
 variable {V : Type*} {f g : ℂ × V → ℂ} {z₀ : ℂ}
 
-/-- The coefficient of the first-order system satisfied by `r ↦ (w(ζ), w'(ζ))`,
-`ζ = z₀ + r (x.1 - z₀)`, for a solution `w` of `w'' + f(·, x.2) w' + g(·, x.2) w = 0`. -/
+/-- The coefficient of the first-order system satisfied by $`r \mapsto (w(\zeta), w'(\zeta))`,
+$`\zeta = z_0 + r (x_1 - z_0)` with $`x = (x_1, x_2)`, for a solution $`w` of
+$`w'' + f(\cdot, x_2) w' + g(\cdot, x_2) w = 0`. -/
 private noncomputable def segmentCoeff (f g : ℂ × V → ℂ) (z₀ : ℂ) (x : ℂ × V) (r : ℝ) :
     (ℂ × ℂ) →L[ℂ] (ℂ × ℂ) :=
   (x.1 - z₀) • ((ContinuousLinearMap.snd ℂ ℂ ℂ).prod 0 -
@@ -63,8 +68,8 @@ private lemma continuous_segmentCoeff [TopologicalSpace V] (hf : Continuous f) (
   unfold segmentCoeff
   fun_prop
 
-/-- `(w(z), w'(z))` is the propagator of `segmentCoeff f g z₀ (z, p)` from `0` to `1` applied to
-`(w(z₀), w'(z₀))`. -/
+/-- $`(w(z), w'(z))` is the propagator of {lean}`segmentCoeff f g z₀ (z, p)` from $`0` to $`1`
+applied to $`(w(z_0), w'(z_0))`. -/
 private lemma eq_propagator_segmentCoeff [TopologicalSpace V] (hf : Continuous f)
     (hg : Continuous g) {p : V} {w : ℂ → ℂ} (hw : Differentiable ℂ w)
     (hode : ∀ z, deriv (deriv w) z + f (z, p) * deriv w z + g (z, p) * w z = 0) (z : ℂ) :
@@ -86,10 +91,11 @@ private lemma eq_propagator_segmentCoeff [TopologicalSpace V] (hf : Continuous f
   simpa [x] using eq_propagator_apply_of_hasDerivAt (a := 0) (b := 1) (s := 0) (t := 1)
     hPc.continuousOn.integrableOn_Icc (by simp) (by simp) fun r _ ↦ hx r
 
-/-- **Analytic dependence on parameters.** Let `V` be a finite-dimensional complex normed space,
-`f g : ℂ × V → ℂ` holomorphic, and for each `p ∈ V` let `W p` be an entire solution of
-`w'' + f(z, p) w' + g(z, p) w = 0` with Cauchy data `W p z₀ = w₀`, `(W p)' z₀ = w₁` independent
-of `p`. Then `(z, p) ↦ (W p z, (W p)' z)` is analytic on `ℂ × V`. -/
+/-- *Analytic dependence on parameters.* Let {lean}`V` be a finite-dimensional complex normed space,
+$`f g : \mathbb{C} \times V \to \mathbb{C}` holomorphic, and for each $`p \in V` let $`W(p)` be an
+entire solution of $`w'' + f(z, p) w' + g(z, p) w = 0` with Cauchy data $`W p z_0 = w_0`,
+$`(W p)' z_0 = w_1` independent of $`p`. Then $`(z, p) \mapsto (W p z, (W p)' z)` is analytic on
+$`\mathbb{C} \times V`. -/
 theorem analyticOnNhd_prodMk_deriv_of_deriv_deriv_add_mul_deriv_add_mul_eq_zero
     [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V] (hf : Differentiable ℂ f)
     (hg : Differentiable ℂ g) {W : V → ℂ → ℂ} (hW : ∀ p, Differentiable ℂ (W p))

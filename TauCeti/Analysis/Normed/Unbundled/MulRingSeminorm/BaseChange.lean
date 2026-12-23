@@ -12,58 +12,71 @@ public import TauCeti.Analysis.Normed.Unbundled.MulRingSeminorm.ResidueField
 import Mathlib.RingTheory.TensorProduct.Maps
 import Mathlib.Topology.UniformSpace.UniformApproximation
 import TauCeti.Topology.Algebra.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative seminorms over a point of the base and base change to its residue field
 
-Let `k` be a commutative ring, `A` a commutative `k`-algebra and `K` a complete normed field
-which is a `k`-algebra in which the quotients `algebraMap k K a / algebraMap k K b` are dense.
-Then `K` is the completed residue field of the multiplicative seminorm `c ↦ ‖algebraMap k K c‖`
-on `k` (`MulRingSeminorm.residueFieldEquivOfDenseRange`); the main example is `K = ℋ(v)` for a
-point `v` of the Berkovich spectrum of `k`, where the density is
-`MulRingSeminorm.denseRange_residueMap_div`, but `ℝ` or `ℚ_[p]` over `ℤ`, or the prime field
-`𝔽_p` with the trivial norm over `ℤ`, are also allowed.
+Let $`k` be a commutative ring, $`A` a commutative $`k`-algebra and $`K` a complete normed field
+which is a $`k`-algebra in which the quotients
+$`\operatorname{algebraMap}_{k,K}(a) / \operatorname{algebraMap}_{k,K}(b)` are dense. Then $`K` is
+the completed residue field of the multiplicative seminorm
+$`c \mapsto \|\operatorname{algebraMap}_{k,K}(c)\|` on $`k`
+({name}`MulRingSeminorm.residueFieldEquivOfDenseRange`); the main example is $`K = \mathcal{H}(v)`
+for a point $`v` of the Berkovich spectrum of $`k`, where the density is
+{name}`MulRingSeminorm.denseRange_residueMap_div`, but $`\mathbb{R}` or $`\mathbb{Q}_p` over
+$`\mathbb{Z}`, or the prime field $`\mathbb{F}_p` with the trivial norm over $`\mathbb{Z}`, are also
+allowed.
 
-This file shows that the multiplicative seminorms `y` on `A` lying over this seminorm,
-`y (algebraMap k A c) = ‖algebraMap k K c‖`, are the same as the multiplicative seminorms `z` on
-the base change `K ⊗[k] A` that restrict to the norm of `K`:
+This file shows that the multiplicative seminorms $`y` on $`A` lying over this seminorm,
+$`y(\operatorname{algebraMap}_{k,A}(c)) = \|\operatorname{algebraMap}_{k,K}(c)\|`, are the same as
+the multiplicative seminorms $`z` on the base change $`K \otimes_{k} A` that restrict to the norm of
+$`K`:
 
-* `MulRingSeminorm.baseChangeEquiv`: the bijection. A seminorm `z` on `K ⊗[k] A` goes to its
-  restriction `a ↦ z (1 ⊗ₜ a)` (`MulRingSeminorm.baseChangeEquiv_symm_apply`), and a seminorm
-  `y` on `A` extends to `K ⊗[k] A` with `h ⊗ₜ a ↦ ‖h‖ * y a`
-  (`MulRingSeminorm.baseChangeEquiv_apply_tmul`).
-* `MulRingSeminorm.continuous_baseChangeEquiv_apply`,
-  `MulRingSeminorm.continuous_baseChangeEquiv_symm_apply`: both directions are continuous for
-  pointwise convergence. If the values of a family of seminorms `y` at each `a : A` vary
-  continuously, so do the values of their extensions at each `t : K ⊗[k] A`, and conversely for
-  restrictions.
-* `MulRingSeminorm.includeRightResidueFieldEquiv`: the completed residue fields agree. For a
-  seminorm `z` on `K ⊗[k] A` restricting to the norm of `K` and to `y` on `A`, the map
-  `a ↦ 1 ⊗ₜ a` induces an isometric isomorphism `ℋ(y) ≃+* ℋ(z)`.
-* `MulRingSeminorm.residueFieldBaseChangeEquiv`: the case `K = ℋ(p)` of a multiplicative seminorm
-  `p` on `k`, for the seminorms `y` on `A` with `y (algebraMap k A c) = p c`. Its statement uses the
-  `k`-algebra structure on `ℋ(p)` scoped to `MulRingSeminorm` (`open scoped MulRingSeminorm`).
+* {forward}`MulRingSeminorm.baseChangeEquiv`: the bijection. A seminorm $`z` on $`K \otimes_{k} A`
+  goes to its restriction $`a \mapsto z(1 \otimes a)`
+  ({forward}`MulRingSeminorm.baseChangeEquiv_symm_apply`), and a seminorm $`y` on $`A` extends to
+  $`K \otimes_{k} A` with $`h \otimes a \mapsto \|h\| \cdot y(a)`
+  ({forward}`MulRingSeminorm.baseChangeEquiv_apply_tmul`).
+* {forward}`MulRingSeminorm.continuous_baseChangeEquiv_apply`,
+  {forward}`MulRingSeminorm.continuous_baseChangeEquiv_symm_apply`: both directions are continuous
+  for pointwise convergence. If the values of a family of seminorms $`y` at each $`a : A` vary
+  continuously, so do the values of their extensions at each $`t : K \otimes_{k} A`, and conversely
+  for restrictions.
+* {forward}`MulRingSeminorm.includeRightResidueFieldEquiv`: the completed residue fields agree. For
+  a seminorm $`z` on $`K \otimes_{k} A` restricting to the norm of $`K` and to $`y` on $`A`, the map
+  $`a \mapsto 1 \otimes a` induces an isometric isomorphism
+  $`\mathcal{H}(y) \simeq_{+*} \mathcal{H}(z)`.
+* {forward}`MulRingSeminorm.residueFieldBaseChangeEquiv`: the case $`K = \mathcal{H}(p)` of a
+  multiplicative seminorm $`p` on $`k`, for the seminorms $`y` on $`A` with
+  $`y(\operatorname{algebraMap}_{k,A}(c)) = p(c)`. Its statement uses the $`k`-algebra structure on
+  $`\mathcal{H}(p)` scoped to {name}`MulRingSeminorm` ({lit}`open scoped MulRingSeminorm`).
 
-For an affine chart `U = Spec A` over `k`, whose analytification has the multiplicative seminorms
-on `A` as points, this says that the points lying over a point `v` of `M(k)` are the points of
-the analytification of `Spec (ℋ(v) ⊗[k] A)` over the complete field `ℋ(v)`, that is the
-seminorms on `ℋ(v) ⊗[k] A` restricting to the norm of `ℋ(v)`. In particular, over `ℤ`, the
-seminorms on `A` lying over the usual absolute value are those of `ℝ ⊗[ℤ] A` restricting to the
-absolute value of `ℝ`, and those lying over the trivial absolute value of `𝔽_p` are those of
-`𝔽_p ⊗[ℤ] A` restricting to the trivial absolute value of `𝔽_p`.
+For an affine chart $`U = \operatorname{Spec} A` over $`k`, whose analytification has the
+multiplicative seminorms on $`A` as points, this says that the points lying over a point $`v` of
+$`M(k)` are the points of the analytification of
+$`\operatorname{Spec} (\mathcal{H}(v) \otimes_{k} A)` over the complete field $`\mathcal{H}(v)`,
+that is the seminorms on $`\mathcal{H}(v) \otimes_{k} A` restricting to the norm of
+$`\mathcal{H}(v)`. In particular, over $`\mathbb{Z}`, the seminorms on $`A` lying over the usual
+absolute value are those of $`\mathbb{R} \otimes_{\mathbb{Z}} A` restricting to the absolute value
+of $`\mathbb{R}`, and those lying over the trivial absolute value of $`\mathbb{F}_p` are those of
+$`\mathbb{F}_p \otimes_{\mathbb{Z}} A` restricting to the trivial absolute value of $`\mathbb{F}_p`.
 
 ## Implementation notes
 
-The extension of `y` is the norm of the evaluation `K ⊗[k] A → ℋ(y)`, `h ⊗ₜ a ↦ h * a(y)`,
-where `K` embeds in `ℋ(y)` as the closure of the image of `k`. It is the only extension: for any
-`z`, the completed residue field `ℋ(z)` contains `ℋ(y)` for the restriction `y` of `z`, and the
-image of `K` in `ℋ(z)` lies in `ℋ(y)` because it is the closure of the image of `k`.
+The extension of $`y` is the norm of the evaluation $`K \otimes_{k} A \to \mathcal{H}(y)`,
+$`h \otimes a \mapsto h \cdot a(y)`, where $`K` embeds in $`\mathcal{H}(y)` as the closure of the
+image of $`k`. It is the only extension: for any $`z`, the completed residue field $`\mathcal{H}(z)`
+contains $`\mathcal{H}(y)` for the restriction $`y` of $`z`, and the image of $`K` in
+$`\mathcal{H}(z)` lies in $`\mathcal{H}(y)` because it is the closure of the image of $`k`.
 
 ## References
 
-* X. Yuan and S.-W. Zhang, *Adelic line bundles on quasi-projective varieties*, §3.1, where the
-  fibres of the analytification over the points of `M(k)` are described.
-* V. G. Berkovich, *Spectral theory and analytic geometry over non-Archimedean fields*,
+* X. Yuan and S.-W. Zhang, _Adelic line bundles on quasi-projective varieties_, §3.1, where the
+  fibres of the analytification over the points of $`M(k)` are described.
+* V. G. Berkovich, _Spectral theory and analytic geometry over non-Archimedean fields_,
   Mathematical Surveys and Monographs 33, AMS, 1990, §1.5, for analytic spaces over a Banach
   ring.
 -/
@@ -79,7 +92,7 @@ variable {k K A : Type*} [CommRing k] [NormedField K] [Algebra k K] [CommRing A]
 /-! ### The base field as a completed residue field -/
 
 variable (K) in
-/-- The multiplicative seminorm `c ↦ ‖algebraMap k K c‖` on `k`. -/
+/-- The multiplicative seminorm $`c \mapsto \|\operatorname{algebraMap}_{k,K}(c)\|` on {lean}`k`. -/
 private noncomputable abbrev baseSeminorm : MulRingSeminorm k :=
   comp (NormedField.toMulRingNorm K).toMulRingSeminorm (algebraMap k K)
 
@@ -89,19 +102,20 @@ private theorem baseSeminorm_apply (c : k) : baseSeminorm K c = ‖algebraMap k 
 variable [CompleteSpace K]
   (hK : DenseRange fun c : k × k ↦ algebraMap k K c.1 / algebraMap k K c.2)
 
-/-- If the quotients of the image of `k` are dense in `K`, then `K` is the completed residue
-field of `baseSeminorm K`. -/
+/-- If the quotients of the image of {lean}`k` are dense in {lean}`K`, then {lean}`K` is the
+completed residue field of {lean}`baseSeminorm (k := k) K`. -/
 private noncomputable abbrev residueFieldEquiv : (baseSeminorm (k := k) K).ResidueField ≃+* K :=
   (baseSeminorm K).residueFieldEquivOfDenseRange (φ := algebraMap k K)
     (fun c ↦ (baseSeminorm_apply c).symm) hK
 
-/-! ### Extending a seminorm on `A` to `K ⊗[k] A` -/
+/-! ### Extending a seminorm on $`A` to $`K \otimes_{k} A` -/
 
 section Extend
 
 variable (y : MulRingSeminorm A) (hy : ∀ c, y (algebraMap k A c) = ‖algebraMap k K c‖)
 
-/-- The isometric embedding of `K` in the completed residue field `ℋ(y)`, extending `k → A`. -/
+/-- The isometric embedding of {lean}`K` in the completed residue field $`\mathcal{H}(y)`, extending
+$`k \to A`. -/
 private noncomputable def baseToResidueField : K →+* y.ResidueField :=
   (residueFieldMap (algebraMap k A) (q := y) (p := baseSeminorm K)
     fun c ↦ (hy c).trans (baseSeminorm_apply c).symm).comp
@@ -114,7 +128,7 @@ private theorem baseToResidueField_algebraMap (c : k) :
 private theorem norm_baseToResidueField (h : K) : ‖baseToResidueField hK y hy h‖ = ‖h‖ := by
   simp [baseToResidueField]
 
-/-- The evaluation `K ⊗[k] A → ℋ(y)`, `h ⊗ₜ a ↦ h * a(y)`. -/
+/-- The evaluation $`K \otimes_{k} A \to \mathcal{H}(y)`, $`h \otimes a \mapsto h \cdot a(y)`. -/
 private noncomputable def tensorToResidueField : K ⊗[k] A →+* y.ResidueField :=
   letI : Algebra k y.ResidueField := (y.residueMap.comp (algebraMap k A)).toAlgebra
   (Algebra.TensorProduct.lift (R := k) (S := k)
@@ -127,7 +141,8 @@ private theorem tensorToResidueField_tmul (h : K) (a : A) :
     tensorToResidueField hK y hy (h ⊗ₜ a) = baseToResidueField hK y hy h * y.residueMap a := by
   simp [tensorToResidueField, Algebra.TensorProduct.lift_tmul]
 
-/-- The extension of `y` to `K ⊗[k] A`: the norm of the evaluation in `ℋ(y)`. -/
+/-- The extension of {lean}`y` to $`K \otimes_{k} A`: the norm of the evaluation in
+$`\mathcal{H}(y)`. -/
 private noncomputable def extend : MulRingSeminorm (K ⊗[k] A) :=
   comp (NormedField.toMulRingNorm y.ResidueField).toMulRingSeminorm
     (tensorToResidueField hK y hy)
@@ -147,16 +162,16 @@ private theorem extend_smul (c : k) (t : K ⊗[k] A) :
 end Extend
 
 omit [CompleteSpace K] in
-/-- Restricting a seminorm on `K ⊗[k] A` that restricts to the norm on `K` to `A` gives a seminorm
-over `c ↦ ‖algebraMap k K c‖`. -/
+/-- Restricting a seminorm on $`K \otimes_{k} A` that restricts to the norm on {lean}`K` to
+{lean}`A` gives a seminorm over $`c \mapsto \|\operatorname{algebraMap}_{k,K}(c)\|`. -/
 private theorem comp_includeRight_algebraMap (z : MulRingSeminorm (K ⊗[k] A))
     (hz : ∀ h, z (h ⊗ₜ 1) = ‖h‖) (c : k) :
     z.comp (Algebra.TensorProduct.includeRight (R := k) (A := K)).toRingHom (algebraMap k A c) =
       ‖algebraMap k K c‖ := by
   simp [hz]
 
-/-- A seminorm on `K ⊗[k] A` restricting to the norm on `K` is the extension of its restriction
-to `A`. -/
+/-- A seminorm on $`K \otimes_{k} A` restricting to the norm on {lean}`K` is the extension of its
+restriction to {lean}`A`. -/
 private theorem extend_comp_includeRight (z : MulRingSeminorm (K ⊗[k] A))
     (hz : ∀ h, z (h ⊗ₜ 1) = ‖h‖) :
     extend hK (z.comp Algebra.TensorProduct.includeRight.toRingHom)
@@ -193,13 +208,15 @@ private theorem extend_comp_includeRight (z : MulRingSeminorm (K ⊗[k] A))
 
 /-! ### The bijection and its continuity -/
 
-/-- **Seminorms over a point of the base and base change to its residue field.** If `K` is a
-complete normed `k`-algebra in which the quotients of the image of `k` are dense, then the
-multiplicative seminorms `y` on `A` with `y (algebraMap k A c) = ‖algebraMap k K c‖` correspond
-bijectively to the multiplicative seminorms on `K ⊗[k] A` restricting to the norm of `K`. The
-seminorm `y` goes to its unique extension, with `h ⊗ₜ a ↦ ‖h‖ * y a`
-(`MulRingSeminorm.baseChangeEquiv_apply_tmul`), and the inverse restricts along
-`a ↦ 1 ⊗ₜ a` (`MulRingSeminorm.baseChangeEquiv_symm_apply`). -/
+/-- *Seminorms over a point of the base and base change to its residue field.* If {lean}`K` is a
+complete normed {lean}`k`-algebra in which the quotients of the image of {lean}`k` are dense, then
+the multiplicative seminorms $`y` on {lean}`A` with
+$`y(\operatorname{algebraMap}_{k,A}(c)) = \|\operatorname{algebraMap}_{k,K}(c)\|` correspond
+bijectively to the multiplicative seminorms on $`K \otimes_{k} A` restricting to the norm of
+{lean}`K`. The seminorm $`y` goes to its unique extension, with
+$`h \otimes a \mapsto \|h\| \cdot y(a)` ({forward}`MulRingSeminorm.baseChangeEquiv_apply_tmul`), and
+the inverse restricts along $`a \mapsto 1 \otimes a`
+({forward}`MulRingSeminorm.baseChangeEquiv_symm_apply`). -/
 noncomputable def baseChangeEquiv :
     {y : MulRingSeminorm A // ∀ c, y (algebraMap k A c) = ‖algebraMap k K c‖} ≃
       {z : MulRingSeminorm (K ⊗[k] A) // ∀ h, z (h ⊗ₜ 1) = ‖h‖} where
@@ -210,7 +227,8 @@ noncomputable def baseChangeEquiv :
     simp [extend_tmul]
   right_inv z := Subtype.ext <| extend_comp_includeRight hK z.val z.property
 
-/-- The extension of `y` to `K ⊗[k] A` takes the value `‖h‖ * y a` at `h ⊗ₜ a`. -/
+/-- The extension of {lean}`y` to $`K \otimes_{k} A` takes the value
+{lean}`‖h‖ * (y : MulRingSeminorm A) a` at $`h \otimes a`. -/
 @[simp]
 theorem baseChangeEquiv_apply_tmul
     (y : {y : MulRingSeminorm A // ∀ c, y (algebraMap k A c) = ‖algebraMap k K c‖})
@@ -219,7 +237,9 @@ theorem baseChangeEquiv_apply_tmul
       ‖h‖ * (y : MulRingSeminorm A) a :=
   extend_tmul hK y.val y.property h a
 
-/-- The inverse of `MulRingSeminorm.baseChangeEquiv` restricts a seminorm along `a ↦ 1 ⊗ₜ a`. -/
+/-- The inverse of {name}`MulRingSeminorm.baseChangeEquiv` restricts a seminorm along
+$`a \mapsto 1 \otimes a`.
+-/
 @[simp]
 theorem baseChangeEquiv_symm_apply
     (z : {z : MulRingSeminorm (K ⊗[k] A) // ∀ h, z (h ⊗ₜ 1) = ‖h‖})
@@ -229,8 +249,9 @@ theorem baseChangeEquiv_symm_apply
   simp [baseChangeEquiv]
 
 omit [CompleteSpace K] in
-/-- The elements of `K ⊗[k] A` that become elements of `A` after multiplication by an element of
-`k` that does not vanish in `K`. The extension of a seminorm `y` is a multiple of `y` on them. -/
+/-- The elements of $`K \otimes_{k} A` that become elements of {lean}`A` after multiplication by an
+element of {lean}`k` that does not vanish in {lean}`K`. The extension of a seminorm $`y` is a
+multiple of $`y` on them. -/
 private def IsFraction (t : K ⊗[k] A) : Prop :=
   ∃ c : k, algebraMap k K c ≠ 0 ∧ ∃ s : A, c • t = 1 ⊗ₜ s
 
@@ -256,8 +277,8 @@ private theorem isFraction_div_tmul (b c : k) (a : A) :
   rw [smul_tmul', Algebra.smul_def, mul_div_cancel₀ _ hc]
   simp [Algebra.algebraMap_eq_smul_one, smul_tmul]
 
-/-- On an element `t` with `c • t = 1 ⊗ₜ s`, the extension of `y` is `y s / ‖algebraMap k K c‖`;
-in particular it depends continuously on `y`. -/
+/-- On an element {lean}`t` with $`c \cdot t = 1 \otimes s`, the extension of $`y` is
+$`y(s) / \|\operatorname{algebraMap}_{k,K}(c)\|`; in particular it depends continuously on $`y`. -/
 private theorem continuous_extend_of_isFraction {Z : Type*} [TopologicalSpace Z]
     {f : Z → {y : MulRingSeminorm A // ∀ c, y (algebraMap k A c) = ‖algebraMap k K c‖}}
     (hf : ∀ a, Continuous fun z ↦ (f z : MulRingSeminorm A) a) {t : K ⊗[k] A}
@@ -271,8 +292,8 @@ private theorem continuous_extend_of_isFraction {Z : Type*} [TopologicalSpace Z]
   simp_rw [heq]
   exact (hf s).div_const _
 
-/-- Every element of `K ⊗[k] A` is locally uniformly approximated, for the extensions of the
-seminorms `f z`, by elements on which these extensions depend continuously. -/
+/-- Every element of $`K \otimes_{k} A` is locally uniformly approximated, for the extensions of the
+seminorms $`f(z)`, by elements on which these extensions depend continuously. -/
 private theorem exists_isFraction_approx {Z : Type*} [TopologicalSpace Z]
     {f : Z → {y : MulRingSeminorm A // ∀ c, y (algebraMap k A c) = ‖algebraMap k K c‖}}
     (hf : ∀ a, Continuous fun z ↦ (f z : MulRingSeminorm A) a) (t : K ⊗[k] A) (z₀ : Z)
@@ -302,11 +323,12 @@ private theorem exists_isFraction_approx {Z : Type*} [TopologicalSpace Z]
       _ < ε / 2 + ε / 2 := add_lt_add (hU₁t z hz.1) (hU₂t z hz.2)
       _ = ε := add_halves ε
 
-/-- **Continuity of the base change of seminorms.** The extension of `y` to `K ⊗[k] A` depends
-continuously on `y` for the topologies of pointwise convergence: if `z ↦ f z` is a family of
-seminorms over `c ↦ ‖algebraMap k K c‖` whose values at each `a : A` vary continuously, then so
-do the values of their extensions at each `t : K ⊗[k] A`. The inverse direction is
-`MulRingSeminorm.continuous_baseChangeEquiv_symm_apply`. -/
+/-- *Continuity of the base change of seminorms.* The extension of $`y` to $`K \otimes_{k} A`
+depends continuously on $`y` for the topologies of pointwise convergence: if $`z \mapsto f z` is a
+family of seminorms over $`c \mapsto \|\operatorname{algebraMap}_{k,K}(c)\|` whose values at each
+$`a : A` vary continuously, then so do the values of their extensions at each
+$`t : K \otimes_{k} A`. The inverse direction is
+{forward}`MulRingSeminorm.continuous_baseChangeEquiv_symm_apply`. -/
 theorem continuous_baseChangeEquiv_apply {Z : Type*} [TopologicalSpace Z]
     {f : Z → {y : MulRingSeminorm A // ∀ c, y (algebraMap k A c) = ‖algebraMap k K c‖}}
     (hf : ∀ a, Continuous fun z ↦ (f z : MulRingSeminorm A) a) (t : K ⊗[k] A) :
@@ -317,10 +339,11 @@ theorem continuous_baseChangeEquiv_apply {Z : Type*} [TopologicalSpace Z]
   refine ⟨U, hU, _, (continuous_extend_of_isFraction hK hf ht').continuousAt, fun z hz ↦ hεu ?_⟩
   exact (abs_sub_map_le_sub _ t t').trans_lt (hUt z hz)
 
-/-- **Continuity of restriction of seminorms.** The restriction of `z` to `A` depends continuously
-on `z` for the topologies of pointwise convergence: if `w ↦ g w` is a family of seminorms on
-`K ⊗[k] A` restricting to the norm of `K` whose values at each `t : K ⊗[k] A` vary continuously,
-then so do the values of their restrictions at each `a : A`. -/
+/-- *Continuity of restriction of seminorms.* The restriction of $`z` to {lean}`A` depends
+continuously on $`z` for the topologies of pointwise convergence: if $`w \mapsto g w` is a family of
+seminorms on $`K \otimes_{k} A` restricting to the norm of {lean}`K` whose values at each
+$`t : K \otimes_{k} A` vary continuously, then so do the values of their restrictions at each
+$`a : A`. -/
 theorem continuous_baseChangeEquiv_symm_apply {Z : Type*} [TopologicalSpace Z]
     {g : Z → {z : MulRingSeminorm (K ⊗[k] A) // ∀ h, z (h ⊗ₜ 1) = ‖h‖}}
     (hg : ∀ t, Continuous fun w ↦ (g w : MulRingSeminorm (K ⊗[k] A)) t) (a : A) :
@@ -331,10 +354,11 @@ theorem continuous_baseChangeEquiv_symm_apply {Z : Type*} [TopologicalSpace Z]
 
 omit [CompleteSpace K] in
 include hK in
-/-- The isometric embedding `ℋ(y) → ℋ(z)` induced by `a ↦ 1 ⊗ₜ a` is onto. Its range is a closed
-subfield containing the values of `1 ⊗ₜ a` for `a : A`, and those of `h ⊗ₜ 1` for `h : K` because
-the quotients of the image of `k` are dense in `K`. So it contains the values of all elements of
-`K ⊗[k] A` and their quotients, which are dense in `ℋ(z)`. -/
+/-- The isometric embedding $`\mathcal{H}(y) \to \mathcal{H}(z)` induced by $`a \mapsto 1 \otimes a`
+is onto. Its range is a closed subfield containing the values of $`1 \otimes a` for $`a : A`, and
+those of $`h \otimes 1` for $`h : K` because the quotients of the image of {lean}`k` are dense in
+{lean}`K`. So it contains the values of all elements of $`K \otimes_{k} A` and their quotients,
+which are dense in $`\mathcal{H}(z)`. -/
 private theorem surjective_residueFieldMap_includeRight (y : MulRingSeminorm A)
     (z : MulRingSeminorm (K ⊗[k] A)) (hz : ∀ h, z (h ⊗ₜ 1) = ‖h‖)
     (hzy : ∀ a, z (1 ⊗ₜ a) = y a) :
@@ -377,12 +401,13 @@ private theorem surjective_residueFieldMap_includeRight (y : MulRingSeminorm A)
   exact fun w ↦ RingHom.mem_fieldRange.mp (this (Set.mem_univ w))
 
 omit [CompleteSpace K] in
-/-- **Completed residue fields along base change.** Let `K` be a normed `k`-algebra in which the
-quotients of the image of `k` are dense, and `z` a multiplicative seminorm on `K ⊗[k] A`
-restricting to the norm of `K` and to `y` along `a ↦ 1 ⊗ₜ a`. Then `a ↦ 1 ⊗ₜ a` induces an
-isometric (`MulRingSeminorm.norm_includeRightResidueFieldEquiv`) isomorphism `ℋ(y) ≃+* ℋ(z)` of
-completed residue fields. For instance `z` is the extension `MulRingSeminorm.baseChangeEquiv` of
-`y`. -/
+/-- *Completed residue fields along base change.* Let {lean}`K` be a normed {lean}`k`-algebra in
+which the quotients of the image of {lean}`k` are dense, and {lean}`z` a multiplicative seminorm on
+$`K \otimes_{k} A` restricting to the norm of {lean}`K` and to {lean}`y` along
+$`a \mapsto 1 \otimes a`. Then $`a \mapsto 1 \otimes a` induces an isometric
+({forward}`MulRingSeminorm.norm_includeRightResidueFieldEquiv`) isomorphism
+$`\mathcal{H}(y) \simeq_{+*} \mathcal{H}(z)` of completed residue fields. For instance {lean}`z` is
+the extension {name}`MulRingSeminorm.baseChangeEquiv` of {lean}`y`. -/
 noncomputable def includeRightResidueFieldEquiv (y : MulRingSeminorm A)
     (z : MulRingSeminorm (K ⊗[k] A)) (hz : ∀ h, z (h ⊗ₜ 1) = ‖h‖)
     (hzy : ∀ a, z (1 ⊗ₜ a) = y a) : y.ResidueField ≃+* z.ResidueField :=
@@ -390,8 +415,8 @@ noncomputable def includeRightResidueFieldEquiv (y : MulRingSeminorm A)
     ⟨RingHom.injective _, surjective_residueFieldMap_includeRight hK y z hz hzy⟩
 
 omit [CompleteSpace K] in
-/-- The identification of completed residue fields sends the value of `a` at `y` to the value
-of `1 ⊗ₜ a` at `z`. -/
+/-- The identification of completed residue fields sends the value of {lean}`a` at {lean}`y` to the
+value of $`1 \otimes a` at {lean}`z`. -/
 @[simp]
 theorem includeRightResidueFieldEquiv_residueMap (y : MulRingSeminorm A)
     (z : MulRingSeminorm (K ⊗[k] A)) (hz : ∀ h, z (h ⊗ₜ 1) = ‖h‖)
@@ -414,19 +439,20 @@ section ResidueField
 
 variable (p : MulRingSeminorm k)
 
-/-- **The fibre over a point of the base.** For a multiplicative seminorm `p` on `k`, the
-multiplicative seminorms on `A` lying over `p` correspond bijectively to the multiplicative
-seminorms on `p.ResidueField ⊗[k] A` restricting to the norm of the completed residue field
-`ℋ(p)`, a `k`-algebra through the scoped instance of `MulRingSeminorm`. This is
-`MulRingSeminorm.baseChangeEquiv` for `K = ℋ(p)`, whose density hypothesis is
-`MulRingSeminorm.denseRange_algebraMap_residueField_div`. -/
+/-- *The fibre over a point of the base.* For a multiplicative seminorm {lean}`p` on {lean}`k`, the
+multiplicative seminorms on {lean}`A` lying over {lean}`p` correspond bijectively to the
+multiplicative seminorms on {lean}`p.ResidueField ⊗[k] A` restricting to the norm of the completed
+residue field $`\mathcal{H}(p)`, a {lean}`k`-algebra through the scoped instance of
+{name}`MulRingSeminorm`. This is {name}`MulRingSeminorm.baseChangeEquiv` for $`K = \mathcal{H}(p)`,
+whose density hypothesis is {name}`MulRingSeminorm.denseRange_algebraMap_residueField_div`. -/
 noncomputable def residueFieldBaseChangeEquiv :
     {y : MulRingSeminorm A // ∀ c, y (algebraMap k A c) = p c} ≃
       {z : MulRingSeminorm (p.ResidueField ⊗[k] A) // ∀ h, z (h ⊗ₜ 1) = ‖h‖} :=
   (Equiv.subtypeEquivRight fun _ ↦ by simp).trans
     (baseChangeEquiv p.denseRange_algebraMap_residueField_div)
 
-/-- The extension of `y` to `p.ResidueField ⊗[k] A` takes the value `‖h‖ * y a` at `h ⊗ₜ a`. -/
+/-- The extension of {lean}`y` to {lean}`p.ResidueField ⊗[k] A` takes the value
+{lean}`‖h‖ * (y : MulRingSeminorm A) a` at $`h \otimes a`. -/
 @[simp]
 theorem residueFieldBaseChangeEquiv_apply_tmul
     (y : {y : MulRingSeminorm A // ∀ c, y (algebraMap k A c) = p c}) (h : p.ResidueField)
@@ -435,8 +461,8 @@ theorem residueFieldBaseChangeEquiv_apply_tmul
       ‖h‖ * (y : MulRingSeminorm A) a :=
   baseChangeEquiv_apply_tmul p.denseRange_algebraMap_residueField_div _ h a
 
-/-- The inverse of `MulRingSeminorm.residueFieldBaseChangeEquiv` restricts a seminorm along
-`a ↦ 1 ⊗ₜ a`. -/
+/-- The inverse of {name}`MulRingSeminorm.residueFieldBaseChangeEquiv` restricts a seminorm along
+$`a \mapsto 1 \otimes a`. -/
 @[simp]
 theorem residueFieldBaseChangeEquiv_symm_apply
     (z : {z : MulRingSeminorm (p.ResidueField ⊗[k] A) // ∀ h, z (h ⊗ₜ 1) = ‖h‖}) (a : A) :
@@ -444,8 +470,9 @@ theorem residueFieldBaseChangeEquiv_symm_apply
       (z : MulRingSeminorm (p.ResidueField ⊗[k] A)) (1 ⊗ₜ a) :=
   baseChangeEquiv_symm_apply p.denseRange_algebraMap_residueField_div z a
 
-/-- The extension of seminorms over `p` to `p.ResidueField ⊗[k] A` is continuous for pointwise
-convergence; this is `MulRingSeminorm.continuous_baseChangeEquiv_apply` for `K = ℋ(p)`. -/
+/-- The extension of seminorms over {lean}`p` to {lean}`p.ResidueField ⊗[k] A` is continuous for
+pointwise convergence; this is {name}`MulRingSeminorm.continuous_baseChangeEquiv_apply` for
+$`K = \mathcal{H}(p)`. -/
 theorem continuous_residueFieldBaseChangeEquiv_apply {Z : Type*} [TopologicalSpace Z]
     {f : Z → {y : MulRingSeminorm A // ∀ c, y (algebraMap k A c) = p c}}
     (hf : ∀ a, Continuous fun w ↦ (f w : MulRingSeminorm A) a) (t : p.ResidueField ⊗[k] A) :
@@ -453,8 +480,9 @@ theorem continuous_residueFieldBaseChangeEquiv_apply {Z : Type*} [TopologicalSpa
       (residueFieldBaseChangeEquiv p (f w) : MulRingSeminorm (p.ResidueField ⊗[k] A)) t :=
   continuous_baseChangeEquiv_apply p.denseRange_algebraMap_residueField_div hf t
 
-/-- The restriction of seminorms on `p.ResidueField ⊗[k] A` to `A` is continuous for pointwise
-convergence; this is `MulRingSeminorm.continuous_baseChangeEquiv_symm_apply` for `K = ℋ(p)`. -/
+/-- The restriction of seminorms on {lean}`p.ResidueField ⊗[k] A` to {lean}`A` is continuous for
+pointwise convergence; this is {name}`MulRingSeminorm.continuous_baseChangeEquiv_symm_apply` for
+$`K = \mathcal{H}(p)`. -/
 theorem continuous_residueFieldBaseChangeEquiv_symm_apply {Z : Type*} [TopologicalSpace Z]
     {g : Z → {z : MulRingSeminorm (p.ResidueField ⊗[k] A) // ∀ h, z (h ⊗ₜ 1) = ‖h‖}}
     (hg : ∀ t, Continuous fun w ↦ (g w : MulRingSeminorm (p.ResidueField ⊗[k] A)) t) (a : A) :

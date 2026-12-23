@@ -10,22 +10,26 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Topology.Connected.Clopen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functions whose logarithm has constant second derivative
 
-Let `f : ℝ → ℂ` be twice differentiable with `f 0 = 1` and `f' 0 = b`. If
-`f'' * f - f' ^ 2 = c * f ^ 2` at every point where `f` does not vanish, then
-`f t = exp (b t + c t ^ 2 / 2)` for every real `t`; in particular `f` has no zeros. Where `f` does
-not vanish the hypothesis says that `(f' / f)' = c`, so `f'/f` is affine there and `f` is the
-exponential of a quadratic polynomial near every point where it agrees to first order with
-`g t = exp (b t + c t ^ 2 / 2)`. The set of such points is therefore open; it is closed by
-continuity, and it contains `0`, so it is the whole line. No hypothesis excludes zeros of `f`:
-the solution cannot reach a zero, because `g` has none.
+Let $`f : \mathbb{R} \to \mathbb{C}` be twice differentiable with $`f(0) = 1` and $`f'(0) = b`. If
+$`f'' \cdot f - f'^2 = c \cdot f^2` at every point where $`f` does not vanish, then
+$`f(t) = \exp(b t + c t^2 / 2)` for every real $`t`; in particular $`f` has no zeros. Where $`f`
+does not vanish the hypothesis says that $`(f' / f)' = c`, so $`f'/f` is affine there and $`f` is
+the exponential of a quadratic polynomial near every point where it agrees to first order with
+$`g(t) = \exp(b t + c t^2 / 2)`. The set of such points is therefore open; it is closed by
+continuity, and it contains $`0`, so it is the whole line. No hypothesis excludes zeros of $`f`: the
+solution cannot reach a zero, because $`g` has none.
 
-* `TauCeti.eqOn_cexp_of_mul_sub_sq_eq_mul_sq`: the local statement, on an open preconnected set
-  where `f` does not vanish, for a solution that agrees to first order with `g` at one point of it.
-* `TauCeti.eq_cexp_of_mul_sub_sq_eq_mul_sq`: the global statement on the whole line.
+* {forward}`TauCeti.eqOn_cexp_of_mul_sub_sq_eq_mul_sq`: the local statement, on an open preconnected
+  set where $`f` does not vanish, for a solution that agrees to first order with $`g` at one point
+  of it.
+* {forward}`TauCeti.eq_cexp_of_mul_sub_sq_eq_mul_sq`: the global statement on the whole line.
 
 This identifies characteristic functions satisfying such a differential equation as Gaussian, for
 example in the characterization of the normal law by the independence of the sample mean and the
@@ -38,7 +42,7 @@ open Complex Metric Set
 
 namespace TauCeti
 
-/-- The quadratic polynomial `b s + c s ^ 2 / 2` has derivative `b + c s`. -/
+/-- The quadratic polynomial $`b s + c s^2 / 2` has derivative $`b + c s`. -/
 private lemma hasDerivAt_mul_add_mul_sq_div_two (b c : ℂ) (s : ℝ) :
     HasDerivAt (fun s : ℝ ↦ b * s + c * s ^ 2 / 2) (b + c * s) s := by
   have hid : HasDerivAt (fun s : ℝ ↦ (s : ℂ)) 1 s := hasDerivAt_id s |>.ofReal_comp
@@ -46,10 +50,10 @@ private lemma hasDerivAt_mul_add_mul_sq_div_two (b c : ℂ) (s : ℝ) :
   push_cast
   ring
 
-/-- On an open preconnected set `U` where `f` does not vanish and
-`f'' * f - f' ^ 2 = c * f ^ 2`, a solution that agrees to first order with
-`exp (b t + c t ^ 2 / 2)` at one point of `U` agrees with it on all of `U`, and so does its
-derivative with that of `exp (b t + c t ^ 2 / 2)`. -/
+/-- On an open preconnected set {lean}`U` where {lean}`f` does not vanish and
+$`f'' \cdot f - f'^2 = c \cdot f^2`, a solution that agrees to first order with
+$`\exp(b(t) + c(t)^2 / 2)` at one point of {lean}`U` agrees with it on all of {lean}`U`, and so does
+its derivative with that of $`\exp(b(t) + c(t)^2 / 2)`. -/
 theorem eqOn_cexp_of_mul_sub_sq_eq_mul_sq {f f' f'' : ℝ → ℂ} {b c : ℂ} {U : Set ℝ}
     (hU : IsOpen U) (hU' : IsPreconnected U) (hf : ∀ t ∈ U, HasDerivAt f (f' t) t)
     (hf' : ∀ t ∈ U, HasDerivAt f' (f'' t) t) (hne : ∀ t ∈ U, f t ≠ 0)
@@ -89,9 +93,9 @@ theorem eqOn_cexp_of_mul_sub_sq_eq_mul_sq {f f' f'' : ℝ → ℂ} {b c : ℂ} {
         rw [mul_assoc, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
     _ = _ := by rw [this, one_mul]
 
-/-- If `f : ℝ → ℂ` is twice differentiable with `f 0 = 1`, `f' 0 = b` and
-`f'' t * f t - f' t ^ 2 = c * f t ^ 2` wherever `f t ≠ 0`, then `f t = exp (b t + c t ^ 2 / 2)`
-for every real `t`. -/
+/-- If $`f : \mathbb{R} \to \mathbb{C}` is twice differentiable with {lean}`f 0 = 1`,
+{lean}`f' 0 = b` and {lean}`f'' t * f t - f' t ^ 2 = c * f t ^ 2` wherever {lean}`f t ≠ 0`, then
+$`f(t) = \exp(b t + c t^2 / 2)` for every real {lean}`t`. -/
 theorem eq_cexp_of_mul_sub_sq_eq_mul_sq {f f' f'' : ℝ → ℂ} {b c : ℂ}
     (hf : ∀ t, HasDerivAt f (f' t) t) (hf' : ∀ t, HasDerivAt f' (f'' t) t)
     (h : ∀ t, f t ≠ 0 → f'' t * f t - f' t ^ 2 = c * f t ^ 2) (h0 : f 0 = 1) (h0' : f' 0 = b)

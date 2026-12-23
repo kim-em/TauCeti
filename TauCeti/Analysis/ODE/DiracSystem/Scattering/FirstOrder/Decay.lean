@@ -9,11 +9,13 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exponential
 import TauCeti.Analysis.LaplaceTransform.Decay
 
+set_option doc.verso true
+
 /-!
 # Decay of the first-order Dirac scattering term
 
 The first-order term in the reflection function is a finite-interval Laplace integral with
-spectral parameter `-2iz`. It vanishes at infinity in the closed upper half-plane.
+spectral parameter $`-2iz`. It vanishes at infinity in the closed upper half-plane.
 -/
 
 public section

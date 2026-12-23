@@ -8,16 +8,18 @@ module
 public import TauCeti.Analysis.ODE.LyapunovPerron.Smooth
 import TauCeti.Analysis.Calculus.FDeriv.BoundedContinuousFunction
 
+set_option doc.verso true
+
 /-!
 # Perturbing the derivatives of Lyapunov--Perron graphs
 
-Fix a linear exponential dichotomy, and consider two small Lipschitz remainders `N` and `M`.
+Fix a linear exponential dichotomy, and consider two small Lipschitz remainders $`N` and $`M`.
 Their bounded forward solutions have derivatives in the stable parameter that solve the
 variational Lyapunov--Perron equation. If the derivatives of the remainders, evaluated along
-these two solutions, differ by at most `d`, then the solution derivatives differ in operator
+these two solutions, differ by at most $`d`, then the solution derivatives differ in operator
 norm by at most
 
-`(2 K / α) d K / ((1 - 2 K ε / α) (1 - 2 K ε' / α))`.
+$`(2 K / \alpha) d K / ((1 - 2 K \varepsilon / \alpha) (1 - 2 K \varepsilon' / \alpha))`.
 
 Evaluation at zero gives the same estimate for the graph derivatives. The parameters may be
 different: this compares tangent graphs as well as perturbations of one graph. The bound uses
@@ -27,12 +29,12 @@ estimates can be combined with uniform continuity of the remainder derivative an
 convergence of the trajectories to control the tangent spaces of compact graph pieces.
 
 The argument uses the variational equation from
-`ContinuousLinearMap.fderiv_lyapunovPerronSolution_apply` and the integral operator from
-`ContinuousLinearMap.lyapunovPerronIntegralCLM`.
+{name}`ContinuousLinearMap.fderiv_lyapunovPerronSolution_apply` and the integral operator from
+{name}`ContinuousLinearMap.lyapunovPerronIntegralCLM`.
 
 ## References
 
-* W. A. Coppel, *Dichotomies in Stability Theory*, Lecture Notes in Mathematics 629,
+* W. A. Coppel, _Dichotomies in Stability Theory_, Lecture Notes in Mathematics 629,
   Springer, 1978, Chapter 5.
 -/
 
@@ -148,10 +150,10 @@ theorem norm_fderiv_lyapunovPerronSolution_sub_le {d : ℝ}
   simp only [div_eq_mul_inv] at hbound ⊢
   nlinarith only [hbound]
 
-/-- The graph-map derivatives at parameter `ξ` for remainder `N` and at parameter `ζ` for
-remainder `M` differ in operator norm by at most the same bound as in
-`ContinuousLinearMap.norm_fderiv_lyapunovPerronSolution_sub_le`, provided the linearized
-remainders along the two trajectories differ uniformly by at most `d`. -/
+/-- The graph-map derivatives at parameter {lean}`ξ` for remainder {lean}`N` and at parameter
+{lean}`ζ` for remainder {lean}`M` differ in operator norm by at most the same bound as in
+{name}`ContinuousLinearMap.norm_fderiv_lyapunovPerronSolution_sub_le`, provided the linearized
+remainders along the two trajectories differ uniformly by at most {lean}`d`. -/
 theorem norm_fderiv_lyapunovPerronGraphMap_sub_le {d : ℝ}
     (hderiv : ∀ t,
       ‖N' (lyapunovPerronSolution A P N hs hu hα hN hsmall ξ t) -

@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Polynomial.FieldDivision
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Polynomial.PowerRemainder
 
+set_option doc.verso true
+
 /-!
 # The root criterion for zero-stability
 
@@ -17,14 +19,14 @@ A linear multistep method is zero-stable exactly when its first characteristic p
 satisfies the root condition. This criterion lets one check stability from the coefficients
 alone, without finding a basis of solutions of the homogeneous recurrence.
 
-The coefficients of the remainder of `X ^ n` modulo `ρ` express the value at index `n`
+The coefficients of the remainder of $`X^n` modulo $`\rho` express the value at index $`n`
 in terms of the starting values. Under the root condition,
-`Polynomial.Splits.exists_l1Norm_X_pow_mod_le` bounds these coefficients independently of
-`n`. The argument uses the actual degree of `ρ`, which may be less than the step count.
+{name}`Polynomial.Splits.exists_l1Norm_X_pow_mod_le` bounds these coefficients independently of
+$`n`. The argument uses the actual degree of $`\rho`, which may be less than the step count.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes,
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes,
   University of Oxford, 2022, Section 3.3, Theorem 6.
 -/
 
@@ -37,7 +39,7 @@ namespace TauCeti.LinearMultistepMethod
 variable {k : ℕ} {m : LinearMultistepMethod k}
 
 /-- For a solution of the homogeneous recurrence with nonzero characteristic polynomial,
-the coefficients of `X ^ n % ρ` give the weights of the starting values at step `n`. -/
+the coefficients of $`X^n \bmod \rho` give the weights of the starting values at step {lean}`n`. -/
 theorem eq_sum_coeff_X_pow_mod_rho_smul {E : Type*} [AddCommGroup E] [Module ℝ E]
     (hρ : m.rho ≠ 0) {y : ℕ → E} (hy : ∀ n, ∑ j : Fin (k + 1), m.α j • y (n + j) = 0)
     (n : ℕ) : y n = ∑ i ∈ range k, (X ^ n % m.rho).coeff i • y i := by
@@ -66,8 +68,8 @@ theorem eq_sum_coeff_X_pow_mod_rho_smul {E : Type*} [AddCommGroup E] [Module ℝ
       rw [Polynomial.lsum_apply, Polynomial.sum_eq_of_subset _ (by simp) hs]
       simp
 
-/-- **The root condition implies zero-stability.** A uniform bound for the coefficient
-lengths of the remainders of powers of `X` is a zero-stability constant. -/
+/-- *The root condition implies zero-stability.* A uniform bound for the coefficient
+lengths of the remainders of powers of {name}`X` is a zero-stability constant. -/
 theorem RootCondition.isZeroStable (h : m.RootCondition) : m.IsZeroStable := by
   have hs := IsAlgClosed.splits (m.rho.map (algebraMap ℝ ℂ))
   obtain ⟨K, hK⟩ := hs.exists_l1Norm_X_pow_mod_le fun z hz ↦

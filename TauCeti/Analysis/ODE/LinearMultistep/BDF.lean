@@ -8,35 +8,40 @@ module
 public import Mathlib.LinearAlgebra.Lagrange
 public import TauCeti.Analysis.ODE.LinearMultistep.Order
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward differentiation formulas
 
-The `k`-step backward differentiation formula `TauCeti.bdf k` sets the derivative
-at the last node `k` of the interpolant of the values at the nodes `0, ..., k` equal to the field
-there. Its state coefficient `α j` is the derivative at `k` of the Lagrange basis polynomial of
-the node `j`, and its field coefficients are `β k = 1` and `β j = 0` for `j < k`.
+The $`k`-step backward differentiation formula {forward_lean}`TauCeti.bdf k` sets the derivative at
+the last node $`k` of the interpolant of the values at the nodes $`0, \ldots, k` equal to the field
+there. Its state coefficient $`\alpha j` is the derivative at $`k` of the Lagrange basis polynomial
+of the node $`j`, and its field coefficients are $`\beta k = 1` and $`\beta j = 0` for $`j < k`.
 
 ## Main definitions
 
-* `TauCeti.bdf`: the `k`-step backward differentiation formula.
+* {forward}`TauCeti.bdf`: the $`k`-step backward differentiation formula.
 
 ## Main statements
 
-* `TauCeti.sum_bdf_α_mul_eval`: for a real polynomial `P` of degree at most `k`,
-  `∑ j, α j P(j) = P'(k)`.
-* `TauCeti.bdf_orderConditions`: `bdf k` satisfies the order conditions up to `k`
-  and not up to `k + 1`.
-* `TauCeti.bdf_one`: `bdf 1` is the implicit Euler method, `α = (-1, 1)` and
-  `β = (0, 1)`.
-* `TauCeti.bdf_two`: `bdf 2` has `α = (1/2, -2, 3/2)` and `β = (0, 0, 1)`.
-* `TauCeti.sigma_bdf`: the field polynomial of `bdf k` is `X ^ k`.
+* {forward}`TauCeti.sum_bdf_α_mul_eval`: for a real polynomial $`P` of degree at most $`k`,
+  $`\sum_j \alpha(j) P(j) = P'(k)`.
+* {forward}`TauCeti.bdf_orderConditions`: {forward_lean (ns := TauCeti)}`bdf k` satisfies the order
+  conditions up to $`k` and not up to $`k + 1`.
+* {forward}`TauCeti.bdf_one`: {forward_lean (ns := TauCeti)}`bdf 1` is the implicit Euler method,
+  $`\alpha = (-1, 1)` and $`\beta = (0, 1)`.
+* {forward}`TauCeti.bdf_two`: {forward_lean (ns := TauCeti)}`bdf 2` has $`\alpha = (1/2, -2, 3/2)`
+  and $`\beta = (0, 0, 1)`.
+* {forward}`TauCeti.sigma_bdf`: the field polynomial of {forward_lean (ns := TauCeti)}`bdf k` is
+  $`X^k`.
 
 ## References
 
-* D. Mirzaei, *Lecture notes: numerical solution of ODEs*, arXiv:2412.19959v1, 2024,
+* D. Mirzaei, _Lecture notes: numerical solution of ODEs_, arXiv:2412.19959v1, 2024,
   Section 6.3.
-* E. Süli, *Numerical solution of ordinary differential equations*, lecture notes, Mathematical
+* E. Süli, _Numerical solution of ordinary differential equations_, lecture notes, Mathematical
   Institute, University of Oxford, version of 2 March 2022, Section 4.2 and Table 3.
 -/
 
@@ -48,9 +53,10 @@ namespace TauCeti
 
 open LinearMultistepMethod
 
-/-- The `k`-step backward differentiation formula: `α j` is the derivative at `k` of the Lagrange
-basis polynomial of the node `j` for the nodes `0, ..., k`, and `β` is `1` at the last index and
-`0` elsewhere. The normalisation is `β k = 1`, not `α k = 1`. -/
+/-- The {lean}`k`-step backward differentiation formula: $`\alpha j` is the derivative at {lean}`k`
+of the Lagrange basis polynomial of the node $`j` for the nodes $`0, \ldots, k`, and {name}`β` is
+$`1` at the last index and $`0` elsewhere. The normalisation is $`\beta k = 1`, not $`\alpha k = 1`.
+-/
 noncomputable def bdf (k : ℕ) : LinearMultistepMethod k where
   α j := (derivative (Lagrange.basis (Finset.range (k + 1)) (fun i : ℕ ↦ (i : ℝ)) (j : ℕ))).eval
     (k : ℝ)
@@ -58,20 +64,20 @@ noncomputable def bdf (k : ℕ) : LinearMultistepMethod k where
 
 variable {k : ℕ}
 
-/-- The state coefficient `α j` of `bdf k` is the derivative at `k` of the Lagrange basis
-polynomial of the node `j` for the nodes `0, ..., k`. -/
+/-- The state coefficient $`\alpha j` of {lean}`bdf k` is the derivative at {lean}`k` of the
+Lagrange basis polynomial of the node {lean}`j` for the nodes $`0, \ldots, k`. -/
 theorem bdf_α (j : Fin (k + 1)) :
     (bdf k).α j =
       (derivative (Lagrange.basis (Finset.range (k + 1)) (fun i : ℕ ↦ (i : ℝ)) (j : ℕ))).eval
         (k : ℝ) :=
   (rfl)
 
-/-- The field coefficients of `bdf k` are `1` at the last index and `0` elsewhere. -/
+/-- The field coefficients of {lean}`bdf k` are $`1` at the last index and $`0` elsewhere. -/
 @[simp] theorem bdf_β (j : Fin (k + 1)) : (bdf k).β j = if (j : ℕ) = k then 1 else 0 :=
   (rfl)
 
-/-- The state coefficients of `bdf k` give the derivative at `k` of each real polynomial of degree
-at most `k` from its values at `0, ..., k`. -/
+/-- The state coefficients of {lean}`bdf k` give the derivative at {lean}`k` of each real polynomial
+of degree at most {lean}`k` from its values at $`0, \ldots, k`. -/
 theorem sum_bdf_α_mul_eval {P : ℝ[X]} (hP : P.natDegree ≤ k) :
     ∑ j : Fin (k + 1), (bdf k).α j * P.eval ((j : ℕ) : ℝ) = (derivative P).eval (k : ℝ) := by
   have hvs : Set.InjOn (fun i : ℕ ↦ (i : ℝ)) (Finset.range (k + 1) : Set ℕ) :=
@@ -86,7 +92,7 @@ theorem sum_bdf_α_mul_eval {P : ℝ[X]} (hP : P.natDegree ≤ k) :
   rw [h, ← Fin.sum_univ_eq_sum_range]
   exact Finset.sum_congr rfl fun j _ ↦ by rw [bdf_α, mul_comm]
 
-/-- Summing against the field coefficients of `bdf k` gives the value at the last index. -/
+/-- Summing against the field coefficients of {lean}`bdf k` gives the value at the last index. -/
 theorem sum_bdf_β_mul (g : Fin (k + 1) → ℝ) : ∑ j, (bdf k).β j * g j = g (Fin.last k) := by
   rw [Finset.sum_eq_single (Fin.last k)]
   · simp
@@ -94,13 +100,13 @@ theorem sum_bdf_β_mul (g : Fin (k + 1) → ℝ) : ∑ j, (bdf k).β j * g j = g
     rw [bdf_β, ite_eq_right fun h ↦ hj (Fin.ext (h.trans (Fin.val_last k).symm)), zero_mul]
   · simp
 
-/-- The field polynomial of `bdf k` is `X ^ k`. -/
+/-- The field polynomial of {lean}`bdf k` is $`X^k`. -/
 @[simp] theorem sigma_bdf : (bdf k).sigma = X ^ k :=
   Polynomial.funext fun x ↦ by rw [sigma_eval, sum_bdf_β_mul, Fin.val_last, eval_pow, eval_X]
 
-/-- **Order of the backward differentiation formulas.** The `k`-step backward differentiation
-formula has order exactly `k`: it satisfies the order conditions up to `k` and not up to
-`k + 1`. -/
+/-- *Order of the backward differentiation formulas.* The {lean}`k`-step backward differentiation
+formula has order exactly {lean}`k`: it satisfies the order conditions up to {lean}`k` and not up to
+$`k + 1`. -/
 theorem bdf_orderConditions (k : ℕ) :
     (bdf k).OrderConditions k ∧ ¬ (bdf k).OrderConditions (k + 1) := by
   simp only [orderConditions_iff_forall_natDegree_le, sum_bdf_β_mul, Fin.val_last]
@@ -118,7 +124,7 @@ theorem bdf_orderConditions (k : ℕ) :
   exact hk hω.symm
 
 /-- The one-step backward differentiation formula is the implicit Euler method:
-`α = (-1, 1)` and `β = (0, 1)`. -/
+$`\alpha = (-1, 1)` and $`\beta = (0, 1)`. -/
 theorem bdf_one : bdf 1 = ⟨![-1, 1], ![0, 1]⟩ := by
   have h1 := sum_bdf_α_mul_eval (k := 1) (P := 1)
     (natDegree_one.trans_le zero_le_one)
@@ -134,8 +140,8 @@ theorem bdf_one : bdf 1 = ⟨![-1, 1], ![0, 1]⟩ := by
   · simp
   · simp
 
-/-- The two-step backward differentiation formula has `α = (1/2, -2, 3/2)` and
-`β = (0, 0, 1)`. -/
+/-- The two-step backward differentiation formula has $`\alpha = (1/2, -2, 3/2)` and
+$`\beta = (0, 0, 1)`. -/
 theorem bdf_two : bdf 2 = ⟨![1 / 2, -2, 3 / 2], ![0, 0, 1]⟩ := by
   have h1 := sum_bdf_α_mul_eval (k := 2) (P := 1) (natDegree_one.trans_le (Nat.zero_le 2))
   have hX := sum_bdf_α_mul_eval (k := 2) (P := X) (natDegree_X_le.trans one_le_two)

@@ -10,23 +10,26 @@ public import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.Order.Filter.Finite
 import Mathlib.Order.Filter.Interval
 import Mathlib.Topology.Instances.Real.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for linear forms over normed rings
 
 This file records a Cramer's-rule bound for two linear forms in two variables and its uniform
 consequence for a finite family of pairwise non-proportional linear forms. Both take coefficients
-and variables in a commutative ring whose norm is multiplicative (`NormMulClass`), such as a
-normed field or `ℤ`. It also records a lower bound for the single form `x - α y` in a seminormed
-ring when `x` is large compared with `y`.
+and variables in a commutative ring whose norm is multiplicative ({name}`NormMulClass`), such as a
+normed field or $`\mathbb{Z}`. It also records a lower bound for the single form $`x - \alpha y` in
+a seminormed ring when $`x` is large compared with $`y`.
 
 ## Main results
 
-* `TauCeti.norm_det_mul_max_norm_le`: a Cramer's-rule bound for two linear forms.
-* `TauCeti.half_max_norm_le_norm_sub_of_mul_le`: if `x` is large compared with `y`, then
-  `‖x - α y‖` is at least half of `max(‖x‖, ‖y‖)`.
-* `TauCeti.exists_pos_mul_max_norm_le_norm_of_pairwise`: all but a smallest member of a finite
-  family of pairwise non-proportional linear forms are uniformly bounded below.
+* {forward}`TauCeti.norm_det_mul_max_norm_le`: a Cramer's-rule bound for two linear forms.
+* {forward}`TauCeti.half_max_norm_le_norm_sub_of_mul_le`: if $`x` is large compared with $`y`, then
+  $`\|x - \alpha y\|` is at least half of $`\max(\|x\|, \|y\|)`.
+* {forward}`TauCeti.exists_pos_mul_max_norm_le_norm_of_pairwise`: all but a smallest member of a
+  finite family of pairwise non-proportional linear forms are uniformly bounded below.
 -/
 
 public section
@@ -35,15 +38,16 @@ open Filter Finset Topology
 
 namespace TauCeti
 
-/-- If `‖x‖ ≥ 2 (‖α‖ + 1) ‖y‖`, then `‖x - α y‖ ≥ max(‖x‖, ‖y‖) / 2`. -/
+/-- If $`\|x\| \ge 2 (\|\alpha\| + 1) \|y\|`, then $`\|x - \alpha y\| \ge \max(\|x\|, \|y\|) / 2`.
+-/
 theorem half_max_norm_le_norm_sub_of_mul_le {R : Type*} [NonUnitalSeminormedRing R] (α x y : R)
     (hbig : 2 * (‖α‖ + 1) * ‖y‖ ≤ ‖x‖) : max ‖x‖ ‖y‖ / 2 ≤ ‖x - α * y‖ := by
   rw [max_eq_left (by nlinarith [norm_nonneg α, norm_nonneg y])]
   nlinarith [norm_sub_norm_le x (α * y), norm_mul_le α y, norm_nonneg α, norm_nonneg y]
 
-/-- **Cramer's rule bound** for two linear forms `L = a x + b y` and `L' = a' x + b' y` in two
-variables: the determinant `D = a b' - b a'` satisfies
-`‖D‖ max(‖x‖, ‖y‖) ≤ (‖a‖ + ‖b‖ + ‖a'‖ + ‖b'‖) (‖L‖ + ‖L'‖)`. -/
+/-- *Cramer's rule bound* for two linear forms $`L = a x + b y` and $`L' = a' x + b' y` in two
+variables: the determinant $`D = a b' - b a'` satisfies
+$`\|D\| \max(\|x\|, \|y\|) \le (\|a\| + \|b\| + \|a'\| + \|b'\|) (\|L\| + \|L'\|)`. -/
 theorem norm_det_mul_max_norm_le {R : Type*} [SeminormedCommRing R] [NormMulClass R]
     (a b a' b' x y : R) :
     ‖a * b' - b * a'‖ * max ‖x‖ ‖y‖ ≤
@@ -57,9 +61,10 @@ theorem norm_det_mul_max_norm_le {R : Type*} [SeminormedCommRing R] [NormMulClas
     simp only [norm_mul] <;> nlinarith [norm_nonneg a, norm_nonneg b, norm_nonneg a',
       norm_nonneg b', norm_nonneg L, norm_nonneg L']
 
-/-- Among pairwise non-proportional linear forms `ℓ.1 x + ℓ.2 y`, `ℓ ∈ T`, in two variables, all
-but one are large at every point: there is `c > 0` such that if `ℓ₀ ∈ T` minimizes
-`‖ℓ.1 x + ℓ.2 y‖`, then every other `ℓ ∈ T` has `‖ℓ.1 x + ℓ.2 y‖ ≥ c max(‖x‖, ‖y‖)`. -/
+/-- Among pairwise non-proportional linear forms $`\ell_1 x + \ell_2 y`, $`\mathcal{l} \in T`, in
+two variables, all but one are large at every point: there is $`c > 0` such that if
+$`\mathcal{l}_0 \in T` minimizes $`\|\ell_1 x + \ell_2 y\|`, then every other $`\mathcal{l} \in T`
+has $`\|\ell_1 x + \ell_2 y\| \ge c \max(\|x\|, \|y\|)`. -/
 theorem exists_pos_mul_max_norm_le_norm_of_pairwise {R : Type*} [NormedCommRing R]
     [NormMulClass R] {T : Finset (R × R)}
     (hT : (T : Set (R × R)).Pairwise fun ℓ ℓ' ↦ ℓ.1 * ℓ'.2 - ℓ.2 * ℓ'.1 ≠ 0) :

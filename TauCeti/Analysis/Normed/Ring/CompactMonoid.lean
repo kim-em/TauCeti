@@ -13,16 +13,18 @@ import Mathlib.Algebra.Order.Archimedean.Basic
 import Mathlib.Analysis.Normed.Group.Continuity
 import Mathlib.Topology.Algebra.Group.Units
 
+set_option doc.verso true
+
 /-!
 # Continuous homomorphisms from a compact monoid into the units of a normed ring
 
-A continuous homomorphism `f` from a compact monoid into the units of a seminormed ring with
-multiplicative norm and `‖1‖ = 1` (for instance a normed division ring) takes values of norm `1`:
-the norms `‖f (g ^ n)‖ = ‖f g‖ ^ n` and `‖(f (g ^ n))⁻¹‖ = ‖(f g)⁻¹‖ ^ n` stay bounded for all
-`n : ℕ`, so both `‖f g‖` and `‖(f g)⁻¹‖` are at most `1`, while their product is `1`.
-For `𝕜 = ℂ` this says that a continuous character of a compact group is unitary.
-A continuous homomorphism from a compact topological group into the ring itself takes values in
-the units, so its values also have norm `1`.
+A continuous homomorphism $`f` from a compact monoid into the units of a seminormed ring with
+multiplicative norm and $`\|1\| = 1` (for instance a normed division ring) takes values of norm
+$`1`: the norms $`\|f (g^n)\| = \|f g\|^n` and $`\|(f (g^n))^{-1}\| = \|(f g)^{-1}\|^n` stay bounded
+for all $`n : \mathbb{N}`, so both $`\|f g\|` and $`\|(f g)^{-1}\|` are at most $`1`, while their
+product is $`1`. For $`\mathbb{k} = \mathbb{C}` this says that a continuous character of a compact
+group is unitary. A continuous homomorphism from a compact topological group into the ring itself
+takes values in the units, so its values also have norm $`1`.
 -/
 
 public section
@@ -32,8 +34,8 @@ namespace ContinuousMonoidHom
 variable {M R : Type*} [Monoid M] [TopologicalSpace M] [CompactSpace M]
   [SeminormedRing R] [NormMulClass R] [NormOneClass R]
 
-/-- **A continuous homomorphism from a compact monoid into the units of a seminormed ring with
-multiplicative norm takes values of norm `1`.** -/
+/-- *A continuous homomorphism from a compact monoid into the units of a seminormed ring with
+multiplicative norm takes values of norm $`1`.* -/
 theorem norm_apply_eq_one_of_compactSpace (f : M →ₜ* Rˣ) (g : M) : ‖(f g : R)‖ = 1 := by
   -- A continuous map `u` with `u (g ^ n) = u g ^ n` has bounded norms, hence `‖u g‖ ≤ 1`.
   have hle (u : M → R) (hu : Continuous u) (hpow : ∀ n : ℕ, u (g ^ n) = u g ^ n) :
@@ -49,8 +51,8 @@ theorem norm_apply_eq_one_of_compactSpace (f : M →ₜ* Rˣ) (g : M) : ‖(f g 
     rw [← norm_mul, Units.mul_inv, norm_one]
   exact h₁.antisymm (hmul.symm.trans_le (mul_le_of_le_one_right (norm_nonneg _) h₂))
 
-/-- **A continuous homomorphism from a compact group into a seminormed ring with multiplicative
-norm takes values of norm `1`.** Its values are units, with inverses `f g⁻¹`. -/
+/-- *A continuous homomorphism from a compact group into a seminormed ring with multiplicative
+norm takes values of norm $`1`.* Its values are units, with inverses {lean}`f g⁻¹`. -/
 theorem norm_apply_eq_one_of_compactSpace_of_group {G : Type*} [Group G] [TopologicalSpace G]
     [ContinuousInv G] [CompactSpace G] (f : G →ₜ* R) (g : G) : ‖f g‖ = 1 :=
   norm_apply_eq_one_of_compactSpace ⟨(f : G →* R).toHomUnits, .of_coeHom_comp f.continuous⟩ g

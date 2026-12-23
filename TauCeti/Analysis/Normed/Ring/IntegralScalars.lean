@@ -8,27 +8,33 @@ module
 public import Mathlib.Topology.Algebra.Valued.NormedValued
 public import TauCeti.Algebra.Module.Lattice
 public import TauCeti.Analysis.Normed.Ring.CoordinateIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral scalars of a place of a field
 
-For a ring homomorphism `place : F →+* K` from a field to an ultrametric normed field, the subring
-`place.integralScalarSubring` of the `x ∈ F` with `‖place x‖ ≤ 1` is the ring of integers of the
-valuation `x ↦ ‖place x‖`. So it is a valuation ring with fraction field `F`; for `F = ℂ` and
-`place` an isomorphism of `ℂ` with an algebraic closure of `ℚ_ℓ` followed by its inclusion in
-`ℂ_ℓ`, it is a valuation ring of `ℂ` that is not Noetherian. The results on full lattices over a
-valuation ring then apply to the lattice `coordinateIntegralSubmodule place b` of the vectors
-whose coordinates in a finite basis `b` are integral at `place`; for orthogonal projections see
-`TauCeti.Analysis.InnerProductSpace.Projection.FullLattice`.
+For a ring homomorphism $`\operatorname{place} \colon F \to K` from a field to an ultrametric normed
+field, the subring {name (full := RingHom.integralScalarSubring)}`integralScalarSubring` of the
+$`x \in F` with $`\|\operatorname{place}(x)\| \le 1` is the ring of integers of the valuation
+$`x \mapsto \|\operatorname{place}(x)\|`. So it is a valuation ring with fraction field $`F`; for
+$`F = \mathbb{C}` and $`\operatorname{place}` an isomorphism of $`\mathbb{C}` with an algebraic
+closure of $`\mathbb{Q}_{\mathcal{l}}` followed by its inclusion in $`\mathbb{C}_{\mathcal{l}}`, it
+is a valuation ring of $`\mathbb{C}` that is not Noetherian. The results on full lattices over a
+valuation ring then apply to the lattice
+{name (full := TauCeti.coordinateIntegralSubmodule)}`coordinateIntegralSubmodule` of the vectors
+whose coordinates in a finite basis $`b` are integral at $`\operatorname{place}`; for orthogonal
+projections see {module -checked}`TauCeti.Analysis.InnerProductSpace.Projection.FullLattice`.
 
 ## Main results
 
-* `RingHom.integers_integralScalarSubring`: the integral scalars are the integers of the
-  valuation `x ↦ ‖place x‖`.
-* The instances `RingHom.valuationRing_integralScalarSubring` and
-  `RingHom.isFractionRing_integralScalarSubring`.
-* `TauCeti.isFullLattice_coordinateIntegralSubmodule`: the coordinate-integral vectors of a finite
-  basis form a full lattice.
+* {forward}`RingHom.integers_integralScalarSubring`: the integral scalars are the integers of the
+  valuation $`x \mapsto \|\operatorname{place}(x)\|`.
+* The instances {forward}`RingHom.valuationRing_integralScalarSubring` and
+  {forward}`RingHom.isFractionRing_integralScalarSubring`.
+* {forward}`TauCeti.isFullLattice_coordinateIntegralSubmodule`: the coordinate-integral vectors of a
+  finite basis form a full lattice.
 -/
 
 public section
@@ -39,8 +45,8 @@ variable {F K : Type*} [NormedField K] [IsUltrametricDist K]
 
 namespace RingHom
 
-/-- The integral scalars of `place : F →+* K` are the integers of the valuation `x ↦ ‖place x‖`
-of `F`. -/
+/-- The integral scalars of {lean}`place : F →+* K` are the integers of the valuation
+$`x \mapsto \|\operatorname{place}(x)\|` of {lean}`F`. -/
 theorem integers_integralScalarSubring [CommRing F] (place : F →+* K) :
     (NormedField.valuation.comap place).Integers place.integralScalarSubring where
   hom_inj := Subtype.val_injective
@@ -64,8 +70,8 @@ end RingHom
 
 namespace TauCeti
 
-/-- The vectors whose coordinates in a finite basis `b` are integral at `place` form a full
-lattice over the integral scalars. -/
+/-- The vectors whose coordinates in a finite basis {lean}`b` are integral at {lean}`place` form a
+full lattice over the integral scalars. -/
 instance isFullLattice_coordinateIntegralSubmodule [Field F] {ι E : Type*} [Finite ι]
     [AddCommGroup E] [Module F E] (place : F →+* K) (b : Basis ι F E) :
     (coordinateIntegralSubmodule place b).IsFullLattice F :=

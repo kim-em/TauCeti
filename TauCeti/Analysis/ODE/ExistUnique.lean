@@ -10,6 +10,9 @@ public import Mathlib.Analysis.ODE.ExistUnique
 public import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.ODE.Gronwall.Interior
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # ODE uniqueness on relative neighborhoods and subsets
@@ -22,37 +25,38 @@ any preconnected real parameter set. On a closed interval, continuity up to the 
 an interior derivative with a state-space Lipschitz bound likewise yield uniqueness from any
 interior or boundary reference point.
 
-For an autonomous field `X` that is locally Lipschitz only on a subset `S` containing two
-trajectories (without an ambient neighborhood Lipschitz bound), compactness of `uIcc c t` yields a
-single Lipschitz constant along their joint image, so the trajectories agree on any preconnected
-time set `I` once they agree at some `c ∈ I`.
+For an autonomous field $`X` that is locally Lipschitz only on a subset $`S` containing two
+trajectories (without an ambient neighborhood Lipschitz bound), compactness of
+$`\operatorname{uIcc}(c, t)` yields a single Lipschitz constant along their joint image, so the
+trajectories agree on any preconnected time set $`I` once they agree at some $`c \in I`.
 
 ## Main results
 
-* `TauCeti.ODE_solution_unique_of_eventually_nhdsWithin`: local uniqueness with a uniform
+* {forward}`TauCeti.ODE_solution_unique_of_eventually_nhdsWithin`: local uniqueness with a uniform
   state-space Lipschitz constant on a neighborhood of the common phase.
-* `ContDiffAt.ode_eventuallyEq_nhdsWithin`: C¹ local uniqueness.
-* `IsPreconnected.ode_eqOn`: locally Lipschitz uniqueness on a preconnected parameter set.
-* `IsPreconnected.ode_eqOn_of_contDiffAt`: the C¹ specialization.
-* `IsIntegralCurveOn.eqOn_of_contDiffAt`: its form for an autonomous field and Mathlib's
-  `IsIntegralCurveOn`, on any preconnected set of times such as `[0, T]` or `[0, ∞)`.
-* `LocallyLipschitz.eqOn_Icc_of_hasDerivWithinAt`: solutions of an autonomous locally Lipschitz
-  ODE on `[a, b]` are determined by their value at `a`.
-* `LocallyLipschitzOn.eqOn_of_isPreconnected_of_hasDerivAt_interior`: uniqueness on any
-  preconnected time set `I` for trajectories in `S` agreeing at any `c ∈ I`.
-* `ODE.eqOn_Icc_of_lipschitzOnWith` and `ODE.eqOn_Icc_of_lipschitzWith`: closed-interval
-  uniqueness from interior derivatives and a common value at any `c ∈ [a, b]`.
+* {forward}`ContDiffAt.ode_eventuallyEq_nhdsWithin`: C¹ local uniqueness.
+* {forward}`IsPreconnected.ode_eqOn`: locally Lipschitz uniqueness on a preconnected parameter set.
+* {forward}`IsPreconnected.ode_eqOn_of_contDiffAt`: the C¹ specialization.
+* {forward}`IsIntegralCurveOn.eqOn_of_contDiffAt`: its form for an autonomous field and Mathlib's
+  {name}`IsIntegralCurveOn`, on any preconnected set of times such as $`[0, T]` or $`[0, \infty)`.
+* {forward}`LocallyLipschitz.eqOn_Icc_of_hasDerivWithinAt`: solutions of an autonomous locally
+  Lipschitz ODE on $`[a, b]` are determined by their value at $`a`.
+* {forward}`LocallyLipschitzOn.eqOn_of_isPreconnected_of_hasDerivAt_interior`: uniqueness on any
+  preconnected time set $`I` for trajectories in $`S` agreeing at any $`c \in I`.
+* {forward}`ODE.eqOn_Icc_of_lipschitzOnWith` and {forward}`ODE.eqOn_Icc_of_lipschitzWith`:
+  closed-interval uniqueness from interior derivatives and a common value at any $`c \in [a, b]`.
 
 ## References
 
-* `Mathlib.Analysis.ODE.ExistUnique` for local Lipschitz uniqueness.
-* `TauCeti.Analysis.ODE.Gronwall.Interior` for closed-interval Grönwall bounds from interior
+* {module}`Mathlib.Analysis.ODE.ExistUnique` for local Lipschitz uniqueness.
+* {module}`TauCeti.Analysis.ODE.Gronwall.Interior` for closed-interval Grönwall bounds from interior
   derivatives.
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemmas 6.8 and 6.10:
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemmas 6.8 and 6.10:
   closed-endpoint ODE uniqueness is an analytic input to reduced-geodesic and variation
   uniqueness there.
-* Public formalizations: [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions)
-  and [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
+* Public formalizations:
+  [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions) and
+  [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
 -/
 
 public section
@@ -154,10 +158,11 @@ theorem IsPreconnected.ode_eqOn_of_contDiffAt (hI : IsPreconnected I)
   refine ⟨K, s, hs, fun r x hx y hy ↦ ?_⟩
   simpa only [Prod.edist_eq, edist_self, zero_max] using hL hx hy
 
-/-- **Uniqueness for an autonomous field.** Two solutions of `γ' = v ∘ γ` on a preconnected set of
-times `s`, in the sense of `IsIntegralCurveOn` (so with one-sided derivatives at the ends of `s`
-that belong to it), which agree at one time of `s` agree on all of `s`, as soon as `v` is
-continuously differentiable at every point of the first solution. -/
+/-- *Uniqueness for an autonomous field.* Two solutions of $`\gamma' = v \circ \gamma` on a
+preconnected set of times {lean}`s`, in the sense of {name}`IsIntegralCurveOn` (so with one-sided
+derivatives at the ends of {lean}`s` that belong to it), which agree at one time of {lean}`s` agree
+on all of {lean}`s`, as soon as {lean}`v` is continuously differentiable at every point of the first
+solution. -/
 theorem IsIntegralCurveOn.eqOn_of_contDiffAt {v : E → E} {γ δ : ℝ → E} {s : Set ℝ} {t₀ : ℝ}
     (hγ : IsIntegralCurveOn γ (fun _ ↦ v) s) (hδ : IsIntegralCurveOn δ (fun _ ↦ v) s)
     (hs : IsPreconnected s) (hv : ∀ t ∈ s, ContDiffAt ℝ 1 v (γ t)) (ht₀ : t₀ ∈ s)
@@ -165,8 +170,8 @@ theorem IsIntegralCurveOn.eqOn_of_contDiffAt {v : E → E} {γ δ : ℝ → E} {
   hs.ode_eqOn_of_contDiffAt (V := fun p ↦ v p.2) (fun t ht ↦ (hv t ht).comp (t, γ t) contDiffAt_snd)
     ht₀ h hγ hδ
 
-/-- **Uniqueness for a locally Lipschitz field.** Two solutions of the autonomous ODE `x' = v x`
-on `[a, b]`, for a locally Lipschitz field `v`, which agree at `a` agree on `[a, b]`. -/
+/-- *Uniqueness for a locally Lipschitz field.* Two solutions of the autonomous ODE $`x' = v(x)` on
+$`[a, b]`, for a locally Lipschitz field {lean}`v`, which agree at {lean}`a` agree on $`[a, b]`. -/
 theorem LocallyLipschitz.eqOn_Icc_of_hasDerivWithinAt {v : E → E} (hv : LocallyLipschitz v)
     {a b : ℝ} (hf : ContinuousOn f (Set.Icc a b))
     (hf' : ∀ t ∈ Set.Ico a b, HasDerivWithinAt f (v (f t)) (Set.Ici t) t)
@@ -188,9 +193,10 @@ open Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Two curves continuous on `[a, b]`, remaining inside `s t` and solving `γ' t = v t (γ t)` at
-interior points `t ∈ (a, b)` where `v t` is `K`-Lipschitz on `s t`, agree throughout `[a, b]`
-whenever they agree at an interior or boundary point `c ∈ [a, b]`. -/
+/-- Two curves continuous on $`[a, b]`, remaining inside $`s(t)` and solving
+$`\gamma'(t) = v(t, \gamma(t))` at interior points $`t \in (a, b)` where $`v(t)` is
+{lean}`K`-Lipschitz on $`s(t)`, agree throughout $`[a, b]` whenever they agree at an interior or
+boundary point $`c \in [a, b]`. -/
 theorem eqOn_Icc_of_lipschitzOnWith {a b c : ℝ} {v : ℝ → E → E} {s : ℝ → Set E} {K : ℝ≥0}
     {f g : ℝ → E} (hv : ∀ t ∈ Ioo a b, LipschitzOnWith K (v t) (s t)) (hc : c ∈ Icc a b)
     (hf : ContinuousOn f (Icc a b)) (hf' : ∀ t ∈ Ioo a b, HasDerivAt f (v t (f t)) t)
@@ -208,9 +214,9 @@ theorem eqOn_Icc_of_lipschitzOnWith {a b c : ℝ} {v : ℝ → E → E} {s : ℝ
   rw [gronwallBound_ε0_δ0] at hle
   exact sub_eq_zero.1 (norm_le_zero_iff.1 hle)
 
-/-- Two curves continuous on `[a, b]` that solve `γ' t = v t (γ t)` on `(a, b)` for a
-state-Lipschitz field `v` and agree at an interior or boundary point `c ∈ [a, b]` agree throughout
-`[a, b]`. -/
+/-- Two curves continuous on $`[a, b]` that solve $`\gamma'(t) = v(t, \gamma(t))` on $`(a, b)` for a
+state-Lipschitz field {lean}`v` and agree at an interior or boundary point $`c \in [a, b]` agree
+throughout $`[a, b]`. -/
 theorem eqOn_Icc_of_lipschitzWith {a b c : ℝ} {v : ℝ → E → E} {K : ℝ≥0} {f g : ℝ → E}
     (hv : ∀ t ∈ Ioo a b, LipschitzWith K (v t)) (hc : c ∈ Icc a b)
     (hf : ContinuousOn f (Icc a b)) (hf' : ∀ t ∈ Ioo a b, HasDerivAt f (v t (f t)) t)
@@ -228,9 +234,10 @@ open ODE Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f g : ℝ → E}
 
-/-- **Uniqueness on a preconnected time set.** If `X` is locally Lipschitz on `S`, any two
-continuous curves on a preconnected set `I : Set ℝ` mapping `I` into `S`, solving `γ' = X ∘ γ` on
-`interior I`, and agreeing at some `c ∈ I` agree throughout `I`. -/
+/-- *Uniqueness on a preconnected time set.* If {lean}`X` is locally Lipschitz on {lean}`S`, any two
+continuous curves on a preconnected set {lean}`I : Set ℝ` mapping {lean}`I` into {lean}`S`, solving
+$`\gamma' = X \circ \gamma` on {lean}`interior I`, and agreeing at some $`c \in I` agree throughout
+{lean}`I`. -/
 theorem eqOn_of_isPreconnected_of_hasDerivAt_interior {S : Set E} {X : E → E}
     (hX : LocallyLipschitzOn S X) {I : Set ℝ} (hI : IsPreconnected I) {c : ℝ} (hc : c ∈ I)
     (hf : ContinuousOn f I) (hf' : ∀ t ∈ interior I, HasDerivAt f (X (f t)) t)

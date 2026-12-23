@@ -8,37 +8,42 @@ module
 public import Mathlib.MeasureTheory.Function.LocallyIntegrable
 public import TauCeti.Analysis.ODE.NonlinearCaratheodory.Basic
 public import TauCeti.Topology.Order.Interval.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonlinear Carathéodory theorem on an interval
 
-Let `I ⊆ ℝ` be an interval (bounded or not, open, closed or half-open) containing `t₀`, and let
-`F : ℝ → E → E` be a time-dependent vector field on a Banach space `E` such that every section
-`t ↦ F t x` is integrable on compact subsets of `I` and, for almost every `t ∈ I`, `F t` is
-Lipschitz with constant `L t`, where `L` is integrable on compact subsets of `I`. Then the
-integral equation `x t = x₀ + ∫ s in t₀..t, F s (x s)` has exactly one solution continuous on `I`.
+Let $`I \subseteq \mathbb{R}` be an interval (bounded or not, open, closed or half-open) containing
+$`t_0`, and let $`F : \mathbb{R} \to E \to E` be a time-dependent vector field on a Banach space
+$`E` such that every section $`t \mapsto F t x` is integrable on compact subsets of $`I` and, for
+almost every $`t \in I`, `F t` is Lipschitz with constant `L t`, where $`L` is integrable on compact
+subsets of $`I`. Then the integral equation `x t = x₀ + ∫ s in t₀..t, F s (x s)` has exactly one
+solution continuous on $`I`.
 
-On each compact subinterval of `I` containing `t₀` this is the nonlinear Carathéodory theorem of
-`TauCeti/Analysis/ODE/NonlinearCaratheodory/Basic.lean`. The solution on `I` takes at `t` the
-value at `t` of the solution on `[min t₀ t, max t₀ t]`; solutions on two compact subintervals agree
-on their overlap, by uniqueness, and each point of `I` has a compact interval neighbourhood in `I`
-containing `t₀` (`Set.OrdConnected.exists_Icc_mem_nhdsWithin`), on which the glued curve is the
-solution there, hence continuous.
+On each compact subinterval of $`I` containing $`t_0` this is the nonlinear Carathéodory theorem of
+{module}`TauCeti.Analysis.ODE.NonlinearCaratheodory.Basic`. The solution on $`I` takes at $`t` the
+value at $`t` of the solution on $`[\min t_0 t, \max t_0 t]`; solutions on two compact subintervals
+agree on their overlap, by uniqueness, and each point of $`I` has a compact interval neighbourhood
+in $`I` containing $`t_0` ({name}`Set.OrdConnected.exists_Icc_mem_nhdsWithin`), on which the glued
+curve is the solution there, hence continuous.
 
 ## Main results
 
-* `TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`: the integral equation has a
-  solution continuous on `I`.
-* `TauCeti.eqOn_of_forall_mem_eq_picard_of_lipschitzWith`: two such solutions agree on `I`.
-* `TauCeti.absolutelyContinuousOnInterval_of_forall_mem_eq_picard_of_lipschitzWith`: a solution is
-  absolutely continuous on every compact subinterval of `I`.
-* `TauCeti.norm_sub_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith` and
-  `TauCeti.dist_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith`: the a priori bound
+* {forward}`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`: the integral
+  equation has a solution continuous on $`I`.
+* {forward}`TauCeti.eqOn_of_forall_mem_eq_picard_of_lipschitzWith`: two such solutions agree on
+  $`I`.
+* {forward}`TauCeti.absolutelyContinuousOnInterval_of_forall_mem_eq_picard_of_lipschitzWith`: a
+  solution is absolutely continuous on every compact subinterval of $`I`.
+* {forward}`TauCeti.norm_sub_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith` and
+  {forward}`TauCeti.dist_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith`: the a priori bound
   `‖x t - x₀‖ ≤ |∫ m| exp |∫ L|` and the dependence `dist x₀ y₀ exp |∫ L|` on the initial value.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 2, §1.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 2, §1.
 -/
 
 public section
@@ -53,8 +58,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : ℝ → E �
 
 variable {I : Set ℝ}
 
-/-- For `t₀` and `t` in an interval `I`, the closed interval between them contains both and lies
-in `I`. -/
+/-- For {lean}`t₀` and {lean}`t` in an interval {lean}`I`, the closed interval between them contains
+both and lies in {lean}`I`. -/
 private theorem mem_Icc_min_max (hI : I.OrdConnected) (ht₀ : t₀ ∈ I) {t : ℝ} (ht : t ∈ I) :
     t₀ ∈ Icc (min t₀ t) (max t₀ t) ∧ t ∈ Icc (min t₀ t) (max t₀ t) ∧
       Icc (min t₀ t) (max t₀ t) ⊆ I := by
@@ -67,7 +72,7 @@ variable (hF : ∀ x, LocallyIntegrableOn (fun t ↦ F t x) I)
 
 include hF hL hLip
 
-/-- Solutions on a compact subinterval of `I` agree on the overlap of their intervals. -/
+/-- Solutions on a compact subinterval of {lean}`I` agree on the overlap of their intervals. -/
 private theorem eqOn_inter_of_Icc_subset {a b a' b' : ℝ} (hab : Icc a b ⊆ I)
     (h₀ : t₀ ∈ Icc a b) (h₀' : t₀ ∈ Icc a' b') {x₁ x₂ : ℝ → E} (hx₁ : ContinuousOn x₁ (Icc a b))
     (hx₂ : ContinuousOn x₂ (Icc a' b')) (h₁ : ∀ t ∈ Icc a b, x₁ t = ODE.picard F t₀ x₀ x₁ t)
@@ -83,11 +88,11 @@ private theorem eqOn_inter_of_Icc_subset {a b a' b' : ℝ} (hab : Icc a b ⊆ I)
     (hx₁.mono (hJ.subset.trans inter_subset_left)) (hx₂.mono (hJ.subset.trans inter_subset_right))
     (fun s hs ↦ h₁ s (hJ.subset hs).1) (fun s hs ↦ h₂ s (hJ.subset hs).2) (hJ.symm.subset ht)
 
-/-- **The nonlinear Carathéodory theorem on an interval: existence.** Let `I` be an interval
-containing `t₀`, let every section `t ↦ F t x` be integrable on compact subsets of `I`, and let
-`F t` be Lipschitz with constant `L t` for almost every `t ∈ I`, where `L` is integrable on compact
-subsets of `I`. Then there is a curve `x` continuous on `I` with
-`x t = x₀ + ∫ s in t₀..t, F s (x s)` for every `t ∈ I`. -/
+/-- *The nonlinear Carathéodory theorem on an interval: existence.* Let {lean}`I` be an interval
+containing {lean}`t₀`, let every section $`t \mapsto F t x` be integrable on compact subsets of
+{lean}`I`, and let `F t` be Lipschitz with constant `L t` for almost every $`t \in I`, where
+{lean}`L` is integrable on compact subsets of {lean}`I`. Then there is a curve $`x` continuous on
+{lean}`I` with `x t = x₀ + ∫ s in t₀..t, F s (x s)` for every $`t \in I`. -/
 theorem exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith [CompleteSpace E]
     (hI : I.OrdConnected) (ht₀ : t₀ ∈ I) (x₀ : E) :
     ∃ x : ℝ → E, ContinuousOn x I ∧ ∀ t ∈ I, x t = ODE.picard F t₀ x₀ x t := by
@@ -116,9 +121,9 @@ theorem exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith [CompleteSpace
     have hs' : s ∈ Icc (min t₀ t) (max t₀ t) := by rwa [Icc_min_max]
     rw [hagree h₀ hsub hs']
 
-/-- **The nonlinear Carathéodory theorem on an interval: uniqueness.** Under the hypotheses of
-`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`, two curves continuous on `I`
-that solve `x t = x₀ + ∫ s in t₀..t, F s (x s)` on `I` agree on `I`. -/
+/-- *The nonlinear Carathéodory theorem on an interval: uniqueness.* Under the hypotheses of
+{name}`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`, two curves continuous on
+{lean}`I` that solve `x t = x₀ + ∫ s in t₀..t, F s (x s)` on {lean}`I` agree on {lean}`I`. -/
 theorem eqOn_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.OrdConnected) (ht₀ : t₀ ∈ I)
     {x₁ x₂ : ℝ → E} (hx₁ : ContinuousOn x₁ I) (hx₂ : ContinuousOn x₂ I)
     (h₁ : ∀ t ∈ I, x₁ t = ODE.picard F t₀ x₀ x₁ t)
@@ -129,10 +134,10 @@ theorem eqOn_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.OrdConnected) (ht�
   exact eqOn_inter_of_Icc_subset hF hL hLip hsub h₀ h₀ (hx₁.mono hsub) (hx₂.mono hsub)
     (fun s hs ↦ h₁ s (hsub hs)) (fun s hs ↦ h₂ s (hsub hs)) ⟨htJ, htJ⟩
 
-/-- **Absolute continuity on an interval.** Under the hypotheses of
-`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`, a curve continuous on `I` that
-solves `x t = x₀ + ∫ s in t₀..t, F s (x s)` on `I` is absolutely continuous on every compact
-subinterval `[a, b] ⊆ I`. -/
+/-- *Absolute continuity on an interval.* Under the hypotheses of
+{name}`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`, a curve continuous on
+{lean}`I` that solves `x t = x₀ + ∫ s in t₀..t, F s (x s)` on {lean}`I` is absolutely continuous on
+every compact subinterval $`[a, b] \subseteq I`. -/
 theorem absolutelyContinuousOnInterval_of_forall_mem_eq_picard_of_lipschitzWith
     (hI : I.OrdConnected) (ht₀ : t₀ ∈ I) {x : ℝ → E} (hx : ContinuousOn x I)
     (h : ∀ t ∈ I, x t = ODE.picard F t₀ x₀ x t) {a b : ℝ} (ha : a ∈ I) (hb : b ∈ I) :
@@ -157,11 +162,11 @@ theorem absolutelyContinuousOnInterval_of_forall_mem_eq_picard_of_lipschitzWith
     ⟨(min_le_left _ _).trans (min_le_right _ _), (le_max_right _ _).trans (le_max_left _ _)⟩
 
 omit hF in
-/-- **The a priori bound on an interval.** Let `t₀` lie in the interval `I`, let `F t` be
-Lipschitz with constant `L t` for almost every `t ∈ I`, where `L` is integrable on compact subsets
-of `I`, and let `‖F t x₀‖ ≤ m t` for almost every `t ∈ I`, where `m` is integrable on compact
-subsets of `I`. A solution on `I` satisfies
-`‖x t - x₀‖ ≤ |∫ s in t₀..t, m s| exp |∫ s in t₀..t, L s|` for `t ∈ I`. -/
+/-- *The a priori bound on an interval.* Let {lean}`t₀` lie in the interval {lean}`I`, let
+{lean}`F t` be Lipschitz with constant {lean}`L t` for almost every $`t \in I`, where {lean}`L` is
+integrable on compact subsets of {lean}`I`, and let {lean}`‖F t x₀‖ ≤ m t` for almost every
+$`t \in I`, where {lean}`m` is integrable on compact subsets of {lean}`I`. A solution on {lean}`I`
+satisfies `‖x t - x₀‖ ≤ |∫ s in t₀..t, m s| exp |∫ s in t₀..t, L s|` for $`t \in I`. -/
 theorem norm_sub_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.OrdConnected)
     (ht₀ : t₀ ∈ I) {m : ℝ → ℝ} (hm : LocallyIntegrableOn m I)
     (hFm : ∀ᵐ t ∂volume.restrict I, ‖F t x₀‖ ≤ m t) {x : ℝ → E} (hx : ContinuousOn x I)
@@ -174,10 +179,10 @@ theorem norm_sub_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.Ord
     (hm.integrableOn_compact_subset hsub isCompact_Icc)
     (ae_restrict_of_ae_restrict_of_subset hsub hFm) (hx.mono hsub) (fun s hs ↦ h s (hsub hs)) htJ
 
-/-- **Dependence on the initial value on an interval.** Under the hypotheses of
-`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`, solutions on `I` from initial
-values `x₀` and `y₀` satisfy `dist (x t) (y t) ≤ dist x₀ y₀ exp |∫ s in t₀..t, L s|` for
-`t ∈ I`. -/
+/-- *Dependence on the initial value on an interval.* Under the hypotheses of
+{name}`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`, solutions on {lean}`I`
+from initial values {lean}`x₀` and {lean}`y₀` satisfy
+`dist (x t) (y t) ≤ dist x₀ y₀ exp |∫ s in t₀..t, L s|` for $`t \in I`. -/
 theorem dist_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.OrdConnected)
     (ht₀ : t₀ ∈ I) {y₀ : E} {x y : ℝ → E} (hx : ContinuousOn x I) (hy : ContinuousOn y I)
     (hxe : ∀ t ∈ I, x t = ODE.picard F t₀ x₀ x t) (hye : ∀ t ∈ I, y t = ODE.picard F t₀ y₀ y t)

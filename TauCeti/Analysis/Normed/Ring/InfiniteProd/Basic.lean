@@ -10,66 +10,74 @@ public import Mathlib.Analysis.Normed.Ring.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.Log.Summable
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Tactic.NoncommRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharp and exponential bounds for products in normed rings
 
-For any finite family `u : ι → R` in a seminormed commutative ring `R`, the distance from
-`∏ i ∈ s, (1 + u i)` to `1` satisfies the sharp majorant
+For any finite family $`u : \iota \to R` in a seminormed commutative ring $`R`, the distance from
+$`\prod_{i \in s} (1 + u(i))` to $`1` satisfies the sharp majorant
 
-`‖∏ i ∈ s, (1 + u i) - 1‖ ≤ ∏ i ∈ s, (1 + ‖u i‖) - 1`
+$`\|\prod_{i \in s} (1 + u(i)) - 1\| \le \prod_{i \in s} (1 + \|u(i)\|) - 1`
 
-(`Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one`). This bound requires neither
-`NormOneClass R` nor nonvanishing of `1 + u i`, so it applies uniformly to `ℂ`, `p`-adic rings,
-submultiplicative rescalings with `‖1‖ > 1`, and the zero ring, and is attained at `u = ![1, 1]`
-and `u = ![-1, 0]`.
+({forward}`Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one`). This bound requires
+neither {name}`NormOneClass` for $`R` nor nonvanishing of $`1 + u(i)`, so it applies uniformly to
+$`\mathbb{C}`, $`p`-adic rings, submultiplicative rescalings with $`\|1\| > 1`, and the zero ring,
+and is attained at {forward_lean}`u = ![1, 1]` and {forward_lean}`u = ![-1, 0]`.
 
-More generally, `HasProd.norm_le_exp_of_sum_le` bounds any supplied infinite product from real
-exponential bounds on its factors and a common bound on all finite sums of the exponents, and
-`TauCeti.norm_tprod_le_exp_of_sum_le` gives the corresponding totalized product bound.
+More generally, {forward}`HasProd.norm_le_exp_of_sum_le` bounds any supplied infinite product from
+real exponential bounds on its factors and a common bound on all finite sums of the exponents, and
+{forward}`TauCeti.norm_tprod_le_exp_of_sum_le` gives the corresponding totalized product bound.
 
-For infinite products with `Summable (fun i ↦ ‖f i‖)`, these estimates give the sharp majorants
-`‖∏' i, (1 + f i) - 1‖ ≤ (∏' i, (1 + ‖f i‖)) - 1` and `‖∏' i, (1 + f i)‖ ≤ ∏' i, (1 + ‖f i‖)`,
-together with the exponential corollaries `‖∏' i, (1 + f i)‖ ≤ exp (∑' i, ‖f i‖)` (in a seminormed
-commutative ring) and `‖∏' i, (1 + f i) - 1‖ ≤ exp (∑' i, ‖f i‖) - 1` used to bound theta products
-and Siegel functions on the upper half-plane, the exact zero-set characterization
-`(∏' i, (1 + f i)) = 0 ↔ ∃ i, 1 + f i = 0`, and the finite-head times cofinite-tail splitting
-`(∏ i ∈ t, (1 + f i)) * (∏' i : {i // i ∉ t}, (1 + f i)) = ∏' i, (1 + f i)`.
+For infinite products with {name}`Summable` applied to $`i \mapsto \|f(i)\|`, these estimates give
+the sharp majorants $`\|\prod'_i (1 + f(i)) - 1\| \le (\prod'_i (1 + \|f(i)\|)) - 1` and
+$`\|\prod'_i (1 + f(i))\| \le \prod'_i (1 + \|f(i)\|)`, together with the exponential corollaries
+$`\|\prod'_i (1 + f(i))\| \le \exp(\sum'_i \|f(i)\|)` (in a seminormed commutative ring) and
+$`\|\prod'_i (1 + f(i)) - 1\| \le \exp(\sum'_i \|f(i)\|) - 1` used to bound theta products and
+Siegel functions on the upper half-plane, the exact zero-set characterization
+$`(\prod'_i (1 + f(i))) = 0 \iff \exists i,\ 1 + f(i) = 0`, and the finite-head times cofinite-tail
+splitting
+$`(\prod_{i \in t} (1 + f(i))) \cdot (\prod'_{i \notin t} (1 + f(i))) = \prod'_i (1 + f(i))`.
 
 ## Main declarations
 
-* `Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one`: sharp finite-product majorant
-  `‖∏ i ∈ s, (1 + u i) - 1‖ ≤ ∏ i ∈ s, (1 + ‖u i‖) - 1` in any `SeminormedCommRing`.
-* `Finset.norm_prod_one_sub_sub_one_le_prod_one_add_norm_sub_one`: subtracted-term variant for
-  `∏ i ∈ s, (1 - u i)`.
-* `Finset.norm_prod_one_add_le_prod_one_add_norm`: `‖∏ i ∈ s, (1 + u i)‖ ≤ ∏ i ∈ s, (1 + ‖u i‖)`
-  under `NormOneClass`.
-* `Finset.norm_prod_le_exp_sum_mul`: factor bounds `‖x i‖ ≤ exp (K i t)` give
-  `‖∏ i ∈ s, x i‖ ≤ exp ((∑ i ∈ s, K i) t)` under `NormOneClass`.
-* `TauCeti.norm_pow_sub_one_le`: the power case `‖xⁿ - 1‖ ≤ (1 + ‖x - 1‖)ⁿ - 1`, in any
-  seminormed ring.
-* `TauCeti.norm_one_add_pow_sub_one_le_mul_exp`: `‖(1 + z)ⁿ - 1‖ ≤ n ‖z‖ exp (n ‖z‖)`, in any
-  seminormed ring.
-* `TauCeti.norm_one_add_pow_sub_one_le_of_mul_norm_le`: if `n ‖z‖ ≤ A`, then
-  `‖(1 + z)ⁿ - 1‖ ≤ A exp A`.
-* `HasProd.norm_le_exp_of_sum_le`: exponential norm bound for a supplied infinite product from
-  factor bounds `‖f i‖ ≤ exp (b i)` and finite-sum bounds `∑ i ∈ s, b i ≤ B`.
-* `TauCeti.norm_tprod_one_add_sub_one_le_tprod_one_add_norm_sub_one`: sharp infinite-product
-  distance-to-one majorant in any `SeminormedCommRing`.
-* `TauCeti.norm_tprod_one_add_le_tprod_one_add_norm`: sharp infinite-product norm bound under
-  `NormOneClass`.
-* `TauCeti.norm_tprod_le_exp_of_sum_le`: totalized infinite-product norm bound from factor bounds
-  `‖f i‖ ≤ exp (b i)` and finite-sum bounds `∑ i ∈ s, b i ≤ B`.
-* `TauCeti.norm_tprod_one_add_le_exp_tsum`, `TauCeti.norm_tprod_one_add_sub_one_le`: exponential
-  upper bounds in terms of `exp (∑' i, ‖f i‖)`.
-* `TauCeti.tprod_one_add_eq_zero_iff`, `TauCeti.tprod_one_sub_eq_zero_iff`: an absolutely
-  convergent product `∏' i, (1 ± f i)` vanishes if and only if one factor vanishes.
-* `TauCeti.prod_mul_tprod_compl_one_add`: finite-head times cofinite-tail factorization of an
-  absolutely convergent product `∏' i, (1 + f i)` in any complete normed commutative ring.
+* {forward}`Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one`: sharp finite-product
+  majorant $`\|\prod_{i \in s} (1 + u(i)) - 1\| \le \prod_{i \in s} (1 + \|u(i)\|) - 1` in any
+  {name}`SeminormedCommRing`.
+* {forward}`Finset.norm_prod_one_sub_sub_one_le_prod_one_add_norm_sub_one`: subtracted-term variant
+  for $`\prod_{i \in s} (1 - u(i))`.
+* {forward}`Finset.norm_prod_one_add_le_prod_one_add_norm`:
+  $`\|\prod_{i \in s} (1 + u(i))\| \le \prod_{i \in s} (1 + \|u(i)\|)` under {name}`NormOneClass`.
+* {forward}`Finset.norm_prod_le_exp_sum_mul`: factor bounds $`\|x i\| \le \exp (K i t)` give
+  $`\|\prod_{i \in s} x(i)\| \le \exp((\sum_{i \in s} K(i))\, t)` under {name}`NormOneClass`.
+* {forward}`TauCeti.norm_pow_sub_one_le`: the power case $`\|x^n - 1\| \le (1 + \|x - 1\|)^n - 1`,
+  in any seminormed ring.
+* {forward}`TauCeti.norm_one_add_pow_sub_one_le_mul_exp`:
+  $`\|(1 + z)^n - 1\| \le n \|z\| \exp (n \|z\|)`, in any seminormed ring.
+* {forward}`TauCeti.norm_one_add_pow_sub_one_le_of_mul_norm_le`: if $`n \|z\| \le A`, then
+  $`\|(1 + z)^n - 1\| \le A \exp A`.
+* {forward}`HasProd.norm_le_exp_of_sum_le`: exponential norm bound for a supplied infinite product
+  from factor bounds $`\|f i\| \le \exp (b i)` and finite-sum bounds $`\sum_{i \in s} b(i) \le B`.
+* {forward}`TauCeti.norm_tprod_one_add_sub_one_le_tprod_one_add_norm_sub_one`: sharp
+  infinite-product distance-to-one majorant in any {name}`SeminormedCommRing`.
+* {forward}`TauCeti.norm_tprod_one_add_le_tprod_one_add_norm`: sharp infinite-product norm bound
+  under {name}`NormOneClass`.
+* {forward}`TauCeti.norm_tprod_le_exp_of_sum_le`: totalized infinite-product norm bound from factor
+  bounds $`\|f i\| \le \exp (b i)` and finite-sum bounds $`\sum_{i \in s} b(i) \le B`.
+* {forward}`TauCeti.norm_tprod_one_add_le_exp_tsum`,
+  {forward}`TauCeti.norm_tprod_one_add_sub_one_le`: exponential upper bounds in terms of
+  $`\exp(\sum'_i \|f(i)\|)`.
+* {forward}`TauCeti.tprod_one_add_eq_zero_iff`, {forward}`TauCeti.tprod_one_sub_eq_zero_iff`: an
+  absolutely convergent product $`\prod'_i (1 \pm f(i))` vanishes if and only if one factor
+  vanishes.
+* {forward}`TauCeti.prod_mul_tprod_compl_one_add`: finite-head times cofinite-tail factorization of
+  an absolutely convergent product $`\prod'_i (1 + f(i))` in any complete normed commutative ring.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Proposition 14.2.
+* A. Rainer, _Advanced Complex Analysis_, Proposition 14.2.
 -/
 
 public section
@@ -83,8 +91,8 @@ section SeminormedCommRing
 
 variable {ι R : Type*} [SeminormedCommRing R]
 
-/-- **Sharp finite-product majorant.** For every finite family in a seminormed commutative ring,
-`‖∏ i ∈ s, (1 + u i) - 1‖ ≤ ∏ i ∈ s, (1 + ‖u i‖) - 1`, with no condition on `‖1‖` and no
+/-- *Sharp finite-product majorant.* For every finite family in a seminormed commutative ring,
+{lean}`‖∏ i ∈ s, (1 + u i) - 1‖ ≤ ∏ i ∈ s, (1 + ‖u i‖) - 1`, with no condition on $`\|1\|` and no
 nonvanishing assumption on the factors. -/
 theorem norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one (s : Finset ι) (u : ι → R) :
     ‖∏ i ∈ s, (1 + u i) - 1‖ ≤ ∏ i ∈ s, (1 + ‖u i‖) - 1 := by
@@ -104,14 +112,14 @@ theorem norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one (s : Finset ι) (
           exact (norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left ih (norm_nonneg _))
       _ = (1 + ‖u a‖) * (∏ i ∈ s, (1 + ‖u i‖)) - 1 := by ring
 
-/-- Subtracted-term form of `Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one`:
-`‖∏ i ∈ s, (1 - u i) - 1‖ ≤ ∏ i ∈ s, (1 + ‖u i‖) - 1` in any seminormed commutative ring. -/
+/-- Subtracted-term form of {name}`Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one`:
+{lean}`‖∏ i ∈ s, (1 - u i) - 1‖ ≤ ∏ i ∈ s, (1 + ‖u i‖) - 1` in any seminormed commutative ring. -/
 theorem norm_prod_one_sub_sub_one_le_prod_one_add_norm_sub_one (s : Finset ι) (u : ι → R) :
     ‖∏ i ∈ s, (1 - u i) - 1‖ ≤ ∏ i ∈ s, (1 + ‖u i‖) - 1 := by
   simpa [sub_eq_add_neg] using s.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one (-u)
 
-/-- In a seminormed commutative ring with `‖1‖ = 1`,
-`‖∏ i ∈ s, (1 + u i)‖ ≤ ∏ i ∈ s, (1 + ‖u i‖)`. -/
+/-- In a seminormed commutative ring with $`\|1\| = 1`,
+{lean}`‖∏ i ∈ s, (1 + u i)‖ ≤ ∏ i ∈ s, (1 + ‖u i‖)`. -/
 theorem norm_prod_one_add_le_prod_one_add_norm [NormOneClass R] (s : Finset ι) (u : ι → R) :
     ‖∏ i ∈ s, (1 + u i)‖ ≤ ∏ i ∈ s, (1 + ‖u i‖) := by
   have h := s.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one u
@@ -119,7 +127,7 @@ theorem norm_prod_one_add_le_prod_one_add_norm [NormOneClass R] (s : Finset ι) 
   rw [norm_one] at h1
   linarith
 
-/-- Exponential bounds `‖x i‖ ≤ exp (K i * t)` multiply over a finite product, adding the
+/-- Exponential bounds $`\|x(i)\| \le \exp(K(i) \cdot t)` multiply over a finite product, adding the
 constants. -/
 theorem norm_prod_le_exp_sum_mul [NormOneClass R] (s : Finset ι) {x : ι → R} {K : ι → ℝ} {t : ℝ}
     (h : ∀ i ∈ s, ‖x i‖ ≤ Real.exp (K i * t)) :
@@ -132,8 +140,8 @@ end SeminormedCommRing
 
 end Finset
 
-/-- A supplied infinite product has norm at most `exp B` if each factor has norm at most
-`exp (b i)` and every finite sum of the real exponents is at most `B`. -/
+/-- A supplied infinite product has norm at most $`\exp B` if each factor has norm at most
+$`\exp(b(i))` and every finite sum of the real exponents is at most {lean}`B`. -/
 theorem HasProd.norm_le_exp_of_sum_le {ι R : Type*} [SeminormedCommRing R] [NormOneClass R]
     {f : ι → R} {a : R} (hf : HasProd f a) {b : ι → ℝ} {B : ℝ}
     (hb : ∀ i, ‖f i‖ ≤ Real.exp (b i))
@@ -146,10 +154,10 @@ theorem HasProd.norm_le_exp_of_sum_le {ι R : Type*} [SeminormedCommRing R] [Nor
 
 namespace TauCeti
 
-/-- **The distance of a power from one.** In any seminormed ring,
-`‖xⁿ - 1‖ ≤ (1 + ‖x - 1‖)ⁿ - 1`. This is the finite-product majorant
-`Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one` for `n` equal factors
-`1 + (x - 1)`, without commutativity. -/
+/-- *The distance of a power from one.* In any seminormed ring,
+$`\|x^n - 1\| \le (1 + \|x - 1\|)^n - 1`. This is the finite-product majorant
+{name}`Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one` for {lean}`n` equal factors
+$`1 + (x - 1)`, without commutativity. -/
 theorem norm_pow_sub_one_le {R : Type*} [SeminormedRing R] (x : R) (n : ℕ) :
     ‖x ^ n - 1‖ ≤ (1 + ‖x - 1‖) ^ n - 1 := by
   induction n with
@@ -163,8 +171,8 @@ theorem norm_pow_sub_one_le {R : Type*} [SeminormedRing R] (x : R) (n : ℕ) :
           exact (norm_mul_le _ _).trans (by gcongr)
       _ = (1 + ‖x - 1‖) ^ (n + 1) - 1 := by ring
 
-/-- **The distance of a power of `1 + z` from one.** In any seminormed ring,
-`‖(1 + z)ⁿ - 1‖ ≤ n ‖z‖ exp (n ‖z‖)`. -/
+/-- *The distance of a power of $`1 + z` from one.* In any seminormed ring,
+$`\|(1 + z)^n - 1\| \le n \|z\| \exp (n \|z\|)`. -/
 theorem norm_one_add_pow_sub_one_le_mul_exp {R : Type*} [SeminormedRing R] (z : R) (n : ℕ) :
     ‖(1 + z) ^ n - 1‖ ≤ n * ‖z‖ * Real.exp (n * ‖z‖) := by
   have hpow : (1 + ‖z‖) ^ n ≤ Real.exp (n * ‖z‖) := by
@@ -181,7 +189,7 @@ theorem norm_one_add_pow_sub_one_le_mul_exp {R : Type*} [SeminormedRing R] (z : 
     _ ≤ Real.exp (n * ‖z‖) - 1 := sub_le_sub_right hpow 1
     _ ≤ n * ‖z‖ * Real.exp (n * ‖z‖) := hexp
 
-/-- In any seminormed ring, if `n ‖z‖ ≤ A`, then `‖(1 + z)ⁿ - 1‖ ≤ A exp A`. -/
+/-- In any seminormed ring, if $`n \|z\| \le A`, then $`\|(1 + z)^n - 1\| \le A \exp A`. -/
 theorem norm_one_add_pow_sub_one_le_of_mul_norm_le {R : Type*} [SeminormedRing R] {z : R}
     {n : ℕ} {A : ℝ} (h : n * ‖z‖ ≤ A) : ‖(1 + z) ^ n - 1‖ ≤ A * Real.exp A :=
   (norm_one_add_pow_sub_one_le_mul_exp z n).trans
@@ -192,9 +200,9 @@ section SeminormedCommRing
 
 variable {ι R : Type*} [SeminormedCommRing R]
 
-/-- **Sharp infinite-product distance-to-one majorant.** In a seminormed commutative ring,
-`‖∏' i, (1 + f i) - 1‖ ≤ (∏' i, (1 + ‖f i‖)) - 1` whenever `∑' i, ‖f i‖` converges, with no
-condition on `‖1‖`. -/
+/-- *Sharp infinite-product distance-to-one majorant.* In a seminormed commutative ring,
+{lean}`‖∏' i, (1 + f i) - 1‖ ≤ (∏' i, (1 + ‖f i‖)) - 1` whenever {lean}`∑' i, ‖f i‖` converges, with
+no condition on $`\|1\|`. -/
 theorem norm_tprod_one_add_sub_one_le_tprod_one_add_norm_sub_one {f : ι → R}
     (hf : Summable fun i ↦ ‖f i‖) :
     ‖∏' i, (1 + f i) - 1‖ ≤ (∏' i, (1 + ‖f i‖)) - 1 := by
@@ -209,8 +217,8 @@ theorem norm_tprod_one_add_sub_one_le_tprod_one_add_norm_sub_one {f : ι → R}
 
 variable [NormOneClass R]
 
-/-- In a seminormed commutative ring with `‖1‖ = 1`,
-`‖∏' i, (1 + f i)‖ ≤ ∏' i, (1 + ‖f i‖)` whenever `∑' i, ‖f i‖` converges. -/
+/-- In a seminormed commutative ring with $`\|1\| = 1`,
+{lean}`‖∏' i, (1 + f i)‖ ≤ ∏' i, (1 + ‖f i‖)` whenever {lean}`∑' i, ‖f i‖` converges. -/
 theorem norm_tprod_one_add_le_tprod_one_add_norm {f : ι → R}
     (hf : Summable fun i ↦ ‖f i‖) :
     ‖∏' i, (1 + f i)‖ ≤ ∏' i, (1 + ‖f i‖) := by
@@ -223,8 +231,8 @@ theorem norm_tprod_one_add_le_tprod_one_add_norm {f : ι → R}
     simpa using Finset.prod_le_prod₀ (s := s) (f := fun _ ↦ (1 : ℝ)) (g := fun i ↦ 1 + ‖f i‖)
       (fun _ _ ↦ zero_le_one) fun i _ ↦ le_add_of_nonneg_right (norm_nonneg (f i))
 
-/-- The totalized infinite product has norm at most `exp B` if each factor has norm at most
-`exp (b i)` and every finite sum of the real exponents is at most `B`. -/
+/-- The totalized infinite product has norm at most $`\exp B` if each factor has norm at most
+$`\exp(b(i))` and every finite sum of the real exponents is at most {lean}`B`. -/
 theorem norm_tprod_le_exp_of_sum_le {f : ι → R} {b : ι → ℝ} {B : ℝ}
     (hb : ∀ i, ‖f i‖ ≤ Real.exp (b i))
     (hB : ∀ s : Finset ι, ∑ i ∈ s, b i ≤ B) : ‖∏' i, f i‖ ≤ Real.exp B := by
@@ -233,8 +241,8 @@ theorem norm_tprod_le_exp_of_sum_le {f : ι → R} {b : ι → ℝ} {B : ℝ}
   · rw [tprod_eq_one_of_not_multipliable h, norm_one]
     exact Real.one_le_exp (by simpa using hB ∅)
 
-/-- In a seminormed commutative ring, `‖∏' i, (1 + f i)‖ ≤ exp (∑' i, ‖f i‖)` whenever
-`‖f i‖` is summable. -/
+/-- In a seminormed commutative ring, $`\|\prod'_i (1 + f(i))\| \le \exp(\sum'_i \|f(i)\|)` whenever
+$`\|f i\|` is summable. -/
 theorem norm_tprod_one_add_le_exp_tsum {f : ι → R} (hf : Summable fun i ↦ ‖f i‖) :
     ‖∏' i, (1 + f i)‖ ≤ Real.exp (∑' i, ‖f i‖) := by
   refine norm_tprod_le_exp_of_sum_le (b := fun i ↦ ‖f i‖) ?_ ?_
@@ -250,8 +258,8 @@ section NormedCommRing
 
 variable {ι R : Type*} [NormedCommRing R] [NormOneClass R]
 
-/-- In a normed commutative ring, `‖∏' i, (1 + f i) - 1‖ ≤ exp (∑' i, ‖f i‖) - 1` whenever the
-norms `‖f i‖` are summable. -/
+/-- In a normed commutative ring, $`\|\prod'_i (1 + f(i)) - 1\| \le \exp(\sum'_i \|f(i)\|) - 1`
+whenever the norms $`\|f i\|` are summable. -/
 theorem norm_tprod_one_add_sub_one_le {f : ι → R} (hf : Summable fun i ↦ ‖f i‖) :
     ‖∏' i, (1 + f i) - 1‖ ≤ Real.exp (∑' i, ‖f i‖) - 1 := by
   by_cases h : Multipliable fun i ↦ 1 + f i
@@ -262,7 +270,7 @@ theorem norm_tprod_one_add_sub_one_le {f : ι → R} (hf : Summable fun i ↦ �
     exact Real.one_le_exp (tsum_nonneg fun _ ↦ norm_nonneg _)
 
 /-- In a complete normed commutative ring with multiplicative norm, an absolutely convergent
-product `∏' i, (1 + f i)` vanishes if and only if one of its factors vanishes. -/
+product {lean}`∏' i, (1 + f i)` vanishes if and only if one of its factors vanishes. -/
 theorem tprod_one_add_eq_zero_iff [CompleteSpace R] [NormMulClass R] {f : ι → R}
     (hf : Summable fun i ↦ ‖f i‖) :
     (∏' i, (1 + f i)) = 0 ↔ ∃ i, 1 + f i = 0 := by
@@ -270,8 +278,8 @@ theorem tprod_one_add_eq_zero_iff [CompleteSpace R] [NormMulClass R] {f : ι →
   by_contra! hne
   exact tprod_one_add_ne_zero_of_summable hne hf h
 
-/-- Subtracted-term form of `TauCeti.tprod_one_add_eq_zero_iff`: an absolutely convergent product
-`∏' i, (1 - f i)` vanishes if and only if `f i = 1` for some `i`. -/
+/-- Subtracted-term form of {name}`TauCeti.tprod_one_add_eq_zero_iff`: an absolutely convergent
+product {lean}`∏' i, (1 - f i)` vanishes if and only if $`f(i) = 1` for some $`i`. -/
 theorem tprod_one_sub_eq_zero_iff [CompleteSpace R] [NormMulClass R] {f : ι → R}
     (hf : Summable fun i ↦ ‖f i‖) :
     (∏' i, (1 - f i)) = 0 ↔ ∃ i, f i = 1 := by
@@ -279,9 +287,9 @@ theorem tprod_one_sub_eq_zero_iff [CompleteSpace R] [NormMulClass R] {f : ι →
   simp only [← sub_eq_add_neg, sub_eq_zero, eq_comm (a := (1 : R))] at h
   exact h
 
-/-- In a complete normed commutative ring, any absolutely convergent product `∏' i, (1 + f i)`
-splits into the finite product over `t : Finset ι` times the complementary infinite product over
-`{i // i ∉ t}`, even when factors in `t` vanish. -/
+/-- In a complete normed commutative ring, any absolutely convergent product {lean}`∏' i, (1 + f i)`
+splits into the finite product over {lean}`t : Finset ι` times the complementary infinite product
+over {lean}`{i // i ∉ t}`, even when factors in {lean}`t` vanish. -/
 theorem prod_mul_tprod_compl_one_add [CompleteSpace R] {f : ι → R}
     (hf : Summable fun i ↦ ‖f i‖) (t : Finset ι) :
     (∏ i ∈ t, (1 + f i)) * (∏' i : {i // i ∉ t}, (1 + f i)) = ∏' i, (1 + f i) := by
@@ -301,9 +309,9 @@ end TauCeti
 
 /-! ### Examples
 
-The sharp bound `Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one` is an equality at
-`u = ![1, 1]` (where both sides equal `3`, strictly below `exp 2 - 1`) and at `u = ![-1, 0]`
-(where a factor vanishes and both sides equal `1`). -/
+The sharp bound {forward}`Finset.norm_prod_one_add_sub_one_le_prod_one_add_norm_sub_one` is an
+equality at {forward_lean}`u = ![1, 1]` (where both sides equal $`3`, strictly below $`\exp 2 - 1`)
+and at {forward_lean}`u = ![-1, 0]` (where a factor vanishes and both sides equal $`1`). -/
 
 example :
     ‖∏ i : Fin 2, (1 + (![1, 1] i : ℂ)) - 1‖ = 3 ∧

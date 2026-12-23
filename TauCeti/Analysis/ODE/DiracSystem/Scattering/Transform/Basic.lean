@@ -8,40 +8,45 @@ module
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering
 import TauCeti.Analysis.ODE.Propagator.Translate
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenation, translation, modulation and dilation of the scattering matrix
 
-For a potential `q : ℝ → ℂ`, the scattering matrix `G_q(t, z)` (`TauCeti.diracScatteringMatrix`)
-and the scattering functions `a = (G_q)₂₂`, `b = (G_q)₂₁` transform as follows, with the gauge
-`D(s) = diag(e^{-isz}, e^{isz})`.
+For a potential $`q : \mathbb{R} \to \mathbb{C}`, the scattering matrix $`G_q(t, z)`
+({name}`TauCeti.diracScatteringMatrix`) and the scattering functions $`a = (G_q)_{22}`,
+$`b = (G_q)_{21}` transform as follows, with the gauge
+$`D(s) = \operatorname{diag}(e^{-isz}, e^{isz})`.
 
 ## Main results
 
-* `TauCeti.diracScatteringMatrix_eq_mul`: **concatenation**, for `0, s, t` in an interval on
-  which `q` is integrable,
-  `G_q(t, z) = D(s) G_{q(s + ·)}(t - s, z) D(s)⁻¹ G_q(s, z)`; in terms of the scattering functions
-  `(a₁, b₁)` of `q` at time `s` and `(a₂, b₂)` of `q(s + ·)` at time `t - s`,
-  `b_q(t) = e^{2isz} b₂ a₁# + a₂ b₁` and `a_q(t) = e^{2isz} b₂ b₁# + a₂ a₁`
-  (`TauCeti.diracScatteringB_eq_add`, `TauCeti.diracScatteringA_eq_add`);
-* `TauCeti.diracScatteringMatrix_indicator_comp_sub`: **translation**, for `t₀ ≥ 0` and
-  `q^{t₀}(u) = q(u - t₀) 1_{u ≥ t₀}`, `G_{q^{t₀}}(t + t₀, z) = D(t₀) G_q(t, z) D(t₀)⁻¹`, so
-  `a_{q^{t₀}}(t + t₀, z) = a_q(t, z)` and `b_{q^{t₀}}(t + t₀, z) = e^{2it₀z} b_q(t, z)`;
-* `TauCeti.diracScatteringMatrix_mul_exp`: **modulation**, `G_{q e^{2iξ·}}(t, z) = G_q(t, z + ξ)`
-  for `ξ ∈ ℝ`;
-* `TauCeti.diracScatteringMatrix_mul_comp_mul`: **dilation**, `G_{c q(c ·)}(t, z) = G_q(c t, z / c)`
-  for every real `c`.
+* {forward}`TauCeti.diracScatteringMatrix_eq_mul`: *concatenation*, for $`0, s, t` in an interval on
+  which $`q` is integrable, $`G_q(t, z) = D(s) G_{q(s + \cdot)}(t - s, z) D(s)^{-1} G_q(s, z)`; in
+  terms of the scattering functions $`(a_1, b_1)` of $`q` at time $`s` and $`(a_2, b_2)` of
+  $`q(s + \cdot)` at time $`t - s`, $`b_q(t) = e^{2isz} b_2 a_1^{\#} + a_2 b_1` and
+  $`a_q(t) = e^{2isz} b_2 b_1^{\#} + a_2 a_1` ({forward}`TauCeti.diracScatteringB_eq_add`,
+  {forward}`TauCeti.diracScatteringA_eq_add`);
+* {forward}`TauCeti.diracScatteringMatrix_indicator_comp_sub`: *translation*, for $`t_0 \ge 0` and
+  $`q^{t_0}(u) = q(u - t_0) 1_{u \ge t_0}`,
+  $`G_{q^{t_0}}(t + t_0, z) = D(t_0) G_q(t, z) D(t_0)^{-1}`, so
+  $`a_{q^{t_0}}(t + t_0, z) = a_q(t, z)` and $`b_{q^{t_0}}(t + t_0, z) = e^{2it_0z} b_q(t, z)`;
+* {forward}`TauCeti.diracScatteringMatrix_mul_exp`: *modulation*,
+  $`G_{q e^{2i\xi\cdot}}(t, z) = G_q(t, z + \xi)` for $`\xi \in \mathbb{R}`;
+* {forward}`TauCeti.diracScatteringMatrix_mul_comp_mul`: *dilation*,
+  $`G_{c q(c \cdot)}(t, z) = G_q(c t, z / c)` for every real $`c`.
 
 ## Implementation notes
 
-Modulation is an identity of coefficients. Concatenation is the cocycle identity of the
-propagator together with `P(u + s) = D(s) P_{q(s + ·)}(u) D(s)⁻¹` for the scattering coefficient
-`P`, translation of time (`TauCeti.propagator_comp_add_right`) and conjugation of the coefficient
-(`TauCeti.propagator_mul_mul`). Dilation is `TauCeti.propagator_smul_comp_mul_left`.
+Modulation is an identity of coefficients. Concatenation is the cocycle identity of the propagator
+together with $`P(u + s) = D(s) P_{q(s + \cdot)}(u) D(s)^{-1}` for the scattering coefficient $`P`,
+translation of time ({name}`TauCeti.propagator_comp_add_right`) and conjugation of the coefficient
+({name}`TauCeti.propagator_mul_mul`). Dilation is {name}`TauCeti.propagator_smul_comp_mul_left`.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -54,17 +59,18 @@ namespace TauCeti
 
 variable {q : ℝ → ℂ} {a b c s t : ℝ}
 
-/-- `e^{w s z} e^{w s z'} = e^{w s (z + z')}`, in the form used for the coefficients. -/
+/-- $`e^{w s z} e^{w s z'} = e^{w s (z + z')}`, in the form used for the coefficients. -/
 private theorem exp_mul_exp_mul (w z z' : ℂ) (s : ℝ) :
     exp (w * (s * z)) * exp (w * (s * z')) = exp (w * (s * (z + z'))) := by
   rw [← exp_add]; ring_nf
 
-/-- `e^{2isz} = e^{isz} e^{isz}`. -/
+/-- $`e^{2isz} = e^{isz} e^{isz}`. -/
 private theorem exp_two_mul_I_mul (z : ℂ) (s : ℝ) :
     exp (2 * I * (s * z)) = exp (I * (s * z)) * exp (I * (s * z)) := by
   rw [exp_mul_exp_mul]; ring_nf
 
-/-- The gauge `diag(e^{-isz}, e^{isz})` and `diag(e^{isz}, e^{-isz})` are mutually inverse. -/
+/-- The gauge $`\operatorname{diag}(e^{-isz}, e^{isz})` and
+$`\operatorname{diag}(e^{isz}, e^{-isz})` are mutually inverse. -/
 private theorem gauge_mul_gauge (z : ℂ) (s : ℝ) :
     !![exp (-I * (s * z)), 0; 0, exp (I * (s * z))] *
       !![exp (I * (s * z)), 0; 0, exp (-I * (s * z))] = 1 ∧
@@ -72,7 +78,7 @@ private theorem gauge_mul_gauge (z : ℂ) (s : ℝ) :
       !![exp (-I * (s * z)), 0; 0, exp (I * (s * z))] = 1 := by
   constructor <;> ext i j <;> fin_cases i <;> fin_cases j <;> simp [← exp_add]
 
-/-- Conjugating by the gauge multiplies the lower left entry by `e^{2isz}`. -/
+/-- Conjugating by the gauge multiplies the lower left entry by $`e^{2isz}`. -/
 private theorem gauge_mul_mul_gauge_apply_one_zero (M : Matrix (Fin 2) (Fin 2) ℂ) (z : ℂ)
     (s : ℝ) :
     (!![exp (-I * (s * z)), 0; 0, exp (I * (s * z))] * M *
@@ -91,7 +97,7 @@ private theorem gauge_mul_mul_gauge_apply_one_one (M : Matrix (Fin 2) (Fin 2) �
     add_zero, zero_add]
   field_simp
 
-/-- **Modulation.** For `ξ ∈ ℝ`, `G_{q e^{2iξ·}}(t, z) = G_q(t, z + ξ)`. -/
+/-- *Modulation.* For $`\xi \in \mathbb{R}`, $`G_{q e^{2i\xi\cdot}}(t, z) = G_q(t, z + \xi)`. -/
 theorem diracScatteringMatrix_mul_exp (q : ℝ → ℂ) (ξ t : ℝ) (z : ℂ) :
     diracScatteringMatrix (fun u ↦ q u * exp (2 * I * (u * ξ))) t z =
       diracScatteringMatrix q t (z + ξ) := by
@@ -109,18 +115,21 @@ theorem diracScatteringMatrix_mul_exp (q : ℝ → ℂ) (ξ t : ℝ) (z : ℂ) :
   apply EquivLike.injective (toEuclideanCLM (n := Fin 2) (𝕜 := ℂ))
   simp only [toEuclideanCLM_diracScatteringMatrix, h]
 
-/-- **Modulation of `a`.** For `ξ ∈ ℝ`, `a_{q e^{2iξ·}}(t, z) = a_q(t, z + ξ)`. -/
+/-- *Modulation of $`a`.* For $`\xi \in \mathbb{R}`,
+$`a_{q e^{2i\xi\cdot}}(t, z) = a_q(t, z + \xi)`. -/
 theorem diracScatteringA_mul_exp (q : ℝ → ℂ) (ξ t : ℝ) (z : ℂ) :
     diracScatteringA (fun u ↦ q u * exp (2 * I * (u * ξ))) t z = diracScatteringA q t (z + ξ) := by
   rw [diracScatteringA_def, diracScatteringMatrix_mul_exp, diracScatteringA_def]
 
-/-- **Modulation of `b`.** For `ξ ∈ ℝ`, `b_{q e^{2iξ·}}(t, z) = b_q(t, z + ξ)`. -/
+/-- *Modulation of $`b`.* For $`\xi \in \mathbb{R}`,
+$`b_{q e^{2i\xi\cdot}}(t, z) = b_q(t, z + \xi)`. -/
 theorem diracScatteringB_mul_exp (q : ℝ → ℂ) (ξ t : ℝ) (z : ℂ) :
     diracScatteringB (fun u ↦ q u * exp (2 * I * (u * ξ))) t z = diracScatteringB q t (z + ξ) := by
   rw [diracScatteringB_def, diracScatteringMatrix_mul_exp, diracScatteringB_def]
 
-/-- **Concatenation.** If `q` is integrable on `[a, b]` and `0, s, t ∈ [a, b]`, then
-`G_q(t, z) = D(s) G_{q(s + ·)}(t - s, z) D(s)⁻¹ G_q(s, z)` with `D(s) = diag(e^{-isz}, e^{isz})`. -/
+/-- *Concatenation.* If {lean}`q` is integrable on $`[a, b]` and $`0, s, t \in [a, b]`, then
+$`G_q(t, z) = D(s) G_{q(s + \cdot)}(t - s, z) D(s)^{-1} G_q(s, z)` with
+$`D(s) = \operatorname{diag}(e^{-isz}, e^{isz})`. -/
 theorem diracScatteringMatrix_eq_mul (hq : IntegrableOn q (Icc a b)) (h0 : 0 ∈ Icc a b)
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) (z : ℂ) :
     diracScatteringMatrix q t z =
@@ -162,10 +171,10 @@ theorem diracScatteringMatrix_eq_mul (hq : IntegrableOn q (Icc a b)) (h0 : 0 ∈
     sub_add_cancel, zero_add, ContinuousLinearMap.mul_def,
     propagator_comp_propagator hP hs h0 ht]
 
-/-- **Concatenation of `b`.** If `q` is integrable on `[0, t]` and `s ∈ [0, t]`, then
-`b_q(t, z) = e^{2isz} b₂(t - s, z) a₁#(s, z) + a₂(t - s, z) b₁(s, z)`, where `(a₁, b₁)` are the
-scattering functions of `q`, `(a₂, b₂)` those of `q(s + ·)`, and
-`a₁#(s, z) = conj a₁(s, conj z)`. -/
+/-- *Concatenation of $`b`.* If {lean}`q` is integrable on $`[0, t]` and $`s \in [0, t]`, then
+$`b_q(t, z) = e^{2isz} b_2(t - s, z) a_1^{\#}(s, z) + a_2(t - s, z) b_1(s, z)`, where $`(a_1, b_1)`
+are the scattering functions of {lean}`q`, $`(a_2, b_2)` those of $`q(s + \cdot)`, and
+$`a_1^{\#}(s, z) = \overline{a_1(s, \overline{z})}`. -/
 theorem diracScatteringB_eq_add (hq : IntegrableOn q (Icc 0 t)) (hs : s ∈ Icc 0 t) (z : ℂ) :
     diracScatteringB q t z =
       exp (2 * I * (s * z)) * diracScatteringB (fun u ↦ q (s + u)) (t - s) z *
@@ -178,10 +187,10 @@ theorem diracScatteringB_eq_add (hq : IntegrableOn q (Icc 0 t)) (hs : s ∈ Icc 
     diracScatteringMatrix_apply_zero_zero hqs hs.1]
   simp only [diracScatteringA_def, diracScatteringB_def]
 
-/-- **Concatenation of `a`.** If `q` is integrable on `[0, t]` and `s ∈ [0, t]`, then
-`a_q(t, z) = e^{2isz} b₂(t - s, z) b₁#(s, z) + a₂(t - s, z) a₁(s, z)`, where `(a₁, b₁)` are the
-scattering functions of `q`, `(a₂, b₂)` those of `q(s + ·)`, and
-`b₁#(s, z) = conj b₁(s, conj z)`. -/
+/-- *Concatenation of $`a`.* If {lean}`q` is integrable on $`[0, t]` and $`s \in [0, t]`, then
+$`a_q(t, z) = e^{2isz} b_2(t - s, z) b_1^{\#}(s, z) + a_2(t - s, z) a_1(s, z)`, where $`(a_1, b_1)`
+are the scattering functions of {lean}`q`, $`(a_2, b_2)` those of $`q(s + \cdot)`, and
+$`b_1^{\#}(s, z) = \overline{b_1(s, \overline{z})}`. -/
 theorem diracScatteringA_eq_add (hq : IntegrableOn q (Icc 0 t)) (hs : s ∈ Icc 0 t) (z : ℂ) :
     diracScatteringA q t z =
       exp (2 * I * (s * z)) * diracScatteringB (fun u ↦ q (s + u)) (t - s) z *
@@ -194,9 +203,10 @@ theorem diracScatteringA_eq_add (hq : IntegrableOn q (Icc 0 t)) (hs : s ∈ Icc 
     diracScatteringMatrix_apply_zero_one hqs hs.1]
   simp only [diracScatteringA_def, diracScatteringB_def]
 
-/-- **Translation of the potential.** If `q` is integrable on `[0, t]`, `t ≥ 0` and `t₀ ≥ 0`, then
-the potential `q^{t₀}(u) = q(u - t₀) 1_{u ≥ t₀}` has
-`G_{q^{t₀}}(t + t₀, z) = D(t₀) G_q(t, z) D(t₀)⁻¹` with `D(t₀) = diag(e^{-it₀z}, e^{it₀z})`. -/
+/-- *Translation of the potential.* If {lean}`q` is integrable on $`[0, t]`, $`t \ge 0` and
+$`t_0 \ge 0`, then the potential $`q^{t_0}(u) = q(u - t_0) 1_{u \ge t_0}` has
+$`G_{q^{t_0}}(t + t_0, z) = D(t_0) G_q(t, z) D(t_0)^{-1}` with
+$`D(t_0) = \operatorname{diag}(e^{-it_0z}, e^{it_0z})`. -/
 theorem diracScatteringMatrix_indicator_comp_sub (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     {t₀ : ℝ} (ht₀ : 0 ≤ t₀) (z : ℂ) :
     diracScatteringMatrix ((Ici t₀).indicator fun u ↦ q (u - t₀)) (t + t₀) z =
@@ -231,8 +241,8 @@ theorem diracScatteringMatrix_indicator_comp_sub (hq : IntegrableOn q (Icc 0 t))
   rw [diracScatteringMatrix_eq_mul hq' ⟨le_rfl, hs.1.trans hs.2⟩ hs ⟨hs.1.trans hs.2, le_rfl⟩,
     hshift, hone, mul_one]
 
-/-- **Translation of `a`.** If `q` is integrable on `[0, t]`, `t ≥ 0` and `t₀ ≥ 0`, then
-`a_{q^{t₀}}(t + t₀, z) = a_q(t, z)` for `q^{t₀}(u) = q(u - t₀) 1_{u ≥ t₀}`. -/
+/-- *Translation of $`a`.* If {lean}`q` is integrable on $`[0, t]`, $`t \ge 0` and $`t_0 \ge 0`,
+then $`a_{q^{t_0}}(t + t_0, z) = a_q(t, z)` for $`q^{t_0}(u) = q(u - t_0) 1_{u \ge t_0}`. -/
 theorem diracScatteringA_indicator_comp_sub (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     {t₀ : ℝ} (ht₀ : 0 ≤ t₀) (z : ℂ) :
     diracScatteringA ((Ici t₀).indicator fun u ↦ q (u - t₀)) (t + t₀) z =
@@ -240,8 +250,9 @@ theorem diracScatteringA_indicator_comp_sub (hq : IntegrableOn q (Icc 0 t)) (ht 
   rw [diracScatteringA_def, diracScatteringMatrix_indicator_comp_sub hq ht ht₀,
     gauge_mul_mul_gauge_apply_one_one, diracScatteringA_def]
 
-/-- **Translation of `b`.** If `q` is integrable on `[0, t]`, `t ≥ 0` and `t₀ ≥ 0`, then
-`b_{q^{t₀}}(t + t₀, z) = e^{2it₀z} b_q(t, z)` for `q^{t₀}(u) = q(u - t₀) 1_{u ≥ t₀}`. -/
+/-- *Translation of $`b`.* If {lean}`q` is integrable on $`[0, t]`, $`t \ge 0` and $`t_0 \ge 0`,
+then $`b_{q^{t_0}}(t + t_0, z) = e^{2it_0z} b_q(t, z)` for $`q^{t_0}(u) = q(u - t_0) 1_{u \ge t_0}`.
+-/
 theorem diracScatteringB_indicator_comp_sub (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     {t₀ : ℝ} (ht₀ : 0 ≤ t₀) (z : ℂ) :
     diracScatteringB ((Ici t₀).indicator fun u ↦ q (u - t₀)) (t + t₀) z =
@@ -249,8 +260,8 @@ theorem diracScatteringB_indicator_comp_sub (hq : IntegrableOn q (Icc 0 t)) (ht 
   rw [diracScatteringB_def, diracScatteringMatrix_indicator_comp_sub hq ht ht₀,
     gauge_mul_mul_gauge_apply_one_zero, diracScatteringB_def]
 
-/-- **Dilation.** If `q` is integrable between `0` and `c t` for a real `c`, then
-`G_{c q(c ·)}(t, z) = G_q(c t, z / c)`. -/
+/-- *Dilation.* If {lean}`q` is integrable between $`0` and {lean}`c * t` for a real {lean}`c`, then
+$`G_{c q(c \cdot)}(t, z) = G_q(c t, z / c)`. -/
 theorem diracScatteringMatrix_mul_comp_mul (hq : IntegrableOn q (uIcc 0 (c * t))) (z : ℂ) :
     diracScatteringMatrix (fun u ↦ (c : ℂ) * q (c * u)) t z =
       diracScatteringMatrix q (c * t) (z / c) := by
@@ -278,14 +289,14 @@ theorem diracScatteringMatrix_mul_comp_mul (hq : IntegrableOn q (uIcc 0 (c * t))
     (integrableOn_toEuclideanCLM_diracScatteringCoeff hq (z / c)) c (by simp) right_mem_uIcc).trans
       (by rw [mul_zero])
 
-/-- **Dilation of `a`.** If `q` is integrable between `0` and `c t` for a real `c`, then
-`a_{c q(c ·)}(t, z) = a_q(c t, z / c)`. -/
+/-- *Dilation of $`a`.* If {lean}`q` is integrable between $`0` and {lean}`c * t` for a real
+{lean}`c`, then $`a_{c q(c \cdot)}(t, z) = a_q(c t, z / c)`. -/
 theorem diracScatteringA_mul_comp_mul (hq : IntegrableOn q (uIcc 0 (c * t))) (z : ℂ) :
     diracScatteringA (fun u ↦ (c : ℂ) * q (c * u)) t z = diracScatteringA q (c * t) (z / c) := by
   rw [diracScatteringA_def, diracScatteringMatrix_mul_comp_mul hq, diracScatteringA_def]
 
-/-- **Dilation of `b`.** If `q` is integrable between `0` and `c t` for a real `c`, then
-`b_{c q(c ·)}(t, z) = b_q(c t, z / c)`. -/
+/-- *Dilation of $`b`.* If {lean}`q` is integrable between $`0` and {lean}`c * t` for a real
+{lean}`c`, then $`b_{c q(c \cdot)}(t, z) = b_q(c t, z / c)`. -/
 theorem diracScatteringB_mul_comp_mul (hq : IntegrableOn q (uIcc 0 (c * t))) (z : ℂ) :
     diracScatteringB (fun u ↦ (c : ℂ) * q (c * u)) t z = diracScatteringB q (c * t) (z / c) := by
   rw [diracScatteringB_def, diracScatteringMatrix_mul_comp_mul hq, diracScatteringB_def]

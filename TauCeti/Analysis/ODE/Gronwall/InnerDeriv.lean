@@ -14,43 +14,50 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A norm bound from the radial part of the derivative
 
-Let `f` be a curve in a real inner product space, continuous on `[a, b]` with right derivative
-`f'` on `(a, b)`. If the radial part of the derivative is controlled by a rate `g`,
-`⟪f' x, f x⟫ ≤ g x ‖f x‖`, then
+Let $`f` be a curve in a real inner product space, continuous on $`[a, b]` with right derivative
+$`f'` on $`(a, b)`. If the radial part of the derivative is controlled by a rate $`g`,
+$`\langle f'(x), f(x)\rangle \le g(x) \|f(x)\|`, then
 
-`‖f b‖ ≤ ‖f a‖ + ∫ₐᵇ g`
+$`\|f(b)\| \le \|f(a)\| + \int_a^b g`
 
-(`TauCeti.enorm_le_enorm_add_lintegral_of_inner_deriv_right_le`). Formally
-`d/dx ‖f‖ = ⟪f', f⟫ / ‖f‖ ≤ g` where `f ≠ 0`; only the component of `f'` along `f` enters, so
-nothing is assumed of the tangential part of `f'`. This is the step of the energy method that
-turns `d/dt ‖θ‖² ≤ 2 ‖η‖ ‖θ‖` for the error `θ` of an evolution equation with defect `η` into
-`‖θ t‖ ≤ ‖θ 0‖ + ∫₀ᵗ ‖η‖`, with no square root of an integral, and the integrated form of the
-inequality is Ou-Iang's sharp bound `TauCeti.sq_add_le_add_integral_sq_of_sq_add_le`.
+({forward}`TauCeti.enorm_le_enorm_add_lintegral_of_inner_deriv_right_le`). Formally
+$`\frac{d}{dx} \|f\| = \langle f', f\rangle / \|f\| \le g` where $`f \ne 0`; only the component of
+$`f'` along $`f` enters, so nothing is assumed of the tangential part of $`f'`. This is the step of
+the energy method that turns $`\frac{d}{dt} \|\theta\|^2 \le 2 \|\eta\| \|\theta\|` for the error
+$`\theta` of an evolution equation with defect $`\eta` into
+$`\|\theta(t)\| \le \|\theta(0)\| + \int_0^t \|\eta\|`, with no square root of an integral, and the
+integrated form of the inequality is Ou-Iang's sharp bound
+{name (scope := "TauCeti.Analysis.ODE.Gronwall.Quadratic")}`TauCeti.sq_add_le_add_integral_sq_of_sq_add_le`.
 
-Applied through a norming functional, it bounds the increment of a curve in a real seminormed
-space by the integral of the norm of its derivative, `‖φ b - φ a‖ ≤ ∫ₐᵇ ‖φ'‖`
-(`TauCeti.enorm_sub_le_lintegral_of_hasDerivWithinAt`).
+Applied through a norming functional, it bounds the increment of a curve in a real seminormed space
+by the integral of the norm of its derivative,
+$`\|\varphi(b) - \varphi(a)\| \le \int_a^b \|\varphi'\|`
+({forward}`TauCeti.enorm_sub_le_lintegral_of_hasDerivWithinAt`).
 
-The statement is in `ℝ≥0∞` with a lower Lebesgue integral, so `g` need be neither measurable nor
-integrable: the bound is trivial when the integral is infinite.
+The statement is in $`\mathbb{R}\ge0\infty` with a lower Lebesgue integral, so $`g` need be neither
+measurable nor integrable: the bound is trivial when the integral is infinite.
 
 ## Proof route
 
-For `ε > 0`, `F = √(‖f‖² + ε²)` has right derivative `F' = ⟪f', f⟫ / F ≤ g`
-(`TauCeti.hasDerivWithinAt_sqrt_norm_sq_add_sq`). The right derivative
-`x ↦ derivWithin F (Ici x) x` is measurable (`measurable_derivWithin_Ici`), so its positive part
-is an integrable majorant of `F'` whose integral is at most `∫⁻ g`, and
-`sub_le_integral_of_hasDeriv_right_of_le` gives `F b - F a ≤ ∫⁻ g`. Then `‖f b‖ ≤ F b` and
-`F a ≤ ‖f a‖ + ε`.
+For $`\varepsilon > 0`, $`F = \sqrt{\|f\|^2 + \varepsilon^2}` has right derivative
+$`F' = \langle f', f\rangle / F \le g` ({forward}`TauCeti.hasDerivWithinAt_sqrt_norm_sq_add_sq`).
+The right derivative $`x \mapsto \operatorname{derivWithin}(F, \operatorname{Ici}(x), x)` is
+measurable ({name}`measurable_derivWithin_Ici`), so its positive part is an integrable majorant of
+$`F'` whose integral is at most $`\int^{-} g`, and
+{name (full := intervalIntegral.sub_le_integral_of_hasDeriv_right_of_le)}`sub_le_integral_of_hasDeriv_right_of_le`
+gives $`F(b) - F(a) \le \int^{-} g`. Then $`\|f b\| \le F b` and $`F a \le \|f a\| + \varepsilon`.
 
 ## References
 
-* V. Thomée, *Galerkin Finite Element Methods for Parabolic Problems*, 2nd ed., Springer, 2006,
-  the proof of Theorem 1.2, pp. 8–9, for the argument with `ε = 0`.
+* V. Thomée, _Galerkin Finite Element Methods for Parabolic Problems_, 2nd ed., Springer, 2006,
+  the proof of Theorem 1.2, pp. 8–9, for the argument with $`\varepsilon = 0`.
 -/
 
 public section
@@ -62,9 +69,10 @@ namespace TauCeti
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-/-- For `ε ≠ 0`, the regularized norm `√(‖f‖² + ε²)` of a curve `f` with derivative `f'` within
-`s` at `x` has derivative `⟪f', f x⟫ / √(‖f x‖² + ε²)` there. Unlike `‖f‖`, it is differentiable
-also where `f` vanishes. -/
+/-- For $`\varepsilon \ne 0`, the regularized norm $`\sqrt{\|f\|^2 + \varepsilon^2}` of a curve
+{lean}`f` with derivative {lean}`f'` within {lean}`s` at {lean}`x` has derivative
+$`\langle f', f(x)\rangle / \sqrt{\|f(x)\|^2 + \varepsilon^2}` there. Unlike $`\|f\|`, it is
+differentiable also where {lean}`f` vanishes. -/
 theorem hasDerivWithinAt_sqrt_norm_sq_add_sq {f : ℝ → H} {f' : H} {s : Set ℝ} {x ε : ℝ}
     (hε : ε ≠ 0) (hf : HasDerivWithinAt f f' s x) :
     HasDerivWithinAt (fun y ↦ √(‖f y‖ ^ 2 + ε ^ 2))
@@ -74,8 +82,8 @@ theorem hasDerivWithinAt_sqrt_norm_sq_add_sq {f : ℝ → H} {f' : H} {s : Set �
   rw [real_inner_comm]
   field_simp
 
-/-- The case `ε > 0` of `enorm_le_enorm_add_lintegral_of_inner_deriv_right_le`, for the
-regularized norm and a finite integral. -/
+/-- The case $`\varepsilon > 0` of {forward}`enorm_le_enorm_add_lintegral_of_inner_deriv_right_le`,
+for the regularized norm and a finite integral. -/
 private theorem sqrt_norm_sq_add_sq_le {f f' : ℝ → H} {g : ℝ → ℝ≥0∞} {a b ε : ℝ}
     (hab : a ≤ b) (hε : 0 < ε) (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ x ∈ Ioo a b, HasDerivWithinAt f (f' x) (Ioi x) x)
@@ -117,9 +125,9 @@ private theorem sqrt_norm_sq_add_sq_le {f f' : ℝ → H} {g : ℝ → ℝ≥0�
           ENNReal.toReal_ofReal (setIntegral_nonneg measurableSet_Icc fun _ _ ↦ le_max_right _ _)]
     _ ≤ (∫⁻ x in Icc a b, g x).toReal := ENNReal.toReal_mono hfin hle
 
-/-- **Norm bound from the radial part of the derivative.** If `f` is continuous on `[a, b]`, has
-right derivative `f'` on `(a, b)`, and `⟪f' x, f x⟫ ≤ g x ‖f x‖` there, then
-`‖f b‖ ≤ ‖f a‖ + ∫ₐᵇ g`. The rate `g` need not be measurable. -/
+/-- *Norm bound from the radial part of the derivative.* If {lean}`f` is continuous on $`[a, b]`,
+has right derivative {lean}`f'` on $`(a, b)`, and $`\langle f'(x), f(x)\rangle \le g(x) \|f(x)\|`
+there, then $`\|f(b)\| \le \|f(a)\| + \int_a^b g`. The rate {lean}`g` need not be measurable. -/
 theorem enorm_le_enorm_add_lintegral_of_inner_deriv_right_le {f f' : ℝ → H} {g : ℝ → ℝ≥0∞}
     {a b : ℝ} (hab : a ≤ b) (hf : ContinuousOn f (Icc a b))
     (hf' : ∀ x ∈ Ioo a b, HasDerivWithinAt f (f' x) (Ioi x) x)
@@ -137,8 +145,8 @@ theorem enorm_le_enorm_add_lintegral_of_inner_deriv_right_le {f f' : ℝ → H} 
     Real.sqrt_le_iff.2 ⟨by positivity, by nlinarith [norm_nonneg (f a)]⟩
   linarith
 
-/-- The increment of a curve in a real seminormed space, continuous on `[a, b]` with right
-derivative `φ'` on `(a, b)`, is bounded by `∫⁻_{[a, b]} ‖φ'‖`. -/
+/-- The increment of a curve in a real seminormed space, continuous on $`[a, b]` with right
+derivative {lean}`φ'` on $`(a, b)`, is bounded by $`\int^{-}_{[a, b]} \|\varphi'\|`. -/
 theorem enorm_sub_le_lintegral_of_hasDerivWithinAt {E : Type*} [SeminormedAddCommGroup E]
     [NormedSpace ℝ E] {φ φ' : ℝ → E} {a b : ℝ} (hab : a ≤ b) (hc : ContinuousOn φ (Icc a b))
     (hd : ∀ x ∈ Ioo a b, HasDerivWithinAt φ (φ' x) (Ioi x) x) :

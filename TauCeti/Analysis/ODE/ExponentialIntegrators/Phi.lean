@@ -12,19 +12,27 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.SpecialFunctions.Exponential
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import TauCeti.Analysis.Normed.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Phi-functions for exponential integrators
 
-In a complete real normed algebra, the functions `phi` satisfy the recurrence
-`phi k X = (1 / k!) • 1 + X * phi (k + 1) X`, which is used in exponential-integrator method steps.
-The integral defining `phi` at successor indices also transfers an exponential growth bound
-to a scalar `phi` bound and hence to a factorial bound.
-Each `phi k Y` commutes with every element that commutes with `Y`. On `ℝ`, each `phi k` is
-positive and monotone, `phi 1 x = (exp x - 1) / x` and `phi 2 x = (exp x - 1 - x) / x ^ 2` for
-`x ≠ 0`, and `phi (k + 1) x ≤ exp (max x 0) / (k + 1)!`.
+In a complete real normed algebra, the functions
+{forward (full := TauCeti.ExponentialIntegrators.phi)}`phi` satisfy the recurrence
+$`\operatorname{phi}(k, X) = \frac{1}{k!} \cdot 1 + X \cdot \operatorname{phi}(k + 1, X)`, which is
+used in exponential-integrator method steps. The integral defining
+{forward (full := TauCeti.ExponentialIntegrators.phi)}`phi` at successor indices also transfers an
+exponential growth bound to a scalar {forward (full := TauCeti.ExponentialIntegrators.phi)}`phi`
+bound and hence to a factorial bound. Each $`\operatorname{phi}(k, Y)` commutes with every element
+that commutes with $`Y`. On $`\mathbb{R}`, each $`\operatorname{phi}(k, \cdot)` is positive and
+monotone, {forward_lean (ns := TauCeti.ExponentialIntegrators)}`phi 1 x = (Real.exp x - 1) / x` and
+{forward_lean (ns := TauCeti.ExponentialIntegrators)}`phi 2 x = (Real.exp x - 1 - x) / x ^ 2` for
+$`x \ne 0`, and
+{forward_lean (ns := TauCeti.ExponentialIntegrators)}`phi (k + 1) x ≤ Real.exp (max x 0) / ((k + 1).factorial : ℝ)`.
 
-See Hochbruck and Ostermann, *Exponential integrators* (2010), equations (2.10) and (2.11).
+See Hochbruck and Ostermann, _Exponential integrators_ (2010), equations (2.10) and (2.11).
 -/
 
 public section
@@ -37,25 +45,26 @@ namespace TauCeti.ExponentialIntegrators
 
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A]
 
-/-- At index zero, `phi` is the exponential. At index `k + 1`, it is the integral
-of the exponential along the line from `X` to zero, weighted by `θ ^ k / k!`.
+/-- At index zero, {name}`phi` is the exponential. At index $`k + 1`, it is the integral
+of the exponential along the line from $`X` to zero, weighted by $`\theta^k / k!`.
 For an incomplete algebra, the integral is zero by the convention for the Bochner integral. -/
 def phi : ℕ → A → A
   | 0, X => exp X
   | k + 1, X => ∫ θ in (0 : ℝ)..1, (θ ^ k / (k.factorial : ℝ)) • exp ((1 - θ) • X)
 
-/-- At index zero, `phi` is the normed-algebra exponential. -/
+/-- At index zero, {name}`phi` is the normed-algebra exponential. -/
 @[simp] theorem phi_zero (X : A) : phi 0 X = exp X := by simp only [phi]
 
-/-- At a successor index, `phi` is the weighted exponential integral over the unit interval. -/
+/-- At a successor index, {name}`phi` is the weighted exponential integral over the unit interval.
+-/
 theorem phi_succ (k : ℕ) (X : A) :
     phi (k + 1) X =
       ∫ θ in (0 : ℝ)..1, (θ ^ k / (k.factorial : ℝ)) • exp ((1 - θ) • X) := by simp only [phi]
 
 attribute [local instance] TauCeti.normedAlgebraRatOfReal
 
-/-- The recurrence for `phi` in a complete real normed algebra, with multiplication by `X`
-on the left; no invertibility of `X` is required. -/
+/-- The recurrence for {name}`phi` in a complete real normed algebra, with multiplication by
+{lean}`X` on the left; no invertibility of {lean}`X` is required. -/
 theorem phi_eq_inv_factorial_smul_one_add_mul [CompleteSpace A] (k : ℕ) (X : A) :
     phi k X = ((k.factorial : ℝ)⁻¹) • (1 : A) + X * phi (k + 1) X := by
   let weight (t : ℝ) := t ^ k / (k.factorial : ℝ)
@@ -95,12 +104,13 @@ theorem phi_eq_inv_factorial_smul_one_add_mul [CompleteSpace A] (k : ℕ) (X : A
         (hwd.intervalIntegrable _ _) ((continuous_const.mul hc).neg.intervalIntegrable _ _)
   rw [← sub_neg_eq_add, hparts, sub_sub_cancel]
 
-/-- In a complete real normed algebra, `phi k` at zero is the reciprocal of `k!` times the unit. -/
+/-- In a complete real normed algebra, $`\operatorname{phi}(k, \cdot)` at zero is the reciprocal of
+$`k!` times the unit. -/
 @[simp] theorem phi_apply_zero [CompleteSpace A] (k : ℕ) :
     phi k (0 : A) = ((k.factorial : ℝ)⁻¹) • (1 : A) := by
   simpa only [zero_mul, add_zero] using phi_eq_inv_factorial_smul_one_add_mul k (0 : A)
 
-/-- If `X` commutes with `Y`, then `X` commutes with each `phi k Y`. -/
+/-- If {lean}`X` commutes with {lean}`Y`, then {lean}`X` commutes with each {lean}`phi k Y`. -/
 theorem _root_.Commute.phi_right {X Y : A} (h : Commute X Y) (k : ℕ) :
     Commute X (phi k Y) := by
   cases k with
@@ -118,9 +128,9 @@ theorem _root_.Commute.phi_right {X Y : A} (h : Commute X Y) (k : ℕ) :
     · rw [integral_of_not_completeSpace hA]
       exact Commute.zero_right X
 
-/-- An exponential bound along the segment from zero to `X` bounds `phi (k + 1) X`
-by the corresponding scalar `phi` at the growth rate. See Hochbruck and Ostermann,
-*Exponential integrators* (2010), Lemma 2.4, for boundedness under a growth estimate. -/
+/-- An exponential bound along the segment from zero to {lean}`X` bounds {lean}`phi (k + 1) X`
+by the corresponding scalar {name}`phi` at the growth rate. See Hochbruck and Ostermann,
+_Exponential integrators_ (2010), Lemma 2.4, for boundedness under a growth estimate. -/
 theorem norm_phi_succ_le (k : ℕ) (X : A) {M ω : ℝ}
     (h : ∀ s ∈ Set.Icc (0 : ℝ) 1, ‖exp (s • X)‖ ≤ M * Real.exp (ω * s)) :
     ‖phi (k + 1) X‖ ≤ M * phi (k + 1) ω := by
@@ -137,8 +147,8 @@ theorem norm_phi_succ_le (k : ℕ) (X : A) {M ω : ℝ}
   rw [norm_smul, Real.norm_of_nonneg hw, mul_left_comm M]
   simpa only [mul_comm (1 - t) ω] using mul_le_mul_of_nonneg_left (h _ hs) hw
 
-/-- An exponential bound along the segment from zero to `X` bounds `phi (k + 1) X`
-by the maximum of the scalar exponential bound divided by `(k + 1)!`. -/
+/-- An exponential bound along the segment from zero to {lean}`X` bounds {lean}`phi (k + 1) X`
+by the maximum of the scalar exponential bound divided by $`(k + 1)!`. -/
 theorem norm_phi_succ_le_exp (k : ℕ) (X : A) {M ω : ℝ}
     (h : ∀ s ∈ Set.Icc (0 : ℝ) 1, ‖exp (s • X)‖ ≤ M * Real.exp (ω * s)) :
     ‖phi (k + 1) X‖ ≤ M * Real.exp (max ω 0) / ((k + 1).factorial : ℝ) := by
@@ -156,16 +166,17 @@ theorem norm_phi_succ_le_exp (k : ℕ) (X : A) {M ω : ℝ}
   simpa only [phi_apply_zero, smul_eq_mul, mul_one, div_eq_mul_inv] using
     norm_phi_succ_le k X hconst
 
-/-! ### Real arguments -/
+/-! ## Real arguments -/
 
 section Real
 
-/-- On `ℝ`, `phi (k + 1) x` is the integral of `θ ^ k / k! * exp ((1 - θ) * x)` over `[0, 1]`. -/
+/-- On $`\mathbb{R}`, {lean}`phi (k + 1) x` is the integral of
+$`\theta^k / k! \cdot \exp ((1 - \theta) \cdot x)` over $`[0, 1]`. -/
 theorem phi_succ_eq_integral_mul_exp (k : ℕ) (x : ℝ) :
     phi (k + 1) x = ∫ θ in (0 : ℝ)..1, θ ^ k / (k.factorial : ℝ) * Real.exp ((1 - θ) * x) := by
   simp only [phi_succ, smul_eq_mul, ← Real.exp_eq_exp_ℝ]
 
-/-- Each `phi k` is positive on `ℝ`. -/
+/-- Each $`\operatorname{phi}(k, \cdot)` is positive on $`\mathbb{R}`. -/
 theorem phi_pos (k : ℕ) (x : ℝ) : 0 < phi k x := by
   cases k with
   | zero => simpa only [phi_zero, ← Real.exp_eq_exp_ℝ] using Real.exp_pos x
@@ -176,7 +187,7 @@ theorem phi_pos (k : ℕ) (x : ℝ) : 0 < phi k x := by
       (fun θ hθ ↦ mul_pos (div_pos (pow_pos hθ.1 k) (Nat.cast_pos.2 k.factorial_pos))
         (Real.exp_pos _)) zero_lt_one
 
-/-- Each `phi k` is monotone on `ℝ`. -/
+/-- Each $`\operatorname{phi}(k, \cdot)` is monotone on $`\mathbb{R}`. -/
 theorem phi_monotone (k : ℕ) : Monotone (phi k : ℝ → ℝ) := by
   intro x y hxy
   cases k with
@@ -190,7 +201,7 @@ theorem phi_monotone (k : ℕ) : Monotone (phi k : ℝ → ℝ) := by
     have h₁ : 0 ≤ 1 - θ := sub_nonneg.2 hθ.2
     gcongr
 
-/-- On `ℝ`, `phi 1 x = (exp x - 1) / x` for `x ≠ 0`. -/
+/-- On $`\mathbb{R}`, {lean}`phi 1 x = (exp x - 1) / x` for $`x \ne 0`. -/
 theorem phi_one_eq_div {x : ℝ} (hx : x ≠ 0) : phi 1 x = (Real.exp x - 1) / x := by
   have h := phi_eq_inv_factorial_smul_one_add_mul 0 x
   simp only [phi_zero, ← Real.exp_eq_exp_ℝ, Nat.factorial_zero, Nat.cast_one, inv_one,
@@ -198,7 +209,7 @@ theorem phi_one_eq_div {x : ℝ} (hx : x ≠ 0) : phi 1 x = (Real.exp x - 1) / x
   rw [eq_div_iff hx]
   linear_combination -h
 
-/-- On `ℝ`, `phi 2 x = (exp x - 1 - x) / x ^ 2` for `x ≠ 0`. -/
+/-- On $`\mathbb{R}`, {lean}`phi 2 x = (exp x - 1 - x) / x ^ 2` for $`x \ne 0`. -/
 theorem phi_two_eq_div {x : ℝ} (hx : x ≠ 0) :
     phi 2 x = (Real.exp x - 1 - x) / x ^ 2 := by
   have h₀ : phi 1 x * x = Real.exp x - 1 := by rw [phi_one_eq_div hx, div_mul_cancel₀ _ hx]
@@ -207,7 +218,9 @@ theorem phi_two_eq_div {x : ℝ} (hx : x ≠ 0) :
   rw [eq_div_iff (pow_ne_zero 2 hx)]
   linear_combination h₀ - x * h₁
 
-/-- On `ℝ`, `phi (k + 1) x ≤ exp (max x 0) / (k + 1)!`. -/
+/-- On $`\mathbb{R}`,
+{forward_lean (ns := TauCeti.ExponentialIntegrators)}`phi (k + 1) x ≤ Real.exp (max x 0) / ((k + 1).factorial : ℝ)`.
+-/
 theorem phi_succ_le_exp_max_div (k : ℕ) (x : ℝ) :
     phi (k + 1) x ≤ Real.exp (max x 0) / ((k + 1).factorial : ℝ) := by
   have h := norm_phi_succ_le_exp k x (M := 1) (ω := x) fun s _ ↦ by

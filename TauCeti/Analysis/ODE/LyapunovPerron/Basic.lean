@@ -17,86 +17,94 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Algebra.Group.Semiconj
 import TauCeti.Analysis.Normed.Operator.Exponential
 import TauCeti.Topology.ContinuousMap.Bounded.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lyapunov--Perron fixed point
 
-Let `A` be a bounded operator on a real Banach space `X` and let `P` be a bounded operator such
-that the linear flow `exp (t A)` damps `P v` exponentially in forward time and `v - P v`
-exponentially in backward time, with constant `K` and rate `α > 0`:
+Let $`A` be a bounded operator on a real Banach space $`X` and let $`P` be a bounded operator such
+that the linear flow $`\exp(t(A))` damps $`P v` exponentially in forward time and $`v - P v`
+exponentially in backward time, with constant $`K` and rate $`\alpha > 0`:
 
-`‖exp (t A) (P v)‖ ≤ K exp (-α t) ‖v‖` for `t ≥ 0`, and
-`‖exp (t A) (v - P v)‖ ≤ K exp (α t) ‖v‖` for `t ≤ 0`.
+$`\|\exp (t A) (P v)\| \le K \exp (-\alpha t) \|v\|` for $`t \ge 0`, and
+$`\|\exp (t A) (v - P v)\| \le K \exp (\alpha t) \|v\|` for $`t \le 0`.
 
-These are the two estimates carried by an exponential dichotomy of `y' = A y`, but nothing below
-needs `P` to be idempotent or to commute with `A`: they are used here purely as a forward and a
-backward exponential estimate, and `P v` and `v - P v` are not assumed to be the components of a
-splitting. For a globally `ε`-Lipschitz nonlinearity `N`, the *Lyapunov--Perron integral equation*
+These are the two estimates carried by an exponential dichotomy of $`y' = A y`, but nothing below
+needs $`P` to be idempotent or to commute with $`A`: they are used here purely as a forward and a
+backward exponential estimate, and $`P v` and $`v - P v` are not assumed to be the components of a
+splitting. For a globally $`\varepsilon`-Lipschitz nonlinearity $`N`, the _Lyapunov--Perron integral
+equation_
 
-`y t = exp (t A) (P ξ) + ∫₀ᵗ exp ((t - s) A) (P (N (y s))) ds
-  - ∫ₜ^∞ exp ((t - s) A) (N (y s) - P (N (y s))) ds`
+$`y(t) = \exp(tA)(P\xi) + \int_0^t \exp((t - s)A)(P(N(y(s))))\,ds - \int_t^\infty \exp((t - s)A)(N(y(s)) - P(N(y(s))))\,ds`
 
-builds a bounded forward solution of `y' = A y + N y` from the input parameter `ξ`.
+builds a bounded forward solution of $`y' = A y + N y` from the input parameter $`\xi`.
 
-This file shows that when `2 K ε < α` the right-hand side is a contraction of the complete space
-of bounded continuous functions on `[0, ∞)`. Its unique fixed point
-`ContinuousLinearMap.lyapunovPerronSolution` depends Lipschitz-continuously on `ξ` and solves
-`y' = A y + N y` on `[0, ∞)`. Conversely, once `P` is idempotent and commutes with `A`, every
-solution that stays bounded on `[0, ∞)` is the fixed point whose input parameter is its initial
-value. The initial values of the bounded forward solutions are therefore exactly the points `x`
-with `lyapunovPerronSolution x 0 = x`; their `P`-component is free and determines the rest
-Lipschitz-continuously.
+This file shows that when $`2 K \varepsilon < \alpha` the right-hand side is a contraction of the
+complete space of bounded continuous functions on $`[0, \infty)`. Its unique fixed point
+{forward}`ContinuousLinearMap.lyapunovPerronSolution` depends Lipschitz-continuously on $`\xi` and
+solves $`y' = A y + N y` on $`[0, \infty)`. Conversely, once $`P` is idempotent and commutes with
+$`A`, every solution that stays bounded on $`[0, \infty)` is the fixed point whose input parameter
+is its initial value. The initial values of the bounded forward solutions are therefore exactly the
+points $`x` with $`\operatorname{lyapunovPerronSolution}(x)(0) = x`; their $`P`-component is free
+and determines the rest Lipschitz-continuously.
 
-The fixed points also satisfy weighted bounds: for every `β ≥ 0` with `2 K ε < α - β`, the
-difference of two Lyapunov--Perron solutions is bounded by a constant times `exp (-β t)`. For
-`β > 0`, they therefore approach each other exponentially. When `N 0 = 0` every
-Lyapunov--Perron solution tends to the equilibrium `0`, and the bounded forward solutions are
-exactly the forward solutions tending to `0`: the initial values above form the stable set of the
-equilibrium. This is the analytic core of the Lyapunov--Perron proof of the stable-manifold theorem
-at a hyperbolic equilibrium, where the local stable manifold is read off from the initial values of
-these fixed points after the nonlinearity has been cut off.
+The fixed points also satisfy weighted bounds: for every $`\beta \ge 0` with
+$`2 K \varepsilon < \alpha - \beta`, the difference of two Lyapunov--Perron solutions is bounded by
+a constant times $`\exp(-\beta(t))`. For $`\beta > 0`, they therefore approach each other
+exponentially. When $`N(0) = 0` every Lyapunov--Perron solution tends to the equilibrium $`0`, and
+the bounded forward solutions are exactly the forward solutions tending to $`0`: the initial values
+above form the stable set of the equilibrium. This is the analytic core of the Lyapunov--Perron
+proof of the stable-manifold theorem at a hyperbolic equilibrium, where the local stable manifold is
+read off from the initial values of these fixed points after the nonlinearity has been cut off.
 
 ## Main declarations
 
-* `ContinuousLinearMap.lyapunovPerronIntegral`: the two integral terms of the equation, for an
-  arbitrary forcing term `g`.
-* `ContinuousLinearMap.hasDerivAt_lyapunovPerronIntegral`: the integral terms solve the forced
-  linear equation `y' = A y + g`.
-* `ContinuousLinearMap.norm_lyapunovPerronIntegral_le_mul_exp`: under the forward and backward
-  exponential estimates, a forcing term bounded by `M exp (-β s)`, for `0 ≤ β < α`, produces
-  integral terms bounded by `2 K M exp (-β t) / (α - β)` in forward time;
-  `ContinuousLinearMap.norm_lyapunovPerronIntegral_le` is the case `β = 0`.
-* `ContinuousLinearMap.lyapunovPerronMap`: the Lyapunov--Perron operator on bounded continuous
-  functions on `[0, ∞)`.
-* `ContinuousLinearMap.contractingWith_lyapunovPerronMap`: it is a contraction when `2 K ε < α`.
-* `ContinuousLinearMap.lyapunovPerronSolution`: its unique fixed point.
-* `ContinuousLinearMap.lipschitzWith_lyapunovPerronSolution`: the fixed point is Lipschitz in `ξ`.
-* `ContinuousLinearMap.isIntegralCurveOn_lyapunovPerronSolution`: the fixed point solves
-  `y' = A y + N y` on `[0, ∞)`.
-* `ContinuousLinearMap.eqOn_lyapunovPerronSolution_of_isIntegralCurveOn`: when `P` is idempotent
-  and commutes with `A`, every bounded forward solution is a Lyapunov--Perron solution.
-* `ContinuousLinearMap.exists_isIntegralCurveOn_bounded_iff`: the initial values of bounded
-  forward solutions are the fixed points of `ξ ↦ lyapunovPerronSolution ξ 0`.
-* `ContinuousLinearMap.apply_lyapunovPerronSolution_zero`: the `P`-component of that initial value
-  is `P ξ`.
-* `ContinuousLinearMap.lyapunovPerronSolution_lyapunovPerronSolution_zero`: restarting a
+* {forward}`ContinuousLinearMap.lyapunovPerronIntegral`: the two integral terms of the equation, for
+  an arbitrary forcing term $`g`.
+* {forward}`ContinuousLinearMap.hasDerivAt_lyapunovPerronIntegral`: the integral terms solve the
+  forced linear equation $`y' = A y + g`.
+* {forward}`ContinuousLinearMap.norm_lyapunovPerronIntegral_le_mul_exp`: under the forward and
+  backward exponential estimates, a forcing term bounded by $`M \exp(-\beta s)`, for
+  $`0 \le \beta < \alpha`, produces integral terms bounded by
+  $`2 K M \exp(-\beta t) / (\alpha - \beta)` in forward time;
+  {forward}`ContinuousLinearMap.norm_lyapunovPerronIntegral_le` is the case $`\beta = 0`.
+* {forward}`ContinuousLinearMap.lyapunovPerronMap`: the Lyapunov--Perron operator on bounded
+  continuous functions on $`[0, \infty)`.
+* {forward}`ContinuousLinearMap.contractingWith_lyapunovPerronMap`: it is a contraction when
+  $`2 K \varepsilon < \alpha`.
+* {forward}`ContinuousLinearMap.lyapunovPerronSolution`: its unique fixed point.
+* {forward}`ContinuousLinearMap.lipschitzWith_lyapunovPerronSolution`: the fixed point is Lipschitz
+  in $`\xi`.
+* {forward}`ContinuousLinearMap.isIntegralCurveOn_lyapunovPerronSolution`: the fixed point solves
+  $`y' = A y + N y` on $`[0, \infty)`.
+* {forward}`ContinuousLinearMap.eqOn_lyapunovPerronSolution_of_isIntegralCurveOn`: when $`P` is
+  idempotent and commutes with $`A`, every bounded forward solution is a Lyapunov--Perron solution.
+* {forward}`ContinuousLinearMap.exists_isIntegralCurveOn_bounded_iff`: the initial values of bounded
+  forward solutions are the fixed points of
+  $`\xi \mapsto \operatorname{lyapunovPerronSolution}(\xi)(0)`.
+* {forward}`ContinuousLinearMap.apply_lyapunovPerronSolution_zero`: the $`P`-component of that
+  initial value is $`P \xi`.
+* {forward}`ContinuousLinearMap.lyapunovPerronSolution_lyapunovPerronSolution_zero`: restarting a
   Lyapunov--Perron solution from its initial value reproduces it.
-* `ContinuousLinearMap.norm_lyapunovPerronSolution_sub_le`: the difference of two
-  Lyapunov--Perron solutions has a weighted bound for every `β ≥ 0` with
-  `2 K ε < α - β`, giving exponential approach when `β > 0`.
-* `ContinuousLinearMap.norm_lyapunovPerronSolution_le`,
-  `ContinuousLinearMap.tendsto_lyapunovPerronSolution`: when `N 0 = 0`, Lyapunov--Perron
-  solutions satisfy the corresponding weighted bounds and tend to `0`.
-* `ContinuousLinearMap.norm_le_of_isIntegralCurveOn_of_bounded`: bounded forward solutions
-  satisfy the corresponding weighted bounds, which give exponential decay when `β > 0`.
-* `ContinuousLinearMap.exists_isIntegralCurveOn_tendsto_iff`: the initial values of forward
-  solutions tending to `0` are the fixed points of `ξ ↦ lyapunovPerronSolution ξ 0`.
+* {forward}`ContinuousLinearMap.norm_lyapunovPerronSolution_sub_le`: the difference of two
+  Lyapunov--Perron solutions has a weighted bound for every $`\beta \ge 0` with
+  $`2 K \varepsilon < \alpha - \beta`, giving exponential approach when $`\beta > 0`.
+* {forward}`ContinuousLinearMap.norm_lyapunovPerronSolution_le`,
+  {forward}`ContinuousLinearMap.tendsto_lyapunovPerronSolution`: when $`N(0) = 0`, Lyapunov--Perron
+  solutions satisfy the corresponding weighted bounds and tend to $`0`.
+* {forward}`ContinuousLinearMap.norm_le_of_isIntegralCurveOn_of_bounded`: bounded forward solutions
+  satisfy the corresponding weighted bounds, which give exponential decay when $`\beta > 0`.
+* {forward}`ContinuousLinearMap.exists_isIntegralCurveOn_tendsto_iff`: the initial values of forward
+  solutions tending to $`0` are the fixed points of
+  $`\xi \mapsto \operatorname{lyapunovPerronSolution}(\xi)(0)`.
 
 ## References
 
-* W. A. Coppel, *Dichotomies in Stability Theory*, Lecture Notes in Mathematics 629, Springer,
+* W. A. Coppel, _Dichotomies in Stability Theory_, Lecture Notes in Mathematics 629, Springer,
   1978, Chapter 5.
-* C. Chicone, *Ordinary Differential Equations with Applications*, 2nd ed., Springer, 2006,
+* C. Chicone, _Ordinary Differential Equations with Applications_, 2nd ed., Springer, 2006,
   Section 4.3.
 -/
 
@@ -111,12 +119,12 @@ namespace ContinuousLinearMap
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The integral terms of the Lyapunov--Perron equation with forcing term `g`:
+/-- The integral terms of the Lyapunov--Perron equation with forcing term {lean}`g`:
 
-`∫₀ᵗ exp ((t - s) A) (P (g s)) ds - ∫ₜ^∞ exp ((t - s) A) (g s - P (g s)) ds`.
+$`\int_0^t \exp((t - s)A)(P(g(s)))\,ds - \int_t^\infty \exp((t - s)A)(g(s) - P(g(s)))\,ds`.
 
-The first integral propagates the part `P (g s)` of the forcing forward from time `0`; the second
-propagates the remaining part `g s - P (g s)` backward from time `∞`. -/
+The first integral propagates the part $`P(g(s))` of the forcing forward from time $`0`; the second
+propagates the remaining part $`g(s) - P(g(s))` backward from time $`\infty`. -/
 def lyapunovPerronIntegral (A P : X →L[ℝ] X) (g : ℝ → X) (t : ℝ) : X :=
   (∫ s in (0 : ℝ)..t, exp ((t - s) • A) (P (g s))) -
     ∫ s in Ioi t, exp ((t - s) • A) (g s - P (g s))
@@ -137,9 +145,9 @@ theorem lyapunovPerronIntegral_smul (c : ℝ) (g : ℝ → X) (t : ℝ) :
   simp only [lyapunovPerronIntegral, Pi.smul_apply, map_smul, ← smul_sub,
     intervalIntegral.integral_smul, integral_smul]
 
-/-- When `P` is idempotent and commutes with `A`, the integral terms of the Lyapunov--Perron
-equation have vanishing `P`-component at time `0`: there only the backward integral of the parts
-`g s - P (g s)` survives. -/
+/-- When {lean}`P` is idempotent and commutes with {lean}`A`, the integral terms of the
+Lyapunov--Perron equation have vanishing {lean}`P`-component at time $`0`: there only the backward
+integral of the parts $`g(s) - P(g(s))` survives. -/
 theorem apply_lyapunovPerronIntegral_zero (hP : IsIdempotentElem P) (hAP : Commute A P) :
     P (lyapunovPerronIntegral A P g 0) = 0 := by
   rw [lyapunovPerronIntegral, intervalIntegral.integral_same, zero_sub, map_neg, neg_eq_zero]
@@ -169,7 +177,8 @@ private theorem norm_unstable_integrand_le {s : ℝ} (hs : t < s) (hgs : ‖g s�
       rw [mul_sub, sub_eq_add_neg, Real.exp_add, neg_mul]; ring
 
 /-- Under the backward exponential estimate, the unstable integral of a forcing term bounded by
-`M exp (-β s)` on `(t, ∞)` is bounded by `K M exp (-β t) / (α + β)`, provided `α + β > 0`. -/
+$`M \exp(-\beta s)` on $`(t, \infty)` is bounded by $`K M \exp(-\beta t) / (\alpha + \beta)`,
+provided $`\alpha + \beta > 0`. -/
 theorem norm_setIntegral_lyapunovPerron_unstable_le_mul_exp {β : ℝ} (hαβ : 0 < α + β) (t : ℝ)
     (hgM : ∀ s ∈ Ioi t, ‖g s‖ ≤ M * Real.exp (-β * s)) :
     ‖∫ s in Ioi t, exp ((t - s) • A) (g s - P (g s))‖ ≤
@@ -199,7 +208,7 @@ theorem norm_setIntegral_lyapunovPerron_unstable_le_mul_exp {β : ℝ} (hαβ : 
       ring
 
 /-- Under the backward exponential estimate, the unstable integral of a forcing term bounded by
-`M` on `(t, ∞)` is bounded by `K M / α`. -/
+{lean}`M` on $`(t, \infty)` is bounded by $`K M / \alpha`. -/
 theorem norm_setIntegral_lyapunovPerron_unstable_le (hα : 0 < α) (t : ℝ)
     (hgM : ∀ s ∈ Ioi t, ‖g s‖ ≤ M) :
     ‖∫ s in Ioi t, exp ((t - s) • A) (g s - P (g s))‖ ≤ K * M / α := by
@@ -209,8 +218,8 @@ theorem norm_setIntegral_lyapunovPerron_unstable_le (hα : 0 < α) (t : ℝ)
 end UnstableEstimates
 
 /-- Under the forward exponential estimate, the stable integral of a forcing term bounded by
-`M exp (-β s)` on `[0, t]` is bounded by `K M exp (-β t) / (α - β)` in forward time, provided
-`β < α`. -/
+$`M \exp(-\beta s)` on $`[0, t]` is bounded by $`K M \exp(-\beta t) / (\alpha - \beta)` in forward
+time, provided $`\beta < \alpha`. -/
 theorem norm_intervalIntegral_lyapunovPerron_stable_le_mul_exp
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
     {β : ℝ} (hβα : β < α) (ht : 0 ≤ t)
@@ -250,8 +259,8 @@ theorem norm_intervalIntegral_lyapunovPerron_stable_le_mul_exp
       field_simp
     _ ≤ K * M / (α - β) * Real.exp (-β * t) := by gcongr
 
-/-- Under the forward exponential estimate, the stable integral of a forcing term bounded by `M`
-on `[0, t]` is bounded by `K M / α` in forward time. -/
+/-- Under the forward exponential estimate, the stable integral of a forcing term bounded by
+{lean}`M` on $`[0, t]` is bounded by $`K M / \alpha` in forward time. -/
 theorem norm_intervalIntegral_lyapunovPerron_stable_le
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
     (hα : 0 < α) (ht : 0 ≤ t) (hgM : ∀ s ∈ Icc (0 : ℝ) t, ‖g s‖ ≤ M) :
@@ -259,9 +268,9 @@ theorem norm_intervalIntegral_lyapunovPerron_stable_le
   simpa using norm_intervalIntegral_lyapunovPerron_stable_le_mul_exp hs (β := 0)
     (by simpa using hα) ht (by simpa using hgM)
 
-/-- Under the forward and backward exponential estimates, the integral terms of the
-Lyapunov--Perron equation with a forcing term bounded by `M exp (-β s)` in forward time are
-bounded by `2 K M exp (-β t) / (α - β)` in forward time, for a rate `0 ≤ β < α`. -/
+/-- Under the forward and backward exponential estimates, the integral terms of the Lyapunov--Perron
+equation with a forcing term bounded by $`M \exp(-\beta s)` in forward time are bounded by
+$`2 K M \exp(-\beta t) / (\alpha - \beta)` in forward time, for a rate $`0 \le \beta < \alpha`. -/
 theorem norm_lyapunovPerronIntegral_le_mul_exp
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
     (hu : ∀ t : ℝ, t ≤ 0 → ∀ v : X, ‖exp (t • A) (v - P v)‖ ≤ K * Real.exp (α * t) * ‖v‖)
@@ -283,9 +292,9 @@ theorem norm_lyapunovPerronIntegral_le_mul_exp
         add_le_add h₁ (h₂.trans h₃)
     _ = 2 * K * M / (α - β) * Real.exp (-β * t) := by ring
 
-/-- Under the forward and backward exponential estimates, the integral terms of the
-Lyapunov--Perron equation with a forcing term bounded by `M` are bounded by `2 K M / α` in
-forward time. -/
+/-- Under the forward and backward exponential estimates, the integral terms of the Lyapunov--Perron
+equation with a forcing term bounded by {lean}`M` are bounded by $`2 K M / \alpha` in forward time.
+-/
 theorem norm_lyapunovPerronIntegral_le
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : X, ‖exp (t • A) (P v)‖ ≤ K * Real.exp (-α * t) * ‖v‖)
     (hu : ∀ t : ℝ, t ≤ 0 → ∀ v : X, ‖exp (t • A) (v - P v)‖ ≤ K * Real.exp (α * t) * ‖v‖)
@@ -302,8 +311,9 @@ variable [CompleteSpace X] {A P : X →L[ℝ] X} {K α : ℝ≥0} {M : ℝ} {g g
   (hu : ∀ t : ℝ, t ≤ 0 → ∀ v : X, ‖exp (t • A) (v - P v)‖ ≤ K * Real.exp (α * t) * ‖v‖)
 include hu
 
-/-- Under the backward exponential estimate, a forcing term that is continuous and bounded by `M`
-on `(t, ∞)` makes the unstable integrand of the Lyapunov--Perron equation integrable there. -/
+/-- Under the backward exponential estimate, a forcing term that is continuous and bounded by
+{lean}`M` on $`(t, \infty)` makes the unstable integrand of the Lyapunov--Perron equation integrable
+there. -/
 theorem integrableOn_lyapunovPerron_unstable (hα : 0 < α) (t : ℝ) (hg : ContinuousOn g (Ioi t))
     (hgM : ∀ s ∈ Ioi t, ‖g s‖ ≤ M) :
     IntegrableOn (fun s ↦ exp ((t - s) • A) (g s - P (g s))) (Ioi t) := by
@@ -340,7 +350,7 @@ theorem lyapunovPerronIntegral_sub (hα : 0 < α) (hg₁ : Continuous g₁) (hg�
   abel
 
 /-- Under the backward exponential estimate, the integral terms of the Lyapunov--Perron equation
-solve the forced linear equation `y' = A y + g`. -/
+solve the forced linear equation $`y' = A y + g`. -/
 theorem hasDerivAt_lyapunovPerronIntegral (hα : 0 < α) (hg : Continuous g)
     (hgM : ∀ s, ‖g s‖ ≤ M) (t : ℝ) :
     HasDerivAt (lyapunovPerronIntegral A P g) (A (lyapunovPerronIntegral A P g t) + g t) t := by
@@ -416,12 +426,12 @@ end Continuity
 
 variable [CompleteSpace X] {A P : X →L[ℝ] X} {K α : ℝ≥0}
 
-/-- Under the backward exponential estimate, a vector `v` with `P v = 0` whose forward orbit
-`t ↦ exp (t A) v` stays bounded is zero, provided `P` commutes with `A`.
+/-- Under the backward exponential estimate, a vector {lean}`v` with {lean}`P v = 0` whose forward
+orbit {lean}`fun t : ℝ => exp (t • A) v` stays bounded is zero, provided {lean}`P` commutes with
+{lean}`A`.
 
-This is the linear uniqueness statement behind the converse of the Lyapunov--Perron
-construction: the component of a forward solution not seen by `P` cannot stay bounded unless it
-vanishes. -/
+This is the linear uniqueness statement behind the converse of the Lyapunov--Perron construction:
+the component of a forward solution not seen by {lean}`P` cannot stay bounded unless it vanishes. -/
 theorem eq_zero_of_norm_exp_smul_apply_le
     (hu : ∀ t : ℝ, t ≤ 0 → ∀ v : X, ‖exp (t • A) (v - P v)‖ ≤ K * Real.exp (α * t) * ‖v‖)
     (hα : 0 < α) (hAP : Commute A P) {v : X} (hv : P v = 0) {C : ℝ}
@@ -454,13 +464,13 @@ variable
   (hu : ∀ t : ℝ, t ≤ 0 → ∀ v : X, ‖exp (t • A) (v - P v)‖ ≤ K * Real.exp (α * t) * ‖v‖)
   (hα : 0 < α) (hN : LipschitzWith ε N)
 
-/-- The **Lyapunov--Perron operator** of `y' = A y + N y` with input parameter `ξ`, acting on
-bounded continuous functions on `[0, ∞)`:
+/-- The *Lyapunov--Perron operator* of $`y' = A y + N y` with input parameter {lean}`ξ`, acting on
+bounded continuous functions on $`[0, \infty)`:
 
-`γ ↦ (t ↦ exp (t A) (P ξ) + lyapunovPerronIntegral A P (N ∘ γ) t)`.
+$`\gamma \mapsto (t \mapsto \exp(tA)(P\xi) + \operatorname{lyapunovPerronIntegral}(A, P, N \circ \gamma, t))`.
 
-Here `P ξ` is only the parameter in the homogeneous term. Without projection and commutation
-hypotheses on `P`, it is not identified with `P (y 0)`. -/
+Here {lean}`P ξ` is only the parameter in the homogeneous term. Without projection and commutation
+hypotheses on {lean}`P`, it is not identified with $`P(y(0))`. -/
 def lyapunovPerronMap (ξ : X) (γ : ℝ≥0 →ᵇ X) : ℝ≥0 →ᵇ X :=
   have hg_continuous : Continuous fun s : ℝ ↦ N (γ s.toNNReal) :=
     ((γ.comp N hN).compContinuous
@@ -494,7 +504,7 @@ theorem lyapunovPerronMap_apply (ξ : X) (γ : ℝ≥0 →ᵇ X) (t : ℝ≥0) :
       exp ((t : ℝ) • A) (P ξ) + lyapunovPerronIntegral A P (fun s ↦ N (γ s.toNNReal)) t :=
   (rfl)
 
-/-- The Lyapunov--Perron operator is `2 K ε / α`-Lipschitz. -/
+/-- The Lyapunov--Perron operator is $`2 K \varepsilon / \alpha`-Lipschitz. -/
 theorem dist_lyapunovPerronMap_le (ξ : X) (γ η : ℝ≥0 →ᵇ X) :
     dist (lyapunovPerronMap A P N hs hu hα hN ξ γ) (lyapunovPerronMap A P N hs hu hα hN ξ η) ≤
       2 * K * ε / α * dist γ η := by
@@ -515,13 +525,14 @@ theorem dist_lyapunovPerronMap_le (ξ : X) (γ η : ℝ≥0 →ᵇ X) :
   calc _ ≤ 2 * K * (ε * dist γ η) / α := norm_lyapunovPerronIntegral_le hs hu hα hdiff t.val_nonneg
     _ = 2 * K * ε / α * dist γ η := by ring
 
-/-- When `2 K ε < α`, the Lyapunov--Perron operator is a contraction. -/
+/-- When $`2 K \varepsilon < \alpha`, the Lyapunov--Perron operator is a contraction. -/
 theorem contractingWith_lyapunovPerronMap (hsmall : 2 * K * ε < α) (ξ : X) :
     ContractingWith (2 * K * ε / α) (lyapunovPerronMap A P N hs hu hα hN ξ) :=
   ⟨(div_lt_one hα).2 hsmall, LipschitzWith.of_dist_le_mul fun γ η ↦ by
     simpa using dist_lyapunovPerronMap_le hs hu hα hN ξ γ η⟩
 
-/-- Changing the input parameter moves the Lyapunov--Perron operator by at most `K ‖ξ - ζ‖`. -/
+/-- Changing the input parameter moves the Lyapunov--Perron operator by at most
+$`K \|\xi - \zeta\|`. -/
 theorem dist_lyapunovPerronMap_lyapunovPerronMap_le (ξ ζ : X) (γ : ℝ≥0 →ᵇ X) :
     dist (lyapunovPerronMap A P N hs hu hα hN ξ γ) (lyapunovPerronMap A P N hs hu hα hN ζ γ) ≤
       K * dist ξ ζ := by
@@ -537,8 +548,8 @@ theorem dist_lyapunovPerronMap_lyapunovPerronMap_le (ξ ζ : X) (γ : ℝ≥0 �
 
 variable (A P N)
 
-/-- The **Lyapunov--Perron solution** with input parameter `ξ`: the unique fixed point of the
-Lyapunov--Perron operator, when `2 K ε < α`. -/
+/-- The *Lyapunov--Perron solution* with input parameter {lean}`ξ`: the unique fixed point of the
+Lyapunov--Perron operator, when $`2 K \varepsilon < \alpha`. -/
 def lyapunovPerronSolution (hsmall : 2 * K * ε < α) (ξ : X) : ℝ≥0 →ᵇ X :=
   ContractingWith.fixedPoint _ (contractingWith_lyapunovPerronMap hs hu hα hN hsmall ξ)
 
@@ -587,7 +598,7 @@ theorem lyapunovPerronSolution_zero (hN0 : N 0 = 0) :
   refine (eq_lyapunovPerronSolution hs hu hα hN hsmall fun t ↦ ?_).symm
   simp [lyapunovPerronIntegral, hN0]
 
-/-- The Lyapunov--Perron solution solves `y' = A y + N y` on `[0, ∞)`. -/
+/-- The Lyapunov--Perron solution solves $`y' = A y + N y` on $`[0, \infty)`. -/
 theorem isIntegralCurveOn_lyapunovPerronSolution (ξ : X) :
     IsIntegralCurveOn (fun t ↦ lyapunovPerronSolution A P N hs hu hα hN hsmall ξ t.toNNReal)
       (fun _ y ↦ A y + N y) (Ici 0) := by
@@ -614,14 +625,14 @@ section BoundedSolutions
 
 /-! ### Bounded forward solutions are Lyapunov--Perron solutions
 
-When `P` is idempotent and commutes with `A`, every bounded forward solution of
-`y' = A y + N y` is the Lyapunov--Perron solution with input parameter its initial value. The
-initial values of the bounded forward solutions are therefore exactly the fixed points of
-`ξ ↦ lyapunovPerronSolution ξ 0`: the graph, over the range of `P`, of a Lipschitz map into the
-kernel of `P`. -/
+When $`P` is idempotent and commutes with $`A`, every bounded forward solution of $`y' = A y + N y`
+is the Lyapunov--Perron solution with input parameter its initial value. The initial values of the
+bounded forward solutions are therefore exactly the fixed points of
+$`\xi \mapsto \operatorname{lyapunovPerronSolution}(\xi)(0)`: the graph, over the range of $`P`, of
+a Lipschitz map into the kernel of $`P`. -/
 
-/-- When `P` is idempotent, the Lyapunov--Perron solution depends only on the `P`-component of
-its input parameter. -/
+/-- When {lean}`P` is idempotent, the Lyapunov--Perron solution depends only on the
+{lean}`P`-component of its input parameter. -/
 @[simp]
 theorem lyapunovPerronSolution_map (hP : IsIdempotentElem P) (ξ : X) :
     lyapunovPerronSolution A P N hs hu hα hN hsmall (P ξ) =
@@ -629,8 +640,8 @@ theorem lyapunovPerronSolution_map (hP : IsIdempotentElem P) (ξ : X) :
   refine (eq_lyapunovPerronSolution hs hu hα hN hsmall fun t ↦ ?_).symm
   rw [← mul_apply_eq_comp P, hP.eq, lyapunovPerronSolution_apply]
 
-/-- When `P` is idempotent and commutes with `A`, the `P`-component of the initial value of a
-Lyapunov--Perron solution is the `P`-component of its input parameter. -/
+/-- When {lean}`P` is idempotent and commutes with {lean}`A`, the {lean}`P`-component of the initial
+value of a Lyapunov--Perron solution is the {lean}`P`-component of its input parameter. -/
 @[simp]
 theorem apply_lyapunovPerronSolution_zero (hP : IsIdempotentElem P) (hAP : Commute A P)
     (ξ : X) : P (lyapunovPerronSolution A P N hs hu hα hN hsmall ξ 0) = P ξ := by
@@ -640,10 +651,11 @@ theorem apply_lyapunovPerronSolution_zero (hP : IsIdempotentElem P) (hAP : Commu
     apply_lyapunovPerronIntegral_zero hP hAP, add_zero,
     zero_smul, exp_zero, one_apply_eq_self, ← mul_apply_eq_comp P, hP.eq]
 
-/-- When `P` is idempotent and commutes with `A`, restarting a Lyapunov--Perron solution from its
-own initial value reproduces it. Hence every initial value `lyapunovPerronSolution ξ 0` is a fixed
-point of `x ↦ lyapunovPerronSolution x 0`, and the `P`-component `P ξ` can be prescribed
-arbitrarily. -/
+/-- When {lean}`P` is idempotent and commutes with {lean}`A`, restarting a Lyapunov--Perron solution
+from its own initial value reproduces it. Hence every initial value
+$`\operatorname{lyapunovPerronSolution}(\xi)(0)` is a fixed point of
+$`x \mapsto \operatorname{lyapunovPerronSolution}(x)(0)`, and the {lean}`P`-component {lean}`P ξ`
+can be prescribed arbitrarily. -/
 @[simp]
 theorem lyapunovPerronSolution_lyapunovPerronSolution_zero (hP : IsIdempotentElem P)
     (hAP : Commute A P) (ξ : X) :
@@ -653,9 +665,10 @@ theorem lyapunovPerronSolution_lyapunovPerronSolution_zero (hP : IsIdempotentEle
   rw [← lyapunovPerronSolution_map hs hu hα hN hsmall hP, apply_lyapunovPerronSolution_zero hs hu
     hα hN hsmall hP hAP, lyapunovPerronSolution_map hs hu hα hN hsmall hP]
 
-/-- **Bounded forward solutions are Lyapunov--Perron solutions.** When `P` is idempotent and
-commutes with `A`, every solution of `y' = A y + N y` on `[0, ∞)` that stays bounded there agrees
-on `[0, ∞)` with the Lyapunov--Perron solution whose input parameter is its initial value. -/
+/-- *Bounded forward solutions are Lyapunov--Perron solutions.* When {lean}`P` is idempotent and
+commutes with {lean}`A`, every solution of $`y' = A y + N y` on $`[0, \infty)` that stays bounded
+there agrees on $`[0, \infty)` with the Lyapunov--Perron solution whose input parameter is its
+initial value. -/
 theorem eqOn_lyapunovPerronSolution_of_isIntegralCurveOn (hP : IsIdempotentElem P)
     (hAP : Commute A P) {y : ℝ → X} (hy : IsIntegralCurveOn y (fun _ y ↦ A y + N y) (Ici 0))
     {B : ℝ} (hB : ∀ t ∈ Ici (0 : ℝ), ‖y t‖ ≤ B) :
@@ -716,10 +729,10 @@ theorem eqOn_lyapunovPerronSolution_of_isIntegralCurveOn (hP : IsIdempotentElem 
   rw [← hsol]
   exact (hγ t ht).symm
 
-/-- **The Lyapunov--Perron description of bounded forward solutions.** When `P` is idempotent and
-commutes with `A`, a point is the initial value of a solution of `y' = A y + N y` that stays
-bounded on `[0, ∞)` exactly when it is the initial value of the Lyapunov--Perron solution with
-itself as input parameter. -/
+/-- *The Lyapunov--Perron description of bounded forward solutions.* When {lean}`P` is idempotent
+and commutes with {lean}`A`, a point is the initial value of a solution of $`y' = A y + N y` that
+stays bounded on $`[0, \infty)` exactly when it is the initial value of the Lyapunov--Perron
+solution with itself as input parameter. -/
 theorem exists_isIntegralCurveOn_bounded_iff (hP : IsIdempotentElem P) (hAP : Commute A P)
     (x : X) :
     (∃ y : ℝ → X, IsIntegralCurveOn y (fun _ y ↦ A y + N y) (Ici 0) ∧ y 0 = x ∧
@@ -742,16 +755,18 @@ section Decay
 
 /-! ### Exponential decay of Lyapunov--Perron solutions
 
-For every `β ≥ 0` in the spectral gap left by the nonlinearity, `2 K ε < α - β`, the difference
-of two Lyapunov--Perron solutions is bounded by a constant times `exp (-β t)`; when `β > 0`, this
-gives exponential approach. When `N 0 = 0` the solution with input parameter `0` is the zero
-solution, so all Lyapunov--Perron solutions tend to `0`, and the bounded forward solutions are
-exactly the forward solutions tending to the equilibrium `0`. -/
+For every $`\beta \ge 0` in the spectral gap left by the nonlinearity,
+$`2 K \varepsilon < \alpha - \beta`, the difference of two Lyapunov--Perron solutions is bounded by
+a constant times $`\exp(-\beta(t))`; when $`\beta > 0`, this gives exponential approach. When
+$`N(0) = 0` the solution with input parameter $`0` is the zero solution, so all Lyapunov--Perron
+solutions tend to $`0`, and the bounded forward solutions are exactly the forward solutions tending
+to the equilibrium $`0`. -/
 
-/-- The weighted form of `dist_lyapunovPerronMap_le`: if two curves stay within
-`R exp (-β t)` of each other in forward time, for a rate `0 ≤ β < α`, then their images under
-the Lyapunov--Perron operators with input parameters `ξ` and `ζ` stay within
-`(K ‖ξ - ζ‖ + 2 K ε R / (α - β)) exp (-β t)` of each other. -/
+/-- The weighted form of {name}`dist_lyapunovPerronMap_le`: if two curves stay within
+$`R \exp(-\beta t)` of each other in forward time, for a rate $`0 \le \beta < \alpha`, then their
+images under the Lyapunov--Perron operators with input parameters {lean}`ξ` and {lean}`ζ` stay
+within $`(K \|\xi - \zeta\| + 2 K \varepsilon R / (\alpha - \beta)) \exp (-\beta t)` of each other.
+-/
 theorem norm_lyapunovPerronMap_sub_le_mul_exp {β : ℝ} (hβ : 0 ≤ β) (hβα : β < α) (ξ ζ : X)
     {γ η : ℝ≥0 →ᵇ X} {R : ℝ} (hγη : ∀ t : ℝ≥0, ‖γ t - η t‖ ≤ R * Real.exp (-β * t))
     (t : ℝ≥0) :
@@ -780,10 +795,10 @@ theorem norm_lyapunovPerronMap_sub_le_mul_exp {β : ℝ} (hβ : 0 ≤ β) (hβα
           (add_le_add hlin (norm_lyapunovPerronIntegral_le_mul_exp hs hu hβ hβα hdiff t.val_nonneg))
     _ = _ := by ring
 
-/-- **Weighted bound for the difference of Lyapunov--Perron solutions.** For `β ≥ 0` with
-`2 K ε < α - β`, the difference is bounded by a constant times `exp (-β t)`, with the constant
-proportional to the distance between the input parameters. In particular, the solutions approach
-each other exponentially when `β > 0`. -/
+/-- *Weighted bound for the difference of Lyapunov--Perron solutions.* For $`\beta \ge 0` with
+$`2 K \varepsilon < \alpha - \beta`, the difference is bounded by a constant times
+$`\exp(-\beta(t))`, with the constant proportional to the distance between the input parameters. In
+particular, the solutions approach each other exponentially when $`\beta > 0`. -/
 theorem norm_lyapunovPerronSolution_sub_le {β : ℝ} (hβ : 0 ≤ β) (hβα : 2 * K * ε < α - β)
     (ξ ζ : X) (t : ℝ≥0) :
     ‖lyapunovPerronSolution A P N hs hu hα hN hsmall ξ t -
@@ -821,9 +836,10 @@ theorem norm_lyapunovPerronSolution_sub_le {β : ℝ} (hβ : 0 ≤ β) (hβα : 
   calc _ ≤ R * Real.exp (-β * t) := hfix t
     _ = _ := by ring
 
-/-- **Weighted bound for Lyapunov--Perron solutions.** If the nonlinearity vanishes at the origin,
-then for `β ≥ 0` with `2 K ε < α - β` every Lyapunov--Perron solution is bounded by a constant
-times `exp (-β t)`. In particular, it decays exponentially to `0` when `β > 0`. -/
+/-- *Weighted bound for Lyapunov--Perron solutions.* If the nonlinearity vanishes at the origin,
+then for $`\beta \ge 0` with $`2 K \varepsilon < \alpha - \beta` every Lyapunov--Perron solution is
+bounded by a constant times $`\exp(-\beta(t))`. In particular, it decays exponentially to $`0` when
+$`\beta > 0`. -/
 theorem norm_lyapunovPerronSolution_le (hN0 : N 0 = 0) {β : ℝ} (hβ : 0 ≤ β)
     (hβα : 2 * K * ε < α - β) (ξ : X) (t : ℝ≥0) :
     ‖lyapunovPerronSolution A P N hs hu hα hN hsmall ξ t‖ ≤
@@ -839,7 +855,7 @@ theorem norm_lyapunovPerronSolution_le_mul_norm (hN0 : N 0 = 0) (ξ : X) (t : �
   simpa using norm_lyapunovPerronSolution_le hs hu hα hN hsmall hN0 (hβ := le_rfl)
     (hβα := by simpa using hsmall') ξ t
 
-/-- If the nonlinearity vanishes at the origin, every Lyapunov--Perron solution tends to `0`
+/-- If the nonlinearity vanishes at the origin, every Lyapunov--Perron solution tends to $`0`
 in forward time. -/
 theorem tendsto_lyapunovPerronSolution (hN0 : N 0 = 0) (ξ : X) :
     Tendsto (fun t : ℝ ↦ lyapunovPerronSolution A P N hs hu hα hN hsmall ξ t.toNNReal) atTop
@@ -860,10 +876,11 @@ theorem tendsto_lyapunovPerronSolution (hN0 : N 0 = 0) (ξ : X) :
   simpa only [C, mul_right_comm _ (Real.exp _)] using h
 
 include hs hu hN in
-/-- **Weighted bounds for bounded forward solutions.** When the nonlinearity vanishes at the
-origin and `P` is idempotent and commutes with `A`, every solution of `y' = A y + N y` that stays
-bounded on `[0, ∞)` is bounded by a constant times `exp (-β t)` for every `β ≥ 0` with
-`2 K ε < α - β`. In particular, it decays exponentially to `0` when `β > 0`. -/
+/-- *Weighted bounds for bounded forward solutions.* When the nonlinearity vanishes at the origin
+and {lean}`P` is idempotent and commutes with {lean}`A`, every solution of $`y' = A y + N y` that
+stays bounded on $`[0, \infty)` is bounded by a constant times $`\exp(-\beta(t))` for every
+$`\beta \ge 0` with $`2 K \varepsilon < \alpha - \beta`. In particular, it decays exponentially to
+$`0` when $`\beta > 0`. -/
 theorem norm_le_of_isIntegralCurveOn_of_bounded (hN0 : N 0 = 0) (hP : IsIdempotentElem P)
     (hAP : Commute A P) {β : ℝ} (hβ : 0 ≤ β) (hβα : 2 * K * ε < α - β) {y : ℝ → X}
     (hy : IsIntegralCurveOn y (fun _ y ↦ A y + N y) (Ici 0)) {B : ℝ}
@@ -878,10 +895,10 @@ theorem norm_le_of_isIntegralCurveOn_of_bounded (hN0 : N 0 = 0) (hP : IsIdempote
     eqOn_lyapunovPerronSolution_of_isIntegralCurveOn hs hu hα hN hsmall hP hAP hy hB (mem_Ici.2 ht)
   rwa [Real.coe_toNNReal t ht, ← hyt] at h
 
-/-- **The Lyapunov--Perron description of the stable set.** When the nonlinearity vanishes at
-the origin and `P` is idempotent and commutes with `A`, a point is the initial value of a
-solution of `y' = A y + N y` on `[0, ∞)` tending to the equilibrium `0` exactly when it is the
-initial value of the Lyapunov--Perron solution with itself as input parameter. -/
+/-- *The Lyapunov--Perron description of the stable set.* When the nonlinearity vanishes at the
+origin and {lean}`P` is idempotent and commutes with {lean}`A`, a point is the initial value of a
+solution of $`y' = A y + N y` on $`[0, \infty)` tending to the equilibrium $`0` exactly when it is
+the initial value of the Lyapunov--Perron solution with itself as input parameter. -/
 theorem exists_isIntegralCurveOn_tendsto_iff (hN0 : N 0 = 0) (hP : IsIdempotentElem P)
     (hAP : Commute A P) (x : X) :
     (∃ y : ℝ → X, IsIntegralCurveOn y (fun _ y ↦ A y + N y) (Ici 0) ∧ y 0 = x ∧

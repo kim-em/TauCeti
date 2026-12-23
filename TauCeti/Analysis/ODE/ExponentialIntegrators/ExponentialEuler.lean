@@ -8,51 +8,55 @@ module
 public import TauCeti.Analysis.ODE.ExponentialIntegrators.EvolutionFamily
 public import TauCeti.Analysis.ODE.RungeKutta.ExplicitEuler
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exponential Euler method
 
-For the semilinear equation `x' = A(t) x + b(t) F(t, x)` with evolution family `U` and real weight
-`b`, the exponential Euler method solves the linear part exactly and freezes the nonlinearity
-`F` at the start of each step in the variation-of-constants formula:
+For the semilinear equation $`x' = A(t) x + b(t) F(t, x)` with evolution family $`U` and real weight
+$`b`, the exponential Euler method solves the linear part exactly and freezes the nonlinearity
+$`F` at the start of each step in the variation-of-constants formula:
 
-`expEulerStep U b F t u h = U (t + h) t u + ∫ r in t..t + h, b r • U (t + h) r (F t u)`.
+$`\operatorname{expEulerStep}(U, b, F, t, u, h) = U(t + h, t)(u) + \int_t^{t + h} b(r) \cdot U(t + h, r)(F(t, u)) \, dr`.
 
-As a one-step method in the sense of `TauCeti.oneStepSeq` and `TauCeti.oneStepDefect`, its
-increment function is `expEulerIncrement U b F t u h = h⁻¹ • (expEulerStep U b F t u h - u)`.
+As a one-step method in the sense of {name}`TauCeti.oneStepSeq` and {name}`TauCeti.oneStepDefect`,
+its increment function is
+$`\operatorname{expEulerIncrement}(U, b, F, t, u, h) = h^{-1} \cdot (\operatorname{expEulerStep}(U, b, F, t, u, h) - u)`.
 
 ## Main results
 
-* `TauCeti.ExponentialIntegrators.IsEvolutionFamily.add_smul_expEulerIncrement`: for an
-  evolution family, `u + h • expEulerIncrement U b F t u h` is the step for every `h`, including
-  `h = 0`, so
-  `TauCeti.oneStepSeq (expEulerIncrement U b F)` is the sequence of exponential Euler steps
-  (`TauCeti.ExponentialIntegrators.IsEvolutionFamily.oneStepSeq_expEulerIncrement_succ`).
-* `TauCeti.ExponentialIntegrators.oneStepSeq_expEulerIncrement_one`: for `U t s = 1` and
-  `b = 1` the method is the explicit Euler method.
-* `TauCeti.ExponentialIntegrators.IsMildSolutionOn.sub_expEulerStep_eq`: along a mild solution
-  `x`, the error of one step from an arbitrary state `u` is
-  `U (t + h) t (x t - u) + ∫ r in t..t + h, b r • U (t + h) r (F r (x r) - F t u)`.
-* `TauCeti.ExponentialIntegrators.IsMildSolutionOn.oneStepDefect_expEulerIncrement_eq_integral`:
-  along a mild solution `x`, the defect of one step is
-  `∫ r in t..t + h, b r • U (t + h) r (F r (x r) - F t (x t))`; in particular it vanishes for a
-  constant nonlinearity
-  (`TauCeti.ExponentialIntegrators.IsMildSolutionOn.oneStepDefect_expEulerIncrement_const`).
-* `TauCeti.ExponentialIntegrators.IsMildSolutionOn.norm_oneStepDefect_expEulerIncrement_le`:
-  under a growth bound `(M, ω)` with `ω ≥ 0`, a weight bounded by `B`, and a nonlinearity that is
-  `M₂`-Lipschitz in time along the solution, the defect is at most `B M M₂ e^(ωh) h² / 2`. The
-  constant depends on the growth bound of `U` and not on the size of its generator, and no
-  Lipschitz condition on `F` in the state is needed.
-* `TauCeti.ExponentialIntegrators.IsMildSolutionOn.norm_sub_oneStepSeq_expEulerIncrement_le`:
-  if moreover `F` is `L`-Lipschitz in the state, then on every mesh from `a` with steps at most
-  `hmax` the global error at `t_n` is at most
-  `M e^((ω + M B L)(t_n - a)) (‖e₀‖ + B M₂ hmax (t_n - a) / 2)`, where `e₀` is the initial error.
-  The constant `M` of the growth bound enters as a single factor, not as a power of the number
-  of steps, and the bound does not depend on the size of the generator of `U`.
+* {forward}`TauCeti.ExponentialIntegrators.IsEvolutionFamily.add_smul_expEulerIncrement`: for an
+  evolution family, $`u + h \cdot \operatorname{expEulerIncrement}(U, b, F, t, u, h)` is the step
+  for every $`h`, including $`h = 0`, so {name}`TauCeti.oneStepSeq` applied to
+  $`\operatorname{expEulerIncrement}(U, b, F)` is the sequence of exponential Euler steps
+  ({forward}`TauCeti.ExponentialIntegrators.IsEvolutionFamily.oneStepSeq_expEulerIncrement_succ`).
+* {forward}`TauCeti.ExponentialIntegrators.oneStepSeq_expEulerIncrement_one`: for $`U(t, s) = 1` and
+  $`b = 1` the method is the explicit Euler method.
+* {forward}`TauCeti.ExponentialIntegrators.IsMildSolutionOn.sub_expEulerStep_eq`: along a mild
+  solution $`x`, the error of one step from an arbitrary state $`u` is
+  $`U(t + h, t)(x(t) - u) + \int_t^{t + h} b(r) \cdot U(t + h, r)(F(r, x(r)) - F(t, u)) \, dr`.
+* {forward}`TauCeti.ExponentialIntegrators.IsMildSolutionOn.oneStepDefect_expEulerIncrement_eq_integral`:
+  along a mild solution $`x`, the defect of one step is
+  $`\int_t^{t + h} b(r) \cdot U(t + h, r)(F(r, x(r)) - F(t, x(t))) \, dr`; in particular it vanishes
+  for a constant nonlinearity
+  ({forward}`TauCeti.ExponentialIntegrators.IsMildSolutionOn.oneStepDefect_expEulerIncrement_const`).
+* {forward}`TauCeti.ExponentialIntegrators.IsMildSolutionOn.norm_oneStepDefect_expEulerIncrement_le`:
+  under a growth bound $`(M, \omega)` with $`\omega \ge 0`, a weight bounded by $`B`, and a
+  nonlinearity that is $`M_2`-Lipschitz in time along the solution, the defect is at most
+  $`B M M_2 e^{\omega h} h^2 / 2`. The constant depends on the growth bound of $`U` and not on the
+  size of its generator, and no Lipschitz condition on $`F` in the state is needed.
+* {forward}`TauCeti.ExponentialIntegrators.IsMildSolutionOn.norm_sub_oneStepSeq_expEulerIncrement_le`:
+  if moreover $`F` is $`L`-Lipschitz in the state, then on every mesh from $`a` with steps at most
+  $`\mathrm{hmax}` the global error at $`t_n` is at most
+  $`M e^{(\omega + M B L)(t_n - a)} (\|e_0\| + B M_2 \mathrm{hmax} (t_n - a) / 2)`, where $`e_0` is
+  the initial error. The constant $`M` of the growth bound enters as a single factor, not as a power
+  of the number of steps, and the bound does not depend on the size of the generator of $`U`.
 
 ## References
 
-* M. Hochbruck and A. Ostermann, *Exponential integrators*, Acta Numerica **19** (2010),
+* M. Hochbruck and A. Ostermann, _Exponential integrators_, Acta Numerica *19* (2010),
   209–286, Example 2.12 and equation (2.29) for the method with a constant generator and
   equations (2.31) and (2.32) for its defect as an integral, and Theorem 2.14 for its global
   error for an analytic semigroup with constant steps.
@@ -69,16 +73,16 @@ namespace TauCeti.ExponentialIntegrators
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- One step of the exponential Euler method for the evolution family `U`, the weight `b` and the
-nonlinearity `F`, from the state `u` at time `t` with step `h`: the variation-of-constants
-formula on `[t, t + h]` with the nonlinearity frozen at `F t u`,
-`U (t + h) t u + ∫ r in t..t + h, b r • U (t + h) r (F t u)`. -/
+/-- One step of the exponential Euler method for the evolution family {lean}`U`, the weight
+{lean}`b` and the nonlinearity {lean}`F`, from the state {lean}`u` at time {lean}`t` with step
+{lean}`h`: the variation-of-constants formula on $`[t, t + h]` with the nonlinearity frozen at
+{lean}`F t u`, {lean}`U (t + h) t u + ∫ r in t..t + h, b r • U (t + h) r (F t u)`. -/
 def expEulerStep (U : ℝ → ℝ → E →L[ℝ] E) (b : ℝ → ℝ) (F : ℝ → E → E) (t : ℝ) (u : E)
     (h : ℝ) : E :=
   U (t + h) t u + ∫ r in t..t + h, b r • U (t + h) r (F t u)
 
-/-- The increment function `h⁻¹ • (expEulerStep U b F t u h - u)` of the exponential Euler
-method, for use with `TauCeti.oneStepSeq` and `TauCeti.oneStepDefect`. -/
+/-- The increment function {lean}`h⁻¹ • (expEulerStep U b F t u h - u)` of the exponential Euler
+method, for use with {name}`TauCeti.oneStepSeq` and {name}`TauCeti.oneStepDefect`. -/
 def expEulerIncrement (U : ℝ → ℝ → E →L[ℝ] E) (b : ℝ → ℝ) (F : ℝ → E → E) (t : ℝ) (u : E)
     (h : ℝ) : E :=
   h⁻¹ • (expEulerStep U b F t u h - u)
@@ -100,13 +104,13 @@ theorem IsEvolutionFamily.expEulerStep_zero (hU : IsEvolutionFamily U) (t : ℝ)
     expEulerStep U b F t u 0 = u := by
   simp [expEulerStep_def, hU.apply_self_apply]
 
-/-- For a nonzero step, `h` times the increment is the change of state over the step. -/
+/-- For a nonzero step, {lean}`h` times the increment is the change of state over the step. -/
 theorem smul_expEulerIncrement {h : ℝ} (hh : h ≠ 0) (t : ℝ) (u : E) :
     h • expEulerIncrement U b F t u h = expEulerStep U b F t u h - u := by
   rw [expEulerIncrement_def, smul_inv_smul₀ hh]
 
-/-- For an evolution family, adding `h` times the increment to the state gives the exponential
-Euler step, for every step `h`, including `h = 0`. -/
+/-- For an evolution family, adding {lean}`h` times the increment to the state gives the exponential
+Euler step, for every step {lean}`h`, including $`h = 0`. -/
 theorem IsEvolutionFamily.add_smul_expEulerIncrement (hU : IsEvolutionFamily U) (t : ℝ) (u : E)
     (h : ℝ) : u + h • expEulerIncrement U b F t u h = expEulerStep U b F t u h := by
   rcases eq_or_ne h 0 with rfl | hh
@@ -122,9 +126,9 @@ theorem IsEvolutionFamily.oneStepSeq_expEulerIncrement_succ (hU : IsEvolutionFam
         (h n) := by
   rw [oneStepSeq_succ, hU.add_smul_expEulerIncrement]
 
-/-- For an evolution family, the defect of the exponential Euler method along a curve `x` is the
-difference between the value of `x` at the end of the step and the exponential Euler step from
-`x t`. -/
+/-- For an evolution family, the defect of the exponential Euler method along a curve {lean}`x` is
+the difference between the value of {lean}`x` at the end of the step and the exponential Euler step
+from {lean}`x t`. -/
 theorem IsEvolutionFamily.oneStepDefect_expEulerIncrement (hU : IsEvolutionFamily U)
     (x : ℝ → E) (t h : ℝ) :
     oneStepDefect (expEulerIncrement U b F) x t h = x (t + h) - expEulerStep U b F t (x t) h := by
@@ -132,20 +136,20 @@ theorem IsEvolutionFamily.oneStepDefect_expEulerIncrement (hU : IsEvolutionFamil
 
 /-! ### The trivial family -/
 
-/-- For the family `U t s = 1` and the weight `b = 1`, the exponential Euler step is the explicit
-Euler step `u + h • F t u`. -/
+/-- For the family $`U(t, s) = 1` and the weight $`b = 1`, the exponential Euler step is the
+explicit Euler step {lean}`u + h • F t u`. -/
 @[simp]
 theorem expEulerStep_one [CompleteSpace E] (F : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) :
     expEulerStep (fun _ _ ↦ (1 : E →L[ℝ] E)) (fun _ ↦ 1) F t u h = u + h • F t u := by
   simp [expEulerStep_def, intervalIntegral.integral_const]
 
-/-- For the family `U t s = 1` and the weight `b = 1`, the exponential Euler increment of a
-nonzero step is the value `F t u` of the nonlinearity at the start of the step. -/
+/-- For the family $`U(t, s) = 1` and the weight $`b = 1`, the exponential Euler increment of a
+nonzero step is the value {lean}`F t u` of the nonlinearity at the start of the step. -/
 theorem expEulerIncrement_one [CompleteSpace E] (F : ℝ → E → E) (t : ℝ) (u : E) {h : ℝ}
     (hh : h ≠ 0) : expEulerIncrement (fun _ _ ↦ (1 : E →L[ℝ] E)) (fun _ ↦ 1) F t u h = F t u := by
   rw [expEulerIncrement_def, expEulerStep_one, add_sub_cancel_left, inv_smul_smul₀ hh]
 
-/-- For the family `U t s = 1` and the weight `b = 1`, the exponential Euler method is the
+/-- For the family $`U(t, s) = 1` and the weight $`b = 1`, the exponential Euler method is the
 explicit Euler method: the two one-step sequences coincide on every mesh. -/
 theorem oneStepSeq_expEulerIncrement_one [CompleteSpace E] (F : ℝ → E → E) (t₀ : ℝ)
     (h : ℕ → ℝ) (y₀ : E) :
@@ -164,9 +168,9 @@ namespace IsMildSolutionOn
 
 variable {x : ℝ → E} {a c t h : ℝ}
 
-/-- **Exactness for constant forcing.** If the nonlinearity is a constant vector `w`, the
+/-- *Exactness for constant forcing.* If the nonlinearity is a constant vector {lean}`w`, the
 exponential Euler method reproduces every mild solution exactly: its defect vanishes on every
-step inside `[a, c]`. -/
+step inside $`[a, c]`. -/
 theorem oneStepDefect_expEulerIncrement_const {w : E} (hU : IsEvolutionFamily U)
     (hx : IsMildSolutionOn U b (fun _ _ ↦ w) x a c) (hat : a ≤ t) (hh : 0 ≤ h)
     (hc : t + h ≤ c) :
@@ -174,9 +178,9 @@ theorem oneStepDefect_expEulerIncrement_const {w : E} (hU : IsEvolutionFamily U)
   rw [hU.oneStepDefect_expEulerIncrement, expEulerStep_def,
     hx.eq_add_integral hat (le_add_of_nonneg_right hh) hc, sub_self]
 
-/-- Along a mild solution, the variation-of-constants integrand of the change of the
-nonlinearity from a frozen value `F t u` is interval integrable on every step `[t, t + h]` inside
-`[a, c]`. -/
+/-- Along a mild solution, the variation-of-constants integrand of the change of the nonlinearity
+from a frozen value {lean}`F t u` is interval integrable on every step $`[t, t + h]` inside
+$`[a, c]`. -/
 theorem intervalIntegrable_smul_apply_sub (hU : IsEvolutionFamily U)
     (hx : IsMildSolutionOn U b F x a c) (hb : IntervalIntegrable b volume a c) (hat : a ≤ t)
     (hh : 0 ≤ h) (hc : t + h ≤ c) (u : E) :
@@ -185,12 +189,12 @@ theorem intervalIntegrable_smul_apply_sub (hU : IsEvolutionFamily U)
     (hx.intervalIntegrable hat (le_add_of_nonneg_right hh) hc).sub
       (hU.intervalIntegrable_smul_apply_frozen hb hat hh hc (F t u))
 
-/-- **The error of one step.** Along a mild solution `x` on `[a, c]` with an integrable weight,
-the error of the exponential Euler step from an arbitrary state `u` at time `t` with step
-`[t, t + h] ⊆ [a, c]` is the propagated initial error plus the variation-of-constants integral of
-the change `F r (x r) - F t u` of the nonlinearity:
-`x (t + h) - expEulerStep U b F t u h =
-U (t + h) t (x t - u) + ∫ r in t..t + h, b r • U (t + h) r (F r (x r) - F t u)`. -/
+/-- *The error of one step.* Along a mild solution {lean}`x` on $`[a, c]` with an integrable weight,
+the error of the exponential Euler step from an arbitrary state {lean}`u` at time {lean}`t` with
+step $`[t, t + h] \subseteq [a, c]` is the propagated initial error plus the variation-of-constants
+integral of the change $`F(r, x(r)) - F(t, u)` of the nonlinearity:
+{lean}`x (t + h) - expEulerStep U b F t u h = U (t + h) t (x t - u) + ∫ r in t..t + h, b r • U (t + h) r (F r (x r) - F t u)`.
+-/
 theorem sub_expEulerStep_eq (hU : IsEvolutionFamily U) (hx : IsMildSolutionOn U b F x a c)
     (hb : IntervalIntegrable b volume a c) (hat : a ≤ t) (hh : 0 ≤ h) (hc : t + h ≤ c) (u : E) :
     x (t + h) - expEulerStep U b F t u h =
@@ -202,9 +206,9 @@ theorem sub_expEulerStep_eq (hU : IsEvolutionFamily U) (hx : IsMildSolutionOn U 
     hx.eq_add_integral hat hth hc]
   abel
 
-/-- **The defect as an integral.** Along a mild solution `x` on `[a, c]` with an integrable
-weight, the defect of the exponential Euler method on a step `[t, t + h] ⊆ [a, c]` is the
-variation-of-constants integral of the change `F r (x r) - F t (x t)` of the nonlinearity along
+/-- *The defect as an integral.* Along a mild solution {lean}`x` on $`[a, c]` with an integrable
+weight, the defect of the exponential Euler method on a step $`[t, t + h] \subseteq [a, c]` is the
+variation-of-constants integral of the change $`F(r, x(r)) - F(t, x(t))` of the nonlinearity along
 the solution since the start of the step. -/
 theorem oneStepDefect_expEulerIncrement_eq_integral (hU : IsEvolutionFamily U)
     (hx : IsMildSolutionOn U b F x a c) (hb : IntervalIntegrable b volume a c) (hat : a ≤ t)
@@ -214,10 +218,11 @@ theorem oneStepDefect_expEulerIncrement_eq_integral (hU : IsEvolutionFamily U)
   rw [hU.oneStepDefect_expEulerIncrement, hx.sub_expEulerStep_eq hU hb hat hh hc, sub_self,
     map_zero, zero_add]
 
-/-- **The defect bound of the exponential Euler method.** Let `U` be an evolution family with
-growth bound `(M, ω)`, `ω ≥ 0`, let the weight `b` be integrable with `|b| ≤ B` on `[a, c]`, and
-let `x` be a mild solution on `[a, c]` along which `r ↦ F r (x r)` is `M₂`-Lipschitz. Then on
-every step `[t, t + h] ⊆ [a, c]` the defect is at most `B M M₂ e^(ωh) h² / 2`. -/
+/-- *The defect bound of the exponential Euler method.* Let {lean}`U` be an evolution family with
+growth bound $`(M, \omega)`, $`\omega \ge 0`, let the weight {lean}`b` be integrable with
+$`|b| \le B` on $`[a, c]`, and let {lean}`x` be a mild solution on $`[a, c]` along which
+{lean}`fun r ↦ F r (x r)` is {lean}`M₂`-Lipschitz. Then on every step $`[t, t + h] \subseteq [a, c]`
+the defect is at most $`B M M_2 e^{\omega h} h^2 / 2`. -/
 theorem norm_oneStepDefect_expEulerIncrement_le {M ω B : ℝ} {M₂ : ℝ≥0}
     (hU : IsEvolutionFamily U) (hgb : HasGrowthBound U M ω) (hω : 0 ≤ ω)
     (hx : IsMildSolutionOn U b F x a c) (hb : IntervalIntegrable b volume a c)
@@ -240,10 +245,10 @@ theorem norm_oneStepDefect_expEulerIncrement_le {M ω B : ℝ} {M₂ : ℝ≥0}
 
 /-! ### The global error -/
 
-/-- **The unrolled global error.** Let `Y` follow the exponential Euler steps on the mesh. By the
-discrete variation-of-constants formula, the error after `n` steps is at most the propagated
-initial error plus the propagated local contributions of the steps: the defect of the step, and
-the Lipschitz deviation of the nonlinearity at the numerical state. -/
+/-- *The unrolled global error.* Let {lean}`Y` follow the exponential Euler steps on the mesh. By
+the discrete variation-of-constants formula, the error after {lean}`n` steps is at most the
+propagated initial error plus the propagated local contributions of the steps: the defect of the
+step, and the Lipschitz deviation of the nonlinearity at the numerical state. -/
 private theorem norm_sub_le_sum {M ω B : ℝ} {L M₂ : ℝ≥0}
     (hU : IsEvolutionFamily U) (hgb : HasGrowthBound U M ω) (hω : 0 ≤ ω)
     (hx : IsMildSolutionOn U b F x a c) (hb : IntervalIntegrable b volume a c)
@@ -292,9 +297,10 @@ private theorem norm_sub_le_sum {M ω B : ℝ} {L M₂ : ℝ≥0}
     ?_
   rw [integral_mul_sub_add, add_sub_cancel_left]
 
-/-- The weighted errors `η k = exp (-ω (t_k - a)) ‖x t_k - Y k‖` of the exponential Euler method
-satisfy the summed inequality
-`η k ≤ M ‖x a - Y 0‖ + ∑ j < k, (B M M₂ hmax / 2) h j + M B L ∑ j < k, h j η j`. -/
+/-- The weighted errors $`\eta k = \exp (-\omega (t_k - a)) \|x t_k - Y k\|` of the exponential
+Euler method satisfy the summed inequality
+$`\eta(k) \le M \|x(a) - Y(0)\| + \sum_{j < k} (B M M_2 \mathrm{hmax} / 2) h(j) + M B L \sum_{j < k} h(j) \eta(j)`.
+-/
 private theorem exp_neg_mul_norm_sub_le {M ω B hmax : ℝ} {L M₂ : ℝ≥0}
     (hU : IsEvolutionFamily U) (hgb : HasGrowthBound U M ω) (hω : 0 ≤ ω)
     (hx : IsMildSolutionOn U b F x a c) (hb : IntervalIntegrable b volume a c)
@@ -343,14 +349,14 @@ private theorem exp_neg_mul_norm_sub_le {M ω B hmax : ℝ} {L M₂ : ℝ≥0}
           gcongr
       _ = _ := by ring
 
-/-- **The global error of the exponential Euler method.** Let `U` be an evolution family with
-growth bound `(M, ω)`, `ω ≥ 0`, let the weight `b` be integrable with `|b| ≤ B` on `[a, c]`, let
-`F r` be `L`-Lipschitz for `r ∈ [a, c]`, and let `x` be a mild solution on `[a, c]` along which
-`r ↦ F r (x r)` is `M₂`-Lipschitz. On every mesh with first node `a`, steps `0 ≤ h k ≤ hmax` for
-`k < N` and last node `t_N ≤ c`, the exponential Euler method started at `y₀` satisfies, for
-`n ≤ N`,
-`‖x t_n - Y n‖ ≤ M exp ((ω + M B L) (t_n - a)) (‖x a - y₀‖ + B M₂ hmax (t_n - a) / 2)`.
-The constants depend on the growth bound of `U` and not on the size of its generator. -/
+/-- *The global error of the exponential Euler method.* Let {lean}`U` be an evolution family with
+growth bound $`(M, \omega)`, $`\omega \ge 0`, let the weight {lean}`b` be integrable with
+$`|b| \le B` on $`[a, c]`, let $`F(r)` be {lean}`L`-Lipschitz for $`r \in [a, c]`, and let {lean}`x`
+be a mild solution on $`[a, c]` along which {lean}`fun r ↦ F r (x r)` is {lean}`M₂`-Lipschitz. On
+every mesh with first node {lean}`a`, steps $`0 \le h(k) \le \mathrm{hmax}` for $`k < N` and last
+node $`t_N \le c`, the exponential Euler method started at {lean}`y₀` satisfies, for $`n \le N`,
+$`\|x(t_n) - Y(n)\| \le M \exp((\omega + M B L)(t_n - a)) (\|x(a) - y_0\| + B M_2 \mathrm{hmax} (t_n - a) / 2)`.
+The constants depend on the growth bound of {lean}`U` and not on the size of its generator. -/
 theorem norm_sub_oneStepSeq_expEulerIncrement_le {M ω B hmax : ℝ} {L M₂ : ℝ≥0}
     (hU : IsEvolutionFamily U) (hgb : HasGrowthBound U M ω) (hω : 0 ≤ ω)
     (hx : IsMildSolutionOn U b F x a c) (hb : IntervalIntegrable b volume a c)

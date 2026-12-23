@@ -20,107 +20,115 @@ import Mathlib.MeasureTheory.Integral.ExpDecay
 import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.InnerProductSpace.LyapunovForm.Inertia
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the trajectory operator
 
-Let `A : ℝ → End(E)` be a continuous family of operators on a finite-dimensional real inner
-product space `E`, with limits `A±` at `±∞` that have Lyapunov forms
-(`ContinuousLinearMap.HasLyapunovForm`), so that the trajectory operator
-`D_A u = u' + A u : W^{1,2}(ℝ, E) → L²(ℝ, E)` is Fredholm
-(`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`). Invertible symmetric
-limits have Lyapunov forms (`ContinuousLinearMap.hasLyapunovForm_of_isSymmetric`). This file
-proves:
+Let $`A : \mathbb{R} \to \operatorname{End}(E)` be a continuous family of operators on a
+finite-dimensional real inner product space $`E`, with limits $`A\pm` at $`\pm\infty` that have
+Lyapunov forms ({name}`ContinuousLinearMap.HasLyapunovForm`), so that the trajectory operator
+$`D_A u = u' + A u : W^{1,2}(\mathbb{R}, E) \to L^2(\mathbb{R}, E)` is Fredholm
+({name}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`). Invertible
+symmetric limits have Lyapunov forms ({name}`ContinuousLinearMap.hasLyapunovForm_of_isSymmetric`).
+This file proves:
 
-* the index of `D_A` depends only on the limits `A±`: two such families with the same limits give
-  operators of the same index;
+* the index of $`D_A` depends only on the limits $`A\pm`: two such families with the same limits
+  give operators of the same index;
 * the index vanishes when the two limits agree and are invertible and symmetric;
-* the index is the dimension of the space of square-integrable solutions of `v' = -A v` minus that
-  of the formal adjoint equation `w' = A† w`, and this holds for every continuous `A` with an `L∞`
-  class (so that `D_A` is defined) for which `D_A` has closed range; for symmetric `A` the adjoint
-  equation is `v' = A v`;
-* for invertible symmetric limits, the index is `n⁻(A⁻) - n⁻(A⁺)`, where `n⁻(B)` is the number
-  of negative eigenvalues of `B` counted with multiplicity, that is, the dimension of the sum of its
-  eigenspaces at negative eigenvalues;
-* for arbitrary limits with symmetric Lyapunov forms `S±`, the index is `n⁻(S⁻) - n⁻(S⁺)`. In
-  particular two symmetric Lyapunov forms of the same operator have the same negative inertia.
+* the index is the dimension of the space of square-integrable solutions of $`v' = -A v` minus that
+  of the formal adjoint equation $`w' = A^\dagger w`, and this holds for every continuous $`A` with
+  an $`L^\infty` class (so that $`D_A` is defined) for which $`D_A` has closed range; for symmetric
+  $`A` the adjoint equation is $`v' = A v`;
+* for invertible symmetric limits, the index is $`n^-(A^-) - n^-(A^+)`, where $`n^-(B)` is the
+  number of negative eigenvalues of $`B` counted with multiplicity, that is, the dimension of the
+  sum of its eigenspaces at negative eigenvalues;
+* for arbitrary limits with symmetric Lyapunov forms $`S\pm`, the index is $`n^-(S^-) - n^-(S^+)`.
+  In particular two symmetric Lyapunov forms of the same operator have the same negative inertia.
 
-For the first statement, the affine family `(1 - t) A + t B` has the same limits as `A` and `B` for
-every real `t`, so each of its trajectory operators is Fredholm. The trajectory operator depends
-continuously on its `L∞` coefficient (`TauCeti.WeakDerivStep.lipschitzWith_trajectoryOperator`),
-so the index is constant along this family. For the second, a constant coefficient `A₀` with a
-spectral gap gives an injective `D_{A₀}` and an injective `D_{-A₀}`, the negative of the formal
-adjoint `-d/ds + A₀`, by the coercive estimate
-`TauCeti.WeakDerivStep.ker_trajectoryOperator_eq_bot`, so `D_{A₀}` is bijective and has index zero;
-a family with equal limits `A₀` has the index of the constant family.
+For the first statement, the affine family $`(1 - t) A + t B` has the same limits as $`A` and $`B`
+for every real $`t`, so each of its trajectory operators is Fredholm. The trajectory operator
+depends continuously on its $`L^\infty` coefficient
+({name}`TauCeti.WeakDerivStep.lipschitzWith_trajectoryOperator`), so the index is constant along
+this family. For the second, a constant coefficient $`A_0` with a spectral gap gives an injective
+$`D_{A_0}` and an injective $`D_{-A_0}`, the negative of the formal adjoint $`-d/ds + A_0`, by the
+coercive estimate {name}`TauCeti.WeakDerivStep.ker_trajectoryOperator_eq_bot`, so $`D_{A_0}` is
+bijective and has index zero; a family with equal limits $`A_0` has the index of the constant
+family.
 
-The first statement is the invariance of the index under deformations of the coefficient family
-that fix its limits; the second is its value when the limits agree. Together they reduce the
-computation of the index for arbitrary limits to that of one family for each pair of limits. The
-third statement is the form that computation takes: the kernel of `D_A` is the space of
-square-integrable solutions of `v' + A v = 0` (`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv`),
-and the cokernel is the kernel of the formal adjoint `-d/ds + A†`, which is also the kernel of its
-negative `D_{-A†}`, that is `D_{-A}` for symmetric `A`.
+The first statement is the invariance of the index under deformations of the coefficient family that
+fix its limits; the second is its value when the limits agree. Together they reduce the computation
+of the index for arbitrary limits to that of one family for each pair of limits. The third statement
+is the form that computation takes: the kernel of $`D_A` is the space of square-integrable solutions
+of $`v' + A v = 0` ({name}`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv`), and the cokernel is
+the kernel of the formal adjoint $`-d/ds + A^\dagger`, which is also the kernel of its negative
+$`D_{-A^\dagger}`, that is $`D_{-A}` for symmetric $`A`.
 
-For the fourth statement we use the model family `ψ(-s) A⁻ + ψ(s) A⁺`, where `ψ` is Mathlib's
-`Real.smoothTransition`. On `[0, ∞)` it is `ψ(s) A⁺`, a scalar multiple of one symmetric operator,
-so a solution of `v' = -ψ(s) A⁺ v` multiplies the coordinate of `v` along an eigenvector of `A⁺`
-with eigenvalue `λ` by `exp (-λ ∫₀ˢ ψ)`. It is square integrable on `(0, ∞)` exactly when `v 0`
-lies in the positive spectral subspace `W` of `A⁺`. Likewise it is square integrable on `(-∞, 0)`
-exactly when `v 0` lies in the negative spectral subspace `U` of `A⁻`. So the kernel of the model
-operator is `W ⊓ U`, and the same argument for `-A` identifies its cokernel with `Wᗮ ⊓ Uᗮ`,
-because the positive and negative spectral subspaces of an invertible symmetric operator are
-orthogonal complements. Hence the index is `dim (W ⊓ U) - dim (W ⊔ U)ᗮ = dim W + dim U - dim E`,
-which is `n⁻(A⁻) - n⁻(A⁺)`.
+For the fourth statement we use the model family $`\psi(-s) A^- + \psi(s) A^+`, where $`\psi` is
+Mathlib's {name}`Real.smoothTransition`. On $`[0, \infty)` it is $`\psi(s) A^+`, a scalar multiple
+of one symmetric operator, so a solution of $`v' = -\psi(s) A^+ v` multiplies the coordinate of $`v`
+along an eigenvector of $`A^+` with eigenvalue $`\lambda` by
+$`\exp\left(-\lambda \int_0^s \psi\right)`. It is square integrable on $`(0, \infty)` exactly when
+$`v(0)` lies in the positive spectral subspace $`W` of $`A^+`. Likewise it is square integrable on
+$`(-\infty, 0)` exactly when $`v(0)` lies in the negative spectral subspace $`U` of $`A^-`. So the
+kernel of the model operator is $`W \sqcap U`, and the same argument for $`-A` identifies its
+cokernel with $`W^\perp \sqcap U^\perp`, because the positive and negative spectral subspaces of an
+invertible symmetric operator are orthogonal complements. Hence the index is
+$`\dim(W \sqcap U) - \dim(W \sqcup U)^\perp = \dim W + \dim U - \dim E`, which is
+$`n^-(A^-) - n^-(A^+)`.
 
-For the fifth statement, the index is also constant along `(1 - t) A + t B` when the limits move,
-as long as `(1 - t) A± + t B±` keeps a Lyapunov form for `t ∈ [0, 1]`. A symmetric Lyapunov form
-`S` of `A` is a Lyapunov form of every `(1 - t) A + t S` with `0 ≤ t ≤ 1`
-(`ContinuousLinearMap.hasLyapunovForm_one_sub_smul_add_smul`), so the limits `A±` can be deformed to
-the invertible symmetric operators `S±`, where the fourth statement applies. For a constant family,
-computing the index with the forms `S` and `S'` at the two ends shows `n⁻(S) = n⁻(S')`.
+For the fifth statement, the index is also constant along $`(1 - t) A + t B` when the limits move,
+as long as $`(1 - t) A\pm + t B\pm` keeps a Lyapunov form for $`t \in [0, 1]`. A symmetric Lyapunov
+form $`S` of $`A` is a Lyapunov form of every $`(1 - t) A + t S` with $`0 \le t \le 1`
+({name}`ContinuousLinearMap.hasLyapunovForm_one_sub_smul_add_smul`), so the limits $`A\pm` can be
+deformed to the invertible symmetric operators $`S\pm`, where the fourth statement applies. For a
+constant family, computing the index with the forms $`S` and $`S'` at the two ends shows
+$`n^-(S) = n^-(S')`.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_of_tendsto`: families with the same limits
-  have trajectory operators of the same index.
-* `TauCeti.WeakDerivStep.bijective_trajectoryOperator_const`: a constant coefficient with a spectral
-  gap gives a bijective trajectory operator.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_zero_of_tendsto`: a family with equal limits
-  at both ends gives index zero.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_isClosed_range`: for
-  a continuous `A` with an `L∞` class, when the range of `D_A` is closed, the index of `D_A` is the
-  dimension of the square-integrable solutions of `v' = -A v` minus that of the formal adjoint
-  equation `w' = A† w`.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_hasLyapunovForm`: the
-  same formula for limits with Lyapunov forms.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank`: for a continuous
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_of_tendsto`: families with the same
+  limits have trajectory operators of the same index.
+* {forward}`TauCeti.WeakDerivStep.bijective_trajectoryOperator_const`: a constant coefficient with a
+  spectral gap gives a bijective trajectory operator.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_zero_of_tendsto`: a family with equal
+  limits at both ends gives index zero.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_isClosed_range`:
+  for a continuous $`A` with an $`L^\infty` class, when the range of $`D_A` is closed, the index of
+  $`D_A` is the dimension of the square-integrable solutions of $`v' = -A v` minus that of the
+  formal adjoint equation $`w' = A^\dagger w`.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_hasLyapunovForm`:
+  the same formula for limits with Lyapunov forms.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank`: for a continuous
   symmetric family with invertible limits, the cokernel is counted by the square-integrable
-  solutions of `v' = A v`.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`:
-  the index is the number of negative eigenvalues of `A⁻` minus that of `A⁺`.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_of_forall_hasLyapunovForm`: the index is
-  constant along an affine deformation whose limits keep Lyapunov forms.
-* `index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank_of_forall_le_inner`, in
-  `TauCeti.WeakDerivStep`: for limits with symmetric Lyapunov forms `S±`, the index is
-  `n⁻(S⁻) - n⁻(S⁺)`.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_stableSubspace_sub_finrank`: for
-  hyperbolic limits, the index is the dimension of the stable subspace of `A⁻` minus that of `A⁺`.
-* `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_card_filter_aroots_sub_card`: for hyperbolic
-  limits, the index is the number of eigenvalues of `A⁻` with negative real part minus that of
-  `A⁺`, counted with multiplicity.
-* `ContinuousLinearMap.finrank_pointSpectralSubspace_Iio_eq_of_forall_le_inner`: two symmetric
-  Lyapunov forms of one operator have the same number of negative eigenvalues.
+  solutions of $`v' = A v`.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`:
+  the index is the number of negative eigenvalues of $`A^-` minus that of $`A^+`.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_of_forall_hasLyapunovForm`: the index
+  is constant along an affine deformation whose limits keep Lyapunov forms.
+* {forward (full := TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank_of_forall_le_inner)}`index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank_of_forall_le_inner`,
+  in {name}`TauCeti.WeakDerivStep`: for limits with symmetric Lyapunov forms $`S\pm`, the index is
+  $`n^-(S^-) - n^-(S^+)`.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_stableSubspace_sub_finrank`:
+  for hyperbolic limits, the index is the dimension of the stable subspace of $`A^-` minus that of
+  $`A^+`.
+* {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_card_filter_aroots_sub_card`: for
+  hyperbolic limits, the index is the number of eigenvalues of $`A^-` with negative real part minus
+  that of $`A^+`, counted with multiplicity.
+* {forward}`ContinuousLinearMap.finrank_pointSpectralSubspace_Iio_eq_of_forall_le_inner`: two
+  symmetric Lyapunov forms of one operator have the same number of negative eigenvalues.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.1 (stability of the Fredholm index).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33 (the index of `d/ds + A(s)` as a spectral flow, and its homotopy invariance).
-* A. Ostrowski and H. Schneider, *Some theorems on the inertia of general matrices*, J. Math. Anal.
-  Appl. **4** (1962), 72–84 (the inertia of Lyapunov forms).
-* M. Schwarz, *Morse Homology*, Chapter 2 (the index of linearized trajectory operators).
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33 (the index of $`d/ds + A(s)` as a spectral flow, and its homotopy invariance).
+* A. Ostrowski and H. Schneider, _Some theorems on the inertia of general matrices_, J. Math. Anal.
+  Appl. *4* (1962), 72–84 (the inertia of Lyapunov forms).
+* M. Schwarz, _Morse Homology_, Chapter 2 (the index of linearized trajectory operators).
 -/
 
 public section
@@ -134,9 +142,9 @@ namespace TauCeti.WeakDerivStep
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- For two continuous families of operators `A` and `B` with limits `A±` and `B±`, the affine
-combination `(1 - t) A + t B` has the limits `(1 - t) A± + t B±`. When these have Lyapunov forms,
-its trajectory operator is Fredholm. -/
+/-- For two continuous families of operators {lean}`A` and {lean}`B` with limits $`A\pm` and
+$`B\pm`, the affine combination $`(1 - t) A + t B` has the limits $`(1 - t) A\pm + t B\pm`. When
+these have Lyapunov forms, its trajectory operator is Fredholm. -/
 private theorem isFredholm_trajectoryOperator_one_sub_smul_add_smul {A B : ℝ → E →L[ℝ] E}
     (hA : Continuous A) (hB : Continuous B) {Aminus Aplus Bminus Bplus : E →L[ℝ] E}
     (hAbot : Tendsto A atBot (𝓝 Aminus)) (hAtop : Tendsto A atTop (𝓝 Aplus))
@@ -156,12 +164,12 @@ private theorem isFredholm_trajectoryOperator_one_sub_smul_add_smul {A B : ℝ �
     Lp.coeFn_smul t BL, hAL, hBL] with s hs h1 h2 hAs hBs
   simp only [hs, Pi.add_apply, h1, h2, Pi.smul_apply, hAs, hBs, C]
 
-/-- **Homotopy invariance of the index through hyperbolic limits.** Let `A` and `B` be continuous
-families of operators on a finite-dimensional real inner product space with limits `A±` and `B±`
-at `±∞`, such that `(1 - t) A± + t B±` has a Lyapunov form for every `t ∈ [0, 1]`. Then the
-trajectory operators `u ↦ u' + A u` and `u ↦ u' + B u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` have
-the same Fredholm index. Unlike `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_of_tendsto`,
-the limits may move. -/
+/-- *Homotopy invariance of the index through hyperbolic limits.* Let {lean}`A` and {lean}`B` be
+continuous families of operators on a finite-dimensional real inner product space with limits
+$`A\pm` and $`B\pm` at $`\pm\infty`, such that $`(1 - t) A\pm + t B\pm` has a Lyapunov form for
+every $`t \in [0, 1]`. Then the trajectory operators $`u \mapsto u' + A u` and $`u \mapsto u' + B u`
+from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` have the same Fredholm index. Unlike
+{forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_of_tendsto`, the limits may move. -/
 theorem index_trajectoryOperator_eq_of_forall_hasLyapunovForm {A B : ℝ → E →L[ℝ] E}
     (hA : Continuous A) (hB : Continuous B) {Aminus Aplus Bminus Bplus : E →L[ℝ] E}
     (hAbot : Tendsto A atBot (𝓝 Aminus)) (hAtop : Tendsto A atTop (𝓝 Aplus))
@@ -180,10 +188,11 @@ theorem index_trajectoryOperator_eq_of_forall_hasLyapunovForm {A B : ℝ → E �
       AL BL hAL hBL (hminus t ht) (hplus t ht))
     isPreconnected_Icc (Set.left_mem_Icc.2 zero_le_one) (Set.right_mem_Icc.2 zero_le_one)
 
-/-- **The index of the trajectory operator depends only on the limits.** Let `A` and `B` be
-continuous families of operators on a finite-dimensional real inner product space with the same
-limits `A±` at `±∞`, which have Lyapunov forms. Then the trajectory operators `u ↦ u' + A u` and
-`u ↦ u' + B u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` have the same Fredholm index. -/
+/-- *The index of the trajectory operator depends only on the limits.* Let {lean}`A` and {lean}`B`
+be continuous families of operators on a finite-dimensional real inner product space with the same
+limits $`A\pm` at $`\pm\infty`, which have Lyapunov forms. Then the trajectory operators
+$`u \mapsto u' + A u` and $`u \mapsto u' + B u` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` have the same Fredholm index. -/
 theorem index_trajectoryOperator_eq_of_tendsto {A B : ℝ → E →L[ℝ] E}
     (hA : Continuous A) (hB : Continuous B) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
@@ -199,10 +208,11 @@ theorem index_trajectoryOperator_eq_of_tendsto {A B : ℝ → E →L[ℝ] E}
   exact index_trajectoryOperator_eq_of_forall_hasLyapunovForm hA hB hAbot hAtop hBbot hBtop AL BL
     hAL hBL (fun t _ ↦ hsame hminus t) (fun t _ ↦ hsame hplus t)
 
-/-- **A constant invertible coefficient gives a bijective trajectory operator.** For a symmetric
-operator `A₀` on a finite-dimensional real inner product space with `α ‖v‖ ≤ ‖A₀ v‖` for some
-`α > 0`, the trajectory operator `u ↦ u' + A₀ u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is bijective.
-Both it and its formal adjoint `-d/ds + A₀` are injective, and its range is closed. -/
+/-- *A constant invertible coefficient gives a bijective trajectory operator.* For a symmetric
+operator {lean}`A₀` on a finite-dimensional real inner product space with
+$`\alpha \|v\| \le \|A_0 v\|` for some $`\alpha > 0`, the trajectory operator
+$`u \mapsto u' + A_0 u` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is bijective. Both
+it and its formal adjoint $`-d/ds + A_0` are injective, and its range is closed. -/
 theorem bijective_trajectoryOperator_const {A₀ : E →L[ℝ] E}
     (hsym : (A₀ : E →ₗ[ℝ] E).IsSymmetric) {α : ℝ} (hα : 0 < α) (hgap : ∀ v, α * ‖v‖ ≤ ‖A₀ v‖)
     (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
@@ -214,7 +224,8 @@ theorem bijective_trajectoryOperator_const {A₀ : E →L[ℝ] E}
       (fun _ ↦ hgap) (β := 0) (fun _ v ↦ by simp) (by positivity) AL hAL⟩
 
 /-- A constant coefficient gives index zero: under the hypotheses of
-`TauCeti.WeakDerivStep.bijective_trajectoryOperator_const` the trajectory operator is bijective. -/
+{name}`TauCeti.WeakDerivStep.bijective_trajectoryOperator_const` the trajectory operator is
+bijective. -/
 private theorem index_trajectoryOperator_const {A₀ : E →L[ℝ] E}
     (hsym : (A₀ : E →ₗ[ℝ] E).IsSymmetric) {α : ℝ} (hα : 0 < α) (hgap : ∀ v, α * ‖v‖ ≤ ‖A₀ v‖)
     (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
@@ -223,10 +234,10 @@ private theorem index_trajectoryOperator_const {A₀ : E →L[ℝ] E}
   ContinuousLinearMap.index_eq_zero_of_bijective _
     (bijective_trajectoryOperator_const hsym hα hgap AL hAL)
 
-/-- **Equal limits give index zero.** Let `A` be a continuous family of operators on a
-finite-dimensional real inner product space with the same invertible symmetric limit `A₀` at `-∞`
-and at `+∞`. Then the trajectory operator `u ↦ u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` has
-index zero. -/
+/-- *Equal limits give index zero.* Let {lean}`A` be a continuous family of operators on a
+finite-dimensional real inner product space with the same invertible symmetric limit {lean}`A₀` at
+$`-\infty` and at $`+\infty`. Then the trajectory operator $`u \mapsto u' + A u` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` has index zero. -/
 theorem index_trajectoryOperator_eq_zero_of_tendsto {A : ℝ → E →L[ℝ] E}
     (hA : Continuous A) {A₀ : E →L[ℝ] E} (hsym₀ : (A₀ : E →ₗ[ℝ] E).IsSymmetric) {α : ℝ}
     (hα : 0 < α) (hgap : ∀ v, α * ‖v‖ ≤ ‖A₀ v‖)
@@ -243,13 +254,13 @@ theorem index_trajectoryOperator_eq_zero_of_tendsto {A : ℝ → E →L[ℝ] E}
 
 variable {A : ℝ → E →L[ℝ] E}
 
-/-- **The index of a trajectory operator with closed range counts square-integrable solutions.**
-For a continuous family `A` of operators on a finite-dimensional real inner product space `E` with
-an `L∞` class `AL`, such that the range of `D_A u = u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)`,
-defined through `AL`, is closed, the index of
-`D_A` is the dimension of the space of square-integrable solutions of `v' = -A v` minus that of
-the square-integrable solutions of the formal adjoint equation `w' = A† w`. No symmetry of `A` is
-assumed. -/
+/-- *The index of a trajectory operator with closed range counts square-integrable solutions.* For a
+continuous family {lean}`A` of operators on a finite-dimensional real inner product space {lean}`E`
+with an $`L^\infty` class {lean}`AL`, such that the range of $`D_A u = u' + A u` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)`, defined through {lean}`AL`, is closed, the index
+of $`D_A` is the dimension of the space of square-integrable solutions of $`v' = -A v` minus that of
+the square-integrable solutions of the formal adjoint equation $`w' = A^\dagger w`. No symmetry of
+{lean}`A` is assumed. -/
 theorem index_trajectoryOperator_eq_finrank_sub_finrank_of_isClosed_range (hA : Continuous A)
     (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -264,13 +275,13 @@ theorem index_trajectoryOperator_eq_finrank_sub_finrank_of_isClosed_range (hA : 
   rw [index_trajectoryOperator_of_isClosed_range hadj hclosed,
     finrank_ker_trajectoryOperator hA AL hAL, finrank_ker_trajectoryOperator hA' (-BL) hneg]
 
-/-- **The index of the trajectory operator with hyperbolic limits counts square-integrable
-solutions.** For a continuous family `A` of operators on a finite-dimensional real inner product
-space whose limits at `±∞` have Lyapunov forms, the index of `D_A u = u' + A u` from
-`W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is the dimension of the space of square-integrable solutions of
-`v' = -A v` minus that of the square-integrable solutions of the formal adjoint equation
-`w' = A† w`. No symmetry of `A` is assumed. This specializes
-`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_isClosed_range`. -/
+/-- *The index of the trajectory operator with hyperbolic limits counts square-integrable
+solutions.* For a continuous family {lean}`A` of operators on a finite-dimensional real inner
+product space whose limits at $`\pm\infty` have Lyapunov forms, the index of $`D_A u = u' + A u`
+from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is the dimension of the space of
+square-integrable solutions of $`v' = -A v` minus that of the square-integrable solutions of the
+formal adjoint equation $`w' = A^\dagger w`. No symmetry of {lean}`A` is assumed. This specializes
+{name}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_isClosed_range`. -/
 theorem index_trajectoryOperator_eq_finrank_sub_finrank_of_hasLyapunovForm (hA : Continuous A)
     {Aminus Aplus : E →L[ℝ] E} (hminus : Aminus.HasLyapunovForm)
     (hplus : Aplus.HasLyapunovForm) (hbot : Tendsto A atBot (𝓝 Aminus))
@@ -284,13 +295,13 @@ theorem index_trajectoryOperator_eq_finrank_sub_finrank_of_hasLyapunovForm (hA :
   index_trajectoryOperator_eq_finrank_sub_finrank_of_isClosed_range hA AL hAL
     (isClosed_range_trajectoryOperator_of_hasLyapunovForm hA hminus hplus hbot htop AL hAL)
 
-/-- **The index of the trajectory operator counts square-integrable solutions.** For a continuous
-family `A` of symmetric operators on a finite-dimensional real inner product space with invertible
-limits at both ends, the index of `D_A u = u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is the
-dimension of the space of square-integrable solutions of `v' = -A v` minus the dimension of the
-space of square-integrable solutions of `v' = A v`. This specializes
-`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_hasLyapunovForm`, since
-the formal adjoint equation of a symmetric family is `w' = A w`. -/
+/-- *The index of the trajectory operator counts square-integrable solutions.* For a continuous
+family {lean}`A` of symmetric operators on a finite-dimensional real inner product space with
+invertible limits at both ends, the index of $`D_A u = u' + A u` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` is the dimension of the space of square-integrable solutions of $`v' = -A v`
+minus the dimension of the space of square-integrable solutions of $`v' = A v`. This specializes
+{name}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_hasLyapunovForm`,
+since the formal adjoint equation of a symmetric family is $`w' = A w`. -/
 theorem index_trajectoryOperator_eq_finrank_sub_finrank
     (hA : Continuous A) (hsym : ∀ s, (A s).toLinearMap.IsSymmetric)
     {Aminus Aplus : E →L[ℝ] E} {α : ℝ} (hα : 0 < α)
@@ -319,9 +330,9 @@ open Set NormedSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The model coefficient `ψ(-s) A⁻ + ψ(s) A⁺`, equal to `A⁻` on `(-∞, -1]` and to `A⁺` on
-`[1, ∞)`. On each half-line it is a scalar multiple of a single operator, so the solutions of
-`v' = -A(s) v` there are explicit in the eigenbasis of that operator. -/
+/-- The model coefficient $`\psi(-s) A^- + \psi(s) A^+`, equal to $`A^-` on $`(-\infty, -1]` and to
+$`A^+` on $`[1, \infty)`. On each half-line it is a scalar multiple of a single operator, so the
+solutions of $`v' = -A(s) v` there are explicit in the eigenbasis of that operator. -/
 private def modelCoefficient (Aminus Aplus : E →L[ℝ] E) (s : ℝ) : E →L[ℝ] E :=
   Real.smoothTransition (-s) • Aminus + Real.smoothTransition s • Aplus
 
@@ -382,8 +393,9 @@ private theorem memLp_top_modelCoefficient {μ : Measure ℝ} :
 
 variable [FiniteDimensional ℝ E] {T : E →L[ℝ] E} {v : ℝ → E}
 
-/-- Along a solution of `v' = -ψ(t) T v` on `[0, ∞)`, for a symmetric `T`, the eigencoordinate of
-`v` at an eigenvalue `λ` of `T` is multiplied by `exp (-λ G(t))`. -/
+/-- Along a solution of $`v' = -\psi(t) T v` on $`[0, \infty)`, for a symmetric {lean}`T`, the
+eigencoordinate of {lean}`v` at an eigenvalue $`\lambda` of {lean}`T` is multiplied by
+$`\exp(-\lambda G(t))`. -/
 private theorem inner_eigenvectorBasis_eq (hT : (T : E →ₗ[ℝ] E).IsSymmetric)
     (hv : ∀ t, 0 ≤ t → HasDerivAt v (-(Real.smoothTransition t • T (v t))) t)
     (i : Fin (Module.finrank ℝ E)) {t : ℝ} (ht : 0 ≤ t) :
@@ -414,8 +426,9 @@ private theorem inner_eigenvectorBasis_eq (hT : (T : E →ₗ[ℝ] E).IsSymmetri
         rw [hconst]
         simp [f, smoothTransitionIntegral_of_nonpos le_rfl]
 
-/-- A square-integrable solution of `v' = -ψ(t) T v` on `[0, ∞)`, for a symmetric `T`, starts in
-the positive spectral subspace of `T`: a coordinate at a nonpositive eigenvalue does not decay. -/
+/-- A square-integrable solution of $`v' = -\psi(t) T v` on $`[0, \infty)`, for a symmetric
+{lean}`T`, starts in the positive spectral subspace of {lean}`T`: a coordinate at a nonpositive
+eigenvalue does not decay. -/
 private theorem mem_pointSpectralSubspace_Ioi_of_integrableOn
     (hT : (T : E →ₗ[ℝ] E).IsSymmetric)
     (hv : ∀ t, 0 ≤ t → HasDerivAt v (-(Real.smoothTransition t • T (v t))) t)
@@ -447,8 +460,9 @@ private theorem mem_pointSpectralSubspace_Ioi_of_integrableOn
   rw [integrableOn_const_iff] at hconst
   exact hi (by simpa [Real.volume_Ioi] using hconst)
 
-/-- A solution of `v' = -ψ(t) T v` on `[0, ∞)`, for a symmetric `T`, starting in the positive
-spectral subspace of `T` decays exponentially, so it is square integrable on `(0, ∞)`. -/
+/-- A solution of $`v' = -\psi(t) T v` on $`[0, \infty)`, for a symmetric {lean}`T`, starting in the
+positive spectral subspace of {lean}`T` decays exponentially, so it is square integrable on
+$`(0, \infty)`. -/
 private theorem integrableOn_Ioi_norm_sq_of_mem (hT : (T : E →ₗ[ℝ] E).IsSymmetric)
     (hv : ∀ t, 0 ≤ t → HasDerivAt v (-(Real.smoothTransition t • T (v t))) t)
     (hmem : v 0 ∈ Module.End.pointSpectralSubspace (T : E →ₗ[ℝ] E) (Ioi 0)) :
@@ -485,17 +499,19 @@ private theorem integrableOn_Ioi_norm_sq_of_mem (hT : (T : E →ₗ[ℝ] E).IsSy
         mul_le_mul_of_nonneg_right key (sq_nonneg _)
     _ = ⟪b i, v 0⟫_ℝ ^ 2 * Real.exp (2 * lam i) * Real.exp (-(2 * lam i) * t) := by ring
 
-/-- A solution of `v' = -ψ(t) T v` on `[0, ∞)`, for a symmetric `T`, is square integrable on
-`(0, ∞)` exactly when its value at `0` lies in the positive spectral subspace of `T`. -/
+/-- A solution of $`v' = -\psi(t) T v` on $`[0, \infty)`, for a symmetric {lean}`T`, is square
+integrable on $`(0, \infty)` exactly when its value at $`0` lies in the positive spectral subspace
+of {lean}`T`. -/
 private theorem integrableOn_Ioi_norm_sq_iff (hT : (T : E →ₗ[ℝ] E).IsSymmetric)
     (hv : ∀ t, 0 ≤ t → HasDerivAt v (-(Real.smoothTransition t • T (v t))) t) :
     IntegrableOn (fun t ↦ ‖v t‖ ^ 2) (Ioi 0) ↔
       v 0 ∈ Module.End.pointSpectralSubspace (T : E →ₗ[ℝ] E) (Ioi 0) :=
   ⟨mem_pointSpectralSubspace_Ioi_of_integrableOn hT hv, integrableOn_Ioi_norm_sq_of_mem hT hv⟩
 
-/-- The reflection of `TauCeti.integrableOn_Ioi_norm_sq_iff`: a solution of `v' = -ψ(-t) T v` on
-`(-∞, 0]`, for a symmetric `T`, is square integrable on `(-∞, 0)` exactly when its value at `0`
-lies in the negative spectral subspace of `T`. -/
+/-- The reflection of {name}`TauCeti.integrableOn_Ioi_norm_sq_iff`: a solution of
+$`v' = -\psi(-t) T v` on $`(-\infty, 0]`, for a symmetric {lean}`T`, is square integrable on
+$`(-\infty, 0)` exactly when its value at $`0` lies in the negative spectral subspace of {lean}`T`.
+-/
 private theorem integrableOn_Iio_norm_sq_iff (hT : (T : E →ₗ[ℝ] E).IsSymmetric)
     (hv : ∀ t, t ≤ 0 → HasDerivAt v (-(Real.smoothTransition (-t) • T (v t))) t) :
     IntegrableOn (fun t ↦ ‖v t‖ ^ 2) (Iio 0) ↔
@@ -510,9 +526,11 @@ private theorem integrableOn_Iio_norm_sq_iff (hT : (T : E →ₗ[ℝ] E).IsSymme
     (Homeomorph.neg ℝ).measurableEmbedding]
   simp [Function.comp_def]
 
-/-- The square-integrable solutions of `v' = -A(s) v` for the model coefficient `A` are the
-initial values in the positive spectral subspace of `A⁺` and the negative spectral subspace of
-`A⁻`: square integrability on `(0, ∞)` and on `(-∞, 0)` impose the two conditions separately. -/
+/-- The square-integrable solutions of $`v' = -A(s) v` for the model coefficient $`A` are the
+initial values in the positive spectral subspace of $`A^+` and the negative spectral subspace of
+$`A^-`: square integrability on $`(0, \infty)` and on $`(-\infty, 0)` impose the two conditions
+separately.
+-/
 private theorem squareIntegrableSolutions_modelCoefficient
     (hminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric) (hplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric) :
     squareIntegrableSolutions (modelCoefficient Aminus Aplus) =
@@ -574,12 +592,12 @@ open Set
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {A : ℝ → E →L[ℝ] E}
 
-/-- **The index of the trajectory operator is a difference of Morse indices.** Let `A` be a
+/-- *The index of the trajectory operator is a difference of Morse indices.* Let {lean}`A` be a
 continuous family of operators on a finite-dimensional real inner product space with invertible
-symmetric limits `A±` at `±∞`. Then the index of the
-trajectory operator `u ↦ u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is the number of negative
-eigenvalues of `A⁻` minus the number of negative eigenvalues of `A⁺`, counted with multiplicity:
-the dimensions of the sums of their eigenspaces at negative eigenvalues. -/
+symmetric limits $`A\pm` at $`\pm\infty`. Then the index of the trajectory operator
+$`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is the number of
+negative eigenvalues of $`A^-` minus the number of negative eigenvalues of $`A^+`, counted with
+multiplicity: the dimensions of the sums of their eigenspaces at negative eigenvalues. -/
 theorem index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank
     (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E} (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric)
     (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric) {α : ℝ} (hα : 0 < α)
@@ -625,14 +643,16 @@ theorem index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank
   have h3 := W.finrank_add_finrank_orthogonal
   omega
 
-/-- **The index of the trajectory operator with hyperbolic limits is a difference of inertia
-indices of Lyapunov forms.** Let `A` be a continuous family of operators on a finite-dimensional
-real inner product space whose limits `A±` at `±∞` have symmetric Lyapunov forms `S±`:
-`c± ‖v‖² ≤ ⟪S± (A± v), v⟫` with `c± > 0`. Then the index of the trajectory operator
-`u ↦ u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is the number of negative eigenvalues of `S⁻`
-minus the number of negative eigenvalues of `S⁺`, counted with multiplicity. Neither `A` nor its
-limits need to be symmetric; for invertible symmetric limits one may take `S± = A±`, which gives
-`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`. -/
+/-- *The index of the trajectory operator with hyperbolic limits is a difference of inertia indices
+of Lyapunov forms.* Let {lean}`A` be a continuous family of operators on a finite-dimensional real
+inner product space whose limits $`A\pm` at $`\pm\infty` have symmetric Lyapunov forms $`S\pm`:
+$`c\pm \|v\|^2 \le \langle S\pm(A\pm(v)), v \rangle` with $`c\pm > 0`. Then the index of the
+trajectory operator $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is
+the number of negative eigenvalues of $`S^-` minus the number of negative eigenvalues of $`S^+`,
+counted with multiplicity. Neither {lean}`A` nor its limits need to be symmetric; for invertible
+symmetric limits one may take $`S\pm = A\pm`, which gives
+{name}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank`.
+-/
 theorem index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank_of_forall_le_inner
     (hA : Continuous A) {Aminus Aplus Sminus Splus : E →L[ℝ] E}
     (hSminus : (Sminus : E →ₗ[ℝ] E).IsSymmetric) (hSplus : (Splus : E →ₗ[ℝ] E).IsSymmetric)
@@ -672,14 +692,15 @@ theorem index_trajectoryOperator_eq_finrank_pointSpectralSubspace_sub_finrank_of
     (fun v ↦ (mul_le_mul_of_nonneg_right (min_le_right _ _) (norm_nonneg v)).trans (hgapplus v))
     hMbot hMtop ML hML
 
-/-- **The index of the trajectory operator with hyperbolic limits counts stable directions.** Let
-`A` be a continuous family of operators on a finite-dimensional real inner product space whose
-limits `A±` at `±∞` have Lyapunov forms, that is, are hyperbolic. Then the index of the trajectory
-operator `u ↦ u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is `dim Eˢ(A⁻) - dim Eˢ(A⁺)`, where
-the stable subspace `Eˢ(B)` (`ContinuousLinearMap.stableSubspace`) consists of the `v` with
-`exp (t • B) v → 0` as `t → ∞`. Neither `A` nor its limits need to be symmetric. For the operator
-`d/ds - A`, whose coefficient is `-A`, this reads `dim Eᵘ(A⁻) - dim Eᵘ(A⁺)` with the unstable
-subspaces `Eᵘ(B) = Eˢ(-B)`. -/
+/-- *The index of the trajectory operator with hyperbolic limits counts stable directions.* Let
+{lean}`A` be a continuous family of operators on a finite-dimensional real inner product space whose
+limits $`A\pm` at $`\pm\infty` have Lyapunov forms, that is, are hyperbolic. Then the index of the
+trajectory operator $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is
+$`\dim E^s(A^-) - \dim E^s(A^+)`, where the stable subspace $`E^s(B)`
+({name}`ContinuousLinearMap.stableSubspace`) consists of the $`v` with $`\exp (t \cdot B) v \to 0`
+as $`t \to \infty`. Neither {lean}`A` nor its limits need to be symmetric. For the operator
+$`d/ds - A`, whose coefficient is $`-A`, this reads $`\dim E^u(A^-) - \dim E^u(A^+)` with the
+unstable subspaces $`E^u(B) = E^s(-B)`. -/
 theorem index_trajectoryOperator_eq_finrank_stableSubspace_sub_finrank (hA : Continuous A)
     {Aminus Aplus : E →L[ℝ] E} (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
@@ -697,13 +718,14 @@ theorem index_trajectoryOperator_eq_finrank_stableSubspace_sub_finrank (hA : Con
     ContinuousLinearMap.finrank_stableSubspace_eq_finrank_pointSpectralSubspace_Iio hSplus hcplus
       hSAplus]
 
-/-- **The index of the trajectory operator with hyperbolic limits counts eigenvalues.** Let `A` be
-a continuous family of operators on a finite-dimensional real inner product space whose limits
-`A±` at `±∞` have Lyapunov forms, that is, are hyperbolic. Then the index of the trajectory
-operator `u ↦ u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is the number of eigenvalues of `A⁻`
-with negative real part minus that of `A⁺`, both counted with multiplicity as complex roots of the
-characteristic polynomials. For the operator `d/ds - A`, whose coefficient is `-A`, this reads as
-the number of eigenvalues of `A⁻` with positive real part minus that of `A⁺`. -/
+/-- *The index of the trajectory operator with hyperbolic limits counts eigenvalues.* Let {lean}`A`
+be a continuous family of operators on a finite-dimensional real inner product space whose limits
+$`A\pm` at $`\pm\infty` have Lyapunov forms, that is, are hyperbolic. Then the index of the
+trajectory operator $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is
+the number of eigenvalues of $`A^-` with negative real part minus that of $`A^+`, both counted with
+multiplicity as complex roots of the characteristic polynomials. For the operator $`d/ds - A`, whose
+coefficient is $`-A`, this reads as the number of eigenvalues of $`A^-` with positive real part
+minus that of $`A^+`. -/
 theorem index_trajectoryOperator_eq_card_filter_aroots_sub_card (hA : Continuous A)
     {Aminus Aplus : E →L[ℝ] E} (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
@@ -724,12 +746,14 @@ open Set TauCeti.WeakDerivStep
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The negative inertia of a Lyapunov form depends only on the operator.** If `S` and `S'` are
-symmetric Lyapunov forms of the same operator `A` on a finite-dimensional real inner product space,
-`c ‖v‖² ≤ ⟪S (A v), v⟫` and `c' ‖v‖² ≤ ⟪S' (A v), v⟫` with `c, c' > 0`, then `S` and `S'` have the
-same number of negative eigenvalues, counted with multiplicity. By the inertia theorem of Ostrowski
-and Schneider (`ContinuousLinearMap.finrank_pointSpectralSubspace_Iio_eq_card_filter_aroots`), this
-number is the number of eigenvalues of `A` with negative real part, counted with multiplicity. -/
+/-- *The negative inertia of a Lyapunov form depends only on the operator.* If {lean}`S` and
+{lean}`S'` are symmetric Lyapunov forms of the same operator {lean}`A` on a finite-dimensional real
+inner product space, $`c \|v\|^2 \le \langle S(A(v)), v \rangle` and
+$`c' \|v\|^2 \le \langle S'(A(v)), v \rangle` with $`c, c' > 0`, then {lean}`S` and {lean}`S'` have
+the same number of negative eigenvalues, counted with multiplicity. By the inertia theorem of
+Ostrowski and Schneider
+({name}`ContinuousLinearMap.finrank_pointSpectralSubspace_Iio_eq_card_filter_aroots`), this number
+is the number of eigenvalues of {lean}`A` with negative real part, counted with multiplicity. -/
 theorem finrank_pointSpectralSubspace_Iio_eq_of_forall_le_inner {A S S' : E →L[ℝ] E}
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) (hS' : (S' : E →ₗ[ℝ] E).IsSymmetric) {c c' : ℝ}
     (hc : 0 < c) (hc' : 0 < c') (h : ∀ v, c * ‖v‖ ^ 2 ≤ ⟪S (A v), v⟫_ℝ)

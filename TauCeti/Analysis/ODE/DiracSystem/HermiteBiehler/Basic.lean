@@ -7,52 +7,59 @@ module
 
 public import TauCeti.Analysis.ODE.DiracSystem.Norm
 import TauCeti.Analysis.ODE.VariationOfConstants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hermite–Biehler functions of a Dirac system
 
-Let `M_q(t, z) = [[A, B], [C, D]]` be the fundamental matrix of the Dirac system with potential
-`q = f + ig` (`TauCeti.diracFundamentalMatrix`). Its **Hermite–Biehler functions** are
+Let $`M_q(t, z) = [[A, B], [C, D]]` be the fundamental matrix of the Dirac system with potential
+$`q = f + ig` ({name}`TauCeti.diracFundamentalMatrix`). Its *Hermite–Biehler functions* are
 
-`E(t, z) = A(t, z) - i C(t, z)` and `E~(t, z) = B(t, z) - i D(t, z)`
+$`E(t, z) = A(t, z) - i C(t, z)` and $`\tilde{E}(t, z) = B(t, z) - i D(t, z)`
 
-(`TauCeti.diracHermiteBiehler`, `TauCeti.diracHermiteBiehlerDirichlet`; `E~` is the E-tilde of the
-literature), built from the Neumann column `(A, C)` and the Dirichlet column `(B, D)` of `M`
-(Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, §2).
+({forward}`TauCeti.diracHermiteBiehler`, {forward}`TauCeti.diracHermiteBiehlerDirichlet`;
+$`\tilde{E}` is the E-tilde of the literature), built from the Neumann column $`(A, C)` and the
+Dirichlet column $`(B, D)` of $`M` (Poltoratski, _Pointwise convergence of the non-linear Fourier
+transform_, §2).
 
-* `E(0, ·) = 1` and `E~(0, ·) = -i` (`TauCeti.diracHermiteBiehler_zero`,
-  `TauCeti.diracHermiteBiehlerDirichlet_zero`).
-* `E(t, ·)` and `E~(t, ·)` are entire when `q` is integrable between `0` and `t`
-  (`TauCeti.differentiable_diracHermiteBiehler`,
-  `TauCeti.differentiable_diracHermiteBiehlerDirichlet`).
-* `t ↦ E(t, z)` and `t ↦ E~(t, z)` are continuous on `[0, T]` when `q` is integrable there
-  (`TauCeti.continuousOn_diracHermiteBiehler`, `TauCeti.continuousOn_diracHermiteBiehlerDirichlet`),
-  and `E(t, z)` is jointly continuous in `(t, z)` on `[0, T] × ℂ`
-  (`TauCeti.continuousOn_diracHermiteBiehler_prod`).
-* For `q` integrable on `[0, t]` and `t ≥ 0`, the entrywise bound on `M_q(t, z)`
-  (`TauCeti.norm_diracFundamentalMatrix_apply_le`) gives
-  `|E(t, z)|, |E~(t, z)| ≤ 2 exp(t|z| + ∫₀ᵗ |q|)` (`TauCeti.norm_diracHermiteBiehler_le`,
-  `TauCeti.norm_diracHermiteBiehlerDirichlet_le`), so `|E(t, z)| ≤ C e^{t|z|}` for a constant `C`
-  (`TauCeti.exists_norm_diracHermiteBiehler_le_mul_exp`,
-  `TauCeti.exists_norm_diracHermiteBiehlerDirichlet_le_mul_exp`), and likewise for `E~`. With the
-  differentiability above, `E(t, ·)` and `E~(t, ·)` are entire of order at most one and exponential
-  type at most `t`.
-* The integral equations `E(t, z) = 1 + ∫₀ᵗ (-izE(s, z) + q(s)(A(s, z) + iC(s, z))) ds` and
-  `E~(t, z) = -i + ∫₀ᵗ (-iz E~(s, z) + q(s)(B(s, z) + iD(s, z))) ds`
-  (`TauCeti.diracHermiteBiehler_eq_one_add_integral`,
-  `TauCeti.diracHermiteBiehlerDirichlet_eq_neg_I_add_integral`). The second factor `A + iC` is the
-  reflection `E#(z) = conj E(conj z)` once `A` and `C` are known to be real entire functions.
-  Variation of constants between two times gives the free kernel `exp (-iz(t-s))`
-  (`TauCeti.diracFundamentalMatrix_sub_I_mul_eq_exp_mul_add_integral`).
-* For the zero potential, `E(t, z) = e^{-itz}` and `E~(t, z) = -i e^{-itz}`
-  (`TauCeti.diracHermiteBiehler_zero_potential`,
-  `TauCeti.diracHermiteBiehlerDirichlet_zero_potential`).
+* $`E(0, \cdot) = 1` and $`\tilde{E}(0, \cdot) = -i` ({forward}`TauCeti.diracHermiteBiehler_zero`,
+  {forward}`TauCeti.diracHermiteBiehlerDirichlet_zero`).
+* $`E(t, \cdot)` and $`\tilde{E}(t, \cdot)` are entire when $`q` is integrable between $`0` and $`t`
+  ({forward}`TauCeti.differentiable_diracHermiteBiehler`,
+  {forward}`TauCeti.differentiable_diracHermiteBiehlerDirichlet`).
+* $`t \mapsto E(t, z)` and $`t \mapsto \tilde{E}(t, z)` are continuous on $`[0, T]` when $`q` is
+  integrable there ({forward}`TauCeti.continuousOn_diracHermiteBiehler`,
+  {forward}`TauCeti.continuousOn_diracHermiteBiehlerDirichlet`), and $`E(t, z)` is jointly
+  continuous in $`(t, z)` on $`[0, T] \times \mathbb{C}`
+  ({forward}`TauCeti.continuousOn_diracHermiteBiehler_prod`).
+* For $`q` integrable on $`[0, t]` and $`t \ge 0`, the entrywise bound on $`M_q(t, z)`
+  ({name}`TauCeti.norm_diracFundamentalMatrix_apply_le`) gives
+  $`|E(t, z)|, |\tilde{E}(t, z)| \le 2 \exp(t|z| + \int_0^t |q|)`
+  ({forward}`TauCeti.norm_diracHermiteBiehler_le`,
+  {forward}`TauCeti.norm_diracHermiteBiehlerDirichlet_le`), so $`|E(t, z)| \le C e^{t|z|}` for a
+  constant $`C` ({forward}`TauCeti.exists_norm_diracHermiteBiehler_le_mul_exp`,
+  {forward}`TauCeti.exists_norm_diracHermiteBiehlerDirichlet_le_mul_exp`), and likewise for
+  $`\tilde{E}`. With the differentiability above, $`E(t, \cdot)` and $`\tilde{E}(t, \cdot)` are
+  entire of order at most one and exponential type at most $`t`.
+* The integral equations $`E(t, z) = 1 + \int_0^t (-izE(s, z) + q(s)(A(s, z) + iC(s, z)))\, ds` and
+  $`\tilde{E}(t, z) = -i + \int_0^t (-iz \tilde{E}(s, z) + q(s)(B(s, z) + iD(s, z)))\, ds`
+  ({forward}`TauCeti.diracHermiteBiehler_eq_one_add_integral`,
+  {forward}`TauCeti.diracHermiteBiehlerDirichlet_eq_neg_I_add_integral`). The second factor
+  $`A + iC` is the reflection $`E^\#(z) = \overline{E(\overline{z})}` once $`A` and $`C` are known
+  to be real entire functions. Variation of constants between two times gives the free kernel
+  $`\exp(-\operatorname{iz}(t-s))`
+  ({forward}`TauCeti.diracFundamentalMatrix_sub_I_mul_eq_exp_mul_add_integral`).
+* For the zero potential, $`E(t, z) = e^{-itz}` and $`\tilde{E}(t, z) = -i e^{-itz}`
+  ({forward}`TauCeti.diracHermiteBiehler_zero_potential`,
+  {forward}`TauCeti.diracHermiteBiehlerDirichlet_zero_potential`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §2.
-* L. Mauth, *On pointwise convergence of the non-linear Fourier transform*, arXiv:2210.12286,
+* L. Mauth, _On pointwise convergence of the non-linear Fourier transform_, arXiv:2210.12286,
   §3.1.
 -/
 
@@ -63,34 +70,36 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- The **Hermite–Biehler function** `E(t, z) = A(t, z) - i C(t, z)` of the Dirac system with
-potential `q`, from the Neumann column `(A, C)` of the fundamental matrix `M_q(t, z)`. -/
+/-- The *Hermite–Biehler function* $`E(t, z) = A(t, z) - i C(t, z)` of the Dirac system with
+potential {lean}`q`, from the Neumann column $`(A, C)` of the fundamental matrix $`M_q(t, z)`. -/
 noncomputable def diracHermiteBiehler (q : ℝ → ℂ) (t : ℝ) (z : ℂ) : ℂ :=
   diracFundamentalMatrix q t z 0 0 - I * diracFundamentalMatrix q t z 1 0
 
-/-- The **Dirichlet Hermite–Biehler function** `E~(t, z) = B(t, z) - i D(t, z)` of the Dirac system
-with potential `q`, from the Dirichlet column `(B, D)` of the fundamental matrix `M_q(t, z)`. -/
+/-- The *Dirichlet Hermite–Biehler function* $`\tilde{E}(t, z) = B(t, z) - i D(t, z)` of the Dirac
+system with potential {lean}`q`, from the Dirichlet column $`(B, D)` of the fundamental matrix
+$`M_q(t, z)`. -/
 noncomputable def diracHermiteBiehlerDirichlet (q : ℝ → ℂ) (t : ℝ) (z : ℂ) : ℂ :=
   diracFundamentalMatrix q t z 0 1 - I * diracFundamentalMatrix q t z 1 1
 
-/-- `E(t, z) = A(t, z) - i C(t, z)`, from the Neumann column of the fundamental matrix. -/
+/-- $`E(t, z) = A(t, z) - i C(t, z)`, from the Neumann column of the fundamental matrix. -/
 theorem diracHermiteBiehler_def (q : ℝ → ℂ) (t : ℝ) (z : ℂ) :
     diracHermiteBiehler q t z =
       diracFundamentalMatrix q t z 0 0 - I * diracFundamentalMatrix q t z 1 0 :=
   (rfl)
 
-/-- `E~(t, z) = B(t, z) - i D(t, z)`, from the Dirichlet column of the fundamental matrix. -/
+/-- $`\tilde{E}(t, z) = B(t, z) - i D(t, z)`, from the Dirichlet column of the fundamental matrix.
+-/
 theorem diracHermiteBiehlerDirichlet_def (q : ℝ → ℂ) (t : ℝ) (z : ℂ) :
     diracHermiteBiehlerDirichlet q t z =
       diracFundamentalMatrix q t z 0 1 - I * diracFundamentalMatrix q t z 1 1 :=
   (rfl)
 
-/-- At time `0`, `E = 1`. -/
+/-- At time $`0`, $`E = 1`. -/
 @[simp]
 theorem diracHermiteBiehler_zero (q : ℝ → ℂ) (z : ℂ) : diracHermiteBiehler q 0 z = 1 := by
   simp [diracHermiteBiehler_def]
 
-/-- At time `0`, `E~ = -i`. -/
+/-- At time $`0`, $`\tilde{E} = -i`. -/
 @[simp]
 theorem diracHermiteBiehlerDirichlet_zero (q : ℝ → ℂ) (z : ℂ) :
     diracHermiteBiehlerDirichlet q 0 z = -I := by
@@ -98,19 +107,19 @@ theorem diracHermiteBiehlerDirichlet_zero (q : ℝ → ℂ) (z : ℂ) :
 
 variable {q : ℝ → ℂ} {t : ℝ}
 
-/-- `E(t, ·)` is entire when `q` is integrable between `0` and `t`. -/
+/-- $`E(t, \cdot)` is entire when {lean}`q` is integrable between $`0` and {lean}`t`. -/
 theorem differentiable_diracHermiteBiehler (hq : IntegrableOn q (uIcc 0 t)) :
     Differentiable ℂ (diracHermiteBiehler q t) :=
   (differentiable_diracFundamentalMatrix_apply hq 0 0).sub
     ((differentiable_diracFundamentalMatrix_apply hq 1 0).const_mul I)
 
-/-- `E~(t, ·)` is entire when `q` is integrable between `0` and `t`. -/
+/-- $`\tilde{E}(t, \cdot)` is entire when {lean}`q` is integrable between $`0` and {lean}`t`. -/
 theorem differentiable_diracHermiteBiehlerDirichlet (hq : IntegrableOn q (uIcc 0 t)) :
     Differentiable ℂ (diracHermiteBiehlerDirichlet q t) :=
   (differentiable_diracFundamentalMatrix_apply hq 0 1).sub
     ((differentiable_diracFundamentalMatrix_apply hq 1 1).const_mul I)
 
-/-- `t ↦ E(t, z)` is continuous on `[0, T]` when `q` is integrable there. -/
+/-- $`t \mapsto E(t, z)` is continuous on $`[0, T]` when {lean}`q` is integrable there. -/
 theorem continuousOn_diracHermiteBiehler {T : ℝ} (hq : IntegrableOn q (Icc 0 T)) (z : ℂ) :
     ContinuousOn (fun s ↦ diracHermiteBiehler q s z) (Icc 0 T) := by
   rcases lt_or_ge T 0 with hT | hT
@@ -119,7 +128,7 @@ theorem continuousOn_diracHermiteBiehler {T : ℝ} (hq : IntegrableOn q (Icc 0 T
   have hc (i : Fin 2) := continuousOn_diracFundamentalMatrix_apply hq (left_mem_Icc.2 hT) z i 0
   exact (hc 0).sub (continuousOn_const.mul (hc 1))
 
-/-- `t ↦ E~(t, z)` is continuous on `[0, T]` when `q` is integrable there. -/
+/-- $`t \mapsto \tilde{E}(t, z)` is continuous on $`[0, T]` when {lean}`q` is integrable there. -/
 theorem continuousOn_diracHermiteBiehlerDirichlet {T : ℝ} (hq : IntegrableOn q (Icc 0 T))
     (z : ℂ) : ContinuousOn (fun s ↦ diracHermiteBiehlerDirichlet q s z) (Icc 0 T) := by
   rcases lt_or_ge T 0 with hT | hT
@@ -128,16 +137,16 @@ theorem continuousOn_diracHermiteBiehlerDirichlet {T : ℝ} (hq : IntegrableOn q
   have hc (i : Fin 2) := continuousOn_diracFundamentalMatrix_apply hq (left_mem_Icc.2 hT) z i 1
   exact (hc 0).sub (continuousOn_const.mul (hc 1))
 
-/-- **Joint continuity of `E`.** If `q` is integrable on `[0, T]`, `E(t, z)` is continuous in
-`(t, z)` on `[0, T] × ℂ`. -/
+/-- *Joint continuity of $`E`.* If {lean}`q` is integrable on $`[0, T]`, $`E(t, z)` is continuous in
+$`(t, z)` on $`[0, T] \times \mathbb{C}`. -/
 theorem continuousOn_diracHermiteBiehler_prod {T : ℝ} (hq : IntegrableOn q (Icc 0 T)) :
     ContinuousOn (fun p : ℝ × ℂ ↦ diracHermiteBiehler q p.1 p.2) (Icc 0 T ×ˢ univ) := by
   simp_rw [diracHermiteBiehler_def]
   exact (continuousOn_diracFundamentalMatrix_apply_prod hq 0 0).sub
     (continuousOn_const.mul (continuousOn_diracFundamentalMatrix_apply_prod hq 1 0))
 
-/-- **Growth of `E`.** If `q` is integrable on `[0, t]` and `t ≥ 0`, then
-`|E(t, z)| ≤ 2 exp(t|z| + ∫₀ᵗ |q|)`. -/
+/-- *Growth of $`E`.* If {lean}`q` is integrable on $`[0, t]` and $`t \ge 0`, then
+$`|E(t, z)| \le 2 \exp(t|z| + \int_0^t |q|)`. -/
 theorem norm_diracHermiteBiehler_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (z : ℂ) :
     ‖diracHermiteBiehler q t z‖ ≤ 2 * Real.exp (t * ‖z‖ + ∫ s in (0 : ℝ)..t, ‖q s‖) := by
   rw [diracHermiteBiehler_def]
@@ -146,8 +155,8 @@ theorem norm_diracHermiteBiehler_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ 
   exact add_le_add (norm_diracFundamentalMatrix_apply_le hq ht z 0 0)
     (norm_diracFundamentalMatrix_apply_le hq ht z 1 0)
 
-/-- **Growth of `E~`.** If `q` is integrable on `[0, t]` and `t ≥ 0`, then
-`|E~(t, z)| ≤ 2 exp(t|z| + ∫₀ᵗ |q|)`. -/
+/-- *Growth of $`\tilde{E}`.* If {lean}`q` is integrable on $`[0, t]` and $`t \ge 0`, then
+$`|\tilde{E}(t, z)| \le 2 \exp(t|z| + \int_0^t |q|)`. -/
 theorem norm_diracHermiteBiehlerDirichlet_le (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t)
     (z : ℂ) :
     ‖diracHermiteBiehlerDirichlet q t z‖ ≤
@@ -158,17 +167,18 @@ theorem norm_diracHermiteBiehlerDirichlet_le (hq : IntegrableOn q (Icc 0 t)) (ht
   exact add_le_add (norm_diracFundamentalMatrix_apply_le hq ht z 0 1)
     (norm_diracFundamentalMatrix_apply_le hq ht z 1 1)
 
-/-- **`E(t, ·)` has exponential type at most `t`**: `|E(t, z)| ≤ C e^{t|z|}` for a constant `C`.
-Together with `TauCeti.differentiable_diracHermiteBiehler`, `E(t, ·)` is entire of order at most
-one. -/
+/-- *$`E(t, \cdot)` has exponential type at most {lean}`t`*: $`|E(t, z)| \le C e^{t|z|}` for a
+constant $`C`. Together with {name}`TauCeti.differentiable_diracHermiteBiehler`, $`E(t, \cdot)` is
+entire of order at most one. -/
 theorem exists_norm_diracHermiteBiehler_le_mul_exp (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) :
     ∃ C, ∀ z, ‖diracHermiteBiehler q t z‖ ≤ C * Real.exp (t * ‖z‖) :=
   ⟨2 * Real.exp (∫ s in (0 : ℝ)..t, ‖q s‖), fun z ↦ by
     rw [mul_assoc, ← Real.exp_add, add_comm (∫ s in (0 : ℝ)..t, ‖q s‖)]
     exact norm_diracHermiteBiehler_le hq ht z⟩
 
-/-- **`E~(t, ·)` has exponential type at most `t`**: `|E~(t, z)| ≤ C e^{t|z|}` for a constant
-`C`. Together with `TauCeti.differentiable_diracHermiteBiehlerDirichlet`, `E~(t, ·)` is entire of
+/-- *$`\tilde{E}(t, \cdot)` has exponential type at most {lean}`t`*:
+$`|\tilde{E}(t, z)| \le C e^{t|z|}` for a constant $`C`. Together with
+{name}`TauCeti.differentiable_diracHermiteBiehlerDirichlet`, $`\tilde{E}(t, \cdot)` is entire of
 order at most one. -/
 theorem exists_norm_diracHermiteBiehlerDirichlet_le_mul_exp (hq : IntegrableOn q (Icc 0 t))
     (ht : 0 ≤ t) : ∃ C, ∀ z, ‖diracHermiteBiehlerDirichlet q t z‖ ≤ C * Real.exp (t * ‖z‖) :=
@@ -176,8 +186,8 @@ theorem exists_norm_diracHermiteBiehlerDirichlet_le_mul_exp (hq : IntegrableOn q
     rw [mul_assoc, ← Real.exp_add, add_comm (∫ s in (0 : ℝ)..t, ‖q s‖)]
     exact norm_diracHermiteBiehlerDirichlet_le hq ht z⟩
 
-/-- The functional `x ↦ x₀ - i x₁` and the Dirac equation it satisfies: the value at
-`-Ω (z - Q_q(s)) x` is `-iz (x₀ - i x₁) + q(s) (x₀ + i x₁)`. -/
+/-- The functional $`x \mapsto x_0 - i x_1` and the Dirac equation it satisfies: the value at
+$`-\Omega (z - Q_q(s)) x` is $`-iz (x_0 - i x_1) + q(s) (x_0 + i x_1)`. -/
 private theorem hermiteBiehler_diracCoeff (z : ℂ) (s : ℝ) (x : Fin 2 → ℂ) :
     (diracCoeff q z s *ᵥ x) 0 - I * (diracCoeff q z s *ᵥ x) 1 =
       -I * z * (x 0 - I * x 1) + q s * (x 0 + I * x 1) := by
@@ -189,7 +199,7 @@ private theorem hermiteBiehler_diracCoeff (z : ℂ) (s : ℝ) (x : Fin 2 → ℂ
   rw [h0, h1]
   linear_combination (-(z + (q s).im) * x 1) * I_sq + (x 0 + I * x 1) * hq
 
-/-- The integral equation of `x ↦ x₀ - i x₁` along a column of the fundamental matrix. -/
+/-- The integral equation of $`x \mapsto x_0 - i x_1` along a column of the fundamental matrix. -/
 private theorem hermiteBiehler_column_eq_add_integral (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ)
     (j : Fin 2) :
     diracFundamentalMatrix q t z 0 j - I * diracFundamentalMatrix q t z 1 j =
@@ -209,16 +219,16 @@ private theorem hermiteBiehler_column_eq_add_integral (hq : IntegrableOn q (uIcc
     diracFundamentalMatrix_zero, Matrix.one_apply, Pi.single_apply, eq_comm]
     using key
 
-/-- **The integral equation of `E`.** If `q` is integrable between `0` and `t`, then
-`E(t, z) = 1 + ∫₀ᵗ (-iz E(s, z) + q(s) (A(s, z) + i C(s, z))) ds`. -/
+/-- *The integral equation of $`E`.* If {lean}`q` is integrable between $`0` and {lean}`t`, then
+$`E(t, z) = 1 + \int_0^t (-iz E(s, z) + q(s) (A(s, z) + i C(s, z)))\, ds`. -/
 theorem diracHermiteBiehler_eq_one_add_integral (hq : IntegrableOn q (uIcc 0 t)) (z : ℂ) :
     diracHermiteBiehler q t z =
       1 + ∫ s in (0 : ℝ)..t, (-I * z * diracHermiteBiehler q s z +
         q s * (diracFundamentalMatrix q s z 0 0 + I * diracFundamentalMatrix q s z 1 0)) := by
   simpa [diracHermiteBiehler_def] using hermiteBiehler_column_eq_add_integral hq z 0
 
-/-- **The integral equation of `E~`.** If `q` is integrable between `0` and `t`, then
-`E~(t, z) = -i + ∫₀ᵗ (-iz E~(s, z) + q(s) (B(s, z) + i D(s, z))) ds`. -/
+/-- *The integral equation of $`\tilde{E}`.* If {lean}`q` is integrable between $`0` and {lean}`t`,
+then $`\tilde{E}(t, z) = -i + \int_0^t (-iz \tilde{E}(s, z) + q(s) (B(s, z) + i D(s, z)))\, ds`. -/
 theorem diracHermiteBiehlerDirichlet_eq_neg_I_add_integral (hq : IntegrableOn q (uIcc 0 t))
     (z : ℂ) :
     diracHermiteBiehlerDirichlet q t z =
@@ -227,9 +237,9 @@ theorem diracHermiteBiehlerDirichlet_eq_neg_I_add_integral (hq : IntegrableOn q 
   simpa [diracHermiteBiehlerDirichlet_def, sub_eq_add_neg] using
     hermiteBiehler_column_eq_add_integral hq z 1
 
-/-- Variation of constants between two times in a closed interval containing `0` on which `q`
-is integrable. For the `j`-th column `(u, v)`, the free evolution of `u - iv` has kernel
-`exp (-iz(t-r))` and forcing `q(r)(u + iv)`. -/
+/-- Variation of constants between two times in a closed interval containing $`0` on which {lean}`q`
+is integrable. For the {lean}`j`-th column $`(u, v)`, the free evolution of $`u - iv` has kernel
+$`\exp(-\operatorname{iz}(t-r))` and forcing $`q(r)(u + iv)`. -/
 theorem diracFundamentalMatrix_sub_I_mul_eq_exp_mul_add_integral
     {a b s : ℝ} (hq : IntegrableOn q (Icc a b)) (h0 : 0 ∈ Icc a b) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) (z : ℂ) (j : Fin 2) :
@@ -265,13 +275,13 @@ theorem diracFundamentalMatrix_sub_I_mul_eq_exp_mul_add_integral
     simp [← Complex.exp_eq_exp_ℂ, mul_comm k]
   simpa only [hfree] using hsol
 
-/-- **The free case.** For the zero potential, `E(t, z) = e^{-itz}`. -/
+/-- *The free case.* For the zero potential, $`E(t, z) = e^{-itz}`. -/
 theorem diracHermiteBiehler_zero_potential (t : ℝ) (z : ℂ) :
     diracHermiteBiehler 0 t z = exp (-I * (t * z)) := by
   rw [show -I * (t * z) = -(t * z) * I by ring, ← cos_sub_sin_I]
   simp [diracHermiteBiehler_def, diracFundamentalMatrix_zero_potential, mul_comm]
 
-/-- **The free case.** For the zero potential, `E~(t, z) = -i e^{-itz}`. -/
+/-- *The free case.* For the zero potential, $`\tilde{E}(t, z) = -i e^{-itz}`. -/
 theorem diracHermiteBiehlerDirichlet_zero_potential (t : ℝ) (z : ℂ) :
     diracHermiteBiehlerDirichlet 0 t z = -I * exp (-I * (t * z)) := by
   have h : diracHermiteBiehlerDirichlet 0 t z = -sin (t * z) - I * cos (t * z) := by

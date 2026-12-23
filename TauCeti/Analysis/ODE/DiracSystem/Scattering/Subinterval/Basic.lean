@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.Transform.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 
+set_option doc.verso true
+
 /-!
 # Scattering data of a Dirac subinterval
 
@@ -17,7 +19,7 @@ has an explicit form because its determinant is one.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*,
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_,
   Ann. of Math. 199 (2024), 741–793, Section 9.
 -/
 
@@ -112,8 +114,8 @@ theorem diracScatteringB_comp_add_eq_hermiteBiehler (hq : IntegrableOn q (Icc 0 
   ring_nf
   simp [pow_two, I_mul_I]
 
-/-- Restricting a potential to `(s,t)` and scattering up to `t` gives the corresponding
-subinterval data. The reflected coefficient has the phase for translation back by `s`. -/
+/-- Restricting a potential to $`(s,t)` and scattering up to {lean}`t` gives the corresponding
+subinterval data. The reflected coefficient has the phase for translation back by {lean}`s`. -/
 theorem diracScatteringA_and_B_indicator_Ioo (hq : IntegrableOn q (Icc s t))
     (hs : 0 ≤ s) (hst : s ≤ t) (z : ℂ) :
     diracScatteringA ((Ioo s t).indicator q) t z =

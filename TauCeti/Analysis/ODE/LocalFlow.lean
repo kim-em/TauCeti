@@ -8,10 +8,12 @@ module
 public import TauCeti.Analysis.Normed.Module.Ball.Retraction
 public import TauCeti.Analysis.ODE.InitialCondition
 
+set_option doc.verso true
+
 /-!
 # Local smooth flows on Banach spaces
 
-A locally `C^(n+1)` vector field on a real Banach space admits a local flow of the same joint
+A locally $`C^{n+1}` vector field on a real Banach space admits a local flow of the same joint
 regularity in time and initial condition. The flow has initial value the identity, satisfies
 the flow law, and solves the original differential equation near the chosen initial point at
 time zero.
@@ -23,7 +25,7 @@ no smooth bump functions on the Banach space are assumed.
 
 ## References
 
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press, 1969, Chapter X.
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press, 1969, Chapter X.
 -/
 
 public section
@@ -35,9 +37,9 @@ namespace ODE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **The local flow of a smooth Banach-space vector field.** A field that is `C^(n+1)` near
-`a` admits a flow jointly `C^(n+1)` near `(a, 0)`, solving the equation there. Its initial value
-and flow law hold for all points and times. Away from this neighbourhood it is the global flow
+/-- *The local flow of a smooth Banach-space vector field.* A field that is $`C^{n+1}` near
+{lean}`a` admits a flow jointly $`C^{n+1}` near $`(a, 0)`, solving the equation there. Its initial
+value and flow law hold for all points and times. Away from this neighbourhood it is the global flow
 of a Lipschitz extension, rather than necessarily a solution of the original field. -/
 theorem exists_contDiffOn_localFlow {n : ℕ∞} (v : E → E) {a : E}
     {s : Set E} (hv : ContDiffOn ℝ (n + 1) v s) (hs : s ∈ nhds a) :

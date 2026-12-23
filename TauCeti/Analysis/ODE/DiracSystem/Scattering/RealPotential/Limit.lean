@@ -9,6 +9,9 @@ public import TauCeti.Analysis.ODE.DiracSystem.Scattering.NumeratorLimit
 public import TauCeti.Analysis.ODE.DiracSystem.Scattering.TransmissionLimit
 import TauCeti.Analysis.ODE.DiracSystem.Scattering.RealPotential.Basic
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real-potential symmetry of the infinite Dirac scattering function
@@ -18,15 +21,16 @@ the imaginary axis and conjugates its values. Almost-everywhere real potentials 
 reflection symmetry and real values on the imaginary axis. For a square-integrable potential,
 the real value is at least one on the positive imaginary axis.
 
-For a square-integrable potential and `Im z > 0`, the same holds for the non-linear Fourier
-transform `q^ = ρ(∞, ·)` and for `b(∞, ·)`: `(conj q)^(-conj z) = conj q^(z)`, and
-`q^(-conj z) = conj q^(z)` for potentials real almost everywhere
-(`TauCeti.diracScatteringRhoLimit_conj_potential`,
-`TauCeti.diracScatteringRhoLimit_neg_conj_of_ae_im_eq_zero` and the companions for `b`).
+For a square-integrable potential and $`\operatorname{Im} z > 0`, the same holds for the non-linear
+Fourier transform $`\hat{q} = \rho(\infty, \cdot)` and for $`b(\infty, \cdot)`:
+$`(\operatorname{conj} q)^{\wedge}(-\operatorname{conj}(z)) = \operatorname{conj}(\hat{q}(z))`, and
+$`q^{-\operatorname{conj}(z)} = \operatorname{conj}(q)^z` for potentials real almost everywhere
+({forward}`TauCeti.diracScatteringRhoLimit_conj_potential`,
+{forward}`TauCeti.diracScatteringRhoLimit_neg_conj_of_ae_im_eq_zero` and the companions for $`b`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -99,7 +103,7 @@ theorem one_le_re_diracScatteringALimit_I_mul
   rw [← abs_re_eq_norm.mpr him, abs_of_nonneg hqpos] at hn
   exact hn
 
-/-! ### The non-linear Fourier transform and `b(∞, ·)` -/
+/-! ### The non-linear Fourier transform and $`b(\infty, \cdot)` -/
 
 section Conjugation
 
@@ -109,7 +113,8 @@ private theorem im_neg_conj_pos (hz : 0 < z.im) : 0 < (-conj z).im := by
 variable (hq : MemLp q 2 (volume.restrict (Ici 0))) (hz : 0 < z.im)
 include hq hz
 
-/-- **The conjugate potential.** For `Im z > 0`, `(conj q)^(-conj z) = conj q^(z)`. -/
+/-- *The conjugate potential.* For $`\operatorname{Im} z > 0`,
+{lean}`(conj q)^(-conj z) = conj q^(z)`. -/
 theorem diracScatteringRhoLimit_conj_potential :
     diracScatteringRhoLimit (fun s ↦ conj (q s)) (-conj z) =
       conj (diracScatteringRhoLimit q z) := by
@@ -121,7 +126,9 @@ theorem diracScatteringRhoLimit_conj_potential :
   simp only [Function.comp_apply, diracScatteringRho_def, map_div₀,
     diracScatteringA_conj_potential hqt ht, diracScatteringB_conj_potential hqt ht]
 
-/-- **The conjugate potential.** For `Im z > 0`, `b_{conj q}(∞, -conj z) = conj b_q(∞, z)`. -/
+/-- *The conjugate potential.* For $`\operatorname{Im} z > 0`,
+$`b_{\operatorname{conj} q}(\infty, -\operatorname{conj}(z)) = \operatorname{conj}(b_q(\infty, z))`.
+-/
 theorem diracScatteringBLimit_conj_potential :
     diracScatteringBLimit (fun s ↦ conj (q s)) (-conj z) = conj (diracScatteringBLimit q z) := by
   rw [diracScatteringBLimit_def, diracScatteringBLimit_def, map_mul,
@@ -131,8 +138,8 @@ theorem diracScatteringBLimit_conj_potential :
 variable (hre : ∀ᵐ s ∂volume.restrict (Ici 0), (q s).im = 0)
 include hre
 
-/-- **Real potentials.** For a potential real almost everywhere and `Im z > 0`,
-`q^(-conj z) = conj q^(z)`. -/
+/-- *Real potentials.* For a potential real almost everywhere and $`\operatorname{Im} z > 0`,
+{lean}`q^(-conj z) = conj q^(z)`. -/
 theorem diracScatteringRhoLimit_neg_conj_of_ae_im_eq_zero :
     diracScatteringRhoLimit q (-conj z) = conj (diracScatteringRhoLimit q z) := by
   have hc : q =ᵐ[volume.restrict (Ici 0)] fun s ↦ conj (q s) :=
@@ -149,8 +156,8 @@ theorem diracScatteringRhoLimit_neg_conj_of_ae_im_eq_zero :
   rw [diracScatteringRho_def, diracScatteringRho_def, diracScatteringA_congr_ae hct,
     diracScatteringB_congr_ae hct]
 
-/-- **Real potentials.** For a potential real almost everywhere and `Im z > 0`,
-`b(∞, -conj z) = conj b(∞, z)`. -/
+/-- *Real potentials.* For a potential real almost everywhere and $`\operatorname{Im} z > 0`,
+$`b(\infty, -\operatorname{conj}(z)) = \operatorname{conj}(b(\infty, z))`. -/
 theorem diracScatteringBLimit_neg_conj_of_ae_im_eq_zero :
     diracScatteringBLimit q (-conj z) = conj (diracScatteringBLimit q z) := by
   rw [diracScatteringBLimit_def, diracScatteringBLimit_def, map_mul,

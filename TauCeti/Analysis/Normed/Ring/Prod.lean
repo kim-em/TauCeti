@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Analysis.Normed.Ring.PseudoUniformizer
 import Mathlib.Algebra.Group.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative pseudo-uniformisers of product rings
 
-In a product `R₁ × R₂` of seminormed rings with the maximum norm, a pair `(ϖ₁, ϖ₂)` of
-multiplicative pseudo-uniformisers is again a multiplicative pseudo-uniformiser whenever the two
-factors have equal norm, `‖ϖ₁‖ = ‖ϖ₂‖` (`TauCeti.NormedRing.PseudoUniformizer.prod`):
-multiplication by `(ϖ₁, ϖ₂)` scales both coordinates by the same factor, hence scales their
-maximum by that factor. Equal norms are essential: if `‖ϖ₁‖ < ‖ϖ₂‖`, multiplying `(1, 0)` by
-`(ϖ₁, ϖ₂)` has norm `‖ϖ₁‖` rather than `‖(ϖ₁, ϖ₂)‖ * ‖(1, 0)‖ = ‖ϖ₂‖`.
+In a product $`R_1 \times R_2` of seminormed rings with the maximum norm, a pair
+$`(\varpi_1, \varpi_2)` of multiplicative pseudo-uniformisers is again a multiplicative
+pseudo-uniformiser whenever the two factors have equal norm, $`\|\varpi_1\| = \|\varpi_2\|`
+({forward}`TauCeti.NormedRing.PseudoUniformizer.prod`): multiplication by $`(\varpi_1, \varpi_2)`
+scales both coordinates by the same factor, hence scales their maximum by that factor. Equal norms
+are essential: if $`\|\varpi_1\| < \|\varpi_2\|`, multiplying $`(1, 0)` by $`(\varpi_1, \varpi_2)`
+has norm $`\|\varpi_1\|` rather than $`\|(\varpi_1, \varpi_2)\| \cdot \|(1, 0)\| = \|\varpi_2\|`.
 -/
 
 public section
@@ -27,9 +31,10 @@ namespace PseudoUniformizer
 
 variable {R₁ R₂ : Type*} [SeminormedRing R₁] [SeminormedRing R₂]
 
-/-- **Product of multiplicative pseudo-uniformisers of equal norm.** If `ϖ₁` and `ϖ₂` are
-multiplicative pseudo-uniformisers of `R₁` and `R₂` with `‖ϖ₁‖ = ‖ϖ₂‖`, then `(ϖ₁, ϖ₂)` is a
-multiplicative pseudo-uniformiser of `R₁ × R₂` for the maximum norm. -/
+/-- *Product of multiplicative pseudo-uniformisers of equal norm.* If {lean}`ϖ₁` and {lean}`ϖ₂` are
+multiplicative pseudo-uniformisers of {lean}`R₁` and {lean}`R₂` with $`\|\varpi_1\| = \|\varpi_2\|`,
+then $`(\varpi_1, \varpi_2)` is a multiplicative pseudo-uniformiser of $`R_1 \times R_2` for the
+maximum norm. -/
 def prod (ϖ₁ : PseudoUniformizer R₁) (ϖ₂ : PseudoUniformizer R₂)
     (h : ‖(ϖ₁.unit : R₁)‖ = ‖(ϖ₂.unit : R₂)‖) : PseudoUniformizer (R₁ × R₂) where
   unit :=
@@ -45,14 +50,14 @@ def prod (ϖ₁ : PseudoUniformizer R₁) (ϖ₂ : PseudoUniformizer R₂)
   norm_lt_one := by
     simp only [Prod.norm_def, ← h, max_self, ϖ₁.norm_lt_one]
 
-/-- The underlying element of `ϖ₁.prod ϖ₂ h` is `(ϖ₁, ϖ₂)`. -/
+/-- The underlying element of {lean}`ϖ₁.prod ϖ₂ h` is $`(\varpi_1, \varpi_2)`. -/
 @[simp]
 theorem coe_unit_prod (ϖ₁ : PseudoUniformizer R₁) (ϖ₂ : PseudoUniformizer R₂)
     (h : ‖(ϖ₁.unit : R₁)‖ = ‖(ϖ₂.unit : R₂)‖) :
     (((ϖ₁.prod ϖ₂ h).unit : (R₁ × R₂)ˣ) : R₁ × R₂) = ((ϖ₁.unit : R₁), (ϖ₂.unit : R₂)) :=
   (rfl)
 
-/-- The norm of `ϖ₁.prod ϖ₂ h` is the common norm `‖ϖ₁‖`. -/
+/-- The norm of {lean}`ϖ₁.prod ϖ₂ h` is the common norm $`\|\varpi_1\|`. -/
 theorem norm_prod (ϖ₁ : PseudoUniformizer R₁) (ϖ₂ : PseudoUniformizer R₂)
     (h : ‖(ϖ₁.unit : R₁)‖ = ‖(ϖ₂.unit : R₂)‖) :
     ‖(((ϖ₁.prod ϖ₂ h).unit : (R₁ × R₂)ˣ) : R₁ × R₂)‖ = ‖(ϖ₁.unit : R₁)‖ := by

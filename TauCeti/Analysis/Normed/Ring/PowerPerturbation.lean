@@ -8,23 +8,27 @@ module
 public import Mathlib.Analysis.Normed.Ring.Basic
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import TauCeti.Algebra.Ring.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of a perturbed element of a seminormed ring
 
-If the powers `c ^ k`, `k ≤ n`, of an element of a seminormed ring are bounded by `K`, then a
-perturbation `c + b` with `‖b‖ ≤ L` has `‖(c + b) ^ n‖ ≤ K (1 + K L) ^ n`
-(`TauCeti.norm_add_pow_le_mul_one_add_mul_pow`). The ring need not be commutative, and no bound on
-`c` itself beyond the bound on its powers is used, so `‖c‖` may exceed `1`.
+If the powers $`c^k`, $`k \le n`, of an element of a seminormed ring are bounded by $`K`, then a
+perturbation $`c + b` with $`\|b\| \le L` has $`\|(c + b)^n\| \le K (1 + K L)^n`
+({forward}`TauCeti.norm_add_pow_le_mul_one_add_mul_pow`). The ring need not be commutative, and no
+bound on $`c` itself beyond the bound on its powers is used, so $`\|c\|` may exceed $`1`.
 
-The proof writes `(c + b) ^ m - c ^ m` as the telescoping sum
-`∑_{k < m} (c + b) ^ k * b * c ^ (m - 1 - k)` (`TauCeti.sum_range_pow_mul_sub_mul_pow`) and runs a
-discrete Gronwall argument over `m ≤ n`. For the operators `1 + τ A` and `C τ + B τ` of a
-time-stepping scheme with `‖B τ‖ ≤ L τ` and `n τ ≤ T` this gives the bound `K e^(K L T)`, uniform in
-the step `τ`: a perturbation of size `O(τ)` preserves stability.
+The proof writes $`(c + b)^m - c^m` as the telescoping sum
+$`\sum_{k < m} (c + b)^k \cdot b \cdot c^{m - 1 - k}`
+({name}`TauCeti.sum_range_pow_mul_sub_mul_pow`) and runs a discrete Gronwall argument over
+$`m \le n`. For the operators $`1 + \tau A` and $`C \tau + B \tau` of a time-stepping scheme with
+$`\|B \tau\| \le L \tau` and $`n \tau \le T` this gives the bound $`K e^{K L T}`, uniform in the
+step $`\tau`: a perturbation of size $`O(\tau)` preserves stability.
 
 At the identity, subtracting the linear term gives a quadratic remainder.
-`TauCeti.norm_pow_sub_one_sub_nsmul_le` gives an explicit bound in the radius and exponent.
+{forward}`TauCeti.norm_pow_sub_one_sub_nsmul_le` gives an explicit bound in the radius and exponent.
 
 ## References
 
@@ -38,8 +42,8 @@ namespace TauCeti
 
 open Finset
 
-/-- **Perturbation of power-bounded elements.** In a seminormed ring, if `‖c ^ k‖ ≤ K` for every
-`k ≤ n` and `‖b‖ ≤ L`, then `‖(c + b) ^ n‖ ≤ K * (1 + K * L) ^ n`. -/
+/-- *Perturbation of power-bounded elements.* In a seminormed ring, if $`\|c^k\| \le K` for every
+$`k \le n` and $`\|b\| \le L`, then $`\|(c + b)^n\| \le K \cdot (1 + K \cdot L)^n`. -/
 theorem norm_add_pow_le_mul_one_add_mul_pow {R : Type*} [SeminormedRing R] (c b : R) (n : ℕ)
     {K L : ℝ} (hc : ∀ k ≤ n, ‖c ^ k‖ ≤ K) (hb : ‖b‖ ≤ L) :
     ‖(c + b) ^ n‖ ≤ K * (1 + K * L) ^ n := by

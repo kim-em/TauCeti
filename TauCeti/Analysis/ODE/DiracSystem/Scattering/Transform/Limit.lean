@@ -11,35 +11,41 @@ import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Function.Lp.Modulation
 import TauCeti.MeasureTheory.Function.Lp.Restriction
 import TauCeti.MeasureTheory.Function.Lp.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary rules of the non-linear Fourier transform
 
-For a potential `q` square-integrable on `[0, ∞)` and `z` in the open upper half-plane, the
+For a potential $`q` square-integrable on $`[0, \infty)` and $`z` in the open upper half-plane, the
 finite-time translation, modulation and dilation rules of the scattering functions
-(Transform/Basic.lean) pass to the infinite-time data `a(∞, ·)`, `b(∞, ·)` and the non-linear
-Fourier transform `q^ = ρ(∞, ·)`:
+(Transform/Basic.lean) pass to the infinite-time data $`a(\infty, \cdot)`, $`b(\infty, \cdot)` and
+the non-linear Fourier transform $`q^{\wedge} = \rho(\infty, \cdot)`:
 
-* **translation**, for `t₀ ≥ 0` and `q^{t₀}(u) = q(u - t₀) 1_{u ≥ t₀}`:
-  `a_{q^{t₀}}(∞, z) = a_q(∞, z)` and `(q^{t₀})^(z) = e^{2izt₀} q^(z)`
-  (`TauCeti.diracScatteringALimit_indicator_comp_sub`,
-  `TauCeti.diracScatteringRhoLimit_indicator_comp_sub`,
-  `TauCeti.diracScatteringBLimit_indicator_comp_sub`);
-* **modulation**, for `ξ ∈ ℝ`: `(q e^{2iξ·})^(z) = q^(z + ξ)`, and likewise for `a`, `b`
-  (`TauCeti.diracScatteringRhoLimit_mul_exp` and its companions);
-* **dilation**, for `c > 0`: `(c q(c ·))^(z) = q^(z / c)`, and likewise for `a`, `b`
-  (`TauCeti.diracScatteringRhoLimit_mul_comp_mul` and its companions).
+* *translation*, for $`t_0 \ge 0` and $`q^{t_0}(u) = q(u - t_0) 1_{u \ge t_0}`:
+  $`a_{q^{t_0}}(\infty, z) = a_q(\infty, z)` and $`(q^{t_0})^z = e^{2izt_0} q^z`
+  ({forward}`TauCeti.diracScatteringALimit_indicator_comp_sub`,
+  {forward}`TauCeti.diracScatteringRhoLimit_indicator_comp_sub`,
+  {forward}`TauCeti.diracScatteringBLimit_indicator_comp_sub`);
+* *modulation*, for $`\xi \in \mathbb{R}`: $`(q e^{2i\xi \cdot})^z = q^{z + \xi}`, and likewise for
+  $`a`, $`b` ({forward}`TauCeti.diracScatteringRhoLimit_mul_exp` and its companions);
+* *dilation*, for $`c > 0`: $`(c q(c \cdot))^z = q^{z / c}`, and likewise for $`a`, $`b`
+  ({forward}`TauCeti.diracScatteringRhoLimit_mul_comp_mul` and its companions).
 
-The conjugation rule `(conj q)^(-conj z) = conj q^(z)` and its consequence
-`q^(-conj z) = conj q^(z)` for potentials real almost everywhere are in RealPotential/Limit.lean.
+The conjugation rule
+$`(\operatorname{conj}(q))^{-\operatorname{conj}(z)} = \operatorname{conj}(q^z)` and its consequence
+$`q^{-\operatorname{conj}(z)} = \operatorname{conj}(q)^z` for potentials real almost everywhere are
+in RealPotential/Limit.lean.
 
-The transformed potentials are again square-integrable on `[0, ∞)`
-(`MeasureTheory.MemLp.restrict_Ici_indicator_comp_sub`,
-`MeasureTheory.MemLp.cexp_I_mul_ofReal_mul`, `MeasureTheory.MemLp.restrict_Ici_comp_mul`).
+The transformed potentials are again square-integrable on $`[0, \infty)`
+({name}`MeasureTheory.MemLp.restrict_Ici_indicator_comp_sub`,
+{name}`MeasureTheory.MemLp.cexp_I_mul_ofReal_mul`,
+{name}`MeasureTheory.MemLp.restrict_Ici_comp_mul`).
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 
@@ -93,8 +99,8 @@ section Translation
 variable (hq : MemLp q 2 (volume.restrict (Ici 0))) {t₀ : ℝ} (ht₀ : 0 ≤ t₀) (hz : 0 < z.im)
 include hq ht₀ hz
 
-/-- **Translation of `a(∞, ·)`.** For `t₀ ≥ 0` and `Im z > 0`, `a_{q^{t₀}}(∞, z) = a_q(∞, z)`
-with `q^{t₀}(u) = q(u - t₀) 1_{u ≥ t₀}`. -/
+/-- *Translation of $`a(\infty, \cdot)`.* For $`t_0 \ge 0` and $`\operatorname{Im} z > 0`,
+$`a_{q^{t_0}}(\infty, z) = a_q(\infty, z)` with $`q^{t_0}(u) = q(u - t_0) 1_{u \ge t_0}`. -/
 theorem diracScatteringALimit_indicator_comp_sub :
     diracScatteringALimit ((Ici t₀).indicator fun u ↦ q (u - t₀)) z =
       diracScatteringALimit q z := by
@@ -104,8 +110,8 @@ theorem diracScatteringALimit_indicator_comp_sub :
   exact (diracScatteringA_indicator_comp_sub (hq.integrableOn_Icc_of_Ici one_le_two) ht ht₀
     z).symm
 
-/-- **Translation of `q^`.** For `t₀ ≥ 0` and `Im z > 0`, `(q^{t₀})^(z) = e^{2izt₀} q^(z)` with
-`q^{t₀}(u) = q(u - t₀) 1_{u ≥ t₀}`. -/
+/-- *Translation of $`q^{\wedge}`.* For $`t_0 \ge 0` and $`\operatorname{Im} z > 0`,
+$`(q^{t_0})^z = e^{2izt_0} q^z` with $`q^{t_0}(u) = q(u - t_0) 1_{u \ge t_0}`. -/
 theorem diracScatteringRhoLimit_indicator_comp_sub :
     diracScatteringRhoLimit ((Ici t₀).indicator fun u ↦ q (u - t₀)) z =
       exp (2 * I * (t₀ * z)) * diracScatteringRhoLimit q z := by
@@ -118,8 +124,9 @@ theorem diracScatteringRhoLimit_indicator_comp_sub :
     diracScatteringB_indicator_comp_sub (hq.integrableOn_Icc_of_Ici one_le_two) ht ht₀ z,
     mul_div_assoc]
 
-/-- **Translation of `b(∞, ·)`.** For `t₀ ≥ 0` and `Im z > 0`,
-`b_{q^{t₀}}(∞, z) = e^{2izt₀} b_q(∞, z)` with `q^{t₀}(u) = q(u - t₀) 1_{u ≥ t₀}`. -/
+/-- *Translation of $`b(\infty, \cdot)`.* For $`t_0 \ge 0` and $`\operatorname{Im} z > 0`,
+$`b_{q^{t_0}}(\infty, z) = e^{2izt_0} b_q(\infty, z)` with $`q^{t_0}(u) = q(u - t_0) 1_{u \ge t_0}`.
+-/
 theorem diracScatteringBLimit_indicator_comp_sub :
     diracScatteringBLimit ((Ici t₀).indicator fun u ↦ q (u - t₀)) z =
       exp (2 * I * (t₀ * z)) * diracScatteringBLimit q z := by
@@ -136,8 +143,8 @@ section Modulation
 variable (hq : MemLp q 2 (volume.restrict (Ici 0))) (ξ : ℝ) (hz : 0 < z.im)
 include hq hz
 
-/-- **Modulation of `a(∞, ·)`.** For `ξ ∈ ℝ` and `Im z > 0`,
-`a_{q e^{2iξ·}}(∞, z) = a_q(∞, z + ξ)`. -/
+/-- *Modulation of $`a(\infty, \cdot)`.* For $`\xi \in \mathbb{R}` and $`\operatorname{Im} z > 0`,
+$`a_{q e^{2i\xi \cdot}}(\infty, z) = a_q(\infty, z + \xi)`. -/
 theorem diracScatteringALimit_mul_exp :
     diracScatteringALimit (fun u ↦ q u * exp (2 * I * (u * ξ))) z =
       diracScatteringALimit q (z + ξ) :=
@@ -145,7 +152,8 @@ theorem diracScatteringALimit_mul_exp :
     ((tendsto_diracScatteringA hq (im_add_ofReal_pos ξ hz)).congr fun t ↦
       (diracScatteringA_mul_exp q ξ t z).symm)
 
-/-- **Modulation of `q^`.** For `ξ ∈ ℝ` and `Im z > 0`, `(q e^{2iξ·})^(z) = q^(z + ξ)`. -/
+/-- *Modulation of $`q^{\wedge}`.* For $`\xi \in \mathbb{R}` and $`\operatorname{Im} z > 0`,
+$`(q e^{2i\xi \cdot})^z = q^{z + \xi}`. -/
 theorem diracScatteringRhoLimit_mul_exp :
     diracScatteringRhoLimit (fun u ↦ q u * exp (2 * I * (u * ξ))) z =
       diracScatteringRhoLimit q (z + ξ) :=
@@ -154,8 +162,8 @@ theorem diracScatteringRhoLimit_mul_exp :
       rw [diracScatteringRho_def, diracScatteringRho_def, diracScatteringA_mul_exp,
         diracScatteringB_mul_exp])
 
-/-- **Modulation of `b(∞, ·)`.** For `ξ ∈ ℝ` and `Im z > 0`,
-`b_{q e^{2iξ·}}(∞, z) = b_q(∞, z + ξ)`. -/
+/-- *Modulation of $`b(\infty, \cdot)`.* For $`\xi \in \mathbb{R}` and $`\operatorname{Im} z > 0`,
+$`b_{q e^{2i\xi \cdot}}(\infty, z) = b_q(\infty, z + \xi)`. -/
 theorem diracScatteringBLimit_mul_exp :
     diracScatteringBLimit (fun u ↦ q u * exp (2 * I * (u * ξ))) z =
       diracScatteringBLimit q (z + ξ) := by
@@ -171,7 +179,8 @@ section Dilation
 variable (hq : MemLp q 2 (volume.restrict (Ici 0))) {c : ℝ} (hc : 0 < c) (hz : 0 < z.im)
 include hq hc hz
 
-/-- **Dilation of `a(∞, ·)`.** For `c > 0` and `Im z > 0`, `a_{c q(c ·)}(∞, z) = a_q(∞, z / c)`. -/
+/-- *Dilation of $`a(\infty, \cdot)`.* For $`c > 0` and $`\operatorname{Im} z > 0`,
+$`a_{c q(c \cdot)}(\infty, z) = a_q(\infty, z / c)`. -/
 theorem diracScatteringALimit_mul_comp_mul :
     diracScatteringALimit (fun u ↦ (c : ℂ) * q (c * u)) z = diracScatteringALimit q (z / c) := by
   refine tendsto_nhds_unique (tendsto_diracScatteringA (memLp_mul_comp_mul hq hc) hz)
@@ -179,7 +188,8 @@ theorem diracScatteringALimit_mul_comp_mul :
   filter_upwards [eventually_ge_atTop (0 : ℝ)] with t ht
   exact (diracScatteringA_mul_comp_mul (integrableOn_uIcc hq hc ht) z).symm
 
-/-- **Dilation of `q^`.** For `c > 0` and `Im z > 0`, `(c q(c ·))^(z) = q^(z / c)`. -/
+/-- *Dilation of $`q^{\wedge}`.* For $`c > 0` and $`\operatorname{Im} z > 0`,
+$`(c q(c \cdot))^z = q^{z / c}`. -/
 theorem diracScatteringRhoLimit_mul_comp_mul :
     diracScatteringRhoLimit (fun u ↦ (c : ℂ) * q (c * u)) z =
       diracScatteringRhoLimit q (z / c) := by
@@ -191,7 +201,8 @@ theorem diracScatteringRhoLimit_mul_comp_mul :
     diracScatteringA_mul_comp_mul (integrableOn_uIcc hq hc ht),
     diracScatteringB_mul_comp_mul (integrableOn_uIcc hq hc ht)]
 
-/-- **Dilation of `b(∞, ·)`.** For `c > 0` and `Im z > 0`, `b_{c q(c ·)}(∞, z) = b_q(∞, z / c)`. -/
+/-- *Dilation of $`b(\infty, \cdot)`.* For $`c > 0` and $`\operatorname{Im} z > 0`,
+$`b_{c q(c \cdot)}(\infty, z) = b_q(\infty, z / c)`. -/
 theorem diracScatteringBLimit_mul_comp_mul :
     diracScatteringBLimit (fun u ↦ (c : ℂ) * q (c * u)) z = diracScatteringBLimit q (z / c) := by
   rw [diracScatteringBLimit_def, diracScatteringBLimit_def,

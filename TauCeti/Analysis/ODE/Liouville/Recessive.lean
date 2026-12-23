@@ -18,75 +18,84 @@ import TauCeti.Analysis.ODE.Wronskian
 import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Order.Filter.AtTopBot.Group
 import TauCeti.Order.Filter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recessive and dominant Liouville–Green solutions
 
-Let `I = (a₁, a₂)` be an open interval of `ℝ`, with `-∞ ≤ a₁ < a₂ ≤ ∞`, let `f` be positive on
-`I` and let `ξ` be a primitive of `f^{1/2}` there. The Liouville–Green approximants of the
-solutions of a second-order equation `w'' = q w` are
+Let $`I = (a_1, a_2)` be an open interval of $`\mathbb{R}`, with
+$`-\infty \le a_1 < a_2 \le \infty`, let $`f` be positive on $`I` and let $`\xi` be a primitive of
+$`f^{1/2}` there. The Liouville–Green approximants of the solutions of a second-order equation
+$`w'' = q w` are
 
-  `y₋ = f^{-1/4} e^{-ξ}` and `y₊ = f^{-1/4} e^{ξ}`.
+  $`y_- = f^{-1/4} e^{-\xi}` and $`y_+ = f^{-1/4} e^{\xi}`.
 
-The limits `x → a₂-` and `x → a₁+` within `I` are the images `map (↑) atTop` and
-`map (↑) atBot` of the filters `atTop` and `atBot` on the subtype `I`. For `I = (a₁, a₂)` with
-`a₂` finite, the first is `𝓝[<] a₂` (`Filter.map_coe_Ioo_atTop`); for `I = (a₁, ∞)` it is
-`atTop` (`Filter.map_val_Ioi_atTop`), and dually at the left end.
+The limits $`x \to a_2-` and $`x \to a_1+` within $`I` are the images {name}`Filter.map` of the
+coercion along {name}`Filter.atTop` and $`\operatorname{map}(\uparrow, \operatorname{atBot})` of the
+filters {name}`Filter.atTop` and {name}`Filter.atBot` on the subtype $`I`. For $`I = (a_1, a_2)`
+with $`a_2` finite, the first is $`\mathcal{N}[<] a_2` ({name}`map_coe_Ioo_atTop`); for
+$`I = (a_1, \infty)` it is {name}`Filter.atTop` ({name}`Filter.map_val_Ioi_atTop`), and dually at
+the left end.
 
-When `ξ(x) → ∞` as `x → a₂-`, a solution `w₂ ∼ y₋` is *recessive* at `a₂`, and every solution
-whose Wronskian with it does not vanish is *dominant*. Precisely, if `w₂ ∼ y₋` as `x → a₂-` then
-every solution `w` satisfies
+When $`\xi(x) \to \infty` as $`x \to a_2-`, a solution $`w_2 \sim y_-` is _recessive_ at $`a_2`, and
+every solution whose Wronskian with it does not vanish is _dominant_. Precisely, if $`w_2 \sim y_-`
+as $`x \to a_2-` then every solution $`w` satisfies
 
-  `w / y₊ → W(w₂, w) / 2` as `x → a₂-`,
+  $`w / y_+ \to W(w_2, w) / 2` as $`x \to a_2-`,
 
-where `W(w₂, w) = w₂ w' - w₂' w` is the (constant) Wronskian
-(`TauCeti.tendsto_div_liouvilleGreen_atTop`). Consequently:
-* every solution `w` with `W(w₂, w) ≠ 0` satisfies `w₂ / w → 0`
-  (`TauCeti.tendsto_div_of_wronskian_ne_zero_atTop`);
-* if `q` is continuous on `I`, then `w₂` is the only solution with `w₂ ∼ y₋`
-  (`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop`);
-* if `q` is continuous on `I`, then there is a solution `w₃ ∼ y₊`, and `w₂ / w₃ → 0`
-  (`TauCeti.exists_liouvilleGreen_dominant_atTop`).
-The solution `w₃` is not unique: `w₃ + c w₂` has the same property for every constant `c`.
+where $`W(w_2, w) = w_2 w' - w_2' w` is the (constant) Wronskian
+({forward}`TauCeti.tendsto_div_liouvilleGreen_atTop`). Consequently:
+* every solution $`w` with $`W(w_2, w) \ne 0` satisfies $`w_2 / w \to 0`
+  ({forward}`TauCeti.tendsto_div_of_wronskian_ne_zero_atTop`);
+* if $`q` is continuous on $`I`, then $`w_2` is the only solution with $`w_2 \sim y_-`
+  ({forward}`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atTop`);
+* if $`q` is continuous on $`I`, then there is a solution $`w_3 \sim y_+`, and $`w_2 / w_3 \to 0`
+  ({forward}`TauCeti.exists_liouvilleGreen_dominant_atTop`).
+The solution $`w_3` is not unique: $`w_3 + c w_2` has the same property for every constant $`c`.
 
-At the left end the roles of `y₋` and `y₊` are exchanged. When `ξ(x) → -∞` as `x → a₁+`, a
-solution `w₁ ∼ y₊` there is recessive: every solution `w` satisfies
-`w / y₋ → -W(w₁, w) / 2` (`TauCeti.tendsto_div_liouvilleGreen_atBot`), the solutions with
-`W(w₁, w) ≠ 0` dominate `w₁` (`TauCeti.tendsto_div_of_wronskian_ne_zero_atBot`), `w₁` is the only
-solution with `w₁ ∼ y₊` (`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atBot`), and there is a
-solution `w₄ ∼ y₋` with `w₁ / w₄ → 0` (`TauCeti.exists_liouvilleGreen_dominant_atBot`).
+At the left end the roles of $`y_-` and $`y_+` are exchanged. When $`\xi(x) \to -\infty` as
+$`x \to a_1+`, a solution $`w_1 \sim y_+` there is recessive: every solution $`w` satisfies
+$`w / y_- \to -W(w_1, w) / 2` ({forward}`TauCeti.tendsto_div_liouvilleGreen_atBot`), the solutions
+with $`W(w_1, w) \ne 0` dominate $`w_1` ({forward}`TauCeti.tendsto_div_of_wronskian_ne_zero_atBot`),
+$`w_1` is the only solution with $`w_1 \sim y_+`
+({forward}`TauCeti.eqOn_of_isEquivalent_liouvilleGreen_atBot`), and there is a solution
+$`w_4 \sim y_-` with $`w_1 / w_4 \to 0` ({forward}`TauCeti.exists_liouvilleGreen_dominant_atBot`).
 
-For the Liouville–Green equation `w'' = (f + g) w`, under the hypotheses of the Liouville–Green
-theorem `TauCeti.exists_liouvilleGreen_right`, its solution `w₂ = y₋ (1 + ε)` has `ε(x) → 0`
-as `x → a₂-`, so `w₂ ∼ y₋` there (`TauCeti.exists_liouvilleGreen_isEquivalent_atTop`); likewise
-the solution `w₁ = y₊ (1 + ε)` of `TauCeti.exists_liouvilleGreen_left` has `w₁ ∼ y₊` as
-`x → a₁+` (`TauCeti.exists_liouvilleGreen_isEquivalent_atBot`). This is DLMF 2.7.26, and holds
-without `ξ` being unbounded; the characterization of `w₁` and `w₂` by this property, and the
-results above, use it.
+For the Liouville–Green equation $`w'' = (f + g) w`, under the hypotheses of the Liouville–Green
+theorem {name}`TauCeti.exists_liouvilleGreen_right`, its solution $`w_2 = y_- (1 + \varepsilon)` has
+$`\varepsilon(x) \to 0` as $`x \to a_2-`, so $`w_2 \sim y_-` there
+({forward}`TauCeti.exists_liouvilleGreen_isEquivalent_atTop`); likewise the solution
+$`w_1 = y_+ (1 + \varepsilon)` of {name}`TauCeti.exists_liouvilleGreen_left` has $`w_1 \sim y_+` as
+$`x \to a_1+` ({forward}`TauCeti.exists_liouvilleGreen_isEquivalent_atBot`). This is DLMF 2.7.26,
+and holds without $`\xi` being unbounded; the characterization of $`w_1` and $`w_2` by this
+property, and the results above, use it.
 
 ## Proof
 
-On a neighbourhood of `a₂` where `w₂` does not vanish, `(w / w₂)' = W / w₂²`. Writing
-`w₂ = y₋ ρ` with `ρ → 1`, one has `1 / w₂² = f^{1/2} e^{2ξ} / ρ²`, so
-`G = w / w₂ - (W / 2) e^{2ξ}` has derivative `(W / 2) (ρ⁻² - 1) (e^{2ξ})'`, which is
-`o((e^{2ξ})')`. Since `e^{2ξ} → ∞`, L'Hôpital's rule for little-o at the right end of an interval
-(`TauCeti.isLittleO_map_val_atTop_of_hasDerivAt`) gives `G = o(e^{2ξ})`, and
-`w / y₊ = (W / 2 + G e^{-2ξ}) ρ → W / 2`. The uniqueness of `w₂` follows: a solution `w ∼ y₋`
-must have `W(w₂, w) = 0`, since otherwise `|w / y₋| = |w / y₊| e^{2ξ} → ∞`, and then `w` is a
-multiple of `w₂` (`TauCeti.eqOn_mul_of_wronskian_eq_zero`), necessarily `w₂` itself. The dominant
-solution is the solution with `w₃(x₀) = 0` and `w₃'(x₀) = 2 / w₂(x₀)`, whose Wronskian with
-`w₂` is `2` (`TauCeti.exists_contDiffOn_iteratedDeriv_eq_mul`).
+On a neighbourhood of $`a_2` where $`w_2` does not vanish, $`(w / w_2)' = W / w_2^2`. Writing
+$`w_2 = y_- \rho` with $`\rho \to 1`, one has $`1 / w_2^2 = f^{1/2} e^{2\xi} / \rho^2`, so
+$`G = w / w_2 - (W / 2) e^{2\xi}` has derivative $`(W / 2) (\rho^{-2} - 1) (e^{2\xi})'`, which is
+$`o((e^{2\xi})')`. Since $`e^{2\xi} \to \infty`, L'Hôpital's rule for little-o at the right end of
+an interval ({name}`TauCeti.isLittleO_map_val_atTop_of_hasDerivAt`) gives $`G = o(e^{2\xi})`, and
+$`w / y_+ = (W / 2 + G e^{-2\xi}) \rho \to W / 2`. The uniqueness of $`w_2` follows: a solution
+$`w \sim y_-` must have $`W(w_2, w) = 0`, since otherwise
+$`|w / y_-| = |w / y_+| e^{2\xi} \to \infty`, and then $`w` is a multiple of $`w_2`
+({name}`TauCeti.eqOn_mul_of_wronskian_eq_zero`), necessarily $`w_2` itself. The dominant solution is
+the solution with $`w_3(x_0) = 0` and $`w_3'(x_0) = 2 / w_2(x_0)`, whose Wronskian with $`w_2` is
+$`2` ({name}`TauCeti.exists_contDiffOn_iteratedDeriv_eq_mul`).
 
-The left end reduces to the right end by the reflection `x ↦ -x`, which maps `I` to `-I`, the
-filter `x → a₁+` to `t → -a₁-`, and the data `f`, `ξ`, `q` to `f(-t)`, `-ξ(-t)`, `q(-t)`. It
-exchanges the two approximants and changes the sign of the Wronskian.
+The left end reduces to the right end by the reflection $`x \mapsto -x`, which maps $`I` to $`-I`,
+the filter $`x \to a_1+` to $`t \to -a_1-`, and the data $`f`, $`\xi`, $`q` to $`f(-t)`,
+$`-\xi(-t)`, $`q(-t)`. It exchanges the two approximants and changes the sign of the Wronskian.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 6, §2.
 * NIST Digital Library of Mathematical Functions, §2.7(iii), equations (2.7.26)–(2.7.30),
-  <https://dlmf.nist.gov/2.7.iii>.
+  {url}`https://dlmf.nist.gov/2.7.iii`.
 -/
 
 public section
@@ -98,8 +107,8 @@ namespace TauCeti
 
 variable {I : Set ℝ} {f ξ : ℝ → ℝ} {q w₁ w₂ w : ℝ → ℂ}
 
-/-- The approximant `y₋ = f^{-1/4} e^{-ξ}` and the derivative `2 f^{1/2} e^{2ξ}` of `e^{2ξ}`
-satisfy `y₋² · 2 f^{1/2} e^{2ξ} = 2`. -/
+/-- The approximant $`y_- = f^{-1/4} e^{-\xi}` and the derivative $`2 f^{1/2} e^{2\xi}` of
+$`e^{2\xi}` satisfy $`y_-^2 \cdot 2 f^{1/2} e^{2\xi} = 2`. -/
 private lemma liouvilleGreen_approximant_sq_mul_deriv_exp {x : ℝ} (hfx : 0 < f x) :
     ((f x ^ (-(1 / 4) : ℝ) * Real.exp (-ξ x) : ℝ) : ℂ) ^ 2 *
       ((Real.exp (2 * ξ x) * (2 * √(f x)) : ℝ) : ℂ) = 2 := by
@@ -113,7 +122,8 @@ private lemma liouvilleGreen_approximant_sq_mul_deriv_exp {x : ℝ} (hfx : 0 < f
     linear_combination (2 * Real.exp (-ξ x) ^ 2 * Real.exp (2 * ξ x)) * hr + 2 * he
   exact_mod_cast h
 
-/-- The approximants `y₋ = f^{-1/4} e^{-ξ}` and `y₊ = f^{-1/4} e^{ξ}` satisfy `y₋ e^{2ξ} = y₊`. -/
+/-- The approximants $`y_- = f^{-1/4} e^{-\xi}` and $`y_+ = f^{-1/4} e^{\xi}` satisfy
+$`y_- e^{2\xi} = y_+`. -/
 private lemma liouvilleGreen_approximant_mul_exp {x : ℝ} :
     ((f x ^ (-(1 / 4) : ℝ) * Real.exp (-ξ x) : ℝ) : ℂ) * ((Real.exp (2 * ξ x) : ℝ) : ℂ) =
       ((f x ^ (-(1 / 4) : ℝ) * Real.exp (ξ x) : ℝ) : ℂ) := by
@@ -123,13 +133,13 @@ private lemma liouvilleGreen_approximant_mul_exp {x : ℝ} :
     ring_nf
   exact_mod_cast h
 
-/-- The approximant `f^{-1/4} e^{σ ξ}` does not vanish where `f > 0`. -/
+/-- The approximant $`f^{-1/4} e^{\sigma \xi}` does not vanish where $`f > 0`. -/
 private lemma liouvilleGreen_approximant_ne_zero {x σ : ℝ} (hfx : 0 < f x) :
     ((f x ^ (-(1 / 4) : ℝ) * Real.exp σ : ℝ) : ℂ) ≠ 0 :=
   Complex.ofReal_ne_zero.2 (mul_ne_zero (Real.rpow_pos_of_pos hfx _).ne' (Real.exp_pos _).ne')
 
-/-- Where `f > 0`, the quotients by the approximants `y₋ = f^{-1/4} e^{-ξ}` and
-`y₊ = f^{-1/4} e^{ξ}` are related by `u / y₋ = (u / y₊) e^{2ξ}`. -/
+/-- Where $`f > 0`, the quotients by the approximants $`y_- = f^{-1/4} e^{-\xi}` and
+$`y_+ = f^{-1/4} e^{\xi}` are related by $`u / y_- = (u / y_+) e^{2\xi}`. -/
 private lemma div_approximant_eq_div_mul_exp {u : ℂ} {x : ℝ} (hfx : 0 < f x) :
     u / ((f x ^ (-(1 / 4) : ℝ) * Real.exp (-ξ x) : ℝ) : ℂ) =
       u / ((f x ^ (-(1 / 4) : ℝ) * Real.exp (ξ x) : ℝ) : ℂ) * ((Real.exp (2 * ξ x) : ℝ) : ℂ) := by
@@ -140,7 +150,7 @@ private lemma div_approximant_eq_div_mul_exp {u : ℂ} {x : ℝ} (hfx : 0 < f x)
   generalize ((Real.exp (2 * ξ x) : ℝ) : ℂ) = C at hEx ⊢
   field_simp
 
-/-- A function asymptotic to `y₋ = f^{-1/4} e^{-ξ}` has ratio to it tending to `1`. -/
+/-- A function asymptotic to $`y_- = f^{-1/4} e^{-\xi}` has ratio to it tending to $`1`. -/
 private lemma tendsto_div_of_isEquivalent_approximant {l : Filter ℝ} {u : ℝ → ℂ}
     (hl : ∀ᶠ x in l, x ∈ I) (hf0 : ∀ x ∈ I, 0 < f x)
     (hu : u ~[l] fun x ↦ ((f x ^ (-(1 / 4) : ℝ) * Real.exp (-ξ x) : ℝ) : ℂ)) :
@@ -148,7 +158,7 @@ private lemma tendsto_div_of_isEquivalent_approximant {l : Filter ℝ} {u : ℝ 
   (isEquivalent_iff_tendsto_one (hl.mono fun x hx ↦
     liouvilleGreen_approximant_ne_zero (hf0 x hx))).1 hu
 
-/-- A function asymptotic to `y₋ = f^{-1/4} e^{-ξ}` eventually does not vanish. -/
+/-- A function asymptotic to $`y_- = f^{-1/4} e^{-\xi}` eventually does not vanish. -/
 private lemma eventually_ne_zero_of_isEquivalent_approximant {l : Filter ℝ} {u : ℝ → ℂ}
     (hl : ∀ᶠ x in l, x ∈ I) (hf0 : ∀ x ∈ I, 0 < f x)
     (hu : u ~[l] fun x ↦ ((f x ^ (-(1 / 4) : ℝ) * Real.exp (-ξ x) : ℝ) : ℂ)) :
@@ -156,8 +166,9 @@ private lemma eventually_ne_zero_of_isEquivalent_approximant {l : Filter ℝ} {u
   hl.and <| hu.eventually_ne_zero <| hl.mono fun x hx ↦
     liouvilleGreen_approximant_ne_zero (hf0 x hx)
 
-/-- Where `w₂ ≠ 0`, the function `w / w₂ - (W / 2) e^{2ξ}` has derivative
-`(W / 2) ((w₂ / y₋)⁻² - 1) (e^{2ξ})'`, where `W = w₂ w' - w₂' w` and `y₋ = f^{-1/4} e^{-ξ}`. -/
+/-- Where $`w_2 \ne 0`, the function $`w / w_2 - (W / 2) e^{2\xi}` has derivative
+$`(W / 2) ((w_2 / y_-)^{-2} - 1) (e^{2\xi})'`, where $`W = w_2 w' - w_2' w` and
+$`y_- = f^{-1/4} e^{-\xi}`. -/
 private lemma hasDerivAt_div_sub_exp {x : ℝ} {W : ℂ} (hfx : 0 < f x)
     (hξx : HasDerivAt ξ (√(f x)) x) (hw₂x : HasDerivAt w₂ (deriv w₂ x) x)
     (hwx : HasDerivAt w (deriv w x) x) (hx2 : w₂ x ≠ 0)
@@ -175,8 +186,8 @@ private lemma hasDerivAt_div_sub_exp {x : ℝ} {W : ℂ} (hfx : 0 < f x)
   field_simp
   linear_combination W * hid
 
-/-- With `W = w₂ w' - w₂' w` the Wronskian, `w / w₂ - (W / 2) e^{2ξ} = o(e^{2ξ})` as `x → a₂-`,
-by L'Hôpital's rule for little-o. -/
+/-- With $`W = w_2 w' - w_2' w` the Wronskian, $`w / w_2 - (W / 2) e^{2\xi} = o(e^{2\xi})` as
+$`x \to a_2-`, by L'Hôpital's rule for little-o. -/
 private lemma isLittleO_div_sub_exp {W : ℂ} (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atTop) atTop) (hw₂ : ContDiffOn ℝ 2 w₂ I)
@@ -203,11 +214,12 @@ private lemma isLittleO_div_sub_exp {W : ℂ} (hI : IsOpen I) (hIc : I.OrdConnec
   rw [norm_mul, Complex.norm_real]
   exact mul_le_mul_of_nonneg_right hx (norm_nonneg _)
 
-/-- **Dominant behaviour of the solutions independent of a recessive one.** Let `I = (a₁, a₂)` be
-an open interval, let `f > 0` on `I`, let `ξ` be a primitive of `f^{1/2}` there with `ξ(x) → ∞` as
-`x → a₂-`, and let `w₂` be a solution of `w'' = q w`, `C²` on `I`, with `w₂ ∼ f^{-1/4} e^{-ξ}` as
-`x → a₂-`. Then every solution `w` satisfies `w / (f^{-1/4} e^{ξ}) → W / 2` as `x → a₂-`, where
-`W = w₂ w' - w₂' w` is their Wronskian, at any point `x₀ ∈ I`. -/
+/-- *Dominant behaviour of the solutions independent of a recessive one.* Let $`I = (a_1, a_2)` be
+an open interval, let $`f > 0` on {lean}`I`, let {lean}`ξ` be a primitive of $`f^{1/2}` there with
+$`\xi(x) \to \infty` as $`x \to a_2-`, and let {lean}`w₂` be a solution of $`w'' = q w`, $`C^2` on
+{lean}`I`, with $`w_2 \sim f^{-1/4} e^{-\xi}` as $`x \to a_2-`. Then every solution {lean}`w`
+satisfies $`w / (f^{-1/4} e^{\xi}) \to W / 2` as $`x \to a_2-`, where $`W = w_2 w' - w_2' w` is
+their Wronskian, at any point $`x_0 \in I`. -/
 theorem tendsto_div_liouvilleGreen_atTop (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atTop) atTop)
@@ -240,8 +252,9 @@ theorem tendsto_div_liouvilleGreen_atTop (hI : IsOpen I) (hIc : I.OrdConnected)
   field_simp
   ring
 
-/-- Under the hypotheses of `TauCeti.tendsto_div_liouvilleGreen_atTop`, a solution `w` whose
-Wronskian with `w₂` does not vanish satisfies `|w / y₋| → ∞`, since `w / y₋ = (w / y₊) e^{2ξ}`. -/
+/-- Under the hypotheses of {name}`TauCeti.tendsto_div_liouvilleGreen_atTop`, a solution {lean}`w`
+whose Wronskian with {lean}`w₂` does not vanish satisfies $`|w / y_-| \to \infty`, since
+$`w / y_- = (w / y_+) e^{2\xi}`. -/
 private lemma tendsto_norm_div_approximant_atTop (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atTop) atTop)
@@ -260,9 +273,9 @@ private lemma tendsto_norm_div_approximant_atTop (hI : IsOpen I) (hIc : I.OrdCon
   rw [Function.comp_apply, div_approximant_eq_div_mul_exp (hf0 x hx), norm_mul, Complex.norm_real,
     Real.norm_of_nonneg (Real.exp_pos _).le]
 
-/-- **Recessive solutions.** Under the hypotheses of `TauCeti.tendsto_div_liouvilleGreen_atTop`,
-every solution `w` whose Wronskian with `w₂` is not zero dominates `w₂`: `w₂ / w → 0` as
-`x → a₂-`. -/
+/-- *Recessive solutions.* Under the hypotheses of {name}`TauCeti.tendsto_div_liouvilleGreen_atTop`,
+every solution {lean}`w` whose Wronskian with {lean}`w₂` is not zero dominates {lean}`w₂`:
+$`w_2 / w \to 0` as $`x \to a_2-`. -/
 theorem tendsto_div_of_wronskian_ne_zero_atTop (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atTop) atTop)
@@ -282,10 +295,10 @@ theorem tendsto_div_of_wronskian_ne_zero_atTop (hI : IsOpen I) (hIc : I.OrdConne
   rw [norm_div, norm_div, norm_div, div_div_div_cancel_right₀
     (norm_ne_zero_iff.2 (liouvilleGreen_approximant_ne_zero (hf0 x hx)))]
 
-/-- **Uniqueness of the recessive solution.** Let `I = (a₁, a₂)` be an open interval, let `f > 0`
-on `I`, let `ξ` be a primitive of `f^{1/2}` there with `ξ(x) → ∞` as `x → a₂-`, and let `q` be
-continuous on `I`. Two solutions of `w'' = q w`, `C²` on `I`, that are both
-`∼ f^{-1/4} e^{-ξ}` as `x → a₂-` agree on `I`. -/
+/-- *Uniqueness of the recessive solution.* Let $`I = (a_1, a_2)` be an open interval, let $`f > 0`
+on {lean}`I`, let {lean}`ξ` be a primitive of $`f^{1/2}` there with $`\xi(x) \to \infty` as
+$`x \to a_2-`, and let {lean}`q` be continuous on {lean}`I`. Two solutions of $`w'' = q w`, $`C^2`
+on {lean}`I`, that are both $`\sim f^{-1/4} e^{-\xi}` as $`x \to a_2-` agree on {lean}`I`. -/
 theorem eqOn_of_isEquivalent_liouvilleGreen_atTop (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atTop) atTop) (hq : ContinuousOn q I)
@@ -320,11 +333,12 @@ theorem eqOn_of_isEquivalent_liouvilleGreen_atTop (hI : IsOpen I) (hIc : I.OrdCo
   rw [hc hx]
   simp [hc1]
 
-/-- **Dominant solutions.** Let `I = (a₁, a₂)` be an open interval, let `f > 0` on `I`, let `ξ` be
-a primitive of `f^{1/2}` there with `ξ(x) → ∞` as `x → a₂-`, let `q` be continuous on `I`, and
-let `w₂` be a solution of `w'' = q w`, `C²` on `I`, with `w₂ ∼ f^{-1/4} e^{-ξ}` as `x → a₂-`.
-Then there is a solution `w₃`, `C²` on `I`, with `w₃ ∼ f^{-1/4} e^{ξ}` and `w₂ / w₃ → 0` as
-`x → a₂-` (DLMF 2.7.29–2.7.30). -/
+/-- *Dominant solutions.* Let $`I = (a_1, a_2)` be an open interval, let $`f > 0` on {lean}`I`, let
+{lean}`ξ` be a primitive of $`f^{1/2}` there with $`\xi(x) \to \infty` as $`x \to a_2-`, let
+{lean}`q` be continuous on {lean}`I`, and let {lean}`w₂` be a solution of $`w'' = q w`, $`C^2` on
+{lean}`I`, with $`w_2 \sim f^{-1/4} e^{-\xi}` as $`x \to a_2-`. Then there is a solution $`w_3`,
+$`C^2` on {lean}`I`, with $`w_3 \sim f^{-1/4} e^{\xi}` and $`w_2 / w_3 \to 0` as $`x \to a_2-` (DLMF
+2.7.29–2.7.30). -/
 theorem exists_liouvilleGreen_dominant_atTop (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atTop) atTop) (hq : ContinuousOn q I)
@@ -356,9 +370,9 @@ theorem exists_liouvilleGreen_dominant_atTop (hI : IsOpen I) (hIc : I.OrdConnect
     tendsto_div_of_wronskian_ne_zero_atTop hI hIc hf0 hξ hξt hw₂ hw₂q hw₂e hw₃ hw₃q hx₀
       (hW ▸ two_ne_zero)⟩
 
-/-- A function `w = f^{-1/4} e^{σ} (1 + ε)` whose relative error is bounded by
-`|ε| ≤ exp(V / 2) - 1`, where `V → 0` along a filter `l` on `I`, is asymptotic to
-`f^{-1/4} e^{σ}` along `l`. -/
+/-- A function $`w = f^{-1/4} e^{\sigma} (1 + \varepsilon)` whose relative error is bounded by
+$`|\varepsilon| \le \exp(V / 2) - 1`, where $`V \to 0` along a filter {lean}`l` on {lean}`I`, is
+asymptotic to $`f^{-1/4} e^{\sigma}` along {lean}`l`. -/
 private lemma isEquivalent_approximant_of_tendsto {l : Filter ℝ} {w ε : ℝ → ℂ} {σ V : ℝ → ℝ}
     (hl : ∀ᶠ x in l, x ∈ I) (hf0 : ∀ x ∈ I, 0 < f x)
     (hwε : ∀ x ∈ I, w x = ↑(f x ^ (-(1 / 4) : ℝ) * Real.exp (σ x)) * (1 + ε x) ∧
@@ -375,11 +389,12 @@ private lemma isEquivalent_approximant_of_tendsto {l : Filter ℝ} {w ε : ℝ �
   rw [Pi.div_apply, (hwε x hx).1,
     mul_div_cancel_left₀ _ (liouvilleGreen_approximant_ne_zero (hf0 x hx))]
 
-/-- **The Liouville–Green solution is asymptotic to its approximant at the right end.** Under the
-hypotheses of the Liouville–Green theorem `TauCeti.exists_liouvilleGreen_right` on an open
-interval `I = (a₁, a₂)` (`f` positive and `C²`, `g` continuous, `ξ` a primitive of `f^{1/2}`
-on `I`, and `Φ` integrable on `(x, a₂)` for every `x ∈ I`), the equation `w'' = (f + g) w` has
-a solution `w`, `C²` on `I`, with `w ∼ f^{-1/4} e^{-ξ}` as `x → a₂-` (DLMF 2.7.26). -/
+/-- *The Liouville–Green solution is asymptotic to its approximant at the right end.* Under the
+hypotheses of the Liouville–Green theorem {name}`TauCeti.exists_liouvilleGreen_right` on an open
+interval $`I = (a_1, a_2)` ({lean}`f` positive and $`C^2`, {lean}`g` continuous, {lean}`ξ` a
+primitive of $`f^{1/2}` on {lean}`I`, and {lean}`Φ` integrable on $`(x, a_2)` for every $`x \in I`),
+the equation $`w'' = (f + g) w` has a solution $`w`, $`C^2` on {lean}`I`, with
+$`w \sim f^{-1/4} e^{-\xi}` as $`x \to a_2-` (DLMF 2.7.26). -/
 theorem exists_liouvilleGreen_isEquivalent_atTop {g Φ : ℝ → ℂ} (hI : IsOpen I)
     (hIc : I.OrdConnected) (hf : ContDiffOn ℝ 2 f I) (hf0 : ∀ x ∈ I, 0 < f x)
     (hg : ContinuousOn g I) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
@@ -396,13 +411,13 @@ theorem exists_liouvilleGreen_isEquivalent_atTop {g Φ : ℝ → ℂ} (hI : IsOp
 
 /-! ### The left end
 
-The results at the left end `a₁` follow from those at the right end by the reflection
-`x ↦ -x`. -/
+The results at the left end $`a_1` follow from those at the right end by the reflection
+$`x \mapsto -x`. -/
 
-/-- The reflection `x ↦ -x` turns an open order-connected `I = (a₁, a₂)`, a positive `f` and a
-primitive `ξ` of `f^{1/2}` with `ξ(x) → -∞` as `x → a₁+` into the open order-connected `-I`, the
-positive `f(-t)` and the primitive `-ξ(-t)` of `f(-t)^{1/2}`, which tends to `∞` as
-`t → (-a₁)-`. -/
+/-- The reflection $`x \mapsto -x` turns an open order-connected $`I = (a_1, a_2)`, a positive
+{lean}`f` and a primitive {lean}`ξ` of $`f^{1/2}` with $`\xi(x) \to -\infty` as $`x \to a_1+` into
+the open order-connected $`-I`, the positive $`f(-t)` and the primitive $`-\xi(-t)` of
+$`f(-t)^{1/2}`, which tends to $`\infty` as $`t \to (-a_1)-`. -/
 private lemma liouvilleGreen_data_comp_neg (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atBot) atBot) :
@@ -417,9 +432,9 @@ private lemma liouvilleGreen_data_comp_neg (hI : IsOpen I) (hIc : I.OrdConnected
     simp
   · ring
 
-/-- A function asymptotic to `f^{-1/4} e^{ξ}` as `x → a₁+` has its reflection `t ↦ u(-t)`
-asymptotic, as `t → (-a₁)-`, to the approximant `f(-t)^{-1/4} e^{-(-ξ(-t))}` of the reflected
-data. -/
+/-- A function asymptotic to $`f^{-1/4} e^{\xi}` as $`x \to a_1+` has its reflection
+$`t \mapsto u(-t)` asymptotic, as $`t \to (-a_1)-`, to the approximant
+$`f(-t)^{-1/4} e^{-(-\xi(-t))}` of the reflected data. -/
 private lemma isEquivalent_comp_neg {u : ℝ → ℂ} (h : u ~[map ((↑) : I → ℝ) atBot]
       fun x ↦ ((f x ^ (-(1 / 4) : ℝ) * Real.exp (ξ x) : ℝ) : ℂ)) :
     (fun t ↦ u (-t)) ~[map ((↑) : (Neg.neg ⁻¹' I : Set ℝ) → ℝ) atTop]
@@ -427,11 +442,12 @@ private lemma isEquivalent_comp_neg {u : ℝ → ℂ} (h : u ~[map ((↑) : I �
   (h.comp_tendsto (tendsto_neg_map_val_atTop I)).congr_right
     (.of_forall fun t ↦ by simp only [Function.comp_apply, neg_neg])
 
-/-- **Dominant behaviour at the left end.** Let `I = (a₁, a₂)` be an open interval, let `f > 0`
-on `I`, let `ξ` be a primitive of `f^{1/2}` there with `ξ(x) → -∞` as `x → a₁+`, and let `w₁` be
-a solution of `w'' = q w`, `C²` on `I`, with `w₁ ∼ f^{-1/4} e^{ξ}` as `x → a₁+`. Then every
-solution `w` satisfies `w / (f^{-1/4} e^{-ξ}) → -W / 2` as `x → a₁+`, where
-`W = w₁ w' - w₁' w` is their Wronskian, at any point `x₀ ∈ I`. -/
+/-- *Dominant behaviour at the left end.* Let $`I = (a_1, a_2)` be an open interval, let $`f > 0` on
+{lean}`I`, let {lean}`ξ` be a primitive of $`f^{1/2}` there with $`\xi(x) \to -\infty` as
+$`x \to a_1+`, and let {lean}`w₁` be a solution of $`w'' = q w`, $`C^2` on {lean}`I`, with
+$`w_1 \sim f^{-1/4} e^{\xi}` as $`x \to a_1+`. Then every solution {lean}`w` satisfies
+$`w / (f^{-1/4} e^{-\xi}) \to -W / 2` as $`x \to a_1+`, where $`W = w_1 w' - w_1' w` is their
+Wronskian, at any point $`x_0 \in I`. -/
 theorem tendsto_div_liouvilleGreen_atBot (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atBot) atBot)
@@ -452,9 +468,9 @@ theorem tendsto_div_liouvilleGreen_atBot (hI : IsOpen I) (hIc : I.OrdConnected)
   convert h using 3
   ring
 
-/-- **Recessive solutions at the left end.** Under the hypotheses of
-`TauCeti.tendsto_div_liouvilleGreen_atBot`, every solution `w` whose Wronskian with `w₁` is not
-zero dominates `w₁`: `w₁ / w → 0` as `x → a₁+`. -/
+/-- *Recessive solutions at the left end.* Under the hypotheses of
+{name}`TauCeti.tendsto_div_liouvilleGreen_atBot`, every solution {lean}`w` whose Wronskian with
+{lean}`w₁` is not zero dominates {lean}`w₁`: $`w_1 / w \to 0` as $`x \to a_1+`. -/
 theorem tendsto_div_of_wronskian_ne_zero_atBot (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atBot) atBot)
@@ -476,10 +492,11 @@ theorem tendsto_div_of_wronskian_ne_zero_atBot (hI : IsOpen I) (hIc : I.OrdConne
     intro h0
     exact hW (by linear_combination -h0)
 
-/-- **Uniqueness of the recessive solution at the left end.** Let `I = (a₁, a₂)` be an open
-interval, let `f > 0` on `I`, let `ξ` be a primitive of `f^{1/2}` there with `ξ(x) → -∞` as
-`x → a₁+`, and let `q` be continuous on `I`. Two solutions of `w'' = q w`, `C²` on `I`, that are
-both `∼ f^{-1/4} e^{ξ}` as `x → a₁+` agree on `I`. -/
+/-- *Uniqueness of the recessive solution at the left end.* Let $`I = (a_1, a_2)` be an open
+interval, let $`f > 0` on {lean}`I`, let {lean}`ξ` be a primitive of $`f^{1/2}` there with
+$`\xi(x) \to -\infty` as $`x \to a_1+`, and let {lean}`q` be continuous on {lean}`I`. Two solutions
+of $`w'' = q w`, $`C^2` on {lean}`I`, that are both $`\sim f^{-1/4} e^{\xi}` as $`x \to a_1+` agree
+on {lean}`I`. -/
 theorem eqOn_of_isEquivalent_liouvilleGreen_atBot (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atBot) atBot) (hq : ContinuousOn q I)
@@ -499,11 +516,12 @@ theorem eqOn_of_isEquivalent_liouvilleGreen_atBot (hI : IsOpen I) (hIc : I.OrdCo
   intro x hx
   simpa using h (x := -x) (by simpa using hx)
 
-/-- **Dominant solutions at the left end.** Let `I = (a₁, a₂)` be an open interval, let `f > 0`
-on `I`, let `ξ` be a primitive of `f^{1/2}` there with `ξ(x) → -∞` as `x → a₁+`, let `q` be
-continuous on `I`, and let `w₁` be a solution of `w'' = q w`, `C²` on `I`, with
-`w₁ ∼ f^{-1/4} e^{ξ}` as `x → a₁+`. Then there is a solution `w₄`, `C²` on `I`, with
-`w₄ ∼ f^{-1/4} e^{-ξ}` and `w₁ / w₄ → 0` as `x → a₁+` (DLMF 2.7.30). -/
+/-- *Dominant solutions at the left end.* Let $`I = (a_1, a_2)` be an open interval, let $`f > 0` on
+{lean}`I`, let {lean}`ξ` be a primitive of $`f^{1/2}` there with $`\xi(x) \to -\infty` as
+$`x \to a_1+`, let {lean}`q` be continuous on {lean}`I`, and let {lean}`w₁` be a solution of
+$`w'' = q w`, $`C^2` on {lean}`I`, with $`w_1 \sim f^{-1/4} e^{\xi}` as $`x \to a_1+`. Then there is
+a solution $`w_4`, $`C^2` on {lean}`I`, with $`w_4 \sim f^{-1/4} e^{-\xi}` and $`w_1 / w_4 \to 0` as
+$`x \to a_1+` (DLMF 2.7.30). -/
 theorem exists_liouvilleGreen_dominant_atBot (hI : IsOpen I) (hIc : I.OrdConnected)
     (hf0 : ∀ x ∈ I, 0 < f x) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)
     (hξt : Tendsto ξ (map ((↑) : I → ℝ) atBot) atBot) (hq : ContinuousOn q I)
@@ -525,11 +543,12 @@ theorem exists_liouvilleGreen_dominant_atBot (hI : IsOpen I) (hIc : I.OrdConnect
       (.of_forall fun x ↦ by simp only [Function.comp_apply, neg_neg])
   · simpa [Function.comp_def] using hw₃t.comp (tendsto_neg_map_val_atBot I)
 
-/-- **The Liouville–Green solution is asymptotic to its approximant at the left end.** Under the
-hypotheses of the Liouville–Green theorem `TauCeti.exists_liouvilleGreen_left` on an open
-interval `I = (a₁, a₂)` (`f` positive and `C²`, `g` continuous, `ξ` a primitive of `f^{1/2}`
-on `I`, and `Φ` integrable on `(a₁, x)` for every `x ∈ I`), the equation `w'' = (f + g) w` has
-a solution `w`, `C²` on `I`, with `w ∼ f^{-1/4} e^{ξ}` as `x → a₁+` (DLMF 2.7.26). -/
+/-- *The Liouville–Green solution is asymptotic to its approximant at the left end.* Under the
+hypotheses of the Liouville–Green theorem {name}`TauCeti.exists_liouvilleGreen_left` on an open
+interval $`I = (a_1, a_2)` ({lean}`f` positive and $`C^2`, {lean}`g` continuous, {lean}`ξ` a
+primitive of $`f^{1/2}` on {lean}`I`, and {lean}`Φ` integrable on $`(a_1, x)` for every $`x \in I`),
+the equation $`w'' = (f + g) w` has a solution $`w`, $`C^2` on {lean}`I`, with
+$`w \sim f^{-1/4} e^{\xi}` as $`x \to a_1+` (DLMF 2.7.26). -/
 theorem exists_liouvilleGreen_isEquivalent_atBot {g Φ : ℝ → ℂ} (hI : IsOpen I)
     (hIc : I.OrdConnected) (hf : ContDiffOn ℝ 2 f I) (hf0 : ∀ x ∈ I, 0 < f x)
     (hg : ContinuousOn g I) (hξ : ∀ x ∈ I, HasDerivAt ξ (√(f x)) x)

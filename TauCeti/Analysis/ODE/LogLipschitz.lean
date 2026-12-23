@@ -17,39 +17,44 @@ import Mathlib.Topology.MetricSpace.UniformConvergence
 import TauCeti.Analysis.ODE.Gronwall.LogLipschitz
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of integral curves of log-Lipschitz fields
 
-Let `v : ℝ → E → E` be a time-dependent field on a Banach space which is continuous in time and
-log-Lipschitz in space (`TauCeti.LogLipschitzWith`), uniformly on a time interval `[a, b]`. Then
-through every point there is, at every time of `[a, b]`, an integral curve defined on all of
-`[a, b]` (`TauCeti.exists_isIntegralCurveOn_of_logLipschitzWith`). It is unique by
-`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz`. As `v` need not be Lipschitz, the Picard–Lindelöf
-theorem does not apply. As `E` may be infinite-dimensional, neither does Peano's theorem.
+Let $`v : \mathbb{R} \to E \to E` be a time-dependent field on a Banach space which is continuous in
+time and log-Lipschitz in space ({name}`TauCeti.LogLipschitzWith`), uniformly on a time interval
+$`[a, b]`. Then through every point there is, at every time of $`[a, b]`, an integral curve defined
+on all of $`[a, b]` ({forward}`TauCeti.exists_isIntegralCurveOn_of_logLipschitzWith`). It is unique
+by {name}`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz`. As $`v` need not be Lipschitz, the
+Picard–Lindelöf theorem does not apply. As $`E` may be infinite-dimensional, neither does Peano's
+theorem.
 
-Two approximate integral curves stay close: if the velocities of `γ₁` and `γ₂` differ from the
-field along them by at most `ε₁` and `ε₂`, then `dist (γ₁ t) (γ₂ t)` is at most
-`exp (1 - s) * (dist (γ₁ a) (γ₂ a) + (ε₁ + ε₂)) ^ s` with `s = exp (-(C + 1) (t - a))`, as long as
-the initial distance and the defects are small
-(`IsIntegralCurveOn.dist_le_exp_mul_rpow_of_dist_le`). With `ε₂ = 0` this bounds the change in an
-integral curve when the field changes by at most `ε₁`.
+Two approximate integral curves stay close: if the velocities of $`\gamma_1` and $`\gamma_2` differ
+from the field along them by at most $`\varepsilon_1` and $`\varepsilon_2`, then
+$`\operatorname{dist}(\gamma_1(t), \gamma_2(t))` is at most
+$`\exp(1 - s) \cdot (\operatorname{dist}(\gamma_1(a), \gamma_2(a)) + (\varepsilon_1 + \varepsilon_2))^s`
+with $`s = \exp(-(C + 1)(t - a))`, as long as the initial distance and the defects are small
+({forward}`IsIntegralCurveOn.dist_le_exp_mul_rpow_of_dist_le`). With $`\varepsilon_2 = 0` this
+bounds the change in an integral curve when the field changes by at most $`\varepsilon_1`.
 
 ## The argument
 
-Existence follows Tonelli. The equation with a time lag `h > 0`,
+Existence follows Tonelli. The equation with a time lag $`h > 0`,
 
-`γ(t) = x + ∫ s in a..t, v s (γ (s - h))`,
+$`\gamma(t) = x + \int_a^t v(s, \gamma(s - h))\, ds`,
 
 determines its solution one time step after another. At most linear growth of the field bounds
-the velocities of these solutions independently of `h`, so the lag changes the field along the
-curve by an amount that tends to `0` with `h`. The solutions are therefore approximate integral
-curves with defect tending to `0`. The estimate above makes them converge uniformly, and their
+the velocities of these solutions independently of $`h`, so the lag changes the field along the
+curve by an amount that tends to $`0` with $`h`. The solutions are therefore approximate integral
+curves with defect tending to $`0`. The estimate above makes them converge uniformly, and their
 limit is an integral curve.
 
 ## References
 
-* L. Tonelli, *Sulle equazioni funzionali del tipo di Volterra*, Bull. Calcutta Math. Soc. 20
+* L. Tonelli, _Sulle equazioni funzionali del tipo di Volterra_, Bull. Calcutta Math. Soc. 20
   (1928), 31–48.
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
   Equations*, Springer, 2011, Chapter 3, §3.1 (flows of log-Lipschitz vector fields).
@@ -62,11 +67,12 @@ open scoped NNReal Topology
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {C : ℝ≥0}
 
-/-- **Approximate integral curves of a log-Lipschitz field.** Let the fields `v s` be log-Lipschitz
-with constant `C` for `s ∈ (a, t)`. Let `γ₁` and `γ₂` be curves on `[a, t]` whose velocities
-differ from the field `v` along them by at most `ε₁` and `ε₂`. If
-`r = dist (γ₁ a) (γ₂ a) + (ε₁ + ε₂)` is less than `exp (1 - exp ((C + 1) (t - a)))`, then at time
-`t` their distance is at most `exp (1 - exp (-(C + 1) (t - a))) * r ^ exp (-(C + 1) (t - a))`. -/
+/-- *Approximate integral curves of a log-Lipschitz field.* Let the fields $`v(s)` be log-Lipschitz
+with constant {lean}`C` for $`s \in (a, t)`. Let {lean}`γ₁` and {lean}`γ₂` be curves on $`[a, t]`
+whose velocities differ from the field {lean}`v` along them by at most {lean}`ε₁` and {lean}`ε₂`. If
+$`r = \operatorname{dist}(\gamma_1(a), \gamma_2(a)) + (\varepsilon_1 + \varepsilon_2)` is less than
+$`\exp(1 - \exp((C + 1)(t - a)))`, then at time {lean}`t` their distance is at most
+$`\exp(1 - \exp(-(C + 1)(t - a))) \cdot r^{\exp(-(C + 1)(t - a))}`. -/
 theorem IsIntegralCurveOn.dist_le_exp_mul_rpow_of_dist_le {γ₁ γ₂ : ℝ → E} {v u₁ u₂ : ℝ → E → E}
     {a t : ℝ} {ε₁ ε₂ : ℝ≥0} (hat : a ≤ t)
     (h₁ : IsIntegralCurveOn γ₁ u₁ (Icc a t)) (h₂ : IsIntegralCurveOn γ₂ u₂ (Icc a t))
@@ -104,9 +110,9 @@ namespace TauCeti
 
 section Tonelli
 
-/-- The Picard iterates, starting from the constant `x`, of the equation
-`γ(t) = x + ∫ s in a..t, w s (γ (s - h))` with time lag `h`. They are frozen at `x` before
-time `a`. -/
+/-- The Picard iterates, starting from the constant {lean}`x`, of the equation
+$`\gamma(t) = x + \int_a^t w(s, \gamma(s - h))\, ds` with time lag {lean}`h`. They are frozen at
+{lean}`x` before time {lean}`a`. -/
 private noncomputable def lagIterate (w : ℝ → E → E) (a h : ℝ) (x : E) : ℕ → ℝ → E
   | 0, _ => x
   | n + 1, t => x + ∫ s in a..max a t, w s (lagIterate w a h x n (s - h))
@@ -145,7 +151,7 @@ private theorem continuous_lagIterate (hw : Continuous (uncurry w)) (n : ℕ) :
     exact continuous_const.add ((intervalIntegral.continuous_primitive
       (fun _ _ ↦ hc.intervalIntegrable _ _) a).comp (continuous_const.max continuous_id))
 
-/-- A curve growing at most like `exp (L (t - a))` has lagged velocities with the same growth. -/
+/-- A curve growing at most like $`\exp(L(t - a))` has lagged velocities with the same growth. -/
 private theorem norm_lag_le (hLL : ∀ s, LogLipschitzWith C (w s)) (hh : 0 ≤ h) {A : ℝ≥0}
     (hA : ∀ s ∈ Icc a b, ‖w s x‖ ≤ A) {γ : ℝ → E}
     (hγ : ∀ t ≤ b, dist (γ t) x + 1 ≤ exp ((A + C) * (max a t - a))) {s : ℝ} (hs : s ∈ Icc a b) :
@@ -250,7 +256,7 @@ private theorem exists_approximate_isIntegralCurveOn (a b : ℝ) (x : E) {ε : �
     linarith [le_max_right a (s - h)]
 
 omit hw in
-/-- Approximate integral curves from the same point with defects tending to `0` form a uniform
+/-- Approximate integral curves from the same point with defects tending to $`0` form a uniform
 Cauchy sequence. -/
 private theorem uniformCauchySeqOn_of_tendsto_defect {γ u : ℕ → ℝ → E} {e : ℕ → ℝ≥0}
     (he : Tendsto e atTop (𝓝 0)) (hγa : ∀ n, γ n a = x)
@@ -280,7 +286,7 @@ private theorem uniformCauchySeqOn_of_tendsto_defect {γ u : ℕ → ℝ → E} 
   exact hηU (h.trans_lt (lt_of_le_of_lt (monotone_exp_one_sub_exp_neg_mul_sub_mul_rpow
     (by positivity) a (by positivity) h₂.le ht.2) h₁))
 
-/-- **Forward existence.** Approximate integral curves with defects tending to `0` converge
+/-- *Forward existence.* Approximate integral curves with defects tending to $`0` converge
 uniformly, and their limit is an integral curve. -/
 private theorem exists_isIntegralCurveOn_of_continuous [CompleteSpace E] (hab : a ≤ b) (x : E) :
     ∃ γ : ℝ → E, γ a = x ∧ IsIntegralCurveOn γ w (Icc a b) := by
@@ -324,8 +330,9 @@ end Tonelli
 variable {v : ℝ → E → E} {a b : ℝ}
 
 omit [NormedSpace ℝ E] in
-/-- A field which is continuous in time and uniformly log-Lipschitz in space on `[a, b]` agrees on
-`[a, b]` with a jointly continuous field on all of `ℝ × E` with the same log-Lipschitz bound. -/
+/-- A field which is continuous in time and uniformly log-Lipschitz in space on $`[a, b]` agrees on
+$`[a, b]` with a jointly continuous field on all of $`\mathbb{R} \times E` with the same
+log-Lipschitz bound. -/
 private theorem exists_continuous_logLipschitzWith_eqOn (hab : a ≤ b)
     (hcont : ∀ x, ContinuousOn (v · x) (Icc a b)) (hLL : ∀ s ∈ Icc a b, LogLipschitzWith C (v s)) :
     ∃ w : ℝ → E → E, Continuous (uncurry w) ∧ (∀ s, LogLipschitzWith C (w s)) ∧
@@ -359,10 +366,10 @@ private theorem exists_isIntegralCurveOn_right (hab : a ≤ b)
   have hsub : Icc a b ⊆ {t | t * -1 ∈ Icc (-b) (-a)} := fun s hs ↦ by simpa [and_comm] using hs
   simpa using (hγ.comp_mul (-1)).mono hsub t ht
 
-/-- **Existence of integral curves of a log-Lipschitz field.** On a Banach space, let `v` be
-continuous in time and log-Lipschitz in space, with a uniform constant, on `[a, b]`. For every
-time `c ∈ [a, b]` and every point `x` there is an integral curve on `[a, b]` with value `x` at
-time `c`. It is unique by `IsIntegralCurveOn.eqOn_Icc_of_logLipschitz`. -/
+/-- *Existence of integral curves of a log-Lipschitz field.* On a Banach space, let {lean}`v` be
+continuous in time and log-Lipschitz in space, with a uniform constant, on $`[a, b]`. For every time
+$`c \in [a, b]` and every point {lean}`x` there is an integral curve on $`[a, b]` with value
+{lean}`x` at time {lean}`c`. It is unique by {name}`IsIntegralCurveOn.eqOn_Icc_of_logLipschitz`. -/
 theorem exists_isIntegralCurveOn_of_logLipschitzWith {c : ℝ} (hc : c ∈ Icc a b)
     (hcont : ∀ x, ContinuousOn (v · x) (Icc a b)) (hLL : ∀ s ∈ Icc a b, LogLipschitzWith C (v s))
     (x : E) : ∃ γ : ℝ → E, γ c = x ∧ IsIntegralCurveOn γ v (Icc a b) := by

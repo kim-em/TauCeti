@@ -11,15 +11,18 @@ public import TauCeti.Analysis.Normed.Ring.BerkovichSpectrum
 import Mathlib.Analysis.Normed.Group.Quotient
 import Mathlib.Analysis.Normed.Ring.Units
 import TauCeti.Analysis.Normed.Ring.BerkovichSpectrum.SpectralFormula
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units and the Berkovich spectrum
 
-`TauCeti.Spectrum.isUnit_iff` detects units of a commutative Banach ring by positivity on
+{forward}`TauCeti.Spectrum.isUnit_iff` detects units of a commutative Banach ring by positivity on
 its Berkovich spectrum. It uses nonemptiness of the spectrum of a closed maximal-ideal
 quotient and does not assume the norm is nonarchimedean or normalized.
 
-See P. Scholze, *Berkovich Motives*, Corollary 2.15.
+See P. Scholze, _Berkovich Motives_, Corollary 2.15.
 -/
 
 public section

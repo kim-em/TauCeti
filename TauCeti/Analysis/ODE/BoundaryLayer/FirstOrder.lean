@@ -9,24 +9,29 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Analysis.ODE.ScalarComparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A first-order boundary-layer estimate
 
-Let `ε w' + a w = h` on `(0, 1)` with `a ≥ β > α ≥ 0` and `h` bounded by a constant plus a layer
-term `Q ε⁻¹ e^{-α x/ε}`. Then `w` is bounded by a constant plus a multiple of the layer function
-`e^{-α x/ε}` (`TauCeti.abs_le_of_abs_mul_deriv_add_mul_le`). The factor in front of the layer
-function depends on the value of `w` at a base point `ξ ≤ ε`, which need not be the endpoint `0`:
-this is what is available when `w` is a derivative, controlled at one point by the mean value
+Let $`\varepsilon w' + a w = h` on $`(0, 1)` with $`a \ge \beta > \alpha \ge 0` and $`h` bounded by
+a constant plus a layer term $`Q \varepsilon^{-1} e^{-\alpha x/\varepsilon}`. Then $`w` is bounded
+by a constant plus a multiple of the layer function $`e^{-\alpha x/\varepsilon}`
+({forward}`TauCeti.abs_le_of_abs_mul_deriv_add_mul_le`). The factor in front of the layer function
+depends on the value of $`w` at a base point $`\xi \le \varepsilon`, which need not be the endpoint
+$`0`: this is what is available when $`w` is a derivative, controlled at one point by the mean value
 theorem.
 
-The proof compares `w` with the barrier `P/β + Q/(ε (β - α)) e^{-α x/ε}`, forward from `ξ`
-(`TauCeti.abs_sub_mul_exp_le_of_abs_mul_deriv_add_mul_le`) and backward to `0`
-(`TauCeti.abs_le_add_mul_exp_of_abs_mul_deriv_add_mul_le`).
+The proof compares $`w` with the barrier
+$`P/\beta + Q/(\varepsilon (\beta - \alpha)) e^{-\alpha x/\varepsilon}`, forward from $`\xi`
+({name}`TauCeti.abs_sub_mul_exp_le_of_abs_mul_deriv_add_mul_le`) and backward to $`0`
+({name}`TauCeti.abs_le_add_mul_exp_of_abs_mul_deriv_add_mul_le`).
 
 ## Main results
 
-* `TauCeti.abs_le_of_abs_mul_deriv_add_mul_le`: the first-order layer estimate.
+* {forward}`TauCeti.abs_le_of_abs_mul_deriv_add_mul_le`: the first-order layer estimate.
 
 ## References
 
@@ -40,8 +45,10 @@ open Set Real
 
 namespace TauCeti
 
-/-- The barrier `v = P/β + Q/(ε (β - α)) e^{-α x/ε}` of the first-order layer estimate satisfies
-`P + Q ε⁻¹ e^{-α x/ε} ≤ ε v' + a v` wherever `a ≥ β`. -/
+/-- The barrier $`v = P/\beta + Q/(\varepsilon (\beta - \alpha)) e^{-\alpha x/\varepsilon}` of the
+first-order layer estimate satisfies
+$`P + Q \varepsilon^{-1} e^{-\alpha x/\varepsilon} \le \varepsilon v' + a v` wherever
+$`a \ge \beta`. -/
 private theorem add_mul_exp_le_barrier {ε α β P Q a t : ℝ} (hε : 0 < ε) (hβ : 0 < β) (hαβ : α < β)
     (hP : 0 ≤ P) (hQ : 0 ≤ Q) (ha : β ≤ a) :
     P + Q * ε⁻¹ * exp (-α * t / ε) ≤
@@ -56,9 +63,10 @@ private theorem add_mul_exp_le_barrier {ε α β P Q a t : ℝ} (hε : 0 < ε) (
   · exact le_mul_of_one_le_right hP ((one_le_div hβ).2 ha)
   · exact le_mul_of_one_le_right (by positivity) ((one_le_div hβα).2 (by linarith))
 
-/-- The comparisons of `w` with the barrier `v = P/β + Q/(ε (β - α)) e^{-α x/ε}` on
-`[p, q] ⊆ [0, 1]`, forward and backward, under the hypotheses of
-`abs_le_of_abs_mul_deriv_add_mul_le` with only the lower bound `β ≤ a`. -/
+/-- The comparisons of {lean}`w` with the barrier
+$`v = P/\beta + Q/(\varepsilon (\beta - \alpha)) e^{-\alpha x/\varepsilon}` on
+$`[p, q] \subseteq [0, 1]`, forward and backward, under the hypotheses of
+{forward}`abs_le_of_abs_mul_deriv_add_mul_le` with only the lower bound $`\beta \le a`. -/
 private theorem abs_le_barrier {ε α β P Q : ℝ} {a w w' : ℝ → ℝ}
     (hε : 0 < ε) (hα : 0 ≤ α) (hαβ : α < β) (hP : 0 ≤ P) (hQ : 0 ≤ Q)
     (hac : ContinuousOn a (Ioo 0 1)) (haInt : IntervalIntegrable a MeasureTheory.volume 0 1)
@@ -90,23 +98,27 @@ private theorem abs_le_barrier {ε α β P Q : ℝ} {a w w' : ℝ → ℝ}
     abs_le_add_mul_exp_of_abs_mul_deriv_add_mul_le hε hpq (hw.mono hcc) hvc
       (hac.mono hsub) hint (fun t ht ↦ hw' t (hsub ht)) (fun t _ ↦ hv' t) hle (by positivity)⟩
 
-/-- The layer function is at most `1` on `[0, ∞)`. -/
+/-- The layer function is at most $`1` on $`[0, \infty)`. -/
 private theorem exp_neg_mul_div_le_one {ε α x : ℝ} (hε : 0 < ε) (hα : 0 ≤ α) (hx : 0 ≤ x) :
     exp (-α * x / ε) ≤ 1 := by
   rw [exp_le_one_iff, neg_mul, neg_div]
   exact neg_nonpos.2 (by positivity)
 
-/-- The layer function based at a point `ξ ≤ ε` is at most `e^α` times the one based at `0`. -/
+/-- The layer function based at a point $`\xi \le \varepsilon` is at most $`e^{\alpha}` times the
+one based at $`0`. -/
 private theorem exp_neg_mul_sub_div_le {ε α ξ x : ℝ} (hε : 0 < ε) (hα : 0 ≤ α) (hξε : ξ ≤ ε) :
     exp (-α * (x - ξ) / ε) ≤ exp α * exp (-α * x / ε) := by
   rw [← exp_add, exp_le_exp, div_le_iff₀ hε, add_mul, div_mul_cancel₀ _ hε.ne']
   nlinarith [mul_le_mul_of_nonneg_left hξε hα]
 
-/-- **A first-order layer estimate.** Let `ε > 0` and `0 ≤ α < β`, and let `a` be continuous on
-`(0, 1)` and interval integrable on `[0, 1]` with `β ≤ a ≤ M` on `(0, 1)`. Let `w` be continuous on
-`[0, 1]` with derivative `w'` on `(0, 1)`, and suppose `|ε w' + a w| ≤ P + Q ε⁻¹ e^{-α x/ε}` on
-`(0, 1)` with `P, Q ≥ 0`. Then for every base point `ξ ∈ [0, 1]` with `ξ ≤ ε` and every
-`x ∈ [0, 1]`, `|w x| ≤ P/β + e^{M + α} (|w ξ| + P/β + Q/(ε (β - α))) e^{-α x/ε}`. -/
+/-- *A first-order layer estimate.* Let $`\varepsilon > 0` and $`0 \le \alpha < \beta`, and let
+{lean}`a` be continuous on $`(0, 1)` and interval integrable on $`[0, 1]` with $`\beta \le a \le M`
+on $`(0, 1)`. Let {lean}`w` be continuous on $`[0, 1]` with derivative {lean}`w'` on $`(0, 1)`, and
+suppose $`|\varepsilon w' + a w| \le P + Q \varepsilon^{-1} e^{-\alpha x/\varepsilon}` on $`(0, 1)`
+with $`P, Q \ge 0`. Then for every base point $`\xi \in [0, 1]` with $`\xi \le \varepsilon` and
+every $`x \in [0, 1]`,
+$`|w x| \le P/\beta + e^{M + \alpha} (|w \xi| + P/\beta + Q/(\varepsilon (\beta - \alpha))) e^{-\alpha x/\varepsilon}`.
+-/
 theorem abs_le_of_abs_mul_deriv_add_mul_le {ε α β M P Q ξ : ℝ} {a w w' : ℝ → ℝ}
     (hε : 0 < ε) (hα : 0 ≤ α) (hαβ : α < β) (hP : 0 ≤ P) (hQ : 0 ≤ Q)
     (hac : ContinuousOn a (Ioo 0 1)) (haInt : IntervalIntegrable a MeasureTheory.volume 0 1)

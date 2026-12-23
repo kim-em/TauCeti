@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 import TauCeti.Analysis.ODE.DiracSystem.Scattering.HighFrequency
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 
+set_option doc.verso true
+
 /-!
 # The finite-time Dirac Plancherel identity
 
@@ -19,7 +21,7 @@ scattering identity then gives the energy of the logarithmic reflection defect.
 
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5.
 -/
 

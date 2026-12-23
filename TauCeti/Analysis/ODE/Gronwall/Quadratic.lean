@@ -12,41 +12,47 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Analysis.ODE.Gronwall.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A quadratic Grönwall inequality
 
-Energy estimates for evolution equations with a forcing `G` that is only integrable in time bound
-the square of a norm `φ` by an integral in which `φ` also occurs linearly:
+Energy estimates for evolution equations with a forcing $`G` that is only integrable in time bound
+the square of a norm $`\varphi` by an integral in which $`\varphi` also occurs linearly:
 
-`φ(s)² + ψ(s) ≤ X + ∫ₐˢ (K φ² + 2 G φ)`,
+$`\varphi(s)^2 + \psi(s) \le X + \int_a^s (K \varphi^2 + 2 G \varphi)`,
 
-where `ψ ≥ 0` is the dissipation up to time `s`. This file proves that then
+where $`\psi \ge 0` is the dissipation up to time $`s`. This file proves that then
 
-`φ(t)² + ψ(t) ≤ 2 e^{K (t - a)} X + 4 e^{2 K (t - a)} (∫ₐᵗ G)²`
+$`\varphi(t)^2 + \psi(t) \le 2 e^{K (t - a)} X + 4 e^{2 K (t - a)} \left(\int_a^t G\right)^2`
 
-(`TauCeti.sq_add_le_of_sq_add_le_add_integral`). Only the integral of `G` enters, not that of `G²`.
-For `ψ = 0` the inequality goes back to Ou-Iang, and for `K ≠ 0` to Dafermos. They obtain a sharper
-bound for `φ` by differentiating the right-hand side. The proof here bounds the linear term by the
-maximum of `φ`, applies the linear Grönwall inequality and absorbs the maximum. The dissipation
-`ψ` occurs only on the left, so nothing but its nonnegativity is needed.
+({forward}`TauCeti.sq_add_le_of_sq_add_le_add_integral`). Only the integral of $`G` enters, not that
+of $`G^2`. For $`\psi = 0` the inequality goes back to Ou-Iang, and for $`K \ne 0` to Dafermos. They
+obtain a sharper bound for $`\varphi` by differentiating the right-hand side. The proof here bounds
+the linear term by the maximum of $`\varphi`, applies the linear Grönwall inequality and absorbs the
+maximum. The dissipation $`\psi` occurs only on the left, so nothing but its nonnegativity is
+needed.
 
-For `K = 0` this file also proves Ou-Iang's sharp form. Let `c ≥ 0` and let `h ≤ G φ` almost
-everywhere, with `G ≥ 0` and `h` integrable. If `φ(s)² + ψ(s) ≤ c² + 2 ∫ₐˢ h` on `[a, t]`, then
+For $`K = 0` this file also proves Ou-Iang's sharp form. Let $`c \ge 0` and let $`h \le G \varphi`
+almost everywhere, with $`G \ge 0` and $`h` integrable. If
+$`\varphi(s)^2 + \psi(s) \le c^2 + 2 \int_a^s h` on $`[a, t]`, then
 
-`φ(t)² + ψ(t) ≤ (c + ∫ₐᵗ G)²`
+$`\varphi(t)^2 + \psi(t) \le \left(c + \int_a^t G\right)^2`
 
-(`TauCeti.sq_add_le_add_integral_sq_of_sq_add_le`), and in particular `φ(t) ≤ c + ∫ₐᵗ G`.
-Here `φ` need be neither continuous nor measurable, which is the situation of a norm along a
-weakly continuous solution of an evolution equation, and the forcing enters through any
-integrable `h` dominated by `G φ`, such as a pairing of the forcing with the solution.
+({forward}`TauCeti.sq_add_le_add_integral_sq_of_sq_add_le`), and in particular
+$`\varphi(t) \le c + \int_a^t G`. Here $`\varphi` need be neither continuous nor measurable, which
+is the situation of a norm along a weakly continuous solution of an evolution equation, and the
+forcing enters through any integrable $`h` dominated by $`G \varphi`, such as a pairing of the
+forcing with the solution.
 
 ## References
 
-* L. Ou-Iang, *The boundedness of solutions of linear differential equations `y'' + A(t)y = 0`*,
-  Shuxue Jinzhan **3** (1957), 409–415.
-* C. M. Dafermos, *The second law of thermodynamics and stability*, Arch. Rational Mech. Anal.
-  **70** (1979), 167–179.
+* L. Ou-Iang, _The boundedness of solutions of linear differential equations $`y'' + A(t)y = 0`_,
+  Shuxue Jinzhan *3* (1957), 409–415.
+* C. M. Dafermos, _The second law of thermodynamics and stability_, Arch. Rational Mech. Anal.
+  *70* (1979), 167–179.
 -/
 
 public section
@@ -55,9 +61,9 @@ open MeasureTheory Set Real
 
 namespace TauCeti
 
-/-- The linear Grönwall inequality with an additional nonnegative term `ψ` on the left, which need
-not be measurable. It is the inequality for the function equal to `x + ψ` at `t` and to `x`
-elsewhere. -/
+/-- The linear Grönwall inequality with an additional nonnegative term {lean}`ψ` on the left, which
+need not be measurable. It is the inequality for the function equal to $`x + \psi` at {lean}`t` and
+to {lean}`x` elsewhere. -/
 private theorem add_le_mul_exp_of_add_le_add_mul_integral {x ψ : ℝ → ℝ} {a b c K t : ℝ}
     (hx : IntegrableOn x (Icc a b)) (hψ : ∀ s ∈ Icc a b, 0 ≤ ψ s) (hK : 0 ≤ K)
     (h : ∀ s ∈ Icc a b, x s + ψ s ≤ c + K * ∫ r in a..s, x r) (ht : t ∈ Icc a b) :
@@ -73,10 +79,11 @@ private theorem add_le_mul_exp_of_add_le_add_mul_integral {x ψ : ℝ → ℝ} {
   rw [hs, hint]
   exact (le_add_of_nonneg_right (hψ s hsI)).trans (h s hsI)
 
-/-- **A quadratic Grönwall inequality.** Let `φ` be nonnegative and continuous on `[a, t]`, let `ψ`
-be nonnegative, let `G` be nonnegative and integrable on `[a, t]`, and let `K ≥ 0`. If
-`φ(s)² + ψ(s) ≤ X + ∫ₐˢ (K φ² + 2 G φ)` for every `s ∈ [a, t]`, then
-`φ(t)² + ψ(t) ≤ 2 e^{K (t - a)} X + 4 (e^{K (t - a)} ∫ₐᵗ G)²`. -/
+/-- *A quadratic Grönwall inequality.* Let {lean}`φ` be nonnegative and continuous on $`[a, t]`, let
+{lean}`ψ` be nonnegative, let {lean}`G` be nonnegative and integrable on $`[a, t]`, and let
+$`K \ge 0`. If $`\varphi(s)^2 + \psi(s) \le X + \int_a^s (K \varphi^2 + 2 G \varphi)` for every
+$`s \in [a, t]`, then
+$`\varphi(t)^2 + \psi(t) \le 2 e^{K (t - a)} X + 4 \left(e^{K (t - a)} \int_a^t G\right)^2`. -/
 theorem sq_add_le_of_sq_add_le_add_integral {φ ψ G : ℝ → ℝ} {a t K X : ℝ} (hat : a ≤ t)
     (hφ : ContinuousOn φ (Icc a t)) (hφ0 : ∀ s ∈ Icc a t, 0 ≤ φ s)
     (hψ0 : ∀ s ∈ Icc a t, 0 ≤ ψ s)
@@ -124,10 +131,12 @@ theorem sq_add_le_of_sq_add_le_add_integral {φ ψ G : ℝ → ℝ} {a t K X : �
   nlinarith [hgr t (right_mem_Icc.2 hat), hgr s₀ hs₀, hψ0 s₀ hs₀,
     sq_nonneg (φ s₀ - 2 * (E * Γ))]
 
-/-- **Ou-Iang's inequality**, with a dissipation term. Let `c ≥ 0`, let `G` be integrable and
-almost everywhere nonnegative on `[a, t]`, and let `h` be integrable on `[a, t]` with `h ≤ G φ`
-almost everywhere there. If `φ(s)² + ψ(s) ≤ c² + 2 ∫ₐˢ h` with `ψ(s) ≥ 0` for every `s ∈ [a, t]`,
-then `φ(t)² + ψ(t) ≤ (c + ∫ₐᵗ G)²`. Neither `φ` nor `ψ` need be measurable. -/
+/-- *Ou-Iang's inequality*, with a dissipation term. Let $`c \ge 0`, let {lean}`G` be integrable and
+almost everywhere nonnegative on $`[a, t]`, and let {lean}`h` be integrable on $`[a, t]` with
+$`h \le G \varphi` almost everywhere there. If $`\varphi(s)^2 + \psi(s) \le c^2 + 2 \int_a^s h` with
+$`\psi(s) \ge 0` for every $`s \in [a, t]`, then
+$`\varphi(t)^2 + \psi(t) \le \left(c + \int_a^t G\right)^2`. Neither {lean}`φ` nor {lean}`ψ` need be
+measurable. -/
 theorem sq_add_le_add_integral_sq_of_sq_add_le {φ ψ G h : ℝ → ℝ} {a t c : ℝ} (hat : a ≤ t)
     (hc : 0 ≤ c) (hψ0 : ∀ s ∈ Icc a t, 0 ≤ ψ s) (hG : IntervalIntegrable G volume a t)
     (hG0 : ∀ᵐ r ∂volume.restrict (Ioc a t), 0 ≤ G r) (hh : IntervalIntegrable h volume a t)

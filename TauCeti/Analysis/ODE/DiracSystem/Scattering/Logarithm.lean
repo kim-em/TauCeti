@@ -11,6 +11,8 @@ import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.Boundary.LogBound
 import TauCeti.Analysis.Complex.UpperHalfPlane.Poisson.PositiveHarmonic
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 
+set_option doc.verso true
+
 /-!
 # The logarithmic modulus of the Dirac transmission coefficient
 
@@ -19,7 +21,7 @@ Its logarithmic modulus is the Poisson extension of its real-axis values. On the
 the scattering identity expresses the same logarithm using the reflection quotient.
 ## References
 
-* A. Poltoratski, *Pointwise convergence of the non-linear Fourier transform*, Ann. of Math. (2)
+* A. Poltoratski, _Pointwise convergence of the non-linear Fourier transform_, Ann. of Math. (2)
   199 (2024), 741–793, §5, for the logarithmic transmission identities, their imaginary-axis
   asymptotics, and the real-potential positivity.
   https://annals.math.princeton.edu/2024/199-2/p04
@@ -65,7 +67,7 @@ theorem integrable_upperHalfPlanePoissonMeasure_log_norm_diracScatteringA
       exact norm_diracScatteringA_le hq ht hi.le)
   simpa only [upperHalfPlaneBoundaryFun_eq_of_continuousOn hd.continuous.continuousOn] using hbd
 
-/-- The high-imaginary-axis limit of `π y log |a(iy)|` recovers the mass of the real-axis
+/-- The high-imaginary-axis limit of $`\pi y \log |a(iy)|` recovers the mass of the real-axis
 logarithmic modulus, allowing infinite mass. -/
 theorem tendsto_ofReal_pi_mul_log_norm_diracScatteringA_mul_I
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) :
@@ -97,7 +99,7 @@ theorem tendsto_ofReal_pi_mul_log_norm_diracScatteringA_mul_I
   rw [hP, ← hA]
 
 /-- The real-axis reflection quotient satisfies
-`log (1 - |b/a|²) = -2 log |a|`. -/
+$`\log(1 - |b/a|^2) = -2 \log |a|`. -/
 theorem log_one_sub_norm_diracScatteringB_div_A_sq
     (hq : IntegrableOn q (Icc 0 t)) (ht : 0 ≤ t) (x : ℝ) :
     Real.log (1 - ‖diracScatteringB q t x / diracScatteringA q t x‖ ^ 2) =

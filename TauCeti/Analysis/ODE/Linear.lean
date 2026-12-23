@@ -14,46 +14,50 @@ import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.Normed.Operator.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flows of bounded linear operators
 
-The operator exponential of a bounded endomorphism `A` gives a linear flow
-`(t, x) ↦ exp (t A) x`. For a symmetric operator on a finite-dimensional real inner-product
+The operator exponential of a bounded endomorphism $`A` gives a linear flow
+$`(t, x) \mapsto \exp(t A)(x)`. For a symmetric operator on a finite-dimensional real inner-product
 space, its ordered orthonormal eigenbasis makes the asymptotic directions of this flow explicit.
 
 This file proves the linear spectral model used by the stable-manifold theorem. For the flow of a
-symmetric operator `T`, a vector converges to zero in forward time exactly when it belongs to the
-negative spectral subspace of `T`, and it converges in backward time exactly when it belongs to
+symmetric operator $`T`, a vector converges to zero in forward time exactly when it belongs to the
+negative spectral subspace of $`T`, and it converges in backward time exactly when it belongs to
 the positive spectral subspace. No invertibility hypothesis is needed: a component in the zero
 eigenspace is constant and therefore belongs to neither asymptotic set unless it vanishes. The
-negative-gradient convention used by Morse theory is recovered by applying these to `-T`.
+negative-gradient convention used by Morse theory is recovered by applying these to $`-T`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.flow`: the flow `exp (t A)` of a bounded linear operator.
-* `ContinuousLinearMap.stableSubspace`, `ContinuousLinearMap.unstableSubspace`: the stable and
-  unstable sets of `0` for this flow, as linear subspaces; negating `A` exchanges them
-  (`ContinuousLinearMap.stableSubspace_neg`), and both are invariant under the flow.
-* `ContinuousLinearMap.hasDerivAt_inner_exp_smul_apply`: the derivative of a quadratic form
-  `⟪S w, w⟫` along an orbit `w(t) = exp (t • A) v` of the flow;
-  `ContinuousLinearMap.hasDerivAt_inner_exp_smul_apply_of_isSymmetric` is the form
-  `2 ⟪S (A w), w⟫` it takes for symmetric `S`.
-* `LinearMap.IsSymmetric.eigenvectorBasis_repr_flow_neg_apply`: the coordinate formula for the
-  flow of a negative symmetric operator in its ordered eigenbasis.
-* `LinearMap.IsSymmetric.stableSet_flow_eq_negativeSpectralSubspace`: the stable set of zero
-  for `exp (t T)` is the negative spectral subspace of `T`.
-* `LinearMap.IsSymmetric.unstableSet_flow_eq_positiveSpectralSubspace`: the corresponding
+* {forward}`ContinuousLinearMap.flow`: the flow $`\exp(t(A))` of a bounded linear operator.
+* {forward}`ContinuousLinearMap.stableSubspace`, {forward}`ContinuousLinearMap.unstableSubspace`:
+  the stable and unstable sets of $`0` for this flow, as linear subspaces; negating $`A` exchanges
+  them ({forward}`ContinuousLinearMap.stableSubspace_neg`), and both are invariant under the flow.
+* {forward}`ContinuousLinearMap.hasDerivAt_inner_exp_smul_apply`: the derivative of a quadratic form
+  $`\langle S(w), w \rangle` along an orbit $`w(t) = \exp (t \cdot A) v` of the flow;
+  {forward}`ContinuousLinearMap.hasDerivAt_inner_exp_smul_apply_of_isSymmetric` is the form
+  $`2 \langle S(A(w)), w \rangle` it takes for symmetric $`S`.
+* {forward}`LinearMap.IsSymmetric.eigenvectorBasis_repr_flow_neg_apply`: the coordinate formula for
+  the flow of a negative symmetric operator in its ordered eigenbasis.
+* {forward}`LinearMap.IsSymmetric.stableSet_flow_eq_negativeSpectralSubspace`: the stable set of
+  zero for $`\exp(t(T))` is the negative spectral subspace of $`T`.
+* {forward}`LinearMap.IsSymmetric.unstableSet_flow_eq_positiveSpectralSubspace`: the corresponding
   backward-time statement.
-* `TauCeti.exists_contDiff_deriv_eq_neg_apply`: a purely imaginary eigenvalue `± i ω` of `B`,
-  given by vectors `v, w` with `B v = -ω • w` and `B w = ω • v`, yields a solution of `e' = -B e`
-  which is bounded, has bounded derivative and is bounded away from `0`.
-* `TauCeti.tendsto_deriv_add_apply`: along a bounded solution of `e' = -B e`, the defect
-  `e' + A e` tends to `0` wherever `A` tends to `B`.
+* {forward}`TauCeti.exists_contDiff_deriv_eq_neg_apply`: a purely imaginary eigenvalue
+  $`\pm i \omega` of $`B`, given by vectors $`v, w` with $`B v = -\omega \cdot w` and
+  $`B w = \omega \cdot v`, yields a solution of $`e' = -B(e)` which is bounded, has bounded
+  derivative and is bounded away from $`0`.
+* {forward}`TauCeti.tendsto_deriv_add_apply`: along a bounded solution of $`e' = -B(e)`, the defect
+  $`e' + A(e)` tends to $`0` wherever $`A` tends to $`B`.
 
 ## References
 
-M. Audin and M. Damian, *Morse Theory and Floer Homology*, Springer Universitext, 2014,
+M. Audin and M. Damian, _Morse Theory and Floer Homology_, Springer Universitext, 2014,
 Chapter 2.
 -/
 
@@ -68,12 +72,12 @@ namespace ContinuousLinearMap
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [CompleteSpace X]
 
-/-- The linear flow generated by a bounded endomorphism `A`, whose time-`t` map is
-`exp (t • A)`. -/
+/-- The linear flow generated by a bounded endomorphism {lean}`A`, whose time-$`t` map is
+$`\exp (t \cdot A)`. -/
 def flow (A : X →L[ℝ] X) : _root_.Flow ℝ X :=
   (TauCeti.Semigroups.StronglyContinuousGroup.ofBounded A).toFlow
 
-/-- The flow generated by `A` is the operator exponential `exp (t • A)`. -/
+/-- The flow generated by {lean}`A` is the operator exponential {lean}`exp (t • A)`. -/
 @[simp]
 theorem flow_apply (A : X →L[ℝ] X) (t : ℝ) (x : X) :
     A.flow t x = exp (t • A) x := by
@@ -87,9 +91,9 @@ theorem flow_neg (A : X →L[ℝ] X) : (-A).flow = A.flow.reverse := by
   intro t x
   rw [_root_.Flow.reverse_apply, flow_apply, flow_apply, smul_neg, neg_smul]
 
-/-- The **stable subspace** of a bounded operator `A`: the vectors `v` with `exp (t • A) v → 0`
-as `t → ∞`. It is the stable set of `0` for the linear flow generated by `A`, which is a linear
-subspace because every time map of the flow is linear. -/
+/-- The *stable subspace* of a bounded operator {lean}`A`: the vectors $`v` with
+$`\exp (t \cdot A) v \to 0` as $`t \to \infty`. It is the stable set of $`0` for the linear flow
+generated by {lean}`A`, which is a linear subspace because every time map of the flow is linear. -/
 def stableSubspace (A : X →L[ℝ] X) : Submodule ℝ X where
   carrier := _root_.Flow.stableSet A.flow 0
   add_mem' {v w} hv hw := by
@@ -100,8 +104,9 @@ def stableSubspace (A : X →L[ℝ] X) : Submodule ℝ X where
     simp only [_root_.Flow.mem_stableSet, flow_apply, map_smul] at hv ⊢
     simpa using hv.const_smul a
 
-/-- The **unstable subspace** of a bounded operator `A`: the vectors `v` with `exp (t • A) v → 0`
-as `t → -∞`, the unstable set of `0` for the linear flow generated by `A`. -/
+/-- The *unstable subspace* of a bounded operator {lean}`A`: the vectors $`v` with
+$`\exp (t \cdot A) v \to 0` as $`t \to -\infty`, the unstable set of $`0` for the linear flow
+generated by {lean}`A`. -/
 def unstableSubspace (A : X →L[ℝ] X) : Submodule ℝ X where
   carrier := _root_.Flow.unstableSet A.flow 0
   add_mem' {v w} hv hw := by
@@ -112,55 +117,57 @@ def unstableSubspace (A : X →L[ℝ] X) : Submodule ℝ X where
     simp only [_root_.Flow.mem_unstableSet, flow_apply, map_smul] at hv ⊢
     simpa using hv.const_smul a
 
-/-- The stable subspace is the stable set of `0` under the linear flow. -/
+/-- The stable subspace is the stable set of $`0` under the linear flow. -/
 theorem coe_stableSubspace (A : X →L[ℝ] X) :
     (A.stableSubspace : Set X) = _root_.Flow.stableSet A.flow 0 :=
   (rfl)
 
-/-- The unstable subspace is the unstable set of `0` under the linear flow. -/
+/-- The unstable subspace is the unstable set of $`0` under the linear flow. -/
 theorem coe_unstableSubspace (A : X →L[ℝ] X) :
     (A.unstableSubspace : Set X) = _root_.Flow.unstableSet A.flow 0 :=
   (rfl)
 
-/-- A vector lies in the stable subspace of `A` exactly when `exp (t • A) v → 0` as `t → ∞`. -/
+/-- A vector lies in the stable subspace of {lean}`A` exactly when $`\exp (t \cdot A) v \to 0` as
+$`t \to \infty`. -/
 @[simp]
 theorem mem_stableSubspace {A : X →L[ℝ] X} {v : X} :
     v ∈ A.stableSubspace ↔ Tendsto (fun t : ℝ ↦ exp (t • A) v) atTop (𝓝 0) := by
   rw [← SetLike.mem_coe, coe_stableSubspace, _root_.Flow.mem_stableSet]
   simp only [flow_apply]
 
-/-- A vector lies in the unstable subspace of `A` exactly when `exp (t • A) v → 0` as
-`t → -∞`. -/
+/-- A vector lies in the unstable subspace of {lean}`A` exactly when $`\exp (t \cdot A) v \to 0` as
+$`t \to -\infty`. -/
 @[simp]
 theorem mem_unstableSubspace {A : X →L[ℝ] X} {v : X} :
     v ∈ A.unstableSubspace ↔ Tendsto (fun t : ℝ ↦ exp (t • A) v) atBot (𝓝 0) := by
   rw [← SetLike.mem_coe, coe_unstableSubspace, _root_.Flow.mem_unstableSet]
   simp only [flow_apply]
 
-/-- The stable subspace of `-A` is the unstable subspace of `A`: negating the generator reverses
-time. -/
+/-- The stable subspace of $`-A` is the unstable subspace of {lean}`A`: negating the generator
+reverses time. -/
 @[simp]
 theorem stableSubspace_neg (A : X →L[ℝ] X) : (-A).stableSubspace = A.unstableSubspace := by
   ext v
   rw [← SetLike.mem_coe, coe_stableSubspace, flow_neg, _root_.Flow.stableSet_reverse,
     ← coe_unstableSubspace, SetLike.mem_coe]
 
-/-- The unstable subspace of `-A` is the stable subspace of `A`. -/
+/-- The unstable subspace of $`-A` is the stable subspace of {lean}`A`. -/
 @[simp]
 theorem unstableSubspace_neg (A : X →L[ℝ] X) : (-A).unstableSubspace = A.stableSubspace := by
   rw [← stableSubspace_neg, neg_neg]
 
-/-- The stable subspace is invariant under the flow: `exp (t • A) v` is stable exactly when `v`
-is. The priority makes `simp` use this before unfolding membership by `mem_stableSubspace`. -/
+/-- The stable subspace is invariant under the flow: {lean}`exp (t • A) v` is stable exactly when
+{lean}`v` is. The priority makes {tactic}`simp` use this before unfolding membership by
+{name}`mem_stableSubspace`. -/
 @[simp high]
 theorem exp_smul_apply_mem_stableSubspace_iff {A : X →L[ℝ] X} {t : ℝ} {v : X} :
     exp (t • A) v ∈ A.stableSubspace ↔ v ∈ A.stableSubspace := by
   rw [← SetLike.mem_coe, ← SetLike.mem_coe, coe_stableSubspace, ← flow_apply,
     _root_.Flow.apply_mem_stableSet_iff]
 
-/-- The unstable subspace is invariant under the flow: `exp (t • A) v` is unstable exactly when
-`v` is. The priority makes `simp` use this before unfolding membership by
-`mem_unstableSubspace`. -/
+/-- The unstable subspace is invariant under the flow: {lean}`exp (t • A) v` is unstable exactly
+when {lean}`v` is. The priority makes {tactic}`simp` use this before unfolding membership by
+{name}`mem_unstableSubspace`. -/
 @[simp high]
 theorem exp_smul_apply_mem_unstableSubspace_iff {A : X →L[ℝ] X} {t : ℝ} {v : X} :
     exp (t • A) v ∈ A.unstableSubspace ↔ v ∈ A.unstableSubspace := by
@@ -173,8 +180,9 @@ namespace ContinuousLinearMap
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- The derivative of the quadratic form `t ↦ ⟪S w(t), w(t)⟫` along an orbit
-`w(t) = exp (t • A) v` of the linear flow is `⟪S w, A w⟫ + ⟪S (A w), w⟫`. -/
+/-- The derivative of the quadratic form $`t \mapsto \langle S(w(t)), w(t) \rangle` along an orbit
+$`w(t) = \exp (t \cdot A) v` of the linear flow is
+$`\langle S(w), A(w) \rangle + \langle S(A(w)), w \rangle`. -/
 theorem hasDerivAt_inner_exp_smul_apply (A S : E →L[ℝ] E) (v : E) (t : ℝ) :
     HasDerivAt (fun t : ℝ ↦ ⟪S (exp (t • A) v), exp (t • A) v⟫_ℝ)
       (⟪S (exp (t • A) v), A (exp (t • A) v)⟫_ℝ + ⟪S (A (exp (t • A) v)), exp (t • A) v⟫_ℝ)
@@ -183,8 +191,9 @@ theorem hasDerivAt_inner_exp_smul_apply (A S : E →L[ℝ] E) (v : E) (t : ℝ) 
     simpa using (hasDerivAt_exp_smul_const' A t).clm_apply (hasDerivAt_const t v)
   exact (S.hasFDerivAt.comp_hasDerivAt t hw).inner ℝ hw
 
-/-- For symmetric `S`, the derivative of the quadratic form `t ↦ ⟪S w(t), w(t)⟫` along an orbit
-`w(t) = exp (t • A) v` of the linear flow is `2 ⟪S (A w), w⟫`. -/
+/-- For symmetric {lean}`S`, the derivative of the quadratic form
+$`t \mapsto \langle S(w(t)), w(t) \rangle` along an orbit $`w(t) = \exp (t \cdot A) v` of the linear
+flow is $`2 \langle S(A(w)), w \rangle`. -/
 theorem hasDerivAt_inner_exp_smul_apply_of_isSymmetric (A : E →L[ℝ] E) {S : E →L[ℝ] E}
     (hS : (S : E →ₗ[ℝ] E).IsSymmetric) (v : E) (t : ℝ) :
     HasDerivAt (fun t : ℝ ↦ ⟪S (exp (t • A) v), exp (t • A) v⟫_ℝ)
@@ -200,7 +209,7 @@ namespace ContinuousLinearMap
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 /-- Combine an exponential-flow estimate with a comparison of the initial-vector norms,
-enlarging the latter estimate's constant from `M` to `K`. -/
+enlarging the latter estimate's constant from {lean}`M` to {lean}`K`. -/
 theorem norm_exp_smul_apply_le_mul_norm_of_le {A : X →L[ℝ] X} {t c M K : ℝ} {w v : X}
     (hflow : ‖exp (t • A) w‖ ≤ c * ‖w‖) (hop : ‖w‖ ≤ M * ‖v‖)
     (hc : 0 ≤ c) (hMK : M ≤ K) :
@@ -240,8 +249,8 @@ private theorem flow_neg_apply_eq_sum (hT : (T : E →ₗ[ℝ] E).IsSymmetric)
   simp only [mul_neg, smul_smul]
   rw [mul_comm ((hT.eigenvectorBasis hn).toBasis.repr v i)]
 
-/-- In an ordered orthonormal eigenbasis, the flow generated by `-T` multiplies the
-`i`th coordinate by `exp (-t * λᵢ)`. -/
+/-- In an ordered orthonormal eigenbasis, the flow generated by $`-T` multiplies the
+{lean}`i`th coordinate by $`\exp(-t \cdot \lambda_i)`. -/
 theorem eigenvectorBasis_repr_flow_neg_apply (hT : (T : E →ₗ[ℝ] E).IsSymmetric)
     (hn : Module.finrank ℝ E = n) (t : ℝ) (v : E) (i : Fin n) :
     (hT.eigenvectorBasis hn).toBasis.repr ((-T).flow t v) i =
@@ -250,10 +259,10 @@ theorem eigenvectorBasis_repr_flow_neg_apply (hT : (T : E →ₗ[ℝ] E).IsSymme
   rw [flow_neg_apply_eq_sum hT hn t v, map_sum]
   simp
 
-/-- The orbit of `v` under the flow of `-T`, reparametrised by the linear time change
-`t ↦ s * t`, converges to zero in forward time exactly when every eigencoordinate of `v` that
-is present has `0 < s * λ`. Taking `s = 1` and `s = -1` gives the forward- and backward-time
-characterizations. -/
+/-- The orbit of {lean}`v` under the flow of $`-T`, reparametrised by the linear time change
+$`t \mapsto s \cdot t`, converges to zero in forward time exactly when every eigencoordinate of
+{lean}`v` that is present has $`0 < s \cdot \lambda`. Taking $`s = 1` and $`s = -1` gives the
+forward- and backward-time characterizations. -/
 private theorem tendsto_flow_neg_mul_atTop_iff (hT : (T : E →ₗ[ℝ] E).IsSymmetric)
     (hn : Module.finrank ℝ E = n) (s : ℝ) (v : E) :
     Tendsto (fun t : ℝ ↦ (-T).flow (s * t) v) atTop (𝓝 0) ↔
@@ -329,8 +338,8 @@ private theorem tendsto_flow_neg_atBot_iff (hT : (T : E →ₗ[ℝ] E).IsSymmetr
   · intro hlim
     simpa only [Function.comp_def, neg_neg] using hlim.comp tendsto_neg_atBot_atTop
 
-/-- For a finite-dimensional symmetric operator `T`, the stable set of zero under the linear
-flow generated by `T` is exactly the negative spectral subspace of `T`. -/
+/-- For a finite-dimensional symmetric operator {lean}`T`, the stable set of zero under the linear
+flow generated by {lean}`T` is exactly the negative spectral subspace of {lean}`T`. -/
 @[simp]
 theorem stableSet_flow_eq_negativeSpectralSubspace
     (hT : (T : E →ₗ[ℝ] E).IsSymmetric) (hn : Module.finrank ℝ E = n) :
@@ -342,8 +351,8 @@ theorem stableSet_flow_eq_negativeSpectralSubspace
   exact (tendsto_flow_neg_atBot_iff hT hn v).trans
     (LinearMap.IsSymmetric.mem_negativeSpectralSubspace_iff hT hn).symm
 
-/-- For a finite-dimensional symmetric operator `T`, the unstable set of zero under the linear
-flow generated by `T` is exactly the positive spectral subspace of `T`. -/
+/-- For a finite-dimensional symmetric operator {lean}`T`, the unstable set of zero under the linear
+flow generated by {lean}`T` is exactly the positive spectral subspace of {lean}`T`. -/
 @[simp]
 theorem unstableSet_flow_eq_positiveSpectralSubspace
     (hT : (T : E →ₗ[ℝ] E).IsSymmetric) (hn : Module.finrank ℝ E = n) :
@@ -361,9 +370,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A pair `v, w`, not both zero, with `B v = -ω • w` and `B w = ω • v` gives a `C¹` solution `e` of
-`e' = -B e`, bounded with bounded derivative and bounded away from `0`. For `ω = 0` it is constant;
-otherwise it is `e(s) = cos (ω s) • v + sin (ω s) • w`, a periodic path which never vanishes. -/
+/-- A pair $`v, w`, not both zero, with {lean}`B v = -ω • w` and {lean}`B w = ω • v` gives a $`C^1`
+solution $`e` of $`e' = -B(e)`, bounded with bounded derivative and bounded away from $`0`. For
+$`\omega = 0` it is constant; otherwise it is
+$`e(s) = \cos(\omega(s)) \cdot v + \sin(\omega(s)) \cdot w`, a periodic path which never vanishes.
+-/
 theorem exists_contDiff_deriv_eq_neg_apply {B : E →L[ℝ] E} {ω : ℝ} {v w : E}
     (hv : B v = -ω • w) (hw : B w = ω • v) (hvw : ¬ (v = 0 ∧ w = 0)) :
     ∃ (e : ℝ → E) (m M : ℝ), ContDiff ℝ 1 e ∧ 0 < m ∧ (∀ s, m ≤ ‖e s‖) ∧
@@ -434,8 +445,8 @@ theorem exists_contDiff_deriv_eq_neg_apply {B : E →L[ℝ] E} {ω : ℝ} {v w :
       _ ≤ ‖B‖ * (‖v‖ + ‖w‖) := by gcongr
       _ ≤ _ := by nlinarith [norm_nonneg v, norm_nonneg w]
 
-/-- Along a bounded solution `e` of `e' = -B e`, the defect `e' + A e = (A - B) e` tends to `0`
-wherever `A` tends to `B`. -/
+/-- Along a bounded solution {lean}`e` of $`e' = -B(e)`, the defect $`e' + A(e) = (A - B)(e)` tends
+to $`0` wherever {lean}`A` tends to {lean}`B`. -/
 theorem tendsto_deriv_add_apply {A : ℝ → E →L[ℝ] E} {l : Filter ℝ} {B : E →L[ℝ] E}
     (hAB : Tendsto A l (𝓝 B))
     {e : ℝ → E} {M : ℝ} (hup : ∀ s, ‖e s‖ ≤ M) (hd : ∀ s, deriv e s = -B (e s)) :

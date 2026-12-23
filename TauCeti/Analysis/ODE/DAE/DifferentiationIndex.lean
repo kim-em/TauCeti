@@ -12,54 +12,64 @@ import Mathlib.LinearAlgebra.Determinant
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.LinearAlgebra.End.Nilpotent.Basic
 import TauCeti.LinearAlgebra.Projection.LeftInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differentiation index of a linear differential-algebraic equation
 
-Differentiating the linear constant-coefficient equation `B u' + A u = d` `ℓ` times gives the
-*derivative array*
+Differentiating the linear constant-coefficient equation $`B u' + A u = d` $`\mathcal{l}` times
+gives the _derivative array_
 
-  `B u^(i+1) + A u^(i) = d^(i)`, `i = 0, …, ℓ`,
+  $`B u^{i+1} + A u^i = d^i`, $`i = 0, \ldots, \mathcal{l}`,
 
-which reads `M_ℓ (u', …, u^(ℓ+1)) = N_ℓ u + (d, …, d^(ℓ))` with the *inflated matrix* `M_ℓ`
-(`B` on the block diagonal, `A` on the block subdiagonal) and `N_ℓ` (`-A` in the first block row,
-zero below). The array determines `u'` from `u` and the derivatives of `d` when `M_ℓ` is
-*1-full*: some invertible `R` brings `M_ℓ` to the form `R M_ℓ = diag (1, H)` in the first block
-row and column. The *differentiation index* of the pencil is the least level `ℓ` at which `M_ℓ`
-is 1-full and `(M_ℓ, N_ℓ)` has full row rank.
+which reads
+$`M_{\mathcal{l}} (u', \ldots, u^{\mathcal{l}+1}) = N_{\mathcal{l}} u + (d, \ldots, d^{\mathcal{l}})`
+with the _inflated matrix_ $`M_{\mathcal{l}}` ($`B` on the block diagonal, $`A` on the block
+subdiagonal) and $`N_{\mathcal{l}}` ($`-A` in the first block row, zero below). The array determines
+$`u'` from $`u` and the derivatives of $`d` when $`M_{\mathcal{l}}` is _1-full_: some invertible
+$`R` brings $`M_{\mathcal{l}}` to the form $`R(M_{\mathcal{l}}) = \operatorname{diag}(1, H)` in the
+first block row and column. The _differentiation index_ of the pencil is the least level
+$`\mathcal{l}` at which $`M_{\mathcal{l}}` is 1-full and $`(M_{\mathcal{l}}, N_{\mathcal{l}})` has
+full row rank.
 
-Over a field, `M` is 1-full exactly when every vector of its kernel vanishes in the first block
-(`Matrix.isOneFull_iff`). In the coordinates of a Weierstrass form `P B Q = diag (1, N)`,
-`P A Q = diag (C, 1)` of a regular pencil, the kernel of `M_ℓ` consists of the chains
-`w₀ = (-N)^ℓ w_ℓ`, …, `w_ℓ` with `N^(ℓ+1) w_ℓ = 0` in the nilpotent block, so `M_ℓ` is 1-full
-exactly when `N^ℓ = 0`; and `(M_ℓ, N_ℓ)` has full row rank at every level, because the transposed
+Over a field, $`M` is 1-full exactly when every vector of its kernel vanishes in the first block
+({forward}`Matrix.isOneFull_iff`). In the coordinates of a Weierstrass form
+$`P(B, Q) = \operatorname{diag}(1, N)`, $`P(A, Q) = \operatorname{diag}(C, 1)` of a regular pencil,
+the kernel of $`M_{\mathcal{l}}` consists of the chains $`w_0 = (-N)^{\mathcal{l}} w_{\mathcal{l}}`,
+…, $`w_{\mathcal{l}}` with $`N^{\mathcal{l}+1} w_{\mathcal{l}} = 0` in the nilpotent block, so
+$`M_{\mathcal{l}}` is 1-full exactly when $`N^{\mathcal{l}} = 0`; and
+$`(M_{\mathcal{l}}, N_{\mathcal{l}})` has full row rank at every level, because the transposed
 system has only the zero solution. Hence the differentiation index of a regular pencil is the
 nilpotency index of the nilpotent block of any of its Weierstrass forms.
 
 ## Main definitions
 
-* `Matrix.inflatedMatrix B A ℓ`, `Matrix.inflatedRhsMatrix A ℓ`: the matrices `M_ℓ` and `N_ℓ`
-  of the derivative array.
-* `Matrix.IsOneFull M`: 1-fullness of a block matrix with respect to its first block.
-* `Matrix.diffIndexSet B A`, `Matrix.diffIndex B A`: the admissible levels and the
-  differentiation index.
+* {forward_lean}`Matrix.inflatedMatrix B A ℓ`, {forward_lean}`Matrix.inflatedRhsMatrix A ℓ`:
+  the matrices $`M_{\mathcal{l}}` and $`N_{\mathcal{l}}` of the derivative array.
+* {forward}`Matrix.IsOneFull` applied to $`M`: 1-fullness of a block matrix with respect to its
+  first block.
+* {forward}`Matrix.diffIndexSet` applied to $`B` and $`A`, {forward}`Matrix.diffIndex` applied to
+  $`B` and $`A`: the admissible levels and the differentiation index.
 
 ## Main results
 
-* `Matrix.isOneFull_iff`: over a field, `M` is 1-full if and only if `M v = 0` forces the first
-  block of `v` to vanish.
-* `TauCeti.WeierstrassForm.isOneFull_inflatedMatrix_iff`: `M_ℓ` is 1-full if and only if
-  `N ^ ℓ = 0`.
-* `TauCeti.WeierstrassForm.rank_fromCols_inflatedMatrix`: `(M_ℓ, N_ℓ)` has full row rank.
-* `TauCeti.WeierstrassForm.diffIndex_eq_nilpotencyClass`: the differentiation index of a regular
-  pencil exists and is the nilpotency index of the nilpotent block of any Weierstrass form.
+* {forward}`Matrix.isOneFull_iff`: over a field, $`M` is 1-full if and only if $`M v = 0` forces the
+  first block of $`v` to vanish.
+* {forward}`TauCeti.WeierstrassForm.isOneFull_inflatedMatrix_iff`: $`M_{\mathcal{l}}` is 1-full if
+  and only if $`N^{\mathcal{l}} = 0`.
+* {forward}`TauCeti.WeierstrassForm.rank_fromCols_inflatedMatrix`:
+  $`(M_{\mathcal{l}}, N_{\mathcal{l}})` has full row rank.
+* {forward}`TauCeti.WeierstrassForm.diffIndex_eq_nilpotencyClass`: the differentiation index of a
+  regular pencil exists and is the nilpotency index of the nilpotent block of any Weierstrass form.
 
 ## References
 
 * P. Kunkel and V. Mehrmann, *Differential-Algebraic Equations: Analysis and Numerical
   Solution*, 2nd ed., EMS Press, 2024, (3.2.1), Definitions 3.3.7 and 3.3.9, and
   Theorem 3.3.10.
-* E. Hairer and G. Wanner, *Solving Ordinary Differential Equations II*, 2nd ed., Springer,
+* E. Hairer and G. Wanner, _Solving Ordinary Differential Equations II_, 2nd ed., Springer,
   1996, Definition VII.1.2 and the remark after (1.12).
 -/
 
@@ -75,10 +85,10 @@ variable {K m : Type*}
 
 section Defs
 
-/-- The *inflated matrix* `M_ℓ` of the derivative array of `B u' + A u = d`: the
-`(ℓ + 1) × (ℓ + 1)` block matrix with `B` on the block diagonal and `A` on the block
-subdiagonal. Its block row `i` is the `i`-th derivative `B u^(i+1) + A u^(i)` of the equation,
-read as a function of `(u', …, u^(ℓ+1))`. -/
+/-- The _inflated matrix_ $`M_{\mathcal{l}}` of the derivative array of $`B u' + A u = d`: the
+$`(\mathcal{l} + 1) \times (\mathcal{l} + 1)` block matrix with {lean}`B` on the block diagonal and
+{lean}`A` on the block subdiagonal. Its block row $`i` is the $`i`-th derivative
+$`B u^{i+1} + A u^i` of the equation, read as a function of $`(u', \ldots, u^{\mathcal{l}+1})`. -/
 def inflatedMatrix [Zero K] (B A : Matrix m m K) (ℓ : ℕ) :
     Matrix (Fin (ℓ + 1) × m) (Fin (ℓ + 1) × m) K :=
   of fun x y ↦ if x.1 = y.1 then B x.2 y.2 else if (x.1 : ℕ) = y.1 + 1 then A x.2 y.2 else 0
@@ -89,8 +99,10 @@ theorem inflatedMatrix_apply [Zero K] (B A : Matrix m m K) (ℓ : ℕ) (x y : Fi
       if x.1 = y.1 then B x.2 y.2 else if (x.1 : ℕ) = y.1 + 1 then A x.2 y.2 else 0 :=
   (rfl)
 
-/-- The matrix `N_ℓ` of the derivative array of `B u' + A u = d`: `-A` in the first block row
-and zero below, so that the array reads `M_ℓ (u', …, u^(ℓ+1)) = N_ℓ u + (d, …, d^(ℓ))`. -/
+/-- The matrix $`N_{\mathcal{l}}` of the derivative array of $`B u' + A u = d`: $`-A` in the first
+block row and zero below, so that the array reads
+$`M_{\mathcal{l}} (u', \ldots, u^{\mathcal{l}+1}) = N_{\mathcal{l}} u + (d, \ldots, d^{\mathcal{l}})`.
+-/
 def inflatedRhsMatrix [Zero K] [Neg K] (A : Matrix m m K) (ℓ : ℕ) :
     Matrix (Fin (ℓ + 1) × m) m K :=
   of fun x b ↦ if x.1 = 0 then -A x.2 b else 0
@@ -103,9 +115,10 @@ theorem inflatedRhsMatrix_apply [Zero K] [Neg K] (A : Matrix m m K) (ℓ : ℕ)
 
 variable [CommRing K] [Fintype m] [DecidableEq m]
 
-/-- A square block matrix `M` with `ℓ + 1` block rows and columns indexed by `m` is *1-full* when
-some invertible `R` makes the first block row of `R M` equal to `(1, 0)` and its first block
-column equal to `(1, 0)ᵀ`, that is `R M = diag (1, H)` for some `H`. -/
+/-- A square block matrix {lean}`M` with $`\mathcal{l} + 1` block rows and columns indexed by
+{lean}`m` is _1-full_ when some invertible $`R` makes the first block row of $`R M` equal to
+$`(1, 0)` and its first block column equal to $`(1, 0)^T`, that is
+$`R(M) = \operatorname{diag}(1, H)` for some $`H`. -/
 def IsOneFull {ℓ : ℕ} (M : Matrix (Fin (ℓ + 1) × m) (Fin (ℓ + 1) × m) K) : Prop :=
   ∃ R : Matrix (Fin (ℓ + 1) × m) (Fin (ℓ + 1) × m) K, IsUnit R.det ∧
     ∀ x y, (x.1 = 0 ∨ y.1 = 0) → (R * M) x y = if x = y then 1 else 0
@@ -115,8 +128,8 @@ theorem isOneFull_def {ℓ : ℕ} (M : Matrix (Fin (ℓ + 1) × m) (Fin (ℓ + 1
       ∀ x y, (x.1 = 0 ∨ y.1 = 0) → (R * M) x y = if x = y then 1 else 0 :=
   Iff.rfl
 
-/-- The levels `ℓ` of the derivative array at which `M_ℓ` is 1-full and the matrix `(M_ℓ, N_ℓ)`
-has full row rank `(ℓ + 1) |m|`. -/
+/-- The levels $`\mathcal{l}` of the derivative array at which $`M_{\mathcal{l}}` is 1-full and the
+matrix $`(M_{\mathcal{l}}, N_{\mathcal{l}})` has full row rank $`(\mathcal{l} + 1) |m|`. -/
 def diffIndexSet (B A : Matrix m m K) : Set ℕ :=
   {ℓ | IsOneFull (inflatedMatrix B A ℓ) ∧
     (fromCols (inflatedMatrix B A ℓ) (inflatedRhsMatrix A ℓ)).rank = (ℓ + 1) * Fintype.card m}
@@ -127,8 +140,8 @@ theorem mem_diffIndexSet_iff {B A : Matrix m m K} {ℓ : ℕ} :
         (ℓ + 1) * Fintype.card m :=
   Iff.rfl
 
-/-- The *differentiation index* of the pencil `λ B + A`: the least level of `diffIndexSet B A`
-(and `0` if there is none). -/
+/-- The _differentiation index_ of the pencil $`\lambda B + A`: the least level of
+{lean}`diffIndexSet B A` (and $`0` if there is none). -/
 def diffIndex (B A : Matrix m m K) : ℕ := sInf (diffIndexSet B A)
 
 theorem diffIndex_def (B A : Matrix m m K) : diffIndex B A = sInf (diffIndexSet B A) :=
@@ -142,14 +155,14 @@ section Mul
 
 variable [Fintype m] [NonUnitalNonAssocSemiring K] (B A : Matrix m m K) {ℓ : ℕ}
 
-/-- The first block of `M_ℓ v` is `B v₀`. -/
+/-- The first block of $`M_{\mathcal{l}} v` is $`B v_0`. -/
 theorem inflatedMatrix_mulVec_apply_zero (v : Fin (ℓ + 1) × m → K) (a : m) :
     (inflatedMatrix B A ℓ *ᵥ v) (0, a) = (B *ᵥ fun b ↦ v (0, b)) a := by
   simp only [mulVec, dotProduct, inflatedMatrix_apply, Fintype.sum_prod_type]
   rw [Fintype.sum_eq_single 0 fun j hj ↦ by simp [Ne.symm hj]]
   simp
 
-/-- The block `i + 1` of `M_ℓ v` is `B vᵢ₊₁ + A vᵢ`. -/
+/-- The block $`i + 1` of $`M_{\mathcal{l}} v` is $`B v_{i+1} + A v_i`. -/
 theorem inflatedMatrix_mulVec_apply_succ (v : Fin (ℓ + 1) × m → K) (i : Fin ℓ) (a : m) :
     (inflatedMatrix B A ℓ *ᵥ v) (i.succ, a) =
       (B *ᵥ fun b ↦ v (i.succ, b)) a + (A *ᵥ fun b ↦ v (i.castSucc, b)) a := by
@@ -160,7 +173,7 @@ theorem inflatedMatrix_mulVec_apply_succ (v : Fin (ℓ + 1) × m → K) (i : Fin
   · have : (i : ℕ) ≠ j := fun h ↦ hj.2 (Fin.ext (by simp [h]))
     simp [Ne.symm hj.1, this]
 
-/-- The last block of `z M_ℓ` is `z_ℓ B`. -/
+/-- The last block of $`z M_{\mathcal{l}}` is $`z_{\mathcal{l}} B`. -/
 theorem vecMul_inflatedMatrix_apply_last (z : Fin (ℓ + 1) × m → K) (b : m) :
     (z ᵥ* inflatedMatrix B A ℓ) (Fin.last ℓ, b) = ((fun a ↦ z (Fin.last ℓ, a)) ᵥ* B) b := by
   simp only [vecMul, dotProduct, inflatedMatrix_apply, Fintype.sum_prod_type]
@@ -169,7 +182,7 @@ theorem vecMul_inflatedMatrix_apply_last (z : Fin (ℓ + 1) × m → K) (b : m) 
   · have : (j : ℕ) ≠ ℓ + 1 := by have := j.isLt; omega
     simp [hj, this]
 
-/-- The block `i` of `z M_ℓ`, for `i < ℓ`, is `zᵢ B + zᵢ₊₁ A`. -/
+/-- The block {lean}`i` of $`z M_{\mathcal{l}}`, for $`i < \mathcal{l}`, is $`z_i B + z_{i+1} A`. -/
 theorem vecMul_inflatedMatrix_apply_castSucc (z : Fin (ℓ + 1) × m → K) (i : Fin ℓ) (b : m) :
     (z ᵥ* inflatedMatrix B A ℓ) (i.castSucc, b) =
       ((fun a ↦ z (i.castSucc, a)) ᵥ* B) b + ((fun a ↦ z (i.succ, a)) ᵥ* A) b := by
@@ -180,7 +193,8 @@ theorem vecMul_inflatedMatrix_apply_castSucc (z : Fin (ℓ + 1) × m → K) (i :
   · have : (j : ℕ) ≠ i + 1 := fun h ↦ hj.2 (Fin.ext (by simpa using h))
     simp [hj.1, this]
 
-/-- `M_ℓ v = 0` exactly when `B v₀ = 0` and `B vᵢ₊₁ + A vᵢ = 0` for `i < ℓ`. -/
+/-- $`M_{\mathcal{l}} v = 0` exactly when $`B v_0 = 0` and $`B v_{i+1} + A v_i = 0` for
+$`i < \mathcal{l}`. -/
 theorem inflatedMatrix_mulVec_eq_zero_iff (v : Fin (ℓ + 1) × m → K) :
     inflatedMatrix B A ℓ *ᵥ v = 0 ↔ (B *ᵥ fun b ↦ v (0, b)) = 0 ∧
       ∀ i : Fin ℓ, ((B *ᵥ fun b ↦ v (i.succ, b)) + A *ᵥ fun b ↦ v (i.castSucc, b)) = 0 := by
@@ -189,7 +203,8 @@ theorem inflatedMatrix_mulVec_eq_zero_iff (v : Fin (ℓ + 1) × m → K) :
     inflatedMatrix_mulVec_apply_zero, inflatedMatrix_mulVec_apply_succ, Pi.add_apply,
     Pi.zero_apply]
 
-/-- `z M_ℓ = 0` exactly when `zᵢ B + zᵢ₊₁ A = 0` for `i < ℓ` and `z_ℓ B = 0`. -/
+/-- $`z M_{\mathcal{l}} = 0` exactly when $`z_i B + z_{i+1} A = 0` for $`i < \mathcal{l}` and
+$`z_{\mathcal{l}} B = 0`. -/
 theorem vecMul_inflatedMatrix_eq_zero_iff (z : Fin (ℓ + 1) × m → K) :
     z ᵥ* inflatedMatrix B A ℓ = 0 ↔
       (∀ i : Fin ℓ, ((fun a ↦ z (i.castSucc, a)) ᵥ* B + (fun a ↦ z (i.succ, a)) ᵥ* A) = 0) ∧
@@ -201,7 +216,7 @@ theorem vecMul_inflatedMatrix_eq_zero_iff (z : Fin (ℓ + 1) × m → K) :
 
 end Mul
 
-/-- `z N_ℓ = -z₀ A`. -/
+/-- $`z N_{\mathcal{l}} = -z_0 A`. -/
 theorem vecMul_inflatedRhsMatrix [Fintype m] [NonUnitalNonAssocRing K] (A : Matrix m m K)
     {ℓ : ℕ} (z : Fin (ℓ + 1) × m → K) :
     z ᵥ* inflatedRhsMatrix A ℓ = -((fun a ↦ z (0, a)) ᵥ* A) := by
@@ -218,7 +233,7 @@ variable [Field K] [Fintype m] [DecidableEq m] {ℓ : ℕ}
 
 variable (K m ℓ) in
 omit [Fintype m] [DecidableEq m] in
-/-- The inclusion of `m → K` as the first block of `Fin (ℓ + 1) × m → K`. -/
+/-- The inclusion of $`m \to K` as the first block of {lean}`Fin (ℓ + 1) × m → K`. -/
 private def firstBlockIncl : (m → K) →ₗ[K] Fin (ℓ + 1) × m → K :=
   LinearMap.pi fun x ↦ if x.1 = 0 then LinearMap.proj x.2 else 0
 
@@ -227,10 +242,10 @@ private theorem firstBlockIncl_apply (c : m → K) (x : Fin (ℓ + 1) × m) :
     firstBlockIncl K m ℓ c x = if x.1 = 0 then c x.2 else 0 := by
   by_cases hx : x.1 = 0 <;> simp [firstBlockIncl, hx]
 
-/-- If `M v = 0` forces the first block of `v` to vanish, then `M` is 1-full: the projection `π`
-onto the first block factors as `L M`, and `R` is the matrix of an automorphism `Φ` with
-`π Φ = L` and `Φ (M (c ⊕ 0)) = c ⊕ 0`, given by
-`LinearMap.exists_linearEquiv_comp_eq_of_comp_eq_id`. -/
+/-- If $`M v = 0` forces the first block of $`v` to vanish, then {lean}`M` is 1-full: the projection
+$`\pi` onto the first block factors as $`L M`, and $`R` is the matrix of an automorphism $`\Phi`
+with $`\pi \Phi = L` and $`\Phi (M (c \oplus 0)) = c \oplus 0`, given by
+{name}`LinearMap.exists_linearEquiv_comp_eq_of_comp_eq_id`. -/
 private theorem isOneFull_of_forall_mulVec_eq_zero
     {M : Matrix (Fin (ℓ + 1) × m) (Fin (ℓ + 1) × m) K}
     (h : ∀ v, M *ᵥ v = 0 → ∀ a, v (0, a) = 0) : IsOneFull M := by
@@ -274,8 +289,8 @@ private theorem isOneFull_of_forall_mulVec_eq_zero
       rw [hentry, hsb, hΦu, firstBlockIncl_apply]
       by_cases hi : i = 0 <;> simp [hi, Pi.single_apply, Prod.ext_iff]
 
-/-- **1-fullness through the kernel**: over a field, a block matrix `M` is 1-full if and only if
-every `v` with `M v = 0` vanishes in the first block. -/
+/-- *1-fullness through the kernel*: over a field, a block matrix {lean}`M` is 1-full if and only if
+every $`v` with $`M v = 0` vanishes in the first block. -/
 theorem isOneFull_iff {M : Matrix (Fin (ℓ + 1) × m) (Fin (ℓ + 1) × m) K} :
     IsOneFull M ↔ ∀ v, M *ᵥ v = 0 → ∀ a, v (0, a) = 0 := by
   refine ⟨fun ⟨R, _, hR⟩ v hv a ↦ ?_, isOneFull_of_forall_mulVec_eq_zero⟩
@@ -295,17 +310,18 @@ open Matrix
 variable {K : Type*} [Field K] {n : ℕ} {B A : Matrix (Fin n) (Fin n) K} (W : WeierstrassForm B A)
   {ℓ : ℕ}
 
-/-- `-Q (y ⊕ w) = Q (-y ⊕ -w)`. -/
+/-- $`-Q (y \oplus w) = Q (-y \oplus -w)`. -/
 private theorem neg_Q_mulVec (y : Fin W.r → K) (w : Fin W.q → K) :
     -(W.Q *ᵥ (Sum.elim y w ∘ W.e.symm)) = W.Q *ᵥ (Sum.elim (-y) (-w) ∘ W.e.symm) := by
   rw [← mulVec_neg, Sum.elim_neg_neg, Pi.neg_comp]
 
-/-- `Q (0 ⊕ 0) = 0`. -/
+/-- $`Q (0 \oplus 0) = 0`. -/
 private theorem Q_mulVec_elim_zero : W.Q *ᵥ (Sum.elim (0 : Fin W.r → K) 0 ∘ W.e.symm) = 0 := by
   simp [Sum.elim_zero_zero]
 
-/-- The kernel of `M_ℓ` in the coordinates of a Weierstrass form: for `vᵢ = Q (yᵢ ⊕ wᵢ)`,
-`M_ℓ v = 0` exactly when `y₀ = 0`, `N w₀ = 0`, `yᵢ₊₁ = -C yᵢ` and `N wᵢ₊₁ = -wᵢ`. -/
+/-- The kernel of $`M_{\mathcal{l}}` in the coordinates of a Weierstrass form: for
+$`v_i = Q (y_i \oplus w_i)`, $`M_{\mathcal{l}} v = 0` exactly when $`y_0 = 0`, $`N w_0 = 0`,
+$`y_{i+1} = -C y_i` and $`N w_{i+1} = -w_i`. -/
 private theorem inflatedMatrix_mulVec_eq_zero_iff_coord (y : Fin (ℓ + 1) → Fin W.r → K)
     (w : Fin (ℓ + 1) → Fin W.q → K) :
     inflatedMatrix B A ℓ *ᵥ (fun x ↦ (W.Q *ᵥ (Sum.elim (y x.1) (w x.1) ∘ W.e.symm)) x.2) = 0 ↔
@@ -317,8 +333,8 @@ private theorem inflatedMatrix_mulVec_eq_zero_iff_coord (y : Fin (ℓ + 1) → F
   · rw [← mulVec_zero A, ← W.Q_mulVec_elim_zero, W.B_mulVec_eq_A_mulVec_iff, mulVec_zero]
   · rw [add_eq_zero_iff_eq_neg, ← mulVec_neg, W.neg_Q_mulVec, W.B_mulVec_eq_A_mulVec_iff]
 
-/-- **1-fullness of the inflated matrix**: for a pencil with a Weierstrass form, `M_ℓ` is 1-full
-if and only if the nilpotent block satisfies `N ^ ℓ = 0`. -/
+/-- *1-fullness of the inflated matrix*: for a pencil with a Weierstrass form, $`M_{\mathcal{l}}` is
+1-full if and only if the nilpotent block satisfies $`N^{\mathcal{l}} = 0`. -/
 theorem isOneFull_inflatedMatrix_iff : IsOneFull (inflatedMatrix B A ℓ) ↔ W.N ^ ℓ = 0 := by
   rw [isOneFull_iff]
   constructor
@@ -359,10 +375,11 @@ theorem isOneFull_inflatedMatrix_iff : IsOneFull (inflatedMatrix B A ℓ) ↔ W.
     simp [hy0, hw0, Sum.elim_zero_zero]
 
 include W in
-/-- The transposed derivative array has only the zero solution: if `A u₀ = 0`,
-`B uᵢ + A uᵢ₊₁ = 0` for `i < ℓ` and `B u_ℓ = 0`, then `u = 0`. In the coordinates
-`uᵢ = Q (αᵢ ⊕ γᵢ)` of a Weierstrass form, `γ₀ = 0` and `γᵢ₊₁ = -N γᵢ`, while `α_ℓ = 0` and
-`αᵢ = -C αᵢ₊₁`. -/
+/-- The transposed derivative array has only the zero solution: if $`A u_0 = 0`,
+$`B u_i + A u_{i+1} = 0` for $`i < \mathcal{l}` and $`B u_{\mathcal{l}} = 0`, then $`u = 0`. In the
+coordinates $`u_i = Q (\alpha_i \oplus \gamma_i)` of a Weierstrass form, $`\gamma_0 = 0` and
+$`\gamma_{i+1} = -N \gamma_i`, while $`\alpha_{\mathcal{l}} = 0` and $`\alpha_i = -C \alpha_{i+1}`.
+-/
 private theorem eq_zero_of_mulVec_chain (u : Fin (ℓ + 1) → Fin n → K) (h0 : A *ᵥ u 0 = 0)
     (hs : ∀ i : Fin ℓ, B *ᵥ u i.castSucc + A *ᵥ u i.succ = 0) (hl : B *ᵥ u (Fin.last ℓ) = 0) :
     u = 0 := by
@@ -391,8 +408,9 @@ private theorem eq_zero_of_mulVec_chain (u : Fin (ℓ + 1) → Fin n → K) (h0 
   simp [Sum.elim_zero_zero]
 
 include W in
-/-- **The rank condition of the derivative array**: for a pencil with a Weierstrass form,
-`(M_ℓ, N_ℓ)` has full row rank `(ℓ + 1) n` at every level `ℓ`. -/
+/-- *The rank condition of the derivative array*: for a pencil with a Weierstrass form,
+$`(M_{\mathcal{l}}, N_{\mathcal{l}})` has full row rank $`(\mathcal{l} + 1) n` at every level
+{lean}`ℓ`. -/
 theorem rank_fromCols_inflatedMatrix :
     (fromCols (inflatedMatrix B A ℓ) (inflatedRhsMatrix A ℓ)).rank = (ℓ + 1) * n := by
   refine ((vecMul_injective_iff.mp ((injective_iff_map_eq_zero' (vecMulLinear _)).mpr
@@ -407,17 +425,17 @@ theorem rank_fromCols_inflatedMatrix :
   ext ⟨i, a⟩
   exact congr_fun (congr_fun this i) a
 
-/-- In terms of a Weierstrass form, the admissible levels of the derivative array are the `ℓ`
-with `N ^ ℓ = 0`. -/
+/-- In terms of a Weierstrass form, the admissible levels of the derivative array are the
+$`\mathcal{l}` with $`N^{\mathcal{l}} = 0`. -/
 theorem diffIndexSet_eq : diffIndexSet B A = {ℓ | W.N ^ ℓ = 0} := by
   ext ℓ
   rw [mem_diffIndexSet_iff, W.isOneFull_inflatedMatrix_iff, W.rank_fromCols_inflatedMatrix,
     Fintype.card_fin]
   simp
 
-/-- **The differentiation index is the nilpotency index**: for a pencil with a Weierstrass form,
+/-- *The differentiation index is the nilpotency index*: for a pencil with a Weierstrass form,
 in particular for a regular pencil, some level of the derivative array is admissible, and the
-differentiation index is the nilpotency index of the nilpotent block `N`. -/
+differentiation index is the nilpotency index of the nilpotent block {name}`N`. -/
 theorem diffIndex_eq_nilpotencyClass :
     (diffIndexSet B A).Nonempty ∧ diffIndex B A = nilpotencyClass W.N := by
   rw [diffIndex_def, W.diffIndexSet_eq]

@@ -14,79 +14,83 @@ import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
 import TauCeti.Analysis.ODE.ExponentialDichotomy
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local invariant graphs for differentiable vector fields
 
-At a zero `x` of a finite-dimensional `C^n` vector field `V`, suppose its derivative `A`
-admits an exponential dichotomy with commuting stable projection `P`. Confined forward
-solutions in displacement coordinates, restricted to a small stable parameter window, form a
-`C^n` graph over `range P`; confined backward solutions, restricted to a small unstable
-parameter window, form a `C^n` graph over `range (1 - P)`. Both graphs are tangent to their
-linear subspaces at the origin. No inner product, symmetry of `A`, gradient representation,
-or completeness of the nonlinear flow is required.
+At a zero $`x` of a finite-dimensional $`C^n` vector field $`V`, suppose its derivative $`A` admits
+an exponential dichotomy with commuting stable projection $`P`. Confined forward solutions in
+displacement coordinates, restricted to a small stable parameter window, form a $`C^n` graph over
+$`\operatorname{range} P`; confined backward solutions, restricted to a small unstable parameter
+window, form a $`C^n` graph over $`\operatorname{range}(1 - P)`. Both graphs are tangent to their
+linear subspaces at the origin. No inner product, symmetry of $`A`, gradient representation, or
+completeness of the nonlinear flow is required.
 
-The radii of confinement and of the graph domain are chosen from local regularity of `V`.
+The radii of confinement and of the graph domain are chosen from local regularity of $`V`.
 The graph descriptions include every confined solution whose initial stable or unstable
 coordinate lies in the respective parameter window, not just the solutions constructed by
 the fixed-point argument. Each confined solution tends to the equilibrium in the
 appropriate time direction. These are local graph theorems, not assertions that global
 stable sets are embedded.
 
-The construction uses the cutoff graphs of
-`ContinuousLinearMap.localStableGraphMap` and `ContinuousLinearMap.localUnstableGraphMap`.
-It applies their small-nonlinearity estimates to `V (x + z) - A z`, whose derivative at zero
-vanishes. This is the vector-field form of the localization argument used for gradients in
-`TauCeti.Analysis.Calculus.Morse.LocalInvariantManifold`.
+The construction uses the cutoff graphs of {name}`ContinuousLinearMap.localStableGraphMap` and
+{name}`ContinuousLinearMap.localUnstableGraphMap`. It applies their small-nonlinearity estimates to
+$`V(x + z) - A z`, whose derivative at zero vanishes. This is the vector-field form of the
+localization argument used for gradients in
+{module -checked}`TauCeti.Analysis.Calculus.Morse.LocalInvariantManifold`.
 
-The graphs depend continuously in `C¹` on the vector field. Let `Vs i` be `C¹` vector fields
-whose derivatives converge to the derivative of `V`, uniformly on a neighbourhood of `x`, and
-whose zeros `xs i` converge to `x`. The zero may move and the linearization of `Vs i` at `xs i`
-need not be `A`. Reading every remainder `z ↦ Vs i (xs i + z) - A z` against the fixed
-dichotomy of `A`, one confinement radius and one parameter radius serve `V` and, eventually,
-every `Vs i`. The local stable graphs of `Vs i` at `xs i` then converge uniformly to that of
-`V` at `x`, and so do their derivatives on the compact piece of the graph over a closed
-parameter ball. The same holds for the local unstable graphs. Transversality arguments for
-stable and unstable manifolds use this continuity of their compact pieces under `C¹`-small
-perturbations of the field.
+The graphs depend continuously in $`C^1` on the vector field. Let $`\operatorname{Vs}(i)` be $`C^1`
+vector fields whose derivatives converge to the derivative of $`V`, uniformly on a neighbourhood of
+$`x`, and whose zeros $`\operatorname{xs}(i)` converge to $`x`. The zero may move and the
+linearization of $`\operatorname{Vs}(i)` at $`\operatorname{xs}(i)` need not be $`A`. Reading every
+remainder $`z \mapsto \operatorname{Vs}(i)(\operatorname{xs}(i) + z) - A z` against the fixed
+dichotomy of $`A`, one confinement radius and one parameter radius serve $`V` and, eventually, every
+$`\operatorname{Vs}(i)`. The local stable graphs of $`\operatorname{Vs}(i)` at
+$`\operatorname{xs}(i)` then converge uniformly to that of $`V` at $`x`, and so do their derivatives
+on the compact piece of the graph over a closed parameter ball. The same holds for the local
+unstable graphs. Transversality arguments for stable and unstable manifolds use this continuity of
+their compact pieces under $`C^1`-small perturbations of the field.
 
-For a smooth finite-dimensional family of fields the graphs depend smoothly on the parameter.
-Let `(c, z) ↦ V c z` be `C^n`, `n ≥ 1`, at `(c₀, x₀)`, where `V c₀` has a zero `x₀` whose
-derivative `A` has an exponential dichotomy. Then `A` is injective
-(`ContinuousLinearMap.injective_of_exponential_bounds`), hence invertible, so the implicit
-function theorem (`ContDiffAt.exists_contDiffAt_zero_continuation`) follows the zero to the only
-zero `x c` of `V c` near `x₀`, a `C^n` function of `c`. The remainders
-`z ↦ V c (x c + z) - A z` are read against the fixed dichotomy of `A`. Their partial derivative in
-`z` vanishes at `(c₀, 0)`, so strict differentiability in `(c, z)` makes them `ε`-Lipschitz on
-one ball of confinement for all `c` near `c₀`
-(`ContDiffAt.exists_mem_nhds_eventually_lipschitzOnWith_comp_add_sub`); on a compact
-neighbourhood they are jointly uniformly `C^n`. The parametric cut-off graph maps
-(`ContinuousLinearMap.contDiffAt_localStableGraphMap_prod_of_uniformContDiffOn`) then describe the
-local stable and unstable sets of `V c` at `x c` for all `c` near `c₀` at once, by graphs that are
-jointly `C^n` in the point and the parameter. The linearization of `V c` at `x c` need not be `A`
-for `c ≠ c₀`, so these are graphs over the fixed subspaces of the dichotomy of `A`, and their
-tangency to those subspaces is asserted only at `c₀`.
+For a smooth finite-dimensional family of fields the graphs depend smoothly on the parameter. Let
+$`(c, z) \mapsto V c z` be $`C^n`, $`n \ge 1`, at $`(c_0, x_0)`, where $`V c_0` has a zero $`x_0`
+whose derivative $`A` has an exponential dichotomy. Then $`A` is injective
+({name}`ContinuousLinearMap.injective_of_exponential_bounds`), hence invertible, so the implicit
+function theorem ({name}`ContDiffAt.exists_contDiffAt_zero_continuation`) follows the zero to the
+only zero $`x(c)` of $`V(c)` near $`x_0`, a $`C^n` function of $`c`. The remainders
+$`z \mapsto V(c)(x(c) + z) - A z` are read against the fixed dichotomy of $`A`. Their partial
+derivative in $`z` vanishes at $`(c_0, 0)`, so strict differentiability in $`(c, z)` makes them
+$`\varepsilon`-Lipschitz on one ball of confinement for all $`c` near $`c_0`
+({name}`ContDiffAt.exists_mem_nhds_eventually_lipschitzOnWith_comp_add_sub`); on a compact
+neighbourhood they are jointly uniformly $`C^n`. The parametric cut-off graph maps
+({name}`ContinuousLinearMap.contDiffAt_localStableGraphMap_prod_of_uniformContDiffOn`) then describe
+the local stable and unstable sets of $`V(c)` at $`x(c)` for all $`c` near $`c_0` at once, by graphs
+that are jointly $`C^n` in the point and the parameter. The linearization of $`V(c)` at $`x(c)` need
+not be $`A` for $`c \ne c_0`, so these are graphs over the fixed subspaces of the dichotomy of $`A`,
+and their tangency to those subspaces is asserted only at $`c_0`.
 
 ## Main results
 
-* `ContinuousLinearMap.exists_localStableGraph_of_contDiffAt` and
-  `ContinuousLinearMap.exists_localUnstableGraph_of_contDiffAt`: the local stable and unstable
-  sets of a `C^n` vector field at a hyperbolic zero are `C^n` graphs.
-* `ContinuousLinearMap.exists_localStableGraph_tendstoUniformlyOn_fderiv` and
-  `ContinuousLinearMap.exists_localUnstableGraph_tendstoUniformlyOn_fderiv`: these graphs depend
-  continuously in `C¹` on the vector field.
-* `ContinuousLinearMap.exists_localStableGraph_contDiffAt_prod` and
-  `ContinuousLinearMap.exists_localUnstableGraph_contDiffAt_prod`: for a smooth
+* {forward}`ContinuousLinearMap.exists_localStableGraph_of_contDiffAt` and
+  {forward}`ContinuousLinearMap.exists_localUnstableGraph_of_contDiffAt`: the local stable and
+  unstable sets of a $`C^n` vector field at a hyperbolic zero are $`C^n` graphs.
+* {forward}`ContinuousLinearMap.exists_localStableGraph_tendstoUniformlyOn_fderiv` and
+  {forward}`ContinuousLinearMap.exists_localUnstableGraph_tendstoUniformlyOn_fderiv`: these graphs
+  depend continuously in $`C^1` on the vector field.
+* {forward}`ContinuousLinearMap.exists_localStableGraph_contDiffAt_prod` and
+  {forward}`ContinuousLinearMap.exists_localUnstableGraph_contDiffAt_prod`: for a smooth
   finite-dimensional family of vector fields, the hyperbolic zero moves smoothly with the
-  parameter and the local stable and unstable graphs at the moving zero are jointly `C^n` in the
+  parameter and the local stable and unstable graphs at the moving zero are jointly $`C^n` in the
   point and the parameter.
 
 ## References
 
-* C. Chicone, *Ordinary Differential Equations with Applications*, second edition,
+* C. Chicone, _Ordinary Differential Equations with Applications_, second edition,
   Springer, 2006, §4.3 (the stable-manifold theorem and the dependence of invariant manifolds
   on the vector field).
-* W. A. Coppel, *Dichotomies in Stability Theory*, Springer, 1978, Chapter 5
+* W. A. Coppel, _Dichotomies in Stability Theory_, Springer, 1978, Chapter 5
   (the Lyapunov–Perron construction).
 -/
 
@@ -103,7 +107,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {V : E → E} {x : E} {n : ℕ} {A : E →L[ℝ] E} {K α : ℝ≥0}
 
 /-- A positive Lipschitz constant small enough for the cut-off Lyapunov--Perron construction with
-dichotomy constants `K` and `α`. -/
+dichotomy constants {lean}`K` and {lean}`α`. -/
 private theorem exists_pos_two_mul_mul_lt (hα : 0 < α) :
     ∃ ε : ℝ≥0, 0 < ε ∧ 2 * K * (ε * 2) < α := by
   refine ⟨α / (8 * (K + 1)), by positivity, ?_⟩
@@ -114,7 +118,7 @@ private theorem exists_pos_two_mul_mul_lt (hα : 0 < α) :
   nlinarith [mul_nonneg α.coe_nonneg K.coe_nonneg]
 
 /-- Local regularity makes the nonlinear remainder small on a ball, of radius at most a given
-`R > 0`, and uniformly smooth there; the smaller graph-parameter ball stays strictly inside that
+$`R > 0`, and uniformly smooth there; the smaller graph-parameter ball stays strictly inside that
 ball. -/
 private theorem exists_vectorField_remainder_data (hn : 1 ≤ n) (hV : ContDiffAt ℝ n V x)
     (hA : HasFDerivAt V A x) (hα : 0 < α) {R : ℝ} (hR : 0 < R) :
@@ -146,9 +150,10 @@ private theorem exists_vectorField_remainder_data (hn : 1 ≤ n) (hV : ContDiffA
   · exact ball_subset_closedBall.trans (closedBall_subset_closedBall
       ((min_le_left _ _).trans (min_le_right _ _)))
 
-/-- The remainder `z ↦ w (c + z) - A z` of a `C¹` field `w` at a base point `c` is `ε`-Lipschitz on
-the closed ball of radius `r` when `‖Dw - A‖ ≤ ε` on the closed ball of radius `r` around `c`; its
-derivative `z ↦ Dw (c + z) - A` is uniformly continuous on the open ball, by compactness. -/
+/-- The remainder $`z \mapsto w (c + z) - A z` of a $`C^1` field {lean}`w` at a base point {lean}`c`
+is {lean}`ε`-Lipschitz on the closed ball of radius {lean}`r` when $`\|Dw - A\| \le \varepsilon` on
+the closed ball of radius {lean}`r` around {lean}`c`; its derivative $`z \mapsto Dw(c + z) - A` is
+uniformly continuous on the open ball, by compactness. -/
 private theorem remainder_data_of_nnNorm_fderiv_sub_le {w : E → E} {c : E} {S : Set E}
     (hS : IsOpen S) (hw : ContDiffOn ℝ 1 w S) {r : ℝ} (hrS : closedBall c r ⊆ S) {ε : ℝ≥0}
     (hwA : ∀ y ∈ closedBall c r, ‖fderiv ℝ w y - A‖₊ ≤ ε) :
@@ -173,12 +178,13 @@ private theorem remainder_data_of_nnNorm_fderiv_sub_le {w : E → E} {c : E} {S 
 
 variable {ι : Type*} {l : Filter ι} {Vs : ι → E → E} {xs : ι → E} {U : Set E}
 
-/-- **Remainders of a `C¹`-convergent family of vector fields.** Let `Vs i` be `C¹` near `x`, with
-zeros `xs i → x` and derivatives converging uniformly to the derivative of `V`, which vanishes at
-`x` with derivative `A`. Read against the fixed linear part `A`, one radius `r`, at most a given
-`R > 0`, and one Lipschitz constant `ε` serve the remainder of `V` at `x` and, eventually, the
-remainders of `Vs i` at `xs i`; these remainders and their derivatives converge uniformly on the
-closed ball of radius `r`. -/
+/-- *Remainders of a $`C^1`-convergent family of vector fields.* Let $`\operatorname{Vs}(i)` be
+$`C^1` near {lean}`x`, with zeros $`xs i \to x` and derivatives converging uniformly to the
+derivative of {lean}`V`, which vanishes at {lean}`x` with derivative {lean}`A`. Read against the
+fixed linear part {lean}`A`, one radius $`r`, at most a given $`R > 0`, and one Lipschitz constant
+$`\varepsilon` serve the remainder of {lean}`V` at {lean}`x` and, eventually, the remainders of
+$`\operatorname{Vs}(i)` at $`\operatorname{xs}(i)`; these remainders and their derivatives converge
+uniformly on the closed ball of radius $`r`. -/
 private theorem exists_vectorField_remainder_tendsto (hU : U ∈ 𝓝 x)
     (hVU : ContDiffOn ℝ 1 V U) (hx : V x = 0) (hA : HasFDerivAt V A x)
     (hVsU : ∀ᶠ i in l, ContDiffOn ℝ 1 (Vs i) U) (hxs : Tendsto xs l (𝓝 x))
@@ -265,12 +271,13 @@ private theorem exists_vectorField_remainder_tendsto (hU : U ∈ 𝓝 x)
     _ ≤ d * r := mul_le_mul_of_nonneg_left (mem_closedBall_zero_iff.1 hz) hd.le
     _ < e := by linarith
 
-/-- **Regularized remainders of a `C¹`-convergent family.** Under the hypotheses of
-`TauCeti.exists_vectorField_remainder_tendsto`, the remainders `F i` and their derivatives `F' i`
-can be chosen to satisfy the hypotheses of the cut-off construction at every index: they agree
-eventually with `z ↦ Vs i (xs i + z) - A z` and its derivative, and at the remaining indices with
-the remainder of `V`. The parameter radius `ρ` keeps every Lyapunov--Perron solution with a
-parameter in the closed ball of radius `ρ` strictly inside the ball of confinement. -/
+/-- *Regularized remainders of a $`C^1`-convergent family.* Under the hypotheses of
+{name}`TauCeti.exists_vectorField_remainder_tendsto`, the remainders $`F(i)` and their derivatives
+$`F'(i)` can be chosen to satisfy the hypotheses of the cut-off construction at every index: they
+agree eventually with $`z \mapsto \operatorname{Vs}(i)(\operatorname{xs}(i) + z) - A z` and its
+derivative, and at the remaining indices with the remainder of {lean}`V`. The parameter radius
+$`\rho` keeps every Lyapunov--Perron solution with a parameter in the closed ball of radius $`\rho`
+strictly inside the ball of confinement. -/
 private theorem exists_vectorField_remainder_tendsto_data (hU : U ∈ 𝓝 x)
     (hVU : ContDiffOn ℝ 1 V U) (hx : V x = 0) (hA : HasFDerivAt V A x)
     (hVsU : ∀ᶠ i in l, ContDiffOn ℝ 1 (Vs i) U) (hxs : Tendsto xs l (𝓝 x))
@@ -341,11 +348,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include hs hu hα hP hAP hn hV hx hA
 
-/-- **Local stable graph for a `C^n` vector field.** At an equilibrium whose derivative has
+/-- *Local stable graph for a $`C^n` vector field.* At an equilibrium whose derivative has
 an exponential dichotomy, all forward solutions confined to a sufficiently small ball,
-truncated in the stable coordinate, form a Lipschitz `C^n` graph tangent to `range P`.
+truncated in the stable coordinate, form a Lipschitz $`C^n` graph tangent to {lean}`range P`.
 Every forward solution confined to that ball tends to the equilibrium. The radius of the ball
-can be taken below any given `R > 0`, for instance to keep the ball inside a chart. -/
+can be taken below any given $`R > 0`, for instance to keep the ball inside a chart. -/
 theorem exists_localStableGraph_of_contDiffAt {R : ℝ} (hR : 0 < R) :
     ∃ r > 0, r ≤ R ∧ ∃ ρ > 0, ∃ g : E → E, ∃ C : ℝ≥0,
       LipschitzWith C g ∧ g 0 = 0 ∧ HasFDerivAt g (0 : E →L[ℝ] E) 0 ∧
@@ -378,11 +385,11 @@ theorem exists_localStableGraph_of_contDiffAt {R : ℝ} (hR : 0 < R) :
     exact tendsto_of_isIntegralCurveOn_mapsTo_closedBall hs hu hN hsmall hN0 hP hAP
       (hfield ▸ hy) hmaps
 
-/-- **Local unstable graph for a `C^n` vector field.** At the same equilibrium as in the
+/-- *Local unstable graph for a $`C^n` vector field.* At the same equilibrium as in the
 stable graph theorem, backward solutions confined to a sufficiently small ball, truncated
-in the unstable coordinate, form a Lipschitz `C^n` graph tangent to `range (1 - P)`.
+in the unstable coordinate, form a Lipschitz $`C^n` graph tangent to $`\operatorname{range}(1 - P)`.
 Every backward solution confined to that ball tends to the equilibrium as time tends to
-negative infinity. The radius of the ball can be taken below any given `R > 0`. -/
+negative infinity. The radius of the ball can be taken below any given $`R > 0`. -/
 theorem exists_localUnstableGraph_of_contDiffAt {R : ℝ} (hR : 0 < R) :
     ∃ r > 0, r ≤ R ∧ ∃ ρ > 0, ∃ g : E → E, ∃ C : ℝ≥0,
       LipschitzWith C g ∧ g 0 = 0 ∧ HasFDerivAt g (0 : E →L[ℝ] E) 0 ∧
@@ -437,16 +444,18 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include hs hu hα hP hAP hU hVU hx hA hVsU hxs hVsx hVs'
 
-/-- **Local stable graphs depend continuously in `C¹` on the vector field.** Let `V` be a `C¹`
-vector field near a zero `x` whose derivative `A` has an exponential dichotomy with commuting
-stable projection `P`. Let `Vs i` be `C¹` vector fields whose derivatives converge to the derivative
-of `V` uniformly on a neighbourhood of `x`, and whose zeros `xs i` converge to `x`; this makes
-`Vs i` converge to `V` in `C¹` near `x`. Then for one confinement radius `r`, which can be taken
-below any given `R > 0`, and one parameter radius `ρ`, the local stable set of `V` at `x` and,
-eventually, the local stable set of `Vs i` at `xs i`, both read in displacement coordinates and
-truncated by `‖P z‖ ≤ ρ`, are the graphs over `range P ∩ closedBall 0 ρ` of maps `g` and `G i`
-that are `C¹` on the closed ball of radius `ρ`. The maps `G i` converge to `g` uniformly, and their
-derivatives converge uniformly on the closed ball of radius `ρ`. -/
+/-- *Local stable graphs depend continuously in $`C^1` on the vector field.* Let {lean}`V` be a
+$`C^1` vector field near a zero {lean}`x` whose derivative {lean}`A` has an exponential dichotomy
+with commuting stable projection {lean}`P`. Let $`\operatorname{Vs}(i)` be $`C^1` vector fields
+whose derivatives converge to the derivative of {lean}`V` uniformly on a neighbourhood of {lean}`x`,
+and whose zeros $`\operatorname{xs}(i)` converge to {lean}`x`; this makes $`\operatorname{Vs}(i)`
+converge to {lean}`V` in $`C^1` near {lean}`x`. Then for one confinement radius $`r`, which can be
+taken below any given $`R > 0`, and one parameter radius $`\rho`, the local stable set of {lean}`V`
+at {lean}`x` and, eventually, the local stable set of $`\operatorname{Vs}(i)` at
+$`\operatorname{xs}(i)`, both read in displacement coordinates and truncated by $`\|P z\| \le \rho`,
+are the graphs over {forward_lean}`range P ∩ closedBall 0 ρ` of maps $`g` and $`G(i)` that are
+$`C^1` on the closed ball of radius $`\rho`. The maps $`G(i)` converge to $`g` uniformly, and their
+derivatives converge uniformly on the closed ball of radius $`\rho`. -/
 theorem exists_localStableGraph_tendstoUniformlyOn_fderiv {R : ℝ} (hR : 0 < R) :
     ∃ r > 0, r ≤ R ∧ ∃ ρ > 0, ∃ g : E → E, ∃ G : ι → E → E,
       {z : E | (∃ y : ℝ → E, IsIntegralCurveOn y (fun _ w ↦ V (x + w)) (Ici 0) ∧
@@ -486,13 +495,14 @@ theorem exists_localStableGraph_tendstoUniformlyOn_fderiv {R : ℝ} (hR : 0 < R)
       exact hi z
     rwa [hfieldVs] at hset
 
-/-- **Local unstable graphs depend continuously in `C¹` on the vector field.** Under the
-hypotheses of `ContinuousLinearMap.exists_localStableGraph_tendstoUniformlyOn_fderiv`, for one
-confinement radius `r ≤ R` and one parameter radius `ρ`, the local unstable sets of `V` at `x`
-and, eventually, of `Vs i` at `xs i`, read in displacement coordinates and truncated by
-`‖z - P z‖ ≤ ρ`, are the graphs over `range (1 - P) ∩ closedBall 0 ρ` of maps `g` and `G i` that
-are `C¹` on the closed ball of radius `ρ`. The maps `G i` converge to `g` uniformly,
-and their derivatives converge uniformly on the closed ball of radius `ρ`. -/
+/-- *Local unstable graphs depend continuously in $`C^1` on the vector field.* Under the hypotheses
+of {name}`ContinuousLinearMap.exists_localStableGraph_tendstoUniformlyOn_fderiv`, for one
+confinement radius $`r \le R` and one parameter radius $`\rho`, the local unstable sets of {lean}`V`
+at {lean}`x` and, eventually, of $`\operatorname{Vs}(i)` at $`\operatorname{xs}(i)`, read in
+displacement coordinates and truncated by $`\|z - P z\| \le \rho`, are the graphs over
+$`\operatorname{range}(1 - P) \cap \operatorname{closedBall}(0, \rho)` of maps $`g` and $`G(i)` that
+are $`C^1` on the closed ball of radius $`\rho`. The maps $`G(i)` converge to $`g` uniformly, and
+their derivatives converge uniformly on the closed ball of radius $`\rho`. -/
 theorem exists_localUnstableGraph_tendstoUniformlyOn_fderiv {R : ℝ} (hR : 0 < R) :
     ∃ r > 0, r ≤ R ∧ ∃ ρ > 0, ∃ g : E → E, ∃ G : ι → E → E,
       {z : E | (∃ y : ℝ → E, IsIntegralCurveOn y (fun _ w ↦ V (x + w)) (Iic 0) ∧
@@ -544,21 +554,22 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Λ : Type*} [NormedAddCommGroup Λ] [NormedSpace ℝ Λ] [FiniteDimensional ℝ Λ]
   {V : Λ → E → E} {c₀ : Λ} {x₀ : E} {n : ℕ} {A : E →L[ℝ] E} {K α : ℝ≥0}
 
-/-- **Remainder data for a smooth family at a hyperbolic zero.** Let `(c, z) ↦ V c z` be `C^n`,
-`n ≥ 1`, at `(c₀, x₀)`, where `V c₀` vanishes with derivative `A`, and let `A` have an exponential
-dichotomy with commuting projection `P`. Then `A` is invertible, so
-`ContDiffAt.exists_contDiffAt_zero_continuation` follows the zero to zeros `x c` of `V c`. Read
-against the fixed linear part `A`, the remainders `z ↦ V c (x c + z) - A z` are, for `c` near `c₀`,
-`ε`-Lipschitz on one ball of confinement of radius `r`, and jointly uniformly `C^n` on the product
-of balls.
+/-- *Remainder data for a smooth family at a hyperbolic zero.* Let $`(c, z) \mapsto V c z` be
+$`C^n`, $`n \ge 1`, at $`(c_0, x_0)`, where {lean}`V c₀` vanishes with derivative {lean}`A`, and let
+{lean}`A` have an exponential dichotomy with commuting projection {lean}`P`. Then {lean}`A` is
+invertible, so {name}`ContDiffAt.exists_contDiffAt_zero_continuation` follows the zero to zeros
+$`x(c)` of $`V(c)`. Read against the fixed linear part {lean}`A`, the remainders
+$`z \mapsto V(c)(x(c) + z) - A z` are, for $`c` near {lean}`c₀`, $`\varepsilon`-Lipschitz on one
+ball of confinement of radius $`r`, and jointly uniformly $`C^n` on the product of balls.
 
-The ball of confinement can be taken of radius at most any given `R > 0`. The remainders `M c`
-returned here agree with those of `V c` for `c` in the closed ball of radius `r` around `c₀` and
-with the remainder of `V c₀` elsewhere, so that every `M c` is `ε`-Lipschitz on the ball of
-confinement, as the parametric cut-off construction requires. For `c` in the open ball
-they vanish at `0` and `A + M c` is the field `V c` in displacement coordinates around `x c`. The
-parameter radius `ρ` keeps every Lyapunov--Perron solution with a parameter in the closed ball of
-radius `ρ` strictly inside the ball of confinement. -/
+The ball of confinement can be taken of radius at most any given $`R > 0`. The remainders $`M(c)`
+returned here agree with those of $`V(c)` for $`c` in the closed ball of radius $`r` around
+{lean}`c₀` and with the remainder of {lean}`V c₀` elsewhere, so that every $`M(c)` is
+$`\varepsilon`-Lipschitz on the ball of confinement, as the parametric cut-off construction
+requires. For $`c` in the open ball they vanish at $`0` and $`A + M(c)` is the field $`V(c)` in
+displacement coordinates around $`x(c)`. The parameter radius $`\rho` keeps every Lyapunov--Perron
+solution with a parameter in the closed ball of radius $`\rho` strictly inside the ball of
+confinement. -/
 private theorem exists_vectorFieldFamily_remainder_data (P : E →L[ℝ] E)
     (hs : ∀ t : ℝ, 0 ≤ t → ∀ z : E,
       ‖NormedSpace.exp (t • A) (P z)‖ ≤ K * Real.exp (-α * t) * ‖z‖)
@@ -641,22 +652,24 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
 
 include hs hu hα hP hAP hn hV hx₀ hA
 
-/-- **Local stable graphs of a smooth family of vector fields depend smoothly on the parameter.**
-Let `V c` be vector fields on a finite-dimensional space, depending on a parameter `c` in a
-finite-dimensional space, with `(c, z) ↦ V c z` of class `C^n`, `n ≥ 1`, at `(c₀, x₀)`. Suppose
-that `V c₀` vanishes at `x₀` with derivative `A`, which has an exponential dichotomy with commuting
-stable projection `P`. Then for `c` in a ball of radius `δ` around `c₀`:
+/-- *Local stable graphs of a smooth family of vector fields depend smoothly on the parameter.* Let
+$`V(c)` be vector fields on a finite-dimensional space, depending on a parameter $`c` in a
+finite-dimensional space, with $`(c, z) \mapsto V c z` of class $`C^n`, $`n \ge 1`, at
+$`(c_0, x_0)`. Suppose that {lean}`V c₀` vanishes at {lean}`x₀` with derivative {lean}`A`, which has
+an exponential dichotomy with commuting stable projection {lean}`P`. Then for $`c` in a ball of
+radius $`\delta` around {lean}`c₀`:
 
-* `V c` has a zero `x c`, the only one in the ball of radius `δ` around `x₀`, with `x c₀ = x₀` and
-  `x` of class `C^n`;
-* in displacement coordinates around `x c`, the forward solutions of `V c` that stay in the closed
-  ball of radius `r`, truncated by `‖P z‖ ≤ ρ`, are the graph over `range P ∩ closedBall 0 ρ` of a
-  map `g c` with values in `ker P`, which vanishes at `0` and is Lipschitz with a constant
-  independent of `c`; these solutions tend to `x c`.
+* $`V(c)` has a zero $`x(c)`, the only one in the ball of radius $`\delta` around {lean}`x₀`, with
+  $`x c_0 = x_0` and $`x` of class $`C^n`;
+* in displacement coordinates around $`x(c)`, the forward solutions of $`V(c)` that stay in the
+  closed ball of radius $`r`, truncated by $`\|P z\| \le \rho`, are the graph over
+  {forward_lean}`range P ∩ closedBall 0 ρ` of a map $`g(c)` with values in $`\ker P`, which vanishes
+  at $`0` and is Lipschitz with a constant independent of $`c`; these solutions tend to $`x(c)`.
 
-The radii `δ`, `r` and `ρ` do not depend on `c`, the confinement radius `r` can be taken below any
-given `R > 0`, and `(z, c) ↦ g c z` is jointly `C^n` at every point with `‖z‖ ≤ ρ` and `c` in the
-ball of radius `δ`. At `c₀` the graph is tangent to `range P`. -/
+The radii $`\delta`, $`r` and $`\rho` do not depend on $`c`, the confinement radius $`r` can be
+taken below any given $`R > 0`, and $`(z, c) \mapsto g c z` is jointly $`C^n` at every point with
+$`\|z\| \le \rho` and $`c` in the ball of radius $`\delta`. At {lean}`c₀` the graph is tangent to
+{lean}`range P`. -/
 theorem exists_localStableGraph_contDiffAt_prod {R : ℝ} (hR : 0 < R) :
     ∃ x : Λ → E, x c₀ = x₀ ∧ ∃ δ > 0, ∃ r > 0, r ≤ R ∧ ∃ ρ > 0, ∃ g : Λ → E → E, ∃ C : ℝ≥0,
       HasFDerivAt (g c₀) (0 : E →L[ℝ] E) 0 ∧
@@ -689,16 +702,18 @@ theorem exists_localStableGraph_contDiffAt_prod {R : ℝ} (hR : 0 < R) :
       (hfield c hcr ▸ hy) hmaps
 
 
-/-- **Local unstable graphs of a smooth family of vector fields depend smoothly on the
-parameter.** Under the hypotheses of `ContinuousLinearMap.exists_localStableGraph_contDiffAt_prod`,
-for `c` in a ball of radius `δ` around `c₀`, the zero `x c` of `V c` is the only one in the ball of
-radius `δ` around `x₀`, and in displacement coordinates around it the backward solutions of `V c`
-that stay in the closed ball of radius `r`, truncated by `‖z - P z‖ ≤ ρ`, are the graph over
-`range (1 - P) ∩ closedBall 0 ρ` of a map `g c` with values in `range P`, which vanishes at `0` and
-is Lipschitz with a constant independent of `c`; these solutions tend to `x c` in backward time.
-The map `(z, c) ↦ g c z` is jointly `C^n` at every point with `‖z‖ ≤ ρ` and `c` in the ball of
-radius `δ`, and at `c₀` the graph is tangent to `range (1 - P)`. The confinement radius `r` can be
-taken below any given `R > 0`. -/
+/-- *Local unstable graphs of a smooth family of vector fields depend smoothly on the parameter.*
+Under the hypotheses of {name}`ContinuousLinearMap.exists_localStableGraph_contDiffAt_prod`, for
+$`c` in a ball of radius $`\delta` around {lean}`c₀`, the zero $`x(c)` of $`V(c)` is the only one in
+the ball of radius $`\delta` around {lean}`x₀`, and in displacement coordinates around it the
+backward solutions of $`V(c)` that stay in the closed ball of radius $`r`, truncated by
+$`\|z - P z\| \le \rho`, are the graph over
+$`\operatorname{range}(1 - P) \cap \operatorname{closedBall}(0, \rho)` of a map $`g(c)` with values
+in {lean}`range P`, which vanishes at $`0` and is Lipschitz with a constant independent of $`c`;
+these solutions tend to $`x(c)` in backward time. The map $`(z, c) \mapsto g c z` is jointly $`C^n`
+at every point with $`\|z\| \le \rho` and $`c` in the ball of radius $`\delta`, and at {lean}`c₀`
+the graph is tangent to $`\operatorname{range}(1 - P)`. The confinement radius $`r` can be taken
+below any given $`R > 0`. -/
 theorem exists_localUnstableGraph_contDiffAt_prod {R : ℝ} (hR : 0 < R) :
     ∃ x : Λ → E, x c₀ = x₀ ∧ ∃ δ > 0, ∃ r > 0, r ≤ R ∧ ∃ ρ > 0, ∃ g : Λ → E → E, ∃ C : ℝ≥0,
       HasFDerivAt (g c₀) (0 : E →L[ℝ] E) 0 ∧

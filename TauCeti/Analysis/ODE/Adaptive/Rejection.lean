@@ -10,45 +10,51 @@ public import Mathlib.Data.Nat.Find
 import Mathlib.Order.Nat
 import Mathlib.Tactic.Positivity
 import TauCeti.Analysis.Real.LocalPowerBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric rejection of trial steps
 
-An adaptive one-step method tries a step, computes an error indicator for it, and accepts the
-step when the indicator is at most a threshold. A rejected trial step is multiplied by a fixed
-factor `θ`, so the trials that start from a proposal `H` are `θ ^ k * H` for `k = 0, 1, 2, ...`.
-This file studies the first accepted trial of this rejection loop for an arbitrary indicator
-`indicator : ℝ → ℝ`. No monotonicity or continuity of the indicator is assumed: the only input
-is that all sufficiently small admissible steps are accepted.
+An adaptive one-step method tries a step, computes an error indicator for it, and accepts the step
+when the indicator is at most a threshold. A rejected trial step is multiplied by a fixed factor
+$`\theta`, so the trials that start from a proposal $`H` are $`\theta^k \cdot H` for
+$`k = 0, 1, 2, \ldots`. This file studies the first accepted trial of this rejection loop for an
+arbitrary indicator $`\operatorname{indicator} : \mathbb{R} \to \mathbb{R}`. No monotonicity or
+continuity of the indicator is assumed: the only input is that all sufficiently small admissible
+steps are accepted.
 
 ## Main definitions
 
-* `TauCeti.FirstAccepted indicator threshold θ H k`: `k` is the least index whose trial is
-  accepted.
+* {forward}`TauCeti.FirstAccepted` applied to indicator, threshold, θ, $`H` and $`k`: $`k` is the
+  least index whose trial is accepted.
 
 ## Main results
 
-* `TauCeti.firstAccepted_iff`: trial `k` is accepted and each earlier trial is rejected.
-* `TauCeti.firstAccepted_iff_isLeast`: the bridge to Mathlib's `IsLeast`.
-* `TauCeti.firstAccepted_iff_nat_find_eq`, `TauCeti.firstAccepted_nat_find`,
-  `TauCeti.exists_firstAccepted_iff`: the first accepted trial is `Nat.find` of the acceptance
-  predicate, and it exists exactly when some trial is accepted.
-* `TauCeti.exists_firstAccepted`: if `0 < θ < 1`, `H > 0` and every admissible step
-  `0 < h ≤ min H δ` is accepted for some `δ > 0`, then the rejection loop terminates.
-* `TauCeti.FirstAccepted.le_of_pow_mul_le`: if `0 ≤ θ`, `0 ≤ H` and every admissible step
-  `0 < h ≤ min H δ` is accepted, then the first accepted trial comes no later than any index `m`
-  with `θ ^ m * H ≤ δ`.
-* `TauCeti.FirstAccepted.min_le_pow_mul`: if `0 ≤ θ ≤ 1` and every admissible step
-  `0 < h ≤ min H δ` is accepted, then the first accepted step is at least `min H (θ * δ)`.
-* `TauCeti.exists_firstAccepted_of_le_mul_pow`: if `0 < θ < 1`, `H > 0`, the threshold is
-  positive, and the indicator satisfies `indicator h ≤ C * h ^ r` with `r ≠ 0` for the admissible
-  steps `h ≤ B`, where `B > 0`, then the rejection loop terminates.
+* {forward}`TauCeti.firstAccepted_iff`: trial $`k` is accepted and each earlier trial is rejected.
+* {forward}`TauCeti.firstAccepted_iff_isLeast`: the bridge to Mathlib's {name}`IsLeast`.
+* {forward}`TauCeti.firstAccepted_iff_nat_find_eq`, {forward}`TauCeti.firstAccepted_nat_find`,
+  {forward}`TauCeti.exists_firstAccepted_iff`: the first accepted trial is {name}`Nat.find` of the
+  acceptance predicate, and it exists exactly when some trial is accepted.
+* {forward}`TauCeti.exists_firstAccepted`: if $`0 < \theta < 1`, $`H > 0` and every admissible step
+  $`0 < h \le \min H \delta` is accepted for some $`\delta > 0`, then the rejection loop terminates.
+* {forward}`TauCeti.FirstAccepted.le_of_pow_mul_le`: if $`0 \le \theta`, $`0 \le H` and every
+  admissible step $`0 < h \le \min H \delta` is accepted, then the first accepted trial comes no
+  later than any index $`m` with $`\theta^m \cdot H \le \delta`.
+* {forward}`TauCeti.FirstAccepted.min_le_pow_mul`: if $`0 \le \theta \le 1` and every admissible
+  step $`0 < h \le \min H \delta` is accepted, then the first accepted step is at least
+  $`\min(H, \theta \cdot \delta)`.
+* {forward}`TauCeti.exists_firstAccepted_of_le_mul_pow`: if $`0 < \theta < 1`, $`H > 0`, the
+  threshold is positive, and the indicator satisfies $`\operatorname{indicator}(h) \le C \cdot h^r`
+  with $`r \ne 0` for the admissible steps $`h \le B`, where $`B > 0`, then the rejection loop
+  terminates.
 
 ## References
 
-* E. Süli, *B6.1 Numerical Solution of Differential Equations I: Initial-value problems*,
+* E. Süli, _B6.1 Numerical Solution of Differential Equations I: Initial-value problems_,
   lecture notes, University of Oxford, 25 February 2022, Section 5: embedded error estimates and
-  local step-size proposals. <https://people.maths.ox.ac.uk/suli/nsde.pdf>
+  local step-size proposals. {url}`https://people.maths.ox.ac.uk/suli/nsde.pdf`
 -/
 
 public section
@@ -57,20 +63,20 @@ namespace TauCeti
 
 variable {indicator : ℝ → ℝ} {threshold θ H δ : ℝ} {k m : ℕ}
 
-/-- The trial `θ ^ k * H` of a geometric rejection loop that starts from the proposal `H` is the
-first accepted one: `k` is the least index `j` whose trial `θ ^ j * H` has indicator at most
-`threshold`. `TauCeti.firstAccepted_iff` restates this as acceptance of trial `k` and rejection
-of each earlier trial. -/
+/-- The trial $`\theta^k \cdot H` of a geometric rejection loop that starts from the proposal
+{lean}`H` is the first accepted one: {lean}`k` is the least index $`j` whose trial
+$`\theta^j \cdot H` has indicator at most {lean}`threshold`. {forward}`TauCeti.firstAccepted_iff`
+restates this as acceptance of trial {lean}`k` and rejection of each earlier trial. -/
 def FirstAccepted (indicator : ℝ → ℝ) (threshold θ H : ℝ) (k : ℕ) : Prop :=
   IsLeast {j : ℕ | indicator (θ ^ j * H) ≤ threshold} k
 
-/-- `FirstAccepted` is `IsLeast` of the set of accepted indices. -/
+/-- {name}`FirstAccepted` is {name}`IsLeast` of the set of accepted indices. -/
 theorem firstAccepted_iff_isLeast :
     FirstAccepted indicator threshold θ H k ↔
       IsLeast {j : ℕ | indicator (θ ^ j * H) ≤ threshold} k :=
   Iff.rfl
 
-/-- Trial `k` is the first accepted one exactly when it is accepted and each earlier trial is
+/-- Trial {lean}`k` is the first accepted one exactly when it is accepted and each earlier trial is
 rejected. -/
 theorem firstAccepted_iff :
     FirstAccepted indicator threshold θ H k ↔
@@ -91,20 +97,20 @@ theorem FirstAccepted.lt_indicator (hk : FirstAccepted indicator threshold θ H 
     (hj : j < k) : threshold < indicator (θ ^ j * H) :=
   (firstAccepted_iff.mp hk).2 j hj
 
-/-- Trial `0` is the first accepted one exactly when the proposal `H` is accepted. -/
+/-- Trial $`0` is the first accepted one exactly when the proposal {lean}`H` is accepted. -/
 @[simp]
 theorem firstAccepted_zero_iff :
     FirstAccepted indicator threshold θ H 0 ↔ indicator H ≤ threshold := by
   simp [firstAccepted_iff]
 
-/-- The first accepted trial is `Nat.find` of the acceptance predicate. -/
+/-- The first accepted trial is {name}`Nat.find` of the acceptance predicate. -/
 theorem firstAccepted_iff_nat_find_eq
     [DecidablePred fun k : ℕ => indicator (θ ^ k * H) ≤ threshold]
     (h : ∃ k : ℕ, indicator (θ ^ k * H) ≤ threshold) :
     FirstAccepted indicator threshold θ H k ↔ Nat.find h = k :=
   (Nat.isLeast_find h).isLeast_iff_eq
 
-/-- `Nat.find` of the acceptance predicate is the first accepted trial. -/
+/-- {name}`Nat.find` of the acceptance predicate is the first accepted trial. -/
 @[simp]
 theorem firstAccepted_nat_find [DecidablePred fun k : ℕ => indicator (θ ^ k * H) ≤ threshold]
     (h : ∃ k : ℕ, indicator (θ ^ k * H) ≤ threshold) :
@@ -119,9 +125,9 @@ theorem exists_firstAccepted_iff :
   classical
   exact ⟨fun ⟨k, hk⟩ => ⟨k, hk.indicator_le⟩, fun h => ⟨_, firstAccepted_nat_find h⟩⟩
 
-/-- Local termination of geometric rejection: if every admissible step `0 < h ≤ H` with `h ≤ δ`
-is accepted for some `δ > 0`, then the rejection loop that starts from `H > 0` and reduces by
-`θ ∈ (0, 1)` has a first accepted trial. -/
+/-- Local termination of geometric rejection: if every admissible step $`0 < h \le H` with
+$`h \le \delta` is accepted for some $`\delta > 0`, then the rejection loop that starts from
+$`H > 0` and reduces by $`\theta \in (0, 1)` has a first accepted trial. -/
 theorem exists_firstAccepted (hθ : 0 < θ) (hθ1 : θ < 1) (hH : 0 < H) (hδ : 0 < δ)
     (hsmall : ∀ h, 0 < h → h ≤ H → h ≤ δ → indicator h ≤ threshold) :
     ∃ k, FirstAccepted indicator threshold θ H k := by
@@ -130,8 +136,9 @@ theorem exists_firstAccepted (hθ : 0 < θ) (hθ1 : θ < 1) (hH : 0 < H) (hδ : 
   · exact mul_le_of_le_one_left hH.le (pow_le_one₀ hθ.le hθ1.le)
   · exact ((lt_div_iff₀ hH).mp hm).le
 
-/-- If `0 ≤ θ`, `0 ≤ H` and every admissible step `0 < h ≤ H` with `h ≤ δ` is accepted, then the
-first accepted trial comes no later than any index `m` with `θ ^ m * H ≤ δ`. -/
+/-- If $`0 \le \theta`, $`0 \le H` and every admissible step $`0 < h \le H` with $`h \le \delta` is
+accepted, then the first accepted trial comes no later than any index {lean}`m` with
+$`\theta^m \cdot H \le \delta`. -/
 theorem FirstAccepted.le_of_pow_mul_le (hk : FirstAccepted indicator threshold θ H k)
     (hθ : 0 ≤ θ) (hH : 0 ≤ H)
     (hsmall : ∀ h, 0 < h → h ≤ H → h ≤ δ → indicator h ≤ threshold) (hm : θ ^ m * H ≤ δ) :
@@ -153,8 +160,8 @@ theorem FirstAccepted.le_of_pow_mul_le (hk : FirstAccepted indicator threshold �
     exact (hk.lt_indicator (j := 0) (by omega)).not_ge <|
       hsmall _ (by simpa using hH0) (by simp) (by simpa using hHm.le.trans hm)
 
-/-- If `0 ≤ θ ≤ 1` and every admissible step `0 < h ≤ H` with `h ≤ δ` is accepted, then the
-first accepted trial `θ ^ k * H` is at least `min H (θ * δ)`. -/
+/-- If $`0 \le \theta \le 1` and every admissible step $`0 < h \le H` with $`h \le \delta` is
+accepted, then the first accepted trial $`\theta^k \cdot H` is at least {lean}`min H (θ * δ)`. -/
 theorem FirstAccepted.min_le_pow_mul (hk : FirstAccepted indicator threshold θ H k)
     (hθ : 0 ≤ θ) (hθ1 : θ ≤ 1)
     (hsmall : ∀ h, 0 < h → h ≤ H → h ≤ δ → indicator h ≤ threshold) :
@@ -172,9 +179,10 @@ theorem FirstAccepted.min_le_pow_mul (hk : FirstAccepted indicator threshold θ 
       _ = θ ^ (j + 1) * H := by rw [pow_succ', mul_assoc]
 
 /-- Local termination of geometric rejection for an indicator with a local power bound: if
-`0 < θ < 1`, `H > 0`, `threshold > 0` and `indicator h ≤ C * h ^ r` with `r ≠ 0` for the admissible
-steps `0 < h ≤ H` with `h ≤ B`, where `B > 0`, then the rejection loop that starts from `H` has a
-first accepted trial. -/
+$`0 < \theta < 1`, $`H > 0`, {lean}`threshold > 0` and
+$`\operatorname{indicator}(h) \le C \cdot h^r` with $`r \ne 0` for the admissible steps
+$`0 < h \le H` with $`h \le B`, where $`B > 0`, then the rejection loop that starts from {lean}`H`
+has a first accepted trial. -/
 theorem exists_firstAccepted_of_le_mul_pow {B C : ℝ} {r : ℕ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hH : 0 < H) (hB : 0 < B) (hr : r ≠ 0) (hthreshold : 0 < threshold)
     (hbound : ∀ h, 0 < h → h ≤ H → h ≤ B → indicator h ≤ C * h ^ r) :

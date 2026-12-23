@@ -29,57 +29,66 @@ import TauCeti.Analysis.ODE.Propagator.Holomorphic.Basic
 import TauCeti.Analysis.ODE.SecondOrder.Linear
 import TauCeti.Analysis.ODE.Wronskian
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hill's equation on the real line
 
-Let `Q : ℝ → ℝ` and `λ : ℂ`. This file develops the basic theory of Hill's equation
+Let $`Q : \mathbb{R} \to \mathbb{R}` and $`\lambda : \mathbb{C}`. This file develops the basic
+theory of Hill's equation
 
-  `w'' + (λ + Q(x)) w = 0`
+  $`w'' + (\lambda + Q(x)) w = 0`
 
-for `C²` functions `w : ℝ → ℂ` on `ℝ` (`TauCeti.IsHillSolution`), with continuity of `Q`
-assumed where needed:
+for $`C^2` functions $`w : \mathbb{R} \to \mathbb{C}` on $`\mathbb{R}`
+({forward}`TauCeti.IsHillSolution`), with continuity of $`Q` assumed where needed:
 
 * characteristic API, linearity, complex conjugation, real-valued reduction, translation,
-  reflection, and linear rescaling (`TauCeti.isHillSolution_comp_const_mul_iff`);
-* global existence and uniqueness from Cauchy data at any point (`TauCeti.exists_isHillSolution`,
-  `TauCeti.IsHillSolution.eq_of_eq_of_deriv_eq`), and constancy of the Wronskian
-  (`TauCeti.IsHillSolution.wronskian_eq`);
-* the fundamental pair `TauCeti.hillWI Q λ` (`w(0) = 1`, `w'(0) = 0`) and `TauCeti.hillWII Q λ`
-  (`w(0) = 0`, `w'(0) = 1`), the basis expansion (`TauCeti.IsHillSolution.eq_add`), and the unit
-  Wronskian identity (`TauCeti.hillWI_mul_deriv_hillWII_sub`);
-* Cauchy-data criteria for vanishing and proportionality (`TauCeti.IsHillSolution.eq_zero_iff`,
-  `TauCeti.IsHillSolution.eq_smul_of_eq`), expansion in any fundamental pair
-  (`TauCeti.IsHillSolution.exists_eq_smul_add_smul`), and continuity of `Q` where a solution is
-  nonzero (`TauCeti.IsHillSolution.continuousAt_of_ne_zero`) or globally from a nonzero Wronskian
-  (`TauCeti.IsHillSolution.continuous_of_wronskian_ne_zero`); these continuity results assume no
-  continuity of `Q`;
-* the period-shift formulas for a `T`-periodic potential (`TauCeti.hillWI_add_of_periodic`,
-  `TauCeti.hillWII_add_of_periodic`), their extension to arbitrary solutions and their derivatives
-  (`TauCeti.IsHillSolution.eq_add_of_periodic`, `TauCeti.IsHillSolution.deriv_eq_add_of_periodic`),
-  and the multiplier criterion in terms of Cauchy data
-  (`TauCeti.IsHillSolution.forall_add_eq_mul_iff`);
-* parity for an even potential (`TauCeti.hillWI_neg`, `TauCeti.hillWII_neg`,
-  `TauCeti.deriv_hillWI_neg`, `TauCeti.deriv_hillWII_neg`), and reality for real `λ`
-  (`TauCeti.hillWI_ofReal_im`, `TauCeti.hillWII_ofReal_im`);
-* entire dependence of `hillWI`, `hillWII` and their `x`-derivatives on `λ`
-  (`TauCeti.differentiable_hillWI`, `TauCeti.differentiable_deriv_hillWI`,
-  `TauCeti.differentiable_hillWII`, `TauCeti.differentiable_deriv_hillWII`) via the affine
-  propagator (`TauCeti.differentiable_propagator_smul_add`);
+  reflection, and linear rescaling ({forward}`TauCeti.isHillSolution_comp_const_mul_iff`);
+* global existence and uniqueness from Cauchy data at any point
+  ({forward}`TauCeti.exists_isHillSolution`,
+  {forward}`TauCeti.IsHillSolution.eq_of_eq_of_deriv_eq`), and constancy of the Wronskian
+  ({forward}`TauCeti.IsHillSolution.wronskian_eq`);
+* the fundamental pair {forward_lean (ns := TauCeti)}`hillWI Q l` ($`w(0) = 1`, $`w'(0) = 0`) and
+  {forward_lean (ns := TauCeti)}`hillWII Q l` ($`w(0) = 0`, $`w'(0) = 1`), the basis expansion
+  ({forward}`TauCeti.IsHillSolution.eq_add`), and the unit Wronskian identity
+  ({forward}`TauCeti.hillWI_mul_deriv_hillWII_sub`);
+* Cauchy-data criteria for vanishing and proportionality
+  ({forward}`TauCeti.IsHillSolution.eq_zero_iff`, {forward}`TauCeti.IsHillSolution.eq_smul_of_eq`),
+  expansion in any fundamental pair ({forward}`TauCeti.IsHillSolution.exists_eq_smul_add_smul`), and
+  continuity of $`Q` where a solution is nonzero
+  ({forward}`TauCeti.IsHillSolution.continuousAt_of_ne_zero`) or globally from a nonzero Wronskian
+  ({forward}`TauCeti.IsHillSolution.continuous_of_wronskian_ne_zero`); these continuity results
+  assume no continuity of $`Q`;
+* the period-shift formulas for a $`T`-periodic potential
+  ({forward}`TauCeti.hillWI_add_of_periodic`, {forward}`TauCeti.hillWII_add_of_periodic`), their
+  extension to arbitrary solutions and their derivatives
+  ({forward}`TauCeti.IsHillSolution.eq_add_of_periodic`,
+  {forward}`TauCeti.IsHillSolution.deriv_eq_add_of_periodic`), and the multiplier criterion in terms
+  of Cauchy data ({forward}`TauCeti.IsHillSolution.forall_add_eq_mul_iff`);
+* parity for an even potential ({forward}`TauCeti.hillWI_neg`, {forward}`TauCeti.hillWII_neg`,
+  {forward}`TauCeti.deriv_hillWI_neg`, {forward}`TauCeti.deriv_hillWII_neg`), and reality for real
+  $`\lambda` ({forward}`TauCeti.hillWI_ofReal_im`, {forward}`TauCeti.hillWII_ofReal_im`);
+* entire dependence of {forward (full := TauCeti.hillWI)}`hillWI`,
+  {forward (full := TauCeti.hillWII)}`hillWII` and their $`x`-derivatives on $`\lambda`
+  ({forward}`TauCeti.differentiable_hillWI`, {forward}`TauCeti.differentiable_deriv_hillWI`,
+  {forward}`TauCeti.differentiable_hillWII`, {forward}`TauCeti.differentiable_deriv_hillWII`) via
+  the affine propagator ({name}`TauCeti.differentiable_propagator_smul_add`);
 * variation-of-constants integral formulas
-  (`TauCeti.IsHillSolution.eq_cos_add_sin_div_sub_integral`,
-  `TauCeti.IsHillSolution.deriv_eq_neg_sin_add_cos_sub_integral`) and the uniform exponential growth
-  bounds for `|λ| ≥ 1` (`TauCeti.norm_hillWI_le`, `TauCeti.norm_hillWII_le_div`,
-  `TauCeti.norm_hillWII_le`);
-* explicit formulas when `Q = 0`, including `w_I(π, -1) = cosh π`
-  (`TauCeti.hillWI_zero_potential`, `TauCeti.hillWII_zero_potential`,
-  `TauCeti.hillWI_zero_potential_neg_one_pi`).
+  ({forward}`TauCeti.IsHillSolution.eq_cos_add_sin_div_sub_integral`,
+  {forward}`TauCeti.IsHillSolution.deriv_eq_neg_sin_add_cos_sub_integral`) and the uniform
+  exponential growth bounds for $`|\lambda| \ge 1` ({forward}`TauCeti.norm_hillWI_le`,
+  {forward}`TauCeti.norm_hillWII_le_div`, {forward}`TauCeti.norm_hillWII_le`);
+* explicit formulas when $`Q = 0`, including $`w_I(\pi, -1) = \operatorname{cosh}(\pi)`
+  ({forward}`TauCeti.hillWI_zero_potential`, {forward}`TauCeti.hillWII_zero_potential`,
+  {forward}`TauCeti.hillWI_zero_potential_neg_one_pi`).
 
 ## References
 
-* E. T. Whittaker, G. N. Watson, *A Course of Modern Analysis*, 4th ed., §19.12.
-* B. M. Levitan, I. S. Sargsjan, *Sturm–Liouville and Dirac Operators*, §1.4, §2.6.
-* NIST Digital Library of Mathematical Functions, §28.29, <https://dlmf.nist.gov/28.29>.
+* E. T. Whittaker, G. N. Watson, _A Course of Modern Analysis_, 4th ed., §19.12.
+* B. M. Levitan, I. S. Sargsjan, _Sturm–Liouville and Dirac Operators_, §1.4, §2.6.
+* NIST Digital Library of Mathematical Functions, §28.29, {url}`https://dlmf.nist.gov/28.29`.
 -/
 
 public section
@@ -93,17 +102,18 @@ section Solution
 
 variable {Q : ℝ → ℝ} {lam : ℂ} {u w : ℝ → ℂ}
 
-/-- A `C²` function `w : ℝ → ℂ` solves Hill's equation `w'' + (λ + Q(x)) w = 0` on `ℝ`. -/
+/-- A $`C^2` function $`w : \mathbb{R} \to \mathbb{C}` solves Hill's equation
+$`w'' + (\lambda + Q(x)) w = 0` on $`\mathbb{R}`. -/
 def IsHillSolution (Q : ℝ → ℝ) (lam : ℂ) (w : ℝ → ℂ) : Prop :=
   ContDiff ℝ 2 w ∧ ∀ x, deriv (deriv w) x + (lam + Q x) * w x = 0
 
-/-- Unfolding `TauCeti.IsHillSolution`. -/
+/-- Unfolding {name}`TauCeti.IsHillSolution`. -/
 theorem isHillSolution_iff :
     IsHillSolution Q lam w ↔
       ContDiff ℝ 2 w ∧ ∀ x, deriv (deriv w) x + (lam + Q x) * w x = 0 :=
   (Iff.rfl)
 
-/-- A solution of Hill's equation is `C²` on `ℝ`. -/
+/-- A solution of Hill's equation is $`C^2` on $`\mathbb{R}`. -/
 theorem IsHillSolution.contDiff (hw : IsHillSolution Q lam w) : ContDiff ℝ 2 w :=
   hw.1
 
@@ -112,37 +122,37 @@ theorem IsHillSolution.eq (hw : IsHillSolution Q lam w) (x : ℝ) :
     deriv (deriv w) x + (lam + Q x) * w x = 0 :=
   hw.2 x
 
-/-- A solution at `μ` for the potential `Q` is a solution at `μ + c` for `Q − c`. -/
+/-- A solution at {lean}`μ` for the potential {lean}`Q` is a solution at $`\mu + c` for $`Q - c`. -/
 theorem IsHillSolution.sub_potential {μ : ℂ} {w : ℝ → ℂ} (hw : IsHillSolution Q μ w)
     (c : ℝ) : IsHillSolution (fun x ↦ Q x - c) (μ + c) w :=
   isHillSolution_iff.2 ⟨hw.contDiff, fun x ↦ by push_cast; linear_combination hw.eq x⟩
 
-/-- A Hill solution is differentiable with derivative `deriv w`. -/
+/-- A Hill solution is differentiable with derivative {lean}`deriv w`. -/
 theorem IsHillSolution.hasDerivAt (hw : IsHillSolution Q lam w) (x : ℝ) :
     HasDerivAt w (deriv w x) x :=
   (hw.contDiff.contDiffOn.hasDerivAt_and_hasDerivAt_deriv isOpen_univ (mem_univ x)).1
 
-/-- The derivative of a Hill solution has derivative `-(λ + Q(x)) w(x)` at `x`. -/
+/-- The derivative of a Hill solution has derivative $`-(\lambda + Q(x)) w(x)` at {lean}`x`. -/
 theorem IsHillSolution.hasDerivAt_deriv (hw : IsHillSolution Q lam w) (x : ℝ) :
     HasDerivAt (deriv w) (-(lam + Q x) * w x) x := by
   have h := (hw.contDiff.contDiffOn.hasDerivAt_and_hasDerivAt_deriv isOpen_univ (mem_univ x)).2
   rw [iteratedDeriv_succ, iteratedDeriv_one] at h
   exact h.congr_deriv (by linear_combination hw.eq x)
 
-/-- A Hill solution is differentiable on `ℝ`. -/
+/-- A Hill solution is differentiable on $`\mathbb{R}`. -/
 theorem IsHillSolution.differentiable (hw : IsHillSolution Q lam w) : Differentiable ℝ w :=
   fun x ↦ (hw.hasDerivAt x).differentiableAt
 
-/-- The derivative of a Hill solution is differentiable on `ℝ`. -/
+/-- The derivative of a Hill solution is differentiable on $`\mathbb{R}`. -/
 theorem IsHillSolution.differentiable_deriv (hw : IsHillSolution Q lam w) :
     Differentiable ℝ (deriv w) :=
   fun x ↦ (hw.hasDerivAt_deriv x).differentiableAt
 
-/-- A Hill solution is continuous on `ℝ`. -/
+/-- A Hill solution is continuous on $`\mathbb{R}`. -/
 theorem IsHillSolution.continuous (hw : IsHillSolution Q lam w) : Continuous w :=
   hw.differentiable.continuous
 
-/-- The derivative of a Hill solution is continuous on `ℝ`. -/
+/-- The derivative of a Hill solution is continuous on $`\mathbb{R}`. -/
 theorem IsHillSolution.continuous_deriv (hw : IsHillSolution Q lam w) : Continuous (deriv w) :=
   hw.differentiable_deriv.continuous
 
@@ -152,7 +162,8 @@ theorem IsHillSolution.iteratedDeriv_two (hw : IsHillSolution Q lam w) (x : ℝ)
   rw [iteratedDeriv_succ, iteratedDeriv_one]
   linear_combination hw.eq x
 
-/-- Characterization of `TauCeti.IsHillSolution` in terms of `iteratedDeriv 2`. -/
+/-- Characterization of {name}`TauCeti.IsHillSolution` in terms of
+$`\operatorname{iteratedDeriv}(2)`. -/
 theorem isHillSolution_iff_iteratedDeriv :
     IsHillSolution Q lam w ↔
       ContDiff ℝ 2 w ∧ ∀ x, iteratedDeriv 2 w x = -(lam + Q x) * w x := by
@@ -163,8 +174,8 @@ private lemma continuousOn_neg_add_potential (hQ : Continuous Q) (lam : ℂ) :
     ContinuousOn (fun x : ℝ ↦ -(lam + (Q x : ℂ))) univ :=
   (continuousOn_const.add (Complex.continuous_ofReal.comp hQ).continuousOn).neg
 
-/-- A pair `(w, v)` solving the first-order system `w' = v`, `v' = -(λ + Q(x)) w` with continuous
-`Q` gives a `C²` Hill solution. -/
+/-- A pair $`(w, v)` solving the first-order system $`w' = v`, $`v' = -(\lambda + Q(x)) w` with
+continuous {lean}`Q` gives a $`C^2` Hill solution. -/
 theorem isHillSolution_of_hasDerivAt (hQ : Continuous Q) {v : ℝ → ℂ}
     (hw : ∀ x, HasDerivAt w (v x) x) (hv : ∀ x, HasDerivAt v (-(lam + Q x) * w x) x) :
     IsHillSolution Q lam w := by
@@ -209,30 +220,31 @@ theorem IsHillSolution.smul (c : ℂ) (hw : IsHillSolution Q lam w) :
   simp only [Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- Translating a Hill solution by `a` shifts the potential by `a`. -/
+/-- Translating a Hill solution by {lean}`a` shifts the potential by {lean}`a`. -/
 theorem IsHillSolution.comp_add (hw : IsHillSolution Q lam w) (a : ℝ) :
     IsHillSolution (fun x ↦ Q (x + a)) lam (fun x ↦ w (x + a)) := by
   refine isHillSolution_iff_iteratedDeriv.2 ⟨hw.contDiff.comp (contDiff_id.add contDiff_const),
     fun x ↦ ?_⟩
   rw [congrFun (iteratedDeriv_comp_add_const 2 w a) x, hw.iteratedDeriv_two (x + a)]
 
-/-- Translating a solution of Hill's equation by a period `T` of `Q` gives another solution. -/
+/-- Translating a solution of Hill's equation by a period {lean}`T` of {lean}`Q` gives another
+solution. -/
 theorem IsHillSolution.comp_add_of_periodic {T : ℝ} (hper : Function.Periodic Q T)
     (hw : IsHillSolution Q lam w) : IsHillSolution Q lam (fun x ↦ w (x + T)) := by
   simpa only [hper _] using hw.comp_add T
 
-/-- Reflecting `x ↦ w (-x)` transforms `Q` to `x ↦ Q (-x)`. -/
+/-- Reflecting $`x \mapsto w (-x)` transforms {lean}`Q` to $`x \mapsto Q (-x)`. -/
 theorem IsHillSolution.comp_neg (hw : IsHillSolution Q lam w) :
     IsHillSolution (fun x ↦ Q (-x)) lam (fun x ↦ w (-x)) := by
   refine isHillSolution_iff_iteratedDeriv.2 ⟨hw.contDiff.comp contDiff_neg, fun x ↦ ?_⟩
   rw [iteratedDeriv_comp_neg 2 w x, neg_one_sq, one_smul, hw.iteratedDeriv_two (-x)]
 
-/-- For an even potential `Q`, `x ↦ w (-x)` is again a solution. -/
+/-- For an even potential {lean}`Q`, $`x \mapsto w (-x)` is again a solution. -/
 theorem IsHillSolution.comp_neg_of_even (heven : ∀ x, Q (-x) = Q x)
     (hw : IsHillSolution Q lam w) : IsHillSolution Q lam (fun x ↦ w (-x)) := by
   simpa only [heven] using hw.comp_neg
 
-/-- Reflecting `x ↦ w (a - x)` transforms `Q` to `x ↦ Q (a - x)`. -/
+/-- Reflecting $`x \mapsto w (a - x)` transforms {lean}`Q` to $`x \mapsto Q (a - x)`. -/
 theorem IsHillSolution.comp_const_sub (hw : IsHillSolution Q lam w) (a : ℝ) :
     IsHillSolution (fun x ↦ Q (a - x)) lam (fun x ↦ w (a - x)) := by
   refine isHillSolution_iff_iteratedDeriv.2 ⟨hw.contDiff.comp (contDiff_const.sub contDiff_id),
@@ -240,7 +252,8 @@ theorem IsHillSolution.comp_const_sub (hw : IsHillSolution Q lam w) (a : ℝ) :
   rw [congrFun (iteratedDeriv_comp_const_sub 2 w a) x, neg_one_sq, one_smul,
     hw.iteratedDeriv_two (a - x)]
 
-/-- Rescaling the independent variable by `c : ℝ` rescales `λ` and `Q(c ·)` by `c²`. -/
+/-- Rescaling the independent variable by $`c : \mathbb{R}` rescales $`\lambda` and $`Q(c \cdot)` by
+$`c^2`. -/
 theorem IsHillSolution.comp_const_mul (hw : IsHillSolution Q lam w) (c : ℝ) :
     IsHillSolution (fun x ↦ c ^ 2 * Q (c * x)) ((c : ℂ) ^ 2 * lam) (fun x ↦ w (c * x)) := by
   refine isHillSolution_iff_iteratedDeriv.2 ⟨hw.contDiff.comp (contDiff_const.mul contDiff_id),
@@ -250,8 +263,8 @@ theorem IsHillSolution.comp_const_mul (hw : IsHillSolution Q lam w) (c : ℝ) :
   push_cast
   ring
 
-/-- For `c ≠ 0`, `w` solves Hill's equation for `(λ, Q)` if and only if `x ↦ w (c * x)` solves
-Hill's equation for `(c² λ, c² Q(c ·))`. -/
+/-- For $`c \ne 0`, {lean}`w` solves Hill's equation for $`(\lambda, Q)` if and only if
+{lean}`fun x ↦ w (c * x)` solves Hill's equation for $`(c^2 \lambda, c^2 Q(c \cdot))`. -/
 theorem isHillSolution_comp_const_mul_iff {c : ℝ} (hc : c ≠ 0) :
     IsHillSolution (fun x ↦ c ^ 2 * Q (c * x)) ((c : ℂ) ^ 2 * lam) (fun x ↦ w (c * x)) ↔
       IsHillSolution Q lam w := by
@@ -264,7 +277,8 @@ theorem isHillSolution_comp_const_mul_iff {c : ℝ} (hc : c ≠ 0) :
   have hlam : (c⁻¹ : ℂ) ^ 2 * ((c : ℂ) ^ 2 * lam) = lam := by field_simp
   simpa only [hQ, hw, hlam, Complex.ofReal_inv] using hinv
 
-/-- Complex conjugation maps a solution for `λ` to a solution for `star λ`. -/
+/-- Complex conjugation maps a solution for $`\lambda` to a solution for
+$`\operatorname{star}(\lambda)`. -/
 theorem IsHillSolution.star (hw : IsHillSolution Q lam w) :
     IsHillSolution Q (star lam) (fun x ↦ star (w x)) := by
   refine ⟨Complex.conjCLE.toContinuousLinearMap.contDiff.comp hw.contDiff, fun x ↦ ?_⟩
@@ -274,8 +288,9 @@ theorem IsHillSolution.star (hw : IsHillSolution Q lam w) :
   have h := congrArg Star.star (hw.eq x)
   simpa [star_add, star_mul, mul_comm] using h
 
-/-- A real-valued function `w : ℝ → ℝ` lifts to a Hill solution for real `λ` if and only if
-it is `C²` and satisfies `w'' + (λ + Q(x)) w = 0` in `ℝ`. -/
+/-- A real-valued function $`w : \mathbb{R} \to \mathbb{R}` lifts to a Hill solution for real
+$`\lambda` if and only if it is $`C^2` and satisfies $`w'' + (\lambda + Q(x)) w = 0` in
+$`\mathbb{R}`. -/
 theorem isHillSolution_ofReal_iff (lam : ℝ) (w : ℝ → ℝ) :
     IsHillSolution Q (lam : ℂ) (fun x ↦ (w x : ℂ)) ↔
       ContDiff ℝ 2 w ∧ ∀ x, deriv (deriv w) x + (lam + Q x) * w x = 0 := by
@@ -311,9 +326,9 @@ section ExistenceUniqueness
 
 variable {Q : ℝ → ℝ} {lam : ℂ} {u w : ℝ → ℂ}
 
-/-- **Existence of Hill solutions.** For continuous `Q : ℝ → ℝ`, any `λ : ℂ`, basepoint
-`x₀ : ℝ`, and initial data `(w₀, w₁)`, there is a global `C²` solution satisfying
-`w(x₀) = w₀` and `w'(x₀) = w₁`. -/
+/-- *Existence of Hill solutions.* For continuous $`Q : \mathbb{R} \to \mathbb{R}`, any
+$`\lambda : \mathbb{C}`, basepoint $`x_0 : \mathbb{R}`, and initial data $`(w_0, w_1)`, there is a
+global $`C^2` solution satisfying $`w(x_0) = w_0` and $`w'(x_0) = w_1`. -/
 theorem exists_isHillSolution (hQ : Continuous Q) (lam : ℂ) (x₀ : ℝ) (w₀ w₁ : ℂ) :
     ∃ w, IsHillSolution Q lam w ∧ w x₀ = w₀ ∧ deriv w x₀ = w₁ := by
   obtain ⟨w, hwc, hweq, h0, h1⟩ := exists_contDiffOn_iteratedDeriv_eq_mul isOpen_univ
@@ -322,8 +337,8 @@ theorem exists_isHillSolution (hQ : Continuous Q) (lam : ℂ) (x₀ : ℝ) (w₀
     ⟨contDiffOn_univ.1 hwc, fun x ↦ ?_⟩, h0, h1⟩
   simpa [neg_mul] using hweq x (mem_univ x)
 
-/-- **Uniqueness of Hill solutions.** If `Q` is continuous, two solutions agreeing in value and
-derivative at some point `x₀` are equal everywhere on `ℝ`. -/
+/-- *Uniqueness of Hill solutions.* If {lean}`Q` is continuous, two solutions agreeing in value and
+derivative at some point {lean}`x₀` are equal everywhere on $`\mathbb{R}`. -/
 theorem IsHillSolution.eq_of_eq_of_deriv_eq (hQ : Continuous Q) (hu : IsHillSolution Q lam u)
     (hw : IsHillSolution Q lam w) {x₀ : ℝ} (h₀ : u x₀ = w x₀)
     (h₁ : deriv u x₀ = deriv w x₀) : u = w := by
@@ -340,8 +355,8 @@ theorem IsHillSolution.eq_zero_of_eq_zero (hQ : Continuous Q) (hw : IsHillSoluti
     {x₀ : ℝ} (h₀ : w x₀ = 0) (h₁ : deriv w x₀ = 0) : w = 0 :=
   hw.eq_of_eq_of_deriv_eq hQ (isHillSolution_zero Q lam) h₀ (by simpa using h₁)
 
-/-- **Constancy of the Wronskian.** The Wronskian `u w' - u' w` of two Hill solutions is
-independent of `x`, with no regularity assumption on `Q`. -/
+/-- *Constancy of the Wronskian.* The Wronskian $`u w' - u' w` of two Hill solutions is
+independent of {lean}`x`, with no regularity assumption on {lean}`Q`. -/
 theorem IsHillSolution.wronskian_eq (hu : IsHillSolution Q lam u)
     (hw : IsHillSolution Q lam w) (x y : ℝ) :
     u x * deriv w x - deriv u x * w x = u y * deriv w y - deriv u y * w y := by
@@ -351,9 +366,10 @@ theorem IsHillSolution.wronskian_eq (hu : IsHillSolution Q lam u)
     isPreconnected_univ huq.1.contDiffOn (fun t _ ↦ by simpa [neg_mul] using huq.2 t)
     hwq.1.contDiffOn (fun t _ ↦ by simpa [neg_mul] using hwq.2 t) (mem_univ x) (mem_univ y)
 
-/-- **The Wronskian of solutions at two values of `λ`.** For a solution `u` of Hill's equation at
-`λ` and a solution `w` at `μ`, `(u w′ − u′ w)′ = (λ − μ) u w`, so
-`[u w′ − u′ w]ₐᵇ = (λ − μ) ∫ₐᵇ u w`. No regularity of `Q` is needed. -/
+/-- *The Wronskian of solutions at two values of $`\lambda`.* For a solution {lean}`u` of Hill's
+equation at $`\lambda` and a solution {lean}`w` at {lean}`μ`,
+$`(u w' - u' w)' = (\lambda - \mu) u w`, so $`[u w' - u' w]_a^b = (\lambda - \mu) \int_a^b u w`. No
+regularity of {lean}`Q` is needed. -/
 theorem IsHillSolution.wronskian_sub_wronskian_eq_integral {lam μ : ℂ} {u w : ℝ → ℂ}
     (hu : IsHillSolution Q lam u) (hw : IsHillSolution Q μ w) (a b : ℝ) :
     u b * deriv w b - deriv u b * w b - (u a * deriv w a - deriv u a * w a) =
@@ -371,28 +387,28 @@ end ExistenceUniqueness
 
 section BasicSolutions
 
-/-- For continuous `Q`, the basic solution `w_I(x, λ)` of Hill's equation satisfying `w(0) = 1`
-and `w'(0) = 0`. When `Q` is not continuous, the value is unspecified (an arbitrary solution with
-these Cauchy data if one exists, and `0` otherwise). -/
+/-- For continuous {lean}`Q`, the basic solution $`w_I(x, \lambda)` of Hill's equation satisfying
+$`w(0) = 1` and $`w'(0) = 0`. When {lean}`Q` is not continuous, the value is unspecified (an
+arbitrary solution with these Cauchy data if one exists, and $`0` otherwise). -/
 noncomputable def hillWI (Q : ℝ → ℝ) (lam : ℂ) : ℝ → ℂ :=
   open scoped Classical in
   if h : ∃ w, IsHillSolution Q lam w ∧ w 0 = 1 ∧ deriv w 0 = 0 then h.choose else 0
 
-/-- For continuous `Q`, the basic solution `w_II(x, λ)` of Hill's equation satisfying `w(0) = 0`
-and `w'(0) = 1`. When `Q` is not continuous, the value is unspecified (an arbitrary solution with
-these Cauchy data if one exists, and `0` otherwise). -/
+/-- For continuous {lean}`Q`, the basic solution $`w_{II}(x, \lambda)` of Hill's equation satisfying
+$`w(0) = 0` and $`w'(0) = 1`. When {lean}`Q` is not continuous, the value is unspecified (an
+arbitrary solution with these Cauchy data if one exists, and $`0` otherwise). -/
 noncomputable def hillWII (Q : ℝ → ℝ) (lam : ℂ) : ℝ → ℂ :=
   open scoped Classical in
   if h : ∃ w, IsHillSolution Q lam w ∧ w 0 = 0 ∧ deriv w 0 = 1 then h.choose else 0
 
-/-- Definition of `TauCeti.hillWI`. -/
+/-- Definition of {name}`TauCeti.hillWI`. -/
 theorem hillWI_def (Q : ℝ → ℝ) (lam : ℂ) :
     hillWI Q lam =
       (open scoped Classical in
         if h : ∃ w, IsHillSolution Q lam w ∧ w 0 = 1 ∧ deriv w 0 = 0 then h.choose else 0) :=
   (rfl)
 
-/-- Definition of `TauCeti.hillWII`. -/
+/-- Definition of {name}`TauCeti.hillWII`. -/
 theorem hillWII_def (Q : ℝ → ℝ) (lam : ℂ) :
     hillWII Q lam =
       (open scoped Classical in
@@ -401,7 +417,7 @@ theorem hillWII_def (Q : ℝ → ℝ) (lam : ℂ) :
 
 variable {Q : ℝ → ℝ}
 
-/-- `hillWI Q λ` solves Hill's equation. -/
+/-- {lean}`hillWI Q lam` solves Hill's equation. -/
 theorem isHillSolution_hillWI (Q : ℝ → ℝ) (lam : ℂ) : IsHillSolution Q lam (hillWI Q lam) := by
   classical
   rw [hillWI_def]
@@ -409,7 +425,7 @@ theorem isHillSolution_hillWI (Q : ℝ → ℝ) (lam : ℂ) : IsHillSolution Q l
   · exact h.choose_spec.1
   · exact isHillSolution_zero Q lam
 
-/-- `hillWII Q λ` solves Hill's equation. -/
+/-- {lean}`hillWII Q lam` solves Hill's equation. -/
 theorem isHillSolution_hillWII (Q : ℝ → ℝ) (lam : ℂ) : IsHillSolution Q lam (hillWII Q lam) := by
   classical
   rw [hillWII_def]
@@ -417,7 +433,7 @@ theorem isHillSolution_hillWII (Q : ℝ → ℝ) (lam : ℂ) : IsHillSolution Q 
   · exact h.choose_spec.1
   · exact isHillSolution_zero Q lam
 
-/-- Initial value `w_I(0, λ) = 1`. -/
+/-- Initial value $`w_I(0, \lambda) = 1`. -/
 @[simp]
 theorem hillWI_zero (hQ : Continuous Q) (lam : ℂ) : hillWI Q lam 0 = 1 := by
   classical
@@ -425,7 +441,7 @@ theorem hillWI_zero (hQ : Continuous Q) (lam : ℂ) : hillWI Q lam 0 = 1 := by
   rw [hillWI_def, dite_eq_left hex]
   exact hex.choose_spec.2.1
 
-/-- Initial derivative `w_I'(0, λ) = 0`. -/
+/-- Initial derivative $`w_I'(0, \lambda) = 0`. -/
 @[simp]
 theorem deriv_hillWI_zero (Q : ℝ → ℝ) (lam : ℂ) : deriv (hillWI Q lam) 0 = 0 := by
   classical
@@ -434,7 +450,7 @@ theorem deriv_hillWI_zero (Q : ℝ → ℝ) (lam : ℂ) : deriv (hillWI Q lam) 0
   · exact h.choose_spec.2.2
   · simp
 
-/-- Initial value `w_II(0, λ) = 0`. -/
+/-- Initial value $`w_{II}(0, \lambda) = 0`. -/
 @[simp]
 theorem hillWII_zero (Q : ℝ → ℝ) (lam : ℂ) : hillWII Q lam 0 = 0 := by
   classical
@@ -443,7 +459,7 @@ theorem hillWII_zero (Q : ℝ → ℝ) (lam : ℂ) : hillWII Q lam 0 = 0 := by
   · exact h.choose_spec.2.1
   · simp
 
-/-- Initial derivative `w_II'(0, λ) = 1`. -/
+/-- Initial derivative $`w_{II}'(0, \lambda) = 1`. -/
 @[simp]
 theorem deriv_hillWII_zero (hQ : Continuous Q) (lam : ℂ) : deriv (hillWII Q lam) 0 = 1 := by
   classical
@@ -451,21 +467,21 @@ theorem deriv_hillWII_zero (hQ : Continuous Q) (lam : ℂ) : deriv (hillWII Q la
   rw [hillWII_def, dite_eq_left hex]
   exact hex.choose_spec.2.2
 
-/-- Uniqueness characterization of `hillWI`: any Hill solution with `w(0) = 1`, `w'(0) = 0` equals
-`hillWI Q λ`. -/
+/-- Uniqueness characterization of {name}`hillWI`: any Hill solution with $`w(0) = 1`, $`w'(0) = 0`
+equals {lean}`hillWI Q lam`. -/
 theorem eq_hillWI (hQ : Continuous Q) {lam : ℂ} {w : ℝ → ℂ} (hw : IsHillSolution Q lam w)
     (h0 : w 0 = 1) (h1 : deriv w 0 = 0) : w = hillWI Q lam :=
   hw.eq_of_eq_of_deriv_eq hQ (isHillSolution_hillWI Q lam)
     (by rw [h0, hillWI_zero hQ]) (by rw [h1, deriv_hillWI_zero])
 
-/-- Uniqueness characterization of `hillWII`: any Hill solution with `w(0) = 0`, `w'(0) = 1` equals
-`hillWII Q λ`. -/
+/-- Uniqueness characterization of {name}`hillWII`: any Hill solution with $`w(0) = 0`, $`w'(0) = 1`
+equals {lean}`hillWII Q lam`. -/
 theorem eq_hillWII (hQ : Continuous Q) {lam : ℂ} {w : ℝ → ℂ} (hw : IsHillSolution Q lam w)
     (h0 : w 0 = 0) (h1 : deriv w 0 = 1) : w = hillWII Q lam :=
   hw.eq_of_eq_of_deriv_eq hQ (isHillSolution_hillWII Q lam)
     (by rw [h0, hillWII_zero]) (by rw [h1, deriv_hillWII_zero hQ])
 
-/-- **Basis expansion.** Every solution of Hill's equation is `w(0) w_I + w'(0) w_II`. -/
+/-- *Basis expansion.* Every solution of Hill's equation is $`w(0) w_I + w'(0) w_{II}`. -/
 theorem IsHillSolution.eq_add (hQ : Continuous Q) {lam : ℂ} {w : ℝ → ℂ}
     (hw : IsHillSolution Q lam w) (x : ℝ) :
     w x = w 0 * hillWI Q lam x + deriv w 0 * hillWII Q lam x := by
@@ -489,14 +505,14 @@ section CauchyData
 variable {Q : ℝ → ℝ} {lam : ℂ} {u v w : ℝ → ℂ}
 
 /-- The derivative of a Hill solution in terms of the basic solutions:
-`w'(x) = w(0) w_I'(x) + w'(0) w_II'(x)`. -/
+$`w'(x) = w(0) w_I'(x) + w'(0) w_{II}'(x)`. -/
 theorem IsHillSolution.deriv_eq_add (hQ : Continuous Q) (hw : IsHillSolution Q lam w) (x : ℝ) :
     deriv w x = w 0 * deriv (hillWI Q lam) x + deriv w 0 * deriv (hillWII Q lam) x := by
   conv_lhs => rw [funext (hw.eq_add hQ)]
   exact ((((isHillSolution_hillWI Q lam).hasDerivAt x).const_mul (w 0)).add
     (((isHillSolution_hillWII Q lam).hasDerivAt x).const_mul (deriv w 0))).deriv
 
-/-- A Hill solution vanishes identically iff its Cauchy data at `0` vanish. -/
+/-- A Hill solution vanishes identically iff its Cauchy data at $`0` vanish. -/
 theorem IsHillSolution.eq_zero_iff (hQ : Continuous Q) (hw : IsHillSolution Q lam w) :
     w = 0 ↔ w 0 = 0 ∧ deriv w 0 = 0 :=
   ⟨fun h ↦ by simp [h], fun h ↦ hw.eq_zero_of_eq_zero hQ h.1 h.2⟩
@@ -515,7 +531,7 @@ theorem IsHillSolution.continuousAt_of_ne_zero (hw : IsHillSolution Q lam w) {x 
   simp
 
 /-- If two Hill solutions have nonzero Wronskian, the potential is continuous: at a point where
-`Q` is discontinuous every solution vanishes. -/
+{lean}`Q` is discontinuous every solution vanishes. -/
 theorem IsHillSolution.continuous_of_wronskian_ne_zero (hu : IsHillSolution Q lam u)
     (hw : IsHillSolution Q lam w) (hW : u 0 * deriv w 0 - deriv u 0 * w 0 ≠ 0) :
     Continuous Q := by
@@ -526,14 +542,15 @@ theorem IsHillSolution.continuous_of_wronskian_ne_zero (hu : IsHillSolution Q la
     ring
   · exact hu.continuousAt_of_ne_zero hx
 
-/-- Two Hill solutions with proportional Cauchy data at `0` are proportional. -/
+/-- Two Hill solutions with proportional Cauchy data at $`0` are proportional. -/
 theorem IsHillSolution.eq_smul_of_eq (hQ : Continuous Q) (hu : IsHillSolution Q lam u)
     (hw : IsHillSolution Q lam w) {k : ℂ} (h₀ : w 0 = k * u 0)
     (h₁ : deriv w 0 = k * deriv u 0) : w = k • u :=
   hw.eq_of_eq_of_deriv_eq hQ (hu.smul k) h₀
     (by rw [h₁, deriv_const_smul _ (hu.differentiable 0), smul_eq_mul])
 
-/-- The combination `a w_I + b w_II` has derivative `b` at `0`; its value at `0` is `a`. -/
+/-- The combination $`a w_I + b w_{II}` has derivative {lean}`b` at $`0`; its value at $`0` is
+{lean}`a`. -/
 theorem deriv_smul_hillWI_add_smul_hillWII_zero (hQ : Continuous Q) (a b : ℂ) :
     deriv (a • hillWI Q lam + b • hillWII Q lam) 0 = b := by
   have hd : HasDerivAt (a • hillWI Q lam + b • hillWII Q lam)
@@ -559,7 +576,7 @@ theorem IsHillSolution.exists_eq_smul_of_wronskian_eq_zero (hQ : Continuous Q)
     field_simp
     linear_combination hW
 
-/-- **Fundamental pairs.** If two Hill solutions have nonzero Wronskian, every solution is a
+/-- *Fundamental pairs.* If two Hill solutions have nonzero Wronskian, every solution is a
 linear combination of them. -/
 theorem IsHillSolution.exists_eq_smul_add_smul (hu : IsHillSolution Q lam u)
     (hw : IsHillSolution Q lam w) (hW : u 0 * deriv w 0 - deriv u 0 * w 0 ≠ 0)
@@ -580,8 +597,8 @@ theorem IsHillSolution.exists_eq_smul_add_smul (hu : IsHillSolution Q lam u)
     field_simp
     ring
 
-/-- Two nonzero Hill solutions with distinct multipliers along the same map `f` (for instance a
-shift `x ↦ x + T` or a reflection) have nonzero Wronskian. -/
+/-- Two nonzero Hill solutions with distinct multipliers along the same map {lean}`f` (for instance
+a shift $`x \mapsto x + T` or a reflection) have nonzero Wronskian. -/
 theorem IsHillSolution.wronskian_ne_zero_of_ne (hQ : Continuous Q) (hu : IsHillSolution Q lam u)
     (hw : IsHillSolution Q lam w) (hu0 : u ≠ 0) (hw0 : w ≠ 0) {f : ℝ → ℝ} {ρ σ : ℂ} (hρσ : ρ ≠ σ)
     (hmu : ∀ x, u (f x) = ρ * u x) (hmw : ∀ x, w (f x) = σ * w x) :
@@ -596,7 +613,7 @@ theorem IsHillSolution.wronskian_ne_zero_of_ne (hQ : Continuous Q) (hu : IsHillS
   simp only [Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at hx
   exact hx ((mul_eq_zero.1 hk).resolve_left (sub_ne_zero.2 hρσ))
 
-/-- If two Hill solutions with nonzero Wronskian both satisfy `w(x + T) = s w(x)`, so does every
+/-- If two Hill solutions with nonzero Wronskian both satisfy $`w(x + T) = s w(x)`, so does every
 solution. -/
 theorem IsHillSolution.forall_add_eq_mul_of_wronskian_ne_zero (hu : IsHillSolution Q lam u)
     (hw : IsHillSolution Q lam w)
@@ -607,23 +624,23 @@ theorem IsHillSolution.forall_add_eq_mul_of_wronskian_ne_zero (hu : IsHillSoluti
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hmu, hmw]
   ring
 
-/-- **Shift by a period.** If `Q` has period `T`, every solution satisfies
-`w(x + T) = w(T) w_I(x) + w'(T) w_II(x)`. -/
+/-- *Shift by a period.* If {lean}`Q` has period {lean}`T`, every solution satisfies
+$`w(x + T) = w(T) w_I(x) + w'(T) w_{II}(x)`. -/
 theorem IsHillSolution.eq_add_of_periodic (hQ : Continuous Q) {T : ℝ}
     (hper : Function.Periodic Q T) (hw : IsHillSolution Q lam w) (x : ℝ) :
     w (x + T) = w T * hillWI Q lam x + deriv w T * hillWII Q lam x := by
   simpa only [zero_add, deriv_comp_add_const] using (hw.comp_add_of_periodic hper).eq_add hQ x
 
-/-- **Shift by a period, derivative.** If `Q` has period `T`, every solution satisfies
-`w'(x + T) = w(T) w_I'(x) + w'(T) w_II'(x)`. -/
+/-- *Shift by a period, derivative.* If {lean}`Q` has period {lean}`T`, every solution satisfies
+$`w'(x + T) = w(T) w_I'(x) + w'(T) w_{II}'(x)`. -/
 theorem IsHillSolution.deriv_eq_add_of_periodic (hQ : Continuous Q) {T : ℝ}
     (hper : Function.Periodic Q T) (hw : IsHillSolution Q lam w) (x : ℝ) :
     deriv w (x + T) = w T * deriv (hillWI Q lam) x + deriv w T * deriv (hillWII Q lam) x := by
   simpa only [zero_add, deriv_comp_add_const] using
     (hw.comp_add_of_periodic hper).deriv_eq_add hQ x
 
-/-- A solution satisfies `w(x + T) = ρ w(x)` for all `x` iff its Cauchy data at `T` are `ρ`
-times its Cauchy data at `0`. -/
+/-- A solution satisfies $`w(x + T) = \rho w(x)` for all $`x` iff its Cauchy data at {lean}`T` are
+{lean}`ρ` times its Cauchy data at $`0`. -/
 theorem IsHillSolution.forall_add_eq_mul_iff (hQ : Continuous Q) {T : ℝ}
     (hper : Function.Periodic Q T) (hw : IsHillSolution Q lam w) (ρ : ℂ) :
     (∀ x, w (x + T) = ρ * w x) ↔ w T = ρ * w 0 ∧ deriv w T = ρ * deriv w 0 := by
@@ -637,31 +654,31 @@ theorem IsHillSolution.forall_add_eq_mul_iff (hQ : Continuous Q) {T : ℝ}
 
 end CauchyData
 
-/-- **Unit Wronskian of the basic solutions.** `w_I w_II' - w_I' w_II = 1`, with no periodicity
-needed on `Q`. -/
+/-- *Unit Wronskian of the basic solutions.* $`w_I w_{II}' - w_I' w_{II} = 1`, with no periodicity
+needed on {lean}`Q`. -/
 theorem hillWI_mul_deriv_hillWII_sub (hQ : Continuous Q) (lam : ℂ) (x : ℝ) :
     hillWI Q lam x * deriv (hillWII Q lam) x - deriv (hillWI Q lam) x * hillWII Q lam x = 1 := by
   rw [(isHillSolution_hillWI Q lam).wronskian_eq (isHillSolution_hillWII Q lam) x 0,
     hillWI_zero hQ, deriv_hillWII_zero hQ, deriv_hillWI_zero, hillWII_zero]
   ring
 
-/-- **Period shift of `w_I`** (DLMF 28.29.4 for general period `T`):
-`w_I(x + T) = w_I(T) w_I(x) + w_I'(T) w_II(x)`. -/
+/-- *Period shift of $`w_I`* (DLMF 28.29.4 for general period {lean}`T`):
+$`w_I(x + T) = w_I(T) w_I(x) + w_I'(T) w_{II}(x)`. -/
 theorem hillWI_add_of_periodic (hQ : Continuous Q) {T : ℝ} (hper : Function.Periodic Q T)
     (lam : ℂ) (x : ℝ) :
     hillWI Q lam (x + T) =
       hillWI Q lam T * hillWI Q lam x + deriv (hillWI Q lam) T * hillWII Q lam x :=
   (isHillSolution_hillWI Q lam).eq_add_of_periodic hQ hper x
 
-/-- **Period shift of `w_II`** (DLMF 28.29.5 for general period `T`):
-`w_II(x + T) = w_II(T) w_I(x) + w_II'(T) w_II(x)`. -/
+/-- *Period shift of $`w_{II}`* (DLMF 28.29.5 for general period {lean}`T`):
+$`w_{II}(x + T) = w_{II}(T) w_I(x) + w_{II}'(T) w_{II}(x)`. -/
 theorem hillWII_add_of_periodic (hQ : Continuous Q) {T : ℝ} (hper : Function.Periodic Q T)
     (lam : ℂ) (x : ℝ) :
     hillWII Q lam (x + T) =
       hillWII Q lam T * hillWI Q lam x + deriv (hillWII Q lam) T * hillWII Q lam x :=
   (isHillSolution_hillWII Q lam).eq_add_of_periodic hQ hper x
 
-/-- For an even potential, `w_I(-x, λ) = w_I(x, λ)`. -/
+/-- For an even potential, $`w_I(-x, \lambda) = w_I(x, \lambda)`. -/
 theorem hillWI_neg (hQ : Continuous Q) (heven : ∀ x, Q (-x) = Q x) (lam : ℂ) (x : ℝ) :
     hillWI Q lam (-x) = hillWI Q lam x := by
   have hs := (isHillSolution_hillWI Q lam).comp_neg_of_even heven
@@ -669,7 +686,7 @@ theorem hillWI_neg (hQ : Continuous Q) (heven : ∀ x, Q (-x) = Q x) (lam : ℂ)
     rw [deriv_comp_neg, neg_zero, deriv_hillWI_zero, neg_zero]
   exact congrFun (eq_hillWI hQ hs (by simp [hillWI_zero hQ]) h1) x
 
-/-- For an even potential, `w_II(-x, λ) = -w_II(x, λ)`. -/
+/-- For an even potential, $`w_{II}(-x, \lambda) = -w_{II}(x, \lambda)`. -/
 theorem hillWII_neg (hQ : Continuous Q) (heven : ∀ x, Q (-x) = Q x) (lam : ℂ) (x : ℝ) :
     hillWII Q lam (-x) = -hillWII Q lam x := by
   have hs := ((isHillSolution_hillWII Q lam).comp_neg_of_even heven).neg
@@ -679,14 +696,14 @@ theorem hillWII_neg (hQ : Continuous Q) (heven : ∀ x, Q (-x) = Q x) (lam : ℂ
     rw [hneg, deriv.neg, deriv_comp_neg, neg_zero, neg_neg, deriv_hillWII_zero hQ]
   exact neg_eq_iff_eq_neg.mp (congrFun (eq_hillWII hQ hs (by simp) h1) x)
 
-/-- For a continuous even potential, `w_I'` is odd: `w_I'(-x) = -w_I'(x)`. -/
+/-- For a continuous even potential, $`w_I'` is odd: $`w_I'(-x) = -w_I'(x)`. -/
 theorem deriv_hillWI_neg (hQ : Continuous Q) (heven : ∀ x, Q (-x) = Q x) (lam : ℂ) (x : ℝ) :
     deriv (hillWI Q lam) (-x) = -deriv (hillWI Q lam) x := by
   have h := congrArg (fun f ↦ deriv f x) (funext (hillWI_neg hQ heven lam))
   simp only [deriv_comp_neg] at h
   rw [← h, neg_neg]
 
-/-- For a continuous even potential, `w_II'` is even: `w_II'(-x) = w_II'(x)`. -/
+/-- For a continuous even potential, $`w_{II}'` is even: $`w_{II}'(-x) = w_{II}'(x)`. -/
 theorem deriv_hillWII_neg (hQ : Continuous Q) (heven : ∀ x, Q (-x) = Q x) (lam : ℂ) (x : ℝ) :
     deriv (hillWII Q lam) (-x) = deriv (hillWII Q lam) x := by
   have h := congrArg (fun f ↦ deriv f x) (funext fun y ↦
@@ -694,7 +711,7 @@ theorem deriv_hillWII_neg (hQ : Continuous Q) (heven : ∀ x, Q (-x) = Q x) (lam
   simp only [deriv_comp_neg, deriv.neg] at h
   exact neg_injective h
 
-/-- Conjugation symmetry of `w_I`: `w_I(x, conj λ) = conj (w_I(x, λ))`. -/
+/-- Conjugation symmetry of $`w_I`: $`w_I(x, \overline{\lambda}) = \overline{w_I(x, \lambda)}`. -/
 theorem hillWI_star (hQ : Continuous Q) (lam : ℂ) (x : ℝ) :
     hillWI Q (star lam) x = star (hillWI Q lam x) := by
   have hs := (isHillSolution_hillWI Q lam).star
@@ -702,7 +719,8 @@ theorem hillWI_star (hQ : Continuous Q) (lam : ℂ) (x : ℝ) :
     rw [deriv.star, deriv_hillWI_zero, star_zero]
   exact (congrFun (eq_hillWI hQ hs (by simp [hillWI_zero hQ]) hd) x).symm
 
-/-- Conjugation symmetry of `w_II`: `w_II(x, conj λ) = conj (w_II(x, λ))`. -/
+/-- Conjugation symmetry of $`w_{II}`:
+$`w_{II}(x, \overline{\lambda}) = \overline{w_{II}(x, \lambda)}`. -/
 theorem hillWII_star (hQ : Continuous Q) (lam : ℂ) (x : ℝ) :
     hillWII Q (star lam) x = star (hillWII Q lam x) := by
   have hs := (isHillSolution_hillWII Q lam).star
@@ -710,34 +728,34 @@ theorem hillWII_star (hQ : Continuous Q) (lam : ℂ) (x : ℝ) :
     rw [deriv.star, deriv_hillWII_zero hQ, star_one]
   exact (congrFun (eq_hillWII hQ hs (by simp) hd) x).symm
 
-/-- For real `λ`, `star (w_I(x, λ)) = w_I(x, λ)`. -/
+/-- For real $`\lambda`, $`\operatorname{star}(w_I(x, \lambda)) = w_I(x, \lambda)`. -/
 theorem star_hillWI_ofReal (hQ : Continuous Q) (lam x : ℝ) :
     star (hillWI Q lam x) = hillWI Q lam x := by
   simpa only [Complex.star_def, Complex.conj_ofReal] using (hillWI_star hQ lam x).symm
 
-/-- For real `λ`, `star (w_II(x, λ)) = w_II(x, λ)`. -/
+/-- For real $`\lambda`, $`\operatorname{star}(w_{II}(x, \lambda)) = w_{II}(x, \lambda)`. -/
 theorem star_hillWII_ofReal (hQ : Continuous Q) (lam x : ℝ) :
     star (hillWII Q lam x) = hillWII Q lam x := by
   simpa only [Complex.star_def, Complex.conj_ofReal] using (hillWII_star hQ lam x).symm
 
-/-- For real `λ`, `w_I(x, λ)` is real. -/
+/-- For real $`\lambda`, $`w_I(x, \lambda)` is real. -/
 @[simp]
 theorem hillWI_ofReal_im (hQ : Continuous Q) (lam x : ℝ) : (hillWI Q lam x).im = 0 := by
   rw [← Complex.conj_eq_iff_im, ← Complex.star_def, star_hillWI_ofReal hQ]
 
-/-- For real `λ`, `w_II(x, λ)` is real. -/
+/-- For real $`\lambda`, $`w_{II}(x, \lambda)` is real. -/
 @[simp]
 theorem hillWII_ofReal_im (hQ : Continuous Q) (lam x : ℝ) : (hillWII Q lam x).im = 0 := by
   rw [← Complex.conj_eq_iff_im, ← Complex.star_def, star_hillWII_ofReal hQ]
 
-/-- For real `λ`, `w_I'(x, λ)` is real. -/
+/-- For real $`\lambda`, $`w_I'(x, \lambda)` is real. -/
 @[simp]
 theorem deriv_hillWI_ofReal_im (hQ : Continuous Q) (lam x : ℝ) :
     (deriv (hillWI Q lam) x).im = 0 := by
   rw [← Complex.conj_eq_iff_im, ← Complex.star_def, ← deriv.star]
   simp only [star_hillWI_ofReal hQ]
 
-/-- For real `λ`, `w_II'(x, λ)` is real. -/
+/-- For real $`\lambda`, $`w_{II}'(x, \lambda)` is real. -/
 @[simp]
 theorem deriv_hillWII_ofReal_im (hQ : Continuous Q) (lam x : ℝ) :
     (deriv (hillWII Q lam) x).im = 0 := by
@@ -768,8 +786,8 @@ private lemma hillB_apply (Q : ℝ → ℝ) (r : ℝ) (p : ℂ × ℂ) :
 private lemma continuous_hillB (hQ : Continuous Q) : Continuous (hillB Q) :=
   continuous_const.add ((Complex.continuous_ofReal.comp hQ).smul continuous_const)
 
-/-- The affine linear-system representation `(w, w')' = (λ A + B(r))(w, w')` of Hill's equation,
-expressing `(w x, w' x)` via `TauCeti.propagator`. -/
+/-- The affine linear-system representation $`(w, w')' = (\lambda A + B(r))(w, w')` of Hill's
+equation, expressing $`(w(x), w'(x))` via {name}`TauCeti.propagator`. -/
 private lemma eq_propagator_of_isHillSolution (hQ : Continuous Q) (lam : ℂ) {w : ℝ → ℂ}
     (hw : IsHillSolution Q lam w) (x : ℝ) :
     (w x, deriv w x) =
@@ -801,25 +819,25 @@ private lemma differentiable_pair_of_isHillSolution (hQ : Continuous Q) {w : ℂ
   rw [heq]
   exact (differentiable_propagator_hill hQ x).clm_apply (differentiable_const (c₀, c₁))
 
-/-- For fixed `x`, `λ ↦ w_I(x, λ)` is entire. -/
+/-- For fixed {lean}`x`, $`\lambda \mapsto w_I(x, \lambda)` is entire. -/
 theorem differentiable_hillWI (hQ : Continuous Q) (x : ℝ) :
     Differentiable ℂ fun lam ↦ hillWI Q lam x :=
   (differentiable_pair_of_isHillSolution hQ (isHillSolution_hillWI Q)
     (hillWI_zero hQ) (deriv_hillWI_zero Q) x).fst
 
-/-- For fixed `x`, `λ ↦ w_I'(x, λ)` is entire. -/
+/-- For fixed {lean}`x`, $`\lambda \mapsto w_I'(x, \lambda)` is entire. -/
 theorem differentiable_deriv_hillWI (hQ : Continuous Q) (x : ℝ) :
     Differentiable ℂ fun lam ↦ deriv (hillWI Q lam) x :=
   (differentiable_pair_of_isHillSolution hQ (isHillSolution_hillWI Q)
     (hillWI_zero hQ) (deriv_hillWI_zero Q) x).snd
 
-/-- For fixed `x`, `λ ↦ w_II(x, λ)` is entire. -/
+/-- For fixed {lean}`x`, $`\lambda \mapsto w_{II}(x, \lambda)` is entire. -/
 theorem differentiable_hillWII (hQ : Continuous Q) (x : ℝ) :
     Differentiable ℂ fun lam ↦ hillWII Q lam x :=
   (differentiable_pair_of_isHillSolution hQ (isHillSolution_hillWII Q)
     (hillWII_zero Q) (deriv_hillWII_zero hQ) x).fst
 
-/-- For fixed `x`, `λ ↦ w_II'(x, λ)` is entire. -/
+/-- For fixed {lean}`x`, $`\lambda \mapsto w_{II}'(x, \lambda)` is entire. -/
 theorem differentiable_deriv_hillWII (hQ : Continuous Q) (x : ℝ) :
     Differentiable ℂ fun lam ↦ deriv (hillWII Q lam) x :=
   (differentiable_pair_of_isHillSolution hQ (isHillSolution_hillWII Q)
@@ -841,8 +859,10 @@ private lemma continuous_potential_mul_of_isHillSolution {lam : ℂ} {w : ℝ �
   exact ((hw.contDiff.continuous_iteratedDeriv (m := 2) (by norm_num)).add
     (continuous_const.mul hw.continuous)).neg
 
-/-- **Variation of constants for Hill's equation.** For any `μ ≠ 0` with `μ² = λ`, a solution
-`w` satisfies `w(x) = w(0) cos(μx) + w'(0) sin(μx)/μ - ∫₀ˣ Q(t) w(t) sin(μ(x - t))/μ dt`. -/
+/-- *Variation of constants for Hill's equation.* For any $`\mu \ne 0` with $`\mu^2 = \lambda`, a
+solution {lean}`w` satisfies
+$`w(x) = w(0) \cos(\mu x) + w'(0) \sin(\mu x)/\mu - \int_0^x Q(t) w(t) \sin(\mu(x - t))/\mu \, dt`.
+-/
 theorem IsHillSolution.eq_cos_add_sin_div_sub_integral {lam μ : ℂ}
     (hμ : μ ≠ 0) (hsq : μ ^ 2 = lam) {w : ℝ → ℂ} (hw : IsHillSolution Q lam w)
     (x : ℝ) :
@@ -876,9 +896,9 @@ theorem IsHillSolution.eq_cos_add_sin_div_sub_integral {lam μ : ℂ}
     Complex.cos_zero, mul_one, zero_add, Complex.ofReal_zero, sub_zero] at hFTC
   linear_combination -hFTC
 
-/-- **Variation of constants for the derivative.** For any `μ` with `μ² = λ`
-(including `μ = 0`), a solution `w` satisfies
-`w'(x) = -w(0) μ sin(μx) + w'(0) cos(μx) - ∫₀ˣ Q(t) w(t) cos(μ(x - t)) dt`. -/
+/-- *Variation of constants for the derivative.* For any {lean}`μ` with $`\mu^2 = \lambda`
+(including $`\mu = 0`), a solution {lean}`w` satisfies
+$`w'(x) = -w(0) \mu \sin(\mu x) + w'(0) \cos(\mu x) - \int_0^x Q(t) w(t) \cos(\mu(x - t)) \, dt`. -/
 theorem IsHillSolution.deriv_eq_neg_sin_add_cos_sub_integral {lam μ : ℂ}
     (hsq : μ ^ 2 = lam) {w : ℝ → ℂ} (hw : IsHillSolution Q lam w) (x : ℝ) :
     deriv w x = -w 0 * μ * Complex.sin (μ * x) + deriv w 0 * Complex.cos (μ * x) -
@@ -949,7 +969,9 @@ private lemma norm_integral_sin_div_le {Q : ℝ → ℝ} {w : ℝ → ℂ} (hw :
     ((hu_cont.const_mul (M * Real.exp (s * |μ.im|))).intervalIntegrable (μ := volume) 0 s)
   simpa only [intervalIntegral.integral_const_mul] using hi
 
-/-- Pointwise Grönwall step for `u t = ‖w t‖ * exp(-t * |Im √λ|)` from variation of constants. -/
+/-- Pointwise Grönwall step for
+$`u(t) = \|w(t)\| \cdot \exp(-t \cdot |\operatorname{Im} \sqrt{\lambda}|)` from variation of
+constants. -/
 private lemma exp_neg_mul_norm_le_integral {Q : ℝ → ℝ} {M s : ℝ} (hs0 : 0 ≤ s)
     (hQM : ∀ t ∈ Icc 0 s, |Q t| ≤ M) {lam : ℂ} (hlam : 1 ≤ ‖lam‖) {w : ℝ → ℂ}
     (hw : IsHillSolution Q lam w) :
@@ -1018,10 +1040,11 @@ private lemma norm_le_of_isHillSolution_nonneg {Q : ℝ → ℝ} {X M : ℝ}
   simpa only [u, mul_assoc, ← Real.exp_add, neg_mul, neg_add_cancel, Real.exp_zero, mul_one]
     using hx_mul
 
-/-- **Uniform exponential growth bound for Hill solutions.** For continuous `Q` and any `X : ℝ`,
-there is `C ≥ 0` such that for all `lam` with `1 ≤ ‖lam‖`, all Hill solutions `w`, and all
-`x` with `|x| ≤ X`,
-`‖w x‖ ≤ C * (‖w 0‖ + ‖deriv w 0‖ / ‖√λ‖) * exp(|x| * |Im √λ|)`. -/
+/-- *Uniform exponential growth bound for Hill solutions.* For continuous {lean}`Q` and any
+$`X : \mathbb{R}`, there is $`C \ge 0` such that for all $`\lambda` with $`1 \le \|\lambda\|`, all
+Hill solutions $`w`, and all $`x` with $`|x| \le X`,
+$`\|w(x)\| \le C \cdot (\|w(0)\| + \|\operatorname{deriv}(w)(0)\| / \|\sqrt{\lambda}\|) \cdot \exp(|x| \cdot |\operatorname{Im} \sqrt{\lambda}|)`.
+-/
 theorem norm_le_of_isHillSolution (hQ : Continuous Q) (X : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {lam : ℂ} {w : ℝ → ℂ}, 1 ≤ ‖lam‖ → IsHillSolution Q lam w →
@@ -1048,8 +1071,8 @@ theorem norm_le_of_isHillSolution (hQ : Continuous Q) (X : ℝ) :
       rw [deriv_comp_neg, neg_zero]
     simpa only [neg_zero, hd0, norm_neg, neg_neg, abs_of_nonpos hx0] using hbound
 
-/-- Uniform growth bound `|w_I(x, λ)| ≤ C exp(|x| |Im √λ|)` for `|x| ≤ X` and
-`|λ| ≥ 1`. -/
+/-- Uniform growth bound $`|w_I(x, \lambda)| \le C \exp(|x| \, |\operatorname{Im} \sqrt{\lambda}|)`
+for $`|x| \le X` and $`|\lambda| \ge 1`. -/
 theorem norm_hillWI_le (hQ : Continuous Q) (X : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℂ, 1 ≤ ‖lam‖ → ∀ x : ℝ, |x| ≤ X →
       ‖hillWI Q lam x‖ ≤ C * Real.exp (|x| * |(Complex.sqrt lam).im|) := by
@@ -1058,8 +1081,9 @@ theorem norm_hillWI_le (hQ : Continuous Q) (X : ℝ) :
   simpa only [hillWI_zero hQ, deriv_hillWI_zero, norm_one, norm_zero, zero_div, add_zero,
     mul_one] using hC hlam (isHillSolution_hillWI Q lam) x hx
 
-/-- Uniform growth bound `|w_II(x, λ)| ≤ C exp(|x| |Im √λ|) / |√λ|` for `|x| ≤ X` and
-`|λ| ≥ 1`. -/
+/-- Uniform growth bound
+$`|w_{II}(x, \lambda)| \le C \exp(|x| \, |\operatorname{Im} \sqrt{\lambda}|) / |\sqrt{\lambda}|` for
+$`|x| \le X` and $`|\lambda| \ge 1`. -/
 theorem norm_hillWII_le_div (hQ : Continuous Q) (X : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℂ, 1 ≤ ‖lam‖ → ∀ x : ℝ, |x| ≤ X →
       ‖hillWII Q lam x‖ ≤
@@ -1072,8 +1096,9 @@ theorem norm_hillWII_le_div (hQ : Continuous Q) (X : ℝ) :
       ≤ C * (1 / ‖Complex.sqrt lam‖) * Real.exp (|x| * |(Complex.sqrt lam).im|) := h
     _ = C * Real.exp (|x| * |(Complex.sqrt lam).im|) / ‖Complex.sqrt lam‖ := by ring
 
-/-- Uniform growth bound `|w_II(x, λ)| ≤ C exp(|x| |Im √λ|)` for `|x| ≤ X` and
-`|λ| ≥ 1`. -/
+/-- Uniform growth bound
+$`|w_{II}(x, \lambda)| \le C \exp(|x| \, |\operatorname{Im} \sqrt{\lambda}|)` for $`|x| \le X` and
+$`|\lambda| \ge 1`. -/
 theorem norm_hillWII_le (hQ : Continuous Q) (X : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ lam : ℂ, 1 ≤ ‖lam‖ → ∀ x : ℝ, |x| ≤ X →
       ‖hillWII Q lam x‖ ≤ C * Real.exp (|x| * |(Complex.sqrt lam).im|) := by
@@ -1087,7 +1112,7 @@ end GrowthBound
 
 section ZeroPotential
 
-/-- For `Q = 0`, `w_I(x, λ) = cos(√λ x)` for every `λ : ℂ`. -/
+/-- For $`Q = 0`, $`w_I(x, \lambda) = \cos(\sqrt{\lambda} x)` for every $`\lambda : \mathbb{C}`. -/
 theorem hillWI_zero_potential (lam : ℂ) (x : ℝ) :
     hillWI 0 lam x = Complex.cos (Complex.sqrt lam * x) := by
   by_cases hlam : lam = 0
@@ -1102,7 +1127,7 @@ theorem hillWI_zero_potential (lam : ℂ) (x : ℝ) :
       hμ (Complex.sq_sqrt lam) x
     simpa [hillWI_zero continuous_zero] using hvoc
 
-/-- For `Q = 0` and `λ = 0`, `w_II(x, 0) = x`. -/
+/-- For $`Q = 0` and $`\lambda = 0`, $`w_{II}(x, 0) = x`. -/
 theorem hillWII_zero_potential_zero (x : ℝ) : hillWII 0 0 x = x := by
   have hw : IsHillSolution 0 0 (fun t : ℝ ↦ (t : ℂ)) :=
     isHillSolution_of_hasDerivAt continuous_zero
@@ -1111,7 +1136,8 @@ theorem hillWII_zero_potential_zero (x : ℝ) : hillWII 0 0 x = x := by
   have h1 : deriv (fun t : ℝ ↦ (t : ℂ)) 0 = 1 := Complex.ofRealCLM.hasDerivAt.deriv
   exact (congrFun (eq_hillWII continuous_zero hw (by simp) h1) x).symm
 
-/-- For `Q = 0` and `λ ≠ 0`, `w_II(x, λ) = sin(√λ x) / √λ`. -/
+/-- For $`Q = 0` and $`\lambda \ne 0`,
+$`w_{II}(x, \lambda) = \sin(\sqrt{\lambda} x) / \sqrt{\lambda}`. -/
 theorem hillWII_zero_potential {lam : ℂ} (hlam : lam ≠ 0) (x : ℝ) :
     hillWII 0 lam x = Complex.sin (Complex.sqrt lam * x) / Complex.sqrt lam := by
   have hμ : Complex.sqrt lam ≠ 0 := Complex.sqrt_eq_zero_iff.not.mpr hlam
@@ -1119,7 +1145,7 @@ theorem hillWII_zero_potential {lam : ℂ} (hlam : lam ≠ 0) (x : ℝ) :
     hμ (Complex.sq_sqrt lam) x
   simpa [deriv_hillWII_zero continuous_zero] using hvoc
 
-/-- Sign check for `Q = 0`, `λ = -1`: `w_I(π, -1) = cosh π`. -/
+/-- Sign check for $`Q = 0`, $`\lambda = -1`: $`w_I(\pi, -1) = \operatorname{cosh}(\pi)`. -/
 theorem hillWI_zero_potential_neg_one_pi : hillWI 0 (-1) π = Real.cosh π := by
   rw [hillWI_zero_potential, Complex.sqrt_neg_one, mul_comm, Complex.cos_mul_I, Complex.ofReal_cosh]
 

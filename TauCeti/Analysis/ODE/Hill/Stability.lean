@@ -13,46 +13,53 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.Topology.Instances.Real.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded and unbounded solutions of Hill's equation
 
-Let `Q : ℝ → ℝ` be continuous and `π`-periodic. This file decides, in terms of the discriminant
-`Δ(λ)` (`TauCeti.hillDiscriminant`) and the monodromy matrix `M(λ)` (`TauCeti.hillMonodromy`),
-when the solutions of Hill's equation `w'' + (λ + Q(x)) w = 0` are bounded on `ℝ`. The multipliers
-of the equation are the roots `ρ`, `1/ρ` of `ρ² - Δ(λ) ρ + 1`. If `Δ(λ)` is real with
-`|Δ(λ)| < 2` they are distinct and of modulus one, and the two Floquet solutions are bounded. If
-`Δ(λ)` lies outside the real interval `[-2, 2]`, one multiplier has modulus greater than one and
-the other less than one, and every nontrivial solution grows exponentially in one direction. If
-`Δ(λ) = ±2`, the solutions are bounded exactly when all of them are periodic or antiperiodic,
-that is when `M(λ) = ±I`; otherwise some solution grows linearly.
+Let $`Q : \mathbb{R} \to \mathbb{R}` be continuous and $`\pi`-periodic. This file decides, in terms
+of the discriminant $`\Delta(\lambda)` ({name}`TauCeti.hillDiscriminant`) and the monodromy matrix
+$`M(\lambda)` ({name}`TauCeti.hillMonodromy`), when the solutions of Hill's equation
+$`w'' + (\lambda + Q(x)) w = 0` are bounded on $`\mathbb{R}`. The multipliers of the equation are
+the roots $`\rho`, $`1/\rho` of $`\rho^2 - \Delta(\lambda) \rho + 1`. If $`\Delta(\lambda)` is real
+with $`|\Delta(\lambda)| < 2` they are distinct and of modulus one, and the two Floquet solutions
+are bounded. If $`\Delta(\lambda)` lies outside the real interval $`[-2, 2]`, one multiplier has
+modulus greater than one and the other less than one, and every nontrivial solution grows
+exponentially in one direction. If $`\Delta(\lambda) = \pm 2`, the solutions are bounded exactly
+when all of them are periodic or antiperiodic, that is when $`M(\lambda) = \pm I`; otherwise some
+solution grows linearly.
 
 ## Main results
 
-* `TauCeti.IsHillSolution.isBounded_range_of_hillDiscriminant_eq_ofReal`: if `Δ(λ)` is real
-  with `|Δ(λ)| < 2`, every solution is bounded on `ℝ`;
-  `TauCeti.IsHillSolution.isBounded_range_of_norm_hillDiscriminant_lt_two` is the case of real
-  `λ`.
-* `TauCeti.IsHillSolution.isBounded_range_of_hillMonodromy_eq_smul`: if `M(λ)` is a scalar
-  matrix, every solution is bounded on `ℝ`.
-* `TauCeti.IsHillSolution.not_isBounded_range`: if `Δ(λ)` is not a real number in `[-2, 2]`,
-  every nontrivial solution is unbounded on `ℝ`;
-  `TauCeti.IsHillSolution.not_isBounded_range_of_two_lt_norm_hillDiscriminant` is the case
-  `|Δ(λ)| > 2`.
-* `TauCeti.exists_hillSolution_not_isBounded_range`: if `Δ(λ) = ±2` but `M(λ) ≠ ±I`, some
-  solution is unbounded on `ℝ`.
-* `TauCeti.forall_hillSolution_isBounded_range_iff`: every solution is bounded on `ℝ` iff
-  `Δ(λ)` is real with `|Δ(λ)| < 2`, or `M(λ) = I`, or `M(λ) = -I`.
-* `TauCeti.forall_hillSolution_zero_isBounded_range_iff`: for the zero potential and real `a`,
-  every solution of `w'' + a w = 0` is bounded on `ℝ` iff `a > 0`; the two directions are
-  `TauCeti.IsHillSolution.isBounded_range_of_zero_potential` and, for `a < 0`,
-  `TauCeti.two_lt_norm_hillDiscriminant_zero_potential` (`Δ(a) = 2 cosh (√(-a) π) > 2`).
+* {forward}`TauCeti.IsHillSolution.isBounded_range_of_hillDiscriminant_eq_ofReal`: if
+  $`\Delta(\lambda)` is real with $`|\Delta(\lambda)| < 2`, every solution is bounded on
+  $`\mathbb{R}`; {forward}`TauCeti.IsHillSolution.isBounded_range_of_norm_hillDiscriminant_lt_two`
+  is the case of real $`\lambda`.
+* {forward}`TauCeti.IsHillSolution.isBounded_range_of_hillMonodromy_eq_smul`: if $`M(\lambda)` is a
+  scalar matrix, every solution is bounded on $`\mathbb{R}`.
+* {forward}`TauCeti.IsHillSolution.not_isBounded_range`: if $`\Delta(\lambda)` is not a real number
+  in $`[-2, 2]`, every nontrivial solution is unbounded on $`\mathbb{R}`;
+  {forward}`TauCeti.IsHillSolution.not_isBounded_range_of_two_lt_norm_hillDiscriminant` is the case
+  $`|\Delta(\lambda)| > 2`.
+* {forward}`TauCeti.exists_hillSolution_not_isBounded_range`: if $`\Delta(\lambda) = \pm 2` but
+  $`M(\lambda) \ne \pm I`, some solution is unbounded on $`\mathbb{R}`.
+* {forward}`TauCeti.forall_hillSolution_isBounded_range_iff`: every solution is bounded on
+  $`\mathbb{R}` iff $`\Delta(\lambda)` is real with $`|\Delta(\lambda)| < 2`, or $`M(\lambda) = I`,
+  or $`M(\lambda) = -I`.
+* {forward}`TauCeti.forall_hillSolution_zero_isBounded_range_iff`: for the zero potential and real
+  $`a`, every solution of $`w'' + a w = 0` is bounded on $`\mathbb{R}` iff $`a > 0`; the two
+  directions are {forward}`TauCeti.IsHillSolution.isBounded_range_of_zero_potential` and, for
+  $`a < 0`, {forward}`TauCeti.two_lt_norm_hillDiscriminant_zero_potential`
+  ($`\Delta(a) = 2 \cosh(\sqrt{-a}\, \pi) > 2`).
 
 ## References
 
-* J. K. Hale, H. Koçak, *Dynamics and Bifurcations*, §8.6, Lemma 8.22 and Theorem 8.25.
-* B. M. Levitan, I. S. Sargsjan, *Sturm–Liouville and Dirac Operators*, §2.6, p. 68.
-* NIST Digital Library of Mathematical Functions, §28.29, <https://dlmf.nist.gov/28.29>.
+* J. K. Hale, H. Koçak, _Dynamics and Bifurcations_, §8.6, Lemma 8.22 and Theorem 8.25.
+* B. M. Levitan, I. S. Sargsjan, _Sturm–Liouville and Dirac Operators_, §2.6, p. 68.
+* NIST Digital Library of Mathematical Functions, §28.29, {url}`https://dlmf.nist.gov/28.29`.
 -/
 
 public section
@@ -64,8 +71,9 @@ namespace TauCeti
 
 variable {Q : ℝ → ℝ} {lam : ℂ} {w : ℝ → ℂ}
 
-/-- **Bounded solutions.** For a continuous `π`-periodic potential, if the discriminant `Δ(λ)` is
-a real number `t` with `|t| < 2`, every solution of Hill's equation is bounded on `ℝ`. -/
+/-- *Bounded solutions.* For a continuous $`\pi`-periodic potential, if the discriminant
+$`\Delta(\lambda)` is a real number {lean}`t` with $`|t| < 2`, every solution of Hill's equation is
+bounded on $`\mathbb{R}`. -/
 theorem IsHillSolution.isBounded_range_of_hillDiscriminant_eq_ofReal (hQ : Continuous Q)
     (hper : Function.Periodic Q π) {t : ℝ} (ht : |t| < 2) (hΔ : hillDiscriminant Q lam = t)
     (hw : IsHillSolution Q lam w) : IsBounded (range w) := by
@@ -98,8 +106,9 @@ theorem IsHillSolution.isBounded_range_of_hillDiscriminant_eq_ofReal (hQ : Conti
   rintro _ ⟨x, rfl⟩
   exact add_mem_add (smul_mem_smul_set (mem_range_self x)) (smul_mem_smul_set (mem_range_self x))
 
-/-- **Bounded solutions for real `λ`.** For a continuous `π`-periodic potential and real `λ`
-with `|Δ(λ)| < 2`, every solution of Hill's equation is bounded on `ℝ`. -/
+/-- *Bounded solutions for real $`\lambda`.* For a continuous $`\pi`-periodic potential and real
+$`\lambda` with $`|\Delta(\lambda)| < 2`, every solution of Hill's equation is bounded on
+$`\mathbb{R}`. -/
 theorem IsHillSolution.isBounded_range_of_norm_hillDiscriminant_lt_two (hQ : Continuous Q)
     (hper : Function.Periodic Q π) {lam : ℝ} (hΔ : ‖hillDiscriminant Q lam‖ < 2)
     (hw : IsHillSolution Q lam w) : IsBounded (range w) := by
@@ -108,9 +117,9 @@ theorem IsHillSolution.isBounded_range_of_norm_hillDiscriminant_lt_two (hQ : Con
   rw [he, norm_real, Real.norm_eq_abs] at hΔ
   exact hw.isBounded_range_of_hillDiscriminant_eq_ofReal hQ hper hΔ he
 
-/-- **Coexistence gives bounded solutions.** For a continuous `π`-periodic potential, if the
-monodromy matrix is a scalar matrix `s I` (so `s = ±1`, and every solution is periodic or
-antiperiodic), every solution of Hill's equation is bounded on `ℝ`. -/
+/-- *Coexistence gives bounded solutions.* For a continuous $`\pi`-periodic potential, if the
+monodromy matrix is a scalar matrix $`s I` (so $`s = \pm1`, and every solution is periodic or
+antiperiodic), every solution of Hill's equation is bounded on $`\mathbb{R}`. -/
 theorem IsHillSolution.isBounded_range_of_hillMonodromy_eq_smul (hQ : Continuous Q)
     (hper : Function.Periodic Q π) {s : ℂ}
     (hM : hillMonodromy Q lam = s • (1 : Matrix (Fin 2) (Fin 2) ℂ))
@@ -121,10 +130,10 @@ theorem IsHillSolution.isBounded_range_of_hillMonodromy_eq_smul (hQ : Continuous
     ((forall_hillSolution_add_pi_eq_mul_iff hQ hper s).2 hM w hw)
     (Complex.norm_eq_one_of_pow_eq_one hs two_ne_zero) Real.pi_ne_zero hw.continuous
 
-/-- **Unbounded solutions.** For a continuous `π`-periodic potential, if the discriminant `Δ(λ)`
-is not a real number in `[-2, 2]`, every nontrivial solution of Hill's equation is unbounded on
-`ℝ`: the multipliers `ρ`, `1/ρ` have moduli other than one, and the solution grows like `|ρ|ⁿ`
-along `x + nπ` or along `x - nπ`. -/
+/-- *Unbounded solutions.* For a continuous $`\pi`-periodic potential, if the discriminant
+$`\Delta(\lambda)` is not a real number in $`[-2, 2]`, every nontrivial solution of Hill's equation
+is unbounded on $`\mathbb{R}`: the multipliers $`\rho`, $`1/\rho` have moduli other than one, and
+the solution grows like $`|\rho|^n` along $`x + n\pi` or along $`x - n\pi`. -/
 theorem IsHillSolution.not_isBounded_range (hQ : Continuous Q) (hper : Function.Periodic Q π)
     (hΔ : ∀ t : ℝ, |t| ≤ 2 → hillDiscriminant Q lam ≠ t) (hw : IsHillSolution Q lam w)
     (hw0 : w ≠ 0) : ¬ IsBounded (range w) := by
@@ -157,8 +166,9 @@ theorem IsHillSolution.not_isBounded_range (hQ : Continuous Q) (hper : Function.
   exact Function.not_isBounded_range_of_forall_add_eq_mul (c := π)
     (fun x ↦ sub_eq_zero.1 (congrFun hu0 x)) hσ hw0 hb
 
-/-- **Unbounded solutions for `|Δ(λ)| > 2`.** For a continuous `π`-periodic potential, if
-`|Δ(λ)| > 2`, every nontrivial solution of Hill's equation is unbounded on `ℝ`. -/
+/-- *Unbounded solutions for $`|\Delta(\lambda)| > 2`.* For a continuous $`\pi`-periodic potential,
+if $`|\Delta(\lambda)| > 2`, every nontrivial solution of Hill's equation is unbounded on
+$`\mathbb{R}`. -/
 theorem IsHillSolution.not_isBounded_range_of_two_lt_norm_hillDiscriminant (hQ : Continuous Q)
     (hper : Function.Periodic Q π) (hΔ : 2 < ‖hillDiscriminant Q lam‖)
     (hw : IsHillSolution Q lam w) (hw0 : w ≠ 0) : ¬ IsBounded (range w) :=
@@ -166,10 +176,11 @@ theorem IsHillSolution.not_isBounded_range_of_two_lt_norm_hillDiscriminant (hQ :
     rw [h, norm_real, Real.norm_eq_abs] at hΔ
     linarith) hw0
 
-/-- **Linear growth at the band edges.** For a continuous `π`-periodic potential, if
-`Δ(λ) = 2s` with `s = ±1` but the monodromy matrix is not `s I`, some solution of Hill's equation
-is unbounded on `ℝ`: it satisfies `w(x + π) = s w(x) + c P(x)` with `c ≠ 0` and `P` a nontrivial
-solution of multiplier `s`, so it grows linearly along `x + nπ`. -/
+/-- *Linear growth at the band edges.* For a continuous $`\pi`-periodic potential, if
+$`\Delta(\lambda) = 2s` with $`s = \pm1` but the monodromy matrix is not $`s I`, some solution of
+Hill's equation is unbounded on $`\mathbb{R}`: it satisfies $`w(x + \pi) = s w(x) + c P(x)` with
+$`c \ne 0` and $`P` a nontrivial solution of multiplier {lean}`s`, so it grows linearly along
+$`x + n\pi`. -/
 theorem exists_hillSolution_not_isBounded_range (hQ : Continuous Q)
     (hper : Function.Periodic Q π) {s : ℂ} (hs : s ^ 2 = 1) (hΔ : hillDiscriminant Q lam = 2 * s)
     (hM : hillMonodromy Q lam ≠ s • (1 : Matrix (Fin 2) (Fin 2) ℂ)) :
@@ -186,10 +197,10 @@ theorem exists_hillSolution_not_isBounded_range (hQ : Continuous Q)
   exact ⟨w, hw, Function.not_isBounded_range_of_forall_add_eq_mul_add hPm hc
     (Complex.norm_eq_one_of_pow_eq_one hs two_ne_zero) hc0 hP0⟩
 
-/-- **Stability of Hill's equation.** For a continuous `π`-periodic potential, every solution of
-Hill's equation is bounded on `ℝ` iff the discriminant `Δ(λ)` is a real number with
-`|Δ(λ)| < 2`, or the monodromy matrix is `I` or `-I` (every solution is periodic, resp.
-antiperiodic). -/
+/-- *Stability of Hill's equation.* For a continuous $`\pi`-periodic potential, every solution of
+Hill's equation is bounded on $`\mathbb{R}` iff the discriminant $`\Delta(\lambda)` is a real number
+with $`|\Delta(\lambda)| < 2`, or the monodromy matrix is {name}`I` or $`-I` (every solution is
+periodic, resp. antiperiodic). -/
 theorem forall_hillSolution_isBounded_range_iff (hQ : Continuous Q)
     (hper : Function.Periodic Q π) (lam : ℂ) :
     (∀ w, IsHillSolution Q lam w → IsBounded (range w)) ↔
@@ -221,8 +232,8 @@ theorem forall_hillSolution_isBounded_range_iff (hQ : Continuous Q)
 
 /-! ### The zero potential -/
 
-/-- For the zero potential and real `a < 0`, the discriminant `Δ(a) = 2 cosh (√(-a) π)` exceeds
-`2`. -/
+/-- For the zero potential and real $`a < 0`, the discriminant
+$`\Delta(a) = 2 \cosh(\sqrt{-a}\, \pi)` exceeds $`2`. -/
 theorem two_lt_norm_hillDiscriminant_zero_potential {a : ℝ} (ha : a < 0) :
     2 < ‖hillDiscriminant 0 a‖ := by
   have hΔ : hillDiscriminant 0 a = (2 * Real.cosh (√(-a) * π) : ℝ) := by
@@ -234,8 +245,8 @@ theorem two_lt_norm_hillDiscriminant_zero_potential {a : ℝ} (ha : a < 0) :
   rw [hΔ, norm_real, Real.norm_of_nonneg (by positivity)]
   linarith
 
-/-- For the zero potential and real `a > 0`, every solution of `w'' + a w = 0` is bounded on `ℝ`:
-`w x = w 0 cos (√a x) + w' 0 sin (√a x) / √a`. -/
+/-- For the zero potential and real $`a > 0`, every solution of $`w'' + a w = 0` is bounded on
+$`\mathbb{R}`: $`w(x) = w(0) \cos(\sqrt{a}\, x) + w'(0) \sin(\sqrt{a}\, x) / \sqrt{a}`. -/
 theorem IsHillSolution.isBounded_range_of_zero_potential {a : ℝ} (ha : 0 < a)
     (hw : IsHillSolution 0 a w) : IsBounded (range w) := by
   refine isBounded_iff_forall_norm_le.2 ⟨‖w 0‖ + ‖deriv w 0‖ / √a, ?_⟩
@@ -252,8 +263,8 @@ theorem IsHillSolution.isBounded_range_of_zero_potential {a : ℝ} (ha : 0 < a)
           gcongr
           exact mul_le_of_le_one_right (norm_nonneg _) (Real.abs_sin_le_one _)
 
-/-- **Stability for the zero potential.** For real `a`, every solution of `w'' + a w = 0` is
-bounded on `ℝ` iff `a > 0`. -/
+/-- *Stability for the zero potential.* For real {lean}`a`, every solution of $`w'' + a w = 0` is
+bounded on $`\mathbb{R}` iff $`a > 0`. -/
 theorem forall_hillSolution_zero_isBounded_range_iff (a : ℝ) :
     (∀ w, IsHillSolution 0 a w → IsBounded (range w)) ↔ 0 < a := by
   refine ⟨fun h ↦ ?_, fun ha w hw ↦ hw.isBounded_range_of_zero_potential ha⟩

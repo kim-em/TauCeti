@@ -7,6 +7,9 @@ module
 
 public import Mathlib.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.Normed.Ring.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparing products in a seminormed commutative ring
@@ -14,38 +17,40 @@ import TauCeti.Analysis.Normed.Ring.Basic
 For families taking values in the closed unit ball of a seminormed commutative ring, the difference
 of the products is controlled by the sum of the pointwise differences:
 
-```text
-‖∏ i ∈ s, a i - ∏ i ∈ s, b i‖ ≤ ∑ i ∈ s, ‖a i - b i‖
-```
+$$`\left\|\prod_{i \in s} a(i) - \prod_{i \in s} b(i)\right\| \le \sum_{i \in s} \|a(i) - b(i)\|`
 
-Only `‖a i‖ ≤ 1` and `‖b i‖ ≤ 1` are assumed: the bound `norm_prod_sub_prod_le_sum_norm_sub` holds
-in any seminormed commutative ring, `ℝ` and `ℂ` included, without assuming `‖1‖ = 1`. For an empty
-`s` both sides are `0`.
+Only $`\|a i\| \le 1` and $`\|b i\| \le 1` are assumed: the bound
+{forward (full := TauCeti.norm_prod_sub_prod_le_sum_norm_sub)}`norm_prod_sub_prod_le_sum_norm_sub`
+holds in any seminormed commutative ring, $`\mathbb{R}` and $`\mathbb{C}` included, without assuming
+$`\|1\| = 1`. For an empty $`s` both sides are $`0`.
 
-It is the case `c = 1` of the bound for factors of norm at most `c`,
-`‖∏ i ∈ s, a i - ∏ i ∈ s, b i‖ ≤ c ^ (#s - 1) * ∑ i ∈ s, ‖a i - b i‖`
-(`TauCeti.norm_prod_sub_prod_le_pow_mul_sum_norm_sub`).
+It is the case $`c = 1` of the bound for factors of norm at most $`c`,
+$`\left\|\prod_{i \in s} a(i) - \prod_{i \in s} b(i)\right\| \le c^{\#s - 1} \sum_{i \in s} \|a(i) - b(i)\|`
+({forward}`TauCeti.norm_prod_sub_prod_le_pow_mul_sum_norm_sub`).
 
-The bounds on a single product, `TauCeti.norm_prod_le_prod_norm`, `TauCeti.norm_prod_le_one` and
-its nonempty form `TauCeti.norm_prod_le_one_of_nonempty` (which needs no `‖1‖ = 1`), are in
-`TauCeti.Analysis.Normed.Ring.Basic`. The real-valued corollary
-`abs_prod_sub_prod_le_sum_abs_sub` is phrased with `|·|`.
+The bounds on a single product, {name}`TauCeti.norm_prod_le_prod_norm`,
+{name}`TauCeti.norm_prod_le_one` and its nonempty form {name}`TauCeti.norm_prod_le_one_of_nonempty`
+(which needs no $`\|1\| = 1`), are in {module}`TauCeti.Analysis.Normed.Ring.Basic`. The real-valued
+corollary
+{forward (full := TauCeti.abs_prod_sub_prod_le_sum_abs_sub)}`abs_prod_sub_prod_le_sum_abs_sub` is
+phrased with $`|\cdot|`.
 
 This is the elementary step that turns coordinatewise convergence of finitely many bounded
 observables into convergence of their product, without Hölder or dominated-convergence machinery.
 
-A second comparison measures how far a product of translates `∏ i ∈ s, (z + a i)` is from the
-power `z ^ #s`, without any bound on `z`: in a seminormed commutative ring with `‖1‖ = 1`,
+A second comparison measures how far a product of translates $`\prod_{i \in s} (z + a(i))` is from
+the power $`z^{\#s}`, without any bound on $`z`: in a seminormed commutative ring with $`\|1\| = 1`,
 
-```text
+```
 ‖∏ i ∈ s, (z + a i) - z ^ #s‖ ≤ ∏ i ∈ s, (‖z‖ + ‖a i‖) - ‖z‖ ^ #s
 ```
 
-(`TauCeti.norm_prod_add_sub_pow_card_le`), and so at most `(‖z‖ + A) ^ #s - ‖z‖ ^ #s` when every
-`‖a i‖ ≤ A` (`TauCeti.norm_prod_add_sub_pow_card_le_of_norm_le`). Expanding the product, the
-difference is the sum over the nonempty subsets `t ⊆ s` of `z ^ (#s - #t) * ∏ i ∈ t, a i`, and the
-right side is the same sum for the norms. This controls a polynomial whose roots are moved by the
-`a i` away from a multiple root at `0`.
+({forward}`TauCeti.norm_prod_add_sub_pow_card_le`), and so at most
+$`(\|z\| + A)^{\#s} - \|z\|^{\#s}` when every $`\|a i\| \le A`
+({forward}`TauCeti.norm_prod_add_sub_pow_card_le_of_norm_le`). Expanding the product, the difference
+is the sum over the nonempty subsets $`t \subseteq s` of $`z^{\#s - \#t} \prod_{i \in t} a(i)`, and
+the right side is the same sum for the norms. This controls a polynomial whose roots are moved by
+the $`a(i)` away from a multiple root at $`0`.
 -/
 
 public section
@@ -54,9 +59,10 @@ namespace TauCeti
 
 open Finset
 
-/-- **Telescoping bound for products of bounded factors.** If `‖a i‖ ≤ c` and `‖b i‖ ≤ c` for every
-`i ∈ s`, then `‖∏ i ∈ s, a i - ∏ i ∈ s, b i‖ ≤ c ^ (#s - 1) * ∑ i ∈ s, ‖a i - b i‖`. For `c = 1`
-this is `TauCeti.norm_prod_sub_prod_le_sum_norm_sub`. -/
+/-- *Telescoping bound for products of bounded factors.* If $`\|a i\| \le c` and $`\|b i\| \le c`
+for every $`i \in s`, then
+{lean}`‖∏ i ∈ s, a i - ∏ i ∈ s, b i‖ ≤ c ^ (#s - 1) * ∑ i ∈ s, ‖a i - b i‖`. For $`c = 1` this is
+{forward}`TauCeti.norm_prod_sub_prod_le_sum_norm_sub`. -/
 theorem norm_prod_sub_prod_le_pow_mul_sum_norm_sub {ι R : Type*} [SeminormedCommRing R]
     (s : Finset ι) {a b : ι → R} {c : ℝ} (ha : ∀ i ∈ s, ‖a i‖ ≤ c) (hb : ∀ i ∈ s, ‖b i‖ ≤ c) :
     ‖∏ i ∈ s, a i - ∏ i ∈ s, b i‖ ≤ c ^ (#s - 1) * ∑ i ∈ s, ‖a i - b i‖ := by
@@ -81,18 +87,18 @@ theorem norm_prod_sub_prod_le_pow_mul_sum_norm_sub {ι R : Type*} [SeminormedCom
             ((norm_mul_le _ _).trans (mul_le_mul_of_nonneg_left hb' (norm_nonneg _)))
       _ = c ^ #s * (‖a j - b j‖ + ∑ i ∈ s, ‖a i - b i‖) := by rw [hpow]; ring
 
-/-- **Telescoping bound for a product of unit-ball elements.** If `‖a i‖ ≤ 1` and `‖b i‖ ≤ 1` for
-every `i ∈ s`, then the difference of the products is at most the sum of the pointwise
-differences. -/
+/-- *Telescoping bound for a product of unit-ball elements.* If $`\|a i\| \le 1` and
+$`\|b i\| \le 1` for every $`i \in s`, then the difference of the products is at most the sum of the
+pointwise differences. -/
 theorem norm_prod_sub_prod_le_sum_norm_sub {ι R : Type*} [SeminormedCommRing R]
     (s : Finset ι) {a b : ι → R}
     (ha : ∀ i ∈ s, ‖a i‖ ≤ 1) (hb : ∀ i ∈ s, ‖b i‖ ≤ 1) :
     ‖∏ i ∈ s, a i - ∏ i ∈ s, b i‖ ≤ ∑ i ∈ s, ‖a i - b i‖ := by
   simpa using norm_prod_sub_prod_le_pow_mul_sum_norm_sub s ha hb
 
-/-- **Real-valued form** of `norm_prod_sub_prod_le_sum_norm_sub`, phrased with `|·|`: if
-`|a i| ≤ 1` and `|b i| ≤ 1` for every `i ∈ s`, then the difference of the products is at most the
-sum of the pointwise differences. -/
+/-- *Real-valued form* of {name}`norm_prod_sub_prod_le_sum_norm_sub`, phrased with $`|\cdot|`: if
+$`|a i| \le 1` and $`|b i| \le 1` for every $`i \in s`, then the difference of the products is at
+most the sum of the pointwise differences. -/
 theorem abs_prod_sub_prod_le_sum_abs_sub {ι : Type*} (s : Finset ι) {a b : ι → ℝ}
     (ha : ∀ i ∈ s, |a i| ≤ 1) (hb : ∀ i ∈ s, |b i| ≤ 1) :
     |∏ i ∈ s, a i - ∏ i ∈ s, b i| ≤ ∑ i ∈ s, |a i - b i| := by
@@ -101,9 +107,9 @@ theorem abs_prod_sub_prod_le_sum_abs_sub {ι : Type*} (s : Finset ι) {a b : ι 
       (fun i hi => by simpa only [Real.norm_eq_abs] using ha i hi)
       (fun i hi => by simpa only [Real.norm_eq_abs] using hb i hi)
 
-/-- **A product of translates is close to a power.** In a seminormed commutative ring with
-`‖1‖ = 1`, the product `∏ i ∈ s, (z + a i)` differs from `z ^ #s` by at most
-`∏ i ∈ s, (‖z‖ + ‖a i‖) - ‖z‖ ^ #s`, the same difference for the norms. -/
+/-- *A product of translates is close to a power.* In a seminormed commutative ring with
+$`\|1\| = 1`, the product {lean}`∏ i ∈ s, (z + a i)` differs from {lean}`z ^ #s` by at most
+{lean}`∏ i ∈ s, (‖z‖ + ‖a i‖) - ‖z‖ ^ #s`, the same difference for the norms. -/
 theorem norm_prod_add_sub_pow_card_le {ι R : Type*} [SeminormedCommRing R] [NormOneClass R]
     (s : Finset ι) (z : R) (a : ι → R) :
     ‖∏ i ∈ s, (z + a i) - z ^ #s‖ ≤ ∏ i ∈ s, (‖z‖ + ‖a i‖) - ‖z‖ ^ #s := by
@@ -120,8 +126,9 @@ theorem norm_prod_add_sub_pow_card_le {ι R : Type*} [SeminormedCommRing R] [Nor
           exacts [norm_add_le _ _, norm_pow_le _ _]
       _ = (‖z‖ + ‖a j‖) * ∏ i ∈ s, (‖z‖ + ‖a i‖) - ‖z‖ ^ #s * ‖z‖ := by ring
 
-/-- **A product of small translates is close to a power.** If `‖a i‖ ≤ A` for every `i ∈ s`, then
-`∏ i ∈ s, (z + a i)` differs from `z ^ #s` by at most `(‖z‖ + A) ^ #s - ‖z‖ ^ #s`. -/
+/-- *A product of small translates is close to a power.* If $`\|a i\| \le A` for every $`i \in s`,
+then {lean}`∏ i ∈ s, (z + a i)` differs from {lean}`z ^ #s` by at most
+{lean}`(‖z‖ + A) ^ #s - ‖z‖ ^ #s`. -/
 theorem norm_prod_add_sub_pow_card_le_of_norm_le {ι R : Type*} [SeminormedCommRing R]
     [NormOneClass R] (s : Finset ι) (z : R) {a : ι → R} {A : ℝ} (ha : ∀ i ∈ s, ‖a i‖ ≤ A) :
     ‖∏ i ∈ s, (z + a i) - z ^ #s‖ ≤ (‖z‖ + A) ^ #s - ‖z‖ ^ #s := by

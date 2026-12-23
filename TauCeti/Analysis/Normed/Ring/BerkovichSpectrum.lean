@@ -21,12 +21,12 @@ set_option doc.verso true
 /-!
 # The Berkovich spectrum of a seminormed ring
 
-For a seminormed ring $`A`, the Berkovich spectrum $`M(A)` ({forward}`TauCeti.Spectrum` of $`A`) is the set of
-multiplicative seminorms $`x` on $`A` dominated by the norm, $`x a \le \|a\|` for every $`a`, with
-the topology of pointwise convergence. Points are actual real-valued seminorms, not equivalence
-classes, and neither completeness, a base field, nor a multiplicative or nonarchimedean norm is
-assumed. The norm is part of the data: $`\mathbb{Z}` with its usual norm and with its trivial norm
-have the same discrete topology but different spectra.
+For a seminormed ring $`A`, the Berkovich spectrum $`M(A)` ({forward}`TauCeti.Spectrum` of $`A`) is
+the set of multiplicative seminorms $`x` on $`A` dominated by the norm, $`x a \le \|a\|` for every
+$`a`, with the topology of pointwise convergence. Points are actual real-valued seminorms, not
+equivalence classes, and neither completeness, a base field, nor a multiplicative or nonarchimedean
+norm is assumed. The norm is part of the data: $`\mathbb{Z}` with its usual norm and with its
+trivial norm have the same discrete topology but different spectra.
 
 This is the spectrum $`M(A)` of Berkovich's book. It is not the spectrum of continuous
 nonarchimedean seminorms normalized to take the value $`1/2` at a topologically nilpotent unit
@@ -62,10 +62,10 @@ A point $`x` is coerced to a function $`A \to \mathbb{R}` and is an instance of
 * {forward}`TauCeti.Spectrum.comap`: a bounded ring homomorphism $`f` from $`A` to $`B` induces the
   continuous map $`M(B) \to M(A)`, $`x \mapsto x \circ f`, contravariantly functorially.
 * {forward}`TauCeti.Spectrum.completionHomeomorph`: restriction from the completion
-  {forward_lean}`Â` of $`A` is a homeomorphism from $`M(\hat{A})` to $`M(A)` that does not change the value at any
-  $`a : A`. Its inverse extends a point by continuity, which is possible since every point is
-  $`1`-Lipschitz ({forward}`TauCeti.Spectrum.lipschitzWith_one`). Statements about the spectra of
-  complete normed rings thus transfer to arbitrary seminormed rings.
+  {forward_lean}`Â` of $`A` is a homeomorphism from $`M(\hat{A})` to $`M(A)` that does not change
+  the value at any $`a : A`. Its inverse extends a point by continuity, which is possible since
+  every point is $`1`-Lipschitz ({forward}`TauCeti.Spectrum.lipschitzWith_one`). Statements about
+  the spectra of complete normed rings thus transfer to arbitrary seminormed rings.
 * {forward}`TauCeti.Spectrum.retractHomeomorph`: homeomorphism from $`M(B)` to $`M(A)` for a bounded
   retraction modulo nilpotents.
 * {forward}`TauCeti.Spectrum.normPoint`, {forward}`TauCeti.Spectrum.instPartialOrder`,
@@ -358,7 +358,7 @@ theorem completionHomeomorph_symm_apply_coe (x : Spectrum A) (a : A) :
   simp
 
 /-- If {lean}`φ : A →+* B` and {lean}`ψ : B →+* A` are bounded ring homomorphisms with
-$`\psi \circ \varphi = id` such that {lean}`b - φ (ψ b)` is nilpotent for every $`b : B`, then
+$`\psi \circ \varphi = id` such that $`b - \varphi(\psi(b))` is nilpotent for every $`b : B`, then
 {lean}`comap φ` and {lean}`comap ψ` form a homeomorphism {lean}`Spectrum B ≃ₜ Spectrum A`. -/
 noncomputable def retractHomeomorph (φ : A →+* B) (hφ : φ.IsBounded) (ψ : B →+* A)
     (hψ : ψ.IsBounded) (hψφ : ∀ a : A, ψ (φ a) = a)
@@ -432,9 +432,9 @@ section Order
 
 variable {A : Type*} [SeminormedRing A]
 
-/-- The pointwise domination order on {lean}`Spectrum A`, given by $`x \le y \iff \forall a,\ x(a) \le y(a)`
-(distinct from the trivial topological specialization order of the Hausdorff topology on
-{lean}`Spectrum A`). -/
+/-- The pointwise domination order on {lean}`Spectrum A`, given by
+$`x \le y \iff \forall a,\ x(a) \le y(a)` (distinct from the trivial topological specialization
+order of the Hausdorff topology on {lean}`Spectrum A`). -/
 instance instPartialOrder : PartialOrder (Spectrum A) :=
   PartialOrder.lift (⇑·) DFunLike.coe_injective
 

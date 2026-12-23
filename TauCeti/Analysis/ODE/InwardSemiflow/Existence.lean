@@ -11,17 +11,19 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Topology.MetricSpace.Contracting
 
+set_option doc.verso true
+
 /-!
 # Local existence, joint continuity, and completeness of inward forward semiflows
 
-Constructs local forward integral curves of a locally Lipschitz vector field `X` on `U ∩ C` that
-is strictly inward to a convex subset `C` of a Banach space, and proves relative openness of the
-maximal domain, joint continuity, forward compact escape, and global forward completeness criteria
-for `TauCeti.forwardSemiflow`.
+Constructs local forward integral curves of a locally Lipschitz vector field $`X` on $`U \cap C`
+that is strictly inward to a convex subset $`C` of a Banach space, and proves relative openness of
+the maximal domain, joint continuity, forward compact escape, and global forward completeness
+criteria for {name}`TauCeti.forwardSemiflow`.
 
 ## References
 
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2012, Chapter 9,
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2012, Chapter 9,
   Theorems 9.12, 9.16, and 9.24–9.26.
 -/
 
@@ -39,9 +41,9 @@ section LocalExistenceAndContinuity
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
 omit [CompleteSpace E] in
-/-- Every continuous path on `[0, b]` lying in the inward cone tube
-`closedBall (x + t • X x) (ε / 2 * t)` stays in `ball x₀ (2 * r) ∩ C` and within distance
-`(‖X x‖ + ε / 2) * b` of `x`. -/
+/-- Every continuous path on $`[0, b]` lying in the inward cone tube
+$`\operatorname{closedBall}(x + t \cdot X(x), \varepsilon / 2 \cdot t)` stays in
+{lean}`ball x₀ (2 * r) ∩ C` and within distance {lean}`(‖X x‖ + ε / 2) * b` of {lean}`x`. -/
 private theorem mem_ball_and_norm_sub_le_of_mem_inwardTube {C : Set E} {X : E → E}
     {x₀ x : E} {r b ε : ℝ} (hx : x ∈ ball x₀ r ∩ C) (hε : 0 < ε)
     (hin : ∀ t ∈ Ioc 0 b, closedBall (x + t • X x) (ε / 2 * t) ⊆ C)
@@ -63,8 +65,9 @@ private theorem mem_ball_and_norm_sub_le_of_mem_inwardTube {C : Set E} {X : E �
     rw [← dist_eq_norm] at hnorm
     linarith [dist_triangle (γ t) x x₀, mem_ball.mp hx.1, hnorm.trans_lt hrad]), hC_t⟩, hnorm⟩
 
-/-- Constrained Picard contraction for a single initial point `x ∈ ball x₀ r ∩ C`, on the closed
-subset of `C(Icc 0 b, E)` consisting of paths in `closedBall (x + t • X x) (ε / 2 * t) ⊆ C`. -/
+/-- Constrained Picard contraction for a single initial point {lean}`x ∈ ball x₀ r ∩ C`, on the
+closed subset of {lean}`C(Icc 0 b, E)` consisting of paths in
+$`\operatorname{closedBall}(x + t \cdot X(x), \varepsilon / 2 \cdot t) \subseteq C`. -/
 private theorem exists_Icc_trajectory_of_ball_subset {C : Set E} {X : E → E} {x₀ x : E}
     {r b ε : ℝ} {K : ℝ≥0} (hx : x ∈ ball x₀ r ∩ C) (hb : 0 < b) (hε : 0 < ε)
     (hK : LipschitzOnWith K X (ball x₀ (2 * r) ∩ C))
@@ -140,8 +143,8 @@ private theorem exists_Icc_trajectory_of_ball_subset {C : Set E} {X : E → E} {
   exact intervalIntegral.integral_congr fun s hs ↦
     hf_eq s ⟨(uIcc_of_le ht.1 ▸ hs).1, (uIcc_of_le ht.1 ▸ hs).2.trans ht.2⟩
 
-/-- Uniform short-time step size `τ > 0` on `ball x₀ r ∩ C` from uniform inward balls and a
-local Lipschitz bound on `ball x₀ (2 * r) ∩ C`. -/
+/-- Uniform short-time step size $`\tau > 0` on {lean}`ball x₀ r ∩ C` from uniform inward balls and
+a local Lipschitz bound on {lean}`ball x₀ (2 * r) ∩ C`. -/
 private theorem exists_Ico_and_Icc_forwardSemiflow_of_ball_subset {C U : Set E}
     {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X) {x₀ : E} (hx₀ : x₀ ∈ U ∩ C)
     {r ε δ : ℝ} {K : ℝ≥0} (hr : 0 < r) (hε : 0 < ε) (hδ : 0 < δ)
@@ -220,8 +223,9 @@ open TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Uniform local forward existence, spatial Lipschitz dependence, and joint continuity** of
-`forwardSemiflow` around a point `x₀ ∈ U ∩ C` where `X x₀ ∈ strictInwardCone C x₀`. -/
+/-- *Uniform local forward existence, spatial Lipschitz dependence, and joint continuity* of
+{name}`forwardSemiflow` around a point $`x_0 \in U \cap C` where
+{lean}`X x₀ ∈ strictInwardCone C x₀`. -/
 theorem Convex.exists_local_forwardSemiflow_continuousOn {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) {X : E → E}
     (hX : LocallyLipschitzOn (U ∩ C) X) {x₀ : E} (hx₀ : x₀ ∈ U ∩ C)
@@ -268,8 +272,8 @@ theorem Convex.exists_local_forwardSemiflow_continuousOn {C U : Set E} (hC : Con
       (fun y hy t ht ↦ hmem y hy t (Ico_subset_Icc_self ht))
   exact ⟨r, hr, τ, hτ, K, h2rU, hKLip, hsub, hmem, hint, hLipΦ, hcontΦ⟩
 
-/-- At any point `x ∈ U ∩ C` where a locally Lipschitz field `X` is strictly inward to the convex
-set `C`, `0` belongs to `forwardSemiflowInterval X (U ∩ C) x`. -/
+/-- At any point $`x \in U \cap C` where a locally Lipschitz field {lean}`X` is strictly inward to
+the convex set {lean}`C`, $`0` belongs to {lean}`forwardSemiflowInterval X (U ∩ C) x`. -/
 theorem Convex.zero_mem_forwardSemiflowInterval {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X) {x : E} (hx : x ∈ U ∩ C)
     (hX_in : X x ∈ strictInwardCone C x) :
@@ -278,8 +282,9 @@ theorem Convex.zero_mem_forwardSemiflowInterval {C U : Set E} (hC : Convex ℝ C
     hC.exists_local_forwardSemiflow_continuousOn hU hX hx hX_in
   exact hsub x ⟨mem_ball_self hr, hx.2⟩ ⟨le_rfl, by positivity⟩
 
-/-- Joint `ContinuousWithinAt` propagation and domain localization package for `forwardSemiflow`
-on `U ∩ C`, instantiated from `LocallyLipschitzOn.forwardSemiflow_prod_inter_induction`. -/
+/-- Joint {name}`ContinuousWithinAt` propagation and domain localization package for
+{name}`forwardSemiflow` on $`U \cap C`, instantiated from
+{name}`LocallyLipschitzOn.forwardSemiflow_prod_inter_induction`. -/
 private theorem continuousOn_forwardSemiflow_prod_inter_package {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X)
     (hX_in : ∀ x ∈ U ∩ C, X x ∈ strictInwardCone C x) :
@@ -307,8 +312,8 @@ private theorem continuousOn_forwardSemiflow_prod_inter_package {C U : Set E} (h
         hC.exists_local_forwardSemiflow_continuousOn hU hX hx (hX_in x hx)
       exact ⟨r, hr, τ, hτ, hsub, hcont⟩)
 
-/-- Propagation of local existence and joint continuity of `forwardSemiflow` up to any time
-`T ∈ forwardSemiflowInterval X (U ∩ C) x₀`. -/
+/-- Propagation of local existence and joint continuity of {name}`forwardSemiflow` up to any time
+{lean}`T ∈ forwardSemiflowInterval X (U ∩ C) x₀`. -/
 theorem Convex.exists_continuousOn_Icc_prod_of_mem_forwardSemiflowInterval {C U : Set E}
     (hC : Convex ℝ C) (hU : IsOpen U) {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X)
     (hX_in : ∀ x ∈ U ∩ C, X x ∈ strictInwardCone C x) {x₀ : E} {T : ℝ}
@@ -318,9 +323,10 @@ theorem Convex.exists_continuousOn_Icc_prod_of_mem_forwardSemiflowInterval {C U 
       ContinuousOn (uncurry (forwardSemiflow X (U ∩ C))) (Icc 0 (T + δ) ×ˢ (ball x₀ r ∩ C)) :=
   (continuousOn_forwardSemiflow_prod_inter_package hC hU hX hX_in).1 hx₀ hT
 
-/-- **Relative openness of the maximal forward semiflow domain.** If `X` is locally Lipschitz on
-`U ∩ C` and strictly inward to the convex set `C` at every point of `U ∩ C`, then
-`forwardSemiflowDomain X (U ∩ C)` is open in the subspace topology of `Ici 0 ×ˢ (U ∩ C)`. -/
+/-- *Relative openness of the maximal forward semiflow domain.* If {lean}`X` is locally Lipschitz on
+$`U \cap C` and strictly inward to the convex set {lean}`C` at every point of $`U \cap C`, then
+{lean}`forwardSemiflowDomain X (U ∩ C)` is open in the subspace topology of
+{lean}`Ici 0 ×ˢ (U ∩ C)`. -/
 theorem Convex.exists_isOpen_inter_eq_forwardSemiflowDomain {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X)
     (hX_in : ∀ x ∈ U ∩ C, X x ∈ strictInwardCone C x) :
@@ -342,9 +348,10 @@ theorem Convex.exists_isOpen_inter_eq_forwardSemiflowDomain {C U : Set E} (hC : 
     exact ⟨mem_iUnion.mpr ⟨⟨q, hq⟩, hpW ⟨q, hq⟩⟩, nonneg_of_mem_forwardSemiflowInterval hqJ,
       mem_of_mem_forwardSemiflowInterval hqJ⟩
 
-/-- **Joint continuity of the maximal forward semiflow.** If `X` is locally Lipschitz on `U ∩ C`
-and strictly inward to the convex set `C` on `U ∩ C`, then
-`uncurry (forwardSemiflow X (U ∩ C))` is continuous on `forwardSemiflowDomain X (U ∩ C)`. -/
+/-- *Joint continuity of the maximal forward semiflow.* If {lean}`X` is locally Lipschitz on
+$`U \cap C` and strictly inward to the convex set {lean}`C` on $`U \cap C`, then
+{lean}`uncurry (forwardSemiflow X (U ∩ C))` is continuous on
+{lean}`forwardSemiflowDomain X (U ∩ C)`. -/
 theorem Convex.continuousOn_forwardSemiflow {C U : Set E} (hC : Convex ℝ C) (hU : IsOpen U)
     {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X)
     (hX_in : ∀ x ∈ U ∩ C, X x ∈ strictInwardCone C x) :
@@ -361,8 +368,8 @@ open TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- Uniform positive forward existence time on a neighborhood in `U ∩ C` around each point of
-`K ⊆ U ∩ C` where `X` is strictly inward to `C`. -/
+/-- Uniform positive forward existence time on a neighborhood in $`U \cap C` around each point of
+$`K \subseteq U \cap C` where {lean}`X` is strictly inward to {lean}`C`. -/
 private theorem exists_nhds_forall_mem_forwardSemiflowInterval {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X) {K : Set E}
     (hKU : K ⊆ U ∩ C) (hX_in : ∀ y ∈ K, X y ∈ strictInwardCone C y) :
@@ -374,10 +381,11 @@ private theorem exists_nhds_forall_mem_forwardSemiflowInterval {C U : Set E} (hC
   exact ⟨ball z r, Metric.ball_mem_nhds z hr, τ, hτ,
     fun y hy ↦ hsub y ⟨hy.1, hy.2.2⟩ ⟨hτ.le, by linarith⟩⟩
 
-/-- **Forward compact-escape lemma.** If `C` is convex, `U` is open, `X` is locally Lipschitz on
-`U ∩ C`, `0 ∈ forwardSemiflowInterval X (U ∩ C) x` with finite least upper bound `b`, and `X` is
-strictly inward to `C` on a compact subset `K ⊆ U ∩ C`, then `forwardSemiflow X (U ∩ C) · x`
-eventually leaves `K` as `t → b⁻`. -/
+/-- *Forward compact-escape lemma.* If {lean}`C` is convex, {lean}`U` is open, {lean}`X` is locally
+Lipschitz on $`U \cap C`, {lean}`0 ∈ forwardSemiflowInterval X (U ∩ C) x` with finite least upper
+bound {lean}`b`, and {lean}`X` is strictly inward to {lean}`C` on a compact subset
+$`K \subseteq U \cap C`, then $`\operatorname{forwardSemiflow}(X, U \cap C) \cdot x` eventually
+leaves {lean}`K` as $`t \to b^-`. -/
 theorem Convex.eventually_notMem_nhdsLT_forwardSemiflow {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X) {x : E} {b : ℝ}
     (h0 : (0 : ℝ) ∈ forwardSemiflowInterval X (U ∩ C) x)
@@ -387,11 +395,12 @@ theorem Convex.eventually_notMem_nhdsLT_forwardSemiflow {C U : Set E} (hC : Conv
   hX.eventually_notMem_nhdsLT_forwardSemiflow h0 hb hK
     (exists_nhds_forall_mem_forwardSemiflowInterval hC hU hX hKU hX_in)
 
-/-- **Global forward existence under compact trapping.** If `C` is convex, `U` is open, `X` is
-locally Lipschitz on `U ∩ C`, `0 ∈ forwardSemiflowInterval X (U ∩ C) x`, `X` is strictly inward to
-`C` on a compact subset `K ⊆ U ∩ C`, and `forwardSemiflow X (U ∩ C) · x` maps all of
-`forwardSemiflowInterval X (U ∩ C) x` into `K`, then
-`forwardSemiflowInterval X (U ∩ C) x = Ici 0`. -/
+/-- *Global forward existence under compact trapping.* If {lean}`C` is convex, {lean}`U` is open,
+{lean}`X` is locally Lipschitz on $`U \cap C`, {lean}`0 ∈ forwardSemiflowInterval X (U ∩ C) x`,
+{lean}`X` is strictly inward to {lean}`C` on a compact subset $`K \subseteq U \cap C`, and
+$`\operatorname{forwardSemiflow}(X, U \cap C) \cdot x` maps all of
+{lean}`forwardSemiflowInterval X (U ∩ C) x` into {lean}`K`, then
+{lean}`forwardSemiflowInterval X (U ∩ C) x = Ici 0`. -/
 theorem Convex.forwardSemiflowInterval_eq_Ici_of_isCompact_of_mapsTo {C U : Set E}
     (hC : Convex ℝ C) (hU : IsOpen U) {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X) {x : E}
     (h0 : (0 : ℝ) ∈ forwardSemiflowInterval X (U ∩ C) x) {K : Set E} (hK : IsCompact K)
@@ -402,8 +411,9 @@ theorem Convex.forwardSemiflowInterval_eq_Ici_of_isCompact_of_mapsTo {C U : Set 
   hX.forwardSemiflowInterval_eq_Ici_of_isCompact_of_mapsTo h0 hK
     (exists_nhds_forall_mem_forwardSemiflowInterval hC hU hX hKU hX_in) hmem
 
-/-- **Global forward completeness on a compact convex set.** Every locally Lipschitz strictly inward
-vector field on a compact convex set `C` generates a forward semiflow defined for all `t ≥ 0`. -/
+/-- *Global forward completeness on a compact convex set.* Every locally Lipschitz strictly inward
+vector field on a compact convex set {lean}`C` generates a forward semiflow defined for all
+$`t \ge 0`. -/
 theorem Convex.forwardSemiflowInterval_eq_Ici_of_isCompact {C : Set E} (hC : Convex ℝ C)
     (hC_compact : IsCompact C) {X : E → E} (hX : LocallyLipschitzOn C X)
     (hX_in : ∀ y ∈ C, X y ∈ strictInwardCone C y) {x : E} (hx : x ∈ C) :
@@ -416,10 +426,11 @@ theorem Convex.forwardSemiflowInterval_eq_Ici_of_isCompact {C : Set E} (hC : Con
     fun _ ht ↦ (forwardSemiflow_mem ht).2
 
 omit [CompleteSpace E] in
-/-- **Linear growth / Lyapunov bound along an inward forward semiflow.** If `f : E → ℝ` is
-continuous on `S ⊆ C` and has an ambient Fréchet derivative `df y` (via `HasFDerivAt`) at every
-point `y ∈ S ∩ interior C` with `df y (X y) ≤ c`, then `f (forwardSemiflow X S T x) ≤ f x + c * T`
-for every `T ∈ forwardSemiflowInterval X S x`. -/
+/-- *Linear growth / Lyapunov bound along an inward forward semiflow.* If $`f : E \to \mathbb{R}` is
+continuous on $`S \subseteq C` and has an ambient Fréchet derivative $`\operatorname{df}(y)` (via
+{name}`HasFDerivAt`) at every point $`y \in S \cap \operatorname{interior}(C)` with
+$`\operatorname{df}(y)(X(y)) \le c`, then {lean}`f (forwardSemiflow X S T x) ≤ f x + c * T` for
+every {lean}`T ∈ forwardSemiflowInterval X S x`. -/
 theorem Convex.apply_forwardSemiflow_le_add_mul {C S : Set E} (hC : Convex ℝ C) (hSC : S ⊆ C)
     {X : E → E} (hX : LocallyLipschitzOn S X)
     (hX_in : ∀ y ∈ S, X y ∈ strictInwardCone C y) {f : E → ℝ} {df : E → E →L[ℝ] ℝ} {c : ℝ}
@@ -453,11 +464,12 @@ theorem Convex.apply_forwardSemiflow_le_add_mul {C S : Set E} (hC : Convex ℝ C
     mul_zero, sub_zero] at hle0T
   linarith
 
-/-- **Global forward completeness via a proper Lyapunov / exhaustion function.** If `C` is convex,
-`U` is open, `f : E → ℝ` is continuous on `U ∩ C` with compact sublevel sets
-`{y ∈ U ∩ C | f y ≤ R}`, and `f` has an ambient Fréchet derivative `df y` at every point of
-`U ∩ interior C` with `df y (X y) ≤ c`, then every forward trajectory of a locally Lipschitz
-strictly inward field `X` on `U ∩ C` is defined on all of `[0, ∞)`. -/
+/-- *Global forward completeness via a proper Lyapunov / exhaustion function.* If {lean}`C` is
+convex, {lean}`U` is open, $`f : E \to \mathbb{R}` is continuous on $`U \cap C` with compact
+sublevel sets $`\{y \in U \cap C \mid f(y) \le R\}`, and {lean}`f` has an ambient Fréchet derivative
+$`\operatorname{df}(y)` at every point of {lean}`U ∩ interior C` with
+$`\operatorname{df}(y)(X(y)) \le c`, then every forward trajectory of a locally Lipschitz strictly
+inward field {lean}`X` on $`U \cap C` is defined on all of $`[0, \infty)`. -/
 theorem Convex.forwardSemiflowInterval_eq_Ici_of_isCompact_sublevel {C U : Set E} (hC : Convex ℝ C)
     (hU : IsOpen U) {X : E → E} (hX : LocallyLipschitzOn (U ∩ C) X)
     (hX_in : ∀ y ∈ U ∩ C, X y ∈ strictInwardCone C y) {f : E → ℝ} {df : E → E →L[ℝ] ℝ} {c : ℝ}

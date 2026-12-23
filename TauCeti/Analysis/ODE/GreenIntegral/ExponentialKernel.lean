@@ -11,14 +11,16 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso true
+
 /-!
 # An exponential resolvent kernel on the real line
 
-For real `a ≠ 0`, the symmetric exponential kernel recovers a compactly supported
-twice continuously differentiable test function from its image under `a² - D²`.
+For real $`a \ne 0`, the symmetric exponential kernel recovers a compactly supported
+twice continuously differentiable test function from its image under $`a^2 - D^2`.
 The test function may take values in a real Banach space. For the related first-order
 Green operator with a variable coefficient, see
-`TauCeti.Analysis.ODE.GreenIntegral.Scalar`.
+{module -checked}`TauCeti.Analysis.ODE.GreenIntegral.Scalar`.
 
 The positive-rate kernel gives the single-factor real-line Green identity behind
 the reciprocal quadratic construction of Dixmier and Malliavin. The construction
@@ -30,7 +32,7 @@ is in §§2.1–2.2, with its later localization in Lemma 2.5.
   différentiables*, Bull. Sci. Math. 102 (1978), 307–330.
 * F. Alayont, notes on the Dixmier–Malliavin theorem, including the English text
   cited for the section numbering,
-  <https://faculty.gvsu.edu/alayontf/notes/dixmier_malliavin.pdf>.
+  {url}`https://faculty.gvsu.edu/alayontf/notes/dixmier_malliavin.pdf`.
 -/
 
 open MeasureTheory Set
@@ -55,8 +57,8 @@ private theorem hasDerivAt_exp_mul_smul_smul_sub_deriv (c b : ℝ) {f : ℝ → 
 
 variable [CompleteSpace V]
 
-/-- The kernel `exp (-a * |x - b|) / (2*a)` inverts `a² - D²` at `b` on compactly
-supported twice continuously differentiable Banach-valued functions. -/
+/-- The kernel $`\exp (-a \cdot |x - b|) / (2\cdot a)` inverts $`a^2 - D^2` at {lean}`b` on
+compactly supported twice continuously differentiable Banach-valued functions. -/
 public theorem integral_exp_neg_abs_div_smul_sq_smul_sub_deriv_deriv (a b : ℝ) (ha : a ≠ 0)
     {f : ℝ → V} (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f) :
     (∫ x : ℝ, (Real.exp (-a * |x - b|) / (2 * a)) •
